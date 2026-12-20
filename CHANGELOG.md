@@ -4,6 +4,30 @@ All notable changes to the specification and the repository are recorded here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions are *specification*
 iterations; the software version starts at M0.
 
+## [0.3] — 2026-12-20
+
+Third synthesis: v0.2 plus the review-round-2 comments (C16–C23) on the terminal workspace.
+
+### Added
+
+- **§15 The terminal workspace** — new chapter, 12 subsections: commitments (§15.1), geometry and
+  focus (§15.2), the prefix-free key map and terminal realities (§15.3), four pane kinds (§15.4),
+  **hosting external TUIs** in relay and handover modes with the capability policy and host
+  registry (§15.5), **contextual micro-panes** with 12 built-in trigger rules (§15.6), **the two
+  status bars** and the segment registry (§15.7), **themes** as semantic token files (§15.8), **the
+  find modal** — one query, three sections, dot narrowing, inline typed value editing (§15.9),
+  physics and idle (§15.10), progress/job sheets (§15.11), discoverability (§15.12).
+- §9.7 rewritten around **roles** (data / display / host) — nothing is sidelined for lacking JSON.
+- §16.10 hosted programs: unmanaged by design, audited, no secrets injected.
+- R44–R56, NFR17–NFR22, D31–D39, Q19–Q24; milestone **M5.5** (workspace).
+- `docs/01-analysis/review-round-2.md`; `docs/02-research/tui-paradigms.md` (TUI research annex).
+
+### Changed
+
+- **D29 revised** (three roles; display and host are first-class).
+- §14.7 marked superseded by §15 (commitments kept: one parser, no reedline, span errors).
+- Sections §15–§21 renumbered to §16–§22 to make room for the workspace chapter.
+
 ## [0.2] — 2026-12-20
 
 Second synthesis: v0.1 plus the review-round-1 comments on §1–§6 (C1–C15).

@@ -11,17 +11,19 @@ ranked set of annotated candidates when the name is unknown, and **mutate** a sp
 real file with a validated, reversible write — instead of searching, grepping, reading, guessing and
 writing back on every prompt, on every machine. Rust, single daemon per machine, small surface.
 
-> **Status: specification only — no code yet.** The design is at **v0.2** and open for review.
+> **Status: specification only — no code yet.** The design is at **v0.3** and open for review.
 > `codex-engine` is a working name: it is free on crates.io, `codex` is not (Q5).
 
 ## Start here
 
 | Document | What it is |
 |---|---|
-| **[docs/10-specification/codex-engine-spec-v0.2.md](docs/10-specification/codex-engine-spec-v0.2.md)** | the specification for review — 21 sections + appendix. Read §4 (goals), then §19 (decisions) and §20 (open questions) |
+| **[docs/10-specification/codex-engine-spec-v0.3.md](docs/10-specification/codex-engine-spec-v0.3.md)** | the specification for review — 22 sections + appendix. Read §4 (goals), then §20 (decisions) and §21 (open questions) |
+| [docs/01-analysis/review-round-2.md](docs/01-analysis/review-round-2.md) | the 8 workspace comments (C16–C23) that produced v0.3: panes, hosting, bars, find modal |
 | [docs/01-analysis/review-round-1.md](docs/01-analysis/review-round-1.md) | the 15 review comments that produced v0.2, where each landed, and the positions that can be overturned |
 | [docs/01-analysis/requirements-register.md](docs/01-analysis/requirements-register.md) | every goal, requirement, decision and open question by ID (G / NG / R / NFR / D / Q) with source turn, status and priority |
-| [docs/02-research/verification-log.md](docs/02-research/verification-log.md) | external claims checked against primary sources (V1–V58) |
+| [docs/02-research/verification-log.md](docs/02-research/verification-log.md) | external claims checked against primary sources (V1–V66) |
+| [docs/02-research/tui-paradigms.md](docs/02-research/tui-paradigms.md) | the TUI research behind §15: hosting, bars, keys, find modal, micro-panes, themes |
 | [docs/02-research/modern-cli-landscape.md](docs/02-research/modern-cli-landscape.md) | the survey behind the provider defaults: the modern CLI class, a rubric, and 59 API-validated repositories |
 | [docs/01-analysis/turn-by-turn-analysis.md](docs/01-analysis/turn-by-turn-analysis.md) | how the 8-turn source conversation became requirements |
 | [docs/00-source/](docs/00-source/) | the original export (RTF) and its verbatim turn-by-turn transcript |
@@ -55,6 +57,7 @@ Milestones are proposals; the exit criterion is the gate, not the week (spec §1
 | M3 | Semantic tier | lazy embedder, 1-bit sidecar, hybrid RRF, blue-green rebuild |
 | M4 | Agent surface | `rmcp` stdio bridge, grants, audit, confirm tokens |
 | M5 | Machine coverage | zsh/bash adapters, brew/apt/nix, shells, TUI 3-pane |
+| M5.5 | Workspace | pane tree, hosting (relay + handover), micro-panes, two bars, find modal, themes, job sheets |
 | M6 | Routines and polish | jobs as nodes, cron, reranker flag, seed, `codex-elevated` |
 
 ## Repository layout

@@ -8,12 +8,15 @@ set, in reading order.
 | `00-source/codex-ai-specification.rtf` | The original export, byte-for-byte | you want provenance |
 | `00-source/codex-ai-specification.transcript.md` | The same text split into 8 numbered turns, verbatim | you want to check what was actually said |
 | `01-analysis/turn-by-turn-analysis.md` | Per turn: what the user asked, what was replied, what became **binding**, what stayed **open** | you want the reasoning trail |
-| `01-analysis/requirements-register.md` | Goals, non-goals, R / NFR requirements, decisions D, open questions Q — with source turn, status, priority (living document; now includes R31–R42, D21–D28) | you want to review requirements by ID |
-| `01-analysis/review-round-1.md` | The user's round-1 comments C1–C15, where each landed, and the positions I took that can be overturned | you made the comments and want to check they were heard |
+| `01-analysis/requirements-register.md` | Goals, non-goals, R / NFR requirements, decisions D, open questions Q — with source turn, status, priority (living document; now through R56, NFR22, D39, Q24) | you want to review requirements by ID |
+| `01-analysis/review-round-1.md` | The round-1 comments C1–C15, where each landed, and the positions that can be overturned | you made the comments and want to check they were heard |
+| `01-analysis/review-round-2.md` | The round-2 comments C16–C23 (the terminal workspace), where each landed | same, for the workspace round |
 | `02-research/verification-log.md` | 58 external claims checked against primary sources, verdict per claim | you want to know which numbers are true |
-| `02-research/modern-cli-landscape.md` | The "modern CLI class" survey (C15): catalog by cluster, class rubric, and the provider defaults derived from it | you want to see what the research says belongs in the tool |
+| `02-research/modern-cli-landscape.md` | The "modern CLI class" survey (C15): catalog by cluster, class rubric, provider defaults | you want to see what the research says belongs in the tool |
+| `02-research/tui-paradigms.md` | The TUI research (C23): hosting embeds, bars, keys, find modal, micro-panes, themes | you want the grounding for §15 |
 | `10-specification/codex-engine-spec-v0.1.md` | The first synthesis, kept for diffing | you want to see what changed |
-| `10-specification/codex-engine-spec-v0.2.md` | **The unified specification, v0.2, for review** — v0.1 + round 1 (new §10 language; §9.8–9.12) | you are reviewing the design |
+| `10-specification/codex-engine-spec-v0.2.md` | Second iteration: round 1 (new §10 language; §9.8–§9.12) | you want the previous iteration |
+| `10-specification/codex-engine-spec-v0.3.md` | **The specification, v0.3, for review** — v0.2 + round 2 (new §15 terminal workspace) | you are reviewing the design |
 
 ## How to review
 
@@ -22,12 +25,12 @@ The spec is written so that comments attach to IDs. The most useful feedback:
 - against a requirement (`R6`, `NFR13`) — "this is wrong / missing / should be narrower";
 - against a decision (`D21`, `D23`) — "reject, I want X instead", the `Reversal` column says when it
   would change anyway;
-- against an open question (`Q1`–`Q18`) — close it with a default now so the next iteration can
+- against an open question (`Q1`–`Q24`) — close it with a default now so the next iteration can
   cite a decision rather than a question;
-- against a gap — the spec-originated sections (§21.3 lists them) are the parts the conversation
-  never touched; they are the likeliest to be wrong about your intent.
+- against a gap — the spec-originated sections (§22.3 of v0.3 lists them) are the parts the
+  conversation never touched; they are the likeliest to be wrong about your intent.
 
 ## What is not in here yet
 
-No code, no build files, no `Cargo.toml`. Implementation starts at milestone M0 (§18 of the v0.2
-spec) once §19's decisions are confirmed; M1.5 and M2.5 are the v0.2 additions.
+No code, no build files, no `Cargo.toml`. Implementation starts at milestone M0 (§19 of the v0.3
+spec) once §20's decisions are confirmed; M1.5, M2.5 and M5.5 are the later additions.

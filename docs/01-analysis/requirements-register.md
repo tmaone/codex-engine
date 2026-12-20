@@ -90,6 +90,19 @@ priority signals are quoted where they drove the ranking.
 | R41 | Two model tiers: `full` (best jina, unbounded) and `lite` (≤ 300 MB) | C14 | user | P1 |
 | R42 | Shell-compatibility levels L0–L3 declared, L0–L1 committed | C3 | user | P2 |
 | R43 | Component surfaces carry `surface_kind`; membership not inferred from one directory | C15 + C7 | user | P1 |
+| R44 | Three roles: data / display / host; nothing sidelined for lacking JSON | C16 | user | P0 |
+| R45 | Host pane, relay mode (pty + emulator, keys/mouse/paste, resize, exit status) | C17 | user | P0 |
+| R46 | Full-screen handover, terminal state restored on every exit path | C17 | user | P0 |
+| R47 | Zero-config multiplexing key map, passthrough by default, no prefix | C18 | user | P0 |
+| R48 | Contextual micro-panes from declarative triggers, 12 built-in rules | C19 | user | P1 |
+| R49 | Two bars from one segment registry (top environment, bottom activity) | C20 | user | P1 |
+| R50 | Find modal: one query, three sections, Tab cycling, dot narrowing, preview | C21 | user | P0 |
+| R51 | Inline typed value editing from the modal, staged through the gate, agent parity | C21 | user | P1 |
+| R52 | Themes: semantic tokens, built-ins, user TOML, live switch, depth degradation | C22 | user | P1 |
+| R53 | Progress: job rows/sheets, cancel, toasts | C22 | user | P1 |
+| R54 | Quiet when idle: refresh classes, animation only on change, no focus stealing | C22 | user | P1 |
+| R55 | Capability policy per host pane (pass-through / mediated / refused → handover) | C17 | user | P2 |
+| R56 | Bars and triggers are user data (TOML, cells, codex-lang) | C20 | user | P2 |
 
 ## Non-functional requirements
 
@@ -111,6 +124,12 @@ priority signals are quoted where they drove the ranking.
 | NFR14 | `lite` model tier ≤ 300 MB RSS, ≤ 300 MB disk | C14 | user | P1 |
 | NFR15 | Session isolation: uid A cannot see uid B's files or index | C4 | user | P0 |
 | NFR16 | Support matrix is declared and CI-run; anything outside "works if it works" | C2 | user | P1 |
+| NFR17 | input → echo ≤ 16 ms p95; 200×50 redraw ≤ 4 ms; idle no frame loop, ≤ 1% CPU | C18, C22 | user | P1 |
+| NFR18 | relay: key→child ≤ 2 ms, parse+render ≤ 8 ms/frame, startup overhead ≤ 150 ms, model ≤ 4 MB/pane | C17 | user | P1 |
+| NFR19 | bar refresh ≤ 2 ms p95 amortised; no segment blocks > 50 ms | C20 | user | P1 |
+| NFR20 | find modal first results ≤ 30 ms p95 over 300k entries | C21 | user | P1 |
+| NFR21 | usable with 16 colours; automatic truecolor→256→16 degradation | C22 | user | P1 |
+| NFR22 | terminal valid after any exit path (normal, killed child, panic, SIGTERM) | C17 | user | P0 |
 
 ---
 
@@ -163,6 +182,12 @@ Full rationale in the spec's §14. Status `pending` means the user has not yet c
 | Q16 | Which shell-compatibility level is the v1 promise? | L1; L2 roadmap, L3 not promised |
 | Q17 | Which model tier is the default when the machine could run either? | `full` on ≥16 GB RAM with the model cached, else `lite` |
 | Q18 | Does `machine` mode ship in v1 or after `personal`? | `personal` first; `machine` paths built at M6, not default |
+| Q19 | Which focus keys can be promised across terminals? | `Alt+hjkl` primary; `Ctrl+arrows` when delivered; tmux preset |
+| Q20 | Which tools are hosted, which native? | host the interaction-first tools; native anything that is a view of cells |
+| Q21 | Micro-panes on by default? | on, ≤ 3, never focused, suppress list |
+| Q22 | What fits at 80 columns? | top: cwd, git, clock; bottom: state, jobs, load |
+| Q23 | Relay scrollback depth? | 2,000 lines/pane, halved over four host panes |
+| Q24 | Graphics protocols in relay? | handover only |
 
 ---
 
@@ -178,5 +203,21 @@ Full rationale in the spec's §14. Status `pending` means the user has not yet c
 | D26 | Switch schemas from recipe → parsed help → bounded learning; untyped stays `Str` | pending |
 | D27 | Model tiers `full`/`lite`, separate namespaces; lite ≤ 300 MB | pending |
 | D28 | NG1 seam: `MountResolver`/`ChangeSource` object-safe for a future kernel/FUSE projection | pending |
-| D29 | Provider defaults from the C15 survey; output class (schema/partial/display) decides the wrapper; TUIs never parsed, preview flags pinned | pending |
+| D29 | Provider defaults from the C15 survey; **revised in v0.3**: three roles (data/display/host), nothing excluded for lacking JSON, TUIs never spawned for a value but hosted | pending |
 | D30 | Carapace specs (~1000 commands) imported as an additional switch-schema source | pending |
+
+---
+
+## Decisions added in v0.3 (review round 2)
+
+| ID | Decision | Status |
+|---|---|---|
+| D31 | Workspace = pane tree + two bars + modal layer; panes are views; only a host pane's terminal model is extra state | pending |
+| D32 | Relay default, handover fallback and alternative; host registry chooses per tool | pending |
+| D33 | Prefix-free key map; global set is what a program cannot claim; `Ctrl+\` quotes the next key | pending |
+| D34 | Micro-panes as trigger rules (TOML over cells), `(rule, subject)` dedupe, never focus, budgets | pending |
+| D35 | Two bars, one segment registry, top = environment, bottom = activity, width-driven layout | pending |
+| D36 | Find modal: one query, three fixed sections, Tab cycles, Enter dots, nucleo ranking | pending |
+| D37 | Inline editing schema-driven, staged, through the write gate; same calls for the agent | pending |
+| D38 | Themes = TOML semantic tokens; built-ins attributed; capability-driven depth/lightness | pending |
+| D39 | Progress = job model + presentation (row, sheet, micro-pane, toast) | pending |
