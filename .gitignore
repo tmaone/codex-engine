@@ -1,0 +1,27 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# editors / tools
+.idea/
+*.swp
+*~
+.vscode/*
+!.vscode/extensions.json
+.history/
+
+# secrets and local overrides — never commit these
+.env
+.env.*
+!.env.example
+*.local
+
+# Rust (from milestone M0 onward); Cargo.lock IS committed — these are binaries
+/target/
+**/*.rs.bk
+
+# scratch
+scratch/
+*.tmp

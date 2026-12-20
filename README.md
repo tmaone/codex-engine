@@ -1,0 +1,90 @@
+# Codex Engine
+
+A local, per-machine runtime that turns a machine's live configuration surface — environment
+variables, `$PATH` binaries, configuration files of every common format, installed shells, package
+manager state, scheduled routines — into **one lazily materialised, typed, addressable graph**, and
+serves that graph from a single state to two clients: an interactive terminal front end (TUI/REPL)
+and an MCP server for AI agents.
+
+The bet: an agent that needs to change a shell path should **resolve** a named cell, **recall** a
+ranked set of annotated candidates when the name is unknown, and **mutate** a specific block of a
+real file with a validated, reversible write — instead of searching, grepping, reading, guessing and
+writing back on every prompt, on every machine. Rust, single daemon per machine, small surface.
+
+> **Status: specification only — no code yet.** The design is at **v0.2** and open for review.
+> `codex-engine` is a working name: it is free on crates.io, `codex` is not (Q5).
+
+## Start here
+
+| Document | What it is |
+|---|---|
+| **[docs/10-specification/codex-engine-spec-v0.2.md](docs/10-specification/codex-engine-spec-v0.2.md)** | the specification for review — 21 sections + appendix. Read §4 (goals), then §19 (decisions) and §20 (open questions) |
+| [docs/01-analysis/review-round-1.md](docs/01-analysis/review-round-1.md) | the 15 review comments that produced v0.2, where each landed, and the positions that can be overturned |
+| [docs/01-analysis/requirements-register.md](docs/01-analysis/requirements-register.md) | every goal, requirement, decision and open question by ID (G / NG / R / NFR / D / Q) with source turn, status and priority |
+| [docs/02-research/verification-log.md](docs/02-research/verification-log.md) | external claims checked against primary sources (V1–V58) |
+| [docs/02-research/modern-cli-landscape.md](docs/02-research/modern-cli-landscape.md) | the survey behind the provider defaults: the modern CLI class, a rubric, and 59 API-validated repositories |
+| [docs/01-analysis/turn-by-turn-analysis.md](docs/01-analysis/turn-by-turn-analysis.md) | how the 8-turn source conversation became requirements |
+| [docs/00-source/](docs/00-source/) | the original export (RTF) and its verbatim turn-by-turn transcript |
+| [docs/10-specification/codex-engine-spec-v0.1.md](docs/10-specification/codex-engine-spec-v0.1.md) | the previous iteration, kept for diffing |
+
+The full index, with reading order and how to comment, is [docs/README.md](docs/README.md).
+
+## How the specification is written
+
+Three provenance marks appear on every claim, and nothing is unmarked:
+
+- **(binding Tn)** — asserted by the user in turn *n* of the source conversation; holds unless changed.
+- **(adopted)** — proposed in the source and never objected to; carried forward, reversible at review.
+- **(spec)** — added during synthesis, because the source did not address it or verification showed
+  the source's version would not work (listed in Appendix A).
+
+Review comments are most useful **against an ID** (`R6: this should also cover env -u`,
+`D21: reject, one process only`, `Q16: close at L1`). See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Roadmap
+
+Milestones are proposals; the exit criterion is the gate, not the week (spec §18).
+
+| M | Name | One line |
+|---|---|---|
+| M0 | Addressable core | `codex get env.PATH --json`, `codex tree fs.~ --depth 2` on macOS and Linux, cold, ≤ 80 ms |
+| M1 | Write path | block-anchored, validated, atomic, reversible edits with snapshots, `@prev`, rollback |
+| M1.5 | Language core | `codex-lang` parser/evaluator; functions as nodes; `fn.user.*`; L0–L1 |
+| M2 | Discovery (lexical + fuzzy) | tantivy index + path dictionary, `recall`, redaction |
+| M2.5 | Layers, components, context, switches | `@layers`, `comp.*`, `ctx.*`, `@switches` for the top 30 binaries |
+| M3 | Semantic tier | lazy embedder, 1-bit sidecar, hybrid RRF, blue-green rebuild |
+| M4 | Agent surface | `rmcp` stdio bridge, grants, audit, confirm tokens |
+| M5 | Machine coverage | zsh/bash adapters, brew/apt/nix, shells, TUI 3-pane |
+| M6 | Routines and polish | jobs as nodes, cron, reranker flag, seed, `codex-elevated` |
+
+## Repository layout
+
+```
+docs/                 the specification set — see docs/README.md
+  00-source/          the original conversation, verbatim
+  01-analysis/        turn-by-turn analysis, requirements register, review rounds
+  02-research/        verification log, landscape survey (+ raw data)
+  10-specification/   versioned specification documents (v0.1, v0.2, …)
+```
+
+Code will appear as a Cargo workspace under `crates/` from M0 (spec §8.1); nothing is built yet.
+
+## Contributing and commits
+
+Conventions — commit format, how a specification iteration is made, what never changes in place —
+are in [CONTRIBUTING.md](CONTRIBUTING.md). Changes to the design are versioned **files**, not edits
+to a released one: v0.2 stays on disk when v0.3 is written, so it can be diffed.
+
+## Licence
+
+Dual-licensed under either of
+
+- Apache License, Version 2.0 ([LICENSE-APACHE](LICENSE-APACHE))
+- MIT licence ([LICENSE-MIT](LICENSE-MIT))
+
+at your option. Contributions are accepted under the same terms.
+
+---
+
+*This repository contains documentation only. It names third-party tools and cites their licences in
+the course of research; no third-party code is included.*

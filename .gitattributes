@@ -1,0 +1,12 @@
+* text=auto eol=lf
+
+# The source export is an RTF file (code page 1252) — never normalise its line endings.
+*.rtf -text
+
+# Binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.pdf binary
+*.ico binary
