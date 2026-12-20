@@ -1,0 +1,864 @@
+{
+ "meta": {
+  "generated_at": "2026-12-20",
+  "scope": "Modern CLI utilities for system/hardware/process/network observation and benchmarking, judged against the class-level rubric (active, adopted, modern UX idea, packaged, documented, licensed).",
+  "method": "donsetch_search for discovery, then donsetch_fetch on GitHub repo pages, READMEs, man pages and official docs. Stars, licences and last-commit dates were read from shields.io JSON badges (github/stars, github/license, github/last-commit, github/languages/top) because api.github.com was off-limits; relative badge labels ('last wednesday', 'november') were resolved against 2026-12-20 and rounded to a month. ncdu has no GitHub repo, so its stars are null and its date comes from the upstream release page.",
+  "tool_count": 25,
+  "class_level_scale": {
+   "core": "de-facto standard for its job; safe to depend on or wrap",
+   "solid": "meets the rubric, clear role, worth wrapping/emulating",
+   "niche": "works, but adoption or scope keeps it out of a default set"
+  }
+ },
+ "tools": [
+  {
+   "name": "btop",
+   "repo": "https://github.com/aristocratos/btop",
+   "what_it_replaces": [
+    "top",
+    "htop",
+    "bashtop/bpytop"
+   ],
+   "one_line": "Full-screen resource monitor with CPU/memory/disk/network/GPU boxes, mouse support and a game-style menu; the default 'pretty top' of the 2020s.",
+   "language": "C++ (C++23)",
+   "licence": "Apache-2.0",
+   "stars_approx": "36k",
+   "last_activity": "2026-12 (commit within the week; shields badge 'last wednesday')",
+   "platforms": [
+    "Linux",
+    "macOS",
+    "FreeBSD",
+    "NetBSD",
+    "OpenBSD"
+   ],
+   "structured_output": "no",
+   "config_file": "yes",
+   "class_level": "core",
+   "why": "Class default TUI monitor, active through 2026 (GPU boxes, NetBSD), config-as-data (btop.conf + theme files). No JSON/CSV path, so it is a human view, never a fact source."
+  },
+  {
+   "name": "bottom (btm)",
+   "repo": "https://github.com/ClementTsang/bottom",
+   "what_it_replaces": [
+    "top",
+    "htop",
+    "gtop",
+    "gotop"
+   ],
+   "one_line": "Cross-platform TUI monitor (Linux/macOS/Windows) with configurable widgets, process tree, and a documented TOML config.",
+   "language": "Rust",
+   "licence": "MIT",
+   "stars_approx": "14k",
+   "last_activity": "2026-12-19 (shields 'yesterday')",
+   "platforms": [
+    "Linux",
+    "macOS",
+    "Windows"
+   ],
+   "structured_output": "no",
+   "config_file": "yes",
+   "class_level": "core",
+   "why": "Second pillar of the class and one of the few native Windows monitors; bottom.toml config, daily commits. TUI-only, no structured mode."
+  },
+  {
+   "name": "procs",
+   "repo": "https://github.com/dalance/procs",
+   "what_it_replaces": [
+    "ps"
+   ],
+   "one_line": "Readable ps replacement with configurable columns, search syntax, tree/watch modes and TCP/UDP port + Docker columns.",
+   "language": "Rust",
+   "licence": "MIT",
+   "stars_approx": "6.3k",
+   "last_activity": "2026-11 (shields 'november')",
+   "platforms": [
+    "Linux",
+    "macOS",
+    "Windows",
+    "FreeBSD"
+   ],
+   "structured_output": "yes",
+   "config_file": "yes",
+   "class_level": "core",
+   "why": "ps replacement that carries a schema: --json exists in src/opt.rs though README never mentions it (check --help). TOML columns/styles plus port and container columns make it the closest CLI to a process-graph node."
+  },
+  {
+   "name": "glances",
+   "repo": "https://github.com/nicolargo/glances",
+   "what_it_replaces": [
+    "top",
+    "htop",
+    "psutil scripts",
+    "multi-host monitoring dashboards"
+   ],
+   "one_line": "Python monitoring agent: TUI, one-shot JSON/CSV export, REST+web UI and client/server mode for remote hosts.",
+   "language": "Python",
+   "licence": "LGPL-3.0",
+   "stars_approx": "34k",
+   "last_activity": "2026-12 (shields 'last tuesday')",
+   "platforms": [
+    "Linux",
+    "macOS",
+    "Windows",
+    "BSD"
+   ],
+   "structured_output": "yes",
+   "config_file": "yes",
+   "class_level": "core",
+   "why": "Widest programmatic surface in the class: --stdout-json, REST/web API (-w), CSV, glances.conf, client/server. LGPL-3.0 and Python-heavy: wrap it as a sensor, prefer single-shot -j polling."
+  },
+  {
+   "name": "macmon",
+   "repo": "https://github.com/vladkens/macmon",
+   "what_it_replaces": [
+    "powermetrics",
+    "asitop",
+    "istat menus (CPU/GPU/power part)"
+   ],
+   "one_line": "Apple Silicon real-time monitor (CPU/GPU/ANE power, temps, clocks, per-process power) with TUI, JSON pipe, HTTP/Prometheus server and a Rust library - no sudo.",
+   "language": "Rust",
+   "licence": "MIT",
+   "stars_approx": "2.2k",
+   "last_activity": "2026-12-19 (shields 'yesterday')",
+   "platforms": [
+    "macOS (Apple Silicon only)"
+   ],
+   "structured_output": "yes",
+   "config_file": "no",
+   "class_level": "solid",
+   "why": "2024 newcomer that became the Apple Silicon telemetry default: JSON pipe, HTTP /json, Prometheus, no sudo (asitop needs powermetrics). Platform-niche, core-grade output contract, flags only."
+  },
+  {
+   "name": "fastfetch",
+   "repo": "https://github.com/fastfetch-cli/fastfetch",
+   "what_it_replaces": [
+    "neofetch",
+    "screenfetch"
+   ],
+   "one_line": "Maintained neofetch successor in C: modular system-info fetch with JSON module output and JSONC config.",
+   "language": "C",
+   "licence": "MIT",
+   "stars_approx": "26k",
+   "last_activity": "2026-12-20 (shields 'today')",
+   "platforms": [
+    "Linux",
+    "macOS",
+    "Windows",
+    "BSD",
+    "Android"
+   ],
+   "structured_output": "yes",
+   "config_file": "yes",
+   "class_level": "core",
+   "why": "Took over the fetch class after neofetch was archived; `-s <module> --format json` dumps detected facts and config.jsonc is config-as-data. Static system node source, not live metrics."
+  },
+  {
+   "name": "inxi",
+   "repo": "https://github.com/smxi/inxi (upstream: https://codeberg.org/smxi/inxi)",
+   "what_it_replaces": [
+    "lshw",
+    "lspci/lsusb/lsblk one-liners",
+    "dmidecode",
+    "ad-hoc sysinfo bash scripts"
+   ],
+   "one_line": "Perl system-facts aggregator covering CPU, memory, disks, network, GPU, audio, RAID, sensors - the standard 'what is this machine' report.",
+   "language": "Perl",
+   "licence": "GPL-3.0",
+   "stars_approx": "1.3k",
+   "last_activity": "2026-07-01 (release 3.3.41; GitHub mirror stale since 2023-12)",
+   "platforms": [
+    "Linux",
+    "BSD"
+   ],
+   "structured_output": "yes",
+   "config_file": "yes",
+   "class_level": "core",
+   "why": "Deepest vendor/hardware fact extraction, packaged everywhere; --output json --output-file print plus inxi.conf. Judge on Codeberg (3.3.41, 2026-07) - the GitHub mirror looks dead. Slow: cache."
+  },
+  {
+   "name": "ncdu",
+   "repo": "https://code.blicky.net/yorhel/ncdu (mirrors on GitHub)",
+   "what_it_replaces": [
+    "du"
+   ],
+   "one_line": "Ncurses disk-usage browser imported/exported as JSON, with parallel scanning and a binary export format since 2.6.",
+   "language": "Zig (2.x; C branch 1.x LTS)",
+   "licence": "MIT",
+   "stars_approx": null,
+   "last_activity": "2025-10-24 (ncdu 2.9.2 release)",
+   "platforms": [
+    "Linux",
+    "macOS",
+    "BSD",
+    "Cygwin"
+   ],
+   "structured_output": "yes",
+   "config_file": "yes",
+   "class_level": "core",
+   "why": "Reference disk-tree format: -o JSON and -O binary are read by gdu and others, so it is an interchange schema. Config /etc/ncdu.conf or ~/.config/ncdu/config. No GitHub repo, so stars null."
+  },
+  {
+   "name": "dust",
+   "repo": "https://github.com/bootandy/dust",
+   "what_it_replaces": [
+    "du"
+   ],
+   "one_line": "Intuitive du replacement: tree of the biggest directories with percentages and size bars, plus -j JSON dump.",
+   "language": "Rust",
+   "licence": "Apache-2.0",
+   "stars_approx": "13k",
+   "last_activity": "2026-11 (shields 'november')",
+   "platforms": [
+    "Linux",
+    "macOS",
+    "Windows"
+   ],
+   "structured_output": "yes",
+   "config_file": "no",
+   "class_level": "core",
+   "why": "du-for-humans standard with -j JSON, --files0-from and thread control; no config file by design. Snapshot-oriented: top-N nodes, not live watching."
+  },
+  {
+   "name": "duf",
+   "repo": "https://github.com/muesli/duf",
+   "what_it_replaces": [
+    "df"
+   ],
+   "one_line": "Better df: grouped mounted filesystems with usage bars, inode/type/device columns and --json output.",
+   "language": "Go",
+   "licence": "MIT",
+   "stars_approx": "15k",
+   "last_activity": "2026-11 (shields 'november')",
+   "platforms": [
+    "Linux",
+    "macOS",
+    "Windows",
+    "BSD",
+    "Android"
+   ],
+   "structured_output": "yes",
+   "config_file": "no",
+   "class_level": "core",
+   "why": "The mount-table node: --json yields structured device/mount/usage records and hides pseudo-filesystems by default. No config file, single Go binary, packaged Debian/RPM/Alpine/brew."
+  },
+  {
+   "name": "gdu",
+   "repo": "https://github.com/dundee/gdu",
+   "what_it_replaces": [
+    "du",
+    "ncdu (speed-wise)"
+   ],
+   "one_line": "Go disk-usage analyzer with TUI, non-interactive depth mode, web UI and JSON export/import compatible with ncdu's format.",
+   "language": "Go",
+   "licence": "MIT",
+   "stars_approx": "6.3k",
+   "last_activity": "2026-12 (shields 'last wednesday')",
+   "platforms": [
+    "Linux",
+    "macOS",
+    "Windows"
+   ],
+   "structured_output": "yes",
+   "config_file": "yes",
+   "class_level": "solid",
+   "why": "Fastest interactive walker, the only one round-tripping ncdu JSON (-o/-f) plus SQLite storage and a token-protected web UI; ~/.gdu.yaml. Redundant unless you need speed or the web view."
+  },
+  {
+   "name": "bandwhich",
+   "repo": "https://github.com/imsnif/bandwhich",
+   "what_it_replaces": [
+    "iftop",
+    "nload",
+    "nethogs"
+   ],
+   "one_line": "Terminal bandwidth tool that slices current traffic by process, connection and remote address (Linux/macOS/Windows).",
+   "language": "Rust",
+   "licence": "MIT",
+   "stars_approx": "12k",
+   "last_activity": "2026-05 (shields 'may')",
+   "platforms": [
+    "Linux",
+    "macOS",
+    "Windows"
+   ],
+   "structured_output": "partial",
+   "config_file": "no",
+   "class_level": "solid",
+   "why": "Only mainstream tool attributing bandwidth to processes - exactly a process->socket graph edge. -r/--raw is machine-friendlier text, not a schema. Cadence slowed to months."
+  },
+  {
+   "name": "trippy",
+   "repo": "https://github.com/fujiapple852/trippy",
+   "what_it_replaces": [
+    "mtr",
+    "traceroute",
+    "ping"
+   ],
+   "one_line": "Traceroute+ping hybrid with interactive TUI and non-interactive report modes (json, csv, markdown, dot, chrome trace, stream).",
+   "language": "Rust",
+   "licence": "Apache-2.0",
+   "stars_approx": "8.3k",
+   "last_activity": "2026-12 (shields 'last monday')",
+   "platforms": [
+    "Linux",
+    "macOS",
+    "Windows",
+    "BSD"
+   ],
+   "structured_output": "yes",
+   "config_file": "yes",
+   "class_level": "core",
+   "why": "mtr replacement that scripts cleanly: --mode json report, --mode stream, csv/markdown/dot/chrome; trippy.toml is full config-as-data; runs unprivileged by design."
+  },
+  {
+   "name": "gping",
+   "repo": "https://github.com/orf/gping",
+   "what_it_replaces": [
+    "ping"
+   ],
+   "one_line": "Ping with a live latency graph for several hosts at once, with per-host commands and --watch-interval.",
+   "language": "Rust",
+   "licence": "MIT",
+   "stars_approx": "13k",
+   "last_activity": "2026-12 (shields 'december')",
+   "platforms": [
+    "Linux",
+    "macOS",
+    "Windows",
+    "FreeBSD"
+   ],
+   "structured_output": "no",
+   "config_file": "no",
+   "class_level": "solid",
+   "why": "Best human latency UX (sparklines, multi-host, --watch-interval) but no JSON/CSV: emulate ICMP or parse TUI. Flags only, cross-platform, packaged."
+  },
+  {
+   "name": "xh",
+   "repo": "https://github.com/ducaale/xh",
+   "what_it_replaces": [
+    "httpie",
+    "curl (for humans)"
+   ],
+   "one_line": "Fast httpie-compatible HTTP client in Rust with friendly syntax, response formatting, sessions and downloads.",
+   "language": "Rust",
+   "licence": "MIT",
+   "stars_approx": "8.3k",
+   "last_activity": "2026-12 (shields 'december')",
+   "platforms": [
+    "Linux",
+    "macOS",
+    "Windows"
+   ],
+   "structured_output": "no",
+   "config_file": "no",
+   "class_level": "core",
+   "why": "De-facto httpie successor, drop-in syntax, single static binary. No config file, no metadata schema (only -p/--pretty); --offline builds requests. A probe verb, not a node source."
+  },
+  {
+   "name": "termshark",
+   "repo": "https://github.com/gcla/termshark",
+   "what_it_replaces": [
+    "wireshark (on a terminal)",
+    "tshark one-liners"
+   ],
+   "one_line": "Terminal UI around tshark: read/filter pcaps and live interfaces with Wireshark-style panes, no X display.",
+   "language": "Go",
+   "licence": "MIT",
+   "stars_approx": "10k",
+   "last_activity": "2022-11 (shields 'november 2022') - stale",
+   "platforms": [
+    "Linux",
+    "macOS",
+    "Windows",
+    "BSD"
+   ],
+   "structured_output": "no",
+   "config_file": "yes",
+   "class_level": "solid",
+   "why": "Only good terminal pcap browser, configured via termshark.toml - but last commit 2022-11 and it shells out to tshark. Pin or deprecate; use tshark -T json/ek for data."
+  },
+  {
+   "name": "hyperfine",
+   "repo": "https://github.com/sharkdp/hyperfine",
+   "what_it_replaces": [
+    "time",
+    "ad-hoc benchmark loops",
+    "benchmark scripts"
+   ],
+   "one_line": "Command-line benchmarking harness with warmup runs, statistical summary, parameter sweeps and JSON/CSV/Markdown export.",
+   "language": "Rust",
+   "licence": "Apache-2.0",
+   "stars_approx": "30k",
+   "last_activity": "2026-10 (shields 'october')",
+   "platforms": [
+    "Linux",
+    "macOS",
+    "Windows"
+   ],
+   "structured_output": "yes",
+   "config_file": "no",
+   "class_level": "core",
+   "why": "Class standard for measurement: --export-json/csv with full samples, --parameter-list sweeps, --prepare hooks, newer CPU/cycle/cache counters. No config file; wrap its JSON."
+  },
+  {
+   "name": "tokei",
+   "repo": "https://github.com/XAMPPRocky/tokei",
+   "what_it_replaces": [
+    "cloc",
+    "sloccount"
+   ],
+   "one_line": "Very fast code-line counter with per-language totals and JSON/YAML/CBOR output that can be re-ingested.",
+   "language": "Rust",
+   "licence": "MIT OR Apache-2.0",
+   "stars_approx": "15k",
+   "last_activity": "2026-09 (shields 'september')",
+   "platforms": [
+    "Linux",
+    "macOS",
+    "Windows",
+    "BSD"
+   ],
+   "structured_output": "yes",
+   "config_file": "yes",
+   "class_level": "core",
+   "why": "Pipeline-native counter: --output json/yaml/cbor and --input merge, tokei.toml/.tokeirc ignores. Slower cadence than scc but still the cargo-ci default."
+  },
+  {
+   "name": "scc",
+   "repo": "https://github.com/boyter/scc",
+   "what_it_replaces": [
+    "cloc",
+    "sloccount",
+    "tokei (when complexity/COCOMO needed)"
+   ],
+   "one_line": "Go code counter adding complexity estimates, COCOMO, git-aware reports and many output formats.",
+   "language": "Go",
+   "licence": "MIT",
+   "stars_approx": "9k",
+   "last_activity": "2026-12 (shields 'last friday')",
+   "platforms": [
+    "Linux",
+    "macOS",
+    "Windows",
+    "FreeBSD"
+   ],
+   "structured_output": "yes",
+   "config_file": "yes",
+   "class_level": "solid",
+   "why": "Fastest-moving counter (v4.2, git-insight reports, LOCOMO); --format json/csv/sql/openmetrics, global .sccconfig + project config. Ignores file-writing flags from config - sane default."
+  },
+  {
+   "name": "lsof",
+   "repo": "https://github.com/lsof-org/lsof",
+   "what_it_replaces": [
+    "itself (foundation)",
+    "fuser",
+    "ss/lsof one-liners for port triage"
+   ],
+   "one_line": "Open-files/port-to-process mapper, now with JSON (-J) and JSON Lines (-j) output alongside -F field mode.",
+   "language": "C",
+   "licence": "custom lsof licence (BSD-style; GitHub cannot map it to an SPDX id)",
+   "stars_approx": "581",
+   "last_activity": "2026-12 (shields 'last wednesday')",
+   "platforms": [
+    "Linux",
+    "macOS",
+    "FreeBSD",
+    "Solaris",
+    "AIX",
+    "HP-UX"
+   ],
+   "structured_output": "yes",
+   "config_file": "no",
+   "class_level": "core",
+   "why": "Port->PID ground truth and the biggest recent schema win: current man page/releases document -J (JSON) and -j (JSON Lines), field-selectable like -F. Needs privileges for other users' sockets; no config."
+  },
+  {
+   "name": "pik",
+   "repo": "https://github.com/jacek-kurlit/pik",
+   "what_it_replaces": [
+    "pkill",
+    "killall",
+    "fkill (interactive)"
+   ],
+   "one_line": "Process Interactive Kill: fuzzy-search processes in a TUI then send a chosen signal - 'pkill but interactive'.",
+   "language": "Rust",
+   "licence": "MIT",
+   "stars_approx": "593",
+   "last_activity": "2026-09 (shields 'september')",
+   "platforms": [
+    "Linux (macOS/Windows untested per README)"
+   ],
+   "structured_output": "no",
+   "config_file": "yes",
+   "class_level": "niche",
+   "why": "Right modern-UX idea for the pkill gap (fuzzy search, signal picker, config file) but 593 stars and Linux-tested only, no JSON. Emulate the verb; revisit past 1k with macOS testing."
+  },
+  {
+   "name": "pueue",
+   "repo": "https://github.com/Nukesor/pueue",
+   "what_it_replaces": [
+    "nohup/& job juggling",
+    "at",
+    "parallel shell scripts",
+    "home-grown task queues"
+   ],
+   "one_line": "Daemon-backed queue for shell commands: groups, dependencies, stashing, pause/kill, restart, callback hooks, status/log as JSON.",
+   "language": "Rust",
+   "licence": "Apache-2.0",
+   "stars_approx": "6.5k",
+   "last_activity": "2026-11 (shields 'november')",
+   "platforms": [
+    "Linux",
+    "macOS",
+    "Windows"
+   ],
+   "structured_output": "yes",
+   "config_file": "yes",
+   "class_level": "solid",
+   "why": "Only adopted local task queue with an API: JSON status/log, wait verb, groups, dependencies, pueue.yml, TUI. It is the write side (queue state lives in its daemon) - wrap, don't emulate."
+  },
+  {
+   "name": "just",
+   "repo": "https://github.com/casey/just",
+   "what_it_replaces": [
+    "make",
+    "shell script collections",
+    "taskfile runners"
+   ],
+   "one_line": "Command runner that turns a justfile of recipes into a discoverable, argument-aware task interface.",
+   "language": "Rust",
+   "licence": "CC0-1.0",
+   "stars_approx": "37k",
+   "last_activity": "2026-12-20 (shields 'today')",
+   "platforms": [
+    "Linux",
+    "macOS",
+    "Windows"
+   ],
+   "structured_output": "yes",
+   "config_file": "no",
+   "class_level": "core",
+   "why": "Most-starred tool in the cluster and the class standard for project verbs; `--dump --dump-format json` exposes recipes/params as data without evaluating bodies. No config file: justfile is the config."
+  },
+  {
+   "name": "systemctl-tui",
+   "repo": "https://github.com/rgwood/systemctl-tui",
+   "what_it_replaces": [
+    "systemctl/journalctl interactive triage"
+   ],
+   "one_line": "Fast TUI for systemd: browse units, filter by status, view logs, start/stop/restart, manage remote hosts over SSH.",
+   "language": "Rust",
+   "licence": "MIT",
+   "stars_approx": "2.1k",
+   "last_activity": "2026-12 (shields 'last wednesday')",
+   "platforms": [
+    "Linux (systemd only)"
+   ],
+   "structured_output": "no",
+   "config_file": "no",
+   "class_level": "solid",
+   "why": "Best adopted systemd TUI plus SSH remote via systemd-stdio-bridge, but no JSON and no launchd twin: use systemctl --output=json and parse launchctl natively. Display-only."
+  },
+  {
+   "name": "watchexec",
+   "repo": "https://github.com/watchexec/watchexec",
+   "what_it_replaces": [
+    "entr",
+    "nodemon",
+    "inotify loops"
+   ],
+   "one_line": "Re-runs commands on filesystem changes with glob filters, debounce, process groups and signal handling; also a library and an event-printing mode.",
+   "language": "Rust",
+   "licence": "Apache-2.0",
+   "stars_approx": "7.4k",
+   "last_activity": "2026-12 (shields 'last tuesday')",
+   "platforms": [
+    "Linux",
+    "macOS",
+    "Windows"
+   ],
+   "structured_output": "no",
+   "config_file": "no",
+   "class_level": "solid",
+   "why": "Class standard watcher (entr is the minimal Unix alternative), cross-platform, library-backed. Event lines only, no schema, no config file; a trigger verb, not an observation node."
+  }
+ ],
+ "machine_readable_output": {
+  "native_json_or_schema": [
+   {
+    "tool": "procs",
+    "command": "procs --json",
+    "shape": "array of process objects; flag is in the CLI (src/opt.rs) but absent from README - verify with procs --help"
+   },
+   {
+    "tool": "glances",
+    "command": "glances --stdout-json ; glances -w (REST /api/4/*)",
+    "shape": "one JSON object per refresh, or HTTP JSON"
+   },
+   {
+    "tool": "macmon",
+    "command": "macmon pipe [-s N] ; macmon serve (GET /json) ; /metrics",
+    "shape": "JSON per sample; Prometheus text on /metrics"
+   },
+   {
+    "tool": "fastfetch",
+    "command": "fastfetch -s <module> --format json",
+    "shape": "module-keyed JSON of detected facts"
+   },
+   {
+    "tool": "inxi",
+    "command": "inxi -j ; inxi --output json --output-file print",
+    "shape": "single nested JSON document"
+   },
+   {
+    "tool": "ncdu",
+    "command": "ncdu -o out.json (export) / -f in.json (import) ; -O binary export",
+    "shape": "ncdu JSON tree (interchange format also read by gdu)"
+   },
+   {
+    "tool": "dust",
+    "command": "dust -j",
+    "shape": "JSON tree of directories"
+   },
+   {
+    "tool": "duf",
+    "command": "duf --json",
+    "shape": "JSON array of mount records"
+   },
+   {
+    "tool": "gdu",
+    "command": "gdu -o out.json ; --db file.sqlite",
+    "shape": "ncdu-compatible JSON export, or SQLite/Badger store"
+   },
+   {
+    "tool": "trippy",
+    "command": "trip --mode json ; --mode stream ; --mode csv|markdown|dot|chrome",
+    "shape": "per-hop report object, or continuous stream"
+   },
+   {
+    "tool": "hyperfine",
+    "command": "hyperfine --export-json out.json (--export-csv, --export-markdown)",
+    "shape": "runs[] with times, CPU time, cycles, instructions, cache counters"
+   },
+   {
+    "tool": "tokei",
+    "command": "tokei --output json|yaml|cbor ; --input stats.json",
+    "shape": "per-language stats object; round-trippable"
+   },
+   {
+    "tool": "scc",
+    "command": "scc --format json (json2, csv, csv-stream, sql, sql-insert, openmetrics, html)",
+    "shape": "language/file counts with complexity and COCOMO"
+   },
+   {
+    "tool": "lsof",
+    "command": "lsof -J (JSON) ; lsof -j (JSON Lines) ; lsof -F<fields> (legacy field mode)",
+    "shape": "processes[] each with files[]; field selection same as -F"
+   },
+   {
+    "tool": "pueue",
+    "command": "pueue status --json ; pueue log --json",
+    "shape": "task/group records"
+   },
+   {
+    "tool": "just",
+    "command": "just --dump --dump-format json",
+    "shape": "recipes, parameters, settings; does not evaluate bodies or backticks"
+   }
+  ],
+  "partial_or_text_only": [
+   {
+    "tool": "bandwhich",
+    "command": "bandwhich -r",
+    "note": "raw text tables only; no JSON"
+   },
+   {
+    "tool": "xh",
+    "command": "xh -p b / -p h",
+    "note": "body/headers only; no metadata schema"
+   },
+   {
+    "tool": "btop",
+    "command": "none",
+    "note": "TUI-only; themes and btop.conf but no export"
+   },
+   {
+    "tool": "bottom",
+    "command": "none",
+    "note": "TUI-only"
+   },
+   {
+    "tool": "gping",
+    "command": "none",
+    "note": "graph only"
+   },
+   {
+    "tool": "termshark",
+    "command": "none",
+    "note": "TUI over tshark; use tshark -T json/ek for data"
+   },
+   {
+    "tool": "watchexec",
+    "command": "--only-emit-events",
+    "note": "event lines, not a schema"
+   },
+   {
+    "tool": "systemctl-tui",
+    "command": "none",
+    "note": "use systemctl --output=json and journalctl -o json natively"
+   },
+   {
+    "tool": "pik",
+    "command": "none",
+    "note": "interactive only"
+   }
+  ],
+  "verdict": "Of 25, 16 emit a real schema today (procs, glances, macmon, fastfetch, inxi, ncdu, dust, duf, gdu, trippy, hyperfine, tokei, scc, lsof, pueue, just). 1 is partial (bandwhich -r), 8 are text-only (btop, bottom, gping, xh, termshark, watchexec, systemctl-tui, pik). A wrapper should paste-through JSON for the 16 and pass human output verbatim only for display-only panels; for the 8, either emulate the verb natively or parse text as best-effort. lsof and procs are the two surprises: both have schema support that the README/man-page reader would miss (lsof -J/-j is new; procs --json is in the binary)."
+ },
+ "emulation_candidates": [
+  {
+   "verb": "process list",
+   "why": "The graph already owns the process table; btop/bottom/htop are renderers, and procs --json is a reference for column semantics (ports, container, read/write rate).",
+   "preferred": "native OS APIs (/proc, proc_pidinfo), schema modelled on procs --json"
+  },
+  {
+   "verb": "kill / signal by name",
+   "why": "pik is 593 stars and Linux-only-tested; pkill is text-only. The lookup+signal is three syscalls.",
+   "preferred": "emulate; keep procs --json as the candidate matcher"
+  },
+  {
+   "verb": "disk usage tree",
+   "why": "ncdu/dust/gdu all just walk and aggregate; the graph wants its own node identity and walk cache.",
+   "preferred": "emulate the walk; accept ncdu JSON/binary (-o/-O) only for import/export compat"
+  },
+  {
+   "verb": "mounts / free space",
+   "why": "duf --json is a thin wrapper over getmntent/getfsstat; trivial to own.",
+   "preferred": "emulate; use duf --json as schema reference"
+  },
+  {
+   "verb": "per-process bandwidth",
+   "why": "bandwhich has no JSON and needs socket->PID mapping that the graph needs anyway (process<->connection edges).",
+   "preferred": "emulate (netstat_pcb_info/INET_DIAG), keep bandwhich as the cross-check"
+  },
+  {
+   "verb": "ping latency series",
+   "why": "gping emits no data; ICMP echo timing is simple and the graph can stamp its own series.",
+   "preferred": "emulate"
+  },
+  {
+   "verb": "launchd unit listing",
+   "why": "No modern TUI covers launchd; launchctl prints text (list/print), systemctl-tui is Linux-only. This is the clearest gap.",
+   "preferred": "emulate by parsing launchctl output / plists for the unit node"
+  },
+  {
+   "verb": "interface counters",
+   "why": "iftop/nload/nethogs family were not promoted (text-only, stale UX); counters come from getifaddrs/sysctl directly.",
+   "preferred": "emulate"
+  }
+ ],
+ "wrapping_candidates": [
+  {
+   "tool": "trippy --mode json",
+   "why": "Per-hop MTR statistics are expensive to reimplement (raw sockets, per-hop probes, statistics)."
+  },
+  {
+   "tool": "hyperfine --export-json",
+   "why": "Benchmark semantics (warmup, outliers, shell, CPU counters) are the value; wrapping is the point."
+  },
+  {
+   "tool": "pueue status --json",
+   "why": "Queue state lives in the daemon; a graph node should mirror the daemon, not reimplement scheduling."
+  },
+  {
+   "tool": "just --dump --dump-format json",
+   "why": "Justfile parsing is the tool's job; the JSON dump is the contract."
+  },
+  {
+   "tool": "inxi -j / fastfetch --format json",
+   "why": "Vendor/hardware fact extraction is deep and version-churned; cache and wrap."
+  },
+  {
+   "tool": "lsof -J",
+   "why": "Port->PID mapping needs privileges and OS-specific socket tables; the new JSON mode removes the regex tax."
+  },
+  {
+   "tool": "macmon pipe",
+   "why": "IOReport/power sampling on Apple Silicon is undocumented; pipe JSON + /metrics is the interface."
+  },
+  {
+   "tool": "scc --format json / tokei --output json",
+   "why": "Language detection tables and git-insight reports are not worth reimplementing."
+  },
+  {
+   "tool": "systemctl --output=json / journalctl -o json",
+   "why": "Native systemd output is already structured on Linux - wrap the systemd source, not systemctl-tui."
+  }
+ ],
+ "newcomers_2024_2026": [
+  {
+   "name": "macmon",
+   "when": "2024",
+   "status": "adopted (2.2k), daily commits",
+   "note": "Replaces asitop's powermetrics/sudo model; JSON+Prometheus by default."
+  },
+  {
+   "name": "pik",
+   "when": "v1.0 in 2024",
+   "status": "pre-adoption (593)",
+   "note": "Modern UX for the pkill gap, Linux-tested only."
+  },
+  {
+   "name": "lsof JSON modes (-J, -j)",
+   "when": "2025-2026 releases",
+   "status": "shipped in the foundational tool",
+   "note": "Biggest schema win in the class; field-selectable like -F."
+  },
+  {
+   "name": "ncdu Zig branch (2.6+ binary export, 2.9.2 Oct 2025)",
+   "when": "2024-2026",
+   "status": "shipped",
+   "note": "Memory-bounded compressed export; C 1.x kept as LTS."
+  },
+  {
+   "name": "scc v4 git-insight + LOCOMO",
+   "when": "2025-2026",
+   "status": "adopted (9k), weekly commits",
+   "note": "Hotspots, author timeline, LLM-cost estimates; JSON for every report."
+  },
+  {
+   "name": "htop-win / pstop / xtop",
+   "when": "2025-2026",
+   "status": "not class-level (<50 stars seen)",
+   "note": "Rust htop clones for Windows or btop look-alikes; watch them, do not depend."
+  }
+ ],
+ "class_principles": [
+  "Active is judged on upstream, not on the mirror you land on: inxi's GitHub repo is stale since 2023 while Codeberg shipped 3.3.41 in 2026; ncdu has no GitHub repo at all.",
+  "Schema beats stars: procs (6.3k, --json) and lsof (581, -J/-j) are more valuable to a graph than 34k-star glances only because of output contract; check --help/man, not just READMEs.",
+  "The TUI monitors are display layers, not data sources: btop, bottom, gping, termshark, systemctl-tui, pik, watchexec emit no schema - never scrape them.",
+  "Config-as-data is the class marker: btop.conf, bottom.toml, procs.toml, glances.conf, inxi.conf, ncdu/config, gdu.yaml, trippy.toml, termshark.toml, fastfetch config.jsonc, tokei.toml, sccconfig, pueue.yml, justfile. The flags-only tools (dust, duf, gping, bandwhich, hyperfine, xh, lsof, watchexec, systemctl-tui, macmon) are consistent, not incomplete.",
+  "Language centre of gravity: Rust (17 of 25) then Go (4), C/C++ (3). Single static binaries and brew/apt/cargo/scoop packaging are the norm; Python (glances) and Perl (inxi) are the exceptions and both pay in startup cost.",
+  "Licence split: MIT/Apache-2.0 dominate; copyleft only in glances (LGPL-3.0), inxi (GPL-3.0) and lsof (custom BSD-like). Emulating a copyleft tool's behaviour is fine; embedding its code is not.",
+  "Platform reality for a system graph: macOS has no systemd-tui equivalent and no Apple Silicon power data except macmon/asitop; Linux lacks macmon. trippy/gping/watchexec/just are the only truly uniform four-way tools.",
+  "Cross-platform adoption is uneven: htop-family is Windows-poor (bottom and procs are the only native Windows process monitors here); duf/fastfetch cover Windows for disk/system facts.",
+  "Naming is unstable in this class (repologies: ncdu->ncdu2, gping, btm, dust vs du-du, trip vs trippy). Resolve binaries by command name and repo by upstream, not by marketing names.",
+  "Staleness risk is real: neofetch archived (fastfetch took over), termshark last commit 2022, bandwhich cadence dropped to months - a graph should record tool version and degrade to emulation."
+ ],
+ "design_notes": [
+  "Node mapping: static/system -> inxi -j or fastfetch --format json (cache); processes -> procs --json or native APIs; disks -> duf --json for mounts + ncdu -o/-O for trees; interfaces -> native counters, trippy --mode json for paths, bandwhich only as cross-check; power -> macmon pipe (Apple Silicon); units -> systemctl --output=json (Linux); tasks -> just --dump --dump-format json; queue -> pueue status --json; benchmarks -> hyperfine --export-json.",
+  "Use the flag, not the screen: invoke the JSON mode directly (procs --json, duf --json, lsof -J) and never render a TUI in a pipe - TTY detection changes btop/bottom/ncdu behaviour when stdout is not a terminal.",
+  "Three-tier adapter contract: schema-native -> typed adapter; partial (bandwhich -r, xh -p) -> best-effort parser for display only; text-only (btop, bottom, gping, termshark, systemctl-tui, watchexec, pik) -> never parse, emulate or omit.",
+  "Emulate the verbs listed above; the strongest cases are process list/kill, disk walk, mounts, per-process bandwidth, ping, launchd units, interface counters. Anything with a schema stays a wrapper - reimplementing trippy hop stats or hyperfine's measurement loop is a trap.",
+  "launchd is the class gap: no modern TUI (systemctl-tui is systemd-only, lazydocker is Docker-only) and launchctl has no JSON. Plan a native launchd reader (launchctl list/print, plist parsing) rather than waiting.",
+  "Privileges: bandwhich needs setcap/root for other users' traffic, lsof needs root for others' sockets, trippy needs raw sockets or grouped caps. Make elevated probes optional and degrade to 'partial'.",
+  "Cost and freshness: inxi is slowest (Perl + subprocess fans), glances heavy (Python), ncdu -O memory-bounded vs -o unbounded. Poll fast facts (procs, duf) at seconds, slow facts (inxi, fastfetch, scc) on change or minutes, and store tool version with each capture.",
+  "Output hygiene: hyperfine/scc embed absolute paths and timings - normalise to node ids; lsof -J filenames may be non-UTF-8 (decode with surrogateescape); bandwhich defaults to bin-bytes (--unit-family).",
+  "Config interop: reuse the tool's own config as the graph's preset (btop.conf, bottom.toml, procs.toml, trippy.toml, pueue.yml); for flags-only tools keep a graph-side preset map.",
+  "Benchmarking is a job, not a node: run hyperfine under pueue (or your queue), keep --export-json as artifact, label samples host+version; cycles/instructions are Linux-only in hyperfine.",
+  "macOS: macmon needs no sudo (unlike asitop) but is Apple Silicon only and reports null temps in VMs; procs and lsof cover process/port triage; duf and ncdu both support macOS.",
+  "Scope guard: xh, just, pueue, watchexec and systemctl-tui are verbs (request, run, queue, watch, control), not observations - keep them out of monitor node types and expose them as invocable actions.",
+  "Don't promote pre-adoption newcomers (htop-win, pstop, xtop, gander: single-digit to low-hundreds stars). macmon and pik are the only 2024+ entries clearing the bar; revisit pik past 1k with macOS tests."
+ ]
+}

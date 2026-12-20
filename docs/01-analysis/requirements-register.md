@@ -34,12 +34,12 @@ priority signals are quoted where they drove the ranking.
 
 | ID | Non-goal | Why |
 |---|---|---|
-| NG1 | Kernel module, FUSE filesystem, or anything requiring a kernel extension | T2 says "in systems level sense"; a userspace process reading the same sources is what he described |
-| NG2 | Package manager or installer | T6: leverage brew/apt/nix, do not replace them |
-| NG3 | General-purpose scripting or a bash replacement | T4 asks for a manipulation grammar, not a language |
+| NG1 | Kernel module, FUSE filesystem, or anything requiring a kernel extension — **for now** | T2 says "in systems level sense"; a userspace process reading the same sources is what he described. Amended C1: non-goal but *not a closed door* — the resolver and change-source seams stay open (D28) |
+| NG2 | Package manager or installer | T6: leverage brew/apt/nix, do not replace them. Amended C2: a *declared default target set* (any system + nix) exists, with capability-detected fallbacks |
+| NG3 | A POSIX-complete shell replacement — **reversed C3** | C3: a general scripting language is first-class, as are scripts/functions/evaluated expressions; only POSIX compliance is out. See §10, R31, D23 |
 | NG4 | Cloud service, telemetry, remote index | NFR7; the corpus is local config |
-| NG5 | Running a large (multi-GB) model at runtime | T7 explicit refusal |
-| NG6 | Multi-user / multi-tenant daemon | T5 "per-user/and per-agent"; per-user process, per-user state |
+| NG5 | Running a large (multi-GB) model at runtime | T7 explicit refusal. Amended C14: a `full` tier is permitted, a `lite` tier (≤300 MB) is the fallback |
+| NG6 | Multi-user / multi-tenant daemon — **revised C4** | v0.1: per-user process. C4: one daemon **per machine** with a session per user; cross-machine multi-tenancy and any cross-user visibility remain out (D21) |
 
 ---
 
@@ -77,6 +77,19 @@ priority signals are quoted where they drove the ranking.
 | R28 | Expression surface: intuitive, dotted-hierarchy-first, low-friction, extensible | T4 | user | P0 |
 | R29 | Ephemeral fallback: a missing tool may be resolved via `nix run nixpkgs#<tool>` when Nix is present | T6 (reply) | adopted | P2 |
 | R30 | Model selection: jina *code* embedding family preferred | T8 | user | P1 |
+| R31 | General scripting language is first-class: expressions, functions, control flow, scripts; user functions are nodes | C3 | user | P0 |
+| R32 | Postfix application (`v.sort`, `v.sort(args)`) ≡ pipe; composition in any order | C9 | user | P1 |
+| R33 | Typed switch schemas and help as data; arguments validated by type (`ExistingPath` vs `CreatablePath` …) | C10 | user | P0 |
+| R34 | Math, units (size/duration/percent), regex as first-class values | C11 | user | P0 |
+| R35 | Layered configuration: `@layer`/`@layers`, declarations constrain, layer-pair table global | C6 | user | P0 |
+| R36 | Per-component consolidation: `comp.<name>` gathers all surfaces; `@component` facet; recipes | C7 | user | P0 |
+| R37 | Session context: `ctx.cwd`, `ctx.aliases`, `ctx.history`; imports; deterministic relative resolution | C8 | user | P0 |
+| R38 | Format read coverage is a registry incl. JSONL and XML | C12 | user | P1 |
+| R39 | Domains are a registry; `dev` and `lib` named as phase-2 | C13 | user | P2 |
+| R40 | One daemon per machine; sessions per user; kernel-verified identity; no cross-user visibility | C4 | user | P1 |
+| R41 | Two model tiers: `full` (best jina, unbounded) and `lite` (≤ 300 MB) | C14 | user | P1 |
+| R42 | Shell-compatibility levels L0–L3 declared, L0–L1 committed | C3 | user | P2 |
+| R43 | Component surfaces carry `surface_kind`; membership not inferred from one directory | C15 + C7 | user | P1 |
 
 ## Non-functional requirements
 
@@ -94,6 +107,10 @@ priority signals are quoted where they drove the ranking.
 | NFR10 | Write safety: never corrupt a config; refuse rather than guess; every write re-read and verified | T3, T4 | user/spec | P0 |
 | NFR11 | Bounded work: enumeration is depth/entry limited; no unbounded recursive scan of `$HOME` | spec | spec | P0 |
 | NFR12 | Determinism: same query + same epoch → same answer; ordering of results is specified, not accidental | T5 (non-determinism complaint) | spec | P1 |
+| NFR13 | No per-item round trip for value ops over large sets (stream pages of 500; 100k filter ≤ 100 ms at endpoint) | C5 | user | P1 |
+| NFR14 | `lite` model tier ≤ 300 MB RSS, ≤ 300 MB disk | C14 | user | P1 |
+| NFR15 | Session isolation: uid A cannot see uid B's files or index | C4 | user | P0 |
+| NFR16 | Support matrix is declared and CI-run; anything outside "works if it works" | C2 | user | P1 |
 
 ---
 
@@ -142,3 +159,24 @@ Full rationale in the spec's §14. Status `pending` means the user has not yet c
 | Q12 | TUI scope: full-screen 3-pane at v0.1 or REPL first? | REPL first, TUI at P1 |
 | Q13 | At what `semantic_coverage` does recall say "semantic not ready" instead of answering? | 60% of tier-2 nodes, configurable |
 | Q14 | Does the daemon embed `/etc` by default, or only on request? | read lazily; embed only on request |
+| Q15 | How many components get an authored recipe in the seed? | top ~150 by install popularity + every shell/editor/multiplexer |
+| Q16 | Which shell-compatibility level is the v1 promise? | L1; L2 roadmap, L3 not promised |
+| Q17 | Which model tier is the default when the machine could run either? | `full` on ≥16 GB RAM with the model cached, else `lite` |
+| Q18 | Does `machine` mode ship in v1 or after `personal`? | `personal` first; `machine` paths built at M6, not default |
+
+---
+
+## Decisions added in v0.2 (review round 1)
+
+| ID | Decision | Status |
+|---|---|---|
+| D21 | One machine daemon (unprivileged `_codex`) with broker + T0 cache/index; light per-user session workers; `personal` mode collapses both | pending |
+| D22 | Source ops in the worker, value ops and display at the endpoint; one `codex-lang` in both; streams of 500 | pending |
+| D23 | Native language (own AST/evaluator, functions as nodes); supersedes D2 | pending |
+| D24 | Layer model + single layer-pair table; declarations constrain; writes name their layer | pending |
+| D25 | Components = facet + recipe + convention + package list, computed view | pending |
+| D26 | Switch schemas from recipe → parsed help → bounded learning; untyped stays `Str` | pending |
+| D27 | Model tiers `full`/`lite`, separate namespaces; lite ≤ 300 MB | pending |
+| D28 | NG1 seam: `MountResolver`/`ChangeSource` object-safe for a future kernel/FUSE projection | pending |
+| D29 | Provider defaults from the C15 survey; output class (schema/partial/display) decides the wrapper; TUIs never parsed, preview flags pinned | pending |
+| D30 | Carapace specs (~1000 commands) imported as an additional switch-schema source | pending |
