@@ -117,6 +117,58 @@ passing are worth flagging at the outset: the `codex` crate name on crates.io is
 | V77 | `sysinfo` 0.40.5 covers per-core, NET_RT_IFLIST2, IOAccelerator `Device Utilization %`; gaps: memory pressure, per-process disk, GPU memory; `battery` and `heim` stale | verified | metric annex §3 | §15.14 source choice |
 | V78 | Ring arithmetic: `u8` percent → 960 B for 8×120, 19.2 KB for 64×300 | verified (arithmetic) | metric annex §4 | §15.14 |
 
+## E — Depth, gradients, tabs and the mouse (round 4, 2026-12-20)
+
+Annex: `depth-and-mouse.md`. Method: published crates (ratatui 0.29.0 / 0.30.2, ratatui-core 0.1.2,
+crossterm 0.28.1 / 0.29.0) downloaded from static.crates.io and grepped; tmux 3.8a man/CHANGES/options-table.c;
+terminals' own source; Textual / Neovim / Helix / fzf-lua docs and source; host probes (`tmux capture-pane -e`,
+`tmux show-options -gw`, iTerm2 binary strings); arithmetic done here. Web support tables of unknown
+provenance (terminfo.dev, ansicode) were seen but not relied on.
+
+| ID | Claim | Verdict | Evidence | Source | Implication |
+|---|---|---|---|---|---|
+| V79 | SGR 2 (faint) exists and, where implemented, dims the foreground only | verified | xterm ctlseqs: `Ps = 2 ⇒ Faint, decreased intensity`; kitty changelog 0.10.0 (2018-05-21) "make text blend into the background"; Alacritty `Attr::Dim → Flags::DIM`, `DIM_FACTOR = 0.66`, indexed colours use a dim palette; Ghostty `sgr.zig: 2 => .faint`, reset-bold clears faint; WezTerm `Sgr::Intensity → Intensity::Half`; iTerm2 binary strings `VT100GraphicRenditionExecuteSGR`, `dimmedTextColor:`; tmux 3.8a probe: `capture-pane -e` re-emits `ESC[2m`, style attribute `dim` and `dim=percentage` | xterm ctlseqs · kitty CHANGES · alacritty `display/color.rs` · ghostty `src/terminal/sgr.zig`, `style.zig` · wezterm `term/.../terminalstate/mod.rs` · iTerm.app strings · tmux(1) | **⟂** SGR 2 cannot dim a workspace (backgrounds untouched, darkens toward black, lost on unsupported terminals) — blend colours instead |
+| V80 | macOS Terminal.app supports SGR 2 | unverified | no Apple source; not installed evidence of rendering; assume unsupported | — | degrade: no reliance on dim anywhere |
+| V81 | SGR 22 resets bold as well as faint | verified | xterm ctlseqs: `Ps = 2 2 ⇒ Normal (neither bold nor faint), ECMA-48 3rd` | xterm ctlseqs | never clear dim in isolation |
+| V82 | ratatui and crossterm expose dim; neither has colour mixing, blending or a gradient type | verified | `Modifier::DIM` (ratatui 0.29.0 style.rs, ratatui-core 0.1.2 style.rs bit `0b…0010`); crossterm 0.29 `Attribute::Dim = 2`, `NormalIntensity = 22`; grep for `mix`, `blend`, `Gradient` in both crates: none; `style::palette` = `material`, `tailwind` only | crates.io `.crate`s 2026-06-19 | mix/gradient is our code (§6a of annex) |
+| V83 | Terminals have no per-cell alpha | verified | SGR has no alpha code; translucency is a window setting; Textual docs: "terminals are not capable of true opacity" | xterm ctlseqs · textual `styles/opacity.md` | "transparency" = pre-blended colour |
+| V84 | OSC 4 / 10 / 11 / 12 set or query palette entries, fg, bg, cursor | verified | xterm ctlseqs: `?` replies `OSC 1x ; rgb:rrrr/gggg/bbbb ST`; OSC 4 `Ps = 4 ; c ; spec` | xterm ctlseqs | probe bg via OSC 11 with timeout |
+| V85 | Which terminals answer OSC 11 | verified with conflict | termbg 0.6.2 README verified list includes Alacritty, kitty, iTerm2, macOS Terminal, tmux, xterm, VS Code; unsupported: Windows Terminal, PuTTY, ConEmu, QTerminal. joshka.net/qwertty (captured 2026-07-12) shows OSC 10/11 query replies for alacritty, foot, kitty, wezterm, xterm and **none for tmux** | dalance/termbg README · joshka.net/qwertty/osc.html | timeout is the contract; tmux may swallow the reply; filter reply bytes from the key stream |
+| V86 | DECRQSS (`DCS $ q m ST`) can report SGR state | verified, not usable | xterm ctlseqs lists it; crossterm parses no DCS replies; ratatui has no API | xterm ctlseqs | skip |
+| V87 | Textual dims behind a modal by blending 60 % toward `$background`; ANSI mode opts out | verified | `ModalScreen` docstring "default styling of a modal screen will dim the screen underneath"; `background: $background 60%`; `&:ansi { background: transparent }` | textual `src/textual/screen.py` | α = 0.55 chosen, close to 0.60 |
+| V88 | Textual tabs: inactive 50 % fg, active full; ANSI uses `dim`/bold; 10 % underline bar | verified | `Tab { color: $foreground 50% }`, `&:ansi { text-style: dim; &.-active { text-style: not dim bold } }`; `Underline .underline--bar { background: $foreground 10% }` | textual `src/textual/widgets/_tabs.py` | inactive SGR 2 only in 16-colour |
+| V89 | Neovim: `winblend`, `winborder = "shadow"`, `NormalNC` | verified (option text); shadow drawing UNVERIFIED | `winblend` "pseudo-transparency for a floating window … 0-30 typically most useful … Works best with RGB colors"; `winborder`: `"shadow": Drop shadow effect, by blending with the background`; `hl-NormalNC` "Normal text in non-current windows"; `hl-FloatShadow` | neovim `runtime/doc/options.txt`, `syntax.txt` | shadow = blended cells, precedent |
+| V90 | fzf-lua dims Neovim's background with a winblend float, default 60 | verified | `winopts.backdrop = 60`; backdrop: `winhl = "Normal:"..hls.backdrop`, `winblend = backdrop`; returns early if Normal bg unset or backdrop > 99 | fzf-lua `lua/fzf-lua/win/backdrop.lua`, `defaults.lua` | works only with truecolor-ish themes |
+| V91 | tmux 3.8a has floating panes, a modal pane, click-outside close, mouse drag-resize; no dim option | verified | tmux.1: `new-pane -F`, `-O` "creates a modal pane … always the active pane and prevents interaction", `-C` "closed when the mouse is clicked outside it", `-M` "resized to follow the mouse drag"; `resize-pane -M` "begins mouse resizing"; probe: `show-options -gw` has no float/dim option | tmux 3.8a man, CHANGES, host probe | overlay without dim is the norm; we add the scrim |
+| V92 | Helix: bufferline active buffer is underlined; mouse off by default | partly-true | themes docs `ui.bufferline.active`; discussion #7437 "remove the bufferline underline from the active buffer"; `mouse = false` in configuration.md. Default theme source not read | helix docs · discussion #7437 | supports "underline is not enough alone" |
+| V93 | zellij dims nothing behind floating panes; active tab is a filled ribbon | partly-true (absence) | `tab_ribbon.rs`: active tab `ribbon.selected()`, hover fill, muted sessions `unbold` + `italic`; `tab_marker.rs`: glyph markers `✗`, `>`, `⊘` | zellij `default-plugins/bars/src/tab_*.rs` | — |
+| V94 | lipgloss v2 has `Blend1D`/`Blend2D` in CIELAB, no `Gradient`; ratatui has no gradient helper, only an example | verified | `blending.go` in lipgloss v2.1.1; v1.1.0 has none; grep of ratatui 0.30.2 / ratatui-core 0.1.2 for `gradient`: none | proxy.golang.org module zips · crates | write our own per-cell ramp |
+| V95 | Gradient arithmetic | verified (arithmetic) | `#181825→#1e1e2e` over 200 cells: 16 distinct colours, longest flat run 22 cells, ΔE76 3.7; `#2a2a3d→` 60 cells: 26 distinct, run 4, ΔE 6.1; `#313244→` 40 cells: 40 distinct, run 1, ΔE 9.5; 256-colour nearest for the first ramp = indices 234 and 235; 240 KB per 200×60 full repaint at 19 B SGR | own computation, 2026-12-20 | rule: ΔE ≥ 8 and ≤ 40 cells, else flat |
+| V96 | Mouse protocols and crossterm's behaviour | verified | xterm ctlseqs: 1000/1002/1003/1005/1006/1015/1016, Cb bits, wheel 64/65, 1015 "not recommended"; crossterm 0.29 `EnableMouseCapture` emits `?1000h?1002h?1003h?1015h?1006h`; parse.rs handles normal, rxvt, SGR and subtracts 1 (0-based); `MouseEventKind` variants; ratatui-core `Rect::contains(Position)` | xterm ctlseqs · crossterm 0.29 `src/event.rs`, `sys/unix/parse.rs` · ratatui-core | enable only 1000+1002+1006; click on release |
+| V97 | Material 3 elevation is tonal (or shadow), with few levels | verified | "Elevation can be shown as tonal surface colors or shadows"; "Tokens have no shadows or color"; "Stick to using a small amount of elevation levels"; shadows "only when required" | m3.material.io/styles/elevation (2026-12-20) | depth = surface tone + scrim |
+| V98 | Interaction precedents: click focuses, click-outside closes, drag resizes | verified | Textual input guide: MouseDown → MouseUp → Click; clicking a log focuses it. tmux `-C` / `-M`; lazygit `mouseEvents: true`, alt/shift-click "leaves the focus and the selection where they are"; Helix `mouse = true` | textual docs · tmux man · lazygit `docs/Config.md` | §6c table |
+
+---
+
+## F — Fonts and themes (round 4, 2026-12-20)
+
+Annex: `fonts-and-themes.md`. Method: GitHub API figures and release assets read on 2026-12-20;
+licence files in each project; terminal documentation for fallback behaviour.
+
+| ID | Claim | Verdict | Evidence | Source | Implication |
+|---|---|---|---|---|---|
+| V99 | Nerd Fonts v3.5.1 (2026-08-21) is current; patches 13 icon sets; two sets (Codicons, Font Awesome) are CC BY 4.0 and need attribution | verified | nerd-fonts releases, SymbolsOnly README | nerd-fonts | §15.18.1: About screen carries the CC BY line |
+| V100 | Symbols Only is the official fallback: `NerdFontsSymbolsOnly.zip` 3.06 MB; `SymbolsNerdFontMono-Regular.ttf` 2,610,012 B; fonts OFL 1.1, scripts MIT | verified | repo tree, release assets | nerd-fonts | §15.18.1: ship this face, not patched families |
+| V101 | `NFM` = 1 cell, `NF` ≈ 1.5 cells, PUA glyphs are ambiguous width | verified | nerd-fonts README; iTerm2 width settings | nerd-fonts, iTerm2 | §15.18.1: NFM only; icon = 1 cell + space |
+| V102 | No terminal lets a running app inject fonts; config hooks exist for kitty, WezTerm, Ghostty, foot, iTerm2; Alacritty has no symbol map; Terminal.app needs a patched face | verified | terminal docs | kitty FAQ, wezterm, ghostty, foot(5), alacritty, iTerm2 | §15.18.1: install + consent-based config block |
+| V103 | No API reports whether a glyph rasterised; cascade env → terminal hint → config parse → CPR width probe | verified | has-nerd-font README; xterm CPR | has-nerd-font | §15.18.2 / D57: `:glyphs test` is final |
+| V104 | Font shortlist: 15 embeddable OFL/MIT families (JetBrains Mono 13.3k★, Fira Code 82.2k★, Cascadia 28.0k★, Hack 17.4k★, …); SF Mono/Menlo (Apple), Berkeley (commercial), Monoid (unclear) not embeddable; Iosevka 14.4 MB | verified | GitHub API 2026-12-20; each repo's licence | fonts-and-themes §2 | §15.18.1 set |
+| V105 | Sizes: Symbols 2.6 MB; 15 unpatched faces ≈ 11–12 MB; 15 patched NFM × 3 styles ≈ 90–110 MB | verified / estimated | measured NFM Regular 2.36–2.93 MB (34 fonts); face 0.17–0.31 MB | fonts-and-themes §2 | D56: unpatched ships, patched on demand |
+| V106 | Theme adoption proxies: Catppuccin 342 ports, Dracula 524 repos, Tokyo Night 8.4k★, Gruvbox 15.9k★, Solarized 16.0k★, Nord 6.9k★ | verified | GitHub API and `ports.yml` on 2026-12-20 | fonts-and-themes §3 | §15.18.3 default six |
+| V107 | "Six themes cover 60–70% of users" | unverified | closest is an r/neovim survey, n≈90, self-selected (Aug 2023) | reddit survey | Q35: planning assumption, not fact |
+| V108 | OSC 4/10/11 query the palette; tmux answers since 3.3/2.6; Terminal.app stays silent | verified with conflict | xterm ctlseqs; tmux CHANGES; termbg README | terminfo.dev, tmux | §15.18.3 `theme = terminal` with timeout and fallbacks |
+| V109 | Popular comment colours fail WCAG AA: Nord 1.69:1, Tokyo Night 2.76, Solarized base01 2.79, Dracula 3.03, Catppuccin overlay0 3.36 | verified (computed) | relative-luminance arithmetic from the published hex values | fonts-and-themes §3 | §15.18.3 / NFR21: clamp and `theme check` |
+
 ---
 
 ## Corrected claims that changed the design

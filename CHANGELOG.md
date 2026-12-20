@@ -4,6 +4,30 @@ All notable changes to the specification and the repository are recorded here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions are *specification*
 iterations; the software version starts at M0.
 
+## [0.5] — 2026-12-20
+
+Fifth synthesis: v0.4 plus review round 4 (C33–C41) — corrections to the visual language.
+
+### Added
+
+- **§15.16 Depth** — layers (bars › notify › modal › popup › dock › grid), the scrim recipe, the
+  foreground-job scrim, surface gradients, views and the tab strip.
+- **§15.17 The pointer** — `?1000h?1002h?1006h`, click on release, z-ordered hit list, raising,
+  the interaction table.
+- **§15.18 Fonts and themes** — the 15-family font set + Symbols Nerd Font Mono, the install path,
+  the tier cascade and `:glyphs test`; the six-family theme default set, `theme = terminal` via
+  OSC 4/10/11, WCAG clamp, `theme check`.
+- §15.13 rewritten around three glyph tiers (nerd → unicode → ascii), rounded default, border
+  family catalogue, fine ramps; §15.11 job floating pane + attribute strip + top-left rolling
+  indicator; §15.7 `fg` segment.
+- R76–R90, NFR30–NFR33, D51–D58, Q34–Q40; milestone M5.5b; D48 and Q30 marked superseded.
+- `docs/01-analysis/review-round-4.md`; annexes `docs/02-research/depth-and-mouse.md`,
+  `fonts-and-themes.md`; verification rows V79–V109.
+
+### Changed
+
+- §15.8 themes, §15.14 histograms (braille by default), §15.11 progress indicator (eighth blocks).
+
 ## [0.4] — 2026-12-20
 
 Fourth synthesis: v0.3 plus the review-round-3 comments (C24–C32): a session journal, and the

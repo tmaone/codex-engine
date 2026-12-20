@@ -122,6 +122,21 @@ priority signals are quoted where they drove the ranking.
 | R73 | `@hist` ring, 120 samples at 1 Hz, shared, not persisted | C32 | user | P2 |
 | R74 | Import sessions from other harnesses (read-only, provenance) | C24 | user | P2 |
 | R75 | `codex session list/show/find/check/gc/export/import` | C25 | user | P2 |
+| R76 | Depth model: layers bars/notify/modal/popup/dock/grid; scrim over lower layers; bars never dimmed | C33–C34 | user | P0 |
+| R77 | Scrim recipe (fg+bg blend toward theme bg; α 0.55/0.35; dim set in 16-colour; no SGR 2; optional depth.edge) | C33 | user | P0 |
+| R78 | Surface gradients on chrome rows only; ΔE ≥ 8, ≤ 40 cells, no dithering | C33 | user | P1 |
+| R79 | Views + tab strip (work, sessions, jobs, metrics); fill+bold+`●`; Alt+1..9 / Ctrl+Tab / click | C33 | user | P0 |
+| R80 | Foreground job scrim (0.35, after 100 ms); bars/prompt/job pane exempt; non-modal | C34 | user | P0 |
+| R81 | Top-left rolling job indicator (root + children summary) | C35 | user | P0 |
+| R82 | Floating job pane with attribute strip in top-left border region | C35 | user | P1 |
+| R83 | Pointer: ?1000h?1002h?1006h, click on release, z-ordered hit list, raise, backdrop click, drag, wheel | C36 | user | P0 |
+| R84 | Pointer parity: key equivalent for everything; host pane forwarding | C36 | user | P0 |
+| R85 | Border families catalogue (8), per-token defaults; dashed previews only | C37 | user | P1 |
+| R86 | Glyph tiers nerd → unicode (default) → ascii; build-time NF table; :glyphs test | C38–C39 | user | P0 |
+| R87 | Rounded default; fine ramps (eighth-block fills, braille sparklines + spinner) | C38, C41 | user | P1 |
+| R88 | Curated font set (15 + Symbols Nerd Font Mono), unpatched shipped, install on request | C39 | user | P1 |
+| R89 | Theme default set (6 families / 9 variants) + theme = terminal via OSC | C40 | user | P1 |
+| R90 | Theme importers, WCAG clamp, theme check; user TOML wins | C40 | user | P1 |
 
 ## Non-functional requirements
 
@@ -156,6 +171,10 @@ priority signals are quoted where they drove the ranking.
 | NFR27 | Metric sampling ≤ 1% CPU at 1 Hz; zero samples without a consumer | C32 | user | P1 |
 | NFR28 | Bars stay ≤ 2 ms p95 with the new segments | C28 | user | P1 |
 | NFR29 | Closed session evicted by LRU; working set ≤ 200 MB default | C24 | user | P1 |
+| NFR30 | Depth compositing ≤ 4 ms p95 at 200×60 truecolour | C33 | user | P1 |
+| NFR31 | Hit-test ≤ 50 µs; click-to-focus next frame; never ?1003h | C36 | user | P1 |
+| NFR32 | Font payload ≤ 16 MB compressed; no writes unless fonts install | C39 | user | P1 |
+| NFR33 | OSC theme probe non-blocking, ≤ 150 ms, skipped off-TTY | C36, C40 | user | P1 |
 
 ---
 
@@ -223,6 +242,13 @@ Full rationale in the spec's §14. Status `pending` means the user has not yet c
 | Q31 | Embed session cards in the recall index? | no — separate card filter |
 | Q32 | Metric samples in the journal? | no — rings are memory |
 | Q33 | Echo on by default? | on, compact |
+| Q34 | Default glyph tier on an undeclared terminal? | unicode |
+| Q35 | Which six default themes? | Catppuccin, Tokyo Night, Gruvbox, One Dark, Nord, Solarized (60–70% is an assumption) |
+| Q36 | May the program install fonts? | on request only, never silently |
+| Q37 | Nerd tier: whole icon font or just the meaning table? | just the table (~25 glyphs) |
+| Q38 | Gradients on text foregrounds? | no, chrome surfaces only |
+| Q39 | Pointer on by default? | yes on a TTY (auto), off on non-TTY |
+| Q40 | depth.edge on by default? | no |
 
 ---
 
@@ -274,3 +300,18 @@ Full rationale in the spec's §14. Status `pending` means the user has not yet c
 | D48 | Glyph + border tokens; unicode/ascii profiles; flat, thin, Plan 9 as reference | pending |
 | D49 | Metric widgets from `@hist` rings; hist/gauge/list; not persisted | pending |
 | D50 | Submission echo compact/full/off; `#seq` links to the session step | pending |
+
+---
+
+## Decisions added in v0.5 (review round 4)
+
+| ID | Decision | Status |
+|---|---|---|
+| D51 | Layers bars › notify › modal › popup › dock › grid; scrim α 0.55 / 0.35; bars never dimmed | pending |
+| D52 | Depth is tonal: no alpha; scrim blend; SGR 2 only inline; depth.edge off by default | pending |
+| D53 | Views as tabs in the top bar (work, sessions, jobs, metrics); fill + bold + `●` | pending |
+| D54 | Pointer full input: ?1000/?1002/?1006, click on release, one hit list, raise | pending |
+| D55 | Glyphs: nerd → unicode (default) → ascii; rounded default; fine ramps | pending |
+| D56 | Font set 15 + Symbols Nerd Font Mono; unpatched ships; patched on demand | pending |
+| D57 | Tier cascade + :glyphs test (visual + CPR probe) is final | pending |
+| D58 | Theme default six + `theme = terminal` (OSC) + importers + WCAG clamp | pending |

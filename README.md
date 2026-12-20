@@ -11,14 +11,15 @@ ranked set of annotated candidates when the name is unknown, and **mutate** a sp
 real file with a validated, reversible write — instead of searching, grepping, reading, guessing and
 writing back on every prompt, on every machine. Rust, single daemon per machine, small surface.
 
-> **Status: specification only — no code yet.** The design is at **v0.4** and open for review.
+> **Status: specification only — no code yet.** The design is at **v0.5** and open for review.
 > `codex-engine` is a working name: it is free on crates.io, `codex` is not (Q5).
 
 ## Start here
 
 | Document | What it is |
 |---|---|
-| **[docs/10-specification/codex-engine-spec-v0.4.md](docs/10-specification/codex-engine-spec-v0.4.md)** | the specification for review — 23 sections + appendix. Read §4 (goals), then §21 (decisions) and §22 (open questions) |
+| **[docs/10-specification/codex-engine-spec-v0.5.md](docs/10-specification/codex-engine-spec-v0.5.md)** | the specification for review — 23 sections + appendix. Read §4 (goals), then §21 (decisions) and §22 (open questions) |
+| [docs/01-analysis/review-round-4.md](docs/01-analysis/review-round-4.md) | the round-4 comments (C33–C41) — depth, pointer, fonts, themes |
 | [docs/01-analysis/review-round-3.md](docs/01-analysis/review-round-3.md) | the round-3 comments (C24–C32) — the session journal, bars, glyphs, borders, metric widgets |
 | [docs/01-analysis/review-round-2.md](docs/01-analysis/review-round-2.md) | the 8 workspace comments (C16–C23) that produced v0.3: panes, hosting, bars, find modal |
 | [docs/01-analysis/review-round-1.md](docs/01-analysis/review-round-1.md) | the 15 review comments that produced v0.2, where each landed, and the positions that can be overturned |
@@ -59,6 +60,7 @@ Milestones are proposals; the exit criterion is the gate, not the week (spec §1
 | M4 | Agent surface | `rmcp` stdio bridge, grants, audit, confirm tokens |
 | M5 | Machine coverage | zsh/bash adapters, brew/apt/nix, shells, TUI 3-pane |
 | M5.5 | Workspace | pane tree, hosting (relay + handover), micro-panes, two bars, find modal, themes, job sheets |
+| M5.5b | Depth, pointer, fonts, themes | layer compositor + scrim, gradients, view strip, mouse, glyph tiers, font set, six themes + `theme = terminal` |
 | M5.7 | Journal and metrics | session steps, 8 KiB card, catalog, preamble query, find section 4, echo, glyph/border tokens, `@hist` rings, metric widgets |
 | M6 | Routines and polish | jobs as nodes, cron, reranker flag, seed, `codex-elevated` |
 
