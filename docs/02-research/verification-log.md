@@ -104,6 +104,18 @@ passing are worth flagging at the outset: the `codex` crate name on crates.io is
 | V64 | macOS ships openrsync as /usr/bin/rsync | verified | host: `rsync --version` → openrsync (protocol 29), so no `--info=progress2`; detect the flavour | annex §6.1 | §15.6: never parse a progress line without checking |
 | V65 | Starship does not cache module results across prompts | verified | docs/config: modules run in parallel (rayon) with `scan_timeout` 30 ms, `command_timeout` 500 ms; tmux `status-interval` 15 s; btop `update_ms` 2000 | annex §2.1 | §15.7: take the time-box and parallel scan, add event-first cache because the bars are always on screen |
 | V66 | Colour capability detection | verified | truecolor iff `COLORTERM` is `truecolor`/`24bit` (case-sensitive); `NO_COLOR` present and non-empty disables colour; WCAG 2.1 AA 4.5:1 body text, 3:1 large/UI | annex §4 | §15.8: detection and contrast thresholds |
+| V67 | rio draws no title bar; the filled strip in the screenshot is acme's tag line; the histogram window is `stats(8)` (rolling graph, 1 s) | verified | rio paper ("neither a title bar nor icons"); rio(1)/acme(1) 9front; stats(8) | visual annex §1 | §15.13 hint reworded; §15.14 `stats` named as ancestor |
+| V68 | ratatui `BorderType` has no single-dash dashed variant; multi-dash and four quadrant sets exist | verified | docs.rs BorderType | visual annex §2 | §15.13: dashed reserved for previews/drop targets |
+| V69 | Braille is 2×4 dots per cell; btop offers `graph_symbol = braille\|block\|tty`; ratatui `Sparkline` is bar-based | verified | Wikipedia Braille Patterns; btop README; docs.rs Marker | visual annex §3 | §15.13 three profiles; braille sparkline is our own widget |
+| V70 | Powerline separators (U+E0B0–E0B3) are Private Use Area and need patched fonts | verified | eza/lsd/lazygit icon policies | visual annex §3 | §15.13 exclusion |
+| V71 | OSC 133 A/B/C/D marks; a full-screen TUI owns the metadata and needs no shell integration | verified | kitty, VS Code, iTerm2 shell-integration docs | visual annex §4 | §15.15 echo |
+| V72 | Claude Code re-appends records on resume (needs uuid dedupe); Codex mirrors JSONL into SQLite as a cache, not truth | verified | session annex §1–2 | §16.3 resume rule; D40 |
+| V73 | Gemini CLI: append-only JSONL, metadata on line 1, 4 KB metadata-only reads | verified | session annex §3 | §16.3–16.4 card-first reads |
+| V74 | asciicast v3 uses relative intervals; zstd archival averages ~8% of original | verified | session annex §4 | §16.3 compression |
+| V75 | macOS metric probe (M1 mini, 8 cores, 2026-12-20): host_processor_info 9.6 µs; host_statistics64 1.3 µs; swapusage 1.4 µs; getifaddrs 38.5 µs; NET_RT_IFLIST2 121 µs; IOAccelerator re-read 18.5 µs; IOBlockStorageDriver 96 µs for 10; proc rusage 1.18 µs/pid; IOHID temperature 48.7 ms/scan; powermetrics needs root | verified | host probes, `data/metric-widget-probes.json` | metric annex §1, §7 | §15.14 costs; `sys.temp` class D, off by default |
+| V76 | Linux metric probe (container, 4 CPUs): /proc/stat 5.9 µs; meminfo 2.7 µs; diskstats 10.4 µs; net/dev 3.8 µs; /proc/pid/stat 2.5 µs | verified | host probes | metric annex §2 | §15.14 costs |
+| V77 | `sysinfo` 0.40.5 covers per-core, NET_RT_IFLIST2, IOAccelerator `Device Utilization %`; gaps: memory pressure, per-process disk, GPU memory; `battery` and `heim` stale | verified | metric annex §3 | §15.14 source choice |
+| V78 | Ring arithmetic: `u8` percent → 960 B for 8×120, 19.2 KB for 64×300 | verified (arithmetic) | metric annex §4 | §15.14 |
 
 ---
 

@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "generated_at": "2026-12-20",
+    "purpose": "Raw probe numbers behind docs/02-research/metric-widgets.md",
+    "macos": {
+      "host": "macOS 27.3 (26C62) arm64, Macmini9,1, Apple M1, 8 cores, 16 GiB, Xcode 27.3 SDK",
+      "method": "C harness (clang -O2) linked against IOKit/CoreFoundation; mean of 2000 iterations (HID: 200), clock_gettime_nsec_np(CLOCK_MONOTONIC_RAW); host_processor_info includes vm_deallocate of the previous buffer",
+      "results_us_per_sample": {
+        "host_processor_info_PROCESSOR_CPU_LOAD_INFO_8cores": 9.64,
+        "host_statistics64_HOST_VM_INFO64": 1.33,
+        "host_statistics_HOST_VM_INFO32": 1.30,
+        "sysctl_vm.swapusage": 1.36,
+        "sysctl_vm.loadavg": 1.32,
+        "sysctl_hw.memsize": 1.23,
+        "getloadavg": 0.65,
+        "getifaddrs": 38.53,
+        "sysctl_NET_RT_IFLIST2": 121.40,
+        "iokit_enumerate_IOAccelerator": 5.20,
+        "iokit_IOAccelerator_PerformanceStatistics_reread": 18.54,
+        "iokit_IOBlockStorageDriver_statistics_all_10_drivers": 95.92,
+        "IOPSCopyPowerSourcesInfo_plus_list": 10.52,
+        "IOHIDEventSystemClientCreateSimpleClient_plus_list": 10819.47,
+        "IOHID_persistent_client_51_temp_sensors_per_sample": 48712.15,
+        "proc_listallpids_842": 11.83,
+        "proc_pidinfo_PROC_PIDTASKINFO_all_pids": 944.67,
+        "proc_pid_rusage_RUSAGE_INFO_V6_all_pids": 997.46
+      },
+      "per_pid_us": {"PROC_PIDTASKINFO": 1.12, "RUSAGE_INFO_V6": 1.18},
+      "readable_pids": "542 of 842",
+      "gpu_statistics_keys": ["In use system memory (driver)", "Alloc system memory", "Tiler Utilization %", "recoveryCount", "lastRecoveryTime", "Renderer Utilization %", "TiledSceneBytes", "Device Utilization %", "SplitSceneCount", "Allocated PB Size", "In use system memory"],
+      "hid_temperature": {"sensors": 51, "us_per_sensor": 955.1, "euid": 501, "sample": ["pACC MTR Temp Sensor9 41.38", "PMU2 tcal 51.85", "PMU2 tdie4 46.73", "PMU tdie2 45.12", "PMU tdev3 40.38"]},
+      "memory": {"page_size": 16384, "hw.memsize": 17179869184, "swap_total": 2147483648, "swap_used_observed": 808779776, "kern.memorystatus_vm_pressure_level": 1, "kern.memorystatus_level": 66},
+      "notes": [
+        "IOAccelerator2 matched nothing on this host; only AGXAcceleratorG13G_B0 (IOAccelerator) exists",
+        "powermetrics without root: 'powermetrics must be invoked as the superuser'",
+        "iostat -d -w 1 works; nettop -L 1 works unprivileged",
+        "IOHIDEventSystemClient* symbols are in IOKit but absent from the public SDK headers; declared by hand",
+        "IOBlockStorageDriver entries here: 10 (incl. USB WDC drives); BSD name is on the child IOMedia",
+        "memory_pressure output states page size 16384"
+      ]
+    },
+    "linux": {
+      "host": "container on Docker (server kernel 6.8.0-155-generic arm64), Wolfi image, 4 visible CPUs, /proc/stat 12 lines, /proc/diskstats 15 lines (loop devices), /proc/net/dev 4 lines",
+      "method": "static aarch64-linux-musl C binary (zig cc -O2 -static), open+read+close per sample, mean of 2000, clock_gettime(CLOCK_MONOTONIC)",
+      "results_us_per_sample": {
+        "/proc/stat": 5.9,
+        "/proc/meminfo": 2.7,
+        "/proc/loadavg": 1.7,
+        "/proc/diskstats": 10.4,
+        "/proc/net/dev": 3.8,
+        "/proc/self/stat": 2.5,
+        "/proc/self/statm": 1.7,
+        "/proc/self/status": 3.1,
+        "/proc/self/io": 1.8,
+        "/proc/vmstat": 5.1,
+        "/proc/pressure/cpu": 2.1,
+        "/proc/pressure/memory": 2.1,
+        "/proc/pressure/io": 2.2,
+        "/proc/uptime": 1.8,
+        "/sys/class/net/eth0/statistics/rx_bytes": 2.4,
+        "/sys/devices/system/cpu/online": 1.8
+      },
+      "bytes": {"/proc/stat": 542, "/proc/meminfo": 1504, "/proc/diskstats": 1014, "/proc/net/dev": 446, "/proc/vmstat": 3529},
+      "presence": {"/sys/class/hwmon": 0, "/sys/class/thermal": 4, "/sys/class/power_supply": 0, "/sys/class/drm": 1, "drm_card": false},
+      "notes": [
+        "Only one PID visible in the container, so per-pid total was not measurable; 2.5 us per /proc/<pid>/stat read is the measured unit",
+        "No GPU card, no hwmon, no power supply in the container: those rows are documented, not measured"
+      ]
+    }
+  }
+}

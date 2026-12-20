@@ -4,6 +4,35 @@ All notable changes to the specification and the repository are recorded here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions are *specification*
 iterations; the software version starts at M0.
 
+## [0.4] — 2026-12-20
+
+Fourth synthesis: v0.3 plus the review-round-3 comments (C24–C32): a session journal, and the
+look of the workspace — bars, glyphs, borders, metric widgets.
+
+### Added
+
+- **§16 Sessions: the journal** — a session is a journal of steps (user, agent, system); the record
+  kinds; the file (8 KiB card at the head, JSONL records, footer index/digest); the card's fields;
+  memory/flush/crash policy; redaction and capture levels; preamble-first query; what is not
+  stored; permissions; links to audit/snapshots; format version and import.
+- **§15.13 glyphs, borders, and the visual language**; **§15.14 metric widgets** with the `@hist`
+  ring (§15.14.1); **§15.15 the submission echo**.
+- §15.7 rewritten: bottom bar = place + system (cwd after the state glyph, tree counts, size, git
+  | procs, queue, fs, pkg, kernel, session, clock), top bar = session + alerts; `bar`, `zone`,
+  `priority` per segment.
+- §15.9 rewritten: four find sections (executables, configs, paths & files, **sessions**) and
+  namespace-prefix completion (`bi`→`bin.`, `pa`→`path.`, `confi`→`config.`, `ses`→`session.`).
+- R57–R75, NFR23–NFR29, D40–D50, Q25–Q33; milestone **M5.7**.
+- `docs/01-analysis/review-round-3.md`; research annexes `docs/02-research/session-journal.md`,
+  `visual-language.md`, `metric-widgets.md` (+ `data/metric-widget-probes.json`);
+  `docs/03-inspiration/plan9-rio-desktop.jpg` + notes.
+- Standing instruction: fan-out research by default for every round (`§1`, `CONTRIBUTING.md`).
+
+### Changed
+
+- §15.7 (bars) and §15.9 (find modal) rewritten for round 3.
+- §16–§22 of v0.3 renumbered §17–§23 to make room for the sessions chapter.
+
 ## [0.3] — 2026-12-20
 
 Third synthesis: v0.2 plus the review-round-2 comments (C16–C23) on the terminal workspace.

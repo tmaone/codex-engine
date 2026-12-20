@@ -103,6 +103,25 @@ priority signals are quoted where they drove the ranking.
 | R54 | Quiet when idle: refresh classes, animation only on change, no focus stealing | C22 | user | P1 |
 | R55 | Capability policy per host pane (pass-through / mediated / refused → handover) | C17 | user | P2 |
 | R56 | Bars and triggers are user data (TOML, cells, codex-lang) | C20 | user | P2 |
+| R57 | Session journal of steps (REPL + agent), intermediates kept, actors user/agent/system | C24 | user | P0 |
+| R58 | One append-only `.session` file: 8 KiB card + JSONL records + footer/digest | C25 | user | P0 |
+| R59 | Self-sufficient card: identity, dates, actors, cwd/project, counts, outcome, tags, topics, entities, summaries, outline | C26 | user | P0 |
+| R60 | Preamble-first query: filter cards, then load chosen sessions only | C26 | user | P0 |
+| R61 | Sessions = fourth find section; `session.` namespace; open from modal | C27 | user | P0 |
+| R62 | Derived catalog; sqlite/tantivy only as rebuildable caches | C25 | user | P1 |
+| R63 | Async batched flush, fsync at commits/close, torn-tail recovery, digest check | C25 | user | P0 |
+| R64 | Redaction at write, capture levels full/meta/off, private sessions, re-scrub on export | C24 | user | P0 |
+| R65 | Namespace-prefix completion in prompt/modal (bi→bin., pa→path., confi→config., ses→session.) | C27 | user | P1 |
+| R66 | `session.*` cells with facets | C24 | user | P1 |
+| R67 | Bars grammar: bottom-left state→cwd→tree→size→git, bottom-right procs/queue/fs/pkg/kernel/session/clock, top session+alerts | C28 | user | P1 |
+| R68 | Tree segment: dir/file/link counts with distinct glyphs; recursive size on demand | C28 | user | P1 |
+| R69 | Monochrome glyph policy with ASCII profile | C30 | user | P1 |
+| R70 | Border tokens + presets; focus by weight+glyph+accent | C31 | user | P1 |
+| R71 | Submission echo: time/cwd/step/duration/exit + 2-space indent | C29 | user | P1 |
+| R72 | Metric widgets (cpu, mem, disk, net, gpu, scoped procs) with hist/gauge/list | C32 | user | P1 |
+| R73 | `@hist` ring, 120 samples at 1 Hz, shared, not persisted | C32 | user | P2 |
+| R74 | Import sessions from other harnesses (read-only, provenance) | C24 | user | P2 |
+| R75 | `codex session list/show/find/check/gc/export/import` | C25 | user | P2 |
 
 ## Non-functional requirements
 
@@ -130,6 +149,13 @@ priority signals are quoted where they drove the ranking.
 | NFR20 | find modal first results ≤ 30 ms p95 over 300k entries | C21 | user | P1 |
 | NFR21 | usable with 16 colours; automatic truecolor→256→16 degradation | C22 | user | P1 |
 | NFR22 | terminal valid after any exit path (normal, killed child, panic, SIGTERM) | C17 | user | P0 |
+| NFR23 | Journal append ≤ 200 µs p95; flush ≤ 250 ms after a step; no fsync per step | C24 | user | P1 |
+| NFR24 | Crash loses ≤ 250 ms non-commit steps; readable prefix always valid JSONL | C25 | user | P0 |
+| NFR25 | Card read ≤ 1 ms/file; 10k cards ≤ 100 ms warm; 1k-step load ≤ 90 ms | C26 | user | P1 |
+| NFR26 | Card ≤ 8 KiB fixed; 1k-step session ≤ 1 MB typical | C25 | user | P1 |
+| NFR27 | Metric sampling ≤ 1% CPU at 1 Hz; zero samples without a consumer | C32 | user | P1 |
+| NFR28 | Bars stay ≤ 2 ms p95 with the new segments | C28 | user | P1 |
+| NFR29 | Closed session evicted by LRU; working set ≤ 200 MB default | C24 | user | P1 |
 
 ---
 
@@ -188,6 +214,15 @@ Full rationale in the spec's §14. Status `pending` means the user has not yet c
 | Q22 | What fits at 80 columns? | top: cwd, git, clock; bottom: state, jobs, load |
 | Q23 | Relay scrollback depth? | 2,000 lines/pane, halved over four host panes |
 | Q24 | Graphics protocols in relay? | handover only |
+| Q25 | Session file location default? | state dir by date; project-local opt-in |
+| Q26 | Agent steps capture full args/results by default? | full for own sessions; meta for third-party agents unless `sessions.read` |
+| Q27 | Retention default? | 90 days or 1 GB, then compress; pinned kept |
+| Q28 | One file per workspace session (mixed actors) or one per actor? | one file; actor on each step |
+| Q29 | zstd for archived sessions? | opt-in by default, compress on archive |
+| Q30 | Default border preset? | single + heavy focus; double modals; rounded popups |
+| Q31 | Embed session cards in the recall index? | no — separate card filter |
+| Q32 | Metric samples in the journal? | no — rings are memory |
+| Q33 | Echo on by default? | on, compact |
 
 ---
 
@@ -221,3 +256,21 @@ Full rationale in the spec's §14. Status `pending` means the user has not yet c
 | D37 | Inline editing schema-driven, staged, through the write gate; same calls for the agent | pending |
 | D38 | Themes = TOML semantic tokens; built-ins attributed; capability-driven depth/lightness | pending |
 | D39 | Progress = job model + presentation (row, sheet, micro-pane, toast) | pending |
+
+---
+
+## Decisions added in v0.4 (review round 3)
+
+| ID | Decision | Status |
+|---|---|---|
+| D40 | Journal = files (JSONL per session, 8 KiB card head, footer/digest at close); sqlite/tantivy only as caches; catalog.jsonl | pending |
+| D41 | Location: `~/.local/state/codex/sessions/YYYY/MM/DD/<hhmm>-<ulid>.session`; project-local opt-in | pending |
+| D42 | Card is a fixed 8 KiB slot rewritten in place at close | pending |
+| D43 | Closed, versioned vocabulary of step kinds | pending |
+| D44 | Flush policy: async ≤ 250 ms / 64 KiB; fsync at commits, close, 5 s dirty | pending |
+| D45 | Sessions are cells and the fourth find section; Enter opens, not dots | pending |
+| D46 | Capture levels full/meta/off + private; redaction at write; export re-scrubs | pending |
+| D47 | Bars grammar (bar+zone+priority); bottom = place+system, top = session+alerts | pending |
+| D48 | Glyph + border tokens; unicode/ascii profiles; flat, thin, Plan 9 as reference | pending |
+| D49 | Metric widgets from `@hist` rings; hist/gauge/list; not persisted | pending |
+| D50 | Submission echo compact/full/off; `#seq` links to the session step | pending |

@@ -3,6 +3,14 @@
 This repository is **documentation only** until milestone M0. The thing to contribute is review:
 disagreements, missing requirements, wrong external facts.
 
+## Research is the default
+
+Since round 3, every review round is answered with a **fan-out research pass** — several
+independent surveys plus a verification step against primary sources or host probes — and the
+result is written to `docs/02-research/<topic>.md` before the specification is revised. It is not
+requested per round; a round is not answered without it. The spec cites the annex by section
+(`tui annex §3.2`, `cli annex §5`) so the grounding is checkable.
+
 ## Reviewing
 
 Comment **against an ID**, not a paragraph. Every claim in the specification carries a provenance
