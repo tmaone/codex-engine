@@ -123,14 +123,14 @@ managers. Both are dropped to keep this term single-valued.
 
 ### Non-goals
 
-| ID | Non-goal | Why |
-|---|---|---|
-| NG1 | Kernel module, FUSE mount, system extension | T2's "systems level sense" describes a userspace process over the same sources. A FUSE layer would add a failure mode (the graph disappears when the mount drops) and buy nothing the resolver does not already give |
-| NG2 | A package manager or installer | T6 says leverage brew/apt/nix. Codex Engine reads their state and routes to them; it never installs |
-| NG3 | A general-purpose scripting language or bash replacement | T4 asks for a manipulation grammar. §D2 keeps computation out of v1 |
-| NG4 | A cloud service, telemetry, or remote index | The corpus is a user's local configuration; NFR4/NFR7 |
-| NG5 | A multi-gigabyte model at runtime | T7: "I would avoid running a fully blown 8gb+ local model" |
-| NG6 | Multi-user or multi-tenant daemon | T5 "per-user/and per-agent". One daemon per user, owned by that user, never root |
+| ID  | Non-goal                                                 | Why                                                                                                                                                                                                                  |
+| --- | -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| NG1 | Kernel module, FUSE mount, system extension              | T2's "systems level sense" describes a userspace process over the same sources. A FUSE layer would add a failure mode (the graph disappears when the mount drops) and buy nothing the resolver does not already give |
+| NG2 | A package manager or installer                           | T6 says leverage brew/apt/nix. Codex Engine reads their state and routes to them; it never installs                                                                                                                  |
+| NG3 | A general-purpose scripting language or bash replacement | T4 asks for a manipulation grammar. §D2 keeps computation out of v1                                                                                                                                                  |
+| NG4 | A cloud service, telemetry, or remote index              | The corpus is a user's local configuration; NFR4/NFR7                                                                                                                                                                |
+| NG5 | A multi-gigabyte model at runtime                        | T7: "I would avoid running a fully blown 8gb+ local model"                                                                                                                                                           |
+| NG6 | Multi-user or multi-tenant daemon                        | T5 "per-user/and per-agent". One daemon per user, owned by that user, never root                                                                                                                                     |
 
 ## 5. Users and surfaces
 
