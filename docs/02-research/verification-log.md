@@ -237,6 +237,37 @@ downloads folder.
 | V143 | `csvkit` `csvjson` preserves integer keys | **false** | infers floats unless `--no-inference` | host probe | §18.6: validate with `jq -e` and row totals |
 | V144 | On-demand runners can provide a tool with no global install | true | `nix run nixpkgs#hello` 1.35 s; `uvx` 0.57 s; `npx` 1.40 s (cold, this host) | host probe | §18.4: runner before install; latency budget |
 | V145 | BSD `find` has `-newermt`; `cp -n` is a dry-run | **false** | BSD find lacks it; `cp -n` is no-clobber | man find/cp | §18.5: dry-run flags named per tool |
+| V146 | BSD `find` lacks `-newermt` (refines V145) | **inaccurate for macOS 27.3** | `man find` documents `-newerXY` incl. `Y=t`; `find /etc -newermt 2030-01-01` returned empty, exit 0; older macOS still unverified | host 27.3; man find | §19.1: use `find -printf` as the GNU-only example, not `-newermt` |
+| V147 | BSD `sed -i` needs a suffix argument | true | host `sed -i '' -e` works; `sed -i` alone treats the script as suffix; on BusyBox the BSD form errors (`s/b/c/: No such file or directory`), on GNU `-i ''` errors | host; Alpine 3.25.1 | §19: `sed -i.bak` is the portable form |
+| V148 | BusyBox lacks GNU extensions widely | **partly** | BusyBox 1.38: no `find -printf/-newermt/--version`, no `grep -P`, no `xargs -d`; but has `date -d`, `stat -c`, `sed -i` (GNU form), `find -delete`, `getopt -l`, `awk systime()` | Alpine 3.25.1 probe | §19.1: BusyBox is GNU-shaped, not a subset of BSD |
+| V149 | `--version` identifies the implementation | **false** | BusyBox `sed --version` prints "This is not GNU sed version 4.0"; macOS `sed --version` is an illegal option; BusyBox `awk` has `systime()` while macOS awk does not | host; Alpine probe | §19.1: detect by behaviour, not version strings |
+| V150 | macOS ships bash 3.2; ash is a bash subset | true / **false** | bash 3.2.57: `declare -A` invalid; ash has `[[ ]]` and `pipefail` but no `declare -A`, no `printf %q` | host; Alpine probe | §19: shell cards carry platform; no bash-4 features in generated scripts |
+| V151 | `getopt --long` works everywhere | **false** | macOS getopt has no long options and treats `--long foo:` as a silent operand; BusyBox `getopt -l` works | host; Alpine probe | §19: POSIX `getopts` in generated scripts |
+| V152 | `which` and `command -v` are interchangeable; `command -v` sees aliases | **false** | `which` missed a shell function and printed `/bin/echo` for the builtin; `command -v` saw the function and the builtin; after `alias foo=ls`, non-interactive bash 3.2 `command -v foo` rc 1 | host probe | §19: resolve with `command -v`; aliases only via `type` |
+| V153 | Homebrew prefix and dry-run | true | `brew shellenv` → `/opt/homebrew/bin:/opt/homebrew/sbin` prefix on arm64; 7.0.21 `brew install -n/--dry-run`; brew refuses root | host probe | §19.2: arch in id; brew is a rootless provider |
+| V154 | `nix shell` is usable interactively | true | 2,228 store paths / 256 MB; `nix shell nixpkgs#hello -c hello` 0.69 s cold (unpack nixpkgs) / 0.14 s warm; closure 45.9 MB; `nix store gc` and `nix-collect-garbage -d` both present | host probe (Nix 2.36.1) | §19: nix qualifies as manager and as pure toolchain |
+| V155 | glibc prebuilt binaries run on Alpine; nix works on musl | **false / unverified** | musl is not ABI-compatible; mise ships separate static `-musl` builds, glibc builds need ≥ 2.18; nixpkgs `x86_64-linux` is glibc, musl is `pkgsMusl` | mise docs 2026-12-13; nixpkgs #25178; rodhat 2026-08-09 | §19.2: `linux-musl` is a distinct baseline |
+| V156 | Linux distro share: Debian family dominates identifiable Linux | partially | W3Techs 2026-12-19: Linux 65.1 % of sites with known OS; Ubuntu 15.2 %, Debian 5.0 %, CentOS 0.9 %, Alma/Rocky/Amazon 0.2 %, RHEL 0.1 % (≈ 22 % identified, rest unknown) | w3techs.com/technologies/details/os-linux | §19.2: `{apt, dnf, apk}` ≈ 96 % of identifiable Linux |
+| V157 | macOS + Linux desktop share ≈ 22 %, developers ≈ 77 % | true | Statcounter Nov 2026: Apple 16.1 % (OS X 10.84 + macOS 5.27), Linux 6.12 %; SO 2025 professional: macOS 32.9 %, Ubuntu 27.7 %, non-WSL Linux 16.7 % (Windows 49.5 %) | statcounter; commandlinux summary of SO 2025 | §19: justifies the 80 % set = brew, apt, dnf, apk, nix |
+| V158 | rustup toolchain ids encode channel + host triple | true | host `rustup toolchain list` → `stable-aarch64-apple-darwin`, `system`; date pins in the name (`nightly-2026-12-01-…`) | host probe; rustup book | §19.2: platform triple in the id, versions in the lock |
+| V159 | Package managers all have a simulate mode | **partly** | apt `-s`, pacman `--print/-Sp`, apk `--simulate`, zypper `--dry-run`, emerge `-p`, nix `--dry-run`, brew `-n`, dnf `--assumeno` (dnf 4); none found for docker | host help; man pages | §19: dry-run capability is per manager, declared in the matrix |
+
+---
+
+## J — CLI grounding sources (round 7, 2026-12-21)
+
+Annex: `cli-grounding-sources.md`; raw data `data/cli-grounding-man-probe.json`. Host macOS 27.3
+arm64.
+
+| ID | Claim | Verdict | Evidence | Source | Implication |
+|---|---|---|---|---|---|
+| V160 | `mandoc` emits structured JSON | **false** | `-T` supports ascii/html/locale/man/markdown/pdf/ps/tree/utf8 + lint; `-T json` is BADARG (exit 5); manual warns `-T tree` is "subject to change" | host probe; mandoc(1) | §19.4: parse `-T markdown`/html or libmandoc |
+| V161 | `man --warnings` works on macOS | **false** | macOS `man` rejects it (exit 1); GNU man-db has it | host probe | §19.4: do not use GNU man flags |
+| V162 | Man pages have a regular OPTIONS section to parse | **false** | 300 of 1,321 pages: SYNOPSIS 204, EXAMPLES 69, OPTIONS 57, FILES 56, ENVIRONMENT 43, EXIT STATUS 42; 130 mdoc, 139 man(7), 31 other | host probe | §19.4: flags from `--help`/completions; man gives prose/env/files/examples |
+| V163 | Carapace is a large machine-readable switch database | **partly** | 1,005 completers / 1,055 entries; `--schema` is a 3.1 KB JSON-Schema; `--list` carries metadata only, flags live in embedded Go completers | host probe | §19.4: a candidate source, not a universal one |
+| V164 | tldr and apropos provide machine-usable command knowledge | true (as shapes and index) | tldr 7,760 pages (common 4,837); `apropos .` 16,106 entries | host probe | §19.4: examples are shapes; apropos is an index |
+| V165 | A 0.5–1B model under JSON-schema constraints can extract CLI facts | **partly** | Qwen3-0.6B 87.5 tok/s, SmolLM2-360M 85.1, Gemma-3-270m 82.6: shape-valid, value-wrong (hallucinated option, wrong takes_value); Qwen3-1.7B 33.5 tok/s correct on extraction, mis-slotted a fallback clause in an intent probe | host probe, llama.cpp | §19.5: model optional, 1.7B class, outputs ranges not values |
+| V166 | Prior art returns source ranges from an LLM | true | explainshell moved to LLM-assisted extraction (2026-08-26) and returns source line ranges sliced from `mandoc -T markdown`; `usage` (KDL) is the closest tool-card schema; `libmandoc` is the Rust parsing route; no "ManBERT" found | explainshell repo; jdx/usage; crates | §19.4–19.5: the anti-hallucination pattern |
 
 ---
 
@@ -257,3 +288,4 @@ downloads folder.
 13. **"JDK 27 finalised structured concurrency"** — seventh preview (V7).
 14. **MCP assumptions (session, sampling, resource subscribe)** — the stable revision is stateless 2026-07-28 (V40–V44).
 15. **`codex` as crate/name** — occupied on both crates.io and GitHub (V58).
+16. **"BSD find lacks `-newermt`"** — inaccurate on macOS 27.3, where `-newerXY`/`-newermt` is documented and works (V146). The GNU-only example becomes `find -printf`; BusyBox is the one that lacks `-newermt`. V145's other half (`cp -n` is not a dry-run) stands.

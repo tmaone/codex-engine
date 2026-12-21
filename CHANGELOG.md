@@ -4,6 +4,26 @@ All notable changes to the specification and the repository are recorded here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions are *specification*
 iterations; the software version starts at M0.
 
+## [0.8] — 2026-12-21
+
+Eighth synthesis: v0.7 plus review round 7 (C51–C52) — toolchains and the grounding layer.
+
+### Added
+
+- **§19 Toolchains and the grounding layer** — layers (system, package, baseline, extensions), the
+  id grammar `platform[-arch][-distro]-pkgset[-ext[...]]` (arch, musl, nested containers, the
+  eight distro families), capabilities/providers, the six grounding acts, tool cards with
+  per-field confidence, the learning layer (seed + on-demand), artifacts/gc/lock, and the bounded
+  optional model.
+- R119–R131, NFR43–NFR46, D78–D86, Q57–Q62, milestone M6.7.
+- Annexes `toolchain-baselines.md`, `cli-grounding-sources.md` (+ `data/cli-grounding-man-probe.json`);
+  V146–V166.
+
+### Changed
+
+- §18.5: `find -newermt` corrected (macOS has `-newerXY`; BusyBox lacks it).
+- Inserting §19 renumbered §19–§25 of v0.7 to §20–§26.
+
 ## [0.7] — 2026-12-21
 
 Seventh synthesis: v0.6 plus review round 6 (C49–C50) — licence openness and the natural-language

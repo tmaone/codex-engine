@@ -165,6 +165,19 @@ priority signals are quoted where they drove the ranking.
 | R116 | Agent surface intent.plan/run/verify/report; bounded evidence; grants; MCP annotations | C50e | user | P0 |
 | R117 | txn.<id> record + states + ~undo | C50h | user | P1 |
 | R118 | intent composes with §10; plan is a cell | C50a | user | P1 |
+| R119 | Toolchain model: system/package/baseline/extension layers; cell toolchain.<id> | C51 | user | P0 |
+| R120 | Id grammar platform[-arch][-distro]-pkgset[-ext[...]]; musl; docker nested | C51 | user | P0 |
+| R121 | Id stored as event; lock separate | C51 | user | P1 |
+| R122 | Baseline curated floor; extensions TOML families | C51b | user | P0 |
+| R123 | Capability providers across layers/toolchains | C51b | user | P1 |
+| R124 | Enable extension → ensure + consent + lock; disabling doesn't uninstall | C51b | user | P1 |
+| R125 | Grounding pipeline discover→acquire→probe→extract→assert→annotate; tool.<bin> card | C52 | user | P0 |
+| R126 | Per-field provenance/confidence; deterministic first | C52 | user | P0 |
+| R127 | Artifact records + gc + lock | C52b | user | P1 |
+| R128 | Learning layer: seed system; grow on demand; invalidate on version | C52c | user | P0 |
+| R129 | Model optional; parses/proposes source ranges; never composes | C52d | user | P0 |
+| R130 | System cards baseline-specific; simulate modes/rootless recorded | C51 | user | P1 |
+| R131 | Toolchain per uid, stored with workspace; session records id+lock | C51 | user | P1 |
 
 ## Non-functional requirements
 
@@ -212,6 +225,10 @@ priority signals are quoted where they drove the ranking.
 | NFR40 | Predicate checks ≤ 100 ms; failing postcondition stops the DAG | C50d | user | P1 |
 | NFR41 | Capability probe ≤ 100 ms/tool; runner ≤ 2 s cold else install | C50c | user | P1 |
 | NFR42 | No install/destructive step without confirmation; stale plans never run | C50d | user | P0 |
+| NFR43 | toolchain id resolution ≤ 5 ms; providers lookup ≤ 20 ms warm | C51 | user | P1 |
+| NFR44 | probe ≤ 500 ms p95/tool; assert ≤ 50 ms; no network unless install | C52 | user | P1 |
+| NFR45 | first-start probing background, ≤ 2 s baseline, never blocks prompt | C52c | user | P1 |
+| NFR46 | optional model never on startup; ≤ 2 GB; graph correct without it | C52d | user | P1 |
 
 ---
 
@@ -302,6 +319,12 @@ Full rationale in the spec's §14. Status `pending` means the user has not yet c
 | Q54 | NL needs a model? | not for enumeration/plan; model only parses text |
 | Q55 | dry-run text is undo journal source? | yes |
 | Q56 | install not permitted → stop or nearest capability? | nearest, report cannot for rest |
+| Q57 | Is a small model ever required? | no — optional 1.7B-class parser only |
+| Q58 | Does the baseline install itself on first run? | no: one consent or opt-in |
+| Q59 | Which small model? | model-agnostic via llama.cpp JSON schema, ≤ 2 GB |
+| Q60 | Extension families fixed? | shortlist + user TOML |
+| Q61 | Toolchain per workspace or session? | workspace; `:toolchain use` per session |
+| Q62 | gc removal rule? | unused 30 d and not required by enabled ext |
 
 ---
 
@@ -401,3 +424,19 @@ Full rationale in the spec's §14. Status `pending` means the user has not yet c
 | D75 | Agent surface structured + bounded; grants; MCP annotations | pending |
 | D76 | txn record linking all records; ~undo | pending |
 | D77 | "Cannot" first-class outcome with searched capabilities | pending |
+
+---
+
+## Decisions added in v0.8 (review round 7)
+
+| ID | Decision | Status |
+|---|---|---|
+| D78 | Toolchain id grammar with arch and musl; docker nested | pending |
+| D79 | Baseline = curated floor (modern-CLI catalogue); extensions above | pending |
+| D80 | Capabilities are providers across layers/toolchains | pending |
+| D81 | Grounding = six acts, deterministic first; man prose, help/completions flags | pending |
+| D82 | Per-field provenance tiers; inferred never sole basis for destructive | pending |
+| D83 | Artifacts tracked; gc removes only program-installed; lock records versions | pending |
+| D84 | Grow on demand; seed system layer only | pending |
+| D85 | Optional small model returns source ranges; never commands | pending |
+| D86 | System cards baseline-specific; toolchain switch is an event | pending |
