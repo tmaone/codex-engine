@@ -4,6 +4,28 @@ All notable changes to the specification and the repository are recorded here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions are *specification*
 iterations; the software version starts at M0.
 
+## [0.7] — 2026-12-21
+
+Seventh synthesis: v0.6 plus review round 6 (C49–C50) — licence openness and the natural-language
+intent endpoint.
+
+### Added
+
+- **§18 Natural language: intent, plan, capabilities** — `?` intent syntax, the pipeline,
+  the selector-grounding dictionary (recent / downloaded / photos / archive / by day / chunks),
+  capability resolve/ensure/learn, the typed reversible plan (argv arrays, predicates, dry-run,
+  undo, compensable, anchor+CAS), verification and report, ask/assume policy, the structured
+  agent surface, the transaction record, limits.
+- **§4.3 Licensing policy** — the licence is a column, never a filter; a licence register decides
+  packaging; unknown stays visible and optional.
+- §15.18.1 / §15.18.3: licence-based exclusions replaced with licences shown and mitigations.
+- R105–R118, NFR38–NFR42, D68–D77, Q49–Q56, milestone M6.5.
+- Annexes `nl-intent-planning.md`, `example-intents.md`; V128–V145.
+
+### Changed
+
+- Inserting §18 renumbered §18–§24 of v0.6 to §19–§25.
+
 ## [0.6] — 2026-12-21
 
 Sixth synthesis: v0.5 plus review round 5 (C42–C48) — configuration planes, the multi-context

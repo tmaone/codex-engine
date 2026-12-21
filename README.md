@@ -11,14 +11,15 @@ ranked set of annotated candidates when the name is unknown, and **mutate** a sp
 real file with a validated, reversible write — instead of searching, grepping, reading, guessing and
 writing back on every prompt, on every machine. Rust, single daemon per machine, small surface.
 
-> **Status: specification only — no code yet.** The design is at **v0.6** and open for review.
+> **Status: specification only — no code yet.** The design is at **v0.7** and open for review.
 > `codex-engine` is a working name: it is free on crates.io, `codex` is not (Q5).
 
 ## Start here
 
 | Document | What it is |
 |---|---|
-| **[docs/10-specification/codex-engine-spec-v0.6.md](docs/10-specification/codex-engine-spec-v0.6.md)** | the specification for review — 24 sections + appendix. Read §4 (goals), then §22 (decisions) and §23 (open questions) |
+| **[docs/10-specification/codex-engine-spec-v0.7.md](docs/10-specification/codex-engine-spec-v0.7.md)** | the specification for review — 25 sections + appendix. Read §4 (goals), then §23 (decisions) and §24 (open questions) |
+| [docs/01-analysis/review-round-6.md](docs/01-analysis/review-round-6.md) | the round-6 comments (C49–C50) — licence policy and the NL intent endpoint |
 | [docs/01-analysis/review-round-5.md](docs/01-analysis/review-round-5.md) | the round-5 comments (C42–C48) — configuration planes, 25 themes, glyph grammar |
 | [docs/01-analysis/review-round-4.md](docs/01-analysis/review-round-4.md) | the round-4 comments (C33–C41) — depth, pointer, fonts, themes |
 | [docs/01-analysis/review-round-3.md](docs/01-analysis/review-round-3.md) | the round-3 comments (C24–C32) — the session journal, bars, glyphs, borders, metric widgets |
@@ -63,6 +64,7 @@ Milestones are proposals; the exit criterion is the gate, not the week (spec §1
 | M5.5 | Workspace | pane tree, hosting (relay + handover), micro-panes, two bars, find modal, themes, job sheets |
 | M5.5b | Depth, pointer, fonts, themes | layer compositor + scrim, gradients, view strip, mouse, glyph tiers, font set, six themes + `theme = terminal` |
 | M5.9 | Planes, glyph grammar, themes 25 | plane model + view, env cells with chains, env discovery cards, 25-theme set |
+| M6.5 | Intent compiler | intent parser + grounding, capability ensure, typed plan, dry-run/undo, verification, agent surface |
 | M5.7 | Journal and metrics | session steps, 8 KiB card, catalog, preamble query, find section 4, echo, glyph/border tokens, `@hist` rings, metric widgets |
 | M6 | Routines and polish | jobs as nodes, cron, reranker flag, seed, `codex-elevated` |
 

@@ -151,6 +151,20 @@ priority signals are quoted where they drove the ranking.
 | R102 | bin.<name>.env.<VAR> addressable; set via a plane | C47 | user | P1 |
 | R103 | Secrets masked, reveal 10 s audited, not a vault; keychain/libsecret at spawn | C44 | user | P0 |
 | R104 | Session plane :let/:unlet, ephemeral, journaled by name only | C45 | user | P2 |
+| R105 | Licence policy: licence column not filter; candidates all kept; register decides packaging | C49 | user | P0 |
+| R106 | NL intent as §10 verb: `?`, `:ask`, intent.plan/run; intent cell; not a chat, not default | C50a | user | P0 |
+| R107 | Pipeline understand→ground→capabilities→plan→dry-run→confirm→execute→verify→report | C50g | user | P0 |
+| R108 | Selector grounding dictionary; enumeration first; date source+timezone named | C50b | user | P0 |
+| R109 | Capability registry: present / unknown-usage (learn) / absent (ensure) | C50c | user | P0 |
+| R110 | Ensure order: present → runner → package manager → cannot; install step with consent+undo | C50c | user | P0 |
+| R111 | Typed plan DAG; argv arrays; predicates; anchor+CAS; idempotency; no implicit shell | C50d | user | P0 |
+| R112 | Dry-run = tool preview + engine diff; confirm shows counts/irreversibles/install cost | C50d | user | P0 |
+| R113 | Undo per step/plan; undo:null forces confirm; compensable:false named | C50d | user | P0 |
+| R114 | Postconditions on graph; verification by authoritative counts; report with assumptions | C50d | user | P0 |
+| R115 | Ask/assume policy; on_fail fallback branch | C50h | user | P0 |
+| R116 | Agent surface intent.plan/run/verify/report; bounded evidence; grants; MCP annotations | C50e | user | P0 |
+| R117 | txn.<id> record + states + ~undo | C50h | user | P1 |
+| R118 | intent composes with §10; plan is a cell | C50a | user | P1 |
 
 ## Non-functional requirements
 
@@ -193,6 +207,11 @@ priority signals are quoted where they drove the ranking.
 | NFR35 | Discovery card lookup ≤ 20 ms warm; no strings/man at startup; strings capped + opt-in | C47 | user | P1 |
 | NFR36 | No secret value in journal/audit/echo/log; reveal ≤ 10 s | C44 | user | P0 |
 | NFR37 | launchctl only after consent; never /etc; failed write leaves prior value | C45 | user | P1 |
+| NFR38 | intent.plan ≤ 500 ms p95 for ≤10k items without a model call | C50 | user | P1 |
+| NFR39 | Agent evidence ≤ 20 items / ≤ 4 KB default, pageable; no file contents | C50e | user | P1 |
+| NFR40 | Predicate checks ≤ 100 ms; failing postcondition stops the DAG | C50d | user | P1 |
+| NFR41 | Capability probe ≤ 100 ms/tool; runner ≤ 2 s cold else install | C50c | user | P1 |
+| NFR42 | No install/destructive step without confirmation; stale plans never run | C50d | user | P0 |
 
 ---
 
@@ -275,6 +294,14 @@ Full rationale in the spec's §14. Status `pending` means the user has not yet c
 | Q46 | May the view edit user-login (launchctl) without per-write consent? | no |
 | Q47 | Is the strings scan on by default? | no, opt-in |
 | Q48 | Theme when the palette cannot be read? | vesper |
+| Q49 | `?` the only escape? | yes (+ :ask, palette, intent.plan) |
+| Q50 | default recent window? | 7 days, printed, one key to change |
+| Q51 | install without per-install confirmation? | no |
+| Q52 | agent evidence page size? | 20 items |
+| Q53 | confirmed plans immutable (CAS)? | yes; stale if graph changed |
+| Q54 | NL needs a model? | not for enumeration/plan; model only parses text |
+| Q55 | dry-run text is undo journal source? | yes |
+| Q56 | install not permitted → stop or nearest capability? | nearest, report cannot for rest |
 
 ---
 
@@ -357,3 +384,20 @@ Full rationale in the spec's §14. Status `pending` means the user has not yet c
 | D65 | bin plane = definitions, not values | pending |
 | D66 | Secrets masked/revealed; vault at spawn | pending |
 | D67 | Glyphs in data; bans; blocks tier | pending |
+
+---
+
+## Decisions added in v0.7 (review round 6)
+
+| ID | Decision | Status |
+|---|---|---|
+| D68 | Licence policy (§4.3): column not filter; register decides packaging; unknown optional | pending |
+| D69 | NL compiler not chat; `?`; intent as §10 verb; prompt stays default | pending |
+| D70 | Nouns are selectors answered by graph; enumeration shown; date source/timezone named | pending |
+| D71 | Capabilities: present/learn/ensure; runner → package manager → cannot | pending |
+| D72 | Typed plan DAG; argv arrays; anchor+CAS; idempotency; no implicit shell | pending |
+| D73 | Dry-run = tool preview + engine diff; undo per step; compensable:false | pending |
+| D74 | Ask/assume policy; on_fail branch; assumptions printed | pending |
+| D75 | Agent surface structured + bounded; grants; MCP annotations | pending |
+| D76 | txn record linking all records; ~undo | pending |
+| D77 | "Cannot" first-class outcome with searched capabilities | pending |

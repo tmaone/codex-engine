@@ -207,6 +207,39 @@ Annex: `configuration-planes.md`. Method: host probes on macOS 27.3 (26C62) — 
 
 ---
 
+## H — Natural-language intent and planning (round 6, 2026-12-21)
+
+| V | Claim | Verdict | Evidence | Annex | Spec |
+| --- | --- | --- | --- | --- | --- |
+| V128 | NL2Bash: 12,609 pairs collected, 9,305 kept; best top-1 49% command structure, 36% full command; semantic-not-syntax errors dominate | verified | ACL L18-1491 §3, §6.2–6.3 (LREC 2018) | nl-intent-planning.md §1 | pending (round 6) |
+| V129 | Terminal-Bench 2.0: 89 CLI tasks, frontier agents below 65% | verified | arXiv:2601.11868 abstract (2026-01-17) | nl-intent-planning.md §1 | pending |
+| V130 | LLMCompiler reports up to 3.7× speedup, 6.7× cost saving, ~9% accuracy vs ReAct via a plan DAG | verified | arXiv:2312.04511 abstract | nl-intent-planning.md §2 | pending |
+| V131 | SWE-agent 12.47% of 2,294 SWE-bench tasks vs 3.8% prior best; early steps dominated by localization/reproduction | verified | arXiv:2405.15793 abstract + §B.3.2 | nl-intent-planning.md §7 | pending |
+| V132 | `cp -n` is no-clobber, not a dry run; macOS/BSD find rejects `-newermt` | verified | host `man cp`; `find -newermt` → illegal option | nl-intent-planning.md §3 | pending |
+| V133 | rmlint has `-n/--dry-run`; fdupes 2.5.2 has none; `brew install -n` exists | verified | host `--help`, versions 2.11.0 / 2.5.2 / brew 7.0.21 | nl-intent-planning.md §3 | pending |
+| V134 | macOS quarantine's second hex field matched kMDItemDownloadedDate (Unix epoch) and kMDItemWhereFroms held the source URL | verified | host probe, `~/Downloads/openclaw-integration.md` (0x6aff6b74 = 2026-11-19 21:34:44 UTC) | nl-intent-planning.md §5 | pending |
+| V135 | Provisioning cold start on this host: `nix run nixpkgs#hello` 1.35 s, `uvx --from pyfiglet` 0.57 s, `npx --yes cowsay` 1.40 s | verified | host timing, 2026-12-21 | nl-intent-planning.md §4 | pending |
+| V136 | Warp denylist overrides allow settings; Copilot `--allow-tool`/`/yolo`/assisted classifier; Claude Code fail-closed on unanalysable commands; Codex approval × sandbox axes | verified | docs.warp.dev, docs.github.com, code.claude.com, developers.openai.com (accessed 2026-12-21) | nl-intent-planning.md §1 | pending |
+
+## I — Example intents: photos, downloads, dedupe, csv (round 6, 2026-12-21)
+
+Annex: `example-intents.md`. Host macOS 27.3 arm64 APFS; measurements taken on a real library and
+downloads folder.
+
+| ID | Claim | Verdict | Evidence | Source | Implication |
+|---|---|---|---|---|---|
+| V137 | A Photos library's item count equals the files under `originals/` | **false** | `Photos.sqlite` `ZASSET` 96,008 rows (95,992 non-trashed) vs 21,759 files in `originals/` (5.4 GB of a 34 GB bundle) | host probe | §18.6: verify with the library's count, never `find \| wc -l` |
+| V138 | Photos `import` is scriptable | true | `sdef Photos.app` declares `import … into album` with `skip check duplicates` (default false); `osascript` shape | sdef; host | §18.5: import step is `compensable:false`; undo is the library's Recently Deleted |
+| V139 | Photos' duplicate detection is scriptable | **false** | no sdef command; GUI Utilities only | sdef; Apple support | §18.7: dedupe intent needs a third-party deduper, not Photos |
+| V140 | `kMDItemWhereFroms` identifies downloads reliably | **partial** | 3 of 8 files in `~/Downloads` carried WhereFroms; same 3 had quarantine; `mdfind` returned no more than `xattr`; Chrome history 0 rows | host probe | §18.3: "downloaded" is a disjunction of weak signals, per-file |
+| V141 | jdupes/fdupes can preview and `jdupes -d` is safe to dry-run | **false** | no dry-run flag in either; `jdupes -d -N` deleted two of three scratch files; preview is `-m`/`-S`/`-j` | host probe; tool docs | §18.5: never plan `jdupes -d`; use rmlint/fclones/czkawka previews |
+| V142 | `du` measures the space a clone saves | **false** | `cp -c` clone of 20 MB: `du -k` 19,532 KB each, 39,064 KB pair | host probe | §18.6: report bytes not deleted, not `du` |
+| V143 | `csvkit` `csvjson` preserves integer keys | **false** | infers floats unless `--no-inference` | host probe | §18.6: validate with `jq -e` and row totals |
+| V144 | On-demand runners can provide a tool with no global install | true | `nix run nixpkgs#hello` 1.35 s; `uvx` 0.57 s; `npx` 1.40 s (cold, this host) | host probe | §18.4: runner before install; latency budget |
+| V145 | BSD `find` has `-newermt`; `cp -n` is a dry-run | **false** | BSD find lacks it; `cp -n` is no-clobber | man find/cp | §18.5: dry-run flags named per tool |
+
+---
+
 ## Corrected claims that changed the design
 
 1. **Nim "formally verified with Lean"** — not true (V2). No design impact; remove from any rationale.
