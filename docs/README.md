@@ -47,6 +47,9 @@ set, in reading order.
 | `02-research/execution-contract-prior-art.md` | The round-11 research: workflow schemas, envelopes, result formats, locks and queues | you want the grounding for §22 |
 | `02-research/slot-filling-prior-art.md` | The round-11 research: completion engines, ghost text, clarification policy, slot grammar, safety | you want the grounding for §23.2–23.6 |
 | `02-research/network-and-macos-nix.md` | The round-11 research: `net.*` cells, permissions, the macOS Nix stack and option documents | you want the grounding for §23.7 and §21.8 |
+| `02-research/nix-universal-substrate.md` | The round-12 research: nixpkgs vs distro catalogues, coverage, cost, prior art, Repology, the recommendation (D124) | you want the grounding for §21.8 |
+| `02-research/model-pipeline.md` | The round-12 research: embedders, rerankers, small models, fine-tuning, measured latencies, three stack tiers | you want the grounding for §13.6 |
+| `02-research/macos-prefs-and-sys-attributes.md` | The round-12 research: `defaults` domains and cfprefsd, `system_profiler` timings, thermals, Linux equivalents | you want the grounding for §9.13 |
 | `02-research/daemon-service-managers.md` | The round-8 research: launchd/systemd/OpenRC/runit/s6 lifecycle, socket activation and fd handoff, binary replacement, client-state continuity, packaging, capability matrix, upgrade protocol | you want the grounding for service install/upgrade |
 | `02-research/themes-and-glyphs.md` | the round-5 research: the ranked 25-theme default set with licences and measured WCAG contrast; the Unicode glyph inventory with EAW classes and measured font coverage; raw data in `data/theme-*.json`, `data/glyph-inventory-probe.json`, `data/ucd-*.txt` | you want the grounding for §15.13.3 and §15.18.3 |
 | `02-research/depth-and-mouse.md` | The round-4 research: terminal dim/palette queries, how apps dim a background, gradient arithmetic, tab indicators, mouse protocols and a depth model + mouse table for §15 | you want the grounding for depth, gradients, tabs and the mouse |
@@ -64,7 +67,8 @@ set, in reading order.
 | `10-specification/codex-engine-spec-v0.11.md` | Eleventh iteration: round 10 (§21 file-type universe and package catalogues) | you want the previous iteration |
 | `10-specification/codex-engine-spec-v0.12.md` | Twelfth iteration: round 11 (§22 execution contract; §23 top-down grounding; §23.7 `net`) | you want the last numbered iteration |
 | `10-specification/codex-engine-spec-v1.0.md` | Edition 1: v0.12 content reorganised — Part 0, seven parts, chapter briefs | you want the first edition |
-| `10-specification/codex-engine-spec-v1.1.md` | **The specification, Edition 1.1, for review** — v1.0 + round 12 (answers to D1–D20; §22.12 intermediate response; §9.13 `sys` and `config.defaults`) | you are reviewing the design |
+| `10-specification/codex-engine-spec-v1.1.md` | Edition 1.1: v1.0 + round 12 answers (D1–D20) | you want the answers before the research |
+| `10-specification/codex-engine-spec-v1.2.md` | **The specification, Edition 1.2, for review** — v1.1 + round-12 research folded (§21.8 D124 Nix substrate; §13.6 model tiers; §9.13 measured) | you are reviewing the design |
 
 ## How to review
 

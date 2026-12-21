@@ -241,6 +241,9 @@ priority signals are quoted where they drove the ranking.
 | R192 | config.defaults via defaults (read export, write write), managed read-only | C72 | user | P1 |
 | R193 | Agent token/grants persist across restart, upgrade, reconnect | C77 | user | P0 |
 | R194 | Three-way rollback keeps intervening edits | C81 | user | P1 |
+| R195 | nixpkgs base catalogue + native overlay + Repology join hint | Q93 | user | P0 |
+| R196 | Model stack tiers 200 MB / 700 MB / 1.5 GB; own ONNX entries; build-time seed embeddings | V278–V285 | user | P1 |
+| R197 | Build-time classification by fine-tune or embedding-kNN, not zero-shot | V284 | user | P1 |
 
 ## Non-functional requirements
 
@@ -436,7 +439,7 @@ Full rationale in the spec's §14. Status `pending` means the user has not yet c
 | Q90 | Denied paths ever shown? | no |
 | Q91 | net.port.listen partial without root? | yes, marked |
 | Q92 | Cache public IP? | no |
-| Q93 | Should Nix be the universal package substrate? | research deleg_5c74fba2; default nix-primary with native fallback |
+| Q93 | Should Nix be the universal package substrate? | research deleg_5c74fba2; default nix-primary with native fallback | — answered by D124
 
 ---
 
@@ -628,3 +631,10 @@ Full rationale in the spec's §14. Status `pending` means the user has not yet c
 
 D1, D3, D4, D6, D7, D8, D10, D11, D12, D14, D15, D16, D17, D18, D19, D20: status → agreed
 (D5 agreed, flexible; D14 explained). D2 reversed in v0.2.
+
+## Decisions added in v1.2 (round-12 research folded)
+
+| ID | Decision | Status |
+|---|---|---|
+| D124 | Nix is the base catalogue and acquisition route; native managers overlay and fallback | agreed |
+| D125 | Model stack as three budget tiers; own ONNX entries; fine-tune/kNN classifier at build time | agreed |

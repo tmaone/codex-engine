@@ -4,6 +4,26 @@ All notable changes to the specification and the repository are recorded here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions are *specification*
 iterations; the software version starts at M0.
 
+## [1.2] — 2026-12-22
+
+Round-12 research folded (deleg_5c74fba2): `nix-universal-substrate.md`, `model-pipeline.md`,
+`macos-prefs-and-sys-attributes.md`; V268–V292.
+
+### Added / changed
+
+- **§21.8 the substrate decision (Q93 → D124)**: nixpkgs is the base catalogue and acquisition
+  route (152,779 attrs / 117,241 names; x86_64-darwin 71 attrs — dropped in 26.11), native
+  managers overlay for casks, unfree, kernels and firmware; Flox and mise as prior art; Repology
+  as join hint (55 % Debian coverage); Docker not needed for index harvest.
+- **§13.6 model pipeline**: jina-code 162 MB is the int8 file (fastembed-rs registers 641 MB);
+  fastembed-rs gaps; EmbeddingGemma-2 (Apache-2.0); timings (0.6B embed = 166–187 s / 1k
+  chunks); rerankers shortlist-only; zero-shot weak → fine-tune/embedding-kNN classifier;
+  three stack tiers (200 MB / 700 MB / 1.5 GB).
+- **§9.13 corrected**: `system_profiler -detailLevel full` is 28.77 s / 8.86 MB, no
+  `SPVolumesDataType`, fonts 23.45 s; unprivileged thermals answer `unknown` (pressure level
+  readable); defaults 439 domains, top-level keys only, XML export.
+- R195–R197, D124–D125; Q93 answered.
+
 ## [1.1] — 2026-12-21
 
 Review round 12: the user's answers to decisions D1–D20 (C65–C81) and the mechanisms they add.

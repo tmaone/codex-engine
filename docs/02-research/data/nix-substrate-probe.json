@@ -1,0 +1,943 @@
+{
+ "probed": "2026-12-22",
+ "host": {
+  "os": "macOS 27.3",
+  "system": "aarch64-darwin",
+  "nix": "2.36.1",
+  "nixpkgs_rev": "1e69be93f90631933f1b6cb823bc985c152d2575",
+  "nixpkgs_snapshot_last_modified": "2026-12-17T15:50:53Z"
+ },
+ "source": "https://channels.nixos.org/nixpkgs-unstable/packages.json.br",
+ "seed": {
+  "brotli_bytes": 10641005,
+  "raw_bytes": 422845521,
+  "attrs": 152779,
+  "unique_pname": 117241,
+  "unique_pname_version": 127094,
+  "top_level_attrs": 25247,
+  "top_level_unique_pname": 23639,
+  "namespaces": [
+   [
+    "rPackages",
+    35146
+   ],
+   [
+    "haskellPackages",
+    19598
+   ],
+   [
+    "python313Packages",
+    11954
+   ],
+   [
+    "python314Packages",
+    11953
+   ],
+   [
+    "emacsPackages",
+    6845
+   ],
+   [
+    "typstPackages",
+    6488
+   ],
+   [
+    "texlivePackages",
+    4761
+   ],
+   [
+    "sbclPackages",
+    4704
+   ],
+   [
+    "vimPlugins",
+    2336
+   ],
+   [
+    "perl5Packages",
+    1933
+   ]
+  ]
+ },
+ "platforms": {
+  "declared_per_system": {
+   "x86_64-linux": 137230,
+   "aarch64-linux": 135564,
+   "x86_64-darwin": 71,
+   "aarch64-darwin": 124893
+  },
+  "linux_only": 12808,
+  "darwin_only": 0,
+  "both": 124903,
+  "neither": 15068,
+  "no_platforms_field": 14633,
+  "distinct_values": 117
+ },
+ "x86_64_darwin": {
+  "attrs_with_platform": 71,
+  "dropped_in": "nixpkgs 26.11",
+  "eval_error": "Nixpkgs 26.11 has dropped support for x86_64-darwin; 26.05 receives security fixes until end of 2026"
+ },
+ "license": {
+  "present": 139646,
+  "spdxId": 120916,
+  "none": 13133,
+  "simple": 113789,
+  "list": 17685,
+  "compound": 7115,
+  "exception": 54,
+  "raw_string": 1002,
+  "distinct_spdx": 247,
+  "top": [
+   [
+    "MIT",
+    41893
+   ],
+   [
+    "BSD-3-Clause",
+    16715
+   ],
+   [
+    "GPL-3.0-only",
+    12700
+   ],
+   [
+    "Apache-2.0",
+    11094
+   ],
+   [
+    "GPL-2.0-only",
+    5755
+   ],
+   [
+    "GPL-2.0-or-later",
+    5415
+   ],
+   [
+    "GPL-3.0-or-later",
+    3533
+   ],
+   [
+    "LPPL-1.3c",
+    3298
+   ]
+  ]
+ },
+ "flags": {
+  "unfree": 8920,
+  "broken": 14589,
+  "mainProgram": 27345,
+  "meta_fields": {
+   "maintainers": 152707,
+   "position": 152696,
+   "identifiers": 152662,
+   "available": 152591,
+   "broken": 152591,
+   "insecure": 152591,
+   "name": 152591,
+   "nonTeamMaintainers": 152591,
+   "outputsToInstall": 152591,
+   "problems": 152591,
+   "unfree": 152591,
+   "unsupported": 152591,
+   "homepage": 143541,
+   "license": 139646,
+   "platforms": 138163,
+   "maintainersPosition": 110946,
+   "description": 101226,
+   "hydraPlatforms": 64244,
+   "mainProgram": 27348,
+   "isBuildPythonPackage": 26361
+  }
+ },
+ "evalandcost": {
+  "meta_sweep_warm_s": 14.48,
+  "sweep_records": 26467,
+  "sweep_json_bytes": 9685731,
+  "attrs_aarch64_darwin": 29045,
+  "nix_search_cold_s": 26.47,
+  "nix_search_warm_s": 1.19,
+  "nix_search_fields": [
+   "description",
+   "pname",
+   "version"
+  ],
+  "offline_eval_s": 0.48,
+  "offline_search_s": 1.53,
+  "store_start": "1.3G / 3471 paths",
+  "store_after": "1.4G / 26482 paths after all outPath/narinfo probes (outPath eval adds .drv closures; du +~80-100 MB)"
+ },
+ "substitutes": {
+  "note": "narinfo HTTP 200 from cache.nixos.org for top-level attrs, non-broken/non-unfree/declared-platform; random samples 2026-12-22; small n",
+  "popular_list": {
+   "x86_64-linux": "31/31",
+   "aarch64-darwin": "30/31 (vlc unfree)"
+  },
+  "sample45": {
+   "x86_64-linux": "43/43 eval-ok",
+   "aarch64-darwin": "37/38 eval-ok (7 attrs failed eval, 1 404 in raw 45)",
+   "aarch64-linux": "40/40 eval-ok"
+  },
+  "raw_sample": [
+   {
+    "system": "aarch64-darwin",
+    "attr": "xmlformat",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "aarch64-darwin",
+    "attr": "scorecard",
+    "status": "ok",
+    "http": "404"
+   },
+   {
+    "system": "aarch64-darwin",
+    "attr": "leddy",
+    "status": "eval-error",
+    "http": "       to ~/.config/nixpkgs/config.nix."
+   },
+   {
+    "system": "aarch64-darwin",
+    "attr": "chromium-bsu",
+    "status": "eval-error",
+    "http": "       to ~/.config/nixpkgs/config.nix."
+   },
+   {
+    "system": "aarch64-darwin",
+    "attr": "adapta-gtk-theme",
+    "status": "eval-error",
+    "http": "       to ~/.config/nixpkgs/config.nix."
+   },
+   {
+    "system": "aarch64-darwin",
+    "attr": "capslock",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "aarch64-darwin",
+    "attr": "updfparser",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "aarch64-darwin",
+    "attr": "weechat-matrix-rs",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "aarch64-darwin",
+    "attr": "wayfire-with-plugins",
+    "status": "eval-error",
+    "http": "       to ~/.config/nixpkgs/config.nix."
+   },
+   {
+    "system": "aarch64-darwin",
+    "attr": "sniffnet",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "aarch64-darwin",
+    "attr": "netcat-openbsd",
+    "status": "eval-error",
+    "http": "       to ~/.config/nixpkgs/config.nix."
+   },
+   {
+    "system": "aarch64-darwin",
+    "attr": "as31",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "aarch64-darwin",
+    "attr": "pipet",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "aarch64-darwin",
+    "attr": "prometheus-artifactory-exporter",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "aarch64-darwin",
+    "attr": "bup",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "aarch64-darwin",
+    "attr": "cargo-shuttle",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "aarch64-darwin",
+    "attr": "s3backer",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "aarch64-darwin",
+    "attr": "helm-docs",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "aarch64-darwin",
+    "attr": "ff2mpv-rust",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "aarch64-darwin",
+    "attr": "alloy6",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "aarch64-darwin",
+    "attr": "arduino-ci",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "aarch64-darwin",
+    "attr": "zilla-slab",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "aarch64-darwin",
+    "attr": "shabnam-fonts",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "aarch64-darwin",
+    "attr": "algol68g",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "aarch64-darwin",
+    "attr": "hachoir",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "aarch64-darwin",
+    "attr": "panicparse",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "aarch64-darwin",
+    "attr": "open-pdf-sign",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "aarch64-darwin",
+    "attr": "libvdpau",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "aarch64-darwin",
+    "attr": "ocsp-server",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "aarch64-darwin",
+    "attr": "liblo",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "aarch64-darwin",
+    "attr": "cpupower-gui",
+    "status": "eval-error",
+    "http": "       to ~/.config/nixpkgs/config.nix."
+   },
+   {
+    "system": "aarch64-darwin",
+    "attr": "cardo",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "aarch64-darwin",
+    "attr": "dlib",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "aarch64-darwin",
+    "attr": "pyrseas",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "aarch64-darwin",
+    "attr": "cherry-studio",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "aarch64-darwin",
+    "attr": "swtpm",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "aarch64-darwin",
+    "attr": "albedo",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "aarch64-darwin",
+    "attr": "lookup-license",
+    "status": "eval-error",
+    "http": "       to ~/.config/nixpkgs/config.nix."
+   },
+   {
+    "system": "aarch64-darwin",
+    "attr": "libxcrypt",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "aarch64-darwin",
+    "attr": "tocaia",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "aarch64-darwin",
+    "attr": "xkbvalidate",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "aarch64-darwin",
+    "attr": "fluux-messenger",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "aarch64-darwin",
+    "attr": "bintools",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "aarch64-darwin",
+    "attr": "picard",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "aarch64-darwin",
+    "attr": "microbin",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "x86_64-linux",
+    "attr": "polonium",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "x86_64-linux",
+    "attr": "cascadia-code",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "x86_64-linux",
+    "attr": "tortoisehg",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "x86_64-linux",
+    "attr": "zandronum",
+    "status": "eval-error",
+    "http": "       to ~/.config/nixpkgs/config.nix."
+   },
+   {
+    "system": "x86_64-linux",
+    "attr": "codechecker-unwrapped",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "x86_64-linux",
+    "attr": "rqlite",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "x86_64-linux",
+    "attr": "tabbyapi",
+    "status": "eval-error",
+    "http": "         }"
+   },
+   {
+    "system": "x86_64-linux",
+    "attr": "blacken-docs",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "x86_64-linux",
+    "attr": "jansson",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "x86_64-linux",
+    "attr": "sphinxygen",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "x86_64-linux",
+    "attr": "caprine",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "x86_64-linux",
+    "attr": "whale",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "x86_64-linux",
+    "attr": "lesbar",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "x86_64-linux",
+    "attr": "psst",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "x86_64-linux",
+    "attr": "mariadb_1011",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "x86_64-linux",
+    "attr": "irtt",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "x86_64-linux",
+    "attr": "hydrapaper",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "x86_64-linux",
+    "attr": "xbattbar",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "x86_64-linux",
+    "attr": "gitit",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "x86_64-linux",
+    "attr": "phantomsocks",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "x86_64-linux",
+    "attr": "sct",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "x86_64-linux",
+    "attr": "xorex",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "x86_64-linux",
+    "attr": "apostrophe",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "x86_64-linux",
+    "attr": "rime-cli",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "x86_64-linux",
+    "attr": "cbfstool",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "x86_64-linux",
+    "attr": "adoptopenjdk-icedtea-web",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "x86_64-linux",
+    "attr": "libxkbcommon",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "x86_64-linux",
+    "attr": "emacs31-gtk3",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "x86_64-linux",
+    "attr": "projclean",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "x86_64-linux",
+    "attr": "xdg-desktop-portal-phosh",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "x86_64-linux",
+    "attr": "mnemosyne",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "x86_64-linux",
+    "attr": "flashfocus",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "x86_64-linux",
+    "attr": "bruteforce-luks",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "x86_64-linux",
+    "attr": "chase",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "x86_64-linux",
+    "attr": "tern",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "x86_64-linux",
+    "attr": "rars",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "x86_64-linux",
+    "attr": "findomain",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "x86_64-linux",
+    "attr": "cgt-calc",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "x86_64-linux",
+    "attr": "spirv-cross",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "x86_64-linux",
+    "attr": "gogogadget",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "x86_64-linux",
+    "attr": "emgucv",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "x86_64-linux",
+    "attr": "atftp",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "x86_64-linux",
+    "attr": "lstk",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "x86_64-linux",
+    "attr": "dasht",
+    "status": "ok",
+    "http": "200"
+   },
+   {
+    "system": "x86_64-linux",
+    "attr": "screentest",
+    "status": "ok",
+    "http": "200"
+   }
+  ],
+  "aarch64_linux": [
+   {
+    "attr": "imgur-screenshot",
+    "http": "200"
+   },
+   {
+    "attr": "libxfs",
+    "http": "200"
+   },
+   {
+    "attr": "givaro",
+    "http": "200"
+   },
+   {
+    "attr": "hscolour",
+    "http": "200"
+   },
+   {
+    "attr": "git-quickfix",
+    "http": "200"
+   },
+   {
+    "attr": "devbox",
+    "http": "200"
+   },
+   {
+    "attr": "lbzip2",
+    "http": "200"
+   },
+   {
+    "attr": "qadwaitadecorations-qt6",
+    "http": "200"
+   },
+   {
+    "attr": "supermariowar",
+    "http": "200"
+   },
+   {
+    "attr": "vaporizer2",
+    "http": "200"
+   },
+   {
+    "attr": "hjson-go",
+    "http": "200"
+   },
+   {
+    "attr": "escrotum",
+    "http": "200"
+   },
+   {
+    "attr": "stylelint-lsp",
+    "http": "200"
+   },
+   {
+    "attr": "whoogle-search",
+    "http": "200"
+   },
+   {
+    "attr": "zeroc-ice",
+    "http": "200"
+   },
+   {
+    "attr": "rofi",
+    "http": "200"
+   },
+   {
+    "attr": "abella",
+    "http": "200"
+   },
+   {
+    "attr": "kitsas",
+    "http": "200"
+   },
+   {
+    "attr": "aurulent-sans",
+    "http": "200"
+   },
+   {
+    "attr": "ripes",
+    "http": "200"
+   },
+   {
+    "attr": "freecell-solver",
+    "http": "200"
+   },
+   {
+    "attr": "git-cola",
+    "http": "200"
+   },
+   {
+    "attr": "rush-lyrics",
+    "http": "200"
+   },
+   {
+    "attr": "netcdf",
+    "http": "200"
+   },
+   {
+    "attr": "gdu",
+    "http": "200"
+   },
+   {
+    "attr": "linyaps",
+    "http": "200"
+   },
+   {
+    "attr": "libtiger",
+    "http": "200"
+   },
+   {
+    "attr": "diesel-cli-ext",
+    "http": "200"
+   },
+   {
+    "attr": "codegraph",
+    "http": "200"
+   },
+   {
+    "attr": "starcharts",
+    "http": "200"
+   },
+   {
+    "attr": "isd",
+    "http": "200"
+   },
+   {
+    "attr": "smartdeblur",
+    "http": "200"
+   },
+   {
+    "attr": "ps3netsrv",
+    "http": "200"
+   },
+   {
+    "attr": "gnuplot_aquaterm",
+    "http": "200"
+   },
+   {
+    "attr": "guile-hall",
+    "http": "200"
+   },
+   {
+    "attr": "git-doc",
+    "http": "200"
+   },
+   {
+    "attr": "cerca",
+    "http": "200"
+   },
+   {
+    "attr": "cli-tips",
+    "http": "200"
+   },
+   {
+    "attr": "gmime",
+    "http": "200"
+   },
+   {
+    "attr": "sway-audio-idle-inhibit",
+    "http": "200"
+   }
+  ]
+ },
+ "nix_darwin": {
+  "repo_commit": "b5cf18e386c429d26c9e53d47b03da68cf2121a0 (2026-12-21)",
+  "defaults_modules": 23,
+  "defaults_mkOption": 204,
+  "per_domain": {
+   "NSGlobalDomain": 55,
+   "dock": 44,
+   "trackpad": 22,
+   "finder": 20,
+   "WindowManager": 12,
+   "loginwindow": 12,
+   "clock": 8,
+   "screencapture": 7,
+   "ActivityMonitor": 5,
+   "universalaccess": 5
+  },
+  "manual_option_ids": 1167,
+  "darwin_option_docs": 1165,
+  "home_manager_option_docs": 5630,
+  "homebrew_options": 61,
+  "write_path": "defaults write / defaults delete at activation; user domains via launchctl asuser <uid> sudo --user=<user> -- defaults write; restarts Dock only"
+ },
+ "repology": {
+  "fetched": "2026-12-22",
+  "projects": 342072,
+  "packages": 5253121,
+  "nix_unstable_packages": "121k",
+  "nix_unstable_projects": "93k",
+  "mapped_packages": {
+   "homebrew": "8.5k",
+   "debian_13": "38k",
+   "fedora_43": "24k",
+   "alpine_edge": "12k",
+   "arch": "12k",
+   "aur": "103k",
+   "nix_unstable": "121k"
+  },
+  "catalogue_counts": {
+   "homebrew_formulae": 8801,
+   "debian_binary": 68829,
+   "fedora_rpms": 77664,
+   "alpine_packages": 27587,
+   "arch_official": 15811,
+   "aur": 131010,
+   "nix_attrs": 152779
+  }
+ },
+ "prior_art": {
+  "flox": "v1.21.1 2026-12-16, 4235 stars, GPL-2.0, base catalog from nixpkgs fork, daily nixos-unstable, narinfo checks",
+  "devbox": "0.23.1 2026-12-15, 12540 stars, Nixhub search API 0.244 s",
+  "devenv": "v2.4.0 2026-09-24, 7905 stars",
+  "mise": "v2026.12.15 2026-12-21, 37269 stars, experimental native Nix backend + private store",
+  "nix_portable": "latest release v012 2024-04-15; vs pushed 2026-12-21; 1454 stars; Linux only",
+  "pkgx": "9946 stars",
+  "hermit": "956 stars",
+  "proto": "1474 stars"
+ }
+}

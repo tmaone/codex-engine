@@ -1,0 +1,7 @@
+via defaults: one
+after direct edit, plutil: {   "Extra" => "direct"   "K" => "two" } 
+after direct edit, defaults read K: two
+defaults read Extra: direct
+2s later defaults read K: two
+file now: {'Extra': 'direct', 'K': 'two'}
+cleaned: False

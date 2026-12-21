@@ -1,0 +1,266 @@
+[
+ {
+  "type": "SPHardwareDataType",
+  "sec": 0.22,
+  "bytes": 611,
+  "records": 1,
+  "ok": true,
+  "rc": 0
+ },
+ {
+  "type": "SPSoftwareDataType",
+  "sec": 0.18,
+  "bytes": 428,
+  "records": 1,
+  "ok": true,
+  "rc": 0
+ },
+ {
+  "type": "SPUSBDataType",
+  "sec": 0.16,
+  "bytes": 30,
+  "records": 0,
+  "ok": true,
+  "rc": 0
+ },
+ {
+  "type": "SPPowerDataType",
+  "sec": 0.14,
+  "bytes": 1177,
+  "records": 4,
+  "ok": true,
+  "rc": 0
+ },
+ {
+  "type": "SPDisplaysDataType",
+  "sec": 0.24,
+  "bytes": 1171,
+  "records": 1,
+  "ok": true,
+  "rc": 0
+ },
+ {
+  "type": "SPNetworkDataType",
+  "sec": 0.18,
+  "bytes": 6852,
+  "records": 5,
+  "ok": true,
+  "rc": 0
+ },
+ {
+  "type": "SPAudioDataType",
+  "sec": 0.26,
+  "bytes": 643,
+  "records": 1,
+  "ok": true,
+  "rc": 0
+ },
+ {
+  "type": "SPBluetoothDataType",
+  "sec": 0.16,
+  "bytes": 1929,
+  "records": 1,
+  "ok": true,
+  "rc": 0
+ },
+ {
+  "type": "SPAirPortDataType",
+  "sec": 7.4,
+  "bytes": 5830,
+  "records": 1,
+  "ok": true,
+  "rc": 0
+ },
+ {
+  "type": "SPPCIDataType",
+  "sec": 0.1,
+  "bytes": 2005,
+  "records": 3,
+  "ok": true,
+  "rc": 0
+ },
+ {
+  "type": "SPCameraDataType",
+  "sec": 0.22,
+  "bytes": 33,
+  "records": 0,
+  "ok": true,
+  "rc": 0
+ },
+ {
+  "type": "SPPrintersDataType",
+  "sec": 0.12,
+  "bytes": 143,
+  "records": 1,
+  "ok": true,
+  "rc": 0
+ },
+ {
+  "type": "SPExtensionsDataType",
+  "sec": 0.58,
+  "bytes": 269047,
+  "records": 389,
+  "ok": true,
+  "rc": 0
+ },
+ {
+  "type": "SPMemoryDataType",
+  "sec": 0.24,
+  "bytes": 146,
+  "records": 1,
+  "ok": true,
+  "rc": 0
+ },
+ {
+  "type": "SPUniversalAccessDataType",
+  "sec": 0.2,
+  "bytes": 405,
+  "records": 1,
+  "ok": true,
+  "rc": 0
+ },
+ {
+  "type": "SPSecureElementDataType",
+  "sec": 0.21,
+  "bytes": 484,
+  "records": 1,
+  "ok": true,
+  "rc": 0
+ },
+ {
+  "type": "SPFontsDataType",
+  "sec": 23.45,
+  "bytes": 4533325,
+  "records": 2537,
+  "ok": true,
+  "rc": 0
+ },
+ {
+  "type": "SPStorageDataType",
+  "sec": 0.49,
+  "bytes": 9379,
+  "records": 16,
+  "ok": true,
+  "rc": 0
+ },
+ {
+  "type": "SPThunderboltDataType",
+  "sec": 0.93,
+  "bytes": 2735,
+  "records": 2,
+  "ok": true,
+  "rc": 0
+ },
+ {
+  "type": "SPInternationalDataType",
+  "sec": 0.22,
+  "bytes": 1908,
+  "records": 3,
+  "ok": true,
+  "rc": 0
+ },
+ {
+  "type": "SPConfigurationProfileDataType",
+  "sec": 0.41,
+  "bytes": 47,
+  "records": 0,
+  "ok": true,
+  "rc": 0
+ },
+ {
+  "type": "SPApplicationsDataType",
+  "sec": 2.17,
+  "bytes": 152532,
+  "records": 374,
+  "ok": true,
+  "rc": 0
+ },
+ {
+  "type": "SPStartupItemDataType",
+  "sec": 0.2,
+  "bytes": 38,
+  "records": 0,
+  "ok": true,
+  "rc": 0
+ },
+ {
+  "type": "SPManagedClientDataType",
+  "sec": 0.2,
+  "bytes": 40,
+  "records": 0,
+  "ok": true,
+  "rc": 0
+ },
+ {
+  "type": "SPInstallHistoryDataType",
+  "sec": 0.24,
+  "bytes": 4716,
+  "records": 28,
+  "ok": true,
+  "rc": 0
+ },
+ {
+  "type": "SPNVMeDataType",
+  "sec": 0.3,
+  "bytes": 2596,
+  "records": 2,
+  "ok": true,
+  "rc": 0
+ },
+ {
+  "type": "SPEthernetDataType",
+  "sec": 0.22,
+  "bytes": 762,
+  "records": 1,
+  "ok": true,
+  "rc": 0
+ },
+ {
+  "type": "SPDiagnosticsDataType",
+  "sec": 0.22,
+  "bytes": 38,
+  "records": 0,
+  "ok": true,
+  "rc": 0
+ },
+ {
+  "type": "SPDeveloperToolsDataType",
+  "sec": 0.21,
+  "bytes": 997,
+  "records": 1,
+  "ok": true,
+  "rc": 0
+ },
+ {
+  "type": "SPFirewallDataType",
+  "sec": 0.21,
+  "bytes": 1003,
+  "records": 1,
+  "ok": true,
+  "rc": 0
+ },
+ {
+  "type": "SPNetworkVolumeDataType",
+  "sec": 0.2,
+  "bytes": 288,
+  "records": 1,
+  "ok": true,
+  "rc": 0
+ },
+ {
+  "type": "SPCardReaderDataType",
+  "sec": 0.36,
+  "bytes": 37,
+  "records": 0,
+  "ok": true,
+  "rc": 0
+ },
+ {
+  "type": "SPiBridgeDataType",
+  "sec": 0.36,
+  "bytes": 564,
+  "records": 1,
+  "ok": true,
+  "rc": 0
+ }
+]

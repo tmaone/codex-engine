@@ -11,14 +11,14 @@ ranked set of annotated candidates when the name is unknown, and **mutate** a sp
 real file with a validated, reversible write — instead of searching, grepping, reading, guessing and
 writing back on every prompt, on every machine. Rust, single daemon per machine, small surface.
 
-> **Status: specification only — no code yet.** The design is at **v1.1** (Edition 1.1; through review round 12) and open for review.
+> **Status: specification only — no code yet.** The design is at **v1.2** (Edition 1.2; through review round 12 and its research) and open for review.
 > `codex-engine` is a working name: it is free on crates.io, `codex` is not (Q5).
 
 ## Start here
 
 | Document | What it is |
 |---|---|
-| **[docs/10-specification/codex-engine-spec-v1.1.md](docs/10-specification/codex-engine-spec-v1.1.md)** | the specification, **Edition 1.1** — Part 0 + 31 sections in 7 parts + appendix, plus round 12 (§22.12 intermediate response, §9.13 `sys` and `config.defaults`). Read Part 0, then §29 and §30 |
+| **[docs/10-specification/codex-engine-spec-v1.2.md](docs/10-specification/codex-engine-spec-v1.2.md)** | the specification, **Edition 1.2** — Part 0 + 31 sections in 7 parts + appendix, plus round 12 and its research (Nix substrate D124, model tiers, `sys`/`defaults` measured). Read Part 0, then §29 and §30 |
 | [docs/01-analysis/review-round-12.md](docs/01-analysis/review-round-12.md) | the round-12 answers (C65–C81) to D1–D20 — intermediate response, `sys`, defaults, build-time seeding, Nix substrate question |
 | [docs/01-analysis/review-round-11.md](docs/01-analysis/review-round-11.md) | the round-11 comments (C61–C64) — execution contract, top-down grounding, `net` |
 | [docs/10-specification/codex-engine-spec-v0.12.md](docs/10-specification/codex-engine-spec-v0.12.md) | the last numbered iteration before the Edition 1 restructure |
