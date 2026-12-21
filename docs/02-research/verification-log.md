@@ -326,6 +326,54 @@ macOS 27.3 arm64; containers `debian:trixie`, `fedora:43`, `alpine:3.23`.
 
 ---
 
+## N — Package catalogues and popularity (round 10, 2026-12-21)
+
+Annex: `package-catalogues.md`; raw probes `data/package-catalogue-probes.json`. Host probes
+2026-12-21 (brew 7.0.21, nix 2.36.1). Spec column is pending v0.11's catalogue chapter.
+
+| V | Claim | Verdict | Evidence | Annex § | Spec § |
+|---|---|---|---|---|---|
+| V197 | Homebrew formula/cask JSON is small enough to seed | true | formula.json 32.9 MB / 8,801; cask.json 20.0 MB / 7,963; cask has no `license` field; `brew info --json=v2` is local | §a | pending |
+| V198 | Brew analytics is a user count | **false** | install 30d: 23,166 items, 28.1 M events, window 2026-11-21→12-21; docs: upgrades+reinstalls = operations; opt-out `brew analytics off` / `HOMEBREW_NO_ANALYTICS=1`; 365 d retention | §a, §d | pending |
+| V199 | nixpkgs `packages.json.br` carries descriptions | true | 10.6 MB brotli → 422.8 MB, 152,779 attrs; meta{description, homepage, license.spdxId, mainProgram, platforms, position, outputsToInstall}; position `pkgs/by-name/ri/ripgrep/package.nix:68`; 27,345 with mainProgram | §a | pending |
+| V200 | `nix search --json` gives the catalogue fields | **false** | nix 2.36.1 returns only description, pname, version; full meta needs `nix eval …meta --json` | §a | pending |
+| V201 | search.nixos.org is an open JSON API | true, undocumented | POST `/backend/latest-53-nixos-unstable/_search` 200 with Basic auth found in the site JS; 152,774 package docs; fields package_attr_name, _license, _mainProgram, _position, _app_categories, _dep_count | §a | pending |
+| V202 | Debian Packages/Sources carry licence | **false** | trixie main: 68,829 binary, 37,652 source, Contents 12.7 MB; no licence field in either; Popcon by_inst 3.48 MB / 230,996 rows, 297,882 submissions | §a, §b | pending |
+| V203 | popcon has a regression signal | **false** | fields inst/vote/old/recent/no-files; FAQ: vote = package used within 30 d; no regression field — diff daily snapshots | §d | pending |
+| V204 | Fedora's packages site/API is queryable | **partly** | F43 primary 16.0 MB / 77,664 rpms, comps 158 groups; packages.fedoraproject.org static, 75,495 (2026-12-19), `/api/v1` 404; mdapi branches f44/f45/rawhide, f43 absent | §a | pending |
+| V205 | Arch sync db lacks enough fields | true | core 300 + extra 15,327 + multilib 184 = 15,811; desc has NAME/VERSION/DESC/CSIZE/ISIZE/URL/LICENSE/DEPENDS/OPTDEPENDS, no homepage; AUR yay NumVotes 2,651, Popularity 9.01668 | §a | pending |
+| V206 | pkgstats popularity is a share of reports | true | ripgrep Nov 2026: samples 33,571, count 26,787, popularity 79.79; methodology: count ÷ monthly report total; opt-in weekly, bucket closes after month | §a, §d | pending |
+| V207 | Alpine APKINDEX has enough to normalise | true | v3.23 main 5,869 + community 21,718 = 27,587; fields P,V,A,S,I,T,U,L,o,m,D,p,i,k | §a | pending |
+| V208 | software.opensuse.org has a JSON API | UNVERIFIED / blocked | JSON-style requests 403 "openSUSE check", OBS search 401 unauth; Tumbleweed primary 17.5 MB / 52,968 rpms, appdata 9.6 MB | §a | pending |
+| V209 | Gentoo is queryable and current | true | p.g.o 19,461 packages, JSON atom/description/versions/maintainers/use, refresh 5 min; GraphQL since 2020; gentoo.git 2.8 GB | §a | pending |
+| V210 | Aggregators cover cross-manager identity | true | Repology 177 repo rows for ripgrep, ≤1 req/s; deps.dev 3,051 React versions, licences+advisories; ecosyste.ms 19.8 M packages, CC-BY-SA-4.0; Scorecard 5.4 (2026-11-23) | §a | pending |
+| V211 | Registry downloads are comparable across registries | **false** | npm 159,361 last month; crates 1,731,201 total / 155,672 recent (90 d); PyPI pypistats 429 on first hit, 180-day series; GitHub stars are repo-level | §a, §d | pending |
+| V212 | Flathub appstream exposes install counts | **false** | v2 appstream record has project_license, categories, keywords, releases, is_eol; no downloads/popularity field | §a, §d | pending |
+
+---
+
+## O — File-type universes and Nix as a resource (round 10, 2026-12-21)
+
+Annexes: `filetype-universes.md`, `nix-knowledge-resource.md` (+ `data/nix-knowledge-probe.json`).
+Host macOS 27.3 arm64; Debian trixie container.
+
+| ID | Claim | Verdict | Evidence | Source | Implication |
+|---|---|---|---|---|---|
+| V213 | IANA publishes one CSV of media types with extensions | **false** | one CSV per top-level type (`Name,Template,Reference`); 2,393 registrations; no extension column; no licence statement | IANA assignments | §21.2: names from IANA, extensions from mime-db/smi |
+| V214 | shared-mime-info is small and permissive | **false on licence** | 2.4 = 908 types, 1,225 globs, 507 magic blocks, 496 sub-class-of, 323 aliases; `COPYING` GPL-2.0-or-later; 2.5.1 (1,038/1,441/657) not yet shipped | Debian package; repo | §21.9: not embedded; parsed from host |
+| V215 | macOS exposes a list of all UTIs | **no list-all command** | `lsregister -dump` 267,841 lines / 24.5 MB / 4.3 s → 2,839 UTIs, 5,864 conforms-to edges, 365 `dyn.*`; CoreTypes: 768 exported + 474 imported, only 192 with a MIME type; no `UTTypePreferredMIMEType` key | host probe | §21.2–21.3: dump once at start; UTIs from `mdls` |
+| V216 | `UTType(filenameExtension:"ts")` is TypeScript | **false** | returns `public.mpeg-2-transport-stream`; `types(tag:"ts")` returns 4 candidates incl. `com.microsoft.typescript` | host probe | §21.3: ambiguity is shown, not resolved |
+| V217 | The extension tables agree | **false** | union 2,126 pairs / 1,835 exts, 236 collisions; mime-db vs shared-mime-info disagree on 204 of 507 shared exts; Dockerfile has no MIME anywhere; no source maps `.db-wal` | host probe | §21.3: precedence, own rules for gaps |
+| V218 | One tool answers "what type is this" | **false** | xdg-mime preferred `mimetype` over `gio` (different `.ts` answers); `file` calls `.ts` `application/javascript`; Parquet → "Apache Parquet" but `--mime-type` = octet-stream | host probe | §21.3: magic + OS type + extension map, recorded |
+| V219 | mime-db is a complete type database | **partly** | 1.54.0 MIT: 2,522 entries, 1,291 ext→MIME pairs, no magic; linguist 869 languages | repo | §21.9: seed = IANA + mime-db + apache/nginx + linguist |
+| V220 | nixpkgs meta can be swept cheaply | true | `legacyPackages.aarch64-darwin` 29,045 attrs / 25,653 derivations; full meta sweep 26,467 records / 9.7 MB / 14.5 s warm; `nix search --json` 26.5 s cold, returns only description/pname/version | host probe | §21.8: use `nix eval` sweep as a job |
+| V221 | A derivation's env holds pname/version/buildInputs | **false in Nix 2.36** | `nix derivation show` schema v4: `env` only `{out}`; `structuredAttrs` carries 45 keys (hello) | host probe | §21.8: read structuredAttrs; runtime deps from references |
+| V222 | Nix option docs give the managed file path | **false** | option docs carry type/default/example/`option_source` only; managed files need module-body parsing (`environment.etc` 451× in 414 files; `systemd.services` in 1,459 files) | search.nixos.org index; probe | §21.8: options are config knowledge with a parser step |
+| V223 | Nix answers "which package owns this file" cheaply | **no** | nix-index absent; full walk timed out at 300 s; prebuilt DBs 70–113 MB (small 1.2–1.8 MB) | host probe | §21.8: paths populated lazily |
+| V224 | Installing Nix is reversible by script | **partly** | Determinate installer writes `/nix/receipt.json`, has `uninstall`; host: 3 LaunchDaemons, flakes on in `/etc/nix/nix.conf`, 32 `_nixbld` users; official script has no receipt | host probe; `--help` | §21.8: prefer Determinate; state the footprint (256 MB base, +342 MB/nixpkgs tree; probe grew store to 1.3 GB) |
+
+---
+
 ## Corrected claims that changed the design
 
 1. **Nim "formally verified with Lean"** — not true (V2). No design impact; remove from any rationale.

@@ -1,0 +1,50 @@
+{
+  "probed": "2026-12-21",
+  "host": "macOS 27.3 arm64, brew 7.0.21, nix 2.36.1",
+  "homebrew": {
+    "formula_json": {"bytes": 32907410, "count": 8801, "last_modified": "2026-12-21T16:35:11Z"},
+    "cask_json": {"bytes": 20002489, "count": 7963, "last_modified": "2026-12-21T16:35:12Z", "license_key": false},
+    "analytics_install_30d": {"bytes": 1734833, "items": 23166, "total_count": 28107455, "start": "2026-11-21", "end": "2026-12-21"},
+    "analytics_install_on_request_30d": {"bytes": 1677178},
+    "analytics_install_90d": {"bytes": 2656218},
+    "analytics_install_on_request_365d": {"bytes": 4667992},
+    "ripgrep_formula": {"license": "Unlicense", "version": "16.0.0", "dependencies": ["pcre2"], "build_dependencies": ["asciidoctor", "pkgconf", "rust"], "aliases": ["rg"]}
+  },
+  "nix": {
+    "packages_json_br": {"bytes": 10641005, "raw_bytes": 422845521, "attrs": 152779, "last_modified": "2026-12-17T15:50:53Z", "with_mainProgram": 27345, "ripgrep_position": "pkgs/by-name/ri/ripgrep/package.nix:68"},
+    "search_es": {"docs": 152774, "index": "latest-53-nixos-unstable", "auth": "basic, creds embedded in search.nixos.org JS"},
+    "nix_search_json_fields": ["description", "pname", "version"],
+    "nix_index_database": {"release": "2026-11-29-110327", "x86_64_linux_bytes": 113443742, "small_bytes": 1847005}
+  },
+  "debian": {
+    "trixie_main_amd64": {"packages_xz_bytes": 9679304, "packages": 68829, "sources_xz_bytes": 10538456, "sources": 37652, "contents_amd64_gz_bytes": 12699567, "last_modified": "2026-11-21T08:41:32Z"},
+    "popcon": {"by_inst_gz_bytes": 3479707, "rows": 230996, "top_inst": 297882, "top_package": "dpkg", "source_by_inst_gz_bytes": 741785}
+  },
+  "fedora": {
+    "f43_everything_x86_64": {"primary_zst_bytes": 16042760, "rpms": 77664, "filelists_zst_bytes": 48875418, "primary_db_zst_bytes": 41527673, "comps_zst_bytes": 284281, "comps_groups": 158},
+    "mdapi_branches": ["f44", "f45", "rawhide"],
+    "packages_site": {"packages": 75495, "refreshed": "2026-12-19", "api_v1": 404}
+  },
+  "arch": {
+    "core_db": {"bytes": 131231, "packages": 300},
+    "extra_db": {"bytes": 9159828, "packages": 15327},
+    "multilib_db": {"bytes": 93995, "packages": 184},
+    "total_official": 15811,
+    "aur_yay": {"NumVotes": 2651, "Popularity": 9.01668, "Version": "13.1.1-1", "OutOfDate": null},
+    "pkgstats_ripgrep": {"samples": 33571, "count": 26787, "popularity": 79.79, "startMonth": 202611, "endMonth": 202611}
+  },
+  "alpine": {"v3_23": {"main_bytes": 523699, "main_packages": 5869, "community_bytes": 2383518, "community_packages": 21718}},
+  "opensuse": {"tumbleweed_oss": {"primary_zst_bytes": 17527231, "rpms": 52968, "filelists_zst_bytes": 41492390, "appdata_gz_bytes": 9606280}, "software_opensuse_org_json": 403, "obs_search_unauth": 401},
+  "gentoo": {"packages_site": 19461, "repo_size_kb": 2814361, "github_stars": 2512, "json_ripgrep_fields": ["atom", "description", "versions", "herds", "maintainers", "use"]},
+  "aggregators": {
+    "repology_ripgrep": {"bytes": 53316, "rows": 177},
+    "depsdev": {"react_package_bytes": 575289, "react_versions": 3051, "react_19_2_0_bytes": 824},
+    "ecosyste_ms": {"ripgrep_cargo_bytes": 194429, "packages": "19.8M", "registries": 58},
+    "scorecard_ripgrep": {"bytes": 11728, "score": 5.4, "date": "2026-11-23"},
+    "npm_ripgrep_last_month": {"downloads": 159361, "start": "2026-11-21", "end": "2026-12-20"},
+    "pypi_uv_json_bytes": 5275114,
+    "pypistats": {"status": 429, "note": "rate limited on first request"},
+    "crates_ripgrep": {"downloads": 1731201, "recent_downloads": 155672},
+    "flathub_vlc_appstream": {"bytes": 6642}
+  }
+}

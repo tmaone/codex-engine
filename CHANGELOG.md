@@ -4,6 +4,29 @@ All notable changes to the specification and the repository are recorded here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions are *specification*
 iterations; the software version starts at M0.
 
+## [0.11] — 2026-12-21
+
+Eleventh synthesis: v0.10 plus review round 10 (C58–C60) — the file-type universe, the package
+catalogues, and Nix as a declarative resource.
+
+### Added
+
+- **§21 Knowing what exists: the file-type universe and the package catalogues** — seven type
+  sources with measured counts and licences; the merged `type.<mime>` record; recognition order
+  and the gaps (Dockerfile, `.db-wal`, Parquet); type → semantics → tools; catalogue records per
+  manager with measured sizes (Homebrew 8,801 formulas, nixpkgs 152,779 attrs, Debian 68,829
+  packages); popularity as a dated sourced field with ranking weights; classification into the
+  capability vocabulary; Nix as declarative resource (meta sweep 14.5 s, structuredAttrs,
+  options as config knowledge, nix-index lazily) and the consented reversible counter-offer;
+  maintenance (seeds embedded, host sources parsed at runtime).
+- R161–R171, NFR57–NFR60, D101–D108, Q77–Q83, milestone M8.0.
+- Annexes `filetype-universes.md`, `package-catalogues.md`, `nix-knowledge-resource.md`
+  (+ probes); V197–V224.
+
+### Changed
+
+- Inserting §21 renumbered §21–§28 of v0.10 to §22–§29.
+
 ## [0.10] — 2026-12-21
 
 Tenth synthesis: v0.9 plus review round 9 (C56–C57) — development as a full domain.

@@ -1,0 +1,89 @@
+{
+ "probed_at": "2026-12-21T17:45-18:05+01:00",
+ "host": {
+  "os": "macOS 27.3",
+  "system": "aarch64-darwin",
+  "nix": "nix (Nix) 2.36.1",
+  "nixpkgs_rev": "1e69be93f90631933f1b6cb823bc985c152d2575",
+  "nixpkgs_last_modified": 1797493581
+ },
+ "store": {
+  "baseline_paths": 2228,
+  "baseline_du": "256M",
+  "after_probe_paths": 3471,
+  "after_probe_du": "1.3G",
+  "nixpkgs_source_1": "342M / 45956 .nix files / 766 by-name shards",
+  "nixpkgs_source_2_extra": "331M (nix flake show home-manager pulled a different pin, >150s)"
+ },
+ "eval": {
+  "hello_meta_s": 0.36,
+  "attrs_aarch64_darwin": 29045,
+  "attrs_count_s": 0.48,
+  "force_description_all_s": 17.3,
+  "extract_records": 26467,
+  "extract_derivations": 25653,
+  "extract_with_description": 25346,
+  "extract_with_mainProgram": 16911,
+  "extract_json_bytes": 9685731,
+  "extract_s": 14.48,
+  "nix_search_hello_hits": 29,
+  "nix_search_cold_s": 26.47,
+  "nix_search_warm_s": 1.19,
+  "eval_cache": "~/.cache/nix/eval-cache-v6 40M 2 files"
+ },
+ "search_nixos_org": {
+  "endpoint": "/backend/<alias>/_search",
+  "alias": "latest-53-nixos-unstable",
+  "counts": {
+   "package": 152774,
+   "option": 26267,
+   "home-manager-option": 5630,
+   "darwin-option": 1165
+  },
+  "total_docs": 186283,
+  "distinct_package_attr_name": 153854,
+  "roundtrip_s": [
+   0.245,
+   0.229,
+   0.218
+  ],
+  "response_bytes": 22397
+ },
+ "why_depends_s": 0.11,
+ "path_info_hello_drv_closure_bytes": 3357552,
+ "nix_index": {
+  "version": "0.1.12",
+  "build_s": 2.95,
+  "probe": "56-path default profile closure: no completion in 300s (killed, DB 12B)",
+  "prebuilt_release": "2026-11-29-110327",
+  "prebuilt_sizes": {
+   "index-aarch64-darwin": 70264158,
+   "index-aarch64-linux": 105102809,
+   "index-x86_64-linux": 113443742,
+   "index-aarch64-darwin-stable": 58481016,
+   "index-x86_64-linux-stable": 96680341,
+   "index-aarch64-darwin-small": 1274945
+  }
+ },
+ "channel_tarball_bytes": 43544436,
+ "channel_target": "nixos-27.05pre1143916.23bf3288d87f",
+ "options_html_bytes": 28058369,
+ "devbox_api": {
+  "url": "https://search.devbox.sh/v2/search?q=ripgrep",
+  "s": 0.244,
+  "bytes": 998,
+  "total_results": 9
+ },
+ "installer": {
+  "receipt": "/nix/receipt.json",
+  "planner": "macos",
+  "actions": 9,
+  "binary_bytes": 24366704,
+  "launchdaemons": [
+   "org.nixos.darwin-store",
+   "org.nixos.nix-daemon",
+   "systems.determinate.nix-installer.nix-hook"
+  ],
+  "nixbld_users": 32
+ }
+}

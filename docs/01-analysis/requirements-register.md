@@ -207,6 +207,17 @@ priority signals are quoted where they drove the ranking.
 | R158 | fs bytes vs dev.files.<type> views; boundary rules; .wal never edited | C57 | user | P0 |
 | R159 | container root domain; ops through write gate | C57b | user | P0 |
 | R160 | dev.db default set whole (sqlite3, psql, duckdb) | C57d | user | P1 |
+| R161 | File-type universe: IANA, smi, UTIs, libmagic, mime.types, mime-db, linguist → type.<mime> with provenance | C58 | user | P0 |
+| R162 | Union with collisions kept; own rules for gaps (Dockerfile, .db-wal, Parquet) | C58 | user | P0 |
+| R163 | Recognition order magic → OS type → extension → unknown with source/confidence | C58 | user | P0 |
+| R164 | type.<path> cell; type.<mime> joins language/view/tools/capabilities | C58 | user | P1 |
+| R165 | Catalogues ingested per manager (brew, nix, Debian, Arch+AUR, Alpine, Fedora, openSUSE, Gentoo) | C59b | user | P0 |
+| R166 | Catalogue record fields + provenance; no field invention | C59b | user | P0 |
+| R167 | Popularity dated/sourced, ecosystem-normalised, caveats | C59c | user | P0 |
+| R168 | Ranking 0.45 fit/0.20 pop/0.15 maint/0.10 lic/0.10 size; pros/cons | C59c | user | P0 |
+| R169 | Intent classification from capability vocabulary | C59c | user | P1 |
+| R170 | Nix as declarative resource: meta sweep job, structuredAttrs, options w/ parser, nix-index lazy | C60 | user | P0 |
+| R171 | Nix counter-offer: consented reversible (Determinate receipt), footprint stated | C60 | user | P0 |
 
 ## Non-functional requirements
 
@@ -268,6 +279,10 @@ priority signals are quoted where they drove the ranking.
 | NFR54 | OS baseline detection ≤ 50 ms cached | C56 | user | P1 |
 | NFR55 | dev.lang version ≤ 20 ms warm; dev.files parse ≤ 100 ms/MB | C56 | user | P1 |
 | NFR56 | consent lists packages, sizes, licences; install one job; 600 s/tool | C56 | user | P1 |
+| NFR57 | type.<path> ≤5 ms warm/30 ms cold; lsregister parsed once per session | C58 | user | P1 |
+| NFR58 | compiled type seed ≤2 MB; catalogue seeds ≤5 MB; dumps cached | C58 | user | P1 |
+| NFR59 | catalogue refresh ≤60 s p95 per manager, background, incremental | C59 | user | P1 |
+| NFR60 | nix meta sweep ≤30 s warm, ≤15 MB dump; never on prompt path | C60 | user | P1 |
 
 ---
 
@@ -378,6 +393,13 @@ Full rationale in the spec's §14. Status `pending` means the user has not yet c
 | Q74 | container root domain? | yes |
 | Q75 | Where do seeds live? | TOML per subdomain shipped with releases |
 | Q76 | Terraform default? | optional; tofu default |
+| Q77 | Embed mime-db + linguist, parse smi at runtime? | yes |
+| Q78 | type.<mime> join node? | yes |
+| Q79 | Popularity sources? | brew, popcon, pkgstats, npm/pypi/crates, stars |
+| Q80 | Ranking weights fixed? | defaults, tunable per capability |
+| Q81 | Nix installed by default? | no, offered once |
+| Q82 | Catalogues cached or shipped? | cached; seeds ship |
+| Q83 | Parse NixOS option modules for config paths? | lazily |
 
 ---
 
@@ -521,3 +543,18 @@ Full rationale in the spec's §14. Status `pending` means the user has not yet c
 | D98 | fs bytes vs dev.files structure; ambiguity→fs; .wal never edited | pending |
 | D99 | container is a root domain | pending |
 | D100 | dev.edit.user vs dev.edit.agent; no agent capability uses an editor | pending |
+
+---
+
+## Decisions added in v0.11 (review round 10)
+
+| ID | Decision | Status |
+|---|---|---|
+| D101 | Seeds embedded at build; host sources parsed at runtime (GPL smi not embedded) | pending |
+| D102 | Recognition order magic → OS type → extension → unknown, with source/confidence | pending |
+| D103 | One type record per MIME with provenance, joins views/tools/capabilities | pending |
+| D104 | Catalogues verbatim per manager, normalised; absent stays absent | pending |
+| D105 | Intent classification from capability vocabulary | pending |
+| D106 | Popularity sourced/dated/normalised; weights; pros/cons | pending |
+| D107 | Nix sweep via nix eval as job; structuredAttrs; nix-index lazy | pending |
+| D108 | Nix offered once, consented, reversible (Determinate receipt), never required | pending |
