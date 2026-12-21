@@ -8,7 +8,7 @@ set, in reading order.
 | `00-source/codex-ai-specification.rtf` | The original export, byte-for-byte | you want provenance |
 | `00-source/codex-ai-specification.transcript.md` | The same text split into 8 numbered turns, verbatim | you want to check what was actually said |
 | `01-analysis/turn-by-turn-analysis.md` | Per turn: what the user asked, what was replied, what became **binding**, what stayed **open** | you want the reasoning trail |
-| `01-analysis/requirements-register.md` | Goals, non-goals, R / NFR requirements, decisions D, open questions Q — with source turn, status, priority (living document; now through R171, NFR60, D108, Q83) | you want to review requirements by ID |
+| `01-analysis/requirements-register.md` | Goals, non-goals, R / NFR requirements, decisions D, open questions Q — with source turn, status, priority (living document; now through R185, NFR64, D117, Q92) | you want to review requirements by ID |
 | `01-analysis/review-round-1.md` | The round-1 comments C1–C15, where each landed, and the positions that can be overturned | you made the comments and want to check they were heard |
 | `01-analysis/review-round-2.md` | The round-2 comments C16–C23 (the terminal workspace) | same, for the workspace round |
 | `01-analysis/review-round-3.md` | The round-3 comments C24–C32 (sessions, bars, glyphs, borders, metric widgets) | same, for memory and the look |
@@ -19,6 +19,7 @@ set, in reading order.
 | `01-analysis/review-round-8.md` | The round-8 comments C53–C55 (service attachment, updates, daemon segment, motion) | same, for the service round |
 | `01-analysis/review-round-9.md` | The round-9 comments C56–C57 (dev domain, toolsets, container, filetype views) | same, for the dev round |
 | `01-analysis/review-round-10.md` | The round-10 comments C58–C60 (file-type universe, package catalogues, Nix as resource) | same, for the knowledge round |
+| `01-analysis/review-round-11.md` | The round-11 comments C61–C64 (execution contract, top-down grounding, `net`) | same, for the contract round |
 | `02-research/verification-log.md` | External claims checked against primary sources, verdict per claim | you want to know which numbers are true |
 | `02-research/modern-cli-landscape.md` | The "modern CLI class" survey (C15): catalog by cluster, class rubric, provider defaults | you want to see what the research says belongs in the tool |
 | `02-research/tui-paradigms.md` | The TUI research (C23): hosting embeds, bars, keys, find modal, micro-panes, themes | you want the grounding for §15 |
@@ -42,6 +43,9 @@ set, in reading order.
 | `02-research/filetype-universes.md` | The round-10 research: IANA, shared-mime-info, UTIs, libmagic, mime-db, linguist — counts, licences, collisions | you want the grounding for §21.2–21.3 |
 | `02-research/package-catalogues.md` | The round-10 research: manager endpoints, sizes, fields, popularity signals, ranking formula | you want the grounding for §21.5–21.6 |
 | `02-research/nix-knowledge-resource.md` | The round-10 research: derivation structure, nixpkgs sweep cost, options as config knowledge, install/uninstall | you want the grounding for §21.8 |
+| `02-research/execution-contract-prior-art.md` | The round-11 research: workflow schemas, envelopes, result formats, locks and queues | you want the grounding for §22 |
+| `02-research/slot-filling-prior-art.md` | The round-11 research: completion engines, ghost text, clarification policy, slot grammar, safety | you want the grounding for §23.2–23.6 |
+| `02-research/network-and-macos-nix.md` | The round-11 research: `net.*` cells, permissions, the macOS Nix stack and option documents | you want the grounding for §23.7 and §21.8 |
 | `02-research/daemon-service-managers.md` | The round-8 research: launchd/systemd/OpenRC/runit/s6 lifecycle, socket activation and fd handoff, binary replacement, client-state continuity, packaging, capability matrix, upgrade protocol | you want the grounding for service install/upgrade |
 | `02-research/themes-and-glyphs.md` | the round-5 research: the ranked 25-theme default set with licences and measured WCAG contrast; the Unicode glyph inventory with EAW classes and measured font coverage; raw data in `data/theme-*.json`, `data/glyph-inventory-probe.json`, `data/ucd-*.txt` | you want the grounding for §15.13.3 and §15.18.3 |
 | `02-research/depth-and-mouse.md` | The round-4 research: terminal dim/palette queries, how apps dim a background, gradient arithmetic, tab indicators, mouse protocols and a depth model + mouse table for §15 | you want the grounding for depth, gradients, tabs and the mouse |
@@ -56,7 +60,8 @@ set, in reading order.
 | `10-specification/codex-engine-spec-v0.8.md` | Eighth iteration: round 7 (§19 toolchains and the grounding layer) | you want the previous iteration |
 | `10-specification/codex-engine-spec-v0.9.md` | Ninth iteration: round 8 (service attachment, daemon segment, motion) | you want the previous iteration |
 | `10-specification/codex-engine-spec-v0.10.md` | Tenth iteration: round 9 (§20 domains and development) | you want the previous iteration |
-| `10-specification/codex-engine-spec-v0.11.md` | **The specification, v0.11, for review** — v0.10 + round 10 (§21 file-type universe and package catalogues) | you are reviewing the design |
+| `10-specification/codex-engine-spec-v0.11.md` | Eleventh iteration: round 10 (§21 file-type universe and package catalogues) | you want the previous iteration |
+| `10-specification/codex-engine-spec-v0.12.md` | **The specification, v0.12, for review** — v0.11 + round 11 (§22 execution contract; §23 top-down grounding; §23.7 `net`) | you are reviewing the design |
 
 ## How to review
 
@@ -65,7 +70,7 @@ The spec is written so that comments attach to IDs. The most useful feedback:
 - against a requirement (`R6`, `NFR13`) — "this is wrong / missing / should be narrower";
 - against a decision (`D21`, `D23`) — "reject, I want X instead", the `Reversal` column says when it
   would change anyway;
-- against an open question (`Q1`–`Q83`) — close it with a default now so the next iteration can
+- against an open question (`Q1`–`Q92`) — close it with a default now so the next iteration can
   cite a decision rather than a question;
 - against a gap — the spec-originated sections (§23.3 of v0.4 lists them) are the parts the
   conversation never touched; they are the likeliest to be wrong about your intent.

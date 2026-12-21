@@ -4,6 +4,30 @@ All notable changes to the specification and the repository are recorded here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions are *specification*
 iterations; the software version starts at M0.
 
+## [0.12] — 2026-12-21
+
+Twelfth synthesis: v0.11 plus review round 11 (C61–C64) — the execution contract, top-down
+grounding, `net`, and the Nix stance.
+
+### Added
+
+- **§22 The execution contract** — who does what; the envelope; node kinds (`cell`, `tool`,
+  `expr`, nested `contract`, `condition`, `iterate`, `parallel`, `sequence`, `wait`, `assert`,
+  `report`, `ask`); composition; modes; arbitration with write-set leases; result chain with
+  `uncertain`; error classes; what the prior art settled.
+- **§23 Top-down grounding** — bottom-up vs top-down; the skeleton and slot kinds; constraints
+  (specificity, deny sets, inheritance union, uniqueness); the slot UI (ghost text, popup,
+  nested slots, preview, escape hatch); the candidate index; **§23.7 `net` root domain**.
+- §21.8 rewritten for the upstream Nix installer and home-manager/nix-darwin option documents.
+- §9.5/§9.12: `net` registered.
+- R172–R185, NFR61–NFR64, D109–D117 (D108 revised), Q84–Q92, milestone M8.5.
+- Annexes `execution-contract-prior-art.md`, `slot-filling-prior-art.md`,
+  `network-and-macos-nix.md` (+ probes); V225–V250.
+
+### Changed
+
+- Inserting §22 and §23 renumbered §22–§29 of v0.11 to §24–§31.
+
 ## [0.11] — 2026-12-21
 
 Eleventh synthesis: v0.10 plus review round 10 (C58–C60) — the file-type universe, the package

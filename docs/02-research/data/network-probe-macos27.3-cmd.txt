@@ -1,0 +1,83 @@
+== availability
+ifconfig=/sbin/ifconfig networksetup=/usr/sbin/networksetup netstat=/usr/sbin/netstat lsof=/usr/sbin/lsof scutil=/usr/sbin/scutil route=/sbin/route airport=- pfctl=/sbin/pfctl ndp=/usr/sbin/ndp arp=/usr/sbin/arp tcpdump=/usr/sbin/tcpdump nettop=/usr/bin/nettop dig=/usr/bin/dig drill=- kdig=- dog=- whois=/usr/bin/whois host=/usr/bin/host mtr=- ping=/sbin/ping ping6=/sbin/ping6 traceroute=/usr/sbin/traceroute nc=/usr/bin/nc ncat=- socat=- nmap=- openssl=/usr/bin/openssl curl=/usr/bin/curl http=- xh=- speedtest-cli=- iw=- ethtool=- ip=- ss=- nmcli=- resolvectl=- networkctl=- nft=- iptables=- conntrack=- openssl=/usr/bin/openssl security=/usr/bin/security wdutil=/usr/bin/wdutil system_profiler=/usr/sbin/system_profiler 
+== versions
+ProductName:		macOS
+ProductVersion:		27.3
+BuildVersion:		26C62
+usage: nc [-46AacCDdEFhklMnOortUuvz] [-K tc] [-b boundif] [-i interval] [-p source_port]
+LibreSSL 3.3.6
+/Users/mds/.hermes/cache/scratch/netprobe/probe.sh: line 6: nmap: command not found
+DiG 9.10.6
+== timings
+  ifconfig -a rc=0 0.03s
+  networksetup -listallhardwareports rc=0 0.06s
+  netstat -rn -anv rc=0 0.04s
+  netstat -anv -p tcp rc=0 0.03s
+  lsof -i -nP rc=0 0.06s
+  scutil --dns rc=0 0.03s
+  scutil --proxy rc=0 0.03s
+  route -n get default rc=0 0.03s
+  arp -an rc=0 0.03s
+  ndp -an rc=0 0.03s
+  system_profiler SPNetworkDataType -json rc=0 0.47s
+  pfctl -s info rc=1 0.03s
+  tcpdump -c 1 rc=1 0.03s
+  nettop -L 1 -P -J bytes_in,bytes_out -t wifi rc=0 1.10s
+  networksetup -getdnsservers Wi-Fi rc=0 0.05s
+  networksetup -getinfo Wi-Fi rc=0 0.05s
+  dig +short example.com rc=0 0.05s
+  curl -s -o /dev/null https://example.com rc=0 0.10s
+== detail
+### ifconfig_en0 rc=0 lines=11 :: en0: flags=8863<UP,BROADCAST,SMART,RUNNING,SIMPLEX,MULTICAST> mtu 1500 	options=567<RXCSUM,TXCSUM,VLAN_MTU,TSO4,TSO6,AV,CHANNEL_IO> 	ether 02:00:00:00:00:00 	inet6 fe80::89e:94de:d13f:b26e%en0 prefixlen 64 secured scopeid 0xe  
+### hwports rc=0 lines=31 ::  Hardware Port: Ethernet Device: en0 Ethernet Address: 14:98:77:63:fe:77 
+### netservices rc=0 lines=4 :: An asterisk (*) denotes that a network service is disabled. Ethernet Thunderbolt Bridge Wi-Fi
+### getinfo rc=0 lines=9 :: DHCP Configuration IP address: 10.0.1.6 Subnet mask: 255.255.255.0 Router: 10.0.1.1 
+### dns_servers rc=0 lines=1 :: There aren't any DNS Servers set on Wi-Fi.
+### getwebproxy rc=0 lines=4 :: Enabled: No Server:  Port: 0 Authenticated Proxy Enabled: 0
+### getautoproxy rc=0 lines=2 :: URL: (null) Enabled: No
+### route_default rc=0 lines=8 ::    route to: default destination: default        mask: default     gateway: 10.0.1.1 
+### scutil_proxy rc=0 lines=7 :: <dictionary> {   ExceptionsList : <array> {     0 : *.local     1 : 169.254/16 
+### scutil_nwi rc=0 lines=23 :: Network information  IPv4 network interface information      en0 : flags      : 0x7 (IPv4,IPv6,DNS) 
+### resolv_head rc=0 lines=8 :: # # macOS Notice # # This file is not consulted for DNS hostname resolution, address 
+### resolv_stat rc=0 lines=3 :: lrwxr-xr-x 22 /etc/resolv.conf -> ../var/run/resolv.conf -rw-r--r-- 322786 /etc/ssl/cert.pem ->  -rw-r--r-- 405 /private/var/run/resolv.conf -> 
+### arp rc=0 lines=1 :: 
+### ndp rc=0 lines=19 :: Neighbor                                Linklayer Address  Netif Expire    St Flgs Prbs 2001:2042:281e:8100:25:85b4:fe8c:2a57   2:0:0:0:0:0          en0 permanent R       2001:2042:281e:8100:43c:5603:1f5a:858   2:0:0:0:0:0          en1 permanent R       2001:2042:281e:8100:460:4e0c:953c:bfe1  2:0:0:0:0:0          en0 p
+### netstat_rn rc=0 lines=90 :: Routing tables  Internet: Destination        Gateway            Flags               Netif Expire 
+### netstat_tcp rc=0 lines=1 :: 
+### pfctl_info rc=1 lines=1 :: pfctl: /dev/pf: Permission denied
+### pfctl_rules rc=1 lines=1 :: pfctl: /dev/pf: Permission denied
+### tcpdump rc=1 lines=2 :: tcpdump: lo0: You don't have permission to capture on that device ((cannot open BPF device) /dev/bpf0: Permission denied)
+### airport rc=127 lines=1 :: /Users/mds/.hermes/cache/scratch/netprobe/probe.sh: line 3: airport: command not found
+### wdutil rc=0 lines=7 :: usage: sudo wdutil diagnose [-q] [-f outputDirectoryPath]             -q may be specified to suppress legal prompt and Finder window        sudo wdutil info        sudo wdutil log [{+|-} {system|wifi}]+ 
+### scutil_dns_first rc=0 lines=75 :: DNS configuration  resolver #1   search domain[0] : monads.io 
+### lsof_F rc=0 lines=418 :: p1121 crapportd f11 n*:49152 
+### nettop rc=0 lines=5 :: ,bytes_in,bytes_out, mDNSResponder.797,121337426,51196717, rapportd.1121,28931,680114, UniversalContro.1360,1820962,58725, 
+### ss rc=127 lines=1 :: /Users/mds/.hermes/cache/scratch/netprobe/probe.sh: line 3: -ss: command not found
+### ip rc=127 lines=1 :: /Users/mds/.hermes/cache/scratch/netprobe/probe.sh: line 3: ip: command not found
+### dig rc=0 lines=2 :: 104.20.23.154 172.66.147.243
+### dig_json rc=1 lines=6 :: Invalid option: +yaml Usage:  dig [@global-server] [domain] [q-type] [q-class] {q-opt}             {global-d-opt} host [@local-server] {local-d-opt}             [ host [@local-server] {local-d-opt} [...]] 
+### curl_json rc=0 lines=269 ::      --abstract-unix-socket <path>  Connect via abstract Unix domain socket      --alt-svc <filename>          Enable alt-svc with this cache file      --anyauth                     Pick any authentication method  -a, --append                      Append to target file when uploading 
+### openssl_expiry rc=0 lines=4 :: subject= /CN=example.com issuer= /C=US/O=SSL Corporation/CN=Cloudflare TLS Issuing ECC CA 3 notBefore=Nov 24 23:48:34 2026 GMT notAfter=Feb 22 23:53:08 2027 GMT
+### security_certs rc=0 lines=3 :: -rw-r--r--  1 root  wheel  322786 Dec 11 07:42 /etc/ssl/cert.pem     "/Users/mds/Library/Keychains/login.keychain-db"     "/Library/Keychains/System.keychain"
+### env_proxy rc=0 lines=1 :: 
+### gsettings rc=1 lines=1 :: No schemas installed
+== lsof unprivileged counts
+  24 python3.1
+  12 rapportd
+   8 identitys
+   7 postgres
+   7 caddy
+   4 sshd-sess
+   4 Universal
+   4 AirPlay
+   3 limactl
+   3 ARDAgent
+   2 ssh
+   2 sharingd
+total       83
+== pfctl root check
+pfctl: /dev/pf: Permission denied
+== tcpdump bpf
+crw-------  1 root  wheel  0x17000000 Dec 20 01:03 /dev/bpf0
+crw-------  1 root  wheel  0x17000001 Dec 20 01:03 /dev/bpf1
+crw-------  1 root  wheel  0x17000002 Dec 20 01:01 /dev/bpf2

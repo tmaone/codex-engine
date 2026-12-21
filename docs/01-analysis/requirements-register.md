@@ -218,6 +218,20 @@ priority signals are quoted where they drove the ranking.
 | R169 | Intent classification from capability vocabulary | C59c | user | P1 |
 | R170 | Nix as declarative resource: meta sweep job, structuredAttrs, options w/ parser, nix-index lazy | C60 | user | P0 |
 | R171 | Nix counter-offer: consented reversible (Determinate receipt), footprint stated | C60 | user | P0 |
+| R172 | Contract envelope with fixed fields (id, idem_key, from, mode, priority, wait, nodes, postconditions, rollback, satisfiable, report, secrets) | C61 | user | P0 |
+| R173 | Modes dry-run/check/apply × silent/report/verbose; wait return/stream/detach; schedule | C61d | user | P0 |
+| R174 | Client resolves/previews; daemon arbitrates/executes | C61 | user | P1 |
+| R175 | Arbitration: priority classes, write-set leases, blocked presentation fields, dedupe, stale, cancel | C61b | user | P0 |
+| R176 | Node kinds incl. nested contract; shared attributes | C61c | user | P0 |
+| R177 | Result chain mirroring contract; uncertain state; child chains | C61c | user | P0 |
+| R178 | Nix upstream installer (receipted), existing install detected; home-manager/nix-darwin options ingested with writes[] | C62 | user | P1 |
+| R179 | Top-down grounding: skeleton + slot kinds | C63 | user | P0 |
+| R180 | Constraints: specificity, deny sets, inheritance union, uniqueness rule | C63 | user | P0 |
+| R181 | Slot UI: ghost text (Enter never accepts), popup ≤5 + counter, nested slots, preview, escape | C63 | user | P0 |
+| R182 | Candidate index from graph, pure/cached, ranked | C63 | user | P1 |
+| R183 | Never resolve denied path, never silent pick, grammar first | C63 | user | P1 |
+| R184 | net root domain with privileges, partial cells, opt-in public addr | C64 | user | P0 |
+| R185 | Linux/macOS source realities (no ip -j route, ss/nmcli no JSON, lsof primary) | C64 | user | P1 |
 
 ## Non-functional requirements
 
@@ -283,6 +297,10 @@ priority signals are quoted where they drove the ranking.
 | NFR58 | compiled type seed ≤2 MB; catalogue seeds ≤5 MB; dumps cached | C58 | user | P1 |
 | NFR59 | catalogue refresh ≤60 s p95 per manager, background, incremental | C59 | user | P1 |
 | NFR60 | nix meta sweep ≤30 s warm, ≤15 MB dump; never on prompt path | C60 | user | P1 |
+| NFR61 | contract schema validation ≤5 ms/100 nodes | C61 | user | P1 |
+| NFR62 | conflict check ≤1 ms/node; queue position ≤100 ms | C61b | user | P1 |
+| NFR63 | slot candidates ≤30 ms p95 cached, ≤200 ms cold; popup ≤5 | C63 | user | P1 |
+| NFR64 | stream ≤10 Hz; full chain ≤1 MB; evidence ≤4 KB/node | C61 | user | P1 |
 
 ---
 
@@ -400,6 +418,15 @@ Full rationale in the spec's §14. Status `pending` means the user has not yet c
 | Q81 | Nix installed by default? | no, offered once |
 | Q82 | Catalogues cached or shipped? | cached; seeds ship |
 | Q83 | Parse NixOS option modules for config paths? | lazily |
+| Q84 | Intent plan is a contract? | yes |
+| Q85 | Who arbitrates conflicts? | daemon only (leases) |
+| Q86 | Preempt running nodes? | no; queued only |
+| Q87 | uncertain distinct from failed? | yes |
+| Q88 | Popup candidates? | ≤5, counter shown |
+| Q89 | Enter accepts ghost? | no |
+| Q90 | Denied paths ever shown? | no |
+| Q91 | net.port.listen partial without root? | yes, marked |
+| Q92 | Cache public IP? | no |
 
 ---
 
@@ -558,3 +585,20 @@ Full rationale in the spec's §14. Status `pending` means the user has not yet c
 | D106 | Popularity sourced/dated/normalised; weights; pros/cons | pending |
 | D107 | Nix sweep via nix eval as job; structuredAttrs; nix-index lazy | pending |
 | D108 | Nix offered once, consented, reversible (Determinate receipt), never required | pending |
+
+---
+
+## Decisions added in v0.12 (review round 11)
+
+| ID | Decision | Status |
+|---|---|---|
+| D109 | One wire format: the envelope; intent plan is a contract; nested contracts are nodes | pending |
+| D110 | Client resolves; daemon arbitrates | pending |
+| D111 | Modes/verbosity/wait; daemon records full chain | pending |
+| D112 | Write-set leases; blocked fields; drain not kill | pending |
+| D113 | Result chain mirrors contract; uncertain; evidence capped; error classes | pending |
+| D114 | Candidates from graph; inheritance union; specificity | pending |
+| D115 | Silent resolution only when |V|=1 non-inferred read | pending |
+| D116 | Ghost/keys rules; Enter never accepts ghost | pending |
+| D117 | net root domain; privileges declared; public addr opt-in | pending |
+| D108 (rev) | Upstream Nix installer (receipted preferred); nix-darwin owns Nix | pending |

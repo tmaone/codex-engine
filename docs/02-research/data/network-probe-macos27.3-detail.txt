@@ -1,0 +1,172 @@
+### scutil_proxy full
+<dictionary> {
+  ExceptionsList : <array> {
+    0 : *.local
+    1 : 169.254/16
+  }
+  FTPPassive : 1
+}
+### scutil_dns head
+DNS configuration
+
+resolver #1
+  search domain[0] : monads.io
+  nameserver[0] : 2001:2042:281e:8100::1
+  nameserver[1] : 10.0.1.1
+  if_index : 14 (en0)
+  flags    : Request A records, Request AAAA records
+  reach    : 0x00020002 (Reachable,Directly Reachable Address)
+
+resolver #2
+  domain   : local
+  options  : mdns
+  timeout  : 5
+  flags    : Request A records, Request AAAA records
+  reach    : 0x00000000 (Not Reachable)
+  order    : 300000
+
+resolver #3
+  domain   : 254.169.in-addr.arpa
+  options  : mdns
+  timeout  : 5
+  flags    : Request A records, Request AAAA records
+  reach    : 0x00000000 (Not Reachable)
+  order    : 300200
+
+resolver #4
+  domain   : 8.e.f.ip6.arpa
+### netstat -anv -p tcp
+lines=       0
+### listeners
+lsof listeners=      22
+COMMAND     PID USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME
+rapportd   1121  mds   11u  IPv4 0x76e25d0b2e69659e      0t0  TCP *:49152 (LISTEN)
+rapportd   1121  mds   12u  IPv6 0x8890c96958f0c498      0t0  TCP *:49152 (LISTEN)
+rapportd   1121  mds   27u  IPv6 0x15bed3ad7212bbd8      0t0  TCP *:58501 (LISTEN)
+### lsof -F sample
+p1121
+crapportd
+f11
+PTCP
+n*:49152
+TST=LISTEN
+TQR=0
+TQS=0
+f12
+PTCP
+n*:49152
+TST=LISTEN
+### ipconfig
+op = BOOTREPLY
+htype = 1
+flags = 0x0
+hlen = 6
+hops = 0
+xid = 0x2d0abda
+secs = 0
+ciaddr = 10.0.1.5
+yiaddr = 10.0.1.5
+siaddr = 10.0.1.1
+giaddr = 0.0.0.0
+chaddr = 14:98:77:63:fe:77
+--
+<dictionary> {
+  IPv4 : <array> {
+    0 : <dictionary> {
+      Addresses : <array> {
+        0 : 10.0.1.5
+      }
+      ChildServiceID : LINKLOCAL-en0
+      ConfigMethod : DHCP
+### SPNetworkDataType json keys
+['_name', 'dhcp', 'DNS', 'Ethernet', 'hardware', 'interface', 'ip_address', 'IPv4', 'IPv6', 'Proxies', 'spnetwork_service_order', 'type']
+[]
+bytes 1
+### SPAirPortDataType
+real	0m7.536s
+['SPAirPortDataType']
+{'spairport_software_information': "{'spairport_corewlan_version': '16.0 (1657)', 'spairport_corewlankit_version': '16.0 (1657)', 'spairport_diagnostics_ver"}
+
+### airportnetwork
+en0 is not a Wi-Fi interface.
+** Error: Error obtaining wireless information.
+### route inet6
+   route to: ::
+destination: ::
+       mask: default
+    gateway: fe80::76ac:b9ff:fe1c:84a6%en0
+  interface: en0
+      flags: <UP,GATEWAY,DONE,PRCLONING,GLOBAL>
+### netstat -ib
+Name       Mtu   Network       Address            Ipkts Ierrs     Ibytes    Opkts Oerrs     Obytes  Coll
+lo0        16384 <Link#1>                      31954494     0 21805725255 31954494     0 21805725255     0
+lo0        16384 127           localhost       31954494     - 21805725255 31954494     - 21805725255     -
+### netstat -I en0 -b
+Name       Mtu   Network       Address            Ipkts Ierrs     Ibytes    Opkts Oerrs     Obytes  Coll
+en0        1500  <Link#14>   02:00:00:00:00:00 58172447     0 59548622350 26421633     0 199047099644     0
+en0        1500  server.loca fe80:e::89e:94de: 58172447     - 59548622350 26421633     - 199047099644     -
+### netstat -m
+131/553 mbufs in use:
+	82 mbufs allocated to data
+	16 mbufs allocated to packet headers
+	33 mbufs allocated to socket names and addresses
+### netstat -s
+tcp:
+	0 packet sent
+		0 data packet (0 byte)
+		0 data packet (0 byte) retransmitted
+		0 resend initiated by MTU discovery
+### netstat -anv -p udp
+       0
+### nettop full
+,bytes_in,bytes_out,
+launchd.1,0,0,
+syslogd.662,0,43522,
+apsd.670,878329,2045063,
+airportd.794,0,0,
+mDNSResponder.797,121338086,51196717,
+syspolicyd.816,8991,7661,
+wifip2pd.904,0,0,
+### curl json flag
+     --json <data>                 HTTP POST JSON
+### curl -w
+http=200 ip=2606:4700:10::6814:179a tls=0 total=0.049250 dns=0.003078 conn=0.006642 tls_t=0.042671
+### public ip services
+  https://ifconfig.me code=200 0.44s :: 2001:2042:281e:8100:460:4e0c:953c:bfe1 200
+  https://ifconfig.co/json code=200 0.39s :: {   "ip": "2001:2042:281e:8100:460:4e0c:953c:bfe1",   "ip_decimal": 42541142440558162908484073509573410785,   "country": "Sweden",   "country_iso": "SE",   "country_eu": true,   "region_name": "Stockh
+  https://api.ipify.org code=200 0.38s :: 213.66.88.232 200
+  https://icanhazip.com code=200 0.07s :: 2001:2042:281e:8100:460:4e0c:953c:bfe1  200
+  https://ipinfo.io/json code=200 0.21s :: {   "ip": "213.66.88.232",   "hostname": "213-66-88-232-no600.tbcn.telia.com",   "city": "Stockholm",   "region": "Stockholm",   "country": "SE",   "loc": "59.3294,18.0687",   "org": "AS3301 Telia Com
+  https://speed.cloudflare.com/meta code=403 0.06s :: {} 403
+### dig types
+"v=spf1 -all"
+"_k2n1y4vw3qtb4skdx9e7dxt97qrmmq9"
+0 .
+;; SERVER: 1.1.1.1#53(1.1.1.1)
+;; WHEN: Mon Dec 21 19:18:02 CET 2026
+;; MSG SIZE  rcvd: 72
+
+### whois
+% IANA WHOIS server
+% for more information on IANA, visit http://www.iana.org
+% This query returned 1 object
+
+### nc/socat
+Connection to example.com port 443 [tcp/https] succeeded!
+### traceroute
+traceroute to 1.1.1.1 (1.1.1.1), 3 hops max, 40 byte packets
+ 1  10.0.1.1  3.548 ms
+ 2  2.248.46.1  1.528 ms
+ 3  81.228.85.130  1.989 ms
+### ping
+1 packets transmitted, 1 packets received, 0.0% packet loss
+round-trip min/avg/max/stddev = 4.204/4.204/4.204/0.000 ms
+### tls chain
+New, TLSv1/SSLv3, Cipher is AEAD-CHACHA20-POLY1305-SHA256
+    Protocol  : TLSv1.3
+    Cipher    : AEAD-CHACHA20-POLY1305-SHA256
+### security verify
+...certificate verification successful.
+certs in bundle=123
+### sudo -n
+sudo: a password is required
