@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-21",
+  "host": {"os": "macOS 27.3", "build": "26C62", "arch": "arm64", "brew": "7.0.21", "nix": "2.36.1"},
+  "brew_services_list_sample": [
+    {"name": "atuin", "status": "started", "user": "mds", "file": "~/Library/LaunchAgents/sh.brew.atuin.plist"},
+    {"name": "colima", "status": "started", "user": "mds", "file": "~/Library/LaunchAgents/sh.brew.colima.plist"},
+    {"name": "caddy", "status": "none", "file": "~/Library/LaunchAgents/caddy.plist"}
+  ],
+  "launchd_plist_permissions_observed": {
+    "/Library/LaunchDaemons": "root:wheel 0755 dir, files root:wheel 0644",
+    "~/Library/LaunchAgents": "mds:staff, files 0644"
+  },
+  "launchctl_print_gui_501_sh_brew_atuin": {
+    "type": "LaunchAgent", "state": "running", "path": "/Users/mds/Library/LaunchAgents/sh.brew.atuin.plist",
+    "limit_load_to_session_type_observed": ["Aqua", "Background", "LoginWindow", "StandardIO", "System"],
+    "default_environment": {"PATH": "/usr/bin:/bin:/usr/sbin:/sbin"}
+  },
+  "executable_replacement_probe": {
+    "method": "clang -O0 hello-sleep binary (ad-hoc, linker-signed); run; then replace on disk; poll after 0.3s + 0.6s",
+    "cases": [
+      {"case": "baseline: no file ops", "alive_after_0.6s": true},
+      {"case": "in-place cp over running binary", "cp_exit": 0, "alive_after_0.6s": true, "error": null},
+      {"case": "rename(2) new file over running binary", "alive_after_0.6s": true},
+      {"case": "open(r+b) write 1 byte into running binary", "open_ok": true, "alive_after_0.6s": true}
+    ],
+    "note": "macOS 27.3 arm64 shows no ETXTBSY in these paths; unlike Linux open(2) ETXTBSY. A copy of /bin/sleep (platform binary) was SIGKILLed (-9) on execution from a non-system path regardless of file ops, so it was not used as the probe subject.",
+    "linux_reference": "open(2): ETXTBSY when write access requested on file being executed"
+  },
+  "unverified": [
+    "SO_REUSEPORT load-sharing semantics on macOS (not in host man 4 socket)",
+    "Arch written policy on not enabling units in packages",
+    "OpenRC per-user supervision as a supported configuration"
+  ]
+}

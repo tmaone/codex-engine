@@ -1,0 +1,30 @@
+{
+  "80x24": {
+    "full_frame_bytes": 71199,
+    "diff_frame_bytes": 61,
+    "full_60fps_kB_s": 4171.8,
+    "diff_60fps_kB_s": 3.57,
+    "full_10Hz_kB_s": 695.3,
+    "diff_10Hz_kB_s": 0.6,
+    "ratio_full_vs_diff_60fps": 1167
+  },
+  "120x40": {
+    "full_frame_bytes": 177871,
+    "diff_frame_bytes": 61,
+    "full_60fps_kB_s": 10422.1,
+    "diff_60fps_kB_s": 3.57,
+    "full_10Hz_kB_s": 1737.0,
+    "diff_10Hz_kB_s": 0.6,
+    "ratio_full_vs_diff_60fps": 2916
+  },
+  "160x50": {
+    "full_frame_bytes": 296341,
+    "diff_frame_bytes": 61,
+    "full_60fps_kB_s": 17363.7,
+    "diff_60fps_kB_s": 3.57,
+    "full_10Hz_kB_s": 2894.0,
+    "diff_10Hz_kB_s": 0.6,
+    "ratio_full_vs_diff_60fps": 4858
+  },
+  "note": "synthetic: worst-case per-cell SGR, no run-length; diff = one spinner glyph + one digit, cursor-addressed"
+}

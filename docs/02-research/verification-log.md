@@ -271,6 +271,26 @@ arm64.
 
 ---
 
+## K — Service managers and terminal motion (round 8, 2026-12-21)
+
+Annexes: `daemon-service-managers.md` (+ `data/daemon-service-probe.json`),
+`terminal-motion-status.md` (+ `data/motion-probe.json`). Host macOS 27.3 arm64.
+
+| ID | Claim | Verdict | Evidence | Source | Implication |
+|---|---|---|---|---|---|
+| V167 | `launchctl load`/`unload` is the modern launchd interface | **false** | host `launchctl(1)` calls them legacy; `bootstrap`/`bootout` are current; `bootstrap` twice fails, `bootout` first; `enable`/`disable` persist across boots | launchctl(1), host | §20.2: bootstrap/bootout; plist change = bootout+bootstrap |
+| V168 | `bootout` is how to stop a launchd job | **false** | `bootout` removes the job; stop is `launchctl kill SIGTERM gui/$UID/<label>`; `KeepAlive.SuccessfulExit=false` parks it | launchctl(1) | §20.2 stop row fixed |
+| V169 | Overwriting a running binary in place fails on macOS | **false** | probed on macOS 27.3 (ad-hoc signed): in-place overwrite succeeds, the process survives; rename keeps the old inode; Linux gives ETXTBSY | host probe | §20.5: write-through-rename by convention, uniform across OSes |
+| V170 | `SO_REUSEPORT` is a reliable handoff on macOS | **UNVERIFIED** | not measured; semantics not confirmed | — | §20.5: SCM_RIGHTS for self-owned sockets; `listen_fds`/`launch_activate_socket` when the manager owns it |
+| V171 | systemd `Type=notify-reload` and `FDSTORE` exist for reload/handoff | true | SIGHUP → `RELOADING=1`+`MONOTONIC_USEC=` → `READY=1`; `FileDescriptorStoreMax`+`FDSTORE=1`; watchdog raises SIGABRT; `RestartSec` default 100 ms; `RuntimeDirectory` removed at stop, `StateDirectory` kept | systemd docs | §20.4–20.5 |
+| V172 | Nielsen 0.1 / 1 / 10 s thresholds underpin progress design | true | Nielsen cites Miller (1968) and Card (1991); Card's table also asks ≥ 10 Hz for animation and a governor when cycles slip | nngroup; Card 1991 | §15.7.2, §15.19 rates |
+| V173 | A terminal can afford 60 fps animation | **false as a default** | 160×50 truecolour frame 296,341 B; one-cell diff 61 B; full repaint at 60 fps = 17.4 MB/s vs 0.6 kB/s for a 10 Hz diff (4,858×) | host probe | §15.19: differential rendering; 10 Hz spinner, 4 Hz percent |
+| V174 | There is a terminal reduced-motion standard | **false** | `NO_COLOR` is colour-only; `TERM=dumb` has no cursor addressing; tmux `status-interval` only refreshes tmux's own status; VS Code's terminal-tab animation toggle is the nearest prior art | docs; VS Code | §15.19: our `motion = reduced|minimal|full` |
+| V175 | Flashing is safe if it is only one cell | true, within limits | WCAG 2.3.1: ≤ 3 flashes/s, 10% relative luminance change, 0.006 sr exception — a braille cell is safe, a full-bar inverse pulse is not | WCAG 2.3.1 | §15.19: no full-bar pulses |
+| V176 | Spinner cadence in practice | 5–20 Hz | indicatif ≤ 20 Hz, Bubble Tea 10–12 fps, clack 80 ms, lazygit 180 ms; prompt tokens from Fluent/Material 100–300 ms | tool docs | §15.19 tokens 0/80/120/200/300/600 ms |
+
+---
+
 ## Corrected claims that changed the design
 
 1. **Nim "formally verified with Lean"** — not true (V2). No design impact; remove from any rationale.

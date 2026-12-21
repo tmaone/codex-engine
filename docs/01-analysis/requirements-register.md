@@ -178,6 +178,22 @@ priority signals are quoted where they drove the ranking.
 | R129 | Model optional; parses/proposes source ranges; never composes | C52d | user | P0 |
 | R130 | System cards baseline-specific; simulate modes/rootless recorded | C51 | user | P1 |
 | R131 | Toolchain per uid, stored with workspace; session records id+lock | C51 | user | P1 |
+| R132 | Attach to launchd/systemd/OpenRC/foreground; one binary, one verb set | C53 | user | P0 |
+| R133 | install/load/start/status/stop/unload/uninstall/restart/upgrade mapped; --print | C53b | user | P0 |
+| R134 | Modern interfaces; stop vs unload; plist reload rule | C53b | user | P1 |
+| R135 | Supervision settings; config changes never restart | C53b | user | P0 |
+| R136 | User scope default; system opt-in; only the unit outside user dirs | C53c | user | P1 |
+| R137 | Update protocol prepare→drain(60s)→handoff→verify→rollback; two gens | C53c | user | P0 |
+| R138 | Client state in client+journal; resume cursor; staged plans revalidated | C53c | user | P0 |
+| R139 | Never shadow package manager; self-update only self-installed | C53d | user | P0 |
+| R140 | Job adoption pid+txn; artifact accounting; uninstall --purge | C53c | user | P1 |
+| R141 | service status --json | C53b | user | P1 |
+| R142 | Daemon segment top-bar centre; priority states own work | C54 | user | P0 |
+| R143 | Own jobs only; others as (n other); glyph/colour/collapse; click opens view | C54 | user | P1 |
+| R144 | Rates 4/10/1 Hz; no redraw idle | C54 | user | P1 |
+| R145 | Motion system: what animates; tokens 0/80/120/200/300/600; tick 100 | C55 | user | P0 |
+| R146 | Differential render; governor; WCAG flash limits; no full-bar pulses | C55 | user | P1 |
+| R147 | motion full/minimal/reduced; auto under dumb/NO_COLOR; deterministic tests | C55 | user | P1 |
 
 ## Non-functional requirements
 
@@ -229,6 +245,12 @@ priority signals are quoted where they drove the ranking.
 | NFR44 | probe ≤ 500 ms p95/tool; assert ≤ 50 ms; no network unless install | C52 | user | P1 |
 | NFR45 | first-start probing background, ≤ 2 s baseline, never blocks prompt | C52c | user | P1 |
 | NFR46 | optional model never on startup; ≤ 2 GB; graph correct without it | C52d | user | P1 |
+| NFR47 | service status ≤ 200 ms cached; install --print ≤ 50 ms | C53 | user | P1 |
+| NFR48 | drain ≤ 60 s, ready ≤ 10 s, health ≤ 5 s, reconnect ≤ 30 s; no lost job output | C53c | user | P0 |
+| NFR49 | segment 4/10/1 Hz; ≤1 redraw/frame; zero when idle | C54 | user | P1 |
+| NFR50 | animations within token ≤600 ms; reduced identical info; ≤3 flashes/s | C55 | user | P1 |
+| NFR51 | diff frame ≤ 4 KB; full repaint only on resize; governor > 16 ms | C55 | user | P1 |
+| NFR52 | no interrupted job; no lost staged plan; rollback ≤ 30 s | C53c | user | P0 |
 
 ---
 
@@ -325,6 +347,13 @@ Full rationale in the spec's §14. Status `pending` means the user has not yet c
 | Q60 | Extension families fixed? | shortlist + user TOML |
 | Q61 | Toolchain per workspace or session? | workspace; `:toolchain use` per session |
 | Q62 | gc removal rule? | unused 30 d and not required by enabled ext |
+| Q63 | Default scope? | user; --system opt-in |
+| Q64 | Drain budget? | 60 s; defer if exceeded |
+| Q65 | Generations kept? | two |
+| Q66 | SO_REUSEPORT? | no: manager socket or SCM_RIGHTS |
+| Q67 | Motion default? | full; reduced auto on dumb terminals |
+| Q68 | Show other users' jobs? | only (n other)/busy when delaying us |
+| Q69 | Animate when idle? | no |
 
 ---
 
@@ -440,3 +469,17 @@ Full rationale in the spec's §14. Status `pending` means the user has not yet c
 | D84 | Grow on demand; seed system layer only | pending |
 | D85 | Optional small model returns source ranges; never commands | pending |
 | D86 | System cards baseline-specific; toolchain switch is an event | pending |
+
+---
+
+## Decisions added in v0.9 (review round 8)
+
+| ID | Decision | Status |
+|---|---|---|
+| D87 | Default scope per-user; system opt-in; OpenRC system or foreground | pending |
+| D88 | Config changes are messages; supervision settings fixed | pending |
+| D89 | Update = prepare→quiesce/drain(60s)→handoff→verify→commit/rollback | pending |
+| D90 | Client state in client+journal; resume cursor; jobs adopted | pending |
+| D91 | Never shadow the package manager | pending |
+| D92 | Daemon segment priority/format/rates/collapse | pending |
+| D93 | Motion serves change only; tokens; differential redraw; reduced mode | pending |

@@ -4,6 +4,28 @@ All notable changes to the specification and the repository are recorded here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions are *specification*
 iterations; the software version starts at M0.
 
+## [0.9] — 2026-12-21
+
+Ninth synthesis: v0.8 plus review round 8 (C53–C55) — service attachment, update handoff, the
+daemon segment, and a motion system.
+
+### Added
+
+- **§20 Service attachment, installation and updates** — what we attach to per platform; the
+  `codex service` verb set mapped to launchd, systemd and OpenRC; install scopes; supervision;
+  the update protocol (prepare → drain → hand off → verify → commit/rollback) with client-state
+  continuity; artifacts; fallback without a manager.
+- **§15.7.2 The daemon segment** — top-bar centre, priority-ordered, own work only, rates,
+  collapse rules; `daemon` segment added to §15.7.
+- **§15.19 Motion** — what may animate, tokens, differential rendering and a governor, WCAG
+  flash limits, reduced motion, determinism.
+- R132–R147, NFR47–NFR52, D87–D93, Q63–Q69, milestone M7.0.
+- Annexes `daemon-service-managers.md`, `terminal-motion-status.md` (+ probes); V167–V176.
+
+### Changed
+
+- Inserting §20 renumbered §20–§26 of v0.8 to §21–§27.
+
 ## [0.8] — 2026-12-21
 
 Eighth synthesis: v0.7 plus review round 7 (C51–C52) — toolchains and the grounding layer.
