@@ -8,11 +8,12 @@ set, in reading order.
 | `00-source/codex-ai-specification.rtf` | The original export, byte-for-byte | you want provenance |
 | `00-source/codex-ai-specification.transcript.md` | The same text split into 8 numbered turns, verbatim | you want to check what was actually said |
 | `01-analysis/turn-by-turn-analysis.md` | Per turn: what the user asked, what was replied, what became **binding**, what stayed **open** | you want the reasoning trail |
-| `01-analysis/requirements-register.md` | Goals, non-goals, R / NFR requirements, decisions D, open questions Q — with source turn, status, priority (living document; now through R90, NFR33, D58, Q40) | you want to review requirements by ID |
+| `01-analysis/requirements-register.md` | Goals, non-goals, R / NFR requirements, decisions D, open questions Q — with source turn, status, priority (living document; now through R104, NFR37, D67, Q48) | you want to review requirements by ID |
 | `01-analysis/review-round-1.md` | The round-1 comments C1–C15, where each landed, and the positions that can be overturned | you made the comments and want to check they were heard |
 | `01-analysis/review-round-2.md` | The round-2 comments C16–C23 (the terminal workspace) | same, for the workspace round |
 | `01-analysis/review-round-3.md` | The round-3 comments C24–C32 (sessions, bars, glyphs, borders, metric widgets) | same, for memory and the look |
 | `01-analysis/review-round-4.md` | The round-4 comments C33–C41 (depth, pointer, glyph tiers, fonts, themes) | same, for the visual corrections |
+| `01-analysis/review-round-5.md` | The round-5 comments C42–C48 (configuration planes, 25 themes, glyph grammar) | same, for the planes round |
 | `02-research/verification-log.md` | External claims checked against primary sources, verdict per claim | you want to know which numbers are true |
 | `02-research/modern-cli-landscape.md` | The "modern CLI class" survey (C15): catalog by cluster, class rubric, provider defaults | you want to see what the research says belongs in the tool |
 | `02-research/tui-paradigms.md` | The TUI research (C23): hosting embeds, bars, keys, find modal, micro-panes, themes | you want the grounding for §15 |
@@ -21,13 +22,17 @@ set, in reading order.
 | `02-research/metric-widgets.md` | The round-3 research: metric sources, measured costs (macOS/Linux), crates, ring buffers; raw probes in `data/metric-widget-probes.json` | you want the grounding for §15.14 |
 | `02-research/depth-and-mouse.md` | The round-4 research: SGR dim, scrim recipes, gradient arithmetic, tab indicators, mouse protocols | you want the grounding for §15.16–§15.17 |
 | `02-research/fonts-and-themes.md` | The round-4 research: Nerd Fonts, font shortlist with licences/sizes, theme adoption, OSC palette queries | you want the grounding for §15.18 |
+| `02-research/configuration-planes.md` | The round-5 research: env planes measured on macOS/Linux, prior art, secrets, edit safety | you want the grounding for §17 |
+| `02-research/themes-and-glyphs.md` | The round-5 research: 69 palettes scored, the 25-theme set, glyph inventory with 13-font coverage | you want the grounding for §15.13 and §15.18.3 |
+| `02-research/themes-and-glyphs.md` | the round-5 research: the ranked 25-theme default set with licences and measured WCAG contrast; the Unicode glyph inventory with EAW classes and measured font coverage; raw data in `data/theme-*.json`, `data/glyph-inventory-probe.json`, `data/ucd-*.txt` | you want the grounding for §15.13.3 and §15.18.3 |
 | `02-research/depth-and-mouse.md` | The round-4 research: terminal dim/palette queries, how apps dim a background, gradient arithmetic, tab indicators, mouse protocols and a depth model + mouse table for §15 | you want the grounding for depth, gradients, tabs and the mouse |
 | `03-inspiration/plan9-rio-desktop.jpg` | A Plan 9 (rio) desktop screenshot, kept as a visual hint, with notes | you want to see what C31 referred to |
 | `10-specification/codex-engine-spec-v0.1.md` | The first synthesis, kept for diffing | you want to see what changed |
 | `10-specification/codex-engine-spec-v0.2.md` | Second iteration: round 1 (new §10 language; §9.8–§9.12) | you want the previous iteration |
 | `10-specification/codex-engine-spec-v0.3.md` | Third iteration: round 2 (new §15 terminal workspace) | you want the previous iteration |
 | `10-specification/codex-engine-spec-v0.4.md` | Fourth iteration: round 3 (new §16 sessions; §15.13–15.15) | you want the previous iteration |
-| `10-specification/codex-engine-spec-v0.5.md` | **The specification, v0.5, for review** — v0.4 + round 4 (§15.16–15.18) | you are reviewing the design |
+| `10-specification/codex-engine-spec-v0.5.md` | Fifth iteration: round 4 (§15.16–15.18 depth, pointer, fonts, themes) | you want the previous iteration |
+| `10-specification/codex-engine-spec-v0.6.md` | **The specification, v0.6, for review** — v0.5 + round 5 (§17 configuration planes; §15.13.3 glyph grammar; 25 themes) | you are reviewing the design |
 
 ## How to review
 
@@ -36,7 +41,7 @@ The spec is written so that comments attach to IDs. The most useful feedback:
 - against a requirement (`R6`, `NFR13`) — "this is wrong / missing / should be narrower";
 - against a decision (`D21`, `D23`) — "reject, I want X instead", the `Reversal` column says when it
   would change anyway;
-- against an open question (`Q1`–`Q40`) — close it with a default now so the next iteration can
+- against an open question (`Q1`–`Q48`) — close it with a default now so the next iteration can
   cite a decision rather than a question;
 - against a gap — the spec-originated sections (§23.3 of v0.4 lists them) are the parts the
   conversation never touched; they are the likeliest to be wrong about your intent.

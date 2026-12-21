@@ -4,6 +4,30 @@ All notable changes to the specification and the repository are recorded here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions are *specification*
 iterations; the software version starts at M0.
 
+## [0.6] — 2026-12-21
+
+Sixth synthesis: v0.5 plus review round 5 (C42–C48) — configuration planes, the multi-context
+view, a 25-theme set, glyphs everywhere.
+
+### Added
+
+- **§17 Configuration planes** — 9 planes (system, user-login, user-shell, program, daemon, agent,
+  shell, session, bin definitions), precedence and the five provenance states, `env.*@plane`
+  cells, measured write mechanisms (launchctl domain, LaunchAgent plist, rc files), per-binary
+  env discovery cards with four confidence tiers, the plane view (sidebar | grouped tree | edit
+  modal), secrets rules.
+- §15.13.2 rebuilt on measured glyph coverage with a third `blocks` tier; **§15.13.3 glyph
+  grammar** for timestamps, echo, logs, jobs, processes, session steps, git, results, trees;
+  emoji bans and width rules.
+- §15.18.3 rewritten: 25 curated themes (18 dark / 7 light), rubric, licences, derived `muted`.
+- R91–R104, NFR34–NFR37, D59–D67, Q41–Q48, milestone M5.9.
+- Annexes `configuration-planes.md`, `themes-and-glyphs.md`; palettes and probes in
+  `data/theme-palettes.json`, `theme-contrast.json`, `glyph-inventory-probe.json`; V110–V127.
+
+### Changed
+
+- §15.16.5 views: `planes` is the fifth view; §15.11/§15.7 job glyph `⚙` → `◆` (emoji-safe).
+
 ## [0.5] — 2026-12-20
 
 Fifth synthesis: v0.4 plus review round 4 (C33–C41) — corrections to the visual language.

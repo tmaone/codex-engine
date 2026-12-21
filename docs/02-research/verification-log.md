@@ -169,6 +169,42 @@ licence files in each project; terminal documentation for fallback behaviour.
 | V108 | OSC 4/10/11 query the palette; tmux answers since 3.3/2.6; Terminal.app stays silent | verified with conflict | xterm ctlseqs; tmux CHANGES; termbg README | terminfo.dev, tmux | §15.18.3 `theme = terminal` with timeout and fallbacks |
 | V109 | Popular comment colours fail WCAG AA: Nord 1.69:1, Tokyo Night 2.76, Solarized base01 2.79, Dracula 3.03, Catppuccin overlay0 3.36 | verified (computed) | relative-luminance arithmetic from the published hex values | fonts-and-themes §3 | §15.18.3 / NFR21: clamp and `theme check` |
 
+Annex: `themes-and-glyphs.md` (round 5). Method: 69 ghostty palettes from `iTerm2-Color-Schemes`
+(MIT), comment hexes from each family's repo, WCAG 2.x arithmetic; UCD `EastAsianWidth.txt`,
+`emoji/emoji-data.txt`, `UnicodeData.txt`; a CoreText `CTFontGetGlyphsForCharacters` probe of 13
+fonts on this host — all read on 2026-12-21.
+
+| ID | Claim | Verdict | Evidence | Source | Implication |
+|---|---|---|---|---|---|
+| V110 | Tron Legacy palette: cyan #6FC3DF, orange #DF8008 | partly-true | cyan confirmed; orange is **#DF740C** (COLOURlovers 1406402 "Tron Legacy 2", 2011, CC-BY-NC-SA: #DF740C, #FFE64D, #E6FFFF, #6FC3DF, #0C141F); `JuanKman94/tron-contrib` (MIT, 11★) Xresources: bg #0c141f, fg #6fc3df, cursor #ffe64d; also #F58C4B extracted from the film wallpaper | colourlovers.com/palette/1406402 · github.com/JuanKman94/tron-contrib | `tron-legacy` built from tron-contrib values, attribution names the CC-BY-NC-SA source |
+| V111 | Published comment colours work as muted UI text | **inaccurate** | 31 of 36 measured comment pairs <4.5:1, 12 <3:1; Nord 1.69, Everforest Light 2.08, Catppuccin Latte 2.30, One Dark 2.32; pass: Vesper 7.28, Flexoki Dark 5.19 (base-500), Solarized Light 4.99, Flexoki Light 4.97, Synthwave '84 4.66 | theme-contrast.json (computed) | `muted` is derived from fg toward bg, never copied from the comment hex |
+| V112 | Community dark themes meet AA on body text | verified with conflict | of 69 palettes only Solarized Light 4.13:1 (#657b83 on #fdf6e3) and Cyberpunk Scarlet Protocol 4.09 fail; Tokyo Night Day 4.52 is on the line | theme-palettes.json (computed) | Solarized Light not a default without a body-text override |
+| V113 | A stock macOS terminal renders braille spinners and sparklines | **inaccurate** | Menlo, Monaco and Courier New have no U+2800–28FF glyph; JetBrains Mono, Fira Code, Caskaydia, Hack, DejaVu and 9 NFM faces do | CTFontGetGlyphsForCharacters probe, 13 fonts | braille needs the shipped font or fallback; `:glyphs test` probes U+280B |
+| V114 | Box/geometric/dingbat symbols are uniformly single-width and present | partly-true | most are EAW `A` (ambiguous); coverage of 13 fonts: `▸▾` 5/13, `⚠` 3/13, `✓` 6/13, `✕` 4/13, `⚑` 2/13, `①②`/`ⅠⅡⅢ` 0–1/13; box/block 10–12/13, braille 9/13 | EastAsianWidth.txt + glyph-inventory-probe.json | widened glyph grammar with fallbacks; EAW-A assumed narrow and tested |
+| V115 | Clock glyphs (🕐, ⌛) are safe TUI symbols | **inaccurate** | U+1F550–1F567 and U+231B are `Emoji_Presentation=Yes` (two cells, colour); no non-emoji clock is well covered: `◷` 6/13, `⏱` and `⧖⧗` 0/13 | emoji-data.txt; glyph probe | `⌛` replaced by `⠿`; clock shown as text or `◷` |
+| V116 | Terminals agree on ambiguous width and grapheme clusters | **inaccurate** | EAW `A` is context-dependent (UAX #11); iTerm2 has an ambiguous-characters-double-width switch; mode 2027 exists in Ghostty, kitty, WezTerm, foot, Contour and not in xterm, Alacritty, tmux, Terminal.app, iTerm2 (ucs-detect: 56% no support) | unicode.org/reports/tr11 · ucs-detect results · mitchellh.com/writing/grapheme-clusters-in-terminals | no ZWJ, VS16, keycaps, flags or modifiers in the glyph set |
+| V117 | Modus, Zenburn, City Lights and Monokai Pro can ship as defaults | **inaccurate** | Modus GPL-3.0 (`protesilaos/modus-themes`), Zenburn GPL (README), City Lights CC BY-NC-ND 4.0 (Yummygum), Monokai Pro commercial; the Tron palette is CC-BY-NC-SA | GitHub API 2026-12-21; each repo's licence | importer-only, or attribution note for Tron; MIT/Apache only in the 25 |
+| V118 | VS Code has a canonical "Neon" theme | unverified | no single canonical theme: marketplace search returns 20+ unrelated "Neon" extensions; the only verifiable 'Neon' is the terminal scheme (#14161a, fg #00fffc) | marketplace.visualstudio.com search · iTerm2-Color-Schemes | `neon` = the terminal scheme, not a marketplace theme |
+| V119 | "25 themes cover ~90% of preferences" | unverified | owner's target (C42); no survey supports a figure; the nearest (r/neovim 2023, n≈90, self-selected) is V107 | — | planning assumption, like Q35; don't state as measured |
+
+---
+
+## G — Configuration planes (round 5, 2026-12-21)
+
+Annex: `configuration-planes.md`. Method: host probes on macOS 27.3 (26C62) — `launchctl getenv/print/setenv`,
+`ps eww`, `DYLD_PRINT_ENV`, `confstr`, `getconf`; vendor documentation; Linux checked in a container.
+
+| ID | Claim | Verdict | Evidence | Source | Implication |
+|---|---|---|---|---|---|
+| V120 | `launchctl getenv TMPDIR` is empty while a shell's `TMPDIR` is `/var/folders/…/T` | verified | host: `launchctl getenv TMPDIR` → empty; `getconf DARWIN_USER_TEMP_DIR` equals the shell value | host probe; confstr(3) | §17.1: the value is computed, not a launchd variable |
+| V121 | `launchctl setenv` from a terminal reaches only the caller's domain | verified | `setenv CODEX_PROBE 1` rc 0, `getenv` → 1, absent from the shell and from `gui/501` | host probe | §17.4 / D64: GUI needs a plist, not a call |
+| V122 | `launchctl export` is unavailable on macOS 27.3 and `/etc/launchd.conf` is gone | verified | "Unrecognized subcommand"; file absent; launchctl(1) notes removal | launchctl(1) | §17.4: not part of the mechanism table |
+| V123 | `DYLD_PRINT_ENV=1` prints the launch environment for Homebrew binaries, nothing for SIP-protected ones | verified | works on a Homebrew binary; `/bin/ls` silent | host probe; dyld(1) | §17.5: a `verified` source with a caveat |
+| V124 | `ps eww -p` shows a same-uid non-Apple child's env, nothing for platform binaries or root | verified | 104 entries for a python child; 0 for `/bin/sleep`; none for root | host probe | §17.5: runtime observation is partial |
+| V125 | Linux `~/.pam_environment` is not read and `environment.d` reaches only the systemd user manager | verified | pam_env `user_readenv` default off (deprecated); environment.d(5) | man7, freedesktop | §17.4 Linux column |
+| V126 | An environment is readable by same-uid processes | verified | Linux ptrace check; macOS same-uid non-platform binaries readable; GHSA-wp8v-f9rw-qjxc | annnex §5 | §17.7: env is not a vault |
+| V127 | `launchctl setenv` needs no root and records no prior value | verified | host probe; undo must record the domain and old value | host probe | §17.4: the undo record carries the domain |
+
 ---
 
 ## Corrected claims that changed the design

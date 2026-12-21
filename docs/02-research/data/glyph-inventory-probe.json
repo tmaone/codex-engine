@@ -1,0 +1,3410 @@
+{
+ "fonts": [
+  "Menlo-Regular",
+  "Monaco",
+  "CourierNewPSMT",
+  "JetBrainsMonoNFM-Regular",
+  "FiraCodeNFM-Reg",
+  "CaskaydiaMonoNFM-Regular",
+  "HackNFM-Regular",
+  "DejaVuSansMNFM",
+  "CommitMonoNFM",
+  "GeistMonoNFM",
+  "0xProtoNFM",
+  "NotoMonoNFM",
+  "SymbolsNFM"
+ ],
+ "rows": [
+  {
+   "cp": "U+2500",
+   "name": "BOX DRAWINGS LIGHT HORIZONTAL",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "box",
+   "use": "rule / border edge",
+   "covered": 12,
+   "of": 13,
+   "missing": [
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2502",
+   "name": "BOX DRAWINGS LIGHT VERTICAL",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "box",
+   "use": "border edge",
+   "covered": 12,
+   "of": 13,
+   "missing": [
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2504",
+   "name": "BOX DRAWINGS LIGHT TRIPLE DASH HORIZONTAL",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "box",
+   "use": "provisional rule / drop target",
+   "covered": 10,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "CourierNewPSMT",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+250C",
+   "name": "BOX DRAWINGS LIGHT DOWN AND RIGHT",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "box",
+   "use": "plain corner",
+   "covered": 12,
+   "of": 13,
+   "missing": [
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2510",
+   "name": "BOX DRAWINGS LIGHT DOWN AND LEFT",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "box",
+   "use": "plain corner",
+   "covered": 12,
+   "of": 13,
+   "missing": [
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2514",
+   "name": "BOX DRAWINGS LIGHT UP AND RIGHT",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "box",
+   "use": "plain corner",
+   "covered": 12,
+   "of": 13,
+   "missing": [
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2518",
+   "name": "BOX DRAWINGS LIGHT UP AND LEFT",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "box",
+   "use": "plain corner",
+   "covered": 12,
+   "of": 13,
+   "missing": [
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+251C",
+   "name": "BOX DRAWINGS LIGHT VERTICAL AND RIGHT",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "box",
+   "use": "tree branch",
+   "covered": 12,
+   "of": 13,
+   "missing": [
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2524",
+   "name": "BOX DRAWINGS LIGHT VERTICAL AND LEFT",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "box",
+   "use": "tree branch",
+   "covered": 12,
+   "of": 13,
+   "missing": [
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+252C",
+   "name": "BOX DRAWINGS LIGHT DOWN AND HORIZONTAL",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "box",
+   "use": "table tee",
+   "covered": 12,
+   "of": 13,
+   "missing": [
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2534",
+   "name": "BOX DRAWINGS LIGHT UP AND HORIZONTAL",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "box",
+   "use": "table tee",
+   "covered": 12,
+   "of": 13,
+   "missing": [
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+253C",
+   "name": "BOX DRAWINGS LIGHT VERTICAL AND HORIZONTAL",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "box",
+   "use": "table cross",
+   "covered": 12,
+   "of": 13,
+   "missing": [
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+254C",
+   "name": "BOX DRAWINGS LIGHT DOUBLE DASH HORIZONTAL",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "box",
+   "use": "preview / drop-target edge",
+   "covered": 10,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "CourierNewPSMT",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+256D",
+   "name": "BOX DRAWINGS LIGHT ARC DOWN AND RIGHT",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "box",
+   "use": "rounded corner (default widget)",
+   "covered": 10,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "CourierNewPSMT",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+256E",
+   "name": "BOX DRAWINGS LIGHT ARC DOWN AND LEFT",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "box",
+   "use": "rounded corner",
+   "covered": 10,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "CourierNewPSMT",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+256F",
+   "name": "BOX DRAWINGS LIGHT ARC UP AND LEFT",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "box",
+   "use": "rounded corner",
+   "covered": 10,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "CourierNewPSMT",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2570",
+   "name": "BOX DRAWINGS LIGHT ARC UP AND RIGHT",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "box",
+   "use": "rounded corner",
+   "covered": 10,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "CourierNewPSMT",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2580",
+   "name": "UPPER HALF BLOCK",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "block",
+   "use": "half block (top)",
+   "covered": 11,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2584",
+   "name": "LOWER HALF BLOCK",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "block",
+   "use": "half block (bottom)",
+   "covered": 11,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2588",
+   "name": "FULL BLOCK",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "block",
+   "use": "full cell / bar cap",
+   "covered": 12,
+   "of": 13,
+   "missing": [
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+258C",
+   "name": "LEFT HALF BLOCK",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "block",
+   "use": "left half",
+   "covered": 11,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2590",
+   "name": "RIGHT HALF BLOCK",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "block",
+   "use": "scrollbar thumb",
+   "covered": 11,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2591",
+   "name": "LIGHT SHADE",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "block",
+   "use": "light shade (track)",
+   "covered": 11,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2592",
+   "name": "MEDIUM SHADE",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "block",
+   "use": "medium shade",
+   "covered": 12,
+   "of": 13,
+   "missing": [
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2593",
+   "name": "DARK SHADE",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "block",
+   "use": "dark shade",
+   "covered": 11,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+258F",
+   "name": "LEFT ONE EIGHTH BLOCK",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "ramp",
+   "use": "progress fill 1/8",
+   "covered": 10,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "CourierNewPSMT",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+258E",
+   "name": "LEFT ONE QUARTER BLOCK",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "ramp",
+   "use": "progress fill 2/8",
+   "covered": 10,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "CourierNewPSMT",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+258D",
+   "name": "LEFT THREE EIGHTHS BLOCK",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "ramp",
+   "use": "progress fill 3/8",
+   "covered": 10,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "CourierNewPSMT",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+258B",
+   "name": "LEFT FIVE EIGHTHS BLOCK",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "ramp",
+   "use": "progress fill 5/8",
+   "covered": 10,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "CourierNewPSMT",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+258A",
+   "name": "LEFT THREE QUARTERS BLOCK",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "ramp",
+   "use": "progress fill 6/8",
+   "covered": 10,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "CourierNewPSMT",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2589",
+   "name": "LEFT SEVEN EIGHTHS BLOCK",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "ramp",
+   "use": "progress fill 7/8",
+   "covered": 10,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "CourierNewPSMT",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2581",
+   "name": "LOWER ONE EIGHTH BLOCK",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "ramp",
+   "use": "sparkline blocks-profile 1/8",
+   "covered": 10,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "CourierNewPSMT",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2583",
+   "name": "LOWER THREE EIGHTHS BLOCK",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "ramp",
+   "use": "sparkline blocks-profile 3/8",
+   "covered": 10,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "CourierNewPSMT",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2585",
+   "name": "LOWER FIVE EIGHTHS BLOCK",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "ramp",
+   "use": "sparkline blocks-profile 5/8",
+   "covered": 10,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "CourierNewPSMT",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2587",
+   "name": "LOWER SEVEN EIGHTHS BLOCK",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "ramp",
+   "use": "sparkline blocks-profile 7/8",
+   "covered": 10,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "CourierNewPSMT",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2596",
+   "name": "QUADRANT LOWER LEFT",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "quad",
+   "use": "block border corner",
+   "covered": 10,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "CourierNewPSMT",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2597",
+   "name": "QUADRANT LOWER RIGHT",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "quad",
+   "use": "block border corner",
+   "covered": 10,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "CourierNewPSMT",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2598",
+   "name": "QUADRANT UPPER LEFT",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "quad",
+   "use": "block border corner",
+   "covered": 10,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "CourierNewPSMT",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+259D",
+   "name": "QUADRANT UPPER RIGHT",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "quad",
+   "use": "block border corner",
+   "covered": 10,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "CourierNewPSMT",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+280B",
+   "name": "BRAILLE PATTERN DOTS-124",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "braille",
+   "use": "spinner frame 1",
+   "covered": 9,
+   "of": 13,
+   "missing": [
+    "Menlo",
+    "Monaco",
+    "CourierNewPSMT",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2819",
+   "name": "BRAILLE PATTERN DOTS-145",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "braille",
+   "use": "spinner frame 2",
+   "covered": 9,
+   "of": 13,
+   "missing": [
+    "Menlo",
+    "Monaco",
+    "CourierNewPSMT",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2839",
+   "name": "BRAILLE PATTERN DOTS-1456",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "braille",
+   "use": "spinner frame 3",
+   "covered": 9,
+   "of": 13,
+   "missing": [
+    "Menlo",
+    "Monaco",
+    "CourierNewPSMT",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2838",
+   "name": "BRAILLE PATTERN DOTS-456",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "braille",
+   "use": "spinner frame 4",
+   "covered": 9,
+   "of": 13,
+   "missing": [
+    "Menlo",
+    "Monaco",
+    "CourierNewPSMT",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+283C",
+   "name": "BRAILLE PATTERN DOTS-3456",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "braille",
+   "use": "spinner frame 5",
+   "covered": 9,
+   "of": 13,
+   "missing": [
+    "Menlo",
+    "Monaco",
+    "CourierNewPSMT",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2834",
+   "name": "BRAILLE PATTERN DOTS-356",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "braille",
+   "use": "spinner frame 6",
+   "covered": 9,
+   "of": 13,
+   "missing": [
+    "Menlo",
+    "Monaco",
+    "CourierNewPSMT",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2826",
+   "name": "BRAILLE PATTERN DOTS-236",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "braille",
+   "use": "spinner frame 7",
+   "covered": 9,
+   "of": 13,
+   "missing": [
+    "Menlo",
+    "Monaco",
+    "CourierNewPSMT",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2827",
+   "name": "BRAILLE PATTERN DOTS-1236",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "braille",
+   "use": "spinner frame 8",
+   "covered": 9,
+   "of": 13,
+   "missing": [
+    "Menlo",
+    "Monaco",
+    "CourierNewPSMT",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2807",
+   "name": "BRAILLE PATTERN DOTS-123",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "braille",
+   "use": "spinner frame 9",
+   "covered": 9,
+   "of": 13,
+   "missing": [
+    "Menlo",
+    "Monaco",
+    "CourierNewPSMT",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+280F",
+   "name": "BRAILLE PATTERN DOTS-1234",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "braille",
+   "use": "spinner frame 10",
+   "covered": 9,
+   "of": 13,
+   "missing": [
+    "Menlo",
+    "Monaco",
+    "CourierNewPSMT",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+28C0",
+   "name": "BRAILLE PATTERN DOTS-78",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "braille",
+   "use": "sparkline braille low",
+   "covered": 9,
+   "of": 13,
+   "missing": [
+    "Menlo",
+    "Monaco",
+    "CourierNewPSMT",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+28FF",
+   "name": "BRAILLE PATTERN DOTS-12345678",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "braille",
+   "use": "sparkline braille full",
+   "covered": 9,
+   "of": 13,
+   "missing": [
+    "Menlo",
+    "Monaco",
+    "CourierNewPSMT",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2800",
+   "name": "BRAILLE PATTERN BLANK",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "braille",
+   "use": "braille blank (never: looks like space)",
+   "covered": 9,
+   "of": 13,
+   "missing": [
+    "Menlo",
+    "Monaco",
+    "CourierNewPSMT",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+25B8",
+   "name": "BLACK RIGHT-POINTING SMALL TRIANGLE",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "shape",
+   "use": "collapsed",
+   "covered": 5,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "CourierNewPSMT",
+    "FiraCodeNFM",
+    "CommitMonoNFM",
+    "GeistMonoNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+25BE",
+   "name": "BLACK DOWN-POINTING SMALL TRIANGLE",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "shape",
+   "use": "expanded",
+   "covered": 5,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "CourierNewPSMT",
+    "FiraCodeNFM",
+    "CommitMonoNFM",
+    "GeistMonoNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+25B2",
+   "name": "BLACK UP-POINTING TRIANGLE",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "shape",
+   "use": "scroll up",
+   "covered": 9,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+25BC",
+   "name": "BLACK DOWN-POINTING TRIANGLE",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "shape",
+   "use": "scroll down",
+   "covered": 9,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+25CF",
+   "name": "BLACK CIRCLE",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "shape",
+   "use": "focus / idle marker",
+   "covered": 9,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+25CB",
+   "name": "WHITE CIRCLE",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "shape",
+   "use": "circle outline",
+   "covered": 9,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+25A0",
+   "name": "BLACK SQUARE",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "shape",
+   "use": "black square",
+   "covered": 8,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "GeistMonoNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+25A1",
+   "name": "WHITE SQUARE",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "shape",
+   "use": "white square",
+   "covered": 8,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "GeistMonoNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+25C6",
+   "name": "BLACK DIAMOND",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "shape",
+   "use": "diamond",
+   "covered": 8,
+   "of": 13,
+   "missing": [
+    "CourierNewPSMT",
+    "GeistMonoNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+25C7",
+   "name": "WHITE DIAMOND",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "shape",
+   "use": "unmanaged",
+   "covered": 7,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "CourierNewPSMT",
+    "GeistMonoNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+25C9",
+   "name": "FISHEYE",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "shape",
+   "use": "fisheye",
+   "covered": 7,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "CourierNewPSMT",
+    "GeistMonoNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+25D0",
+   "name": "CIRCLE WITH LEFT HALF BLACK",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "shape",
+   "use": "half circle",
+   "covered": 6,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "CourierNewPSMT",
+    "JetBrainsMonoNFM",
+    "GeistMonoNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+25F7",
+   "name": "WHITE CIRCLE WITH UPPER RIGHT QUADRANT",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "shape",
+   "use": "clock quadrant (non-emoji)",
+   "covered": 6,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "CourierNewPSMT",
+    "JetBrainsMonoNFM",
+    "GeistMonoNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+25E6",
+   "name": "WHITE BULLET",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "shape",
+   "use": "white bullet",
+   "covered": 6,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "FiraCodeNFM",
+    "CommitMonoNFM",
+    "GeistMonoNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2190",
+   "name": "LEFTWARDS ARROW",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "arrow",
+   "use": "left",
+   "covered": 9,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2191",
+   "name": "UPWARDS ARROW",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "arrow",
+   "use": "up / ahead",
+   "covered": 9,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2192",
+   "name": "RIGHTWARDS ARROW",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "arrow",
+   "use": "right / symlink",
+   "covered": 10,
+   "of": 13,
+   "missing": [
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2193",
+   "name": "DOWNWARDS ARROW",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "arrow",
+   "use": "down / behind",
+   "covered": 10,
+   "of": 13,
+   "missing": [
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2197",
+   "name": "NORTH EAST ARROW",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": true,
+   "ext_pict": true,
+   "cat": "arrow",
+   "use": "diagonal up-right",
+   "covered": 6,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "CourierNewPSMT",
+    "CaskaydiaMonoNFM",
+    "CommitMonoNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2198",
+   "name": "SOUTH EAST ARROW",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": true,
+   "ext_pict": true,
+   "cat": "arrow",
+   "use": "diagonal down-right",
+   "covered": 6,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "CourierNewPSMT",
+    "CaskaydiaMonoNFM",
+    "CommitMonoNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+21A9",
+   "name": "LEFTWARDS ARROW WITH HOOK",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": true,
+   "ext_pict": true,
+   "cat": "arrow",
+   "use": "return / enter",
+   "covered": 6,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "CourierNewPSMT",
+    "CaskaydiaMonoNFM",
+    "CommitMonoNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+21B5",
+   "name": "DOWNWARDS ARROW WITH CORNER LEFTWARDS",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "arrow",
+   "use": "return / enter",
+   "covered": 4,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "CourierNewPSMT",
+    "JetBrainsMonoNFM",
+    "FiraCodeNFM",
+    "CaskaydiaMonoNFM",
+    "CommitMonoNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+21BB",
+   "name": "CLOCKWISE OPEN CIRCLE ARROW",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "arrow",
+   "use": "refresh",
+   "covered": 3,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "CourierNewPSMT",
+    "JetBrainsMonoNFM",
+    "FiraCodeNFM",
+    "CaskaydiaMonoNFM",
+    "CommitMonoNFM",
+    "GeistMonoNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+21D2",
+   "name": "RIGHTWARDS DOUBLE ARROW",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "arrow",
+   "use": "implies",
+   "covered": 5,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "CourierNewPSMT",
+    "FiraCodeNFM",
+    "CaskaydiaMonoNFM",
+    "GeistMonoNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+27F6",
+   "name": "LONG RIGHTWARDS ARROW",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "arrow",
+   "use": "long arrow",
+   "covered": 4,
+   "of": 13,
+   "missing": [
+    "Menlo",
+    "Monaco",
+    "CourierNewPSMT",
+    "CaskaydiaMonoNFM",
+    "CommitMonoNFM",
+    "GeistMonoNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2605",
+   "name": "BLACK STAR",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "misc",
+   "use": "star filled",
+   "covered": 3,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "CourierNewPSMT",
+    "JetBrainsMonoNFM",
+    "FiraCodeNFM",
+    "CaskaydiaMonoNFM",
+    "HackNFM",
+    "GeistMonoNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2606",
+   "name": "WHITE STAR",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "misc",
+   "use": "star outline",
+   "covered": 2,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "CourierNewPSMT",
+    "JetBrainsMonoNFM",
+    "FiraCodeNFM",
+    "CaskaydiaMonoNFM",
+    "HackNFM",
+    "CommitMonoNFM",
+    "GeistMonoNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2601",
+   "name": "CLOUD",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": true,
+   "ext_pict": true,
+   "cat": "misc",
+   "use": "cloud",
+   "covered": 2,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "CourierNewPSMT",
+    "JetBrainsMonoNFM",
+    "FiraCodeNFM",
+    "CaskaydiaMonoNFM",
+    "HackNFM",
+    "CommitMonoNFM",
+    "GeistMonoNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2699",
+   "name": "GEAR",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": true,
+   "ext_pict": true,
+   "cat": "misc",
+   "use": "gear / settings",
+   "covered": 2,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "CourierNewPSMT",
+    "JetBrainsMonoNFM",
+    "FiraCodeNFM",
+    "CaskaydiaMonoNFM",
+    "HackNFM",
+    "CommitMonoNFM",
+    "GeistMonoNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+26A0",
+   "name": "WARNING SIGN",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": true,
+   "ext_pict": true,
+   "cat": "misc",
+   "use": "warning (text default)",
+   "covered": 3,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "CourierNewPSMT",
+    "FiraCodeNFM",
+    "CaskaydiaMonoNFM",
+    "HackNFM",
+    "CommitMonoNFM",
+    "GeistMonoNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+26A1",
+   "name": "HIGH VOLTAGE SIGN",
+   "eaw": "W",
+   "emoji_pres": true,
+   "emoji": true,
+   "ext_pict": true,
+   "cat": "misc",
+   "use": "high voltage — emoji default",
+   "covered": 11,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "CourierNewPSMT"
+   ]
+  },
+  {
+   "cp": "U+2713",
+   "name": "CHECK MARK",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "dingbat",
+   "use": "ok / check",
+   "covered": 6,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "CourierNewPSMT",
+    "HackNFM",
+    "GeistMonoNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2714",
+   "name": "HEAVY CHECK MARK",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": true,
+   "ext_pict": true,
+   "cat": "dingbat",
+   "use": "heavy check",
+   "covered": 3,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "CourierNewPSMT",
+    "JetBrainsMonoNFM",
+    "FiraCodeNFM",
+    "CaskaydiaMonoNFM",
+    "HackNFM",
+    "GeistMonoNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2715",
+   "name": "MULTIPLICATION X",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "dingbat",
+   "use": "x (multiplication)",
+   "covered": 4,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "CourierNewPSMT",
+    "FiraCodeNFM",
+    "CaskaydiaMonoNFM",
+    "HackNFM",
+    "GeistMonoNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2716",
+   "name": "HEAVY MULTIPLICATION X",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": true,
+   "ext_pict": true,
+   "cat": "dingbat",
+   "use": "heavy x",
+   "covered": 2,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "CourierNewPSMT",
+    "JetBrainsMonoNFM",
+    "FiraCodeNFM",
+    "CaskaydiaMonoNFM",
+    "HackNFM",
+    "CommitMonoNFM",
+    "GeistMonoNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2717",
+   "name": "BALLOT X",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "dingbat",
+   "use": "ballot x",
+   "covered": 4,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "CourierNewPSMT",
+    "FiraCodeNFM",
+    "CaskaydiaMonoNFM",
+    "HackNFM",
+    "GeistMonoNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2718",
+   "name": "HEAVY BALLOT X",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "dingbat",
+   "use": "heavy ballot x",
+   "covered": 2,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "CourierNewPSMT",
+    "JetBrainsMonoNFM",
+    "FiraCodeNFM",
+    "CaskaydiaMonoNFM",
+    "HackNFM",
+    "CommitMonoNFM",
+    "GeistMonoNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2726",
+   "name": "BLACK FOUR POINTED STAR",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "dingbat",
+   "use": "filled four-point star",
+   "covered": 2,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "CourierNewPSMT",
+    "JetBrainsMonoNFM",
+    "FiraCodeNFM",
+    "CaskaydiaMonoNFM",
+    "HackNFM",
+    "CommitMonoNFM",
+    "GeistMonoNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2727",
+   "name": "WHITE FOUR POINTED STAR",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "dingbat",
+   "use": "outline four-point star",
+   "covered": 2,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "CourierNewPSMT",
+    "JetBrainsMonoNFM",
+    "FiraCodeNFM",
+    "CaskaydiaMonoNFM",
+    "HackNFM",
+    "CommitMonoNFM",
+    "GeistMonoNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+276F",
+   "name": "HEAVY RIGHT-POINTING ANGLE QUOTATION MARK ORNAMENT",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "dingbat",
+   "use": "prompt chevron",
+   "covered": 11,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "CourierNewPSMT"
+   ]
+  },
+  {
+   "cp": "U+276E",
+   "name": "HEAVY LEFT-POINTING ANGLE QUOTATION MARK ORNAMENT",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "dingbat",
+   "use": "prompt chevron",
+   "covered": 11,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "CourierNewPSMT"
+   ]
+  },
+  {
+   "cp": "U+2794",
+   "name": "HEAVY WIDE-HEADED RIGHTWARDS ARROW",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "dingbat",
+   "use": "wide arrow",
+   "covered": 4,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "CourierNewPSMT",
+    "FiraCodeNFM",
+    "CaskaydiaMonoNFM",
+    "CommitMonoNFM",
+    "GeistMonoNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2318",
+   "name": "PLACE OF INTEREST SIGN",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "tech",
+   "use": "command key",
+   "covered": 5,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "CourierNewPSMT",
+    "CaskaydiaMonoNFM",
+    "HackNFM",
+    "GeistMonoNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2325",
+   "name": "OPTION KEY",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "tech",
+   "use": "option key",
+   "covered": 5,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "CourierNewPSMT",
+    "CaskaydiaMonoNFM",
+    "HackNFM",
+    "GeistMonoNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+232B",
+   "name": "ERASE TO THE LEFT",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "tech",
+   "use": "backspace",
+   "covered": 6,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "CourierNewPSMT",
+    "CaskaydiaMonoNFM",
+    "HackNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+23CE",
+   "name": "RETURN SYMBOL",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "tech",
+   "use": "return symbol",
+   "covered": 7,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "CourierNewPSMT",
+    "HackNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+23F4",
+   "name": "BLACK MEDIUM LEFT-POINTING TRIANGLE",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "tech",
+   "use": "media back",
+   "covered": 0,
+   "of": 13,
+   "missing": [
+    "Menlo",
+    "Monaco",
+    "CourierNewPSMT",
+    "JetBrainsMonoNFM",
+    "FiraCodeNFM",
+    "CaskaydiaMonoNFM",
+    "HackNFM",
+    "DejaVuSansMNFM",
+    "CommitMonoNFM",
+    "GeistMonoNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+23F5",
+   "name": "BLACK MEDIUM RIGHT-POINTING TRIANGLE",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "tech",
+   "use": "media play",
+   "covered": 0,
+   "of": 13,
+   "missing": [
+    "Menlo",
+    "Monaco",
+    "CourierNewPSMT",
+    "JetBrainsMonoNFM",
+    "FiraCodeNFM",
+    "CaskaydiaMonoNFM",
+    "HackNFM",
+    "DejaVuSansMNFM",
+    "CommitMonoNFM",
+    "GeistMonoNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+231B",
+   "name": "HOURGLASS",
+   "eaw": "W",
+   "emoji_pres": true,
+   "emoji": true,
+   "ext_pict": true,
+   "cat": "clock",
+   "use": "hourglass — emoji default",
+   "covered": 0,
+   "of": 13,
+   "missing": [
+    "Menlo",
+    "Monaco",
+    "CourierNewPSMT",
+    "JetBrainsMonoNFM",
+    "FiraCodeNFM",
+    "CaskaydiaMonoNFM",
+    "HackNFM",
+    "DejaVuSansMNFM",
+    "CommitMonoNFM",
+    "GeistMonoNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+231A",
+   "name": "WATCH",
+   "eaw": "W",
+   "emoji_pres": true,
+   "emoji": true,
+   "ext_pict": true,
+   "cat": "clock",
+   "use": "watch — emoji default",
+   "covered": 0,
+   "of": 13,
+   "missing": [
+    "Menlo",
+    "Monaco",
+    "CourierNewPSMT",
+    "JetBrainsMonoNFM",
+    "FiraCodeNFM",
+    "CaskaydiaMonoNFM",
+    "HackNFM",
+    "DejaVuSansMNFM",
+    "CommitMonoNFM",
+    "GeistMonoNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+23F0",
+   "name": "ALARM CLOCK",
+   "eaw": "W",
+   "emoji_pres": true,
+   "emoji": true,
+   "ext_pict": true,
+   "cat": "clock",
+   "use": "alarm clock — emoji default",
+   "covered": 0,
+   "of": 13,
+   "missing": [
+    "Menlo",
+    "Monaco",
+    "CourierNewPSMT",
+    "JetBrainsMonoNFM",
+    "FiraCodeNFM",
+    "CaskaydiaMonoNFM",
+    "HackNFM",
+    "DejaVuSansMNFM",
+    "CommitMonoNFM",
+    "GeistMonoNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+23F3",
+   "name": "HOURGLASS WITH FLOWING SAND",
+   "eaw": "W",
+   "emoji_pres": true,
+   "emoji": true,
+   "ext_pict": true,
+   "cat": "clock",
+   "use": "hourglass flowing — emoji default",
+   "covered": 0,
+   "of": 13,
+   "missing": [
+    "Menlo",
+    "Monaco",
+    "CourierNewPSMT",
+    "JetBrainsMonoNFM",
+    "FiraCodeNFM",
+    "CaskaydiaMonoNFM",
+    "HackNFM",
+    "DejaVuSansMNFM",
+    "CommitMonoNFM",
+    "GeistMonoNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+29D6",
+   "name": "WHITE HOURGLASS",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "clock",
+   "use": "white hourglass (text)",
+   "covered": 0,
+   "of": 13,
+   "missing": [
+    "Menlo",
+    "Monaco",
+    "CourierNewPSMT",
+    "JetBrainsMonoNFM",
+    "FiraCodeNFM",
+    "CaskaydiaMonoNFM",
+    "HackNFM",
+    "DejaVuSansMNFM",
+    "CommitMonoNFM",
+    "GeistMonoNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+29D7",
+   "name": "BLACK HOURGLASS",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "clock",
+   "use": "black hourglass (text)",
+   "covered": 0,
+   "of": 13,
+   "missing": [
+    "Menlo",
+    "Monaco",
+    "CourierNewPSMT",
+    "JetBrainsMonoNFM",
+    "FiraCodeNFM",
+    "CaskaydiaMonoNFM",
+    "HackNFM",
+    "DejaVuSansMNFM",
+    "CommitMonoNFM",
+    "GeistMonoNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+1F550",
+   "name": "CLOCK FACE ONE OCLOCK",
+   "eaw": "W",
+   "emoji_pres": true,
+   "emoji": true,
+   "ext_pict": true,
+   "cat": "clock",
+   "use": "clock face one — emoji default",
+   "covered": 0,
+   "of": 13,
+   "missing": [
+    "Menlo",
+    "Monaco",
+    "CourierNewPSMT",
+    "JetBrainsMonoNFM",
+    "FiraCodeNFM",
+    "CaskaydiaMonoNFM",
+    "HackNFM",
+    "DejaVuSansMNFM",
+    "CommitMonoNFM",
+    "GeistMonoNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+00B7",
+   "name": "MIDDLE DOT",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "punct",
+   "use": "separator",
+   "covered": 12,
+   "of": 13,
+   "missing": [
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2014",
+   "name": "EM DASH",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "punct",
+   "use": "em dash",
+   "covered": 12,
+   "of": 13,
+   "missing": [
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2013",
+   "name": "EN DASH",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "punct",
+   "use": "en dash",
+   "covered": 12,
+   "of": 13,
+   "missing": [
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2026",
+   "name": "HORIZONTAL ELLIPSIS",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "punct",
+   "use": "ellipsis",
+   "covered": 12,
+   "of": 13,
+   "missing": [
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2022",
+   "name": "BULLET",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "punct",
+   "use": "bullet",
+   "covered": 12,
+   "of": 13,
+   "missing": [
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2039",
+   "name": "SINGLE LEFT-POINTING ANGLE QUOTATION MARK",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "punct",
+   "use": "left angle quote",
+   "covered": 12,
+   "of": 13,
+   "missing": [
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+203A",
+   "name": "SINGLE RIGHT-POINTING ANGLE QUOTATION MARK",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "punct",
+   "use": "right angle quote",
+   "covered": 12,
+   "of": 13,
+   "missing": [
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+00AB",
+   "name": "LEFT-POINTING DOUBLE ANGLE QUOTATION MARK",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "punct",
+   "use": "left guillemet",
+   "covered": 12,
+   "of": 13,
+   "missing": [
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+00BB",
+   "name": "RIGHT-POINTING DOUBLE ANGLE QUOTATION MARK",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "punct",
+   "use": "right guillemet",
+   "covered": 12,
+   "of": 13,
+   "missing": [
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+00D7",
+   "name": "MULTIPLICATION SIGN",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "punct",
+   "use": "multiply",
+   "covered": 12,
+   "of": 13,
+   "missing": [
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2212",
+   "name": "MINUS SIGN",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "punct",
+   "use": "minus",
+   "covered": 12,
+   "of": 13,
+   "missing": [
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2264",
+   "name": "LESS-THAN OR EQUAL TO",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "punct",
+   "use": "less or equal",
+   "covered": 12,
+   "of": 13,
+   "missing": [
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2265",
+   "name": "GREATER-THAN OR EQUAL TO",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "punct",
+   "use": "greater or equal",
+   "covered": 12,
+   "of": 13,
+   "missing": [
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2260",
+   "name": "NOT EQUAL TO",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "punct",
+   "use": "not equal",
+   "covered": 12,
+   "of": 13,
+   "missing": [
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2248",
+   "name": "ALMOST EQUAL TO",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "punct",
+   "use": "approx",
+   "covered": 12,
+   "of": 13,
+   "missing": [
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+221E",
+   "name": "INFINITY",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "punct",
+   "use": "infinity",
+   "covered": 11,
+   "of": 13,
+   "missing": [
+    "0xProtoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+00B0",
+   "name": "DEGREE SIGN",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "punct",
+   "use": "degree",
+   "covered": 12,
+   "of": 13,
+   "missing": [
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+00B1",
+   "name": "PLUS-MINUS SIGN",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "punct",
+   "use": "plus-minus",
+   "covered": 12,
+   "of": 13,
+   "missing": [
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2070",
+   "name": "SUPERSCRIPT ZERO",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "super",
+   "use": "superscript 0",
+   "covered": 9,
+   "of": 13,
+   "missing": [
+    "CourierNewPSMT",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+00B2",
+   "name": "SUPERSCRIPT TWO",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "super",
+   "use": "superscript 2",
+   "covered": 11,
+   "of": 13,
+   "missing": [
+    "0xProtoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+00B3",
+   "name": "SUPERSCRIPT THREE",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "super",
+   "use": "superscript 3",
+   "covered": 11,
+   "of": 13,
+   "missing": [
+    "0xProtoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+00B9",
+   "name": "SUPERSCRIPT ONE",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "super",
+   "use": "superscript 1",
+   "covered": 11,
+   "of": 13,
+   "missing": [
+    "0xProtoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2074",
+   "name": "SUPERSCRIPT FOUR",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "super",
+   "use": "superscript 4",
+   "covered": 9,
+   "of": 13,
+   "missing": [
+    "CourierNewPSMT",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2075",
+   "name": "SUPERSCRIPT FIVE",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "super",
+   "use": "superscript 5",
+   "covered": 9,
+   "of": 13,
+   "missing": [
+    "CourierNewPSMT",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2076",
+   "name": "SUPERSCRIPT SIX",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "super",
+   "use": "superscript 6",
+   "covered": 9,
+   "of": 13,
+   "missing": [
+    "CourierNewPSMT",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2077",
+   "name": "SUPERSCRIPT SEVEN",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "super",
+   "use": "superscript 7",
+   "covered": 9,
+   "of": 13,
+   "missing": [
+    "CourierNewPSMT",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2078",
+   "name": "SUPERSCRIPT EIGHT",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "super",
+   "use": "superscript 8",
+   "covered": 9,
+   "of": 13,
+   "missing": [
+    "CourierNewPSMT",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2079",
+   "name": "SUPERSCRIPT NINE",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "super",
+   "use": "superscript 9",
+   "covered": 9,
+   "of": 13,
+   "missing": [
+    "CourierNewPSMT",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+207F",
+   "name": "SUPERSCRIPT LATIN SMALL LETTER N",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "super",
+   "use": "superscript n",
+   "covered": 8,
+   "of": 13,
+   "missing": [
+    "JetBrainsMonoNFM",
+    "HackNFM",
+    "GeistMonoNFM",
+    "0xProtoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+207A",
+   "name": "SUPERSCRIPT PLUS SIGN",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "super",
+   "use": "superscript plus",
+   "covered": 7,
+   "of": 13,
+   "missing": [
+    "CourierNewPSMT",
+    "CaskaydiaMonoNFM",
+    "GeistMonoNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+207B",
+   "name": "SUPERSCRIPT MINUS",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "super",
+   "use": "superscript minus",
+   "covered": 6,
+   "of": 13,
+   "missing": [
+    "CourierNewPSMT",
+    "JetBrainsMonoNFM",
+    "CaskaydiaMonoNFM",
+    "GeistMonoNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2080",
+   "name": "SUBSCRIPT ZERO",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "sub",
+   "use": "subscript 0",
+   "covered": 8,
+   "of": 13,
+   "missing": [
+    "CourierNewPSMT",
+    "HackNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2081",
+   "name": "SUBSCRIPT ONE",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "sub",
+   "use": "subscript 1",
+   "covered": 8,
+   "of": 13,
+   "missing": [
+    "CourierNewPSMT",
+    "HackNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2083",
+   "name": "SUBSCRIPT THREE",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "sub",
+   "use": "subscript 3",
+   "covered": 8,
+   "of": 13,
+   "missing": [
+    "CourierNewPSMT",
+    "HackNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2090",
+   "name": "LATIN SUBSCRIPT SMALL LETTER A",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "sub",
+   "use": "subscript a",
+   "covered": 3,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "JetBrainsMonoNFM",
+    "FiraCodeNFM",
+    "CaskaydiaMonoNFM",
+    "HackNFM",
+    "CommitMonoNFM",
+    "GeistMonoNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2160",
+   "name": "ROMAN NUMERAL ONE",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "roman",
+   "use": "Roman numeral I",
+   "covered": 1,
+   "of": 13,
+   "missing": [
+    "Menlo",
+    "CourierNewPSMT",
+    "JetBrainsMonoNFM",
+    "FiraCodeNFM",
+    "CaskaydiaMonoNFM",
+    "HackNFM",
+    "DejaVuSansMNFM",
+    "CommitMonoNFM",
+    "GeistMonoNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2161",
+   "name": "ROMAN NUMERAL TWO",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "roman",
+   "use": "Roman numeral II",
+   "covered": 0,
+   "of": 13,
+   "missing": [
+    "Menlo",
+    "Monaco",
+    "CourierNewPSMT",
+    "JetBrainsMonoNFM",
+    "FiraCodeNFM",
+    "CaskaydiaMonoNFM",
+    "HackNFM",
+    "DejaVuSansMNFM",
+    "CommitMonoNFM",
+    "GeistMonoNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2162",
+   "name": "ROMAN NUMERAL THREE",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "roman",
+   "use": "Roman numeral III",
+   "covered": 0,
+   "of": 13,
+   "missing": [
+    "Menlo",
+    "Monaco",
+    "CourierNewPSMT",
+    "JetBrainsMonoNFM",
+    "FiraCodeNFM",
+    "CaskaydiaMonoNFM",
+    "HackNFM",
+    "DejaVuSansMNFM",
+    "CommitMonoNFM",
+    "GeistMonoNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2170",
+   "name": "SMALL ROMAN NUMERAL ONE",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "roman",
+   "use": "small roman i",
+   "covered": 1,
+   "of": 13,
+   "missing": [
+    "Menlo",
+    "CourierNewPSMT",
+    "JetBrainsMonoNFM",
+    "FiraCodeNFM",
+    "CaskaydiaMonoNFM",
+    "HackNFM",
+    "DejaVuSansMNFM",
+    "CommitMonoNFM",
+    "GeistMonoNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2460",
+   "name": "CIRCLED DIGIT ONE",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "circled",
+   "use": "circled 1",
+   "covered": 1,
+   "of": 13,
+   "missing": [
+    "Menlo",
+    "Monaco",
+    "CourierNewPSMT",
+    "JetBrainsMonoNFM",
+    "FiraCodeNFM",
+    "CaskaydiaMonoNFM",
+    "HackNFM",
+    "DejaVuSansMNFM",
+    "CommitMonoNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2461",
+   "name": "CIRCLED DIGIT TWO",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "circled",
+   "use": "circled 2",
+   "covered": 1,
+   "of": 13,
+   "missing": [
+    "Menlo",
+    "Monaco",
+    "CourierNewPSMT",
+    "JetBrainsMonoNFM",
+    "FiraCodeNFM",
+    "CaskaydiaMonoNFM",
+    "HackNFM",
+    "DejaVuSansMNFM",
+    "CommitMonoNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2473",
+   "name": "CIRCLED NUMBER TWENTY",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "circled",
+   "use": "circled 20",
+   "covered": 0,
+   "of": 13,
+   "missing": [
+    "Menlo",
+    "Monaco",
+    "CourierNewPSMT",
+    "JetBrainsMonoNFM",
+    "FiraCodeNFM",
+    "CaskaydiaMonoNFM",
+    "HackNFM",
+    "DejaVuSansMNFM",
+    "CommitMonoNFM",
+    "GeistMonoNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2776",
+   "name": "DINGBAT NEGATIVE CIRCLED DIGIT ONE",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "circled",
+   "use": "dingbat circled 1",
+   "covered": 1,
+   "of": 13,
+   "missing": [
+    "Menlo",
+    "Monaco",
+    "CourierNewPSMT",
+    "JetBrainsMonoNFM",
+    "FiraCodeNFM",
+    "CaskaydiaMonoNFM",
+    "HackNFM",
+    "DejaVuSansMNFM",
+    "CommitMonoNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+24B6",
+   "name": "CIRCLED LATIN CAPITAL LETTER A",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "circled",
+   "use": "circled A",
+   "covered": 0,
+   "of": 13,
+   "missing": [
+    "Menlo",
+    "Monaco",
+    "CourierNewPSMT",
+    "JetBrainsMonoNFM",
+    "FiraCodeNFM",
+    "CaskaydiaMonoNFM",
+    "HackNFM",
+    "DejaVuSansMNFM",
+    "CommitMonoNFM",
+    "GeistMonoNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+25CC",
+   "name": "DOTTED CIRCLE",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "shape",
+   "use": "dotted circle (stale / placeholder)",
+   "covered": 7,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "FiraCodeNFM",
+    "CommitMonoNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+283F",
+   "name": "BRAILLE PATTERN DOTS-123456",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "braille",
+   "use": "static busy glyph (braille dots-123456)",
+   "covered": 9,
+   "of": 13,
+   "missing": [
+    "Menlo",
+    "Monaco",
+    "CourierNewPSMT",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2219",
+   "name": "BULLET OPERATOR",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "punct",
+   "use": "bullet operator (separator)",
+   "covered": 9,
+   "of": 13,
+   "missing": [
+    "GeistMonoNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+25AA",
+   "name": "BLACK SMALL SQUARE",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": true,
+   "ext_pict": true,
+   "cat": "shape",
+   "use": "small black square",
+   "covered": 8,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "GeistMonoNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+25AB",
+   "name": "WHITE SMALL SQUARE",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": true,
+   "ext_pict": true,
+   "cat": "shape",
+   "use": "small white square",
+   "covered": 8,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "GeistMonoNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2194",
+   "name": "LEFT RIGHT ARROW",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": true,
+   "ext_pict": true,
+   "cat": "arrow",
+   "use": "left-right arrow",
+   "covered": 9,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2195",
+   "name": "UP DOWN ARROW",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": true,
+   "ext_pict": true,
+   "cat": "arrow",
+   "use": "up-down arrow",
+   "covered": 9,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+21C4",
+   "name": "RIGHTWARDS ARROW OVER LEFTWARDS ARROW",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "arrow",
+   "use": "swap arrows",
+   "covered": 3,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "CourierNewPSMT",
+    "JetBrainsMonoNFM",
+    "FiraCodeNFM",
+    "CaskaydiaMonoNFM",
+    "CommitMonoNFM",
+    "GeistMonoNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2020",
+   "name": "DAGGER",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "punct",
+   "use": "dagger",
+   "covered": 12,
+   "of": 13,
+   "missing": [
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+00A7",
+   "name": "SECTION SIGN",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "punct",
+   "use": "section sign",
+   "covered": 12,
+   "of": 13,
+   "missing": [
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+23F1",
+   "name": "STOPWATCH",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": true,
+   "ext_pict": true,
+   "cat": "clock",
+   "use": "stopwatch (text default)",
+   "covered": 0,
+   "of": 13,
+   "missing": [
+    "Menlo",
+    "Monaco",
+    "CourierNewPSMT",
+    "JetBrainsMonoNFM",
+    "FiraCodeNFM",
+    "CaskaydiaMonoNFM",
+    "HackNFM",
+    "DejaVuSansMNFM",
+    "CommitMonoNFM",
+    "GeistMonoNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2709",
+   "name": "ENVELOPE",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": true,
+   "ext_pict": true,
+   "cat": "dingbat",
+   "use": "envelope",
+   "covered": 2,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "CourierNewPSMT",
+    "JetBrainsMonoNFM",
+    "FiraCodeNFM",
+    "CaskaydiaMonoNFM",
+    "HackNFM",
+    "CommitMonoNFM",
+    "GeistMonoNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+271A",
+   "name": "HEAVY GREEK CROSS",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "dingbat",
+   "use": "heavy open centre cross",
+   "covered": 2,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "CourierNewPSMT",
+    "JetBrainsMonoNFM",
+    "FiraCodeNFM",
+    "CaskaydiaMonoNFM",
+    "HackNFM",
+    "CommitMonoNFM",
+    "GeistMonoNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2691",
+   "name": "BLACK FLAG",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "misc",
+   "use": "black flag (pinned)",
+   "covered": 2,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "CourierNewPSMT",
+    "JetBrainsMonoNFM",
+    "FiraCodeNFM",
+    "CaskaydiaMonoNFM",
+    "HackNFM",
+    "CommitMonoNFM",
+    "GeistMonoNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+22EF",
+   "name": "MIDLINE HORIZONTAL ELLIPSIS",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "punct",
+   "use": "midline ellipsis",
+   "covered": 5,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "CourierNewPSMT",
+    "FiraCodeNFM",
+    "CaskaydiaMonoNFM",
+    "GeistMonoNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+25C8",
+   "name": "WHITE DIAMOND CONTAINING BLACK SMALL DIAMOND",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "shape",
+   "use": "diamond containing diamond",
+   "covered": 5,
+   "of": 13,
+   "missing": [
+    "Monaco",
+    "CourierNewPSMT",
+    "FiraCodeNFM",
+    "CommitMonoNFM",
+    "GeistMonoNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2053",
+   "name": "SWUNG DASH",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "punct",
+   "use": "swung dash",
+   "covered": 1,
+   "of": 13,
+   "missing": [
+    "Menlo",
+    "CourierNewPSMT",
+    "JetBrainsMonoNFM",
+    "FiraCodeNFM",
+    "CaskaydiaMonoNFM",
+    "HackNFM",
+    "DejaVuSansMNFM",
+    "CommitMonoNFM",
+    "GeistMonoNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+2E3A",
+   "name": "TWO-EM DASH",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "punct",
+   "use": "two-em dash",
+   "covered": 1,
+   "of": 13,
+   "missing": [
+    "Menlo",
+    "Monaco",
+    "CourierNewPSMT",
+    "JetBrainsMonoNFM",
+    "CaskaydiaMonoNFM",
+    "HackNFM",
+    "DejaVuSansMNFM",
+    "CommitMonoNFM",
+    "GeistMonoNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+FE0F",
+   "name": "VARIATION SELECTOR-16",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "invisible",
+   "use": "variation selector-16 (emoji)",
+   "covered": 0,
+   "of": 13,
+   "missing": [
+    "Menlo",
+    "Monaco",
+    "CourierNewPSMT",
+    "JetBrainsMonoNFM",
+    "FiraCodeNFM",
+    "CaskaydiaMonoNFM",
+    "HackNFM",
+    "DejaVuSansMNFM",
+    "CommitMonoNFM",
+    "GeistMonoNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+FE0E",
+   "name": "VARIATION SELECTOR-15",
+   "eaw": "A",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "invisible",
+   "use": "variation selector-15 (text)",
+   "covered": 0,
+   "of": 13,
+   "missing": [
+    "Menlo",
+    "Monaco",
+    "CourierNewPSMT",
+    "JetBrainsMonoNFM",
+    "FiraCodeNFM",
+    "CaskaydiaMonoNFM",
+    "HackNFM",
+    "DejaVuSansMNFM",
+    "CommitMonoNFM",
+    "GeistMonoNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+200D",
+   "name": "ZERO WIDTH JOINER",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "invisible",
+   "use": "zero width joiner",
+   "covered": 2,
+   "of": 13,
+   "missing": [
+    "Menlo",
+    "JetBrainsMonoNFM",
+    "FiraCodeNFM",
+    "CaskaydiaMonoNFM",
+    "HackNFM",
+    "DejaVuSansMNFM",
+    "CommitMonoNFM",
+    "GeistMonoNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  },
+  {
+   "cp": "U+20E3",
+   "name": "COMBINING ENCLOSING KEYCAP",
+   "eaw": "N",
+   "emoji_pres": false,
+   "emoji": false,
+   "ext_pict": false,
+   "cat": "invisible",
+   "use": "combining enclosing keycap",
+   "covered": 0,
+   "of": 13,
+   "missing": [
+    "Menlo",
+    "Monaco",
+    "CourierNewPSMT",
+    "JetBrainsMonoNFM",
+    "FiraCodeNFM",
+    "CaskaydiaMonoNFM",
+    "HackNFM",
+    "DejaVuSansMNFM",
+    "CommitMonoNFM",
+    "GeistMonoNFM",
+    "0xProtoNFM",
+    "NotoMonoNFM",
+    "SymbolsNFM"
+   ]
+  }
+ ]
+}

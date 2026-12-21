@@ -137,6 +137,20 @@ priority signals are quoted where they drove the ranking.
 | R88 | Curated font set (15 + Symbols Nerd Font Mono), unpatched shipped, install on request | C39 | user | P1 |
 | R89 | Theme default set (6 families / 9 variants) + theme = terminal via OSC | C40 | user | P1 |
 | R90 | Theme importers, WCAG clamp, theme check; user TOML wins | C40 | user | P1 |
+| R91 | Theme set: 25 curated ids (18 dark/7 light), rubric-ranked, MIT/Apache, muted derived | C42 | user | P1 |
+| R92 | Glyph grammar: a glyph for every datum in data as well as chrome | C43 | user | P1 |
+| R93 | Glyph safety: no emoji-presentation/ZWJ/VS16, one codepoint, EAW-assumed narrow, blocks tier | C43 | user | P1 |
+| R94 | Planes: system, user-login, user-shell, program, daemon, agent, shell, session + bin definitions | C44–C45 | user | P0 |
+| R95 | Precedence + five states + source refs; launchd domain and shell as separate rows | C44 | user | P0 |
+| R96 | Any environment selectable in the view (incl. agents) | C45 | user | P0 |
+| R97 | Plane view: sidebar + grouped tree + marks; Tab/↑↓/Enter flow | C46, C48 | user | P0 |
+| R98 | Edit modal: before/after, unchanged/changed/unset, pick-list, validation, staged batch, undo/redo | C46, C48 | user | P1 |
+| R99 | Writes: file plan or consented API; never /etc; effective at next exec | C45 | user | P0 |
+| R100 | Env cells: env.<NAME>@plane/@chain/@doc/@type/@values/@secret | C44 | user | P0 |
+| R101 | Per-binary env discovery cards with four tiers | C47 | user | P0 |
+| R102 | bin.<name>.env.<VAR> addressable; set via a plane | C47 | user | P1 |
+| R103 | Secrets masked, reveal 10 s audited, not a vault; keychain/libsecret at spawn | C44 | user | P0 |
+| R104 | Session plane :let/:unlet, ephemeral, journaled by name only | C45 | user | P2 |
 
 ## Non-functional requirements
 
@@ -175,6 +189,10 @@ priority signals are quoted where they drove the ranking.
 | NFR31 | Hit-test ≤ 50 µs; click-to-focus next frame; never ?1003h | C36 | user | P1 |
 | NFR32 | Font payload ≤ 16 MB compressed; no writes unless fonts install | C39 | user | P1 |
 | NFR33 | OSC theme probe non-blocking, ≤ 150 ms, skipped off-TTY | C36, C40 | user | P1 |
+| NFR34 | Plane view open ≤ 50 ms @200 vars; chain resolve ≤ 1 ms | C46 | user | P1 |
+| NFR35 | Discovery card lookup ≤ 20 ms warm; no strings/man at startup; strings capped + opt-in | C47 | user | P1 |
+| NFR36 | No secret value in journal/audit/echo/log; reveal ≤ 10 s | C44 | user | P0 |
+| NFR37 | launchctl only after consent; never /etc; failed write leaves prior value | C45 | user | P1 |
 
 ---
 
@@ -249,6 +267,14 @@ Full rationale in the spec's §14. Status `pending` means the user has not yet c
 | Q38 | Gradients on text foregrounds? | no, chrome surfaces only |
 | Q39 | Pointer on by default? | yes on a TTY (auto), off on non-TTY |
 | Q40 | depth.edge on by default? | no |
+| Q41 | Is the second view (C44) the NL view of the next round? | deferred |
+| Q42 | Approve the 25-theme list (with tron-legacy provenance note)? | yes, pending review |
+| Q43 | Which plane does the view open on? | program if it has entries, else user-shell |
+| Q44 | Does the view generalise to non-env settings? | model generalises; view env-only for now |
+| Q45 | Is a session :let journaled? | name only |
+| Q46 | May the view edit user-login (launchctl) without per-write consent? | no |
+| Q47 | Is the strings scan on by default? | no, opt-in |
+| Q48 | Theme when the palette cannot be read? | vesper |
 
 ---
 
@@ -315,3 +341,19 @@ Full rationale in the spec's §14. Status `pending` means the user has not yet c
 | D56 | Font set 15 + Symbols Nerd Font Mono; unpatched ships; patched on demand | pending |
 | D57 | Tier cascade + :glyphs test (visual + CPR probe) is final | pending |
 | D58 | Theme default six + `theme = terminal` (OSC) + importers + WCAG clamp | pending |
+
+---
+
+## Decisions added in v0.6 (review round 5)
+
+| ID | Decision | Status |
+|---|---|---|
+| D59 | Theme set 25, rubric-ranked, stars not ranked; MIT/Apache only; muted derived | pending |
+| D60 | Planes incl. user-login and user-shell split | pending |
+| D61 | Five states + source; precedence chain; env.<NAME>@plane addressable | pending |
+| D62 | Plane view: sidebar | grouped tree | centred edit modal; staged batch; undo/redo | pending |
+| D63 | Discovery tiers documented › verified › observed › inferred | pending |
+| D64 | Writes: plan or consented API; never /etc; next exec | pending |
+| D65 | bin plane = definitions, not values | pending |
+| D66 | Secrets masked/revealed; vault at spawn | pending |
+| D67 | Glyphs in data; bans; blocks tier | pending |
