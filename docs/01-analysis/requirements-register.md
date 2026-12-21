@@ -194,6 +194,19 @@ priority signals are quoted where they drove the ranking.
 | R145 | Motion system: what animates; tokens 0/80/120/200/300/600; tick 100 | C55 | user | P0 |
 | R146 | Differential render; governor; WCAG flash limits; no full-bar pulses | C55 | user | P1 |
 | R147 | motion full/minimal/reduced; auto under dumb/NO_COLOR; deterministic tests | C55 | user | P1 |
+| R148 | dev domain with subdomains; container root domain; dev.lsp, dev.pkg | C56 | user | P0 |
+| R149 | Domain tree: domain→subdomain→toolset→extension; TOML seeds default/optional | C56c | user | P0 |
+| R150 | First-need rule: OS baseline then whole default toolset; optionals never unprompted | C56 | user | P0 |
+| R151 | Tiers core/preferred/optional | C56 | user | P0 |
+| R152 | Language toolchain rows + default package manager per ecosystem | C56 | user | P1 |
+| R153 | PEP 668 detect, don't delete; uv venv fallback | C56 | user | P1 |
+| R154 | dev.web/dev.shell/dev.docs/dev.data default sets | C56b | user | P1 |
+| R155 | dev.lsp registry with licence/party | C56e | user | P1 |
+| R156 | dev.edit.user vs dev.edit.agent; agent needs no editor | C57c | user | P1 |
+| R157 | Coverage 60% default / 90% with optionals; default rule CLI<100MB permissive no daemon | C56c | user | P0 |
+| R158 | fs bytes vs dev.files.<type> views; boundary rules; .wal never edited | C57 | user | P0 |
+| R159 | container root domain; ops through write gate | C57b | user | P0 |
+| R160 | dev.db default set whole (sqlite3, psql, duckdb) | C57d | user | P1 |
 
 ## Non-functional requirements
 
@@ -251,6 +264,10 @@ priority signals are quoted where they drove the ranking.
 | NFR50 | animations within token ≤600 ms; reduced identical info; ≤3 flashes/s | C55 | user | P1 |
 | NFR51 | diff frame ≤ 4 KB; full repaint only on resize; governor > 16 ms | C55 | user | P1 |
 | NFR52 | no interrupted job; no lost staged plan; rollback ≤ 30 s | C53c | user | P0 |
+| NFR53 | toolset plan ≤ 200 ms; size shown before consent | C56 | user | P1 |
+| NFR54 | OS baseline detection ≤ 50 ms cached | C56 | user | P1 |
+| NFR55 | dev.lang version ≤ 20 ms warm; dev.files parse ≤ 100 ms/MB | C56 | user | P1 |
+| NFR56 | consent lists packages, sizes, licences; install one job; 600 s/tool | C56 | user | P1 |
 
 ---
 
@@ -354,6 +371,13 @@ Full rationale in the spec's §14. Status `pending` means the user has not yet c
 | Q67 | Motion default? | full; reduced auto on dumb terminals |
 | Q68 | Show other users' jobs? | only (n other)/busy when delaying us |
 | Q69 | Animate when idle? | no |
+| Q70 | Whole default set or named tool on first query? | whole set (consent), optionals never |
+| Q71 | Default tool threshold? | CLI <100 MB, permissive, no daemon/login |
+| Q72 | Language tiers as written? | yes |
+| Q73 | dev.files views without toolset? | no |
+| Q74 | container root domain? | yes |
+| Q75 | Where do seeds live? | TOML per subdomain shipped with releases |
+| Q76 | Terraform default? | optional; tofu default |
 
 ---
 
@@ -483,3 +507,17 @@ Full rationale in the spec's §14. Status `pending` means the user has not yet c
 | D91 | Never shadow the package manager | pending |
 | D92 | Daemon segment priority/format/rates/collapse | pending |
 | D93 | Motion serves change only; tokens; differential redraw; reduced mode | pending |
+
+---
+
+## Decisions added in v0.10 (review round 9)
+
+| ID | Decision | Status |
+|---|---|---|
+| D94 | dev domain with subdomains; toolsets as TOML data; extensions enable subdomains | pending |
+| D95 | Tiers core/preferred/optional; preferred = rust, go, node/ts, sql | pending |
+| D96 | First query installs whole default toolset; optionals on request | pending |
+| D97 | Coverage 60/90; default rule CLI<100 MB permissive no daemon | pending |
+| D98 | fs bytes vs dev.files structure; ambiguity→fs; .wal never edited | pending |
+| D99 | container is a root domain | pending |
+| D100 | dev.edit.user vs dev.edit.agent; no agent capability uses an editor | pending |

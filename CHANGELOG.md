@@ -4,6 +4,26 @@ All notable changes to the specification and the repository are recorded here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions are *specification*
 iterations; the software version starts at M0.
 
+## [0.10] — 2026-12-21
+
+Tenth synthesis: v0.9 plus review round 9 (C56–C57) — development as a full domain.
+
+### Added
+
+- **§20 Domains, subdomains, and development** — the domain tree; `dev` subdomains and cells; the
+  first-need rule with measured OS baselines; core/preferred/optional tiers; the language table
+  with toolchains, package managers, licences and LSPs; PEP 668 and rustup notes; `dev.files.<type>`
+  views and the fs boundary rule; `dev.db` whole-set default; `container` root domain; user vs
+  agent editors; fifteen extension families with default/optional toolsets; coverage numbers.
+- §9.5 / §9.12 updated: `dev` and `container` are registered domains.
+- R148–R160, NFR53–NFR56, D94–D100, Q70–Q76, milestone M7.5.
+- Annexes `dev-domain-toolchains.md`, `dev-filetype-tooling.md`, `domain-tool-catalog.md`;
+  V177–V196.
+
+### Changed
+
+- Inserting §20 renumbered §20–§27 of v0.9 to §21–§28.
+
 ## [0.9] — 2026-12-21
 
 Ninth synthesis: v0.8 plus review round 8 (C53–C55) — service attachment, update handoff, the

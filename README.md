@@ -11,14 +11,15 @@ ranked set of annotated candidates when the name is unknown, and **mutate** a sp
 real file with a validated, reversible write — instead of searching, grepping, reading, guessing and
 writing back on every prompt, on every machine. Rust, single daemon per machine, small surface.
 
-> **Status: specification only — no code yet.** The design is at **v0.9** and open for review.
+> **Status: specification only — no code yet.** The design is at **v0.10** and open for review.
 > `codex-engine` is a working name: it is free on crates.io, `codex` is not (Q5).
 
 ## Start here
 
 | Document | What it is |
 |---|---|
-| **[docs/10-specification/codex-engine-spec-v0.9.md](docs/10-specification/codex-engine-spec-v0.9.md)** | the specification for review — 27 sections + appendix. Read §4 (goals), then §25 (decisions) and §26 (open questions) |
+| **[docs/10-specification/codex-engine-spec-v0.10.md](docs/10-specification/codex-engine-spec-v0.10.md)** | the specification for review — 28 sections + appendix. Read §4 (goals), then §26 (decisions) and §27 (open questions) |
+| [docs/01-analysis/review-round-9.md](docs/01-analysis/review-round-9.md) | the round-9 comments (C56–C57) — the `dev` domain, toolsets, `container`, filetype views |
 | [docs/01-analysis/review-round-8.md](docs/01-analysis/review-round-8.md) | the round-8 comments (C53–C55) — service attachment, updates, daemon segment, motion |
 | [docs/01-analysis/review-round-7.md](docs/01-analysis/review-round-7.md) | the round-7 comments (C51–C52) — toolchains and the grounding layer |
 | [docs/01-analysis/review-round-6.md](docs/01-analysis/review-round-6.md) | the round-6 comments (C49–C50) — licence policy and the NL intent endpoint |
@@ -66,6 +67,7 @@ Milestones are proposals; the exit criterion is the gate, not the week (spec §1
 | M5.5 | Workspace | pane tree, hosting (relay + handover), micro-panes, two bars, find modal, themes, job sheets |
 | M5.5b | Depth, pointer, fonts, themes | layer compositor + scrim, gradients, view strip, mouse, glyph tiers, font set, six themes + `theme = terminal` |
 | M5.9 | Planes, glyph grammar, themes 25 | plane model + view, env cells with chains, env discovery cards, 25-theme set |
+| M7.5 | Dev domain | dev/container domains, subdomain seeds, OS baselines, dev.lang toolchains, dev.files views, dev.db default set, LSP registry |
 | M7.0 | Service attachment and motion | `codex service` for launchd/systemd/OpenRC, update handoff, daemon segment, motion system |
 | M6.7 | Toolchains and grounding | toolchain grammar + lock, baseline + extensions, grounding pipeline, learning layer, artifact gc |
 | M6.5 | Intent compiler | intent parser + grounding, capability ensure, typed plan, dry-run/undo, verification, agent surface |

@@ -289,6 +289,41 @@ Annexes: `daemon-service-managers.md` (+ `data/daemon-service-probe.json`),
 | V175 | Flashing is safe if it is only one cell | true, within limits | WCAG 2.3.1: ≤ 3 flashes/s, 10% relative luminance change, 0.006 sr exception — a braille cell is safe, a full-bar inverse pulse is not | WCAG 2.3.1 | §15.19: no full-bar pulses |
 | V176 | Spinner cadence in practice | 5–20 Hz | indicatif ≤ 20 Hz, Bubble Tea 10–12 fps, clack 80 ms, lazygit 180 ms; prompt tokens from Fluent/Material 100–300 ms | tool docs | §15.19 tokens 0/80/120/200/300/600 ms |
 
+## L — Domain tool catalogue (round 9, 2026-12-21)
+
+| V | Claim | Verdict | Evidence | Annex § | Spec § |
+|---|---|---|---|---|---|
+| V177 | SO 2026: JS 62.0, SQL 58.4, HTML/CSS 58.2, Python 58.0, Rust 18.0, n = 14,099 | true | survey.stackoverflow.co/2026/technology/data/languages (2026-10-06); blog 2026-10-06 | §1 | §19.1 domain families |
+| V178 | 39% use Python with AI tools | true | SO press release 2026: "39% report using Python with AI tools", JS 38% | §1 | §19.1 defaults |
+| V179 | Octoverse 2026: TypeScript #1, 3.62 M monthly contributors added; Python 3.23 M, JS 1.82 M; Rust +162% | true | blog.github.com Octoverse 2026; TechRepublic 2026 | §1 | §19.1 |
+| V180 | TIOBE Dec 2026: Python 22.49, C 12.13, Java 9.39, C++ 8.04; Rust #9 | true | tiobe.com/tiobe-index, Dec 2026 | §1 | §19.1 |
+| V181 | PYPL Dec 2026 Python 49.89% | secondary only | commandlinux.com (citing PYPL) | §1 | — |
+| V182 | Host: Xcode.app 4.0 GB, no JDK directory, 10/15 baseline tools installed | measured | host probe 2026-12-21 | §5, §7 | §19.3 sizes |
+| V183 | Licences: jbang MIT, maestro Apache-2.0, atlas Apache-2.0, sccache Apache-2.0, uv Apache-2.0, biome Apache-2.0, bacon AGPL-3.0 | true | GitHub API 2026-12-21 (goose NOASSERTION, dbt-core no licence field) | §8 | §19.1 licence facet |
+| V184 | Xcode 26.5 5.1 GB + iOS simulator runtime 8.5 GB ≈ 13.6 GB; Xcode 26.2 2.1 GB → 8.63 GB disk | secondary, UNVERIFIED | storagecleaner.dev 2026; HN comment | §7 | §19.3 |
+| V185 | CUDA Toolkit 13.x Windows installer 2.4–3.2 GB | true (Windows only) | techspot / softpedia, Dec 2026; Linux runfile UNVERIFIED | §7 | §19.3 |
+| V186 | SO 2026 language selections covered by 23 default subdomains = 83.6% | computed | sum 516.0 / 616.9 from the SO 2026 table; multi-select, not a respondent share | §6 | §19.1 coverage |
+
+---
+
+## M — Dev domain: toolchains, baselines, filetypes (round 9, 2026-12-21)
+
+Annexes: `dev-domain-toolchains.md`, `dev-filetype-tooling.md`, `domain-tool-catalog.md`. Host
+macOS 27.3 arm64; containers `debian:trixie`, `fedora:43`, `alpine:3.23`.
+
+| ID | Claim | Verdict | Evidence | Source | Implication |
+|---|---|---|---|---|---|
+| V187 | Fedora's `@Development Tools` group is its compiler baseline | **false** | `@Development Tools` has git, patch, gettext, doxygen, subversion… no compiler; `@c-development` has gcc, gcc-c++, make, pkgconf, bison, flex, gdb | container probe | §20.3: Fedora baseline is `@c-development` (163 pkgs, 175 MiB download) |
+| V188 | Container base images include a dev toolchain | **false** | `debian:trixie`, `fedora:43`, `alpine:3.23`: no python3, make, gcc or git | host probe | §20.3: first-need rule applies inside containers too |
+| V189 | macOS needs Xcode for a C toolchain | **false** | CLT (`xcode-select --install`) gives clang/clang++, clangd, clang-format, lldb, make, git, python3, **swift 6.4.4, sourcekit-lsp**; 1.3 GB on disk; Xcode.app 4.0 GB | host probe | §20.3: macOS baseline is richer — Swift is free on darwin |
+| V190 | Linux baselines cost "tens of MB" | **partly** | Debian build-essential 52 pkgs / 73.4 MB download / 323 MB installed; Alpine build-base 37 pkgs / 247 MiB with base; openSUSE devel_basis 504 MiB; Arch base-devel ~26 pkgs | host probe | §20.3 table: cost shown before consent |
+| V191 | Modern distros block `pip install` | **partly** | PEP 668 marker present on Debian 13 python3.13 (`EXTERNALLY-MANAGED`), **absent** on Fedora 43 and Alpine; pip refuses with `externally-managed-environment` unless `--break-system-packages` | container probe; PEP 668 | §20.4: never delete the marker; answer `uv venv`/`uv run` or `python3 -m venv` |
+| V192 | macOS `cc` is GCC | **false** | `/usr/bin/cc` and `gcc` are Apple clang 21.0.0; make is GNU Make 3.81 | host probe | §20.4: report the compiler by version string, not the name |
+| V193 | The obvious tool exists for every filetype | **false** | `md-language-server` nonexistent; "sq by the ast-grep author" nonexistent; no make language server, no Apache/INI/.env language server; `mdcat` archived 2026-06, `nixpkgs-fmt` retired, `typst-lsp` → tinymist, `ansible-language-server` → vscode-ansible, `cmake_format` stale, `markdown-rs` dormant | registry + repo API probes | §20.5 table corrected; several rows now name live tools only |
+| V194 | Linter licences are permissive | **false for some** | golangci-lint GPL-3.0, shellcheck GPL-3.0; intelephense proprietary (phpactor MIT is the default); erlang_ls archived → elixir-ls/Lexical | GitHub API; licences | §20.4: licence shown per tool (§4.3) |
+| V195 | 2026 language shares | as cited | SO 2026 (n=14,099): JS 62.0%, SQL 58.4%, HTML/CSS 58.2%, Python 58.0%, Rust 18.0%; Octoverse 2026: TypeScript #1 monthly contributors, Rust +162% YoY; TIOBE Dec 2026: Python 22.49, C 12.13, Java 9.39, C++ 8.04 | survey pages | §20.9: coverage stated against these |
+| V196 | A ten-per-domain default set covers the majority | true, estimated | 23 of 51 SO language options get a default subdomain; 11 of top 12 (PowerShell excluded); TIOBE top 4 and Octoverse top 3 all covered; 516/617 weighted points ≈ 84% | computed from the surveys | §20.9: 60% default / 90% with optionals |
+
 ---
 
 ## Corrected claims that changed the design
