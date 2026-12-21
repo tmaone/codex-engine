@@ -11,15 +11,16 @@ ranked set of annotated candidates when the name is unknown, and **mutate** a sp
 real file with a validated, reversible write — instead of searching, grepping, reading, guessing and
 writing back on every prompt, on every machine. Rust, single daemon per machine, small surface.
 
-> **Status: specification only — no code yet.** The design is at **v0.12** and open for review.
+> **Status: specification only — no code yet.** The design is at **v1.0** (Edition 1, restructured; content through v0.12) and open for review.
 > `codex-engine` is a working name: it is free on crates.io, `codex` is not (Q5).
 
 ## Start here
 
 | Document | What it is |
 |---|---|
-| **[docs/10-specification/codex-engine-spec-v0.12.md](docs/10-specification/codex-engine-spec-v0.12.md)** | the specification for review — 31 sections + appendix. Read §4 (goals), then §29 (decisions) and §30 (open questions) |
+| **[docs/10-specification/codex-engine-spec-v1.0.md](docs/10-specification/codex-engine-spec-v1.0.md)** | the specification, **Edition 1** — Part 0 (the project, principles, walks) + 31 sections in 7 parts + appendix. Read Part 0, then §29 (decisions) and §30 (open questions) |
 | [docs/01-analysis/review-round-11.md](docs/01-analysis/review-round-11.md) | the round-11 comments (C61–C64) — execution contract, top-down grounding, `net` |
+| [docs/10-specification/codex-engine-spec-v0.12.md](docs/10-specification/codex-engine-spec-v0.12.md) | the last numbered iteration before the Edition 1 restructure |
 | [docs/01-analysis/review-round-10.md](docs/01-analysis/review-round-10.md) | the round-10 comments (C58–C60) — file-type universe, package catalogues, Nix as resource |
 | [docs/01-analysis/review-round-9.md](docs/01-analysis/review-round-9.md) | the round-9 comments (C56–C57) — the `dev` domain, toolsets, `container`, filetype views |
 | [docs/01-analysis/review-round-8.md](docs/01-analysis/review-round-8.md) | the round-8 comments (C53–C55) — service attachment, updates, daemon segment, motion |

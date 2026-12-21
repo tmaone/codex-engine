@@ -61,7 +61,8 @@ set, in reading order.
 | `10-specification/codex-engine-spec-v0.9.md` | Ninth iteration: round 8 (service attachment, daemon segment, motion) | you want the previous iteration |
 | `10-specification/codex-engine-spec-v0.10.md` | Tenth iteration: round 9 (§20 domains and development) | you want the previous iteration |
 | `10-specification/codex-engine-spec-v0.11.md` | Eleventh iteration: round 10 (§21 file-type universe and package catalogues) | you want the previous iteration |
-| `10-specification/codex-engine-spec-v0.12.md` | **The specification, v0.12, for review** — v0.11 + round 11 (§22 execution contract; §23 top-down grounding; §23.7 `net`) | you are reviewing the design |
+| `10-specification/codex-engine-spec-v0.12.md` | Twelfth iteration: round 11 (§22 execution contract; §23 top-down grounding; §23.7 `net`) | you want the last numbered iteration |
+| `10-specification/codex-engine-spec-v1.0.md` | **The specification, Edition 1, for review** — content of v0.12 reorganised: Part 0 (the project, principles P1–P15, four walks), seven parts with openers, chapter briefs, contents, new definitions | you are reviewing the design |
 
 ## How to review
 

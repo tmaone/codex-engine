@@ -4,6 +4,27 @@ All notable changes to the specification and the repository are recorded here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions are *specification*
 iterations; the software version starts at M0.
 
+## [1.0] — 2026-12-21
+
+**Edition 1 — restructured.** Content is that of v0.12 (review round 11); nothing removed,
+chapters keep their numbers. Added:
+
+- **Part 0 — The project**: the project in one paragraph; the problem and its three costs; the
+  idea (cell, gate, request, ground); the functionality map; what it refuses to be; the fifteen
+  **design principles** (P1–P15); the architecture at a glance; four **walks** through the system
+  (a sentence→move→verify; an agent→missing capability→report; a planes read; an update during a
+  job); how the parts fit and reading paths; conventions; status and the research agenda with
+  forced defaults; inspirations and lineage.
+- **Eight parts** with openers: Part 0 The project, I Foundations (1–5), II Requirements and
+  architecture (6–10), III Engine subsystems (11–14), IV The workspace and its environment
+  (15–17), V Asking, grounding, executing (18–23), VI On the machine (24–27), VII Reference
+  (28–31, Appendix A).
+- **Chapter briefs**: an *In brief* note (concept, basis, stance, implementation, edges) at the
+  head of each of the 31 chapters.
+- **Contents** list; nine new definition rows (plane, toolchain, tool card, toolset, contract,
+  intent, slot, result chain, transaction).
+- §2's six principles now point at Part 0.6.
+
 ## [0.12] — 2026-12-21
 
 Twelfth synthesis: v0.11 plus review round 11 (C61–C64) — the execution contract, top-down
