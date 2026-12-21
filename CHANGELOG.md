@@ -4,6 +4,24 @@ All notable changes to the specification and the repository are recorded here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions are *specification*
 iterations; the software version starts at M0.
 
+## [1.1] — 2026-12-21
+
+Review round 12: the user's answers to decisions D1–D20 (C65–C81) and the mechanisms they add.
+
+### Added
+
+- **§22.12 The intermediate response** — what converged, the alternatives, the open slots with
+  suggestions, the partial contract and the next moves; stable per graph epoch; nothing executed.
+  Dispatch without attachment: the daemon owns the job, the TUI may exit, a client resumes with
+  `contract.watch(id, since)`.
+- **§9.13 The `sys` domain and `config.defaults`** — machine attributes (os, hw, displays,
+  storage, usb, pci, fonts, extensions, power, thermals, nvram, locale) mapped to native sources
+  on both platforms; macOS preferences wrapped via `defaults` as primary.
+- §12.6 three-way rollback; §14.1 no backward compatibility; §17.4 `defaults`; §19.4 index-time
+  flag parsing; §21.1 build-time seeding and the Nix-substrate question (Q93, research
+  deleg_5c74fba2); §25.2 persistent agent token; §25.7 elevation restated.
+- R186–R194, D118–D123, Q93; D1–D20 statuses → agreed.
+
 ## [1.0] — 2026-12-21
 
 **Edition 1 — restructured.** Content is that of v0.12 (review round 11); nothing removed,

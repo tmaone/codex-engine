@@ -1,0 +1,13 @@
+{
+ "global_top_keys": 48,
+ "global_has_data_values": 0,
+ "dock_top_keys": 13,
+ "dock_bytes": 46901,
+ "global_text_lines": 99,
+ "domains_raw_bytes": 12929,
+ "domains_count": 439,
+ "t_read_g": 0.018,
+ "t_domains": 0.149,
+ "t_export_g": 0.015,
+ "t_read_dock": 0.015
+}

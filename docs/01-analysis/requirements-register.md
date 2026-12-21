@@ -232,6 +232,15 @@ priority signals are quoted where they drove the ranking.
 | R183 | Never resolve denied path, never silent pick, grammar first | C63 | user | P1 |
 | R184 | net root domain with privileges, partial cells, opt-in public addr | C64 | user | P0 |
 | R185 | Linux/macOS source realities (no ip -j route, ss/nmcli no JSON, lsof primary) | C64 | user | P1 |
+| R186 | Intermediate response (resolved/alternatives/open slots/partial/next), stable, nothing executed | C66 | user | P0 |
+| R187 | Detached dispatch; watch/resume by contract id; exit never kills | C65 | user | P0 |
+| R188 | Flag parsing at index time; re-index on install | C70 | user | P1 |
+| R189 | Build-time seeding with capable models and distro container images | C73 | user | P1 |
+| R190 | Seeds carry default sets and extension families; delta refresh | C73 | user | P1 |
+| R191 | sys root domain, uniform across platforms, expensive sources cached | C75 | user | P0 |
+| R192 | config.defaults via defaults (read export, write write), managed read-only | C72 | user | P1 |
+| R193 | Agent token/grants persist across restart, upgrade, reconnect | C77 | user | P0 |
+| R194 | Three-way rollback keeps intervening edits | C81 | user | P1 |
 
 ## Non-functional requirements
 
@@ -427,6 +436,7 @@ Full rationale in the spec's §14. Status `pending` means the user has not yet c
 | Q90 | Denied paths ever shown? | no |
 | Q91 | net.port.listen partial without root? | yes, marked |
 | Q92 | Cache public IP? | no |
+| Q93 | Should Nix be the universal package substrate? | research deleg_5c74fba2; default nix-primary with native fallback |
 
 ---
 
@@ -602,3 +612,19 @@ Full rationale in the spec's §14. Status `pending` means the user has not yet c
 | D116 | Ghost/keys rules; Enter never accepts ghost | pending |
 | D117 | net root domain; privileges declared; public addr opt-in | pending |
 | D108 (rev) | Upstream Nix installer (receipted preferred); nix-darwin owns Nix | pending |
+
+---
+
+## Decisions added in v1.1 (review round 12)
+
+| ID | Decision | Status |
+|---|---|---|
+| D118 | No backward compatibility between daemon and clients; protocol version checked at handshake | agreed |
+| D119 | Build-time seeding is the expensive half; runtime pre-index plus delta | agreed |
+| D120 | `sys` root domain; `config.defaults` wraps macOS `defaults` as primary | agreed |
+| D121 | Agent token minimal handshake, persisted across restarts and upgrades | agreed |
+| D122 | Rollback is a three-way restore preserving intervening edits | agreed |
+| D123 | Flag parsing at index time, once per binary; re-index on install | agreed |
+
+D1, D3, D4, D6, D7, D8, D10, D11, D12, D14, D15, D16, D17, D18, D19, D20: status → agreed
+(D5 agreed, flexible; D14 explained). D2 reversed in v0.2.

@@ -20,6 +20,7 @@ set, in reading order.
 | `01-analysis/review-round-9.md` | The round-9 comments C56–C57 (dev domain, toolsets, container, filetype views) | same, for the dev round |
 | `01-analysis/review-round-10.md` | The round-10 comments C58–C60 (file-type universe, package catalogues, Nix as resource) | same, for the knowledge round |
 | `01-analysis/review-round-11.md` | The round-11 comments C61–C64 (execution contract, top-down grounding, `net`) | same, for the contract round |
+| `01-analysis/review-round-12.md` | The round-12 answers C65–C81 to D1–D20 (intermediate response, `sys`, defaults, seeding, Nix substrate) | same, for the decisions round |
 | `02-research/verification-log.md` | External claims checked against primary sources, verdict per claim | you want to know which numbers are true |
 | `02-research/modern-cli-landscape.md` | The "modern CLI class" survey (C15): catalog by cluster, class rubric, provider defaults | you want to see what the research says belongs in the tool |
 | `02-research/tui-paradigms.md` | The TUI research (C23): hosting embeds, bars, keys, find modal, micro-panes, themes | you want the grounding for §15 |
@@ -62,7 +63,8 @@ set, in reading order.
 | `10-specification/codex-engine-spec-v0.10.md` | Tenth iteration: round 9 (§20 domains and development) | you want the previous iteration |
 | `10-specification/codex-engine-spec-v0.11.md` | Eleventh iteration: round 10 (§21 file-type universe and package catalogues) | you want the previous iteration |
 | `10-specification/codex-engine-spec-v0.12.md` | Twelfth iteration: round 11 (§22 execution contract; §23 top-down grounding; §23.7 `net`) | you want the last numbered iteration |
-| `10-specification/codex-engine-spec-v1.0.md` | **The specification, Edition 1, for review** — content of v0.12 reorganised: Part 0 (the project, principles P1–P15, four walks), seven parts with openers, chapter briefs, contents, new definitions | you are reviewing the design |
+| `10-specification/codex-engine-spec-v1.0.md` | Edition 1: v0.12 content reorganised — Part 0, seven parts, chapter briefs | you want the first edition |
+| `10-specification/codex-engine-spec-v1.1.md` | **The specification, Edition 1.1, for review** — v1.0 + round 12 (answers to D1–D20; §22.12 intermediate response; §9.13 `sys` and `config.defaults`) | you are reviewing the design |
 
 ## How to review
 
