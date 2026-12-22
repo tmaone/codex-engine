@@ -1,0 +1,84 @@
+{
+ "item": "R-IMPL-2",
+ "queries": 10,
+ "calls": 46,
+ "providers": {
+  "research-fused": {
+   "calls": 6,
+   "results": 120,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 6861
+  },
+  "brave": {
+   "calls": 6,
+   "results": 120,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 968
+  },
+  "exa": {
+   "calls": 6,
+   "results": 120,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 662
+  },
+  "parallel": {
+   "calls": 6,
+   "results": 120,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 759
+  },
+  "keenable": {
+   "calls": 6,
+   "results": 60,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 724
+  },
+  "tavily": {
+   "calls": 6,
+   "results": 120,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 355
+  },
+  "firecrawl": {
+   "calls": 6,
+   "results": 95,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 4902
+  },
+  "donsetch": {
+   "calls": 4,
+   "results": 41,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 1499
+  }
+ },
+ "unique_urls": 454,
+ "pages_read": 16,
+ "ts": "2026-12-22T18:27:27",
+ "pages_read_list": [
+  "https://raw.githubusercontent.com/ggml-org/llama.cpp/master/grammars/README.md",
+  "https://raw.githubusercontent.com/ggml-org/llama.cpp/master/docs/llguidance.md",
+  "https://github.com/ggml-org/llama.cpp/issues/21228",
+  "https://github.com/ggml-org/llama.cpp/issues/16790",
+  "https://github.com/ggml-org/llama.cpp/pull/5978",
+  "https://github.com/ggml-org/llama.cpp/issues/30749",
+  "https://github.com/ggml-org/llama.cpp/issues/29006",
+  "https://raw.githubusercontent.com/guidance-ai/llguidance/main/docs/json_schema.md",
+  "https://raw.githubusercontent.com/guidance-ai/llguidance/main/README.md",
+  "https://guidance-ai.github.io/llguidance/llg-go-brrr",
+  "https://arxiv.org/abs/2501.10868",
+  "https://arxiv.org/html/2501.10868v3",
+  "https://raw.githubusercontent.com/guidance-ai/jsonschemabench/main/README.md",
+  "https://github.com/ggml-org/llama.cpp/issues/4218",
+  "https://github.com/ggml-org/llama.cpp/pull/21003",
+  "https://arxiv.org/abs/2609.23742"
+ ]
+}

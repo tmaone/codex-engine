@@ -1,0 +1,290 @@
+{
+ "S_contract": {
+  "rules": 600,
+  "bytes": 51961,
+  "undefined_refs": [],
+  "alternations": 345,
+  "quantifier_count": 325,
+  "root_len": 464
+ },
+ "S_contract_rec": {
+  "rules": 342,
+  "bytes": 29888,
+  "undefined_refs": [],
+  "alternations": 189,
+  "quantifier_count": 177,
+  "root_len": 464
+ },
+ "S_intentframe": {
+  "rules": 52,
+  "bytes": 3721,
+  "undefined_refs": [],
+  "alternations": 32,
+  "quantifier_count": 21,
+  "root_len": 197
+ },
+ "S_micro_allof_merge": {
+  "rules": 8,
+  "bytes": 342,
+  "undefined_refs": [],
+  "alternations": 5,
+  "quantifier_count": 1,
+  "root_len": 39
+ },
+ "S_micro_anyof_disc": {
+  "rules": 14,
+  "bytes": 595,
+  "undefined_refs": [],
+  "alternations": 5,
+  "quantifier_count": 0,
+  "root_len": 24
+ },
+ "S_micro_array_bounds": {
+  "rules": 6,
+  "bytes": 243,
+  "undefined_refs": [],
+  "alternations": 3,
+  "quantifier_count": 1,
+  "root_len": 24
+ },
+ "S_micro_array_items": {
+  "rules": 6,
+  "bytes": 262,
+  "undefined_refs": [],
+  "alternations": 4,
+  "quantifier_count": 3,
+  "root_len": 24
+ },
+ "S_micro_const": {
+  "rules": 4,
+  "bytes": 126,
+  "undefined_refs": [],
+  "alternations": 2,
+  "quantifier_count": 0,
+  "root_len": 24
+ },
+ "S_micro_defs_ref": {
+  "rules": 9,
+  "bytes": 418,
+  "undefined_refs": [],
+  "alternations": 3,
+  "quantifier_count": 1,
+  "root_len": 24
+ },
+ "S_micro_empty": {
+  "rules": 12,
+  "bytes": 565,
+  "undefined_refs": [],
+  "alternations": 11,
+  "quantifier_count": 11,
+  "root_len": 5
+ },
+ "S_micro_enum": {
+  "rules": 4,
+  "bytes": 145,
+  "undefined_refs": [],
+  "alternations": 4,
+  "quantifier_count": 0,
+  "root_len": 24
+ },
+ "S_micro_enum_12": {
+  "rules": 4,
+  "bytes": 294,
+  "undefined_refs": [],
+  "alternations": 13,
+  "quantifier_count": 0,
+  "root_len": 24
+ },
+ "S_micro_format_datetime": {
+  "rules": 8,
+  "bytes": 444,
+  "undefined_refs": [],
+  "alternations": 9,
+  "quantifier_count": 2,
+  "root_len": 24
+ },
+ "S_micro_if_then": {
+  "rules": 8,
+  "bytes": 343,
+  "undefined_refs": [],
+  "alternations": 6,
+  "quantifier_count": 3,
+  "root_len": 49
+ },
+ "S_micro_integer_range": {
+  "rules": 4,
+  "bytes": 130,
+  "undefined_refs": [],
+  "alternations": 3,
+  "quantifier_count": 0,
+  "root_len": 24
+ },
+ "S_micro_integer_wide": {
+  "rules": 4,
+  "bytes": 505,
+  "undefined_refs": [],
+  "alternations": 23,
+  "quantifier_count": 0,
+  "root_len": 24
+ },
+ "S_micro_nullable_type": {
+  "rules": 7,
+  "bytes": 242,
+  "undefined_refs": [],
+  "alternations": 5,
+  "quantifier_count": 0,
+  "root_len": 24
+ },
+ "S_micro_number_range": {
+  "rules": 6,
+  "bytes": 265,
+  "undefined_refs": [],
+  "alternations": 3,
+  "quantifier_count": 5,
+  "root_len": 24
+ },
+ "S_micro_obj_default": {
+  "rules": 5,
+  "bytes": 216,
+  "undefined_refs": [],
+  "alternations": 4,
+  "quantifier_count": 2,
+  "root_len": 29
+ },
+ "S_micro_obj_explicit_closed": {
+  "rules": 5,
+  "bytes": 216,
+  "undefined_refs": [],
+  "alternations": 4,
+  "quantifier_count": 2,
+  "root_len": 29
+ },
+ "S_micro_object_closed": {
+  "rules": 5,
+  "bytes": 211,
+  "undefined_refs": [],
+  "alternations": 4,
+  "quantifier_count": 0,
+  "root_len": 24
+ },
+ "S_micro_object_open_str": {
+  "rules": 8,
+  "bytes": 410,
+  "undefined_refs": [],
+  "alternations": 6,
+  "quantifier_count": 6,
+  "root_len": 81
+ },
+ "S_micro_oneof_disc": {
+  "rules": 16,
+  "bytes": 732,
+  "undefined_refs": [],
+  "alternations": 5,
+  "quantifier_count": 3,
+  "root_len": 24
+ },
+ "S_micro_open_object": {
+  "rules": 12,
+  "bytes": 566,
+  "undefined_refs": [],
+  "alternations": 11,
+  "quantifier_count": 11,
+  "root_len": 6
+ },
+ "S_micro_pattern_alternation": {
+  "rules": 4,
+  "bytes": 148,
+  "undefined_refs": [],
+  "alternations": 4,
+  "quantifier_count": 0,
+  "root_len": 24
+ },
+ "S_micro_pattern_dot": {
+  "rules": 6,
+  "bytes": 168,
+  "undefined_refs": [],
+  "alternations": 2,
+  "quantifier_count": 0,
+  "root_len": 24
+ },
+ "S_micro_pattern_len": {
+  "rules": 7,
+  "bytes": 280,
+  "undefined_refs": [],
+  "alternations": 4,
+  "quantifier_count": 0,
+  "root_len": 39
+ },
+ "S_micro_pattern_lookahead": {
+  "rules": 6,
+  "bytes": 219,
+  "undefined_refs": [],
+  "alternations": 4,
+  "quantifier_count": 0,
+  "root_len": 24
+ },
+ "S_micro_pattern_props": {
+  "rules": 2,
+  "bytes": 63,
+  "undefined_refs": [],
+  "alternations": 2,
+  "quantifier_count": 0,
+  "root_len": 13
+ },
+ "S_micro_pattern_simple": {
+  "rules": 5,
+  "bytes": 162,
+  "undefined_refs": [],
+  "alternations": 2,
+  "quantifier_count": 0,
+  "root_len": 24
+ },
+ "S_micro_pattern_unanchored": {
+  "rules": 6,
+  "bytes": 219,
+  "undefined_refs": [],
+  "alternations": 4,
+  "quantifier_count": 0,
+  "root_len": 24
+ },
+ "S_micro_pattern_uuid7": {
+  "rules": 5,
+  "bytes": 215,
+  "undefined_refs": [],
+  "alternations": 2,
+  "quantifier_count": 0,
+  "root_len": 24
+ },
+ "S_micro_prefix_items": {
+  "rules": 8,
+  "bytes": 332,
+  "undefined_refs": [],
+  "alternations": 5,
+  "quantifier_count": 1,
+  "root_len": 24
+ },
+ "S_micro_recursive_ref": {
+  "rules": 10,
+  "bytes": 516,
+  "undefined_refs": [],
+  "alternations": 4,
+  "quantifier_count": 2,
+  "root_len": 27
+ },
+ "S_micro_string_len": {
+  "rules": 5,
+  "bytes": 206,
+  "undefined_refs": [],
+  "alternations": 4,
+  "quantifier_count": 0,
+  "root_len": 24
+ },
+ "S_micro_unique_items": {
+  "rules": 6,
+  "bytes": 262,
+  "undefined_refs": [],
+  "alternations": 4,
+  "quantifier_count": 3,
+  "root_len": 24
+ }
+}

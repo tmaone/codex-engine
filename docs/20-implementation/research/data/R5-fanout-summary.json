@@ -1,0 +1,99 @@
+{
+ "item": "R-IMPL-5",
+ "report": "20-R5-eval-set-construction",
+ "queries": 7,
+ "angles": [
+  "A1-pooling",
+  "A2-benchmarks",
+  "A3-sample-size",
+  "A4-calibration",
+  "A5-contamination",
+  "A6-annotation",
+  "A7-frozen-sets"
+ ],
+ "providers": {
+  "research": {
+   "calls": 7,
+   "results": 140,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 8322
+  },
+  "brave": {
+   "calls": 7,
+   "results": 138,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 266
+  },
+  "exa": {
+   "calls": 7,
+   "results": 140,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 586
+  },
+  "parallel": {
+   "calls": 7,
+   "results": 140,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 570
+  },
+  "keenable": {
+   "calls": 7,
+   "results": 70,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 579
+  },
+  "tavily": {
+   "calls": 7,
+   "results": 140,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 165
+  },
+  "firecrawl": {
+   "calls": 3,
+   "results": 60,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 5515
+  },
+  "donsetch": {
+   "calls": 3,
+   "results": 35,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": null
+  }
+ },
+ "calls_total": 48,
+ "results_total": 863,
+ "unique_urls": 228,
+ "urls_recorded": "all returned URLs for fused research calls; first 4-9 per call for per-provider calls (urls_truncated=true) \u2014 unique_urls is a lower bound on the true union",
+ "pages_read": 14,
+ "pages_read_note": "14 primary pages read with focus/section (arxiv html, ar5iv, PMC, ACL PDF via firecrawl, GitHub docs); 5 extraction failures recorded",
+ "ts": "2026-12-22",
+ "host": "macOS 27.3.1 arm64, Python 3.14.9, numpy 2.5.5, scipy absent",
+ "host_probes": {
+  "run": [
+   "R5-probe-ci.json",
+   "R5-probe-power.json",
+   "R5-probe-power-sim.json",
+   "R5-probe-calibration.json",
+   "R5-probe-calibration2.json",
+   "R5-probe-kappa.json"
+  ],
+  "blocked": [
+   "nonce-card recall differential (needs the built index; run at 20-16 exit)"
+  ],
+  "scripts": [
+   "R5-probe-script-ci-cal-kappa.py",
+   "R5-probe-script-power.py",
+   "R5-probe-script-power-sim.py",
+   "R5-probe-script-cal2.py"
+  ]
+ }
+}

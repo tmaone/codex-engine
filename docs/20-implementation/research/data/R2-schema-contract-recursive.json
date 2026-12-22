@@ -1,0 +1,737 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Contract",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "id",
+  "from",
+  "nodes"
+ ],
+ "properties": {
+  "id": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+  },
+  "idem_key": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "pattern": "^[A-Za-z0-9_.:-]+$",
+   "maxLength": 128
+  },
+  "from": {
+   "enum": [
+    "user",
+    "agent",
+    "session",
+    "cron",
+    "tui",
+    "mcp"
+   ]
+  },
+  "on_behalf_of": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "maxLength": 64
+  },
+  "session": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "pattern": "^[a-z0-9_-]{1,40}$"
+  },
+  "mode": {
+   "enum": [
+    "dry-run",
+    "check",
+    "apply"
+   ]
+  },
+  "verbosity": {
+   "enum": [
+    "silent",
+    "report",
+    "verbose"
+   ]
+  },
+  "priority": {
+   "enum": [
+    "interactive",
+    "foreground",
+    "background",
+    "maintenance"
+   ]
+  },
+  "deadline": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "pattern": "^[0-9]{1,6}(ms|s|m|h)$"
+  },
+  "wait": {
+   "enum": [
+    "return",
+    "stream",
+    "detach"
+   ]
+  },
+  "nodes": {
+   "$ref": "#/$defs/nodeList"
+  },
+  "postconditions": {
+   "type": "array",
+   "maxItems": 32,
+   "items": {
+    "oneOf": [
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "kind",
+       "path",
+       "eq"
+      ],
+      "properties": {
+       "kind": {
+        "const": "count"
+       },
+       "path": {
+        "type": "string",
+        "maxLength": 256
+       },
+       "eq": {
+        "type": "integer",
+        "minimum": 0
+       }
+      }
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "kind",
+       "path"
+      ],
+      "properties": {
+       "kind": {
+        "const": "absent"
+       },
+       "path": {
+        "type": "string",
+        "maxLength": 256
+       }
+      }
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "kind",
+       "path"
+      ],
+      "properties": {
+       "kind": {
+        "const": "exists"
+       },
+       "path": {
+        "type": "string",
+        "maxLength": 256
+       }
+      }
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "kind",
+       "expr"
+      ],
+      "properties": {
+       "kind": {
+        "const": "expr"
+       },
+       "expr": {
+        "type": "string",
+        "maxLength": 512
+       }
+      }
+     }
+    ]
+   }
+  },
+  "rollback": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "on_failure": {
+     "enum": [
+      "auto",
+      "manual",
+      "never"
+     ]
+    },
+    "strategy": {
+     "enum": [
+      "reverse",
+      "snapshot",
+      "none"
+     ]
+    }
+   }
+  },
+  "satisfiable": {
+   "type": "boolean"
+  },
+  "report": {
+   "enum": [
+    "summary",
+    "evidence",
+    "diffs",
+    "full"
+   ]
+  },
+  "secrets": {
+   "type": "array",
+   "maxItems": 16,
+   "items": {
+    "type": "string",
+    "pattern": "^@secret:[a-z0-9_.-]{1,64}$"
+   }
+  },
+  "annotations": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "string",
+    "maxLength": 128
+   }
+  }
+ },
+ "$defs": {
+  "node": {
+   "oneOf": [
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "id",
+      "kind",
+      "path"
+     ],
+     "properties": {
+      "id": {
+       "type": "string",
+       "pattern": "^[a-z][a-z0-9_-]{0,31}$"
+      },
+      "when": {
+       "type": "string",
+       "maxLength": 256
+      },
+      "timeout": {
+       "type": "string",
+       "pattern": "^[0-9]{1,6}(ms|s|m|h)$"
+      },
+      "retries": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 10
+      },
+      "on_fail": {
+       "enum": [
+        "next",
+        "stop",
+        "rollback",
+        "ask"
+       ]
+      },
+      "depends_on": {
+       "type": "array",
+       "maxItems": 64,
+       "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_-]{0,31}$"
+       }
+      },
+      "evidence": {
+       "type": "array",
+       "maxItems": 8,
+       "items": {
+        "enum": [
+         "stdout",
+         "stderr",
+         "exit_code",
+         "diff",
+         "counts",
+         "paths"
+        ]
+       }
+      },
+      "postcondition": {
+       "type": "string",
+       "maxLength": 256
+      },
+      "undo": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "maxLength": 64
+      },
+      "label": {
+       "type": "string",
+       "maxLength": 64
+      },
+      "kind": {
+       "const": "cell"
+      },
+      "path": {
+       "type": "string",
+       "maxLength": 256
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "id",
+      "kind",
+      "bin",
+      "argv"
+     ],
+     "properties": {
+      "id": {
+       "type": "string",
+       "pattern": "^[a-z][a-z0-9_-]{0,31}$"
+      },
+      "when": {
+       "type": "string",
+       "maxLength": 256
+      },
+      "timeout": {
+       "type": "string",
+       "pattern": "^[0-9]{1,6}(ms|s|m|h)$"
+      },
+      "retries": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 10
+      },
+      "on_fail": {
+       "enum": [
+        "next",
+        "stop",
+        "rollback",
+        "ask"
+       ]
+      },
+      "depends_on": {
+       "type": "array",
+       "maxItems": 64,
+       "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_-]{0,31}$"
+       }
+      },
+      "evidence": {
+       "type": "array",
+       "maxItems": 8,
+       "items": {
+        "enum": [
+         "stdout",
+         "stderr",
+         "exit_code",
+         "diff",
+         "counts",
+         "paths"
+        ]
+       }
+      },
+      "postcondition": {
+       "type": "string",
+       "maxLength": 256
+      },
+      "undo": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "maxLength": 64
+      },
+      "label": {
+       "type": "string",
+       "maxLength": 64
+      },
+      "kind": {
+       "const": "tool"
+      },
+      "bin": {
+       "type": "string",
+       "maxLength": 64
+      },
+      "argv": {
+       "type": "array",
+       "maxItems": 64,
+       "items": {
+        "type": "string",
+        "maxLength": 512
+       }
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "id",
+      "kind",
+      "nodes"
+     ],
+     "properties": {
+      "id": {
+       "type": "string",
+       "pattern": "^[a-z][a-z0-9_-]{0,31}$"
+      },
+      "when": {
+       "type": "string",
+       "maxLength": 256
+      },
+      "timeout": {
+       "type": "string",
+       "pattern": "^[0-9]{1,6}(ms|s|m|h)$"
+      },
+      "retries": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 10
+      },
+      "on_fail": {
+       "enum": [
+        "next",
+        "stop",
+        "rollback",
+        "ask"
+       ]
+      },
+      "depends_on": {
+       "type": "array",
+       "maxItems": 64,
+       "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_-]{0,31}$"
+       }
+      },
+      "evidence": {
+       "type": "array",
+       "maxItems": 8,
+       "items": {
+        "enum": [
+         "stdout",
+         "stderr",
+         "exit_code",
+         "diff",
+         "counts",
+         "paths"
+        ]
+       }
+      },
+      "postcondition": {
+       "type": "string",
+       "maxLength": 256
+      },
+      "undo": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "maxLength": 64
+      },
+      "label": {
+       "type": "string",
+       "maxLength": 64
+      },
+      "kind": {
+       "const": "contract"
+      },
+      "ref": {
+       "type": "string",
+       "maxLength": 128
+      },
+      "nodes": {
+       "$ref": "#/$defs/nodeList"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "id",
+      "kind",
+      "if"
+     ],
+     "properties": {
+      "id": {
+       "type": "string",
+       "pattern": "^[a-z][a-z0-9_-]{0,31}$"
+      },
+      "when": {
+       "type": "string",
+       "maxLength": 256
+      },
+      "timeout": {
+       "type": "string",
+       "pattern": "^[0-9]{1,6}(ms|s|m|h)$"
+      },
+      "retries": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 10
+      },
+      "on_fail": {
+       "enum": [
+        "next",
+        "stop",
+        "rollback",
+        "ask"
+       ]
+      },
+      "depends_on": {
+       "type": "array",
+       "maxItems": 64,
+       "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_-]{0,31}$"
+       }
+      },
+      "evidence": {
+       "type": "array",
+       "maxItems": 8,
+       "items": {
+        "enum": [
+         "stdout",
+         "stderr",
+         "exit_code",
+         "diff",
+         "counts",
+         "paths"
+        ]
+       }
+      },
+      "postcondition": {
+       "type": "string",
+       "maxLength": 256
+      },
+      "undo": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "maxLength": 64
+      },
+      "label": {
+       "type": "string",
+       "maxLength": 64
+      },
+      "kind": {
+       "const": "condition"
+      },
+      "if": {
+       "type": "string",
+       "maxLength": 256
+      },
+      "then": {
+       "$ref": "#/$defs/nodeList"
+      },
+      "else": {
+       "$ref": "#/$defs/nodeList"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "id",
+      "kind",
+      "format"
+     ],
+     "properties": {
+      "id": {
+       "type": "string",
+       "pattern": "^[a-z][a-z0-9_-]{0,31}$"
+      },
+      "when": {
+       "type": "string",
+       "maxLength": 256
+      },
+      "timeout": {
+       "type": "string",
+       "pattern": "^[0-9]{1,6}(ms|s|m|h)$"
+      },
+      "retries": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 10
+      },
+      "on_fail": {
+       "enum": [
+        "next",
+        "stop",
+        "rollback",
+        "ask"
+       ]
+      },
+      "depends_on": {
+       "type": "array",
+       "maxItems": 64,
+       "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_-]{0,31}$"
+       }
+      },
+      "evidence": {
+       "type": "array",
+       "maxItems": 8,
+       "items": {
+        "enum": [
+         "stdout",
+         "stderr",
+         "exit_code",
+         "diff",
+         "counts",
+         "paths"
+        ]
+       }
+      },
+      "postcondition": {
+       "type": "string",
+       "maxLength": 256
+      },
+      "undo": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "maxLength": 64
+      },
+      "label": {
+       "type": "string",
+       "maxLength": 64
+      },
+      "kind": {
+       "const": "report"
+      },
+      "format": {
+       "enum": [
+        "summary",
+        "table",
+        "diff",
+        "json"
+       ]
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "id",
+      "kind",
+      "slots"
+     ],
+     "properties": {
+      "id": {
+       "type": "string",
+       "pattern": "^[a-z][a-z0-9_-]{0,31}$"
+      },
+      "when": {
+       "type": "string",
+       "maxLength": 256
+      },
+      "timeout": {
+       "type": "string",
+       "pattern": "^[0-9]{1,6}(ms|s|m|h)$"
+      },
+      "retries": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 10
+      },
+      "on_fail": {
+       "enum": [
+        "next",
+        "stop",
+        "rollback",
+        "ask"
+       ]
+      },
+      "depends_on": {
+       "type": "array",
+       "maxItems": 64,
+       "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_-]{0,31}$"
+       }
+      },
+      "evidence": {
+       "type": "array",
+       "maxItems": 8,
+       "items": {
+        "enum": [
+         "stdout",
+         "stderr",
+         "exit_code",
+         "diff",
+         "counts",
+         "paths"
+        ]
+       }
+      },
+      "postcondition": {
+       "type": "string",
+       "maxLength": 256
+      },
+      "undo": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "maxLength": 64
+      },
+      "label": {
+       "type": "string",
+       "maxLength": 64
+      },
+      "kind": {
+       "const": "ask"
+      },
+      "slots": {
+       "type": "array",
+       "maxItems": 8,
+       "items": {
+        "type": "string"
+       }
+      },
+      "question": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  },
+  "nodeList": {
+   "type": "array",
+   "minItems": 0,
+   "maxItems": 128,
+   "items": {
+    "$ref": "#/$defs/node"
+   }
+  }
+ }
+}

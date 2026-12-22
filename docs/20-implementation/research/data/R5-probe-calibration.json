@@ -1,0 +1,108 @@
+{
+ "probe": "isotonic calibration sample size + ECE estimator uncertainty",
+ "basis": "modeled/simulated on host: score~N(0,1), y~Bern(sigmoid(1.6s)); held-out 5000; 40 fits per m",
+ "raw_posterior_ece_heldout": 0.0189,
+ "isotonic_fits": [
+  {
+   "calibration_pairs_m": 125,
+   "ece_train": 0.0,
+   "ece_heldout": 0.0597,
+   "ece_heldout_sd": 0.0212,
+   "brier_heldout": 0.177
+  },
+  {
+   "calibration_pairs_m": 250,
+   "ece_train": 0.0,
+   "ece_heldout": 0.0459,
+   "ece_heldout_sd": 0.0151,
+   "brier_heldout": 0.1738
+  },
+  {
+   "calibration_pairs_m": 500,
+   "ece_train": 0.0,
+   "ece_heldout": 0.0399,
+   "ece_heldout_sd": 0.0117,
+   "brier_heldout": 0.1727
+  },
+  {
+   "calibration_pairs_m": 1000,
+   "ece_train": 0.0,
+   "ece_heldout": 0.0272,
+   "ece_heldout_sd": 0.0068,
+   "brier_heldout": 0.1708
+  },
+  {
+   "calibration_pairs_m": 2000,
+   "ece_train": 0.0,
+   "ece_heldout": 0.0232,
+   "ece_heldout_sd": 0.0054,
+   "brier_heldout": 0.1702
+  },
+  {
+   "calibration_pairs_m": 4000,
+   "ece_train": 0.0,
+   "ece_heldout": 0.0202,
+   "ece_heldout_sd": 0.0039,
+   "brier_heldout": 0.1697
+  },
+  {
+   "calibration_pairs_m": 8000,
+   "ece_train": 0.0,
+   "ece_heldout": 0.0191,
+   "ece_heldout_sd": 0.0029,
+   "brier_heldout": 0.1694
+  }
+ ],
+ "ece_estimator": [
+  {
+   "n": 250,
+   "ece_15bin_sd": 0.017,
+   "ece_15bin_halfwidth_95": 0.0333,
+   "expected_per_bin": 16.7
+  },
+  {
+   "n": 500,
+   "ece_15bin_sd": 0.015,
+   "ece_15bin_halfwidth_95": 0.0295,
+   "expected_per_bin": 33.3
+  },
+  {
+   "n": 1000,
+   "ece_15bin_sd": 0.0081,
+   "ece_15bin_halfwidth_95": 0.0159,
+   "expected_per_bin": 66.7
+  }
+ ],
+ "iso_dof_bound": [
+  {
+   "n": 70,
+   "iso_dof_worst_case": 15.0
+  },
+  {
+   "n": 125,
+   "iso_dof_worst_case": 22.0
+  },
+  {
+   "n": 250,
+   "iso_dof_worst_case": 35.0
+  },
+  {
+   "n": 500,
+   "iso_dof_worst_case": 55.5
+  },
+  {
+   "n": 1000,
+   "iso_dof_worst_case": 88.1
+  },
+  {
+   "n": 2000,
+   "iso_dof_worst_case": 139.9
+  }
+ ],
+ "host": {
+  "os": "macOS 27.3.1 arm64",
+  "python": "3.14.9",
+  "numpy": "2.5.5",
+  "scipy": "absent"
+ }
+}

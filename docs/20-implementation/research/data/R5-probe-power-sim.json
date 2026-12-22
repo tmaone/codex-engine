@@ -1,0 +1,415 @@
+{
+ "probe": "paired gate power, Gaussian-copula binarisation (exact marginals)",
+ "basis": "modeled/simulated on host; seed 20261224; McNemar continuity-corrected, alpha=0.05 two-sided",
+ "rows": [
+  {
+   "rho": 0.5,
+   "p1": 0.7,
+   "p2": 0.78,
+   "true_delta_pts": 8.0,
+   "sigma_d": 0.515,
+   "n": 70,
+   "power": 0.162
+  },
+  {
+   "rho": 0.5,
+   "p1": 0.7,
+   "p2": 0.78,
+   "true_delta_pts": 8.0,
+   "sigma_d": 0.515,
+   "n": 125,
+   "power": 0.336
+  },
+  {
+   "rho": 0.5,
+   "p1": 0.7,
+   "p2": 0.78,
+   "true_delta_pts": 8.0,
+   "sigma_d": 0.515,
+   "n": 250,
+   "power": 0.65
+  },
+  {
+   "rho": 0.5,
+   "p1": 0.7,
+   "p2": 0.78,
+   "true_delta_pts": 8.0,
+   "sigma_d": 0.515,
+   "n": 500,
+   "power": 0.935
+  },
+  {
+   "rho": 0.5,
+   "p1": 0.7,
+   "p2": 0.78,
+   "true_delta_pts": 8.0,
+   "sigma_d": 0.515,
+   "n": 1000,
+   "power": 0.998
+  },
+  {
+   "rho": 0.5,
+   "p1": 0.7,
+   "p2": 0.6,
+   "true_delta_pts": 10.0,
+   "sigma_d": 0.553,
+   "n": 70,
+   "power": 0.246
+  },
+  {
+   "rho": 0.5,
+   "p1": 0.7,
+   "p2": 0.6,
+   "true_delta_pts": 10.0,
+   "sigma_d": 0.553,
+   "n": 125,
+   "power": 0.441
+  },
+  {
+   "rho": 0.5,
+   "p1": 0.7,
+   "p2": 0.6,
+   "true_delta_pts": 10.0,
+   "sigma_d": 0.553,
+   "n": 250,
+   "power": 0.758
+  },
+  {
+   "rho": 0.5,
+   "p1": 0.7,
+   "p2": 0.6,
+   "true_delta_pts": 10.0,
+   "sigma_d": 0.553,
+   "n": 500,
+   "power": 0.976
+  },
+  {
+   "rho": 0.5,
+   "p1": 0.7,
+   "p2": 0.6,
+   "true_delta_pts": 10.0,
+   "sigma_d": 0.553,
+   "n": 1000,
+   "power": 1.0
+  },
+  {
+   "rho": 0.5,
+   "p1": 0.7,
+   "p2": 0.8,
+   "true_delta_pts": 10.0,
+   "sigma_d": 0.51,
+   "n": 70,
+   "power": 0.276
+  },
+  {
+   "rho": 0.5,
+   "p1": 0.7,
+   "p2": 0.8,
+   "true_delta_pts": 10.0,
+   "sigma_d": 0.51,
+   "n": 125,
+   "power": 0.519
+  },
+  {
+   "rho": 0.5,
+   "p1": 0.7,
+   "p2": 0.8,
+   "true_delta_pts": 10.0,
+   "sigma_d": 0.51,
+   "n": 250,
+   "power": 0.846
+  },
+  {
+   "rho": 0.5,
+   "p1": 0.7,
+   "p2": 0.8,
+   "true_delta_pts": 10.0,
+   "sigma_d": 0.51,
+   "n": 500,
+   "power": 0.989
+  },
+  {
+   "rho": 0.5,
+   "p1": 0.7,
+   "p2": 0.8,
+   "true_delta_pts": 10.0,
+   "sigma_d": 0.51,
+   "n": 1000,
+   "power": 1.0
+  },
+  {
+   "rho": 0.7,
+   "p1": 0.7,
+   "p2": 0.78,
+   "true_delta_pts": 8.0,
+   "sigma_d": 0.452,
+   "n": 70,
+   "power": 0.213
+  },
+  {
+   "rho": 0.7,
+   "p1": 0.7,
+   "p2": 0.78,
+   "true_delta_pts": 8.0,
+   "sigma_d": 0.452,
+   "n": 125,
+   "power": 0.425
+  },
+  {
+   "rho": 0.7,
+   "p1": 0.7,
+   "p2": 0.78,
+   "true_delta_pts": 8.0,
+   "sigma_d": 0.452,
+   "n": 250,
+   "power": 0.749
+  },
+  {
+   "rho": 0.7,
+   "p1": 0.7,
+   "p2": 0.78,
+   "true_delta_pts": 8.0,
+   "sigma_d": 0.452,
+   "n": 500,
+   "power": 0.969
+  },
+  {
+   "rho": 0.7,
+   "p1": 0.7,
+   "p2": 0.78,
+   "true_delta_pts": 8.0,
+   "sigma_d": 0.452,
+   "n": 1000,
+   "power": 1.0
+  },
+  {
+   "rho": 0.7,
+   "p1": 0.7,
+   "p2": 0.6,
+   "true_delta_pts": 10.0,
+   "sigma_d": 0.485,
+   "n": 70,
+   "power": 0.286
+  },
+  {
+   "rho": 0.7,
+   "p1": 0.7,
+   "p2": 0.6,
+   "true_delta_pts": 10.0,
+   "sigma_d": 0.485,
+   "n": 125,
+   "power": 0.547
+  },
+  {
+   "rho": 0.7,
+   "p1": 0.7,
+   "p2": 0.6,
+   "true_delta_pts": 10.0,
+   "sigma_d": 0.485,
+   "n": 250,
+   "power": 0.884
+  },
+  {
+   "rho": 0.7,
+   "p1": 0.7,
+   "p2": 0.6,
+   "true_delta_pts": 10.0,
+   "sigma_d": 0.485,
+   "n": 500,
+   "power": 0.995
+  },
+  {
+   "rho": 0.7,
+   "p1": 0.7,
+   "p2": 0.6,
+   "true_delta_pts": 10.0,
+   "sigma_d": 0.485,
+   "n": 1000,
+   "power": 1.0
+  },
+  {
+   "rho": 0.7,
+   "p1": 0.7,
+   "p2": 0.8,
+   "true_delta_pts": 10.0,
+   "sigma_d": 0.449,
+   "n": 70,
+   "power": 0.326
+  },
+  {
+   "rho": 0.7,
+   "p1": 0.7,
+   "p2": 0.8,
+   "true_delta_pts": 10.0,
+   "sigma_d": 0.449,
+   "n": 125,
+   "power": 0.607
+  },
+  {
+   "rho": 0.7,
+   "p1": 0.7,
+   "p2": 0.8,
+   "true_delta_pts": 10.0,
+   "sigma_d": 0.449,
+   "n": 250,
+   "power": 0.926
+  },
+  {
+   "rho": 0.7,
+   "p1": 0.7,
+   "p2": 0.8,
+   "true_delta_pts": 10.0,
+   "sigma_d": 0.449,
+   "n": 500,
+   "power": 0.999
+  },
+  {
+   "rho": 0.7,
+   "p1": 0.7,
+   "p2": 0.8,
+   "true_delta_pts": 10.0,
+   "sigma_d": 0.449,
+   "n": 1000,
+   "power": 1.0
+  },
+  {
+   "rho": 0.85,
+   "p1": 0.7,
+   "p2": 0.78,
+   "true_delta_pts": 8.0,
+   "sigma_d": 0.386,
+   "n": 70,
+   "power": 0.299
+  },
+  {
+   "rho": 0.85,
+   "p1": 0.7,
+   "p2": 0.78,
+   "true_delta_pts": 8.0,
+   "sigma_d": 0.386,
+   "n": 125,
+   "power": 0.533
+  },
+  {
+   "rho": 0.85,
+   "p1": 0.7,
+   "p2": 0.78,
+   "true_delta_pts": 8.0,
+   "sigma_d": 0.386,
+   "n": 250,
+   "power": 0.881
+  },
+  {
+   "rho": 0.85,
+   "p1": 0.7,
+   "p2": 0.78,
+   "true_delta_pts": 8.0,
+   "sigma_d": 0.386,
+   "n": 500,
+   "power": 0.997
+  },
+  {
+   "rho": 0.85,
+   "p1": 0.7,
+   "p2": 0.78,
+   "true_delta_pts": 8.0,
+   "sigma_d": 0.386,
+   "n": 1000,
+   "power": 1.0
+  },
+  {
+   "rho": 0.85,
+   "p1": 0.7,
+   "p2": 0.6,
+   "true_delta_pts": 10.0,
+   "sigma_d": 0.413,
+   "n": 70,
+   "power": 0.382
+  },
+  {
+   "rho": 0.85,
+   "p1": 0.7,
+   "p2": 0.6,
+   "true_delta_pts": 10.0,
+   "sigma_d": 0.413,
+   "n": 125,
+   "power": 0.678
+  },
+  {
+   "rho": 0.85,
+   "p1": 0.7,
+   "p2": 0.6,
+   "true_delta_pts": 10.0,
+   "sigma_d": 0.413,
+   "n": 250,
+   "power": 0.96
+  },
+  {
+   "rho": 0.85,
+   "p1": 0.7,
+   "p2": 0.6,
+   "true_delta_pts": 10.0,
+   "sigma_d": 0.413,
+   "n": 500,
+   "power": 1.0
+  },
+  {
+   "rho": 0.85,
+   "p1": 0.7,
+   "p2": 0.6,
+   "true_delta_pts": 10.0,
+   "sigma_d": 0.413,
+   "n": 1000,
+   "power": 1.0
+  },
+  {
+   "rho": 0.85,
+   "p1": 0.7,
+   "p2": 0.8,
+   "true_delta_pts": 10.0,
+   "sigma_d": 0.388,
+   "n": 70,
+   "power": 0.464
+  },
+  {
+   "rho": 0.85,
+   "p1": 0.7,
+   "p2": 0.8,
+   "true_delta_pts": 10.0,
+   "sigma_d": 0.388,
+   "n": 125,
+   "power": 0.772
+  },
+  {
+   "rho": 0.85,
+   "p1": 0.7,
+   "p2": 0.8,
+   "true_delta_pts": 10.0,
+   "sigma_d": 0.388,
+   "n": 250,
+   "power": 0.983
+  },
+  {
+   "rho": 0.85,
+   "p1": 0.7,
+   "p2": 0.8,
+   "true_delta_pts": 10.0,
+   "sigma_d": 0.388,
+   "n": 500,
+   "power": 1.0
+  },
+  {
+   "rho": 0.85,
+   "p1": 0.7,
+   "p2": 0.8,
+   "true_delta_pts": 10.0,
+   "sigma_d": 0.388,
+   "n": 1000,
+   "power": 1.0
+  }
+ ],
+ "host": {
+  "python": "3.14.9",
+  "numpy": "2.5.5"
+ }
+}

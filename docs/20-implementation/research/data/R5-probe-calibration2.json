@@ -1,0 +1,76 @@
+{
+ "probe": "calibration data requirement with miscalibrated raw score",
+ "basis": "modeled/simulated on host: truth sigmoid(1.6s), raw sigmoid(0.5s); held-out 5000; 30 fits per m; seed 20261223",
+ "raw_ece_heldout": 0.1494,
+ "raw_brier_heldout": 0.1976,
+ "rows": [
+  {
+   "m_pairs": 125,
+   "ece_iso_train": 0.0,
+   "ece_iso_heldout": 0.0661,
+   "ece_iso_heldout_sd": 0.0218,
+   "brier_iso": 0.1765,
+   "brier_platt": 0.1712
+  },
+  {
+   "m_pairs": 250,
+   "ece_iso_train": 0.0,
+   "ece_iso_heldout": 0.0432,
+   "ece_iso_heldout_sd": 0.0122,
+   "brier_iso": 0.1722,
+   "brier_platt": 0.1691
+  },
+  {
+   "m_pairs": 500,
+   "ece_iso_train": 0.0,
+   "ece_iso_heldout": 0.0404,
+   "ece_iso_heldout_sd": 0.0104,
+   "brier_iso": 0.1715,
+   "brier_platt": 0.1688
+  },
+  {
+   "m_pairs": 1000,
+   "ece_iso_train": 0.0,
+   "ece_iso_heldout": 0.0342,
+   "ece_iso_heldout_sd": 0.009,
+   "brier_iso": 0.1703,
+   "brier_platt": 0.1685
+  },
+  {
+   "m_pairs": 2000,
+   "ece_iso_train": 0.0,
+   "ece_iso_heldout": 0.0252,
+   "ece_iso_heldout_sd": 0.0045,
+   "brier_iso": 0.1691,
+   "brier_platt": 0.1682
+  },
+  {
+   "m_pairs": 4000,
+   "ece_iso_train": 0.0,
+   "ece_iso_heldout": 0.0227,
+   "ece_iso_heldout_sd": 0.0039,
+   "brier_iso": 0.1688,
+   "brier_platt": 0.1682
+  },
+  {
+   "m_pairs": 8000,
+   "ece_iso_train": 0.0,
+   "ece_iso_heldout": 0.0216,
+   "ece_iso_heldout_sd": 0.0037,
+   "brier_iso": 0.1686,
+   "brier_platt": 0.1682
+  }
+ ],
+ "isotonic_dof_worst_case": {
+  "250": 35.0,
+  "500": 55.5,
+  "1000": 88.1,
+  "2000": 139.9,
+  "5000": 257.6
+ },
+ "host": {
+  "python": "3.14.9",
+  "numpy": "2.5.5",
+  "scipy": "absent"
+ }
+}

@@ -1,0 +1,86 @@
+{
+ "item": "R-IMPL-10",
+ "ts": "2026-12-22",
+ "queries": 5,
+ "query_angles": {
+  "A1": "F_BARRIERFSYNC vs F_FULLFSYNC macOS APFS durability fsync",
+  "A2": "APFS clonefile copy-on-write behaviour crash safety clonefile(2) block sharing",
+  "A3": "ext4 xfs fsync rename atomicity O_TMPFILE RWF_ATOMIC atomic write limits Linux",
+  "A4": "NFS close-to-open consistency flock fcntl lock semantics NFSv4 FUSE lock behavior EOPNOTSUPP",
+  "A5": "SQLite WAL fsync assumptions fsyncgate PostgreSQL dm-flakey CrashMonkey ALICE B3 crash consistency testing"
+ },
+ "donsetch_searches": 6,
+ "providers": {
+  "research": {
+   "calls": 5,
+   "results": 100,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 1979
+  },
+  "brave": {
+   "calls": 5,
+   "results": 96,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 555
+  },
+  "exa": {
+   "calls": 5,
+   "results": 100,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 419
+  },
+  "parallel": {
+   "calls": 5,
+   "results": 100,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 552
+  },
+  "keenable": {
+   "calls": 5,
+   "results": 50,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 498
+  },
+  "tavily": {
+   "calls": 5,
+   "results": 100,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 162
+  },
+  "firecrawl": {
+   "calls": 5,
+   "results": 100,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 2260
+  },
+  "donsetch": {
+   "calls": 6,
+   "results": 71,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "ms": [],
+   "modes": [
+    "intent=code",
+    "intent=paper"
+   ],
+   "median_ms": null
+  }
+ },
+ "calls_total": 41,
+ "unique_urls": 493,
+ "pages_read": 27,
+ "pages_read_note": "27 successful donsetch_fetch reads; failed: developer.apple.com/forums/thread/857061 (client-side app), sqlite.org forum thread (anti-bot wall), research.cs.wisc.edu alice-osdi14.pdf and microsoft tos-crashmonkey.pdf (PDF extraction error; CrashMonkey covered via arxiv.org/html/1810.02904v1)",
+ "fallbacks": [
+  "web_extract_plus(firecrawl) attempted once on developer.apple.com/forums/thread/857061 -> tool argument validation error, not retried (thread content unread)",
+  "ALICE paper not extracted; abstract used from search summary (flagged secondary-summary in report)",
+  "sqlite.org/forum/info/84a1bcf81b3a062e blocked by anti-bot challenge; unread"
+ ],
+ "degradation": "keenable returned 10 of 20 requested on every angle; firecrawl returned off-topic results on A1/A2/A3/A5 (consumer macOS queries) -> recorded, not substituted; no zero-result calls; no provider errors"
+}

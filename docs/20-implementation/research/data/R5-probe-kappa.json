@@ -1,0 +1,132 @@
+{
+ "probe": "Cohen's kappa 95% CI width vs item count n and prevalence",
+ "basis": "modeled/simulated on host: multinomial draws, percentile bootstrap 200 reps; seed 20261222",
+ "rows": [
+  {
+   "pi": 0.5,
+   "true_kappa": 0.6,
+   "n": 70,
+   "kappa_ci95_width": 0.362
+  },
+  {
+   "pi": 0.5,
+   "true_kappa": 0.6,
+   "n": 100,
+   "kappa_ci95_width": 0.303
+  },
+  {
+   "pi": 0.5,
+   "true_kappa": 0.6,
+   "n": 250,
+   "kappa_ci95_width": 0.194
+  },
+  {
+   "pi": 0.5,
+   "true_kappa": 0.6,
+   "n": 500,
+   "kappa_ci95_width": 0.137
+  },
+  {
+   "pi": 0.5,
+   "true_kappa": 0.6,
+   "n": 1000,
+   "kappa_ci95_width": 0.097
+  },
+  {
+   "pi": 0.2,
+   "true_kappa": 0.5,
+   "n": 70,
+   "kappa_ci95_width": 0.498
+  },
+  {
+   "pi": 0.2,
+   "true_kappa": 0.5,
+   "n": 100,
+   "kappa_ci95_width": 0.419
+  },
+  {
+   "pi": 0.2,
+   "true_kappa": 0.5,
+   "n": 250,
+   "kappa_ci95_width": 0.262
+  },
+  {
+   "pi": 0.2,
+   "true_kappa": 0.5,
+   "n": 500,
+   "kappa_ci95_width": 0.185
+  },
+  {
+   "pi": 0.2,
+   "true_kappa": 0.5,
+   "n": 1000,
+   "kappa_ci95_width": 0.131
+  },
+  {
+   "pi": 0.1,
+   "true_kappa": 0.5,
+   "n": 70,
+   "kappa_ci95_width": 0.655
+  },
+  {
+   "pi": 0.1,
+   "true_kappa": 0.5,
+   "n": 100,
+   "kappa_ci95_width": 0.567
+  },
+  {
+   "pi": 0.1,
+   "true_kappa": 0.5,
+   "n": 250,
+   "kappa_ci95_width": 0.36
+  },
+  {
+   "pi": 0.1,
+   "true_kappa": 0.5,
+   "n": 500,
+   "kappa_ci95_width": 0.25
+  },
+  {
+   "pi": 0.1,
+   "true_kappa": 0.5,
+   "n": 1000,
+   "kappa_ci95_width": 0.176
+  },
+  {
+   "pi": 0.05,
+   "true_kappa": 0.6,
+   "n": 70,
+   "kappa_ci95_width": 0.707
+  },
+  {
+   "pi": 0.05,
+   "true_kappa": 0.6,
+   "n": 100,
+   "kappa_ci95_width": 0.741
+  },
+  {
+   "pi": 0.05,
+   "true_kappa": 0.6,
+   "n": 250,
+   "kappa_ci95_width": 0.473
+  },
+  {
+   "pi": 0.05,
+   "true_kappa": 0.6,
+   "n": 500,
+   "kappa_ci95_width": 0.332
+  },
+  {
+   "pi": 0.05,
+   "true_kappa": 0.6,
+   "n": 1000,
+   "kappa_ci95_width": 0.23
+  }
+ ],
+ "host": {
+  "os": "macOS 27.3.1 arm64",
+  "python": "3.14.9",
+  "numpy": "2.5.5",
+  "scipy": "absent"
+ }
+}

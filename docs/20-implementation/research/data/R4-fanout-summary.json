@@ -1,0 +1,75 @@
+{
+ "item": "R-IMPL-4",
+ "queries": 26,
+ "angles": [
+  "A1-benchmarks",
+  "A2-failures",
+  "A3-repair",
+  "A4-smallmodels",
+  "A5-sampling",
+  "A6-semantic",
+  "A7-engine",
+  "D-donsetch"
+ ],
+ "providers": {
+  "research(fused)": {
+   "calls": 15,
+   "results": 300,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 7936
+  },
+  "brave": {
+   "calls": 15,
+   "results": 292,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 888
+  },
+  "exa": {
+   "calls": 15,
+   "results": 300,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 763
+  },
+  "tavily": {
+   "calls": 15,
+   "results": 300,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 335
+  },
+  "parallel": {
+   "calls": 15,
+   "results": 300,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 757
+  },
+  "keenable": {
+   "calls": 15,
+   "results": 150,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 689
+  },
+  "donsetch/local-index": {
+   "calls": 11,
+   "results": 104,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": null
+  }
+ },
+ "calls_total": 101,
+ "results_total": 1746,
+ "unique_urls": 1004,
+ "pages_read": 19,
+ "fetch_failures": [
+  "https://arxiv.org/pdf/2501.10868 (pdf broken pipe)",
+  "https://aclanthology.org/2025.ranlp-1.124.pdf (pdf broken pipe)"
+ ],
+ "provider_notes": "firecrawl configured in the recipe but no FIRECRAWL_API_KEY present on this host; 5 of 6 providers ran. keenable caps at 10 results per call. web_search_plus fused 'research' mode executed through the plugin CLI (search.py --mode research --research-time-budget 60), same code path as the tool.",
+ "ts": "2026-12-22T17:28:54+00:00"
+}

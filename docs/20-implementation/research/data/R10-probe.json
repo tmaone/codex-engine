@@ -1,0 +1,2821 @@
+{
+ "item": "R-IMPL-10",
+ "probe": "R10-probe",
+ "ts": "2026-12-22",
+ "host": {
+  "os": "macOS 27.3.1 (build 26C91)",
+  "arch": "arm64",
+  "model": "Macmini9,1 (Apple M1)",
+  "volume": {
+   "mount": "/System/Volumes/Data",
+   "fs": "APFS",
+   "device": "/dev/disk3s1",
+   "container": "disk3",
+   "filevault": "No (Encrypted at rest)",
+   "journaled": true,
+   "probe_volume_free_bytes": 263693385728
+  },
+  "f_bsize": 1048576,
+  "f_frsize": 4096,
+  "constants_verified_from": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/fcntl.h",
+  "F_FULLFSYNC": 51,
+  "F_BARRIERFSYNC": 85,
+  "compiler": "Apple clang 21.0.0 (clang-2100.5.3.3)",
+  "niter": 250,
+  "runs": 3,
+  "source": "docs/20-implementation/research/data/R10-probe.c"
+ },
+ "summary_medians_us": {
+  "fsync_4096": {
+   "n": 250,
+   "p50_us_runs": [
+    67,
+    63,
+    56
+   ],
+   "p90_us_runs": [
+    118,
+    77,
+    78
+   ],
+   "p99_us_runs": [
+    251,
+    96,
+    95
+   ],
+   "p50_us_median": 63,
+   "p90_us_median": 78,
+   "p99_us_median": 96,
+   "max_us_runs": [
+    317,
+    116,
+    100
+   ]
+  },
+  "F_FULLFSYNC_4096": {
+   "n": 250,
+   "p50_us_runs": [
+    3805,
+    3829,
+    3800
+   ],
+   "p90_us_runs": [
+    4349,
+    4321,
+    4424
+   ],
+   "p99_us_runs": [
+    6588,
+    10496,
+    10392
+   ],
+   "p50_us_median": 3805,
+   "p90_us_median": 4349,
+   "p99_us_median": 10392,
+   "max_us_runs": [
+    10857,
+    11555,
+    16834
+   ]
+  },
+  "F_BARRIERFSYNC_4096": {
+   "n": 250,
+   "p50_us_runs": [
+    470,
+    392,
+    432
+   ],
+   "p90_us_runs": [
+    2593,
+    509,
+    515
+   ],
+   "p99_us_runs": [
+    5805,
+    720,
+    713
+   ],
+   "p50_us_median": 432,
+   "p90_us_median": 515,
+   "p99_us_median": 720,
+   "max_us_runs": [
+    12288,
+    1747,
+    962
+   ]
+  },
+  "fsync_65536": {
+   "n": 250,
+   "p50_us_runs": [
+    81,
+    80,
+    78
+   ],
+   "p90_us_runs": [
+    94,
+    93,
+    93
+   ],
+   "p99_us_runs": [
+    108,
+    100,
+    117
+   ],
+   "p50_us_median": 80,
+   "p90_us_median": 93,
+   "p99_us_median": 108,
+   "max_us_runs": [
+    736,
+    102,
+    135
+   ]
+  },
+  "F_FULLFSYNC_65536": {
+   "n": 250,
+   "p50_us_runs": [
+    3802,
+    3783,
+    3805
+   ],
+   "p90_us_runs": [
+    4449,
+    4013,
+    4414
+   ],
+   "p99_us_runs": [
+    7548,
+    5839,
+    5973
+   ],
+   "p50_us_median": 3802,
+   "p90_us_median": 4414,
+   "p99_us_median": 5973,
+   "max_us_runs": [
+    16211,
+    10046,
+    8858
+   ]
+  },
+  "F_BARRIERFSYNC_65536": {
+   "n": 250,
+   "p50_us_runs": [
+    486,
+    402,
+    225
+   ],
+   "p90_us_runs": [
+    599,
+    503,
+    465
+   ],
+   "p99_us_runs": [
+    1344,
+    587,
+    768
+   ],
+   "p50_us_median": 402,
+   "p90_us_median": 503,
+   "p99_us_median": 768,
+   "max_us_runs": [
+    2377,
+    711,
+    1685
+   ]
+  },
+  "fsync_1048576": {
+   "n": 250,
+   "p50_us_runs": [
+    415,
+    351,
+    376
+   ],
+   "p90_us_runs": [
+    509,
+    375,
+    385
+   ],
+   "p99_us_runs": [
+    1950,
+    395,
+    437
+   ],
+   "p50_us_median": 376,
+   "p90_us_median": 385,
+   "p99_us_median": 437,
+   "max_us_runs": [
+    2190,
+    399,
+    457
+   ]
+  },
+  "F_FULLFSYNC_1048576": {
+   "n": 250,
+   "p50_us_runs": [
+    3870,
+    4552,
+    4443
+   ],
+   "p90_us_runs": [
+    4734,
+    5155,
+    4853
+   ],
+   "p99_us_runs": [
+    6628,
+    12327,
+    10498
+   ],
+   "p50_us_median": 4443,
+   "p90_us_median": 4853,
+   "p99_us_median": 10498,
+   "max_us_runs": [
+    104028,
+    16343,
+    12793
+   ]
+  },
+  "F_BARRIERFSYNC_1048576": {
+   "n": 250,
+   "p50_us_runs": [
+    894,
+    718,
+    886
+   ],
+   "p90_us_runs": [
+    1018,
+    789,
+    1015
+   ],
+   "p99_us_runs": [
+    1157,
+    1031,
+    3719
+   ],
+   "p50_us_median": 886,
+   "p90_us_median": 1015,
+   "p99_us_median": 1157,
+   "max_us_runs": [
+    1333,
+    1069,
+    6530
+   ]
+  },
+  "write_only_4096": {
+   "n": 250,
+   "p50_us_runs": [
+    21,
+    21,
+    23
+   ],
+   "p90_us_runs": [
+    25,
+    27,
+    26
+   ],
+   "p99_us_runs": [
+    51,
+    48,
+    44
+   ],
+   "p50_us_median": 21,
+   "p90_us_median": 26,
+   "p99_us_median": 48,
+   "max_us_runs": [
+    92,
+    91,
+    136
+   ]
+  },
+  "write_plus_fsync_4096": {
+   "n": 250,
+   "p50_us_runs": [
+    73,
+    74,
+    56
+   ],
+   "p90_us_runs": [
+    89,
+    85,
+    70
+   ],
+   "p99_us_runs": [
+    152,
+    143,
+    113
+   ],
+   "p50_us_median": 73,
+   "p90_us_median": 85,
+   "p99_us_median": 143,
+   "max_us_runs": [
+    172,
+    153,
+    122
+   ]
+  },
+  "write_plus_F_FULLFSYNC_4096": {
+   "n": 250,
+   "p50_us_runs": [
+    3714,
+    3889,
+    4043
+   ],
+   "p90_us_runs": [
+    3906,
+    4856,
+    4599
+   ],
+   "p99_us_runs": [
+    5855,
+    6805,
+    6663
+   ],
+   "p50_us_median": 3889,
+   "p90_us_median": 4599,
+   "p99_us_median": 6663,
+   "max_us_runs": [
+    34079,
+    17793,
+    11228
+   ]
+  },
+  "write_plus_F_BARRIERFSYNC_4096": {
+   "n": 250,
+   "p50_us_runs": [
+    381,
+    473,
+    394
+   ],
+   "p90_us_runs": [
+    486,
+    669,
+    507
+   ],
+   "p99_us_runs": [
+    920,
+    1648,
+    706
+   ],
+   "p50_us_median": 394,
+   "p90_us_median": 507,
+   "p99_us_median": 920,
+   "max_us_runs": [
+    1370,
+    4094,
+    849
+   ]
+  },
+  "write_only_65536": {
+   "n": 250,
+   "p50_us_runs": [
+    31,
+    30,
+    26
+   ],
+   "p90_us_runs": [
+    36,
+    40,
+    31
+   ],
+   "p99_us_runs": [
+    46,
+    54,
+    43
+   ],
+   "p50_us_median": 30,
+   "p90_us_median": 36,
+   "p99_us_median": 46,
+   "max_us_runs": [
+    71,
+    56,
+    45
+   ]
+  },
+  "write_plus_fsync_65536": {
+   "n": 250,
+   "p50_us_runs": [
+    100,
+    97,
+    84
+   ],
+   "p90_us_runs": [
+    112,
+    113,
+    100
+   ],
+   "p99_us_runs": [
+    129,
+    168,
+    111
+   ],
+   "p50_us_median": 97,
+   "p90_us_median": 112,
+   "p99_us_median": 129,
+   "max_us_runs": [
+    159,
+    245,
+    114
+   ]
+  },
+  "write_plus_F_FULLFSYNC_65536": {
+   "n": 250,
+   "p50_us_runs": [
+    3792,
+    3913,
+    3854
+   ],
+   "p90_us_runs": [
+    4005,
+    4732,
+    4783
+   ],
+   "p99_us_runs": [
+    8748,
+    7722,
+    9253
+   ],
+   "p50_us_median": 3854,
+   "p90_us_median": 4732,
+   "p99_us_median": 8748,
+   "max_us_runs": [
+    11295,
+    21013,
+    17284
+   ]
+  },
+  "write_plus_F_BARRIERFSYNC_65536": {
+   "n": 250,
+   "p50_us_runs": [
+    459,
+    221,
+    526
+   ],
+   "p90_us_runs": [
+    736,
+    504,
+    621
+   ],
+   "p99_us_runs": [
+    2329,
+    624,
+    703
+   ],
+   "p50_us_median": 459,
+   "p90_us_median": 621,
+   "p99_us_median": 703,
+   "max_us_runs": [
+    2712,
+    1309,
+    749
+   ]
+  },
+  "write_only_1048576": {
+   "n": 250,
+   "p50_us_runs": [
+    138,
+    110,
+    116
+   ],
+   "p90_us_runs": [
+    190,
+    445,
+    131
+   ],
+   "p99_us_runs": [
+    234,
+    2081,
+    147
+   ],
+   "p50_us_median": 116,
+   "p90_us_median": 190,
+   "p99_us_median": 234,
+   "max_us_runs": [
+    249,
+    2301,
+    167
+   ]
+  },
+  "write_plus_fsync_1048576": {
+   "n": 250,
+   "p50_us_runs": [
+    515,
+    464,
+    499
+   ],
+   "p90_us_runs": [
+    613,
+    525,
+    529
+   ],
+   "p99_us_runs": [
+    5668,
+    562,
+    1518
+   ],
+   "p50_us_median": 499,
+   "p90_us_median": 529,
+   "p99_us_median": 1518,
+   "max_us_runs": [
+    14148,
+    580,
+    2260
+   ]
+  },
+  "write_plus_F_FULLFSYNC_1048576": {
+   "n": 250,
+   "p50_us_runs": [
+    4568,
+    4676,
+    4678
+   ],
+   "p90_us_runs": [
+    4867,
+    5618,
+    5500
+   ],
+   "p99_us_runs": [
+    5373,
+    8698,
+    7386
+   ],
+   "p50_us_median": 4676,
+   "p90_us_median": 5500,
+   "p99_us_median": 7386,
+   "max_us_runs": [
+    54721,
+    14651,
+    12470
+   ]
+  },
+  "write_plus_F_BARRIERFSYNC_1048576": {
+   "n": 250,
+   "p50_us_runs": [
+    874,
+    956,
+    905
+   ],
+   "p90_us_runs": [
+    1019,
+    1091,
+    1036
+   ],
+   "p99_us_runs": [
+    1159,
+    1336,
+    2626
+   ],
+   "p50_us_median": 905,
+   "p90_us_median": 1036,
+   "p99_us_median": 1336,
+   "max_us_runs": [
+    1185,
+    1878,
+    2723
+   ]
+  },
+  "dir_fsync": {
+   "n": 250,
+   "p50_us_runs": [
+    1,
+    2,
+    2
+   ],
+   "p90_us_runs": [
+    3,
+    3,
+    3
+   ],
+   "p99_us_runs": [
+    3,
+    3,
+    5
+   ],
+   "p50_us_median": 2,
+   "p90_us_median": 3,
+   "p99_us_median": 3,
+   "max_us_runs": [
+    4,
+    6,
+    5
+   ]
+  },
+  "dir_F_FULLFSYNC": {
+   "n": 250,
+   "p50_us_runs": [
+    2784,
+    4058,
+    3619
+   ],
+   "p90_us_runs": [
+    3771,
+    4464,
+    4546
+   ],
+   "p99_us_runs": [
+    6567,
+    6894,
+    10537
+   ],
+   "p50_us_median": 3619,
+   "p90_us_median": 4464,
+   "p99_us_median": 6894,
+   "max_us_runs": [
+    9839,
+    12295,
+    14811
+   ]
+  },
+  "dir_F_BARRIERFSYNC": {
+   "n": 250,
+   "p50_us_runs": [
+    323,
+    416,
+    437
+   ],
+   "p90_us_runs": [
+    427,
+    502,
+    1612
+   ],
+   "p99_us_runs": [
+    806,
+    691,
+    2500
+   ],
+   "p50_us_median": 416,
+   "p90_us_median": 502,
+   "p99_us_median": 806,
+   "max_us_runs": [
+    834,
+    762,
+    7244
+   ]
+  },
+  "commit_seq_barrier_file_fullfsync_dir_4096": {
+   "n": 250,
+   "p50_us_runs": [
+    4854,
+    4954,
+    5096
+   ],
+   "p90_us_runs": [
+    5092,
+    5583,
+    6832
+   ],
+   "p99_us_runs": [
+    7988,
+    6929,
+    8369
+   ],
+   "p50_us_median": 4954,
+   "p90_us_median": 5583,
+   "p99_us_median": 7988,
+   "max_us_runs": [
+    19453,
+    8873,
+    84649
+   ]
+  },
+  "commit_seq_barrier_file_fullfsync_dir_65536": {
+   "n": 250,
+   "p50_us_runs": [
+    4895,
+    4928,
+    5397
+   ],
+   "p90_us_runs": [
+    5109,
+    5723,
+    6975
+   ],
+   "p99_us_runs": [
+    5984,
+    11040,
+    8095
+   ],
+   "p50_us_median": 4928,
+   "p90_us_median": 5723,
+   "p99_us_median": 8095,
+   "max_us_runs": [
+    9120,
+    22565,
+    8485
+   ]
+  },
+  "commit_seq_barrier_file_fullfsync_dir_1048576": {
+   "n": 250,
+   "p50_us_runs": [
+    4885,
+    5617,
+    5910
+   ],
+   "p90_us_runs": [
+    5108,
+    6451,
+    7754
+   ],
+   "p99_us_runs": [
+    7066,
+    12583,
+    9928
+   ],
+   "p50_us_median": 5617,
+   "p90_us_median": 6451,
+   "p99_us_median": 9928,
+   "max_us_runs": [
+    9220,
+    19439,
+    16793
+   ]
+  },
+  "commit_seq_fsync_file_fsync_dir_4096": {
+   "n": 250,
+   "p50_us_runs": [
+    234,
+    226,
+    296
+   ],
+   "p90_us_runs": [
+    260,
+    298,
+    672
+   ],
+   "p99_us_runs": [
+    276,
+    367,
+    1283
+   ],
+   "p50_us_median": 234,
+   "p90_us_median": 298,
+   "p99_us_median": 367,
+   "max_us_runs": [
+    281,
+    371,
+    1583
+   ]
+  },
+  "commit_seq_fsync_file_fsync_dir_65536": {
+   "n": 250,
+   "p50_us_runs": [
+    261,
+    239,
+    248
+   ],
+   "p90_us_runs": [
+    295,
+    278,
+    282
+   ],
+   "p99_us_runs": [
+    310,
+    366,
+    302
+   ],
+   "p50_us_median": 248,
+   "p90_us_median": 282,
+   "p99_us_median": 310,
+   "max_us_runs": [
+    453,
+    739,
+    343
+   ]
+  },
+  "commit_seq_fullfsync_file_fullfsync_dir_4096": {
+   "n": 250,
+   "p50_us_runs": [
+    7944,
+    8025,
+    7895
+   ],
+   "p90_us_runs": [
+    8110,
+    9848,
+    9833
+   ],
+   "p99_us_runs": [
+    14602,
+    15825,
+    12924
+   ],
+   "p50_us_median": 7944,
+   "p90_us_median": 9833,
+   "p99_us_median": 14602,
+   "max_us_runs": [
+    15068,
+    16922,
+    15936
+   ]
+  },
+  "commit_seq_fullfsync_file_fullfsync_dir_65536": {
+   "n": 250,
+   "p50_us_runs": [
+    7921,
+    7817,
+    7990
+   ],
+   "p90_us_runs": [
+    8175,
+    8438,
+    9860
+   ],
+   "p99_us_runs": [
+    11996,
+    13129,
+    15100
+   ],
+   "p50_us_median": 7921,
+   "p90_us_median": 8438,
+   "p99_us_median": 13129,
+   "max_us_runs": [
+    21746,
+    14403,
+    15879
+   ]
+  }
+ },
+ "single_run_primary": [
+  {
+   "meta": {
+    "probe": "R10-probe",
+    "niter": 250,
+    "dir": "/Users/mds/.hermes/cache/scratch/codex-research-R10/work",
+    "F_FULLFSYNC": 51,
+    "F_BARRIERFSYNC": 85,
+    "f_bsize": 1048576,
+    "f_frsize": 4096,
+    "fs_free_bytes": 258559303680,
+    "fs_total_bytes": 494384795648,
+    "f_namemax": 255
+   }
+  },
+  {
+   "case": "fsync",
+   "size": 4096,
+   "n": 250,
+   "ok": 250,
+   "fail": 0,
+   "p50_us": 56,
+   "p90_us": 78,
+   "p99_us": 95,
+   "min_us": 36,
+   "max_us": 100,
+   "mean_us": 57,
+   "first_errno": "OK",
+   "last_errno": "OK"
+  },
+  {
+   "case": "F_FULLFSYNC",
+   "size": 4096,
+   "n": 250,
+   "ok": 250,
+   "fail": 0,
+   "p50_us": 3800,
+   "p90_us": 4424,
+   "p99_us": 10392,
+   "min_us": 1173,
+   "max_us": 16834,
+   "mean_us": 3866,
+   "first_errno": "OK",
+   "last_errno": "OK"
+  },
+  {
+   "case": "F_BARRIERFSYNC",
+   "size": 4096,
+   "n": 250,
+   "ok": 250,
+   "fail": 0,
+   "p50_us": 432,
+   "p90_us": 515,
+   "p99_us": 713,
+   "min_us": 330,
+   "max_us": 962,
+   "mean_us": 443,
+   "first_errno": "OK",
+   "last_errno": "OK"
+  },
+  {
+   "case": "fsync",
+   "size": 65536,
+   "n": 250,
+   "ok": 250,
+   "fail": 0,
+   "p50_us": 78,
+   "p90_us": 93,
+   "p99_us": 117,
+   "min_us": 62,
+   "max_us": 135,
+   "mean_us": 80,
+   "first_errno": "OK",
+   "last_errno": "OK"
+  },
+  {
+   "case": "F_FULLFSYNC",
+   "size": 65536,
+   "n": 250,
+   "ok": 250,
+   "fail": 0,
+   "p50_us": 3805,
+   "p90_us": 4414,
+   "p99_us": 5973,
+   "min_us": 1238,
+   "max_us": 8858,
+   "mean_us": 3820,
+   "first_errno": "OK",
+   "last_errno": "OK"
+  },
+  {
+   "case": "F_BARRIERFSYNC",
+   "size": 65536,
+   "n": 250,
+   "ok": 250,
+   "fail": 0,
+   "p50_us": 225,
+   "p90_us": 465,
+   "p99_us": 768,
+   "min_us": 159,
+   "max_us": 1685,
+   "mean_us": 287,
+   "first_errno": "OK",
+   "last_errno": "OK"
+  },
+  {
+   "case": "fsync",
+   "size": 1048576,
+   "n": 250,
+   "ok": 250,
+   "fail": 0,
+   "p50_us": 376,
+   "p90_us": 385,
+   "p99_us": 437,
+   "min_us": 308,
+   "max_us": 457,
+   "mean_us": 372,
+   "first_errno": "OK",
+   "last_errno": "OK"
+  },
+  {
+   "case": "F_FULLFSYNC",
+   "size": 1048576,
+   "n": 250,
+   "ok": 250,
+   "fail": 0,
+   "p50_us": 4443,
+   "p90_us": 4853,
+   "p99_us": 10498,
+   "min_us": 2912,
+   "max_us": 12793,
+   "mean_us": 4342,
+   "first_errno": "OK",
+   "last_errno": "OK"
+  },
+  {
+   "case": "F_BARRIERFSYNC",
+   "size": 1048576,
+   "n": 250,
+   "ok": 250,
+   "fail": 0,
+   "p50_us": 886,
+   "p90_us": 1015,
+   "p99_us": 3719,
+   "min_us": 666,
+   "max_us": 6530,
+   "mean_us": 942,
+   "first_errno": "OK",
+   "last_errno": "OK"
+  },
+  {
+   "case": "write_only",
+   "size": 4096,
+   "n": 250,
+   "p50_us": 23,
+   "p90_us": 26,
+   "p99_us": 44,
+   "min_us": 17,
+   "max_us": 136,
+   "mean_us": 23
+  },
+  {
+   "case": "write_plus_fsync",
+   "size": 4096,
+   "n": 250,
+   "p50_us": 56,
+   "p90_us": 70,
+   "p99_us": 113,
+   "min_us": 48,
+   "max_us": 122,
+   "mean_us": 59
+  },
+  {
+   "case": "write_plus_F_FULLFSYNC",
+   "size": 4096,
+   "n": 250,
+   "p50_us": 4043,
+   "p90_us": 4599,
+   "p99_us": 6663,
+   "min_us": 1394,
+   "max_us": 11228,
+   "mean_us": 4144
+  },
+  {
+   "case": "write_plus_F_BARRIERFSYNC",
+   "size": 4096,
+   "n": 250,
+   "p50_us": 394,
+   "p90_us": 507,
+   "p99_us": 706,
+   "min_us": 148,
+   "max_us": 849,
+   "mean_us": 359
+  },
+  {
+   "case": "write_only",
+   "size": 65536,
+   "n": 250,
+   "p50_us": 26,
+   "p90_us": 31,
+   "p99_us": 43,
+   "min_us": 22,
+   "max_us": 45,
+   "mean_us": 27
+  },
+  {
+   "case": "write_plus_fsync",
+   "size": 65536,
+   "n": 250,
+   "p50_us": 84,
+   "p90_us": 100,
+   "p99_us": 111,
+   "min_us": 59,
+   "max_us": 114,
+   "mean_us": 82
+  },
+  {
+   "case": "write_plus_F_FULLFSYNC",
+   "size": 65536,
+   "n": 250,
+   "p50_us": 3854,
+   "p90_us": 4783,
+   "p99_us": 9253,
+   "min_us": 1277,
+   "max_us": 17284,
+   "mean_us": 4049
+  },
+  {
+   "case": "write_plus_F_BARRIERFSYNC",
+   "size": 65536,
+   "n": 250,
+   "p50_us": 526,
+   "p90_us": 621,
+   "p99_us": 703,
+   "min_us": 425,
+   "max_us": 749,
+   "mean_us": 534
+  },
+  {
+   "case": "write_only",
+   "size": 1048576,
+   "n": 250,
+   "p50_us": 116,
+   "p90_us": 131,
+   "p99_us": 147,
+   "min_us": 99,
+   "max_us": 167,
+   "mean_us": 117
+  },
+  {
+   "case": "write_plus_fsync",
+   "size": 1048576,
+   "n": 250,
+   "p50_us": 499,
+   "p90_us": 529,
+   "p99_us": 1518,
+   "min_us": 419,
+   "max_us": 2260,
+   "mean_us": 508
+  },
+  {
+   "case": "write_plus_F_FULLFSYNC",
+   "size": 1048576,
+   "n": 250,
+   "p50_us": 4678,
+   "p90_us": 5500,
+   "p99_us": 7386,
+   "min_us": 2209,
+   "max_us": 12470,
+   "mean_us": 4756
+  },
+  {
+   "case": "write_plus_F_BARRIERFSYNC",
+   "size": 1048576,
+   "n": 250,
+   "p50_us": 905,
+   "p90_us": 1036,
+   "p99_us": 2626,
+   "min_us": 779,
+   "max_us": 2723,
+   "mean_us": 943
+  },
+  {
+   "case": "dir_fsync",
+   "n": 250,
+   "fail": 0,
+   "p50_us": 2,
+   "p90_us": 3,
+   "p99_us": 5,
+   "min_us": 1,
+   "max_us": 5,
+   "mean_us": 1,
+   "first_errno": "OK"
+  },
+  {
+   "case": "dir_F_FULLFSYNC",
+   "n": 250,
+   "fail": 0,
+   "p50_us": 3619,
+   "p90_us": 4546,
+   "p99_us": 10537,
+   "min_us": 2451,
+   "max_us": 14811,
+   "mean_us": 3660,
+   "first_errno": "OK"
+  },
+  {
+   "case": "dir_F_BARRIERFSYNC",
+   "n": 250,
+   "fail": 0,
+   "p50_us": 437,
+   "p90_us": 1612,
+   "p99_us": 2500,
+   "min_us": 144,
+   "max_us": 7244,
+   "mean_us": 704,
+   "first_errno": "OK"
+  },
+  {
+   "case": "commit_seq_barrier_file_fullfsync_dir",
+   "size": 4096,
+   "n": 250,
+   "fail": 0,
+   "p50_us": 5096,
+   "p90_us": 6832,
+   "p99_us": 8369,
+   "min_us": 3837,
+   "max_us": 84649,
+   "mean_us": 5682,
+   "p50_ms": 5.1,
+   "p99_ms": 8.37
+  },
+  {
+   "case": "commit_seq_barrier_file_fullfsync_dir",
+   "size": 65536,
+   "n": 250,
+   "fail": 0,
+   "p50_us": 5397,
+   "p90_us": 6975,
+   "p99_us": 8095,
+   "min_us": 3387,
+   "max_us": 8485,
+   "mean_us": 5612,
+   "p50_ms": 5.4,
+   "p99_ms": 8.1
+  },
+  {
+   "case": "commit_seq_barrier_file_fullfsync_dir",
+   "size": 1048576,
+   "n": 250,
+   "fail": 0,
+   "p50_us": 5910,
+   "p90_us": 7754,
+   "p99_us": 9928,
+   "min_us": 2880,
+   "max_us": 16793,
+   "mean_us": 6068,
+   "p50_ms": 5.91,
+   "p99_ms": 9.93
+  },
+  {
+   "case": "commit_seq_fsync_file_fsync_dir",
+   "size": 4096,
+   "n": 250,
+   "fail": 0,
+   "p50_us": 296,
+   "p90_us": 672,
+   "p99_us": 1283,
+   "min_us": 203,
+   "max_us": 1583,
+   "mean_us": 389,
+   "p50_ms": 0.3,
+   "p99_ms": 1.28
+  },
+  {
+   "case": "commit_seq_fsync_file_fsync_dir",
+   "size": 65536,
+   "n": 250,
+   "fail": 0,
+   "p50_us": 248,
+   "p90_us": 282,
+   "p99_us": 302,
+   "min_us": 222,
+   "max_us": 343,
+   "mean_us": 252,
+   "p50_ms": 0.25,
+   "p99_ms": 0.3
+  },
+  {
+   "case": "commit_seq_fullfsync_file_fullfsync_dir",
+   "size": 4096,
+   "n": 250,
+   "fail": 0,
+   "p50_us": 7895,
+   "p90_us": 9833,
+   "p99_us": 12924,
+   "min_us": 5597,
+   "max_us": 15936,
+   "mean_us": 7932,
+   "p50_ms": 7.89,
+   "p99_ms": 12.92
+  },
+  {
+   "case": "commit_seq_fullfsync_file_fullfsync_dir",
+   "size": 65536,
+   "n": 250,
+   "fail": 0,
+   "p50_us": 7990,
+   "p90_us": 9860,
+   "p99_us": 15100,
+   "min_us": 5027,
+   "max_us": 15879,
+   "mean_us": 8248,
+   "p50_ms": 7.99,
+   "p99_ms": 15.1
+  },
+  {
+   "case": "clonefile_latency",
+   "size": 1048576,
+   "reps": 30,
+   "clone_p50_us": 252,
+   "clone_p90_us": 308,
+   "clone_max_us": 360,
+   "fullcopy_reps": 15,
+   "fullcopy_p50_us": 538,
+   "fullcopy_min_us": 413,
+   "speedup_p50": 2.1
+  },
+  {
+   "case": "clonefile_latency",
+   "size": 67108864,
+   "reps": 15,
+   "clone_p50_us": 255,
+   "clone_p90_us": 270,
+   "clone_max_us": 366,
+   "fullcopy_reps": 5,
+   "fullcopy_p50_us": 16324,
+   "fullcopy_min_us": 15917,
+   "speedup_p50": 64.0
+  },
+  {
+   "case": "clonefile_64MiB",
+   "clone_rc": 0,
+   "clone_errno": "OK",
+   "clone_again_rc": -1,
+   "clone_again_errno": "EEXIST",
+   "src_size": 67108864,
+   "src_blocks": 131072,
+   "dst_size": 67108864,
+   "dst_blocks": 131072,
+   "src_inode": 24933671,
+   "dst_inode": 24933672,
+   "free_blocks_before": 63068647,
+   "free_blocks_after": 63068647,
+   "free_blocks_delta": 0,
+   "free_bytes_delta": 0,
+   "bsize": 1048576,
+   "cow_src_unchanged_after_dst_overwrite": 1,
+   "src_hash_before": 16296367708327378944,
+   "src_hash_after": 16296367708327378944,
+   "dst_hash_after": 158904053327200256,
+   "cp_c_rc": 0,
+   "cp_c_stat": 0,
+   "cp_c_output": "",
+   "cp_c_blocks": 131072
+  },
+  {
+   "case": "rename_atomicity",
+   "o_excl_second_errno": "EEXIST",
+   "barrierfsync_on_tmp_rc": 0,
+   "barrierfsync_errno": "OK",
+   "renameat_rc": 0,
+   "renameat_errno": "OK",
+   "dir_fullfsync_rc": 0,
+   "dir_fullfsync_errno": "OK",
+   "old_ino": 24933675,
+   "new_ino": 24933676,
+   "ino_changed": 1,
+   "new_size": 6,
+   "read_back": "new=2",
+   "nlink_new": 1,
+   "flock_on_old_inode_blocks_new_path_open": 0,
+   "flock_new_path_rc": 0,
+   "flock_new_path_errno": "OK"
+  },
+  {
+   "case": "locks",
+   "flock_same_proc_second_fd": "EAGAIN/EWOULDBLOCK",
+   "fcntl_same_proc_second_fd": "OK",
+   "flock_child_process": "EAGAIN/EWOULDBLOCK",
+   "fcntl_child_process": "EAGAIN/EWOULDBLOCK",
+   "fcntl_child_after_parent_closed_unrelated_fd": "OK"
+  }
+ ],
+ "all_runs": {
+  "run1": [
+   {
+    "meta": {
+     "probe": "R10-probe",
+     "niter": 250,
+     "dir": "/Users/mds/.hermes/cache/scratch/codex-research-R10/work",
+     "F_FULLFSYNC": 51,
+     "F_BARRIERFSYNC": 85,
+     "f_bsize": 1048576,
+     "f_frsize": 4096,
+     "fs_free_bytes": 258602541056,
+     "fs_total_bytes": 494384795648,
+     "f_namemax": 255
+    }
+   },
+   {
+    "case": "fsync",
+    "size": 4096,
+    "n": 250,
+    "ok": 250,
+    "fail": 0,
+    "p50_us": 67,
+    "p90_us": 118,
+    "p99_us": 251,
+    "min_us": 38,
+    "max_us": 317,
+    "mean_us": 77,
+    "first_errno": "OK",
+    "last_errno": "OK"
+   },
+   {
+    "case": "F_FULLFSYNC",
+    "size": 4096,
+    "n": 250,
+    "ok": 250,
+    "fail": 0,
+    "p50_us": 3805,
+    "p90_us": 4349,
+    "p99_us": 6588,
+    "min_us": 1124,
+    "max_us": 10857,
+    "mean_us": 3735,
+    "first_errno": "OK",
+    "last_errno": "OK"
+   },
+   {
+    "case": "F_BARRIERFSYNC",
+    "size": 4096,
+    "n": 250,
+    "ok": 250,
+    "fail": 0,
+    "p50_us": 470,
+    "p90_us": 2593,
+    "p99_us": 5805,
+    "min_us": 226,
+    "max_us": 12288,
+    "mean_us": 1210,
+    "first_errno": "OK",
+    "last_errno": "OK"
+   },
+   {
+    "case": "fsync",
+    "size": 65536,
+    "n": 250,
+    "ok": 250,
+    "fail": 0,
+    "p50_us": 81,
+    "p90_us": 94,
+    "p99_us": 108,
+    "min_us": 64,
+    "max_us": 736,
+    "mean_us": 87,
+    "first_errno": "OK",
+    "last_errno": "OK"
+   },
+   {
+    "case": "F_FULLFSYNC",
+    "size": 65536,
+    "n": 250,
+    "ok": 250,
+    "fail": 0,
+    "p50_us": 3802,
+    "p90_us": 4449,
+    "p99_us": 7548,
+    "min_us": 1316,
+    "max_us": 16211,
+    "mean_us": 3883,
+    "first_errno": "OK",
+    "last_errno": "OK"
+   },
+   {
+    "case": "F_BARRIERFSYNC",
+    "size": 65536,
+    "n": 250,
+    "ok": 250,
+    "fail": 0,
+    "p50_us": 486,
+    "p90_us": 599,
+    "p99_us": 1344,
+    "min_us": 381,
+    "max_us": 2377,
+    "mean_us": 514,
+    "first_errno": "OK",
+    "last_errno": "OK"
+   },
+   {
+    "case": "fsync",
+    "size": 1048576,
+    "n": 250,
+    "ok": 250,
+    "fail": 0,
+    "p50_us": 415,
+    "p90_us": 509,
+    "p99_us": 1950,
+    "min_us": 345,
+    "max_us": 2190,
+    "mean_us": 462,
+    "first_errno": "OK",
+    "last_errno": "OK"
+   },
+   {
+    "case": "F_FULLFSYNC",
+    "size": 1048576,
+    "n": 250,
+    "ok": 250,
+    "fail": 0,
+    "p50_us": 3870,
+    "p90_us": 4734,
+    "p99_us": 6628,
+    "min_us": 2009,
+    "max_us": 104028,
+    "mean_us": 4425,
+    "first_errno": "OK",
+    "last_errno": "OK"
+   },
+   {
+    "case": "F_BARRIERFSYNC",
+    "size": 1048576,
+    "n": 250,
+    "ok": 250,
+    "fail": 0,
+    "p50_us": 894,
+    "p90_us": 1018,
+    "p99_us": 1157,
+    "min_us": 662,
+    "max_us": 1333,
+    "mean_us": 882,
+    "first_errno": "OK",
+    "last_errno": "OK"
+   },
+   {
+    "case": "write_only",
+    "size": 4096,
+    "n": 250,
+    "p50_us": 21,
+    "p90_us": 25,
+    "p99_us": 51,
+    "min_us": 17,
+    "max_us": 92,
+    "mean_us": 22
+   },
+   {
+    "case": "write_plus_fsync",
+    "size": 4096,
+    "n": 250,
+    "p50_us": 73,
+    "p90_us": 89,
+    "p99_us": 152,
+    "min_us": 55,
+    "max_us": 172,
+    "mean_us": 75
+   },
+   {
+    "case": "write_plus_F_FULLFSYNC",
+    "size": 4096,
+    "n": 250,
+    "p50_us": 3714,
+    "p90_us": 3906,
+    "p99_us": 5855,
+    "min_us": 1142,
+    "max_us": 34079,
+    "mean_us": 3594
+   },
+   {
+    "case": "write_plus_F_BARRIERFSYNC",
+    "size": 4096,
+    "n": 250,
+    "p50_us": 381,
+    "p90_us": 486,
+    "p99_us": 920,
+    "min_us": 310,
+    "max_us": 1370,
+    "mean_us": 416
+   },
+   {
+    "case": "write_only",
+    "size": 65536,
+    "n": 250,
+    "p50_us": 31,
+    "p90_us": 36,
+    "p99_us": 46,
+    "min_us": 25,
+    "max_us": 71,
+    "mean_us": 31
+   },
+   {
+    "case": "write_plus_fsync",
+    "size": 65536,
+    "n": 250,
+    "p50_us": 100,
+    "p90_us": 112,
+    "p99_us": 129,
+    "min_us": 80,
+    "max_us": 159,
+    "mean_us": 101
+   },
+   {
+    "case": "write_plus_F_FULLFSYNC",
+    "size": 65536,
+    "n": 250,
+    "p50_us": 3792,
+    "p90_us": 4005,
+    "p99_us": 8748,
+    "min_us": 1248,
+    "max_us": 11295,
+    "mean_us": 3727
+   },
+   {
+    "case": "write_plus_F_BARRIERFSYNC",
+    "size": 65536,
+    "n": 250,
+    "p50_us": 459,
+    "p90_us": 736,
+    "p99_us": 2329,
+    "min_us": 213,
+    "max_us": 2712,
+    "mean_us": 539
+   },
+   {
+    "case": "write_only",
+    "size": 1048576,
+    "n": 250,
+    "p50_us": 138,
+    "p90_us": 190,
+    "p99_us": 234,
+    "min_us": 104,
+    "max_us": 249,
+    "mean_us": 147
+   },
+   {
+    "case": "write_plus_fsync",
+    "size": 1048576,
+    "n": 250,
+    "p50_us": 515,
+    "p90_us": 613,
+    "p99_us": 5668,
+    "min_us": 434,
+    "max_us": 14148,
+    "mean_us": 847
+   },
+   {
+    "case": "write_plus_F_FULLFSYNC",
+    "size": 1048576,
+    "n": 250,
+    "p50_us": 4568,
+    "p90_us": 4867,
+    "p99_us": 5373,
+    "min_us": 1937,
+    "max_us": 54721,
+    "mean_us": 4461
+   },
+   {
+    "case": "write_plus_F_BARRIERFSYNC",
+    "size": 1048576,
+    "n": 250,
+    "p50_us": 874,
+    "p90_us": 1019,
+    "p99_us": 1159,
+    "min_us": 723,
+    "max_us": 1185,
+    "mean_us": 889
+   },
+   {
+    "case": "dir_fsync",
+    "n": 250,
+    "fail": 0,
+    "p50_us": 1,
+    "p90_us": 3,
+    "p99_us": 3,
+    "min_us": 1,
+    "max_us": 4,
+    "mean_us": 1,
+    "first_errno": "OK"
+   },
+   {
+    "case": "dir_F_FULLFSYNC",
+    "n": 250,
+    "fail": 0,
+    "p50_us": 2784,
+    "p90_us": 3771,
+    "p99_us": 6567,
+    "min_us": 1065,
+    "max_us": 9839,
+    "mean_us": 3147,
+    "first_errno": "OK"
+   },
+   {
+    "case": "dir_F_BARRIERFSYNC",
+    "n": 250,
+    "fail": 0,
+    "p50_us": 323,
+    "p90_us": 427,
+    "p99_us": 806,
+    "min_us": 264,
+    "max_us": 834,
+    "mean_us": 352,
+    "first_errno": "OK"
+   },
+   {
+    "case": "commit_seq_barrier_file_fullfsync_dir",
+    "size": 4096,
+    "n": 250,
+    "fail": 0,
+    "p50_us": 4854,
+    "p90_us": 5092,
+    "p99_us": 7988,
+    "min_us": 1833,
+    "max_us": 19453,
+    "mean_us": 4636,
+    "p50_ms": 4.85,
+    "p99_ms": 7.99
+   },
+   {
+    "case": "commit_seq_barrier_file_fullfsync_dir",
+    "size": 65536,
+    "n": 250,
+    "fail": 0,
+    "p50_us": 4895,
+    "p90_us": 5109,
+    "p99_us": 5984,
+    "min_us": 1884,
+    "max_us": 9120,
+    "mean_us": 4559,
+    "p50_ms": 4.89,
+    "p99_ms": 5.98
+   },
+   {
+    "case": "commit_seq_barrier_file_fullfsync_dir",
+    "size": 1048576,
+    "n": 250,
+    "fail": 0,
+    "p50_us": 4885,
+    "p90_us": 5108,
+    "p99_us": 7066,
+    "min_us": 2652,
+    "max_us": 9220,
+    "mean_us": 4699,
+    "p50_ms": 4.88,
+    "p99_ms": 7.07
+   },
+   {
+    "case": "commit_seq_fsync_file_fsync_dir",
+    "size": 4096,
+    "n": 250,
+    "fail": 0,
+    "p50_us": 234,
+    "p90_us": 260,
+    "p99_us": 276,
+    "min_us": 202,
+    "max_us": 281,
+    "mean_us": 234,
+    "p50_ms": 0.23,
+    "p99_ms": 0.28
+   },
+   {
+    "case": "commit_seq_fsync_file_fsync_dir",
+    "size": 65536,
+    "n": 250,
+    "fail": 0,
+    "p50_us": 261,
+    "p90_us": 295,
+    "p99_us": 310,
+    "min_us": 243,
+    "max_us": 453,
+    "mean_us": 266,
+    "p50_ms": 0.26,
+    "p99_ms": 0.31
+   },
+   {
+    "case": "commit_seq_fullfsync_file_fullfsync_dir",
+    "size": 4096,
+    "n": 250,
+    "fail": 0,
+    "p50_us": 7944,
+    "p90_us": 8110,
+    "p99_us": 14602,
+    "min_us": 5486,
+    "max_us": 15068,
+    "mean_us": 7843,
+    "p50_ms": 7.94,
+    "p99_ms": 14.6
+   },
+   {
+    "case": "commit_seq_fullfsync_file_fullfsync_dir",
+    "size": 65536,
+    "n": 250,
+    "fail": 0,
+    "p50_us": 7921,
+    "p90_us": 8175,
+    "p99_us": 11996,
+    "min_us": 4442,
+    "max_us": 21746,
+    "mean_us": 7714,
+    "p50_ms": 7.92,
+    "p99_ms": 12.0
+   },
+   {
+    "case": "clonefile_latency",
+    "size": 1048576,
+    "reps": 30,
+    "clone_p50_us": 84,
+    "clone_p90_us": 88,
+    "clone_max_us": 107,
+    "fullcopy_reps": 15,
+    "fullcopy_p50_us": 125,
+    "fullcopy_min_us": 116,
+    "speedup_p50": 1.5
+   },
+   {
+    "case": "clonefile_latency",
+    "size": 67108864,
+    "reps": 15,
+    "clone_p50_us": 84,
+    "clone_p90_us": 89,
+    "clone_max_us": 137,
+    "fullcopy_reps": 5,
+    "fullcopy_p50_us": 20595,
+    "fullcopy_min_us": 17494,
+    "speedup_p50": 245.2
+   },
+   {
+    "case": "clonefile_64MiB",
+    "clone_rc": 0,
+    "clone_errno": "OK",
+    "clone_again_rc": -1,
+    "clone_again_errno": "EEXIST",
+    "src_size": 67108864,
+    "src_blocks": 131072,
+    "dst_size": 67108864,
+    "dst_blocks": 131072,
+    "src_inode": 24916943,
+    "dst_inode": 24916948,
+    "free_blocks_before": 63118902,
+    "free_blocks_after": 63118902,
+    "free_blocks_delta": 0,
+    "free_bytes_delta": 0,
+    "bsize": 1048576,
+    "cow_src_unchanged_after_dst_overwrite": 1,
+    "src_hash_before": 16296367708327378944,
+    "src_hash_after": 16296367708327378944,
+    "dst_hash_after": 158904053327200256,
+    "cp_c_rc": 0,
+    "cp_c_stat": 0,
+    "cp_c_output": "",
+    "cp_c_blocks": 131072
+   },
+   {
+    "case": "rename_atomicity",
+    "o_excl_second_errno": "EEXIST",
+    "barrierfsync_on_tmp_rc": 0,
+    "barrierfsync_errno": "OK",
+    "renameat_rc": 0,
+    "renameat_errno": "OK",
+    "dir_fullfsync_rc": 0,
+    "dir_fullfsync_errno": "OK",
+    "old_ino": 24916971,
+    "new_ino": 24916972,
+    "ino_changed": 1,
+    "new_size": 6,
+    "read_back": "new=2",
+    "nlink_new": 1,
+    "flock_on_old_inode_blocks_new_path_open": 0,
+    "flock_new_path_rc": 0,
+    "flock_new_path_errno": "OK"
+   },
+   {
+    "case": "locks",
+    "flock_same_proc_second_fd": "EAGAIN/EWOULDBLOCK",
+    "fcntl_same_proc_second_fd": "OK",
+    "flock_child_process": "EAGAIN/EWOULDBLOCK",
+    "fcntl_child_process": "EAGAIN/EWOULDBLOCK",
+    "fcntl_child_after_parent_closed_unrelated_fd": "OK"
+   }
+  ],
+  "run2": [
+   {
+    "meta": {
+     "probe": "R10-probe",
+     "niter": 250,
+     "dir": "/Users/mds/.hermes/cache/scratch/codex-research-R10/work",
+     "F_FULLFSYNC": 51,
+     "F_BARRIERFSYNC": 85,
+     "f_bsize": 1048576,
+     "f_frsize": 4096,
+     "fs_free_bytes": 258602098688,
+     "fs_total_bytes": 494384795648,
+     "f_namemax": 255
+    }
+   },
+   {
+    "case": "fsync",
+    "size": 4096,
+    "n": 250,
+    "ok": 250,
+    "fail": 0,
+    "p50_us": 63,
+    "p90_us": 77,
+    "p99_us": 96,
+    "min_us": 42,
+    "max_us": 116,
+    "mean_us": 66,
+    "first_errno": "OK",
+    "last_errno": "OK"
+   },
+   {
+    "case": "F_FULLFSYNC",
+    "size": 4096,
+    "n": 250,
+    "ok": 250,
+    "fail": 0,
+    "p50_us": 3829,
+    "p90_us": 4321,
+    "p99_us": 10496,
+    "min_us": 1104,
+    "max_us": 11555,
+    "mean_us": 3850,
+    "first_errno": "OK",
+    "last_errno": "OK"
+   },
+   {
+    "case": "F_BARRIERFSYNC",
+    "size": 4096,
+    "n": 250,
+    "ok": 250,
+    "fail": 0,
+    "p50_us": 392,
+    "p90_us": 509,
+    "p99_us": 720,
+    "min_us": 333,
+    "max_us": 1747,
+    "mean_us": 419,
+    "first_errno": "OK",
+    "last_errno": "OK"
+   },
+   {
+    "case": "fsync",
+    "size": 65536,
+    "n": 250,
+    "ok": 250,
+    "fail": 0,
+    "p50_us": 80,
+    "p90_us": 93,
+    "p99_us": 100,
+    "min_us": 64,
+    "max_us": 102,
+    "mean_us": 82,
+    "first_errno": "OK",
+    "last_errno": "OK"
+   },
+   {
+    "case": "F_FULLFSYNC",
+    "size": 65536,
+    "n": 250,
+    "ok": 250,
+    "fail": 0,
+    "p50_us": 3783,
+    "p90_us": 4013,
+    "p99_us": 5839,
+    "min_us": 1173,
+    "max_us": 10046,
+    "mean_us": 3581,
+    "first_errno": "OK",
+    "last_errno": "OK"
+   },
+   {
+    "case": "F_BARRIERFSYNC",
+    "size": 65536,
+    "n": 250,
+    "ok": 250,
+    "fail": 0,
+    "p50_us": 402,
+    "p90_us": 503,
+    "p99_us": 587,
+    "min_us": 168,
+    "max_us": 711,
+    "mean_us": 365,
+    "first_errno": "OK",
+    "last_errno": "OK"
+   },
+   {
+    "case": "fsync",
+    "size": 1048576,
+    "n": 250,
+    "ok": 250,
+    "fail": 0,
+    "p50_us": 351,
+    "p90_us": 375,
+    "p99_us": 395,
+    "min_us": 311,
+    "max_us": 399,
+    "mean_us": 351,
+    "first_errno": "OK",
+    "last_errno": "OK"
+   },
+   {
+    "case": "F_FULLFSYNC",
+    "size": 1048576,
+    "n": 250,
+    "ok": 250,
+    "fail": 0,
+    "p50_us": 4552,
+    "p90_us": 5155,
+    "p99_us": 12327,
+    "min_us": 1955,
+    "max_us": 16343,
+    "mean_us": 4515,
+    "first_errno": "OK",
+    "last_errno": "OK"
+   },
+   {
+    "case": "F_BARRIERFSYNC",
+    "size": 1048576,
+    "n": 250,
+    "ok": 250,
+    "fail": 0,
+    "p50_us": 718,
+    "p90_us": 789,
+    "p99_us": 1031,
+    "min_us": 623,
+    "max_us": 1069,
+    "mean_us": 726,
+    "first_errno": "OK",
+    "last_errno": "OK"
+   },
+   {
+    "case": "write_only",
+    "size": 4096,
+    "n": 250,
+    "p50_us": 21,
+    "p90_us": 27,
+    "p99_us": 48,
+    "min_us": 17,
+    "max_us": 91,
+    "mean_us": 22
+   },
+   {
+    "case": "write_plus_fsync",
+    "size": 4096,
+    "n": 250,
+    "p50_us": 74,
+    "p90_us": 85,
+    "p99_us": 143,
+    "min_us": 38,
+    "max_us": 153,
+    "mean_us": 68
+   },
+   {
+    "case": "write_plus_F_FULLFSYNC",
+    "size": 4096,
+    "n": 250,
+    "p50_us": 3889,
+    "p90_us": 4856,
+    "p99_us": 6805,
+    "min_us": 1169,
+    "max_us": 17793,
+    "mean_us": 3995
+   },
+   {
+    "case": "write_plus_F_BARRIERFSYNC",
+    "size": 4096,
+    "n": 250,
+    "p50_us": 473,
+    "p90_us": 669,
+    "p99_us": 1648,
+    "min_us": 215,
+    "max_us": 4094,
+    "mean_us": 509
+   },
+   {
+    "case": "write_only",
+    "size": 65536,
+    "n": 250,
+    "p50_us": 30,
+    "p90_us": 40,
+    "p99_us": 54,
+    "min_us": 24,
+    "max_us": 56,
+    "mean_us": 31
+   },
+   {
+    "case": "write_plus_fsync",
+    "size": 65536,
+    "n": 250,
+    "p50_us": 97,
+    "p90_us": 113,
+    "p99_us": 168,
+    "min_us": 74,
+    "max_us": 245,
+    "mean_us": 98
+   },
+   {
+    "case": "write_plus_F_FULLFSYNC",
+    "size": 65536,
+    "n": 250,
+    "p50_us": 3913,
+    "p90_us": 4732,
+    "p99_us": 7722,
+    "min_us": 1223,
+    "max_us": 21013,
+    "mean_us": 4136
+   },
+   {
+    "case": "write_plus_F_BARRIERFSYNC",
+    "size": 65536,
+    "n": 250,
+    "p50_us": 221,
+    "p90_us": 504,
+    "p99_us": 624,
+    "min_us": 170,
+    "max_us": 1309,
+    "mean_us": 277
+   },
+   {
+    "case": "write_only",
+    "size": 1048576,
+    "n": 250,
+    "p50_us": 110,
+    "p90_us": 445,
+    "p99_us": 2081,
+    "min_us": 81,
+    "max_us": 2301,
+    "mean_us": 252
+   },
+   {
+    "case": "write_plus_fsync",
+    "size": 1048576,
+    "n": 250,
+    "p50_us": 464,
+    "p90_us": 525,
+    "p99_us": 562,
+    "min_us": 419,
+    "max_us": 580,
+    "mean_us": 471
+   },
+   {
+    "case": "write_plus_F_FULLFSYNC",
+    "size": 1048576,
+    "n": 250,
+    "p50_us": 4676,
+    "p90_us": 5618,
+    "p99_us": 8698,
+    "min_us": 2252,
+    "max_us": 14651,
+    "mean_us": 4706
+   },
+   {
+    "case": "write_plus_F_BARRIERFSYNC",
+    "size": 1048576,
+    "n": 250,
+    "p50_us": 956,
+    "p90_us": 1091,
+    "p99_us": 1336,
+    "min_us": 733,
+    "max_us": 1878,
+    "mean_us": 968
+   },
+   {
+    "case": "dir_fsync",
+    "n": 250,
+    "fail": 0,
+    "p50_us": 2,
+    "p90_us": 3,
+    "p99_us": 3,
+    "min_us": 1,
+    "max_us": 6,
+    "mean_us": 1,
+    "first_errno": "OK"
+   },
+   {
+    "case": "dir_F_FULLFSYNC",
+    "n": 250,
+    "fail": 0,
+    "p50_us": 4058,
+    "p90_us": 4464,
+    "p99_us": 6894,
+    "min_us": 1591,
+    "max_us": 12295,
+    "mean_us": 4028,
+    "first_errno": "OK"
+   },
+   {
+    "case": "dir_F_BARRIERFSYNC",
+    "n": 250,
+    "fail": 0,
+    "p50_us": 416,
+    "p90_us": 502,
+    "p99_us": 691,
+    "min_us": 299,
+    "max_us": 762,
+    "mean_us": 421,
+    "first_errno": "OK"
+   },
+   {
+    "case": "commit_seq_barrier_file_fullfsync_dir",
+    "size": 4096,
+    "n": 250,
+    "fail": 0,
+    "p50_us": 4954,
+    "p90_us": 5583,
+    "p99_us": 6929,
+    "min_us": 2854,
+    "max_us": 8873,
+    "mean_us": 4882,
+    "p50_ms": 4.95,
+    "p99_ms": 6.93
+   },
+   {
+    "case": "commit_seq_barrier_file_fullfsync_dir",
+    "size": 65536,
+    "n": 250,
+    "fail": 0,
+    "p50_us": 4928,
+    "p90_us": 5723,
+    "p99_us": 11040,
+    "min_us": 3171,
+    "max_us": 22565,
+    "mean_us": 4950,
+    "p50_ms": 4.93,
+    "p99_ms": 11.04
+   },
+   {
+    "case": "commit_seq_barrier_file_fullfsync_dir",
+    "size": 1048576,
+    "n": 250,
+    "fail": 0,
+    "p50_us": 5617,
+    "p90_us": 6451,
+    "p99_us": 12583,
+    "min_us": 3856,
+    "max_us": 19439,
+    "mean_us": 5629,
+    "p50_ms": 5.62,
+    "p99_ms": 12.58
+   },
+   {
+    "case": "commit_seq_fsync_file_fsync_dir",
+    "size": 4096,
+    "n": 250,
+    "fail": 0,
+    "p50_us": 226,
+    "p90_us": 298,
+    "p99_us": 367,
+    "min_us": 191,
+    "max_us": 371,
+    "mean_us": 240,
+    "p50_ms": 0.23,
+    "p99_ms": 0.37
+   },
+   {
+    "case": "commit_seq_fsync_file_fsync_dir",
+    "size": 65536,
+    "n": 250,
+    "fail": 0,
+    "p50_us": 239,
+    "p90_us": 278,
+    "p99_us": 366,
+    "min_us": 223,
+    "max_us": 739,
+    "mean_us": 249,
+    "p50_ms": 0.24,
+    "p99_ms": 0.37
+   },
+   {
+    "case": "commit_seq_fullfsync_file_fullfsync_dir",
+    "size": 4096,
+    "n": 250,
+    "fail": 0,
+    "p50_us": 8025,
+    "p90_us": 9848,
+    "p99_us": 15825,
+    "min_us": 4944,
+    "max_us": 16922,
+    "mean_us": 8151,
+    "p50_ms": 8.03,
+    "p99_ms": 15.82
+   },
+   {
+    "case": "commit_seq_fullfsync_file_fullfsync_dir",
+    "size": 65536,
+    "n": 250,
+    "fail": 0,
+    "p50_us": 7817,
+    "p90_us": 8438,
+    "p99_us": 13129,
+    "min_us": 4433,
+    "max_us": 14403,
+    "mean_us": 7614,
+    "p50_ms": 7.82,
+    "p99_ms": 13.13
+   },
+   {
+    "case": "clonefile_latency",
+    "size": 1048576,
+    "reps": 30,
+    "clone_p50_us": 84,
+    "clone_p90_us": 89,
+    "clone_max_us": 107,
+    "fullcopy_reps": 15,
+    "fullcopy_p50_us": 152,
+    "fullcopy_min_us": 140,
+    "speedup_p50": 1.8
+   },
+   {
+    "case": "clonefile_latency",
+    "size": 67108864,
+    "reps": 15,
+    "clone_p50_us": 104,
+    "clone_p90_us": 114,
+    "clone_max_us": 147,
+    "fullcopy_reps": 5,
+    "fullcopy_p50_us": 15937,
+    "fullcopy_min_us": 15822,
+    "speedup_p50": 153.2
+   },
+   {
+    "case": "clonefile_64MiB",
+    "clone_rc": 0,
+    "clone_errno": "OK",
+    "clone_again_rc": -1,
+    "clone_again_errno": "EEXIST",
+    "src_size": 67108864,
+    "src_blocks": 131072,
+    "dst_size": 67108864,
+    "dst_blocks": 131072,
+    "src_inode": 24925399,
+    "dst_inode": 24925400,
+    "free_blocks_before": 63110090,
+    "free_blocks_after": 63110090,
+    "free_blocks_delta": 0,
+    "free_bytes_delta": 0,
+    "bsize": 1048576,
+    "cow_src_unchanged_after_dst_overwrite": 1,
+    "src_hash_before": 16296367708327378944,
+    "src_hash_after": 16296367708327378944,
+    "dst_hash_after": 158904053327200256,
+    "cp_c_rc": 0,
+    "cp_c_stat": 0,
+    "cp_c_output": "",
+    "cp_c_blocks": 131072
+   },
+   {
+    "case": "rename_atomicity",
+    "o_excl_second_errno": "EEXIST",
+    "barrierfsync_on_tmp_rc": 0,
+    "barrierfsync_errno": "OK",
+    "renameat_rc": 0,
+    "renameat_errno": "OK",
+    "dir_fullfsync_rc": 0,
+    "dir_fullfsync_errno": "OK",
+    "old_ino": 24925416,
+    "new_ino": 24925417,
+    "ino_changed": 1,
+    "new_size": 6,
+    "read_back": "new=2",
+    "nlink_new": 1,
+    "flock_on_old_inode_blocks_new_path_open": 0,
+    "flock_new_path_rc": 0,
+    "flock_new_path_errno": "OK"
+   },
+   {
+    "case": "locks",
+    "flock_same_proc_second_fd": "EAGAIN/EWOULDBLOCK",
+    "fcntl_same_proc_second_fd": "OK",
+    "flock_child_process": "EAGAIN/EWOULDBLOCK",
+    "fcntl_child_process": "EAGAIN/EWOULDBLOCK",
+    "fcntl_child_after_parent_closed_unrelated_fd": "OK"
+   }
+  ],
+  "run3": [
+   {
+    "meta": {
+     "probe": "R10-probe",
+     "niter": 250,
+     "dir": "/Users/mds/.hermes/cache/scratch/codex-research-R10/work",
+     "F_FULLFSYNC": 51,
+     "F_BARRIERFSYNC": 85,
+     "f_bsize": 1048576,
+     "f_frsize": 4096,
+     "fs_free_bytes": 258559303680,
+     "fs_total_bytes": 494384795648,
+     "f_namemax": 255
+    }
+   },
+   {
+    "case": "fsync",
+    "size": 4096,
+    "n": 250,
+    "ok": 250,
+    "fail": 0,
+    "p50_us": 56,
+    "p90_us": 78,
+    "p99_us": 95,
+    "min_us": 36,
+    "max_us": 100,
+    "mean_us": 57,
+    "first_errno": "OK",
+    "last_errno": "OK"
+   },
+   {
+    "case": "F_FULLFSYNC",
+    "size": 4096,
+    "n": 250,
+    "ok": 250,
+    "fail": 0,
+    "p50_us": 3800,
+    "p90_us": 4424,
+    "p99_us": 10392,
+    "min_us": 1173,
+    "max_us": 16834,
+    "mean_us": 3866,
+    "first_errno": "OK",
+    "last_errno": "OK"
+   },
+   {
+    "case": "F_BARRIERFSYNC",
+    "size": 4096,
+    "n": 250,
+    "ok": 250,
+    "fail": 0,
+    "p50_us": 432,
+    "p90_us": 515,
+    "p99_us": 713,
+    "min_us": 330,
+    "max_us": 962,
+    "mean_us": 443,
+    "first_errno": "OK",
+    "last_errno": "OK"
+   },
+   {
+    "case": "fsync",
+    "size": 65536,
+    "n": 250,
+    "ok": 250,
+    "fail": 0,
+    "p50_us": 78,
+    "p90_us": 93,
+    "p99_us": 117,
+    "min_us": 62,
+    "max_us": 135,
+    "mean_us": 80,
+    "first_errno": "OK",
+    "last_errno": "OK"
+   },
+   {
+    "case": "F_FULLFSYNC",
+    "size": 65536,
+    "n": 250,
+    "ok": 250,
+    "fail": 0,
+    "p50_us": 3805,
+    "p90_us": 4414,
+    "p99_us": 5973,
+    "min_us": 1238,
+    "max_us": 8858,
+    "mean_us": 3820,
+    "first_errno": "OK",
+    "last_errno": "OK"
+   },
+   {
+    "case": "F_BARRIERFSYNC",
+    "size": 65536,
+    "n": 250,
+    "ok": 250,
+    "fail": 0,
+    "p50_us": 225,
+    "p90_us": 465,
+    "p99_us": 768,
+    "min_us": 159,
+    "max_us": 1685,
+    "mean_us": 287,
+    "first_errno": "OK",
+    "last_errno": "OK"
+   },
+   {
+    "case": "fsync",
+    "size": 1048576,
+    "n": 250,
+    "ok": 250,
+    "fail": 0,
+    "p50_us": 376,
+    "p90_us": 385,
+    "p99_us": 437,
+    "min_us": 308,
+    "max_us": 457,
+    "mean_us": 372,
+    "first_errno": "OK",
+    "last_errno": "OK"
+   },
+   {
+    "case": "F_FULLFSYNC",
+    "size": 1048576,
+    "n": 250,
+    "ok": 250,
+    "fail": 0,
+    "p50_us": 4443,
+    "p90_us": 4853,
+    "p99_us": 10498,
+    "min_us": 2912,
+    "max_us": 12793,
+    "mean_us": 4342,
+    "first_errno": "OK",
+    "last_errno": "OK"
+   },
+   {
+    "case": "F_BARRIERFSYNC",
+    "size": 1048576,
+    "n": 250,
+    "ok": 250,
+    "fail": 0,
+    "p50_us": 886,
+    "p90_us": 1015,
+    "p99_us": 3719,
+    "min_us": 666,
+    "max_us": 6530,
+    "mean_us": 942,
+    "first_errno": "OK",
+    "last_errno": "OK"
+   },
+   {
+    "case": "write_only",
+    "size": 4096,
+    "n": 250,
+    "p50_us": 23,
+    "p90_us": 26,
+    "p99_us": 44,
+    "min_us": 17,
+    "max_us": 136,
+    "mean_us": 23
+   },
+   {
+    "case": "write_plus_fsync",
+    "size": 4096,
+    "n": 250,
+    "p50_us": 56,
+    "p90_us": 70,
+    "p99_us": 113,
+    "min_us": 48,
+    "max_us": 122,
+    "mean_us": 59
+   },
+   {
+    "case": "write_plus_F_FULLFSYNC",
+    "size": 4096,
+    "n": 250,
+    "p50_us": 4043,
+    "p90_us": 4599,
+    "p99_us": 6663,
+    "min_us": 1394,
+    "max_us": 11228,
+    "mean_us": 4144
+   },
+   {
+    "case": "write_plus_F_BARRIERFSYNC",
+    "size": 4096,
+    "n": 250,
+    "p50_us": 394,
+    "p90_us": 507,
+    "p99_us": 706,
+    "min_us": 148,
+    "max_us": 849,
+    "mean_us": 359
+   },
+   {
+    "case": "write_only",
+    "size": 65536,
+    "n": 250,
+    "p50_us": 26,
+    "p90_us": 31,
+    "p99_us": 43,
+    "min_us": 22,
+    "max_us": 45,
+    "mean_us": 27
+   },
+   {
+    "case": "write_plus_fsync",
+    "size": 65536,
+    "n": 250,
+    "p50_us": 84,
+    "p90_us": 100,
+    "p99_us": 111,
+    "min_us": 59,
+    "max_us": 114,
+    "mean_us": 82
+   },
+   {
+    "case": "write_plus_F_FULLFSYNC",
+    "size": 65536,
+    "n": 250,
+    "p50_us": 3854,
+    "p90_us": 4783,
+    "p99_us": 9253,
+    "min_us": 1277,
+    "max_us": 17284,
+    "mean_us": 4049
+   },
+   {
+    "case": "write_plus_F_BARRIERFSYNC",
+    "size": 65536,
+    "n": 250,
+    "p50_us": 526,
+    "p90_us": 621,
+    "p99_us": 703,
+    "min_us": 425,
+    "max_us": 749,
+    "mean_us": 534
+   },
+   {
+    "case": "write_only",
+    "size": 1048576,
+    "n": 250,
+    "p50_us": 116,
+    "p90_us": 131,
+    "p99_us": 147,
+    "min_us": 99,
+    "max_us": 167,
+    "mean_us": 117
+   },
+   {
+    "case": "write_plus_fsync",
+    "size": 1048576,
+    "n": 250,
+    "p50_us": 499,
+    "p90_us": 529,
+    "p99_us": 1518,
+    "min_us": 419,
+    "max_us": 2260,
+    "mean_us": 508
+   },
+   {
+    "case": "write_plus_F_FULLFSYNC",
+    "size": 1048576,
+    "n": 250,
+    "p50_us": 4678,
+    "p90_us": 5500,
+    "p99_us": 7386,
+    "min_us": 2209,
+    "max_us": 12470,
+    "mean_us": 4756
+   },
+   {
+    "case": "write_plus_F_BARRIERFSYNC",
+    "size": 1048576,
+    "n": 250,
+    "p50_us": 905,
+    "p90_us": 1036,
+    "p99_us": 2626,
+    "min_us": 779,
+    "max_us": 2723,
+    "mean_us": 943
+   },
+   {
+    "case": "dir_fsync",
+    "n": 250,
+    "fail": 0,
+    "p50_us": 2,
+    "p90_us": 3,
+    "p99_us": 5,
+    "min_us": 1,
+    "max_us": 5,
+    "mean_us": 1,
+    "first_errno": "OK"
+   },
+   {
+    "case": "dir_F_FULLFSYNC",
+    "n": 250,
+    "fail": 0,
+    "p50_us": 3619,
+    "p90_us": 4546,
+    "p99_us": 10537,
+    "min_us": 2451,
+    "max_us": 14811,
+    "mean_us": 3660,
+    "first_errno": "OK"
+   },
+   {
+    "case": "dir_F_BARRIERFSYNC",
+    "n": 250,
+    "fail": 0,
+    "p50_us": 437,
+    "p90_us": 1612,
+    "p99_us": 2500,
+    "min_us": 144,
+    "max_us": 7244,
+    "mean_us": 704,
+    "first_errno": "OK"
+   },
+   {
+    "case": "commit_seq_barrier_file_fullfsync_dir",
+    "size": 4096,
+    "n": 250,
+    "fail": 0,
+    "p50_us": 5096,
+    "p90_us": 6832,
+    "p99_us": 8369,
+    "min_us": 3837,
+    "max_us": 84649,
+    "mean_us": 5682,
+    "p50_ms": 5.1,
+    "p99_ms": 8.37
+   },
+   {
+    "case": "commit_seq_barrier_file_fullfsync_dir",
+    "size": 65536,
+    "n": 250,
+    "fail": 0,
+    "p50_us": 5397,
+    "p90_us": 6975,
+    "p99_us": 8095,
+    "min_us": 3387,
+    "max_us": 8485,
+    "mean_us": 5612,
+    "p50_ms": 5.4,
+    "p99_ms": 8.1
+   },
+   {
+    "case": "commit_seq_barrier_file_fullfsync_dir",
+    "size": 1048576,
+    "n": 250,
+    "fail": 0,
+    "p50_us": 5910,
+    "p90_us": 7754,
+    "p99_us": 9928,
+    "min_us": 2880,
+    "max_us": 16793,
+    "mean_us": 6068,
+    "p50_ms": 5.91,
+    "p99_ms": 9.93
+   },
+   {
+    "case": "commit_seq_fsync_file_fsync_dir",
+    "size": 4096,
+    "n": 250,
+    "fail": 0,
+    "p50_us": 296,
+    "p90_us": 672,
+    "p99_us": 1283,
+    "min_us": 203,
+    "max_us": 1583,
+    "mean_us": 389,
+    "p50_ms": 0.3,
+    "p99_ms": 1.28
+   },
+   {
+    "case": "commit_seq_fsync_file_fsync_dir",
+    "size": 65536,
+    "n": 250,
+    "fail": 0,
+    "p50_us": 248,
+    "p90_us": 282,
+    "p99_us": 302,
+    "min_us": 222,
+    "max_us": 343,
+    "mean_us": 252,
+    "p50_ms": 0.25,
+    "p99_ms": 0.3
+   },
+   {
+    "case": "commit_seq_fullfsync_file_fullfsync_dir",
+    "size": 4096,
+    "n": 250,
+    "fail": 0,
+    "p50_us": 7895,
+    "p90_us": 9833,
+    "p99_us": 12924,
+    "min_us": 5597,
+    "max_us": 15936,
+    "mean_us": 7932,
+    "p50_ms": 7.89,
+    "p99_ms": 12.92
+   },
+   {
+    "case": "commit_seq_fullfsync_file_fullfsync_dir",
+    "size": 65536,
+    "n": 250,
+    "fail": 0,
+    "p50_us": 7990,
+    "p90_us": 9860,
+    "p99_us": 15100,
+    "min_us": 5027,
+    "max_us": 15879,
+    "mean_us": 8248,
+    "p50_ms": 7.99,
+    "p99_ms": 15.1
+   },
+   {
+    "case": "clonefile_latency",
+    "size": 1048576,
+    "reps": 30,
+    "clone_p50_us": 252,
+    "clone_p90_us": 308,
+    "clone_max_us": 360,
+    "fullcopy_reps": 15,
+    "fullcopy_p50_us": 538,
+    "fullcopy_min_us": 413,
+    "speedup_p50": 2.1
+   },
+   {
+    "case": "clonefile_latency",
+    "size": 67108864,
+    "reps": 15,
+    "clone_p50_us": 255,
+    "clone_p90_us": 270,
+    "clone_max_us": 366,
+    "fullcopy_reps": 5,
+    "fullcopy_p50_us": 16324,
+    "fullcopy_min_us": 15917,
+    "speedup_p50": 64.0
+   },
+   {
+    "case": "clonefile_64MiB",
+    "clone_rc": 0,
+    "clone_errno": "OK",
+    "clone_again_rc": -1,
+    "clone_again_errno": "EEXIST",
+    "src_size": 67108864,
+    "src_blocks": 131072,
+    "dst_size": 67108864,
+    "dst_blocks": 131072,
+    "src_inode": 24933671,
+    "dst_inode": 24933672,
+    "free_blocks_before": 63068647,
+    "free_blocks_after": 63068647,
+    "free_blocks_delta": 0,
+    "free_bytes_delta": 0,
+    "bsize": 1048576,
+    "cow_src_unchanged_after_dst_overwrite": 1,
+    "src_hash_before": 16296367708327378944,
+    "src_hash_after": 16296367708327378944,
+    "dst_hash_after": 158904053327200256,
+    "cp_c_rc": 0,
+    "cp_c_stat": 0,
+    "cp_c_output": "",
+    "cp_c_blocks": 131072
+   },
+   {
+    "case": "rename_atomicity",
+    "o_excl_second_errno": "EEXIST",
+    "barrierfsync_on_tmp_rc": 0,
+    "barrierfsync_errno": "OK",
+    "renameat_rc": 0,
+    "renameat_errno": "OK",
+    "dir_fullfsync_rc": 0,
+    "dir_fullfsync_errno": "OK",
+    "old_ino": 24933675,
+    "new_ino": 24933676,
+    "ino_changed": 1,
+    "new_size": 6,
+    "read_back": "new=2",
+    "nlink_new": 1,
+    "flock_on_old_inode_blocks_new_path_open": 0,
+    "flock_new_path_rc": 0,
+    "flock_new_path_errno": "OK"
+   },
+   {
+    "case": "locks",
+    "flock_same_proc_second_fd": "EAGAIN/EWOULDBLOCK",
+    "fcntl_same_proc_second_fd": "OK",
+    "flock_child_process": "EAGAIN/EWOULDBLOCK",
+    "fcntl_child_process": "EAGAIN/EWOULDBLOCK",
+    "fcntl_child_after_parent_closed_unrelated_fd": "OK"
+   }
+  ]
+ },
+ "notes": [
+  "Each latency case: fresh temp file in the scratch dir, write(size), one sync call, close, unlink; N=250; CLOCK_MONOTONIC.",
+  "commit_seq_* measures the whole \u00a724.5 step 5-7 sequence: O_CREAT|O_EXCL temp write -> sync(temp) -> renameat -> sync(parent dir), N=250.",
+  "F_BARRIERFSYNC returned 0 (success) on all APFS cases; no ENOTSUP observed.",
+  "dir_* cases: fsync/F_FULLFSYNC/F_BARRIERFSYNC on an O_RDONLY|O_DIRECTORY fd after rename.",
+  "three runs on the same host and volume on 2026-12-22; medians are the median of the three per-run values."
+ ]
+}

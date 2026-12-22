@@ -1,0 +1,67 @@
+# R4 host probe — llama.cpp CLI build: version: 1.2.0 (build 13368, commit 7b923e60a) (libggml-base 1.3.0)
+# model: SmolLM2-135M-Instruct Q4_K_M, 105,454,432 bytes (bartowski GGUF), sha256 see R4-probe-manifest.txt
+# host: macOS 27.3.1 arm64, 16 GB
+# date: 2026-12-22T17:22:53Z
+# method: llama-completion -no-cnv -n 8 --temp 0, grammar/schema compiled before decode; rc captured
+
+### P1 GBNF repetition cap: root ::= "a"{0,5000}
+rc=0 elapsed_ms=313
+output: Q: [end of text]   
+
+### P2 GBNF contradictory repetition: root ::= "a"{10,2}
+rc=134 elapsed_ms=218
+output: 
+stderr: parse: error parsing grammar: incorrect number of repetitions
+stderr: 0.00.179.185 E failed to parse grammar
+stderr: libc++abi: terminating due to uncaught exception of type std::runtime_error: failed to parse grammar
+
+### P3 GBNF two space refs: root ::= "{" space space "}" (issue 25923 bug 1)
+rc=0 elapsed_ms=399
+output: Q:{  } [end of text]   
+
+### P4 JSON Schema empty object {}: {type:object,properties:{}}
+rc=0 elapsed_ms=349
+output: Q:{         } [end of text]   
+
+### P5 JSON Schema maxLength 524288 (issue 25923 bug 2)
+rc=0 elapsed_ms=351
+output: Q:{"s": "1000  
+
+### P6 JSON Schema minItems 10 > maxItems 2 (issue 29462)
+rc=0 elapsed_ms=331
+output: Q:[0,1,2,3  
+
+### P7 JSON Schema unresolvable $ref
+rc=1 elapsed_ms=38
+output: 
+stderr: error while handling argument "-j": JSON schema conversion failed:
+stderr: JSON schema error at #/properties/a: cannot resolve $ref #/$defs/missing, $defs not found
+
+### P8 JSON Schema recursive $ref (self-referencing tree)
+rc=1 elapsed_ms=41
+output: 
+stderr: error while handling argument "-j": JSON schema conversion failed:
+stderr: JSON schema error at #/properties/children/items: unsupported $ref #, only references into the same document are supported
+
+### P9 JSON Schema minItems 100000000
+rc=134 elapsed_ms=220
+output: 
+stderr: parse: error parsing grammar: number of repetitions exceeds sane defaults, please reduce the number of repetitions
+stderr: 0.00.182.555 E failed to parse grammar
+stderr: libc++abi: terminating due to uncaught exception of type std::runtime_error: failed to parse grammar
+
+### P10 JSON Schema regex pattern nested
+rc=0 elapsed_ms=368
+output: Q:{"s": "a"} [end of text]   
+
+### P11 control: simple flat object schema
+rc=0 elapsed_ms=381
+output: Q:{"a": "a", "b  
+
+
+### P12 repetition boundary sweep (same host/build/flags, -n 2, rc only)
+# GBNF exact count: root ::= "a"{2000} rc=0 ; root ::= "a"{2001} rc=134 "exceeds sane defaults"
+# GBNF range:        root ::= "a"{0,2001} rc=0 ; {0,100000} rc=0 (upper bounds accepted)
+# JSON Schema minItems: 2000 rc=0 ; 2001 rc=0 ; 2048 rc=134 ; 4096 rc=134 ; 100000 rc=134 ; 100000000 rc=134
+# JSON Schema minLength: 5000 rc=134 "number of repetitions exceeds sane defaults, please reduce the number of repetitions"
+# Note: on the failing cases the CLI aborts (SIGABRT), log line "failed to parse grammar".

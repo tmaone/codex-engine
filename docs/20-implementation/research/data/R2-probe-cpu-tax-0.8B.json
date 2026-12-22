@@ -1,0 +1,37 @@
+{
+ "probe": "R2-cpu-tax-0.8B",
+ "host": "macOS 27.3.1 arm64, Apple M1, 16 GB",
+ "tool": "llama-completion 1.2.0 (b13368, commit 7b923e60a), Homebrew",
+ "model": "/Users/mds/.hermes/cache/scratch/codex-research-R1/models/Qwen3.5-0.8B-Q4_K_M.gguf",
+ "model_vocab_tokens": 248320,
+ "model_params": "0.8B Q4_K_M (752M params per labels in R1-bench log)",
+ "threads": 4, "n_generate": 200, "temp": 0, "flags": "-no-cnv --no-warmup --no-display-prompt",
+ "note": "Host was shared with sibling research agents during the run; runs were interleaved (A/B) to reduce drift. Per-token ms is the value printed by common_perf_print (eval time / runs).",
+ "series_A": {
+   "order": "none, S_contract (600 rules), 4 rounds",
+   "none_ms_per_token": [9.32, 9.25, 8.11, 10.03],
+   "none_median": 9.29,
+   "S_contract_ms_per_token": [9.16, 9.02, 8.97, 9.50],
+   "S_contract_median": 9.09
+ },
+ "series_B": {
+   "order": "none, S_intentframe (52 rules), S_contract_rec (342 rules), 3 rounds",
+   "none_ms_per_token": [7.94, 9.15, 8.65], "none_median": 8.65,
+   "S_intentframe_ms_per_token": [10.01, 10.47, 8.78], "S_intentframe_median": 10.01,
+   "S_contract_rec_ms_per_token": [9.05, 9.39, 10.33], "S_contract_rec_median": 9.39
+ },
+ "short_run_series_135M": {
+   "note": "SmolLM2-135M-Instruct Q4_K_M (vocab 49,152) on same host: n=48 interleaved gave 18.75-22.03 ms/token medians with per-run spread 12.5-25.7 ms; host contention made short runs unusable",
+   "artifact": "R2-probe-cpu-tax.json / R2-probe-cpu-tax-short.json"
+ },
+ "sibling_cross_check": {
+  "artifact": "docs/20-implementation/research/data/R4-probe-grammar-cpu-tax.txt",
+  "value": "median eval ms/token 7.41 (no grammar) vs 10.27 (2-field grammar), +2.86 ms/token (+38.6%) on SmolLM2-135M/49k vocab, n=16, 4 threads",
+  "agent": "R-IMPL-4"
+ },
+ "published_comparison": {
+  "source": "JSONSchemaBench (arXiv 2501.10868v3, Feb 2025), Llamacpp 0.3.2 (Nov 2024), A100, Llama-3.1-8B",
+  "llamacpp_tpot_ms": [29.98, 27.22, 28.90, 29.08, 28.04],
+  "lm_only_tpot_ms": [15.40, 15.83, 16.23, 16.68, 15.32]
+ }
+}
