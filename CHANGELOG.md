@@ -4,6 +4,34 @@ All notable changes to the specification and the repository are recorded here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions are *specification*
 iterations; the software version starts at M0.
 
+## [2.0] — 2026-12-22
+
+**Edition 2** — review round 13: the `sys` root taxonomy and the four-part restructure.
+
+### Structure
+
+- **Part I Conception** (§1–§5), **Part II Architecture** (§6–§19), **Part III The system end to
+  end** (§20–§23), **Part IV Implementation and algorithms** (§24–§29), **Annexes A–K**
+  (glossary, requirements, NFR, milestones, decisions, questions, traceability, verification,
+  budgets, testing, status). Every v1.2 chapter moved with its text; cross-references remapped;
+  the old→new map is in Annex G.4.
+
+### New
+
+- **§7.14 The root taxonomy** — `sys` is the root domain; one tree across macOS and Linux; the
+  six rules (same id/shape, nouns not tools, honest absence, extensions attach below,
+  relaxed-fixed, derived cells declared); the init snapshot vs dynamic split; platform source
+  table.
+- **§5 The core ideas** — ten ideas with what each makes possible.
+- **§20 The execution chain end to end** — twelve stages, component table, seven failure paths.
+- **§23 The agent surface** — an agent turn end to end.
+- **§26 Semantics, fusion and the models** — signals, RRF + rerank, query analysis, index,
+  model tiers and timings, build-time classifier, evaluation, forbidden uses.
+- **§27 Chains** — slot kinds and resolvers, resolution algorithm, argv synthesis, universal
+  stages, postconditions, dry-run, cost, plan cache, repair, composition, one worked chain.
+- **§28 Scheduling, arbitration and jobs**; **§29 Implementation notes**.
+- R198–R203, D126–D128, Q94; `review-round-13.md`; research `deleg_c215abca` in flight.
+
 ## [1.2] — 2026-12-22
 
 Round-12 research folded (deleg_5c74fba2): `nix-universal-substrate.md`, `model-pipeline.md`,

@@ -244,6 +244,12 @@ priority signals are quoted where they drove the ranking.
 | R195 | nixpkgs base catalogue + native overlay + Repology join hint | Q93 | user | P0 |
 | R196 | Model stack tiers 200 MB / 700 MB / 1.5 GB; own ONNX entries; build-time seed embeddings | V278–V285 | user | P1 |
 | R197 | Build-time classification by fine-tune or embedding-kNN, not zero-shot | V284 | user | P1 |
+| R198 | sys is the root; unified taxonomy; unknown with @why; platform cells marked | C82 | user | P0 |
+| R199 | sys populated at initialisation: snapshot pass + watchers | C82 | user | P0 |
+| R200 | machine nouns not tool names; extras in @extra; derived cells declared | C82 | user | P1 |
+| R201 | extensions attach below a sys branch; id moves are breaking with a decision | C82 | user | P1 |
+| R202 | four parts + Annexes A-K; nothing dropped | C83 | user | P1 |
+| R203 | core-function elaboration chapters (5, 20, 26-29) | C84 | user | P1 |
 
 ## Non-functional requirements
 
@@ -638,3 +644,11 @@ D1, D3, D4, D6, D7, D8, D10, D11, D12, D14, D15, D16, D17, D18, D19, D20: status
 |---|---|---|
 | D124 | Nix is the base catalogue and acquisition route; native managers overlay and fallback | agreed |
 | D125 | Model stack as three budget tiers; own ONNX entries; fine-tune/kNN classifier at build time | agreed |
+
+## Decisions added in v2.0 (review round 13)
+
+| ID | Decision | Status |
+|---|---|---|
+| D126 | `sys` is the single root domain; platform-unified taxonomy, relaxed-fixed, populated at init | agreed |
+| D127 | Four-part document + eleven annexes; chapters renumbered on a move, mapping in Annex G | agreed |
+| D128 | `sys` snapshot pass at first start; dynamic half watched or polled | agreed |
