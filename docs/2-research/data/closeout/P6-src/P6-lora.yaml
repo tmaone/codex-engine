@@ -1,0 +1,23 @@
+model: mlx-community/Qwen3.5-0.8B-4bit
+train: true
+fine_tune_type: lora
+optimizer: adamw
+data: data
+seed: 77112231
+num_layers: 16
+batch_size: 1
+iters: 600
+val_batches: 5
+learning_rate: 1.0e-4
+steps_per_report: 25
+steps_per_eval: 150
+adapter_path: adapters
+save_every: 150
+test: false
+max_seq_length: 384
+mask_prompt: true
+grad_checkpoint: true
+lora_parameters:
+  rank: 16
+  dropout: 0.0
+  scale: 2.0

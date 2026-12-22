@@ -302,3 +302,25 @@ The crate vendors llama.cpp 0.6.0-dev while all other measurements here are on 1
 re-run the grammar and cold-load numbers on the crate build (P1 did the cold load on it: 0.64–0.81 s
 Metal). Determinism was not re-checked on the crate engine.
 
+---
+
+## 14. Close-out probe update — P7 (Metal vs CPU on the same model, 2026-12-22)
+
+`data/closeout/P7-m1-acceleration.md`: same 0.8B GGUF, n=200, 4 threads, ctx 4096:
+
+| Path | ttft | ms/token median (best) | peak RSS |
+|---|---|---|---|
+| Homebrew llama.cpp 1.2.0, Metal `-ngl 999` | 87 ms | 36.3 (**19.3**) | **764 MiB** |
+| Homebrew llama.cpp, CPU `-ngl 0` | 73 ms | 35.3 (31.7) | 1,259 MiB |
+| crate `llama-cpp-2` 0.1.161, Metal | 103.5 ms | 44.6 (**16.5**) | 746 MiB |
+| crate build, CPU | 63.6 ms | 34.7 (29.1) | 1,242 MiB |
+
+**A GPU with a free device is 1.6–1.9× faster than CPU (16.5–19.3 vs 29–32 ms/token); under GPU
+contention (a sibling training or serving on Metal) it is slower than CPU** (36–54 vs 35 ms/token).
+The crate build is ~18 % slower than Homebrew 1.2.0 (it vendors 0.6.0-dev), so the engine choice
+should be re-benchmarked after a crate bump. And **Metal decodes with ~500 MiB less RSS** than
+CPU-only at the same context (764 vs 1,259 MiB for 0.8B) — the tier maths is on the Metal path, so
+"CPU by default" has a memory cost. One GPU tenant rule: the process must not train and decode
+concurrently (MLX on the GPU during decode is exactly that contention).
+
+

@@ -247,3 +247,20 @@ ladder never treats as a parse error; a field-scoped re-ask cannot rescue a trun
 (its budget is already spent) — the repair for truncation is a **bound-and-cap change in the
 schema**, not a re-ask. §8's S5 (`max_tokens` per schema) is now the load-bearing control.
 
+---
+
+## 14. Close-out probe update — P8 (bounded grammar closes the truncation class, 2026-12-22)
+
+`data/closeout/P8-gate-chase.md`: with the grammar's worst-case document below `max_tokens`,
+truncation and invalid JSON become impossible — 0.8B hits **200/200 valid ∧ non-empty** on the
+"tight" (objects ≤ 2, candidates ≤ 2, `maxLength`) and the "flat" 8-slot frames, **0 truncated**.
+Value accuracy stays the residual: **20 % exact** (flat, 0.8B), 42 % (4B), 6.5 % (flat, 2B).
+Compact whitespace alone leaves 97.5 % valid (175/200 still fill `maxItems: 8`); `Contract` at
+1024 still truncates 7/15 because its untyped recursion has no finite worst case.
+
+**Consequence for the ladder and the gate**: the exit should be split as (i) schema-valid ∧
+non-empty at a schema-derived cap **with bounded grammar** (met at 0.8B), (ii) value accuracy
+reported separately (20–42 %), (iii) truncation is now a design error (`max_tokens` below the
+worst-case document), not a model property.
+
+

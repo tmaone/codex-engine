@@ -1,0 +1,603 @@
+{
+ "probe": "P7",
+ "host": {
+  "os": "macOS 27.3.1 (26C91)",
+  "cpu": "Apple M1",
+  "gpu": "Apple M1 8-core, Metal 4 (system_profiler)",
+  "mem_bytes": 17179869184,
+  "accelerate": true,
+  "metal_framework": true,
+  "coreml_framework": true
+ },
+ "loadavg_at_end": [
+  4.75,
+  4.23,
+  4.12
+ ],
+ "gguf": {
+  "llama.cpp-homebrew-1.2.0-cli|metal": {
+   "n": 7,
+   "ms_per_tok": {
+    "values": [
+     27.95,
+     19.25,
+     30.28,
+     43.41,
+     36.26,
+     47.44,
+     51.44
+    ],
+    "median": 36.26,
+    "min": 19.25,
+    "max": 51.44
+   },
+   "ttft_ms": {
+    "values": [
+     96.0,
+     95.1,
+     60.0,
+     78.5,
+     52.9,
+     91.7,
+     87.0
+    ],
+    "median": 87.0
+   },
+   "wall_s": {
+    "median": 8.08,
+    "min": 4.8
+   },
+   "max_rss_mib": {
+    "median": 764.1,
+    "min": 763.8
+   },
+   "loadavg_median": 5.2
+  },
+  "llama-cpp-2-0.1.161-static|metal": {
+   "n": 7,
+   "ms_per_tok": {
+    "values": [
+     32.695,
+     16.549,
+     52.562,
+     32.132,
+     44.607,
+     53.211,
+     54.414
+    ],
+    "median": 44.61,
+    "min": 16.55,
+    "max": 54.41
+   },
+   "ttft_ms": {
+    "values": [
+     74.9,
+     39.2,
+     133.7,
+     90.7,
+     103.5,
+     129.2,
+     134.9
+    ],
+    "median": 103.5
+   },
+   "wall_s": {
+    "median": 9.51,
+    "min": 3.96
+   },
+   "max_rss_mib": {
+    "median": 746.4,
+    "min": 743.8
+   },
+   "loadavg_median": 4.5
+  },
+  "llama.cpp-homebrew-1.2.0-cli|cpu": {
+   "n": 7,
+   "ms_per_tok": {
+    "values": [
+     38.59,
+     32.68,
+     36.43,
+     35.32,
+     31.73,
+     31.93,
+     35.34
+    ],
+    "median": 35.32,
+    "min": 31.73,
+    "max": 38.59
+   },
+   "ttft_ms": {
+    "values": [
+     74.3,
+     80.1,
+     69.8,
+     73.1,
+     69.2,
+     66.0,
+     78.4
+    ],
+    "median": 73.1
+   },
+   "wall_s": {
+    "median": 8.44,
+    "min": 7.78
+   },
+   "max_rss_mib": {
+    "median": 1259.0,
+    "min": 1258.3
+   },
+   "loadavg_median": 6.0
+  },
+  "llama-cpp-2-0.1.161-static|cpu": {
+   "n": 7,
+   "ms_per_tok": {
+    "values": [
+     40.788,
+     36.101,
+     33.983,
+     29.134,
+     35.63,
+     34.417,
+     34.7
+    ],
+    "median": 34.7,
+    "min": 29.13,
+    "max": 40.79
+   },
+   "ttft_ms": {
+    "values": [
+     68.1,
+     98.6,
+     63.6,
+     63.1,
+     58.8,
+     54.0,
+     69.5
+    ],
+    "median": 63.6
+   },
+   "wall_s": {
+    "median": 8.1,
+    "min": 6.98
+   },
+   "max_rss_mib": {
+    "median": 1242.5,
+    "min": 1152.5
+   },
+   "loadavg_median": 6.0
+  }
+ },
+ "gguf_first_run": [
+  {
+   "path": "llama.cpp-homebrew-1.2.0-cli",
+   "ngl": 999,
+   "wall_s": 4.168,
+   "ttft_ms": 40.45,
+   "first_token_ms": null,
+   "ms_per_tok": 16.95,
+   "load_ms": 40.66,
+   "backend_ms": null,
+   "ctx_ms": null
+  },
+  {
+   "path": "llama-cpp-2-0.1.161-static",
+   "ngl": 999,
+   "wall_s": 14.066,
+   "ttft_ms": 662.294,
+   "first_token_ms": 27.068,
+   "ms_per_tok": 18.244,
+   "load_ms": 393.498,
+   "backend_ms": 9017.922,
+   "ctx_ms": 41.433
+  },
+  {
+   "path": "llama.cpp-homebrew-1.2.0-cli",
+   "ngl": 0,
+   "wall_s": 10.439,
+   "ttft_ms": 78.88,
+   "first_token_ms": null,
+   "ms_per_tok": 46.01,
+   "load_ms": 78.98,
+   "backend_ms": null,
+   "ctx_ms": null
+  },
+  {
+   "path": "llama-cpp-2-0.1.161-static",
+   "ngl": 0,
+   "wall_s": 10.229,
+   "ttft_ms": 80.325,
+   "first_token_ms": 0.613,
+   "ms_per_tok": 45.193,
+   "load_ms": 960.792,
+   "backend_ms": 64.673,
+   "ctx_ms": 23.837
+  }
+ ],
+ "metal_compile": {
+  "n_libs": 35,
+  "sum_compile_s": 169.8,
+  "max_lib_s": 8.973,
+  "crate_first_run_wall_s": [
+   14.066
+  ]
+ },
+ "mlx": {
+  "raw": [
+   {
+    "rep": 1,
+    "load_s": 1.973,
+    "ttft_ms": 212.2,
+    "ms_per_tok": 24.392,
+    "total_s": 5.066,
+    "prompt_tokens": 6,
+    "gen_tokens": 200,
+    "max_rss_b": 844185600,
+    "mlx_peak_gb": 0.467,
+    "mlx_active_gb_end": 0.424,
+    "tps_reported": 41.32,
+    "loadavg_before": [
+     6.85,
+     6.55,
+     4.15
+    ],
+    "dev_device_name": "Apple M1",
+    "dev_architecture": "applegpu_g13g",
+    "dev_max_recommended_working_set_size": 12713115648,
+    "mx_device": "Device(gpu, 0)",
+    "mlx_metal_is_available": true
+   },
+   {
+    "rep": 1,
+    "load_s": 1.777,
+    "ttft_ms": 157.57,
+    "ms_per_tok": 27.872,
+    "total_s": 5.704,
+    "prompt_tokens": 6,
+    "gen_tokens": 200,
+    "max_rss_b": 836009984,
+    "mlx_peak_gb": 0.467,
+    "mlx_active_gb_end": 0.424,
+    "tps_reported": 36.19,
+    "loadavg_before": [
+     6.19,
+     6.42,
+     4.13
+    ],
+    "dev_device_name": "Apple M1",
+    "dev_architecture": "applegpu_g13g",
+    "dev_max_recommended_working_set_size": 12713115648,
+    "mx_device": "Device(gpu, 0)",
+    "mlx_metal_is_available": true
+   },
+   {
+    "rep": 2,
+    "load_s": 1.777,
+    "ttft_ms": 58.89,
+    "ms_per_tok": 28.38,
+    "total_s": 5.706,
+    "prompt_tokens": 6,
+    "gen_tokens": 200,
+    "max_rss_b": 836009984,
+    "mlx_peak_gb": 0.468,
+    "mlx_active_gb_end": 0.424,
+    "tps_reported": 35.57,
+    "loadavg_before": [
+     6.19,
+     6.42,
+     4.13
+    ],
+    "dev_device_name": "Apple M1",
+    "dev_architecture": "applegpu_g13g",
+    "dev_max_recommended_working_set_size": 12713115648,
+    "mx_device": "Device(gpu, 0)",
+    "mlx_metal_is_available": true
+   },
+   {
+    "rep": 3,
+    "load_s": 1.777,
+    "ttft_ms": 66.55,
+    "ms_per_tok": 28.301,
+    "total_s": 5.699,
+    "prompt_tokens": 6,
+    "gen_tokens": 200,
+    "max_rss_b": 836009984,
+    "mlx_peak_gb": 0.468,
+    "mlx_active_gb_end": 0.424,
+    "tps_reported": 35.62,
+    "loadavg_before": [
+     6.19,
+     6.42,
+     4.13
+    ],
+    "dev_device_name": "Apple M1",
+    "dev_architecture": "applegpu_g13g",
+    "dev_max_recommended_working_set_size": 12713115648,
+    "mx_device": "Device(gpu, 0)",
+    "mlx_metal_is_available": true
+   }
+  ],
+  "nothink": [
+   {
+    "rep": 1,
+    "load_s": 1.541,
+    "ttft_ms": 135.36,
+    "ms_per_tok": 24.947,
+    "total_s": 1.408,
+    "prompt_tokens": 18,
+    "gen_tokens": 52,
+    "max_rss_b": 1040744448,
+    "mlx_peak_gb": 0.544,
+    "mlx_active_gb_end": 0.424,
+    "tps_reported": 41.72,
+    "loadavg_before": [
+     6.59,
+     6.48,
+     4.2
+    ],
+    "dev_device_name": "Apple M1",
+    "dev_architecture": "applegpu_g13g",
+    "dev_max_recommended_working_set_size": 12713115648,
+    "mx_device": "Device(gpu, 0)",
+    "mlx_metal_is_available": true
+   }
+  ],
+  "default": [
+   {
+    "rep": 1,
+    "load_s": 1.546,
+    "ttft_ms": 118.84,
+    "ms_per_tok": 28.169,
+    "total_s": 5.724,
+    "prompt_tokens": 16,
+    "gen_tokens": 200,
+    "max_rss_b": 1040596992,
+    "mlx_peak_gb": 0.479,
+    "mlx_active_gb_end": 0.424,
+    "tps_reported": 35.76,
+    "loadavg_before": [
+     6.38,
+     6.43,
+     4.2
+    ],
+    "dev_device_name": "Apple M1",
+    "dev_architecture": "applegpu_g13g",
+    "dev_max_recommended_working_set_size": 12713115648,
+    "mx_device": "Device(gpu, 0)",
+    "mlx_metal_is_available": true
+   }
+  ]
+ },
+ "mlx_cli": [
+  {
+   "err_real_s": 7.77,
+   "max_rss_b": 1039826944,
+   "peak_memory_gb": 0.467,
+   "prompt": "6 tokens, 38.113 tokens-per-sec",
+   "generation": "200 tokens, 39.592 tokens-per-sec",
+   "ms_per_tok": 25.26
+  },
+  {
+   "err_real_s": 9.93,
+   "max_rss_b": 806977536,
+   "peak_memory_gb": 0.467,
+   "prompt": "6 tokens, 19.112 tokens-per-sec",
+   "generation": "200 tokens, 34.521 tokens-per-sec",
+   "ms_per_tok": 28.97
+  }
+ ],
+ "embed": {
+  "embeddinggemma-2|short|metal": {
+   "n": 3,
+   "tokens": 21.0,
+   "wall_s": [
+    1.18,
+    1.285,
+    1.264
+   ],
+   "wall_median_s": 1.264,
+   "overhead_min_s": 1.194,
+   "encode_median_s": 0.07,
+   "encode_vals": [
+    -0.014,
+    0.091,
+    0.07
+   ],
+   "max_rss_mib": 775.4,
+   "dim": 768
+  },
+  "embeddinggemma-2|short|cpu": {
+   "n": 3,
+   "tokens": 21.0,
+   "wall_s": [
+    1.236,
+    1.342,
+    1.228
+   ],
+   "wall_median_s": 1.236,
+   "overhead_min_s": 1.277,
+   "encode_median_s": -0.041,
+   "encode_vals": [
+    -0.041,
+    0.065,
+    -0.049
+   ],
+   "max_rss_mib": 905.5,
+   "dim": 768
+  },
+  "embeddinggemma-2|long|metal": {
+   "n": 3,
+   "tokens": 794.0,
+   "wall_s": [
+    1.768,
+    2.354,
+    2.258
+   ],
+   "wall_median_s": 2.258,
+   "overhead_min_s": 1.194,
+   "encode_median_s": 1.064,
+   "encode_vals": [
+    0.574,
+    1.16,
+    1.064
+   ],
+   "max_rss_mib": 787.2,
+   "dim": 768
+  },
+  "embeddinggemma-2|long|cpu": {
+   "n": 3,
+   "tokens": 794.0,
+   "wall_s": [
+    3.828,
+    4.128,
+    3.592
+   ],
+   "wall_median_s": 3.828,
+   "overhead_min_s": 1.277,
+   "encode_median_s": 2.551,
+   "encode_vals": [
+    2.551,
+    2.851,
+    2.315
+   ],
+   "max_rss_mib": 1025.7,
+   "dim": 768
+  }
+ },
+ "embed_qwen_as_embedder": [
+  {
+   "ngl": 999,
+   "doc": "min",
+   "wall_s": 3.936,
+   "tokens": 1.0,
+   "max_rss_b": 5856968704.0,
+   "rc": 0,
+   "dim": 7
+  },
+  {
+   "ngl": 0,
+   "doc": "min",
+   "wall_s": 4.966,
+   "tokens": 1.0,
+   "max_rss_b": 5727682560.0,
+   "rc": 0,
+   "dim": 7
+  },
+  {
+   "ngl": 999,
+   "doc": "short",
+   "wall_s": 3.994,
+   "tokens": 19.0,
+   "max_rss_b": 6033801216.0,
+   "rc": 0,
+   "dim": 169
+  },
+  {
+   "ngl": 0,
+   "doc": "short",
+   "wall_s": 2.783,
+   "tokens": 19.0,
+   "max_rss_b": 6716178432.0,
+   "rc": 0,
+   "dim": 169
+  },
+  {
+   "ngl": 999,
+   "doc": "long",
+   "wall_s": 3.864,
+   "tokens": 793.0,
+   "max_rss_b": 6733348864.0,
+   "rc": 0,
+   "dim": 4096
+  },
+  {
+   "ngl": 0,
+   "doc": "long",
+   "wall_s": 10.787,
+   "tokens": 793.0,
+   "max_rss_b": 7313817600.0,
+   "rc": 0,
+   "dim": 4096
+  }
+ ],
+ "embed_cosine": {
+  "short": {
+   "dim": 768,
+   "cosine_metal_vs_cpu": 0.999914,
+   "abs_diff_max": 0.001556
+  },
+  "long": {
+   "dim": 768,
+   "cosine_metal_vs_cpu": 0.999924,
+   "abs_diff_max": 0.001703
+  }
+ },
+ "torch": {
+  "torch": "2.16.0",
+  "mps_built": true,
+  "mps_available": true,
+  "loadavg": [
+   3.15,
+   4.0,
+   4.05
+  ],
+  "results": [
+   {
+    "device": "cpu",
+    "dtype": "fp32",
+    "n": 2048,
+    "setup_s": 0.0911,
+    "first_call_s": 0.0243,
+    "median_s": 0.02292,
+    "min_s": 0.02165,
+    "gflops_median": 749.5,
+    "gflops_min": 793.3,
+    "mps_alloc_mb": null
+   },
+   {
+    "device": "mps",
+    "dtype": "fp32",
+    "n": 2048,
+    "setup_s": 0.2154,
+    "first_call_s": 0.2065,
+    "median_s": 0.04948,
+    "min_s": 0.02499,
+    "gflops_median": 347.2,
+    "gflops_min": 687.4,
+    "mps_alloc_mb": 50.3
+   },
+   {
+    "device": "mps",
+    "dtype": "fp16",
+    "n": 2048,
+    "setup_s": 0.7553,
+    "first_call_s": 0.2691,
+    "median_s": 0.03045,
+    "min_s": 0.02216,
+    "gflops_median": 564.2,
+    "gflops_min": 775.2,
+    "mps_alloc_mb": 25.2
+   }
+  ],
+  "max_rss_b": 455901184
+ },
+ "siblings_snapshot": [
+  "55180  33.8 1577984 /opt/homebrew/bin/llama-server"
+ ],
+ "loadavg_1min_observed": {
+  "min": 3.74,
+  "max": 16.79,
+  "median": 5.78
+ },
+ "llamabench_md": [
+  "| model                          |       size |     params | backend    | threads |            test |                  t/s |",
+  "| ------------------------------ | ---------: | ---------: | ---------- | ------: | --------------: | -------------------: |",
+  "| qwen35 0.8B Q4_K - Medium      | 497.39 MiB |   752.39 M | BLAS,MTL   |       4 |             pp6 |        82.52 \u00b1 22.88 |",
+  "| qwen35 0.8B Q4_K - Medium      | 497.39 MiB |   752.39 M | BLAS,MTL   |       4 |           tg200 |         21.31 \u00b1 0.41 |",
+  "| qwen35 0.8B Q4_K - Medium      | 497.39 MiB |   752.39 M | BLAS,MTL   |       4 |             pp6 |        95.76 \u00b1 13.42 |",
+  "| qwen35 0.8B Q4_K - Medium      | 497.39 MiB |   752.39 M | BLAS,MTL   |       4 |           tg200 |         28.33 \u00b1 0.78 |",
+  "",
+  "build: 7b923e60a (13368)"
+ ],
+ "ioreg_device_util_line": ",\"Alloc system memory\"=5963251712,\"Tiler Utilization %\"=98,\"recoveryCount\"=0,\"lastRecoveryTime\"=0,\"Renderer Utilization %\"=98,\"TiledSceneBytes\"=557056,\"Device Utilization %\"=99,\"SplitSceneCount\"=0,\"Allocated PB Size\"=22937600,\"In use system memory\"=5221433344}"
+}

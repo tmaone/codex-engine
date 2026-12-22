@@ -1,0 +1,12 @@
+{
+ "short": {
+  "dim": 768,
+  "cosine_metal_vs_cpu": 0.999914,
+  "abs_diff_max": 0.001556
+ },
+ "long": {
+  "dim": 768,
+  "cosine_metal_vs_cpu": 0.999924,
+  "abs_diff_max": 0.001703
+ }
+}

@@ -1,0 +1,128 @@
+{
+ "if_compact_0.8B": {
+  "truncated_ids": [
+   "P2-030",
+   "P2-031",
+   "P2-061",
+   "P2-121",
+   "P2-135"
+  ],
+  "objects_per_frame": {
+   "1": 5,
+   "8": 175,
+   "2": 13,
+   "None": 5,
+   "4": 1,
+   "3": 1
+  },
+  "frames_at_objects_maxItems_8": 175,
+  "truncated_tails": {
+   "P2-030": "s/*.tmp\",\"/home/Documents/reports/*.tmp\",\"/home/Documents/re",
+   "P2-031": "ORTS/REPORTS/REPORTS/REPORTS/\",\"~/Documents/reports/REPORTS/",
+   "P2-061": "26/2026/2026/2026/2026/2026/2026/2026/2026/2026/2026/2026/20",
+   "P2-121": "ly the changes.\",\"Purge the *.jpg cache from ~/Pictures/2026",
+   "P2-135": "ts/reports/*.jpg\",\"candidates\":[\"/Documents/reports/*.jpg\",\""
+  }
+ },
+ "if_tight_0.8B": {
+  "roles": {
+   "destination": 375,
+   "success": 16,
+   "constraints": 5
+  },
+  "candidate_counts": {
+   "1": 191,
+   "2": 183,
+   "0": 22
+  },
+  "empty_literals": 7,
+  "objects_per_frame": {
+   "1": 4,
+   "2": 196
+  }
+ },
+ "if_flat_0.8B": {
+  "all_null_frames": [],
+  "constraint_fp": [
+   38,
+   39
+  ],
+  "constraint_missed": [
+   11,
+   161
+  ],
+  "string_values": 741,
+  "exact_prompt_substrings": 581,
+  "substring_pct": 78.4
+ },
+ "if_flat_2B": {
+  "all_null_frames": [
+   {
+    "id": "P2-010",
+    "intent": "install"
+   },
+   {
+    "id": "P2-019",
+    "intent": "install"
+   },
+   {
+    "id": "P2-055",
+    "intent": "install"
+   },
+   {
+    "id": "P2-078",
+    "intent": "install"
+   },
+   {
+    "id": "P2-123",
+    "intent": "install"
+   },
+   {
+    "id": "P2-153",
+    "intent": "install"
+   },
+   {
+    "id": "P2-172",
+    "intent": "install"
+   },
+   {
+    "id": "P2-184",
+    "intent": "install"
+   }
+  ],
+  "constraint_fp": [
+   0,
+   39
+  ],
+  "constraint_missed": [
+   100,
+   161
+  ],
+  "string_values": 541,
+  "exact_prompt_substrings": 388,
+  "substring_pct": 71.7
+ },
+ "if_flat_4B": {
+  "all_null_frames": [
+   {
+    "id": "P2-055",
+    "intent": "install"
+   },
+   {
+    "id": "P2-061",
+    "intent": "verify"
+   }
+  ],
+  "constraint_fp": [
+   0,
+   39
+  ],
+  "constraint_missed": [
+   32,
+   161
+  ],
+  "string_values": 617,
+  "exact_prompt_substrings": 573,
+  "substring_pct": 92.9
+ }
+}

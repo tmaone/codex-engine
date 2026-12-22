@@ -91,6 +91,6 @@ the integration happens in the reports and in `2-10` §17–§18 once all have l
 | P3 | R-IMPL-1 | `ort` embedder and reranker RSS + latency, CPU vs CoreML; tier-sum re-check | **done** — `closeout/P3-ort-embeddings.md` |
 | P4 | R-IMPL-11, R-IMPL-10 | Linux cells: `SO_PEERPIDFD`, inotify, cgroup v2, ext4/xfs `FICLONE`/`RWF_ATOMIC`, fsync, NFS lock, `dm-flakey`, Alpine/musl | **done** — `closeout/P4-linux-cells.md` |
 | P5 | R-IMPL-10 | process-crash (SIGKILL) atomicity of the §24.5 sequence | **done** — 0 partial in 1,600 kills — `closeout/P5-crashsim.md` |
-| P6 | R-IMPL-9 | LoRA n ≥ 200 eval; GGUF round-trip in llama.cpp | running |
-| P7 | R-IMPL-3, R-IMPL-1 | M1 acceleration survey: llama.cpp Metal vs CPU, MLX, ORT/CoreML, PyTorch MPS | running |
-| P8 | R-IMPL-2, R-IMPL-4 | gate-chase: compact-whitespace + reduced-bounds IntentFrame grammar, full 200 census | running |
+| P6 | R-IMPL-9 | LoRA n = 200 eval; GGUF round-trip | **done** — `closeout/P6-lora-scaleup.md` (21→180/200; GGUF on unmerged bases) |
+| P7 | R-IMPL-3, R-IMPL-1 | M1 acceleration survey | **done** — `closeout/P7-m1-acceleration.md` |
+| P8 | R-IMPL-2, R-IMPL-4 | gate-chase | **done** — `closeout/P8-gate-chase.md` (200/200 with bounded grammar) |

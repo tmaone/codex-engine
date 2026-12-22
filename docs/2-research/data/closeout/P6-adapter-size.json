@@ -1,0 +1,70 @@
+{
+  "adapter_dir": "adapters",
+  "files": {
+    "0000150_adapters.safetensors": 28891680,
+    "adapter_config.json": 987,
+    "adapters.safetensors": 28891680
+  },
+  "total_bytes": 57784347,
+  "adapter_config": {
+    "adapter_path": "adapters",
+    "batch_size": 1,
+    "clear_cache_threshold": 0,
+    "config": "cfg/P6-lora.yaml",
+    "data": "data",
+    "fine_tune_type": "lora",
+    "grad_accumulation_steps": 1,
+    "grad_checkpoint": true,
+    "iters": 600,
+    "learning_rate": 0.0001,
+    "lora_parameters": {
+      "rank": 16,
+      "dropout": 0.0,
+      "scale": 2.0
+    },
+    "lr_schedule": null,
+    "mask_prompt": true,
+    "max_seq_length": 384,
+    "model": "mlx-community/Qwen3.5-0.8B-4bit",
+    "num_layers": 16,
+    "optimizer": "adamw",
+    "optimizer_config": {
+      "adam": {},
+      "adamw": {},
+      "muon": {},
+      "sgd": {},
+      "adafactor": {}
+    },
+    "project_name": null,
+    "report_to": null,
+    "resume_adapter_file": null,
+    "save_every": 150,
+    "seed": 77112231,
+    "steps_per_eval": 150,
+    "steps_per_report": 25,
+    "test": false,
+    "test_batches": 500,
+    "train": true,
+    "trust_remote_code": false,
+    "val_batches": 5
+  },
+  "tensor_count": 248,
+  "trainable_parameters_saved": 7215104,
+  "dtypes": [
+    "F32"
+  ],
+  "example_shapes": {
+    "language_model.model.layers.10.linear_attn.in_proj_a.lora_a": [
+      1024,
+      16
+    ],
+    "language_model.model.layers.10.linear_attn.in_proj_a.lora_b": [
+      16,
+      16
+    ],
+    "language_model.model.layers.10.linear_attn.in_proj_b.lora_a": [
+      1024,
+      16
+    ]
+  }
+}

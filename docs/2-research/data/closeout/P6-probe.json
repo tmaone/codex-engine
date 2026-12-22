@@ -1,0 +1,772 @@
+{
+ "probe": "P6 \u2014 R-IMPL-9 scale-up (n=200 paired eval) and the GGUF round-trip",
+ "host": {
+  "os": "macOS 27.3.1 arm64",
+  "cpu": "Apple M1",
+  "ram_gb": 16,
+  "mlx_venv": "/Users/mds/.hermes/cache/scratch/codex-research-R9/.venv (mlx-lm 0.32.2, mlx 0.33.0, CPython 3.12.16)",
+  "llama_cpp_cli": "1.2.0 build 13368 commit 7b923e60a (/opt/homebrew/bin)",
+  "llama_cpp_cloned": "ggml-org/llama.cpp HEAD cbe12fc (2026-12-22) + worktree at 7b923e60a",
+  "load_1min_training": {
+   "min": 2.36,
+   "median": 3.44,
+   "max": 5.57,
+   "n": 69
+  },
+  "load_1min_llama_eval": [
+   2.2,
+   2.8
+  ]
+ },
+ "dataset": {
+  "seed": 77112231,
+  "source_generator": "P2-src/P2-dataset.py (copied, seed/N parameterized)",
+  "eval_set": "P2-dataset.jsonl",
+  "n_eval": 200,
+  "train": {
+   "n": 1500,
+   "templates": {
+    "T1": 96,
+    "T10": 96,
+    "T11": 96,
+    "T12": 96,
+    "T13": 96,
+    "T14": 96,
+    "T15": 96,
+    "T16": 96,
+    "T2": 96,
+    "T3": 96,
+    "T4": 96,
+    "T5": 96,
+    "T6": 96,
+    "T7": 96,
+    "T8": 60,
+    "T9": 96
+   },
+   "intent": {
+    "copy": 192,
+    "enumerate": 288,
+    "import": 192,
+    "install": 60,
+    "move": 288,
+    "transform": 96,
+    "trash": 192,
+    "verify": 192
+   }
+  },
+  "valid": {
+   "n": 150,
+   "templates": {
+    "T1": 10,
+    "T10": 10,
+    "T11": 10,
+    "T12": 10,
+    "T13": 10,
+    "T14": 10,
+    "T15": 10,
+    "T16": 10,
+    "T2": 10,
+    "T3": 10,
+    "T4": 10,
+    "T5": 10,
+    "T6": 10,
+    "T7": 10,
+    "T9": 10
+   },
+   "intent": {
+    "copy": 20,
+    "enumerate": 30,
+    "import": 20,
+    "move": 30,
+    "transform": 10,
+    "trash": 20,
+    "verify": 20
+   }
+  },
+  "overlap_prompt_strings_train_eval": 0,
+  "overlap_prompt_strings_valid_eval": 0,
+  "overlap_train_valid": 0,
+  "system_prompt": "Translate the file-operation request into one FileTask JSON object; reply with JSON only.\nSchema: {\"intent\":\"enumerate|move|copy|transform|trash|verify|import|install\",\"source\":string,\"destination\":string|null,\"pattern\":string,\"mode\":\"dry-run|apply|check\",\"ckey\":\"by|chunk|format|since|until\"|null,\"cvalue\":string|null,\"limit\":integer|null}\nsource = directory read from; destination = directory written, moved, copied, transformed, imported or archived into (null if none); in a Restore request source is restored into and destination is restored from. pattern = glob. mode: \"Dry run only.\" -> dry-run, \"Check only, do not modify anything.\" -> check, otherwise apply. constraint phrase: \"sorted by X\" -> by/X; \"in chunks of N\" -> chunk/N; \"converted to X\", \"rendered as X\" or \"emitted as X\" -> format/X; \"changed since D\" -> since/D; \"changed until D\" -> until/D; no phrase -> null/null. limit = N in \"Limit to at most N files.\", else null.",
+  "template_note": "T8 text contains no {pattern}; its gold pattern is drawn independently (unobservable slot, ceiling (200-#T8)/200 on exact match)"
+ },
+ "training": {
+  "config": "model: mlx-community/Qwen3.5-0.8B-4bit\ntrain: true\nfine_tune_type: lora\noptimizer: adamw\ndata: data\nseed: 77112231\nnum_layers: 16\nbatch_size: 1\niters: 600\nval_batches: 5\nlearning_rate: 1.0e-4\nsteps_per_report: 25\nsteps_per_eval: 150\nadapter_path: adapters\nsave_every: 150\ntest: false\nmax_seq_length: 384\nmask_prompt: true\ngrad_checkpoint: true\nlora_parameters:\n  rank: 16\n  dropout: 0.0\n  scale: 2.0\n",
+  "wall_secs": 1832.98,
+  "iters_completed": "150 (+~10 before SIGTERM); adapter = step-150 save",
+  "samples_seen": 150,
+  "epochs_of_train_set": 0.1,
+  "secs_per_iter": 11.9,
+  "ru_maxrss_bytes": 2361688064,
+  "peak_memory_footprint_bytes": 7070781016,
+  "val_loss": {
+   "iter1": 0.559,
+   "iter150": 0.001
+  },
+  "train_loss": {
+   "25": 0.226,
+   "50": 0.109,
+   "75": 0.064,
+   "100": 0.017,
+   "125": 0.012,
+   "150": 0.021
+  },
+  "batch2_probe": "RuntimeError [METAL] Command buffer execution failed: Insufficient Memory; footprint 8.54 GB",
+  "adapter": {
+   "dir": "/Users/mds/.hermes/cache/scratch/closeout-P6/adapters",
+   "files": {
+    "0000150_adapters.safetensors": 28891680,
+    "adapters.safetensors": 28891680,
+    "adapter_config.json": 987
+   },
+   "safetensors_sha256": "8403a4abfdd133fe72d033cc19d912a6ac68cfb7071815b2e7b44099f85b8a10",
+   "trainable_params": 7215104,
+   "trainable_pct": 0.959,
+   "pairs": 124,
+   "dtype": "F32",
+   "layers": "8-23",
+   "r": 16,
+   "scale": 2.0,
+   "targets_repr": [
+    "linear_attn.{in_proj_a,in_proj_b,in_proj_qkv,in_proj_z,out_proj}",
+    "self_attn.{q,k,v,o}_proj (full-attention layers)",
+    "mlp.{gate,up,down}_proj"
+   ]
+  }
+ },
+ "mlx_eval": {
+  "base_nothink": {
+   "model": "mlx-community/Qwen3.5-0.8B-4bit",
+   "adapter": null,
+   "thinking": "false",
+   "n": 200,
+   "exact": 21,
+   "valid": 200,
+   "field_accuracy": {
+    "intent": 0.54,
+    "source": 0.71,
+    "destination": 0.55,
+    "pattern": 0.915,
+    "mode": 0.905,
+    "ckey": 0.405,
+    "cvalue": 0.635,
+    "limit": 0.94
+   },
+   "field_accuracy_nonnull": {
+    "intent": {
+     "n": 200,
+     "acc": 0.54
+    },
+    "source": {
+     "n": 200,
+     "acc": 0.71
+    },
+    "destination": {
+     "n": 101,
+     "acc": 0.7426
+    },
+    "pattern": {
+     "n": 200,
+     "acc": 0.915
+    },
+    "mode": {
+     "n": 200,
+     "acc": 0.905
+    },
+    "ckey": {
+     "n": 161,
+     "acc": 0.323
+    },
+    "cvalue": {
+     "n": 161,
+     "acc": 0.6087
+    },
+    "limit": {
+     "n": 44,
+     "acc": 1.0
+    }
+   },
+   "median_secs": 1.98,
+   "elapsed_s": 390.7
+  },
+  "adapted_nothink": {
+   "model": "mlx-community/Qwen3.5-0.8B-4bit",
+   "adapter": "adapters",
+   "thinking": "false",
+   "n": 200,
+   "exact": 180,
+   "valid": 200,
+   "field_accuracy": {
+    "intent": 1.0,
+    "source": 0.955,
+    "destination": 0.98,
+    "pattern": 0.945,
+    "mode": 1.0,
+    "ckey": 1.0,
+    "cvalue": 1.0,
+    "limit": 1.0
+   },
+   "field_accuracy_nonnull": {
+    "intent": {
+     "n": 200,
+     "acc": 1.0
+    },
+    "source": {
+     "n": 200,
+     "acc": 0.955
+    },
+    "destination": {
+     "n": 101,
+     "acc": 0.9604
+    },
+    "pattern": {
+     "n": 200,
+     "acc": 0.945
+    },
+    "mode": {
+     "n": 200,
+     "acc": 1.0
+    },
+    "ckey": {
+     "n": 161,
+     "acc": 1.0
+    },
+    "cvalue": {
+     "n": 161,
+     "acc": 1.0
+    },
+    "limit": {
+     "n": 44,
+     "acc": 1.0
+    }
+   },
+   "median_secs": 1.72,
+   "elapsed_s": 337.1
+  },
+  "analysis": {
+   "n": 200,
+   "base": "/Users/mds/.hermes/cache/scratch/closeout-P6/eval-base-nothink.json",
+   "adapted": "/Users/mds/.hermes/cache/scratch/closeout-P6/eval-adapted-nothink.json",
+   "exact": {
+    "base": 21,
+    "adapted": 180,
+    "base_rate": 0.105,
+    "adapted_rate": 0.9,
+    "delta_pp": 79.5
+   },
+   "valid": {
+    "base": 200,
+    "adapted": 200
+   },
+   "paired": {
+    "both": 21,
+    "base_only": 0,
+    "adapted_only": 159,
+    "neither": 20,
+    "mcnemar_exact_p": 0.0
+   },
+   "bootstrap_ci95": {
+    "adapted": [
+     0.855,
+     0.94
+    ],
+    "base": [
+     0.065,
+     0.15
+    ],
+    "delta": [
+     0.74,
+     0.85
+    ]
+   },
+   "field_accuracy": {
+    "intent": {
+     "base_all": 0.54,
+     "adapted_all": 1.0,
+     "delta_all": 0.46,
+     "n_nonnull": 200,
+     "base_nonnull": 0.54,
+     "adapted_nonnull": 1.0,
+     "delta_nonnull": 0.46
+    },
+    "source": {
+     "base_all": 0.71,
+     "adapted_all": 0.955,
+     "delta_all": 0.245,
+     "n_nonnull": 200,
+     "base_nonnull": 0.71,
+     "adapted_nonnull": 0.955,
+     "delta_nonnull": 0.245
+    },
+    "destination": {
+     "base_all": 0.55,
+     "adapted_all": 0.98,
+     "delta_all": 0.43,
+     "n_nonnull": 101,
+     "base_nonnull": 0.7426,
+     "adapted_nonnull": 0.9604,
+     "delta_nonnull": 0.2178
+    },
+    "pattern": {
+     "base_all": 0.915,
+     "adapted_all": 0.945,
+     "delta_all": 0.03,
+     "n_nonnull": 200,
+     "base_nonnull": 0.915,
+     "adapted_nonnull": 0.945,
+     "delta_nonnull": 0.03
+    },
+    "mode": {
+     "base_all": 0.905,
+     "adapted_all": 1.0,
+     "delta_all": 0.095,
+     "n_nonnull": 200,
+     "base_nonnull": 0.905,
+     "adapted_nonnull": 1.0,
+     "delta_nonnull": 0.095
+    },
+    "ckey": {
+     "base_all": 0.405,
+     "adapted_all": 1.0,
+     "delta_all": 0.595,
+     "n_nonnull": 161,
+     "base_nonnull": 0.323,
+     "adapted_nonnull": 1.0,
+     "delta_nonnull": 0.677
+    },
+    "cvalue": {
+     "base_all": 0.635,
+     "adapted_all": 1.0,
+     "delta_all": 0.365,
+     "n_nonnull": 161,
+     "base_nonnull": 0.6087,
+     "adapted_nonnull": 1.0,
+     "delta_nonnull": 0.3913
+    },
+    "limit": {
+     "base_all": 0.94,
+     "adapted_all": 1.0,
+     "delta_all": 0.06,
+     "n_nonnull": 44,
+     "base_nonnull": 1.0,
+     "adapted_nonnull": 1.0,
+     "delta_nonnull": 0.0
+    }
+   },
+   "per_template": {
+    "T1": {
+     "n": 13,
+     "base_exact": 1,
+     "adapted_exact": 13
+    },
+    "T10": {
+     "n": 12,
+     "base_exact": 1,
+     "adapted_exact": 12
+    },
+    "T11": {
+     "n": 12,
+     "base_exact": 1,
+     "adapted_exact": 12
+    },
+    "T12": {
+     "n": 13,
+     "base_exact": 0,
+     "adapted_exact": 13
+    },
+    "T13": {
+     "n": 12,
+     "base_exact": 0,
+     "adapted_exact": 9
+    },
+    "T14": {
+     "n": 13,
+     "base_exact": 0,
+     "adapted_exact": 13
+    },
+    "T15": {
+     "n": 13,
+     "base_exact": 0,
+     "adapted_exact": 13
+    },
+    "T16": {
+     "n": 12,
+     "base_exact": 0,
+     "adapted_exact": 8
+    },
+    "T2": {
+     "n": 12,
+     "base_exact": 2,
+     "adapted_exact": 12
+    },
+    "T3": {
+     "n": 12,
+     "base_exact": 0,
+     "adapted_exact": 10
+    },
+    "T4": {
+     "n": 13,
+     "base_exact": 1,
+     "adapted_exact": 13
+    },
+    "T5": {
+     "n": 12,
+     "base_exact": 0,
+     "adapted_exact": 12
+    },
+    "T6": {
+     "n": 13,
+     "base_exact": 2,
+     "adapted_exact": 13
+    },
+    "T7": {
+     "n": 13,
+     "base_exact": 7,
+     "adapted_exact": 13
+    },
+    "T8": {
+     "n": 12,
+     "base_exact": 0,
+     "adapted_exact": 1
+    },
+    "T9": {
+     "n": 13,
+     "base_exact": 6,
+     "adapted_exact": 13
+    }
+   },
+   "observable_subset": {
+    "templates_excluded": [
+     "T8"
+    ],
+    "n": 188,
+    "base_exact": 21,
+    "adapted_exact": 179,
+    "base_rate": 0.1117,
+    "adapted_rate": 0.9521
+   }
+  }
+ },
+ "gguf": {
+  "peft_conversion": {
+   "pairs": 124,
+   "tensors": 248,
+   "adapter_model_bytes": 28893928,
+   "lora_alpha": 32.0,
+   "script": "P6-src/P6-mlx-to-peft.py"
+  },
+  "converter_1_2_0": {
+   "commit": "7b923e60a",
+   "tensors": 248,
+   "bytes": 28877696,
+   "sha256": "718c5d5430b401c8de5928ec87b540977444e67e4176a9e5cfad44303c770162",
+   "outfile": "p6-lora-120.gguf"
+  },
+  "converter_head": {
+   "commit": "cbe12fc",
+   "tensors": 248,
+   "bytes": 28877696,
+   "sha256": "718c5d5430b401c8de5928ec87b540977444e67e4176a9e5cfad44303c770162",
+   "outfile": "p6-lora.gguf"
+  },
+  "p6_adapter_1_2_0_vs_head_byte_identical": true,
+  "r9_adapter_both_converters_byte_identical": true,
+  "base_unsloth_q4km": {
+   "file": "/Users/mds/.hermes/cache/scratch/codex-research-R1/models/Qwen3.5-0.8B-Q4_K_M.gguf",
+   "bytes": 532517120,
+   "tensors": 320,
+   "names": "unmerged (attn_qkv, attn_gate, ssm_alpha, ssm_beta)"
+  },
+  "base_ggmlorg_q4_0_header": {
+   "names": "unmerged",
+   "checked": "first 16 MB range request, 2026-12-22"
+  },
+  "base_converted_today": {
+   "source": "Qwen/Qwen3.5-0.8B (BF16 1,746,942,600 B)",
+   "outfile": "base-merged-bf16.gguf",
+   "bytes": 1557660256,
+   "tensors": 299,
+   "names": "merged (attn_qkv_gate, ssm_beta_alpha)"
+  },
+  "load_unsloth_base": "ok (llama-server 1.2.0 --lora, /health ok, 200 prompts served)",
+  "load_merged_base_error": [
+   "Loading model... |\b-\b\\\b|\b/\b-\b\\\b|0.01.422.988 E llama_adapter_lora_init_from_file_ptr: failed to apply lora adapter: LoRA tensor 'blk.10.attn_gate.weight' does not exist in base model (hint: maybe wrong base model?)",
+   "0.01.423.158 E cmn  common_init_: failed to load lora adapter 'p6-lora.gguf'",
+   "0.01.423.162 E cmn  common_init_: failed to create context with model 'base-merged-bf16.gguf'",
+   "0.01.423.164 E srv    load_model: failed to create_context with model 'base-merged-bf16.gguf'",
+   "0.01.423.444 E srv  server_run_i: exiting due to model loading error",
+   "llama_server exited with code 1",
+   "\b/\b \bError: the server exited before becoming ready"
+  ],
+  "evals": {
+   "adapted_nogrammar": {
+    "tag": "adapted-nogrammar",
+    "n": 200,
+    "grammar": false,
+    "n_predict": 160,
+    "exact": 176,
+    "valid": 200,
+    "field_accuracy": {
+     "intent": 1.0,
+     "source": 0.97,
+     "destination": 0.935,
+     "pattern": 0.945,
+     "mode": 1.0,
+     "ckey": 1.0,
+     "cvalue": 1.0,
+     "limit": 1.0
+    },
+    "field_accuracy_nonnull": {
+     "intent": {
+      "n": 200,
+      "acc": 1.0
+     },
+     "source": {
+      "n": 200,
+      "acc": 0.97
+     },
+     "destination": {
+      "n": 101,
+      "acc": 0.8713
+     },
+     "pattern": {
+      "n": 200,
+      "acc": 0.945
+     },
+     "mode": {
+      "n": 200,
+      "acc": 1.0
+     },
+     "ckey": {
+      "n": 161,
+      "acc": 1.0
+     },
+     "cvalue": {
+      "n": 161,
+      "acc": 1.0
+     },
+     "limit": {
+      "n": 44,
+      "acc": 1.0
+     }
+    },
+    "median_latency_ms": 1997.2,
+    "loadavg_start_end": [
+     [
+      2.46435546875,
+      2.84033203125,
+      3.029296875
+     ],
+     [
+      2.7900390625,
+      2.5595703125,
+      2.79736328125
+     ]
+    ],
+    "elapsed_s": 387.3
+   },
+   "adapted_grammar": {
+    "tag": "adapted-grammar",
+    "n": 200,
+    "grammar": true,
+    "n_predict": 128,
+    "exact": 176,
+    "valid": 200,
+    "field_accuracy": {
+     "intent": 1.0,
+     "source": 0.97,
+     "destination": 0.935,
+     "pattern": 0.945,
+     "mode": 1.0,
+     "ckey": 1.0,
+     "cvalue": 1.0,
+     "limit": 1.0
+    },
+    "field_accuracy_nonnull": {
+     "intent": {
+      "n": 200,
+      "acc": 1.0
+     },
+     "source": {
+      "n": 200,
+      "acc": 0.97
+     },
+     "destination": {
+      "n": 101,
+      "acc": 0.8713
+     },
+     "pattern": {
+      "n": 200,
+      "acc": 0.945
+     },
+     "mode": {
+      "n": 200,
+      "acc": 1.0
+     },
+     "ckey": {
+      "n": 161,
+      "acc": 1.0
+     },
+     "cvalue": {
+      "n": 161,
+      "acc": 1.0
+     },
+     "limit": {
+      "n": 44,
+      "acc": 1.0
+     }
+    },
+    "median_latency_ms": 1215.8,
+    "loadavg_start_end": [
+     [
+      2.7900390625,
+      2.5595703125,
+      2.79736328125
+     ],
+     [
+      2.8271484375,
+      2.67236328125,
+      2.7734375
+     ]
+    ],
+    "elapsed_s": 245.8
+   },
+   "base_nogrammar": {
+    "tag": "base-nogrammar",
+    "n": 200,
+    "grammar": false,
+    "n_predict": 160,
+    "exact": 24,
+    "valid": 200,
+    "field_accuracy": {
+     "intent": 0.53,
+     "source": 0.815,
+     "destination": 0.455,
+     "pattern": 0.78,
+     "mode": 0.91,
+     "ckey": 0.46,
+     "cvalue": 0.66,
+     "limit": 0.955
+    },
+    "field_accuracy_nonnull": {
+     "intent": {
+      "n": 200,
+      "acc": 0.53
+     },
+     "source": {
+      "n": 200,
+      "acc": 0.815
+     },
+     "destination": {
+      "n": 101,
+      "acc": 0.8614
+     },
+     "pattern": {
+      "n": 200,
+      "acc": 0.78
+     },
+     "mode": {
+      "n": 200,
+      "acc": 0.91
+     },
+     "ckey": {
+      "n": 161,
+      "acc": 0.5155
+     },
+     "cvalue": {
+      "n": 161,
+      "acc": 0.764
+     },
+     "limit": {
+      "n": 44,
+      "acc": 1.0
+     }
+    },
+    "median_latency_ms": 1020.4,
+    "loadavg_start_end": [
+     [
+      1.90478515625,
+      2.3837890625,
+      2.64794921875
+     ],
+     [
+      2.78076171875,
+      2.62890625,
+      2.6923828125
+     ]
+    ],
+    "elapsed_s": 216.4
+   },
+   "base_grammar": {
+    "tag": "base-grammar",
+    "n": 200,
+    "grammar": true,
+    "n_predict": 128,
+    "exact": 25,
+    "valid": 200,
+    "field_accuracy": {
+     "intent": 0.54,
+     "source": 0.81,
+     "destination": 0.455,
+     "pattern": 0.755,
+     "mode": 0.92,
+     "ckey": 0.47,
+     "cvalue": 0.67,
+     "limit": 0.955
+    },
+    "field_accuracy_nonnull": {
+     "intent": {
+      "n": 200,
+      "acc": 0.54
+     },
+     "source": {
+      "n": 200,
+      "acc": 0.81
+     },
+     "destination": {
+      "n": 101,
+      "acc": 0.8614
+     },
+     "pattern": {
+      "n": 200,
+      "acc": 0.755
+     },
+     "mode": {
+      "n": 200,
+      "acc": 0.92
+     },
+     "ckey": {
+      "n": 161,
+      "acc": 0.5466
+     },
+     "cvalue": {
+      "n": 161,
+      "acc": 0.795
+     },
+     "limit": {
+      "n": 44,
+      "acc": 1.0
+     }
+    },
+    "median_latency_ms": 1017.8,
+    "loadavg_start_end": [
+     [
+      2.78076171875,
+      2.62890625,
+      2.6923828125
+     ],
+     [
+      2.595703125,
+      2.6416015625,
+      2.6748046875
+     ]
+    ],
+    "elapsed_s": 216.3
+   }
+  },
+  "issue_state_2026_12_22": {
+   "33843": "open (created 2026-12-05, comment 2026-12-07 still reproduces on master b13046)",
+   "33869": "open, not merged",
+   "head_code": "conversion/qwen.py::_merge_shared_input skips merge when hasattr(data,'get_lora_A_B') -> LoRA tensors keep unmerged names"
+  }
+ }
+}

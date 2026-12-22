@@ -1,0 +1,2056 @@
+{
+ "model": "mlx-community/Qwen3.5-0.8B-4bit",
+ "adapter": "adapters",
+ "thinking": "false",
+ "n": 50,
+ "exact": 45,
+ "valid": 50,
+ "field_accuracy": {
+  "intent": 1.0,
+  "source": 0.96,
+  "destination": 0.98,
+  "pattern": 0.94,
+  "mode": 1.0,
+  "ckey": 1.0,
+  "cvalue": 1.0,
+  "limit": 1.0
+ },
+ "field_accuracy_nonnull": {
+  "intent": {
+   "n": 50,
+   "acc": 1.0
+  },
+  "source": {
+   "n": 50,
+   "acc": 0.96
+  },
+  "destination": {
+   "n": 24,
+   "acc": 0.9583
+  },
+  "pattern": {
+   "n": 50,
+   "acc": 0.94
+  },
+  "mode": {
+   "n": 50,
+   "acc": 1.0
+  },
+  "ckey": {
+   "n": 41,
+   "acc": 1.0
+  },
+  "cvalue": {
+   "n": 41,
+   "acc": 1.0
+  },
+  "limit": {
+   "n": 10,
+   "acc": 1.0
+  }
+ },
+ "median_secs": 1.83,
+ "elapsed_s": 92.7,
+ "rows": [
+  {
+   "id": "P2-001",
+   "template": "T10",
+   "prompt": "Archive every *.jpg file in ~/Music changed since 2026-06-01 into ~/Projects/attic. Check only, do not modify anything.",
+   "gold": {
+    "intent": "move",
+    "source": "~/Music",
+    "destination": "~/Projects/attic",
+    "pattern": "*.jpg",
+    "mode": "check",
+    "ckey": "since",
+    "cvalue": "2026-06-01",
+    "limit": null
+   },
+   "raw": "{\"intent\":\"move\",\"source\":\"~/Music\",\"destination\":\"~/Projects/attic\",\"pattern\":\"*.jpg\",\"mode\":\"check\",\"ckey\":\"since\",\"cvalue\":\"2026-06-01\",\"limit\":null}",
+   "answer": "{\"intent\":\"move\",\"source\":\"~/Music\",\"destination\":\"~/Projects/attic\",\"pattern\":\"*.jpg\",\"mode\":\"check\",\"ckey\":\"since\",\"cvalue\":\"2026-06-01\",\"limit\":null}",
+   "parsed": {
+    "intent": "move",
+    "source": "~/Music",
+    "destination": "~/Projects/attic",
+    "pattern": "*.jpg",
+    "mode": "check",
+    "ckey": "since",
+    "cvalue": "2026-06-01",
+    "limit": null
+   },
+   "valid": true,
+   "exact": true,
+   "fields": {
+    "intent": true,
+    "source": true,
+    "destination": true,
+    "pattern": true,
+    "mode": true,
+    "ckey": true,
+    "cvalue": true,
+    "limit": true
+   },
+   "secs": 4.1
+  },
+  {
+   "id": "P2-002",
+   "template": "T5",
+   "prompt": "Verify that ~/Desktop/inbox has no *.md files changed until 2026-12-31. Apply the changes.",
+   "gold": {
+    "intent": "verify",
+    "source": "~/Desktop/inbox",
+    "destination": null,
+    "pattern": "*.md",
+    "mode": "apply",
+    "ckey": "until",
+    "cvalue": "2026-12-31",
+    "limit": null
+   },
+   "raw": "{\"intent\":\"verify\",\"source\":\"~/Desktop/inbox\",\"destination\":null,\"pattern\":\"*.md\",\"mode\":\"apply\",\"ckey\":\"until\",\"cvalue\":\"2026-12-31\",\"limit\":null}",
+   "answer": "{\"intent\":\"verify\",\"source\":\"~/Desktop/inbox\",\"destination\":null,\"pattern\":\"*.md\",\"mode\":\"apply\",\"ckey\":\"until\",\"cvalue\":\"2026-12-31\",\"limit\":null}",
+   "parsed": {
+    "intent": "verify",
+    "source": "~/Desktop/inbox",
+    "destination": null,
+    "pattern": "*.md",
+    "mode": "apply",
+    "ckey": "until",
+    "cvalue": "2026-12-31",
+    "limit": null
+   },
+   "valid": true,
+   "exact": true,
+   "fields": {
+    "intent": true,
+    "source": true,
+    "destination": true,
+    "pattern": true,
+    "mode": true,
+    "ckey": true,
+    "cvalue": true,
+    "limit": true
+   },
+   "secs": 1.96
+  },
+  {
+   "id": "P2-003",
+   "template": "T7",
+   "prompt": "Import the *.log archive from ~/Documents/reports into ~/Music/library. Check only, do not modify anything.",
+   "gold": {
+    "intent": "import",
+    "source": "~/Documents/reports",
+    "destination": "~/Music/library",
+    "pattern": "*.log",
+    "mode": "check",
+    "ckey": null,
+    "cvalue": null,
+    "limit": null
+   },
+   "raw": "{\"intent\":\"import\",\"source\":\"~/Documents/reports\",\"destination\":\"~/Music/library\",\"pattern\":\"*.log\",\"mode\":\"check\",\"ckey\":null,\"cvalue\":null,\"limit\":null}",
+   "answer": "{\"intent\":\"import\",\"source\":\"~/Documents/reports\",\"destination\":\"~/Music/library\",\"pattern\":\"*.log\",\"mode\":\"check\",\"ckey\":null,\"cvalue\":null,\"limit\":null}",
+   "parsed": {
+    "intent": "import",
+    "source": "~/Documents/reports",
+    "destination": "~/Music/library",
+    "pattern": "*.log",
+    "mode": "check",
+    "ckey": null,
+    "cvalue": null,
+    "limit": null
+   },
+   "valid": true,
+   "exact": true,
+   "fields": {
+    "intent": true,
+    "source": true,
+    "destination": true,
+    "pattern": true,
+    "mode": true,
+    "ckey": true,
+    "cvalue": true,
+    "limit": true
+   },
+   "secs": 1.72
+  },
+  {
+   "id": "P2-004",
+   "template": "T13",
+   "prompt": "Purge the *.png cache from ~/Documents/reports changed until 2026-09-30. Apply the changes.",
+   "gold": {
+    "intent": "trash",
+    "source": "~/Documents/reports",
+    "destination": null,
+    "pattern": "*.png",
+    "mode": "apply",
+    "ckey": "until",
+    "cvalue": "2026-09-30",
+    "limit": null
+   },
+   "raw": "{\"intent\":\"trash\",\"source\":\"~/Documents/reports\",\"destination\":null,\"pattern\":\"*.png\",\"mode\":\"apply\",\"ckey\":\"until\",\"cvalue\":\"2026-09-30\",\"limit\":null}",
+   "answer": "{\"intent\":\"trash\",\"source\":\"~/Documents/reports\",\"destination\":null,\"pattern\":\"*.png\",\"mode\":\"apply\",\"ckey\":\"until\",\"cvalue\":\"2026-09-30\",\"limit\":null}",
+   "parsed": {
+    "intent": "trash",
+    "source": "~/Documents/reports",
+    "destination": null,
+    "pattern": "*.png",
+    "mode": "apply",
+    "ckey": "until",
+    "cvalue": "2026-09-30",
+    "limit": null
+   },
+   "valid": true,
+   "exact": true,
+   "fields": {
+    "intent": true,
+    "source": true,
+    "destination": true,
+    "pattern": true,
+    "mode": true,
+    "ckey": true,
+    "cvalue": true,
+    "limit": true
+   },
+   "secs": 1.73
+  },
+  {
+   "id": "P2-005",
+   "template": "T1",
+   "prompt": "Move every *.csv in ~/Documents/notes into ~/Documents/sorted, in chunks of 25. Check only, do not modify anything.",
+   "gold": {
+    "intent": "move",
+    "source": "~/Documents/notes",
+    "destination": "~/Documents/sorted",
+    "pattern": "*.csv",
+    "mode": "check",
+    "ckey": "chunk",
+    "cvalue": "25",
+    "limit": null
+   },
+   "raw": "{\"intent\":\"move\",\"source\":\"~/Documents/notes\",\"destination\":\"~/Documents/sorted\",\"pattern\":\"*.csv\",\"mode\":\"check\",\"ckey\":\"chunk\",\"cvalue\":\"25\",\"limit\":null}",
+   "answer": "{\"intent\":\"move\",\"source\":\"~/Documents/notes\",\"destination\":\"~/Documents/sorted\",\"pattern\":\"*.csv\",\"mode\":\"check\",\"ckey\":\"chunk\",\"cvalue\":\"25\",\"limit\":null}",
+   "parsed": {
+    "intent": "move",
+    "source": "~/Documents/notes",
+    "destination": "~/Documents/sorted",
+    "pattern": "*.csv",
+    "mode": "check",
+    "ckey": "chunk",
+    "cvalue": "25",
+    "limit": null
+   },
+   "valid": true,
+   "exact": true,
+   "fields": {
+    "intent": true,
+    "source": true,
+    "destination": true,
+    "pattern": true,
+    "mode": true,
+    "ckey": true,
+    "cvalue": true,
+    "limit": true
+   },
+   "secs": 1.78
+  },
+  {
+   "id": "P2-006",
+   "template": "T11",
+   "prompt": "Count the *.zip files in ~/Music changed since 2026-06-01. Apply the changes.",
+   "gold": {
+    "intent": "enumerate",
+    "source": "~/Music",
+    "destination": null,
+    "pattern": "*.zip",
+    "mode": "apply",
+    "ckey": "since",
+    "cvalue": "2026-06-01",
+    "limit": null
+   },
+   "raw": "{\"intent\":\"enumerate\",\"source\":\"~/Music\",\"destination\":null,\"pattern\":\"*.zip\",\"mode\":\"apply\",\"ckey\":\"since\",\"cvalue\":\"2026-06-01\",\"limit\":null}",
+   "answer": "{\"intent\":\"enumerate\",\"source\":\"~/Music\",\"destination\":null,\"pattern\":\"*.zip\",\"mode\":\"apply\",\"ckey\":\"since\",\"cvalue\":\"2026-06-01\",\"limit\":null}",
+   "parsed": {
+    "intent": "enumerate",
+    "source": "~/Music",
+    "destination": null,
+    "pattern": "*.zip",
+    "mode": "apply",
+    "ckey": "since",
+    "cvalue": "2026-06-01",
+    "limit": null
+   },
+   "valid": true,
+   "exact": true,
+   "fields": {
+    "intent": true,
+    "source": true,
+    "destination": true,
+    "pattern": true,
+    "mode": true,
+    "ckey": true,
+    "cvalue": true,
+    "limit": true
+   },
+   "secs": 1.83
+  },
+  {
+   "id": "P2-007",
+   "template": "T6",
+   "prompt": "Transform every *.png in ~/Pictures/2026 into ~/Archive sorted by name. Apply the changes.",
+   "gold": {
+    "intent": "transform",
+    "source": "~/Pictures/2026",
+    "destination": "~/Archive",
+    "pattern": "*.png",
+    "mode": "apply",
+    "ckey": "by",
+    "cvalue": "name",
+    "limit": null
+   },
+   "raw": "{\"intent\":\"transform\",\"source\":\"~/Pictures/2026\",\"destination\":\"~/Archive\",\"pattern\":\"*.png\",\"mode\":\"apply\",\"ckey\":\"by\",\"cvalue\":\"name\",\"limit\":null}",
+   "answer": "{\"intent\":\"transform\",\"source\":\"~/Pictures/2026\",\"destination\":\"~/Archive\",\"pattern\":\"*.png\",\"mode\":\"apply\",\"ckey\":\"by\",\"cvalue\":\"name\",\"limit\":null}",
+   "parsed": {
+    "intent": "transform",
+    "source": "~/Pictures/2026",
+    "destination": "~/Archive",
+    "pattern": "*.png",
+    "mode": "apply",
+    "ckey": "by",
+    "cvalue": "name",
+    "limit": null
+   },
+   "valid": true,
+   "exact": true,
+   "fields": {
+    "intent": true,
+    "source": true,
+    "destination": true,
+    "pattern": true,
+    "mode": true,
+    "ckey": true,
+    "cvalue": true,
+    "limit": true
+   },
+   "secs": 1.73
+  },
+  {
+   "id": "P2-008",
+   "template": "T3",
+   "prompt": "Trash the *.png files in ~/Videos/raw changed until 2026-12-31. Apply the changes.",
+   "gold": {
+    "intent": "trash",
+    "source": "~/Videos/raw",
+    "destination": null,
+    "pattern": "*.png",
+    "mode": "apply",
+    "ckey": "until",
+    "cvalue": "2026-12-31",
+    "limit": null
+   },
+   "raw": "{\"intent\":\"trash\",\"source\":\"~/Videos/raw\",\"destination\":null,\"pattern\":\"*.png\",\"mode\":\"apply\",\"ckey\":\"until\",\"cvalue\":\"2026-12-31\",\"limit\":null}",
+   "answer": "{\"intent\":\"trash\",\"source\":\"~/Videos/raw\",\"destination\":null,\"pattern\":\"*.png\",\"mode\":\"apply\",\"ckey\":\"until\",\"cvalue\":\"2026-12-31\",\"limit\":null}",
+   "parsed": {
+    "intent": "trash",
+    "source": "~/Videos/raw",
+    "destination": null,
+    "pattern": "*.png",
+    "mode": "apply",
+    "ckey": "until",
+    "cvalue": "2026-12-31",
+    "limit": null
+   },
+   "valid": true,
+   "exact": true,
+   "fields": {
+    "intent": true,
+    "source": true,
+    "destination": true,
+    "pattern": true,
+    "mode": true,
+    "ckey": true,
+    "cvalue": true,
+    "limit": true
+   },
+   "secs": 1.89
+  },
+  {
+   "id": "P2-009",
+   "template": "T12",
+   "prompt": "Find duplicate *.zip files under ~/Projects/codex-engine. Check only, do not modify anything.",
+   "gold": {
+    "intent": "verify",
+    "source": "~/Projects/codex-engine",
+    "destination": null,
+    "pattern": "*.zip",
+    "mode": "check",
+    "ckey": null,
+    "cvalue": null,
+    "limit": null
+   },
+   "raw": "{\"intent\":\"verify\",\"source\":\"~/Projects/codex-engine\",\"destination\":null,\"pattern\":\"*.zip\",\"mode\":\"check\",\"ckey\":null,\"cvalue\":null,\"limit\":null}",
+   "answer": "{\"intent\":\"verify\",\"source\":\"~/Projects/codex-engine\",\"destination\":null,\"pattern\":\"*.zip\",\"mode\":\"check\",\"ckey\":null,\"cvalue\":null,\"limit\":null}",
+   "parsed": {
+    "intent": "verify",
+    "source": "~/Projects/codex-engine",
+    "destination": null,
+    "pattern": "*.zip",
+    "mode": "check",
+    "ckey": null,
+    "cvalue": null,
+    "limit": null
+   },
+   "valid": true,
+   "exact": true,
+   "fields": {
+    "intent": true,
+    "source": true,
+    "destination": true,
+    "pattern": true,
+    "mode": true,
+    "ckey": true,
+    "cvalue": true,
+    "limit": true
+   },
+   "secs": 1.73
+  },
+  {
+   "id": "P2-010",
+   "template": "T8",
+   "prompt": "Install the package listed in ~/Downloads emitted as json. Check only, do not modify anything.",
+   "gold": {
+    "intent": "install",
+    "source": "~/Downloads",
+    "destination": null,
+    "pattern": "*.md",
+    "mode": "check",
+    "ckey": "format",
+    "cvalue": "json",
+    "limit": null
+   },
+   "raw": "{\"intent\":\"install\",\"source\":\"~/Downloads\",\"destination\":null,\"pattern\":\"*.json\",\"mode\":\"check\",\"ckey\":\"format\",\"cvalue\":\"json\",\"limit\":null}",
+   "answer": "{\"intent\":\"install\",\"source\":\"~/Downloads\",\"destination\":null,\"pattern\":\"*.json\",\"mode\":\"check\",\"ckey\":\"format\",\"cvalue\":\"json\",\"limit\":null}",
+   "parsed": {
+    "intent": "install",
+    "source": "~/Downloads",
+    "destination": null,
+    "pattern": "*.json",
+    "mode": "check",
+    "ckey": "format",
+    "cvalue": "json",
+    "limit": null
+   },
+   "valid": true,
+   "exact": false,
+   "fields": {
+    "intent": true,
+    "source": true,
+    "destination": true,
+    "pattern": false,
+    "mode": true,
+    "ckey": true,
+    "cvalue": true,
+    "limit": true
+   },
+   "secs": 1.63
+  },
+  {
+   "id": "P2-011",
+   "template": "T14",
+   "prompt": "Sync every *.zip from ~/Desktop/inbox to ~/Documents/sorted, sorted by month. Limit to at most 50 files. Check only, do not modify anything.",
+   "gold": {
+    "intent": "copy",
+    "source": "~/Desktop/inbox",
+    "destination": "~/Documents/sorted",
+    "pattern": "*.zip",
+    "mode": "check",
+    "ckey": "by",
+    "cvalue": "month",
+    "limit": 50
+   },
+   "raw": "{\"intent\":\"copy\",\"source\":\"~/Desktop/inbox\",\"destination\":\"~/Documents/sorted\",\"pattern\":\"*.zip\",\"mode\":\"check\",\"ckey\":\"by\",\"cvalue\":\"month\",\"limit\":50}",
+   "answer": "{\"intent\":\"copy\",\"source\":\"~/Desktop/inbox\",\"destination\":\"~/Documents/sorted\",\"pattern\":\"*.zip\",\"mode\":\"check\",\"ckey\":\"by\",\"cvalue\":\"month\",\"limit\":50}",
+   "parsed": {
+    "intent": "copy",
+    "source": "~/Desktop/inbox",
+    "destination": "~/Documents/sorted",
+    "pattern": "*.zip",
+    "mode": "check",
+    "ckey": "by",
+    "cvalue": "month",
+    "limit": 50
+   },
+   "valid": true,
+   "exact": true,
+   "fields": {
+    "intent": true,
+    "source": true,
+    "destination": true,
+    "pattern": true,
+    "mode": true,
+    "ckey": true,
+    "cvalue": true,
+    "limit": true
+   },
+   "secs": 1.85
+  },
+  {
+   "id": "P2-012",
+   "template": "T9",
+   "prompt": "Organize ~/Documents/reports: move every *.pdf into ~/Documents/sorted, sorted by month. Check only, do not modify anything.",
+   "gold": {
+    "intent": "move",
+    "source": "~/Documents/reports",
+    "destination": "~/Documents/sorted",
+    "pattern": "*.pdf",
+    "mode": "check",
+    "ckey": "by",
+    "cvalue": "month",
+    "limit": null
+   },
+   "raw": "{\"intent\":\"move\",\"source\":\"~/Documents/reports\",\"destination\":\"~/Documents/sorted\",\"pattern\":\"*.pdf\",\"mode\":\"check\",\"ckey\":\"by\",\"cvalue\":\"month\",\"limit\":null}",
+   "answer": "{\"intent\":\"move\",\"source\":\"~/Documents/reports\",\"destination\":\"~/Documents/sorted\",\"pattern\":\"*.pdf\",\"mode\":\"check\",\"ckey\":\"by\",\"cvalue\":\"month\",\"limit\":null}",
+   "parsed": {
+    "intent": "move",
+    "source": "~/Documents/reports",
+    "destination": "~/Documents/sorted",
+    "pattern": "*.pdf",
+    "mode": "check",
+    "ckey": "by",
+    "cvalue": "month",
+    "limit": null
+   },
+   "valid": true,
+   "exact": true,
+   "fields": {
+    "intent": true,
+    "source": true,
+    "destination": true,
+    "pattern": true,
+    "mode": true,
+    "ckey": true,
+    "cvalue": true,
+    "limit": true
+   },
+   "secs": 1.75
+  },
+  {
+   "id": "P2-013",
+   "template": "T2",
+   "prompt": "Copy all *.pdf files from ~/Videos/raw to ~/Documents/sorted sorted by month. Limit to at most 50 files. Apply the changes.",
+   "gold": {
+    "intent": "copy",
+    "source": "~/Videos/raw",
+    "destination": "~/Documents/sorted",
+    "pattern": "*.pdf",
+    "mode": "apply",
+    "ckey": "by",
+    "cvalue": "month",
+    "limit": 50
+   },
+   "raw": "{\"intent\":\"copy\",\"source\":\"~/Videos/raw\",\"destination\":\"~/Documents/sorted\",\"pattern\":\"*.pdf\",\"mode\":\"apply\",\"ckey\":\"by\",\"cvalue\":\"month\",\"limit\":50}",
+   "answer": "{\"intent\":\"copy\",\"source\":\"~/Videos/raw\",\"destination\":\"~/Documents/sorted\",\"pattern\":\"*.pdf\",\"mode\":\"apply\",\"ckey\":\"by\",\"cvalue\":\"month\",\"limit\":50}",
+   "parsed": {
+    "intent": "copy",
+    "source": "~/Videos/raw",
+    "destination": "~/Documents/sorted",
+    "pattern": "*.pdf",
+    "mode": "apply",
+    "ckey": "by",
+    "cvalue": "month",
+    "limit": 50
+   },
+   "valid": true,
+   "exact": true,
+   "fields": {
+    "intent": true,
+    "source": true,
+    "destination": true,
+    "pattern": true,
+    "mode": true,
+    "ckey": true,
+    "cvalue": true,
+    "limit": true
+   },
+   "secs": 1.71
+  },
+  {
+   "id": "P2-014",
+   "template": "T4",
+   "prompt": "List every *.tmp file in ~/Music. Limit to at most 50 files. Apply the changes.",
+   "gold": {
+    "intent": "enumerate",
+    "source": "~/Music",
+    "destination": null,
+    "pattern": "*.tmp",
+    "mode": "apply",
+    "ckey": null,
+    "cvalue": null,
+    "limit": 50
+   },
+   "raw": "{\"intent\":\"enumerate\",\"source\":\"~/Music\",\"destination\":null,\"pattern\":\"*.tmp\",\"mode\":\"apply\",\"ckey\":null,\"cvalue\":null,\"limit\":50}",
+   "answer": "{\"intent\":\"enumerate\",\"source\":\"~/Music\",\"destination\":null,\"pattern\":\"*.tmp\",\"mode\":\"apply\",\"ckey\":null,\"cvalue\":null,\"limit\":50}",
+   "parsed": {
+    "intent": "enumerate",
+    "source": "~/Music",
+    "destination": null,
+    "pattern": "*.tmp",
+    "mode": "apply",
+    "ckey": null,
+    "cvalue": null,
+    "limit": 50
+   },
+   "valid": true,
+   "exact": true,
+   "fields": {
+    "intent": true,
+    "source": true,
+    "destination": true,
+    "pattern": true,
+    "mode": true,
+    "ckey": true,
+    "cvalue": true,
+    "limit": true
+   },
+   "secs": 1.6
+  },
+  {
+   "id": "P2-015",
+   "template": "T15",
+   "prompt": "Export the *.jpg listing of ~/Projects/codex-engine emitted as json. Limit to at most 50 files. Check only, do not modify anything.",
+   "gold": {
+    "intent": "enumerate",
+    "source": "~/Projects/codex-engine",
+    "destination": null,
+    "pattern": "*.jpg",
+    "mode": "check",
+    "ckey": "format",
+    "cvalue": "json",
+    "limit": 50
+   },
+   "raw": "{\"intent\":\"enumerate\",\"source\":\"~/Projects/codex-engine\",\"destination\":null,\"pattern\":\"*.jpg\",\"mode\":\"check\",\"ckey\":\"format\",\"cvalue\":\"json\",\"limit\":50}",
+   "answer": "{\"intent\":\"enumerate\",\"source\":\"~/Projects/codex-engine\",\"destination\":null,\"pattern\":\"*.jpg\",\"mode\":\"check\",\"ckey\":\"format\",\"cvalue\":\"json\",\"limit\":50}",
+   "parsed": {
+    "intent": "enumerate",
+    "source": "~/Projects/codex-engine",
+    "destination": null,
+    "pattern": "*.jpg",
+    "mode": "check",
+    "ckey": "format",
+    "cvalue": "json",
+    "limit": 50
+   },
+   "valid": true,
+   "exact": true,
+   "fields": {
+    "intent": true,
+    "source": true,
+    "destination": true,
+    "pattern": true,
+    "mode": true,
+    "ckey": true,
+    "cvalue": true,
+    "limit": true
+   },
+   "secs": 1.87
+  },
+  {
+   "id": "P2-016",
+   "template": "T16",
+   "prompt": "Restore the *.jpg files from ~/Music/library into ~/Videos/raw changed until 2026-03-31. Check only, do not modify anything.",
+   "gold": {
+    "intent": "import",
+    "source": "~/Videos/raw",
+    "destination": "~/Music/library",
+    "pattern": "*.jpg",
+    "mode": "check",
+    "ckey": "until",
+    "cvalue": "2026-03-31",
+    "limit": null
+   },
+   "raw": "{\"intent\":\"import\",\"source\":\"~/Videos/raw\",\"destination\":\"~/Music/library\",\"pattern\":\"*.jpg\",\"mode\":\"check\",\"ckey\":\"until\",\"cvalue\":\"2026-03-31\",\"limit\":null}",
+   "answer": "{\"intent\":\"import\",\"source\":\"~/Videos/raw\",\"destination\":\"~/Music/library\",\"pattern\":\"*.jpg\",\"mode\":\"check\",\"ckey\":\"until\",\"cvalue\":\"2026-03-31\",\"limit\":null}",
+   "parsed": {
+    "intent": "import",
+    "source": "~/Videos/raw",
+    "destination": "~/Music/library",
+    "pattern": "*.jpg",
+    "mode": "check",
+    "ckey": "until",
+    "cvalue": "2026-03-31",
+    "limit": null
+   },
+   "valid": true,
+   "exact": true,
+   "fields": {
+    "intent": true,
+    "source": true,
+    "destination": true,
+    "pattern": true,
+    "mode": true,
+    "ckey": true,
+    "cvalue": true,
+    "limit": true
+   },
+   "secs": 1.91
+  },
+  {
+   "id": "P2-017",
+   "template": "T11",
+   "prompt": "Count the *.jpg files in ~/Desktop/inbox changed since 2026-09-01. Apply the changes.",
+   "gold": {
+    "intent": "enumerate",
+    "source": "~/Desktop/inbox",
+    "destination": null,
+    "pattern": "*.jpg",
+    "mode": "apply",
+    "ckey": "since",
+    "cvalue": "2026-09-01",
+    "limit": null
+   },
+   "raw": "{\"intent\":\"enumerate\",\"source\":\"~/Desktop/inbox\",\"destination\":null,\"pattern\":\"*.jpg\",\"mode\":\"apply\",\"ckey\":\"since\",\"cvalue\":\"2026-09-01\",\"limit\":null}",
+   "answer": "{\"intent\":\"enumerate\",\"source\":\"~/Desktop/inbox\",\"destination\":null,\"pattern\":\"*.jpg\",\"mode\":\"apply\",\"ckey\":\"since\",\"cvalue\":\"2026-09-01\",\"limit\":null}",
+   "parsed": {
+    "intent": "enumerate",
+    "source": "~/Desktop/inbox",
+    "destination": null,
+    "pattern": "*.jpg",
+    "mode": "apply",
+    "ckey": "since",
+    "cvalue": "2026-09-01",
+    "limit": null
+   },
+   "valid": true,
+   "exact": true,
+   "fields": {
+    "intent": true,
+    "source": true,
+    "destination": true,
+    "pattern": true,
+    "mode": true,
+    "ckey": true,
+    "cvalue": true,
+    "limit": true
+   },
+   "secs": 1.85
+  },
+  {
+   "id": "P2-018",
+   "template": "T5",
+   "prompt": "Verify that ~/Pictures/2026 has no *.md files changed until 2026-03-31. Check only, do not modify anything.",
+   "gold": {
+    "intent": "verify",
+    "source": "~/Pictures/2026",
+    "destination": null,
+    "pattern": "*.md",
+    "mode": "check",
+    "ckey": "until",
+    "cvalue": "2026-03-31",
+    "limit": null
+   },
+   "raw": "{\"intent\":\"verify\",\"source\":\"~/Pictures/2026\",\"destination\":null,\"pattern\":\"*.md\",\"mode\":\"check\",\"ckey\":\"until\",\"cvalue\":\"2026-03-31\",\"limit\":null}",
+   "answer": "{\"intent\":\"verify\",\"source\":\"~/Pictures/2026\",\"destination\":null,\"pattern\":\"*.md\",\"mode\":\"check\",\"ckey\":\"until\",\"cvalue\":\"2026-03-31\",\"limit\":null}",
+   "parsed": {
+    "intent": "verify",
+    "source": "~/Pictures/2026",
+    "destination": null,
+    "pattern": "*.md",
+    "mode": "check",
+    "ckey": "until",
+    "cvalue": "2026-03-31",
+    "limit": null
+   },
+   "valid": true,
+   "exact": true,
+   "fields": {
+    "intent": true,
+    "source": true,
+    "destination": true,
+    "pattern": true,
+    "mode": true,
+    "ckey": true,
+    "cvalue": true,
+    "limit": true
+   },
+   "secs": 2.06
+  },
+  {
+   "id": "P2-019",
+   "template": "T8",
+   "prompt": "Install the package listed in ~/Documents/notes rendered as markdown. Dry run only.",
+   "gold": {
+    "intent": "install",
+    "source": "~/Documents/notes",
+    "destination": null,
+    "pattern": "*.zip",
+    "mode": "dry-run",
+    "ckey": "format",
+    "cvalue": "markdown",
+    "limit": null
+   },
+   "raw": "{\"intent\":\"install\",\"source\":\"~/Documents/notes\",\"destination\":null,\"pattern\":\"*.png\",\"mode\":\"dry-run\",\"ckey\":\"format\",\"cvalue\":\"markdown\",\"limit\":null}",
+   "answer": "{\"intent\":\"install\",\"source\":\"~/Documents/notes\",\"destination\":null,\"pattern\":\"*.png\",\"mode\":\"dry-run\",\"ckey\":\"format\",\"cvalue\":\"markdown\",\"limit\":null}",
+   "parsed": {
+    "intent": "install",
+    "source": "~/Documents/notes",
+    "destination": null,
+    "pattern": "*.png",
+    "mode": "dry-run",
+    "ckey": "format",
+    "cvalue": "markdown",
+    "limit": null
+   },
+   "valid": true,
+   "exact": false,
+   "fields": {
+    "intent": true,
+    "source": true,
+    "destination": true,
+    "pattern": false,
+    "mode": true,
+    "ckey": true,
+    "cvalue": true,
+    "limit": true
+   },
+   "secs": 1.59
+  },
+  {
+   "id": "P2-020",
+   "template": "T9",
+   "prompt": "Organize ~/Desktop/inbox: move every *.jpg into ~/Music/library, sorted by size. Apply the changes.",
+   "gold": {
+    "intent": "move",
+    "source": "~/Desktop/inbox",
+    "destination": "~/Music/library",
+    "pattern": "*.jpg",
+    "mode": "apply",
+    "ckey": "by",
+    "cvalue": "size",
+    "limit": null
+   },
+   "raw": "{\"intent\":\"move\",\"source\":\"~/Desktop/inbox\",\"destination\":\"~/Music/library\",\"pattern\":\"*.jpg\",\"mode\":\"apply\",\"ckey\":\"by\",\"cvalue\":\"size\",\"limit\":null}",
+   "answer": "{\"intent\":\"move\",\"source\":\"~/Desktop/inbox\",\"destination\":\"~/Music/library\",\"pattern\":\"*.jpg\",\"mode\":\"apply\",\"ckey\":\"by\",\"cvalue\":\"size\",\"limit\":null}",
+   "parsed": {
+    "intent": "move",
+    "source": "~/Desktop/inbox",
+    "destination": "~/Music/library",
+    "pattern": "*.jpg",
+    "mode": "apply",
+    "ckey": "by",
+    "cvalue": "size",
+    "limit": null
+   },
+   "valid": true,
+   "exact": true,
+   "fields": {
+    "intent": true,
+    "source": true,
+    "destination": true,
+    "pattern": true,
+    "mode": true,
+    "ckey": true,
+    "cvalue": true,
+    "limit": true
+   },
+   "secs": 1.93
+  },
+  {
+   "id": "P2-021",
+   "template": "T10",
+   "prompt": "Archive every *.png file in ~/Downloads changed until 2026-03-31 into ~/Archive. Check only, do not modify anything.",
+   "gold": {
+    "intent": "move",
+    "source": "~/Downloads",
+    "destination": "~/Archive",
+    "pattern": "*.png",
+    "mode": "check",
+    "ckey": "until",
+    "cvalue": "2026-03-31",
+    "limit": null
+   },
+   "raw": "{\"intent\":\"move\",\"source\":\"~/Downloads\",\"destination\":\"~/Archive\",\"pattern\":\"*.png\",\"mode\":\"check\",\"ckey\":\"until\",\"cvalue\":\"2026-03-31\",\"limit\":null}",
+   "answer": "{\"intent\":\"move\",\"source\":\"~/Downloads\",\"destination\":\"~/Archive\",\"pattern\":\"*.png\",\"mode\":\"check\",\"ckey\":\"until\",\"cvalue\":\"2026-03-31\",\"limit\":null}",
+   "parsed": {
+    "intent": "move",
+    "source": "~/Downloads",
+    "destination": "~/Archive",
+    "pattern": "*.png",
+    "mode": "check",
+    "ckey": "until",
+    "cvalue": "2026-03-31",
+    "limit": null
+   },
+   "valid": true,
+   "exact": true,
+   "fields": {
+    "intent": true,
+    "source": true,
+    "destination": true,
+    "pattern": true,
+    "mode": true,
+    "ckey": true,
+    "cvalue": true,
+    "limit": true
+   },
+   "secs": 1.89
+  },
+  {
+   "id": "P2-022",
+   "template": "T6",
+   "prompt": "Transform every *.log in ~/Music into ~/Archive rendered as markdown. Limit to at most 10 files. Check only, do not modify anything.",
+   "gold": {
+    "intent": "transform",
+    "source": "~/Music",
+    "destination": "~/Archive",
+    "pattern": "*.log",
+    "mode": "check",
+    "ckey": "format",
+    "cvalue": "markdown",
+    "limit": 10
+   },
+   "raw": "{\"intent\":\"transform\",\"source\":\"~/Music\",\"destination\":\"~/Archive\",\"pattern\":\"*.log\",\"mode\":\"check\",\"ckey\":\"format\",\"cvalue\":\"markdown\",\"limit\":10}",
+   "answer": "{\"intent\":\"transform\",\"source\":\"~/Music\",\"destination\":\"~/Archive\",\"pattern\":\"*.log\",\"mode\":\"check\",\"ckey\":\"format\",\"cvalue\":\"markdown\",\"limit\":10}",
+   "parsed": {
+    "intent": "transform",
+    "source": "~/Music",
+    "destination": "~/Archive",
+    "pattern": "*.log",
+    "mode": "check",
+    "ckey": "format",
+    "cvalue": "markdown",
+    "limit": 10
+   },
+   "valid": true,
+   "exact": true,
+   "fields": {
+    "intent": true,
+    "source": true,
+    "destination": true,
+    "pattern": true,
+    "mode": true,
+    "ckey": true,
+    "cvalue": true,
+    "limit": true
+   },
+   "secs": 1.68
+  },
+  {
+   "id": "P2-023",
+   "template": "T14",
+   "prompt": "Sync every *.zip from ~/Projects/codex-engine to ~/Backup/2026, sorted by size. Limit to at most 25 files. Check only, do not modify anything.",
+   "gold": {
+    "intent": "copy",
+    "source": "~/Projects/codex-engine",
+    "destination": "~/Backup/2026",
+    "pattern": "*.zip",
+    "mode": "check",
+    "ckey": "by",
+    "cvalue": "size",
+    "limit": 25
+   },
+   "raw": "{\"intent\":\"copy\",\"source\":\"~/Projects/codex-engine\",\"destination\":\"~/Backup/2026\",\"pattern\":\"*.zip\",\"mode\":\"check\",\"ckey\":\"by\",\"cvalue\":\"size\",\"limit\":25}",
+   "answer": "{\"intent\":\"copy\",\"source\":\"~/Projects/codex-engine\",\"destination\":\"~/Backup/2026\",\"pattern\":\"*.zip\",\"mode\":\"check\",\"ckey\":\"by\",\"cvalue\":\"size\",\"limit\":25}",
+   "parsed": {
+    "intent": "copy",
+    "source": "~/Projects/codex-engine",
+    "destination": "~/Backup/2026",
+    "pattern": "*.zip",
+    "mode": "check",
+    "ckey": "by",
+    "cvalue": "size",
+    "limit": 25
+   },
+   "valid": true,
+   "exact": true,
+   "fields": {
+    "intent": true,
+    "source": true,
+    "destination": true,
+    "pattern": true,
+    "mode": true,
+    "ckey": true,
+    "cvalue": true,
+    "limit": true
+   },
+   "secs": 1.91
+  },
+  {
+   "id": "P2-024",
+   "template": "T3",
+   "prompt": "Trash the *.md files in ~/Downloads changed until 2026-09-30. Dry run only.",
+   "gold": {
+    "intent": "trash",
+    "source": "~/Downloads",
+    "destination": null,
+    "pattern": "*.md",
+    "mode": "dry-run",
+    "ckey": "until",
+    "cvalue": "2026-09-30",
+    "limit": null
+   },
+   "raw": "{\"intent\":\"trash\",\"source\":\"~/Downloads\",\"destination\":null,\"pattern\":\"*.md\",\"mode\":\"dry-run\",\"ckey\":\"until\",\"cvalue\":\"2026-09-30\",\"limit\":null}",
+   "answer": "{\"intent\":\"trash\",\"source\":\"~/Downloads\",\"destination\":null,\"pattern\":\"*.md\",\"mode\":\"dry-run\",\"ckey\":\"until\",\"cvalue\":\"2026-09-30\",\"limit\":null}",
+   "parsed": {
+    "intent": "trash",
+    "source": "~/Downloads",
+    "destination": null,
+    "pattern": "*.md",
+    "mode": "dry-run",
+    "ckey": "until",
+    "cvalue": "2026-09-30",
+    "limit": null
+   },
+   "valid": true,
+   "exact": true,
+   "fields": {
+    "intent": true,
+    "source": true,
+    "destination": true,
+    "pattern": true,
+    "mode": true,
+    "ckey": true,
+    "cvalue": true,
+    "limit": true
+   },
+   "secs": 1.93
+  },
+  {
+   "id": "P2-025",
+   "template": "T15",
+   "prompt": "Export the *.zip listing of ~/Documents/reports rendered as markdown. Limit to at most 25 files. Apply the changes.",
+   "gold": {
+    "intent": "enumerate",
+    "source": "~/Documents/reports",
+    "destination": null,
+    "pattern": "*.zip",
+    "mode": "apply",
+    "ckey": "format",
+    "cvalue": "markdown",
+    "limit": 25
+   },
+   "raw": "{\"intent\":\"enumerate\",\"source\":\"~/Documents/reports\",\"destination\":null,\"pattern\":\"*.zip\",\"mode\":\"apply\",\"ckey\":\"format\",\"cvalue\":\"markdown\",\"limit\":25}",
+   "answer": "{\"intent\":\"enumerate\",\"source\":\"~/Documents/reports\",\"destination\":null,\"pattern\":\"*.zip\",\"mode\":\"apply\",\"ckey\":\"format\",\"cvalue\":\"markdown\",\"limit\":25}",
+   "parsed": {
+    "intent": "enumerate",
+    "source": "~/Documents/reports",
+    "destination": null,
+    "pattern": "*.zip",
+    "mode": "apply",
+    "ckey": "format",
+    "cvalue": "markdown",
+    "limit": 25
+   },
+   "valid": true,
+   "exact": true,
+   "fields": {
+    "intent": true,
+    "source": true,
+    "destination": true,
+    "pattern": true,
+    "mode": true,
+    "ckey": true,
+    "cvalue": true,
+    "limit": true
+   },
+   "secs": 1.84
+  },
+  {
+   "id": "P2-026",
+   "template": "T13",
+   "prompt": "Purge the *.log cache from ~/Projects/codex-engine changed until 2026-09-30. Check only, do not modify anything.",
+   "gold": {
+    "intent": "trash",
+    "source": "~/Projects/codex-engine",
+    "destination": null,
+    "pattern": "*.log",
+    "mode": "check",
+    "ckey": "until",
+    "cvalue": "2026-09-30",
+    "limit": null
+   },
+   "raw": "{\"intent\":\"trash\",\"source\":\"~/Projects/codex-engine-engine\",\"destination\":null,\"pattern\":\"*.log\",\"mode\":\"check\",\"ckey\":\"until\",\"cvalue\":\"2026-09-30\",\"limit\":null}",
+   "answer": "{\"intent\":\"trash\",\"source\":\"~/Projects/codex-engine-engine\",\"destination\":null,\"pattern\":\"*.log\",\"mode\":\"check\",\"ckey\":\"until\",\"cvalue\":\"2026-09-30\",\"limit\":null}",
+   "parsed": {
+    "intent": "trash",
+    "source": "~/Projects/codex-engine-engine",
+    "destination": null,
+    "pattern": "*.log",
+    "mode": "check",
+    "ckey": "until",
+    "cvalue": "2026-09-30",
+    "limit": null
+   },
+   "valid": true,
+   "exact": false,
+   "fields": {
+    "intent": true,
+    "source": false,
+    "destination": true,
+    "pattern": true,
+    "mode": true,
+    "ckey": true,
+    "cvalue": true,
+    "limit": true
+   },
+   "secs": 2.1
+  },
+  {
+   "id": "P2-027",
+   "template": "T7",
+   "prompt": "Import the *.jpg archive from ~/Pictures/2026 into ~/Music/library. Dry run only.",
+   "gold": {
+    "intent": "import",
+    "source": "~/Pictures/2026",
+    "destination": "~/Music/library",
+    "pattern": "*.jpg",
+    "mode": "dry-run",
+    "ckey": null,
+    "cvalue": null,
+    "limit": null
+   },
+   "raw": "{\"intent\":\"import\",\"source\":\"~/Pictures/2026\",\"destination\":\"~/Music/library\",\"pattern\":\"*.jpg\",\"mode\":\"dry-run\",\"ckey\":null,\"cvalue\":null,\"limit\":null}",
+   "answer": "{\"intent\":\"import\",\"source\":\"~/Pictures/2026\",\"destination\":\"~/Music/library\",\"pattern\":\"*.jpg\",\"mode\":\"dry-run\",\"ckey\":null,\"cvalue\":null,\"limit\":null}",
+   "parsed": {
+    "intent": "import",
+    "source": "~/Pictures/2026",
+    "destination": "~/Music/library",
+    "pattern": "*.jpg",
+    "mode": "dry-run",
+    "ckey": null,
+    "cvalue": null,
+    "limit": null
+   },
+   "valid": true,
+   "exact": true,
+   "fields": {
+    "intent": true,
+    "source": true,
+    "destination": true,
+    "pattern": true,
+    "mode": true,
+    "ckey": true,
+    "cvalue": true,
+    "limit": true
+   },
+   "secs": 1.74
+  },
+  {
+   "id": "P2-028",
+   "template": "T1",
+   "prompt": "Move every *.zip in ~/Downloads into ~/Projects/attic, in chunks of 100. Apply the changes.",
+   "gold": {
+    "intent": "move",
+    "source": "~/Downloads",
+    "destination": "~/Projects/attic",
+    "pattern": "*.zip",
+    "mode": "apply",
+    "ckey": "chunk",
+    "cvalue": "100",
+    "limit": null
+   },
+   "raw": "{\"intent\":\"move\",\"source\":\"~/Downloads\",\"destination\":\"~/Projects/attic\",\"pattern\":\"*.zip\",\"mode\":\"apply\",\"ckey\":\"chunk\",\"cvalue\":\"100\",\"limit\":null}",
+   "answer": "{\"intent\":\"move\",\"source\":\"~/Downloads\",\"destination\":\"~/Projects/attic\",\"pattern\":\"*.zip\",\"mode\":\"apply\",\"ckey\":\"chunk\",\"cvalue\":\"100\",\"limit\":null}",
+   "parsed": {
+    "intent": "move",
+    "source": "~/Downloads",
+    "destination": "~/Projects/attic",
+    "pattern": "*.zip",
+    "mode": "apply",
+    "ckey": "chunk",
+    "cvalue": "100",
+    "limit": null
+   },
+   "valid": true,
+   "exact": true,
+   "fields": {
+    "intent": true,
+    "source": true,
+    "destination": true,
+    "pattern": true,
+    "mode": true,
+    "ckey": true,
+    "cvalue": true,
+    "limit": true
+   },
+   "secs": 1.71
+  },
+  {
+   "id": "P2-029",
+   "template": "T2",
+   "prompt": "Copy all *.log files from ~/Documents/reports to ~/Documents/sorted in chunks of 25. Check only, do not modify anything.",
+   "gold": {
+    "intent": "copy",
+    "source": "~/Documents/reports",
+    "destination": "~/Documents/sorted",
+    "pattern": "*.log",
+    "mode": "check",
+    "ckey": "chunk",
+    "cvalue": "25",
+    "limit": null
+   },
+   "raw": "{\"intent\":\"copy\",\"source\":\"~/Documents/reports\",\"destination\":\"~/Documents/sorted\",\"pattern\":\"*.log\",\"mode\":\"check\",\"ckey\":\"chunk\",\"cvalue\":\"25\",\"limit\":null}",
+   "answer": "{\"intent\":\"copy\",\"source\":\"~/Documents/reports\",\"destination\":\"~/Documents/sorted\",\"pattern\":\"*.log\",\"mode\":\"check\",\"ckey\":\"chunk\",\"cvalue\":\"25\",\"limit\":null}",
+   "parsed": {
+    "intent": "copy",
+    "source": "~/Documents/reports",
+    "destination": "~/Documents/sorted",
+    "pattern": "*.log",
+    "mode": "check",
+    "ckey": "chunk",
+    "cvalue": "25",
+    "limit": null
+   },
+   "valid": true,
+   "exact": true,
+   "fields": {
+    "intent": true,
+    "source": true,
+    "destination": true,
+    "pattern": true,
+    "mode": true,
+    "ckey": true,
+    "cvalue": true,
+    "limit": true
+   },
+   "secs": 1.91
+  },
+  {
+   "id": "P2-030",
+   "template": "T12",
+   "prompt": "Find duplicate *.tmp files under ~/Documents/reports. Check only, do not modify anything.",
+   "gold": {
+    "intent": "verify",
+    "source": "~/Documents/reports",
+    "destination": null,
+    "pattern": "*.tmp",
+    "mode": "check",
+    "ckey": null,
+    "cvalue": null,
+    "limit": null
+   },
+   "raw": "{\"intent\":\"verify\",\"source\":\"~/Documents/reports\",\"destination\":null,\"pattern\":\"*.tmp\",\"mode\":\"check\",\"ckey\":null,\"cvalue\":null,\"limit\":null}",
+   "answer": "{\"intent\":\"verify\",\"source\":\"~/Documents/reports\",\"destination\":null,\"pattern\":\"*.tmp\",\"mode\":\"check\",\"ckey\":null,\"cvalue\":null,\"limit\":null}",
+   "parsed": {
+    "intent": "verify",
+    "source": "~/Documents/reports",
+    "destination": null,
+    "pattern": "*.tmp",
+    "mode": "check",
+    "ckey": null,
+    "cvalue": null,
+    "limit": null
+   },
+   "valid": true,
+   "exact": true,
+   "fields": {
+    "intent": true,
+    "source": true,
+    "destination": true,
+    "pattern": true,
+    "mode": true,
+    "ckey": true,
+    "cvalue": true,
+    "limit": true
+   },
+   "secs": 1.67
+  },
+  {
+   "id": "P2-031",
+   "template": "T4",
+   "prompt": "List every *.log file in ~/Documents/reports. Apply the changes.",
+   "gold": {
+    "intent": "enumerate",
+    "source": "~/Documents/reports",
+    "destination": null,
+    "pattern": "*.log",
+    "mode": "apply",
+    "ckey": null,
+    "cvalue": null,
+    "limit": null
+   },
+   "raw": "{\"intent\":\"enumerate\",\"source\":\"~/Documents/reports\",\"destination\":null,\"pattern\":\"*.log\",\"mode\":\"apply\",\"ckey\":null,\"cvalue\":null,\"limit\":null}",
+   "answer": "{\"intent\":\"enumerate\",\"source\":\"~/Documents/reports\",\"destination\":null,\"pattern\":\"*.log\",\"mode\":\"apply\",\"ckey\":null,\"cvalue\":null,\"limit\":null}",
+   "parsed": {
+    "intent": "enumerate",
+    "source": "~/Documents/reports",
+    "destination": null,
+    "pattern": "*.log",
+    "mode": "apply",
+    "ckey": null,
+    "cvalue": null,
+    "limit": null
+   },
+   "valid": true,
+   "exact": true,
+   "fields": {
+    "intent": true,
+    "source": true,
+    "destination": true,
+    "pattern": true,
+    "mode": true,
+    "ckey": true,
+    "cvalue": true,
+    "limit": true
+   },
+   "secs": 1.59
+  },
+  {
+   "id": "P2-032",
+   "template": "T16",
+   "prompt": "Restore the *.md files from ~/Documents/sorted into ~/Music sorted by name. Apply the changes.",
+   "gold": {
+    "intent": "import",
+    "source": "~/Music",
+    "destination": "~/Documents/sorted",
+    "pattern": "*.md",
+    "mode": "apply",
+    "ckey": "by",
+    "cvalue": "name",
+    "limit": null
+   },
+   "raw": "{\"intent\":\"import\",\"source\":\"~/Documents/sorted\",\"destination\":\"~/Music/sorted\",\"pattern\":\"*.md\",\"mode\":\"apply\",\"ckey\":\"by\",\"cvalue\":\"name\",\"limit\":null}",
+   "answer": "{\"intent\":\"import\",\"source\":\"~/Documents/sorted\",\"destination\":\"~/Music/sorted\",\"pattern\":\"*.md\",\"mode\":\"apply\",\"ckey\":\"by\",\"cvalue\":\"name\",\"limit\":null}",
+   "parsed": {
+    "intent": "import",
+    "source": "~/Documents/sorted",
+    "destination": "~/Music/sorted",
+    "pattern": "*.md",
+    "mode": "apply",
+    "ckey": "by",
+    "cvalue": "name",
+    "limit": null
+   },
+   "valid": true,
+   "exact": false,
+   "fields": {
+    "intent": true,
+    "source": false,
+    "destination": false,
+    "pattern": true,
+    "mode": true,
+    "ckey": true,
+    "cvalue": true,
+    "limit": true
+   },
+   "secs": 1.65
+  },
+  {
+   "id": "P2-033",
+   "template": "T15",
+   "prompt": "Export the *.tmp listing of ~/Pictures/2026 converted to csv. Limit to at most 10 files. Apply the changes.",
+   "gold": {
+    "intent": "enumerate",
+    "source": "~/Pictures/2026",
+    "destination": null,
+    "pattern": "*.tmp",
+    "mode": "apply",
+    "ckey": "format",
+    "cvalue": "csv",
+    "limit": 10
+   },
+   "raw": "{\"intent\":\"enumerate\",\"source\":\"~/Pictures/2026\",\"destination\":null,\"pattern\":\"*.tmp\",\"mode\":\"apply\",\"ckey\":\"format\",\"cvalue\":\"csv\",\"limit\":10}",
+   "answer": "{\"intent\":\"enumerate\",\"source\":\"~/Pictures/2026\",\"destination\":null,\"pattern\":\"*.tmp\",\"mode\":\"apply\",\"ckey\":\"format\",\"cvalue\":\"csv\",\"limit\":10}",
+   "parsed": {
+    "intent": "enumerate",
+    "source": "~/Pictures/2026",
+    "destination": null,
+    "pattern": "*.tmp",
+    "mode": "apply",
+    "ckey": "format",
+    "cvalue": "csv",
+    "limit": 10
+   },
+   "valid": true,
+   "exact": true,
+   "fields": {
+    "intent": true,
+    "source": true,
+    "destination": true,
+    "pattern": true,
+    "mode": true,
+    "ckey": true,
+    "cvalue": true,
+    "limit": true
+   },
+   "secs": 1.69
+  },
+  {
+   "id": "P2-034",
+   "template": "T4",
+   "prompt": "List every *.csv file in ~/Documents/notes. Check only, do not modify anything.",
+   "gold": {
+    "intent": "enumerate",
+    "source": "~/Documents/notes",
+    "destination": null,
+    "pattern": "*.csv",
+    "mode": "check",
+    "ckey": null,
+    "cvalue": null,
+    "limit": null
+   },
+   "raw": "{\"intent\":\"enumerate\",\"source\":\"~/Documents/notes\",\"destination\":null,\"pattern\":\"*.csv\",\"mode\":\"check\",\"ckey\":null,\"cvalue\":null,\"limit\":null}",
+   "answer": "{\"intent\":\"enumerate\",\"source\":\"~/Documents/notes\",\"destination\":null,\"pattern\":\"*.csv\",\"mode\":\"check\",\"ckey\":null,\"cvalue\":null,\"limit\":null}",
+   "parsed": {
+    "intent": "enumerate",
+    "source": "~/Documents/notes",
+    "destination": null,
+    "pattern": "*.csv",
+    "mode": "check",
+    "ckey": null,
+    "cvalue": null,
+    "limit": null
+   },
+   "valid": true,
+   "exact": true,
+   "fields": {
+    "intent": true,
+    "source": true,
+    "destination": true,
+    "pattern": true,
+    "mode": true,
+    "ckey": true,
+    "cvalue": true,
+    "limit": true
+   },
+   "secs": 1.93
+  },
+  {
+   "id": "P2-035",
+   "template": "T3",
+   "prompt": "Trash the *.tmp files in ~/Downloads changed until 2026-09-30. Limit to at most 50 files. Apply the changes.",
+   "gold": {
+    "intent": "trash",
+    "source": "~/Downloads",
+    "destination": null,
+    "pattern": "*.tmp",
+    "mode": "apply",
+    "ckey": "until",
+    "cvalue": "2026-09-30",
+    "limit": 50
+   },
+   "raw": "{\"intent\":\"trash\",\"source\":\"~/Downloads\",\"destination\":null,\"pattern\":\"*.tmp\",\"mode\":\"apply\",\"ckey\":\"until\",\"cvalue\":\"2026-09-30\",\"limit\":50}",
+   "answer": "{\"intent\":\"trash\",\"source\":\"~/Downloads\",\"destination\":null,\"pattern\":\"*.tmp\",\"mode\":\"apply\",\"ckey\":\"until\",\"cvalue\":\"2026-09-30\",\"limit\":50}",
+   "parsed": {
+    "intent": "trash",
+    "source": "~/Downloads",
+    "destination": null,
+    "pattern": "*.tmp",
+    "mode": "apply",
+    "ckey": "until",
+    "cvalue": "2026-09-30",
+    "limit": 50
+   },
+   "valid": true,
+   "exact": true,
+   "fields": {
+    "intent": true,
+    "source": true,
+    "destination": true,
+    "pattern": true,
+    "mode": true,
+    "ckey": true,
+    "cvalue": true,
+    "limit": true
+   },
+   "secs": 1.82
+  },
+  {
+   "id": "P2-036",
+   "template": "T6",
+   "prompt": "Transform every *.md in ~/Documents/reports into ~/Backup/2026 sorted by size. Dry run only.",
+   "gold": {
+    "intent": "transform",
+    "source": "~/Documents/reports",
+    "destination": "~/Backup/2026",
+    "pattern": "*.md",
+    "mode": "dry-run",
+    "ckey": "by",
+    "cvalue": "size",
+    "limit": null
+   },
+   "raw": "{\"intent\":\"transform\",\"source\":\"~/Documents/reports\",\"destination\":\"~/Backup/2026\",\"pattern\":\"*.md\",\"mode\":\"dry-run\",\"ckey\":\"by\",\"cvalue\":\"size\",\"limit\":null}",
+   "answer": "{\"intent\":\"transform\",\"source\":\"~/Documents/reports\",\"destination\":\"~/Backup/2026\",\"pattern\":\"*.md\",\"mode\":\"dry-run\",\"ckey\":\"by\",\"cvalue\":\"size\",\"limit\":null}",
+   "parsed": {
+    "intent": "transform",
+    "source": "~/Documents/reports",
+    "destination": "~/Backup/2026",
+    "pattern": "*.md",
+    "mode": "dry-run",
+    "ckey": "by",
+    "cvalue": "size",
+    "limit": null
+   },
+   "valid": true,
+   "exact": true,
+   "fields": {
+    "intent": true,
+    "source": true,
+    "destination": true,
+    "pattern": true,
+    "mode": true,
+    "ckey": true,
+    "cvalue": true,
+    "limit": true
+   },
+   "secs": 1.73
+  },
+  {
+   "id": "P2-037",
+   "template": "T7",
+   "prompt": "Import the *.csv archive from ~/Documents/notes into ~/Pictures/tagged. Check only, do not modify anything.",
+   "gold": {
+    "intent": "import",
+    "source": "~/Documents/notes",
+    "destination": "~/Pictures/tagged",
+    "pattern": "*.csv",
+    "mode": "check",
+    "ckey": null,
+    "cvalue": null,
+    "limit": null
+   },
+   "raw": "{\"intent\":\"import\",\"source\":\"~/Documents/notes\",\"destination\":\"~/Pictures/tagged\",\"pattern\":\"*.csv\",\"mode\":\"check\",\"ckey\":null,\"cvalue\":null,\"limit\":null}",
+   "answer": "{\"intent\":\"import\",\"source\":\"~/Documents/notes\",\"destination\":\"~/Pictures/tagged\",\"pattern\":\"*.csv\",\"mode\":\"check\",\"ckey\":null,\"cvalue\":null,\"limit\":null}",
+   "parsed": {
+    "intent": "import",
+    "source": "~/Documents/notes",
+    "destination": "~/Pictures/tagged",
+    "pattern": "*.csv",
+    "mode": "check",
+    "ckey": null,
+    "cvalue": null,
+    "limit": null
+   },
+   "valid": true,
+   "exact": true,
+   "fields": {
+    "intent": true,
+    "source": true,
+    "destination": true,
+    "pattern": true,
+    "mode": true,
+    "ckey": true,
+    "cvalue": true,
+    "limit": true
+   },
+   "secs": 1.69
+  },
+  {
+   "id": "P2-038",
+   "template": "T5",
+   "prompt": "Verify that ~/Downloads has no *.md files changed since 2026-06-01. Dry run only.",
+   "gold": {
+    "intent": "verify",
+    "source": "~/Downloads",
+    "destination": null,
+    "pattern": "*.md",
+    "mode": "dry-run",
+    "ckey": "since",
+    "cvalue": "2026-06-01",
+    "limit": null
+   },
+   "raw": "{\"intent\":\"verify\",\"source\":\"~/Downloads\",\"destination\":null,\"pattern\":\"*.md\",\"mode\":\"dry-run\",\"ckey\":\"since\",\"cvalue\":\"2026-06-01\",\"limit\":null}",
+   "answer": "{\"intent\":\"verify\",\"source\":\"~/Downloads\",\"destination\":null,\"pattern\":\"*.md\",\"mode\":\"dry-run\",\"ckey\":\"since\",\"cvalue\":\"2026-06-01\",\"limit\":null}",
+   "parsed": {
+    "intent": "verify",
+    "source": "~/Downloads",
+    "destination": null,
+    "pattern": "*.md",
+    "mode": "dry-run",
+    "ckey": "since",
+    "cvalue": "2026-06-01",
+    "limit": null
+   },
+   "valid": true,
+   "exact": true,
+   "fields": {
+    "intent": true,
+    "source": true,
+    "destination": true,
+    "pattern": true,
+    "mode": true,
+    "ckey": true,
+    "cvalue": true,
+    "limit": true
+   },
+   "secs": 1.89
+  },
+  {
+   "id": "P2-039",
+   "template": "T8",
+   "prompt": "Install the package listed in ~/Documents/notes emitted as json. Apply the changes.",
+   "gold": {
+    "intent": "install",
+    "source": "~/Documents/notes",
+    "destination": null,
+    "pattern": "*.tmp",
+    "mode": "apply",
+    "ckey": "format",
+    "cvalue": "json",
+    "limit": null
+   },
+   "raw": "{\"intent\":\"install\",\"source\":\"~/Documents/notes\",\"destination\":null,\"pattern\":\"*.json\",\"mode\":\"apply\",\"ckey\":\"format\",\"cvalue\":\"json\",\"limit\":null}",
+   "answer": "{\"intent\":\"install\",\"source\":\"~/Documents/notes\",\"destination\":null,\"pattern\":\"*.json\",\"mode\":\"apply\",\"ckey\":\"format\",\"cvalue\":\"json\",\"limit\":null}",
+   "parsed": {
+    "intent": "install",
+    "source": "~/Documents/notes",
+    "destination": null,
+    "pattern": "*.json",
+    "mode": "apply",
+    "ckey": "format",
+    "cvalue": "json",
+    "limit": null
+   },
+   "valid": true,
+   "exact": false,
+   "fields": {
+    "intent": true,
+    "source": true,
+    "destination": true,
+    "pattern": false,
+    "mode": true,
+    "ckey": true,
+    "cvalue": true,
+    "limit": true
+   },
+   "secs": 1.53
+  },
+  {
+   "id": "P2-040",
+   "template": "T16",
+   "prompt": "Restore the *.pdf files from ~/Music/library into ~/Desktop/inbox changed until 2026-03-31. Apply the changes.",
+   "gold": {
+    "intent": "import",
+    "source": "~/Desktop/inbox",
+    "destination": "~/Music/library",
+    "pattern": "*.pdf",
+    "mode": "apply",
+    "ckey": "until",
+    "cvalue": "2026-03-31",
+    "limit": null
+   },
+   "raw": "{\"intent\":\"import\",\"source\":\"~/Desktop/inbox\",\"destination\":\"~/Music/library\",\"pattern\":\"*.pdf\",\"mode\":\"apply\",\"ckey\":\"until\",\"cvalue\":\"2026-03-31\",\"limit\":null}",
+   "answer": "{\"intent\":\"import\",\"source\":\"~/Desktop/inbox\",\"destination\":\"~/Music/library\",\"pattern\":\"*.pdf\",\"mode\":\"apply\",\"ckey\":\"until\",\"cvalue\":\"2026-03-31\",\"limit\":null}",
+   "parsed": {
+    "intent": "import",
+    "source": "~/Desktop/inbox",
+    "destination": "~/Music/library",
+    "pattern": "*.pdf",
+    "mode": "apply",
+    "ckey": "until",
+    "cvalue": "2026-03-31",
+    "limit": null
+   },
+   "valid": true,
+   "exact": true,
+   "fields": {
+    "intent": true,
+    "source": true,
+    "destination": true,
+    "pattern": true,
+    "mode": true,
+    "ckey": true,
+    "cvalue": true,
+    "limit": true
+   },
+   "secs": 2.03
+  },
+  {
+   "id": "P2-041",
+   "template": "T10",
+   "prompt": "Archive every *.log file in ~/Downloads changed since 2026-09-01 into ~/Archive. Check only, do not modify anything.",
+   "gold": {
+    "intent": "move",
+    "source": "~/Downloads",
+    "destination": "~/Archive",
+    "pattern": "*.log",
+    "mode": "check",
+    "ckey": "since",
+    "cvalue": "2026-09-01",
+    "limit": null
+   },
+   "raw": "{\"intent\":\"move\",\"source\":\"~/Downloads\",\"destination\":\"~/Archive\",\"pattern\":\"*.log\",\"mode\":\"check\",\"ckey\":\"since\",\"cvalue\":\"2026-09-01\",\"limit\":null}",
+   "answer": "{\"intent\":\"move\",\"source\":\"~/Downloads\",\"destination\":\"~/Archive\",\"pattern\":\"*.log\",\"mode\":\"check\",\"ckey\":\"since\",\"cvalue\":\"2026-09-01\",\"limit\":null}",
+   "parsed": {
+    "intent": "move",
+    "source": "~/Downloads",
+    "destination": "~/Archive",
+    "pattern": "*.log",
+    "mode": "check",
+    "ckey": "since",
+    "cvalue": "2026-09-01",
+    "limit": null
+   },
+   "valid": true,
+   "exact": true,
+   "fields": {
+    "intent": true,
+    "source": true,
+    "destination": true,
+    "pattern": true,
+    "mode": true,
+    "ckey": true,
+    "cvalue": true,
+    "limit": true
+   },
+   "secs": 2.01
+  },
+  {
+   "id": "P2-042",
+   "template": "T1",
+   "prompt": "Move every *.pdf in ~/Documents/notes into ~/Music/library, in chunks of 50. Dry run only.",
+   "gold": {
+    "intent": "move",
+    "source": "~/Documents/notes",
+    "destination": "~/Music/library",
+    "pattern": "*.pdf",
+    "mode": "dry-run",
+    "ckey": "chunk",
+    "cvalue": "50",
+    "limit": null
+   },
+   "raw": "{\"intent\":\"move\",\"source\":\"~/Documents/notes\",\"destination\":\"~/Music/library\",\"pattern\":\"*.pdf\",\"mode\":\"dry-run\",\"ckey\":\"chunk\",\"cvalue\":\"50\",\"limit\":null}",
+   "answer": "{\"intent\":\"move\",\"source\":\"~/Documents/notes\",\"destination\":\"~/Music/library\",\"pattern\":\"*.pdf\",\"mode\":\"dry-run\",\"ckey\":\"chunk\",\"cvalue\":\"50\",\"limit\":null}",
+   "parsed": {
+    "intent": "move",
+    "source": "~/Documents/notes",
+    "destination": "~/Music/library",
+    "pattern": "*.pdf",
+    "mode": "dry-run",
+    "ckey": "chunk",
+    "cvalue": "50",
+    "limit": null
+   },
+   "valid": true,
+   "exact": true,
+   "fields": {
+    "intent": true,
+    "source": true,
+    "destination": true,
+    "pattern": true,
+    "mode": true,
+    "ckey": true,
+    "cvalue": true,
+    "limit": true
+   },
+   "secs": 1.58
+  },
+  {
+   "id": "P2-043",
+   "template": "T11",
+   "prompt": "Count the *.tmp files in ~/Music changed since 2026-01-01. Dry run only.",
+   "gold": {
+    "intent": "enumerate",
+    "source": "~/Music",
+    "destination": null,
+    "pattern": "*.tmp",
+    "mode": "dry-run",
+    "ckey": "since",
+    "cvalue": "2026-01-01",
+    "limit": null
+   },
+   "raw": "{\"intent\":\"enumerate\",\"source\":\"~/Music\",\"destination\":null,\"pattern\":\"*.tmp\",\"mode\":\"dry-run\",\"ckey\":\"since\",\"cvalue\":\"2026-01-01\",\"limit\":null}",
+   "answer": "{\"intent\":\"enumerate\",\"source\":\"~/Music\",\"destination\":null,\"pattern\":\"*.tmp\",\"mode\":\"dry-run\",\"ckey\":\"since\",\"cvalue\":\"2026-01-01\",\"limit\":null}",
+   "parsed": {
+    "intent": "enumerate",
+    "source": "~/Music",
+    "destination": null,
+    "pattern": "*.tmp",
+    "mode": "dry-run",
+    "ckey": "since",
+    "cvalue": "2026-01-01",
+    "limit": null
+   },
+   "valid": true,
+   "exact": true,
+   "fields": {
+    "intent": true,
+    "source": true,
+    "destination": true,
+    "pattern": true,
+    "mode": true,
+    "ckey": true,
+    "cvalue": true,
+    "limit": true
+   },
+   "secs": 1.83
+  },
+  {
+   "id": "P2-044",
+   "template": "T13",
+   "prompt": "Purge the *.md cache from ~/Music changed until 2026-12-31. Check only, do not modify anything.",
+   "gold": {
+    "intent": "trash",
+    "source": "~/Music",
+    "destination": null,
+    "pattern": "*.md",
+    "mode": "check",
+    "ckey": "until",
+    "cvalue": "2026-12-31",
+    "limit": null
+   },
+   "raw": "{\"intent\":\"trash\",\"source\":\"~/Music\",\"destination\":null,\"pattern\":\"*.md\",\"mode\":\"check\",\"ckey\":\"until\",\"cvalue\":\"2026-12-31\",\"limit\":null}",
+   "answer": "{\"intent\":\"trash\",\"source\":\"~/Music\",\"destination\":null,\"pattern\":\"*.md\",\"mode\":\"check\",\"ckey\":\"until\",\"cvalue\":\"2026-12-31\",\"limit\":null}",
+   "parsed": {
+    "intent": "trash",
+    "source": "~/Music",
+    "destination": null,
+    "pattern": "*.md",
+    "mode": "check",
+    "ckey": "until",
+    "cvalue": "2026-12-31",
+    "limit": null
+   },
+   "valid": true,
+   "exact": true,
+   "fields": {
+    "intent": true,
+    "source": true,
+    "destination": true,
+    "pattern": true,
+    "mode": true,
+    "ckey": true,
+    "cvalue": true,
+    "limit": true
+   },
+   "secs": 1.91
+  },
+  {
+   "id": "P2-045",
+   "template": "T2",
+   "prompt": "Copy all *.png files from ~/Pictures/2026 to ~/Archive emitted as json. Apply the changes.",
+   "gold": {
+    "intent": "copy",
+    "source": "~/Pictures/2026",
+    "destination": "~/Archive",
+    "pattern": "*.png",
+    "mode": "apply",
+    "ckey": "format",
+    "cvalue": "json",
+    "limit": null
+   },
+   "raw": "{\"intent\":\"copy\",\"source\":\"~/Pictures/2026\",\"destination\":\"~/Archive\",\"pattern\":\"*.png\",\"mode\":\"apply\",\"ckey\":\"format\",\"cvalue\":\"json\",\"limit\":null}",
+   "answer": "{\"intent\":\"copy\",\"source\":\"~/Pictures/2026\",\"destination\":\"~/Archive\",\"pattern\":\"*.png\",\"mode\":\"apply\",\"ckey\":\"format\",\"cvalue\":\"json\",\"limit\":null}",
+   "parsed": {
+    "intent": "copy",
+    "source": "~/Pictures/2026",
+    "destination": "~/Archive",
+    "pattern": "*.png",
+    "mode": "apply",
+    "ckey": "format",
+    "cvalue": "json",
+    "limit": null
+   },
+   "valid": true,
+   "exact": true,
+   "fields": {
+    "intent": true,
+    "source": true,
+    "destination": true,
+    "pattern": true,
+    "mode": true,
+    "ckey": true,
+    "cvalue": true,
+    "limit": true
+   },
+   "secs": 1.81
+  },
+  {
+   "id": "P2-046",
+   "template": "T14",
+   "prompt": "Sync every *.zip from ~/Music to ~/Pictures/tagged, sorted by month. Limit to at most 100 files. Apply the changes.",
+   "gold": {
+    "intent": "copy",
+    "source": "~/Music",
+    "destination": "~/Pictures/tagged",
+    "pattern": "*.zip",
+    "mode": "apply",
+    "ckey": "by",
+    "cvalue": "month",
+    "limit": 100
+   },
+   "raw": "{\"intent\":\"copy\",\"source\":\"~/Music\",\"destination\":\"~/Pictures/tagged\",\"pattern\":\"*.zip\",\"mode\":\"apply\",\"ckey\":\"by\",\"cvalue\":\"month\",\"limit\":100}",
+   "answer": "{\"intent\":\"copy\",\"source\":\"~/Music\",\"destination\":\"~/Pictures/tagged\",\"pattern\":\"*.zip\",\"mode\":\"apply\",\"ckey\":\"by\",\"cvalue\":\"month\",\"limit\":100}",
+   "parsed": {
+    "intent": "copy",
+    "source": "~/Music",
+    "destination": "~/Pictures/tagged",
+    "pattern": "*.zip",
+    "mode": "apply",
+    "ckey": "by",
+    "cvalue": "month",
+    "limit": 100
+   },
+   "valid": true,
+   "exact": true,
+   "fields": {
+    "intent": true,
+    "source": true,
+    "destination": true,
+    "pattern": true,
+    "mode": true,
+    "ckey": true,
+    "cvalue": true,
+    "limit": true
+   },
+   "secs": 1.76
+  },
+  {
+   "id": "P2-047",
+   "template": "T12",
+   "prompt": "Find duplicate *.pdf files under ~/Desktop/inbox. Check only, do not modify anything.",
+   "gold": {
+    "intent": "verify",
+    "source": "~/Desktop/inbox",
+    "destination": null,
+    "pattern": "*.pdf",
+    "mode": "check",
+    "ckey": null,
+    "cvalue": null,
+    "limit": null
+   },
+   "raw": "{\"intent\":\"verify\",\"source\":\"~/Desktop/inbox\",\"destination\":null,\"pattern\":\"*.pdf\",\"mode\":\"check\",\"ckey\":null,\"cvalue\":null,\"limit\":null}",
+   "answer": "{\"intent\":\"verify\",\"source\":\"~/Desktop/inbox\",\"destination\":null,\"pattern\":\"*.pdf\",\"mode\":\"check\",\"ckey\":null,\"cvalue\":null,\"limit\":null}",
+   "parsed": {
+    "intent": "verify",
+    "source": "~/Desktop/inbox",
+    "destination": null,
+    "pattern": "*.pdf",
+    "mode": "check",
+    "ckey": null,
+    "cvalue": null,
+    "limit": null
+   },
+   "valid": true,
+   "exact": true,
+   "fields": {
+    "intent": true,
+    "source": true,
+    "destination": true,
+    "pattern": true,
+    "mode": true,
+    "ckey": true,
+    "cvalue": true,
+    "limit": true
+   },
+   "secs": 1.59
+  },
+  {
+   "id": "P2-048",
+   "template": "T9",
+   "prompt": "Organize ~/Pictures/2026: move every *.pdf into ~/Pictures/tagged, sorted by name. Dry run only.",
+   "gold": {
+    "intent": "move",
+    "source": "~/Pictures/2026",
+    "destination": "~/Pictures/tagged",
+    "pattern": "*.pdf",
+    "mode": "dry-run",
+    "ckey": "by",
+    "cvalue": "name",
+    "limit": null
+   },
+   "raw": "{\"intent\":\"move\",\"source\":\"~/Pictures/2026\",\"destination\":\"~/Pictures/tagged\",\"pattern\":\"*.pdf\",\"mode\":\"dry-run\",\"ckey\":\"by\",\"cvalue\":\"name\",\"limit\":null}",
+   "answer": "{\"intent\":\"move\",\"source\":\"~/Pictures/2026\",\"destination\":\"~/Pictures/tagged\",\"pattern\":\"*.pdf\",\"mode\":\"dry-run\",\"ckey\":\"by\",\"cvalue\":\"name\",\"limit\":null}",
+   "parsed": {
+    "intent": "move",
+    "source": "~/Pictures/2026",
+    "destination": "~/Pictures/tagged",
+    "pattern": "*.pdf",
+    "mode": "dry-run",
+    "ckey": "by",
+    "cvalue": "name",
+    "limit": null
+   },
+   "valid": true,
+   "exact": true,
+   "fields": {
+    "intent": true,
+    "source": true,
+    "destination": true,
+    "pattern": true,
+    "mode": true,
+    "ckey": true,
+    "cvalue": true,
+    "limit": true
+   },
+   "secs": 1.91
+  },
+  {
+   "id": "P2-049",
+   "template": "T3",
+   "prompt": "Trash the *.jpg files in ~/Pictures/2026 changed until 2026-09-30. Check only, do not modify anything.",
+   "gold": {
+    "intent": "trash",
+    "source": "~/Pictures/2026",
+    "destination": null,
+    "pattern": "*.jpg",
+    "mode": "check",
+    "ckey": "until",
+    "cvalue": "2026-09-30",
+    "limit": null
+   },
+   "raw": "{\"intent\":\"trash\",\"source\":\"~/Pictures/2026\",\"destination\":null,\"pattern\":\"*.jpg\",\"mode\":\"check\",\"ckey\":\"until\",\"cvalue\":\"2026-09-30\",\"limit\":null}",
+   "answer": "{\"intent\":\"trash\",\"source\":\"~/Pictures/2026\",\"destination\":null,\"pattern\":\"*.jpg\",\"mode\":\"check\",\"ckey\":\"until\",\"cvalue\":\"2026-09-30\",\"limit\":null}",
+   "parsed": {
+    "intent": "trash",
+    "source": "~/Pictures/2026",
+    "destination": null,
+    "pattern": "*.jpg",
+    "mode": "check",
+    "ckey": "until",
+    "cvalue": "2026-09-30",
+    "limit": null
+   },
+   "valid": true,
+   "exact": true,
+   "fields": {
+    "intent": true,
+    "source": true,
+    "destination": true,
+    "pattern": true,
+    "mode": true,
+    "ckey": true,
+    "cvalue": true,
+    "limit": true
+   },
+   "secs": 2.07
+  },
+  {
+   "id": "P2-050",
+   "template": "T5",
+   "prompt": "Verify that ~/Pictures/2026 has no *.log files changed since 2026-06-01. Check only, do not modify anything.",
+   "gold": {
+    "intent": "verify",
+    "source": "~/Pictures/2026",
+    "destination": null,
+    "pattern": "*.log",
+    "mode": "check",
+    "ckey": "since",
+    "cvalue": "2026-06-01",
+    "limit": null
+   },
+   "raw": "{\"intent\":\"verify\",\"source\":\"~/Pictures/2026\",\"destination\":null,\"pattern\":\"*.log\",\"mode\":\"check\",\"ckey\":\"since\",\"cvalue\":\"2026-06-01\",\"limit\":null}",
+   "answer": "{\"intent\":\"verify\",\"source\":\"~/Pictures/2026\",\"destination\":null,\"pattern\":\"*.log\",\"mode\":\"check\",\"ckey\":\"since\",\"cvalue\":\"2026-06-01\",\"limit\":null}",
+   "parsed": {
+    "intent": "verify",
+    "source": "~/Pictures/2026",
+    "destination": null,
+    "pattern": "*.log",
+    "mode": "check",
+    "ckey": "since",
+    "cvalue": "2026-06-01",
+    "limit": null
+   },
+   "valid": true,
+   "exact": true,
+   "fields": {
+    "intent": true,
+    "source": true,
+    "destination": true,
+    "pattern": true,
+    "mode": true,
+    "ckey": true,
+    "cvalue": true,
+    "limit": true
+   },
+   "secs": 1.96
+  }
+ ]
+}

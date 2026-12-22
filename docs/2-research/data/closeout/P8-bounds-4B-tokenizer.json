@@ -1,0 +1,26 @@
+{
+ "if_compact": {
+  "witness_chars": 38038,
+  "witness_tokens": 10585,
+  "n_predict": 1024,
+  "cannot_truncate_no_escape": false,
+  "witness_head": "{\"goal\":\"transform\",\"objects\":[{\"role\":\"constraints\",\"span\":{\"start\":9999999999999999,\"end\":9999999999999999},\"literal\":\"lllllllllllllllllllllllllllllllllllllll",
+  "witness_tail": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff\"}"
+ },
+ "if_tight": {
+  "witness_chars": 886,
+  "witness_tokens": 366,
+  "n_predict": 640,
+  "cannot_truncate_no_escape": true,
+  "witness_head": "{\"goal\":\"transform\",\"objects\":[{\"role\":\"constraints\",\"span\":{\"start\":9999999999999999,\"end\":9999999999999999},\"literal\":\"lllllllllllllllllllllllllllllllllllllll",
+  "witness_tail": "ssssssssssssssss\",\"fallback\":\"ffffffffffffffffffffffffffffffffffffffffffffffff\"}"
+ },
+ "if_flat": {
+  "witness_chars": 371,
+  "witness_tokens": 169,
+  "n_predict": 384,
+  "cannot_truncate_no_escape": true,
+  "witness_head": "{\"goal\":\"transform\",\"source\":\"ssssssssssssssssssssssssssssssssssssssssssssssss\",\"destination\":\"dddddddddddddddddddddddddddddddddddddddddddddddd\",\"pattern\":\"pppp",
+  "witness_tail": "9999999999999,\"confidence\":-9999999999999999.9999999999999999e-9999999999999999}"
+ }
+}

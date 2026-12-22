@@ -1,0 +1,11 @@
+[package]
+name = "p1probe"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+llama-cpp-2 = { version = "=0.1.161", default-features = false, features = ["common", "metal"] }
+
+[profile.release]
+opt-level = 3
+debug = false

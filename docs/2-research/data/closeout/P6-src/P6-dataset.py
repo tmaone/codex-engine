@@ -202,8 +202,8 @@ def main():
         "overlap_prompt_strings_valid_eval": len({r["prompt"] for r in valid} & eval_prompts),
         "overlap_train_valid": len({r["prompt"] for r in train} & {r["prompt"] for r in valid}),
         "system_prompt": SYSTEM,
-        "template_note": "T7/T8 text contains no {pattern}; gold pattern is drawn independently "
-                         "(unobservable slot, ceiling 200-(#T7+#T8))/200 on exact match)",
+        "template_note": "T8 text contains no {pattern}; its gold pattern is drawn independently "
+                         "(unobservable slot, ceiling (200-#T8)/200 on exact match)",
     }
     (out / "manifest.json").write_text(json.dumps(manifest, indent=1))
     print(json.dumps(manifest, indent=1))

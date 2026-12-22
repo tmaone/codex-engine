@@ -1,0 +1,131 @@
+{
+ "probe": "P8",
+ "date": "2026-12-22",
+ "python": "3.14.9",
+ "host": {
+  "model": "Apple M1",
+  "mem_gb": 16,
+  "os": "macOS-27.3.1-arm64-arm-64bit-Mach-O"
+ },
+ "llama_cpp": "1.2.0 build 13368 commit 7b923e60a (homebrew /opt/homebrew/bin/llama-server)",
+ "server_flags": {
+  "ngl": 99,
+  "threads": 4,
+  "ctx_total": 8192,
+  "slots": 4,
+  "ctx_per_slot": 2048,
+  "seed": 42
+ },
+ "request": {
+  "temperature": 0.0,
+  "top_k": 1,
+  "seed": 42,
+  "cache_prompt": false,
+  "concurrency": 4
+ },
+ "models": {
+  "0.8B": {
+   "file": "Qwen3.5-0.8B-Q4_K_M.gguf",
+   "bytes": 532517120,
+   "sha256_16": "bd258782e35f7f45"
+  },
+  "2B": {
+   "file": "Qwen3.5-2B-Q4_K_M.gguf",
+   "bytes": 1280835840,
+   "sha256_16": "aaf42c8b7c3cab2b"
+  },
+  "4B": {
+   "file": "Qwen3.5-4B-Q4_K_M.gguf",
+   "bytes": 2740937888,
+   "sha256_16": "00fe7986ff5f6b46"
+  }
+ },
+ "grammars": {
+  "if_pretty": {
+   "schema": "/Users/mds/codex-engine/docs/2-research/data/R2-schema-intentframe.json",
+   "schema_sha256": "2baa2893348321e0",
+   "gbnf": "/Users/mds/.hermes/cache/scratch/closeout-P8/P8-src/P8-if_pretty.gbnf",
+   "gbnf_bytes": 3721,
+   "gbnf_rules": 52,
+   "compact_gbnf": "/Users/mds/.hermes/cache/scratch/closeout-P8/P8-src/P8-if_pretty-compact.gbnf",
+   "compact_bytes": 3694,
+   "compact_rules": 52,
+   "space_rule_replaced": [
+    "space ::= | \" \" | \"\\n\"{1,2} [ \\t]{0,20}"
+   ],
+   "other_space_literals": []
+  },
+  "if_tight": {
+   "schema": "/Users/mds/.hermes/cache/scratch/closeout-P8/P8-src/P8-schema-if-tight.json",
+   "schema_sha256": "9e4dd80d3c40272c",
+   "gbnf": "/Users/mds/.hermes/cache/scratch/closeout-P8/P8-src/P8-if_tight.gbnf",
+   "gbnf_bytes": 3671,
+   "gbnf_rules": 52,
+   "compact_gbnf": "/Users/mds/.hermes/cache/scratch/closeout-P8/P8-src/P8-if_tight-compact.gbnf",
+   "compact_bytes": 3644,
+   "compact_rules": 52,
+   "space_rule_replaced": [
+    "space ::= | \" \" | \"\\n\"{1,2} [ \\t]{0,20}"
+   ],
+   "other_space_literals": []
+  },
+  "if_flat": {
+   "schema": "/Users/mds/.hermes/cache/scratch/closeout-P8/P8-src/P8-schema-if-flat.json",
+   "schema_sha256": "bc6b464b7f17683d",
+   "gbnf": "/Users/mds/.hermes/cache/scratch/closeout-P8/P8-src/P8-if_flat.gbnf",
+   "gbnf_bytes": 1849,
+   "gbnf_rules": 33,
+   "compact_gbnf": "/Users/mds/.hermes/cache/scratch/closeout-P8/P8-src/P8-if_flat-compact.gbnf",
+   "compact_bytes": 1822,
+   "compact_rules": 33,
+   "space_rule_replaced": [
+    "space ::= | \" \" | \"\\n\"{1,2} [ \\t]{0,20}"
+   ],
+   "other_space_literals": []
+  },
+  "contract": {
+   "schema": "/Users/mds/codex-engine/docs/2-research/data/R2-schema-contract.json",
+   "schema_sha256": "e1be9aaf278807af",
+   "gbnf": "/Users/mds/.hermes/cache/scratch/closeout-P8/P8-src/P8-contract.gbnf",
+   "gbnf_bytes": 51961,
+   "gbnf_rules": 600,
+   "compact_gbnf": "/Users/mds/.hermes/cache/scratch/closeout-P8/P8-src/P8-contract-compact.gbnf",
+   "compact_bytes": 51934,
+   "compact_rules": 600,
+   "space_rule_replaced": [
+    "space ::= | \" \" | \"\\n\"{1,2} [ \\t]{0,20}"
+   ],
+   "other_space_literals": []
+  }
+ },
+ "caps": {
+  "if_compact": 1024,
+  "if_tight": 640,
+  "if_flat": 384,
+  "contract_compact": 1024
+ },
+ "system_prompts": {
+  "if_compact": "same string as P2 SYSTEM[intentframe] (P2-src/P2-run.py)",
+  "if_tight": "You convert a file-operation request into one IntentFrame JSON object. Emit only the JSON. Fields: goal (one of enumerate, move, copy, transform, import, trash, verify, install, unknown); objects (array of at most 2 items, each {role: objects|destination|constraints|success|fallback, span:{start,end}, literal, candidates}); destination ({span:{start,end}} or null); constraints (array of at most 1 item {key: by|chunk|format|since|until, value}); success; fallback; confidence (0..1). literal and candidates hold exact substrings of the request, at most 48 characters, at most 2 candidates; span offsets are character offsets into the user request.",
+  "if_flat": "You convert a file-operation request into one IntentFrame JSON object. Emit only the JSON. Fields: goal (one of enumerate, move, copy, transform, import, trash, verify, install, unknown); source (exact substring of the request naming the source path, or null); destination (exact substring naming the destination path, or null); pattern (the file glob, e.g. *.csv, or null); constraint ({key: by|chunk|format|since|until, value} or null); mode (dry-run|check|apply or null); limit (integer or null); confidence (0..1).",
+  "contract_compact": "same string as P2 SYSTEM[contract]"
+ },
+ "template": "<|im_start|>system\\n{system}<|im_end|>\\n<|im_start|>user\\n{user}<|im_end|>\\n<|im_start|>assistant\\n<think>\\n\\n</think>\\n\\n",
+ "metrics": {
+  "schema_valid": "json.loads ok and P2 validator (P2-validate.py) returns no errors over the variant schema",
+  "non_empty": {
+   "intentframe variants": ">=1 object with non-blank literal or candidates (P2 if_flags)",
+   "flat": ">=1 of source/destination/pattern non-blank or constraint non-null"
+  },
+  "truncated": "server stop_type == 'limit'",
+  "exact_match": "valid and non-empty and every scorable field equal-or-containing gold",
+  "throughput_s_per_prompt": "wall seconds / n at 4 concurrent slots on the same server",
+  "worst_case_tokens": "tokenize(longest accepted no-escape document from the GBNF rule bounds) via /tokenize"
+ },
+ "notes": [
+  "concurrency 4 outputs byte-identical to concurrency 1 on 5/5 if_flat prompts (P8-smoke-flat-c1 vs c4)",
+  "contract_compact stopped at n=15 and if_tight 2B at n=27 to hold the 75-minute box",
+  "stop=['}'] negative control: 0/5 schema-valid on if_flat 4B (P8-smoke-stop.jsonl)",
+  "siblings: LoRA training + ML-accel benchmark active until ~22:40 (load 11.5-16.5 at 22:20); sibling llama-server from ~23:05"
+ ]
+}

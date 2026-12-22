@@ -1,0 +1,71 @@
+{
+ "seed": 77112231,
+ "source_generator": "P2-src/P2-dataset.py (copied, seed/N parameterized)",
+ "eval_set": "P2-dataset.jsonl",
+ "n_eval": 200,
+ "train": {
+  "n": 1500,
+  "templates": {
+   "T1": 96,
+   "T10": 96,
+   "T11": 96,
+   "T12": 96,
+   "T13": 96,
+   "T14": 96,
+   "T15": 96,
+   "T16": 96,
+   "T2": 96,
+   "T3": 96,
+   "T4": 96,
+   "T5": 96,
+   "T6": 96,
+   "T7": 96,
+   "T8": 60,
+   "T9": 96
+  },
+  "intent": {
+   "copy": 192,
+   "enumerate": 288,
+   "import": 192,
+   "install": 60,
+   "move": 288,
+   "transform": 96,
+   "trash": 192,
+   "verify": 192
+  }
+ },
+ "valid": {
+  "n": 150,
+  "templates": {
+   "T1": 10,
+   "T10": 10,
+   "T11": 10,
+   "T12": 10,
+   "T13": 10,
+   "T14": 10,
+   "T15": 10,
+   "T16": 10,
+   "T2": 10,
+   "T3": 10,
+   "T4": 10,
+   "T5": 10,
+   "T6": 10,
+   "T7": 10,
+   "T9": 10
+  },
+  "intent": {
+   "copy": 20,
+   "enumerate": 30,
+   "import": 20,
+   "move": 30,
+   "transform": 10,
+   "trash": 20,
+   "verify": 20
+  }
+ },
+ "overlap_prompt_strings_train_eval": 0,
+ "overlap_prompt_strings_valid_eval": 0,
+ "overlap_train_valid": 0,
+ "system_prompt": "Translate the file-operation request into one FileTask JSON object; reply with JSON only.\nSchema: {\"intent\":\"enumerate|move|copy|transform|trash|verify|import|install\",\"source\":string,\"destination\":string|null,\"pattern\":string,\"mode\":\"dry-run|apply|check\",\"ckey\":\"by|chunk|format|since|until\"|null,\"cvalue\":string|null,\"limit\":integer|null}\nsource = directory read from; destination = directory written, moved, copied, transformed, imported or archived into (null if none); in a Restore request source is restored into and destination is restored from. pattern = glob. mode: \"Dry run only.\" -> dry-run, \"Check only, do not modify anything.\" -> check, otherwise apply. constraint phrase: \"sorted by X\" -> by/X; \"in chunks of N\" -> chunk/N; \"converted to X\", \"rendered as X\" or \"emitted as X\" -> format/X; \"changed since D\" -> since/D; \"changed until D\" -> until/D; no phrase -> null/null. limit = N in \"Limit to at most N files.\", else null.",
+ "template_note": "T8 text contains no {pattern}; its gold pattern is drawn independently (unobservable slot, ceiling (200-#T8)/200 on exact match)"
+}

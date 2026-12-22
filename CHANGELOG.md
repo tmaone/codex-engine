@@ -4,6 +4,28 @@ All notable changes to the specification and the repository are recorded here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions are *specification*
 iterations; the software version starts at M0.
 
+## [3.0] — 2026-12-22 — implementation research folded
+
+### Added
+
+- **`docs/1-specification/codex-engine-spec-v3.0.md`** — Edition 3.0: Edition 2.6 plus round 16. Body
+  amendments (tiers §26.8/§30.6, governor §30.6, write gate §24.5, mount-type refusal §19.3, ladder
+  and bounded IntentFrame §30.5, watch §9.3) and **Annex O** (D141–D146, R247–R252, NFR70–NFR73,
+  measured tiers, NL-frame evidence, engine pins, acceleration, retrieval/learning/deletion/
+  corroboration, write gate and platform, corpora and licence, LoRA, v2.6 errata, what remains
+  unmeasured).
+- **`docs/1-specification/01-analysis/directive-round-16.md`** — the directive record for the edition.
+- **Close-out probes (`docs/2-research/data/closeout/P1`…`P8`)** — P1 static `llama-cpp-2` build and
+  the sampler-time grammar tax; P2 the 200-prompt census; P3 ORT embedder/reranker RSS; P4 Linux
+  cells; P5 process-crash atomicity; P6 LoRA n=200 and the GGUF round-trip; P7 M1 acceleration;
+  P8 the gate-chase. `IR-V18`…`IR-V35` in `2-research/verification-log.md`.
+
+### Changed
+
+- **`docs/2-research/2-R1`, `2-R2`, `2-R3`, `2-R4`, `2-R9`, `2-R10`, `2-R11`** — close-out update
+  sections (§13/§14) recording what the probes changed; `2-10` gains §19 (the close-out record) and
+  its §1.2 rows carry pointers.
+
 ## [Unreleased] — implementation research
 
 ### Added

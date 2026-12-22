@@ -1,0 +1,22 @@
+{"meta": {"variant": "if_flat", "model": "4B", "n_predict": 384, "concurrency": 4, "grammar": "/Users/mds/.hermes/cache/scratch/closeout-P8/P8-src/P8-if_flat-compact.gbnf", "grammar_bytes": 1822, "schema": "/Users/mds/.hermes/cache/scratch/closeout-P8/P8-src/P8-schema-if-flat.json", "system": "You convert a file-operation request into one IntentFrame JSON object. Emit only the JSON. Fields: goal (one of enumerate, move, copy, transform, import, trash, verify, install, unknown); source (exact substring of the request naming the source path, or null); destination (exact substring naming the destination path, or null); pattern (the file glob, e.g. *.csv, or null); constraint ({key: by|chunk|format|since|until, value} or null); mode (dry-run|check|apply or null); limit (integer or null); confidence (0..1).", "stop": null, "temperature": 0.0, "seed": 42, "started": "2026-12-22T23:02:37", "loadavg_start": [2.9013671875, 2.837890625, 3.216796875]}}
+if_flat 10/200 last=P2-010 valid=True ne=True stop=eos tok=41 ms=14906.5 elapsed=50s
+if_flat 20/200 last=P2-020 valid=True ne=True stop=eos tok=50 ms=17195.0 elapsed=93s
+if_flat 30/200 last=P2-030 valid=True ne=True stop=eos tok=43 ms=15305.5 elapsed=137s
+if_flat 40/200 last=P2-040 valid=True ne=True stop=eos tok=59 ms=20123.9 elapsed=180s
+if_flat 50/200 last=P2-050 valid=True ne=True stop=eos tok=60 ms=21208.2 elapsed=226s
+if_flat 60/200 last=P2-060 valid=True ne=True stop=eos tok=42 ms=17318.3 elapsed=275s
+if_flat 70/200 last=P2-070 valid=True ne=True stop=eos tok=55 ms=20497.1 elapsed=319s
+if_flat 80/200 last=P2-080 valid=True ne=True stop=eos tok=52 ms=21347.1 elapsed=369s
+if_flat 90/200 last=P2-090 valid=True ne=True stop=eos tok=58 ms=20122.1 elapsed=416s
+if_flat 100/200 last=P2-100 valid=True ne=True stop=eos tok=58 ms=22164.4 elapsed=467s
+if_flat 110/200 last=P2-110 valid=True ne=True stop=eos tok=44 ms=17898.1 elapsed=513s
+if_flat 120/200 last=P2-120 valid=True ne=True stop=eos tok=45 ms=9598.2 elapsed=552s
+if_flat 130/200 last=P2-130 valid=True ne=True stop=eos tok=44 ms=8342.2 elapsed=580s
+if_flat 140/200 last=P2-140 valid=True ne=True stop=eos tok=42 ms=13998.6 elapsed=612s
+if_flat 150/200 last=P2-150 valid=True ne=True stop=eos tok=48 ms=15374.7 elapsed=650s
+if_flat 160/200 last=P2-160 valid=True ne=True stop=eos tok=52 ms=14994.4 elapsed=687s
+if_flat 170/200 last=P2-170 valid=True ne=True stop=eos tok=60 ms=17823.4 elapsed=723s
+if_flat 180/200 last=P2-180 valid=True ne=True stop=eos tok=50 ms=14364.4 elapsed=760s
+if_flat 190/200 last=P2-190 valid=True ne=True stop=eos tok=42 ms=11216.3 elapsed=798s
+if_flat 200/200 last=P2-200 valid=True ne=True stop=eos tok=45 ms=8066.7 elapsed=829s
+{"done": "if_flat", "written": 200, "wall_s": 829.0, "loadavg_end": [2.41357421875, 2.59228515625, 2.869140625], "finished": "2026-12-22T23:16:26"}

@@ -1,0 +1,203 @@
+{
+ "n": 200,
+ "base": "/Users/mds/.hermes/cache/scratch/closeout-P6/eval-base-nothink.json",
+ "adapted": "/Users/mds/.hermes/cache/scratch/closeout-P6/eval-adapted-nothink.json",
+ "exact": {
+  "base": 21,
+  "adapted": 180,
+  "base_rate": 0.105,
+  "adapted_rate": 0.9,
+  "delta_pp": 79.5
+ },
+ "valid": {
+  "base": 200,
+  "adapted": 200
+ },
+ "paired": {
+  "both": 21,
+  "base_only": 0,
+  "adapted_only": 159,
+  "neither": 20,
+  "mcnemar_exact_p": 0.0
+ },
+ "bootstrap_ci95": {
+  "adapted": [
+   0.855,
+   0.94
+  ],
+  "base": [
+   0.065,
+   0.15
+  ],
+  "delta": [
+   0.74,
+   0.85
+  ]
+ },
+ "field_accuracy": {
+  "intent": {
+   "base_all": 0.54,
+   "adapted_all": 1.0,
+   "delta_all": 0.46,
+   "n_nonnull": 200,
+   "base_nonnull": 0.54,
+   "adapted_nonnull": 1.0,
+   "delta_nonnull": 0.46
+  },
+  "source": {
+   "base_all": 0.71,
+   "adapted_all": 0.955,
+   "delta_all": 0.245,
+   "n_nonnull": 200,
+   "base_nonnull": 0.71,
+   "adapted_nonnull": 0.955,
+   "delta_nonnull": 0.245
+  },
+  "destination": {
+   "base_all": 0.55,
+   "adapted_all": 0.98,
+   "delta_all": 0.43,
+   "n_nonnull": 101,
+   "base_nonnull": 0.7426,
+   "adapted_nonnull": 0.9604,
+   "delta_nonnull": 0.2178
+  },
+  "pattern": {
+   "base_all": 0.915,
+   "adapted_all": 0.945,
+   "delta_all": 0.03,
+   "n_nonnull": 200,
+   "base_nonnull": 0.915,
+   "adapted_nonnull": 0.945,
+   "delta_nonnull": 0.03
+  },
+  "mode": {
+   "base_all": 0.905,
+   "adapted_all": 1.0,
+   "delta_all": 0.095,
+   "n_nonnull": 200,
+   "base_nonnull": 0.905,
+   "adapted_nonnull": 1.0,
+   "delta_nonnull": 0.095
+  },
+  "ckey": {
+   "base_all": 0.405,
+   "adapted_all": 1.0,
+   "delta_all": 0.595,
+   "n_nonnull": 161,
+   "base_nonnull": 0.323,
+   "adapted_nonnull": 1.0,
+   "delta_nonnull": 0.677
+  },
+  "cvalue": {
+   "base_all": 0.635,
+   "adapted_all": 1.0,
+   "delta_all": 0.365,
+   "n_nonnull": 161,
+   "base_nonnull": 0.6087,
+   "adapted_nonnull": 1.0,
+   "delta_nonnull": 0.3913
+  },
+  "limit": {
+   "base_all": 0.94,
+   "adapted_all": 1.0,
+   "delta_all": 0.06,
+   "n_nonnull": 44,
+   "base_nonnull": 1.0,
+   "adapted_nonnull": 1.0,
+   "delta_nonnull": 0.0
+  }
+ },
+ "per_template": {
+  "T1": {
+   "n": 13,
+   "base_exact": 1,
+   "adapted_exact": 13
+  },
+  "T10": {
+   "n": 12,
+   "base_exact": 1,
+   "adapted_exact": 12
+  },
+  "T11": {
+   "n": 12,
+   "base_exact": 1,
+   "adapted_exact": 12
+  },
+  "T12": {
+   "n": 13,
+   "base_exact": 0,
+   "adapted_exact": 13
+  },
+  "T13": {
+   "n": 12,
+   "base_exact": 0,
+   "adapted_exact": 9
+  },
+  "T14": {
+   "n": 13,
+   "base_exact": 0,
+   "adapted_exact": 13
+  },
+  "T15": {
+   "n": 13,
+   "base_exact": 0,
+   "adapted_exact": 13
+  },
+  "T16": {
+   "n": 12,
+   "base_exact": 0,
+   "adapted_exact": 8
+  },
+  "T2": {
+   "n": 12,
+   "base_exact": 2,
+   "adapted_exact": 12
+  },
+  "T3": {
+   "n": 12,
+   "base_exact": 0,
+   "adapted_exact": 10
+  },
+  "T4": {
+   "n": 13,
+   "base_exact": 1,
+   "adapted_exact": 13
+  },
+  "T5": {
+   "n": 12,
+   "base_exact": 0,
+   "adapted_exact": 12
+  },
+  "T6": {
+   "n": 13,
+   "base_exact": 2,
+   "adapted_exact": 13
+  },
+  "T7": {
+   "n": 13,
+   "base_exact": 7,
+   "adapted_exact": 13
+  },
+  "T8": {
+   "n": 12,
+   "base_exact": 0,
+   "adapted_exact": 1
+  },
+  "T9": {
+   "n": 13,
+   "base_exact": 6,
+   "adapted_exact": 13
+  }
+ },
+ "observable_subset": {
+  "templates_excluded": [
+   "T8"
+  ],
+  "n": 188,
+  "base_exact": 21,
+  "adapted_exact": 179,
+  "base_rate": 0.1117,
+  "adapted_rate": 0.9521
+ }
+}

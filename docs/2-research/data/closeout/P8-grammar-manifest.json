@@ -1,0 +1,58 @@
+{
+ "if_pretty": {
+  "schema": "/Users/mds/codex-engine/docs/2-research/data/R2-schema-intentframe.json",
+  "schema_sha256": "2baa2893348321e0",
+  "gbnf": "/Users/mds/.hermes/cache/scratch/closeout-P8/P8-src/P8-if_pretty.gbnf",
+  "gbnf_bytes": 3721,
+  "gbnf_rules": 52,
+  "compact_gbnf": "/Users/mds/.hermes/cache/scratch/closeout-P8/P8-src/P8-if_pretty-compact.gbnf",
+  "compact_bytes": 3694,
+  "compact_rules": 52,
+  "space_rule_replaced": [
+   "space ::= | \" \" | \"\\n\"{1,2} [ \\t]{0,20}"
+  ],
+  "other_space_literals": []
+ },
+ "if_tight": {
+  "schema": "/Users/mds/.hermes/cache/scratch/closeout-P8/P8-src/P8-schema-if-tight.json",
+  "schema_sha256": "9e4dd80d3c40272c",
+  "gbnf": "/Users/mds/.hermes/cache/scratch/closeout-P8/P8-src/P8-if_tight.gbnf",
+  "gbnf_bytes": 3671,
+  "gbnf_rules": 52,
+  "compact_gbnf": "/Users/mds/.hermes/cache/scratch/closeout-P8/P8-src/P8-if_tight-compact.gbnf",
+  "compact_bytes": 3644,
+  "compact_rules": 52,
+  "space_rule_replaced": [
+   "space ::= | \" \" | \"\\n\"{1,2} [ \\t]{0,20}"
+  ],
+  "other_space_literals": []
+ },
+ "if_flat": {
+  "schema": "/Users/mds/.hermes/cache/scratch/closeout-P8/P8-src/P8-schema-if-flat.json",
+  "schema_sha256": "bc6b464b7f17683d",
+  "gbnf": "/Users/mds/.hermes/cache/scratch/closeout-P8/P8-src/P8-if_flat.gbnf",
+  "gbnf_bytes": 1849,
+  "gbnf_rules": 33,
+  "compact_gbnf": "/Users/mds/.hermes/cache/scratch/closeout-P8/P8-src/P8-if_flat-compact.gbnf",
+  "compact_bytes": 1822,
+  "compact_rules": 33,
+  "space_rule_replaced": [
+   "space ::= | \" \" | \"\\n\"{1,2} [ \\t]{0,20}"
+  ],
+  "other_space_literals": []
+ },
+ "contract": {
+  "schema": "/Users/mds/codex-engine/docs/2-research/data/R2-schema-contract.json",
+  "schema_sha256": "e1be9aaf278807af",
+  "gbnf": "/Users/mds/.hermes/cache/scratch/closeout-P8/P8-src/P8-contract.gbnf",
+  "gbnf_bytes": 51961,
+  "gbnf_rules": 600,
+  "compact_gbnf": "/Users/mds/.hermes/cache/scratch/closeout-P8/P8-src/P8-contract-compact.gbnf",
+  "compact_bytes": 51934,
+  "compact_rules": 600,
+  "space_rule_replaced": [
+   "space ::= | \" \" | \"\\n\"{1,2} [ \\t]{0,20}"
+  ],
+  "other_space_literals": []
+ }
+}

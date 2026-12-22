@@ -1,0 +1,69 @@
+{"meta": {"variant": "if_compact", "model": "0.8B", "n_predict": 1024, "concurrency": 4, "grammar": "/Users/mds/.hermes/cache/scratch/closeout-P8/P8-src/P8-if_pretty-compact.gbnf", "grammar_bytes": 3694, "schema": "/Users/mds/codex-engine/docs/2-research/data/R2-schema-intentframe.json", "system": "You convert a file-operation request into one IntentFrame JSON object. Emit only the JSON. Fields: goal (one of enumerate, move, copy, transform, import, trash, verify, install, unknown); objects (array of at most 4 items, each {role: objects|destination|constraints|success|fallback, span:{start,end}, literal, candidates}); destination ({span:{start,end}} or null); constraints (array of at most 1 item {key: by|chunk|format|since|until, value}); success; fallback; confidence (0..1). literal and candidates hold exact substrings of the request; span offsets are character offsets into the user request.", "stop": null, "temperature": 0.0, "seed": 42, "started": "2026-12-22T22:22:06", "loadavg_start": [9.67138671875, 6.8837890625, 4.10205078125]}}
+if_compact 10/200 last=P2-010 valid=True ne=True stop=eos tok=575 ms=44424.0 elapsed=82s
+if_compact 20/200 last=P2-020 valid=True ne=True stop=eos tok=246 ms=22749.3 elapsed=122s
+if_compact 30/200 last=P2-030 valid=False ne=False stop=length tok=1024 ms=54083.7 elapsed=210s
+if_compact 40/200 last=P2-040 valid=True ne=True stop=eos tok=263 ms=19134.7 elapsed=252s
+if_compact 50/200 last=P2-050 valid=True ne=True stop=eos tok=345 ms=13708.5 elapsed=312s
+if_compact 60/200 last=P2-060 valid=True ne=True stop=eos tok=73 ms=3044.7 elapsed=331s
+if_compact 70/200 last=P2-070 valid=True ne=True stop=eos tok=263 ms=10986.9 elapsed=392s
+if_compact 80/200 last=P2-080 valid=True ne=True stop=eos tok=80 ms=4539.1 elapsed=430s
+if_compact 90/200 last=P2-090 valid=True ne=True stop=eos tok=314 ms=18390.6 elapsed=468s
+if_compact 100/200 last=P2-100 valid=True ne=True stop=eos tok=320 ms=19001.8 elapsed=516s
+if_compact 110/200 last=P2-110 valid=True ne=True stop=eos tok=74 ms=4215.9 elapsed=559s
+if_compact 120/200 last=P2-120 valid=True ne=True stop=eos tok=62 ms=3919.3 elapsed=591s
+if_compact 130/200 last=P2-130 valid=True ne=True stop=eos tok=228 ms=12705.8 elapsed=657s
+if_compact 140/200 last=P2-140 valid=True ne=True stop=eos tok=726 ms=38857.3 elapsed=720s
+if_compact 150/200 last=P2-150 valid=True ne=True stop=eos tok=284 ms=16757.6 elapsed=787s
+if_compact 160/200 last=P2-160 valid=True ne=True stop=eos tok=268 ms=19024.7 elapsed=835s
+if_compact 170/200 last=P2-170 valid=True ne=True stop=eos tok=298 ms=17762.2 elapsed=899s
+if_compact 180/200 last=P2-180 valid=True ne=True stop=eos tok=203 ms=18815.5 elapsed=979s
+if_compact 190/200 last=P2-190 valid=True ne=True stop=eos tok=369 ms=39324.0 elapsed=1052s
+if_compact 200/200 last=P2-200 valid=True ne=True stop=eos tok=263 ms=17896.2 elapsed=1105s
+{"done": "if_compact", "written": 200, "wall_s": 1105.1, "loadavg_end": [4.82080078125, 4.35595703125, 4.1767578125], "finished": "2026-12-22T22:40:31"}
+{"meta": {"variant": "if_tight", "model": "0.8B", "n_predict": 640, "concurrency": 4, "grammar": "/Users/mds/.hermes/cache/scratch/closeout-P8/P8-src/P8-if_tight-compact.gbnf", "grammar_bytes": 3644, "schema": "/Users/mds/.hermes/cache/scratch/closeout-P8/P8-src/P8-schema-if-tight.json", "system": "You convert a file-operation request into one IntentFrame JSON object. Emit only the JSON. Fields: goal (one of enumerate, move, copy, transform, import, trash, verify, install, unknown); objects (array of at most 2 items, each {role: objects|destination|constraints|success|fallback, span:{start,end}, literal, candidates}); destination ({span:{start,end}} or null); constraints (array of at most 1 item {key: by|chunk|format|since|until, value}); success; fallback; confidence (0..1). literal and candidates hold exact substrings of the request, at most 48 characters, at most 2 candidates; span offsets are character offsets into the user request.", "stop": null, "temperature": 0.0, "seed": 42, "started": "2026-12-22T22:40:31", "loadavg_start": [4.82080078125, 4.35595703125, 4.1767578125]}}
+if_tight 10/200 last=P2-010 valid=True ne=True stop=eos tok=81 ms=7095.8 elapsed=20s
+if_tight 20/200 last=P2-020 valid=True ne=True stop=eos tok=88 ms=6212.0 elapsed=36s
+if_tight 30/200 last=P2-030 valid=True ne=True stop=eos tok=91 ms=7842.2 elapsed=56s
+if_tight 40/200 last=P2-040 valid=True ne=True stop=eos tok=83 ms=6562.9 elapsed=71s
+if_tight 50/200 last=P2-050 valid=True ne=True stop=eos tok=105 ms=8565.1 elapsed=90s
+if_tight 60/200 last=P2-060 valid=True ne=True stop=eos tok=90 ms=7505.7 elapsed=106s
+if_tight 70/200 last=P2-070 valid=True ne=True stop=eos tok=101 ms=8195.5 elapsed=126s
+if_tight 80/200 last=P2-080 valid=True ne=True stop=eos tok=84 ms=6759.6 elapsed=141s
+if_tight 90/200 last=P2-090 valid=True ne=True stop=eos tok=86 ms=6219.6 elapsed=161s
+if_tight 100/200 last=P2-100 valid=True ne=True stop=eos tok=57 ms=5354.7 elapsed=177s
+if_tight 110/200 last=P2-110 valid=True ne=True stop=eos tok=74 ms=6346.3 elapsed=195s
+if_tight 120/200 last=P2-120 valid=True ne=True stop=eos tok=67 ms=6109.7 elapsed=212s
+if_tight 130/200 last=P2-130 valid=True ne=True stop=eos tok=84 ms=6200.5 elapsed=228s
+if_tight 140/200 last=P2-140 valid=True ne=True stop=eos tok=85 ms=6755.7 elapsed=247s
+if_tight 150/200 last=P2-150 valid=True ne=True stop=eos tok=89 ms=7348.0 elapsed=266s
+if_tight 160/200 last=P2-160 valid=True ne=True stop=eos tok=83 ms=6222.0 elapsed=282s
+if_tight 170/200 last=P2-170 valid=True ne=True stop=eos tok=87 ms=7591.5 elapsed=301s
+if_tight 180/200 last=P2-180 valid=True ne=True stop=eos tok=87 ms=6145.4 elapsed=316s
+if_tight 190/200 last=P2-190 valid=True ne=True stop=eos tok=78 ms=5363.3 elapsed=337s
+if_tight 200/200 last=P2-200 valid=True ne=True stop=eos tok=84 ms=4617.0 elapsed=348s
+{"done": "if_tight", "written": 200, "wall_s": 348.4, "loadavg_end": [3.56982421875, 3.67431640625, 3.8896484375], "finished": "2026-12-22T22:46:19"}
+{"meta": {"variant": "if_flat", "model": "0.8B", "n_predict": 384, "concurrency": 4, "grammar": "/Users/mds/.hermes/cache/scratch/closeout-P8/P8-src/P8-if_flat-compact.gbnf", "grammar_bytes": 1822, "schema": "/Users/mds/.hermes/cache/scratch/closeout-P8/P8-src/P8-schema-if-flat.json", "system": "You convert a file-operation request into one IntentFrame JSON object. Emit only the JSON. Fields: goal (one of enumerate, move, copy, transform, import, trash, verify, install, unknown); source (exact substring of the request naming the source path, or null); destination (exact substring naming the destination path, or null); pattern (the file glob, e.g. *.csv, or null); constraint ({key: by|chunk|format|since|until, value} or null); mode (dry-run|check|apply or null); limit (integer or null); confidence (0..1).", "stop": null, "temperature": 0.0, "seed": 42, "started": "2026-12-22T22:46:20", "loadavg_start": [3.56982421875, 3.67431640625, 3.8896484375]}}
+if_flat 10/200 last=P2-010 valid=True ne=True stop=eos tok=42 ms=3620.3 elapsed=15s
+if_flat 20/200 last=P2-020 valid=True ne=True stop=eos tok=72 ms=5504.0 elapsed=28s
+if_flat 30/200 last=P2-030 valid=True ne=True stop=eos tok=62 ms=5464.5 elapsed=41s
+if_flat 40/200 last=P2-040 valid=True ne=True stop=eos tok=66 ms=5138.1 elapsed=54s
+if_flat 50/200 last=P2-050 valid=True ne=True stop=eos tok=65 ms=5497.6 elapsed=67s
+if_flat 60/200 last=P2-060 valid=True ne=True stop=eos tok=70 ms=6150.8 elapsed=82s
+if_flat 70/200 last=P2-070 valid=True ne=True stop=eos tok=62 ms=5379.7 elapsed=96s
+if_flat 80/200 last=P2-080 valid=True ne=True stop=eos tok=61 ms=5061.2 elapsed=110s
+if_flat 90/200 last=P2-090 valid=True ne=True stop=eos tok=65 ms=5861.6 elapsed=122s
+if_flat 100/200 last=P2-100 valid=True ne=True stop=eos tok=65 ms=5653.5 elapsed=136s
+if_flat 110/200 last=P2-110 valid=True ne=True stop=eos tok=70 ms=5135.6 elapsed=149s
+if_flat 120/200 last=P2-120 valid=True ne=True stop=eos tok=73 ms=6055.5 elapsed=164s
+if_flat 130/200 last=P2-130 valid=True ne=True stop=eos tok=61 ms=4659.6 elapsed=178s
+if_flat 140/200 last=P2-140 valid=True ne=True stop=eos tok=56 ms=2295.5 elapsed=185s
+if_flat 150/200 last=P2-150 valid=True ne=True stop=eos tok=63 ms=4237.1 elapsed=199s
+if_flat 160/200 last=P2-160 valid=True ne=True stop=eos tok=66 ms=5276.8 elapsed=211s
+if_flat 170/200 last=P2-170 valid=True ne=True stop=eos tok=68 ms=5835.1 elapsed=225s
+if_flat 180/200 last=P2-180 valid=True ne=True stop=eos tok=57 ms=4003.3 elapsed=237s
+if_flat 190/200 last=P2-190 valid=True ne=True stop=eos tok=57 ms=4211.7 elapsed=252s
+if_flat 200/200 last=P2-200 valid=True ne=True stop=eos tok=58 ms=4003.3 elapsed=262s
+{"done": "if_flat", "written": 200, "wall_s": 262.1, "loadavg_end": [3.0419921875, 3.490234375, 3.7490234375], "finished": "2026-12-22T22:50:42"}
+{"meta": {"variant": "contract_compact", "model": "0.8B", "n_predict": 1024, "concurrency": 4, "grammar": "/Users/mds/.hermes/cache/scratch/closeout-P8/P8-src/P8-contract-compact.gbnf", "grammar_bytes": 51934, "schema": "/Users/mds/codex-engine/docs/2-research/data/R2-schema-contract.json", "system": "You convert a file-operation request into one Contract execution plan as a JSON object. Emit only the JSON. Fields: id (uuidv7 string); from (user|agent|session|cron|tui|mcp); nodes (array of at most 2 execution nodes, each with id, kind and that kind's required parameters, e.g. cell needs path, tool needs bin and argv, report needs format, assert needs check); mode (dry-run|check|apply); optional verbosity, priority, deadline, wait, report, rollback, postconditions, satisfiable, secrets, annotations. Never repeat a node.", "stop": null, "temperature": 0.0, "seed": 42, "started": "2026-12-22T22:50:42", "loadavg_start": [3.0419921875, 3.490234375, 3.7490234375]}}
+contract_compact 10/200 last=P2-010 valid=True ne=True stop=eos tok=108 ms=6674.4 elapsed=117s
+ALLDONE

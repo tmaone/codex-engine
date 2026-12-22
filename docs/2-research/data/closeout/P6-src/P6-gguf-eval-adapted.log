@@ -1,0 +1,150 @@
+start 22:12:25
+  25/200 elapsed 67s
+  50/200 elapsed 137s
+  75/200 elapsed 204s
+  100/200 elapsed 253s
+  125/200 elapsed 287s
+  150/200 elapsed 327s
+  175/200 elapsed 358s
+  200/200 elapsed 387s
+{
+ "tag": "adapted-nogrammar",
+ "n": 200,
+ "grammar": false,
+ "n_predict": 160,
+ "exact": 176,
+ "valid": 200,
+ "field_accuracy": {
+  "intent": 1.0,
+  "source": 0.97,
+  "destination": 0.935,
+  "pattern": 0.945,
+  "mode": 1.0,
+  "ckey": 1.0,
+  "cvalue": 1.0,
+  "limit": 1.0
+ },
+ "field_accuracy_nonnull": {
+  "intent": {
+   "n": 200,
+   "acc": 1.0
+  },
+  "source": {
+   "n": 200,
+   "acc": 0.97
+  },
+  "destination": {
+   "n": 101,
+   "acc": 0.8713
+  },
+  "pattern": {
+   "n": 200,
+   "acc": 0.945
+  },
+  "mode": {
+   "n": 200,
+   "acc": 1.0
+  },
+  "ckey": {
+   "n": 161,
+   "acc": 1.0
+  },
+  "cvalue": {
+   "n": 161,
+   "acc": 1.0
+  },
+  "limit": {
+   "n": 44,
+   "acc": 1.0
+  }
+ },
+ "median_latency_ms": 1997.2,
+ "loadavg_start_end": [
+  [
+   2.46435546875,
+   2.84033203125,
+   3.029296875
+  ],
+  [
+   2.7900390625,
+   2.5595703125,
+   2.79736328125
+  ]
+ ],
+ "elapsed_s": 387.3
+}
+  25/200 elapsed 30s
+  50/200 elapsed 61s
+  75/200 elapsed 91s
+  100/200 elapsed 121s
+  125/200 elapsed 153s
+  150/200 elapsed 184s
+  175/200 elapsed 215s
+  200/200 elapsed 246s
+{
+ "tag": "adapted-grammar",
+ "n": 200,
+ "grammar": true,
+ "n_predict": 128,
+ "exact": 176,
+ "valid": 200,
+ "field_accuracy": {
+  "intent": 1.0,
+  "source": 0.97,
+  "destination": 0.935,
+  "pattern": 0.945,
+  "mode": 1.0,
+  "ckey": 1.0,
+  "cvalue": 1.0,
+  "limit": 1.0
+ },
+ "field_accuracy_nonnull": {
+  "intent": {
+   "n": 200,
+   "acc": 1.0
+  },
+  "source": {
+   "n": 200,
+   "acc": 0.97
+  },
+  "destination": {
+   "n": 101,
+   "acc": 0.8713
+  },
+  "pattern": {
+   "n": 200,
+   "acc": 0.945
+  },
+  "mode": {
+   "n": 200,
+   "acc": 1.0
+  },
+  "ckey": {
+   "n": 161,
+   "acc": 1.0
+  },
+  "cvalue": {
+   "n": 161,
+   "acc": 1.0
+  },
+  "limit": {
+   "n": 44,
+   "acc": 1.0
+  }
+ },
+ "median_latency_ms": 1215.8,
+ "loadavg_start_end": [
+  [
+   2.7900390625,
+   2.5595703125,
+   2.79736328125
+  ],
+  [
+   2.8271484375,
+   2.67236328125,
+   2.7734375
+  ]
+ ],
+ "elapsed_s": 245.8
+}
+end 22:22:58

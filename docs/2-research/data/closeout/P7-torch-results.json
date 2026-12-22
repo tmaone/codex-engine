@@ -1,0 +1,49 @@
+{
+ "torch": "2.16.0",
+ "mps_built": true,
+ "mps_available": true,
+ "loadavg": [
+  3.15,
+  4.0,
+  4.05
+ ],
+ "results": [
+  {
+   "device": "cpu",
+   "dtype": "fp32",
+   "n": 2048,
+   "setup_s": 0.0911,
+   "first_call_s": 0.0243,
+   "median_s": 0.02292,
+   "min_s": 0.02165,
+   "gflops_median": 749.5,
+   "gflops_min": 793.3,
+   "mps_alloc_mb": null
+  },
+  {
+   "device": "mps",
+   "dtype": "fp32",
+   "n": 2048,
+   "setup_s": 0.2154,
+   "first_call_s": 0.2065,
+   "median_s": 0.04948,
+   "min_s": 0.02499,
+   "gflops_median": 347.2,
+   "gflops_min": 687.4,
+   "mps_alloc_mb": 50.3
+  },
+  {
+   "device": "mps",
+   "dtype": "fp16",
+   "n": 2048,
+   "setup_s": 0.7553,
+   "first_call_s": 0.2691,
+   "median_s": 0.03045,
+   "min_s": 0.02216,
+   "gflops_median": 564.2,
+   "gflops_min": 775.2,
+   "mps_alloc_mb": 25.2
+  }
+ ],
+ "max_rss_b": 455901184
+}

@@ -1,0 +1,72 @@
+{
+ "if_flat": {
+  "n": 200,
+  "schema_valid": 200,
+  "schema_valid_pct": 100.0,
+  "non_empty": 198,
+  "non_empty_pct": 99.0,
+  "valid_and_non_empty": 198,
+  "valid_and_non_empty_pct": 99.0,
+  "truncated_length": 0,
+  "truncated_pct": 0.0,
+  "finish_eos": 200,
+  "transport_errors": 0,
+  "unparseable": 0,
+  "exact_match": 84,
+  "exact_match_pct": 42.0,
+  "tokens_mean": 51.7,
+  "tokens_median": 53.0,
+  "tokens_min": 39,
+  "tokens_max": 67,
+  "latency_ms_median": 16325.0,
+  "latency_ms_mean": 16533.0,
+  "latency_ms_p90": 21242.0,
+  "ms_per_token_median": 279.24,
+  "field_accuracy": {
+   "intent": {
+    "n": 200,
+    "correct": 138,
+    "acc": 0.69
+   },
+   "source": {
+    "n": 200,
+    "correct": 186,
+    "acc": 0.93
+   },
+   "destination": {
+    "n": 101,
+    "correct": 89,
+    "acc": 0.8812
+   },
+   "pattern": {
+    "n": 200,
+    "correct": 187,
+    "acc": 0.935
+   },
+   "ckey": {
+    "n": 161,
+    "correct": 83,
+    "acc": 0.5155
+   },
+   "cvalue": {
+    "n": 161,
+    "correct": 83,
+    "acc": 0.5155
+   },
+   "mode": {
+    "n": 200,
+    "correct": 197,
+    "acc": 0.985
+   },
+   "limit": {
+    "n": 44,
+    "correct": 44,
+    "acc": 1.0
+   }
+  },
+  "reasons": {
+   "valid": 200
+  },
+  "n_zero_objects_or_nodes": 200
+ }
+}

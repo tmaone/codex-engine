@@ -439,3 +439,39 @@ hides uncertainty in a free field).
 4. `§4/§5` "empty-but-valid passes a schema check" is a hypothesis not observed: the grammar made
    empties impossible (0/200); the real degenerate class is **truncated-valid-so-far**.
 
+---
+
+## 14. Close-out probe update — P8 (gate-chase, 2026-12-22)
+
+`data/closeout/P8-gate-chase.md`: the gate is **met at 0.8B once the grammar's own bounds make
+`finish=length` impossible** — compact whitespace alone is not enough.
+
+| Variant (0.8B, 200 prompts, greedy, Metal, 4 slots) | cap | worst-case doc tokens | valid ∧ non-empty | truncated | exact match |
+|---|---|---|---|---|---|
+| R2 IntentFrame, **compact whitespace** | 1024 | 10,585 (can hit cap) | **97.5 %** | 2.5 % | 0 % |
+| **tight** (objects ≤ 2 × candidates ≤ 2 × `maxLength` 48/32), compact | 640 | 366 | **100 %** | 0 | 0 % |
+| **flat** 8-slot frame, compact | 384 | 169 | **100 %** | 0 | **20.0 %** |
+| flat, 2B | 384 | 169 | 96.0 % (8 all-null frames) | 0 | 6.5 % |
+| flat, 4B | 384 | 169 | 99.0 % | 0 | **42.0 %** |
+| tight, 2B | 640 | 366 | 100 % (n=27 partial) | 0 | — |
+| R2 Contract, compact | 1024 | unbounded recursion | 8/15 valid, 7 truncated | 47 % | — |
+
+**The mechanism**: when the grammar's worst accepted document (366 or 169 tokens) is below
+`max_tokens`, truncation and invalid JSON become structurally impossible. The bounded frame is
+therefore the design that meets the 20-17 exit; it also costs 1.3–1.7 s per prompt instead of
+4–5 s (65–88 tokens rather than 280–340). Compact whitespace alone leaves 175/200 still filling
+`maxItems: 8`; `Contract` still truncates at 1024 (7/15) because its untyped `do`/`branches`
+recursion has no finite worst case — a bounded, acyclic Contract grammar remains to be written.
+
+Negatives recorded by P8: stopping at `}` yields 0/5 valid (the brace is stripped by the sampler
+path); 2B rewrites literals (`~/Music` → `/home/user/Music`) and produces 8 all-null "install"
+frames on the flat frame; the 0.8B emits a false-positive constraint slot in 38/39 cases;
+batching is bit-identical to concurrency 1.
+
+**What this changes.** §1's "LLM emits IntentFrame, engine lowers" is right in target but the frame
+must be **bounded by construction** (`objects ≤ 2`, `candidates ≤ 2`, `maxLength`, `minLength: 1`
+on required strings), serialised compact, with a schema-derived `max_tokens` above the worst-case
+document. The 20-17 exit is reachable at 0.8B on that design; value accuracy (20 % exact at 0.8B,
+42 % at 4B) stays the separate semantic question.
+
+

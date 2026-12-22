@@ -1,0 +1,20 @@
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 1449.06it/s]
+time: command terminated abnormally
+     1832.98 real       533.86 user       195.82 sys
+          2361688064  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             1785625  page reclaims
+                3587  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                  22  messages sent
+                  60  messages received
+                   0  signals received
+                6539  voluntary context switches
+             5079562  involuntary context switches
+       1876346454880  instructions retired
+       1582579672698  cycles elapsed
+          7070781016  peak memory footprint

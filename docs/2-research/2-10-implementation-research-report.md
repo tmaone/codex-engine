@@ -1326,15 +1326,17 @@ item's row in §1.2 carries a pointer to this section and the item report has a 
 | **P3** | R-IMPL-1 | ORT 1.32 CPU: bge-small int8 442 MiB peak; EmbeddingGemma-2 Q8 1,484; Qwen3-Embedding 0.6B 1,913; bge-reranker int8 **1,696** (charge 0.60 GB); fp32 1,785; 250k-vocab tokenizer 353–382 MiB; CoreML EP slower (253 vs 181 ms) and broken for eg2/Qwen3-Embedding, reranker 52.5 s | `standard` holds **only** with the small int8 embedder (2.19–2.51 GB); `max` with 4B@8K + eg2 + reranker = **7.07 GB**, fails; reranker 2.8× its charge; CoreML not the default |
 | **P4** | R-IMPL-10, R-IMPL-11 | Ubuntu 26.04 (7.0.0), Ubuntu 24.04 (6.8), Alpine 3.24 (6.18, musl): ext4 fsync 1.338/2.346 ms, xfs 0.160/0.705; §24.5 commit ext4 3.136/4.230, xfs 0.830/1.795, NFS 2.746/9.073 (dir fsync no-op); **ext4 `FICLONE` EOPNOTSUPP**; **`RWF_ATOMIC` EOPNOTSUPP** everywhere; **NFS `flock` EAGAIN like a local fs**; `dm-flakey` old bytes survive; `SO_PEERPIDFD` works 6.8/6.18/7.0, **musl lacks the constant**; inotify `IN_MODIFY` on same-size pwrite; overflow `wd=-1`; cgroup v2 user delegation on Ubuntu, operator delegation on Alpine; uutils `stat` on Ubuntu 26.04 | Linux column measured; three mechanisms corrected (clone on ext4, atomic writes, NFS errno) |
 | **P5** | R-IMPL-10 | 1,600 SIGKILLs inside the §24.5 sequence: **0 partial**; leaks = pre-rename kills | process-crash atomicity confirmed; power loss still blocked |
-| **P6** | R-IMPL-9 | LoRA n ≥ 200 eval; GGUF round-trip | see §19.2 |
-| **P7** | R-IMPL-3, R-IMPL-1 | M1 acceleration: llama.cpp Metal vs CPU, MLX, ORT/CoreML, PyTorch MPS | see §19.2 |
-| **P8** | R-IMPL-2, R-IMPL-4 | gate-chase: compact-whitespace + bounded IntentFrame grammar, full 200 census | see §19.2 |
+| **P6** | R-IMPL-9 | LoRA at the frozen 200-prompt IntentFrame set: base 21/200 (10.5 %) → adapted **180/200 (90.0 %)** exact, McNemar 0/159 (p < 1e-47), delta CI 74–85 pp, **no field regressed** (n=30 scope regression was an artefact); 30.5 min, 28.89 MB adapter; **GGUF round-trip works on unmerged-name bases** (176/200 = 88 % via `llama-server --lora`), fails on a merged-name base (#33843) | D139 stays a research switch but the gate narrows to four items (retrieval comparator, replay, 2B, held-out template); the runtime is no longer the blocker |
+| **P7** | R-IMPL-3, R-IMPL-1 | 0.8B n=200: Metal 19.3 best / 36.3 median ms-tok, 764 MiB; CPU 35.3 / 1,259 MiB; crate build ~18 % slower than Homebrew; MLX GPU 24–28 ms/tok, 844 MiB; PyTorch MPS no win; ORT CPU EP for embed/rerank; llama.cpp-Metal encode 1.06 s/794 tok, 787 MiB; first-run Metal compile 9–10 s | Metal default with **one GPU tenant**; Metal is also ~500 MiB cheaper than CPU-only, so the tier numbers assume Metal |
+| **P8** | R-IMPL-2, R-IMPL-4 | gate-chase: 0.8B **200/200 valid ∧ non-empty** with a bounded compact grammar (tight: objects ≤2 × candidates ≤2 × maxLength; flat 8-slot frame), 0 truncation, 1.3–1.7 s/prompt; compact whitespace alone 97.5 %; Contract still truncates 7/15 at 1024; exact match 20 % (0.8B flat), 42 % (4B) | **the 20-17 exit is met at 0.8B iff the grammar bounds the worst-case document below `max_tokens`**; value accuracy is the separate residual |
 
 ### 19.2 What remains open after the close-out
 
-The close-out table for P6–P8 is appended below when those probes land (they were dispatched after
-P1–P5). The blocked list of §18.4 shrinks to: x86_64 hardware (no second machine; Rosetta is
-present but translated measurements are not representative), power-loss durability, semantic
-adequacy of the NL path on real traffic, and the embedding-inversion rate on our own codes.
+With P6–P8 in: **no blocked probe from the original list remains open except x86_64 hardware and
+power-loss durability**; the open questions are now decisions the build rounds must answer on real
+traffic — semantic adequacy of the bounded frame (20–42 % exact on synthetic templates), the
+retrieval/few-shot comparator for the adapter, counterfactual replay, 2B/tight and bounded-Contract
+census at n > 15, and the embedding-inversion rate on our own codes. Rosetta is present on this
+host but translated measurements are not representative, so x86_64 stays unmeasured.
 
 

@@ -1,0 +1,9 @@
+
+
+Loading model... |-\|/-\|0.01.422.988 E llama_adapter_lora_init_from_file_ptr: failed to apply lora adapter: LoRA tensor 'blk.10.attn_gate.weight' does not exist in base model (hint: maybe wrong base model?)
+0.01.423.158 E cmn  common_init_: failed to load lora adapter 'p6-lora.gguf'
+0.01.423.162 E cmn  common_init_: failed to create context with model 'base-merged-bf16.gguf'
+0.01.423.164 E srv    load_model: failed to create_context with model 'base-merged-bf16.gguf'
+0.01.423.444 E srv  server_run_i: exiting due to model loading error
+llama_server exited with code 1
+/ Error: the server exited before becoming ready

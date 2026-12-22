@@ -1,0 +1,7 @@
+root ::= "{" ws "\"intent\"" ws ":" ws intent "," ws "\"source\"" ws ":" ws str "," ws "\"destination\"" ws ":" ws ( str | "null" ) "," ws "\"pattern\"" ws ":" ws str "," ws "\"mode\"" ws ":" ws mode "," ws "\"ckey\"" ws ":" ws ( ckey | "null" ) "," ws "\"cvalue\"" ws ":" ws ( str | "null" ) "," ws "\"limit\"" ws ":" ws ( int | "null" ) ws "}"
+intent ::= "\"enumerate\"" | "\"move\"" | "\"copy\"" | "\"transform\"" | "\"trash\"" | "\"verify\"" | "\"import\"" | "\"install\""
+mode ::= "\"dry-run\"" | "\"apply\"" | "\"check\""
+ckey ::= "\"by\"" | "\"chunk\"" | "\"format\"" | "\"since\"" | "\"until\""
+str ::= "\"" ( [^"\\] | "\\" ( ["\\/bfnrt] | "u" [0-9a-fA-F]{4} ) )* "\""
+int ::= "0" | [1-9] [0-9]*
+ws ::= [ \t\n]*

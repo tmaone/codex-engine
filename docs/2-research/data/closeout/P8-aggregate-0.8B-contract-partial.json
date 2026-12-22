@@ -1,0 +1,58 @@
+{
+ "contract_compact": {
+  "n": 15,
+  "schema_valid": 8,
+  "schema_valid_pct": 53.3,
+  "non_empty": 8,
+  "non_empty_pct": 53.3,
+  "valid_and_non_empty": 8,
+  "valid_and_non_empty_pct": 53.3,
+  "truncated_length": 7,
+  "truncated_pct": 46.7,
+  "finish_eos": 8,
+  "transport_errors": 0,
+  "unparseable": 7,
+  "exact_match": 1,
+  "exact_match_pct": 6.7,
+  "tokens_mean": 563.5,
+  "tokens_median": 338,
+  "tokens_min": 93,
+  "tokens_max": 1024,
+  "latency_ms_median": 22953.0,
+  "latency_ms_mean": 32369.0,
+  "latency_ms_p90": 60239.0,
+  "ms_per_token_median": 58.2,
+  "field_accuracy": {
+   "mode": {
+    "n": 8,
+    "correct": 8,
+    "acc": 1.0
+   },
+   "source": {
+    "n": 8,
+    "correct": 5,
+    "acc": 0.625
+   },
+   "destination": {
+    "n": 2,
+    "correct": 2,
+    "acc": 1.0
+   },
+   "pattern": {
+    "n": 8,
+    "correct": 4,
+    "acc": 0.5
+   },
+   "limit": {
+    "n": 3,
+    "correct": 0,
+    "acc": 0.0
+   }
+  },
+  "reasons": {
+   "unparseable_truncated": 7,
+   "valid": 8
+  },
+  "n_zero_objects_or_nodes": 0
+ }
+}

@@ -234,3 +234,41 @@ The on-device LoRA path is mechanically and economically real on a 16 GB M1: ten
 | roadmap 20-19 exit | add "one adapter converted to GGUF and served by llama.cpp on Qwen3.5-0.8B" (currently not achievable) and "adapter eval on 200 held-out rows with no field regression" |
 | roadmap §7 risk row "Learning stores are ignored or harmful" | add the measured row: +33.3 pp exact / −16.7 pp scope at n = 30; the adapter gain does not yet beat a few-shot baseline |
 | register R244 / D139 | annotate: D139 remains research-only; promote when S6 + S8 pass |
+
+---
+
+## 13. Close-out probe update — P6 (n = 200 eval and the GGUF round-trip, 2026-12-22)
+
+`data/closeout/P6-lora-scaleup.md`. The two questions this report could not answer at n = 30 are
+now measured at the frozen 200-prompt IntentFrame set (r16, scale 2.0, lr 1e-4, 16 layers,
+`mask_prompt`, seq 384; 1,500 train rows from the P2 generator at a new seed, zero prompt overlap
+with the eval set; adapted = step-150, val loss 0.559 → 0.001).
+
+| Metric (n = 200, greedy, no-think) | base | adapted |
+|---|---|---|
+| exact match | 21/200 = 10.5 % (CI 6.5–15.0) | **180/200 = 90.0 %** (CI 85.5–94.0) |
+| McNemar | 0 base-only / **159 adapted-only** (p < 1e-47) | bootstrap delta CI **74.0–85.0 pp** |
+| per-field | intent .540, source .710, destination .550, pattern .915, mode .905, ckey .405, cvalue .635, limit .940 | intent 1.000, source .955, destination .980, pattern .945, mode 1.000, ckey 1.000, cvalue 1.000, limit 1.000 |
+| cost | — | 1,833 s wall (30.5 min), 2.36 GB RSS / 7.07 GB footprint, adapter 28.89 MB (7.22 M params, 0.959 %) |
+
+- **No field regressed** — the n=30 scope regression was a small-sample artefact. The 20 misses
+  are 11 unobservable gold slots (P2's T8 template never prints `pattern`; ceiling 188/200, the
+  adapted model reaches 179/188 = 95.2 %), 5 `codex-engine` → `codex-engine-engine` rewrites and 4
+  restore inversions.
+- **GGUF round-trip works on unmerged-name bases.** mlx → PEFT → `convert_lora_to_gguf.py`
+  (1.2.0 and HEAD, byte-identical output) → `llama-server 1.2.0 --lora` on the unsloth Q4_K_M base
+  scores **176/200 exact (88.0 %), 200/200 valid** — 4 rows below MLX, outputs visibly changed on
+  every prompt. On a base converted today from Qwen/Qwen3.5-0.8B BF16 (merged `attn_qkv_gate` /
+  `ssm_beta_alpha` names) it **fails**: `LoRA tensor 'blk.10.attn_gate.weight' does not exist in
+  base model` (#33843 open, PR #33869 unmerged). Both published bases checked (unsloth Q4_K_M,
+  ggml-org Q4_0) are unmerged.
+- Grammar on/off on the base GGUF: 24 vs 25/200 exact — the grammar does not change semantics; on
+  the adapted model the grammar cuts latency 1,997 → 1,216 ms.
+
+**What this changes.** D139's "the engine cannot load it" was too strong for published GGUFs and
+exactly right for self-converted merged bases: the round-trip works on the unmerged-name bases we
+ship. The adapter path now has **+79.5 pp at n = 200 with no regression** and a verified GGUF
+serving path. Still missing before "ship": a comparator against retrieval/few-shot on the same 200,
+counterfactual replay, 2B, and a held-out template. D139 stays a research switch with the gate
+narrowed to those four items rather than the runtime.
+

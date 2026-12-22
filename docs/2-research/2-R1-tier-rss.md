@@ -267,3 +267,31 @@ term; `standard` requires the small int8 embedder; `max` either raises its bound
 as the 2B composition with a small embedder; the reranker stays lazy; CoreML is not the embedder
 default on this host (CPU EP wins on latency and RSS).
 
+---
+
+## 14. Close-out probe update — P7 (M1 acceleration, 2026-12-22)
+
+`data/closeout/P7-m1-acceleration.md` (0.8B, n=200, greedy, 4 threads, ctx 4096; host under load):
+
+| Path | n_gpu | ttft | ms/token (median) | peak RSS | note |
+|---|---|---|---|---|---|
+| llama.cpp CLI 1.2.0 | Metal (24/24 layers) | 87 ms | 36.3 (best 19.3) | **764 MiB** | best case 1.6× CPU best; `llama-bench` 21.1 tok/s |
+| llama.cpp CLI | CPU | 73 ms | 35.3 | 1,259 MiB | stable; `llama-bench` 27.7–28.7 tok/s |
+| `llama-cpp-2` 0.1.161 static | Metal | 103.5 ms | 44.6 (best 16.5) | 746 MiB | ~18 % slower than Homebrew (vendor skew: 0.6.0-dev vs 1.2.0) |
+| `llama-cpp-2` static | CPU | 63.6 ms | 34.7 | 1,242 MiB | Metal backend still inits (57–65 ms) |
+| MLX `stream_generate` (4-bit MLX model) | MLX GPU | 59–66 ms warm | **24.4–28.4** | 844 MiB | fastest measured; load 1.5–2.0 s; different format |
+| PyTorch 2.16 MPS (2048³ matmul) | MPS | — | 347–1,171 GFLOPS vs CPU 589–750 | — | MPS present, no win |
+| ORT CPU / CoreML (P3) | 0 / CoreML | — | 88 / 1,186 / 933 ms | 442 / 1,484 / 1,696 MiB | CoreML 1.4–3× (embed), 28–56× (rerank) slower |
+
+Embeddings via `llama-embedding` on embeddinggemma-2 Q8 (794 tok): Metal 2.26 s wall / 1.06 s
+encode, 787 MiB vs CPU 3.83 s / 2.55 s, 1,026 MiB; cosine 0.9999 Metal vs CPU.
+Fixed costs: new static binary pays **9.0–10.0 s** Metal pipeline compile once (warm 57–125 ms);
+MLX no compile, 1.5–2.0 s load; MPS first kernel 0.21–0.27 s.
+
+**Verdicts.** Decoders: Metal default, but **one GPU tenant** — under contention Metal loses to
+CPU (36–54 vs 35 ms/tok); train on the GPU or decode, not both. Embedders: ORT CPU EP (CoreML is
+not a path); llama.cpp-Metal is the faster encoder but splits the engine. Rerankers: ORT CPU EP
+only. Training: MLX on the GPU. `llama-embedding` on Qwen3.5-0.8B is unusable (5.7–7.3 GB RSS,
+one Metal abort).
+
+

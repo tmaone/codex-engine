@@ -1,0 +1,102 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "IntentFrameFlat",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "goal",
+  "source",
+  "destination",
+  "pattern",
+  "constraint",
+  "mode",
+  "limit",
+  "confidence"
+ ],
+ "properties": {
+  "goal": {
+   "enum": [
+    "enumerate",
+    "move",
+    "copy",
+    "transform",
+    "import",
+    "trash",
+    "verify",
+    "install",
+    "unknown"
+   ]
+  },
+  "source": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "maxLength": 48
+  },
+  "destination": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "maxLength": 48
+  },
+  "pattern": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "maxLength": 32
+  },
+  "constraint": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "additionalProperties": false,
+   "required": [
+    "key",
+    "value"
+   ],
+   "properties": {
+    "key": {
+     "enum": [
+      "by",
+      "chunk",
+      "format",
+      "since",
+      "until"
+     ]
+    },
+    "value": {
+     "type": "string",
+     "maxLength": 32
+    }
+   }
+  },
+  "mode": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "enum": [
+    "dry-run",
+    "apply",
+    "check",
+    null
+   ]
+  },
+  "limit": {
+   "type": [
+    "integer",
+    "null"
+   ],
+   "minimum": 0
+  },
+  "confidence": {
+   "type": "number",
+   "minimum": 0,
+   "maximum": 1
+  }
+ }
+}

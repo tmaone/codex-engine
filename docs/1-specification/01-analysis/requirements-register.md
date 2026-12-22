@@ -670,3 +670,24 @@ D1, D3, D4, D6, D7, D8, D10, D11, D12, D14, D15, D16, D17, D18, D19, D20: status
 | D130 | Score bands calibrated; capability matching retrieve→rerank→schema | agreed |
 | D131 | Multi-witness verification; bounded diagnosed repair | agreed |
 | D132 | PlanKey + anchor; PROV-O/OpenLineage export | agreed |
+
+## Round 16 additions (v3.0 — implementation research; `2-research/2-10`, `codex-engine-spec-v3.0.md` Annex O)
+
+| Id | Statement | Status |
+|---|---|---|
+| D141 | The NL target is a bounded IntentFrame (no recursion; objects ≤ 2; candidates ≤ 2; `maxLength`; `minLength: 1`; worst-case document below `max_tokens`) | agreed |
+| D142 | Engine pins `ort =2.0.0-rc.15`, `llama-cpp-2 =0.1.161`, static; `PreferCPU` explicit; Metal default with one GPU tenant | agreed |
+| D143 | Tier compositions measured: `standard` uses the small int8 embedder; `max` = 2B + small embedder + reranker; reranker lazy | agreed |
+| D144 | D139 (LoRA) stays a research switch; gate narrowed to retrieval comparator, replay, 2B, held-out template | agreed |
+| D145 | Mount-type refusal for durability, not errno; `FICLONE` where supported (not ext4); no reliance on `RWF_ATOMIC` | agreed |
+| D146 | Origin-bound corroboration: k = 2 of 3 independent principals, capped pool, `provisional`, taint | agreed |
+| R247 | Manifest `licence.id`, `derived_from`, `licence_text_sha256`; Ed25519 minisign; per-file sha256; Cosign/SLSA optional | new |
+| R248 | `learn.ranker` research switch; default calibrated fusion | new |
+| R249 | Deletion = six primitives + `VACUUM`; per-deletion receipt | new |
+| R250 | Ladder: deterministic repair → one field-scoped re-ask → fallback; `finish=length` is a design error | new |
+| R251 | Calibration Platt below ~2,000 pairs, isotonic above; 500-query eval + 4 × 40 zero-flip sets | new |
+| R252 | Watch: one inotify watch on Linux; file-level companion on macOS; overflow `wd = −1` | new |
+| NFR70 | 0.8B cold load sub-second on Metal (0.64–0.81 s); first-run Metal compile ~10 s is warmed | new |
+| NFR71 | Grammar sampler tax +2.3–+5.3 ms/token at 600 rules / 248k vocabulary | new |
+| NFR72 | `resident_mb` = `ri_resident_size`/`smaps_rollup`, never `phys_footprint` | new |
+| NFR73 | Adapter footprint 2.36 GB RSS / 7.07 GB footprint during training (0.8B, r16, 28.9 MB) | new |
