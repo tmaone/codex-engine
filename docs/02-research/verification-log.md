@@ -468,6 +468,20 @@ Annexes: `nix-universal-substrate.md`, `model-pipeline.md`, `macos-prefs-and-sys
 | V298 | Linux tool JSON support | verified | `ip -j route` rc 0 (JSON array); `lshw -json` JSON; `lsusb`/`lspci` text; `ethtool --json` subset, base command JSON since 6.10 (2024-08-09); `udevadm info --json=` since systemd 255 (2023-12-06); `smartctl --scan --json`, `sensors -j` JSON; container has no power_supply/thermal/hwmon | sys-taxonomy.md §2 | Appendix L JSON column |
 | V299 | crate versions 2026-12-22 | verified | sysinfo 0.40.5, starship-battery 0.12.0, iokit 0.7.0, psutil 5.4.0, nvml-wrapper 0.13.0, procfs 0.18.0, udev 0.9.3; `pci` 0.0.1 (2015), `usb` 0.3.0 constants only (crates.io API) | sys-taxonomy.md §7 | Appendix L crates |
 
+| V300 | 2026-06-?? (Contra Collective) | verified | On Apple Silicon 5,000 tool calls: schema fidelity 100% Outlines/MLX, 99.8% llama.cpp GBNF, 99.4% MLX logit bias; grammar tax 5–15% CPU | learning-and-model-runtime.md §1 | §30.5 |
+| V301 | onnxruntime-genai docs (2026-12) | verified | GenAI integrates LLGuidance for Lark grammar, JSON Schema, regex; engine caches tokenizer/compiled grammars | §1 | §30.5 |
+| V302 | llama.cpp docs (2026-12) | verified | LLGuidance supported behind `LLAMA_LLGUIDANCE`; GBNF native; JSON-schema-to-grammar tool ships | §1 | §30.5 |
+| V303 | mistral.rs docs (2026-12) | verified | `generate_structured<T>` via schemars; Rust SDK with tool calling; GGUF/safetensors | §1 | §30.5 |
+| V304 | Rust AI survey (2026-12) | verified | `ort` 2.0.0-rc.15 wraps ONNX Runtime 1.31; `llama-cpp-2` is the widest GGUF route; Candle is a framework not a server | §1 | §30.5 |
+| V305 | HF hub local-cache docs (2026) | verified | content-addressed `blobs/` + `snapshots/` symlinks; `HF_HOME`/`HF_ENDPOINT`; shared blob store with hf_xet | §2 | §30.3 |
+| V306 | Ollama store docs/analysis (2026) | verified | `~/.ollama/models/{blobs/sha256-<hex>,manifests/...}` OCI manifests with layer digests | §2 | §30.3 |
+| V307 | fastembed source (2026) | verified | default `.fastembed_cache`, `FASTEMBED_CACHE_DIR`, `HF_HOME`; fixed model registry | §2 | §30.3 |
+| V308 | Memp, ACL Findings 2026 | verified | procedural memory distilled from trajectories, updated/corrected/deprecated; transfers to weaker models | §3 | §31.4 |
+| V309 | Skill-Pro (2602.01869), ReMe (2512.10696), H-EPM (2512.07287) | verified | non-parametric PPO-gated skills; dynamic refine/forget; hybrid episodic-procedural tool graph | §3 | §31.4 |
+| V310 | CASCADE (2605.06702) | verified | deployment-time learning as contextual bandit over episodic memory with no-regret guarantees | §3 | §31.3 |
+| V311 | Forgetful but Faithful (2512.12856), Auditable Personal Memory (PILA 2026) | verified | typed stores + provenance + consent + forgetting audit; memory auditability as evaluation dimension | §4 | §31.8 |
+| V312 | self-evolving privacy survey (2611.26983), Cortex, Mi-Memory (2607.18975) | verified | deletion must propagate through summaries/skills/derived features/adapters; reader non-use ≠ cleanup | §4 | §31.8 |
+
 | ID | Corrected claim | What changed |
 |---|---|---|
 | C-1 | D11's 162 MB jina-code | it is the int8 file; fastembed-rs registers fp32 641 MB (§13.6, §26.5) |

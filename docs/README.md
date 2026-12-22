@@ -70,7 +70,9 @@ set, in reading order.
 | `10-specification/codex-engine-spec-v1.1.md` | Edition 1.1: v1.0 + round 12 answers (D1–D20) | you want the answers before the research |
 | `10-specification/codex-engine-spec-v1.2.md` | Edition 1.2: v1.1 + round-12 research folded | you want the last pre-restructure iteration |
 | `10-specification/codex-engine-spec-v2.0.md` | Edition 2: four parts + Annexes A–K; new §7.14, §5, §20, §23, §26–§29 | you want the first edition-2 cut |
-| `10-specification/codex-engine-spec-v2.5.md` | **The specification, Edition 2.5, for review** — Edition 2.1 + round-14 five-lens review (C87-1…C87-37, Annex M) | you are reviewing the design |
+| `10-specification/codex-engine-spec-v2.6.md` | **The specification, Edition 2.6, for review** — round 14 review + round-15 model runtime, learning and soft memory tiers (§30–§31, Annex N) | you are reviewing the design |
+| `10-specification/codex-engine-spec-v2.5.md` | the previous iteration (Edition 2.5, round-14 review absorbed) | you want to diff against the prior review |
+| `20-implementation/20-codex-engine-implementation.md` | the implementation roadmap and intermediate rounds `20-11…` | you are planning the build |
 | `10-specification/codex-engine-spec-v2.1.md` | the previous iteration (Edition 2.1, round-13 research) | you want to diff against the prior review |
 
 ## How to review

@@ -4,6 +4,30 @@ All notable changes to the specification and the repository are recorded here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions are *specification*
 iterations; the software version starts at M0.
 
+## [2.6] — 2026-12-22
+
+**Round 15 — model runtime, learning, soft memory tiers** (owner directive). Research:
+`../02-research/learning-and-model-runtime.md` (V300–V312).
+
+### Added
+
+- **§30 Models and assets: the runtime we own** — content-addressed asset store under the app
+  cache dirs, manifests (id/revision/sha256/quant/dims/licence/params), explicit pinned
+  acquisition and verification, one `ModelRuntime` (`ort` for embed/rerank/classify, llama.cpp
+  with GBNF/LLGuidance for the LLM; `mistral.rs` evaluated), parameter registry with embedding
+  contract, memory governor, lifecycle verbs (`ensure/status/verify/update/gc/remove/export/import`),
+  local-LLM roles including companionship, model-file and output safety, Rust blueprint.
+- **§31 Learning: how the system gets better with use** — signals from the journal; four scoped
+  stores (preferences, cases, recipes, calibrated statistics); case/procedural distillation;
+  contextual-bandit ranking and calibration; optional offline, eval-gated LoRA; hooks across
+  grounding/contracts/recall/chains/scheduler; consent, inspection, export, deletion with
+  tombstones and lineage; poisoning/drift/eval gates; budgets; Rust blueprint.
+- **Soft runtime memory tiers** — `slim` 400–700 MB, `standard` 2.0–2.5 GB, `max` 4–5 GB
+  including a local LLM; all targets with graceful degrade, `max` may become default if NL
+  fidelity warrants (§26.8, §30.6, Annex I.6, D134).
+- R235–R248, D134–D140, NFR65–NFR69; Annex N (round-15 record); `docs/20-implementation/`
+  (`codex-engine-implementation`) roadmap and research agenda.
+
 ## [2.5] — 2026-12-22
 
 **Review round 14 — five-lens audit** (`google/gemini-4-neon`, `codex-spec-v2-1-round14`): all 62
