@@ -4,6 +4,32 @@ All notable changes to the specification and the repository are recorded here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions are *specification*
 iterations; the software version starts at M0.
 
+## [2.5] — 2026-12-22
+
+**Review round 14 — five-lens audit** (`google/gemini-4-neon`, `codex-spec-v2-1-round14`): all 62
+lens findings and all 37 `C87-*` decisions absorbed, Option A accepted across the board. Full record
+in **Annex M**; body blocks carry `(round 14, C87-n)`.
+
+### Changed / added
+
+- **Write gate (§24.5–§24.6):** never-unlinked sidecar lock, `O_EXCL` temp, Linux fchmod-before-ACL,
+  macOS xattr skip, `F_BARRIERFSYNC` + `F_FULLFSYNC`, snapshot of post-commit bytes, three-way
+  rollback through `W1–W7` and steps 1–9, no auto-restore on `E_VERIFY`.
+- **Gates (§24.9):** §24A file write gate / §24B resource/API mutation gate; leases unified in one
+  `ResourceCoordinator` keyed by `(st_dev, st_ino)`; `mv -n` removed from dry-run; per-item
+  compensation log.
+- **Contract IR (§16.2, §15.5, §27.1):** one `Contract<Skeleton|Resolved|Anchored>` ADT, four-class
+  priority, one error enum, complete MCP manifest (§17.2), `PlanKey` + scoped `GraphAnchor`.
+- **Platform (§18.4–§18.5, §19.3–§19.7):** launchd `kickstart -k`, `job-shim` adoption, `state.db`
+  snapshot + expand-and-contract, TCC (`E_TCC_DENIED`, `doctor --tcc`), descriptor-anchored
+  containment, agent exec sandboxes, `codex-elevated` without `file-replace`.
+- **Retrieval (§25–§26):** one discovery chapter in two halves; calibrated `p_relevant` bands;
+  K=8 rerank; NFR6 ≤ 400 MB; three-tier model stack authoritative (D27/R41/§I.5 superseded).
+- **Structure:** §6.1/Annex D three concentric rings; `machine` mode collapsed (D21 amended, Q18
+  closed); two binaries + one crate manifest + `config.toml`; four execution planes (§29.4).
+- **Ledgers:** R213–R234; NFR3/4/6/8; D108→D133; Annex J `INV1–INV18`; Annex G.1 completed;
+  patch table applied; §26.12/13 and §27.14/15 reordered; Annex L mapping fixed; Annex M added.
+
 ## [2.1] — 2026-12-22
 
 Round-13 research folded (`deleg_c215abca`): `sys-taxonomy.md` (V293–V299), `nl-chain-core-prior-art.md`.
