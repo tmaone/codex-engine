@@ -250,6 +250,15 @@ priority signals are quoted where they drove the ranking.
 | R201 | extensions attach below a sys branch; id moves are breaking with a decision | C82 | user | P1 |
 | R202 | four parts + Annexes A-K; nothing dropped | C83 | user | P1 |
 | R203 | core-function elaboration chapters (5, 20, 26-29) | C84 | user | P1 |
+| R204 | Annex L is the sys leaf list; §7.14 names are published, mapping in L.5 | Q94 | user | P1 |
+| R205 | recall score bands calibrated; capability retrieve-rerank-schema before a node | C86 | user | P1 |
+| R206 | slot values sliced from spans (traceable to characters) | C86 | user | P0 |
+| R207 | PlanKey + graph anchor gates cache reuse | C86 | user | P0 |
+| R208 | ambiguity taxonomy with a per-class policy | C86 | user | P1 |
+| R209 | multi-witness verification + no-undeclared-effects check | C86 | user | P0 |
+| R210 | PROV-O / OpenLineage provenance export per txn | C86 | user | P1 |
+| R211 | per-step cost model, critical path, pre-confirm budget | C86 | user | P1 |
+| R212 | slot aliases with provenance; resolution order | C86 | user | P1 |
 
 ## Non-functional requirements
 
@@ -652,3 +661,12 @@ D1, D3, D4, D6, D7, D8, D10, D11, D12, D14, D15, D16, D17, D18, D19, D20: status
 | D126 | `sys` is the single root domain; platform-unified taxonomy, relaxed-fixed, populated at init | agreed |
 | D127 | Four-part document + eleven annexes; chapters renumbered on a move, mapping in Annex G | agreed |
 | D128 | `sys` snapshot pass at first start; dynamic half watched or polled | agreed |
+
+## Decisions added in v2.1 (round-13 research folded)
+
+| ID | Decision | Status |
+|---|---|---|
+| D129 | Annex L leaf list; §7.14 names published; `ip -j route` correction | agreed |
+| D130 | Score bands calibrated; capability matching retrieve→rerank→schema | agreed |
+| D131 | Multi-witness verification; bounded diagnosed repair | agreed |
+| D132 | PlanKey + anchor; PROV-O/OpenLineage export | agreed |

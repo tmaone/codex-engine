@@ -41,3 +41,21 @@ chain-synthesis material elaborated as deeply as possible.
 R198–R203 (root taxonomy rules and init population), D126–D128 (root `sys` unified taxonomy;
 four-part document architecture; init snapshot pass), Q94 (leaf list of the taxonomy — pending
 research).
+
+## Round-13 research folded (v2.1, C86–C87)
+
+`deleg_c215abca` returned `sys-taxonomy.md` (V293–V299, probe json) and
+`nl-chain-core-prior-art.md`. Folded:
+
+- **Annex L** — the `sys` taxonomy leaf by leaf (~90 leaves, ~150 cells, ceiling 200) with macOS and
+  Linux sources, fields, cost and permission; the naming map (`sys.hardware.cpu` ↔ `sys.cpu`);
+  prior art (CIM 2.56.0, 1,648 classes; Redfish 331 resource schemas; SMBIOS 47 types).
+- **§7.14** — the prior-art paragraph, the Annex L pointer, and the correction that `ip -j route`
+  exists on current iproute2.
+- **§26.13** — calibrated score bands; capability matching = retrieve → rerank → schema check.
+- **§27.15** — the round-13 candidate additions: span-sliced `IntentFrame`; `slot.aliases`;
+  NIL; `PlanKey`; cost model + critical path; ambiguity taxonomy (7 classes); multi-witness
+  verification + no-undeclared-effects; bounded diagnosed repair; PROV-O/OpenLineage export;
+  saga-style semantic locks; the option ladder; the eval harness — and the five risks with where
+  each is answered.
+- R204–R212, D129–D132; Q94 answered.

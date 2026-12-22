@@ -460,6 +460,13 @@ Annexes: `nix-universal-substrate.md`, `model-pipeline.md`, `macos-prefs-and-sys
 | V290 | defaults can be addressed by nested key on the CLI | **false** | `defaults read dom Nested.Alpha` fails; CLI addresses top-level keys, `-dict-add` on the parent works; 439 domains (0.149 s), `read -g` 48 keys | annex | the cell model is domain → key, nested shown as a value |
 | V291 | `defaults export` is JSON-able | **partly** | export is XML; `plutil -convert json` fails on date/data | annex | parse XML plist, not JSON |
 | V292 | editing a plist directly is always lost | **partly** | a direct rewrite of an *idle* domain was seen by `defaults read`; cfprefsd still owns the cache | annex | read file, write via `defaults`, no killall |
+| V293 | CIM Schema size | verified | **2.56.0** (2026-01-21), **1,648 class declarations** (DMTF pages; eclipse-fennec/common.models #79, 2026-11-22) | sys-taxonomy.md §1 | Appendix L prior art |
+| V294 | Redfish resource model size | verified | DSP0266 **1.25.0** (2026-09-14); `/schemas/v1` index 2026-12-22 = **7,167 JSON files, 331 unique resource schemas** | sys-taxonomy.md §1 | Appendix L |
+| V295 | SMBIOS structure count | verified | DSP0134 **3.10.0** (2026-09-07): **47 defined types, 0–46** (+126/127); smbios-lib README 2026-02-13 | sys-taxonomy.md §1 | Appendix L |
+| V296 | SMI-S currency | verified | **1.8.0 rev 5** (2020-03-23), six books, ~40 profiles (SNIA releases page) | sys-taxonomy.md §1 | Appendix L |
+| V297 | host identity/inventory sizes | verified | `sysctl -a` **1,794** keys (net 624, vm 411, kern 329, hw 148, vfs 95, security 72, debug 57, user 20); `system_profiler -listDataTypes` **51** (0.16 s); `launchctl list` **553** rows; `pkgutil --pkgs` **35**; `nvram -p` **22**; `diskutil list -plist` 61 ms / 34.6 KB; probe 2026-12-22 (`data/sys-taxonomy-probe.json`) | sys-taxonomy.md §3 | Appendix L counts |
+| V298 | Linux tool JSON support | verified | `ip -j route` rc 0 (JSON array); `lshw -json` JSON; `lsusb`/`lspci` text; `ethtool --json` subset, base command JSON since 6.10 (2024-08-09); `udevadm info --json=` since systemd 255 (2023-12-06); `smartctl --scan --json`, `sensors -j` JSON; container has no power_supply/thermal/hwmon | sys-taxonomy.md §2 | Appendix L JSON column |
+| V299 | crate versions 2026-12-22 | verified | sysinfo 0.40.5, starship-battery 0.12.0, iokit 0.7.0, psutil 5.4.0, nvml-wrapper 0.13.0, procfs 0.18.0, udev 0.9.3; `pci` 0.0.1 (2015), `usb` 0.3.0 constants only (crates.io API) | sys-taxonomy.md §7 | Appendix L crates |
 
 | ID | Corrected claim | What changed |
 |---|---|---|

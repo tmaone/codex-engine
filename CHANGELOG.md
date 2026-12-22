@@ -4,6 +4,23 @@ All notable changes to the specification and the repository are recorded here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions are *specification*
 iterations; the software version starts at M0.
 
+## [2.1] — 2026-12-22
+
+Round-13 research folded (`deleg_c215abca`): `sys-taxonomy.md` (V293–V299), `nl-chain-core-prior-art.md`.
+
+### Added
+
+- **Annex L — the `sys` taxonomy leaf by leaf**: ~90 leaves / ~150 cells / ceiling 200; sources,
+  fields, cost, permission; naming map to §7.14; prior art (CIM 2.56.0 1,648 classes, Redfish 331
+  resource schemas, SMBIOS 47 types).
+- **§26.13** — calibrated score bands; capability matching as retrieve → rerank → schema check.
+- **§27.15** — twelve adopted additions from the NL→chain prior art (span-sliced `IntentFrame`,
+  `slot.aliases`, NIL, `PlanKey`, cost model + critical path, ambiguity taxonomy, multi-witness
+  verification, bounded diagnosed repair, PROV-O/OpenLineage export, semantic locks, option
+  ladder, eval harness) and the five risks with where each is answered.
+- §7.14 prior-art paragraph and the `ip -j route` correction.
+- R204–R212, D129–D132; Q94 answered.
+
 ## [2.0] — 2026-12-22
 
 **Edition 2** — review round 13: the `sys` root taxonomy and the four-part restructure.

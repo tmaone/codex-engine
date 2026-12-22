@@ -69,7 +69,8 @@ set, in reading order.
 | `10-specification/codex-engine-spec-v1.0.md` | Edition 1: v0.12 content reorganised — Part 0, seven parts, chapter briefs | you want the first edition |
 | `10-specification/codex-engine-spec-v1.1.md` | Edition 1.1: v1.0 + round 12 answers (D1–D20) | you want the answers before the research |
 | `10-specification/codex-engine-spec-v1.2.md` | Edition 1.2: v1.1 + round-12 research folded | you want the last pre-restructure iteration |
-| `10-specification/codex-engine-spec-v2.0.md` | **The specification, Edition 2, for review** — four parts (Conception, Architecture, The system end to end, Implementation and algorithms) + Annexes A–K; new §7.14 root taxonomy, §5, §20, §23, §26–§29 | you are reviewing the design |
+| `10-specification/codex-engine-spec-v2.0.md` | Edition 2: four parts + Annexes A–K; new §7.14, §5, §20, §23, §26–§29 | you want the first edition-2 cut |
+| `10-specification/codex-engine-spec-v2.1.md` | **The specification, Edition 2.1, for review** — Edition 2 + round-13 research: Annex L (`sys` leaf list), §26.13, §27.15 | you are reviewing the design |
 
 ## How to review
 

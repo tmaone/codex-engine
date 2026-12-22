@@ -11,14 +11,14 @@ ranked set of annotated candidates when the name is unknown, and **mutate** a sp
 real file with a validated, reversible write — instead of searching, grepping, reading, guessing and
 writing back on every prompt, on every machine. Rust, single daemon per machine, small surface.
 
-> **Status: specification only — no code yet.** The design is at **v2.0** (Edition 2: four parts, Annexes A–K, the `sys` root taxonomy) and open for review.
+> **Status: specification only — no code yet.** The design is at **v2.1** (Edition 2.1: four parts, Annexes A–L, the `sys` root taxonomy with its leaf list) and open for review.
 > `codex-engine` is a working name: it is free on crates.io, `codex` is not (Q5).
 
 ## Start here
 
 | Document | What it is |
 |---|---|
-| **[docs/10-specification/codex-engine-spec-v2.0.md](docs/10-specification/codex-engine-spec-v2.0.md)** | the specification, **Edition 2** — I Conception (§1–§5) · II Architecture (§6–§19) · III The system end to end (§20–§23) · IV Implementation and algorithms (§24–§29) · Annexes A–K. Read §1, §5, §20, then Annexes E and F |
+| **[docs/10-specification/codex-engine-spec-v2.1.md](docs/10-specification/codex-engine-spec-v2.1.md)** | the specification, **Edition 2.1** — I Conception (§1–§5) · II Architecture (§6–§19) · III The system end to end (§20–§23) · IV Implementation and algorithms (§24–§29) · Annexes A–L. Read §1, §5, §20, then Annexes E and F |
 | [docs/01-analysis/review-round-13.md](docs/01-analysis/review-round-13.md) | the round-13 asks (C82–C85) — root taxonomy, four-part restructure, core elaboration; the old→new chapter map |
 | [docs/01-analysis/review-round-12.md](docs/01-analysis/review-round-12.md) | the round-12 answers (C65–C81) to D1–D20 — intermediate response, `sys`, defaults, build-time seeding, Nix substrate question |
 | [docs/01-analysis/review-round-11.md](docs/01-analysis/review-round-11.md) | the round-11 comments (C61–C64) — execution contract, top-down grounding, `net` |
