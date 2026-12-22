@@ -1,0 +1,51 @@
+{
+  "name": "neon-reviewer",
+  "scope": "Codex Engine specification review only",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+  "model": "google/gemini-4-neon",
+  "provider": {
+    "order": ["google-ai-studio/flex"],
+    "allow_fallbacks": false
+  },
+  "service_tier": "flex",
+  "session_id": "codex-spec-review",
+  "reasoning": {
+    "effort": "high"
+  },
+  "usage": {
+    "include": true
+  },
+  "stream": true,
+  "request_timeout_s": 3600,
+  "modes": {
+    "audit": {
+      "max_tokens": 32768,
+      "max_tokens_reason": "Stage 1 (Audit)"
+    },
+    "rewrite": {
+      "max_tokens": 65536,
+      "max_tokens_reason": "Stage 2 (Rewrite)"
+    }
+  },
+  "api_key_env": "OPENROUTER_API_KEY",
+  "api_key_files": ["~/.hermes/.env"],
+  "allowed_input_roots": ["docs/1-specification/04-review", "docs/1-specification"],
+  "output_dir": "docs/1-specification/04-review/out",
+  "prompts": {
+    "system": "prompts/system.md",
+    "audit": "prompts/stage1_audit.md",
+    "rewrite": "prompts/stage2_rewrite.md"
+  },
+  "lens_audit": {
+    "session_id": "codex-spec-v2-1-round14",
+    "max_tokens": 65536,
+    "system_prompt": "prompts/audit_system.md",
+    "passes": [
+      {"n": 1, "prompt": "prompts/lens1.md", "output": "lens1_soundness_formalism.md"},
+      {"n": 2, "prompt": "prompts/lens2.md", "output": "lens2_os_platform_traps.md"},
+      {"n": 3, "prompt": "prompts/lens3.md", "output": "lens3_concurrency_security_rust.md"},
+      {"n": 4, "prompt": "prompts/lens4.md", "output": "lens4_elevation_enablers.md"},
+      {"n": 5, "prompt": "prompts/lens5.md", "output": "lens5_master_synthesis.md"}
+    ]
+  }
+}

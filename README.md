@@ -18,33 +18,37 @@ writing back on every prompt, on every machine. Rust, single daemon per machine,
 
 | Document | What it is |
 |---|---|
-| **[docs/10-specification/codex-engine-spec-v2.6.md](docs/10-specification/codex-engine-spec-v2.6.md)** | the specification, **Edition 2.6** — I Conception (§1–§5) · II Architecture (§6–§19) · III The system end to end (§20–§23) · IV Implementation and algorithms (§24–§31) · Annexes A–N. Read §1, §5, §20, then Annexes E and F |
-| [docs/20-implementation/20-codex-engine-implementation-research.md](docs/20-implementation/20-codex-engine-implementation-research.md) | the implementation research roadmap (`codex-engine-implementation-research`) — from the spec into code, research agenda `R-IMPL-1…14`, intermediate rounds `20-11…` |
-| [docs/02-research/learning-and-model-runtime.md](docs/02-research/learning-and-model-runtime.md) | round-15 research — local LLM runtimes, constrained decoding, asset stores, learning and deletion governance |
-| [docs/01-analysis/review-round-14.md](docs/01-analysis/review-round-14.md) | the round-14 five-lens audit — all 62 lens findings and C87-1…C87-37 absorbed; full record in Annex M |
-| [docs/01-analysis/review-round-13.md](docs/01-analysis/review-round-13.md) | the round-13 asks (C82–C85) — root taxonomy, four-part restructure, core elaboration; the old→new chapter map |
-| [docs/01-analysis/review-round-12.md](docs/01-analysis/review-round-12.md) | the round-12 answers (C65–C81) to D1–D20 — intermediate response, `sys`, defaults, build-time seeding, Nix substrate question |
-| [docs/01-analysis/review-round-11.md](docs/01-analysis/review-round-11.md) | the round-11 comments (C61–C64) — execution contract, top-down grounding, `net` |
-| [docs/10-specification/codex-engine-spec-v0.12.md](docs/10-specification/codex-engine-spec-v0.12.md) | the last numbered iteration before the Edition 1 restructure |
-| [docs/01-analysis/review-round-10.md](docs/01-analysis/review-round-10.md) | the round-10 comments (C58–C60) — file-type universe, package catalogues, Nix as resource |
-| [docs/01-analysis/review-round-9.md](docs/01-analysis/review-round-9.md) | the round-9 comments (C56–C57) — the `dev` domain, toolsets, `container`, filetype views |
-| [docs/01-analysis/review-round-8.md](docs/01-analysis/review-round-8.md) | the round-8 comments (C53–C55) — service attachment, updates, daemon segment, motion |
-| [docs/01-analysis/review-round-7.md](docs/01-analysis/review-round-7.md) | the round-7 comments (C51–C52) — toolchains and the grounding layer |
-| [docs/01-analysis/review-round-6.md](docs/01-analysis/review-round-6.md) | the round-6 comments (C49–C50) — licence policy and the NL intent endpoint |
-| [docs/01-analysis/review-round-5.md](docs/01-analysis/review-round-5.md) | the round-5 comments (C42–C48) — configuration planes, 25 themes, glyph grammar |
-| [docs/01-analysis/review-round-4.md](docs/01-analysis/review-round-4.md) | the round-4 comments (C33–C41) — depth, pointer, fonts, themes |
-| [docs/01-analysis/review-round-3.md](docs/01-analysis/review-round-3.md) | the round-3 comments (C24–C32) — the session journal, bars, glyphs, borders, metric widgets |
-| [docs/01-analysis/review-round-2.md](docs/01-analysis/review-round-2.md) | the 8 workspace comments (C16–C23) that produced v0.3: panes, hosting, bars, find modal |
-| [docs/01-analysis/review-round-1.md](docs/01-analysis/review-round-1.md) | the 15 review comments that produced v0.2, where each landed, and the positions that can be overturned |
-| [docs/01-analysis/requirements-register.md](docs/01-analysis/requirements-register.md) | every goal, requirement, decision and open question by ID (G / NG / R / NFR / D / Q) with source turn, status and priority |
-| [docs/02-research/verification-log.md](docs/02-research/verification-log.md) | external claims checked against primary sources (V1–V66) |
-| [docs/02-research/tui-paradigms.md](docs/02-research/tui-paradigms.md) | the TUI research behind §15: hosting, bars, keys, find modal, micro-panes, themes |
-| [docs/02-research/modern-cli-landscape.md](docs/02-research/modern-cli-landscape.md) | the survey behind the provider defaults: the modern CLI class, a rubric, and 59 API-validated repositories |
-| [docs/01-analysis/turn-by-turn-analysis.md](docs/01-analysis/turn-by-turn-analysis.md) | how the 8-turn source conversation became requirements |
-| [docs/00-source/](docs/00-source/) | the original export (RTF) and its verbatim turn-by-turn transcript |
-| [docs/10-specification/codex-engine-spec-v0.1.md](docs/10-specification/codex-engine-spec-v0.1.md) | the previous iteration, kept for diffing |
+| **[docs/1-specification/codex-engine-spec-v2.6.md](docs/1-specification/codex-engine-spec-v2.6.md)** | the specification, **Edition 2.6** — I Conception (§1–§5) · II Architecture (§6–§19) · III The system end to end (§20–§23) · IV Implementation and algorithms (§24–§31) · Annexes A–N. Read §1, §5, §20, then Annexes E and F |
+| [docs/3-implementation/20-codex-engine-implementation-research.md](docs/3-implementation/20-codex-engine-implementation-research.md) | the implementation research roadmap (`codex-engine-implementation-research`) — from the spec into code, research agenda `R-IMPL-1…14`, intermediate rounds `20-11…` |
+| [docs/2-research/2-10-implementation-research-report.md](docs/2-research/2-10-implementation-research-report.md) | the consolidated implementation-research report — all 14 research items `R-IMPL-1…14`, cross-item synthesis, annexes |
+| [docs/1-specification/02-research/learning-and-model-runtime.md](docs/1-specification/02-research/learning-and-model-runtime.md) | round-15 research — local LLM runtimes, constrained decoding, asset stores, learning and deletion governance |
+| [docs/1-specification/01-analysis/review-round-14.md](docs/1-specification/01-analysis/review-round-14.md) | the round-14 five-lens audit — all 62 lens findings and C87-1…C87-37 absorbed; full record in Annex M |
+| [docs/1-specification/01-analysis/review-round-13.md](docs/1-specification/01-analysis/review-round-13.md) | the round-13 asks (C82–C85) — root taxonomy, four-part restructure, core elaboration; the old→new chapter map |
+| [docs/1-specification/01-analysis/review-round-12.md](docs/1-specification/01-analysis/review-round-12.md) | the round-12 answers (C65–C81) to D1–D20 — intermediate response, `sys`, defaults, build-time seeding, Nix substrate question |
+| [docs/1-specification/01-analysis/review-round-11.md](docs/1-specification/01-analysis/review-round-11.md) | the round-11 comments (C61–C64) — execution contract, top-down grounding, `net` |
+| [docs/1-specification/codex-engine-spec-v0.12.md](docs/1-specification/codex-engine-spec-v0.12.md) | the last numbered iteration before the Edition 1 restructure |
+| [docs/1-specification/01-analysis/review-round-10.md](docs/1-specification/01-analysis/review-round-10.md) | the round-10 comments (C58–C60) — file-type universe, package catalogues, Nix as resource |
+| [docs/1-specification/01-analysis/review-round-9.md](docs/1-specification/01-analysis/review-round-9.md) | the round-9 comments (C56–C57) — the `dev` domain, toolsets, `container`, filetype views |
+| [docs/1-specification/01-analysis/review-round-8.md](docs/1-specification/01-analysis/review-round-8.md) | the round-8 comments (C53–C55) — service attachment, updates, daemon segment, motion |
+| [docs/1-specification/01-analysis/review-round-7.md](docs/1-specification/01-analysis/review-round-7.md) | the round-7 comments (C51–C52) — toolchains and the grounding layer |
+| [docs/1-specification/01-analysis/review-round-6.md](docs/1-specification/01-analysis/review-round-6.md) | the round-6 comments (C49–C50) — licence policy and the NL intent endpoint |
+| [docs/1-specification/01-analysis/review-round-5.md](docs/1-specification/01-analysis/review-round-5.md) | the round-5 comments (C42–C48) — configuration planes, 25 themes, glyph grammar |
+| [docs/1-specification/01-analysis/review-round-4.md](docs/1-specification/01-analysis/review-round-4.md) | the round-4 comments (C33–C41) — depth, pointer, fonts, themes |
+| [docs/1-specification/01-analysis/review-round-3.md](docs/1-specification/01-analysis/review-round-3.md) | the round-3 comments (C24–C32) — the session journal, bars, glyphs, borders, metric widgets |
+| [docs/1-specification/01-analysis/review-round-2.md](docs/1-specification/01-analysis/review-round-2.md) | the 8 workspace comments (C16–C23) that produced v0.3: panes, hosting, bars, find modal |
+| [docs/1-specification/01-analysis/review-round-1.md](docs/1-specification/01-analysis/review-round-1.md) | the 15 review comments that produced v0.2, where each landed, and the positions that can be overturned |
+| [docs/1-specification/01-analysis/requirements-register.md](docs/1-specification/01-analysis/requirements-register.md) | every goal, requirement, decision and open question by ID (G / NG / R / NFR / D / Q) with source turn, status and priority |
+| [docs/1-specification/02-research/verification-log.md](docs/1-specification/02-research/verification-log.md) | external claims checked against primary sources (V1–V66) |
+| [docs/1-specification/02-research/tui-paradigms.md](docs/1-specification/02-research/tui-paradigms.md) | the TUI research behind §15: hosting, bars, keys, find modal, micro-panes, themes |
+| [docs/1-specification/02-research/modern-cli-landscape.md](docs/1-specification/02-research/modern-cli-landscape.md) | the survey behind the provider defaults: the modern CLI class, a rubric, and 59 API-validated repositories |
+| [docs/1-specification/01-analysis/turn-by-turn-analysis.md](docs/1-specification/01-analysis/turn-by-turn-analysis.md) | how the 8-turn source conversation became requirements |
+| [docs/1-specification/00-source/](docs/1-specification/00-source/) | the original export (RTF) and its verbatim turn-by-turn transcript |
+| [docs/1-specification/codex-engine-spec-v0.1.md](docs/1-specification/codex-engine-spec-v0.1.md) | the previous iteration, kept for diffing |
 
-The full index, with reading order and how to comment, is [docs/README.md](docs/README.md).
+The full index, with reading order and how to comment, is
+[docs/README.md](docs/README.md) (the three-stage map) and
+[docs/1-specification/README.md](docs/1-specification/README.md) (the specification set, in reading
+order).
 
 ## How the specification is written
 
@@ -87,11 +91,20 @@ Milestones are proposals; the exit criterion is the gate, not the week (spec §1
 ## Repository layout
 
 ```
-docs/                 the specification set — see docs/README.md
-  00-source/          the original conversation, verbatim
-  01-analysis/        turn-by-turn analysis, requirements register, review rounds
-  02-research/        verification log, landscape survey (+ raw data)
-  10-specification/   versioned specification documents (v0.1, v0.2, …)
+docs/                 three stages — see docs/README.md
+  1-specification/                   everything that produces the specification
+    00-source/                         the original conversation, verbatim
+    01-analysis/                       turn-by-turn analysis, requirements register, review rounds
+    02-research/                       background research of the specification (V rows) + data
+    03-inspiration/                    the visual hint and notes
+    04-review/                         review material, lens audits, tooling, out/
+    codex-engine-spec-v*.md            the specification editions (v0.1 … v2.6), at this root
+  2-research/                        the research questions we investigated (R-IMPL-1…14)
+    2-R1…2-R14-*.md                    one report per research item
+    2-10-implementation-research-report.md   the consolidated report
+    README.md · PROGRESS.md · verification-log.md · data/
+  3-implementation/                  the roadmap and, as they open, the rounds 20-11…
+    20-codex-engine-implementation-research.md   the implementation research roadmap
 ```
 
 Code will appear as a Cargo workspace under `crates/` from M0 (spec §8.1); nothing is built yet.

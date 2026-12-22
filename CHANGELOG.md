@@ -8,28 +8,35 @@ iterations; the software version starts at M0.
 
 ### Added
 
-- **`docs/20-implementation/research/`** — the implementation-research pass over the roadmap's
-  research agenda: one report per item (`20-R1`…`20-R14`, `R-IMPL-1`…`R-IMPL-14`), the protocol and
+- **`docs/2-research/`** — the implementation-research pass over the roadmap's
+  research agenda: one report per item (`2-R1`…`2-R14`, `R-IMPL-1`…`R-IMPL-14`), the protocol and
   report standard (`README.md`), the report template, the fan-out progress and search-quality log
   (`PROGRESS.md`), the claim log (`verification-log.md`, `IR-V1`…`IR-V14`), and the raw evidence
   (`data/`: per-item fan-out records, host probes, the 80-sample relay corpus, the licence pulls).
-- **`docs/20-implementation/20-10-implementation-research-report.md`** — the consolidated report:
+- **`docs/2-research/2-10-implementation-research-report.md`** — the consolidated report:
   every roadmap item, the cross-item synthesis, the roadmap exit-criteria changes, and the
   annexes (fan-out totals, probe inventory, claim verdicts, blocked probes, the 30-row change list).
 
 ### Changed
 
-- **Roadmap renamed** to `docs/20-implementation/20-codex-engine-implementation-research.md`
-  (`codex-engine-implementation-research`); the four references updated (`README.md`,
-  `docs/README.md`, `docs/20-implementation/README.md`, `docs/01-analysis/directive-round-15.md`).
-- `docs/02-research/learning-and-model-runtime.md` §4 — the *Forgetful but Faithful* (2512.12856)
+- **`docs/` reorganised into three stage folders** — `1-specification/` (the specification and
+  everything that produces it: `00-source`, `01-analysis`, `02-research` background research,
+  `03-inspiration`, `04-review`, and the spec editions v0.1…v2.6 at the folder root),
+  `2-research/` (the investigated research questions: `2-R1`…`2-R14`, the consolidated `2-10`,
+  protocol, logs, `data/`), `3-implementation/` (the roadmap and, as they open, the round packages
+  `20-11`…). Every cross-reference in the repository was rewritten to the new paths; the stage map
+  is `docs/README.md`, the specification reading order is `docs/1-specification/README.md`.
+  Raw evidence files under `2-research/data/` keep the paths recorded at run time.
+- **Roadmap renamed** to `docs/3-implementation/20-codex-engine-implementation-research.md`
+  (`codex-engine-implementation-research`).
+- `docs/1-specification/02-research/learning-and-model-runtime.md` §4 — the *Forgetful but Faithful* (2512.12856)
   attribution corrected (the abstract claims MaRS, six forgetting policies and the FiFA benchmark,
   not typed stores or per-item provenance/consent/audit fields).
 
 ## [2.6] — 2026-12-22
 
 **Round 15 — model runtime, learning, soft memory tiers** (owner directive). Research:
-`../02-research/learning-and-model-runtime.md` (V300–V312).
+`docs/1-specification/02-research/learning-and-model-runtime.md` (V300–V312).
 
 ### Added
 
@@ -47,7 +54,7 @@ iterations; the software version starts at M0.
 - **Soft runtime memory tiers** — `slim` 400–700 MB, `standard` 2.0–2.5 GB, `max` 4–5 GB
   including a local LLM; all targets with graceful degrade, `max` may become default if NL
   fidelity warrants (§26.8, §30.6, Annex I.6, D134).
-- R235–R248, D134–D140, NFR65–NFR69; Annex N (round-15 record); `docs/20-implementation/`
+- R235–R248, D134–D140, NFR65–NFR69; Annex N (round-15 record); `docs/3-implementation/`
   (`codex-engine-implementation`) roadmap and research agenda.
 
 ## [2.5] — 2026-12-22
@@ -352,7 +359,7 @@ Fifth synthesis: v0.4 plus review round 4 (C33–C41) — corrections to the vis
   family catalogue, fine ramps; §15.11 job floating pane + attribute strip + top-left rolling
   indicator; §15.7 `fg` segment.
 - R76–R90, NFR30–NFR33, D51–D58, Q34–Q40; milestone M5.5b; D48 and Q30 marked superseded.
-- `docs/01-analysis/review-round-4.md`; annexes `docs/02-research/depth-and-mouse.md`,
+- `docs/1-specification/01-analysis/review-round-4.md`; annexes `docs/1-specification/02-research/depth-and-mouse.md`,
   `fonts-and-themes.md`; verification rows V79–V109.
 
 ### Changed
@@ -378,9 +385,9 @@ look of the workspace — bars, glyphs, borders, metric widgets.
 - §15.9 rewritten: four find sections (executables, configs, paths & files, **sessions**) and
   namespace-prefix completion (`bi`→`bin.`, `pa`→`path.`, `confi`→`config.`, `ses`→`session.`).
 - R57–R75, NFR23–NFR29, D40–D50, Q25–Q33; milestone **M5.7**.
-- `docs/01-analysis/review-round-3.md`; research annexes `docs/02-research/session-journal.md`,
+- `docs/1-specification/01-analysis/review-round-3.md`; research annexes `docs/1-specification/02-research/session-journal.md`,
   `visual-language.md`, `metric-widgets.md` (+ `data/metric-widget-probes.json`);
-  `docs/03-inspiration/plan9-rio-desktop.jpg` + notes.
+  `docs/1-specification/03-inspiration/plan9-rio-desktop.jpg` + notes.
 - Standing instruction: fan-out research by default for every round (`§1`, `CONTRIBUTING.md`).
 
 ### Changed
@@ -404,7 +411,7 @@ Third synthesis: v0.2 plus the review-round-2 comments (C16–C23) on the termin
 - §9.7 rewritten around **roles** (data / display / host) — nothing is sidelined for lacking JSON.
 - §16.10 hosted programs: unmanaged by design, audited, no secrets injected.
 - R44–R56, NFR17–NFR22, D31–D39, Q19–Q24; milestone **M5.5** (workspace).
-- `docs/01-analysis/review-round-2.md`; `docs/02-research/tui-paradigms.md` (TUI research annex).
+- `docs/1-specification/01-analysis/review-round-2.md`; `docs/1-specification/02-research/tui-paradigms.md` (TUI research annex).
 
 ### Changed
 
@@ -431,7 +438,7 @@ Second synthesis: v0.1 plus the review-round-1 comments on §1–§6 (C1–C15).
 - **§16.5 Model tiers** — `full` and `lite` (≤ 300 MB) as separate index namespaces.
 - D21–D28, plus D29 (provider defaults from the CLI survey) and D30 (carapace specs as a switch
   schema source); R31–R43; NFR13–NFR16; Q15–Q18.
-- `docs/01-analysis/review-round-1.md` and `docs/02-research/modern-cli-landscape.md`
+- `docs/1-specification/01-analysis/review-round-1.md` and `docs/1-specification/02-research/modern-cli-landscape.md`
   (five survey passes; 59 shortlisted repositories checked against the GitHub API on 2026-12-20).
 
 ### Changed

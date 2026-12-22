@@ -1,100 +1,52 @@
-# docs/ — Codex Engine specification set
+# docs/ — Codex Engine: specification → research → implementation
 
-The specification was synthesised from an eight-turn design conversation. This is the reviewable
-set, in reading order.
+Three stages, three folders, numbered in the order they are consumed. Every document in the
+repository lives in exactly one of them.
 
-| Path | What it is | Start here if… |
-|---|---|---|
-| `00-source/codex-ai-specification.rtf` | The original export, byte-for-byte | you want provenance |
-| `00-source/codex-ai-specification.transcript.md` | The same text split into 8 numbered turns, verbatim | you want to check what was actually said |
-| `01-analysis/turn-by-turn-analysis.md` | Per turn: what the user asked, what was replied, what became **binding**, what stayed **open** | you want the reasoning trail |
-| `01-analysis/requirements-register.md` | Goals, non-goals, R / NFR requirements, decisions D, open questions Q — with source turn, status, priority (living document; now through R185, NFR64, D117, Q92) | you want to review requirements by ID |
-| `01-analysis/review-round-1.md` | The round-1 comments C1–C15, where each landed, and the positions that can be overturned | you made the comments and want to check they were heard |
-| `01-analysis/review-round-2.md` | The round-2 comments C16–C23 (the terminal workspace) | same, for the workspace round |
-| `01-analysis/review-round-3.md` | The round-3 comments C24–C32 (sessions, bars, glyphs, borders, metric widgets) | same, for memory and the look |
-| `01-analysis/review-round-4.md` | The round-4 comments C33–C41 (depth, pointer, glyph tiers, fonts, themes) | same, for the visual corrections |
-| `01-analysis/review-round-5.md` | The round-5 comments C42–C48 (configuration planes, 25 themes, glyph grammar) | same, for the planes round |
-| `01-analysis/review-round-6.md` | The round-6 comments C49–C50 (licence policy; natural-language intent) | same, for the intent round |
-| `01-analysis/review-round-7.md` | The round-7 comments C51–C52 (toolchains; the grounding layer) | same, for the grounding round |
-| `01-analysis/review-round-8.md` | The round-8 comments C53–C55 (service attachment, updates, daemon segment, motion) | same, for the service round |
-| `01-analysis/review-round-9.md` | The round-9 comments C56–C57 (dev domain, toolsets, container, filetype views) | same, for the dev round |
-| `01-analysis/review-round-10.md` | The round-10 comments C58–C60 (file-type universe, package catalogues, Nix as resource) | same, for the knowledge round |
-| `01-analysis/review-round-11.md` | The round-11 comments C61–C64 (execution contract, top-down grounding, `net`) | same, for the contract round |
-| `01-analysis/review-round-12.md` | The round-12 answers C65–C81 to D1–D20 (intermediate response, `sys`, defaults, seeding, Nix substrate) | same, for the decisions round |
-| `02-research/verification-log.md` | External claims checked against primary sources, verdict per claim | you want to know which numbers are true |
-| `02-research/modern-cli-landscape.md` | The "modern CLI class" survey (C15): catalog by cluster, class rubric, provider defaults | you want to see what the research says belongs in the tool |
-| `02-research/tui-paradigms.md` | The TUI research (C23): hosting embeds, bars, keys, find modal, micro-panes, themes | you want the grounding for §15 |
-| `02-research/session-journal.md` | The round-3 research: how harnesses store transcripts, file-format engineering, crash safety | you want the grounding for §16 |
-| `02-research/visual-language.md` | The round-3 research: Plan 9/rio, border systems, glyph vocabulary, prompt echo, focus without hue | you want the grounding for §15.13 and §15.15 |
-| `02-research/metric-widgets.md` | The round-3 research: metric sources, measured costs (macOS/Linux), crates, ring buffers; raw probes in `data/metric-widget-probes.json` | you want the grounding for §15.14 |
-| `02-research/depth-and-mouse.md` | The round-4 research: SGR dim, scrim recipes, gradient arithmetic, tab indicators, mouse protocols | you want the grounding for §15.16–§15.17 |
-| `02-research/fonts-and-themes.md` | The round-4 research: Nerd Fonts, font shortlist with licences/sizes, theme adoption, OSC palette queries | you want the grounding for §15.18 |
-| `02-research/configuration-planes.md` | The round-5 research: env planes measured on macOS/Linux, prior art, secrets, edit safety | you want the grounding for §17 |
-| `02-research/themes-and-glyphs.md` | The round-5 research: 69 palettes scored, the 25-theme set, glyph inventory with 13-font coverage | you want the grounding for §15.13 and §15.18.3 |
-| `02-research/nl-intent-planning.md` | The round-6 research: NL→ops prior art, DAG plans, dry-run/rollback, provisioning, token cost | you want the grounding for §18 |
-| `02-research/toolchain-baselines.md` | The round-7 research: BSD/GNU/BusyBox divergence (14 probes), musl vs glibc, distro families and share, naming precedents, PATH, dry-run, nix latency; id grammar + capability matrix | you want the grounding for §19 |
-| `02-research/example-intents.md` | The round-6 research: photos, download provenance, dedupe tools, csv→json — measured | you want the example intents grounded for §18.3–18.6 |
-| `02-research/toolchain-baselines.md` | The round-7 research: BSD/GNU/BusyBox divergence, distro families, manager capabilities, toolchain grammar | you want the grounding for §19.1–19.2 |
-| `02-research/cli-grounding-sources.md` | The round-7 research: man parsing, `--help`/completions/carapace/tldr, tool-card schema, small-model probes | you want the grounding for §19.4–19.5 |
-| `02-research/daemon-service-managers.md` | The round-8 research: launchd/systemd/OpenRC operations, upgrade handoff, client continuity, packaging | you want the grounding for §20 |
-| `02-research/terminal-motion-status.md` | The round-8 research: perceived-performance thresholds, terminal motion mechanics, effect vocabulary, daemon segment spec | you want the grounding for §15.7.2 and §15.19 |
-| `02-research/dev-domain-toolchains.md` | The round-9 research: language toolchains, LSP licences, OS dev baselines with measured sizes | you want the grounding for §20.3–20.4 |
-| `02-research/dev-filetype-tooling.md` | The round-9 research: filetype × parse/lint/fmt/LSP, default/optional sets, fs-vs-dev.files rules | you want the grounding for §20.5 |
-| `02-research/domain-tool-catalog.md` | The round-9 research: seven domains × default tools, licences, coverage estimate, survey shares | you want the grounding for §20.9 |
-| `02-research/filetype-universes.md` | The round-10 research: IANA, shared-mime-info, UTIs, libmagic, mime-db, linguist — counts, licences, collisions | you want the grounding for §21.2–21.3 |
-| `02-research/package-catalogues.md` | The round-10 research: manager endpoints, sizes, fields, popularity signals, ranking formula | you want the grounding for §21.5–21.6 |
-| `02-research/nix-knowledge-resource.md` | The round-10 research: derivation structure, nixpkgs sweep cost, options as config knowledge, install/uninstall | you want the grounding for §21.8 |
-| `02-research/execution-contract-prior-art.md` | The round-11 research: workflow schemas, envelopes, result formats, locks and queues | you want the grounding for §22 |
-| `02-research/slot-filling-prior-art.md` | The round-11 research: completion engines, ghost text, clarification policy, slot grammar, safety | you want the grounding for §23.2–23.6 |
-| `02-research/network-and-macos-nix.md` | The round-11 research: `net.*` cells, permissions, the macOS Nix stack and option documents | you want the grounding for §23.7 and §21.8 |
-| `02-research/nix-universal-substrate.md` | The round-12 research: nixpkgs vs distro catalogues, coverage, cost, prior art, Repology, the recommendation (D124) | you want the grounding for §21.8 |
-| `02-research/model-pipeline.md` | The round-12 research: embedders, rerankers, small models, fine-tuning, measured latencies, three stack tiers | you want the grounding for §13.6 |
-| `02-research/macos-prefs-and-sys-attributes.md` | The round-12 research: `defaults` domains and cfprefsd, `system_profiler` timings, thermals, Linux equivalents | you want the grounding for §9.13 |
-| `02-research/daemon-service-managers.md` | The round-8 research: launchd/systemd/OpenRC/runit/s6 lifecycle, socket activation and fd handoff, binary replacement, client-state continuity, packaging, capability matrix, upgrade protocol | you want the grounding for service install/upgrade |
-| `02-research/themes-and-glyphs.md` | the round-5 research: the ranked 25-theme default set with licences and measured WCAG contrast; the Unicode glyph inventory with EAW classes and measured font coverage; raw data in `data/theme-*.json`, `data/glyph-inventory-probe.json`, `data/ucd-*.txt` | you want the grounding for §15.13.3 and §15.18.3 |
-| `02-research/depth-and-mouse.md` | The round-4 research: terminal dim/palette queries, how apps dim a background, gradient arithmetic, tab indicators, mouse protocols and a depth model + mouse table for §15 | you want the grounding for depth, gradients, tabs and the mouse |
-| `03-inspiration/plan9-rio-desktop.jpg` | A Plan 9 (rio) desktop screenshot, kept as a visual hint, with notes | you want to see what C31 referred to |
-| `10-specification/codex-engine-spec-v0.1.md` | The first synthesis, kept for diffing | you want to see what changed |
-| `10-specification/codex-engine-spec-v0.2.md` | Second iteration: round 1 (new §10 language; §9.8–§9.12) | you want the previous iteration |
-| `10-specification/codex-engine-spec-v0.3.md` | Third iteration: round 2 (new §15 terminal workspace) | you want the previous iteration |
-| `10-specification/codex-engine-spec-v0.4.md` | Fourth iteration: round 3 (new §16 sessions; §15.13–15.15) | you want the previous iteration |
-| `10-specification/codex-engine-spec-v0.5.md` | Fifth iteration: round 4 (§15.16–15.18 depth, pointer, fonts, themes) | you want the previous iteration |
-| `10-specification/codex-engine-spec-v0.6.md` | Sixth iteration: round 5 (§17 configuration planes; §15.13.3 glyph grammar; 25 themes) | you want the previous iteration |
-| `10-specification/codex-engine-spec-v0.7.md` | Seventh iteration: round 6 (§4.3 licence policy; §18 natural-language intent) | you want the previous iteration |
-| `10-specification/codex-engine-spec-v0.8.md` | Eighth iteration: round 7 (§19 toolchains and the grounding layer) | you want the previous iteration |
-| `10-specification/codex-engine-spec-v0.9.md` | Ninth iteration: round 8 (service attachment, daemon segment, motion) | you want the previous iteration |
-| `10-specification/codex-engine-spec-v0.10.md` | Tenth iteration: round 9 (§20 domains and development) | you want the previous iteration |
-| `10-specification/codex-engine-spec-v0.11.md` | Eleventh iteration: round 10 (§21 file-type universe and package catalogues) | you want the previous iteration |
-| `10-specification/codex-engine-spec-v0.12.md` | Twelfth iteration: round 11 (§22 execution contract; §23 top-down grounding; §23.7 `net`) | you want the last numbered iteration |
-| `10-specification/codex-engine-spec-v1.0.md` | Edition 1: v0.12 content reorganised — Part 0, seven parts, chapter briefs | you want the first edition |
-| `10-specification/codex-engine-spec-v1.1.md` | Edition 1.1: v1.0 + round 12 answers (D1–D20) | you want the answers before the research |
-| `10-specification/codex-engine-spec-v1.2.md` | Edition 1.2: v1.1 + round-12 research folded | you want the last pre-restructure iteration |
-| `10-specification/codex-engine-spec-v2.0.md` | Edition 2: four parts + Annexes A–K; new §7.14, §5, §20, §23, §26–§29 | you want the first edition-2 cut |
-| `10-specification/codex-engine-spec-v2.6.md` | **The specification, Edition 2.6, for review** — round 14 review + round-15 model runtime, learning and soft memory tiers (§30–§31, Annex N) | you are reviewing the design |
-| `10-specification/codex-engine-spec-v2.5.md` | the previous iteration (Edition 2.5, round-14 review absorbed) | you want to diff against the prior review |
-| `20-implementation/20-codex-engine-implementation-research.md` | the implementation research roadmap (research agenda `R-IMPL-1…14`, rounds `20-11…`) | you are planning the build |
-| `20-implementation/20-10-implementation-research-report.md` | the consolidated implementation research report — all 14 roadmap research items, with annexes | you want the research verdict before coding |
-| `20-implementation/research/20-R1…R14-*.md` | per-item implementation research reports (research question, fan-out findings, evaluation, conclusion, sources) | you want one item in depth |
-| `10-specification/codex-engine-spec-v2.1.md` | the previous iteration (Edition 2.1, round-13 research) | you want to diff against the prior review |
+| Stage | Folder | What it holds | Start here |
+|---|---|---|---|
+| **1** | `1-specification/` | Everything that produces and supports the specification: the verbatim source conversation, its analysis and requirements register, the **background research** the chapters cite, the inspiration, the review rounds, and the specification editions (`v0.1` … `v2.6`) at the folder root | [`1-specification/README.md`](1-specification/README.md) · **[the spec: `1-specification/codex-engine-spec-v2.6.md`](1-specification/codex-engine-spec-v2.6.md)** |
+| **2** | `2-research/` | The **self-contained research set** the roadmap asks for: one report per research question `R-IMPL-1…14` (`2-R1` … `2-R14`), the consolidated report `2-10`, the protocol and report standard, the progress log, the claim log and the raw evidence under `data/` | [`2-research/README.md`](2-research/README.md) · **[`2-research/2-10-implementation-research-report.md`](2-research/2-10-implementation-research-report.md)** |
+| **3** | `3-implementation/` | The implementation process: the research roadmap (`20-codex-engine-implementation-research.md`) and, as they open, the round packages `20-11`, `20-12`, … each of which researches, specifies, builds and reviews one component | [`3-implementation/README.md`](3-implementation/README.md) · **[`3-implementation/20-codex-engine-implementation-research.md`](3-implementation/20-codex-engine-implementation-research.md)** |
 
-## How to review
+## The two research folders
 
-The spec is written so that comments attach to IDs. The most useful feedback:
+They are different things and are kept apart by the stage number:
 
-- against a requirement (`R6`, `NFR13`) — "this is wrong / missing / should be narrower";
-- against a decision (`D21`, `D23`) — "reject, I want X instead", the `Reversal` column says when it
-  would change anyway;
-- against an open question (`Q1`–`Q92`) — close it with a default now so the next iteration can
-  cite a decision rather than a question;
-- against a gap — the spec-originated sections (§23.3 of v0.4 lists them) are the parts the
-  conversation never touched; they are the likeliest to be wrong about your intent.
+- **`1-specification/02-research/`** — *background research of the specification*. One file per
+  design round, the chapters' citations and Annexes, the specification's claim log
+  (`verification-log.md`, `V` rows) and its probes. It answers "where did this chapter's number
+  come from".
+- **`2-research/`** — *the research questions we investigated*. The `R-IMPL-n` agenda of the
+  implementation roadmap, executed as one report per question, with its own protocol
+  (`README.md`), progress log (`PROGRESS.md`), claim log (`verification-log.md`, `IR-V` rows) and
+  evidence (`data/`). It answers "what did we find out before writing code".
 
-## What is not in here yet
+## Naming
 
-No code, no build files, no `Cargo.toml`. Implementation starts at milestone M0 (§20 of the v0.4
-spec) once §21's decisions are confirmed; M1.5, M2.5, M5.5 and M5.7 are the later additions.
+| Pattern | Meaning |
+|---|---|
+| `1-specification/`, `2-research/`, `3-implementation/` | the stage folders |
+| `1-specification/00-source`, `01-analysis`, `02-research`, `03-inspiration`, `04-review` | the specification subtasks, in the order they feed the spec |
+| `1-specification/codex-engine-spec-vX.Y.md` | the specification editions, at the specification folder's root |
+| `2-research/2-R<n>-<slug>.md` | research report for agenda item `R-IMPL-<n>` — `R-IMPL-n` is the stable ID used inside documents and in the roadmap |
+| `2-research/2-10-implementation-research-report.md` | the consolidated research report — every item, the cross-item synthesis, the annexes |
+| `3-implementation/20-<name>.md`, `20-1x-*.md` | the implementation roadmap and its round packages (`20-11` … `20-21`) |
 
-## Standing instruction (from round 3)
+## Where to start
 
-Every review round is answered with a fan-out research pass and independent verification — not
-on request. It is the default, and it is why each round has an annex.
+- **Reviewing the design** → `1-specification/codex-engine-spec-v2.6.md`; the reading order and the
+  review conventions are in [`1-specification/README.md`](1-specification/README.md).
+- **Planning or starting the build** → [`3-implementation/20-codex-engine-implementation-research.md`](3-implementation/20-codex-engine-implementation-research.md).
+- **Checking what was researched before coding** → [`2-research/2-10-implementation-research-report.md`](2-research/2-10-implementation-research-report.md).
+- **Checking whether a number is true** → the claim log of the stage that asserts it:
+  `1-specification/02-research/verification-log.md` (`V` rows) or `2-research/verification-log.md`
+  (`IR-V` rows).
+
+## Status
+
+Specification only — no code yet. The design is at **v2.6** (Edition 2.6, 2026-12-22); the
+implementation-research pass over the roadmap's `R-IMPL-1…14` is complete
+(`2-research/2-10-implementation-research-report.md`); round `20-11` is the first build package.
+The full per-file index of the specification set, in reading order, is
+[`1-specification/README.md`](1-specification/README.md).

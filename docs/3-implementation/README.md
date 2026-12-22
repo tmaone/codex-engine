@@ -1,0 +1,45 @@
+# 3 — implementation (`3-implementation/`): the research roadmap and the build rounds
+
+Notation: **20** is the implementation domain (the numbers inside file names stay `20-…` as the
+roadmap's own notation). `20-codex-engine-implementation-research.md` is the master
+roadmap. Intermediate rounds are `20-11`, `20-12`, `20-13`, … — each is one focused work package
+that researches, specifies in more detail, builds and reviews one component before the next
+begins. A round closes only when its exit criteria and its review pass; the next round's inputs
+are the spec (v2.6+), the previous round's artifacts, and the open research items it inherits.
+
+This folder is stage 3 of `docs/`: the specification is `docs/1-specification/` (background
+research in `docs/1-specification/02-research/`, reviews in `docs/1-specification/04-review/`) and
+the research this roadmap commissions is the separate set in `docs/2-research/`.
+
+## Research notation (implementation research)
+
+The roadmap's §6 research agenda is executed as **implementation research** — the
+`codex-engine-implementation-research` phase that precedes round `20-11`:
+
+| Node | Meaning |
+|---|---|
+| `20-implementation-research` | the roadmap itself: `20-codex-engine-implementation-research.md` — assessment, architecture, rounds, research agenda, risks |
+| `2-R1` … `2-R14` | one implementation-research report per agenda item `R-IMPL-1` … `R-IMPL-14`, under `../2-research/` |
+| `2-10` | the consolidated implementation-research report: `2-10-implementation-research-report.md` — every item, the cross-item synthesis and the annexes |
+| `../2-research/data/` | raw fan-out evidence (per-item provider results, host probes) — cited by the reports |
+| `../2-research/PROGRESS.md` | the fan-out progress and search-quality log |
+| `../2-research/verification-log.md` | implementation-research claim verdicts (`IR-V<n>` rows) |
+
+Item numbering: `2-R<n>` maps 1:1 to `R-IMPL-<n>`; the file slug names the topic, e.g.
+`../2-research/2-R2-grammar-coverage.md`. When a round's own research question in §5 is distinct from
+the agenda it is folded into the agenda item named in that §5 row (the mapping is in the
+consolidated report, §1.4).
+
+## Files
+
+| File | Scope |
+|---|---|
+| `20-codex-engine-implementation-research.md` | master roadmap: assessment, architecture, rounds `20-11…`, research agenda `R-IMPL-1…14`, risks |
+| `2-10-implementation-research-report.md` | consolidated research report: roadmap items, one section per `2-R<n>`, annexes |
+| `../2-research/2-R<n>-<slug>.md` | per-item report: research question, elaboration, background, fan-out findings, try-outs and evaluation, observations, suggestions, conclusion, sources |
+| `../2-research/data/` | raw probes and provider output |
+| `../2-research/verification-log.md` | `IR-V` verdict rows |
+| `20-11-*.md` … | implementation rounds (created as they start) |
+
+The specification is `docs/1-specification/codex-engine-spec-v2.6.md`; field research is
+`docs/1-specification/02-research/`; reviews are `docs/1-specification/04-review/`.
