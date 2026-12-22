@@ -77,3 +77,17 @@ Observations so far:
   primary-source number.
 - **`keenable` cap confirmed across items:** 10 results per call on every angle in R-IMPL-2, -4,
   -5, -10 — the aggregate unique-URL counts are therefore not inflated by it.
+
+## 4. Close-out probe pass (2026-12-22, after the research round)
+
+Blocked probes were reopened after the owner installed `cmake` and authorized package installs.
+Each writes to `data/closeout/` (new files only); the 2-R reports are not edited by the probes —
+the integration happens in the reports and in `2-10` §17–§18 once all have landed.
+
+| Ref | Closes (item) | Probe | Status |
+|---|---|---|---|
+| P1 | R-IMPL-3, R-IMPL-2 | static `llama-cpp-2 =0.1.161` build (binary size, cold load, vendored llama.cpp, grammar acceptance); grammar CPU tax for 0.8B/2B/4B on an idle host | running |
+| P2 | R-IMPL-4, R-IMPL-2 | 200-prompt schema-validity experiment on 0.8B: IntentFrame vs Contract grammar (valid, non-empty, truncation, per-field accuracy, latency) | running |
+| P3 | R-IMPL-1 | `ort`/ONNX embedder and one reranker RSS + latency, CPU vs CoreML; tier-sum re-check | running |
+| P4 | R-IMPL-11, R-IMPL-10 | Linux cells via container/VM: `SO_PEERPIDFD`, inotify semantics + overflow, cgroup v2, ext4/xfs `FICLONE` and `RWF_ATOMIC`, fsync latency, `dm-flakey`, Alpine/musl | running |
+| P5 | R-IMPL-10 | process-crash (SIGKILL) atomicity of the §24.5 sequence, 1,600 kills: **0 partial**, temp leaks = pre-rename kills; power loss still blocked | done (`data/closeout/P5-crashsim.md`) |
