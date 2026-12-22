@@ -46,7 +46,8 @@ def main():
     ap.add_argument("--adapter", default=None)
     ap.add_argument("--eval", default="data/eval.json")
     ap.add_argument("--out", required=True)
-    ap.add_argument("--max-tokens", type=int, default=96)
+    ap.add_argument("--max-tokens", type=int, default=400)
+    ap.add_argument("--thinking", default="default", choices=["default", "false"])
     a = ap.parse_args()
 
     model, tok = load(a.model, adapter_path=a.adapter) if a.adapter else load(a.model)
@@ -56,7 +57,10 @@ def main():
     out_rows, t0 = [], time.time()
     for r in rows:
         msgs = [{"role": "system", "content": system}, {"role": "user", "content": r["prompt"]}]
-        toks = tok.apply_chat_template(msgs, add_generation_prompt=True, tokenize=True)
+        kwargs = {}
+        if a.thinking == "false":
+            kwargs = {"enable_thinking": False}
+        toks = tok.apply_chat_template(msgs, add_generation_prompt=True, tokenize=True, **kwargs)
         t1 = time.time()
         text = generate(model, tok, prompt=toks, max_tokens=a.max_tokens,
                         sampler=make_sampler(temp=0.0))

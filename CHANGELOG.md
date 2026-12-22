@@ -4,6 +4,28 @@ All notable changes to the specification and the repository are recorded here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions are *specification*
 iterations; the software version starts at M0.
 
+## [Unreleased] — implementation research
+
+### Added
+
+- **`docs/20-implementation/research/`** — the implementation-research pass over the roadmap's
+  research agenda: one report per item (`20-R1`…`20-R14`, `R-IMPL-1`…`R-IMPL-14`), the protocol and
+  report standard (`README.md`), the report template, the fan-out progress and search-quality log
+  (`PROGRESS.md`), the claim log (`verification-log.md`, `IR-V1`…`IR-V14`), and the raw evidence
+  (`data/`: per-item fan-out records, host probes, the 80-sample relay corpus, the licence pulls).
+- **`docs/20-implementation/20-10-implementation-research-report.md`** — the consolidated report:
+  every roadmap item, the cross-item synthesis, the roadmap exit-criteria changes, and the
+  annexes (fan-out totals, probe inventory, claim verdicts, blocked probes, the 30-row change list).
+
+### Changed
+
+- **Roadmap renamed** to `docs/20-implementation/20-codex-engine-implementation-research.md`
+  (`codex-engine-implementation-research`); the four references updated (`README.md`,
+  `docs/README.md`, `docs/20-implementation/README.md`, `docs/01-analysis/directive-round-15.md`).
+- `docs/02-research/learning-and-model-runtime.md` §4 — the *Forgetful but Faithful* (2512.12856)
+  attribution corrected (the abstract claims MaRS, six forgetting policies and the FiFA benchmark,
+  not typed stores or per-item provenance/consent/audit fields).
+
 ## [2.6] — 2026-12-22
 
 **Round 15 — model runtime, learning, soft memory tiers** (owner directive). Research:
