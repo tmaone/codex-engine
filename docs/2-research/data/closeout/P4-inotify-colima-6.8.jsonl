@@ -1,0 +1,10 @@
+{"probe":"inotify","phase":"overflow","n":7000,"wd":1,"watch_mask":"0x3ca"}
+{"probe":"inotify","phase":"overflow","n":7000,"create_us":482823,"events_read":16385,"named_events":16384,"overflow_events":1,"overflow_wd":-1,"overflow_name_len":0,"first_mask":"0x100","last_mask":"0x4000"}
+{"probe":"inotify","phase":"ops","dir":"/tmp/p4-ino/ops","wd":1,"watch_mask":"0xfce"}
+{"probe":"inotify","phase":"ops","op":"create_write_close","wd":1,"mask":"IN_CREATE","maskhex":"0x100","cookie":0,"name":"f1","since_op_us":360}
+{"probe":"inotify","phase":"ops","op":"create_write_close","wd":1,"mask":"IN_MODIFY","maskhex":"0x2","cookie":0,"name":"f1","since_op_us":360}
+{"probe":"inotify","phase":"ops","op":"create_write_close","wd":1,"mask":"IN_CLOSE_WRITE","maskhex":"0x8","cookie":0,"name":"f1","since_op_us":360}
+{"probe":"inotify","phase":"ops","op":"inplace_append","wd":1,"mask":"IN_MODIFY","maskhex":"0x2","cookie":0,"name":"f1","since_op_us":4}
+{"probe":"inotify","phase":"ops","op":"inplace_append","wd":1,"mask":"IN_CLOSE_WRITE","maskhex":"0x8","cookie":0,"name":"f1","since_op_us":4}
+{"probe":"inotify","phase":"ops","op":"inplace_pwrite_same_size","events":2,"overflow_events":0}
+{"probe":"inotify","phase":"ops","op":"inplace_pwrite_same_size","wd":1,"mask":"IN_MODIFY","maskhex":"0x2","cookie":0,"name":"f1","since_op_us":4}

@@ -1,0 +1,28 @@
+BUILD_OK
+== device loop=/dev/loop0 sectors=1048576 size_mb=512
+== loop_fstype=ext4 block_size=4096
+== mounted: ext4 /dev/mapper/p4flakey rw,noatime
+== phase0 baseline commit in pass-through
+{"probe":"commit","step":"open_temp","path":"/mnt/p4-flakey/.p4.tmp","open_rc":0}
+{"probe":"commit","step":"write_fsync_close_temp","path":"/mnt/p4-flakey/.p4.tmp","write_rc":0,"fsync_rc":0,"fsync_errno":0,"fsync_err":"OK","close_rc":0}
+{"probe":"commit","step":"rename","from":"/mnt/p4-flakey/.p4.tmp","to":"/mnt/p4-flakey/target.txt","rc":0,"errno":0,"err":"OK"}
+{"probe":"commit","step":"dir_fsync","dir":"/mnt/p4-flakey","rc":0,"errno":0,"err":"OK"}
+{"probe":"commit","step":"readback","path":"/mnt/p4-flakey/target.txt","exists":1,"size":2,"content":"V1"}
+{"probe":"commit","step":"open_temp","path":"/mnt/p4-flakey/.p4.tmp","open_rc":0}
+{"probe":"commit","step":"write_fsync_close_temp","path":"/mnt/p4-flakey/.p4.tmp","write_rc":0,"fsync_rc":0,"fsync_errno":0,"fsync_err":"OK","close_rc":0}
+{"probe":"commit","step":"rename","from":"/mnt/p4-flakey/.p4.tmp","to":"/mnt/p4-flakey/b.txt","rc":0,"errno":0,"err":"OK"}
+{"probe":"commit","step":"dir_fsync","dir":"/mnt/p4-flakey","rc":0,"errno":0,"err":"OK"}
+{"probe":"commit","step":"readback","path":"/mnt/p4-flakey/b.txt","exists":1,"size":2,"content":"B1"}
+{"probe":"commit","step":"readback","path":"/mnt/p4-flakey/target.txt","exists":1,"size":2,"content":"V1"}
+{"probe":"commit","step":"readback","path":"/mnt/p4-flakey/b.txt","exists":1,"size":2,"content":"B1"}
+== phaseC durable temp (pass-through), then dropped rename
+{"probe":"commit","step":"open_temp","path":"/mnt/p4-flakey/.p4.tmp","open_rc":0}
+{"probe":"commit","step":"write_fsync_close_temp","path":"/mnt/p4-flakey/.p4.tmp","write_rc":0,"fsync_rc":0,"fsync_errno":0,"fsync_err":"OK","close_rc":0}
+{"probe":"commit","step":"readback","path":"/mnt/p4-flakey/.p4.tmp","exists":1,"size":2,"content":"V3"}
+reload_to=drop rc=0 table=0 1048576 flakey 7:0 0 0 1000000 1 drop_writes
+{"probe":"commit","step":"rename","from":"/mnt/p4-flakey/.p4.tmp","to":"/mnt/p4-flakey/target.txt","rc":0,"errno":0,"err":"OK"}
+{"probe":"commit","step":"dir_fsync","dir":"/mnt/p4-flakey","rc":0,"errno":0,"err":"OK"}
+== phaseC page-cache readback before the crash
+{"probe":"commit","step":"readback","path":"/mnt/p4-flakey/target.txt","exists":1,"size":2,"content":"V3"}
+{"probe":"commit","step":"readback","path":"/mnt/p4-flakey/.p4.tmp","exists":0,"errno":2,"err":"ENOENT"}
+== READY_FOR_HARD_STOP (image=/var/tmp/p4img/flakey.img loop=/dev/loop0 table drop_writes)

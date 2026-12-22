@@ -1,0 +1,5 @@
+[stage] tokenizer loaded rss=437.9 t=1797970222
+[stage] preload rss=437.9 providers=['CoreMLExecutionProvider', 'CPUExecutionProvider']
+[stage] session built in 5.599s rss=1740.9 providers=['CoreMLExecutionProvider', 'CPUExecutionProvider']
+[stage] warmup done rss=2753.8
+[stage] latency done {'rerank10_ms': [29415.2352910005, 48959.53695800017, 56725.94104200107, 73838.36241599965, 69579.29704200069]}

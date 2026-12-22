@@ -1,0 +1,24 @@
+### docker alpine:3.24 container (on colima VM kernel 6.8.0-155)
+3.24.4
+6.8.0-155-generic
+pid1=sh
+init.d entries: []
+openrc present: ls: /sbin/openrc: No such file or directory ls: /sbin/rc-service: No such file or directory 
+packages: alpine-baselayout alpine-baselayout-data alpine-keys alpine-release apk-tools busybox busybox-binsh ca-certificates-bundle libapk libcrypto3 libssl3 musl musl-utils scanelf ssl_client zlib 
+self_cgroup=0::/
+controllers=cpuset cpu io memory hugetlb pids rdma misc
+subtree=
+max_user_watches=1048576
+
+### docker ubuntu:26.04 container (on colima VM kernel 6.8.0-155)
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+6.8.0-155-generic
+pid1=bash
+systemctl: []
+self_cgroup=0::/
+controllers=cpuset cpu io memory hugetlb pids rdma misc
+subtree=
+glibc=ldd (Ubuntu GLIBC 2.43-2ubuntu2.7) 2.43
+### image ids
+[alpine:3.24] sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf arm64
+[ubuntu:26.04] sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd arm64

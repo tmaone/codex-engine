@@ -1,0 +1,1289 @@
+{
+ "probeA": {
+  "probe": "P1-A static llama-cpp-2 =0.1.161 (common+metal), cold load + grammar acceptance",
+  "toolchain": {
+   "rustc": "1.100.1",
+   "cargo": "1.100.1",
+   "cmake": "4.5.2",
+   "target": "aarch64-apple-darwin",
+   "llama_cpp_crate": "llama-cpp-2 0.1.161",
+   "llama_cpp_sys_crate": "llama-cpp-sys-2 0.1.161",
+   "features": [
+    "common",
+    "metal"
+   ],
+   "default_features": false
+  },
+  "vendored_llama_cpp": {
+   "cmake_version": "0.6.0-dev",
+   "compiled_header": "LLAMA_VERSION \"0.6.0-dev\", LLAMA_COMMIT \"unknown\""
+  },
+  "build": {
+   "cold_build_real_s": 68.98,
+   "max_rss_bytes": 552665088,
+   "rerun_after_src_fix_s": 2.58,
+   "target_dir": "279M"
+  },
+  "binary": {
+   "path": "rsbin/target/release/p1probe",
+   "size_bytes": 10730960,
+   "size_mib": 10.23,
+   "otool_L": [
+    "Foundation",
+    "Metal",
+    "MetalKit",
+    "Accelerate",
+    "libc++.1.dylib",
+    "libSystem.B.dylib",
+    "CoreFoundation",
+    "libobjc.A.dylib"
+   ],
+   "no_libllama_dylib": true
+  },
+  "cold_load": {
+   "model": "Qwen3.5-0.8B-Q4_K_M.gguf",
+   "n_ctx": 4096,
+   "n_threads": 4,
+   "n_predict": 1,
+   "n_vocab": 248320,
+   "n_ctx_train": 262144,
+   "pass1": [
+    {
+     "ngl": 999,
+     "run": 1,
+     "wall_s": 10.036,
+     "exit": 0,
+     "json": {
+      "cmd": "load",
+      "model": "/Users/mds/.hermes/cache/scratch/codex-research-R1/models/Qwen3.5-0.8B-Q4_K_M.gguf",
+      "n_vocab": 248320,
+      "n_ctx_train": 262144,
+      "n_threads": 4,
+      "ngl": 999,
+      "backend_ms": 7394.934,
+      "load_ms": 733.483,
+      "ctx_ms": 253.916,
+      "n_prompt": 9,
+      "prompt_ms": 1171.139,
+      "sample_ms": 46.222,
+      "wall_ms": 9600.051,
+      "sample_token": 198
+     }
+    },
+    {
+     "ngl": 999,
+     "run": 2,
+     "wall_s": 0.9,
+     "exit": 0,
+     "json": {
+      "cmd": "load",
+      "model": "/Users/mds/.hermes/cache/scratch/codex-research-R1/models/Qwen3.5-0.8B-Q4_K_M.gguf",
+      "n_vocab": 248320,
+      "n_ctx_train": 262144,
+      "n_threads": 4,
+      "ngl": 999,
+      "backend_ms": 83.432,
+      "load_ms": 581.047,
+      "ctx_ms": 49.44,
+      "n_prompt": 9,
+      "prompt_ms": 7.692,
+      "sample_ms": 74.285,
+      "wall_ms": 796.013,
+      "sample_token": 198
+     }
+    },
+    {
+     "ngl": 999,
+     "run": 3,
+     "wall_s": 0.882,
+     "exit": 0,
+     "json": {
+      "cmd": "load",
+      "model": "/Users/mds/.hermes/cache/scratch/codex-research-R1/models/Qwen3.5-0.8B-Q4_K_M.gguf",
+      "n_vocab": 248320,
+      "n_ctx_train": 262144,
+      "n_threads": 4,
+      "ngl": 999,
+      "backend_ms": 75.819,
+      "load_ms": 563.513,
+      "ctx_ms": 48.823,
+      "n_prompt": 9,
+      "prompt_ms": 7.637,
+      "sample_ms": 61.855,
+      "wall_ms": 757.781,
+      "sample_token": 198
+     }
+    },
+    {
+     "ngl": 0,
+     "run": 1,
+     "wall_s": 1.437,
+     "exit": 0,
+     "json": {
+      "cmd": "load",
+      "model": "/Users/mds/.hermes/cache/scratch/codex-research-R1/models/Qwen3.5-0.8B-Q4_K_M.gguf",
+      "n_vocab": 248320,
+      "n_ctx_train": 262144,
+      "n_threads": 4,
+      "ngl": 0,
+      "backend_ms": 78.482,
+      "load_ms": 1151.624,
+      "ctx_ms": 10.557,
+      "n_prompt": 9,
+      "prompt_ms": 78.689,
+      "sample_ms": 0.474,
+      "wall_ms": 1319.916,
+      "sample_token": 198
+     }
+    },
+    {
+     "ngl": 0,
+     "run": 2,
+     "wall_s": 2.582,
+     "exit": 0,
+     "json": {
+      "cmd": "load",
+      "model": "/Users/mds/.hermes/cache/scratch/codex-research-R1/models/Qwen3.5-0.8B-Q4_K_M.gguf",
+      "n_vocab": 248320,
+      "n_ctx_train": 262144,
+      "n_threads": 4,
+      "ngl": 0,
+      "backend_ms": 72.909,
+      "load_ms": 2023.64,
+      "ctx_ms": 47.567,
+      "n_prompt": 9,
+      "prompt_ms": 336.386,
+      "sample_ms": 0.368,
+      "wall_ms": 2481.3,
+      "sample_token": 198
+     }
+    },
+    {
+     "ngl": 0,
+     "run": 3,
+     "wall_s": 2.317,
+     "exit": 0,
+     "json": {
+      "cmd": "load",
+      "model": "/Users/mds/.hermes/cache/scratch/codex-research-R1/models/Qwen3.5-0.8B-Q4_K_M.gguf",
+      "n_vocab": 248320,
+      "n_ctx_train": 262144,
+      "n_threads": 4,
+      "ngl": 0,
+      "backend_ms": 81.0,
+      "load_ms": 1835.436,
+      "ctx_ms": 40.384,
+      "n_prompt": 9,
+      "prompt_ms": 261.346,
+      "sample_ms": 0.507,
+      "wall_ms": 2218.895,
+      "sample_token": 198
+     }
+    }
+   ],
+   "pass2": [
+    {
+     "ngl": 999,
+     "run": 1,
+     "wall_s": 0.639,
+     "loadavg_before": [
+      3.74,
+      5.73,
+      4.74
+     ],
+     "json": {
+      "cmd": "load",
+      "model": "/Users/mds/.hermes/cache/scratch/codex-research-R1/models/Qwen3.5-0.8B-Q4_K_M.gguf",
+      "n_vocab": 248320,
+      "n_ctx_train": 262144,
+      "n_threads": 4,
+      "ngl": 999,
+      "backend_ms": 124.518,
+      "load_ms": 325.809,
+      "ctx_ms": 33.732,
+      "n_prompt": 9,
+      "prompt_ms": 8.66,
+      "sample_ms": 65.739,
+      "wall_ms": 558.758,
+      "sample_token": 198
+     }
+    },
+    {
+     "ngl": 999,
+     "run": 2,
+     "wall_s": 0.792,
+     "loadavg_before": [
+      3.74,
+      5.73,
+      4.74
+     ],
+     "json": {
+      "cmd": "load",
+      "model": "/Users/mds/.hermes/cache/scratch/codex-research-R1/models/Qwen3.5-0.8B-Q4_K_M.gguf",
+      "n_vocab": 248320,
+      "n_ctx_train": 262144,
+      "n_threads": 4,
+      "ngl": 999,
+      "backend_ms": 81.039,
+      "load_ms": 494.055,
+      "ctx_ms": 44.039,
+      "n_prompt": 9,
+      "prompt_ms": 8.137,
+      "sample_ms": 61.491,
+      "wall_ms": 688.876,
+      "sample_token": 198
+     }
+    },
+    {
+     "ngl": 999,
+     "run": 3,
+     "wall_s": 0.814,
+     "loadavg_before": [
+      3.74,
+      5.73,
+      4.74
+     ],
+     "json": {
+      "cmd": "load",
+      "model": "/Users/mds/.hermes/cache/scratch/codex-research-R1/models/Qwen3.5-0.8B-Q4_K_M.gguf",
+      "n_vocab": 248320,
+      "n_ctx_train": 262144,
+      "n_threads": 4,
+      "ngl": 999,
+      "backend_ms": 91.58,
+      "load_ms": 505.373,
+      "ctx_ms": 45.252,
+      "n_prompt": 9,
+      "prompt_ms": 6.371,
+      "sample_ms": 65.808,
+      "wall_ms": 714.482,
+      "sample_token": 198
+     }
+    },
+    {
+     "ngl": 0,
+     "run": 1,
+     "wall_s": 1.369,
+     "loadavg_before": [
+      3.74,
+      5.73,
+      4.74
+     ],
+     "json": {
+      "cmd": "load",
+      "model": "/Users/mds/.hermes/cache/scratch/codex-research-R1/models/Qwen3.5-0.8B-Q4_K_M.gguf",
+      "n_vocab": 248320,
+      "n_ctx_train": 262144,
+      "n_threads": 4,
+      "ngl": 0,
+      "backend_ms": 82.815,
+      "load_ms": 1115.813,
+      "ctx_ms": 9.95,
+      "n_prompt": 9,
+      "prompt_ms": 85.165,
+      "sample_ms": 1.08,
+      "wall_ms": 1294.937,
+      "sample_token": 198
+     }
+    },
+    {
+     "ngl": 0,
+     "run": 2,
+     "wall_s": 1.446,
+     "loadavg_before": [
+      3.74,
+      5.73,
+      4.74
+     ],
+     "json": {
+      "cmd": "load",
+      "model": "/Users/mds/.hermes/cache/scratch/codex-research-R1/models/Qwen3.5-0.8B-Q4_K_M.gguf",
+      "n_vocab": 248320,
+      "n_ctx_train": 262144,
+      "n_threads": 4,
+      "ngl": 0,
+      "backend_ms": 83.436,
+      "load_ms": 1155.537,
+      "ctx_ms": 13.988,
+      "n_prompt": 9,
+      "prompt_ms": 84.957,
+      "sample_ms": 0.37,
+      "wall_ms": 1338.405,
+      "sample_token": 198
+     }
+    },
+    {
+     "ngl": 0,
+     "run": 3,
+     "wall_s": 1.434,
+     "loadavg_before": [
+      4.0,
+      5.76,
+      4.76
+     ],
+     "json": {
+      "cmd": "load",
+      "model": "/Users/mds/.hermes/cache/scratch/codex-research-R1/models/Qwen3.5-0.8B-Q4_K_M.gguf",
+      "n_vocab": 248320,
+      "n_ctx_train": 262144,
+      "n_threads": 4,
+      "ngl": 0,
+      "backend_ms": 79.288,
+      "load_ms": 1145.417,
+      "ctx_ms": 10.771,
+      "n_prompt": 9,
+      "prompt_ms": 74.492,
+      "sample_ms": 0.355,
+      "wall_ms": 1310.42,
+      "sample_token": 198
+     }
+    }
+   ],
+   "homebrew_baseline_wall_s": [
+    0.54,
+    0.58
+   ],
+   "homebrew_baseline_load_ms": [
+    26.0,
+    28.1
+   ],
+   "note": "pass1 ngl999 run1 = 10.036 s (first Metal pipeline compile); later runs 0.64-0.90 s; pass2 run with loadavg ~3.7"
+  },
+  "grammar": {
+   "gbnf_compile_ms": [
+    8.142,
+    5.367
+   ],
+   "gen_300": {
+    "n_out": 300,
+    "gen_ms": 19387.131,
+    "tok_per_s_rest": 15.479,
+    "grammar_compile_ms": 6.785,
+    "text": "{\"id\": \"12345678-9012-7890-8901-123456789012\", \"from\": \"user\", \"nodes\": [{\"id\": \"user\", \"kind\": \"assert\", \"check\": \"user\", \"label\": \"user\"}, {\"id\": \"user\", \"kind\": \"assert\", \"check\": \"user\", \"label\": \"user\"}, {\"id\": \"user\", \"kind\": \"assert\", \"check\": \"user\", \"label\": \"user\"}, {\"id\": \"user\", \"kind\": \"assert\", \"check\": \"user\", \"label\": \"user\"}, {\"id\": \"user\", \"kind\": \"assert\", \"check\": \"user\", \"label\": \"user\"}, {\"id\": \"user\", \"kind\": \"assert\", \"check\": \"user\", \"label\": \"user\"}, {\"id\": \"user\", \"kind\": \"assert\", \"check\": \"user\", \"label\": \"user\"}, {\"id\": \"user\", \"kind\": \"assert\", \"check\": \"user\", \"label\": \"user\"}, {\"id\": \"user\", \"kind\": \"assert\", \""
+   },
+   "gen_64": {
+    "n_out": 64,
+    "gen_ms": 3683.703,
+    "grammar_compile_ms": 8.142,
+    "text": "{\"id\": \"12345678-9012-7890-8901-123456789012\", \"from\": \"user\", \"nodes\": [{\"id\": \"user\", \"kind\": \"a"
+   },
+   "nogrammar_32": {
+    "n_out": 32,
+    "tok_per_s_rest": 37.273,
+    "text": "\nThe contract should be a valid JSON object.\nThe contract should be a valid JSON object.\nThe contract should be a valid JSON object.\nThe"
+   },
+   "schema_to_grammar_test": {
+    "schema_to_grammar_ok": true,
+    "grammar_bytes": 214,
+    "has_root": true
+   }
+  }
+ },
+ "probeB": {
+  "probe": "P1-B grammar CPU tax on shared host, llama-completion 1.2.0 build 13368 commit 7b923e60a",
+  "host": "macOS 27.3.1 arm64 Apple M1 16GB; NOT idle: concurrent sibling probes (onnxruntime measure.py up to 400% CPU; llama-server 0.8B+2B resident; swap 6.7-14.6 GB used; load averages 2.9-10.1 recorded per run)",
+  "command_template": "llama-completion -m <model> -c 4096 -t 4 -ngl {999|0} --temp 0 -n 200 --no-warmup -no-cnv --no-display-prompt -p 'Reply with a JSON object.' [--grammar-file R2-contract.gbnf]",
+  "grammar_file": {
+   "path": "docs/2-research/data/R2-contract.gbnf",
+   "bytes": 51961,
+   "rules": 600,
+   "rule_count_basis": "lines / 'name ::=' definitions; llama-completion 1.2.0 does not print n_rules even with -v (strings in libllama-common 1.2.0 have no n_rules)"
+  },
+  "vocab_size": {
+   "0.8B": 248320,
+   "2B": 248320,
+   "4B": 248320,
+   "basis": "GGUF tokenizer.ggml.tokens length parsed + llama.cpp print_info n_vocab in -v log (0.8B) + crate model.n_vocab() json"
+  },
+  "grammar_applied": {
+   "pass1": {
+    "grammar_runs": 15,
+    "grammar_start_contract_json": 15,
+    "none_runs": 16,
+    "none_start_contract_json": 0,
+    "sample_none_head": "The JSON object should contain the following keys:\n- \"title\": \"Title\"\n- \"description\": \"Description\"\n- \"author\": \"Author"
+   },
+   "pass2": {
+    "grammar_runs": 18,
+    "grammar_start_contract_json": 18,
+    "none_runs": 18,
+    "none_start_contract_json": 0,
+    "sample_none_head": "The JSON object should contain the following keys:\n- \"title\": \"Title\"\n- \"description\": \"Description\"\n- \"author\": \"Author"
+   }
+  },
+  "summary_pass1": {
+   "0.8B|ngl999|none": {
+    "n": 3,
+    "eval_ms_per_token": [
+     27.13,
+     22.0,
+     23.97
+    ],
+    "eval_median": 23.97,
+    "sampling_ms_per_token": [
+     0.42,
+     0.4,
+     0.41
+    ],
+    "sampling_median": 0.41,
+    "total_ms_per_token": [
+     27.42,
+     22.13,
+     24.35
+    ],
+    "total_median": 24.35,
+    "effective_median": 24.39,
+    "load_time_ms": [
+     128.1,
+     71.8,
+     132.4
+    ],
+    "loadavg_before": [
+     4.83,
+     4.3,
+     4.19
+    ],
+    "wall_s": [
+     7.149,
+     5.336,
+     5.694
+    ]
+   },
+   "0.8B|ngl999|grammar": {
+    "n": 3,
+    "eval_ms_per_token": [
+     22.61,
+     24.67,
+     23.37
+    ],
+    "eval_median": 23.37,
+    "sampling_ms_per_token": [
+     3.77,
+     3.78,
+     4.03
+    ],
+    "sampling_median": 3.78,
+    "total_ms_per_token": [
+     26.31,
+     28.07,
+     27.31
+    ],
+    "total_median": 27.31,
+    "effective_median": 27.52,
+    "load_time_ms": [
+     115.3,
+     66.6,
+     116.4
+    ],
+    "loadavg_before": [
+     4.54,
+     4.5,
+     4.0
+    ],
+    "wall_s": [
+     6.275,
+     6.55,
+     6.37
+    ]
+   },
+   "0.8B|ngl0|none": {
+    "n": 3,
+    "eval_ms_per_token": [
+     49.03,
+     41.74,
+     41.97
+    ],
+    "eval_median": 41.97,
+    "sampling_ms_per_token": [
+     0.58,
+     0.59,
+     0.6
+    ],
+    "sampling_median": 0.59,
+    "total_ms_per_token": [
+     49.02,
+     42.55,
+     41.86
+    ],
+    "total_median": 42.55,
+    "effective_median": 42.58,
+    "load_time_ms": [
+     162.6,
+     287.9,
+     97.7
+    ],
+    "loadavg_before": [
+     4.18,
+     8.72,
+     8.61
+    ],
+    "wall_s": [
+     11.501,
+     10.752,
+     10.097
+    ]
+   },
+   "0.8B|ngl0|grammar": {
+    "n": 3,
+    "eval_ms_per_token": [
+     33.33,
+     51.71,
+     38.0
+    ],
+    "eval_median": 38.0,
+    "sampling_ms_per_token": [
+     6.35,
+     9.64,
+     7.38
+    ],
+    "sampling_median": 7.38,
+    "total_ms_per_token": [
+     39.08,
+     60.41,
+     44.91
+    ],
+    "total_median": 44.91,
+    "effective_median": 45.6,
+    "load_time_ms": [
+     69.2,
+     91.3,
+     122.6
+    ],
+    "loadavg_before": [
+     8.13,
+     8.35,
+     8.52
+    ],
+    "wall_s": [
+     9.278,
+     13.783,
+     10.798
+    ]
+   },
+   "2B|ngl999|none": {
+    "n": 3,
+    "eval_ms_per_token": [
+     50.42,
+     53.07,
+     51.98
+    ],
+    "eval_median": 51.98,
+    "sampling_ms_per_token": [
+     0.53,
+     0.61,
+     0.45
+    ],
+    "sampling_median": 0.53,
+    "total_ms_per_token": [
+     50.13,
+     52.62,
+     51.57
+    ],
+    "total_median": 51.57,
+    "effective_median": 52.45,
+    "load_time_ms": [
+     124.8,
+     88.3,
+     125.6
+    ],
+    "loadavg_before": [
+     4.16,
+     3.88,
+     3.45
+    ],
+    "wall_s": [
+     12.286,
+     11.747,
+     11.489
+    ]
+   },
+   "2B|ngl999|grammar": {
+    "n": 3,
+    "eval_ms_per_token": [
+     48.57,
+     55.19,
+     50.18
+    ],
+    "eval_median": 50.18,
+    "sampling_ms_per_token": [
+     2.62,
+     4.32,
+     2.66
+    ],
+    "sampling_median": 2.66,
+    "total_ms_per_token": [
+     50.5,
+     58.53,
+     51.91
+    ],
+    "total_median": 51.91,
+    "effective_median": 52.91,
+    "load_time_ms": [
+     143.7,
+     121.2,
+     104.0
+    ],
+    "loadavg_before": [
+     4.15,
+     3.96,
+     3.59
+    ],
+    "wall_s": [
+     11.358,
+     13.309,
+     11.736
+    ]
+   },
+   "2B|ngl0|none": {
+    "n": 3,
+    "eval_ms_per_token": [
+     73.85,
+     72.74,
+     70.39
+    ],
+    "eval_median": 72.74,
+    "sampling_ms_per_token": [
+     0.52,
+     0.51,
+     0.49
+    ],
+    "sampling_median": 0.51,
+    "total_ms_per_token": [
+     73.41,
+     72.28,
+     71.88
+    ],
+    "total_median": 72.28,
+    "effective_median": 73.26,
+    "load_time_ms": [
+     221.6,
+     227.2,
+     618.5
+    ],
+    "loadavg_before": [
+     8.45,
+     6.95,
+     7.03
+    ],
+    "wall_s": [
+     18.824,
+     17.223,
+     19.05
+    ]
+   },
+   "2B|ngl0|grammar": {
+    "n": 3,
+    "eval_ms_per_token": [
+     68.94,
+     69.24,
+     70.67
+    ],
+    "eval_median": 69.24,
+    "sampling_ms_per_token": [
+     3.23,
+     3.55,
+     3.54
+    ],
+    "sampling_median": 3.54,
+    "total_ms_per_token": [
+     72.27,
+     72.35,
+     73.63
+    ],
+    "total_median": 72.35,
+    "effective_median": 72.89,
+    "load_time_ms": [
+     428.9,
+     313.7,
+     296.5
+    ],
+    "loadavg_before": [
+     7.43,
+     7.55,
+     6.56
+    ],
+    "wall_s": [
+     17.483,
+     17.329,
+     17.596
+    ]
+   },
+   "4B|ngl999|none": {
+    "n": 3,
+    "eval_ms_per_token": [
+     107.18,
+     111.61,
+     111.21
+    ],
+    "eval_median": 111.21,
+    "sampling_ms_per_token": [
+     0.48,
+     0.5,
+     0.47
+    ],
+    "sampling_median": 0.48,
+    "total_ms_per_token": [
+     109.79,
+     109.9,
+     109.64
+    ],
+    "total_median": 109.79,
+    "effective_median": 111.7,
+    "load_time_ms": [
+     1070.5,
+     208.8,
+     230.4
+    ],
+    "loadavg_before": [
+     3.27,
+     3.13,
+     5.54
+    ],
+    "wall_s": [
+     25.978,
+     23.657,
+     23.726
+    ]
+   },
+   "4B|ngl999|grammar": {
+    "n": 3,
+    "eval_ms_per_token": [
+     104.52,
+     108.64,
+     107.01
+    ],
+    "eval_median": 107.01,
+    "sampling_ms_per_token": [
+     5.69,
+     5.52,
+     5.61
+    ],
+    "sampling_median": 5.61,
+    "total_ms_per_token": [
+     108.18,
+     112.06,
+     110.44
+    ],
+    "total_median": 110.44,
+    "effective_median": 112.79,
+    "load_time_ms": [
+     221.7,
+     231.6,
+     209.3
+    ],
+    "loadavg_before": [
+     3.04,
+     2.85,
+     4.47
+    ],
+    "wall_s": [
+     22.506,
+     23.291,
+     23.038
+    ]
+   },
+   "4B|ngl0|none": {
+    "n": 1,
+    "eval_ms_per_token": [
+     833.48
+    ],
+    "eval_median": 833.48,
+    "sampling_ms_per_token": [
+     1.38
+    ],
+    "sampling_median": 1.38,
+    "total_ms_per_token": [
+     816.05
+    ],
+    "total_median": 816.05,
+    "effective_median": 834.9,
+    "load_time_ms": [
+     1102.6
+    ],
+    "loadavg_before": [
+     6.13
+    ],
+    "wall_s": [
+     184.456
+    ]
+   }
+  },
+  "summary_pass2": {
+   "0.8B|ngl999|none": {
+    "n": 3,
+    "eval_ms_per_token": [
+     24.37,
+     21.76,
+     25.56
+    ],
+    "eval_median": 24.37,
+    "sampling_ms_per_token": [
+     0.6,
+     0.55,
+     0.45
+    ],
+    "sampling_median": 0.55,
+    "total_ms_per_token": [
+     24.59,
+     21.99,
+     25.73
+    ],
+    "total_median": 24.59,
+    "effective_median": 24.99,
+    "load_time_ms": [
+     55.7,
+     56.3,
+     53.5
+    ],
+    "loadavg_before": [
+     4.08,
+     4.89,
+     4.82
+    ],
+    "wall_s": [
+     6.04,
+     5.459,
+     6.19
+    ]
+   },
+   "0.8B|ngl999|grammar": {
+    "n": 3,
+    "eval_ms_per_token": [
+     23.29,
+     25.12,
+     21.72
+    ],
+    "eval_median": 23.29,
+    "sampling_ms_per_token": [
+     5.29,
+     5.04,
+     3.62
+    ],
+    "sampling_median": 5.04,
+    "total_ms_per_token": [
+     28.23,
+     29.79,
+     25.24
+    ],
+    "total_median": 28.23,
+    "effective_median": 28.74,
+    "load_time_ms": [
+     57.4,
+     64.6,
+     105.2
+    ],
+    "loadavg_before": [
+     4.4,
+     4.8,
+     4.68
+    ],
+    "wall_s": [
+     6.752,
+     7.055,
+     6.566
+    ]
+   },
+   "0.8B|ngl0|none": {
+    "n": 3,
+    "eval_ms_per_token": [
+     22.23,
+     41.69,
+     42.29
+    ],
+    "eval_median": 41.69,
+    "sampling_ms_per_token": [
+     0.34,
+     0.56,
+     0.52
+    ],
+    "sampling_median": 0.52,
+    "total_ms_per_token": [
+     22.2,
+     41.56,
+     42.08
+    ],
+    "total_median": 41.56,
+    "effective_median": 42.26,
+    "load_time_ms": [
+     55.2,
+     100.0,
+     94.3
+    ],
+    "loadavg_before": [
+     3.94,
+     6.57,
+     7.17
+    ],
+    "wall_s": [
+     5.751,
+     10.114,
+     10.23
+    ]
+   },
+   "0.8B|ngl0|grammar": {
+    "n": 3,
+    "eval_ms_per_token": [
+     37.52,
+     44.06,
+     35.5
+    ],
+    "eval_median": 37.52,
+    "sampling_ms_per_token": [
+     6.44,
+     8.01,
+     5.7
+    ],
+    "sampling_median": 6.44,
+    "total_ms_per_token": [
+     43.14,
+     51.3,
+     40.5
+    ],
+    "total_median": 43.14,
+    "effective_median": 44.15,
+    "load_time_ms": [
+     47.9,
+     98.1,
+     61.0
+    ],
+    "loadavg_before": [
+     3.95,
+     6.23,
+     9.15
+    ],
+    "wall_s": [
+     9.987,
+     12.14,
+     9.589
+    ]
+   },
+   "2B|ngl999|none": {
+    "n": 3,
+    "eval_ms_per_token": [
+     49.22,
+     45.3,
+     45.32
+    ],
+    "eval_median": 45.32,
+    "sampling_ms_per_token": [
+     0.41,
+     0.4,
+     0.45
+    ],
+    "sampling_median": 0.41,
+    "total_ms_per_token": [
+     48.68,
+     45.3,
+     45.1
+    ],
+    "total_median": 45.3,
+    "effective_median": 45.78,
+    "load_time_ms": [
+     90.7,
+     183.6,
+     129.6
+    ],
+    "loadavg_before": [
+     4.73,
+     3.99,
+     3.9
+    ],
+    "wall_s": [
+     10.799,
+     10.083,
+     10.089
+    ]
+   },
+   "2B|ngl999|grammar": {
+    "n": 3,
+    "eval_ms_per_token": [
+     48.54,
+     45.66,
+     49.02
+    ],
+    "eval_median": 48.54,
+    "sampling_ms_per_token": [
+     3.23,
+     2.54,
+     2.74
+    ],
+    "sampling_median": 2.74,
+    "total_ms_per_token": [
+     51.31,
+     47.59,
+     50.98
+    ],
+    "total_median": 50.98,
+    "effective_median": 51.83,
+    "load_time_ms": [
+     190.0,
+     143.1,
+     129.9
+    ],
+    "loadavg_before": [
+     4.78,
+     4.44,
+     3.6
+    ],
+    "wall_s": [
+     12.188,
+     10.712,
+     11.397
+    ]
+   },
+   "2B|ngl0|none": {
+    "n": 3,
+    "eval_ms_per_token": [
+     93.33,
+     49.14,
+     48.11
+    ],
+    "eval_median": 49.14,
+    "sampling_ms_per_token": [
+     0.59,
+     0.35,
+     0.35
+    ],
+    "sampling_median": 0.35,
+    "total_ms_per_token": [
+     92.15,
+     48.58,
+     47.55
+    ],
+    "total_median": 48.58,
+    "effective_median": 49.5,
+    "load_time_ms": [
+     181.1,
+     104.2,
+     96.5
+    ],
+    "loadavg_before": [
+     8.98,
+     9.46,
+     9.08
+    ],
+    "wall_s": [
+     21.635,
+     11.893,
+     11.709
+    ]
+   },
+   "2B|ngl0|grammar": {
+    "n": 3,
+    "eval_ms_per_token": [
+     73.59,
+     48.51,
+     47.88
+    ],
+    "eval_median": 48.51,
+    "sampling_ms_per_token": [
+     3.43,
+     2.43,
+     2.41
+    ],
+    "sampling_median": 2.43,
+    "total_ms_per_token": [
+     77.73,
+     50.02,
+     49.4
+    ],
+    "total_median": 50.02,
+    "effective_median": 51.01,
+    "load_time_ms": [
+     547.6,
+     97.8,
+     98.9
+    ],
+    "loadavg_before": [
+     9.82,
+     10.09,
+     8.76
+    ],
+    "wall_s": [
+     18.701,
+     12.273,
+     12.065
+    ]
+   },
+   "4B|ngl999|none": {
+    "n": 3,
+    "eval_ms_per_token": [
+     101.68,
+     101.29,
+     100.4
+    ],
+    "eval_median": 101.29,
+    "sampling_ms_per_token": [
+     0.44,
+     0.43,
+     0.4
+    ],
+    "sampling_median": 0.43,
+    "total_ms_per_token": [
+     101.75,
+     100.12,
+     99.01
+    ],
+    "total_median": 100.12,
+    "effective_median": 101.73,
+    "load_time_ms": [
+     526.1,
+     273.1,
+     229.6
+    ],
+    "loadavg_before": [
+     3.24,
+     4.99,
+     4.23
+    ],
+    "wall_s": [
+     26.026,
+     21.759,
+     21.415
+    ]
+   },
+   "4B|ngl999|grammar": {
+    "n": 3,
+    "eval_ms_per_token": [
+     106.18,
+     108.24,
+     89.03
+    ],
+    "eval_median": 106.18,
+    "sampling_ms_per_token": [
+     5.76,
+     5.64,
+     7.69
+    ],
+    "sampling_median": 5.76,
+    "total_ms_per_token": [
+     109.83,
+     111.57,
+     94.82
+    ],
+    "total_median": 109.83,
+    "effective_median": 112.12,
+    "load_time_ms": [
+     216.5,
+     187.2,
+     155.2
+    ],
+    "loadavg_before": [
+     3.23,
+     4.22,
+     3.69
+    ],
+    "wall_s": [
+     22.673,
+     23.081,
+     19.548
+    ]
+   },
+   "4B|ngl0|none": {
+    "n": 3,
+    "eval_ms_per_token": [
+     103.07,
+     100.51,
+     104.71
+    ],
+    "eval_median": 103.07,
+    "sampling_ms_per_token": [
+     0.35,
+     0.35,
+     0.36
+    ],
+    "sampling_median": 0.35,
+    "total_ms_per_token": [
+     101.53,
+     98.98,
+     103.28
+    ],
+    "total_median": 101.53,
+    "effective_median": 103.43,
+    "load_time_ms": [
+     226.1,
+     214.4,
+     257.3
+    ],
+    "loadavg_before": [
+     8.09,
+     6.0,
+     5.52
+    ],
+    "wall_s": [
+     24.878,
+     24.228,
+     25.2
+    ]
+   },
+   "4B|ngl0|grammar": {
+    "n": 3,
+    "eval_ms_per_token": [
+     102.61,
+     101.52,
+     101.01
+    ],
+    "eval_median": 101.52,
+    "sampling_ms_per_token": [
+     5.21,
+     5.25,
+     5.18
+    ],
+    "sampling_median": 5.21,
+    "total_ms_per_token": [
+     105.71,
+     104.82,
+     104.25
+    ],
+    "total_median": 104.82,
+    "effective_median": 106.95,
+    "load_time_ms": [
+     228.2,
+     253.5,
+     249.3
+    ],
+    "loadavg_before": [
+     7.16,
+     6.66,
+     5.44
+    ],
+    "wall_s": [
+     23.073,
+     22.879,
+     22.848
+    ]
+   }
+  },
+  "sampling_delta_pass2_all_18_pairs": {
+   "positive": 18,
+   "total": 18,
+   "deltas_ms_per_token": [
+    4.69,
+    4.49,
+    3.17,
+    6.1,
+    7.45,
+    5.18,
+    2.82,
+    2.14,
+    2.29,
+    2.84,
+    2.07,
+    2.06,
+    5.32,
+    5.21,
+    7.29,
+    4.86,
+    4.9,
+    4.83
+   ]
+  },
+  "raw": {
+   "pass1_log": "P1-probeB-pass1.log",
+   "pass2_raw": "P1-probeB-raw.json",
+   "analysis": "P1-probeB-analysis.json",
+   "pass1_rows": "P1-probeB-raw-pass1.json"
+  },
+  "verdict": "grammar sampler adds +2.1 to +7.5 ms/token in sampling time (p50 per model: 0.8B ~4.4-5.0 ms, 2B ~2.6-2.7 ms, 4B ~5.2-5.8 ms at ngl=999); eval-loop ms/token shows no consistent delta; absolute latencies inflated by sibling contention"
+ }
+}

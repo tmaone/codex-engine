@@ -1,0 +1,27 @@
+== start rerank-fp32-cpu 21:18:13
+exit=0 21:18:52
+{'error': None, 'load_s': 2.91, 'session_providers': ['CPUExecutionProvider'], 'rss_preload_mib': 437.9, 'rss_afterload_mib': 1592.3, 'rss_after_warmup_mib': 1695.8, 'steady': {'duration_s': 24.2, 'inferences': 9, 'inf_per_s': 0.37, 'rss_samples': 39, 'rss_min_mib': 1785.3, 'rss_median_mib': 1785.3, 'rss_max_mib': 1785.4}, 'rss_peak_mib': 1785.4}
+lat {'rerank10_ms': 2520.6}
+== start rerank-fp32-coreml 21:18:52
+exit=0 21:21:59
+{'error': None, 'load_s': 16.464, 'session_providers': ['CoreMLExecutionProvider', 'CPUExecutionProvider'], 'rss_preload_mib': 437.8, 'rss_afterload_mib': 2448.3, 'rss_after_warmup_mib': 2910.0, 'steady': {'duration_s': 82.5, 'inferences': 1, 'inf_per_s': 0.01, 'rss_samples': 136, 'rss_min_mib': 893.0, 'rss_median_mib': 1553.5, 'rss_max_mib': 1884.8}, 'rss_peak_mib': 4662.8}
+lat {'rerank10_ms': 70921.5}
+== start embed-q8-cpu 21:21:59
+exit=1 21:22:00
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: 'out/embed-q8-cpu.json'
+== start embed-q8-coreml 21:22:00
+exit=1 21:22:04
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: 'out/embed-q8-coreml.json'
+== start embed-int8-cpu 21:22:04
+exit=1 21:22:05
+{'error': None, 'load_s': 0.066, 'session_providers': ['CPUExecutionProvider'], 'rss_preload_mib': 66.5, 'rss_afterload_mib': 136.5, 'rss_after_warmup_mib': 284.3, 'steady': {'duration_s': 23.0, 'inferences': 59, 'inf_per_s': 2.56, 'rss_samples': 38, 'rss_min_mib': 365.7, 'rss_median_mib': 442.2, 'rss_max_mib': 442.2}, 'rss_peak_mib': 442.3}
+lat {'short_doc_ms': 5.4, 'seq512_ms': 88.2}
+== start embed-int8-coreml 21:22:05
+exit=1 21:22:07
+{'error': None, 'load_s': 1.413, 'session_providers': ['CoreMLExecutionProvider', 'CPUExecutionProvider'], 'rss_preload_mib': 65.5, 'rss_afterload_mib': 149.9, 'rss_after_warmup_mib': 1714.2, 'steady': {'duration_s': 23.3, 'inferences': 5, 'inf_per_s': 0.21, 'rss_samples': 33, 'rss_min_mib': 1727.3, 'rss_median_mib': 3199.2, 'rss_max_mib': 5186.8}, 'rss_peak_mib': 6029.0}
+lat {'short_doc_ms': 29.0, 'seq512_ms': 266.1}
+ALLDONE

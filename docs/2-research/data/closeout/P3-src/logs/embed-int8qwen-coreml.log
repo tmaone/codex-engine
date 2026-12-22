@@ -1,0 +1,18 @@
+[stage] tokenizer loaded rss=180.6 t=1797971037
+[stage] preload rss=180.7 providers=['CoreMLExecutionProvider', 'CPUExecutionProvider']
+[stage] session built in 2.931s rss=1119.1 providers=['CoreMLExecutionProvider', 'CPUExecutionProvider']
+2026-12-22 21:24:00.252 python[51200:421959] 2026-12-22 21:24:00.252759 [E:onnxruntime:, sequential_executor.cc:677 ExecuteKernel] Non-zero status code returned while running 686304001659493700_CoreML_686304001659493700_0 node. Name:'CoreMLExecutionProvider_686304001659493700_CoreML_686304001659493700_0_0' Status Message: coreml_execution_provider.cc:226 operator() Input (past_key_values.0.key) has a dynamic shape ({-1,8,-1,128}) but the runtime shape ({4,8,0,128}) has zero elements. This is not supported by the CoreML EP.
+Traceback (most recent call last):
+  File "/Users/mds/.hermes/cache/scratch/closeout-P3/measure.py", line 204, in <module>
+    main()
+    ~~~~^^
+  File "/Users/mds/.hermes/cache/scratch/closeout-P3/measure.py", line 140, in main
+    run(batch)
+    ~~~^^^^^^^
+  File "/Users/mds/.hermes/cache/scratch/closeout-P3/measure.py", line 137, in run
+    return sess.run(None, d)
+           ~~~~~~~~^^^^^^^^^
+  File "/Users/mds/.hermes/cache/scratch/closeout-P3/venv/lib/python3.14/site-packages/onnxruntime/capi/onnxruntime_inference_collection.py", line 406, in run
+    return self._sess.run(output_names, input_feed, run_options)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+onnxruntime.capi.onnxruntime_pybind11_state.Fail: [ONNXRuntimeError] : 1 : FAIL : Non-zero status code returned while running 686304001659493700_CoreML_686304001659493700_0 node. Name:'CoreMLExecutionProvider_686304001659493700_CoreML_686304001659493700_0_0' Status Message: coreml_execution_provider.cc:226 operator() Input (past_key_values.0.key) has a dynamic shape ({-1,8,-1,128}) but the runtime shape ({4,8,0,128}) has zero elements. This is not supported by the CoreML EP.

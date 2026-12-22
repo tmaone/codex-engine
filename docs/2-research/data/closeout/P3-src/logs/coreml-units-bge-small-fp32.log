@@ -1,0 +1,56 @@
+[
+ {
+  "model": "model.onnx",
+  "units": "ALL",
+  "load_s": 5.43,
+  "providers": [
+   "CoreMLExecutionProvider",
+   "CPUExecutionProvider"
+  ],
+  "rss_after": 1758.5,
+  "rss_peak": 1758.5,
+  "lat_ms_runs": [
+   335.2,
+   328.7,
+   334.7
+  ],
+  "lat_ms_median": 334.7,
+  "seq": 512
+ },
+ {
+  "model": "model.onnx",
+  "units": "CPUOnly",
+  "load_s": 2.99,
+  "providers": [
+   "CoreMLExecutionProvider",
+   "CPUExecutionProvider"
+  ],
+  "rss_after": 1462.7,
+  "rss_peak": 1758.5,
+  "lat_ms_runs": [
+   253.8,
+   254.7,
+   252.6
+  ],
+  "lat_ms_median": 253.8,
+  "seq": 512
+ },
+ {
+  "model": "model.onnx",
+  "units": "CPUAndGPU",
+  "load_s": 3.51,
+  "providers": [
+   "CoreMLExecutionProvider",
+   "CPUExecutionProvider"
+  ],
+  "rss_after": 1717.8,
+  "rss_peak": 1758.5,
+  "lat_ms_runs": [
+   287.3,
+   270.1,
+   266.9
+  ],
+  "lat_ms_median": 270.1,
+  "seq": 512
+ }
+]

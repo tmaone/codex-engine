@@ -1,0 +1,60 @@
+{
+ "kind": "rerank",
+ "model": "model_int8.onnx",
+ "quant": "int8",
+ "provider_requested": "cpu",
+ "threads": 4,
+ "seq": 512,
+ "ort_version": "1.32.0",
+ "available_providers": [
+  "CoreMLExecutionProvider",
+  "AzureExecutionProvider",
+  "CPUExecutionProvider"
+ ],
+ "sampler_hz": 2,
+ "ts": "2026-12-22T21:04:09+0100",
+ "host_load": [
+  6.6796875,
+  4.76220703125,
+  2.9150390625
+ ],
+ "rss_preload_mib": 437.5,
+ "load_s": 0.468,
+ "session_providers": [
+  "CPUExecutionProvider"
+ ],
+ "rss_afterload_mib": 1678.5,
+ "cands": 10,
+ "pair_tokens_max": 108,
+ "pair_tokens_mean": 58.0,
+ "rss_after_warmup_mib": 1688.4,
+ "latency": {
+  "rerank10_ms": {
+   "median": 932.9,
+   "min": 865.8,
+   "max": 1001.2,
+   "runs": [
+    1001.2,
+    932.9,
+    865.8,
+    883.0,
+    945.7
+   ]
+  }
+ },
+ "steady": {
+  "duration_s": 22.7,
+  "inferences": 23,
+  "inf_per_s": 1.02,
+  "rss_samples": 37,
+  "rss_min_mib": 1451.3,
+  "rss_median_mib": 1688.5,
+  "rss_max_mib": 1695.5
+ },
+ "rss_post_steady_mib": 1451.3,
+ "ru_maxrss_mib": 1695.6,
+ "rss_peak_mib": 1695.6,
+ "profile_node_events_by_provider": {
+  "CPUExecutionProvider": 572
+ }
+}

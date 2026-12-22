@@ -1,0 +1,21 @@
+{
+ "model": "eg2/model_quantized.onnx",
+ "provider": "cpu",
+ "batch": 1,
+ "seq": 512,
+ "kind": "embed",
+ "rss_base_mib": 49.1,
+ "arena": 0,
+ "prepack": 0,
+ "opt": "all",
+ "load_s": 0.078,
+ "session_providers": [
+  "CPUExecutionProvider"
+ ],
+ "rss_afterload_mib": 65.8,
+ "run1_s": 0.739,
+ "rss_after_run1_mib": 404.0,
+ "run2_s": 0.789,
+ "rss_after_run2_mib": 511.1,
+ "ru_maxrss_mib": 511.1
+}

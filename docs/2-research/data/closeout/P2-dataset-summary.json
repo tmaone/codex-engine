@@ -1,0 +1,48 @@
+{
+ "seed": 20261222,
+ "n": 200,
+ "templates": {
+  "T1": 13,
+  "T10": 12,
+  "T11": 12,
+  "T12": 13,
+  "T13": 12,
+  "T14": 13,
+  "T15": 13,
+  "T16": 12,
+  "T2": 12,
+  "T3": 12,
+  "T4": 13,
+  "T5": 12,
+  "T6": 13,
+  "T7": 13,
+  "T8": 12,
+  "T9": 13
+ },
+ "intent": {
+  "copy": 25,
+  "enumerate": 38,
+  "import": 25,
+  "install": 12,
+  "move": 38,
+  "transform": 13,
+  "trash": 24,
+  "verify": 25
+ },
+ "mode": {
+  "apply": 74,
+  "check": 64,
+  "dry-run": 62
+ },
+ "ckey": {
+  "None": 39,
+  "by": 50,
+  "chunk": 9,
+  "format": 35,
+  "since": 32,
+  "until": 35
+ },
+ "with_limit": 44,
+ "with_destination": 101,
+ "unique_prompts": 200
+}

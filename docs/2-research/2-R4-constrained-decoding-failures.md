@@ -211,3 +211,39 @@ Position: keep the grammar as default; move schema→grammar compilation to mani
 | spec §30.9 | journal `grammar_applied` and the post-decode validation outcome; `finish_reason=length` a failure class |
 | spec §30.10, Annex B R239 | semantic wrongness is outside the ladder; bounded by §27 and the eval; no re-ask budget |
 | roadmap §6, R-IMPL-4 | close with this report; residual question carried by the blocked probe in 20-17 |
+
+---
+
+## 13. Close-out probe update — P2 (the 200-prompt census, 2026-12-22)
+
+`data/closeout/P2-200prompt.md` measures the gate this report predicted the shape of, and it
+changes the failure taxonomy: the dominant grammar-on failure at 0.8B is **not** invalid output
+but **unfinished** output.
+
+| 0.8B, 200 prompts, greedy | IntentFrame (cap 224) | Contract (cap 320) |
+|---|---|---|
+| schema-valid ∧ non-empty | 11.5 % | 42.0 % |
+| truncated (`finish=length`) | 89.0 % | 58.5 % |
+| invalid parse / empty / `{}` | 0 / 0 / 0 | 0 / 0 / 0 |
+| exact match | 0 % | 7.0 % |
+
+- The grammar made invalid JSON and empty objects **impossible** (0/200 in both targets) — the
+  "empty-but-valid passes the schema check" hazard of §5.1 is real in principle but never fired.
+  The model instead saturates the grammar's array bounds (`maxItems` 8 × 16 candidates) and loops
+  until the cap: the truncation rate is the failure, and it is a **length/headroom** property.
+- At a larger cap (768, 40-prompt stratified subset) validity rises to 70 % (IF) / 74.4 %
+  (Contract); 2B reaches 95 % on the subset. No tested configuration reached 99 %. The 20-17 gate
+  is **not met** as written; the gate must name its cap, its bounds and its model, or be restated.
+- Pretty-printed grammar costs 1.89× (IF) / 1.66× (Contract) tokens over compact JSON — a
+  grammar-design lever, tested in P8.
+- Field accuracy on valid outputs confirms the semantic residual already reported here: structurally
+  free fields are wrong (`source` 0 %, `constraints` 0 %, span exact 0/24 in IF; `pattern` 34.5 %,
+  `limit` 0/14 in Contract), while enum/coerced fields are strong (`mode` 82.1 %). `annotations`
+  was used in 81/84 Contract outputs — the model routes uncertainty into any free field it is given,
+  which is an argument for keeping the frame free of free-text fields.
+
+**Consequence for the ladder**: `finish_reason=length` must be a first-class failure that the
+ladder never treats as a parse error; a field-scoped re-ask cannot rescue a truncated generation
+(its budget is already spent) — the repair for truncation is a **bound-and-cap change in the
+schema**, not a re-ask. §8's S5 (`max_tokens` per schema) is now the load-bearing control.
+

@@ -86,8 +86,11 @@ the integration happens in the reports and in `2-10` §17–§18 once all have l
 
 | Ref | Closes (item) | Probe | Status |
 |---|---|---|---|
-| P1 | R-IMPL-3, R-IMPL-2 | static `llama-cpp-2 =0.1.161` build (binary size, cold load, vendored llama.cpp, grammar acceptance); grammar CPU tax for 0.8B/2B/4B on an idle host | running |
-| P2 | R-IMPL-4, R-IMPL-2 | 200-prompt schema-validity experiment on 0.8B: IntentFrame vs Contract grammar (valid, non-empty, truncation, per-field accuracy, latency) | running |
-| P3 | R-IMPL-1 | `ort`/ONNX embedder and one reranker RSS + latency, CPU vs CoreML; tier-sum re-check | running |
-| P4 | R-IMPL-11, R-IMPL-10 | Linux cells via container/VM: `SO_PEERPIDFD`, inotify semantics + overflow, cgroup v2, ext4/xfs `FICLONE` and `RWF_ATOMIC`, fsync latency, `dm-flakey`, Alpine/musl | running |
-| P5 | R-IMPL-10 | process-crash (SIGKILL) atomicity of the §24.5 sequence, 1,600 kills: **0 partial**, temp leaks = pre-rename kills; power loss still blocked | done (`data/closeout/P5-crashsim.md`) |
+| P1 | R-IMPL-3, R-IMPL-2 | static `llama-cpp-2 =0.1.161` build (binary size, cold load, vendored llama.cpp, grammar acceptance); grammar tax 0.8B/2B/4B Metal + CPU | **done** — `closeout/P1-static-llama-cpp-2.md` |
+| P2 | R-IMPL-4, R-IMPL-2 | 200-prompt schema-validity census on 0.8B (IntentFrame vs Contract) + 2B IntentFrame | **done** — `closeout/P2-200prompt.md` (gate not met: 11.5 % / 42.0 %) |
+| P3 | R-IMPL-1 | `ort` embedder and reranker RSS + latency, CPU vs CoreML; tier-sum re-check | **done** — `closeout/P3-ort-embeddings.md` |
+| P4 | R-IMPL-11, R-IMPL-10 | Linux cells: `SO_PEERPIDFD`, inotify, cgroup v2, ext4/xfs `FICLONE`/`RWF_ATOMIC`, fsync, NFS lock, `dm-flakey`, Alpine/musl | **done** — `closeout/P4-linux-cells.md` |
+| P5 | R-IMPL-10 | process-crash (SIGKILL) atomicity of the §24.5 sequence | **done** — 0 partial in 1,600 kills — `closeout/P5-crashsim.md` |
+| P6 | R-IMPL-9 | LoRA n ≥ 200 eval; GGUF round-trip in llama.cpp | running |
+| P7 | R-IMPL-3, R-IMPL-1 | M1 acceleration survey: llama.cpp Metal vs CPU, MLX, ORT/CoreML, PyTorch MPS | running |
+| P8 | R-IMPL-2, R-IMPL-4 | gate-chase: compact-whitespace + reduced-bounds IntentFrame grammar, full 200 census | running |

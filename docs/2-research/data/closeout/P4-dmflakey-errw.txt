@@ -1,0 +1,40 @@
+== device loop=/dev/loop0 sectors=1048576 size_mb=512
+== loop_fstype=ext4 block_size=4096
+== mounted: ext4 /dev/mapper/p4flakey rw,noatime
+== phase0 baseline commit in pass-through
+{"probe":"commit","step":"open_temp","path":"/mnt/p4-flakey/.p4.tmp","open_rc":0}
+{"probe":"commit","step":"write_fsync_close_temp","path":"/mnt/p4-flakey/.p4.tmp","write_rc":0,"fsync_rc":0,"fsync_errno":0,"fsync_err":"OK","close_rc":0}
+{"probe":"commit","step":"rename","from":"/mnt/p4-flakey/.p4.tmp","to":"/mnt/p4-flakey/target.txt","rc":0,"errno":0,"err":"OK"}
+{"probe":"commit","step":"dir_fsync","dir":"/mnt/p4-flakey","rc":0,"errno":0,"err":"OK"}
+{"probe":"commit","step":"readback","path":"/mnt/p4-flakey/target.txt","exists":1,"size":2,"content":"V1"}
+{"probe":"commit","step":"open_temp","path":"/mnt/p4-flakey/.p4.tmp","open_rc":0}
+{"probe":"commit","step":"write_fsync_close_temp","path":"/mnt/p4-flakey/.p4.tmp","write_rc":0,"fsync_rc":0,"fsync_errno":0,"fsync_err":"OK","close_rc":0}
+{"probe":"commit","step":"rename","from":"/mnt/p4-flakey/.p4.tmp","to":"/mnt/p4-flakey/b.txt","rc":0,"errno":0,"err":"OK"}
+{"probe":"commit","step":"dir_fsync","dir":"/mnt/p4-flakey","rc":0,"errno":0,"err":"OK"}
+{"probe":"commit","step":"readback","path":"/mnt/p4-flakey/b.txt","exists":1,"size":2,"content":"B1"}
+{"probe":"commit","step":"readback","path":"/mnt/p4-flakey/target.txt","exists":1,"size":2,"content":"V1"}
+{"probe":"commit","step":"readback","path":"/mnt/p4-flakey/b.txt","exists":1,"size":2,"content":"B1"}
+== phaseA device error_writes
+reload_to=errw rc=0 table=0 1048576 flakey 7:0 0 0 1000000 1 error_writes
+{"probe":"commit","step":"write_fsync_close_temp","path":"/mnt/p4-flakey/.p4.tmp","open_rc":-1,"open_errno":5,"open_err":"EIO"}
+{"probe":"commit","step":"rename","from":"/mnt/p4-flakey/.p4.tmp","to":"/mnt/p4-flakey/target.txt","rc":-1,"errno":2,"err":"ENOENT"}
+{"probe":"commit","step":"dir_fsync","dir":"/mnt/p4-flakey","rc":0,"errno":0,"err":"OK"}
+{"probe":"commit","step":"readback","path":"/mnt/p4-flakey/target.txt","exists":1,"size":2,"content":"V1"}
+== phaseA second commit attempt on the same fs
+{"probe":"commit","step":"write_fsync_close_temp","path":"/mnt/p4-flakey/.p4.tmp","open_rc":-1,"open_errno":30,"open_err":"EROFS"}
+{"probe":"commit","step":"rename","from":"/mnt/p4-flakey/.p4.tmp","to":"/mnt/p4-flakey/b.txt","rc":-1,"errno":2,"err":"ENOENT"}
+{"probe":"commit","step":"dir_fsync","dir":"/mnt/p4-flakey","rc":-1,"errno":30,"err":"EROFS"}
+{"probe":"commit","step":"readback","path":"/mnt/p4-flakey/b.txt","exists":1,"size":2,"content":"B1"}
+== phaseA page-cache readback
+{"probe":"commit","step":"readback","path":"/mnt/p4-flakey/target.txt","exists":1,"size":2,"content":"V1"}
+== phaseA dmesg tail
+[   10.794966] Buffer I/O error on dev dm-0, logical block 65536, lost sync page write
+[   10.794971] JBD2: I/O error when updating journal superblock for dm-0-8.
+[   10.794972] EXT4-fs error (device dm-0) in __ext4_new_inode:1102: IO failure
+[   10.794984] EXT4-fs error (device dm-0) in ext4_create:2835: IO failure
+[   10.794992] Buffer I/O error on dev dm-0, logical block 0, lost sync page write
+[   10.794994] EXT4-fs (dm-0): I/O error while writing superblock
+[   10.795550] EXT4-fs error (device dm-0): ext4_journal_check_start:86: comm p4_commit: Detected aborted journal
+[   10.795560] Buffer I/O error on dev dm-0, logical block 0, lost sync page write
+[   10.795570] EXT4-fs (dm-0): I/O error while writing superblock
+[   10.795572] EXT4-fs (dm-0): Remounting filesystem read-only

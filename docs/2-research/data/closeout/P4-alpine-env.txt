@@ -1,0 +1,79 @@
+### alpine env
+Linux lima-p4-alpine 6.18.60-0-virt #1-Alpine SMP PREEMPT_DYNAMIC 2026-11-01 07:26:31 aarch64 Linux
+NAME="Alpine Linux"
+ID=alpine
+VERSION_ID=3.24.4
+3.24.4
+openrc (OpenRC) 0.63.2
+BusyBox v1.37.0 (2026-01-10 15:38:28 UTC) multi-call binary.
+apk-tools 3.0.9-r0, compiled for aarch64.
+gcc: gcc (Alpine 15.2.0) 15.2.0
+musl pkg: musl musl: the musl c library (libc) implementation
+musl: https://musl.libc.org/
+musl: 706 KiB
+musl.h defines SO_PEERPIDFD: 0
+216:#define SO_PEERCRED     17
+286:#define SO_PEERGROUPS           59
+### init
+init
+pid1 cgroup: 0::/
+systemctl: absent
+loginctl: absent
+systemd-run: absent
+### openrc cgroups
+cgroup.controllers
+cgroup.max.depth
+cgroup.max.descendants
+cgroup.procs
+cgroup.stat
+cgroup.subtree_control
+cgroup.threads
+cpu.stat
+cpu.stat.local
+cpuset.cpus.effective
+cpuset.cpus.isolated
+cpuset.mems.effective
+dmem.capacity
+dmem.current
+io.stat
+memory.numa_stat
+memory.reclaim
+memory.stat
+memory.zswap.writeback
+openrc.lima-guestagent
+openrc.sshd
+openrc.sshd: 86 files, memory.max=max
+/etc/init.d/cgroups
+### unprivileged delegation attempt
+uid=501(mds) gid=1001(mds) groups=1001(mds)
+mkdir: can't create directory '/sys/fs/cgroup/usersub': Permission denied
+mkdir: can't create directory '/sys/fs/cgroup/openrc.sshd/usersub': Permission denied
+sh: can't create /sys/fs/cgroup/openrc.sshd/cgroup.subtree_control: Permission denied
+### root system scope
+67108864
+2512
+### operator-arranged delegation to uid 501
+user_created_cgroup memory.max=33554432
+### sysctls
+max_user_watches=8192
+max_queued_events=16384
+max_user_instances=128
+### packages
+alpine-base
+alpine-baselayout
+alpine-baselayout-data
+busybox
+busybox-binsh
+busybox-mdev-openrc
+busybox-openrc
+busybox-suid
+chrony-openrc
+cloud-init-openrc
+dhcpcd-openrc
+musl
+musl-dev
+musl-utils
+openrc
+openrc-user
+openssh-server-common-openrc
+rsync-openrc

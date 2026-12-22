@@ -240,3 +240,38 @@ Host baseline touched only `~/.hermes/cache/scratch/codex-research-R10/work/` (0
 | spec §24.5 note on macOS | Record that xnu promotes `F_BARRIERFSYNC`→`F_FULLFSYNC` per mount on unsupported filesystems (cost 9×, device-global), so no errno fallback is implemented. |
 | roadmap §5 20-12 exit | Scope the crash-injection harness: Linux `dm-flakey`/log-writes with B³-bounded workloads; macOS syscall-boundary simulator; true power-loss testing declared out of scope for the host. |
 | roadmap §6 R-IMPL-10 register | Close as answered; residual risk row: "network/FUSE mount with silent local locks" (medium) → covered by mount-type refusal. |
+
+---
+
+## 13. Close-out probe update — P4 (Linux cells) and P5 (process crash), 2026-12-22
+
+`data/closeout/P4-linux-cells.md` (Ubuntu 26.04.1 kernel 7.0.0-44, Ubuntu 24.04 kernel 6.8,
+Alpine 3.24 kernel 6.18; loop-mounted ext4/xfs, NFSv4.1 over loopback, genuine `dm-flakey`) and
+`data/closeout/P5-crashsim.md`. The three previously documented Linux claims are now measured, and
+two of them reverse the spec's assumption.
+
+| Measurement (100 iters, 0 errors) | Result |
+|---|---|
+| `fsync` 4 KiB p50/p99 | **1.338 / 2.346 ms** ext4; **0.160 / 0.705 ms** xfs |
+| §24.5 commit sequence p50/p99 | **3.136 / 4.230 ms** ext4; **0.830 / 1.795 ms** xfs; NFS 2.746 / 9.073 ms |
+| `FICLONE` | **ext4: EOPNOTSUPP**; xfs: rc 0 (4 MiB, shared blocks, content equal) |
+| `RWF_ATOMIC` | **EOPNOTSUPP everywhere** — measured cause `atomic_write_max_bytes=0` on loop/virtio, no `STATX_WRITE_ATOMIC` |
+| NFS `flock` (local_lock=none) | **`EAGAIN`** in the same-process second fd and in a fork child → §19.3's errno trigger **does not fire** (now measured, not only documented) |
+| §24.5 on NFS | `fsync(dir)` is a 0.8 µs no-op (NFS `fsync` on a directory does nothing) |
+| `dm-flakey` `error_writes` | temp `open` returns EIO; ext4 aborts its journal, remounts read-only; next attempt EROFS |
+| `dm-flakey` `drop_writes` | all §24.5 steps return 0 and the page cache shows the new data; after a hard VM stop **the old bytes are what survived** |
+| temp-durable / rename-dropped phase | target still V1 + a stranded `.p4.tmp` (V3) — the temp file is the only surviving evidence of the attempted write |
+| P5 process crash (SIGKILL × 1,600) | **0 partial**, leaks = pre-rename kills only |
+
+**What this changes.** The macOS recommendation stands; the Linux side gains: (i) a 4 MiB clone
+threshold is unnecessary on xfs but required because ext4 has no `FICLONE` at all — the fallback
+must catch `EOPNOTSUPP`, and the schema must not assume clonefile on ext4; (ii) `RWF_ATOMIC` is
+not available on any filesystem tested (loop/virtio devices have atomic write max 0), so the
+write path cannot rely on it for 4.12+ kernels; (iii) NFS: `flock` with `local_lock=none`
+returns `EAGAIN` on contention exactly as a local filesystem does — no `ENOLCK`/`EOPNOTSUPP`
+signal, so §19.3's errno trigger never distinguishes an NFS mount; and the directory `fsync` is a
+0.8 µs no-op with the old bytes surviving a dropped write, so the rename step's durability cannot
+be trusted on NFS; refuse by mount type, not by errno;
+(iv) `dm-flakey` shows the §24.5 sequence behaves as designed under write errors and dropped
+writes (no partial new file ever appears; a stranded temp is the worst case).
+

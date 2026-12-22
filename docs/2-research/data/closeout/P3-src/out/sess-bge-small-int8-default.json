@@ -1,0 +1,21 @@
+{
+ "model": "embed/model_int8.onnx",
+ "provider": "cpu",
+ "batch": 1,
+ "seq": 512,
+ "kind": "embed",
+ "rss_base_mib": 49.1,
+ "arena": 1,
+ "prepack": 1,
+ "opt": "all",
+ "load_s": 0.053,
+ "session_providers": [
+  "CPUExecutionProvider"
+ ],
+ "rss_afterload_mib": 112.4,
+ "run1_s": 0.07,
+ "rss_after_run1_mib": 153.3,
+ "run2_s": 0.068,
+ "rss_after_run2_mib": 190.8,
+ "ru_maxrss_mib": 190.8
+}

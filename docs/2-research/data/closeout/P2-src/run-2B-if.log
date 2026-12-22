@@ -1,0 +1,22 @@
+{"meta": {"target": "intentframe", "model": "Qwen3.5-2B-Q4_K_M", "n_predict": 224, "temperature": 0.0, "seed": 42, "grammar": "/Users/mds/codex-engine/docs/2-research/data/R2-intentframe.gbnf", "grammar_bytes": 3721, "schema": "/Users/mds/codex-engine/docs/2-research/data/R2-schema-intentframe.json", "template": "<|im_start|>system\n{system}<|im_end|>\n<|im_start|>user\n{user}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n", "system": "You convert a file-operation request into one IntentFrame JSON object. Emit only the JSON. Fields: goal (one of enumerate, move, copy, transform, import, trash, verify, install, unknown); objects (array of at most 4 items, each {role: objects|destination|constraints|success|fallback, span:{start,end}, literal, candidates}); destination ({span:{start,end}} or null); constraints (array of at most 1 item {key: by|chunk|format|since|until, value}); success; fallback; confidence (0..1). literal and candidates hold exact substrings of the request; span offsets are character offsets into the user request.", "started": "2026-12-22T21:38:10", "loadavg_start": [1.765625, 2.85888671875, 3.86962890625]}}
+intentframe 10 done; last=P2-010 valid=False stop=length ms=10925.6
+intentframe 20 done; last=P2-020 valid=False stop=length ms=11056.4
+intentframe 30 done; last=P2-030 valid=True stop=eos ms=6474.0
+intentframe 40 done; last=P2-040 valid=False stop=length ms=11394.3
+intentframe 50 done; last=P2-050 valid=True stop=eos ms=10005.6
+intentframe 60 done; last=P2-060 valid=False stop=length ms=10956.5
+intentframe 70 done; last=P2-070 valid=True stop=eos ms=8544.1
+intentframe 80 done; last=P2-080 valid=False stop=length ms=10705.9
+intentframe 90 done; last=P2-090 valid=False stop=length ms=10383.8
+intentframe 100 done; last=P2-100 valid=False stop=length ms=10180.6
+intentframe 110 done; last=P2-110 valid=False stop=length ms=10264.2
+intentframe 120 done; last=P2-120 valid=True stop=eos ms=8154.2
+intentframe 130 done; last=P2-130 valid=False stop=length ms=6461.7
+intentframe 140 done; last=P2-140 valid=False stop=length ms=6446.5
+intentframe 150 done; last=P2-150 valid=False stop=length ms=6514.0
+intentframe 160 done; last=P2-160 valid=False stop=length ms=6518.6
+intentframe 170 done; last=P2-170 valid=False stop=length ms=6434.0
+intentframe 180 done; last=P2-180 valid=False stop=length ms=6188.4
+intentframe 190 done; last=P2-190 valid=False stop=length ms=6532.8
+intentframe 200 done; last=P2-200 valid=False stop=length ms=6485.1
+{"done": "intentframe", "loadavg_end": [1.798828125, 1.87158203125, 2.1103515625], "finished": "2026-12-22T22:07:13"}

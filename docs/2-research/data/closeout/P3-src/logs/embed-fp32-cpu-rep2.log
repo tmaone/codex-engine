@@ -1,0 +1,75 @@
+[stage] tokenizer loaded rss=65.7 t=1797971578
+[stage] preload rss=65.7 providers=['CPUExecutionProvider']
+[stage] session built in 0.115s rss=251.0 providers=['CPUExecutionProvider']
+[stage] warmup done rss=366.2
+[stage] latency done {'short_doc_ms': [7.862874999773339, 8.036666999032605, 7.711542000834015, 7.9784580011619255, 7.594042001073831], 'seq512_ms': [129.85649999973248, 129.19362499997078, 133.2737079992512, 127.86825000148383, 137.16008299888927]}
+[stage] steady done {'duration_s': 22.9, 'inferences': 40, 'inf_per_s': 1.74, 'rss_samples': 36, 'rss_min_mib': 380.9, 'rss_median_mib': 483.5, 'rss_max_mib': 483.5}
+{
+ "kind": "embed",
+ "model": "model.onnx",
+ "quant": "fp32",
+ "provider_requested": "cpu",
+ "threads": 4,
+ "seq": 512,
+ "ort_version": "1.32.0",
+ "available_providers": [
+  "CoreMLExecutionProvider",
+  "AzureExecutionProvider",
+  "CPUExecutionProvider"
+ ],
+ "sampler_hz": 2,
+ "ts": "2026-12-22T21:32:58+0100",
+ "host_load": [
+  4.1513671875,
+  3.9951171875,
+  4.50927734375
+ ],
+ "rss_preload_mib": 65.7,
+ "load_s": 0.115,
+ "session_providers": [
+  "CPUExecutionProvider"
+ ],
+ "rss_afterload_mib": 251.0,
+ "short_tokens": 32,
+ "long_tokens": 512,
+ "extra_inputs": [],
+ "rss_after_warmup_mib": 366.2,
+ "latency": {
+  "short_doc_ms": {
+   "median": 7.9,
+   "min": 7.6,
+   "max": 8.0,
+   "runs": [
+    7.9,
+    8.0,
+    7.7,
+    8.0,
+    7.6
+   ]
+  },
+  "seq512_ms": {
+   "median": 129.9,
+   "min": 127.9,
+   "max": 137.2,
+   "runs": [
+    129.9,
+    129.2,
+    133.3,
+    127.9,
+    137.2
+   ]
+  }
+ },
+ "steady": {
+  "duration_s": 22.9,
+  "inferences": 40,
+  "inf_per_s": 1.74,
+  "rss_samples": 36,
+  "rss_min_mib": 380.9,
+  "rss_median_mib": 483.5,
+  "rss_max_mib": 483.5
+ },
+ "rss_post_steady_mib": 483.5,
+ "ru_maxrss_mib": 483.5,
+ "rss_peak_mib": 483.5
+}

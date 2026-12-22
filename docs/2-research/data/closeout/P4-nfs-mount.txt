@@ -1,0 +1,10 @@
+/srv/nfs/p4 127.0.0.1(rw,sync,no_subtree_check,no_root_squash,fsid=0,insecure)
+active active 
+mount.nfs4: access denied by server while mounting 127.0.0.1:/
+Filesystem     Type 1024-blocks    Used Available Capacity Mounted on
+/dev/vda1      ext4    14143556 3542236  10584936      26% /
+
+--- after exportfs -ra, vers=4.1 mount ---
+nfs4 127.0.0.1:/ rw,relatime,vers=4.1,rsize=262144,wsize=262144,namlen=255,hard,fatal_neterrors=none,proto=tcp,timeo=600,retrans=2,sec=sys,clientaddr=127.0.0.1,local_lock=none,addr=127.0.0.1
+Filesystem     Type 1024-blocks    Used Available Capacity Mounted on
+127.0.0.1:/    nfs4    14143744 3542272  10585088      26% /mnt/p4-nfs

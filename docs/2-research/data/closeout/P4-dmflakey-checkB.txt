@@ -1,0 +1,15 @@
+7.0.0-44-generic
+ 21:07:04 up 0 min,  1 user,  load average: 0.08, 0.02, 0.01
+== attached /dev/loop0
+== dumpe2fs state: Filesystem features:      has_journal ext_attr resize_inode dir_index orphan_file filetype extent 64bit flex_bg metadata_csum_seed sparse_super large_file huge_file dir_nlink extra_isize metadata_csum Filesystem state:         clean 
+MOUNT_OK
+== ls
+total 32
+drwxr-xr-x 3 root root  4096 Dec 22 21:06 .
+drwxr-xr-x 8 root root  4096 Dec 22 21:07 ..
+-rw-r--r-- 1 root root     2 Dec 22 21:06 b.txt
+drwx------ 2 root root 16384 Dec 22 21:06 lost+found
+-rw-r--r-- 1 root root     2 Dec 22 21:06 target.txt
+file target.txt exists size=2 content=V1
+file b.txt exists size=2 content=B1
+file .p4.tmp ABSENT

@@ -274,3 +274,33 @@ Cell = mechanism + verdict. **M** = measured on this host / this report; **D** =
 | `no-shell-stat` static check | CI | no `stat`/`cp`/`mv`/`rm` subprocess in `sys`/write paths (uutils/GNU drift on Ubuntu 26.04) | P1 |
 | `tcc-doctor` | macOS 27.3, manual | `E_TCC_DENIED` with the exact pane; not automatable without an interactive grant | P2 (manual) |
 | `alpine-openrc` | Alpine 3.24 VM (not container) | OpenRC system service install/start/status/stop; `codex service install` warns that job cgroups are unavailable | P2 |
+
+---
+
+## 13. Close-out probe update — P4 (Linux cells measured, 2026-12-22)
+
+`data/closeout/P4-linux-cells.md`: Ubuntu 26.04.1 (kernel **7.0.0-44**, systemd 259.9), Ubuntu
+24.04 (6.8.0), Alpine 3.24.4 (**6.18.60**, OpenRC 0.63.2, musl 1.2.6). The Linux column of the
+fixture matrix (§13) is no longer "documented" for these rows:
+
+| Cell | Measured |
+|---|---|
+| `SO_PEERCRED` | 12-byte connect-time record; on a **socketpair it is the creator's pid**, not the last writer; retained after close; unconnected socket → rc 0 with pid 0 / uid −1 (fail-open unless checked) |
+| `SO_PEERPIDFD` | works on 6.8 / 6.18 / 7.0 (fd, `FD_CLOEXEC`, `anon_inode:[pidfd]`); `ENODATA` when unconnected; pidfd kept → `ESRCH` after exit; a **fresh `getsockopt` after peer exit**: 6.8 → `EINVAL`, 6.18/7.0 → rc 0. **musl 1.2.6 headers lack the constant** (row 3's unknown resolved: no fd-based peer pinning on musl without our own constant) |
+| `SO_PEERGROUPS` | 4 B × ngroups |
+| inotify | dir watch: `IN_MODIFY` on append **and same-size pwrite** (3–5 µs), `IN_ATTRIB` for `utimes`, `IN_MOVED_FROM`+`IN_MOVED_TO` with shared cookie, `IN_CLOSE_WRITE`; a file watch across an atomic replace gets `IN_ATTRIB`, `IN_DELETE_SELF`, `IN_IGNORED` then dies (0 further events) — the Linux analogue of the macOS `NOTE_DELETE` finding |
+| inotify overflow | 5,000 files → 15,000 events, **no overflow**; 7,000 files → 16,384 + one `IN_Q_OVERFLOW` **with wd = −1** (same on 6.8/6.18); `max_user_watches` 14,955 (7.0) / 8,192 (6.18) / 1,048,576 (6.8); exhaustion → `ENOSPC` at limit; `add_watch` ≈ 4–5 µs (38.9 µs on 1-vCPU Alpine) |
+| cgroup v2 | Ubuntu 26.04 delegates `cpuset cpu io memory pids` to `user@501.service`; `systemd-run --user --scope -p MemoryMax=64M` → `memory.max=67108864`, `cgroup.type=domain`, `cgroup.kill` present. Alpine: no user manager, uid 501 denied; per-service `openrc.<svc>` cgroups exist, root-only scope works, **operator chown + subtree delegation works** |
+| `statvfs` | equals `statfs` on Linux, `f_bsize == f_frsize`; NFS `f_bsize` = rsize 262144; ext4 `f_bavail < f_bfree` (gap not a round 5 %); xfs/tmpfs no gap; Ubuntu 26.04's `stat` is **uutils 0.10.0** (rejects `-s`), Alpine is busybox |
+
+**What this changes.** (a) Linux `SO_PEERPIDFD` is available from kernel 6.5 upward as the spec
+says, but **musl-based builds must ship the numeric constant themselves** — glibc headers are not
+the only target; (b) after a peer exits, a fresh `getsockopt(SO_PEERPIDFD)` on 6.8 errors but on
+6.18/7.0 returns success — the "re-query" habit is unsafe on both; pin at `accept(2)`; (c) inotify
+gives `IN_MODIFY` for same-size pwrite where kqueue gives nothing — the two-signal watch this
+report recommends for macOS is not needed on Linux (inotify covers content), so the platform table
+must say **Linux: single dir watch suffices; macOS: watcher needs the file-level companion**;
+(d) `IN_Q_OVERFLOW` reports `wd = -1`: the rescan trigger must not assume the event names the
+watched directory; (e) on Alpine, user-scope cgroups do not exist and the OpenRC path needs a
+root-created `openrc.<svc>` cgroup or operator delegation — §29's cgroup row holds with that caveat.
+

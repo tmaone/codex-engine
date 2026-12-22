@@ -1,0 +1,22 @@
+### ubuntu2604 cgroup (clean capture)
+cgroup_fs=cgroup2fs
+root_controllers=cpuset cpu io memory hugetlb pids rdma misc dmem
+root_subtree=cpuset cpu io memory pids
+pid1=systemd pid1_cgroup=0::/init.scope
+systemctl_user=running
+UID=501
+State=active
+Linger=yes
+user_slice_controllers=cpuset cpu io memory pids
+user_slice_subtree=cpuset cpu io memory pids
+user_at_service_controllers=cpuset cpu io memory pids
+user_at_service_memory_max=max
+root_cgroup_kill_exists=no user_at_cgroup_kill_exists=yes
+systemd_version=systemd 259 (259.9-0ubuntu0.1)
+scope run:
+Running as unit: p4-scope-3.scope; invocation ID: 4d4415df78454d7592da297a5bae37e9
+scope_cgroup=0::/user.slice/user-501.slice/user@501.service/app.slice/p4-scope-3.scope
+memory.max=67108864
+cgroup.type=domain
+cgroup.kill_present=yes
+controller_files=61

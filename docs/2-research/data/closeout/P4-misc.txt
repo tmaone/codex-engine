@@ -1,0 +1,36 @@
+### stat(1) on Ubuntu 26.04
+stat (uutils coreutils) 0.10.0
+/usr/lib/cargo/bin/coreutils/stat
+stat -c %s /etc/hostname -> 14
+stat -s: error: unexpected argument '-s' found
+### cpu/mem sources
+lscpu_json_bytes=3131
+{
+   "lscpu": [
+      {
+         "field": "Architecture:",
+         "data": "aarch64"
+      },{
+         "field": "CPU op-mode(s):",
+         "data": "64-bit"
+ 
+meminfo_head=MemTotal:        1997472 kB
+dmi: bios_date bios_vendor bios_version chassis_asset_tag chassis_serial chassis_type chassis_vendor chassis_version modalias power product_family product_name product_serial product_sku product_uuid product_version subsystem sys_vendor uevent 
+### lscpu -J timing
+0.00 s
+0.00 s
+0.00 s
+### meminfo read timing
+0.00 s
+0.00 s
+0.01 s
+### alpine stat
+stat: busybox (no --version option; /bin/stat -> /bin/busybox)
+stat -s hostname: stat: unrecognized option: s
+### alpine inotify cost (1000 watches)
+mean_add_watch_us=38.877 loop_us=38877 (1 vCPU)
+### ubuntu 26.04 inotify cost (1000 watches)
+{"probe":"inotify","phase":"cost","n":1000,"armed":1000,"loop_us":3977,"mean_add_watch_us":3.977}
+{"probe":"inotify","phase":"cost","n":1000,"armed":1000,"loop_us":5124,"mean_add_watch_us":5.124}
+### ubuntu 26.04 watchlimit (max_user_watches lowered to 2048)
+{"probe":"inotify","phase":"watchlimit","armed":2028,"fail_at":2028,"errno":28,"err":"No space left on device"}

@@ -1,0 +1,60 @@
+[stage] tokenizer loaded rss=436.6 t=1797970555
+[stage] preload rss=436.6 providers=['CoreMLExecutionProvider', 'CPUExecutionProvider']
+[stage] session built in 5.554s rss=1737.1 providers=['CoreMLExecutionProvider', 'CPUExecutionProvider']
+[stage] warmup done rss=1515.8
+[stage] latency done {'rerank10_ms': [52513.537707998694]}
+[stage] steady done {'duration_s': 25.5, 'inferences': 1, 'inf_per_s': 0.04, 'rss_samples': 42, 'rss_min_mib': 2454.3, 'rss_median_mib': 3319.9, 'rss_max_mib': 3909.6}
+{
+ "kind": "rerank",
+ "model": "model_int8.onnx",
+ "quant": "int8",
+ "provider_requested": "coreml",
+ "threads": 4,
+ "seq": 512,
+ "ort_version": "1.32.0",
+ "available_providers": [
+  "CoreMLExecutionProvider",
+  "AzureExecutionProvider",
+  "CPUExecutionProvider"
+ ],
+ "sampler_hz": 2,
+ "ts": "2026-12-22T21:15:54+0100",
+ "host_load": [
+  8.2216796875,
+  6.6572265625,
+  4.80322265625
+ ],
+ "rss_preload_mib": 436.6,
+ "load_s": 5.554,
+ "session_providers": [
+  "CoreMLExecutionProvider",
+  "CPUExecutionProvider"
+ ],
+ "rss_afterload_mib": 1737.1,
+ "cands": 10,
+ "pair_tokens_max": 108,
+ "pair_tokens_mean": 58.0,
+ "rss_after_warmup_mib": 1515.8,
+ "latency": {
+  "rerank10_ms": {
+   "median": 52513.5,
+   "min": 52513.5,
+   "max": 52513.5,
+   "runs": [
+    52513.5
+   ]
+  }
+ },
+ "steady": {
+  "duration_s": 25.5,
+  "inferences": 1,
+  "inf_per_s": 0.04,
+  "rss_samples": 42,
+  "rss_min_mib": 2454.3,
+  "rss_median_mib": 3319.9,
+  "rss_max_mib": 3909.6
+ },
+ "rss_post_steady_mib": 3557.1,
+ "ru_maxrss_mib": 5121.1,
+ "rss_peak_mib": 5121.1
+}

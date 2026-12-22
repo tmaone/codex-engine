@@ -275,3 +275,30 @@ Decisions encoded above: `embed`/`rerank`/`classify`/`generate` take `&LoadedMod
 4. `mistral.rs` publishing 0.9.x to crates.io with rerank and a smaller footprint — the only single-crate substitute covering both roles.
 5. CI that cannot require `cmake` + `clang`, forcing `dynamic-link` + system llama.cpp or a prebuilt-bindings crate.
 6. A GBNF per-token tax on an idle host large enough that the crate's LLGuidance sampler becomes the default grammar engine.
+
+---
+
+## 13. Close-out probe update — P1 (static crate build, 2026-12-22)
+
+`data/closeout/P1-static-llama-cpp-2.md`, `P1-probe.json`, `P1-src/` — `llama-cpp-2 =0.1.161`,
+default features off, `common` + `metal`, built with cmake 4.5.2.
+
+| Measurement | Result |
+|---|---|
+| Cold build | 68.98 s, peak RSS 527 MiB, `target/` 279 MB |
+| **Binary** | **10,730,960 B (10.23 MiB)**, static — no llama dylib (`otool -L`: Foundation, Metal, MetalKit, Accelerate, libc++, libSystem, CoreFoundation, libobjc) |
+| Increment over the Homebrew link set + CLI (10,696,160 B) | **+34,800 B (+0.033 MiB, +0.33 %)** — the modeled ≥10.2 MiB link holds measured |
+| **Vendored engine** | **llama.cpp `0.6.0-dev`, commit unknown** — *not* the Homebrew 1.2.0/b13368 the cold-load and grammar numbers were measured on |
+| Cold load, 0.8B Q4_K_M, `-c 4096`, 4 threads, n=1 | **Metal `-ngl 999`: 0.64–0.81 s** (load 326–505 ms); **CPU `-ngl 0`: 1.37–1.45 s**; **first-ever run: 10.04 s** for the Metal pipeline compile |
+| Grammar surface | GBNF via `LlamaSampler::grammar(model, gbnf, "root")`; JSON Schema via `json_schema_to_grammar` (smoke OK); `llguidance` optional feature (1.7.5, not enabled); **600-rule contract grammar accepted**, compiled 5.4–8.1 ms |
+| Pitfall found | `LlamaSampler::sample` already accepts; calling `accept` again aborts with `GGML_ASSERT(!stacks.empty())` at `llama-grammar.cpp:948` |
+
+**What this changes.** The §5 "≥10.2 MiB modeled" number is measured: +10.2 MiB for the crate link,
+no dylib. The 20-17 sub-second cold load holds **on the crate build with Metal** (0.64–0.81 s) but
+not CPU-only (1.37–1.45 s), and the **first-run Metal pipeline compile (~10 s) is a real launch
+cost** that the spec does not mention — a fresh install's first `codex` model call will block for
+ten seconds; the doctor/`ensure` path should warm it (or ship a precompiled metallib).
+The crate vendors llama.cpp 0.6.0-dev while all other measurements here are on 1.2.0 — 20-17 must
+re-run the grammar and cold-load numbers on the crate build (P1 did the cold load on it: 0.64–0.81 s
+Metal). Determinism was not re-checked on the crate engine.
+

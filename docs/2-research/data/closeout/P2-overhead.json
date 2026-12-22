@@ -1,0 +1,1092 @@
+{
+ "summary": {
+  "intentframe": {
+   "n": 23,
+   "raw_tokens_median": 184,
+   "compact_tokens_median": 101,
+   "inflation_median": 1.89,
+   "inflation_min": 1.44,
+   "inflation_max": 2.43
+  },
+  "contract": {
+   "n": 84,
+   "raw_tokens_median": 271.0,
+   "compact_tokens_median": 164.5,
+   "inflation_median": 1.66,
+   "inflation_min": 1.48,
+   "inflation_max": 2.05
+  }
+ },
+ "rows": [
+  {
+   "id": "P2-013",
+   "target": "intentframe",
+   "raw_chars": 711,
+   "compact_chars": 584,
+   "raw_tokens": 218,
+   "compact_tokens": 151,
+   "ratio": 1.44,
+   "tokens_predicted": 219
+  },
+  {
+   "id": "P2-022",
+   "target": "intentframe",
+   "raw_chars": 677,
+   "compact_chars": 433,
+   "raw_tokens": 214,
+   "compact_tokens": 110,
+   "ratio": 1.95,
+   "tokens_predicted": 217
+  },
+  {
+   "id": "P2-029",
+   "target": "intentframe",
+   "raw_chars": 631,
+   "compact_chars": 504,
+   "raw_tokens": 198,
+   "compact_tokens": 131,
+   "ratio": 1.51,
+   "tokens_predicted": 199
+  },
+  {
+   "id": "P2-053",
+   "target": "intentframe",
+   "raw_chars": 434,
+   "compact_chars": 316,
+   "raw_tokens": 146,
+   "compact_tokens": 81,
+   "ratio": 1.8,
+   "tokens_predicted": 147
+  },
+  {
+   "id": "P2-067",
+   "target": "intentframe",
+   "raw_chars": 551,
+   "compact_chars": 361,
+   "raw_tokens": 196,
+   "compact_tokens": 109,
+   "ratio": 1.8,
+   "tokens_predicted": 199
+  },
+  {
+   "id": "P2-073",
+   "target": "intentframe",
+   "raw_chars": 499,
+   "compact_chars": 372,
+   "raw_tokens": 162,
+   "compact_tokens": 94,
+   "ratio": 1.72,
+   "tokens_predicted": 163
+  },
+  {
+   "id": "P2-083",
+   "target": "intentframe",
+   "raw_chars": 636,
+   "compact_chars": 392,
+   "raw_tokens": 221,
+   "compact_tokens": 116,
+   "ratio": 1.91,
+   "tokens_predicted": 223
+  },
+  {
+   "id": "P2-090",
+   "target": "intentframe",
+   "raw_chars": 633,
+   "compact_chars": 506,
+   "raw_tokens": 218,
+   "compact_tokens": 150,
+   "ratio": 1.45,
+   "tokens_predicted": 219
+  },
+  {
+   "id": "P2-091",
+   "target": "intentframe",
+   "raw_chars": 541,
+   "compact_chars": 351,
+   "raw_tokens": 200,
+   "compact_tokens": 113,
+   "ratio": 1.77,
+   "tokens_predicted": 203
+  },
+  {
+   "id": "P2-113",
+   "target": "intentframe",
+   "raw_chars": 517,
+   "compact_chars": 323,
+   "raw_tokens": 184,
+   "compact_tokens": 86,
+   "ratio": 2.14,
+   "tokens_predicted": 185
+  },
+  {
+   "id": "P2-117",
+   "target": "intentframe",
+   "raw_chars": 447,
+   "compact_chars": 311,
+   "raw_tokens": 151,
+   "compact_tokens": 80,
+   "ratio": 1.89,
+   "tokens_predicted": 152
+  },
+  {
+   "id": "P2-125",
+   "target": "intentframe",
+   "raw_chars": 525,
+   "compact_chars": 335,
+   "raw_tokens": 171,
+   "compact_tokens": 82,
+   "ratio": 2.09,
+   "tokens_predicted": 172
+  },
+  {
+   "id": "P2-130",
+   "target": "intentframe",
+   "raw_chars": 488,
+   "compact_chars": 365,
+   "raw_tokens": 156,
+   "compact_tokens": 94,
+   "ratio": 1.66,
+   "tokens_predicted": 157
+  },
+  {
+   "id": "P2-136",
+   "target": "intentframe",
+   "raw_chars": 646,
+   "compact_chars": 402,
+   "raw_tokens": 223,
+   "compact_tokens": 118,
+   "ratio": 1.89,
+   "tokens_predicted": 224
+  },
+  {
+   "id": "P2-137",
+   "target": "intentframe",
+   "raw_chars": 536,
+   "compact_chars": 292,
+   "raw_tokens": 182,
+   "compact_tokens": 75,
+   "ratio": 2.43,
+   "tokens_predicted": 183
+  },
+  {
+   "id": "P2-151",
+   "target": "intentframe",
+   "raw_chars": 322,
+   "compact_chars": 195,
+   "raw_tokens": 121,
+   "compact_tokens": 53,
+   "ratio": 2.28,
+   "tokens_predicted": 122
+  },
+  {
+   "id": "P2-152",
+   "target": "intentframe",
+   "raw_chars": 621,
+   "compact_chars": 381,
+   "raw_tokens": 215,
+   "compact_tokens": 117,
+   "ratio": 1.84,
+   "tokens_predicted": 218
+  },
+  {
+   "id": "P2-161",
+   "target": "intentframe",
+   "raw_chars": 560,
+   "compact_chars": 433,
+   "raw_tokens": 174,
+   "compact_tokens": 107,
+   "ratio": 1.63,
+   "tokens_predicted": 175
+  },
+  {
+   "id": "P2-166",
+   "target": "intentframe",
+   "raw_chars": 523,
+   "compact_chars": 396,
+   "raw_tokens": 166,
+   "compact_tokens": 98,
+   "ratio": 1.69,
+   "tokens_predicted": 167
+  },
+  {
+   "id": "P2-167",
+   "target": "intentframe",
+   "raw_chars": 618,
+   "compact_chars": 374,
+   "raw_tokens": 207,
+   "compact_tokens": 101,
+   "ratio": 2.05,
+   "tokens_predicted": 208
+  },
+  {
+   "id": "P2-177",
+   "target": "intentframe",
+   "raw_chars": 645,
+   "compact_chars": 401,
+   "raw_tokens": 223,
+   "compact_tokens": 117,
+   "ratio": 1.91,
+   "tokens_predicted": 224
+  },
+  {
+   "id": "P2-178",
+   "target": "intentframe",
+   "raw_chars": 285,
+   "compact_chars": 176,
+   "raw_tokens": 109,
+   "compact_tokens": 48,
+   "ratio": 2.27,
+   "tokens_predicted": 110
+  },
+  {
+   "id": "P2-199",
+   "target": "intentframe",
+   "raw_chars": 263,
+   "compact_chars": 158,
+   "raw_tokens": 99,
+   "compact_tokens": 44,
+   "ratio": 2.25,
+   "tokens_predicted": 100
+  },
+  {
+   "id": "P2-003",
+   "target": "contract",
+   "raw_chars": 728,
+   "compact_chars": 569,
+   "raw_tokens": 274,
+   "compact_tokens": 169,
+   "ratio": 1.62,
+   "tokens_predicted": 285
+  },
+  {
+   "id": "P2-010",
+   "target": "contract",
+   "raw_chars": 648,
+   "compact_chars": 483,
+   "raw_tokens": 261,
+   "compact_tokens": 150,
+   "ratio": 1.74,
+   "tokens_predicted": 271
+  },
+  {
+   "id": "P2-011",
+   "target": "contract",
+   "raw_chars": 635,
+   "compact_chars": 248,
+   "raw_tokens": 201,
+   "compact_tokens": 98,
+   "ratio": 2.05,
+   "tokens_predicted": 207
+  },
+  {
+   "id": "P2-012",
+   "target": "contract",
+   "raw_chars": 779,
+   "compact_chars": 614,
+   "raw_tokens": 289,
+   "compact_tokens": 181,
+   "ratio": 1.6,
+   "tokens_predicted": 302
+  },
+  {
+   "id": "P2-015",
+   "target": "contract",
+   "raw_chars": 583,
+   "compact_chars": 430,
+   "raw_tokens": 252,
+   "compact_tokens": 148,
+   "ratio": 1.7,
+   "tokens_predicted": 263
+  },
+  {
+   "id": "P2-018",
+   "target": "contract",
+   "raw_chars": 713,
+   "compact_chars": 566,
+   "raw_tokens": 306,
+   "compact_tokens": 207,
+   "ratio": 1.48,
+   "tokens_predicted": 313
+  },
+  {
+   "id": "P2-019",
+   "target": "contract",
+   "raw_chars": 781,
+   "compact_chars": 563,
+   "raw_tokens": 290,
+   "compact_tokens": 164,
+   "ratio": 1.77,
+   "tokens_predicted": 297
+  },
+  {
+   "id": "P2-022",
+   "target": "contract",
+   "raw_chars": 757,
+   "compact_chars": 592,
+   "raw_tokens": 288,
+   "compact_tokens": 178,
+   "ratio": 1.62,
+   "tokens_predicted": 299
+  },
+  {
+   "id": "P2-024",
+   "target": "contract",
+   "raw_chars": 447,
+   "compact_chars": 319,
+   "raw_tokens": 205,
+   "compact_tokens": 120,
+   "ratio": 1.71,
+   "tokens_predicted": 221
+  },
+  {
+   "id": "P2-025",
+   "target": "contract",
+   "raw_chars": 615,
+   "compact_chars": 472,
+   "raw_tokens": 247,
+   "compact_tokens": 151,
+   "ratio": 1.64,
+   "tokens_predicted": 255
+  },
+  {
+   "id": "P2-029",
+   "target": "contract",
+   "raw_chars": 602,
+   "compact_chars": 406,
+   "raw_tokens": 254,
+   "compact_tokens": 138,
+   "ratio": 1.84,
+   "tokens_predicted": 268
+  },
+  {
+   "id": "P2-030",
+   "target": "contract",
+   "raw_chars": 602,
+   "compact_chars": 455,
+   "raw_tokens": 247,
+   "compact_tokens": 147,
+   "ratio": 1.68,
+   "tokens_predicted": 256
+  },
+  {
+   "id": "P2-031",
+   "target": "contract",
+   "raw_chars": 584,
+   "compact_chars": 437,
+   "raw_tokens": 242,
+   "compact_tokens": 142,
+   "ratio": 1.7,
+   "tokens_predicted": 251
+  },
+  {
+   "id": "P2-036",
+   "target": "contract",
+   "raw_chars": 654,
+   "compact_chars": 483,
+   "raw_tokens": 272,
+   "compact_tokens": 159,
+   "ratio": 1.71,
+   "tokens_predicted": 284
+  },
+  {
+   "id": "P2-038",
+   "target": "contract",
+   "raw_chars": 686,
+   "compact_chars": 527,
+   "raw_tokens": 283,
+   "compact_tokens": 176,
+   "ratio": 1.61,
+   "tokens_predicted": 292
+  },
+  {
+   "id": "P2-042",
+   "target": "contract",
+   "raw_chars": 772,
+   "compact_chars": 597,
+   "raw_tokens": 298,
+   "compact_tokens": 187,
+   "ratio": 1.59,
+   "tokens_predicted": 315
+  },
+  {
+   "id": "P2-043",
+   "target": "contract",
+   "raw_chars": 585,
+   "compact_chars": 438,
+   "raw_tokens": 252,
+   "compact_tokens": 152,
+   "ratio": 1.66,
+   "tokens_predicted": 261
+  },
+  {
+   "id": "P2-045",
+   "target": "contract",
+   "raw_chars": 660,
+   "compact_chars": 499,
+   "raw_tokens": 281,
+   "compact_tokens": 172,
+   "ratio": 1.63,
+   "tokens_predicted": 293
+  },
+  {
+   "id": "P2-047",
+   "target": "contract",
+   "raw_chars": 619,
+   "compact_chars": 472,
+   "raw_tokens": 249,
+   "compact_tokens": 149,
+   "ratio": 1.67,
+   "tokens_predicted": 256
+  },
+  {
+   "id": "P2-051",
+   "target": "contract",
+   "raw_chars": 811,
+   "compact_chars": 623,
+   "raw_tokens": 301,
+   "compact_tokens": 193,
+   "ratio": 1.56,
+   "tokens_predicted": 312
+  },
+  {
+   "id": "P2-053",
+   "target": "contract",
+   "raw_chars": 694,
+   "compact_chars": 496,
+   "raw_tokens": 278,
+   "compact_tokens": 160,
+   "ratio": 1.74,
+   "tokens_predicted": 290
+  },
+  {
+   "id": "P2-059",
+   "target": "contract",
+   "raw_chars": 575,
+   "compact_chars": 422,
+   "raw_tokens": 248,
+   "compact_tokens": 144,
+   "ratio": 1.72,
+   "tokens_predicted": 259
+  },
+  {
+   "id": "P2-061",
+   "target": "contract",
+   "raw_chars": 746,
+   "compact_chars": 528,
+   "raw_tokens": 297,
+   "compact_tokens": 175,
+   "ratio": 1.7,
+   "tokens_predicted": 307
+  },
+  {
+   "id": "P2-063",
+   "target": "contract",
+   "raw_chars": 666,
+   "compact_chars": 507,
+   "raw_tokens": 272,
+   "compact_tokens": 166,
+   "ratio": 1.64,
+   "tokens_predicted": 282
+  },
+  {
+   "id": "P2-068",
+   "target": "contract",
+   "raw_chars": 581,
+   "compact_chars": 434,
+   "raw_tokens": 241,
+   "compact_tokens": 141,
+   "ratio": 1.71,
+   "tokens_predicted": 250
+  },
+  {
+   "id": "P2-069",
+   "target": "contract",
+   "raw_chars": 658,
+   "compact_chars": 505,
+   "raw_tokens": 269,
+   "compact_tokens": 167,
+   "ratio": 1.61,
+   "tokens_predicted": 280
+  },
+  {
+   "id": "P2-070",
+   "target": "contract",
+   "raw_chars": 622,
+   "compact_chars": 479,
+   "raw_tokens": 256,
+   "compact_tokens": 160,
+   "ratio": 1.6,
+   "tokens_predicted": 265
+  },
+  {
+   "id": "P2-071",
+   "target": "contract",
+   "raw_chars": 807,
+   "compact_chars": 632,
+   "raw_tokens": 305,
+   "compact_tokens": 194,
+   "ratio": 1.57,
+   "tokens_predicted": 316
+  },
+  {
+   "id": "P2-072",
+   "target": "contract",
+   "raw_chars": 592,
+   "compact_chars": 445,
+   "raw_tokens": 244,
+   "compact_tokens": 144,
+   "ratio": 1.69,
+   "tokens_predicted": 253
+  },
+  {
+   "id": "P2-073",
+   "target": "contract",
+   "raw_chars": 691,
+   "compact_chars": 484,
+   "raw_tokens": 288,
+   "compact_tokens": 167,
+   "ratio": 1.72,
+   "tokens_predicted": 302
+  },
+  {
+   "id": "P2-075",
+   "target": "contract",
+   "raw_chars": 649,
+   "compact_chars": 490,
+   "raw_tokens": 275,
+   "compact_tokens": 169,
+   "ratio": 1.63,
+   "tokens_predicted": 295
+  },
+  {
+   "id": "P2-076",
+   "target": "contract",
+   "raw_chars": 585,
+   "compact_chars": 436,
+   "raw_tokens": 241,
+   "compact_tokens": 142,
+   "ratio": 1.7,
+   "tokens_predicted": 250
+  },
+  {
+   "id": "P2-078",
+   "target": "contract",
+   "raw_chars": 782,
+   "compact_chars": 581,
+   "raw_tokens": 287,
+   "compact_tokens": 167,
+   "ratio": 1.72,
+   "tokens_predicted": 294
+  },
+  {
+   "id": "P2-084",
+   "target": "contract",
+   "raw_chars": 656,
+   "compact_chars": 509,
+   "raw_tokens": 298,
+   "compact_tokens": 199,
+   "ratio": 1.5,
+   "tokens_predicted": 307
+  },
+  {
+   "id": "P2-085",
+   "target": "contract",
+   "raw_chars": 677,
+   "compact_chars": 530,
+   "raw_tokens": 273,
+   "compact_tokens": 176,
+   "ratio": 1.55,
+   "tokens_predicted": 284
+  },
+  {
+   "id": "P2-086",
+   "target": "contract",
+   "raw_chars": 584,
+   "compact_chars": 437,
+   "raw_tokens": 243,
+   "compact_tokens": 143,
+   "ratio": 1.7,
+   "tokens_predicted": 252
+  },
+  {
+   "id": "P2-089",
+   "target": "contract",
+   "raw_chars": 593,
+   "compact_chars": 432,
+   "raw_tokens": 256,
+   "compact_tokens": 149,
+   "ratio": 1.72,
+   "tokens_predicted": 265
+  },
+  {
+   "id": "P2-090",
+   "target": "contract",
+   "raw_chars": 777,
+   "compact_chars": 565,
+   "raw_tokens": 307,
+   "compact_tokens": 190,
+   "ratio": 1.62,
+   "tokens_predicted": 318
+  },
+  {
+   "id": "P2-096",
+   "target": "contract",
+   "raw_chars": 576,
+   "compact_chars": 423,
+   "raw_tokens": 245,
+   "compact_tokens": 141,
+   "ratio": 1.74,
+   "tokens_predicted": 256
+  },
+  {
+   "id": "P2-097",
+   "target": "contract",
+   "raw_chars": 585,
+   "compact_chars": 438,
+   "raw_tokens": 240,
+   "compact_tokens": 140,
+   "ratio": 1.71,
+   "tokens_predicted": 249
+  },
+  {
+   "id": "P2-099",
+   "target": "contract",
+   "raw_chars": 757,
+   "compact_chars": 559,
+   "raw_tokens": 291,
+   "compact_tokens": 174,
+   "ratio": 1.67,
+   "tokens_predicted": 300
+  },
+  {
+   "id": "P2-101",
+   "target": "contract",
+   "raw_chars": 580,
+   "compact_chars": 433,
+   "raw_tokens": 240,
+   "compact_tokens": 140,
+   "ratio": 1.71,
+   "tokens_predicted": 249
+  },
+  {
+   "id": "P2-106",
+   "target": "contract",
+   "raw_chars": 715,
+   "compact_chars": 550,
+   "raw_tokens": 304,
+   "compact_tokens": 194,
+   "ratio": 1.57,
+   "tokens_predicted": 314
+  },
+  {
+   "id": "P2-108",
+   "target": "contract",
+   "raw_chars": 732,
+   "compact_chars": 513,
+   "raw_tokens": 279,
+   "compact_tokens": 166,
+   "ratio": 1.68,
+   "tokens_predicted": 293
+  },
+  {
+   "id": "P2-113",
+   "target": "contract",
+   "raw_chars": 748,
+   "compact_chars": 577,
+   "raw_tokens": 296,
+   "compact_tokens": 182,
+   "ratio": 1.63,
+   "tokens_predicted": 307
+  },
+  {
+   "id": "P2-115",
+   "target": "contract",
+   "raw_chars": 611,
+   "compact_chars": 458,
+   "raw_tokens": 263,
+   "compact_tokens": 159,
+   "ratio": 1.65,
+   "tokens_predicted": 278
+  },
+  {
+   "id": "P2-116",
+   "target": "contract",
+   "raw_chars": 677,
+   "compact_chars": 530,
+   "raw_tokens": 283,
+   "compact_tokens": 185,
+   "ratio": 1.53,
+   "tokens_predicted": 292
+  },
+  {
+   "id": "P2-117",
+   "target": "contract",
+   "raw_chars": 727,
+   "compact_chars": 562,
+   "raw_tokens": 283,
+   "compact_tokens": 172,
+   "ratio": 1.65,
+   "tokens_predicted": 292
+  },
+  {
+   "id": "P2-119",
+   "target": "contract",
+   "raw_chars": 733,
+   "compact_chars": 521,
+   "raw_tokens": 289,
+   "compact_tokens": 175,
+   "ratio": 1.65,
+   "tokens_predicted": 301
+  },
+  {
+   "id": "P2-120",
+   "target": "contract",
+   "raw_chars": 579,
+   "compact_chars": 426,
+   "raw_tokens": 250,
+   "compact_tokens": 146,
+   "ratio": 1.71,
+   "tokens_predicted": 261
+  },
+  {
+   "id": "P2-123",
+   "target": "contract",
+   "raw_chars": 621,
+   "compact_chars": 456,
+   "raw_tokens": 261,
+   "compact_tokens": 150,
+   "ratio": 1.74,
+   "tokens_predicted": 271
+  },
+  {
+   "id": "P2-126",
+   "target": "contract",
+   "raw_chars": 584,
+   "compact_chars": 437,
+   "raw_tokens": 240,
+   "compact_tokens": 140,
+   "ratio": 1.71,
+   "tokens_predicted": 249
+  },
+  {
+   "id": "P2-127",
+   "target": "contract",
+   "raw_chars": 628,
+   "compact_chars": 472,
+   "raw_tokens": 263,
+   "compact_tokens": 159,
+   "ratio": 1.65,
+   "tokens_predicted": 271
+  },
+  {
+   "id": "P2-130",
+   "target": "contract",
+   "raw_chars": 769,
+   "compact_chars": 572,
+   "raw_tokens": 306,
+   "compact_tokens": 182,
+   "ratio": 1.68,
+   "tokens_predicted": 320
+  },
+  {
+   "id": "P2-131",
+   "target": "contract",
+   "raw_chars": 587,
+   "compact_chars": 438,
+   "raw_tokens": 244,
+   "compact_tokens": 143,
+   "ratio": 1.71,
+   "tokens_predicted": 253
+  },
+  {
+   "id": "P2-137",
+   "target": "contract",
+   "raw_chars": 630,
+   "compact_chars": 465,
+   "raw_tokens": 270,
+   "compact_tokens": 162,
+   "ratio": 1.67,
+   "tokens_predicted": 280
+  },
+  {
+   "id": "P2-139",
+   "target": "contract",
+   "raw_chars": 696,
+   "compact_chars": 537,
+   "raw_tokens": 283,
+   "compact_tokens": 177,
+   "ratio": 1.6,
+   "tokens_predicted": 293
+  },
+  {
+   "id": "P2-141",
+   "target": "contract",
+   "raw_chars": 634,
+   "compact_chars": 487,
+   "raw_tokens": 264,
+   "compact_tokens": 164,
+   "ratio": 1.61,
+   "tokens_predicted": 273
+  },
+  {
+   "id": "P2-142",
+   "target": "contract",
+   "raw_chars": 856,
+   "compact_chars": 697,
+   "raw_tokens": 295,
+   "compact_tokens": 190,
+   "ratio": 1.55,
+   "tokens_predicted": 312
+  },
+  {
+   "id": "P2-146",
+   "target": "contract",
+   "raw_chars": 594,
+   "compact_chars": 451,
+   "raw_tokens": 243,
+   "compact_tokens": 150,
+   "ratio": 1.62,
+   "tokens_predicted": 253
+  },
+  {
+   "id": "P2-147",
+   "target": "contract",
+   "raw_chars": 680,
+   "compact_chars": 527,
+   "raw_tokens": 272,
+   "compact_tokens": 170,
+   "ratio": 1.6,
+   "tokens_predicted": 283
+  },
+  {
+   "id": "P2-148",
+   "target": "contract",
+   "raw_chars": 798,
+   "compact_chars": 559,
+   "raw_tokens": 293,
+   "compact_tokens": 173,
+   "ratio": 1.69,
+   "tokens_predicted": 307
+  },
+  {
+   "id": "P2-149",
+   "target": "contract",
+   "raw_chars": 630,
+   "compact_chars": 487,
+   "raw_tokens": 260,
+   "compact_tokens": 164,
+   "ratio": 1.59,
+   "tokens_predicted": 266
+  },
+  {
+   "id": "P2-151",
+   "target": "contract",
+   "raw_chars": 574,
+   "compact_chars": 425,
+   "raw_tokens": 247,
+   "compact_tokens": 149,
+   "ratio": 1.66,
+   "tokens_predicted": 257
+  },
+  {
+   "id": "P2-154",
+   "target": "contract",
+   "raw_chars": 674,
+   "compact_chars": 527,
+   "raw_tokens": 265,
+   "compact_tokens": 168,
+   "ratio": 1.58,
+   "tokens_predicted": 276
+  },
+  {
+   "id": "P2-155",
+   "target": "contract",
+   "raw_chars": 750,
+   "compact_chars": 579,
+   "raw_tokens": 316,
+   "compact_tokens": 209,
+   "ratio": 1.51,
+   "tokens_predicted": 318
+  },
+  {
+   "id": "P2-159",
+   "target": "contract",
+   "raw_chars": 765,
+   "compact_chars": 590,
+   "raw_tokens": 287,
+   "compact_tokens": 173,
+   "ratio": 1.66,
+   "tokens_predicted": 308
+  },
+  {
+   "id": "P2-162",
+   "target": "contract",
+   "raw_chars": 587,
+   "compact_chars": 434,
+   "raw_tokens": 252,
+   "compact_tokens": 148,
+   "ratio": 1.7,
+   "tokens_predicted": 263
+  },
+  {
+   "id": "P2-165",
+   "target": "contract",
+   "raw_chars": 754,
+   "compact_chars": 527,
+   "raw_tokens": 307,
+   "compact_tokens": 177,
+   "ratio": 1.73,
+   "tokens_predicted": 317
+  },
+  {
+   "id": "P2-168",
+   "target": "contract",
+   "raw_chars": 644,
+   "compact_chars": 485,
+   "raw_tokens": 274,
+   "compact_tokens": 166,
+   "ratio": 1.65,
+   "tokens_predicted": 283
+  },
+  {
+   "id": "P2-169",
+   "target": "contract",
+   "raw_chars": 621,
+   "compact_chars": 478,
+   "raw_tokens": 264,
+   "compact_tokens": 168,
+   "ratio": 1.57,
+   "tokens_predicted": 270
+  },
+  {
+   "id": "P2-172",
+   "target": "contract",
+   "raw_chars": 694,
+   "compact_chars": 492,
+   "raw_tokens": 268,
+   "compact_tokens": 149,
+   "ratio": 1.8,
+   "tokens_predicted": 276
+  },
+  {
+   "id": "P2-175",
+   "target": "contract",
+   "raw_chars": 686,
+   "compact_chars": 539,
+   "raw_tokens": 264,
+   "compact_tokens": 165,
+   "ratio": 1.6,
+   "tokens_predicted": 273
+  },
+  {
+   "id": "P2-176",
+   "target": "contract",
+   "raw_chars": 703,
+   "compact_chars": 509,
+   "raw_tokens": 270,
+   "compact_tokens": 158,
+   "ratio": 1.71,
+   "tokens_predicted": 280
+  },
+  {
+   "id": "P2-177",
+   "target": "contract",
+   "raw_chars": 656,
+   "compact_chars": 509,
+   "raw_tokens": 262,
+   "compact_tokens": 163,
+   "ratio": 1.61,
+   "tokens_predicted": 269
+  },
+  {
+   "id": "P2-179",
+   "target": "contract",
+   "raw_chars": 728,
+   "compact_chars": 559,
+   "raw_tokens": 280,
+   "compact_tokens": 181,
+   "ratio": 1.55,
+   "tokens_predicted": 291
+  },
+  {
+   "id": "P2-180",
+   "target": "contract",
+   "raw_chars": 742,
+   "compact_chars": 577,
+   "raw_tokens": 293,
+   "compact_tokens": 184,
+   "ratio": 1.59,
+   "tokens_predicted": 305
+  },
+  {
+   "id": "P2-181",
+   "target": "contract",
+   "raw_chars": 752,
+   "compact_chars": 554,
+   "raw_tokens": 306,
+   "compact_tokens": 181,
+   "ratio": 1.69,
+   "tokens_predicted": 316
+  },
+  {
+   "id": "P2-182",
+   "target": "contract",
+   "raw_chars": 592,
+   "compact_chars": 445,
+   "raw_tokens": 240,
+   "compact_tokens": 140,
+   "ratio": 1.71,
+   "tokens_predicted": 249
+  },
+  {
+   "id": "P2-184",
+   "target": "contract",
+   "raw_chars": 688,
+   "compact_chars": 523,
+   "raw_tokens": 270,
+   "compact_tokens": 159,
+   "ratio": 1.7,
+   "tokens_predicted": 280
+  },
+  {
+   "id": "P2-185",
+   "target": "contract",
+   "raw_chars": 745,
+   "compact_chars": 541,
+   "raw_tokens": 297,
+   "compact_tokens": 175,
+   "ratio": 1.7,
+   "tokens_predicted": 307
+  },
+  {
+   "id": "P2-190",
+   "target": "contract",
+   "raw_chars": 618,
+   "compact_chars": 475,
+   "raw_tokens": 252,
+   "compact_tokens": 157,
+   "ratio": 1.61,
+   "tokens_predicted": 258
+  },
+  {
+   "id": "P2-195",
+   "target": "contract",
+   "raw_chars": 687,
+   "compact_chars": 482,
+   "raw_tokens": 279,
+   "compact_tokens": 162,
+   "ratio": 1.72,
+   "tokens_predicted": 291
+  },
+  {
+   "id": "P2-198",
+   "target": "contract",
+   "raw_chars": 719,
+   "compact_chars": 554,
+   "raw_tokens": 286,
+   "compact_tokens": 175,
+   "ratio": 1.63,
+   "tokens_predicted": 296
+  }
+ ]
+}

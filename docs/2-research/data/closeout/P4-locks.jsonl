@@ -1,0 +1,8 @@
+{"probe":"fsync","phase":"env","label":"ext4-loop","dir":"/mnt/p4-ext4","kernel":"7.0.0-44-generic","machine":"aarch64","uid":501}
+{"probe":"fsync","phase":"locks","test":"flock_same_process_second_fd","first_rc":0,"first_errno":0,"second_rc":-1,"second_errno":11,"second_err":"EAGAIN"}
+{"probe":"fsync","phase":"locks","test":"fcntl_same_process_second_fd","first_rc":0,"first_errno":0,"second_rc":0,"second_errno":0,"second_err":"OK"}
+{"probe":"fsync","phase":"locks","test":"flock_then_fcntl_same_fd","fcntl_rc":0,"fcntl_errno":0,"fcntl_err":"OK"}
+{"probe":"fsync","phase":"locks","test":"flock_child_vs_parent","rc":-1,"errno":11,"err":"EAGAIN"}
+{"probe":"fsync","phase":"env","label":"xfs-loop","dir":"/mnt/p4-xfs","kernel":"7.0.0-44-generic","machine":"aarch64","uid":501}
+{"probe":"fsync","phase":"env","label":"nfs4-loopback","dir":"/mnt/p4-nfs","kernel":"7.0.0-44-generic","machine":"aarch64","uid":0}
+{"probe":"fsync","phase":"env","label":"tmpfs","dir":"/tmp/p4-lk","kernel":"7.0.0-44-generic","machine":"aarch64","uid":501}

@@ -1,0 +1,54 @@
+{
+ "note": "*modeled*: primary series valid count + primary truncation count x completion rate of the cap-768 stratified subset (every k-th truncated prompt). Assumes the subset is representative of the truncated set.",
+ "intentframe_0.8B": {
+  "label": "0.8B IntentFrame cap 224 -> 768",
+  "n": 200,
+  "valid_at_primary_cap": 23,
+  "truncated_at_primary_cap": 178,
+  "subset_n": 40,
+  "subset_completed_valid": 28,
+  "subset_valid_rate": 0.7,
+  "modeled_valid_at_768": 147.6,
+  "modeled_valid_pct_at_768": 73.8,
+  "modeled_truncated_pct_at_768": 26.2
+ },
+ "contract_0.8B": {
+  "label": "0.8B Contract cap 320 -> 768",
+  "n": 200,
+  "valid_at_primary_cap": 84,
+  "truncated_at_primary_cap": 117,
+  "subset_n": 39,
+  "subset_completed_valid": 29,
+  "subset_valid_rate": 0.744,
+  "modeled_valid_at_768": 171.0,
+  "modeled_valid_pct_at_768": 85.5,
+  "modeled_truncated_pct_at_768": 14.5
+ },
+ "intentframe_2B": {
+  "label": "2B IntentFrame cap 224 -> 768",
+  "n": 200,
+  "valid_at_primary_cap": 28,
+  "truncated_at_primary_cap": 172,
+  "subset_n": 40,
+  "subset_completed_valid": 38,
+  "subset_valid_rate": 0.95,
+  "modeled_valid_at_768": 191.4,
+  "modeled_valid_pct_at_768": 95.7,
+  "modeled_truncated_pct_at_768": 4.3
+ },
+ "if_sub": {
+  "n": 40,
+  "exact": 0,
+  "exact_pct": 0.0
+ },
+ "c_sub": {
+  "n": 39,
+  "exact": 7,
+  "exact_pct": 17.9
+ },
+ "2b_sub": {
+  "n": 40,
+  "exact": 1,
+  "exact_pct": 2.5
+ }
+}

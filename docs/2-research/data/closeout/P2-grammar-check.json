@@ -1,0 +1,41 @@
+{
+ "date": "2026-12-22",
+ "llama_cpp": "1.2.0 build b13368 commit 7b923e60a (Homebrew, /opt/homebrew/bin)",
+ "converter": "/Users/mds/.hermes/cache/scratch/codex-research-R2/gbnf_driver (c++ driver linked to libllama-common, headers at 7b923e60a; same driver as R2 \u00a71)",
+ "regeneration": [
+  {
+   "schema": "R2-schema-intentframe.json",
+   "schema_sha256": "2baa2893348321e0feccab5454faca4315c348b5ae7f2c39af9f73516a583b75",
+   "regen_sha256": "dec9b98c732afe34d84be53c84b0d74fe04e7ba8ba9491740968c9613b3165f1",
+   "committed_gbnf": "R2-intentframe.gbnf",
+   "committed_sha256": "dec9b98c732afe34d84be53c84b0d74fe04e7ba8ba9491740968c9613b3165f1",
+   "identical": true,
+   "driver_stderr": "OK bytes=3721 lines=52 rules=52 us=835"
+  },
+  {
+   "schema": "R2-schema-contract.json",
+   "schema_sha256": "e1be9aaf278807afc95c9067ceeebdb1ac880476cfe2ab86a11d474de455bedd",
+   "regen_sha256": "4d774005b787c767e1a4706d170492c784aad1d5d9c4abf5ed8251ff3b3183dd",
+   "committed_gbnf": "R2-contract.gbnf",
+   "committed_sha256": "4d774005b787c767e1a4706d170492c784aad1d5d9c4abf5ed8251ff3b3183dd",
+   "identical": true,
+   "driver_stderr": "OK bytes=51961 lines=600 rules=600 us=2426"
+  }
+ ],
+ "conclusion": "committed .gbnf files are byte-identical to a fresh conversion of R2-schema-*.json on this build; no staleness, no regeneration needed (regen files kept as evidence).",
+ "models": {
+  "0.8B": {
+   "path": "/Users/mds/.hermes/cache/scratch/codex-research-R1/models/Qwen3.5-0.8B-Q4_K_M.gguf",
+   "bytes": 532517120,
+   "sha256": "bd258782e35f7f458f8aced1adc053e6e92e89bc735ba3be89d38a06121dc517"
+  },
+  "2B": {
+   "path": "/Users/mds/.hermes/cache/scratch/codex-research-R1/models/Qwen3.5-2B-Q4_K_M.gguf",
+   "bytes": 1280835840,
+   "sha256": "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223"
+  }
+ },
+ "server_flags": "llama-server -c 2048 -t 4 -np 1 --port 8087|8088 --host 127.0.0.1 --seed 42 -ngl 99",
+ "n_gpu_layers": 99,
+ "backend": "Metal (llama-bench reports BLAS,MTL; -ngl 99 56.8 t/s vs -ngl 0 27.0 t/s tg32 for 0.8B on this host while under sibling load)"
+}

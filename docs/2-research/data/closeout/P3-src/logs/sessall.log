@@ -1,0 +1,19 @@
+== bge-small-fp32-default exit=0
+{'rss_base_mib': 49.2, 'load_s': 0.133, 'rss_afterload_mib': 239.1, 'run1_s': 0.141, 'rss_after_run1_mib': 271.8, 'run2_s': 0.125, 'rss_after_run2_mib': 272.8, 'ru_maxrss_mib': 272.8, 'error': None}
+== bge-small-int8-default exit=0
+{'rss_base_mib': 49.1, 'load_s': 0.053, 'rss_afterload_mib': 112.4, 'run1_s': 0.07, 'rss_after_run1_mib': 153.3, 'run2_s': 0.068, 'rss_after_run2_mib': 190.8, 'ru_maxrss_mib': 190.8, 'error': None}
+== bge-small-int8-noarena-noprepack exit=0
+{'rss_base_mib': 49.1, 'load_s': 0.041, 'rss_afterload_mib': 112.2, 'run1_s': 0.076, 'rss_after_run1_mib': 149.5, 'run2_s': 0.072, 'rss_after_run2_mib': 185.0, 'ru_maxrss_mib': 185.0, 'error': None}
+== rerank-int8-default exit=0
+{'rss_base_mib': 49.2, 'load_s': 0.504, 'rss_afterload_mib': 1299.5, 'run1_s': 0.842, 'rss_after_run1_mib': 1329.2, 'run2_s': 0.784, 'rss_after_run2_mib': 1329.2, 'ru_maxrss_mib': 1329.2, 'error': None}
+== rerank-int8-noarena-noprepack exit=0
+{'rss_base_mib': 49.3, 'load_s': 0.266, 'rss_afterload_mib': 1206.9, 'run1_s': 0.89, 'rss_after_run1_mib': 1298.6, 'run2_s': 0.951, 'rss_after_run2_mib': 1298.6, 'ru_maxrss_mib': 1298.6, 'error': None}
+== rerank-fp32-default exit=0
+{'rss_base_mib': 49.2, 'load_s': 3.064, 'rss_afterload_mib': 1224.8, 'run1_s': 2.381, 'rss_after_run1_mib': 1338.4, 'run2_s': 2.539, 'rss_after_run2_mib': 1421.3, 'ru_maxrss_mib': 1421.3, 'error': None}
+== eg2-q8-default exit=0
+{'rss_base_mib': 49.2, 'load_s': 0.047, 'rss_afterload_mib': 65.9, 'run1_s': 1.044, 'rss_after_run1_mib': 377.1, 'run2_s': 0.77, 'rss_after_run2_mib': 486.5, 'ru_maxrss_mib': 486.5, 'error': None}
+== eg2-q8-noarena-noprepack exit=0
+{'rss_base_mib': 49.1, 'load_s': 0.078, 'rss_afterload_mib': 65.8, 'run1_s': 0.739, 'rss_after_run1_mib': 404.0, 'run2_s': 0.789, 'rss_after_run2_mib': 511.1, 'ru_maxrss_mib': 511.1, 'error': None}
+== qwen3-int8-default exit=0
+{'rss_base_mib': 49.1, 'load_s': 0.534, 'rss_afterload_mib': 967.1, 'run1_s': 0.736, 'rss_after_run1_mib': 1003.8, 'run2_s': 0.784, 'rss_after_run2_mib': 1031.9, 'ru_maxrss_mib': 1031.9, 'error': None}
+SESSDONE

@@ -367,3 +367,75 @@ skillveris, etc.); DeepWiki mirrors of llama.cpp docs. UNVERIFIED where they sta
 | roadmap 20-17 | exit adds: fixture corpus converts with zero warnings; CPU tax re-measured on an idle host; name `llama-completion`/server binaries |
 | roadmap 20-18 | deliverable "prompt templates and grammar for the LLM path" → name the 52-rule IntentFrame grammar |
 | register | R-IMPL-2 row: measured, this report; no new requirement id needed |
+
+---
+
+## 13. Close-out probe update — P1 and P2 (2026-12-22)
+
+Two blocked sub-probes were reopened after `cmake` was installed; they change **two** of this
+report's claims and add the census it lacked. Evidence: `data/closeout/P1-static-llama-cpp-2.md`,
+`data/closeout/P2-200prompt.md`; P2's dataset and per-prompt data in `data/closeout/P2-*`.
+
+### 13.1 The CPU tax is real and lives in the sampler (P1) — corrects §1 and §5.4
+
+The earlier "no measurable per-token overhead" was an artifact: it was read off `llama-cli`'s
+`eval time` counter, which does not include grammar masking. Sampling time does. Paired medians,
+n=200, 4 threads, ctx 4096, temp 0, 600-rule grammar, vocab 248,320, Metal `-ngl 999` (CPU
+`-ngl 0` in brackets):
+
+| Model | sampling no-grammar → grammar (ms/tok) | **sampler delta** | eval-time delta |
+|---|---|---|---|
+| 0.8B | 0.55 → 5.04 | **+4.5** (+5.9 CPU) | none |
+| 2B | 0.41 → 2.74 | **+2.3** (+2.1 CPU) | none |
+| 4B | 0.43 → 5.76 | **+5.3** (+4.9 CPU) | none |
+
+Paired sampling delta was positive in **18/18** run pairs (pass 2) and 15/15 (pass 1), ranging
++2.06 to +9.05 ms/token. Sign: high confidence. Magnitude: moderate — the host was not idle
+(sibling probes, swap 6.7–14.6 GB, load 2.85–10.09 recorded per run), so absolute numbers are
+contended; the *location* of the cost is not. Consequence for the spec: the grammar tax is a
+sampler cost proportional to grammar size and vocabulary, not an eval cost; a "cost-free
+constraint" claim is withdrawn and §30.5's "constraints cost little" needs the sampler term.
+The crate build (`llama-cpp-2`, P1-A) accepts the 600-rule grammar and compiles it in 5.4–8.1 ms.
+
+### 13.2 The 200-prompt census: the 20-17 gate is not met at 0.8B (P2) — revises the §1 decision
+
+Pre-registered design (P2): 200 NL prompts, 16 templates × 8 slots, gold per prompt, greedy T=0,
+seed 42, no-think template, Metal. Results (Qwen3.5 Q4_K_M):
+
+| Metric | IntentFrame 0.8B (cap 224) | Contract 0.8B (cap 320) | IntentFrame 2B (cap 224) |
+|---|---|---|---|
+| schema-valid **and** non-empty | **11.5 %** (23/200) | **42.0 %** (84/200) | 13.5 % (27/200) |
+| truncated (`finish=length`) | **89.0 %** | **58.5 %** | 86.0 % |
+| invalid / empty / `{}` | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 |
+| exact match | 0.0 % | 7.0 % | 0.0 % |
+| latency median | 4.24 s | 5.46 s | 9.98 s |
+| modelled valid at cap 768 (from a 40-prompt stratified subset, measured) | 73.8 % (70 % measured subset) | 85.5 % (74.4 % subset) | **95.7 %** (95 % subset) |
+
+Reading: with the grammar on, **every** output is grammatical — there were no invalid parses, no
+empties, no `{}` — and the failure is **truncation**: the 0.8B does not close the JSON, it fills
+the grammar's own array maxima (`maxItems` 8 objects × 16 candidates) and loops
+(`sequence→do`) until `max_tokens`. `Contract` beats `IntentFrame` at fixed caps only because its
+cap is larger; at equal headroom the ranking is by verbosity, not by grammar difficulty. The token
+overhead of the pretty-printed grammar is **1.89×** (IntentFrame) and **1.66×** (Contract) against
+the same JSON compacted.
+
+Per-field accuracy on the valid outputs is low where the field is not structurally coerced:
+IntentFrame `source` 0 % (all 24 valid frames put `role:"destination"`, none `objects`),
+`constraints` 0 % (never emitted), span exact 0/24; Contract `mode` 82.1 %, `source` 28.6 %,
+`destination` 48.6 %, `pattern` 34.5 %, `limit` 0/14, `annotations` used in 81/84 (the model
+hides uncertainty in a free field).
+
+**What this changes.**
+1. The §1 recommendation stands in direction — the model should emit a *small* frame and the
+   engine lower — but the frame as drafted is still too large for 0.8B: 11.5 % valid is not a
+   gate at any confidence. The gap is the grammar's bounds and its serialisation, not the concept.
+   A gate-chase probe (P8, running) tests compact whitespace + `maxItems` 2–4 + a flat frame
+   shape; its result, not this paragraph, decides the exact cap and bound.
+2. `2B` should be the default NL model for the frame path (95.7 % modelled at cap 768), with 0.8B
+   reserved for slimmer tiers; and `Contract` stays a code-side ADT.
+3. The 20-17 exit "≥ 99 % of 200" is **not met** by any target at any tested cap; the spec's
+   exit needs the cap, the bound and the model class named, or the gate restated (e.g. on a bounded
+   frame design, or as "valid ∧ non-empty at a schema-declared token budget").
+4. `§4/§5` "empty-but-valid passes a schema check" is a hypothesis not observed: the grammar made
+   empties impossible (0/200); the real degenerate class is **truncated-valid-so-far**.
+

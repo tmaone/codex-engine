@@ -1,0 +1,22 @@
+{"meta": {"target": "contract", "model": "Qwen3.5-0.8B-Q4_K_M", "n_predict": 320, "temperature": 0.0, "seed": 42, "grammar": "/Users/mds/codex-engine/docs/2-research/data/R2-contract.gbnf", "grammar_bytes": 51961, "schema": "/Users/mds/codex-engine/docs/2-research/data/R2-schema-contract.json", "template": "<|im_start|>system\n{system}<|im_end|>\n<|im_start|>user\n{user}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n", "system": "You convert a file-operation request into one Contract execution plan as a JSON object. Emit only the JSON. Fields: id (uuidv7 string); from (user|agent|session|cron|tui|mcp); nodes (array of at most 2 execution nodes, each with id, kind and that kind's required parameters, e.g. cell needs path, tool needs bin and argv, report needs format, assert needs check); mode (dry-run|check|apply); optional verbosity, priority, deadline, wait, report, rollback, postconditions, satisfiable, secrets, annotations. Never repeat a node.", "started": "2026-12-22T21:18:30", "loadavg_start": [4.39794921875, 5.7802734375, 4.77734375]}}
+contract 10 done; last=P2-010 valid=True stop=eos ms=6886.3
+contract 20 done; last=P2-020 valid=False stop=length ms=9862.6
+contract 30 done; last=P2-030 valid=True stop=eos ms=4727.2
+contract 40 done; last=P2-040 valid=False stop=length ms=7468.6
+contract 50 done; last=P2-050 valid=False stop=length ms=6382.1
+contract 60 done; last=P2-060 valid=False stop=length ms=6294.5
+contract 70 done; last=P2-070 valid=True stop=eos ms=4660.0
+contract 80 done; last=P2-080 valid=False stop=length ms=5362.7
+contract 90 done; last=P2-090 valid=True stop=eos ms=6297.5
+contract 100 done; last=P2-100 valid=False stop=length ms=5495.9
+contract 110 done; last=P2-110 valid=False stop=length ms=5063.4
+contract 120 done; last=P2-120 valid=True stop=eos ms=5032.3
+contract 130 done; last=P2-130 valid=True stop=length ms=5001.6
+contract 140 done; last=P2-140 valid=False stop=length ms=5682.5
+contract 150 done; last=P2-150 valid=False stop=length ms=5639.2
+contract 160 done; last=P2-160 valid=False stop=length ms=5224.9
+contract 170 done; last=P2-170 valid=False stop=length ms=5635.0
+contract 180 done; last=P2-180 valid=True stop=eos ms=5176.3
+contract 190 done; last=P2-190 valid=True stop=eos ms=4340.9
+contract 200 done; last=P2-200 valid=False stop=length ms=5434.5
+{"done": "contract", "loadavg_end": [1.72314453125, 2.90478515625, 3.9033203125], "finished": "2026-12-22T21:37:54"}

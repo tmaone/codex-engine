@@ -1,0 +1,52 @@
+# P4 close-out probe environment (recorded 2026-12-22, host macOS 27.3.0 arm64, Apple M1, 8 cores, 16 GB)
+host: Darwin server.monads.io 27.3.0 arm64, macOS 27.3.1 (26C91 per 2-R11)
+tools: colima 0.10.3, docker 29.10.2, limactl 2.3.1 (vz driver), Docker context colima
+
+## Path 1 (worked, already running): colima VM
+colima status: colima is running using macOS Virtualization.Framework; mountType virtiofs; runtime docker
+  (a colima VM was already running when this probe started at 17:16, pid 1553; `colima start` returned
+   "already running, ignoring" - so the requested --cpu 2 --memory 4 --disk 30 was not applied; the live
+   VM has 4 vCPU / 8 GB / 19 GB root)
+guest: Ubuntu 24.04.5 LTS, kernel 6.8.0-155-generic aarch64, systemd 255 (255.4-1ubuntu8.19), 4 vCPU, 7923 MB
+host-visible mounts: /Users/mds not mounted in the guest (only /Volumes/docker virtiofs); files copied via `colima ssh` stdin
+docker images pulled: ubuntu:26.04 sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd arm64
+                      alpine:3.24  sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf arm64
+
+## Path 1b (lima Ubuntu 26.04 VM - the matrix's named Linux target), primary environment for the cells
+limactl create --name=p4-u2604 --tty=false --cpus=2 --memory=2 --disk=15 template:ubuntu-26.04
+image: https://cloud-images.ubuntu.com/releases/resolute/release-20261129/ubuntu-26.04-server-cloudimg-arm64.img
+guest: Ubuntu 26.04.1 LTS, kernel 7.0.0-44-generic aarch64, systemd 259 (259.9-0ubuntu0.1), 2 vCPU, 1950 MB
+root fs: /dev/vda1 ext4 rw,relatime,discard,errors=remount-ro,commit=30 (block size 4096, reserved 5%)
+page size: 4096 (getconf PAGESIZE)
+packages installed in guest: xfsprogs, nfs-kernel-server, gcc, make, util-linux, e2fsprogs (gcc 15, mke2fs 1.47.2, mkfs.xfs 6.18.0)
+loop mounts: losetup --direct-io=on on 1 GB sparse files, ext4 (mkfs.ext4 -b 4096, has_journal, 64bit, orphan_file,
+  reserved blocks 13107) and xfs (mkfs.xfs default: reflink=1, crc=1, sectsz=512, agcount=4, inode64), mount -o noatime
+NFS: nfs-kernel-server on the same VM, export "/srv/nfs/p4 127.0.0.1(rw,sync,no_subtree_check,no_root_squash,fsid=0,insecure)",
+  client mount -t nfs4 -o vers=4.1,proto=tcp 127.0.0.1:/ (mount options: rsize=262144,wsize=262144,hard,sec=sys,local_lock=none)
+  (a vers=4.2 mount attempt failed "access denied by server" before `exportfs -ra`; 4.1 succeeded after it)
+dm: dm-flakey module present (/lib/modules/7.0.0-44-generic/kernel/drivers/md/dm-flakey.ko.zst); dm_mod loaded;
+  512 MB fallocate'd image -> losetup --direct-io=on -> mkfs.ext4 -> dmsetup flakey table -> mount
+cgroup: /sys/fs/cgroup cgroup2fs; root controllers cpuset cpu io memory hugetlb pids rdma misc dmem
+block devices: virtio-blk vda and loop devices report logical_block_size=512 and
+  /sys/block/<dev>/queue/atomic_write_max_bytes=0, atomic_write_unit_min_bytes/atomic_write_unit_max_bytes 0
+  -> no device atomic-write limits; statx has no STATX_WRITE_ATOMIC, RWF_ATOMIC returns EOPNOTSUPP
+
+## Path 1c (lima Alpine VM)
+limactl create --name=p4-alpine --tty=false --cpus=1 --memory=1 --disk=8 template:alpine-3.24
+guest: Alpine Linux 3.24.4, kernel 6.18.60-0-virt aarch64, OpenRC 0.63.2, BusyBox 1.37.0, musl 1.2.6-r3,
+  apk-tools 3.0.9-r0, gcc (Alpine 15.2.0) 15.2.0 installed via `apk add --no-cache gcc musl-dev`
+  probes built against musl and run natively (/tmp/p4/p4_peer, /tmp/p4/p4_inotify)
+
+## Rebuild / rerun
+  cc -O2 -o p4_peer p4_peer.c ; cc -O2 -o p4_inotify p4_inotify.c
+  cc -O2 -o p4_statvfs p4_statvfs.c ; cc -O2 -o p4_fsync p4_fsync.c ; cc -O2 -o p4_commit p4_commit.c
+  p4_peer                                  # JSON lines: peer credentials on socketpair/accepted/dgram
+  p4_inotify ops|filewatch|overflow|cost|watchlimit <basedir> [n]
+  p4_statvfs <path>...                     # statvfs + statfs + statx(WRITE_ATOMIC)
+  p4_fsync <dir> <label> [locks]           # sync matrix, FICLONE, RWF_ATOMIC, commit sequence, locks
+  bash p4_flakey.sh errw|prepB|prepC       # dm-flakey harness (root); prep* then hard-stop the VM
+  bash p4_flakey_check.sh                  # after reboot: mount the image directly and read back
+
+## Hardware caveat
+All fsync/commit numbers are taken in a VM whose block device is virtio-blk on an Apple-SSD-hosted sparse
+image, with the filesystem on a loop device (--direct-io=on). They are VM-relative, not bare-metal NVMe.

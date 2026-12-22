@@ -1,0 +1,21 @@
+{
+ "model": "qwen3emb/model_int8.onnx",
+ "provider": "cpu",
+ "batch": 1,
+ "seq": 512,
+ "kind": "embed",
+ "rss_base_mib": 49.1,
+ "arena": 1,
+ "prepack": 1,
+ "opt": "all",
+ "load_s": 0.534,
+ "session_providers": [
+  "CPUExecutionProvider"
+ ],
+ "rss_afterload_mib": 967.1,
+ "run1_s": 0.736,
+ "rss_after_run1_mib": 1003.8,
+ "run2_s": 0.784,
+ "rss_after_run2_mib": 1031.9,
+ "ru_maxrss_mib": 1031.9
+}

@@ -222,3 +222,48 @@ The soft tiers survive measurement on the M1 with one structural correction (the
 | roadmap §4 | mark the arithmetic superseded; adopt `data/R1-probe.json` numbers; note KV 12/12/32 KiB per token |
 | roadmap rounds 20-17 exit criterion | add the three blocked probes (x86_64 host, `ort` embedder, reranker RSS) as named blockers |
 | roadmap risk row "soft tiers exceeded on 8 GB machines" | keep; add that `max`@8K is 4.5–5.1 GB and must degrade on 8 GB, and that `max`-as-default is memory-feasible only on ≥16 GB at 8K |
+
+---
+
+## 13. Close-out probe update — P3 (ORT embedder/reranker RSS, 2026-12-22)
+
+The two blocked RSS points are measured (`data/closeout/P3-ort-embeddings.md`, `P3-probe.json`;
+onnxruntime 1.32.0 CPU EP, 4 threads, 4 GiB of weights in scratch).
+
+| Model (file, licence) | after load | steady median | peak | 1 inference |
+|---|---|---|---|---|
+| bge-small-en-v1.5 fp32 (133 MB, MIT) | 251 | 484 | 484 | 12 ms / 181 ms (32 / 512 tok) |
+| bge-small-en-v1.5 int8 (34 MB, MIT) | 136 | 442 | 442 | 5.4 ms / 88 ms |
+| EmbeddingGemma-2 Q8 (314 MB, Apache-2.0) | 467 → 1,062 after 1st run | 1,484 | 1,484 | 250 ms / 1,186 ms |
+| Qwen3-Embedding-0.6B int8 (614 MB, Apache-2.0) | 1,091 | 1,913 | 1,913 | 54 ms / 1,575 ms |
+| bge-reranker-v2-m3 int8 (570 MB, Apache-2.0) | 1,679 | 1,689 | 1,696 | 933 ms per 10 cands |
+| bge-reranker-v2-m3 fp32 (2.27 GB, Apache-2.0) | 1,592 | 1,785 | 1,785 | 2,521 ms per 10 cands |
+
+Tokenizer alone: 35 MiB (30k vocab) vs **353 / 382 / 150 MiB** for the 250k / 262k / 152k-vocab
+tokenizers the LLMs use — the spec's "tokenizer 0.05 GB" is right only for the small vocabularies.
+
+**Consequences (measured components; sums modeled on §5's LLM numbers).**
+- `standard` holds **only at its ceiling** and only with a *small int8* embedder (bge-small int8
+  after load 136 MiB): 2B@8K 2.27 → **2.19** (after load) / **2.51** (peak, at the 2.5 bound).
+  With EmbeddingGemma-2 Q8 it is **3.60 GB** and fails.
+- `max` (4–5 GB) **does not hold** with the 4B@8K plus EmbeddingGemma-2 Q8 plus the int8
+  reranker as composed: **7.07 GB** (LLM 3.15 + eg2 1.56 + reranker 1.78 + rest). It holds only
+  at **4.20 GB** (4B@8K, small embedder, reranker off), **4.28 GB** (2B@8K, small embedder,
+  reranker on), or 4.47 GB (4B@16K, small embedder, no reranker).
+- The reranker is charged 0.60 GB in Annex I.6 but measures **1.70 GB** peak (2.8×); the embedder
+  0.22 vs 0.46 peak (2.1×); EmbeddingGemma-2 0.77 vs 1.49 (1.9×). The measured ORT embedder is
+  also *larger* than the llama.cpp one (eg2 Q8: 1,484 MiB ORT peak vs 774 MiB `llama-embedding`
+  peak, 200 steady).
+- **CoreML EP** is available and opt-in; for bge-small fp32 it is slower than CPU (253 ms vs 181
+  ms per 512-token doc; `ALL` 334.7, `CPUOnly` 253.8, `CPUAndGPU` 270.1), for the int8 reranker it
+  is catastrophic (52.5 s per rerank, peak 5.1 GB), and EmbeddingGemma-2 / Qwen3-Embedding
+  **fail** under CoreML (`coreml_execution_provider.cc:226` rejects zero-element inputs). ORT has
+  no MPS EP in this wheel; CoreML is the only Apple-GPU path and it loses here.
+- Node partition under CoreML is partial (bge-small 74 CoreML / 222–347 CPU nodes), and the RSS
+  blow-up is per-shape compilation (615 MiB after load → 4.2 GB warm → 5.9 GB peak).
+
+**What this changes**: §30.6's tier compositions need a measured embedder, reranker and tokenizer
+term; `standard` requires the small int8 embedder; `max` either raises its bound to ~7 GB or ships
+as the 2B composition with a small embedder; the reranker stays lazy; CoreML is not the embedder
+default on this host (CPU EP wins on latency and RSS).
+

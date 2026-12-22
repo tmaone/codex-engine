@@ -1,0 +1,75 @@
+{
+ "probe": "P2",
+ "title": "200-prompt schema-validity: Qwen3.5-0.8B (and 2B) under IntentFrame vs Contract GBNF grammars",
+ "date": "2026-12-22",
+ "host": "macOS 27.3.1 arm64, Apple M1, 16 GB; shared with sibling close-out probes",
+ "llama_cpp": {
+  "version": "1.2.0 (build 13368, commit 7b923e60a)",
+  "binary": "/opt/homebrew/bin/llama-server",
+  "flags": "-m <gguf> -c 2048 -t 4 -np 1 --port 8087|8088 --host 127.0.0.1 --seed 42 -ngl 99",
+  "n_gpu_layers": 99,
+  "backend": "Metal (llama-bench: BLAS,MTL; 0.8B tg32 56.8 t/s with -ngl 99 vs 27.0 t/s with -ngl 0 on this host during the run)",
+  "gpu_note": "the 0.8B and 2B servers ran one at a time except 21:38-22:00 when both were active (2B full-200 run overlapped the 0.8B cap-768 subsets)"
+ },
+ "models": {
+  "0.8B": {"name": "Qwen3.5-0.8B Q4_K_M", "path": "/Users/mds/.hermes/cache/scratch/codex-research-R1/models/Qwen3.5-0.8B-Q4_K_M.gguf", "bytes": 532517120},
+  "2B": {"name": "Qwen3.5-2B Q4_K_M", "path": "/Users/mds/.hermes/cache/scratch/codex-research-R1/models/Qwen3.5-2B-Q4_K_M.gguf", "bytes": 1280835840}
+ },
+ "sampling": {"temperature": 0.0, "top_k": 1, "seed": 42, "cache_prompt": false, "n_predict": {"intentframe": 224, "contract": 320, "cap768_subset": 768}},
+ "chat_template": "<|im_start|>system\\n{system}<|im_end|>\\n<|im_start|>user\\n{user}<|im_end|>\\n<|im_start|>assistant\\n<think>\\n\\n</think>\\n\\n",
+ "no_think": "rendered manually to match /apply-template with chat_template_kwargs {enable_thinking:false}; the model's own jinja template closes the think block before the assistant turn — verified byte-identical to /apply-template output. Full template in P2-src/chat_template.jinja.",
+ "system_prompts": {
+  "intentframe": "You convert a file-operation request into one IntentFrame JSON object. Emit only the JSON. Fields: goal (one of enumerate, move, copy, transform, import, trash, verify, install, unknown); objects (array of at most 4 items, each {role: objects|destination|constraints|success|fallback, span:{start,end}, literal, candidates}); destination ({span:{start,end}} or null); constraints (array of at most 1 item {key: by|chunk|format|since|until, value}); success; fallback; confidence (0..1). literal and candidates hold exact substrings of the request; span offsets are character offsets into the user request.",
+  "contract": "You convert a file-operation request into one Contract execution plan as a JSON object. Emit only the JSON. Fields: id (uuidv7 string); from (user|agent|session|cron|tui|mcp); nodes (array of at most 2 execution nodes, each with id, kind and that kind's required parameters, e.g. cell needs path, tool needs bin and argv, report needs format, assert needs check); mode (dry-run|check|apply); optional verbosity, priority, deadline, wait, report, rollback, postconditions, satisfiable, secrets, annotations. Never repeat a node."
+ },
+ "grammars": {
+  "intentframe": {"file": "docs/2-research/data/R2-intentframe.gbnf", "rules": 52, "bytes": 3721, "schema": "docs/2-research/data/R2-schema-intentframe.json"},
+  "contract": {"file": "docs/2-research/data/R2-contract.gbnf", "rules": 600, "bytes": 51961, "schema": "docs/2-research/data/R2-schema-contract.json"},
+  "staleness_check": "P2-grammar-check.json — both .gbnf regenerate byte-identically from the R2 schemas with the R2 converter driver"
+ },
+ "dataset": {
+  "file": "P2-dataset.jsonl", "generator": "P2-dataset.py", "seed": 20261222, "n": 200,
+  "templates": 16, "slots": ["intent", "source", "destination", "pattern", "mode", "ckey", "cvalue", "limit"],
+  "unique_prompts": 200
+ },
+ "validation": "P2-validate.py — JSON Schema subset validator covering every keyword in the two R2 schemas ($ref/$defs, type, required, properties, additionalProperties, enum, const, pattern, min/maxLength, min/maximum, min/maxItems, items, oneOf, anyOf, allOf, format date-time); unsupported keywords are recorded, none occurred",
+ "runs": [
+  {"out": "P2-0.8B-intentframe.jsonl", "target": "intentframe", "model": "0.8B", "n": 200, "n_predict": 224, "start": "2026-12-22T21:03:43", "end": "2026-12-22T21:18:30", "loadavg_1m_median": 6.25},
+  {"out": "P2-0.8B-contract.jsonl", "target": "contract", "model": "0.8B", "n": 200, "n_predict": 320, "start": "2026-12-22T21:18:30", "end": "2026-12-22T21:37:54", "loadavg_1m_median": 3.87},
+  {"out": "P2-0.8B-intentframe-cap768-subset.jsonl", "target": "intentframe", "model": "0.8B", "n": 40, "n_predict": 768, "selection": "every 4th prompt that truncated at cap 224", "loadavg_1m_median": 1.6},
+  {"out": "P2-0.8B-contract-cap768-subset.jsonl", "target": "contract", "model": "0.8B", "n": 39, "n_predict": 768, "selection": "every 3rd prompt that truncated at cap 320", "loadavg_1m_median": 1.87},
+  {"out": "P2-2B-intentframe.jsonl", "target": "intentframe", "model": "2B", "n": 200, "n_predict": 224, "start": "2026-12-22T21:38:10", "end": "2026-12-22T22:07:13", "loadavg_1m_median": 1.78, "note": "overlapped 0.8B cap-768 subset runs on the same GPU"},
+  {"out": "P2-2B-intentframe-cap768-subset.jsonl", "target": "intentframe", "model": "2B", "n": 40, "n_predict": 768, "selection": "every 4th prompt that truncated at cap 224 (2B run)", "loadavg_1m_median": 1.7}
+ ],
+ "commands": [
+  "python3 P2-dataset.py P2-dataset.jsonl",
+  "/Users/mds/.hermes/cache/scratch/codex-research-R2/gbnf_driver docs/2-research/data/R2-schema-intentframe.json > regen_if.gbnf  # byte-identical to R2-intentframe.gbnf",
+  "/Users/mds/.hermes/cache/scratch/codex-research-R2/gbnf_driver docs/2-research/data/R2-schema-contract.json > regen_c.gbnf  # byte-identical to R2-contract.gbnf",
+  "/opt/homebrew/bin/llama-server -m <0.8B>.gguf -c 2048 -t 4 -np 1 --port 8087 --host 127.0.0.1 --seed 42 -ngl 99",
+  "python3 P2-run.py --target intentframe --port 8087 --out P2-0.8B-intentframe.jsonl --n-predict 224",
+  "python3 P2-run.py --target contract --port 8087 --out P2-0.8B-contract.jsonl --n-predict 320",
+  "python3 P2-run.py --target intentframe --port 8087 --dataset P2-dataset-if-trunc40.jsonl --out P2-0.8B-intentframe-cap768-subset.jsonl --n-predict 768",
+  "python3 P2-run.py --target contract --port 8087 --dataset P2-dataset-contract-trunc40.jsonl --out P2-0.8B-contract-cap768-subset.jsonl --n-predict 768",
+  "python3 P2-run.py --target intentframe --port 8088 --out P2-2B-intentframe.jsonl --n-predict 224",
+  "python3 P2-run.py --target intentframe --port 8088 --dataset P2-dataset-2B-if-trunc40.jsonl --out P2-2B-intentframe-cap768-subset.jsonl --n-predict 768",
+  "python3 P2-aggregate.py <jsonl...> --out P2-aggregate-*.json",
+  "python3 P2-overhead.py P2-0.8B-intentframe.jsonl P2-0.8B-contract.jsonl > P2-overhead.json"
+ ],
+ "metric_definitions": {
+  "schema_valid": "json.loads ok AND P2-validate.validate(doc, R2-schema-*.json) returns []",
+  "non_empty_intentframe": "objects array has >=1 item with a non-empty literal or a non-empty candidates list (a bound slot)",
+  "non_empty_contract": "nodes array has >=1 node carrying any non-empty parameter besides id/kind (path, bin, argv, format, check, do, branches, ...)",
+  "truncation": "llama-server stop_type == 'limit' (finish_reason length)",
+  "exact_match": "schema_valid AND non_empty AND every scorable field of that target correct",
+  "scorable_fields": {"intentframe": ["intent", "source", "destination", "ckey", "cvalue", "pattern"], "contract": ["mode", "source", "destination", "pattern", "limit"]}
+ },
+ "artifacts": {
+  "findings": "docs/2-research/data/closeout/P2-200prompt.md",
+  "data": ["P2-dataset.jsonl", "P2-dataset-if-trunc40.jsonl", "P2-dataset-contract-trunc40.jsonl", "P2-dataset-2B-if-trunc40.jsonl",
+           "P2-0.8B-intentframe.jsonl", "P2-0.8B-contract.jsonl", "P2-0.8B-intentframe-cap768-subset.jsonl", "P2-0.8B-contract-cap768-subset.jsonl",
+           "P2-2B-intentframe.jsonl", "P2-2B-intentframe-cap768-subset.jsonl",
+           "P2-aggregate-0.8B.json", "P2-aggregate-0.8B-cap768.json", "P2-aggregate-2B.json", "P2-aggregate-2B-cap768.json",
+           "P2-cap-sensitivity.json", "P2-grammar-check.json", "P2-overhead.json", "P2-dataset-summary.json", "P2-probe.json"],
+  "src": "docs/2-research/data/closeout/P2-src/ (P2-dataset.py, P2-run.py, P2-validate.py, P2-aggregate.py, P2-overhead.py, gbnf_driver.cpp, chat_template.jinja, run logs)"
+ }
+}

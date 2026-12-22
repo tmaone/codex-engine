@@ -1,0 +1,27 @@
+== mounts
+ext4 /dev/loop0 rw,noatime
+xfs /dev/loop1 rw,noatime,inode64,logbufs=8,logbsize=32k,noquota
+== ls
+/mnt/p4-ext4:
+total 24
+drwxr-xr-x 3 mds  mds   4096 Dec 22 21:04 .
+drwxr-xr-x 5 root root  4096 Dec 22 21:04 ..
+drwx------ 2 root root 16384 Dec 22 21:04 lost+found
+
+/mnt/p4-xfs:
+total 4
+drwxr-xr-x 2 mds  mds     6 Dec 22 21:04 .
+drwxr-xr-x 5 root root 4096 Dec 22 21:04 ..
+== xfs_info
+meta-data=/dev/loop1             isize=512    agcount=4, agsize=65536 blks
+         =                       sectsz=512   attr=2, projid32bit=1
+         =                       crc=1        finobt=1, sparse=1, rmapbt=1
+         =                       reflink=1    bigtime=1 inobtcount=1 nrext64=1
+== ext4 features
+Filesystem features:      has_journal ext_attr resize_inode dir_index orphan_file filetype needs_recovery extent 64bit flex_bg metadata_csum_seed sparse_super large_file huge_file dir_nlink extra_isize metadata_csum orphan_present
+Reserved block count:     13107
+Block size:               4096
+== df
+Filesystem     Type 1024-blocks  Used Available Capacity Mounted on
+/dev/loop0     ext4      996780   280    927688       1% /mnt/p4-ext4
+/dev/loop1     xfs       983040 51928    931112       6% /mnt/p4-xfs

@@ -1,0 +1,17 @@
+# Alpine 3.24.4 VM, kernel 6.18.60-0-virt, OpenRC 0.63.2 (capture: alpine-probes.out)
+pid1=init (OpenRC)   pid1_cgroup=0::/
+systemctl/loginctl/systemd-run: absent
+cgroup2 on /sys/fs/cgroup (rw,nosuid,nodev,noexec,relatime,nsdelegate)
+root controllers: cpuset cpu io memory hugetlb pids dmem
+root subtree_control: cpuset cpu io memory hugetlb pids dmem
+root dir has no memory.max; per-service dirs openrc.sshd / openrc.lima-guestagent (86 files each, memory.max=max)
+as uid 501: mkdir /sys/fs/cgroup/usersub -> Permission denied
+as uid 501: mkdir /sys/fs/cgroup/openrc.sshd/usersub -> Permission denied
+as uid 501: echo +memory > /sys/fs/cgroup/openrc.sshd/cgroup.subtree_control -> Permission denied
+as root: mkdir /sys/fs/cgroup/p4scope; echo 67108864 > memory.max; move a pid in -> memory.max=67108864, pid in cgroup.procs
+operator delegation: root chown 501 /sys/fs/cgroup/p4deleg + echo +memory > subtree_control
+  -> uid 501: mkdir p4deleg/userjob; echo 33554432 > memory.max works (user_created_cgroup memory.max=33554432)
+inotify sysctls: max_user_watches=8192 max_queued_events=16384 max_user_instances=128
+packages: busybox-openrc, busybox-mdev-openrc, busybox-suid, openrc, openrc-user (no package literally named busybox-initscripts)
+/etc/init.d/cgroups present; /etc/init.d has acpid binfmt bootmisc cgroups chronyd ... (openrc services)
+apk-tools 3.0.9-r0; gcc (Alpine 15.2.0) 15.2.0; musl 1.2.6-r3; /usr/include/sys/socket.h: SO_PEERCRED 17, SO_PEERGROUPS 59, SO_PEERPIDFD absent (0 matches)

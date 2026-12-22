@@ -31,17 +31,17 @@ the cross-item synthesis.
 
 | # | Roadmap question (short) | Rounds fed | Verdict in one line | Report |
 |---|---|---|---|---|
-| `R-IMPL-1` | Tier RSS measured: 0.8B/2B/4B Q4 + embedders, 4K/8K/16K, `smaps_rollup` vs `task_info` | 20-17 | 0.83 / 1.56 / 3.15 GB resident at 4K (1.2–1.9× the file); `standard` holds with 2B, `max` only at 8K, `slim` is embedder-only; sample `resident_size`, never `footprint` | `2-R1` |
-| `R-IMPL-2` | Grammar coverage: compile the full `Contract` schema to GBNF/LLGuidance; coverage, compile time, CPU tax; unsupported constructs | 20-14, 20-17, 20-18 | 600-rule GBNF converts in 2.3 ms and decodes at no measurable cost; six keywords silently dropped; LLGuidance absent from the Homebrew build; the LLM should emit `IntentFrame` (52 rules), not `Contract` | `2-R2` |
-| `R-IMPL-3` | Engine choice: `ort` (CoreML) vs llama.cpp bindings vs mistral.rs; binary size, cold load, determinism; pins and trait shape | 20-17 | `ort =2.0.0-rc.15` + `llama-cpp-2 =0.1.161`, static, exact-pinned; `PreferCPU` must be set explicitly (default registers CoreML); +26.3 MiB measured | `2-R3` |
-| `R-IMPL-4` | Failure modes of constrained decoding and the repair ladder's fix rate per rung | 20-17, 20-18 | Grammar makes structure 100 % valid but not correct (accuracy 19.7→11.0 %); ladder must be deterministic repair (60 %) → typed field-scoped re-ask (85.5 %) → deterministic fallback; compilation aborts at ≥2,048 bounds | `2-R4` |
+| `R-IMPL-1` | Tier RSS measured: 0.8B/2B/4B Q4 + embedders, 4K/8K/16K, `smaps_rollup` vs `task_info` | 20-17 | 0.83 / 1.56 / 3.15 GB resident at 4K (1.2–1.9× the file); `standard` holds with 2B, `max` only at 8K, `slim` is embedder-only; sample `resident_size`, never `footprint` | `2-R1` · close-out §19 |
+| `R-IMPL-2` | Grammar coverage: compile the full `Contract` schema to GBNF/LLGuidance; coverage, compile time, CPU tax; unsupported constructs | 20-14, 20-17, 20-18 | 600-rule GBNF converts in 2.3 ms and decodes at no measurable cost; six keywords silently dropped; LLGuidance absent from the Homebrew build; the LLM should emit `IntentFrame` (52 rules), not `Contract` | `2-R2` · close-out §19 |
+| `R-IMPL-3` | Engine choice: `ort` (CoreML) vs llama.cpp bindings vs mistral.rs; binary size, cold load, determinism; pins and trait shape | 20-17 | `ort =2.0.0-rc.15` + `llama-cpp-2 =0.1.161`, static, exact-pinned; `PreferCPU` must be set explicitly (default registers CoreML); +26.3 MiB measured | `2-R3` · close-out §19 |
+| `R-IMPL-4` | Failure modes of constrained decoding and the repair ladder's fix rate per rung | 20-17, 20-18 | Grammar makes structure 100 % valid but not correct (accuracy 19.7→11.0 %); ladder must be deterministic repair (60 %) → typed field-scoped re-ask (85.5 %) → deterministic fallback; compilation aborts at ≥2,048 bounds | `2-R4` · close-out §19 |
 | `R-IMPL-5` | Eval-set construction: 250-query IR eval set, annotation agreement, contamination | 20-16 | 250 cannot decide its own +8-pt gate at 70 semantic queries; build 500 (160/90/250) + 4×40 frozen sets + 6,000 judged pairs; binary labels; Platt below ~2,000 pairs | `2-R5` |
 | `R-IMPL-6` | Does the learning layer improve accept rate, and at what signal volume? | 20-19 | Ship signals + four stores; bandit ranker as a research switch: Thompson needs 635 offers cold, 60 warm, at 12 pp headroom; no lift if the prior is already right | `2-R6` |
 | `R-IMPL-7` | Deletion propagation: enumerate derived artifacts; test end-to-end forget with receipts | 20-19 | Forget = suppression set + six delete primitives over a 17-node graph + a receipt; a plain DELETE leaves plaintext (2 copies, 5 in WAL); the journal is the biggest hole | `2-R7` |
 | `R-IMPL-8` | Poisoning: untrusted tool output into a learned signal; minimum corroboration rule | 20-18, 20-19 | Origin-bound gate: k=2 (k=3 high-blast-radius) over principals independent by construction; naive k=2 over a 12-pool fails 34.1 %; a `provisional` tier is required | `2-R8` |
 | `R-IMPL-9` | LoRA on-device: adapter size, eval gain, deletion path | 20-19 | 28.9 MB adapter, 6.4 min per 100 steps, 3/30 → 13/30 exact (p=0.013) with scope regressing; llama.cpp GGUF LoRA is open-buggy for these targets → D139 stays a research switch | `2-R9` |
-| `R-IMPL-10` | Write-gate durability: `F_BARRIERFSYNC` vs `F_FULLFSYNC` on macOS 27 APFS; ext4/xfs clonefile; NFS/FUSE locks | 20-12 | §24.5 ordering confirmed: 4.95 ms p50 / 7.99 ms p99; barrier works (432 µs vs 3.8 ms); fix three things — sync-error path, Linux `FICLONE` errnos at 4 MiB, mount-type network refusal | `2-R10` |
-| `R-IMPL-11` | Platform divergence audit on macOS 27.3 and current Ubuntu/Alpine | 20-13 | Architecture holds; three mechanism claims wrong: `LOCAL_PEERTOKEN` is not connect-time, kqueue misses in-place content writes, `SO_PEERPIDFD` is Linux ≥6.5 | `2-R11` |
+| `R-IMPL-10` | Write-gate durability: `F_BARRIERFSYNC` vs `F_FULLFSYNC` on macOS 27 APFS; ext4/xfs clonefile; NFS/FUSE locks | 20-12 | §24.5 ordering confirmed: 4.95 ms p50 / 7.99 ms p99; barrier works (432 µs vs 3.8 ms); fix three things — sync-error path, Linux `FICLONE` errnos at 4 MiB, mount-type network refusal | `2-R10` · close-out §19 |
+| `R-IMPL-11` | Platform divergence audit on macOS 27.3 and current Ubuntu/Alpine | 20-13 | Architecture holds; three mechanism claims wrong: `LOCAL_PEERTOKEN` is not connect-time, kqueue misses in-place content writes, `SO_PEERPIDFD` is Linux ≥6.5 | `2-R11` · close-out §19 |
 | `R-IMPL-12` | Card/grounding corpus: how many cards auto-build at 95 % field accuracy; failure taxonomy | 20-15 | 32.5 % of a seeded sample have two independent sources; the seed (23/23) does; ship ≈50 cards + fixtures, auto-build on demand | `2-R12` |
 | `R-IMPL-13` | TUI relay corpus: ESC/OSC/bidi samples, sanitizer actions, SIGWINCH | 20-20 | 80 byte-exact samples pass a raw pty; sanitizer must be a bounded parser; §19.1 and §21.5.1 contradict on OSC 8; strip set too small | `2-R13` |
 | `R-IMPL-14` | Licence and distribution audit of every asset candidate; manifest signature policy | 20-17, 20-20 | Nothing excluded; three regimes change packaging; HF licence tags are not a trust root (59 % of derivative links drop the parent licence); sign the manifest (Ed25519 minisign) | `2-R14` |
@@ -1305,4 +1305,36 @@ in `docs/1-specification/02-research` §4 was wrong.
 - **Two claims in `docs/1-specification/02-research/` were corrected by this pass** (§17.2); one more
   (`docs/1-specification/02-research/learning-and-model-runtime.md` §4) was a misattribution rather than a
   measurement.
+
+---
+
+## 19. Close-out probe pass (2026-12-22, after the round; P1–P8)
+
+After the research round the owner installed `cmake` and lifted the resource caps (memory, disk,
+downloads, package installs, GPU). Eight blocked probes were reopened; raw evidence is in
+`data/closeout/` (`P1`…`P8`), each a self-contained file with method, numbers and verdict. This
+section is the consolidated record; where a close-out result **changes** an item's verdict, the
+item's row in §1.2 carries a pointer to this section and the item report has a §13 update.
+
+### 19.1 What each close-out probe settled
+
+| Ref | Item | Result (measured) | Effect on the round's verdict |
+|---|---|---|---|
+| **P1** | R-IMPL-3 | static `llama-cpp-2 =0.1.161` (common+metal): binary **10.23 MiB**, +34,800 B over the Homebrew link set, no dylib; cold build 69 s; **vendored llama.cpp 0.6.0-dev**; cold load 0.8B `-c 4096` **Metal 0.64–0.81 s**, CPU 1.37–1.45 s, **first-ever run 10.04 s** (Metal pipeline compile); 600-rule grammar accepted, compiled 5.4–8.1 ms | confirms the size model; moves the cold-load claim onto Metal-only and adds a first-run compile cost |
+| **P1** | R-IMPL-2 | grammar tax is **sampler** time: **+4.5** (0.8B) / **+2.3** (2B) / **+5.3** (4B) ms/token on Metal (+5.9/+2.1/+4.9 CPU), positive in 18/18 and 15/15 paired runs; `eval time` shows nothing | **overturns** "no measurable per-token cost": the cost is real, located in sampling, and scales with grammar size × vocabulary |
+| **P2** | R-IMPL-2, R-IMPL-4 | 200-prompt census (Qwen3.5-0.8B, greedy, Metal): schema-valid ∧ non-empty **11.5 %** (IntentFrame, cap 224) / **42.0 %** (Contract, cap 320); truncated **89 % / 58.5 %**; invalid parses 0; modelled cap 768: 73.8 % / 85.5 %; 2B IntentFrame 95 % (subset); pretty grammar costs 1.89× / 1.66× tokens | **20-17 exit not met** at 0.8B; the dominant failure is truncation (loop on `maxItems`), not invalid JSON; the frame must shrink (P8) |
+| **P3** | R-IMPL-1 | ORT 1.32 CPU: bge-small int8 442 MiB peak; EmbeddingGemma-2 Q8 1,484; Qwen3-Embedding 0.6B 1,913; bge-reranker int8 **1,696** (charge 0.60 GB); fp32 1,785; 250k-vocab tokenizer 353–382 MiB; CoreML EP slower (253 vs 181 ms) and broken for eg2/Qwen3-Embedding, reranker 52.5 s | `standard` holds **only** with the small int8 embedder (2.19–2.51 GB); `max` with 4B@8K + eg2 + reranker = **7.07 GB**, fails; reranker 2.8× its charge; CoreML not the default |
+| **P4** | R-IMPL-10, R-IMPL-11 | Ubuntu 26.04 (7.0.0), Ubuntu 24.04 (6.8), Alpine 3.24 (6.18, musl): ext4 fsync 1.338/2.346 ms, xfs 0.160/0.705; §24.5 commit ext4 3.136/4.230, xfs 0.830/1.795, NFS 2.746/9.073 (dir fsync no-op); **ext4 `FICLONE` EOPNOTSUPP**; **`RWF_ATOMIC` EOPNOTSUPP** everywhere; **NFS `flock` EAGAIN like a local fs**; `dm-flakey` old bytes survive; `SO_PEERPIDFD` works 6.8/6.18/7.0, **musl lacks the constant**; inotify `IN_MODIFY` on same-size pwrite; overflow `wd=-1`; cgroup v2 user delegation on Ubuntu, operator delegation on Alpine; uutils `stat` on Ubuntu 26.04 | Linux column measured; three mechanisms corrected (clone on ext4, atomic writes, NFS errno) |
+| **P5** | R-IMPL-10 | 1,600 SIGKILLs inside the §24.5 sequence: **0 partial**; leaks = pre-rename kills | process-crash atomicity confirmed; power loss still blocked |
+| **P6** | R-IMPL-9 | LoRA n ≥ 200 eval; GGUF round-trip | see §19.2 |
+| **P7** | R-IMPL-3, R-IMPL-1 | M1 acceleration: llama.cpp Metal vs CPU, MLX, ORT/CoreML, PyTorch MPS | see §19.2 |
+| **P8** | R-IMPL-2, R-IMPL-4 | gate-chase: compact-whitespace + bounded IntentFrame grammar, full 200 census | see §19.2 |
+
+### 19.2 What remains open after the close-out
+
+The close-out table for P6–P8 is appended below when those probes land (they were dispatched after
+P1–P5). The blocked list of §18.4 shrinks to: x86_64 hardware (no second machine; Rosetta is
+present but translated measurements are not representative), power-loss durability, semantic
+adequacy of the NL path on real traffic, and the embedding-inversion rate on our own codes.
+
 

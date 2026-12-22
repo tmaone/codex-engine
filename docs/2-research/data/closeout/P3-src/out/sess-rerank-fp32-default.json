@@ -1,0 +1,21 @@
+{
+ "model": "rerank/model.onnx",
+ "provider": "cpu",
+ "batch": 10,
+ "seq": 108,
+ "kind": "rerank",
+ "rss_base_mib": 49.2,
+ "arena": 1,
+ "prepack": 1,
+ "opt": "all",
+ "load_s": 3.064,
+ "session_providers": [
+  "CPUExecutionProvider"
+ ],
+ "rss_afterload_mib": 1224.8,
+ "run1_s": 2.381,
+ "rss_after_run1_mib": 1338.4,
+ "run2_s": 2.539,
+ "rss_after_run2_mib": 1421.3,
+ "ru_maxrss_mib": 1421.3
+}

@@ -1,0 +1,1985 @@
+[
+ {
+  "ts": "2026-12-22T20:18:33.867723+00:00",
+  "model": "0.8B",
+  "grammar": false,
+  "rep": 1,
+  "ngl": 999,
+  "cmd": "/opt/homebrew/bin/llama-completion -m /Users/mds/.hermes/cache/scratch/codex-research-R1/models/Qwen3.5-0.8B-Q4_K_M.gguf -c 4096 -t 4 -ngl 999 --temp 0 -n 200 --no-warmup -no-cnv --no-display-prompt -p Reply with a JSON object.",
+  "exit_code": 0,
+  "wall_s": 6.04,
+  "eval_ms_total": 4850.23,
+  "eval_runs": 199,
+  "ms_per_token": 24.37,
+  "tok_per_s": 41.03,
+  "load_time_ms": 55.66,
+  "n_vocab": null,
+  "n_rules": null,
+  "loadavg_before": [
+   4.08447265625,
+   5.7431640625,
+   4.7587890625
+  ],
+  "loadavg_after": [
+   4.39794921875,
+   5.7802734375,
+   4.77734375
+  ],
+  "heavy_procs_before": [
+   {
+    "pid": 1637,
+    "cpu": 38.6,
+    "comm": "/Users/mds/.hermes/tools/python-3.14.9+20261021-darwin-arm64/bin/python3"
+   },
+   {
+    "pid": 46951,
+    "cpu": 27.3,
+    "comm": "/opt/homebrew/bin/llama-server"
+   },
+   {
+    "pid": 50231,
+    "cpu": 397.8,
+    "comm": "venv/bin/python"
+   },
+   {
+    "pid": 50329,
+    "cpu": 2.5,
+    "comm": "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python"
+   }
+  ],
+  "grammar_lines": [],
+  "stdout_head": "\nReply with a JSON object.\nReply with a JSON object.\nReply with a JSON object.\nReply with a JSON object.\nReply with a JSON object.\nReply with a JSON object.\nReply with a JSON object.\nReply with a JSON",
+  "stdout_len": 743,
+  "output_file": "/Users/mds/.hermes/cache/scratch/closeout-P1/probeB-out-pass2/0.8B-ngl999-1-none.txt",
+  "eval_ms": 4850.23,
+  "eval_ms_per_token": 24.37,
+  "prompt_ms": 55.52,
+  "sampling_ms": 122.94,
+  "samplers_ms": 53.21,
+  "total_ms": 5040.21,
+  "total_tokens": 205,
+  "effective_ms_per_token": 24.990804020100498,
+  "sampling_ms_per_token": 0.5997073170731707,
+  "total_ms_per_token": 24.58639024390244
+ },
+ {
+  "ts": "2026-12-22T20:18:40.654848+00:00",
+  "model": "0.8B",
+  "grammar": true,
+  "rep": 1,
+  "ngl": 999,
+  "cmd": "/opt/homebrew/bin/llama-completion -m /Users/mds/.hermes/cache/scratch/codex-research-R1/models/Qwen3.5-0.8B-Q4_K_M.gguf -c 4096 -t 4 -ngl 999 --temp 0 -n 200 --no-warmup -no-cnv --no-display-prompt -p Reply with a JSON object. --grammar-file /Users/mds/codex-engine/docs/2-research/data/R2-contract.gbnf",
+  "exit_code": 0,
+  "wall_s": 6.752,
+  "eval_ms_total": 4635.25,
+  "eval_runs": 199,
+  "ms_per_token": 23.29,
+  "tok_per_s": 42.93,
+  "load_time_ms": 57.39,
+  "n_vocab": null,
+  "n_rules": null,
+  "loadavg_before": [
+   4.39794921875,
+   5.7802734375,
+   4.77734375
+  ],
+  "loadavg_after": [
+   4.79736328125,
+   5.81982421875,
+   4.802734375
+  ],
+  "heavy_procs_before": [
+   {
+    "pid": 1637,
+    "cpu": 23.4,
+    "comm": "/Users/mds/.hermes/tools/python-3.14.9+20261021-darwin-arm64/bin/python3"
+   },
+   {
+    "pid": 46951,
+    "cpu": 37.4,
+    "comm": "/opt/homebrew/bin/llama-server"
+   },
+   {
+    "pid": 50231,
+    "cpu": 396.2,
+    "comm": "venv/bin/python"
+   },
+   {
+    "pid": 50329,
+    "cpu": 1.7,
+    "comm": "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python"
+   }
+  ],
+  "grammar_lines": [],
+  "stdout_head": "{\"id\": \"12345678-9012-7890-8901-123456789012\", \"from\": \"user\", \"nodes\": [\n  {\"id\": \"user\", \"kind\": \"assert\", \"check\": \"yes\", \"label\": \"user\"},\n  {\"id\": \"user\", \"kind\": \"assert\", \"check\": \"yes\", \"label",
+  "stdout_len": 397,
+  "output_file": "/Users/mds/.hermes/cache/scratch/closeout-P1/probeB-out-pass2/0.8B-ngl999-1-grammar.txt",
+  "eval_ms": 4635.25,
+  "eval_ms_per_token": 23.29,
+  "prompt_ms": 57.21,
+  "sampling_ms": 1083.81,
+  "samplers_ms": 64.08,
+  "total_ms": 5786.31,
+  "total_tokens": 205,
+  "effective_ms_per_token": 28.73899497487437,
+  "sampling_ms_per_token": 5.286878048780488,
+  "total_ms_per_token": 28.22590243902439
+ },
+ {
+  "ts": "2026-12-22T20:18:47.742470+00:00",
+  "model": "0.8B",
+  "grammar": true,
+  "rep": 2,
+  "ngl": 999,
+  "cmd": "/opt/homebrew/bin/llama-completion -m /Users/mds/.hermes/cache/scratch/codex-research-R1/models/Qwen3.5-0.8B-Q4_K_M.gguf -c 4096 -t 4 -ngl 999 --temp 0 -n 200 --no-warmup -no-cnv --no-display-prompt -p Reply with a JSON object. --grammar-file /Users/mds/codex-engine/docs/2-research/data/R2-contract.gbnf",
+  "exit_code": 0,
+  "wall_s": 7.055,
+  "eval_ms_total": 4999.49,
+  "eval_runs": 199,
+  "ms_per_token": 25.12,
+  "tok_per_s": 39.8,
+  "load_time_ms": 64.63,
+  "n_vocab": null,
+  "n_rules": null,
+  "loadavg_before": [
+   4.79736328125,
+   5.81982421875,
+   4.802734375
+  ],
+  "loadavg_after": [
+   4.8935546875,
+   5.82275390625,
+   4.8095703125
+  ],
+  "heavy_procs_before": [
+   {
+    "pid": 1637,
+    "cpu": 6.1,
+    "comm": "/Users/mds/.hermes/tools/python-3.14.9+20261021-darwin-arm64/bin/python3"
+   },
+   {
+    "pid": 46951,
+    "cpu": 20.3,
+    "comm": "/opt/homebrew/bin/llama-server"
+   },
+   {
+    "pid": 50231,
+    "cpu": 400.6,
+    "comm": "venv/bin/python"
+   }
+  ],
+  "grammar_lines": [],
+  "stdout_head": "{\"id\": \"12345678-9012-7890-8901-123456789012\", \"from\": \"user\", \"nodes\": [\n  {\"id\": \"user\", \"kind\": \"assert\", \"check\": \"yes\", \"label\": \"user\"},\n  {\"id\": \"user\", \"kind\": \"assert\", \"check\": \"yes\", \"label",
+  "stdout_len": 397,
+  "output_file": "/Users/mds/.hermes/cache/scratch/closeout-P1/probeB-out-pass2/0.8B-ngl999-2-grammar.txt",
+  "eval_ms": 4999.49,
+  "eval_ms_per_token": 25.12,
+  "prompt_ms": 64.51,
+  "sampling_ms": 1033.19,
+  "samplers_ms": 63.19,
+  "total_ms": 6107.65,
+  "total_tokens": 205,
+  "effective_ms_per_token": 30.31497487437186,
+  "sampling_ms_per_token": 5.039951219512195,
+  "total_ms_per_token": 29.79341463414634
+ },
+ {
+  "ts": "2026-12-22T20:18:53.237655+00:00",
+  "model": "0.8B",
+  "grammar": false,
+  "rep": 2,
+  "ngl": 999,
+  "cmd": "/opt/homebrew/bin/llama-completion -m /Users/mds/.hermes/cache/scratch/codex-research-R1/models/Qwen3.5-0.8B-Q4_K_M.gguf -c 4096 -t 4 -ngl 999 --temp 0 -n 200 --no-warmup -no-cnv --no-display-prompt -p Reply with a JSON object.",
+  "exit_code": 0,
+  "wall_s": 5.459,
+  "eval_ms_total": 4329.3,
+  "eval_runs": 199,
+  "ms_per_token": 21.76,
+  "tok_per_s": 45.97,
+  "load_time_ms": 56.29,
+  "n_vocab": null,
+  "n_rules": null,
+  "loadavg_before": [
+   4.8935546875,
+   5.82275390625,
+   4.8095703125
+  ],
+  "loadavg_after": [
+   4.82177734375,
+   5.79248046875,
+   4.8046875
+  ],
+  "heavy_procs_before": [
+   {
+    "pid": 1637,
+    "cpu": 16.4,
+    "comm": "/Users/mds/.hermes/tools/python-3.14.9+20261021-darwin-arm64/bin/python3"
+   },
+   {
+    "pid": 46951,
+    "cpu": 19.2,
+    "comm": "/opt/homebrew/bin/llama-server"
+   },
+   {
+    "pid": 50231,
+    "cpu": 399.4,
+    "comm": "venv/bin/python"
+   }
+  ],
+  "grammar_lines": [],
+  "stdout_head": "\nReply with a JSON object.\nReply with a JSON object.\nReply with a JSON object.\nReply with a JSON object.\nReply with a JSON object.\nReply with a JSON object.\nReply with a JSON object.\nReply with a JSON",
+  "stdout_len": 743,
+  "output_file": "/Users/mds/.hermes/cache/scratch/closeout-P1/probeB-out-pass2/0.8B-ngl999-2-none.txt",
+  "eval_ms": 4329.3,
+  "eval_ms_per_token": 21.76,
+  "prompt_ms": 56.12,
+  "sampling_ms": 112.47,
+  "samplers_ms": 51.42,
+  "total_ms": 4508.02,
+  "total_tokens": 205,
+  "effective_ms_per_token": 22.320452261306535,
+  "sampling_ms_per_token": 0.5486341463414635,
+  "total_ms_per_token": 21.990341463414637
+ },
+ {
+  "ts": "2026-12-22T20:18:59.459272+00:00",
+  "model": "0.8B",
+  "grammar": false,
+  "rep": 3,
+  "ngl": 999,
+  "cmd": "/opt/homebrew/bin/llama-completion -m /Users/mds/.hermes/cache/scratch/codex-research-R1/models/Qwen3.5-0.8B-Q4_K_M.gguf -c 4096 -t 4 -ngl 999 --temp 0 -n 200 --no-warmup -no-cnv --no-display-prompt -p Reply with a JSON object.",
+  "exit_code": 0,
+  "wall_s": 6.19,
+  "eval_ms_total": 5085.96,
+  "eval_runs": 199,
+  "ms_per_token": 25.56,
+  "tok_per_s": 39.13,
+  "load_time_ms": 53.5,
+  "n_vocab": null,
+  "n_rules": null,
+  "loadavg_before": [
+   4.82177734375,
+   5.79248046875,
+   4.8046875
+  ],
+  "loadavg_after": [
+   4.67578125,
+   5.74609375,
+   4.7939453125
+  ],
+  "heavy_procs_before": [
+   {
+    "pid": 1637,
+    "cpu": 1.1,
+    "comm": "/Users/mds/.hermes/tools/python-3.14.9+20261021-darwin-arm64/bin/python3"
+   },
+   {
+    "pid": 46951,
+    "cpu": 9.5,
+    "comm": "/opt/homebrew/bin/llama-server"
+   },
+   {
+    "pid": 50485,
+    "cpu": 93.9,
+    "comm": "venv/bin/python"
+   }
+  ],
+  "grammar_lines": [],
+  "stdout_head": "\nReply with a JSON object.\nReply with a JSON object.\nReply with a JSON object.\nReply with a JSON object.\nReply with a JSON object.\nReply with a JSON object.\nReply with a JSON object.\nReply with a JSON",
+  "stdout_len": 743,
+  "output_file": "/Users/mds/.hermes/cache/scratch/closeout-P1/probeB-out-pass2/0.8B-ngl999-3-none.txt",
+  "eval_ms": 5085.96,
+  "eval_ms_per_token": 25.56,
+  "prompt_ms": 53.38,
+  "sampling_ms": 92.96,
+  "samplers_ms": 49.22,
+  "total_ms": 5275.64,
+  "total_tokens": 205,
+  "effective_ms_per_token": 26.02472361809045,
+  "sampling_ms_per_token": 0.4534634146341463,
+  "total_ms_per_token": 25.734829268292685
+ },
+ {
+  "ts": "2026-12-22T20:19:06.060487+00:00",
+  "model": "0.8B",
+  "grammar": true,
+  "rep": 3,
+  "ngl": 999,
+  "cmd": "/opt/homebrew/bin/llama-completion -m /Users/mds/.hermes/cache/scratch/codex-research-R1/models/Qwen3.5-0.8B-Q4_K_M.gguf -c 4096 -t 4 -ngl 999 --temp 0 -n 200 --no-warmup -no-cnv --no-display-prompt -p Reply with a JSON object. --grammar-file /Users/mds/codex-engine/docs/2-research/data/R2-contract.gbnf",
+  "exit_code": 0,
+  "wall_s": 6.566,
+  "eval_ms_total": 4322.45,
+  "eval_runs": 199,
+  "ms_per_token": 21.72,
+  "tok_per_s": 46.04,
+  "load_time_ms": 105.22,
+  "n_vocab": null,
+  "n_rules": null,
+  "loadavg_before": [
+   4.67578125,
+   5.74609375,
+   4.7939453125
+  ],
+  "loadavg_after": [
+   4.72509765625,
+   5.72119140625,
+   4.7958984375
+  ],
+  "heavy_procs_before": [
+   {
+    "pid": 46951,
+    "cpu": 13.0,
+    "comm": "/opt/homebrew/bin/llama-server"
+   },
+   {
+    "pid": 50485,
+    "cpu": 46.0,
+    "comm": "venv/bin/python"
+   }
+  ],
+  "grammar_lines": [],
+  "stdout_head": "{\"id\": \"12345678-9012-7890-8901-123456789012\", \"from\": \"user\", \"nodes\": [\n  {\"id\": \"user\", \"kind\": \"assert\", \"check\": \"yes\", \"label\": \"user\"},\n  {\"id\": \"user\", \"kind\": \"assert\", \"check\": \"yes\", \"label",
+  "stdout_len": 397,
+  "output_file": "/Users/mds/.hermes/cache/scratch/closeout-P1/probeB-out-pass2/0.8B-ngl999-3-grammar.txt",
+  "eval_ms": 4322.45,
+  "eval_ms_per_token": 21.72,
+  "prompt_ms": 104.98,
+  "sampling_ms": 742.1,
+  "samplers_ms": 47.25,
+  "total_ms": 5174.79,
+  "total_tokens": 205,
+  "effective_ms_per_token": 25.45,
+  "sampling_ms_per_token": 3.62,
+  "total_ms_per_token": 25.242878048780486
+ },
+ {
+  "ts": "2026-12-22T20:19:16.895051+00:00",
+  "model": "2B",
+  "grammar": false,
+  "rep": 1,
+  "ngl": 999,
+  "cmd": "/opt/homebrew/bin/llama-completion -m /Users/mds/.hermes/cache/scratch/codex-research-R1/models/Qwen3.5-2B-Q4_K_M.gguf -c 4096 -t 4 -ngl 999 --temp 0 -n 200 --no-warmup -no-cnv --no-display-prompt -p Reply with a JSON object.",
+  "exit_code": 0,
+  "wall_s": 10.799,
+  "eval_ms_total": 9795.63,
+  "eval_runs": 199,
+  "ms_per_token": 49.22,
+  "tok_per_s": 20.32,
+  "load_time_ms": 90.66,
+  "n_vocab": null,
+  "n_rules": null,
+  "loadavg_before": [
+   4.72509765625,
+   5.72119140625,
+   4.7958984375
+  ],
+  "loadavg_after": [
+   4.77978515625,
+   5.69775390625,
+   4.7978515625
+  ],
+  "heavy_procs_before": [
+   {
+    "pid": 46951,
+    "cpu": 27.8,
+    "comm": "/opt/homebrew/bin/llama-server"
+   },
+   {
+    "pid": 50485,
+    "cpu": 48.0,
+    "comm": "venv/bin/python"
+   }
+  ],
+  "grammar_lines": [],
+  "stdout_head": "\n\n```json\n{\n  \"status\": \"success\",\n  \"message\": \"Your request has been processed successfully.\",\n  \"data\": {\n    \"id\": 1234567890,\n    \"name\": \"John Doe\",\n    \"email\": \"john.doe@example.com\",\n    \"add",
+  "stdout_len": 533,
+  "output_file": "/Users/mds/.hermes/cache/scratch/closeout-P1/probeB-out-pass2/2B-ngl999-1-none.txt",
+  "eval_ms": 9795.63,
+  "eval_ms_per_token": 49.22,
+  "prompt_ms": 90.55,
+  "sampling_ms": 84.66,
+  "samplers_ms": 45.42,
+  "total_ms": 9979.03,
+  "total_tokens": 205,
+  "effective_ms_per_token": 49.649698492462306,
+  "sampling_ms_per_token": 0.41297560975609754,
+  "total_ms_per_token": 48.67819512195122
+ },
+ {
+  "ts": "2026-12-22T20:19:29.126141+00:00",
+  "model": "2B",
+  "grammar": true,
+  "rep": 1,
+  "ngl": 999,
+  "cmd": "/opt/homebrew/bin/llama-completion -m /Users/mds/.hermes/cache/scratch/codex-research-R1/models/Qwen3.5-2B-Q4_K_M.gguf -c 4096 -t 4 -ngl 999 --temp 0 -n 200 --no-warmup -no-cnv --no-display-prompt -p Reply with a JSON object. --grammar-file /Users/mds/codex-engine/docs/2-research/data/R2-contract.gbnf",
+  "exit_code": 0,
+  "wall_s": 12.188,
+  "eval_ms_total": 9658.58,
+  "eval_runs": 199,
+  "ms_per_token": 48.54,
+  "tok_per_s": 20.6,
+  "load_time_ms": 190.04,
+  "n_vocab": null,
+  "n_rules": null,
+  "loadavg_before": [
+   4.77978515625,
+   5.69775390625,
+   4.7978515625
+  ],
+  "loadavg_after": [
+   4.4384765625,
+   5.59228515625,
+   4.7705078125
+  ],
+  "heavy_procs_before": [
+   {
+    "pid": 46951,
+    "cpu": 15.6,
+    "comm": "/opt/homebrew/bin/llama-server"
+   },
+   {
+    "pid": 50485,
+    "cpu": 278.5,
+    "comm": "venv/bin/python"
+   }
+  ],
+  "grammar_lines": [],
+  "stdout_head": "{\"id\": \"d1234567-89ab-76cd-90ef-123456789012\", \"from\": \"user\", \"nodes\": [{\"id\": \"d1234567-89ab-76cd-90ef-12345678\", \"kind\": \"cell\", \"path\": \"d1234567-89ab-76cd-90ef-12345678\", \"label\": \"d1234567-89ab-",
+  "stdout_len": 288,
+  "output_file": "/Users/mds/.hermes/cache/scratch/closeout-P1/probeB-out-pass2/2B-ngl999-1-grammar.txt",
+  "eval_ms": 9658.58,
+  "eval_ms_per_token": 48.54,
+  "prompt_ms": 188.92,
+  "sampling_ms": 662.22,
+  "samplers_ms": 58.08,
+  "total_ms": 10518.58,
+  "total_tokens": 205,
+  "effective_ms_per_token": 51.86331658291457,
+  "sampling_ms_per_token": 3.2303414634146344,
+  "total_ms_per_token": 51.310146341463415
+ },
+ {
+  "ts": "2026-12-22T20:19:39.883182+00:00",
+  "model": "2B",
+  "grammar": true,
+  "rep": 2,
+  "ngl": 999,
+  "cmd": "/opt/homebrew/bin/llama-completion -m /Users/mds/.hermes/cache/scratch/codex-research-R1/models/Qwen3.5-2B-Q4_K_M.gguf -c 4096 -t 4 -ngl 999 --temp 0 -n 200 --no-warmup -no-cnv --no-display-prompt -p Reply with a JSON object. --grammar-file /Users/mds/codex-engine/docs/2-research/data/R2-contract.gbnf",
+  "exit_code": 0,
+  "wall_s": 10.712,
+  "eval_ms_total": 9086.22,
+  "eval_runs": 199,
+  "ms_per_token": 45.66,
+  "tok_per_s": 21.9,
+  "load_time_ms": 143.12,
+  "n_vocab": null,
+  "n_rules": null,
+  "loadavg_before": [
+   4.4384765625,
+   5.59228515625,
+   4.7705078125
+  ],
+  "loadavg_after": [
+   3.98974609375,
+   5.45703125,
+   4.73193359375
+  ],
+  "heavy_procs_before": [
+   {
+    "pid": 1637,
+    "cpu": 2.0,
+    "comm": "/Users/mds/.hermes/tools/python-3.14.9+20261021-darwin-arm64/bin/python3"
+   },
+   {
+    "pid": 46951,
+    "cpu": 27.2,
+    "comm": "/opt/homebrew/bin/llama-server"
+   },
+   {
+    "pid": 50485,
+    "cpu": 20.1,
+    "comm": "venv/bin/python"
+   }
+  ],
+  "grammar_lines": [],
+  "stdout_head": "{\"id\": \"d1234567-89ab-76cd-90ef-123456789012\", \"from\": \"user\", \"nodes\": [{\"id\": \"d1234567-89ab-76cd-90ef-12345678\", \"kind\": \"cell\", \"path\": \"d1234567-89ab-76cd-90ef-12345678\", \"label\": \"d1234567-89ab-",
+  "stdout_len": 288,
+  "output_file": "/Users/mds/.hermes/cache/scratch/closeout-P1/probeB-out-pass2/2B-ngl999-2-grammar.txt",
+  "eval_ms": 9086.22,
+  "eval_ms_per_token": 45.66,
+  "prompt_ms": 142.89,
+  "sampling_ms": 520.17,
+  "samplers_ms": 49.24,
+  "total_ms": 9755.57,
+  "total_tokens": 205,
+  "effective_ms_per_token": 48.27331658291457,
+  "sampling_ms_per_token": 2.5374146341463413,
+  "total_ms_per_token": 47.588146341463414
+ },
+ {
+  "ts": "2026-12-22T20:19:49.998272+00:00",
+  "model": "2B",
+  "grammar": false,
+  "rep": 2,
+  "ngl": 999,
+  "cmd": "/opt/homebrew/bin/llama-completion -m /Users/mds/.hermes/cache/scratch/codex-research-R1/models/Qwen3.5-2B-Q4_K_M.gguf -c 4096 -t 4 -ngl 999 --temp 0 -n 200 --no-warmup -no-cnv --no-display-prompt -p Reply with a JSON object.",
+  "exit_code": 0,
+  "wall_s": 10.083,
+  "eval_ms_total": 9014.61,
+  "eval_runs": 199,
+  "ms_per_token": 45.3,
+  "tok_per_s": 22.08,
+  "load_time_ms": 183.6,
+  "n_vocab": null,
+  "n_rules": null,
+  "loadavg_before": [
+   3.98974609375,
+   5.45703125,
+   4.73193359375
+  ],
+  "loadavg_after": [
+   3.89794921875,
+   5.3916015625,
+   4.71728515625
+  ],
+  "heavy_procs_before": [
+   {
+    "pid": 46951,
+    "cpu": 8.2,
+    "comm": "/opt/homebrew/bin/llama-server"
+   },
+   {
+    "pid": 50485,
+    "cpu": 35.3,
+    "comm": "venv/bin/python"
+   }
+  ],
+  "grammar_lines": [],
+  "stdout_head": "\n\n```json\n{\n  \"status\": \"success\",\n  \"message\": \"Your request has been processed successfully.\",\n  \"data\": {\n    \"id\": 1234567890,\n    \"name\": \"John Doe\",\n    \"email\": \"john.doe@example.com\",\n    \"add",
+  "stdout_len": 533,
+  "output_file": "/Users/mds/.hermes/cache/scratch/closeout-P1/probeB-out-pass2/2B-ngl999-2-none.txt",
+  "eval_ms": 9014.61,
+  "eval_ms_per_token": 45.3,
+  "prompt_ms": 183.46,
+  "sampling_ms": 81.94,
+  "samplers_ms": 45.49,
+  "total_ms": 9286.07,
+  "total_tokens": 205,
+  "effective_ms_per_token": 45.71130653266332,
+  "sampling_ms_per_token": 0.3997073170731707,
+  "total_ms_per_token": 45.29790243902439
+ },
+ {
+  "ts": "2026-12-22T20:20:00.116820+00:00",
+  "model": "2B",
+  "grammar": false,
+  "rep": 3,
+  "ngl": 999,
+  "cmd": "/opt/homebrew/bin/llama-completion -m /Users/mds/.hermes/cache/scratch/codex-research-R1/models/Qwen3.5-2B-Q4_K_M.gguf -c 4096 -t 4 -ngl 999 --temp 0 -n 200 --no-warmup -no-cnv --no-display-prompt -p Reply with a JSON object.",
+  "exit_code": 0,
+  "wall_s": 10.089,
+  "eval_ms_total": 9018.26,
+  "eval_runs": 199,
+  "ms_per_token": 45.32,
+  "tok_per_s": 22.07,
+  "load_time_ms": 129.63,
+  "n_vocab": null,
+  "n_rules": null,
+  "loadavg_before": [
+   3.89794921875,
+   5.3916015625,
+   4.71728515625
+  ],
+  "loadavg_after": [
+   3.59912109375,
+   5.279296875,
+   4.68505859375
+  ],
+  "heavy_procs_before": [
+   {
+    "pid": 46951,
+    "cpu": 10.0,
+    "comm": "/opt/homebrew/bin/llama-server"
+   },
+   {
+    "pid": 50485,
+    "cpu": 31.7,
+    "comm": "venv/bin/python"
+   }
+  ],
+  "grammar_lines": [],
+  "stdout_head": "\n\n```json\n{\n  \"status\": \"success\",\n  \"message\": \"Your request has been processed successfully.\",\n  \"data\": {\n    \"id\": 1234567890,\n    \"name\": \"John Doe\",\n    \"email\": \"john.doe@example.com\",\n    \"add",
+  "stdout_len": 533,
+  "output_file": "/Users/mds/.hermes/cache/scratch/closeout-P1/probeB-out-pass2/2B-ngl999-3-none.txt",
+  "eval_ms": 9018.26,
+  "eval_ms_per_token": 45.32,
+  "prompt_ms": 128.94,
+  "sampling_ms": 91.75,
+  "samplers_ms": 49.31,
+  "total_ms": 9246.4,
+  "total_tokens": 205,
+  "effective_ms_per_token": 45.77894472361809,
+  "sampling_ms_per_token": 0.4475609756097561,
+  "total_ms_per_token": 45.10439024390244
+ },
+ {
+  "ts": "2026-12-22T20:20:11.546445+00:00",
+  "model": "2B",
+  "grammar": true,
+  "rep": 3,
+  "ngl": 999,
+  "cmd": "/opt/homebrew/bin/llama-completion -m /Users/mds/.hermes/cache/scratch/codex-research-R1/models/Qwen3.5-2B-Q4_K_M.gguf -c 4096 -t 4 -ngl 999 --temp 0 -n 200 --no-warmup -no-cnv --no-display-prompt -p Reply with a JSON object. --grammar-file /Users/mds/codex-engine/docs/2-research/data/R2-contract.gbnf",
+  "exit_code": 0,
+  "wall_s": 11.397,
+  "eval_ms_total": 9754.25,
+  "eval_runs": 199,
+  "ms_per_token": 49.02,
+  "tok_per_s": 20.4,
+  "load_time_ms": 129.89,
+  "n_vocab": null,
+  "n_rules": null,
+  "loadavg_before": [
+   3.59912109375,
+   5.279296875,
+   4.68505859375
+  ],
+  "loadavg_after": [
+   3.23828125,
+   5.11767578125,
+   4.63720703125
+  ],
+  "heavy_procs_before": [
+   {
+    "pid": 46951,
+    "cpu": 14.8,
+    "comm": "/opt/homebrew/bin/llama-server"
+   },
+   {
+    "pid": 50485,
+    "cpu": 24.3,
+    "comm": "venv/bin/python"
+   }
+  ],
+  "grammar_lines": [],
+  "stdout_head": "{\"id\": \"d1234567-89ab-76cd-90ef-123456789012\", \"from\": \"user\", \"nodes\": [{\"id\": \"d1234567-89ab-76cd-90ef-12345678\", \"kind\": \"cell\", \"path\": \"d1234567-89ab-76cd-90ef-12345678\", \"label\": \"d1234567-89ab-",
+  "stdout_len": 288,
+  "output_file": "/Users/mds/.hermes/cache/scratch/closeout-P1/probeB-out-pass2/2B-ngl999-3-grammar.txt",
+  "eval_ms": 9754.25,
+  "eval_ms_per_token": 49.02,
+  "prompt_ms": 129.55,
+  "sampling_ms": 560.73,
+  "samplers_ms": 53.71,
+  "total_ms": 10451.54,
+  "total_tokens": 205,
+  "effective_ms_per_token": 51.83407035175879,
+  "sampling_ms_per_token": 2.735268292682927,
+  "total_ms_per_token": 50.983121951219516
+ },
+ {
+  "ts": "2026-12-22T20:20:37.602517+00:00",
+  "model": "4B",
+  "grammar": false,
+  "rep": 1,
+  "ngl": 999,
+  "cmd": "/opt/homebrew/bin/llama-completion -m /Users/mds/.hermes/cache/scratch/codex-research-R1/models/Qwen3.5-4B-Q4_K_M.gguf -c 4096 -t 4 -ngl 999 --temp 0 -n 200 --no-warmup -no-cnv --no-display-prompt -p Reply with a JSON object.",
+  "exit_code": 0,
+  "wall_s": 26.026,
+  "eval_ms_total": 20235.05,
+  "eval_runs": 199,
+  "ms_per_token": 101.68,
+  "tok_per_s": 9.83,
+  "load_time_ms": 526.08,
+  "n_vocab": null,
+  "n_rules": null,
+  "loadavg_before": [
+   3.23828125,
+   5.11767578125,
+   4.63720703125
+  ],
+  "loadavg_after": [
+   3.22900390625,
+   4.96240234375,
+   4.59423828125
+  ],
+  "heavy_procs_before": [
+   {
+    "pid": 46951,
+    "cpu": 14.8,
+    "comm": "/opt/homebrew/bin/llama-server"
+   },
+   {
+    "pid": 50485,
+    "cpu": 75.1,
+    "comm": "venv/bin/python"
+   }
+  ],
+  "grammar_lines": [],
+  "stdout_head": "\nThe JSON object should contain the following keys:\n- \"status\": \"success\" or \"error\"\n- \"message\": A string describing the result.\n- \"data\": An object containing the following keys:\n    - \"id\": The ID ",
+  "stdout_len": 831,
+  "output_file": "/Users/mds/.hermes/cache/scratch/closeout-P1/probeB-out-pass2/4B-ngl999-1-none.txt",
+  "eval_ms": 20235.05,
+  "eval_ms_per_token": 101.68,
+  "prompt_ms": 254.42,
+  "sampling_ms": 90.16,
+  "samplers_ms": 49.52,
+  "total_ms": 20858.65,
+  "total_tokens": 205,
+  "effective_ms_per_token": 102.1367336683417,
+  "sampling_ms_per_token": 0.4398048780487805,
+  "total_ms_per_token": 101.74951219512195
+ },
+ {
+  "ts": "2026-12-22T20:21:00.319996+00:00",
+  "model": "4B",
+  "grammar": true,
+  "rep": 1,
+  "ngl": 999,
+  "cmd": "/opt/homebrew/bin/llama-completion -m /Users/mds/.hermes/cache/scratch/codex-research-R1/models/Qwen3.5-4B-Q4_K_M.gguf -c 4096 -t 4 -ngl 999 --temp 0 -n 200 --no-warmup -no-cnv --no-display-prompt -p Reply with a JSON object. --grammar-file /Users/mds/codex-engine/docs/2-research/data/R2-contract.gbnf",
+  "exit_code": 0,
+  "wall_s": 22.673,
+  "eval_ms_total": 20173.4,
+  "eval_runs": 190,
+  "ms_per_token": 106.18,
+  "tok_per_s": 9.42,
+  "load_time_ms": 216.52,
+  "n_vocab": null,
+  "n_rules": null,
+  "loadavg_before": [
+   3.22900390625,
+   4.96240234375,
+   4.59423828125
+  ],
+  "loadavg_after": [
+   4.22216796875,
+   5.064453125,
+   4.63818359375
+  ],
+  "heavy_procs_before": [
+   {
+    "pid": 1637,
+    "cpu": 1.1,
+    "comm": "/Users/mds/.hermes/tools/python-3.14.9+20261021-darwin-arm64/bin/python3"
+   },
+   {
+    "pid": 46951,
+    "cpu": 16.1,
+    "comm": "/opt/homebrew/bin/llama-server"
+   },
+   {
+    "pid": 50485,
+    "cpu": 11.9,
+    "comm": "venv/bin/python"
+   }
+  ],
+  "grammar_lines": [],
+  "stdout_head": "{\"id\": \"a1b2c3d4-e5f6-7890-abcd-ef1234567890\", \"from\": \"user\", \"nodes\": [{\"id\": \"node1\", \"kind\": \"tool\", \"bin\": \"node1\", \"argv\": [\"arg1\", \"arg2\"], \"retries\": 1, \"cwd\": \"/home/user\", \"capability\": \"rea",
+  "stdout_len": 428,
+  "output_file": "/Users/mds/.hermes/cache/scratch/closeout-P1/probeB-out-pass2/4B-ngl999-1-grammar.txt",
+  "eval_ms": 20173.4,
+  "eval_ms_per_token": 106.18,
+  "prompt_ms": 216.21,
+  "sampling_ms": 1128.84,
+  "samplers_ms": 61.18,
+  "total_ms": 21526.64,
+  "total_tokens": 196,
+  "effective_ms_per_token": 112.11705263157896,
+  "sampling_ms_per_token": 5.759387755102041,
+  "total_ms_per_token": 109.82979591836734
+ },
+ {
+  "ts": "2026-12-22T20:21:23.440807+00:00",
+  "model": "4B",
+  "grammar": true,
+  "rep": 2,
+  "ngl": 999,
+  "cmd": "/opt/homebrew/bin/llama-completion -m /Users/mds/.hermes/cache/scratch/codex-research-R1/models/Qwen3.5-4B-Q4_K_M.gguf -c 4096 -t 4 -ngl 999 --temp 0 -n 200 --no-warmup -no-cnv --no-display-prompt -p Reply with a JSON object. --grammar-file /Users/mds/codex-engine/docs/2-research/data/R2-contract.gbnf",
+  "exit_code": 0,
+  "wall_s": 23.081,
+  "eval_ms_total": 20566.14,
+  "eval_runs": 190,
+  "ms_per_token": 108.24,
+  "tok_per_s": 9.24,
+  "load_time_ms": 187.24,
+  "n_vocab": null,
+  "n_rules": null,
+  "loadavg_before": [
+   4.22216796875,
+   5.064453125,
+   4.63818359375
+  ],
+  "loadavg_after": [
+   4.98974609375,
+   5.19677734375,
+   4.69873046875
+  ],
+  "heavy_procs_before": [
+   {
+    "pid": 46951,
+    "cpu": 10.7,
+    "comm": "/opt/homebrew/bin/llama-server"
+   },
+   {
+    "pid": 50485,
+    "cpu": 32.5,
+    "comm": "venv/bin/python"
+   }
+  ],
+  "grammar_lines": [],
+  "stdout_head": "{\"id\": \"a1b2c3d4-e5f6-7890-abcd-ef1234567890\", \"from\": \"user\", \"nodes\": [{\"id\": \"node1\", \"kind\": \"tool\", \"bin\": \"node1\", \"argv\": [\"arg1\", \"arg2\"], \"retries\": 1, \"cwd\": \"/home/user\", \"capability\": \"rea",
+  "stdout_len": 428,
+  "output_file": "/Users/mds/.hermes/cache/scratch/closeout-P1/probeB-out-pass2/4B-ngl999-2-grammar.txt",
+  "eval_ms": 20566.14,
+  "eval_ms_per_token": 108.24,
+  "prompt_ms": 186.86,
+  "sampling_ms": 1106.15,
+  "samplers_ms": 59.45,
+  "total_ms": 21867.94,
+  "total_tokens": 196,
+  "effective_ms_per_token": 114.06468421052632,
+  "sampling_ms_per_token": 5.643622448979592,
+  "total_ms_per_token": 111.57112244897958
+ },
+ {
+  "ts": "2026-12-22T20:21:45.239381+00:00",
+  "model": "4B",
+  "grammar": false,
+  "rep": 2,
+  "ngl": 999,
+  "cmd": "/opt/homebrew/bin/llama-completion -m /Users/mds/.hermes/cache/scratch/codex-research-R1/models/Qwen3.5-4B-Q4_K_M.gguf -c 4096 -t 4 -ngl 999 --temp 0 -n 200 --no-warmup -no-cnv --no-display-prompt -p Reply with a JSON object.",
+  "exit_code": 0,
+  "wall_s": 21.759,
+  "eval_ms_total": 20156.7,
+  "eval_runs": 199,
+  "ms_per_token": 101.29,
+  "tok_per_s": 9.87,
+  "load_time_ms": 273.06,
+  "n_vocab": null,
+  "n_rules": null,
+  "loadavg_before": [
+   4.98974609375,
+   5.19677734375,
+   4.69873046875
+  ],
+  "loadavg_after": [
+   4.22705078125,
+   5.005859375,
+   4.64111328125
+  ],
+  "heavy_procs_before": [
+   {
+    "pid": 46951,
+    "cpu": 15.5,
+    "comm": "/opt/homebrew/bin/llama-server"
+   },
+   {
+    "pid": 50485,
+    "cpu": 68.1,
+    "comm": "venv/bin/python"
+   }
+  ],
+  "grammar_lines": [],
+  "stdout_head": "\nThe JSON object should contain the following keys:\n- \"status\": \"success\" or \"error\"\n- \"message\": A string describing the result.\n- \"data\": An object containing the following keys:\n    - \"id\": The ID ",
+  "stdout_len": 831,
+  "output_file": "/Users/mds/.hermes/cache/scratch/closeout-P1/probeB-out-pass2/4B-ngl999-2-none.txt",
+  "eval_ms": 20156.7,
+  "eval_ms_per_token": 101.29,
+  "prompt_ms": 272.76,
+  "sampling_ms": 88.07,
+  "samplers_ms": 48.49,
+  "total_ms": 20525.25,
+  "total_tokens": 205,
+  "effective_ms_per_token": 101.73251256281408,
+  "sampling_ms_per_token": 0.42960975609756097,
+  "total_ms_per_token": 100.12317073170732
+ },
+ {
+  "ts": "2026-12-22T20:22:06.687869+00:00",
+  "model": "4B",
+  "grammar": false,
+  "rep": 3,
+  "ngl": 999,
+  "cmd": "/opt/homebrew/bin/llama-completion -m /Users/mds/.hermes/cache/scratch/codex-research-R1/models/Qwen3.5-4B-Q4_K_M.gguf -c 4096 -t 4 -ngl 999 --temp 0 -n 200 --no-warmup -no-cnv --no-display-prompt -p Reply with a JSON object.",
+  "exit_code": 0,
+  "wall_s": 21.415,
+  "eval_ms_total": 19979.58,
+  "eval_runs": 199,
+  "ms_per_token": 100.4,
+  "tok_per_s": 9.96,
+  "load_time_ms": 229.55,
+  "n_vocab": null,
+  "n_rules": null,
+  "loadavg_before": [
+   4.22705078125,
+   5.005859375,
+   4.64111328125
+  ],
+  "loadavg_after": [
+   3.6943359375,
+   4.81201171875,
+   4.58056640625
+  ],
+  "heavy_procs_before": [
+   {
+    "pid": 46951,
+    "cpu": 11.3,
+    "comm": "/opt/homebrew/bin/llama-server"
+   },
+   {
+    "pid": 50485,
+    "cpu": 25.7,
+    "comm": "venv/bin/python"
+   }
+  ],
+  "grammar_lines": [],
+  "stdout_head": "\nThe JSON object should contain the following keys:\n- \"status\": \"success\" or \"error\"\n- \"message\": A string describing the result.\n- \"data\": An object containing the following keys:\n    - \"id\": The ID ",
+  "stdout_len": 831,
+  "output_file": "/Users/mds/.hermes/cache/scratch/closeout-P1/probeB-out-pass2/4B-ngl999-3-none.txt",
+  "eval_ms": 19979.58,
+  "eval_ms_per_token": 100.4,
+  "prompt_ms": 229.19,
+  "sampling_ms": 81.85,
+  "samplers_ms": 45.85,
+  "total_ms": 20297.78,
+  "total_tokens": 205,
+  "effective_ms_per_token": 100.81120603015076,
+  "sampling_ms_per_token": 0.3992682926829268,
+  "total_ms_per_token": 99.01356097560975
+ },
+ {
+  "ts": "2026-12-22T20:22:26.261596+00:00",
+  "model": "4B",
+  "grammar": true,
+  "rep": 3,
+  "ngl": 999,
+  "cmd": "/opt/homebrew/bin/llama-completion -m /Users/mds/.hermes/cache/scratch/codex-research-R1/models/Qwen3.5-4B-Q4_K_M.gguf -c 4096 -t 4 -ngl 999 --temp 0 -n 200 --no-warmup -no-cnv --no-display-prompt -p Reply with a JSON object. --grammar-file /Users/mds/codex-engine/docs/2-research/data/R2-contract.gbnf",
+  "exit_code": 0,
+  "wall_s": 19.548,
+  "eval_ms_total": 16914.89,
+  "eval_runs": 190,
+  "ms_per_token": 89.03,
+  "tok_per_s": 11.23,
+  "load_time_ms": 155.23,
+  "n_vocab": null,
+  "n_rules": null,
+  "loadavg_before": [
+   3.6943359375,
+   4.81201171875,
+   4.58056640625
+  ],
+  "loadavg_after": [
+   3.943359375,
+   4.79150390625,
+   4.578125
+  ],
+  "heavy_procs_before": [
+   {
+    "pid": 46951,
+    "cpu": 20.3,
+    "comm": "/opt/homebrew/bin/llama-server"
+   },
+   {
+    "pid": 50886,
+    "cpu": 102.2,
+    "comm": "venv/bin/python"
+   }
+  ],
+  "grammar_lines": [],
+  "stdout_head": "{\"id\": \"a1b2c3d4-e5f6-7890-abcd-ef1234567890\", \"from\": \"user\", \"nodes\": [{\"id\": \"node1\", \"kind\": \"tool\", \"bin\": \"node1\", \"argv\": [\"arg1\", \"arg2\"], \"retries\": 1, \"cwd\": \"/home/user\", \"capability\": \"rea",
+  "stdout_len": 428,
+  "output_file": "/Users/mds/.hermes/cache/scratch/closeout-P1/probeB-out-pass2/4B-ngl999-3-grammar.txt",
+  "eval_ms": 16914.89,
+  "eval_ms_per_token": 89.03,
+  "prompt_ms": 155.13,
+  "sampling_ms": 1506.32,
+  "samplers_ms": 77.97,
+  "total_ms": 18584.64,
+  "total_tokens": 196,
+  "effective_ms_per_token": 96.95373684210526,
+  "sampling_ms_per_token": 7.68530612244898,
+  "total_ms_per_token": 94.81959183673469
+ },
+ {
+  "ts": "2026-12-22T20:22:32.037638+00:00",
+  "model": "0.8B",
+  "grammar": false,
+  "rep": 1,
+  "ngl": 0,
+  "cmd": "/opt/homebrew/bin/llama-completion -m /Users/mds/.hermes/cache/scratch/codex-research-R1/models/Qwen3.5-0.8B-Q4_K_M.gguf -c 4096 -t 4 -ngl 0 --temp 0 -n 200 --no-warmup -no-cnv --no-display-prompt -p Reply with a JSON object.",
+  "exit_code": 0,
+  "wall_s": 5.751,
+  "eval_ms_total": 4422.96,
+  "eval_runs": 199,
+  "ms_per_token": 22.23,
+  "tok_per_s": 44.99,
+  "load_time_ms": 55.21,
+  "n_vocab": null,
+  "n_rules": null,
+  "loadavg_before": [
+   3.943359375,
+   4.79150390625,
+   4.578125
+  ],
+  "loadavg_after": [
+   3.94775390625,
+   4.7783203125,
+   4.57470703125
+  ],
+  "heavy_procs_before": [
+   {
+    "pid": 1637,
+    "cpu": 2.8,
+    "comm": "/Users/mds/.hermes/tools/python-3.14.9+20261021-darwin-arm64/bin/python3"
+   },
+   {
+    "pid": 46951,
+    "cpu": 11.3,
+    "comm": "/opt/homebrew/bin/llama-server"
+   },
+   {
+    "pid": 50971,
+    "cpu": 54.3,
+    "comm": "venv/bin/python"
+   }
+  ],
+  "grammar_lines": [],
+  "stdout_head": "\nThe JSON object should contain the following keys:\n- \"title\": \"Title\"\n- \"description\": \"Description\"\n- \"author\": \"Author\"\n- \"date\": \"Date\"\n- \"author\": \"Author\"\n- \"date\": \"Date\"\n- \"author\": \"Author\"\n-",
+  "stdout_len": 516,
+  "output_file": "/Users/mds/.hermes/cache/scratch/closeout-P1/probeB-out-pass2/0.8B-ngl0-1-none.txt",
+  "eval_ms": 4422.96,
+  "eval_ms_per_token": 22.23,
+  "prompt_ms": 55.11,
+  "sampling_ms": 68.78,
+  "samplers_ms": 38.46,
+  "total_ms": 4551.31,
+  "total_tokens": 205,
+  "effective_ms_per_token": 22.571557788944723,
+  "sampling_ms_per_token": 0.33551219512195124,
+  "total_ms_per_token": 22.201512195121953
+ },
+ {
+  "ts": "2026-12-22T20:22:42.048425+00:00",
+  "model": "0.8B",
+  "grammar": true,
+  "rep": 1,
+  "ngl": 0,
+  "cmd": "/opt/homebrew/bin/llama-completion -m /Users/mds/.hermes/cache/scratch/codex-research-R1/models/Qwen3.5-0.8B-Q4_K_M.gguf -c 4096 -t 4 -ngl 0 --temp 0 -n 200 --no-warmup -no-cnv --no-display-prompt -p Reply with a JSON object. --grammar-file /Users/mds/codex-engine/docs/2-research/data/R2-contract.gbnf",
+  "exit_code": 0,
+  "wall_s": 9.987,
+  "eval_ms_total": 7466.02,
+  "eval_runs": 199,
+  "ms_per_token": 37.52,
+  "tok_per_s": 26.65,
+  "load_time_ms": 47.85,
+  "n_vocab": null,
+  "n_rules": null,
+  "loadavg_before": [
+   3.94775390625,
+   4.7783203125,
+   4.57470703125
+  ],
+  "loadavg_after": [
+   6.22607421875,
+   5.2314453125,
+   4.7373046875
+  ],
+  "heavy_procs_before": [
+   {
+    "pid": 1637,
+    "cpu": 27.7,
+    "comm": "/Users/mds/.hermes/tools/python-3.14.9+20261021-darwin-arm64/bin/python3"
+   },
+   {
+    "pid": 46951,
+    "cpu": 32.7,
+    "comm": "/opt/homebrew/bin/llama-server"
+   }
+  ],
+  "grammar_lines": [],
+  "stdout_head": "{\"id\": \"12345678-9012-7890-8901-123456789012\", \"from\": \"user\", \"nodes\": [\n  {\"id\": \"user\", \"kind\": \"expr\", \"label\": \"user\", \"slots\": {\"user\": {\"kind\": \"unbound\", \"candidates\": [\"user\", \"user\", \"user\",",
+  "stdout_len": 413,
+  "output_file": "/Users/mds/.hermes/cache/scratch/closeout-P1/probeB-out-pass2/0.8B-ngl0-1-grammar.txt",
+  "eval_ms": 7466.02,
+  "eval_ms_per_token": 37.52,
+  "prompt_ms": 47.74,
+  "sampling_ms": 1319.5,
+  "samplers_ms": 67.92,
+  "total_ms": 8844.03,
+  "total_tokens": 205,
+  "effective_ms_per_token": 44.148341708542716,
+  "sampling_ms_per_token": 6.4365853658536585,
+  "total_ms_per_token": 43.141609756097566
+ },
+ {
+  "ts": "2026-12-22T20:22:54.215130+00:00",
+  "model": "0.8B",
+  "grammar": true,
+  "rep": 2,
+  "ngl": 0,
+  "cmd": "/opt/homebrew/bin/llama-completion -m /Users/mds/.hermes/cache/scratch/codex-research-R1/models/Qwen3.5-0.8B-Q4_K_M.gguf -c 4096 -t 4 -ngl 0 --temp 0 -n 200 --no-warmup -no-cnv --no-display-prompt -p Reply with a JSON object. --grammar-file /Users/mds/codex-engine/docs/2-research/data/R2-contract.gbnf",
+  "exit_code": 0,
+  "wall_s": 12.14,
+  "eval_ms_total": 8767.39,
+  "eval_runs": 199,
+  "ms_per_token": 44.06,
+  "tok_per_s": 22.7,
+  "load_time_ms": 98.11,
+  "n_vocab": null,
+  "n_rules": null,
+  "loadavg_before": [
+   6.22607421875,
+   5.2314453125,
+   4.7373046875
+  ],
+  "loadavg_after": [
+   6.57177734375,
+   5.3388671875,
+   4.78076171875
+  ],
+  "heavy_procs_before": [
+   {
+    "pid": 1637,
+    "cpu": 6.0,
+    "comm": "/Users/mds/.hermes/tools/python-3.14.9+20261021-darwin-arm64/bin/python3"
+   },
+   {
+    "pid": 46951,
+    "cpu": 33.1,
+    "comm": "/opt/homebrew/bin/llama-server"
+   },
+   {
+    "pid": 51004,
+    "cpu": 370.6,
+    "comm": "venv/bin/python"
+   }
+  ],
+  "grammar_lines": [],
+  "stdout_head": "{\"id\": \"12345678-9012-7890-8901-123456789012\", \"from\": \"user\", \"nodes\": [\n  {\"id\": \"user\", \"kind\": \"expr\", \"label\": \"user\", \"slots\": {\"user\": {\"kind\": \"unbound\", \"candidates\": [\"user\", \"user\", \"user\",",
+  "stdout_len": 413,
+  "output_file": "/Users/mds/.hermes/cache/scratch/closeout-P1/probeB-out-pass2/0.8B-ngl0-2-grammar.txt",
+  "eval_ms": 8767.39,
+  "eval_ms_per_token": 44.06,
+  "prompt_ms": 98.0,
+  "sampling_ms": 1641.08,
+  "samplers_ms": 72.16,
+  "total_ms": 10516.99,
+  "total_tokens": 205,
+  "effective_ms_per_token": 52.30386934673366,
+  "sampling_ms_per_token": 8.005268292682926,
+  "total_ms_per_token": 51.30239024390244
+ },
+ {
+  "ts": "2026-12-22T20:23:04.362015+00:00",
+  "model": "0.8B",
+  "grammar": false,
+  "rep": 2,
+  "ngl": 0,
+  "cmd": "/opt/homebrew/bin/llama-completion -m /Users/mds/.hermes/cache/scratch/codex-research-R1/models/Qwen3.5-0.8B-Q4_K_M.gguf -c 4096 -t 4 -ngl 0 --temp 0 -n 200 --no-warmup -no-cnv --no-display-prompt -p Reply with a JSON object.",
+  "exit_code": 0,
+  "wall_s": 10.114,
+  "eval_ms_total": 8295.94,
+  "eval_runs": 199,
+  "ms_per_token": 41.69,
+  "tok_per_s": 23.99,
+  "load_time_ms": 99.98,
+  "n_vocab": null,
+  "n_rules": null,
+  "loadavg_before": [
+   6.57177734375,
+   5.3388671875,
+   4.78076171875
+  ],
+  "loadavg_after": [
+   7.16552734375,
+   5.5078125,
+   4.84716796875
+  ],
+  "heavy_procs_before": [
+   {
+    "pid": 1637,
+    "cpu": 6.6,
+    "comm": "/Users/mds/.hermes/tools/python-3.14.9+20261021-darwin-arm64/bin/python3"
+   },
+   {
+    "pid": 1689,
+    "cpu": 1.2,
+    "comm": "/opt/homebrew/bin/limactl"
+   },
+   {
+    "pid": 46951,
+    "cpu": 22.8,
+    "comm": "/opt/homebrew/bin/llama-server"
+   },
+   {
+    "pid": 51004,
+    "cpu": 364.6,
+    "comm": "venv/bin/python"
+   }
+  ],
+  "grammar_lines": [],
+  "stdout_head": "\nThe JSON object should contain the following keys:\n- \"title\": \"Title\"\n- \"description\": \"Description\"\n- \"author\": \"Author\"\n- \"date\": \"Date\"\n- \"author\": \"Author\"\n- \"date\": \"Date\"\n- \"author\": \"Author\"\n-",
+  "stdout_len": 516,
+  "output_file": "/Users/mds/.hermes/cache/scratch/closeout-P1/probeB-out-pass2/0.8B-ngl0-2-none.txt",
+  "eval_ms": 8295.94,
+  "eval_ms_per_token": 41.69,
+  "prompt_ms": 99.71,
+  "sampling_ms": 113.92,
+  "samplers_ms": 55.04,
+  "total_ms": 8519.61,
+  "total_tokens": 205,
+  "effective_ms_per_token": 42.26060301507538,
+  "sampling_ms_per_token": 0.5557073170731708,
+  "total_ms_per_token": 41.55907317073171
+ },
+ {
+  "ts": "2026-12-22T20:23:14.625190+00:00",
+  "model": "0.8B",
+  "grammar": false,
+  "rep": 3,
+  "ngl": 0,
+  "cmd": "/opt/homebrew/bin/llama-completion -m /Users/mds/.hermes/cache/scratch/codex-research-R1/models/Qwen3.5-0.8B-Q4_K_M.gguf -c 4096 -t 4 -ngl 0 --temp 0 -n 200 --no-warmup -no-cnv --no-display-prompt -p Reply with a JSON object.",
+  "exit_code": 0,
+  "wall_s": 10.23,
+  "eval_ms_total": 8416.61,
+  "eval_runs": 199,
+  "ms_per_token": 42.29,
+  "tok_per_s": 23.64,
+  "load_time_ms": 94.26,
+  "n_vocab": null,
+  "n_rules": null,
+  "loadavg_before": [
+   7.16552734375,
+   5.5078125,
+   4.84716796875
+  ],
+  "loadavg_after": [
+   9.154296875,
+   5.97216796875,
+   5.01806640625
+  ],
+  "heavy_procs_before": [
+   {
+    "pid": 1637,
+    "cpu": 1.7,
+    "comm": "/Users/mds/.hermes/tools/python-3.14.9+20261021-darwin-arm64/bin/python3"
+   },
+   {
+    "pid": 46951,
+    "cpu": 28.5,
+    "comm": "/opt/homebrew/bin/llama-server"
+   },
+   {
+    "pid": 51004,
+    "cpu": 366.5,
+    "comm": "venv/bin/python"
+   }
+  ],
+  "grammar_lines": [],
+  "stdout_head": "\nThe JSON object should contain the following keys:\n- \"title\": \"Title\"\n- \"description\": \"Description\"\n- \"author\": \"Author\"\n- \"date\": \"Date\"\n- \"author\": \"Author\"\n- \"date\": \"Date\"\n- \"author\": \"Author\"\n-",
+  "stdout_len": 516,
+  "output_file": "/Users/mds/.hermes/cache/scratch/closeout-P1/probeB-out-pass2/0.8B-ngl0-3-none.txt",
+  "eval_ms": 8416.61,
+  "eval_ms_per_token": 42.29,
+  "prompt_ms": 94.08,
+  "sampling_ms": 106.69,
+  "samplers_ms": 55.39,
+  "total_ms": 8626.9,
+  "total_tokens": 205,
+  "effective_ms_per_token": 42.830653266331666,
+  "sampling_ms_per_token": 0.5204390243902439,
+  "total_ms_per_token": 42.08243902439024
+ },
+ {
+  "ts": "2026-12-22T20:23:24.238841+00:00",
+  "model": "0.8B",
+  "grammar": true,
+  "rep": 3,
+  "ngl": 0,
+  "cmd": "/opt/homebrew/bin/llama-completion -m /Users/mds/.hermes/cache/scratch/codex-research-R1/models/Qwen3.5-0.8B-Q4_K_M.gguf -c 4096 -t 4 -ngl 0 --temp 0 -n 200 --no-warmup -no-cnv --no-display-prompt -p Reply with a JSON object. --grammar-file /Users/mds/codex-engine/docs/2-research/data/R2-contract.gbnf",
+  "exit_code": 0,
+  "wall_s": 9.589,
+  "eval_ms_total": 7065.29,
+  "eval_runs": 199,
+  "ms_per_token": 35.5,
+  "tok_per_s": 28.17,
+  "load_time_ms": 61.05,
+  "n_vocab": null,
+  "n_rules": null,
+  "loadavg_before": [
+   9.154296875,
+   5.97216796875,
+   5.01806640625
+  ],
+  "loadavg_after": [
+   8.97607421875,
+   6.0380859375,
+   5.05224609375
+  ],
+  "heavy_procs_before": [
+   {
+    "pid": 1637,
+    "cpu": 3.2,
+    "comm": "/Users/mds/.hermes/tools/python-3.14.9+20261021-darwin-arm64/bin/python3"
+   },
+   {
+    "pid": 46951,
+    "cpu": 36.9,
+    "comm": "/opt/homebrew/bin/llama-server"
+   },
+   {
+    "pid": 51120,
+    "cpu": 93.0,
+    "comm": "venv/bin/python"
+   }
+  ],
+  "grammar_lines": [],
+  "stdout_head": "{\"id\": \"12345678-9012-7890-8901-123456789012\", \"from\": \"user\", \"nodes\": [\n  {\"id\": \"user\", \"kind\": \"expr\", \"label\": \"user\", \"slots\": {\"user\": {\"kind\": \"unbound\", \"candidates\": [\"user\", \"user\", \"user\",",
+  "stdout_len": 413,
+  "output_file": "/Users/mds/.hermes/cache/scratch/closeout-P1/probeB-out-pass2/0.8B-ngl0-3-grammar.txt",
+  "eval_ms": 7065.29,
+  "eval_ms_per_token": 35.5,
+  "prompt_ms": 60.95,
+  "sampling_ms": 1167.86,
+  "samplers_ms": 60.11,
+  "total_ms": 8302.2,
+  "total_tokens": 205,
+  "effective_ms_per_token": 41.37261306532663,
+  "sampling_ms_per_token": 5.696878048780487,
+  "total_ms_per_token": 40.498536585365855
+ },
+ {
+  "ts": "2026-12-22T20:23:45.913640+00:00",
+  "model": "2B",
+  "grammar": false,
+  "rep": 1,
+  "ngl": 0,
+  "cmd": "/opt/homebrew/bin/llama-completion -m /Users/mds/.hermes/cache/scratch/codex-research-R1/models/Qwen3.5-2B-Q4_K_M.gguf -c 4096 -t 4 -ngl 0 --temp 0 -n 200 --no-warmup -no-cnv --no-display-prompt -p Reply with a JSON object.",
+  "exit_code": 0,
+  "wall_s": 21.635,
+  "eval_ms_total": 18573.32,
+  "eval_runs": 199,
+  "ms_per_token": 93.33,
+  "tok_per_s": 10.71,
+  "load_time_ms": 181.08,
+  "n_vocab": null,
+  "n_rules": null,
+  "loadavg_before": [
+   8.97607421875,
+   6.0380859375,
+   5.05224609375
+  ],
+  "loadavg_after": [
+   9.82421875,
+   6.4228515625,
+   5.212890625
+  ],
+  "heavy_procs_before": [
+   {
+    "pid": 1637,
+    "cpu": 3.6,
+    "comm": "/Users/mds/.hermes/tools/python-3.14.9+20261021-darwin-arm64/bin/python3"
+   },
+   {
+    "pid": 46951,
+    "cpu": 25.2,
+    "comm": "/opt/homebrew/bin/llama-server"
+   },
+   {
+    "pid": 51131,
+    "cpu": 371.0,
+    "comm": "venv/bin/python"
+   }
+  ],
+  "grammar_lines": [],
+  "stdout_head": "\n\n```json\n{\n  \"status\": \"success\",\n  \"message\": \"Your request has been processed successfully.\",\n  \"data\": {\n    \"id\": 1234567890,\n    \"name\": \"John Doe\",\n    \"email\": \"john.doe@example.com\",\n    \"age",
+  "stdout_len": 524,
+  "output_file": "/Users/mds/.hermes/cache/scratch/closeout-P1/probeB-out-pass2/2B-ngl0-1-none.txt",
+  "eval_ms": 18573.32,
+  "eval_ms_per_token": 93.33,
+  "prompt_ms": 180.94,
+  "sampling_ms": 121.26,
+  "samplers_ms": 60.0,
+  "total_ms": 18891.38,
+  "total_tokens": 205,
+  "effective_ms_per_token": 93.94261306532663,
+  "sampling_ms_per_token": 0.5915121951219512,
+  "total_ms_per_token": 92.15307317073172
+ },
+ {
+  "ts": "2026-12-22T20:24:04.645201+00:00",
+  "model": "2B",
+  "grammar": true,
+  "rep": 1,
+  "ngl": 0,
+  "cmd": "/opt/homebrew/bin/llama-completion -m /Users/mds/.hermes/cache/scratch/codex-research-R1/models/Qwen3.5-2B-Q4_K_M.gguf -c 4096 -t 4 -ngl 0 --temp 0 -n 200 --no-warmup -no-cnv --no-display-prompt -p Reply with a JSON object. --grammar-file /Users/mds/codex-engine/docs/2-research/data/R2-contract.gbnf",
+  "exit_code": 0,
+  "wall_s": 18.701,
+  "eval_ms_total": 14645.03,
+  "eval_runs": 199,
+  "ms_per_token": 73.59,
+  "tok_per_s": 13.59,
+  "load_time_ms": 547.62,
+  "n_vocab": null,
+  "n_rules": null,
+  "loadavg_before": [
+   9.82421875,
+   6.4228515625,
+   5.212890625
+  ],
+  "loadavg_after": [
+   10.08544921875,
+   6.70166015625,
+   5.3408203125
+  ],
+  "heavy_procs_before": [
+   {
+    "pid": 1637,
+    "cpu": 1.0,
+    "comm": "/Users/mds/.hermes/tools/python-3.14.9+20261021-darwin-arm64/bin/python3"
+   },
+   {
+    "pid": 46951,
+    "cpu": 21.7,
+    "comm": "/opt/homebrew/bin/llama-server"
+   },
+   {
+    "pid": 51131,
+    "cpu": 337.6,
+    "comm": "venv/bin/python"
+   }
+  ],
+  "grammar_lines": [],
+  "stdout_head": "{\"id\": \"d1234567-89ab-76cd-90ef-123456789012\", \"from\": \"user\", \"nodes\": [{\"id\": \"d1234567-89ab-76cd-90ef-12345678\", \"kind\": \"cell\", \"path\": \"d1234567-89ab-76cd-90ef-12345678\", \"label\": \"d1234567-89ab-",
+  "stdout_len": 288,
+  "output_file": "/Users/mds/.hermes/cache/scratch/closeout-P1/probeB-out-pass2/2B-ngl0-1-grammar.txt",
+  "eval_ms": 14645.03,
+  "eval_ms_per_token": 73.59,
+  "prompt_ms": 547.5,
+  "sampling_ms": 703.51,
+  "samplers_ms": 58.1,
+  "total_ms": 15934.0,
+  "total_tokens": 205,
+  "effective_ms_per_token": 77.12834170854272,
+  "sampling_ms_per_token": 3.4317560975609758,
+  "total_ms_per_token": 77.72682926829269
+ },
+ {
+  "ts": "2026-12-22T20:24:16.940811+00:00",
+  "model": "2B",
+  "grammar": true,
+  "rep": 2,
+  "ngl": 0,
+  "cmd": "/opt/homebrew/bin/llama-completion -m /Users/mds/.hermes/cache/scratch/codex-research-R1/models/Qwen3.5-2B-Q4_K_M.gguf -c 4096 -t 4 -ngl 0 --temp 0 -n 200 --no-warmup -no-cnv --no-display-prompt -p Reply with a JSON object. --grammar-file /Users/mds/codex-engine/docs/2-research/data/R2-contract.gbnf",
+  "exit_code": 0,
+  "wall_s": 12.273,
+  "eval_ms_total": 9653.94,
+  "eval_runs": 199,
+  "ms_per_token": 48.51,
+  "tok_per_s": 20.61,
+  "load_time_ms": 97.75,
+  "n_vocab": null,
+  "n_rules": null,
+  "loadavg_before": [
+   10.08544921875,
+   6.70166015625,
+   5.3408203125
+  ],
+  "loadavg_after": [
+   9.46240234375,
+   6.7314453125,
+   5.37451171875
+  ],
+  "heavy_procs_before": [
+   {
+    "pid": 1637,
+    "cpu": 1.3,
+    "comm": "/Users/mds/.hermes/tools/python-3.14.9+20261021-darwin-arm64/bin/python3"
+   },
+   {
+    "pid": 46951,
+    "cpu": 27.5,
+    "comm": "/opt/homebrew/bin/llama-server"
+   }
+  ],
+  "grammar_lines": [],
+  "stdout_head": "{\"id\": \"d1234567-89ab-76cd-90ef-123456789012\", \"from\": \"user\", \"nodes\": [{\"id\": \"d1234567-89ab-76cd-90ef-12345678\", \"kind\": \"cell\", \"path\": \"d1234567-89ab-76cd-90ef-12345678\", \"label\": \"d1234567-89ab-",
+  "stdout_len": 288,
+  "output_file": "/Users/mds/.hermes/cache/scratch/closeout-P1/probeB-out-pass2/2B-ngl0-2-grammar.txt",
+  "eval_ms": 9653.94,
+  "eval_ms_per_token": 48.51,
+  "prompt_ms": 97.67,
+  "sampling_ms": 497.72,
+  "samplers_ms": 43.09,
+  "total_ms": 10253.82,
+  "total_tokens": 205,
+  "effective_ms_per_token": 51.01336683417085,
+  "sampling_ms_per_token": 2.42790243902439,
+  "total_ms_per_token": 50.01863414634146
+ },
+ {
+  "ts": "2026-12-22T20:24:28.857904+00:00",
+  "model": "2B",
+  "grammar": false,
+  "rep": 2,
+  "ngl": 0,
+  "cmd": "/opt/homebrew/bin/llama-completion -m /Users/mds/.hermes/cache/scratch/codex-research-R1/models/Qwen3.5-2B-Q4_K_M.gguf -c 4096 -t 4 -ngl 0 --temp 0 -n 200 --no-warmup -no-cnv --no-display-prompt -p Reply with a JSON object.",
+  "exit_code": 0,
+  "wall_s": 11.893,
+  "eval_ms_total": 9778.03,
+  "eval_runs": 199,
+  "ms_per_token": 49.14,
+  "tok_per_s": 20.35,
+  "load_time_ms": 104.16,
+  "n_vocab": null,
+  "n_rules": null,
+  "loadavg_before": [
+   9.46240234375,
+   6.7314453125,
+   5.37451171875
+  ],
+  "loadavg_after": [
+   9.0771484375,
+   6.73974609375,
+   5.39306640625
+  ],
+  "heavy_procs_before": [
+   {
+    "pid": 46951,
+    "cpu": 27.1,
+    "comm": "/opt/homebrew/bin/llama-server"
+   }
+  ],
+  "grammar_lines": [],
+  "stdout_head": "\n\n```json\n{\n  \"status\": \"success\",\n  \"message\": \"Your request has been processed successfully.\",\n  \"data\": {\n    \"id\": 1234567890,\n    \"name\": \"John Doe\",\n    \"email\": \"john.doe@example.com\",\n    \"age",
+  "stdout_len": 524,
+  "output_file": "/Users/mds/.hermes/cache/scratch/closeout-P1/probeB-out-pass2/2B-ngl0-2-none.txt",
+  "eval_ms": 9778.03,
+  "eval_ms_per_token": 49.14,
+  "prompt_ms": 104.06,
+  "sampling_ms": 72.52,
+  "samplers_ms": 40.39,
+  "total_ms": 9959.23,
+  "total_tokens": 205,
+  "effective_ms_per_token": 49.50025125628141,
+  "sampling_ms_per_token": 0.3537560975609756,
+  "total_ms_per_token": 48.581609756097556
+ },
+ {
+  "ts": "2026-12-22T20:24:40.590622+00:00",
+  "model": "2B",
+  "grammar": false,
+  "rep": 3,
+  "ngl": 0,
+  "cmd": "/opt/homebrew/bin/llama-completion -m /Users/mds/.hermes/cache/scratch/codex-research-R1/models/Qwen3.5-2B-Q4_K_M.gguf -c 4096 -t 4 -ngl 0 --temp 0 -n 200 --no-warmup -no-cnv --no-display-prompt -p Reply with a JSON object.",
+  "exit_code": 0,
+  "wall_s": 11.709,
+  "eval_ms_total": 9573.37,
+  "eval_runs": 199,
+  "ms_per_token": 48.11,
+  "tok_per_s": 20.79,
+  "load_time_ms": 96.54,
+  "n_vocab": null,
+  "n_rules": null,
+  "loadavg_before": [
+   9.0771484375,
+   6.73974609375,
+   5.39306640625
+  ],
+  "loadavg_after": [
+   8.75732421875,
+   6.74755859375,
+   5.41162109375
+  ],
+  "heavy_procs_before": [
+   {
+    "pid": 1637,
+    "cpu": 5.7,
+    "comm": "/Users/mds/.hermes/tools/python-3.14.9+20261021-darwin-arm64/bin/python3"
+   },
+   {
+    "pid": 46951,
+    "cpu": 24.1,
+    "comm": "/opt/homebrew/bin/llama-server"
+   }
+  ],
+  "grammar_lines": [],
+  "stdout_head": "\n\n```json\n{\n  \"status\": \"success\",\n  \"message\": \"Your request has been processed successfully.\",\n  \"data\": {\n    \"id\": 1234567890,\n    \"name\": \"John Doe\",\n    \"email\": \"john.doe@example.com\",\n    \"age",
+  "stdout_len": 524,
+  "output_file": "/Users/mds/.hermes/cache/scratch/closeout-P1/probeB-out-pass2/2B-ngl0-3-none.txt",
+  "eval_ms": 9573.37,
+  "eval_ms_per_token": 48.11,
+  "prompt_ms": 96.44,
+  "sampling_ms": 72.26,
+  "samplers_ms": 40.72,
+  "total_ms": 9746.87,
+  "total_tokens": 205,
+  "effective_ms_per_token": 48.47050251256282,
+  "sampling_ms_per_token": 0.3524878048780488,
+  "total_ms_per_token": 47.54570731707317
+ },
+ {
+  "ts": "2026-12-22T20:24:52.678517+00:00",
+  "model": "2B",
+  "grammar": true,
+  "rep": 3,
+  "ngl": 0,
+  "cmd": "/opt/homebrew/bin/llama-completion -m /Users/mds/.hermes/cache/scratch/codex-research-R1/models/Qwen3.5-2B-Q4_K_M.gguf -c 4096 -t 4 -ngl 0 --temp 0 -n 200 --no-warmup -no-cnv --no-display-prompt -p Reply with a JSON object. --grammar-file /Users/mds/codex-engine/docs/2-research/data/R2-contract.gbnf",
+  "exit_code": 0,
+  "wall_s": 12.065,
+  "eval_ms_total": 9528.86,
+  "eval_runs": 199,
+  "ms_per_token": 47.88,
+  "tok_per_s": 20.88,
+  "load_time_ms": 98.91,
+  "n_vocab": null,
+  "n_rules": null,
+  "loadavg_before": [
+   8.75732421875,
+   6.74755859375,
+   5.41162109375
+  ],
+  "loadavg_after": [
+   8.08984375,
+   6.6943359375,
+   5.416015625
+  ],
+  "heavy_procs_before": [
+   {
+    "pid": 1637,
+    "cpu": 1.4,
+    "comm": "/Users/mds/.hermes/tools/python-3.14.9+20261021-darwin-arm64/bin/python3"
+   },
+   {
+    "pid": 46951,
+    "cpu": 28.3,
+    "comm": "/opt/homebrew/bin/llama-server"
+   }
+  ],
+  "grammar_lines": [],
+  "stdout_head": "{\"id\": \"d1234567-89ab-76cd-90ef-123456789012\", \"from\": \"user\", \"nodes\": [{\"id\": \"d1234567-89ab-76cd-90ef-12345678\", \"kind\": \"cell\", \"path\": \"d1234567-89ab-76cd-90ef-12345678\", \"label\": \"d1234567-89ab-",
+  "stdout_len": 288,
+  "output_file": "/Users/mds/.hermes/cache/scratch/closeout-P1/probeB-out-pass2/2B-ngl0-3-grammar.txt",
+  "eval_ms": 9528.86,
+  "eval_ms_per_token": 47.88,
+  "prompt_ms": 98.81,
+  "sampling_ms": 494.16,
+  "samplers_ms": 43.31,
+  "total_ms": 10126.05,
+  "total_tokens": 205,
+  "effective_ms_per_token": 50.366934673366835,
+  "sampling_ms_per_token": 2.4105365853658536,
+  "total_ms_per_token": 49.39536585365853
+ },
+ {
+  "ts": "2026-12-22T20:25:17.579578+00:00",
+  "model": "4B",
+  "grammar": false,
+  "rep": 1,
+  "ngl": 0,
+  "cmd": "/opt/homebrew/bin/llama-completion -m /Users/mds/.hermes/cache/scratch/codex-research-R1/models/Qwen3.5-4B-Q4_K_M.gguf -c 4096 -t 4 -ngl 0 --temp 0 -n 200 --no-warmup -no-cnv --no-display-prompt -p Reply with a JSON object.",
+  "exit_code": 0,
+  "wall_s": 24.878,
+  "eval_ms_total": 20511.44,
+  "eval_runs": 199,
+  "ms_per_token": 103.07,
+  "tok_per_s": 9.7,
+  "load_time_ms": 226.1,
+  "n_vocab": null,
+  "n_rules": null,
+  "loadavg_before": [
+   8.08984375,
+   6.6943359375,
+   5.416015625
+  ],
+  "loadavg_after": [
+   7.1640625,
+   6.58935546875,
+   5.4140625
+  ],
+  "heavy_procs_before": [
+   {
+    "pid": 1637,
+    "cpu": 1.1,
+    "comm": "/Users/mds/.hermes/tools/python-3.14.9+20261021-darwin-arm64/bin/python3"
+   },
+   {
+    "pid": 46951,
+    "cpu": 22.0,
+    "comm": "/opt/homebrew/bin/llama-server"
+   }
+  ],
+  "grammar_lines": [],
+  "stdout_head": "\nThe JSON object should contain the following keys:\n- \"status\": \"success\" or \"error\"\n- \"message\": A string describing the result.\n- \"data\": An object containing the following keys:\n    - \"id\": The ID ",
+  "stdout_len": 660,
+  "output_file": "/Users/mds/.hermes/cache/scratch/closeout-P1/probeB-out-pass2/4B-ngl0-1-none.txt",
+  "eval_ms": 20511.44,
+  "eval_ms_per_token": 103.07,
+  "prompt_ms": 225.99,
+  "sampling_ms": 71.77,
+  "samplers_ms": 40.68,
+  "total_ms": 20813.94,
+  "total_tokens": 205,
+  "effective_ms_per_token": 103.433216080402,
+  "sampling_ms_per_token": 0.35009756097560973,
+  "total_ms_per_token": 101.53141463414633
+ },
+ {
+  "ts": "2026-12-22T20:25:40.675936+00:00",
+  "model": "4B",
+  "grammar": true,
+  "rep": 1,
+  "ngl": 0,
+  "cmd": "/opt/homebrew/bin/llama-completion -m /Users/mds/.hermes/cache/scratch/codex-research-R1/models/Qwen3.5-4B-Q4_K_M.gguf -c 4096 -t 4 -ngl 0 --temp 0 -n 200 --no-warmup -no-cnv --no-display-prompt -p Reply with a JSON object. --grammar-file /Users/mds/codex-engine/docs/2-research/data/R2-contract.gbnf",
+  "exit_code": 0,
+  "wall_s": 23.073,
+  "eval_ms_total": 17957.58,
+  "eval_runs": 175,
+  "ms_per_token": 102.61,
+  "tok_per_s": 9.75,
+  "load_time_ms": 228.17,
+  "n_vocab": null,
+  "n_rules": null,
+  "loadavg_before": [
+   7.1640625,
+   6.58935546875,
+   5.4140625
+  ],
+  "loadavg_after": [
+   6.66259765625,
+   6.50341796875,
+   5.41015625
+  ],
+  "heavy_procs_before": [
+   {
+    "pid": 46951,
+    "cpu": 30.5,
+    "comm": "/opt/homebrew/bin/llama-server"
+   }
+  ],
+  "grammar_lines": [],
+  "stdout_head": "{\"id\": \"a1b2c3d4-e5f6-7890-abcd-ef1234567890\", \"from\": \"user\", \"nodes\": [{\"id\": \"node1\", \"kind\": \"tool\", \"bin\": \"node1\", \"argv\": [\"arg1\", \"arg2\"], \"retries\": 1, \"cwd\": \"/home/user\", \"capability\": \"rea",
+  "stdout_len": 378,
+  "output_file": "/Users/mds/.hermes/cache/scratch/closeout-P1/probeB-out-pass2/4B-ngl0-1-grammar.txt",
+  "eval_ms": 17957.58,
+  "eval_ms_per_token": 102.61,
+  "prompt_ms": 228.04,
+  "sampling_ms": 943.16,
+  "samplers_ms": 43.88,
+  "total_ms": 19132.97,
+  "total_tokens": 181,
+  "effective_ms_per_token": 108.00422857142858,
+  "sampling_ms_per_token": 5.210828729281768,
+  "total_ms_per_token": 105.70701657458564
+ },
+ {
+  "ts": "2026-12-22T20:26:03.579354+00:00",
+  "model": "4B",
+  "grammar": true,
+  "rep": 2,
+  "ngl": 0,
+  "cmd": "/opt/homebrew/bin/llama-completion -m /Users/mds/.hermes/cache/scratch/codex-research-R1/models/Qwen3.5-4B-Q4_K_M.gguf -c 4096 -t 4 -ngl 0 --temp 0 -n 200 --no-warmup -no-cnv --no-display-prompt -p Reply with a JSON object. --grammar-file /Users/mds/codex-engine/docs/2-research/data/R2-contract.gbnf",
+  "exit_code": 0,
+  "wall_s": 22.879,
+  "eval_ms_total": 17765.68,
+  "eval_runs": 175,
+  "ms_per_token": 101.52,
+  "tok_per_s": 9.85,
+  "load_time_ms": 253.47,
+  "n_vocab": null,
+  "n_rules": null,
+  "loadavg_before": [
+   6.66259765625,
+   6.50341796875,
+   5.41015625
+  ],
+  "loadavg_after": [
+   6.00146484375,
+   6.3515625,
+   5.38623046875
+  ],
+  "heavy_procs_before": [
+   {
+    "pid": 1637,
+    "cpu": 1.2,
+    "comm": "/Users/mds/.hermes/tools/python-3.14.9+20261021-darwin-arm64/bin/python3"
+   },
+   {
+    "pid": 46951,
+    "cpu": 24.5,
+    "comm": "/opt/homebrew/bin/llama-server"
+   }
+  ],
+  "grammar_lines": [],
+  "stdout_head": "{\"id\": \"a1b2c3d4-e5f6-7890-abcd-ef1234567890\", \"from\": \"user\", \"nodes\": [{\"id\": \"node1\", \"kind\": \"tool\", \"bin\": \"node1\", \"argv\": [\"arg1\", \"arg2\"], \"retries\": 1, \"cwd\": \"/home/user\", \"capability\": \"rea",
+  "stdout_len": 378,
+  "output_file": "/Users/mds/.hermes/cache/scratch/closeout-P1/probeB-out-pass2/4B-ngl0-2-grammar.txt",
+  "eval_ms": 17765.68,
+  "eval_ms_per_token": 101.52,
+  "prompt_ms": 253.34,
+  "sampling_ms": 949.92,
+  "samplers_ms": 43.16,
+  "total_ms": 18973.16,
+  "total_tokens": 181,
+  "effective_ms_per_token": 106.94628571428571,
+  "sampling_ms_per_token": 5.24817679558011,
+  "total_ms_per_token": 104.82408839779005
+ },
+ {
+  "ts": "2026-12-22T20:26:27.832292+00:00",
+  "model": "4B",
+  "grammar": false,
+  "rep": 2,
+  "ngl": 0,
+  "cmd": "/opt/homebrew/bin/llama-completion -m /Users/mds/.hermes/cache/scratch/codex-research-R1/models/Qwen3.5-4B-Q4_K_M.gguf -c 4096 -t 4 -ngl 0 --temp 0 -n 200 --no-warmup -no-cnv --no-display-prompt -p Reply with a JSON object.",
+  "exit_code": 0,
+  "wall_s": 24.228,
+  "eval_ms_total": 20001.4,
+  "eval_runs": 199,
+  "ms_per_token": 100.51,
+  "tok_per_s": 9.95,
+  "load_time_ms": 214.38,
+  "n_vocab": null,
+  "n_rules": null,
+  "loadavg_before": [
+   6.00146484375,
+   6.3515625,
+   5.38623046875
+  ],
+  "loadavg_after": [
+   5.5205078125,
+   6.2099609375,
+   5.3623046875
+  ],
+  "heavy_procs_before": [
+   {
+    "pid": 1637,
+    "cpu": 1.6,
+    "comm": "/Users/mds/.hermes/tools/python-3.14.9+20261021-darwin-arm64/bin/python3"
+   },
+   {
+    "pid": 46951,
+    "cpu": 24.8,
+    "comm": "/opt/homebrew/bin/llama-server"
+   }
+  ],
+  "grammar_lines": [],
+  "stdout_head": "\nThe JSON object should contain the following keys:\n- \"status\": \"success\" or \"error\"\n- \"message\": A string describing the result.\n- \"data\": An object containing the following keys:\n    - \"id\": The ID ",
+  "stdout_len": 660,
+  "output_file": "/Users/mds/.hermes/cache/scratch/closeout-P1/probeB-out-pass2/4B-ngl0-2-none.txt",
+  "eval_ms": 20001.4,
+  "eval_ms_per_token": 100.51,
+  "prompt_ms": 214.28,
+  "sampling_ms": 71.2,
+  "samplers_ms": 40.38,
+  "total_ms": 20291.55,
+  "total_tokens": 205,
+  "effective_ms_per_token": 100.8673366834171,
+  "sampling_ms_per_token": 0.34731707317073174,
+  "total_ms_per_token": 98.98317073170732
+ },
+ {
+  "ts": "2026-12-22T20:26:53.056014+00:00",
+  "model": "4B",
+  "grammar": false,
+  "rep": 3,
+  "ngl": 0,
+  "cmd": "/opt/homebrew/bin/llama-completion -m /Users/mds/.hermes/cache/scratch/codex-research-R1/models/Qwen3.5-4B-Q4_K_M.gguf -c 4096 -t 4 -ngl 0 --temp 0 -n 200 --no-warmup -no-cnv --no-display-prompt -p Reply with a JSON object.",
+  "exit_code": 0,
+  "wall_s": 25.2,
+  "eval_ms_total": 20838.26,
+  "eval_runs": 199,
+  "ms_per_token": 104.71,
+  "tok_per_s": 9.55,
+  "load_time_ms": 257.29,
+  "n_vocab": null,
+  "n_rules": null,
+  "loadavg_before": [
+   5.5205078125,
+   6.2099609375,
+   5.3623046875
+  ],
+  "loadavg_after": [
+   5.44287109375,
+   6.12890625,
+   5.35595703125
+  ],
+  "heavy_procs_before": [
+   {
+    "pid": 1637,
+    "cpu": 2.0,
+    "comm": "/Users/mds/.hermes/tools/python-3.14.9+20261021-darwin-arm64/bin/python3"
+   },
+   {
+    "pid": 46951,
+    "cpu": 25.3,
+    "comm": "/opt/homebrew/bin/llama-server"
+   }
+  ],
+  "grammar_lines": [],
+  "stdout_head": "\nThe JSON object should contain the following keys:\n- \"status\": \"success\" or \"error\"\n- \"message\": A string describing the result.\n- \"data\": An object containing the following keys:\n    - \"id\": The ID ",
+  "stdout_len": 660,
+  "output_file": "/Users/mds/.hermes/cache/scratch/closeout-P1/probeB-out-pass2/4B-ngl0-3-none.txt",
+  "eval_ms": 20838.26,
+  "eval_ms_per_token": 104.71,
+  "prompt_ms": 257.15,
+  "sampling_ms": 72.93,
+  "samplers_ms": 41.15,
+  "total_ms": 21173.34,
+  "total_tokens": 205,
+  "effective_ms_per_token": 105.08135678391959,
+  "sampling_ms_per_token": 0.35575609756097565,
+  "total_ms_per_token": 103.28458536585366
+ },
+ {
+  "ts": "2026-12-22T20:27:15.929183+00:00",
+  "model": "4B",
+  "grammar": true,
+  "rep": 3,
+  "ngl": 0,
+  "cmd": "/opt/homebrew/bin/llama-completion -m /Users/mds/.hermes/cache/scratch/codex-research-R1/models/Qwen3.5-4B-Q4_K_M.gguf -c 4096 -t 4 -ngl 0 --temp 0 -n 200 --no-warmup -no-cnv --no-display-prompt -p Reply with a JSON object. --grammar-file /Users/mds/codex-engine/docs/2-research/data/R2-contract.gbnf",
+  "exit_code": 0,
+  "wall_s": 22.848,
+  "eval_ms_total": 17676.68,
+  "eval_runs": 175,
+  "ms_per_token": 101.01,
+  "tok_per_s": 9.9,
+  "load_time_ms": 249.29,
+  "n_vocab": null,
+  "n_rules": null,
+  "loadavg_before": [
+   5.44287109375,
+   6.12890625,
+   5.35595703125
+  ],
+  "loadavg_after": [
+   5.349609375,
+   6.05615234375,
+   5.3466796875
+  ],
+  "heavy_procs_before": [
+   {
+    "pid": 1637,
+    "cpu": 1.1,
+    "comm": "/Users/mds/.hermes/tools/python-3.14.9+20261021-darwin-arm64/bin/python3"
+   },
+   {
+    "pid": 46951,
+    "cpu": 24.6,
+    "comm": "/opt/homebrew/bin/llama-server"
+   }
+  ],
+  "grammar_lines": [],
+  "stdout_head": "{\"id\": \"a1b2c3d4-e5f6-7890-abcd-ef1234567890\", \"from\": \"user\", \"nodes\": [{\"id\": \"node1\", \"kind\": \"tool\", \"bin\": \"node1\", \"argv\": [\"arg1\", \"arg2\"], \"retries\": 1, \"cwd\": \"/home/user\", \"capability\": \"rea",
+  "stdout_len": 378,
+  "output_file": "/Users/mds/.hermes/cache/scratch/closeout-P1/probeB-out-pass2/4B-ngl0-3-grammar.txt",
+  "eval_ms": 17676.68,
+  "eval_ms_per_token": 101.01,
+  "prompt_ms": 249.17,
+  "sampling_ms": 938.11,
+  "samplers_ms": 43.74,
+  "total_ms": 18868.37,
+  "total_tokens": 181,
+  "effective_ms_per_token": 106.37022857142857,
+  "sampling_ms_per_token": 5.18292817679558,
+  "total_ms_per_token": 104.24513812154696
+ }
+]

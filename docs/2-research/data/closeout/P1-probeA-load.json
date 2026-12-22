@@ -1,0 +1,294 @@
+{
+ "pass1": [
+  {
+   "ngl": 999,
+   "run": 1,
+   "wall_s": 10.036,
+   "exit": 0,
+   "json": {
+    "cmd": "load",
+    "model": "/Users/mds/.hermes/cache/scratch/codex-research-R1/models/Qwen3.5-0.8B-Q4_K_M.gguf",
+    "n_vocab": 248320,
+    "n_ctx_train": 262144,
+    "n_threads": 4,
+    "ngl": 999,
+    "backend_ms": 7394.934,
+    "load_ms": 733.483,
+    "ctx_ms": 253.916,
+    "n_prompt": 9,
+    "prompt_ms": 1171.139,
+    "sample_ms": 46.222,
+    "wall_ms": 9600.051,
+    "sample_token": 198
+   }
+  },
+  {
+   "ngl": 999,
+   "run": 2,
+   "wall_s": 0.9,
+   "exit": 0,
+   "json": {
+    "cmd": "load",
+    "model": "/Users/mds/.hermes/cache/scratch/codex-research-R1/models/Qwen3.5-0.8B-Q4_K_M.gguf",
+    "n_vocab": 248320,
+    "n_ctx_train": 262144,
+    "n_threads": 4,
+    "ngl": 999,
+    "backend_ms": 83.432,
+    "load_ms": 581.047,
+    "ctx_ms": 49.44,
+    "n_prompt": 9,
+    "prompt_ms": 7.692,
+    "sample_ms": 74.285,
+    "wall_ms": 796.013,
+    "sample_token": 198
+   }
+  },
+  {
+   "ngl": 999,
+   "run": 3,
+   "wall_s": 0.882,
+   "exit": 0,
+   "json": {
+    "cmd": "load",
+    "model": "/Users/mds/.hermes/cache/scratch/codex-research-R1/models/Qwen3.5-0.8B-Q4_K_M.gguf",
+    "n_vocab": 248320,
+    "n_ctx_train": 262144,
+    "n_threads": 4,
+    "ngl": 999,
+    "backend_ms": 75.819,
+    "load_ms": 563.513,
+    "ctx_ms": 48.823,
+    "n_prompt": 9,
+    "prompt_ms": 7.637,
+    "sample_ms": 61.855,
+    "wall_ms": 757.781,
+    "sample_token": 198
+   }
+  },
+  {
+   "ngl": 0,
+   "run": 1,
+   "wall_s": 1.437,
+   "exit": 0,
+   "json": {
+    "cmd": "load",
+    "model": "/Users/mds/.hermes/cache/scratch/codex-research-R1/models/Qwen3.5-0.8B-Q4_K_M.gguf",
+    "n_vocab": 248320,
+    "n_ctx_train": 262144,
+    "n_threads": 4,
+    "ngl": 0,
+    "backend_ms": 78.482,
+    "load_ms": 1151.624,
+    "ctx_ms": 10.557,
+    "n_prompt": 9,
+    "prompt_ms": 78.689,
+    "sample_ms": 0.474,
+    "wall_ms": 1319.916,
+    "sample_token": 198
+   }
+  },
+  {
+   "ngl": 0,
+   "run": 2,
+   "wall_s": 2.582,
+   "exit": 0,
+   "json": {
+    "cmd": "load",
+    "model": "/Users/mds/.hermes/cache/scratch/codex-research-R1/models/Qwen3.5-0.8B-Q4_K_M.gguf",
+    "n_vocab": 248320,
+    "n_ctx_train": 262144,
+    "n_threads": 4,
+    "ngl": 0,
+    "backend_ms": 72.909,
+    "load_ms": 2023.64,
+    "ctx_ms": 47.567,
+    "n_prompt": 9,
+    "prompt_ms": 336.386,
+    "sample_ms": 0.368,
+    "wall_ms": 2481.3,
+    "sample_token": 198
+   }
+  },
+  {
+   "ngl": 0,
+   "run": 3,
+   "wall_s": 2.317,
+   "exit": 0,
+   "json": {
+    "cmd": "load",
+    "model": "/Users/mds/.hermes/cache/scratch/codex-research-R1/models/Qwen3.5-0.8B-Q4_K_M.gguf",
+    "n_vocab": 248320,
+    "n_ctx_train": 262144,
+    "n_threads": 4,
+    "ngl": 0,
+    "backend_ms": 81.0,
+    "load_ms": 1835.436,
+    "ctx_ms": 40.384,
+    "n_prompt": 9,
+    "prompt_ms": 261.346,
+    "sample_ms": 0.507,
+    "wall_ms": 2218.895,
+    "sample_token": 198
+   }
+  }
+ ],
+ "pass2": [
+  {
+   "ngl": 999,
+   "run": 1,
+   "wall_s": 0.639,
+   "loadavg_before": [
+    3.74,
+    5.73,
+    4.74
+   ],
+   "json": {
+    "cmd": "load",
+    "model": "/Users/mds/.hermes/cache/scratch/codex-research-R1/models/Qwen3.5-0.8B-Q4_K_M.gguf",
+    "n_vocab": 248320,
+    "n_ctx_train": 262144,
+    "n_threads": 4,
+    "ngl": 999,
+    "backend_ms": 124.518,
+    "load_ms": 325.809,
+    "ctx_ms": 33.732,
+    "n_prompt": 9,
+    "prompt_ms": 8.66,
+    "sample_ms": 65.739,
+    "wall_ms": 558.758,
+    "sample_token": 198
+   }
+  },
+  {
+   "ngl": 999,
+   "run": 2,
+   "wall_s": 0.792,
+   "loadavg_before": [
+    3.74,
+    5.73,
+    4.74
+   ],
+   "json": {
+    "cmd": "load",
+    "model": "/Users/mds/.hermes/cache/scratch/codex-research-R1/models/Qwen3.5-0.8B-Q4_K_M.gguf",
+    "n_vocab": 248320,
+    "n_ctx_train": 262144,
+    "n_threads": 4,
+    "ngl": 999,
+    "backend_ms": 81.039,
+    "load_ms": 494.055,
+    "ctx_ms": 44.039,
+    "n_prompt": 9,
+    "prompt_ms": 8.137,
+    "sample_ms": 61.491,
+    "wall_ms": 688.876,
+    "sample_token": 198
+   }
+  },
+  {
+   "ngl": 999,
+   "run": 3,
+   "wall_s": 0.814,
+   "loadavg_before": [
+    3.74,
+    5.73,
+    4.74
+   ],
+   "json": {
+    "cmd": "load",
+    "model": "/Users/mds/.hermes/cache/scratch/codex-research-R1/models/Qwen3.5-0.8B-Q4_K_M.gguf",
+    "n_vocab": 248320,
+    "n_ctx_train": 262144,
+    "n_threads": 4,
+    "ngl": 999,
+    "backend_ms": 91.58,
+    "load_ms": 505.373,
+    "ctx_ms": 45.252,
+    "n_prompt": 9,
+    "prompt_ms": 6.371,
+    "sample_ms": 65.808,
+    "wall_ms": 714.482,
+    "sample_token": 198
+   }
+  },
+  {
+   "ngl": 0,
+   "run": 1,
+   "wall_s": 1.369,
+   "loadavg_before": [
+    3.74,
+    5.73,
+    4.74
+   ],
+   "json": {
+    "cmd": "load",
+    "model": "/Users/mds/.hermes/cache/scratch/codex-research-R1/models/Qwen3.5-0.8B-Q4_K_M.gguf",
+    "n_vocab": 248320,
+    "n_ctx_train": 262144,
+    "n_threads": 4,
+    "ngl": 0,
+    "backend_ms": 82.815,
+    "load_ms": 1115.813,
+    "ctx_ms": 9.95,
+    "n_prompt": 9,
+    "prompt_ms": 85.165,
+    "sample_ms": 1.08,
+    "wall_ms": 1294.937,
+    "sample_token": 198
+   }
+  },
+  {
+   "ngl": 0,
+   "run": 2,
+   "wall_s": 1.446,
+   "loadavg_before": [
+    3.74,
+    5.73,
+    4.74
+   ],
+   "json": {
+    "cmd": "load",
+    "model": "/Users/mds/.hermes/cache/scratch/codex-research-R1/models/Qwen3.5-0.8B-Q4_K_M.gguf",
+    "n_vocab": 248320,
+    "n_ctx_train": 262144,
+    "n_threads": 4,
+    "ngl": 0,
+    "backend_ms": 83.436,
+    "load_ms": 1155.537,
+    "ctx_ms": 13.988,
+    "n_prompt": 9,
+    "prompt_ms": 84.957,
+    "sample_ms": 0.37,
+    "wall_ms": 1338.405,
+    "sample_token": 198
+   }
+  },
+  {
+   "ngl": 0,
+   "run": 3,
+   "wall_s": 1.434,
+   "loadavg_before": [
+    4.0,
+    5.76,
+    4.76
+   ],
+   "json": {
+    "cmd": "load",
+    "model": "/Users/mds/.hermes/cache/scratch/codex-research-R1/models/Qwen3.5-0.8B-Q4_K_M.gguf",
+    "n_vocab": 248320,
+    "n_ctx_train": 262144,
+    "n_threads": 4,
+    "ngl": 0,
+    "backend_ms": 79.288,
+    "load_ms": 1145.417,
+    "ctx_ms": 10.771,
+    "n_prompt": 9,
+    "prompt_ms": 74.492,
+    "sample_ms": 0.355,
+    "wall_ms": 1310.42,
+    "sample_token": 198
+   }
+  }
+ ]
+}
