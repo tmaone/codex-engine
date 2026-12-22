@@ -1,0 +1,102 @@
+{
+ "probe": "R3 host library/binary sizes",
+ "host": "macOS 27.3.1, Apple M1, 16 GB, arm64",
+ "llama_cpp_homebrew": {
+  "version": "1.2.0 (build b13368, commit 7b923e60a)",
+  "binaries": {
+   "llama-cli": {
+    "path": "/opt/homebrew/Cellar/llama.cpp/1.2.0/bin/llama-cli",
+    "bytes": 33600
+   },
+   "llama-completion": {
+    "path": "/opt/homebrew/Cellar/llama.cpp/1.2.0/bin/llama-completion",
+    "bytes": 33616
+   },
+   "llama-server": {
+    "path": "/opt/homebrew/Cellar/llama.cpp/1.2.0/bin/llama-server",
+    "bytes": 33616
+   }
+  },
+  "dylibs": {
+   "libllama.1.2.0.dylib": {
+    "bytes": 4111264,
+    "exists": true
+   },
+   "libllama-common.1.2.0.dylib": {
+    "bytes": 5776016,
+    "exists": true
+   },
+   "libllama-completion-impl.dylib": {
+    "bytes": 138032,
+    "exists": true
+   },
+   "libggml-base.1.3.0.dylib": {
+    "bytes": 576192,
+    "exists": true
+   },
+   "libggml.1.3.0.dylib": {
+    "bytes": 61040,
+    "exists": true
+   },
+   "libggml-metal.dylib": {
+    "bytes": null,
+    "exists": false
+   },
+   "libmtmd.1.2.0.dylib": {
+    "bytes": 2147360,
+    "exists": true
+   }
+  },
+  "cellar_total_bytes": null,
+  "linked_by_llama_completion": [
+   "libllama-completion-impl.dylib",
+   "libllama-common.1.2.0.dylib",
+   "libllama.1.2.0.dylib",
+   "libggml-base.1.3.0.dylib",
+   "libggml.1.3.0.dylib"
+  ],
+  "linked_dylib_bytes_sum": 10662544,
+  "linked_dylib_mib_sum": 10.17
+ },
+ "ort_probe": {
+  "crate": "ort 2.0.0-rc.15 (default features: std, ndarray, tracing, download-binaries, tls-native, copy-dylibs, api-31)",
+  "binary": {
+   "path": "/Users/mds/.hermes/cache/scratch/codex-research-R3/ortprobe/target/release/ortprobe",
+   "bytes": 27571904,
+   "otool_L": [
+    "/usr/lib/libc++.1.dylib",
+    "Foundation.framework",
+    "CoreML.framework",
+    "libSystem.B.dylib",
+    "CoreFoundation.framework",
+    "libobjc.A.dylib"
+   ],
+   "note": "statically links libonnxruntime.a; no libonnxruntime dylib in otool -L",
+   "mib": 26.29
+  },
+  "ort_sys_download": {
+   "path": "/Users/mds/Library/Caches/ort.pyke.io/dfbin/aarch64-apple-darwin/4033efca0e6c1606bd2ec3870d4cb19d0dba0ad0160dbfb616e66cae969ed68c/libonnxruntime.a",
+   "bytes": 83546072,
+   "form": "static archive (used by default-features build)",
+   "mib": 79.68
+  },
+  "ort_info": "ORT Build Info: git-branch=rel-1.31.0, git-commit-id=402979a, fp8-kv-cache=1, build type=Release",
+  "host_python_onnxruntime_dylib_for_reference": {
+   "path": "/Users/mds/.hermes/cache/uv/archive-v0/dGeWSwi_on22hzcm/onnxruntime/capi/libonnxruntime.1.32.0.dylib",
+   "bytes": 35272344,
+   "note": "not used by the probe; lower-bound proxy for what a dynamic ORT 1.32 dylib costs on disk",
+   "mib": 33.64
+  },
+  "cargo_registry_cache_bytes": null,
+  "crate_source_bytes_ort": null
+ },
+ "llama_cpp_bindings_static_probe": {
+  "crate": "llama-cpp-2 =0.1.161, default-features=false, features=[common, openmp, metal]",
+  "status": "blocked",
+  "reason": "llama-cpp-sys-2 build script failed: cmake not found on host (cmake-0.1.58 lib.rs:1132, exit 101)",
+  "vendored_llama_cpp_version": "LLAMA_VERSION 0.6.0 (llama-cpp-sys-2-0.1.161/llama.cpp/CMakeLists.txt); arch table includes qwen35/qwen35moe",
+  "modeled_static_size_mib": 10.17,
+  "modeled_note": "lower bound: sum of Homebrew libllama + libllama-common + libggml-base + libggml + completion-impl = 10.17 MiB; static link dead-strips, Rust glue adds ~0.5 MiB; unmeasured",
+  "artifact": "R3-probe-llamacpp-build.txt"
+ }
+}

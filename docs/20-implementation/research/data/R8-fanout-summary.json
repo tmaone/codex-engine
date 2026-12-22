@@ -1,0 +1,81 @@
+{
+ "item": "R-IMPL-8",
+ "queries": 7,
+ "angles": [
+  "A1-memory-poisoning",
+  "A2-indirect-prompt-injection",
+  "A3-agentic-redteam",
+  "A4-defenses",
+  "A5-robust-aggregation",
+  "A6-detection-eval",
+  "A7-write-gate-corroboration"
+ ],
+ "providers": {
+  "research(fused)": {
+   "calls": 7,
+   "results": 140,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 6695
+  },
+  "brave": {
+   "calls": 7,
+   "results": 133,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 258
+  },
+  "exa": {
+   "calls": 7,
+   "results": 138,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 625
+  },
+  "parallel": {
+   "calls": 7,
+   "results": 140,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 628
+  },
+  "keenable": {
+   "calls": 7,
+   "results": 70,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 518
+  },
+  "tavily": {
+   "calls": 7,
+   "results": 140,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 170
+  },
+  "firecrawl": {
+   "calls": 7,
+   "results": 140,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 3932
+  },
+  "donsetch/local-index": {
+   "calls": 4,
+   "results": 37,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": null
+  }
+ },
+ "calls_total": 53,
+ "results_total": 938,
+ "unique_urls": 673,
+ "pages_read": 23,
+ "pages_read_note": "23 distinct pages read: 22 via donsetch_fetch (batches of 4,4,4,4,3 and 3 = 6 calls, 23 attempted, 22 ok) plus 1 (reddit corroboration-gate test, donsetch_fetch content.incomplete) recovered via web_extract_plus (provider fallback: parallel)",
+ "fetch_failures": [
+  "https://www.reddit.com/r/LLMDevs/comments/1uhajcp/memory_poisoning_hits_llm_agents_7095_i_tested/ (donsetch_fetch content.incomplete; recovered via web_extract_plus, provider fallback parallel)"
+ ],
+ "provider_notes": "All six search providers returned results on all 7 angles (firecrawl search active on this pass, unlike R-IMPL-4/5). keenable caps at 10 results per call (returned=10 on all 7 calls). firecrawl precision collapsed on 4 of 7 angles (A1 lead-poisoning pages, A3 vendor blogs, A5 SSRN placeholder pages, A6 LLM degree programmes): 0-8/20 on-topic. research(fused) routed through brave+exa on 7/7 calls (never 5 providers), confirming PROGRESS.md note that mode=research is a fusion, not a broadcast. URLs recorded are normalised where the aggregator returned a malformed redirect (e.g. medium.com @-prefix). donsetch_search underfilled on 3 of 4 calls (returned 8-11 of 12 requested).",
+ "ts": "2026-12-22"
+}

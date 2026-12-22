@@ -1,0 +1,81 @@
+A7 research 20 4881 
+A7 brave 18 908 
+A7 exa 20 1230 
+A7 parallel 20 899 
+A7 keenable 10 778 
+A7 tavily 20 330 
+A7 firecrawl 20 3608 
+A7 donsetch paper 10 1065 
+A7 donsetch code 10 941 
+A8 research 20 7483 
+A8 brave 20 876 
+A8 exa 20 721 
+A8 parallel 20 703 
+A8 keenable 10 717 
+A8 tavily 20 331 
+A8 firecrawl 20 6300 
+A8 donsetch paper 12 1092 
+A8 donsetch code 12 1184 
+{
+ "calls": 135,
+ "results_total": 1364,
+ "unique_urls": 758,
+ "providers": {
+  "research": {
+   "calls": 15,
+   "results": 160,
+   "zero_result_calls": 7,
+   "errors": 7,
+   "median_ms": 1463
+  },
+  "brave": {
+   "calls": 15,
+   "results": 156,
+   "zero_result_calls": 7,
+   "errors": 7,
+   "median_ms": 853
+  },
+  "exa": {
+   "calls": 15,
+   "results": 160,
+   "zero_result_calls": 7,
+   "errors": 7,
+   "median_ms": 710
+  },
+  "parallel": {
+   "calls": 15,
+   "results": 160,
+   "zero_result_calls": 7,
+   "errors": 7,
+   "median_ms": 703
+  },
+  "keenable": {
+   "calls": 15,
+   "results": 80,
+   "zero_result_calls": 7,
+   "errors": 7,
+   "median_ms": 638
+  },
+  "tavily": {
+   "calls": 15,
+   "results": 160,
+   "zero_result_calls": 7,
+   "errors": 7,
+   "median_ms": 320
+  },
+  "firecrawl": {
+   "calls": 15,
+   "results": 160,
+   "zero_result_calls": 7,
+   "errors": 7,
+   "median_ms": 2609
+  },
+  "donsetch": {
+   "calls": 30,
+   "results": 328,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 947
+  }
+ }
+}

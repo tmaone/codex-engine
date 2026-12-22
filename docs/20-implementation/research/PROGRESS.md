@@ -19,13 +19,13 @@ escalation, recorded. Raw evidence: `research/data/R<n>-fanout.jsonl`.
 |---|---|---|---|---|---|
 | R-IMPL-1 | `research/20-R1-tier-rss.md` | complete (M1; x86_64 + ort embedder blocked) | 46 / 789 / 187 recorded / 25 | 1 zero-result (firecrawl, one angle) | 33 llama.cpp RSS runs, 0.8B/2B/4B @ 4K/8K/16K + embedder |
 | R-IMPL-2 | `research/20-R2-grammar-coverage.md` | complete | 46 / 796 / 454 / 16 | 0; LLGuidance not in Homebrew build | 5 run, 2 blocked |
-| R-IMPL-3 | `research/20-R3-engine-choice.md` | in progress | — | — | reuses `data/models.json` |
-| R-IMPL-4 | `research/20-R4-constrained-decoding-failures.md` | complete | 101 / 1,746 / 1,004 / 19 | 0; firecrawl not configured | P1–P12 grammar probes |
+| R-IMPL-3 | `research/20-R3-engine-choice.md` | complete | 74 / 1,299 / 866 / 16 | 0 | ort static build + sizes, cold load, determinism |
+| R-IMPL-4 | `research/20-R4-constrained-decoding-failures.md` | complete | 101 / 1,746 / 1,004 / 19 | 0 | P1–P12 grammar probes |
 | R-IMPL-5 | `research/20-R5-eval-set-construction.md` | complete | 48 / 863 / 228 / 14 | firecrawl 3/3 zero precision; 2 PDF fetches failed | 6 run, 1 blocked |
-| R-IMPL-6 | `research/20-R6-learning-lift.md` | in progress | — | — | bandit simulation |
-| R-IMPL-7 | `research/20-R7-deletion-propagation.md` | in progress | — | — | sqlite FTS probe |
-| R-IMPL-8 | `research/20-R8-poisoning.md` | in progress | — | — | corroboration simulation |
-| R-IMPL-9 | `research/20-R9-lora-on-device.md` | queued | — | — | approved: uv-managed mlx-lm, one 0.8B r16 run |
+| R-IMPL-6 | `research/20-R6-learning-lift.md` | complete | 72 / 1,210 / 758 / 37 | 0; firecrawl low precision | bandit simulation, 72 runs |
+| R-IMPL-7 | `research/20-R7-deletion-propagation.md` | complete | 60 / 1,078 / 395+ / 23 | 0; firecrawl off-topic ×3 | sqlite WAL/FTS5 deletion probe |
+| R-IMPL-8 | `research/20-R8-poisoning.md` | complete | 53 / 938 / 673 / 23 | 0; firecrawl low precision ×4 | corroboration simulation |
+| R-IMPL-9 | `research/20-R9-lora-on-device.md` | in progress | — | — | mlx-lm 0.8B r16 run (approved) |
 | R-IMPL-10 | `research/20-R10-write-gate-durability.md` | complete | 41 / 717 / 493 / 27 | 0; 4 pages unreadable | fsync/F_FULLFSYNC/F_BARRIERFSYNC latency, clonefile, locks |
 | R-IMPL-11 | `research/20-R11-platform-divergence.md` | complete (macOS measured; Linux documented) | 61 / 1,058 / ~540 (est.) / 17 | 0; 1 walled page | peer-token, kqueue/FSEvents, defaults/sysctl/launchctl costs |
 | R-IMPL-12 | `research/20-R12-card-grounding-corpus.md` | complete | 40 / 712 / 179 recorded / 13 | firecrawl 19/20 off-topic (dropped) | census: 1,988 binaries, n=40 seeded sample |

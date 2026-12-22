@@ -1,0 +1,89 @@
+{
+ "item": "R-IMPL-7",
+ "ts": "2026-12-22",
+ "queries": 12,
+ "query_angles": {
+  "A1": "GDPR Article 17 right to erasure EDPB guidelines machine unlearning deletion of derived data",
+  "A2": "Forgetful but Faithful auditable personal memory agent deletion audit trail provenance arxiv 2025 2026",
+  "A3": "text embedding inversion vec2text verbatim reconstruction membership inference attack embeddings",
+  "A4": "Qdrant delete points segment merge optimizer tombstone pgvector VACUUM dead tuples Milvus delete durability",
+  "A5": "data deletion propagation derived artifacts efficiently unlearning distilled models LoRA adapter KV cache provenance erasure",
+  "A6": "cryptographic erasure crypto-shredding key deletion GDPR verifiable deletion receipt Merkle append-only transparency log",
+  "A7": "ROME MEMIT knowledge editing limitations does not unlearn knowledge removal LLM model editing evaluated as unlearning",
+  "A8": "tantivy delete documents merge policy garbage collection sqlite FTS5 secure_delete vacuum WAL deleted content recoverable"
+ },
+ "donsetch_searches": 4,
+ "providers": {
+  "research": {
+   "calls": 8,
+   "results": 160,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "requested": 160,
+   "median_ms": 5208
+  },
+  "brave": {
+   "calls": 8,
+   "results": 155,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "requested": 160,
+   "median_ms": 284
+  },
+  "exa": {
+   "calls": 8,
+   "results": 160,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "requested": 160,
+   "median_ms": 539
+  },
+  "parallel": {
+   "calls": 8,
+   "results": 160,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "requested": 160,
+   "median_ms": 550
+  },
+  "keenable": {
+   "calls": 8,
+   "results": 80,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "requested": 160,
+   "median_ms": 493
+  },
+  "tavily": {
+   "calls": 8,
+   "results": 160,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "requested": 160,
+   "median_ms": 171
+  },
+  "firecrawl": {
+   "calls": 8,
+   "results": 160,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "requested": 160,
+   "median_ms": 3649
+  },
+  "donsetch": {
+   "calls": 4,
+   "results": 43,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "ms": [],
+   "requested": 48,
+   "median_ms": null
+  }
+ },
+ "calls_total": 60,
+ "unique_urls": 395,
+ "recording_note": "per-provider calls record returned counts and a head-N URL sample (urls_recorded field); the fused research call and every donsetch search record all URLs. unique_urls is therefore a lower bound on the true union.",
+ "pages_read": 23,
+ "pages_read_note": "23 distinct pages read via donsetch_fetch / web_extract_plus; failed: EDPB Opinion 28/2024 PDF (content.extract error twice, news page read instead); PILA PDF failed on donsetch and succeeded via web_extract_plus(parallel fallback)",
+ "angles": 8
+}

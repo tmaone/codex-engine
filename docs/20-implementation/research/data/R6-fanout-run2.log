@@ -1,0 +1,99 @@
+A3 research 20 1463 
+A3 brave 20 853 
+A3 exa 20 838 
+A3 parallel 20 775 
+A3 keenable 10 638 
+A3 tavily 20 320 
+A3 firecrawl 20 4441 
+A3 donsetch paper 11 1077 
+A3 donsetch code 11 1040 
+A4 research 20 10258 
+A4 brave 20 893 
+A4 exa 20 795 
+A4 parallel 20 773 
+A4 keenable 10 718 
+A4 tavily 20 323 
+A4 firecrawl 20 8213 
+A4 donsetch paper 12 1032 
+A4 donsetch code 12 1024 
+A5 research 20 31402 
+A5 brave 19 886 
+A5 exa 20 1135 
+A5 parallel 20 831 
+A5 keenable 10 645 
+A5 tavily 20 384 
+A5 firecrawl 20 2981 
+A5 donsetch paper 10 900 
+A5 donsetch code 10 919 
+A6 research 20 1899 
+A6 brave 19 886 
+A6 exa 20 801 
+A6 parallel 20 745 
+A6 keenable 10 832 
+A6 tavily 20 350 
+A6 firecrawl 20 2609 
+A6 donsetch paper 10 959 
+A6 donsetch code 10 932 
+{
+ "calls": 117,
+ "results_total": 1062,
+ "unique_urls": 592,
+ "providers": {
+  "research": {
+   "calls": 13,
+   "results": 120,
+   "zero_result_calls": 7,
+   "errors": 7,
+   "median_ms": 88
+  },
+  "brave": {
+   "calls": 13,
+   "results": 118,
+   "zero_result_calls": 7,
+   "errors": 7,
+   "median_ms": 75
+  },
+  "exa": {
+   "calls": 13,
+   "results": 120,
+   "zero_result_calls": 7,
+   "errors": 7,
+   "median_ms": 72
+  },
+  "parallel": {
+   "calls": 13,
+   "results": 120,
+   "zero_result_calls": 7,
+   "errors": 7,
+   "median_ms": 72
+  },
+  "keenable": {
+   "calls": 13,
+   "results": 60,
+   "zero_result_calls": 7,
+   "errors": 7,
+   "median_ms": 75
+  },
+  "tavily": {
+   "calls": 13,
+   "results": 120,
+   "zero_result_calls": 7,
+   "errors": 7,
+   "median_ms": 82
+  },
+  "firecrawl": {
+   "calls": 13,
+   "results": 120,
+   "zero_result_calls": 7,
+   "errors": 7,
+   "median_ms": 77
+  },
+  "donsetch": {
+   "calls": 26,
+   "results": 284,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 925
+  }
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "item": "R-IMPL-3",
+ "queries": 14,
+ "angles": 11,
+ "providers": {
+  "research": {
+   "calls": 10,
+   "results": 200,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 6359.0
+  },
+  "brave": {
+   "calls": 10,
+   "results": 195,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 1097.5
+  },
+  "exa": {
+   "calls": 10,
+   "results": 200,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 646.5
+  },
+  "parallel": {
+   "calls": 10,
+   "results": 200,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 737.0
+  },
+  "keenable": {
+   "calls": 10,
+   "results": 100,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 670.0
+  },
+  "tavily": {
+   "calls": 10,
+   "results": 200,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 361.5
+  },
+  "firecrawl": {
+   "calls": 10,
+   "results": 164,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 3578.0
+  },
+  "donsetch": {
+   "calls": 4,
+   "results": 40,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": null
+  }
+ },
+ "unique_urls": 866,
+ "records": 74,
+ "pages_read": 16,
+ "ts": "2026-12-22T17:51:32Z",
+ "pages_read_note": "primary sources fetched with donsetch_fetch (ort README, ort.pyke.io linking + execution-providers, ort issues #451/#666 via API, llama-cpp-rs README, llama-cpp-2 README + lib.rs + llguidance_sampler.rs, llama-cpp-sys-2 build.rs + vendored CMakeLists.txt, mistral.rs README + Rust SDK page + docs.rs page, ORT CoreML EP docs, ORT GenAI README)",
+ "crates_api_calls": 11,
+ "github_api_calls": 13
+}

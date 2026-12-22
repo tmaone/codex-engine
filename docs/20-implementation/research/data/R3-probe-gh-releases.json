@@ -1,0 +1,257 @@
+{
+ "pykeio/ort": {
+  "repo": {
+   "full_name": "pykeio/ort",
+   "stars": 2664,
+   "pushed_at": "2026-12-22T10:34:07Z",
+   "archived": false,
+   "license": "Apache-2.0",
+   "open_issues": 5
+  },
+  "releases": [
+   {
+    "tag": "v2.0.0-rc.15",
+    "published": "2026-10-19T07:26:41Z",
+    "prerelease": false
+   },
+   {
+    "tag": "v2.0.0-rc.14",
+    "published": "2026-10-12T20:34:40Z",
+    "prerelease": false
+   },
+   {
+    "tag": "v2.0.0-rc.13",
+    "published": "2026-07-28T08:13:09Z",
+    "prerelease": false
+   },
+   {
+    "tag": "v2.0.0-rc.12",
+    "published": "2026-03-05T05:41:17Z",
+    "prerelease": false
+   },
+   {
+    "tag": "v2.0.0-rc.11",
+    "published": "2026-01-07T21:40:02Z",
+    "prerelease": false
+   }
+  ]
+ },
+ "EricLBuehler/mistral.rs": {
+  "repo": {
+   "full_name": "EricLBuehler/mistral.rs",
+   "stars": 7968,
+   "pushed_at": "2026-12-04T02:31:42Z",
+   "archived": false,
+   "license": "MIT",
+   "open_issues": 469
+  },
+  "releases": [
+   {
+    "tag": "v0.9.5",
+    "published": "2026-10-19T13:36:30Z",
+    "prerelease": false
+   },
+   {
+    "tag": "v0.9.4",
+    "published": "2026-09-24T18:09:21Z",
+    "prerelease": false
+   },
+   {
+    "tag": "v0.9.3",
+    "published": "2026-09-07T22:46:13Z",
+    "prerelease": false
+   },
+   {
+    "tag": "v0.9.2",
+    "published": "2026-08-20T15:04:52Z",
+    "prerelease": false
+   },
+   {
+    "tag": "v0.9.1",
+    "published": "2026-08-14T16:18:37Z",
+    "prerelease": false
+   }
+  ]
+ },
+ "microsoft/onnxruntime-genai": {
+  "repo": {
+   "full_name": "microsoft/onnxruntime-genai",
+   "stars": 15,
+   "pushed_at": "2026-12-22T07:56:05Z",
+   "archived": false,
+   "license": "MIT",
+   "open_issues": 337
+  },
+  "releases": [
+   {
+    "tag": "v0.20.0",
+    "published": "2026-11-14T21:20:28Z",
+    "prerelease": false
+   },
+   {
+    "tag": "v0.19.0",
+    "published": "2026-11-04T05:46:06Z",
+    "prerelease": false
+   },
+   {
+    "tag": "v0.18.0",
+    "published": "2026-11-04T05:41:34Z",
+    "prerelease": false
+   },
+   {
+    "tag": "v0.17.1",
+    "published": "2026-11-04T05:38:33Z",
+    "prerelease": false
+   },
+   {
+    "tag": "v0.17.0",
+    "published": "2026-09-28T06:15:36Z",
+    "prerelease": false
+   }
+  ]
+ },
+ "dialai-ca/llama-cpp-rs": {
+  "repo": {
+   "full_name": "dialai-ca/llama-cpp-rs",
+   "stars": 690,
+   "pushed_at": "2026-12-18T10:54:23Z",
+   "archived": false,
+   "license": "Apache-2.0",
+   "open_issues": 52
+  },
+  "releases": [
+   {
+    "tag": "0.1.161",
+    "published": "2026-11-03T16:18:40Z",
+    "prerelease": false
+   },
+   {
+    "tag": "0.1.160",
+    "published": "2026-10-15T21:20:41Z",
+    "prerelease": false
+   },
+   {
+    "tag": "0.1.159",
+    "published": "2026-10-06T20:48:14Z",
+    "prerelease": false
+   },
+   {
+    "tag": "0.1.158",
+    "published": "2026-09-24T15:35:41Z",
+    "prerelease": false
+   },
+   {
+    "tag": "0.1.157",
+    "published": "2026-09-22T21:51:36Z",
+    "prerelease": false
+   }
+  ]
+ },
+ "eugenehp/llama-cpp-rs": {
+  "repo": {
+   "full_name": "eugenehp/llama-cpp-rs",
+   "stars": 57,
+   "pushed_at": "2026-12-22T02:10:22Z",
+   "archived": false,
+   "license": "Apache-2.0",
+   "open_issues": 0
+  },
+  "releases": [
+   {
+    "tag": "v0.13.0",
+    "published": "2026-12-22T02:10:23Z",
+    "prerelease": false
+   },
+   {
+    "tag": "v0.12.0",
+    "published": "2026-11-15T04:26:55Z",
+    "prerelease": false
+   },
+   {
+    "tag": "v0.11.0",
+    "published": "2026-11-02T19:11:22Z",
+    "prerelease": false
+   },
+   {
+    "tag": "v0.10.0",
+    "published": "2026-11-01T21:45:51Z",
+    "prerelease": false
+   },
+   {
+    "tag": "v0.9.0",
+    "published": "2026-10-23T01:29:43Z",
+    "prerelease": false
+   }
+  ]
+ },
+ "huggingface/candle": {
+  "repo": {
+   "full_name": "huggingface/candle",
+   "stars": 21591,
+   "pushed_at": "2026-12-17T12:10:04Z",
+   "archived": false,
+   "license": "Apache-2.0",
+   "open_issues": 1154
+  },
+  "releases": []
+ },
+ "guidance-ai/llguidance": {
+  "repo": {
+   "full_name": "guidance-ai/llguidance",
+   "stars": 938,
+   "pushed_at": "2026-12-18T00:45:37Z",
+   "archived": false,
+   "license": "MIT",
+   "open_issues": 120
+  },
+  "releases": []
+ },
+ "microsoft/onnxruntime": {
+  "repo": {
+   "full_name": "microsoft/onnxruntime",
+   "stars": 260,
+   "pushed_at": "2026-12-22T15:55:03Z",
+   "archived": false,
+   "license": "MIT",
+   "open_issues": 2036
+  },
+  "releases": [
+   {
+    "tag": "plugin-ep-webgpu/v0.6.0",
+    "published": "2026-11-16T22:44:35Z",
+    "prerelease": false
+   },
+   {
+    "tag": "plugin-ep-cuda/v0.4.0",
+    "published": "2026-11-14T06:34:19Z",
+    "prerelease": false
+   },
+   {
+    "tag": "v1.32.0",
+    "published": "2026-11-13T09:36:22Z",
+    "prerelease": false
+   },
+   {
+    "tag": "v1.30.1",
+    "published": "2026-10-29T22:01:54Z",
+    "prerelease": false
+   },
+   {
+    "tag": "plugin-ep-webgpu/v0.5.0",
+    "published": "2026-10-29T21:30:05Z",
+    "prerelease": false
+   }
+  ]
+ },
+ "intentee/llama-cpp-bindings": {
+  "repo": {
+   "full_name": "intentee/llama-cpp-bindings",
+   "stars": 1,
+   "pushed_at": "2026-11-27T14:49:22Z",
+   "archived": false,
+   "license": "Apache-2.0",
+   "open_issues": 0
+  },
+  "releases": []
+ }
+}

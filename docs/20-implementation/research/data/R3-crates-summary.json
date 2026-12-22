@@ -1,0 +1,930 @@
+[
+ {
+  "crate": "ort",
+  "max_version": "2.0.0-rc.15",
+  "max_stable_version": null,
+  "updated_at": "2026-10-19T07:23:38.671936Z",
+  "created_at": "2022-11-26T21:59:51.388503Z",
+  "downloads": 32466387,
+  "recent_downloads": 13155631,
+  "license": null,
+  "repository": "https://github.com/pykeio/ort",
+  "homepage": "https://ort.pyke.io/",
+  "latest_version": "2.0.0-rc.15",
+  "latest_created_at": "2026-10-19T07:23:38.671936Z",
+  "latest_rust_version": "1.92",
+  "latest_yanked": false,
+  "n_versions": 45,
+  "version_list": [
+   {
+    "num": "2.0.0-rc.15",
+    "created_at": "2026-10-19T07:23:38.671936Z",
+    "rust_version": "1.92",
+    "yanked": false
+   },
+   {
+    "num": "2.0.0-rc.14",
+    "created_at": "2026-10-12T19:47:54.934035Z",
+    "rust_version": "1.92",
+    "yanked": false
+   },
+   {
+    "num": "2.0.0-rc.13",
+    "created_at": "2026-07-28T06:47:07.112688Z",
+    "rust_version": "1.88",
+    "yanked": false
+   },
+   {
+    "num": "2.0.0-rc.12",
+    "created_at": "2026-03-05T04:56:45.131839Z",
+    "rust_version": "1.88",
+    "yanked": false
+   },
+   {
+    "num": "2.0.0-rc.11",
+    "created_at": "2026-01-07T03:47:23.523151Z",
+    "rust_version": "1.88",
+    "yanked": false
+   },
+   {
+    "num": "2.0.0-rc.10",
+    "created_at": "2025-06-01T06:41:36.01073Z",
+    "rust_version": "1.81",
+    "yanked": false
+   },
+   {
+    "num": "2.0.0-rc.9",
+    "created_at": "2024-11-21T19:46:39.266654Z",
+    "rust_version": "1.70",
+    "yanked": false
+   },
+   {
+    "num": "2.0.0-rc.8",
+    "created_at": "2024-10-19T15:12:18.461298Z",
+    "rust_version": "1.70",
+    "yanked": false
+   }
+  ],
+  "features": [
+   "acl",
+   "alternative-backend",
+   "api-17",
+   "api-18",
+   "api-19",
+   "api-20",
+   "api-21",
+   "api-22",
+   "api-23",
+   "api-24",
+   "api-25",
+   "api-26",
+   "api-27",
+   "api-28",
+   "api-29",
+   "api-30",
+   "api-31",
+   "armnn",
+   "azure",
+   "cann",
+   "copy-dylibs",
+   "coreml",
+   "cuda",
+   "default",
+   "directml",
+   "download-binaries",
+   "fetch-models",
+   "half",
+   "lax-feature-matching",
+   "load-dynamic",
+   "migraphx",
+   "ndarray",
+   "nightly",
+   "nnapi",
+   "num-complex",
+   "nvrtx",
+   "onednn",
+   "openvino",
+   "pkg-config",
+   "preload-dylibs",
+   "qnn",
+   "rknpu",
+   "rocm",
+   "std",
+   "tensorrt",
+   "tls-native",
+   "tls-native-vendored",
+   "tls-rustls",
+   "tls-rustls-no-provider",
+   "tracing",
+   "training",
+   "tvm",
+   "vitis",
+   "vsinpu",
+   "webgpu",
+   "xnnpack"
+  ]
+ },
+ {
+  "crate": "ort-sys",
+  "max_version": "2.0.0-rc.15",
+  "max_stable_version": null,
+  "updated_at": "2026-10-19T07:22:27.086382Z",
+  "created_at": "2023-11-12T16:31:48.016641Z",
+  "downloads": 32088835,
+  "recent_downloads": 13167382,
+  "license": null,
+  "repository": "https://github.com/pykeio/ort",
+  "homepage": "https://ort.pyke.io/",
+  "latest_version": "2.0.0-rc.15",
+  "latest_created_at": "2026-10-19T07:22:27.086382Z",
+  "latest_rust_version": "1.92",
+  "latest_yanked": false,
+  "n_versions": 21,
+  "version_list": [
+   {
+    "num": "2.0.0-rc.15",
+    "created_at": "2026-10-19T07:22:27.086382Z",
+    "rust_version": "1.92",
+    "yanked": false
+   },
+   {
+    "num": "2.0.0-rc.14",
+    "created_at": "2026-10-12T19:45:44.273761Z",
+    "rust_version": "1.92",
+    "yanked": false
+   },
+   {
+    "num": "2.0.0-rc.13",
+    "created_at": "2026-07-28T06:41:37.237715Z",
+    "rust_version": "1.88",
+    "yanked": false
+   },
+   {
+    "num": "2.0.0-rc.12",
+    "created_at": "2026-03-05T04:51:07.936136Z",
+    "rust_version": "1.88",
+    "yanked": false
+   },
+   {
+    "num": "2.0.0-rc.11",
+    "created_at": "2026-01-07T03:13:02.545184Z",
+    "rust_version": "1.88",
+    "yanked": false
+   },
+   {
+    "num": "2.0.0-rc.10",
+    "created_at": "2025-06-01T04:57:24.717368Z",
+    "rust_version": "1.81",
+    "yanked": false
+   },
+   {
+    "num": "2.0.0-rc.9",
+    "created_at": "2024-11-21T19:43:54.026284Z",
+    "rust_version": "1.70",
+    "yanked": false
+   },
+   {
+    "num": "2.0.0-rc.8",
+    "created_at": "2024-10-19T15:10:35.703593Z",
+    "rust_version": "1.70",
+    "yanked": false
+   }
+  ],
+  "features": [
+   "__tls",
+   "acl",
+   "api-17",
+   "api-18",
+   "api-19",
+   "api-20",
+   "api-21",
+   "api-22",
+   "api-23",
+   "api-24",
+   "api-25",
+   "api-26",
+   "api-27",
+   "api-28",
+   "api-29",
+   "api-30",
+   "api-31",
+   "armnn",
+   "azure",
+   "cann",
+   "copy-dylibs",
+   "coreml",
+   "cuda",
+   "default",
+   "directml",
+   "disable-linking",
+   "download-binaries",
+   "lax-feature-matching",
+   "migraphx",
+   "nnapi",
+   "nvrtx",
+   "onednn",
+   "openvino",
+   "pkg-config",
+   "qnn",
+   "rknpu",
+   "rocm",
+   "std",
+   "tensorrt",
+   "tls-native",
+   "tls-native-vendored",
+   "tls-rustls",
+   "tls-rustls-no-provider",
+   "training",
+   "tvm",
+   "vitis",
+   "vsinpu",
+   "webgpu",
+   "xnnpack"
+  ]
+ },
+ {
+  "crate": "llama-cpp-2",
+  "max_version": "0.1.161",
+  "max_stable_version": "0.1.161",
+  "updated_at": "2026-11-03T16:26:59.184211Z",
+  "created_at": "2024-01-02T20:12:07.908089Z",
+  "downloads": 2467110,
+  "recent_downloads": 1116048,
+  "license": null,
+  "repository": "https://github.com/utilityai/llama-cpp-rs",
+  "homepage": null,
+  "latest_version": "0.1.161",
+  "latest_created_at": "2026-11-03T16:26:59.184211Z",
+  "latest_rust_version": null,
+  "latest_yanked": false,
+  "n_versions": 139,
+  "version_list": [
+   {
+    "num": "0.1.161",
+    "created_at": "2026-11-03T16:26:59.184211Z",
+    "rust_version": null,
+    "yanked": false
+   },
+   {
+    "num": "0.1.160",
+    "created_at": "2026-10-15T21:26:10.70676Z",
+    "rust_version": null,
+    "yanked": false
+   },
+   {
+    "num": "0.1.159",
+    "created_at": "2026-10-07T17:13:18.587647Z",
+    "rust_version": null,
+    "yanked": false
+   },
+   {
+    "num": "0.1.158",
+    "created_at": "2026-09-30T20:37:37.874121Z",
+    "rust_version": null,
+    "yanked": false
+   },
+   {
+    "num": "0.1.157",
+    "created_at": "2026-09-22T21:58:51.035028Z",
+    "rust_version": null,
+    "yanked": false
+   },
+   {
+    "num": "0.1.156",
+    "created_at": "2026-09-02T23:58:41.78834Z",
+    "rust_version": null,
+    "yanked": false
+   },
+   {
+    "num": "0.1.155",
+    "created_at": "2026-08-31T15:34:47.741991Z",
+    "rust_version": null,
+    "yanked": false
+   },
+   {
+    "num": "0.1.154",
+    "created_at": "2026-08-05T00:04:43.09337Z",
+    "rust_version": null,
+    "yanked": false
+   }
+  ],
+  "features": [
+   "android-shared-stdcxx",
+   "android-static-stdcxx",
+   "common",
+   "cuda",
+   "cuda-no-vmm",
+   "default",
+   "dynamic-backends",
+   "dynamic-link",
+   "llguidance",
+   "metal",
+   "mkl",
+   "mtmd",
+   "opencl",
+   "openmp",
+   "rocm",
+   "sampler",
+   "static-openmp",
+   "static-stdcxx",
+   "system-ggml",
+   "system-ggml-static",
+   "vulkan",
+   "webgpu"
+  ]
+ },
+ {
+  "crate": "llama_cpp",
+  "max_version": "0.3.2",
+  "max_stable_version": "0.3.2",
+  "updated_at": "2024-04-29T10:22:39.670346Z",
+  "created_at": "2023-10-25T13:39:57.85979Z",
+  "downloads": 55331,
+  "recent_downloads": 12515,
+  "license": null,
+  "repository": "https://github.com/edgenai/llama_cpp-rs",
+  "homepage": null,
+  "latest_version": "0.3.2",
+  "latest_created_at": "2024-04-29T10:22:39.670346Z",
+  "latest_rust_version": null,
+  "latest_yanked": false,
+  "n_versions": 7,
+  "version_list": [
+   {
+    "num": "0.3.2",
+    "created_at": "2024-04-29T10:22:39.670346Z",
+    "rust_version": null,
+    "yanked": false
+   },
+   {
+    "num": "0.3.1",
+    "created_at": "2024-02-28T17:49:37.931498Z",
+    "rust_version": null,
+    "yanked": false
+   },
+   {
+    "num": "0.3.0",
+    "created_at": "2024-02-06T16:42:40.022439Z",
+    "rust_version": null,
+    "yanked": false
+   },
+   {
+    "num": "0.1.3",
+    "created_at": "2023-11-08T13:51:01.342412Z",
+    "rust_version": null,
+    "yanked": false
+   },
+   {
+    "num": "0.1.2",
+    "created_at": "2023-11-08T13:30:47.698695Z",
+    "rust_version": null,
+    "yanked": false
+   },
+   {
+    "num": "0.1.1",
+    "created_at": "2023-11-08T12:08:53.595856Z",
+    "rust_version": null,
+    "yanked": false
+   },
+   {
+    "num": "0.1.0",
+    "created_at": "2023-10-25T13:39:57.85979Z",
+    "rust_version": null,
+    "yanked": false
+   }
+  ],
+  "features": [
+   "accel",
+   "avx",
+   "avx2",
+   "avx512",
+   "avx512_vmbi",
+   "avx512_vnni",
+   "blas",
+   "clblast",
+   "compat",
+   "cuda",
+   "cuda_dmmv",
+   "cuda_f16",
+   "cuda_mmq",
+   "default",
+   "f16c",
+   "fma",
+   "hipblas",
+   "metal",
+   "mpi",
+   "native",
+   "sys_verbosity",
+   "vulkan"
+  ]
+ },
+ {
+  "crate": "mistralrs",
+  "max_version": "0.8.1",
+  "max_stable_version": "0.8.1",
+  "updated_at": "2026-04-02T20:26:49.811989Z",
+  "created_at": "2026-01-27T21:50:10.687442Z",
+  "downloads": 286631,
+  "recent_downloads": 87926,
+  "license": null,
+  "repository": "https://github.com/EricLBuehler/mistral.rs",
+  "homepage": "https://github.com/EricLBuehler/mistral.rs",
+  "latest_version": "0.8.1",
+  "latest_created_at": "2026-04-02T20:26:49.811989Z",
+  "latest_rust_version": "1.88",
+  "latest_yanked": false,
+  "n_versions": 5,
+  "version_list": [
+   {
+    "num": "0.8.1",
+    "created_at": "2026-04-02T20:26:49.811989Z",
+    "rust_version": "1.88",
+    "yanked": false
+   },
+   {
+    "num": "0.8.0",
+    "created_at": "2026-04-02T16:32:19.792019Z",
+    "rust_version": "1.88",
+    "yanked": false
+   },
+   {
+    "num": "0.7.0",
+    "created_at": "2026-01-28T06:03:24.022081Z",
+    "rust_version": "1.88",
+    "yanked": false
+   },
+   {
+    "num": "0.7.0-alpha.4",
+    "created_at": "2026-01-27T22:53:35.548435Z",
+    "rust_version": "1.86",
+    "yanked": false
+   },
+   {
+    "num": "0.7.0-alpha.3",
+    "created_at": "2026-01-27T21:50:10.687442Z",
+    "rust_version": "1.86",
+    "yanked": false
+   }
+  ],
+  "features": [
+   "accelerate",
+   "cuda",
+   "cudnn",
+   "flash-attn",
+   "metal",
+   "mkl",
+   "nccl",
+   "ring"
+  ]
+ },
+ {
+  "crate": "mistralrs-core",
+  "max_version": "0.8.1",
+  "max_stable_version": "0.8.1",
+  "updated_at": "2026-04-02T20:24:54.665992Z",
+  "created_at": "2026-01-27T21:32:48.774641Z",
+  "downloads": 311779,
+  "recent_downloads": 89326,
+  "license": null,
+  "repository": "https://github.com/EricLBuehler/mistral.rs",
+  "homepage": "https://github.com/EricLBuehler/mistral.rs",
+  "latest_version": "0.8.1",
+  "latest_created_at": "2026-04-02T20:24:54.665992Z",
+  "latest_rust_version": "1.88",
+  "latest_yanked": false,
+  "n_versions": 5,
+  "version_list": [
+   {
+    "num": "0.8.1",
+    "created_at": "2026-04-02T20:24:54.665992Z",
+    "rust_version": "1.88",
+    "yanked": false
+   },
+   {
+    "num": "0.8.0",
+    "created_at": "2026-04-02T16:32:06.636506Z",
+    "rust_version": "1.88",
+    "yanked": false
+   },
+   {
+    "num": "0.7.0",
+    "created_at": "2026-01-28T06:03:21.875117Z",
+    "rust_version": "1.88",
+    "yanked": false
+   },
+   {
+    "num": "0.7.0-alpha.4",
+    "created_at": "2026-01-27T22:53:33.501069Z",
+    "rust_version": "1.86",
+    "yanked": false
+   },
+   {
+    "num": "0.7.0-alpha.3",
+    "created_at": "2026-01-27T21:32:48.774641Z",
+    "rust_version": "1.86",
+    "yanked": false
+   }
+  ],
+  "features": [
+   "accelerate",
+   "cuda",
+   "cudnn",
+   "flash-attn",
+   "flash-attn-v3",
+   "metal",
+   "mkl",
+   "nccl",
+   "pyo3_macros",
+   "ring",
+   "utoipa"
+  ]
+ },
+ {
+  "crate": "candle-core",
+  "max_version": "0.11.1",
+  "max_stable_version": "0.11.1",
+  "updated_at": "2026-10-31T07:25:26.265385Z",
+  "created_at": "2023-08-02T09:53:15.678899Z",
+  "downloads": 14263394,
+  "recent_downloads": 5783093,
+  "license": null,
+  "repository": "https://github.com/huggingface/candle",
+  "homepage": null,
+  "latest_version": "0.11.1",
+  "latest_created_at": "2026-10-31T07:25:26.265385Z",
+  "latest_rust_version": null,
+  "latest_yanked": false,
+  "n_versions": 38,
+  "version_list": [
+   {
+    "num": "0.11.1",
+    "created_at": "2026-10-31T07:25:26.265385Z",
+    "rust_version": null,
+    "yanked": false
+   },
+   {
+    "num": "0.11.0",
+    "created_at": "2026-06-26T21:14:33.439715Z",
+    "rust_version": null,
+    "yanked": false
+   },
+   {
+    "num": "0.10.2",
+    "created_at": "2026-04-01T22:22:29.37374Z",
+    "rust_version": null,
+    "yanked": false
+   },
+   {
+    "num": "0.10.1",
+    "created_at": "2026-04-01T10:11:28.765487Z",
+    "rust_version": null,
+    "yanked": false
+   },
+   {
+    "num": "0.10.0",
+    "created_at": "2026-03-31T12:34:07.418924Z",
+    "rust_version": null,
+    "yanked": false
+   },
+   {
+    "num": "0.9.2",
+    "created_at": "2026-01-24T18:40:39.698423Z",
+    "rust_version": null,
+    "yanked": false
+   },
+   {
+    "num": "0.9.2-alpha.2",
+    "created_at": "2025-12-16T19:49:08.621583Z",
+    "rust_version": null,
+    "yanked": false
+   },
+   {
+    "num": "0.9.2-alpha.1",
+    "created_at": "2025-10-23T13:37:10.435111Z",
+    "rust_version": null,
+    "yanked": false
+   }
+  ],
+  "features": [
+   "accelerate",
+   "cuda",
+   "cudnn",
+   "cutile",
+   "default",
+   "metal",
+   "metal-debug-labels",
+   "mkl",
+   "nccl"
+  ]
+ },
+ {
+  "crate": "onnxruntime",
+  "max_version": "0.0.14",
+  "max_stable_version": "0.0.14",
+  "updated_at": "2021-08-02T03:05:15.798385Z",
+  "created_at": "2020-08-06T02:29:41.814184Z",
+  "downloads": 86726,
+  "recent_downloads": 2437,
+  "license": null,
+  "repository": "https://github.com/nbigaouette/onnxruntime-rs",
+  "homepage": "https://github.com/nbigaouette/onnxruntime-rs",
+  "latest_version": "0.0.14",
+  "latest_created_at": "2021-08-02T03:05:15.798385Z",
+  "latest_rust_version": null,
+  "latest_yanked": false,
+  "n_versions": 13,
+  "version_list": [
+   {
+    "num": "0.0.14",
+    "created_at": "2021-08-02T03:05:15.798385Z",
+    "rust_version": null,
+    "yanked": false
+   },
+   {
+    "num": "0.0.13",
+    "created_at": "2021-08-01T14:26:28.068919Z",
+    "rust_version": null,
+    "yanked": false
+   },
+   {
+    "num": "0.0.12",
+    "created_at": "2021-04-11T15:49:52.316197Z",
+    "rust_version": null,
+    "yanked": false
+   },
+   {
+    "num": "0.0.11",
+    "created_at": "2021-02-23T04:20:15.013558Z",
+    "rust_version": null,
+    "yanked": false
+   },
+   {
+    "num": "0.0.10",
+    "created_at": "2020-10-28T02:01:47.872994Z",
+    "rust_version": null,
+    "yanked": false
+   },
+   {
+    "num": "0.0.9",
+    "created_at": "2020-10-14T01:40:39.916269Z",
+    "rust_version": null,
+    "yanked": false
+   },
+   {
+    "num": "0.0.8",
+    "created_at": "2020-08-26T19:54:16.659989Z",
+    "rust_version": null,
+    "yanked": false
+   },
+   {
+    "num": "0.0.7",
+    "created_at": "2020-08-26T13:31:19.312847Z",
+    "rust_version": null,
+    "yanked": false
+   }
+  ],
+  "features": [
+   "disable-sys-build-script",
+   "generate-bindings",
+   "model-fetching"
+  ]
+ },
+ {
+  "crate": "onnxruntime-sys",
+  "max_version": "0.0.14",
+  "max_stable_version": "0.0.14",
+  "updated_at": "2021-08-02T03:03:33.620071Z",
+  "created_at": "2020-08-06T02:15:44.328298Z",
+  "downloads": 99148,
+  "recent_downloads": 2525,
+  "license": null,
+  "repository": "https://github.com/nbigaouette/onnxruntime-rs",
+  "homepage": "https://github.com/nbigaouette/onnxruntime-rs",
+  "latest_version": "0.0.14",
+  "latest_created_at": "2021-08-02T03:03:33.620071Z",
+  "latest_rust_version": null,
+  "latest_yanked": false,
+  "n_versions": 13,
+  "version_list": [
+   {
+    "num": "0.0.14",
+    "created_at": "2021-08-02T03:03:33.620071Z",
+    "rust_version": null,
+    "yanked": false
+   },
+   {
+    "num": "0.0.13",
+    "created_at": "2021-08-01T14:25:43.437707Z",
+    "rust_version": null,
+    "yanked": false
+   },
+   {
+    "num": "0.0.12",
+    "created_at": "2021-04-11T15:49:25.051766Z",
+    "rust_version": null,
+    "yanked": false
+   },
+   {
+    "num": "0.0.11",
+    "created_at": "2021-02-23T04:14:22.257408Z",
+    "rust_version": null,
+    "yanked": false
+   },
+   {
+    "num": "0.0.10",
+    "created_at": "2020-10-28T01:59:39.984531Z",
+    "rust_version": null,
+    "yanked": false
+   },
+   {
+    "num": "0.0.9",
+    "created_at": "2020-10-14T01:35:00.67573Z",
+    "rust_version": null,
+    "yanked": false
+   },
+   {
+    "num": "0.0.8",
+    "created_at": "2020-08-26T19:50:47.799305Z",
+    "rust_version": null,
+    "yanked": false
+   },
+   {
+    "num": "0.0.6",
+    "created_at": "2020-08-14T20:33:01.007195Z",
+    "rust_version": null,
+    "yanked": false
+   }
+  ],
+  "features": [
+   "default",
+   "disable-sys-build-script",
+   "generate-bindings"
+  ]
+ },
+ {
+  "crate": "llguidance",
+  "max_version": "1.11.0",
+  "max_stable_version": "1.11.0",
+  "updated_at": "2026-12-17T20:53:58.361989Z",
+  "created_at": "2025-02-07T00:05:04.355439Z",
+  "downloads": 2541525,
+  "recent_downloads": 887458,
+  "license": null,
+  "repository": "https://github.com/guidance-ai/llguidance",
+  "homepage": null,
+  "latest_version": "1.11.0",
+  "latest_created_at": "2026-12-17T20:53:58.361989Z",
+  "latest_rust_version": "1.87",
+  "latest_yanked": false,
+  "n_versions": 65,
+  "version_list": [
+   {
+    "num": "1.11.0",
+    "created_at": "2026-12-17T20:53:58.361989Z",
+    "rust_version": "1.87",
+    "yanked": false
+   },
+   {
+    "num": "1.10.1",
+    "created_at": "2026-12-15T22:49:17.687065Z",
+    "rust_version": "1.87",
+    "yanked": false
+   },
+   {
+    "num": "1.9.1",
+    "created_at": "2026-09-30T19:13:39.259555Z",
+    "rust_version": "1.87",
+    "yanked": false
+   },
+   {
+    "num": "1.9.0",
+    "created_at": "2026-09-29T16:28:45.52039Z",
+    "rust_version": "1.87",
+    "yanked": false
+   },
+   {
+    "num": "1.8.0",
+    "created_at": "2026-08-11T00:07:34.539551Z",
+    "rust_version": "1.87",
+    "yanked": false
+   },
+   {
+    "num": "1.7.6",
+    "created_at": "2026-06-03T20:13:57.25339Z",
+    "rust_version": "1.87",
+    "yanked": false
+   },
+   {
+    "num": "1.7.5",
+    "created_at": "2026-04-29T19:04:02.953471Z",
+    "rust_version": "1.87",
+    "yanked": false
+   },
+   {
+    "num": "1.7.4",
+    "created_at": "2026-04-23T18:22:13.920447Z",
+    "rust_version": "1.87",
+    "yanked": false
+   }
+  ],
+  "features": [
+   "ahash",
+   "default",
+   "ffi-export-symbols",
+   "jsonschema_validation",
+   "lark",
+   "logging",
+   "rayon",
+   "referencing",
+   "wasm"
+  ]
+ },
+ {
+  "crate": "llama-cpp-sys-2",
+  "max_version": "0.1.161",
+  "max_stable_version": "0.1.161",
+  "updated_at": "2026-11-03T16:26:56.559331Z",
+  "created_at": "2024-01-02T20:11:29.405903Z",
+  "downloads": 2470126,
+  "recent_downloads": 1102263,
+  "license": null,
+  "repository": "https://github.com/utilityai/llama-cpp-rs",
+  "homepage": null,
+  "latest_version": "0.1.161",
+  "latest_created_at": "2026-11-03T16:26:56.559331Z",
+  "latest_rust_version": null,
+  "latest_yanked": false,
+  "n_versions": 140,
+  "version_list": [
+   {
+    "num": "0.1.161",
+    "created_at": "2026-11-03T16:26:56.559331Z",
+    "rust_version": null,
+    "yanked": false
+   },
+   {
+    "num": "0.1.160",
+    "created_at": "2026-10-15T21:26:08.073188Z",
+    "rust_version": null,
+    "yanked": false
+   },
+   {
+    "num": "0.1.159",
+    "created_at": "2026-10-07T17:13:15.91157Z",
+    "rust_version": null,
+    "yanked": false
+   },
+   {
+    "num": "0.1.158",
+    "created_at": "2026-09-30T20:37:35.494774Z",
+    "rust_version": null,
+    "yanked": false
+   },
+   {
+    "num": "0.1.157",
+    "created_at": "2026-09-22T21:58:48.587697Z",
+    "rust_version": null,
+    "yanked": false
+   },
+   {
+    "num": "0.1.156",
+    "created_at": "2026-09-02T23:58:38.52744Z",
+    "rust_version": null,
+    "yanked": false
+   },
+   {
+    "num": "0.1.155",
+    "created_at": "2026-08-31T15:34:45.181077Z",
+    "rust_version": null,
+    "yanked": false
+   },
+   {
+    "num": "0.1.154",
+    "created_at": "2026-08-05T00:04:39.920628Z",
+    "rust_version": null,
+    "yanked": false
+   }
+  ],
+  "features": [
+   "common",
+   "cuda",
+   "cuda-no-vmm",
+   "default",
+   "dynamic-backends",
+   "dynamic-link",
+   "metal",
+   "mkl",
+   "mtmd",
+   "opencl",
+   "openmp",
+   "rocm",
+   "shared-stdcxx",
+   "static-openmp",
+   "static-stdcxx",
+   "system-ggml",
+   "system-ggml-static",
+   "vulkan",
+   "webgpu"
+  ]
+ }
+]

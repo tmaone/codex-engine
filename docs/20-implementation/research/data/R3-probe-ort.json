@@ -1,0 +1,71 @@
+{
+ "probe": "R3 ort probe: ort =2.0.0-rc.15 (default features), ONNX Runtime 1.31.0 static, CPU EP, logreg_iris.onnx (670 B), intra=2 inter=1",
+ "binary_bytes": 27571904,
+ "binary_mib": 26.29,
+ "runs": [
+  {
+   "env_ms": 11.56,
+   "builder_ms": 0.04,
+   "session_commit_ms": 6.4,
+   "total_init_ms": 18.08,
+   "run_ms": 0.17,
+   "wall_s": 0.43
+  },
+  {
+   "env_ms": 9.45,
+   "builder_ms": 0.01,
+   "session_commit_ms": 2.3,
+   "total_init_ms": 11.78,
+   "run_ms": 0.069,
+   "wall_s": 0.02
+  },
+  {
+   "env_ms": 9.39,
+   "builder_ms": 0.01,
+   "session_commit_ms": 2.31,
+   "total_init_ms": 11.73,
+   "run_ms": 0.077,
+   "wall_s": 0.02
+  },
+  {
+   "env_ms": 9.59,
+   "builder_ms": 0.0,
+   "session_commit_ms": 2.24,
+   "total_init_ms": 11.85,
+   "run_ms": 0.091,
+   "wall_s": 0.02
+  },
+  {
+   "env_ms": 9.11,
+   "builder_ms": 0.0,
+   "session_commit_ms": 1.98,
+   "total_init_ms": 11.11,
+   "run_ms": 0.07,
+   "wall_s": 0.02
+  }
+ ],
+ "median_total_init_ms": 11.78,
+ "median_env_ms": 9.45,
+ "median_session_commit_ms": 2.3,
+ "first_run_wall_s": 0.43,
+ "warm_run_wall_s": 0.02,
+ "note": "session builds and runs; a real embedding model session was not loaded (no ONNX encoder on disk, download over budget); this measures the ORT envelope cost only",
+ "api_notes": {
+  "session_builder": "Session::builder(&env) requires an ort::init().with_name(..).build()? Environment (rc.15 API)",
+  "version_call": "ort::info() returns 'ORT Build Info: git-branch=rel-1.31.0, ...'; ort::version() does not exist in rc.15",
+  "default_ep_policy": "SessionBuilder::new sets SessionOptionsSetEpSelectionPolicy(MaxEfficiency) since rc.14 (source: ort-2.0.0-rc.15/src/session/builder/mod.rs:123); docs on with_auto_device say 'on macOS, this always registers the CoreML EP'",
+  "cpu_pin": "Session::builder(&env)?.with_auto_device(AutoDevicePolicy::PreferCPU) compiles and runs: builder_ms 0.06/0.00, commit 8.63/2.18 ms, n_outputs 2 (probe bin prefercpu)"
+ },
+ "coreml_ep": {
+  "feature": "coreml",
+  "is_available": "Ok(true)",
+  "registered": true,
+  "env_ms": 21.13,
+  "ep_register_ms": 0.1,
+  "session_commit_ms": 8.78,
+  "run_ms": 0.203,
+  "binary_bytes": 27574896,
+  "delta_vs_cpu_only_binary_bytes": 2992,
+  "note": "CoreML EP registers on M1 macOS 27.3 with the default (static ORT 1.31) build; the model used (logreg_iris) was not validated for actual CoreML partitioning; an FP16 encoder would be needed for a real comparison"
+ }
+}

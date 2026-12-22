@@ -1,0 +1,279 @@
+{
+ "host": {
+  "python": "3.14.9",
+  "sqlite": "3.53.1"
+ },
+ "secret": "zq7secretmarker4f19c8",
+ "n_filler": 400,
+ "A": {
+  "id": 401,
+  "after_insert": {
+   "sizes": {
+    "learn.db": 102400,
+    "learn.db-wal": 0,
+    "learn.db-shm": 32768
+   },
+   "scan": {
+    "": {
+     "exists": true,
+     "hits": 2,
+     "bytes": 102400
+    },
+    "-wal": {
+     "exists": true,
+     "hits": 0,
+     "bytes": 0
+    }
+   },
+   "fts_rows": 0
+  },
+  "after_delete_commit": {
+   "sizes": {
+    "learn.db": 102400,
+    "learn.db-wal": 20632,
+    "learn.db-shm": 32768
+   },
+   "scan": {
+    "": {
+     "exists": true,
+     "hits": 2,
+     "bytes": 102400
+    },
+    "-wal": {
+     "exists": true,
+     "hits": 3,
+     "bytes": 20632
+    }
+   },
+   "fts_match_rows": 0,
+   "table_rows": 0,
+   "freelist_count": 3
+  },
+  "after_fts_optimize": {
+   "sizes": {
+    "learn.db": 102400,
+    "learn.db-wal": 78312,
+    "learn.db-shm": 32768
+   },
+   "scan": {
+    "": {
+     "exists": true,
+     "hits": 2,
+     "bytes": 102400
+    },
+    "-wal": {
+     "exists": true,
+     "hits": 7,
+     "bytes": 78312
+    }
+   }
+  },
+  "after_fts_secure_delete_and_optimize": {
+   "sizes": {
+    "learn.db": 102400,
+    "learn.db-wal": 86552,
+    "learn.db-shm": 32768
+   },
+   "scan": {
+    "": {
+     "exists": true,
+     "hits": 2,
+     "bytes": 102400
+    },
+    "-wal": {
+     "exists": true,
+     "hits": 9,
+     "bytes": 86552
+    }
+   },
+   "supported": true
+  },
+  "after_wal_checkpoint_truncate": {
+   "sizes": {
+    "learn.db": 110592,
+    "learn.db-wal": 0,
+    "learn.db-shm": 32768
+   },
+   "scan": {
+    "": {
+     "exists": true,
+     "hits": 5,
+     "bytes": 110592
+    },
+    "-wal": {
+     "exists": true,
+     "hits": 0,
+     "bytes": 0
+    }
+   }
+  },
+  "after_vacuum": {
+   "sizes": {
+    "learn.db": 110592,
+    "learn.db-wal": 90672,
+    "learn.db-shm": 32768
+   },
+   "scan": {
+    "": {
+     "exists": true,
+     "hits": 5,
+     "bytes": 110592
+    },
+    "-wal": {
+     "exists": true,
+     "hits": 0,
+     "bytes": 90672
+    }
+   }
+  },
+  "after_close": {
+   "sizes": {
+    "learn.db": 90112,
+    "learn.db-wal": 0,
+    "learn.db-shm": 0
+   },
+   "scan": {
+    "": {
+     "exists": true,
+     "hits": 0,
+     "bytes": 90112
+    },
+    "-wal": {
+     "exists": false,
+     "hits": 0,
+     "bytes": 0
+    }
+   }
+  }
+ },
+ "B": {
+  "note": "same file, before checkpoint: -wal still holds the deleted page",
+  "wal_scan": {
+   "exists": true,
+   "hits": 3,
+   "bytes": 20632
+  }
+ },
+ "A2_secure_delete_on_no_fts": {
+  "sizes": {
+   "learn_sd.db": 49152,
+   "learn_sd.db-wal": 4152,
+   "learn_sd.db-shm": 32768
+  },
+  "scan": {
+   "": {
+    "exists": true,
+    "hits": 1,
+    "bytes": 49152
+   },
+   "-wal": {
+    "exists": true,
+    "hits": 0,
+    "bytes": 4152
+   }
+  },
+  "after_checkpoint": {
+   "sizes": {
+    "learn_sd.db": 49152,
+    "learn_sd.db-wal": 0,
+    "learn_sd.db-shm": 32768
+   },
+   "scan": {
+    "": {
+     "exists": true,
+     "hits": 0,
+     "bytes": 49152
+    },
+    "-wal": {
+     "exists": true,
+     "hits": 0,
+     "bytes": 0
+    }
+   }
+  }
+ },
+ "A3_secure_delete_on_with_fts": {
+  "after_delete_checkpoint": {
+   "scan": {
+    "": {
+     "exists": true,
+     "hits": 2,
+     "bytes": 102400
+    },
+    "-wal": {
+     "exists": true,
+     "hits": 0,
+     "bytes": 0
+    }
+   },
+   "freelist_count": 3
+  },
+  "after_fts_secure_delete_optimize_checkpoint": {
+   "scan": {
+    "": {
+     "exists": true,
+     "hits": 0,
+     "bytes": 110592
+    },
+    "-wal": {
+     "exists": true,
+     "hits": 0,
+     "bytes": 0
+    }
+   }
+  },
+  "after_vacuum_checkpoint_close": {
+   "scan": {
+    "": {
+     "exists": true,
+     "hits": 0,
+     "bytes": 90112
+    },
+    "-wal": {
+     "exists": false,
+     "hits": 0,
+     "bytes": 0
+    }
+   },
+   "sizes": {
+    "learn_sd_fts.db": 90112,
+    "learn_sd_fts.db-wal": 0,
+    "learn_sd_fts.db-shm": 0
+   }
+  },
+  "note": "secure_delete=ON zeroes freed b-tree pages but the FTS5 term lives in its own segment pages; only the FTS5 'secure-delete' option plus a full segment merge, and then a VACUUM, clears the plaintext from the file"
+ },
+ "C": {
+  "record_bytes": 100,
+  "n_records": 401,
+  "segment_bytes_before": 40108,
+  "segment_bytes_after_tombstone": 40108,
+  "segment_grew_by_tombstone": 0,
+  "segment_bytes_after_compaction": 40008,
+  "bytes_freed_only_at_compaction": 100,
+  "raw_record_still_present_after_tombstone": true,
+  "raw_record_present_after_compaction": 0,
+  "note": "a tombstone adds no bytes to the segment; the record's 100 bytes stay readable in the file until the whole segment is rewritten and renamed; the pre-compaction file contents remain on disk as unallocated blocks on APFS/ext4 until overwritten, so only an overwrite/rewrite of the segment removes them from the filesystem's reach"
+ },
+ "D": {
+  "ciphertext_before": {
+   "sizes": {
+    "learn_crypto.db": 12288,
+    "learn_crypto.db-wal": 0,
+    "learn_crypto.db-shm": 32768
+   },
+   "plaintext_hits": 0
+  },
+  "after_key_destroy_and_vacuum": {
+   "sizes": {
+    "learn_crypto.db": 12288,
+    "learn_crypto.db-wal": 0,
+    "learn_crypto.db-shm": 32768
+   },
+   "plaintext_hits": 0,
+   "ciphertext_row_still_present": 21
+  },
+  "plaintext_recoverable_without_key": false,
+  "note": "crypto-shredding removes readability, not the bytes: the ciphertext row survives every vacuum; the guarantee is exactly the secrecy of the key, and it fails if the same value was also written to the FTS table (the second column here is empty precisely because the index must carry no plaintext, matching spec 19.5)"
+ }
+}

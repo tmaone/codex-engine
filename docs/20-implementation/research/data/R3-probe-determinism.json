@@ -1,0 +1,15 @@
+{
+ "probe": "R3 determinism: llama-completion greedy decode (--temp 0 --seed 42), n=48, -c 2048, Qwen3.5-0.8B-Q4_K_M",
+ "outputs": {
+  "threads=1 run1": "2963f4075b5e4c90",
+  "threads=1 run2": "2963f4075b5e4c90",
+  "threads=4 run1": "2963f4075b5e4c90",
+  "threads=4 run2": "2963f4075b5e4c90",
+  "threads=8 run1": "2963f4075b5e4c90",
+  "threads=8 run2": "2963f4075b5e4c90"
+ },
+ "hash": "sha256 of decoded text, first 16 hex",
+ "unique_outputs": 1,
+ "verdict": "bit-identical across 1/4/8 threads and repeats",
+ "raw": "probe-determinism-raw.txt"
+}

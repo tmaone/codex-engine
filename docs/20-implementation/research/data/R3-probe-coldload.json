@@ -1,0 +1,71 @@
+{
+ "probe": "R3 cold load, Qwen3.5-0.8B-Q4_K_M.gguf (532,517,120 B), llama.cpp 1.2.0 b13368, llama-completion -c 4096 -n 1 --no-warmup -t 4 -no-cnv -p hi",
+ "host": "macOS 27.3.1, Apple M1, 16 GB, arm64 (shared with sibling probes)",
+ "page_cache": "warm (model read by sibling rounds in the same session); mmap mode therefore understates a true cold disk read",
+ "note_llama_cli": "llama-cli rejects -no-cnv in this build ('error: invalid argument: -no-cnv'); llama-completion is the one-shot binary used",
+ "runs": [
+  {
+   "mode": "mmap",
+   "run": 1,
+   "backend_init_ms": 0.6,
+   "load_model_start_ms": 100.4,
+   "threadpool_init_ms": 460.4,
+   "reported_load_time_ms": 25.95,
+   "reported_total_time_ms": 26.5,
+   "wall_s": 0.54
+  },
+  {
+   "mode": "mmap",
+   "run": 2,
+   "backend_init_ms": 0.7,
+   "load_model_start_ms": 100.4,
+   "threadpool_init_ms": 459.0,
+   "reported_load_time_ms": 26.02,
+   "reported_total_time_ms": 26.49,
+   "wall_s": 0.54
+  },
+  {
+   "mode": "mmap",
+   "run": 3,
+   "backend_init_ms": 0.7,
+   "load_model_start_ms": 111.7,
+   "threadpool_init_ms": 504.7,
+   "reported_load_time_ms": 28.12,
+   "reported_total_time_ms": 28.62,
+   "wall_s": 0.58
+  },
+  {
+   "mode": "nommap",
+   "run": 1,
+   "backend_init_ms": 0.8,
+   "load_model_start_ms": 115.8,
+   "threadpool_init_ms": 618.5,
+   "reported_load_time_ms": 25.36,
+   "reported_total_time_ms": 25.83,
+   "wall_s": 0.71
+  },
+  {
+   "mode": "nommap",
+   "run": 2,
+   "backend_init_ms": 0.7,
+   "load_model_start_ms": 99.8,
+   "threadpool_init_ms": 548.0,
+   "reported_load_time_ms": 26.74,
+   "reported_total_time_ms": 27.21,
+   "wall_s": 0.61
+  },
+  {
+   "mode": "nommap",
+   "run": 3,
+   "backend_init_ms": 0.7,
+   "load_model_start_ms": 103.7,
+   "threadpool_init_ms": 593.9,
+   "reported_load_time_ms": 26.34,
+   "reported_total_time_ms": 26.84,
+   "wall_s": 0.68
+  }
+ ],
+ "median_reported_load_ms_mmap": 26.02,
+ "median_wall_s_mmap": 0.54,
+ "median_wall_s_nommap": 0.68
+}

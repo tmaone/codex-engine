@@ -1,0 +1,121 @@
+{
+ "item": "R-IMPL-6",
+ "ts": "2026-12-22",
+ "queries": 8,
+ "query_angles": {
+  "A1": "experience memory layer LLM agent CASCADE MemToolAgent Memp ExpeL practice makes perfect experience reuse",
+  "A2": "procedural memory recipe induction skill library Voyager Reflexion automatic workflow memory AutoManual agent",
+  "A3": "contextual bandit tool selection LLM agent LinUCB Thompson sampling ranking candidates",
+  "A4": "cold start contextual bandit warm start prior deterministic policy sample complexity non-stationary change point",
+  "A5": "accept rate prediction implicit feedback code assistant suggestion accept reject edit undo signals",
+  "A6": "feedback loop popularity bias self-reinforcing recommendation overfitting small sample bandit deployment pitfalls",
+  "A7": "off-policy evaluation replay safely inverse propensity scoring doubly robust contextual bandit estimators",
+  "A8": "shadow mode champion challenger online evaluation guardrail regression calibration drift A/B test machine learning"
+ },
+ "donsetch_searches": 16,
+ "providers": {
+  "research": {
+   "calls": 8,
+   "results": 160,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 3624
+  },
+  "brave": {
+   "calls": 8,
+   "results": 156,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 886
+  },
+  "exa": {
+   "calls": 8,
+   "results": 160,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 802
+  },
+  "parallel": {
+   "calls": 8,
+   "results": 160,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 775
+  },
+  "keenable": {
+   "calls": 8,
+   "results": 80,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 717
+  },
+  "tavily": {
+   "calls": 8,
+   "results": 160,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 330
+  },
+  "firecrawl": {
+   "calls": 8,
+   "results": 160,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 3850
+  },
+  "donsetch": {
+   "calls": 16,
+   "results": 174,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 16
+  }
+ },
+ "calls": 72,
+ "results_total": 1210,
+ "unique_urls": 758,
+ "unique_domains": 317,
+ "pages_read": 37,
+ "pages_read_urls": [
+  "https://arxiv.org/abs/2308.10144",
+  "https://arxiv.org/abs/2409.07429",
+  "https://arxiv.org/abs/2409.04593",
+  "https://arxiv.org/abs/2305.16291",
+  "https://arxiv.org/abs/2605.06702",
+  "https://arxiv.org/abs/2508.06433",
+  "https://arxiv.org/abs/2602.01869",
+  "https://arxiv.org/abs/2606.23127",
+  "https://arxiv.org/abs/1003.0146",
+  "https://arxiv.org/abs/1707.02038",
+  "https://arxiv.org/abs/0805.3415",
+  "https://arxiv.org/abs/1103.4601",
+  "https://arxiv.org/abs/1502.02362",
+  "https://arxiv.org/abs/1711.06644",
+  "https://arxiv.org/abs/1901.07555",
+  "https://arxiv.org/abs/2601.21379",
+  "https://arxiv.org/abs/2306.04930",
+  "https://arxiv.org/abs/1901.00301",
+  "https://arxiv.org/abs/2604.02527",
+  "https://arxiv.org/abs/2406.19317",
+  "https://arxiv.org/abs/2604.27003",
+  "https://arxiv.org/abs/2610.27406",
+  "https://arxiv.org/abs/2610.27377",
+  "https://arxiv.org/abs/2007.13019",
+  "https://arxiv.org/abs/1710.11214",
+  "https://arxiv.org/abs/2608.11560",
+  "https://arxiv.org/abs/2606.02595",
+  "https://arxiv.org/abs/2601.12945",
+  "https://arxiv.org/abs/2603.16755",
+  "https://arxiv.org/abs/2511.18842",
+  "https://arxiv.org/abs/2605.18899",
+  "https://arxiv.org/html/2605.06702v1",
+  "https://arxiv.org/abs/2303.11366",
+  "https://arxiv.org/abs/2304.03442",
+  "https://arxiv.org/abs/2405.16247",
+  "https://cursor.com/blog/tab-rl",
+  "https://arxiv.org/abs/2608.02548"
+ ],
+ "arxiv_ids_in_results": 127,
+ "note": "Fan-out ran through the web-search-plus plugin CLI (search.py --mode research --research-time-budget 45; --provider <p> --max-results 20 --compact --json --no-cache), the same code path and provider keys as the web_search_plus tool, plus the local donsetch binary (--intent paper|code). An earlier background invocation lost the provider keys and its empty records were dropped before this roll-up; every record here is a foreground call. Duplicate retries were collapsed to one record per (angle, provider, mode).",
+ "pages_read_notes": "36 arXiv abstract/HTML pages + 1 vendor research post (cursor.com/blog/tab-rl). Two fetch targets missed: arxiv 1711.06644 is a PCA paper, not the feedback-loop paper (the intended one is 2007.13019); arxiv 2409.04593 is Paper Copilot, not AutoManual (2405.16247, read later). No fetch failed."
+}

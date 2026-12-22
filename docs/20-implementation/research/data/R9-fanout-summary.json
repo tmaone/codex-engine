@@ -1,0 +1,96 @@
+{
+  "item": "R-IMPL-9",
+  "angles": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6"
+  ],
+  "calls": 47,
+  "results": 761,
+  "providers": {
+    "brave": {
+      "calls": 6,
+      "results": 114,
+      "zero_result_calls": 0,
+      "errors": 0,
+      "median_ms": 669
+    },
+    "donsetch": {
+      "calls": 6,
+      "results": 66,
+      "zero_result_calls": 0,
+      "errors": 0,
+      "median_ms": null
+    },
+    "exa": {
+      "calls": 6,
+      "results": 120,
+      "zero_result_calls": 0,
+      "errors": 0,
+      "median_ms": 467
+    },
+    "firecrawl": {
+      "calls": 5,
+      "results": 41,
+      "zero_result_calls": 2,
+      "errors": 2,
+      "median_ms": 5583
+    },
+    "keenable": {
+      "calls": 6,
+      "results": 60,
+      "zero_result_calls": 0,
+      "errors": 0,
+      "median_ms": 467
+    },
+    "parallel": {
+      "calls": 6,
+      "results": 120,
+      "zero_result_calls": 0,
+      "errors": 0,
+      "median_ms": 630
+    },
+    "research": {
+      "calls": 6,
+      "results": 120,
+      "zero_result_calls": 0,
+      "errors": 0,
+      "median_ms": 2562
+    },
+    "tavily": {
+      "calls": 6,
+      "results": 120,
+      "zero_result_calls": 0,
+      "errors": 0,
+      "median_ms": 716
+    }
+  },
+  "unique_urls_recorded": 111,
+  "urls_recorded_note": "top-3 per call were written to R9-fanout.jsonl; this count is unique over those, not over all returned results",
+  "pages_read": 11,
+  "pages_read_list": [
+    "arxiv.org/html/2405.09673v2",
+    "arxiv.org/html/2410.21228v3",
+    "arxiv.org/html/2607.25583v1",
+    "arxiv.org/html/2606.08051v3",
+    "arxiv.org/html/2612.05231v1",
+    "thinkingmachines.ai/blog/lora",
+    "arxiv.org/html/2507.18302v1",
+    "arxiv.org/html/2505.24379v3",
+    "arxiv.org/html/2607.21351v1",
+    "lmsys.org/blog/2023-11-15-slora",
+    "github.com/ggml-org/llama.cpp/issues/10374"
+  ],
+  "local_source_files_read": [
+    "mlx_lm/LORA.md",
+    "mlx_lm/lora.py",
+    "mlx_lm/tuner/utils.py",
+    "mlx_lm/tuner/datasets.py",
+    "mlx_lm/generate.py",
+    "mlx_lm/tokenizer_utils.py"
+  ],
+  "ts": "2026-12-22T19:05:00Z"
+}

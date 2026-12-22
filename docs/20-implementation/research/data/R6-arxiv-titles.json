@@ -1,0 +1,510 @@
+{
+ "2308.10144": [
+  "ExpeL: LLM Agents Are Experiential Learners",
+  "2023-08-20"
+ ],
+ "2409.07429": [
+  "Agent Workflow Memory",
+  "2024-09-11"
+ ],
+ "2505.02099": [
+  "MemEngine: A Unified and Modular Library for Developing Advanced Memory of LLM-based Agents",
+  "2025-05-04"
+ ],
+ "2608.29596": [
+  "A Systematic Survey of Agentic Skills: Architecture, Lifecycle, and Security",
+  "2026-08-30"
+ ],
+ "2610.35089": [
+  "Learning to Remember: Advances in Memory Mechanisms for Large Language Models",
+  "2026-10-26"
+ ],
+ "2305.16291": [
+  "Voyager: An Open-Ended Embodied Agent with Large Language Models",
+  "2023-05-25"
+ ],
+ "2504.06821": [
+  "Inducing Programmatic Skills for Agentic Tasks",
+  "2025-04-09"
+ ],
+ "2603.04257": [
+  "Memex(RL): Scaling Long-Horizon LLM Agents via Indexed Experience Memory",
+  "2026-03-04"
+ ],
+ "2606.07909": [
+  "MemToolAgent: Leveraging Memory for Tool Using Agents Based on Environment and User Feedback",
+  "2026-06-06"
+ ],
+ "2605.22148": [
+  "Ratchet: How Reliable Must an LLM Judge Be to Retire a Skill?",
+  "2026-05-21"
+ ],
+ "2512.13564": [
+  "Memory in the Age of AI Agents",
+  "2025-12-15"
+ ],
+ "2608.22533": [
+  "CONTRAMEM: Learning Self-Evolving Procedural Memory from Contrasting Multi-Model Trajectories",
+  "2026-08-23"
+ ],
+ "2610.27377": [
+  "REM: What to Store, When to Recall, What to Forget in Experience Memory for Coding Agents",
+  "2026-10-19"
+ ],
+ "2605.17721": [
+  "EXG: Self-Evolving Agents with Experience Graphs",
+  "2026-05-18"
+ ],
+ "2605.06702": [
+  "CASCADE: Case-Based Continual Adaptation for Large Language Models During Deployment",
+  "2026-05-05"
+ ],
+ "2508.06433": [
+  "Memp: Exploring Agent Procedural Memory",
+  "2025-08-08"
+ ],
+ "2512.20278": [
+  "Synthesizing Procedural Memory: Challenges and Architectures in Automated Workflow Generation",
+  "2025-12-23"
+ ],
+ "2601.22758": [
+  "AutoRefine: Compiling Trajectories into Validated Typed Agent Artifacts",
+  "2026-01-30"
+ ],
+ "2609.04869": [
+  "From Interaction Traces to Persistent Skills: Online Evolution for Computer-Use Agents",
+  "2026-09-04"
+ ],
+ "2611.01386": [
+  "Learning by Doing: Autonomously Compiling and Curating Agent Skills from Verified Traces",
+  "2026-11-01"
+ ],
+ "2609.32521": [
+  "MemAgent: Learning to Manage Heterogeneous Memory Providers for LLM Agents",
+  "2026-09-26"
+ ],
+ "2512.10696": [
+  "Remember Me, Refine Me: A Dynamic Procedural Memory Framework for Experience-Driven Agent Evolution",
+  "2025-12-11"
+ ],
+ "2605.30712": [
+  "ExpHarness: Model-Agnostic Experience Learning through a Trainable Harness",
+  "2026-05-29"
+ ],
+ "2612.07398": [
+  "Rethinking Agent Skill Orchestration: Do we Need to Compile Skills Before Each Execution?",
+  "2026-12-04"
+ ],
+ "2603.18272": [
+  "Retrieval-Augmented LLM Agents: Learning to Learn from Experience",
+  "2026-03-18"
+ ],
+ "2512.07287": [
+  "Experience-Evolving Multi-Turn Tool-Use Agent with Hybrid Episodic-Procedural Memory",
+  "2025-12-08"
+ ],
+ "2610.27406": [
+  "More Memory, Worse Agents: Error Reproduction and Anti-Persistence in LLM Agents",
+  "2026-10-19"
+ ],
+ "2602.06052": [
+  "A Survey of Agent Memory in the Second Half: Towards Self-Evolving and Long-Horizon Agents",
+  "2026-01-14"
+ ],
+ "2605.08386": [
+  "SkillLens: Adaptive Multi-Granularity Skill Reuse for Cost-Efficient LLM Agents",
+  "2026-05-08"
+ ],
+ "2606.02994": [
+  "Learning Reusable Agent Subroutines from Experience",
+  "2026-06-02"
+ ],
+ "2605.07358": [
+  "A Comprehensive Survey on Agent Skills: Taxonomy, Techniques, and Applications",
+  "2026-05-08"
+ ],
+ "2507.21428": [
+  "MemTool: Optimizing Short-Term Memory Management for Dynamic Tool Calling in LLM Agent Multi-Turn Conversations",
+  "2025-07-29"
+ ],
+ "2603.07670": [
+  "Memory for Autonomous LLM Agents:Mechanisms, Evaluation, and Emerging Frontiers",
+  "2026-03-08"
+ ],
+ "2405.16247": [
+  "AutoManual: Constructing Instruction Manuals by LLM Agents via Interactive Environmental Learning",
+  "2024-05-25"
+ ],
+ "2604.27003": [
+  "When Continual Learning Moves to Memory: A Study of Experience Reuse in LLM Agents",
+  "2026-04-29"
+ ],
+ "2604.14872": [
+  "SkillDroid: Compile Once, Reuse Forever",
+  "2026-04-16"
+ ],
+ "2605.06716": [
+  "From Storage to Experience: A Survey on the Evolution of LLM Agent Memory Mechanisms",
+  "2026-05-07"
+ ],
+ "2606.09365": [
+  "Experience Makes Skillful: Enabling Generalizable Medical Agent Reasoning via Self-Evolving Skill Memory",
+  "2026-06-08"
+ ],
+ "2607.13884": [
+  "Experience Memory Graph: Extracting Reusable Correction Knowledge from Agent Trajectories",
+  "2026-07-15"
+ ],
+ "2609.12655": [
+  "LifeMem: Enabling Lifelong Experience Reuse for LLM Agents",
+  "2026-09-11"
+ ],
+ "1805.09365": [
+  "Learning Contextual Bandits in a Non-stationary Environment",
+  "2018-05-23"
+ ],
+ "2002.05289": [
+  "Multiscale Non-stationary Stochastic Bandits",
+  "2020-02-13"
+ ],
+ "2004.13576": [
+  "A Linear Bandit for Seasonal Environments",
+  "2020-04-28"
+ ],
+ "2406.19317": [
+  "Jump Starting Bandits with LLM-Generated Prior Knowledge",
+  "2024-06-27"
+ ],
+ "2605.30736": [
+  "OrcaRouter: A Production-Oriented LLM Router with Hybrid Offline-Online Learning",
+  "2026-05-29"
+ ],
+ "2501.19401": [
+  "DAL: A Practical Prior-Free Black-Box Framework for Piecewise Stationary Bandits",
+  "2025-01-31"
+ ],
+ "2605.11169": [
+  "OLIVIA: Online Learning via Inference-time Action Adaptation for Decision Making in LLM ReAct Agents",
+  "2026-05-11"
+ ],
+ "2601.12945": [
+  "A Component-Based Survey of Interactions between Large Language Models and Multi-Armed Bandits",
+  "2026-01-19"
+ ],
+ "2606.23933": [
+  "Flow-Corrected Thompson Sampling for Non-Stationary Contextual Bandits",
+  "2026-06-22"
+ ],
+ "2104.07150": [
+  "When and Whom to Collaborate with in a Changing Environment: A Collaborative Dynamic Bandit Solution",
+  "2021-04-14"
+ ],
+ "1209.3352": [
+  "Thompson Sampling for Contextual Bandits with Linear Payoffs",
+  "2012-09-15"
+ ],
+ "2507.10820": [
+  "Semantic Context for Tool Orchestration",
+  "2025-07-14"
+ ],
+ "2512.13278": [
+  "AutoTool: Dynamic Tool Selection and Integration for Agentic Reasoning",
+  "2025-12-15"
+ ],
+ "2608.21993": [
+  "Gated Decoupled Compositional Bandits: A Unified Theory of Contextual Bandits with Supervised-Calibrated Action Scaling and Pre-Execution Gating",
+  "2026-08-22"
+ ],
+ "2609.30906": [
+  "ToolSearcher: Optimizing Tool Selection at Scale via Reinforcement Learning",
+  "2026-09-25"
+ ],
+ "2610.25563": [
+  "Learning Which Device to Call: Online Tool Grounding for LLM Agents in IoT",
+  "2026-10-18"
+ ],
+ "1901.00301": [
+  "Warm-starting Contextual Bandits: Robustly Combining Supervised and Bandit Feedback",
+  "2019-01-02"
+ ],
+ "2310.07786": [
+  "Non-Stationary Contextual Bandit Learning via Neural Predictive Ensemble Sampling",
+  "2023-10-11"
+ ],
+ "1711.07077": [
+  "Estimation Considerations in Contextual Bandits",
+  "2017-11-19"
+ ],
+ "2602.08067": [
+  "Enhancing Bandit Algorithms with LLMs for Time-varying User Preferences in Streaming Recommendations",
+  "2026-02-08"
+ ],
+ "2510.07429": [
+  "Learning to Route LLMs from Bandit Feedback: One Policy, Many Trade-offs",
+  "2025-10-08"
+ ],
+ "2507.15290": [
+  "Feel-Good Thompson Sampling for Contextual Bandits: a Markov Chain Monte Carlo Showdown",
+  "2025-07-21"
+ ],
+ "2601.21379": [
+  "Predicting Developer Acceptance of AI-Generated Code Suggestions",
+  "2026-01-29"
+ ],
+ "1902.00980": [
+  "A New Algorithm for Non-stationary Contextual Bandits: Efficient, Optimal, and Parameter-free",
+  "2019-02-03"
+ ],
+ "2307.03587": [
+  "Weighted Sequential Bayesian Inference for Non-Stationary Linear Contextual Bandits",
+  "2023-07-07"
+ ],
+ "1708.01799": [
+  "Efficient Contextual Bandits in Non-stationary Worlds",
+  "2017-08-05"
+ ],
+ "2603.16755": [
+  "A Practical Algorithm for Feature-Rich, Non-Stationary Bandit Problems",
+  "2026-03-17"
+ ],
+ "2610.13889": [
+  "RATED: Reliability-Aware AI Agent Tool Retrieval via Execution Dynamics",
+  "2026-10-09"
+ ],
+ "2604.05859": [
+  "When Do We Need LLMs? A Diagnostic for Language-Driven Bandits",
+  "2026-04-07"
+ ],
+ "2306.04930": [
+  "When to Show a Suggestion? Integrating Human Feedback in AI-Assisted Programming",
+  "2023-06-08"
+ ],
+ "2512.03065": [
+  "Optimizing Life Sciences Agents in Real-Time using Reinforcement Learning",
+  "2025-11-26"
+ ],
+ "2505.16918": [
+  "Scalable and Interpretable Contextual Bandits: A Literature Review and Retail Offer Prototype",
+  "2025-05-22"
+ ],
+ "2506.17670": [
+  "Online Multi-LLM Selection via Contextual Bandits under Unstructured Context Evolution",
+  "2025-06-21"
+ ],
+ "2402.17442": [
+  "Insights from the Usage of the Ansible Lightspeed Code Completion Service",
+  "2024-02-27"
+ ],
+ "2606.02595": [
+  "Human-in-the-Loop Contextual Bandits for Short-Term Rental Dynamic Pricing: Structural Equivalence of Historical Warm-Up and Approval-Gated Live Learning",
+  "2026-05-22"
+ ],
+ "2511.18849": [
+  "Pre-Filtering Code Suggestions using Developer Behavioral Telemetry to Optimize LLM-Assisted Programming",
+  "2025-11-24"
+ ],
+ "2508.09958": [
+  "Neural Bandit Based Optimal LLM Selection for a Pipeline of Subtasks",
+  "2025-08-13"
+ ],
+ "2604.24016": [
+  "Direction-Aware Offline-to-Online Learning in Linear Contextual Bandits",
+  "2026-04-27"
+ ],
+ "2604.02527": [
+  "Jump Start or False Start? A Theoretical and Empirical Evaluation of LLM-initialized Bandits",
+  "2026-04-02"
+ ],
+ "2602.00966": [
+  "Symphony-Coord: Learning Who Should Play Next in Multi-Agent LLM Systems",
+  "2026-02-01"
+ ],
+ "2402.02171": [
+  "Off-Policy Evaluation of Slate Bandit Policies via Optimizing Abstraction",
+  "2024-02-03"
+ ],
+ "1612.01205": [
+  "Optimal and Adaptive Off-policy Evaluation in Contextual Bandits",
+  "2016-12-04"
+ ],
+ "2405.14753": [
+  "A Transformer-Based Approach for Smart Invocation of Automatic Code Completion",
+  "2024-05-23"
+ ],
+ "2412.08052": [
+  "CANDOR: Counterfactual ANnotated DOubly Robust Off-Policy Evaluation",
+  "2024-12-11"
+ ],
+ "1511.03722": [
+  "Doubly Robust Off-policy Value Evaluation for Reinforcement Learning",
+  "2015-11-11"
+ ],
+ "2511.18842": [
+  "Optimizing LLM Code Suggestions: Feedback-Driven Timing with Lightweight State Bounds",
+  "2025-11-24"
+ ],
+ "2311.05864": [
+  "DPR: An Algorithm Mitigate Bias Accumulation in Recommendation feedback loops",
+  "2023-11-10"
+ ],
+ "1710.11214": [
+  "How Algorithmic Confounding in Recommendation Systems Increases Homogeneity and Decreases Utility",
+  "2017-10-30"
+ ],
+ "1503.02834": [
+  "Doubly Robust Policy Evaluation and Optimization",
+  "2015-03-10"
+ ],
+ "2508.10074": [
+  "Next Edit Prediction: Learning to Predict Code Edits from Context and Interaction History",
+  "2025-08-13"
+ ],
+ "2608.11560": [
+  "When Offline Evaluation Misleads: A Diagnostic Protocol for Reward and Policy Selection in Delayed-Feedback Contextual Bandits",
+  "2026-08-12"
+ ],
+ "2201.07203": [
+  "Emergent Instabilities in Algorithmic Feedback Loops",
+  "2022-01-18"
+ ],
+ "2305.18333": [
+  "Ranking with Popularity Bias: User Welfare under Self-Amplification Dynamics",
+  "2023-05-24"
+ ],
+ "1703.00535": [
+  "Human Interaction with Recommendation Systems",
+  "2017-03-01"
+ ],
+ "2308.03443": [
+  "Doubly Robust Estimator for Off-Policy Evaluation with Large Action Spaces",
+  "2023-08-07"
+ ],
+ "2210.10768": [
+  "Anytime-valid off-policy inference for contextual bandits",
+  "2022-10-19"
+ ],
+ "2507.11891": [
+  "Choosing the Better Bandit Algorithm under Data Sharing: When Do A/B Experiments Work?",
+  "2025-07-16"
+ ],
+ "2509.00109": [
+  "Bias Mitigation for AI-Feedback Loops in Recommender Systems: A Systematic Literature Review and Taxonomy",
+  "2025-08-28"
+ ],
+ "2607.23749": [
+  "Breaking the Loop: An Empirical Comparison of Strategies for Novelty and Freshness in YouTube Music",
+  "2026-07-26"
+ ],
+ "2609.35783": [
+  "Soft Curriculum Learning for Optimizing Fresh and Generalized Recommendations",
+  "2026-08-11"
+ ],
+ "2210.14306": [
+  "Reading Between the Lines: Modeling User Behavior and Costs in AI-Assisted Programming",
+  "2022-10-25"
+ ],
+ "2207.03372": [
+  "Evolution of Popularity Bias: Empirical Study and Debiasing",
+  "2022-07-07"
+ ],
+ "1902.10730": [
+  "Degenerate Feedback Loops in Recommender Systems",
+  "2019-02-27"
+ ],
+ "1907.09623": [
+  "Doubly robust off-policy evaluation with shrinkage",
+  "2019-07-22"
+ ],
+ "2106.02029": [
+  "Off-Policy Evaluation via Adaptive Weighting with Data from Contextual Bandits",
+  "2021-06-03"
+ ],
+ "2508.02473": [
+  "NES: An Instruction-Free, Low-Latency Next Edit Suggestion Framework Powered by Learned Historical Editing Trajectories",
+  "2025-08-04"
+ ],
+ "2605.18899": [
+  "Don't Let Bandit Feedback Pull Continual LLM-Recommender Updates Off Target",
+  "2026-05-17"
+ ],
+ "2602.07442": [
+  "EchoTrace: Diagnosing Recursive Risks in LLM-Powered Recommender Systems",
+  "2026-02-07"
+ ],
+ "2609.30273": [
+  "Offline Policy Evaluation as a decision support tool for designing Adaptive Experiments",
+  "2026-08-10"
+ ],
+ "2207.01616": [
+  "Breaking Feedback Loops in Recommender Systems with Causal Inference",
+  "2022-07-04"
+ ],
+ "1103.4601": [
+  "Doubly Robust Policy Evaluation and Learning",
+  "2011-03-23"
+ ],
+ "2310.04855": [
+  "Epsilon non-Greedy: A Bandit Approach for Unbiased Recommendation via Uniform Data",
+  "2023-10-07"
+ ],
+ "2205.10692": [
+  "All You Need Is Logs: Improving Code Completion by Learning from Anonymous IDE Usage Logs",
+  "2022-05-21"
+ ],
+ "1210.4862": [
+  "Sample-efficient Nonstationary Policy Evaluation for Contextual Bandits",
+  "2012-10-16"
+ ],
+ "2007.13019": [
+  "Feedback Loop and Bias Amplification in Recommender Systems",
+  "2020-07-25"
+ ],
+ "2109.05278": [
+  "Existence conditions for hidden feedback loops in online recommender systems",
+  "2021-09-11"
+ ],
+ "2509.00199": [
+  "Algorithm Adaptation Bias in Recommendation System Online Experiments",
+  "2025-08-29"
+ ],
+ "2601.20223": [
+  "Control Models for In-IDE Code Completion",
+  "2026-01-28"
+ ],
+ "2609.36671": [
+  "FairDiff: Mitigating the Self-Reinforcing Matthew Effect in Diffusion Recommender Models",
+  "2026-09-29"
+ ],
+ "2608.02548": [
+  "Between-User Collapse Under Popularity-Biased Feedback: A Centered-Covariance Theorem and Computable Phase Boundary",
+  "2026-08-03"
+ ],
+ "2611.11712": [
+  "Variational Approach to Optimal IPS Estimator for Multi-logger Off-Policy Evaluation",
+  "2026-11-09"
+ ],
+ "2202.09667": [
+  "Doubly Robust Distributionally Robust Off-Policy Evaluation and Learning",
+  "2022-02-19"
+ ],
+ "2112.09865": [
+  "Off-Policy Evaluation Using Information Borrowing and Context-Based Switching",
+  "2021-12-18"
+ ],
+ "1802.03493": [
+  "More Robust Doubly Robust Off-policy Evaluation",
+  "2018-02-10"
+ ],
+ "2401.11353": [
+  "Distributionally Robust Policy Evaluation under General Covariate Shift in Contextual Bandits",
+  "2024-01-21"
+ ],
+ "2610.08677": [
+  "Variance-Optimal Off-Policy Evaluation with Conjunct Effect Modeling",
+  "2026-10-06"
+ ],
+ "1911.05811": [
+  "Triply Robust Off-Policy Evaluation",
+  "2019-11-13"
+ ]
+}

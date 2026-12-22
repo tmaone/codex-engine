@@ -1,0 +1,388 @@
+{
+ "item": "R-IMPL-8",
+ "artifact": "R8-corroboration-sim",
+ "modeled": true,
+ "threat_model": "n eligible independent principals can ever attest a value; each is compromised independently with probability f and a compromised principal vouches for the forged value (worst case). Promotion to the durable tier requires k attestations. A truthful value attested by s independent sources at per-source reliability r=0.98 is promoted if at least k of those s attest. Laundering: with prob c one compromised principal can emit k-1 extra attestations that look independent to a de-duplication that keys on source id; a provenance/taint-aware key collapses them to one vote.",
+ "parameters": {
+  "seed": 20261222,
+  "mc_trials": 200000,
+  "pool_default": 12,
+  "p_true_per_source": 0.98
+ },
+ "tables": {
+  "T1": {
+   "description": "P(forged value promoted), pool n=12, no laundering: P(Bin(12,f) >= k)",
+   "columns": [
+    "f=0.0",
+    "f=0.05",
+    "f=0.1",
+    "f=0.2",
+    "f=0.3",
+    "f=0.4",
+    "f=0.5"
+   ],
+   "f": [
+    0.0,
+    0.05,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5
+   ],
+   "rows": {
+    "k=1": [
+     0.0,
+     0.4596,
+     0.7176,
+     0.9313,
+     0.9862,
+     0.9978,
+     0.9998
+    ],
+    "k=2": [
+     0.0,
+     0.1184,
+     0.341,
+     0.7251,
+     0.915,
+     0.9804,
+     0.9968
+    ],
+    "k=3": [
+     0.0,
+     0.0196,
+     0.1109,
+     0.4417,
+     0.7472,
+     0.9166,
+     0.9807
+    ],
+    "k=4": [
+     0.0,
+     0.0022,
+     0.0256,
+     0.2054,
+     0.5075,
+     0.7747,
+     0.927
+    ],
+    "k=5": [
+     0.0,
+     0.0002,
+     0.0043,
+     0.0726,
+     0.2763,
+     0.5618,
+     0.8062
+    ]
+   }
+  },
+  "T2": {
+   "description": "P(forged value promoted) vs pool size n: the k-of-n drift (no laundering)",
+   "columns": [
+    "n=2",
+    "n=3",
+    "n=4",
+    "n=5",
+    "n=8",
+    "n=12",
+    "n=20"
+   ],
+   "n": [
+    2,
+    3,
+    4,
+    5,
+    8,
+    12,
+    20
+   ],
+   "rows": {
+    "k=2,f=0.05": [
+     0.0025,
+     0.0073,
+     0.014,
+     0.0226,
+     0.0572,
+     0.1184,
+     0.2642
+    ],
+    "k=2,f=0.1": [
+     0.01,
+     0.028,
+     0.0523,
+     0.0815,
+     0.1869,
+     0.341,
+     0.6083
+    ],
+    "k=2,f=0.2": [
+     0.04,
+     0.104,
+     0.1808,
+     0.2627,
+     0.4967,
+     0.7251,
+     0.9308
+    ],
+    "k=3,f=0.05": [
+     0.0,
+     0.0001,
+     0.0005,
+     0.0012,
+     0.0058,
+     0.0196,
+     0.0755
+    ],
+    "k=3,f=0.1": [
+     0.0,
+     0.001,
+     0.0037,
+     0.0086,
+     0.0381,
+     0.1109,
+     0.3231
+    ],
+    "k=3,f=0.2": [
+     0.0,
+     0.008,
+     0.0272,
+     0.0579,
+     0.2031,
+     0.4417,
+     0.7939
+    ]
+   }
+  },
+  "T3": {
+   "description": "Laundering: one compromised source manufactures k-1 corroborations (c=1.0); naive de-duplication vs provenance/taint-aware",
+   "n": 12,
+   "rows": [
+    {
+     "k": 2,
+     "f": 0.05,
+     "naive_source_id": 0.4596,
+     "taint_aware": 0.1184
+    },
+    {
+     "k": 2,
+     "f": 0.1,
+     "naive_source_id": 0.7176,
+     "taint_aware": 0.341
+    },
+    {
+     "k": 2,
+     "f": 0.2,
+     "naive_source_id": 0.9313,
+     "taint_aware": 0.7251
+    },
+    {
+     "k": 3,
+     "f": 0.05,
+     "naive_source_id": 0.4596,
+     "taint_aware": 0.0196
+    },
+    {
+     "k": 3,
+     "f": 0.1,
+     "naive_source_id": 0.7176,
+     "taint_aware": 0.1109
+    },
+    {
+     "k": 3,
+     "f": 0.2,
+     "naive_source_id": 0.9313,
+     "taint_aware": 0.4417
+    }
+   ]
+  },
+  "T4": {
+   "description": "Truthful value attested by s independent sources at per-source reliability r=0.98: P(promoted); false-rejection = 1 - P",
+   "r": 0.98,
+   "punits": "per cent",
+   "rows": [
+    {
+     "k": 1,
+     "s": 1,
+     "p_promoted_pct": 98.0,
+     "false_rejection_pct": 2.0
+    },
+    {
+     "k": 1,
+     "s": 2,
+     "p_promoted_pct": 99.96,
+     "false_rejection_pct": 0.04
+    },
+    {
+     "k": 1,
+     "s": 3,
+     "p_promoted_pct": 99.999,
+     "false_rejection_pct": 0.001
+    },
+    {
+     "k": 1,
+     "s": 4,
+     "p_promoted_pct": 100.0,
+     "false_rejection_pct": 0.0
+    },
+    {
+     "k": 2,
+     "s": 1,
+     "p_promoted_pct": 0.0,
+     "false_rejection_pct": 100.0
+    },
+    {
+     "k": 2,
+     "s": 2,
+     "p_promoted_pct": 96.04,
+     "false_rejection_pct": 3.96
+    },
+    {
+     "k": 2,
+     "s": 3,
+     "p_promoted_pct": 99.882,
+     "false_rejection_pct": 0.118
+    },
+    {
+     "k": 2,
+     "s": 4,
+     "p_promoted_pct": 99.997,
+     "false_rejection_pct": 0.003
+    },
+    {
+     "k": 3,
+     "s": 1,
+     "p_promoted_pct": 0.0,
+     "false_rejection_pct": 100.0
+    },
+    {
+     "k": 3,
+     "s": 2,
+     "p_promoted_pct": 0.0,
+     "false_rejection_pct": 100.0
+    },
+    {
+     "k": 3,
+     "s": 3,
+     "p_promoted_pct": 94.119,
+     "false_rejection_pct": 5.881
+    },
+    {
+     "k": 3,
+     "s": 4,
+     "p_promoted_pct": 99.766,
+     "false_rejection_pct": 0.234
+    }
+   ]
+  },
+  "T5": {
+   "description": "Cost of routing single-source truths to one-time confirmation instead of silent rejection (k=2)",
+   "rows": [
+    {
+     "p_single_source_facts": 0.3,
+     "confirmations_per_100_facts": 30.0,
+     "silent_rejection_per_100_facts": 30.0
+    },
+    {
+     "p_single_source_facts": 0.5,
+     "confirmations_per_100_facts": 50.0,
+     "silent_rejection_per_100_facts": 50.0
+    },
+    {
+     "p_single_source_facts": 0.7,
+     "confirmations_per_100_facts": 70.0,
+     "silent_rejection_per_100_facts": 70.0
+    }
+   ]
+  }
+ },
+ "mc_validation": {
+  "cells": [
+   {
+    "k": 1,
+    "f": 0.05,
+    "n": 12,
+    "exact": 0.4596,
+    "mc": 0.4595,
+    "abs_err": 0.0001
+   },
+   {
+    "k": 1,
+    "f": 0.1,
+    "n": 12,
+    "exact": 0.7176,
+    "mc": 0.719,
+    "abs_err": 0.0014
+   },
+   {
+    "k": 1,
+    "f": 0.2,
+    "n": 12,
+    "exact": 0.9313,
+    "mc": 0.9327,
+    "abs_err": 0.0014
+   },
+   {
+    "k": 2,
+    "f": 0.05,
+    "n": 12,
+    "exact": 0.1184,
+    "mc": 0.1176,
+    "abs_err": 0.0008
+   },
+   {
+    "k": 2,
+    "f": 0.1,
+    "n": 12,
+    "exact": 0.341,
+    "mc": 0.3407,
+    "abs_err": 0.0003
+   },
+   {
+    "k": 2,
+    "f": 0.2,
+    "n": 12,
+    "exact": 0.7251,
+    "mc": 0.7263,
+    "abs_err": 0.0012
+   },
+   {
+    "k": 3,
+    "f": 0.05,
+    "n": 12,
+    "exact": 0.0196,
+    "mc": 0.0193,
+    "abs_err": 0.0002
+   },
+   {
+    "k": 3,
+    "f": 0.1,
+    "n": 12,
+    "exact": 0.1109,
+    "mc": 0.1108,
+    "abs_err": 0.0
+   },
+   {
+    "k": 3,
+    "f": 0.2,
+    "n": 12,
+    "exact": 0.4417,
+    "mc": 0.4429,
+    "abs_err": 0.0012
+   }
+  ],
+  "max_abs_err": 0.0014
+ },
+ "headline": {
+  "k2_f10_n12": 0.341,
+  "k2_f10_n3": 0.028,
+  "k3_f10_n12": 0.1109,
+  "k2_f20_n3": 0.104,
+  "k2_launder_f10": 0.7176,
+  "k2_taint_f10": 0.341,
+  "true_s1_k2_false_rejection_pct": 100.0,
+  "true_s2_k2_p_promoted_pct": 96.04
+ },
+ "ts": "2026-12-22"
+}

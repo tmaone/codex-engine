@@ -84,10 +84,13 @@ runtimes, constrained decoding, asset stores, agent-memory learning and deletion
 
 ## 4. Privacy, forgetting and audit
 
-- **Forgetful but Faithful** (2512.12856): typed stores (episodic, semantic, social, task) with
-  provenance fields per item, consent status, audit trails of forgetting (age, low importance,
-  sensitivity). **Auditable Personal Memory** (PILA 2026) treats memory auditability as a
-  first-class evaluation dimension: users should see what was stored, transformed, retrieved,
+- **Forgetful but Faithful** (2512.12856): the Memory-Aware Retention Schema (MaRS) — a retention
+  schema with six forgetting policies (age, low importance, sensitivity, …) and the FiFA benchmark
+  (narrative coherence, goal completion, social recall, privacy preservation, cost). The paper's
+  abstract does **not** claim typed stores (episodic, semantic, social, task) or per-item
+  provenance/consent/audit fields — that attribution was corrected in the implementation research
+  (`20-R7` §3.2). **Auditable Personal Memory** (PILA 2026) is the source for the auditability
+  stance: users should see what was stored, transformed, retrieved,
   shared or put into a parametric representation, and whether deletion had effect.
   <https://arxiv.org/html/2512.12856> · <https://pila26-workshop.github.io/assets/papers/auditable-personal-memory.pdf>
 - **Deletion is not one SQL statement.** The 2026 survey on self-evolving agents (2611.26983)
