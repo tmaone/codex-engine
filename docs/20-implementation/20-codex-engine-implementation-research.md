@@ -1,9 +1,12 @@
-# codex-engine-implementation — from Specification v2.6 to a running system
+# codex-engine-implementation-research — the implementation research roadmap from Specification v2.6 to a running system
 
 **Status:** master roadmap for the materialisation of the Codex Engine specification (v2.6,
 2026-12-22). **Notation:** this node is `20`; the intermediate work packages are `20-11`, `20-12`,
 `20-13`, … . Each intermediate round is a self-contained package: research questions, detailed
-component spec, implementation, tests, review — then the next round.
+component spec, implementation, tests, review — then the next round. The research agenda of this
+roadmap (§6, `R-IMPL-1`…`R-IMPL-14`) is executed as implementation research; its per-item reports
+are `20-R1`…`20-R14` under `docs/20-implementation/research/`, and the consolidated report is
+`docs/20-implementation/20-10-implementation-research-report.md`.
 
 ---
 

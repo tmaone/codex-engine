@@ -19,7 +19,7 @@ writing back on every prompt, on every machine. Rust, single daemon per machine,
 | Document | What it is |
 |---|---|
 | **[docs/10-specification/codex-engine-spec-v2.6.md](docs/10-specification/codex-engine-spec-v2.6.md)** | the specification, **Edition 2.6** — I Conception (§1–§5) · II Architecture (§6–§19) · III The system end to end (§20–§23) · IV Implementation and algorithms (§24–§31) · Annexes A–N. Read §1, §5, §20, then Annexes E and F |
-| [docs/20-implementation/20-codex-engine-implementation.md](docs/20-implementation/20-codex-engine-implementation.md) | the implementation roadmap (`codex-engine-implementation`) — from the spec into code, intermediate rounds `20-11…` |
+| [docs/20-implementation/20-codex-engine-implementation-research.md](docs/20-implementation/20-codex-engine-implementation-research.md) | the implementation research roadmap (`codex-engine-implementation-research`) — from the spec into code, research agenda `R-IMPL-1…14`, intermediate rounds `20-11…` |
 | [docs/02-research/learning-and-model-runtime.md](docs/02-research/learning-and-model-runtime.md) | round-15 research — local LLM runtimes, constrained decoding, asset stores, learning and deletion governance |
 | [docs/01-analysis/review-round-14.md](docs/01-analysis/review-round-14.md) | the round-14 five-lens audit — all 62 lens findings and C87-1…C87-37 absorbed; full record in Annex M |
 | [docs/01-analysis/review-round-13.md](docs/01-analysis/review-round-13.md) | the round-13 asks (C82–C85) — root taxonomy, four-part restructure, core elaboration; the old→new chapter map |

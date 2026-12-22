@@ -72,7 +72,9 @@ set, in reading order.
 | `10-specification/codex-engine-spec-v2.0.md` | Edition 2: four parts + Annexes A–K; new §7.14, §5, §20, §23, §26–§29 | you want the first edition-2 cut |
 | `10-specification/codex-engine-spec-v2.6.md` | **The specification, Edition 2.6, for review** — round 14 review + round-15 model runtime, learning and soft memory tiers (§30–§31, Annex N) | you are reviewing the design |
 | `10-specification/codex-engine-spec-v2.5.md` | the previous iteration (Edition 2.5, round-14 review absorbed) | you want to diff against the prior review |
-| `20-implementation/20-codex-engine-implementation.md` | the implementation roadmap and intermediate rounds `20-11…` | you are planning the build |
+| `20-implementation/20-codex-engine-implementation-research.md` | the implementation research roadmap (research agenda `R-IMPL-1…14`, rounds `20-11…`) | you are planning the build |
+| `20-implementation/20-10-implementation-research-report.md` | the consolidated implementation research report — all 14 roadmap research items, with annexes | you want the research verdict before coding |
+| `20-implementation/research/20-R1…R14-*.md` | per-item implementation research reports (research question, fan-out findings, evaluation, conclusion, sources) | you want one item in depth |
 | `10-specification/codex-engine-spec-v2.1.md` | the previous iteration (Edition 2.1, round-13 research) | you want to diff against the prior review |
 
 ## How to review

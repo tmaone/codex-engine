@@ -12,4 +12,4 @@ and deletion.
 
 Landed in spec v2.6 as §30 (Models and assets), §31 (Learning), §26.8 + Annex I.6 (tiers),
 Annex N (record), R235–R248, D134–D140, NFR65–NFR69. Research: `docs/02-research/learning-and-model-runtime.md`.
-Implementation roadmap: `docs/20-implementation/20-codex-engine-implementation.md`.
+Implementation roadmap: `docs/20-implementation/20-codex-engine-implementation-research.md`.
