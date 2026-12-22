@@ -6,21 +6,22 @@
     "A3",
     "A4",
     "A5",
-    "A6"
+    "A6",
+    "A7"
   ],
-  "calls": 47,
-  "results": 761,
+  "calls": 50,
+  "results": 813,
   "providers": {
     "brave": {
-      "calls": 6,
-      "results": 114,
+      "calls": 7,
+      "results": 134,
       "zero_result_calls": 0,
       "errors": 0,
-      "median_ms": 669
+      "median_ms": 685
     },
     "donsetch": {
-      "calls": 6,
-      "results": 66,
+      "calls": 7,
+      "results": 78,
       "zero_result_calls": 0,
       "errors": 0,
       "median_ms": null
@@ -54,11 +55,11 @@
       "median_ms": 630
     },
     "research": {
-      "calls": 6,
-      "results": 120,
+      "calls": 7,
+      "results": 140,
       "zero_result_calls": 0,
       "errors": 0,
-      "median_ms": 2562
+      "median_ms": 2528
     },
     "tavily": {
       "calls": 6,
@@ -68,9 +69,9 @@
       "median_ms": 716
     }
   },
-  "unique_urls_recorded": 111,
+  "unique_urls_recorded": 117,
   "urls_recorded_note": "top-3 per call were written to R9-fanout.jsonl; this count is unique over those, not over all returned results",
-  "pages_read": 11,
+  "pages_read": 14,
   "pages_read_list": [
     "arxiv.org/html/2405.09673v2",
     "arxiv.org/html/2410.21228v3",
@@ -82,7 +83,10 @@
     "arxiv.org/html/2505.24379v3",
     "arxiv.org/html/2607.21351v1",
     "lmsys.org/blog/2023-11-15-slora",
-    "github.com/ggml-org/llama.cpp/issues/10374"
+    "github.com/ggml-org/llama.cpp/issues/10374",
+    "github.com/ggml-org/llama.cpp/issues/21125",
+    "github.com/ggml-org/llama.cpp/issues/33843",
+    "github.com/ggml-org/llama.cpp/pull/33869"
   ],
   "local_source_files_read": [
     "mlx_lm/LORA.md",

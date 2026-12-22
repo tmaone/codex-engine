@@ -1,0 +1,26 @@
+R9 adapter size / shape evidence (host measurement, 2026-12-22)
+adapter dir: adapters-v2 (mlx-lm 0.32.2, LoRA r=16, scale=2.0, 16 layers, dtype F32)
+
+files:
+  0000100_adapters.safetensors   28,891,680 bytes
+  adapter_config.json                   991 bytes
+  adapters.safetensors           28,891,680 bytes
+  PRIMARY (adapters.safetensors + adapter_config.json)   28,892,671 bytes
+
+tensor_count            : 248
+trainable_parameters    : 7,215,104  (mlx-lm printed 0.959% of 752.392M, i.e. 7.215M)
+dtype saved             : F32
+bytes per parameter     : 4.00
+implied bf16/f16 size   : 14,430,208 bytes (14.4 MB)
+
+lora_parameters: {"rank": 16, "dropout": 0.0, "scale": 2.0}
+first tensors: { "language_model.model.layers.10.linear_attn.in_proj_a.lora_a": [ 1024, 16 ], "language_model.model.layers.10.linear_attn.in_proj_a.lora_b": [ 16, 16 ], "language_model.model.layers.10.linear_attn.in_proj_b.lora_a": [ 1024, 16 ] }
+
+derived (modeled) 2B projection: same 16 layers, hidden 1024 -> 2048 doubles both dims of every
+adapted matrix (~4x params) => ~28.9M params, ~115 MB F32 / ~58 MB bf16 at r=16 all-linear.
+
+fused (merged) model, mlx_lm.fuse: 424,027,392 bytes in 3.04 s (dequantize + add + re-quantize);
+fused output scored 8/30 exact vs 13/30 for base+adapter -> merging through re-quantization is lossy.
+
+base weights file sha256 (HF content-addressed blob, unchanged by training/fuse):
+  f5a0d9dd3efa73510542a8023d610ff26be2b4b020d181cfc4bedaa1fcc5dd9e

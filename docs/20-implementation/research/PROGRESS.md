@@ -25,7 +25,7 @@ escalation, recorded. Raw evidence: `research/data/R<n>-fanout.jsonl`.
 | R-IMPL-6 | `research/20-R6-learning-lift.md` | complete | 72 / 1,210 / 758 / 37 | 0; firecrawl low precision | bandit simulation, 72 runs |
 | R-IMPL-7 | `research/20-R7-deletion-propagation.md` | complete | 60 / 1,078 / 395+ / 23 | 0; firecrawl off-topic ×3 | sqlite WAL/FTS5 deletion probe |
 | R-IMPL-8 | `research/20-R8-poisoning.md` | complete | 53 / 938 / 673 / 23 | 0; firecrawl low precision ×4 | corroboration simulation |
-| R-IMPL-9 | `research/20-R9-lora-on-device.md` | in progress | — | — | mlx-lm 0.8B r16 run (approved) |
+| R-IMPL-9 | `research/20-R9-lora-on-device.md` | complete (0.8B MLX measured; 2B + GGUF round-trip blocked) | 50 / 813 / 117 recorded / 14 | 2 firecrawl rate-limited | 23 executions: 2 training runs, 7 evals, fuse, load timings |
 | R-IMPL-10 | `research/20-R10-write-gate-durability.md` | complete | 41 / 717 / 493 / 27 | 0; 4 pages unreadable | fsync/F_FULLFSYNC/F_BARRIERFSYNC latency, clonefile, locks |
 | R-IMPL-11 | `research/20-R11-platform-divergence.md` | complete (macOS measured; Linux documented) | 61 / 1,058 / ~540 (est.) / 17 | 0; 1 walled page | peer-token, kqueue/FSEvents, defaults/sysctl/launchctl costs |
 | R-IMPL-12 | `research/20-R12-card-grounding-corpus.md` | complete | 40 / 712 / 179 recorded / 13 | firecrawl 19/20 off-topic (dropped) | census: 1,988 binaries, n=40 seeded sample |

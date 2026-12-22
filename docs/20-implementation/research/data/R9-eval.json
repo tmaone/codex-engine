@@ -1,0 +1,275 @@
+{
+ "probe": "R-IMPL-9 host probe: Qwen3.5-0.8B-4bit + LoRA r16 (mlx-lm 0.32.2, mlx 0.33.0)",
+ "host": {
+  "os": "macOS 27.3.1 arm64",
+  "cpu": "Apple M1",
+  "ram_gb": 16,
+  "python": "3.12.16 (uv venv)",
+  "mlx_lm": "0.32.2",
+  "mlx": "0.33.0"
+ },
+ "base_model": {
+  "repo": "mlx-community/Qwen3.5-0.8B-4bit",
+  "revision": "da28692b5f139cb0ec58a356b437486b7dac7462",
+  "licence": "apache-2.0",
+  "params_reported": 751894528,
+  "safetensors_bytes": 596300000,
+  "snapshot_bytes": 656000000,
+  "sha256_of_weights_file": "f5a0d9dd3efa73510542a8023d610ff26be2b4b020d181cfc4bedaa1fcc5dd9e"
+ },
+ "dataset": {
+  "generator": "docs/20-implementation/research/data/R9-dataset.py",
+  "seed": 20261222,
+  "train": 200,
+  "valid": 40,
+  "test": 30,
+  "held_out": "alias index 3 of every key never appears in train/valid"
+ },
+ "training_run": {
+  "adapter": "adapters-v2",
+  "config": "lora-config-v2.yaml",
+  "iters": 100,
+  "batch_size": 1,
+  "max_seq_length": 256,
+  "num_layers": 16,
+  "rank": 16,
+  "scale": 2.0,
+  "dropout": 0.0,
+  "learning_rate": 0.0001,
+  "optimizer": "adamw",
+  "mask_prompt": true,
+  "grad_checkpoint": true,
+  "wall_secs": 385.42,
+  "ru_maxrss_bytes": 2367455232,
+  "peak_memory_footprint_bytes": 3795454664,
+  "trainable_params": 7215104,
+  "trainable_pct": 0.959,
+  "val_loss_iter1": 1.087,
+  "val_loss_iter50": 0.154,
+  "val_loss_iter100": 0.108,
+  "test_loss": 0.141,
+  "test_ppl": 1.151
+ },
+ "evaluations": {
+  "base_thinking_off": {
+   "model": "mlx-community/Qwen3.5-0.8B-4bit",
+   "adapter": null,
+   "n": 30,
+   "exact": 3,
+   "valid": 30,
+   "exact_all_fields": 5,
+   "field_accuracy": {
+    "intent": 0.767,
+    "target": 0.7,
+    "key": 0.433,
+    "scope": 0.767,
+    "value": 0.467
+   },
+   "median_secs": 0.42,
+   "elapsed_s": 12.4
+  },
+  "adapted_thinking_off": {
+   "model": "mlx-community/Qwen3.5-0.8B-4bit",
+   "adapter": "adapters-v2",
+   "n": 30,
+   "exact": 13,
+   "valid": 30,
+   "exact_all_fields": 13,
+   "field_accuracy": {
+    "intent": 1.0,
+    "target": 0.833,
+    "key": 0.733,
+    "scope": 0.6,
+    "value": 1.0
+   },
+   "median_secs": 0.49,
+   "elapsed_s": 14.7
+  },
+  "base_thinking_on_template": {
+   "model": "mlx-community/Qwen3.5-0.8B-4bit",
+   "adapter": null,
+   "n": 30,
+   "exact": 0,
+   "valid": 12,
+   "exact_all_fields": 0,
+   "field_accuracy": {
+    "intent": 0.1,
+    "target": 0.033,
+    "key": 0.0,
+    "scope": 0.067,
+    "value": 0.033
+   },
+   "median_secs": 4.08,
+   "elapsed_s": 122.0
+  },
+  "adapted_thinking_on_template": {
+   "model": "mlx-community/Qwen3.5-0.8B-4bit",
+   "adapter": "adapters-v2",
+   "n": 30,
+   "exact": 13,
+   "valid": 29,
+   "exact_all_fields": 13,
+   "field_accuracy": {
+    "intent": 0.967,
+    "target": 0.833,
+    "key": 0.733,
+    "scope": 0.567,
+    "value": 0.967
+   },
+   "median_secs": 0.51,
+   "elapsed_s": 15.3
+  },
+  "fused_no_adapter_thinking_off": {
+   "model": "fused-v2",
+   "adapter": null,
+   "n": 30,
+   "exact": 8,
+   "valid": 30,
+   "exact_all_fields": 8,
+   "field_accuracy": {
+    "intent": 0.967,
+    "target": 0.933,
+    "key": 0.7,
+    "scope": 0.6,
+    "value": 0.867
+   },
+   "median_secs": 0.42,
+   "elapsed_s": 12.7
+  }
+ },
+ "comparison": {
+  "thinking_off": {
+   "base": {
+    "exact": 3,
+    "valid": 30,
+    "n": 30,
+    "ci95": [
+     0.035,
+     0.256
+    ],
+    "field_accuracy": {
+     "intent": 0.767,
+     "target": 0.7,
+     "key": 0.433,
+     "scope": 0.767,
+     "value": 0.467
+    },
+    "median_secs": 0.42
+   },
+   "adapted": {
+    "exact": 13,
+    "valid": 30,
+    "n": 30,
+    "ci95": [
+     0.274,
+     0.608
+    ],
+    "field_accuracy": {
+     "intent": 1.0,
+     "target": 0.833,
+     "key": 0.733,
+     "scope": 0.6,
+     "value": 1.0
+    },
+    "median_secs": 0.49
+   },
+   "delta_exact_pp": 33.3,
+   "mcnemar": {
+    "base_only": 2,
+    "adapted_only": 12,
+    "p_two_sided_exact": 0.0129
+   },
+   "field_delta_pp": {
+    "intent": 23.3,
+    "target": 13.3,
+    "key": 30.0,
+    "scope": -16.7,
+    "value": 53.3
+   }
+  },
+  "thinking_on": {
+   "base": {
+    "exact": 0,
+    "valid": 12,
+    "n": 30,
+    "ci95": [
+     -0.0,
+     0.114
+    ],
+    "field_accuracy": {
+     "intent": 0.1,
+     "target": 0.033,
+     "key": 0.0,
+     "scope": 0.067,
+     "value": 0.033
+    },
+    "median_secs": 4.08
+   },
+   "adapted": {
+    "exact": 13,
+    "valid": 29,
+    "n": 30,
+    "ci95": [
+     0.274,
+     0.608
+    ],
+    "field_accuracy": {
+     "intent": 0.967,
+     "target": 0.833,
+     "key": 0.733,
+     "scope": 0.567,
+     "value": 0.967
+    },
+    "median_secs": 0.51
+   },
+   "delta_exact_pp": 43.3,
+   "mcnemar": {
+    "base_only": 0,
+    "adapted_only": 13,
+    "p_two_sided_exact": 0.0002
+   },
+   "field_delta_pp": {
+    "intent": 86.7,
+    "target": 80.0,
+    "key": 73.3,
+    "scope": 50.0,
+    "value": 93.4
+   }
+  }
+ },
+ "fuse": {
+  "cmd": "mlx_lm.fuse --model ... --adapter-path adapters-v2 --save-path fused-v2",
+  "wall_secs": 3.04,
+  "output_bytes": 424027392,
+  "ru_maxrss_bytes": 1060552704,
+  "note": "quantized base: fuse dequantizes, adds delta, re-quantizes; result differs from base+adapter at inference (8/30 vs 13/30 exact)"
+ },
+ "load_times_secs": {
+  "base": [
+   1.11,
+   1.09
+  ],
+  "base_plus_adapter": [
+   1.15,
+   1.13
+  ]
+ },
+ "negative_probe_run1": {
+  "adapter": "adapters",
+  "scale": 32.0,
+  "learning_rate": 0.0002,
+  "iters": 100,
+  "wall_secs": 389.12,
+  "ru_maxrss_bytes": 2361147392,
+  "val_loss_iter1": 1.087,
+  "val_loss_iter50": 3.23,
+  "val_loss_iter100": 2.235,
+  "test_loss": 2.29,
+  "outcome": "degenerate adapter (repeats 'nullvalue' tokens); exact 0/30"
+ },
+ "blocked_probe": {
+  "cmd": "mlx_lm.lora -c lora-config.yaml (batch_size 2, max_seq_length 512)",
+  "error": "RuntimeError: [METAL] Command buffer execution failed: Insufficient Memory (00000008:***)",
+  "peak_footprint_at_failure_bytes": 13406799744
+ }
+}

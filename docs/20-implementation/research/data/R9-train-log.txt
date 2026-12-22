@@ -1,0 +1,102 @@
+R9 training log — host probe 2026-12-22, Apple M1 16 GB, macOS 27.3.1, mlx-lm 0.32.2, mlx 0.33.0
+venv: /Users/mds/.hermes/cache/scratch/codex-research-R9/.venv (uv, CPython 3.12.16)
+model: mlx-community/Qwen3.5-0.8B-4bit @ da28692b5f139cb0ec58a356b437486b7dac7462 (626 MB, apache-2.0)
+dataset: data/R9-dataset.py (seed 20261222) -> 200 train / 40 valid / 30 test
+
+== FINAL RUN (reported): lora-config-v2.yaml, rank 16, scale 2.0 (= alpha/r 2), lr 1e-4, 100 iters, batch 1,
+== seq 256, num_layers 16, mask_prompt, grad_checkpoint. wall 385.42 s, ru_maxrss 2,367,455,232 B,
+== peak footprint 3,795,454,664 B ==
+$ /usr/bin/time -l .venv/bin/mlx_lm.lora -c lora-config-v2.yaml --grad-checkpoint
+Trainable parameters: 0.959% (7.215M/752.392M)
+  iter   train_loss     tok/s     tokens
+     1    val 1.087    3.33s
+    10    0.500 ▼        7      0.3k
+    20    0.395 ▼        8      0.6k
+    30    0.201 ▼        8      0.9k
+    40    0.228 ▲        8      1.1k
+    50    val 0.154    3.39s
+    50    0.177 ▼        8      1.4k
+    60    0.136 ▼        8      1.7k
+    70    0.142 ▲        8      2.0k
+    80    0.137 ▼        8      2.2k
+    90    0.054 ▼        8      2.5k
+   100    val 0.108    3.37s
+   100    0.082 ▲        8      2.8k
+Testing
+Test loss 0.141, Test ppl 1.151.
+      385.42 real       167.78 user        60.12 sys
+          2367455232  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              204286  page reclaims
+                  51  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                  22  messages sent
+                  61  messages received
+                   0  signals received
+                4098  voluntary context switches
+             1720195  involuntary context switches
+        774260042756  instructions retired
+        370036988126  cycles elapsed
+          3795454664  peak memory footprint
+
+== RUN 1 (negative probe): same but scale 32.0 and lr 2e-4 — adapter collapsed ==
+$ /usr/bin/time -l .venv/bin/mlx_lm.lora -c lora-config.yaml --grad-checkpoint
+Trainable parameters: 0.959% (7.215M/752.392M)
+     1    val 1.087    3.17s
+    10    12.701 ▼        6      0.3k
+    20    6.801 ▼        8      0.6k
+    30    4.844 ▼        8      0.9k
+    40    3.916 ▼        8      1.1k
+    50    val 3.230    3.31s
+    50    3.316 ▼        7      1.4k
+    60    3.303 ▼        8      1.7k
+    70    2.914 ▼        8      2.0k
+    80    2.529 ▼        8      2.2k
+    90    3.067 ▲        8      2.5k
+   100    val 2.235    3.36s
+   100    2.438 ▼        8      2.8k
+Test loss 2.290, Test ppl 9.877.
+      389.12 real       142.56 user        49.99 sys
+          2361147392  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              202526  page reclaims
+                   5  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                  22  messages sent
+                  62  messages received
+                   0  signals received
+                1077  voluntary context switches
+             1714026  involuntary context switches
+        780546339800  instructions retired
+        440043971256  cycles elapsed
+          3813886688  peak memory footprint
+
+== probe: scale 32, lr 1e-4, 12 iters (still diverges) ==
+     1    val 1.087    3.35s
+    10    6.414 ▼        7      0.3k
+    12    val 9.518    3.35s
+    12    10.607 ▲        8      0.3k
+
+== probe: scale 2, lr 1e-4, 12 iters (stable) ==
+     1    val 1.087    3.27s
+    10    0.500 ▼        8      0.3k
+    12    val 0.376    3.29s
+    12    0.667 ▲        9      0.3k
+
+== blocked configuration: batch 2, seq 512 ==
+RuntimeError: [METAL] Command buffer execution failed: Insufficient Memory (00000008:***)
+peak footprint at failure 13,406,799,744 B; same error at batch 2 / seq 256 with scale 32.
+
+== fuse ==
+$ /usr/bin/time -l .venv/bin/mlx_lm.fuse --model mlx-community/Qwen3.5-0.8B-4bit --adapter-path adapters-v2 --save-path fused-v2
+        3.04 real         1.78 user         0.51 sys
+          1060552704  maximum resident set size
+          2198603576  peak memory footprint

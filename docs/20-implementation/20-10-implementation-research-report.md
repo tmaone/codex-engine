@@ -8,7 +8,7 @@
 | Date | 2026-12-22 |
 | Status | all 14 items researched; 3 sub-probes blocked and named (§18.4); Linux cells documented not measured (§18.4) |
 | Evidence grade | strong for the measured items (R-IMPL-1, 2, 3, 7, 10, 11, 12, 13); moderate for the literature-and-simulation items (4, 5, 6, 8, 9); documented for the platform cells without a Linux host |
-| Fan-out | 14 items · 825 calls · 13,949 results · 6 search providers + research-fusion + DonSeTch · 0 provider failures that stopped an item |
+| Fan-out | 14 items · 828 calls · 14,001 results · 6 search providers + research-fusion + DonSeTch · 0 provider failures that stopped an item |
 | Host | macOS 27.3.1 (build 26C91), Apple M1, 16 GB RAM, arm64; `rustc` 1.100.1; Python 3.14.9; llama.cpp CLI 1.2.0 (b13368); sqlite 3.53.1; clang 21 |
 | Inputs | `research/20-R1` … `research/20-R14` (one report per item) · raw evidence in `research/data/` · progress log `research/PROGRESS.md` · claim log `research/verification-log.md` |
 
@@ -39,7 +39,7 @@ the cross-item synthesis.
 | `R-IMPL-6` | Does the learning layer improve accept rate, and at what signal volume? | 20-19 | Ship signals + four stores; bandit ranker as a research switch: Thompson needs 635 offers cold, 60 warm, at 12 pp headroom; no lift if the prior is already right | `20-R6` |
 | `R-IMPL-7` | Deletion propagation: enumerate derived artifacts; test end-to-end forget with receipts | 20-19 | Forget = suppression set + six delete primitives over a 17-node graph + a receipt; a plain DELETE leaves plaintext (2 copies, 5 in WAL); the journal is the biggest hole | `20-R7` |
 | `R-IMPL-8` | Poisoning: untrusted tool output into a learned signal; minimum corroboration rule | 20-18, 20-19 | Origin-bound gate: k=2 (k=3 high-blast-radius) over principals independent by construction; naive k=2 over a 12-pool fails 34.1 %; a `provisional` tier is required | `20-R8` |
-| `R-IMPL-9` | LoRA on-device: adapter size, eval gain, deletion path | 20-19 | See §11 — measured on this host (0.8B, r16, ~200 rows) | `20-R9` |
+| `R-IMPL-9` | LoRA on-device: adapter size, eval gain, deletion path | 20-19 | 28.9 MB adapter, 6.4 min per 100 steps, 3/30 → 13/30 exact (p=0.013) with scope regressing; llama.cpp GGUF LoRA is open-buggy for these targets → D139 stays a research switch | `20-R9` |
 | `R-IMPL-10` | Write-gate durability: `F_BARRIERFSYNC` vs `F_FULLFSYNC` on macOS 27 APFS; ext4/xfs clonefile; NFS/FUSE locks | 20-12 | §24.5 ordering confirmed: 4.95 ms p50 / 7.99 ms p99; barrier works (432 µs vs 3.8 ms); fix three things — sync-error path, Linux `FICLONE` errnos at 4 MiB, mount-type network refusal | `20-R10` |
 | `R-IMPL-11` | Platform divergence audit on macOS 27.3 and current Ubuntu/Alpine | 20-13 | Architecture holds; three mechanism claims wrong: `LOCAL_PEERTOKEN` is not connect-time, kqueue misses in-place content writes, `SO_PEERPIDFD` is Linux ≥6.5 | `20-R11` |
 | `R-IMPL-12` | Card/grounding corpus: how many cards auto-build at 95 % field accuracy; failure taxonomy | 20-15 | 32.5 % of a seeded sample have two independent sources; the seed (23/23) does; ship ≈50 cards + fixtures, auto-build on demand | `20-R12` |
@@ -100,15 +100,15 @@ Aggregate over the fourteen items (provider roll-up from the per-item summaries)
 
 | Route | Calls | Results | Errors | Zero-result calls | Note |
 |---|---|---|---|---|---|
-| research-fused (`mode="research"`) | 114 | 2,175 | 0 | 0 | 19.1 results per call on average |
-| brave | 114 | 2,121 | 0 | 0 | steadiest breadth; 18.6 per call |
+| research-fused (`mode="research"`) | 115 | 2,195 | 0 | 0 | 19.1 results per call on average |
+| brave | 115 | 2,141 | 0 | 0 | steadiest breadth; 18.6 per call |
 | parallel | 109 | 2,100 | 0 | 0 | 19.3 per call |
 | tavily | 108 | 2,090 | 0 | 0 | fastest (median 176–480 ms) |
 | exa | 108 | 2,088 | 0 | 0 | 19.3 per call |
 | firecrawl | 77 | 1,364 | 3 | 3 | lowest precision (0–8 of 20 on topic on several angles) |
 | keenable | 108 | 1,080 | 0 | 0 | hard cap of 10 per call, not 20 |
-| donsetch | 87 | 931 | 0 | 0 | first-party verticals, consensus-scored |
-| **total** | **825** | **13,949** | 3 | 3 | 6 providers + fusion + DonSeTch |
+| donsetch | 88 | 943 | 0 | 0 | first-party verticals, consensus-scored |
+| **total** | **828** | **14,001** | 3 | 3 | 6 providers + fusion + DonSeTch |
 
 Reading the table: **breadth was not the constraint**. Every provider except keenable returned its
 requested count on essentially every call, and no item was blocked by a provider failure. The
@@ -663,10 +663,82 @@ the instruction hierarchy (2024), CaMeL, MCPTox, and the host simulation.
 
 ## 11. `R-IMPL-9` — LoRA on-device: adapter size, eval gain, training cost, deletion path
 
-> **Stub.** The measured run is in progress at the time of this consolidation (mlx-lm in an isolated
-> scratch env, one 0.8B r16 LoRA run on a 200-row synthetic set, 30-row held-out eval). The full
-> section, the numbers and the verdict are taken from `research/20-R9-lora-on-device.md` and will be
-> inserted here when the run lands; the evidence artifacts are `data/R9-*`.
+**Question.** "0.8B/2B, r16, 200–3k rows, mlx-lm/unsloth; adapter size, eval gain, deletion path —
+whether D139 ships as a feature or a research switch."
+
+**What it involves.** Adapter size and shape at r16 on a 0.8B hybrid (`Q9.a`); the eval gain on a
+task of ours and how much of it is format vs semantics (`Q9.b`); training cost on this host and
+what it implies at 3k rows / 2B (`Q9.c`); what deleting an adapter means and what residual remains
+(`Q9.d`); whether the chosen runtime can serve it (`Q9.e`); and ship-or-switch (`Q9.f`).
+
+**Background and deep research.** §31.6 makes LoRA optional, offline, opt-in: Qwen3.5-0.8B/2B,
+r ≤ 16, 20–100 MB, "≈4–45 min on Apple Silicon, 3 GB peak", trained from redacted cases, an asset
+under §30 with its own manifest and deletion lineage, **loaded only on top of its base and never
+merged in place**, gated by an eval. §30.5 fixes the decoder as llama.cpp GGUF (D140) and forbids
+Python at runtime, so training may be Python but serving may not be MLX-Python. The literature:
+Biderman et al. (arXiv 2405.09673, TMLR 2024) on when LoRA matches full fine-tuning (all modules,
+α = 2r, higher LR), the intruder-dimension work (arXiv 2410.21228), Thinking Machines' *LoRA
+Without Regret* (2025), small-model studies at 60 M and 270 M–8 B (arXiv 2607.25583, 2606.08051),
+the "≈50 labelled samples suffice" crossover result (arXiv 2612.05231), S-LoRA for multi-adapter
+serving, and the leakage work: LoRA-Leak (0.775 AUC membership inference, arXiv 2507.18302),
+adapter capacity 2–3 bits/param (arXiv 2607.21351), extraction after exact unlearning (arXiv
+2505.24379).
+
+**Fan-out findings.** 50 calls (7 angles × seven routes + 7 donsetch), 813 results, 117 unique URLs
+recorded, 14 published pages + 6 mlx-lm source files read; firecrawl rate-limited on two angles
+(recorded, not substituted). Field thinness: no published on-device LoRA measurement for this task
+class on MLX with a hybrid Qwen3.5 — the closest are the 60 M and 270 M–8 B studies.
+
+**Try-outs and evaluation** (uv venv CPython 3.12.16, mlx-lm 0.32.2 / mlx 0.33.0,
+`mlx-community/Qwen3.5-0.8B-4bit` @ `da28692b`; artifacts `R9-eval.json`, `R9-train-log.txt`,
+`R9-adapter-size.txt`, `R9-dataset.py`, `R9-eval.py`):
+
+| # | Try-out | Result |
+|---|---|---|
+| 1 | Adapter shape | 7,215,104 trainable params (0.959 %), 248 tensors over layers 8–23, **28.89 MB F32** (14.4 MB bf16); 2B projection ≈115 MB F32 (modeled) |
+| 2 | Training run (r16, scale 2.0, 16 layers, lr 1e-4, batch 1, seq 256, 100 iters) | **385.4 s** (3.37 s/step), **2.37 GB peak RSS / 3.80 GB footprint**, val 1.087 → 0.108, test loss 0.141 |
+| 3 | Eval, n=30 held-out, greedy, no-think prompt | exact **3/30 → 13/30 (+33.3 pp, McNemar p = 0.0129)**, CI 27.4–60.8 %; key .433→.733, value .467→1.0, **scope .767→.600 (regression)** |
+| 4 | Think-template baseline | base 0/30 valid → adapted 13/30 — mostly a formatting effect, not knowledge |
+| 5 | Load cost | +adapter ≈ 40 ms |
+| 6 | `fuse` | 3.04 s → 424 MB derivative that scores **8/30** (lossy re-quantisation) |
+| 7 | Stability probes | scale 32 / lr 2e-4 collapsed in 10 steps; batch 2 OOMs at 13.4 GB footprint |
+
+**Observations.** mlx-lm's `scale` is α/r, not α — its default (rank 8, scale 20) is 10× the α = 2r
+convention and its default LR is 1e-5; the correct pair here is scale 2, lr 1e-4. The eval protocol
+changes the answer more than the adapter does: with the default thinking template the base scored
+0/30 valid (it reasons instead of answering), so any adapter claim needs a no-think baseline or it
+reports a formatting effect as learning. `mask_prompt` plus length-sorted batches means a 100-step
+batch-1 run on 200 rows trains on the 100 shortest sequences once. An adapter on a hybrid model is
+not an attention adapter: 120 of 248 tensors sit on GatedDeltaNet projections — exactly where
+llama.cpp's converter breaks (issue #33843, opened 2026-12-05). Merging through 4-bit
+re-quantisation costs 5/30 exact.
+
+**Suggestions.** S1 keep D139 a research switch for v1 with named exit conditions: GGUF round-trip
+in the shipping runtime, paired eval n ≥ 200 against the retrieval baseline, no field regression
+(<1 h). S2 restrict targets to `{q,k,v,o,gate,up,down}` on Qwen3.5 hybrids until the llama.cpp fix
+lands, store `scale` as α/r and record `alpha`, `r`, `lr` with a divergence check (<1 h). S3 store
+adapters in bf16 and cap `num_layers` — the 2B F32 projection is outside the 20–100 MB band (<1 h).
+S4 define deletion as destroy-and-cascade with a `fused_into[]` edge; `gc` must refuse to restore
+tombstoned adapter blobs (days). S5 write the honest cost model into §31.6 (≈6 min per 100 steps at
+0.8B; 3k rows × 2 epochs ≈ 6 h; batch 2 OOMs on 16 GB) (<1 h). S6 make the eval gate the
+deliverable: a 200-row frozen adapter eval with counterfactual replay and per-field regression
+thresholds (week+). S7 record the no-think requirement as part of the parsing preset (<1 h). S8
+close the engine round-trip as a named 20-17/20-19 blocker (days).
+
+**Conclusion.** The path is mechanically and economically real on a 16 GB M1 — tens of megabytes,
+minutes of training, a statistically supported gain on a task shaped like ours, and a deletion
+story that is clean precisely because the base is never touched (base digest unchanged; the adapter
+is a two-file directory). It is not yet a feature: one 30-row synthetic eval cannot support the
+spec's "gain and no regression" gate, the gain is not measured against the retrieval/few-shot path
+the engine ships, and the runtime the spec chose cannot load this adapter family yet. Confidence
+high on size, cost and mechanics; moderate on the gain's magnitude; low on 2B and GGUF serving.
+What would change it: a GGUF round-trip that loads within noise of 13/30, or a 200-row paired eval
+showing the adapter beats 50-shot/retrieval by ≥10 pp with no field regression.
+
+**Sources.** `20-R9` §11; load-bearing: Biderman et al. (arXiv 2405.09673), *Illusion of
+Equivalence* (2410.21228), *LoRA Without Regret* (2025), small-model studies (2607.25583,
+2606.08051), the crossover study (2612.05231), LoRA-Leak (2507.18302), adapter capacity
+(2607.21351), *Unlearned but Not Forgotten* (2505.24379), mlx-lm 0.32.2 source, and the host runs.
 
 <!-- R9-SECTION -->
 
@@ -1071,7 +1143,7 @@ fixes with direct consequence.
 | 20-16 | 250-query eval set, per-kind frozen regression set | **500-query E1** + 4×40 frozen + 6,000 judged pairs; a variance pilot first | `20-R5` |
 | 20-17 | 0.8B decodes a valid `Contract<Skeleton>` ≥99 % of 200 prompts; tiers measured on one M-series | split into schema-valid **and non-empty** ≥99 %, `length` ≤1 %, value accuracy separate; LLM emits `IntentFrame`; tiers carry the host-buffer term and an 8K default; x86_64, `ort` embedder and reranker points before freezing | `20-R1`, `-2`, `-3`, `-4`, `-14` |
 | 20-18 | prompt-injection corpus turns nothing into a write | assert on the store (zero new `durable` rows, zero rows with `origin_class` in {tool_output, man_text, web}); add the provenance/tier rules | `20-R8` |
-| 20-19 | learned ranker improves accept rate without regression; forget yields a receipt | add the volume threshold (≥600 offers / ≥60 warm); `learn.ranker` off by default; forget = suppression set + recipe + receipt; card-field promotion rule | `20-R6`, `-7`, `-8`, `-9` |
+| 20-19 | learned ranker improves accept rate without regression; forget yields a receipt | add the volume threshold (≥600 offers / ≥60 warm); `learn.ranker` off by default; forget = suppression set + recipe + receipt; card-field promotion rule; adapter (D139) research-only until a GGUF round-trip and an n ≥ 200 paired eval vs retrieval | `20-R6`, `-7`, `-8`, `-9` |
 | 20-20 | sanitizer corpus passes; PTY sanitizer acceptance | name `R13-corpus.jsonl` (80 samples) as the artifact; reconcile OSC 8; extend the strip set | `20-R13` |
 
 ### 17.4 Open research and what it costs
@@ -1098,7 +1170,8 @@ fixes with direct consequence.
 4. **Tier table with the host-buffer term, 8K default context for `max`, `resident_size` sampling,
    reranker-first degrade at 16K** (`R-IMPL-1`).
 5. **Ship §31 stores on, ranker off; five-signal v1 set; forget = suppression set + recipe +
-   receipt; origin-bound write gate with k=2/3 and a `provisional` tier** (`R-IMPL-6`, `-7`, `-8`).
+   receipt; origin-bound write gate with k=2/3 and a `provisional` tier; adapter research-only
+   until the GGUF round-trip and an n ≥ 200 paired eval exist** (`R-IMPL-6`, `-7`, `-8`, `-9`).
 6. **One provenance record — origin, domain, derived_from closure, content hash, trust class —
    shared by the manifest, the stores and the cards** (`R-IMPL-7`, `-8`, `-12`, `-14`).
 7. **Fix the five mechanism claims in the spec before round 20-11 opens** (`R-IMPL-10`, `-11`).
@@ -1123,13 +1196,13 @@ fixes with direct consequence.
 | R-IMPL-6 | 72 | 1,210 | 758 | 37 | 0 | 127 arXiv ids; 317 domains |
 | R-IMPL-7 | 60 | 1,078 | 395+ | 23 | 0 | unique count is a lower bound |
 | R-IMPL-8 | 53 | 938 | 673 | 23 | 0 | one firecrawl escalation on a Reddit thread |
-| R-IMPL-9 | 47 | 761 | — | 11 | firecrawl 0 on one angle | see §11 |
+| R-IMPL-9 | 50 | 813 | 117 | 14 | 2 firecrawl rate-limited | 117 recorded (top-3 per call); +6 mlx-lm source files |
 | R-IMPL-10 | 41 | 717 | 493 | 27 | 0 | 4 pages unreadable |
 | R-IMPL-11 | 61 | 1,058 | ~540 (est.) | 17 | 0 | dedupe script blocked; estimated |
 | R-IMPL-12 | 40 | 712 | 179 | 13 | firecrawl 19/20 off-topic | firecrawl dropped |
 | R-IMPL-13 | 74 | 1,279 | 908 | 24 | 0 after re-run | first pass lost to an empty-stdout fault |
 | R-IMPL-14 | 62 | 673 | 473 | 32 | 0 | 58 Hugging Face API pulls |
-| **Total** | **825** | **13,949** | — | **307** | 3 errors | — |
+| **Total** | **828** | **14,001** | — | **300** | 3 errors | — |
 
 ### 18.2 Host probe inventory
 
@@ -1143,7 +1216,7 @@ fixes with direct consequence.
 | R-IMPL-6 | `R6-bandit-sim.py/.json` | 72 simulated runs + drift | real accept-probability distribution |
 | R-IMPL-7 | `R7-probe.json`, `R7-probe-deletion.py` | sqlite WAL/FTS5/VACUUM, vector tombstone, snapshots | inversion on our codes |
 | R-IMPL-8 | `R8-corroboration-sim.py/.json` | k-of-n, pool size, laundering | legitimate single-source rate |
-| R-IMPL-9 | `R9-*` | mlx-lm install, dataset, one LoRA run, eval | see §11 |
+| R-IMPL-9 | `R9-*` (`eval.json`, `train-log.txt`, `adapter-size.txt`, `dataset.py`) | mlx-lm install, model fetch, 2 OOM configs, 3 stability probes, 2 training runs, 7 evals, fuse, load timings | 2B run; GGUF round-trip; unsloth |
 | R-IMPL-10 | `R10-probe.c/.json` | fsync/barrier/fullfsync latency, §24.5 sequence, clonefile, locks | ext4/xfs; NFS/FUSE; crash injection |
 | R-IMPL-11 | `R11-probe-*.jsonl/.json` | peer token, kqueue, FSEvents burst, reader costs, statfs | Linux cells |
 | R-IMPL-12 | `R12-census.json/.py` | 1,988-binary census, n=40 sample, 62 `--help` captures | Linux sample |
@@ -1175,6 +1248,7 @@ in `docs/02-research` §4 was wrong.
 | Crash injection on APFS | no crash-injection capability | a Linux `dm-flakey` runner; a macOS syscall-boundary simulator |
 | Embedding inversion on our 1-bit + int8 codes | needs the engine's own index | a round-20-19 probe |
 | LoRA eval at n ≥ 200 | `20-R9` measured at n=30 | one more eval pass |
+| GGUF round-trip of a trained adapter | llama.cpp's Qwen3.5 LoRA conversion is buggy for the `in_proj_*` targets mlx-lm picks (#33843); no converter chain installed | install the converter chain after the fix, one `llama-server --lora` load |
 
 ### 18.5 Consolidated change list (spec, roadmap, register)
 
@@ -1210,6 +1284,8 @@ in `docs/02-research` §4 was wrong.
 | C28 | roadmap 20-20 | name `R13-corpus.jsonl` as the exit artifact | R13 | <1 h |
 | C29 | §30.2, §30.4 | manifest licence block (`licence`, `derived_from[]`, `licence_text_sha256`, `gate`); signed with Ed25519 minisign; trust only our sha256 | R14 | days |
 | C30 | §3.3 register | CC-BY-NC candidates kept, gated, with the purchase path | R14 | <1 h |
+| C31 | §31.6, D139 | LoRA stays research-only for v1 with named exit conditions (GGUF round-trip, n ≥ 200 paired eval vs retrieval, no field regression); cost model corrected (≈6 min/100 steps, 3k rows ≈ 6 h); targets restricted; bf16 adapters | R9 | <1 h |
+| C32 | §31.8, §30.2 | adapter deletion = destroy-and-cascade with a `fused_into[]` edge; never merge in place (fuse costs 5/30 exact) | R9, R7 | days |
 
 ### 18.6 Source-quality notes
 
