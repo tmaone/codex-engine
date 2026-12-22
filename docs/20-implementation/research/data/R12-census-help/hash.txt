@@ -1,0 +1,2 @@
+/usr/bin/hash: line 4: hash: --: invalid option
+hash: usage: hash [-lr] [-p pathname] [-dt] [name ...]

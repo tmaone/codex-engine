@@ -1,0 +1,3 @@
+{"probe":"R11-kqscale","date":"2026-12-22","N":300,"rlimit_nofile_cur":4096,"rlimit_nofile_max":9223372036854775807,"kern.maxfilesperproc":61440}
+{"op":"arm","opened":300,"armed":300,"fail_open":0,"fail_kevent":0,"first_errno":0,"first_errno_name":"ok","total_ms":7.2,"per_fd_us":23.86}
+{"op":"one_modify_event","pre_events":0,"events":1,"latency_ms":0.14,"ident_is_first_fd":yes}

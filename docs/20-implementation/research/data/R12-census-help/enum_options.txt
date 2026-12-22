@@ -1,0 +1,2 @@
+Usage: enum_options type
+type: format codec

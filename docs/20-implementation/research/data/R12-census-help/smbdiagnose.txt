@@ -1,0 +1,5 @@
+
+ Usage:
+-h help
+-f <results_directory>. Default is ~/Desktop
+-s will collect sysdiagnose. Default is not to collect sysdiagnose

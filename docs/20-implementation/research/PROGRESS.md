@@ -17,20 +17,20 @@ escalation, recorded. Raw evidence: `research/data/R<n>-fanout.jsonl`.
 
 | Item | Report | Status | Fan-out (calls / results / unique URLs / pages read) | Provider failures | Host probe |
 |---|---|---|---|---|---|
-| R-IMPL-1 | `research/20-R1-tier-rss.md` | in progress | — | — | approved: ~5 GB GGUF download + llama.cpp RSS sampling |
+| R-IMPL-1 | `research/20-R1-tier-rss.md` | complete (M1; x86_64 + ort embedder blocked) | 46 / 789 / 187 recorded / 25 | 1 zero-result (firecrawl, one angle) | 33 llama.cpp RSS runs, 0.8B/2B/4B @ 4K/8K/16K + embedder |
 | R-IMPL-2 | `research/20-R2-grammar-coverage.md` | complete | 46 / 796 / 454 / 16 | 0; LLGuidance not in Homebrew build | 5 run, 2 blocked |
-| R-IMPL-3 | `research/20-R3-engine-choice.md` | queued | — | — | reuses `data/models.json` |
+| R-IMPL-3 | `research/20-R3-engine-choice.md` | in progress | — | — | reuses `data/models.json` |
 | R-IMPL-4 | `research/20-R4-constrained-decoding-failures.md` | complete | 101 / 1,746 / 1,004 / 19 | 0; firecrawl not configured | P1–P12 grammar probes |
 | R-IMPL-5 | `research/20-R5-eval-set-construction.md` | complete | 48 / 863 / 228 / 14 | firecrawl 3/3 zero precision; 2 PDF fetches failed | 6 run, 1 blocked |
-| R-IMPL-6 | `research/20-R6-learning-lift.md` | queued | — | — | — |
-| R-IMPL-7 | `research/20-R7-deletion-propagation.md` | queued | — | — | — |
-| R-IMPL-8 | `research/20-R8-poisoning.md` | queued | — | — | — |
+| R-IMPL-6 | `research/20-R6-learning-lift.md` | in progress | — | — | bandit simulation |
+| R-IMPL-7 | `research/20-R7-deletion-propagation.md` | in progress | — | — | sqlite FTS probe |
+| R-IMPL-8 | `research/20-R8-poisoning.md` | in progress | — | — | corroboration simulation |
 | R-IMPL-9 | `research/20-R9-lora-on-device.md` | queued | — | — | approved: uv-managed mlx-lm, one 0.8B r16 run |
 | R-IMPL-10 | `research/20-R10-write-gate-durability.md` | complete | 41 / 717 / 493 / 27 | 0; 4 pages unreadable | fsync/F_FULLFSYNC/F_BARRIERFSYNC latency, clonefile, locks |
-| R-IMPL-11 | `research/20-R11-platform-divergence.md` | in progress | — | — | macOS 27.3.1 live probes |
-| R-IMPL-12 | `research/20-R12-card-grounding-corpus.md` | in progress | — | — | man/--help/completions census |
-| R-IMPL-13 | `research/20-R13-tui-relay-corpus.md` | in progress | — | — | ESC/OSC/bidi corpus |
-| R-IMPL-14 | `research/20-R14-licence-distribution-audit.md` | in progress | — | — | HF model-card licence reads |
+| R-IMPL-11 | `research/20-R11-platform-divergence.md` | complete (macOS measured; Linux documented) | 61 / 1,058 / ~540 (est.) / 17 | 0; 1 walled page | peer-token, kqueue/FSEvents, defaults/sysctl/launchctl costs |
+| R-IMPL-12 | `research/20-R12-card-grounding-corpus.md` | complete | 40 / 712 / 179 recorded / 13 | firecrawl 19/20 off-topic (dropped) | census: 1,988 binaries, n=40 seeded sample |
+| R-IMPL-13 | `research/20-R13-tui-relay-corpus.md` | complete | 74 / 1,279 / 908 / 24 | pass 1 empty stdout (re-run) | 80-sample byte-exact corpus, pty/SIGWINCH probes |
+| R-IMPL-14 | `research/20-R14-licence-distribution-audit.md` | complete | 62 / 673 / 473 / 32 | 0; 1 gated README 401 | 58 HF API pulls, no weights downloaded |
 
 ## 3. Search-provider health and calibration
 
@@ -65,14 +65,12 @@ Observations so far:
   ≥ 3 providers failing one query → one reformulation, then *thin field* is recorded as a finding
   (not a tool failure). Wall on a public page → one `web_extract_plus(provider="firecrawl")`
   escalation.
-- **Firecrawl is inconsistent between search and extraction (open item).** In R-IMPL-4 the search
-  route reported no `FIRECRAWL_API_KEY` on this host and returned an error; in R-IMPL-5 firecrawl
-  search returned 0/0/0 results on three academic queries but the `web_extract_plus(provider="firecrawl")`
-  escalation recovered two PDFs that `donsetch_fetch` had dropped (`Broken pipe`). Working
-  assumption: the search route is unconfigured (5 effective search providers: brave, exa, parallel,
-  keenable, tavily) while the extraction fallback is served by another credential path. Not yet
-  resolved; `hermes web-search-plus status` lists firecrawl as active, so this is a runtime-key
-  question, not a configuration question.
+- **Firecrawl key: resolved.** R-IMPL-4 reported no `FIRECRAWL_API_KEY` on the host; R-IMPL-1, -11,
+  -13 and -14 all got results from firecrawl, and `~/.hermes/.env` does contain the key (checked
+  2026-12-22). Six search providers are therefore effective. Firecrawl's *yield* is still the
+  weakest: 0 results on one R-IMPL-1 angle, 19/20 off-topic on one R-IMPL-12 angle (dropped after
+  the quality check), 0/3 on R-IMPL-5's academic queries — it is kept for breadth but its links are
+  triaged, not trusted.
 - **PDF reads are the main extraction failure.** `donsetch_fetch` on arXiv/ACL PDFs returned
   `Broken pipe` in 2 of 2 attempts in R-IMPL-5; the arXiv HTML view (`arxiv.org/html/<id>`) and the
   firecrawl escalation are the working substitutes. Reports record which route produced each

@@ -1,0 +1,8 @@
+Usage: lprm [options] [id]
+       lprm [options] -
+Options:
+-                       Cancel all jobs
+-E                      Encrypt the connection to the server
+-h server[:port]        Connect to the named server and port
+-P destination          Specify the destination
+-U username             Specify the username to use for authentication

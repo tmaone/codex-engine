@@ -1,0 +1,67 @@
+{
+  "item": "R-IMPL-1",
+  "queries": 6,
+  "calls": 46,
+  "providers": {
+    "brave": {
+      "calls": 6,
+      "results": 118,
+      "zero_result_calls": 0,
+      "errors": 0,
+      "median_ms": 451
+    },
+    "donsetch": {
+      "calls": 4,
+      "results": 45,
+      "zero_result_calls": 0,
+      "errors": 0,
+      "median_ms": null
+    },
+    "exa": {
+      "calls": 6,
+      "results": 120,
+      "zero_result_calls": 0,
+      "errors": 0,
+      "median_ms": 430
+    },
+    "firecrawl": {
+      "calls": 6,
+      "results": 86,
+      "zero_result_calls": 1,
+      "errors": 0,
+      "median_ms": 1847
+    },
+    "fused": {
+      "calls": 6,
+      "results": 120,
+      "zero_result_calls": 0,
+      "errors": 0,
+      "median_ms": 4252
+    },
+    "keenable": {
+      "calls": 6,
+      "results": 60,
+      "zero_result_calls": 0,
+      "errors": 0,
+      "median_ms": 556
+    },
+    "parallel": {
+      "calls": 6,
+      "results": 120,
+      "zero_result_calls": 0,
+      "errors": 0,
+      "median_ms": 550
+    },
+    "tavily": {
+      "calls": 6,
+      "results": 120,
+      "zero_result_calls": 0,
+      "errors": 0,
+      "median_ms": 176
+    }
+  },
+  "unique_urls": 187,
+  "pages_read": 25,
+  "ts": "2026-12-22T18:43:57",
+  "notes": "6 angles; each angle: one fused research call (exa/tavily or brave/exa) + one call per provider (brave, exa, parallel, keenable, tavily, firecrawl) at count=20, detail=links + one donsetch_search. Per-provider URLs recorded top-5; fused calls record all URLs shown. firecrawl returned 0 results for the A4 formulation."
+}

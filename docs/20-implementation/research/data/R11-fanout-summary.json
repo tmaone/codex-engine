@@ -1,0 +1,46 @@
+{
+  "item": "R-IMPL-11",
+  "ts": "2026-12-22",
+  "queries": 8,
+  "angles": [
+    "A1-macos-peer-token",
+    "A2-linux-peer-cred",
+    "A3-cgroups",
+    "A4-inotify",
+    "A5-launchd-vs-systemd",
+    "A6-tcc-fda",
+    "A7-apfs-statfs",
+    "A8-distro-versions"
+  ],
+  "calls": 61,
+  "results_total": 1058,
+  "providers": {
+    "research": {"calls": 8, "results": 160, "zero_result_calls": 0, "errors": 0, "median_ms": 6837, "note": "fused route; providers per call exa+tavily or brave+tavily; 3 extracted pages per call"},
+    "brave": {"calls": 8, "results": 155, "zero_result_calls": 0, "errors": 0, "median_ms": 663},
+    "exa": {"calls": 8, "results": 160, "zero_result_calls": 0, "errors": 0, "median_ms": 446},
+    "parallel": {"calls": 8, "results": 160, "zero_result_calls": 0, "errors": 0, "median_ms": 567},
+    "keenable": {"calls": 8, "results": 80, "zero_result_calls": 0, "errors": 0, "median_ms": 435, "note": "hard cap of 10 results per call"},
+    "tavily": {"calls": 8, "results": 160, "zero_result_calls": 0, "errors": 0, "median_ms": 760},
+    "firecrawl": {"calls": 8, "results": 153, "zero_result_calls": 0, "errors": 0, "median_ms": 4796, "note": "returned results on all 8 calls although the briefing said no API key is present on this host"},
+    "donsetch_search": {"calls": 5, "results": 60, "zero_result_calls": 0, "errors": 0, "median_ms": null, "note": "intent=code, max_results=12"}
+  },
+  "unique_urls": null,
+  "unique_urls_estimate": 540,
+  "unique_urls_note": "not deduplicated programmatically (script execution was blocked in this unattended session); estimate from 1058 results with the fused route reporting 12-18 distinct domains and 1-3 duplicates per call, and heavy cross-provider overlap on canonical man pages",
+  "pages_read": {
+    "donsetch_fetch_distinct_urls": 17,
+    "donsetch_fetch_with_passages": 13,
+    "donsetch_fetch_blocked": 1,
+    "donsetch_fetch_outline_only": 3,
+    "research_route_extracted_pages": 24
+  },
+  "provider_failures": 0,
+  "fetch_failures": [
+    {"url": "https://developer.apple.com/forums/thread/850777", "error": "content.incomplete (client-rendered page)"}
+  ],
+  "probe_host": {
+    "os": "macOS 27.3.1 (26C91), Darwin 27.3.0, arm64, Apple M1, Macmini9,1, 16 GB",
+    "toolchain": "Apple clang 21.0.0, rustc 1.100.1, Python 3.14.9",
+    "scratch": "/Users/mds/.hermes/cache/scratch/codex-research-R11"
+  }
+}

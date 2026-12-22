@@ -1,0 +1,118 @@
+{
+  "item": "R-IMPL-11",
+  "ts": "2026-12-22",
+  "host": "macOS 27.3.1 (26C91) Darwin 27.3.0 arm64, Apple M1, Macmini9,1, 16 GB, Apple clang 21.0.0",
+  "artifacts": [
+    "R11-probe-peer.jsonl", "R11-probe-lastpid.jsonl", "R11-probe-watch.jsonl",
+    "R11-probe-watch-lat0.001.jsonl", "R11-probe-watch-lat0.jsonl", "R11-probe-watch-nodefer0.jsonl",
+    "R11-probe-kqscale.jsonl", "R11-probe-kqscale-small.jsonl", "R11-probe-exec.jsonl",
+    "R11-probe-stat.jsonl", "R11-probe-exec-sysctl-all.txt", "R11-probe-exec-launchctl-print-gui.txt",
+    "R11-probe-*.c (6 sources)"
+  ],
+  "peer_credentials": {
+    "SOL_LOCAL": 0,
+    "LOCAL_PEERCRED": {"optnum": 1, "bytes": 76, "layout": "struct xucred {version,uid,ngroups,gid[16]}", "measured": "cr_version 0, cr_uid 501, cr_ngroups 16", "after_peer_close": "still returns the cached xucred (rc 0)", "unconnected_dgram_socketpair": "EINVAL"},
+    "LOCAL_PEERPID": {"optnum": 2, "bytes": 4, "measured": "pid 15587", "after_peer_close": "ENOTCONN (57)"},
+    "LOCAL_PEEREPID": {"optnum": 3, "bytes": 4, "note": "effective pid; XNU uses e_pid only when SOF_DELEGATED is set, else last_pid"},
+    "LOCAL_PEERUUID": {"optnum": 4, "bytes": 16},
+    "LOCAL_PEEREUUID": {"optnum": 5, "bytes": 16},
+    "LOCAL_PEERTOKEN": {"optnum": 6, "bytes": 32, "layout": "audit_token_t = auid,euid,egid,ruid,rgid,pid,asid,pidversion", "measured": "auid 501 euid 501 egid 20 ruid 501 rgid 20 pid 15587 asid 100016 pidversion 31729", "after_peer_close": "ENOTCONN (57)", "null_buffer": "rc 0, out_len 0 (kernel does not validate length)"},
+    "getpeereid": {"measured": "uid 501 gid 20", "unconnected_dgram_socketpair": "EINVAL"},
+    "asid_equals_launchctl_handle": "audit token asid 100016 == `launchctl print gui/501` handle 100016",
+    "last_pid_semantics": {
+      "measured": true,
+      "sequence": [
+        {"when": "after client first write", "peerpid": 25257, "token_pid": 25257, "token_pidversion": 50635},
+        {"when": "after forked child wrote on the inherited fd", "peerpid": 25261, "token_pid": 25261, "token_pidversion": 50642},
+        {"when": "after the child exited", "peerpid": 25261, "token_rc": -1, "token_errno": "EINVAL(22)"}
+      ],
+      "conclusion": "LOCAL_PEERTOKEN / LOCAL_PEERPID are a lookup of the peer socket's last_pid at call time (xnu uipc_usrreq.c), not a connect-time attestation"
+    }
+  },
+  "watchers": {
+    "kqueue_dir": {
+      "create": {"events": 1, "latency_ms": 0.24, "flags": "NOTE_WRITE"},
+      "append_4k": {"events": 0, "latency_ms": 252.46, "note": "content write does not touch the directory; no event within 250 ms"},
+      "utimes": {"events": 0, "latency_ms": 252.31},
+      "rename": {"events": 1, "latency_ms": 0.69, "flags": "NOTE_WRITE"},
+      "unlink": {"events": 1, "latency_ms": 0.54, "flags": "NOTE_WRITE"},
+      "duplicate_events": 0
+    },
+    "kqueue_file": {
+      "inplace_truncate_write": {"events": 1, "latency_ms": 0.01, "flags": "NOTE_WRITE|NOTE_EXTEND|NOTE_ATTRIB"},
+      "atomic_rename_over": {"events": 1, "flags": "NOTE_DELETE", "note": "the watch on the old inode is then dead; later unlink of the new file gave 0 events"}
+    },
+    "fsevents": {
+      "latency_param_0.05_nodder": {"median_ms": 230, "range_ms": [224.6, 238.7]},
+      "latency_param_0.001_nodder": {"median_ms": 25.3, "range_ms": [4.0, 30.5]},
+      "latency_param_0.0_nodder": {"median_ms": 24.3, "range_ms": [12.7, 26.7]},
+      "latency_param_0.05_defer": {"median_ms": 64.6, "range_ms": [12.8, 73.6]},
+      "flags_create": "ItemCreated|ItemModified|ItemXattrMod|ItemIsFile",
+      "flags_rename": "two events, ItemRenamed on old and new path",
+      "flags_unlink": "ItemRemoved|ItemRenamed|ItemIsFile"
+    },
+    "burst_5000": {
+      "create_ms": 249.4,
+      "kqueue_dir_events": 1,
+      "fsevents_events_total": 544,
+      "fsevents_itemcreated_events": 541,
+      "fsevents_dropped_events": 1,
+      "fsevents_dropped_flags": "MustScanSubDirs|UserDropped",
+      "fsevents_event_id_span": 3111,
+      "fsevents_delivered_paths_fraction": 0.109
+    },
+    "kqueue_scale": {
+      "rlimit_nofile_soft": 4096,
+      "kern_maxfilesperproc": 61440,
+      "files_requested": 5000,
+      "watches_armed": 4092,
+      "open_failures": 908,
+      "first_errno": "EMFILE(24)",
+      "us_per_watch": [15.76, 49.10]
+    }
+  },
+  "exec_costs_median_ms_7_reps": {
+    "defaults export -g -": {"ms": 14.14, "bytes": 4141},
+    "defaults export com.apple.dock -": {"ms": 12.84, "bytes": 45154},
+    "defaults export com.apple.finder -": {"ms": 13.53, "bytes": 123926},
+    "defaults read -g": {"ms": 20.34, "bytes": 2825},
+    "defaults read com.apple.dock": {"ms": 12.44, "bytes": 20775},
+    "defaults domains": {"ms": 107.78, "bytes": 12929, "max_ms": 670.62},
+    "wc -c com.apple.dock.plist": {"ms": 6.08, "file_bytes": 20557},
+    "system_profiler SPHardwareDataType -json": {"ms": 292.49, "bytes": 611},
+    "system_profiler SPDisplaysDataType -json": {"ms": 404.98, "bytes": 1221},
+    "system_profiler SPStorageDataType -json": {"ms": 587.15, "bytes": 9379},
+    "system_profiler SPSoftwareDataType -json": {"ms": 267.27, "bytes": 430},
+    "system_profiler -listDataTypes": {"ms": 78.11, "bytes": 1083},
+    "sysctl -a": {"ms": 16.54, "bytes": 61839, "keys": 1794},
+    "sysctl -n hw.memsize": {"ms": 5.70, "bytes": 12},
+    "launchctl list": {"ms": 9.13, "bytes": 19158},
+    "launchctl print gui/501": {"ms": 8.59, "bytes": 119672},
+    "launchctl print system": {"ms": 8.11, "bytes": 66266},
+    "launchctl print gui/501/com.apple.dock": {"ms": 7.21, "exit": 113, "stderr": "Could not find service \"com.apple.dock\" in domain for user gui: 501"},
+    "df -kP": {"ms": 6.30, "bytes": 8065},
+    "mount": {"ms": 7.08, "bytes": 6635},
+    "diskutil list -plist": {"ms": 51.46, "bytes": 34652},
+    "diskutil info -plist /": {"ms": 163.45, "bytes": 5012},
+    "vm_stat": {"ms": 5.53, "bytes": 1247},
+    "pmset -g": {"ms": 12.88, "bytes": 337},
+    "ioreg -r -c IOPlatformExpertDevice -d 1": {"ms": 19.28, "bytes": 1851},
+    "scutil --dns": {"ms": 9.50, "bytes": 1943},
+    "ifconfig -a": {"ms": 8.12, "bytes": 4777},
+    "sw_vers": {"ms": 12.38, "bytes": 65},
+    "stat -s /etc/hosts": {"ms": 9.65, "bytes": 222},
+    "stat -f '%d %i %z %b %f %Sp' /etc/hosts": {"ms": 6.41, "bytes": 37}
+  },
+  "defaults_unknown_domain": {"defaults export com.codex.r11doesnotexist -": "exit 0, 181 bytes", "defaults read com.codex.r11doesnotexist": "exit 1, 'Domain ... not found'"},
+  "stat_statfs": {
+    "stat_s_fields": "st_dev st_ino st_mode st_nlink st_uid st_gid st_rdev st_size st_atime st_mtime st_ctime st_birthtime st_blksize st_blocks st_flags (no st_gen)",
+    "libc_stat": "st_birthtimespec (ns), st_flags, st_gen present",
+    "statfs_data_volume": {"f_bsize": 4096, "f_iosize": 1048576, "f_blocks": 120699413, "f_bfree": 62976985, "f_bavail": 62976985, "f_fstypename": "apfs", "f_type": 26, "free_gib": 240.24, "f_bsize_equals_f_iosize": false},
+    "statvfs": "not present in the macOS SDK (compile: call to undeclared function 'statvfs')",
+    "df_cross_check": "df -kP / -> 251907936 KiB available = 240.2 GiB, agrees with f_bfree*f_bsize"
+  },
+  "launchctl_print_gui": {
+    "header_keys": ["type=login", "handle=100016", "active count=474", "service count=473", "active service count=228", "creator=loginwindow[706]", "session=Aqua", "endpoint destination", "security context {uid, asid}", "bringup time", "environment {SSH_AUTH_SOCK => ...}"],
+    "per_service": "pid, status, label; plus a disabled-override list (launchctl print-disabled equivalent)"
+  }
+}

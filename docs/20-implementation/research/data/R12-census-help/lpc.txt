@@ -1,0 +1,1 @@
+--help is not implemented by the CUPS version of lpc.

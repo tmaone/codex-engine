@@ -1,0 +1,3 @@
+/usr/bin/ssh-keyscan: illegal option -- -
+usage: ssh-keyscan [-46cDHqv] [-f file] [-O option] [-p port] [-T timeout]
+                   [-t type] [host | addrlist namelist]

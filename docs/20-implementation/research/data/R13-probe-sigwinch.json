@@ -1,0 +1,103 @@
+{
+ "sigwinch_burst_200": {
+  "resizes_sent": 200,
+  "send_ms": 1,
+  "child_sigwinch_count": 105,
+  "paced_60hz": false,
+  "raw_after": "RQ\r\nC105\r\n"
+ },
+ "sigwinch_paced_60hz_30": {
+  "resizes_sent": 30,
+  "send_ms": 2899,
+  "child_sigwinch_count": 30,
+  "paced_60hz": true,
+  "raw_after": "RQ\r\nC30\r\n"
+ },
+ "sigwinch_burst_2000": {
+  "resizes_sent": 2000,
+  "send_ms": 32,
+  "child_sigwinch_count": 1731,
+  "paced_60hz": false,
+  "raw_after": "RQ\r\nC1731\r\n"
+ },
+ "terminal": {
+  "TERM": null,
+  "TERM_PROGRAM": null,
+  "COLORTERM": null,
+  "stdin_isatty": false,
+  "ttyname": null,
+  "uname": "27.3.0",
+  "terminfo_xterm256": {
+   "civis": "\\E[?25l",
+   "cnorm": "\\E[?12l\\E[?25h",
+   "dim": "\\E[2m",
+   "rmcup": "\\E[?1049l",
+   "setab": "\\E[%?%p1%{8}%<%t4%p1%d%e%p1%{16}%<%t10%p1%{8}%-%d%e48;5;%p1%d%;m",
+   "setaf": "\\E[%?%p1%{8}%<%t3%p1%d%e%p1%{16}%<%t9%p1%{8}%-%d%e38;5;%p1%d%;m",
+   "smcup": "\\E[?1049h"
+  },
+  "terminfo_presence": {
+   "xterm-256color": "found",
+   "xterm-kitty": "absent",
+   "alacritty": "absent",
+   "tmux-256color": "found",
+   "screen-256color": "found",
+   "dumb": "found"
+  }
+ },
+ "_meta": {
+  "ts": "2026-12-22T18:36:56",
+  "python": "3.14.9"
+ },
+ "paced_timing_30ms": {
+  "n": 30,
+  "sleep_s": 0.03,
+  "total_ms": 3592.0,
+  "ioctl_ms_min": 0.025,
+  "ioctl_ms_median": 0.037,
+  "ioctl_ms_max": 0.202,
+  "child_sigwinch_count": 30
+ },
+ "pty_buffer_64k": {
+  "requested": 65536,
+  "accepted_by_master": 1022,
+  "stop_reason": "BlockingIOError",
+  "child_bytes_received": 1022
+ },
+ "pty_buffer_256k": {
+  "requested": 262144,
+  "accepted_by_master": 1022,
+  "stop_reason": "BlockingIOError",
+  "child_bytes_received": 1022
+ },
+ "pty_buffer_1m": {
+  "requested": 1048576,
+  "accepted_by_master": 1022,
+  "stop_reason": "BlockingIOError",
+  "child_bytes_received": 1022
+ },
+ "paced_control": {
+  "control_sleep_30x30ms_ms": 4016.3,
+  "pty_paced_handler_installed_ms": 4329.9,
+  "pty_paced_no_handler_ms": 3860.6
+ },
+ "pty_output_buffer": {
+  "drained_bytes_after_child_blocked": 1024
+ },
+ "pty_input_buffer": {
+  "raw_256k": {
+   "raw_slave": true,
+   "requested": 262144,
+   "accepted_by_master": 1022,
+   "stop_reason": "BlockingIOError",
+   "child_bytes_received": 1022
+  },
+  "canonical_256k": {
+   "raw_slave": false,
+   "requested": 262144,
+   "accepted_by_master": 262144,
+   "stop_reason": null,
+   "child_bytes_received": null
+  }
+ }
+}

@@ -1,0 +1,99 @@
+{
+ "item": "R-IMPL-13",
+ "ts": "2026-12-22",
+ "queries": 21,
+ "query_angles": {
+  "A1": "ECMA-48 / xterm sequence classes (CSI, OSC, DCS, APC, PM, SOS, C1)",
+  "A2": "OSC 52 clipboard, OSC 8 hyperlinks, window title injection",
+  "A3": "Unicode bidi, Trojan Source CVE-2021-42574",
+  "A4": "terminal emulator CVEs 2024-2026",
+  "A5": "sanitizer designs (tmux, zellij, wezterm, mosh, ssh)",
+  "A6": "SIGWINCH, resize storms, coalescing",
+  "A7": "log injection via ESC/newlines (CWE-117)",
+  "A8": "parser differentials, multipart escapes, DA/DSR/XTGETTCAP replies",
+  "A9": "follow-ups: DiLLeMA provenance, OSC 52 defaults, title reporting, signal(7)"
+ },
+ "donsetch_searches": 8,
+ "providers": {
+  "research": {
+   "calls": 8,
+   "results": 160,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 2772
+  },
+  "brave": {
+   "calls": 13,
+   "results": 229,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 916
+  },
+  "exa": {
+   "calls": 8,
+   "results": 160,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 692
+  },
+  "parallel": {
+   "calls": 8,
+   "results": 160,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 765
+  },
+  "keenable": {
+   "calls": 8,
+   "results": 80,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 721
+  },
+  "tavily": {
+   "calls": 8,
+   "results": 160,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 372
+  },
+  "firecrawl": {
+   "calls": 8,
+   "results": 160,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 5571
+  },
+  "donsetch:paper": {
+   "calls": 5,
+   "results": 59,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 1561
+  },
+  "donsetch:code": {
+   "calls": 3,
+   "results": 36,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 1479
+  },
+  "auto": {
+   "calls": 5,
+   "results": 75,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 4271
+  }
+ },
+ "calls_total": 74,
+ "unique_urls": 908,
+ "pages_read": 24,
+ "pages_read_note": "24 distinct URLs read with donsetch_fetch; failures: ECMA-48 5th ed. PDF (x2, PDF extraction 'Broken pipe'), nvd.nist.gov CVE-2024-56803 (Cloudflare challenge, read via cve.org instead)",
+ "fallbacks": [
+  "nvd.nist.gov walled -> cve.org record for the same CVE",
+  "ECMA-48 PDF unreadable -> xterm ctlseqs.txt (cites ECMA-48 s9) and man7 console_codes(4)",
+  "pass 1 of the web_search_plus loop returned empty stdout on all 56 calls (transient); re-run in pass 2 succeeded on all 56",
+  "firecrawl answered although the brief said it had no key: FIRECRAWL_API_KEY is present in ~/.hermes/.env"
+ ]
+}

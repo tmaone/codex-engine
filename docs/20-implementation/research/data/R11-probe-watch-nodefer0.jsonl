@@ -1,0 +1,25 @@
+{"probe":"R11-watch","date":"2026-12-22","host":"macOS 27.3.1 26C91 arm64","dir":"/Users/mds/.hermes/cache/scratch/codex-research-R11/run1/w"}
+{"test":"kqueue_dir","op":"create","events":1,"latency_ms":0.19,"fflags":2,"flags":"NOTE_WRITE"}
+{"test":"kqueue_dir","op":"create_duplicate_check","events_after":0,"waited_ms":52.01}
+{"test":"kqueue_dir","op":"append_4k","events":0,"latency_ms":252.21,"fflags":0,"flags":""}
+{"test":"kqueue_dir","op":"append_4k_duplicate_check","events_after":0,"waited_ms":52.04}
+{"test":"kqueue_dir","op":"utimes","events":0,"latency_ms":252.08,"fflags":0,"flags":""}
+{"test":"kqueue_dir","op":"utimes_duplicate_check","events_after":0,"waited_ms":52.01}
+{"test":"kqueue_dir","op":"rename","events":1,"latency_ms":0.18,"fflags":2,"flags":"NOTE_WRITE"}
+{"test":"kqueue_dir","op":"rename_duplicate_check","events_after":0,"waited_ms":52.01}
+{"test":"kqueue_dir","op":"unlink","events":1,"latency_ms":0.13,"fflags":2,"flags":"NOTE_WRITE"}
+{"test":"kqueue_dir","op":"unlink_duplicate_check","events_after":0,"waited_ms":52.03}
+{"test":"kqueue_file","op":"inplace_truncate_write","events":1,"latency_ms":0.00,"flags":"NOTE_WRITE|NOTE_EXTEND|NOTE_ATTRIB"}
+{"test":"kqueue_file","op":"atomic_rename_over","events":1,"latency_ms":0.00,"flags":"NOTE_DELETE"}
+{"test":"kqueue_dir_after_atomic","op":"rename_in","events":1,"latency_ms":0.00,"flags":"NOTE_WRITE"}
+{"test":"kqueue_file","op":"unlink_path","events":0,"latency_ms":252.03,"flags":""}
+{"test":"fsevents_config","latency_param_s":0.0500,"no_defer":0}
+{"test":"fsevents","op":"create","events":1,"latency_ms":73.64,"paths":[{"path":"/Users/mds/.hermes/cache/scratch/codex-research-R11/run1/w/f1.txt","flags":"ItemCreated|ItemModified|ItemXattrMod|ItemIsFile"}]}
+{"test":"fsevents","op":"append_4k","events":1,"latency_ms":30.19,"paths":[{"path":"/Users/mds/.hermes/cache/scratch/codex-research-R11/run1/w/f1.txt","flags":"ItemCreated|ItemModified|ItemXattrMod|ItemIsFile"}]}
+{"test":"fsevents","op":"utimes","events":1,"latency_ms":64.61,"paths":[{"path":"/Users/mds/.hermes/cache/scratch/codex-research-R11/run1/w/f1.txt","flags":"ItemCreated|ItemInodeMetaMod|ItemModified|ItemXattrMod|ItemIsFile"}]}
+{"test":"fsevents","op":"rename","events":2,"latency_ms":12.83,"paths":[{"path":"/Users/mds/.hermes/cache/scratch/codex-research-R11/run1/w/f1.txt","flags":"ItemCreated|ItemInodeMetaMod|ItemRenamed|ItemModified|ItemXattrMod|ItemIsFile"},{"path":"/Users/mds/.hermes/cache/scratch/codex-research-R11/run1/w/f2.txt","flags":"ItemRenamed|ItemIsFile"}]}
+{"test":"fsevents","op":"unlink","events":1,"latency_ms":16.61,"paths":[{"path":"/Users/mds/.hermes/cache/scratch/codex-research-R11/run1/w/f2.txt","flags":"ItemRemoved|ItemRenamed|ItemIsFile"}]}
+{"test":"burst_kqueue","files_created":1,"create_ms":0.4,"events_first_drain":0,"events_second_drain":0,"flags":""}
+{"test":"burst_fsevents","files_created":1,"events_total":7,"created_flags":4,"dropped_flag_events":0,"mustscan_events":0}
+{"test":"burst_fsevents_span","first_id":18158643418002850875,"last_id":18158643418002851405,"events":7}
+{"test":"fsevents_after_burst","op":"create","events":1,"latency_ms":3277.71}

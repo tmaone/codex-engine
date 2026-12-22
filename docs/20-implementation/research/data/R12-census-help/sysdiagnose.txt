@@ -1,0 +1,56 @@
+sysdiagnose version 3.0
+USAGE: sysdiagnose [args] [process_name | pid]
+          -h                      Display this help.
+          -H                      Print the path to the default sysdiagnose output directory.
+          -v                      Enable verbose mode to display the container information as it executes.
+          -f results_directory    Specify the directory where results will be stored.
+          -A archive_name         Specify the name of the archive created in the results directory.
+          -V volume_path          Specify the root volume for sysdiagnose to run on.
+          -C, --compression type  Specify the compression type. It is an error to use this with the -n flag. Valid options are:
+                                  yaa: use parallel compression
+                                  tar: use tar compression
+                                  no-compression: don't compress the output. Identical to -n
+                                  default: will use the system default. Currently defaults to tar
+          -n                      Do not tar the resulting sysdiagnose directory.
+          -k                      Do not remove the temporary directory.
+          -F                      Get feedback data.
+          -S                      Disable streaming to tarball.
+          -u                      Disable UI feedback.
+          -Q,                     Skip footprint.
+          -q,                     Same as -Q
+          -b                      Do not show a Finder window upon completion.
+          -p                      Only run time-sensitive collections; disregards previous -d or -r flags.
+          -P                      Do not run time-sensitive collections.
+          -g                      Only run log generation collections; disregards previous -p or -r flags.
+          -G                      Do not run log generation collections.
+          -d                      Only run log copying collections; disregards previous -p or -r flags.
+          -D                      Do not run log copying collections.
+          -r                      Collect only log archive; disregards previous -p or -d flags.
+          -R                      Do not collect log archive.
+          [process_name | pid]    If a single process appears to be slowing down the system,
+                                  passing in the process name or ID as the argument gathers
+                                  additional process-specific diagnostic data; Specify only ONE process
+                                  at a time -- specifying multiple processes is not supported.
+
+DESCRIPTION:
+  sysdiagnose gathers system diagnostic information helpful in investigating system performance issues.
+  A great deal of information is harvested, spanning system state and configuration. The data is stored /var/tmp directory.
+  sysdiagnose needs to be run as root. To cancel an in-flight sysdiagnose triggered via command line interface, press Ctrl-\.
+  sysdiagnose is automatically triggered when the following key chord is pressed: Control-Option-Command-Shift-Period.
+WHAT sysdiagnose COLLECTS:
+  - A spindump of the system
+  - Several seconds of top output
+  - Data about kernel zones
+  - Status of loaded kernel extensions
+  - Resident memory usage of user processes
+  - Recent system logs
+  - A System Profiler report
+  - Recent crash reports
+  - Disk usage information
+  - I/O Kit registry information
+  - Network status
+  - If a specific process is supplied as an argument, will collect:
+      - A list of malloc-allocated buffers in the process's heap
+      - Data about unreferenced malloc buffers in the process's memory
+      - Data about the virtual memory regions allocated in the process
+

@@ -1,0 +1,8213 @@
+{
+ "item": "R-IMPL-1",
+ "probe": "tier RSS / KV / throughput / embedder, macOS 27.3.1 Apple M1 16 GB",
+ "date": "2026-12-22",
+ "host": {
+  "os": "macOS 27.3.1 (26C91)",
+  "chip": "Apple M1",
+  "cpu_cores": 8,
+  "ram_bytes": 17179869184,
+  "llama_cpp": "1.2.0, build 13368, commit 7b923e60a",
+  "llama_cli": "/opt/homebrew/bin/llama-cli",
+  "threads_llama_cli": 4,
+  "gpu": "Metal, MTL0, recommendedMaxWorkingSetSize 13,639,264,256 B (seen in logs as total 12173115648 B free)"
+ },
+ "method": {
+  "sampler": "probe.py: subprocess llama-cli, ps -o rss= -p PID every 0.5 s (0.1 s for load-only runs), stdin=/dev/null; also /usr/bin/time -l ru_maxrss for a second read",
+  "prompt": "List seven ways to inspect disk usage on macOS, then rank them by usefulness for finding large directories. Respond with a numbered list and no preamble. (39 tokens after chat template)",
+  "flags": [
+   "-c <ctx>",
+   "-n <tokens>",
+   "--temp 0",
+   "--no-warmup",
+   "--simple-io",
+   "-co off",
+   "-st",
+   "-v"
+  ],
+  "generation_length": {
+   "0.8B": 4000,
+   "2B": 2600,
+   "4B": 1300,
+   "4B_kv8": 1300,
+   "0.8B_ngl0": 1500
+  },
+  "notes": [
+   "one model process at a time; every child exited cleanly (exit 0)",
+   "host was shared with other research items: other llama-cli processes were observed live (2 at 18:26), vm_stat showed 4.6-5.0 GB Pages occupied by compressor before and after runs; Swapouts did not move in any run (131072 pages, 0.12 MB used)",
+   "RSS is ps resident size (phys_mem ledger on arm64), which includes clean file-backed mmap pages; footprint(1) total footprint is reported separately for one run",
+   "KV buffer and compute buffer sizes are read from llama.cpp's own log lines, not inferred"
+  ],
+  "reproduce": "python3 probe.py --tag <tag> --model models/<file>.gguf --ctx <ctx> --n <n> --outdir data --out /dev/null; llama-bench -m <model> -p 512 -n 32 -r 3 -o md"
+ },
+ "adopted_mib": {
+  "note": "peak RSS over the whole process life (load + generation), ps sampler; the 0.8B@4K first run dropped to 672 MiB steady after kernel reclaim of clean pages and was repeated (793)",
+  "llm": {
+   "0.8B_Q4_K_M": {
+    "file_mib": 507.9,
+    "ctx_4096": 793.1,
+    "ctx_8192": 839.1,
+    "ctx_16384": 938.2,
+    "load_only_4096": 788.1
+   },
+   "2B_Q4_K_M": {
+    "file_mib": 1221.5,
+    "ctx_4096": 1484.9,
+    "ctx_8192": 1550.6,
+    "ctx_16384": 1647.5,
+    "load_only_4096": 1478.1
+   },
+   "4B_Q4_K_M": {
+    "file_mib": 2613.9,
+    "ctx_4096": 3000.1,
+    "ctx_8192": 3170.5,
+    "ctx_16384": 3428.3,
+    "load_only_4096": 2927.6
+   }
+  },
+  "llm_4B_16384_kv_q8_0": 3191.2,
+  "llm_0.8B_4096_ngl0_cpu_only": 1288.0,
+  "llm_0.8B_4096_no_host_flag": 788.4,
+  "embedder_llama_embedding_ru_maxrss": 774.0,
+  "embedder_llama_embedding_ps_steady_mib": 200.0,
+  "footprint_vs_rss_2B_8192": {
+   "rss_mib": 1531.8,
+   "footprint_mib": 260.0
+  }
+ },
+ "buffers_from_llama_log_mib": {
+  "0.8B": {
+   "mtl0_model": 497.39,
+   "host_model_cpu_mapped": 198.93,
+   "kv_4k": 48,
+   "kv_8k": 96,
+   "kv_16k": 192,
+   "rs_recurrent_state": 19.27,
+   "metal_compute_4k": 41.02,
+   "metal_compute_8k": 45.02,
+   "metal_compute_16k": 53.02
+  },
+  "2B": {
+   "mtl0_model": 1211.05,
+   "host_model_cpu_mapped": 397.85,
+   "kv_4k": 48,
+   "kv_8k": 96,
+   "kv_16k": 192,
+   "rs_recurrent_state": 19.27,
+   "metal_compute_4k": 56.02,
+   "metal_compute_8k": 60.02,
+   "metal_compute_16k": 68.02
+  },
+  "4B": {
+   "mtl0_model": 2603.5,
+   "host_model_cpu_mapped": 497.31,
+   "kv_4k": 128,
+   "kv_8k": 256,
+   "kv_16k": 512,
+   "rs_recurrent_state": 50.25,
+   "metal_compute_4k": 83.02,
+   "metal_compute_8k": 87.02,
+   "metal_compute_16k": 95.02,
+   "metal_compute_16k_kv_q8_0": 156.47
+  }
+ },
+ "kv_per_token_bytes": {
+  "0.8B": 12288,
+  "2B": 12288,
+  "4B": 32768,
+  "formula": "2 (K,V) x full_attention_layers x kv_heads x head_dim(256) x 2 B; full attention layers = n_layer / full_attention_interval(4) = 6 / 6 / 8"
+ },
+ "bench_pp512_tg32": {
+  "Qwen3.5-0.8B-Q4_K_M": [
+   {
+    "test": "pp512",
+    "t_s": 1243.94,
+    "sd": 0.85,
+    "threads": 4,
+    "size": "497.39 MiB",
+    "params": "752.39 M"
+   },
+   {
+    "test": "tg32",
+    "t_s": 77.86,
+    "sd": 0.88,
+    "threads": 4,
+    "size": "497.39 MiB",
+    "params": "752.39 M"
+   }
+  ],
+  "Qwen3.5-2B-Q4_K_M": [
+   {
+    "test": "pp512",
+    "t_s": 544.35,
+    "sd": 1.28,
+    "threads": 4,
+    "size": "1.18 GiB",
+    "params": "1.88 B"
+   },
+   {
+    "test": "tg32",
+    "t_s": 38.6,
+    "sd": 0.76,
+    "threads": 4,
+    "size": "1.18 GiB",
+    "params": "1.88 B"
+   }
+  ],
+  "Qwen3.5-4B-Q4_K_M": [
+   {
+    "test": "pp512",
+    "t_s": 209.92,
+    "sd": 0.24,
+    "threads": 4,
+    "size": "2.54 GiB",
+    "params": "4.21 B"
+   },
+   {
+    "test": "tg32",
+    "t_s": 19.05,
+    "sd": 0.08,
+    "threads": 4,
+    "size": "2.54 GiB",
+    "params": "4.21 B"
+   }
+  ]
+ },
+ "embedder": {
+  "model": "embeddinggemma-2-Q8_0.gguf",
+  "file_mib": 295.5,
+  "ru_maxrss_mib": {
+   "512_runs_mib": [
+    773.8,
+    774.1,
+    775.4
+   ],
+   "8192_mib": 774.4,
+   "ubatch_64_mib": 773.8,
+   "ubatch_128_mib": 774.2,
+   "ubatch_512_mib": 773.9,
+   "2B_8k_llama_cli_time_l_mib": 1549.6
+  },
+  "tool": "llama-embedding, -p one sentence, --embd-output-format json"
+ },
+ "runs": [
+  {
+   "tag": "load-0.8B-4k",
+   "model": "Qwen3.5-0.8B-Q4_K_M.gguf",
+   "ctx": 4096,
+   "n_predict": 0,
+   "extra_args": [],
+   "cmd": "llama-cli -m models/Qwen3.5-0.8B-Q4_K_M.gguf -c 4096 -n 0 -p List seven ways to inspect disk usage on macOS, then rank them by usefulness for finding large directories. Respond with a numbered list and no preamble. --temp 0 --no-warmup --simple-io -co off -st -v",
+   "ts": "2026-12-22T18:22:55",
+   "exit": 0,
+   "wall_s": 2.0,
+   "n_samples": 9,
+   "rss_max_mib": 788.1,
+   "rss_p90_mib": 788.1,
+   "rss_median_mib": 762.8,
+   "rss_first_mib": 0.4,
+   "rss_last_mib": 788.1,
+   "time_l_maxrss_mib": null,
+   "kv_cache_mib_log": [
+    0.0,
+    48.0,
+    48.0,
+    48.0
+   ],
+   "perf": {
+    "prompt eval time": {
+     "ms": 426.34,
+     "tokens": "39",
+     "tok_s": "91.48"
+    },
+    "eval time": {
+     "ms": 0.0,
+     "tokens": "1",
+     "tok_s": "0.00"
+    },
+    "total time": {
+     "ms": 426.34,
+     "tokens": "40",
+     "tok_s": null
+    }
+   },
+   "vm_before": {
+    "Pages free": 1873068032,
+    "Pages active": 4182835200,
+    "Pages wired down": 1681653760,
+    "Pages occupied by compressor": 4732141568,
+    "Swapouts": 131072,
+    "sw": "total = 1024.00M  used = 0.12M  free = 1023.88M  (encrypted)"
+   },
+   "vm_after": {
+    "Pages free": 1656504320,
+    "Pages active": 4228546560,
+    "Pages wired down": 1847033856,
+    "Pages occupied by compressor": 4731650048,
+    "Swapouts": 131072,
+    "sw": "total = 1024.00M  used = 0.12M  free = 1023.88M  (encrypted)"
+   },
+   "samples": [
+    [
+     0.01,
+     416
+    ],
+    [
+     0.26,
+     150896
+    ],
+    [
+     0.42,
+     174512
+    ],
+    [
+     0.66,
+     779760
+    ],
+    [
+     0.91,
+     781136
+    ],
+    [
+     1.15,
+     785488
+    ],
+    [
+     1.29,
+     786448
+    ],
+    [
+     1.46,
+     786816
+    ],
+    [
+     1.69,
+     807008
+    ]
+   ],
+   "log": "/Users/mds/codex-engine/docs/20-implementation/research/data/R1-rss-load-0.8B-4k.log",
+   "geo": {
+    "kv_buffer_mib": 48.0,
+    "metal_compute_mib": "41.02",
+    "cpu_compute_mib": "12.02",
+    "arch": "qwen35",
+    "n_layer": "24",
+    "block_count": "24",
+    "head_count": "8",
+    "head_count_kv": "2",
+    "key_length": "256",
+    "value_length": "256",
+    "full_attention_interval": "4",
+    "context_length": "262144",
+    "embedding_length": "1024",
+    "mtl_context_bytes": 70533120,
+    "mtl_compute_bytes": 43012160,
+    "host_model_bytes": 208588800,
+    "host_compute_bytes": 12607552
+   },
+   "cli_prompt_tps": 91.5,
+   "cli_gen_tps": 0.0
+  },
+  {
+   "tag": "load-2B-4k",
+   "model": "Qwen3.5-2B-Q4_K_M.gguf",
+   "ctx": 4096,
+   "n_predict": 0,
+   "extra_args": [],
+   "cmd": "llama-cli -m models/Qwen3.5-2B-Q4_K_M.gguf -c 4096 -n 0 -p List seven ways to inspect disk usage on macOS, then rank them by usefulness for finding large directories. Respond with a numbered list and no preamble. --temp 0 --no-warmup --simple-io -co off -st -v",
+   "ts": "2026-12-22T18:22:58",
+   "exit": 0,
+   "wall_s": 2.2,
+   "n_samples": 11,
+   "rss_max_mib": 1478.1,
+   "rss_p90_mib": 1473.9,
+   "rss_median_mib": 1032.6,
+   "rss_first_mib": 0.3,
+   "rss_last_mib": 1478.1,
+   "time_l_maxrss_mib": null,
+   "kv_cache_mib_log": [
+    0.0,
+    48.0,
+    48.0,
+    48.0
+   ],
+   "perf": {
+    "prompt eval time": {
+     "ms": 222.66,
+     "tokens": "39",
+     "tok_s": "175.15"
+    },
+    "eval time": {
+     "ms": 0.0,
+     "tokens": "1",
+     "tok_s": "0.00"
+    },
+    "total time": {
+     "ms": 222.66,
+     "tokens": "40",
+     "tok_s": null
+    }
+   },
+   "vm_before": {
+    "Pages free": 1593442304,
+    "Pages active": 4242800640,
+    "Pages wired down": 1847197696,
+    "Pages occupied by compressor": 4731633664,
+    "Swapouts": 131072,
+    "sw": "total = 1024.00M  used = 0.12M  free = 1023.88M  (encrypted)"
+   },
+   "vm_after": {
+    "Pages free": 551780352,
+    "Pages active": 4889231360,
+    "Pages wired down": 1850900480,
+    "Pages occupied by compressor": 4706205696,
+    "Swapouts": 131072,
+    "sw": "total = 1024.00M  used = 0.12M  free = 1023.88M  (encrypted)"
+   },
+   "samples": [
+    [
+     0.01,
+     288
+    ],
+    [
+     0.24,
+     147456
+    ],
+    [
+     0.34,
+     192592
+    ],
+    [
+     0.51,
+     184000
+    ],
+    [
+     0.75,
+     607776
+    ],
+    [
+     1.0,
+     1057376
+    ],
+    [
+     1.12,
+     1263024
+    ],
+    [
+     1.37,
+     1486976
+    ],
+    [
+     1.6,
+     1492128
+    ],
+    [
+     1.74,
+     1492128
+    ],
+    [
+     1.96,
+     1513600
+    ]
+   ],
+   "log": "/Users/mds/codex-engine/docs/20-implementation/research/data/R1-rss-load-2B-4k.log",
+   "geo": {
+    "kv_buffer_mib": 48.0,
+    "metal_compute_mib": "56.02",
+    "cpu_compute_mib": "20.02",
+    "arch": "qwen35",
+    "n_layer": "24",
+    "block_count": "24",
+    "head_count": "8",
+    "head_count_kv": "2",
+    "key_length": "256",
+    "value_length": "256",
+    "full_attention_interval": "4",
+    "context_length": "262144",
+    "embedding_length": "2048",
+    "mtl_context_bytes": 70533120,
+    "mtl_compute_bytes": 58740800,
+    "host_model_bytes": 417177600,
+    "host_compute_bytes": 20996160
+   },
+   "cli_prompt_tps": 175.2,
+   "cli_gen_tps": 0.0
+  },
+  {
+   "tag": "load-4B-4k",
+   "model": "Qwen3.5-4B-Q4_K_M.gguf",
+   "ctx": 4096,
+   "n_predict": 0,
+   "extra_args": [],
+   "cmd": "llama-cli -m models/Qwen3.5-4B-Q4_K_M.gguf -c 4096 -n 0 -p List seven ways to inspect disk usage on macOS, then rank them by usefulness for finding large directories. Respond with a numbered list and no preamble. --temp 0 --no-warmup --simple-io -co off -st -v",
+   "ts": "2026-12-22T18:23:01",
+   "exit": 0,
+   "wall_s": 3.6,
+   "n_samples": 18,
+   "rss_max_mib": 2927.6,
+   "rss_p90_mib": 2908.9,
+   "rss_median_mib": 1991.3,
+   "rss_first_mib": 0.4,
+   "rss_last_mib": 2927.6,
+   "time_l_maxrss_mib": null,
+   "kv_cache_mib_log": [
+    0.0,
+    128.0,
+    128.0,
+    128.0
+   ],
+   "perf": {
+    "prompt eval time": {
+     "ms": 662.39,
+     "tokens": "39",
+     "tok_s": "58.88"
+    },
+    "eval time": {
+     "ms": 0.0,
+     "tokens": "1",
+     "tok_s": "0.00"
+    },
+    "total time": {
+     "ms": 662.39,
+     "tokens": "40",
+     "tok_s": null
+    }
+   },
+   "vm_before": {
+    "Pages free": 551452672,
+    "Pages active": 4872437760,
+    "Pages wired down": 1839120384,
+    "Pages occupied by compressor": 4706205696,
+    "Swapouts": 131072,
+    "sw": "total = 1024.00M  used = 0.12M  free = 1023.88M  (encrypted)"
+   },
+   "vm_after": {
+    "Pages free": 1170964480,
+    "Pages active": 4189487104,
+    "Pages wired down": 1815068672,
+    "Pages occupied by compressor": 5044486144,
+    "Swapouts": 131072,
+    "sw": "total = 1024.00M  used = 0.12M  free = 1023.88M  (encrypted)"
+   },
+   "samples": [
+    [
+     0.0,
+     384
+    ],
+    [
+     0.16,
+     121824
+    ],
+    [
+     0.4,
+     184672
+    ],
+    [
+     0.58,
+     396000
+    ],
+    [
+     0.68,
+     589568
+    ],
+    [
+     0.92,
+     997808
+    ],
+    [
+     1.15,
+     1374800
+    ],
+    [
+     1.4,
+     1740720
+    ],
+    [
+     1.57,
+     1941264
+    ],
+    [
+     1.71,
+     2136880
+    ],
+    [
+     1.94,
+     2480944
+    ],
+    [
+     2.14,
+     2762528
+    ],
+    [
+     2.35,
+     2959056
+    ],
+    [
+     2.48,
+     2965264
+    ],
+    [
+     2.64,
+     2973312
+    ],
+    [
+     2.85,
+     2976240
+    ],
+    [
+     3.09,
+     2976576
+    ],
+    [
+     3.36,
+     2997872
+    ]
+   ],
+   "log": "/Users/mds/codex-engine/docs/20-implementation/research/data/R1-rss-load-4B-4k.log",
+   "geo": {
+    "kv_buffer_mib": 128.0,
+    "metal_compute_mib": "83.02",
+    "cpu_compute_mib": "24.02",
+    "arch": "qwen35",
+    "n_layer": "32",
+    "block_count": "32",
+    "head_count": "16",
+    "head_count_kv": "4",
+    "key_length": "256",
+    "value_length": "256",
+    "full_attention_interval": "4",
+    "context_length": "262144",
+    "embedding_length": "2560",
+    "mtl_context_bytes": 186908672,
+    "mtl_compute_bytes": 87052352,
+    "host_model_bytes": 521472000,
+    "host_compute_bytes": 25190464
+   },
+   "cli_prompt_tps": 58.9,
+   "cli_gen_tps": 0.0
+  },
+  {
+   "tag": "gen-0.8B-4k",
+   "model": "Qwen3.5-0.8B-Q4_K_M.gguf",
+   "ctx": 4096,
+   "n_predict": 4000,
+   "extra_args": [],
+   "cmd": "llama-cli -m models/Qwen3.5-0.8B-Q4_K_M.gguf -c 4096 -n 4000 -p List seven ways to inspect disk usage on macOS, then rank them by usefulness for finding large directories. Respond with a numbered list and no preamble. --temp 0 --no-warmup --simple-io -co off -st -v",
+   "ts": "2026-12-22T18:24:14",
+   "exit": 0,
+   "wall_s": 72.7,
+   "n_samples": 115,
+   "rss_max_mib": 708.1,
+   "rss_p90_mib": 672.4,
+   "rss_median_mib": 671.6,
+   "rss_first_mib": 0.3,
+   "rss_last_mib": 672.4,
+   "time_l_maxrss_mib": null,
+   "kv_cache_mib_log": [
+    0.0,
+    48.0,
+    48.0,
+    48.0
+   ],
+   "perf": {
+    "prompt eval time": {
+     "ms": 95.66,
+     "tokens": "39",
+     "tok_s": "407.71"
+    },
+    "eval time": {
+     "ms": 70999.39,
+     "tokens": "4000",
+     "tok_s": "56.32"
+    },
+    "total time": {
+     "ms": 71095.05,
+     "tokens": "4039",
+     "tok_s": null
+    }
+   },
+   "vm_before": {
+    "Pages free": 1112457216,
+    "Pages active": 4246945792,
+    "Pages wired down": 1825030144,
+    "Pages occupied by compressor": 5033902080,
+    "Swapouts": 131072,
+    "sw": "total = 1024.00M  used = 0.12M  free = 1023.88M  (encrypted)"
+   },
+   "vm_after": {
+    "Pages free": 1282899968,
+    "Pages active": 4304338944,
+    "Pages wired down": 2089992192,
+    "Pages occupied by compressor": 4674961408,
+    "Swapouts": 131072,
+    "sw": "total = 1024.00M  used = 0.12M  free = 1023.88M  (encrypted)"
+   },
+   "samples": [
+    [
+     0.01,
+     320
+    ],
+    [
+     0.66,
+     437520
+    ],
+    [
+     1.3,
+     724272
+    ],
+    [
+     1.94,
+     724720
+    ],
+    [
+     2.58,
+     724912
+    ],
+    [
+     3.22,
+     725056
+    ],
+    [
+     3.87,
+     725008
+    ],
+    [
+     4.4,
+     684384
+    ],
+    [
+     4.92,
+     683520
+    ],
+    [
+     5.5,
+     683472
+    ],
+    [
+     6.1,
+     683488
+    ],
+    [
+     6.74,
+     683552
+    ],
+    [
+     7.39,
+     683840
+    ],
+    [
+     8.05,
+     684032
+    ],
+    [
+     8.56,
+     684112
+    ],
+    [
+     9.07,
+     684128
+    ],
+    [
+     9.63,
+     684176
+    ],
+    [
+     10.28,
+     684256
+    ],
+    [
+     10.86,
+     684288
+    ],
+    [
+     11.51,
+     684544
+    ],
+    [
+     12.02,
+     684608
+    ],
+    [
+     12.68,
+     684640
+    ],
+    [
+     13.3,
+     685088
+    ],
+    [
+     13.94,
+     685200
+    ],
+    [
+     14.44,
+     685232
+    ],
+    [
+     15.0,
+     685296
+    ],
+    [
+     15.63,
+     685360
+    ],
+    [
+     16.24,
+     685440
+    ],
+    [
+     16.76,
+     685488
+    ],
+    [
+     17.41,
+     685520
+    ],
+    [
+     17.96,
+     685536
+    ],
+    [
+     18.53,
+     685568
+    ],
+    [
+     19.13,
+     685664
+    ],
+    [
+     19.77,
+     685712
+    ],
+    [
+     20.37,
+     685744
+    ],
+    [
+     20.99,
+     685792
+    ],
+    [
+     21.64,
+     685792
+    ],
+    [
+     22.15,
+     685840
+    ],
+    [
+     22.79,
+     685920
+    ],
+    [
+     23.41,
+     685984
+    ],
+    [
+     23.97,
+     686000
+    ],
+    [
+     24.48,
+     686032
+    ],
+    [
+     25.09,
+     686048
+    ],
+    [
+     25.74,
+     686864
+    ],
+    [
+     26.37,
+     686896
+    ],
+    [
+     27.0,
+     686912
+    ],
+    [
+     27.62,
+     686944
+    ],
+    [
+     28.14,
+     686960
+    ],
+    [
+     28.76,
+     687056
+    ],
+    [
+     29.37,
+     687072
+    ],
+    [
+     29.97,
+     687104
+    ],
+    [
+     30.57,
+     687120
+    ],
+    [
+     31.18,
+     687152
+    ],
+    [
+     31.82,
+     687520
+    ],
+    [
+     32.47,
+     687616
+    ],
+    [
+     33.66,
+     687616
+    ],
+    [
+     34.77,
+     687616
+    ],
+    [
+     36.4,
+     687632
+    ],
+    [
+     37.71,
+     687632
+    ],
+    [
+     38.37,
+     687632
+    ],
+    [
+     38.99,
+     687648
+    ],
+    [
+     39.65,
+     687664
+    ],
+    [
+     40.31,
+     687744
+    ],
+    [
+     40.96,
+     687760
+    ],
+    [
+     41.55,
+     687776
+    ],
+    [
+     42.11,
+     687776
+    ],
+    [
+     42.65,
+     687792
+    ],
+    [
+     43.17,
+     687792
+    ],
+    [
+     43.82,
+     687824
+    ],
+    [
+     44.47,
+     687824
+    ],
+    [
+     45.12,
+     687856
+    ],
+    [
+     45.7,
+     687856
+    ],
+    [
+     46.35,
+     687968
+    ],
+    [
+     46.87,
+     687968
+    ],
+    [
+     47.5,
+     688000
+    ],
+    [
+     48.15,
+     688000
+    ],
+    [
+     48.77,
+     688016
+    ],
+    [
+     49.38,
+     688016
+    ],
+    [
+     49.98,
+     688032
+    ],
+    [
+     50.64,
+     688032
+    ],
+    [
+     51.21,
+     688032
+    ],
+    [
+     51.8,
+     688032
+    ],
+    [
+     52.41,
+     688032
+    ],
+    [
+     52.99,
+     688064
+    ],
+    [
+     53.59,
+     688272
+    ],
+    [
+     54.22,
+     688272
+    ],
+    [
+     54.73,
+     688288
+    ],
+    [
+     55.38,
+     688336
+    ],
+    [
+     55.96,
+     688336
+    ],
+    [
+     56.5,
+     688336
+    ],
+    [
+     57.13,
+     688336
+    ],
+    [
+     57.77,
+     688336
+    ],
+    [
+     58.4,
+     688352
+    ],
+    [
+     59.06,
+     688368
+    ],
+    [
+     59.64,
+     688368
+    ],
+    [
+     60.28,
+     688368
+    ],
+    [
+     60.92,
+     688368
+    ],
+    [
+     61.54,
+     688384
+    ],
+    [
+     62.12,
+     688384
+    ],
+    [
+     62.78,
+     688384
+    ],
+    [
+     63.44,
+     688400
+    ],
+    [
+     64.05,
+     688432
+    ],
+    [
+     64.67,
+     688432
+    ],
+    [
+     65.31,
+     688448
+    ],
+    [
+     65.93,
+     688448
+    ],
+    [
+     66.56,
+     688528
+    ],
+    [
+     67.15,
+     688528
+    ],
+    [
+     67.78,
+     688528
+    ],
+    [
+     68.38,
+     688544
+    ],
+    [
+     68.99,
+     688576
+    ],
+    [
+     69.61,
+     688576
+    ],
+    [
+     70.18,
+     688576
+    ],
+    [
+     70.81,
+     688576
+    ],
+    [
+     71.44,
+     688576
+    ],
+    [
+     72.07,
+     688576
+    ]
+   ],
+   "log": "/Users/mds/codex-engine/docs/20-implementation/research/data/R1-rss-gen-0.8B-4k.log",
+   "geo": {
+    "kv_buffer_mib": 48.0,
+    "metal_compute_mib": "41.02",
+    "cpu_compute_mib": "12.02",
+    "arch": "qwen35",
+    "n_layer": "24",
+    "block_count": "24",
+    "head_count": "8",
+    "head_count_kv": "2",
+    "key_length": "256",
+    "value_length": "256",
+    "full_attention_interval": "4",
+    "context_length": "262144",
+    "embedding_length": "1024",
+    "mtl_context_bytes": 70533120,
+    "mtl_compute_bytes": 43012160,
+    "host_model_bytes": 208588800,
+    "host_compute_bytes": 12607552
+   },
+   "cli_prompt_tps": 407.7,
+   "cli_gen_tps": 56.3
+  },
+  {
+   "tag": "gen-0.8B-8k",
+   "model": "Qwen3.5-0.8B-Q4_K_M.gguf",
+   "ctx": 8192,
+   "n_predict": 4000,
+   "extra_args": [],
+   "cmd": "llama-cli -m models/Qwen3.5-0.8B-Q4_K_M.gguf -c 8192 -n 4000 -p List seven ways to inspect disk usage on macOS, then rank them by usefulness for finding large directories. Respond with a numbered list and no preamble. --temp 0 --no-warmup --simple-io -co off -st -v",
+   "ts": "2026-12-22T18:25:24",
+   "exit": 0,
+   "wall_s": 68.9,
+   "n_samples": 115,
+   "rss_max_mib": 839.1,
+   "rss_p90_mib": 839.0,
+   "rss_median_mib": 838.3,
+   "rss_first_mib": 0.2,
+   "rss_last_mib": 839.1,
+   "time_l_maxrss_mib": null,
+   "kv_cache_mib_log": [
+    0.0,
+    96.0,
+    96.0,
+    96.0
+   ],
+   "perf": {
+    "prompt eval time": {
+     "ms": 102.99,
+     "tokens": "39",
+     "tok_s": "378.67"
+    },
+    "eval time": {
+     "ms": 67834.69,
+     "tokens": "4000",
+     "tok_s": "58.95"
+    },
+    "total time": {
+     "ms": 67937.68,
+     "tokens": "4039",
+     "tok_s": null
+    }
+   },
+   "vm_before": {
+    "Pages free": 1276428288,
+    "Pages active": 4307075072,
+    "Pages wired down": 2089451520,
+    "Pages occupied by compressor": 4673323008,
+    "Swapouts": 131072,
+    "sw": "total = 1024.00M  used = 0.12M  free = 1023.88M  (encrypted)"
+   },
+   "vm_after": {
+    "Pages free": 1066663936,
+    "Pages active": 4550098944,
+    "Pages wired down": 2074673152,
+    "Pages occupied by compressor": 4564467712,
+    "Swapouts": 131072,
+    "sw": "total = 1024.00M  used = 0.12M  free = 1023.88M  (encrypted)"
+   },
+   "samples": [
+    [
+     0.01,
+     256
+    ],
+    [
+     0.66,
+     831376
+    ],
+    [
+     1.27,
+     855984
+    ],
+    [
+     1.81,
+     856080
+    ],
+    [
+     2.32,
+     856112
+    ],
+    [
+     2.92,
+     856128
+    ],
+    [
+     3.52,
+     856048
+    ],
+    [
+     4.17,
+     855968
+    ],
+    [
+     4.79,
+     856016
+    ],
+    [
+     5.44,
+     856032
+    ],
+    [
+     6.06,
+     856128
+    ],
+    [
+     6.72,
+     856160
+    ],
+    [
+     7.32,
+     856176
+    ],
+    [
+     7.94,
+     856224
+    ],
+    [
+     8.57,
+     856480
+    ],
+    [
+     9.21,
+     856496
+    ],
+    [
+     9.84,
+     856528
+    ],
+    [
+     10.41,
+     856560
+    ],
+    [
+     11.0,
+     856592
+    ],
+    [
+     11.63,
+     856656
+    ],
+    [
+     12.24,
+     856688
+    ],
+    [
+     12.88,
+     856720
+    ],
+    [
+     13.47,
+     856768
+    ],
+    [
+     14.11,
+     856816
+    ],
+    [
+     14.76,
+     856880
+    ],
+    [
+     15.3,
+     857296
+    ],
+    [
+     15.93,
+     857328
+    ],
+    [
+     16.55,
+     857392
+    ],
+    [
+     17.14,
+     857424
+    ],
+    [
+     17.76,
+     857456
+    ],
+    [
+     18.35,
+     857488
+    ],
+    [
+     19.01,
+     857584
+    ],
+    [
+     19.52,
+     857632
+    ],
+    [
+     20.15,
+     857664
+    ],
+    [
+     20.69,
+     857696
+    ],
+    [
+     21.34,
+     857744
+    ],
+    [
+     21.91,
+     857776
+    ],
+    [
+     22.43,
+     857792
+    ],
+    [
+     23.06,
+     857872
+    ],
+    [
+     23.57,
+     857920
+    ],
+    [
+     24.18,
+     857936
+    ],
+    [
+     24.76,
+     857968
+    ],
+    [
+     25.4,
+     857984
+    ],
+    [
+     25.98,
+     858032
+    ],
+    [
+     26.52,
+     858112
+    ],
+    [
+     27.12,
+     858176
+    ],
+    [
+     27.73,
+     858208
+    ],
+    [
+     28.32,
+     858224
+    ],
+    [
+     28.94,
+     858256
+    ],
+    [
+     29.57,
+     858304
+    ],
+    [
+     30.18,
+     858304
+    ],
+    [
+     30.78,
+     858336
+    ],
+    [
+     31.37,
+     858336
+    ],
+    [
+     31.97,
+     858384
+    ],
+    [
+     32.59,
+     858384
+    ],
+    [
+     33.23,
+     858400
+    ],
+    [
+     33.84,
+     858400
+    ],
+    [
+     34.45,
+     858400
+    ],
+    [
+     35.04,
+     858480
+    ],
+    [
+     35.58,
+     858560
+    ],
+    [
+     36.18,
+     858560
+    ],
+    [
+     36.81,
+     858560
+    ],
+    [
+     37.46,
+     858560
+    ],
+    [
+     37.97,
+     858608
+    ],
+    [
+     38.62,
+     858624
+    ],
+    [
+     39.16,
+     858640
+    ],
+    [
+     39.74,
+     858672
+    ],
+    [
+     40.38,
+     858672
+    ],
+    [
+     40.91,
+     858672
+    ],
+    [
+     41.45,
+     858688
+    ],
+    [
+     42.05,
+     858688
+    ],
+    [
+     42.7,
+     858752
+    ],
+    [
+     43.3,
+     858768
+    ],
+    [
+     43.92,
+     858784
+    ],
+    [
+     44.56,
+     858800
+    ],
+    [
+     45.13,
+     858800
+    ],
+    [
+     45.75,
+     858800
+    ],
+    [
+     46.36,
+     858800
+    ],
+    [
+     46.99,
+     858816
+    ],
+    [
+     47.6,
+     858816
+    ],
+    [
+     48.22,
+     858832
+    ],
+    [
+     48.76,
+     858976
+    ],
+    [
+     49.33,
+     858992
+    ],
+    [
+     49.96,
+     858992
+    ],
+    [
+     50.58,
+     858992
+    ],
+    [
+     51.21,
+     859008
+    ],
+    [
+     51.77,
+     859008
+    ],
+    [
+     52.32,
+     859008
+    ],
+    [
+     52.98,
+     859008
+    ],
+    [
+     53.62,
+     859024
+    ],
+    [
+     54.23,
+     859024
+    ],
+    [
+     54.82,
+     859024
+    ],
+    [
+     55.41,
+     859024
+    ],
+    [
+     56.06,
+     859024
+    ],
+    [
+     56.57,
+     859024
+    ],
+    [
+     57.19,
+     859024
+    ],
+    [
+     57.7,
+     859024
+    ],
+    [
+     58.26,
+     859024
+    ],
+    [
+     58.77,
+     859056
+    ],
+    [
+     59.29,
+     859072
+    ],
+    [
+     59.92,
+     859088
+    ],
+    [
+     60.58,
+     859088
+    ],
+    [
+     61.22,
+     859088
+    ],
+    [
+     61.76,
+     859088
+    ],
+    [
+     62.39,
+     859088
+    ],
+    [
+     63.01,
+     859168
+    ],
+    [
+     63.64,
+     859184
+    ],
+    [
+     64.29,
+     859184
+    ],
+    [
+     64.91,
+     859200
+    ],
+    [
+     65.43,
+     859200
+    ],
+    [
+     66.05,
+     859200
+    ],
+    [
+     66.66,
+     859216
+    ],
+    [
+     67.27,
+     859216
+    ],
+    [
+     67.85,
+     859216
+    ],
+    [
+     68.39,
+     859216
+    ]
+   ],
+   "log": "/Users/mds/codex-engine/docs/20-implementation/research/data/R1-rss-gen-0.8B-8k.log",
+   "geo": {
+    "kv_buffer_mib": 96.0,
+    "metal_compute_mib": "45.02",
+    "cpu_compute_mib": "16.02",
+    "arch": "qwen35",
+    "n_layer": "24",
+    "block_count": "24",
+    "head_count": "8",
+    "head_count_kv": "2",
+    "key_length": "256",
+    "value_length": "256",
+    "full_attention_interval": "4",
+    "context_length": "262144",
+    "embedding_length": "1024",
+    "mtl_context_bytes": 120864768,
+    "mtl_compute_bytes": 47206464,
+    "host_model_bytes": 208588800,
+    "host_compute_bytes": 16801856
+   },
+   "cli_prompt_tps": 378.7,
+   "cli_gen_tps": 59.0
+  },
+  {
+   "tag": "gen-0.8B-16k",
+   "model": "Qwen3.5-0.8B-Q4_K_M.gguf",
+   "ctx": 16384,
+   "n_predict": 4000,
+   "extra_args": [],
+   "cmd": "llama-cli -m models/Qwen3.5-0.8B-Q4_K_M.gguf -c 16384 -n 4000 -p List seven ways to inspect disk usage on macOS, then rank them by usefulness for finding large directories. Respond with a numbered list and no preamble. --temp 0 --no-warmup --simple-io -co off -st -v",
+   "ts": "2026-12-22T18:26:36",
+   "exit": 0,
+   "wall_s": 72.1,
+   "n_samples": 122,
+   "rss_max_mib": 938.2,
+   "rss_p90_mib": 938.1,
+   "rss_median_mib": 936.9,
+   "rss_first_mib": 0.4,
+   "rss_last_mib": 938.2,
+   "time_l_maxrss_mib": null,
+   "kv_cache_mib_log": [
+    0.0,
+    192.0,
+    192.0,
+    192.0
+   ],
+   "perf": {
+    "prompt eval time": {
+     "ms": 109.9,
+     "tokens": "39",
+     "tok_s": "354.86"
+    },
+    "eval time": {
+     "ms": 70704.63,
+     "tokens": "4000",
+     "tok_s": "56.56"
+    },
+    "total time": {
+     "ms": 70814.54,
+     "tokens": "4039",
+     "tok_s": null
+    }
+   },
+   "vm_before": {
+    "Pages free": 1064714240,
+    "Pages active": 4468785152,
+    "Pages wired down": 2086027264,
+    "Pages occupied by compressor": 4564467712,
+    "Swapouts": 131072,
+    "sw": "total = 1024.00M  used = 0.12M  free = 1023.88M  (encrypted)"
+   },
+   "vm_after": {
+    "Pages free": 808681472,
+    "Pages active": 4609490944,
+    "Pages wired down": 2091204608,
+    "Pages occupied by compressor": 4531945472,
+    "Swapouts": 131072,
+    "sw": "total = 1024.00M  used = 0.12M  free = 1023.88M  (encrypted)"
+   },
+   "samples": [
+    [
+     0.01,
+     448
+    ],
+    [
+     0.64,
+     931680
+    ],
+    [
+     1.27,
+     956256
+    ],
+    [
+     1.81,
+     956368
+    ],
+    [
+     2.34,
+     956480
+    ],
+    [
+     2.97,
+     956512
+    ],
+    [
+     3.49,
+     956400
+    ],
+    [
+     4.14,
+     956304
+    ],
+    [
+     4.73,
+     956192
+    ],
+    [
+     5.27,
+     956112
+    ],
+    [
+     5.9,
+     956208
+    ],
+    [
+     6.41,
+     956224
+    ],
+    [
+     6.98,
+     956256
+    ],
+    [
+     7.61,
+     956288
+    ],
+    [
+     8.22,
+     956304
+    ],
+    [
+     8.86,
+     956560
+    ],
+    [
+     9.51,
+     956592
+    ],
+    [
+     10.18,
+     956624
+    ],
+    [
+     10.83,
+     956704
+    ],
+    [
+     11.43,
+     956720
+    ],
+    [
+     11.96,
+     956752
+    ],
+    [
+     12.48,
+     956784
+    ],
+    [
+     13.06,
+     956800
+    ],
+    [
+     13.57,
+     956848
+    ],
+    [
+     14.22,
+     956912
+    ],
+    [
+     14.87,
+     956944
+    ],
+    [
+     15.43,
+     956976
+    ],
+    [
+     16.04,
+     956992
+    ],
+    [
+     16.69,
+     957440
+    ],
+    [
+     17.35,
+     957456
+    ],
+    [
+     17.92,
+     957536
+    ],
+    [
+     18.53,
+     957552
+    ],
+    [
+     19.09,
+     957584
+    ],
+    [
+     19.65,
+     957616
+    ],
+    [
+     20.27,
+     957712
+    ],
+    [
+     20.89,
+     957744
+    ],
+    [
+     21.52,
+     957856
+    ],
+    [
+     22.14,
+     957888
+    ],
+    [
+     22.69,
+     957920
+    ],
+    [
+     23.26,
+     957952
+    ],
+    [
+     23.81,
+     957984
+    ],
+    [
+     24.34,
+     957984
+    ],
+    [
+     24.95,
+     958032
+    ],
+    [
+     25.59,
+     958048
+    ],
+    [
+     26.17,
+     958080
+    ],
+    [
+     26.73,
+     958096
+    ],
+    [
+     27.33,
+     958128
+    ],
+    [
+     27.88,
+     958208
+    ],
+    [
+     28.45,
+     958256
+    ],
+    [
+     29.1,
+     958272
+    ],
+    [
+     29.62,
+     958272
+    ],
+    [
+     30.22,
+     958304
+    ],
+    [
+     30.8,
+     958336
+    ],
+    [
+     31.46,
+     958368
+    ],
+    [
+     32.11,
+     959184
+    ],
+    [
+     32.64,
+     959200
+    ],
+    [
+     33.25,
+     959232
+    ],
+    [
+     33.91,
+     959264
+    ],
+    [
+     34.56,
+     959280
+    ],
+    [
+     35.07,
+     959344
+    ],
+    [
+     35.68,
+     959360
+    ],
+    [
+     36.34,
+     959392
+    ],
+    [
+     36.96,
+     959392
+    ],
+    [
+     37.58,
+     959440
+    ],
+    [
+     38.24,
+     959456
+    ],
+    [
+     38.82,
+     959792
+    ],
+    [
+     39.35,
+     959888
+    ],
+    [
+     39.92,
+     959904
+    ],
+    [
+     40.52,
+     959920
+    ],
+    [
+     41.04,
+     959952
+    ],
+    [
+     41.67,
+     959952
+    ],
+    [
+     42.23,
+     960032
+    ],
+    [
+     42.78,
+     960032
+    ],
+    [
+     43.29,
+     960048
+    ],
+    [
+     43.96,
+     960064
+    ],
+    [
+     44.61,
+     960096
+    ],
+    [
+     45.13,
+     960112
+    ],
+    [
+     45.79,
+     960112
+    ],
+    [
+     46.41,
+     960112
+    ],
+    [
+     47.04,
+     960112
+    ],
+    [
+     47.68,
+     960208
+    ],
+    [
+     48.28,
+     960224
+    ],
+    [
+     48.93,
+     960288
+    ],
+    [
+     49.46,
+     960288
+    ],
+    [
+     50.11,
+     960288
+    ],
+    [
+     50.73,
+     960288
+    ],
+    [
+     51.27,
+     960304
+    ],
+    [
+     51.82,
+     960304
+    ],
+    [
+     52.43,
+     960304
+    ],
+    [
+     53.04,
+     960304
+    ],
+    [
+     53.56,
+     960320
+    ],
+    [
+     54.13,
+     960400
+    ],
+    [
+     54.65,
+     960400
+    ],
+    [
+     55.31,
+     960400
+    ],
+    [
+     55.96,
+     960400
+    ],
+    [
+     56.52,
+     960416
+    ],
+    [
+     57.03,
+     960432
+    ],
+    [
+     57.57,
+     960432
+    ],
+    [
+     58.22,
+     960432
+    ],
+    [
+     58.76,
+     960448
+    ],
+    [
+     59.42,
+     960448
+    ],
+    [
+     60.02,
+     960448
+    ],
+    [
+     60.56,
+     960448
+    ],
+    [
+     61.21,
+     960464
+    ],
+    [
+     61.71,
+     960464
+    ],
+    [
+     62.29,
+     960464
+    ],
+    [
+     62.81,
+     960480
+    ],
+    [
+     63.35,
+     960528
+    ],
+    [
+     63.91,
+     960544
+    ],
+    [
+     64.49,
+     960560
+    ],
+    [
+     65.14,
+     960576
+    ],
+    [
+     65.65,
+     960576
+    ],
+    [
+     66.3,
+     960656
+    ],
+    [
+     66.97,
+     960672
+    ],
+    [
+     67.48,
+     960672
+    ],
+    [
+     68.11,
+     960688
+    ],
+    [
+     68.62,
+     960688
+    ],
+    [
+     69.24,
+     960688
+    ],
+    [
+     69.79,
+     960688
+    ],
+    [
+     70.45,
+     960688
+    ],
+    [
+     71.02,
+     960688
+    ],
+    [
+     71.54,
+     960688
+    ]
+   ],
+   "log": "/Users/mds/codex-engine/docs/20-implementation/research/data/R1-rss-gen-0.8B-16k.log",
+   "geo": {
+    "kv_buffer_mib": 192.0,
+    "metal_compute_mib": "53.02",
+    "cpu_compute_mib": "24.02",
+    "arch": "qwen35",
+    "n_layer": "24",
+    "block_count": "24",
+    "head_count": "8",
+    "head_count_kv": "2",
+    "key_length": "256",
+    "value_length": "256",
+    "full_attention_interval": "4",
+    "context_length": "262144",
+    "embedding_length": "1024",
+    "mtl_context_bytes": 221528064,
+    "mtl_compute_bytes": 55595072,
+    "host_model_bytes": 208588800,
+    "host_compute_bytes": 25190464
+   },
+   "cli_prompt_tps": 354.9,
+   "cli_gen_tps": 56.6
+  },
+  {
+   "tag": "gen-2B-4k",
+   "model": "Qwen3.5-2B-Q4_K_M.gguf",
+   "ctx": 4096,
+   "n_predict": 2600,
+   "extra_args": [],
+   "cmd": "llama-cli -m models/Qwen3.5-2B-Q4_K_M.gguf -c 4096 -n 2600 -p List seven ways to inspect disk usage on macOS, then rank them by usefulness for finding large directories. Respond with a numbered list and no preamble. --temp 0 --no-warmup --simple-io -co off -st -v",
+   "ts": "2026-12-22T18:27:55",
+   "exit": 0,
+   "wall_s": 78.5,
+   "n_samples": 129,
+   "rss_max_mib": 1484.9,
+   "rss_p90_mib": 1484.6,
+   "rss_median_mib": 1483.4,
+   "rss_first_mib": 0.4,
+   "rss_last_mib": 1386.2,
+   "time_l_maxrss_mib": null,
+   "kv_cache_mib_log": [
+    0.0,
+    48.0,
+    48.0,
+    48.0
+   ],
+   "perf": {
+    "prompt eval time": {
+     "ms": 210.8,
+     "tokens": "39",
+     "tok_s": "185.01"
+    },
+    "eval time": {
+     "ms": 76368.02,
+     "tokens": "2600",
+     "tok_s": "34.03"
+    },
+    "total time": {
+     "ms": 76578.82,
+     "tokens": "2639",
+     "tok_s": null
+    }
+   },
+   "vm_before": {
+    "Pages free": 809172992,
+    "Pages active": 4608344064,
+    "Pages wired down": 2091220992,
+    "Pages occupied by compressor": 4531945472,
+    "Swapouts": 131072,
+    "sw": "total = 1024.00M  used = 0.12M  free = 1023.88M  (encrypted)"
+   },
+   "vm_after": {
+    "Pages free": 535461888,
+    "Pages active": 2541387776,
+    "Pages wired down": 6411206656,
+    "Pages occupied by compressor": 4793663488,
+    "Swapouts": 131072,
+    "sw": "total = 1024.00M  used = 0.12M  free = 1023.88M  (encrypted)"
+   },
+   "samples": [
+    [
+     0.01,
+     416
+    ],
+    [
+     0.66,
+     480608
+    ],
+    [
+     1.24,
+     1417616
+    ],
+    [
+     1.84,
+     1495680
+    ],
+    [
+     2.43,
+     1518800
+    ],
+    [
+     3.09,
+     1518784
+    ],
+    [
+     3.7,
+     1518640
+    ],
+    [
+     4.26,
+     1518576
+    ],
+    [
+     4.86,
+     1518464
+    ],
+    [
+     5.44,
+     1518400
+    ],
+    [
+     5.99,
+     1518432
+    ],
+    [
+     6.63,
+     1518480
+    ],
+    [
+     7.29,
+     1518496
+    ],
+    [
+     7.91,
+     1518512
+    ],
+    [
+     8.54,
+     1518528
+    ],
+    [
+     9.2,
+     1518560
+    ],
+    [
+     9.74,
+     1518576
+    ],
+    [
+     10.4,
+     1518608
+    ],
+    [
+     11.04,
+     1518624
+    ],
+    [
+     11.58,
+     1518624
+    ],
+    [
+     12.12,
+     1518640
+    ],
+    [
+     12.64,
+     1518656
+    ],
+    [
+     13.29,
+     1518688
+    ],
+    [
+     13.95,
+     1518704
+    ],
+    [
+     14.61,
+     1518736
+    ],
+    [
+     15.21,
+     1518752
+    ],
+    [
+     15.74,
+     1518768
+    ],
+    [
+     16.39,
+     1518800
+    ],
+    [
+     17.05,
+     1518816
+    ],
+    [
+     17.69,
+     1518832
+    ],
+    [
+     18.29,
+     1518832
+    ],
+    [
+     18.88,
+     1518864
+    ],
+    [
+     19.5,
+     1518880
+    ],
+    [
+     20.09,
+     1518880
+    ],
+    [
+     20.67,
+     1518880
+    ],
+    [
+     21.31,
+     1518912
+    ],
+    [
+     21.97,
+     1518928
+    ],
+    [
+     22.56,
+     1518944
+    ],
+    [
+     23.16,
+     1518960
+    ],
+    [
+     23.67,
+     1518960
+    ],
+    [
+     24.26,
+     1518976
+    ],
+    [
+     24.88,
+     1518976
+    ],
+    [
+     25.52,
+     1518976
+    ],
+    [
+     26.03,
+     1518992
+    ],
+    [
+     26.69,
+     1518992
+    ],
+    [
+     27.35,
+     1519024
+    ],
+    [
+     27.95,
+     1519040
+    ],
+    [
+     28.56,
+     1519056
+    ],
+    [
+     29.21,
+     1519056
+    ],
+    [
+     29.81,
+     1519072
+    ],
+    [
+     30.4,
+     1519072
+    ],
+    [
+     31.01,
+     1519104
+    ],
+    [
+     31.67,
+     1519120
+    ],
+    [
+     32.3,
+     1519120
+    ],
+    [
+     32.96,
+     1519168
+    ],
+    [
+     33.61,
+     1519168
+    ],
+    [
+     34.25,
+     1519184
+    ],
+    [
+     34.91,
+     1519184
+    ],
+    [
+     35.57,
+     1519200
+    ],
+    [
+     36.1,
+     1519200
+    ],
+    [
+     36.73,
+     1519216
+    ],
+    [
+     37.39,
+     1519232
+    ],
+    [
+     38.03,
+     1519280
+    ],
+    [
+     38.64,
+     1519280
+    ],
+    [
+     39.29,
+     1519280
+    ],
+    [
+     39.93,
+     1519296
+    ],
+    [
+     40.49,
+     1519296
+    ],
+    [
+     41.11,
+     1519312
+    ],
+    [
+     41.72,
+     1519312
+    ],
+    [
+     42.34,
+     1519312
+    ],
+    [
+     42.98,
+     1519376
+    ],
+    [
+     43.61,
+     1519408
+    ],
+    [
+     44.14,
+     1519408
+    ],
+    [
+     44.65,
+     1519424
+    ],
+    [
+     45.19,
+     1519872
+    ],
+    [
+     45.82,
+     1519888
+    ],
+    [
+     46.37,
+     1519920
+    ],
+    [
+     46.98,
+     1519920
+    ],
+    [
+     47.63,
+     1519936
+    ],
+    [
+     48.22,
+     1519952
+    ],
+    [
+     48.85,
+     1519952
+    ],
+    [
+     49.47,
+     1520000
+    ],
+    [
+     50.0,
+     1520016
+    ],
+    [
+     50.58,
+     1520016
+    ],
+    [
+     51.24,
+     1520048
+    ],
+    [
+     51.84,
+     1520080
+    ],
+    [
+     52.5,
+     1520080
+    ],
+    [
+     53.12,
+     1520112
+    ],
+    [
+     53.79,
+     1520176
+    ],
+    [
+     54.42,
+     1520192
+    ],
+    [
+     55.06,
+     1520192
+    ],
+    [
+     55.71,
+     1520224
+    ],
+    [
+     56.32,
+     1520240
+    ],
+    [
+     56.9,
+     1520320
+    ],
+    [
+     57.49,
+     1520320
+    ],
+    [
+     58.12,
+     1520480
+    ],
+    [
+     58.78,
+     1520496
+    ],
+    [
+     59.41,
+     1520496
+    ],
+    [
+     60.04,
+     1520496
+    ],
+    [
+     60.67,
+     1520496
+    ],
+    [
+     61.31,
+     1520496
+    ],
+    [
+     61.94,
+     1520496
+    ],
+    [
+     62.48,
+     1520496
+    ],
+    [
+     63.14,
+     1429280
+    ],
+    [
+     63.69,
+     1419408
+    ],
+    [
+     64.33,
+     1419360
+    ],
+    [
+     64.85,
+     1419392
+    ],
+    [
+     65.52,
+     1419392
+    ],
+    [
+     66.13,
+     1419424
+    ],
+    [
+     66.65,
+     1419424
+    ],
+    [
+     67.3,
+     1419440
+    ],
+    [
+     67.81,
+     1419440
+    ],
+    [
+     68.33,
+     1419456
+    ],
+    [
+     68.96,
+     1419456
+    ],
+    [
+     69.59,
+     1419312
+    ],
+    [
+     70.26,
+     1419328
+    ],
+    [
+     70.8,
+     1419328
+    ],
+    [
+     71.44,
+     1419328
+    ],
+    [
+     72.09,
+     1419328
+    ],
+    [
+     72.73,
+     1419328
+    ],
+    [
+     73.24,
+     1419328
+    ],
+    [
+     73.78,
+     1419328
+    ],
+    [
+     74.36,
+     1419328
+    ],
+    [
+     74.91,
+     1419328
+    ],
+    [
+     75.52,
+     1419488
+    ],
+    [
+     76.18,
+     1419488
+    ],
+    [
+     76.81,
+     1419488
+    ],
+    [
+     77.43,
+     1419488
+    ],
+    [
+     78.01,
+     1419488
+    ]
+   ],
+   "log": "/Users/mds/codex-engine/docs/20-implementation/research/data/R1-rss-gen-2B-4k.log",
+   "geo": {
+    "kv_buffer_mib": 48.0,
+    "metal_compute_mib": "56.02",
+    "cpu_compute_mib": "20.02",
+    "arch": "qwen35",
+    "n_layer": "24",
+    "block_count": "24",
+    "head_count": "8",
+    "head_count_kv": "2",
+    "key_length": "256",
+    "value_length": "256",
+    "full_attention_interval": "4",
+    "context_length": "262144",
+    "embedding_length": "2048",
+    "mtl_context_bytes": 70533120,
+    "mtl_compute_bytes": 58740800,
+    "host_model_bytes": 417177600,
+    "host_compute_bytes": 20996160
+   },
+   "cli_prompt_tps": 185.0,
+   "cli_gen_tps": 34.0
+  },
+  {
+   "tag": "gen-2B-8k",
+   "model": "Qwen3.5-2B-Q4_K_M.gguf",
+   "ctx": 8192,
+   "n_predict": 2600,
+   "extra_args": [],
+   "cmd": "llama-cli -m models/Qwen3.5-2B-Q4_K_M.gguf -c 8192 -n 2600 -p List seven ways to inspect disk usage on macOS, then rank them by usefulness for finding large directories. Respond with a numbered list and no preamble. --temp 0 --no-warmup --simple-io -co off -st -v",
+   "ts": "2026-12-22T18:29:32",
+   "exit": 0,
+   "wall_s": 96.7,
+   "n_samples": 159,
+   "rss_max_mib": 1550.6,
+   "rss_p90_mib": 1550.5,
+   "rss_median_mib": 1539.4,
+   "rss_first_mib": 0.4,
+   "rss_last_mib": 1470.4,
+   "time_l_maxrss_mib": null,
+   "kv_cache_mib_log": [
+    0.0,
+    96.0,
+    96.0,
+    96.0
+   ],
+   "perf": {
+    "prompt eval time": {
+     "ms": 231.28,
+     "tokens": "39",
+     "tok_s": "168.63"
+    },
+    "eval time": {
+     "ms": 95322.32,
+     "tokens": "2600",
+     "tok_s": "27.27"
+    },
+    "total time": {
+     "ms": 95553.6,
+     "tokens": "2639",
+     "tok_s": null
+    }
+   },
+   "vm_before": {
+    "Pages free": 4874731520,
+    "Pages active": 2652717056,
+    "Pages wired down": 1695842304,
+    "Pages occupied by compressor": 4791058432,
+    "Swapouts": 131072,
+    "sw": "total = 1024.00M  used = 0.12M  free = 1023.88M  (encrypted)"
+   },
+   "vm_after": {
+    "Pages free": 552452096,
+    "Pages active": 2748694528,
+    "Pages wired down": 6350389248,
+    "Pages occupied by compressor": 4626153472,
+    "Swapouts": 131072,
+    "sw": "total = 1024.00M  used = 0.12M  free = 1023.88M  (encrypted)"
+   },
+   "samples": [
+    [
+     0.01,
+     448
+    ],
+    [
+     0.65,
+     1556768
+    ],
+    [
+     1.26,
+     1587664
+    ],
+    [
+     1.79,
+     1587712
+    ],
+    [
+     2.3,
+     1587776
+    ],
+    [
+     2.87,
+     1587824
+    ],
+    [
+     3.41,
+     1587680
+    ],
+    [
+     4.0,
+     1587568
+    ],
+    [
+     4.64,
+     1587456
+    ],
+    [
+     5.22,
+     1587312
+    ],
+    [
+     5.82,
+     1587344
+    ],
+    [
+     6.34,
+     1587344
+    ],
+    [
+     6.98,
+     1587344
+    ],
+    [
+     7.63,
+     1587392
+    ],
+    [
+     8.27,
+     1587408
+    ],
+    [
+     8.81,
+     1587424
+    ],
+    [
+     9.42,
+     1587472
+    ],
+    [
+     10.03,
+     1587472
+    ],
+    [
+     10.57,
+     1587520
+    ],
+    [
+     11.22,
+     1587536
+    ],
+    [
+     11.76,
+     1587552
+    ],
+    [
+     12.39,
+     1587568
+    ],
+    [
+     13.01,
+     1587568
+    ],
+    [
+     13.6,
+     1587584
+    ],
+    [
+     14.24,
+     1587600
+    ],
+    [
+     14.9,
+     1587632
+    ],
+    [
+     15.56,
+     1587632
+    ],
+    [
+     16.21,
+     1587664
+    ],
+    [
+     16.79,
+     1587664
+    ],
+    [
+     17.42,
+     1587664
+    ],
+    [
+     18.05,
+     1587712
+    ],
+    [
+     18.72,
+     1587712
+    ],
+    [
+     19.23,
+     1587728
+    ],
+    [
+     19.87,
+     1587744
+    ],
+    [
+     20.45,
+     1587744
+    ],
+    [
+     21.12,
+     1587744
+    ],
+    [
+     21.77,
+     1587760
+    ],
+    [
+     22.42,
+     1587776
+    ],
+    [
+     22.96,
+     1587792
+    ],
+    [
+     23.58,
+     1587776
+    ],
+    [
+     24.22,
+     1587776
+    ],
+    [
+     24.87,
+     1587792
+    ],
+    [
+     25.39,
+     1587792
+    ],
+    [
+     25.93,
+     1587808
+    ],
+    [
+     26.59,
+     1587824
+    ],
+    [
+     27.18,
+     1587824
+    ],
+    [
+     27.81,
+     1587840
+    ],
+    [
+     28.44,
+     1578208
+    ],
+    [
+     29.09,
+     1576256
+    ],
+    [
+     29.63,
+     1576256
+    ],
+    [
+     30.29,
+     1576272
+    ],
+    [
+     30.95,
+     1576288
+    ],
+    [
+     31.47,
+     1576288
+    ],
+    [
+     32.14,
+     1576320
+    ],
+    [
+     32.72,
+     1576320
+    ],
+    [
+     33.38,
+     1576336
+    ],
+    [
+     34.04,
+     1576352
+    ],
+    [
+     34.61,
+     1576352
+    ],
+    [
+     35.18,
+     1576368
+    ],
+    [
+     35.72,
+     1576368
+    ],
+    [
+     36.25,
+     1576384
+    ],
+    [
+     36.88,
+     1576416
+    ],
+    [
+     37.51,
+     1576448
+    ],
+    [
+     38.06,
+     1576512
+    ],
+    [
+     38.69,
+     1576528
+    ],
+    [
+     39.35,
+     1576544
+    ],
+    [
+     39.91,
+     1576560
+    ],
+    [
+     40.52,
+     1576576
+    ],
+    [
+     41.18,
+     1576592
+    ],
+    [
+     41.8,
+     1576624
+    ],
+    [
+     42.46,
+     1576640
+    ],
+    [
+     43.12,
+     1576656
+    ],
+    [
+     43.76,
+     1576672
+    ],
+    [
+     44.42,
+     1576688
+    ],
+    [
+     45.05,
+     1576720
+    ],
+    [
+     45.65,
+     1576720
+    ],
+    [
+     46.18,
+     1576720
+    ],
+    [
+     46.82,
+     1576736
+    ],
+    [
+     47.45,
+     1576736
+    ],
+    [
+     48.04,
+     1576784
+    ],
+    [
+     48.68,
+     1576784
+    ],
+    [
+     49.28,
+     1576816
+    ],
+    [
+     49.91,
+     1576848
+    ],
+    [
+     50.46,
+     1576864
+    ],
+    [
+     51.12,
+     1576880
+    ],
+    [
+     51.73,
+     1576896
+    ],
+    [
+     52.35,
+     1576896
+    ],
+    [
+     53.01,
+     1576928
+    ],
+    [
+     53.66,
+     1575232
+    ],
+    [
+     54.28,
+     1575264
+    ],
+    [
+     54.86,
+     1575264
+    ],
+    [
+     55.47,
+     1575280
+    ],
+    [
+     56.11,
+     1575312
+    ],
+    [
+     56.75,
+     1575328
+    ],
+    [
+     57.42,
+     1575344
+    ],
+    [
+     58.05,
+     1575456
+    ],
+    [
+     58.7,
+     1503952
+    ],
+    [
+     59.22,
+     1503936
+    ],
+    [
+     59.81,
+     1503872
+    ],
+    [
+     60.45,
+     1503872
+    ],
+    [
+     60.97,
+     1503936
+    ],
+    [
+     61.6,
+     1504784
+    ],
+    [
+     62.11,
+     1504800
+    ],
+    [
+     62.76,
+     1504784
+    ],
+    [
+     63.35,
+     1504800
+    ],
+    [
+     63.88,
+     1504800
+    ],
+    [
+     64.54,
+     1504816
+    ],
+    [
+     65.14,
+     1504816
+    ],
+    [
+     65.8,
+     1504848
+    ],
+    [
+     66.36,
+     1504848
+    ],
+    [
+     66.97,
+     1504848
+    ],
+    [
+     67.55,
+     1504944
+    ],
+    [
+     68.13,
+     1504960
+    ],
+    [
+     68.76,
+     1504976
+    ],
+    [
+     69.41,
+     1504976
+    ],
+    [
+     70.07,
+     1504992
+    ],
+    [
+     70.66,
+     1505024
+    ],
+    [
+     71.27,
+     1505024
+    ],
+    [
+     71.82,
+     1505088
+    ],
+    [
+     72.45,
+     1505088
+    ],
+    [
+     73.07,
+     1505120
+    ],
+    [
+     73.63,
+     1505120
+    ],
+    [
+     74.26,
+     1505136
+    ],
+    [
+     74.92,
+     1505152
+    ],
+    [
+     75.57,
+     1505392
+    ],
+    [
+     76.21,
+     1505408
+    ],
+    [
+     76.72,
+     1505456
+    ],
+    [
+     77.3,
+     1505488
+    ],
+    [
+     77.81,
+     1505488
+    ],
+    [
+     78.47,
+     1505488
+    ],
+    [
+     79.12,
+     1505488
+    ],
+    [
+     79.68,
+     1505504
+    ],
+    [
+     80.33,
+     1505504
+    ],
+    [
+     80.95,
+     1505520
+    ],
+    [
+     81.53,
+     1505520
+    ],
+    [
+     82.2,
+     1505520
+    ],
+    [
+     82.84,
+     1505552
+    ],
+    [
+     83.5,
+     1505568
+    ],
+    [
+     84.16,
+     1505584
+    ],
+    [
+     84.76,
+     1505648
+    ],
+    [
+     85.38,
+     1505648
+    ],
+    [
+     86.02,
+     1505648
+    ],
+    [
+     86.63,
+     1505664
+    ],
+    [
+     87.28,
+     1505664
+    ],
+    [
+     87.92,
+     1505664
+    ],
+    [
+     88.55,
+     1505680
+    ],
+    [
+     89.21,
+     1505680
+    ],
+    [
+     89.75,
+     1505680
+    ],
+    [
+     90.27,
+     1505680
+    ],
+    [
+     90.87,
+     1505680
+    ],
+    [
+     91.52,
+     1505680
+    ],
+    [
+     92.17,
+     1505680
+    ],
+    [
+     92.79,
+     1505680
+    ],
+    [
+     93.32,
+     1505680
+    ],
+    [
+     93.85,
+     1505696
+    ],
+    [
+     94.38,
+     1505696
+    ],
+    [
+     94.96,
+     1505696
+    ],
+    [
+     95.49,
+     1505696
+    ],
+    [
+     96.12,
+     1505696
+    ]
+   ],
+   "log": "/Users/mds/codex-engine/docs/20-implementation/research/data/R1-rss-gen-2B-8k.log",
+   "geo": {
+    "kv_buffer_mib": 96.0,
+    "metal_compute_mib": "60.02",
+    "cpu_compute_mib": "24.02",
+    "arch": "qwen35",
+    "n_layer": "24",
+    "block_count": "24",
+    "head_count": "8",
+    "head_count_kv": "2",
+    "key_length": "256",
+    "value_length": "256",
+    "full_attention_interval": "4",
+    "context_length": "262144",
+    "embedding_length": "2048",
+    "mtl_context_bytes": 120864768,
+    "mtl_compute_bytes": 62935104,
+    "host_model_bytes": 417177600,
+    "host_compute_bytes": 25190464
+   },
+   "cli_prompt_tps": 168.6,
+   "cli_gen_tps": 27.3
+  },
+  {
+   "tag": "gen-2B-16k",
+   "model": "Qwen3.5-2B-Q4_K_M.gguf",
+   "ctx": 16384,
+   "n_predict": 2600,
+   "extra_args": [],
+   "cmd": "llama-cli -m models/Qwen3.5-2B-Q4_K_M.gguf -c 16384 -n 2600 -p List seven ways to inspect disk usage on macOS, then rank them by usefulness for finding large directories. Respond with a numbered list and no preamble. --temp 0 --no-warmup --simple-io -co off -st -v",
+   "ts": "2026-12-22T18:30:57",
+   "exit": 0,
+   "wall_s": 84.9,
+   "n_samples": 136,
+   "rss_max_mib": 1647.5,
+   "rss_p90_mib": 1647.4,
+   "rss_median_mib": 1646.3,
+   "rss_first_mib": 0.4,
+   "rss_last_mib": 1647.5,
+   "time_l_maxrss_mib": null,
+   "kv_cache_mib_log": [
+    0.0,
+    192.0,
+    192.0,
+    192.0
+   ],
+   "perf": {
+    "prompt eval time": {
+     "ms": 245.14,
+     "tokens": "39",
+     "tok_s": "159.09"
+    },
+    "eval time": {
+     "ms": 83394.31,
+     "tokens": "2600",
+     "tok_s": "31.17"
+    },
+    "total time": {
+     "ms": 83639.44,
+     "tokens": "2639",
+     "tok_s": null
+    }
+   },
+   "vm_before": {
+    "Pages free": 547569664,
+    "Pages active": 2725445632,
+    "Pages wired down": 6338609152,
+    "Pages occupied by compressor": 4624957440,
+    "Swapouts": 131072,
+    "sw": "total = 1024.00M  used = 0.12M  free = 1023.88M  (encrypted)"
+   },
+   "vm_after": {
+    "Pages free": 4908826624,
+    "Pages active": 2783772672,
+    "Pages wired down": 1607974912,
+    "Pages occupied by compressor": 4563599360,
+    "Swapouts": 131072,
+    "sw": "total = 1024.00M  used = 0.12M  free = 1023.88M  (encrypted)"
+   },
+   "samples": [
+    [
+     0.01,
+     368
+    ],
+    [
+     0.64,
+     1653472
+    ],
+    [
+     1.3,
+     1685504
+    ],
+    [
+     1.83,
+     1685504
+    ],
+    [
+     2.39,
+     1685584
+    ],
+    [
+     2.99,
+     1685504
+    ],
+    [
+     3.65,
+     1685376
+    ],
+    [
+     4.29,
+     1685232
+    ],
+    [
+     4.94,
+     1685120
+    ],
+    [
+     5.54,
+     1685040
+    ],
+    [
+     6.19,
+     1685040
+    ],
+    [
+     6.84,
+     1685104
+    ],
+    [
+     7.42,
+     1685120
+    ],
+    [
+     7.92,
+     1685120
+    ],
+    [
+     8.57,
+     1685136
+    ],
+    [
+     9.09,
+     1685152
+    ],
+    [
+     9.73,
+     1685248
+    ],
+    [
+     10.34,
+     1685280
+    ],
+    [
+     10.95,
+     1685280
+    ],
+    [
+     11.48,
+     1685312
+    ],
+    [
+     12.14,
+     1685328
+    ],
+    [
+     12.77,
+     1685328
+    ],
+    [
+     13.42,
+     1685328
+    ],
+    [
+     14.06,
+     1685344
+    ],
+    [
+     14.61,
+     1685344
+    ],
+    [
+     15.24,
+     1685360
+    ],
+    [
+     15.75,
+     1685376
+    ],
+    [
+     16.38,
+     1685392
+    ],
+    [
+     17.01,
+     1685392
+    ],
+    [
+     17.6,
+     1685408
+    ],
+    [
+     18.2,
+     1685424
+    ],
+    [
+     18.85,
+     1685424
+    ],
+    [
+     19.46,
+     1685424
+    ],
+    [
+     20.07,
+     1685440
+    ],
+    [
+     20.69,
+     1685440
+    ],
+    [
+     21.21,
+     1685456
+    ],
+    [
+     21.86,
+     1685504
+    ],
+    [
+     22.52,
+     1685504
+    ],
+    [
+     23.18,
+     1685504
+    ],
+    [
+     23.81,
+     1685520
+    ],
+    [
+     24.33,
+     1685536
+    ],
+    [
+     24.99,
+     1685536
+    ],
+    [
+     25.65,
+     1685536
+    ],
+    [
+     26.25,
+     1685552
+    ],
+    [
+     26.91,
+     1685568
+    ],
+    [
+     27.49,
+     1685568
+    ],
+    [
+     28.12,
+     1685568
+    ],
+    [
+     28.73,
+     1685568
+    ],
+    [
+     29.35,
+     1685584
+    ],
+    [
+     29.97,
+     1685600
+    ],
+    [
+     30.61,
+     1685664
+    ],
+    [
+     31.26,
+     1685680
+    ],
+    [
+     31.88,
+     1685680
+    ],
+    [
+     32.43,
+     1685680
+    ],
+    [
+     33.09,
+     1685696
+    ],
+    [
+     33.63,
+     1685696
+    ],
+    [
+     34.25,
+     1685696
+    ],
+    [
+     34.89,
+     1685712
+    ],
+    [
+     35.54,
+     1685712
+    ],
+    [
+     36.14,
+     1685728
+    ],
+    [
+     36.65,
+     1685728
+    ],
+    [
+     37.21,
+     1685776
+    ],
+    [
+     37.76,
+     1685776
+    ],
+    [
+     38.42,
+     1685776
+    ],
+    [
+     39.06,
+     1685776
+    ],
+    [
+     39.72,
+     1685792
+    ],
+    [
+     40.37,
+     1685792
+    ],
+    [
+     41.01,
+     1685792
+    ],
+    [
+     41.66,
+     1685808
+    ],
+    [
+     42.28,
+     1685824
+    ],
+    [
+     42.91,
+     1685824
+    ],
+    [
+     43.45,
+     1685840
+    ],
+    [
+     44.03,
+     1685856
+    ],
+    [
+     44.69,
+     1685856
+    ],
+    [
+     45.32,
+     1685856
+    ],
+    [
+     45.98,
+     1685872
+    ],
+    [
+     46.63,
+     1685872
+    ],
+    [
+     47.28,
+     1685888
+    ],
+    [
+     47.94,
+     1685904
+    ],
+    [
+     48.6,
+     1685904
+    ],
+    [
+     49.26,
+     1685968
+    ],
+    [
+     49.9,
+     1685968
+    ],
+    [
+     50.56,
+     1685968
+    ],
+    [
+     51.22,
+     1685984
+    ],
+    [
+     51.88,
+     1685984
+    ],
+    [
+     52.54,
+     1686000
+    ],
+    [
+     53.15,
+     1686000
+    ],
+    [
+     53.74,
+     1686000
+    ],
+    [
+     54.39,
+     1686032
+    ],
+    [
+     55.05,
+     1686112
+    ],
+    [
+     55.71,
+     1686112
+    ],
+    [
+     56.37,
+     1686112
+    ],
+    [
+     57.03,
+     1686528
+    ],
+    [
+     57.69,
+     1686544
+    ],
+    [
+     58.35,
+     1686576
+    ],
+    [
+     58.98,
+     1686592
+    ],
+    [
+     59.64,
+     1686592
+    ],
+    [
+     60.29,
+     1686592
+    ],
+    [
+     60.89,
+     1686608
+    ],
+    [
+     61.55,
+     1686624
+    ],
+    [
+     62.21,
+     1686640
+    ],
+    [
+     62.86,
+     1686656
+    ],
+    [
+     63.51,
+     1686672
+    ],
+    [
+     64.16,
+     1686672
+    ],
+    [
+     64.82,
+     1686704
+    ],
+    [
+     65.42,
+     1686768
+    ],
+    [
+     66.06,
+     1686784
+    ],
+    [
+     66.69,
+     1686784
+    ],
+    [
+     67.28,
+     1686816
+    ],
+    [
+     67.84,
+     1686832
+    ],
+    [
+     68.49,
+     1686896
+    ],
+    [
+     69.13,
+     1686912
+    ],
+    [
+     69.77,
+     1686928
+    ],
+    [
+     70.43,
+     1686928
+    ],
+    [
+     70.96,
+     1686928
+    ],
+    [
+     71.49,
+     1686928
+    ],
+    [
+     72.15,
+     1686928
+    ],
+    [
+     72.72,
+     1686944
+    ],
+    [
+     73.34,
+     1686944
+    ],
+    [
+     74.0,
+     1686944
+    ],
+    [
+     74.53,
+     1686944
+    ],
+    [
+     75.16,
+     1686944
+    ],
+    [
+     75.82,
+     1686944
+    ],
+    [
+     76.46,
+     1686992
+    ],
+    [
+     77.05,
+     1687008
+    ],
+    [
+     77.71,
+     1687008
+    ],
+    [
+     78.36,
+     1687008
+    ],
+    [
+     79.02,
+     1687008
+    ],
+    [
+     79.68,
+     1687008
+    ],
+    [
+     80.34,
+     1687008
+    ],
+    [
+     80.99,
+     1687024
+    ],
+    [
+     81.65,
+     1687024
+    ],
+    [
+     82.31,
+     1687024
+    ],
+    [
+     82.95,
+     1687024
+    ],
+    [
+     83.59,
+     1687024
+    ],
+    [
+     84.24,
+     1687040
+    ]
+   ],
+   "log": "/Users/mds/codex-engine/docs/20-implementation/research/data/R1-rss-gen-2B-16k.log",
+   "geo": {
+    "kv_buffer_mib": 192.0,
+    "metal_compute_mib": "68.02",
+    "cpu_compute_mib": "32.02",
+    "arch": "qwen35",
+    "n_layer": "24",
+    "block_count": "24",
+    "head_count": "8",
+    "head_count_kv": "2",
+    "key_length": "256",
+    "value_length": "256",
+    "full_attention_interval": "4",
+    "context_length": "262144",
+    "embedding_length": "2048",
+    "mtl_context_bytes": 221528064,
+    "mtl_compute_bytes": 71323712,
+    "host_model_bytes": 417177600,
+    "host_compute_bytes": 33579072
+   },
+   "cli_prompt_tps": 159.1,
+   "cli_gen_tps": 31.2
+  },
+  {
+   "tag": "gen-4B-4k",
+   "model": "Qwen3.5-4B-Q4_K_M.gguf",
+   "ctx": 4096,
+   "n_predict": 1300,
+   "extra_args": [],
+   "cmd": "llama-cli -m models/Qwen3.5-4B-Q4_K_M.gguf -c 4096 -n 1300 -p List seven ways to inspect disk usage on macOS, then rank them by usefulness for finding large directories. Respond with a numbered list and no preamble. --temp 0 --no-warmup --simple-io -co off -st -v",
+   "ts": "2026-12-22T18:32:10",
+   "exit": 0,
+   "wall_s": 73.4,
+   "n_samples": 117,
+   "rss_max_mib": 3000.1,
+   "rss_p90_mib": 2999.9,
+   "rss_median_mib": 2999.5,
+   "rss_first_mib": 0.3,
+   "rss_last_mib": 3000.1,
+   "time_l_maxrss_mib": null,
+   "kv_cache_mib_log": [
+    0.0,
+    128.0,
+    128.0,
+    128.0
+   ],
+   "perf": {
+    "prompt eval time": {
+     "ms": 415.62,
+     "tokens": "39",
+     "tok_s": "93.84"
+    },
+    "eval time": {
+     "ms": 69968.2,
+     "tokens": "1300",
+     "tok_s": "18.57"
+    },
+    "total time": {
+     "ms": 70383.82,
+     "tokens": "1339",
+     "tok_s": null
+    }
+   },
+   "vm_before": {
+    "Pages free": 4881547264,
+    "Pages active": 2795225088,
+    "Pages wired down": 1607712768,
+    "Pages occupied by compressor": 4563369984,
+    "Swapouts": 131072,
+    "sw": "total = 1024.00M  used = 0.12M  free = 1023.88M  (encrypted)"
+   },
+   "vm_after": {
+    "Pages free": 1714929664,
+    "Pages active": 3806789632,
+    "Pages wired down": 1622081536,
+    "Pages occupied by compressor": 4512923648,
+    "Swapouts": 131072,
+    "sw": "total = 1024.00M  used = 0.12M  free = 1023.88M  (encrypted)"
+   },
+   "samples": [
+    [
+     0.0,
+     320
+    ],
+    [
+     0.63,
+     509664
+    ],
+    [
+     1.29,
+     1517760
+    ],
+    [
+     1.91,
+     2412608
+    ],
+    [
+     2.57,
+     3016768
+    ],
+    [
+     3.23,
+     3071456
+    ],
+    [
+     3.89,
+     3071296
+    ],
+    [
+     4.55,
+     3071216
+    ],
+    [
+     5.22,
+     3071088
+    ],
+    [
+     5.87,
+     3071136
+    ],
+    [
+     6.53,
+     3071136
+    ],
+    [
+     7.19,
+     3071136
+    ],
+    [
+     7.8,
+     3071152
+    ],
+    [
+     8.45,
+     3071168
+    ],
+    [
+     9.11,
+     3071184
+    ],
+    [
+     9.77,
+     3071184
+    ],
+    [
+     10.4,
+     3071200
+    ],
+    [
+     11.06,
+     3071216
+    ],
+    [
+     11.67,
+     3071184
+    ],
+    [
+     12.3,
+     3071184
+    ],
+    [
+     12.93,
+     3071216
+    ],
+    [
+     13.59,
+     3071232
+    ],
+    [
+     14.25,
+     3071232
+    ],
+    [
+     14.91,
+     3071232
+    ],
+    [
+     15.56,
+     3071232
+    ],
+    [
+     16.2,
+     3071248
+    ],
+    [
+     16.75,
+     3071264
+    ],
+    [
+     17.41,
+     3071264
+    ],
+    [
+     18.07,
+     3071264
+    ],
+    [
+     18.67,
+     3071264
+    ],
+    [
+     19.33,
+     3071264
+    ],
+    [
+     19.96,
+     3071280
+    ],
+    [
+     20.62,
+     3071296
+    ],
+    [
+     21.28,
+     3071296
+    ],
+    [
+     21.83,
+     3071328
+    ],
+    [
+     22.48,
+     3071328
+    ],
+    [
+     23.1,
+     3071344
+    ],
+    [
+     23.75,
+     3071360
+    ],
+    [
+     24.34,
+     3071360
+    ],
+    [
+     25.01,
+     3071360
+    ],
+    [
+     25.64,
+     3071360
+    ],
+    [
+     26.16,
+     3071392
+    ],
+    [
+     26.73,
+     3071408
+    ],
+    [
+     27.38,
+     3071408
+    ],
+    [
+     28.04,
+     3071408
+    ],
+    [
+     28.7,
+     3071408
+    ],
+    [
+     29.36,
+     3071424
+    ],
+    [
+     30.01,
+     3071456
+    ],
+    [
+     30.62,
+     3071456
+    ],
+    [
+     31.28,
+     3071504
+    ],
+    [
+     31.92,
+     3071504
+    ],
+    [
+     32.53,
+     3071504
+    ],
+    [
+     33.14,
+     3071520
+    ],
+    [
+     33.65,
+     3071520
+    ],
+    [
+     34.26,
+     3071520
+    ],
+    [
+     34.76,
+     3071520
+    ],
+    [
+     35.42,
+     3071520
+    ],
+    [
+     35.95,
+     3071520
+    ],
+    [
+     36.6,
+     3071520
+    ],
+    [
+     37.25,
+     3071520
+    ],
+    [
+     37.91,
+     3071520
+    ],
+    [
+     38.51,
+     3071520
+    ],
+    [
+     39.15,
+     3071536
+    ],
+    [
+     39.78,
+     3071552
+    ],
+    [
+     40.42,
+     3071552
+    ],
+    [
+     41.07,
+     3071552
+    ],
+    [
+     41.72,
+     3071552
+    ],
+    [
+     42.38,
+     3071552
+    ],
+    [
+     42.95,
+     3071584
+    ],
+    [
+     43.6,
+     3071584
+    ],
+    [
+     44.23,
+     3071584
+    ],
+    [
+     44.83,
+     3071600
+    ],
+    [
+     45.48,
+     3071600
+    ],
+    [
+     46.13,
+     3071600
+    ],
+    [
+     46.78,
+     3071616
+    ],
+    [
+     47.39,
+     3071616
+    ],
+    [
+     48.05,
+     3071616
+    ],
+    [
+     48.65,
+     3071632
+    ],
+    [
+     49.26,
+     3071632
+    ],
+    [
+     49.9,
+     3071632
+    ],
+    [
+     50.56,
+     3071648
+    ],
+    [
+     51.21,
+     3071664
+    ],
+    [
+     51.85,
+     3071664
+    ],
+    [
+     52.47,
+     3071680
+    ],
+    [
+     53.09,
+     3071680
+    ],
+    [
+     53.68,
+     3071680
+    ],
+    [
+     54.31,
+     3071712
+    ],
+    [
+     54.82,
+     3071728
+    ],
+    [
+     55.43,
+     3071728
+    ],
+    [
+     56.09,
+     3071760
+    ],
+    [
+     56.76,
+     3071760
+    ],
+    [
+     57.41,
+     3071776
+    ],
+    [
+     58.01,
+     3071776
+    ],
+    [
+     58.55,
+     3071792
+    ],
+    [
+     59.09,
+     3071808
+    ],
+    [
+     59.75,
+     3071840
+    ],
+    [
+     60.34,
+     3071840
+    ],
+    [
+     60.92,
+     3071872
+    ],
+    [
+     61.57,
+     3071872
+    ],
+    [
+     62.11,
+     3071872
+    ],
+    [
+     62.77,
+     3071904
+    ],
+    [
+     63.3,
+     3071904
+    ],
+    [
+     63.96,
+     3071904
+    ],
+    [
+     64.61,
+     3071936
+    ],
+    [
+     65.22,
+     3071936
+    ],
+    [
+     65.87,
+     3071936
+    ],
+    [
+     66.42,
+     3072000
+    ],
+    [
+     67.08,
+     3072000
+    ],
+    [
+     67.73,
+     3072016
+    ],
+    [
+     68.25,
+     3072032
+    ],
+    [
+     68.91,
+     3072032
+    ],
+    [
+     69.5,
+     3072032
+    ],
+    [
+     70.15,
+     3072064
+    ],
+    [
+     70.79,
+     3072064
+    ],
+    [
+     71.44,
+     3072080
+    ],
+    [
+     72.05,
+     3072080
+    ],
+    [
+     72.7,
+     3072080
+    ]
+   ],
+   "log": "/Users/mds/codex-engine/docs/20-implementation/research/data/R1-rss-gen-4B-4k.log",
+   "geo": {
+    "kv_buffer_mib": 128.0,
+    "metal_compute_mib": "83.02",
+    "cpu_compute_mib": "24.02",
+    "arch": "qwen35",
+    "n_layer": "32",
+    "block_count": "32",
+    "head_count": "16",
+    "head_count_kv": "4",
+    "key_length": "256",
+    "value_length": "256",
+    "full_attention_interval": "4",
+    "context_length": "262144",
+    "embedding_length": "2560",
+    "mtl_context_bytes": 186908672,
+    "mtl_compute_bytes": 87052352,
+    "host_model_bytes": 521472000,
+    "host_compute_bytes": 25190464
+   },
+   "cli_prompt_tps": 93.8,
+   "cli_gen_tps": 18.6
+  },
+  {
+   "tag": "gen-4B-8k",
+   "model": "Qwen3.5-4B-Q4_K_M.gguf",
+   "ctx": 8192,
+   "n_predict": 1300,
+   "extra_args": [],
+   "cmd": "llama-cli -m models/Qwen3.5-4B-Q4_K_M.gguf -c 8192 -n 1300 -p List seven ways to inspect disk usage on macOS, then rank them by usefulness for finding large directories. Respond with a numbered list and no preamble. --temp 0 --no-warmup --simple-io -co off -st -v",
+   "ts": "2026-12-22T18:33:22",
+   "exit": 0,
+   "wall_s": 71.7,
+   "n_samples": 120,
+   "rss_max_mib": 3170.5,
+   "rss_p90_mib": 3170.4,
+   "rss_median_mib": 3169.6,
+   "rss_first_mib": 0.4,
+   "rss_last_mib": 3170.5,
+   "time_l_maxrss_mib": null,
+   "kv_cache_mib_log": [
+    0.0,
+    256.0,
+    256.0,
+    256.0
+   ],
+   "perf": {
+    "prompt eval time": {
+     "ms": 408.12,
+     "tokens": "39",
+     "tok_s": "95.56"
+    },
+    "eval time": {
+     "ms": 70138.9,
+     "tokens": "1300",
+     "tok_s": "18.52"
+    },
+    "total time": {
+     "ms": 70547.02,
+     "tokens": "1339",
+     "tok_s": null
+    }
+   },
+   "vm_before": {
+    "Pages free": 1714880512,
+    "Pages active": 3802726400,
+    "Pages wired down": 1633861632,
+    "Pages occupied by compressor": 4512907264,
+    "Swapouts": 131072,
+    "sw": "total = 1024.00M  used = 0.12M  free = 1023.88M  (encrypted)"
+   },
+   "vm_after": {
+    "Pages free": 840073216,
+    "Pages active": 4422090752,
+    "Pages wired down": 1617494016,
+    "Pages occupied by compressor": 4375101440,
+    "Swapouts": 131072,
+    "sw": "total = 1024.00M  used = 0.12M  free = 1023.88M  (encrypted)"
+   },
+   "samples": [
+    [
+     0.0,
+     400
+    ],
+    [
+     0.66,
+     3187808
+    ],
+    [
+     1.32,
+     3242480
+    ],
+    [
+     1.98,
+     3245600
+    ],
+    [
+     2.61,
+     3245616
+    ],
+    [
+     3.27,
+     3245552
+    ],
+    [
+     3.86,
+     3245440
+    ],
+    [
+     4.53,
+     3245344
+    ],
+    [
+     5.18,
+     3245216
+    ],
+    [
+     5.84,
+     3245216
+    ],
+    [
+     6.37,
+     3245232
+    ],
+    [
+     7.03,
+     3245232
+    ],
+    [
+     7.68,
+     3245232
+    ],
+    [
+     8.33,
+     3245216
+    ],
+    [
+     8.97,
+     3245232
+    ],
+    [
+     9.62,
+     3245232
+    ],
+    [
+     10.22,
+     3245232
+    ],
+    [
+     10.87,
+     3245248
+    ],
+    [
+     11.52,
+     3245280
+    ],
+    [
+     12.14,
+     3245280
+    ],
+    [
+     12.68,
+     3245280
+    ],
+    [
+     13.29,
+     3245280
+    ],
+    [
+     13.91,
+     3245280
+    ],
+    [
+     14.56,
+     3245312
+    ],
+    [
+     15.19,
+     3245328
+    ],
+    [
+     15.74,
+     3245328
+    ],
+    [
+     16.25,
+     3245328
+    ],
+    [
+     16.9,
+     3245328
+    ],
+    [
+     17.45,
+     3245344
+    ],
+    [
+     18.11,
+     3245344
+    ],
+    [
+     18.73,
+     3245360
+    ],
+    [
+     19.3,
+     3245360
+    ],
+    [
+     19.94,
+     3245360
+    ],
+    [
+     20.51,
+     3245360
+    ],
+    [
+     21.02,
+     3245376
+    ],
+    [
+     21.63,
+     3245392
+    ],
+    [
+     22.17,
+     3245392
+    ],
+    [
+     22.8,
+     3245392
+    ],
+    [
+     23.42,
+     3245408
+    ],
+    [
+     24.03,
+     3245440
+    ],
+    [
+     24.54,
+     3245456
+    ],
+    [
+     25.15,
+     3245456
+    ],
+    [
+     25.82,
+     3245456
+    ],
+    [
+     26.45,
+     3245456
+    ],
+    [
+     27.09,
+     3245488
+    ],
+    [
+     27.74,
+     3245488
+    ],
+    [
+     28.25,
+     3245488
+    ],
+    [
+     28.85,
+     3245488
+    ],
+    [
+     29.46,
+     3245520
+    ],
+    [
+     30.11,
+     3245536
+    ],
+    [
+     30.72,
+     3245552
+    ],
+    [
+     31.34,
+     3245552
+    ],
+    [
+     31.99,
+     3245552
+    ],
+    [
+     32.56,
+     3245552
+    ],
+    [
+     33.09,
+     3245552
+    ],
+    [
+     33.62,
+     3245552
+    ],
+    [
+     34.15,
+     3245552
+    ],
+    [
+     34.79,
+     3245552
+    ],
+    [
+     35.3,
+     3245568
+    ],
+    [
+     35.92,
+     3245632
+    ],
+    [
+     36.47,
+     3245632
+    ],
+    [
+     37.1,
+     3245632
+    ],
+    [
+     37.62,
+     3245632
+    ],
+    [
+     38.15,
+     3245632
+    ],
+    [
+     38.75,
+     3245632
+    ],
+    [
+     39.36,
+     3245648
+    ],
+    [
+     39.97,
+     3245648
+    ],
+    [
+     40.57,
+     3245648
+    ],
+    [
+     41.09,
+     3245680
+    ],
+    [
+     41.69,
+     3245712
+    ],
+    [
+     42.21,
+     3245712
+    ],
+    [
+     42.79,
+     3245712
+    ],
+    [
+     43.41,
+     3245728
+    ],
+    [
+     44.05,
+     3245728
+    ],
+    [
+     44.67,
+     3245744
+    ],
+    [
+     45.27,
+     3246144
+    ],
+    [
+     45.78,
+     3246160
+    ],
+    [
+     46.42,
+     3246160
+    ],
+    [
+     47.06,
+     3246160
+    ],
+    [
+     47.67,
+     3246192
+    ],
+    [
+     48.29,
+     3246192
+    ],
+    [
+     48.9,
+     3246192
+    ],
+    [
+     49.4,
+     3246208
+    ],
+    [
+     50.02,
+     3246208
+    ],
+    [
+     50.63,
+     3246208
+    ],
+    [
+     51.23,
+     3246240
+    ],
+    [
+     51.85,
+     3246240
+    ],
+    [
+     52.51,
+     3246256
+    ],
+    [
+     53.06,
+     3246272
+    ],
+    [
+     53.57,
+     3246288
+    ],
+    [
+     54.1,
+     3246288
+    ],
+    [
+     54.72,
+     3246336
+    ],
+    [
+     55.36,
+     3246272
+    ],
+    [
+     55.97,
+     3246288
+    ],
+    [
+     56.48,
+     3246304
+    ],
+    [
+     57.04,
+     3246320
+    ],
+    [
+     57.63,
+     3246320
+    ],
+    [
+     58.22,
+     3246352
+    ],
+    [
+     58.79,
+     3246352
+    ],
+    [
+     59.31,
+     3246352
+    ],
+    [
+     59.87,
+     3246368
+    ],
+    [
+     60.49,
+     3246368
+    ],
+    [
+     61.09,
+     3246368
+    ],
+    [
+     61.6,
+     3246416
+    ],
+    [
+     62.16,
+     3246416
+    ],
+    [
+     62.79,
+     3246416
+    ],
+    [
+     63.44,
+     3246432
+    ],
+    [
+     64.09,
+     3246432
+    ],
+    [
+     64.73,
+     3246480
+    ],
+    [
+     65.34,
+     3246496
+    ],
+    [
+     65.94,
+     3246496
+    ],
+    [
+     66.57,
+     3246512
+    ],
+    [
+     67.1,
+     3246528
+    ],
+    [
+     67.63,
+     3246528
+    ],
+    [
+     68.28,
+     3246544
+    ],
+    [
+     68.81,
+     3246624
+    ],
+    [
+     69.39,
+     3246624
+    ],
+    [
+     69.98,
+     3246624
+    ],
+    [
+     70.59,
+     3246640
+    ],
+    [
+     71.12,
+     3246640
+    ]
+   ],
+   "log": "/Users/mds/codex-engine/docs/20-implementation/research/data/R1-rss-gen-4B-8k.log",
+   "geo": {
+    "kv_buffer_mib": 256.0,
+    "metal_compute_mib": "87.02",
+    "cpu_compute_mib": "28.02",
+    "arch": "qwen35",
+    "n_layer": "32",
+    "block_count": "32",
+    "head_count": "16",
+    "head_count_kv": "4",
+    "key_length": "256",
+    "value_length": "256",
+    "full_attention_interval": "4",
+    "context_length": "262144",
+    "embedding_length": "2560",
+    "mtl_context_bytes": 321126400,
+    "mtl_compute_bytes": 91246656,
+    "host_model_bytes": 521472000,
+    "host_compute_bytes": 29384768
+   },
+   "cli_prompt_tps": 95.6,
+   "cli_gen_tps": 18.5
+  },
+  {
+   "tag": "gen-4B-16k",
+   "model": "Qwen3.5-4B-Q4_K_M.gguf",
+   "ctx": 16384,
+   "n_predict": 1300,
+   "extra_args": [],
+   "cmd": "llama-cli -m models/Qwen3.5-4B-Q4_K_M.gguf -c 16384 -n 1300 -p List seven ways to inspect disk usage on macOS, then rank them by usefulness for finding large directories. Respond with a numbered list and no preamble. --temp 0 --no-warmup --simple-io -co off -st -v",
+   "ts": "2026-12-22T18:34:36",
+   "exit": 0,
+   "wall_s": 73.0,
+   "n_samples": 121,
+   "rss_max_mib": 3428.3,
+   "rss_p90_mib": 3428.2,
+   "rss_median_mib": 3427.2,
+   "rss_first_mib": 0.3,
+   "rss_last_mib": 3428.3,
+   "time_l_maxrss_mib": null,
+   "kv_cache_mib_log": [
+    0.0,
+    512.0,
+    512.0,
+    512.0
+   ],
+   "perf": {
+    "prompt eval time": {
+     "ms": 392.65,
+     "tokens": "39",
+     "tok_s": "99.32"
+    },
+    "eval time": {
+     "ms": 71396.28,
+     "tokens": "1300",
+     "tok_s": "18.19"
+    },
+    "total time": {
+     "ms": 71788.94,
+     "tokens": "1339",
+     "tok_s": null
+    }
+   },
+   "vm_before": {
+    "Pages free": 821575680,
+    "Pages active": 4422090752,
+    "Pages wired down": 1617510400,
+    "Pages occupied by compressor": 4375101440,
+    "Swapouts": 131072,
+    "sw": "total = 1024.00M  used = 0.12M  free = 1023.88M  (encrypted)"
+   },
+   "vm_after": {
+    "Pages free": 1204256768,
+    "Pages active": 4646944768,
+    "Pages wired down": 1806893056,
+    "Pages occupied by compressor": 4341432320,
+    "Swapouts": 131072,
+    "sw": "total = 1024.00M  used = 0.12M  free = 1023.88M  (encrypted)"
+   },
+   "samples": [
+    [
+     0.01,
+     336
+    ],
+    [
+     0.65,
+     2854144
+    ],
+    [
+     1.25,
+     3505968
+    ],
+    [
+     1.86,
+     3509120
+    ],
+    [
+     2.49,
+     3509152
+    ],
+    [
+     3.12,
+     3509104
+    ],
+    [
+     3.77,
+     3508960
+    ],
+    [
+     4.38,
+     3508848
+    ],
+    [
+     4.96,
+     3508720
+    ],
+    [
+     5.57,
+     3508672
+    ],
+    [
+     6.2,
+     3508688
+    ],
+    [
+     6.83,
+     3508768
+    ],
+    [
+     7.36,
+     3508768
+    ],
+    [
+     7.93,
+     3508784
+    ],
+    [
+     8.56,
+     3508832
+    ],
+    [
+     9.2,
+     3508832
+    ],
+    [
+     9.79,
+     3508848
+    ],
+    [
+     10.39,
+     3508848
+    ],
+    [
+     11.03,
+     3508848
+    ],
+    [
+     11.62,
+     3508864
+    ],
+    [
+     12.27,
+     3508880
+    ],
+    [
+     12.87,
+     3508880
+    ],
+    [
+     13.38,
+     3508896
+    ],
+    [
+     14.03,
+     3508912
+    ],
+    [
+     14.68,
+     3508912
+    ],
+    [
+     15.32,
+     3508912
+    ],
+    [
+     15.9,
+     3508912
+    ],
+    [
+     16.52,
+     3508912
+    ],
+    [
+     17.02,
+     3508944
+    ],
+    [
+     17.53,
+     3508944
+    ],
+    [
+     18.17,
+     3508944
+    ],
+    [
+     18.78,
+     3508944
+    ],
+    [
+     19.37,
+     3508960
+    ],
+    [
+     20.0,
+     3508976
+    ],
+    [
+     20.54,
+     3508960
+    ],
+    [
+     21.15,
+     3508976
+    ],
+    [
+     21.72,
+     3508992
+    ],
+    [
+     22.24,
+     3508992
+    ],
+    [
+     22.85,
+     3508992
+    ],
+    [
+     23.4,
+     3508992
+    ],
+    [
+     24.0,
+     3509216
+    ],
+    [
+     24.59,
+     3509232
+    ],
+    [
+     25.1,
+     3509248
+    ],
+    [
+     25.75,
+     3509248
+    ],
+    [
+     26.28,
+     3509248
+    ],
+    [
+     26.92,
+     3509280
+    ],
+    [
+     27.55,
+     3509280
+    ],
+    [
+     28.2,
+     3509296
+    ],
+    [
+     28.72,
+     3509312
+    ],
+    [
+     29.37,
+     3509360
+    ],
+    [
+     29.93,
+     3509392
+    ],
+    [
+     30.56,
+     3509408
+    ],
+    [
+     31.15,
+     3509424
+    ],
+    [
+     31.78,
+     3509440
+    ],
+    [
+     32.4,
+     3509440
+    ],
+    [
+     33.06,
+     3509440
+    ],
+    [
+     33.72,
+     3509456
+    ],
+    [
+     34.37,
+     3509472
+    ],
+    [
+     34.93,
+     3509472
+    ],
+    [
+     35.47,
+     3509488
+    ],
+    [
+     36.07,
+     3509488
+    ],
+    [
+     36.71,
+     3509488
+    ],
+    [
+     37.35,
+     3509504
+    ],
+    [
+     37.89,
+     3509504
+    ],
+    [
+     38.56,
+     3509504
+    ],
+    [
+     39.18,
+     3509520
+    ],
+    [
+     39.78,
+     3509536
+    ],
+    [
+     40.39,
+     3509536
+    ],
+    [
+     41.03,
+     3509552
+    ],
+    [
+     41.69,
+     3509568
+    ],
+    [
+     42.32,
+     3509584
+    ],
+    [
+     42.93,
+     3509584
+    ],
+    [
+     43.5,
+     3509584
+    ],
+    [
+     44.07,
+     3509616
+    ],
+    [
+     44.69,
+     3509616
+    ],
+    [
+     45.21,
+     3509632
+    ],
+    [
+     45.79,
+     3510032
+    ],
+    [
+     46.32,
+     3510048
+    ],
+    [
+     46.88,
+     3510064
+    ],
+    [
+     47.51,
+     3510064
+    ],
+    [
+     48.02,
+     3510080
+    ],
+    [
+     48.68,
+     3510080
+    ],
+    [
+     49.25,
+     3510096
+    ],
+    [
+     49.89,
+     3510128
+    ],
+    [
+     50.52,
+     3510144
+    ],
+    [
+     51.08,
+     3510160
+    ],
+    [
+     51.69,
+     3510160
+    ],
+    [
+     52.35,
+     3510160
+    ],
+    [
+     52.99,
+     3510176
+    ],
+    [
+     53.52,
+     3510208
+    ],
+    [
+     54.07,
+     3510224
+    ],
+    [
+     54.68,
+     3510240
+    ],
+    [
+     55.34,
+     3510240
+    ],
+    [
+     55.99,
+     3510240
+    ],
+    [
+     56.54,
+     3510256
+    ],
+    [
+     57.19,
+     3510272
+    ],
+    [
+     57.81,
+     3510272
+    ],
+    [
+     58.45,
+     3510288
+    ],
+    [
+     59.1,
+     3510304
+    ],
+    [
+     59.65,
+     3510320
+    ],
+    [
+     60.26,
+     3510336
+    ],
+    [
+     60.77,
+     3510336
+    ],
+    [
+     61.41,
+     3510336
+    ],
+    [
+     61.99,
+     3510352
+    ],
+    [
+     62.61,
+     3510352
+    ],
+    [
+     63.27,
+     3510368
+    ],
+    [
+     63.91,
+     3510416
+    ],
+    [
+     64.45,
+     3510416
+    ],
+    [
+     65.04,
+     3510416
+    ],
+    [
+     65.65,
+     3510480
+    ],
+    [
+     66.28,
+     3510480
+    ],
+    [
+     66.93,
+     3510480
+    ],
+    [
+     67.5,
+     3510496
+    ],
+    [
+     68.13,
+     3510496
+    ],
+    [
+     68.64,
+     3510512
+    ],
+    [
+     69.25,
+     3510512
+    ],
+    [
+     69.86,
+     3510528
+    ],
+    [
+     70.48,
+     3510528
+    ],
+    [
+     71.13,
+     3510528
+    ],
+    [
+     71.73,
+     3510544
+    ],
+    [
+     72.39,
+     3510560
+    ]
+   ],
+   "log": "/Users/mds/codex-engine/docs/20-implementation/research/data/R1-rss-gen-4B-16k.log",
+   "geo": {
+    "kv_buffer_mib": 512.0,
+    "metal_compute_mib": "95.02",
+    "cpu_compute_mib": "36.02",
+    "arch": "qwen35",
+    "n_layer": "32",
+    "block_count": "32",
+    "head_count": "16",
+    "head_count_kv": "4",
+    "key_length": "256",
+    "value_length": "256",
+    "full_attention_interval": "4",
+    "context_length": "262144",
+    "embedding_length": "2560",
+    "mtl_context_bytes": 589561856,
+    "mtl_compute_bytes": 99635264,
+    "host_model_bytes": 521472000,
+    "host_compute_bytes": 37773376
+   },
+   "cli_prompt_tps": 99.3,
+   "cli_gen_tps": 18.2
+  },
+  {
+   "tag": "gen-4B-16k-kv8",
+   "model": "Qwen3.5-4B-Q4_K_M.gguf",
+   "ctx": 16384,
+   "n_predict": 1300,
+   "extra_args": [
+    "-ctk",
+    "q8_0",
+    "-ctv",
+    "q8_0"
+   ],
+   "cmd": "llama-cli -m models/Qwen3.5-4B-Q4_K_M.gguf -c 16384 -n 1300 -p List seven ways to inspect disk usage on macOS, then rank them by usefulness for finding large directories. Respond with a numbered list and no preamble. --temp 0 --no-warmup --simple-io -co off -st -v -ctk q8_0 -ctv q8_0",
+   "ts": "2026-12-22T18:36:10",
+   "exit": 0,
+   "wall_s": 94.7,
+   "n_samples": 157,
+   "rss_max_mib": 3191.2,
+   "rss_p90_mib": 3191.0,
+   "rss_median_mib": 3190.4,
+   "rss_first_mib": 0.2,
+   "rss_last_mib": 3191.2,
+   "time_l_maxrss_mib": null,
+   "kv_cache_mib_log": [
+    0.0,
+    272.0,
+    272.0,
+    272.0
+   ],
+   "perf": {
+    "prompt eval time": {
+     "ms": 421.15,
+     "tokens": "39",
+     "tok_s": "92.60"
+    },
+    "eval time": {
+     "ms": 92775.43,
+     "tokens": "1300",
+     "tok_s": "14.00"
+    },
+    "total time": {
+     "ms": 93196.58,
+     "tokens": "1339",
+     "tok_s": null
+    }
+   },
+   "vm_before": {
+    "Pages free": 1202454528,
+    "Pages active": 4640423936,
+    "Pages wired down": 1818673152,
+    "Pages occupied by compressor": 4341170176,
+    "Swapouts": 131072,
+    "sw": "total = 1024.00M  used = 0.12M  free = 1023.88M  (encrypted)"
+   },
+   "vm_after": {
+    "Pages free": 971243520,
+    "Pages active": 4975919104,
+    "Pages wired down": 1914535936,
+    "Pages occupied by compressor": 3773644800,
+    "Swapouts": 131072,
+    "sw": "total = 1024.00M  used = 0.12M  free = 1023.88M  (encrypted)"
+   },
+   "samples": [
+    [
+     0.0,
+     256
+    ],
+    [
+     0.58,
+     2864480
+    ],
+    [
+     1.22,
+     3210112
+    ],
+    [
+     1.75,
+     3266848
+    ],
+    [
+     2.41,
+     3266960
+    ],
+    [
+     3.01,
+     3266944
+    ],
+    [
+     3.66,
+     3266832
+    ],
+    [
+     4.17,
+     3266752
+    ],
+    [
+     4.83,
+     3266672
+    ],
+    [
+     5.48,
+     3266592
+    ],
+    [
+     6.13,
+     3266608
+    ],
+    [
+     6.79,
+     3266608
+    ],
+    [
+     7.45,
+     3266560
+    ],
+    [
+     8.12,
+     3266560
+    ],
+    [
+     8.75,
+     3266560
+    ],
+    [
+     9.39,
+     3266560
+    ],
+    [
+     9.99,
+     3266560
+    ],
+    [
+     10.65,
+     3266560
+    ],
+    [
+     11.31,
+     3266560
+    ],
+    [
+     11.92,
+     3266560
+    ],
+    [
+     12.55,
+     3266560
+    ],
+    [
+     13.06,
+     3266560
+    ],
+    [
+     13.71,
+     3266560
+    ],
+    [
+     14.29,
+     3266560
+    ],
+    [
+     14.87,
+     3266560
+    ],
+    [
+     15.53,
+     3266560
+    ],
+    [
+     16.12,
+     3266560
+    ],
+    [
+     16.65,
+     3266560
+    ],
+    [
+     17.32,
+     3266560
+    ],
+    [
+     17.85,
+     3266560
+    ],
+    [
+     18.51,
+     3266560
+    ],
+    [
+     19.12,
+     3266560
+    ],
+    [
+     19.77,
+     3266560
+    ],
+    [
+     20.38,
+     3266560
+    ],
+    [
+     20.92,
+     3266560
+    ],
+    [
+     21.58,
+     3266560
+    ],
+    [
+     22.15,
+     3266560
+    ],
+    [
+     22.8,
+     3266560
+    ],
+    [
+     23.37,
+     3266576
+    ],
+    [
+     23.97,
+     3266576
+    ],
+    [
+     24.59,
+     3266576
+    ],
+    [
+     25.17,
+     3266608
+    ],
+    [
+     25.77,
+     3266608
+    ],
+    [
+     26.4,
+     3266608
+    ],
+    [
+     27.05,
+     3266640
+    ],
+    [
+     27.71,
+     3266640
+    ],
+    [
+     28.37,
+     3266640
+    ],
+    [
+     28.89,
+     3266640
+    ],
+    [
+     29.48,
+     3266656
+    ],
+    [
+     30.02,
+     3266656
+    ],
+    [
+     30.67,
+     3266656
+    ],
+    [
+     31.22,
+     3266704
+    ],
+    [
+     31.76,
+     3266704
+    ],
+    [
+     32.3,
+     3266704
+    ],
+    [
+     32.89,
+     3266704
+    ],
+    [
+     33.54,
+     3266704
+    ],
+    [
+     34.13,
+     3266720
+    ],
+    [
+     34.73,
+     3266720
+    ],
+    [
+     35.35,
+     3266720
+    ],
+    [
+     35.87,
+     3266736
+    ],
+    [
+     36.46,
+     3266736
+    ],
+    [
+     36.98,
+     3266736
+    ],
+    [
+     37.63,
+     3266752
+    ],
+    [
+     38.27,
+     3266704
+    ],
+    [
+     38.79,
+     3266704
+    ],
+    [
+     39.31,
+     3266704
+    ],
+    [
+     39.89,
+     3266720
+    ],
+    [
+     40.54,
+     3266736
+    ],
+    [
+     41.15,
+     3266896
+    ],
+    [
+     41.67,
+     3266896
+    ],
+    [
+     42.31,
+     3266928
+    ],
+    [
+     42.96,
+     3266928
+    ],
+    [
+     43.52,
+     3266928
+    ],
+    [
+     44.18,
+     3266944
+    ],
+    [
+     44.83,
+     3266960
+    ],
+    [
+     45.43,
+     3266960
+    ],
+    [
+     46.06,
+     3266960
+    ],
+    [
+     46.69,
+     3266976
+    ],
+    [
+     47.29,
+     3266976
+    ],
+    [
+     47.86,
+     3267008
+    ],
+    [
+     48.47,
+     3267040
+    ],
+    [
+     49.0,
+     3267040
+    ],
+    [
+     49.61,
+     3267040
+    ],
+    [
+     50.22,
+     3267056
+    ],
+    [
+     50.82,
+     3267056
+    ],
+    [
+     51.38,
+     3267056
+    ],
+    [
+     52.03,
+     3267072
+    ],
+    [
+     52.58,
+     3267072
+    ],
+    [
+     53.18,
+     3267088
+    ],
+    [
+     53.72,
+     3267104
+    ],
+    [
+     54.31,
+     3267120
+    ],
+    [
+     54.89,
+     3267088
+    ],
+    [
+     55.54,
+     3267088
+    ],
+    [
+     56.19,
+     3267104
+    ],
+    [
+     56.7,
+     3267104
+    ],
+    [
+     57.31,
+     3267120
+    ],
+    [
+     57.92,
+     3267136
+    ],
+    [
+     58.57,
+     3267136
+    ],
+    [
+     59.22,
+     3267136
+    ],
+    [
+     59.87,
+     3267152
+    ],
+    [
+     60.52,
+     3267424
+    ],
+    [
+     61.16,
+     3267440
+    ],
+    [
+     61.81,
+     3267456
+    ],
+    [
+     62.41,
+     3267456
+    ],
+    [
+     62.93,
+     3267472
+    ],
+    [
+     63.55,
+     3267488
+    ],
+    [
+     64.2,
+     3267504
+    ],
+    [
+     64.86,
+     3267504
+    ],
+    [
+     65.5,
+     3267472
+    ],
+    [
+     66.15,
+     3267472
+    ],
+    [
+     66.75,
+     3267488
+    ],
+    [
+     67.34,
+     3267488
+    ],
+    [
+     67.95,
+     3267488
+    ],
+    [
+     68.57,
+     3267488
+    ],
+    [
+     69.18,
+     3267488
+    ],
+    [
+     69.79,
+     3267504
+    ],
+    [
+     70.3,
+     3267504
+    ],
+    [
+     70.95,
+     3267504
+    ],
+    [
+     71.48,
+     3267504
+    ],
+    [
+     72.13,
+     3267504
+    ],
+    [
+     72.75,
+     3267504
+    ],
+    [
+     73.27,
+     3267520
+    ],
+    [
+     73.8,
+     3267552
+    ],
+    [
+     74.4,
+     3267552
+    ],
+    [
+     75.03,
+     3267552
+    ],
+    [
+     75.64,
+     3267552
+    ],
+    [
+     76.27,
+     3267552
+    ],
+    [
+     76.91,
+     3267568
+    ],
+    [
+     77.51,
+     3267568
+    ],
+    [
+     78.15,
+     3267568
+    ],
+    [
+     78.72,
+     3267568
+    ],
+    [
+     79.31,
+     3267568
+    ],
+    [
+     79.88,
+     3267568
+    ],
+    [
+     80.52,
+     3267568
+    ],
+    [
+     81.17,
+     3267568
+    ],
+    [
+     81.74,
+     3267584
+    ],
+    [
+     82.25,
+     3267584
+    ],
+    [
+     82.89,
+     3267584
+    ],
+    [
+     83.47,
+     3267584
+    ],
+    [
+     84.06,
+     3267584
+    ],
+    [
+     84.69,
+     3267584
+    ],
+    [
+     85.3,
+     3267584
+    ],
+    [
+     85.95,
+     3267600
+    ],
+    [
+     86.59,
+     3267600
+    ],
+    [
+     87.19,
+     3267632
+    ],
+    [
+     87.76,
+     3267632
+    ],
+    [
+     88.37,
+     3267632
+    ],
+    [
+     88.91,
+     3267632
+    ],
+    [
+     89.52,
+     3267632
+    ],
+    [
+     90.15,
+     3267632
+    ],
+    [
+     90.67,
+     3267648
+    ],
+    [
+     91.18,
+     3267728
+    ],
+    [
+     91.76,
+     3267744
+    ],
+    [
+     92.34,
+     3267744
+    ],
+    [
+     92.87,
+     3267744
+    ],
+    [
+     93.47,
+     3267744
+    ],
+    [
+     94.11,
+     3267760
+    ]
+   ],
+   "log": "/Users/mds/codex-engine/docs/20-implementation/research/data/R1-rss-gen-4B-16k-kv8.log",
+   "geo": {
+    "kv_buffer_mib": 272.0,
+    "metal_compute_mib": "156.47",
+    "cpu_compute_mib": "36.02",
+    "arch": "qwen35",
+    "n_layer": "32",
+    "block_count": "32",
+    "head_count": "16",
+    "head_count_kv": "4",
+    "key_length": "256",
+    "value_length": "256",
+    "full_attention_interval": "4",
+    "context_length": "262144",
+    "embedding_length": "2560",
+    "mtl_context_bytes": 340131840,
+    "mtl_compute_bytes": 164073536,
+    "host_model_bytes": 521472000,
+    "host_compute_bytes": 37773376
+   },
+   "cli_prompt_tps": 92.6,
+   "cli_gen_tps": 14.0
+  },
+  {
+   "tag": "gen-0.8B-4k-ngl0",
+   "model": "Qwen3.5-0.8B-Q4_K_M.gguf",
+   "ctx": 4096,
+   "n_predict": 1500,
+   "extra_args": [
+    "-ngl",
+    "0"
+   ],
+   "cmd": "llama-cli -m models/Qwen3.5-0.8B-Q4_K_M.gguf -c 4096 -n 1500 -p List seven ways to inspect disk usage on macOS, then rank them by usefulness for finding large directories. Respond with a numbered list and no preamble. --temp 0 --no-warmup --simple-io -co off -st -v -ngl 0",
+   "ts": "2026-12-22T18:36:40",
+   "exit": 0,
+   "wall_s": 29.3,
+   "n_samples": 48,
+   "rss_max_mib": 1288.0,
+   "rss_p90_mib": 1287.9,
+   "rss_median_mib": 1287.4,
+   "rss_first_mib": 0.4,
+   "rss_last_mib": 1288.0,
+   "time_l_maxrss_mib": null,
+   "kv_cache_mib_log": [
+    0.0,
+    48.0,
+    48.0,
+    48.0
+   ],
+   "perf": {
+    "prompt eval time": {
+     "ms": 207.7,
+     "tokens": "39",
+     "tok_s": "187.77"
+    },
+    "eval time": {
+     "ms": 26929.72,
+     "tokens": "1500",
+     "tok_s": "55.66"
+    },
+    "total time": {
+     "ms": 27137.41,
+     "tokens": "1539",
+     "tok_s": null
+    }
+   },
+   "vm_before": {
+    "Pages free": 843988992,
+    "Pages active": 5027643392,
+    "Pages wired down": 1926545408,
+    "Pages occupied by compressor": 3773644800,
+    "Swapouts": 131072,
+    "sw": "total = 1024.00M  used = 0.12M  free = 1023.88M  (encrypted)"
+   },
+   "vm_after": {
+    "Pages free": 1296498688,
+    "Pages active": 4986667008,
+    "Pages wired down": 1616183296,
+    "Pages occupied by compressor": 3765600256,
+    "Swapouts": 131072,
+    "sw": "total = 1024.00M  used = 0.12M  free = 1023.88M  (encrypted)"
+   },
+   "samples": [
+    [
+     0.01,
+     384
+    ],
+    [
+     0.64,
+     435312
+    ],
+    [
+     1.29,
+     1165424
+    ],
+    [
+     1.92,
+     1318224
+    ],
+    [
+     2.56,
+     1318288
+    ],
+    [
+     3.14,
+     1318336
+    ],
+    [
+     3.8,
+     1318400
+    ],
+    [
+     4.44,
+     1318448
+    ],
+    [
+     5.04,
+     1318000
+    ],
+    [
+     5.56,
+     1317872
+    ],
+    [
+     6.08,
+     1317904
+    ],
+    [
+     6.64,
+     1317904
+    ],
+    [
+     7.18,
+     1317920
+    ],
+    [
+     7.84,
+     1317936
+    ],
+    [
+     8.49,
+     1317936
+    ],
+    [
+     9.14,
+     1317952
+    ],
+    [
+     9.66,
+     1317968
+    ],
+    [
+     10.26,
+     1317984
+    ],
+    [
+     10.92,
+     1318032
+    ],
+    [
+     11.53,
+     1318048
+    ],
+    [
+     12.18,
+     1318080
+    ],
+    [
+     12.84,
+     1318128
+    ],
+    [
+     13.47,
+     1318176
+    ],
+    [
+     14.08,
+     1318192
+    ],
+    [
+     14.73,
+     1318224
+    ],
+    [
+     15.37,
+     1318240
+    ],
+    [
+     16.01,
+     1318272
+    ],
+    [
+     16.59,
+     1318304
+    ],
+    [
+     17.25,
+     1318336
+    ],
+    [
+     17.77,
+     1318352
+    ],
+    [
+     18.42,
+     1318368
+    ],
+    [
+     19.03,
+     1318448
+    ],
+    [
+     19.62,
+     1318464
+    ],
+    [
+     20.2,
+     1318480
+    ],
+    [
+     20.74,
+     1318560
+    ],
+    [
+     21.39,
+     1318576
+    ],
+    [
+     22.03,
+     1318624
+    ],
+    [
+     22.68,
+     1318640
+    ],
+    [
+     23.33,
+     1318656
+    ],
+    [
+     23.96,
+     1318688
+    ],
+    [
+     24.52,
+     1318768
+    ],
+    [
+     25.04,
+     1318784
+    ],
+    [
+     25.63,
+     1318800
+    ],
+    [
+     26.25,
+     1318816
+    ],
+    [
+     26.87,
+     1318832
+    ],
+    [
+     27.47,
+     1318832
+    ],
+    [
+     28.0,
+     1318848
+    ],
+    [
+     28.66,
+     1318864
+    ]
+   ],
+   "log": "/Users/mds/codex-engine/docs/20-implementation/research/data/R1-rss-gen-0.8B-4k-ngl0.log",
+   "geo": {
+    "kv_buffer_mib": 48.0,
+    "cpu_compute_mib": "39.02",
+    "arch": "qwen35",
+    "n_layer": "24",
+    "block_count": "24",
+    "head_count": "8",
+    "head_count_kv": "2",
+    "key_length": "256",
+    "value_length": "256",
+    "full_attention_interval": "4",
+    "context_length": "262144",
+    "embedding_length": "1024",
+    "mtl_context_bytes": 0,
+    "mtl_compute_bytes": 0,
+    "host_model_bytes": 210582784,
+    "host_compute_bytes": 40919104
+   },
+   "cli_prompt_tps": 187.8,
+   "cli_gen_tps": 55.7
+  },
+  {
+   "tag": "gen-0.8B-4k-rep",
+   "model": "Qwen3.5-0.8B-Q4_K_M.gguf",
+   "ctx": 4096,
+   "n_predict": 4000,
+   "extra_args": [],
+   "cmd": "llama-cli -m models/Qwen3.5-0.8B-Q4_K_M.gguf -c 4096 -n 4000 -p List seven ways to inspect disk usage on macOS, then rank them by usefulness for finding large directories. Respond with a numbered list and no preamble. --temp 0 --no-warmup --simple-io -co off -st -v",
+   "ts": "2026-12-22T18:39:15",
+   "exit": 0,
+   "wall_s": 57.3,
+   "n_samples": 95,
+   "rss_max_mib": 793.1,
+   "rss_p90_mib": 793.0,
+   "rss_median_mib": 792.3,
+   "rss_first_mib": 0.4,
+   "rss_last_mib": 793.1,
+   "time_l_maxrss_mib": null,
+   "kv_cache_mib_log": [
+    0.0,
+    48.0,
+    48.0,
+    48.0
+   ],
+   "perf": {
+    "prompt eval time": {
+     "ms": 81.39,
+     "tokens": "39",
+     "tok_s": "479.14"
+    },
+    "eval time": {
+     "ms": 56308.09,
+     "tokens": "4000",
+     "tok_s": "71.02"
+    },
+    "total time": {
+     "ms": 56389.49,
+     "tokens": "4039",
+     "tok_s": null
+    }
+   },
+   "vm_before": {
+    "Pages free": 613253120,
+    "Pages active": 5613715456,
+    "Pages wired down": 1627668480,
+    "Pages occupied by compressor": 3739975680,
+    "Swapouts": 131072,
+    "sw": "total = 1024.00M  used = 0.12M  free = 1023.88M  (encrypted)"
+   },
+   "vm_after": {
+    "Pages free": 592920576,
+    "Pages active": 5352701952,
+    "Pages wired down": 1630732288,
+    "Pages occupied by compressor": 3717414912,
+    "Swapouts": 131072,
+    "sw": "total = 1024.00M  used = 0.12M  free = 1023.88M  (encrypted)"
+   },
+   "samples": [
+    [
+     0.01,
+     448
+    ],
+    [
+     0.64,
+     785936
+    ],
+    [
+     1.21,
+     809552
+    ],
+    [
+     1.74,
+     809632
+    ],
+    [
+     2.28,
+     809648
+    ],
+    [
+     2.91,
+     809680
+    ],
+    [
+     3.57,
+     809536
+    ],
+    [
+     4.15,
+     809520
+    ],
+    [
+     4.67,
+     809376
+    ],
+    [
+     5.28,
+     809312
+    ],
+    [
+     5.91,
+     809328
+    ],
+    [
+     6.44,
+     809360
+    ],
+    [
+     7.0,
+     809408
+    ],
+    [
+     7.59,
+     809488
+    ],
+    [
+     8.24,
+     809552
+    ],
+    [
+     8.85,
+     809552
+    ],
+    [
+     9.46,
+     809600
+    ],
+    [
+     10.05,
+     809616
+    ],
+    [
+     10.63,
+     809664
+    ],
+    [
+     11.23,
+     809664
+    ],
+    [
+     11.85,
+     809680
+    ],
+    [
+     12.48,
+     809712
+    ],
+    [
+     13.12,
+     809744
+    ],
+    [
+     13.79,
+     809760
+    ],
+    [
+     14.44,
+     809776
+    ],
+    [
+     15.08,
+     809824
+    ],
+    [
+     15.62,
+     809872
+    ],
+    [
+     16.12,
+     809872
+    ],
+    [
+     16.64,
+     809888
+    ],
+    [
+     17.15,
+     809920
+    ],
+    [
+     17.65,
+     809952
+    ],
+    [
+     18.29,
+     810048
+    ],
+    [
+     18.93,
+     810080
+    ],
+    [
+     19.56,
+     810096
+    ],
+    [
+     20.13,
+     810112
+    ],
+    [
+     20.76,
+     810192
+    ],
+    [
+     21.3,
+     810192
+    ],
+    [
+     21.91,
+     810208
+    ],
+    [
+     22.55,
+     810224
+    ],
+    [
+     23.12,
+     810224
+    ],
+    [
+     23.68,
+     811040
+    ],
+    [
+     24.31,
+     811088
+    ],
+    [
+     24.85,
+     811136
+    ],
+    [
+     25.42,
+     811168
+    ],
+    [
+     26.09,
+     811232
+    ],
+    [
+     26.74,
+     811280
+    ],
+    [
+     27.36,
+     811328
+    ],
+    [
+     27.9,
+     811344
+    ],
+    [
+     28.46,
+     811440
+    ],
+    [
+     29.09,
+     811536
+    ],
+    [
+     29.74,
+     811568
+    ],
+    [
+     30.4,
+     811584
+    ],
+    [
+     31.05,
+     811664
+    ],
+    [
+     31.66,
+     811664
+    ],
+    [
+     32.29,
+     811664
+    ],
+    [
+     32.95,
+     811680
+    ],
+    [
+     33.56,
+     811696
+    ],
+    [
+     34.23,
+     811696
+    ],
+    [
+     34.89,
+     811728
+    ],
+    [
+     35.55,
+     811728
+    ],
+    [
+     36.12,
+     811728
+    ],
+    [
+     36.65,
+     811792
+    ],
+    [
+     37.15,
+     811824
+    ],
+    [
+     37.76,
+     811840
+    ],
+    [
+     38.39,
+     811856
+    ],
+    [
+     39.05,
+     811856
+    ],
+    [
+     39.62,
+     811856
+    ],
+    [
+     40.24,
+     811856
+    ],
+    [
+     40.91,
+     811872
+    ],
+    [
+     41.56,
+     811888
+    ],
+    [
+     42.07,
+     811920
+    ],
+    [
+     42.72,
+     811920
+    ],
+    [
+     43.38,
+     811936
+    ],
+    [
+     43.98,
+     811952
+    ],
+    [
+     44.65,
+     811952
+    ],
+    [
+     45.26,
+     811968
+    ],
+    [
+     45.82,
+     812000
+    ],
+    [
+     46.36,
+     812000
+    ],
+    [
+     46.95,
+     812000
+    ],
+    [
+     47.57,
+     812000
+    ],
+    [
+     48.12,
+     812000
+    ],
+    [
+     48.78,
+     812016
+    ],
+    [
+     49.43,
+     812016
+    ],
+    [
+     50.02,
+     812032
+    ],
+    [
+     50.64,
+     812032
+    ],
+    [
+     51.27,
+     812032
+    ],
+    [
+     51.94,
+     812032
+    ],
+    [
+     52.54,
+     812112
+    ],
+    [
+     53.18,
+     812112
+    ],
+    [
+     53.79,
+     812112
+    ],
+    [
+     54.45,
+     812128
+    ],
+    [
+     55.03,
+     812144
+    ],
+    [
+     55.55,
+     812160
+    ],
+    [
+     56.08,
+     812176
+    ],
+    [
+     56.62,
+     812176
+    ]
+   ],
+   "log": "/Users/mds/codex-engine/docs/20-implementation/research/data/R1-rss-gen-0.8B-4k-rep.log",
+   "geo": {
+    "kv_buffer_mib": 48.0,
+    "metal_compute_mib": "41.02",
+    "cpu_compute_mib": "12.02",
+    "arch": "qwen35",
+    "n_layer": "24",
+    "block_count": "24",
+    "head_count": "8",
+    "head_count_kv": "2",
+    "key_length": "256",
+    "value_length": "256",
+    "full_attention_interval": "4",
+    "context_length": "262144",
+    "embedding_length": "1024",
+    "mtl_context_bytes": 70533120,
+    "mtl_compute_bytes": 43012160,
+    "host_model_bytes": 208588800,
+    "host_compute_bytes": 12607552
+   },
+   "cli_prompt_tps": 479.1,
+   "cli_gen_tps": 71.0
+  },
+  {
+   "tag": "gen-0.8B-4k-nohost",
+   "model": "Qwen3.5-0.8B-Q4_K_M.gguf",
+   "ctx": 4096,
+   "n_predict": 1500,
+   "extra_args": [
+    "--no-host"
+   ],
+   "cmd": "llama-cli -m models/Qwen3.5-0.8B-Q4_K_M.gguf -c 4096 -n 1500 -p List seven ways to inspect disk usage on macOS, then rank them by usefulness for finding large directories. Respond with a numbered list and no preamble. --temp 0 --no-warmup --simple-io -co off -st -v --no-host",
+   "ts": "2026-12-22T18:39:43",
+   "exit": 0,
+   "wall_s": 21.5,
+   "n_samples": 35,
+   "rss_max_mib": 788.4,
+   "rss_p90_mib": 788.3,
+   "rss_median_mib": 787.9,
+   "rss_first_mib": 0.4,
+   "rss_last_mib": 788.4,
+   "time_l_maxrss_mib": null,
+   "kv_cache_mib_log": [
+    0.0,
+    48.0,
+    48.0,
+    48.0
+   ],
+   "perf": {
+    "prompt eval time": {
+     "ms": 92.91,
+     "tokens": "39",
+     "tok_s": "419.78"
+    },
+    "eval time": {
+     "ms": 20488.98,
+     "tokens": "1500",
+     "tok_s": "73.16"
+    },
+    "total time": {
+     "ms": 20581.88,
+     "tokens": "1539",
+     "tok_s": null
+    }
+   },
+   "vm_before": {
+    "Pages free": 423313408,
+    "Pages active": 5348638720,
+    "Pages wired down": 1810923520,
+    "Pages occupied by compressor": 3716907008,
+    "Swapouts": 131072,
+    "sw": "total = 1024.00M  used = 0.12M  free = 1023.88M  (encrypted)"
+   },
+   "vm_after": {
+    "Pages free": 515670016,
+    "Pages active": 5391613952,
+    "Pages wired down": 1634615296,
+    "Pages occupied by compressor": 3716055040,
+    "Swapouts": 131072,
+    "sw": "total = 1024.00M  used = 0.12M  free = 1023.88M  (encrypted)"
+   },
+   "samples": [
+    [
+     0.05,
+     384
+    ],
+    [
+     0.68,
+     782752
+    ],
+    [
+     1.3,
+     806816
+    ],
+    [
+     1.96,
+     806896
+    ],
+    [
+     2.62,
+     806928
+    ],
+    [
+     3.28,
+     806832
+    ],
+    [
+     3.86,
+     806736
+    ],
+    [
+     4.46,
+     806672
+    ],
+    [
+     5.07,
+     806576
+    ],
+    [
+     5.73,
+     806560
+    ],
+    [
+     6.32,
+     806592
+    ],
+    [
+     6.86,
+     806624
+    ],
+    [
+     7.52,
+     806640
+    ],
+    [
+     8.03,
+     806672
+    ],
+    [
+     8.54,
+     806672
+    ],
+    [
+     9.19,
+     806720
+    ],
+    [
+     9.85,
+     806736
+    ],
+    [
+     10.5,
+     806768
+    ],
+    [
+     11.02,
+     806800
+    ],
+    [
+     11.68,
+     806816
+    ],
+    [
+     12.21,
+     806832
+    ],
+    [
+     12.86,
+     806880
+    ],
+    [
+     13.52,
+     806928
+    ],
+    [
+     14.15,
+     806944
+    ],
+    [
+     14.71,
+     806960
+    ],
+    [
+     15.36,
+     807024
+    ],
+    [
+     16.02,
+     807040
+    ],
+    [
+     16.65,
+     807056
+    ],
+    [
+     17.18,
+     807088
+    ],
+    [
+     17.69,
+     807104
+    ],
+    [
+     18.26,
+     807152
+    ],
+    [
+     18.89,
+     807168
+    ],
+    [
+     19.49,
+     807216
+    ],
+    [
+     20.15,
+     807216
+    ],
+    [
+     20.8,
+     807328
+    ]
+   ],
+   "log": "/Users/mds/codex-engine/docs/20-implementation/research/data/R1-rss-gen-0.8B-4k-nohost.log",
+   "geo": {
+    "kv_buffer_mib": 48.0,
+    "metal_compute_mib": "41.02",
+    "cpu_compute_mib": "12.02",
+    "arch": "qwen35",
+    "n_layer": "24",
+    "block_count": "24",
+    "head_count": "8",
+    "head_count_kv": "2",
+    "key_length": "256",
+    "value_length": "256",
+    "full_attention_interval": "4",
+    "context_length": "262144",
+    "embedding_length": "1024",
+    "mtl_context_bytes": 70533120,
+    "mtl_compute_bytes": 43012160,
+    "host_model_bytes": 208588800,
+    "host_compute_bytes": 12607552
+   },
+   "cli_prompt_tps": 419.8,
+   "cli_gen_tps": 73.2
+  },
+  {
+   "tag": "tl-4B-8k",
+   "model": "Qwen3.5-4B-Q4_K_M.gguf",
+   "ctx": 8192,
+   "n_predict": 400,
+   "extra_args": [],
+   "cmd": "/usr/bin/time -l llama-cli -m models/Qwen3.5-4B-Q4_K_M.gguf -c 8192 -n 400 -p List seven ways to inspect disk usage on macOS, then rank them by usefulness for finding large directories. Respond with a numbered list and no preamble. --temp 0 --no-warmup --simple-io -co off -st -v",
+   "ts": "2026-12-22T18:40:09",
+   "exit": 0,
+   "wall_s": 23.6,
+   "n_samples": 37,
+   "rss_max_mib": 3167.6,
+   "rss_p90_mib": 3167.6,
+   "rss_median_mib": 3167.4,
+   "rss_first_mib": 10.3,
+   "rss_last_mib": 0.0,
+   "time_l_maxrss_mib": null,
+   "kv_cache_mib_log": [
+    0.0,
+    256.0,
+    256.0,
+    256.0
+   ],
+   "perf": {
+    "prompt eval time": {
+     "ms": 401.09,
+     "tokens": "39",
+     "tok_s": "97.24"
+    },
+    "eval time": {
+     "ms": 21398.12,
+     "tokens": "400",
+     "tok_s": "18.65"
+    },
+    "total time": {
+     "ms": 21799.21,
+     "tokens": "439",
+     "tok_s": null
+    }
+   },
+   "vm_before": {
+    "Pages free": 512360448,
+    "Pages active": 5391400960,
+    "Pages wired down": 1634172928,
+    "Pages occupied by compressor": 3716022272,
+    "Swapouts": 131072,
+    "sw": "total = 1024.00M  used = 0.12M  free = 1023.88M  (encrypted)"
+   },
+   "vm_after": {
+    "Pages free": 976207872,
+    "Pages active": 5163384832,
+    "Pages wired down": 1629454336,
+    "Pages occupied by compressor": 3715514368,
+    "Swapouts": 131072,
+    "sw": "total = 1024.00M  used = 0.12M  free = 1023.88M  (encrypted)"
+   },
+   "samples": [
+    [
+     0.02,
+     10592
+    ],
+    [
+     0.68,
+     2850352
+    ],
+    [
+     1.38,
+     3240432
+    ],
+    [
+     2.09,
+     3243584
+    ],
+    [
+     2.76,
+     3243632
+    ],
+    [
+     3.43,
+     3243584
+    ],
+    [
+     4.07,
+     3243488
+    ],
+    [
+     4.72,
+     3243376
+    ],
+    [
+     5.25,
+     3243296
+    ],
+    [
+     5.9,
+     3243312
+    ],
+    [
+     6.49,
+     3243312
+    ],
+    [
+     7.18,
+     3243328
+    ],
+    [
+     7.87,
+     3243312
+    ],
+    [
+     8.52,
+     3243344
+    ],
+    [
+     9.08,
+     3243344
+    ],
+    [
+     9.75,
+     3243344
+    ],
+    [
+     10.32,
+     3243360
+    ],
+    [
+     10.89,
+     3243376
+    ],
+    [
+     11.6,
+     3243376
+    ],
+    [
+     12.17,
+     3243376
+    ],
+    [
+     12.74,
+     3243376
+    ],
+    [
+     13.45,
+     3243376
+    ],
+    [
+     14.09,
+     3243408
+    ],
+    [
+     14.67,
+     3243424
+    ],
+    [
+     15.37,
+     3243440
+    ],
+    [
+     15.92,
+     3243440
+    ],
+    [
+     16.51,
+     3243440
+    ],
+    [
+     17.17,
+     3243456
+    ],
+    [
+     17.87,
+     3243472
+    ],
+    [
+     18.58,
+     3243504
+    ],
+    [
+     19.25,
+     3243504
+    ],
+    [
+     19.87,
+     3243504
+    ],
+    [
+     20.49,
+     3243504
+    ],
+    [
+     21.2,
+     3243552
+    ],
+    [
+     21.76,
+     3243552
+    ],
+    [
+     22.32,
+     3243568
+    ],
+    [
+     22.97,
+     0
+    ]
+   ],
+   "log": "/Users/mds/codex-engine/docs/20-implementation/research/data/R1-rss-tl-4B-8k.log",
+   "geo": {
+    "kv_buffer_mib": 256.0,
+    "metal_compute_mib": "87.02",
+    "cpu_compute_mib": "28.02",
+    "arch": "qwen35",
+    "n_layer": "32",
+    "block_count": "32",
+    "head_count": "16",
+    "head_count_kv": "4",
+    "key_length": "256",
+    "value_length": "256",
+    "full_attention_interval": "4",
+    "context_length": "262144",
+    "embedding_length": "2560",
+    "mtl_context_bytes": 321126400,
+    "mtl_compute_bytes": 91246656,
+    "host_model_bytes": 521472000,
+    "host_compute_bytes": 29384768
+   },
+   "cli_prompt_tps": 97.2,
+   "cli_gen_tps": 18.6
+  }
+ ],
+ "extra_probes": {
+  "footprint_2B_8k": {
+   "tag": "gen-2B-8k-fp",
+   "cmd": "llama-cli -m models/Qwen3.5-2B-Q4_K_M.gguf -c 8192 -n 1300 -p List seven ways to inspect disk usage on macOS, then rank them by usefulness for finding large directories. Respond with a numbered list and no preamble. --temp 0 --no-warmup --simple-io -co off -st -v",
+   "ts": "2026-12-22T18:38:15",
+   "exit": 0,
+   "wall_s": 36.79,
+   "n_samples": 60,
+   "rss_max_mib": 1531.8,
+   "rss_p90_mib": 1531.7,
+   "rss_median_mib": 1531.4,
+   "rss_samples_mib": [
+    [
+     0.01,
+     0.4
+    ],
+    [
+     0.61,
+     447.4
+    ],
+    [
+     1.23,
+     1374.6
+    ],
+    [
+     1.76,
+     1531.3
+    ],
+    [
+     2.38,
+     1531.4
+    ],
+    [
+     3.03,
+     1531.4
+    ],
+    [
+     3.57,
+     1531.3
+    ],
+    [
+     4.21,
+     1531.2
+    ],
+    [
+     4.79,
+     1531.0
+    ],
+    [
+     5.45,
+     1531.0
+    ],
+    [
+     6.06,
+     1531.0
+    ],
+    [
+     6.7,
+     1531.0
+    ],
+    [
+     7.31,
+     1531.0
+    ],
+    [
+     7.94,
+     1531.1
+    ],
+    [
+     8.52,
+     1531.1
+    ],
+    [
+     9.12,
+     1531.1
+    ],
+    [
+     9.78,
+     1531.1
+    ],
+    [
+     10.41,
+     1531.1
+    ],
+    [
+     10.92,
+     1531.1
+    ],
+    [
+     11.56,
+     1531.2
+    ],
+    [
+     12.07,
+     1531.2
+    ],
+    [
+     12.74,
+     1531.2
+    ],
+    [
+     13.31,
+     1531.2
+    ],
+    [
+     13.93,
+     1531.2
+    ],
+    [
+     14.59,
+     1531.3
+    ],
+    [
+     15.23,
+     1531.3
+    ],
+    [
+     15.84,
+     1531.4
+    ],
+    [
+     16.46,
+     1531.4
+    ],
+    [
+     17.05,
+     1531.4
+    ],
+    [
+     17.69,
+     1531.4
+    ],
+    [
+     18.2,
+     1531.4
+    ],
+    [
+     18.87,
+     1531.4
+    ],
+    [
+     19.5,
+     1531.4
+    ],
+    [
+     20.07,
+     1531.4
+    ],
+    [
+     20.71,
+     1531.5
+    ],
+    [
+     21.33,
+     1531.5
+    ],
+    [
+     21.97,
+     1531.5
+    ],
+    [
+     22.59,
+     1531.5
+    ],
+    [
+     23.17,
+     1531.5
+    ],
+    [
+     23.81,
+     1531.5
+    ],
+    [
+     24.39,
+     1531.5
+    ],
+    [
+     25.03,
+     1531.5
+    ],
+    [
+     25.64,
+     1531.5
+    ],
+    [
+     26.27,
+     1531.6
+    ],
+    [
+     26.86,
+     1531.6
+    ],
+    [
+     27.52,
+     1531.6
+    ],
+    [
+     28.19,
+     1531.6
+    ],
+    [
+     28.77,
+     1531.6
+    ],
+    [
+     29.36,
+     1531.6
+    ],
+    [
+     29.98,
+     1531.7
+    ],
+    [
+     30.62,
+     1531.7
+    ],
+    [
+     31.2,
+     1531.7
+    ],
+    [
+     31.72,
+     1531.7
+    ],
+    [
+     32.37,
+     1531.7
+    ],
+    [
+     33.03,
+     1531.7
+    ],
+    [
+     33.69,
+     1531.8
+    ],
+    [
+     34.29,
+     1531.8
+    ],
+    [
+     34.86,
+     1531.8
+    ],
+    [
+     35.53,
+     1531.8
+    ],
+    [
+     36.14,
+     1531.8
+    ]
+   ],
+   "footprint_mib": [
+    [
+     0.04,
+     3.4
+    ],
+    [
+     6.11,
+     259.4
+    ],
+    [
+     12.12,
+     259.5
+    ],
+    [
+     18.24,
+     259.8
+    ],
+    [
+     24.44,
+     259.9
+    ],
+    [
+     30.69,
+     260.0
+    ]
+   ],
+   "log": "/Users/mds/codex-engine/docs/20-implementation/research/data/R1-rss-gen-2B-8k-fp.log",
+   "log_lines": [
+    "common_params_print_info: build 13368 (7b923e60a) with AppleClang 21.0.0.21000401 for Darwin arm64",
+    "common_params_print_info: verbosity = 2147483647 (adjust with the `-lv N` CLI arg)",
+    "getting device memory data for initial parameters:",
+    "n_embd_inp            = 2048",
+    "n_embd                = 2048",
+    "n_embd_out            = 2048",
+    "n_embd_head_k         = 256",
+    "n_embd_head_v         = 256",
+    "n_embd_k_gqa          = 512",
+    "n_embd_v_gqa          = 512"
+   ]
+  },
+  "embed_probe_runs": [
+   {
+    "tag": "emb-512-run1",
+    "cmd": "llama-embedding -m models/embeddinggemma-2-Q8_0.gguf -p codex models status reports the tier, the sampled working set and the target -c 512 --embd-output-format json",
+    "ts": "2026-12-22T18:40:35",
+    "exit": 0,
+    "wall_s": 0.91,
+    "n_samples": 5,
+    "rss_max_mib": 773.4,
+    "rss_p90_mib": 773.4,
+    "rss_median_mib": 219.1,
+    "rss_samples_mib": [
+     [
+      0.01,
+      0.4
+     ],
+     [
+      0.22,
+      161.5
+     ],
+     [
+      0.36,
+      474.4
+     ],
+     [
+      0.56,
+      219.1
+     ],
+     [
+      0.72,
+      773.4
+     ]
+    ],
+    "footprint_mib": [],
+    "log": "/Users/mds/codex-engine/docs/20-implementation/research/data/R1-rss-emb-512-run1.log",
+    "log_lines": []
+   },
+   {
+    "tag": "emb-512-run2",
+    "cmd": "llama-embedding -m models/embeddinggemma-2-Q8_0.gguf -p codex models status reports the tier, the sampled working set and the target -c 512 --embd-output-format json",
+    "ts": "2026-12-22T18:40:36",
+    "exit": 0,
+    "wall_s": 0.94,
+    "n_samples": 8,
+    "rss_max_mib": 767.8,
+    "rss_p90_mib": 767.8,
+    "rss_median_mib": 192.2,
+    "rss_samples_mib": [
+     [
+      0.01,
+      0.4
+     ],
+     [
+      0.09,
+      99.2
+     ],
+     [
+      0.17,
+      124.9
+     ],
+     [
+      0.3,
+      207.6
+     ],
+     [
+      0.43,
+      195.7
+     ],
+     [
+      0.58,
+      219.5
+     ],
+     [
+      0.66,
+      767.8
+     ],
+     [
+      0.76,
+      188.6
+     ]
+    ],
+    "footprint_mib": [],
+    "log": "/Users/mds/codex-engine/docs/20-implementation/research/data/R1-rss-emb-512-run2.log",
+    "log_lines": []
+   },
+   {
+    "tag": "emb-512-run3",
+    "cmd": "llama-embedding -m models/embeddinggemma-2-Q8_0.gguf -p codex models status reports the tier, the sampled working set and the target -c 512 --embd-output-format json",
+    "ts": "2026-12-22T18:40:37",
+    "exit": 0,
+    "wall_s": 0.78,
+    "n_samples": 7,
+    "rss_max_mib": 235.8,
+    "rss_p90_mib": 235.8,
+    "rss_median_mib": 200.1,
+    "rss_samples_mib": [
+     [
+      0.01,
+      0.3
+     ],
+     [
+      0.07,
+      55.3
+     ],
+     [
+      0.15,
+      123.9
+     ],
+     [
+      0.27,
+      200.1
+     ],
+     [
+      0.47,
+      219.1
+     ],
+     [
+      0.55,
+      219.1
+     ],
+     [
+      0.72,
+      235.8
+     ]
+    ],
+    "footprint_mib": [],
+    "log": "/Users/mds/codex-engine/docs/20-implementation/research/data/R1-rss-emb-512-run3.log",
+    "log_lines": []
+   }
+  ]
+ },
+ "artifact_index": {
+  "logs": [
+   "R1-rss-emb-512-run1.log.gz",
+   "R1-rss-emb-512-run2.log.gz",
+   "R1-rss-emb-512-run3.log.gz",
+   "R1-rss-emb-512.log.gz",
+   "R1-rss-gen-0.8B-16k.log.gz",
+   "R1-rss-gen-0.8B-4k-ngl0.log.gz",
+   "R1-rss-gen-0.8B-4k-nohost.log.gz",
+   "R1-rss-gen-0.8B-4k-rep.log.gz",
+   "R1-rss-gen-0.8B-4k.log.gz",
+   "R1-rss-gen-0.8B-8k.log.gz",
+   "R1-rss-gen-2B-16k.log.gz",
+   "R1-rss-gen-2B-4k.log.gz",
+   "R1-rss-gen-2B-8k-fp.log.gz",
+   "R1-rss-gen-2B-8k.log.gz",
+   "R1-rss-gen-4B-16k-kv8.log.gz",
+   "R1-rss-gen-4B-16k.log.gz",
+   "R1-rss-gen-4B-4k.log.gz",
+   "R1-rss-gen-4B-8k.log.gz",
+   "R1-rss-load-0.8B-4k.log.gz",
+   "R1-rss-load-2B-4k.log.gz",
+   "R1-rss-load-4B-4k.log.gz",
+   "R1-rss-tl-4B-8k.log.gz"
+  ],
+  "bench_logs": [
+   "R1-bench-Qwen3.5-0.8B-Q4_K_M.log",
+   "R1-bench-Qwen3.5-2B-Q4_K_M.log",
+   "R1-bench-Qwen3.5-4B-Q4_K_M.log"
+  ]
+ },
+ "ts": "2026-12-22T18:41:58"
+}

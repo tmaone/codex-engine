@@ -1,0 +1,4 @@
+No k3s or k8s existing instances found. Either create one with
+limactl create --name=k3s template:k3s
+limactl create --name=k8s template:k8s
+or set LIMA_INSTANCE to the name of your Kubernetes instance

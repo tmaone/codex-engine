@@ -1,0 +1,2 @@
+/usr/bin/whatis: illegal option -- -
+usage: whatis [-d] [-s mansect] keyword [...]

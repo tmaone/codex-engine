@@ -1,0 +1,3 @@
+{"probe":"R11-kqscale","date":"2026-12-22","N":5000,"rlimit_nofile_cur":4096,"rlimit_nofile_max":9223372036854775807,"kern.maxfilesperproc":61440}
+{"op":"arm","opened":4092,"armed":4092,"fail_open":908,"fail_kevent":0,"first_errno":24,"first_errno_name":"Too many open files","total_ms":64.5,"per_fd_us":15.76}
+{"op":"one_modify_event","events":0,"latency_ms":502.02,"ident_is_first_fd":n/a}

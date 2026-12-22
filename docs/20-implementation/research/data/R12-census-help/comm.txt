@@ -1,0 +1,2 @@
+/usr/bin/comm: illegal option -- -
+usage: comm [-123i] file1 file2

@@ -1,0 +1,4 @@
+/usr/bin/awk: unknown option --help ignored
+
+/usr/bin/awk: no program given
+

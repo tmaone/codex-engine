@@ -1,0 +1,6 @@
+{"probe":"R11-lastpid","date":"2026-12-22","server_pid":25254}
+{"accepted_peer_pid":25257}
+{"when":"after_client_first_write","peerpid_rc":0,"peerpid":25257,"peerpid_errno":"ok","token_rc":0,"token_errno":"ok","token_pid":25257,"token_pidversion":50635,"token_euid":501}
+{"when":"after_child_second_write","peerpid_rc":0,"peerpid":25261,"peerpid_errno":"ok","token_rc":0,"token_errno":"ok","token_pid":25261,"token_pidversion":50642,"token_euid":501}
+{"when":"after_child_exited","peerpid_rc":0,"peerpid":25261,"peerpid_errno":"ok","token_rc":-1,"token_errno":"Invalid argument","token_pid":0,"token_pidversion":0,"token_euid":0}
+{"when":"after_child_reaped_by_init","peerpid_rc":-1,"peerpid":-1,"peerpid_errno":"Socket is not connected","token_rc":-1,"token_errno":"Socket is not connected","token_pid":0,"token_pidversion":0,"token_euid":0}

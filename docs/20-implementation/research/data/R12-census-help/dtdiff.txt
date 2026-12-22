@@ -1,0 +1,1 @@
+Usage: dtdiff <device tree> <device tree>

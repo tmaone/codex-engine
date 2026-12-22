@@ -1,0 +1,12 @@
+system-override: invalid system override key
+usage: system-override <command>
+Modify system overrides.
+Available commands:
+
+    reset
+        Reset system overrides.
+    <key>
+        Print the value of the specified system override.
+    <key>=on/off
+        Update the specified system override. Only available in Recovery OS.
+
