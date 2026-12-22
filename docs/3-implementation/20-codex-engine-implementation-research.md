@@ -322,3 +322,29 @@ contracts* in `codex-proto` (values, `Contract<S>`, `ResourceKey`, `ErrorCode`, 
 against them. Then build the round-trip slice: parse a TOML file, mutate one cell in memory,
 commit it through `codex-write` with a snapshot, roll it back with `merge3`, and prove it on the
 fixture corpus. That slice is the minimum proof that the architecture is real.
+
+## 10. Closing note — the research step is concluded (round 16, v3.0)
+
+The agenda `R-IMPL-1`…`R-IMPL-14` is answered and the blocked probes were reopened and closed
+(`docs/2-research/data/closeout/P1`…`P8`). The consolidated record is
+`docs/2-research/2-10-implementation-research-report.md` (§1–§18 the round, §19 the close-out), the
+per-item reports are `2-R1`…`2-R14`, and the claims are `IR-V1`…`IR-V35` in
+`2-research/verification-log.md`. Everything is folded into **spec v3.0** — body amendments plus
+**Annex O** — with D141–D146, R247–R252, NFR70–NFR73.
+
+**Exit criteria restated by the evidence** (the round's §17.3 changes, kept):
+
+- **20-17**: the gate is met at 0.8B **iff** the grammar bounds the worst-case document below
+  `max_tokens` — 200/200 schema-valid ∧ non-empty with 0 truncation on the bounded compact
+  IntentFrame (P8); value accuracy is reported separately (20 % exact at 0.8B, 42 % at 4B).
+- **20-17 cold load**: sub-second on Metal (0.64–0.81 s), 1.37–1.45 s CPU-only; the first-run
+  Metal pipeline compile (~10 s) is warmed by `doctor`/`ensure`.
+- **20-19**: LoRA n=200 is 21 → 180/200 exact with no field regression and the GGUF round-trip
+  works on unmerged-name bases; D139's remaining gate is the retrieval comparator, counterfactual
+  replay, 2B and a held-out template.
+- **20-13 / write gate**: Linux cells measured (ext4/xfs fsync, no `FICLONE` on ext4, no
+  `RWF_ATOMIC`, NFS `flock` behaves locally, `dm-flakey` crash results, inotify semantics,
+  `SO_PEERPIDFD` ≥ 6.5 with a musl caveat); refuse network/FUSE mounts by mount type.
+
+Still unmeasured: x86_64 hardware, power-loss durability, semantic adequacy on real traffic.
+The next step stands as §9: **20-11** opens the workspace and the type spine.
