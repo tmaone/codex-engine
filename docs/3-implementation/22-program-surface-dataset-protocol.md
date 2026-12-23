@@ -72,7 +72,10 @@ desktop install would be a superset and is not the frame (documented limitation,
    (and the `help` form), probe each subcommand's help to **depth 2** (program → subcommand →
    sub-subcommand), with a per-program cap; record `depth`, `subcommand_argv`.
    On macOS, the host probe runs with the deny list of R-PROG-10, the same timeouts and a scratch
-   cwd; nothing in the deny list is executed.
+   cwd; nothing in the deny list is executed in that unsandboxed sweep. A separate canary-gated
+   sandbox pass (macOS seatbelt read-only / no-network) is the only place deny-listed names may be
+   invoked, and its captures are kept apart (`help/` ids 11–20, `help_denied.json`;
+   `R-PROG-SANDBOX-macos.md`, spec D163).
 5. **Orphan documentation** (docs not tied to one program) → `os/`: man index, info tree,
    `/usr/share/doc` entries without an owning binary, completions without a binary, package DB
    dumps, descriptions.
