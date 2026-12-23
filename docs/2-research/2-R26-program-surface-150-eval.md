@@ -55,7 +55,7 @@ Candidates = option-like tokens of the decoded/rendered **full** text (`OPT_RE =
 
 **Failure taxonomy** (per document, non-exclusive, `score_lib.taxonomy`): `ok` (no class), `truncated_cap`, `invalid_json`, `error`, `duplicate_fill` (listed ÷ unique names > 1.3), `repetition_names` (compound-repeat names or a name > 60 chars), `invented_names` (> 0), `dash_dropped` (> 0), `empty_options` (valid but no options on a doc that has candidates).
 
-**Data-tree churn during the run.** At 17:39 the NixOS snapshot directory was renamed and split (`nixos-26.11` → `nixos-minimal-26.11` + `nixos-system-26.11`) by a concurrent job, which broke 16 of the 150 paths mid-run. The 16 records were remapped to `nixos-minimal-26.11` (the same content: all 16 decoded-text sha256_16 values match) and **all 150 decoded texts were pinned** to a snapshot file, so the runs and the scoring no longer depend on the moving tree. The set's `family` for those 16 is `nixos-minimal-26.11-arm64-2026-12-23`; the set is still 9 families.
+**Data-tree churn during the run.** At 17:39 the NixOS snapshot directory was renamed and split (`nixos-26.11` → `nixos-minimal-26.11` + `nixos-system-26.11`) by a concurrent job, which broke 16 of the 150 paths mid-run. The 16 records were remapped to `nixos-minimal-26.11` (the same content: all 16 decoded-text sha256_16 values match) and **all 150 decoded texts were pinned** to `EVAL150-texts-snapshot.jsonl`, so the runs and the scoring no longer depend on the moving tree. The set's `family` for those 16 is `nixos-minimal-26.11-arm64-2026-12-23`; the set is still 9 families.
 
 ## 3. Preamble ablation — 2B, 150 docs × 4 levels
 
@@ -204,6 +204,7 @@ Subset: `exp20.json` — the 20 highest-candidate-count docs per kind plus one l
 | `data/program-surface/EVAL-schema-150.json`, `.gbnf` | the worst-case-derived schema (summary ≤ 600, options ≤ 100 × 48, subcommands ≤ 80 × 48) and its grammar |
 | `data/program-surface/EVAL-schema-150-bws.gbnf`, `-bws8.gbnf` | bounded-whitespace variants (`ws` ≤ 4 / ≤ 8) |
 | `data/program-surface/EVAL150-preambles.json` | the P0–P3 preamble texts, split at `<<DOC>>` into system text + document |
+| `data/program-surface/EVAL150-texts-snapshot.jsonl` | the 150 decoded/rendered texts pinned at build time (id, path, text_source, sha256_16) — the runs and scoring read from this snapshot, so later changes to `data/programs/` cannot alter them |
 | `data/program-surface/EVAL150-{0.8B,2B,4B}-*.jsonl` | raw runs (150 × 4 for 2B, 150 for 0.8B P2, 50 for 4B P2) |
 | `data/program-surface/EVAL150-2B-{aenum,btwopass,ckind,ctight,dchunk,bwsP1,bws8P1,p2gate}.jsonl` | experiment runs |
 | `data/program-surface/EVAL150-scored-*.jsonl` | per-doc scored rows (hits, hits_long, invented, nodash, timings, failure classes) |
