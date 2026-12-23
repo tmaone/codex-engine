@@ -1,0 +1,8 @@
+root ::= "{" ws "\"summary\"" ws ":" ws jstr ws "," ws "\"options\"" ws ":" ws options ws "," ws "\"subcommands\"" ws ":" ws subs ws "}"
+ws ::= [ \t\n]*
+char ::= [^"\\\x7F\x00-\x1F] | "\\" (["\\/bfnrt] | "u" [0-9a-fA-F]{4})
+jstr ::= "\"" char{0,400} "\""
+sstr ::= "\"" char{1,40} "\""
+opt ::= "{" ws "\"name\"" ws ":" ws sstr ws "}"
+options ::= "[" ws ( opt ( ws "," ws opt ){0,79} )? ws "]"
+subs ::= "[" ws ( sstr ( ws "," ws sstr ){0,59} )? ws "]"

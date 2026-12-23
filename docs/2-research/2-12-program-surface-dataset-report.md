@@ -122,13 +122,24 @@ Deny-listed programs (as designed) also hide their subcommands: `apt`, `apt-get`
 largest missing subcommand surfaces. Harness: `extract_subcommands.py`, `organize_subcommands.py`,
 `probe_subcommands.sh`, `run_subcommands.sh`, `subcommands_macos.py`, `subcmd_parse.py`.
 
-## 7. What the dataset is now for (next)
+## 7. What the dataset is now for (next) — first evaluation done (`2-R25`)
 
-**Model evaluation on the extracted documentation** — the point of the dataset: run 0.8B / 2B / 4B
-(+ any larger available) over a stratified sample (per family, by doc kind: man page / help /
-completion; simple vs complex pages), measure schema-valid %, field completeness, factual accuracy
-against the source (option names must occur in the text), invented names, latency, and decide the
-per-host model floor (spec §32.8: 2B for option typing, 0.8B for summaries on the pilot).
+**Model evaluation on the extracted documentation** — the point of the dataset. First pass
+(`2-R25`) on the 60-doc stratified set (`EVAL-set.jsonl`; 20 man / 20 help / 20 subcommand help,
+9 families), grammar-constrained JSON, greedy, one model at a time:
+
+| Model | Docs | valid JSON % | truncated % | option recall (long) % | dash retention % | invented % | median s/doc |
+|---|---|---|---|---|---|---|---|
+| 0.8B | 60 | 61.7 | 38.3 | 41.4 | 78.0 | 3.8 | 7.5 |
+| 2B | 60 | 98.3 | 1.7 | 81.2 | 100.0 | 3.9 | 6.5 |
+| 4B | 30 (matched) | 96.7 | 3.3 | 96.6 | 100.0 | 26.4 | 13.5 |
+
+Verdict: **2B is the floor for option extraction; 0.8B is not usable for option lists** (it
+fills `options` to `maxItems` with duplicates and hits the cap on 23/60 docs — no malformed JSON
+anywhere, the grammar holds; termination does not). **4B is fluent but fabricates** (26.4 % of
+returned names absent from the text, 78 of them in `flock(2)` alone) and needs a closed-world
+gate. The model adds little over a deterministic regex extractor (bundled shorts, non-letter
+shorts, `--[no-]…`); the floor question is settled, the gate is not optional.
 
 ## 8. Limits and exclusions (stated, not hidden)
 
