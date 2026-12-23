@@ -1,0 +1,161 @@
+# 22 — Program-surface baseline dataset: protocol (v0.1, 2026-12-23)
+
+**Status:** protocol for confirmation; the dataset itself lives in `data/programs/` (git-ignored).
+**Feeds:** the model-capability evaluation (§7) and `2-12` (dataset report).
+
+## 1. What the dataset is for
+
+A frozen, per-OS **baseline** of the host program surface and **all** its documentation, against
+which we measure parsers, extractors and local LLMs (0.8B / 2B / 4B): how many programs, how much
+documentation, which extractor recovers which field, which model is adequate for the harvest job.
+It is the reference the model ladder (spec §32.8) is decided on, so it must be **stable,
+reproducible and complete** rather than convenient.
+
+## 2. The scope rule (one sentence)
+
+> Everything distributed by default with the OS — every program, wherever it lives — together
+> with every piece of documentation that accompanies it, in its full version.
+
+Corollaries, in order of precedence:
+
+| Rule | In the dataset | Out of the dataset |
+|---|---|---|
+| **By origin** | programs and documentation that ship with the OS (system dirs, `/usr/libexec`, `/bin`, `/sbin`, `/usr/sbin`, `/usr/bin`, plus any OS-owned dir outside `$PATH` — recorded with `in_path: false`) | **user-installed** (Homebrew, `/usr/local`, `/nix/store` user profiles, `~/.local`, MacPorts) → separate layer, later; **GUI app bundles** (`.app` under `/Applications`, `/System/Applications`) → not this dataset |
+| **By kind** | documentation in every form we can find: man pages (all sections, C locale), info, `/usr/share/doc`, `/usr/share/help`, completions, `whatis`/`apropos`, package metadata, licence/copyright files, `--help`/`-h`/`-help`/`-?`/`--usage`/`-H`/`help`/`h`/`?`/`usage`/`help <sub>` and per-subcommand help | auxiliary non-documentation files (magic files, locales, fonts, kernels, firmware) |
+| **By development** | — | **development-oriented** tools and packages (macOS Xcode CLT shims: anything whose real path is under `/Library/Developer/CommandLineTools` or `/Applications/Xcode.app`; Linux `-dev`/`-devel` packages, compilers, build tools) → **second round**, not this dataset |
+| **By visibility** | system-internal programs (`/usr/libexec`) included, tagged `class: system-internal`; a program not on `$PATH` is included and tagged `in_path: false` | — |
+
+The **documentation** that accompanies the OS is fetched even when the image does not install it:
+each family gets its documentation packages installed (full, not light: `man-pages` / `man-db` /
+`man` / `groff` / `info` / `bash-completion` / `zsh` completions / `sharutils` where present), and
+what those packages add is recorded as `added_for_docs: true` (see §4, step 2).
+
+## 3. Families (9)
+
+| Family | Image (latest tag, digest-pinned at harvest) | Notes |
+|---|---|---|
+| macOS 27.3 arm64 | the host (native) | Apple-signed platform binaries; CLT shims excluded |
+| Ubuntu 26.04 | `ubuntu:26.04` | `man-db`, `manpages`, `manpages-dev` excluded (dev), `info` |
+| Debian 13 | `debian:latest` | `man-db`, `manpages`, fix `dpkg path-exclude` |
+| Fedora 45 | `fedora:latest` | `man-db`, `man-pages`, undo `tsflags=nodocs` |
+| Arch Linux | `archlinux:latest` (x86_64, emulated if needed) | `man-db`, `man-pages` via `pacman -Syu` |
+| Alpine 3.24 | `alpine:3.24` | `man-pages`, `mandoc`; busybox applets are programs |
+| openSUSE Tumbleweed | `opensuse/tumbleweed:latest` | `man`, `man-pages` |
+| Gentoo | `gentoo/stage3:latest` | docs via `emerge` binhost; portage tree from snapshot |
+| NixOS | `nixos/nix:latest` plus baseline profile | no FHS: programs live in `/run/current-system/sw/bin` and `/nix/store`; strategy set after research (§5) |
+
+A family entering the set is the **latest** published image at harvest time; the digest is
+recorded. The Linux frames are the official **base** images (their default package set) — a
+desktop install would be a superset and is not the frame (documented limitation, §9).
+
+## 4. Harvest procedure (per family, inside a container except macOS)
+
+0. `docker pull <image>@<digest>`, record digest, os-release, `uname -r`, arch, package-manager
+   versions, UTC timestamp.
+1. **Census before docs**: enumerate programs in `/bin /usr/bin /sbin /usr/sbin /usr/libexec`
+   (+ family-specific dirs: `/run/current-system/sw/bin`, `/usr/lib64/...`), dedupe by
+   `(dev, ino)`, record path, real path, symlink chain, kind (ELF, Mach-O, script, shim,
+   multicall), mode, size, sha256, `in_path`, owner package/version (via the family DB).
+2. **Install documentation packages** (full versions). Census again → the programs newly added
+   are the doc tooling itself; they are marked `added_for_docs: true` and **not** counted as
+   baseline programs; their documentation is still collected.
+3. **Static documentation**: man pages (all sections, C locale, compressed or not; unpacked),
+   info, `/usr/share/doc/<pkg>` (README, changelog, copyright/licence, examples), completions
+   (`bash-completion`, `zsh` `_`-functions, `fish`), `whatis`/`apropos` database, package
+   descriptions (name, version, description, licence, homepage, installed files list), licence
+   files.
+4. **Help capture** (all programs, all forms): for each program, probe `--help`, `-h`, `-help`,
+   `-?`, `--usage`, `-H`, `help`, `h`, `?`, `usage` (and `--manual`/`-m` where present) under a
+   500 ms timeout, closed stdin, `LC_ALL=C`, scratch cwd, allow-listed env, process-group kill;
+   classify by **shape and stream** (not exit code); record argv, exit code, streams, bytes,
+   sha256, text. Then **subcommands**: parse the candidate subcommand lists from the help output
+   (and the `help` form), probe each subcommand's help to **depth 2** (program → subcommand →
+   sub-subcommand), with a per-program cap; record `depth`, `subcommand_argv`.
+   On macOS, the host probe runs with the deny list of R-PROG-10, the same timeouts and a scratch
+   cwd; nothing in the deny list is executed.
+5. **Orphan documentation** (docs not tied to one program) → `os/`: man index, info tree,
+   `/usr/share/doc` entries without an owning binary, completions without a binary, package DB
+   dumps, descriptions.
+6. **Pack** per family: `tar.zst` of the documentation corpus plus the JSONL manifests, checksum,
+   counts; write `<family>/_snapshot.json`.
+
+## 5. NixOS strategy (to be fixed after a short research)
+
+NixOS has no FHS: `/usr/bin` does not exist; programs live in `/run/current-system/sw/bin` or
+`/nix/store/<hash>-<pkg>/bin`. Candidate routes: (a) `nixos/nix` image plus a pinned
+`environment.systemPackages` list materialised through a `nixos-rebuild`-free `nix profile install`
+set; (b) a community full NixOS OCI image; (c) a minimal NixOS VM (slow). Whichever is chosen,
+the harvest records `nix-store` paths and `nix profile list`, and the "program = store path with a
+`bin/` entry" rule. A short deep-research pass fixes the route before the NixOS row is built.
+
+## 6. Dataset layout (`data/programs/`, git-ignored)
+
+```
+data/programs/
+  _index.json                       # families, snapshots, counts, sizes, digests
+  <family>-<rel>-<arch>-<date>/     # one snapshot
+    _snapshot.json                  # image digest, os-release, package list, counts, sizes
+    programs/<name>/
+      meta.json                     # record: paths, inode, kind, class, origin, package, version, in_path, hashes
+      man/                          # <name>.<sec>[.<locale>]  (C locale; all sections)
+      help.jsonl                    # one line per probed argv (form, subcommand path, rc, stream, sha256, text)
+      completions/<shell>.<file>    # zsh/fish/bash completion files for this program
+      docs/                         # /usr/share/doc/<pkg> and READMEs belonging to this program
+    os/                             # documentation that belongs to no single program
+      man-index/                    # whatis/apropos database
+      info/                         # GNU info tree
+      completions/                  # unattached completion files
+      docs/                         # unattached /usr/share/doc trees
+      descriptions.ndjson           # package descriptions
+      package-db/                   # dpkg-query, rpm -qa, pacman -Q, apk info, zypper, nix profile
+      licences/                     # OS-level licence texts
+```
+
+**Rule:** everything tied to a binary lives under that binary's folder; everything else that
+documents the OS goes under `os/`, in a sub-folder per kind of documentation. Both are in one
+tar per family with a per-file sha256 manifest.
+
+## 7. Size, time, storage
+
+Measured inputs (R-PROG-8, R-PROG-9): man corpus ≈ 84 MB text ≈ 21 M tokens across macOS +
+Ubuntu + Debian + Fedora + Alpine; add openSUSE/Gentoo/NixOS/Arch and the help text, estimate
+150–300 MB packed, a few GB unpacked. Disk: 217 GiB free. Harvest wall-clock: hours, dominated by
+help probing (8–13 h modelled for macOS alone) — the harvest may run in fragments and resumes.
+**Not committed**: `data/.gitignore` contains `programs/`; an LFS/DVC route is a later decision.
+
+## 8. Determinism, naming, refresh
+
+Snapshot name `<family>-<rel>-<arch>-<date>` (e.g. `ubuntu-26.04-arm64-2026-12-23`). The image
+digest and the package list are the identity; a re-harvest is a new snapshot, never an overwrite;
+`_index.json` points at each family's current snapshot. Man/help text hashes make a diff between
+snapshots cheap.
+
+## 9. Known limitations (recorded with the dataset)
+
+- The Linux frame is the base image's default set, not a desktop install; the difference is the
+  distro's "standard" task (documented, not harvested this round).
+- Apple man pages and help text are proprietary: stored locally, `redistribute: false`.
+- Help probing executes programs: a 500 ms timeout and a deny list are not a sandbox; the
+  container is. The macOS probe is the host's own binaries only, deny-listed.
+- NixOS/Arch/Gentoo may need emulation or store-path handling; recorded per snapshot.
+- Subcommand probing is capped (depth 2, per-program budget), so deep trees (git) are sampled.
+
+## 10. Acceptance checks
+
+Every snapshot must pass: (a) program count ≥ the pilot census; (b) every program has a
+`meta.json`; (c) every binary with a man page in the container has its page stored; (d) doc
+coverage % reported per family (man, help, completion, info); (e) all files hashed; (f) the
+manifest states what was excluded and why; (g) no user data, no home directories.
+
+## 11. Confirmed decisions (owner, 2026-12-23)
+
+| Question | Decision |
+|---|---|
+| **Linux frame** | Match a **full desktop install minus the GUI**: base image + each distro's standard/base metapackage (`ubuntu-standard`, Debian `standard` task, Fedora's default non-GUI set, openSUSE `patterns-base-basesystem` + `patterns-base-enhanced_base`, Arch `base`, Alpine `base`, Gentoo `@system`, NixOS profile). What was installed to match, and what it pulled, is recorded in `_snapshot.json` (`frame.matched_with`, `frame.packages`, `frame.notes`). |
+| **Doc packages** | Installed where missing (full versions, never "light") and **included in the dataset surface** — `man`, `groff`, `mandoc`, `info` are programs of the landscape like any other, tagged `added_for_docs: true` and counted. Nothing is excluded for being doc tooling. |
+| **Subcommands** | Not capped. Probe **every** subcommand discovered (git's 173 included), to depth 2 where a sub-subcommand list is visible, and record counts; truncated only by the per-program time budget, and that is recorded. |
+| **Architecture** | **aarch64 is the mainline** across the board. Arch Linux ARM (no official `archlinux` arm64 image) is the Arch row; the provenance (official vs Arch Linux ARM) is recorded. No x86_64 emulation unless a family has no arm64 image at all — then it is recorded. |
+| **Locale** | The **default installed US-English locale** (`en_US.UTF-8` where installed, else `C.UTF-8` / `C`), one capture; UTF-8 kept where the tool emits it; if a tool needs `LC_ALL=C` for a parseable output, both are captured and recorded. Translated man locales are recorded (count) but not stored. |
+| **Every help form** | All forms captured in every family **including macOS** (host probe under the R-PROG-10 contract); for every program and every subcommand discovered. |
+| **User-installed layer** | Excluded from the baseline (separate layer later). GUI bundles excluded. Dev-oriented excluded (second dataset). |
+| **NixOS** | Normal-sized image (not slim); route fixed by a short research pass (no FHS: `/run/current-system/sw/bin`, `/nix/store`). |

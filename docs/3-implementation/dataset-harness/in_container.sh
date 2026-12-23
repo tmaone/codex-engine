@@ -1,0 +1,147 @@
+#!/bin/sh
+# Program-surface harvest — runs INSIDE a Linux container (POSIX sh / busybox safe).
+# Env: OUT=/out  FAM=<family>  OWNER=dpkg|rpm|pacman|apk|emerge|nix
+# The host driver mounts the snapshot dir at /out and drops /harvest/prep.sh (frame + doc packages).
+set -u
+OUT=${OUT:-/out}
+FAM=${FAM:-unknown}
+OWNER=${OWNER:-none}
+R=$OUT/raw
+mkdir -p "$R/meta" "$R/help" "$R/tar"
+exec >>"$R/harvest.log" 2>&1
+
+echo "== harvest $FAM start $(date -u +%FT%TZ)"
+cp /etc/os-release "$R/meta/os-release" 2>/dev/null || true
+uname -a >"$R/meta/uname" 2>&1 || true
+date -u +%FT%TZ >"$R/meta/started" || true
+{
+  command -v dpkg >/dev/null && dpkg --version | head -1
+  command -v rpm >/dev/null && rpm --version
+  command -v pacman >/dev/null && pacman --version | head -1
+  command -v apk >/dev/null && apk --version
+  command -v zypper >/dev/null && zypper --version | head -1
+  command -v nix >/dev/null && nix --version
+  command -v emerge >/dev/null && emerge --version | head -1
+} >"$R/meta/pkgmgr" 2>&1 || true
+
+DIRS="/bin /usr/bin /sbin /usr/sbin /usr/libexec /usr/lib64 /usr/lib /opt/bin /run/current-system/sw/bin"
+
+census() {
+  # $1 output tsv: path <TAB> name <TAB> real <TAB> dev:ino <TAB> size <TAB> mode
+  : >"$1"
+  for d in $DIRS; do
+    [ -d "$d" ] || continue
+    for f in "$d"/*; do
+      [ -e "$f" ] || continue
+      [ -d "$f" ] && continue
+      [ -x "$f" ] || continue
+      name=${f##*/}
+      real=$(readlink -f "$f" 2>/dev/null) || real=$f
+      st=$(stat -c '%d:%i %s %a' "$f" 2>/dev/null) || continue
+      ino=${st%% *}; rest=${st#* }; size=${rest%% *}; mode=${rest#* }
+      printf '%s\t%s\t%s\t%s\t%s\t%s\n' "$f" "$name" "$real" "$ino" "$size" "$mode" >>"$1"
+    done
+  done
+  echo "census $(wc -l <"$1") entries -> $1"
+}
+
+census "$R/programs_before.tsv"
+
+# ---- frame + documentation packages (per family) ----
+if [ -f /harvest/prep.sh ]; then
+  echo "-- prep.sh"
+  . /harvest/prep.sh
+else
+  echo "-- no prep.sh"
+fi
+
+census "$R/programs_after.tsv"
+
+# ---- owner / package of each program (call per unique real path; family tool) ----
+owner_of() {
+  p=$1
+  case "$OWNER" in
+    dpkg) dpkg -S "$p" 2>/dev/null | head -1 | sed 's/:.*//' ;;
+    rpm) rpm -qf --qf '%{NAME}\t%{VERSION}\t%{VENDOR}\n' "$p" 2>/dev/null | head -1 ;;
+    pacman) pacman -Qoq "$p" 2>/dev/null | head -1 ;;
+    apk) apk info --who-owns "$p" 2>/dev/null | head -1 | awk '{print $1}' ;;
+    emerge) qfile -v "$p" 2>/dev/null | head -1 | awk '{print $1}' ;;
+    nix) echo "" ;;
+    *) echo "" ;;
+  esac
+}
+: >"$R/owners.tsv"
+cut -f3 "$R/programs_after.tsv" | sort -u >"$R/reals.txt"
+while IFS= read -r rp; do
+  [ -n "$rp" ] || continue
+  o=$(owner_of "$rp" | tr '\t' ' ')
+  printf '%s\t%s\n' "$rp" "$o" >>"$R/owners.tsv"
+done <"$R/reals.txt"
+
+# ---- static documentation corpora ----
+for d in usr/share/man usr/local/share/man usr/share/info usr/share/doc usr/share/help \
+         usr/share/bash-completion usr/share/zsh usr/share/fish usr/share/doc-base; do
+  [ -d "/$d" ] || continue
+  b=$(echo "$d" | tr '/' '_')
+  tar -C / -cf "$R/tar/$b.tar" "$d" 2>/dev/null || echo "tar failed: $d"
+done
+for f in usr/share/man/whatis var/cache/man/index.db usr/share/man/whatis.db; do
+  [ -f "/$f" ] && cp "/$f" "$R/meta/$(basename "$f")" 2>/dev/null
+done
+
+# ---- package database + descriptions ----
+case "$OWNER" in
+  dpkg)
+    dpkg-query -W -f='${Package}\t${Version}\t${Architecture}\t${Status}\n' >"$R/meta/packages.tsv" 2>/dev/null || true
+    dpkg-query -W -f='${Package}\t${Version}\t${Description}\n' >"$R/meta/descriptions.tsv" 2>/dev/null || true
+    cp /var/lib/dpkg/status "$R/meta/dpkg-status.txt" 2>/dev/null || true
+    ;;
+  rpm)
+    rpm -qa --qf '%{NAME}\t%{VERSION}-%{RELEASE}\t%{ARCH}\t%{VENDOR}\n' >"$R/meta/packages.tsv" 2>/dev/null || true
+    rpm -qa --qf '%{NAME}\t%{SUMMARY}\n' >"$R/meta/descriptions.tsv" 2>/dev/null || true
+    rpm -qa --qf '%{NAME}\t%{LICENSE}\n' >"$R/meta/licenses.tsv" 2>/dev/null || true
+    ;;
+  pacman)
+    pacman -Q >"$R/meta/packages.tsv" 2>/dev/null || true
+    pacman -Qi >"$R/meta/pkg-info.txt" 2>/dev/null || true
+    ;;
+  apk)
+    apk info -v >"$R/meta/packages.tsv" 2>/dev/null || true
+    apk info >"$R/meta/descriptions.tsv" 2>/dev/null || true
+    ;;
+  emerge)
+    cat /var/lib/portage/world >"$R/meta/world.txt" 2>/dev/null || true
+    ls /var/db/pkg 2>/dev/null >"$R/meta/pkgdirs.txt" || true
+    ;;
+  nix)
+    nix profile list >"$R/meta/nix-profile.txt" 2>/dev/null || true
+    echo "" >"$R/meta/packages.tsv"
+    ;;
+esac
+
+# ---- help capture: all forms for every unique program name on PATH-like dirs ----
+# forms list (index order is recorded in meta/forms.txt)
+printf '%s\n' '--help' '-h' '-help' '-?' '--usage' '-H' 'help' 'h' '?' 'usage' >"$R/meta/forms.txt"
+# deny: destructive / state-changing programs are never invoked (R-PROG-10)
+DENY=" rm rmdir dd mkfs mkfs.ext4 shutdown reboot halt poweroff kill killall pkill su sudo login passwd chpasswd useradd userdel groupadd groupdel vipw visudo mount umount fdisk parted swapon swapoff modprobe insmod lsmod init telinit systemctl service crontab at batch chmod chown setfacl restorecon semanage sestatus update-alternatives dpkg-reconfigure apt-get apt dnf yum zypper pacman apk emerge portage ninja iptables nft sysctl"
+# unique names: first path wins (inode aliases keep their first name entry)
+awk -F'\t' '!seen[$2]++ {print $2 "\t" $1}' "$R/programs_after.tsv" | sort >"$R/names_firstpath.tsv"
+grep -q 'run/current-system/sw/bin' "$R/names_firstpath.tsv" && echo "nix paths present" || true
+
+
+while IFS=$'\t' read -r nm path; do
+  case " $DENY " in *" $nm "*) continue ;; esac
+  hd="$R/help/$nm"
+  mkdir -p "$hd"
+  i=0
+  while IFS= read -r form; do
+    i=$((i + 1))
+    # timeout: coreutils timeout (fractional ok) / busybox timeout (integer)
+    # cap each output at 256 KiB (ulimit -f is in 512-byte blocks) so a verbosity bomb cannot fill the disk
+    ( ulimit -f 512; timeout 1 "$path" "$form" </dev/null >"$hd/$i.out" 2>"$hd/$i.err" ) 2>/dev/null
+    echo "$? $form" >"$hd/$i.rc"
+  done <"$R/meta/forms.txt"
+done <"$R/names_firstpath.tsv"
+
+date -u +%FT%TZ >"$R/meta/finished"
+echo "== harvest $FAM done"
