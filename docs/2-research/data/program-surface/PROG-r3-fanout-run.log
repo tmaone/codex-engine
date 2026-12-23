@@ -1,123 +1,123 @@
-A1-forms research 0 97 empty stdout
-A1-forms brave 0 99 empty stdout
-A1-forms exa 0 105 empty stdout
-A1-forms parallel 0 96 empty stdout
-A1-forms keenable 0 95 empty stdout
-A1-forms tavily 0 95 empty stdout
-A1-forms firecrawl 0 93 empty stdout
-A1-forms donsetch code 5 1625 
-A2-standards research 0 151 empty stdout
-A2-standards brave 0 99 empty stdout
-A2-standards exa 0 91 empty stdout
-A2-standards parallel 0 95 empty stdout
-A2-standards keenable 0 99 empty stdout
-A2-standards tavily 0 91 empty stdout
-A2-standards firecrawl 0 93 empty stdout
-A2-standards donsetch code 12 1310 
-A3-ecosystems research 0 123 empty stdout
-A3-ecosystems brave 0 115 empty stdout
-A3-ecosystems exa 0 139 empty stdout
-A3-ecosystems parallel 0 143 empty stdout
-A3-ecosystems keenable 0 111 empty stdout
-A3-ecosystems tavily 0 129 empty stdout
-A3-ecosystems firecrawl 0 118 empty stdout
-A3-ecosystems donsetch code 12 1586 
-A4-docsources research 0 166 empty stdout
-A4-docsources brave 0 152 empty stdout
-A4-docsources exa 0 210 empty stdout
-A4-docsources parallel 0 222 empty stdout
-A4-docsources keenable 0 148 empty stdout
-A4-docsources tavily 0 107 empty stdout
-A4-docsources firecrawl 0 93 empty stdout
-A4-docsources donsetch code 12 1797 
-A5-completions research 0 126 empty stdout
-A5-completions brave 0 108 empty stdout
-A5-completions exa 0 152 empty stdout
-A5-completions parallel 0 94 empty stdout
-A5-completions keenable 0 87 empty stdout
-A5-completions tavily 0 86 empty stdout
-A5-completions firecrawl 0 83 empty stdout
-A5-completions donsetch code 12 1964 
-A6-coverage research 0 99 empty stdout
-A6-coverage brave 0 136 empty stdout
-A6-coverage exa 0 121 empty stdout
-A6-coverage parallel 0 117 empty stdout
-A6-coverage keenable 0 126 empty stdout
-A6-coverage tavily 0 96 empty stdout
-A6-coverage firecrawl 0 103 empty stdout
-A6-coverage donsetch code 12 2658 
-A7-detection research 0 87 empty stdout
-A7-detection brave 0 94 empty stdout
-A7-detection exa 0 101 empty stdout
-A7-detection parallel 0 106 empty stdout
-A7-detection keenable 0 100 empty stdout
-A7-detection tavily 0 90 empty stdout
-A7-detection firecrawl 0 86 empty stdout
-A7-detection donsetch code 12 1963 
-A8-render research 0 150 empty stdout
-A8-render brave 0 147 empty stdout
-A8-render exa 0 116 empty stdout
-A8-render parallel 0 122 empty stdout
-A8-render keenable 0 112 empty stdout
-A8-render tavily 0 117 empty stdout
-A8-render firecrawl 0 101 empty stdout
-A8-render donsetch code 2 1491 
+A1-forms research 0 103 empty stdout
+A1-forms brave 0 78 empty stdout
+A1-forms exa 0 82 empty stdout
+A1-forms parallel 0 76 empty stdout
+A1-forms keenable 0 77 empty stdout
+A1-forms tavily 0 77 empty stdout
+A1-forms firecrawl 0 77 empty stdout
+A1-forms donsetch code 5 18 
+A2-standards research 0 80 empty stdout
+A2-standards brave 0 79 empty stdout
+A2-standards exa 0 83 empty stdout
+A2-standards parallel 0 83 empty stdout
+A2-standards keenable 0 78 empty stdout
+A2-standards tavily 0 80 empty stdout
+A2-standards firecrawl 0 79 empty stdout
+A2-standards donsetch code 12 18 
+A3-ecosystems research 0 76 empty stdout
+A3-ecosystems brave 0 77 empty stdout
+A3-ecosystems exa 0 76 empty stdout
+A3-ecosystems parallel 0 77 empty stdout
+A3-ecosystems keenable 0 76 empty stdout
+A3-ecosystems tavily 0 77 empty stdout
+A3-ecosystems firecrawl 0 81 empty stdout
+A3-ecosystems donsetch code 12 18 
+A4-docsources research 0 77 empty stdout
+A4-docsources brave 0 78 empty stdout
+A4-docsources exa 0 77 empty stdout
+A4-docsources parallel 0 79 empty stdout
+A4-docsources keenable 0 78 empty stdout
+A4-docsources tavily 0 76 empty stdout
+A4-docsources firecrawl 0 79 empty stdout
+A4-docsources donsetch code 12 18 
+A5-completions research 0 85 empty stdout
+A5-completions brave 0 85 empty stdout
+A5-completions exa 0 82 empty stdout
+A5-completions parallel 0 77 empty stdout
+A5-completions keenable 0 77 empty stdout
+A5-completions tavily 0 77 empty stdout
+A5-completions firecrawl 0 81 empty stdout
+A5-completions donsetch code 12 18 
+A6-coverage research 0 78 empty stdout
+A6-coverage brave 0 79 empty stdout
+A6-coverage exa 0 77 empty stdout
+A6-coverage parallel 0 77 empty stdout
+A6-coverage keenable 0 78 empty stdout
+A6-coverage tavily 0 77 empty stdout
+A6-coverage firecrawl 0 78 empty stdout
+A6-coverage donsetch code 12 19 
+A7-detection research 0 77 empty stdout
+A7-detection brave 0 78 empty stdout
+A7-detection exa 0 77 empty stdout
+A7-detection parallel 0 77 empty stdout
+A7-detection keenable 0 78 empty stdout
+A7-detection tavily 0 76 empty stdout
+A7-detection firecrawl 0 77 empty stdout
+A7-detection donsetch code 12 19 
+A8-render research 0 78 empty stdout
+A8-render brave 0 77 empty stdout
+A8-render exa 0 77 empty stdout
+A8-render parallel 0 77 empty stdout
+A8-render keenable 0 77 empty stdout
+A8-render tavily 0 77 empty stdout
+A8-render firecrawl 0 76 empty stdout
+A8-render donsetch code 2 18 
 {
  "research": {
   "calls": 8,
   "results": 0,
   "zero_result_calls": 8,
   "errors": 8,
-  "median_ms": 124
+  "median_ms": 78
  },
  "brave": {
   "calls": 8,
   "results": 0,
   "zero_result_calls": 8,
   "errors": 8,
-  "median_ms": 111
+  "median_ms": 78
  },
  "exa": {
   "calls": 8,
   "results": 0,
   "zero_result_calls": 8,
   "errors": 8,
-  "median_ms": 118
+  "median_ms": 77
  },
  "parallel": {
   "calls": 8,
   "results": 0,
   "zero_result_calls": 8,
   "errors": 8,
-  "median_ms": 111
+  "median_ms": 77
  },
  "keenable": {
   "calls": 8,
   "results": 0,
   "zero_result_calls": 8,
   "errors": 8,
-  "median_ms": 105
+  "median_ms": 77
  },
  "tavily": {
   "calls": 8,
   "results": 0,
   "zero_result_calls": 8,
   "errors": 8,
-  "median_ms": 95
+  "median_ms": 77
  },
  "firecrawl": {
   "calls": 8,
   "results": 0,
   "zero_result_calls": 8,
   "errors": 8,
-  "median_ms": 93
+  "median_ms": 78
  },
  "donsetch": {
   "calls": 8,
   "results": 79,
   "zero_result_calls": 0,
   "errors": 0,
-  "median_ms": 1711
+  "median_ms": 18
  }
 }
 calls 64 unique_urls 79

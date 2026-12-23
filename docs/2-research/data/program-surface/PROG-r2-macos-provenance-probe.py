@@ -57,7 +57,10 @@ rows = []
 minos_dist = collections.Counter()
 
 for i, p in enumerate(paths):
-    st = os.stat(p)
+    try:
+        st = os.stat(p)
+    except OSError:
+        continue
     lipo = run(f"lipo -archs {json.dumps(p)} 2>/dev/null", timeout=6)
     arch_dist[lipo or "not-macho"] += 1
     cs = run(f"codesign -dv {json.dumps(p)} 2>&1 | head -14")

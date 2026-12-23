@@ -1,0 +1,754 @@
+{
+ "date": "2026-12-23",
+ "host": "macOS 27.3.1 arm64",
+ "probe": {
+  "top": {
+   "present": true,
+   "path": "/usr/bin/top",
+   "--help": {
+    "rc": 1,
+    "timeout": false,
+    "out": 0,
+    "err": 596,
+    "vocab": true,
+    "chars": 596
+   },
+   "-h": {
+    "rc": 0,
+    "timeout": false,
+    "out": 563,
+    "err": 0,
+    "vocab": true,
+    "chars": 563
+   }
+  },
+  "less": {
+   "present": true,
+   "path": "/usr/bin/less",
+   "--help": {
+    "rc": 0,
+    "timeout": false,
+    "out": 15915,
+    "err": 0,
+    "vocab": true,
+    "chars": 15915
+   },
+   "-h": {
+    "rc": 0,
+    "timeout": false,
+    "out": 0,
+    "err": 47,
+    "vocab": false,
+    "chars": 47
+   }
+  },
+  "more": {
+   "present": true,
+   "path": "/usr/bin/more",
+   "--help": {
+    "rc": 0,
+    "timeout": false,
+    "out": 15915,
+    "err": 0,
+    "vocab": true,
+    "chars": 15915
+   },
+   "-h": {
+    "rc": 0,
+    "timeout": false,
+    "out": 0,
+    "err": 47,
+    "vocab": false,
+    "chars": 47
+   }
+  },
+  "vi": {
+   "present": true,
+   "path": "/usr/bin/vi",
+   "--help": {
+    "rc": 0,
+    "timeout": false,
+    "out": 2311,
+    "err": 0,
+    "vocab": true,
+    "chars": 2311
+   },
+   "-h": {
+    "rc": 0,
+    "timeout": false,
+    "out": 2311,
+    "err": 0,
+    "vocab": true,
+    "chars": 2311
+   }
+  },
+  "man": {
+   "present": true,
+   "path": "/usr/bin/man",
+   "--help": {
+    "rc": 1,
+    "timeout": false,
+    "out": 0,
+    "err": 243,
+    "vocab": true,
+    "chars": 243
+   },
+   "-h": {
+    "rc": 1,
+    "timeout": false,
+    "out": 0,
+    "err": 209,
+    "vocab": true,
+    "chars": 209
+   }
+  },
+  "most": {
+   "present": false
+  },
+  "nano": {
+   "present": true,
+   "path": "/usr/bin/nano",
+   "--help": {
+    "rc": 1,
+    "timeout": false,
+    "out": 0,
+    "err": 35,
+    "vocab": false,
+    "chars": 35
+   },
+   "-h": {
+    "rc": 1,
+    "timeout": false,
+    "out": 3216,
+    "err": 0,
+    "vocab": true,
+    "chars": 3216
+   }
+  },
+  "ed": {
+   "present": true,
+   "path": "/bin/ed",
+   "--help": {
+    "rc": 1,
+    "timeout": false,
+    "out": 0,
+    "err": 63,
+    "vocab": true,
+    "chars": 63
+   },
+   "-h": {
+    "rc": 1,
+    "timeout": false,
+    "out": 0,
+    "err": 63,
+    "vocab": true,
+    "chars": 63
+   }
+  },
+  "pico": {
+   "present": true,
+   "path": "/usr/bin/pico",
+   "--help": {
+    "rc": 1,
+    "timeout": false,
+    "out": 0,
+    "err": 35,
+    "vocab": false,
+    "chars": 35
+   },
+   "-h": {
+    "rc": 1,
+    "timeout": false,
+    "out": 3216,
+    "err": 0,
+    "vocab": true,
+    "chars": 3216
+   }
+  },
+  "tmux": {
+   "present": true,
+   "path": "/opt/homebrew/bin/tmux",
+   "--help": {
+    "rc": 1,
+    "timeout": false,
+    "out": 0,
+    "err": 158,
+    "vocab": true,
+    "chars": 158
+   },
+   "-h": {
+    "rc": 0,
+    "timeout": false,
+    "out": 132,
+    "err": 0,
+    "vocab": true,
+    "chars": 132
+   }
+  },
+  "screen": {
+   "present": true,
+   "path": "/usr/bin/screen",
+   "--help": {
+    "rc": 1,
+    "timeout": false,
+    "out": 1766,
+    "err": 0,
+    "vocab": true,
+    "chars": 1766
+   },
+   "-h": {
+    "rc": 1,
+    "timeout": false,
+    "out": 1766,
+    "err": 0,
+    "vocab": true,
+    "chars": 1766
+   }
+  },
+  "watch": {
+   "present": false
+  },
+  "sshd": {
+   "present": true,
+   "path": "/usr/sbin/sshd",
+   "--help": {
+    "rc": 1,
+    "timeout": false,
+    "out": 0,
+    "err": 252,
+    "vocab": true,
+    "chars": 252
+   },
+   "-h": {
+    "rc": 1,
+    "timeout": false,
+    "out": 0,
+    "err": 265,
+    "vocab": true,
+    "chars": 265
+   }
+  },
+  "cupsd": {
+   "present": false
+  },
+  "syslogd": {
+   "present": true,
+   "path": "/usr/sbin/syslogd",
+   "--help": {
+    "rc": -9,
+    "timeout": false,
+    "out": 0,
+    "err": 0,
+    "vocab": false,
+    "chars": 0
+   },
+   "-h": {
+    "rc": -9,
+    "timeout": false,
+    "out": 0,
+    "err": 0,
+    "vocab": false,
+    "chars": 0
+   }
+  },
+  "mDNSResponder": {
+   "present": true,
+   "path": "/usr/sbin/mDNSResponder",
+   "--help": {
+    "rc": 255,
+    "timeout": false,
+    "out": 0,
+    "err": 0,
+    "vocab": false,
+    "chars": 0
+   },
+   "-h": {
+    "rc": 255,
+    "timeout": false,
+    "out": 0,
+    "err": 0,
+    "vocab": false,
+    "chars": 0
+   }
+  },
+  "ntpd": {
+   "present": false
+  },
+  "launchd": {
+   "present": true,
+   "path": "/sbin/launchd",
+   "--help": {
+    "rc": -9,
+    "timeout": false,
+    "out": 0,
+    "err": 0,
+    "vocab": false,
+    "chars": 0
+   },
+   "-h": {
+    "rc": -9,
+    "timeout": false,
+    "out": 0,
+    "err": 0,
+    "vocab": false,
+    "chars": 0
+   }
+  },
+  "configd": {
+   "present": false
+  },
+  "sftp": {
+   "present": true,
+   "path": "/usr/bin/sftp",
+   "--help": {
+    "rc": 1,
+    "timeout": false,
+    "out": 0,
+    "err": 340,
+    "vocab": true,
+    "chars": 340
+   },
+   "-h": {
+    "rc": 1,
+    "timeout": false,
+    "out": 0,
+    "err": 314,
+    "vocab": true,
+    "chars": 314
+   }
+  },
+  "ftp": {
+   "present": false
+  },
+  "telnet": {
+   "present": false
+  },
+  "bc": {
+   "present": true,
+   "path": "/usr/bin/bc",
+   "--help": {
+    "rc": 0,
+    "timeout": false,
+    "out": 6720,
+    "err": 0,
+    "vocab": true,
+    "chars": 6720
+   },
+   "-h": {
+    "rc": 0,
+    "timeout": false,
+    "out": 6720,
+    "err": 0,
+    "vocab": true,
+    "chars": 6720
+   }
+  },
+  "mail": {
+   "present": true,
+   "path": "/usr/bin/mail",
+   "--help": {
+    "rc": 1,
+    "timeout": false,
+    "out": 0,
+    "err": 228,
+    "vocab": true,
+    "chars": 228
+   },
+   "-h": {
+    "rc": 1,
+    "timeout": false,
+    "out": 0,
+    "err": 228,
+    "vocab": true,
+    "chars": 228
+   }
+  },
+  "sqlite3": {
+   "present": true,
+   "path": "/usr/bin/sqlite3",
+   "--help": {
+    "rc": 0,
+    "timeout": false,
+    "out": 0,
+    "err": 3093,
+    "vocab": true,
+    "chars": 3093
+   },
+   "-h": {
+    "rc": 1,
+    "timeout": false,
+    "out": 0,
+    "err": 68,
+    "vocab": true,
+    "chars": 68
+   }
+  },
+  "python3": {
+   "present": true,
+   "path": "/usr/bin/python3",
+   "--help": {
+    "rc": 0,
+    "timeout": false,
+    "out": 5828,
+    "err": 0,
+    "vocab": true,
+    "chars": 5828
+   },
+   "-h": {
+    "rc": 0,
+    "timeout": false,
+    "out": 5828,
+    "err": 0,
+    "vocab": true,
+    "chars": 5828
+   }
+  },
+  "lua": {
+   "present": true,
+   "path": "/opt/homebrew/bin/lua",
+   "--help": {
+    "rc": 1,
+    "timeout": false,
+    "out": 0,
+    "err": 483,
+    "vocab": true,
+    "chars": 483
+   },
+   "-h": {
+    "rc": 1,
+    "timeout": false,
+    "out": 0,
+    "err": 479,
+    "vocab": true,
+    "chars": 479
+   }
+  },
+  "psql": {
+   "present": false
+  },
+  "grep": {
+   "present": true,
+   "path": "/usr/bin/grep",
+   "--help": {
+    "rc": 2,
+    "timeout": false,
+    "out": 0,
+    "err": 240,
+    "vocab": true,
+    "chars": 240
+   },
+   "-h": {
+    "rc": 2,
+    "timeout": false,
+    "out": 0,
+    "err": 240,
+    "vocab": true,
+    "chars": 240
+   }
+  },
+  "sed": {
+   "present": true,
+   "path": "/usr/bin/sed",
+   "--help": {
+    "rc": 1,
+    "timeout": false,
+    "out": 0,
+    "err": 158,
+    "vocab": true,
+    "chars": 158
+   },
+   "-h": {
+    "rc": 1,
+    "timeout": false,
+    "out": 0,
+    "err": 158,
+    "vocab": true,
+    "chars": 158
+   }
+  },
+  "awk": {
+   "present": true,
+   "path": "/usr/bin/awk",
+   "--help": {
+    "rc": 2,
+    "timeout": false,
+    "out": 0,
+    "err": 59,
+    "vocab": false,
+    "chars": 59
+   },
+   "-h": {
+    "rc": 2,
+    "timeout": false,
+    "out": 0,
+    "err": 55,
+    "vocab": false,
+    "chars": 55
+   }
+  },
+  "sort": {
+   "present": true,
+   "path": "/usr/bin/sort",
+   "--help": {
+    "rc": 0,
+    "timeout": false,
+    "out": 363,
+    "err": 0,
+    "vocab": true,
+    "chars": 363
+   },
+   "-h": {
+    "rc": 0,
+    "timeout": false,
+    "out": 0,
+    "err": 0,
+    "vocab": false,
+    "chars": 0
+   }
+  },
+  "tee": {
+   "present": true,
+   "path": "/usr/bin/tee",
+   "--help": {
+    "rc": 1,
+    "timeout": false,
+    "out": 0,
+    "err": 53,
+    "vocab": true,
+    "chars": 53
+   },
+   "-h": {
+    "rc": 1,
+    "timeout": false,
+    "out": 0,
+    "err": 53,
+    "vocab": true,
+    "chars": 53
+   }
+  },
+  "xargs": {
+   "present": true,
+   "path": "/usr/bin/xargs",
+   "--help": {
+    "rc": 1,
+    "timeout": false,
+    "out": 0,
+    "err": 231,
+    "vocab": true,
+    "chars": 231
+   },
+   "-h": {
+    "rc": 1,
+    "timeout": false,
+    "out": 0,
+    "err": 222,
+    "vocab": true,
+    "chars": 222
+   }
+  },
+  "env": {
+   "present": true,
+   "path": "/usr/bin/env",
+   "--help": {
+    "rc": 1,
+    "timeout": false,
+    "out": 0,
+    "err": 145,
+    "vocab": true,
+    "chars": 145
+   },
+   "-h": {
+    "rc": 1,
+    "timeout": false,
+    "out": 0,
+    "err": 145,
+    "vocab": true,
+    "chars": 145
+   }
+  },
+  "timeout": {
+   "present": true,
+   "path": "/usr/bin/timeout",
+   "--help": {
+    "rc": 1,
+    "timeout": false,
+    "out": 0,
+    "err": 169,
+    "vocab": true,
+    "chars": 169
+   },
+   "-h": {
+    "rc": 1,
+    "timeout": false,
+    "out": 0,
+    "err": 169,
+    "vocab": true,
+    "chars": 169
+   }
+  },
+  "nice": {
+   "present": true,
+   "path": "/usr/bin/nice",
+   "--help": {
+    "rc": 1,
+    "timeout": false,
+    "out": 0,
+    "err": 32,
+    "vocab": false,
+    "chars": 32
+   },
+   "-h": {
+    "rc": 1,
+    "timeout": false,
+    "out": 0,
+    "err": 76,
+    "vocab": true,
+    "chars": 76
+   }
+  },
+  "shasum": {
+   "present": true,
+   "path": "/usr/bin/shasum",
+   "--help": {
+    "rc": 0,
+    "timeout": false,
+    "out": 1912,
+    "err": 0,
+    "vocab": true,
+    "chars": 1912
+   },
+   "-h": {
+    "rc": 0,
+    "timeout": false,
+    "out": 1912,
+    "err": 0,
+    "vocab": true,
+    "chars": 1912
+   }
+  },
+  "md5": {
+   "present": true,
+   "path": "/sbin/md5",
+   "--help": {
+    "rc": 1,
+    "timeout": false,
+    "out": 0,
+    "err": 90,
+    "vocab": true,
+    "chars": 90
+   },
+   "-h": {
+    "rc": 1,
+    "timeout": false,
+    "out": 0,
+    "err": 81,
+    "vocab": true,
+    "chars": 81
+   }
+  },
+  "openssl": {
+   "present": true,
+   "path": "/usr/bin/openssl",
+   "--help": {
+    "rc": 0,
+    "timeout": false,
+    "out": 0,
+    "err": 2276,
+    "vocab": false,
+    "chars": 2276
+   },
+   "-h": {
+    "rc": 0,
+    "timeout": false,
+    "out": 0,
+    "err": 2272,
+    "vocab": false,
+    "chars": 2272
+   }
+  },
+  "zip": {
+   "present": true,
+   "path": "/usr/bin/zip",
+   "--help": {
+    "rc": 0,
+    "timeout": false,
+    "out": 1422,
+    "err": 0,
+    "vocab": true,
+    "chars": 1422
+   },
+   "-h": {
+    "rc": 0,
+    "timeout": false,
+    "out": 1422,
+    "err": 0,
+    "vocab": true,
+    "chars": 1422
+   }
+  },
+  "unzip": {
+   "present": true,
+   "path": "/usr/bin/unzip",
+   "--help": {
+    "rc": 0,
+    "timeout": false,
+    "out": 1477,
+    "err": 0,
+    "vocab": true,
+    "chars": 1477
+   },
+   "-h": {
+    "rc": 0,
+    "timeout": false,
+    "out": 1477,
+    "err": 0,
+    "vocab": true,
+    "chars": 1477
+   }
+  },
+  "tar": {
+   "present": true,
+   "path": "/usr/bin/tar",
+   "--help": {
+    "rc": 0,
+    "timeout": false,
+    "out": 1137,
+    "err": 0,
+    "vocab": true,
+    "chars": 1137
+   },
+   "-h": {
+    "rc": 0,
+    "timeout": false,
+    "out": 1137,
+    "err": 0,
+    "vocab": true,
+    "chars": 1137
+   }
+  },
+  "gzip": {
+   "present": true,
+   "path": "/usr/bin/gzip",
+   "--help": {
+    "rc": 0,
+    "timeout": false,
+    "out": 0,
+    "err": 1030,
+    "vocab": true,
+    "chars": 1030
+   },
+   "-h": {
+    "rc": 0,
+    "timeout": false,
+    "out": 0,
+    "err": 1030,
+    "vocab": true,
+    "chars": 1030
+   }
+  }
+ },
+ "multi": {
+  "openssl": "/usr/bin/openssl",
+  "shasum": "/usr/bin/shasum"
+ }
+}

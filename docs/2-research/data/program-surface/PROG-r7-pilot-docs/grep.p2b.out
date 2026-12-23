@@ -1,0 +1,133 @@
+{
+  "name": "grep",
+  "summary": "A file pattern searcher utility that searches input files for matching patterns.",
+  "usage": "grep [-abcdDEFGHhIiJLlMmnOopqRSsUVvwXxZz] [-A num] [-B num] [-C num] [-e pattern] [-f file] [--binary-files=value] [--color[=when]] [--colour[=when]] [--context=num] [--label] [--line-buffered] [--null] [pattern] [file ...]",
+  "args": [
+    {
+      "name": "pattern",
+      "arity": "0",
+      "kind": "file"
+    },
+    {
+      "name": "file",
+      "arity": "0",
+      "kind": "file"
+    }
+  ],
+  "options": [
+    {
+      "name": "--after-context",
+      "arg": true,
+      "kind": "flag"
+    },
+    {
+      "name": "--before-context",
+      "arg": true,
+      "kind": "flag"
+    },
+    {
+      "name": "--binary-files",
+      "arg": true,
+      "kind": "flag"
+    },
+    {
+      "name": "--color",
+      "arg": true,
+      "kind": "flag"
+    },
+    {
+      "name": "--colour",
+      "arg": true,
+      "kind": "flag"
+    },
+    {
+      "name": "--context",
+      "arg": true,
+      "kind": "flag"
+    },
+    {
+      "name": "--label",
+      "arg": true,
+      "kind": "flag"
+    },
+    {
+      "name": "--line-buffered",
+      "arg": true,
+      "kind": "flag"
+    },
+    {
+      "name": "--null",
+      "arg": true,
+      "kind": "flag"
+    },
+    {
+      "name": "--regexp",
+      "arg": true,
+      "kind": "flag"
+    },
+    {
+      "name": "--text",
+      "arg": true,
+      "kind": "flag"
+    },
+    {
+      "name": "--devices",
+      "arg": true,
+      "kind": "flag"
+    },
+    {
+      "name": "--directories",
+      "arg": true,
+      "kind": "flag"
+    },
+    {
+      "name": "--extended-regexp",
+      "arg": true,
+      "kind": "flag"
+    },
+    {
+      "name": "--fixed-strings",
+      "arg": true,
+      "kind": "flag"
+    },
+    {
+      "name": "--file",
+      "arg": true,
+      "kind": "flag"
+    },
+    {
+      "name": "--basic-regexp",
+      "arg": true,
+      "kind": "flag"
+    },
+    {
+      "name": "--include",
+      "arg": true,
+      "kind": "flag"
+    },
+    {
+      "name": "--exclude",
+      "arg": true,
+      "kind": "flag"
+    },
+    {
+      "name": "--exclude-dir",
+      "arg": true,
+      "kind": "flag"
+    },
+    {
+      "name": "--help",
+      "arg": true,
+      "kind": "flag"
+    }
+  ],
+  "env": [
+    "GREP_COLOR"
+  ],
+  "files": [
+    "GREP_COLOR"
+  ],
+  "subcommands": []
+} [end of text]
+
+

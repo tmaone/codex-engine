@@ -1,0 +1,85 @@
+{
+ "item": "R-PROG-8",
+ "queries": 9,
+ "calls": 72,
+ "providers": {
+  "auto": {
+   "calls": 9,
+   "results": 180,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 689
+  },
+  "brave": {
+   "calls": 9,
+   "results": 175,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 1267
+  },
+  "exa": {
+   "calls": 9,
+   "results": 180,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 179
+  },
+  "parallel": {
+   "calls": 9,
+   "results": 180,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 709
+  },
+  "keenable": {
+   "calls": 9,
+   "results": 90,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 661
+  },
+  "tavily": {
+   "calls": 9,
+   "results": 180,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 946
+  },
+  "firecrawl": {
+   "calls": 9,
+   "results": 96,
+   "zero_result_calls": 4,
+   "errors": 4,
+   "median_ms": 6487
+  },
+  "donsetch": {
+   "calls": 9,
+   "results": 108,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 1221
+  }
+ },
+ "unique_urls": 748,
+ "pages_read": 17,
+ "pages_read_list": [
+  "https://man7.org/linux/man-pages/man7/man-pages.7.license.html",
+  "https://www.gnu.org/prep/standards/html_node/Man-Pages.html",
+  "https://manpages.debian.org/about.html",
+  "https://raw.githubusercontent.com/tldr-pages/tldr/main/LICENSE.md",
+  "https://raw.githubusercontent.com/containers/bubblewrap/main/README.md",
+  "https://manpages.debian.org/unstable/manpages/man-pages.7.en.html",
+  "https://metadata.ftp-master.debian.org/changelogs/main/m/manpages/manpages_6.9.1-1_copyright",
+  "https://apple.stackexchange.com/questions/239484/does-apple-provide-a-web-site-with-content-of-man-pages-for-the-command-line-c",
+  "https://lwn.net/Articles/989215/",
+  "https://www.kernel.org/doc/man-pages/",
+  "https://www.apple.com/legal/sla/docs/macOS27.pdf",
+  "https://www.debian.org/doc/debian-policy/ch-docs.html",
+  "https://raw.githubusercontent.com/idank/explainshell/master/README.md",
+  "https://www.copyright.gov/help/faq/faq-protect.html",
+  "https://snapshot.debian.org/",
+  "https://huggingface.co/api/datasets/dougiefresh/manpages",
+  "https://huggingface.co/api/datasets/tmskss/linux-man-pages-tldr-summarized"
+ ],
+ "ts": "2026-12-23T11:03:23"
+}

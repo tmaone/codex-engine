@@ -1,0 +1,202 @@
+{
+  "name": "grep",
+  "summary": "A file pattern searcher with options for binary handling, context, and regex types",
+  "usage": "grep [-abcdDEFGHhIiJLlMmnOopqRSsUVvwXxZz] [-A num] [-B num] [-C num] [-e pattern] [-f file] [--binary-files=value] [--color[=when]] [--colour[=when]] [--context=num] [--label] [--line-buffered] [--null] [pattern] [file ...]",
+  "args": [
+    {
+      "name": "A",
+      "arity": "1",
+      "kind": "number"
+    },
+    {
+      "name": "B",
+      "arity": "1",
+      "kind": "number"
+    },
+    {
+      "name": "C",
+      "arity": "1",
+      "kind": "number"
+    },
+    {
+      "name": "E",
+      "arity": "1",
+      "kind": "number"
+    },
+    {
+      "name": "f",
+      "arity": "1",
+      "kind": "number"
+    },
+    {
+      "name": "H",
+      "arity": "1",
+      "kind": "number"
+    }
+  ],
+  "options": [
+    {
+      "name": "A",
+      "arg": true,
+      "kind": "number"
+    },
+    {
+      "name": "B",
+      "arg": true,
+      "kind": "number"
+    },
+    {
+      "name": "C",
+      "arg": true,
+      "kind": "number"
+    },
+    {
+      "name": "E",
+      "arg": true,
+      "kind": "number"
+    },
+    {
+      "name": "f",
+      "arg": true,
+      "kind": "number"
+    },
+    {
+      "name": "H",
+      "arg": true,
+      "kind": "number"
+    },
+    {
+      "name": "i",
+      "arg": true,
+      "kind": "number"
+    },
+    {
+      "name": "l",
+      "arg": true,
+      "kind": "number"
+    },
+    {
+      "name": "m",
+      "arg": true,
+      "kind": "number"
+    },
+    {
+      "name": "n",
+      "arg": true,
+      "kind": "number"
+    },
+    {
+      "name": "o",
+      "arg": true,
+      "kind": "number"
+    },
+    {
+      "name": "p",
+      "arg": true,
+      "kind": "number"
+    },
+    {
+      "name": "q",
+      "arg": true,
+      "kind": "number"
+    },
+    {
+      "name": "r",
+      "arg": true,
+      "kind": "number"
+    },
+    {
+      "name": "s",
+      "arg": true,
+      "kind": "number"
+    },
+    {
+      "name": "t",
+      "arg": true,
+      "kind": "number"
+    },
+    {
+      "name": "u",
+      "arg": true,
+      "kind": "number"
+    },
+    {
+      "name": "v",
+      "arg": true,
+      "kind": "number"
+    },
+    {
+      "name": "w",
+      "arg": true,
+      "kind": "number"
+    },
+    {
+      "name": "x",
+      "arg": true,
+      "kind": "number"
+    },
+    {
+      "name": "z",
+      "arg": true,
+      "kind": "number"
+    }
+  ],
+  "env": [
+    "GREP_COLOR",
+    "GREP_CONTEXT",
+    "GREP_LABEL",
+    "GREP_LINE_BUFFERED",
+    "GREP_NULL",
+    "GREP_FIXED",
+    "GREP_BINARY",
+    "GREP_BINARY_FILES",
+    "GREP_BINARY_FILES_WITH_MATCH",
+    "GREP_BINARY_FILES_WITHOUT_MATCH",
+    "GREP_BINARY_FILES_WITHOUT_MATCH",
+    "GREP_BINARY_FILES_WITHOUT_MATCH",
+    "GREP_BINARY_FILES_WITHOUT_MATCH",
+    "GREP_BINARY_FILES_WITHOUT_MATCH",
+    "GREP_BINARY_FILES_WITHOUT_MATCH",
+    "GREP_BINARY_FILES_WITHOUT_MATCH",
+    "GREP_BINARY_FILES_WITHOUT_MATCH",
+    "GREP_BINARY_FILES_WITHOUT_MATCH",
+    "GREP_BINARY_FILES_WITHOUT_MATCH",
+    "GREP_BINARY_FILES_WITHOUT_MATCH"
+  ],
+  "files": [
+    "file",
+    "pattern",
+    "file",
+    "pattern",
+    "file",
+    "pattern",
+    "file",
+    "pattern",
+    "file",
+    "pattern",
+    "file",
+    "pattern",
+    "file",
+    "pattern",
+    "file",
+    "pattern",
+    "file",
+    "pattern",
+    "file",
+    "pattern"
+  ],
+  "subcommands": [
+    "grep",
+    "egrep",
+    "fgrep",
+    "rgrep",
+    "bzgrep",
+    "bzegrep",
+    "bzfgrep",
+    "zgrep",
+    "zegrep",
+    "zfgrep"
+  ]
+} [end of text]
+
+

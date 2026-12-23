@@ -1,0 +1,67 @@
+{
+ "item": "R-PROG-2",
+ "queries": 10,
+ "angles": 10,
+ "calls": 80,
+ "results": 1187,
+ "unique_urls": 730,
+ "providers": {
+  "research-fused": {
+   "calls": 10,
+   "results": 200,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 2494
+  },
+  "brave": {
+   "calls": 10,
+   "results": 195,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 914
+  },
+  "exa": {
+   "calls": 10,
+   "results": 200,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 671
+  },
+  "parallel": {
+   "calls": 10,
+   "results": 200,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 791
+  },
+  "keenable": {
+   "calls": 10,
+   "results": 100,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 707
+  },
+  "tavily": {
+   "calls": 10,
+   "results": 200,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 380
+  },
+  "firecrawl": {
+   "calls": 10,
+   "results": 0,
+   "zero_result_calls": 10,
+   "errors": 10,
+   "median_ms": 562
+  },
+  "donsetch": {
+   "calls": 10,
+   "results": 92,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 1049
+  }
+ },
+ "ts": "2026-12-23T11:02:39"
+}

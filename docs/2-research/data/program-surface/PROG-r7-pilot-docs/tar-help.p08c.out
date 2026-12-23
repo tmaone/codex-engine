@@ -1,0 +1,148 @@
+{
+  "name": "tar",
+  "summary": "Manipulate archive files with various options for compression, extraction, and listing",
+  "usage": "tar [options] [file | dir] [archive]",
+  "args": [
+    {
+      "name": "c",
+      "arity": "1",
+      "kind": "enum"
+    },
+    {
+      "name": "r",
+      "arity": "1",
+      "kind": "enum"
+    },
+    {
+      "name": "t",
+      "arity": "1",
+      "kind": "enum"
+    },
+    {
+      "name": "u",
+      "arity": "1",
+      "kind": "enum"
+    },
+    {
+      "name": "x",
+      "arity": "1",
+      "kind": "enum"
+    },
+    {
+      "name": "b",
+      "arity": "1",
+      "kind": "enum"
+    }
+  ],
+  "options": [
+    {
+      "name": "b",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "f",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "v",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "w",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "z",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "j",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "J",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "--lzma",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "--format",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "--exclude",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "-C",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "@",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "k",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "m",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "O",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "p",
+      "arg": true,
+      "kind": "enum"
+    }
+  ],
+  "env": [
+    "libarchive",
+    "libzlib",
+    "liblzma",
+    "bz2lib"
+  ],
+  "files": [
+    "bsdtar",
+    "libarchive",
+    "zlib",
+    "1.2.12",
+    "liblzma",
+    "5.4.3",
+    "bz2lib",
+    "1.0.8"
+  ],
+  "subcommands": [
+    "tar",
+    "bsdtar",
+    "libarchive",
+    "zlib",
+    "1.2.12",
+    "liblzma",
+    "5.4.3",
+    "bz2lib",
+    "1.0.8"
+  ]
+} [end of text]
+
+

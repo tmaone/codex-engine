@@ -1,0 +1,22 @@
+== man binaries: 320 /usr/bin/man 136632 /usr/bin/man.REAL 
+== man.REAL --version: man 2.13.1
+== man.REAL -w ls: No manual entry for ls
+== man.REAL -w printf: /usr/share/man/man3/printf.3.gz
+== man.REAL -k .: 3258
+== man.REAL whatis ls: ls: nothing appropriate.
+== man1 listing sample: apropos.1.gz choom.1.gz chrt.1.gz col.1.gz colcrt.1.gz colrm.1.gz column.1.gz demandoc.1.gz dh_bash-completion.1.gz diffman-git.1.gz dmesg.1.gz eqn.1.gz 
+== find ls page: 
+== count entries: 3585
+== count files: 1899; symlinks: 1686
+== gz: 3585; plain: 0
+== ls.1 first line: 
+== TH line: 0
+== mdoc share in man1 (400):     140 man 
+== overstrike in groff -man: 0
+== man -P cat|col -b line 3: 
+== mandoc -T tree: 0 bytes, first: 
+== mandoc -T lint: 1 msgs: mandoc: /usr/share/man/man1/ls.1.gz: BADARG: bad command line argument: No such file or directory|
+== mandoc -T json: mandoc: BADARG: bad command line argument: -T json
+== mandoc -T markdown: 
+== info pages: 8 top-level
+== info dir index bytes: 10286

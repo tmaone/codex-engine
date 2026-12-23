@@ -1,0 +1,5 @@
+er second)
+0.25.238.164 I common_perf_print:       total time =   24622.89 ms /  3111 tokens
+0.25.238.165 I common_perf_print: unaccounted time =      38.47 ms /   0.2 %      (total - sampling - prompt eval - eval) / (total)
+0.25.238.165 I common_perf_print:    graphs reused =       1549
+0.25.238.165 I common_perf_print:   graph reallocs =          0    /     0        (same size) / (changed size)

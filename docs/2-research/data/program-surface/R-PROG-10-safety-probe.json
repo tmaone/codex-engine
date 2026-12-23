@@ -1,0 +1,186 @@
+{
+ "ts": "2026-12-23T10:57:12",
+ "host": "macOS 27.3.1 arm64",
+ "results": {
+  "P1": {
+   "command": "probe-helpful --help",
+   "rc": 0,
+   "stdout_first": "usage: probe-helpful [-x]",
+   "side_effect_file_created": true,
+   "finding": "--help ran the program body: marker written"
+  },
+  "P2": {
+   "command": "probe-destructive --help (ignores all args)",
+   "rc": 0,
+   "files_created_by_help_call": 10,
+   "finding": "a program that ignores --help performed its default action"
+  },
+  "P3": {
+   "command": "probe-hung (sleep 60) under subprocess timeout=2",
+   "timed_out": true,
+   "wall_s": 2.0,
+   "finding": "timeout is enforced by the harness, not the program"
+  },
+  "P4": {
+   "command": "probe-helpful with env={PATH} and stdin=/dev/null",
+   "rc": 0,
+   "stdout_len": 26,
+   "finding": "empty env + closed stdin still ran; no HOME, no DYLD_*"
+  },
+  "P5": {
+   "command": "sandbox-exec -p '(version 1)(allow default)(deny file-write*)(deny network*)' probe-helpful --help",
+   "rc": 0,
+   "stderr": "/Users/mds/.hermes/cache/scratch/prog10-bly986ml/probe-helpful: line 3: /Users/mds/.hermes/cache/scratch/prog10-bly986ml/marker: Operation not permitted",
+   "marker_created": false,
+   "finding": "seatbelt profile denied the write; program still executed"
+  },
+  "P6": {
+   "command": "DYLD_PRINT_LIBRARIES=1 LD_PRELOAD=/nonexistent.so /bin/ls /",
+   "rc": 0,
+   "stderr_lines": 0,
+   "finding": "dyld ignored the injection for the platform binary (0 lines)"
+  },
+  "P7": {
+   "command": "PATH=<fake>:/usr/bin:/bin ls",
+   "stdout": "HIJACKED",
+   "absolute_path_stdout": "/",
+   "finding": "bare-name lookup took the fake binary; absolute path did not"
+  },
+  "P8": {
+   "injected_text_present_in_source": true,
+   "payload_extra_keys": [
+    "note"
+   ],
+   "schema_additionalProperties=false_rejects": true,
+   "whole_text_grounding_would_pass": [
+    "--verbose",
+    "--pwned"
+   ],
+   "raw_roff_grounding_pass": [],
+   "options_section_grounding_pass": [
+    "--verbose"
+   ],
+   "options_section_grounding_fail": [
+    "--pwned"
+   ],
+   "finding": "injection payload fails (a) unknown-key check (b) OPTIONS-section grounding; whole-text substring grounding would NOT catch --pwned because the injected prose names it; raw roff escapes make even real options fail until normalised"
+  },
+  "P9": {
+   "surface_unique_names": 1271,
+   "classes": {
+    "delete_overwrite": {
+     "n": 12,
+     "names": [
+      "dd",
+      "mv",
+      "newfs_apfs",
+      "newfs_exfat",
+      "newfs_fskit",
+      "newfs_hfs",
+      "newfs_msdos",
+      "newfs_udf",
+      "rm",
+      "rmdir",
+      "truncate",
+      "unlink"
+     ]
+    },
+    "power_state": {
+     "n": 5,
+     "names": [
+      "halt",
+      "pmset",
+      "reboot",
+      "shutdown",
+      "systemsetup"
+     ]
+    },
+    "storage_partition": {
+     "n": 35,
+     "names": [
+      "asr",
+      "bless",
+      "diskutil",
+      "fdesetup",
+      "fdisk",
+      "fsck",
+      "fsck_apfs",
+      "fsck_cs",
+      "fsck_exfat",
+      "fsck_fskit",
+      "fsck_hfs",
+      "fsck_msdos"
+     ]
+    },
+    "auth_identity": {
+     "n": 11,
+     "names": [
+      "csrutil",
+      "dscl",
+      "kextload",
+      "kmutil",
+      "nvram",
+      "passwd",
+      "security",
+      "spctl",
+      "su",
+      "sudo",
+      "sysadminctl"
+     ]
+    },
+    "scheduler_service": {
+     "n": 4,
+     "names": [
+      "at",
+      "batch",
+      "crontab",
+      "launchctl"
+     ]
+    },
+    "perm_owner": {
+     "n": 5,
+     "names": [
+      "chflags",
+      "chgrp",
+      "chmod",
+      "chown",
+      "install"
+     ]
+    },
+    "network_config": {
+     "n": 8,
+     "names": [
+      "arp",
+      "ifconfig",
+      "ipconfig",
+      "ndp",
+      "networksetup",
+      "pfctl",
+      "route",
+      "scutil"
+     ]
+    },
+    "system_tuning": {
+     "n": 5,
+     "names": [
+      "defaults",
+      "purge",
+      "softwareupdate",
+      "sysctl",
+      "zic"
+     ]
+    },
+    "kill": {
+     "n": 3,
+     "names": [
+      "kill",
+      "killall",
+      "pkill"
+     ]
+    }
+   },
+   "total_matched": 88,
+   "finding": "a name-regex never-invoke list covers a small share; the rest still need a sandbox"
+  }
+ }
+}

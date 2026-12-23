@@ -1,0 +1,297 @@
+{
+  "name": "curl",
+  "summary": "A tool for transferring data from or to a server using URLs.",
+  "usage": "curl [options / URLs]",
+  "args": [
+    {
+      "name": "verbose",
+      "arity": "0",
+      "kind": "file"
+    },
+    {
+      "name": "help",
+      "arity": "0",
+      "kind": "file"
+    },
+    {
+      "name": "version",
+      "arity": "0",
+      "kind": "file"
+    },
+    {
+      "name": "help",
+      "arity": "0",
+      "kind": "file"
+    },
+    {
+      "name": "help",
+      "arity": "0",
+      "kind": "file"
+    },
+    {
+      "name": "help",
+      "arity": "0",
+      "kind": "file"
+    }
+  ],
+  "options": [
+    {
+      "name": "help",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "help",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "help",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "help",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "help",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "help",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "help",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "help",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "help",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "help",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "help",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "help",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "help",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "help",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "help",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "help",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "help",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "help",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "help",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "help",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "help",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "help",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "help",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "help",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "help",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "help",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "help",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "help",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "help",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "help",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "help",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "help",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "help",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "help",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "help",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "help",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "help",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "help",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "help",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "help",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "help",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "help",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "help",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "help",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "help",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "help",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "help",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "help",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "help",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "help",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "help",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "help",
+      "arg": true,
+
+

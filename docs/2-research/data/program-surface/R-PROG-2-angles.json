@@ -1,0 +1,10 @@
+[
+ {"angle": "B1-pkgutil-receipts", "query": "pkgutil --pkgs --file-info --pkg-info macOS receipts /var/db/receipts /Library/Receipts bill of materials", "donsetch_intent": "auto"},
+ {"angle": "B2-homebrew-provenance", "query": "Homebrew Cellar INSTALL_RECEIPT.json installed_on_request brew list --versions brew info --json provenance", "donsetch_intent": "auto"},
+ {"angle": "B3-linux-package-ownership", "query": "dpkg -S rpm -qf pacman -Qo apk info --who-owns which package owns a file database", "donsetch_intent": "auto"},
+ {"angle": "B4-infer-attribution-no-db", "query": "identify where a binary came from without package database codesign -dv otool LC_BUILD_VERSION build ID ELF .comment section strings", "donsetch_intent": "code"},
+ {"angle": "B5-binary-provenance-identity", "query": "GNU build-id ELF note unique build id reproducible builds software provenance attestation SLSA in-toto", "donsetch_intent": "paper"},
+ {"angle": "B6-language-package-managers", "query": "pip npm cargo gem go install package ownership of binary provenance shim which tool installed", "donsetch_intent": "auto"},
+ {"angle": "B7-nix-store-provenance", "query": "Nix store path hash derivation provenance nix-store query nix why-depends binary origin", "donsetch_intent": "auto"},
+ {"angle": "B8-macos-code-signature-identity", "query": "codesign identifier TeamIdentifier designated requirement hardened runtime interface manager attribution macOS binaries", "donsetch_intent": "auto"}
+]

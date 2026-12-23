@@ -1,0 +1,74 @@
+{
+  "name": "jq",
+  "summary": "A command-line JSON processor that transforms JSON documents.",
+  "usage": "jq [options...] filter [files...]",
+  "args": [
+    {
+      "name": "null-input",
+      "arity": "0",
+      "kind": "file"
+    },
+    {
+      "name": "raw-input",
+      "arity": "0",
+      "kind": "file"
+    },
+    {
+      "name": "slurp",
+      "arity": "0",
+      "kind": "file"
+    },
+    {
+      "name": "compact-output",
+      "arity": "0",
+      "kind": "file"
+    },
+    {
+      "name": "raw-output",
+      "arity": "0",
+      "kind": "file"
+    },
+    {
+      "name": "raw-output0",
+      "arity": "0",
+      "kind": "file"
+    }
+  ],
+  "options": [
+    {
+      "name": "--null-input",
+      "arg": false,
+      "kind": "file"
+    },
+    {
+      "name": "--raw-input",
+      "arg": false,
+      "kind": "file"
+    },
+    {
+      "name": "--slurp",
+      "arg": false,
+      "kind": "file"
+    },
+    {
+      "name": "--compact-output",
+      "arg": false,
+      "kind": "file"
+    },
+    {
+      "name": "--raw-output",
+      "arg": false,
+      "kind": "file"
+    },
+    {
+      "name": "--raw-output0",
+      "arg": false,
+      "kind": "file"
+    }
+  ],
+  "env": [],
+  "files": [],
+  "subcommands": []
+} [end of text]
+
+

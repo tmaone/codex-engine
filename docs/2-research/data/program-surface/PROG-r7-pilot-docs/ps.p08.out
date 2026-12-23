@@ -1,0 +1,141 @@
+{
+  "name": "ps",
+  "summary": "Process status utility",
+  "usage": "ps [-AaCcEefhjlMmrSTvwXx] [-O fmt | -o fmt] [-G gid[,gid...]] ...",
+  "args": [
+    {
+      "name": "A",
+      "arity": "1",
+      "kind": "file"
+    },
+    {
+      "name": "a",
+      "arity": "1",
+      "kind": "file"
+    },
+    {
+      "name": "C",
+      "arity": "1",
+      "kind": "file"
+    },
+    {
+      "name": "e",
+      "arity": "1",
+      "kind": "file"
+    },
+    {
+      "name": "f",
+      "arity": "1",
+      "kind": "file"
+    },
+    {
+      "name": "h",
+      "arity": "1",
+      "kind": "file"
+    }
+  ],
+  "options": [
+    {
+      "name": "-A",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "-a",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "-C",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "-c",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "-d",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "-E",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "-e",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "-f",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "-G",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "-g",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "-h",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "-j",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "-L",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "-l",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "-M",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "-m",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "-O",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "-o",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "-p",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "-r",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "-S",
+      "
+

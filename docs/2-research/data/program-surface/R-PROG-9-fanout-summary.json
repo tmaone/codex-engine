@@ -1,6 +1,6 @@
 {
  "item": "R-PROG-9",
- "ts": "2026-12-23T09:53:40Z",
+ "ts": "2026-12-23T09:59:07Z",
  "queries": 8,
  "query_angles": {
   "B1": "local LLM inference cost per document on-device extraction tokens per second Apple silicon llama.cpp",
@@ -16,65 +16,65 @@
  "providers": {
   "research": {
    "calls": 8,
-   "results": 0,
-   "zero_result_calls": 8,
-   "errors": 8,
-   "median_ms": 86
+   "results": 160,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 1773
   },
   "brave": {
    "calls": 8,
-   "results": 0,
-   "zero_result_calls": 8,
-   "errors": 8,
-   "median_ms": 82
+   "results": 158,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 869
   },
   "exa": {
    "calls": 8,
-   "results": 0,
-   "zero_result_calls": 8,
-   "errors": 8,
-   "median_ms": 83
+   "results": 160,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 611
   },
   "parallel": {
    "calls": 8,
-   "results": 0,
-   "zero_result_calls": 8,
-   "errors": 8,
-   "median_ms": 87
+   "results": 160,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 758
   },
   "keenable": {
    "calls": 8,
-   "results": 0,
-   "zero_result_calls": 8,
-   "errors": 8,
-   "median_ms": 94
+   "results": 80,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 659
   },
   "tavily": {
    "calls": 8,
-   "results": 0,
-   "zero_result_calls": 8,
-   "errors": 8,
-   "median_ms": 106
+   "results": 160,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 348
   },
   "firecrawl": {
    "calls": 8,
-   "results": 0,
-   "zero_result_calls": 8,
-   "errors": 8,
-   "median_ms": 104
+   "results": 20,
+   "zero_result_calls": 7,
+   "errors": 6,
+   "median_ms": 517
   },
   "donsetch": {
    "calls": 16,
    "results": 186,
    "zero_result_calls": 0,
    "errors": 0,
-   "median_ms": 1585
+   "median_ms": 1066
   }
  },
  "calls": 72,
- "results_total": 186,
- "unique_urls": 91,
- "unique_domains": 62,
+ "results_total": 1084,
+ "unique_urls": 618,
+ "unique_domains": 354,
  "pages_read": null,
  "pages_read_urls": [],
  "note": "Fan-out through the web-search-plus plugin CLI (search.py --mode research --research-time-budget 45; --provider <p> --max-results 20 --compact --json --no-cache) with keys from ~/.hermes/.env, plus donsetch (--intent paper|code)."

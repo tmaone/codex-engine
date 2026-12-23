@@ -1,0 +1,130 @@
+{
+  "name": "tar",
+  "summary": "Manipulates tape archives by creating, listing, or extracting files.",
+  "usage": "tar [bundled-flags ⟨args⟩] [⟨file⟩ | ⟨pattern⟩ ...]",
+  "args": [
+    {
+      "name": "bundled-flags",
+      "arity": "0",
+      "kind": "file"
+    },
+    {
+      "name": "args",
+      "arity": "0",
+      "kind": "file"
+    },
+    {
+      "name": "file",
+      "arity": "0",
+      "kind": "file"
+    },
+    {
+      "name": "pattern",
+      "arity": "0",
+      "kind": "file"
+    }
+  ],
+  "options": [
+    {
+      "name": "c",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "r",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "f",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "t",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "x",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "auto-compress",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "acls",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "block-size",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "cd",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "directory",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "chroot",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "clear-nochange-fflags",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "exclude",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "exclude-vcs",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "fflags",
+      "arg": true,
+      "kind": "file"
+    }
+  ],
+  "env": [],
+  "files": [
+    "archive-file",
+    "original.tar",
+    "source.c",
+    "source.h",
+    "newfile",
+    "archive.tgz",
+    "archive.tar.bz2.uu",
+    "archive.zip",
+    "archive.xxx",
+    "original.tar",
+    "newfile",
+    "archive.tgz",
+    "archive.tar.bz2.uu",
+    "archive.zip",
+    "archive.xxx",
+    "source.c",
+    "source.h",
+    "archive.tgz",
+    "archive.tar.bz2.uu",
+    "archive.zip"
+  ],
+  "subcommands": []
+} [end of text]
+
+

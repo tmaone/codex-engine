@@ -1,0 +1,225 @@
+{
+ "n": 120,
+ "per_form": {
+  "--help": {
+   "full_help": 31,
+   "usage_error": 36
+  },
+  "-h": {
+   "full_help": 26,
+   "usage_error": 36
+  },
+  "-help": {
+   "full_help": 23,
+   "usage_error": 39
+  },
+  "-?": {
+   "full_help": 16,
+   "usage_error": 48
+  },
+  "--usage": {
+   "full_help": 15,
+   "usage_error": 49
+  },
+  "-H": {
+   "full_help": 16,
+   "usage_error": 41
+  },
+  "help": {
+   "full_help": 10,
+   "usage_error": 13
+  },
+  "h": {
+   "full_help": 10,
+   "usage_error": 12
+  },
+  "?": {
+   "full_help": 9,
+   "usage_error": 14
+  },
+  "usage": {
+   "full_help": 10,
+   "usage_error": 36
+  }
+ },
+ "union_full_help": 67,
+ "union_full_or_usage": 83,
+ "classic_full_help": 33,
+ "classic_any": 71,
+ "rescued_by_extended_full_help": [
+  "bitesize.d",
+  "bunzip2",
+  "bzless",
+  "cal",
+  "captoinfo",
+  "cvcp",
+  "cvmkdir",
+  "delv",
+  "erb",
+  "eyapp5.34",
+  "fmt",
+  "host",
+  "install",
+  "iopattern",
+  "lskq",
+  "lwp-request",
+  "mib2c-update",
+  "newproc.d",
+  "openssl",
+  "pidpersec.d",
+  "plockstat",
+  "pod2html",
+  "pod2readme",
+  "priclass.d",
+  "ptar5.34",
+  "sandbox-exec",
+  "sftp",
+  "snmpdelta",
+  "snmpusm",
+  "snmpwalk",
+  "ssh-add",
+  "ssh-keyscan",
+  "xpath5.34",
+  "yaa"
+ ],
+ "rescued_by_extended_any": [
+  "bunzip2",
+  "captoinfo",
+  "erb",
+  "iconutil",
+  "mib2c-update",
+  "par5.34.pl",
+  "pod2html",
+  "pod2readme",
+  "pp",
+  "ppdmerge",
+  "sftp",
+  "ssh-add"
+ ],
+ "no_help_at_all": [
+  "bg",
+  "bitesize.d",
+  "bzless",
+  "cal",
+  "crc32",
+  "cvcp",
+  "cvmkdir",
+  "delv",
+  "dyld_info",
+  "eyapp5.34",
+  "fmt",
+  "host",
+  "install",
+  "iopattern",
+  "jdb",
+  "jhsdb",
+  "jimage",
+  "jstatd",
+  "keychain-access",
+  "lesskey",
+  "lsvfs",
+  "lwp-request",
+  "newproc.d",
+  "openssl",
+  "pcap-config",
+  "pidpersec.d",
+  "plockstat",
+  "power_report.sh",
+  "priclass.d",
+  "ptar5.34",
+  "sandbox-exec",
+  "snmpdelta",
+  "snmpusm",
+  "snmpwalk",
+  "umtool",
+  "xpath5.34",
+  "yaa"
+ ],
+ "aliased_flags": [
+  {
+   "name": "zipcloak",
+   "form": "-H",
+   "class": "other",
+   "out1": "zipcloak error: Invalid command arguments (short option 'H' not supported)",
+   "out_listing_lines": 0
+  },
+  {
+   "name": "lsvfs",
+   "form": "-h",
+   "class": "other",
+   "out1": "Filesystem                        Refs Flags",
+   "out_listing_lines": 1
+  },
+  {
+   "name": "lsvfs",
+   "form": "-H",
+   "class": "other",
+   "out1": "Filesystem                        Refs Flags",
+   "out_listing_lines": 1
+  },
+  {
+   "name": "mib2c-update",
+   "form": "-h",
+   "class": "other_work",
+   "out1": "Starting regneration of ipAddressTable using mib2c.mfd.conf at 2026-12-23_11.01",
+   "out_listing_lines": 0
+  },
+  {
+   "name": "mib2c-update",
+   "form": "-H",
+   "class": "other_work",
+   "out1": "Starting regneration of ipAddressTable using mib2c.mfd.conf at 2026-12-23_11.01",
+   "out_listing_lines": 0
+  },
+  {
+   "name": "umtool",
+   "form": "-h",
+   "class": "other_work",
+   "out1": "",
+   "out_listing_lines": 0
+  },
+  {
+   "name": "umtool",
+   "form": "-H",
+   "class": "other_work",
+   "out1": "",
+   "out_listing_lines": 0
+  },
+  {
+   "name": "iconutil",
+   "form": "-h",
+   "class": "other",
+   "out1": "Usage: iconutil --convert ( icns | iconset) [--output file] file [icon-name]",
+   "out_listing_lines": 0
+  },
+  {
+   "name": "ppdmerge",
+   "form": "-h",
+   "class": "other",
+   "out1": "Usage: ppdmerge [options] filename.ppd [ \u2026 filenameN.ppd ]",
+   "out_listing_lines": 0
+  },
+  {
+   "name": "ppdmerge",
+   "form": "-H",
+   "class": "other",
+   "out1": "Usage: ppdmerge [options] filename.ppd [ \u2026 filenameN.ppd ]",
+   "out_listing_lines": 0
+  },
+  {
+   "name": "cal",
+   "form": "-h",
+   "class": "other_work",
+   "out1": "   December 2026      ",
+   "out_listing_lines": 5
+  }
+ ],
+ "class_counts": {
+  "full_help": 166,
+  "usage_error": 324,
+  "other_work": 53,
+  "silent": 49,
+  "other": 365,
+  "timeout": 9
+ }
+}

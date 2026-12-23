@@ -349,3 +349,112 @@ fish_completion=0
 man_db_whatis=0
 rootfs_kb=102624184
 usr_kb=194920
+=== alpine:3.24 + man-pages mandoc ===
+apk_rc=0
+os_release=NAME= Alpine Linux  ID=alpine VERSION_ID=3.24.4 PRETTY_NAME= Alpine Linux v3.24  HOME_URL= https://alpinelinux.org/  BUG_REPORT_URL= https://gitlab.alpinelinux.org/alpine/aports/-/issues  
+entries_bin=82
+exec_bin=1
+links_bin=81
+entries_usr_bin=153
+exec_usr_bin=16
+links_usr_bin=137
+entries_sbin=62
+exec_sbin=2
+links_sbin=60
+entries_usr_sbin=27
+exec_usr_sbin=0
+links_usr_sbin=27
+entries_usr_libexec=0
+exec_usr_libexec=0
+links_usr_libexec=0
+entries_usr_local_bin=0
+exec_usr_local_bin=0
+links_usr_local_bin=0
+unique_basenames=327
+packages=18
+man_files=1481
+man_gz=1481
+man1_files=18
+man2_files=499
+man3_files=661
+man4_files=31
+man5_files=144
+man6_files=1
+man7_files=121
+man8_files=6
+man9_files=0
+man_sections_present=/usr/share/man/man1,/usr/share/man/man2,/usr/share/man/man2const,/usr/share/man/man2type,/usr/share/man/man3,/usr/share/man/man3attr,/usr/share/man/man3const,/usr/share/man/man3head,/usr/share/man/man3type,/usr/share/man/man4,/usr/share/man/man5,/usr/share/man/man6,/usr/share/man/man7,/usr/share/man/man8,
+man_gz_bytes=7711547
+man_plain_bytes=0
+man_dir_kb=7100
+names_total=326
+names_with_man1_or_man8=11
+info_files=0
+help_files=0
+doc_files=0
+doc_pkg_dirs=0
+doc_bytes=0
+bash_completion=0
+zsh_completion=0
+fish_completion=0
+man_db_whatis=0
+rootfs_kb=102624184
+usr_kb=14416
+=== fedora:45 docs-enabled + man-pages man-db ===
+dnf_rc=0
+os_release=NAME= Fedora Linux  VERSION= 45 (Container Image)  RELEASE_TYPE=stable ID=fedora VERSION_ID=45 VERSION_CODENAME=   PRETTY_NAME= Fedora Linux 45 (Container Image)  ANSI_COLOR= 0;38;2;60;110;180  LOGO=fedora-logo-icon CPE_NAME= cpe:/o:fedoraproject:fedora:45  DEFAULT_HOSTNAME= fedora  HOME_URL= https://fedoraproject.org/  DOCUMENTATION_URL= https://docs.fedoraproject.org/en-US/fedora/f45/  SUPPORT_URL= https://ask.fedoraproject.org/  BUG_REPORT_URL= https://bugzilla.redhat.com/  REDHAT_BUGZILLA_PRODUCT= Fedora  REDHAT_BUGZILLA_PRODUCT_VERSION=45 REDHAT_SUPPORT_PRODUCT= Fedora  REDHAT_SUPPORT_PRODUCT_VERSION=45 SUPPORT_END=2027-12-08 VARIANT= Container Image  VARIANT_ID=container 
+entries_bin=376
+exec_bin=0
+links_bin=1
+entries_usr_bin=376
+exec_usr_bin=321
+links_usr_bin=54
+entries_sbin=376
+exec_sbin=0
+links_sbin=1
+entries_usr_sbin=376
+exec_usr_sbin=0
+links_usr_sbin=1
+entries_usr_libexec=21
+exec_usr_libexec=10
+links_usr_libexec=1
+entries_usr_local_bin=0
+exec_usr_local_bin=0
+links_usr_local_bin=0
+unique_basenames=379
+packages=163
+man_files=3134
+man_gz=3134
+man1_files=175
+man2_files=742
+man3_files=1815
+man4_files=40
+man5_files=167
+man6_files=1
+man7_files=169
+man8_files=25
+man9_files=0
+man_sections_present=/usr/share/man/man0p,/usr/share/man/man1,/usr/share/man/man1p,/usr/share/man/man1x,/usr/share/man/man2,/usr/share/man/man2const,/usr/share/man/man2type,/usr/share/man/man2x,/usr/share/man/man3,/usr/share/man/man3const,/usr/share/man/man3head,/usr/share/man/man3p,/usr/share/man/man3t,/usr/share/man/man3type,/usr/share/man/man3x,/usr/share/man/man4,/usr/share/man/man4x,/usr/share/man/man5,/usr/share/man/man5x,/usr/share/man/man6,/usr/share/man/man6x,/usr/share/man/man7,/usr/share/man/man7x,/usr/share/man/man8,/usr/share/man/man8x,/usr/share/man/man9,/usr/share/man/man9x,/usr/share/man/mann,
+man_gz_bytes=9515592
+man_plain_bytes=0
+man_dir_kb=9940
+names_total=378
+names_with_man1_or_man8=200
+info_files=9
+help_files=0
+doc_files=150
+doc_pkg_dirs=49
+doc_bytes=3904502
+bash_completion=34
+zsh_completion=4
+fish_completion=0
+man_db_whatis=0
+rootfs_kb=102624184
+usr_kb=273704
+/usr/share/man files=1094 bytes=3339097
+/usr/share/doc files=341 bytes=2880589
+/usr/share/info files=8 bytes=542662
+/usr/share/bash-completion files=170 bytes=413399
+/usr/share/zsh files=109 bytes=271117
+/usr/share/fish files=109 bytes=214559
+/usr/share/man/man1 files=336 bytes=814859

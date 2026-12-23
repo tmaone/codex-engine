@@ -1,0 +1,137 @@
+{
+  "name": "chmod",
+  "summary": "A command line utility that changes file modes or Access Control Lists (ACLs) by specifying a mode operand.",
+  "usage": "chmod [-fhv] [-R [-H | -L | -P]] mode file ...",
+  "args": [
+    {
+      "name": "f",
+      "arity": "0",
+      "kind": "file"
+    },
+    {
+      "name": "h",
+      "arity": "0",
+      "kind": "file"
+    },
+    {
+      "name": "v",
+      "arity": "0",
+      "kind": "file"
+    },
+    {
+      "name": "R",
+      "arity": "0",
+      "kind": "file"
+    },
+    {
+      "name": "H",
+      "arity": "0",
+      "kind": "file"
+    },
+    {
+      "name": "L",
+      "arity": "0",
+      "kind": "file"
+    }
+  ],
+  "options": [
+    {
+      "name": "f",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "h",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "v",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "R",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "H",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "L",
+      "arg": true,
+      "kind": "file"
+    }
+  ],
+  "env": [
+    "chmod",
+    "chmod",
+    "chmod",
+    "chmod",
+    "chmod",
+    "chmod",
+    "chmod",
+    "chmod",
+    "chmod",
+    "chmod",
+    "chmod",
+    "chmod",
+    "chmod",
+    "chmod",
+    "chmod",
+    "chmod",
+    "chmod",
+    "chmod",
+    "chmod",
+    "chmod"
+  ],
+  "files": [
+    "chmod",
+    "chmod",
+    "chmod",
+    "chmod",
+    "chmod",
+    "chmod",
+    "chmod",
+    "chmod",
+    "chmod",
+    "chmod",
+    "chmod",
+    "chmod",
+    "chmod",
+    "chmod",
+    "chmod",
+    "chmod",
+    "chmod",
+    "chmod",
+    "chmod",
+    "chmod"
+  ],
+  "subcommands": [
+    "chmod",
+    "chmod",
+    "chmod",
+    "chmod",
+    "chmod",
+    "chmod",
+    "chmod",
+    "chmod",
+    "chmod",
+    "chmod",
+    "chmod",
+    "chmod",
+    "chmod",
+    "chmod",
+    "chmod",
+    "chmod",
+    "chmod",
+    "chmod",
+    "chmod",
+    "chmod"
+  ]
+} [end of text]
+
+

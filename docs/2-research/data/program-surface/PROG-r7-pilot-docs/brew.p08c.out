@@ -1,0 +1,82 @@
+{
+  "name": "brew",
+  "summary": "A command-line tool for managing homebrew packages and versions.",
+  "usage": "brew [OPTIONS] COMMAND [COMMAND]",
+  "args": [
+    {
+      "name": "config",
+      "arity": "0",
+      "kind": "file"
+    },
+    {
+      "name": "doctor",
+      "arity": "0",
+      "kind": "file"
+    },
+    {
+      "name": "install",
+      "arity": "0",
+      "kind": "file"
+    },
+    {
+      "name": "upgrade",
+      "arity": "0",
+      "kind": "file"
+    },
+    {
+      "name": "uninstall",
+      "arity": "0",
+      "kind": "file"
+    },
+    {
+      "name": "list",
+      "arity": "0",
+      "kind": "file"
+    }
+  ],
+  "options": [
+    {
+      "name": "--verbose",
+      "arg": true,
+      "kind": "flag"
+    },
+    {
+      "name": "--debug",
+      "arg": true,
+      "kind": "flag"
+    },
+    {
+      "name": "FORMULA",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "CASK",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "--no-fetch",
+      "arg": true,
+      "kind": "flag"
+    }
+  ],
+  "env": [
+    "HOME",
+    "PATH",
+    "BREW_VERSION"
+  ],
+  "files": [
+    "brew"
+  ],
+  "subcommands": [
+    "config",
+    "doctor",
+    "install",
+    "upgrade",
+    "uninstall",
+    "list"
+  ]
+} [end of text]
+
+

@@ -1,0 +1,51 @@
+=== macOS 27.3.1 /usr/share/man licence signals ===
+man_root=/usr/share/man
+files=    2985
+pat[Copyright]=    1581
+pat[opyright (c)]=    1350
+pat[Apple]=     584
+pat[GNU General Public License]=       9
+pat[GNU Free Documentation]=       0
+pat[permission is hereby granted]=       0
+pat[Public Domain]=       1
+pat[public domain]=      33
+pat[Redistribution]=     385
+pat[BSD]=     549
+pat[Apache License]=      50
+pat[SPDX]=      13
+--- sample headers ---
+sample_file=/usr/share/man/man1/gzexe.1
+  .\"	$NetBSD: gzexe.1,v 1.3 2003/12/28 12:49:41 wiz Exp $
+  .\"	$OpenBSD: gzexe.1,v 1.1 2003/07/31 07:32:47 otto Exp $
+  .\"
+  .\" Copyright (c) 2003 Otto Moerbeek <otto@drijf.net>
+  .\"
+  .\" Permission to use, copy, modify, and distribute this software for any
+  .\" purpose with or without fee is hereby granted, provided that the above
+  .\" copyright notice and this permission notice appear in all copies.
+  .\"
+  .\" THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+  .\" WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+  .\" MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+  .\" ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+  .\" WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+  .\" ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+  .\" OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+  .\"
+  .\" $FreeBSD$
+  .Dd January 26, 2007
+  .Dt GZEXE 1
+=== debian:13 (trixie) /usr/share/man licence signals (gzip) ===
+man_root=/usr/share/man
+files=828
+lines[Copyright]=409
+lines[Apple]=1
+lines[GNU General Public License]=74
+lines[GNU Free Documentation]=0
+lines[permission is hereby granted]=16
+lines[public domain]=0
+lines[Public Domain]=0
+lines[Redistribution]=3
+lines[BSD]=204
+lines[Apache License]=0
+lines[SPDX]=96

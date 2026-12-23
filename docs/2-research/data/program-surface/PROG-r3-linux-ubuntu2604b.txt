@@ -22,3 +22,4 @@
 == dpkg -L manpages | wc: 428
 == dpkg -L coreutils man entries: 0
 == apt show coreutils Description lines: 2
+== apt-cache show coreutils description bytes: 0

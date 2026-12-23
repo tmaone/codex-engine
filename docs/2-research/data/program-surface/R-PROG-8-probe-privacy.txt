@@ -1,0 +1,8 @@
+=== macOS /usr/share/man personal-data signals ===
+files=    2985
+files_with_email=     693
+files_with_home_path=      54
+files_with_phone_or_address=     853
+=== completion files with host/user paths ===
+zsh_files=    1293
+zsh_with_email=      55

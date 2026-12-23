@@ -1,0 +1,153 @@
+<|im_start|>system
+You extract a program specification from documentation for a command line program.
+Rules:
+- Output one JSON object and nothing else.
+- List only options whose names literally appear in the documentation text. Copy the name with its leading dashes, e.g. "--verbose" or "-l".
+- Never invent an option, variable or file. If the text does not mention one, give an empty list.
+- "arg" is true when the option takes a value, false when it is a flag.
+- "usage" is the syntax line, copied as written.
+- Keep summary to one sentence.
+<|im_end|>
+<|im_start|>user
+DOCUMENTATION:
+PS(1)       General Commands Manual    PS(1)
+
+NAME
+     ps – process status
+
+SYNOPSIS
+     ps [-AaCcEefhjlMmrSTvwXx] [-O fmt | -o fmt] [-G gid[,gid...]]
+ [-g grp[,grp...]] [-u uid[,uid...]] [-p pid[,pid...]]
+ [-t tty[,tty...]] [-U user[,user...]]
+     ps [-L]
+
+DESCRIPTION
+     The ps utility displays a header line, followed by lines containing
+     information about all of your processes that have controlling terminals.
+
+     A different set of processes can be selected for display by using any
+     combination of the -a, -G, -g, -p, -T, -t, -U, and -u options.  If more
+     than one of these options are given, then ps will select all processes
+     which are matched by at least one of the given options.
+
+     For the processes which have been selected for display, ps will usually
+     display one line per process.  The -M option may result in multiple
+     output lines (one line per thread) for some processes.  By default all of
+     these output lines are sorted first by controlling terminal, then by
+     process ID.  The -m, -r, and -v options will change the sort order.  If
+     more than one sorting option was given, then the selected processes will
+     be sorted by the last sorting option which was specified.
+
+     For the processes which have been selected for display, the information
+     to display is selected based on a set of keywords (see the -L, -O, and -o
+     options). The default output format includes, for each process, the
+     process' ID, controlling terminal, CPU time (including both user and
+     system time), state, and associated command.
+
+     The options are as follows:
+
+     -A      Display information about other users' processes, including those
+      without controlling terminals.
+
+     -a      Display information about other users' processes as well as your
+      own.  This will skip any processes which do not have a
+      controlling terminal, unless the -x option is also specified.
+
+     -C      Change the way the CPU percentage is calculated by using a “raw”
+      CPU calculation that ignores “resident” time (this normally has
+      no effect).
+
+     -c      Change the “command” column output to just contain the executable
+      name, rather than the full command line.
+
+     -d      Like -A, but excludes session leaders.
+
+     -E      Display the environment as well.  This does not reflect changes
+      in the environment after process launch.
+
+     -e      Identical to -A.
+
+     -f      Display the uid, pid, parent pid, recent CPU usage, process start
+      time, controlling tty, elapsed CPU usage, and the associated
+      command.  If the -u option is also used, display the user name
+      rather then the numeric uid.  When -o or -O is used to add to the
+      display following -f, the command field is not truncated as
+      severely as it is in other formats.
+
+     -G      Display information about processes which are running with the
+      specified real group IDs.
+
+     -g      Display information about processes with the specified process
+      group leaders.
+
+     -h      Repeat the information header as often as necessary to guarantee
+      one header per page of information.
+
+     -j      Print information associated with the following keywords: user,
+      pid, ppid, pgid, sess, jobc, state, tt, time, and command.
+
+     -L      List the set of keywords available for the -O and -o options.
+
+     -l      Display information associated with the following keywords: uid,
+      pid, ppid, flags, cpu, pri, nice, vsz=SZ, rss, wchan, state=S,
+      paddr=ADDR, tty, time, and command=CMD.
+
+     -M      Print the threads corresponding to each task.
+
+     -m      Sort by memory usage, instead of the combination of controlling
+      terminal and process ID.
+
+     -O      Add the information associated with the space or comma separated
+      list of keywords specified, after the process ID, in the default
+      information display.  Keywords may be appended with an equals
+      (‘=’) sign and a string.  This causes the printed header to use
+      the specified string instead of the standard header.
+
+     -o      Display information associated with the space or comma separated
+      list of keywords specified.  Multiple keywords may also be given
+      in the form of more than one -o option.  Keywords may be appended
+      with an equals (‘=’) sign and a string.  This causes the printed
+      header to use the specified string instead of the standard
+      header.  If all keywords have empty header texts, no header line
+      is written.
+
+     -p      Display information about processes which match the specified
+      process IDs.
+
+     -r      Sort by current CPU usage, instead of the combination of
+      controlling terminal and process ID.
+
+     -S      Change the way the process time is calculated by summing all
+      exited children to their parent process.
+
+     -T      Display information about processes attached to the device
+      associated with the standard input.
+
+     -t      Display information about processes attached to the specified
+      terminal devices.
+
+     -U      Display the processes belonging to the specified real user IDs.
+
+     -u      Display the processes belonging to the specified usernames.
+
+     -v      Display information associated with the following keywords: pid,
+      state, time, sl, re, pagein, vsz, rss, lim, tsiz, %cpu, %mem, and
+      command.  The -v option implies the -m option.
+
+     -w      Use 132 columns to display information, instead of the default
+      which is your window size.  If the -w option is specified more
+      than once, ps will use as many columns as necessary without
+      regard for your window size.  When output is not to a terminal,
+      an unlimited number of columns are always used.
+
+     -X      When displaying processes matched by other options, skip any
+      processes which do not have a controlling terminal.
+
+     -x      When displaying processes matched by other options, include
+
+Extract the ProgramSpec JSON for this program.<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+

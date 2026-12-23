@@ -1,0 +1,81 @@
+{
+  "name": "chmod",
+  "summary": "Change file modes or Access Control Lists.",
+  "usage": "chmod [-fhv] [-R [-H | -L | -P]] mode file ...",
+  "args": [
+    {
+      "name": "mode",
+      "arity": "1",
+      "kind": "file"
+    },
+    {
+      "name": "file",
+      "arity": "1",
+      "kind": "file"
+    }
+  ],
+  "options": [
+    {
+      "name": "-f",
+      "arg": false,
+      "kind": "flag"
+    },
+    {
+      "name": "-h",
+      "arg": false,
+      "kind": "flag"
+    },
+    {
+      "name": "-L",
+      "arg": false,
+      "kind": "flag"
+    },
+    {
+      "name": "-P",
+      "arg": false,
+      "kind": "flag"
+    },
+    {
+      "name": "-R",
+      "arg": false,
+      "kind": "flag"
+    },
+    {
+      "name": "-v",
+      "arg": false,
+      "kind": "flag"
+    },
+    {
+      "name": "-a",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "+a",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "=a",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "ACE",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "file",
+      "arg": true,
+      "kind": "file"
+    }
+  ],
+  "env": [],
+  "files": [
+    "file"
+  ],
+  "subcommands": []
+} [end of text]
+
+

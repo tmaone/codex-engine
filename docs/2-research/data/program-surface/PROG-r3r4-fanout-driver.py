@@ -52,7 +52,7 @@ def load_host_env():
             k, v = line.split("=", 1)
             k = k.strip().replace("export ", "").strip()
             v = v.strip().strip('"').strip("'")
-            if k and k not in os.environ:
+            if k and not os.environ.get(k):
                 os.environ[k] = v
 
 

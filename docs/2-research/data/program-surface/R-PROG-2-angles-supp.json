@@ -1,0 +1,4 @@
+[
+ {"angle": "B9-rpm-pacman-query", "query": "rpm -qf -qi query file owner installed date database /var/lib/rpm pacman -Qo -Qkk verification Arch wiki", "donsetch_intent": "auto"},
+ {"angle": "B10-apk-who-owns", "query": "apk info --who-owns --contents Alpine package database /lib/apk/db/installed file owner", "donsetch_intent": "auto"}
+]

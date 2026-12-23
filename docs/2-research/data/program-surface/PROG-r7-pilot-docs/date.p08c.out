@@ -1,0 +1,83 @@
+{
+  "name": "date",
+  "summary": "Date utility for displaying or setting date and time",
+  "usage": "date [-nRu] [-z output_zone] [-I[FMT]] [-r filename] [-r seconds] [-v[+|-]val[y|m|w|d|H|M|S]] [+output_fmt]",
+  "args": [
+    {
+      "name": "n",
+      "arity": "0",
+      "kind": "file"
+    },
+    {
+      "name": "r",
+      "arity": "0",
+      "kind": "file"
+    },
+    {
+      "name": "v",
+      "arity": "0",
+      "kind": "file"
+    },
+    {
+      "name": "I",
+      "arity": "0",
+      "kind": "file"
+    },
+    {
+      "name": "z",
+      "arity": "0",
+      "kind": "file"
+    },
+    {
+      "name": "f",
+      "arity": "0",
+      "kind": "file"
+    }
+  ],
+  "options": [
+    {
+      "name": "n",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "r",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "v",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "I",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "z",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "f",
+      "arg": true,
+      "kind": "file"
+    }
+  ],
+  "env": [
+    "TZ",
+    "LC_TIME",
+    "date"
+  ],
+  "files": [
+    "date",
+    "time"
+  ],
+  "subcommands": [
+    "date"
+  ]
+} [end of text]
+
+

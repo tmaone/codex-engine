@@ -1,0 +1,95 @@
+{
+  "name": "find",
+  "summary": "A command line utility that recursively descends directory trees for each path listed, evaluating an expression (composed of the 'primaries' and 'operands' listed below) in terms of each file in the tree.",
+  "usage": "find [-H | -L | -P] [-EXdsx] [-f path] path ... [expression]",
+  "args": [
+    {
+      "name": "H",
+      "arity": "1",
+      "kind": "file"
+    },
+    {
+      "name": "L",
+      "arity": "1",
+      "kind": "file"
+    },
+    {
+      "name": "P",
+      "arity": "1",
+      "kind": "file"
+    },
+    {
+      "name": "EX",
+      "arity": "1",
+      "kind": "file"
+    },
+    {
+      "name": "dsx",
+      "arity": "1",
+      "kind": "file"
+    },
+    {
+      "name": "f",
+      "arity": "1",
+      "kind": "file"
+    }
+  ],
+  "options": [
+    {
+      "name": "E",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "H",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "L",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "P",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "X",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "d",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "f",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "s",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "x",
+      "arg": true,
+      "kind": "file"
+    }
+  ],
+  "env": [
+    "PATH"
+  ],
+  "files": [
+    "find"
+  ],
+  "subcommands": [
+    "1"
+  ]
+} [end of text]
+
+

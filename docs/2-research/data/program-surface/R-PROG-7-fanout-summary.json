@@ -1,6 +1,6 @@
 {
  "item": "R-PROG-7",
- "ts": "2026-12-23T09:53:09Z",
+ "ts": "2026-12-23T09:57:01Z",
  "queries": 8,
  "query_angles": {
   "A1": "LLM extract command line tool schema from man page help text function calling",
@@ -16,65 +16,65 @@
  "providers": {
   "research": {
    "calls": 8,
-   "results": 0,
-   "zero_result_calls": 8,
-   "errors": 8,
-   "median_ms": 86
+   "results": 160,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 3282
   },
   "brave": {
    "calls": 8,
-   "results": 0,
-   "zero_result_calls": 8,
-   "errors": 8,
-   "median_ms": 94
+   "results": 157,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 949
   },
   "exa": {
    "calls": 8,
-   "results": 0,
-   "zero_result_calls": 8,
-   "errors": 8,
-   "median_ms": 81
+   "results": 160,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 766
   },
   "parallel": {
    "calls": 8,
-   "results": 0,
-   "zero_result_calls": 8,
-   "errors": 8,
-   "median_ms": 82
+   "results": 160,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 826
   },
   "keenable": {
    "calls": 8,
-   "results": 0,
-   "zero_result_calls": 8,
-   "errors": 8,
-   "median_ms": 80
+   "results": 80,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 747
   },
   "tavily": {
    "calls": 8,
-   "results": 0,
-   "zero_result_calls": 8,
-   "errors": 8,
-   "median_ms": 83
+   "results": 160,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 378
   },
   "firecrawl": {
    "calls": 8,
-   "results": 0,
-   "zero_result_calls": 8,
-   "errors": 8,
-   "median_ms": 80
+   "results": 140,
+   "zero_result_calls": 1,
+   "errors": 1,
+   "median_ms": 939
   },
   "donsetch": {
    "calls": 16,
    "results": 186,
    "zero_result_calls": 0,
    "errors": 0,
-   "median_ms": 18
+   "median_ms": 20
   }
  },
  "calls": 72,
- "results_total": 186,
- "unique_urls": 90,
- "unique_domains": 49,
+ "results_total": 1203,
+ "unique_urls": 745,
+ "unique_domains": 355,
  "pages_read": null,
  "pages_read_urls": [],
  "note": "Fan-out through the web-search-plus plugin CLI (search.py --mode research --research-time-budget 45; --provider <p> --max-results 20 --compact --json --no-cache) with keys from ~/.hermes/.env, plus donsetch (--intent paper|code)."

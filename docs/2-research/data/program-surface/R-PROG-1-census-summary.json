@@ -1,0 +1,277 @@
+{
+ "host": {
+  "os": "macOS 27.3.1 (26C91), arm64",
+  "date": "2026-12-23"
+ },
+ "macos27": {
+  "dirs": {
+   "/bin": {
+    "exec": 37,
+    "exec_fat-or-class": 37,
+    "hardlinked": 6
+   },
+   "/usr/bin": {
+    "exec": 893,
+    "exec_fat-or-class": 673,
+    "hardlinked": 334,
+    "exec_script": 261,
+    "symlink": 42,
+    "exec_unreadable": 1
+   },
+   "/sbin": {
+    "symlink": 22,
+    "exec_fat-or-class": 71,
+    "exec": 50,
+    "hardlinked": 12,
+    "exec_script": 1
+   },
+   "/usr/sbin": {
+    "exec": 194,
+    "exec_fat-or-class": 197,
+    "exec_script": 23,
+    "hardlinked": 5,
+    "dir": 2,
+    "exec_unreadable": 2,
+    "symlink": 28,
+    "non_exec_file": 2,
+    "broken_symlink": 1
+   },
+   "/usr/libexec": {
+    "exec": 397,
+    "exec_fat-or-class": 383,
+    "dir": 39,
+    "hardlinked": 3,
+    "exec_script": 12,
+    "exec_macho": 2,
+    "symlink": 1,
+    "exec_unreadable": 1
+   },
+   "/System/Cryptexes/App/usr/bin": {
+    "exec": 1,
+    "exec_fat-or-class": 1
+   },
+   "/opt/homebrew/bin": {
+    "symlink": 884,
+    "exec_macho": 611,
+    "exec_script": 269,
+    "exec": 2,
+    "exec_fat-or-class": 6
+   },
+   "/opt/homebrew/sbin": {},
+   "/usr/local/bin": {
+    "symlink": 3,
+    "exec_fat-or-class": 3
+   },
+   "/usr/local/sbin": {}
+  },
+  "unique_basenames_std4": 1266,
+  "unique_basenames_std5_with_libexec": 1661,
+  "overlap_homebrew_std4": 16,
+  "unique_homebrew_plus_std4": 2136,
+  "loadavg_at_probe": [
+   1.75,
+   1.62,
+   1.47
+  ],
+  "cryptex_dirs": [
+   "/System/Cryptexes/App",
+   "/System/Cryptexes/ExclaveOS",
+   "/System/Cryptexes/OS",
+   "/System/Cryptexes/Rosetta"
+  ],
+  "dsc_files": 84,
+  "system_applications": "48",
+  "system_applications_utilities": "18"
+ },
+ "macos27_provenance": {
+  "surface_count": 1269,
+  "arch_dist": {
+   "x86_64 arm64e arm64e.x1": 819,
+   "not-macho": 290,
+   "arm64e arm64e.x1": 147,
+   "x86_64 arm64 arm64e arm64e.x1": 5,
+   "x86_64 x86_64h arm64e arm64e.x1": 5,
+   "x86_64 arm64e": 1,
+   "x86_64 arm64": 1
+  },
+  "sig_dist": {
+   "platform-embedded": 974,
+   "unsigned": 287,
+   "embedded-no-authority": 4,
+   "unknown": 3
+  },
+  "identifier_unique": 772,
+  "shim_count_identifier_dt_xcode_select": 78,
+  "platform_dist": {
+   "27": 974,
+   "none": 294
+  },
+  "team_dist": {
+   "not": 978,
+   "(none)": 290
+  },
+  "pkg_dist": {
+   "(none)": 1268
+  },
+  "hardlink_inode_groups": 101,
+  "hardlink_largest_group": 78,
+  "minos_sample_dist": {
+   "27.3": 85,
+   "none": 24,
+   "11.0": 7
+  },
+  "loadavg": [
+   3.9,
+   3.2,
+   2.37
+  ],
+  "identifier_top": {
+   "(none)": 290,
+   "com.apple.dt.xcode_select.tool-shim-public": 78,
+   "com.apple.jstack": 36,
+   "com.apple.dt.xcode_select.xtool-shim-public": 16,
+   "com.apple.slapd": 9,
+   "com.apple.sha224sum": 8,
+   "com.apple.vim": 7,
+   "com.apple.zegrep": 5,
+   "com.apple.bintrans": 4,
+   "com.apple.zgrep": 4,
+   "com.apple.ncctl": 4,
+   "com.apple.md5": 4
+  },
+  "identifier_unique_non_null": 771
+ },
+ "ubuntu2604_enumerated": {
+  "records": 1817,
+  "distinct_inodes": 1393,
+  "hardlink_aliases": 424,
+  "kinds": {
+   "elf": 1341,
+   "script": 476
+  },
+  "owner_db": {
+   "dpkg": 1817
+  },
+  "unowned": 0,
+  "shebang_interpreters_top": [
+   [
+    "/usr/bin/python3",
+    166
+   ],
+   [
+    "/bin/sh",
+    133
+   ],
+   [
+    "/usr/bin/perl",
+    67
+   ],
+   [
+    "/bin/bash",
+    64
+   ],
+   [
+    "/usr/bin/env",
+    40
+   ],
+   [
+    "/usr/bin/python3.14",
+    4
+   ]
+  ]
+ },
+ "macos27_enumerated_enumerated": {
+  "records": 1266,
+  "distinct_inodes": 948,
+  "hardlink_aliases": 318,
+  "kinds": {
+   "macho-fat": 978,
+   "script": 285,
+   "unreadable": 3
+  },
+  "owner_db": {
+   "None": 1266
+  },
+  "unowned": 1266,
+  "shebang_interpreters_top": [
+   [
+    "/usr/bin/perl",
+    143
+   ],
+   [
+    "/bin/sh",
+    91
+   ],
+   [
+    "/usr/sbin/dtrace",
+    23
+   ],
+   [
+    "/System/Library/Frameworks/Ruby.framework/Versions/2.6/usr/bin/ruby",
+    8
+   ],
+   [
+    "/bin/bash",
+    7
+   ],
+   [
+    "/usr/bin/env",
+    6
+   ]
+  ]
+ },
+ "ubuntu2604": {
+  "os_release": "PRETTY_NAME=\"Ubuntu 26.04.1 LTS\"|NAME=\"Ubuntu\"|VERSION_ID=\"26.04\"|VERSION=\"26.04.1 LTS (Resolute Raccoon)\"|VERSION_CODENAME=resolute|ID=ubuntu|ID_LIKE=debian|HOME_URL=\"https://www.ubuntu.com/\"|SUPPORT_URL=\"https://help.ubuntu.com/\"|BUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"|PRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"|UBUNTU_CODENAME=resolute|LOGO=ubuntu-logo|",
+  "uname": "Linux 7.0.0-44-generic aarch64",
+  "loadavg": "0.32 0.08 0.02",
+  "bin_is_symlink": "/usr/bin",
+  "sbin_is_symlink": "/usr/sbin",
+  "bin_count": "1",
+  "usr_bin_count": "1157",
+  "sbin_count": "1",
+  "usr_sbin_count": "660",
+  "usr_local_bin_count": "44",
+  "usr_libexec_count": "11",
+  "unique_std4": "1863",
+  "usr_bin_symlinks": "280",
+  "usr_bin_hardlinked": "5",
+  "bin_scripts_shebang": "219",
+  "bin_elf": "938",
+  "man_files": "5188",
+  "man_gz": "5188",
+  "man1": "1319",
+  "man8": "1243",
+  "usr_share_doc_files": "3758",
+  "usr_share_info_files": "33",
+  "bash_completion": "1352",
+  "dpkg_installed": "699",
+  "has_man": "/usr/bin/man"
+ },
+ "alpine324": {
+  "os_release": "NAME=\"Alpine Linux\"|ID=alpine|VERSION_ID=3.24.4|PRETTY_NAME=\"Alpine Linux v3.24\"|HOME_URL=\"https://alpinelinux.org/\"|BUG_REPORT_URL=\"https://gitlab.alpinelinux.org/alpine/aports/-/issues\"|",
+  "uname": "Linux 6.18.60-0-virt aarch64",
+  "loadavg": "0.00 0.00 0.00",
+  "bin_is_symlink": "no",
+  "sbin_is_symlink": "no",
+  "bin_count": "86",
+  "usr_bin_count": "221",
+  "sbin_count": "97",
+  "usr_sbin_count": "104",
+  "usr_local_bin_count": "1",
+  "usr_libexec_count": "0",
+  "unique_std4": "515",
+  "usr_bin_symlinks": "141",
+  "usr_bin_hardlinked": "19",
+  "bin_scripts_shebang": "21",
+  "bin_elf": "196",
+  "man_files": "0",
+  "man_gz": "0",
+  "man1": "0",
+  "man8": "0",
+  "usr_share_doc_files": "0",
+  "usr_share_info_files": "0",
+  "bash_completion": "0",
+  "dpkg_installed": "222",
+  "has_man": "none"
+ }
+}

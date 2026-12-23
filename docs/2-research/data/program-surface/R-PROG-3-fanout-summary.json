@@ -1,6 +1,6 @@
 {
  "item": "R-PROG-3",
- "ts": "2026-12-23T09:54:13Z",
+ "ts": "2026-12-23T09:59:25Z",
  "queries": 8,
  "query_angles": {
   "A1-forms": "command line help flag conventions --help -h -help --usage --help all variants Unix tools",
@@ -16,62 +16,62 @@
  "providers": {
   "research": {
    "calls": 8,
-   "results": 0,
-   "zero_result_calls": 8,
-   "errors": 8,
-   "median_ms": 124
+   "results": 160,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 3029
   },
   "brave": {
    "calls": 8,
-   "results": 0,
-   "zero_result_calls": 8,
-   "errors": 8,
-   "median_ms": 111
+   "results": 137,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 860
   },
   "exa": {
    "calls": 8,
-   "results": 0,
-   "zero_result_calls": 8,
-   "errors": 8,
-   "median_ms": 118
+   "results": 160,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 675
   },
   "parallel": {
    "calls": 8,
-   "results": 0,
-   "zero_result_calls": 8,
-   "errors": 8,
-   "median_ms": 111
+   "results": 160,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 766
   },
   "keenable": {
    "calls": 8,
-   "results": 0,
-   "zero_result_calls": 8,
-   "errors": 8,
-   "median_ms": 105
+   "results": 80,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 659
   },
   "tavily": {
    "calls": 8,
-   "results": 0,
-   "zero_result_calls": 8,
-   "errors": 8,
-   "median_ms": 95
+   "results": 160,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 354
   },
   "firecrawl": {
    "calls": 8,
    "results": 0,
    "zero_result_calls": 8,
    "errors": 8,
-   "median_ms": 93
+   "median_ms": 543
   },
   "donsetch": {
    "calls": 8,
    "results": 79,
    "zero_result_calls": 0,
    "errors": 0,
-   "median_ms": 1711
+   "median_ms": 18
   }
  },
  "calls": 64,
- "unique_urls": 79,
+ "unique_urls": 612,
  "method": "research=fused web_search_plus(mode=research); providers=per-provider loops; donsetch=intent=code vertical"
 }

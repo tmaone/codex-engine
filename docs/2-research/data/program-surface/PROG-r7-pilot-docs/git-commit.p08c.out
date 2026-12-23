@@ -1,0 +1,152 @@
+{
+  "name": "git commit",
+  "summary": "A command line tool for committing changes to a repository with options for message formatting, file handling, and status display.",
+  "usage": "git commit [-a | --interactive | --patch] [-s] [-v] [-u[<mode>]] [--amend] [--dry-run] [(-c | -C | --squash) <commit> | --fixup [(amend|reword):]<commit>] ...",
+  "args": [
+    {
+      "name": "commit",
+      "arity": "1",
+      "kind": "file"
+    },
+    {
+      "name": "amend",
+      "arity": "1",
+      "kind": "file"
+    },
+    {
+      "name": "dry-run",
+      "arity": "1",
+      "kind": "file"
+    },
+    {
+      "name": "squash",
+      "arity": "1",
+      "kind": "file"
+    },
+    {
+      "name": "fixup",
+      "arity": "1",
+      "kind": "file"
+    },
+    {
+      "name": "reword",
+      "arity": "1",
+      "kind": "file"
+    }
+  ],
+  "options": [
+    {
+      "name": "all",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "include",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "interactive",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "patch",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "unified",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "only",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "no-verify",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "dry-run",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "short",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "branch",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "ahead-behind",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "porcelain",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "long",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "null",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "amend",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "post-rewrite",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "untracked-files",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "pathspec-from-file",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "pathspec-file-nul",
+      "arg": true,
+      "kind": "file"
+    }
+  ],
+  "env": [
+    "GIT_AUTHOR_DATE",
+    "GIT_COMMITTER_DATE"
+  ],
+  "files": [
+    "commit",
+    "commit-msg",
+    "pre-commit",
+    "commit-msg"
+  ],
+  "subcommands": [
+    "commit",
+    "commit-msg",
+    "pre-commit",
+    "commit-msg"
+  ]
+} [end of text]
+
+

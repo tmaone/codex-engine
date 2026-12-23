@@ -1,0 +1,55 @@
+[
+ {
+  "name": "ls",
+  "kind": "man",
+  "chars": 5928,
+  "wall_s": 14.35,
+  "parse_error": "Expecting ',' delimiter: line 142 column 6 (char 2209)",
+  "schema_valid": false
+ },
+ {
+  "name": "tar",
+  "kind": "man",
+  "chars": 5980,
+  "wall_s": 14.36,
+  "parse_error": "Expecting ',' delimiter: line 137 column 6 (char 2207)",
+  "schema_valid": false
+ },
+ {
+  "name": "jq",
+  "kind": "man",
+  "chars": 5943,
+  "wall_s": 9.52,
+  "parse_error": null,
+  "schema_valid": true,
+  "n_options": 8,
+  "n_invented": 0,
+  "invented_sample": [],
+  "n_unprefixed": 8,
+  "unprefixed_sample": [
+   "null-input",
+   "raw-input",
+   "slurp",
+   "compact-output",
+   "raw-output",
+   "raw-output0"
+  ],
+  "n_args": 3,
+  "n_env": 4,
+  "n_files": 4,
+  "n_subcommands": 4,
+  "longs_src": 8,
+  "longs_recalled": 0,
+  "long_recall": 0.0,
+  "summary_chars": 149,
+  "usage_chars": 33
+ },
+ {
+  "name": "git-commit",
+  "kind": "help",
+  "chars": 3550,
+  "wall_s": 14.77,
+  "parse_error": "Expecting ',' delimiter: line 127 column 6 (char 2263)",
+  "schema_valid": false
+ }
+]

@@ -1,0 +1,23 @@
+<|im_start|>system
+You extract a program specification from documentation for a command line program.
+Rules:
+- Output one JSON object and nothing else.
+- List only options whose names literally appear in the documentation text. Copy the name with its leading dashes, e.g. "--verbose" or "-l".
+- Never invent an option, variable or file. If the text does not mention one, give an empty list.
+- "arg" is true when the option takes a value, false when it is a flag.
+- "usage" is the syntax line, copied as written.
+- Keep summary to one sentence.
+<|im_end|>
+<|im_start|>user
+DOCUMENTATION:
+usage: grep [-abcdDEFGHhIiJLlMmnOopqRSsUVvwXxZz] [-A num] [-B num] [-C[num]]
+ [-e pattern] [-f file] [--binary-files=value] [--color=when]
+ [--context[=num]] [--directories=action] [--label] [--line-buffered]
+ [--null] [pattern] [file ...]
+
+Extract the ProgramSpec JSON for this program.<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+

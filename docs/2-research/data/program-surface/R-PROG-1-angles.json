@@ -1,0 +1,9 @@
+[
+ {"angle": "A1-macos-standard-dirs", "query": "macOS sealed system volume /usr/bin /usr/libexec cryptex dyld shared cache executable locations", "donsetch_intent": "auto"},
+ {"angle": "A2-linux-fhs-usrmerge", "query": "Linux usrmerge /bin symlink to /usr/bin Fedora Arch Debian /usr/local hierarchy", "donsetch_intent": "auto"},
+ {"angle": "A3-distro-executable-counts", "query": "how many executables are in /usr/bin typical Linux distribution count binaries installed packages", "donsetch_intent": "auto"},
+ {"angle": "A4-package-manager-prefixes", "query": "Homebrew /opt/homebrew /usr/local prefix Nix /nix/store package manager install prefix binaries", "donsetch_intent": "auto"},
+ {"angle": "A5-enumerate-executables", "query": "enumerate executable files mode bit shebang script Mach-O universal binary ELF detect symlink hardlink", "donsetch_intent": "code"},
+ {"angle": "A6-app-bundles-cli-tools", "query": "macOS application bundle Contents/MacOS command line tools inside .app /System/Applications utilities", "donsetch_intent": "auto"},
+ {"angle": "A7-fhs-standard-spec", "query": "Filesystem Hierarchy Standard /usr/bin /sbin /usr/libexec commands executables specification", "donsetch_intent": "auto"}
+]

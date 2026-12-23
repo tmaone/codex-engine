@@ -1,0 +1,70 @@
+{
+  "name": "brew",
+  "summary": "A command-line tool for managing Homebrew packages.",
+  "usage": "brew [COMMAND] [OPTIONS]",
+  "args": [
+    {
+      "name": "TEXT",
+      "arity": "0",
+      "kind": "file"
+    },
+    {
+      "name": "FORMULA",
+      "arity": "0",
+      "kind": "file"
+    },
+    {
+      "name": "CASK",
+      "arity": "0",
+      "kind": "file"
+    },
+    {
+      "name": "URL",
+      "arity": "0",
+      "kind": "file"
+    },
+    {
+      "name": "TEXT",
+      "arity": "0",
+      "kind": "file"
+    },
+    {
+      "name": "REGEX",
+      "arity": "0",
+      "kind": "file"
+    }
+  ],
+  "options": [
+    {
+      "name": "--verbose",
+      "arg": false,
+      "kind": "flag"
+    },
+    {
+      "name": "--debug",
+      "arg": false,
+      "kind": "flag"
+    },
+    {
+      "name": "--no-fetch",
+      "arg": false,
+      "kind": "flag"
+    }
+  ],
+  "env": [],
+  "files": [],
+  "subcommands": [
+    "search",
+    "info",
+    "install",
+    "update",
+    "uninstall",
+    "list",
+    "config",
+    "doctor",
+    "create",
+    "edit"
+  ]
+} [end of text]
+
+

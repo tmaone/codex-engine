@@ -1,0 +1,8 @@
+ls p2b 34.1 0 2245
+grep p2b 28.0 0 2364
+tar p2b 26.3 0 2132
+jq p2b 16.5 0 1239
+chmod p2b 16.8 0 1220
+ssh p2b 27.5 0 2353
+git-commit p2b 26.7 0 2400
+brew p2b 12.2 0 1069

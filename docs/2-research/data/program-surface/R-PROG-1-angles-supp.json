@@ -1,0 +1,4 @@
+[
+ {"angle": "A8-fedora-arch-counts", "query": "Fedora /usr/bin number of files count filesystem package entries Arch Linux /usr/bin executables installed default", "donsetch_intent": "auto"},
+ {"angle": "A9-cryptex-dyld-cache", "query": "dyld shared cache location /System/Volumes/Preboot/Cryptexes/OS/System/Library/dyld arm64e size files", "donsetch_intent": "auto"}
+]

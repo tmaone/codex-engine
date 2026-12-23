@@ -1,0 +1,157 @@
+<|im_start|>system
+You extract a program specification from documentation for a command line program.
+Rules:
+- Output one JSON object and nothing else.
+- List only options whose names literally appear in the documentation text. Copy the name with its leading dashes, e.g. "--verbose" or "-l".
+- Never invent an option, variable or file. If the text does not mention one, give an empty list.
+- "arg" is true when the option takes a value, false when it is a flag.
+- "usage" is the syntax line, copied as written.
+- Keep summary to one sentence.
+<|im_end|>
+<|im_start|>user
+DOCUMENTATION:
+JQ(1)          JQ(1)
+
+NAME
+     jq - Command-line JSON processor
+
+SYNOPSIS
+     jq [options...] filter [files...]
+
+     jq can transform JSON in various ways, by selecting, iterating, reducing
+     and otherwise mangling JSON documents. For instance, running the command
+     jq ´map(.price) | add´ will take an array of JSON objects as input and
+     return the sum of their "price" fields.
+
+     jq can accept text input as well, but by default, jq reads a stream of
+     JSON entities (including numbers and other literals) from stdin.
+     Whitespace is only needed to separate entities such as 1 and 2, and true
+     and false. One or more files may be specified, in which case jq will read
+     input from those instead.
+
+     The options are described in the [INVOKING JQ] section; they mostly
+     concern input and output formatting. The filter is written in the jq
+     language and specifies how to transform the input file or document.
+
+FILTERS
+     A jq program is a "filter": it takes an input, and produces an output.
+     There are a lot of builtin filters for extracting a particular field of
+     an object, or converting a number to a string, or various other standard
+     tasks.
+
+     Filters can be combined in various ways - you can pipe the output of one
+     filter into another filter, or collect the output of a filter into an
+     array.
+
+     Some filters produce multiple results, for instance there´s one that
+     produces all the elements of its input array. Piping that filter into a
+     second runs the second filter for each element of the array. Generally,
+     things that would be done with loops and iteration in other languages are
+     just done by gluing filters together in jq.
+
+     It´s important to remember that every filter has an input and an output.
+     Even literals like "hello" or 42 are filters - they take an input but
+     always produce the same literal as output. Operations that combine two
+     filters, like addition, generally feed the same input to both and combine
+     the results. So, you can implement an averaging filter as add / length -
+     feeding the input array both to the add filter and the length filter and
+     then performing the division.
+
+     But that´s getting ahead of ourselves. :) Let´s start with something
+     simpler:
+
+INVOKING JQ
+     jq filters run on a stream of JSON data. The input to jq is parsed as a
+     sequence of whitespace-separated JSON values which are passed through the
+     provided filter one at a time. The output(s) of the filter are written to
+     standard output, as a sequence of newline-separated JSON data.
+
+     The simplest and most common filter (or jq program) is ., which is the
+     identity operator, copying the inputs of the jq processor to the output
+     stream. Because the default behavior of the jq processor is to read JSON
+     texts from the input stream, and to pretty-print outputs, the . program´s
+     main use is to validate and pretty-print the inputs. The jq programming
+     language is quite rich and allows for much more than just validation and
+     pretty-printing.
+
+     Note: it is important to mind the shell´s quoting rules. As a general
+     rule it´s best to always quote (with single-quote characters on Unix
+     shells) the jq program, as too many characters with special meaning to jq
+     are also shell meta-characters. For example, jq "foo" will fail on most
+     Unix shells because that will be the same as jq foo, which will generally
+     fail because foo is not defined. When using the Windows command shell
+     (cmd.exe) it´s best to use double quotes around your jq program when
+     given on the command-line (instead of the -f program-file option), but
+     then double-quotes in the jq program need backslash escaping. When using
+     the Powershell (powershell.exe) or the Powershell Core (pwsh/pwsh.exe),
+     use single-quote characters around the jq program and backslash-escaped
+     double-quotes (\") inside the jq program.
+
+     •  Unix shells: jq ´.["foo"]´
+
+     •  Powershell: jq ´.[\"foo\"]´
+
+     •  Windows command shell: jq ".[\"foo\"]"
+
+
+
+
+     Note: jq allows user-defined functions, but every jq program must have a
+     top-level expression.
+
+     You can affect how jq reads and writes its input and output using some
+     command-line options:
+
+     --null-input / -n:
+
+     Don´t read any input at all. Instead, the filter is run once using
+     null as the input. This is useful when using jq as a simple
+     calculator or to construct JSON data from scratch.
+
+     --raw-input / -R:
+
+     Don´t parse the input as JSON. Instead, each line of text is
+     passed to the filter as a string. If combined with --slurp, then
+     the entire input is passed to the filter as a single long string.
+
+     --slurp / -s:
+
+     Instead of running the filter for each JSON object in the input,
+     read the entire input stream into a large array and run the filter
+     just once.
+
+     --compact-output / -c:
+
+     By default, jq pretty-prints JSON output. Using this option will
+     result in more compact output by instead putting each JSON object
+     on a single line.
+
+     --raw-output / -r:
+
+     With this option, if the filter´s result is a string then it will
+     be written directly to standard output rather than being formatted
+     as a JSON string with quotes. This can be useful for making jq
+     filters talk to non-JSON-based systems.
+
+     --raw-output0:
+
+     Like -r but jq will print NUL instead of newline after each
+     output. This can be useful when the values being output can
+     contain newlines. When the output value contains NUL, jq exits
+     with non-zero code.
+
+     --join-output / -j:
+
+     Like -r but jq won´t print a newline after each output.
+
+     --ascii-output / -a:
+
+     jq usually outputs non-ASCII Unicode codepoints as UTF-8, even if
+     the input specified them as escape sequences (like "\u03bc").
+
+Extract the ProgramSpec JSON for this program.<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+

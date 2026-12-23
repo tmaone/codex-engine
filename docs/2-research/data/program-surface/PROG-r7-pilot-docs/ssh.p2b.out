@@ -1,0 +1,129 @@
+{
+  "name": "ssh",
+  "summary": "OpenSSH remote login client for secure encrypted communications between untrusted hosts.",
+  "usage": "ssh [-46AaCfGgKkMNnqsTtVvXxYyZ] [-B bind_interface] [-b bind_address] [-c cipher_spec] [-D [bind_address:]port] [-E log_file] [-e escape_char] [-F configfile] [-I pkcs11] [-i identity_file] [-J destination] [-L address] [-l login_name] [-m mac_spec] [-O ctl_cmd] [-o option] [-P tag] [-p port] [-R address] [-S ctl_path] [-W host:port] [-w local_tun[:remote_tun]] destination [command [argument ...]]",
+  "args": [
+    {
+      "name": "-4",
+      "arity": "0",
+      "kind": "enum"
+    },
+    {
+      "name": "-6",
+      "arity": "0",
+      "kind": "enum"
+    },
+    {
+      "name": "-A",
+      "arity": "0",
+      "kind": "enum"
+    },
+    {
+      "name": "-a",
+      "arity": "0",
+      "kind": "enum"
+    },
+    {
+      "name": "-B",
+      "arity": "0",
+      "kind": "enum"
+    },
+    {
+      "name": "-b",
+      "arity": "0",
+      "kind": "enum"
+    }
+  ],
+  "options": [
+    {
+      "name": "-4",
+      "arg": false,
+      "kind": "enum"
+    },
+    {
+      "name": "-6",
+      "arg": false,
+      "kind": "enum"
+    },
+    {
+      "name": "-A",
+      "arg": false,
+      "kind": "enum"
+    },
+    {
+      "name": "-a",
+      "arg": false,
+      "kind": "enum"
+    },
+    {
+      "name": "-B",
+      "arg": false,
+      "kind": "enum"
+    },
+    {
+      "name": "-b",
+      "arg": false,
+      "kind": "enum"
+    },
+    {
+      "name": "-c",
+      "arg": false,
+      "kind": "enum"
+    },
+    {
+      "name": "-D",
+      "arg": false,
+      "kind": "enum"
+    },
+    {
+      "name": "-E",
+      "arg": false,
+      "kind": "enum"
+    },
+    {
+      "name": "-e",
+      "arg": false,
+      "kind": "enum"
+    },
+    {
+      "name": "-F",
+      "arg": false,
+      "kind": "enum"
+    },
+    {
+      "name": "-f",
+      "arg": false,
+      "kind": "enum"
+    },
+    {
+      "name": "-I",
+      "arg": false,
+      "kind": "enum"
+    },
+    {
+      "name": "-i",
+      "arg": false,
+      "kind": "enum"
+    },
+    {
+      "name": "-J",
+      "arg": false,
+      "kind": "enum"
+    },
+    {
+      "name": "-L",
+      "arg": false,
+      "kind": "enum"
+    },
+    {
+      "name": "-l",
+      "arg": false,
+      "kind": "enum"
+    },
+    {
+      "name": "-m",
+      "arg": false,
+      "kind": "enum"
+    },
+    {
+

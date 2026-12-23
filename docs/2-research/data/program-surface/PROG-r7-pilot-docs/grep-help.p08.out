@@ -1,0 +1,140 @@
+{
+  "name": "grep",
+  "summary": "A grep-like command line utility with options for pattern matching, file handling, and context control.",
+  "usage": "grep [-abcdDEFGHhIiJLlMmnOopqRSsUVvwXxZz] [-A num] [-B num] [-C[num]]",
+  "args": [
+    {
+      "name": "pattern",
+      "arity": "1",
+      "kind": "file"
+    },
+    {
+      "name": "file",
+      "arity": "1",
+      "kind": "file"
+    },
+    {
+      "name": "context",
+      "arity": "1",
+      "kind": "file"
+    },
+    {
+      "name": "directories",
+      "arity": "1",
+      "kind": "file"
+    },
+    {
+      "name": "null",
+      "arity": "1",
+      "kind": "file"
+    },
+    {
+      "name": "binary-files",
+      "arity": "1",
+      "kind": "file"
+    }
+  ],
+  "options": [
+    {
+      "name": "verbose",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "binary-files",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "color",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "context",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "directories",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "null",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "line-buffered",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "null",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "pattern",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "file",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "context",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "directories",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "null",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "binary-files",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "verbose",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "binary-files",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "color",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "context",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "directories",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "null",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "line-buffer
+

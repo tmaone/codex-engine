@@ -1,0 +1,8 @@
+== coreutils provider: coreutils-from-uutils: /usr/bin/ls
+== /bin/ls size: 29 ; ls --version: ls (uutils coreutils) 0.10.0
+== installed packages: 98
+== packages: 98; shipping ≥1 man page: 45
+== packages without man: base-files coreutils gcc-16-base libacl1 libapt-pkg7.0 libattr1 libaudit1 libblkid1 libbsd0 libbz2-1.0 libc-gconv-modules-extra libc6 libcap-ng0 libcom-err2 libcrypt1 libdb5.3t64 libdebconfclient0 libext2fs2t64 libgcc-s1 libgcrypt20 libgdbm6t64 libgmp10 libgpg-error0 liblz4-1 liblzma5 libmd0 libmount1 libncursesw6 libpam-modules libpam-modules-bin
+== packages shipping info: 7
+== packages shipping bash-completion: 8
+== /usr/share/doc files: 283

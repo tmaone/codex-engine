@@ -1,0 +1,46 @@
+os_release:NAME="Alpine Linux"|ID=alpine|VERSION_ID=3.24.4|PRETTY_NAME="Alpine Linux v3.24"|HOME_URL="https://alpinelinux.org/"|BUG_REPORT_URL="https://gitlab.alpinelinux.org/alpine/aports/-/issues"|
+uname:Linux 6.18.60-0-virt aarch64
+loadavg:0.00 0.00 0.00
+bin_is_symlink:no
+sbin_is_symlink:no
+usrmerge_merged_usr:no
+bin_count:86
+usr_bin_count:221
+sbin_count:97
+usr_sbin_count:104
+usr_local_bin_count:1
+usr_local_sbin_count:0
+usr_libexec_count:0
+usr_lib_count_dirs:178
+unique_std4:515
+usr_bin_symlinks:141
+usr_bin_hardlinked:19
+bin_scripts_shebang:21
+bin_elf:196
+bin_other:221
+man_files:0
+man_gz:0
+man_sections:
+man1:0
+man8:0
+usr_share_doc_files:0
+usr_share_info_files:0
+usr_share_help_dirs:0
+bash_completion:0
+zsh_completion:0
+fish_completion:0
+dpkg_installed:222
+apt_cache_archives:0
+dpkg_db_files:0
+has_man:none
+has_mandoc:none
+has_whatis:none
+has_apropos:none
+has_file:none
+has_readelf:/usr/bin/readelf
+has_pkgutil:none
+has_nix:none
+perl:none
+python3:/usr/bin/python3
+gcc_cc:/usr/bin/gcc
+bin_subset_sample:[ [[ aarch64-alpine-linux-musl-cc aarch64-alpine-linux-musl-gcc aarch64-alpine-linux-musl-gcc-15.2.0 

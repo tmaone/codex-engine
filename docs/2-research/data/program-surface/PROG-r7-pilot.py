@@ -106,7 +106,8 @@ def build():
     json.dump(corpus, open(CORPUS, "w"), indent=1)
 
 
-def run(tag, model_file, names, n_predict=900, ctx=8192):
+def run(tag, model_file, names, n_predict=None, ctx=8192):
+    n_predict = n_predict or int(os.environ.get("N_PREDICT", "900"))
     corpus = {c["name"]: c for c in json.load(open(CORPUS))}
     out_path = os.path.join(HERE, f"PROG-r7-pilot-{tag}.jsonl")
     out = open(out_path, "a")
@@ -118,11 +119,18 @@ def run(tag, model_file, names, n_predict=900, ctx=8192):
                   "<|im_start|>assistant\n<think>\n\n</think>\n\n")
         pf = os.path.join(DOCS, name + ".prompt.txt")
         open(pf, "w").write(prompt)
+        schema_path = SCHEMA
+        suffix = os.environ.get("SCHEMA_SUFFIX")
+        if suffix:
+            s2 = json.loads(json.dumps(SCHEMA_OBJ))
+            s2["properties"]["options"]["items"]["properties"]["name"]["pattern"] = "^-{1,2}[A-Za-z0-9]"
+            schema_path = os.path.join(HERE, f"PROG-r7-pilot-schema-{suffix}.json")
+            json.dump(s2, open(schema_path, "w"))
         cmd = ["/opt/homebrew/bin/llama-completion", "-m", os.path.join(MODELS, model_file),
-               "-f", pf, "-jf", SCHEMA, "-no-cnv",
+               "-f", pf, "-jf", schema_path, "-no-cnv",
                "-c", str(ctx), "-n", str(n_predict), "-t", "4", "-ngl", "999",
                "--temp", "0", "--seed", "42", "--reasoning", "off", "--no-warmup",
-               "--no-display-prompt", "--simple-io", "-fa", "auto"]
+               "--no-display-prompt", "--simple-io", "-fa", "auto", "--perf"]
         t0 = time.time()
         try:
             p = subprocess.run(cmd, capture_output=True, text=True, timeout=600, stdin=subprocess.DEVNULL)

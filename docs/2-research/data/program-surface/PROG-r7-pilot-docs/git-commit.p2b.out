@@ -1,0 +1,122 @@
+{
+  "name": "git commit",
+  "summary": "Create a new commit with optional message, author, and file options.",
+  "usage": "git commit [-a | --interactive | --patch] [-s] [-v] [-u[<mode>]] [--amend] [--dry-run] [(-c | -C | --squash) <commit> | --fixup [(amend|reword):]<commit>] [-F <file> | -m <msg>] [--reset-author] [--allow-empty] [--allow-empty-message] [--no-verify] [-e] [--author=<author>] [--date=<date>] [--cleanup=<mode>] [--[no-]status] [-i | -o] [--pathspec-from-file=<file> [--pathspec-file-nul]] [(--trailer <token>[(=|:)<value>])...] [-S[<keyid>]] [--] [<pathspec>...]",
+  "args": [
+    {
+      "name": "all",
+      "arity": "0",
+      "kind": "file"
+    },
+    {
+      "name": "interactive",
+      "arity": "0",
+      "kind": "file"
+    },
+    {
+      "name": "patch",
+      "arity": "0",
+      "kind": "file"
+    },
+    {
+      "name": "squash",
+      "arity": "0",
+      "kind": "file"
+    },
+    {
+      "name": "fixup",
+      "arity": "0",
+      "kind": "file"
+    },
+    {
+      "name": "file",
+      "arity": "0",
+      "kind": "file"
+    }
+  ],
+  "options": [
+    {
+      "name": "all",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "interactive",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "patch",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "squash",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "fixup",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "file",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "message",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "reedit-message",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "reuse-message",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "squash",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "fixup",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "squash",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "reset-author",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "trailer",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "signoff",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "template",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "edit",
+      "arg": true,
+      "kind":
+

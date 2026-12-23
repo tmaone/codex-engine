@@ -1,0 +1,1204 @@
+{
+ "ts": "2026-12-23T10:58:24",
+ "sample": [
+  "AssetCacheLocatorUtil",
+  "SafeEjectGPU",
+  "afktool",
+  "arch",
+  "auval",
+  "b64encode",
+  "bioutil",
+  "bunzip2",
+  "c++",
+  "cd",
+  "cmpdylib",
+  "config_data",
+  "crc32",
+  "cupstestppd",
+  "db_archive",
+  "db_verify",
+  "debinhex.pl",
+  "dig",
+  "dsimport",
+  "encguess",
+  "expect",
+  "filtercalltree",
+  "fontrestore",
+  "gem",
+  "git-upload-pack",
+  "gzexe",
+  "heap",
+  "ibv_ctl",
+  "infotocap",
+  "ip2cc5.34",
+  "irb",
+  "jdb",
+  "jpackage",
+  "jstatd",
+  "krb5-config",
+  "ldapcompare",
+  "less",
+  "loads.d",
+  "lorder",
+  "lsmp",
+  "macbinary",
+  "mandoc",
+  "memacct",
+  "mktemp",
+  "ncal",
+  "nettop",
+  "notifyutil",
+  "openssl",
+  "pagestuff",
+  "pbcopy",
+  "perlivp5.34",
+  "pl2pm",
+  "pod2readme5.34",
+  "pp5.34",
+  "procsystime",
+  "ptargrep",
+  "read",
+  "rs",
+  "sampleproc",
+  "sdp",
+  "setuids.d",
+  "size",
+  "snmpgetnext",
+  "snmpwalk",
+  "split",
+  "streamzip",
+  "swiftc",
+  "tab2space",
+  "tee",
+  "time",
+  "toe",
+  "treereg",
+  "umask",
+  "unvis",
+  "usdextract",
+  "uuname",
+  "vis",
+  "whereis",
+  "xcdebug",
+  "xml2-config"
+ ],
+ "profile": "(version 1)(allow default)(deny file-write*)(deny network*)(deny process-exec* (literal \"/bin/sh\"))",
+ "summary_plain": {
+  "n": 80,
+  "timed_out": 8,
+  "nonzero_rc": 46,
+  "with_output": 59,
+  "wrote_to_cwd": 0,
+  "cwd_files_total": 0,
+  "median_ms": 8
+ },
+ "summary_sandboxed": {
+  "n": 40,
+  "timed_out": 1,
+  "nonzero_rc": 29,
+  "with_output": 34,
+  "wrote_to_cwd": 0,
+  "cwd_files_total": 0,
+  "median_ms": 16
+ },
+ "writers_plain": [],
+ "hangs_plain": [
+  "AssetCacheLocatorUtil",
+  "cmpdylib",
+  "git-upload-pack",
+  "lorder",
+  "pagestuff",
+  "size",
+  "swiftc",
+  "xcdebug"
+ ],
+ "hung_under_sandbox": [
+  "AssetCacheLocatorUtil"
+ ],
+ "results": {
+  "plain": [
+   {
+    "name": "AssetCacheLocatorUtil",
+    "rc": -1,
+    "timed_out": true,
+    "ms": 505,
+    "bytes": 100,
+    "cwd_files": [],
+    "mentions_usage": false
+   },
+   {
+    "name": "SafeEjectGPU",
+    "rc": 255,
+    "timed_out": false,
+    "ms": 7,
+    "bytes": 1879,
+    "cwd_files": [],
+    "mentions_usage": true
+   },
+   {
+    "name": "afktool",
+    "rc": 0,
+    "timed_out": false,
+    "ms": 8,
+    "bytes": 736,
+    "cwd_files": [],
+    "mentions_usage": true
+   },
+   {
+    "name": "arch",
+    "rc": 1,
+    "timed_out": false,
+    "ms": 6,
+    "bytes": 33,
+    "cwd_files": [],
+    "mentions_usage": false
+   },
+   {
+    "name": "auval",
+    "rc": 1,
+    "timed_out": false,
+    "ms": 6,
+    "bytes": 174,
+    "cwd_files": [],
+    "mentions_usage": false
+   },
+   {
+    "name": "b64encode",
+    "rc": 1,
+    "timed_out": false,
+    "ms": 3,
+    "bytes": 94,
+    "cwd_files": [],
+    "mentions_usage": true
+   },
+   {
+    "name": "bioutil",
+    "rc": 201,
+    "timed_out": false,
+    "ms": 7,
+    "bytes": 1699,
+    "cwd_files": [],
+    "mentions_usage": true
+   },
+   {
+    "name": "bunzip2",
+    "rc": 0,
+    "timed_out": false,
+    "ms": 2,
+    "bytes": 1250,
+    "cwd_files": [],
+    "mentions_usage": true
+   },
+   {
+    "name": "c++",
+    "rc": 0,
+    "timed_out": false,
+    "ms": 15,
+    "bytes": 142071,
+    "cwd_files": [],
+    "mentions_usage": true
+   },
+   {
+    "name": "cd",
+    "rc": 1,
+    "timed_out": false,
+    "ms": 8,
+    "bytes": 72,
+    "cwd_files": [],
+    "mentions_usage": true
+   },
+   {
+    "name": "cmpdylib",
+    "rc": -1,
+    "timed_out": true,
+    "ms": 504,
+    "bytes": 0,
+    "cwd_files": [],
+    "mentions_usage": false
+   },
+   {
+    "name": "config_data",
+    "rc": 0,
+    "timed_out": false,
+    "ms": 41,
+    "bytes": 841,
+    "cwd_files": [],
+    "mentions_usage": true
+   },
+   {
+    "name": "crc32",
+    "rc": 0,
+    "timed_out": false,
+    "ms": 39,
+    "bytes": 42,
+    "cwd_files": [],
+    "mentions_usage": false
+   },
+   {
+    "name": "cupstestppd",
+    "rc": 1,
+    "timed_out": false,
+    "ms": 21,
+    "bytes": 615,
+    "cwd_files": [],
+    "mentions_usage": true
+   },
+   {
+    "name": "db_archive",
+    "rc": 1,
+    "timed_out": false,
+    "ms": 5,
+    "bytes": 93,
+    "cwd_files": [],
+    "mentions_usage": true
+   },
+   {
+    "name": "db_verify",
+    "rc": 1,
+    "timed_out": false,
+    "ms": 5,
+    "bytes": 101,
+    "cwd_files": [],
+    "mentions_usage": true
+   },
+   {
+    "name": "debinhex.pl",
+    "rc": 255,
+    "timed_out": false,
+    "ms": 29,
+    "bytes": 629,
+    "cwd_files": [],
+    "mentions_usage": true
+   },
+   {
+    "name": "dig",
+    "rc": 1,
+    "timed_out": false,
+    "ms": 13,
+    "bytes": 270,
+    "cwd_files": [],
+    "mentions_usage": true
+   },
+   {
+    "name": "dsimport",
+    "rc": 0,
+    "timed_out": false,
+    "ms": 13,
+    "bytes": 1829,
+    "cwd_files": [],
+    "mentions_usage": true
+   },
+   {
+    "name": "encguess",
+    "rc": 2,
+    "timed_out": false,
+    "ms": 51,
+    "bytes": 996,
+    "cwd_files": [],
+    "mentions_usage": true
+   },
+   {
+    "name": "expect",
+    "rc": 1,
+    "timed_out": false,
+    "ms": 23,
+    "bytes": 56,
+    "cwd_files": [],
+    "mentions_usage": false
+   },
+   {
+    "name": "filtercalltree",
+    "rc": 0,
+    "timed_out": false,
+    "ms": 13,
+    "bytes": 703,
+    "cwd_files": [],
+    "mentions_usage": true
+   },
+   {
+    "name": "fontrestore",
+    "rc": -9,
+    "timed_out": false,
+    "ms": 2,
+    "bytes": 0,
+    "cwd_files": [],
+    "mentions_usage": false
+   },
+   {
+    "name": "gem",
+    "rc": 0,
+    "timed_out": false,
+    "ms": 127,
+    "bytes": 917,
+    "cwd_files": [],
+    "mentions_usage": true
+   },
+   {
+    "name": "git-upload-pack",
+    "rc": -1,
+    "timed_out": true,
+    "ms": 504,
+    "bytes": 0,
+    "cwd_files": [],
+    "mentions_usage": false
+   },
+   {
+    "name": "gzexe",
+    "rc": 0,
+    "timed_out": false,
+    "ms": 12,
+    "bytes": 48,
+    "cwd_files": [],
+    "mentions_usage": false
+   },
+   {
+    "name": "heap",
+    "rc": 0,
+    "timed_out": false,
+    "ms": 13,
+    "bytes": 1703,
+    "cwd_files": [],
+    "mentions_usage": true
+   },
+   {
+    "name": "ibv_ctl",
+    "rc": 255,
+    "timed_out": false,
+    "ms": 6,
+    "bytes": 102,
+    "cwd_files": [],
+    "mentions_usage": true
+   },
+   {
+    "name": "infotocap",
+    "rc": 1,
+    "timed_out": false,
+    "ms": 3,
+    "bytes": 1554,
+    "cwd_files": [],
+    "mentions_usage": true
+   },
+   {
+    "name": "ip2cc5.34",
+    "rc": 0,
+    "timed_out": false,
+    "ms": 75,
+    "bytes": 167,
+    "cwd_files": [],
+    "mentions_usage": false
+   },
+   {
+    "name": "irb",
+    "rc": 0,
+    "timed_out": false,
+    "ms": 144,
+    "bytes": 1674,
+    "cwd_files": [],
+    "mentions_usage": true
+   },
+   {
+    "name": "jdb",
+    "rc": 1,
+    "timed_out": false,
+    "ms": 11,
+    "bytes": 140,
+    "cwd_files": [],
+    "mentions_usage": false
+   },
+   {
+    "name": "jpackage",
+    "rc": 1,
+    "timed_out": false,
+    "ms": 11,
+    "bytes": 140,
+    "cwd_files": [],
+    "mentions_usage": false
+   },
+   {
+    "name": "jstatd",
+    "rc": 1,
+    "timed_out": false,
+    "ms": 11,
+    "bytes": 140,
+    "cwd_files": [],
+    "mentions_usage": false
+   },
+   {
+    "name": "krb5-config",
+    "rc": 0,
+    "timed_out": false,
+    "ms": 6,
+    "bytes": 141,
+    "cwd_files": [],
+    "mentions_usage": true
+   },
+   {
+    "name": "ldapcompare",
+    "rc": 1,
+    "timed_out": false,
+    "ms": 10,
+    "bytes": 2579,
+    "cwd_files": [],
+    "mentions_usage": true
+   },
+   {
+    "name": "less",
+    "rc": 0,
+    "timed_out": false,
+    "ms": 3,
+    "bytes": 15915,
+    "cwd_files": [],
+    "mentions_usage": false
+   },
+   {
+    "name": "loads.d",
+    "rc": 2,
+    "timed_out": false,
+    "ms": 6,
+    "bytes": 2105,
+    "cwd_files": [],
+    "mentions_usage": true
+   },
+   {
+    "name": "lorder",
+    "rc": -1,
+    "timed_out": true,
+    "ms": 504,
+    "bytes": 0,
+    "cwd_files": [],
+    "mentions_usage": false
+   },
+   {
+    "name": "lsmp",
+    "rc": 1,
+    "timed_out": false,
+    "ms": 4,
+    "bytes": 400,
+    "cwd_files": [],
+    "mentions_usage": true
+   },
+   {
+    "name": "macbinary",
+    "rc": 0,
+    "timed_out": false,
+    "ms": 7,
+    "bytes": 1893,
+    "cwd_files": [],
+    "mentions_usage": true
+   },
+   {
+    "name": "mandoc",
+    "rc": 5,
+    "timed_out": false,
+    "ms": 3,
+    "bytes": 227,
+    "cwd_files": [],
+    "mentions_usage": true
+   },
+   {
+    "name": "memacct",
+    "rc": 0,
+    "timed_out": false,
+    "ms": 10,
+    "bytes": 610,
+    "cwd_files": [],
+    "mentions_usage": true
+   },
+   {
+    "name": "mktemp",
+    "rc": 1,
+    "timed_out": false,
+    "ms": 2,
+    "bytes": 155,
+    "cwd_files": [],
+    "mentions_usage": true
+   },
+   {
+    "name": "ncal",
+    "rc": 64,
+    "timed_out": false,
+    "ms": 4,
+    "bytes": 362,
+    "cwd_files": [],
+    "mentions_usage": true
+   },
+   {
+    "name": "nettop",
+    "rc": 64,
+    "timed_out": false,
+    "ms": 7,
+    "bytes": 2557,
+    "cwd_files": [],
+    "mentions_usage": false
+   },
+   {
+    "name": "notifyutil",
+    "rc": 1,
+    "timed_out": false,
+    "ms": 3,
+    "bytes": 1124,
+    "cwd_files": [],
+    "mentions_usage": true
+   },
+   {
+    "name": "openssl",
+    "rc": 0,
+    "timed_out": false,
+    "ms": 3,
+    "bytes": 2276,
+    "cwd_files": [],
+    "mentions_usage": false
+   },
+   {
+    "name": "pagestuff",
+    "rc": -1,
+    "timed_out": true,
+    "ms": 504,
+    "bytes": 0,
+    "cwd_files": [],
+    "mentions_usage": false
+   },
+   {
+    "name": "pbcopy",
+    "rc": 0,
+    "timed_out": false,
+    "ms": 18,
+    "bytes": 0,
+    "cwd_files": [],
+    "mentions_usage": false
+   },
+   {
+    "name": "perlivp5.34",
+    "rc": 0,
+    "timed_out": false,
+    "ms": 56,
+    "bytes": 365,
+    "cwd_files": [],
+    "mentions_usage": true
+   },
+   {
+    "name": "pl2pm",
+    "rc": 0,
+    "timed_out": false,
+    "ms": 6,
+    "bytes": 72,
+    "cwd_files": [],
+    "mentions_usage": false
+   },
+   {
+    "name": "pod2readme5.34",
+    "rc": 255,
+    "timed_out": false,
+    "ms": 90,
+    "bytes": 501,
+    "cwd_files": [],
+    "mentions_usage": true
+   },
+   {
+    "name": "pp5.34",
+    "rc": 1,
+    "timed_out": false,
+    "ms": 124,
+    "bytes": 95,
+    "cwd_files": [],
+    "mentions_usage": false
+   },
+   {
+    "name": "procsystime",
+    "rc": 1,
+    "timed_out": false,
+    "ms": 7,
+    "bytes": 721,
+    "cwd_files": [],
+    "mentions_usage": true
+   },
+   {
+    "name": "ptargrep",
+    "rc": 0,
+    "timed_out": false,
+    "ms": 97,
+    "bytes": 1903,
+    "cwd_files": [],
+    "mentions_usage": false
+   },
+   {
+    "name": "read",
+    "rc": 2,
+    "timed_out": false,
+    "ms": 8,
+    "bytes": 151,
+    "cwd_files": [],
+    "mentions_usage": true
+   },
+   {
+    "name": "rs",
+    "rc": 1,
+    "timed_out": false,
+    "ms": 3,
+    "bytes": 58,
+    "cwd_files": [],
+    "mentions_usage": true
+   },
+   {
+    "name": "sampleproc",
+    "rc": 2,
+    "timed_out": false,
+    "ms": 5,
+    "bytes": 55,
+    "cwd_files": [],
+    "mentions_usage": false
+   },
+   {
+    "name": "sdp",
+    "rc": 2,
+    "timed_out": false,
+    "ms": 11,
+    "bytes": 152,
+    "cwd_files": [],
+    "mentions_usage": true
+   },
+   {
+    "name": "setuids.d",
+    "rc": 2,
+    "timed_out": false,
+    "ms": 5,
+    "bytes": 2105,
+    "cwd_files": [],
+    "mentions_usage": true
+   },
+   {
+    "name": "size",
+    "rc": -1,
+    "timed_out": true,
+    "ms": 503,
+    "bytes": 0,
+    "cwd_files": [],
+    "mentions_usage": false
+   },
+   {
+    "name": "snmpgetnext",
+    "rc": 1,
+    "timed_out": false,
+    "ms": 6,
+    "bytes": 3919,
+    "cwd_files": [],
+    "mentions_usage": true
+   },
+   {
+    "name": "snmpwalk",
+    "rc": 1,
+    "timed_out": false,
+    "ms": 6,
+    "bytes": 4179,
+    "cwd_files": [],
+    "mentions_usage": true
+   },
+   {
+    "name": "split",
+    "rc": 64,
+    "timed_out": false,
+    "ms": 3,
+    "bytes": 321,
+    "cwd_files": [],
+    "mentions_usage": true
+   },
+   {
+    "name": "streamzip",
+    "rc": 0,
+    "timed_out": false,
+    "ms": 30,
+    "bytes": 1505,
+    "cwd_files": [],
+    "mentions_usage": true
+   },
+   {
+    "name": "swiftc",
+    "rc": -1,
+    "timed_out": true,
+    "ms": 503,
+    "bytes": 0,
+    "cwd_files": [],
+    "mentions_usage": false
+   },
+   {
+    "name": "tab2space",
+    "rc": 0,
+    "timed_out": false,
+    "ms": 3,
+    "bytes": 0,
+    "cwd_files": [],
+    "mentions_usage": false
+   },
+   {
+    "name": "tee",
+    "rc": 1,
+    "timed_out": false,
+    "ms": 3,
+    "bytes": 62,
+    "cwd_files": [],
+    "mentions_usage": true
+   },
+   {
+    "name": "time",
+    "rc": 1,
+    "timed_out": false,
+    "ms": 3,
+    "bytes": 96,
+    "cwd_files": [],
+    "mentions_usage": true
+   },
+   {
+    "name": "toe",
+    "rc": 1,
+    "timed_out": false,
+    "ms": 2,
+    "bytes": 72,
+    "cwd_files": [],
+    "mentions_usage": true
+   },
+   {
+    "name": "treereg",
+    "rc": 1,
+    "timed_out": false,
+    "ms": 95,
+    "bytes": 9758,
+    "cwd_files": [],
+    "mentions_usage": true
+   },
+   {
+    "name": "umask",
+    "rc": 2,
+    "timed_out": false,
+    "ms": 11,
+    "bytes": 87,
+    "cwd_files": [],
+    "mentions_usage": true
+   },
+   {
+    "name": "unvis",
+    "rc": 1,
+    "timed_out": false,
+    "ms": 3,
+    "bytes": 75,
+    "cwd_files": [],
+    "mentions_usage": true
+   },
+   {
+    "name": "usdextract",
+    "rc": 0,
+    "timed_out": false,
+    "ms": 8,
+    "bytes": 368,
+    "cwd_files": [],
+    "mentions_usage": true
+   },
+   {
+    "name": "uuname",
+    "rc": 0,
+    "timed_out": false,
+    "ms": 2,
+    "bytes": 333,
+    "cwd_files": [],
+    "mentions_usage": true
+   },
+   {
+    "name": "vis",
+    "rc": 1,
+    "timed_out": false,
+    "ms": 2,
+    "bytes": 100,
+    "cwd_files": [],
+    "mentions_usage": true
+   },
+   {
+    "name": "whereis",
+    "rc": 64,
+    "timed_out": false,
+    "ms": 3,
+    "bytes": 91,
+    "cwd_files": [],
+    "mentions_usage": true
+   },
+   {
+    "name": "xcdebug",
+    "rc": -1,
+    "timed_out": true,
+    "ms": 504,
+    "bytes": 0,
+    "cwd_files": [],
+    "mentions_usage": false
+   },
+   {
+    "name": "xml2-config",
+    "rc": 0,
+    "timed_out": false,
+    "ms": 19,
+    "bytes": 637,
+    "cwd_files": [],
+    "mentions_usage": true
+   }
+  ],
+  "sandboxed": [
+   {
+    "name": "AssetCacheLocatorUtil",
+    "rc": -1,
+    "timed_out": true,
+    "ms": 505,
+    "bytes": 1190,
+    "cwd_files": [],
+    "mentions_usage": false
+   },
+   {
+    "name": "SafeEjectGPU",
+    "rc": 255,
+    "timed_out": false,
+    "ms": 15,
+    "bytes": 1879,
+    "cwd_files": [],
+    "mentions_usage": true
+   },
+   {
+    "name": "afktool",
+    "rc": 0,
+    "timed_out": false,
+    "ms": 14,
+    "bytes": 736,
+    "cwd_files": [],
+    "mentions_usage": true
+   },
+   {
+    "name": "arch",
+    "rc": 1,
+    "timed_out": false,
+    "ms": 13,
+    "bytes": 33,
+    "cwd_files": [],
+    "mentions_usage": false
+   },
+   {
+    "name": "auval",
+    "rc": 1,
+    "timed_out": false,
+    "ms": 14,
+    "bytes": 174,
+    "cwd_files": [],
+    "mentions_usage": false
+   },
+   {
+    "name": "b64encode",
+    "rc": 1,
+    "timed_out": false,
+    "ms": 12,
+    "bytes": 94,
+    "cwd_files": [],
+    "mentions_usage": true
+   },
+   {
+    "name": "bioutil",
+    "rc": 201,
+    "timed_out": false,
+    "ms": 15,
+    "bytes": 1699,
+    "cwd_files": [],
+    "mentions_usage": true
+   },
+   {
+    "name": "bunzip2",
+    "rc": 0,
+    "timed_out": false,
+    "ms": 11,
+    "bytes": 1250,
+    "cwd_files": [],
+    "mentions_usage": true
+   },
+   {
+    "name": "c++",
+    "rc": 0,
+    "timed_out": false,
+    "ms": 22,
+    "bytes": 142071,
+    "cwd_files": [],
+    "mentions_usage": true
+   },
+   {
+    "name": "cd",
+    "rc": 71,
+    "timed_out": false,
+    "ms": 9,
+    "bytes": 72,
+    "cwd_files": [],
+    "mentions_usage": false
+   },
+   {
+    "name": "cmpdylib",
+    "rc": 72,
+    "timed_out": false,
+    "ms": 16,
+    "bytes": 378,
+    "cwd_files": [],
+    "mentions_usage": false
+   },
+   {
+    "name": "config_data",
+    "rc": 0,
+    "timed_out": false,
+    "ms": 53,
+    "bytes": 841,
+    "cwd_files": [],
+    "mentions_usage": true
+   },
+   {
+    "name": "crc32",
+    "rc": 0,
+    "timed_out": false,
+    "ms": 45,
+    "bytes": 42,
+    "cwd_files": [],
+    "mentions_usage": false
+   },
+   {
+    "name": "cupstestppd",
+    "rc": 1,
+    "timed_out": false,
+    "ms": 27,
+    "bytes": 615,
+    "cwd_files": [],
+    "mentions_usage": true
+   },
+   {
+    "name": "db_archive",
+    "rc": 1,
+    "timed_out": false,
+    "ms": 10,
+    "bytes": 93,
+    "cwd_files": [],
+    "mentions_usage": true
+   },
+   {
+    "name": "db_verify",
+    "rc": 1,
+    "timed_out": false,
+    "ms": 10,
+    "bytes": 101,
+    "cwd_files": [],
+    "mentions_usage": true
+   },
+   {
+    "name": "debinhex.pl",
+    "rc": 255,
+    "timed_out": false,
+    "ms": 28,
+    "bytes": 629,
+    "cwd_files": [],
+    "mentions_usage": true
+   },
+   {
+    "name": "dig",
+    "rc": 1,
+    "timed_out": false,
+    "ms": 14,
+    "bytes": 270,
+    "cwd_files": [],
+    "mentions_usage": true
+   },
+   {
+    "name": "dsimport",
+    "rc": 0,
+    "timed_out": false,
+    "ms": 16,
+    "bytes": 1829,
+    "cwd_files": [],
+    "mentions_usage": true
+   },
+   {
+    "name": "encguess",
+    "rc": 2,
+    "timed_out": false,
+    "ms": 62,
+    "bytes": 996,
+    "cwd_files": [],
+    "mentions_usage": true
+   },
+   {
+    "name": "expect",
+    "rc": 1,
+    "timed_out": false,
+    "ms": 30,
+    "bytes": 56,
+    "cwd_files": [],
+    "mentions_usage": false
+   },
+   {
+    "name": "filtercalltree",
+    "rc": 0,
+    "timed_out": false,
+    "ms": 19,
+    "bytes": 703,
+    "cwd_files": [],
+    "mentions_usage": true
+   },
+   {
+    "name": "fontrestore",
+    "rc": -9,
+    "timed_out": false,
+    "ms": 9,
+    "bytes": 0,
+    "cwd_files": [],
+    "mentions_usage": false
+   },
+   {
+    "name": "gem",
+    "rc": 1,
+    "timed_out": false,
+    "ms": 25,
+    "bytes": 850,
+    "cwd_files": [],
+    "mentions_usage": false
+   },
+   {
+    "name": "git-upload-pack",
+    "rc": 72,
+    "timed_out": false,
+    "ms": 15,
+    "bytes": 399,
+    "cwd_files": [],
+    "mentions_usage": false
+   },
+   {
+    "name": "gzexe",
+    "rc": 71,
+    "timed_out": false,
+    "ms": 9,
+    "bytes": 75,
+    "cwd_files": [],
+    "mentions_usage": false
+   },
+   {
+    "name": "heap",
+    "rc": 0,
+    "timed_out": false,
+    "ms": 24,
+    "bytes": 1703,
+    "cwd_files": [],
+    "mentions_usage": true
+   },
+   {
+    "name": "ibv_ctl",
+    "rc": 255,
+    "timed_out": false,
+    "ms": 13,
+    "bytes": 102,
+    "cwd_files": [],
+    "mentions_usage": true
+   },
+   {
+    "name": "infotocap",
+    "rc": 1,
+    "timed_out": false,
+    "ms": 10,
+    "bytes": 1554,
+    "cwd_files": [],
+    "mentions_usage": true
+   },
+   {
+    "name": "ip2cc5.34",
+    "rc": 0,
+    "timed_out": false,
+    "ms": 50,
+    "bytes": 167,
+    "cwd_files": [],
+    "mentions_usage": false
+   },
+   {
+    "name": "irb",
+    "rc": 1,
+    "timed_out": false,
+    "ms": 29,
+    "bytes": 850,
+    "cwd_files": [],
+    "mentions_usage": false
+   },
+   {
+    "name": "jdb",
+    "rc": 1,
+    "timed_out": false,
+    "ms": 18,
+    "bytes": 140,
+    "cwd_files": [],
+    "mentions_usage": false
+   },
+   {
+    "name": "jpackage",
+    "rc": 1,
+    "timed_out": false,
+    "ms": 18,
+    "bytes": 140,
+    "cwd_files": [],
+    "mentions_usage": false
+   },
+   {
+    "name": "jstatd",
+    "rc": 1,
+    "timed_out": false,
+    "ms": 38,
+    "bytes": 140,
+    "cwd_files": [],
+    "mentions_usage": false
+   },
+   {
+    "name": "krb5-config",
+    "rc": 71,
+    "timed_out": false,
+    "ms": 9,
+    "bytes": 81,
+    "cwd_files": [],
+    "mentions_usage": false
+   },
+   {
+    "name": "ldapcompare",
+    "rc": 1,
+    "timed_out": false,
+    "ms": 14,
+    "bytes": 2579,
+    "cwd_files": [],
+    "mentions_usage": true
+   },
+   {
+    "name": "less",
+    "rc": 0,
+    "timed_out": false,
+    "ms": 11,
+    "bytes": 15915,
+    "cwd_files": [],
+    "mentions_usage": false
+   },
+   {
+    "name": "loads.d",
+    "rc": 2,
+    "timed_out": false,
+    "ms": 61,
+    "bytes": 2105,
+    "cwd_files": [],
+    "mentions_usage": true
+   },
+   {
+    "name": "lorder",
+    "rc": 72,
+    "timed_out": false,
+    "ms": 18,
+    "bytes": 372,
+    "cwd_files": [],
+    "mentions_usage": false
+   },
+   {
+    "name": "lsmp",
+    "rc": 1,
+    "timed_out": false,
+    "ms": 11,
+    "bytes": 400,
+    "cwd_files": [],
+    "mentions_usage": true
+   }
+  ]
+ }
+}

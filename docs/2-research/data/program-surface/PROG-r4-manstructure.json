@@ -1,0 +1,530 @@
+{
+ "ts": "2026-12-23T10:56:04",
+ "host": "macOS 27.3.1 arm64",
+ "partA_structure_census": {
+  "counts": {
+   "pages": 3008,
+   "mdoc_only": 1319,
+   "man_only": 450,
+   "no_prologue": 1239,
+   "nonascii_pages": 84,
+   "so_pages": 0,
+   "table_pages": 29,
+   "section_dirs": [
+    "man1",
+    "man4",
+    "man5",
+    "man6",
+    "man7",
+    "man8",
+    "man9",
+    "mann"
+   ],
+   "per_section": {
+    "man1": 1180,
+    "man4": 49,
+    "man5": 197,
+    "man6": 1,
+    "man7": 46,
+    "man8": 853,
+    "man9": 27,
+    "mann": 659
+   }
+  },
+  "headings_top": {
+   "NAME": 2767,
+   "DESCRIPTION": 2696,
+   "SYNOPSIS": 2127,
+   "SEE ALSO": 1769,
+   "STANDARD OPTIONS": 668,
+   "KEYWORDS": 650,
+   "EXAMPLES": 561,
+   "HISTORY": 521,
+   "OPTIONS": 411,
+   "COPYRIGHT": 404,
+   "FILES": 394,
+   "BUGS": 296,
+   "BUGS, IDEAS, FEEDBACK": 284,
+   "CATEGORY": 284,
+   "AUTHOR": 268,
+   "AUTHORS": 196,
+   "EXIT STATUS": 194,
+   "EXAMPLE": 185,
+   "ENVIRONMENT": 176,
+   "DIAGNOSTICS": 159,
+   "STANDARDS": 139,
+   "NOTES": 115,
+   "API": 108,
+   "COMMANDS": 105,
+   "ACKNOWLEDGEMENTS": 103
+  },
+  "heading_presence_pages": {
+   "NAME": 2767,
+   "SYNOPSIS": 2127,
+   "DESCRIPTION": 2695,
+   "OPTIONS": 410,
+   "ENVIRONMENT": 166,
+   "FILES": 355,
+   "EXIT STATUS": 183,
+   "EXAMPLES": 531,
+   "SEE ALSO": 1505,
+   "AUTHORS": 140,
+   "BUGS": 200,
+   "STANDARDS": 123,
+   "HISTORY": 441,
+   "COMMANDS": 104,
+   "DIAGNOSTICS": 135,
+   "SECURITY CONSIDERATIONS": 7,
+   "NOTES": 106,
+   "ERRORS": 14
+  },
+  "heading_presence_pct": {
+   "NAME": 92.0,
+   "SYNOPSIS": 70.7,
+   "DESCRIPTION": 89.6,
+   "OPTIONS": 13.6,
+   "ENVIRONMENT": 5.5,
+   "FILES": 11.8,
+   "EXIT STATUS": 6.1,
+   "EXAMPLES": 17.7,
+   "SEE ALSO": 50.0,
+   "AUTHORS": 4.7,
+   "BUGS": 6.6,
+   "STANDARDS": 4.1,
+   "HISTORY": 14.7,
+   "COMMANDS": 3.5,
+   "DIAGNOSTICS": 4.5,
+   "SECURITY CONSIDERATIONS": 0.2,
+   "NOTES": 3.5,
+   "ERRORS": 0.5
+  },
+  "macro_total": {
+   ".It": 19739,
+   ".Nm": 9475,
+   ".Xr": 6741,
+   ".Ar": 5629,
+   ".Op": 5281,
+   ".Fl": 4836,
+   ".Bl": 2744,
+   ".Cm": 2142,
+   ".Pa": 1389,
+   ".Dv": 954,
+   ".Ev": 471,
+   ".Va": 331,
+   ".Fd": 36
+  },
+  "macro_pages": {
+   ".It": 19739,
+   ".Nm": 9475,
+   ".Xr": 6741,
+   ".Ar": 5629,
+   ".Op": 5281,
+   ".Fl": 4836,
+   ".Bl": 2744,
+   ".Cm": 2142,
+   ".Pa": 1389,
+   ".Dv": 954,
+   ".Ev": 471,
+   ".Va": 331,
+   ".Fd": 36
+  },
+  "pages_with_TP_list": 863,
+  "pages_with_It_list": 775
+ },
+ "partB_tree_parse_sample": [
+  {
+   "sections": [
+    "NAME",
+    "SYNOPSIS",
+    "DESCRIPTION"
+   ],
+   "options": null,
+   "page": "siriactionsd.1",
+   "bytes": 315
+  },
+  {
+   "sections": [
+    "NAME",
+    "SYNOPSIS",
+    "DESCRIPTION",
+    "ENVIRONMENT",
+    "EXIT STATUS",
+    "EXAMPLES",
+    "SEE ALSO",
+    "STANDARDS",
+    "HISTORY",
+    "BUGS"
+   ],
+   "options": null,
+   "page": "zfgrep.1",
+   "bytes": 15944
+  },
+  {
+   "sections": [],
+   "options": null,
+   "page": "snquota.1",
+   "bytes": 79
+  },
+  {
+   "sections": [
+    "NAME",
+    "SYNOPSIS",
+    "DESCRIPTION",
+    "FUNCTIONS",
+    "JAVASCRIPT",
+    "OPTIONS"
+   ],
+   "options": [
+    "allbinary data",
+    "allxmlbinary data",
+    "dpiHeightfloat",
+    "dpiWidthfloat",
+    "pixelHeightinteger (read\u001conly)",
+    "pixelWidthinteger (read\u001conly)",
+    "typeIdentifierstring (read\u001conly)",
+    "formatstring jpeg | tiff | png | gif | jp2 | pict | bmp | qtif | psd | sgi | tga",
+    "formatOptionsstring default | [low|normal|high|best|<percent>] | [lzw|packbits]",
+    "spacestring (read\u001conly)",
+    "samplesPerPixelinteger (read\u001conly)",
+    "bitsPerSampleinteger (read\u001conly)",
+    "creationstring (read\u001conly)",
+    "makestring",
+    "modelstring",
+    "softwarestring (read\u001conly)",
+    "descriptionstring",
+    "copyrightstring",
+    "artiststring",
+    "profilebinary data",
+    "hasAlphaboolean (read\u001conly)",
+    "descriptionutf8 string",
+    "sizeinteger (read\u001conly)",
+    "cmmstring",
+    "versionstring",
+    "classstring (read\u001conly)",
+    "spacestring (read\u001conly)",
+    "pcsstring (read\u001conly)",
+    "creationstring",
+    "platformstring",
+    "qualitystring normal | draft | best",
+    "deviceManufacturerstring",
+    "deviceModelinteger",
+    "deviceAttributes0integer",
+    "deviceAttributes1integer",
+    "renderingIntentstring perceptual | relative | saturation | absolute",
+    "creatorstring",
+    "copyrightstring",
+    "md5string (read\u001conly)"
+   ],
+   "page": "sips.1",
+   "bytes": 7381
+  },
+  {
+   "sections": [],
+   "options": null,
+   "page": "trap.1",
+   "bytes": 19
+  },
+  {
+   "sections": [
+    "NAME",
+    "SYNOPSIS",
+    "DESCRIPTION",
+    "EXIT STATUS",
+    "EXAMPLES",
+    "DIAGNOSTICS",
+    "SEE ALSO",
+    "HISTORY",
+    "AUTHORS"
+   ],
+   "options": null,
+   "page": "jot.1",
+   "bytes": 8109
+  },
+  {
+   "sections": [
+    "NAME",
+    "SYNOPSIS",
+    "DESCRIPTION",
+    "RESTRICTIONS",
+    "BUGS",
+    "SEE ALSO",
+    "AUTHORS"
+   ],
+   "options": null,
+   "page": "ipcs.1",
+   "bytes": 4617
+  },
+  {
+   "sections": [
+    "NAME",
+    "SYNOPSIS",
+    "DESCRIPTION",
+    "EXAMPLES",
+    "SEE ALSO",
+    "HISTORY",
+    "BUGS"
+   ],
+   "options": null,
+   "page": "tsort.1",
+   "bytes": 4118
+  },
+  {
+   "sections": [],
+   "options": null,
+   "page": "streamzip.1",
+   "bytes": 8817
+  },
+  {
+   "sections": [],
+   "options": null,
+   "page": "ippfind.1",
+   "bytes": 7051
+  },
+  {
+   "sections": [],
+   "options": null,
+   "page": "cvmkdir.1",
+   "bytes": 79
+  },
+  {
+   "sections": [
+    "NAME",
+    "SYNOPSIS",
+    "DESCRIPTION",
+    "OPTIONS",
+    "SEE ALSO",
+    "NOTES"
+   ],
+   "options": [
+    "-m,--media-itemsmedia-itemsPath to a .csv file containing metadata to be associa",
+    "-o,--outputoutputPath to save a new custom catalog file. If this is a directory ",
+    "-s,--signature-assetsignature-assetPath to an audio, video or shazam signature f"
+   ],
+   "page": "shazam-custom-catalog-create.1",
+   "bytes": 1456
+  }
+ ],
+ "partC_lint": {
+  "pages_checked": 400,
+  "pages_with_messages": 382,
+  "top": [
+   {
+    "type": "WARNING",
+    "msg": "new sentence, new line",
+    "n": 1182
+   },
+   {
+    "type": "STYLE",
+    "msg": "whitespace at end of input line",
+    "n": 1132
+   },
+   {
+    "type": "WARNING",
+    "msg": "skipping paragraph macro: PP empty",
+    "n": 111
+   },
+   {
+    "type": "WARNING",
+    "msg": "skipping paragraph macro: Pp at the end of Sh",
+    "n": 88
+   },
+   {
+    "type": "WARNING",
+    "msg": "skipping no-space macro",
+    "n": 82
+   },
+   {
+    "type": "STYLE",
+    "msg": "operating system explicitly specified: Os Darwin (NetBSD)",
+    "n": 81
+   },
+   {
+    "type": "WARNING",
+    "msg": "skipping paragraph macro: PP after SH",
+    "n": 75
+   },
+   {
+    "type": "WARNING",
+    "msg": "missing manual title, using \"\"",
+    "n": 64
+   },
+   {
+    "type": "WARNING",
+    "msg": "missing date, using \"\"",
+    "n": 64
+   },
+   {
+    "type": "WARNING",
+    "msg": "line scope broken: BR breaks SM",
+    "n": 63
+   },
+   {
+    "type": "STYLE",
+    "msg": "useless macro: Tn",
+    "n": 48
+   },
+   {
+    "type": "WARNING",
+    "msg": ".so is fragile, better use ln(1): so man1/builtin.1",
+    "n": 45
+   },
+   {
+    "type": "ERROR",
+    "msg": ".so request failed: .so man1/builtin.1: No such file or dire",
+    "n": 45
+   },
+   {
+    "type": "WARNING",
+    "msg": "skipping paragraph macro: PP after SS",
+    "n": 44
+   },
+   {
+    "type": "WARNING",
+    "msg": "skipping paragraph macro: Pp before It",
+    "n": 38
+   }
+  ],
+  "examples": [
+   "mandoc: /usr/share/man/man1/4ccconv.1:6:5: WARNING: cannot parse date, using it verbatim: Dd 10/2/20",
+   "mandoc: /usr/share/man/man1/4ccconv.1:7:6: STYLE: lower case character in document title: Dt 4ccconv",
+   "mandoc: /usr/share/man/man1/4ccconv.1:8:5: STYLE: operating system explicitly specified: Os Darwin (NetBSD)",
+   "mandoc: /usr/share/man/man1/@TSET@.1:30:14: WARNING: missing date, using \"\": TH",
+   "mandoc: /usr/share/man/man1/BTLEServer.1:6:5: WARNING: cannot parse date, using it verbatim: Dd 3/7/16",
+   "mandoc: /usr/share/man/man1/BTLEServer.1:7:10: STYLE: lower case character in document title: Dt BTLEServer",
+   "mandoc: /usr/share/man/man1/BTLEServer.1:8:5: STYLE: operating system explicitly specified: Os Darwin (NetBSD)",
+   "mandoc: /usr/share/man/man1/BTLEServer.1:9:2: WARNING: NAME section without description",
+   "mandoc: /usr/share/man/man1/BTLEServer.1:36:2: WARNING: missing section argument: Xr BTLEServerAgent",
+   "mandoc: /usr/share/man/man1/BTLEServerAgent.1:6:33: STYLE: whitespace at end of input line",
+   "mandoc: /usr/share/man/man1/BTLEServerAgent.1:7:69: STYLE: whitespace at end of input line",
+   "mandoc: /usr/share/man/man1/BTLEServerAgent.1:9:69: STYLE: whitespace at end of input line"
+  ]
+ },
+ "partD_rendering": [
+  {
+   "page": "siriactionsd.1",
+   "man_bytes": 552,
+   "man_backspaces": 59,
+   "col_b_bytes": 400,
+   "col_b_backspaces": 0,
+   "mandoc_utf8_bytes": 552,
+   "mandoc_backspaces": 59,
+   "man_nonascii": 3,
+   "mandoc_nonascii": 3
+  },
+  {
+   "page": "zfgrep.1",
+   "man_bytes": 18618,
+   "man_backspaces": 1630,
+   "col_b_bytes": 14187,
+   "col_b_backspaces": 0,
+   "mandoc_utf8_bytes": 18618,
+   "mandoc_backspaces": 1630,
+   "man_nonascii": 27,
+   "mandoc_nonascii": 27
+  },
+  {
+   "page": "snquota.1",
+   "man_bytes": 23277,
+   "man_backspaces": 873,
+   "col_b_bytes": 20518,
+   "col_b_backspaces": 0,
+   "mandoc_utf8_bytes": 251,
+   "mandoc_backspaces": 0,
+   "man_nonascii": 4,
+   "mandoc_nonascii": 0
+  },
+  {
+   "page": "sips.1",
+   "man_bytes": 9991,
+   "man_backspaces": 1139,
+   "col_b_bytes": 7011,
+   "col_b_backspaces": 0,
+   "mandoc_utf8_bytes": 9991,
+   "mandoc_backspaces": 1139,
+   "man_nonascii": 3,
+   "mandoc_nonascii": 3
+  },
+  {
+   "page": "trap.1",
+   "man_bytes": 12016,
+   "man_backspaces": 1136,
+   "col_b_bytes": 6664,
+   "col_b_backspaces": 0,
+   "mandoc_utf8_bytes": 191,
+   "mandoc_backspaces": 0,
+   "man_nonascii": 45,
+   "mandoc_nonascii": 0
+  },
+  {
+   "page": "jot.1",
+   "man_bytes": 7761,
+   "man_backspaces": 361,
+   "col_b_bytes": 6613,
+   "col_b_backspaces": 0,
+   "mandoc_utf8_bytes": 7761,
+   "mandoc_backspaces": 361,
+   "man_nonascii": 3,
+   "mandoc_nonascii": 3
+  },
+  {
+   "page": "ipcs.1",
+   "man_bytes": 3671,
+   "man_backspaces": 170,
+   "col_b_bytes": 3120,
+   "col_b_backspaces": 0,
+   "mandoc_utf8_bytes": 3671,
+   "mandoc_backspaces": 170,
+   "man_nonascii": 24,
+   "mandoc_nonascii": 24
+  },
+  {
+   "page": "tsort.1",
+   "man_bytes": 2986,
+   "man_backspaces": 100,
+   "col_b_bytes": 2441,
+   "col_b_backspaces": 0,
+   "mandoc_utf8_bytes": 2986,
+   "mandoc_backspaces": 100,
+   "man_nonascii": 8,
+   "mandoc_nonascii": 8
+  }
+ ],
+ "partE_man_resolution": {
+  "man -w tar": {
+   "rc": 0,
+   "out": "/usr/share/man/man1/tar.1"
+  },
+  "man -w git": {
+   "rc": 0,
+   "out": "/opt/homebrew/share/man/man1/git.1"
+  },
+  "man -w printf": {
+   "rc": 0,
+   "out": "/usr/share/man/man1/printf.1"
+  },
+  "man -M /usr/share/man -w tar": {
+   "rc": 0,
+   "out": "/usr/share/man/man1/tar.1"
+  },
+  "man -S 1 -w tar": {
+   "rc": 0,
+   "out": "/usr/share/man/man1/tar.1"
+  },
+  "man -w -s 1 tar": {
+   "rc": 1,
+   "out": "/usr/bin/man: illegal option -- s\nUsage:\n man [-adho] [-t | -w] [-M manpath] [-P pager] [-S mansect]\n     [-m arch[:machine]] [-p [eprtv]] [mansect] page [...]\n"
+  },
+  "MANPATH=/usr/share/man man -w tar": {
+   "rc": 0,
+   "out": "/usr/share/man/man1/tar.1"
+  },
+  "man -w 1 printf": {
+   "rc": 0,
+   "out": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/share/man/man1/printf.1"
+  },
+  "man -w ls": {
+   "rc": 0,
+   "out": "/usr/share/man/man1/ls.1"
+  }
+ }
+}

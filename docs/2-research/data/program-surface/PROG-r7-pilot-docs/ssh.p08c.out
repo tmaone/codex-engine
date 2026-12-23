@@ -1,0 +1,269 @@
+{
+  "name": "ssh",
+  "summary": "SSH client for logging into remote machines and executing commands",
+  "usage": "ssh [-46AaCfGgKkMNnqsTtVvXxYz] [-B bind_interface] [-b bind_address] [-c cipher_spec] [-D [bind_address:]port] [-E log_file] [-e escape_char] [-F configfile] [-I pkcs11] [-i identity_file] [-J destination] [-L address] [-l login_name] [-m mac_spec] [-O ctl_cmd] [-o option] [-P tag] [-p port] [-R address] [-S ctl_path] [-W host:port] [-w local_tun[:remote_tun]] destination [command [argument ...]]",
+  "args": [
+    {
+      "name": "4",
+      "arity": "1",
+      "kind": "enum"
+    },
+    {
+      "name": "6",
+      "arity": "1",
+      "kind": "enum"
+    },
+    {
+      "name": "A",
+      "arity": "1",
+      "kind": "enum"
+    },
+    {
+      "name": "a",
+      "arity": "1",
+      "kind": "enum"
+    },
+    {
+      "name": "B",
+      "arity": "1",
+      "kind": "enum"
+    },
+    {
+      "name": "b",
+      "arity": "1",
+      "kind": "enum"
+    }
+  ],
+  "options": [
+    {
+      "name": "C",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "c",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "D",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "d",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "E",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "e",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "F",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "f",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "G",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "g",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "H",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "h",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "I",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "i",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "J",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "j",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "K",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "k",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "L",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "l",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "M",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "m",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "O",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "o",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "P",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "p",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "R",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "r",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "S",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "s",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "T",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "t",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "U",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "u",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "V",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "v",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "W",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "w",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "X",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "x",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "Y",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "y",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "Z",
+      "arg": true,
+      "kind": "enum"
+    }
+  ],
+  "env": [
+    "SSH_AUTH_SOCK",
+    "SSH_AUTH_SOCK_PATH",
+    "SSH_AUTH_SOCK_PATH",
+    "SSH_AUTH_SOCK_PATH",
+    "SSH_AUTH_SOCK_PATH",
+    "SSH_AUTH_SOCK_PATH",
+    "SSH_AUTH_SOCK_PATH",
+    "SSH_AUTH_SOCK_PATH",
+    "SSH_AUTH_SOCK_PATH",
+    "SSH_AUTH_SOCK_PATH",
+    "SSH_AUTH_SOCK_PATH",
+    "SSH_AUTH_SOCK_PATH",
+    "SSH_AUTH_SOCK_PATH",
+    "SSH_AUTH_SOCK_PATH
+

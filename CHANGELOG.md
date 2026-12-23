@@ -15,9 +15,13 @@ iterations; the software version starts at M0.
 - **`docs/3-implementation/21-codex-engine-program-surface-research.md`** — the program-surface
   research roadmap (agenda `R-PROG-1`…`R-PROG-10`, protocol, exit criteria).
 - **`docs/2-research/data/program-surface/PROG-pilot-macos27.md`** — pilot census: macOS 27.3.1
-  surface counts, man coverage 75.7 %, help-form union 95/120, `/usr/share/doc` and completion
+  surface counts, man coverage (pilot 75.7 %, corrected to 80.5 % by R-PROG-3), help-form union 95/120, `/usr/share/doc` and completion
   counts.
 - **`docs/1-specification/01-analysis/directive-round-17.md`** — the directive record.
+- **`docs/2-research/2-R15`…`2-R24`** — the ten program-surface reports (agenda `R-PROG-1`…`R-PROG-10`,
+  663 fan-out calls, 9,669 results, 51 provider errors) and **`2-11-program-surface-research-report.md`**
+  (consolidated; §32.11 carries the measured table); claims `IR-V36`…`IR-V46`; evidence under
+  `2-research/data/program-surface/`.
 
 ## [3.0] — 2026-12-22 — implementation research folded
 

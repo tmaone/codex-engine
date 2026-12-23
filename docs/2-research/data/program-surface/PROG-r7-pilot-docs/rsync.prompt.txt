@@ -1,0 +1,86 @@
+<|im_start|>system
+You extract a program specification from documentation for a command line program.
+Rules:
+- Output one JSON object and nothing else.
+- List only options whose names literally appear in the documentation text. Copy the name with its leading dashes, e.g. "--verbose" or "-l".
+- Never invent an option, variable or file. If the text does not mention one, give an empty list.
+- "arg" is true when the option takes a value, false when it is a flag.
+- "usage" is the syntax line, copied as written.
+- Keep summary to one sentence.
+<|im_end|>
+<|im_start|>user
+DOCUMENTATION:
+OPENRSYNC(1)                General Commands Manual               OPENRSYNC(1)
+
+NNAAMMEE
+     ooppeennrrssyynncc - synchronise local and remote files
+
+SSYYNNOOPPSSIISS
+     ooppeennrrssyynncc [--00446688BBCCDDEEFFHHIILLOOPPRRSSTTWWVVaabbccddeeffgghhiikkllmmnnooppqqrrttuuvvxxyyzz] [--ee _p_r_o_g_r_a_m]
+               [--ff _f_i_l_t_e_r] [----aaddddrreessss=_s_o_u_r_c_e_a_d_d_r] [----aappppeenndd]
+               [----bbaacckkuupp--ddiirr=directory] [----bbwwlliimmiitt=limit]
+               [----ccaacchhee | ----nnoo--ccaacchhee] [----cchheecckkssuumm--sseeeedd=NUM] [----cchhmmoodd=MODE]
+               [----ccoommppaarree--ddeesstt=_d_i_r_e_c_t_o_r_y] [----ccoommpprreessss--lleevveell=NUM]
+               [----ccoonnttiimmeeoouutt=_s_e_c_o_n_d_s] [----ccooppyy--ddeesstt=_d_i_r_e_c_t_o_r_y]
+               [----ccooppyy--uunnssaaffee--lliinnkkss] [----ddeell] [----ddeellaayy--uuppddaatteess]
+               [----ddeelleettee--bbeeffoorree] [----ddeelleettee--dduurriinngg] [----ddeelleettee--ddeellaayy]
+               [----ddeelleettee--aafftteerr] [----ddeelleettee--eexxcclluuddeedd] [----eexxcclluuddee _p_a_t_t_e_r_n]
+               [----eexxcclluuddee--ffrroomm=_f_i_l_e] [----eexxtteennddeedd--aattttrriibbuutteess]
+               [----ffiilleess--ffrroomm=_f_i_l_e_s_p_e_c] [----ffoorrccee] [----iiggnnoorree--eerrrroorrss]
+               [----iiggnnoorree--eexxiissttiinngg] [----iiggnnoorree--nnoonn--eexxiissttiinngg] [----iinncclluuddee _p_a_t_t_e_r_n]
+               [----iinncclluuddee--ffrroomm=_f_i_l_e] [----iinnppllaaccee] [----kkeeeepp--ddiirrlliinnkkss]
+               [----lliinnkk--ddeesstt=_d_i_r_e_c_t_o_r_y] [----lliisstt--oonnllyy] [----lloogg--ffiillee=_f_i_l_e]
+               [----lloogg--ffiillee--ffoorrmmaatt=_f_o_r_m_a_t] [----mmaaxx--ddeelleettee=MAX] [----mmaaxx--ssiizzee=size]
+               [----mmiinn--ssiizzee=size] [----mmooddiiffyy--wwiinnddooww=sec] [----nnoo--iimmpplliieedd--ddiirrss]
+               [----nnoo--mmoottdd] [----nnuummeerriicc--iiddss] [----ppaarrttiiaall] [----ppaarrttiiaall--ddiirr=DIR]
+               [----ppaasssswwoorrdd--ffiillee=_p_w_f_i_l_e] [----ppoorrtt=_s_e_r_v_i_c_e] [----pprrooggrreessss]
+               [----pprroottooccooll=_V_E_R] [----rreeaadd--bbaattcchh=_f_i_l_e] [----rreemmoovvee--ssoouurrccee--ffiilleess]
+               [----rrssyynncc--ppaatthh=_p_r_o_g_r_a_m] [----ssaaffee--lliinnkkss] [----ssiizzee--oonnllyy]
+               [----ssoocckkooppttss=_s_o_c_k_o_p_t_s] [----ssppeecciiaallss] [----ssttaattss] [----ssuuffffiixx=_s_u_f_f_i_x]
+               [----ssuuppeerr] [----ttiimmeeoouutt=_s_e_c_o_n_d_s]
+               [----oonnllyy--wwrriittee--bbaattcchh=_f_i_l_e | ----wwrriittee--bbaattcchh=_f_i_l_e] _s_o_u_r_c_e _._._.
+               _d_i_r_e_c_t_o_r_y
+
+     ooppeennrrssyynncc ----ddaaeemmoonn [--4466hhvv] [----aaddddrreessss=_b_i_n_d_a_d_d_r] [----bbwwlliimmiitt=_b_w_l_i_m_i_t]
+               [----ccoonnffiigg=_c_o_n_f_i_g_f_i_l_e] [----nnoo--ddeettaacchh] [----lloogg--ffiillee=_l_o_g_f_i_l_e]
+               [----ppoorrtt=_s_e_r_v_i_c_e] [----ssoocckkooppttss=_s_o_c_k_o_p_t_s]
+
+DDEESSCCRRIIPPTTIIOONN
+     The ooppeennrrssyynncc utility synchronises files in the destination _d_i_r_e_c_t_o_r_y
+     with one or more _s_o_u_r_c_e files.  Either the _s_o_u_r_c_e or the destination
+     _d_i_r_e_c_t_o_r_y may be remote, but not both.  The arguments are as follows:
+
+     --44, ----iippvv44
+             Use IPv4 when connecting to a remote host, or binding to a local
+             address.  If ooppeennrrssyynncc is configured to use an ----rrsshh program
+             named "ssh", then it will pass --44 to it.
+
+     --66, ----iippvv66
+             Use IPv6 when connecting to a remote host, or binding to a local
+             address.  As with the --44 option, ooppeennrrssyynncc will pass --66 to the
+             ----rrsshh program if it is named "ssh".
+
+     --88, ----88--bbiitt--oouuttppuutt
+             Do not escape high-bit characters in the output (which is
+             otherwise the default).
+
+     --aa, ----aarrcchhiivvee
+             Shorthand for --DDgglloopprrtt.
+
+     ----aaddddrreessss=_s_o_u_r_c_e_a_d_d_r
+             When connecting to an rsync daemon, use _s_o_u_r_c_e_a_d_d_r as the source
+             address for connections, which is useful on machines with
+             multiple interfaces.
+
+     ----aappppeenndd
+             If the destination file exists and is shorter than the source
+             file then rsync will append the difference to the destination
+             file.  If after the transfer the whole-file checksums do not
+             match then the destination file will be updated via the usual
+
+Extract the ProgramSpec JSON for this program.<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+

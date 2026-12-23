@@ -1,0 +1,216 @@
+[
+ {
+  "name": "ls",
+  "kind": "man",
+  "det_options": 42,
+  "det_long": 0,
+  "sample": [
+   "-%",
+   "-1",
+   "-A",
+   "-B",
+   "-C",
+   "-F",
+   "-G",
+   "-H"
+  ]
+ },
+ {
+  "name": "grep",
+  "kind": "man",
+  "det_options": 44,
+  "det_long": 0,
+  "sample": [
+   "-2",
+   "-A",
+   "-B",
+   "-C",
+   "-D",
+   "-E",
+   "-F",
+   "-G"
+  ]
+ },
+ {
+  "name": "tar",
+  "kind": "man",
+  "det_options": 33,
+  "det_long": 0,
+  "sample": [
+   "-0",
+   "-2",
+   "-4",
+   "-9",
+   "-C",
+   "-F",
+   "-H",
+   "-S"
+  ]
+ },
+ {
+  "name": "rsync",
+  "kind": "man",
+  "det_options": 0,
+  "det_long": 0,
+  "sample": []
+ },
+ {
+  "name": "jq",
+  "kind": "man",
+  "det_options": 0,
+  "det_long": 0,
+  "sample": []
+ },
+ {
+  "name": "chmod",
+  "kind": "man",
+  "det_options": 3,
+  "det_long": 0,
+  "sample": [
+   "-f",
+   "-h",
+   "-v"
+  ]
+ },
+ {
+  "name": "ps",
+  "kind": "man",
+  "det_options": 19,
+  "det_long": 0,
+  "sample": [
+   "-A",
+   "-C",
+   "-E",
+   "-M",
+   "-S",
+   "-T",
+   "-X",
+   "-a"
+  ]
+ },
+ {
+  "name": "sed",
+  "kind": "man",
+  "det_options": 7,
+  "det_long": 0,
+  "sample": [
+   "-E",
+   "-H",
+   "-a",
+   "-l",
+   "-n",
+   "-r",
+   "-u"
+  ]
+ },
+ {
+  "name": "find",
+  "kind": "man",
+  "det_options": 14,
+  "det_long": 0,
+  "sample": [
+   "-0",
+   "-B",
+   "-E",
+   "-X",
+   "-d",
+   "-g",
+   "-i",
+   "-l"
+  ]
+ },
+ {
+  "name": "date",
+  "kind": "man",
+  "det_options": 4,
+  "det_long": 0,
+  "sample": [
+   "-R",
+   "-j",
+   "-n",
+   "-u"
+  ]
+ },
+ {
+  "name": "ssh",
+  "kind": "man",
+  "det_options": 27,
+  "det_long": 0,
+  "sample": [
+   "-4",
+   "-6",
+   "-A",
+   "-C",
+   "-D",
+   "-G",
+   "-K",
+   "-L"
+  ]
+ },
+ {
+  "name": "curl",
+  "kind": "man",
+  "det_options": 0,
+  "det_long": 0,
+  "sample": []
+ },
+ {
+  "name": "git-commit",
+  "kind": "help",
+  "det_options": 39,
+  "det_long": 21,
+  "sample": [
+   "--allow-empty",
+   "--allow-empty-message",
+   "--amend",
+   "--author",
+   "--cleanup",
+   "--date",
+   "--dry-run",
+   "--fixup"
+  ]
+ },
+ {
+  "name": "brew",
+  "kind": "help",
+  "det_options": 3,
+  "det_long": 3,
+  "sample": [
+   "--debug",
+   "--no-fetch",
+   "--verbose"
+  ]
+ },
+ {
+  "name": "grep-help",
+  "kind": "help",
+  "det_options": 12,
+  "det_long": 7,
+  "sample": [
+   "--binary-files",
+   "--color",
+   "--context",
+   "--directories",
+   "--label",
+   "--line-buffered",
+   "--null",
+   "-A"
+  ]
+ },
+ {
+  "name": "tar-help",
+  "kind": "help",
+  "det_options": 20,
+  "det_long": 3,
+  "sample": [
+   "--exclude",
+   "--format",
+   "--lzma",
+   "-C",
+   "-J",
+   "-O",
+   "-b",
+   "-c"
+  ]
+ }
+]

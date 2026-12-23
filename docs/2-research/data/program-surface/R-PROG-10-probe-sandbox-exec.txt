@@ -1,0 +1,75 @@
+=== /usr/bin/sandbox-exec man page ===
+SANDBOX-EXEC(1)                        General Commands Manual                       SANDBOX-EXEC(1)
+
+NNAAMMEE
+     ssaannddbbooxx--eexxeecc – execute within a sandbox (DEPRECATED)
+
+SSYYNNOOPPSSIISS
+     ssaannddbbooxx--eexxeecc [--ff _p_r_o_f_i_l_e_-_f_i_l_e] [--nn _p_r_o_f_i_l_e_-_n_a_m_e] [--pp _p_r_o_f_i_l_e_-_s_t_r_i_n_g] [--DD _k_e_y=_v_a_l_u_e _._._.] _c_o_m_m_a_n_d
+                  [_a_r_g_u_m_e_n_t_s _._._.]
+
+DDEESSCCRRIIPPTTIIOONN
+     The ssaannddbbooxx--eexxeecc command is DDEEPPRREECCAATTEEDD.  Developers who wish to sandbox an app should instead
+     adopt the App Sandbox feature described in the App Sandbox Design Guide.  The ssaannddbbooxx--eexxeecc
+     command enters a sandbox using a profile specified by the --ff, --nn, or --pp option and executes
+     _c_o_m_m_a_n_d with _a_r_g_u_m_e_n_t_s.
+
+     The options are as follows:
+
+     --ff _p_r_o_f_i_l_e_-_f_i_l_e
+             Read the profile from the file named _p_r_o_f_i_l_e_-_f_i_l_e.
+
+     --nn _p_r_o_f_i_l_e_-_n_a_m_e
+             Use the pre-defined profile _p_r_o_f_i_l_e_-_n_a_m_e.
+
+     --pp _p_r_o_f_i_l_e_-_s_t_r_i_n_g
+             Specify the profile to be used on the command line.
+
+     --DD _k_e_y=_v_a_l_u_e
+             Set the profile parameter _k_e_y to _v_a_l_u_e.
+
+SSEEEE AALLSSOO
+     sandbox_init(3), sandbox(7), sandboxd(8)
+
+Mac OS X                                    March 9, 2017                            SANDBOX-EXEC(1)
+=== sandbox_init(3) ===
+SANDBOX_INIT(3)                       Library Functions Manual                       SANDBOX_INIT(3)
+
+NNAAMMEE
+     ssaannddbbooxx__iinniitt, ssaannddbbooxx__ffrreeee__eerrrroorr – set process sandbox (DEPRECATED)
+
+SSYYNNOOPPSSIISS
+     ##iinncclluuddee <<ssaannddbbooxx..hh>>
+
+     _i_n_t
+     ssaannddbbooxx__iinniitt(_c_o_n_s_t _c_h_a_r _*_p_r_o_f_i_l_e, _u_i_n_t_6_4___t _f_l_a_g_s, _c_h_a_r _*_*_e_r_r_o_r_b_u_f);
+
+     _v_o_i_d
+     ssaannddbbooxx__ffrreeee__eerrrroorr(_c_h_a_r _*_e_r_r_o_r_b_u_f);
+
+DDEESSCCRRIIPPTTIIOONN
+     The ssaannddbbooxx__iinniitt() and ssaannddbbooxx__ffrreeee__eerrrroorr() functions are DDEEPPRREECCAATTEEDD.  Developers who wish to
+     sandbox an app should instead adopt the App Sandbox feature described in the App Sandbox Design
+     Guide.
+
+     The ssaannddbbooxx__iinniitt() function places the current process into a sandbox(7). The NUL-terminated
+     string _p_r_o_f_i_l_e specifies the profile to be used to configure the sandbox.  The _f_l_a_g_s specified
+     are formed by _o_r'ing the following values:
+
+     SANDBOX_NAMED           The _p_r_o_f_i_l_e argument specifies a sandbox profile named by one of the
+                             constants given in the _A_V_A_I_L_A_B_L_E _P_R_O_F_I_L_E_S section below.
+
+     The out parameter _*_e_r_r_o_r_b_u_f will be set according to the error status.
+
+RREETTUURRNN VVAALLUUEESS
+     Upon successful completion of ssaannddbbooxx__iinniitt(), a value of 0 is returned and _*_e_r_r_o_r_b_u_f is set to
+     NULL.  In the event of an error, a value of -1 is returned and _*_e_r_r_o_r_b_u_f is set to a pointer to
+     a NUL-terminated string describing the error.  This string may contain embedded newlines.  This
+     error information is suitable for developers and is not intended for end users.  This pointer
+     should be passed to sandbox_free_error(3) to release the allocated storage when it is no longer
+     needed.
+
+AAVVAAIILLAABBLLEE PPRROOFFIILLEESS
+     The following are brief descriptions of each available profile.  Keep in mind that sandbox(7)
+     restrictions are typically enforced at resource acquisition time.
+

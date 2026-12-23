@@ -1,0 +1,75 @@
+{
+ "item": "R-PROG-10",
+ "queries": 9,
+ "calls": 72,
+ "providers": {
+  "auto": {
+   "calls": 9,
+   "results": 178,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 627
+  },
+  "brave": {
+   "calls": 9,
+   "results": 176,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 1217
+  },
+  "donsetch": {
+   "calls": 9,
+   "results": 86,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 1218
+  },
+  "exa": {
+   "calls": 9,
+   "results": 180,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 198
+  },
+  "firecrawl": {
+   "calls": 9,
+   "results": 20,
+   "zero_result_calls": 8,
+   "errors": 8,
+   "median_ms": 537
+  },
+  "keenable": {
+   "calls": 9,
+   "results": 90,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 671
+  },
+  "parallel": {
+   "calls": 9,
+   "results": 179,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 714
+  },
+  "tavily": {
+   "calls": 9,
+   "results": 180,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 1013
+  }
+ },
+ "unique_urls": 691,
+ "pages_read": 7,
+ "pages_read_list": [
+  "https://raw.githubusercontent.com/containers/bubblewrap/main/README.md",
+  "https://arxiv.org/abs/2302.12173",
+  "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/",
+  "https://arxiv.org/abs/2506.08837",
+  "https://attack.mitre.org/techniques/T1574/006/",
+  "https://attack.mitre.org/techniques/T1574/007/",
+  "https://manpages.debian.org/unstable/bubblewrap/bwrap.1.en.html"
+ ],
+ "ts": "2026-12-23T11:03:23"
+}

@@ -1,0 +1,7 @@
+=== LESSOPEN probe (pager env execution) ===
+LESSOPEN_RAN lessfile.txt
+hello
+--- with LESSOPEN unset ---
+hello
+=== PAGER/MANPAGER on man ===
+PAGER_RAN

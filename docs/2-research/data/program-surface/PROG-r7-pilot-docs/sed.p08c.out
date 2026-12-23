@@ -1,0 +1,137 @@
+{
+  "name": "sed",
+  "summary": "sed is a stream editor that reads files, standard input, or command-line arguments, and applies editing commands to modify the input.",
+  "usage": "sed [-EHalnru] command [-I extension] [-i extension] [file ...]",
+  "args": [
+    {
+      "name": "E",
+      "arity": "1",
+      "kind": "enum"
+    },
+    {
+      "name": "a",
+      "arity": "1",
+      "kind": "enum"
+    },
+    {
+      "name": "e",
+      "arity": "1",
+      "kind": "enum"
+    },
+    {
+      "name": "f",
+      "arity": "1",
+      "kind": "enum"
+    },
+    {
+      "name": "H",
+      "arity": "1",
+      "kind": "enum"
+    },
+    {
+      "name": "i",
+      "arity": "1",
+      "kind": "enum"
+    }
+  ],
+  "options": [
+    {
+      "name": "l",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "n",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "r",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "u",
+      "arg": true,
+      "kind": "enum"
+    }
+  ],
+  "env": [
+    "sed",
+    "sed",
+    "sed",
+    "sed",
+    "sed",
+    "sed",
+    "sed",
+    "sed",
+    "sed",
+    "sed",
+    "sed",
+    "sed",
+    "sed",
+    "sed",
+    "sed",
+    "sed",
+    "sed",
+    "sed",
+    "sed",
+    "sed"
+  ],
+  "files": [
+    "sed",
+    "sed",
+    "sed",
+    "sed",
+    "sed",
+    "sed",
+    "sed",
+    "sed",
+    "sed",
+    "sed",
+    "sed",
+    "sed",
+    "sed",
+    "sed",
+    "sed",
+    "sed",
+    "sed",
+    "sed",
+    "sed",
+    "sed"
+  ],
+  "subcommands": [
+    "sed",
+    "sed",
+    "sed",
+    "sed",
+    "sed",
+    "sed",
+    "sed",
+    "sed",
+    "sed",
+    "sed",
+    "sed",
+    "sed",
+    "sed",
+    "sed",
+    "sed",
+    "sed",
+    "sed",
+    "sed",
+    "sed",
+    "sed",
+    "sed",
+    "sed",
+    "sed",
+    "sed",
+    "sed",
+    "sed",
+    "sed",
+    "sed",
+    "sed",
+    "sed"
+  ]
+} [end of text]
+
+

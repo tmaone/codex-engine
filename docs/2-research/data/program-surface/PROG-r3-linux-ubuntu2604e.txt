@@ -1,0 +1,19 @@
+== coreutils man pages: 0
+== dpkg -S ls.1.gz: coreutils-from-uutils: /usr/share/man/man1/ls.1.gz rust-coreutils: /usr/share/man/man1/rust-coreutils.1.gz 
+== dpkg -L manpages (sample): /usr/share/doc/manpages /usr/share/doc/manpages/Changes.old.gz /usr/share/doc/manpages/POSIX-MANPAGES /usr/share/doc/manpages/TODO.Debian /usr/share/doc/manpages/changelog.Debian.gz 
+== man.REAL -w ls: No manual entry for ls
+== man.REAL -w cp: No manual entry for cp
+== man.REAL -w tar: No manual entry for tar
+== man.REAL -w grep: No manual entry for grep
+== man.REAL -k . entries: 3232
+== unique program names: 543
+== programs: 543; with man page by basename (man -w): 155
+== missing (first 40): /bin: /sbin: /usr/bin: /usr/sbin: [ add-shell apt apt-cache apt-cdrom apt-config apt-get apt-mark arch awk b2sum badblocks base32 base64 basenc bash bashbug captoinfo cat chage chattr chcon chfn chgpasswd chgrp chpasswd chsh cksum clear clear_console cmp comm coreutils cp csplit cut
+== bash-completion count: 1221
+== zsh completions: 1431
+== info files: 10
+== /usr/share/doc files: 335
+== mandoc version: usage: mandoc [-ac] [-I os=name] [-K encoding] [-mdoc | -man] [-O options]
+== mandoc -T options: mandoc: option requires an argument -- 'T' usage: mandoc [-ac] [-I os=name] [-K encoding] [-mdoc | -man] [-O options] 
+== mandoc markdown on printf.3.gz: 0 bytes
+== mandoc tree on printf.3.gz: 78177 bytes

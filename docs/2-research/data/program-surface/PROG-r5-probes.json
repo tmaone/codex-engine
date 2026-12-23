@@ -1,0 +1,255 @@
+{
+ "help": {
+  "curl": {
+   "rc": 0,
+   "lines": 269,
+   "option_lines": 267,
+   "options_with_placeholder": 144,
+   "placeholders": 148,
+   "placeholder_kinds": {
+    "dir": 6,
+    "file": 27,
+    "identity": 26,
+    "unclassified": 37,
+    "enum": 13,
+    "list": 8,
+    "number": 14,
+    "data": 13,
+    "url": 4
+   },
+   "syntax": {
+    "no_dash_prefix": 7,
+    "bracket_no": 0,
+    "equals_joined": 0,
+    "optional_arg_equals_brackets": 0,
+    "ellipsis": 1,
+    "pipe_alternatives": 1
+   },
+   "sample_placeholders": [
+    "path",
+    "filename",
+    "provider1[:prvdr2[:reg[:srv]]]",
+    "file",
+    "dir",
+    "certificate[:password]",
+    "type",
+    "list",
+    "file",
+    "seconds",
+    "HOST1:PORT1:HOST2:PORT2",
+    "offset",
+    "data|filename",
+    "filename",
+    "filename",
+    "mode",
+    "file",
+    "list",
+    "data",
+    "data",
+    "data",
+    "data",
+    "data",
+    "LEVEL",
+    "interface",
+    "address",
+    "address",
+    "addresses",
+    "URL",
+    "filename",
+    "filename",
+    "config",
+    "file",
+    "name",
+    "file",
+    "file",
+    "seconds",
+    "name=content",
+    "name=string",
+    "data"
+   ],
+   "go_type_words": {
+    "string": 2,
+    "list": 2,
+    "binary": 1
+   }
+  },
+  "git_commit": {
+   "rc": 129,
+   "lines": 68,
+   "option_lines": 22,
+   "options_with_placeholder": 9,
+   "placeholders": 10,
+   "placeholder_kinds": {
+    "file": 2,
+    "unclassified": 1,
+    "identity": 3,
+    "number": 3,
+    "enum": 1
+   },
+   "syntax": {
+    "no_dash_prefix": 5,
+    "bracket_no": 35,
+    "equals_joined": 4,
+    "optional_arg_equals_brackets": 2,
+    "ellipsis": 2,
+    "pipe_alternatives": 10
+   },
+   "sample_placeholders": [
+    "file",
+    "message",
+    "commit",
+    "commit",
+    "file",
+    "key-id",
+    "n",
+    "n",
+    "n",
+    "mode"
+   ],
+   "go_type_words": {}
+  },
+  "cargo_build": {
+   "rc": 0,
+   "lines": 59,
+   "option_lines": 39,
+   "options_with_placeholder": 17,
+   "placeholders": 17,
+   "placeholder_kinds": {
+    "unclassified": 6,
+    "enum": 1,
+    "dir": 4,
+    "identity": 4,
+    "file": 1,
+    "number": 1
+   },
+   "syntax": {
+    "no_dash_prefix": 1,
+    "bracket_no": 0,
+    "equals_joined": 0,
+    "optional_arg_equals_brackets": 0,
+    "ellipsis": 1,
+    "pipe_alternatives": 1
+   },
+   "sample_placeholders": [
+    "FMT",
+    "WHEN",
+    "KEY=VALUE|PATH",
+    "FLAG",
+    "SPEC",
+    "SPEC",
+    "NAME",
+    "NAME",
+    "NAME",
+    "NAME",
+    "FEATURES",
+    "PROFILE-NAME",
+    "N",
+    "TUPLE",
+    "DIRECTORY",
+    "PATH",
+    "PATH"
+   ],
+   "go_type_words": {
+    "binary": 1,
+    "list": 1
+   }
+  },
+  "docker_run": {
+   "rc": 0,
+   "lines": 178,
+   "option_lines": 99,
+   "options_with_placeholder": 0,
+   "placeholders": 0,
+   "placeholder_kinds": {},
+   "syntax": {
+    "no_dash_prefix": 1,
+    "bracket_no": 0,
+    "equals_joined": 0,
+    "optional_arg_equals_brackets": 0,
+    "ellipsis": 1,
+    "pipe_alternatives": 15
+   },
+   "sample_placeholders": [],
+   "go_type_words": {
+    "list": 31,
+    "map": 4,
+    "uint16": 1,
+    "string": 26,
+    "int": 10,
+    "duration": 4
+   }
+  },
+  "docker": {
+   "rc": 0,
+   "lines": 88,
+   "option_lines": 11,
+   "options_with_placeholder": 0,
+   "placeholders": 0,
+   "placeholder_kinds": {},
+   "syntax": {
+    "no_dash_prefix": 0,
+    "bracket_no": 0,
+    "equals_joined": 0,
+    "optional_arg_equals_brackets": 0,
+    "ellipsis": 0,
+    "pipe_alternatives": 0
+   },
+   "sample_placeholders": [],
+   "go_type_words": {
+    "string": 7
+   }
+  },
+  "brew": {
+   "rc": 0,
+   "lines": 23,
+   "option_lines": 0,
+   "options_with_placeholder": 0,
+   "placeholders": 0,
+   "placeholder_kinds": {},
+   "syntax": {
+    "no_dash_prefix": 1,
+    "bracket_no": 0,
+    "equals_joined": 0,
+    "optional_arg_equals_brackets": 0,
+    "ellipsis": 6,
+    "pipe_alternatives": 8
+   },
+   "sample_placeholders": [],
+   "go_type_words": {
+    "list": 1
+   }
+  }
+ },
+ "mdoc": {
+  "pages_sampled": 300,
+  "pages_with_SYNOPSIS": 124,
+  "pages_mdoc": 104,
+  "Op_Fl": 693,
+  "Fl_Ar": 9,
+  "Op_Ar": 364,
+  "Ar_ellipsis": 29,
+  "Cm": 10,
+  "Ns": 0,
+  "Oo": 18,
+  "pipe_alt_in_synopsis": 73,
+  "pages_with_Fl": 30,
+  "pages_with_Ar_ellipsis": 17,
+  "Op_Fl_Ar": 227
+ },
+ "subcommands": {
+  "git_help_a_command_lines": 173,
+  "git_help_a_sections": [
+   "Main Porcelain Commands",
+   "Ancillary Commands / Manipulators",
+   "Ancillary Commands / Interrogators"
+  ],
+  "brew_commands_lines": 118,
+  "brew_help_builtin_section": 16,
+  "docker_top_level": 53,
+  "docker_management_blocks": 3,
+  "cargo_list_lines": 48,
+  "cargo_list_installed_block": 0,
+  "npm_all_commands": 72
+ },
+ "note": "help probed with LC_ALL=C, stdin=/dev/null, 20s timeout; placeholder kind is by regex on the <metavar> token only"
+}

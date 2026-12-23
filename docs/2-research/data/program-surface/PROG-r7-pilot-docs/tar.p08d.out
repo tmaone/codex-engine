@@ -1,0 +1,140 @@
+{
+  "name": "tar",
+  "summary": "A command line utility for manipulating tape archives",
+  "usage": "tar [bundled-flags ⟨args⟩] [⟨file⟩ | ⟨pattern⟩ ...]",
+  "args": [
+    {
+      "name": "bundled-flags",
+      "arity": "0",
+      "kind": "file"
+    },
+    {
+      "name": "file",
+      "arity": "1",
+      "kind": "file"
+    },
+    {
+      "name": "pattern",
+      "arity": "1",
+      "kind": "file"
+    },
+    {
+      "name": "c",
+      "arity": "1",
+      "kind": "file"
+    },
+    {
+      "name": "r",
+      "arity": "1",
+      "kind": "file"
+    },
+    {
+      "name": "u",
+      "arity": "1",
+      "kind": "file"
+    }
+  ],
+  "options": [
+    {
+      "name": "archive",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "a",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "acls",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "b",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "block-size",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "cd",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "clear-nochange-fflags",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "exclude",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "exclude-vcs",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "fflags",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "format",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "j",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "jcf",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "mac-metadata",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "no-acls",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "no-fflags",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "no-fflags",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "no-fflags",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "no-fflags",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "no-fflags",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "no-fflags
+

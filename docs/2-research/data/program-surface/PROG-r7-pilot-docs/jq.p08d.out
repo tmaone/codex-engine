@@ -1,0 +1,84 @@
+{
+  "name": "jq",
+  "summary": "A command-line JSON processor that transforms JSON documents using filters, accepts text input, and supports various input/output formatting options.",
+  "usage": "jq [options...] filter [files...]",
+  "args": [
+    {
+      "name": "filter",
+      "arity": "0",
+      "kind": "file"
+    },
+    {
+      "name": "files",
+      "arity": "0",
+      "kind": "file"
+    },
+    {
+      "name": "options",
+      "arity": "0",
+      "kind": "file"
+    }
+  ],
+  "options": [
+    {
+      "name": "null-input",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "raw-input",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "slurp",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "compact-output",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "raw-output",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "raw-output0",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "join-output",
+      "arg": true,
+      "kind": "file"
+    },
+    {
+      "name": "ascii-output",
+      "arg": true,
+      "kind": "file"
+    }
+  ],
+  "env": [
+    "jq",
+    "filter",
+    "files",
+    "options"
+  ],
+  "files": [
+    "jq",
+    "filter",
+    "files",
+    "options"
+  ],
+  "subcommands": [
+    "jq",
+    "filter",
+    "files",
+    "options"
+  ]
+} [end of text]
+
+

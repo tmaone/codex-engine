@@ -1,0 +1,16 @@
+ls p08c 46.7 0 4377
+grep p08c 21.7 0 3500
+tar p08c 29.1 0 4422
+rsync p08c 31.1 0 4047
+jq p08c 10.0 0 1379
+chmod p08c 14.4 0 1963
+ps p08c 25.3 0 3580
+sed p08c 13.8 0 1850
+find p08c 11.2 0 1545
+date p08c 10.4 0 1261
+ssh p08c 28.8 0 4454
+curl p08c 27.8 0 4500
+git-commit p08c 15.4 0 2614
+brew p08c 7.9 0 1261
+grep-help p08c 25.0 0 4671
+tar-help p08c 13.7 0 2190

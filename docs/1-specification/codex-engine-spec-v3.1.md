@@ -7597,7 +7597,11 @@ A program's origin is part of its definition. The origin classes are: **OS compo
 **language package manager** (pip, npm, cargo, gem, go), **manual** (placed by the user, a script
 included). Attribution is evidence-based and carries a confidence:
 
-- macOS: `pkgutil --pkgs`, `pkgutil --file-info <path>` (receipt), `/var/db/receipts`,
+- macOS: `pkgutil --pkgs`, `pkgutil --file-info <path>` (receipt), `/var/db/receipts` — **measured
+  (R-PROG-2): 0 of 1,269 system files carry a receipt**; attribution there rests on signature
+  identity (`Platform identifier=27`, 771 distinct `com.apple.*` identifiers, no `Authority=`
+  chains), path, and the Cellar for Homebrew (309 formulae + 97 casks with version, time,
+  licence) —
   `brew list --versions`, `brew info --json`, Cellar paths, `codesign -dv`, `otool -l`.
 - Linux: `dpkg -S <path>`, `rpm -qf <path>`, `pacman -Qo <path>`, `apk info --who-owns`, `nix-store
   --query --requisites`.
@@ -7618,7 +7622,9 @@ nothing and cannot execute anything):
 
 1. **man pages** — all sections (`man1`…`man9`, `mann`), the OS manual set, the prefixes'
    `share/man`, compressed (Linux `man-db`) or plain (macOS 27 ships them uncompressed). Read with
-   `mandoc -T utf8` / `-T tree` on macOS and `man-db` on Linux; never rendered through overstrike.
+   `mandoc -T tree` for the AST on macOS and `man-db` on Linux. Text rendering: `man -P cat`
+   equals `mandoc -T utf8` byte-for-byte **with overstrike** — strip with `col -b`, or use
+   `mandoc -T markdown` / `-T html` (R-PROG-4).
 2. **GNU info / texinfo** (`/usr/share/info`), **`/usr/share/doc`**, **`/usr/share/help`**,
    package READMEs and changelogs.
 3. **completion definitions** — bash-completion, zsh `_`-functions, fish completions, carapace
@@ -7628,17 +7634,22 @@ nothing and cannot execute anything):
 6. **the program's own help**, which is the only form that requires executing it: the probe set is
    **not only `--help` and `-h`** but every conventional form — `--help`, `-h`, `-help`, `-?`,
    `--usage`, `-H`, `help`, `h`, `?`, `usage`, `help <subcommand>`, `--manual`/`-m` where the
-   program documents one. A form counts as help only by its **result** (output shape and exit
-   status): a usage *error* on stderr with exit ≠ 0 is not help. Measured on the pilot sample:
-   `--help` 88/120, `-h` 81, union of ten forms 95, `--help` ∪ `-h` 93 — so the extended forms add
-   programs (`erb`, `iconutil`) and must be probed.
+   program documents one. A form counts as help only by its **shape and stream**, not by the flag
+   and not by the exit code: real help exits 0, 1 and 2 across programs (`npm --help` rc 1,
+   `go --help` rc 2), and ~70 % of macOS help output goes to **stderr**; a usage *error* (bare
+   `usage:` line, no option list) is not help. Measured (R-PROG-3): `--help` 88/120, `-h` 81,
+   union of ten forms 95, `--help` ∪ `-h` 93 — the extended forms add programs (`erb`,
+   `iconutil`), and lenient vocabulary matching yields 536 false positives (`ls -h`, `du -h`).
 7. **language-tool documentation** where the program is a language tool (`perldoc`, `pydoc`,
    `ri`, `go doc`).
 
 A program with **no** documentation form is recorded with `documentation: none` and a
 `system-internal` flag if it lives in a system directory — that is a fact about the surface, not a
-failure. Coverage is reported, never assumed: the pilot measured 75.7 % of system programs with a
-man page and 79.2 % answering some help form on macOS 27.3.1.
+failure. Coverage is reported, never assumed: measured on macOS 27.3.1 (R-PROG-3, R-PROG-8) —
+**80.5 %** of system programs (1,018/1,265) have a man page by basename (the pilot's 75.7 % was a
+filename-split artifact), 37.2 % of Homebrew programs do, and 95/120 of a random sample answer some
+help form; a minimal Alpine 3.24 has **no** man pages and a stock Ubuntu container carries none
+until the docs are installed.
 
 ### 32.4 The record: a `ProgramSpec` per program
 
@@ -7773,6 +7784,40 @@ pub struct Harvest { host: HostId, os: OsId, arch: Arch, started_at: Time, model
                      programs: u32, docs: u32, cost: Cost }
 ```
 
+
+
+### 32.11 Measured by the round-17 research (2026-12-23)
+
+The ten item reports (`2-R15`…`2-R24`) and the consolidated `2-11` measured the surface and the
+extraction; the clauses above carry the numbers that changed a rule.
+
+| Measurement | Result |
+|---|---|
+| Surface, macOS 27.3.1 | 1,266 names in `/bin /usr/bin /sbin /usr/sbin` = **948 inodes** (318 hardlink aliases; one Xcode shim `nlink=78`); `/usr/libexec` +398 → 1,661; Homebrew 886 (16 overlap) → **2,136** host union; 974 binaries signed `Platform identifier=27` with no `Authority=` chain |
+| Surface, Ubuntu 26.04 (guest) | `/usr/bin` 1,157 + `/usr/sbin` 660 → 1,863 unique; 5,188 man files; man1 coverage 73.5 % |
+| Surface, Alpine 3.24 | 515 names → ~236 objects, 281 BusyBox links, 304 applets, **0 man pages** |
+| Attribution | macOS: **0/1,269** receipted → signature identity + path + Cellar; Ubuntu: `dpkg -S` 0 unowned after realpath; Homebrew: 309 formulae + 97 casks |
+| Man coverage | macOS **80.5 %** by basename (1,018/1,265); Homebrew 37.2 %; a *stock* Ubuntu container 0 (docs stripped by `dpkg path-exclude`), 1,094 files after reinstall |
+| Man-page structure (3,008 pages) | DESCRIPTION 89.6 %, SYNOPSIS 70.7 %, **OPTIONS only 13.6 %**, EXIT STATUS 6.1 %, ENVIRONMENT 5.5 %; 239 `.so` stubs; `mandoc -T tree` gives prologue meta + `.Fl/.Ar/.Op` semantics; `man -P cat` = `mandoc -T utf8` **with overstrike** |
+| Deterministic parse | `mandoc -T tree` recovers option names without a model: `ls` 42, `grep` 44, `tar` 33, `ssh` 27 |
+| Help text | `--help` 88/120, `-h` 81, union 95; exit codes 0/1/2 all occur for real help; ~70 % of macOS help on **stderr**; lenient vocabulary → 536 false positives; 8/80 probed programs hung past 500 ms; 0 cwd writes in the 80-program sweep (one probe program wrote a dotfile during positional probing) |
+| Subcommands | depth ≤ 3; top-level: git 173, brew 118, npm 72, docker 53, cargo 48, gh 43; multicall busybox 439 / toybox 357 applet names; 2 of 36 interactive programs died at the 2 s cap with 0 bytes |
+| LLM extraction (pilot, 16 docs, Qwen3.5 Q4_K_M) | 0.8B: 6/16 valid at n=900, 10/16 at n=1800, 13.7 s/doc; 2B: 6/8 valid, 23.5 s/doc, 81 options, **0 invented**, 28 lost their leading dash; JSON-schema `pattern` is **not enforced** by llama.cpp 1.2.0; validation must use the **whole** document (12 of 13 "absent" names occur later on the page) |
+| Model floor | **2B** for man-page option typing; **0.8B** for summaries and short help; deterministic parse first, LLM on the residue |
+| Dataset | macOS 2,985 files / 36.6 MB; Ubuntu 1,094 / 9.40 MB; Debian 828 / 6.98 MB; Fedora 3,134 / 9.52 MB; Alpine 1,481 / 7.71 MB (3 % name coverage) → **≈ 84 MB text ≈ 21 M tokens** modelled; help text ≈ 0.2 % of the corpus |
+| Budget, full macOS surface (2,151 programs) | ≈ **8–13 h at 0.8B**, 14–22 h at 2B, ~52 h at 4B; deterministic-first residue cuts it to **3.9 h / 6.6 h**; decode dominates (26.1 / 46.0 / 105.9 ms/token); hashing all 2,985 man files 0.76 s; storage ≈ 3–5 MB + 0.3 MB digests |
+| Licensing | no blanket licence: 1,183/2,985 macOS pages (39.6 %) carry no licence signal, 584 Apple notices; Linux man-pages per-page BSD/GPL; store facts + bounded quotes locally, `redistribute: false`, never ship Apple text |
+| Safety | `--help` executes code (a probe marker was written; 10 files clobbered); 88/1,271 names (6.9 %) in never-invoke classes; `LESSOPEN` and `man -P` execute; whole-text substring grounding **failed** to reject an injected flag, OPTIONS-section grounding after roff unescape rejected it; `sandbox-exec` works but is deprecated since 2017 → the container is the real boundary |
+
+**Errata this research fixed in §32.** (1) The man-coverage figure is 80.5 %, not 75.7 % (a
+`split('.')` artifact in the pilot). (2) `mandoc -T utf8` keeps overstrike — the clean paths are
+`col -b`, `-T markdown`, `-T html`. (3) Help is classified by shape and stream, not by exit code
+(§32.3). (4) macOS system files are not receipted (§32.2) — signature and path carry attribution.
+(5) Arity gains the `0..1` form, `multiple`, `action`, `value_syntax`, `exclusive_with`, `implies`;
+a program-level `invocation` block records option order, bundling, end-of-options, long-option
+abbreviation, negation prefix and dash-as-stdin (`2-R19`). (6) Subcommand depth is bounded at 3.
+(7) A stock container is not a documentation frame — the dataset snapshots install the doc
+packages first (`2-R22`).
 
 # Annexes
 
@@ -9674,3 +9719,12 @@ reports are `2-research/2-R15`…`2-R24` (agenda `R-PROG-1`…`R-PROG-10`); the 
 `2-research/2-11-program-surface-research-report.md`; the pilot census is
 `2-research/data/program-surface/PROG-pilot-macos27.md`. The findings are folded into §32 as they
 land; any verdict that contradicts a clause of §32 is recorded here in a later pass.
+
+### P.5 What the reports changed in §32 (2026-12-23)
+
+The ten reports (`2-R15`…`2-R24`) landed after the edition was cut; §32.11 records their measured
+numbers and the clauses corrected in place (man coverage 80.5 %; `mandoc -T utf8` overstrike;
+help classification by shape and stream; macOS receipts 0/1,269; arity `0..1` and the invocation
+block; subcommand depth 3; dataset snapshots must install the doc packages; licensing
+`redistribute: false`; `sandbox-exec` deprecated, container is the boundary; model floor 2B for
+option typing). Consolidated report: `docs/2-research/2-11-program-surface-research-report.md`.

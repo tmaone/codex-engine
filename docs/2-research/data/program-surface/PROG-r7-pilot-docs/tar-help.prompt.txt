@@ -1,0 +1,43 @@
+<|im_start|>system
+You extract a program specification from documentation for a command line program.
+Rules:
+- Output one JSON object and nothing else.
+- List only options whose names literally appear in the documentation text. Copy the name with its leading dashes, e.g. "--verbose" or "-l".
+- Never invent an option, variable or file. If the text does not mention one, give an empty list.
+- "arg" is true when the option takes a value, false when it is a flag.
+- "usage" is the syntax line, copied as written.
+- Keep summary to one sentence.
+<|im_end|>
+<|im_start|>user
+DOCUMENTATION:
+tar(bsdtar): manipulate archive files
+First option must be a mode specifier:
+  -c Create  -r Add/Replace  -t List  -u Update  -x Extract
+Common Options:
+  -b #  Use # 512-byte records per I/O block
+  -f <filename>  Location of archive
+  -v    Verbose
+  -w    Interactive
+Create: tar -c [options] [<file> | <dir> | @<archive> | -C <dir> ]
+  <file>, <dir>  add these items to archive
+  -z, -j, -J, --lzma  Compress archive with gzip/bzip2/xz/lzma
+  --format {ustar|pax|cpio|shar}  Select archive format
+  --exclude <pattern>  Skip files that match pattern
+  -C <dir>  Change to <dir> before processing remaining files
+  @<archive>  Add entries from <archive> to output
+List: tar -t [options] [<patterns>]
+  <patterns>  If specified, list only entries that match
+Extract: tar -x [options] [<patterns>]
+  <patterns>  If specified, extract only entries that match
+  -k    Keep (don't overwrite) existing files
+  -m    Don't restore modification times
+  -O    Write entries to stdout, don't restore to disk
+  -p    Restore permissions (including ACLs, owner, file flags)
+bsdtar 3.5.3 - libarchive 3.7.4 zlib/1.2.12 liblzma/5.4.3 bz2lib/1.0.8
+
+Extract the ProgramSpec JSON for this program.<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+

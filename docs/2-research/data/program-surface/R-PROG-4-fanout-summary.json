@@ -1,6 +1,6 @@
 {
  "item": "R-PROG-4",
- "ts": "2026-12-23T09:54:15Z",
+ "ts": "2026-12-23T10:01:09Z",
  "queries": 8,
  "query_angles": {
   "B1-structure": "man page sections NAME SYNOPSIS DESCRIPTION OPTIONS ENVIRONMENT FILES EXIT STATUS EXAMPLES SEE ALSO conventions",
@@ -16,62 +16,62 @@
  "providers": {
   "research": {
    "calls": 8,
-   "results": 0,
-   "zero_result_calls": 8,
-   "errors": 8,
-   "median_ms": 121
+   "results": 160,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 1608
   },
   "brave": {
    "calls": 8,
-   "results": 0,
-   "zero_result_calls": 8,
-   "errors": 8,
-   "median_ms": 109
+   "results": 159,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 879
   },
   "exa": {
    "calls": 8,
-   "results": 0,
-   "zero_result_calls": 8,
-   "errors": 8,
-   "median_ms": 104
+   "results": 159,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 666
   },
   "parallel": {
    "calls": 8,
-   "results": 0,
-   "zero_result_calls": 8,
-   "errors": 8,
-   "median_ms": 126
+   "results": 158,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 751
   },
   "keenable": {
    "calls": 8,
-   "results": 0,
-   "zero_result_calls": 8,
-   "errors": 8,
-   "median_ms": 103
+   "results": 80,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 724
   },
   "tavily": {
    "calls": 8,
-   "results": 0,
-   "zero_result_calls": 8,
-   "errors": 8,
-   "median_ms": 120
+   "results": 160,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 391
   },
   "firecrawl": {
    "calls": 8,
    "results": 0,
    "zero_result_calls": 8,
    "errors": 8,
-   "median_ms": 109
+   "median_ms": 543
   },
   "donsetch": {
    "calls": 8,
    "results": 84,
    "zero_result_calls": 0,
    "errors": 0,
-   "median_ms": 1903
+   "median_ms": 20
   }
  },
  "calls": 64,
- "unique_urls": 82,
+ "unique_urls": 597,
  "method": "research=fused web_search_plus(mode=research); providers=per-provider loops; donsetch=intent=code vertical"
 }
