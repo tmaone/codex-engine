@@ -1,6 +1,11 @@
 # R-PROG-DATASET — NixOS row (nixos/nix:latest + base-system profile)
 
-**Snapshot:** `data/programs/nixos-26.11-arm64-2026-12-23/` (git-ignored, 206 MB)
+> **Superseded / renamed:** this 481-program row is now `nixos-minimal-26.11-arm64-2026-12-23`
+> (was `nixos-26.11-arm64-2026-12-23`). The fuller `environment.systemPackages`-sized row is
+> `nixos-system-26.11-arm64-2026-12-23` (838 programs, 89 attrs) —
+> see `R-PROG-DATASET-nixos-full.md`.
+
+**Snapshot:** `data/programs/nixos-minimal-26.11-arm64-2026-12-23/` (git-ignored, 224 MB)
 **Protocol:** `docs/3-implementation/22-program-surface-dataset-protocol.md` (§3 family 9, §5)
 **Harness:** `docs/3-implementation/dataset-harness/` — added `prep-nixos.sh`, `organize-nixos.py`
 **Date:** 2026-12-23 · arm64 native · image digest `sha256:c6d705b3…f0c90`

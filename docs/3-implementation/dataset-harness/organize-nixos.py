@@ -277,7 +277,7 @@ def main():
         'with_completions': sum(1 for r in records if r['docs']['completions']),
         'nix': {
             'image': 'nixos/nix:latest',
-            'route': 'nixos/nix:latest + nix-env -iA baseline profile (no nixos-rebuild, no nixos-generate)',
+            'route': 'nixos/nix:latest + one nix-env -iA call: frame + systemd suite + nixos-* tools + installer/base profile + filesystem/base system tools (nixos-minimal is the 42-attr frame+docs subset)',
             'profile_realpath': (read_lines(os.path.join(meta, 'nix-profile-realpath.txt')) or [''])[0],
             'channel_version': channel.get('channel_version', ''),
             'channel_revision': channel.get('channel_revision', ''),
@@ -293,6 +293,7 @@ def main():
         },
         'frame': {
             'attrs': read_lines(os.path.join(meta, 'nix-frame-attrs.txt')),
+            'system_attrs': read_lines(os.path.join(meta, 'nix-system-attrs.txt')),
             'doc_attrs': read_lines(os.path.join(meta, 'nix-doc-attrs.txt')),
             'matched_with': 'NixOS environment.corePackages + environment.defaultPackages (nixos/modules/config/system-path.nix) + the corePackages that nixos/modules/tasks/network-interfaces.nix adds unconditionally (host hostname iproute2 iputils nettools)',
             'packages_installed_for_frame': frame_pkgs,
