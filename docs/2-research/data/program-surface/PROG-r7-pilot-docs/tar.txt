@@ -1,0 +1,128 @@
+TAR(1)       General Commands Manual   TAR(1)
+
+NAME
+     tar – manipulate tape archives
+
+SYNOPSIS
+     tar [bundled-flags ⟨args⟩] [⟨file⟩ | ⟨pattern⟩ ...]
+     tar {-c} [options] [files | directories]
+     tar {-r | -u} -f archive-file [options] [files | directories]
+     tar {-t | -x} [options] [patterns]
+
+DESCRIPTION
+     tar creates and manipulates streaming archive files.  This implementation
+     can extract from tar, pax, cpio, zip, jar, ar, xar, rpm, 7-zip, and ISO
+     9660 cdrom images and can create tar, pax, cpio, ar, zip, 7-zip, and shar
+     archives.
+
+     The first synopsis form shows a “bundled” option word.  This usage is
+     provided for compatibility with historical implementations.  See
+     COMPATIBILITY below for details.
+
+     The other synopsis forms show the preferred usage.  The first option to
+     tar is a mode indicator from the following list:
+     -c      Create a new archive containing the specified items.  The long
+      option form is --create.
+     -r      Like -c, but new entries are appended to the archive.  Note that
+      this only works on uncompressed archives stored in regular files.
+      The -f option is required.  The long option form is --append.
+     -t      List archive contents to stdout.  The long option form is --list.
+     -u      Like -r, but new entries are added only if they have a
+      modification date newer than the corresponding entry in the
+      archive.  Note that this only works on uncompressed archives
+      stored in regular files.  The -f option is required.  The long
+      form is --update.
+     -x      Extract to disk from the archive. If a file with the same name
+      appears more than once in the archive, each copy will be
+      extracted, with later copies overwriting (replacing) earlier
+      copies.  The long option form is --extract.
+
+     In -c, -r, or -u mode, each specified file or directory is added to the
+     archive in the order specified on the command line.  By default, the
+     contents of each directory are also archived.
+
+     In extract or list mode, the entire command line is read and parsed
+     before the archive is opened.  The pathnames or patterns on the command
+     line indicate which items in the archive should be processed.  Patterns
+     are shell-style globbing patterns as documented in tcsh(1).
+
+OPTIONS
+     Unless specifically stated otherwise, options are applicable in all
+     operating modes.
+
+     @archive
+      (c and r modes only) The specified archive is opened and the
+      entries in it will be appended to the current archive.  As a
+      simple example,
+     tar -c -f - newfile @original.tar
+      writes a new archive to standard output containing a file newfile
+      and all of the entries from original.tar. In contrast,
+     tar -c -f - newfile original.tar
+      creates a new archive with only two entries.  Similarly,
+     tar -czf - --format pax @-
+      reads an archive from standard input (whose format will be
+      determined automatically) and converts it into a gzip-compressed
+      pax-format archive on stdout.  In this way, tar can be used to
+      convert archives from one format to another.
+
+     -a, --auto-compress
+      (c mode only) Use the archive suffix to decide a set of the
+      format and the compressions.  As a simple example,
+     tar -a -cf archive.tgz source.c source.h
+      creates a new archive with restricted pax format and gzip
+      compression,
+     tar -a -cf archive.tar.bz2.uu source.c source.h
+      creates a new archive with restricted pax format and bzip2
+      compression and uuencode compression,
+     tar -a -cf archive.zip source.c source.h
+      creates a new archive with zip format,
+     tar -a -jcf archive.tgz source.c source.h
+      ignores the “-j” option, and creates a new archive with
+      restricted pax format and gzip compression,
+     tar -a -jcf archive.xxx source.c source.h
+      if it is unknown suffix or no suffix, creates a new archive with
+      restricted pax format and bzip2 compression.
+
+     --acls  (c, r, u, x modes only) Archive or extract POSIX.1e or NFSv4
+      ACLs.  This is the reverse of --no-acls and the default behavior
+      in c, r, and u modes (except on Mac OS X) or if tar is run in x
+      mode as root.  On Mac OS X this option translates extended ACLs
+      to NFSv4 ACLs.  To store extended ACLs the --mac-metadata option
+      is preferred.
+
+     -B, --read-full-blocks
+      Ignored for compatibility with other tar(1) implementations.
+
+     -b blocksize, --block-size blocksize
+      Specify the block size, in 512-byte records, for tape drive I/O.
+      As a rule, this argument is only needed when reading from or
+      writing to tape drives, and usually not even then as the default
+      block size of 20 records (10240 bytes) is very common.
+
+     -C directory, --cd directory, --directory directory
+      In c and r mode, this changes the directory before adding the
+      following files.  In x mode, change directories after opening the
+      archive but before extracting entries from the archive.
+
+     --chroot
+      (x mode only) chroot() to the current directory after processing
+      any -C options and before extracting any files.
+
+     --clear-nochange-fflags
+      (x mode only) Before removing file system objects to replace
+      them, clear platform-specific file attributes or file flags that
+      might prevent removal.
+
+     --exclude pattern
+      Do not process files or directories that match the specified
+      pattern.  Note that exclusions take precedence over patterns or
+      filenames specified on the command line.
+
+     --exclude-vcs
+      Do not process files or directories internally used by the
+      version control systems ‘Arch’, ‘Bazaar’, ‘CVS’, ‘Darcs’,
+      ‘Mercurial’, ‘RCS’, ‘SCCS’, ‘SVN’ and ‘git’.
+
+     --fflags
+      (c, r, u, x modes only) Archive or extract platform-specific file
+      attributes or file flags. This is the reverse of --no-fflags and

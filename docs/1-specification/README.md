@@ -5,7 +5,7 @@ design conversation, its turn-by-turn analysis and requirements register, the ba
 the chapters cite, the inspiration material, the review rounds, and the specification editions
 themselves (at this folder's root, newest last in the table below).
 
-**The specification** is `codex-engine-spec-v3.0.md` (Edition 3.0). Earlier editions are kept for
+**The specification** is `codex-engine-spec-v3.1.md` (Edition 3.1). Earlier editions are kept for
 diffing. Subtasks sit in numbered folders in the order they feed the spec:
 
 | Folder | Holds | Feeds |
@@ -15,7 +15,7 @@ diffing. Subtasks sit in numbered folders in the order they feed the spec:
 | `02-research/` | **background research of the specification** — one file per research pass, the claim log `verification-log.md` (`V` rows), raw probes under `data/` | the chapters' citations and Annexes |
 | `03-inspiration/` | the Plan 9 / rio visual hint and notes | §15 aesthetic |
 | `04-review/` | per-round review material, lens audits, `neon-reviewer/` tooling, `out/` results | the next edition |
-| *(root)* | `codex-engine-spec-v0.1.md` … `codex-engine-spec-v3.0.md` | the specification itself |
+| *(root)* | `codex-engine-spec-v0.1.md` … `codex-engine-spec-v3.1.md` | the specification itself |
 
 This is the **specification's** research. The implementation-research pass (the `R-IMPL-1…14`
 questions the roadmap asks) is a separate, self-contained set at `docs/2-research/`.
@@ -88,7 +88,8 @@ questions the roadmap asks) is a separate, self-contained set at `docs/2-researc
 | `1-specification/codex-engine-spec-v2.1.md` | the previous iteration (Edition 2.1, round-13 research) | you want to diff against the prior review |
 | `1-specification/codex-engine-spec-v2.5.md` | the previous iteration (Edition 2.5, round-14 review absorbed) | you want to diff against the prior review |
 | `1-specification/codex-engine-spec-v2.6.md` | the previous iteration (Edition 2.6, round-15 model runtime, learning and soft memory tiers) | you want to diff against the prior edition |
-| `1-specification/codex-engine-spec-v3.0.md` | **The specification, Edition 3.0, for review** — Edition 2.6 + the implementation-research round folded in (Annex O; measured tiers, bounded IntentFrame, engine pins, corrected write-gate/platform mechanisms) | you are reviewing the design |
+| `1-specification/codex-engine-spec-v3.0.md` | the previous iteration (Edition 3.0, implementation research folded) | you want to diff against the prior edition |
+| `1-specification/codex-engine-spec-v3.1.md` | **The specification, Edition 3.1, for review** — Edition 3.0 + round 17 program surface (§32, Annex P: all help forms and documentation, ProgramSpec, datasets, model ladder) | you are reviewing the design |
 
 ## How to review
 

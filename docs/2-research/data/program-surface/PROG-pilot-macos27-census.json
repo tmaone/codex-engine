@@ -1,0 +1,1155 @@
+{
+ "dirs": {
+  "/bin": {
+   "entries": 37,
+   "executables": 37
+  },
+  "/usr/bin": {
+   "entries": 935,
+   "executables": 935
+  },
+  "/sbin": {
+   "entries": 72,
+   "executables": 72
+  },
+  "/usr/sbin": {
+   "entries": 227,
+   "executables": 221
+  }
+ },
+ "man": {
+  "man5": 197,
+  "man4": 49,
+  "man8": 853,
+  "man6": 1,
+  "man1": 1180,
+  "man7": 46,
+  "man9": 27,
+  "mann": 659
+ },
+ "help_sample": {
+  "n": 120,
+  "any_help_gt80": 99,
+  "usage_word": 98,
+  "median_len": 406,
+  "no_help": [
+   "pcap-config",
+   "keychain-access",
+   "wait",
+   "bg",
+   "printf",
+   "lesskey",
+   "crc32",
+   "demandoc",
+   "rs",
+   "dyld_info",
+   "pathchk",
+   "ul",
+   "uptime",
+   "iconutil",
+   "par5.34.pl",
+   "readlink",
+   "zcmp",
+   "power_report.sh",
+   "unvis",
+   "wc",
+   "which"
+  ]
+ },
+ "unique_basenames": 1265,
+ "man_unique_names": 2875,
+ "bins_with_man": 957,
+ "bins_with_man_pct": 75.7,
+ "help_sample_records": [
+  {
+   "name": "iperf3-darwin",
+   "--help": {
+    "rc": 0,
+    "len": 6463,
+    "usage": true
+   }
+  },
+  {
+   "name": "cvcp",
+   "--help": {
+    "rc": 1,
+    "len": 2172,
+    "usage": true
+   }
+  },
+  {
+   "name": "less",
+   "--help": {
+    "rc": 0,
+    "len": 15915,
+    "usage": false
+   }
+  },
+  {
+   "name": "sftp",
+   "--help": {
+    "rc": 1,
+    "len": 349,
+    "usage": true
+   }
+  },
+  {
+   "name": "avbdiagnose",
+   "--help": {
+    "rc": 1,
+    "len": 245,
+    "usage": true
+   }
+  },
+  {
+   "name": "bsdtar",
+   "--help": {
+    "rc": 0,
+    "len": 1141,
+    "usage": false
+   }
+  },
+  {
+   "name": "vimtutor",
+   "--help": {
+    "rc": 0,
+    "len": 520,
+    "usage": true
+   }
+  },
+  {
+   "name": "pcap-config",
+   "--help": {
+    "rc": 0,
+    "len": 0,
+    "usage": false
+   },
+   "-h": {
+    "rc": 0,
+    "len": 0,
+    "usage": false
+   }
+  },
+  {
+   "name": "calendar",
+   "--help": {
+    "rc": 1,
+    "len": 34,
+    "usage": false
+   },
+   "-h": {
+    "rc": 1,
+    "len": 203,
+    "usage": true
+   }
+  },
+  {
+   "name": "keychain-access",
+   "--help": {
+    "rc": 0,
+    "len": 35,
+    "usage": false
+   },
+   "-h": {
+    "rc": 0,
+    "len": 35,
+    "usage": false
+   }
+  },
+  {
+   "name": "priclass.d",
+   "--help": {
+    "rc": 2,
+    "len": 2105,
+    "usage": true
+   }
+  },
+  {
+   "name": "basename",
+   "--help": {
+    "rc": 1,
+    "len": 117,
+    "usage": true
+   }
+  },
+  {
+   "name": "od",
+   "--help": {
+    "rc": 1,
+    "len": 150,
+    "usage": true
+   }
+  },
+  {
+   "name": "erb",
+   "--help": {
+    "rc": 1,
+    "len": 522,
+    "usage": false
+   }
+  },
+  {
+   "name": "at",
+   "--help": {
+    "rc": 1,
+    "len": 295,
+    "usage": true
+   }
+  },
+  {
+   "name": "bzless",
+   "--help": {
+    "rc": 0,
+    "len": 1271,
+    "usage": true
+   }
+  },
+  {
+   "name": "lwp-request",
+   "--help": {
+    "rc": 255,
+    "len": 1243,
+    "usage": true
+   }
+  },
+  {
+   "name": "lpq",
+   "--help": {
+    "rc": 1,
+    "len": 406,
+    "usage": true
+   }
+  },
+  {
+   "name": "bm4",
+   "--help": {
+    "rc": 1,
+    "len": 139,
+    "usage": true
+   }
+  },
+  {
+   "name": "fmt",
+   "--help": {
+    "rc": 64,
+    "len": 656,
+    "usage": true
+   }
+  },
+  {
+   "name": "c89",
+   "--help": {
+    "rc": 1,
+    "len": 246,
+    "usage": true
+   }
+  },
+  {
+   "name": "pidpersec.d",
+   "--help": {
+    "rc": 2,
+    "len": 2105,
+    "usage": true
+   }
+  },
+  {
+   "name": "lskq",
+   "--help": {
+    "rc": 1,
+    "len": 80,
+    "usage": true
+   },
+   "-h": {
+    "rc": 0,
+    "len": 2405,
+    "usage": true
+   }
+  },
+  {
+   "name": "bashbug",
+   "--help": {
+    "rc": 0,
+    "len": 593,
+    "usage": true
+   }
+  },
+  {
+   "name": "wait",
+   "--help": {
+    "rc": 2,
+    "len": 70,
+    "usage": true
+   },
+   "-h": {
+    "rc": 2,
+    "len": 70,
+    "usage": true
+   }
+  },
+  {
+   "name": "pod2text",
+   "--help": {
+    "rc": 1,
+    "len": 5311,
+    "usage": true
+   }
+  },
+  {
+   "name": "config_data5.34",
+   "--help": {
+    "rc": 0,
+    "len": 861,
+    "usage": true
+   }
+  },
+  {
+   "name": "eyapp5.34",
+   "--help": {
+    "rc": 25,
+    "len": 2959,
+    "usage": true
+   }
+  },
+  {
+   "name": "sandbox-exec",
+   "--help": {
+    "rc": 64,
+    "len": 344,
+    "usage": true
+   }
+  },
+  {
+   "name": "safarimcp",
+   "--help": {
+    "rc": 1,
+    "len": 1330,
+    "usage": true
+   }
+  },
+  {
+   "name": "zipcloak",
+   "--help": {
+    "rc": 0,
+    "len": 527,
+    "usage": true
+   }
+  },
+  {
+   "name": "bg",
+   "--help": {
+    "rc": 1,
+    "len": 40,
+    "usage": false
+   },
+   "-h": {
+    "rc": 1,
+    "len": 40,
+    "usage": false
+   }
+  },
+  {
+   "name": "ppdc",
+   "--help": {
+    "rc": 1,
+    "len": 775,
+    "usage": true
+   }
+  },
+  {
+   "name": "printf",
+   "--help": {
+    "rc": 1,
+    "len": 74,
+    "usage": true
+   },
+   "-h": {
+    "rc": 1,
+    "len": 74,
+    "usage": true
+   }
+  },
+  {
+   "name": "lesskey",
+   "--help": {
+    "rc": 1,
+    "len": 35,
+    "usage": true
+   },
+   "-h": {
+    "rc": 1,
+    "len": 35,
+    "usage": true
+   }
+  },
+  {
+   "name": "avbutil",
+   "--help": {
+    "rc": 0,
+    "len": 668,
+    "usage": false
+   }
+  },
+  {
+   "name": "expect",
+   "--help": {
+    "rc": 1,
+    "len": 56,
+    "usage": false
+   },
+   "-h": {
+    "rc": 1,
+    "len": 91,
+    "usage": true
+   }
+  },
+  {
+   "name": "avbanalyse",
+   "--help": {
+    "rc": 1,
+    "len": 158,
+    "usage": true
+   }
+  },
+  {
+   "name": "plockstat",
+   "--help": {
+    "rc": 2,
+    "len": 701,
+    "usage": true
+   }
+  },
+  {
+   "name": "xpath5.34",
+   "--help": {
+    "rc": 0,
+    "len": 455,
+    "usage": true
+   }
+  },
+  {
+   "name": "crc32",
+   "--help": {
+    "rc": 0,
+    "len": 42,
+    "usage": false
+   },
+   "-h": {
+    "rc": 0,
+    "len": 42,
+    "usage": false
+   }
+  },
+  {
+   "name": "host",
+   "--help": {
+    "rc": 1,
+    "len": 1000,
+    "usage": true
+   }
+  },
+  {
+   "name": "lpr",
+   "--help": {
+    "rc": 1,
+    "len": 1283,
+    "usage": true
+   }
+  },
+  {
+   "name": "cups-config",
+   "--help": {
+    "rc": 0,
+    "len": 311,
+    "usage": true
+   }
+  },
+  {
+   "name": "perlbug5.34",
+   "--help": {
+    "rc": 0,
+    "len": 2346,
+    "usage": true
+   }
+  },
+  {
+   "name": "column",
+   "--help": {
+    "rc": 1,
+    "len": 90,
+    "usage": true
+   }
+  },
+  {
+   "name": "podchecker5.34",
+   "--help": {
+    "rc": 1,
+    "len": 552,
+    "usage": true
+   }
+  },
+  {
+   "name": "install",
+   "--help": {
+    "rc": 64,
+    "len": 611,
+    "usage": true
+   }
+  },
+  {
+   "name": "pod2html",
+   "--help": {
+    "rc": 255,
+    "len": 2050,
+    "usage": true
+   }
+  },
+  {
+   "name": "vi",
+   "--help": {
+    "rc": 0,
+    "len": 2311,
+    "usage": true
+   }
+  },
+  {
+   "name": "snmpwalk",
+   "--help": {
+    "rc": 1,
+    "len": 4179,
+    "usage": true
+   }
+  },
+  {
+   "name": "demandoc",
+   "--help": {
+    "rc": 5,
+    "len": 71,
+    "usage": true
+   },
+   "-h": {
+    "rc": 5,
+    "len": 71,
+    "usage": true
+   }
+  },
+  {
+   "name": "chgrp",
+   "--help": {
+    "rc": 1,
+    "len": 93,
+    "usage": true
+   }
+  },
+  {
+   "name": "pr",
+   "--help": {
+    "rc": 1,
+    "len": 206,
+    "usage": true
+   }
+  },
+  {
+   "name": "xip",
+   "--help": {
+    "rc": 1,
+    "len": 159,
+    "usage": true
+   }
+  },
+  {
+   "name": "sdp",
+   "--help": {
+    "rc": 2,
+    "len": 152,
+    "usage": true
+   }
+  },
+  {
+   "name": "diffstat",
+   "--help": {
+    "rc": 0,
+    "len": 1796,
+    "usage": true
+   }
+  },
+  {
+   "name": "kpasswd",
+   "--help": {
+    "rc": 0,
+    "len": 111,
+    "usage": true
+   }
+  },
+  {
+   "name": "captoinfo",
+   "--help": {
+    "rc": 1,
+    "len": 1554,
+    "usage": true
+   }
+  },
+  {
+   "name": "pgrep",
+   "--help": {
+    "rc": 2,
+    "len": 181,
+    "usage": true
+   }
+  },
+  {
+   "name": "swift-inspect",
+   "--help": {
+    "rc": 0,
+    "len": 716,
+    "usage": true
+   }
+  },
+  {
+   "name": "binhex",
+   "--help": {
+    "rc": 0,
+    "len": 1812,
+    "usage": true
+   }
+  },
+  {
+   "name": "pod2readme",
+   "--help": {
+    "rc": 255,
+    "len": 497,
+    "usage": true
+   }
+  },
+  {
+   "name": "batch",
+   "--help": {
+    "rc": 1,
+    "len": 298,
+    "usage": true
+   }
+  },
+  {
+   "name": "rs",
+   "--help": {
+    "rc": 1,
+    "len": 58,
+    "usage": true
+   },
+   "-h": {
+    "rc": 0,
+    "len": 4,
+    "usage": false
+   }
+  },
+  {
+   "name": "dyld_info",
+   "--help": {
+    "rc": 1,
+    "len": 34,
+    "usage": false
+   },
+   "-h": {
+    "rc": 1,
+    "len": 30,
+    "usage": false
+   }
+  },
+  {
+   "name": "nice",
+   "--help": {
+    "rc": 1,
+    "len": 32,
+    "usage": false
+   },
+   "-h": {
+    "rc": 1,
+    "len": 85,
+    "usage": true
+   }
+  },
+  {
+   "name": "snmpusm",
+   "--help": {
+    "rc": 1,
+    "len": 4618,
+    "usage": true
+   }
+  },
+  {
+   "name": "pathchk",
+   "--help": {
+    "rc": 1,
+    "len": 72,
+    "usage": true
+   },
+   "-h": {
+    "rc": 1,
+    "len": 72,
+    "usage": true
+   }
+  },
+  {
+   "name": "lsvfs",
+   "--help": {
+    "rc": 1,
+    "len": 140,
+    "usage": false
+   }
+  },
+  {
+   "name": "ul",
+   "--help": {
+    "rc": 1,
+    "len": 73,
+    "usage": true
+   },
+   "-h": {
+    "rc": 1,
+    "len": 73,
+    "usage": true
+   }
+  },
+  {
+   "name": "iopattern",
+   "--help": {
+    "rc": 1,
+    "len": 586,
+    "usage": true
+   }
+  },
+  {
+   "name": "mib2c-update",
+   "--help": {
+    "rc": 1,
+    "len": 856,
+    "usage": false
+   }
+  },
+  {
+   "name": "yaa",
+   "--help": {
+    "rc": 0,
+    "len": 11117,
+    "usage": true
+   }
+  },
+  {
+   "name": "mdfind",
+   "--help": {
+    "rc": 5,
+    "len": 830,
+    "usage": true
+   }
+  },
+  {
+   "name": "jstatd",
+   "--help": {
+    "rc": 1,
+    "len": 140,
+    "usage": false
+   }
+  },
+  {
+   "name": "ibv_uc_pingpong",
+   "--help": {
+    "rc": 1,
+    "len": 876,
+    "usage": true
+   }
+  },
+  {
+   "name": "g++",
+   "--help": {
+    "rc": 0,
+    "len": 142071,
+    "usage": true
+   }
+  },
+  {
+   "name": "uptime",
+   "--help": {
+    "rc": 1,
+    "len": 51,
+    "usage": true
+   },
+   "-h": {
+    "rc": 1,
+    "len": 51,
+    "usage": true
+   }
+  },
+  {
+   "name": "delv",
+   "--help": {
+    "rc": 1,
+    "len": 2491,
+    "usage": true
+   }
+  },
+  {
+   "name": "ssh-keyscan",
+   "--help": {
+    "rc": 1,
+    "len": 173,
+    "usage": true
+   }
+  },
+  {
+   "name": "umtool",
+   "--help": {
+    "rc": 0,
+    "len": 179,
+    "usage": false
+   }
+  },
+  {
+   "name": "footprint",
+   "--help": {
+    "rc": 0,
+    "len": 1906,
+    "usage": true
+   }
+  },
+  {
+   "name": "bzegrep",
+   "--help": {
+    "rc": 2,
+    "len": 243,
+    "usage": true
+   }
+  },
+  {
+   "name": "pp",
+   "--help": {
+    "rc": 1,
+    "len": 91,
+    "usage": false
+   }
+  },
+  {
+   "name": "iconutil",
+   "--help": {
+    "rc": 1,
+    "len": 77,
+    "usage": true
+   },
+   "-h": {
+    "rc": 1,
+    "len": 77,
+    "usage": true
+   }
+  },
+  {
+   "name": "par5.34.pl",
+   "--help": {
+    "rc": 2,
+    "len": 67,
+    "usage": false
+   },
+   "-h": {
+    "rc": 2,
+    "len": 63,
+    "usage": false
+   }
+  },
+  {
+   "name": "newproc.d",
+   "--help": {
+    "rc": 2,
+    "len": 2105,
+    "usage": true
+   }
+  },
+  {
+   "name": "jimage",
+   "--help": {
+    "rc": 1,
+    "len": 140,
+    "usage": false
+   }
+  },
+  {
+   "name": "tar",
+   "--help": {
+    "rc": 0,
+    "len": 1137,
+    "usage": false
+   }
+  },
+  {
+   "name": "mandoc_soelim",
+   "--help": {
+    "rc": 1,
+    "len": 83,
+    "usage": true
+   }
+  },
+  {
+   "name": "hidutil",
+   "--help": {
+    "rc": 0,
+    "len": 312,
+    "usage": true
+   }
+  },
+  {
+   "name": "readlink",
+   "--help": {
+    "rc": 1,
+    "len": 72,
+    "usage": true
+   },
+   "-h": {
+    "rc": 1,
+    "len": 72,
+    "usage": true
+   }
+  },
+  {
+   "name": "zipnote",
+   "--help": {
+    "rc": 16,
+    "len": 58,
+    "usage": false
+   },
+   "-h": {
+    "rc": 0,
+    "len": 665,
+    "usage": true
+   }
+  },
+  {
+   "name": "xml2-config",
+   "--help": {
+    "rc": 0,
+    "len": 637,
+    "usage": true
+   }
+  },
+  {
+   "name": "openssl",
+   "--help": {
+    "rc": 0,
+    "len": 2276,
+    "usage": false
+   }
+  },
+  {
+   "name": "zcmp",
+   "--help": {
+    "rc": 1,
+    "len": 45,
+    "usage": true
+   },
+   "-h": {
+    "rc": 1,
+    "len": 45,
+    "usage": true
+   }
+  },
+  {
+   "name": "db_stat",
+   "--help": {
+    "rc": 1,
+    "len": 199,
+    "usage": true
+   }
+  },
+  {
+   "name": "top",
+   "--help": {
+    "rc": 1,
+    "len": 614,
+    "usage": true
+   }
+  },
+  {
+   "name": "jhsdb",
+   "--help": {
+    "rc": 1,
+    "len": 140,
+    "usage": false
+   }
+  },
+  {
+   "name": "cvmkdir",
+   "--help": {
+    "rc": 2,
+    "len": 1018,
+    "usage": true
+   }
+  },
+  {
+   "name": "net-snmp-config",
+   "--help": {
+    "rc": 0,
+    "len": 3131,
+    "usage": true
+   }
+  },
+  {
+   "name": "lpstat",
+   "--help": {
+    "rc": 1,
+    "len": 1116,
+    "usage": true
+   }
+  },
+  {
+   "name": "atq",
+   "--help": {
+    "rc": 1,
+    "len": 296,
+    "usage": true
+   }
+  },
+  {
+   "name": "snmpdelta",
+   "--help": {
+    "rc": 1,
+    "len": 4417,
+    "usage": true
+   }
+  },
+  {
+   "name": "bunzip2",
+   "--help": {
+    "rc": 0,
+    "len": 1250,
+    "usage": true
+   }
+  },
+  {
+   "name": "trace",
+   "--help": {
+    "rc": 0,
+    "len": 1226,
+    "usage": false
+   }
+  },
+  {
+   "name": "pluginkit",
+   "--help": {
+    "rc": 2,
+    "len": 263,
+    "usage": true
+   }
+  },
+  {
+   "name": "power_report.sh",
+   "--help": {
+    "rc": 1,
+    "len": 52,
+    "usage": false
+   },
+   "-h": {
+    "rc": 1,
+    "len": 52,
+    "usage": false
+   }
+  },
+  {
+   "name": "unvis",
+   "--help": {
+    "rc": 1,
+    "len": 75,
+    "usage": true
+   },
+   "-h": {
+    "rc": 0,
+    "len": 0,
+    "usage": false
+   }
+  },
+  {
+   "name": "wc",
+   "--help": {
+    "rc": 1,
+    "len": 63,
+    "usage": true
+   },
+   "-h": {
+    "rc": 1,
+    "len": 63,
+    "usage": true
+   }
+  },
+  {
+   "name": "jdb",
+   "--help": {
+    "rc": 1,
+    "len": 140,
+    "usage": false
+   }
+  },
+  {
+   "name": "ssh-add",
+   "--help": {
+    "rc": 1,
+    "len": 305,
+    "usage": true
+   }
+  },
+  {
+   "name": "jot",
+   "--help": {
+    "rc": 1,
+    "len": 135,
+    "usage": true
+   }
+  },
+  {
+   "name": "ptar5.34",
+   "--help": {
+    "rc": 25,
+    "len": 1655,
+    "usage": true
+   }
+  },
+  {
+   "name": "which",
+   "--help": {
+    "rc": 1,
+    "len": 67,
+    "usage": true
+   },
+   "-h": {
+    "rc": 1,
+    "len": 67,
+    "usage": true
+   }
+  },
+  {
+   "name": "ppdmerge",
+   "--help": {
+    "rc": 1,
+    "len": 130,
+    "usage": true
+   }
+  },
+  {
+   "name": "mdschema",
+   "--help": {
+    "rc": 1,
+    "len": 584,
+    "usage": true
+   }
+  },
+  {
+   "name": "bitesize.d",
+   "--help": {
+    "rc": 2,
+    "len": 2105,
+    "usage": true
+   }
+  },
+  {
+   "name": "cal",
+   "--help": {
+    "rc": 64,
+    "len": 361,
+    "usage": true
+   }
+  }
+ ]
+}

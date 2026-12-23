@@ -1,0 +1,144 @@
+{
+  "name": "ls",
+  "summary": "List directory contents with optional formatting and color support",
+  "usage": "ls [-@ABCFGHILOPRSTUWabcdefghiklmnopqrstuvwxy1%,] [--color=when] [-D format] [file ...]",
+  "args": [
+    {
+      "name": "color",
+      "arity": "1",
+      "kind": "enum"
+    },
+    {
+      "name": "format",
+      "arity": "1",
+      "kind": "enum"
+    },
+    {
+      "name": "verbose",
+      "arity": "1",
+      "kind": "enum"
+    },
+    {
+      "name": "color",
+      "arity": "1",
+      "kind": "enum"
+    },
+    {
+      "name": "color",
+      "arity": "1",
+      "kind": "enum"
+    },
+    {
+      "name": "color",
+      "arity": "1",
+      "kind": "enum"
+    }
+  ],
+  "options": [
+    {
+      "name": "A",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "B",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "C",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "D",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "F",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "G",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "H",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "I",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "L",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "O",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "P",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "R",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "S",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "T",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "U",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "W",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "X",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "a",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "b",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "c",
+      "arg": true,
+      "kind": "enum"
+    },
+    {
+      "name": "d",
+      "arg": true,
+      "kind": "enum"
+    },
+   
+

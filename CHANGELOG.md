@@ -4,6 +4,21 @@ All notable changes to the specification and the repository are recorded here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions are *specification*
 iterations; the software version starts at M0.
 
+## [3.1] — 2026-12-22 — the program surface (round 17)
+
+### Added
+
+- **`docs/1-specification/codex-engine-spec-v3.1.md`** — Edition 3.1: **§32 The program surface**
+  (surface classes, origin/provenance, every documentation form and the full help-form space, the
+  `ProgramSpec` record, the argument model, subcommands, the harvest job, per-OS datasets and the
+  model ladder, safety, Rust blueprint) and **Annex P** (D147–D152, R253–R263, NFR74–NFR78).
+- **`docs/3-implementation/21-codex-engine-program-surface-research.md`** — the program-surface
+  research roadmap (agenda `R-PROG-1`…`R-PROG-10`, protocol, exit criteria).
+- **`docs/2-research/data/program-surface/PROG-pilot-macos27.md`** — pilot census: macOS 27.3.1
+  surface counts, man coverage 75.7 %, help-form union 95/120, `/usr/share/doc` and completion
+  counts.
+- **`docs/1-specification/01-analysis/directive-round-17.md`** — the directive record.
+
 ## [3.0] — 2026-12-22 — implementation research folded
 
 ### Added

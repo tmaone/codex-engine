@@ -1,0 +1,24 @@
+== os: Ubuntu 26.04.1 LTS
+== stub man: -rwxr-xr-x 320 /usr/bin/man 
+== dpkg -S /usr/bin/man: local diversion from: /usr/bin/man
+== man --version: This system has been minimized by removing packages and content that are
+== man -w ls: This system has been minimized by removing packages and content that are
+== man -w printf: This system has been minimized by removing packages and content that are
+70 man subdirectories contained newer manual pages.
+3629 manual pages were added.
+0 stray cats were added.
+== man -k .: 5
+== whatis ls: ls: nothing appropriate.
+== man files (type f): 2019
+== man entries (type f+l): 3630
+== man symlinks: 1611
+== man1 entries: 129
+== /usr/share/doc files after reinstall: 360
+== /usr/share/info files: 10
+== info top-level pages: 8
+== bash-completion: 1221
+== zsh completions: 1431
+== dpkg packages: 99
+== dpkg -L manpages | wc: 428
+== dpkg -L coreutils man entries: 0
+== apt show coreutils Description lines: 2

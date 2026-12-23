@@ -1,0 +1,46 @@
+os_release:PRETTY_NAME="Ubuntu 26.04.1 LTS"|NAME="Ubuntu"|VERSION_ID="26.04"|VERSION="26.04.1 LTS (Resolute Raccoon)"|VERSION_CODENAME=resolute|ID=ubuntu|ID_LIKE=debian|HOME_URL="https://www.ubuntu.com/"|SUPPORT_URL="https://help.ubuntu.com/"|BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"|PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"|UBUNTU_CODENAME=resolute|LOGO=ubuntu-logo|
+uname:Linux 7.0.0-44-generic aarch64
+loadavg:0.32 0.08 0.02
+bin_is_symlink:/usr/bin
+sbin_is_symlink:/usr/sbin
+usrmerge_merged_usr:no
+bin_count:1
+usr_bin_count:1157
+sbin_count:1
+usr_sbin_count:660
+usr_local_bin_count:44
+usr_local_sbin_count:0
+usr_libexec_count:11
+usr_lib_count_dirs:89
+unique_std4:1863
+usr_bin_symlinks:280
+usr_bin_hardlinked:5
+bin_scripts_shebang:219
+bin_elf:938
+bin_other:1157
+man_files:5188
+man_gz:5188
+man_sections:/usr/share/man/man1 /usr/share/man/man2 /usr/share/man/man3 /usr/share/man/man4 /usr/share/man/man5 /usr/share/man/man6 /usr/share/man/man7 /usr/share/man/man8 /usr/share/man/man9 
+man1:1319
+man8:1243
+usr_share_doc_files:3758
+usr_share_info_files:33
+usr_share_help_dirs:0
+bash_completion:1352
+zsh_completion:2
+fish_completion:111
+dpkg_installed:699
+apt_cache_archives:52
+dpkg_db_files:2997
+has_man:/usr/bin/man
+has_mandoc:none
+has_whatis:/usr/bin/whatis
+has_apropos:/usr/bin/apropos
+has_file:/usr/bin/file
+has_readelf:/usr/bin/readelf
+has_pkgutil:none
+has_nix:none
+perl:/usr/bin/perl
+python3:/usr/bin/python3
+gcc_cc:/usr/bin/gcc
+bin_subset_sample:3cpio VGAuthService [ aa-enabled aa-exec 

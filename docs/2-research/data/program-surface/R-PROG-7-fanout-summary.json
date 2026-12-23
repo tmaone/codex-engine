@@ -1,0 +1,81 @@
+{
+ "item": "R-PROG-7",
+ "ts": "2026-12-23T09:53:09Z",
+ "queries": 8,
+ "query_angles": {
+  "A1": "LLM extract command line tool schema from man page help text function calling",
+  "A2": "NL2Bash Bash command generation benchmark accuracy LLM tool documentation",
+  "A3": "docstring to JSON schema LLM automatic tool schema generation from documentation",
+  "A4": "LLM tool calling hallucinated parameters invented function schema accuracy study error",
+  "A5": "quote then extract chunking long document structured extraction small LLM prompt few-shot section",
+  "A6": "grammar constrained decoding JSON schema small language model accuracy valid output",
+  "A7": "man page parser structured JSON mandoc mdoc macro .Fl .Ar options extraction",
+  "A8": "OpenAPI specification generation from documentation LLM endpoint schema extraction"
+ },
+ "donsetch_searches": 16,
+ "providers": {
+  "research": {
+   "calls": 8,
+   "results": 0,
+   "zero_result_calls": 8,
+   "errors": 8,
+   "median_ms": 86
+  },
+  "brave": {
+   "calls": 8,
+   "results": 0,
+   "zero_result_calls": 8,
+   "errors": 8,
+   "median_ms": 94
+  },
+  "exa": {
+   "calls": 8,
+   "results": 0,
+   "zero_result_calls": 8,
+   "errors": 8,
+   "median_ms": 81
+  },
+  "parallel": {
+   "calls": 8,
+   "results": 0,
+   "zero_result_calls": 8,
+   "errors": 8,
+   "median_ms": 82
+  },
+  "keenable": {
+   "calls": 8,
+   "results": 0,
+   "zero_result_calls": 8,
+   "errors": 8,
+   "median_ms": 80
+  },
+  "tavily": {
+   "calls": 8,
+   "results": 0,
+   "zero_result_calls": 8,
+   "errors": 8,
+   "median_ms": 83
+  },
+  "firecrawl": {
+   "calls": 8,
+   "results": 0,
+   "zero_result_calls": 8,
+   "errors": 8,
+   "median_ms": 80
+  },
+  "donsetch": {
+   "calls": 16,
+   "results": 186,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 18
+  }
+ },
+ "calls": 72,
+ "results_total": 186,
+ "unique_urls": 90,
+ "unique_domains": 49,
+ "pages_read": null,
+ "pages_read_urls": [],
+ "note": "Fan-out through the web-search-plus plugin CLI (search.py --mode research --research-time-budget 45; --provider <p> --max-results 20 --compact --json --no-cache) with keys from ~/.hermes/.env, plus donsetch (--intent paper|code)."
+}

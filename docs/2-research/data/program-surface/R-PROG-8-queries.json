@@ -1,0 +1,11 @@
+[
+ ["A1-sampling-frame", "Debian ubuntu minimal base system default installed packages count /usr/bin coreutils base-files priority required"],
+ ["A2-distro-man-coverage", "how many man pages does a default Linux install have ubuntu fedora arch /usr/share/man count"],
+ ["A3-man-licensing", "man-pages license copyright redistribution GFDL GPL BSD man page source header"],
+ ["A4-apple-man-proprietary", "macOS man pages copyright Apple proprietary license redistribution /usr/share/man"],
+ ["A5-tldr-explainshell-debian-manpages", "tldr pages license CC-BY explainshell copyright manpages.debian.org redistribution legal"],
+ ["A6-share-doc-copyright", "Debian /usr/share/doc copyright license file package documentation redistribution policy"],
+ ["A7-help-text-copyright", "copyright in command line --help output help text copyrightable Google v Oracle API"],
+ ["A8-man-corpus-dataset", "man page corpus dataset token count huggingface manpages dataset command documentation"],
+ ["A9-snapshot-versioning", "debian snapshot archive reproducible package versions container image digest pinning"]
+]

@@ -1,0 +1,37 @@
+== os: Ubuntu 26.04.1 LTS
+== dpkg excludes before: docker-apt-speedup excludes 
+== apt rc=0
+== dpkg packages: 100
+== man files: 2017
+== man .gz: 2017
+== man plain: 0
+   man1 283
+   man2 861
+   man3 1828
+   man4 38
+   man5 162
+   man6 1
+   man7 173
+   man8 45
+== man jp/other locales: 28 dirs -> /usr/share/man/da/ /usr/share/man/de/ /usr/share/man/es/ /usr/share/man/fr/ /usr/share/man/id/ /usr/share/man/it/ /usr/share/man/ja/ /usr/share/man/ko/ /usr/share/man/man1/ /usr/share/man/man2/ /usr/share/man/man3/ /usr/share/man/man4/ /usr/share/man/man5/ /usr/share/man/man6/ /usr/share/man/man7/ /usr/share/man/man8/ /usr/share/man/nl/ /usr/share/man/pl/ /usr/share/man/pt/ /usr/share/man/pt_BR/ /usr/share/man/ro/ /usr/share/man/ru/ /usr/share/man/sl/ /usr/share/man/sr/ /usr/share/man/sv/ /usr/share/man/tr/ /usr/share/man/uk/ /usr/share/man/zh_CN/ 
+== info files: 10
+== info .gz: 8
+== info dir index: 10286 bytes
+== bash-completion: 1221
+== zsh completions: 1431
+== /usr/share/doc files: 336
+== /usr/share/doc dirs: 111
+== /usr/share/doc changelog*: 96
+== /usr/share/doc copyright: 96
+== /usr/share/doc/HTML: 0
+== /usr/share/help: 0
+== which: /usr/bin/man 
+== man --version: This system has been minimized by removing packages and content that are
+== apropos entries after mandb: 5
+== unique names in /bin,/usr/bin,/sbin,/usr/sbin: 534
+== unique man names: 1701
+== programs with man by basename: 193
+== bash-completion entries matching a program: 146
+== whatis names: 5
+== programs with whatis entry: 1
+== sample man page header: 

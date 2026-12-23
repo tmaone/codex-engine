@@ -1,0 +1,130 @@
+[
+ {
+  "name": "ls",
+  "kind": "man",
+  "source_cmd": "mandoc -T utf8 /usr/share/man/man1/ls.1 | col -b",
+  "chars_full": 22522,
+  "chars_window": 5928,
+  "doc": "/Users/mds/codex-engine/docs/2-research/data/program-surface/PROG-r7-pilot-docs/ls.txt"
+ },
+ {
+  "name": "grep",
+  "kind": "man",
+  "source_cmd": "mandoc -T utf8 /usr/share/man/man1/grep.1 | col -b",
+  "chars_full": 14063,
+  "chars_window": 5960,
+  "doc": "/Users/mds/codex-engine/docs/2-research/data/program-surface/PROG-r7-pilot-docs/grep.txt"
+ },
+ {
+  "name": "tar",
+  "kind": "man",
+  "source_cmd": "mandoc -T utf8 /usr/share/man/man1/tar.1 | col -b",
+  "chars_full": 41416,
+  "chars_window": 5980,
+  "doc": "/Users/mds/codex-engine/docs/2-research/data/program-surface/PROG-r7-pilot-docs/tar.txt"
+ },
+ {
+  "name": "rsync",
+  "kind": "man",
+  "source_cmd": "mandoc -T utf8 /usr/share/man/man1/rsync.1 | col -b",
+  "chars_full": 50918,
+  "chars_window": 5960,
+  "doc": "/Users/mds/codex-engine/docs/2-research/data/program-surface/PROG-r7-pilot-docs/rsync.txt"
+ },
+ {
+  "name": "jq",
+  "kind": "man",
+  "source_cmd": "mandoc -T utf8 /usr/share/man/man1/jq.1 | col -b",
+  "chars_full": 111827,
+  "chars_window": 5943,
+  "doc": "/Users/mds/codex-engine/docs/2-research/data/program-surface/PROG-r7-pilot-docs/jq.txt"
+ },
+ {
+  "name": "chmod",
+  "kind": "man",
+  "source_cmd": "mandoc -T utf8 /usr/share/man/man1/chmod.1 | col -b",
+  "chars_full": 15317,
+  "chars_window": 5933,
+  "doc": "/Users/mds/codex-engine/docs/2-research/data/program-surface/PROG-r7-pilot-docs/chmod.txt"
+ },
+ {
+  "name": "ps",
+  "kind": "man",
+  "source_cmd": "mandoc -T utf8 /usr/share/man/man1/ps.1 | col -b",
+  "chars_full": 17219,
+  "chars_window": 5996,
+  "doc": "/Users/mds/codex-engine/docs/2-research/data/program-surface/PROG-r7-pilot-docs/ps.txt"
+ },
+ {
+  "name": "sed",
+  "kind": "man",
+  "source_cmd": "mandoc -T utf8 /usr/share/man/man1/sed.1 | col -b",
+  "chars_full": 17222,
+  "chars_window": 5944,
+  "doc": "/Users/mds/codex-engine/docs/2-research/data/program-surface/PROG-r7-pilot-docs/sed.txt"
+ },
+ {
+  "name": "find",
+  "kind": "man",
+  "source_cmd": "mandoc -T utf8 /usr/share/man/man1/find.1 | col -b",
+  "chars_full": 26722,
+  "chars_window": 5986,
+  "doc": "/Users/mds/codex-engine/docs/2-research/data/program-surface/PROG-r7-pilot-docs/find.txt"
+ },
+ {
+  "name": "date",
+  "kind": "man",
+  "source_cmd": "mandoc -T utf8 /usr/share/man/man1/date.1 | col -b",
+  "chars_full": 13501,
+  "chars_window": 5931,
+  "doc": "/Users/mds/codex-engine/docs/2-research/data/program-surface/PROG-r7-pilot-docs/date.txt"
+ },
+ {
+  "name": "ssh",
+  "kind": "man",
+  "source_cmd": "mandoc -T utf8 /usr/share/man/man1/ssh.1 | col -b",
+  "chars_full": 44795,
+  "chars_window": 5976,
+  "doc": "/Users/mds/codex-engine/docs/2-research/data/program-surface/PROG-r7-pilot-docs/ssh.txt"
+ },
+ {
+  "name": "curl",
+  "kind": "man",
+  "source_cmd": "mandoc -T utf8 /usr/share/man/man1/curl.1 | col -b",
+  "chars_full": 234383,
+  "chars_window": 5975,
+  "doc": "/Users/mds/codex-engine/docs/2-research/data/program-surface/PROG-r7-pilot-docs/curl.txt"
+ },
+ {
+  "name": "git-commit",
+  "kind": "help",
+  "source_cmd": "git-commit git commit -h",
+  "chars_full": 3551,
+  "chars_window": 3550,
+  "doc": "/Users/mds/codex-engine/docs/2-research/data/program-surface/PROG-r7-pilot-docs/git-commit.txt"
+ },
+ {
+  "name": "brew",
+  "kind": "help",
+  "source_cmd": "brew brew --help",
+  "chars_full": 468,
+  "chars_window": 467,
+  "doc": "/Users/mds/codex-engine/docs/2-research/data/program-surface/PROG-r7-pilot-docs/brew.txt"
+ },
+ {
+  "name": "grep-help",
+  "kind": "help",
+  "source_cmd": "grep grep --help",
+  "chars_full": 240,
+  "chars_window": 239,
+  "doc": "/Users/mds/codex-engine/docs/2-research/data/program-surface/PROG-r7-pilot-docs/grep-help.txt"
+ },
+ {
+  "name": "tar-help",
+  "kind": "help",
+  "source_cmd": "tar tar --help",
+  "chars_full": 1137,
+  "chars_window": 1135,
+  "doc": "/Users/mds/codex-engine/docs/2-research/data/program-surface/PROG-r7-pilot-docs/tar-help.txt"
+ }
+]

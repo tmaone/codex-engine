@@ -1,0 +1,135 @@
+A1 research 0 111 empty stdout
+A1 brave 0 115 empty stdout
+A1 exa 0 92 empty stdout
+A1 parallel 0 82 empty stdout
+A1 keenable 0 74 empty stdout
+A1 tavily 0 75 empty stdout
+A1 firecrawl 0 80 empty stdout
+A1 donsetch paper 12 16 
+A1 donsetch code 12 16 
+A2 research 0 77 empty stdout
+A2 brave 0 76 empty stdout
+A2 exa 0 73 empty stdout
+A2 parallel 0 75 empty stdout
+A2 keenable 0 75 empty stdout
+A2 tavily 0 77 empty stdout
+A2 firecrawl 0 76 empty stdout
+A2 donsetch paper 13 17 
+A2 donsetch code 13 17 
+A3 research 0 75 empty stdout
+A3 brave 0 77 empty stdout
+A3 exa 0 74 empty stdout
+A3 parallel 0 74 empty stdout
+A3 keenable 0 74 empty stdout
+A3 tavily 0 76 empty stdout
+A3 firecrawl 0 76 empty stdout
+A3 donsetch paper 12 17 
+A3 donsetch code 12 16 
+A4 research 0 74 empty stdout
+A4 brave 0 79 empty stdout
+A4 exa 0 75 empty stdout
+A4 parallel 0 76 empty stdout
+A4 keenable 0 78 empty stdout
+A4 tavily 0 81 empty stdout
+A4 firecrawl 0 122 empty stdout
+A4 donsetch paper 11 18 
+A4 donsetch code 11 19 
+A5 research 0 114 empty stdout
+A5 brave 0 95 empty stdout
+A5 exa 0 80 empty stdout
+A5 parallel 0 82 empty stdout
+A5 keenable 0 82 empty stdout
+A5 tavily 0 94 empty stdout
+A5 firecrawl 0 80 empty stdout
+A5 donsetch paper 13 18 
+A5 donsetch code 13 18 
+A6 research 0 83 empty stdout
+A6 brave 0 114 empty stdout
+A6 exa 0 82 empty stdout
+A6 parallel 0 91 empty stdout
+A6 keenable 0 109 empty stdout
+A6 tavily 0 138 empty stdout
+A6 firecrawl 0 102 empty stdout
+A6 donsetch paper 12 29 
+A6 donsetch code 12 18 
+A7 research 0 121 empty stdout
+A7 brave 0 133 empty stdout
+A7 exa 0 159 empty stdout
+A7 parallel 0 152 empty stdout
+A7 keenable 0 104 empty stdout
+A7 tavily 0 87 empty stdout
+A7 firecrawl 0 98 empty stdout
+A7 donsetch paper 12 20 
+A7 donsetch code 12 22 
+A8 research 0 90 empty stdout
+A8 brave 0 94 empty stdout
+A8 exa 0 93 empty stdout
+A8 parallel 0 87 empty stdout
+A8 keenable 0 92 empty stdout
+A8 tavily 0 85 empty stdout
+A8 firecrawl 0 81 empty stdout
+A8 donsetch paper 8 18 
+A8 donsetch code 8 18 
+{
+ "calls": 72,
+ "results_total": 186,
+ "unique_urls": 90,
+ "providers": {
+  "research": {
+   "calls": 8,
+   "results": 0,
+   "zero_result_calls": 8,
+   "errors": 8,
+   "median_ms": 86
+  },
+  "brave": {
+   "calls": 8,
+   "results": 0,
+   "zero_result_calls": 8,
+   "errors": 8,
+   "median_ms": 94
+  },
+  "exa": {
+   "calls": 8,
+   "results": 0,
+   "zero_result_calls": 8,
+   "errors": 8,
+   "median_ms": 81
+  },
+  "parallel": {
+   "calls": 8,
+   "results": 0,
+   "zero_result_calls": 8,
+   "errors": 8,
+   "median_ms": 82
+  },
+  "keenable": {
+   "calls": 8,
+   "results": 0,
+   "zero_result_calls": 8,
+   "errors": 8,
+   "median_ms": 80
+  },
+  "tavily": {
+   "calls": 8,
+   "results": 0,
+   "zero_result_calls": 8,
+   "errors": 8,
+   "median_ms": 83
+  },
+  "firecrawl": {
+   "calls": 8,
+   "results": 0,
+   "zero_result_calls": 8,
+   "errors": 8,
+   "median_ms": 80
+  },
+  "donsetch": {
+   "calls": 16,
+   "results": 186,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 18
+  }
+ }
+}

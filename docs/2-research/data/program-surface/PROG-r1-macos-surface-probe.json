@@ -1,0 +1,157 @@
+{
+ "host": {
+  "sw_vers": "ProductName:\t\tmacOS\nProductVersion:\t\t27.3.1\nBuildVersion:\t\t26C91",
+  "uname": "Darwin server.monads.io 27.3.0 Darwin Kernel Version 27.3.0: Sat Nov 14 16:55:23 PST 2026; root:xnu-13432.61.2~6/RELEASE_ARM64_T8103 arm64",
+  "loadavg": [
+   1.74951171875,
+   1.62060546875,
+   1.47119140625
+  ],
+  "mounted_root": "/dev/disk3s3s1 on / (apfs, sealed, local, read-only, journaled)",
+  "csrutil": "System Integrity Protection status: enabled."
+ },
+ "dirs": {
+  "/bin": {
+   "exists": true,
+   "counts": {
+    "exec": 37,
+    "exec_fat-or-class": 37,
+    "hardlinked": 6
+   },
+   "n_names": 37
+  },
+  "/usr/bin": {
+   "exists": true,
+   "counts": {
+    "exec": 893,
+    "exec_fat-or-class": 673,
+    "hardlinked": 334,
+    "exec_script": 261,
+    "symlink": 42,
+    "exec_unreadable": 1
+   },
+   "n_names": 935
+  },
+  "/sbin": {
+   "exists": true,
+   "counts": {
+    "symlink": 22,
+    "exec_fat-or-class": 71,
+    "exec": 50,
+    "hardlinked": 12,
+    "exec_script": 1
+   },
+   "n_names": 72
+  },
+  "/usr/sbin": {
+   "exists": true,
+   "counts": {
+    "exec": 194,
+    "exec_fat-or-class": 197,
+    "exec_script": 23,
+    "hardlinked": 5,
+    "dir": 2,
+    "exec_unreadable": 2,
+    "symlink": 28,
+    "non_exec_file": 2,
+    "broken_symlink": 1
+   },
+   "n_names": 222
+  },
+  "/usr/libexec": {
+   "exists": true,
+   "counts": {
+    "exec": 397,
+    "exec_fat-or-class": 383,
+    "dir": 39,
+    "hardlinked": 3,
+    "exec_script": 12,
+    "exec_macho": 2,
+    "symlink": 1,
+    "exec_unreadable": 1
+   },
+   "n_names": 398
+  },
+  "/System/Cryptexes/App/usr/bin": {
+   "exists": true,
+   "counts": {
+    "exec": 1,
+    "exec_fat-or-class": 1
+   },
+   "n_names": 1
+  },
+  "/System/Cryptexes/App/usr/sbin": {
+   "exists": false
+  },
+  "/System/Cryptexes/OS/usr/bin": {
+   "exists": false
+  },
+  "/opt/homebrew/bin": {
+   "exists": true,
+   "counts": {
+    "symlink": 884,
+    "exec_macho": 611,
+    "exec_script": 269,
+    "exec": 2,
+    "exec_fat-or-class": 6
+   },
+   "n_names": 886
+  },
+  "/opt/homebrew/sbin": {
+   "exists": true,
+   "counts": {},
+   "n_names": 0
+  },
+  "/usr/local/bin": {
+   "exists": true,
+   "counts": {
+    "symlink": 3,
+    "exec_fat-or-class": 3
+   },
+   "n_names": 3
+  },
+  "/usr/local/sbin": {
+   "exists": true,
+   "counts": {},
+   "n_names": 0
+  }
+ },
+ "unique_basenames_std4": 1266,
+ "unique_basenames_std5_with_libexec": 1661,
+ "overlap_homebrew_std4": 16,
+ "unique_homebrew_plus_std4": 2136,
+ "cryptex_and_system": {
+  "cryptex_dir_listing": "/System/Cryptexes/App\n/System/Cryptexes/ExclaveOS\n/System/Cryptexes/OS\n/System/Cryptexes/Rosetta",
+  "cryptex_app_usr_bin_count": "1",
+  "cryptex_app_usr_sbin_count": "0",
+  "cryptex_os_usr_bin_count": "0",
+  "dsc_dirs": "total 5003512\ndrwxr-xr-x  86 root  wheel        2752 Dec 19 00:37 .\ndrwxr-xr-x   7 root  wheel         224 Dec 19 00:37 ..\n-rwxr-xr-x   1 root  admin      753664 Dec 19 00:37 dyld_shared_cache_arm64e\n-rwxr-xr-x   1 root  admin   130711552 Dec 19 00:37 dyld_shared_cache_arm64e.01\n-rwxr-xr-x   1 root  admin      229376 Dec 19 00:37 dyld_shared_cache_arm64e.02\n-rwxr-xr-x   1 root  admin   131268608 Dec 19 00:37 dyld_shared_cache_arm64e.03\n-rwxr-xr-x   1 root  admin      245760 Dec 19 00:37 dyld_shared_cache_arm64e.04\n-rwxr-xr-x   1 root  admin   131301376 Dec 19 00:37 dyld_shared_cache_arm64e.05\n-rwxr-xr-x   1 root  admin      245760 Dec 19 00:37 dyld_shared_cache_arm64e.06\n-rwxr-xr-x   1 root  admin   130809856 Dec 19 00:37 dyld_shared_cache_arm64e.07\n-rwxr-xr-x   1 root  admin      278528 Dec 19 00:37 dyld_shared_cache_arm64e.08\n-rwxr-xr-x   1 root  admin   131022848 Dec 19 00:37 dyld_shared_cache_arm64e.09\n-rwxr-xr-x   1 root  admin      229376 Dec 19 00:37 dyld_shared_cache_arm64e.10\n-rwxr-xr-x   1 root  admin   131973120 Dec 19 00:37 dyld_shared_cache_arm64e.11\n-rwxr-xr-x   1 root  admin      245760 Dec 19 00:37 dyld_shared_cache_arm64e.12\n-rwxr-xr-x   1 root  admin   131252224 Dec 19 00:37 dyld_shared_cache_arm64e.13\n-rwxr-xr-x   1 root  admin      360448 Dec 19 00:37 dyld_shared_cache_arm64e.14\n-rwxr-xr-x   1 root  admin   131301376 Dec 19 00:37 dyld_shared_cache_arm64e.15\n-rwxr-xr-x   1 root  admin      212992 Dec 19 00:37 dyld_shared_cache_arm64e.16",
+  "dsc_files": "-rwxr-xr-x  1 root  admin  220299264 Dec 19 00:37 /System/Volumes/Preboot/Cryptexes/OS/System/Library/dyld/dyld_shared_cache_arm64e.25.dylddata\n-rwxr-xr-x  1 root  admin  205570048 Dec 19 00:37 /System/Volumes/Preboot/Cryptexes/OS/System/Library/dyld/dyld_shared_cache_arm64e.54.dylddata\n-rwxr-xr-x  1 root  admin  176521216 Dec 19 00:37 /System/Volumes/Preboot/Cryptexes/OS/System/Library/dyld/dyld_shared_cache_arm64e.79.dylddata",
+  "dsc_arch": "dyld_shared_cache_arm64e\ndyld_shared_cache_arm64e.01\ndyld_shared_cache_arm64e.02\ndyld_shared_cache_arm64e.03\ndyld_shared_cache_arm64e.04\ndyld_shared_cache_arm64e.05\ndyld_shared_cache_arm64e.06\ndyld_shared_cache_arm64e.07\ndyld_shared_cache_arm64e.08\ndyld_shared_cache_arm64e.09\ndyld_shared_cache_arm64e.10\ndyld_shared_cache_arm64e.11\ndyld_shared_cache_arm64e.12\ndyld_shared_cache_arm64e.13\ndyld_shared_cache_arm64e.14\ndyld_shared_cache_arm64e.15\ndyld_shared_cache_arm64e.16\ndyld_shared_cache_arm64e.17\ndyld_shared_cache_arm64e.18\ndyld_shared_cache_arm64e.19\ndyld_shared_cache_arm64e.20\ndyld_shared_cache_arm64e.21\ndyld_shared_cache_arm64e.22\ndyld_shared_cache_arm64e.23\ndyld_shared_cache_arm64e.24\ndyld_shared_cache_arm64e.25.dylddata\ndyld_shared_cache_arm64e.26.dyldreadonly\ndyld_shared_cache_arm64e.27\ndyld_shared_cache_arm64e.28\ndyld_shared_cache_arm64e.29\ndyld_shared_cache_arm64e.30\ndyld_shared_cache_arm64e.31\ndyld_shared_cache_arm64e.32\ndyld_shared_cache_arm64e.33\ndyld_shared_cache_arm64e.34\ndyld_shared_cache_arm64e.35\ndyld_shared_cache_arm64e.36\ndyld_shared_cache_arm64e.37\ndyld_shared_cache_arm64e.38\ndyld_shared_cache_arm64e.39\ndyld_shared_cache_arm64e.40\ndyld_shared_cache_arm64e.41\ndyld_shared_cache_arm64e.42\ndyld_shared_cache_arm64e.43\ndyld_shared_cache_arm64e.44\ndyld_shared_cache_arm64e.45\ndyld_shared_cache_arm64e.46\ndyld_shared_cache_arm64e.47\ndyld_shared_cache_arm64e.48\ndyld_shared_cache_arm64e.49\ndyld_shared_cache_arm64e.50\ndyld_shared_cache_arm64e.51\ndyld_shared_cache_arm64e.52\ndyld_shared_cache_arm64e.53\ndyld_shared_cache_arm64e.54.dylddata\ndyld_shared_cache_arm64e.55.dyldreadonly\ndyld_shared_cache_arm64e.56\ndyld_shared_cache_arm64e.57\ndyld_shared_cache_arm64e.58\ndyld_shared_cache_arm64e.59\ndyld_shared_cache_arm64e.60\ndyld_shared_cache_arm64e.61\ndyld_shared_cache_arm64e.62\ndyld_shared_cache_arm64e.63\ndyld_shared_cache_arm64e.64\ndyld_shared_cache_arm64e.65\ndyld_shared_cache_arm64e.66\ndyld_shared_cache_arm64e.67\ndyld_shared_cache_arm64e.68\ndyld_shared_cache_arm64e.69\ndyld_shared_cache_arm64e.70\ndyld_shared_cache_arm64e.71\ndyld_shared_cache_arm64e.72\ndyld_shared_cache_arm64e.73\ndyld_shared_cache_arm64e.74\ndyld_shared_cache_arm64e.75\ndyld_shared_cache_arm64e.76\ndyld_shared_cache_arm64e.77\ndyld_shared_cache_arm64e.78\ndyld_shared_cache_arm64e.79.dylddata\ndyld_shared_cache_arm64e.80.dyldreadonly\ndyld_shared_cache_arm64e.81.dyldlinkedit\ndyld_shared_cache_arm64e.atlas\ndyld_shared_cache_arm64e.map",
+  "dyld_shared_cache_sys": "",
+  "system_applications_count": "48",
+  "system_applications_util_count": "18",
+  "system_applications_macos_bins": "53",
+  "system_library_frameworks_count": "342",
+  "system_library_privateframeworks_count": "2513",
+  "system_library_commandlinetools": "Info.plist\nairportd.sb\nversion.plist"
+ },
+ "applications_user": "35",
+ "seal": {
+  "root_snapshot": "Volume Name:               disk\n   File System Personality:   APFS\n   Media Read-Only:           Yes\n   Volume Read-Only:          Yes (read-only mount flag set)\n   This disk is an APFS Volume Snapshot.  APFS Information:\n   APFS Snapshot Name:        com.apple.os.update-8F5F23438AAACA085F1B8EA85966E0C1F81EE65DE44158D7F16C05D873CC9CCC\n   APFS Snapshot UUID:        2384BCCB-5291-4C5C-8F25-AB86CBE5B705\n   APFS Snapshots are defined upon this APFS Volume.  Snapshot list:\n   Snapshot UUID:             2384BCCB-5291-4C5C-8F25-AB86CBE5B705",
+  "sip": "System Integrity Protection status: enabled.",
+  "sealed": "/dev/disk3s3"
+ },
+ "tooling": {
+  "file": "/usr/bin/file",
+  "lipo": "/usr/bin/lipo",
+  "otool": "/usr/bin/otool",
+  "codesign": "/usr/bin/codesign",
+  "pkgutil": "/usr/sbin/pkgutil",
+  "brew": "/opt/homebrew/bin/brew",
+  "port": "",
+  "nix": "/nix/var/nix/profiles/default/bin/nix",
+  "nix_store": "26482",
+  "xcode_select": "/Applications/Xcode.app/Contents/Developer"
+ }
+}

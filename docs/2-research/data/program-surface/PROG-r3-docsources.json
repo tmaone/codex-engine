@@ -1,0 +1,193 @@
+{
+ "man_sections": {
+  "man1": {
+   "files": 1180,
+   "gz": 4
+  },
+  "man4": {
+   "files": 49,
+   "gz": 0
+  },
+  "man5": {
+   "files": 196,
+   "gz": 0
+  },
+  "man6": {
+   "files": 1,
+   "gz": 0
+  },
+  "man7": {
+   "files": 46,
+   "gz": 0
+  },
+  "man8": {
+   "files": 853,
+   "gz": 0
+  },
+  "man9": {
+   "files": 27,
+   "gz": 0
+  },
+  "mann": {
+   "files": 659,
+   "gz": 0
+  }
+ },
+ "man_total_files": 3011,
+ "man_total_gz": 4,
+ "man_unique_names": 2987,
+ "programs": {
+  "count": 1265,
+  "with_man_by_basename": 1018
+ },
+ "man_only_no_program": 1969,
+ "programs_with_man_per_section": {
+  "man1": 754,
+  "man7": 2,
+  "man8": 264,
+  "man4": 4,
+  "man5": 10,
+  "man6": 1
+ },
+ "trees": {
+  "/usr/share/doc": 283,
+  "/usr/share/help": null,
+  "/usr/share/info": null,
+  "/usr/share/doc/HTML": null,
+  "/usr/share/bash-completion": null,
+  "/usr/share/bash-completion/completions": null,
+  "/usr/share/zsh": 1310,
+  "/usr/share/zsh/site-functions": 0,
+  "/usr/share/fish": null,
+  "/usr/share/fish/completions": null,
+  "/opt/homebrew/share/doc": 0,
+  "/opt/homebrew/share/man": 13441,
+  "/opt/homebrew/completions": 5,
+  "/opt/homebrew/share/zsh": 53,
+  "/usr/local/share/man": 1,
+  "/usr/local/share/doc": null,
+  "/usr/share/gtk-doc": null,
+  "/Applications/Xcode.app/Contents/Developer/usr/share/man": 251,
+  "/Library/Developer/CommandLineTools/SDKs": 74119
+ },
+ "trees_exist": {
+  "/usr/share/doc": true,
+  "/usr/share/help": false,
+  "/usr/share/info": false,
+  "/usr/share/doc/HTML": false,
+  "/usr/share/bash-completion": false,
+  "/usr/share/bash-completion/completions": false,
+  "/usr/share/zsh": true,
+  "/usr/share/zsh/site-functions": true,
+  "/usr/share/fish": false,
+  "/usr/share/fish/completions": false,
+  "/opt/homebrew/share/doc": true,
+  "/opt/homebrew/share/man": true,
+  "/opt/homebrew/completions": true,
+  "/opt/homebrew/share/zsh": true,
+  "/usr/local/share/man": true,
+  "/usr/local/share/doc": false,
+  "/usr/share/gtk-doc": false,
+  "/Applications/Xcode.app/Contents/Developer/usr/share/man": true,
+  "/Library/Developer/CommandLineTools/SDKs": true
+ },
+ "share_doc_exts": {
+  ".html": 198,
+  "(none)": 56,
+  ".png": 12,
+  ".pdf": 7,
+  ".gif": 5,
+  ".jpg": 2,
+  ".css": 2,
+  ".txt": 1
+ },
+ "share_doc_sample": [
+  "bash/article.pdf",
+  "bash/bash.html",
+  "bash/bash.pdf",
+  "bash/bashbug.pdf",
+  "bash/bashref.html",
+  "bash/bashref.pdf",
+  "bash/builtins.pdf",
+  "bash/rbash.pdf",
+  "bash/rose94.pdf",
+  "cups/apple-touch-icon.png",
+  "cups/cups-printable.css",
+  "cups/cups.css",
+  "cups/help/accounting.html",
+  "cups/help/admin.html",
+  "cups/help/api-admin.html",
+  "cups/help/api-filter.html",
+  "cups/help/api-ppd.html",
+  "cups/help/api-raster.html",
+  "cups/help/cgi.html",
+  "cups/help/cupspm.html",
+  "cups/help/encryption.html",
+  "cups/help/firewalls.html",
+  "cups/help/glossary.html",
+  "cups/help/kerberos.html",
+  "cups/help/license.html",
+  "cups/help/man-backend.html",
+  "cups/help/man-cancel.html",
+  "cups/help/man-classes.conf.html",
+  "cups/help/man-client.conf.html",
+  "cups/help/man-cups-config.html",
+  "cups/help/man-cups-files.conf.html",
+  "cups/help/man-cups-lpd.html",
+  "cups/help/man-cups-snmp.html",
+  "cups/help/man-cups.html",
+  "cups/help/man-cupsaccept.html",
+  "cups/help/man-cupsd-helper.html",
+  "cups/help/man-cupsd-logs.html",
+  "cups/help/man-cupsd.conf.html",
+  "cups/help/man-cupsd.html",
+  "cups/help/man-cupsenable.html"
+ ],
+ "apropos_entries": 16108,
+ "mandoc_db": "ls: /usr/share/man/mandoc.db: No such file or directory\nls: /var/db/man.d/bundle: No such file or directory\n/bin/sh: mandoc_mandocdb: command not found",
+ "brew_formula_count": 309,
+ "brew_desc_sample": "{\"n\": 60, \"with_desc\": 60, \"desc_lens\": [20, 58, 27, 57, 54, 34, 34, 53, 46, 60, 56, 68, 24, 28, 71, 56, 56, 44, 60, 28, 39, 63, 43, 32, 33, 58, 47, 19, 58, 32, 47, 44, 75, 22, 70, 56, 41, 44, 25, 47, 61, 63, 46, 46, 88, 20, 52, 63, 36, 58, 39, 60, 39, 62, 58, 37, 31, 50, 34, 63], \"with_caveats\": 10}",
+ "tools": {
+  "perldoc": "/usr/bin/perldoc",
+  "ri": "/usr/bin/ri",
+  "pydoc3": "/Users/mds/.hermes/tools/python-3.14.9+20261021-darwin-arm64/bin/pydoc3",
+  "pydoc": null,
+  "gem": "/usr/bin/gem",
+  "go": "/opt/homebrew/bin/go",
+  "cargo": "/opt/homebrew/bin/cargo",
+  "rustdoc": "/opt/homebrew/bin/rustdoc",
+  "javadoc": "/usr/bin/javadoc",
+  "manpath": "/usr/bin/manpath",
+  "info": null,
+  "mandoc": "/usr/bin/mandoc",
+  "apropos": "/usr/bin/apropos",
+  "whatis": "/usr/bin/whatis",
+  "col": "/usr/bin/col",
+  "groff": null,
+  "nroff": null,
+  "tbl": null,
+  "eqn": null
+ },
+ "perldoc_probe": "/System/Library/Perl/5.34/strict.pm\n---\n/System/Library/Perl/5.34/File/Path.pm\n---\n/System/Library/Frameworks/Ruby.framework/Versions/2.6/usr/share/ri/2.6.0/system\n/System/Library/Frameworks/Ruby.framework/Versions/2.6/usr/share/ri/2.6.0/site\n/Users/mds/.rdoc",
+ "homebrew": {
+  "bins": 886,
+  "man_unique": 13430,
+  "bins_with_man": 330,
+  "manpath_dirs": 12
+ },
+ "manpath": [
+  "/Users/mds/.hermes/installs/70aa3e4c32fc6b33/environments/c51a57d54b664edca58e8432dbd7b112/venv/share/man",
+  "/Users/mds/.hermes/tools/node-26.15.1-darwin-arm64/share/man",
+  "/Users/mds/.hermes/tools/gh-2.97.0-darwin-arm64/share/man",
+  "/Users/mds/.hermes/tools/python-3.14.9+20261021-darwin-arm64/share/man",
+  "/usr/local/share/man",
+  "/System/Cryptexes/App/usr/share/man",
+  "/usr/share/man",
+  "/opt/homebrew/share/man",
+  "/Users/mds/.local/share/man",
+  "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/share/man",
+  "/Applications/Xcode.app/Contents/Developer/usr/share/man",
+  "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/share/man"
+ ],
+ "ts": "2026-12-23T10:53:04"
+}

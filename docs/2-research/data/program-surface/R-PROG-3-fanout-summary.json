@@ -1,0 +1,77 @@
+{
+ "item": "R-PROG-3",
+ "ts": "2026-12-23T09:54:13Z",
+ "queries": 8,
+ "query_angles": {
+  "A1-forms": "command line help flag conventions --help -h -help --usage --help all variants Unix tools",
+  "A2-standards": "GNU coding standards command line interface help output usage conventions getopt_long",
+  "A3-ecosystems": "clap Rust CLI help flag usage template; Go flag package -help; Python argparse; picocli; busybox applet help",
+  "A4-docsources": "Linux documentation /usr/share/doc /usr/share/info texinfo info pages documentation tree distribution",
+  "A5-completions": "shell completion specifications bash-completion zsh fish carapace as documentation source of CLI options",
+  "A6-coverage": "study how many command line tools have man pages coverage man page completeness Unix documentation measurement",
+  "A7-detection": "CLI tools usage message printed to stderr exit code convention help output detection",
+  "A8-render": "man page locale translation roff overstrike col -b mandoc -T utf8 rendering text"
+ },
+ "donsetch_searches": 8,
+ "providers": {
+  "research": {
+   "calls": 8,
+   "results": 0,
+   "zero_result_calls": 8,
+   "errors": 8,
+   "median_ms": 124
+  },
+  "brave": {
+   "calls": 8,
+   "results": 0,
+   "zero_result_calls": 8,
+   "errors": 8,
+   "median_ms": 111
+  },
+  "exa": {
+   "calls": 8,
+   "results": 0,
+   "zero_result_calls": 8,
+   "errors": 8,
+   "median_ms": 118
+  },
+  "parallel": {
+   "calls": 8,
+   "results": 0,
+   "zero_result_calls": 8,
+   "errors": 8,
+   "median_ms": 111
+  },
+  "keenable": {
+   "calls": 8,
+   "results": 0,
+   "zero_result_calls": 8,
+   "errors": 8,
+   "median_ms": 105
+  },
+  "tavily": {
+   "calls": 8,
+   "results": 0,
+   "zero_result_calls": 8,
+   "errors": 8,
+   "median_ms": 95
+  },
+  "firecrawl": {
+   "calls": 8,
+   "results": 0,
+   "zero_result_calls": 8,
+   "errors": 8,
+   "median_ms": 93
+  },
+  "donsetch": {
+   "calls": 8,
+   "results": 79,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 1711
+  }
+ },
+ "calls": 64,
+ "unique_urls": 79,
+ "method": "research=fused web_search_plus(mode=research); providers=per-provider loops; donsetch=intent=code vertical"
+}

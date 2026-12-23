@@ -1,0 +1,123 @@
+B1-structure research 0 109 empty stdout
+B1-structure brave 0 130 empty stdout
+B1-structure exa 0 132 empty stdout
+B1-structure parallel 0 146 empty stdout
+B1-structure keenable 0 140 empty stdout
+B1-structure tavily 0 135 empty stdout
+B1-structure firecrawl 0 138 empty stdout
+B1-structure donsetch code 12 2107 
+B2-mandoc research 0 104 empty stdout
+B2-mandoc brave 0 121 empty stdout
+B2-mandoc exa 0 121 empty stdout
+B2-mandoc parallel 0 147 empty stdout
+B2-mandoc keenable 0 151 empty stdout
+B2-mandoc tavily 0 117 empty stdout
+B2-mandoc firecrawl 0 135 empty stdout
+B2-mandoc donsetch code 2 1978 
+B3-priorart research 0 157 empty stdout
+B3-priorart brave 0 255 empty stdout
+B3-priorart exa 0 200 empty stdout
+B3-priorart parallel 0 124 empty stdout
+B3-priorart keenable 0 96 empty stdout
+B3-priorart tavily 0 106 empty stdout
+B3-priorart firecrawl 0 97 empty stdout
+B3-priorart donsetch code 12 1901 
+B4-render research 0 144 empty stdout
+B4-render brave 0 95 empty stdout
+B4-render exa 0 84 empty stdout
+B4-render parallel 0 84 empty stdout
+B4-render keenable 0 90 empty stdout
+B4-render tavily 0 175 empty stdout
+B4-render firecrawl 0 158 empty stdout
+B4-render donsetch code 12 2038 
+B5-helpparse research 0 123 empty stdout
+B5-helpparse brave 0 93 empty stdout
+B5-helpparse exa 0 103 empty stdout
+B5-helpparse parallel 0 128 empty stdout
+B5-helpparse keenable 0 120 empty stdout
+B5-helpparse tavily 0 110 empty stdout
+B5-helpparse firecrawl 0 99 empty stdout
+B5-helpparse donsetch code 10 1820 
+B6-failures research 0 81 empty stdout
+B6-failures brave 0 83 empty stdout
+B6-failures exa 0 96 empty stdout
+B6-failures parallel 0 86 empty stdout
+B6-failures keenable 0 85 empty stdout
+B6-failures tavily 0 86 empty stdout
+B6-failures firecrawl 0 94 empty stdout
+B6-failures donsetch code 12 1629 
+B7-docbook research 0 120 empty stdout
+B7-docbook brave 0 98 empty stdout
+B7-docbook exa 0 103 empty stdout
+B7-docbook parallel 0 115 empty stdout
+B7-docbook keenable 0 95 empty stdout
+B7-docbook tavily 0 123 empty stdout
+B7-docbook firecrawl 0 113 empty stdout
+B7-docbook donsetch code 12 1685 
+B8-llm research 0 183 empty stdout
+B8-llm brave 0 128 empty stdout
+B8-llm exa 0 106 empty stdout
+B8-llm parallel 0 137 empty stdout
+B8-llm keenable 0 111 empty stdout
+B8-llm tavily 0 123 empty stdout
+B8-llm firecrawl 0 106 empty stdout
+B8-llm donsetch code 12 1906 
+{
+ "research": {
+  "calls": 8,
+  "results": 0,
+  "zero_result_calls": 8,
+  "errors": 8,
+  "median_ms": 121
+ },
+ "brave": {
+  "calls": 8,
+  "results": 0,
+  "zero_result_calls": 8,
+  "errors": 8,
+  "median_ms": 109
+ },
+ "exa": {
+  "calls": 8,
+  "results": 0,
+  "zero_result_calls": 8,
+  "errors": 8,
+  "median_ms": 104
+ },
+ "parallel": {
+  "calls": 8,
+  "results": 0,
+  "zero_result_calls": 8,
+  "errors": 8,
+  "median_ms": 126
+ },
+ "keenable": {
+  "calls": 8,
+  "results": 0,
+  "zero_result_calls": 8,
+  "errors": 8,
+  "median_ms": 103
+ },
+ "tavily": {
+  "calls": 8,
+  "results": 0,
+  "zero_result_calls": 8,
+  "errors": 8,
+  "median_ms": 120
+ },
+ "firecrawl": {
+  "calls": 8,
+  "results": 0,
+  "zero_result_calls": 8,
+  "errors": 8,
+  "median_ms": 109
+ },
+ "donsetch": {
+  "calls": 8,
+  "results": 84,
+  "zero_result_calls": 0,
+  "errors": 0,
+  "median_ms": 1903
+ }
+}
+calls 64 unique_urls 82

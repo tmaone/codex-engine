@@ -691,3 +691,30 @@ D1, D3, D4, D6, D7, D8, D10, D11, D12, D14, D15, D16, D17, D18, D19, D20: status
 | NFR71 | Grammar sampler tax +2.3–+5.3 ms/token at 600 rules / 248k vocabulary | new |
 | NFR72 | `resident_mb` = `ri_resident_size`/`smaps_rollup`, never `phys_footprint` | new |
 | NFR73 | Adapter footprint 2.36 GB RSS / 7.07 GB footprint during training (0.8B, r16, 28.9 MB) | new |
+
+## Round 17 additions (v3.1 — program surface; `21-codex-engine-program-surface-research.md`, `codex-engine-spec-v3.1.md` §32, Annex P)
+
+| Id | Statement | Status |
+|---|---|---|
+| D147 | The program surface is a first-class part of the graph: every program in the standard directories and package prefixes is a `bin.<name>` node with a `ProgramSpec` | agreed |
+| D148 | Documentation = all forms: man (all sections), info, `/usr/share/doc`, `/usr/share/help`, completions, package metadata, `whatis`/`apropos`, language docs, and every help form (`--help`, `-h`, `-help`, `-?`, `--usage`, `-H`, `help`, `h`, `?`, `usage`, `help <subcommand>`, `--manual`); a form counts by its result (output shape, exit status) | agreed |
+| D149 | Deterministic parse first (mdoc, `mandoc -T tree`, completions, usage line); LLM only for prose; every name validated against the source; values never from the model | agreed |
+| D150 | Harvest = one-off resumable background job; per-OS datasets (macOS arm64; Debian/Ubuntu; Fedora/RHEL; Arch or Alpine) measure which local model (0.8B/2B/4B) is adequate; model choice recorded per host | agreed |
+| D151 | Origin attributed with evidence and confidence (`receipt / database / manifest / inferred`) | agreed |
+| D152 | Harvest safety: static docs first; help probing under timeout, closed stdin, minimal env, scratch cwd, sandbox; deny list never invoked; documentation is untrusted input | agreed |
+| R253 | Enumerate the surface (standard dirs + prefixes, dedupe by inode, classify kind, resolved path, symlink chain) | new |
+| R254 | Attribute origin, version, date, source with confidence; inferred where unknown | new |
+| R255 | Collect documentation from every form; record path, hash, time; `documentation: none` + `system-internal` flag | new |
+| R256 | `ProgramSpec` per program with the field groups of §32.4 and per-field source/confidence | new |
+| R257 | Arguments: arity (nullary/1/n), kind taxonomy, acceptance, default, repeatable, required, effect | new |
+| R258 | Subcommand trees to a bounded depth, each a `ProgramSpec`; `unknown` rather than guess | new |
+| R259 | Harvest job: enumerate → attribute → collect → parse → extract → consolidate, resumable, cost recorded | new |
+| R260 | Per-OS/arch dataset snapshots as the model-measurement baseline | new |
+| R261 | Measure 0.8B/2B/4B(+) on the dataset; record the chosen model per host | new |
+| R262 | Validate every LLM-extracted name against the source; drop what does not appear | new |
+| R263 | Incremental refresh on version or documentation-hash change; keep the previous spec | new |
+| NFR74 | Full-surface harvest fits a one-off background budget (hours at 0.8B on M1), pausable, resumable | new |
+| NFR75 | Help-form detection is exit-status aware (usage error ≠ help) | new |
+| NFR76 | The no-LLM path yields a usable partial spec; the LLM only raises coverage | new |
+| NFR77 | Harvested record per program stays small (a few KB) | new |
+| NFR78 | No harvest step needs the network | new |

@@ -1,0 +1,11 @@
+[
+ ["A1-help-runs-binary", "malware --help option executes code vulnerability command line tool untrusted binary"],
+ ["A2-macos-sandbox-exec", "sandbox-exec deprecated macOS seatbelt sandbox_init profile untrusted process"],
+ ["A3-bubblewrap-firejail", "bubblewrap bwrap sandbox untrusted binary --ro-bind --unshare-all --die-with-parent"],
+ ["A4-seccomp-cgroups", "seccomp filter container no-new-privileges read-only rootfs drop capabilities docker run harden"],
+ ["A5-prompt-injection-manpage", "indirect prompt injection via tool output documentation LLM agent untrusted text"],
+ ["A6-ignores-help-destructive", "program ignores --help performs default destructive action CLI tool no arguments danger"],
+ ["A7-ld-preload-dyld", "LD_PRELOAD DYLD_INSERT_LIBRARIES environment variable hijack untrusted program execution"],
+ ["A8-path-hijack-cwd", "PATH hijacking current directory execution untrusted binary security"],
+ ["A9-reconcile-help-man", "man page out of date differs from --help generated usage GNU help2man staleness"]
+]

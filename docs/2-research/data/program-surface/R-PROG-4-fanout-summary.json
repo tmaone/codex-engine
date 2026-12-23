@@ -1,0 +1,77 @@
+{
+ "item": "R-PROG-4",
+ "ts": "2026-12-23T09:54:15Z",
+ "queries": 8,
+ "query_angles": {
+  "B1-structure": "man page sections NAME SYNOPSIS DESCRIPTION OPTIONS ENVIRONMENT FILES EXIT STATUS EXAMPLES SEE ALSO conventions",
+  "B2-mandoc": "mandoc -T tree AST mdoc macros .Fl .Ar .Op man page parser syntax tree",
+  "B3-priorart": "man page to JSON converter parser tldr explainshell help2man docopt argbash existing tools",
+  "B4-render": "groff man-db rendering pipeline roff tbl preprocessor overstrike nroff utf8 output",
+  "B5-helpparse": "parse --help output into structured option list argparse click introspection usage string extraction",
+  "B6-failures": "man page parsing challenges macros tables nested lists unicode line wrapping false options limitations",
+  "B7-docbook": "DocBook refentry texinfo info page conversion to man page generator help2man sphinx-click",
+  "B8-llm": "LLM extract command line tool specification options arguments from documentation man page help text"
+ },
+ "donsetch_searches": 8,
+ "providers": {
+  "research": {
+   "calls": 8,
+   "results": 0,
+   "zero_result_calls": 8,
+   "errors": 8,
+   "median_ms": 121
+  },
+  "brave": {
+   "calls": 8,
+   "results": 0,
+   "zero_result_calls": 8,
+   "errors": 8,
+   "median_ms": 109
+  },
+  "exa": {
+   "calls": 8,
+   "results": 0,
+   "zero_result_calls": 8,
+   "errors": 8,
+   "median_ms": 104
+  },
+  "parallel": {
+   "calls": 8,
+   "results": 0,
+   "zero_result_calls": 8,
+   "errors": 8,
+   "median_ms": 126
+  },
+  "keenable": {
+   "calls": 8,
+   "results": 0,
+   "zero_result_calls": 8,
+   "errors": 8,
+   "median_ms": 103
+  },
+  "tavily": {
+   "calls": 8,
+   "results": 0,
+   "zero_result_calls": 8,
+   "errors": 8,
+   "median_ms": 120
+  },
+  "firecrawl": {
+   "calls": 8,
+   "results": 0,
+   "zero_result_calls": 8,
+   "errors": 8,
+   "median_ms": 109
+  },
+  "donsetch": {
+   "calls": 8,
+   "results": 84,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 1903
+  }
+ },
+ "calls": 64,
+ "unique_urls": 82,
+ "method": "research=fused web_search_plus(mode=research); providers=per-provider loops; donsetch=intent=code vertical"
+}

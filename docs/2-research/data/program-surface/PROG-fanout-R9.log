@@ -1,0 +1,135 @@
+B1 research 0 79 empty stdout
+B1 brave 0 79 empty stdout
+B1 exa 0 81 empty stdout
+B1 parallel 0 86 empty stdout
+B1 keenable 0 108 empty stdout
+B1 tavily 0 162 empty stdout
+B1 firecrawl 0 160 empty stdout
+B1 donsetch paper 11 2014 
+B1 donsetch code 11 1187 
+B2 research 0 100 empty stdout
+B2 brave 0 80 empty stdout
+B2 exa 0 80 empty stdout
+B2 parallel 0 79 empty stdout
+B2 keenable 0 78 empty stdout
+B2 tavily 0 78 empty stdout
+B2 firecrawl 0 83 empty stdout
+B2 donsetch paper 12 2061 
+B2 donsetch code 12 1595 
+B3 research 0 79 empty stdout
+B3 brave 0 76 empty stdout
+B3 exa 0 77 empty stdout
+B3 parallel 0 78 empty stdout
+B3 keenable 0 79 empty stdout
+B3 tavily 0 81 empty stdout
+B3 firecrawl 0 84 empty stdout
+B3 donsetch paper 12 1935 
+B3 donsetch code 12 1012 
+B4 research 0 82 empty stdout
+B4 brave 0 82 empty stdout
+B4 exa 0 90 empty stdout
+B4 parallel 0 117 empty stdout
+B4 keenable 0 93 empty stdout
+B4 tavily 0 93 empty stdout
+B4 firecrawl 0 131 empty stdout
+B4 donsetch paper 12 1927 
+B4 donsetch code 12 1074 
+B5 research 0 84 empty stdout
+B5 brave 0 82 empty stdout
+B5 exa 0 78 empty stdout
+B5 parallel 0 77 empty stdout
+B5 keenable 0 78 empty stdout
+B5 tavily 0 83 empty stdout
+B5 firecrawl 0 83 empty stdout
+B5 donsetch paper 12 1576 
+B5 donsetch code 12 1303 
+B6 research 0 111 empty stdout
+B6 brave 0 86 empty stdout
+B6 exa 0 88 empty stdout
+B6 parallel 0 89 empty stdout
+B6 keenable 0 96 empty stdout
+B6 tavily 0 119 empty stdout
+B6 firecrawl 0 111 empty stdout
+B6 donsetch paper 12 2270 
+B6 donsetch code 12 1030 
+B7 research 0 130 empty stdout
+B7 brave 0 125 empty stdout
+B7 exa 0 127 empty stdout
+B7 parallel 0 120 empty stdout
+B7 keenable 0 115 empty stdout
+B7 tavily 0 145 empty stdout
+B7 firecrawl 0 98 empty stdout
+B7 donsetch paper 10 1964 
+B7 donsetch code 10 1255 
+B8 research 0 88 empty stdout
+B8 brave 0 86 empty stdout
+B8 exa 0 86 empty stdout
+B8 parallel 0 104 empty stdout
+B8 keenable 0 120 empty stdout
+B8 tavily 0 120 empty stdout
+B8 firecrawl 0 118 empty stdout
+B8 donsetch paper 12 2106 
+B8 donsetch code 12 1211 
+{
+ "calls": 72,
+ "results_total": 186,
+ "unique_urls": 91,
+ "providers": {
+  "research": {
+   "calls": 8,
+   "results": 0,
+   "zero_result_calls": 8,
+   "errors": 8,
+   "median_ms": 86
+  },
+  "brave": {
+   "calls": 8,
+   "results": 0,
+   "zero_result_calls": 8,
+   "errors": 8,
+   "median_ms": 82
+  },
+  "exa": {
+   "calls": 8,
+   "results": 0,
+   "zero_result_calls": 8,
+   "errors": 8,
+   "median_ms": 83
+  },
+  "parallel": {
+   "calls": 8,
+   "results": 0,
+   "zero_result_calls": 8,
+   "errors": 8,
+   "median_ms": 87
+  },
+  "keenable": {
+   "calls": 8,
+   "results": 0,
+   "zero_result_calls": 8,
+   "errors": 8,
+   "median_ms": 94
+  },
+  "tavily": {
+   "calls": 8,
+   "results": 0,
+   "zero_result_calls": 8,
+   "errors": 8,
+   "median_ms": 106
+  },
+  "firecrawl": {
+   "calls": 8,
+   "results": 0,
+   "zero_result_calls": 8,
+   "errors": 8,
+   "median_ms": 104
+  },
+  "donsetch": {
+   "calls": 16,
+   "results": 186,
+   "zero_result_calls": 0,
+   "errors": 0,
+   "median_ms": 1585
+  }
+ }
+}

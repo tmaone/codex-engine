@@ -1,0 +1,123 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "name",
+  "summary",
+  "usage",
+  "args",
+  "options",
+  "env",
+  "files",
+  "subcommands"
+ ],
+ "properties": {
+  "name": {
+   "type": "string"
+  },
+  "summary": {
+   "type": "string"
+  },
+  "usage": {
+   "type": "string"
+  },
+  "args": {
+   "type": "array",
+   "maxItems": 6,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "name",
+     "arity",
+     "kind"
+    ],
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "arity": {
+      "enum": [
+       "0",
+       "1",
+       "n"
+      ]
+     },
+     "kind": {
+      "enum": [
+       "path",
+       "file",
+       "dir",
+       "url",
+       "device",
+       "pattern",
+       "enum",
+       "number",
+       "duration",
+       "config",
+       "other"
+      ]
+     }
+    }
+   }
+  },
+  "options": {
+   "type": "array",
+   "maxItems": 60,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "name",
+     "arg",
+     "kind"
+    ],
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "arg": {
+      "type": "boolean"
+     },
+     "kind": {
+      "enum": [
+       "path",
+       "file",
+       "dir",
+       "url",
+       "device",
+       "pattern",
+       "enum",
+       "number",
+       "duration",
+       "config",
+       "other",
+       "flag"
+      ]
+     }
+    }
+   }
+  },
+  "env": {
+   "type": "array",
+   "maxItems": 20,
+   "items": {
+    "type": "string"
+   }
+  },
+  "files": {
+   "type": "array",
+   "maxItems": 20,
+   "items": {
+    "type": "string"
+   }
+  },
+  "subcommands": {
+   "type": "array",
+   "maxItems": 30,
+   "items": {
+    "type": "string"
+   }
+  }
+ }
+}

@@ -1,0 +1,3369 @@
+{
+ "ts": "2026-12-23T10:52:39",
+ "host": "macOS 27.3.1 arm64",
+ "forms": [
+  "--help",
+  "-h",
+  "-help",
+  "-?",
+  "--usage",
+  "-H",
+  "help",
+  "h",
+  "?",
+  "usage",
+  "-m",
+  "--manual",
+  "--version"
+ ],
+ "programs": [
+  {
+   "name": "git",
+   "path": "/usr/bin/git",
+   "forms": {
+    "--help": {
+     "rc": 0,
+     "out_len": 2290,
+     "err_len": 0,
+     "out1": "usage: git [-v | --version] [-h | --help] [-C <path>] [-c <name>=<value>]",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "-h": {
+     "rc": 0,
+     "out_len": 2290,
+     "err_len": 0,
+     "out1": "usage: git [-v | --version] [-h | --help] [-C <path>] [-c <name>=<value>]",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "-help": {
+     "rc": 129,
+     "out_len": 0,
+     "err_len": 448,
+     "out1": "",
+     "err1": "unknown option: -help",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "-?": {
+     "rc": 129,
+     "out_len": 0,
+     "err_len": 445,
+     "out1": "",
+     "err1": "unknown option: -?",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "--usage": {
+     "rc": 129,
+     "out_len": 0,
+     "err_len": 450,
+     "out1": "",
+     "err1": "unknown option: --usage",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "-H": {
+     "rc": 129,
+     "out_len": 0,
+     "err_len": 445,
+     "out1": "",
+     "err1": "unknown option: -H",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "help": {
+     "rc": 0,
+     "out_len": 2290,
+     "err_len": 0,
+     "out1": "usage: git [-v | --version] [-h | --help] [-C <path>] [-c <name>=<value>]",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "h": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 133,
+     "out1": "",
+     "err1": "git: 'h' is not a git command. See 'git --help'.",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "?": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 100,
+     "out1": "",
+     "err1": "git: '?' is not a git command. See 'git --help'.",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "usage": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 89,
+     "out1": "",
+     "err1": "git: 'usage' is not a git command. See 'git --help'.",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "-m": {
+     "rc": 129,
+     "out_len": 0,
+     "err_len": 445,
+     "out1": "",
+     "err1": "unknown option: -m",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "--manual": {
+     "rc": 129,
+     "out_len": 0,
+     "err_len": 451,
+     "out1": "",
+     "err1": "unknown option: --manual",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "--version": {
+     "rc": 0,
+     "out_len": 35,
+     "err_len": 0,
+     "out1": "git version 2.54.0 (Apple Git-157)",
+     "err1": "",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    }
+   },
+   "sub": {
+    "arg": "commit",
+    "help_<sub>": {
+     "rc": 0,
+     "out_len": 39006,
+     "err_len": 0,
+     "out1": "GIT-COMMIT(1)                     Git Manual                     GIT-COMMIT(1)",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "<sub>_--help": {
+     "rc": 0,
+     "out_len": 39006,
+     "err_len": 0,
+     "out1": "GIT-COMMIT(1)                     Git Manual                     GIT-COMMIT(1)",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "<sub>_-h": {
+     "rc": 129,
+     "out_len": 3551,
+     "err_len": 0,
+     "out1": "usage: git commit [-a | --interactive | --patch] [-s] [-v] [-u[<mode>]] [--amend]",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    }
+   },
+   "version_first_line": "git version 2.54.0 (Apple Git-157)",
+   "verdict": {
+    "--help": "HELP",
+    "-h": "HELP",
+    "-help": "ERR",
+    "-?": "ERR",
+    "--usage": "ERR",
+    "-H": "ERR",
+    "help": "HELP",
+    "h": "ERR",
+    "?": "ERR",
+    "usage": "ERR",
+    "-m": "ERR",
+    "--manual": "ERR",
+    "--version": "no"
+   }
+  },
+  {
+   "name": "brew",
+   "path": "/opt/homebrew/bin/brew",
+   "forms": {
+    "--help": {
+     "rc": 0,
+     "out_len": 468,
+     "err_len": 0,
+     "out1": "Example usage:",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "-h": {
+     "rc": 0,
+     "out_len": 468,
+     "err_len": 0,
+     "out1": "Example usage:",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "-help": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 538,
+     "out1": "",
+     "err1": "Example usage:",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "-?": {
+     "rc": 0,
+     "out_len": 468,
+     "err_len": 0,
+     "out1": "Example usage:",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "--usage": {
+     "rc": 0,
+     "out_len": 468,
+     "err_len": 0,
+     "out1": "Example usage:",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "-H": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 516,
+     "out1": "",
+     "err1": "Example usage:",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "help": {
+     "rc": 0,
+     "out_len": 468,
+     "err_len": 0,
+     "out1": "Example usage:",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "h": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 515,
+     "out1": "",
+     "err1": "Example usage:",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "?": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 515,
+     "out1": "",
+     "err1": "Example usage:",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "usage": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 519,
+     "out1": "",
+     "err1": "Example usage:",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "-m": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 516,
+     "out1": "",
+     "err1": "Example usage:",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "--manual": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 522,
+     "out1": "",
+     "err1": "Example usage:",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "--version": {
+     "rc": 0,
+     "out_len": 16,
+     "err_len": 0,
+     "out1": "Homebrew 7.0.22",
+     "err1": "",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    }
+   },
+   "sub": {
+    "arg": "install",
+    "help_<sub>": {
+     "rc": 0,
+     "out_len": 10349,
+     "err_len": 0,
+     "out1": "Usage: brew install [options] formula|cask [...]",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "<sub>_--help": {
+     "rc": 0,
+     "out_len": 10349,
+     "err_len": 0,
+     "out1": "Usage: brew install [options] formula|cask [...]",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "<sub>_-h": {
+     "rc": 0,
+     "out_len": 10349,
+     "err_len": 0,
+     "out1": "Usage: brew install [options] formula|cask [...]",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    }
+   },
+   "version_first_line": "Homebrew 7.0.22",
+   "verdict": {
+    "--help": "HELP",
+    "-h": "HELP",
+    "-help": "ERR",
+    "-?": "HELP",
+    "--usage": "HELP",
+    "-H": "ERR",
+    "help": "HELP",
+    "h": "ERR",
+    "?": "ERR",
+    "usage": "ERR",
+    "-m": "ERR",
+    "--manual": "ERR",
+    "--version": "no"
+   }
+  },
+  {
+   "name": "docker",
+   "path": "/opt/homebrew/bin/docker",
+   "forms": {
+    "--help": {
+     "rc": 0,
+     "out_len": 4052,
+     "err_len": 0,
+     "out1": "Usage:  docker [OPTIONS] COMMAND",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "-h": {
+     "rc": 0,
+     "out_len": 4052,
+     "err_len": 50,
+     "out1": "Usage:  docker [OPTIONS] COMMAND",
+     "err1": "Flag shorthand -h has been deprecated, use --help",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "-help": {
+     "rc": 125,
+     "out_len": 0,
+     "err_len": 171,
+     "out1": "",
+     "err1": "Flag shorthand -h has been deprecated, use --help",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "-?": {
+     "rc": 125,
+     "out_len": 0,
+     "err_len": 119,
+     "out1": "",
+     "err1": "unknown shorthand flag: '?' in -?",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "--usage": {
+     "rc": 125,
+     "out_len": 0,
+     "err_len": 107,
+     "out1": "",
+     "err1": "unknown flag: --usage",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "-H": {
+     "rc": 125,
+     "out_len": 0,
+     "err_len": 119,
+     "out1": "",
+     "err1": "flag needs an argument: 'H' in -H",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "help": {
+     "rc": 0,
+     "out_len": 4052,
+     "err_len": 0,
+     "out1": "Usage:  docker [OPTIONS] COMMAND",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "h": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 76,
+     "out1": "",
+     "err1": "docker: unknown command: docker h",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "?": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 76,
+     "out1": "",
+     "err1": "docker: unknown command: docker ?",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "usage": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 80,
+     "out1": "",
+     "err1": "docker: unknown command: docker usage",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "-m": {
+     "rc": 125,
+     "out_len": 0,
+     "err_len": 119,
+     "out1": "",
+     "err1": "unknown shorthand flag: 'm' in -m",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "--manual": {
+     "rc": 125,
+     "out_len": 0,
+     "err_len": 108,
+     "out1": "",
+     "err1": "unknown flag: --manual",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "--version": {
+     "rc": 0,
+     "out_len": 41,
+     "err_len": 0,
+     "out1": "Docker version 29.10.2, build 57d3ebd50e",
+     "err1": "",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    }
+   },
+   "sub": {
+    "arg": "ps",
+    "help_<sub>": {
+     "rc": 0,
+     "out_len": 1316,
+     "err_len": 0,
+     "out1": "Usage:  docker ps [OPTIONS]",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "<sub>_--help": {
+     "rc": 0,
+     "out_len": 1316,
+     "err_len": 0,
+     "out1": "Usage:  docker ps [OPTIONS]",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "<sub>_-h": {
+     "rc": 0,
+     "out_len": 1366,
+     "err_len": 0,
+     "out1": "Flag shorthand -h has been deprecated, use --help",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    }
+   },
+   "version_first_line": "Docker version 29.10.2, build 57d3ebd50e",
+   "verdict": {
+    "--help": "HELP",
+    "-h": "HELP",
+    "-help": "ERR",
+    "-?": "ERR",
+    "--usage": "ERR",
+    "-H": "ERR",
+    "help": "HELP",
+    "h": "ERR",
+    "?": "ERR",
+    "usage": "ERR",
+    "-m": "ERR",
+    "--manual": "ERR",
+    "--version": "no"
+   }
+  },
+  {
+   "name": "cargo",
+   "path": "/opt/homebrew/bin/cargo",
+   "forms": {
+    "--help": {
+     "rc": 0,
+     "out_len": 2005,
+     "err_len": 0,
+     "out1": "Rust's package manager",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "-h": {
+     "rc": 0,
+     "out_len": 2005,
+     "err_len": 0,
+     "out1": "Rust's package manager",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "-help": {
+     "rc": 0,
+     "out_len": 2005,
+     "err_len": 0,
+     "out1": "Rust's package manager",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "-?": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 165,
+     "out1": "",
+     "err1": "error: unexpected argument '-?' found",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "--usage": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 170,
+     "out1": "",
+     "err1": "error: unexpected argument '--usage' found",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "-H": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 165,
+     "out1": "",
+     "err1": "error: unexpected argument '-H' found",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "help": {
+     "rc": 0,
+     "out_len": 2005,
+     "err_len": 0,
+     "out1": "Rust's package manager",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "h": {
+     "rc": 101,
+     "out_len": 0,
+     "err_len": 196,
+     "out1": "",
+     "err1": "error: no such command: `h`",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "?": {
+     "rc": 101,
+     "out_len": 0,
+     "err_len": 196,
+     "out1": "",
+     "err1": "error: no such command: `?`",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "usage": {
+     "rc": 101,
+     "out_len": 0,
+     "err_len": 213,
+     "out1": "",
+     "err1": "error: no such command: `usage`",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "-m": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 165,
+     "out1": "",
+     "err1": "error: unexpected argument '-m' found",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "--manual": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 171,
+     "out1": "",
+     "err1": "error: unexpected argument '--manual' found",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "--version": {
+     "rc": 0,
+     "out_len": 48,
+     "err_len": 0,
+     "out1": "cargo 1.100.1 (3acc79c0c 2026-11-05) (Homebrew)",
+     "err1": "",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    }
+   },
+   "sub": {
+    "arg": "build",
+    "help_<sub>": {
+     "rc": 0,
+     "out_len": 20314,
+     "err_len": 0,
+     "out1": "CARGO-BUILD(1)              General Commands Manual             CARGO-BUILD(1)",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "<sub>_--help": {
+     "rc": 0,
+     "out_len": 3240,
+     "err_len": 0,
+     "out1": "Compile a local package and all of its dependencies",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "<sub>_-h": {
+     "rc": 0,
+     "out_len": 3240,
+     "err_len": 0,
+     "out1": "Compile a local package and all of its dependencies",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    }
+   },
+   "version_first_line": "cargo 1.100.1 (3acc79c0c 2026-11-05) (Homebrew)",
+   "verdict": {
+    "--help": "HELP",
+    "-h": "HELP",
+    "-help": "HELP",
+    "-?": "ERR",
+    "--usage": "ERR",
+    "-H": "ERR",
+    "help": "HELP",
+    "h": "ERR",
+    "?": "ERR",
+    "usage": "ERR",
+    "-m": "ERR",
+    "--manual": "ERR",
+    "--version": "no"
+   }
+  },
+  {
+   "name": "npm",
+   "path": "/opt/homebrew/bin/npm",
+   "forms": {
+    "--help": {
+     "rc": 1,
+     "out_len": 1314,
+     "err_len": 0,
+     "out1": "npm <command>",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "-h": {
+     "rc": 1,
+     "out_len": 1314,
+     "err_len": 0,
+     "out1": "npm <command>",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "-help": {
+     "rc": 1,
+     "out_len": 1314,
+     "err_len": 87,
+     "out1": "npm <command>",
+     "err1": "npm warn -help is not a valid single-hyphen cli flag and will be removed in the future",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "-?": {
+     "rc": 1,
+     "out_len": 1314,
+     "err_len": 0,
+     "out1": "npm <command>",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "--usage": {
+     "rc": 1,
+     "out_len": 1314,
+     "err_len": 0,
+     "out1": "npm <command>",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "-H": {
+     "rc": 1,
+     "out_len": 1314,
+     "err_len": 0,
+     "out1": "npm <command>",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "help": {
+     "rc": 0,
+     "out_len": 1314,
+     "err_len": 0,
+     "out1": "npm <command>",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "h": {
+     "rc": 1,
+     "out_len": 79,
+     "err_len": 0,
+     "out1": "Unknown command: \"h\"",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "?": {
+     "rc": 1,
+     "out_len": 79,
+     "err_len": 0,
+     "out1": "Unknown command: \"?\"",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "usage": {
+     "rc": 1,
+     "out_len": 83,
+     "err_len": 0,
+     "out1": "Unknown command: \"usage\"",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "-m": {
+     "rc": 1,
+     "out_len": 1314,
+     "err_len": 0,
+     "out1": "npm <command>",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "--manual": {
+     "rc": 1,
+     "out_len": 1314,
+     "err_len": 0,
+     "out1": "npm <command>",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "--version": {
+     "rc": 0,
+     "out_len": 8,
+     "err_len": 0,
+     "out1": "11.21.3",
+     "err1": "",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    }
+   },
+   "sub": {
+    "arg": "install",
+    "help_<sub>": {
+     "rc": 0,
+     "out_len": 48916,
+     "err_len": 0,
+     "out1": "NPM-INSTALL(1)                                                  NPM-INSTALL(1)",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "<sub>_--help": {
+     "rc": 0,
+     "out_len": 4355,
+     "err_len": 0,
+     "out1": "Install a package",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "<sub>_-h": {
+     "rc": 0,
+     "out_len": 4355,
+     "err_len": 0,
+     "out1": "Install a package",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    }
+   },
+   "version_first_line": "11.21.3",
+   "verdict": {
+    "--help": "HELP",
+    "-h": "HELP",
+    "-help": "HELP",
+    "-?": "HELP",
+    "--usage": "HELP",
+    "-H": "HELP",
+    "help": "HELP",
+    "h": "ERR",
+    "?": "ERR",
+    "usage": "HELP",
+    "-m": "HELP",
+    "--manual": "HELP",
+    "--version": "no"
+   }
+  },
+  {
+   "name": "node",
+   "path": "/opt/homebrew/bin/node",
+   "forms": {
+    "--help": {
+     "rc": 0,
+     "out_len": 28258,
+     "err_len": 0,
+     "out1": "Usage: node [options] [ script.js ] [arguments]",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "-h": {
+     "rc": 0,
+     "out_len": 28258,
+     "err_len": 0,
+     "out1": "Usage: node [options] [ script.js ] [arguments]",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "-help": {
+     "rc": 0,
+     "out_len": 137738,
+     "err_len": 0,
+     "out1": "The following syntax for options is accepted (both '-' and '--' are ok):",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "-?": {
+     "rc": 9,
+     "out_len": 0,
+     "err_len": 39,
+     "out1": "",
+     "err1": "/opt/homebrew/bin/node: bad option: -?",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "--usage": {
+     "rc": 9,
+     "out_len": 0,
+     "err_len": 44,
+     "out1": "",
+     "err1": "/opt/homebrew/bin/node: bad option: --usage",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "-H": {
+     "rc": 9,
+     "out_len": 0,
+     "err_len": 39,
+     "out1": "",
+     "err1": "/opt/homebrew/bin/node: bad option: -H",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "help": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 780,
+     "out1": "",
+     "err1": "node:internal/modules/cjs/loader:1607",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "h": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 777,
+     "out1": "",
+     "err1": "node:internal/modules/cjs/loader:1607",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "?": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 777,
+     "out1": "",
+     "err1": "node:internal/modules/cjs/loader:1607",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "usage": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 781,
+     "out1": "",
+     "err1": "node:internal/modules/cjs/loader:1607",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "-m": {
+     "rc": 9,
+     "out_len": 0,
+     "err_len": 39,
+     "out1": "",
+     "err1": "/opt/homebrew/bin/node: bad option: -m",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "--manual": {
+     "rc": 9,
+     "out_len": 0,
+     "err_len": 45,
+     "out1": "",
+     "err1": "/opt/homebrew/bin/node: bad option: --manual",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "--version": {
+     "rc": 0,
+     "out_len": 9,
+     "err_len": 0,
+     "out1": "v26.15.1",
+     "err1": "",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    }
+   },
+   "sub": null,
+   "version_first_line": "v26.15.1",
+   "verdict": {
+    "--help": "HELP",
+    "-h": "HELP",
+    "-help": "HELP",
+    "-?": "ERR",
+    "--usage": "ERR",
+    "-H": "ERR",
+    "help": "ERR",
+    "h": "ERR",
+    "?": "ERR",
+    "usage": "ERR",
+    "-m": "ERR",
+    "--manual": "ERR",
+    "--version": "no"
+   }
+  },
+  {
+   "name": "python3",
+   "path": "/usr/bin/python3",
+   "forms": {
+    "--help": {
+     "rc": 0,
+     "out_len": 5828,
+     "err_len": 0,
+     "out1": "usage: /Applications/Xcode.app/Contents/Developer/usr/bin/python3 [option] ... [-c cmd | -m mod | file | -] [arg] ...",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "-h": {
+     "rc": 0,
+     "out_len": 5828,
+     "err_len": 0,
+     "out1": "usage: /Applications/Xcode.app/Contents/Developer/usr/bin/python3 [option] ... [-c cmd | -m mod | file | -] [arg] ...",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "-help": {
+     "rc": 0,
+     "out_len": 5828,
+     "err_len": 0,
+     "out1": "usage: /Applications/Xcode.app/Contents/Developer/usr/bin/python3 [option] ... [-c cmd | -m mod | file | -] [arg] ...",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "-?": {
+     "rc": 0,
+     "out_len": 5828,
+     "err_len": 0,
+     "out1": "usage: /Applications/Xcode.app/Contents/Developer/usr/bin/python3 [option] ... [-c cmd | -m mod | file | -] [arg] ...",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "--usage": {
+     "rc": 2,
+     "out_len": 0,
+     "err_len": 179,
+     "out1": "",
+     "err1": "unknown option --usage",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "-H": {
+     "rc": 2,
+     "out_len": 0,
+     "err_len": 175,
+     "out1": "",
+     "err1": "Unknown option: -H",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "help": {
+     "rc": 2,
+     "out_len": 0,
+     "err_len": 181,
+     "out1": "",
+     "err1": "/Applications/Xcode.app/Contents/Developer/usr/bin/python3: can't open file '/Users/mds/codex-engine/docs/2-research/data/program-surface/help': [Errno 2] No su",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "h": {
+     "rc": 2,
+     "out_len": 0,
+     "err_len": 178,
+     "out1": "",
+     "err1": "/Applications/Xcode.app/Contents/Developer/usr/bin/python3: can't open file '/Users/mds/codex-engine/docs/2-research/data/program-surface/h': [Errno 2] No such ",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "?": {
+     "rc": 2,
+     "out_len": 0,
+     "err_len": 178,
+     "out1": "",
+     "err1": "/Applications/Xcode.app/Contents/Developer/usr/bin/python3: can't open file '/Users/mds/codex-engine/docs/2-research/data/program-surface/?': [Errno 2] No such ",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "usage": {
+     "rc": 2,
+     "out_len": 0,
+     "err_len": 182,
+     "out1": "",
+     "err1": "/Applications/Xcode.app/Contents/Developer/usr/bin/python3: can't open file '/Users/mds/codex-engine/docs/2-research/data/program-surface/usage': [Errno 2] No s",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "-m": {
+     "rc": 2,
+     "out_len": 0,
+     "err_len": 192,
+     "out1": "",
+     "err1": "Argument expected for the -m option",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "--manual": {
+     "rc": 2,
+     "out_len": 0,
+     "err_len": 180,
+     "out1": "",
+     "err1": "unknown option --manual",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "--version": {
+     "rc": 0,
+     "out_len": 13,
+     "err_len": 0,
+     "out1": "Python 3.9.6",
+     "err1": "",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    }
+   },
+   "sub": null,
+   "version_first_line": "Python 3.9.6",
+   "verdict": {
+    "--help": "HELP",
+    "-h": "HELP",
+    "-help": "HELP",
+    "-?": "HELP",
+    "--usage": "ERR",
+    "-H": "ERR",
+    "help": "ERR",
+    "h": "ERR",
+    "?": "ERR",
+    "usage": "ERR",
+    "-m": "ERR",
+    "--manual": "ERR",
+    "--version": "no"
+   }
+  },
+  {
+   "name": "ruby",
+   "path": "/usr/bin/ruby",
+   "forms": {
+    "--help": {
+     "rc": 0,
+     "out_len": 3301,
+     "err_len": 0,
+     "out1": "Usage: /usr/bin/ruby [switches] [--] [programfile] [arguments]",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "-h": {
+     "rc": 0,
+     "out_len": 1613,
+     "err_len": 0,
+     "out1": "Usage: /usr/bin/ruby [switches] [--] [programfile] [arguments]",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "-help": {
+     "rc": 0,
+     "out_len": 1613,
+     "err_len": 0,
+     "out1": "Usage: /usr/bin/ruby [switches] [--] [programfile] [arguments]",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "-?": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 78,
+     "out1": "",
+     "err1": "/usr/bin/ruby: invalid option -?  (-h will show valid options) (RuntimeError)",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "--usage": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 83,
+     "out1": "",
+     "err1": "/usr/bin/ruby: invalid option --usage  (-h will show valid options) (RuntimeError)",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "-H": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 78,
+     "out1": "",
+     "err1": "/usr/bin/ruby: invalid option -H  (-h will show valid options) (RuntimeError)",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "help": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 61,
+     "out1": "",
+     "err1": "/usr/bin/ruby: No such file or directory -- help (LoadError)",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "h": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 58,
+     "out1": "",
+     "err1": "/usr/bin/ruby: No such file or directory -- h (LoadError)",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "?": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 58,
+     "out1": "",
+     "err1": "/usr/bin/ruby: No such file or directory -- ? (LoadError)",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "usage": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 62,
+     "out1": "",
+     "err1": "/usr/bin/ruby: No such file or directory -- usage (LoadError)",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "-m": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 78,
+     "out1": "",
+     "err1": "/usr/bin/ruby: invalid option -m  (-h will show valid options) (RuntimeError)",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "--manual": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 84,
+     "out1": "",
+     "err1": "/usr/bin/ruby: invalid option --manual  (-h will show valid options) (RuntimeError)",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "--version": {
+     "rc": 0,
+     "out_len": 72,
+     "err_len": 0,
+     "out1": "ruby 2.6.10p210 (2022-04-12 revision 67958) [universal.arm64e-darwin26]",
+     "err1": "",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    }
+   },
+   "sub": null,
+   "version_first_line": "ruby 2.6.10p210 (2022-04-12 revision 67958) [universal.arm64e-darwin26]",
+   "verdict": {
+    "--help": "HELP",
+    "-h": "HELP",
+    "-help": "HELP",
+    "-?": "ERR",
+    "--usage": "ERR",
+    "-H": "ERR",
+    "help": "ERR",
+    "h": "ERR",
+    "?": "ERR",
+    "usage": "ERR",
+    "-m": "ERR",
+    "--manual": "ERR",
+    "--version": "no"
+   }
+  },
+  {
+   "name": "perl",
+   "path": "/usr/bin/perl",
+   "forms": {
+    "--help": {
+     "rc": 0,
+     "out_len": 2034,
+     "err_len": 0,
+     "out1": "",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "-h": {
+     "rc": 0,
+     "out_len": 2034,
+     "err_len": 0,
+     "out1": "",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "-help": {
+     "rc": 0,
+     "out_len": 2034,
+     "err_len": 0,
+     "out1": "",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "-?": {
+     "rc": 29,
+     "out_len": 0,
+     "err_len": 55,
+     "out1": "",
+     "err1": "Unrecognized switch: -?  (-h will show valid options).",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "--usage": {
+     "rc": 29,
+     "out_len": 0,
+     "err_len": 60,
+     "out1": "",
+     "err1": "Unrecognized switch: --usage  (-h will show valid options).",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "-H": {
+     "rc": 29,
+     "out_len": 0,
+     "err_len": 55,
+     "out1": "",
+     "err1": "Unrecognized switch: -H  (-h will show valid options).",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "help": {
+     "rc": 2,
+     "out_len": 0,
+     "err_len": 57,
+     "out1": "",
+     "err1": "Can't open perl script \"help\": No such file or directory",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "h": {
+     "rc": 2,
+     "out_len": 0,
+     "err_len": 54,
+     "out1": "",
+     "err1": "Can't open perl script \"h\": No such file or directory",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "?": {
+     "rc": 2,
+     "out_len": 0,
+     "err_len": 54,
+     "out1": "",
+     "err1": "Can't open perl script \"?\": No such file or directory",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "usage": {
+     "rc": 2,
+     "out_len": 0,
+     "err_len": 58,
+     "out1": "",
+     "err1": "Can't open perl script \"usage\": No such file or directory",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "-m": {
+     "rc": 29,
+     "out_len": 0,
+     "err_len": 24,
+     "out1": "",
+     "err1": "Missing argument to -m.",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "--manual": {
+     "rc": 29,
+     "out_len": 0,
+     "err_len": 61,
+     "out1": "",
+     "err1": "Unrecognized switch: --manual  (-h will show valid options).",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "--version": {
+     "rc": 0,
+     "out_len": 555,
+     "err_len": 0,
+     "out1": "",
+     "err1": "",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    }
+   },
+   "sub": {
+    "arg": "residency",
+    "help_<sub>": {
+     "rc": 2,
+     "out_len": 0,
+     "err_len": 57,
+     "out1": "",
+     "err1": "Can't open perl script \"help\": No such file or directory",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "<sub>_--help": {
+     "rc": 2,
+     "out_len": 0,
+     "err_len": 62,
+     "out1": "",
+     "err1": "Can't open perl script \"residency\": No such file or directory",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "<sub>_-h": {
+     "rc": 2,
+     "out_len": 0,
+     "err_len": 62,
+     "out1": "",
+     "err1": "Can't open perl script \"residency\": No such file or directory",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    }
+   },
+   "version_first_line": "",
+   "verdict": {
+    "--help": "HELP",
+    "-h": "HELP",
+    "-help": "HELP",
+    "-?": "ERR",
+    "--usage": "ERR",
+    "-H": "ERR",
+    "help": "ERR",
+    "h": "ERR",
+    "?": "ERR",
+    "usage": "ERR",
+    "-m": "ERR",
+    "--manual": "ERR",
+    "--version": "no"
+   }
+  },
+  {
+   "name": "curl",
+   "path": "/usr/bin/curl",
+   "forms": {
+    "--help": {
+     "rc": 0,
+     "out_len": 1076,
+     "err_len": 0,
+     "out1": "Usage: curl [options...] <url>",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "-h": {
+     "rc": 0,
+     "out_len": 1076,
+     "err_len": 0,
+     "out1": "Usage: curl [options...] <url>",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "-help": {
+     "rc": 2,
+     "out_len": 0,
+     "err_len": 72,
+     "out1": "",
+     "err1": "curl: (2) no URL specified",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "-?": {
+     "rc": 2,
+     "out_len": 0,
+     "err_len": 73,
+     "out1": "",
+     "err1": "curl: option -?: is unknown",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "--usage": {
+     "rc": 2,
+     "out_len": 0,
+     "err_len": 78,
+     "out1": "",
+     "err1": "curl: option --usage: is unknown",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "-H": {
+     "rc": 2,
+     "out_len": 0,
+     "err_len": 81,
+     "out1": "",
+     "err1": "curl: option -H: requires parameter",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "help": {
+     "rc": 6,
+     "out_len": 0,
+     "err_len": 276,
+     "out1": "",
+     "err1": "  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "h": {
+     "rc": 6,
+     "out_len": 0,
+     "err_len": 273,
+     "out1": "",
+     "err1": "  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "?": {
+     "rc": 3,
+     "out_len": 0,
+     "err_len": 48,
+     "out1": "",
+     "err1": "curl: (3) URL rejected: No host part in the URL",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "usage": {
+     "rc": 6,
+     "out_len": 0,
+     "err_len": 277,
+     "out1": "",
+     "err1": "  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "-m": {
+     "rc": 2,
+     "out_len": 0,
+     "err_len": 81,
+     "out1": "",
+     "err1": "curl: option -m: requires parameter",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "--manual": {
+     "rc": 0,
+     "out_len": 0,
+     "err_len": 52,
+     "out1": "",
+     "err1": "Warning: built-in manual was disabled at build-time",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "--version": {
+     "rc": 0,
+     "out_len": 422,
+     "err_len": 0,
+     "out1": "curl 8.14.1 (x86_64-apple-darwin26.0) libcurl/8.14.1 LibreSSL/3.3.6 (SecureTransport) zlib/1.2.12 nghttp2/1.69.0",
+     "err1": "",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    }
+   },
+   "sub": null,
+   "version_first_line": "curl 8.14.1 (x86_64-apple-darwin26.0) libcurl/8.14.1 LibreSSL/3.3.6 (SecureTransport) zlib/1.2.12 nghttp2/1.69.0",
+   "verdict": {
+    "--help": "HELP",
+    "-h": "HELP",
+    "-help": "ERR",
+    "-?": "ERR",
+    "--usage": "ERR",
+    "-H": "ERR",
+    "help": "ERR",
+    "h": "ERR",
+    "?": "ERR",
+    "usage": "ERR",
+    "-m": "ERR",
+    "--manual": "no",
+    "--version": "no"
+   }
+  },
+  {
+   "name": "tar",
+   "path": "/usr/bin/tar",
+   "forms": {
+    "--help": {
+     "rc": 0,
+     "out_len": 1137,
+     "err_len": 0,
+     "out1": "tar(bsdtar): manipulate archive files",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "-h": {
+     "rc": 0,
+     "out_len": 1137,
+     "err_len": 0,
+     "out1": "tar(bsdtar): manipulate archive files",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "-help": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 158,
+     "out1": "",
+     "err1": "Usage:",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "-?": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 158,
+     "out1": "",
+     "err1": "Usage:",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "--usage": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 195,
+     "out1": "",
+     "err1": "tar: Option --usage is not supported",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "-H": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 44,
+     "out1": "",
+     "err1": "tar: Must specify one of -c, -r, -t, -u, -x",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "help": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 158,
+     "out1": "",
+     "err1": "Usage:",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "h": {
+     "rc": 0,
+     "out_len": 1137,
+     "err_len": 0,
+     "out1": "tar(bsdtar): manipulate archive files",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "?": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 158,
+     "out1": "",
+     "err1": "Usage:",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "usage": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 193,
+     "out1": "",
+     "err1": "tar: Option s requires an argument",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "-m": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 44,
+     "out1": "",
+     "err1": "tar: Must specify one of -c, -r, -t, -u, -x",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "--manual": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 196,
+     "out1": "",
+     "err1": "tar: Option --manual is not supported",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "--version": {
+     "rc": 0,
+     "out_len": 72,
+     "err_len": 0,
+     "out1": "bsdtar 3.5.3 - libarchive 3.7.4 zlib/1.2.12 liblzma/5.4.3 bz2lib/1.0.8 ",
+     "err1": "",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    }
+   },
+   "sub": null,
+   "version_first_line": "bsdtar 3.5.3 - libarchive 3.7.4 zlib/1.2.12 liblzma/5.4.3 bz2lib/1.0.8 ",
+   "verdict": {
+    "--help": "HELP",
+    "-h": "HELP",
+    "-help": "ERR",
+    "-?": "ERR",
+    "--usage": "ERR",
+    "-H": "ERR",
+    "help": "ERR",
+    "h": "HELP",
+    "?": "ERR",
+    "usage": "ERR",
+    "-m": "ERR",
+    "--manual": "ERR",
+    "--version": "no"
+   }
+  },
+  {
+   "name": "rsync",
+   "path": "/usr/bin/rsync",
+   "forms": {
+    "--help": {
+     "rc": 0,
+     "out_len": 1349,
+     "err_len": 0,
+     "out1": "usage: rsync [-0468BCDEFHIKLOPRSTWVabcdghiklnopqrtuvxyz] [-e program]",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "-h": {
+     "rc": 0,
+     "out_len": 1349,
+     "err_len": 0,
+     "out1": "usage: rsync [-0468BCDEFHIKLOPRSTWVabcdghiklnopqrtuvxyz] [-e program]",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "-help": {
+     "rc": 0,
+     "out_len": 1349,
+     "err_len": 0,
+     "out1": "usage: rsync [-0468BCDEFHIKLOPRSTWVabcdghiklnopqrtuvxyz] [-e program]",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "-?": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 1376,
+     "out1": "",
+     "err1": "rsync: invalid option -- ?",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "--usage": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 1386,
+     "out1": "",
+     "err1": "rsync: unrecognized option `--usage'",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "-H": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 1349,
+     "out1": "",
+     "err1": "usage: rsync [-0468BCDEFHIKLOPRSTWVabcdghiklnopqrtuvxyz] [-e program]",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "help": {
+     "rc": 23,
+     "out_len": 59,
+     "err_len": 123,
+     "out1": "rsync(76275): warning: sender has empty file list: exiting",
+     "err1": "rsync(76275): error: help: (l)stat: No such file or directory",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "h": {
+     "rc": 23,
+     "out_len": 59,
+     "err_len": 120,
+     "out1": "rsync(76279): warning: sender has empty file list: exiting",
+     "err1": "rsync(76279): error: h: (l)stat: No such file or directory",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "?": {
+     "rc": 23,
+     "out_len": 59,
+     "err_len": 120,
+     "out1": "rsync(76285): warning: sender has empty file list: exiting",
+     "err1": "rsync(76285): error: ?: (l)stat: No such file or directory",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "usage": {
+     "rc": 23,
+     "out_len": 59,
+     "err_len": 124,
+     "out1": "rsync(76288): warning: sender has empty file list: exiting",
+     "err1": "rsync(76288): error: usage: (l)stat: No such file or directory",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "-m": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 1349,
+     "out1": "",
+     "err1": "usage: rsync [-0468BCDEFHIKLOPRSTWVabcdghiklnopqrtuvxyz] [-e program]",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "--manual": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 1387,
+     "out1": "",
+     "err1": "rsync: unrecognized option `--manual'",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "--version": {
+     "rc": 0,
+     "out_len": 62,
+     "err_len": 0,
+     "out1": "openrsync: protocol version 29",
+     "err1": "",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    }
+   },
+   "sub": null,
+   "version_first_line": "openrsync: protocol version 29",
+   "verdict": {
+    "--help": "HELP",
+    "-h": "HELP",
+    "-help": "HELP",
+    "-?": "ERR",
+    "--usage": "ERR",
+    "-H": "ERR",
+    "help": "ERR",
+    "h": "ERR",
+    "?": "ERR",
+    "usage": "ERR",
+    "-m": "ERR",
+    "--manual": "ERR",
+    "--version": "no"
+   }
+  },
+  {
+   "name": "jq",
+   "path": "/usr/bin/jq",
+   "forms": {
+    "--help": {
+     "rc": 0,
+     "out_len": 3001,
+     "err_len": 0,
+     "out1": "jq - commandline JSON processor [version 1.7.1-apple]",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "-h": {
+     "rc": 0,
+     "out_len": 3001,
+     "err_len": 0,
+     "out1": "jq - commandline JSON processor [version 1.7.1-apple]",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "-help": {
+     "rc": 0,
+     "out_len": 3001,
+     "err_len": 0,
+     "out1": "jq - commandline JSON processor [version 1.7.1-apple]",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "-?": {
+     "rc": 3,
+     "out_len": 0,
+     "err_len": 117,
+     "out1": "",
+     "err1": "jq: error: syntax error, unexpected '?' (Unix shell quoting issues?) at <top-level>, line 1:",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "--usage": {
+     "rc": 2,
+     "out_len": 0,
+     "err_len": 165,
+     "out1": "",
+     "err1": "/usr/bin/jq: Unknown option --usage",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "-H": {
+     "rc": 2,
+     "out_len": 0,
+     "err_len": 160,
+     "out1": "",
+     "err1": "/usr/bin/jq: Unknown option -H",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "help": {
+     "rc": 3,
+     "out_len": 0,
+     "err_len": 82,
+     "out1": "",
+     "err1": "jq: error: help/0 is not defined at <top-level>, line 1:",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "h": {
+     "rc": 3,
+     "out_len": 0,
+     "err_len": 76,
+     "out1": "",
+     "err1": "jq: error: h/0 is not defined at <top-level>, line 1:",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "?": {
+     "rc": 3,
+     "out_len": 0,
+     "err_len": 138,
+     "out1": "",
+     "err1": "jq: error: syntax error, unexpected '?', expecting end of file (Unix shell quoting issues?) at <top-level>, line 1:",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "usage": {
+     "rc": 3,
+     "out_len": 0,
+     "err_len": 84,
+     "out1": "",
+     "err1": "jq: error: usage/0 is not defined at <top-level>, line 1:",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "-m": {
+     "rc": 2,
+     "out_len": 0,
+     "err_len": 160,
+     "out1": "",
+     "err1": "/usr/bin/jq: Unknown option -m",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "--manual": {
+     "rc": 2,
+     "out_len": 0,
+     "err_len": 166,
+     "out1": "",
+     "err1": "/usr/bin/jq: Unknown option --manual",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "--version": {
+     "rc": 0,
+     "out_len": 15,
+     "err_len": 0,
+     "out1": "jq-1.7.1-apple",
+     "err1": "",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    }
+   },
+   "sub": {
+    "arg": "--help",
+    "help_<sub>": {
+     "rc": 0,
+     "out_len": 3001,
+     "err_len": 0,
+     "out1": "jq - commandline JSON processor [version 1.7.1-apple]",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "<sub>_--help": {
+     "rc": 0,
+     "out_len": 3001,
+     "err_len": 0,
+     "out1": "jq - commandline JSON processor [version 1.7.1-apple]",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "<sub>_-h": {
+     "rc": 0,
+     "out_len": 3001,
+     "err_len": 0,
+     "out1": "jq - commandline JSON processor [version 1.7.1-apple]",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    }
+   },
+   "version_first_line": "jq-1.7.1-apple",
+   "verdict": {
+    "--help": "HELP",
+    "-h": "HELP",
+    "-help": "HELP",
+    "-?": "ERR",
+    "--usage": "ERR",
+    "-H": "ERR",
+    "help": "ERR",
+    "h": "ERR",
+    "?": "ERR",
+    "usage": "ERR",
+    "-m": "ERR",
+    "--manual": "ERR",
+    "--version": "no"
+   }
+  },
+  {
+   "name": "awk",
+   "path": "/usr/bin/awk",
+   "forms": {
+    "--help": {
+     "rc": 2,
+     "out_len": 0,
+     "err_len": 77,
+     "out1": "",
+     "err1": "/usr/bin/awk: unknown option --help ignored",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "-h": {
+     "rc": 2,
+     "out_len": 0,
+     "err_len": 73,
+     "out1": "",
+     "err1": "/usr/bin/awk: unknown option -h ignored",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "-help": {
+     "rc": 2,
+     "out_len": 0,
+     "err_len": 76,
+     "out1": "",
+     "err1": "/usr/bin/awk: unknown option -help ignored",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "-?": {
+     "rc": 2,
+     "out_len": 0,
+     "err_len": 73,
+     "out1": "",
+     "err1": "/usr/bin/awk: unknown option -? ignored",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "--usage": {
+     "rc": 2,
+     "out_len": 0,
+     "err_len": 78,
+     "out1": "",
+     "err1": "/usr/bin/awk: unknown option --usage ignored",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "-H": {
+     "rc": 2,
+     "out_len": 0,
+     "err_len": 73,
+     "out1": "",
+     "err1": "/usr/bin/awk: unknown option -H ignored",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "help": {
+     "rc": 0,
+     "out_len": 0,
+     "err_len": 0,
+     "out1": "",
+     "err1": "",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "h": {
+     "rc": 0,
+     "out_len": 0,
+     "err_len": 0,
+     "out1": "",
+     "err1": "",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "?": {
+     "rc": 2,
+     "out_len": 0,
+     "err_len": 112,
+     "out1": "",
+     "err1": "/usr/bin/awk: syntax error at source line 1",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "usage": {
+     "rc": 0,
+     "out_len": 0,
+     "err_len": 0,
+     "out1": "",
+     "err1": "",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "-m": {
+     "rc": 2,
+     "out_len": 0,
+     "err_len": 73,
+     "out1": "",
+     "err1": "/usr/bin/awk: unknown option -m ignored",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "--manual": {
+     "rc": 2,
+     "out_len": 0,
+     "err_len": 79,
+     "out1": "",
+     "err1": "/usr/bin/awk: unknown option --manual ignored",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "--version": {
+     "rc": 0,
+     "out_len": 21,
+     "err_len": 0,
+     "out1": "awk version 20200816",
+     "err1": "",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    }
+   },
+   "sub": null,
+   "version_first_line": "awk version 20200816",
+   "verdict": {
+    "--help": "ERR",
+    "-h": "ERR",
+    "-help": "ERR",
+    "-?": "ERR",
+    "--usage": "ERR",
+    "-H": "ERR",
+    "help": "no",
+    "h": "no",
+    "?": "ERR",
+    "usage": "no",
+    "-m": "ERR",
+    "--manual": "ERR",
+    "--version": "no"
+   }
+  },
+  {
+   "name": "sed",
+   "path": "/usr/bin/sed",
+   "forms": {
+    "--help": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 167,
+     "out1": "",
+     "err1": "/usr/bin/sed: illegal option -- -",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "-h": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 167,
+     "out1": "",
+     "err1": "/usr/bin/sed: illegal option -- h",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "-help": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 167,
+     "out1": "",
+     "err1": "/usr/bin/sed: illegal option -- h",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "-?": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 167,
+     "out1": "",
+     "err1": "/usr/bin/sed: illegal option -- ?",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "--usage": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 167,
+     "out1": "",
+     "err1": "/usr/bin/sed: illegal option -- -",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "-H": {
+     "rc": 0,
+     "out_len": 0,
+     "err_len": 0,
+     "out1": "",
+     "err1": "",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "help": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 58,
+     "out1": "",
+     "err1": "sed: 1: \"help",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "h": {
+     "rc": 0,
+     "out_len": 0,
+     "err_len": 0,
+     "out1": "",
+     "err1": "",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "?": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 37,
+     "out1": "",
+     "err1": "sed: 1: \"?",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "usage": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 41,
+     "out1": "",
+     "err1": "sed: 1: \"usage",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "-m": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 167,
+     "out1": "",
+     "err1": "/usr/bin/sed: illegal option -- m",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "--manual": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 167,
+     "out1": "",
+     "err1": "/usr/bin/sed: illegal option -- -",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "--version": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 167,
+     "out1": "",
+     "err1": "/usr/bin/sed: illegal option -- -",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    }
+   },
+   "sub": null,
+   "version_first_line": "",
+   "verdict": {
+    "--help": "ERR",
+    "-h": "ERR",
+    "-help": "ERR",
+    "-?": "ERR",
+    "--usage": "ERR",
+    "-H": "no",
+    "help": "ERR",
+    "h": "no",
+    "?": "ERR",
+    "usage": "ERR",
+    "-m": "ERR",
+    "--manual": "ERR",
+    "--version": "ERR"
+   }
+  },
+  {
+   "name": "go",
+   "path": "/opt/homebrew/bin/go",
+   "forms": {
+    "--help": {
+     "rc": 2,
+     "out_len": 0,
+     "err_len": 1869,
+     "out1": "",
+     "err1": "Go is a tool for managing Go source code.",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "-h": {
+     "rc": 2,
+     "out_len": 0,
+     "err_len": 1869,
+     "out1": "",
+     "err1": "Go is a tool for managing Go source code.",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "-help": {
+     "rc": 2,
+     "out_len": 0,
+     "err_len": 1869,
+     "out1": "",
+     "err1": "Go is a tool for managing Go source code.",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "-?": {
+     "rc": 2,
+     "out_len": 0,
+     "err_len": 1903,
+     "out1": "",
+     "err1": "flag provided but not defined: -?",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "--usage": {
+     "rc": 2,
+     "out_len": 0,
+     "err_len": 1907,
+     "out1": "",
+     "err1": "flag provided but not defined: -usage",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "-H": {
+     "rc": 2,
+     "out_len": 0,
+     "err_len": 1903,
+     "out1": "",
+     "err1": "flag provided but not defined: -H",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "help": {
+     "rc": 0,
+     "out_len": 1869,
+     "err_len": 0,
+     "out1": "Go is a tool for managing Go source code.",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "h": {
+     "rc": 2,
+     "out_len": 0,
+     "err_len": 47,
+     "out1": "",
+     "err1": "go h: unknown command",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "?": {
+     "rc": 2,
+     "out_len": 0,
+     "err_len": 47,
+     "out1": "",
+     "err1": "go ?: unknown command",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "usage": {
+     "rc": 2,
+     "out_len": 0,
+     "err_len": 51,
+     "out1": "",
+     "err1": "go usage: unknown command",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "-m": {
+     "rc": 2,
+     "out_len": 0,
+     "err_len": 1903,
+     "out1": "",
+     "err1": "flag provided but not defined: -m",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "--manual": {
+     "rc": 2,
+     "out_len": 0,
+     "err_len": 1908,
+     "out1": "",
+     "err1": "flag provided but not defined: -manual",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "--version": {
+     "rc": 2,
+     "out_len": 0,
+     "err_len": 1909,
+     "out1": "",
+     "err1": "flag provided but not defined: -version",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    }
+   },
+   "sub": {
+    "arg": "build",
+    "help_<sub>": {
+     "rc": 0,
+     "out_len": 10264,
+     "err_len": 0,
+     "out1": "usage: go build [-o output] [build flags] [packages]",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "<sub>_--help": {
+     "rc": 2,
+     "out_len": 0,
+     "err_len": 86,
+     "out1": "",
+     "err1": "usage: go build [-o output] [build flags] [packages]",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "<sub>_-h": {
+     "rc": 2,
+     "out_len": 0,
+     "err_len": 86,
+     "out1": "",
+     "err1": "usage: go build [-o output] [build flags] [packages]",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    }
+   },
+   "version_first_line": "",
+   "verdict": {
+    "--help": "ERR",
+    "-h": "ERR",
+    "-help": "ERR",
+    "-?": "ERR",
+    "--usage": "ERR",
+    "-H": "ERR",
+    "help": "HELP",
+    "h": "ERR",
+    "?": "ERR",
+    "usage": "ERR",
+    "-m": "ERR",
+    "--manual": "ERR",
+    "--version": "ERR"
+   }
+  },
+  {
+   "name": "rustc",
+   "path": "/opt/homebrew/bin/rustc",
+   "forms": {
+    "--help": {
+     "rc": 0,
+     "out_len": 4083,
+     "err_len": 0,
+     "out1": "Usage: rustc [OPTIONS] INPUT",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "-h": {
+     "rc": 0,
+     "out_len": 4083,
+     "err_len": 0,
+     "out1": "Usage: rustc [OPTIONS] INPUT",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "-help": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 33,
+     "out1": "",
+     "err1": "error: Unrecognized option: 'e'",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "-?": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 33,
+     "out1": "",
+     "err1": "error: Unrecognized option: '?'",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "--usage": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 37,
+     "out1": "",
+     "err1": "error: Unrecognized option: 'usage'",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "-H": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 33,
+     "out1": "",
+     "err1": "error: Unrecognized option: 'H'",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "help": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 75,
+     "out1": "",
+     "err1": "error: couldn't find file `help`",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "h": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 72,
+     "out1": "",
+     "err1": "error: couldn't find file `h`",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "?": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 72,
+     "out1": "",
+     "err1": "error: couldn't find file `?`",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "usage": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 76,
+     "out1": "",
+     "err1": "error: couldn't find file `usage`",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "-m": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 33,
+     "out1": "",
+     "err1": "error: Unrecognized option: 'm'",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "--manual": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 38,
+     "out1": "",
+     "err1": "error: Unrecognized option: 'manual'",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "--version": {
+     "rc": 0,
+     "out_len": 48,
+     "err_len": 0,
+     "out1": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+     "err1": "",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    }
+   },
+   "sub": {
+    "arg": "--version",
+    "help_<sub>": {
+     "rc": 0,
+     "out_len": 48,
+     "err_len": 0,
+     "out1": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+     "err1": "",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "<sub>_--help": {
+     "rc": 0,
+     "out_len": 4083,
+     "err_len": 0,
+     "out1": "Usage: rustc [OPTIONS] INPUT",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "<sub>_-h": {
+     "rc": 0,
+     "out_len": 4083,
+     "err_len": 0,
+     "out1": "Usage: rustc [OPTIONS] INPUT",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    }
+   },
+   "version_first_line": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+   "verdict": {
+    "--help": "HELP",
+    "-h": "HELP",
+    "-help": "ERR",
+    "-?": "ERR",
+    "--usage": "ERR",
+    "-H": "ERR",
+    "help": "ERR",
+    "h": "ERR",
+    "?": "ERR",
+    "usage": "ERR",
+    "-m": "ERR",
+    "--manual": "ERR",
+    "--version": "no"
+   }
+  },
+  {
+   "name": "ls",
+   "path": "/bin/ls",
+   "forms": {
+    "--help": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 129,
+     "out1": "",
+     "err1": "ls: unrecognized option `--help'",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "-h": {
+     "rc": 0,
+     "out_len": 394,
+     "err_len": 0,
+     "out1": "PROG-fanout-R7.log",
+     "err1": "",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "-help": {
+     "rc": 0,
+     "out_len": 1034,
+     "err_len": 0,
+     "out1": "total 376",
+     "err1": "",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "-?": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 120,
+     "out1": "",
+     "err1": "ls: invalid option -- ?",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "--usage": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 130,
+     "out1": "",
+     "err1": "ls: unrecognized option `--usage'",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "-H": {
+     "rc": 0,
+     "out_len": 394,
+     "err_len": 0,
+     "out1": "PROG-fanout-R7.log",
+     "err1": "",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "help": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 36,
+     "out1": "",
+     "err1": "ls: help: No such file or directory",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "h": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 33,
+     "out1": "",
+     "err1": "ls: h: No such file or directory",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "?": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 33,
+     "out1": "",
+     "err1": "ls: ?: No such file or directory",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "usage": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 37,
+     "out1": "",
+     "err1": "ls: usage: No such file or directory",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "-m": {
+     "rc": 0,
+     "out_len": 413,
+     "err_len": 0,
+     "out1": "PROG-fanout-R7.log, PROG-fanout-driver.py, PROG-pilot-macos27-census.json, ",
+     "err1": "",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "--manual": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 131,
+     "out1": "",
+     "err1": "ls: unrecognized option `--manual'",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "--version": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 132,
+     "out1": "",
+     "err1": "ls: unrecognized option `--version'",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    }
+   },
+   "sub": null,
+   "version_first_line": "",
+   "verdict": {
+    "--help": "ERR",
+    "-h": "no",
+    "-help": "no",
+    "-?": "ERR",
+    "--usage": "ERR",
+    "-H": "no",
+    "help": "ERR",
+    "h": "ERR",
+    "?": "ERR",
+    "usage": "ERR",
+    "-m": "no",
+    "--manual": "ERR",
+    "--version": "ERR"
+   }
+  },
+  {
+   "name": "du",
+   "path": "/usr/bin/du",
+   "forms": {
+    "--help": {
+     "rc": 64,
+     "out_len": 0,
+     "err_len": 189,
+     "out1": "",
+     "err1": "du: unrecognized option `--help'",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "-h": {
+     "rc": 0,
+     "out_len": 7,
+     "err_len": 0,
+     "out1": "188K\t.",
+     "err1": "",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "-help": {
+     "rc": 64,
+     "out_len": 0,
+     "err_len": 180,
+     "out1": "",
+     "err1": "du: invalid option -- e",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "-?": {
+     "rc": 64,
+     "out_len": 0,
+     "err_len": 180,
+     "out1": "",
+     "err1": "du: invalid option -- ?",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "--usage": {
+     "rc": 64,
+     "out_len": 0,
+     "err_len": 190,
+     "out1": "",
+     "err1": "du: unrecognized option `--usage'",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "-H": {
+     "rc": 0,
+     "out_len": 6,
+     "err_len": 0,
+     "out1": "376\t.",
+     "err1": "",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "help": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 36,
+     "out1": "",
+     "err1": "du: help: No such file or directory",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "h": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 33,
+     "out1": "",
+     "err1": "du: h: No such file or directory",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "?": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 33,
+     "out1": "",
+     "err1": "du: ?: No such file or directory",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "usage": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 37,
+     "out1": "",
+     "err1": "du: usage: No such file or directory",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "-m": {
+     "rc": 0,
+     "out_len": 4,
+     "err_len": 0,
+     "out1": "1\t.",
+     "err1": "",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "--manual": {
+     "rc": 64,
+     "out_len": 0,
+     "err_len": 191,
+     "out1": "",
+     "err1": "du: unrecognized option `--manual'",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "--version": {
+     "rc": 64,
+     "out_len": 0,
+     "err_len": 192,
+     "out1": "",
+     "err1": "du: unrecognized option `--version'",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    }
+   },
+   "sub": null,
+   "version_first_line": "",
+   "verdict": {
+    "--help": "ERR",
+    "-h": "no",
+    "-help": "ERR",
+    "-?": "ERR",
+    "--usage": "ERR",
+    "-H": "no",
+    "help": "ERR",
+    "h": "ERR",
+    "?": "ERR",
+    "usage": "ERR",
+    "-m": "no",
+    "--manual": "ERR",
+    "--version": "ERR"
+   }
+  },
+  {
+   "name": "host",
+   "path": "/usr/bin/host",
+   "forms": {
+    "--help": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 1000,
+     "out1": "",
+     "err1": "/usr/bin/host: illegal option -- -",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "-h": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 1000,
+     "out1": "",
+     "err1": "/usr/bin/host: illegal option -- h",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "-help": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 1000,
+     "out1": "",
+     "err1": "/usr/bin/host: illegal option -- h",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "-?": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 1000,
+     "out1": "",
+     "err1": "/usr/bin/host: illegal option -- ?",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "--usage": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 1000,
+     "out1": "",
+     "err1": "/usr/bin/host: illegal option -- -",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "-H": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 1000,
+     "out1": "",
+     "err1": "/usr/bin/host: illegal option -- H",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "help": {
+     "rc": 1,
+     "out_len": 33,
+     "err_len": 0,
+     "out1": "Host help not found: 3(NXDOMAIN)",
+     "err1": "",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "h": {
+     "rc": 1,
+     "out_len": 30,
+     "err_len": 0,
+     "out1": "Host h not found: 3(NXDOMAIN)",
+     "err1": "",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "?": {
+     "rc": 1,
+     "out_len": 30,
+     "err_len": 0,
+     "out1": "Host ? not found: 3(NXDOMAIN)",
+     "err1": "",
+     "vocab_out": false,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "usage": {
+     "rc": 1,
+     "out_len": 34,
+     "err_len": 0,
+     "out1": "Host usage not found: 3(NXDOMAIN)",
+     "err1": "",
+     "vocab_out": true,
+     "vocab_err": false,
+     "timeout": false
+    },
+    "-m": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 1013,
+     "out1": "",
+     "err1": "/usr/bin/host: option requires an argument -- m",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "--manual": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 1000,
+     "out1": "",
+     "err1": "/usr/bin/host: illegal option -- -",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    },
+    "--version": {
+     "rc": 1,
+     "out_len": 0,
+     "err_len": 1000,
+     "out1": "",
+     "err1": "/usr/bin/host: illegal option -- -",
+     "vocab_out": false,
+     "vocab_err": true,
+     "timeout": false
+    }
+   },
+   "sub": null,
+   "version_first_line": "",
+   "verdict": {
+    "--help": "ERR",
+    "-h": "ERR",
+    "-help": "ERR",
+    "-?": "ERR",
+    "--usage": "ERR",
+    "-H": "ERR",
+    "help": "ERR",
+    "h": "ERR",
+    "?": "ERR",
+    "usage": "ERR",
+    "-m": "ERR",
+    "--manual": "ERR",
+    "--version": "ERR"
+   }
+  }
+ ]
+}
