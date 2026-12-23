@@ -84,13 +84,43 @@ digest, and `_index.json` the family index.
   uses `docker cp` instead; no data is lost.
 - Deny list applied to every non-probing family: 107 names on macOS, 27 on Alpine, etc.
 
-## 6. Subcommands (phase 2)
+## 6. Subcommands (phase 2) — complete
 
-Phase 1 captured the ten program-level forms only. The **uncapped subcommand pass** is running:
-candidates are extracted from the captured help text (command-list blocks, `usage: X <command>`),
-then each `<prog> <sub>` is probed with `<sub> --help`, `<sub> -h`, `help <sub>`, depth 2 where a
-sub-sub list is visible, and stored under `programs/<name>/sub/<sub>/`, indexed in
-`subcommands.jsonl` per snapshot. Counts are appended here when it lands (`R-PROG-SUBCOMMANDS-*.md`).
+Candidates were parsed from the captured help text (heading blocks, usage enumeration, column
+tables, brace/pipe lists), then every candidate not on the deny list was probed with
+`<sub> --help`, `<sub> -h`, `help <sub>` and `<sub> help`; depth 2 where a sub-sub command list is
+visible. All counts audited (0 unprobed candidates).
+
+| Family | Programs with a command list | Candidates | d1 nodes | d1 probes | d2 nodes | d2 probes | help-like (d1/d2) |
+|---|---|---|---|---|---|---|---|
+| Ubuntu 26.04 | 21 | 480 | 447 | 1,788 | 2 | 8 | 439 / 0 |
+| Debian 13 | 26 | 133 | 132 | 528 | 0 | 0 | 132 / 0 |
+| Fedora 45 | 27 | 231 | 230 | 920 | 63 | 252 | 220 / 63 |
+| openSUSE TW | 15 | 86 | 83 | 332 | 0 | 0 | 81 / 0 |
+| Arch (ALARM) | 30 | 175 | 171 | 684 | 15 | 60 | 169 / 15 |
+| Gentoo | 26 | 137 | 135 | 540 | 53 | 212 | 134 / 53 |
+| Alpine 3.24 | 4 | 303 | 276 | 1,104 | 3 | 12 | 266 / 0 |
+| **Linux total** | **149** | **1,545** | **1,474** | **5,896** | **136** | **544** | **1,441 / 131** |
+| macOS 27.3 | 60 | 460 | 454 | 1,362 | 8 | 24 | 404 / 5 |
+| NixOS 26.11 | 27 | 122 | 120 | 480 | 57 | 228 | 105 / 55 |
+| **All** | **236** | **2,127** | **2,048** | **7,738** | **201** | **796** | **1,950 / 191** |
+
+Total **8,534 subcommand probes**; 40 timeouts (Linux, mostly `gio monitor`, `udevadm monitor`),
+17 (macOS, `sfltool`), 0 (NixOS). 668 of the Linux candidates are multi-call applet names
+(`busybox`, `coreutils`) and are tagged `multicall`; 877 are real command-table entries.
+
+**Notable.** The deepest Linux trees are `eselect` (Gentoo, 54 depth-2 module actions),
+`dnf5`/`microdnf` (Fedora, 44+24 each), `udevadm`, `nix` (26 + 57 depth-2). On macOS the largest
+is `openssl` (108 commands), then `lsappinfo` 26, `skywalkctl` 24, `xsanctl` 23, `drutil` 18.
+**`git` is in no baseline image** — the seven Linux base frames do not ship it (it is a dev tool:
+macOS's `git` is a CLT shim and excluded, Homebrew excluded), so the 173-subcommand case belongs to
+the dev-oriented dataset (round 2), not the baseline; `nix`'s `store` tree (22) and `eselect`
+(54) are the baseline's largest.
+
+Deny-listed programs (as designed) also hide their subcommands: `apt`, `apt-get`, `apk`, `pacman`,
+`zypper`, `dnf`, `emerge`, `systemctl`, `launchctl`, `diskutil`, `networksetup`, `mount` — the
+largest missing subcommand surfaces. Harness: `extract_subcommands.py`, `organize_subcommands.py`,
+`probe_subcommands.sh`, `run_subcommands.sh`, `subcommands_macos.py`, `subcmd_parse.py`.
 
 ## 7. What the dataset is now for (next)
 
