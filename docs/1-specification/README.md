@@ -5,7 +5,7 @@ design conversation, its turn-by-turn analysis and requirements register, the ba
 the chapters cite, the inspiration material, the review rounds, and the specification editions
 themselves (at this folder's root, newest last in the table below).
 
-**The specification** is `codex-engine-spec-v3.1.md` (Edition 3.1). Earlier editions are kept for
+**The specification** is `codex-engine-spec-v3.2.md` (Edition 3.2). Earlier editions are kept for
 diffing. Subtasks sit in numbered folders in the order they feed the spec:
 
 | Folder | Holds | Feeds |
@@ -15,7 +15,7 @@ diffing. Subtasks sit in numbered folders in the order they feed the spec:
 | `02-research/` | **background research of the specification** — one file per research pass, the claim log `verification-log.md` (`V` rows), raw probes under `data/` | the chapters' citations and Annexes |
 | `03-inspiration/` | the Plan 9 / rio visual hint and notes | §15 aesthetic |
 | `04-review/` | per-round review material, lens audits, `neon-reviewer/` tooling, `out/` results | the next edition |
-| *(root)* | `codex-engine-spec-v0.1.md` … `codex-engine-spec-v3.1.md` | the specification itself |
+| *(root)* | `codex-engine-spec-v0.1.md` … `codex-engine-spec-v3.2.md` | the specification itself |
 
 This is the **specification's** research. The implementation-research pass (the `R-IMPL-1…14`
 questions the roadmap asks) is a separate, self-contained set at `docs/2-research/`.

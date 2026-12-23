@@ -4,6 +4,14 @@ All notable changes to the specification and the repository are recorded here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions are *specification*
 iterations; the software version starts at M0.
 
+## [3.2] — 2026-12-23 — model floor and no-exclusion policy (round 18)
+
+- **2B is the standard minimum** for documentation extraction; **0.8B is the `light` tier** (summaries only, no option/subcommand typing, kept provisionally); 4B is the `thorough` tier with the closed-world gate (D153).
+- **Caps derived from the schema worst case**; a truncating capture is re-run with a doubled cap (D154, NFR79).
+- **No exclusion from documentation capture**: deny-listed programs keep full docs and are probed only inside a sandbox; non-runnable programs are recorded, never dropped (D155).
+- NixOS frame = full `environment.systemPackages`-sized profile, the 481-program image default kept as `nixos-minimal` (D156).
+- Preamble level (`none` / `role` / `role+task` / `role+task+system`) is an ablation dimension; 150-program evaluation set (D157–D158).
+
 ## [3.1] — 2026-12-22 — the program surface (round 17)
 
 ### Added
