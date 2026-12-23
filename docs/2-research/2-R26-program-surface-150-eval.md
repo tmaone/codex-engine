@@ -109,7 +109,7 @@ Conditions: `Qwen3.5-2B-Q4_K_M`, greedy, `EVAL-schema-150.gbnf`, `n_predict 3500
 ### 3.4 Reading
 
 1. **The task description is the load-bearing part, and it is not the role.** P2 − P0 = +31.8 points of pooled recall (+36.4 long), −12.7 points of invented names, +1.3 validity, −0.8 s. P1 − P0 = **−7.2 recall, −8.7 validity** — the role sentence alone makes the model *worse*: it does not know what to list, so it invents generic flags and fills the array. Role does not help; the field list + "copy verbatim" + "do not invent" + "output only the JSON" does.
-2. **Validity at both P0 and P1 failures is a termination problem, not a decoding problem.** All 2 invalid P0 records and all 15 invalid P1 records are `finish_reason == length` at 3,500 tokens (the GBNF never emits malformed JSON). Of P1's 15, 7 are a **whitespace runaway** — the model indents with tabs until the cap because `ws ::= [ \t\n]*` is unbounded — and 8 are duplicate fill; P0's 2 are duplicate fill (`preconv, preconv, preconv …`). §6.5 shows a 4-character bound on `ws` removes the whitespace class.
+2. **Validity at both P0 and P1 failures is a termination problem, not a decoding problem.** All 2 invalid P0 records and all 15 invalid P1 records are `finish_reason == length` at 3,500 tokens (the GBNF never emits malformed JSON). Of P1's 15, 7 are a **whitespace runaway** — the model indents with tabs until the cap because `ws ::= [ \t\n]*` is unbounded — and 8 are duplicate fill; P0's 2 are duplicate fill (`preconv, preconv, preconv …`). §5 (e) shows that bounding `ws` removes the whitespace class (and that a 4-character bound also empties the lists).
 3. **The system-context sentence (P3) buys nothing and costs invention.** +0.5 recall for +6.7 points of invented names: `help-00` (`xzdiff`, a 353-char help with no options) returns 100 invented options, `man-22` returns 89 invented compounds (`re2c:yyfill:enable=1`) — both are fill-to-100 events that P2 avoids on those docs. Removing the sentence is the cheapest improvement in this round.
 4. **Invented names concentrate in a few documents, all of them option-less or very short.** At P2, 219 invented names across 15 of 150 docs: the 16 option-less docs contribute 125 of them (5 of those docs alone 123: `man-46` 38, `help-00`/`xzdiff` 37, `man-12` 19, `man-44` 17, `man-13` 12) and one fill event (`sub-13`, `nix edit` filling to 100 with `--expr-from-file name path`-style compounds) contributes 61. At P3 the option-less docs contribute 194 of 386. This is the 4B `flock(2)` reflex from `2-R25`, now visible at 2B with a 100-item ceiling.
 5. **Long options are recalled better than short ones at every level** (P2 84.9 vs 78.3 pooled), and subcommand help is recalled best (91.1 % P2) — the same shape as `2-R25`.
@@ -156,7 +156,7 @@ Subset: `exp20.json` — the 20 highest-candidate-count docs per kind plus one l
 | (d) **chunking** — 9 docs > 12k chars, 6,000-char chunks unioned (× the 9-doc baseline) | 9 | 100.0 | 86.1 | 97.8 | 19.3* | 19.3* | 88.38 | 2385 |
 | └ same 9 docs: P2 baseline (12k window) | 9 | 100.0 | 47.9 | 45.6 | 9.2 | 8.0 | 20.35 | 462 |
 | (e) **bounded `ws`** — `[ \t\n]{0,4}` on 16 docs that truncated at P0/P1 | 16 | 100.0 | 0.0 | — | — | — | 4.15 | 84 |
-| └ same grammar `{0,8}` on 4 of those docs | 4 | 100.0 | (1 doc completed, 100 options; 2 still at the cap) | | | | | |
+| └ same grammar `{0,8}` on 4 of those docs (run stopped after 4 of 6) | 4 | 100.0 | — (1 completed with 100 options, 1 short, 2 at the cap) | — | — | — | — | — |
 
 \* (d) verified against the concatenation of the chunks it saw (up to 36k chars) rather than the 12k window, so it is comparable to the baseline's 9.2 % only in kind, not in reference text.
 
@@ -206,9 +206,9 @@ Subset: `exp20.json` — the 20 highest-candidate-count docs per kind plus one l
 | `data/program-surface/EVAL150-preambles.json` | the P0–P3 preamble texts, split at `<<DOC>>` into system text + document |
 | `data/program-surface/EVAL150-texts-snapshot.jsonl` | the 150 decoded/rendered texts pinned at build time (id, path, text_source, sha256_16) — the runs and scoring read from this snapshot, so later changes to `data/programs/` cannot alter them |
 | `data/program-surface/EVAL150-{0.8B,2B,4B}-*.jsonl` | raw runs (150 × 4 for 2B, 150 for 0.8B P2, 50 for 4B P2) |
-| `data/program-surface/EVAL150-2B-{aenum,btwopass,ckind,ctight,dchunk,bwsP1,bws8P1,p2gate}.jsonl` | experiment runs |
+| `data/program-surface/EVAL150-2B-{aenum,btwopass,ckind,ctight,dchunk,bwsP1,bws8P1}.jsonl`, `EVAL150-2B-p2gate.jsonl` | experiment runs |
 | `data/program-surface/EVAL150-scored-*.jsonl` | per-doc scored rows (hits, hits_long, invented, nodash, timings, failure classes) |
 | `data/program-surface/EVAL150-summary.json` | per-run `all`, `by_kind`, failure-class counts |
-| scripts | `~/.hermes/cache/scratch/codex-research-R1/eval150/`: `e150_common.py` (decode/render/snapshot), `build150.py`, `run150.py`, `score_lib.py`, `score150.py`, `report_tables.py`, `exp_*.py`, `char_*.py|sh`, `extra_analysis.py` |
+| scripts | `~/.hermes/cache/scratch/codex-research-R1/eval150/`: `e150_common.py` (decode/render/snapshot), `build150.py`, `run150.py`, `score_lib.py`, `score150.py`, `report_tables.py`, `exp_*.py`, `char_*.py` + `char_all.sh`, `cap_check.py`, `extra_analysis.py` |
 | characterisation | `2-R27` (host probes, prompt/gen throughput, memory, ctx, batching, determinism, failure modes) |
 
