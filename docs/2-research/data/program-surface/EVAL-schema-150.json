@@ -1,0 +1,19 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["summary", "options", "subcommands"],
+  "properties": {
+    "summary": {"type": "string", "maxLength": 600},
+    "options": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name"],
+        "properties": {"name": {"type": "string", "maxLength": 48}}
+      }
+    },
+    "subcommands": {"type": "array", "maxItems": 80, "items": {"type": "string", "maxLength": 48}}
+  }
+}
