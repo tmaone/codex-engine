@@ -4,6 +4,14 @@ All notable changes to the specification and the repository are recorded here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions are *specification*
 iterations; the software version starts at M0.
 
+## [3.3] — 2026-12-23 — the 150-program measurement (round 19)
+
+- **P2 `role+task` is the standard preamble**: 2B 100 % valid / 0 % truncated / 84.9 % long recall / 99.4 % dash / 10.2 % invented; role-only is harmful; the system sentence is dropped (D159).
+- Grammar/schema by measured gain: closed-world gate (adopt), bounded whitespace `\s*` ≤ 8 (adopt), chunking over the window (adopt); enum names, two-pass, `kind` field, tighter caps rejected (D160).
+- 2B host numbers: RSS 1.67 GB, ~500 prompt tok/s, ~31 gen tok/s, TTFT 5.4 s at 12k chars, 4 threads, greedy deterministic (D161).
+- NixOS frame = `nixos-system` 838 programs (89 attrs), `nixos-minimal` 481 kept (D162).
+- Deny list governs the unsandboxed sweep only; sandboxed denied pass 107 → 72 help-like (D163); macOS no-doc union 99 of 1,570 (D164).
+
 ## [3.2] — 2026-12-23 — model floor and no-exclusion policy (round 18)
 
 - **2B is the standard minimum** for documentation extraction; **0.8B is the `light` tier** (summaries only, no option/subcommand typing, kept provisionally); 4B is the `thorough` tier with the closed-world gate (D153).
