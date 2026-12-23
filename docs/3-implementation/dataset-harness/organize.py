@@ -4,7 +4,7 @@
 usage: organize.py <snapshot-dir> [--family NAME]
 Reads  <snap>/raw/...  Writes programs/<name>/..., os/..., programs.jsonl, _snapshot.json
 """
-import json, os, re, shutil, sys, tarfile, hashlib, datetime, subprocess
+import json, os, re, shutil, sys, tarfile, hashlib, datetime, subprocess, glob
 
 def sha256(p):
     h = hashlib.sha256()
@@ -74,6 +74,7 @@ def main():
 
     manroot = os.path.join(xdir, 'usr', 'share', 'man')
     man_index = {}
+    man_short = {}
     if os.path.isdir(manroot):
         for sec in os.listdir(manroot):
             d = os.path.join(manroot, sec)
@@ -82,13 +83,16 @@ def main():
             for f in os.listdir(d):
                 if not os.path.isfile(os.path.join(d, f)):
                     continue
-                # name.1 / name.1.gz / name.1x
-                m = re.match(r'^(.*?)(\.[0-9][a-z0-9]*)(\.gz)?$', f)
+                # name.1 / name.1.gz / name.1x / name.n (macOS Tcl) / name.ntcl
+                m = re.match(r'^(.*?)(\.(?:[0-9][a-z0-9]*|ntcl|n))((?:\.(?:gz|bz2|xz|zst|lzma))?)$', f)
                 if not m:
                     continue
                 base = m.group(1)
-                # strip locale suffix: name.1.gz -> base; name.fr.1.gz -> base 'name.fr'
-                man_index.setdefault(base.split('.')[0], []).append(os.path.join(d, f))
+                man_index.setdefault(base, []).append(os.path.join(d, f))
+                # fallback key for dotted program names (binhex.pl.1 -> binhex.pl) and
+                # legacy short names (perl5.34.1 -> perl5)
+                if '.' in base:
+                    man_short.setdefault(base.split('.')[0], []).append(os.path.join(d, f))
 
     comp_root = os.path.join(xdir, 'usr', 'share')
     doc_root = os.path.join(xdir, 'usr', 'share', 'doc')
@@ -125,8 +129,8 @@ def main():
             'docs': {'man': [], 'completions': [], 'doc_dir': None, 'whatis': None},
             'help': {'forms': 0, 'any_help_like': None},
         }
-        # man files
-        for mp in man_index.get(name, []):
+        # man files (exact name, else dotted/short fallback)
+        for mp in (man_index.get(name) or man_short.get(name, [])):
             rel = os.path.relpath(mp, manroot)
             dst = os.path.join(pdir, 'man', rel)
             os.makedirs(os.path.dirname(dst), exist_ok=True)
@@ -141,7 +145,14 @@ def main():
                 shutil.copyfile(os.path.join(hdir, f), os.path.join(hout, f))
             rec['help']['forms'] = len([f for f in os.listdir(hdir) if f.endswith('.rc')])
         # completions by name
-        for cr in ['usr/share/bash-completion/completions', 'usr/share/zsh/site-functions', 'usr/share/zsh/functions/Completion', 'usr/share/fish/vendor_completions.d', 'usr/share/fish/completions']:
+        comp_cands = ['usr/share/bash-completion/completions', 'usr/share/zsh/site-functions',
+                      'usr/share/zsh/functions/Completion',
+                      'usr/share/fish/vendor_completions.d', 'usr/share/fish/completions']
+        for g in sorted(glob.glob(os.path.join(xdir, 'usr/share/zsh/*/functions'))):
+            rel = os.path.relpath(g, xdir)
+            if rel not in comp_cands:
+                comp_cands.append(rel)          # macOS: zsh 5.9 keeps its completion functions here
+        for cr in comp_cands:
             cd = os.path.join(xdir, cr)
             if not os.path.isdir(cd):
                 continue

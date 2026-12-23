@@ -112,6 +112,8 @@ case "$OWNER" in
   emerge)
     cat /var/lib/portage/world >"$R/meta/world.txt" 2>/dev/null || true
     ls /var/db/pkg 2>/dev/null >"$R/meta/pkgdirs.txt" || true
+    # installed package list from the vdb (world only lists explicit @world additions)
+    ls -d /var/db/pkg/*/* 2>/dev/null | sed 's#^/var/db/pkg/##' >"$R/meta/packages.tsv" || true
     ;;
   nix)
     nix profile list >"$R/meta/nix-profile.txt" 2>/dev/null || true
@@ -129,7 +131,9 @@ awk -F'\t' '!seen[$2]++ {print $2 "\t" $1}' "$R/programs_after.tsv" | sort >"$R/
 grep -q 'run/current-system/sw/bin' "$R/names_firstpath.tsv" && echo "nix paths present" || true
 
 
-while IFS=$'\t' read -r nm path; do
+# NB: IFS must be set from a real TAB via printf — $'\t' is a bashism and dash (Ubuntu/Debian
+# /bin/sh) reads it as IFS='$\t', which splits program names on 't' and corrupts help/ dirs.
+while IFS="$(printf '\t')" read -r nm path; do
   case " $DENY " in *" $nm "*) continue ;; esac
   hd="$R/help/$nm"
   mkdir -p "$hd"

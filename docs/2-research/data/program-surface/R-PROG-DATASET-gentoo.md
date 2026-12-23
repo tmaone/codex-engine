@@ -1,0 +1,93 @@
+# R-PROG-DATASET-gentoo — program-surface baseline snapshot (Gentoo stage3)
+
+**Snapshot:** `data/programs/gentoo-arm64-2026-12-23/` (git-ignored) · **Protocol:** `docs/3-implementation/22-program-surface-dataset-protocol.md`
+**Harvest:** 2026-12-23T13:31:36Z → 2026-12-23T13:36:58Z UTC (driver wall-clock 5m42s), driver `run_family.sh gentoo gentoo/stage3:latest emerge data/programs/gentoo-arm64-2026-12-23`, organizer `organize.py data/programs/gentoo-arm64-2026-12-23`
+**OS:** Gentoo Linux (rolling, `/etc/os-release` `ID=gentoo`, `VERSION=2.18`) · arch aarch64 (native, `CHOST=aarch64-unknown-linux-gnu`)
+
+## Image identity
+
+| | |
+|---|---|
+| image | `gentoo/stage3:latest` (official) |
+| image id | `sha256:930b63ce3fac2e635f2ca26487b96412555f8a04f3b84c587133220b860de3d6` |
+| repo digest | `gentoo/stage3@sha256:930b63ce3fac2e635f2ca26487b96412555f8a04f3b84c587133220b860de3d6` |
+| image:tag + digest + id + prep commands | `data/programs/gentoo-arm64-2026-12-23/_image.txt` |
+
+## Harness
+
+```
+sh docs/3-implementation/dataset-harness/run_family.sh gentoo gentoo/stage3:latest emerge data/programs/gentoo-arm64-2026-12-23
+python3 docs/3-implementation/dataset-harness/organize.py data/programs/gentoo-arm64-2026-12-23
+```
+
+`prep-gentoo.sh` (sourced by `in_container.sh` inside the container, after the pre-docs census and before
+the post-docs census):
+
+```sh
+echo 'FEATURES="-ipc-sandbox -pid-sandbox -network-sandbox -usersandbox -mount-sandbox -sandbox getbinpkg"' >> /etc/portage/make.conf
+emerge-webrsync -q || echo "PREP-FAIL: emerge-webrsync"
+emerge --quiet --noreplace --getbinpkg --binpkg-respect-use=n \
+  sys-apps/man-pages sys-apps/man-db sys-apps/texinfo app-shells/bash-completion app-portage/gentoolkit \
+  || echo "PREP-FAIL: emerge docs"
+```
+
+**What the image actually ships (2026-12-23) — the protocol's premise is outdated:** `gentoo/stage3` has **no
+ebuild tree** (`/var/db/repos/gentoo` absent, portage logs `Invalid Repository Location`), but it **does
+ship the documentation set**: vdb 292 packages incl. `sys-apps/man-db-2.13.3`, `sys-apps/man-pages-6.17-r1`,
+`sys-apps/texinfo-7.3`, `app-portage/gentoolkit` (`qfile`); `/usr/sbin/{man,mandb,info,qfile}` exist and
+`/usr/share/man/man1` holds 976 files. So the doc install is a no-op for the three packages; prep still
+syncs the tree (needed for `emerge` to resolve anything) and installs what is missing.
+
+**Prep result (~57 s, nothing compiled):**
+- `emerge-webrsync` fetched snapshot `gentoo-20261222.tar.xz` (50.7 MB) → `/var/db/repos/gentoo`.
+- 13 binary packages merged from the preconfigured official binhost
+  (`/etc/portage/binrepos.conf/gentoo.conf` → `https://distfiles.gentoo.org/releases/arm64/binpackages/23.0/arm64`):
+  `miscfiles-1.5-r4` (+11 man1 pages), `gentoo-bashcomp`, `bash-completion-2.18.0`, `python-3.13.18_p1`,
+  `certifi`, `charset-normalizer`, `idna`, `pysocks`, `urllib3`, `requests`, `gemato`, `portage-3.0.83-r2`,
+  `gentoolkit-0.8.2` (upgrade, pulls python 3.13).
+- vdb after prep: 297 packages. Census: 4606 → 4680 entries; the 20 new program names are gentoolkit's
+  `equery`, `eclean*`, `euse`, `epkginfo`, ... plus `python3.13`/`pydoc3.13`.
+- `FEATURES` minus the portage sandboxes (`-ipc-sandbox -pid-sandbox -network-sandbox -usersandbox
+  -mount-sandbox -sandbox`) + `getbinpkg` is required: portage's sandboxes do not work in a plain Docker
+  container; with the binhost no ebuild is compiled, so only binary merges run.
+
+## Counts (from `_snapshot.json`)
+
+| metric | value |
+|---|---|
+| programs_total | 1476 |
+| programs_added_for_docs | 20 |
+| programs_system_internal | 14 |
+| with_man | 784 |
+| man_files (attached to a program) | 851 |
+| with_help_capture | 1438 |
+| man corpus files in `os/man/` | 7800 (C-locale 6757, localised 1043) — all `.bz2` |
+| `/usr/share/doc` files in `os/docs/` | 2462 |
+| info files in `os/info/` | 105 |
+| packages installed (`raw/meta/packages.tsv`, vdb) | 297 |
+| size on disk | 510M |
+| help capture files (`raw/help/`) | 43140 (outputs ≥256 KiB cap: 42) |
+
+## Failures and caveats
+
+- **No emerge failure**: the Gentoo path works well inside the time budget (~1 min prep, entire harvest
+  5m42s). No `PREP-FAIL` line in `raw/harvest.log`.
+- **Harness fixes made during this family (both affect any family, not only Gentoo):**
+  1. `organize.py` man-page regex only accepted `.gz`; Gentoo's portage compresses man pages with
+     **bzip2**, so only 45 pages attached (`with_man` 44). Extended the suffix group to
+     `(gz|bz2|xz|zst|lzma)`; re-organized → 851 attached, 784 programs. All Gentoo man files stay in
+     their native `.bz2` (protocol §2: "compressed or not"; nothing is decompressed by the harness).
+  2. `in_container.sh` `emerge` owner branch wrote only `world.txt` + `pkgdirs.txt` (categories), no package
+     list (`world` = the 4 packages prep added). Added `ls -d /var/db/pkg/*/*` → `meta/packages.tsv`
+     (297 packages); `packages.tsv` for this snapshot was generated by re-running prep in a throwaway
+     container of the same digest and re-organizing.
+- `owner` comes from `qfile -v` and includes the version (`sys-devel/binutils-2.47:`); 267 of 1476 programs
+  have an empty owner (no vdb match for e.g. paths under `/usr/lib/...` symlink targets).
+- Gentoo keeps package docs in `/usr/share/doc/<pkg>-<ver>/`, so `organize.py` attaches **no** per-program
+  `docs/` dir (`doc_dir: null` for all); the whole tree (2462 files) is in `os/docs/doc/`.
+- 42 help outputs hit the 256 KiB `ulimit -f` cap and are truncated (harness cap working as designed).
+- Help probing is the harness default: 10 forms per program, 1 s timeout, closed stdin; subcommand probing
+  (protocol §4 step 4) is not implemented in this harness version.
+- `os/completions/` is empty (`organize.py` attaches completions to programs only — 151 programs here);
+  localised man pages are stored although protocol §11 says record-count-only.
+- The frame is the stage3 tarball's @system set + the doc packages, not a desktop install (protocol §9).
