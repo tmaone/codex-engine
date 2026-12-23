@@ -122,7 +122,7 @@ Deny-listed programs (as designed) also hide their subcommands: `apt`, `apt-get`
 largest missing subcommand surfaces. Harness: `extract_subcommands.py`, `organize_subcommands.py`,
 `probe_subcommands.sh`, `run_subcommands.sh`, `subcommands_macos.py`, `subcmd_parse.py`.
 
-## 7. What the dataset is now for (next) — first evaluation done (`2-R25`)
+## 7. What the dataset is now for (next) — evaluations done (`2-R25`, `2-R26`, `2-R27`)
 
 **Model evaluation on the extracted documentation** — the point of the dataset. First pass
 (`2-R25`) on the 60-doc stratified set (`EVAL-set.jsonl`; 20 man / 20 help / 20 subcommand help,
@@ -140,6 +140,26 @@ anywhere, the grammar holds; termination does not). **4B is fluent but fabricate
 returned names absent from the text, 78 of them in `flock(2)` alone) and needs a closed-world
 gate. The model adds little over a deterministic regex extractor (bundled shorts, non-letter
 shorts, `--[no-]…`); the floor question is settled, the gate is not optional.
+
+### 7.1 The 150-document round (`2-R26`) and the 2B characterisation (`2-R27`)
+
+The owner's follow-up — 150 programs, a schema whose caps come from the grammar's worst case
+(100 options, 3,500-token cap, 12,000-char window), a four-level preamble ablation, and the
+grammar/schema experiments — is written up in **`2-R26-program-surface-150-eval.md`** with the
+host measurements behind it in **`2-R27-llm-2b-characterisation.md`**. Set:
+`EVAL-set-150.jsonl` (50 man / 50 help / 50 sub, 9 families, seed 20261224; decompressed, man
+rendered, non-docs dropped; 2,523 candidates, 16 option-less docs). Headline, 2B at the
+recommended preamble (P2 = role + task description): **100 % valid, 0 % truncated, 78.3 % recall
+(84.9 % long), 99.4 % dash retention, 10.2 % invented**; the task description is worth +31.8
+points of recall over the bare instruction, a role alone is worse than bare (−8.7 valid), and the
+"program distributed by default with Linux/macOS" sentence costs +6.7 points of invented names.
+A **post-filter gate `name ∈ document text` removes every invented name at −0.1 recall and no
+cost** — the decisive improvement. 0.8B still unusable (51.8 % recall, 75.6 % dash); 4B at P2 is
+clean (5.2 % invented on the matched 50) but only +2.6 recall for 1.8× latency and 4× memory,
+which on this host is ~31 generated tok/s and 2,758 prompt tokens per 12k-char document. Preamble
+texts and all per-run artifacts sit beside the set (`EVAL150-preambles.json`,
+`EVAL150-summary.json`, `EVAL150-scored-*.jsonl`); the 2B extractor needs 1.7 GB RSS at
+`-c 8192 -t 4 -np 1` and does not benefit from batching.
 
 ## 8. Limits and exclusions (stated, not hidden)
 
