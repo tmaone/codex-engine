@@ -105,6 +105,13 @@ smb-sync-preferences tftpd sshd-keygen-wrapper sshd-session sshd-auth ssh-keysig
 ssh-sk-helper pboard getty java_home mdmclient installer-core pcapd watchdogd DumpPanic spindump_agent
 ReportMemoryException security_authtrampoline`.
 **Resolved on this surface: 107 names** (full list `raw/meta/denylist.txt`), 6.8 % of 1,566.
+Those 107 are **not** part of the main sweep's help capture, but they are no longer undocumented by
+construction: they are probed separately inside a read-only seatbelt sandbox (10 forms, ids
+`help/{11..20}`, no writable path, no socket) — counts, per-program results and the documentation
+audit of the denied and SIGKILLed programs are in `R-PROG-SANDBOX-macos.md`, driver
+`docs/3-implementation/dataset-harness/denied_probe_macos.py`. `programs/<name>/help_denied.json` +
+`meta.json.help_denied` hold the result (~30 s for all 107; re-run it after any `organize.py` run,
+which rebuilds `meta.json` without the `help_denied` key).
 
 ## Locale
 
