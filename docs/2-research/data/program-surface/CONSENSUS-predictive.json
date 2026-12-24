@@ -1,0 +1,1408 @@
+{
+ "meta": {
+  "report": "2-R29 cross-family consensus, section 4 (predictive value)",
+  "question": "option documented in >=k OTHER families but not in family X docs: is it in X?"
+ },
+ "macos_strings": {
+  "truth": "CENSUS-strings-macos-candidates.tsv: tokens found by `strings -a` in the shipped binary and NOT in the program's raw docs regex set (2-R28; 27/30 = 90% true on manual review)",
+  "rows": [
+   {
+    "k_other": 1,
+    "mac_docs": "has_docs",
+    "candidates": 2460,
+    "in_binary": 53,
+    "rate": 0.0215,
+    "note": "absent from TSV means not proven absent (strings regex recall < 1)"
+   },
+   {
+    "k_other": 1,
+    "mac_docs": "no_docs",
+    "candidates": 2,
+    "in_binary": 0,
+    "rate": 0.0,
+    "note": "absent from TSV means not proven absent (strings regex recall < 1)"
+   },
+   {
+    "k_other": 2,
+    "mac_docs": "has_docs",
+    "candidates": 2333,
+    "in_binary": 52,
+    "rate": 0.0223,
+    "note": "absent from TSV means not proven absent (strings regex recall < 1)"
+   },
+   {
+    "k_other": 2,
+    "mac_docs": "no_docs",
+    "candidates": 2,
+    "in_binary": 0,
+    "rate": 0.0,
+    "note": "absent from TSV means not proven absent (strings regex recall < 1)"
+   },
+   {
+    "k_other": 3,
+    "mac_docs": "has_docs",
+    "candidates": 2180,
+    "in_binary": 44,
+    "rate": 0.0202,
+    "note": "absent from TSV means not proven absent (strings regex recall < 1)"
+   },
+   {
+    "k_other": 3,
+    "mac_docs": "no_docs",
+    "candidates": 2,
+    "in_binary": 0,
+    "rate": 0.0,
+    "note": "absent from TSV means not proven absent (strings regex recall < 1)"
+   },
+   {
+    "k_other": 5,
+    "mac_docs": "has_docs",
+    "candidates": 1740,
+    "in_binary": 18,
+    "rate": 0.0103,
+    "note": "absent from TSV means not proven absent (strings regex recall < 1)"
+   },
+   {
+    "k_other": 5,
+    "mac_docs": "no_docs",
+    "candidates": 2,
+    "in_binary": 0,
+    "rate": 0.0,
+    "note": "absent from TSV means not proven absent (strings regex recall < 1)"
+   }
+  ],
+  "hits_sample": [
+   {
+    "program": "awk",
+    "option": "--version",
+    "k_other": 5
+   },
+   {
+    "program": "bashbug",
+    "option": "--version",
+    "k_other": 7
+   },
+   {
+    "program": "curl",
+    "option": "--tls-earlydata",
+    "k_other": 4
+   },
+   {
+    "program": "curl",
+    "option": "--skip-existing",
+    "k_other": 4
+   },
+   {
+    "program": "curl",
+    "option": "--upload-flags",
+    "k_other": 4
+   },
+   {
+    "program": "curl",
+    "option": "--vlan-priority",
+    "k_other": 4
+   },
+   {
+    "program": "curl",
+    "option": "--ssl-sessions",
+    "k_other": 4
+   },
+   {
+    "program": "curl",
+    "option": "--mptcp",
+    "k_other": 4
+   },
+   {
+    "program": "curl",
+    "option": "--keepalive-cnt",
+    "k_other": 4
+   },
+   {
+    "program": "curl",
+    "option": "--sigalgs",
+    "k_other": 4
+   },
+   {
+    "program": "curl",
+    "option": "--ip-tos",
+    "k_other": 4
+   },
+   {
+    "program": "curl",
+    "option": "--ech",
+    "k_other": 4
+   },
+   {
+    "program": "curl",
+    "option": "--dump-ca-embed",
+    "k_other": 4
+   },
+   {
+    "program": "curl-config",
+    "option": "--built-shared",
+    "k_other": 2
+   },
+   {
+    "program": "curl-config",
+    "option": "--features",
+    "k_other": 2
+   },
+   {
+    "program": "diff",
+    "option": "--color",
+    "k_other": 5
+   },
+   {
+    "program": "diff3",
+    "option": "--strip-trailing-cr",
+    "k_other": 5
+   },
+   {
+    "program": "egrep",
+    "option": "--devices",
+    "k_other": 7
+   },
+   {
+    "program": "fgrep",
+    "option": "--devices",
+    "k_other": 7
+   },
+   {
+    "program": "grep",
+    "option": "--devices",
+    "k_other": 7
+   },
+   {
+    "program": "gzip",
+    "option": "--ascii",
+    "k_other": 6
+   },
+   {
+    "program": "patch",
+    "option": "--posix",
+    "k_other": 2
+   },
+   {
+    "program": "patch",
+    "option": "--quoting-style",
+    "k_other": 2
+   },
+   {
+    "program": "patch",
+    "option": "--get",
+    "k_other": 2
+   },
+   {
+    "program": "rsync",
+    "option": "--relative",
+    "k_other": 4
+   },
+   {
+    "program": "rsync",
+    "option": "--fuzzy",
+    "k_other": 4
+   },
+   {
+    "program": "rsync",
+    "option": "--ignore-times",
+    "k_other": 4
+   },
+   {
+    "program": "rsync",
+    "option": "--sparse",
+    "k_other": 4
+   },
+   {
+    "program": "rsync",
+    "option": "--block-size",
+    "k_other": 4
+   },
+   {
+    "program": "rsync",
+    "option": "--daemon",
+    "k_other": 4
+   }
+  ],
+  "detail_sample": [
+   {
+    "program": "[",
+    "option": "--version",
+    "k_other": 7,
+    "mac_has_docs": false,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "[",
+    "option": "--help",
+    "k_other": 7,
+    "mac_has_docs": false,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "[",
+    "option": "--version",
+    "k_other": 7,
+    "mac_has_docs": false,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "[",
+    "option": "--help",
+    "k_other": 7,
+    "mac_has_docs": false,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "apropos",
+    "option": "--and",
+    "k_other": 7,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "apropos",
+    "option": "--exact",
+    "k_other": 7,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "apropos",
+    "option": "--config-file",
+    "k_other": 7,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "apropos",
+    "option": "--help",
+    "k_other": 7,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "apropos",
+    "option": "--wildcard",
+    "k_other": 7,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "apropos",
+    "option": "--regex",
+    "k_other": 7,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "apropos",
+    "option": "--verbose",
+    "k_other": 7,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "apropos",
+    "option": "--usage",
+    "k_other": 7,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "apropos",
+    "option": "--sections",
+    "k_other": 7,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "apropos",
+    "option": "--systems",
+    "k_other": 7,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "apropos",
+    "option": "--long",
+    "k_other": 7,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "apropos",
+    "option": "--version",
+    "k_other": 7,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "apropos",
+    "option": "--manpath",
+    "k_other": 7,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "apropos",
+    "option": "--section",
+    "k_other": 7,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "apropos",
+    "option": "--locale",
+    "k_other": 7,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "apropos",
+    "option": "--debug",
+    "k_other": 7,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "apropos",
+    "option": "--and",
+    "k_other": 7,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "apropos",
+    "option": "--exact",
+    "k_other": 7,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "apropos",
+    "option": "--config-file",
+    "k_other": 7,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "apropos",
+    "option": "--help",
+    "k_other": 7,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "apropos",
+    "option": "--wildcard",
+    "k_other": 7,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "apropos",
+    "option": "--regex",
+    "k_other": 7,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "apropos",
+    "option": "--verbose",
+    "k_other": 7,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "apropos",
+    "option": "--usage",
+    "k_other": 7,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "apropos",
+    "option": "--sections",
+    "k_other": 7,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "apropos",
+    "option": "--systems",
+    "k_other": 7,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "apropos",
+    "option": "--long",
+    "k_other": 7,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "apropos",
+    "option": "--version",
+    "k_other": 7,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "apropos",
+    "option": "--manpath",
+    "k_other": 7,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "apropos",
+    "option": "--section",
+    "k_other": 7,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "apropos",
+    "option": "--locale",
+    "k_other": 7,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "apropos",
+    "option": "--debug",
+    "k_other": 7,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "arch",
+    "option": "--usage",
+    "k_other": 6,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "arch",
+    "option": "--version",
+    "k_other": 6,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "arch",
+    "option": "--help",
+    "k_other": 6,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "arch",
+    "option": "--usage",
+    "k_other": 6,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "arch",
+    "option": "--version",
+    "k_other": 6,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "arch",
+    "option": "--help",
+    "k_other": 6,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "arp",
+    "option": "--delete",
+    "k_other": 3,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "arp",
+    "option": "--use-device",
+    "k_other": 3,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "arp",
+    "option": "--verbose",
+    "k_other": 3,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "arp",
+    "option": "--usage",
+    "k_other": 3,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "arp",
+    "option": "--numeric",
+    "k_other": 3,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "arp",
+    "option": "--device",
+    "k_other": 3,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "arp",
+    "option": "--file",
+    "k_other": 3,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "arp",
+    "option": "--set",
+    "k_other": 3,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "arp",
+    "option": "--protocol",
+    "k_other": 3,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "arp",
+    "option": "--delete",
+    "k_other": 3,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "arp",
+    "option": "--use-device",
+    "k_other": 3,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "arp",
+    "option": "--verbose",
+    "k_other": 3,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "arp",
+    "option": "--usage",
+    "k_other": 3,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "arp",
+    "option": "--numeric",
+    "k_other": 3,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "arp",
+    "option": "--device",
+    "k_other": 3,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "arp",
+    "option": "--file",
+    "k_other": 3,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "arp",
+    "option": "--set",
+    "k_other": 3,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "arp",
+    "option": "--protocol",
+    "k_other": 3,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "awk",
+    "option": "--csv",
+    "k_other": 5,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "awk",
+    "option": "--posix",
+    "k_other": 5,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "awk",
+    "option": "--use-lc-numeric",
+    "k_other": 5,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "awk",
+    "option": "--non-decimal-data",
+    "k_other": 5,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "awk",
+    "option": "--dump-variables",
+    "k_other": 5,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "awk",
+    "option": "--lint-old",
+    "k_other": 5,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "awk",
+    "option": "--re-interval",
+    "k_other": 5,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "awk",
+    "option": "--include",
+    "k_other": 5,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "awk",
+    "option": "--exec",
+    "k_other": 5,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "awk",
+    "option": "--bignum",
+    "k_other": 5,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "awk",
+    "option": "--source",
+    "k_other": 5,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "awk",
+    "option": "--no-optimize",
+    "k_other": 5,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "awk",
+    "option": "--trace",
+    "k_other": 5,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "awk",
+    "option": "--traditional",
+    "k_other": 5,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "awk",
+    "option": "--load",
+    "k_other": 5,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "awk",
+    "option": "--characters-as-bytes",
+    "k_other": 5,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "awk",
+    "option": "--field-separator",
+    "k_other": 5,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "awk",
+    "option": "--file",
+    "k_other": 5,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "awk",
+    "option": "--pretty-print",
+    "k_other": 5,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   },
+   {
+    "program": "awk",
+    "option": "--assign",
+    "k_other": 5,
+    "mac_has_docs": true,
+    "in_binary_tsv": false
+   }
+  ]
+ },
+ "completions": {
+  "macos-27.3": {
+   "rows": [
+    {
+     "k_other": 1,
+     "candidates": 1415,
+     "in_completions": 1076,
+     "rate": 0.7604
+    },
+    {
+     "k_other": 2,
+     "candidates": 1374,
+     "in_completions": 1071,
+     "rate": 0.7795
+    },
+    {
+     "k_other": 3,
+     "candidates": 1307,
+     "in_completions": 1017,
+     "rate": 0.7781
+    },
+    {
+     "k_other": 5,
+     "candidates": 1034,
+     "in_completions": 830,
+     "rate": 0.8027
+    }
+   ],
+   "baseline_doc_in_completions": {
+    "docs_names": 499,
+    "also_in_completions": 331,
+    "rate": 0.6633
+   },
+   "completion_only_support": {
+    "total": 1253,
+    "ge1": 1076,
+    "ge2": 1071,
+    "ge3": 1017,
+    "ge5": 830,
+    "share_ge2": 0.8547
+   }
+  },
+  "ubuntu-26.04": {
+   "rows": [
+    {
+     "k_other": 1,
+     "candidates": 313,
+     "in_completions": 14,
+     "rate": 0.0447
+    },
+    {
+     "k_other": 2,
+     "candidates": 102,
+     "in_completions": 12,
+     "rate": 0.1176
+    },
+    {
+     "k_other": 3,
+     "candidates": 73,
+     "in_completions": 6,
+     "rate": 0.0822
+    },
+    {
+     "k_other": 5,
+     "candidates": 30,
+     "in_completions": 2,
+     "rate": 0.0667
+    }
+   ],
+   "baseline_doc_in_completions": {
+    "docs_names": 1985,
+    "also_in_completions": 1230,
+    "rate": 0.6196
+   },
+   "completion_only_support": {
+    "total": 134,
+    "ge1": 14,
+    "ge2": 12,
+    "ge3": 6,
+    "ge5": 2,
+    "share_ge2": 0.0896
+   }
+  },
+  "debian-13": {
+   "rows": [
+    {
+     "k_other": 1,
+     "candidates": 349,
+     "in_completions": 20,
+     "rate": 0.0573
+    },
+    {
+     "k_other": 2,
+     "candidates": 130,
+     "in_completions": 14,
+     "rate": 0.1077
+    },
+    {
+     "k_other": 3,
+     "candidates": 102,
+     "in_completions": 8,
+     "rate": 0.0784
+    },
+    {
+     "k_other": 5,
+     "candidates": 54,
+     "in_completions": 1,
+     "rate": 0.0185
+    }
+   ],
+   "baseline_doc_in_completions": {
+    "docs_names": 2065,
+    "also_in_completions": 1450,
+    "rate": 0.7022
+   },
+   "completion_only_support": {
+    "total": 239,
+    "ge1": 20,
+    "ge2": 14,
+    "ge3": 8,
+    "ge5": 1,
+    "share_ge2": 0.0586
+   }
+  },
+  "fedora-45": {
+   "rows": [
+    {
+     "k_other": 1,
+     "candidates": 492,
+     "in_completions": 45,
+     "rate": 0.0915
+    },
+    {
+     "k_other": 2,
+     "candidates": 370,
+     "in_completions": 44,
+     "rate": 0.1189
+    },
+    {
+     "k_other": 3,
+     "candidates": 368,
+     "in_completions": 44,
+     "rate": 0.1196
+    },
+    {
+     "k_other": 5,
+     "candidates": 335,
+     "in_completions": 44,
+     "rate": 0.1313
+    }
+   ],
+   "baseline_doc_in_completions": {
+    "docs_names": 2242,
+    "also_in_completions": 1938,
+    "rate": 0.8644
+   },
+   "completion_only_support": {
+    "total": 255,
+    "ge1": 45,
+    "ge2": 44,
+    "ge3": 44,
+    "ge5": 44,
+    "share_ge2": 0.1725
+   }
+  },
+  "opensuse-tumbleweed": {
+   "rows": [
+    {
+     "k_other": 1,
+     "candidates": 150,
+     "in_completions": 5,
+     "rate": 0.0333
+    },
+    {
+     "k_other": 2,
+     "candidates": 29,
+     "in_completions": 4,
+     "rate": 0.1379
+    },
+    {
+     "k_other": 3,
+     "candidates": 1,
+     "in_completions": 0,
+     "rate": 0.0
+    }
+   ],
+   "baseline_doc_in_completions": {
+    "docs_names": 1769,
+    "also_in_completions": 1560,
+    "rate": 0.8819
+   },
+   "completion_only_support": {
+    "total": 145,
+    "ge1": 5,
+    "ge2": 4,
+    "ge3": 0,
+    "ge5": 0,
+    "share_ge2": 0.0276
+   }
+  },
+  "arch": {
+   "rows": [
+    {
+     "k_other": 1,
+     "candidates": 170,
+     "in_completions": 7,
+     "rate": 0.0412
+    },
+    {
+     "k_other": 2,
+     "candidates": 35,
+     "in_completions": 6,
+     "rate": 0.1714
+    },
+    {
+     "k_other": 3,
+     "candidates": 7,
+     "in_completions": 2,
+     "rate": 0.2857
+    },
+    {
+     "k_other": 5,
+     "candidates": 5,
+     "in_completions": 0,
+     "rate": 0.0
+    }
+   ],
+   "baseline_doc_in_completions": {
+    "docs_names": 2704,
+    "also_in_completions": 2301,
+    "rate": 0.851
+   },
+   "completion_only_support": {
+    "total": 246,
+    "ge1": 7,
+    "ge2": 6,
+    "ge3": 2,
+    "ge5": 0,
+    "share_ge2": 0.0244
+   }
+  },
+  "gentoo": {
+   "rows": [
+    {
+     "k_other": 1,
+     "candidates": 166,
+     "in_completions": 9,
+     "rate": 0.0542
+    },
+    {
+     "k_other": 2,
+     "candidates": 33,
+     "in_completions": 8,
+     "rate": 0.2424
+    },
+    {
+     "k_other": 3,
+     "candidates": 5,
+     "in_completions": 4,
+     "rate": 0.8
+    }
+   ],
+   "baseline_doc_in_completions": {
+    "docs_names": 1792,
+    "also_in_completions": 1545,
+    "rate": 0.8622
+   },
+   "completion_only_support": {
+    "total": 159,
+    "ge1": 9,
+    "ge2": 8,
+    "ge3": 4,
+    "ge5": 0,
+    "share_ge2": 0.0503
+   }
+  },
+  "nixos-system-26.11": {
+   "rows": [
+    {
+     "k_other": 1,
+     "candidates": 139,
+     "in_completions": 11,
+     "rate": 0.0791
+    },
+    {
+     "k_other": 2,
+     "candidates": 13,
+     "in_completions": 10,
+     "rate": 0.7692
+    },
+    {
+     "k_other": 3,
+     "candidates": 3,
+     "in_completions": 3,
+     "rate": 1.0
+    },
+    {
+     "k_other": 5,
+     "candidates": 1,
+     "in_completions": 1,
+     "rate": 1.0
+    }
+   ],
+   "baseline_doc_in_completions": {
+    "docs_names": 2303,
+    "also_in_completions": 2006,
+    "rate": 0.871
+   },
+   "completion_only_support": {
+    "total": 236,
+    "ge1": 11,
+    "ge2": 10,
+    "ge3": 3,
+    "ge5": 1,
+    "share_ge2": 0.0424
+   }
+  },
+  "alpine-3.24": {
+   "rows": [],
+   "baseline_doc_in_completions": {
+    "docs_names": 0,
+    "also_in_completions": 0,
+    "rate": null
+   },
+   "completion_only_support": {
+    "total": 0,
+    "ge1": 0,
+    "ge2": 0,
+    "ge3": 0,
+    "ge5": 0,
+    "share_ge2": null
+   }
+  }
+ },
+ "linux_strings": {
+  "ubuntu": {
+   "truth": "CENSUS-strings-linux.json tokens_all for the 50-program stock-image sample",
+   "rows": [
+    {
+     "k_other": 1,
+     "class": "own",
+     "candidates": 16,
+     "in_binary": 1,
+     "rate": 0.0625
+    },
+    {
+     "k_other": 2,
+     "class": "own",
+     "candidates": 11,
+     "in_binary": 1,
+     "rate": 0.0909
+    },
+    {
+     "k_other": 3,
+     "class": "own",
+     "candidates": 11,
+     "in_binary": 1,
+     "rate": 0.0909
+    },
+    {
+     "k_other": 5,
+     "class": "own",
+     "candidates": 9,
+     "in_binary": 0,
+     "rate": 0.0
+    }
+   ],
+   "baseline_docs": {
+    "doc_names_shape": 223,
+    "found": 133,
+    "rate": 0.5964
+   }
+  },
+  "fedora": {
+   "truth": "CENSUS-strings-linux.json tokens_all for the 50-program stock-image sample",
+   "rows": [
+    {
+     "k_other": 1,
+     "class": "multicall",
+     "candidates": 18,
+     "in_binary": 2,
+     "rate": 0.1111
+    },
+    {
+     "k_other": 1,
+     "class": "own",
+     "candidates": 97,
+     "in_binary": 0,
+     "rate": 0.0
+    },
+    {
+     "k_other": 2,
+     "class": "multicall",
+     "candidates": 6,
+     "in_binary": 1,
+     "rate": 0.1667
+    },
+    {
+     "k_other": 2,
+     "class": "own",
+     "candidates": 6,
+     "in_binary": 0,
+     "rate": 0.0
+    },
+    {
+     "k_other": 3,
+     "class": "multicall",
+     "candidates": 4,
+     "in_binary": 1,
+     "rate": 0.25
+    }
+   ],
+   "baseline_docs": {
+    "doc_names_shape": 474,
+    "found": 273,
+    "rate": 0.5759
+   }
+  },
+  "alpine": {
+   "truth": "CENSUS-strings-linux.json tokens_all for the 50-program stock-image sample",
+   "rows": [
+    {
+     "k_other": 1,
+     "class": "multicall",
+     "candidates": 449,
+     "in_binary": 57,
+     "rate": 0.1269
+    },
+    {
+     "k_other": 2,
+     "class": "multicall",
+     "candidates": 330,
+     "in_binary": 56,
+     "rate": 0.1697
+    },
+    {
+     "k_other": 3,
+     "class": "multicall",
+     "candidates": 264,
+     "in_binary": 48,
+     "rate": 0.1818
+    },
+    {
+     "k_other": 5,
+     "class": "multicall",
+     "candidates": 224,
+     "in_binary": 42,
+     "rate": 0.1875
+    }
+   ],
+   "baseline_docs": {
+    "doc_names_shape": 2,
+    "found": 0,
+    "rate": 0.0
+   }
+  }
+ },
+ "baselines": {
+  "macos_documented_name_in_binary": {
+   "documented_pairs_found_in_binary": 1136,
+   "documented_long_names_shape": 1502,
+   "documented_long_names_shape_roff_unescaped": 1772,
+   "rate": 0.7563,
+   "note": "sum over shared-name macOS programs of per_program.documented / count of roff-raw long doc names of strings-regex shape; both are lower bounds from the same strings probe"
+  }
+ },
+ "linux_strings_pooled_own": [
+  {
+   "k_other": 1,
+   "candidates": 113,
+   "in_binary": 1,
+   "rate": 0.0088
+  },
+  {
+   "k_other": 2,
+   "candidates": 17,
+   "in_binary": 1,
+   "rate": 0.0588
+  },
+  {
+   "k_other": 3,
+   "candidates": 11,
+   "in_binary": 1,
+   "rate": 0.0909
+  },
+  {
+   "k_other": 5,
+   "candidates": 9,
+   "in_binary": 0,
+   "rate": 0.0
+  }
+ ],
+ "same_implementation": {
+  "completions": {
+   "macos-27.3": [
+    {
+     "k_other": 1,
+     "candidates": 27,
+     "in_completions": 16,
+     "rate": 0.5926
+    },
+    {
+     "k_other": 2,
+     "candidates": 25,
+     "in_completions": 16,
+     "rate": 0.64
+    },
+    {
+     "k_other": 3,
+     "candidates": 19,
+     "in_completions": 13,
+     "rate": 0.6842
+    },
+    {
+     "k_other": 5,
+     "candidates": 7,
+     "in_completions": 3,
+     "rate": 0.4286
+    }
+   ],
+   "ubuntu-26.04": [
+    {
+     "k_other": 1,
+     "candidates": 147,
+     "in_completions": 6,
+     "rate": 0.0408
+    },
+    {
+     "k_other": 2,
+     "candidates": 21,
+     "in_completions": 2,
+     "rate": 0.0952
+    },
+    {
+     "k_other": 3,
+     "candidates": 21,
+     "in_completions": 2,
+     "rate": 0.0952
+    },
+    {
+     "k_other": 5,
+     "candidates": 3,
+     "in_completions": 2,
+     "rate": 0.6667
+    }
+   ],
+   "debian-13": [
+    {
+     "k_other": 1,
+     "candidates": 105,
+     "in_completions": 1,
+     "rate": 0.0095
+    },
+    {
+     "k_other": 2,
+     "candidates": 18,
+     "in_completions": 0,
+     "rate": 0.0
+    },
+    {
+     "k_other": 3,
+     "candidates": 18,
+     "in_completions": 0,
+     "rate": 0.0
+    }
+   ],
+   "fedora-45": [],
+   "opensuse-tumbleweed": [],
+   "arch": [],
+   "gentoo": [],
+   "nixos-system-26.11": [
+    {
+     "k_other": 1,
+     "candidates": 2,
+     "in_completions": 0,
+     "rate": 0.0
+    }
+   ],
+   "alpine-3.24": []
+  },
+  "linux_strings": {
+   "ubuntu": [
+    {
+     "k_other": 1,
+     "class": "own",
+     "candidates": 4,
+     "in_binary": 1,
+     "rate": 0.25
+    },
+    {
+     "k_other": 2,
+     "class": "own",
+     "candidates": 2,
+     "in_binary": 1,
+     "rate": 0.5
+    },
+    {
+     "k_other": 3,
+     "class": "own",
+     "candidates": 2,
+     "in_binary": 1,
+     "rate": 0.5
+    }
+   ],
+   "fedora": [
+    {
+     "k_other": 1,
+     "class": "own",
+     "candidates": 1,
+     "in_binary": 0,
+     "rate": 0.0
+    }
+   ],
+   "alpine": []
+  },
+  "macos_strings": {
+   "note": "no second bsd-class family exists, so the same-implementation pool is empty on macOS"
+  }
+ }
+}

@@ -1,0 +1,2831 @@
+{
+ "meta": {
+  "report": "2-R29 cross-family consensus, section 3 (implementation identity)",
+  "class_rules": "busybox: real_path/owner/text; uutils: rust-coreutils doc_dir; mawk/gawk: real_path basename; bsd: com.apple owner or BSD man text; gnu: GNU text markers"
+ },
+ "names": {},
+ "split_names": [
+  {
+   "program": "[",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "adduser",
+   "partition": {
+    "ubuntu-26.04": "gnu",
+    "debian-13": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "arch",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "arp",
+   "partition": {
+    "macos-27.3": "bsd",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "awk",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "mawk",
+    "debian-13": "mawk",
+    "fedora-45": "gawk",
+    "opensuse-tumbleweed": "gawk",
+    "arch": "gawk",
+    "gentoo": "gawk",
+    "nixos-system-26.11": "gawk",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "b2sum",
+   "partition": {
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu"
+   }
+  },
+  {
+   "program": "base32",
+   "partition": {
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu"
+   }
+  },
+  {
+   "program": "base64",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "basename",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "basenc",
+   "partition": {
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu"
+   }
+  },
+  {
+   "program": "bc",
+   "partition": {
+    "macos-27.3": "gnu",
+    "fedora-45": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "bunzip2",
+   "partition": {
+    "macos-27.3": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "bzcat",
+   "partition": {
+    "macos-27.3": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "bzip2",
+   "partition": {
+    "macos-27.3": "gnu",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "arch": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "cal",
+   "partition": {
+    "macos-27.3": "bsd",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "cat",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "chcon",
+   "partition": {
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "nixos-system-26.11": "gnu"
+   }
+  },
+  {
+   "program": "chgrp",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "chmod",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "chown",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "chroot",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "cksum",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "clear",
+   "partition": {
+    "macos-27.3": "gnu",
+    "ubuntu-26.04": "gnu",
+    "debian-13": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "cmp",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "gnu",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "comm",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "cp",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "gnu",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "cpio",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "gnu",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "crontab",
+   "partition": {
+    "macos-27.3": "bsd",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "csplit",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu"
+   }
+  },
+  {
+   "program": "cut",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "date",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "dc",
+   "partition": {
+    "macos-27.3": "gnu",
+    "fedora-45": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "dd",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "deluser",
+   "partition": {
+    "ubuntu-26.04": "gnu",
+    "debian-13": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "df",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "gnu",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "diff",
+   "partition": {
+    "macos-27.3": "bsd",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "diff3",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "gnu",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu"
+   }
+  },
+  {
+   "program": "dir",
+   "partition": {
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu"
+   }
+  },
+  {
+   "program": "dircolors",
+   "partition": {
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu"
+   }
+  },
+  {
+   "program": "dirname",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "dmesg",
+   "partition": {
+    "macos-27.3": "bsd",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "du",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "echo",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "ed",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "gnu",
+    "fedora-45": "gnu"
+   }
+  },
+  {
+   "program": "egrep",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "gnu",
+    "debian-13": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "env",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "expand",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "expr",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "factor",
+   "partition": {
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "false",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "fdisk",
+   "partition": {
+    "macos-27.3": "bsd",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "fgrep",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "gnu",
+    "debian-13": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "find",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "gnu",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "fmt",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu"
+   }
+  },
+  {
+   "program": "fold",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "free",
+   "partition": {
+    "ubuntu-26.04": "gnu",
+    "debian-13": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "fsck",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "gnu",
+    "fedora-45": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "fuser",
+   "partition": {
+    "ubuntu-26.04": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "gencat",
+   "partition": {
+    "macos-27.3": "bsd",
+    "fedora-45": "gnu"
+   }
+  },
+  {
+   "program": "getconf",
+   "partition": {
+    "macos-27.3": "bsd",
+    "fedora-45": "gnu",
+    "nixos-system-26.11": "gnu"
+   }
+  },
+  {
+   "program": "getopt",
+   "partition": {
+    "macos-27.3": "bsd",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "getty",
+   "partition": {
+    "macos-27.3": "bsd",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "grep",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "gnu",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "groups",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "gunzip",
+   "partition": {
+    "macos-27.3": "bsd",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "gzip",
+   "partition": {
+    "macos-27.3": "bsd",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "halt",
+   "partition": {
+    "macos-27.3": "bsd",
+    "gentoo": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "head",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "hexdump",
+   "partition": {
+    "macos-27.3": "bsd",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "hostid",
+   "partition": {
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "hostname",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "bsd",
+    "debian-13": "bsd",
+    "gentoo": "bsd",
+    "nixos-system-26.11": "bsd",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "iconv",
+   "partition": {
+    "macos-27.3": "bsd",
+    "fedora-45": "gnu"
+   }
+  },
+  {
+   "program": "id",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "ifconfig",
+   "partition": {
+    "macos-27.3": "bsd",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "init",
+   "partition": {
+    "gentoo": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "install",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "ipcrm",
+   "partition": {
+    "macos-27.3": "bsd",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "ipcs",
+   "partition": {
+    "macos-27.3": "bsd",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "join",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu"
+   }
+  },
+  {
+   "program": "kill",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "gnu",
+    "debian-13": "gnu",
+    "gentoo": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "killall",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "killall5",
+   "partition": {
+    "ubuntu-26.04": "gnu",
+    "debian-13": "gnu",
+    "gentoo": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "last",
+   "partition": {
+    "macos-27.3": "bsd",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "less",
+   "partition": {
+    "macos-27.3": "bsd",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "link",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "ln",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "locale",
+   "partition": {
+    "macos-27.3": "bsd",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu"
+   }
+  },
+  {
+   "program": "localedef",
+   "partition": {
+    "macos-27.3": "bsd",
+    "fedora-45": "gnu"
+   }
+  },
+  {
+   "program": "logger",
+   "partition": {
+    "macos-27.3": "bsd",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "login",
+   "partition": {
+    "macos-27.3": "bsd",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "logname",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu"
+   }
+  },
+  {
+   "program": "ls",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "lsof",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "bsd",
+    "debian-13": "bsd",
+    "fedora-45": "bsd",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "md5sum",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "mesg",
+   "partition": {
+    "macos-27.3": "bsd",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "mkdir",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "mkdosfs",
+   "partition": {
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "mkfifo",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "mknod",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "mktemp",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "more",
+   "partition": {
+    "macos-27.3": "bsd",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "mount",
+   "partition": {
+    "macos-27.3": "bsd",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "mv",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "gnu",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "nano",
+   "partition": {
+    "macos-27.3": "bsd",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "gentoo": "gnu"
+   }
+  },
+  {
+   "program": "nc",
+   "partition": {
+    "macos-27.3": "bsd",
+    "nixos-system-26.11": "bsd",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "netstat",
+   "partition": {
+    "macos-27.3": "bsd",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "nice",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "nl",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "nohup",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "nologin",
+   "partition": {
+    "macos-27.3": "bsd",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "nproc",
+   "partition": {
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "nslookup",
+   "partition": {
+    "macos-27.3": "bsd",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "numfmt",
+   "partition": {
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu"
+   }
+  },
+  {
+   "program": "od",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "openvt",
+   "partition": {
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "passwd",
+   "partition": {
+    "macos-27.3": "bsd",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "paste",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "pathchk",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu"
+   }
+  },
+  {
+   "program": "pgrep",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "gnu",
+    "debian-13": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "pidof",
+   "partition": {
+    "ubuntu-26.04": "gnu",
+    "debian-13": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "ping",
+   "partition": {
+    "macos-27.3": "bsd",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "ping6",
+   "partition": {
+    "macos-27.3": "bsd",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "pinky",
+   "partition": {
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu"
+   }
+  },
+  {
+   "program": "pkill",
+   "partition": {
+    "macos-27.3": "bsd",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "pmap",
+   "partition": {
+    "ubuntu-26.04": "gnu",
+    "debian-13": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "pr",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu"
+   }
+  },
+  {
+   "program": "printenv",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "printf",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "ps",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "gnu",
+    "debian-13": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "pstree",
+   "partition": {
+    "ubuntu-26.04": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "ptx",
+   "partition": {
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu"
+   }
+  },
+  {
+   "program": "pwd",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "pwdx",
+   "partition": {
+    "ubuntu-26.04": "gnu",
+    "debian-13": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "readlink",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "realpath",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "reboot",
+   "partition": {
+    "macos-27.3": "bsd",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "renice",
+   "partition": {
+    "macos-27.3": "bsd",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "reset",
+   "partition": {
+    "macos-27.3": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "rev",
+   "partition": {
+    "macos-27.3": "bsd",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "rm",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "gnu",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "rmdir",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "route",
+   "partition": {
+    "macos-27.3": "bsd",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "rsync",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "gnu",
+    "fedora-45": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu"
+   }
+  },
+  {
+   "program": "runcon",
+   "partition": {
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "nixos-system-26.11": "gnu"
+   }
+  },
+  {
+   "program": "sdiff",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "gnu",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu"
+   }
+  },
+  {
+   "program": "sed",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "gnu",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "seq",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "sh",
+   "partition": {
+    "macos-27.3": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "sha1sum",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "sha224sum",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu"
+   }
+  },
+  {
+   "program": "sha256sum",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "sha384sum",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu"
+   }
+  },
+  {
+   "program": "sha512sum",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "shred",
+   "partition": {
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "shuf",
+   "partition": {
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "shutdown",
+   "partition": {
+    "macos-27.3": "bsd",
+    "gentoo": "gnu"
+   }
+  },
+  {
+   "program": "sleep",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "soelim",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "gnu",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu"
+   }
+  },
+  {
+   "program": "sort",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "split",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "stat",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "stdbuf",
+   "partition": {
+    "macos-27.3": "gnu",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu"
+   }
+  },
+  {
+   "program": "stty",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "su",
+   "partition": {
+    "macos-27.3": "bsd",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "sum",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "sync",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "sysctl",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "gnu",
+    "debian-13": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "tabs",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "gnu",
+    "debian-13": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu"
+   }
+  },
+  {
+   "program": "tac",
+   "partition": {
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "tail",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "tar",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "gnu",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "tee",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "test",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "time",
+   "partition": {
+    "macos-27.3": "bsd",
+    "fedora-45": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "timeout",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "top",
+   "partition": {
+    "macos-27.3": "bsd",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "touch",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "tr",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "traceroute",
+   "partition": {
+    "macos-27.3": "bsd",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "traceroute6",
+   "partition": {
+    "macos-27.3": "bsd",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "true",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "gnu",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "truncate",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "tsort",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu"
+   }
+  },
+  {
+   "program": "tty",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "umount",
+   "partition": {
+    "macos-27.3": "bsd",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "uname",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "unexpand",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "uniq",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "unlink",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "unzip",
+   "partition": {
+    "macos-27.3": "bsd",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "uptime",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "gnu",
+    "debian-13": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "users",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu"
+   }
+  },
+  {
+   "program": "vdir",
+   "partition": {
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu"
+   }
+  },
+  {
+   "program": "vi",
+   "partition": {
+    "macos-27.3": "bsd",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "w",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "gnu",
+    "debian-13": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu"
+   }
+  },
+  {
+   "program": "watch",
+   "partition": {
+    "ubuntu-26.04": "gnu",
+    "debian-13": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "wc",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "wget",
+   "partition": {
+    "ubuntu-26.04": "gnu",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "which",
+   "partition": {
+    "macos-27.3": "bsd",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "who",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "whoami",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "whois",
+   "partition": {
+    "macos-27.3": "bsd",
+    "fedora-45": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "xargs",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "gnu",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "xxd",
+   "partition": {
+    "macos-27.3": "bsd",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "yes",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "zcat",
+   "partition": {
+    "macos-27.3": "bsd",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "zdump",
+   "partition": {
+    "macos-27.3": "bsd",
+    "fedora-45": "gnu"
+   }
+  },
+  {
+   "program": "zic",
+   "partition": {
+    "macos-27.3": "bsd",
+    "fedora-45": "gnu"
+   }
+  },
+  {
+   "program": "zless",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "gnu",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu"
+   }
+  }
+ ],
+ "class_counts": {
+  "bsd": 278,
+  "uutils": 100,
+  "gnu": 1218,
+  "busybox": 234,
+  "unknown": 3516,
+  "mawk": 2,
+  "gawk": 14
+ },
+ "within_vs_across": {
+  "same_class": {
+   "pairs": 2524,
+   "pooled_jaccard": 0.9654
+  },
+  "cross_class": {
+   "pairs": 861,
+   "pooled_jaccard": 0.5666
+  },
+  "same_class_gnu": {
+   "pooled_jaccard": 0.9677
+  },
+  "jaccard_docs_pooled": {
+   "macos-27.3|ubuntu-26.04": 0.2272,
+   "macos-27.3|debian-13": 0.4013,
+   "macos-27.3|fedora-45": 0.3324,
+   "macos-27.3|opensuse-tumbleweed": 0.384,
+   "macos-27.3|arch": 0.4816,
+   "macos-27.3|gentoo": 0.4911,
+   "macos-27.3|nixos-system-26.11": 0.5024,
+   "macos-27.3|alpine-3.24": 0.127,
+   "ubuntu-26.04|debian-13": 0.9522,
+   "ubuntu-26.04|fedora-45": 0.9229,
+   "ubuntu-26.04|opensuse-tumbleweed": 0.9609,
+   "ubuntu-26.04|arch": 0.9569,
+   "ubuntu-26.04|gentoo": 0.9266,
+   "ubuntu-26.04|nixos-system-26.11": 0.9446,
+   "ubuntu-26.04|alpine-3.24": 0.1134,
+   "debian-13|fedora-45": 0.9222,
+   "debian-13|opensuse-tumbleweed": 0.9428,
+   "debian-13|arch": 0.9526,
+   "debian-13|gentoo": 0.9596,
+   "debian-13|nixos-system-26.11": 0.9292,
+   "debian-13|alpine-3.24": 0.1047,
+   "fedora-45|opensuse-tumbleweed": 0.9119,
+   "fedora-45|arch": 0.9402,
+   "fedora-45|gentoo": 0.8727,
+   "fedora-45|nixos-system-26.11": 0.9129,
+   "fedora-45|alpine-3.24": 0.1136,
+   "opensuse-tumbleweed|arch": 0.9717,
+   "opensuse-tumbleweed|gentoo": 0.9218,
+   "opensuse-tumbleweed|nixos-system-26.11": 0.9638,
+   "opensuse-tumbleweed|alpine-3.24": 0.1431,
+   "arch|gentoo": 0.9493,
+   "arch|nixos-system-26.11": 0.9846,
+   "arch|alpine-3.24": 0.1437,
+   "gentoo|nixos-system-26.11": 0.9408,
+   "gentoo|alpine-3.24": 0.1066,
+   "nixos-system-26.11|alpine-3.24": 0.0994
+  }
+ },
+ "class_by_family": {
+  "macos-27.3": {
+   "bsd": 233,
+   "unknown": 43,
+   "gnu": 18
+  },
+  "ubuntu-26.04": {
+   "uutils": 100,
+   "unknown": 300,
+   "gnu": 99,
+   "mawk": 1,
+   "bsd": 4
+  },
+  "debian-13": {
+   "gnu": 194,
+   "unknown": 408,
+   "mawk": 1,
+   "bsd": 11
+  },
+  "fedora-45": {
+   "gnu": 175,
+   "unknown": 576,
+   "gawk": 3,
+   "bsd": 4
+  },
+  "opensuse-tumbleweed": {
+   "gnu": 156,
+   "unknown": 479,
+   "gawk": 3,
+   "bsd": 9
+  },
+  "arch": {
+   "gnu": 198,
+   "unknown": 641,
+   "gawk": 3,
+   "bsd": 2
+  },
+  "gentoo": {
+   "gnu": 209,
+   "unknown": 593,
+   "gawk": 3,
+   "bsd": 10
+  },
+  "nixos-system-26.11": {
+   "gnu": 169,
+   "unknown": 467,
+   "gawk": 2,
+   "bsd": 5
+  },
+  "alpine-3.24": {
+   "busybox": 234,
+   "unknown": 9
+  }
+ },
+ "n_shared": 1014,
+ "n_split": 209,
+ "n_split_core": 195,
+ "split_types": {
+  "bsd+busybox+gnu+uutils": 72,
+  "bsd+busybox": 45,
+  "bsd+busybox+gnu": 24,
+  "busybox+gnu": 22,
+  "bsd+gnu": 17,
+  "gnu+uutils": 12,
+  "bsd+gnu+uutils": 10,
+  "busybox+gnu+uutils": 6,
+  "bsd+busybox+gawk+mawk": 1
+ },
+ "examples": [
+  {
+   "program": "awk",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "mawk",
+    "debian-13": "mawk",
+    "fedora-45": "gawk",
+    "opensuse-tumbleweed": "gawk",
+    "arch": "gawk",
+    "gentoo": "gawk",
+    "nixos-system-26.11": "gawk",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "cp",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "gnu",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "date",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "df",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "gnu",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "diff",
+   "partition": {
+    "macos-27.3": "bsd",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "du",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "echo",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "expr",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "find",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "gnu",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "grep",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "gnu",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "head",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "ls",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "mv",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "gnu",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "ps",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "gnu",
+    "debian-13": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "rm",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "gnu",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "sed",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "gnu",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "sh",
+   "partition": {
+    "macos-27.3": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "sort",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "stat",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "tar",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "gnu",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "tr",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "vi",
+   "partition": {
+    "macos-27.3": "bsd",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "wc",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "uutils",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  },
+  {
+   "program": "xargs",
+   "partition": {
+    "macos-27.3": "bsd",
+    "ubuntu-26.04": "gnu",
+    "debian-13": "gnu",
+    "fedora-45": "gnu",
+    "opensuse-tumbleweed": "gnu",
+    "arch": "gnu",
+    "gentoo": "gnu",
+    "nixos-system-26.11": "gnu",
+    "alpine-3.24": "busybox"
+   }
+  }
+ ],
+ "multicall": {
+  "pairs_with_alias": 1266,
+  "names": 478,
+  "top_targets": {
+   "busybox": 234,
+   "coreutils": 106,
+   "xtables-legacy-multi": 32,
+   "xz": 32,
+   "xzgrep": 32,
+   "kmod": 30,
+   "systemctl": 24,
+   "setarch": 19,
+   "xzdiff": 19,
+   "hostname": 13,
+   "tic": 12,
+   "e2fsck": 12
+  }
+ }
+}
