@@ -4,6 +4,20 @@ All notable changes to the specification and the repository are recorded here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions are *specification*
 iterations; the software version starts at M0.
 
+## [unreleased] — graph protocol + deterministic prototype (step F1)
+
+- **`docs/3-implementation/24-program-graph-protocol.md`** (v0.1) — ProgramGraph design: node types
+  (host, program, option, value, positional, doc, reference, operation, class, kind, capability),
+  12 edge types with derivation table, the class-aware operation overlay per D168–D170
+  (`operation —resolves_to→ per-host option`, argv-fragment resolver with host-specific errors),
+  exact + semantic query surface (bge-small int8 ONNX; TF-IDF fallback), 2-R31 confidence on nodes.
+- **`probes/graph/`** — working prototype: deterministic cards (stages 0,1,2,4,5; no model) for
+  119 names × 4 snapshots = 476 cards; SQLite graph (9,984 nodes, 20,410 edges, 1,758 operations);
+  query CLI + timed battery. Store under `data/graph/` (git-ignored).
+- **`docs/2-research/2-R34-graph-prototype.md`** — verdict and measured numbers (build 9.9 ms/card
+  mean; exact queries < 3 ms; semantic 2–3.6 ms; 42 % of (operation, host) pairs unresolved —
+  the short-only label vocabulary gap); `IR-V47`.
+
 ## [3.5] — 2026-12-24 — round-20 research folded (dispatch, elevation, selectors, env, jobs)
 
 - **`docs/1-specification/codex-engine-spec-v3.5.md`** — Edition 3.5: §8.9–§8.13 amended from

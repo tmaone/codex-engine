@@ -35,6 +35,9 @@ consolidated report, §1.4).
 | File | Scope |
 |---|---|
 | `20-codex-engine-implementation-research.md` | master roadmap: assessment, architecture, rounds `20-11…`, research agenda `R-IMPL-1…14`, risks |
+| `22-program-surface-dataset-protocol.md` | dataset protocol (snapshots, program dirs, docs, subcommands) |
+| `23-program-card-expression-protocol.md` | ProgramCard expression protocol: fields, derivation DAG, stages 0–6, graph sketch |
+| `24-program-graph-protocol.md` | ProgramGraph protocol (v0.1): node/edge types, operation overlay (D168–D170), resolver, exact + semantic query surface; prototype in `probes/graph/` |
 | `2-10-implementation-research-report.md` | consolidated research report: roadmap items, one section per `2-R<n>`, annexes |
 | `../2-research/2-R<n>-<slug>.md` | per-item report: research question, elaboration, background, fan-out findings, try-outs and evaluation, observations, suggestions, conclusion, sources |
 | `../2-research/data/` | raw probes and provider output |
