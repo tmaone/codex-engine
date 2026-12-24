@@ -5,7 +5,7 @@
 | **Status** | measured; deterministic only (no model run); answers protocol `23` §7.1 **Q9** and owns `23` §2.13 `confidence` |
 | **Question** | Q9: is the ordinal `high \| medium \| low` enough, or should a numeric score be derived from source agreement? |
 | **Basis** | `CENSUS-strings-macos.json` + `CENSUS-strings-linux.json` + `CONF-strings-macos-tokens.json` (2-R28 probe re-run with the per-binary token list), `CENSUS-completions.json`, `CENSUS-mandoc.json`, `CONSENSUS-*`, `DESC-score.json`, `DESC-gate.json` (2-R30), `EVAL150-2B-p2gate.jsonl` |
-| **Artifacts** | `docs/2-research/data/program-surface/CONF-*.json`; `docs/3-implementation/dataset-harness/conf_scan_macos.py`, `conf_features.py`, `conf_fit.py`, `conf_consistency_desc.py` |
+| **Artifacts** | `docs/2-research/data/program-surface/CONF-*.json`; `eval/conf_scan_macos.py`, `conf_features.py`, `conf_fit.py`, `conf_consistency_desc.py` |
 | **Feeds** | protocol `23` §2.13 (confidence record), §4.5 stage 4 (agreement), §7.1 Q9 (`2-R31` pointer at §1.2 of `2-11`) |
 
 ## 1. Verdict
@@ -297,10 +297,10 @@ to `confidence.bucket`, existing consumers read the same three values.
 | `data/program-surface/CONF-calibration.json` | reliability tables, profile tables, Brier comparisons, weights, bands, transfer test |
 | `data/program-surface/CONF-consistency.json` | EVAL-150 model-vs-deterministic agreement |
 | `data/program-surface/CONF-desc-score.json` | description support distributions per doc bucket + gate thresholds |
-| `dataset-harness/conf_scan_macos.py` | strings cache (same regex as `census_strings_macos.py`) |
-| `dataset-harness/conf_features.py` | feature table builder (`macos` / `linux`) |
-| `dataset-harness/conf_fit.py` | calibration statistics and fits |
-| `dataset-harness/conf_consistency_desc.py` | steps 3 and 4 |
+| `eval/conf_scan_macos.py` | strings cache (same regex as `census_strings_macos.py`) |
+| `eval/conf_features.py` | feature table builder (`macos` / `linux`) |
+| `eval/conf_fit.py` | calibration statistics and fits |
+| `eval/conf_consistency_desc.py` | steps 3 and 4 |
 
 ## 10. Proposed change list (for the next protocol/edits)
 

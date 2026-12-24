@@ -1,13 +1,13 @@
 # R-PROG-SUBCOMMANDS-macos — subcommand help pass (phase 2, macOS)
 
 **Snapshot:** `data/programs/macos-27.3-arm64-2026-12-23/` (git-ignored) · **Protocol:** `docs/3-implementation/22-program-surface-dataset-protocol.md` §4 step 4, §11 (subcommands: not capped, depth 2)
-**Harness:** `docs/3-implementation/dataset-harness/subcommands_macos.py` (driver) + `subcmd_parse.py` (tolerant parser)
+**Harness:** `harvest/subcommands_macos.py` (driver) + `subcmd_parse.py` (tolerant parser)
 **Host:** macOS 27.3.1 (26C91) arm64, native host probe, no container (same R-PROG-10 contract as `harvest_macos.py`)
 
 ```
-python3 docs/3-implementation/dataset-harness/subcommands_macos.py data/programs/macos-27.3-arm64-2026-12-23 candidates
-python3 docs/3-implementation/dataset-harness/subcommands_macos.py data/programs/macos-27.3-arm64-2026-12-23 probe --resume --workers 6
-python3 docs/3-implementation/dataset-harness/subcommands_macos.py data/programs/macos-27.3-arm64-2026-12-23 jsonl
+python3 harvest/subcommands_macos.py data/programs/macos-27.3-arm64-2026-12-23 candidates
+python3 harvest/subcommands_macos.py data/programs/macos-27.3-arm64-2026-12-23 probe --resume --workers 6
+python3 harvest/subcommands_macos.py data/programs/macos-27.3-arm64-2026-12-23 jsonl
 ```
 
 Stages are resumable at program granularity (`programs/<name>/sub/.done`); the whole pass took **25 s**
@@ -161,4 +161,4 @@ the high-cardinality macOS set is small because the base-system surface has few 
 - `subcommands_summary.json` — counts above; `subcommands_denied_candidates.json` — skipped tokens
 - `subcommands_probe.log` — probe log; `_snapshot.json` `subcommands` block
 - `programs/<name>/sub/<sub>[/<sub2>]/{meta.json,1..3.{out,err,rc,txt}}`
-- harness: `docs/3-implementation/dataset-harness/subcommands_macos.py`, `subcmd_parse.py`
+- harness: `harvest/subcommands_macos.py`, `subcmd_parse.py`

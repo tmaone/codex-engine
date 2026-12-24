@@ -1,10 +1,10 @@
 # R-PROG-SUBCOMMANDS-alpine — subcommand help pass (phase 2, alpine)
 
 **Snapshot:** `data/programs/alpine-3.24-arm64-2026-12-23/` (git-ignored) · **Protocol:** `docs/3-implementation/22-program-surface-dataset-protocol.md` §4 step 4, §11 (subcommands: not capped)
-**Harness:** `docs/3-implementation/dataset-harness/{extract_subcommands.py, organize_subcommands.py, probe_subcommands.sh, run_subcommands.sh, subcommands_report.py}`
+**Harness:** `harvest/{extract_subcommands.py, organize_subcommands.py, probe_subcommands.sh, run_subcommands.sh, subcommands_report.py}`
 
 ```
-sh docs/3-implementation/dataset-harness/run_subcommands.sh alpine alpine:3.24 none data/programs/alpine-3.24-arm64-2026-12-23
+sh harvest/run_subcommands.sh alpine alpine:3.24 none data/programs/alpine-3.24-arm64-2026-12-23
 ```
 
 Same image, same `prep-alpine.sh` as the phase-1 harvest, fresh container (`sub-alpine`), then the

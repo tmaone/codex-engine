@@ -16,8 +16,8 @@
 ## Harness
 
 ```
-sh docs/3-implementation/dataset-harness/run_family.sh opensuse opensuse/tumbleweed:latest rpm data/programs/opensuse-tumbleweed-arm64-2026-12-23
-python3 docs/3-implementation/dataset-harness/organize.py data/programs/opensuse-tumbleweed-arm64-2026-12-23
+sh harvest/run_family.sh opensuse opensuse/tumbleweed:latest rpm data/programs/opensuse-tumbleweed-arm64-2026-12-23
+python3 harvest/organize.py data/programs/opensuse-tumbleweed-arm64-2026-12-23
 ```
 
 `prep-opensuse.sh` (sourced by `in_container.sh` inside the container, after the pre-docs census and before

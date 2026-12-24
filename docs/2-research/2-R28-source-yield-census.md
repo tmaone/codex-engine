@@ -8,7 +8,7 @@
 | Date | 2026-12-24 |
 | Status | complete — deterministic census of all 9 snapshots (44,791 man pages, 1,583 completion files, 9,506 program records), plus host binary probes (macOS full + 50/bin Linux sample) |
 | Host | macOS 27.3.1 arm64, `/usr/bin/mandoc`, `strings` (cctools); containers `ubuntu:26.04`, `fedora:45`, `alpine:3.24` (pulled 2026-12-24) |
-| Artifacts | `CENSUS-completions.json`, `CENSUS-completions-vs-strings.json`, `CENSUS-mandoc.json`, `CENSUS-whatis.json`, `CENSUS-strings-macos.json` (+ `-candidates.tsv`), `CENSUS-strings-review.json`, `CENSUS-strings-linux.json` under `docs/2-research/data/program-surface/`; scripts `census_*.py` under `docs/3-implementation/dataset-harness/` |
+| Artifacts | `CENSUS-completions.json`, `CENSUS-completions-vs-strings.json`, `CENSUS-mandoc.json`, `CENSUS-whatis.json`, `CENSUS-strings-macos.json` (+ `-candidates.tsv`), `CENSUS-strings-review.json`, `CENSUS-strings-linux.json` under `docs/2-research/data/program-surface/`; scripts `census_*.py` under `harvest/` |
 
 ## 1. Verdict
 

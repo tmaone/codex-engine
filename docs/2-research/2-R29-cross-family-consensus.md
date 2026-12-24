@@ -7,7 +7,7 @@
 | Prior | `2-R28` (source-yield census: completions, mandoc sections, strings probe), `2-R26`/`2-R27` (150-doc eval, 2B), `23` (program-card protocol) |
 | Date | 2026-12-24 |
 | Status | complete — deterministic measurement across all 9 snapshots (9,503 program records, 1,014 shared names, 5,362 program-dir extractions); no LLM, no network |
-| Artifacts | `CONSENSUS-surface.json`, `CONSENSUS-agreement.json`, `CONSENSUS-implementations.json`, `CONSENSUS-predictive.json` under `docs/2-research/data/program-surface/`; scripts `consensus_lib.py`, `consensus_measure.py` under `docs/3-implementation/dataset-harness/` |
+| Artifacts | `CONSENSUS-surface.json`, `CONSENSUS-agreement.json`, `CONSENSUS-implementations.json`, `CONSENSUS-predictive.json` under `docs/2-research/data/program-surface/`; scripts `consensus_lib.py`, `consensus_measure.py` under `harvest/` |
 
 ## 1. Verdict
 
@@ -333,7 +333,7 @@ Measured precision of "documented in ≥k other families, absent from X's docs �
 - `…/CONSENSUS-agreement.json` — k/deficit/ratio histograms per source (docs, union, completions, mandoc), Jaccard matrices, family-unique counts + examples, contested top 40, classified categories, per-program split table, named lookups, docs-coverage.
 - `…/CONSENSUS-implementations.json` — class by family, split names with partitions, within-vs-across Jaccard, multicall targets, examples.
 - `…/CONSENSUS-predictive.json` — macOS strings table + hits, baselines, completions table, Linux strings table, same-class pools.
-- `docs/3-implementation/dataset-harness/consensus_lib.py`, `consensus_measure.py` — extraction (reuses `census_completions` / `census_mandoc` / `build_eval_set` regex) and measurement; deterministic, cache in scratch.
+- `harvest/consensus_lib.py`, `consensus_measure.py` — extraction (reuses `census_completions` / `census_mandoc` / `build_eval_set` regex) and measurement; deterministic, cache in scratch.
 
 ## 11. Proposed change list
 

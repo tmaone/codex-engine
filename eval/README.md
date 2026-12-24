@@ -1,0 +1,15 @@
+# `eval/` — model measurement harness
+
+Everything that measures a model against the dataset. Python 3 + llama.cpp (llama-completion /
+llama-server, Metal `-ngl 99`, greedy, no-think template); one model at a time.
+
+| Path | What it is |
+|---|---|
+| `build_eval_set.py` | stratified eval-set builder (decompresses `.gz/.bz2/.xz`, strips roff overstrike, seed-fixed) |
+| `eval60/` | the 60-doc round (2-R25): `eval_common.py`, `eval_run.py`, `eval_score.py`, `analyze.py` … |
+| `eval150/` | the 150-doc round (2-R26/2-R27): `build150.py`, `run150.py`, `score150.py`, `score_lib.py`, the preamble ablation runners (`run_2b_levels.sh`), the grammar/schema experiments (`exp_*.py`), the 2B characterisation (`bench_tps.py`, `bench_batch.py`, `char_sweep.py`, `char_all.sh`), `report_tables.py` |
+| `desc_*.py` | the description prototype (2-R30): build, extract, run, score, gate, length rule, judge |
+| `conf_*.py` | the confidence calibration (2-R31): features, fit, consistency |
+
+Inputs: `docs/2-research/data/program-surface/EVAL-set*.jsonl` (the pinned sets), the dataset under
+`data/programs/`. Outputs: `EVAL*.jsonl`, `DESC-*.json`, `CONF-*.json` and the reports `2-R25`–`2-R31`.

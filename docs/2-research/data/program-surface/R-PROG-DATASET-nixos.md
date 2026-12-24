@@ -7,7 +7,7 @@
 
 **Snapshot:** `data/programs/nixos-minimal-26.11-arm64-2026-12-23/` (git-ignored, 224 MB)
 **Protocol:** `docs/3-implementation/22-program-surface-dataset-protocol.md` (§3 family 9, §5)
-**Harness:** `docs/3-implementation/dataset-harness/` — added `prep-nixos.sh`, `organize-nixos.py`
+**Harness:** `harvest/` — added `prep-nixos.sh`, `organize-nixos.py`
 **Date:** 2026-12-23 · arm64 native · image digest `sha256:c6d705b3…f0c90`
 
 ---
@@ -179,9 +179,9 @@ From this channel revision's module sources:
 
 ```sh
 docker pull nixos/nix:latest          # sha256:c6d705b3a31501522d4492c4c136d785618a593ea0f30a6be1cbf3e5d8e0fc90
-sh docs/3-implementation/dataset-harness/run_family.sh nixos nixos/nix:latest none \
+sh harvest/run_family.sh nixos nixos/nix:latest none \
    data/programs/nixos-26.11-arm64-2026-12-23
-python3 docs/3-implementation/dataset-harness/organize-nixos.py \
+python3 harvest/organize-nixos.py \
    data/programs/nixos-26.11-arm64-2026-12-23
 ```
 

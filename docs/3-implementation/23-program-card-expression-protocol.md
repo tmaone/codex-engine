@@ -5,7 +5,7 @@
 | **Status** | working paper for the owner's confirmation; schema v1 and one worked example attached; no model run in this step (`NFR81`) |
 | **Feeds** | spec §32.3–§32.7 (sources, `ProgramSpec`, argument model, harvest steps), §32.8 (model ladder), Annex Q/R (D154, D159–D161, D165, D167, NFR79–NFR81), protocol `22` (dataset) |
 | **Basis** | `2-R25` (60-doc model eval), `2-R26` (150-doc eval, preamble ablation, grammar experiments), `2-R27` (2B characterisation), `2-R28` (source-yield census: completions 1,583 files / 1,422 programs / 23,613 names / 8,550 descs; mandoc 44,791 pages, 34 % of option tokens inside OPTIONS; whatis floor; strings precision) |
-| **Artifacts** | `docs/3-implementation/schemas/program-card.schema.json` (JSON Schema 2020-12, v1); `docs/3-implementation/schemas/examples/macos-27.3-sort.card.json` (worked example from the macOS snapshot); `docs/3-implementation/dataset-harness/build_card_example.py` (the deterministic builder used for that example) |
+| **Artifacts** | `schemas/program-card.schema.json` (JSON Schema 2020-12, v1); `schemas/examples/macos-27.3-sort.card.json` (worked example from the macOS snapshot); `harvest/build_card_example.py` (the deterministic builder used for that example) |
 | **Not in this step** | cross-family consensus (hook `C-consensus`), the model-written description prototype (hook `D-description`), adapter go/no-go (hook `E-adapter`); no LLM was run |
 
 ## 1. What a ProgramCard is
@@ -617,14 +617,14 @@ per-host `option` nodes.
 
 ## 8. Files produced
 
-- `docs/3-implementation/schemas/program-card.schema.json` — JSON Schema 2020-12, v1.0; all fields
+- `schemas/program-card.schema.json` — JSON Schema 2020-12, v1.0; all fields
   above; additive (`additionalProperties: true`), extensible `outcome` with `extensible: true`,
   provenance with `method`, `sources[{file, sha256, span, span_unit}]`, `model`, `prompt_id`,
   `schema_version`, `confidence`, `review`.
-- `docs/3-implementation/schemas/examples/macos-27.3-sort.card.json` — the worked example: macOS
+- `schemas/examples/macos-27.3-sort.card.json` — the worked example: macOS
   27.3 arm64 snapshot, `sort`. Filled from the real `man1/sort.1` (mdoc, options in DESCRIPTION,
   34 options), `completions/functions/_sort` (zsh), `help/1.out`, `os/man-index/whatis` and
   `meta.json`; 383 checked source references; `description_synth` is a `method: "pending"`
   placeholder (no model run).
-- `docs/3-implementation/dataset-harness/build_card_example.py` — the deterministic builder
+- `harvest/build_card_example.py` — the deterministic builder
   (stages 0, 1, 2, 4, 5 for this example); no network, no model.

@@ -16,8 +16,8 @@
 ## Harness
 
 ```
-sh docs/3-implementation/dataset-harness/run_family.sh ubuntu ubuntu:26.04 <owner> data/programs/ubuntu-26.04-arm64-2026-12-23
-python3 docs/3-implementation/dataset-harness/organize.py data/programs/ubuntu-26.04-arm64-2026-12-23
+sh harvest/run_family.sh ubuntu ubuntu:26.04 <owner> data/programs/ubuntu-26.04-arm64-2026-12-23
+python3 harvest/organize.py data/programs/ubuntu-26.04-arm64-2026-12-23
 ```
 
 `prep-ubuntu.sh` (sourced by `in_container.sh` inside the container, after the pre-docs census and before

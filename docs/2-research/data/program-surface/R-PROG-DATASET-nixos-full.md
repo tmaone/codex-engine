@@ -5,7 +5,7 @@
 `nixos-26.11-arm64-2026-12-23` (481 programs, 42 attrs); kept unchanged apart from the directory
 name and the `naming_note`/`renamed` fields in `_snapshot.json` / `_image.txt`.
 **Protocol:** `docs/3-implementation/22-program-surface-dataset-protocol.md` (§3 family 9, §5)
-**Harness:** `docs/3-implementation/dataset-harness/prep-nixos-system.sh` (new),
+**Harness:** `harvest/prep-nixos-system.sh` (new),
 `organize-nixos.py` (reads `nix-system-attrs.txt`, family via `--family`)
 **Date:** 2026-12-23 · arm64 native · image digest `sha256:c6d705b3…f0c90` · nixpkgs channel
 revision `ff8c1669a92f2e940794464130164ea73ed8c9a6` (version 26.11)
@@ -152,10 +152,10 @@ with a Docker VM of ≥ 8 GiB RAM.
 
 ## 4. Harness / repo edits
 
-* **new** `docs/3-implementation/dataset-harness/prep-nixos-system.sh` — copy of `prep-nixos.sh`
+* **new** `harvest/prep-nixos-system.sh` — copy of `prep-nixos.sh`
   with the expanded attr list and the extra `nix-system-attrs.txt` record; dirs/census and the
   `/usr/share` dereference are unchanged.
-* `docs/3-implementation/dataset-harness/organize-nixos.py` — reads `nix-system-attrs.txt`
+* `harvest/organize-nixos.py` — reads `nix-system-attrs.txt`
   (`frame.system_attrs`), updated `nix.route` text. Layout/schema unchanged.
 * **renamed** `data/programs/nixos-26.11-arm64-2026-12-23` →
   `data/programs/nixos-minimal-26.11-arm64-2026-12-23` (git-ignored); family set to
@@ -203,18 +203,18 @@ system artifacts, versus the +357 already recovered in this row.
 
 ```sh
 docker pull nixos/nix:latest          # sha256:c6d705b3a31501522d4492c4c136d785618a593ea0f30a6be1cbf3e5d8e0fc90
-sh docs/3-implementation/dataset-harness/run_family.sh nixos-system nixos/nix:latest none \
+sh harvest/run_family.sh nixos-system nixos/nix:latest none \
    data/programs/nixos-system-26.11-arm64-2026-12-23
-python3 docs/3-implementation/dataset-harness/organize-nixos.py \
+python3 harvest/organize-nixos.py \
    data/programs/nixos-system-26.11-arm64-2026-12-23 --family nixos-system
 ```
 
 Minimal row (unchanged commands, renamed directory):
 
 ```sh
-sh docs/3-implementation/dataset-harness/run_family.sh nixos nixos/nix:latest none \
+sh harvest/run_family.sh nixos nixos/nix:latest none \
    data/programs/nixos-minimal-26.11-arm64-2026-12-23
-python3 docs/3-implementation/dataset-harness/organize-nixos.py \
+python3 harvest/organize-nixos.py \
    data/programs/nixos-minimal-26.11-arm64-2026-12-23 --family nixos-minimal
 ```
 

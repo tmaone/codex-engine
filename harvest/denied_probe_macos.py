@@ -511,7 +511,7 @@ def write_report(snap, gate, out_path, extra):
     A('**Snapshot:** `data/programs/macos-27.3-arm64-2026-12-23/` (git-ignored) · '
       '**Protocol:** `docs/3-implementation/22-program-surface-dataset-protocol.md` · '
       '**Safety item:** `2-R24` / `R-PROG-10`')
-    A('**Harness:** `python3 docs/3-implementation/dataset-harness/denied_probe_macos.py '
+    A('**Harness:** `python3 harvest/denied_probe_macos.py '
       'data/programs/macos-27.3-arm64-2026-12-23` · **Run:** %s' % extra.get('when', utcnow()))
     A('**Host:** macOS 27.3.1 (build 26C91) · Darwin 27.3.0 arm64 · native')
     A('**Companion notes:** `data/programs/macos-27.3-arm64-2026-12-23/_notes.md`, '
@@ -727,7 +727,7 @@ def write_report(snap, gate, out_path, extra):
     A('programs.jsonl                                 same help_denied object mirrored')
     A('```')
     A('')
-    A('Reproduce: `python3 docs/3-implementation/dataset-harness/denied_probe_macos.py '
+    A('Reproduce: `python3 harvest/denied_probe_macos.py '
       'data/programs/macos-27.3-arm64-2026-12-23` (`--report-only` rewrites this file from the data '
       'without probing; `--force` re-probes).')
     A('')

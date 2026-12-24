@@ -1,7 +1,7 @@
 # R-PROG-SANDBOX-macos — denied-program help probing in a seatbelt sandbox and the documentation audit of the non-runnable programs (macOS)
 
 **Snapshot:** `data/programs/macos-27.3-arm64-2026-12-23/` (git-ignored) · **Protocol:** `docs/3-implementation/22-program-surface-dataset-protocol.md` · **Safety item:** `2-R24` / `R-PROG-10`
-**Harness:** `python3 docs/3-implementation/dataset-harness/denied_probe_macos.py data/programs/macos-27.3-arm64-2026-12-23` · **Run:** 2026-12-23T16:33:11Z
+**Harness:** `python3 harvest/denied_probe_macos.py data/programs/macos-27.3-arm64-2026-12-23` · **Run:** 2026-12-23T16:33:11Z
 **Host:** macOS 27.3.1 (build 26C91) · Darwin 27.3.0 arm64 · native
 **Companion notes:** `data/programs/macos-27.3-arm64-2026-12-23/_notes.md`, `R-PROG-DATASET-macos.md`
 
@@ -327,4 +327,4 @@ programs/<name>/meta.json                     + help_denied {status, sandbox, fo
 programs.jsonl                                 same help_denied object mirrored
 ```
 
-Reproduce: `python3 docs/3-implementation/dataset-harness/denied_probe_macos.py data/programs/macos-27.3-arm64-2026-12-23` (`--report-only` rewrites this file from the data without probing; `--force` re-probes).
+Reproduce: `python3 harvest/denied_probe_macos.py data/programs/macos-27.3-arm64-2026-12-23` (`--report-only` rewrites this file from the data without probing; `--force` re-probes).

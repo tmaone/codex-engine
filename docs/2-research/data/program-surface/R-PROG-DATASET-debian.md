@@ -16,8 +16,8 @@
 ## Harness
 
 ```
-sh docs/3-implementation/dataset-harness/run_family.sh debian debian:latest <owner> data/programs/debian-13-arm64-2026-12-23
-python3 docs/3-implementation/dataset-harness/organize.py data/programs/debian-13-arm64-2026-12-23
+sh harvest/run_family.sh debian debian:latest <owner> data/programs/debian-13-arm64-2026-12-23
+python3 harvest/organize.py data/programs/debian-13-arm64-2026-12-23
 ```
 
 `prep-debian.sh` (sourced by `in_container.sh` inside the container, after the pre-docs census and before

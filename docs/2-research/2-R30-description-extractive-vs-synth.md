@@ -8,7 +8,7 @@
 | Date | 2026-12-24 |
 | Status | complete — 50-doc sample, deterministic floor + expanded extractive, 50 synth runs, 32 compress runs (18 skipped), 20 judge ratings, 12 explicit-target probe runs, 6 grammar-cap probes; sequential, one model resident; no network |
 | Model / runtime | `Qwen3.5-2B-Q4_K_M.gguf` (1.28 GB), llama.cpp 1.2.0 (build 13368), `llama-server -ngl 99 -c 8192 -t 4 -np 1 --no-warmup`, greedy (`temperature 0, top_k 1, seed 42`), no-think template, window 12,000 chars, `n_predict` 2500 |
-| Artifacts | `DESC-sample.json`, `DESC-extractive.json`, `DESC-score.json`, `DESC-gate.json`, `DESC-length-rule.json`, `DESC-judge.json`, `DESC-synth-target.json`, `DESC-grammar-probe.json` in `docs/2-research/data/program-surface/`; scripts `desc_lib.py`, `desc_build.py`, `desc_extract.py`, `desc_run.py`, `desc_score.py`, `desc_gate.py`, `desc_rule.py`, `desc_judge.py` in `docs/3-implementation/dataset-harness/`; raw runs `~/.hermes/cache/scratch/desc-probe/runs/{synth,compress,judge,synth_target}.jsonl` |
+| Artifacts | `DESC-sample.json`, `DESC-extractive.json`, `DESC-score.json`, `DESC-gate.json`, `DESC-length-rule.json`, `DESC-judge.json`, `DESC-synth-target.json`, `DESC-grammar-probe.json` in `docs/2-research/data/program-surface/`; scripts `desc_lib.py`, `desc_build.py`, `desc_extract.py`, `desc_run.py`, `desc_score.py`, `desc_gate.py`, `desc_rule.py`, `desc_judge.py` in `harvest/`; raw runs `~/.hermes/cache/scratch/desc-probe/runs/{synth,compress,judge,synth_target}.jsonl` |
 
 ## 1. Verdict
 
@@ -206,7 +206,7 @@ The owner's answer to §7 Q2 (2026-12-24, §7.1) fixes the shape: **both fields 
 - `DESC-synth-target.json` — 12-doc explicit-target probe.
 - `DESC-grammar-probe.json` — `char{0,N}` cap measurements.
 
-Scripts in `docs/3-implementation/dataset-harness/`: `desc_lib.py` (decode, roff/section/paragraph/sentence spans, option/support checks), `desc_build.py` (sample), `desc_extract.py` (floor + expanded), `desc_run.py` (synth / synth_target / compress / judge), `desc_score.py`, `desc_gate.py`, `desc_rule.py`, `desc_judge.py`. Raw runs: `~/.hermes/cache/scratch/desc-probe/runs/`; probes: `~/.hermes/cache/scratch/desc-probe/*.py`.
+Scripts in `harvest/`: `desc_lib.py` (decode, roff/section/paragraph/sentence spans, option/support checks), `desc_build.py` (sample), `desc_extract.py` (floor + expanded), `desc_run.py` (synth / synth_target / compress / judge), `desc_score.py`, `desc_gate.py`, `desc_rule.py`, `desc_judge.py`. Raw runs: `~/.hermes/cache/scratch/desc-probe/runs/`; probes: `~/.hermes/cache/scratch/desc-probe/*.py`.
 
 ## 11. Proposed change list
 

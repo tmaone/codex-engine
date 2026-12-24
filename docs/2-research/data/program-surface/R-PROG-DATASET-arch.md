@@ -16,8 +16,8 @@
 ## Harness
 
 ```
-sh docs/3-implementation/dataset-harness/run_family.sh arch menci/archlinuxarm:latest pacman data/programs/arch-arm64-2026-12-23
-python3 docs/3-implementation/dataset-harness/organize.py data/programs/arch-arm64-2026-12-23
+sh harvest/run_family.sh arch menci/archlinuxarm:latest pacman data/programs/arch-arm64-2026-12-23
+python3 harvest/organize.py data/programs/arch-arm64-2026-12-23
 ```
 
 `prep-arch.sh` (sourced by `in_container.sh` inside the container, after the pre-docs census and before

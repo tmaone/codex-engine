@@ -11,8 +11,18 @@ ranked set of annotated candidates when the name is unknown, and **mutate** a sp
 real file with a validated, reversible write — instead of searching, grepping, reading, guessing and
 writing back on every prompt, on every machine. Rust, single daemon per machine, small surface.
 
-> **Status: specification only — no code yet.** The design is at **v2.6** (Edition 2.6: four parts, Annexes A–N, the `sys` root taxonomy, round-14 review absorbed, round-15 model/asset runtime and learning) and open for review.
+> **Status: specification only — no Rust code yet; the harvest/eval harness is live.** The design is at **v3.3** (Edition 3.3: §32 program surface, Annex P/Q/R — model ladder 2B standard / 4B thorough, 0.8B dropped, ProgramCard protocol 23) and open for review. The program-surface baseline dataset (9 families, aarch64) is harvested under `data/programs/`.
 > `codex-engine` is a working name: it is free on crates.io, `codex` is not (Q5).
+
+## Repository layout
+
+| Path | What it is |
+|---|---|
+| `docs/` | everything that produces and supports the specification: `1-specification/` (the spec editions, analysis, requirements, background research), `2-research/` (research reports `2-R*`, dataset reports `2-12`, data), `3-implementation/` (research roadmaps, protocols `22`/`23`) |
+| `harvest/` | the dataset acquisition harness (families, macOS sweep, subcommand pass, census, consensus) — see `harvest/README.md` |
+| `eval/` | the model measurement harness (60-doc, 150-doc, description, confidence) — see `eval/README.md` |
+| `schemas/` | the data contracts (`program-card.schema.json`, worked example) — see `schemas/README.md` |
+| `data/` | harvested data and cards — **git-ignored** (see `data/README.md`); LFS/DVC later |
 
 ## Start here
 

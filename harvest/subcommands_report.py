@@ -132,10 +132,10 @@ def main():
     A('# R-PROG-SUBCOMMANDS-%s — subcommand help pass (phase 2, %s)' % (fam, fam))
     A('')
     A('**Snapshot:** `data/programs/%s/` (git-ignored) · **Protocol:** `docs/3-implementation/22-program-surface-dataset-protocol.md` §4 step 4, §11 (subcommands: not capped)' % name)
-    A('**Harness:** `docs/3-implementation/dataset-harness/{extract_subcommands.py, organize_subcommands.py, probe_subcommands.sh, run_subcommands.sh, subcommands_report.py}`')
+    A('**Harness:** `harvest/{extract_subcommands.py, organize_subcommands.py, probe_subcommands.sh, run_subcommands.sh, subcommands_report.py}`')
     A('')
     A('```')
-    A('sh docs/3-implementation/dataset-harness/run_subcommands.sh %s %s none data/programs/%s' % (
+    A('sh harvest/run_subcommands.sh %s %s none data/programs/%s' % (
         fam, image, name))
     A('```')
     A('')

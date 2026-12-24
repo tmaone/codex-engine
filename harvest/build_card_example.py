@@ -8,8 +8,8 @@ completion specs, whatis), 4 (merge: man + completion, disagreements recorded),
 5 (validation gates).  No model pass is run: description_synth is a placeholder
 with method "pending" (protocol 23, hook D-description).
 
-Output: docs/3-implementation/schemas/examples/macos-27.3-sort.card.json
-Usage:  python3 docs/3-implementation/dataset-harness/build_card_example.py
+Output: schemas/examples/macos-27.3-sort.card.json
+Usage:  python3 harvest/build_card_example.py
 """
 from __future__ import annotations
 

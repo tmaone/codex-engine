@@ -1,10 +1,10 @@
 # R-PROG-SUBCOMMANDS-fedora — subcommand help pass (phase 2, fedora)
 
 **Snapshot:** `data/programs/fedora-45-arm64-2026-12-23/` (git-ignored) · **Protocol:** `docs/3-implementation/22-program-surface-dataset-protocol.md` §4 step 4, §11 (subcommands: not capped)
-**Harness:** `docs/3-implementation/dataset-harness/{extract_subcommands.py, organize_subcommands.py, probe_subcommands.sh, run_subcommands.sh, subcommands_report.py}`
+**Harness:** `harvest/{extract_subcommands.py, organize_subcommands.py, probe_subcommands.sh, run_subcommands.sh, subcommands_report.py}`
 
 ```
-sh docs/3-implementation/dataset-harness/run_subcommands.sh fedora fedora:latest none data/programs/fedora-45-arm64-2026-12-23
+sh harvest/run_subcommands.sh fedora fedora:latest none data/programs/fedora-45-arm64-2026-12-23
 ```
 
 Same image, same `prep-fedora.sh` as the phase-1 harvest, fresh container (`sub-fedora`), then the

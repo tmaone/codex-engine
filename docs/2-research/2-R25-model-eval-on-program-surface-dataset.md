@@ -149,7 +149,7 @@ By construction the regex list recalls 100 % of its own candidates (0 ms per doc
 | `data/program-surface/EVAL-4B.jsonl` | 30 records (`man/help/sub-00…09`), same shape |
 | `data/program-surface/EVAL-summary.json` | per model: `all`, `by_kind`, `matched30`, `matched30_by_kind`, and per-doc scored rows (`hits`, `hits_long`, `hit_strict`, `nodash_hits`, `verified`, `invented`, `extra_verified`, `missing_examples`, …) |
 | scripts | `eval_common.py` (decode/render/candidates), `eval_run.py` (resume-safe runner), `eval_score.py` (score + summary), `analyze.py` / `inv_class.py` (adds/loses, invented classes) — `~/.hermes/cache/scratch/codex-research-R1/eval/` |
-| prior reference | `2-R21-llm-spec-extraction.md` (T1–T6 pilot), `data/closeout/P2-src/` (grammar-driven runner pattern), `docs/3-implementation/dataset-harness/build_eval_set.py` |
+| prior reference | `2-R21-llm-spec-extraction.md` (T1–T6 pilot), `data/closeout/P2-src/` (grammar-driven runner pattern), `eval/build_eval_set.py` |
 
 ## 7. Proposed change list
 

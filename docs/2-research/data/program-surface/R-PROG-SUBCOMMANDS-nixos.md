@@ -1,11 +1,11 @@
 # R-PROG-SUBCOMMANDS-nixos — subcommand help pass (phase 2, nixos)
 
 **Snapshot:** `data/programs/nixos-26.11-arm64-2026-12-23/` (git-ignored) · **Protocol:** `docs/3-implementation/22-program-surface-dataset-protocol.md` §4 step 4, §11 (subcommands: not capped)
-**Harness:** `docs/3-implementation/dataset-harness/{extract_subcommands.py, organize_subcommands.py, probe_subcommands.sh, run_subcommands.sh}` + `subcmd_parse.py` (the macOS-pass parser, used for the candidate and depth-2 deltas)
+**Harness:** `harvest/{extract_subcommands.py, organize_subcommands.py, probe_subcommands.sh, run_subcommands.sh}` + `subcmd_parse.py` (the macOS-pass parser, used for the candidate and depth-2 deltas)
 **Image:** `nixos/nix:latest` + `prep-nixos.sh` (same profile build as the phase-1 harvest: `nix-env -iA` frame + doc packages → `/root/.nix-profile/bin`)
 
 ```
-sh docs/3-implementation/dataset-harness/run_subcommands.sh nixos nixos/nix:latest none data/programs/nixos-26.11-arm64-2026-12-23
+sh harvest/run_subcommands.sh nixos nixos/nix:latest none data/programs/nixos-26.11-arm64-2026-12-23
 # then two manual rounds in the kept host `sub-nixos-extra` container (same prep, /out/sub seeded
 # from raw/sub):  probe_subcommands.sh tasks_extra.tsv  /  tasks_extra2.tsv  /  tasks_depth2_nix.tsv
 # and `organize_subcommands.py <snap>` after each copy-back.

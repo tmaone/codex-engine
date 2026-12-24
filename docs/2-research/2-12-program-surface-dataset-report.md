@@ -1,7 +1,7 @@
 # 2-12 — Program-surface baseline dataset: the data report
 
 **Date** 2026-12-23 · **Protocol** `docs/3-implementation/22-program-surface-dataset-protocol.md` ·
-**Harness** `docs/3-implementation/dataset-harness/` · **Data** `data/programs/` (git-ignored; index
+**Harness** `harvest/` · **Data** `data/programs/` (git-ignored; index
 `data/programs/_index.json`) · **Per-family notes** `2-research/data/program-surface/R-PROG-DATASET-<family>.md`.
 
 ## 1. Verdict

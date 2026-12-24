@@ -1,7 +1,7 @@
 """CONF step A — macOS strings token cache (re-run of census_strings_macos token extraction,
 this time storing the per-program token list so per-name truth can be tabulated).
 
-Reuses the exact regex and binary resolution of docs/3-implementation/dataset-harness/census_strings_macos.py
+Reuses the exact regex and binary resolution of harvest/census_strings_macos.py
 (2-R28). Writes CONF-strings-macos-tokens.json (small: the census found 4,817 (program, token) pairs).
 """
 import os, sys, re, json, subprocess

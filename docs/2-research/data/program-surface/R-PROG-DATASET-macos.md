@@ -2,8 +2,8 @@
 
 **Snapshot:** `data/programs/macos-27.3-arm64-2026-12-23/` (git-ignored) · **Protocol:** `docs/3-implementation/22-program-surface-dataset-protocol.md`
 **Harvest:** 2026-12-23T13:10:16Z → 2026-12-23T13:26:50Z UTC on the host, driver
-`python3 docs/3-implementation/dataset-harness/harvest_macos.py data/programs/macos-27.3-arm64-2026-12-23 --resume`,
-organizer `python3 docs/3-implementation/dataset-harness/organize.py data/programs/macos-27.3-arm64-2026-12-23`
+`python3 harvest/harvest_macos.py data/programs/macos-27.3-arm64-2026-12-23 --resume`,
+organizer `python3 harvest/organize.py data/programs/macos-27.3-arm64-2026-12-23`
 **OS:** macOS 27.3.1 (build 26C91) · Darwin 27.3.0 arm64 · native host, no container, no emulation
 **Companion notes:** `data/programs/macos-27.3-arm64-2026-12-23/_notes.md` (same content, next to the data)
 
@@ -20,8 +20,8 @@ organizer `python3 docs/3-implementation/dataset-harness/organize.py data/progra
 ## Harness
 
 ```
-python3 docs/3-implementation/dataset-harness/harvest_macos.py data/programs/macos-27.3-arm64-2026-12-23 --resume
-python3 docs/3-implementation/dataset-harness/organize.py data/programs/macos-27.3-arm64-2026-12-23
+python3 harvest/harvest_macos.py data/programs/macos-27.3-arm64-2026-12-23 --resume
+python3 harvest/organize.py data/programs/macos-27.3-arm64-2026-12-23
 ```
 
 `harvest_macos.py` is the macOS counterpart of `in_container.sh` and writes the **same raw layout**
@@ -109,7 +109,7 @@ Those 107 are **not** part of the main sweep's help capture, but they are no lon
 construction: they are probed separately inside a read-only seatbelt sandbox (10 forms, ids
 `help/{11..20}`, no writable path, no socket) — counts, per-program results and the documentation
 audit of the denied and SIGKILLed programs are in `R-PROG-SANDBOX-macos.md`, driver
-`docs/3-implementation/dataset-harness/denied_probe_macos.py`. `programs/<name>/help_denied.json` +
+`harvest/denied_probe_macos.py`. `programs/<name>/help_denied.json` +
 `meta.json.help_denied` hold the result (~30 s for all 107; re-run it after any `organize.py` run,
 which rebuilds `meta.json` without the `help_denied` key).
 
@@ -166,7 +166,7 @@ which rebuilds `meta.json` without the `help_denied` key).
 
 ## Harness changes made during this harvest
 
-- **New:** `docs/3-implementation/dataset-harness/harvest_macos.py` (macOS host driver, resumable).
+- **New:** `harvest/harvest_macos.py` (macOS host driver, resumable).
 - **`organize.py`** (shared, backward compatible, needed for macOS):
   1. zsh completions: also globs `usr/share/zsh/*/functions` (macOS/Homebrew keep a versioned dir; the
      old fixed path matched nothing → 0 completions).
