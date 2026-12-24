@@ -9852,3 +9852,12 @@ the CPU).
 on the 150-doc harness (recall, dash retention, invented after the gate, schema-valid) and no
 slower than the 2B per doc; otherwise there is no light tier (D165 stands for 0.8B, which stays
 dropped). Candidate screening is part of the model screen, not a separate track.
+
+**D172 — Alpine is not a baseline family; containers are an extension** (owner, 2026-12-24, round 21).
+The baseline family set is the eight host families (macOS, Ubuntu, Debian, Fedora, openSUSE,
+Arch, Gentoo, NixOS). Alpine — a BusyBox-applet container distro with a 329-program surface and no
+per-applet man pages — is reclassified as a **container-extension target**: a command chain
+resolved for a container runs there when it adheres to the expected characteristics, limitations and
+exceptions included. Its snapshot is kept under `data/container-extension/alpine-3.24-…` as the
+reference. Cross-platform breadth at the unified layer is expected; **depth of reach varies by host
+and is defined by what can be captured repeatably** — that is the capability the dataset unlocks.

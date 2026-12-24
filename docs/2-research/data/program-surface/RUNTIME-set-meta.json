@@ -1,0 +1,32 @@
+{
+ "n": 71,
+ "by_cat": {
+  "simple": 7,
+  "option": 26,
+  "value": 13,
+  "hostsplit": 13,
+  "refuse": 4,
+  "history": 8
+ },
+ "by_host": {
+  "macos-27.3": 28,
+  "ubuntu-26.04": 25,
+  "alpine-3.24": 18
+ },
+ "by_gold_status": {
+  "ok": 54,
+  "unavailable": 13,
+  "refuse": 4
+ },
+ "by_gap_class": {
+  "resolves": 54,
+  "host_unsupported": 2,
+  "gap_short_form": 11,
+  "refuse": 4
+ },
+ "answerable_f1": 54,
+ "unavailable_f1": 13,
+ "answerable_if_short_map": 65,
+ "refuse": 4,
+ "source": "probes/runtime/cases.py resolved against data/graph/graph.db (F1, step F1 476 cards)"
+}
