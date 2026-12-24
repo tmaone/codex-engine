@@ -7740,9 +7740,9 @@ result decides the **model ladder** the host uses:
 - **measured (2-R25, 2026-12-23, 60-doc set):** 0.8B fills `options` to the schema cap with
   duplicates and truncates on 38 % of docs; 2B is schema-valid on 98.3 % and keeps every dash;
   4B invents 26.4 % of option names and needs a closed-world gate. The ladder is therefore fixed:
-  **2B is the standard minimum** for extraction (`harvest.model` default), **0.8B is the `light`
-  tier** — summaries only, no option or subcommand typing; a light host may deviate from the
-  standard feature set, and whether 0.8B survives at all is a later decision (D153, Annex Q);
+  **2B is the standard minimum** for extraction (`harvest.model` default); **0.8B is dropped**
+  entirely (D165 — no light tier: it could not type options or subcommands and a host that cannot
+  run 2B does not run the extraction);
 - 4B is the `thorough` tier where the host can afford it, always with the closed-world gate;
 - the tiers are a **per-host capability decision**, made once and recorded
   (`harvest.model`, `harvest.measured_on`, `harvest.tier`), not a compile-time constant.
@@ -9830,4 +9830,19 @@ record states `help: denied` or `no output` and keeps the docs.
 
 **NFR80.** The extraction pipeline adopts: P2 preamble, the closed-world gate, bounded whitespace
 in the GBNF, and chunking above the window — no other grammar change without a measured gain.
+
+**D165 — 0.8B is dropped entirely** (owner, 2026-12-23, round 20). No `light` tier: the standard
+extractor is 2B with P2, the `thorough` tier 4B with the gate; a host that cannot run 2B does not
+run the extraction. (§32.8 ladder amended; the light-tier sentence in §32.8/D153 is superseded.)
+
+**D166 — NixOS is `nixos-system` only.** The 481-program minimal profile is discarded; the frame
+is the 838-program `systemPackages`-sized profile (89 attrs).
+
+**D167 — the binary string probe is adopted** as a *completeness cross-check*: `strings` over the
+binary for option-like tokens is reported as `undocumented_candidates` with its own confidence,
+never as a fact and never as a card option unless a document confirms it; its yield and false-
+positive rate are measured before it contributes to coverage.
+
+**NFR81.** Work is sequential: one deep dive at a time, no parallel heavy jobs (one GPU tenant, own
+the CPU).
 
