@@ -544,9 +544,7 @@ graph's semantic-query precision — these are the items the pending hooks exist
   agreement statistics and the rule for a shared value.
 - **`D-description`** — prototype of `description_synth` (2B P2, sentence-support gate),
   the description length/complexity rule, and the extractive-floor ceiling test.
-- **`E-adapter`** — adapter go/no-go: whether cards are materialised through the adapter contract
-  (§7.3) or by direct cells; the test is whether `bin.<name>.spec.*` resolves and queries on a
-  sample of cards without a special path.
+- **`E-adapter`** — adapter go/no-go: **closed by `2-R32` (2026-12-24), verdict no-go on measurement.** A 2B options-field LoRA (r 8, 5.61 M params, 11.23 MB f16 GGUF) trained by MLX LoRA on 7 families scores 78.7 % option recall (82.5 % long) on a 150-doc macOS+Alpine holdout against the P2-prompt + gate incumbent's 80.7 % (89.6 %): −2.0 / −7.1 pp, short of the +5 pp gate; invented names after the gate are 0 % for both, latency is 0.40× and size is within 15 MB, but the doc-kind holdout fails (man-only adapter collapses to `{"options":[]}` on 150/150 docs). Cards are materialised by direct cells; the residual question is unchanged (whether `bin.<name>.spec.*` resolves and queries on a sample of cards without a special path), and a revisit of the adapter would need to train on the P2 three-field prompt at the 3.4 k-token eval window, which this 16 GB host could not do in the probe's budget.
 
 **Deferred register (enabled, not blocked — from the two external consultations, 2026-12-24).**
 Each is a named hook for a later stage; none is rejected, all are to be measured when the stage

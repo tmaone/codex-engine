@@ -1,0 +1,71 @@
+{
+ "probe": "ADAPT-E doc-kind holdout",
+ "seed": 20261241,
+ "adapter_B_man_only": {
+  "train_rows": 434,
+  "kinds": [
+   "man"
+  ],
+  "iters": 100
+ },
+ "runs": {
+  "adaptB100-in": "run-adaptB100-in.jsonl",
+  "adaptB50-in_partial": "/Users/mds/.hermes/cache/scratch/adapt-E/run-adaptB50-in-partial.jsonl",
+  "adaptA80-opt-in": "run-adaptA80-opt-in.jsonl"
+ },
+ "result": {
+  "B100_eval_in": {
+   "n": 150,
+   "valid_pct": 100.0,
+   "recall_all_pct": 0.0,
+   "recall_long_pct": 0.0,
+   "empty_outputs": 150,
+   "by_kind_recall_all": {
+    "man": 0.0,
+    "help": 0.0,
+    "sub": 0.0
+   }
+  },
+  "B50_partial": {
+   "n": 22,
+   "empty_outputs": 22,
+   "ids": "8 man, 8 help, 6 sub"
+  },
+  "A80_eval_in": {
+   "n": 150,
+   "recall_all_pct": 61.7,
+   "recall_long_pct": 58.7,
+   "by_kind_recall_all": {
+    "man": 49.7,
+    "help": 64.0,
+    "sub": 82.9
+   }
+  },
+  "indices": {
+   "incumbent_eval_in": {
+    "recall_all": 74.2,
+    "by_kind": {
+     "man": 61.8,
+     "help": 81.8,
+     "sub": 87.2
+    }
+   },
+   "base_options_eval_in": {
+    "recall_all": 66.1,
+    "by_kind": {
+     "man": 61.2,
+     "help": 68.7,
+     "sub": 71.6
+    }
+   },
+   "adapter_A300_eval_in": {
+    "recall_all": 72.7,
+    "by_kind": {
+     "man": 58.3,
+     "help": 83.5,
+     "sub": 83.9
+    }
+   }
+  }
+ }
+}

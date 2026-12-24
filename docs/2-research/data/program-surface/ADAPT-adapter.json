@@ -1,0 +1,284 @@
+{
+ "probe": "ADAPT-E \u2014 options-field LoRA go/no-go (2-R32)",
+ "date": "2026-12-24",
+ "host": {
+  "os": "macOS 27.3.1 arm64",
+  "cpu": "Apple M1",
+  "ram_gb": 16,
+  "mlx_venv": "/Users/mds/.hermes/cache/scratch/adapt-E/.venv (mlx-lm 0.32.2, mlx 0.33.0, CPython 3.12.16)",
+  "gguf_venv": "/Users/mds/.hermes/cache/scratch/adapt-E/gguf-venv (torch 2.16.0, transformers, safetensors)",
+  "llama_server": "1.2.0 build 13368 commit 7b923e60a (/opt/homebrew/bin)",
+  "convert_lora_to_gguf": "llama.cpp HEAD 0e0a8c2 (2026-12-24), /Users/mds/.hermes/cache/scratch/adapt-E/llama.cpp",
+  "load_average_during_evals": "2-4 (shared host)"
+ },
+ "models": {
+  "train_base": "mlx-community/Qwen3.5-2B-4bit snapshot 674aaa7240b91e8012fcad5d791b7dfe5ba90207 (Qwen3_5ForConditionalGeneration, text hidden 2048, 24 layers, vocab 248,320, 1.6 GB mlx)",
+  "serve_base": {
+   "file": "/Users/mds/.hermes/cache/scratch/codex-research-R1/models/Qwen3.5-2B-Q4_K_M.gguf",
+   "bytes": 1280835840,
+   "sha256": "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223",
+   "tensor_names": "unmerged (attn_qkv + attn_gate, ssm_alpha + ssm_beta) \u2014 320 tensors"
+  }
+ },
+ "resolved_decision": "NO-GO (see 2-R32 \u00a71-2)",
+ "training": {
+  "framework": "mlx_lm.lora 0.32.2",
+  "config": "fine_tune_type lora; rank 8; scale 2.0 (alpha=16); dropout 0.0; num_layers 16 (all linear projections in the last 16 layers); optimizer adamw; lr 1.0e-4 constant; batch 1; max_seq_length 1024; mask_prompt; grad_checkpoint; seed 20261231",
+  "trainable_params": 5606400,
+  "trainable_pct_of_mlx_count": 0.298,
+  "tensor_pairs": 124,
+  "tensors_gguf": 248,
+  "train_set": {
+   "pairs": 1318,
+   "valid": 180,
+   "median_tokens": 625,
+   "max_tokens": 1024,
+   "cropped_rows": 404,
+   "doc": "1,318 grounded silver pairs from 7 families (man 434 / help 762 / sub 122); doc text cropped to fit 1024 tokens, label recomputed on the cropped window"
+  },
+  "runs": [
+   {
+    "tag": "A1",
+    "iters": 84,
+    "wall_secs": 2253.4,
+    "note": "OOM at iter 84 while a 2B llama-server (1.7 GB) was resident",
+    "checkpoints": [
+     40,
+     80
+    ]
+   },
+   {
+    "tag": "A2",
+    "iters": 120,
+    "resumed_from": 80,
+    "wall_secs": 2760,
+    "note": "stopped after the step-200 checkpoint for an interim eval",
+    "adapter": "adapters2/0000120 == global step 200"
+   },
+   {
+    "tag": "A3",
+    "iters": 200,
+    "resumed_from": 200,
+    "wall_secs": 4761.35,
+    "ru_maxrss_bytes": 9064644608,
+    "note": "final; checkpoint 0000200 == global step 400"
+   }
+  ],
+  "wall_clock_total_secs": 9775,
+  "secs_per_step": 24.2,
+  "epochs_of_train_set_at_400_steps": 0.303,
+  "epoch_estimate_secs": 31700,
+  "val_loss": {
+   "step_200": 0.096,
+   "step_300": 0.032,
+   "step_400": 0.021
+  },
+  "best_checkpoint_by_task_eval": "step 300 (adapters3/0000100_adapters.safetensors)"
+ },
+ "adapters": {
+  "step_300_best": {
+   "mlx_safetensors": {
+    "file": "qwen35-2b-options-r8.safetensors",
+    "bytes": 22456552,
+    "sha256": "5060159ef46315ccf3f87700ab44f27d2c797c04e4e62713b9c001f6490ae751"
+   },
+   "gguf_f16": {
+    "file": "qwen35-2b-options-r8-f16.gguf",
+    "bytes": 11230112,
+    "sha256": "535893ac5e86ab51e90867b64ae86c8fff7a92c081e0f701285c94fee2654327",
+    "served": true
+   }
+  },
+  "step_400_final": {
+   "mlx_safetensors": {
+    "file": "qwen35-2b-options-r8-step400.safetensors",
+    "bytes": 22456552,
+    "sha256": "97aab195fa63dadb0e5c2e21e1feac0ef1ee9489759c39ae5439e0bbac012a03"
+   },
+   "gguf_f16": {
+    "file": "qwen35-2b-options-r8-step400-f16.gguf",
+    "bytes": 11230112,
+    "sha256": "91fda6cec48601d7cb01f2febd17e1f1ac8a75f6b3d39ad60c64be62f1d1a88e"
+   },
+   "gguf_f32": {
+    "file": "qwen35-2b-options-r8-step400-f32.gguf",
+    "bytes": 22442912,
+    "sha256": "cdb04b14095cfb435b9b28632d4bab178d9ad807432ecc3d02e20dbe143b41f2"
+   },
+   "gguf_q8_0": {
+    "file": "qwen35-2b-options-r8-step400-q8_0.gguf",
+    "bytes": 8833952,
+    "sha256": "64bda58ee56c887d31580345a5daae37540656c0533ea55798e0751ce20a4828"
+   }
+  },
+  "size_budget": {
+   "limit_mb_q8_or_f16": 15,
+   "f16_mb": 11.23,
+   "q8_0_mb": 8.83,
+   "f32_mb": 22.44,
+   "pass": true
+  },
+  "conversion": "mlx -> PEFT (ADAPT-mlx-to-peft.py: transpose A/B, lora_alpha=scale*r=16, drop language_model. prefix) -> convert_lora_to_gguf.py --base <config-only dir> --outtype f16|f32|q8_0 (248 tensors each)"
+ },
+ "eval": {
+  "sets": {
+   "eval-hold": {
+    "file": "docs/2-research/data/program-surface/ADAPT-src/data/eval-hold.jsonl",
+    "docs": 150,
+    "families": [
+     "macos-27.3-arm64-2026-12-23",
+     "alpine-3.24-arm64-2026-12-23"
+    ],
+    "kinds": {
+     "man": 50,
+     "help": 75,
+     "sub": 25
+    },
+    "candidates_total": 1370,
+    "candidates_long": 548,
+    "candidates_in_window": 1343,
+    "zero_candidate_docs": 42
+   },
+   "eval-in": {
+    "file": "docs/2-research/data/program-surface/ADAPT-src/data/eval-in.jsonl",
+    "docs": 150,
+    "families": "7 train families",
+    "kinds": {
+     "man": 56,
+     "help": 52,
+     "sub": 42
+    },
+    "candidates_total": 3238,
+    "candidates_long": 2053,
+    "candidates_in_window": 2832,
+    "zero_candidate_docs": 11
+   },
+   "holdout_families": [
+    "macos-27.3-arm64-2026-12-23",
+    "alpine-3.24-arm64-2026-12-23"
+   ],
+   "train_families": [
+    "ubuntu-26.04-arm64-2026-12-23",
+    "debian-13-arm64-2026-12-23",
+    "fedora-45-arm64-2026-12-23",
+    "opensuse-tumbleweed-arm64-2026-12-23",
+    "arch-arm64-2026-12-23",
+    "gentoo-arm64-2026-12-23",
+    "nixos-system-26.11-arm64-2026-12-23"
+   ],
+   "overlap_with_r26_eval": 0
+  },
+  "requests": "llama-server 1.2.0 -ngl 99 -c 8192 -t 4 -np 1 --no-warmup; /completion greedy temp 0 top_k 1 seed 42 cache_prompt false; window 12,000 chars; n_predict 3500 (P2) / 1200 (options); grammar on",
+  "conditions": {
+   "baseP2": "base + 2-R26 P2 preamble + EVAL-schema-150.gbnf (incumbent)",
+   "baseOpt": "base + ADAPT options instruction + ADAPT-schema-options.gbnf",
+   "adaptA200-opt / adaptA300-opt / adaptA400-opt": "same as baseOpt with --lora at global step 200/300/400"
+  },
+  "results_summary": "docs/2-research/data/program-surface/ADAPT-src/data/ADAPT-hold.json and ADAPT-in.json (post-gate, pre-gate, by_kind, by_family, by_len, paired bootstrap)"
+ },
+ "kind_holdout_adapter": {
+  "name": "B100 (man-only)",
+  "train_rows": 434,
+  "zero_gold_rows": 51,
+  "seed": 20261241,
+  "iters": 100,
+  "wall_secs": 2980,
+  "val_loss_step_100": 0.074,
+  "gguf_f16": {
+   "file": "data/adapters/qwen35-2b-options-manonly-r8-f16.gguf",
+   "bytes": 11230080,
+   "sha256": "fa6f6606d18c2c742d17fd60676377e024c66c5387eff3eba9f5c435ad0b2ebc"
+  },
+  "mlx_safetensors": {
+   "file": "data/adapters/qwen35-2b-options-manonly-r8.safetensors",
+   "bytes": 22456552,
+   "sha256": "ab9f5634addfbd59ae8c47b8c5b47305885cf859342b9b85d3b1170158c54035"
+  },
+  "result": "collapsed to {\"options\":[]} on 150/150 EVAL-IN docs; 0.0% recall on man, help, sub; the step-50 checkpoint was also empty on 22/22 probed docs"
+ },
+ "step_control_A80": {
+  "eval_in": {
+   "docs": 150,
+   "recall_all_pct": 61.7,
+   "recall_long_pct": 58.7,
+   "by_kind": {
+    "man": 49.7,
+    "help": 64.0,
+    "sub": 82.9
+   }
+  },
+  "note": "mixed-kind adapter at global step 80, scored on EVAL-IN only"
+ },
+ "results": {
+  "eval_hold": {
+   "n": 150,
+   "incumbent_baseP2": {
+    "recall_all_pct": 80.7,
+    "recall_long_pct": 89.6,
+    "latency_median_s": 7.16,
+    "invented_postgate_pct": 0.0
+   },
+   "base_options": {
+    "recall_all_pct": 75.7,
+    "recall_long_pct": 77.7,
+    "latency_median_s": 2.48
+   },
+   "adapter_200": {
+    "recall_all_pct": 75.5,
+    "recall_long_pct": 78.1
+   },
+   "adapter_300_best": {
+    "recall_all_pct": 78.7,
+    "recall_long_pct": 82.5,
+    "latency_median_s": 2.83,
+    "empty_outputs": 0,
+    "delta_vs_incumbent_all_pp": -2.0,
+    "delta_ci95": [
+     -5.7,
+     2.0
+    ],
+    "delta_vs_incumbent_long_pp": -7.1,
+    "delta_long_ci95": [
+     -13.5,
+     -0.9
+    ]
+   },
+   "adapter_400_final": {
+    "recall_all_pct": 67.7,
+    "recall_long_pct": 61.9,
+    "empty_outputs": 46
+   }
+  },
+  "eval_in": {
+   "n": 150,
+   "incumbent_baseP2": {
+    "recall_all_pct": 74.2,
+    "recall_long_pct": 78.2,
+    "latency_median_s": 8.44
+   },
+   "base_options": {
+    "recall_all_pct": 66.1,
+    "recall_long_pct": 71.5
+   },
+   "adapter_300_best": {
+    "recall_all_pct": 72.7,
+    "recall_long_pct": 71.7,
+    "delta_vs_incumbent_all_pp": -1.6,
+    "delta_ci95": [
+     -6.4,
+     2.4
+    ],
+    "delta_vs_incumbent_long_pp": -6.5,
+    "delta_long_ci95": [
+     -12.8,
+     -2.0
+    ]
+   },
+   "adapter_B100_manonly": {
+    "recall_all_pct": 0.0,
+    "empty_outputs": 150
+   }
+  }
+ },
+ "verdict": "NO-GO: -2.0 pp recall all / -7.1 pp long vs incumbent on the family holdout (needs +5); latency 0.40x and size 11.23 MB f16 pass; doc-kind holdout fails (man-only adapter collapses to empty on 150/150)"
+}
