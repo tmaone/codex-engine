@@ -1,0 +1,114 @@
+R26 eval hashes excluded: 149
+EVAL-HOLD 150
+EVAL-IN 150
+train+valid pool 1498
+train 1318 valid 180
+{
+ "seed": 20261231,
+ "window_chars": 12000,
+ "max_items": 100,
+ "instruction": "You extract the command-line options documented in a program's manual page or help text.\nReply with one JSON object only: {\"options\":[{\"name\":\"<option>\"}]}.\nList every option printed in the text, exactly as printed with its leading dashes, in the order it appears. At most 100 options. Do not add any option that does not appear in the text.",
+ "train_families": [
+  "ubuntu-26.04-arm64-2026-12-23",
+  "debian-13-arm64-2026-12-23",
+  "fedora-45-arm64-2026-12-23",
+  "opensuse-tumbleweed-arm64-2026-12-23",
+  "arch-arm64-2026-12-23",
+  "gentoo-arm64-2026-12-23",
+  "nixos-system-26.11-arm64-2026-12-23"
+ ],
+ "holdout_families": [
+  "macos-27.3-arm64-2026-12-23",
+  "alpine-3.24-arm64-2026-12-23"
+ ],
+ "r26_eval_hashes_excluded": 149,
+ "train": {
+  "n": 1318,
+  "by_kind": {
+   "man": 434,
+   "help": 762,
+   "sub": 122
+  },
+  "by_family": {
+   "ubuntu-26.04-arm64-2026-12-23": 184,
+   "debian-13-arm64-2026-12-23": 186,
+   "fedora-45-arm64-2026-12-23": 184,
+   "opensuse-tumbleweed-arm64-2026-12-23": 194,
+   "arch-arm64-2026-12-23": 192,
+   "gentoo-arm64-2026-12-23": 184,
+   "nixos-system-26.11-arm64-2026-12-23": 194
+  },
+  "median_text_chars": 1606,
+  "n_window_truncated": 106,
+  "n_zero_cand_window": 73,
+  "median_cand_window": 16,
+  "sum_cand_window": 27305
+ },
+ "valid": {
+  "n": 180,
+  "by_kind": {
+   "sub": 40,
+   "man": 70,
+   "help": 70
+  },
+  "by_family": {
+   "ubuntu-26.04-arm64-2026-12-23": 30,
+   "debian-13-arm64-2026-12-23": 28,
+   "fedora-45-arm64-2026-12-23": 30,
+   "opensuse-tumbleweed-arm64-2026-12-23": 20,
+   "arch-arm64-2026-12-23": 22,
+   "gentoo-arm64-2026-12-23": 30,
+   "nixos-system-26.11-arm64-2026-12-23": 20
+  },
+  "median_text_chars": 1805,
+  "n_window_truncated": 17,
+  "n_zero_cand_window": 14,
+  "median_cand_window": 14,
+  "sum_cand_window": 3625
+ },
+ "eval_in": {
+  "n": 150,
+  "by_kind": {
+   "man": 56,
+   "help": 52,
+   "sub": 42
+  },
+  "by_family": {
+   "ubuntu-26.04-arm64-2026-12-23": 22,
+   "debian-13-arm64-2026-12-23": 22,
+   "fedora-45-arm64-2026-12-23": 22,
+   "opensuse-tumbleweed-arm64-2026-12-23": 22,
+   "arch-arm64-2026-12-23": 22,
+   "gentoo-arm64-2026-12-23": 22,
+   "nixos-system-26.11-arm64-2026-12-23": 18
+  },
+  "median_text_chars": 1765,
+  "n_window_truncated": 11,
+  "n_zero_cand_window": 10,
+  "median_cand_window": 16,
+  "sum_cand_window": 2832
+ },
+ "eval_hold": {
+  "n": 150,
+  "by_kind": {
+   "man": 50,
+   "help": 75,
+   "sub": 25
+  },
+  "by_family": {
+   "macos-27.3-arm64-2026-12-23": 75,
+   "alpine-3.24-arm64-2026-12-23": 75
+  },
+  "median_text_chars": 1193,
+  "n_window_truncated": 8,
+  "n_zero_cand_window": 42,
+  "median_cand_window": 5,
+  "sum_cand_window": 1343
+ },
+ "all_hashes_disjoint": true,
+ "overlap_with_r26_eval": 0,
+ "train_gold_median": 16,
+ "train_gold_zero": 73,
+ "train_gold_capped_100": 16,
+ "caveat": "gold = deterministic OPT_RE option tokens present in the window; a proxy for the true option set (regex recall/precision limits, e.g. prose '-x' or documented-but-unused options), not perfection"
+}

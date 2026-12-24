@@ -12,6 +12,12 @@
 !.vscode/extensions.json
 .history/
 
+# Python bytecode — never commit compiled output
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
 # secrets and local overrides — never commit these
 .env
 .env.*
