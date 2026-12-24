@@ -95,6 +95,7 @@ def main():
                 continue
             win, cand, cn = sl.doc_ctx(rows[r["id"]])
             r["text_source"] = rows[r["id"]]["text_source"]
+            r["model"] = r.get("model") or tag
             r["window_truncated"] = rows[r["id"]]["text_chars"] > ec.WINDOW
             g, d = gate(r, win)
             dropped += d

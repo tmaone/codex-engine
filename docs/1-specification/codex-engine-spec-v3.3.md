@@ -9846,3 +9846,9 @@ positive rate are measured before it contributes to coverage.
 **NFR81.** Work is sequential: one deep dive at a time, no parallel heavy jobs (one GPU tenant, own
 the CPU).
 
+
+**D171 — the ultra-light tier is reopened, conditionally** (owner, 2026-12-24, round 20). A
+1.2–1.7B model may be adopted as the `light` tier **only if it is on par with the 2B standard**
+on the 150-doc harness (recall, dash retention, invented after the gate, schema-valid) and no
+slower than the 2B per doc; otherwise there is no light tier (D165 stands for 0.8B, which stays
+dropped). Candidate screening is part of the model screen, not a separate track.
