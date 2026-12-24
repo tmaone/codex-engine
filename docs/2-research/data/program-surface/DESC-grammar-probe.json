@@ -1,0 +1,19 @@
+{
+ "_note": "Grammar cap probe for the description string field (2-R30). Grammar: root ::= '{' ws '\"description\"' ws ':' ws jstr ws '}'; ws ::= [ \\t\\n]{0,8}; char ::= [^\"\\\\\\x7F\\x00-\\x1F] | '\\\\' ([\"\\\\/bfnrt] | 'u' [0-9a-fA-F]{4}); jstr ::= '\"' char{0,N} '\"'. Same server (Qwen3.5-2B-Q4_K_M, llama.cpp 1.2.0 build 13368, ctx 8192, n_predict 2500, greedy). Prompt: the compress prompt for man-00 (pdfman, 24-word extract), which makes the model over-run its length budget.",
+ "model": "Qwen3.5-2B-Q4_K_M.gguf",
+ "runtime": "llama.cpp 1.2.0 (build 13368, commit 7b923e60a), Metal -ngl 99",
+ "results": [
+  {"cap_chars": 200, "stop": "eos", "tokens_predicted": 48, "output_chars": 222, "description_chars": 200, "valid_json": true, "cap_enforced": true},
+  {"cap_chars": 1200, "stop": "eos", "tokens_predicted": 223, "output_chars": 1223, "description_chars": 1200, "valid_json": true, "cap_enforced": true},
+  {"cap_chars": 2000, "stop": "eos", "tokens_predicted": 363, "output_chars": 2023, "description_chars": 2000, "valid_json": true, "cap_enforced": true},
+  {"cap_chars": 2500, "stop": "length", "tokens_predicted": 2500, "output_chars": 14164, "description_chars": null, "valid_json": false, "cap_enforced": false},
+  {"cap_chars": 3000, "stop": "length", "tokens_predicted": 2500, "output_chars": 14164, "description_chars": null, "valid_json": false, "cap_enforced": false},
+  {"cap_chars": 7000, "stop": "length", "tokens_predicted": 2500, "output_chars": 14164, "description_chars": null, "valid_json": false, "cap_enforced": false}
+ ],
+ "chunked_repetition_test": {
+  "grammar": "jstr ::= '\"' chunk{0,175} '\"'; chunk ::= char{0,40}",
+  "result": "not completed: request cancelled after 400 s while still generating (grammar sampling with nested repetitions is far slower than the flat char{0,N} form)",
+  "usable": false
+ },
+ "conclusion": "The flat GBNF repetition char{0,7000} (7000 = 1000 words x 7 chars) is NOT enforced by llama.cpp 1.2.0: caps are honoured up to 2000 chars and ignored at 2500-7000, where the run continues to n_predict. The effective bound on a description is therefore n_predict (2500 tokens = ~13.5-14.4k chars of JSON on a loop), and the 7000-char maxLength must be enforced by the validator (reject len > 7000 and/or finish_reason == length), not by the grammar. In the 50-doc synth run no answer came near the cap (max 3,888 chars / 670 tokens); compress loops did (10/32 runs ended at the 2500-token cap, invalid JSON, 13.5-14.4k chars)."
+}

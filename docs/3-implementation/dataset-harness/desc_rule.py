@@ -15,7 +15,7 @@ words it actually produces. Also rank correlations: available_words vs doc chars
 
 usage: desc_rule.py --score DESC-score.json -> DESC-length-rule.json
 """
-import argparse, json, sys
+import argparse, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import desc_lib as L
 

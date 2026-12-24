@@ -1,0 +1,821 @@
+{
+ "_note": "Sentence-support gate analysis (protocol 23 \u00a72.4). A sentence is supported when at least the threshold share of its content tokens occurs in the document; kept words = words of the sentences that pass. Field-level gates count documents.",
+ "methods": {
+  "synth": {
+   "n_valid_docs": 50,
+   "thresholds": {
+    "0.8": {
+     "pct_sentences_kept": 10.9,
+     "kept_words_median": 0.0,
+     "kept_words_mean": 27.0,
+     "docs_keep_ge_200_words": 1,
+     "docs_keep_ge_400_words": 0,
+     "docs_keep_0_words": 33
+    },
+    "0.7": {
+     "pct_sentences_kept": 19.0,
+     "kept_words_median": 0.0,
+     "kept_words_mean": 48.9,
+     "docs_keep_ge_200_words": 5,
+     "docs_keep_ge_400_words": 0,
+     "docs_keep_0_words": 29
+    },
+    "0.6": {
+     "pct_sentences_kept": 30.6,
+     "kept_words_median": 56.5,
+     "kept_words_mean": 80.4,
+     "docs_keep_ge_200_words": 8,
+     "docs_keep_ge_400_words": 0,
+     "docs_keep_0_words": 18
+    },
+    "0.5": {
+     "pct_sentences_kept": 45.7,
+     "kept_words_median": 93.5,
+     "kept_words_mean": 121.7,
+     "docs_keep_ge_200_words": 13,
+     "docs_keep_ge_400_words": 0,
+     "docs_keep_0_words": 11
+    }
+   },
+   "field_level": {
+    "docs_mean_support_ge_0_5": 17,
+    "docs_mean_support_ge_0_6": 12,
+    "docs_share_ge_0_6_at_least_half": 11,
+    "docs_share_ge_0_6_at_least_half_and_avail_ge_400": 7,
+    "docs_mean_support_ge_0_5_and_avail_ge_400": 10
+   },
+   "spearman_mean_support_vs_available_words": 0.83,
+   "spearman_mean_support_vs_doc_chars": 0.865,
+   "docs": [
+    {
+     "id": "man-00",
+     "kind": "man",
+     "bucket": "thin",
+     "available_words": 24,
+     "words": 145,
+     "mean_support": 0.362,
+     "share_ge_0_6": 0.167,
+     "share_ge_0_8": 0.0
+    },
+    {
+     "id": "man-01",
+     "kind": "man",
+     "bucket": "thin",
+     "available_words": 10,
+     "words": 206,
+     "mean_support": 0.207,
+     "share_ge_0_6": 0.0,
+     "share_ge_0_8": 0.0
+    },
+    {
+     "id": "man-02",
+     "kind": "man",
+     "bucket": "thin",
+     "available_words": 6,
+     "words": 219,
+     "mean_support": 0.197,
+     "share_ge_0_6": 0.0,
+     "share_ge_0_8": 0.0
+    },
+    {
+     "id": "man-03",
+     "kind": "man",
+     "bucket": "thin",
+     "available_words": 51,
+     "words": 151,
+     "mean_support": 0.299,
+     "share_ge_0_6": 0.0,
+     "share_ge_0_8": 0.0
+    },
+    {
+     "id": "man-04",
+     "kind": "man",
+     "bucket": "thin",
+     "available_words": 37,
+     "words": 222,
+     "mean_support": 0.212,
+     "share_ge_0_6": 0.0,
+     "share_ge_0_8": 0.0
+    },
+    {
+     "id": "man-05",
+     "kind": "man",
+     "bucket": "long",
+     "available_words": 1746,
+     "words": 353,
+     "mean_support": 0.73,
+     "share_ge_0_6": 0.733,
+     "share_ge_0_8": 0.333
+    },
+    {
+     "id": "man-06",
+     "kind": "man",
+     "bucket": "long",
+     "available_words": 4190,
+     "words": 232,
+     "mean_support": 0.755,
+     "share_ge_0_6": 0.889,
+     "share_ge_0_8": 0.444
+    },
+    {
+     "id": "man-07",
+     "kind": "man",
+     "bucket": "long",
+     "available_words": 3613,
+     "words": 307,
+     "mean_support": 0.711,
+     "share_ge_0_6": 0.727,
+     "share_ge_0_8": 0.455
+    },
+    {
+     "id": "man-08",
+     "kind": "man",
+     "bucket": "long",
+     "available_words": 1726,
+     "words": 309,
+     "mean_support": 0.661,
+     "share_ge_0_6": 0.733,
+     "share_ge_0_8": 0.2
+    },
+    {
+     "id": "man-09",
+     "kind": "man",
+     "bucket": "long",
+     "available_words": 3844,
+     "words": 356,
+     "mean_support": 0.735,
+     "share_ge_0_6": 0.846,
+     "share_ge_0_8": 0.385
+    },
+    {
+     "id": "man-10",
+     "kind": "man",
+     "bucket": "normal",
+     "available_words": 144,
+     "words": 206,
+     "mean_support": 0.401,
+     "share_ge_0_6": 0.111,
+     "share_ge_0_8": 0.0
+    },
+    {
+     "id": "man-11",
+     "kind": "man",
+     "bucket": "normal",
+     "available_words": 74,
+     "words": 227,
+     "mean_support": 0.614,
+     "share_ge_0_6": 0.385,
+     "share_ge_0_8": 0.154
+    },
+    {
+     "id": "man-12",
+     "kind": "man",
+     "bucket": "normal",
+     "available_words": 238,
+     "words": 239,
+     "mean_support": 0.447,
+     "share_ge_0_6": 0.273,
+     "share_ge_0_8": 0.0
+    },
+    {
+     "id": "man-13",
+     "kind": "man",
+     "bucket": "normal",
+     "available_words": 558,
+     "words": 240,
+     "mean_support": 0.616,
+     "share_ge_0_6": 0.5,
+     "share_ge_0_8": 0.083
+    },
+    {
+     "id": "man-14",
+     "kind": "man",
+     "bucket": "normal",
+     "available_words": 808,
+     "words": 278,
+     "mean_support": 0.566,
+     "share_ge_0_6": 0.4,
+     "share_ge_0_8": 0.1
+    },
+    {
+     "id": "man-15",
+     "kind": "man",
+     "bucket": "normal",
+     "available_words": 113,
+     "words": 196,
+     "mean_support": 0.581,
+     "share_ge_0_6": 0.5,
+     "share_ge_0_8": 0.0
+    },
+    {
+     "id": "man-16",
+     "kind": "man",
+     "bucket": "normal",
+     "available_words": 308,
+     "words": 363,
+     "mean_support": 0.656,
+     "share_ge_0_6": 0.643,
+     "share_ge_0_8": 0.143
+    },
+    {
+     "id": "man-17",
+     "kind": "man",
+     "bucket": "normal",
+     "available_words": 226,
+     "words": 282,
+     "mean_support": 0.455,
+     "share_ge_0_6": 0.25,
+     "share_ge_0_8": 0.0
+    },
+    {
+     "id": "man-18",
+     "kind": "man",
+     "bucket": "normal",
+     "available_words": 219,
+     "words": 358,
+     "mean_support": 0.496,
+     "share_ge_0_6": 0.167,
+     "share_ge_0_8": 0.0
+    },
+    {
+     "id": "man-19",
+     "kind": "man",
+     "bucket": "normal",
+     "available_words": 416,
+     "words": 436,
+     "mean_support": 0.807,
+     "share_ge_0_6": 0.84,
+     "share_ge_0_8": 0.6
+    },
+    {
+     "id": "help-20",
+     "kind": "help",
+     "bucket": "thin",
+     "available_words": 20,
+     "words": 236,
+     "mean_support": 0.162,
+     "share_ge_0_6": 0.0,
+     "share_ge_0_8": 0.0
+    },
+    {
+     "id": "help-21",
+     "kind": "help",
+     "bucket": "thin",
+     "available_words": 23,
+     "words": 189,
+     "mean_support": 0.195,
+     "share_ge_0_6": 0.0,
+     "share_ge_0_8": 0.0
+    },
+    {
+     "id": "help-22",
+     "kind": "help",
+     "bucket": "thin",
+     "available_words": 21,
+     "words": 244,
+     "mean_support": 0.145,
+     "share_ge_0_6": 0.0,
+     "share_ge_0_8": 0.0
+    },
+    {
+     "id": "help-23",
+     "kind": "help",
+     "bucket": "thin",
+     "available_words": 16,
+     "words": 197,
+     "mean_support": 0.123,
+     "share_ge_0_6": 0.0,
+     "share_ge_0_8": 0.0
+    },
+    {
+     "id": "help-24",
+     "kind": "help",
+     "bucket": "long",
+     "available_words": 1723,
+     "words": 369,
+     "mean_support": 0.579,
+     "share_ge_0_6": 0.4,
+     "share_ge_0_8": 0.2
+    },
+    {
+     "id": "help-25",
+     "kind": "help",
+     "bucket": "long",
+     "available_words": 1549,
+     "words": 207,
+     "mean_support": 0.485,
+     "share_ge_0_6": 0.375,
+     "share_ge_0_8": 0.0
+    },
+    {
+     "id": "help-26",
+     "kind": "help",
+     "bucket": "long",
+     "available_words": 1403,
+     "words": 280,
+     "mean_support": 0.625,
+     "share_ge_0_6": 0.462,
+     "share_ge_0_8": 0.231
+    },
+    {
+     "id": "help-27",
+     "kind": "help",
+     "bucket": "normal",
+     "available_words": 213,
+     "words": 312,
+     "mean_support": 0.356,
+     "share_ge_0_6": 0.083,
+     "share_ge_0_8": 0.0
+    },
+    {
+     "id": "help-28",
+     "kind": "help",
+     "bucket": "normal",
+     "available_words": 132,
+     "words": 368,
+     "mean_support": 0.458,
+     "share_ge_0_6": 0.125,
+     "share_ge_0_8": 0.0
+    },
+    {
+     "id": "help-29",
+     "kind": "help",
+     "bucket": "normal",
+     "available_words": 374,
+     "words": 370,
+     "mean_support": 0.708,
+     "share_ge_0_6": 0.842,
+     "share_ge_0_8": 0.421
+    },
+    {
+     "id": "help-30",
+     "kind": "help",
+     "bucket": "normal",
+     "available_words": 316,
+     "words": 273,
+     "mean_support": 0.53,
+     "share_ge_0_6": 0.364,
+     "share_ge_0_8": 0.091
+    },
+    {
+     "id": "help-31",
+     "kind": "help",
+     "bucket": "normal",
+     "available_words": 148,
+     "words": 276,
+     "mean_support": 0.475,
+     "share_ge_0_6": 0.429,
+     "share_ge_0_8": 0.0
+    },
+    {
+     "id": "help-32",
+     "kind": "help",
+     "bucket": "normal",
+     "available_words": 160,
+     "words": 170,
+     "mean_support": 0.315,
+     "share_ge_0_6": 0.0,
+     "share_ge_0_8": 0.0
+    },
+    {
+     "id": "help-33",
+     "kind": "help",
+     "bucket": "normal",
+     "available_words": 205,
+     "words": 202,
+     "mean_support": 0.625,
+     "share_ge_0_6": 0.6,
+     "share_ge_0_8": 0.2
+    },
+    {
+     "id": "help-34",
+     "kind": "help",
+     "bucket": "normal",
+     "available_words": 142,
+     "words": 273,
+     "mean_support": 0.358,
+     "share_ge_0_6": 0.0,
+     "share_ge_0_8": 0.0
+    },
+    {
+     "id": "help-35",
+     "kind": "help",
+     "bucket": "normal",
+     "available_words": 93,
+     "words": 262,
+     "mean_support": 0.249,
+     "share_ge_0_6": 0.0,
+     "share_ge_0_8": 0.0
+    },
+    {
+     "id": "help-36",
+     "kind": "help",
+     "bucket": "normal",
+     "available_words": 124,
+     "words": 245,
+     "mean_support": 0.288,
+     "share_ge_0_6": 0.0,
+     "share_ge_0_8": 0.0
+    },
+    {
+     "id": "help-37",
+     "kind": "help",
+     "bucket": "normal",
+     "available_words": 199,
+     "words": 355,
+     "mean_support": 0.513,
+     "share_ge_0_6": 0.375,
+     "share_ge_0_8": 0.062
+    },
+    {
+     "id": "help-38",
+     "kind": "help",
+     "bucket": "normal",
+     "available_words": 81,
+     "words": 279,
+     "mean_support": 0.302,
+     "share_ge_0_6": 0.091,
+     "share_ge_0_8": 0.0
+    },
+    {
+     "id": "help-39",
+     "kind": "help",
+     "bucket": "normal",
+     "available_words": 130,
+     "words": 388,
+     "mean_support": 0.462,
+     "share_ge_0_6": 0.118,
+     "share_ge_0_8": 0.0
+    },
+    {
+     "id": "sub-40",
+     "kind": "sub",
+     "bucket": "thin",
+     "available_words": 30,
+     "words": 245,
+     "mean_support": 0.205,
+     "share_ge_0_6": 0.0,
+     "share_ge_0_8": 0.0
+    },
+    {
+     "id": "sub-41",
+     "kind": "sub",
+     "bucket": "thin",
+     "available_words": 19,
+     "words": 237,
+     "mean_support": 0.138,
+     "share_ge_0_6": 0.0,
+     "share_ge_0_8": 0.0
+    },
+    {
+     "id": "sub-42",
+     "kind": "sub",
+     "bucket": "normal",
+     "available_words": 186,
+     "words": 324,
+     "mean_support": 0.334,
+     "share_ge_0_6": 0.0,
+     "share_ge_0_8": 0.0
+    },
+    {
+     "id": "sub-43",
+     "kind": "sub",
+     "bucket": "normal",
+     "available_words": 213,
+     "words": 319,
+     "mean_support": 0.484,
+     "share_ge_0_6": 0.231,
+     "share_ge_0_8": 0.0
+    },
+    {
+     "id": "sub-44",
+     "kind": "sub",
+     "bucket": "normal",
+     "available_words": 167,
+     "words": 563,
+     "mean_support": 0.378,
+     "share_ge_0_6": 0.056,
+     "share_ge_0_8": 0.0
+    },
+    {
+     "id": "sub-45",
+     "kind": "sub",
+     "bucket": "normal",
+     "available_words": 119,
+     "words": 309,
+     "mean_support": 0.442,
+     "share_ge_0_6": 0.267,
+     "share_ge_0_8": 0.067
+    },
+    {
+     "id": "sub-46",
+     "kind": "sub",
+     "bucket": "normal",
+     "available_words": 222,
+     "words": 300,
+     "mean_support": 0.253,
+     "share_ge_0_6": 0.0,
+     "share_ge_0_8": 0.0
+    },
+    {
+     "id": "sub-47",
+     "kind": "sub",
+     "bucket": "normal",
+     "available_words": 170,
+     "words": 199,
+     "mean_support": 0.31,
+     "share_ge_0_6": 0.0,
+     "share_ge_0_8": 0.0
+    },
+    {
+     "id": "sub-48",
+     "kind": "sub",
+     "bucket": "normal",
+     "available_words": 161,
+     "words": 324,
+     "mean_support": 0.494,
+     "share_ge_0_6": 0.231,
+     "share_ge_0_8": 0.0
+    },
+    {
+     "id": "sub-49",
+     "kind": "sub",
+     "bucket": "normal",
+     "available_words": 100,
+     "words": 378,
+     "mean_support": 0.224,
+     "share_ge_0_6": 0.0,
+     "share_ge_0_8": 0.0
+    }
+   ]
+  },
+  "compress": {
+   "n_valid_docs": 22,
+   "thresholds": {
+    "0.8": {
+     "pct_sentences_kept": 1.7,
+     "kept_words_median": 0.0,
+     "kept_words_mean": 3.5,
+     "docs_keep_ge_200_words": 0,
+     "docs_keep_ge_400_words": 0,
+     "docs_keep_0_words": 19
+    },
+    "0.7": {
+     "pct_sentences_kept": 8.8,
+     "kept_words_median": 0.0,
+     "kept_words_mean": 22.4,
+     "docs_keep_ge_200_words": 1,
+     "docs_keep_ge_400_words": 0,
+     "docs_keep_0_words": 15
+    },
+    "0.6": {
+     "pct_sentences_kept": 14.3,
+     "kept_words_median": 14.5,
+     "kept_words_mean": 36.5,
+     "docs_keep_ge_200_words": 1,
+     "docs_keep_ge_400_words": 0,
+     "docs_keep_0_words": 10
+    },
+    "0.5": {
+     "pct_sentences_kept": 22.3,
+     "kept_words_median": 20.0,
+     "kept_words_mean": 56.9,
+     "docs_keep_ge_200_words": 1,
+     "docs_keep_ge_400_words": 0,
+     "docs_keep_0_words": 7
+    }
+   },
+   "field_level": {
+    "docs_mean_support_ge_0_5": 4,
+    "docs_mean_support_ge_0_6": 2,
+    "docs_share_ge_0_6_at_least_half": 2,
+    "docs_share_ge_0_6_at_least_half_and_avail_ge_400": 2,
+    "docs_mean_support_ge_0_5_and_avail_ge_400": 4
+   },
+   "spearman_mean_support_vs_available_words": 0.799,
+   "spearman_mean_support_vs_doc_chars": 0.765,
+   "docs": [
+    {
+     "id": "man-03",
+     "kind": "man",
+     "bucket": "thin",
+     "available_words": 51,
+     "words": 147,
+     "mean_support": 0.288,
+     "share_ge_0_6": 0.2,
+     "share_ge_0_8": 0.0
+    },
+    {
+     "id": "man-04",
+     "kind": "man",
+     "bucket": "thin",
+     "available_words": 37,
+     "words": 460,
+     "mean_support": 0.167,
+     "share_ge_0_6": 0.0,
+     "share_ge_0_8": 0.0
+    },
+    {
+     "id": "man-05",
+     "kind": "man",
+     "bucket": "long",
+     "available_words": 1746,
+     "words": 348,
+     "mean_support": 0.46,
+     "share_ge_0_6": 0.154,
+     "share_ge_0_8": 0.0
+    },
+    {
+     "id": "man-08",
+     "kind": "man",
+     "bucket": "long",
+     "available_words": 1726,
+     "words": 201,
+     "mean_support": 0.654,
+     "share_ge_0_6": 0.5,
+     "share_ge_0_8": 0.2
+    },
+    {
+     "id": "man-09",
+     "kind": "man",
+     "bucket": "long",
+     "available_words": 3844,
+     "words": 468,
+     "mean_support": 0.655,
+     "share_ge_0_6": 0.765,
+     "share_ge_0_8": 0.059
+    },
+    {
+     "id": "man-10",
+     "kind": "man",
+     "bucket": "normal",
+     "available_words": 144,
+     "words": 356,
+     "mean_support": 0.338,
+     "share_ge_0_6": 0.077,
+     "share_ge_0_8": 0.0
+    },
+    {
+     "id": "man-11",
+     "kind": "man",
+     "bucket": "normal",
+     "available_words": 74,
+     "words": 438,
+     "mean_support": 0.287,
+     "share_ge_0_6": 0.077,
+     "share_ge_0_8": 0.077
+    },
+    {
+     "id": "man-12",
+     "kind": "man",
+     "bucket": "normal",
+     "available_words": 238,
+     "words": 511,
+     "mean_support": 0.293,
+     "share_ge_0_6": 0.0,
+     "share_ge_0_8": 0.0
+    },
+    {
+     "id": "man-13",
+     "kind": "man",
+     "bucket": "normal",
+     "available_words": 558,
+     "words": 194,
+     "mean_support": 0.52,
+     "share_ge_0_6": 0.333,
+     "share_ge_0_8": 0.0
+    },
+    {
+     "id": "man-14",
+     "kind": "man",
+     "bucket": "normal",
+     "available_words": 808,
+     "words": 240,
+     "mean_support": 0.523,
+     "share_ge_0_6": 0.364,
+     "share_ge_0_8": 0.0
+    },
+    {
+     "id": "man-16",
+     "kind": "man",
+     "bucket": "normal",
+     "available_words": 308,
+     "words": 251,
+     "mean_support": 0.465,
+     "share_ge_0_6": 0.222,
+     "share_ge_0_8": 0.0
+    },
+    {
+     "id": "man-17",
+     "kind": "man",
+     "bucket": "normal",
+     "available_words": 226,
+     "words": 490,
+     "mean_support": 0.262,
+     "share_ge_0_6": 0.0,
+     "share_ge_0_8": 0.0
+    },
+    {
+     "id": "man-18",
+     "kind": "man",
+     "bucket": "normal",
+     "available_words": 219,
+     "words": 231,
+     "mean_support": 0.42,
+     "share_ge_0_6": 0.0,
+     "share_ge_0_8": 0.0
+    },
+    {
+     "id": "help-31",
+     "kind": "help",
+     "bucket": "normal",
+     "available_words": 148,
+     "words": 214,
+     "mean_support": 0.319,
+     "share_ge_0_6": 0.0,
+     "share_ge_0_8": 0.0
+    },
+    {
+     "id": "help-34",
+     "kind": "help",
+     "bucket": "normal",
+     "available_words": 142,
+     "words": 251,
+     "mean_support": 0.325,
+     "share_ge_0_6": 0.0,
+     "share_ge_0_8": 0.0
+    },
+    {
+     "id": "help-37",
+     "kind": "help",
+     "bucket": "normal",
+     "available_words": 199,
+     "words": 160,
+     "mean_support": 0.391,
+     "share_ge_0_6": 0.143,
+     "share_ge_0_8": 0.0
+    },
+    {
+     "id": "help-38",
+     "kind": "help",
+     "bucket": "normal",
+     "available_words": 81,
+     "words": 423,
+     "mean_support": 0.214,
+     "share_ge_0_6": 0.0,
+     "share_ge_0_8": 0.0
+    },
+    {
+     "id": "sub-40",
+     "kind": "sub",
+     "bucket": "thin",
+     "available_words": 30,
+     "words": 152,
+     "mean_support": 0.2,
+     "share_ge_0_6": 0.0,
+     "share_ge_0_8": 0.0
+    },
+    {
+     "id": "sub-42",
+     "kind": "sub",
+     "bucket": "normal",
+     "available_words": 186,
+     "words": 190,
+     "mean_support": 0.142,
+     "share_ge_0_6": 0.0,
+     "share_ge_0_8": 0.0
+    },
+    {
+     "id": "sub-46",
+     "kind": "sub",
+     "bucket": "normal",
+     "available_words": 222,
+     "words": 128,
+     "mean_support": 0.427,
+     "share_ge_0_6": 0.2,
+     "share_ge_0_8": 0.0
+    },
+    {
+     "id": "sub-48",
+     "kind": "sub",
+     "bucket": "normal",
+     "available_words": 161,
+     "words": 505,
+     "mean_support": 0.306,
+     "share_ge_0_6": 0.067,
+     "share_ge_0_8": 0.0
+    },
+    {
+     "id": "sub-49",
+     "kind": "sub",
+     "bucket": "normal",
+     "available_words": 100,
+     "words": 588,
+     "mean_support": 0.229,
+     "share_ge_0_6": 0.0,
+     "share_ge_0_8": 0.0
+    }
+   ]
+  }
+ }
+}

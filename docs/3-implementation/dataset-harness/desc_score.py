@@ -47,11 +47,13 @@ def score_generated(text, doc_text, doc_opts):
         "n_sentences": len(sents), "n_sentences_checked": len(checked),
         "pct_sentences_supported_loose": round(100 * len(ok_loose) / len(checked), 1) if checked else None,
         "pct_sentences_supported_strict": round(100 * len(ok_strict) / len(checked), 1) if checked else None,
+        "pct_sentences_supported_ge_0_6": round(100 * sum(1 for x in checked if x["loose"] >= 0.6) / len(checked), 1) if checked else None,
+        "pct_sentences_supported_ge_0_5": round(100 * sum(1 for x in checked if x["loose"] >= 0.5) / len(checked), 1) if checked else None,
         "pct_sentences_unsupported": round(100 * (len(checked) - len(ok_loose)) / len(checked), 1) if checked else None,
         "mean_sentence_support_loose": round(100 * sum(x["loose"] for x in checked) / len(checked), 1) if checked else None,
         "words_after_support_gate": kept_words,
-        "invented_options": L.invented_names(text, doc_opts, dtoks),
-        "invented_numbers": L.invented_numbers(text, dtoks),
+        "invented_options": L.invented_names(text, doc_opts, dtoks, doc_text),
+        "invented_numbers": L.invented_numbers(text, dtoks, doc_text),
         "sents_unsupported": [x["text"][:160] for x in checked if x["loose"] < 0.8][:5],
     }
     out["n_invented_options"] = len(out["invented_options"])
@@ -74,7 +76,7 @@ def method_metrics(text, rec, doc_text, doc_opts, target):
 
 def agg(rows, method):
     """Aggregate a list of per-doc metric dicts for one method."""
-    r = [x for x in rows if x.get(method)]
+    r = [x for x in rows if x.get(method) and not x[method].get("skipped")]
     if not r:
         return None
     ms = [x[method] for x in r]
@@ -106,6 +108,8 @@ def agg(rows, method):
         out["pct_sentences_supported_strict_mean"] = round(statistics.mean(x["pct_sentences_supported_strict"] for x in v), 1)
         out["pct_sentences_unsupported_mean"] = round(statistics.mean(x["pct_sentences_unsupported"] for x in v), 1)
         out["mean_sentence_support_loose"] = round(statistics.mean(x["mean_sentence_support_loose"] for x in v), 1)
+        out["pct_sentences_supported_ge_0_6_mean"] = round(statistics.mean(x["pct_sentences_supported_ge_0_6"] for x in v), 1)
+        out["pct_sentences_supported_ge_0_5_mean"] = round(statistics.mean(x["pct_sentences_supported_ge_0_5"] for x in v), 1)
         out["n_docs_with_any_unsupported"] = sum(1 for x in v if x["pct_sentences_unsupported"] > 0)
         out["words_median_after_gate"] = round(statistics.median(x["words_after_support_gate"] for x in v), 1)
         out["invented_options_total"] = sum(x["n_invented_options"] for x in v)
@@ -192,10 +196,11 @@ def main():
     for m in methods:
         a = table["all"][m]
         if a:
-            print(m, json.dumps({k: a[k] for k in ("n", "words_median", "n_within_400_1000", "valid_n", "truncated_n",
-                                                   "latency_s_median", "gen_tokens_median", "option_coverage_mean",
-                                                   "pct_sentences_supported_loose_mean", "invented_options_total",
-                                                   "invented_numbers_total", "has_both")}, default=str))
+            keys = ("n", "words_median", "n_within_400_1000", "valid_n", "truncated_n",
+                    "latency_s_median", "gen_tokens_median", "option_coverage_mean",
+                    "pct_sentences_supported_loose_mean", "pct_sentences_supported_ge_0_6_mean",
+                    "invented_options_total", "invented_numbers_total", "has_both")
+            print(m, json.dumps({k: a.get(k, "-") for k in keys}, default=str))
 
 
 if __name__ == "__main__":

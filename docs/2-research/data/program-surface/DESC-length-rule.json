@@ -1,0 +1,112 @@
+{
+ "_note": "Length-rule test for the description field (2-R30, protocol 23 \u00a77 Q1). available_words = words in all eligible extractive material of the document; exp_words = words the deterministic expanded extractor produced; synth_words = 2B 400-1000 prompt word count.",
+ "rules": {
+  "R1_constant_400": {
+   "target_mean": 400.0,
+   "target_min": 400,
+   "target_max": 400,
+   "targets": {
+    "400": 50
+   },
+   "n_available_ge_target": 11,
+   "n_available_lt_target": 39,
+   "n_expanded_reaches_target": 11,
+   "expanded_words_median": 166,
+   "median_abs_gap_expanded_vs_target": 287,
+   "synth_within_20pct_of_target": 13,
+   "synth_n": 50
+  },
+  "R2_bucket_band": {
+   "target_mean": 620.0,
+   "target_min": 400,
+   "target_max": 1000,
+   "targets": {
+    "400": 11,
+    "600": 31,
+    "1000": 8
+   },
+   "n_available_ge_target": 9,
+   "n_available_lt_target": 41,
+   "n_expanded_reaches_target": 4,
+   "expanded_words_median": 166,
+   "median_abs_gap_expanded_vs_target": 381,
+   "synth_within_20pct_of_target": 1,
+   "synth_n": 50
+  },
+  "R3_size_options": {
+   "target_mean": 584.0,
+   "target_min": 400,
+   "target_max": 1000,
+   "targets": {
+    "400": 14,
+    "500": 11,
+    "600": 15,
+    "700": 1,
+    "800": 3,
+    "1000": 6
+   },
+   "n_available_ge_target": 9,
+   "n_available_lt_target": 41,
+   "n_expanded_reaches_target": 6,
+   "expanded_words_median": 166,
+   "median_abs_gap_expanded_vs_target": 370,
+   "synth_within_20pct_of_target": 2,
+   "synth_n": 50
+  },
+  "R4_available_material": {
+   "target_mean": 508.0,
+   "target_min": 400,
+   "target_max": 1000,
+   "targets": {
+    "400": 40,
+    "600": 1,
+    "800": 1,
+    "1000": 8
+   },
+   "n_available_ge_target": 10,
+   "n_available_lt_target": 40,
+   "n_expanded_reaches_target": 5,
+   "expanded_words_median": 166,
+   "median_abs_gap_expanded_vs_target": 240,
+   "synth_within_20pct_of_target": 10,
+   "synth_n": 50
+  },
+  "R5_R3_bounded_by_available": {
+   "target_mean": 500.0,
+   "target_min": 400,
+   "target_max": 1000,
+   "targets": {
+    "400": 40,
+    "600": 1,
+    "800": 3,
+    "1000": 6
+   },
+   "n_available_ge_target": 10,
+   "n_available_lt_target": 40,
+   "n_expanded_reaches_target": 7,
+   "expanded_words_median": 166,
+   "median_abs_gap_expanded_vs_target": 240,
+   "synth_within_20pct_of_target": 10,
+   "synth_n": 50
+  }
+ },
+ "correlations_spearman": {
+  "available_words_vs_text_chars": 0.966,
+  "available_words_vs_window_chars": 0.966,
+  "available_words_vs_n_options": 0.661,
+  "target_R3_vs_eval_available": 0.877,
+  "synth_words_vs_text_chars": 0.397,
+  "synth_words_vs_n_options": 0.352,
+  "synth_words_vs_available_words": 0.459,
+  "synth_words_vs_target_R3": 0.423
+ },
+ "available_words_distribution": {
+  "min": 6,
+  "p10": 21,
+  "median": 167,
+  "p90": 1726,
+  "max": 4190,
+  "n_ge_400": 11,
+  "n_ge_1000": 8
+ }
+}

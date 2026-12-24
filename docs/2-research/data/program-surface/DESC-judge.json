@@ -1,0 +1,157 @@
+{
+ "judge_model": "Qwen3.5-2B-Q4_K_M (self, rubric 1-5 readability)",
+ "prompt_id": "D2-judge",
+ "items": 20,
+ "by_method": {
+  "floor": {
+   "n": 6,
+   "mean": 3.5,
+   "median": 3.5,
+   "scores": [
+    3,
+    4,
+    5,
+    3,
+    1,
+    5
+   ]
+  },
+  "expanded": {
+   "n": 6,
+   "mean": 3.33,
+   "median": 3.0,
+   "scores": [
+    3,
+    4,
+    3,
+    3,
+    4,
+    3
+   ]
+  },
+  "synth": {
+   "n": 6,
+   "mean": 4.67,
+   "median": 5.0,
+   "scores": [
+    5,
+    5,
+    4,
+    4,
+    5,
+    5
+   ]
+  },
+  "compress": {
+   "n": 2,
+   "mean": 4.5,
+   "median": 4.5,
+   "scores": [
+    5,
+    4
+   ]
+  }
+ },
+ "rows": [
+  {
+   "key": "man-05|floor",
+   "score": 3,
+   "reason": "The text is readable and coherent, but the formatting is inconsistent and the list of differences is incomplete."
+  },
+  {
+   "key": "man-05|expanded",
+   "score": 3,
+   "reason": "The text is a fragmented list of command-line options and usage examples rather than a coherent description of a program."
+  },
+  {
+   "key": "man-14|floor",
+   "score": 4,
+   "reason": "The text provides a clear, fluent, and well-structured description of the program's functionality, usage, and arguments."
+  },
+  {
+   "key": "man-14|expanded",
+   "score": 4,
+   "reason": "The text provides a clear, fluent, and well-structured description of the qlop program's functionality, usage, and options."
+  },
+  {
+   "key": "help-24|floor",
+   "score": 5,
+   "reason": "The text is clear, fluent prose that effectively explains the program's syntax rules with precise examples."
+  },
+  {
+   "key": "help-24|expanded",
+   "score": 3,
+   "reason": "The text is a dense, unformatted list of commands and options that lacks clear headings, descriptions, or a logical structure, making it difficult to read and u"
+  },
+  {
+   "key": "help-29|floor",
+   "score": 3,
+   "reason": "The text is clear and fluent, though it lacks a clear title or program name, making it slightly less polished as a standalone description."
+  },
+  {
+   "key": "help-29|expanded",
+   "score": 3,
+   "reason": "The text is a dense, unstructured list of command-line options and their descriptions that lacks clear organization and readability."
+  },
+  {
+   "key": "sub-43|floor",
+   "score": 1,
+   "reason": "The text is unreadable due to nonsensical command syntax and placeholder patterns that make it appear broken."
+  },
+  {
+   "key": "sub-43|expanded",
+   "score": 4,
+   "reason": "The text provides a clear, fluent list of commands and their descriptions with consistent formatting and logical structure."
+  },
+  {
+   "key": "sub-47|floor",
+   "score": 5,
+   "reason": "The text is clear, fluent, and follows a logical structure with a brief description and a specific command example."
+  },
+  {
+   "key": "sub-47|expanded",
+   "score": 3,
+   "reason": "The text is a fragmented list of command-line options and descriptions that lacks proper sentence structure and flow, making it difficult to read as coherent pr"
+  },
+  {
+   "key": "man-05|synth",
+   "score": 5,
+   "reason": "The text provides a clear, fluent, and well-structured description of the program's functionality, options, and usage scenarios."
+  },
+  {
+   "key": "man-05|compress",
+   "score": 5,
+   "reason": "The text is clear, fluent, and logically structured, presenting the program's identity, features, and usage in concise prose."
+  },
+  {
+   "key": "man-14|synth",
+   "score": 5,
+   "reason": "The text is clear, fluent, and logically structured with precise details about the program's functionality and usage."
+  },
+  {
+   "key": "man-14|compress",
+   "score": 4,
+   "reason": "The text provides a clear, fluent, and well-structured description of the program's purpose, functionality, and usage."
+  },
+  {
+   "key": "help-24|synth",
+   "score": 4,
+   "reason": "The text provides a clear, fluent, and coherent description of the 'less' utility, effectively covering its features, modes, and capabilities without redundancy"
+  },
+  {
+   "key": "help-29|synth",
+   "score": 4,
+   "reason": "The text provides a clear, fluent, and well-structured description of the GNU mv program's functionality and options."
+  },
+  {
+   "key": "sub-43|synth",
+   "score": 5,
+   "reason": "The text is clear, fluent, and logically structured with precise technical details."
+  },
+  {
+   "key": "sub-47|synth",
+   "score": 5,
+   "reason": "The text is clear, fluent, and logically structured with no repetition or readability issues."
+  }
+ ]
+}

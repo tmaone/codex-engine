@@ -287,25 +287,34 @@ def token_sets(text):
     return tl, stem
 
 
-def invented_names(text, doc_opts, doc_text_tokens):
-    """Option-like tokens in the generated text that do not occur in the document at all."""
+def invented_names(text, doc_opts, doc_text_tokens, doc_text=None):
+    """Option-like tokens in the generated text that do not occur in the document text at all.
+
+    Closed-world test as in 2-R26: the token must be a substring of the document text (so `-T`
+    inside `-Tpdf` counts as present); the option-name set is checked too."""
     inv = []
+    doc_low = (doc_text or "")
     for m in OPT_RE.finditer(text or ""):
         t = m.group(1)
-        if t in doc_text_tokens:
+        if t in doc_text_tokens or t in set(doc_opts):
             continue
-        if t in set(doc_opts):
+        if doc_low and t in doc_low:
             continue
         inv.append(t)
     return sorted(set(inv))
 
 
-def invented_numbers(text, doc_text_tokens):
+def invented_numbers(text, doc_text_tokens, doc_text=None):
+    """Numeric claims (>= 2 chars) that do not occur in the document text at all (substring)."""
     inv = []
+    doc_low = (doc_text or "").lower()
     for m in NUM_RE.finditer(text or ""):
         t = m.group(0)
-        if t not in doc_text_tokens and t.rstrip(".") not in doc_text_tokens:
-            inv.append(t)
+        if len(t) < 2 and "." not in t:
+            continue
+        if t in doc_text_tokens or (doc_low and t.lower() in doc_low):
+            continue
+        inv.append(t)
     return sorted(set(inv))
 
 
