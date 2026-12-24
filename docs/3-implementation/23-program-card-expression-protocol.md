@@ -575,6 +575,24 @@ graph's semantic-query precision — these are the items the pending hooks exist
 11. **Who reviews** — is `review.status: auto-accepted` acceptable for deterministic fields, with
     human review only for `description_synth` and low-confidence residue?
 
+### 7.1 Owner answers (2026-12-24)
+
+- **Q2** — **both fields exist, always**, per host (they may differ by OS); the synth may be omitted
+  from a distribution, not from the dataset.
+- **Q3** — per-form attachment on one option record: confirmed (both spellings are the same option).
+- **Q4** — same option when they truly mean the same thing; representation left open → **D168**:
+  keep the atomic layer as one record per documented spelling (`forms[]`, literal values attached),
+  and express equivalence as a derived `equivalent_to` edge / optional derived grouping; a grouping
+  can be recomputed without touching the atomic records.
+- **Q5** — accommodate **both**: ordered `positionals[]` and a derived `bindings[]` on each
+  positional/input (variable name, role input|output|config, semantic type) for later population.
+- **Q6** — **both**: closed `kind` enum for convergence + free-form `tags[]` (linguistic/semantic).
+- **Q8** — `undocumented_candidates[]` lives on the card (separate from `options[]`).
+- **Q9** — open; a calibration study is scheduled (numeric score vs ordinal, reliability table).
+- **Q10** — explained (see the answer in the session); **D169**: per-snapshot card authoritative, a
+  canonical cross-family card derived **per (name, implementation class)** as an overlay.
+- **Q11** — `auto-accepted` for deterministic fields + human review for synth / low-confidence.
+
 ## 8. Files produced
 
 - `docs/3-implementation/schemas/program-card.schema.json` — JSON Schema 2020-12, v1.0; all fields
