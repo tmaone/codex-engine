@@ -27,6 +27,7 @@ __pycache__/
 # Rust (from milestone M0 onward); Cargo.lock IS committed — these are binaries
 /target/
 **/target/
+**/target-*/
 **/*.rs.bk
 
 # scratch

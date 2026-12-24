@@ -1,0 +1,55 @@
+{
+ "step": "K (2-R37) broad llama-cpp-2 feature build",
+ "crate": "probes/engine-matrix",
+ "pinned_pair": "llama-cpp-2 =0.1.161 + llguidance 1.11.0 (toktrie 1.11.0)",
+ "host": "macOS 27.3.1 arm64, Apple M1, 16 GB; cargo/rustc 1.100.1; cmake 4.5.2 (/opt/homebrew/bin); Xcode 27.3",
+ "base_features": ["common", "metal", "llguidance"],
+ "reference": "2-R33 pinned build: 13,946,320 B (13.30 MiB), cold build 65.93 s (defines nothing from this sweep)",
+ "variants": [
+  {
+   "name": "base",
+   "features": ["common", "metal", "llguidance"],
+   "crate_features": ["llg"],
+   "built": true,
+   "build_seconds_incremental": 3,
+   "binary_bytes": 14146192,
+   "binary_mib": 13.49,
+   "note": "same features as 2-R33; the +0.19 MiB over the 13.30 MiB pinned binary is the Step K probe code (knobs.rs + turnbench), not a feature"
+  },
+  {
+   "name": "sampler",
+   "features": ["common", "metal", "llguidance", "sampler"],
+   "crate_features": ["llg", "sampler"],
+   "built": true,
+   "build_seconds": 3,
+   "binary_bytes": 14145584,
+   "binary_mib": 13.49,
+   "delta_bytes_vs_base": -208,
+   "crate_evidence": "llama-cpp-2 0.1.161 Cargo.toml: sampler = [] (empty feature list, no cfg(feature = \"sampler\") anywhere in src/); it is a docs.rs metadata toggle only",
+   "api_change": "none (no #[cfg(feature = \"sampler\")] in the crate source); the -208 B is the probe's own cfg!(feature = \"sampler\") string in the build-info record",
+   "measurable_change": "none; turnbench and 20-doc quality runs byte-identical to base"
+  },
+  {
+   "name": "dynamic-backends",
+   "features": ["common", "metal", "llguidance", "dynamic-backends"],
+   "crate_features": ["llg", "dynamic-backends"],
+   "built": false,
+   "build_seconds_failed": 77,
+   "failure": "llama-cpp-sys-2 build script panics; two layers",
+   "error_1": "fresh target dir: llama-cpp-sys-2-0.1.161/build.rs:1568:56 std::fs::hard_link(asset, target/release/deps/<lib>).unwrap() -> Os { code: 2, kind: NotFound, message: \"No such file or directory\" } because target/<profile>/deps does not exist yet when the build script runs (workaround: mkdir -p target-dyn/release/deps first)",
+   "error_2": "with deps/ pre-created, the cmake install step fails: install_name_tool: no LC_RPATH load command with path .../out/build/bin found in .../out/lib/libllama-common.0.6.0.dylib (for architecture arm64), required for specified option \"-delete_rpath .../out/build/bin\" -> cmake --build ... --target install returns non-zero, then build.rs:1568 panics on the missing lib asset",
+   "note": "dynamic-backends implies llama-cpp-sys-2/dynamic-link (BUILD_SHARED_LIBS=ON) in the sys crate's feature table; both shared-library paths hit the same cmake install_name_tool error on this toolchain (cmake 4.5.2, Xcode 27.3). No Metal-at-runtime test was possible."
+  },
+  {
+   "name": "openmp",
+   "features": ["common", "metal", "llguidance", "openmp"],
+   "crate_features": ["llg", "openmp"],
+   "built": true,
+   "build_seconds_cold": 71,
+   "binary_bytes": 14145792,
+   "binary_mib": 13.49,
+   "delta_bytes_vs_base": 0,
+   "note": "cmake configure sets GGML_OPENMP=ON, but FindOpenMP fails with AppleClang (/usr/bin/c++): OpenMP_C_FLAGS=NOTFOUND, OpenMP_COMPILE_RESULT_CXX_Xclang fopenmp=FALSE -> CMakeCache GGML_OPENMP_ENABLED:INTERNAL=OFF; binary links no libomp (otool -L identical to base). The feature is inert on this macOS host; it only takes effect on a GNU/OpenMP-enabled toolchain (Linux hosts)."
+  }
+ ]
+}

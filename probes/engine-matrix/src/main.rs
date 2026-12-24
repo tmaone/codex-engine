@@ -22,6 +22,7 @@ use llama_cpp_2::sampling::LlamaSampler;
 use llama_cpp_2::token::LlamaToken;
 use serde_json::{json, Value};
 
+mod knobs;
 mod runtime;
 
 pub const DEFAULT_MODEL: &str =
@@ -38,20 +39,50 @@ struct Loaded {
 }
 
 fn load_model(path: &str, ngl: u32) -> Loaded {
+    // Step K (2-R37): EM_* env knobs override the call-site defaults (see knobs.rs).
+    knobs::load_backends_maybe();
+    let k = knobs::Knobs::from_env();
+    let ngl_eff = if env::var("EM_NGL").is_ok() { k.ngl } else { ngl };
     let backend = LlamaBackend::init().expect("backend init failed");
     let t = Instant::now();
-    let params = LlamaModelParams::default().with_n_gpu_layers(ngl);
+    let mut params = k.model_params();
+    if env::var("EM_NGL").is_err() {
+        params = params.with_n_gpu_layers(ngl_eff);
+    }
     let model = LlamaModel::load_from_file(&backend, path, &params).expect("model load failed");
     let load_ms = t.elapsed().as_secs_f64() * 1000.0;
     Loaded { backend, model, load_ms }
 }
 
 fn new_ctx<'a>(l: &'a Loaded, n_ctx: u32, n_threads: i32) -> llama_cpp_2::context::LlamaContext<'a> {
-    let p = LlamaContextParams::default()
-        .with_n_ctx(NonZeroU32::new(n_ctx))
-        .with_n_threads(n_threads)
-        .with_n_threads_batch(n_threads)
-        .with_n_batch(4096);
+    let k = knobs::Knobs::from_env();
+    let p = if env::var("EM_FLASH").is_ok()
+        || env::var("EM_TK").is_ok()
+        || env::var("EM_TV").is_ok()
+        || env::var("EM_UBATCH").is_ok()
+        || env::var("EM_BATCH").is_ok()
+        || env::var("EM_CTX").is_ok()
+        || env::var("EM_THREADS").is_ok()
+        || env::var("EM_RS").is_ok()
+    {
+        let mut c = k.ctx_params();
+        if env::var("EM_CTX").is_err() {
+            c = c.with_n_ctx(NonZeroU32::new(n_ctx));
+        }
+        if env::var("EM_THREADS").is_err() {
+            c = c.with_n_threads(n_threads).with_n_threads_batch(n_threads);
+        }
+        if env::var("EM_BATCH").is_err() {
+            c = c.with_n_batch(4096);
+        }
+        c
+    } else {
+        LlamaContextParams::default()
+            .with_n_ctx(NonZeroU32::new(n_ctx))
+            .with_n_threads(n_threads)
+            .with_n_threads_batch(n_threads)
+            .with_n_batch(4096)
+    };
     l.model.new_context(&l.backend, p).expect("context failed")
 }
 
@@ -780,6 +811,14 @@ fn main() {
     let cmd0 = env::args().nth(1).unwrap_or_default();
     if matches!(cmd0.as_str(), "runtime" | "grammacheck" | "tokcount") {
         runtime::run();
+        return;
+    }
+    if cmd0 == "turnbench" {
+        let model = {
+            let m = arg(2);
+            if m.is_empty() || m == "-" { DEFAULT_MODEL.to_string() } else { m }
+        };
+        knobs::cmd_turnbench(&model, &arg(3), &arg(4));
         return;
     }
     let cmd = cmd0;
