@@ -1,0 +1,30 @@
+{
+ "cell": "Cell 2 mistral.rs",
+ "claimed_crate": "mistralrs 0.8.1 (crates.io latest, 2026-04-02; repo tag v0.9.5 2026-10-19 not on crates.io)",
+ "base_model": "Qwen3.5-2B-Q4_K_M.gguf arch=qwen35 (hybrid Gated DeltaNet + attention)",
+ "source_finding": {
+  "gguf_arch_enum": ["Llama","Mpt","Gptneox","Gptj","Gpt2","Bloom","Falcon","Mamba","Rwkv","Phi2","Phi3","Starcoder2","Qwen2","Qwen3","Qwen3MoE","Mistral3"],
+  "qwen35_supported_gguf": false,
+  "quantized_qwen3_arch_check": "src/models/quantized_qwen3.rs:177 requires actual_arch == qwen3",
+  "qwen3next_gdn_loader": "safetensors normal loader only (normal_loaders.rs:4900); no quantized GGUF counterpart",
+  "qwen3_5_in_crate": "multimodal vision model only (vision_models::qwen3_5)"
+ },
+ "build_attempt_metal": {
+  "cmd": "cargo build --release (mistralrs =0.8.1, default-features=false, features=[metal], rustc 1.100.1)",
+  "exit": "failed in mistralrs-quant 0.8.1 build.rs after 426 crates compiled (~2 min)",
+  "error": "cannot execute tool 'metal' due to missing Metal Toolchain; use: xcodebuild -downloadComponent MetalToolchain",
+  "panic": "mistralrs-quant-0.8.1/build.rs:267: Compiling metal -> air failed. Exit with status: exit status: 1"
+ },
+ "build_attempt_cpu": {
+  "cmd": "features=[] + direct tokenizers 0.21.4 fancy-regex (needed because mistralrs-core declares tokenizers default-features=false with no regex feature)",
+  "exit": "failed compiling mistralrs-core",
+  "error": "E0308: mistralrs-core-0.8.1/src/pipeline/llg.rs:18 expects tokenizers 0.23.2 (toktrie_hf_tokenizers 1.11.0) but mistralrs-core uses tokenizers 0.21.4 — fresh dependency resolution of 'toktrie_hf_tokenizers = \"1.2.0\"' picks 1.11.0"
+ },
+ "runtime_attempt": "not reached in either configuration",
+ "binary_size": null,
+ "load_ms": null,
+ "gen_tps": null,
+ "lora": "not reached; mistralrs has GgufLoraModel / GgufXLoraModel builders, never exercised",
+ "grammar": "llguidance via toktrie_hf_tokenizers (src/pipeline/llg.rs); never exercised",
+ "verdict": "reject: arch qwen35 has no GGUF path in 0.8.1; host lacks the Metal Toolchain mistralrs requires; crate lags repo; no rerank in SDK"
+}

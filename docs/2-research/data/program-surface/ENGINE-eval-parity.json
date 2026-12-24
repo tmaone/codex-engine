@@ -1,0 +1,17 @@
+{
+ "ids": 40,
+ "llg_vs_gbnf_identical_text": 40,
+ "llg_vs_gbnf_same_token_count": 40,
+ "llg_vs_gbnf_same_validity": 40,
+ "llg_vs_gbnf_text_diffs": [],
+ "llg_vs_incumbent_server_identical_text": 39,
+ "llg_vs_incumbent_server_text_diffs": [
+  {
+   "id": "man-10",
+   "llg_n": 758,
+   "ref_n": 697
+  }
+ ],
+ "llg_vs_incumbent_server_text_diff_count": 1,
+ "gbnf_vs_incumbent_server_identical_text": 39
+}

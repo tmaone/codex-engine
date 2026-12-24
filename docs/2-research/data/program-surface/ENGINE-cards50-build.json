@@ -1,0 +1,779 @@
+{
+ "snapshot": "macos-27.3-arm64-2026-12-23",
+ "cards": [
+  {
+   "id": "AssetCacheLocatorUtil",
+   "options": [
+    "--json",
+    "-j",
+    "-u"
+   ]
+  },
+  {
+   "id": "AssetCacheManagerUtil",
+   "options": [
+    "--all",
+    "--json",
+    "--last",
+    "--linger",
+    "--predicate",
+    "--style",
+    "-a",
+    "-j",
+    "-l"
+   ]
+  },
+  {
+   "id": "AssetCacheTetheratorUtil",
+   "options": [
+    "--json",
+    "-j"
+   ]
+  },
+  {
+   "id": "KernelEventAgent",
+   "options": [
+    "-d",
+    "-f",
+    "-t",
+    "-v"
+   ]
+  },
+  {
+   "id": "PlistBuddy",
+   "options": [
+    "-c",
+    "-h",
+    "-l",
+    "-x"
+   ]
+  },
+  {
+   "id": "aa",
+   "options": [
+    "--include-type",
+    "--password-value",
+    "-D",
+    "-a",
+    "-b",
+    "-d",
+    "-h",
+    "-i",
+    "-o",
+    "-p",
+    "-t",
+    "-v",
+    "-x"
+   ]
+  },
+  {
+   "id": "ab",
+   "options": [
+    "-A",
+    "-B",
+    "-C",
+    "-E",
+    "-H",
+    "-P",
+    "-S",
+    "-T",
+    "-V",
+    "-X",
+    "-Z",
+    "-b",
+    "-c",
+    "-d",
+    "-e",
+    "-f",
+    "-g",
+    "-h",
+    "-i",
+    "-k",
+    "-l",
+    "-m",
+    "-n",
+    "-p",
+    "-q"
+   ]
+  },
+  {
+   "id": "ac",
+   "options": [
+    "-d",
+    "-p",
+    "-t",
+    "-w"
+   ]
+  },
+  {
+   "id": "aea",
+   "options": [
+    "--auth-data",
+    "--auth-data-key",
+    "--auth-data-value",
+    "--master-key",
+    "--password-value",
+    "--recipient-priv",
+    "--recipient-pub",
+    "--sign-priv",
+    "--sign-pub",
+    "--signature-key",
+    "-a",
+    "-b",
+    "-h",
+    "-i",
+    "-o",
+    "-t",
+    "-v"
+   ]
+  },
+  {
+   "id": "afhash",
+   "options": [
+    "-c",
+    "-h",
+    "-w",
+    "-x"
+   ]
+  },
+  {
+   "id": "agentxtrap",
+   "options": [
+    "-D",
+    "-M",
+    "-U",
+    "-c",
+    "-d",
+    "-m",
+    "-x"
+   ]
+  },
+  {
+   "id": "amt",
+   "options": [
+    "-m",
+    "-p",
+    "-q",
+    "-s"
+   ]
+  },
+  {
+   "id": "apfs_hfs_convert",
+   "options": [
+    "--dry-run",
+    "--estimate",
+    "--feature-format",
+    "--fixed",
+    "--force",
+    "--force-case-sensitive",
+    "--mount-path",
+    "--skip-single-dirlinks",
+    "--stats",
+    "--verbose",
+    "-D",
+    "-F",
+    "-M",
+    "-S",
+    "-e",
+    "-f",
+    "-g",
+    "-i",
+    "-n",
+    "-o",
+    "-s",
+    "-v"
+   ]
+  },
+  {
+   "id": "apfs_unlockfv",
+   "options": [
+    "-W",
+    "-h"
+   ]
+  },
+  {
+   "id": "app-sso",
+   "options": [
+    "--authenticate",
+    "--changepassword",
+    "--force",
+    "--help",
+    "--json",
+    "--keychainoption",
+    "--listrealms",
+    "--logout",
+    "--messages",
+    "--proceedusersetup",
+    "--quiet",
+    "--realminfo",
+    "--reset",
+    "--sharedsettings",
+    "--sitecode",
+    "--state",
+    "--username",
+    "--verbose",
+    "-a",
+    "-c",
+    "-d",
+    "-f",
+    "-h",
+    "-i",
+    "-j"
+   ]
+  },
+  {
+   "id": "applesingle",
+   "options": [
+    "--directory",
+    "--force",
+    "--from-stdin",
+    "--help",
+    "--no-runlength-encoding",
+    "--pipe",
+    "--rename",
+    "--suffix",
+    "--to-stdout",
+    "--type",
+    "--verbose",
+    "--version",
+    "-C",
+    "-R",
+    "-V",
+    "-c",
+    "-f",
+    "-h",
+    "-o",
+    "-s",
+    "-t",
+    "-v"
+   ]
+  },
+  {
+   "id": "apply",
+   "options": [
+    "-a",
+    "-d"
+   ]
+  },
+  {
+   "id": "arch",
+   "options": [
+    "-c",
+    "-d",
+    "-e",
+    "-h"
+   ]
+  },
+  {
+   "id": "arkitd",
+   "options": [
+    "-a",
+    "-b"
+   ]
+  },
+  {
+   "id": "arp",
+   "options": [
+    "-S",
+    "-a",
+    "-d",
+    "-f",
+    "-i",
+    "-l",
+    "-n",
+    "-s",
+    "-x"
+   ]
+  },
+  {
+   "id": "aslmanager",
+   "options": [
+    "-a",
+    "-d",
+    "-s"
+   ]
+  },
+  {
+   "id": "asr",
+   "options": [
+    "--SHA1",
+    "--SHA256",
+    "--allowfragmentedcatalog",
+    "--buffers",
+    "--buffersize",
+    "--config",
+    "--corestorageconvert",
+    "--csumbuffers",
+    "--csumbuffersize",
+    "--debug",
+    "--erase",
+    "--file",
+    "--format",
+    "--fromSnapshot",
+    "--interface",
+    "--noprompt",
+    "--nostream",
+    "--noverify",
+    "--plist",
+    "--puppetstrings",
+    "--source",
+    "--sourcevolumeUUID",
+    "--sourcevolumename",
+    "--target",
+    "--timeout"
+   ]
+  },
+  {
+   "id": "assetutil",
+   "options": [
+    "--compare-thinning",
+    "--compare-thinning-batch",
+    "--deployment-target",
+    "--display-gamut",
+    "--graphicsclass",
+    "--graphicsclassfallbacks",
+    "--hostedidioms",
+    "--idiom",
+    "--info",
+    "--main-contents",
+    "--memory",
+    "--output",
+    "--preserve-assets-named",
+    "--scale",
+    "--subtype",
+    "--subtypefallbacks",
+    "--update-bitmap",
+    "--validate-file",
+    "--version",
+    "-I",
+    "-L",
+    "-M",
+    "-T",
+    "-U",
+    "-V"
+   ]
+  },
+  {
+   "id": "at",
+   "options": [
+    "-b",
+    "-c",
+    "-d",
+    "-f",
+    "-l",
+    "-m",
+    "-q",
+    "-r",
+    "-t",
+    "-v"
+   ]
+  },
+  {
+   "id": "atos",
+   "options": [
+    "-d",
+    "-f",
+    "-i",
+    "-l",
+    "-o",
+    "-p",
+    "-s"
+   ]
+  },
+  {
+   "id": "atrun",
+   "options": [
+    "-d",
+    "-l",
+    "-w"
+   ]
+  },
+  {
+   "id": "auditd",
+   "options": [
+    "-d",
+    "-h",
+    "-l",
+    "-s"
+   ]
+  },
+  {
+   "id": "auditreduce",
+   "options": [
+    "-A",
+    "-U",
+    "-a",
+    "-b",
+    "-c",
+    "-d",
+    "-e",
+    "-f",
+    "-g",
+    "-j",
+    "-m",
+    "-o",
+    "-r",
+    "-u",
+    "-v"
+   ]
+  },
+  {
+   "id": "authopen",
+   "options": [
+    "-a",
+    "-c",
+    "-h",
+    "-m",
+    "-o",
+    "-w",
+    "-x"
+   ]
+  },
+  {
+   "id": "automator",
+   "options": [
+    "-D",
+    "-i",
+    "-v"
+   ]
+  },
+  {
+   "id": "automount",
+   "options": [
+    "-c",
+    "-t",
+    "-u",
+    "-v"
+   ]
+  },
+  {
+   "id": "automountd",
+   "options": [
+    "-D",
+    "-T",
+    "-n",
+    "-o",
+    "-v"
+   ]
+  },
+  {
+   "id": "auval",
+   "options": [
+    "--32",
+    "-a",
+    "-c",
+    "-f",
+    "-h",
+    "-o",
+    "-q",
+    "-r",
+    "-s",
+    "-v",
+    "-w"
+   ]
+  },
+  {
+   "id": "auvaltool",
+   "options": [
+    "-a",
+    "-c",
+    "-f",
+    "-h",
+    "-o",
+    "-q",
+    "-r",
+    "-s",
+    "-v",
+    "-w"
+   ]
+  },
+  {
+   "id": "avbanalyse",
+   "options": [
+    "--data",
+    "--extract-payload",
+    "--output",
+    "--tdev-analysis"
+   ]
+  },
+  {
+   "id": "avbcapture",
+   "options": [
+    "--allow-tap",
+    "--force-tap",
+    "--interface",
+    "--length",
+    "--output",
+    "--ring"
+   ]
+  },
+  {
+   "id": "avbdiagnose",
+   "options": [
+    "--no-acmp-state",
+    "--no-coreaudio",
+    "--no-enumeration",
+    "--no-finder-reveal",
+    "--no-info-tree",
+    "--no-timesync",
+    "--output-dir",
+    "--stream-counters",
+    "--stream-info",
+    "-o"
+   ]
+  },
+  {
+   "id": "avbutil",
+   "options": [
+    "--acquire-mode",
+    "--acquire-mtt-tune",
+    "--channel-count",
+    "--config-per-count",
+    "--controller",
+    "--convert-aem",
+    "--custom-audio",
+    "--input-stream-count",
+    "--msrp",
+    "--mvrp",
+    "--no-176",
+    "--no-192k",
+    "--no-44",
+    "--no-48k",
+    "--no-88",
+    "--no-96k",
+    "--no-aaf-float",
+    "--no-aaf-int",
+    "--no-am824",
+    "--output-stream-count",
+    "--stream-count",
+    "--virtual-audio"
+   ]
+  },
+  {
+   "id": "avconvert",
+   "options": [
+    "--disableFastStart",
+    "--disableMetadataFilter",
+    "--disableSpatialConversion",
+    "--duration",
+    "--help",
+    "--multiPass",
+    "--output",
+    "--preset",
+    "--progress",
+    "--replace",
+    "--source",
+    "--start",
+    "--verbose",
+    "-h",
+    "-o",
+    "-p",
+    "-s",
+    "-v"
+   ]
+  },
+  {
+   "id": "avmediainfo",
+   "options": [
+    "--brief",
+    "--chunks",
+    "--formatextensions",
+    "--help",
+    "--integeroffsets",
+    "--interleave",
+    "--mediatype",
+    "--metadata",
+    "--samples"
+   ]
+  },
+  {
+   "id": "awk",
+   "options": [
+    "-F",
+    "-f",
+    "-v"
+   ]
+  },
+  {
+   "id": "banner",
+   "options": [
+    "-d",
+    "-t",
+    "-w"
+   ]
+  },
+  {
+   "id": "basename",
+   "options": [
+    "-a",
+    "-s"
+   ]
+  },
+  {
+   "id": "bash",
+   "options": [
+    "--abefhkmnptuvxBCHP",
+    "--debugger",
+    "--dump-po-strings",
+    "--dump-strings",
+    "--help",
+    "--id",
+    "--init-file",
+    "--login",
+    "--noediting",
+    "--noprofile",
+    "--norc",
+    "--posix",
+    "--rcfile",
+    "--restricted",
+    "--verbose",
+    "--version",
+    "-A",
+    "-B",
+    "-C",
+    "-D",
+    "-E",
+    "-F",
+    "-G",
+    "-H",
+    "-L"
+   ]
+  },
+  {
+   "id": "bc",
+   "options": [
+    "--digit-clamp",
+    "--expression",
+    "--file",
+    "--global-stacks",
+    "--help",
+    "--interactive",
+    "--leading-zeroes",
+    "--mathlib",
+    "--no-digit-clamp",
+    "--no-line-length",
+    "--no-prompt",
+    "--no-read-prompt",
+    "--quiet",
+    "--standard",
+    "--version",
+    "--warn",
+    "-C",
+    "-E",
+    "-I",
+    "-L",
+    "-O",
+    "-P",
+    "-R",
+    "-S",
+    "-V"
+   ]
+  },
+  {
+   "id": "binhex.pl",
+   "options": [
+    "-o",
+    "-v"
+   ]
+  },
+  {
+   "id": "bintrans",
+   "options": [
+    "--decode",
+    "--help",
+    "--ignore-garbage",
+    "--wrap",
+    "-D",
+    "-b",
+    "-c",
+    "-d",
+    "-h",
+    "-i",
+    "-m",
+    "-o",
+    "-p",
+    "-r",
+    "-s",
+    "-u",
+    "-w"
+   ]
+  },
+  {
+   "id": "bioutil",
+   "options": [
+    "--applepay",
+    "--btimeout",
+    "--count",
+    "--delete",
+    "--function",
+    "--mtimeout",
+    "--ptimeout",
+    "--purge",
+    "--read",
+    "--system",
+    "--timeout",
+    "--unlock",
+    "--write",
+    "-a",
+    "-c",
+    "-d",
+    "-f",
+    "-o",
+    "-p",
+    "-r",
+    "-s",
+    "-u",
+    "-w"
+   ]
+  },
+  {
+   "id": "bless",
+   "options": [
+    "--bootefi",
+    "--create-snapshot",
+    "--device",
+    "--file",
+    "--folder",
+    "--getBoot",
+    "--help",
+    "--info",
+    "--label",
+    "--labelfile",
+    "--last-sealed-snapshot",
+    "--legacy",
+    "--legacydrivehint",
+    "--mount",
+    "--netboot",
+    "--nextonly",
+    "--options",
+    "--passpromt",
+    "--personalize",
+    "--plist",
+    "--quiet",
+    "--server",
+    "--setBoot",
+    "--shortform",
+    "--snapshot"
+   ]
+  },
+  {
+   "id": "bootpd",
+   "options": [
+    "-B",
+    "-D",
+    "-I",
+    "-S",
+    "-b",
+    "-d",
+    "-f",
+    "-i",
+    "-o",
+    "-q",
+    "-r",
+    "-v"
+   ]
+  }
+ ],
+ "host_schema_bytes": 4593,
+ "fixed_schema_bytes": 501
+}

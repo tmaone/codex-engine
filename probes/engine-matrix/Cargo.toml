@@ -1,0 +1,18 @@
+[package]
+name = "engine-matrix"
+version = "0.1.0"
+edition = "2021"
+
+[features]
+default = ["llg"]
+llg = ["dep:llguidance", "dep:toktrie", "llama-cpp-2/llguidance"]
+
+[dependencies]
+llama-cpp-2 = { version = "=0.1.161", default-features = false, features = ["common", "metal"] }
+llguidance = { version = "1.11", optional = true }
+toktrie = { version = "1.11", optional = true }
+serde_json = "1"
+
+[profile.release]
+opt-level = 3
+debug = false
