@@ -4,7 +4,7 @@
 **Harness** `harvest/` · **Data** `data/programs/` (git-ignored; index
 `data/programs/_index.json`) · **Per-family notes** `2-research/data/program-surface/R-PROG-DATASET-<family>.md`.
 
-> **Erratum (round 21, D172):** Alpine is no longer a baseline family — it is reclassified as a
+> **Erratum (round 21, D182; renumbered from D172 — the language round uses D172):** Alpine is no longer a baseline family — it is reclassified as a
 > **container-extension** target (BusyBox applets, 329 programs, no per-applet man pages). The
 > baseline is the eight host families; the Alpine snapshot is kept under
 > `data/container-extension/alpine-3.24-arm64-2026-12-23/`. All Alpine numbers below are kept for
