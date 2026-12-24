@@ -1,0 +1,217 @@
+{
+ "meta": {
+  "report": "2-R31 step 4 description support",
+  "source": "DESC-score.json (2-R30, 50-doc sample)",
+  "support_rule": "sentence content tokens found in the doc token set; sentence supported at >= 0.8; floor/expanded are verbatim extracts (support 1.0 by construction)"
+ },
+ "buckets": {
+  "thin": {
+   "n": 11,
+   "synth_pct_sentences_supported_strict": {
+    "n": 11,
+    "mean": 0.0,
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "share_ge_0_8": 0.0
+   },
+   "synth_pct_sentences_supported_loose": {
+    "n": 11,
+    "mean": 0.0,
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "share_ge_0_8": 0.0
+   },
+   "synth_valid_n": 11,
+   "synth_invalid_n": 0,
+   "compress_pct_sentences_supported_strict": {
+    "n": 3,
+    "mean": 0.0,
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "share_ge_0_8": 0.0
+   },
+   "compress_pct_sentences_supported_loose": {
+    "n": 3,
+    "mean": 0.0,
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "share_ge_0_8": 0.0
+   },
+   "compress_valid_n": 3,
+   "compress_invalid_n": 8
+  },
+  "normal": {
+   "n": 31,
+   "synth_pct_sentences_supported_strict": {
+    "n": 31,
+    "mean": 3.1548,
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 10.0,
+    "share_ge_0_8": 0.2258
+   },
+   "synth_pct_sentences_supported_loose": {
+    "n": 31,
+    "mean": 6.1968,
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 15.4,
+    "share_ge_0_8": 0.3226
+   },
+   "synth_valid_n": 31,
+   "synth_invalid_n": 0,
+   "compress_pct_sentences_supported_strict": {
+    "n": 16,
+    "mean": 0.4813,
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "share_ge_0_8": 0.0625
+   },
+   "compress_pct_sentences_supported_loose": {
+    "n": 16,
+    "mean": 0.4813,
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0,
+    "share_ge_0_8": 0.0625
+   },
+   "compress_valid_n": 16,
+   "compress_invalid_n": 15
+  },
+  "long": {
+   "n": 8,
+   "synth_pct_sentences_supported_strict": {
+    "n": 8,
+    "mean": 10.7,
+    "p10": 0.0,
+    "median": 13.3,
+    "p90": 20.0,
+    "share_ge_0_8": 0.75
+   },
+   "synth_pct_sentences_supported_loose": {
+    "n": 8,
+    "mean": 28.1,
+    "p10": 20.0,
+    "median": 33.3,
+    "p90": 44.4,
+    "share_ge_0_8": 0.875
+   },
+   "synth_valid_n": 8,
+   "synth_invalid_n": 0,
+   "compress_pct_sentences_supported_strict": {
+    "n": 3,
+    "mean": 8.6333,
+    "p10": 0.0,
+    "median": 5.9,
+    "p90": 20.0,
+    "share_ge_0_8": 0.6667
+   },
+   "compress_pct_sentences_supported_loose": {
+    "n": 3,
+    "mean": 8.6333,
+    "p10": 0.0,
+    "median": 5.9,
+    "p90": 20.0,
+    "share_ge_0_8": 0.6667
+   },
+   "compress_valid_n": 3,
+   "compress_invalid_n": 5
+  },
+  "all": {
+   "n": 50,
+   "synth_pct_sentences_supported_strict": {
+    "n": 50,
+    "mean": 3.668,
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 13.3,
+    "share_ge_0_8": 0.26
+   },
+   "synth_pct_sentences_supported_loose": {
+    "n": 50,
+    "mean": 8.338,
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 33.3,
+    "share_ge_0_8": 0.34
+   },
+   "synth_valid_n": 50,
+   "synth_invalid_n": 0,
+   "compress_pct_sentences_supported_strict": {
+    "n": 22,
+    "mean": 1.5273,
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 5.9,
+    "share_ge_0_8": 0.1364
+   },
+   "compress_pct_sentences_supported_loose": {
+    "n": 22,
+    "mean": 1.5273,
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 5.9,
+    "share_ge_0_8": 0.1364
+   },
+   "compress_valid_n": 22,
+   "compress_invalid_n": 28
+  }
+ },
+ "gate_methods": {
+  "synth": {
+   "n_valid_docs": 50,
+   "thresholds": {
+    "0.8": {
+     "pct_sentences_kept": 10.9,
+     "docs_keep_ge_200_words": 1,
+     "docs_keep_0_words": 33
+    },
+    "0.7": {
+     "pct_sentences_kept": 19.0,
+     "docs_keep_ge_200_words": 5,
+     "docs_keep_0_words": 29
+    },
+    "0.6": {
+     "pct_sentences_kept": 30.6,
+     "docs_keep_ge_200_words": 8,
+     "docs_keep_0_words": 18
+    },
+    "0.5": {
+     "pct_sentences_kept": 45.7,
+     "docs_keep_ge_200_words": 13,
+     "docs_keep_0_words": 11
+    }
+   }
+  },
+  "compress": {
+   "n_valid_docs": 22,
+   "thresholds": {
+    "0.8": {
+     "pct_sentences_kept": 1.7,
+     "docs_keep_ge_200_words": 0,
+     "docs_keep_0_words": 19
+    },
+    "0.7": {
+     "pct_sentences_kept": 8.8,
+     "docs_keep_ge_200_words": 1,
+     "docs_keep_0_words": 15
+    },
+    "0.6": {
+     "pct_sentences_kept": 14.3,
+     "docs_keep_ge_200_words": 1,
+     "docs_keep_0_words": 10
+    },
+    "0.5": {
+     "pct_sentences_kept": 22.3,
+     "docs_keep_ge_200_words": 1,
+     "docs_keep_0_words": 7
+    }
+   }
+  }
+ }
+}

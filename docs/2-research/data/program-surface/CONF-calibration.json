@@ -1,0 +1,1048 @@
+{
+ "meta": {
+  "report": "2-R31 confidence calibration",
+  "unit": "(family, program, long option name)",
+  "truth": "strings -a token hit in the shipped binary; recall-limited so every rate is a LOWER bound",
+  "bucket_rule": "ordinal 3-bucket by n_sources = in_docs + in_comp + in_mopt: 1 / 2 / >=3",
+  "cv": "5-fold, fold = md5(family|program|name) % 5"
+ },
+ "platforms": {
+  "macos": {
+   "label": "macos",
+   "n": 9959,
+   "positive": 3222,
+   "baseline_rate": 0.3235,
+   "tables": {
+    "n_sources": [
+     {
+      "bucket": "1",
+      "n": 7814,
+      "hit": 2605,
+      "rate": 0.3334,
+      "vs_baseline_pp": 1.0
+     },
+     {
+      "bucket": "2",
+      "n": 766,
+      "hit": 513,
+      "rate": 0.6697,
+      "vs_baseline_pp": 34.6
+     },
+     {
+      "bucket": ">=3",
+      "n": 1379,
+      "hit": 104,
+      "rate": 0.0754,
+      "vs_baseline_pp": -24.8
+     }
+    ],
+    "source_combo": [
+     {
+      "bucket": "comp",
+      "n": 1398,
+      "hit": 29,
+      "rate": 0.0207,
+      "vs_baseline_pp": -30.3
+     },
+     {
+      "bucket": "comp+mandoc_opt",
+      "n": 13,
+      "hit": 0,
+      "rate": 0.0,
+      "vs_baseline_pp": -32.4
+     },
+     {
+      "bucket": "help",
+      "n": 5192,
+      "hit": 1770,
+      "rate": 0.3409,
+      "vs_baseline_pp": 1.7
+     },
+     {
+      "bucket": "help+comp",
+      "n": 377,
+      "hit": 260,
+      "rate": 0.6897,
+      "vs_baseline_pp": 36.6
+     },
+     {
+      "bucket": "help+comp+mandoc_opt",
+      "n": 12,
+      "hit": 4,
+      "rate": 0.3333,
+      "vs_baseline_pp": 1.0
+     },
+     {
+      "bucket": "help+mandoc_opt",
+      "n": 74,
+      "hit": 59,
+      "rate": 0.7973,
+      "vs_baseline_pp": 47.4
+     },
+     {
+      "bucket": "man",
+      "n": 600,
+      "hit": 413,
+      "rate": 0.6883,
+      "vs_baseline_pp": 36.5
+     },
+     {
+      "bucket": "man+comp",
+      "n": 43,
+      "hit": 1,
+      "rate": 0.0233,
+      "vs_baseline_pp": -30.0
+     },
+     {
+      "bucket": "man+comp+mandoc_opt",
+      "n": 4,
+      "hit": 3,
+      "rate": 0.75,
+      "vs_baseline_pp": 42.6
+     },
+     {
+      "bucket": "man+help",
+      "n": 383,
+      "hit": 372,
+      "rate": 0.9713,
+      "vs_baseline_pp": 64.8
+     },
+     {
+      "bucket": "man+help+comp",
+      "n": 17,
+      "hit": 10,
+      "rate": 0.5882,
+      "vs_baseline_pp": 26.5
+     },
+     {
+      "bucket": "man+help+comp+mandoc_opt",
+      "n": 11,
+      "hit": 11,
+      "rate": 1.0,
+      "vs_baseline_pp": 67.6
+     },
+     {
+      "bucket": "man+help+mandoc_opt",
+      "n": 78,
+      "hit": 68,
+      "rate": 0.8718,
+      "vs_baseline_pp": 54.8
+     },
+     {
+      "bucket": "man+mandoc_opt",
+      "n": 164,
+      "hit": 115,
+      "rate": 0.7012,
+      "vs_baseline_pp": 37.8
+     },
+     {
+      "bucket": "mandoc_opt",
+      "n": 241,
+      "hit": 21,
+      "rate": 0.0871,
+      "vs_baseline_pp": -23.6
+     },
+     {
+      "bucket": "none",
+      "n": 1352,
+      "hit": 86,
+      "rate": 0.0636,
+      "vs_baseline_pp": -26.0
+     }
+    ],
+    "parsed": [
+     {
+      "bucket": "parsed",
+      "n": 2432,
+      "hit": 581,
+      "rate": 0.2389,
+      "vs_baseline_pp": -8.5
+     },
+     {
+      "bucket": "regex",
+      "n": 7527,
+      "hit": 2641,
+      "rate": 0.3509,
+      "vs_baseline_pp": 2.7
+     }
+    ],
+    "has_desc": [
+     {
+      "bucket": 0,
+      "n": 8147,
+      "hit": 2907,
+      "rate": 0.3568,
+      "vs_baseline_pp": 3.3
+     },
+     {
+      "bucket": 1,
+      "n": 1812,
+      "hit": 315,
+      "rate": 0.1738,
+      "vs_baseline_pp": -15.0
+     }
+    ],
+    "arity": [
+     {
+      "bucket": 0,
+      "n": 9331,
+      "hit": 3104,
+      "rate": 0.3327,
+      "vs_baseline_pp": 0.9
+     },
+     {
+      "bucket": 1,
+      "n": 628,
+      "hit": 118,
+      "rate": 0.1879,
+      "vs_baseline_pp": -13.6
+     }
+    ],
+    "cons_k": [
+     {
+      "bucket": "0",
+      "n": 6918,
+      "hit": 2181,
+      "rate": 0.3153,
+      "vs_baseline_pp": -0.8
+     },
+     {
+      "bucket": "1",
+      "n": 490,
+      "hit": 129,
+      "rate": 0.2633,
+      "vs_baseline_pp": -6.0
+     },
+     {
+      "bucket": "2-3",
+      "n": 490,
+      "hit": 305,
+      "rate": 0.6224,
+      "vs_baseline_pp": 29.9
+     },
+     {
+      "bucket": ">=4",
+      "n": 2061,
+      "hit": 607,
+      "rate": 0.2945,
+      "vs_baseline_pp": -2.9
+     }
+    ],
+    "fam_n": [
+     {
+      "bucket": "1",
+      "n": 5825,
+      "hit": 1926,
+      "rate": 0.3306,
+      "vs_baseline_pp": 0.7
+     },
+     {
+      "bucket": "2-4",
+      "n": 1266,
+      "hit": 493,
+      "rate": 0.3894,
+      "vs_baseline_pp": 6.6
+     },
+     {
+      "bucket": "5-8",
+      "n": 1640,
+      "hit": 623,
+      "rate": 0.3799,
+      "vs_baseline_pp": 5.6
+     },
+     {
+      "bucket": "9",
+      "n": 1228,
+      "hit": 180,
+      "rate": 0.1466,
+      "vs_baseline_pp": -17.7
+     }
+    ]
+   },
+   "cv_brier": {
+    "constant": 0.21886,
+    "ordinal_3bucket_nsources": 0.20113,
+    "ordinal_3bucket_doc_sources": 0.17232,
+    "numeric_v1": 0.18127,
+    "numeric_v2": 0.16769,
+    "n": 9959,
+    "profile_lookup": 0.15888
+   },
+   "reliability_score_bins_cv": [
+    {
+     "score_bin": "0.0-0.1",
+     "n": 2997,
+     "mean_predicted": 0.0442,
+     "observed": 0.0454
+    },
+    {
+     "score_bin": "0.1-0.2",
+     "n": 11,
+     "mean_predicted": 0.1267,
+     "observed": 0.1818
+    },
+    {
+     "score_bin": "0.2-0.3",
+     "n": 2,
+     "mean_predicted": 0.2825,
+     "observed": 1.0
+    },
+    {
+     "score_bin": "0.3-0.4",
+     "n": 4681,
+     "mean_predicted": 0.3794,
+     "observed": 0.3598
+    },
+    {
+     "score_bin": "0.4-0.5",
+     "n": 1325,
+     "mean_predicted": 0.4293,
+     "observed": 0.4762
+    },
+    {
+     "score_bin": "0.5-0.6",
+     "n": 175,
+     "mean_predicted": 0.5413,
+     "observed": 0.5486
+    },
+    {
+     "score_bin": "0.6-0.7",
+     "n": 207,
+     "mean_predicted": 0.6683,
+     "observed": 0.6763
+    },
+    {
+     "score_bin": "0.7-0.8",
+     "n": 72,
+     "mean_predicted": 0.7115,
+     "observed": 0.9722
+    },
+    {
+     "score_bin": "0.9-1.0",
+     "n": 489,
+     "mean_predicted": 0.9369,
+     "observed": 0.9427
+    }
+   ],
+   "display_buckets_cv": [
+    {
+     "bucket": "very-low",
+     "range": [
+      0.0,
+      0.15
+     ],
+     "n": 3004,
+     "observed": 0.0453,
+     "mean_predicted": 0.0444
+    },
+    {
+     "bucket": "low",
+     "range": [
+      0.15,
+      0.35
+     ],
+     "n": 8,
+     "observed": 0.5,
+     "mean_predicted": 0.2267
+    },
+    {
+     "bucket": "medium",
+     "range": [
+      0.35,
+      0.6
+     ],
+     "n": 6179,
+     "observed": 0.3902,
+     "mean_predicted": 0.3947
+    },
+    {
+     "bucket": "high",
+     "range": [
+      0.6,
+      0.85
+     ],
+     "n": 279,
+     "observed": 0.7527,
+     "mean_predicted": 0.6794
+    },
+    {
+     "bucket": "very-high",
+     "range": [
+      0.85,
+      1.0
+     ],
+     "n": 489,
+     "observed": 0.9427,
+     "mean_predicted": 0.9369
+    }
+   ],
+   "weights": {
+    "intercept": -3.3665,
+    "terms": {
+     "n_sources": 9.0705,
+     "parsed": -1.7792,
+     "has_desc": -1.0967,
+     "arity": 0.3719,
+     "cons_k": 0.2054,
+     "fam_n": -0.0299
+    },
+    "caps": {
+     "n_sources": 3,
+     "cons_k": 6,
+     "fam_n": 9,
+     "docs_sources": 2
+    },
+    "note": "score = sigmoid(intercept + sum(weight_i * min(feature_i, cap_i)/cap_i))"
+   },
+   "weights_v2": {
+    "intercept": -3.5499,
+    "terms": {
+     "docs_sources": 6.0569,
+     "in_comp": -2.2085,
+     "in_mopt": -0.2307,
+     "parsed": 1.4597,
+     "has_desc": 1.0031,
+     "arity": 0.4771,
+     "cons_k": 0.0784,
+     "fam_n": 0.1979
+    },
+    "caps": {
+     "n_sources": 3,
+     "cons_k": 6,
+     "fam_n": 9,
+     "docs_sources": 2
+    },
+    "note": "docs_sources = in_man + in_help (0-2); in_comp and in_mopt are separate terms because their evidence value differs by platform"
+   },
+   "monotone_n_sources": false,
+   "profile_table": [
+    {
+     "profile": "help",
+     "n": 5192,
+     "rate": 0.3409,
+     "hit": 1770
+    },
+    {
+     "profile": "comp",
+     "n": 1398,
+     "rate": 0.0207,
+     "hit": 29
+    },
+    {
+     "profile": "none",
+     "n": 1352,
+     "rate": 0.0636,
+     "hit": 86
+    },
+    {
+     "profile": "man",
+     "n": 600,
+     "rate": 0.6883,
+     "hit": 413
+    },
+    {
+     "profile": "man+help",
+     "n": 383,
+     "rate": 0.9713,
+     "hit": 372
+    },
+    {
+     "profile": "help+comp",
+     "n": 377,
+     "rate": 0.6897,
+     "hit": 260
+    },
+    {
+     "profile": "mandoc_opt",
+     "n": 241,
+     "rate": 0.0871,
+     "hit": 21
+    },
+    {
+     "profile": "man+mandoc_opt",
+     "n": 164,
+     "rate": 0.7012,
+     "hit": 115
+    },
+    {
+     "profile": "man+help+mandoc_opt",
+     "n": 78,
+     "rate": 0.8718,
+     "hit": 68
+    },
+    {
+     "profile": "help+mandoc_opt",
+     "n": 74,
+     "rate": 0.7973,
+     "hit": 59
+    },
+    {
+     "profile": "man+comp",
+     "n": 43,
+     "rate": 0.0233,
+     "hit": 1
+    },
+    {
+     "profile": "man+help+comp",
+     "n": 17,
+     "rate": 0.5882,
+     "hit": 10
+    },
+    {
+     "profile": "comp+mandoc_opt",
+     "n": 13,
+     "rate": 0.0,
+     "hit": 0
+    },
+    {
+     "profile": "help+comp+mandoc_opt",
+     "n": 12,
+     "rate": 0.3333,
+     "hit": 4
+    },
+    {
+     "profile": "man+help+comp+mandoc_opt",
+     "n": 11,
+     "rate": 1.0,
+     "hit": 11
+    },
+    {
+     "profile": "man+comp+mandoc_opt",
+     "n": 4,
+     "rate": 0.75,
+     "hit": 3
+    }
+   ],
+   "bands5_profile_cv": [
+    {
+     "bucket": "very-high",
+     "range": [
+      0.9,
+      1.0
+     ],
+     "n": 383,
+     "observed": 0.9713,
+     "mean_score": 0.961
+    },
+    {
+     "bucket": "high",
+     "range": [
+      0.65,
+      0.9
+     ],
+     "n": 1304,
+     "observed": 0.7101,
+     "mean_score": 0.6987
+    },
+    {
+     "bucket": "medium",
+     "range": [
+      0.4,
+      0.65
+     ],
+     "n": 19,
+     "observed": 0.5789,
+     "mean_score": 0.5224
+    },
+    {
+     "bucket": "low",
+     "range": [
+      0.1,
+      0.4
+     ],
+     "n": 5318,
+     "observed": 0.3349,
+     "mean_score": 0.3359
+    },
+    {
+     "bucket": "very-low",
+     "range": [
+      0.0,
+      0.1
+     ],
+     "n": 2935,
+     "observed": 0.045,
+     "mean_score": 0.0455
+    }
+   ],
+   "bands3_profile_cv": [
+    {
+     "bucket": "high",
+     "range": [
+      0.65,
+      1.0
+     ],
+     "n": 1687,
+     "observed": 0.7694,
+     "mean_score": 0.7582
+    },
+    {
+     "bucket": "medium",
+     "range": [
+      0.4,
+      0.65
+     ],
+     "n": 19,
+     "observed": 0.5789,
+     "mean_score": 0.5224
+    },
+    {
+     "bucket": "low",
+     "range": [
+      0.0,
+      0.4
+     ],
+     "n": 8253,
+     "observed": 0.2318,
+     "mean_score": 0.2326
+    }
+   ]
+  },
+  "linux": {
+   "label": "linux",
+   "n": 1115,
+   "positive": 558,
+   "baseline_rate": 0.5004,
+   "tables": {
+    "n_sources": [
+     {
+      "bucket": "1",
+      "n": 1035,
+      "hit": 478,
+      "rate": 0.4618,
+      "vs_baseline_pp": -3.9
+     },
+     {
+      "bucket": "2",
+      "n": 80,
+      "hit": 80,
+      "rate": 1.0,
+      "vs_baseline_pp": 50.0
+     }
+    ],
+    "source_combo": [
+     {
+      "bucket": "comp",
+      "n": 81,
+      "hit": 16,
+      "rate": 0.1975,
+      "vs_baseline_pp": -30.3
+     },
+     {
+      "bucket": "help",
+      "n": 929,
+      "hit": 449,
+      "rate": 0.4833,
+      "vs_baseline_pp": -1.7
+     },
+     {
+      "bucket": "help+comp",
+      "n": 79,
+      "hit": 79,
+      "rate": 1.0,
+      "vs_baseline_pp": 50.0
+     },
+     {
+      "bucket": "man",
+      "n": 14,
+      "hit": 5,
+      "rate": 0.3571,
+      "vs_baseline_pp": -14.3
+     },
+     {
+      "bucket": "man+help",
+      "n": 11,
+      "hit": 8,
+      "rate": 0.7273,
+      "vs_baseline_pp": 22.7
+     },
+     {
+      "bucket": "man+mandoc_opt",
+      "n": 1,
+      "hit": 1,
+      "rate": 1.0,
+      "vs_baseline_pp": 50.0
+     }
+    ],
+    "parsed": [
+     {
+      "bucket": "parsed",
+      "n": 161,
+      "hit": 96,
+      "rate": 0.5963,
+      "vs_baseline_pp": 9.6
+     },
+     {
+      "bucket": "regex",
+      "n": 954,
+      "hit": 462,
+      "rate": 0.4843,
+      "vs_baseline_pp": -1.6
+     }
+    ],
+    "has_desc": [
+     {
+      "bucket": 0,
+      "n": 1114,
+      "hit": 557,
+      "rate": 0.5,
+      "vs_baseline_pp": -0.0
+     },
+     {
+      "bucket": 1,
+      "n": 1,
+      "hit": 1,
+      "rate": 1.0,
+      "vs_baseline_pp": 50.0
+     }
+    ],
+    "arity": [
+     {
+      "bucket": 0,
+      "n": 1113,
+      "hit": 556,
+      "rate": 0.4996,
+      "vs_baseline_pp": -0.1
+     },
+     {
+      "bucket": 1,
+      "n": 2,
+      "hit": 2,
+      "rate": 1.0,
+      "vs_baseline_pp": 50.0
+     }
+    ],
+    "cons_k": [
+     {
+      "bucket": "0",
+      "n": 224,
+      "hit": 128,
+      "rate": 0.5714,
+      "vs_baseline_pp": 7.1
+     },
+     {
+      "bucket": "1",
+      "n": 89,
+      "hit": 12,
+      "rate": 0.1348,
+      "vs_baseline_pp": -36.6
+     },
+     {
+      "bucket": "2-3",
+      "n": 112,
+      "hit": 62,
+      "rate": 0.5536,
+      "vs_baseline_pp": 5.3
+     },
+     {
+      "bucket": ">=4",
+      "n": 690,
+      "hit": 356,
+      "rate": 0.5159,
+      "vs_baseline_pp": 1.5
+     }
+    ],
+    "fam_n": [
+     {
+      "bucket": "1",
+      "n": 140,
+      "hit": 112,
+      "rate": 0.8,
+      "vs_baseline_pp": 30.0
+     },
+     {
+      "bucket": "2-4",
+      "n": 263,
+      "hit": 76,
+      "rate": 0.289,
+      "vs_baseline_pp": -21.1
+     },
+     {
+      "bucket": "5-8",
+      "n": 472,
+      "hit": 248,
+      "rate": 0.5254,
+      "vs_baseline_pp": 2.5
+     },
+     {
+      "bucket": "9",
+      "n": 240,
+      "hit": 122,
+      "rate": 0.5083,
+      "vs_baseline_pp": 0.8
+     }
+    ]
+   },
+   "cv_brier": {
+    "constant": 0.25,
+    "ordinal_3bucket_nsources": 0.23149,
+    "ordinal_3bucket_doc_sources": 0.24356,
+    "numeric_v1": 0.2186,
+    "numeric_v2": 0.21985,
+    "n": 1115,
+    "profile_lookup": 0.22635
+   },
+   "reliability_score_bins_cv": [
+    {
+     "score_bin": "0.1-0.2",
+     "n": 66,
+     "mean_predicted": 0.1527,
+     "observed": 0.0303
+    },
+    {
+     "score_bin": "0.3-0.4",
+     "n": 84,
+     "mean_predicted": 0.3692,
+     "observed": 0.4762
+    },
+    {
+     "score_bin": "0.4-0.5",
+     "n": 411,
+     "mean_predicted": 0.4377,
+     "observed": 0.4477
+    },
+    {
+     "score_bin": "0.5-0.6",
+     "n": 453,
+     "mean_predicted": 0.5358,
+     "observed": 0.5254
+    },
+    {
+     "score_bin": "0.6-0.7",
+     "n": 7,
+     "mean_predicted": 0.6693,
+     "observed": 0.8571
+    },
+    {
+     "score_bin": "0.8-0.9",
+     "n": 1,
+     "mean_predicted": 0.896,
+     "observed": 1.0
+    },
+    {
+     "score_bin": "0.9-1.0",
+     "n": 93,
+     "mean_predicted": 0.9643,
+     "observed": 0.9355
+    }
+   ],
+   "display_buckets_cv": [
+    {
+     "bucket": "very-low",
+     "range": [
+      0.0,
+      0.15
+     ],
+     "n": 35,
+     "observed": 0.0,
+     "mean_predicted": 0.1352
+    },
+    {
+     "bucket": "low",
+     "range": [
+      0.15,
+      0.35
+     ],
+     "n": 41,
+     "observed": 0.1707,
+     "mean_predicted": 0.2153
+    },
+    {
+     "bucket": "medium",
+     "range": [
+      0.35,
+      0.6
+     ],
+     "n": 938,
+     "observed": 0.4872,
+     "mean_predicted": 0.4799
+    },
+    {
+     "bucket": "high",
+     "range": [
+      0.6,
+      0.85
+     ],
+     "n": 7,
+     "observed": 0.8571,
+     "mean_predicted": 0.6693
+    },
+    {
+     "bucket": "very-high",
+     "range": [
+      0.85,
+      1.0
+     ],
+     "n": 94,
+     "observed": 0.9362,
+     "mean_predicted": 0.9636
+    }
+   ],
+   "weights": {
+    "intercept": -9.9654,
+    "terms": {
+     "n_sources": 29.5009,
+     "parsed": -2.7864,
+     "has_desc": 0.5294,
+     "arity": 1.1067,
+     "cons_k": -3.3854,
+     "fam_n": 3.68
+    },
+    "caps": {
+     "n_sources": 3,
+     "cons_k": 6,
+     "fam_n": 9,
+     "docs_sources": 2
+    },
+    "note": "score = sigmoid(intercept + sum(weight_i * min(feature_i, cap_i)/cap_i))"
+   },
+   "weights_v2": {
+    "intercept": -5.9609,
+    "terms": {
+     "docs_sources": 11.5034,
+     "in_comp": 0.4499,
+     "in_mopt": 2.6149,
+     "parsed": 3.0647,
+     "has_desc": 2.5472,
+     "arity": 3.4225,
+     "cons_k": -2.8509,
+     "fam_n": 3.2036
+    },
+    "caps": {
+     "n_sources": 3,
+     "cons_k": 6,
+     "fam_n": 9,
+     "docs_sources": 2
+    },
+    "note": "docs_sources = in_man + in_help (0-2); in_comp and in_mopt are separate terms because their evidence value differs by platform"
+   },
+   "monotone_n_sources": true,
+   "profile_table": [
+    {
+     "profile": "help",
+     "n": 929,
+     "rate": 0.4833,
+     "hit": 449
+    },
+    {
+     "profile": "comp",
+     "n": 81,
+     "rate": 0.1975,
+     "hit": 16
+    },
+    {
+     "profile": "help+comp",
+     "n": 79,
+     "rate": 1.0,
+     "hit": 79
+    },
+    {
+     "profile": "man",
+     "n": 14,
+     "rate": 0.3571,
+     "hit": 5
+    },
+    {
+     "profile": "man+help",
+     "n": 11,
+     "rate": 0.7273,
+     "hit": 8
+    },
+    {
+     "profile": "man+mandoc_opt",
+     "n": 1,
+     "rate": 1.0,
+     "hit": 1
+    }
+   ],
+   "bands5_profile_cv": [
+    {
+     "bucket": "very-high",
+     "range": [
+      0.9,
+      1.0
+     ],
+     "n": 79,
+     "observed": 1.0,
+     "mean_score": 0.9631
+    },
+    {
+     "bucket": "high",
+     "range": [
+      0.65,
+      0.9
+     ],
+     "n": 8,
+     "observed": 0.625,
+     "mean_score": 0.6602
+    },
+    {
+     "bucket": "medium",
+     "range": [
+      0.4,
+      0.65
+     ],
+     "n": 943,
+     "observed": 0.4825,
+     "mean_score": 0.4838
+    },
+    {
+     "bucket": "low",
+     "range": [
+      0.1,
+      0.4
+     ],
+     "n": 85,
+     "observed": 0.2235,
+     "mean_score": 0.2279
+    },
+    {
+     "bucket": "very-low",
+     "range": [
+      0.0,
+      0.1
+     ],
+     "n": 0,
+     "observed": null,
+     "mean_score": null
+    }
+   ],
+   "bands3_profile_cv": [
+    {
+     "bucket": "high",
+     "range": [
+      0.65,
+      1.0
+     ],
+     "n": 87,
+     "observed": 0.9655,
+     "mean_score": 0.9353
+    },
+    {
+     "bucket": "medium",
+     "range": [
+      0.4,
+      0.65
+     ],
+     "n": 943,
+     "observed": 0.4825,
+     "mean_score": 0.4838
+    },
+    {
+     "bucket": "low",
+     "range": [
+      0.0,
+      0.4
+     ],
+     "n": 85,
+     "observed": 0.2235,
+     "mean_score": 0.2279
+    }
+   ]
+  }
+ },
+ "cross_platform_transfer": {
+  "linux_from_macos": 0.27043,
+  "macos_from_linux": 0.28147
+ }
+}
