@@ -1,0 +1,2392 @@
+{
+ "rule": "same-short-form: a short-only option on host H is mapped to label L when another host's option for the same program carries L and a long form, and both carry the same short form; unanimous = all peers agree on L",
+ "count": 665,
+ "top50": [
+  {
+   "program": "cp",
+   "host": "alpine-3.24",
+   "short_label": "short-l-2",
+   "forms": [
+    "-l",
+    "-s"
+   ],
+   "proposed_label": "link",
+   "agree": 2,
+   "n_peers": 4,
+   "unanimous": false,
+   "candidates": {
+    "link": 2,
+    "symbolic-link": 2
+   },
+   "gain_pairs": 1,
+   "evidence": [
+    {
+     "host": "ubuntu-26.04",
+     "label": "link",
+     "forms": [
+      "-l",
+      "--link"
+     ],
+     "shared": "-l"
+    },
+    {
+     "host": "ubuntu-26.04",
+     "label": "symbolic-link",
+     "forms": [
+      "-s",
+      "--symbolic-link"
+     ],
+     "shared": "-s"
+    },
+    {
+     "host": "fedora-45",
+     "label": "link",
+     "forms": [
+      "-l",
+      "--link"
+     ],
+     "shared": "-l"
+    },
+    {
+     "host": "fedora-45",
+     "label": "symbolic-link",
+     "forms": [
+      "-s",
+      "--symbolic-link"
+     ],
+     "shared": "-s"
+    }
+   ]
+  },
+  {
+   "program": "head",
+   "host": "alpine-3.24",
+   "short_label": "short-c",
+   "forms": [
+    "-c"
+   ],
+   "proposed_label": "bytes",
+   "agree": 3,
+   "n_peers": 4,
+   "unanimous": false,
+   "candidates": {
+    "bytes": 3,
+    "lines": 1
+   },
+   "gain_pairs": 1,
+   "evidence": [
+    {
+     "host": "macos-27.3",
+     "label": "bytes",
+     "forms": [
+      "-c",
+      "--bytes"
+     ],
+     "shared": "-c"
+    },
+    {
+     "host": "macos-27.3",
+     "label": "lines",
+     "forms": [
+      "-n",
+      "--lines",
+      "-c"
+     ],
+     "shared": "-c"
+    },
+    {
+     "host": "ubuntu-26.04",
+     "label": "bytes",
+     "forms": [
+      "-c",
+      "--bytes"
+     ],
+     "shared": "-c"
+    },
+    {
+     "host": "fedora-45",
+     "label": "bytes",
+     "forms": [
+      "-c",
+      "--bytes"
+     ],
+     "shared": "-c"
+    }
+   ]
+  },
+  {
+   "program": "tar",
+   "host": "alpine-3.24",
+   "short_label": "short-j",
+   "forms": [
+    "-J"
+   ],
+   "proposed_label": "xz",
+   "agree": 3,
+   "n_peers": 4,
+   "unanimous": false,
+   "candidates": {
+    "xz": 3,
+    "gunzip": 1
+   },
+   "gain_pairs": 1,
+   "evidence": [
+    {
+     "host": "macos-27.3",
+     "label": "xz",
+     "forms": [
+      "-J",
+      "--xz"
+     ],
+     "shared": "-J"
+    },
+    {
+     "host": "macos-27.3",
+     "label": "gunzip",
+     "forms": [
+      "-z",
+      "--gunzip",
+      "--gzip",
+      "-j",
+      "-J",
+      "--lzma"
+     ],
+     "shared": "-J"
+    },
+    {
+     "host": "ubuntu-26.04",
+     "label": "xz",
+     "forms": [
+      "-J",
+      "--xz"
+     ],
+     "shared": "-J"
+    },
+    {
+     "host": "fedora-45",
+     "label": "xz",
+     "forms": [
+      "-J",
+      "--xz"
+     ],
+     "shared": "-J"
+    }
+   ]
+  },
+  {
+   "program": "tar",
+   "host": "alpine-3.24",
+   "short_label": "short-j-2",
+   "forms": [
+    "-j"
+   ],
+   "proposed_label": "bzip2",
+   "agree": 2,
+   "n_peers": 4,
+   "unanimous": false,
+   "candidates": {
+    "bzip": 1,
+    "gunzip": 1,
+    "bzip2": 2
+   },
+   "gain_pairs": 1,
+   "evidence": [
+    {
+     "host": "macos-27.3",
+     "label": "bzip",
+     "forms": [
+      "-j",
+      "--bzip",
+      "--bzip2",
+      "--bunzip2"
+     ],
+     "shared": "-j"
+    },
+    {
+     "host": "macos-27.3",
+     "label": "gunzip",
+     "forms": [
+      "-z",
+      "--gunzip",
+      "--gzip",
+      "-j",
+      "-J",
+      "--lzma"
+     ],
+     "shared": "-j"
+    },
+    {
+     "host": "ubuntu-26.04",
+     "label": "bzip2",
+     "forms": [
+      "-j",
+      "--bzip2"
+     ],
+     "shared": "-j"
+    },
+    {
+     "host": "fedora-45",
+     "label": "bzip2",
+     "forms": [
+      "-j",
+      "--bzip2"
+     ],
+     "shared": "-j"
+    }
+   ]
+  },
+  {
+   "program": "base64",
+   "host": "alpine-3.24",
+   "short_label": "short-d",
+   "forms": [
+    "-d"
+   ],
+   "proposed_label": "decode",
+   "agree": 3,
+   "n_peers": 3,
+   "unanimous": true,
+   "candidates": {
+    "decode": 3
+   },
+   "gain_pairs": 1,
+   "evidence": [
+    {
+     "host": "macos-27.3",
+     "label": "decode",
+     "forms": [
+      "-D",
+      "-d",
+      "--decode"
+     ],
+     "shared": "-d"
+    },
+    {
+     "host": "ubuntu-26.04",
+     "label": "decode",
+     "forms": [
+      "-d",
+      "--decode"
+     ],
+     "shared": "-d"
+    },
+    {
+     "host": "fedora-45",
+     "label": "decode",
+     "forms": [
+      "-d",
+      "--decode"
+     ],
+     "shared": "-d"
+    }
+   ]
+  },
+  {
+   "program": "cmp",
+   "host": "alpine-3.24",
+   "short_label": "short-l",
+   "forms": [
+    "-l"
+   ],
+   "proposed_label": "verbose",
+   "agree": 3,
+   "n_peers": 3,
+   "unanimous": true,
+   "candidates": {
+    "verbose": 3
+   },
+   "gain_pairs": 1,
+   "evidence": [
+    {
+     "host": "macos-27.3",
+     "label": "verbose",
+     "forms": [
+      "-l",
+      "--verbose"
+     ],
+     "shared": "-l"
+    },
+    {
+     "host": "ubuntu-26.04",
+     "label": "verbose",
+     "forms": [
+      "-l",
+      "--verbose"
+     ],
+     "shared": "-l"
+    },
+    {
+     "host": "fedora-45",
+     "label": "verbose",
+     "forms": [
+      "-l",
+      "--verbose"
+     ],
+     "shared": "-l"
+    }
+   ]
+  },
+  {
+   "program": "cmp",
+   "host": "alpine-3.24",
+   "short_label": "short-n",
+   "forms": [
+    "-n"
+   ],
+   "proposed_label": "bytes",
+   "agree": 3,
+   "n_peers": 3,
+   "unanimous": true,
+   "candidates": {
+    "bytes": 3
+   },
+   "gain_pairs": 1,
+   "evidence": [
+    {
+     "host": "macos-27.3",
+     "label": "bytes",
+     "forms": [
+      "-n",
+      "--bytes"
+     ],
+     "shared": "-n"
+    },
+    {
+     "host": "ubuntu-26.04",
+     "label": "bytes",
+     "forms": [
+      "-n",
+      "--bytes"
+     ],
+     "shared": "-n"
+    },
+    {
+     "host": "fedora-45",
+     "label": "bytes",
+     "forms": [
+      "-n",
+      "--bytes"
+     ],
+     "shared": "-n"
+    }
+   ]
+  },
+  {
+   "program": "cmp",
+   "host": "alpine-3.24",
+   "short_label": "short-s",
+   "forms": [
+    "-s"
+   ],
+   "proposed_label": "quiet",
+   "agree": 2,
+   "n_peers": 3,
+   "unanimous": false,
+   "candidates": {
+    "silent": 1,
+    "quiet": 2
+   },
+   "gain_pairs": 1,
+   "evidence": [
+    {
+     "host": "macos-27.3",
+     "label": "silent",
+     "forms": [
+      "-s",
+      "--silent",
+      "--quiet"
+     ],
+     "shared": "-s"
+    },
+    {
+     "host": "ubuntu-26.04",
+     "label": "quiet",
+     "forms": [
+      "-s",
+      "--quiet",
+      "--silent"
+     ],
+     "shared": "-s"
+    },
+    {
+     "host": "fedora-45",
+     "label": "quiet",
+     "forms": [
+      "-s",
+      "--quiet",
+      "--silent"
+     ],
+     "shared": "-s"
+    }
+   ]
+  },
+  {
+   "program": "cpio",
+   "host": "alpine-3.24",
+   "short_label": "short-0",
+   "forms": [
+    "-0"
+   ],
+   "proposed_label": "zero-terminated",
+   "agree": 3,
+   "n_peers": 3,
+   "unanimous": true,
+   "candidates": {
+    "zero-terminated": 3
+   },
+   "gain_pairs": 1,
+   "evidence": [
+    {
+     "host": "macos-27.3",
+     "label": "zero-terminated",
+     "forms": [
+      "-0",
+      "--null"
+     ],
+     "shared": "-0"
+    },
+    {
+     "host": "ubuntu-26.04",
+     "label": "zero-terminated",
+     "forms": [
+      "-0",
+      "--null"
+     ],
+     "shared": "-0"
+    },
+    {
+     "host": "fedora-45",
+     "label": "zero-terminated",
+     "forms": [
+      "-0",
+      "--null"
+     ],
+     "shared": "-0"
+    }
+   ]
+  },
+  {
+   "program": "cpio",
+   "host": "alpine-3.24",
+   "short_label": "short-d",
+   "forms": [
+    "-d"
+   ],
+   "proposed_label": "make-directories",
+   "agree": 3,
+   "n_peers": 3,
+   "unanimous": true,
+   "candidates": {
+    "make-directories": 3
+   },
+   "gain_pairs": 1,
+   "evidence": [
+    {
+     "host": "macos-27.3",
+     "label": "make-directories",
+     "forms": [
+      "-d",
+      "--make-directories"
+     ],
+     "shared": "-d"
+    },
+    {
+     "host": "ubuntu-26.04",
+     "label": "make-directories",
+     "forms": [
+      "-d",
+      "--make-directories"
+     ],
+     "shared": "-d"
+    },
+    {
+     "host": "fedora-45",
+     "label": "make-directories",
+     "forms": [
+      "-d",
+      "--make-directories"
+     ],
+     "shared": "-d"
+    }
+   ]
+  },
+  {
+   "program": "cpio",
+   "host": "alpine-3.24",
+   "short_label": "short-f",
+   "forms": [
+    "-F"
+   ],
+   "proposed_label": "file",
+   "agree": 3,
+   "n_peers": 3,
+   "unanimous": true,
+   "candidates": {
+    "file": 3
+   },
+   "gain_pairs": 1,
+   "evidence": [
+    {
+     "host": "macos-27.3",
+     "label": "file",
+     "forms": [
+      "-F",
+      "--file"
+     ],
+     "shared": "-F"
+    },
+    {
+     "host": "ubuntu-26.04",
+     "label": "file",
+     "forms": [
+      "-F",
+      "--file"
+     ],
+     "shared": "-F"
+    },
+    {
+     "host": "fedora-45",
+     "label": "file",
+     "forms": [
+      "-F",
+      "--file"
+     ],
+     "shared": "-F"
+    }
+   ]
+  },
+  {
+   "program": "cpio",
+   "host": "alpine-3.24",
+   "short_label": "short-h",
+   "forms": [
+    "-H"
+   ],
+   "proposed_label": "format",
+   "agree": 3,
+   "n_peers": 3,
+   "unanimous": true,
+   "candidates": {
+    "format": 3
+   },
+   "gain_pairs": 1,
+   "evidence": [
+    {
+     "host": "macos-27.3",
+     "label": "format",
+     "forms": [
+      "-H",
+      "--format"
+     ],
+     "shared": "-H"
+    },
+    {
+     "host": "ubuntu-26.04",
+     "label": "format",
+     "forms": [
+      "-H",
+      "--format"
+     ],
+     "shared": "-H"
+    },
+    {
+     "host": "fedora-45",
+     "label": "format",
+     "forms": [
+      "-H",
+      "--format"
+     ],
+     "shared": "-H"
+    }
+   ]
+  },
+  {
+   "program": "cpio",
+   "host": "alpine-3.24",
+   "short_label": "short-i",
+   "forms": [
+    "-i"
+   ],
+   "proposed_label": "extract",
+   "agree": 3,
+   "n_peers": 3,
+   "unanimous": true,
+   "candidates": {
+    "extract": 3
+   },
+   "gain_pairs": 1,
+   "evidence": [
+    {
+     "host": "macos-27.3",
+     "label": "extract",
+     "forms": [
+      "-i",
+      "--extract"
+     ],
+     "shared": "-i"
+    },
+    {
+     "host": "ubuntu-26.04",
+     "label": "extract",
+     "forms": [
+      "-i",
+      "--extract"
+     ],
+     "shared": "-i"
+    },
+    {
+     "host": "fedora-45",
+     "label": "extract",
+     "forms": [
+      "-i",
+      "--extract"
+     ],
+     "shared": "-i"
+    }
+   ]
+  },
+  {
+   "program": "cpio",
+   "host": "alpine-3.24",
+   "short_label": "short-m",
+   "forms": [
+    "-m"
+   ],
+   "proposed_label": "preserve-modification-time",
+   "agree": 3,
+   "n_peers": 3,
+   "unanimous": true,
+   "candidates": {
+    "preserve-modification-time": 3
+   },
+   "gain_pairs": 1,
+   "evidence": [
+    {
+     "host": "macos-27.3",
+     "label": "preserve-modification-time",
+     "forms": [
+      "-m",
+      "--preserve-modification-time"
+     ],
+     "shared": "-m"
+    },
+    {
+     "host": "ubuntu-26.04",
+     "label": "preserve-modification-time",
+     "forms": [
+      "-m",
+      "--preserve-modification-time"
+     ],
+     "shared": "-m"
+    },
+    {
+     "host": "fedora-45",
+     "label": "preserve-modification-time",
+     "forms": [
+      "-m",
+      "--preserve-modification-time"
+     ],
+     "shared": "-m"
+    }
+   ]
+  },
+  {
+   "program": "cpio",
+   "host": "alpine-3.24",
+   "short_label": "short-o",
+   "forms": [
+    "-o"
+   ],
+   "proposed_label": "create",
+   "agree": 3,
+   "n_peers": 3,
+   "unanimous": true,
+   "candidates": {
+    "create": 3
+   },
+   "gain_pairs": 1,
+   "evidence": [
+    {
+     "host": "macos-27.3",
+     "label": "create",
+     "forms": [
+      "-o",
+      "--create"
+     ],
+     "shared": "-o"
+    },
+    {
+     "host": "ubuntu-26.04",
+     "label": "create",
+     "forms": [
+      "-o",
+      "--create"
+     ],
+     "shared": "-o"
+    },
+    {
+     "host": "fedora-45",
+     "label": "create",
+     "forms": [
+      "-o",
+      "--create"
+     ],
+     "shared": "-o"
+    }
+   ]
+  },
+  {
+   "program": "cpio",
+   "host": "alpine-3.24",
+   "short_label": "short-p",
+   "forms": [
+    "-p"
+   ],
+   "proposed_label": "pass-through",
+   "agree": 3,
+   "n_peers": 3,
+   "unanimous": true,
+   "candidates": {
+    "pass-through": 3
+   },
+   "gain_pairs": 1,
+   "evidence": [
+    {
+     "host": "macos-27.3",
+     "label": "pass-through",
+     "forms": [
+      "-p",
+      "--pass-through"
+     ],
+     "shared": "-p"
+    },
+    {
+     "host": "ubuntu-26.04",
+     "label": "pass-through",
+     "forms": [
+      "-p",
+      "--pass-through"
+     ],
+     "shared": "-p"
+    },
+    {
+     "host": "fedora-45",
+     "label": "pass-through",
+     "forms": [
+      "-p",
+      "--pass-through"
+     ],
+     "shared": "-p"
+    }
+   ]
+  },
+  {
+   "program": "cpio",
+   "host": "alpine-3.24",
+   "short_label": "short-r",
+   "forms": [
+    "-R"
+   ],
+   "proposed_label": "owner",
+   "agree": 3,
+   "n_peers": 3,
+   "unanimous": true,
+   "candidates": {
+    "owner": 3
+   },
+   "gain_pairs": 1,
+   "evidence": [
+    {
+     "host": "macos-27.3",
+     "label": "owner",
+     "forms": [
+      "-R",
+      "--owner"
+     ],
+     "shared": "-R"
+    },
+    {
+     "host": "ubuntu-26.04",
+     "label": "owner",
+     "forms": [
+      "-R",
+      "--owner"
+     ],
+     "shared": "-R"
+    },
+    {
+     "host": "fedora-45",
+     "label": "owner",
+     "forms": [
+      "-R",
+      "--owner"
+     ],
+     "shared": "-R"
+    }
+   ]
+  },
+  {
+   "program": "cpio",
+   "host": "alpine-3.24",
+   "short_label": "short-t",
+   "forms": [
+    "-t"
+   ],
+   "proposed_label": "list",
+   "agree": 3,
+   "n_peers": 3,
+   "unanimous": true,
+   "candidates": {
+    "list": 3
+   },
+   "gain_pairs": 1,
+   "evidence": [
+    {
+     "host": "macos-27.3",
+     "label": "list",
+     "forms": [
+      "-t",
+      "--list"
+     ],
+     "shared": "-t"
+    },
+    {
+     "host": "ubuntu-26.04",
+     "label": "list",
+     "forms": [
+      "-t",
+      "--list"
+     ],
+     "shared": "-t"
+    },
+    {
+     "host": "fedora-45",
+     "label": "list",
+     "forms": [
+      "-t",
+      "--list"
+     ],
+     "shared": "-t"
+    }
+   ]
+  },
+  {
+   "program": "cpio",
+   "host": "alpine-3.24",
+   "short_label": "short-u",
+   "forms": [
+    "-u"
+   ],
+   "proposed_label": "unconditional",
+   "agree": 3,
+   "n_peers": 3,
+   "unanimous": true,
+   "candidates": {
+    "unconditional": 3
+   },
+   "gain_pairs": 1,
+   "evidence": [
+    {
+     "host": "macos-27.3",
+     "label": "unconditional",
+     "forms": [
+      "-u",
+      "--unconditional"
+     ],
+     "shared": "-u"
+    },
+    {
+     "host": "ubuntu-26.04",
+     "label": "unconditional",
+     "forms": [
+      "-u",
+      "--unconditional"
+     ],
+     "shared": "-u"
+    },
+    {
+     "host": "fedora-45",
+     "label": "unconditional",
+     "forms": [
+      "-u",
+      "--unconditional"
+     ],
+     "shared": "-u"
+    }
+   ]
+  },
+  {
+   "program": "cpio",
+   "host": "alpine-3.24",
+   "short_label": "short-v",
+   "forms": [
+    "-v"
+   ],
+   "proposed_label": "verbose",
+   "agree": 3,
+   "n_peers": 3,
+   "unanimous": true,
+   "candidates": {
+    "verbose": 3
+   },
+   "gain_pairs": 1,
+   "evidence": [
+    {
+     "host": "macos-27.3",
+     "label": "verbose",
+     "forms": [
+      "-v",
+      "--verbose"
+     ],
+     "shared": "-v"
+    },
+    {
+     "host": "ubuntu-26.04",
+     "label": "verbose",
+     "forms": [
+      "-v",
+      "--verbose"
+     ],
+     "shared": "-v"
+    },
+    {
+     "host": "fedora-45",
+     "label": "verbose",
+     "forms": [
+      "-v",
+      "--verbose"
+     ],
+     "shared": "-v"
+    }
+   ]
+  },
+  {
+   "program": "diff",
+   "host": "alpine-3.24",
+   "short_label": "short-b-2",
+   "forms": [
+    "-B"
+   ],
+   "proposed_label": "ignore-blank-lines",
+   "agree": 3,
+   "n_peers": 3,
+   "unanimous": true,
+   "candidates": {
+    "ignore-blank-lines": 3
+   },
+   "gain_pairs": 1,
+   "evidence": [
+    {
+     "host": "macos-27.3",
+     "label": "ignore-blank-lines",
+     "forms": [
+      "-B",
+      "--ignore-blank-lines"
+     ],
+     "shared": "-B"
+    },
+    {
+     "host": "ubuntu-26.04",
+     "label": "ignore-blank-lines",
+     "forms": [
+      "-B",
+      "--ignore-blank-lines"
+     ],
+     "shared": "-B"
+    },
+    {
+     "host": "fedora-45",
+     "label": "ignore-blank-lines",
+     "forms": [
+      "-B",
+      "--ignore-blank-lines"
+     ],
+     "shared": "-B"
+    }
+   ]
+  },
+  {
+   "program": "diff",
+   "host": "alpine-3.24",
+   "short_label": "short-s",
+   "forms": [
+    "-S"
+   ],
+   "proposed_label": "starting-file",
+   "agree": 3,
+   "n_peers": 3,
+   "unanimous": true,
+   "candidates": {
+    "starting-file": 3
+   },
+   "gain_pairs": 1,
+   "evidence": [
+    {
+     "host": "macos-27.3",
+     "label": "starting-file",
+     "forms": [
+      "-S",
+      "--starting-file"
+     ],
+     "shared": "-S"
+    },
+    {
+     "host": "ubuntu-26.04",
+     "label": "starting-file",
+     "forms": [
+      "-S",
+      "--starting-file"
+     ],
+     "shared": "-S"
+    },
+    {
+     "host": "fedora-45",
+     "label": "starting-file",
+     "forms": [
+      "-S",
+      "--starting-file"
+     ],
+     "shared": "-S"
+    }
+   ]
+  },
+  {
+   "program": "diff",
+   "host": "alpine-3.24",
+   "short_label": "short-u",
+   "forms": [
+    "-U"
+   ],
+   "proposed_label": "unified",
+   "agree": 3,
+   "n_peers": 3,
+   "unanimous": true,
+   "candidates": {
+    "unified": 3
+   },
+   "gain_pairs": 1,
+   "evidence": [
+    {
+     "host": "macos-27.3",
+     "label": "unified",
+     "forms": [
+      "-U",
+      "--unified"
+     ],
+     "shared": "-U"
+    },
+    {
+     "host": "ubuntu-26.04",
+     "label": "unified",
+     "forms": [
+      "-u",
+      "-U",
+      "--unified"
+     ],
+     "shared": "-U"
+    },
+    {
+     "host": "fedora-45",
+     "label": "unified",
+     "forms": [
+      "-u",
+      "-U",
+      "--unified"
+     ],
+     "shared": "-U"
+    }
+   ]
+  },
+  {
+   "program": "grep",
+   "host": "alpine-3.24",
+   "short_label": "short-a",
+   "forms": [
+    "-A"
+   ],
+   "proposed_label": "after-context",
+   "agree": 3,
+   "n_peers": 3,
+   "unanimous": true,
+   "candidates": {
+    "after-context": 3
+   },
+   "gain_pairs": 1,
+   "evidence": [
+    {
+     "host": "macos-27.3",
+     "label": "after-context",
+     "forms": [
+      "-A",
+      "--after-context"
+     ],
+     "shared": "-A"
+    },
+    {
+     "host": "ubuntu-26.04",
+     "label": "after-context",
+     "forms": [
+      "-A",
+      "--after-context"
+     ],
+     "shared": "-A"
+    },
+    {
+     "host": "fedora-45",
+     "label": "after-context",
+     "forms": [
+      "-A",
+      "--after-context"
+     ],
+     "shared": "-A"
+    }
+   ]
+  },
+  {
+   "program": "grep",
+   "host": "alpine-3.24",
+   "short_label": "short-b",
+   "forms": [
+    "-B"
+   ],
+   "proposed_label": "before-context",
+   "agree": 3,
+   "n_peers": 3,
+   "unanimous": true,
+   "candidates": {
+    "before-context": 3
+   },
+   "gain_pairs": 1,
+   "evidence": [
+    {
+     "host": "macos-27.3",
+     "label": "before-context",
+     "forms": [
+      "-B",
+      "--before-context"
+     ],
+     "shared": "-B"
+    },
+    {
+     "host": "ubuntu-26.04",
+     "label": "before-context",
+     "forms": [
+      "-B",
+      "--before-context"
+     ],
+     "shared": "-B"
+    },
+    {
+     "host": "fedora-45",
+     "label": "before-context",
+     "forms": [
+      "-B",
+      "--before-context"
+     ],
+     "shared": "-B"
+    }
+   ]
+  },
+  {
+   "program": "grep",
+   "host": "alpine-3.24",
+   "short_label": "short-c",
+   "forms": [
+    "-c"
+   ],
+   "proposed_label": "count",
+   "agree": 3,
+   "n_peers": 3,
+   "unanimous": true,
+   "candidates": {
+    "count": 3
+   },
+   "gain_pairs": 1,
+   "evidence": [
+    {
+     "host": "macos-27.3",
+     "label": "count",
+     "forms": [
+      "-c",
+      "--count"
+     ],
+     "shared": "-c"
+    },
+    {
+     "host": "ubuntu-26.04",
+     "label": "count",
+     "forms": [
+      "-c",
+      "--count"
+     ],
+     "shared": "-c"
+    },
+    {
+     "host": "fedora-45",
+     "label": "count",
+     "forms": [
+      "-c",
+      "--count"
+     ],
+     "shared": "-c"
+    }
+   ]
+  },
+  {
+   "program": "grep",
+   "host": "alpine-3.24",
+   "short_label": "short-c-2",
+   "forms": [
+    "-C"
+   ],
+   "proposed_label": "context",
+   "agree": 3,
+   "n_peers": 3,
+   "unanimous": true,
+   "candidates": {
+    "context": 3
+   },
+   "gain_pairs": 1,
+   "evidence": [
+    {
+     "host": "macos-27.3",
+     "label": "context",
+     "forms": [
+      "-C",
+      "--context"
+     ],
+     "shared": "-C"
+    },
+    {
+     "host": "ubuntu-26.04",
+     "label": "context",
+     "forms": [
+      "-C",
+      "--context"
+     ],
+     "shared": "-C"
+    },
+    {
+     "host": "fedora-45",
+     "label": "context",
+     "forms": [
+      "-C",
+      "--context"
+     ],
+     "shared": "-C"
+    }
+   ]
+  },
+  {
+   "program": "grep",
+   "host": "alpine-3.24",
+   "short_label": "short-e",
+   "forms": [
+    "-E"
+   ],
+   "proposed_label": "extended-regexp",
+   "agree": 3,
+   "n_peers": 3,
+   "unanimous": true,
+   "candidates": {
+    "extended-regexp": 3
+   },
+   "gain_pairs": 1,
+   "evidence": [
+    {
+     "host": "macos-27.3",
+     "label": "extended-regexp",
+     "forms": [
+      "-E",
+      "--extended-regexp"
+     ],
+     "shared": "-E"
+    },
+    {
+     "host": "ubuntu-26.04",
+     "label": "extended-regexp",
+     "forms": [
+      "-E",
+      "--extended-regexp"
+     ],
+     "shared": "-E"
+    },
+    {
+     "host": "fedora-45",
+     "label": "extended-regexp",
+     "forms": [
+      "-E",
+      "--extended-regexp"
+     ],
+     "shared": "-E"
+    }
+   ]
+  },
+  {
+   "program": "grep",
+   "host": "alpine-3.24",
+   "short_label": "short-e-2",
+   "forms": [
+    "-e"
+   ],
+   "proposed_label": "regexp",
+   "agree": 3,
+   "n_peers": 3,
+   "unanimous": true,
+   "candidates": {
+    "regexp": 3
+   },
+   "gain_pairs": 1,
+   "evidence": [
+    {
+     "host": "macos-27.3",
+     "label": "regexp",
+     "forms": [
+      "-e",
+      "--regexp"
+     ],
+     "shared": "-e"
+    },
+    {
+     "host": "ubuntu-26.04",
+     "label": "regexp",
+     "forms": [
+      "-e",
+      "--regexp"
+     ],
+     "shared": "-e"
+    },
+    {
+     "host": "fedora-45",
+     "label": "regexp",
+     "forms": [
+      "-e",
+      "--regexp"
+     ],
+     "shared": "-e"
+    }
+   ]
+  },
+  {
+   "program": "grep",
+   "host": "alpine-3.24",
+   "short_label": "short-f",
+   "forms": [
+    "-F"
+   ],
+   "proposed_label": "fixed-strings",
+   "agree": 3,
+   "n_peers": 3,
+   "unanimous": true,
+   "candidates": {
+    "fixed-strings": 3
+   },
+   "gain_pairs": 1,
+   "evidence": [
+    {
+     "host": "macos-27.3",
+     "label": "fixed-strings",
+     "forms": [
+      "-F",
+      "--fixed-strings"
+     ],
+     "shared": "-F"
+    },
+    {
+     "host": "ubuntu-26.04",
+     "label": "fixed-strings",
+     "forms": [
+      "-F",
+      "--fixed-strings"
+     ],
+     "shared": "-F"
+    },
+    {
+     "host": "fedora-45",
+     "label": "fixed-strings",
+     "forms": [
+      "-F",
+      "--fixed-strings"
+     ],
+     "shared": "-F"
+    }
+   ]
+  },
+  {
+   "program": "grep",
+   "host": "alpine-3.24",
+   "short_label": "short-f-2",
+   "forms": [
+    "-f"
+   ],
+   "proposed_label": "file",
+   "agree": 3,
+   "n_peers": 3,
+   "unanimous": true,
+   "candidates": {
+    "file": 3
+   },
+   "gain_pairs": 1,
+   "evidence": [
+    {
+     "host": "macos-27.3",
+     "label": "file",
+     "forms": [
+      "-f",
+      "--file"
+     ],
+     "shared": "-f"
+    },
+    {
+     "host": "ubuntu-26.04",
+     "label": "file",
+     "forms": [
+      "-f",
+      "--file"
+     ],
+     "shared": "-f"
+    },
+    {
+     "host": "fedora-45",
+     "label": "file",
+     "forms": [
+      "-f",
+      "--file"
+     ],
+     "shared": "-f"
+    }
+   ]
+  },
+  {
+   "program": "grep",
+   "host": "alpine-3.24",
+   "short_label": "short-h-2",
+   "forms": [
+    "-h"
+   ],
+   "proposed_label": "no-filename",
+   "agree": 3,
+   "n_peers": 3,
+   "unanimous": true,
+   "candidates": {
+    "no-filename": 3
+   },
+   "gain_pairs": 1,
+   "evidence": [
+    {
+     "host": "macos-27.3",
+     "label": "no-filename",
+     "forms": [
+      "-h",
+      "--no-filename"
+     ],
+     "shared": "-h"
+    },
+    {
+     "host": "ubuntu-26.04",
+     "label": "no-filename",
+     "forms": [
+      "-h",
+      "--no-filename"
+     ],
+     "shared": "-h"
+    },
+    {
+     "host": "fedora-45",
+     "label": "no-filename",
+     "forms": [
+      "-h",
+      "--no-filename"
+     ],
+     "shared": "-h"
+    }
+   ]
+  },
+  {
+   "program": "grep",
+   "host": "alpine-3.24",
+   "short_label": "short-i",
+   "forms": [
+    "-i"
+   ],
+   "proposed_label": "ignore-case",
+   "agree": 3,
+   "n_peers": 3,
+   "unanimous": true,
+   "candidates": {
+    "ignore-case": 3
+   },
+   "gain_pairs": 1,
+   "evidence": [
+    {
+     "host": "macos-27.3",
+     "label": "ignore-case",
+     "forms": [
+      "-i",
+      "--ignore-case"
+     ],
+     "shared": "-i"
+    },
+    {
+     "host": "ubuntu-26.04",
+     "label": "ignore-case",
+     "forms": [
+      "-i",
+      "--ignore-case"
+     ],
+     "shared": "-i"
+    },
+    {
+     "host": "fedora-45",
+     "label": "ignore-case",
+     "forms": [
+      "-i",
+      "--ignore-case"
+     ],
+     "shared": "-i"
+    }
+   ]
+  },
+  {
+   "program": "grep",
+   "host": "alpine-3.24",
+   "short_label": "short-l",
+   "forms": [
+    "-l"
+   ],
+   "proposed_label": "files-with-matches",
+   "agree": 3,
+   "n_peers": 3,
+   "unanimous": true,
+   "candidates": {
+    "files-with-matches": 3
+   },
+   "gain_pairs": 1,
+   "evidence": [
+    {
+     "host": "macos-27.3",
+     "label": "files-with-matches",
+     "forms": [
+      "-l",
+      "--files-with-matches"
+     ],
+     "shared": "-l"
+    },
+    {
+     "host": "ubuntu-26.04",
+     "label": "files-with-matches",
+     "forms": [
+      "-l",
+      "--files-with-matches"
+     ],
+     "shared": "-l"
+    },
+    {
+     "host": "fedora-45",
+     "label": "files-with-matches",
+     "forms": [
+      "-l",
+      "--files-with-matches"
+     ],
+     "shared": "-l"
+    }
+   ]
+  },
+  {
+   "program": "grep",
+   "host": "alpine-3.24",
+   "short_label": "short-l-2",
+   "forms": [
+    "-L"
+   ],
+   "proposed_label": "files-without-match",
+   "agree": 3,
+   "n_peers": 3,
+   "unanimous": true,
+   "candidates": {
+    "files-without-match": 3
+   },
+   "gain_pairs": 1,
+   "evidence": [
+    {
+     "host": "macos-27.3",
+     "label": "files-without-match",
+     "forms": [
+      "-L",
+      "--files-without-match"
+     ],
+     "shared": "-L"
+    },
+    {
+     "host": "ubuntu-26.04",
+     "label": "files-without-match",
+     "forms": [
+      "-L",
+      "--files-without-match"
+     ],
+     "shared": "-L"
+    },
+    {
+     "host": "fedora-45",
+     "label": "files-without-match",
+     "forms": [
+      "-L",
+      "--files-without-match"
+     ],
+     "shared": "-L"
+    }
+   ]
+  },
+  {
+   "program": "grep",
+   "host": "alpine-3.24",
+   "short_label": "short-m",
+   "forms": [
+    "-m"
+   ],
+   "proposed_label": "max-count",
+   "agree": 3,
+   "n_peers": 3,
+   "unanimous": true,
+   "candidates": {
+    "max-count": 3
+   },
+   "gain_pairs": 1,
+   "evidence": [
+    {
+     "host": "macos-27.3",
+     "label": "max-count",
+     "forms": [
+      "-m",
+      "--max-count"
+     ],
+     "shared": "-m"
+    },
+    {
+     "host": "ubuntu-26.04",
+     "label": "max-count",
+     "forms": [
+      "-m",
+      "--max-count"
+     ],
+     "shared": "-m"
+    },
+    {
+     "host": "fedora-45",
+     "label": "max-count",
+     "forms": [
+      "-m",
+      "--max-count"
+     ],
+     "shared": "-m"
+    }
+   ]
+  },
+  {
+   "program": "grep",
+   "host": "alpine-3.24",
+   "short_label": "short-n",
+   "forms": [
+    "-n"
+   ],
+   "proposed_label": "line-number",
+   "agree": 3,
+   "n_peers": 3,
+   "unanimous": true,
+   "candidates": {
+    "line-number": 3
+   },
+   "gain_pairs": 1,
+   "evidence": [
+    {
+     "host": "macos-27.3",
+     "label": "line-number",
+     "forms": [
+      "-n",
+      "--line-number"
+     ],
+     "shared": "-n"
+    },
+    {
+     "host": "ubuntu-26.04",
+     "label": "line-number",
+     "forms": [
+      "-n",
+      "--line-number"
+     ],
+     "shared": "-n"
+    },
+    {
+     "host": "fedora-45",
+     "label": "line-number",
+     "forms": [
+      "-n",
+      "--line-number"
+     ],
+     "shared": "-n"
+    }
+   ]
+  },
+  {
+   "program": "grep",
+   "host": "alpine-3.24",
+   "short_label": "short-o",
+   "forms": [
+    "-o"
+   ],
+   "proposed_label": "only-matching",
+   "agree": 3,
+   "n_peers": 3,
+   "unanimous": true,
+   "candidates": {
+    "only-matching": 3
+   },
+   "gain_pairs": 1,
+   "evidence": [
+    {
+     "host": "macos-27.3",
+     "label": "only-matching",
+     "forms": [
+      "-o",
+      "--only-matching"
+     ],
+     "shared": "-o"
+    },
+    {
+     "host": "ubuntu-26.04",
+     "label": "only-matching",
+     "forms": [
+      "-o",
+      "--only-matching"
+     ],
+     "shared": "-o"
+    },
+    {
+     "host": "fedora-45",
+     "label": "only-matching",
+     "forms": [
+      "-o",
+      "--only-matching"
+     ],
+     "shared": "-o"
+    }
+   ]
+  },
+  {
+   "program": "grep",
+   "host": "alpine-3.24",
+   "short_label": "short-q",
+   "forms": [
+    "-q"
+   ],
+   "proposed_label": "quiet",
+   "agree": 3,
+   "n_peers": 3,
+   "unanimous": true,
+   "candidates": {
+    "quiet": 3
+   },
+   "gain_pairs": 1,
+   "evidence": [
+    {
+     "host": "macos-27.3",
+     "label": "quiet",
+     "forms": [
+      "-q",
+      "--quiet",
+      "--silent"
+     ],
+     "shared": "-q"
+    },
+    {
+     "host": "ubuntu-26.04",
+     "label": "quiet",
+     "forms": [
+      "-q",
+      "--quiet",
+      "--silent"
+     ],
+     "shared": "-q"
+    },
+    {
+     "host": "fedora-45",
+     "label": "quiet",
+     "forms": [
+      "-q",
+      "--quiet",
+      "--silent"
+     ],
+     "shared": "-q"
+    }
+   ]
+  },
+  {
+   "program": "grep",
+   "host": "alpine-3.24",
+   "short_label": "short-r",
+   "forms": [
+    "-r"
+   ],
+   "proposed_label": "recursive",
+   "agree": 3,
+   "n_peers": 3,
+   "unanimous": true,
+   "candidates": {
+    "recursive": 3
+   },
+   "gain_pairs": 1,
+   "evidence": [
+    {
+     "host": "macos-27.3",
+     "label": "recursive",
+     "forms": [
+      "-R",
+      "-r",
+      "--recursive"
+     ],
+     "shared": "-r"
+    },
+    {
+     "host": "ubuntu-26.04",
+     "label": "recursive",
+     "forms": [
+      "-r",
+      "--recursive"
+     ],
+     "shared": "-r"
+    },
+    {
+     "host": "fedora-45",
+     "label": "recursive",
+     "forms": [
+      "-r",
+      "--recursive"
+     ],
+     "shared": "-r"
+    }
+   ]
+  },
+  {
+   "program": "grep",
+   "host": "alpine-3.24",
+   "short_label": "short-r-2",
+   "forms": [
+    "-R"
+   ],
+   "proposed_label": "dereference-recursive",
+   "agree": 2,
+   "n_peers": 3,
+   "unanimous": false,
+   "candidates": {
+    "recursive": 1,
+    "dereference-recursive": 2
+   },
+   "gain_pairs": 1,
+   "evidence": [
+    {
+     "host": "macos-27.3",
+     "label": "recursive",
+     "forms": [
+      "-R",
+      "-r",
+      "--recursive"
+     ],
+     "shared": "-R"
+    },
+    {
+     "host": "ubuntu-26.04",
+     "label": "dereference-recursive",
+     "forms": [
+      "-R",
+      "--dereference-recursive"
+     ],
+     "shared": "-R"
+    },
+    {
+     "host": "fedora-45",
+     "label": "dereference-recursive",
+     "forms": [
+      "-R",
+      "--dereference-recursive"
+     ],
+     "shared": "-R"
+    }
+   ]
+  },
+  {
+   "program": "grep",
+   "host": "alpine-3.24",
+   "short_label": "short-s",
+   "forms": [
+    "-s"
+   ],
+   "proposed_label": "no-messages",
+   "agree": 3,
+   "n_peers": 3,
+   "unanimous": true,
+   "candidates": {
+    "no-messages": 3
+   },
+   "gain_pairs": 1,
+   "evidence": [
+    {
+     "host": "macos-27.3",
+     "label": "no-messages",
+     "forms": [
+      "-s",
+      "--no-messages"
+     ],
+     "shared": "-s"
+    },
+    {
+     "host": "ubuntu-26.04",
+     "label": "no-messages",
+     "forms": [
+      "-s",
+      "--no-messages"
+     ],
+     "shared": "-s"
+    },
+    {
+     "host": "fedora-45",
+     "label": "no-messages",
+     "forms": [
+      "-s",
+      "--no-messages"
+     ],
+     "shared": "-s"
+    }
+   ]
+  },
+  {
+   "program": "grep",
+   "host": "alpine-3.24",
+   "short_label": "short-v",
+   "forms": [
+    "-v"
+   ],
+   "proposed_label": "invert-match",
+   "agree": 3,
+   "n_peers": 3,
+   "unanimous": true,
+   "candidates": {
+    "invert-match": 3
+   },
+   "gain_pairs": 1,
+   "evidence": [
+    {
+     "host": "macos-27.3",
+     "label": "invert-match",
+     "forms": [
+      "-v",
+      "--invert-match"
+     ],
+     "shared": "-v"
+    },
+    {
+     "host": "ubuntu-26.04",
+     "label": "invert-match",
+     "forms": [
+      "-v",
+      "--invert-match"
+     ],
+     "shared": "-v"
+    },
+    {
+     "host": "fedora-45",
+     "label": "invert-match",
+     "forms": [
+      "-v",
+      "--invert-match"
+     ],
+     "shared": "-v"
+    }
+   ]
+  },
+  {
+   "program": "grep",
+   "host": "alpine-3.24",
+   "short_label": "short-w",
+   "forms": [
+    "-w"
+   ],
+   "proposed_label": "word-regexp",
+   "agree": 3,
+   "n_peers": 3,
+   "unanimous": true,
+   "candidates": {
+    "word-regexp": 3
+   },
+   "gain_pairs": 1,
+   "evidence": [
+    {
+     "host": "macos-27.3",
+     "label": "word-regexp",
+     "forms": [
+      "-w",
+      "--word-regexp"
+     ],
+     "shared": "-w"
+    },
+    {
+     "host": "ubuntu-26.04",
+     "label": "word-regexp",
+     "forms": [
+      "-w",
+      "--word-regexp"
+     ],
+     "shared": "-w"
+    },
+    {
+     "host": "fedora-45",
+     "label": "word-regexp",
+     "forms": [
+      "-w",
+      "--word-regexp"
+     ],
+     "shared": "-w"
+    }
+   ]
+  },
+  {
+   "program": "grep",
+   "host": "alpine-3.24",
+   "short_label": "short-x",
+   "forms": [
+    "-x"
+   ],
+   "proposed_label": "line-regexp",
+   "agree": 3,
+   "n_peers": 3,
+   "unanimous": true,
+   "candidates": {
+    "line-regexp": 3
+   },
+   "gain_pairs": 1,
+   "evidence": [
+    {
+     "host": "macos-27.3",
+     "label": "line-regexp",
+     "forms": [
+      "-x",
+      "--line-regexp"
+     ],
+     "shared": "-x"
+    },
+    {
+     "host": "ubuntu-26.04",
+     "label": "line-regexp",
+     "forms": [
+      "-x",
+      "--line-regexp"
+     ],
+     "shared": "-x"
+    },
+    {
+     "host": "fedora-45",
+     "label": "line-regexp",
+     "forms": [
+      "-x",
+      "--line-regexp"
+     ],
+     "shared": "-x"
+    }
+   ]
+  },
+  {
+   "program": "gunzip",
+   "host": "alpine-3.24",
+   "short_label": "short-c",
+   "forms": [
+    "-c"
+   ],
+   "proposed_label": "stdout",
+   "agree": 3,
+   "n_peers": 3,
+   "unanimous": true,
+   "candidates": {
+    "stdout": 3
+   },
+   "gain_pairs": 1,
+   "evidence": [
+    {
+     "host": "macos-27.3",
+     "label": "stdout",
+     "forms": [
+      "-c",
+      "--stdout",
+      "--to-stdout"
+     ],
+     "shared": "-c"
+    },
+    {
+     "host": "ubuntu-26.04",
+     "label": "stdout",
+     "forms": [
+      "-c",
+      "--stdout"
+     ],
+     "shared": "-c"
+    },
+    {
+     "host": "fedora-45",
+     "label": "stdout",
+     "forms": [
+      "-c",
+      "--stdout"
+     ],
+     "shared": "-c"
+    }
+   ]
+  },
+  {
+   "program": "gunzip",
+   "host": "alpine-3.24",
+   "short_label": "short-f",
+   "forms": [
+    "-f"
+   ],
+   "proposed_label": "force",
+   "agree": 3,
+   "n_peers": 3,
+   "unanimous": true,
+   "candidates": {
+    "force": 3
+   },
+   "gain_pairs": 1,
+   "evidence": [
+    {
+     "host": "macos-27.3",
+     "label": "force",
+     "forms": [
+      "-f",
+      "--force"
+     ],
+     "shared": "-f"
+    },
+    {
+     "host": "ubuntu-26.04",
+     "label": "force",
+     "forms": [
+      "-f",
+      "--force"
+     ],
+     "shared": "-f"
+    },
+    {
+     "host": "fedora-45",
+     "label": "force",
+     "forms": [
+      "-f",
+      "--force"
+     ],
+     "shared": "-f"
+    }
+   ]
+  },
+  {
+   "program": "gunzip",
+   "host": "alpine-3.24",
+   "short_label": "short-k",
+   "forms": [
+    "-k"
+   ],
+   "proposed_label": "keep",
+   "agree": 3,
+   "n_peers": 3,
+   "unanimous": true,
+   "candidates": {
+    "keep": 3
+   },
+   "gain_pairs": 1,
+   "evidence": [
+    {
+     "host": "macos-27.3",
+     "label": "keep",
+     "forms": [
+      "-k",
+      "--keep"
+     ],
+     "shared": "-k"
+    },
+    {
+     "host": "ubuntu-26.04",
+     "label": "keep",
+     "forms": [
+      "-k",
+      "--keep"
+     ],
+     "shared": "-k"
+    },
+    {
+     "host": "fedora-45",
+     "label": "keep",
+     "forms": [
+      "-k",
+      "--keep"
+     ],
+     "shared": "-k"
+    }
+   ]
+  },
+  {
+   "program": "gunzip",
+   "host": "alpine-3.24",
+   "short_label": "short-t",
+   "forms": [
+    "-t"
+   ],
+   "proposed_label": "test",
+   "agree": 3,
+   "n_peers": 3,
+   "unanimous": true,
+   "candidates": {
+    "test": 3
+   },
+   "gain_pairs": 1,
+   "evidence": [
+    {
+     "host": "macos-27.3",
+     "label": "test",
+     "forms": [
+      "-t",
+      "--test"
+     ],
+     "shared": "-t"
+    },
+    {
+     "host": "ubuntu-26.04",
+     "label": "test",
+     "forms": [
+      "-t",
+      "--test"
+     ],
+     "shared": "-t"
+    },
+    {
+     "host": "fedora-45",
+     "label": "test",
+     "forms": [
+      "-t",
+      "--test"
+     ],
+     "shared": "-t"
+    }
+   ]
+  },
+  {
+   "program": "gzip",
+   "host": "alpine-3.24",
+   "short_label": "short-1",
+   "forms": [
+    "-1"
+   ],
+   "proposed_label": "fast",
+   "agree": 3,
+   "n_peers": 3,
+   "unanimous": true,
+   "candidates": {
+    "fast": 3
+   },
+   "gain_pairs": 1,
+   "evidence": [
+    {
+     "host": "macos-27.3",
+     "label": "fast",
+     "forms": [
+      "-1",
+      "--fast"
+     ],
+     "shared": "-1"
+    },
+    {
+     "host": "ubuntu-26.04",
+     "label": "fast",
+     "forms": [
+      "--fast",
+      "--best",
+      "-1",
+      "-9"
+     ],
+     "shared": "-1"
+    },
+    {
+     "host": "fedora-45",
+     "label": "fast",
+     "forms": [
+      "--fast",
+      "--best",
+      "-1",
+      "-9"
+     ],
+     "shared": "-1"
+    }
+   ]
+  }
+ ],
+ "rest_summary": {
+  "n": 615,
+  "example": [
+   {
+    "program": "gzip",
+    "host": "alpine-3.24",
+    "short_label": "short-c",
+    "proposed_label": "stdout"
+   },
+   {
+    "program": "gzip",
+    "host": "alpine-3.24",
+    "short_label": "short-d",
+    "proposed_label": "decompress"
+   },
+   {
+    "program": "gzip",
+    "host": "alpine-3.24",
+    "short_label": "short-f",
+    "proposed_label": "force"
+   },
+   {
+    "program": "gzip",
+    "host": "alpine-3.24",
+    "short_label": "short-k",
+    "proposed_label": "keep"
+   },
+   {
+    "program": "gzip",
+    "host": "alpine-3.24",
+    "short_label": "short-t",
+    "proposed_label": "test"
+   },
+   {
+    "program": "head",
+    "host": "alpine-3.24",
+    "short_label": "short-n",
+    "proposed_label": "lines"
+   },
+   {
+    "program": "md5sum",
+    "host": "alpine-3.24",
+    "short_label": "short-c",
+    "proposed_label": "check"
+   },
+   {
+    "program": "md5sum",
+    "host": "alpine-3.24",
+    "short_label": "short-w",
+    "proposed_label": "warn"
+   },
+   {
+    "program": "mktemp",
+    "host": "alpine-3.24",
+    "short_label": "short-d",
+    "proposed_label": "directory"
+   },
+   {
+    "program": "mktemp",
+    "host": "alpine-3.24",
+    "short_label": "short-q",
+    "proposed_label": "quiet"
+   }
+  ]
+ }
+}

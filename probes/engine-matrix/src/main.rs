@@ -22,7 +22,9 @@ use llama_cpp_2::sampling::LlamaSampler;
 use llama_cpp_2::token::LlamaToken;
 use serde_json::{json, Value};
 
-const DEFAULT_MODEL: &str =
+mod runtime;
+
+pub const DEFAULT_MODEL: &str =
     "/Users/mds/.hermes/cache/scratch/codex-research-R1/models/Qwen3.5-2B-Q4_K_M.gguf";
 
 fn arg(i: usize) -> String {
@@ -715,7 +717,12 @@ fn cmd_eval(
 }
 
 fn main() {
-    let cmd = env::args().nth(1).unwrap_or_else(|| "info".to_string());
+    let cmd0 = env::args().nth(1).unwrap_or_default();
+    if matches!(cmd0.as_str(), "runtime" | "grammacheck" | "tokcount") {
+        runtime::run();
+        return;
+    }
+    let cmd = cmd0;
     let model = {
         let m = arg(2);
         if m.is_empty() || m == "-" { DEFAULT_MODEL.to_string() } else { m }

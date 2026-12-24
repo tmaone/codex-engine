@@ -1,0 +1,168 @@
+{
+ "H_grammar": {
+  "status": "measured",
+  "compile_ms_median": 12.216,
+  "compile_ms_p90": 14.56,
+  "compile_ms_max": 16.15,
+  "first_mask_ms_median": 0.061,
+  "schema_bytes_median": 26714,
+  "branches_median": 64,
+  "grammar_illegal_emissions": 0,
+  "by_construction_checks": {
+   "checks": 92,
+   "passed": 83,
+   "failed": 9,
+   "failures": [
+    {
+     "id": "grammar_n0:S02:accept-gold",
+     "expect": true,
+     "got": false,
+     "err": "Parser Error: token \"cat\" doesn't satisfy the grammar; byte 'c' fails parse\n<state>\nTokens: \u27e6{\"\u2027program\u2027\":\u2027 \"\u2027cat\u27e7\n5 tokens, 13 bytes; grm_prefix: \"\"\nFlags:\nParser: {\n  \"compute_time_us\": 0,\n  \"rows\":"
+    },
+    {
+     "id": "grammar_n0:S07:accept-gold",
+     "expect": true,
+     "got": false,
+     "err": "Parser Error: token \"cat\" doesn't satisfy the grammar; byte 'c' fails parse\n<state>\nTokens: \u27e6{\"\u2027program\u2027\":\u2027 \"\u2027cat\u27e7\n5 tokens, 13 bytes; grm_prefix: \"\"\nFlags:\nParser: {\n  \"compute_time_us\": 0,\n  \"rows\":"
+    },
+    {
+     "id": "grammar_n0:O25:accept-gold",
+     "expect": true,
+     "got": false,
+     "err": "Parser Error: token \"grep\" doesn't satisfy the grammar; byte 'g' fails parse\n<state>\nTokens: \u27e6{\"\u2027program\u2027\":\u2027 \"\u2027grep\u27e7\n5 tokens, 13 bytes; grm_prefix: \"\"\nFlags:\nParser: {\n  \"compute_time_us\": 0,\n  \"rows"
+    },
+    {
+     "id": "grammar_n0:V20:accept-gold",
+     "expect": true,
+     "got": false,
+     "err": "Parser Error: token \"tar\" doesn't satisfy the grammar; byte 'a' fails parse\n<state>\nTokens: \u27e6{\"\u2027program\u2027\":\u2027 \"\u2027tar\u27e7\n5 tokens, 13 bytes; grm_prefix: \"\"\nFlags:\nParser: {\n  \"compute_time_us\": 0,\n  \"rows\":"
+    },
+    {
+     "id": "grammar_n0:M01:accept-gold",
+     "expect": true,
+     "got": false,
+     "err": "Parser Error: token \"sort\" doesn't satisfy the grammar; byte 'o' fails parse\n<state>\nTokens: \u27e6{\"\u2027program\u2027\":\u2027 \"\u2027sort\u27e7\n5 tokens, 13 bytes; grm_prefix: \"\"\nFlags:\nParser: {\n  \"compute_time_us\": 0,\n  \"rows"
+    },
+    {
+     "id": "grammar_n0:M03:accept-gold",
+     "expect": true,
+     "got": false,
+     "err": "Parser Error: token \"grep\" doesn't satisfy the grammar; byte 'g' fails parse\n<state>\nTokens: \u27e6{\"\u2027program\u2027\":\u2027 \"\u2027grep\u27e7\n5 tokens, 13 bytes; grm_prefix: \"\"\nFlags:\nParser: {\n  \"compute_time_us\": 0,\n  \"rows"
+    },
+    {
+     "id": "grammar_n0:M06:accept-gold",
+     "expect": true,
+     "got": false,
+     "err": "Parser Error: token \"grep\" doesn't satisfy the grammar; byte 'g' fails parse\n<state>\nTokens: \u27e6{\"\u2027program\u2027\":\u2027 \"\u2027grep\u27e7\n5 tokens, 13 bytes; grm_prefix: \"\"\nFlags:\nParser: {\n  \"compute_time_us\": 0,\n  \"rows"
+    },
+    {
+     "id": "grammar_n3:M03:accept-gold",
+     "expect": true,
+     "got": false,
+     "err": "Parser Error: token \"grep\" doesn't satisfy the grammar; byte 'g' fails parse\n<state>\nTokens: \u27e6{\"\u2027program\u2027\":\u2027 \"\u2027grep\u27e7\n5 tokens, 13 bytes; grm_prefix: \"\"\nFlags:\nParser: {\n  \"compute_time_us\": 0,\n  \"rows"
+    },
+    {
+     "id": "grammar_n3:M06:accept-gold",
+     "expect": true,
+     "got": false,
+     "err": "Parser Error: token \"grep\" doesn't satisfy the grammar; byte 'g' fails parse\n<state>\nTokens: \u27e6{\"\u2027program\u2027\":\u2027 \"\u2027grep\u27e7\n5 tokens, 13 bytes; grm_prefix: \"\"\nFlags:\nParser: {\n  \"compute_time_us\": 0,\n  \"rows"
+    }
+   ],
+   "by_kind": {
+    "accept-gold": {
+     "n": 62,
+     "passed": 53
+    },
+    "reject-missing-label": {
+     "n": 13,
+     "passed": 13
+    },
+    "accept-error": {
+     "n": 17,
+     "passed": 17
+    }
+   },
+   "gold_accept_by_candidate_hit": {
+    "in_candidates": {
+     "n": 53,
+     "passed": 53
+    },
+    "retrieval_miss": {
+     "n": 9,
+     "passed": 0
+    }
+   }
+  }
+ },
+ "H_history": {
+  "status": "measured (gold prior turns in prompt, N=0 vs N=3)",
+  "comparison": {
+   "grammar_n0": {
+    "n": 8,
+    "e2e": 4,
+    "program_correct": 4,
+    "operation_correct": 5,
+    "stale_copy": 0,
+    "unavailable_emitted": 0
+   },
+   "json_n0": {
+    "n": 8,
+    "e2e": 3,
+    "program_correct": 4,
+    "operation_correct": 5,
+    "stale_copy": 0,
+    "unavailable_emitted": 0
+   },
+   "grammar_n3": {
+    "n": 8,
+    "e2e": 5,
+    "program_correct": 6,
+    "operation_correct": 5,
+    "stale_copy": 1,
+    "unavailable_emitted": 0
+   },
+   "json_n3": {
+    "n": 8,
+    "e2e": 5,
+    "program_correct": 7,
+    "operation_correct": 5,
+    "stale_copy": 1,
+    "unavailable_emitted": 0
+   }
+  }
+ },
+ "H_spec": {
+  "status": "degraded - engine has no prompt-lookup/draft API (llama-cpp-2 0.1.161 exposes only same-model MTP, which needs an MTP draft head absent from the 2B Q4_K_M GGUF); measured offline prompt-lookup headroom instead",
+  "lookup_headroom_grammar_n0": {
+   "generated_tokens": 2655,
+   "lookup_covered_tokens": 494,
+   "lookup_covered_share": 0.186,
+   "max_match": 8
+  }
+ },
+ "H_tok": {
+  "status": "measured",
+  "note": "token counts with the 2B tokenizer (llama.cpp vocab), grammar_n0 runs, n=71",
+  "emitted_json_tokens": {
+   "median": 37,
+   "sum": 2598
+  },
+  "argv_fragment_tokens": {
+   "median": 2,
+   "sum": 143
+  },
+  "operation_label_tokens": {
+   "median": 2,
+   "sum": 130
+  },
+  "program_tokens": {
+   "median": 1,
+   "sum": 79
+  },
+  "all_forms_string_tokens": {
+   "median": 3,
+   "sum": 196
+  },
+  "json_envelope_over_fragment_ratio": 17.17
+ }
+}

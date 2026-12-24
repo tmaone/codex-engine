@@ -1,0 +1,167 @@
+{
+ "evalset": {
+  "n_cases": 71,
+  "n_intents_single_turn": 63,
+  "n_history": 8,
+  "answerable_f1": 54,
+  "blocked_f1": 13,
+  "blocked_gap_short_form": 11,
+  "blocked_host_unsupported": 2,
+  "refuse": 4,
+  "answerable_f1_rate": 0.761,
+  "answerable_with_short_label_map": 65,
+  "answerable_with_short_label_map_rate": 0.915,
+  "blocked_by_host": {
+   "alpine-3.24": 6,
+   "macos-27.3": 7
+  },
+  "cases_blocked_by_gap": [
+   {
+    "id": "H03",
+    "host": "alpine-3.24",
+    "program": "sort",
+    "operation": "general-numeric-sort",
+    "host_short_label": "short-g",
+    "shared_form": "-g"
+   },
+   {
+    "id": "H04",
+    "host": "macos-27.3",
+    "program": "ls",
+    "operation": "all",
+    "host_short_label": "short-a-2",
+    "shared_form": "-a"
+   },
+   {
+    "id": "H05",
+    "host": "macos-27.3",
+    "program": "tar",
+    "operation": "create",
+    "host_short_label": "short-c",
+    "shared_form": "-c"
+   },
+   {
+    "id": "H06",
+    "host": "macos-27.3",
+    "program": "wc",
+    "operation": "lines",
+    "host_short_label": "short-l-2",
+    "shared_form": "-l"
+   },
+   {
+    "id": "H07",
+    "host": "alpine-3.24",
+    "program": "sort",
+    "operation": "reverse-order",
+    "host_short_label": "short-r",
+    "shared_form": "-r"
+   },
+   {
+    "id": "H08",
+    "host": "alpine-3.24",
+    "program": "grep",
+    "operation": "invert-match",
+    "host_short_label": "short-v",
+    "shared_form": "-v"
+   },
+   {
+    "id": "H09",
+    "host": "macos-27.3",
+    "program": "cp",
+    "operation": "recursive",
+    "host_short_label": "short-r",
+    "shared_form": "-R"
+   },
+   {
+    "id": "H10",
+    "host": "alpine-3.24",
+    "program": "tail",
+    "operation": "lines",
+    "host_short_label": "short-n",
+    "shared_form": "-n"
+   },
+   {
+    "id": "H11",
+    "host": "alpine-3.24",
+    "program": "grep",
+    "operation": "line-number",
+    "host_short_label": "short-n",
+    "shared_form": "-n"
+   },
+   {
+    "id": "H12",
+    "host": "macos-27.3",
+    "program": "ls",
+    "operation": "recursive",
+    "host_short_label": "short-r",
+    "shared_form": "-R"
+   },
+   {
+    "id": "H13",
+    "host": "macos-27.3",
+    "program": "wc",
+    "operation": "words",
+    "host_short_label": "short-w",
+    "shared_form": "-w"
+   }
+  ],
+  "cases_blocked_real": [
+   {
+    "id": "H01",
+    "host": "alpine-3.24",
+    "program": "tar",
+    "operation": "zstd"
+   },
+   {
+    "id": "H02",
+    "host": "macos-27.3",
+    "program": "grep",
+    "operation": "perl-regexp"
+   }
+  ]
+ },
+ "graph": {
+  "option_nodes": 4900,
+  "short_placeholder_nodes": 1630,
+  "short_placeholder_share": 0.333,
+  "operations_total": 1758,
+  "operations_named_short_placeholder": 442,
+  "resolves_to_edges_on_short_placeholder_options": 1061,
+  "f1_resolved_pairs_recomputed": 4068,
+  "f1_gap_pairs": 2964,
+  "gap_pairs_reachable_by_short_form": 628,
+  "gap_pairs_no_short_evidence": 2336,
+  "gap_by_host": {
+   "macos": {
+    "reachable_short_form": 283,
+    "no_short_evidence": 723
+   },
+   "ubuntu": {
+    "no_short_evidence": 244,
+    "reachable_short_form": 4
+   },
+   "alpine": {
+    "no_short_evidence": 1156,
+    "reachable_short_form": 331
+   },
+   "fedora": {
+    "no_short_evidence": 213,
+    "reachable_short_form": 10
+   }
+  },
+  "proposals_total": 665,
+  "proposals_unanimous": 653,
+  "proposals_conflicting": 12,
+  "pairs_resolved_real_before": 3007,
+  "pairs_resolved_placeholder_before": 1061,
+  "pairs_resolved_real_after_all": 3681,
+  "pairs_resolved_placeholder_after_all": 653,
+  "pairs_resolved_real_after_unanimous": 3668,
+  "pairs_resolved_placeholder_after_unanimous": 655,
+  "real_pairs_gained_all": 674,
+  "real_pairs_gained_unanimous": 661,
+  "placeholders_removed_all": 408
+ },
+ "top50_gain_pairs": 50,
+ "rule": "same-short-form: a short-only option on host H is mapped to label L when another host's option for the same program carries L and a long form, and both carry the same short form; unanimous = all peers agree on L"
+}

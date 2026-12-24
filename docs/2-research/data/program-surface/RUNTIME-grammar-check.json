@@ -1,7 +1,7 @@
 {
  "checks": 92,
- "passed": 82,
- "failed": 10,
+ "passed": 83,
+ "failed": 9,
  "failures": [
   {
    "id": "grammar_n0:S02:accept-gold",
@@ -20,12 +20,6 @@
    "expect": true,
    "got": false,
    "err": "Parser Error: token \"grep\" doesn't satisfy the grammar; byte 'g' fails parse\n<state>\nTokens: \u27e6{\"\u2027program\u2027\":\u2027 \"\u2027grep\u27e7\n5 tokens, 13 bytes; grm_prefix: \"\"\nFlags:\nParser: {\n  \"compute_time_us\": 0,\n  \"rows"
-  },
-  {
-   "id": "grammar_n0:V01:accept-gold",
-   "expect": true,
-   "got": false,
-   "err": "Parser Error: token \"\\\",\" doesn't satisfy the grammar; byte ',' fails parse\n<state>\nTokens: \u27e6{\"\u2027program\u2027\":\u2027 \"\u2027head\u2027\",\u2027 \"\u2027operation\u2027\":\u2027 \"\u2027lines\u2027\",\u2027 \"\u2027args\u2027\":\u2027 {\"\u2027value\u2027\":\u2027 \"\u20272\u20270\u2027\",\u27e7\n22 tokens, 63 bytes"
   },
   {
    "id": "grammar_n0:V20:accept-gold",
@@ -67,7 +61,7 @@
  "by_kind": {
   "accept-gold": {
    "n": 62,
-   "passed": 52
+   "passed": 53
   },
   "reject-missing-label": {
    "n": 13,
@@ -76,6 +70,16 @@
   "accept-error": {
    "n": 17,
    "passed": 17
+  }
+ },
+ "gold_accept_by_candidate_hit": {
+  "in_candidates": {
+   "n": 53,
+   "passed": 53
+  },
+  "retrieval_miss": {
+   "n": 9,
+   "passed": 0
   }
  }
 }
