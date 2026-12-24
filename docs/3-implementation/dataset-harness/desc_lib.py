@@ -43,7 +43,8 @@ def read_text(p):
         except Exception:
             return ""
     t = b.decode("utf-8", "replace")
-    return re.sub(r"(.)\x08\1", r"\1", t)
+    t = re.sub(r"(.)\x08\1", r"\1", t)      # bold overstrike X\bX
+    return re.sub(r".\x08", "", t)          # underline overstrike _\bX -> X
 
 
 def render_roff(t):
@@ -77,6 +78,10 @@ def n_words(t):
 
 
 HEAD_RE = re.compile(r"^(?:\(?[A-Z0-9][A-Z0-9 ,/&()'’.\-]*\)?)$")
+KNOWN = set("""NAME SYNOPSIS SYNOPSYS DESCRIPTION OPTIONS OPTION ENVIRONMENT FILES NOTES EXAMPLE EXAMPLES
+OPERANDS COMMANDS ARGUMENTS DIAGNOSTICS HISTORY AUTHORS AUTHOR COPYRIGHT LICENSE BUGS ACKNOWLEDGEMENTS
+ACKNOWLEDGMENTS REFERENCES STANDARDS AVAILABILITY COLOPHON SECURITY OUTPUT""".split()) | {
+    "EXIT STATUS", "SEE ALSO", "RETURN VALUE", "REPORTING BUGS"}
 
 
 def norm_ws(s):
@@ -114,11 +119,15 @@ def split_sections(text):
         s = l.strip()
         if not s or l[:1].isspace() or len(s) < 3 or len(s) > 40:
             continue
+        up = norm_ws(s).upper()
+        if up in KNOWN:
+            heads.append((i, up))
+            continue
         if not HEAD_RE.match(s):
             continue
         if not re.search(r"[A-Z]", s):
             continue
-        heads.append((i, norm_ws(s)))
+        heads.append((i, up))
     out = []
     for k, (i, name) in enumerate(heads):
         start = offs[i] + len(lines[i]) + 1
@@ -202,7 +211,7 @@ def sentence_spans(text):
             start += 1
     seg = text[start:].strip()
     if seg:
-        s0 = start + len(text[start:].lstrip())
+        s0 = start + (len(text[start:]) - len(text[start:].lstrip()))
         spans.append((s0, n))
     return spans
 

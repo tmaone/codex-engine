@@ -593,6 +593,14 @@ graph's semantic-query precision — these are the items the pending hooks exist
   canonical cross-family card derived **per (name, implementation class)** as an overlay.
 - **Q11** — `auto-accepted` for deterministic fields + human review for synth / low-confidence.
 
+**D170 — resolution is host-transparent.** A logical call (`sort` with `label: general-numeric-sort`,
+`reverse`, …) names the *behaviour*; the resolver binds it, per installed host, to that host's card
+(name + implementation class + per-family presence) and renders the host's spelling, attachment and
+value form; where the host lacks the behaviour the resolution is an explicit host-specific error,
+never a silent substitution. The canonical overlay is the vocabulary (behaviour id, label),
+the per-host card is the binding. Graph shape: `operation` nodes (canonical) —`resolves_to`→
+per-host `option` nodes.
+
 ## 8. Files produced
 
 - `docs/3-implementation/schemas/program-card.schema.json` — JSON Schema 2020-12, v1.0; all fields
