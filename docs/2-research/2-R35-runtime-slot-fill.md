@@ -18,8 +18,8 @@ it; on the answerable subset **70.4 % vs 53.7 %**, and the whole grammar-vs-JSON
 selection is already 88.5 % (23/26) in both modes — the 2B can pick a label; it cannot keep a JSON
 contract without a mask. **The grammar costs 12.2 ms to compile per turn (median; p90 14.6 ms, max
 16.2 ms; 64 branches, 26.7 KB schema) and 0.06 ms for the first mask** — 0.23 % of the 5.3 s turn, but
-18× the fixed 0.64 KB / 0.68 ms 50-card schema of 2-R33 because it enumerates (program, operation)
-pairs with per-operation argument typing. **Nothing else in the turn is cheap**: retrieval is
+18× the 7.2 KB / 0.68 ms 50-card schema of 2-R33 because it enumerates (program, operation) pairs with
+per-operation argument typing. **Nothing else in the turn is cheap**: retrieval is
 3.8 ms, prefill is **3.22 s** for a median 1,959-token prompt (60 % of latency) and generation 1.83 s
 for 37 tokens. **The by-construction property holds: 0 illegal operations emitted in 71 grammar turns
 and 13/13 unavailable-label rejections, 17/17 error-branch acceptances; the grammar is exactly as
@@ -203,7 +203,7 @@ placeholder label whose short form equals the peer host's flag, so the rendered 
 | | n | share |
 |---|---:|---:|
 | intents answerable with the F1 label map | 54/71 | 76.1 % |
-| blocked by `short-<letter>` placeholder (`gap_short_form`) | 11/71 | 15.5 % (macOS 7, alpine 6) |
+| blocked by `short-<letter>` placeholder (`gap_short_form`) | 11/71 | 15.5 % (macOS 6, alpine 5) |
 | blocked by a real implementation gap (`host_unsupported`) | 2/71 | 2.8 % (`tar --zstd` alpine, `grep -P` macOS) |
 | ambiguous / refuse by design | 4/71 | 5.6 % |
 | **answerable with a short-label map applied** | **65/71** | **91.5 %** (+11 cases) |
@@ -256,7 +256,7 @@ the top 50 are in `RUNTIME-label-proposals.json` with forms, evidence and gain.
 | **H-grammar** | done | per-turn schema compiled from the retrieved candidates' host-valid operations; compile 12.2 ms median (p90 14.6, max 16.2), first mask 0.06 ms, 0 illegal operations in 71 turns, 13/13 + 17/17 + 53/53 by-construction checks; edges: candidate-set completeness, property order, n_predict cap (1 truncation at 96) |
 | **H-history** | done (gold prior turns) | N=0 → N=3 on 8 follow-ups: e2e 4 → 5 (grammar) / 3 → 5 (JSON), program 4 → 6 / 4 → 7, **1 stale-copy**; live-generated prior turns (model's own wrong history) not measured |
 | **H-spec** | degraded | llama-cpp-2 0.1.161 exposes only same-model MTP speculative decoding (needs an MTP draft head; the 2B Q4_K_M GGUF has none) and no prompt-lookup/draft API, so no speedup was measured. Offline prompt-lookup headroom instead: **494 of 2,655 generated tokens (18.6 %) are ≥3-gram copies from the prompt** (max match 8) — an upper bound of ~1.23× fewer decode steps for a lookup drafter |
-| **H-tok** | done | emitted JSON **37 tokens** median vs argv fragment **2** tokens, operation label 2, program 1, all forms 3 → the JSON envelope is **17×** the flag it carries; at 33 tok/s the envelope is ~1.1 s of the 1.83 s generation, the flag itself ~60 ms |
+| **H-tok** | done | emitted JSON **37 tokens** median vs argv fragment **2** tokens, operation label 2, program 1, all forms 3 → the JSON envelope is **≈18×** the flag it carries (2,598 vs 143 tokens over 71 turns); at 33 tok/s the envelope is ~1.1 s of the 1.83 s generation, the flag itself ~60 ms |
 
 ## 7. Limits
 
