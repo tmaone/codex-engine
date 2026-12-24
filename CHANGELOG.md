@@ -4,6 +4,25 @@ All notable changes to the specification and the repository are recorded here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions are *specification*
 iterations; the software version starts at M0.
 
+## [3.4] — 2026-12-23 — the language blueprint (round 20, R-LANG-1…9)
+
+- **`docs/1-specification/codex-engine-spec-v3.4.md`** — Edition 3.4:
+  - **§8.9** methods and multiple dispatch (generic verbs, `@methods` rows, kind lattice, Julia
+    specificity, ambiguity → pick, `E_NO_SUCH_METHOD`);
+  - **§8.10** namespace elevation (prelude · contextual · capability; precedence, shadowing,
+    `lang.prelude`);
+  - **§8.11** canonical `Query<T>` and the convergence table (`'*.md'`, `files("md")`,
+    `files.contain`, regex, `type == …`);
+  - **§8.12** environment overlays (the `node` plane, `ENV=val`, `[ENV=val]`, projections,
+    `job[…]`, `pkg[…]`, `@env`);
+  - **§8.13** graph-mounted functions and `Builder`;
+  - **§8.14** units, vector operations, the hard boundary;
+  - §8.2 grammar (`mount_path`, `lambda`, `brackets`, `env_overlay`, `cmd_stmt`, `glob_lit`),
+    §8.4 rule 6, §8.5 pointer, §8.6 `@methods`, §10.1 `node` plane, §11.3, §13.2, §14.3–14.5,
+    §16.2 phases, §27.6, §29.1 four passes;
+  - **Annex S** — grammar delta, alias table, worked examples A–E.
+  - R264–R285, D172–D181, Q95–Q97; `review-round-20.md`; plan `review-round-20-plan.md`.
+
 ## [3.3] — 2026-12-23 — the 150-program measurement (round 19)
 
 - **P2 `role+task` is the standard preamble**: 2B 100 % valid / 0 % truncated / 84.9 % long recall / 99.4 % dash / 10.2 % invented; role-only is harmful; the system sentence is dropped (D159).

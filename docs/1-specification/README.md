@@ -105,3 +105,7 @@ The spec is written so that comments attach to IDs. The most useful feedback:
 
 Every review round is answered with a fan-out research pass and independent verification — not
 on request. It is the default, and it is why each round has an annex.
+
+## v3.4 — round 20 (the language)
+
+`codex-engine-spec-v3.4.md` — Edition 3.4: §8.9–§8.14 and Annex S (methods and dispatch, namespace elevation, Query IR, env overlays, mounted functions, units/broadcast), R264–R285, D172–D181, Q95–Q97; see `01-analysis/review-round-20-plan.md` and `review-round-20.md`.

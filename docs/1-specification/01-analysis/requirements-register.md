@@ -718,3 +718,51 @@ D1, D3, D4, D6, D7, D8, D10, D11, D12, D14, D15, D16, D17, D18, D19, D20: status
 | NFR76 | The no-LLM path yields a usable partial spec; the LLM only raises coverage | new |
 | NFR77 | Harvested record per program stays small (a few KB) | new |
 | NFR78 | No harvest step needs the network | new |
+
+---
+
+## Added in v3.4 (round 20 — the language blueprint, R-LANG-1…9)
+
+| R264 [P0] | Call-style invariance: `copy(a, b)`, `a |> copy(b)` and statement-start `copy a b` parse to one `CallExpr` (§8.2, §8.4 rule 6) | R-LANG-5 |
+| R265 [P0] | Type-directed completion: the expected type at an argument position is the union of the active methods' parameter kinds; `Method(argpos)` slot kind (§8.6, §14.3, §14.5) | R-LANG-1 |
+| R266 [P0] | Generic verbs carry `@methods`: signature → backend → undo class → unit → cost → returns; `@switches` is the one-row case (§8.6, §8.9) | R-LANG-2 |
+| R267 [P0] | Dispatch: arity, applicability over the kind lattice, Julia-style specificity; ambiguity → unbound/popup/`alternatives[]`; never first-defined; `E_NO_SUCH_METHOD`; method id recorded on the node (§8.9) | R-LANG-2 |
+| R268 [P0] | Namespace elevation: explicit path → prelude → contextual (listed, not guessed) → capability lookup; resolution records the tier; `E_NO_SUCH_VERB` with nearest three (§8.10) | R-LANG-3 |
+| R269 [P1] | Shadowing: a mounted method may shadow a prelude verb after one confirmation, recorded in `lang.shadowing`; prelude is read-only (`lang.prelude`) (§8.10) | D-4 |
+| R270 [P0] | One canonical `Query<T>{root, predicates[], projection, …}`; all selector spellings converge to it and are tested identical (§8.11) | R-LANG-4, R-LANG-7 |
+| R271 [P0] | Single-quoted `'…'` is a glob/selector literal; double-quoted `"…"` is a `Str`, a selector only in selector position (§8.11) | D-3 |
+| R272 [P1] | A `Query` is the value a selector slot holds; time phrases are made absolute and echoed in the dry-run (§8.11) | R-LANG-4 |
+| R273 [P0] | Environment overlays: a `node` plane between `session` and `program`, immutable for its node, inherited by its sub-DAG only; `ENV=val` args, `[ENV=val]`, `[ENV]`, `@env(…)` (§8.12, §10.1) | R-LANG-6 |
+| R274 [P0] | An uppercase binding is an env binding only where the callable has an env card; validated against the card; secrets become handles; txn records names (§8.12) | D-6 |
+| R275 [P1] | `job[…].dispatch` projects only the listed variables; `pkg[VAR]` offers the effective value; `pkg[TMPDIR=…]` requires a dir (§8.12) | D-7 |
+| R276 [P1] | `fn files.markdowns(…)` defines `fn.files.markdowns` and overlays it on the path; `export fn` → `~/.config/codex/fn/files/markdowns.codex`; built-ins never edited (§8.13) | R-LANG-8 |
+| R277 [P1] | Mounted functions carry no ambient authority; unannotated params are `Any` (untyped in completion); recursion bounded (§8.13) | R-LANG-8 |
+| R278 [P1] | `Builder` value for fluent chains: member-first `.segment`, immutable, no open handle, not serialisable (§8.13) | D-8 |
+| R279 [P1] | Units: decimal and binary size units, duration units, `Percent`; dimensional arithmetic table; cross-dimension `E_TYPE` (§8.14) | R-LANG-9 |
+| R280 [P1] | Vector operations: scalar broadcast over `List`/column, pairwise equal lengths, aggregates; `E_SHAPE` on mismatch; no rank > 2 (§8.14) | R-LANG-9 |
+| R281 [P1] | Hard boundary restated: no classes/inheritance/operator overloading/FFI/sockets/dynamic import/ambient I/O; budgets apply (§8.8, §8.14) | R-LANG-9 |
+| R282 [P1] | `job(callable, [env], …)` constructor and `.dispatch()` returning a job handle; `jobs.*` stays the read side (§8.12) | D-7 |
+| R283 [P1] | Alias constructors as data (`lang.aliases`): `files`, `list`, `data`, `process.env`, `pkg`, `job`; existing domain paths unchanged (§8.10, Annex S.2) | D-1 |
+| R284 [P1] | Lambda expressions `x => expr` / `(a, b) => expr` in expressions (§8.2) | D-5 |
+| R285 [P1] | `~` action names are a closed set (`verify`, `on_fail`, `dry_run`, `undo`); an unknown name is a parse error (§8.2, §16.3) | D-5 |
+
+### Decisions D172–D181
+
+| ID | Decision | Status |
+|---|---|---|
+| D172 | namespace elevation order; tier recorded | agreed |
+| D173 | Julia specificity; no first-defined tie-break; ambiguity detected at definition | agreed |
+| D174 | aliases as data, never a rename | agreed |
+| D175 | lambdas as expressions | agreed |
+| D176 | `node` plane; overlay immutable for its node | agreed |
+| D177 | `'…'` glob literal; `"…"` string | agreed |
+| D178 | builders narrow and immutable | agreed |
+| D179 | `job(…)` constructor + `.dispatch()` | agreed |
+| D180 | Skeleton / Resolved / Anchored phases | agreed |
+| D181 | four-pass lowering in `codex-lang` | agreed |
+
+### Open questions Q95–Q97
+
+| Q95 | Should `files("md")` sniff content types eagerly, or only when the extension is inconclusive? | open | content sniffing has a cost on large directories |
+| Q96 | Is contextual elevation triggered by the session focus, by the argument kinds, or both? | both, with focus first (listed) | a wrong guess shows a verb that is not relevant |
+| Q97 | Is a shadowing confirmation per session or persisted per user? | persisted per user in `lang.shadowing` | re-asking each session is friction; persisting may surprise |
