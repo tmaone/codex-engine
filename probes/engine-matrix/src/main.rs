@@ -614,6 +614,43 @@ fn cmd_eval(
     #[cfg(not(feature = "llg"))]
     let (tok_env_ms, factory): (f64, Option<()>) = (0.0, None);
 
+    // Step M (2-R36): model screen knobs. Default keeps the incumbent 2B/Qwen path byte-identical.
+    //   SCREEN_TAG  model tag written into each record (default "2B")
+    //   SCREEN_TMPL "qwen" (default: incumbent ChatML + no-think prefix) | "auto" (the GGUF's own
+    //               chat template, system+user+assistant, add_special=false) | any llama.cpp
+    //               template name (e.g. "chatml", "llama3") used as a fallback when the GGUF
+    //               carries no template.
+    let tag = env::var("SCREEN_TAG").unwrap_or_else(|_| "2B".to_string());
+    let tmpl_mode = env::var("SCREEN_TMPL").unwrap_or_else(|_| "qwen".to_string());
+    let auto_tmpl: Option<llama_cpp_2::model::LlamaChatTemplate> = if tmpl_mode == "qwen" {
+        None
+    } else {
+        // SCREEN_THINK_OFF=1 (Step M): reasoning-by-default models (granite-4.2, nemotron-3) get
+        // their own template with `enable_thinking=false` prepended — the JSON mask forbids a
+        //  block, so a thinking prompt is not a fair configuration for them.
+        let think_off = env::var("SCREEN_THINK_OFF").ok().as_deref() == Some("1");
+        let t = match l.model.chat_template(None) {
+            Ok(t) if !think_off => t,
+            Ok(_) | Err(_) => {
+                let src = if think_off {
+                    l.model.meta_val_str("tokenizer.chat_template").unwrap_or_default()
+                } else {
+                    String::new()
+                };
+                let src2 = if src.is_empty() {
+                    let fb = if tmpl_mode == "auto" { "chatml" } else { tmpl_mode.as_str() };
+                    eprintln!("[screen] model has no chat template; using named template '{fb}'");
+                    fb.to_string()
+                } else {
+                    format!("{{% set enable_thinking = false %}}{src}")
+                };
+                llama_cpp_2::model::LlamaChatTemplate::new(&src2).expect("chat template")
+            }
+        };
+        Some(t)
+    };
+    eprintln!("[screen] tag={tag} tmpl={tmpl_mode}");
+
     let mut fout = OpenOptions::new().create(true).append(true).open(out_path).expect("out open");
     for row in &rows {
         let id = row["id"].as_str().unwrap_or("");
@@ -624,12 +661,34 @@ fn cmd_eval(
         let window: String = full.chars().take(12000).collect();
         let program = row["program"].as_str().unwrap_or("");
         let user = format!("Program: {}\n\n{}", program, window);
-        let prompt = format!(
-            "<|im_start|>system\n{}<|im_end|>\n<|im_start|>user\n{}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
-            preamble, user
-        );
-        let tokens = l.model.vocab().tokenize(prompt.as_bytes(), true, true);
+        let prompt = match &auto_tmpl {
+            None => format!(
+                "<|im_start|>system\n{}<|im_end|>\n<|im_start|>user\n{}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+                preamble, user
+            ),
+            Some(t) => {
+                let msgs = [
+                    llama_cpp_2::model::LlamaChatMessage::new("system".into(), preamble.to_string())
+                        .expect("msg"),
+                    llama_cpp_2::model::LlamaChatMessage::new("user".into(), user.clone())
+                        .expect("msg"),
+                ];
+                l.model
+                    .apply_chat_template(t, &msgs, true)
+                    .unwrap_or_else(|e| panic!("apply_chat_template failed: {e}"))
+            }
+        };
+        let tokens = if auto_tmpl.is_some() {
+            l.model.vocab().tokenize(prompt.as_bytes(), false, true)
+        } else {
+            l.model.vocab().tokenize(prompt.as_bytes(), true, true)
+        };
         let n_prompt = tokens.len();
+        if env::var("SCREEN_DEBUG").ok().as_deref() == Some("1") && id == "man-00" {
+            let head: String = prompt.chars().take(260).collect();
+            let tail: String = prompt.chars().rev().take(160).collect::<String>().chars().rev().collect();
+            eprintln!("[prompt-head] {head:?}\n[prompt-tail] {tail:?}");
+        }
         let n_predict = 3500usize;
         let mut ctx = new_ctx(&l, 8192, 4);
         let t_decode_prompt = Instant::now();
@@ -683,7 +742,8 @@ fn cmd_eval(
             "kind": row["kind"],
             "family": row["family"],
             "program": program,
-            "model": "2B",
+            "model": tag,
+            "template": tmpl_mode,
             "engine": if mode == "llg" { "llguidance" } else { mode },
             "mode": mode,
             "level": "P2",
