@@ -10416,3 +10416,13 @@ move(files("*.tmp", age > 7d), ~/trash_staging)
 `proc_rss / total_mem` is a `Size / Size → Float`; `* 100%` yields a `Percent`; `now() - f.mtime`
 is a `Duration` compared with `14d`; the move's dotted chain carries two `~` actions that lower to
 the node's `postcondition` and `on_fail` fields (§16.3) — not to a string.
+
+**D188 — the engine build is broad by default; every knob is measured, not assumed** (owner,
+2026-12-24, round 21). The pinned `llama-cpp-2` build enables the useful surface rather than the
+minimal set: `metal`, `common`, `llguidance`, `sampler`, `openmp`,
+`dynamic-backends` (one binary across hosts), with `vulkan`/`mkl`/`opencl` only where a host
+needs them; and the runtime knobs are swept and recorded: flash attention, KV quantisation
+(`type_k`/`type_v`), KV/prefix reuse across turns, `n_batch`/`n_ubatch`, threads, mmap/mlock.
+A knob that degrades quality or latency on our 150-doc set is disabled with the number recorded.
+The **runtime adapter** (intent→slot, permission-boundary negatives, hard negatives — `H-neg`) is
+trialled before v0.1: it was never tested (the closed `E-adapter` covered extraction only).
