@@ -1,0 +1,257 @@
+{
+ "meta": {
+  "report": "2-R28 section 4",
+  "sample": "30 random (program, token) pairs from the 1,731 undocumented candidates, seed 42, macOS host",
+  "n": 30,
+  "true": 27,
+  "false": 3,
+  "true_rate": 0.9,
+  "false_modes": [
+   "foreign-tool invocation 1",
+   "embedded-resource junk 1",
+   "regex truncation at upper case 1"
+  ]
+ },
+ "rows": [
+  {
+   "n": 0,
+   "program": "sqlite3",
+   "token": "--no-rowids",
+   "verdict": "true",
+   "reason": "embedded help text: sqlite3 shell sub-command option ('--no-rowids  Do not attempt to recover rowid values')",
+   "context": "--no-rowids              Do not attempt to recover rowid values"
+  },
+  {
+   "n": 1,
+   "program": "curl",
+   "token": "--tls-earlydata",
+   "verdict": "true",
+   "reason": "option-name string in the getopt table (lone string, no adjacent description)",
+   "context": "--tls-earlydata"
+  },
+  {
+   "n": 2,
+   "program": "asr",
+   "token": "--retestsize",
+   "verdict": "true",
+   "reason": "usage string: [--retestsize <size>]",
+   "context": "[--retestsize <size>] [--recoverysize <size>]"
+  },
+  {
+   "n": 3,
+   "program": "tkpp",
+   "token": "--perlfile",
+   "verdict": "true",
+   "reason": "Perl option hash entry ('--perlfile' => {)",
+   "context": "'--perlfile' => {"
+  },
+  {
+   "n": 4,
+   "program": "jlink",
+   "token": "--failfast",
+   "verdict": "true",
+   "reason": "usage string: [-F/--failfast]",
+   "context": "[-F/--failfast]                  Fail when filters return no JVMs, do not continue with default."
+  },
+  {
+   "n": 5,
+   "program": "javaws",
+   "token": "--exec",
+   "verdict": "true",
+   "reason": "usage string: [   --exec      <command> ...]",
+   "context": "[   --exec      <command> ...]   Execute the $JAVA_HOME/bin/<command> with the remaining arguments."
+  },
+  {
+   "n": 6,
+   "program": "init_data_protection",
+   "token": "--wait",
+   "verdict": "true",
+   "reason": "usage string: --wait <file>  Pause for kernel driver to load",
+   "context": "--wait <file>            Pause for kernel driver to load before failing"
+  },
+  {
+   "n": 7,
+   "program": "errinfo",
+   "token": "--sdk",
+   "verdict": "false",
+   "reason": "foreign tool: 'xcrun --sdk macosx --show-sdk-path' inside the script's error path",
+   "context": "$sdk_path = `xcrun --sdk macosx --show-sdk-path` or die \"ERROR: trying to find the MacOSX SDK path: $?\\n\";"
+  },
+  {
+   "n": 8,
+   "program": "tkpp",
+   "token": "--lib",
+   "verdict": "true",
+   "reason": "Perl option hash entry ('--lib' => {)",
+   "context": "'--lib'  => { -comment => 'Add the given directory to the perl library file search path. (--lib)', },"
+  },
+  {
+   "n": 9,
+   "program": "cupsctl",
+   "token": "--no-remote-any",
+   "verdict": "true",
+   "reason": "option-name string in the option table",
+   "context": "--no-remote-any"
+  },
+  {
+   "n": 10,
+   "program": "swcutil",
+   "token": "--predicate",
+   "verdict": "true",
+   "reason": "option-name string in the option table",
+   "context": "--predicate"
+  },
+  {
+   "n": 11,
+   "program": "tkpp",
+   "token": "--output",
+   "verdict": "true",
+   "reason": "Perl option hash entry ('--output' => {)",
+   "context": "'--output' => {"
+  },
+  {
+   "n": 12,
+   "program": "seputil",
+   "token": "--get",
+   "verdict": "true",
+   "reason": "usage string: --get <obj>  Read obj and write to stdout",
+   "context": "--get <obj>              Read obj and write to stdout"
+  },
+  {
+   "n": 13,
+   "program": "cc_fips_test",
+   "token": "--verbose",
+   "verdict": "true",
+   "reason": "option-name string in the option table",
+   "context": "--verbose"
+  },
+  {
+   "n": 14,
+   "program": "skywalkctl",
+   "token": "--numeric",
+   "verdict": "true",
+   "reason": "usage string: -n, --numeric  don't resolve service names",
+   "context": "-n, --numeric         don't resolve service names"
+  },
+  {
+   "n": 15,
+   "program": "net-snmp-cert",
+   "token": "--cfgdir",
+   "verdict": "true",
+   "reason": "Perl usage print: -C, --cfgdir <dir>  -- configuration dir",
+   "context": "print \"     -C, --cfgdir   <dir>  -- configuration dir (see man(5) snmp_config)\\n\";"
+  },
+  {
+   "n": 16,
+   "program": "assetutil",
+   "token": "--female",
+   "verdict": "false",
+   "reason": "junk: HTML/dictionary blob embedded in the binary ('...id=\"as highintense--><!--fema...')",
+   "context": "<html>conformfacing cookie.rely onhosted .customhe wentbut forspread Family a meansout theforums.footage\">MobilClements\" id=\"as highintense--><!--female is seen"
+  },
+  {
+   "n": 17,
+   "program": "assetutil",
+   "token": "--compare-thinning",
+   "verdict": "true",
+   "reason": "usage string: --compare-thinning  -T (thinning parameters) ...",
+   "context": "--compare-thinning       -T (thinning parameters) compare thinning attributes 'scale=2:idiom=phone:hostedidioms=watch,car:memory=2:graphicsclass=MTL1,2/scale=2:"
+  },
+  {
+   "n": 18,
+   "program": "configureLocalKDC",
+   "token": "--source",
+   "verdict": "true",
+   "reason": "Perl argument test: $ARGV[$i] eq '--source'",
+   "context": "} elsif ($ARGV[$i] eq '--source') {"
+  },
+  {
+   "n": 19,
+   "program": "init_data_protection",
+   "token": "--size",
+   "verdict": "true",
+   "reason": "usage string: --size <size>  Size of object ...",
+   "context": "--size <size>            Size of object in case requesting object create"
+  },
+  {
+   "n": 20,
+   "program": "java",
+   "token": "--arch",
+   "verdict": "true",
+   "reason": "usage string: [-a/--arch <architecture>]",
+   "context": "[-a/--arch      <architecture>]  Filter architecture (as if JAVA_ARCH had been set in the environment)."
+  },
+  {
+   "n": 21,
+   "program": "rapportd",
+   "token": "--system",
+   "verdict": "true",
+   "reason": "option-name string in the option table",
+   "context": "--system"
+  },
+  {
+   "n": 22,
+   "program": "slapconfig",
+   "token": "--serial",
+   "verdict": "true",
+   "reason": "option-name string in the option table",
+   "context": "--serial"
+  },
+  {
+   "n": 23,
+   "program": "asr",
+   "token": "--splitoffset",
+   "verdict": "true",
+   "reason": "error message naming a validated option: 'The argument to --splitoffset must be a multiple of 512'",
+   "context": "The argument to --splitoffset must be a multiple of 512"
+  },
+  {
+   "n": 24,
+   "program": "seputil",
+   "token": "--set-provisional",
+   "verdict": "true",
+   "reason": "usage string: --set-provisional <value>",
+   "context": "--set-provisional <value>"
+  },
+  {
+   "n": 25,
+   "program": "init_data_protection",
+   "token": "--create",
+   "verdict": "true",
+   "reason": "usage string: --create <obj>  Create an object in SEP. Requires --size",
+   "context": "--create <obj>           Create an object in SEP. Requires --size"
+  },
+  {
+   "n": 26,
+   "program": "tar",
+   "token": "--nopreserve",
+   "verdict": "false",
+   "reason": "regex truncation at an upper-case letter: the real option is --nopreserveHFSCompression",
+   "context": "--nopreserveHFSCompression"
+  },
+  {
+   "n": 27,
+   "program": "sqlite3",
+   "token": "--screenwidth",
+   "verdict": "true",
+   "reason": "error message naming a validated option: 'minimum --screenwidth is 2'",
+   "context": "minimum --screenwidth is 2"
+  },
+  {
+   "n": 28,
+   "program": "sysdiagnosed",
+   "token": "--sysd",
+   "verdict": "true",
+   "reason": "option-name string in the option table (--sysd)",
+   "context": "--sysd"
+  },
+  {
+   "n": 29,
+   "program": "ncurses5.4-config",
+   "token": "--terminfo",
+   "verdict": "true",
+   "reason": "usage string: --terminfo)",
+   "context": "--terminfo)"
+  }
+ ]
+}

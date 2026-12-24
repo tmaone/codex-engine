@@ -1,0 +1,526 @@
+{
+ "meta": {
+  "family": "data/programs/macos-27.3-arm64-2026-12-23",
+  "n": 40,
+  "seed": 42,
+  "method": "completion long names vs strings -a <binary> tokens"
+ },
+ "counts": {
+  "programs": 40,
+  "long_names": 424,
+  "long_names_in_binary": 34,
+  "extra_long": 369,
+  "extra_long_in_binary": 4
+ },
+ "rates": {
+  "long_names_in_binary_pct": 8.0,
+  "extra_long_in_binary_pct": 1.1
+ },
+ "rows": [
+  {
+   "program": "tar",
+   "path": "/usr/bin/tar",
+   "long_names": 0,
+   "in_binary": 0,
+   "extra_long": 0,
+   "extra_in_binary": 0,
+   "extra_absent_sample": []
+  },
+  {
+   "program": "crontab",
+   "path": "/usr/bin/crontab",
+   "long_names": 0,
+   "in_binary": 0,
+   "extra_long": 0,
+   "extra_in_binary": 0,
+   "extra_absent_sample": []
+  },
+  {
+   "program": "basename",
+   "path": "/usr/bin/basename",
+   "long_names": 5,
+   "in_binary": 0,
+   "extra_long": 5,
+   "extra_in_binary": 0,
+   "extra_absent_sample": [
+    "--help",
+    "--multiple",
+    "--suffix",
+    "--version",
+    "--zero"
+   ]
+  },
+  {
+   "program": "which",
+   "path": "/usr/bin/which",
+   "long_names": 0,
+   "in_binary": 0,
+   "extra_long": 0,
+   "extra_in_binary": 0,
+   "extra_absent_sample": []
+  },
+  {
+   "program": "ifconfig",
+   "path": "/sbin/ifconfig",
+   "long_names": 0,
+   "in_binary": 0,
+   "extra_long": 0,
+   "extra_in_binary": 0,
+   "extra_absent_sample": []
+  },
+  {
+   "program": "hash",
+   "path": "/usr/bin/hash",
+   "long_names": 0,
+   "in_binary": 0,
+   "extra_long": 0,
+   "extra_in_binary": 0,
+   "extra_absent_sample": []
+  },
+  {
+   "program": "getconf",
+   "path": "/usr/bin/getconf",
+   "long_names": 2,
+   "in_binary": 0,
+   "extra_long": 2,
+   "extra_in_binary": 0,
+   "extra_absent_sample": [
+    "--help",
+    "--version"
+   ]
+  },
+  {
+   "program": "defaults",
+   "path": "/usr/bin/defaults",
+   "long_names": 0,
+   "in_binary": 0,
+   "extra_long": 0,
+   "extra_in_binary": 0,
+   "extra_absent_sample": []
+  },
+  {
+   "program": "whereis",
+   "path": "/usr/bin/whereis",
+   "long_names": 0,
+   "in_binary": 0,
+   "extra_long": 0,
+   "extra_in_binary": 0,
+   "extra_absent_sample": []
+  },
+  {
+   "program": "cp",
+   "path": "/bin/cp",
+   "long_names": 28,
+   "in_binary": 0,
+   "extra_long": 28,
+   "extra_in_binary": 0,
+   "extra_absent_sample": [
+    "--archive",
+    "--attributes-only",
+    "--backup",
+    "--context",
+    "--copy-contents",
+    "--dereference",
+    "--force",
+    "--help"
+   ]
+  },
+  {
+   "program": "truncate",
+   "path": "/usr/bin/truncate",
+   "long_names": 6,
+   "in_binary": 0,
+   "extra_long": 6,
+   "extra_in_binary": 0,
+   "extra_absent_sample": [
+    "--help",
+    "--io-blocks",
+    "--no-create",
+    "--reference",
+    "--size",
+    "--version"
+   ]
+  },
+  {
+   "program": "sc_usage",
+   "path": "/usr/bin/sc_usage",
+   "long_names": 0,
+   "in_binary": 0,
+   "extra_long": 0,
+   "extra_in_binary": 0,
+   "extra_absent_sample": []
+  },
+  {
+   "program": "column",
+   "path": "/usr/bin/column",
+   "long_names": 22,
+   "in_binary": 0,
+   "extra_long": 22,
+   "extra_in_binary": 0,
+   "extra_absent_sample": [
+    "--fillrows",
+    "--help",
+    "--json",
+    "--output-separator",
+    "--output-width",
+    "--separator",
+    "--table",
+    "--table-columns"
+   ]
+  },
+  {
+   "program": "sort",
+   "path": "/usr/bin/sort",
+   "long_names": 29,
+   "in_binary": 8,
+   "extra_long": 21,
+   "extra_in_binary": 0,
+   "extra_absent_sample": [
+    "--buffer-size",
+    "--check",
+    "--debug",
+    "--dictionary-order",
+    "--field-separator",
+    "--general-numeric-sort",
+    "--help",
+    "--ignore-case"
+   ]
+  },
+  {
+   "program": "nslookup",
+   "path": "/usr/bin/nslookup",
+   "long_names": 0,
+   "in_binary": 0,
+   "extra_long": 0,
+   "extra_in_binary": 0,
+   "extra_absent_sample": []
+  },
+  {
+   "program": "brctl",
+   "path": "/usr/bin/brctl",
+   "long_names": 0,
+   "in_binary": 0,
+   "extra_long": 0,
+   "extra_in_binary": 0,
+   "extra_absent_sample": []
+  },
+  {
+   "program": "bash",
+   "path": "/bin/bash",
+   "long_names": 14,
+   "in_binary": 0,
+   "extra_long": 1,
+   "extra_in_binary": 0,
+   "extra_absent_sample": [
+    "--pretty-print"
+   ]
+  },
+  {
+   "program": "comm",
+   "path": "/usr/bin/comm",
+   "long_names": 7,
+   "in_binary": 0,
+   "extra_long": 7,
+   "extra_in_binary": 0,
+   "extra_absent_sample": [
+    "--check-order",
+    "--help",
+    "--nocheck-order",
+    "--output-delimiter",
+    "--total",
+    "--version",
+    "--zero-terminated"
+   ]
+  },
+  {
+   "program": "gcore",
+   "path": "/usr/bin/gcore",
+   "long_names": 0,
+   "in_binary": 0,
+   "extra_long": 0,
+   "extra_in_binary": 0,
+   "extra_absent_sample": []
+  },
+  {
+   "program": "grep",
+   "path": "/usr/bin/grep",
+   "long_names": 50,
+   "in_binary": 8,
+   "extra_long": 41,
+   "extra_in_binary": 1,
+   "extra_absent_sample": [
+    "--after-context",
+    "--basic-regexp",
+    "--before-context",
+    "--byte-offset",
+    "--bz2decompress",
+    "--count",
+    "--decompress",
+    "--dereference-recursive"
+   ]
+  },
+  {
+   "program": "read",
+   "path": "/usr/bin/read",
+   "long_names": 0,
+   "in_binary": 0,
+   "extra_long": 0,
+   "extra_in_binary": 0,
+   "extra_absent_sample": []
+  },
+  {
+   "program": "stat",
+   "path": "/usr/bin/stat",
+   "long_names": 7,
+   "in_binary": 0,
+   "extra_long": 7,
+   "extra_in_binary": 0,
+   "extra_absent_sample": [
+    "--dereference",
+    "--file-system",
+    "--format",
+    "--help",
+    "--printf",
+    "--terse",
+    "--version"
+   ]
+  },
+  {
+   "program": "zdump",
+   "path": "/usr/sbin/zdump",
+   "long_names": 0,
+   "in_binary": 0,
+   "extra_long": 0,
+   "extra_in_binary": 0,
+   "extra_absent_sample": []
+  },
+  {
+   "program": "scutil",
+   "path": "/usr/sbin/scutil",
+   "long_names": 6,
+   "in_binary": 5,
+   "extra_long": 0,
+   "extra_in_binary": 0,
+   "extra_absent_sample": []
+  },
+  {
+   "program": "finger",
+   "path": "/usr/bin/finger",
+   "long_names": 0,
+   "in_binary": 0,
+   "extra_long": 0,
+   "extra_in_binary": 0,
+   "extra_absent_sample": []
+  },
+  {
+   "program": "tidy",
+   "path": "/usr/bin/tidy",
+   "long_names": 0,
+   "in_binary": 0,
+   "extra_long": 0,
+   "extra_in_binary": 0,
+   "extra_absent_sample": []
+  },
+  {
+   "program": "wc",
+   "path": "/usr/bin/wc",
+   "long_names": 6,
+   "in_binary": 0,
+   "extra_long": 6,
+   "extra_in_binary": 0,
+   "extra_absent_sample": [
+    "--bytes",
+    "--chars",
+    "--files0-from",
+    "--lines",
+    "--max-line-length",
+    "--words"
+   ]
+  },
+  {
+   "program": "nl",
+   "path": "/usr/bin/nl",
+   "long_names": 13,
+   "in_binary": 0,
+   "extra_long": 13,
+   "extra_in_binary": 0,
+   "extra_absent_sample": [
+    "--body-numbering",
+    "--footer-numbering",
+    "--header-numbering",
+    "--help",
+    "--join-blank-lines",
+    "--line-increment",
+    "--no-renumber",
+    "--number-format"
+   ]
+  },
+  {
+   "program": "gem",
+   "path": "/usr/bin/gem",
+   "long_names": 99,
+   "in_binary": 0,
+   "extra_long": 96,
+   "extra_in_binary": 0,
+   "extra_absent_sample": [
+    "--abort-on-dependent",
+    "--add",
+    "--all",
+    "--backtrace",
+    "--bind",
+    "--bindir",
+    "--both",
+    "--build"
+   ]
+  },
+  {
+   "program": "patch",
+   "path": "/usr/bin/patch",
+   "long_names": 46,
+   "in_binary": 3,
+   "extra_long": 46,
+   "extra_in_binary": 3,
+   "extra_absent_sample": [
+    "--backup",
+    "--backup-if-mismatch",
+    "--basename-prefix",
+    "--batch",
+    "--binary",
+    "--check",
+    "--context",
+    "--directory"
+   ]
+  },
+  {
+   "program": "softwareupdate",
+   "path": "/usr/sbin/softwareupdate",
+   "long_names": 8,
+   "in_binary": 5,
+   "extra_long": 3,
+   "extra_in_binary": 0,
+   "extra_absent_sample": [
+    "--ignored",
+    "--req",
+    "--schedule"
+   ]
+  },
+  {
+   "program": "install",
+   "path": "/usr/bin/install",
+   "long_names": 15,
+   "in_binary": 0,
+   "extra_long": 15,
+   "extra_in_binary": 0,
+   "extra_absent_sample": [
+    "--backup",
+    "--compare",
+    "--directory",
+    "--group",
+    "--help",
+    "--mode",
+    "--no-target-directory",
+    "--owner"
+   ]
+  },
+  {
+   "program": "apachectl",
+   "path": "/usr/sbin/apachectl",
+   "long_names": 0,
+   "in_binary": 0,
+   "extra_long": 0,
+   "extra_in_binary": 0,
+   "extra_absent_sample": []
+  },
+  {
+   "program": "dig",
+   "path": "/usr/bin/dig",
+   "long_names": 0,
+   "in_binary": 0,
+   "extra_long": 0,
+   "extra_in_binary": 0,
+   "extra_absent_sample": []
+  },
+  {
+   "program": "visudo",
+   "path": "/usr/sbin/visudo",
+   "long_names": 7,
+   "in_binary": 0,
+   "extra_long": 1,
+   "extra_in_binary": 0,
+   "extra_absent_sample": [
+    "--export"
+   ]
+  },
+  {
+   "program": "logger",
+   "path": "/usr/bin/logger",
+   "long_names": 21,
+   "in_binary": 0,
+   "extra_long": 21,
+   "extra_in_binary": 0,
+   "extra_absent_sample": [
+    "--file",
+    "--help",
+    "--journald",
+    "--msgid",
+    "--no-act",
+    "--octet-count",
+    "--port",
+    "--prio-prefix"
+   ]
+  },
+  {
+   "program": "timeout",
+   "path": "/usr/bin/timeout",
+   "long_names": 7,
+   "in_binary": 5,
+   "extra_long": 2,
+   "extra_in_binary": 0,
+   "extra_absent_sample": [
+    "--help",
+    "--version"
+   ]
+  },
+  {
+   "program": "diffstat",
+   "path": "/usr/bin/diffstat",
+   "long_names": 0,
+   "in_binary": 0,
+   "extra_long": 0,
+   "extra_in_binary": 0,
+   "extra_absent_sample": []
+  },
+  {
+   "program": "uptime",
+   "path": "/usr/bin/uptime",
+   "long_names": 4,
+   "in_binary": 0,
+   "extra_long": 4,
+   "extra_in_binary": 0,
+   "extra_absent_sample": [
+    "--help",
+    "--pretty",
+    "--since",
+    "--version"
+   ]
+  },
+  {
+   "program": "locate",
+   "path": "/usr/bin/locate",
+   "long_names": 22,
+   "in_binary": 0,
+   "extra_long": 22,
+   "extra_in_binary": 0,
+   "extra_absent_sample": [
+    "--all",
+    "--basename",
+    "--count",
+    "--database",
+    "--existing",
+    "--follow",
+    "--help",
+    "--ignore-case"
+   ]
+  }
+ ]
+}
