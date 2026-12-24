@@ -4,6 +4,14 @@ All notable changes to the specification and the repository are recorded here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions are *specification*
 iterations; the software version starts at M0.
 
+## [3.5] — 2026-12-24 — round-20 research folded (dispatch, elevation, selectors, env, jobs)
+
+- **`docs/1-specification/codex-engine-spec-v3.5.md`** — Edition 3.5: §8.9–§8.13 amended from
+  `dispatch-and-namespace-prior-art.md` and `selectors-env-jobs-prior-art.md` (V313–V327):
+  load-time ambiguity scan and immutable built-in table; six-tier elevation T0–T5; one glob
+  dialect; `type` vs `mime` correction; `@unset`/`@clear`; dispatch-time env snapshot; job
+  handle; builder AST key; static-kind completion. R286–R295, D182–D186, Q98–Q99.
+
 ## [3.4] — 2026-12-23 — the language blueprint (round 20, R-LANG-1…9)
 
 - **`docs/1-specification/codex-engine-spec-v3.4.md`** — Edition 3.4:

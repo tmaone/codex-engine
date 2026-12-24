@@ -492,6 +492,38 @@ Annexes: `nix-universal-substrate.md`, `model-pipeline.md`, `macos-prefs-and-sys
 
 ---
 
+## R — Language round: dispatch, elevation, selectors, env, jobs (round 20 research, 2026-12-24)
+
+Annexes: `dispatch-and-namespace-prior-art.md` (task 1), `selectors-env-jobs-prior-art.md` (task 2).
+Probed: Julia 1.13.5, Ruby 2.6.10, Elixir 1.20.5, Rust 1.100.1, Swift, Kotlin 2.5.0, GHC 9.14.1,
+fish 4.10.0, zsh 5.9; docs: CLHS, PowerShell, TypeScript, LSP, nushell; local fd 10.5.2, rg 15.2.0,
+git 2.54.0, jq 1.7.1.
+
+| ID | Claim | Verdict | Evidence | Source | Implication |
+|---|---|---|---|---|---|
+| V313 | Julia leaves ambiguity for call time | true | manual quoted: definition order does not matter; `MethodError … is ambiguous` at call; `detect_ambiguities` finds pairs | annex §1 | we add a load-time scan (§8.9) |
+| V314 | A declared tie-breaker is a legitimate alternative | partly | PowerShell resolves by declared `DefaultParameterSetName`, never first-defined | annex §1 | we declare none, so ambiguity is always a pick |
+| V315 | Julia's specificity needs `where`/diagonal/invariance | **false** | diagonal rule confirmed as *no* union widening; unions beat supertypes by subset; crossing unions ambiguous | annex §1 | drop `where`/diagonal/invariance (R287) |
+| V316 | Redefining a core method is a warning | **false / severe** | Julia type piracy is silent; redefining `Base.:+(Int,Int)` crashed the interpreter in the probe | annex §1 | built-in table immutable (R288) |
+| V317 | World age has a direct analogue | true (table epoch) | Julia world age; our table carries an epoch recorded on the node | annex §1 | `table_epoch` on the contract node |
+| V318 | Overlay mounts are normal | **partly** | standard to extend, but member-wins defaults (Swift static, Kotlin warning, C# never-called, Rust E0034/E0116) make overlays dead code | annex §1 | D-4 inversion + structural enforcement + both candidates shown |
+| V319 | Type-directed completion is safe by expected type | **partly** | Swift protocol-extension static dispatch: completion shows `S.g`, call resolves the extension; fish `-a` without `-f` still offers files; zsh refuses a function on an alias name | annex §1 | static-kind completion (R295); reserved alias names (T0) |
+| V320 | fnmatch `*` is like glob `*` | **false** | `fnmatch('a/b/c.md','a/*.md')` true; `git ls-files '*.md'` 181 vs `:(glob)*.md` 3; Nushell has two dialects (`nu_glob`, `wax`) | annex §2 | one glob dialect, `*` not across `/` (R290) |
+| V321 | Implicit globbing of strings is harmless | **false** | Nushell 0.91.0 removed string-variable glob expansion; bash literal no-match vs zsh error | annex §2–3 | `'…'` only; string never a glob (D-3, R290) |
+| V322 | `type == "text/markdown"` is a valid selector | **false (conflated)** | `ls | where type == file` is entry kind; fd `-e md` matches dirs; rg types are 7 extension globs; only magic knows MIME | annex §4 | `type` = entry kind; `mime ==` separate, expensive (R291) |
+| V323 | POSIX `FOO=bar cmd` is a clean scoped env | **false** | dash persists `FOO=bar :` (special builtin); bash/zsh local to a function; no clearing | annex §5 | overlay as expression; `@unset`/`@clear` (R292) |
+| V324 | Unset is just omission | **false** | systemd `UnsetEnvironment=` is applied last; `at` snapshots env except TERM/TERMCAP/DISPLAY/`_` | annex §5–6 | unset last; env fixed at dispatch (R292) |
+| V325 | Job handles are straightforward | true with a design | `at` (id, atq, atrm, at -c), `systemd-run --unit --wait`, `systemctl show`; cron has none | annex §6 | `Handle{id, unit, submitted_at}` + status/wait/cancel/logs (R293) |
+| V326 | A fluent builder is a plain object | **partly** | sound only as sugar over an immutable ADT (Calcite RelBuilder, SQLAlchemy generative, Polars LazyFrame); equality needs a canonical key | annex §7 | builder keyed by its canonical AST (R294) |
+| V327 | Expected type always narrows correctly | **partly** | static vs dynamic drift (Swift), completion offering non-applicable members | annex §1 | static-kind completion (R295) |
+
+**Corrected claims.** 1) *`type == "text/markdown"`* in v3.4 §8.11 conflated entry kind and MIME —
+`type` is entry kind, `mime ==` is content (V322). 2) *Four-tier elevation* in v3.4 is replaced by
+the six-tier T0–T5 order with T2 (cell) and T3 (mounted method) separated (V318, R289). 3) "no
+match leaves the literal" holds for bash only; our dialect makes no match the empty set (V320).
+
+---
+
 ## Corrected claims that changed the design
 
 1. **Nim "formally verified with Lean"** — not true (V2). No design impact; remove from any rationale.

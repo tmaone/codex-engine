@@ -27,3 +27,22 @@ card; D-7 `job(…)` constructor; D-8 Builder narrow; D-9 `R##` + tag; D-10 `Que
 Research batch `deleg_3ed95881` (2 tasks: dispatch/elevation/completion prior art; selector IR, env
 scoping, job dispatch prior art) dispatched 2026-12-23; its findings land in v3.5 and the
 verification log.
+
+## Round-20 research folded (v3.5)
+
+`dispatch-and-namespace-prior-art.md` and `selectors-env-jobs-prior-art.md` (V313–V327).
+
+- §8.9: load-time ambiguity scan (`codex lang check`) and the missing-tie-breaker diagnostic;
+  Julia's definition-order rule adopted, `where`/diagonal/invariance dropped; unions allowed with a
+  load-time scan; `table_epoch` on the contract node; the built-in table immutable.
+- §8.10: six-tier order T0 alias (reserved) → T1 qualifier → T2 cell at path → T3 mounted method
+  (session > user > exported; duplicate = parse error) → T4 prelude + contextual → T5 capability;
+  confirmation for prelude shadowing with both candidates shown.
+- §8.11: typed predicate names (`GlobLit`, `Regex`, `ExtIs`, `TypeIs`, `MimeIs`), `source` field;
+  one glob dialect; **correction**: `type ==` is entry kind and `mime ==` is content type (the
+  v3.4 `files(type == "text/markdown")` spelling is fixed in §8.11 and Annex S).
+- §8.12: `@unset(NAME)` applied last, `@clear`, precedence node overlay < dispatch args < job
+  declared env, the job environment fixed at dispatch, the `Handle` surface.
+- §8.13: builder keyed by its canonical AST; captured values are data; completion uses the static
+  kind of the receiver.
+- R286–R295, D182–D186, Q98–Q99.

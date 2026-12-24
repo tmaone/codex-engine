@@ -766,3 +766,10 @@ D1, D3, D4, D6, D7, D8, D10, D11, D12, D14, D15, D16, D17, D18, D19, D20: status
 | Q95 | Should `files("md")` sniff content types eagerly, or only when the extension is inconclusive? | open | content sniffing has a cost on large directories |
 | Q96 | Is contextual elevation triggered by the session focus, by the argument kinds, or both? | both, with focus first (listed) | a wrong guess shows a verb that is not relevant |
 | Q97 | Is a shadowing confirmation per session or persisted per user? | persisted per user in `lang.shadowing` | re-asking each session is friction; persisting may surprise |
+
+### Added in v3.5 (round-20 research folded)
+
+R286–R295: load-time ambiguity scan + immutable built-in table (R286, R288); unions without
+`where`/diagonal/invariance (R287); six-tier elevation T0–T5 (R289); one glob dialect (R290);
+`type` vs `mime` (R291); `@unset`/`@clear`, dispatch-time env snapshot (R292); job handle
+(R293); builder AST key (R294); static-kind completion (R295). Decisions D182–D186. Open Q98–Q99.
