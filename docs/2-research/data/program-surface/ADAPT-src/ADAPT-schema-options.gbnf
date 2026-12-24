@@ -1,0 +1,6 @@
+root ::= "{" ws "\"options\"" ws ":" ws options ws "}"
+ws ::= [ \t\n]*
+char ::= [^"\\\x7F\x00-\x1F] | "\\" (["\\/bfnrt] | "u" [0-9a-fA-F]{4})
+sstr ::= "\"" char{1,48} "\""
+opt ::= "{" ws "\"name\"" ws ":" ws sstr ws "}"
+options ::= "[" ws ( opt ( ws "," ws opt ){0,99} )? ws "]"

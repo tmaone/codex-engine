@@ -548,6 +548,20 @@ graph's semantic-query precision — these are the items the pending hooks exist
   (§7.3) or by direct cells; the test is whether `bin.<name>.spec.*` resolves and queries on a
   sample of cards without a special path.
 
+**Deferred register (enabled, not blocked — from the two external consultations, 2026-12-24).**
+Each is a named hook for a later stage; none is rejected, all are to be measured when the stage
+arrives.
+
+| Hook | What it is | Stage / where it lands |
+|---|---|---|
+| `H-history` | REPL history / recency candidates from the semantic store: last-N turns and historical annotations rerank or prioritise candidates (N = 0/3/6, stale-copy failure counted, host-filtered) | runtime eval, after graph (F) |
+| `H-grammar` | per-turn grammar compiled from the host capability graph (+ session permission set); grammar is a UX/safety floor, **not** the security boundary — enforcement stays in Rust | after the grammar-engine dive |
+| `H-tok` | tokenizer probe: how the 2B BPE splits flags, `=`, `.`, bundles; label-cost table; LoRA corpus coverage of `a.b.c` patterns | small probe, any time |
+| `H-spec` | speculative decoding (prompt-lookup / draft) on the runtime DSL, composed with the grammar; measured, not assumed (2–3× is the vendor claim) | runtime eval |
+| `H-neg` | hard-negative retrieval training (k = 5–8 distractors) for the reranker / runtime adapter; permission-boundary negative examples emitting the canonical `unavailable` node | after E |
+| `H-reg` | register file: deferred items from the consultations recorded here so none is lost | this table |
+| `H-conf` | numeric confidence + derived bucket (2-R31) — calibration to be refit per platform | card build |
+
 ## 7. Open questions for the owner
 
 1. **Description length rule** — "400–1000 words depending on complexity": what is the complexity
