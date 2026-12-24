@@ -162,3 +162,15 @@ manifest states what was excluded and why; (g) no user data, no home directories
 | **Every help form** | All forms captured in every family **including macOS** (host probe under the R-PROG-10 contract); for every program and every subcommand discovered. |
 | **User-installed layer** | Excluded from the baseline (separate layer later). GUI bundles excluded. Dev-oriented excluded (second dataset). |
 | **NixOS** | Normal-sized image (not slim); route fixed by a short research pass (no FHS: `/run/current-system/sw/bin`, `/nix/store`). |
+
+## 12. Card expression (protocol 23)
+
+The dataset is the frozen **input** to the ProgramCard pipeline. Protocol
+`23-program-card-expression-protocol.md` defines the card (the owner's field list, per-field
+provenance, the field-record derivation DAG) and stages 0–6 that fill it; its schema is
+`schemas/program-card.schema.json`, with one worked example from this dataset at
+`schemas/examples/macos-27.3-sort.card.json` (macOS 27.3 snapshot, `sort`). Cards are written to
+`data/cards/<family-snapshot>/<name>/` and are **git-ignored like the dataset** (`data/.gitignore`
+carries `cards/`); only the schema, the example and the builder are committed. Nothing in protocol
+22's layout changes: `programs/<name>/` stays the single per-program doc bundle; the cards are a
+derived layer.

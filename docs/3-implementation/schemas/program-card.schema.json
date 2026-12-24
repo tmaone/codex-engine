@@ -1,0 +1,455 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://codex-engine.local/schemas/program-card.schema.json",
+  "title": "ProgramCard v1",
+  "description": "Merged view of one program's ProgramCard (protocol 23, v1.0). Every field is a record envelope {value, provenance}; schema is additive: unknown keys are allowed everywhere, extensible sub-objects carry extensible: true.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "program",
+    "synopsis",
+    "description",
+    "description_synth",
+    "usage",
+    "inputs",
+    "outputs",
+    "options",
+    "positionals",
+    "outcome",
+    "references",
+    "coverage"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "card_id": { "type": "string" },
+    "program": { "$ref": "#/$defs/programField" },
+    "synopsis": { "$ref": "#/$defs/synopsisField" },
+    "description": { "$ref": "#/$defs/descriptionField" },
+    "description_synth": { "$ref": "#/$defs/descriptionSynthField" },
+    "usage": { "$ref": "#/$defs/usageField" },
+    "inputs": { "$ref": "#/$defs/inputsField" },
+    "outputs": { "$ref": "#/$defs/outputsField" },
+    "options": { "$ref": "#/$defs/optionsField" },
+    "positionals": { "$ref": "#/$defs/positionalsField" },
+    "outcome": { "$ref": "#/$defs/outcomeField" },
+    "references": { "$ref": "#/$defs/referencesField" },
+    "coverage": { "$ref": "#/$defs/coverageField" },
+    "disagreements": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/disagreement" },
+      "description": "Multi-source disagreements, kept rather than resolved silently (protocol 23 §4.4)."
+    },
+    "undocumented_candidates": {
+      "type": "array",
+      "description": "Binary strings cross-check (D167). Never a card option; confidence low.",
+      "items": { "type": "object", "additionalProperties": true }
+    },
+    "subcommands": {
+      "type": "array",
+      "description": "Optional additive field: subcommands discovered from docs, before they become child program nodes/cards. Same name-in-document gate applies.",
+      "items": {
+        "type": "object",
+        "required": ["name", "provenance"],
+        "properties": {
+          "name": { "type": "string" },
+          "label": { "type": "string" },
+          "description": { "type": "string" },
+          "provenance": { "$ref": "#/$defs/provenance" }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "source": {
+      "type": "object",
+      "required": ["file", "sha256", "span"],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "description": "man | help | subhelp | completions | info | docdir | whatis | pkgdesc | dataset-meta | derived"
+        },
+        "file": { "type": "string", "description": "Path relative to the snapshot directory." },
+        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "span": {
+          "type": "array",
+          "description": "[start, end], inclusive; unit given by span_unit.",
+          "items": { "type": "integer", "minimum": 0 },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "span_unit": { "enum": ["line", "byte"], "default": "line" },
+        "quote": { "type": "string" },
+        "variant": { "type": ["string", "null"], "description": "Set to gnu when a completion file describes the GNU variant rather than the shipped binary (2-R28)." }
+      },
+      "additionalProperties": true
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["method", "sources", "schema_version", "confidence", "review"],
+      "properties": {
+        "method": {
+          "enum": ["parsed", "extracted", "inferred", "deduced", "pending"],
+          "description": "pending is a placeholder marker only (value null/empty, never a real derivation)."
+        },
+        "sources": { "type": "array", "items": { "$ref": "#/$defs/source" } },
+        "model": { "type": ["string", "null"] },
+        "prompt_id": { "type": ["string", "null"] },
+        "schema_version": { "const": "1.0" },
+        "confidence": { "enum": ["high", "medium", "low"] },
+        "review": {
+          "type": "object",
+          "required": ["status"],
+          "properties": {
+            "status": { "enum": ["pending", "auto-accepted", "human-approved", "human-rejected"] },
+            "by": { "type": ["string", "null"] },
+            "at": { "type": ["string", "null"] },
+            "note": { "type": "string" }
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    },
+    "field": {
+      "type": "object",
+      "required": ["value", "provenance"],
+      "properties": {
+        "value": {},
+        "provenance": { "$ref": "#/$defs/provenance" },
+        "extensible": { "const": true }
+      },
+      "additionalProperties": true
+    },
+    "sentence": {
+      "type": "object",
+      "required": ["text", "sources"],
+      "properties": {
+        "text": { "type": "string" },
+        "sources": { "type": "array", "items": { "$ref": "#/$defs/source" } }
+      },
+      "additionalProperties": true
+    },
+    "programValue": {
+      "type": "object",
+      "required": ["name", "family", "snapshot", "paths", "real_path", "binary_sha256"],
+      "properties": {
+        "name": { "type": "string" },
+        "family": { "type": "string" },
+        "snapshot": { "type": "string" },
+        "paths": { "type": "array", "items": { "type": "string" } },
+        "real_path": { "type": "string" },
+        "kind": { "type": "string" },
+        "class": { "type": "string" },
+        "owner": { "type": ["string", "null"] },
+        "version": { "type": ["string", "null"] },
+        "added_for_docs": { "type": "boolean" },
+        "in_path": { "type": "boolean" },
+        "binary_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "man_date": { "type": ["string", "null"] }
+      },
+      "additionalProperties": true
+    },
+    "synopsisValue": {
+      "type": "object",
+      "required": ["text", "sentences"],
+      "properties": {
+        "text": { "type": "string" },
+        "sentences": { "type": "array", "items": { "$ref": "#/$defs/sentence" }, "minItems": 1, "maxItems": 3 }
+      },
+      "additionalProperties": true
+    },
+    "descriptionValue": {
+      "type": "object",
+      "required": ["text", "sentences"],
+      "properties": {
+        "text": { "type": "string" },
+        "sentences": { "type": "array", "items": { "$ref": "#/$defs/sentence" }, "minItems": 1 }
+      },
+      "additionalProperties": true
+    },
+    "descriptionSynthValue": {
+      "type": "object",
+      "required": ["text", "sentences", "gate"],
+      "properties": {
+        "text": { "type": ["string", "null"] },
+        "sentences": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["text"],
+            "properties": {
+              "text": { "type": "string" },
+              "supported": { "type": "boolean" },
+              "support": { "type": "array", "items": { "$ref": "#/$defs/source" } }
+            },
+            "additionalProperties": true
+          }
+        },
+        "gate": {
+          "type": "object",
+          "required": ["sentence_support"],
+          "properties": {
+            "sentence_support": { "type": "number", "minimum": 0, "maximum": 1 },
+            "passed": { "type": "boolean" },
+            "unsupported_sentences": { "type": "integer", "minimum": 0 }
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    },
+    "usageValue": {
+      "type": "object",
+      "required": ["text"],
+      "properties": {
+        "text": { "type": "string" },
+        "invocations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["argv"],
+            "properties": {
+              "argv": { "type": "string" },
+              "purpose": { "type": "string" },
+              "sources": { "type": "array", "items": { "$ref": "#/$defs/source" } }
+            },
+            "additionalProperties": true
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "ioItem": {
+      "type": "object",
+      "required": ["name", "description", "kind", "provenance"],
+      "properties": {
+        "name": { "type": "string", "description": "Variable name; positionals reference it in input_variables/output_variables." },
+        "label": { "type": "string" },
+        "description": { "type": "string" },
+        "kind": { "$ref": "#/$defs/valueKind" },
+        "required": { "type": "boolean" },
+        "assumed": { "type": "boolean", "description": "True when the input is assumed present without being named (stdin, environment)." },
+        "default": { "type": "string" },
+        "destination": { "type": "string", "description": "For outputs: stdout, stderr, file, dir, exit-status, other." },
+        "provenance": { "$ref": "#/$defs/provenance" }
+      },
+      "additionalProperties": true
+    },
+    "valueKind": {
+      "enum": ["file", "dir", "path", "url", "ip", "port", "socket", "device", "data", "text", "enum", "regexp", "number", "time", "other"]
+    },
+    "optionForm": {
+      "type": "object",
+      "required": ["form", "style"],
+      "properties": {
+        "form": { "type": "string" },
+        "style": { "enum": ["short", "long"] },
+        "attachment": {
+          "enum": ["none", "separate", "attached", "optional"],
+          "description": "How this spelling attaches its value: none (flag), separate (-o FILE), attached (--output=FILE), optional ([=MODE])."
+        }
+      },
+      "additionalProperties": true
+    },
+    "valueSpec": {
+      "type": "object",
+      "required": ["name", "description", "kind"],
+      "properties": {
+        "name": { "type": "string", "description": "Variable name used as the filler slot." },
+        "description": { "type": "string" },
+        "kind": { "$ref": "#/$defs/valueKind" },
+        "enum_values": { "type": "array", "items": { "type": "string" } },
+        "constraints": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "option": {
+      "type": "object",
+      "required": ["id", "forms", "label", "setting", "arity", "description", "provenance"],
+      "properties": {
+        "id": { "type": "string" },
+        "forms": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/optionForm" } },
+        "label": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+        "setting": { "enum": ["flag", "--arg=V", "--arg V", "optional-arg"] },
+        "arity": { "enum": ["nullary", "one", "optional", "many"] },
+        "description": { "type": "string" },
+        "repeatable": { "type": "boolean" },
+        "value": { "$ref": "#/$defs/valueSpec" },
+        "provenance": { "$ref": "#/$defs/provenance" },
+        "field_provenance": {
+          "type": "object",
+          "description": "Per-subfield overrides (label, forms, description, value) where the method differs.",
+          "additionalProperties": { "$ref": "#/$defs/provenance" }
+        }
+      },
+      "additionalProperties": true
+    },
+    "positional": {
+      "type": "object",
+      "required": ["name", "label", "description", "kind", "required", "arity", "order", "input_variables", "output_variables", "provenance"],
+      "properties": {
+        "name": { "type": "string" },
+        "label": { "type": "string" },
+        "description": { "type": "string" },
+        "kind": { "$ref": "#/$defs/valueKind" },
+        "required": { "type": "boolean" },
+        "arity": { "enum": ["one", "optional", "many"] },
+        "order": { "type": "integer", "minimum": 1 },
+        "input_variables": { "type": "array", "items": { "type": "string" } },
+        "output_variables": { "type": "array", "items": { "type": "string" } },
+        "provenance": { "$ref": "#/$defs/provenance" }
+      },
+      "additionalProperties": true
+    },
+    "outcomeValue": {
+      "type": "object",
+      "required": ["extensible", "text", "effects"],
+      "properties": {
+        "extensible": { "const": true, "description": "This sub-object is not fixed; unknown keys are preserved." },
+        "text": { "type": "string" },
+        "exit_status": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        },
+        "effects": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["kind"],
+            "properties": {
+              "kind": { "enum": ["stdout", "fs-read", "fs-write", "net", "process", "device", "ipc", "none"] },
+              "description": { "type": "string" },
+              "text": { "type": "string" }
+            },
+            "additionalProperties": true
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "reference": {
+      "type": "object",
+      "required": ["name", "resolved", "provenance"],
+      "properties": {
+        "name": { "type": "string" },
+        "section": { "type": ["string", "integer", "null"] },
+        "resolved": { "type": "boolean" },
+        "target": { "type": ["string", "null"], "description": "Card path when resolved; null when a stub." },
+        "provenance": { "$ref": "#/$defs/provenance" }
+      },
+      "additionalProperties": true
+    },
+    "coverageValue": {
+      "type": "object",
+      "required": ["man", "help", "subhelp", "completions", "info", "docdir", "whatis", "pkgdesc"],
+      "properties": {
+        "man": { "$ref": "#/$defs/coverageEntry" },
+        "help": { "$ref": "#/$defs/coverageEntry" },
+        "subhelp": { "$ref": "#/$defs/coverageEntry" },
+        "completions": { "$ref": "#/$defs/coverageEntry" },
+        "info": { "$ref": "#/$defs/coverageEntry" },
+        "docdir": { "$ref": "#/$defs/coverageEntry" },
+        "whatis": { "$ref": "#/$defs/coverageEntry" },
+        "pkgdesc": { "$ref": "#/$defs/coverageEntry" }
+      },
+      "additionalProperties": { "$ref": "#/$defs/coverageEntry" }
+    },
+    "coverageEntry": {
+      "type": "object",
+      "required": ["present"],
+      "properties": {
+        "present": { "type": "boolean" },
+        "count": { "type": "integer", "minimum": 0 },
+        "files": { "type": "array", "items": { "type": "string" } },
+        "notes": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "disagreement": {
+      "type": "object",
+      "required": ["field", "sources", "note"],
+      "properties": {
+        "field": { "type": "string" },
+        "item": { "type": "string" },
+        "sources": { "type": "array", "items": { "$ref": "#/$defs/source" } },
+        "note": { "type": "string" },
+        "resolution": { "enum": ["recorded", "unresolved", "preferred-man", "preferred-help", "preferred-completions", "deferred"] }
+      },
+      "additionalProperties": true
+    },
+    "programField": {
+      "allOf": [
+        { "$ref": "#/$defs/field" },
+        { "properties": { "value": { "$ref": "#/$defs/programValue" } } }
+      ]
+    },
+    "synopsisField": {
+      "allOf": [
+        { "$ref": "#/$defs/field" },
+        { "properties": { "value": { "$ref": "#/$defs/synopsisValue" } } }
+      ]
+    },
+    "descriptionField": {
+      "allOf": [
+        { "$ref": "#/$defs/field" },
+        { "properties": { "value": { "$ref": "#/$defs/descriptionValue" } } }
+      ]
+    },
+    "descriptionSynthField": {
+      "allOf": [
+        { "$ref": "#/$defs/field" },
+        { "properties": { "value": { "$ref": "#/$defs/descriptionSynthValue" } } }
+      ]
+    },
+    "usageField": {
+      "allOf": [
+        { "$ref": "#/$defs/field" },
+        { "properties": { "value": { "$ref": "#/$defs/usageValue" } } }
+      ]
+    },
+    "inputsField": {
+      "allOf": [
+        { "$ref": "#/$defs/field" },
+        { "properties": { "value": { "type": "array", "items": { "$ref": "#/$defs/ioItem" } } } }
+      ]
+    },
+    "outputsField": {
+      "allOf": [
+        { "$ref": "#/$defs/field" },
+        { "properties": { "value": { "type": "array", "items": { "$ref": "#/$defs/ioItem" } } } }
+      ]
+    },
+    "optionsField": {
+      "allOf": [
+        { "$ref": "#/$defs/field" },
+        { "properties": { "value": { "type": "array", "items": { "$ref": "#/$defs/option" } } } }
+      ]
+    },
+    "positionalsField": {
+      "allOf": [
+        { "$ref": "#/$defs/field" },
+        { "properties": { "value": { "type": "array", "items": { "$ref": "#/$defs/positional" } } } }
+      ]
+    },
+    "outcomeField": {
+      "allOf": [
+        { "$ref": "#/$defs/field" },
+        { "properties": { "value": { "$ref": "#/$defs/outcomeValue" } } }
+      ]
+    },
+    "referencesField": {
+      "allOf": [
+        { "$ref": "#/$defs/field" },
+        { "properties": { "value": { "type": "array", "items": { "$ref": "#/$defs/reference" } } } }
+      ]
+    },
+    "coverageField": {
+      "allOf": [
+        { "$ref": "#/$defs/field" },
+        { "properties": { "value": { "$ref": "#/$defs/coverageValue" } } }
+      ]
+    }
+  }
+}
