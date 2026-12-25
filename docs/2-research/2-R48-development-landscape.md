@@ -275,7 +275,7 @@ forms, depth 2), `harvest/subcommands_macos.py`, `harvest/organize.py`,
 - **macOS**: the SDK man tree is a duplicate of many baseline man1/man4/man5/man7/man8 pages plus
   the unique man2/man3/perl/Tcl pages; the four trees were merged with first-source-wins, so a
   collision keeps the CLT/Xcode page. Apple's man pages are proprietary (`redistribute: false`).
-- **Deny list** (R-PROG-10) removes `init`/`rm`/`mv`/`fsck*` from git's subcommands (17 of 1,415)
+- **Deny list** (R-PROG-10) removes `init`/`rm`/`mv`/`fsck*` from git's subcommands (16 of 1,214)
   and the package-manager subcommands (`apt`, `dnf`, `pacman`, `zypper`, `emerge`) by design.
 - **Case-insensitive host fs**: two man pages whose names differ only in case (`PAM.7.gz` /
   `pam.7.gz`) cannot both be stored on APFS; the second is skipped (the baseline has the same
