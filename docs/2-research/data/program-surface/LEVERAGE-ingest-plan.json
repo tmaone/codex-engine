@@ -1,0 +1,207 @@
+{
+ "schema": "LEVERAGE-ingest-plan/v1",
+ "generated": "2026-12-25",
+ "task": "2-R46",
+ "principles": [
+  "build-time only: nothing here is redistributed, only its derived records and their spans",
+  "every ingested sentence keeps the source id, licence and span (protocol 26 A1)",
+  "ingest is a build step with a manifest (url, sha256, licence, fetched_at) under data/sources/",
+  "a source may add coverage or descriptions; it may never create a card option without a record (G1-G5)"
+ ],
+ "phases": [
+  {
+   "phase": 0,
+   "name": "cheap structured web metadata",
+   "when": "first (0.5 day)",
+   "download_mb": 70,
+   "sources": [
+    "tldr-pages (git clone --depth 1)",
+    "Homebrew formula.json",
+    "Ubuntu command-not-found commands.db (from an ubuntu image)",
+    "nix-json release assets (nixos/home-manager/darwin)"
+   ],
+   "yields": [
+    "tldr: 4,855 common pages, 1,120 of our names \u2192 usage examples, synopsis labels, linguistic seeds",
+    "brew: 8,803 desc (synopsis field for user-installed tools; excluded from the OS baseline but the later layer), 545 caveats \u2192 config/env hints",
+    "nixos: 22,628 typed system options; home-manager: 4,561; nix-darwin: 1,080 \u2192 protocol 25 system-level knobs with defaults, types and descriptions",
+    "command-not-found: command\u2192package for Ubuntu, fills owner/description hops"
+   ],
+   "disk": "\u22480.5 GB unpacked; no new store (SQLite/JSON)"
+  },
+  {
+   "phase": 1,
+   "name": "completion specs as option metadata",
+   "when": "after phase 0 (2-3 days)",
+   "download_mb": 120,
+   "sources": [
+    "carapace-bin (git clone + `carapace --list`, or AST scan of completers/*/*.go)",
+    "withfig/autocomplete src/*.ts (archived, MIT)",
+    "carapace-spec schema.json"
+   ],
+   "yields": [
+    "carapace: 1,404 completer names, 517 of ours; flag name + one-line description + value completions \u2192 options[].description, forms, arity hints",
+    "fig: 1,434 spec names, 179 of ours (286 shared with carapace); subcommand trees + arg descriptions",
+    "union: 543 of 4,456 names (12.2%) \u2014 developer/CLI tools, not the system surface",
+    "also a comparison channel: spec flag set vs man/help flag set \u2192 missing_record and disagreement candidates"
+   ],
+   "disk": "\u22481 GB repo checkouts; derived table a few MB"
+  },
+  {
+   "phase": 2,
+   "name": "development-level documentation",
+   "when": "parallel to phase 1 (2 days)",
+   "download_mb": 400,
+   "sources": [
+    "Linux man-pages upstream tarball (man-pages-6.x)",
+    "manpages-dev / manpages-posix packages per family (already planned in protocol 27 \u00a76)",
+    "xcode-man-pages 14,003 HTML (local-only)",
+    "systemd man XML (508)",
+    "kernel Documentation/ RST (sysctl, kconfig, module params)"
+   ],
+   "yields": [
+    "man 2/3 coverage for the Linux families (currently 1 page man2 / 17 man3 on Ubuntu)",
+    "macOS development level: Xcode man pages (marked local-only, redistribute:false)",
+    "system level: systemd unit/directive grammar, kernel sysctl and Kconfig docs"
+   ],
+   "disk": "\u22480.3 GB text; +1.5 GB if kernel docs kept whole"
+  },
+  {
+   "phase": 3,
+   "name": "package/ownership and system schemas",
+   "when": "1 day",
+   "download_mb": 60,
+   "sources": [
+    "Debian Contents-arm64 (1.8 MB gz) + Contents-all",
+    "Arch core/extra .files",
+    "nix-index-database",
+    "AppStream DEP-11 catalog",
+    "sysctl.guide / systeroid DB",
+    "kconfiglib JSON DB",
+    "udev hwdb + modules.alias + modinfo dumps"
+   ],
+   "yields": [
+    "owner + package for every binary path, including un-installed ones (Contents has 12.6M rows per arch)",
+    "long descriptions from AppStream where /usr/share/doc is thin",
+    "system knobs: ~1,500 sysctls, ~18k Kconfig symbols, hwdb/module aliases \u2192 protocol 25 system records"
+   ],
+   "disk": "\u22480.4 GB; AppStream catalog 100-300 MB unpacked"
+  },
+  {
+   "phase": 4,
+   "name": "intent and example corpora",
+   "when": "before the next lingual produce (1 day)",
+   "download_mb": 50,
+   "sources": [
+    "NL2Bash data/bash (MIT)",
+    "UnixMan Corpus",
+    "navi cheats (CC0)",
+    "cheat/cheatsheets (MIT)",
+    "tldr translations (44 langs, 35,897 pages) only if non-English is in scope"
+   ],
+   "yields": [
+    "12k NL\u2194command pairs, ~10k man-mined pairs, cheatsheets with argument suggestions \u2192 lingual example assets and a-priori eval prompts",
+    "multilingual: 35,897 page translations if the lingual protocol ever leaves English"
+   ],
+   "disk": "\u22480.2 GB"
+  }
+ ],
+ "not_ingested": [
+  {
+   "name": "strace / bpftrace opensnoop / dtrace / shellcheck",
+   "verdict": "USE as capture tools, not sources: they produce the *observed* plane (protocol 25), one run per program, never a corpus. Cost: a sandboxed run per card; yield: config_files[] paths that no page mentions (the 2-R41 gap)."
+  },
+  {
+   "name": "man2html, ronn, scdoc, pod2man, asciidoctor, rst2man, go-md2man, goreleaser",
+   "verdict": "generators, no data; only useful to test our parser against other producers output."
+  },
+  {
+   "name": "explainshell parsed options",
+   "verdict": "potential cross-check dataset (GPL-3.0); ingest only after licence review of derived text."
+  },
+  {
+   "name": "systemd-analyze cat-config / verify",
+   "verdict": "USE: emits the effective merged config of the running system for the observed plane."
+  }
+ ],
+ "volumes": {
+  "estimated_total_download_mb": 700,
+  "estimated_disk_gb": 2.5,
+  "baseline_for_scale": "man corpus 84 MB text / 21M tokens (2-R28); 44,791 pages; 9,503 cards"
+ },
+ "licence_flags": [
+  {
+   "source": "tldr-pages",
+   "licence": "CC-BY-SA-4.0",
+   "flag": "share-alike: derived example text must carry attribution; keep source_id and licence per record"
+  },
+  {
+   "source": "Apple man pages (xcode-man-pages, host man)",
+   "licence": "proprietary",
+   "flag": "stored locally, redistribute:false (protocol 22 \u00a79); never emitted in a shipped corpus"
+  },
+  {
+   "source": "Linux man-pages",
+   "licence": "per page: BSD/MIT/GFDL",
+   "flag": "GFDL pages: no verbatim bulk redistribution without the licence text; derived short descriptions are fine"
+  },
+  {
+   "source": "NL2Bash",
+   "licence": "GPL-3.0 repo, data/bash MIT",
+   "flag": "take data/bash only"
+  },
+  {
+   "source": "Fig specs",
+   "licence": "MIT (withfig/autocomplete)",
+   "flag": "clean; repo archived, pin the commit"
+  },
+  {
+   "source": "carapace-bin",
+   "licence": "MIT",
+   "flag": "clean"
+  },
+  {
+   "source": "NixOS/nixpkgs options",
+   "licence": "MIT",
+   "flag": "clean"
+  },
+  {
+   "source": "Homebrew API",
+   "licence": "data; per-formula licence field",
+   "flag": "clean for metadata; caveats are user-facing prose, attribute Homebrew"
+  },
+  {
+   "source": "AppStream / DEP-11",
+   "licence": "per component",
+   "flag": "descriptions come from upstream projects; keep component id"
+  },
+  {
+   "source": "cheat.sh aggregation",
+   "licence": "MIT tool, mixed sheet licences",
+   "flag": "prefer the upstream sheet repos (cheat, navi/CC0, tldr) over the aggregator"
+  },
+  {
+   "source": "Launchd man page",
+   "licence": "APSL-2.0",
+   "flag": "permissive-ish; still cite"
+  }
+ ],
+ "first_pull_order": [
+  "Homebrew formula.json",
+  "nix-json nixos.json + home-manager.json + darwin.json",
+  "tldr clone",
+  "Ubuntu commands.db",
+  "Debian Contents-arm64",
+  "carapace-bin clone",
+  "withfig/autocomplete clone",
+  "man-pages tarball",
+  "sysctl.guide extract",
+  "kconfiglib DB build",
+  "AppStream DEP-11"
+ ],
+ "acceptance": [
+  "each source has a manifest entry with url, sha256, licence, fetched_at, size",
+  "every ingested record carries source_id + span or field path",
+  "coverage delta reported per protocol field (options, synopsis, config_files, env_vars, system knobs) against the 2-R28 baseline",
+  "no record created without evidence (G1-G5); disagreements go to disagreements[]"
+ ]
+}
