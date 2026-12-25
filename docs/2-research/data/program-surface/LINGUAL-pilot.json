@@ -1,0 +1,544 @@
+{
+ "meta": {
+  "schema": "LINGUAL-pilot-v1",
+  "round": "2-R44",
+  "release": "2026-12-25.1",
+  "model": "qwen4-35b-a3b-iq2_s",
+  "recipe": "2-R42 \u00a74.4 recipe as written (c 32768, wired limit 13824)",
+  "gate": {
+   "rule_version": "ling-gate-v1",
+   "v11": "record-level variant: stemmed (loose) support >= 0.80, action verb within the first words; reported beside the strict rule, see 2-R44 \u00a74"
+  },
+  "prompts": [
+   "P-desc-opt-v1",
+   "P-knob-v1",
+   "P-desc-card-v1"
+  ],
+  "floors": "LINGUAL-floors.json v1"
+ },
+ "counts": {
+  "records": 110,
+  "by_kind": {
+   "card.description": 4,
+   "option.description": 57,
+   "system_knob": 49
+  },
+  "subjects": {
+   "options": 57,
+   "options_with_anchor": 57,
+   "knob_subjects": 82,
+   "knobs_with_anchor": 49,
+   "knob_subjects_undocumented": 8,
+   "cards": 4
+  }
+ },
+ "by_kind": {
+  "card.description": {
+   "n": 4,
+   "strict_pass": 4,
+   "v11_pass": 4,
+   "below_floor": 0,
+   "above_cap": 0,
+   "adopted": {
+    "synth": 4
+   },
+   "words_p50": 685.5,
+   "words_mean": 689.5,
+   "support_strict_p50": 0.873,
+   "support_loose_p50": 0.935,
+   "support_strict_mean": 0.88,
+   "support_loose_mean": 0.936,
+   "invented_total": 0,
+   "invented_records": 0,
+   "latency_s_p50": 78.735,
+   "total_wall_s_sum": 907.7,
+   "attempts": {
+    "2": 4
+   },
+   "prompt_tokens_p50": 2336.0,
+   "out_tokens_p50": 1017.0,
+   "prompt_tokens_sum": 8729,
+   "out_tokens_sum": 3839,
+   "anchor_chars_p50": 400.0,
+   "failures_strict": [],
+   "failures_v11": [],
+   "strict_pass_rate": 1.0,
+   "v11_pass_rate": 1.0,
+   "s_per_record": 226.93
+  },
+  "option.description": {
+   "n": 57,
+   "strict_pass": 12,
+   "v11_pass": 20,
+   "below_floor": 2,
+   "above_cap": 0,
+   "adopted": {
+    "synth": 12,
+    "extractive": 37,
+    "synth-v11": 8
+   },
+   "words_p50": 15,
+   "words_mean": 15.9,
+   "support_strict_p50": 0.714,
+   "support_loose_p50": 0.8,
+   "support_strict_mean": 0.561,
+   "support_loose_mean": 0.656,
+   "invented_total": 1,
+   "invented_records": 1,
+   "latency_s_p50": 6.24,
+   "total_wall_s_sum": 556.9,
+   "attempts": {
+    "1": 36,
+    "2": 21
+   },
+   "prompt_tokens_p50": 281,
+   "out_tokens_p50": 78,
+   "prompt_tokens_sum": 16815,
+   "out_tokens_sum": 5097,
+   "anchor_chars_p50": 204,
+   "failures_strict": [
+    [
+     "G-L2 support 0.0",
+     17
+    ],
+    [
+     "G-L4 aspect action_verb",
+     14
+    ],
+    [
+     "G-L4 aspect value_kind",
+     11
+    ],
+    [
+     "G-L6 declared value",
+     11
+    ],
+    [
+     "G-L4 aspect interaction",
+     5
+    ],
+    [
+     "G-L2 support 0.625",
+     4
+    ],
+    [
+     "G-L2 support 0.778",
+     4
+    ],
+    [
+     "G-L2 support 0.667",
+     3
+    ],
+    [
+     "G-L1 below_floor",
+     2
+    ],
+    [
+     "G-L5 template/duplicate of",
+     2
+    ],
+    [
+     "G-L2 support 0.727",
+     2
+    ],
+    [
+     "G-L4 aspect default",
+     2
+    ],
+    [
+     "G-L2 support 0.6",
+     2
+    ],
+    [
+     "G-L2 support 0.7",
+     1
+    ],
+    [
+     "G-L2 support 0.636",
+     1
+    ],
+    [
+     "G-L2 support 0.733",
+     1
+    ],
+    [
+     "G-L3 invented ['--arg']",
+     1
+    ],
+    [
+     "G-L2 support 0.714",
+     1
+    ]
+   ],
+   "failures_v11": [
+    [
+     "G-L2v11 loose support",
+     26
+    ],
+    [
+     "G-L4 aspect value_kind",
+     11
+    ],
+    [
+     "G-L6 declared value",
+     11
+    ],
+    [
+     "G-L4 aspect interaction",
+     5
+    ],
+    [
+     "G-L1 below_floor",
+     2
+    ],
+    [
+     "G-L5 template/duplicate of",
+     2
+    ],
+    [
+     "G-L4 aspect default",
+     2
+    ],
+    [
+     "G-L3 invented ['--arg']",
+     1
+    ]
+   ],
+   "strict_pass_rate": 0.211,
+   "v11_pass_rate": 0.351,
+   "s_per_record": 9.77
+  },
+  "system_knob": {
+   "n": 49,
+   "strict_pass": 22,
+   "v11_pass": 30,
+   "below_floor": 0,
+   "above_cap": 1,
+   "adopted": {
+    "synth": 22,
+    "extractive": 19,
+    "synth-v11": 8
+   },
+   "words_p50": 27,
+   "words_mean": 28.1,
+   "support_strict_p50": 0.8,
+   "support_loose_p50": 0.846,
+   "support_strict_mean": 0.681,
+   "support_loose_mean": 0.802,
+   "invented_total": 0,
+   "invented_records": 0,
+   "latency_s_p50": 11.08,
+   "total_wall_s_sum": 649.8,
+   "attempts": {
+    "1": 41,
+    "2": 8
+   },
+   "prompt_tokens_p50": 382,
+   "out_tokens_p50": 148,
+   "prompt_tokens_sum": 17105,
+   "out_tokens_sum": 7590,
+   "anchor_chars_p50": 400,
+   "failures_strict": [
+    [
+     "G-L2 support 0.0",
+     7
+    ],
+    [
+     "G-L2 support 0.706",
+     3
+    ],
+    [
+     "G-L2 support 0.632",
+     2
+    ],
+    [
+     "G-L4 aspect meaning",
+     2
+    ],
+    [
+     "G-L2 support 0.611",
+     1
+    ],
+    [
+     "G-L1 above_cap",
+     1
+    ],
+    [
+     "G-L2 support 0.662",
+     1
+    ],
+    [
+     "G-L2 support 0.6",
+     1
+    ],
+    [
+     "G-L2 support 0.725",
+     1
+    ],
+    [
+     "G-L2 support 0.727",
+     1
+    ],
+    [
+     "G-L2 support 0.647",
+     1
+    ],
+    [
+     "G-L2 support 0.765",
+     1
+    ],
+    [
+     "G-L2 support 0.643",
+     1
+    ],
+    [
+     "G-L2 support 0.769",
+     1
+    ],
+    [
+     "G-L2 support 0.714",
+     1
+    ],
+    [
+     "G-L2 support 0.75",
+     1
+    ],
+    [
+     "G-L2 support 0.737",
+     1
+    ]
+   ],
+   "failures_v11": [
+    [
+     "G-L2v11 loose support",
+     16
+    ],
+    [
+     "G-L4 aspect meaning",
+     2
+    ],
+    [
+     "G-L1 above_cap",
+     1
+    ]
+   ],
+   "strict_pass_rate": 0.449,
+   "v11_pass_rate": 0.612,
+   "s_per_record": 13.26
+  }
+ },
+ "all": {
+  "n": 110,
+  "strict_pass": 38,
+  "v11_pass": 54,
+  "below_floor": 2,
+  "above_cap": 1,
+  "adopted": {
+   "synth": 38,
+   "extractive": 56,
+   "synth-v11": 16
+  },
+  "words_p50": 21.0,
+  "words_mean": 45.8,
+  "support_strict_p50": 0.767,
+  "support_loose_p50": 0.833,
+  "support_strict_mean": 0.626,
+  "support_loose_mean": 0.731,
+  "invented_total": 1,
+  "invented_records": 1,
+  "latency_s_p50": 9.0,
+  "total_wall_s_sum": 2114.3,
+  "attempts": {
+   "2": 33,
+   "1": 77
+  },
+  "prompt_tokens_p50": 299.5,
+  "out_tokens_p50": 119.0,
+  "prompt_tokens_sum": 42649,
+  "out_tokens_sum": 16526,
+  "anchor_chars_p50": 286.0,
+  "failures_strict": [
+   [
+    "G-L2 support 0.0",
+    24
+   ],
+   [
+    "G-L4 aspect action_verb",
+    14
+   ],
+   [
+    "G-L4 aspect value_kind",
+    11
+   ],
+   [
+    "G-L6 declared value",
+    11
+   ],
+   [
+    "G-L4 aspect interaction",
+    5
+   ],
+   [
+    "G-L2 support 0.625",
+    4
+   ],
+   [
+    "G-L2 support 0.778",
+    4
+   ],
+   [
+    "G-L2 support 0.727",
+    3
+   ],
+   [
+    "G-L2 support 0.667",
+    3
+   ],
+   [
+    "G-L2 support 0.6",
+    3
+   ],
+   [
+    "G-L2 support 0.706",
+    3
+   ],
+   [
+    "G-L1 below_floor",
+    2
+   ],
+   [
+    "G-L5 template/duplicate of",
+    2
+   ],
+   [
+    "G-L4 aspect default",
+    2
+   ],
+   [
+    "G-L2 support 0.714",
+    2
+   ],
+   [
+    "G-L2 support 0.632",
+    2
+   ],
+   [
+    "G-L4 aspect meaning",
+    2
+   ],
+   [
+    "G-L2 support 0.7",
+    1
+   ],
+   [
+    "G-L2 support 0.636",
+    1
+   ],
+   [
+    "G-L2 support 0.733",
+    1
+   ],
+   [
+    "G-L3 invented ['--arg']",
+    1
+   ],
+   [
+    "G-L2 support 0.611",
+    1
+   ],
+   [
+    "G-L1 above_cap",
+    1
+   ],
+   [
+    "G-L2 support 0.662",
+    1
+   ],
+   [
+    "G-L2 support 0.725",
+    1
+   ],
+   [
+    "G-L2 support 0.647",
+    1
+   ],
+   [
+    "G-L2 support 0.765",
+    1
+   ],
+   [
+    "G-L2 support 0.643",
+    1
+   ],
+   [
+    "G-L2 support 0.769",
+    1
+   ],
+   [
+    "G-L2 support 0.75",
+    1
+   ],
+   [
+    "G-L2 support 0.737",
+    1
+   ]
+  ],
+  "failures_v11": [
+   [
+    "G-L2v11 loose support",
+    42
+   ],
+   [
+    "G-L4 aspect value_kind",
+    11
+   ],
+   [
+    "G-L6 declared value",
+    11
+   ],
+   [
+    "G-L4 aspect interaction",
+    5
+   ],
+   [
+    "G-L1 below_floor",
+    2
+   ],
+   [
+    "G-L5 template/duplicate of",
+    2
+   ],
+   [
+    "G-L4 aspect default",
+    2
+   ],
+   [
+    "G-L4 aspect meaning",
+    2
+   ],
+   [
+    "G-L3 invented ['--arg']",
+    1
+   ],
+   [
+    "G-L1 above_cap",
+    1
+   ]
+  ],
+  "strict_pass_rate": 0.345,
+  "v11_pass_rate": 0.491,
+  "s_per_record": 19.22
+ },
+ "extrapolation": {
+  "options_106501_at_median_s": 289.0,
+  "knobs_82_at_median_s": 18.1,
+  "cards_2308_at_median_s": 145.5,
+  "note": "hours for options/cards, minutes for knobs; one host, one attempt counted twice where the gate asked for a regeneration"
+ },
+ "system_knob_coverage": {
+  "total_knobs": 82,
+  "documented": 74,
+  "produced": 49,
+  "note": "49 of the 82 knobs have a man-page paragraph anchor (the rest have `doc: null` in LINGUAL-system.json; 8 are undocumented T6 candidates)"
+ }
+}

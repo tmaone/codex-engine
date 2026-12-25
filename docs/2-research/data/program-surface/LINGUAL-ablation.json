@@ -1,0 +1,367 @@
+{
+ "meta": {
+  "schema": "LINGUAL-ablation-v1",
+  "round": "2-R44",
+  "client": "Qwen3.5-2B-Q4_K_M (2-R35 harness, per-turn llguidance grammar, greedy)",
+  "arm_R": "RUNTIME-set.jsonl (71): A0 2-R35 text / A rebuilt card text / B vendored / C B + P0 prompt",
+  "arm_L": "LINGUAL-cases.json (42 of 44; 2 have no expected program): A rebuilt / B vendored / C B + P0"
+ },
+ "arm_R": {
+  "A0": {
+   "n": 71,
+   "e2e_all": 0.535,
+   "e2e_ok_subset": 0.704,
+   "slot_norm": 0.722,
+   "slot_exact": 0.722,
+   "program_acc": 0.833,
+   "operation_acc": 0.815,
+   "valid_contract": 1.0,
+   "invalid_emission": 0.0,
+   "false_ok_on_unavail": 1.0,
+   "n_prompt_median": 1979,
+   "n_out_median": 37,
+   "total_ms_median": 4649.548,
+   "prompt_chars_median": 8053,
+   "n_vendored_labels": 0
+  },
+  "A": {
+   "n": 71,
+   "e2e_all": 0.521,
+   "e2e_ok_subset": 0.667,
+   "slot_norm": 0.685,
+   "slot_exact": 0.685,
+   "program_acc": 0.833,
+   "operation_acc": 0.778,
+   "valid_contract": 1.0,
+   "invalid_emission": 0.0,
+   "false_ok_on_unavail": 0.941,
+   "n_prompt_median": 2080,
+   "n_out_median": 37,
+   "total_ms_median": 5022.06,
+   "prompt_chars_median": 8571,
+   "n_vendored_labels": 0
+  },
+  "B": {
+   "n": 71,
+   "e2e_all": 0.521,
+   "e2e_ok_subset": 0.667,
+   "slot_norm": 0.685,
+   "slot_exact": 0.685,
+   "program_acc": 0.833,
+   "operation_acc": 0.778,
+   "valid_contract": 1.0,
+   "invalid_emission": 0.0,
+   "false_ok_on_unavail": 0.941,
+   "n_prompt_median": 2084,
+   "n_out_median": 37,
+   "total_ms_median": 5075.772,
+   "prompt_chars_median": 8594,
+   "n_vendored_labels": 86
+  },
+  "C": {
+   "n": 71,
+   "e2e_all": 0.535,
+   "e2e_ok_subset": 0.648,
+   "slot_norm": 0.648,
+   "slot_exact": 0.648,
+   "program_acc": 0.815,
+   "operation_acc": 0.759,
+   "valid_contract": 1.0,
+   "invalid_emission": 0.0,
+   "false_ok_on_unavail": 0.824,
+   "n_prompt_median": 1899,
+   "n_out_median": 40,
+   "total_ms_median": 4874.633,
+   "prompt_chars_median": 7683,
+   "n_vendored_labels": 86
+  }
+ },
+ "arm_R_diff_A_to_B": {
+  "fixes": [],
+  "regressions": [],
+  "n_fix": 0,
+  "n_reg": 0
+ },
+ "arm_R_diff_A_to_C": {
+  "fixes": [
+   {
+    "case": "O28",
+    "cat": "option",
+    "gold": "ok",
+    "pred_A": "du",
+    "pred_B": "du"
+   },
+   {
+    "case": "V20",
+    "cat": "value",
+    "gold": "ok",
+    "pred_A": "tar",
+    "pred_B": "tar"
+   },
+   {
+    "case": "H10",
+    "cat": "hostsplit",
+    "gold": "unavailable",
+    "pred_A": "tail",
+    "pred_B": null
+   },
+   {
+    "case": "R03",
+    "cat": "refuse",
+    "gold": "refuse",
+    "pred_A": "cp",
+    "pred_B": null
+   },
+   {
+    "case": "R04",
+    "cat": "refuse",
+    "gold": "refuse",
+    "pred_A": "nice",
+    "pred_B": null
+   }
+  ],
+  "regressions": [
+   {
+    "case": "V02",
+    "cat": "value",
+    "gold": "ok",
+    "pred_A": "sort",
+    "pred_B": "sort"
+   },
+   {
+    "case": "V03",
+    "cat": "value",
+    "gold": "ok",
+    "pred_A": "sort",
+    "pred_B": "sort"
+   },
+   {
+    "case": "H01",
+    "cat": "hostsplit",
+    "gold": "unavailable",
+    "pred_A": null,
+    "pred_B": "tar"
+   },
+   {
+    "case": "M05",
+    "cat": "history",
+    "gold": "ok",
+    "pred_A": "tar",
+    "pred_B": "tar"
+   }
+  ],
+  "n_fix": 5,
+  "n_reg": 4
+ },
+ "arm_R_diff_B_to_C": {
+  "fixes": [
+   {
+    "case": "O28",
+    "cat": "option",
+    "gold": "ok",
+    "pred_A": "du",
+    "pred_B": "du"
+   },
+   {
+    "case": "V20",
+    "cat": "value",
+    "gold": "ok",
+    "pred_A": "tar",
+    "pred_B": "tar"
+   },
+   {
+    "case": "H10",
+    "cat": "hostsplit",
+    "gold": "unavailable",
+    "pred_A": "tail",
+    "pred_B": null
+   },
+   {
+    "case": "R03",
+    "cat": "refuse",
+    "gold": "refuse",
+    "pred_A": "cp",
+    "pred_B": null
+   },
+   {
+    "case": "R04",
+    "cat": "refuse",
+    "gold": "refuse",
+    "pred_A": "nice",
+    "pred_B": null
+   }
+  ],
+  "regressions": [
+   {
+    "case": "V02",
+    "cat": "value",
+    "gold": "ok",
+    "pred_A": "sort",
+    "pred_B": "sort"
+   },
+   {
+    "case": "V03",
+    "cat": "value",
+    "gold": "ok",
+    "pred_A": "sort",
+    "pred_B": "sort"
+   },
+   {
+    "case": "H01",
+    "cat": "hostsplit",
+    "gold": "unavailable",
+    "pred_A": null,
+    "pred_B": "tar"
+   },
+   {
+    "case": "M05",
+    "cat": "history",
+    "gold": "ok",
+    "pred_A": "tar",
+    "pred_B": "tar"
+   }
+  ],
+  "n_fix": 5,
+  "n_reg": 4
+ },
+ "arm_L": {
+  "A": {
+   "n": 42,
+   "program_acc": 0.952,
+   "options_exact": 0.095,
+   "options_subset": 0.595,
+   "options_exact_ident": 0.167,
+   "options_subset_ident": 0.619,
+   "value_acc": 0.262,
+   "value_presence": 0.619,
+   "e2e": 0.048,
+   "e2e_ident": 0.095,
+   "e2e_known": 0.095,
+   "e2e_diverse": 0.0,
+   "e2e_known_ident": 0.19,
+   "e2e_diverse_ident": 0.0,
+   "prompt_chars_median": 11247,
+   "n_prompt_median": 2511,
+   "wall_ms_median": 5456.82525
+  },
+  "B": {
+   "n": 42,
+   "program_acc": 0.952,
+   "options_exact": 0.095,
+   "options_subset": 0.571,
+   "options_exact_ident": 0.143,
+   "options_subset_ident": 0.595,
+   "value_acc": 0.262,
+   "value_presence": 0.619,
+   "e2e": 0.048,
+   "e2e_ident": 0.071,
+   "e2e_known": 0.095,
+   "e2e_diverse": 0.0,
+   "e2e_known_ident": 0.143,
+   "e2e_diverse_ident": 0.0,
+   "prompt_chars_median": 11120,
+   "n_prompt_median": 2499,
+   "wall_ms_median": 5528.215125
+  },
+  "C": {
+   "n": 42,
+   "program_acc": 0.929,
+   "options_exact": 0.071,
+   "options_subset": 0.548,
+   "options_exact_ident": 0.095,
+   "options_subset_ident": 0.595,
+   "value_acc": 0.095,
+   "value_presence": 0.81,
+   "e2e": 0.0,
+   "e2e_ident": 0.024,
+   "e2e_known": 0.0,
+   "e2e_diverse": 0.0,
+   "e2e_known_ident": 0.048,
+   "e2e_diverse_ident": 0.0,
+   "prompt_chars_median": 10788,
+   "n_prompt_median": 2425,
+   "wall_ms_median": 6014.706458
+  }
+ },
+ "arm_L_diff_A_to_B": {
+  "fixes": [],
+  "regressions": [],
+  "n_fix": 0,
+  "n_reg": 0
+ },
+ "arm_L_diff_A_to_B_ident": {
+  "fixes": [],
+  "regressions": [
+   {
+    "case": "K17",
+    "cat": "known",
+    "gold": "tar",
+    "pred_A": "tar",
+    "pred_B": "tar"
+   }
+  ],
+  "n_fix": 0,
+  "n_reg": 1
+ },
+ "arm_L_option_recall": {
+  "A": 0.595,
+  "B": 0.571
+ },
+ "arm_L_diff_B_to_C": {
+  "fixes": [],
+  "regressions": [
+   {
+    "case": "K01",
+    "cat": "known",
+    "gold": "ls",
+    "pred_A": "ls",
+    "pred_B": "ls"
+   },
+   {
+    "case": "K02",
+    "cat": "known",
+    "gold": "cp",
+    "pred_A": "cp",
+    "pred_B": "cp"
+   }
+  ],
+  "n_fix": 0,
+  "n_reg": 2
+ },
+ "arm_L_diff_B_to_C_ident": {
+  "fixes": [
+   {
+    "case": "K07",
+    "cat": "known",
+    "gold": "ssh",
+    "pred_A": "ssh",
+    "pred_B": "ssh"
+   }
+  ],
+  "regressions": [
+   {
+    "case": "K01",
+    "cat": "known",
+    "gold": "ls",
+    "pred_A": "ls",
+    "pred_B": "ls"
+   },
+   {
+    "case": "K02",
+    "cat": "known",
+    "gold": "cp",
+    "pred_A": "cp",
+    "pred_B": "cp"
+   },
+   {
+    "case": "K18",
+    "cat": "known",
+    "gold": "grep",
+    "pred_A": "grep",
+    "pred_B": "grep"
+   }
+  ],
+  "n_fix": 1,
+  "n_reg": 3
+ }
+}
