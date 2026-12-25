@@ -36,8 +36,10 @@ import numpy as np
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 GRAPH_DIR = os.path.join(REPO, "data", "graph")
-CARDS_DIR = os.path.join(GRAPH_DIR, "cards")
-DB_PATH = os.path.join(GRAPH_DIR, "graph.db")
+# defaults: the F1 prototype store under data/graph; override with GRAPH_DB / GRAPH_CARDS to run
+# the same graph over the full card store (data/cards, 2-R40)
+CARDS_DIR = os.environ.get("GRAPH_CARDS", os.path.join(GRAPH_DIR, "cards"))
+DB_PATH = os.environ.get("GRAPH_DB", os.path.join(GRAPH_DIR, "graph.db"))
 CALIB_PATH = os.path.join(REPO, "docs", "2-research", "data", "program-surface", "CONF-calibration.json")
 
 SCHEMA = """
@@ -95,13 +97,21 @@ def rec_id(*parts) -> str:
 
 
 def load_cards(cards_dir: str = CARDS_DIR):
-    """Yield (snapshot, card) for every card file under cards_dir."""
+    """Yield (snapshot, card, manifest) for every card under cards_dir.
+
+    Two layouts: the F1 prototype store (<snap>/<name>.json) and the protocol-23 card store
+    (<snap>/<name>/card.json, 2-R40).  Detected per directory.
+    """
     manifest = json.load(open(os.path.join(cards_dir, "_manifest.json")))
     for snap in manifest["snapshots"]:
         d = os.path.join(cards_dir, snap)
+        if not os.path.isdir(d):
+            continue
         for f in sorted(os.listdir(d)):
             if f.endswith(".json"):
                 yield snap, json.load(open(os.path.join(d, f))), manifest
+            elif os.path.isfile(os.path.join(d, f, "card.json")):
+                yield snap, json.load(open(os.path.join(d, f, "card.json"))), manifest
 
 
 # --------------------------------------------------------------------------- confidence (2-R31)

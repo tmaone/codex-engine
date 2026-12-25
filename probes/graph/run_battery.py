@@ -20,7 +20,7 @@ REPO = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 import graph  # noqa: E402
 
-OUT = os.path.join(REPO, "data", "graph")
+OUT = os.environ.get("GRAPH_OUT", os.path.join(REPO, "data", "graph"))
 
 
 def timed(fn, n=3):
@@ -94,7 +94,7 @@ def coverage_numbers(db_path=graph.DB_PATH):
     out["semantic"] = json.loads(q("SELECT value FROM meta WHERE key='semantic'")[0][0]) if q("SELECT value FROM meta WHERE key='semantic'") else {}
     out["build"] = json.loads(q("SELECT value FROM meta WHERE key='build'")[0][0])
     # card-level numbers from the build stats
-    stats_path = os.path.join(OUT, "cards", "_build_stats.json")
+    stats_path = os.path.join(graph.CARDS_DIR, "_build_stats.json")
     if os.path.isfile(stats_path):
         st = [s for s in json.load(open(stats_path)) if "error" not in s]
         ms = sorted(s["build_ms"] for s in st)
@@ -103,8 +103,11 @@ def coverage_numbers(db_path=graph.DB_PATH):
                                 "p95": round(ms[int(0.95 * (len(ms) - 1))], 1), "max": round(ms[-1], 1),
                                 "total_s": round(sum(ms) / 1000, 2)}
         out["cards"] = len(st)
-        out["gates_pass"] = {g: sum(1 for s in st if s["gates"].get(g)) for g in
-                            ("G1_forms_in_doc", "G2_dash", "G3_labels", "G4_kinds", "G8_words")}
+        gate_keys = ("G1_forms_in_doc", "G2_dash", "G3_labels", "G4_kinds", "G8_words")
+        if st and "G8_words" not in st[0]["gates"] and "G8_description" in st[0]["gates"]:
+            # protocol-23 stats (2-R40) name the description gate G8_description
+            gate_keys = ("G1_forms_in_doc", "G2_dash", "G3_labels", "G4_kinds", "G8_description")
+        out["gates_pass"] = {g: sum(1 for s in st if s["gates"].get(g)) for g in gate_keys}
         out["source_use"] = {k: sum(1 for s in st if s.get(k)) for k in
                              ("man_used", "help_used", "comp_used", "whatis_used", "pkgdesc_used")}
         out["usage_form_counts"] = {k: sum(s.get(k, 0) for s in st) for k in

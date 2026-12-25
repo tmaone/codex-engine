@@ -1,0 +1,646 @@
+{
+ "generated_at": "2026-12-25T04:50:52Z",
+ "graph": {
+  "f1": {
+   "cards": 476,
+   "programs": {
+    "alpine-3.24": 119,
+    "fedora-45": 119,
+    "macos-27.3": 119,
+    "ubuntu-26.04": 119
+   },
+   "n_nodes": 9820,
+   "n_edges": 21133,
+   "n_operations": 1594,
+   "nodes_by_type": {
+    "capability": 3,
+    "class": 7,
+    "doc": 958,
+    "host": 4,
+    "kind": 7,
+    "operation": 1594,
+    "option": 4900,
+    "positional": 173,
+    "program": 476,
+    "reference": 301,
+    "value": 1397
+   },
+   "edges_by_type": {
+    "consumes": 224,
+    "documented_by": 3941,
+    "equivalent_to": 2751,
+    "has_option": 4900,
+    "has_positional": 173,
+    "in_class": 476,
+    "in_host": 476,
+    "provides": 494,
+    "requires": 631,
+    "resolves_to": 4345,
+    "sees_also": 1325,
+    "takes_value": 1397
+   },
+   "options": 4900,
+   "zero_option_cards": 81
+  },
+  "full": {
+   "nodes": 172358,
+   "edges": 382115,
+   "ops": 17148,
+   "nodes_by_type": {
+    "capability": 3,
+    "class": 7,
+    "doc": 13916,
+    "host": 9,
+    "kind": 12,
+    "operation": 17148,
+    "option": 94242,
+    "positional": 3442,
+    "program": 9502,
+    "reference": 1600,
+    "value": 32477
+   },
+   "edges_by_type": {
+    "consumes": 5297,
+    "documented_by": 61855,
+    "equivalent_to": 53622,
+    "has_option": 94242,
+    "has_positional": 3442,
+    "in_class": 9502,
+    "in_host": 9502,
+    "provides": 9994,
+    "requires": 14129,
+    "resolves_to": 70770,
+    "sees_also": 17283,
+    "takes_value": 32477
+   }
+  },
+  "full_wall_seconds": 44.3,
+  "full_semantic": {
+   "embedder_kind": "tfidf-fallback",
+   "embedder": "TF-IDF (unigram+bigram, l2-normalised, numpy)",
+   "dim": 4096,
+   "file_sha256": "b08998119ecba0d8c4c007906e1e4d579c8962249386e48e1f1b26669dd7d395",
+   "model_path": "",
+   "n_units": 122474,
+   "n_program_units": 28232,
+   "n_option_units": 94242,
+   "seconds_load": 3.61,
+   "seconds_embed": 5.93,
+   "ms_per_unit": 0.05,
+   "built_at": "2026-12-25T04:49:09Z"
+  },
+  "full_db_bytes": 2333556736
+ },
+ "queries": {
+  "Q1": {
+   "question": "which programs have an option whose label is verbose",
+   "f1_bge": {
+    "summary": "28 programs: chgrp, chmod, chown, cmp, cp, cpio, du, gunzip, gzip, head, iconv, install...",
+    "latency_ms": 0.7
+   },
+   "f1_tfidf": {
+    "summary": "28 programs: chgrp, chmod, chown, cmp, cp, cpio, du, gunzip, gzip, head, iconv, install...",
+    "latency_ms": 0.674
+   },
+   "full_tfidf": {
+    "summary": "526 programs: aarch64-redhat-linux-gnu-pkg-config, aarch64-suse-linux-gnu-pkg-config, aarch64-unknown-linux-gnu-gcov, aarch64-unknown-linux-gnu-gcov-16, aarch64-unknown-linux-gnu-ld, aarch64-unknown-linux-gnu-ld.bfd, aarch64-unknown-linux-gnu-objcopy, aarch64-unknown-linux-gnu-pkg-config, aarch64-unknown-linux-gnu-pkgconf, aarch64-unknown-linux-gnu-strip, aclocal, aclocal-1.19...",
+    "latency_ms": 16.936
+   }
+  },
+  "Q2": {
+   "question": "caps: tar --zstd on each installed host (D170 resolver)",
+   "f1_bge": {
+    "summary": "alpine-3.24: ERROR behaviour_unavailable_on_host; fedora-45: --zstd; macos-27.3: --zstd; ubuntu-26.04: --zstd",
+    "latency_ms": 0.097
+   },
+   "f1_tfidf": {
+    "summary": "alpine-3.24: ERROR behaviour_unavailable_on_host; fedora-45: --zstd; macos-27.3: --zstd; ubuntu-26.04: --zstd",
+    "latency_ms": 0.098
+   },
+   "full_tfidf": {
+    "summary": "alpine-3.24: ERROR behaviour_unavailable_on_host; arch: --zstd; debian-13: --zstd; fedora-45: --zstd; gentoo: --zstd; macos-27.3: --zstd; nixos-system-26.11: --zstd; opensuse-tumbleweed: --zstd; ubuntu-26.04: --zstd",
+    "latency_ms": 0.197
+   }
+  },
+  "Q3": {
+   "question": "operations: sort general-numeric-sort resolved on macOS vs Ubuntu vs Fedora vs Alpine",
+   "f1_bge": {
+    "summary": "alpine-3.24: -g; fedora-45: --general-numeric-sort; macos-27.3: --general-numeric-sort; ubuntu-26.04: --general-numeric-sort",
+    "latency_ms": 0.106
+   },
+   "f1_tfidf": {
+    "summary": "alpine-3.24: -g; fedora-45: --general-numeric-sort; macos-27.3: --general-numeric-sort; ubuntu-26.04: --general-numeric-sort",
+    "latency_ms": 0.101
+   },
+   "full_tfidf": {
+    "summary": "alpine-3.24: -g; arch: --general-numeric-sort; debian-13: --general-numeric-sort; fedora-45: --general-numeric-sort; gentoo: --general-numeric-sort; macos-27.3: --general-numeric-sort; nixos-system-26.11: --general-numeric-sort; opensuse-tumbleweed: --general-numeric-sort; ubuntu-26.04: --general-numeric-sort",
+    "latency_ms": 0.213
+   }
+  },
+  "Q4": {
+   "question": "resolve: sort output-file with a value (per-host spelling and attachment)",
+   "f1_bge": {
+    "summary": "alpine-3.24: -o out.txt; fedora-45: --output=out.txt; macos-27.3: --output=out.txt; ubuntu-26.04: --output out.txt",
+    "latency_ms": 0.105
+   },
+   "f1_tfidf": {
+    "summary": "alpine-3.24: -o out.txt; fedora-45: --output=out.txt; macos-27.3: --output=out.txt; ubuntu-26.04: --output out.txt",
+    "latency_ms": 0.102
+   },
+   "full_tfidf": {
+    "summary": "alpine-3.24: -o out.txt; arch: --output=out.txt; debian-13: --output=out.txt; fedora-45: --output=out.txt; gentoo: --output=out.txt; macos-27.3: --output=out.txt; nixos-system-26.11: --output=out.txt; opensuse-tumbleweed: --output=out.txt; ubuntu-26.04: --output out.txt",
+    "latency_ms": 0.206
+   }
+  },
+  "Q5": {
+   "question": "operations over one program (sort): every operation and its per-host resolution",
+   "f1_bge": {
+    "summary": "30 operations; batch-size=3/4; buffer-size=3/4; check=4/4; compress-program=3/4; debug-output=3/4; dictionary-order=4/4; field-separator=4/4; files0-from=3/4 ...",
+    "latency_ms": 3.253
+   },
+   "f1_tfidf": {
+    "summary": "30 operations; batch-size=3/4; buffer-size=3/4; check=4/4; compress-program=3/4; debug-output=3/4; dictionary-order=4/4; field-separator=4/4; files0-from=3/4 ...",
+    "latency_ms": 3.029
+   },
+   "full_tfidf": {
+    "summary": "30 operations; batch-size=8/4; buffer-size=8/4; check=8/4; compress-program=8/4; debug-output=8/4; dictionary-order=9/4; field-separator=9/4; files0-from=8/4 ...",
+    "latency_ms": 5.963
+   }
+  },
+  "Q6": {
+   "question": "see_also neighbours of sort on macOS (reference graph)",
+   "f1_bge": {
+    "summary": "comm(1)(resolved), join(1)(stub), uniq(1)(resolved)",
+    "latency_ms": 1.669
+   },
+   "f1_tfidf": {
+    "summary": "comm(1)(resolved), join(1)(stub), uniq(1)(resolved)",
+    "latency_ms": 1.616
+   },
+   "full_tfidf": {
+    "summary": "comm(1)(resolved), join(1)(resolved), uniq(1)(resolved)",
+    "latency_ms": 39.914
+   }
+  },
+  "Q7": {
+   "question": "see_also neighbours of sort on fedora (GNU man page)",
+   "f1_bge": {
+    "summary": "shuf(1)(stub), uniq(1)(resolved)",
+    "latency_ms": 1.93
+   },
+   "f1_tfidf": {
+    "summary": "shuf(1)(stub), uniq(1)(resolved)",
+    "latency_ms": 1.636
+   },
+   "full_tfidf": {
+    "summary": "shuf(1)(resolved), uniq(1)(resolved)",
+    "latency_ms": 38.862
+   }
+  },
+  "Q8": {
+   "question": "pattern: programs that provide data and have an option labelled output-file",
+   "f1_bge": {
+    "summary": "13 program cards: base64@macos-27.3, df@fedora-45, df@ubuntu-26.04, iconv@fedora-45, iconv@ubuntu-26.04, sort@alpine-3.24, sort@fedora-45, sort@macos-27.3...",
+    "latency_ms": 0.252
+   },
+   "f1_tfidf": {
+    "summary": "13 program cards: base64@macos-27.3, df@fedora-45, df@ubuntu-26.04, iconv@fedora-45, iconv@ubuntu-26.04, sort@alpine-3.24, sort@fedora-45, sort@macos-27.3...",
+    "latency_ms": 0.252
+   },
+   "full_tfidf": {
+    "summary": "454 program cards: aarch64-unknown-linux-gnu-gcov-tool@gentoo, aarch64-unknown-linux-gnu-ld@gentoo, aarch64-unknown-linux-gnu-ld.bfd@gentoo, aclocal@gentoo, aclocal-1.19@gentoo, ar@arch, asn1Coding@arch, asn1Coding@gentoo...",
+    "latency_ms": 9.868
+   }
+  },
+  "Q9": {
+   "question": "options of tar on macOS (label, forms, arity, value kind, confidence)",
+   "f1_bge": {
+    "summary": "91 options; e.g. absolute-paths(nullary), acls(nullary), append(nullary), auto-compress(nullary), block-size(one), bzip(nullary)",
+    "latency_ms": 0.584
+   },
+   "f1_tfidf": {
+    "summary": "91 options; e.g. absolute-paths(nullary), acls(nullary), append(nullary), auto-compress(nullary), block-size(one), bzip(nullary)",
+    "latency_ms": 0.611
+   },
+   "full_tfidf": {
+    "summary": "91 options; e.g. absolute-paths(nullary), acls(nullary), append(nullary), auto-compress(nullary), block-size(one), bzip(nullary)",
+    "latency_ms": 0.591
+   }
+  },
+  "Q10": {
+   "question": "caps: sort stable-sort / reverse-order across hosts (behaviour vocabulary gap)",
+   "f1_bge": {
+    "summary": "stable-sort: alpine-3.24=ERROR:behaviour_unavailable_on_host, fedora-45=ERROR:behaviour_unavailable_on_host, macos-27.3=ERROR:behaviour_unavailable_on_host, ubuntu-26.04=ERROR:behaviour_unavailable_on_host; reverse-order: alpine-3.24=-r, fedora-45=--reverse, macos-27.3=--reverse, ubuntu-26.04=--reverse",
+    "latency_ms": 0.182
+   },
+   "f1_tfidf": {
+    "summary": "stable-sort: alpine-3.24=ERROR:behaviour_unavailable_on_host, fedora-45=ERROR:behaviour_unavailable_on_host, macos-27.3=ERROR:behaviour_unavailable_on_host, ubuntu-26.04=ERROR:behaviour_unavailable_on_host; reverse-order: alpine-3.24=-r, fedora-45=--reverse, macos-27.3=--reverse, ubuntu-26.04=--reverse",
+    "latency_ms": 0.248
+   },
+   "full_tfidf": {
+    "summary": "stable-sort: alpine-3.24=ERROR:behaviour_unavailable_on_host, arch=ERROR:behaviour_unavailable_on_host, debian-13=ERROR:behaviour_unavailable_on_host, fedora-45=ERROR:behaviour_unavailable_on_host, gentoo=ERROR:behaviour_unavailable_on_host, macos-27.3=ERROR:behaviour_unavailable_on_host, nixos-system-26.11=ERROR:behaviour_unavailable_on_host, opensuse-tumbleweed=ERROR:behaviour_unavailable_on_host, ubuntu-26.04=ERROR:behaviour_unavailable_on_host; reverse-order: alpine-3.24=-r, arch=--reverse, debian-13=--reverse, fedora-45=--reverse, gentoo=--reverse, macos-27.3=--reverse, nixos-system-26.11=--reverse, opensuse-tumbleweed=--reverse, ubuntu-26.04=--reverse",
+    "latency_ms": 0.344
+   }
+  },
+  "Q11": {
+   "question": "caps: grep perl-regexp across hosts (GNU-vs-BSD implementation split)",
+   "f1_bge": {
+    "summary": "alpine-3.24: ERROR behaviour_unavailable_on_host; fedora-45: --perl-regexp; macos-27.3: ERROR behaviour_unavailable_on_host; ubuntu-26.04: --perl-regexp",
+    "latency_ms": 0.091
+   },
+   "f1_tfidf": {
+    "summary": "alpine-3.24: ERROR behaviour_unavailable_on_host; fedora-45: --perl-regexp; macos-27.3: ERROR behaviour_unavailable_on_host; ubuntu-26.04: --perl-regexp",
+    "latency_ms": 0.092
+   },
+   "full_tfidf": {
+    "summary": "alpine-3.24: ERROR behaviour_unavailable_on_host; arch: --perl-regexp; debian-13: --perl-regexp; fedora-45: --perl-regexp; gentoo: --perl-regexp; macos-27.3: ERROR behaviour_unavailable_on_host; nixos-system-26.11: --perl-regexp; opensuse-tumbleweed: --perl-regexp; ubuntu-26.04: --perl-regexp",
+    "latency_ms": 0.205
+   }
+  },
+  "Q12": {
+   "question": "caps: sort check-sorted with optional value (per-host optional-argument shape)",
+   "f1_bge": {
+    "summary": "alpine-3.24: -c; fedora-45: --check=quiet; macos-27.3: --check=quiet; ubuntu-26.04: --check[=quiet]",
+    "latency_ms": 0.107
+   },
+   "f1_tfidf": {
+    "summary": "alpine-3.24: -c; fedora-45: --check=quiet; macos-27.3: --check=quiet; ubuntu-26.04: --check[=quiet]",
+    "latency_ms": 0.107
+   },
+   "full_tfidf": {
+    "summary": "alpine-3.24: -c; arch: --check=quiet; debian-13: --check=quiet; fedora-45: --check=quiet; gentoo: --check=quiet; macos-27.3: --check=quiet; nixos-system-26.11: --check=quiet; opensuse-tumbleweed: ERROR behaviour_unavailable_on_host; ubuntu-26.04: --check[=quiet]",
+    "latency_ms": 0.208
+   }
+  },
+  "S1": {
+   "question": "semantic (program aggregate): show hidden files when listing a directory",
+   "f1_bge": {
+    "summary": "tar@ubuntu(option,0.8292); ls@alpine(option,0.805); df@alpine(option,0.782); grep@alpine(option,0.7615); du@alpine(option,0.761)",
+    "latency_ms": 2.924
+   },
+   "f1_tfidf": {
+    "summary": "mount@ubuntu(option,0.3547); which@fedora(option,0.3509); rmdir@alpine(program,0.3507); tar@fedora(option,0.2928); mktemp@fedora(option,0.2891)",
+    "latency_ms": 6.078
+   },
+   "full_tfidf": {
+    "summary": "cryptsetup@arch(option,0.4836); klist@macos(option,0.4337); objcopy@gentoo(option,0.4297); aarch64-unknown-linux-gnu-objcopy@gentoo(option,0.4297); systemd-dissect@arch(option,0.3349)",
+    "latency_ms": 117.049
+   }
+  },
+  "S1o": {
+   "question": "semantic (option units): show hidden files when listing a directory",
+   "f1_bge": {
+    "summary": "tar@ubuntu show-omitted-dirs(0.8292); tar@fedora show-omitted-dirs(0.8284); ls@alpine directory(0.805); ls@fedora directory(0.7876); df@alpine all(0.782)",
+    "latency_ms": 3.393
+   },
+   "f1_tfidf": {
+    "summary": "mount@ubuntu show-labels(0.3547); which@fedora show-tilde(0.3509); tar@fedora show-omitted-dirs(0.2928); tar@ubuntu show-omitted-dirs(0.2928); mktemp@fedora directory(0.2891)",
+    "latency_ms": 6.373
+   },
+   "full_tfidf": {
+    "summary": "cryptsetup@arch tcrypt-hidden(0.4836); cryptsetup@nixos tcrypt-hidden(0.4836); cryptsetup@fedora tcrypt-hidden(0.4836); klist@macos hidden(0.4337); objcopy@gentoo localize-hidden(0.4297)",
+    "latency_ms": 113.49
+   }
+  },
+  "S2": {
+   "question": "semantic (program aggregate): compress an archive with zstd",
+   "f1_bge": {
+    "summary": "tar@macos(option,0.8224); cpio@macos(option,0.8147); zcat@ubuntu(program,0.7576); gzip@macos(program,0.739); cp@alpine(option,0.7337)",
+    "latency_ms": 3.092
+   },
+   "f1_tfidf": {
+    "summary": "tar@macos(option,0.3873); sort@fedora(option,0.3223); cpio@macos(option,0.2888); gunzip@fedora(program,0.2325); zcat@fedora(program,0.232)",
+    "latency_ms": 6.489
+   },
+   "full_tfidf": {
+    "summary": "systemd-dissect@nixos(option,0.5713); gtar@fedora(option,0.5132); tar@gentoo(option,0.5132); xar@macos(option,0.5119); pax@macos(program,0.5117)",
+    "latency_ms": 112.709
+   }
+  },
+  "S2o": {
+   "question": "semantic (option units): compress an archive with zstd",
+   "f1_bge": {
+    "summary": "tar@macos zstd(0.8224); cpio@macos zstd(0.8147); tar@ubuntu zstd(0.8021); tar@fedora zstd(0.7997); tar@alpine gzip(0.778)",
+    "latency_ms": 2.995
+   },
+   "f1_tfidf": {
+    "summary": "tar@macos compress(0.3873); tar@alpine compress(0.377); tar@ubuntu compress(0.3572); tar@fedora compress(0.3572); sort@fedora compress-program(0.3223)",
+    "latency_ms": 5.74
+   },
+   "full_tfidf": {
+    "summary": "systemd-dissect@nixos make-archive(0.5713); systemd-dissect@arch make-archive(0.5713); systemd-dissect@opensuse make-archive(0.5713); gtar@fedora compress(0.5132); tar@gentoo compress(0.5132)",
+    "latency_ms": 112.358
+   }
+  },
+  "S3": {
+   "question": "semantic (program aggregate): invert the match: select lines that do not match the pattern",
+   "f1_bge": {
+    "summary": "grep@alpine(option,0.935); fgrep@fedora(option,0.9342); egrep@fedora(option,0.9318); diff@ubuntu(option,0.8033); cut@ubuntu(option,0.7981)",
+    "latency_ms": 4.511
+   },
+   "f1_tfidf": {
+    "summary": "cpio@fedora(option,0.3967); grep@ubuntu(option,0.3838); fgrep@ubuntu(option,0.37); egrep@ubuntu(option,0.37); tar@fedora(option,0.3039)",
+    "latency_ms": 5.508
+   },
+   "full_tfidf": {
+    "summary": "msggrep@arch(option,0.6355); auditreduce@macos(option,0.4907); pkill@macos(option,0.4821); pgrep@macos(option,0.4821); cpio@debian(option,0.476)",
+    "latency_ms": 116.11
+   }
+  },
+  "S3o": {
+   "question": "semantic (option units): invert the match: select lines that do not match the pattern",
+   "f1_bge": {
+    "summary": "grep@alpine invert-match(0.935); fgrep@fedora invert-match(0.9342); fgrep@ubuntu invert-match(0.9331); egrep@fedora invert-match(0.9318); egrep@ubuntu invert-match(0.9307)",
+    "latency_ms": 4.568
+   },
+   "f1_tfidf": {
+    "summary": "cpio@fedora nonmatching(0.3967); cpio@ubuntu nonmatching(0.3967); grep@ubuntu invert-match(0.3838); grep@fedora invert-match(0.3838); fgrep@ubuntu invert-match(0.37)",
+    "latency_ms": 6.322
+   },
+   "full_tfidf": {
+    "summary": "msggrep@arch invert-match(0.6355); msggrep@gentoo invert-match(0.6355); auditreduce@macos short-v(0.4907); pkill@macos short-v(0.4821); pgrep@macos short-v(0.4821)",
+    "latency_ms": 114.883
+   }
+  },
+  "S4": {
+   "question": "semantic (program aggregate): human readable file sizes",
+   "f1_bge": {
+    "summary": "du@alpine(option,0.8923); ls@alpine(option,0.8826); ipcs@fedora(option,0.8723); df@fedora(option,0.8665); truncate@fedora(option,0.8217)",
+    "latency_ms": 2.516
+   },
+   "f1_tfidf": {
+    "summary": "ls@ubuntu(option,0.849); du@fedora(option,0.7278); ipcs@ubuntu(option,0.6851); df@fedora(option,0.662); dmesg@fedora(option,0.6148)",
+    "latency_ms": 6.393
+   },
+   "full_tfidf": {
+    "summary": "ls@alpine(option,0.8799); vdir@ubuntu(option,0.8736); dir@ubuntu(option,0.8736); nvme@nixos(option,0.8327); du@nixos(option,0.7818)",
+    "latency_ms": 113.183
+   }
+  },
+  "S4o": {
+   "question": "semantic (option units): human readable file sizes",
+   "f1_bge": {
+    "summary": "du@alpine human-readable(0.8923); ls@alpine human-readable(0.8826); ipcs@fedora human(0.8723); df@fedora human-readable(0.8665); ipcs@ubuntu human(0.8658)",
+    "latency_ms": 3.044
+   },
+   "f1_tfidf": {
+    "summary": "ls@ubuntu human-readable(0.849); ls@alpine human-readable(0.7976); du@fedora human-readable(0.7278); du@ubuntu human-readable(0.7278); ls@fedora human-readable(0.6855)",
+    "latency_ms": 6.472
+   },
+   "full_tfidf": {
+    "summary": "ls@alpine human-readable(0.8799); vdir@ubuntu human-readable(0.8736); dir@ubuntu human-readable(0.8736); ls@ubuntu human-readable(0.8736); nvme@nixos human-readable(0.8327)",
+    "latency_ms": 119.127
+   }
+  },
+  "S5": {
+   "question": "semantic (program aggregate): change file permissions recursively",
+   "f1_bge": {
+    "summary": "chmod@fedora(option,0.83); mkfifo@fedora(option,0.7862); mknod@fedora(option,0.7862); rm@fedora(option,0.7725); [@ubuntu(option,0.7674)",
+    "latency_ms": 3.453
+   },
+   "f1_tfidf": {
+    "summary": "tar@fedora(option,0.4369); install@alpine(option,0.3122); chmod@fedora(program,0.2733); mkfifo@ubuntu(option,0.2426); ls@macos(option,0.2068)",
+    "latency_ms": 5.845
+   },
+   "full_tfidf": {
+    "summary": "tar@alpine(option,0.4739); wget@nixos(option,0.4565); gtar@gentoo(option,0.4508); install@alpine(option,0.423); cardos-tool@fedora(option,0.4224)",
+    "latency_ms": 114.878
+   }
+  },
+  "S5o": {
+   "question": "semantic (option units): change file permissions recursively",
+   "f1_bge": {
+    "summary": "chmod@fedora recursive(0.83); mkfifo@fedora mode(0.7862); mknod@fedora mode(0.7862); mknod@ubuntu mode(0.7795); rm@fedora recursive(0.7725)",
+    "latency_ms": 2.795
+   },
+   "f1_tfidf": {
+    "summary": "tar@fedora preserve-permissions(0.4369); tar@ubuntu preserve-permissions(0.4369); tar@alpine no-same-permissions(0.3974); tar@macos insecure(0.3309); tar@fedora no-same-permissions(0.3215)",
+    "latency_ms": 5.749
+   },
+   "full_tfidf": {
+    "summary": "tar@alpine no-same-permissions(0.4739); wget@nixos preserve-permissions(0.4565); wget@debian preserve-permissions(0.4565); wget@gentoo preserve-permissions(0.4565); wget@ubuntu preserve-permissions(0.4565)",
+    "latency_ms": 112.964
+   }
+  },
+  "S6": {
+   "question": "semantic (program aggregate): count the number of lines in a file",
+   "f1_bge": {
+    "summary": "head@macos(option,0.8579); fgrep@ubuntu(option,0.8575); egrep@fedora(option,0.8573); split@macos(option,0.8498); grep@alpine(option,0.8402)",
+    "latency_ms": 3.677
+   },
+   "f1_tfidf": {
+    "summary": "wc@macos(option,0.4812); more@fedora(option,0.4427); uniq@fedora(option,0.3931); split@macos(option,0.3787); tail@ubuntu(option,0.3783)",
+    "latency_ms": 6.13
+   },
+   "full_tfidf": {
+    "summary": "more@ubuntu(option,0.5878); pager@ubuntu(option,0.5878); sensible-pager@ubuntu(option,0.5878); uniq@alpine(option,0.5723); gnuuniq@ubuntu(option,0.5387)",
+    "latency_ms": 116.531
+   }
+  },
+  "S6o": {
+   "question": "semantic (option units): count the number of lines in a file",
+   "f1_bge": {
+    "summary": "head@macos lines(0.8579); fgrep@ubuntu count(0.8575); egrep@fedora count(0.8573); fgrep@fedora count(0.8562); egrep@ubuntu count(0.8553)",
+    "latency_ms": 4.185
+   },
+   "f1_tfidf": {
+    "summary": "wc@macos lines(0.4812); more@fedora lines(0.4427); more@ubuntu lines(0.4427); uniq@fedora count(0.3931); uniq@ubuntu count(0.3931)",
+    "latency_ms": 6.17
+   },
+   "full_tfidf": {
+    "summary": "more@ubuntu lines(0.5878); more@fedora lines(0.5878); pager@ubuntu lines(0.5878); more@opensuse lines(0.5878); more@gentoo lines(0.5878)",
+    "latency_ms": 116.977
+   }
+  }
+ },
+ "checks": {
+  "Q2": {
+   "f1_hosts": 4,
+   "full_hosts": 9,
+   "f1_answers_preserved": true,
+   "diffs": {},
+   "new_hosts": [
+    "arch",
+    "debian-13",
+    "gentoo",
+    "nixos-system-26.11",
+    "opensuse-tumbleweed"
+   ]
+  },
+  "Q3": {
+   "f1_hosts": 4,
+   "full_hosts": 9,
+   "f1_answers_preserved": true,
+   "diffs": {},
+   "new_hosts": [
+    "arch",
+    "debian-13",
+    "gentoo",
+    "nixos-system-26.11",
+    "opensuse-tumbleweed"
+   ]
+  },
+  "Q4": {
+   "f1_hosts": 4,
+   "full_hosts": 9,
+   "f1_answers_preserved": true,
+   "diffs": {},
+   "new_hosts": [
+    "arch",
+    "debian-13",
+    "gentoo",
+    "nixos-system-26.11",
+    "opensuse-tumbleweed"
+   ]
+  },
+  "Q11": {
+   "f1_hosts": 4,
+   "full_hosts": 9,
+   "f1_answers_preserved": true,
+   "diffs": {},
+   "new_hosts": [
+    "arch",
+    "debian-13",
+    "gentoo",
+    "nixos-system-26.11",
+    "opensuse-tumbleweed"
+   ]
+  },
+  "Q12": {
+   "f1_hosts": 4,
+   "full_hosts": 9,
+   "f1_answers_preserved": true,
+   "diffs": {},
+   "new_hosts": [
+    "arch",
+    "debian-13",
+    "gentoo",
+    "nixos-system-26.11",
+    "opensuse-tumbleweed"
+   ]
+  },
+  "Q10": {
+   "f1_answers_preserved": true,
+   "diffs": {}
+  },
+  "Q5": {
+   "f1_labels": 30,
+   "full_labels": 30,
+   "f1_answers_preserved": true,
+   "diffs": {}
+  },
+  "Q1": {
+   "f1_programs": 28,
+   "full_programs": 526,
+   "f1_subset_of_full": true,
+   "missing": []
+  },
+  "Q8": {
+   "f1_cards": 13,
+   "full_cards": 454,
+   "f1_subset_of_full": true,
+   "missing": []
+  },
+  "Q6": {
+   "f1": {
+    "comm(1)": true,
+    "join(1)": false,
+    "uniq(1)": true
+   },
+   "full": {
+    "comm(1)": true,
+    "join(1)": true,
+    "uniq(1)": true
+   },
+   "no_resolved_lost": true
+  },
+  "Q7": {
+   "f1": {
+    "shuf(1)": false,
+    "uniq(1)": true
+   },
+   "full": {
+    "shuf(1)": true,
+    "uniq(1)": true
+   },
+   "no_resolved_lost": true
+  },
+  "Q9": {
+   "f1_options": 91,
+   "full_options": 91,
+   "identical_labels": true
+  },
+  "S1": {
+   "top1_f1_bge": "bin:tar@ubuntu-26.04/option/show-omitted-dirs",
+   "top1_f1_tfidf": "bin:mount@ubuntu-26.04/option/show-labels",
+   "top1_full_tfidf": "bin:cryptsetup@arch/option/tcrypt-hidden",
+   "same_f1_vs_full_tfidf": false
+  },
+  "S1o": {
+   "top1_f1_bge": "bin:tar@ubuntu-26.04/option/show-omitted-dirs",
+   "top1_f1_tfidf": "bin:mount@ubuntu-26.04/option/show-labels",
+   "top1_full_tfidf": "bin:cryptsetup@arch/option/tcrypt-hidden",
+   "same_f1_vs_full_tfidf": false
+  },
+  "S2": {
+   "top1_f1_bge": "bin:tar@macos-27.3/option/zstd",
+   "top1_f1_tfidf": "bin:tar@macos-27.3/option/compress",
+   "top1_full_tfidf": "bin:systemd-dissect@nixos-system-26.11/option/make-archive",
+   "same_f1_vs_full_tfidf": false
+  },
+  "S2o": {
+   "top1_f1_bge": "bin:tar@macos-27.3/option/zstd",
+   "top1_f1_tfidf": "bin:tar@macos-27.3/option/compress",
+   "top1_full_tfidf": "bin:systemd-dissect@nixos-system-26.11/option/make-archive",
+   "same_f1_vs_full_tfidf": false
+  },
+  "S3": {
+   "top1_f1_bge": "bin:grep@alpine-3.24/option/invert-match",
+   "top1_f1_tfidf": "bin:cpio@fedora-45/option/nonmatching",
+   "top1_full_tfidf": "bin:msggrep@arch/option/invert-match",
+   "same_f1_vs_full_tfidf": false
+  },
+  "S3o": {
+   "top1_f1_bge": "bin:grep@alpine-3.24/option/invert-match",
+   "top1_f1_tfidf": "bin:cpio@fedora-45/option/nonmatching",
+   "top1_full_tfidf": "bin:msggrep@arch/option/invert-match",
+   "same_f1_vs_full_tfidf": false
+  },
+  "S4": {
+   "top1_f1_bge": "bin:du@alpine-3.24/option/human-readable",
+   "top1_f1_tfidf": "bin:ls@ubuntu-26.04/option/human-readable",
+   "top1_full_tfidf": "bin:ls@alpine-3.24/option/human-readable",
+   "same_f1_vs_full_tfidf": false
+  },
+  "S4o": {
+   "top1_f1_bge": "bin:du@alpine-3.24/option/human-readable",
+   "top1_f1_tfidf": "bin:ls@ubuntu-26.04/option/human-readable",
+   "top1_full_tfidf": "bin:ls@alpine-3.24/option/human-readable",
+   "same_f1_vs_full_tfidf": false
+  },
+  "S5": {
+   "top1_f1_bge": "bin:chmod@fedora-45/option/recursive",
+   "top1_f1_tfidf": "bin:tar@fedora-45/option/preserve-permissions",
+   "top1_full_tfidf": "bin:tar@alpine-3.24/option/no-same-permissions",
+   "same_f1_vs_full_tfidf": false
+  },
+  "S5o": {
+   "top1_f1_bge": "bin:chmod@fedora-45/option/recursive",
+   "top1_f1_tfidf": "bin:tar@fedora-45/option/preserve-permissions",
+   "top1_full_tfidf": "bin:tar@alpine-3.24/option/no-same-permissions",
+   "same_f1_vs_full_tfidf": false
+  },
+  "S6": {
+   "top1_f1_bge": "bin:head@macos-27.3/option/lines",
+   "top1_f1_tfidf": "bin:wc@macos-27.3/option/lines",
+   "top1_full_tfidf": "bin:more@ubuntu-26.04/option/lines",
+   "same_f1_vs_full_tfidf": false
+  },
+  "S6o": {
+   "top1_f1_bge": "bin:head@macos-27.3/option/lines",
+   "top1_f1_tfidf": "bin:wc@macos-27.3/option/lines",
+   "top1_full_tfidf": "bin:more@ubuntu-26.04/option/lines",
+   "same_f1_vs_full_tfidf": false
+  }
+ }
+}

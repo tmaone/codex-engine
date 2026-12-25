@@ -218,7 +218,7 @@ def split_arg(value: str | None):
 
 
 # --------------------------------------------------------------------------- card builder
-def build_card(snap_dir: str, name: str, snapshot: str, family: str, syn: Syn):
+def build_card(snap_dir: str, name: str, snapshot: str, family: str, syn: Syn, with_ctx: bool = False):
     t0 = time.perf_counter()
     prog_dir = os.path.join(snap_dir, "programs", name)
     meta_path = os.path.join(prog_dir, "meta.json")
@@ -249,9 +249,32 @@ def build_card(snap_dir: str, name: str, snapshot: str, family: str, syn: Syn):
         if not txt.strip():
             continue
         if txt.lstrip().startswith(".so "):
-            continue  # .so stub: followed by the target's own page in the dataset
+            # .so stub: follow to the target page in this snapshot (same program, another
+            # program's dir, or os/man), protocol 23 §4.3
+            tgt = txt.lstrip()[4:].strip().split()[0] if len(txt.lstrip()) > 4 else ""
+            m = re.match(r"^(.+)\.([0-9A-Za-z]+)$", tgt)
+            if not m:
+                continue
+            tname, tsec = m.group(1), m.group(2)
+            cands = []
+            for base in (os.path.join(prog_dir, "man", f"man{tsec}"),
+                         os.path.join(snap_dir, "programs", tname, "man", f"man{tsec}"),
+                         os.path.join(snap_dir, "os", "man", f"man{tsec}")):
+                if os.path.isdir(base):
+                    for f in sorted(os.listdir(base)):
+                        if f == tgt or f.startswith(tgt + "."):
+                            cands.append(os.path.join(base, f))
+            if not cands:
+                continue
+            path2 = cands[0]
+            txt2 = roff.read_text(path2)
+            if not txt2.strip() or txt2.lstrip().startswith(".so "):
+                continue
+            rel = os.path.relpath(path2, snap_dir).replace("\\", "/")
+            path, txt = path2, txt2
         pg = roff.ManPage(txt, nm=name, path=path)
-        if not pg.option_blocks() and not pg.section("NAME"):
+        if not pg.option_blocks() and not pg.section("NAME") and not pg.section("DESCRIPTION"):
+            pg = None
             continue
         man_rel, man_path, man_text = rel, path, txt
         break
@@ -979,4 +1002,12 @@ def build_card(snap_dir: str, name: str, snapshot: str, family: str, syn: Syn):
         "build_stats": stats,
     }
     stats["build_ms"] = round((time.perf_counter() - t0) * 1000, 2)
+    if with_ctx:
+        ctx = {"pg": pg, "hlp": hlp, "man_rel": man_rel, "man_sha": man_sha, "man_text": man_text,
+               "man_lines": len(man_text.splitlines()) if man_text else 0,
+               "help_rel": help_rel, "help_sha": help_sha, "help_text": help_text,
+               "comp_files": comp_files, "meta": meta, "meta_rel": meta_rel, "meta_sha": meta_sha,
+               "meta_lines": meta_lines, "man_opts_raw": man_opts_raw, "help_opts_raw": help_opts_raw,
+               "man_candidates": man_candidates, "doc_blob": doc_blob}
+        return card, stats, ctx
     return card, stats

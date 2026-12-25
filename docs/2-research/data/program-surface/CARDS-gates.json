@@ -1,0 +1,811 @@
+{
+ "by_snapshot": {
+  "arch-arm64-2026-12-23": {
+   "snapshot": "arch-arm64-2026-12-23",
+   "family": "arch",
+   "programs": 1600,
+   "quarantined": [],
+   "cards": 1600,
+   "errors": 0,
+   "valid": 1600,
+   "invalid": 0,
+   "gates": {
+    "G1_forms_in_doc": 1599,
+    "G2_dash": 1600,
+    "G3_labels": 1600,
+    "G4_kinds": 1600,
+    "G5_subcommands": 1600,
+    "G6_required_fields": 1600,
+    "G7_provenance": 921,
+    "G8_span_contract": 1600,
+    "G8_description": 342,
+    "G1_rejected_candidates": 137
+   },
+   "options": 13720,
+   "positionals": 482,
+   "inputs": 697,
+   "outputs": 1690,
+   "references": 2141,
+   "references_resolved": 1249,
+   "disagreements": 54,
+   "undocumented": 0,
+   "synopsis_ok": 1591,
+   "description_pending": 0,
+   "description_short": 1255,
+   "description_band": 342,
+   "exit_status": 52,
+   "usage_invocations": 918,
+   "man_used": 768,
+   "help_used": 1552,
+   "comp_used": 169,
+   "whatis_used": 0,
+   "pkgdesc_used": 0,
+   "subhelp": 30,
+   "docdir": 503,
+   "zero_options": 771,
+   "conf_buckets": {
+    "medium": 5059,
+    "high": 7417,
+    "low": 1244
+   },
+   "consensus_levels": {
+    "high": 3055,
+    "none": 9890,
+    "medium": 404,
+    "low": 358,
+    "contested": 13
+   },
+   "label_basis": {
+    "override": 1992,
+    "short-placeholder": 2298,
+    "short-label-map:same-program-consensus": 3,
+    "form": 9415,
+    "short-label-map:cross-program-unanimous": 10,
+    "short-label-map:man-help-pairing": 2
+   },
+   "origin": {
+    "help": 7221,
+    "man": 5255,
+    "usage": 237,
+    "comp": 1007
+   },
+   "desc_words_stats": {
+    "mean": 233.2,
+    "median": 72,
+    "p90": 900,
+    "max": 1726
+   },
+   "desc_available_stats": {
+    "median": 81,
+    "p90": 954,
+    "ge400": 345,
+    "ge1000": 150
+   },
+   "build_ms_stats": {
+    "mean": 6.6,
+    "median": 4.68,
+    "p95": 14.3,
+    "max": 221.14,
+    "total_s": 10.56
+   }
+  },
+  "debian-13-arm64-2026-12-23": {
+   "snapshot": "debian-13-arm64-2026-12-23",
+   "family": "debian",
+   "programs": 733,
+   "quarantined": [],
+   "cards": 733,
+   "errors": 0,
+   "valid": 733,
+   "invalid": 0,
+   "gates": {
+    "G1_forms_in_doc": 732,
+    "G2_dash": 733,
+    "G3_labels": 733,
+    "G4_kinds": 733,
+    "G5_subcommands": 733,
+    "G6_required_fields": 733,
+    "G7_provenance": 705,
+    "G8_span_contract": 733,
+    "G8_description": 284,
+    "G1_rejected_candidates": 217
+   },
+   "options": 9499,
+   "positionals": 403,
+   "inputs": 608,
+   "outputs": 776,
+   "references": 1756,
+   "references_resolved": 955,
+   "disagreements": 14,
+   "undocumented": 0,
+   "synopsis_ok": 726,
+   "description_pending": 0,
+   "description_short": 446,
+   "description_band": 284,
+   "exit_status": 36,
+   "usage_invocations": 703,
+   "man_used": 603,
+   "help_used": 682,
+   "comp_used": 165,
+   "whatis_used": 0,
+   "pkgdesc_used": 46,
+   "subhelp": 26,
+   "docdir": 694,
+   "zero_options": 108,
+   "conf_buckets": {
+    "medium": 3444,
+    "high": 5159,
+    "low": 896
+   },
+   "consensus_levels": {
+    "high": 2050,
+    "none": 7219,
+    "contested": 78,
+    "medium": 139,
+    "low": 13
+   },
+   "label_basis": {
+    "override": 1356,
+    "short-placeholder": 2930,
+    "short-label-map:same-program-consensus": 3,
+    "form": 5193,
+    "short-label-map:cross-program-unanimous": 13,
+    "short-label-map:man-help-pairing": 3,
+    "short-label-map:completion-spec": 1
+   },
+   "origin": {
+    "help": 4789,
+    "man": 3804,
+    "comp": 680,
+    "usage": 216,
+    "man-inline": 10
+   },
+   "desc_words_stats": {
+    "mean": 395.7,
+    "median": 264,
+    "p90": 984,
+    "max": 1024
+   },
+   "desc_available_stats": {
+    "median": 268,
+    "p90": 1531,
+    "ge400": 287,
+    "ge1000": 117
+   },
+   "build_ms_stats": {
+    "mean": 10.44,
+    "median": 6.6,
+    "p95": 20.97,
+    "max": 698.08,
+    "total_s": 7.65
+   }
+  },
+  "fedora-45-arm64-2026-12-23": {
+   "snapshot": "fedora-45-arm64-2026-12-23",
+   "family": "fedora",
+   "programs": 1437,
+   "quarantined": [],
+   "cards": 1437,
+   "errors": 0,
+   "valid": 1437,
+   "invalid": 0,
+   "gates": {
+    "G1_forms_in_doc": 1437,
+    "G2_dash": 1437,
+    "G3_labels": 1437,
+    "G4_kinds": 1437,
+    "G5_subcommands": 1437,
+    "G6_required_fields": 1437,
+    "G8_span_contract": 1437,
+    "G1_rejected_candidates": 93,
+    "G7_provenance": 840,
+    "G8_description": 315
+   },
+   "options": 12915,
+   "positionals": 431,
+   "inputs": 617,
+   "outputs": 1505,
+   "references": 2196,
+   "references_resolved": 1200,
+   "disagreements": 31,
+   "undocumented": 0,
+   "synopsis_ok": 1423,
+   "description_pending": 0,
+   "description_short": 1119,
+   "description_band": 315,
+   "exit_status": 41,
+   "usage_invocations": 838,
+   "man_used": 689,
+   "help_used": 1383,
+   "comp_used": 176,
+   "whatis_used": 0,
+   "pkgdesc_used": 65,
+   "subhelp": 27,
+   "docdir": 820,
+   "zero_options": 680,
+   "conf_buckets": {
+    "medium": 4976,
+    "high": 7207,
+    "low": 732
+   },
+   "consensus_levels": {
+    "none": 9504,
+    "high": 2778,
+    "low": 256,
+    "medium": 357,
+    "contested": 20
+   },
+   "label_basis": {
+    "override": 1905,
+    "short-placeholder": 2430,
+    "short-label-map:same-program-consensus": 3,
+    "form": 8567,
+    "short-label-map:cross-program-unanimous": 8,
+    "short-label-map:man-help-pairing": 2
+   },
+   "origin": {
+    "help": 7301,
+    "man": 4882,
+    "usage": 166,
+    "comp": 566
+   },
+   "desc_words_stats": {
+    "mean": 238.4,
+    "median": 84,
+    "p90": 895,
+    "max": 1572
+   },
+   "desc_available_stats": {
+    "median": 92,
+    "p90": 928,
+    "ge400": 318,
+    "ge1000": 129
+   },
+   "build_ms_stats": {
+    "mean": 7.27,
+    "median": 5.15,
+    "p95": 15.03,
+    "max": 220.85,
+    "total_s": 10.45
+   }
+  },
+  "gentoo-arm64-2026-12-23": {
+   "snapshot": "gentoo-arm64-2026-12-23",
+   "family": "gentoo",
+   "programs": 1476,
+   "quarantined": [],
+   "cards": 1476,
+   "errors": 0,
+   "valid": 1476,
+   "invalid": 0,
+   "gates": {
+    "G1_forms_in_doc": 1475,
+    "G2_dash": 1476,
+    "G3_labels": 1476,
+    "G4_kinds": 1476,
+    "G5_subcommands": 1476,
+    "G6_required_fields": 1476,
+    "G8_span_contract": 1476,
+    "G1_rejected_candidates": 158,
+    "G7_provenance": 1020,
+    "G8_description": 348
+   },
+   "options": 16280,
+   "positionals": 490,
+   "inputs": 777,
+   "outputs": 1586,
+   "references": 2452,
+   "references_resolved": 1650,
+   "disagreements": 28,
+   "undocumented": 0,
+   "synopsis_ok": 1464,
+   "description_pending": 0,
+   "description_short": 1116,
+   "description_band": 348,
+   "exit_status": 43,
+   "usage_invocations": 1016,
+   "man_used": 750,
+   "help_used": 1423,
+   "comp_used": 138,
+   "whatis_used": 0,
+   "pkgdesc_used": 0,
+   "subhelp": 26,
+   "docdir": 0,
+   "zero_options": 572,
+   "conf_buckets": {
+    "medium": 7394,
+    "low": 900,
+    "high": 7986
+   },
+   "consensus_levels": {
+    "high": 2326,
+    "none": 11381,
+    "low": 2309,
+    "medium": 234,
+    "contested": 30
+   },
+   "label_basis": {
+    "override": 2385,
+    "short-placeholder": 3072,
+    "short-label-map:same-program-consensus": 3,
+    "form": 10803,
+    "short-label-map:cross-program-unanimous": 13,
+    "short-label-map:man-help-pairing": 4
+   },
+   "origin": {
+    "help": 8678,
+    "usage": 181,
+    "man": 6688,
+    "comp": 719,
+    "man-inline": 14
+   },
+   "desc_words_stats": {
+    "mean": 259.7,
+    "median": 127,
+    "p90": 857,
+    "max": 4660
+   },
+   "desc_available_stats": {
+    "median": 139,
+    "p90": 879,
+    "ge400": 360,
+    "ge1000": 129
+   },
+   "build_ms_stats": {
+    "mean": 7.38,
+    "median": 4.98,
+    "p95": 16.67,
+    "max": 201.8,
+    "total_s": 10.89
+   }
+  },
+  "macos-27.3-arm64-2026-12-23": {
+   "snapshot": "macos-27.3-arm64-2026-12-23",
+   "family": "macos",
+   "programs": 1566,
+   "quarantined": [],
+   "cards": 1565,
+   "errors": 1,
+   "valid": 1565,
+   "invalid": 0,
+   "gates": {
+    "G1_forms_in_doc": 1564,
+    "G2_dash": 1565,
+    "G3_labels": 1565,
+    "G4_kinds": 1565,
+    "G5_subcommands": 1565,
+    "G6_required_fields": 1565,
+    "G7_provenance": 1308,
+    "G8_span_contract": 1565,
+    "G1_rejected_candidates": 415,
+    "G8_description": 413
+   },
+   "options": 11545,
+   "positionals": 582,
+   "inputs": 958,
+   "outputs": 1591,
+   "references": 3181,
+   "references_resolved": 2072,
+   "disagreements": 122,
+   "undocumented": 1699,
+   "synopsis_ok": 1436,
+   "description_pending": 0,
+   "description_short": 1143,
+   "description_band": 413,
+   "exit_status": 37,
+   "usage_invocations": 1204,
+   "man_used": 1219,
+   "help_used": 1098,
+   "comp_used": 179,
+   "whatis_used": 1050,
+   "pkgdesc_used": 0,
+   "subhelp": 59,
+   "docdir": 0,
+   "zero_options": 717,
+   "conf_buckets": {
+    "low": 4056,
+    "high": 6456,
+    "medium": 1033
+   },
+   "consensus_levels": {
+    "none": 8218,
+    "low": 3134,
+    "medium": 103,
+    "high": 79,
+    "contested": 11
+   },
+   "label_basis": {
+    "short-placeholder": 7275,
+    "form": 3384,
+    "override": 564,
+    "short-label-map:same-program-consensus": 62,
+    "short-label-map:man-help-pairing": 252,
+    "short-label-map:cross-program-unanimous": 6,
+    "short-label-map:completion-spec": 2
+   },
+   "origin": {
+    "help": 3372,
+    "usage": 617,
+    "man": 7428,
+    "man-inline": 128
+   },
+   "desc_words_stats": {
+    "mean": 270.6,
+    "median": 119,
+    "p90": 923,
+    "max": 4649
+   },
+   "desc_available_stats": {
+    "median": 127,
+    "p90": 948,
+    "ge400": 422,
+    "ge1000": 144
+   },
+   "build_ms_stats": {
+    "mean": 13.25,
+    "median": 5.22,
+    "p95": 18.34,
+    "max": 5010.84,
+    "total_s": 20.73
+   }
+  },
+  "nixos-system-26.11-arm64-2026-12-23": {
+   "snapshot": "nixos-system-26.11-arm64-2026-12-23",
+   "family": "nixos",
+   "programs": 838,
+   "quarantined": [],
+   "cards": 838,
+   "errors": 0,
+   "valid": 838,
+   "invalid": 0,
+   "gates": {
+    "G1_forms_in_doc": 837,
+    "G2_dash": 838,
+    "G3_labels": 838,
+    "G4_kinds": 838,
+    "G5_subcommands": 838,
+    "G6_required_fields": 838,
+    "G7_provenance": 788,
+    "G8_span_contract": 838,
+    "G8_description": 343,
+    "G1_rejected_candidates": 117
+   },
+   "options": 12926,
+   "positionals": 467,
+   "inputs": 673,
+   "outputs": 900,
+   "references": 2319,
+   "references_resolved": 1398,
+   "disagreements": 65,
+   "undocumented": 0,
+   "synopsis_ok": 833,
+   "description_pending": 0,
+   "description_short": 493,
+   "description_band": 343,
+   "exit_status": 54,
+   "usage_invocations": 785,
+   "man_used": 692,
+   "help_used": 798,
+   "comp_used": 161,
+   "whatis_used": 0,
+   "pkgdesc_used": 0,
+   "subhelp": 0,
+   "docdir": 71,
+   "zero_options": 128,
+   "conf_buckets": {
+    "medium": 3987,
+    "high": 7904,
+    "low": 1035
+   },
+   "consensus_levels": {
+    "high": 3009,
+    "none": 9245,
+    "low": 199,
+    "medium": 444,
+    "contested": 29
+   },
+   "label_basis": {
+    "override": 1717,
+    "short-placeholder": 2892,
+    "short-label-map:same-program-consensus": 3,
+    "form": 8299,
+    "short-label-map:cross-program-unanimous": 13,
+    "short-label-map:man-help-pairing": 2
+   },
+   "origin": {
+    "help": 6106,
+    "man": 5785,
+    "usage": 169,
+    "comp": 866
+   },
+   "desc_words_stats": {
+    "mean": 420.0,
+    "median": 298,
+    "p90": 989,
+    "max": 1023
+   },
+   "desc_available_stats": {
+    "median": 304,
+    "p90": 1924,
+    "ge400": 345,
+    "ge1000": 163
+   },
+   "build_ms_stats": {
+    "mean": 9.46,
+    "median": 5.91,
+    "p95": 25.08,
+    "max": 224.78,
+    "total_s": 7.93
+   }
+  },
+  "opensuse-tumbleweed-arm64-2026-12-23": {
+   "snapshot": "opensuse-tumbleweed-arm64-2026-12-23",
+   "family": "opensuse",
+   "programs": 829,
+   "quarantined": [],
+   "cards": 829,
+   "errors": 0,
+   "valid": 829,
+   "invalid": 0,
+   "gates": {
+    "G1_forms_in_doc": 829,
+    "G2_dash": 829,
+    "G3_labels": 829,
+    "G4_kinds": 829,
+    "G5_subcommands": 829,
+    "G6_required_fields": 829,
+    "G7_provenance": 526,
+    "G8_span_contract": 829,
+    "G8_description": 210,
+    "G1_rejected_candidates": 33
+   },
+   "options": 7758,
+   "positionals": 201,
+   "inputs": 372,
+   "outputs": 882,
+   "references": 1509,
+   "references_resolved": 800,
+   "disagreements": 10,
+   "undocumented": 0,
+   "synopsis_ok": 816,
+   "description_pending": 0,
+   "description_short": 616,
+   "description_band": 210,
+   "exit_status": 36,
+   "usage_invocations": 525,
+   "man_used": 377,
+   "help_used": 790,
+   "comp_used": 126,
+   "whatis_used": 0,
+   "pkgdesc_used": 26,
+   "subhelp": 15,
+   "docdir": 0,
+   "zero_options": 356,
+   "conf_buckets": {
+    "medium": 3651,
+    "high": 3748,
+    "low": 359
+   },
+   "consensus_levels": {
+    "high": 2280,
+    "none": 5280,
+    "low": 83,
+    "medium": 101,
+    "contested": 14
+   },
+   "label_basis": {
+    "override": 1295,
+    "short-placeholder": 1154,
+    "short-label-map:same-program-consensus": 3,
+    "form": 5296,
+    "short-label-map:cross-program-unanimous": 8,
+    "short-label-map:man-help-pairing": 2
+   },
+   "origin": {
+    "help": 5171,
+    "man": 2228,
+    "usage": 62,
+    "comp": 297
+   },
+   "desc_words_stats": {
+    "mean": 274.7,
+    "median": 113,
+    "p90": 964,
+    "max": 6298
+   },
+   "desc_available_stats": {
+    "median": 116,
+    "p90": 1051,
+    "ge400": 213,
+    "ge1000": 88
+   },
+   "build_ms_stats": {
+    "mean": 7.31,
+    "median": 4.34,
+    "p95": 18.9,
+    "max": 219.62,
+    "total_s": 6.06
+   }
+  },
+  "ubuntu-26.04-arm64-2026-12-23": {
+   "snapshot": "ubuntu-26.04-arm64-2026-12-23",
+   "family": "ubuntu",
+   "programs": 695,
+   "quarantined": [],
+   "cards": 695,
+   "errors": 0,
+   "valid": 695,
+   "invalid": 0,
+   "gates": {
+    "G1_forms_in_doc": 695,
+    "G2_dash": 695,
+    "G3_labels": 695,
+    "G4_kinds": 695,
+    "G5_subcommands": 695,
+    "G6_required_fields": 695,
+    "G7_provenance": 673,
+    "G8_span_contract": 695,
+    "G8_description": 241,
+    "G1_rejected_candidates": 112
+   },
+   "options": 8512,
+   "positionals": 375,
+   "inputs": 583,
+   "outputs": 732,
+   "references": 1378,
+   "references_resolved": 792,
+   "disagreements": 17,
+   "undocumented": 0,
+   "synopsis_ok": 680,
+   "description_pending": 0,
+   "description_short": 453,
+   "description_band": 241,
+   "exit_status": 30,
+   "usage_invocations": 670,
+   "man_used": 487,
+   "help_used": 646,
+   "comp_used": 129,
+   "whatis_used": 0,
+   "pkgdesc_used": 38,
+   "subhelp": 21,
+   "docdir": 659,
+   "zero_options": 92,
+   "conf_buckets": {
+    "medium": 3509,
+    "high": 4362,
+    "low": 641
+   },
+   "consensus_levels": {
+    "low": 1652,
+    "none": 5499,
+    "high": 996,
+    "medium": 295,
+    "contested": 70
+   },
+   "label_basis": {
+    "override": 1456,
+    "short-placeholder": 1963,
+    "form": 5081,
+    "short-label-map:man-help-pairing": 4,
+    "short-label-map:cross-program-unanimous": 8
+   },
+   "origin": {
+    "help": 4680,
+    "man": 3191,
+    "comp": 494,
+    "usage": 147
+   },
+   "desc_words_stats": {
+    "mean": 362.6,
+    "median": 218,
+    "p90": 979,
+    "max": 1024
+   },
+   "desc_available_stats": {
+    "median": 234,
+    "p90": 1283,
+    "ge400": 242,
+    "ge1000": 91
+   },
+   "build_ms_stats": {
+    "mean": 9.9,
+    "median": 5.89,
+    "p95": 19.67,
+    "max": 708.63,
+    "total_s": 6.88
+   }
+  },
+  "alpine-3.24-arm64-2026-12-23": {
+   "snapshot": "alpine-3.24-arm64-2026-12-23",
+   "family": "alpine",
+   "programs": 329,
+   "quarantined": [],
+   "cards": 329,
+   "errors": 0,
+   "valid": 329,
+   "invalid": 0,
+   "gates": {
+    "G1_forms_in_doc": 329,
+    "G2_dash": 329,
+    "G3_labels": 329,
+    "G4_kinds": 329,
+    "G5_subcommands": 329,
+    "G6_required_fields": 329,
+    "G8_span_contract": 329,
+    "G1_rejected_candidates": 70,
+    "G7_provenance": 290,
+    "G8_description": 20
+   },
+   "options": 1087,
+   "positionals": 11,
+   "inputs": 12,
+   "outputs": 332,
+   "references": 351,
+   "references_resolved": 119,
+   "disagreements": 0,
+   "undocumented": 0,
+   "synopsis_ok": 303,
+   "description_pending": 0,
+   "description_short": 308,
+   "description_band": 20,
+   "exit_status": 1,
+   "usage_invocations": 288,
+   "man_used": 56,
+   "help_used": 292,
+   "comp_used": 0,
+   "whatis_used": 0,
+   "pkgdesc_used": 0,
+   "subhelp": 4,
+   "docdir": 0,
+   "zero_options": 132,
+   "conf_buckets": {
+    "medium": 1021,
+    "low": 21,
+    "high": 45
+   },
+   "consensus_levels": {
+    "none": 1027,
+    "medium": 40,
+    "low": 20
+   },
+   "label_basis": {
+    "short-placeholder": 632,
+    "short-label-map:man-help-pairing": 288,
+    "form": 96,
+    "short-label-map:completion-spec": 8,
+    "short-label-map:same-program-consensus": 41,
+    "override": 22
+   },
+   "origin": {
+    "help": 1021,
+    "usage": 21,
+    "man": 45
+   },
+   "desc_words_stats": {
+    "mean": 373.2,
+    "median": 40,
+    "p90": 302,
+    "max": 87382
+   },
+   "desc_available_stats": {
+    "median": 40,
+    "p90": 302,
+    "ge400": 21,
+    "ge1000": 10
+   },
+   "build_ms_stats": {
+    "mean": 8.83,
+    "median": 4.76,
+    "p95": 8.97,
+    "max": 1187.36,
+    "total_s": 2.9
+   }
+  }
+ },
+ "validation": {
+  "valid": 9502,
+  "invalid": 0,
+  "errors_sample": []
+ },
+ "built_at": "2026-12-25T04:32:36Z"
+}

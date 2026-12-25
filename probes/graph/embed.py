@@ -123,12 +123,16 @@ def find_model_dir() -> str | None:
 
 
 def open_embedder(prefer: str = "auto", corpus: list[str] | None = None):
-    """Return an embedder object.  prefer: auto | onnx | tfidf."""
+    """Return an embedder object.  prefer: auto | onnx | tfidf.
+
+    GRAPH_EMBED_THREADS overrides the ONNX intra-op threads (default 4; the full 9,502-card
+    store has ~122k units and is CPU-bound).
+    """
     if prefer in ("auto", "onnx"):
         d = find_model_dir()
         if d:
             try:
-                return OnnxEmbedder(d)
+                return OnnxEmbedder(d, threads=int(os.environ.get("GRAPH_EMBED_THREADS", "4")))
             except Exception as e:  # onnxruntime missing or model unreadable -> fallback
                 if prefer == "onnx":
                     raise

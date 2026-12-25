@@ -146,7 +146,11 @@
         "version": { "type": ["string", "null"] },
         "added_for_docs": { "type": "boolean" },
         "in_path": { "type": "boolean" },
-        "binary_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "binary_sha256": {
+          "type": ["string", "null"],
+          "pattern": "^[a-f0-9]{64}$",
+          "description": "sha256 of the shipped binary. Null where the snapshot harvest did not hash the file (Linux and Alpine snapshots; 2-R34, 2-R40)."
+        },
         "man_date": { "type": ["string", "null"] }
       },
       "additionalProperties": true

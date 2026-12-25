@@ -22,17 +22,21 @@ def main():
     ap.add_argument("--no-semantic", action="store_true")
     ap.add_argument("--embedder", default="auto", choices=["auto", "onnx", "tfidf"])
     ap.add_argument("--db", default=graph.DB_PATH)
+    ap.add_argument("--cards", default=graph.CARDS_DIR,
+                    help="card store to build from (default data/graph/cards; use data/cards for the full store)")
     args = ap.parse_args()
     t0 = time.perf_counter()
-    stats = graph.build(args.db)
-    out = {"graph": stats, "wall_seconds": round(time.perf_counter() - t0, 2)}
+    stats = graph.build(args.db, cards_dir=args.cards)
+    out = {"graph": stats, "wall_seconds": round(time.perf_counter() - t0, 2),
+           "cards_dir": args.cards}
     if not args.no_semantic:
         t1 = time.perf_counter()
-        out["semantic"] = graph.index_semantic(args.db, prefer=args.embedder)
+        out["semantic"] = graph.index_semantic(args.db, cards_dir=args.cards, prefer=args.embedder)
         out["semantic_wall_seconds"] = round(time.perf_counter() - t1, 2)
     out["db_bytes"] = os.path.getsize(args.db)
-    os.makedirs(graph.GRAPH_DIR, exist_ok=True)
-    with open(os.path.join(graph.GRAPH_DIR, "graph_build.json"), "w") as f:
+    gdir = os.path.dirname(os.path.abspath(args.db))
+    os.makedirs(gdir, exist_ok=True)
+    with open(os.path.join(gdir, "graph_build.json"), "w") as f:
         json.dump(out, f, indent=1)
     print("wrote", args.db, f"{out['db_bytes']/1e6:.1f} MB in {out['wall_seconds']}s + semantic {out.get('semantic_wall_seconds', 0)}s")
 
