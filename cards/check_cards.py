@@ -30,10 +30,13 @@ SCHEMA_PATH = os.path.join(REPO, "schemas", "program-card.schema.json")
 REQUIRED_FIELDS = ["program", "synopsis", "description", "description_synth", "usage", "inputs",
                    "outputs", "options", "positionals", "outcome", "references", "coverage",
                    "disagreements"]
-OPTIONAL_FIELDS = ["undocumented_candidates"]
+OPTIONAL_FIELDS = ["undocumented_candidates", "config_files", "env_vars"]
 # fields that appear in the merged card.json view
 MERGED_FIELDS = ["program", "synopsis", "description", "description_synth", "usage", "inputs",
-                 "outputs", "options", "positionals", "outcome", "references", "coverage"]
+                 "outputs", "options", "positionals", "outcome", "references", "coverage",
+                 "config_files", "env_vars"]
+# additive v1.1 fields (protocol 23 §2.14/§2.15, 2-R41): required from a v1.1 card onwards
+V11_FIELDS = ["config_files", "env_vars"]
 
 
 def check_card(cdir, validator, schema):
@@ -68,6 +71,12 @@ def check_card(cdir, validator, schema):
         for k in ("record_id", "value", "provenance", "versions", "depends_on"):
             if k not in rec:
                 errs.append(f"field {f} record missing {k}")
+    if card.get("schema_version") == "1.1":
+        for f in V11_FIELDS:
+            if f not in recs:
+                errs.append(f"v1.1 card missing additive field record: {f}")
+            elif f not in card:
+                errs.append(f"v1.1 card.json missing additive field: {f}")
     # record DAG: program is the root (depends only on "sources:*" records); every other record
     # lists the program record (record: "program", record_id: <sha256>) in its depends_on
     prog_id = (recs.get("program") or {}).get("record_id")

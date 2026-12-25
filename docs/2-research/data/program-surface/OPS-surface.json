@@ -1,0 +1,735 @@
+{
+ "generated_by": "cards/measure_surface.py",
+ "schema_version": "1.1",
+ "families": {
+  "alpine-3.24-arm64-2026-12-23": {
+   "snapshot": "alpine-3.24-arm64-2026-12-23",
+   "family": "alpine-3.24",
+   "cards": 329,
+   "cards_env": 3,
+   "cards_config": 2,
+   "env_total": 3,
+   "config_total": 5,
+   "cards_env_section": 1,
+   "cards_env_inline_only": 2,
+   "cards_cfg_section": 2,
+   "env_evidence": {
+    "inline-help": 2,
+    "man-environment": 1
+   },
+   "cfg_evidence": {
+    "man-files": 5
+   },
+   "env_confidence": {
+    "low": 2,
+    "high": 1
+   },
+   "cfg_confidence": {
+    "high": 5
+   },
+   "env_kind": {
+    "string": 3
+   },
+   "cfg_kind": {
+    "file": 5
+   },
+   "cfg_role": {
+    "config": 2,
+    "cache": 1,
+    "runtime": 1,
+    "state": 1
+   },
+   "cfg_access": {
+    "read": 5
+   },
+   "cfg_format": {
+    "null": 4,
+    "conf": 1
+   },
+   "env_desc_null": 0,
+   "cfg_desc_null": 0,
+   "env_default_set": 0,
+   "env_required_true": 0,
+   "env_values_set": 0,
+   "env_related_option": 1,
+   "env_unique_names": 3,
+   "cfg_unique_paths": 5,
+   "env_man_section_pages": 0,
+   "census_pages": 1481,
+   "census_pages_env_section": 14,
+   "census_pages_files_section": 101,
+   "census_env_pct": 0.9,
+   "census_files_pct": 6.8,
+   "cards_env_pct": 0.9,
+   "cards_config_pct": 0.6
+  },
+  "arch-arm64-2026-12-23": {
+   "snapshot": "arch-arm64-2026-12-23",
+   "family": "arch",
+   "cards": 1600,
+   "cards_env": 84,
+   "cards_config": 71,
+   "env_total": 313,
+   "config_total": 175,
+   "cards_env_section": 57,
+   "cards_env_inline_only": 27,
+   "cards_cfg_section": 71,
+   "env_evidence": {
+    "man-environment": 261,
+    "inline-man": 52
+   },
+   "cfg_evidence": {
+    "man-files": 175
+   },
+   "env_confidence": {
+    "high": 261,
+    "low": 52
+   },
+   "cfg_confidence": {
+    "high": 175
+   },
+   "env_kind": {
+    "string": 169,
+    "path": 95,
+    "bool": 33,
+    "list": 10,
+    "number": 4,
+    "enum": 2
+   },
+   "cfg_kind": {
+    "file": 148,
+    "glob": 16,
+    "dir": 11
+   },
+   "cfg_role": {
+    "data": 83,
+    "config": 59,
+    "cache": 21,
+    "runtime": 11,
+    "other": 1
+   },
+   "cfg_access": {
+    "read": 173,
+    "write": 2
+   },
+   "cfg_format": {
+    "null": 166,
+    "conf": 9
+   },
+   "env_desc_null": 0,
+   "cfg_desc_null": 0,
+   "env_default_set": 17,
+   "env_required_true": 1,
+   "env_values_set": 2,
+   "env_related_option": 36,
+   "env_unique_names": 191,
+   "cfg_unique_paths": 130,
+   "env_man_section_pages": 0,
+   "census_pages": 13495,
+   "census_pages_env_section": 207,
+   "census_pages_files_section": 320,
+   "census_env_pct": 1.5,
+   "census_files_pct": 2.4,
+   "cards_env_pct": 5.2,
+   "cards_config_pct": 4.4
+  },
+  "debian-13-arm64-2026-12-23": {
+   "snapshot": "debian-13-arm64-2026-12-23",
+   "family": "debian-13",
+   "cards": 733,
+   "cards_env": 73,
+   "cards_config": 66,
+   "env_total": 337,
+   "config_total": 205,
+   "cards_env_section": 52,
+   "cards_env_inline_only": 21,
+   "cards_cfg_section": 66,
+   "env_evidence": {
+    "man-environment": 294,
+    "inline-man": 41,
+    "inline-help": 2
+   },
+   "cfg_evidence": {
+    "man-files": 205
+   },
+   "env_confidence": {
+    "high": 294,
+    "low": 43
+   },
+   "cfg_confidence": {
+    "high": 205
+   },
+   "env_kind": {
+    "string": 190,
+    "path": 99,
+    "bool": 32,
+    "list": 8,
+    "number": 6,
+    "enum": 2
+   },
+   "cfg_kind": {
+    "file": 190,
+    "glob": 11,
+    "dir": 4
+   },
+   "cfg_role": {
+    "config": 95,
+    "data": 67,
+    "runtime": 22,
+    "cache": 13,
+    "state": 5,
+    "other": 3
+   },
+   "cfg_access": {
+    "read": 202,
+    "write": 3
+   },
+   "cfg_format": {
+    "null": 197,
+    "conf": 5,
+    "ssh_config": 2,
+    "plain": 1
+   },
+   "env_desc_null": 0,
+   "cfg_desc_null": 22,
+   "env_default_set": 13,
+   "env_required_true": 0,
+   "env_values_set": 2,
+   "env_related_option": 36,
+   "env_unique_names": 219,
+   "cfg_unique_paths": 159,
+   "env_man_section_pages": 0,
+   "census_pages": 2517,
+   "census_pages_env_section": 152,
+   "census_pages_files_section": 273,
+   "census_env_pct": 6.0,
+   "census_files_pct": 10.8,
+   "cards_env_pct": 10.0,
+   "cards_config_pct": 9.0
+  },
+  "fedora-45-arm64-2026-12-23": {
+   "snapshot": "fedora-45-arm64-2026-12-23",
+   "family": "fedora-45",
+   "cards": 1437,
+   "cards_env": 68,
+   "cards_config": 61,
+   "env_total": 345,
+   "config_total": 164,
+   "cards_env_section": 37,
+   "cards_env_inline_only": 31,
+   "cards_cfg_section": 61,
+   "env_evidence": {
+    "man-environment": 284,
+    "inline-man": 53,
+    "inline-help": 8
+   },
+   "cfg_evidence": {
+    "man-files": 164
+   },
+   "env_confidence": {
+    "high": 284,
+    "low": 61
+   },
+   "cfg_confidence": {
+    "high": 164
+   },
+   "env_kind": {
+    "string": 174,
+    "path": 104,
+    "bool": 47,
+    "list": 11,
+    "number": 8,
+    "enum": 1
+   },
+   "cfg_kind": {
+    "file": 134,
+    "dir": 18,
+    "glob": 12
+   },
+   "cfg_role": {
+    "config": 80,
+    "data": 38,
+    "cache": 15,
+    "runtime": 15,
+    "state": 10,
+    "other": 6
+   },
+   "cfg_access": {
+    "read": 160,
+    "write": 4
+   },
+   "cfg_format": {
+    "null": 145,
+    "conf": 14,
+    "plain": 3,
+    "exports": 1,
+    "fstab": 1
+   },
+   "env_desc_null": 0,
+   "cfg_desc_null": 2,
+   "env_default_set": 10,
+   "env_required_true": 1,
+   "env_values_set": 1,
+   "env_related_option": 68,
+   "env_unique_names": 252,
+   "cfg_unique_paths": 134,
+   "env_man_section_pages": 0,
+   "census_pages": 3240,
+   "census_pages_env_section": 126,
+   "census_pages_files_section": 314,
+   "census_env_pct": 3.9,
+   "census_files_pct": 9.7,
+   "cards_env_pct": 4.7,
+   "cards_config_pct": 4.2
+  },
+  "gentoo-arm64-2026-12-23": {
+   "snapshot": "gentoo-arm64-2026-12-23",
+   "family": "gentoo",
+   "cards": 1476,
+   "cards_env": 85,
+   "cards_config": 86,
+   "env_total": 548,
+   "config_total": 304,
+   "cards_env_section": 62,
+   "cards_env_inline_only": 23,
+   "cards_cfg_section": 86,
+   "env_evidence": {
+    "man-environment": 508,
+    "inline-man": 39,
+    "inline-help": 1
+   },
+   "cfg_evidence": {
+    "man-files": 304
+   },
+   "env_confidence": {
+    "high": 508,
+    "low": 40
+   },
+   "cfg_confidence": {
+    "high": 304
+   },
+   "env_kind": {
+    "string": 262,
+    "path": 148,
+    "bool": 103,
+    "list": 22,
+    "number": 10,
+    "enum": 3
+   },
+   "cfg_kind": {
+    "file": 274,
+    "dir": 18,
+    "glob": 12
+   },
+   "cfg_role": {
+    "config": 175,
+    "data": 81,
+    "runtime": 17,
+    "cache": 16,
+    "state": 14,
+    "other": 1
+   },
+   "cfg_access": {
+    "read": 297,
+    "write": 7
+   },
+   "cfg_format": {
+    "null": 284,
+    "conf": 17,
+    "ssh_config": 2,
+    "sshd_config": 1
+   },
+   "env_desc_null": 0,
+   "cfg_desc_null": 34,
+   "env_default_set": 9,
+   "env_required_true": 1,
+   "env_values_set": 3,
+   "env_related_option": 94,
+   "env_unique_names": 303,
+   "cfg_unique_paths": 199,
+   "env_man_section_pages": 0,
+   "census_pages": 7800,
+   "census_pages_env_section": 151,
+   "census_pages_files_section": 346,
+   "census_env_pct": 1.9,
+   "census_files_pct": 4.4,
+   "cards_env_pct": 5.8,
+   "cards_config_pct": 5.8
+  },
+  "macos-27.3-arm64-2026-12-23": {
+   "snapshot": "macos-27.3-arm64-2026-12-23",
+   "family": "macos-27.3",
+   "cards": 1566,
+   "cards_env": 119,
+   "cards_config": 158,
+   "env_total": 485,
+   "config_total": 589,
+   "cards_env_section": 98,
+   "cards_env_inline_only": 21,
+   "cards_cfg_section": 158,
+   "env_evidence": {
+    "man-environment": 461,
+    "inline-man": 23,
+    "inline-help": 1
+   },
+   "cfg_evidence": {
+    "man-files": 589
+   },
+   "env_confidence": {
+    "high": 461,
+    "low": 24
+   },
+   "cfg_confidence": {
+    "high": 589
+   },
+   "env_kind": {
+    "string": 278,
+    "path": 140,
+    "bool": 42,
+    "number": 14,
+    "list": 7,
+    "other": 4
+   },
+   "cfg_kind": {
+    "file": 464,
+    "glob": 81,
+    "dir": 44
+   },
+   "cfg_role": {
+    "config": 402,
+    "data": 94,
+    "runtime": 58,
+    "other": 18,
+    "state": 12,
+    "cache": 5
+   },
+   "cfg_access": {
+    "read": 578,
+    "write": 11
+   },
+   "cfg_format": {
+    "null": 551,
+    "conf": 20,
+    "plain": 8,
+    "ssh_config": 5,
+    "fstab": 1,
+    "json": 1,
+    "exports": 1,
+    "sshd_config": 1,
+    "sudoers": 1
+   },
+   "env_desc_null": 4,
+   "cfg_desc_null": 106,
+   "env_default_set": 10,
+   "env_required_true": 0,
+   "env_values_set": 0,
+   "env_related_option": 64,
+   "env_unique_names": 217,
+   "cfg_unique_paths": 369,
+   "env_man_section_pages": 0,
+   "census_pages": 3013,
+   "census_pages_env_section": 176,
+   "census_pages_files_section": 392,
+   "census_env_pct": 5.8,
+   "census_files_pct": 13.0,
+   "cards_env_pct": 7.6,
+   "cards_config_pct": 10.1
+  },
+  "nixos-system-26.11-arm64-2026-12-23": {
+   "snapshot": "nixos-system-26.11-arm64-2026-12-23",
+   "family": "nixos-system-26.11",
+   "cards": 838,
+   "cards_env": 84,
+   "cards_config": 54,
+   "env_total": 410,
+   "config_total": 246,
+   "cards_env_section": 49,
+   "cards_env_inline_only": 35,
+   "cards_cfg_section": 54,
+   "env_evidence": {
+    "man-environment": 352,
+    "inline-man": 53,
+    "help-environment": 3,
+    "inline-help": 2
+   },
+   "cfg_evidence": {
+    "man-files": 246
+   },
+   "env_confidence": {
+    "high": 352,
+    "low": 55,
+    "medium": 3
+   },
+   "cfg_confidence": {
+    "high": 246
+   },
+   "env_kind": {
+    "string": 271,
+    "path": 79,
+    "bool": 38,
+    "list": 12,
+    "number": 7,
+    "enum": 3
+   },
+   "cfg_kind": {
+    "file": 206,
+    "glob": 31,
+    "dir": 9
+   },
+   "cfg_role": {
+    "config": 120,
+    "data": 80,
+    "runtime": 20,
+    "state": 13,
+    "cache": 12,
+    "other": 1
+   },
+   "cfg_access": {
+    "read": 243,
+    "write": 3
+   },
+   "cfg_format": {
+    "null": 226,
+    "conf": 14,
+    "plain": 4,
+    "json": 1,
+    "sudoers": 1
+   },
+   "env_desc_null": 0,
+   "cfg_desc_null": 14,
+   "env_default_set": 8,
+   "env_required_true": 1,
+   "env_values_set": 3,
+   "env_related_option": 55,
+   "env_unique_names": 233,
+   "cfg_unique_paths": 145,
+   "env_man_section_pages": 0,
+   "census_pages": 7991,
+   "census_pages_env_section": 181,
+   "census_pages_files_section": 277,
+   "census_env_pct": 2.3,
+   "census_files_pct": 3.5,
+   "cards_env_pct": 10.0,
+   "cards_config_pct": 6.4
+  },
+  "opensuse-tumbleweed-arm64-2026-12-23": {
+   "snapshot": "opensuse-tumbleweed-arm64-2026-12-23",
+   "family": "opensuse-tumbleweed",
+   "cards": 829,
+   "cards_env": 53,
+   "cards_config": 44,
+   "env_total": 332,
+   "config_total": 180,
+   "cards_env_section": 33,
+   "cards_env_inline_only": 20,
+   "cards_cfg_section": 44,
+   "env_evidence": {
+    "man-environment": 286,
+    "inline-man": 43,
+    "inline-help": 3
+   },
+   "cfg_evidence": {
+    "man-files": 180
+   },
+   "env_confidence": {
+    "high": 286,
+    "low": 46
+   },
+   "cfg_confidence": {
+    "high": 180
+   },
+   "env_kind": {
+    "string": 168,
+    "path": 96,
+    "bool": 49,
+    "list": 11,
+    "number": 6,
+    "enum": 2
+   },
+   "cfg_kind": {
+    "file": 158,
+    "glob": 12,
+    "dir": 10
+   },
+   "cfg_role": {
+    "config": 118,
+    "data": 42,
+    "cache": 12,
+    "runtime": 6,
+    "other": 1,
+    "state": 1
+   },
+   "cfg_access": {
+    "read": 179,
+    "write": 1
+   },
+   "cfg_format": {
+    "null": 174,
+    "conf": 3,
+    "ssh_config": 2,
+    "sshd_config": 1
+   },
+   "env_desc_null": 0,
+   "cfg_desc_null": 34,
+   "env_default_set": 5,
+   "env_required_true": 1,
+   "env_values_set": 2,
+   "env_related_option": 51,
+   "env_unique_names": 222,
+   "cfg_unique_paths": 123,
+   "env_man_section_pages": 0,
+   "census_pages": 3145,
+   "census_pages_env_section": 110,
+   "census_pages_files_section": 225,
+   "census_env_pct": 3.5,
+   "census_files_pct": 7.2,
+   "cards_env_pct": 6.4,
+   "cards_config_pct": 5.3
+  },
+  "ubuntu-26.04-arm64-2026-12-23": {
+   "snapshot": "ubuntu-26.04-arm64-2026-12-23",
+   "family": "ubuntu-26.04",
+   "cards": 695,
+   "cards_env": 65,
+   "cards_config": 59,
+   "env_total": 246,
+   "config_total": 150,
+   "cards_env_section": 46,
+   "cards_env_inline_only": 19,
+   "cards_cfg_section": 59,
+   "env_evidence": {
+    "man-environment": 212,
+    "inline-man": 30,
+    "inline-help": 4
+   },
+   "cfg_evidence": {
+    "man-files": 150
+   },
+   "env_confidence": {
+    "high": 212,
+    "low": 34
+   },
+   "cfg_confidence": {
+    "high": 150
+   },
+   "env_kind": {
+    "string": 140,
+    "path": 76,
+    "bool": 19,
+    "list": 6,
+    "enum": 3,
+    "number": 2
+   },
+   "cfg_kind": {
+    "file": 128,
+    "glob": 20,
+    "dir": 2
+   },
+   "cfg_role": {
+    "data": 68,
+    "config": 45,
+    "runtime": 21,
+    "cache": 13,
+    "other": 3
+   },
+   "cfg_access": {
+    "read": 150
+   },
+   "cfg_format": {
+    "null": 147,
+    "conf": 2,
+    "plain": 1
+   },
+   "env_desc_null": 0,
+   "cfg_desc_null": 3,
+   "env_default_set": 16,
+   "env_required_true": 1,
+   "env_values_set": 3,
+   "env_related_option": 33,
+   "env_unique_names": 157,
+   "cfg_unique_paths": 116,
+   "env_man_section_pages": 0,
+   "census_pages": 2109,
+   "census_pages_env_section": 129,
+   "census_pages_files_section": 253,
+   "census_env_pct": 6.1,
+   "census_files_pct": 12.0,
+   "cards_env_pct": 9.4,
+   "cards_config_pct": 8.5
+  }
+ },
+ "total": {
+  "cards": 9503,
+  "cards_env": 634,
+  "cards_config": 601,
+  "env_total": 3019,
+  "config_total": 2018,
+  "cards_env_section": 435,
+  "cards_env_inline_only": 199,
+  "cards_cfg_section": 601,
+  "env_desc_null": 4,
+  "cfg_desc_null": 215,
+  "env_default_set": 88,
+  "env_required_true": 6,
+  "env_values_set": 16,
+  "env_related_option": 438,
+  "env_evidence": {
+   "man-environment": 2659,
+   "inline-man": 334,
+   "inline-help": 23,
+   "help-environment": 3
+  },
+  "cfg_evidence": {
+   "man-files": 2018
+  },
+  "env_confidence": {
+   "high": 2659,
+   "low": 357,
+   "medium": 3
+  },
+  "cfg_confidence": {
+   "high": 2018
+  },
+  "env_kind": {
+   "string": 1655,
+   "path": 837,
+   "bool": 363,
+   "list": 87,
+   "number": 57,
+   "enum": 16,
+   "other": 4
+  },
+  "cfg_kind": {
+   "file": 1707,
+   "glob": 195,
+   "dir": 116
+  },
+  "cfg_role": {
+   "config": 1096,
+   "data": 553,
+   "runtime": 171,
+   "cache": 108,
+   "state": 56,
+   "other": 34
+  },
+  "cfg_access": {
+   "read": 1987,
+   "write": 31
+  },
+  "cfg_format": {
+   "null": 1894,
+   "conf": 85,
+   "plain": 17,
+   "ssh_config": 11,
+   "sshd_config": 3,
+   "exports": 2,
+   "fstab": 2,
+   "json": 2,
+   "sudoers": 2
+  },
+  "unique_env_names": 560,
+  "unique_config_paths": 764,
+  "cards_env_pct": 6.7,
+  "cards_config_pct": 6.3
+ }
+}

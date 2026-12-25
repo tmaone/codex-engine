@@ -1,8 +1,9 @@
-# 23 — ProgramCard: expression protocol (v1.0)
+# 23 — ProgramCard: expression protocol (v1.1)
 
 | Field | Value |
 |---|---|
-| **Status** | working paper for the owner's confirmation; schema v1 and one worked example attached; no model run in this step (`NFR81`) |
+| **Status** | working paper for the owner's confirmation; schema v1.1 and one worked example attached; no model run in this step (`NFR81`) |
+| **v1.1 (additive)** | `config_files[]` (§2.14) and `env_vars[]` (§2.15): the operational surface — configuration files/directories the program reads or expects, and the environment variables it honours, each with a description. Deterministic only (2-R41); `schema_version` stays 1.x, unknown keys remain allowed everywhere |
 | **Feeds** | spec §32.3–§32.7 (sources, `ProgramSpec`, argument model, harvest steps), §32.8 (model ladder), Annex Q/R (D154, D159–D161, D165, D167, NFR79–NFR81), protocol `22` (dataset) |
 | **Basis** | `2-R25` (60-doc model eval), `2-R26` (150-doc eval, preamble ablation, grammar experiments), `2-R27` (2B characterisation), `2-R28` (source-yield census: completions 1,583 files / 1,422 programs / 23,613 names / 8,550 descs; mandoc 44,791 pages, 34 % of option tokens inside OPTIONS; whatis floor; strings precision) |
 | **Artifacts** | `schemas/program-card.schema.json` (JSON Schema 2020-12, v1); `schemas/examples/macos-27.3-sort.card.json` (worked example from the macOS snapshot); `harvest/build_card_example.py` (the deterministic builder used for that example) |
@@ -32,6 +33,8 @@ The fields are the owner's list, with the owner's names:
 | `outcome` | expected result of running it | `{extensible: true, text, exit_status, effects[]}` |
 | `references[]` | other cards (SEE ALSO) | `[{name, section, resolved, target}]` |
 | `coverage` | which doc kinds exist | `{man, help, subhelp, completions, info, docdir, whatis, pkgdesc}` |
+| `config_files[]` (additive, v1.1) | which configuration files/directories it reads or expects | `[{path, kind, role, format, description, access, provenance, confidence}]` |
+| `env_vars[]` (additive, v1.1) | which environment variables it honours | `[{name, description, kind, default, values, required, related_option, provenance, confidence}]` |
 | `disagreements[]` (additive) | where sources disagree | `[{field, item, sources[], note, resolution}]` |
 | `undocumented_candidates[]` (additive, D167) | strings cross-check only | low confidence, never a card option |
 
@@ -179,7 +182,7 @@ the only place a conflict is closed; there is no silent overwrite (§4.4).
                "sha256": "6b617e51…",
                "span": [77, 77], "span_unit": "line", "quote": "optional"}],
   "model": null, "prompt_id": null,
-  "schema_version": "1.0",
+  "schema_version": "1.0 | 1.1",
   "confidence": "high | medium | low",
   "review": {"status": "pending | auto-accepted | human-approved | human-rejected",
              "by": null, "at": null, "note": "optional"}
@@ -202,6 +205,40 @@ the only place a conflict is closed; there is no silent overwrite (§4.4).
 - **`review`** — `auto-accepted` when all stage-5 gates pass; `pending` for placeholders; human
   review fields exist but no human review has run.
 - **`schema_version`** — `"1.0"` for every record produced under this protocol.
+
+### 2.14 `config_files[]` — configuration files and directories (v1.1, additive)
+
+`value = [{path, kind, role, format, description, access, provenance, confidence, evidence?, field_provenance?}]`.
+The operational surface a program expects on disk: what a later chain resolution must provide (or
+may override) when an intent requires a specific configuration.
+
+| Key | Rule |
+|---|---|
+| `path` | absolute path or template as the document writes it: `/etc/paths`, `/etc/paths.d/*`, `~/.ssh/config`, `~/.ssh/` (a directory keeps its trailing slash). Never normalised beyond roff unescaping (a template stays a template). |
+| `kind` | `file` \| `dir` \| `glob`. `glob` on `*`, `?`, `[`, `%`, or a roff regex group `(bt\|db\|dir\|pag)`; `dir` on a trailing `/` or a description that says "this directory" / "a directory containing …"; else `file`. |
+| `role` | `config` (default: user/system configuration) \| `state` (`/var/lib`, `/var/log`, `/var/spool`, state files) \| `cache` (`/var/cache`, …cache) \| `data` (`/usr/share`, shipped data) \| `runtime` (`/dev`, `/proc`, `/sys`, `/run`, `/tmp`, sockets, pid files) \| `other` (an executable listed in FILES, e.g. `/bin/bash`). |
+| `format` | by extension/filename, extensible: `ini`, `json`, `yaml`, `toml`, `xml`, `conf` (`.conf/.cfg/.cnf`), `plain`, `ssh_config`, `sshd_config`, `sudoers`, `fstab`, `crontab`, `exports`, … ; `null` when unknown (an honest unknown, not a guess). |
+| `description` | 1–3 sentences from the block body: what the file holds and what the program does with it. `null` when the document gives no prose; `field_provenance.description` is then `method: "pending"` (model residue, not run in this round). |
+| `access` | `read` (default) \| `write` \| `read-write` — what the program does with it per the document's own verbs ("is written", "created by", "stores" → `write`). |
+| `provenance`, `confidence` | the §2.13 record and the bucket (`high` = parsed from a man FILES block, `medium` = extracted from structured help text, `low` = inferred from an inline mention); `field_provenance` carries the per-subfield method (`path` parsed, `kind`/`role`/`format`/`access` inferred by `cfg-role-v1`/`cfg-format-v1`). |
+| `evidence` | which stage produced the item: `man-files` (the only stage this round) — kept so later sources stay distinguishable. |
+
+### 2.15 `env_vars[]` — environment variables (v1.1, additive)
+
+`value = [{name, description, kind, default, values, required, related_option, provenance, confidence, evidence?, field_provenance?}]`.
+Each variable is one record so a chain can set, unset or default it without touching the program's
+options.
+
+| Key | Rule |
+|---|---|
+| `name` | the variable name as documented (`^[A-Z][A-Z0-9_]{1,}$`; lower-case names accepted only for the `http_proxy` family: `http_proxy`, `https_proxy`, `ftp_proxy`, `no_proxy`, `all_proxy`, `socks_proxy`). A tag that documents several (`MANPAGER, PAGER`) yields one record per name; a trailing value placeholder (`ALL_PROXY [protocol://]<host>[:port]`) is dropped. |
+| `description` | 1–3 sentences from the block body: meaning and effect. `null` when the document gives no prose → `field_provenance.description` is `method: "pending"` (model residue, not run). |
+| `kind` | from the description words (order: path → bool → number → enum → list → string): `path` if it says path/file/dir/location; `bool` if "set to 1/0/true/false", "if set", "enable", "boolean"; `number` if "number of", "integer", "how many"; `enum` if "one of"; `list` if "colon-separated", "space-separated", "a list"; else `string`; `other` when there is no description. Inferred — never a parsed fact. |
+| `default` | the default **as the document states it** ("defaults to X", "default: X", "if unset … is Y"), else `null`. |
+| `values` | the enum values when the description says "one of …", else `null`. |
+| `required` | `true` only when the document says "must be set/defined" / "is required"; `null` otherwise (absence is not "optional"). |
+| `related_option` | optional: the `options[].label` of an option the description names by its form (`TMPDIR` ↔ `-T`), else `null`. A link, not a merge. |
+| `provenance`, `confidence` | the §2.13 record; `high` = parsed from a man ENVIRONMENT block (`.It Ev VAR` / `.TP` + `.B VAR`), `medium` = extracted from a help-capture ENVIRONMENT block, `low` = inferred from an inline mention (`$VAR`, `.Ev VAR` in prose, `NAME =` help line) that carries an environment-signal sentence. `field_provenance`: `name` parsed, `description` extracted/pending, `kind`/`default`/`values` inferred. |
 
 ## 3. Storage: the card is a derivation DAG
 
@@ -240,6 +277,8 @@ is a content hash over `(its inputs' hashes, parser/mapping/model version, value
 | `outcome` | EXIT STATUS, option descriptions, effect rules | those change |
 | `references` | SEE ALSO `.Xr` / info refs, target index | SEE ALSO or the program index changes |
 | `coverage` | dataset inventory (`meta.json`, snapshot index) | dataset snapshot changes |
+| `config_files` (v1.1) | man **FILES** section blocks (`parser op-surface-v1`, `cfg-role-v1`, `cfg-format-v1`) | the FILES section, a path-role or format rule version changes → re-derive this field only |
+| `env_vars` (v1.1) | man **ENVIRONMENT** section blocks, man/help inline mentions, help-capture ENVIRONMENT block (`parser op-surface-v1`, `kind-map env-v1`) | the ENVIRONMENT section, the help capture, or the kind/default rules change → re-derive this field only |
 
 The merged view `card.json` is regenerated by hashing the field records; it carries no independent
 derivation state.
@@ -348,6 +387,19 @@ option tables and the first prose line; keep the argv, rc, stream and sha256 of 
 `help: denied` / `no output` record is data (D163/D164), not an error. Help provides
 `reported`/`extracted` evidence (the program's own claim), ranked below static docs except as a
 current-behaviour check.
+
+**Operational surface (`config_files`, `env_vars`; v1.1, `op-surface-v1`).** Deterministic, no
+model. Sources in evidence order: (a) the man **ENVIRONMENT** section blocks (`.It Ev VAR` /
+man(7) `.TP` + `.B VAR`, one record per name in a multi-name tag); (b) the man **FILES** section
+blocks (`.It Pa /path` / `.TP` + path, commas split, templates kept); (c) inline env mentions in
+man/help text (`$VAR`, `.Ev VAR` in prose, `NAME =` help lines) that sit in a sentence carrying an
+environment word — `inferred`, low confidence; (d) a help-capture **ENVIRONMENT** block (`NAME` +
+description or `NAME  description`) — `extracted`, medium. A structured source always replaces an
+inline mention of the same name. `kind`/`default`/`values` (env) and `kind`/`role`/`format`/`access`
+(config) are inferred by rules from the description words / path; the record says so in
+`field_provenance`. 2-R41 measured the yields: the section availability is the ceiling (FILES on
+2.4–13.0 % of pages, ENVIRONMENT on 0.9–6.6 %), and inline mentions add a thinner, low-confidence
+tail.
 
 **whatis / package description.** Package Summary is the best synopsis floor where it exists
 (fedora/openSUSE/arch 100 %, ubuntu/debian 99 %); **absent in gentoo, nixos, macOS** (package tables
@@ -482,6 +534,8 @@ program node exists with the fields that passed).
 | value / positional | `bin.<name>.value.<name>` / `.positional.<order>` | value name/kind; positional order, required, variables |
 | doc | `doc:<sha256>` | kind, path, sha256, span coverage |
 | reference | `ref:<name>(<sec>)` | resolved target card or unresolved stub |
+| config (v1.1) | `config:<path>` | kind, role, format, access; shared vocabulary node, one per path |
+| envvar (v1.1) | `envvar:<NAME>` | kind, default, values, required; shared vocabulary node, one per name |
 
 **Edges** (each with `label` (text), `span` source, `record_id`, method):
 
@@ -493,6 +547,8 @@ program node exists with the fields that passed).
 | `provides` | program → kind | output/input kind it produces (e.g. sorted `data`) |
 | `consumes` | program → kind | input kind it needs (e.g. `file`, `data`) |
 | `documented_by` | program/option/value → doc | doc kind + span |
+| `reads_config` (v1.1) | program → config | config `path` (template as documented) |
+| `reads_env` (v1.1) | program → envvar | variable `name` |
 
 References from SEE ALSO become `sees_also` edges; when the target program has a card the edge
 points to `bin.<target>` with `resolved: true`, otherwise to a stub node `ref:<name>(<sec>)` with

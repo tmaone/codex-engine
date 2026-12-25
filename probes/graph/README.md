@@ -51,5 +51,11 @@ python3 probes/graph/query.py caps tar zstd
 python3 probes/graph/query.py resolve sort general-numeric-sort
 python3 probes/graph/query.py operations sort
 python3 probes/graph/query.py seealso sort --host macos-27.3
+python3 probes/graph/query.py config /etc/paths.d           # programs whose card reads a config path (2-R41)
+python3 probes/graph/query.py env SSH_AUTH_SOCK             # programs whose card uses an env var (2-R41)
+python3 probes/graph/query.py env 'MAN*' --prefix
 python3 probes/graph/query.py semantic "invert the match: select lines that do not match" -k 5
 ```
+
+Cards are schema v1.1 (protocol 23 §2.14/§2.15): `config_files[]` and `env_vars[]` are materialised
+as `config:<path>` / `envvar:<NAME>` nodes with `reads_config` / `reads_env` edges.

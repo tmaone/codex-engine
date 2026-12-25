@@ -9,6 +9,8 @@
   query.py caps <name> <label> [--hosts a,b]  # one line per host: argv fragment or ERROR
   query.py seealso <name> [--host macos-27.3]
   query.py pattern --consumes file --provides data --label output-file
+  query.py config <path> [--exact]            # which programs read a config file/directory (2-R41)
+  query.py env <NAME|PREFIX*> [--prefix]      # which programs use an environment variable (2-R41)
   query.py semantic <text> [-k 5] [--kind program|option] [--no-aggregate]
 """
 from __future__ import annotations
@@ -39,6 +41,8 @@ def main():
     p = sub.add_parser("caps"); p.add_argument("name"); p.add_argument("label"); p.add_argument("--hosts")
     p = sub.add_parser("seealso"); p.add_argument("name"); p.add_argument("--host")
     p = sub.add_parser("pattern"); p.add_argument("--consumes"); p.add_argument("--provides"); p.add_argument("--label")
+    p = sub.add_parser("config"); p.add_argument("path"); p.add_argument("--exact", action="store_true")
+    p = sub.add_parser("env"); p.add_argument("name"); p.add_argument("--prefix", action="store_true")
     p = sub.add_parser("semantic"); p.add_argument("text"); p.add_argument("-k", type=int, default=5)
     p.add_argument("--kind"); p.add_argument("--no-aggregate", action="store_true")
     p.add_argument("--embedder", default="auto")
@@ -78,6 +82,18 @@ def main():
     elif args.cmd == "pattern":
         for r in g.pattern(args.consumes, args.provides, args.label):
             print(f"{r['program']:16s} {r['family']}")
+    elif args.cmd == "config":
+        rows = g.programs_reading_config(args.path, by_prefix=not args.exact)
+        for r in rows:
+            print(f"{r['program']:20s} {r['host']:14s} {r['path']:44s} {str(r['role']):8s} "
+                  f"{str(r['access']):5s} conf={r['confidence']}  {r['description'][:80]}")
+        print(f"# {len(rows)} edges, {len({(r['program'], r['host']) for r in rows})} program cards", file=sys.stderr)
+    elif args.cmd == "env":
+        rows = g.programs_using_env(args.name, by_prefix=args.prefix or args.name.endswith("*"))
+        for r in rows:
+            print(f"{r['program']:20s} {r['host']:14s} {r['name']:28s} {str(r['kind']):7s} "
+                  f"conf={r['confidence']}  {r['description'][:80]}")
+        print(f"# {len(rows)} edges, {len({(r['program'], r['host']) for r in rows})} program cards", file=sys.stderr)
     elif args.cmd == "semantic":
         sem = graph.Semantic(prefer=args.embedder)
         hits = sem.query(args.text, k=args.k, kind=args.kind, aggregate=not args.no_aggregate)

@@ -58,6 +58,8 @@ so a per-host node never collides with another host's.
 | `class` | `class:<bsd|gnu|uutils|busybox|gawk|mawk|unknown>` | implementation class | — | owner / real_path / doc_dir evidence (`deduced`; `unknown` is a value, not a guess) |
 | `kind` | `kind:<file|dir|path|data|text|enum|regexp|number|time|…>` | value-kind vocabulary | — | `inputs[].kind`, `outputs[].kind`, `options[].value.kind` (`deduced`) |
 | `capability` | `cap:<stdout|fs-read|fs-write|net|process|device|ipc|none>` | effect / host-capability vocabulary | — | `outcome.effects[].kind` (`inferred`, confidence 0.3 today) |
+| `config` | `config:<path>` | the configuration path template as documented (`/etc/paths`, `/etc/paths.d/*`, `~/.ssh/config`, `~/.ssh/`) | kind (file/dir/glob), role (config/state/cache/data/runtime/other), format, access (read/write/read-write), description | `config_files[]` items (`parsed` from man FILES; role/format `inferred` by rule) — one shared node per path, first writer keeps the props, per-program facts ride on the edge (2-R41) |
+| `envvar` | `envvar:<NAME>` | the variable name (`SSH_AUTH_SOCK`) | kind (path/string/bool/number/enum/list/other), default, values, required, description | `env_vars[]` items (`parsed` from man ENVIRONMENT, `extracted` from help, `inferred` from inline mentions) — one shared node per name, per-program facts on the edge (2-R41) |
 
 A `host-capability` in the sense of “can this host do X” is **not** a stored node attribute: it is
 answered by resolving operations across the installed hosts (§5.5). A stored `capability` node
@@ -86,6 +88,8 @@ scored), `record_id` (sha256 of the tuple that produced it — the idempotency k
 | `provides` | program → kind | `outputs[].kind` | unique per (program, kind) | yes (outputs are `deduced`) | 0.3 |
 | `consumes` | program → kind | `inputs[].kind` | unique per (program, kind) | yes | 0.3 |
 | `requires` | program → capability | `outcome.effects[].kind` | unique per (program, effect kind) | yes, but the effects themselves are `inferred` in this prototype | 0.3 |
+| `reads_config` | program → config | `config_files[]` item | one per (program, path) in the card; `label` = path, `props` = kind, role, format, access, description, evidence | yes (item extraction is deterministic; role/format are rule-inferred) | item `confidence_detail.score`: 0.9 man FILES, 0.6 help, 0.3 inline |
+| `reads_env` | program → envvar | `env_vars[]` item | one per (program, name) in the card; `label` = name, `props` = kind, default, required, related_option, description, evidence | yes (item is deterministic; kind/default are rule-inferred) | item `confidence_detail.score`: 0.9 man ENVIRONMENT, 0.6 help ENVIRONMENT block, 0.3 inline mention |
 
 Additive edges (not in 23 §5, kept because the model needs them): `in_host`, `in_class`,
 `has_positional`. They are one-line rules in the same materialiser.
@@ -218,6 +222,9 @@ filled from another class.
 | capability | resolver matrix | `caps tar zstd`, `resolve sort output-file --value out.txt` → `--output=out.txt` on macOS/fedora, `--output out.txt` on ubuntu (uutils separate attachment), alpine error |
 | references | `sees_also` neighbours with resolved/stub | `seealso sort --host fedora-45` → shuf (stub), uniq (resolved) |
 | ranges | the cell space of §32.4 | `bin.sort.spec.options.general-numeric-sort.value.kind` reads as `option.value.kind` on the same node |
+| config path (v1.1) | programs with a `reads_config` edge to this path (exact or under it, `path/*` matches by prefix) | `config /etc/paths.d` → every card whose FILES section documents a path under `/etc/paths.d`; `config ~/.ssh/config` → the programs that document the per-user ssh config |
+| env var (v1.1) | programs with a `reads_env` edge to this name (`PREFIX*` matches by prefix) | `env SSH_AUTH_SOCK` → the programs that document `SSH_AUTH_SOCK`; `env 'MAN*' --prefix` → man-db/man variables |
+| operational aggregates (v1.1) | most widely used paths / variables | `top_env_vars`, `top_config_paths` → e.g. `PATH` on N program cards, `/etc/…` on M (2-R41 §4) |
 
 The cell notation maps to nodes: `bin.<name>@<host>` → `option/<label>` → `value`; nothing in the
 graph is queryable only through semantic search.
@@ -344,6 +351,9 @@ graph is queryable only through semantic search.
 
 - `probes/graph/` — `roff.py`, `helptext.py`, `labels.py`, `cardbuild.py`, `build_cards.py`,
   `graph.py`, `embed.py`, `build_graph.py`, `query.py`, `run_battery.py`, `README.md`.
+- v1.1 additive (`2-R41`): `config` / `envvar` nodes and `reads_config` / `reads_env` edges in
+  `graph.py` (`build()` pass 1), `Graph.programs_reading_config` / `programs_using_env` /
+  `top_env_vars` / `top_config_paths`, `query.py config|env`, battery `Q13–Q17`.
 - `docs/2-research/2-R34-graph-prototype.md` — the prototype report: verdict, numbers, what the
   deterministic layer reaches, what needs the model, limits, F2 needs.
 - Store (git-ignored): `data/graph/cards/` (476 cards + manifest + build stats), `data/graph/graph.db`,

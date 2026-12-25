@@ -1,5 +1,5 @@
 {
- "schema_version": "1.0",
+ "schema_version": "1.1",
  "card_id": "macos-27.3-arm64/macos-27.3-arm64-2026-12-23/sort",
  "program": {
   "value": {
@@ -8116,6 +8116,2102 @@
     "status": "auto-accepted",
     "by": "build_card_example.py",
     "at": "2026-12-24"
+   }
+  }
+ },
+ "config_files": {
+  "value": [
+   {
+    "path": "/var/tmp/.bsdsort.PID.*",
+    "kind": "glob",
+    "role": "runtime",
+    "format": null,
+    "description": "Temporary files.",
+    "access": "read",
+    "evidence": "man-files",
+    "provenance": {
+     "method": "parsed",
+     "sources": [
+      {
+       "kind": "man",
+       "file": "programs/sort/man/man1/sort.1",
+       "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+       "span": [
+        561,
+        562
+       ],
+       "span_unit": "line"
+      }
+     ],
+     "model": null,
+     "prompt_id": null,
+     "schema_version": "1.1",
+     "confidence": "high",
+     "review": {
+      "status": "auto-accepted",
+      "by": "cards/build_cards.py",
+      "at": "2026-12-25",
+      "note": "config path from man-files: path parsed from the block tag; kind/role/format/access by path+rules (cfg-role-v1, cfg-format-v1)"
+     },
+     "confidence_detail": {
+      "score": 0.9,
+      "bucket": "high",
+      "basis": [
+       "man-files"
+      ],
+      "calibration": "rule-v1"
+     }
+    },
+    "confidence": "high",
+    "confidence_detail": {
+     "score": 0.9,
+     "bucket": "high",
+     "basis": [
+      "man-files"
+     ],
+     "calibration": "rule-v1"
+    },
+    "field_provenance": {
+     "path": {
+      "method": "parsed",
+      "sources": [
+       {
+        "kind": "man",
+        "file": "programs/sort/man/man1/sort.1",
+        "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+        "span": [
+         561,
+         562
+        ],
+        "span_unit": "line"
+       }
+      ],
+      "model": null,
+      "prompt_id": null,
+      "schema_version": "1.1",
+      "confidence": "high",
+      "review": {
+       "status": "auto-accepted",
+       "by": "cards/build_cards.py",
+       "at": "2026-12-25"
+      }
+     },
+     "description": {
+      "method": "extracted",
+      "sources": [
+       {
+        "kind": "man",
+        "file": "programs/sort/man/man1/sort.1",
+        "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+        "span": [
+         561,
+         562
+        ],
+        "span_unit": "line"
+       }
+      ],
+      "model": null,
+      "prompt_id": null,
+      "schema_version": "1.1",
+      "confidence": "high",
+      "review": {
+       "status": "auto-accepted",
+       "by": "cards/build_cards.py",
+       "at": "2026-12-25"
+      }
+     },
+     "kind": {
+      "method": "inferred",
+      "sources": [
+       {
+        "kind": "man",
+        "file": "programs/sort/man/man1/sort.1",
+        "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+        "span": [
+         561,
+         562
+        ],
+        "span_unit": "line"
+       }
+      ],
+      "model": null,
+      "prompt_id": null,
+      "schema_version": "1.1",
+      "confidence": "low",
+      "review": {
+       "status": "auto-accepted",
+       "by": "cards/build_cards.py",
+       "at": "2026-12-25",
+       "note": "cfg-role-v1: file|dir|glob from the path shape/description"
+      }
+     },
+     "role": {
+      "method": "inferred",
+      "sources": [
+       {
+        "kind": "man",
+        "file": "programs/sort/man/man1/sort.1",
+        "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+        "span": [
+         561,
+         562
+        ],
+        "span_unit": "line"
+       }
+      ],
+      "model": null,
+      "prompt_id": null,
+      "schema_version": "1.1",
+      "confidence": "low",
+      "review": {
+       "status": "auto-accepted",
+       "by": "cards/build_cards.py",
+       "at": "2026-12-25",
+       "note": "cfg-role-v1: role from path words"
+      }
+     },
+     "format": {
+      "method": "inferred",
+      "sources": [
+       {
+        "kind": "man",
+        "file": "programs/sort/man/man1/sort.1",
+        "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+        "span": [
+         561,
+         562
+        ],
+        "span_unit": "line"
+       }
+      ],
+      "model": null,
+      "prompt_id": null,
+      "schema_version": "1.1",
+      "confidence": "low",
+      "review": {
+       "status": "auto-accepted",
+       "by": "cards/build_cards.py",
+       "at": "2026-12-25",
+       "note": "cfg-format-v1: format from extension/basename"
+      }
+     },
+     "access": {
+      "method": "inferred",
+      "sources": [
+       {
+        "kind": "man",
+        "file": "programs/sort/man/man1/sort.1",
+        "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+        "span": [
+         561,
+         562
+        ],
+        "span_unit": "line"
+       }
+      ],
+      "model": null,
+      "prompt_id": null,
+      "schema_version": "1.1",
+      "confidence": "low",
+      "review": {
+       "status": "auto-accepted",
+       "by": "cards/build_cards.py",
+       "at": "2026-12-25",
+       "note": "cfg-role-v1: access from description verbs"
+      }
+     }
+    }
+   },
+   {
+    "path": "/dev/random",
+    "kind": "file",
+    "role": "runtime",
+    "format": null,
+    "description": "Default seed file for the random sort.",
+    "access": "read",
+    "evidence": "man-files",
+    "provenance": {
+     "method": "parsed",
+     "sources": [
+      {
+       "kind": "man",
+       "file": "programs/sort/man/man1/sort.1",
+       "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+       "span": [
+        563,
+        564
+       ],
+       "span_unit": "line"
+      }
+     ],
+     "model": null,
+     "prompt_id": null,
+     "schema_version": "1.1",
+     "confidence": "high",
+     "review": {
+      "status": "auto-accepted",
+      "by": "cards/build_cards.py",
+      "at": "2026-12-25",
+      "note": "config path from man-files: path parsed from the block tag; kind/role/format/access by path+rules (cfg-role-v1, cfg-format-v1)"
+     },
+     "confidence_detail": {
+      "score": 0.9,
+      "bucket": "high",
+      "basis": [
+       "man-files"
+      ],
+      "calibration": "rule-v1"
+     }
+    },
+    "confidence": "high",
+    "confidence_detail": {
+     "score": 0.9,
+     "bucket": "high",
+     "basis": [
+      "man-files"
+     ],
+     "calibration": "rule-v1"
+    },
+    "field_provenance": {
+     "path": {
+      "method": "parsed",
+      "sources": [
+       {
+        "kind": "man",
+        "file": "programs/sort/man/man1/sort.1",
+        "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+        "span": [
+         563,
+         564
+        ],
+        "span_unit": "line"
+       }
+      ],
+      "model": null,
+      "prompt_id": null,
+      "schema_version": "1.1",
+      "confidence": "high",
+      "review": {
+       "status": "auto-accepted",
+       "by": "cards/build_cards.py",
+       "at": "2026-12-25"
+      }
+     },
+     "description": {
+      "method": "extracted",
+      "sources": [
+       {
+        "kind": "man",
+        "file": "programs/sort/man/man1/sort.1",
+        "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+        "span": [
+         563,
+         564
+        ],
+        "span_unit": "line"
+       }
+      ],
+      "model": null,
+      "prompt_id": null,
+      "schema_version": "1.1",
+      "confidence": "high",
+      "review": {
+       "status": "auto-accepted",
+       "by": "cards/build_cards.py",
+       "at": "2026-12-25"
+      }
+     },
+     "kind": {
+      "method": "inferred",
+      "sources": [
+       {
+        "kind": "man",
+        "file": "programs/sort/man/man1/sort.1",
+        "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+        "span": [
+         563,
+         564
+        ],
+        "span_unit": "line"
+       }
+      ],
+      "model": null,
+      "prompt_id": null,
+      "schema_version": "1.1",
+      "confidence": "low",
+      "review": {
+       "status": "auto-accepted",
+       "by": "cards/build_cards.py",
+       "at": "2026-12-25",
+       "note": "cfg-role-v1: file|dir|glob from the path shape/description"
+      }
+     },
+     "role": {
+      "method": "inferred",
+      "sources": [
+       {
+        "kind": "man",
+        "file": "programs/sort/man/man1/sort.1",
+        "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+        "span": [
+         563,
+         564
+        ],
+        "span_unit": "line"
+       }
+      ],
+      "model": null,
+      "prompt_id": null,
+      "schema_version": "1.1",
+      "confidence": "low",
+      "review": {
+       "status": "auto-accepted",
+       "by": "cards/build_cards.py",
+       "at": "2026-12-25",
+       "note": "cfg-role-v1: role from path words"
+      }
+     },
+     "format": {
+      "method": "inferred",
+      "sources": [
+       {
+        "kind": "man",
+        "file": "programs/sort/man/man1/sort.1",
+        "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+        "span": [
+         563,
+         564
+        ],
+        "span_unit": "line"
+       }
+      ],
+      "model": null,
+      "prompt_id": null,
+      "schema_version": "1.1",
+      "confidence": "low",
+      "review": {
+       "status": "auto-accepted",
+       "by": "cards/build_cards.py",
+       "at": "2026-12-25",
+       "note": "cfg-format-v1: format from extension/basename"
+      }
+     },
+     "access": {
+      "method": "inferred",
+      "sources": [
+       {
+        "kind": "man",
+        "file": "programs/sort/man/man1/sort.1",
+        "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+        "span": [
+         563,
+         564
+        ],
+        "span_unit": "line"
+       }
+      ],
+      "model": null,
+      "prompt_id": null,
+      "schema_version": "1.1",
+      "confidence": "low",
+      "review": {
+       "status": "auto-accepted",
+       "by": "cards/build_cards.py",
+       "at": "2026-12-25",
+       "note": "cfg-role-v1: access from description verbs"
+      }
+     }
+    }
+   }
+  ],
+  "provenance": {
+   "method": "parsed",
+   "sources": [
+    {
+     "kind": "man",
+     "file": "programs/sort/man/man1/sort.1",
+     "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+     "span": [
+      561,
+      562
+     ],
+     "span_unit": "line"
+    },
+    {
+     "kind": "man",
+     "file": "programs/sort/man/man1/sort.1",
+     "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+     "span": [
+      563,
+      564
+     ],
+     "span_unit": "line"
+    }
+   ],
+   "model": null,
+   "prompt_id": null,
+   "schema_version": "1.1",
+   "confidence": "high",
+   "review": {
+    "status": "auto-accepted",
+    "by": "cards/build_cards.py",
+    "at": "2026-12-25",
+    "note": "config paths from the man FILES section (protocol 23 §2.14); 2 items; evidence man-files"
+   },
+   "confidence_detail": {
+    "score": 0.9,
+    "bucket": "high",
+    "basis": [
+     "man-files"
+    ],
+    "calibration": "rule-v1"
+   }
+  }
+ },
+ "env_vars": {
+  "value": [
+   {
+    "name": "LC_COLLATE",
+    "description": "Locale settings to be used to determine the collation for sorting records.",
+    "kind": "string",
+    "default": null,
+    "values": null,
+    "required": null,
+    "related_option": null,
+    "evidence": "man-environment",
+    "provenance": {
+     "method": "parsed",
+     "sources": [
+      {
+       "kind": "man",
+       "file": "programs/sort/man/man1/sort.1",
+       "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+       "span": [
+        510,
+        512
+       ],
+       "span_unit": "line"
+      }
+     ],
+     "model": null,
+     "prompt_id": null,
+     "schema_version": "1.1",
+     "confidence": "high",
+     "review": {
+      "status": "auto-accepted",
+      "by": "cards/build_cards.py",
+      "at": "2026-12-25",
+      "note": "env var from man-environment: name parsed from the block tag; kind/default/values inferred from the description words"
+     },
+     "confidence_detail": {
+      "score": 0.9,
+      "bucket": "high",
+      "basis": [
+       "man-environment"
+      ],
+      "calibration": "rule-v1"
+     }
+    },
+    "confidence": "high",
+    "confidence_detail": {
+     "score": 0.9,
+     "bucket": "high",
+     "basis": [
+      "man-environment"
+     ],
+     "calibration": "rule-v1"
+    },
+    "field_provenance": {
+     "name": {
+      "method": "parsed",
+      "sources": [
+       {
+        "kind": "man",
+        "file": "programs/sort/man/man1/sort.1",
+        "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+        "span": [
+         510,
+         512
+        ],
+        "span_unit": "line"
+       }
+      ],
+      "model": null,
+      "prompt_id": null,
+      "schema_version": "1.1",
+      "confidence": "high",
+      "review": {
+       "status": "auto-accepted",
+       "by": "cards/build_cards.py",
+       "at": "2026-12-25"
+      }
+     },
+     "kind": {
+      "method": "inferred",
+      "sources": [
+       {
+        "kind": "man",
+        "file": "programs/sort/man/man1/sort.1",
+        "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+        "span": [
+         510,
+         512
+        ],
+        "span_unit": "line"
+       }
+      ],
+      "model": null,
+      "prompt_id": null,
+      "schema_version": "1.1",
+      "confidence": "low",
+      "review": {
+       "status": "auto-accepted",
+       "by": "cards/build_cards.py",
+       "at": "2026-12-25",
+       "note": "kind-map env-v1: string from description words"
+      }
+     },
+     "default": {
+      "method": "inferred",
+      "sources": [
+       {
+        "kind": "man",
+        "file": "programs/sort/man/man1/sort.1",
+        "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+        "span": [
+         510,
+         512
+        ],
+        "span_unit": "line"
+       }
+      ],
+      "model": null,
+      "prompt_id": null,
+      "schema_version": "1.1",
+      "confidence": "low",
+      "review": {
+       "status": "auto-accepted",
+       "by": "cards/build_cards.py",
+       "at": "2026-12-25",
+       "note": "default value parsed from the description"
+      }
+     },
+     "description": {
+      "method": "extracted",
+      "sources": [
+       {
+        "kind": "man",
+        "file": "programs/sort/man/man1/sort.1",
+        "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+        "span": [
+         510,
+         512
+        ],
+        "span_unit": "line"
+       }
+      ],
+      "model": null,
+      "prompt_id": null,
+      "schema_version": "1.1",
+      "confidence": "high",
+      "review": {
+       "status": "auto-accepted",
+       "by": "cards/build_cards.py",
+       "at": "2026-12-25"
+      }
+     }
+    }
+   },
+   {
+    "name": "LC_CTYPE",
+    "description": "Locale settings to be used to case conversion and classification of characters, that is, which characters are considered whitespaces, etc.",
+    "kind": "string",
+    "default": null,
+    "values": null,
+    "required": null,
+    "related_option": null,
+    "evidence": "man-environment",
+    "provenance": {
+     "method": "parsed",
+     "sources": [
+      {
+       "kind": "man",
+       "file": "programs/sort/man/man1/sort.1",
+       "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+       "span": [
+        513,
+        516
+       ],
+       "span_unit": "line"
+      }
+     ],
+     "model": null,
+     "prompt_id": null,
+     "schema_version": "1.1",
+     "confidence": "high",
+     "review": {
+      "status": "auto-accepted",
+      "by": "cards/build_cards.py",
+      "at": "2026-12-25",
+      "note": "env var from man-environment: name parsed from the block tag; kind/default/values inferred from the description words"
+     },
+     "confidence_detail": {
+      "score": 0.9,
+      "bucket": "high",
+      "basis": [
+       "man-environment"
+      ],
+      "calibration": "rule-v1"
+     }
+    },
+    "confidence": "high",
+    "confidence_detail": {
+     "score": 0.9,
+     "bucket": "high",
+     "basis": [
+      "man-environment"
+     ],
+     "calibration": "rule-v1"
+    },
+    "field_provenance": {
+     "name": {
+      "method": "parsed",
+      "sources": [
+       {
+        "kind": "man",
+        "file": "programs/sort/man/man1/sort.1",
+        "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+        "span": [
+         513,
+         516
+        ],
+        "span_unit": "line"
+       }
+      ],
+      "model": null,
+      "prompt_id": null,
+      "schema_version": "1.1",
+      "confidence": "high",
+      "review": {
+       "status": "auto-accepted",
+       "by": "cards/build_cards.py",
+       "at": "2026-12-25"
+      }
+     },
+     "kind": {
+      "method": "inferred",
+      "sources": [
+       {
+        "kind": "man",
+        "file": "programs/sort/man/man1/sort.1",
+        "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+        "span": [
+         513,
+         516
+        ],
+        "span_unit": "line"
+       }
+      ],
+      "model": null,
+      "prompt_id": null,
+      "schema_version": "1.1",
+      "confidence": "low",
+      "review": {
+       "status": "auto-accepted",
+       "by": "cards/build_cards.py",
+       "at": "2026-12-25",
+       "note": "kind-map env-v1: string from description words"
+      }
+     },
+     "default": {
+      "method": "inferred",
+      "sources": [
+       {
+        "kind": "man",
+        "file": "programs/sort/man/man1/sort.1",
+        "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+        "span": [
+         513,
+         516
+        ],
+        "span_unit": "line"
+       }
+      ],
+      "model": null,
+      "prompt_id": null,
+      "schema_version": "1.1",
+      "confidence": "low",
+      "review": {
+       "status": "auto-accepted",
+       "by": "cards/build_cards.py",
+       "at": "2026-12-25",
+       "note": "default value parsed from the description"
+      }
+     },
+     "description": {
+      "method": "extracted",
+      "sources": [
+       {
+        "kind": "man",
+        "file": "programs/sort/man/man1/sort.1",
+        "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+        "span": [
+         513,
+         516
+        ],
+        "span_unit": "line"
+       }
+      ],
+      "model": null,
+      "prompt_id": null,
+      "schema_version": "1.1",
+      "confidence": "high",
+      "review": {
+       "status": "auto-accepted",
+       "by": "cards/build_cards.py",
+       "at": "2026-12-25"
+      }
+     }
+    }
+   },
+   {
+    "name": "LC_MESSAGES",
+    "description": "Locale settings that determine the language of output messages that sort prints out.",
+    "kind": "string",
+    "default": null,
+    "values": null,
+    "required": null,
+    "related_option": null,
+    "evidence": "man-environment",
+    "provenance": {
+     "method": "parsed",
+     "sources": [
+      {
+       "kind": "man",
+       "file": "programs/sort/man/man1/sort.1",
+       "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+       "span": [
+        517,
+        521
+       ],
+       "span_unit": "line"
+      }
+     ],
+     "model": null,
+     "prompt_id": null,
+     "schema_version": "1.1",
+     "confidence": "high",
+     "review": {
+      "status": "auto-accepted",
+      "by": "cards/build_cards.py",
+      "at": "2026-12-25",
+      "note": "env var from man-environment: name parsed from the block tag; kind/default/values inferred from the description words"
+     },
+     "confidence_detail": {
+      "score": 0.9,
+      "bucket": "high",
+      "basis": [
+       "man-environment"
+      ],
+      "calibration": "rule-v1"
+     }
+    },
+    "confidence": "high",
+    "confidence_detail": {
+     "score": 0.9,
+     "bucket": "high",
+     "basis": [
+      "man-environment"
+     ],
+     "calibration": "rule-v1"
+    },
+    "field_provenance": {
+     "name": {
+      "method": "parsed",
+      "sources": [
+       {
+        "kind": "man",
+        "file": "programs/sort/man/man1/sort.1",
+        "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+        "span": [
+         517,
+         521
+        ],
+        "span_unit": "line"
+       }
+      ],
+      "model": null,
+      "prompt_id": null,
+      "schema_version": "1.1",
+      "confidence": "high",
+      "review": {
+       "status": "auto-accepted",
+       "by": "cards/build_cards.py",
+       "at": "2026-12-25"
+      }
+     },
+     "kind": {
+      "method": "inferred",
+      "sources": [
+       {
+        "kind": "man",
+        "file": "programs/sort/man/man1/sort.1",
+        "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+        "span": [
+         517,
+         521
+        ],
+        "span_unit": "line"
+       }
+      ],
+      "model": null,
+      "prompt_id": null,
+      "schema_version": "1.1",
+      "confidence": "low",
+      "review": {
+       "status": "auto-accepted",
+       "by": "cards/build_cards.py",
+       "at": "2026-12-25",
+       "note": "kind-map env-v1: string from description words"
+      }
+     },
+     "default": {
+      "method": "inferred",
+      "sources": [
+       {
+        "kind": "man",
+        "file": "programs/sort/man/man1/sort.1",
+        "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+        "span": [
+         517,
+         521
+        ],
+        "span_unit": "line"
+       }
+      ],
+      "model": null,
+      "prompt_id": null,
+      "schema_version": "1.1",
+      "confidence": "low",
+      "review": {
+       "status": "auto-accepted",
+       "by": "cards/build_cards.py",
+       "at": "2026-12-25",
+       "note": "default value parsed from the description"
+      }
+     },
+     "description": {
+      "method": "extracted",
+      "sources": [
+       {
+        "kind": "man",
+        "file": "programs/sort/man/man1/sort.1",
+        "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+        "span": [
+         517,
+         521
+        ],
+        "span_unit": "line"
+       }
+      ],
+      "model": null,
+      "prompt_id": null,
+      "schema_version": "1.1",
+      "confidence": "high",
+      "review": {
+       "status": "auto-accepted",
+       "by": "cards/build_cards.py",
+       "at": "2026-12-25"
+      }
+     }
+    }
+   },
+   {
+    "name": "LC_NUMERIC",
+    "description": "Locale settings that determine the number format used in numeric sort.",
+    "kind": "string",
+    "default": null,
+    "values": null,
+    "required": null,
+    "related_option": null,
+    "evidence": "man-environment",
+    "provenance": {
+     "method": "parsed",
+     "sources": [
+      {
+       "kind": "man",
+       "file": "programs/sort/man/man1/sort.1",
+       "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+       "span": [
+        522,
+        523
+       ],
+       "span_unit": "line"
+      }
+     ],
+     "model": null,
+     "prompt_id": null,
+     "schema_version": "1.1",
+     "confidence": "high",
+     "review": {
+      "status": "auto-accepted",
+      "by": "cards/build_cards.py",
+      "at": "2026-12-25",
+      "note": "env var from man-environment: name parsed from the block tag; kind/default/values inferred from the description words"
+     },
+     "confidence_detail": {
+      "score": 0.9,
+      "bucket": "high",
+      "basis": [
+       "man-environment"
+      ],
+      "calibration": "rule-v1"
+     }
+    },
+    "confidence": "high",
+    "confidence_detail": {
+     "score": 0.9,
+     "bucket": "high",
+     "basis": [
+      "man-environment"
+     ],
+     "calibration": "rule-v1"
+    },
+    "field_provenance": {
+     "name": {
+      "method": "parsed",
+      "sources": [
+       {
+        "kind": "man",
+        "file": "programs/sort/man/man1/sort.1",
+        "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+        "span": [
+         522,
+         523
+        ],
+        "span_unit": "line"
+       }
+      ],
+      "model": null,
+      "prompt_id": null,
+      "schema_version": "1.1",
+      "confidence": "high",
+      "review": {
+       "status": "auto-accepted",
+       "by": "cards/build_cards.py",
+       "at": "2026-12-25"
+      }
+     },
+     "kind": {
+      "method": "inferred",
+      "sources": [
+       {
+        "kind": "man",
+        "file": "programs/sort/man/man1/sort.1",
+        "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+        "span": [
+         522,
+         523
+        ],
+        "span_unit": "line"
+       }
+      ],
+      "model": null,
+      "prompt_id": null,
+      "schema_version": "1.1",
+      "confidence": "low",
+      "review": {
+       "status": "auto-accepted",
+       "by": "cards/build_cards.py",
+       "at": "2026-12-25",
+       "note": "kind-map env-v1: string from description words"
+      }
+     },
+     "default": {
+      "method": "inferred",
+      "sources": [
+       {
+        "kind": "man",
+        "file": "programs/sort/man/man1/sort.1",
+        "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+        "span": [
+         522,
+         523
+        ],
+        "span_unit": "line"
+       }
+      ],
+      "model": null,
+      "prompt_id": null,
+      "schema_version": "1.1",
+      "confidence": "low",
+      "review": {
+       "status": "auto-accepted",
+       "by": "cards/build_cards.py",
+       "at": "2026-12-25",
+       "note": "default value parsed from the description"
+      }
+     },
+     "description": {
+      "method": "extracted",
+      "sources": [
+       {
+        "kind": "man",
+        "file": "programs/sort/man/man1/sort.1",
+        "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+        "span": [
+         522,
+         523
+        ],
+        "span_unit": "line"
+       }
+      ],
+      "model": null,
+      "prompt_id": null,
+      "schema_version": "1.1",
+      "confidence": "high",
+      "review": {
+       "status": "auto-accepted",
+       "by": "cards/build_cards.py",
+       "at": "2026-12-25"
+      }
+     }
+    }
+   },
+   {
+    "name": "LC_TIME",
+    "description": "Locale settings that determine the month format used in month sort.",
+    "kind": "string",
+    "default": null,
+    "values": null,
+    "required": null,
+    "related_option": null,
+    "evidence": "man-environment",
+    "provenance": {
+     "method": "parsed",
+     "sources": [
+      {
+       "kind": "man",
+       "file": "programs/sort/man/man1/sort.1",
+       "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+       "span": [
+        524,
+        525
+       ],
+       "span_unit": "line"
+      }
+     ],
+     "model": null,
+     "prompt_id": null,
+     "schema_version": "1.1",
+     "confidence": "high",
+     "review": {
+      "status": "auto-accepted",
+      "by": "cards/build_cards.py",
+      "at": "2026-12-25",
+      "note": "env var from man-environment: name parsed from the block tag; kind/default/values inferred from the description words"
+     },
+     "confidence_detail": {
+      "score": 0.9,
+      "bucket": "high",
+      "basis": [
+       "man-environment"
+      ],
+      "calibration": "rule-v1"
+     }
+    },
+    "confidence": "high",
+    "confidence_detail": {
+     "score": 0.9,
+     "bucket": "high",
+     "basis": [
+      "man-environment"
+     ],
+     "calibration": "rule-v1"
+    },
+    "field_provenance": {
+     "name": {
+      "method": "parsed",
+      "sources": [
+       {
+        "kind": "man",
+        "file": "programs/sort/man/man1/sort.1",
+        "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+        "span": [
+         524,
+         525
+        ],
+        "span_unit": "line"
+       }
+      ],
+      "model": null,
+      "prompt_id": null,
+      "schema_version": "1.1",
+      "confidence": "high",
+      "review": {
+       "status": "auto-accepted",
+       "by": "cards/build_cards.py",
+       "at": "2026-12-25"
+      }
+     },
+     "kind": {
+      "method": "inferred",
+      "sources": [
+       {
+        "kind": "man",
+        "file": "programs/sort/man/man1/sort.1",
+        "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+        "span": [
+         524,
+         525
+        ],
+        "span_unit": "line"
+       }
+      ],
+      "model": null,
+      "prompt_id": null,
+      "schema_version": "1.1",
+      "confidence": "low",
+      "review": {
+       "status": "auto-accepted",
+       "by": "cards/build_cards.py",
+       "at": "2026-12-25",
+       "note": "kind-map env-v1: string from description words"
+      }
+     },
+     "default": {
+      "method": "inferred",
+      "sources": [
+       {
+        "kind": "man",
+        "file": "programs/sort/man/man1/sort.1",
+        "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+        "span": [
+         524,
+         525
+        ],
+        "span_unit": "line"
+       }
+      ],
+      "model": null,
+      "prompt_id": null,
+      "schema_version": "1.1",
+      "confidence": "low",
+      "review": {
+       "status": "auto-accepted",
+       "by": "cards/build_cards.py",
+       "at": "2026-12-25",
+       "note": "default value parsed from the description"
+      }
+     },
+     "description": {
+      "method": "extracted",
+      "sources": [
+       {
+        "kind": "man",
+        "file": "programs/sort/man/man1/sort.1",
+        "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+        "span": [
+         524,
+         525
+        ],
+        "span_unit": "line"
+       }
+      ],
+      "model": null,
+      "prompt_id": null,
+      "schema_version": "1.1",
+      "confidence": "high",
+      "review": {
+       "status": "auto-accepted",
+       "by": "cards/build_cards.py",
+       "at": "2026-12-25"
+      }
+     }
+    }
+   },
+   {
+    "name": "LC_ALL",
+    "description": "Locale settings that override all of the above locale settings. This environment variable can be used to set all these settings to the same value at once.",
+    "kind": "string",
+    "default": null,
+    "values": null,
+    "required": null,
+    "related_option": null,
+    "evidence": "man-environment",
+    "provenance": {
+     "method": "parsed",
+     "sources": [
+      {
+       "kind": "man",
+       "file": "programs/sort/man/man1/sort.1",
+       "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+       "span": [
+        526,
+        529
+       ],
+       "span_unit": "line"
+      }
+     ],
+     "model": null,
+     "prompt_id": null,
+     "schema_version": "1.1",
+     "confidence": "high",
+     "review": {
+      "status": "auto-accepted",
+      "by": "cards/build_cards.py",
+      "at": "2026-12-25",
+      "note": "env var from man-environment: name parsed from the block tag; kind/default/values inferred from the description words"
+     },
+     "confidence_detail": {
+      "score": 0.9,
+      "bucket": "high",
+      "basis": [
+       "man-environment"
+      ],
+      "calibration": "rule-v1"
+     }
+    },
+    "confidence": "high",
+    "confidence_detail": {
+     "score": 0.9,
+     "bucket": "high",
+     "basis": [
+      "man-environment"
+     ],
+     "calibration": "rule-v1"
+    },
+    "field_provenance": {
+     "name": {
+      "method": "parsed",
+      "sources": [
+       {
+        "kind": "man",
+        "file": "programs/sort/man/man1/sort.1",
+        "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+        "span": [
+         526,
+         529
+        ],
+        "span_unit": "line"
+       }
+      ],
+      "model": null,
+      "prompt_id": null,
+      "schema_version": "1.1",
+      "confidence": "high",
+      "review": {
+       "status": "auto-accepted",
+       "by": "cards/build_cards.py",
+       "at": "2026-12-25"
+      }
+     },
+     "kind": {
+      "method": "inferred",
+      "sources": [
+       {
+        "kind": "man",
+        "file": "programs/sort/man/man1/sort.1",
+        "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+        "span": [
+         526,
+         529
+        ],
+        "span_unit": "line"
+       }
+      ],
+      "model": null,
+      "prompt_id": null,
+      "schema_version": "1.1",
+      "confidence": "low",
+      "review": {
+       "status": "auto-accepted",
+       "by": "cards/build_cards.py",
+       "at": "2026-12-25",
+       "note": "kind-map env-v1: string from description words"
+      }
+     },
+     "default": {
+      "method": "inferred",
+      "sources": [
+       {
+        "kind": "man",
+        "file": "programs/sort/man/man1/sort.1",
+        "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+        "span": [
+         526,
+         529
+        ],
+        "span_unit": "line"
+       }
+      ],
+      "model": null,
+      "prompt_id": null,
+      "schema_version": "1.1",
+      "confidence": "low",
+      "review": {
+       "status": "auto-accepted",
+       "by": "cards/build_cards.py",
+       "at": "2026-12-25",
+       "note": "default value parsed from the description"
+      }
+     },
+     "description": {
+      "method": "extracted",
+      "sources": [
+       {
+        "kind": "man",
+        "file": "programs/sort/man/man1/sort.1",
+        "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+        "span": [
+         526,
+         529
+        ],
+        "span_unit": "line"
+       }
+      ],
+      "model": null,
+      "prompt_id": null,
+      "schema_version": "1.1",
+      "confidence": "high",
+      "review": {
+       "status": "auto-accepted",
+       "by": "cards/build_cards.py",
+       "at": "2026-12-25"
+      }
+     }
+    }
+   },
+   {
+    "name": "LANG",
+    "description": "Used as a last resort to determine different kinds of locale-specific behavior if neither the respective environment variable, nor LC_ALL are set.",
+    "kind": "string",
+    "default": null,
+    "values": null,
+    "required": null,
+    "related_option": null,
+    "evidence": "man-environment",
+    "provenance": {
+     "method": "parsed",
+     "sources": [
+      {
+       "kind": "man",
+       "file": "programs/sort/man/man1/sort.1",
+       "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+       "span": [
+        530,
+        536
+       ],
+       "span_unit": "line"
+      }
+     ],
+     "model": null,
+     "prompt_id": null,
+     "schema_version": "1.1",
+     "confidence": "high",
+     "review": {
+      "status": "auto-accepted",
+      "by": "cards/build_cards.py",
+      "at": "2026-12-25",
+      "note": "env var from man-environment: name parsed from the block tag; kind/default/values inferred from the description words"
+     },
+     "confidence_detail": {
+      "score": 0.9,
+      "bucket": "high",
+      "basis": [
+       "man-environment"
+      ],
+      "calibration": "rule-v1"
+     }
+    },
+    "confidence": "high",
+    "confidence_detail": {
+     "score": 0.9,
+     "bucket": "high",
+     "basis": [
+      "man-environment"
+     ],
+     "calibration": "rule-v1"
+    },
+    "field_provenance": {
+     "name": {
+      "method": "parsed",
+      "sources": [
+       {
+        "kind": "man",
+        "file": "programs/sort/man/man1/sort.1",
+        "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+        "span": [
+         530,
+         536
+        ],
+        "span_unit": "line"
+       }
+      ],
+      "model": null,
+      "prompt_id": null,
+      "schema_version": "1.1",
+      "confidence": "high",
+      "review": {
+       "status": "auto-accepted",
+       "by": "cards/build_cards.py",
+       "at": "2026-12-25"
+      }
+     },
+     "kind": {
+      "method": "inferred",
+      "sources": [
+       {
+        "kind": "man",
+        "file": "programs/sort/man/man1/sort.1",
+        "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+        "span": [
+         530,
+         536
+        ],
+        "span_unit": "line"
+       }
+      ],
+      "model": null,
+      "prompt_id": null,
+      "schema_version": "1.1",
+      "confidence": "low",
+      "review": {
+       "status": "auto-accepted",
+       "by": "cards/build_cards.py",
+       "at": "2026-12-25",
+       "note": "kind-map env-v1: string from description words"
+      }
+     },
+     "default": {
+      "method": "inferred",
+      "sources": [
+       {
+        "kind": "man",
+        "file": "programs/sort/man/man1/sort.1",
+        "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+        "span": [
+         530,
+         536
+        ],
+        "span_unit": "line"
+       }
+      ],
+      "model": null,
+      "prompt_id": null,
+      "schema_version": "1.1",
+      "confidence": "low",
+      "review": {
+       "status": "auto-accepted",
+       "by": "cards/build_cards.py",
+       "at": "2026-12-25",
+       "note": "default value parsed from the description"
+      }
+     },
+     "description": {
+      "method": "extracted",
+      "sources": [
+       {
+        "kind": "man",
+        "file": "programs/sort/man/man1/sort.1",
+        "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+        "span": [
+         530,
+         536
+        ],
+        "span_unit": "line"
+       }
+      ],
+      "model": null,
+      "prompt_id": null,
+      "schema_version": "1.1",
+      "confidence": "high",
+      "review": {
+       "status": "auto-accepted",
+       "by": "cards/build_cards.py",
+       "at": "2026-12-25"
+      }
+     }
+    }
+   },
+   {
+    "name": "TMPDIR",
+    "description": "Path to the directory in which temporary files will be stored. Note that TMPDIR may be overridden by the -T option.",
+    "kind": "path",
+    "default": null,
+    "values": null,
+    "required": null,
+    "related_option": "temporary-directory",
+    "evidence": "man-environment",
+    "provenance": {
+     "method": "parsed",
+     "sources": [
+      {
+       "kind": "man",
+       "file": "programs/sort/man/man1/sort.1",
+       "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+       "span": [
+        537,
+        543
+       ],
+       "span_unit": "line"
+      }
+     ],
+     "model": null,
+     "prompt_id": null,
+     "schema_version": "1.1",
+     "confidence": "high",
+     "review": {
+      "status": "auto-accepted",
+      "by": "cards/build_cards.py",
+      "at": "2026-12-25",
+      "note": "env var from man-environment: name parsed from the block tag; kind/default/values inferred from the description words"
+     },
+     "confidence_detail": {
+      "score": 0.9,
+      "bucket": "high",
+      "basis": [
+       "man-environment"
+      ],
+      "calibration": "rule-v1"
+     }
+    },
+    "confidence": "high",
+    "confidence_detail": {
+     "score": 0.9,
+     "bucket": "high",
+     "basis": [
+      "man-environment"
+     ],
+     "calibration": "rule-v1"
+    },
+    "field_provenance": {
+     "name": {
+      "method": "parsed",
+      "sources": [
+       {
+        "kind": "man",
+        "file": "programs/sort/man/man1/sort.1",
+        "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+        "span": [
+         537,
+         543
+        ],
+        "span_unit": "line"
+       }
+      ],
+      "model": null,
+      "prompt_id": null,
+      "schema_version": "1.1",
+      "confidence": "high",
+      "review": {
+       "status": "auto-accepted",
+       "by": "cards/build_cards.py",
+       "at": "2026-12-25"
+      }
+     },
+     "kind": {
+      "method": "inferred",
+      "sources": [
+       {
+        "kind": "man",
+        "file": "programs/sort/man/man1/sort.1",
+        "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+        "span": [
+         537,
+         543
+        ],
+        "span_unit": "line"
+       }
+      ],
+      "model": null,
+      "prompt_id": null,
+      "schema_version": "1.1",
+      "confidence": "low",
+      "review": {
+       "status": "auto-accepted",
+       "by": "cards/build_cards.py",
+       "at": "2026-12-25",
+       "note": "kind-map env-v1: path from description words"
+      }
+     },
+     "default": {
+      "method": "inferred",
+      "sources": [
+       {
+        "kind": "man",
+        "file": "programs/sort/man/man1/sort.1",
+        "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+        "span": [
+         537,
+         543
+        ],
+        "span_unit": "line"
+       }
+      ],
+      "model": null,
+      "prompt_id": null,
+      "schema_version": "1.1",
+      "confidence": "low",
+      "review": {
+       "status": "auto-accepted",
+       "by": "cards/build_cards.py",
+       "at": "2026-12-25",
+       "note": "default value parsed from the description"
+      }
+     },
+     "description": {
+      "method": "extracted",
+      "sources": [
+       {
+        "kind": "man",
+        "file": "programs/sort/man/man1/sort.1",
+        "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+        "span": [
+         537,
+         543
+        ],
+        "span_unit": "line"
+       }
+      ],
+      "model": null,
+      "prompt_id": null,
+      "schema_version": "1.1",
+      "confidence": "high",
+      "review": {
+       "status": "auto-accepted",
+       "by": "cards/build_cards.py",
+       "at": "2026-12-25"
+      }
+     }
+    }
+   },
+   {
+    "name": "GNUSORT_NUMERIC_COMPATIBILITY",
+    "description": "If defined -t will not override the locale numeric symbols, that is, thousand separators and decimal separators. By default, if we specify -t with the same symbol as the thousand separator or decimal point, the symbol will be treated as the field separator. Older behavior was less definite; the symbol was treated as bo",
+    "kind": "string",
+    "default": null,
+    "values": null,
+    "required": null,
+    "related_option": "field-separator",
+    "evidence": "man-environment",
+    "provenance": {
+     "method": "parsed",
+     "sources": [
+      {
+       "kind": "man",
+       "file": "programs/sort/man/man1/sort.1",
+       "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+       "span": [
+        544,
+        555
+       ],
+       "span_unit": "line"
+      }
+     ],
+     "model": null,
+     "prompt_id": null,
+     "schema_version": "1.1",
+     "confidence": "high",
+     "review": {
+      "status": "auto-accepted",
+      "by": "cards/build_cards.py",
+      "at": "2026-12-25",
+      "note": "env var from man-environment: name parsed from the block tag; kind/default/values inferred from the description words"
+     },
+     "confidence_detail": {
+      "score": 0.9,
+      "bucket": "high",
+      "basis": [
+       "man-environment"
+      ],
+      "calibration": "rule-v1"
+     }
+    },
+    "confidence": "high",
+    "confidence_detail": {
+     "score": 0.9,
+     "bucket": "high",
+     "basis": [
+      "man-environment"
+     ],
+     "calibration": "rule-v1"
+    },
+    "field_provenance": {
+     "name": {
+      "method": "parsed",
+      "sources": [
+       {
+        "kind": "man",
+        "file": "programs/sort/man/man1/sort.1",
+        "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+        "span": [
+         544,
+         555
+        ],
+        "span_unit": "line"
+       }
+      ],
+      "model": null,
+      "prompt_id": null,
+      "schema_version": "1.1",
+      "confidence": "high",
+      "review": {
+       "status": "auto-accepted",
+       "by": "cards/build_cards.py",
+       "at": "2026-12-25"
+      }
+     },
+     "kind": {
+      "method": "inferred",
+      "sources": [
+       {
+        "kind": "man",
+        "file": "programs/sort/man/man1/sort.1",
+        "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+        "span": [
+         544,
+         555
+        ],
+        "span_unit": "line"
+       }
+      ],
+      "model": null,
+      "prompt_id": null,
+      "schema_version": "1.1",
+      "confidence": "low",
+      "review": {
+       "status": "auto-accepted",
+       "by": "cards/build_cards.py",
+       "at": "2026-12-25",
+       "note": "kind-map env-v1: string from description words"
+      }
+     },
+     "default": {
+      "method": "inferred",
+      "sources": [
+       {
+        "kind": "man",
+        "file": "programs/sort/man/man1/sort.1",
+        "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+        "span": [
+         544,
+         555
+        ],
+        "span_unit": "line"
+       }
+      ],
+      "model": null,
+      "prompt_id": null,
+      "schema_version": "1.1",
+      "confidence": "low",
+      "review": {
+       "status": "auto-accepted",
+       "by": "cards/build_cards.py",
+       "at": "2026-12-25",
+       "note": "default value parsed from the description"
+      }
+     },
+     "description": {
+      "method": "extracted",
+      "sources": [
+       {
+        "kind": "man",
+        "file": "programs/sort/man/man1/sort.1",
+        "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+        "span": [
+         544,
+         555
+        ],
+        "span_unit": "line"
+       }
+      ],
+      "model": null,
+      "prompt_id": null,
+      "schema_version": "1.1",
+      "confidence": "high",
+      "review": {
+       "status": "auto-accepted",
+       "by": "cards/build_cards.py",
+       "at": "2026-12-25"
+      }
+     }
+    }
+   },
+   {
+    "name": "GNUSORT_COMPATIBLE_BLANKS",
+    "description": "Use 'space' symbols as field separators (as modern GNU sort does).",
+    "kind": "string",
+    "default": null,
+    "values": null,
+    "required": null,
+    "related_option": null,
+    "evidence": "man-environment",
+    "provenance": {
+     "method": "parsed",
+     "sources": [
+      {
+       "kind": "man",
+       "file": "programs/sort/man/man1/sort.1",
+       "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+       "span": [
+        556,
+        557
+       ],
+       "span_unit": "line"
+      }
+     ],
+     "model": null,
+     "prompt_id": null,
+     "schema_version": "1.1",
+     "confidence": "high",
+     "review": {
+      "status": "auto-accepted",
+      "by": "cards/build_cards.py",
+      "at": "2026-12-25",
+      "note": "env var from man-environment: name parsed from the block tag; kind/default/values inferred from the description words"
+     },
+     "confidence_detail": {
+      "score": 0.9,
+      "bucket": "high",
+      "basis": [
+       "man-environment"
+      ],
+      "calibration": "rule-v1"
+     }
+    },
+    "confidence": "high",
+    "confidence_detail": {
+     "score": 0.9,
+     "bucket": "high",
+     "basis": [
+      "man-environment"
+     ],
+     "calibration": "rule-v1"
+    },
+    "field_provenance": {
+     "name": {
+      "method": "parsed",
+      "sources": [
+       {
+        "kind": "man",
+        "file": "programs/sort/man/man1/sort.1",
+        "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+        "span": [
+         556,
+         557
+        ],
+        "span_unit": "line"
+       }
+      ],
+      "model": null,
+      "prompt_id": null,
+      "schema_version": "1.1",
+      "confidence": "high",
+      "review": {
+       "status": "auto-accepted",
+       "by": "cards/build_cards.py",
+       "at": "2026-12-25"
+      }
+     },
+     "kind": {
+      "method": "inferred",
+      "sources": [
+       {
+        "kind": "man",
+        "file": "programs/sort/man/man1/sort.1",
+        "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+        "span": [
+         556,
+         557
+        ],
+        "span_unit": "line"
+       }
+      ],
+      "model": null,
+      "prompt_id": null,
+      "schema_version": "1.1",
+      "confidence": "low",
+      "review": {
+       "status": "auto-accepted",
+       "by": "cards/build_cards.py",
+       "at": "2026-12-25",
+       "note": "kind-map env-v1: string from description words"
+      }
+     },
+     "default": {
+      "method": "inferred",
+      "sources": [
+       {
+        "kind": "man",
+        "file": "programs/sort/man/man1/sort.1",
+        "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+        "span": [
+         556,
+         557
+        ],
+        "span_unit": "line"
+       }
+      ],
+      "model": null,
+      "prompt_id": null,
+      "schema_version": "1.1",
+      "confidence": "low",
+      "review": {
+       "status": "auto-accepted",
+       "by": "cards/build_cards.py",
+       "at": "2026-12-25",
+       "note": "default value parsed from the description"
+      }
+     },
+     "description": {
+      "method": "extracted",
+      "sources": [
+       {
+        "kind": "man",
+        "file": "programs/sort/man/man1/sort.1",
+        "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+        "span": [
+         556,
+         557
+        ],
+        "span_unit": "line"
+       }
+      ],
+      "model": null,
+      "prompt_id": null,
+      "schema_version": "1.1",
+      "confidence": "high",
+      "review": {
+       "status": "auto-accepted",
+       "by": "cards/build_cards.py",
+       "at": "2026-12-25"
+      }
+     }
+    }
+   }
+  ],
+  "provenance": {
+   "method": "parsed",
+   "sources": [
+    {
+     "kind": "man",
+     "file": "programs/sort/man/man1/sort.1",
+     "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+     "span": [
+      510,
+      512
+     ],
+     "span_unit": "line"
+    },
+    {
+     "kind": "man",
+     "file": "programs/sort/man/man1/sort.1",
+     "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+     "span": [
+      513,
+      516
+     ],
+     "span_unit": "line"
+    },
+    {
+     "kind": "man",
+     "file": "programs/sort/man/man1/sort.1",
+     "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+     "span": [
+      517,
+      521
+     ],
+     "span_unit": "line"
+    },
+    {
+     "kind": "man",
+     "file": "programs/sort/man/man1/sort.1",
+     "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+     "span": [
+      522,
+      523
+     ],
+     "span_unit": "line"
+    },
+    {
+     "kind": "man",
+     "file": "programs/sort/man/man1/sort.1",
+     "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+     "span": [
+      524,
+      525
+     ],
+     "span_unit": "line"
+    },
+    {
+     "kind": "man",
+     "file": "programs/sort/man/man1/sort.1",
+     "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+     "span": [
+      526,
+      529
+     ],
+     "span_unit": "line"
+    },
+    {
+     "kind": "man",
+     "file": "programs/sort/man/man1/sort.1",
+     "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+     "span": [
+      530,
+      536
+     ],
+     "span_unit": "line"
+    },
+    {
+     "kind": "man",
+     "file": "programs/sort/man/man1/sort.1",
+     "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+     "span": [
+      537,
+      543
+     ],
+     "span_unit": "line"
+    },
+    {
+     "kind": "man",
+     "file": "programs/sort/man/man1/sort.1",
+     "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+     "span": [
+      544,
+      555
+     ],
+     "span_unit": "line"
+    },
+    {
+     "kind": "man",
+     "file": "programs/sort/man/man1/sort.1",
+     "sha256": "6b617e510c57ddfcefca37bf5f63be61f5bc2605562fa0d9c87fe7ec388c0fc8",
+     "span": [
+      556,
+      557
+     ],
+     "span_unit": "line"
+    }
+   ],
+   "model": null,
+   "prompt_id": null,
+   "schema_version": "1.1",
+   "confidence": "high",
+   "review": {
+    "status": "auto-accepted",
+    "by": "cards/build_cards.py",
+    "at": "2026-12-25",
+    "note": "environment variables from man ENVIRONMENT, inline mentions and help (protocol 23 §2.15); 10 items; evidence man-environment"
+   },
+   "confidence_detail": {
+    "score": 0.9,
+    "bucket": "high",
+    "basis": [
+     "man-environment"
+    ],
+    "calibration": "rule-v1"
    }
   }
  },

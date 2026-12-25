@@ -1,0 +1,104 @@
+{
+ "generated_at": "2026-12-25T09:27:03Z",
+ "graph": {
+  "nodes": 174195,
+  "edges": 389081,
+  "ops": 17200,
+  "nodes_by_type": {
+   "capability": 3,
+   "class": 7,
+   "config": 764,
+   "doc": 13892,
+   "envvar": 560,
+   "host": 9,
+   "kind": 12,
+   "operation": 17200,
+   "option": 94569,
+   "positional": 3454,
+   "program": 9503,
+   "reference": 1612,
+   "value": 32610
+  },
+  "edges_by_type": {
+   "consumes": 5267,
+   "documented_by": 62488,
+   "equivalent_to": 53920,
+   "has_option": 94569,
+   "has_positional": 3454,
+   "in_class": 9503,
+   "in_host": 9503,
+   "provides": 9995,
+   "reads_config": 2018,
+   "reads_env": 3019,
+   "requires": 14132,
+   "resolves_to": 71120,
+   "sees_also": 17483,
+   "takes_value": 32610
+  }
+ },
+ "wall_seconds": 35.29,
+ "semantic": {
+  "embedder_kind": "tfidf-fallback",
+  "embedder": "TF-IDF (unigram+bigram, l2-normalised, numpy)",
+  "dim": 4096,
+  "file_sha256": "47a5abda1cdfc650ad08ca10674be5d419f6ea6b20a5fef2371b1959802fe587",
+  "model_path": "",
+  "n_units": 122187,
+  "n_program_units": 27618,
+  "n_option_units": 94569,
+  "seconds_load": 2.93,
+  "seconds_embed": 4.4,
+  "ms_per_unit": 0.04,
+  "built_at": "2026-12-25T09:25:40Z"
+ },
+ "db_bytes": 2331488256,
+ "coverage": {
+  "n_nodes": 174195,
+  "n_edges": 389081,
+  "n_operations": 17200,
+  "operations_by_hosts_resolved": {
+   "2": 5748,
+   "3": 2149,
+   "4": 2523,
+   "5": 1634,
+   "6": 2211,
+   "7": 2114,
+   "8": 538,
+   "9": 283
+  },
+  "operations_cross_class": 6404,
+  "sees_also_resolved": {
+   "resolved": 10326,
+   "stub": 7157
+  },
+  "programs_by_family": {
+   "alpine-3.24": 329,
+   "arch": 1600,
+   "debian-13": 733,
+   "fedora-45": 1437,
+   "gentoo": 1476,
+   "macos-27.3": 1566,
+   "nixos-system-26.11": 838,
+   "opensuse-tumbleweed": 829,
+   "ubuntu-26.04": 695
+  }
+ },
+ "cards": {
+  "cards": 9503,
+  "gates_pass": {
+   "G1_forms_in_doc": 9503,
+   "G2_dash": 9503,
+   "G3_labels": 9503,
+   "G4_kinds": 9503,
+   "G8_description": 2297
+  },
+  "card_build_ms": {
+   "n": 9503,
+   "mean": 8.6,
+   "median": 5.1,
+   "p95": 17.6,
+   "max": 4868.0,
+   "total_s": 81.94
+  }
+ }
+}

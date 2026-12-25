@@ -3,9 +3,9 @@
 operation layer (D169/D170) and the query surface (exact + resolver + semantic).
 
 Node types:  host, program, option, value, positional, doc, reference, operation, class,
-             kind, capability
+             kind, capability, config, envvar
 Edge types:  in_host, in_class, has_option, takes_value, equivalent_to, resolves_to,
-             sees_also, documented_by, provides, consumes, requires
+             sees_also, documented_by, provides, consumes, requires, reads_config, reads_env
 
 Keys
   host:<family-key>                       e.g. host:macos-27.3
@@ -19,6 +19,8 @@ Keys
   class:<bsd|gnu|uutils|busybox|mawk|gawk|unknown>
   kind:<file|dir|data|...>                card value kind
   cap:<stdout|fs-read|fs-write|...>       effect / host capability
+  config:<path>                           configuration file / directory (2-R41, protocol 23 §2.14)
+  envvar:<NAME>                           environment variable (2-R41, protocol 23 §2.15)
 
 The operation layer is class-aware: an operation is keyed by (name, label); its resolves_to
 edges point at the per-host option nodes and carry the host snapshot, the implementation
@@ -211,6 +213,11 @@ def build(db_path: str = DB_PATH, cards_dir: str = CARDS_DIR, verbose: bool = Tr
         con.execute("INSERT INTO edges(src,dst,type,label,method,confidence,record_id,props) VALUES (?,?,?,?,?,?,?,?)",
                     (src, dst, etype, label, method, conf, rid, json.dumps(props or {}, ensure_ascii=False)))
 
+    def node_once(nid, ntype, name=None, program=None, family=None, cls=None, label=None, props=None):
+        """Insert a shared vocabulary node (config, envvar) once; the first writer keeps its props."""
+        con.execute("INSERT OR IGNORE INTO nodes(id,type,name,program,family,class,label,props) VALUES (?,?,?,?,?,?,?,?)",
+                    (nid, ntype, name, program, family, cls, label, json.dumps(props or {}, ensure_ascii=False)))
+
     # ---- pass 0: hosts, classes, presence index (for cons_k / fam_n)
     for s in snapshots:
         node(f"host:{fam_keys[s]}", "host", name=fam_keys[s], family=fam_keys[s],
@@ -357,6 +364,36 @@ def build(db_path: str = DB_PATH, cards_dir: str = CARDS_DIR, verbose: bool = Tr
                 node(dst, "reference", name=tname, props={"section": r.get("section"), "resolved": False})
             edge(prog_id, dst, "sees_also", label=f"{tname}({r.get('section')})", method="parsed",
                  conf=1.0, rid=rec_id(snap, name, tname), props={"resolved": bool(r.get("resolved"))})
+
+        # operational surface (protocol 23 §2.14/§2.15, 2-R41): config files and env vars
+        for cf in (card.get("config_files") or {}).get("value") or []:
+            path = cf.get("path")
+            if not path:
+                continue
+            cid = f"config:{path}"
+            cconf = float((cf.get("confidence_detail") or {}).get("score", 0.3) or 0.3)
+            node_once(cid, "config", name=path,
+                      props={"kind": cf.get("kind"), "role": cf.get("role"), "format": cf.get("format"),
+                             "access": cf.get("access"), "description": cf.get("description")})
+            edge(prog_id, cid, "reads_config", label=path, method=cf.get("provenance", {}).get("method", "parsed"),
+                 conf=cconf, rid=rec_id(snap, name, "reads_config", path),
+                 props={"kind": cf.get("kind"), "role": cf.get("role"), "format": cf.get("format"),
+                        "access": cf.get("access"), "description": cf.get("description"),
+                        "evidence": cf.get("evidence")})
+        for ev in (card.get("env_vars") or {}).get("value") or []:
+            nm = ev.get("name")
+            if not nm:
+                continue
+            eid = f"envvar:{nm}"
+            econf = float((ev.get("confidence_detail") or {}).get("score", 0.3) or 0.3)
+            node_once(eid, "envvar", name=nm,
+                      props={"kind": ev.get("kind"), "default": ev.get("default"), "values": ev.get("values"),
+                             "required": ev.get("required"), "description": ev.get("description")})
+            edge(prog_id, eid, "reads_env", label=nm, method=ev.get("provenance", {}).get("method", "parsed"),
+                 conf=econf, rid=rec_id(snap, name, "reads_env", nm),
+                 props={"kind": ev.get("kind"), "default": ev.get("default"), "required": ev.get("required"),
+                        "related_option": ev.get("related_option"), "description": ev.get("description"),
+                        "evidence": ev.get("evidence")})
 
     # drop program nodes created as placeholders by sees_also that have no card of their own
     cur = con.execute("SELECT id, props FROM nodes WHERE type='program'")
@@ -533,6 +570,57 @@ class Graph:
     def capability_matrix(self, name: str, label: str, hosts: list[str] | None = None):
         r = self.resolve(name, label, hosts)
         return {fk: (v["argv_fragment"] if v.get("ok") else f"ERROR:{v['error']}") for fk, v in r["hosts"].items()}
+
+    # -- operational surface (2-R41): which programs read a config path / use an env var
+    def programs_reading_config(self, path: str, by_prefix: bool = True):
+        """Programs whose card lists `path` in config_files[].  Default: exact path or under it."""
+        pat = path.rstrip("/")
+        if pat.endswith("*"):
+            pat, by_prefix = pat.rstrip("*").rstrip("/"), True
+        q = ("SELECT p.program, p.family, e.label AS path, e.props AS ep, e.confidence AS score "
+             "FROM edges e JOIN nodes p ON p.id=e.src WHERE e.type='reads_config' AND (e.label=?")
+        args = [pat]
+        if by_prefix:
+            q += " OR e.label LIKE ?"
+            args.append(pat + "/%")
+        q += ")"
+        return [{"program": r["program"], "host": r["family"], "path": r["path"],
+                 "role": json.loads(r["ep"]).get("role"), "access": json.loads(r["ep"]).get("access"),
+                 "confidence": r["score"], "description": (json.loads(r["ep"]).get("description") or "")[:200]}
+                for r in self.con.execute(q + " ORDER BY p.program, p.family, e.label", args)]
+
+    def programs_using_env(self, name: str, by_prefix: bool = False):
+        """Programs whose card lists `name` in env_vars[]; `PREFIX*` matches by prefix."""
+        nm = name
+        if nm.endswith("*"):
+            nm, by_prefix = nm.rstrip("*"), True
+        q = ("SELECT p.program, p.family, e.label AS name, e.props AS ep, e.confidence AS score "
+             "FROM edges e JOIN nodes p ON p.id=e.src WHERE e.type='reads_env' AND (e.label=?")
+        args = [nm]
+        if by_prefix:
+            q += " OR e.label LIKE ?"
+            args.append(nm + "%")
+        q += ")"
+        return [{"program": r["program"], "host": r["family"], "name": r["name"],
+                 "kind": json.loads(r["ep"]).get("kind"), "confidence": r["score"],
+                 "related_option": json.loads(r["ep"]).get("related_option"),
+                 "description": (json.loads(r["ep"]).get("description") or "")[:200]}
+                for r in self.con.execute(q + " ORDER BY p.program, p.family", args)]
+
+    def top_env_vars(self, n: int = 20):
+        """Most widely used environment variables: distinct program cards, distinct program names."""
+        return [{"name": r[0], "cards": r[1], "programs": r[2]}
+                for r in self.con.execute(
+                    "SELECT e.label, COUNT(DISTINCT p.id), COUNT(DISTINCT p.program) "
+                    "FROM edges e JOIN nodes p ON p.id=e.src WHERE e.type='reads_env' "
+                    "GROUP BY e.label ORDER BY 2 DESC, e.label LIMIT ?", (n,))]
+
+    def top_config_paths(self, n: int = 20):
+        return [{"path": r[0], "cards": r[1], "programs": r[2]}
+                for r in self.con.execute(
+                    "SELECT e.label, COUNT(DISTINCT p.id), COUNT(DISTINCT p.program) "
+                    "FROM edges e JOIN nodes p ON p.id=e.src WHERE e.type='reads_config' "
+                    "GROUP BY e.label ORDER BY 2 DESC, e.label LIMIT ?", (n,))]
 
     # -- pattern: programs that consume/provide a kind and have a label
     def pattern(self, consumes: str | None = None, provides: str | None = None, label: str | None = None):

@@ -189,6 +189,23 @@ def main():
         lambda: g.resolve("sort", "check", value="quiet"),
         lambda r: "; ".join(f"{h}: " + (v["argv_fragment"] if v.get("ok") else "ERROR " + v["error"]) for h, v in r["hosts"].items()))
 
+    # ---------------- operational surface queries (2-R41: config files and environment variables)
+    add("Q13", "which programs read /etc/paths.d (config path, prefix match)",
+        lambda: [f"{x['program']}@{x['host']}" for x in g.programs_reading_config("/etc/paths.d")],
+        lambda r: f"{len(r)} cards: " + ", ".join(r[:10]) + ("..." if len(r) > 10 else ""))
+    add("Q14", "which programs use the environment variable SSH_AUTH_SOCK",
+        lambda: [f"{x['program']}@{x['host']}" for x in g.programs_using_env("SSH_AUTH_SOCK")],
+        lambda r: f"{len(r)} cards: " + ", ".join(r[:10]) + ("..." if len(r) > 10 else ""))
+    add("Q15", "which programs read ~/.ssh/config",
+        lambda: [f"{x['program']}@{x['host']}" for x in g.programs_reading_config("~/.ssh/config")],
+        lambda r: f"{len(r)} cards: " + ", ".join(r[:10]) + ("..." if len(r) > 10 else ""))
+    add("Q16", "top environment variables by number of program cards (graph aggregate)",
+        lambda: g.top_env_vars(15),
+        lambda r: ", ".join(f"{x['name']}({x['cards']})" for x in r))
+    add("Q17", "top config paths by number of program cards (graph aggregate)",
+        lambda: g.top_config_paths(15),
+        lambda r: ", ".join(f"{x['path']}({x['cards']})" for x in r))
+
     # ---------------- semantic queries
     prompts = [
         ("S1", "show hidden files when listing a directory"),

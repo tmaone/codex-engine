@@ -1,0 +1,1757 @@
+{
+ "env_vars": [
+  {
+   "name": "HOME",
+   "cards": 132,
+   "families": 8,
+   "by_family": {
+    "nixos-system-26.11": 22,
+    "gentoo": 19,
+    "arch": 18,
+    "fedora-45": 17,
+    "macos-27.3": 17,
+    "opensuse-tumbleweed": 17,
+    "debian-13": 12,
+    "ubuntu-26.04": 10
+   }
+  },
+  {
+   "name": "LANG",
+   "cards": 58,
+   "families": 8,
+   "by_family": {
+    "macos-27.3": 21,
+    "arch": 6,
+    "debian-13": 6,
+    "fedora-45": 6,
+    "gentoo": 6,
+    "ubuntu-26.04": 5,
+    "nixos-system-26.11": 4,
+    "opensuse-tumbleweed": 4
+   }
+  },
+  {
+   "name": "PATH",
+   "cards": 53,
+   "families": 8,
+   "by_family": {
+    "macos-27.3": 14,
+    "nixos-system-26.11": 8,
+    "debian-13": 7,
+    "ubuntu-26.04": 6,
+    "gentoo": 5,
+    "opensuse-tumbleweed": 5,
+    "arch": 4,
+    "fedora-45": 4
+   }
+  },
+  {
+   "name": "SHELL",
+   "cards": 53,
+   "families": 8,
+   "by_family": {
+    "nixos-system-26.11": 11,
+    "macos-27.3": 10,
+    "arch": 7,
+    "opensuse-tumbleweed": 7,
+    "gentoo": 6,
+    "debian-13": 4,
+    "fedora-45": 4,
+    "ubuntu-26.04": 4
+   }
+  },
+  {
+   "name": "NO_COLOR",
+   "cards": 50,
+   "families": 7,
+   "by_family": {
+    "arch": 9,
+    "fedora-45": 9,
+    "nixos-system-26.11": 9,
+    "gentoo": 8,
+    "opensuse-tumbleweed": 8,
+    "debian-13": 5,
+    "ubuntu-26.04": 2
+   }
+  },
+  {
+   "name": "MANPATH",
+   "cards": 45,
+   "families": 8,
+   "by_family": {
+    "arch": 6,
+    "debian-13": 6,
+    "fedora-45": 6,
+    "gentoo": 6,
+    "nixos-system-26.11": 6,
+    "opensuse-tumbleweed": 6,
+    "ubuntu-26.04": 6,
+    "macos-27.3": 3
+   }
+  },
+  {
+   "name": "POSIXLY_CORRECT",
+   "cards": 44,
+   "families": 9,
+   "by_family": {
+    "gentoo": 7,
+    "arch": 6,
+    "fedora-45": 6,
+    "nixos-system-26.11": 6,
+    "opensuse-tumbleweed": 6,
+    "debian-13": 5,
+    "ubuntu-26.04": 5,
+    "macos-27.3": 2,
+    "alpine-3.24": 1
+   }
+  },
+  {
+   "name": "GROFF_FONT_PATH",
+   "cards": 43,
+   "families": 6,
+   "by_family": {
+    "arch": 9,
+    "debian-13": 9,
+    "ubuntu-26.04": 9,
+    "gentoo": 8,
+    "fedora-45": 4,
+    "opensuse-tumbleweed": 4
+   }
+  },
+  {
+   "name": "TZ",
+   "cards": 43,
+   "families": 8,
+   "by_family": {
+    "gentoo": 8,
+    "arch": 7,
+    "macos-27.3": 7,
+    "debian-13": 6,
+    "opensuse-tumbleweed": 5,
+    "ubuntu-26.04": 5,
+    "fedora-45": 4,
+    "nixos-system-26.11": 1
+   }
+  },
+  {
+   "name": "LOCK_BLOCK_DEVICE",
+   "cards": 38,
+   "families": 7,
+   "by_family": {
+    "arch": 8,
+    "gentoo": 8,
+    "debian-13": 5,
+    "fedora-45": 5,
+    "nixos-system-26.11": 5,
+    "opensuse-tumbleweed": 5,
+    "ubuntu-26.04": 2
+   }
+  },
+  {
+   "name": "TERM",
+   "cards": 38,
+   "families": 8,
+   "by_family": {
+    "macos-27.3": 9,
+    "debian-13": 6,
+    "nixos-system-26.11": 5,
+    "ubuntu-26.04": 5,
+    "arch": 4,
+    "opensuse-tumbleweed": 4,
+    "gentoo": 3,
+    "fedora-45": 2
+   }
+  },
+  {
+   "name": "EDITOR",
+   "cards": 36,
+   "families": 8,
+   "by_family": {
+    "macos-27.3": 11,
+    "nixos-system-26.11": 6,
+    "fedora-45": 4,
+    "gentoo": 4,
+    "opensuse-tumbleweed": 4,
+    "arch": 3,
+    "debian-13": 3,
+    "ubuntu-26.04": 1
+   }
+  },
+  {
+   "name": "COLUMNS",
+   "cards": 35,
+   "families": 8,
+   "by_family": {
+    "macos-27.3": 9,
+    "arch": 5,
+    "gentoo": 5,
+    "nixos-system-26.11": 5,
+    "opensuse-tumbleweed": 5,
+    "debian-13": 3,
+    "ubuntu-26.04": 2,
+    "fedora-45": 1
+   }
+  },
+  {
+   "name": "LC_CTYPE",
+   "cards": 33,
+   "families": 8,
+   "by_family": {
+    "macos-27.3": 11,
+    "debian-13": 4,
+    "arch": 3,
+    "fedora-45": 3,
+    "gentoo": 3,
+    "nixos-system-26.11": 3,
+    "opensuse-tumbleweed": 3,
+    "ubuntu-26.04": 3
+   }
+  },
+  {
+   "name": "USER",
+   "cards": 31,
+   "families": 8,
+   "by_family": {
+    "macos-27.3": 8,
+    "nixos-system-26.11": 6,
+    "debian-13": 3,
+    "fedora-45": 3,
+    "gentoo": 3,
+    "opensuse-tumbleweed": 3,
+    "ubuntu-26.04": 3,
+    "arch": 2
+   }
+  },
+  {
+   "name": "LINES",
+   "cards": 28,
+   "families": 8,
+   "by_family": {
+    "macos-27.3": 5,
+    "nixos-system-26.11": 5,
+    "arch": 4,
+    "gentoo": 4,
+    "opensuse-tumbleweed": 4,
+    "debian-13": 3,
+    "ubuntu-26.04": 2,
+    "fedora-45": 1
+   }
+  },
+  {
+   "name": "SYSTEM",
+   "cards": 28,
+   "families": 7,
+   "by_family": {
+    "arch": 4,
+    "debian-13": 4,
+    "fedora-45": 4,
+    "gentoo": 4,
+    "nixos-system-26.11": 4,
+    "opensuse-tumbleweed": 4,
+    "ubuntu-26.04": 4
+   }
+  },
+  {
+   "name": "LC_ALL",
+   "cards": 27,
+   "families": 8,
+   "by_family": {
+    "macos-27.3": 5,
+    "debian-13": 4,
+    "ubuntu-26.04": 4,
+    "arch": 3,
+    "fedora-45": 3,
+    "gentoo": 3,
+    "opensuse-tumbleweed": 3,
+    "nixos-system-26.11": 2
+   }
+  },
+  {
+   "name": "LC_MESSAGES",
+   "cards": 26,
+   "families": 8,
+   "by_family": {
+    "debian-13": 4,
+    "ubuntu-26.04": 4,
+    "arch": 3,
+    "fedora-45": 3,
+    "gentoo": 3,
+    "macos-27.3": 3,
+    "nixos-system-26.11": 3,
+    "opensuse-tumbleweed": 3
+   }
+  },
+  {
+   "name": "SOURCE_DATE_EPOCH",
+   "cards": 25,
+   "families": 6,
+   "by_family": {
+    "gentoo": 6,
+    "arch": 4,
+    "debian-13": 4,
+    "fedora-45": 4,
+    "ubuntu-26.04": 4,
+    "opensuse-tumbleweed": 3
+   }
+  }
+ ],
+ "config_paths": [
+  {
+   "path": "/proc",
+   "cards": 22,
+   "families": 6,
+   "by_family": {
+    "arch": 5,
+    "gentoo": 5,
+    "ubuntu-26.04": 5,
+    "nixos-system-26.11": 4,
+    "debian-13": 2,
+    "opensuse-tumbleweed": 1
+   }
+  },
+  {
+   "path": "/var/cache/man/index.(bt|db|dir|pag)",
+   "cards": 21,
+   "families": 7,
+   "by_family": {
+    "arch": 3,
+    "debian-13": 3,
+    "fedora-45": 3,
+    "gentoo": 3,
+    "nixos-system-26.11": 3,
+    "opensuse-tumbleweed": 3,
+    "ubuntu-26.04": 3
+   }
+  },
+  {
+   "path": "/usr/share/terminfo",
+   "cards": 18,
+   "families": 4,
+   "by_family": {
+    "arch": 6,
+    "gentoo": 6,
+    "opensuse-tumbleweed": 5,
+    "macos-27.3": 1
+   }
+  },
+  {
+   "path": "/etc/termcap",
+   "cards": 14,
+   "families": 8,
+   "by_family": {
+    "nixos-system-26.11": 3,
+    "arch": 2,
+    "debian-13": 2,
+    "gentoo": 2,
+    "ubuntu-26.04": 2,
+    "fedora-45": 1,
+    "macos-27.3": 1,
+    "opensuse-tumbleweed": 1
+   }
+  },
+  {
+   "path": "/usr/man/index.(bt|db|dir|pag)",
+   "cards": 14,
+   "families": 7,
+   "by_family": {
+    "arch": 2,
+    "debian-13": 2,
+    "fedora-45": 2,
+    "gentoo": 2,
+    "nixos-system-26.11": 2,
+    "opensuse-tumbleweed": 2,
+    "ubuntu-26.04": 2
+   }
+  },
+  {
+   "path": "/usr/share/man/.../whatis",
+   "cards": 14,
+   "families": 7,
+   "by_family": {
+    "arch": 2,
+    "debian-13": 2,
+    "fedora-45": 2,
+    "gentoo": 2,
+    "nixos-system-26.11": 2,
+    "opensuse-tumbleweed": 2,
+    "ubuntu-26.04": 2
+   }
+  },
+  {
+   "path": "/usr/share/man/index.(bt|db|dir|pag)",
+   "cards": 14,
+   "families": 7,
+   "by_family": {
+    "arch": 2,
+    "debian-13": 2,
+    "fedora-45": 2,
+    "gentoo": 2,
+    "nixos-system-26.11": 2,
+    "opensuse-tumbleweed": 2,
+    "ubuntu-26.04": 2
+   }
+  },
+  {
+   "path": "/var/catman/index.(bt|db|dir|pag)",
+   "cards": 14,
+   "families": 7,
+   "by_family": {
+    "arch": 2,
+    "debian-13": 2,
+    "fedora-45": 2,
+    "gentoo": 2,
+    "nixos-system-26.11": 2,
+    "opensuse-tumbleweed": 2,
+    "ubuntu-26.04": 2
+   }
+  },
+  {
+   "path": "/usr/lib/locale/locale-archive",
+   "cards": 13,
+   "families": 6,
+   "by_family": {
+    "gentoo": 3,
+    "arch": 2,
+    "debian-13": 2,
+    "fedora-45": 2,
+    "opensuse-tumbleweed": 2,
+    "ubuntu-26.04": 2
+   }
+  },
+  {
+   "path": "/usr/share/i18n/locales",
+   "cards": 13,
+   "families": 6,
+   "by_family": {
+    "gentoo": 3,
+    "arch": 2,
+    "debian-13": 2,
+    "fedora-45": 2,
+    "opensuse-tumbleweed": 2,
+    "ubuntu-26.04": 2
+   }
+  },
+  {
+   "path": "~/.ssh/id_ecdsa",
+   "cards": 13,
+   "families": 4,
+   "by_family": {
+    "macos-27.3": 4,
+    "debian-13": 3,
+    "gentoo": 3,
+    "opensuse-tumbleweed": 3
+   }
+  },
+  {
+   "path": "~/.ssh/id_ecdsa_sk",
+   "cards": 13,
+   "families": 4,
+   "by_family": {
+    "macos-27.3": 4,
+    "debian-13": 3,
+    "gentoo": 3,
+    "opensuse-tumbleweed": 3
+   }
+  },
+  {
+   "path": "~/.ssh/id_ed25519",
+   "cards": 13,
+   "families": 4,
+   "by_family": {
+    "macos-27.3": 4,
+    "debian-13": 3,
+    "gentoo": 3,
+    "opensuse-tumbleweed": 3
+   }
+  },
+  {
+   "path": "~/.ssh/id_ed25519_sk",
+   "cards": 13,
+   "families": 4,
+   "by_family": {
+    "macos-27.3": 4,
+    "debian-13": 3,
+    "gentoo": 3,
+    "opensuse-tumbleweed": 3
+   }
+  },
+  {
+   "path": "~/.ssh/id_rsa",
+   "cards": 13,
+   "families": 4,
+   "by_family": {
+    "macos-27.3": 4,
+    "debian-13": 3,
+    "gentoo": 3,
+    "opensuse-tumbleweed": 3
+   }
+  },
+  {
+   "path": "/etc/man_db.conf",
+   "cards": 12,
+   "families": 3,
+   "by_family": {
+    "arch": 4,
+    "fedora-45": 4,
+    "gentoo": 4
+   }
+  },
+  {
+   "path": "/etc/manpath.config",
+   "cards": 12,
+   "families": 3,
+   "by_family": {
+    "debian-13": 4,
+    "opensuse-tumbleweed": 4,
+    "ubuntu-26.04": 4
+   }
+  },
+  {
+   "path": "/etc/terminfo",
+   "cards": 12,
+   "families": 2,
+   "by_family": {
+    "debian-13": 6,
+    "ubuntu-26.04": 6
+   }
+  },
+  {
+   "path": "/usr/lib/gconv",
+   "cards": 12,
+   "families": 6,
+   "by_family": {
+    "arch": 2,
+    "debian-13": 2,
+    "fedora-45": 2,
+    "gentoo": 2,
+    "opensuse-tumbleweed": 2,
+    "ubuntu-26.04": 2
+   }
+  },
+  {
+   "path": "/usr/lib/gconv/gconv-modules",
+   "cards": 12,
+   "families": 6,
+   "by_family": {
+    "arch": 2,
+    "debian-13": 2,
+    "fedora-45": 2,
+    "gentoo": 2,
+    "opensuse-tumbleweed": 2,
+    "ubuntu-26.04": 2
+   }
+  }
+ ],
+ "by_family_top15": {
+  "alpine-3.24": {
+   "env_vars": [
+    {
+     "name": "POSIXLY_CORRECT",
+     "cards": 1
+    },
+    {
+     "name": "SEQNUM",
+     "cards": 1
+    },
+    {
+     "name": "SMTPHOST",
+     "cards": 1
+    }
+   ],
+   "config_paths": [
+    {
+     "path": "/lib/ld.so",
+     "cards": 1
+    },
+    {
+     "path": "/etc/ld.so.conf",
+     "cards": 1
+    },
+    {
+     "path": "/etc/ld.so.cache",
+     "cards": 1
+    },
+    {
+     "path": "/var/run/utmp",
+     "cards": 1
+    },
+    {
+     "path": "/var/log/wtmp",
+     "cards": 1
+    }
+   ]
+  },
+  "arch": {
+   "env_vars": [
+    {
+     "name": "HOME",
+     "cards": 18
+    },
+    {
+     "name": "NO_COLOR",
+     "cards": 9
+    },
+    {
+     "name": "GROFF_FONT_PATH",
+     "cards": 9
+    },
+    {
+     "name": "LOCK_BLOCK_DEVICE",
+     "cards": 8
+    },
+    {
+     "name": "ICU_DATA",
+     "cards": 8
+    },
+    {
+     "name": "TZ",
+     "cards": 7
+    },
+    {
+     "name": "SHELL",
+     "cards": 7
+    },
+    {
+     "name": "MANPATH",
+     "cards": 6
+    },
+    {
+     "name": "POSIXLY_CORRECT",
+     "cards": 6
+    },
+    {
+     "name": "LANG",
+     "cards": 6
+    },
+    {
+     "name": "COLUMNS",
+     "cards": 5
+    },
+    {
+     "name": "SYSTEM",
+     "cards": 4
+    },
+    {
+     "name": "GROFF_TMPDIR",
+     "cards": 4
+    },
+    {
+     "name": "PATH",
+     "cards": 4
+    },
+    {
+     "name": "SOURCE_DATE_EPOCH",
+     "cards": 4
+    }
+   ],
+   "config_paths": [
+    {
+     "path": "/usr/share/terminfo",
+     "cards": 6
+    },
+    {
+     "path": "/proc",
+     "cards": 5
+    },
+    {
+     "path": "FILE:/tmp/krb5cc_%{uid}",
+     "cards": 5
+    },
+    {
+     "path": "/etc/man_db.conf",
+     "cards": 4
+    },
+    {
+     "path": "/var/cache/man/index.(bt|db|dir|pag)",
+     "cards": 3
+    },
+    {
+     "path": "/usr/share/groff/1.24.2/font/devps/DESC",
+     "cards": 2
+    },
+    {
+     "path": "/usr/share/groff/1.24.2/font/devps/download",
+     "cards": 2
+    },
+    {
+     "path": "/usr/share/man/index.(bt|db|dir|pag)",
+     "cards": 2
+    },
+    {
+     "path": "/usr/share/man/.../whatis",
+     "cards": 2
+    },
+    {
+     "path": "/etc/termcap",
+     "cards": 2
+    },
+    {
+     "path": "/usr/man/index.(bt|db|dir|pag)",
+     "cards": 2
+    },
+    {
+     "path": "/var/catman/index.(bt|db|dir|pag)",
+     "cards": 2
+    },
+    {
+     "path": "/usr/share/groff/1.24.2/tmac/pic.tmac",
+     "cards": 2
+    },
+    {
+     "path": "/usr/share/kbd/keymaps",
+     "cards": 2
+    },
+    {
+     "path": "/usr/share/groff/1.24.2/font/devdvi/DESC",
+     "cards": 2
+    }
+   ]
+  },
+  "debian-13": {
+   "env_vars": [
+    {
+     "name": "HOME",
+     "cards": 12
+    },
+    {
+     "name": "GROFF_FONT_PATH",
+     "cards": 9
+    },
+    {
+     "name": "PATH",
+     "cards": 7
+    },
+    {
+     "name": "MANPATH",
+     "cards": 6
+    },
+    {
+     "name": "TERM",
+     "cards": 6
+    },
+    {
+     "name": "LANG",
+     "cards": 6
+    },
+    {
+     "name": "TZ",
+     "cards": 6
+    },
+    {
+     "name": "POSIXLY_CORRECT",
+     "cards": 5
+    },
+    {
+     "name": "LOCK_BLOCK_DEVICE",
+     "cards": 5
+    },
+    {
+     "name": "NO_COLOR",
+     "cards": 5
+    },
+    {
+     "name": "GROFF_TMPDIR",
+     "cards": 5
+    },
+    {
+     "name": "SYSTEM",
+     "cards": 4
+    },
+    {
+     "name": "SHELL",
+     "cards": 4
+    },
+    {
+     "name": "LC_ALL",
+     "cards": 4
+    },
+    {
+     "name": "LC_CTYPE",
+     "cards": 4
+    }
+   ],
+   "config_paths": [
+    {
+     "path": "/etc/terminfo",
+     "cards": 6
+    },
+    {
+     "path": "/etc/manpath.config",
+     "cards": 4
+    },
+    {
+     "path": "/var/cache/man/index.(bt|db|dir|pag)",
+     "cards": 3
+    },
+    {
+     "path": "~/.ssh/id_ecdsa",
+     "cards": 3
+    },
+    {
+     "path": "~/.ssh/id_ecdsa_sk",
+     "cards": 3
+    },
+    {
+     "path": "~/.ssh/id_ed25519",
+     "cards": 3
+    },
+    {
+     "path": "~/.ssh/id_ed25519_sk",
+     "cards": 3
+    },
+    {
+     "path": "~/.ssh/id_rsa",
+     "cards": 3
+    },
+    {
+     "path": "/usr/share/groff/1.23.0/font/devps/DESC",
+     "cards": 2
+    },
+    {
+     "path": "/usr/share/groff/1.23.0/font/devps/download",
+     "cards": 2
+    },
+    {
+     "path": "/usr/share/man/index.(bt|db|dir|pag)",
+     "cards": 2
+    },
+    {
+     "path": "/usr/share/man/.../whatis",
+     "cards": 2
+    },
+    {
+     "path": "/etc/termcap",
+     "cards": 2
+    },
+    {
+     "path": "/usr/man/index.(bt|db|dir|pag)",
+     "cards": 2
+    },
+    {
+     "path": "/var/catman/index.(bt|db|dir|pag)",
+     "cards": 2
+    }
+   ]
+  },
+  "fedora-45": {
+   "env_vars": [
+    {
+     "name": "HOME",
+     "cards": 17
+    },
+    {
+     "name": "NO_COLOR",
+     "cards": 9
+    },
+    {
+     "name": "MANPATH",
+     "cards": 6
+    },
+    {
+     "name": "POSIXLY_CORRECT",
+     "cards": 6
+    },
+    {
+     "name": "LANG",
+     "cards": 6
+    },
+    {
+     "name": "LOCK_BLOCK_DEVICE",
+     "cards": 5
+    },
+    {
+     "name": "SYSTEM",
+     "cards": 4
+    },
+    {
+     "name": "EDITOR",
+     "cards": 4
+    },
+    {
+     "name": "SHELL",
+     "cards": 4
+    },
+    {
+     "name": "SOURCE_DATE_EPOCH",
+     "cards": 4
+    },
+    {
+     "name": "PATH",
+     "cards": 4
+    },
+    {
+     "name": "TZ",
+     "cards": 4
+    },
+    {
+     "name": "GROFF_FONT_PATH",
+     "cards": 4
+    },
+    {
+     "name": "XDG_DATA_HOME",
+     "cards": 4
+    },
+    {
+     "name": "MANWIDTH",
+     "cards": 3
+    }
+   ],
+   "config_paths": [
+    {
+     "path": "/etc/mtab",
+     "cards": 6
+    },
+    {
+     "path": "/etc/man_db.conf",
+     "cards": 4
+    },
+    {
+     "path": "/var/cache/man/index.(bt|db|dir|pag)",
+     "cards": 3
+    },
+    {
+     "path": "/usr/share/smartmontools/drivedb.h",
+     "cards": 3
+    },
+    {
+     "path": "/usr/share/man/index.(bt|db|dir|pag)",
+     "cards": 2
+    },
+    {
+     "path": "/usr/share/man/.../whatis",
+     "cards": 2
+    },
+    {
+     "path": "/usr/man/index.(bt|db|dir|pag)",
+     "cards": 2
+    },
+    {
+     "path": "/var/catman/index.(bt|db|dir|pag)",
+     "cards": 2
+    },
+    {
+     "path": "/etc/cracklib/cracklib.conf",
+     "cards": 2
+    },
+    {
+     "path": "/usr/lib/kbd/keymaps",
+     "cards": 2
+    },
+    {
+     "path": "/usr/share/groff/1.24.1/tmac/tty-char.tmac",
+     "cards": 2
+    },
+    {
+     "path": "/usr/lib/gconv",
+     "cards": 2
+    },
+    {
+     "path": "/usr/lib/gconv/gconv-modules",
+     "cards": 2
+    },
+    {
+     "path": "/usr/lib/gconv/gconv-modules.cache",
+     "cards": 2
+    },
+    {
+     "path": "/usr/lib/kbd/unimaps",
+     "cards": 2
+    }
+   ]
+  },
+  "gentoo": {
+   "env_vars": [
+    {
+     "name": "HOME",
+     "cards": 19
+    },
+    {
+     "name": "TZ",
+     "cards": 8
+    },
+    {
+     "name": "NO_COLOR",
+     "cards": 8
+    },
+    {
+     "name": "LOCK_BLOCK_DEVICE",
+     "cards": 8
+    },
+    {
+     "name": "GROFF_FONT_PATH",
+     "cards": 8
+    },
+    {
+     "name": "POSIXLY_CORRECT",
+     "cards": 7
+    },
+    {
+     "name": "MANPATH",
+     "cards": 6
+    },
+    {
+     "name": "SOURCE_DATE_EPOCH",
+     "cards": 6
+    },
+    {
+     "name": "LANG",
+     "cards": 6
+    },
+    {
+     "name": "SHELL",
+     "cards": 6
+    },
+    {
+     "name": "COLUMNS",
+     "cards": 5
+    },
+    {
+     "name": "PATH",
+     "cards": 5
+    },
+    {
+     "name": "SYSTEM",
+     "cards": 4
+    },
+    {
+     "name": "EDITOR",
+     "cards": 4
+    },
+    {
+     "name": "GROFF_TMPDIR",
+     "cards": 4
+    }
+   ],
+   "config_paths": [
+    {
+     "path": "/usr/share/terminfo",
+     "cards": 6
+    },
+    {
+     "path": "/etc/portage/make.conf",
+     "cards": 5
+    },
+    {
+     "path": "/proc",
+     "cards": 5
+    },
+    {
+     "path": "/etc/man_db.conf",
+     "cards": 4
+    },
+    {
+     "path": "/var/cache/man/index.(bt|db|dir|pag)",
+     "cards": 3
+    },
+    {
+     "path": "/etc/portage/color.map",
+     "cards": 3
+    },
+    {
+     "path": "/lib/ld.so",
+     "cards": 3
+    },
+    {
+     "path": "/etc/ld.so.cache",
+     "cards": 3
+    },
+    {
+     "path": "/usr/lib/locale/locale-archive",
+     "cards": 3
+    },
+    {
+     "path": "/usr/share/i18n/locales",
+     "cards": 3
+    },
+    {
+     "path": "${exec_prefix}/bin/python",
+     "cards": 3
+    },
+    {
+     "path": "~/.ssh/id_ecdsa",
+     "cards": 3
+    },
+    {
+     "path": "~/.ssh/id_ecdsa_sk",
+     "cards": 3
+    },
+    {
+     "path": "~/.ssh/id_ed25519",
+     "cards": 3
+    },
+    {
+     "path": "~/.ssh/id_ed25519_sk",
+     "cards": 3
+    }
+   ]
+  },
+  "macos-27.3": {
+   "env_vars": [
+    {
+     "name": "LANG",
+     "cards": 21
+    },
+    {
+     "name": "HOME",
+     "cards": 17
+    },
+    {
+     "name": "PATH",
+     "cards": 14
+    },
+    {
+     "name": "MAIL_CONFIG",
+     "cards": 13
+    },
+    {
+     "name": "EDITOR",
+     "cards": 11
+    },
+    {
+     "name": "LC_CTYPE",
+     "cards": 11
+    },
+    {
+     "name": "SHELL",
+     "cards": 10
+    },
+    {
+     "name": "DB_HOME",
+     "cards": 10
+    },
+    {
+     "name": "GREP_OPTIONS",
+     "cards": 9
+    },
+    {
+     "name": "COLUMNS",
+     "cards": 9
+    },
+    {
+     "name": "TERM",
+     "cards": 9
+    },
+    {
+     "name": "USER",
+     "cards": 8
+    },
+    {
+     "name": "VISUAL",
+     "cards": 8
+    },
+    {
+     "name": "TMPDIR",
+     "cards": 8
+    },
+    {
+     "name": "TZ",
+     "cards": 7
+    }
+   ],
+   "config_paths": [
+    {
+     "path": "/var/run/utmpx",
+     "cards": 7
+    },
+    {
+     "path": "/usr/local/share/vim/vim??/doc/*.txt",
+     "cards": 6
+    },
+    {
+     "path": "/usr/local/share/vim/vim??/doc/tags",
+     "cards": 6
+    },
+    {
+     "path": "/usr/local/share/vim/vim??/syntax/syntax.vim",
+     "cards": 6
+    },
+    {
+     "path": "/usr/local/share/vim/vim??/syntax/*.vim",
+     "cards": 6
+    },
+    {
+     "path": "/usr/local/share/vim/vimrc",
+     "cards": 6
+    },
+    {
+     "path": "~/.vimrc",
+     "cards": 6
+    },
+    {
+     "path": "~/.vim/vimrc",
+     "cards": 6
+    },
+    {
+     "path": "$XDG_CONFIG_HOME/vim/vimrc",
+     "cards": 6
+    },
+    {
+     "path": "/usr/local/share/vim/gvimrc",
+     "cards": 6
+    },
+    {
+     "path": "~/.gvimrc",
+     "cards": 6
+    },
+    {
+     "path": "~/.vim/gvimrc",
+     "cards": 6
+    },
+    {
+     "path": "$XDG_CONFIG_HOME/vim/gvimrc",
+     "cards": 6
+    },
+    {
+     "path": "/usr/local/share/vim/vim??/optwin.vim",
+     "cards": 6
+    },
+    {
+     "path": "/usr/local/share/vim/vim??/menu.vim",
+     "cards": 6
+    }
+   ]
+  },
+  "nixos-system-26.11": {
+   "env_vars": [
+    {
+     "name": "HOME",
+     "cards": 22
+    },
+    {
+     "name": "SHELL",
+     "cards": 11
+    },
+    {
+     "name": "NO_COLOR",
+     "cards": 9
+    },
+    {
+     "name": "PATH",
+     "cards": 8
+    },
+    {
+     "name": "MANPATH",
+     "cards": 6
+    },
+    {
+     "name": "POSIXLY_CORRECT",
+     "cards": 6
+    },
+    {
+     "name": "USER",
+     "cards": 6
+    },
+    {
+     "name": "EDITOR",
+     "cards": 6
+    },
+    {
+     "name": "XZ_DEFAULTS",
+     "cards": 6
+    },
+    {
+     "name": "XZ_OPT",
+     "cards": 6
+    },
+    {
+     "name": "GREP",
+     "cards": 6
+    },
+    {
+     "name": "LOCK_BLOCK_DEVICE",
+     "cards": 5
+    },
+    {
+     "name": "COLUMNS",
+     "cards": 5
+    },
+    {
+     "name": "VIM_CLIENTSERVER",
+     "cards": 5
+    },
+    {
+     "name": "LINES",
+     "cards": 5
+    }
+   ],
+   "config_paths": [
+    {
+     "path": "/nix/store/3yq0x05jb4vq9mh6b0c9m8g3lgimcv9y-ncurses-6.6/share/terminfo",
+     "cards": 6
+    },
+    {
+     "path": "/etc/sudo.conf",
+     "cards": 6
+    },
+    {
+     "path": "/nix/store/m30vkipq8lhrmhrq2f5vmym58kqc3wj6-vim-9.2.1252/share/vim/vim92/doc/*.txt",
+     "cards": 5
+    },
+    {
+     "path": "/nix/store/m30vkipq8lhrmhrq2f5vmym58kqc3wj6-vim-9.2.1252/share/vim/vim92/doc/tags",
+     "cards": 5
+    },
+    {
+     "path": "/nix/store/m30vkipq8lhrmhrq2f5vmym58kqc3wj6-vim-9.2.1252/share/vim/vim92/syntax/syntax.vim",
+     "cards": 5
+    },
+    {
+     "path": "/nix/store/m30vkipq8lhrmhrq2f5vmym58kqc3wj6-vim-9.2.1252/share/vim/vim92/syntax/*.vim",
+     "cards": 5
+    },
+    {
+     "path": "/nix/store/m30vkipq8lhrmhrq2f5vmym58kqc3wj6-vim-9.2.1252/share/vim/vimrc",
+     "cards": 5
+    },
+    {
+     "path": "~/.vimrc",
+     "cards": 5
+    },
+    {
+     "path": "~/.vim/vimrc",
+     "cards": 5
+    },
+    {
+     "path": "$XDG_CONFIG_HOME/vim/vimrc",
+     "cards": 5
+    },
+    {
+     "path": "/nix/store/m30vkipq8lhrmhrq2f5vmym58kqc3wj6-vim-9.2.1252/share/vim/gvimrc",
+     "cards": 5
+    },
+    {
+     "path": "~/.gvimrc",
+     "cards": 5
+    },
+    {
+     "path": "~/.vim/gvimrc",
+     "cards": 5
+    },
+    {
+     "path": "$XDG_CONFIG_HOME/vim/gvimrc",
+     "cards": 5
+    },
+    {
+     "path": "/nix/store/m30vkipq8lhrmhrq2f5vmym58kqc3wj6-vim-9.2.1252/share/vim/vim92/optwin.vim",
+     "cards": 5
+    }
+   ]
+  },
+  "opensuse-tumbleweed": {
+   "env_vars": [
+    {
+     "name": "HOME",
+     "cards": 17
+    },
+    {
+     "name": "NO_COLOR",
+     "cards": 8
+    },
+    {
+     "name": "SHELL",
+     "cards": 7
+    },
+    {
+     "name": "MANPATH",
+     "cards": 6
+    },
+    {
+     "name": "POSIXLY_CORRECT",
+     "cards": 6
+    },
+    {
+     "name": "LOCK_BLOCK_DEVICE",
+     "cards": 5
+    },
+    {
+     "name": "COLUMNS",
+     "cards": 5
+    },
+    {
+     "name": "PATH",
+     "cards": 5
+    },
+    {
+     "name": "TZ",
+     "cards": 5
+    },
+    {
+     "name": "SYSTEM",
+     "cards": 4
+    },
+    {
+     "name": "EDITOR",
+     "cards": 4
+    },
+    {
+     "name": "LANG",
+     "cards": 4
+    },
+    {
+     "name": "GROFF_FONT_PATH",
+     "cards": 4
+    },
+    {
+     "name": "LINES",
+     "cards": 4
+    },
+    {
+     "name": "TERM",
+     "cards": 4
+    }
+   ],
+   "config_paths": [
+    {
+     "path": "/usr/share/terminfo",
+     "cards": 5
+    },
+    {
+     "path": "/etc/manpath.config",
+     "cards": 4
+    },
+    {
+     "path": "/var/cache/man/index.(bt|db|dir|pag)",
+     "cards": 3
+    },
+    {
+     "path": "~/.ssh/id_ecdsa",
+     "cards": 3
+    },
+    {
+     "path": "~/.ssh/id_ecdsa_sk",
+     "cards": 3
+    },
+    {
+     "path": "~/.ssh/id_ed25519",
+     "cards": 3
+    },
+    {
+     "path": "~/.ssh/id_ed25519_sk",
+     "cards": 3
+    },
+    {
+     "path": "~/.ssh/id_mldsa44_ed25519",
+     "cards": 3
+    },
+    {
+     "path": "~/.ssh/id_rsa",
+     "cards": 3
+    },
+    {
+     "path": "/usr/share/man/index.(bt|db|dir|pag)",
+     "cards": 2
+    },
+    {
+     "path": "/usr/share/man/.../whatis",
+     "cards": 2
+    },
+    {
+     "path": "/usr/man/index.(bt|db|dir|pag)",
+     "cards": 2
+    },
+    {
+     "path": "/var/catman/index.(bt|db|dir|pag)",
+     "cards": 2
+    },
+    {
+     "path": "/usr/share/kbd/keymaps",
+     "cards": 2
+    },
+    {
+     "path": "/usr/share/groff/1.23.0/tmac/tty-char.tmac",
+     "cards": 2
+    }
+   ]
+  },
+  "ubuntu-26.04": {
+   "env_vars": [
+    {
+     "name": "HOME",
+     "cards": 10
+    },
+    {
+     "name": "GROFF_FONT_PATH",
+     "cards": 9
+    },
+    {
+     "name": "MANPATH",
+     "cards": 6
+    },
+    {
+     "name": "PATH",
+     "cards": 6
+    },
+    {
+     "name": "POSIXLY_CORRECT",
+     "cards": 5
+    },
+    {
+     "name": "TERM",
+     "cards": 5
+    },
+    {
+     "name": "GROFF_TMPDIR",
+     "cards": 5
+    },
+    {
+     "name": "LANG",
+     "cards": 5
+    },
+    {
+     "name": "TZ",
+     "cards": 5
+    },
+    {
+     "name": "SYSTEM",
+     "cards": 4
+    },
+    {
+     "name": "LC_ALL",
+     "cards": 4
+    },
+    {
+     "name": "LC_MESSAGES",
+     "cards": 4
+    },
+    {
+     "name": "SHELL",
+     "cards": 4
+    },
+    {
+     "name": "SOURCE_DATE_EPOCH",
+     "cards": 4
+    },
+    {
+     "name": "MANWIDTH",
+     "cards": 3
+    }
+   ],
+   "config_paths": [
+    {
+     "path": "/etc/terminfo",
+     "cards": 6
+    },
+    {
+     "path": "/proc",
+     "cards": 5
+    },
+    {
+     "path": "/etc/manpath.config",
+     "cards": 4
+    },
+    {
+     "path": "/var/cache/man/index.(bt|db|dir|pag)",
+     "cards": 3
+    },
+    {
+     "path": "/usr/share/groff/1.23.0/font/devps/DESC",
+     "cards": 2
+    },
+    {
+     "path": "/usr/share/groff/1.23.0/font/devps/download",
+     "cards": 2
+    },
+    {
+     "path": "/usr/share/man/index.(bt|db|dir|pag)",
+     "cards": 2
+    },
+    {
+     "path": "/usr/share/man/.../whatis",
+     "cards": 2
+    },
+    {
+     "path": "/etc/termcap",
+     "cards": 2
+    },
+    {
+     "path": "/usr/man/index.(bt|db|dir|pag)",
+     "cards": 2
+    },
+    {
+     "path": "/var/catman/index.(bt|db|dir|pag)",
+     "cards": 2
+    },
+    {
+     "path": "/usr/share/groff/1.23.0/tmac/pic.tmac",
+     "cards": 2
+    },
+    {
+     "path": "/usr/share/groff/1.23.0/font/devdvi/DESC",
+     "cards": 2
+    },
+    {
+     "path": "/usr/share/groff/1.23.0/font/devlj4/DESC",
+     "cards": 2
+    },
+    {
+     "path": "/usr/share/groff/1.23.0/tmac/tty-char.tmac",
+     "cards": 2
+    }
+   ]
+  }
+ },
+ "env_vars_by_program_name": [
+  {
+   "name": "POSIXLY_CORRECT",
+   "programs": 9
+  },
+  {
+   "name": "COLUMNS",
+   "programs": 8
+  },
+  {
+   "name": "EDITOR",
+   "programs": 8
+  },
+  {
+   "name": "HOME",
+   "programs": 8
+  },
+  {
+   "name": "LANG",
+   "programs": 8
+  },
+  {
+   "name": "LC_ALL",
+   "programs": 8
+  },
+  {
+   "name": "LC_COLLATE",
+   "programs": 8
+  },
+  {
+   "name": "LC_CTYPE",
+   "programs": 8
+  },
+  {
+   "name": "LC_MESSAGES",
+   "programs": 8
+  },
+  {
+   "name": "LESSMETACHARS",
+   "programs": 8
+  },
+  {
+   "name": "LESSOPEN",
+   "programs": 8
+  },
+  {
+   "name": "LINES",
+   "programs": 8
+  },
+  {
+   "name": "LOGNAME",
+   "programs": 8
+  },
+  {
+   "name": "LS_COLORS",
+   "programs": 8
+  },
+  {
+   "name": "MAIL",
+   "programs": 8
+  },
+  {
+   "name": "MANPAGER",
+   "programs": 8
+  },
+  {
+   "name": "MANPATH",
+   "programs": 8
+  },
+  {
+   "name": "MANROFFSEQ",
+   "programs": 8
+  },
+  {
+   "name": "MANSECT",
+   "programs": 8
+  },
+  {
+   "name": "MANWIDTH",
+   "programs": 8
+  }
+ ],
+ "config_paths_by_program_name": [
+  {
+   "path": "/bin/bash",
+   "programs": 8
+  },
+  {
+   "path": "/etc/profile",
+   "programs": 8
+  },
+  {
+   "path": "/etc/termcap",
+   "programs": 8
+  },
+  {
+   "path": "/usr/share/man",
+   "programs": 8
+  },
+  {
+   "path": "~/.bash_logout",
+   "programs": 8
+  },
+  {
+   "path": "~/.bash_profile",
+   "programs": 8
+  },
+  {
+   "path": "~/.bashrc",
+   "programs": 8
+  },
+  {
+   "path": "~/.inputrc",
+   "programs": 8
+  },
+  {
+   "path": "/etc/ld.so.cache",
+   "programs": 7
+  },
+  {
+   "path": "/etc/ld.so.conf",
+   "programs": 7
+  },
+  {
+   "path": "/etc/ttys",
+   "programs": 7
+  },
+  {
+   "path": "/lib/ld.so",
+   "programs": 7
+  },
+  {
+   "path": "/usr/man/index.(bt|db|dir|pag)",
+   "programs": 7
+  },
+  {
+   "path": "/usr/share/man/.../whatis",
+   "programs": 7
+  },
+  {
+   "path": "/usr/share/man/index.(bt|db|dir|pag)",
+   "programs": 7
+  },
+  {
+   "path": "/var/cache/man/index.(bt|db|dir|pag)",
+   "programs": 7
+  },
+  {
+   "path": "/var/catman/index.(bt|db|dir|pag)",
+   "programs": 7
+  },
+  {
+   "path": "/var/run/utmp",
+   "programs": 7
+  },
+  {
+   "path": "LETTER/S",
+   "programs": 7
+  },
+  {
+   "path": "~/.bash_history",
+   "programs": 7
+  }
+ ]
+}

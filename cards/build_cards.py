@@ -159,6 +159,7 @@ def transform(card, st, ctx, syn, sn, name, index, conf):
     snapshot, fk, fs = sn["snapshot"], sn["family_key"], sn["family_short"]
     ctx["stats"] = st
     meta = ctx["meta"]
+    card["schema_version"] = L.SCHEMA_VERSION
     card["card_id"] = f"{fk}-arm64/{snapshot}/{name}"
 
     # ---- program (identity)
@@ -254,6 +255,9 @@ def transform(card, st, ctx, syn, sn, name, index, conf):
     # ---- coverage
     card["coverage"] = L.build_coverage(card, ctx, syn, name, snapshot, sn["dir"], os.path.join(sn["dir"], "programs", name))
 
+    # ---- operational surface (protocol 23 §2.14/§2.15, 2-R41): config_files[] + env_vars[]
+    card["config_files"], card["env_vars"] = L.build_operating_surface(card, ctx, name)
+
     # ---- options: confidence (2-R31) + consensus (2-R29) + provenance
     platform = "macos" if fs == "macos" else "linux"
     fam_n = len(index["present"].get(name) or [])
@@ -303,6 +307,9 @@ def transform(card, st, ctx, syn, sn, name, index, conf):
     # ---- provenance source paths relative to the snapshot directory
     L.fix_source_paths(card, name)
 
+    # ---- every provenance record carries the protocol version of this builder (v1.1)
+    L.stamp_schema_version(card)
+
     # ---- gates
     card["gates"] = L.compute_gates(card, ctx, name)
     card["build_stats"] = st
@@ -328,7 +335,7 @@ def write_card(card, sn, name, out_root, index, validators=None, schema=None):
                       "kind_map": labels.KIND_MAP_VERSION, "confidence": "conf-v1",
                       "consensus": "consensus-annotation-v1"}
     for field in ["synopsis", "description", "description_synth", "usage", "inputs", "outputs", "options",
-                  "positionals", "outcome", "references", "coverage"]:
+                  "positionals", "outcome", "references", "coverage", "config_files", "env_vars"]:
         envl = card[field]
         recs[field] = L.make_field_record(field, snapshot, sn["family_key"], name, envl, rid0,
                                           versions_extra=versions_extra if field == "options" else None)
@@ -380,7 +387,7 @@ def write_card(card, sn, name, out_root, index, validators=None, schema=None):
     # merged view
     merged = {"schema_version": L.SCHEMA_VERSION, "card_id": card["card_id"]}
     for field in ["program", "synopsis", "description", "description_synth", "usage", "inputs", "outputs",
-                  "options", "positionals", "outcome", "references", "coverage"]:
+                  "options", "positionals", "outcome", "references", "coverage", "config_files", "env_vars"]:
         merged[field] = card[field]
     merged["disagreements"] = card.get("disagreements", [])
     if card.get("undocumented_candidates"):
@@ -482,6 +489,9 @@ def main():
                "exit_status": 0, "usage_invocations": 0, "man_used": 0, "help_used": 0, "comp_used": 0,
                "whatis_used": 0, "pkgdesc_used": 0, "subhelp": 0, "docdir": 0, "zero_options": 0,
                "desc_words": [], "desc_available": [], "conf_buckets": collections.Counter(),
+               "env_vars": 0, "config_files": 0, "cards_env": 0, "cards_config": 0,
+               "cards_inline_only_env": 0, "env_evidence": collections.Counter(),
+               "cfg_kinds": collections.Counter(), "cfg_roles": collections.Counter(),
                "consensus_levels": collections.Counter(), "label_basis": collections.Counter(),
                "origin": collections.Counter(), "build_ms": []}
         for name in names:
@@ -550,9 +560,22 @@ def main():
                 fam["consensus_levels"][o["consensus"]["level"]] += 1
                 fam["label_basis"][o.get("label_basis")] += 1
                 fam["origin"][o.get("origin")] += 1
+            ev, cf = card["env_vars"]["value"], card["config_files"]["value"]
+            fam["env_vars"] += len(ev)
+            fam["config_files"] += len(cf)
+            fam["cards_env"] += 1 if ev else 0
+            fam["cards_config"] += 1 if cf else 0
+            if ev and all(x["evidence"].startswith("inline") for x in ev):
+                fam["cards_inline_only_env"] += 1
+            for x in ev:
+                fam["env_evidence"][x["evidence"]] += 1
+            for x in cf:
+                fam["cfg_kinds"][x["kind"]] += 1
+                fam["cfg_roles"][x["role"]] += 1
             fam["build_ms"].append(st.get("build_ms", 0))
             all_stats.append({"snapshot": sn["snapshot"], "family": sn["family_short"], "name": name,
                               "n_options": len(opts), "n_positionals": len(card["positionals"]["value"]),
+                              "n_env_vars": len(ev), "n_config_files": len(cf),
                               "n_references": len(card["references"]["value"]),
                               "desc_words": len(dv["text"].split()), "available_words": dv.get("available_words", 0),
                               "target_words": dv.get("target_words"), "short_of_target": dv.get("short_of_target"),
@@ -561,7 +584,8 @@ def main():
                                                                     "G7_provenance", "G8_span_contract", "G8_description")},
                               "valid": not errs, "build_ms": st.get("build_ms", 0)})
         fam["gates"] = dict(fam["gates"])
-        for k in ("conf_buckets", "consensus_levels", "label_basis", "origin"):
+        for k in ("conf_buckets", "consensus_levels", "label_basis", "origin", "env_evidence",
+                  "cfg_kinds", "cfg_roles"):
             fam[k] = dict(fam[k])
         dw = sorted(fam["desc_words"])
         fam["desc_words_stats"] = {"mean": round(sum(dw) / max(1, len(dw)), 1),
@@ -580,7 +604,8 @@ def main():
         per_family[sn["snapshot"]] = fam["cards"]
         gate_agg[sn["snapshot"]] = fam
         print(f"{sn['snapshot']}: cards={fam['cards']} valid={fam['valid']} invalid={fam['invalid']} "
-              f"err={fam['errors']} opts={fam['options']} G8={fam['gates'].get('G8_description', 0)} "
+              f"err={fam['errors']} opts={fam['options']} env={fam['env_vars']} cfg={fam['config_files']} "
+              f"G8={fam['gates'].get('G8_description', 0)} "
               f"short={fam['description_short']} in {time.perf_counter()-t1:.1f}s")
 
     wall = round(time.perf_counter() - t0, 2)

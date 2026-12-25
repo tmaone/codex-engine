@@ -1,0 +1,722 @@
+{
+ "generated_by": "cards/missing_surface.py",
+ "note": "known_dependency is external knowledge (upstream docs/behaviour), not a card claim; the doc_reason and section facts are measured from the snapshot",
+ "count": 20,
+ "programs": [
+  {
+   "program": "path_helper",
+   "known_dependency": "/etc/paths, /etc/paths.d/* (builds PATH from the file list)",
+   "doc_reason": "man page has no FILES or ENVIRONMENT section",
+   "families_with_card": [
+    "macos-27.3"
+   ],
+   "families_empty": [
+    "macos-27.3"
+   ],
+   "families_with_data": [],
+   "max_env_vars": 0,
+   "max_config_files": 0,
+   "man_sections_env_or_files": {
+    "macos-27.3": []
+   }
+  },
+  {
+   "program": "cp",
+   "known_dependency": "POSIXLY_CORRECT, VERSION_CONTROL, SIMPLE_BACKUP_SUFFIX (--backup)",
+   "doc_reason": "GNU coreutils man page has no ENVIRONMENT or FILES section",
+   "families_with_card": [
+    "alpine-3.24",
+    "arch",
+    "debian-13",
+    "fedora-45",
+    "gentoo",
+    "macos-27.3",
+    "nixos-system-26.11",
+    "opensuse-tumbleweed",
+    "ubuntu-26.04"
+   ],
+   "families_empty": [
+    "alpine-3.24",
+    "arch",
+    "debian-13",
+    "fedora-45",
+    "gentoo",
+    "macos-27.3",
+    "nixos-system-26.11",
+    "opensuse-tumbleweed",
+    "ubuntu-26.04"
+   ],
+   "families_with_data": [],
+   "max_env_vars": 0,
+   "max_config_files": 0,
+   "man_sections_env_or_files": {
+    "arch": [],
+    "debian-13": [],
+    "fedora-45": [],
+    "gentoo": [],
+    "macos-27.3": [],
+    "nixos-system-26.11": []
+   }
+  },
+  {
+   "program": "mv",
+   "known_dependency": "POSIXLY_CORRECT, VERSION_CONTROL, SIMPLE_BACKUP_SUFFIX (--backup)",
+   "doc_reason": "GNU coreutils man page has no ENVIRONMENT or FILES section",
+   "families_with_card": [
+    "alpine-3.24",
+    "arch",
+    "debian-13",
+    "fedora-45",
+    "gentoo",
+    "macos-27.3",
+    "nixos-system-26.11",
+    "opensuse-tumbleweed",
+    "ubuntu-26.04"
+   ],
+   "families_empty": [
+    "alpine-3.24",
+    "arch",
+    "debian-13",
+    "fedora-45",
+    "gentoo",
+    "macos-27.3",
+    "nixos-system-26.11",
+    "opensuse-tumbleweed",
+    "ubuntu-26.04"
+   ],
+   "families_with_data": [],
+   "max_env_vars": 0,
+   "max_config_files": 0,
+   "man_sections_env_or_files": {
+    "arch": [],
+    "debian-13": [],
+    "fedora-45": [],
+    "gentoo": [],
+    "macos-27.3": [],
+    "nixos-system-26.11": []
+   }
+  },
+  {
+   "program": "ln",
+   "known_dependency": "VERSION_CONTROL, SIMPLE_BACKUP_SUFFIX (--backup)",
+   "doc_reason": "GNU coreutils man page has no ENVIRONMENT or FILES section",
+   "families_with_card": [
+    "alpine-3.24",
+    "arch",
+    "debian-13",
+    "fedora-45",
+    "gentoo",
+    "macos-27.3",
+    "nixos-system-26.11",
+    "opensuse-tumbleweed",
+    "ubuntu-26.04"
+   ],
+   "families_empty": [
+    "alpine-3.24",
+    "arch",
+    "debian-13",
+    "fedora-45",
+    "gentoo",
+    "macos-27.3",
+    "nixos-system-26.11",
+    "opensuse-tumbleweed",
+    "ubuntu-26.04"
+   ],
+   "families_with_data": [],
+   "max_env_vars": 0,
+   "max_config_files": 0,
+   "man_sections_env_or_files": {
+    "arch": [],
+    "debian-13": [],
+    "fedora-45": [],
+    "gentoo": [],
+    "macos-27.3": [],
+    "nixos-system-26.11": []
+   }
+  },
+  {
+   "program": "install",
+   "known_dependency": "VERSION_CONTROL, SIMPLE_BACKUP_SUFFIX, POSIXLY_CORRECT",
+   "doc_reason": "GNU coreutils man page has no ENVIRONMENT or FILES section",
+   "families_with_card": [
+    "alpine-3.24",
+    "arch",
+    "debian-13",
+    "fedora-45",
+    "gentoo",
+    "macos-27.3",
+    "nixos-system-26.11",
+    "opensuse-tumbleweed",
+    "ubuntu-26.04"
+   ],
+   "families_empty": [
+    "alpine-3.24",
+    "arch",
+    "debian-13",
+    "fedora-45",
+    "gentoo",
+    "macos-27.3",
+    "nixos-system-26.11",
+    "opensuse-tumbleweed",
+    "ubuntu-26.04"
+   ],
+   "families_with_data": [],
+   "max_env_vars": 0,
+   "max_config_files": 0,
+   "man_sections_env_or_files": {
+    "arch": [],
+    "debian-13": [],
+    "fedora-45": [],
+    "gentoo": [],
+    "macos-27.3": [
+     "ENVIRONMENT",
+     "FILES"
+    ],
+    "nixos-system-26.11": []
+   }
+  },
+  {
+   "program": "ls",
+   "known_dependency": "LS_COLORS, TIME_STYLE, QUOTING_STYLE, BLOCK_SIZE (macOS ls documents them; GNU does not)",
+   "doc_reason": "GNU coreutils man page has no ENVIRONMENT section; macOS ls has one (11 vars there)",
+   "families_with_card": [
+    "alpine-3.24",
+    "arch",
+    "debian-13",
+    "fedora-45",
+    "gentoo",
+    "macos-27.3",
+    "nixos-system-26.11",
+    "opensuse-tumbleweed",
+    "ubuntu-26.04"
+   ],
+   "families_empty": [
+    "alpine-3.24",
+    "arch",
+    "debian-13",
+    "fedora-45",
+    "gentoo",
+    "nixos-system-26.11",
+    "opensuse-tumbleweed",
+    "ubuntu-26.04"
+   ],
+   "families_with_data": [
+    "macos-27.3"
+   ],
+   "max_env_vars": 11,
+   "max_config_files": 0,
+   "man_sections_env_or_files": {
+    "arch": [],
+    "debian-13": [],
+    "fedora-45": [],
+    "gentoo": [],
+    "macos-27.3": [
+     "ENVIRONMENT"
+    ],
+    "nixos-system-26.11": []
+   }
+  },
+  {
+   "program": "date",
+   "known_dependency": "TZ (GNU date man page has no ENVIRONMENT section; macOS date documents TZ)",
+   "doc_reason": "GNU man page has no ENVIRONMENT section",
+   "families_with_card": [
+    "alpine-3.24",
+    "arch",
+    "debian-13",
+    "fedora-45",
+    "gentoo",
+    "macos-27.3",
+    "nixos-system-26.11",
+    "opensuse-tumbleweed",
+    "ubuntu-26.04"
+   ],
+   "families_empty": [
+    "alpine-3.24",
+    "arch",
+    "debian-13",
+    "fedora-45",
+    "gentoo",
+    "nixos-system-26.11",
+    "opensuse-tumbleweed",
+    "ubuntu-26.04"
+   ],
+   "families_with_data": [
+    "macos-27.3"
+   ],
+   "max_env_vars": 1,
+   "max_config_files": 3,
+   "man_sections_env_or_files": {
+    "arch": [],
+    "debian-13": [],
+    "fedora-45": [],
+    "gentoo": [],
+    "macos-27.3": [
+     "ENVIRONMENT",
+     "FILES"
+    ],
+    "nixos-system-26.11": []
+   }
+  },
+  {
+   "program": "sort",
+   "known_dependency": "TMPDIR, LC_COLLATE/LC_CTYPE/LC_ALL/LC_NUMERIC/LANG (macOS sort documents 10; GNU does not)",
+   "doc_reason": "GNU man page has no ENVIRONMENT section",
+   "families_with_card": [
+    "alpine-3.24",
+    "arch",
+    "debian-13",
+    "fedora-45",
+    "gentoo",
+    "macos-27.3",
+    "nixos-system-26.11",
+    "opensuse-tumbleweed",
+    "ubuntu-26.04"
+   ],
+   "families_empty": [
+    "alpine-3.24",
+    "arch",
+    "debian-13",
+    "fedora-45",
+    "gentoo",
+    "nixos-system-26.11",
+    "opensuse-tumbleweed",
+    "ubuntu-26.04"
+   ],
+   "families_with_data": [
+    "macos-27.3"
+   ],
+   "max_env_vars": 10,
+   "max_config_files": 2,
+   "man_sections_env_or_files": {
+    "arch": [],
+    "debian-13": [],
+    "fedora-45": [],
+    "gentoo": [],
+    "macos-27.3": [
+     "ENVIRONMENT",
+     "FILES"
+    ],
+    "nixos-system-26.11": []
+   }
+  },
+  {
+   "program": "sed",
+   "known_dependency": "POSIXLY_CORRECT, TMPDIR",
+   "doc_reason": "GNU man page has no ENVIRONMENT or FILES section",
+   "families_with_card": [
+    "alpine-3.24",
+    "arch",
+    "debian-13",
+    "fedora-45",
+    "gentoo",
+    "macos-27.3",
+    "nixos-system-26.11",
+    "opensuse-tumbleweed",
+    "ubuntu-26.04"
+   ],
+   "families_empty": [
+    "alpine-3.24",
+    "arch",
+    "debian-13",
+    "fedora-45",
+    "gentoo",
+    "nixos-system-26.11",
+    "opensuse-tumbleweed",
+    "ubuntu-26.04"
+   ],
+   "families_with_data": [
+    "macos-27.3"
+   ],
+   "max_env_vars": 1,
+   "max_config_files": 0,
+   "man_sections_env_or_files": {
+    "arch": [],
+    "debian-13": [],
+    "fedora-45": [],
+    "macos-27.3": [
+     "ENVIRONMENT"
+    ],
+    "nixos-system-26.11": [],
+    "opensuse-tumbleweed": [],
+    "ubuntu-26.04": []
+   }
+  },
+  {
+   "program": "xargs",
+   "known_dependency": "POSIXLY_CORRECT",
+   "doc_reason": "GNU man page has no ENVIRONMENT or FILES section",
+   "families_with_card": [
+    "alpine-3.24",
+    "arch",
+    "debian-13",
+    "fedora-45",
+    "gentoo",
+    "macos-27.3",
+    "nixos-system-26.11",
+    "opensuse-tumbleweed",
+    "ubuntu-26.04"
+   ],
+   "families_empty": [
+    "alpine-3.24",
+    "arch",
+    "debian-13",
+    "fedora-45",
+    "gentoo",
+    "macos-27.3",
+    "nixos-system-26.11",
+    "opensuse-tumbleweed",
+    "ubuntu-26.04"
+   ],
+   "families_with_data": [],
+   "max_env_vars": 0,
+   "max_config_files": 0,
+   "man_sections_env_or_files": {
+    "arch": [],
+    "debian-13": [],
+    "fedora-45": [],
+    "macos-27.3": [],
+    "nixos-system-26.11": [],
+    "opensuse-tumbleweed": [],
+    "ubuntu-26.04": []
+   }
+  },
+  {
+   "program": "tar",
+   "known_dependency": "TZ, locale variables, VERSION_CONTROL/SIMPLE_BACKUP_SUFFIX (macOS bsdtar documents 5: TAPE, TZ, LANG, TAR_*_OPTIONS)",
+   "doc_reason": "GNU tar man page has no ENVIRONMENT section; FILES absent",
+   "families_with_card": [
+    "alpine-3.24",
+    "arch",
+    "debian-13",
+    "fedora-45",
+    "gentoo",
+    "macos-27.3",
+    "nixos-system-26.11",
+    "opensuse-tumbleweed",
+    "ubuntu-26.04"
+   ],
+   "families_empty": [
+    "alpine-3.24",
+    "arch",
+    "debian-13",
+    "fedora-45",
+    "gentoo",
+    "nixos-system-26.11",
+    "opensuse-tumbleweed",
+    "ubuntu-26.04"
+   ],
+   "families_with_data": [
+    "macos-27.3"
+   ],
+   "max_env_vars": 5,
+   "max_config_files": 0,
+   "man_sections_env_or_files": {
+    "arch": [],
+    "debian-13": [],
+    "fedora-45": [],
+    "gentoo": [],
+    "macos-27.3": [
+     "ENVIRONMENT"
+    ],
+    "nixos-system-26.11": [],
+    "opensuse-tumbleweed": [],
+    "ubuntu-26.04": []
+   }
+  },
+  {
+   "program": "mktemp",
+   "known_dependency": "TMPDIR",
+   "doc_reason": "GNU man page has no ENVIRONMENT section (debian/ubuntu get TMPDIR from the info/help text only)",
+   "families_with_card": [
+    "alpine-3.24",
+    "arch",
+    "debian-13",
+    "fedora-45",
+    "gentoo",
+    "macos-27.3",
+    "nixos-system-26.11",
+    "opensuse-tumbleweed",
+    "ubuntu-26.04"
+   ],
+   "families_empty": [
+    "alpine-3.24",
+    "arch",
+    "fedora-45",
+    "gentoo",
+    "macos-27.3",
+    "nixos-system-26.11",
+    "opensuse-tumbleweed"
+   ],
+   "families_with_data": [
+    "debian-13",
+    "ubuntu-26.04"
+   ],
+   "max_env_vars": 1,
+   "max_config_files": 0,
+   "man_sections_env_or_files": {
+    "alpine-3.24": [],
+    "arch": [],
+    "debian-13": [],
+    "fedora-45": [],
+    "gentoo": [],
+    "macos-27.3": [],
+    "nixos-system-26.11": [],
+    "opensuse-tumbleweed": []
+   }
+  },
+  {
+   "program": "crontab",
+   "known_dependency": "VISUAL, EDITOR, SHELL, TZ; /etc/crontab, /var/spool/cron",
+   "doc_reason": "man page documents no ENVIRONMENT section; macOS has FILES only (2 paths)",
+   "families_with_card": [
+    "alpine-3.24",
+    "debian-13",
+    "fedora-45",
+    "macos-27.3",
+    "nixos-system-26.11",
+    "ubuntu-26.04"
+   ],
+   "families_empty": [
+    "alpine-3.24",
+    "debian-13",
+    "fedora-45",
+    "nixos-system-26.11",
+    "ubuntu-26.04"
+   ],
+   "families_with_data": [
+    "macos-27.3"
+   ],
+   "max_env_vars": 0,
+   "max_config_files": 2,
+   "man_sections_env_or_files": {
+    "debian-13": [
+     "FILES"
+    ],
+    "fedora-45": [
+     "FILES"
+    ],
+    "macos-27.3": [
+     "FILES"
+    ],
+    "nixos-system-26.11": [
+     "FILES"
+    ],
+    "ubuntu-26.04": [
+     "FILES"
+    ]
+   }
+  },
+  {
+   "program": "at",
+   "known_dependency": "VISUAL, EDITOR, SHELL, LOGNAME, TZ",
+   "doc_reason": "man page has no ENVIRONMENT section (macOS at has FILES only: 6 paths)",
+   "families_with_card": [
+    "fedora-45",
+    "macos-27.3"
+   ],
+   "families_empty": [
+    "fedora-45"
+   ],
+   "families_with_data": [
+    "macos-27.3"
+   ],
+   "max_env_vars": 0,
+   "max_config_files": 6,
+   "man_sections_env_or_files": {
+    "fedora-45": [
+     "FILES"
+    ],
+    "macos-27.3": [
+     "FILES"
+    ]
+   }
+  },
+  {
+   "program": "perl",
+   "known_dependency": "PERL5LIB, PERL5OPT, PERL5DB, PERLLIB",
+   "doc_reason": "ENVIRONMENT section exists but only says 'See ENVIRONMENT in perlrun' — 0 entries extractable",
+   "families_with_card": [
+    "arch",
+    "debian-13",
+    "gentoo",
+    "macos-27.3",
+    "nixos-system-26.11",
+    "opensuse-tumbleweed",
+    "ubuntu-26.04"
+   ],
+   "families_empty": [
+    "arch",
+    "debian-13",
+    "gentoo",
+    "macos-27.3",
+    "nixos-system-26.11",
+    "opensuse-tumbleweed",
+    "ubuntu-26.04"
+   ],
+   "families_with_data": [],
+   "max_env_vars": 0,
+   "max_config_files": 0,
+   "man_sections_env_or_files": {
+    "arch": [
+     "ENVIRONMENT",
+     "FILES"
+    ],
+    "debian-13": [
+     "ENVIRONMENT",
+     "FILES"
+    ],
+    "gentoo": [
+     "ENVIRONMENT",
+     "FILES"
+    ],
+    "macos-27.3": [
+     "ENVIRONMENT",
+     "FILES"
+    ],
+    "nixos-system-26.11": [
+     "ENVIRONMENT",
+     "FILES"
+    ],
+    "opensuse-tumbleweed": [
+     "ENVIRONMENT",
+     "FILES"
+    ],
+    "ubuntu-26.04": [
+     "ENVIRONMENT",
+     "FILES"
+    ]
+   }
+  },
+  {
+   "program": "ssh",
+   "known_dependency": "15 variables and 29 paths on macOS/debian/gentoo/opensuse (SSH_AUTH_SOCK, ~/.ssh/config, ...)",
+   "doc_reason": "nixos family: no man page in the snapshot (card documents 0; the same program has 15/29 elsewhere)",
+   "families_with_card": [
+    "debian-13",
+    "gentoo",
+    "macos-27.3",
+    "nixos-system-26.11",
+    "opensuse-tumbleweed"
+   ],
+   "families_empty": [
+    "nixos-system-26.11"
+   ],
+   "families_with_data": [
+    "debian-13",
+    "gentoo",
+    "macos-27.3",
+    "opensuse-tumbleweed"
+   ],
+   "max_env_vars": 15,
+   "max_config_files": 29,
+   "man_sections_env_or_files": {
+    "debian-13": [
+     "ENVIRONMENT",
+     "FILES"
+    ],
+    "gentoo": [
+     "ENVIRONMENT",
+     "FILES"
+    ],
+    "macos-27.3": [
+     "ENVIRONMENT",
+     "FILES"
+    ],
+    "opensuse-tumbleweed": [
+     "ENVIRONMENT",
+     "FILES"
+    ]
+   }
+  },
+  {
+   "program": "sudo",
+   "known_dependency": "18-19 variables and /private/etc/sudo.conf on macOS/nixos (EDITOR, SUDO_*, ...)",
+   "doc_reason": "fedora family: no man page in the snapshot (card documents 0; the same program has 18/1 elsewhere)",
+   "families_with_card": [
+    "fedora-45",
+    "macos-27.3",
+    "nixos-system-26.11"
+   ],
+   "families_empty": [
+    "fedora-45"
+   ],
+   "families_with_data": [
+    "macos-27.3",
+    "nixos-system-26.11"
+   ],
+   "max_env_vars": 19,
+   "max_config_files": 1,
+   "man_sections_env_or_files": {
+    "macos-27.3": [
+     "ENVIRONMENT",
+     "FILES"
+    ],
+    "nixos-system-26.11": [
+     "ENVIRONMENT",
+     "FILES"
+    ]
+   }
+  },
+  {
+   "program": "git",
+   "known_dependency": "GIT_DIR, GIT_AUTHOR_NAME, GIT_COMMITTER_*, HOME, XDG_CONFIG_HOME, ~/.gitconfig",
+   "doc_reason": "nixos family: no man page in the snapshot",
+   "families_with_card": [
+    "nixos-system-26.11"
+   ],
+   "families_empty": [
+    "nixos-system-26.11"
+   ],
+   "families_with_data": [],
+   "max_env_vars": 0,
+   "max_config_files": 0,
+   "man_sections_env_or_files": {}
+  },
+  {
+   "program": "defaults",
+   "known_dependency": "~/Library/Preferences/*.plist, /Library/Preferences (NSGlobalDomain)",
+   "doc_reason": "man page has no FILES or ENVIRONMENT section",
+   "families_with_card": [
+    "macos-27.3"
+   ],
+   "families_empty": [
+    "macos-27.3"
+   ],
+   "families_with_data": [],
+   "max_env_vars": 0,
+   "max_config_files": 0,
+   "man_sections_env_or_files": {
+    "macos-27.3": []
+   }
+  },
+  {
+   "program": "scp",
+   "known_dependency": "SSH_AUTH_SOCK, ~/.ssh/config, /etc/ssh/ssh_config (scp runs ssh)",
+   "doc_reason": "man page has no ENVIRONMENT or FILES section (it defers to ssh(1) by reference)",
+   "families_with_card": [
+    "debian-13",
+    "gentoo",
+    "macos-27.3",
+    "nixos-system-26.11",
+    "opensuse-tumbleweed"
+   ],
+   "families_empty": [
+    "debian-13",
+    "gentoo",
+    "macos-27.3",
+    "nixos-system-26.11",
+    "opensuse-tumbleweed"
+   ],
+   "families_with_data": [],
+   "max_env_vars": 0,
+   "max_config_files": 0,
+   "man_sections_env_or_files": {
+    "debian-13": [],
+    "gentoo": [],
+    "macos-27.3": [],
+    "opensuse-tumbleweed": []
+   }
+  }
+ ]
+}

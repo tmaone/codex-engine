@@ -1,0 +1,264 @@
+{
+ "generated_at": "2026-12-25T09:27:03Z",
+ "note": "Q13–Q17 are new in 2-R41 (protocol 23 §2.14/§2.15, protocol 24 config/envvar nodes); Q1–Q12 are the 2-R40 battery over the same store, re-run to show no regression",
+ "new_queries": {
+  "Q13": {
+   "question": "which programs read /etc/paths.d (config path, prefix match)",
+   "answer": [],
+   "summary": "0 cards: ",
+   "latency_ms_median": 30.972,
+   "n": 0
+  },
+  "Q14": {
+   "question": "which programs use the environment variable SSH_AUTH_SOCK",
+   "answer": [
+    "slogin@macos-27.3",
+    "ssh@debian-13",
+    "ssh@gentoo",
+    "ssh@macos-27.3",
+    "ssh@opensuse-tumbleweed",
+    "ssh-add@debian-13",
+    "ssh-add@gentoo",
+    "ssh-add@macos-27.3",
+    "ssh-add@opensuse-tumbleweed",
+    "ssh-agent@debian-13",
+    "ssh-agent@gentoo",
+    "ssh-agent@macos-27.3",
+    "ssh-agent@opensuse-tumbleweed"
+   ],
+   "summary": "13 cards: slogin@macos-27.3, ssh@debian-13, ssh@gentoo, ssh@macos-27.3, ssh@opensuse-tumbleweed, ssh-add@debian-13, ssh-add@gentoo, ssh-add@macos-27.3, ssh-add@opensuse-tumbleweed, ssh-agent@debian-13...",
+   "latency_ms_median": 31.031,
+   "n": 13
+  },
+  "Q15": {
+   "question": "which programs read ~/.ssh/config",
+   "answer": [
+    "slogin@macos-27.3",
+    "ssh@debian-13",
+    "ssh@gentoo",
+    "ssh@macos-27.3",
+    "ssh@opensuse-tumbleweed"
+   ],
+   "summary": "5 cards: slogin@macos-27.3, ssh@debian-13, ssh@gentoo, ssh@macos-27.3, ssh@opensuse-tumbleweed",
+   "latency_ms_median": 30.953,
+   "n": 5
+  },
+  "Q16": {
+   "question": "top environment variables by number of program cards (graph aggregate)",
+   "answer": [
+    {
+     "name": "HOME",
+     "cards": 132,
+     "programs": 42
+    },
+    {
+     "name": "LANG",
+     "cards": 58,
+     "programs": 26
+    },
+    {
+     "name": "PATH",
+     "cards": 53,
+     "programs": 24
+    },
+    {
+     "name": "SHELL",
+     "cards": 53,
+     "programs": 19
+    },
+    {
+     "name": "NO_COLOR",
+     "cards": 50,
+     "programs": 10
+    },
+    {
+     "name": "MANPATH",
+     "cards": 45,
+     "programs": 7
+    },
+    {
+     "name": "POSIXLY_CORRECT",
+     "cards": 44,
+     "programs": 11
+    },
+    {
+     "name": "GROFF_FONT_PATH",
+     "cards": 43,
+     "programs": 9
+    },
+    {
+     "name": "TZ",
+     "cards": 43,
+     "programs": 14
+    },
+    {
+     "name": "LOCK_BLOCK_DEVICE",
+     "cards": 38,
+     "programs": 8
+    },
+    {
+     "name": "TERM",
+     "cards": 38,
+     "programs": 13
+    },
+    {
+     "name": "EDITOR",
+     "cards": 36,
+     "programs": 14
+    },
+    {
+     "name": "COLUMNS",
+     "cards": 35,
+     "programs": 12
+    },
+    {
+     "name": "LC_CTYPE",
+     "cards": 33,
+     "programs": 15
+    },
+    {
+     "name": "USER",
+     "cards": 31,
+     "programs": 13
+    }
+   ],
+   "summary": "HOME(132), LANG(58), PATH(53), SHELL(53), NO_COLOR(50), MANPATH(45), POSIXLY_CORRECT(44), GROFF_FONT_PATH(43), TZ(43), LOCK_BLOCK_DEVICE(38), TERM(38), EDITOR(36), COLUMNS(35), LC_CTYPE(33), USER(31)",
+   "latency_ms_median": 34.447,
+   "n": 15
+  },
+  "Q17": {
+   "question": "top config paths by number of program cards (graph aggregate)",
+   "answer": [
+    {
+     "path": "/proc",
+     "cards": 22,
+     "programs": 5
+    },
+    {
+     "path": "/var/cache/man/index.(bt|db|dir|pag)",
+     "cards": 21,
+     "programs": 3
+    },
+    {
+     "path": "/usr/share/terminfo",
+     "cards": 18,
+     "programs": 7
+    },
+    {
+     "path": "/etc/termcap",
+     "cards": 14,
+     "programs": 3
+    },
+    {
+     "path": "/usr/man/index.(bt|db|dir|pag)",
+     "cards": 14,
+     "programs": 2
+    },
+    {
+     "path": "/usr/share/man/.../whatis",
+     "cards": 14,
+     "programs": 2
+    },
+    {
+     "path": "/usr/share/man/index.(bt|db|dir|pag)",
+     "cards": 14,
+     "programs": 2
+    },
+    {
+     "path": "/var/catman/index.(bt|db|dir|pag)",
+     "cards": 14,
+     "programs": 2
+    },
+    {
+     "path": "/usr/lib/locale/locale-archive",
+     "cards": 13,
+     "programs": 3
+    },
+    {
+     "path": "/usr/share/i18n/locales",
+     "cards": 13,
+     "programs": 3
+    },
+    {
+     "path": "~/.ssh/id_ecdsa",
+     "cards": 13,
+     "programs": 4
+    },
+    {
+     "path": "~/.ssh/id_ecdsa_sk",
+     "cards": 13,
+     "programs": 4
+    },
+    {
+     "path": "~/.ssh/id_ed25519",
+     "cards": 13,
+     "programs": 4
+    },
+    {
+     "path": "~/.ssh/id_ed25519_sk",
+     "cards": 13,
+     "programs": 4
+    },
+    {
+     "path": "~/.ssh/id_rsa",
+     "cards": 13,
+     "programs": 4
+    }
+   ],
+   "summary": "/proc(22), /var/cache/man/index.(bt|db|dir|pag)(21), /usr/share/terminfo(18), /etc/termcap(14), /usr/man/index.(bt|db|dir|pag)(14), /usr/share/man/.../whatis(14), /usr/share/man/index.(bt|db|dir|pag)(14), /var/catman/index.(bt|db|dir|pag)(14), /usr/lib/locale/locale-archive(13), /usr/share/i18n/locales(13), ~/.ssh/id_ecdsa(13), ~/.ssh/id_ecdsa_sk(13), ~/.ssh/id_ed25519(13), ~/.ssh/id_ed25519_sk(13), ~/.ssh/id_rsa(13)",
+   "latency_ms_median": 34.037,
+   "n": 15
+  }
+ },
+ "regression_Q1_Q12_identical": true,
+ "regression": {
+  "Q1": {
+   "identical_to_2_R40": true,
+   "summary": "526 programs: aarch64-redhat-linux-gnu-pkg-config, aarch64-suse-linux-gnu-pkg-config, aarch64-unknown-linux-gnu-gcov, aarch64-unknown-linux-gnu-gcov-16, aarch64-unknown-linux-gnu-ld, aarch64-unknown-linux-gnu-ld.bfd, aarch64-unknown-linux-gnu-objcopy, aarch64-unknown-linux-gnu-pkg-config, aarch64-unknown-linux-gnu-pkgconf, aarch64-unknown-linux-gnu-strip, aclocal, aclocal-1.19..."
+  },
+  "Q2": {
+   "identical_to_2_R40": true,
+   "summary": "alpine-3.24: ERROR behaviour_unavailable_on_host; arch: --zstd; debian-13: --zstd; fedora-45: --zstd; gentoo: --zstd; macos-27.3: --zstd; nixos-system-26.11: --zstd; opensuse-tumbleweed: --zstd; ubuntu-26.04: --zstd"
+  },
+  "Q3": {
+   "identical_to_2_R40": true,
+   "summary": "alpine-3.24: -g; arch: --general-numeric-sort; debian-13: --general-numeric-sort; fedora-45: --general-numeric-sort; gentoo: --general-numeric-sort; macos-27.3: --general-numeric-sort; nixos-system-26.11: --general-numeric-sort; opensuse-tumbleweed: --general-numeric-sort; ubuntu-26.04: --general-numeric-sort"
+  },
+  "Q4": {
+   "identical_to_2_R40": true,
+   "summary": "alpine-3.24: -o out.txt; arch: --output=out.txt; debian-13: --output=out.txt; fedora-45: --output=out.txt; gentoo: --output=out.txt; macos-27.3: --output=out.txt; nixos-system-26.11: --output=out.txt; opensuse-tumbleweed: --output=out.txt; ubuntu-26.04: --output out.txt"
+  },
+  "Q5": {
+   "identical_to_2_R40": true,
+   "summary": "30 operations; batch-size=8/4; buffer-size=8/4; check=8/4; compress-program=8/4; debug-output=8/4; dictionary-order=9/4; field-separator=9/4; files0-from=8/4 ..."
+  },
+  "Q6": {
+   "identical_to_2_R40": true,
+   "summary": "comm(1)(resolved), join(1)(resolved), uniq(1)(resolved)"
+  },
+  "Q7": {
+   "identical_to_2_R40": true,
+   "summary": "shuf(1)(resolved), uniq(1)(resolved)"
+  },
+  "Q8": {
+   "identical_to_2_R40": true,
+   "summary": "454 program cards: aarch64-unknown-linux-gnu-gcov-tool@gentoo, aarch64-unknown-linux-gnu-ld@gentoo, aarch64-unknown-linux-gnu-ld.bfd@gentoo, aclocal@gentoo, aclocal-1.19@gentoo, ar@arch, asn1Coding@arch, asn1Coding@gentoo..."
+  },
+  "Q9": {
+   "identical_to_2_R40": true,
+   "summary": "91 options; e.g. absolute-paths(nullary), acls(nullary), append(nullary), auto-compress(nullary), block-size(one), bzip(nullary)"
+  },
+  "Q10": {
+   "identical_to_2_R40": true,
+   "summary": "stable-sort: alpine-3.24=ERROR:behaviour_unavailable_on_host, arch=ERROR:behaviour_unavailable_on_host, debian-13=ERROR:behaviour_unavailable_on_host, fedora-45=ERROR:behaviour_unavailable_on_host, gentoo=ERROR:behaviour_unavailable_on_host, macos-27.3=ERROR:behaviour_unavailable_on_host, nixos-system-26.11=ERROR:behaviour_unavailable_on_host, opensuse-tumbleweed=ERROR:behaviour_unavailable_on_hos"
+  },
+  "Q11": {
+   "identical_to_2_R40": true,
+   "summary": "alpine-3.24: ERROR behaviour_unavailable_on_host; arch: --perl-regexp; debian-13: --perl-regexp; fedora-45: --perl-regexp; gentoo: --perl-regexp; macos-27.3: ERROR behaviour_unavailable_on_host; nixos-system-26.11: --perl-regexp; opensuse-tumbleweed: --perl-regexp; ubuntu-26.04: --perl-regexp"
+  },
+  "Q12": {
+   "identical_to_2_R40": true,
+   "summary": "alpine-3.24: -c; arch: --check=quiet; debian-13: --check=quiet; fedora-45: --check=quiet; gentoo: --check=quiet; macos-27.3: --check=quiet; nixos-system-26.11: --check=quiet; opensuse-tumbleweed: ERROR behaviour_unavailable_on_host; ubuntu-26.04: --check[=quiet]"
+  }
+ }
+}

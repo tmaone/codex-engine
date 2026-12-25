@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://codex-engine.local/schemas/program-card.schema.json",
-  "title": "ProgramCard v1",
-  "description": "Merged view of one program's ProgramCard (protocol 23, v1.0). Every field is a record envelope {value, provenance}; schema is additive: unknown keys are allowed everywhere, extensible sub-objects carry extensible: true.",
+  "title": "ProgramCard v1.1",
+  "description": "Merged view of one program's ProgramCard (protocol 23, v1.1). Every field is a record envelope {value, provenance}; schema is additive: unknown keys are allowed everywhere, extensible sub-objects carry extensible: true. v1.1 adds the operational surface: config_files[] and env_vars[] (2-R41); it is additive over v1.0 (schema_version enum accepts 1.0 and 1.1).",
   "type": "object",
   "required": [
     "schema_version",
@@ -20,7 +20,10 @@
     "coverage"
   ],
   "properties": {
-    "schema_version": { "const": "1.0" },
+    "schema_version": {
+      "enum": ["1.0", "1.1"],
+      "description": "1.0 = the twelve fields of protocol 23; 1.1 = additive: config_files[] and env_vars[] (2-R41). Both validate against this file (additive change, protocol 23 §3.1)."
+    },
     "card_id": { "type": "string" },
     "program": { "$ref": "#/$defs/programField" },
     "synopsis": { "$ref": "#/$defs/synopsisField" },
@@ -34,6 +37,8 @@
     "outcome": { "$ref": "#/$defs/outcomeField" },
     "references": { "$ref": "#/$defs/referencesField" },
     "coverage": { "$ref": "#/$defs/coverageField" },
+    "config_files": { "$ref": "#/$defs/configFilesField" },
+    "env_vars": { "$ref": "#/$defs/envVarsField" },
     "disagreements": {
       "type": "array",
       "items": { "$ref": "#/$defs/disagreement" },
@@ -96,7 +101,7 @@
         "sources": { "type": "array", "items": { "$ref": "#/$defs/source" } },
         "model": { "type": ["string", "null"] },
         "prompt_id": { "type": ["string", "null"] },
-        "schema_version": { "const": "1.0" },
+        "schema_version": { "enum": ["1.0", "1.1"] },
         "confidence": { "enum": ["high", "medium", "low"] },
         "review": {
           "type": "object",
@@ -383,6 +388,70 @@
       },
       "additionalProperties": true
     },
+    "configFile": {
+      "type": "object",
+      "description": "One configuration file or directory the program reads or expects (protocol 23 §2.14).",
+      "required": ["path", "kind", "role", "format", "description", "access", "provenance", "confidence"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1, "description": "Absolute path or template: /etc/paths, ~/.ssh/config, /etc/paths.d/*, ~/.ssh/." },
+        "kind": { "enum": ["file", "dir", "glob"], "description": "file, directory, or a glob/template pattern." },
+        "role": {
+          "enum": ["config", "state", "cache", "data", "runtime", "other"],
+          "description": "config (user/system configuration), state (persistent program state, spools, logs), cache, data (shipped read-only data), runtime (device, proc, run, temp, socket), other."
+        },
+        "format": {
+          "type": ["string", "null"],
+          "description": "ini | json | yaml | toml | xml | conf | plain | ssh_config | sshd_config | sudoers | fstab | crontab | exports | … | null when unknown. Extensible; null is an honest unknown."
+        },
+        "description": {
+          "type": ["string", "null"],
+          "description": "1–3 sentences: what the file holds and what the program does with it. Null when the document gives no prose (field_provenance.description is then method pending)."
+        },
+        "access": { "enum": ["read", "write", "read-write"], "default": "read", "description": "read (default) | write | read-write: what the program does with it according to the document." },
+        "evidence": { "type": "string", "description": "Which extraction stage produced the item: man-files | inline-man | other." },
+        "field_provenance": {
+          "type": "object",
+          "description": "Per-subfield provenance overrides (path, kind, role, format, description, access).",
+          "additionalProperties": { "$ref": "#/$defs/provenance" }
+        },
+        "provenance": { "$ref": "#/$defs/provenance" },
+        "confidence": { "enum": ["high", "medium", "low"] }
+      },
+      "additionalProperties": true
+    },
+    "envVar": {
+      "type": "object",
+      "description": "One environment variable the program honours (protocol 23 §2.15).",
+      "required": ["name", "description", "kind", "default", "values", "required", "related_option", "provenance", "confidence"],
+      "properties": {
+        "name": { "type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]{1,}$", "description": "Variable name as documented: upper-case by convention; lower-case names are accepted only for the http_proxy family (protocol 23 §2.15)." },
+        "description": {
+          "type": ["string", "null"],
+          "description": "1–3 sentences: meaning and effect. Null when the document gives no prose (field_provenance.description is then method pending)."
+        },
+        "kind": {
+          "enum": ["path", "string", "bool", "number", "enum", "list", "other"],
+          "description": "Value kind inferred from the description words (path if it says path/file/dir; bool if set to 1/true/enable; number; enum from 'one of'; list from 'colon-separated list')."
+        },
+        "default": { "type": ["string", "null"], "description": "Default value as stated ('defaults to X', 'default: X', 'if unset …'), else null." },
+        "values": {
+          "type": ["array", "null"],
+          "items": { "type": "string" },
+          "description": "Enum values when the description says 'one of …'; else null."
+        },
+        "required": { "type": ["boolean", "null"], "description": "True when the document says the variable must be set; null when not stated." },
+        "related_option": { "type": ["string", "null"], "description": "Optional: options[].label of the option linked to this variable (when the document names it, e.g. TMPDIR ↔ temp-directory)." },
+        "evidence": { "type": "string", "description": "Which extraction stage produced the item: man-environment | help-environment | inline-man | inline-help." },
+        "field_provenance": {
+          "type": "object",
+          "description": "Per-subfield provenance overrides (name, description, kind, default, values).",
+          "additionalProperties": { "$ref": "#/$defs/provenance" }
+        },
+        "provenance": { "$ref": "#/$defs/provenance" },
+        "confidence": { "enum": ["high", "medium", "low"] }
+      },
+      "additionalProperties": true
+    },
     "programField": {
       "allOf": [
         { "$ref": "#/$defs/field" },
@@ -453,6 +522,18 @@
       "allOf": [
         { "$ref": "#/$defs/field" },
         { "properties": { "value": { "$ref": "#/$defs/coverageValue" } } }
+      ]
+    },
+    "configFilesField": {
+      "allOf": [
+        { "$ref": "#/$defs/field" },
+        { "properties": { "value": { "type": "array", "items": { "$ref": "#/$defs/configFile" } } } }
+      ]
+    },
+    "envVarsField": {
+      "allOf": [
+        { "$ref": "#/$defs/field" },
+        { "properties": { "value": { "type": "array", "items": { "$ref": "#/$defs/envVar" } } } }
       ]
     }
   }
