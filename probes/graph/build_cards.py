@@ -31,11 +31,17 @@ PARSER_VERSIONS = {"roff": "roff-mdoc-v1", "help": "help-table-v1", "completions
 
 
 def snapshot_dirs(programs_root=PROGRAMS_ROOT):
+    """Snapshot directories under data/programs, plus the container-extension snapshots
+    (the Alpine busybox snapshot lives in data/container-extension/, 2-12)."""
     out = {}
-    for d in sorted(os.listdir(programs_root)):
-        p = os.path.join(programs_root, d)
-        if os.path.isdir(p) and "-arm64-" in d:
-            out[d.split("-arm64-")[0]] = d
+    roots = [programs_root, os.path.join(REPO, "data", "container-extension")]
+    for root in roots:
+        if not os.path.isdir(root):
+            continue
+        for d in sorted(os.listdir(root)):
+            p = os.path.join(root, d)
+            if os.path.isdir(p) and "-arm64-" in d and d.split("-arm64-")[0] not in out:
+                out[d.split("-arm64-")[0]] = (root, d)
     return out
 
 
@@ -58,12 +64,13 @@ def main():
         cands = [d for k, d in snaps.items() if k.startswith(f)]
         if not cands:
             raise SystemExit(f"no snapshot for family {f}")
-        chosen.append(cands[0])
+        chosen.append(cands[0][1])
+    roots = {d: r for r, d in snaps.values()}
     if args.names:
         names = [n.strip() for n in args.names.split(",") if n.strip()]
-        names = [n for n in names if all(os.path.isdir(os.path.join(PROGRAMS_ROOT, s, "programs", n)) for s in chosen)]
+        names = [n for n in names if all(os.path.isdir(os.path.join(roots[s], s, "programs", n)) for s in chosen)]
     else:
-        sets = [program_names(os.path.join(PROGRAMS_ROOT, s)) for s in chosen]
+        sets = [program_names(os.path.join(roots[s], s)) for s in chosen]
         names = sorted(set.intersection(*sets))
     if args.limit:
         names = names[:args.limit]
@@ -73,7 +80,7 @@ def main():
     card_count = 0
     per_family = {}
     for snap in chosen:
-        snap_dir = os.path.join(PROGRAMS_ROOT, snap)
+        snap_dir = os.path.join(roots[snap], snap)
         fam = snap.split("-")[0]
         syn = cardbuild.Syn(snap_dir)
         os.makedirs(os.path.join(args.out, snap), exist_ok=True)

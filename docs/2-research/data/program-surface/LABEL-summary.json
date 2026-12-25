@@ -1,0 +1,1430 @@
+{
+ "generated_by": "probes/graph/validate_label_map.py",
+ "map": {
+  "schema": "short-label-map-v1",
+  "version": "1.0",
+  "counts": {
+   "programs": 112,
+   "program_letter_entries": 943,
+   "description_derived_entries": 415,
+   "global_entries": 1,
+   "conflicts_resolved": 27,
+   "letters": 56,
+   "collision_letters": 52,
+   "description_skipped": 143
+  },
+  "entries_by_evidence": {
+   "same-program-consensus": 266,
+   "description-derived": 415,
+   "man-help-pairing": 661,
+   "completion-spec": 16
+  },
+  "entries_by_confidence": {
+   "medium": 289,
+   "low": 415,
+   "high": 654
+  },
+  "global": {
+   "9": "best"
+  },
+  "f2_conflicts_resolved": [
+   {
+    "program": "date",
+    "host": "alpine-3.24",
+    "short_label": "short-u",
+    "forms": [
+     "-u"
+    ],
+    "candidates": {
+     "utc": 1,
+     "universal": 1
+    },
+    "resolved": "utc",
+    "evidence": "man-help-pairing",
+    "rule": "man-first-long",
+    "note": ""
+   },
+   {
+    "program": "date",
+    "host": "macos-27.3",
+    "short_label": "short-u",
+    "forms": [
+     "-u"
+    ],
+    "candidates": {
+     "utc": 1,
+     "universal": 1
+    },
+    "resolved": "utc",
+    "evidence": "man-help-pairing",
+    "rule": "man-first-long",
+    "note": ""
+   },
+   {
+    "program": "cmp",
+    "host": "alpine-3.24",
+    "short_label": "short-s",
+    "forms": [
+     "-s"
+    ],
+    "candidates": {
+     "quiet": 2,
+     "silent": 1
+    },
+    "resolved": "quiet",
+    "evidence": "man-help-pairing",
+    "rule": "man-first-long",
+    "note": ""
+   },
+   {
+    "program": "cp",
+    "host": "alpine-3.24",
+    "short_label": "short-l-2",
+    "forms": [
+     "-l",
+     "-s"
+    ],
+    "candidates": {
+     "link": 2,
+     "symbolic-link": 2
+    },
+    "resolved": {
+     "-l": "link",
+     "-s": "symbolic-link"
+    },
+    "rule": "split-forms",
+    "note": "the busybox record bundles -l and -s; the map resolves each letter (cp -l -> link from GNU --link, cp -s -> symbolic-link from --symbolic-link)"
+   },
+   {
+    "program": "head",
+    "host": "alpine-3.24",
+    "short_label": "short-c",
+    "forms": [
+     "-c"
+    ],
+    "candidates": {
+     "bytes": 3,
+     "lines": 1
+    },
+    "resolved": "bytes",
+    "rule": "man-first-long",
+    "note": "the macOS 'lines' candidate came from a record that merged -c via the synopsis [-n count | -c bytes]; the man header '-c bytes, --bytes=bytes' and alpine's help 'Print first N bytes' both say bytes"
+   },
+   {
+    "program": "grep",
+    "host": "alpine-3.24",
+    "short_label": "short-r-2",
+    "forms": [
+     "-R"
+    ],
+    "candidates": {
+     "dereference-recursive": 2,
+     "recursive": 1
+    },
+    "resolved": "dereference-recursive",
+    "evidence": "man-help-pairing",
+    "rule": "man-first-long",
+    "note": ""
+   },
+   {
+    "program": "tar",
+    "host": "alpine-3.24",
+    "short_label": "short-c",
+    "forms": [
+     "-C"
+    ],
+    "candidates": {
+     "directory": 2,
+     "cd": 1
+    },
+    "resolved": "directory",
+    "evidence": "man-help-pairing",
+    "rule": "man-first-long",
+    "note": ""
+   },
+   {
+    "program": "tar",
+    "host": "alpine-3.24",
+    "short_label": "short-m",
+    "forms": [
+     "-m"
+    ],
+    "candidates": {
+     "touch": 2,
+     "modification-time": 1
+    },
+    "resolved": "touch",
+    "evidence": "man-help-pairing",
+    "rule": "man-first-long",
+    "note": ""
+   },
+   {
+    "program": "tar",
+    "host": "alpine-3.24",
+    "short_label": "short-z-2",
+    "forms": [
+     "-z"
+    ],
+    "candidates": {
+     "gzip": 2,
+     "gunzip": 1
+    },
+    "resolved": "gzip",
+    "evidence": "man-help-pairing",
+    "rule": "man-first-long",
+    "note": ""
+   },
+   {
+    "program": "tar",
+    "host": "alpine-3.24",
+    "short_label": "short-j",
+    "forms": [
+     "-J"
+    ],
+    "candidates": {
+     "xz": 3,
+     "gunzip": 1
+    },
+    "resolved": "xz",
+    "evidence": "man-help-pairing",
+    "rule": "unanimous",
+    "note": ""
+   },
+   {
+    "program": "tar",
+    "host": "alpine-3.24",
+    "short_label": "short-j-2",
+    "forms": [
+     "-j"
+    ],
+    "candidates": {
+     "bzip2": 2,
+     "bzip": 1,
+     "gunzip": 1
+    },
+    "resolved": "bzip2",
+    "evidence": "man-help-pairing",
+    "rule": "man-first-long",
+    "note": ""
+   },
+   {
+    "program": "seq",
+    "host": "alpine-3.24",
+    "short_label": "short-w",
+    "forms": [
+     "-w"
+    ],
+    "candidates": {
+     "equal-width": 2,
+     "fixed-width": 1
+    },
+    "resolved": "equal-width",
+    "evidence": "man-help-pairing",
+    "rule": "man-first-long",
+    "note": ""
+   }
+  ],
+  "conflict_letters": [
+   {
+    "program": "base64",
+    "letter": "i",
+    "chosen": "ignore-garbage",
+    "rule": "man-first-long",
+    "candidates": {
+     "ignore-garbage": [
+      "fedora",
+      "ubuntu"
+     ],
+     "input": [
+      "macos"
+     ]
+    }
+   },
+   {
+    "program": "cmp",
+    "letter": "s",
+    "chosen": "quiet",
+    "rule": "man-first-long",
+    "candidates": {
+     "quiet": [
+      "fedora",
+      "ubuntu"
+     ],
+     "silent": [
+      "macos"
+     ]
+    }
+   },
+   {
+    "program": "date",
+    "letter": "u",
+    "chosen": "utc",
+    "rule": "man-first-long",
+    "candidates": {
+     "utc": [
+      "fedora"
+     ],
+     "universal": [
+      "ubuntu"
+     ]
+    }
+   },
+   {
+    "program": "egrep",
+    "letter": "R",
+    "chosen": "dereference-recursive",
+    "rule": "man-first-long",
+    "candidates": {
+     "dereference-recursive": [
+      "fedora",
+      "ubuntu"
+     ],
+     "recursive": [
+      "macos"
+     ]
+    }
+   },
+   {
+    "program": "egrep",
+    "letter": "Z",
+    "chosen": "zero-terminated",
+    "rule": "man-first-long",
+    "candidates": {
+     "zero-terminated": [
+      "fedora",
+      "ubuntu"
+     ],
+     "decompress": [
+      "macos"
+     ]
+    }
+   },
+   {
+    "program": "fgrep",
+    "letter": "R",
+    "chosen": "dereference-recursive",
+    "rule": "man-first-long",
+    "candidates": {
+     "dereference-recursive": [
+      "fedora",
+      "ubuntu"
+     ],
+     "recursive": [
+      "macos"
+     ]
+    }
+   },
+   {
+    "program": "fgrep",
+    "letter": "Z",
+    "chosen": "zero-terminated",
+    "rule": "man-first-long",
+    "candidates": {
+     "zero-terminated": [
+      "fedora",
+      "ubuntu"
+     ],
+     "decompress": [
+      "macos"
+     ]
+    }
+   },
+   {
+    "program": "grep",
+    "letter": "R",
+    "chosen": "dereference-recursive",
+    "rule": "man-first-long",
+    "candidates": {
+     "dereference-recursive": [
+      "fedora",
+      "ubuntu"
+     ],
+     "recursive": [
+      "macos"
+     ]
+    }
+   },
+   {
+    "program": "grep",
+    "letter": "Z",
+    "chosen": "zero-terminated",
+    "rule": "man-first-long",
+    "candidates": {
+     "zero-terminated": [
+      "fedora",
+      "ubuntu"
+     ],
+     "decompress": [
+      "macos"
+     ]
+    }
+   },
+   {
+    "program": "md5sum",
+    "letter": "t",
+    "chosen": "text",
+    "rule": "man-first-long",
+    "candidates": {
+     "text": [
+      "fedora",
+      "ubuntu"
+     ],
+     "time-trial": [
+      "macos"
+     ]
+    }
+   },
+   {
+    "program": "seq",
+    "letter": "w",
+    "chosen": "equal-width",
+    "rule": "man-first-long",
+    "candidates": {
+     "equal-width": [
+      "fedora",
+      "ubuntu"
+     ],
+     "fixed-width": [
+      "macos"
+     ]
+    }
+   },
+   {
+    "program": "sha1sum",
+    "letter": "t",
+    "chosen": "text",
+    "rule": "man-first-long",
+    "candidates": {
+     "text": [
+      "fedora",
+      "ubuntu"
+     ],
+     "time-trial": [
+      "macos"
+     ]
+    }
+   },
+   {
+    "program": "sha256sum",
+    "letter": "t",
+    "chosen": "text",
+    "rule": "man-first-long",
+    "candidates": {
+     "text": [
+      "fedora",
+      "ubuntu"
+     ],
+     "time-trial": [
+      "macos"
+     ]
+    }
+   },
+   {
+    "program": "sha512sum",
+    "letter": "t",
+    "chosen": "text",
+    "rule": "man-first-long",
+    "candidates": {
+     "text": [
+      "fedora",
+      "ubuntu"
+     ],
+     "time-trial": [
+      "macos"
+     ]
+    }
+   },
+   {
+    "program": "sort",
+    "letter": "C",
+    "chosen": "check",
+    "rule": "man-first-long",
+    "candidates": {
+     "check": [
+      "fedora"
+     ],
+     "check-silent": [
+      "ubuntu"
+     ]
+    }
+   },
+   {
+    "program": "tar",
+    "letter": "B",
+    "chosen": "read-full-records",
+    "rule": "man-first-long",
+    "candidates": {
+     "read-full-records": [
+      "fedora",
+      "ubuntu"
+     ],
+     "read-full-blocks": [
+      "macos"
+     ]
+    }
+   },
+   {
+    "program": "tar",
+    "letter": "C",
+    "chosen": "directory",
+    "rule": "man-first-long",
+    "candidates": {
+     "directory": [
+      "fedora",
+      "ubuntu"
+     ],
+     "cd": [
+      "macos"
+     ]
+    }
+   },
+   {
+    "program": "tar",
+    "letter": "L",
+    "chosen": "tape-length",
+    "rule": "man-first-long",
+    "candidates": {
+     "tape-length": [
+      "fedora",
+      "ubuntu"
+     ],
+     "dereference-2": [
+      "macos"
+     ]
+    }
+   },
+   {
+    "program": "tar",
+    "letter": "P",
+    "chosen": "absolute-names",
+    "rule": "man-first-long",
+    "candidates": {
+     "absolute-names": [
+      "fedora",
+      "ubuntu"
+     ],
+     "absolute-paths": [
+      "macos"
+     ]
+    }
+   },
+   {
+    "program": "tar",
+    "letter": "U",
+    "chosen": "unlink-first",
+    "rule": "man-first-long",
+    "candidates": {
+     "unlink-first": [
+      "fedora",
+      "ubuntu"
+     ],
+     "unlink": [
+      "macos"
+     ]
+    }
+   },
+   {
+    "program": "tar",
+    "letter": "b",
+    "chosen": "blocking-factor",
+    "rule": "man-first-long",
+    "candidates": {
+     "blocking-factor": [
+      "fedora",
+      "ubuntu"
+     ],
+     "block-size": [
+      "macos"
+     ]
+    }
+   },
+   {
+    "program": "tar",
+    "letter": "j",
+    "chosen": "bzip2",
+    "rule": "man-first-long",
+    "candidates": {
+     "bzip2": [
+      "fedora",
+      "ubuntu"
+     ],
+     "bzip": [
+      "macos"
+     ]
+    }
+   },
+   {
+    "program": "tar",
+    "letter": "m",
+    "chosen": "touch",
+    "rule": "man-first-long",
+    "candidates": {
+     "touch": [
+      "fedora",
+      "ubuntu"
+     ],
+     "modification-time": [
+      "macos"
+     ]
+    }
+   },
+   {
+    "program": "tar",
+    "letter": "n",
+    "chosen": "seek",
+    "rule": "man-first-long",
+    "candidates": {
+     "seek": [
+      "fedora",
+      "ubuntu"
+     ],
+     "norecurse": [
+      "macos"
+     ]
+    }
+   },
+   {
+    "program": "tar",
+    "letter": "p",
+    "chosen": "preserve-permissions",
+    "rule": "man-first-long",
+    "candidates": {
+     "preserve-permissions": [
+      "fedora",
+      "ubuntu"
+     ],
+     "insecure": [
+      "macos"
+     ]
+    }
+   },
+   {
+    "program": "tar",
+    "letter": "w",
+    "chosen": "interactive",
+    "rule": "man-first-long",
+    "candidates": {
+     "interactive": [
+      "fedora",
+      "ubuntu"
+     ],
+     "confirmation": [
+      "macos"
+     ]
+    }
+   },
+   {
+    "program": "tar",
+    "letter": "z",
+    "chosen": "gzip",
+    "rule": "man-first-long",
+    "candidates": {
+     "gzip": [
+      "fedora",
+      "ubuntu"
+     ],
+     "gunzip": [
+      "macos"
+     ]
+    }
+   }
+  ],
+  "collision_letters": [
+   "0",
+   "7",
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F",
+   "G",
+   "H",
+   "I",
+   "J",
+   "K",
+   "L",
+   "M",
+   "N",
+   "O",
+   "P",
+   "Q",
+   "R",
+   "S",
+   "T",
+   "U",
+   "V",
+   "W",
+   "X",
+   "Z",
+   "a",
+   "b",
+   "c",
+   "d",
+   "e",
+   "f",
+   "g",
+   "h",
+   "i",
+   "j",
+   "k",
+   "l",
+   "m",
+   "n",
+   "o",
+   "p",
+   "q",
+   "r",
+   "s",
+   "t",
+   "u",
+   "v",
+   "w",
+   "x",
+   "z"
+  ],
+  "collision_examples": {
+   "c": {
+    "chgrp": "changes",
+    "chmod": "changes",
+    "chown": "changes",
+    "cksum": "check",
+    "cut": "characters",
+    "diff": "context",
+    "dmesg": "read-clear",
+    "du": "total",
+    "egrep": "count",
+    "fgrep": "count",
+    "fold": "characters",
+    "grep": "count",
+    "gunzip": "stdout",
+    "gzip": "stdout",
+    "head": "bytes",
+    "hexdump": "one-byte-char",
+    "ipcs": "creator",
+    "man": "catman",
+    "md5sum": "check",
+    "more": "print-over",
+    "nologin": "command",
+    "sed": "copy",
+    "sha1sum": "check",
+    "sha256sum": "check",
+    "sha512sum": "check",
+    "sort": "check",
+    "stat": "format",
+    "tail": "bytes",
+    "tar": "create",
+    "touch": "no-create",
+    "tr": "complement",
+    "truncate": "no-create",
+    "uniq": "count",
+    "wc": "bytes",
+    "zcat": "stdout"
+   },
+   "a": {
+    "basename": "multiple",
+    "cksum": "algorithm",
+    "cp": "archive",
+    "cpio": "reset-access-time",
+    "df": "all",
+    "diff": "text",
+    "du": "all",
+    "egrep": "text",
+    "env": "argv0",
+    "fgrep": "text",
+    "getopt": "alternative",
+    "grep": "text",
+    "gzip": "ascii",
+    "id": "ignore",
+    "ipcrm": "all",
+    "ipcs": "all",
+    "ls": "all",
+    "man": "all",
+    "split": "suffix-length",
+    "stty": "all",
+    "tar": "auto-compress",
+    "tee": "append",
+    "time": "append",
+    "uname": "all",
+    "unexpand": "all",
+    "which": "all",
+    "who": "all",
+    "xargs": "arg-file"
+   },
+   "r": {
+    "cpio": "rename",
+    "date": "reference",
+    "diff": "recursive",
+    "dmesg": "raw",
+    "egrep": "recursive",
+    "fgrep": "recursive",
+    "grep": "recursive",
+    "gunzip": "recursive",
+    "gzip": "recursive",
+    "id": "real",
+    "ln": "relative",
+    "ls": "reverse-order",
+    "rm": "recursive",
+    "sort": "reverse-order",
+    "tar": "append",
+    "touch": "reference",
+    "truncate": "reference",
+    "uname": "kernel-release",
+    "who": "runlevel",
+    "xargs": "no-run-if-empty",
+    "zcat": "recursive"
+   },
+   "v": {
+    "cat": "show-nonprinting",
+    "chgrp": "verbose",
+    "chmod": "verbose",
+    "chown": "verbose",
+    "cmp": "print-version",
+    "cp": "verbose",
+    "cpio": "verbose",
+    "diff": "print-version",
+    "du": "verbose",
+    "egrep": "invert-match",
+    "env": "debug-output",
+    "fgrep": "invert-match",
+    "grep": "invert-match",
+    "gunzip": "verbose",
+    "gzip": "verbose",
+    "head": "verbose",
+    "hexdump": "no-squeezing",
+    "install": "verbose",
+    "ipcrm": "verbose",
+    "ln": "verbose",
+    "mkdir": "verbose",
+    "mv": "verbose",
+    "nl": "starting-line-number",
+    "od": "output-duplicates",
+    "readlink": "verbose",
+    "rm": "verbose",
+    "rmdir": "verbose",
+    "tail": "verbose",
+    "tar": "verbose",
+    "time": "verbose",
+    "timeout": "verbose",
+    "uname": "kernel-version",
+    "zcat": "verbose"
+   },
+   "s": {
+    "basename": "suffix",
+    "cat": "squeeze-blank",
+    "cmp": "quiet",
+    "cp": "symbolic-link",
+    "cpio": "swap-bytes",
+    "cut": "only-delimited",
+    "date": "set",
+    "diff": "report-identical-files",
+    "dmesg": "buffer-size",
+    "du": "summarize",
+    "egrep": "no-messages",
+    "fgrep": "no-messages",
+    "fold": "spaces",
+    "getopt": "shell",
+    "grep": "no-messages",
+    "hexdump": "skip",
+    "iconv": "silent",
+    "install": "strip",
+    "ipcrm": "semaphore-id",
+    "ipcs": "semaphores",
+    "ln": "symbolic",
+    "logger": "stderr",
+    "ls": "size",
+    "md5sum": "string",
+    "more": "squeeze",
+    "nl": "number-separator",
+    "paste": "serial",
+    "readlink": "silent",
+    "realpath": "strip",
+    "sed": "separate",
+    "seq": "separator",
+    "sha1sum": "string",
+    "sha256sum": "string",
+    "sha512sum": "string",
+    "sort": "stable",
+    "sum": "sysv",
+    "tail": "sleep-interval",
+    "tar": "preserve-order",
+    "timeout": "signal",
+    "tr": "squeeze-repeats",
+    "truncate": "size",
+    "tty": "silent",
+    "uname": "kernel-name",
+    "uniq": "skip-chars",
+    "who": "short",
+    "xargs": "max-chars"
+   },
+   "n": {
+    "cat": "number",
+    "cmp": "bytes",
+    "cp": "no-clobber",
+    "cpio": "numeric-uid-gid",
+    "cut": "no-partial",
+    "diff": "rcs",
+    "egrep": "line-number",
+    "fgrep": "line-number",
+    "getopt": "name",
+    "grep": "line-number",
+    "gunzip": "no-name",
+    "gzip": "no-name",
+    "head": "lines",
+    "hexdump": "length",
+    "id": "name",
+    "ln": "no-dereference",
+    "logger": "server",
+    "ls": "numeric-uid-gid",
+    "more": "lines",
+    "mv": "no-clobber",
+    "nice": "adjustment",
+    "nl": "number-format",
+    "readlink": "no-newline",
+    "sort": "numeric-sort",
+    "split": "number",
+    "tail": "lines",
+    "tar": "seek",
+    "uname": "nodename",
+    "xargs": "max-args",
+    "zcat": "no-name"
+   },
+   "f": {
+    "chgrp": "silent",
+    "chmod": "silent",
+    "chown": "silent",
+    "cp": "force",
+    "cpio": "nonmatching",
+    "cut": "fields",
+    "date": "file",
+    "dmesg": "facility",
+    "egrep": "file",
+    "env": "file",
+    "fgrep": "file",
+    "grep": "file",
+    "gunzip": "force",
+    "gzip": "force",
+    "hexdump": "format-file",
+    "iconv": "from-code",
+    "ln": "force",
+    "logger": "file",
+    "man": "whatis",
+    "more": "logical",
+    "mv": "force",
+    "nl": "footer-numbering",
+    "readlink": "canonicalize",
+    "rm": "force",
+    "seq": "format",
+    "sort": "ignore-case",
+    "stat": "file-system",
+    "sync": "file-system",
+    "tail": "follow",
+    "tar": "file",
+    "time": "format",
+    "timeout": "foreground",
+    "unexpand": "first-only",
+    "uniq": "skip-fields",
+    "zcat": "force"
+   },
+   "l": {
+    "cksum": "length",
+    "cmp": "verbose",
+    "cp": "link",
+    "cpio": "link",
+    "df": "local",
+    "diff": "paginate",
+    "dmesg": "level",
+    "du": "count-links",
+    "egrep": "files-with-matches",
+    "fgrep": "files-with-matches",
+    "getopt": "longoptions",
+    "grep": "files-with-matches",
+    "gunzip": "list",
+    "gzip": "list",
+    "iconv": "list",
+    "ipcs": "limits",
+    "kill": "list",
+    "ls": "long",
+    "man": "local-file",
+    "more": "no-pause",
+    "nl": "join-blank-lines",
+    "split": "lines",
+    "tar": "check-links",
+    "wc": "lines",
+    "who": "login",
+    "xargs": "max-lines-2",
+    "zcat": "list"
+   },
+   "d": {
+    "base64": "decode",
+    "cpio": "make-directories",
+    "cut": "delimiter",
+    "date": "date",
+    "diff": "minimal",
+    "dmesg": "show-delta",
+    "du": "max-depth",
+    "egrep": "directories",
+    "fgrep": "directories",
+    "grep": "directories",
+    "gunzip": "decompress",
+    "gzip": "decompress",
+    "hexdump": "two-bytes-decimal",
+    "install": "directory",
+    "ln": "directory",
+    "logger": "udp",
+    "ls": "directory",
+    "man": "debug-output",
+    "mktemp": "directory",
+    "more": "silent",
+    "nl": "section-delimiter",
+    "paste": "delimiters",
+    "rm": "dir",
+    "sort": "dictionary-order",
+    "sync": "data",
+    "tar": "diff",
+    "touch": "date",
+    "tr": "delete",
+    "uniq": "repeated",
+    "who": "dead",
+    "xargs": "delimiter",
+    "zcat": "decompress"
+   }
+  }
+ },
+ "graph": {
+  "before": {
+   "options": 4900,
+   "placeholders": 1630,
+   "resolved_pairs_real": 3007,
+   "resolved_pairs_placeholder": 1061,
+   "resolved_pairs_total": 4068,
+   "operations_real": 1316,
+   "operations_placeholder": 442,
+   "operations_total": 1758
+  },
+  "after": {
+   "placeholders": 968,
+   "n_operations": 1594,
+   "operations_real": 1344,
+   "operations_placeholder": 250,
+   "resolved_pairs_real": 3679,
+   "resolved_pairs_placeholder": 666,
+   "resolved_pairs_total": 4345,
+   "gaps_real": 1697,
+   "gaps_placeholder": 334,
+   "gaps_total": 2031,
+   "option_label_basis": {
+    "form": 2496,
+    "override": 774,
+    "short-label-map:completion-spec": 10,
+    "short-label-map:man-help-pairing": 546,
+    "short-label-map:same-program-consensus": 106,
+    "short-placeholder": 968
+   }
+  }
+ },
+ "runtime": {
+  "n_cases": 71,
+  "answerable_before": 54,
+  "answerable_after": 65,
+  "rate_before": 0.761,
+  "rate_after": 0.915
+ },
+ "macos": {
+  "macos_placeholders_before": 716,
+  "macos_placeholders_after": 400
+ },
+ "remaining": {
+  "placeholders": 968,
+  "by_host": {
+   "alpine": 61,
+   "macos": 400,
+   "fedora": 261,
+   "ubuntu": 246
+  },
+  "by_program_top": [
+   [
+    "lsof",
+    111
+   ],
+   [
+    "fsck",
+    58
+   ],
+   [
+    "ls",
+    54
+   ],
+   [
+    "od",
+    51
+   ],
+   [
+    "test",
+    43
+   ],
+   [
+    "[",
+    42
+   ],
+   [
+    "man",
+    35
+   ],
+   [
+    "awk",
+    31
+   ],
+   [
+    "more",
+    30
+   ],
+   [
+    "cp",
+    20
+   ],
+   [
+    "nslookup",
+    19
+   ],
+   [
+    "mount",
+    19
+   ],
+   [
+    "find",
+    19
+   ],
+   [
+    "crontab",
+    18
+   ],
+   [
+    "sh",
+    17
+   ],
+   [
+    "install",
+    17
+   ],
+   [
+    "cpio",
+    16
+   ],
+   [
+    "touch",
+    15
+   ],
+   [
+    "du",
+    15
+   ],
+   [
+    "df",
+    14
+   ]
+  ],
+  "top30": [
+   {
+    "program": "cat",
+    "host": "alpine",
+    "label": "short-e",
+    "forms": [
+     "-e"
+    ],
+    "description": "...and end lines with $",
+    "basis": "short-placeholder"
+   },
+   {
+    "program": "cat",
+    "host": "macos",
+    "label": "short-e",
+    "forms": [
+     "-e"
+    ],
+    "description": "Display non-printing characters (see the -v option), and display a dollar sign Ql $ at the end of each line.",
+    "basis": "short-placeholder"
+   },
+   {
+    "program": "cat",
+    "host": "fedora",
+    "label": "short-e",
+    "forms": [
+     "-e"
+    ],
+    "description": "equivalent to -vE",
+    "basis": "short-placeholder"
+   },
+   {
+    "program": "cat",
+    "host": "ubuntu",
+    "label": "short-e",
+    "forms": [
+     "-e"
+    ],
+    "description": "equivalent to -vE",
+    "basis": "short-placeholder"
+   },
+   {
+    "program": "cat",
+    "host": "alpine",
+    "label": "short-t",
+    "forms": [
+     "-t"
+    ],
+    "description": "...and tabs as ^I",
+    "basis": "short-placeholder"
+   },
+   {
+    "program": "cat",
+    "host": "macos",
+    "label": "short-t",
+    "forms": [
+     "-t"
+    ],
+    "description": "Display non-printing characters (see the -v option), and display tab characters as '^I'.",
+    "basis": "short-placeholder"
+   },
+   {
+    "program": "cat",
+    "host": "fedora",
+    "label": "short-t",
+    "forms": [
+     "-t"
+    ],
+    "description": "equivalent to -vT",
+    "basis": "short-placeholder"
+   },
+   {
+    "program": "cat",
+    "host": "ubuntu",
+    "label": "short-t",
+    "forms": [
+     "-t"
+    ],
+    "description": "equivalent to -vT",
+    "basis": "short-placeholder"
+   },
+   {
+    "program": "chgrp",
+    "host": "alpine",
+    "label": "short-h",
+    "forms": [
+     "-H"
+    ],
+    "description": "Traverse symlinks on command line only",
+    "basis": "short-placeholder"
+   },
+   {
+    "program": "chgrp",
+    "host": "macos",
+    "label": "short-h",
+    "forms": [
+     "-H"
+    ],
+    "description": "If the -R option is specified, symbolic links on the command line are followed and hence unaffected by the command. (Symbolic links encountered during traversal",
+    "basis": "short-placeholder"
+   },
+   {
+    "program": "chgrp",
+    "host": "fedora",
+    "label": "short-h",
+    "forms": [
+     "-H"
+    ],
+    "description": "if a command line argument is a symlink to a directory, traverse it",
+    "basis": "short-placeholder"
+   },
+   {
+    "program": "chgrp",
+    "host": "ubuntu",
+    "label": "short-h",
+    "forms": [
+     "-H"
+    ],
+    "description": "if a command line argument is a symbolic link to a directory, traverse it",
+    "basis": "short-placeholder"
+   },
+   {
+    "program": "chgrp",
+    "host": "alpine",
+    "label": "short-l",
+    "forms": [
+     "-L"
+    ],
+    "description": "Traverse all symlinks to directories",
+    "basis": "short-placeholder"
+   },
+   {
+    "program": "chgrp",
+    "host": "macos",
+    "label": "short-l",
+    "forms": [
+     "-L"
+    ],
+    "description": "If the -R option is specified, all symbolic links are followed.",
+    "basis": "short-placeholder"
+   },
+   {
+    "program": "chgrp",
+    "host": "fedora",
+    "label": "short-l",
+    "forms": [
+     "-L"
+    ],
+    "description": "traverse every symbolic link to a directory encountered",
+    "basis": "short-placeholder"
+   },
+   {
+    "program": "chgrp",
+    "host": "ubuntu",
+    "label": "short-l",
+    "forms": [
+     "-L"
+    ],
+    "description": "traverse every symbolic link to a directory encountered",
+    "basis": "short-placeholder"
+   },
+   {
+    "program": "chgrp",
+    "host": "alpine",
+    "label": "short-p",
+    "forms": [
+     "-P"
+    ],
+    "description": "Don't traverse symlinks (default)",
+    "basis": "short-placeholder"
+   },
+   {
+    "program": "chgrp",
+    "host": "macos",
+    "label": "short-p",
+    "forms": [
+     "-P"
+    ],
+    "description": "If the -R option is specified, no symbolic links are followed. This is the default. Use -h to change the group ID of a symbolic link.",
+    "basis": "short-placeholder"
+   },
+   {
+    "program": "chgrp",
+    "host": "fedora",
+    "label": "short-p",
+    "forms": [
+     "-P"
+    ],
+    "description": "do not traverse any symbolic links",
+    "basis": "short-placeholder"
+   },
+   {
+    "program": "chgrp",
+    "host": "ubuntu",
+    "label": "short-p",
+    "forms": [
+     "-P"
+    ],
+    "description": "do not traverse any symbolic links (default)",
+    "basis": "short-placeholder"
+   },
+   {
+    "program": "comm",
+    "host": "alpine",
+    "label": "short-1",
+    "forms": [
+     "-1"
+    ],
+    "description": "Suppress lines unique to FILE1",
+    "basis": "short-placeholder"
+   },
+   {
+    "program": "comm",
+    "host": "macos",
+    "label": "short-1",
+    "forms": [
+     "-1"
+    ],
+    "description": "Suppress printing of column 1, lines only in file1.",
+    "basis": "short-placeholder"
+   },
+   {
+    "program": "comm",
+    "host": "fedora",
+    "label": "short-1",
+    "forms": [
+     "-1"
+    ],
+    "description": "suppress column 1 (lines unique to FILE1)",
+    "basis": "short-placeholder"
+   },
+   {
+    "program": "comm",
+    "host": "ubuntu",
+    "label": "short-1",
+    "forms": [
+     "-1"
+    ],
+    "description": "suppress column 1 (lines unique to FILE1)",
+    "basis": "short-placeholder"
+   },
+   {
+    "program": "comm",
+    "host": "alpine",
+    "label": "short-2",
+    "forms": [
+     "-2"
+    ],
+    "description": "Suppress lines unique to FILE2",
+    "basis": "short-placeholder"
+   },
+   {
+    "program": "comm",
+    "host": "macos",
+    "label": "short-2",
+    "forms": [
+     "-2"
+    ],
+    "description": "Suppress printing of column 2, lines only in file2.",
+    "basis": "short-placeholder"
+   },
+   {
+    "program": "comm",
+    "host": "fedora",
+    "label": "short-2",
+    "forms": [
+     "-2"
+    ],
+    "description": "suppress column 2 (lines unique to FILE2)",
+    "basis": "short-placeholder"
+   },
+   {
+    "program": "comm",
+    "host": "ubuntu",
+    "label": "short-2",
+    "forms": [
+     "-2"
+    ],
+    "description": "suppress column 2 (lines unique to FILE2)",
+    "basis": "short-placeholder"
+   },
+   {
+    "program": "comm",
+    "host": "alpine",
+    "label": "short-3",
+    "forms": [
+     "-3"
+    ],
+    "description": "Suppress lines common to both files",
+    "basis": "short-placeholder"
+   },
+   {
+    "program": "comm",
+    "host": "macos",
+    "label": "short-3",
+    "forms": [
+     "-3"
+    ],
+    "description": "Suppress printing of column 3, lines common to both.",
+    "basis": "short-placeholder"
+   }
+  ]
+ }
+}

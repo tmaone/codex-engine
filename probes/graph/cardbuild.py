@@ -594,7 +594,7 @@ def build_card(snap_dir: str, name: str, snapshot: str, family: str, syn: Syn):
         if not good:
             continue
         o["forms"] = good
-        label, basis = labels.label_for(good)
+        label, basis = labels.label_for(good, program=name)
         o["label"] = labels.dedupe_label(label, used_labels)
         o["label_basis"] = basis
         arity = o["arity"]
