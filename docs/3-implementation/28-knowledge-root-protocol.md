@@ -108,6 +108,11 @@ view's resolver.
 3. **Licence ledger**: per claim `licence`; redistribution of derived seed text allowed only when
    the licence permits; GFDL man text, CC-BY-SA tldr, MIT/Apache specs are flagged accordingly.
    The release manifest sums what text ships under which licence.
+   **Licence gates shipping, never evaluation** (owner rule, 2026-12-25): every candidate — model,
+   dataset or source — is measured whenever it may be the best, whatever its licence; the licence
+   column is recorded and the shipping/bundling decision is taken afterwards and separately
+   (user-side download at install is an accepted path for non-commercial-licensed assets, since
+   the project is not commercialized).
 4. **No silent overwrite**: an external claim that contradicts a corpus claim is a conflict, not
    a replacement.
 5. **Provenance closure**: every materialised view field points at claim ids; every claim points
