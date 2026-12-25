@@ -1,0 +1,5384 @@
+{
+ "protocol": "25 \u00a73 (system configuration landscape: package manifests T4) + 28 (claims: package subject)",
+ "round": "2-R50",
+ "families": {
+  "alpine": {
+   "snapshot": "alpine-3.24-arm64-2026-12-25",
+   "os_release": {
+    "NAME": "Alpine Linux",
+    "ID": "alpine",
+    "VERSION_ID": "3.24.4",
+    "PRETTY_NAME": "Alpine Linux v3.24",
+    "HOME_URL": "https://alpinelinux.org/",
+    "BUG_REPORT_URL": "https://gitlab.alpinelinux.org/alpine/aports/-/issues"
+   },
+   "image": "sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf [alpine@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf]",
+   "managers": {
+    "count": 1,
+    "present": [
+     "apk"
+    ],
+    "tools": [
+     {
+      "tool": "apk",
+      "path": "/sbin/apk",
+      "version": "apk-tools 3.0.9-r0, compiled for aarch64.",
+      "man_pages_as_shipped": "none",
+      "doc_dirs": "none",
+      "help_bytes": 1853,
+      "help_truncated": false,
+      "card_baseline": {
+       "options": 0,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      },
+      "card_dev": null
+     }
+    ],
+    "absent_candidates": [
+     "dpkg",
+     "dpkg-deb",
+     "dpkg-query",
+     "dpkg-divert",
+     "dpkg-split",
+     "apt",
+     "apt-get",
+     "apt-cache",
+     "apt-config",
+     "apt-mark",
+     "apt-key",
+     "aptitude",
+     "rpm",
+     "rpm2cpio",
+     "rpmkeys",
+     "rpmquery",
+     "rpmdb",
+     "dnf",
+     "dnf5",
+     "yum",
+     "repoquery",
+     "microdnf",
+     "pacman",
+     "pacman-key",
+     "makepkg",
+     "repo-add",
+     "vercmp",
+     "expac",
+     "zypper",
+     "emerge",
+     "ebuild",
+     "equery",
+     "eselect",
+     "portageq",
+     "qlist",
+     "emerge-webrsync",
+     "nix",
+     "nix-env",
+     "nix-store",
+     "nix-build",
+     "nix-shell",
+     "nix-collect-garbage",
+     "nixos-rebuild",
+     "nix-channel",
+     "nix-instantiate",
+     "nix-prefetch-url",
+     "brew"
+    ],
+    "carded_baseline": [
+     "apk"
+    ],
+    "carded_dev": [],
+    "uncarded": [],
+    "with_man_as_shipped": [],
+    "with_help_captured": 1,
+    "help_truncated": []
+   },
+   "config": {
+    "entries": 5,
+    "files": 5,
+    "bytes": 1436,
+    "restricted": 0,
+    "content_hashes": 5
+   },
+   "config_paths": [
+    "/etc/apk/arch",
+    "/etc/apk/keys/alpine-devel@lists.alpinelinux.org-58199dcc.rsa.pub",
+    "/etc/apk/keys/alpine-devel@lists.alpinelinux.org-616ae350.rsa.pub",
+    "/etc/apk/repositories",
+    "/etc/apk/world"
+   ],
+   "installed": {
+    "total": 16,
+    "by_manager": {
+     "apk": 16
+    },
+    "with_summary": 16,
+    "desc_pct": 100.0,
+    "with_size": 16,
+    "with_homepage": 16,
+    "with_maintainer": 16,
+    "bytes_installed": 4045235
+   },
+   "repo": {
+    "manager": "apk",
+    "universe": 28576,
+    "method": "apk update; apk search -v | wc -l",
+    "detail": {
+     "search_file_bytes": 2193173
+    }
+   },
+   "trees": {
+    "dpkg-lib": {
+     "path": "/var/lib/dpkg",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "dpkg-status": {
+     "path": "/var/lib/dpkg/status",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "dpkg-info": {
+     "path": "/var/lib/dpkg/info",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "apt-lists": {
+     "path": "/var/lib/apt/lists",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "apt-cache": {
+     "path": "/var/cache/apt",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "apt-log": {
+     "path": "/var/log/apt",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "rpm-lib": {
+     "path": "/var/lib/rpm",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "dnf-cache": {
+     "path": "/var/cache/dnf",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "dnf-lib": {
+     "path": "/var/lib/dnf",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "libdnf5-cache": {
+     "path": "/var/cache/libdnf5",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "pacman-lib": {
+     "path": "/var/lib/pacman",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "pacman-local": {
+     "path": "/var/lib/pacman/local",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "pacman-sync": {
+     "path": "/var/lib/pacman/sync",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "pacman-cache": {
+     "path": "/var/cache/pacman",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "pacman-pkg": {
+     "path": "/var/cache/pacman/pkg",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "zypp-lib": {
+     "path": "/var/lib/zypp",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "zypp-cache": {
+     "path": "/var/cache/zypp",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "gentoo-vdb": {
+     "path": "/var/db/pkg",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "gentoo-distfiles": {
+     "path": "/var/cache/distfiles",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "gentoo-repos": {
+     "path": "/var/db/repos",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "gentoo-binpkgs": {
+     "path": "/var/cache/binpkgs",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "nix-store": {
+     "path": "/nix/store",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "nix-var": {
+     "path": "/nix/var/nix",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "nix-db": {
+     "path": "/nix/var/nix/db",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "nix-profiles": {
+     "path": "/nix/var/nix/profiles",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "nix-current": {
+     "path": "/run/current-system",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "apk-db": {
+     "path": "/lib/apk/db",
+     "exists": true,
+     "files": 3,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 28672,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "apk-cache": {
+     "path": "/var/cache/apk",
+     "exists": true,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 4096,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    }
+   },
+   "trees_key": {
+    "apk-db": {
+     "files": 3,
+     "bytes": 28672,
+     "du_bytes": null
+    }
+   },
+   "primary_tree": "apk-db",
+   "snapshot_files": 35,
+   "snapshot_bytes": 2236402
+  },
+  "arch": {
+   "snapshot": "arch-arm64-2026-12-25",
+   "os_release": {
+    "NAME": "Arch Linux ARM",
+    "PRETTY_NAME": "Arch Linux ARM",
+    "ID": "archarm",
+    "ID_LIKE": "arch",
+    "BUILD_ID": "rolling",
+    "ANSI_COLOR": "38;2;23;147;209",
+    "HOME_URL": "https://archlinuxarm.org/",
+    "DOCUMENTATION_URL": "https://archlinuxarm.org/wiki",
+    "SUPPORT_URL": "https://archlinuxarm.org/forum",
+    "BUG_REPORT_URL": "https://github.com/archlinuxarm/PKGBUILDs/issues",
+    "LOGO": "archlinux-logo"
+   },
+   "image": "sha256:d37970b72b937a3444142825a6688e06d68ecbe075a873cc877869340049e3e8 [menci/archlinuxarm@sha256:d37970b72b937a3444142825a6688e06d68ecbe075a873cc877869340049e3e8]",
+   "managers": {
+    "count": 5,
+    "present": [
+     "makepkg",
+     "pacman",
+     "pacman-key",
+     "repo-add",
+     "vercmp"
+    ],
+    "tools": [
+     {
+      "tool": "makepkg",
+      "path": "/usr/sbin/makepkg",
+      "version": "makepkg (pacman) 7.1.0",
+      "man_pages_as_shipped": "man8/makepkg.8.gz",
+      "doc_dirs": "none",
+      "help_bytes": 2708,
+      "help_truncated": false,
+      "card_baseline": {
+       "options": 40,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      },
+      "card_dev": {
+       "options": 40,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      }
+     },
+     {
+      "tool": "pacman",
+      "path": "/usr/sbin/pacman",
+      "version": "Pacman v7.1.0",
+      "man_pages_as_shipped": "man8/pacman.8.gz",
+      "doc_dirs": "none",
+      "help_bytes": 511,
+      "help_truncated": false,
+      "card_baseline": {
+       "options": 109,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      },
+      "card_dev": {
+       "options": 109,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      }
+     },
+     {
+      "tool": "pacman-key",
+      "path": "/usr/sbin/pacman-key",
+      "version": "pacman-key (pacman) 7.1.0",
+      "man_pages_as_shipped": "man8/pacman-key.8.gz",
+      "doc_dirs": "none",
+      "help_bytes": 1887,
+      "help_truncated": false,
+      "card_baseline": {
+       "options": 24,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      },
+      "card_dev": {
+       "options": 24,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      }
+     },
+     {
+      "tool": "repo-add",
+      "path": "/usr/sbin/repo-add",
+      "version": "repo-add (pacman) 7.1.0",
+      "man_pages_as_shipped": "man8/repo-add.8.gz",
+      "doc_dirs": "none",
+      "help_bytes": 1048,
+      "help_truncated": false,
+      "card_baseline": {
+       "options": 10,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      },
+      "card_dev": {
+       "options": 10,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      }
+     },
+     {
+      "tool": "vercmp",
+      "path": "/usr/sbin/vercmp",
+      "version": "unknown (no --version)",
+      "man_pages_as_shipped": "man8/vercmp.8.gz",
+      "doc_dirs": "none",
+      "help_bytes": 219,
+      "help_truncated": false,
+      "card_baseline": {
+       "options": 1,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      },
+      "card_dev": {
+       "options": 1,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      }
+     }
+    ],
+    "absent_candidates": [
+     "dpkg",
+     "dpkg-deb",
+     "dpkg-query",
+     "dpkg-divert",
+     "dpkg-split",
+     "apt",
+     "apt-get",
+     "apt-cache",
+     "apt-config",
+     "apt-mark",
+     "apt-key",
+     "aptitude",
+     "rpm",
+     "rpm2cpio",
+     "rpmkeys",
+     "rpmquery",
+     "rpmdb",
+     "dnf",
+     "dnf5",
+     "yum",
+     "repoquery",
+     "microdnf",
+     "expac",
+     "zypper",
+     "emerge",
+     "ebuild",
+     "equery",
+     "eselect",
+     "portageq",
+     "qlist",
+     "emerge-webrsync",
+     "nix",
+     "nix-env",
+     "nix-store",
+     "nix-build",
+     "nix-shell",
+     "nix-collect-garbage",
+     "nixos-rebuild",
+     "nix-channel",
+     "nix-instantiate",
+     "nix-prefetch-url",
+     "apk",
+     "brew"
+    ],
+    "carded_baseline": [
+     "makepkg",
+     "pacman",
+     "pacman-key",
+     "repo-add",
+     "vercmp"
+    ],
+    "carded_dev": [
+     "makepkg",
+     "pacman",
+     "pacman-key",
+     "repo-add",
+     "vercmp"
+    ],
+    "uncarded": [],
+    "with_man_as_shipped": [
+     "makepkg",
+     "pacman",
+     "pacman-key",
+     "repo-add",
+     "vercmp"
+    ],
+    "with_help_captured": 5,
+    "help_truncated": []
+   },
+   "config": {
+    "entries": 9,
+    "files": 9,
+    "bytes": 1442512,
+    "restricted": 0,
+    "content_hashes": 9
+   },
+   "config_paths": [
+    "/etc/pacman.conf",
+    "/etc/pacman.d/gnupg/.gpg-v21-migrated",
+    "/etc/pacman.d/gnupg/gpg-agent.conf",
+    "/etc/pacman.d/gnupg/gpg.conf",
+    "/etc/pacman.d/gnupg/pubring.gpg",
+    "/etc/pacman.d/gnupg/secring.gpg",
+    "/etc/pacman.d/gnupg/tofu.db",
+    "/etc/pacman.d/gnupg/trustdb.gpg",
+    "/etc/pacman.d/mirrorlist"
+   ],
+   "installed": {
+    "total": 128,
+    "by_manager": {
+     "pacman": 128
+    },
+    "with_summary": 128,
+    "desc_pct": 100.0,
+    "with_size": 128,
+    "with_homepage": 128,
+    "with_maintainer": 128,
+    "bytes_installed": 622883848
+   },
+   "repo": {
+    "manager": "pacman",
+    "universe": 13665,
+    "method": "pacman -Sy --disable-sandbox; pacman -Slq | wc -l",
+    "detail": {
+     "repos": "core\nextra\nalarm\naur\nexit=0\n"
+    }
+   },
+   "trees": {
+    "dpkg-lib": {
+     "path": "/var/lib/dpkg",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "dpkg-status": {
+     "path": "/var/lib/dpkg/status",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "dpkg-info": {
+     "path": "/var/lib/dpkg/info",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "apt-lists": {
+     "path": "/var/lib/apt/lists",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "apt-cache": {
+     "path": "/var/cache/apt",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "apt-log": {
+     "path": "/var/log/apt",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "rpm-lib": {
+     "path": "/var/lib/rpm",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "dnf-cache": {
+     "path": "/var/cache/dnf",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "dnf-lib": {
+     "path": "/var/lib/dnf",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "libdnf5-cache": {
+     "path": "/var/cache/libdnf5",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "pacman-lib": {
+     "path": "/var/lib/pacman",
+     "exists": true,
+     "files": 396,
+     "dirs": 130,
+     "symlinks": 0,
+     "bytes": 4358144,
+     "depth": 3,
+     "capped": false,
+     "du_bytes": null
+    },
+    "pacman-local": {
+     "path": "/var/lib/pacman/local",
+     "exists": true,
+     "files": 396,
+     "dirs": 128,
+     "symlinks": 0,
+     "bytes": 4349952,
+     "depth": 2,
+     "capped": false,
+     "du_bytes": null
+    },
+    "pacman-sync": {
+     "path": "/var/lib/pacman/sync",
+     "exists": true,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 4096,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "pacman-cache": {
+     "path": "/var/cache/pacman",
+     "exists": true,
+     "files": 0,
+     "dirs": 1,
+     "symlinks": 0,
+     "bytes": 8192,
+     "depth": 1,
+     "capped": false,
+     "du_bytes": null
+    },
+    "pacman-pkg": {
+     "path": "/var/cache/pacman/pkg",
+     "exists": true,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 4096,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "zypp-lib": {
+     "path": "/var/lib/zypp",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "zypp-cache": {
+     "path": "/var/cache/zypp",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "gentoo-vdb": {
+     "path": "/var/db/pkg",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "gentoo-distfiles": {
+     "path": "/var/cache/distfiles",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "gentoo-repos": {
+     "path": "/var/db/repos",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "gentoo-binpkgs": {
+     "path": "/var/cache/binpkgs",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "nix-store": {
+     "path": "/nix/store",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "nix-var": {
+     "path": "/nix/var/nix",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "nix-db": {
+     "path": "/nix/var/nix/db",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "nix-profiles": {
+     "path": "/nix/var/nix/profiles",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "nix-current": {
+     "path": "/run/current-system",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "apk-db": {
+     "path": "/lib/apk/db",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "apk-cache": {
+     "path": "/var/cache/apk",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    }
+   },
+   "trees_key": {
+    "pacman-lib": {
+     "files": 396,
+     "bytes": 4358144,
+     "du_bytes": null
+    },
+    "pacman-local": {
+     "files": 396,
+     "bytes": 4349952,
+     "du_bytes": null
+    },
+    "pacman-sync": {
+     "files": 0,
+     "bytes": 4096,
+     "du_bytes": null
+    },
+    "pacman-cache": {
+     "files": 0,
+     "bytes": 8192,
+     "du_bytes": null
+    }
+   },
+   "primary_tree": "pacman-local",
+   "snapshot_files": 50,
+   "snapshot_bytes": 680744
+  },
+  "debian": {
+   "snapshot": "debian-13-arm64-2026-12-25",
+   "os_release": {
+    "PRETTY_NAME": "Debian GNU/Linux 13 (trixie)",
+    "NAME": "Debian GNU/Linux",
+    "VERSION_ID": "13",
+    "VERSION": "13 (trixie)",
+    "VERSION_CODENAME": "trixie",
+    "DEBIAN_VERSION_FULL": "13.8",
+    "ID": "debian",
+    "HOME_URL": "https://www.debian.org/",
+    "SUPPORT_URL": "https://www.debian.org/support",
+    "BUG_REPORT_URL": "https://bugs.debian.org/"
+   },
+   "image": "sha256:db311a288aef4e4e0a3c2c1de9a948150774c7a16ac449fc117c899faff8902c [debian@sha256:db311a288aef4e4e0a3c2c1de9a948150774c7a16ac449fc117c899faff8902c]",
+   "managers": {
+    "count": 10,
+    "present": [
+     "apt",
+     "apt-cache",
+     "apt-config",
+     "apt-get",
+     "apt-mark",
+     "dpkg",
+     "dpkg-deb",
+     "dpkg-divert",
+     "dpkg-query",
+     "dpkg-split"
+    ],
+    "tools": [
+     {
+      "tool": "apt",
+      "path": "/usr/bin/apt",
+      "version": "apt 3.0.4 (arm64)",
+      "man_pages_as_shipped": "man8/apt.8.gz",
+      "doc_dirs": "doc/apt",
+      "help_bytes": 1359,
+      "help_truncated": false,
+      "card_baseline": {
+       "options": 78,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      },
+      "card_dev": {
+       "options": 78,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      }
+     },
+     {
+      "tool": "apt-cache",
+      "path": "/usr/bin/apt-cache",
+      "version": "apt 3.0.4 (arm64)",
+      "man_pages_as_shipped": "man8/apt-cache.8.gz",
+      "doc_dirs": "none",
+      "help_bytes": 1197,
+      "help_truncated": false,
+      "card_baseline": {
+       "options": 29,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      },
+      "card_dev": {
+       "options": 29,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      }
+     },
+     {
+      "tool": "apt-config",
+      "path": "/usr/bin/apt-config",
+      "version": "apt 3.0.4 (arm64)",
+      "man_pages_as_shipped": "man8/apt-config.8.gz",
+      "doc_dirs": "none",
+      "help_bytes": 642,
+      "help_truncated": false,
+      "card_baseline": {
+       "options": 8,
+       "subcommands": null,
+       "env_vars": 1,
+       "config_files": 0,
+       "description": true
+      },
+      "card_dev": {
+       "options": 8,
+       "subcommands": null,
+       "env_vars": 1,
+       "config_files": 0,
+       "description": true
+      }
+     },
+     {
+      "tool": "apt-get",
+      "path": "/usr/bin/apt-get",
+      "version": "apt 3.0.4 (arm64)",
+      "man_pages_as_shipped": "man8/apt-get.8.gz",
+      "doc_dirs": "none",
+      "help_bytes": 1626,
+      "help_truncated": false,
+      "card_baseline": {
+       "options": 55,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      },
+      "card_dev": {
+       "options": 55,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      }
+     },
+     {
+      "tool": "apt-mark",
+      "path": "/usr/bin/apt-mark",
+      "version": "apt 3.0.4 (arm64)",
+      "man_pages_as_shipped": "man8/apt-mark.8.gz",
+      "doc_dirs": "none",
+      "help_bytes": 1125,
+      "help_truncated": false,
+      "card_baseline": {
+       "options": 7,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      },
+      "card_dev": {
+       "options": 7,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      }
+     },
+     {
+      "tool": "dpkg",
+      "path": "/usr/bin/dpkg",
+      "version": "Debian 'dpkg' package management program version 1.22.22 (arm64).",
+      "man_pages_as_shipped": "man1/dpkg.1.gz",
+      "doc_dirs": "doc/dpkg",
+      "help_bytes": 4845,
+      "help_truncated": false,
+      "card_baseline": {
+       "options": 80,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      },
+      "card_dev": {
+       "options": 80,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      }
+     },
+     {
+      "tool": "dpkg-deb",
+      "path": "/usr/bin/dpkg-deb",
+      "version": "Debian 'dpkg-deb' package archive backend version 1.22.22 (arm64).",
+      "man_pages_as_shipped": "man1/dpkg-deb.1.gz",
+      "doc_dirs": "none",
+      "help_bytes": 2777,
+      "help_truncated": false,
+      "card_baseline": {
+       "options": 24,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      },
+      "card_dev": {
+       "options": 37,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      }
+     },
+     {
+      "tool": "dpkg-divert",
+      "path": "/usr/bin/dpkg-divert",
+      "version": "Debian dpkg-divert version 1.22.22 (arm64).",
+      "man_pages_as_shipped": "man1/dpkg-divert.1.gz",
+      "doc_dirs": "none",
+      "help_bytes": 1375,
+      "help_truncated": false,
+      "card_baseline": {
+       "options": 16,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      },
+      "card_dev": {
+       "options": 16,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      }
+     },
+     {
+      "tool": "dpkg-query",
+      "path": "/usr/bin/dpkg-query",
+      "version": "Debian dpkg-query package management program query tool version 1.22.22 (arm64).",
+      "man_pages_as_shipped": "man1/dpkg-query.1.gz",
+      "doc_dirs": "none",
+      "help_bytes": 1646,
+      "help_truncated": false,
+      "card_baseline": {
+       "options": 16,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      },
+      "card_dev": {
+       "options": 29,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      }
+     },
+     {
+      "tool": "dpkg-split",
+      "path": "/usr/bin/dpkg-split",
+      "version": "Debian 'dpkg-split' package split/join tool; version 1.22.22 (arm64).",
+      "man_pages_as_shipped": "man1/dpkg-split.1.gz",
+      "doc_dirs": "none",
+      "help_bytes": 1160,
+      "help_truncated": false,
+      "card_baseline": {
+       "options": 14,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      },
+      "card_dev": {
+       "options": 14,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      }
+     }
+    ],
+    "absent_candidates": [
+     "apt-key",
+     "aptitude",
+     "rpm",
+     "rpm2cpio",
+     "rpmkeys",
+     "rpmquery",
+     "rpmdb",
+     "dnf",
+     "dnf5",
+     "yum",
+     "repoquery",
+     "microdnf",
+     "pacman",
+     "pacman-key",
+     "makepkg",
+     "repo-add",
+     "vercmp",
+     "expac",
+     "zypper",
+     "emerge",
+     "ebuild",
+     "equery",
+     "eselect",
+     "portageq",
+     "qlist",
+     "emerge-webrsync",
+     "nix",
+     "nix-env",
+     "nix-store",
+     "nix-build",
+     "nix-shell",
+     "nix-collect-garbage",
+     "nixos-rebuild",
+     "nix-channel",
+     "nix-instantiate",
+     "nix-prefetch-url",
+     "apk",
+     "brew"
+    ],
+    "carded_baseline": [
+     "apt",
+     "apt-cache",
+     "apt-config",
+     "apt-get",
+     "apt-mark",
+     "dpkg",
+     "dpkg-deb",
+     "dpkg-divert",
+     "dpkg-query",
+     "dpkg-split"
+    ],
+    "carded_dev": [
+     "apt",
+     "apt-cache",
+     "apt-config",
+     "apt-get",
+     "apt-mark",
+     "dpkg",
+     "dpkg-deb",
+     "dpkg-divert",
+     "dpkg-query",
+     "dpkg-split"
+    ],
+    "uncarded": [],
+    "with_man_as_shipped": [
+     "apt",
+     "apt-cache",
+     "apt-config",
+     "apt-get",
+     "apt-mark",
+     "dpkg",
+     "dpkg-deb",
+     "dpkg-divert",
+     "dpkg-query",
+     "dpkg-split"
+    ],
+    "with_help_captured": 10,
+    "help_truncated": []
+   },
+   "config": {
+    "entries": 20,
+    "files": 19,
+    "bytes": 80940,
+    "restricted": 0,
+    "content_hashes": 19
+   },
+   "config_paths": [
+    "/etc/apt/apt.conf.d/01autoremove",
+    "/etc/apt/apt.conf.d/70debconf",
+    "/etc/apt/apt.conf.d/docker-autoremove-suggests",
+    "/etc/apt/apt.conf.d/docker-clean",
+    "/etc/apt/apt.conf.d/docker-gzip-indexes",
+    "/etc/apt/apt.conf.d/docker-no-languages",
+    "/etc/apt/sources.list.d/debian.sources",
+    "/etc/apt/trusted.gpg.d/debian-archive-bookworm-automatic.asc",
+    "/etc/apt/trusted.gpg.d/debian-archive-bookworm-security-automatic.asc",
+    "/etc/apt/trusted.gpg.d/debian-archive-bookworm-stable.asc",
+    "/etc/apt/trusted.gpg.d/debian-archive-bullseye-automatic.asc",
+    "/etc/apt/trusted.gpg.d/debian-archive-bullseye-security-automatic.asc",
+    "/etc/apt/trusted.gpg.d/debian-archive-bullseye-stable.asc",
+    "/etc/apt/trusted.gpg.d/debian-archive-trixie-automatic.asc",
+    "/etc/apt/trusted.gpg.d/debian-archive-trixie-security-automatic.asc",
+    "/etc/apt/trusted.gpg.d/debian-archive-trixie-stable.asc",
+    "/etc/dpkg/dpkg.cfg",
+    "/etc/dpkg/dpkg.cfg.d/docker-apt-speedup",
+    "/etc/dpkg/origins/debian",
+    "/etc/dpkg/origins/default"
+   ],
+   "installed": {
+    "total": 78,
+    "by_manager": {
+     "dpkg": 78
+    },
+    "with_summary": 78,
+    "desc_pct": 100.0,
+    "with_size": 78,
+    "with_homepage": 67,
+    "with_maintainer": 78,
+    "bytes_installed": 144946176
+   },
+   "repo": {
+    "manager": "apt",
+    "universe": 68294,
+    "method": "apt-get update -qq; apt-cache pkgnames | wc -l",
+    "detail": {
+     "update_rc": "ok",
+     "names_file_bytes": 1272374,
+     "stats": "Total package names: 159911 (5117 k)\nTotal package structures: 143713 (6323 k)\n  Normal packages: 67964\n  Pure virtual packages: 1177\n  Single virtual packages: 64555\n  Mixed virtual packages: 331\n  Missing: 9686\nTotal distinct source versions: 69612 (1671 k)\nTotal distinct versions: 69612 (6195 k)\nTotal distinct descriptions: 68297 (1639 k)\nTotal dependencies: 423641/118444 (10.4 M)\nTotal ver/file relations: 70801 (1133 k)\nTotal Desc/File relations: 69612 (1114 k)\nTotal Provides mappings: 69808 (1675 k)\nTotal globbed strings: 265165 (6472 k)\nTotal slack space: 104 k\nTotal space accounted for:"
+    }
+   },
+   "trees": {
+    "dpkg-lib": {
+     "path": "/var/lib/dpkg",
+     "exists": true,
+     "files": 385,
+     "dirs": 5,
+     "symlinks": 0,
+     "bytes": 4104192,
+     "depth": 2,
+     "capped": false,
+     "du_bytes": null
+    },
+    "dpkg-status": {
+     "path": "/var/lib/dpkg/status",
+     "exists": true,
+     "files": 1,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 69889,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "dpkg-info": {
+     "path": "/var/lib/dpkg/info",
+     "exists": true,
+     "files": 367,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 3825664,
+     "depth": 1,
+     "capped": false,
+     "du_bytes": null
+    },
+    "apt-lists": {
+     "path": "/var/lib/apt/lists",
+     "exists": true,
+     "files": 3,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 241664,
+     "depth": 1,
+     "capped": false,
+     "du_bytes": null
+    },
+    "apt-cache": {
+     "path": "/var/cache/apt",
+     "exists": true,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 4096,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "apt-log": {
+     "path": "/var/log/apt",
+     "exists": true,
+     "files": 1,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 8192,
+     "depth": 1,
+     "capped": false,
+     "du_bytes": null
+    },
+    "rpm-lib": {
+     "path": "/var/lib/rpm",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "dnf-cache": {
+     "path": "/var/cache/dnf",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "dnf-lib": {
+     "path": "/var/lib/dnf",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "libdnf5-cache": {
+     "path": "/var/cache/libdnf5",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "pacman-lib": {
+     "path": "/var/lib/pacman",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "pacman-local": {
+     "path": "/var/lib/pacman/local",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "pacman-sync": {
+     "path": "/var/lib/pacman/sync",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "pacman-cache": {
+     "path": "/var/cache/pacman",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "pacman-pkg": {
+     "path": "/var/cache/pacman/pkg",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "zypp-lib": {
+     "path": "/var/lib/zypp",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "zypp-cache": {
+     "path": "/var/cache/zypp",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "gentoo-vdb": {
+     "path": "/var/db/pkg",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "gentoo-distfiles": {
+     "path": "/var/cache/distfiles",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "gentoo-repos": {
+     "path": "/var/db/repos",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "gentoo-binpkgs": {
+     "path": "/var/cache/binpkgs",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "nix-store": {
+     "path": "/nix/store",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "nix-var": {
+     "path": "/nix/var/nix",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "nix-db": {
+     "path": "/nix/var/nix/db",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "nix-profiles": {
+     "path": "/nix/var/nix/profiles",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "nix-current": {
+     "path": "/run/current-system",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "apk-db": {
+     "path": "/lib/apk/db",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "apk-cache": {
+     "path": "/var/cache/apk",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    }
+   },
+   "trees_key": {
+    "dpkg-lib": {
+     "files": 385,
+     "bytes": 4104192,
+     "du_bytes": null
+    },
+    "dpkg-status": {
+     "files": 1,
+     "bytes": 69889,
+     "du_bytes": null
+    },
+    "apt-lists": {
+     "files": 3,
+     "bytes": 241664,
+     "du_bytes": null
+    },
+    "apt-cache": {
+     "files": 0,
+     "bytes": 4096,
+     "du_bytes": null
+    }
+   },
+   "primary_tree": "dpkg-lib",
+   "snapshot_files": 76,
+   "snapshot_bytes": 1458481
+  },
+  "fedora": {
+   "snapshot": "fedora-45-arm64-2026-12-25",
+   "os_release": {
+    "NAME": "Fedora Linux",
+    "VERSION": "45 (Container Image)",
+    "RELEASE_TYPE": "stable",
+    "ID": "fedora",
+    "VERSION_ID": "45",
+    "VERSION_CODENAME": "",
+    "PRETTY_NAME": "Fedora Linux 45 (Container Image)",
+    "ANSI_COLOR": "0;38;2;60;110;180",
+    "LOGO": "fedora-logo-icon",
+    "CPE_NAME": "cpe:/o:fedoraproject:fedora:45",
+    "DEFAULT_HOSTNAME": "fedora",
+    "HOME_URL": "https://fedoraproject.org/",
+    "DOCUMENTATION_URL": "https://docs.fedoraproject.org/en-US/fedora/f45/",
+    "SUPPORT_URL": "https://ask.fedoraproject.org/",
+    "BUG_REPORT_URL": "https://bugzilla.redhat.com/",
+    "REDHAT_BUGZILLA_PRODUCT": "Fedora",
+    "REDHAT_BUGZILLA_PRODUCT_VERSION": "45",
+    "REDHAT_SUPPORT_PRODUCT": "Fedora",
+    "REDHAT_SUPPORT_PRODUCT_VERSION": "45",
+    "SUPPORT_END": "2027-12-08",
+    "VARIANT": "Container Image",
+    "VARIANT_ID": "container"
+   },
+   "image": "sha256:a7d72ba2745b100a3351087472e5ee7b2450af7cf331e7673007e3817612839c [fedora@sha256:a7d72ba2745b100a3351087472e5ee7b2450af7cf331e7673007e3817612839c]",
+   "managers": {
+    "count": 9,
+    "present": [
+     "dnf",
+     "dnf5",
+     "microdnf",
+     "rpm",
+     "rpm2cpio",
+     "rpmdb",
+     "rpmkeys",
+     "rpmquery",
+     "yum"
+    ],
+    "tools": [
+     {
+      "tool": "dnf",
+      "path": "/usr/sbin/dnf",
+      "version": "dnf5 version 5.4.6.0",
+      "man_pages_as_shipped": "none",
+      "doc_dirs": "none",
+      "help_bytes": 9915,
+      "help_truncated": false,
+      "card_baseline": {
+       "options": 0,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      },
+      "card_dev": {
+       "options": 38,
+       "subcommands": null,
+       "env_vars": 5,
+       "config_files": 0,
+       "description": true
+      }
+     },
+     {
+      "tool": "dnf5",
+      "path": "/usr/sbin/dnf5",
+      "version": "dnf5 version 5.4.6.0",
+      "man_pages_as_shipped": "none",
+      "doc_dirs": "none",
+      "help_bytes": 9915,
+      "help_truncated": false,
+      "card_baseline": {
+       "options": 48,
+       "subcommands": null,
+       "env_vars": 5,
+       "config_files": 0,
+       "description": true
+      },
+      "card_dev": {
+       "options": 48,
+       "subcommands": null,
+       "env_vars": 5,
+       "config_files": 0,
+       "description": true
+      }
+     },
+     {
+      "tool": "microdnf",
+      "path": "/usr/sbin/microdnf",
+      "version": "dnf5 version 5.4.6.0",
+      "man_pages_as_shipped": "none",
+      "doc_dirs": "none",
+      "help_bytes": 9915,
+      "help_truncated": false,
+      "card_baseline": {
+       "options": 48,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      },
+      "card_dev": {
+       "options": 48,
+       "subcommands": null,
+       "env_vars": 5,
+       "config_files": 0,
+       "description": true
+      }
+     },
+     {
+      "tool": "rpm",
+      "path": "/usr/sbin/rpm",
+      "version": "RPM version 6.1.0",
+      "man_pages_as_shipped": "none",
+      "doc_dirs": "none",
+      "help_bytes": 10006,
+      "help_truncated": false,
+      "card_baseline": {
+       "options": 124,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      },
+      "card_dev": {
+       "options": 124,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      }
+     },
+     {
+      "tool": "rpm2cpio",
+      "path": "/usr/sbin/rpm2cpio",
+      "version": "--version: unknown option",
+      "man_pages_as_shipped": "none",
+      "doc_dirs": "none",
+      "help_bytes": 266,
+      "help_truncated": false,
+      "card_baseline": {
+       "options": 4,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      },
+      "card_dev": {
+       "options": 4,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      }
+     },
+     {
+      "tool": "rpmdb",
+      "path": "/usr/sbin/rpmdb",
+      "version": "RPM version 6.1.0",
+      "man_pages_as_shipped": "none",
+      "doc_dirs": "none",
+      "help_bytes": 1704,
+      "help_truncated": false,
+      "card_baseline": {
+       "options": 24,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      },
+      "card_dev": {
+       "options": 24,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      }
+     },
+     {
+      "tool": "rpmkeys",
+      "path": "/usr/sbin/rpmkeys",
+      "version": "RPM version 6.1.0",
+      "man_pages_as_shipped": "none",
+      "doc_dirs": "none",
+      "help_bytes": 2010,
+      "help_truncated": false,
+      "card_baseline": {
+       "options": 28,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      },
+      "card_dev": {
+       "options": 28,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      }
+     },
+     {
+      "tool": "rpmquery",
+      "path": "/usr/sbin/rpmquery",
+      "version": "RPM version 6.1.0",
+      "man_pages_as_shipped": "none",
+      "doc_dirs": "none",
+      "help_bytes": 7643,
+      "help_truncated": false,
+      "card_baseline": {
+       "options": 82,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      },
+      "card_dev": {
+       "options": 82,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      }
+     },
+     {
+      "tool": "yum",
+      "path": "/usr/sbin/yum",
+      "version": "dnf5 version 5.4.6.0",
+      "man_pages_as_shipped": "none",
+      "doc_dirs": "none",
+      "help_bytes": 9915,
+      "help_truncated": false,
+      "card_baseline": {
+       "options": 0,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      },
+      "card_dev": {
+       "options": 38,
+       "subcommands": null,
+       "env_vars": 5,
+       "config_files": 0,
+       "description": true
+      }
+     }
+    ],
+    "absent_candidates": [
+     "dpkg",
+     "dpkg-deb",
+     "dpkg-query",
+     "dpkg-divert",
+     "dpkg-split",
+     "apt",
+     "apt-get",
+     "apt-cache",
+     "apt-config",
+     "apt-mark",
+     "apt-key",
+     "aptitude",
+     "repoquery",
+     "pacman",
+     "pacman-key",
+     "makepkg",
+     "repo-add",
+     "vercmp",
+     "expac",
+     "zypper",
+     "emerge",
+     "ebuild",
+     "equery",
+     "eselect",
+     "portageq",
+     "qlist",
+     "emerge-webrsync",
+     "nix",
+     "nix-env",
+     "nix-store",
+     "nix-build",
+     "nix-shell",
+     "nix-collect-garbage",
+     "nixos-rebuild",
+     "nix-channel",
+     "nix-instantiate",
+     "nix-prefetch-url",
+     "apk",
+     "brew"
+    ],
+    "carded_baseline": [
+     "dnf",
+     "dnf5",
+     "microdnf",
+     "rpm",
+     "rpm2cpio",
+     "rpmdb",
+     "rpmkeys",
+     "rpmquery",
+     "yum"
+    ],
+    "carded_dev": [
+     "dnf",
+     "dnf5",
+     "microdnf",
+     "rpm",
+     "rpm2cpio",
+     "rpmdb",
+     "rpmkeys",
+     "rpmquery",
+     "yum"
+    ],
+    "uncarded": [],
+    "with_man_as_shipped": [],
+    "with_help_captured": 9,
+    "help_truncated": []
+   },
+   "config": {
+    "entries": 4,
+    "files": 4,
+    "bytes": 111,
+    "restricted": 0,
+    "content_hashes": 4
+   },
+   "config_paths": [
+    "/etc/dnf/dnf.conf",
+    "/etc/dnf/protected.d/setup.conf",
+    "/etc/dnf/protected.d/sudo.conf",
+    "/etc/rpm/macros.image-language-conf"
+   ],
+   "installed": {
+    "total": 149,
+    "by_manager": {
+     "rpm": 149
+    },
+    "with_summary": 149,
+    "desc_pct": 100.0,
+    "with_size": 149,
+    "with_homepage": 149,
+    "with_maintainer": 149,
+    "bytes_installed": 203531237
+   },
+   "repo": {
+    "manager": "dnf5",
+    "universe": 83451,
+    "method": "dnf -q makecache; dnf -q repoquery --available | wc -l",
+    "detail": {
+     "repolist": "timeout: the monitored command dumped core\nexit=153\n",
+     "note": "dnf5 queryformat does not interpret \\t/\\n: counts only, no summaries"
+    }
+   },
+   "trees": {
+    "dpkg-lib": {
+     "path": "/var/lib/dpkg",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "dpkg-status": {
+     "path": "/var/lib/dpkg/status",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "dpkg-info": {
+     "path": "/var/lib/dpkg/info",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "apt-lists": {
+     "path": "/var/lib/apt/lists",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "apt-cache": {
+     "path": "/var/cache/apt",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "apt-log": {
+     "path": "/var/log/apt",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "rpm-lib": {
+     "path": "/var/lib/rpm",
+     "exists": true,
+     "files": 1,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 26,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "rpm-sysimage": {
+     "path": "/usr/lib/sysimage/rpm",
+     "exists": true,
+     "files": 5,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 8343552,
+     "depth": 1,
+     "capped": false,
+     "du_bytes": null
+    },
+    "dnf-cache": {
+     "path": "/var/cache/dnf",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "dnf-lib": {
+     "path": "/var/lib/dnf",
+     "exists": true,
+     "files": 1,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 4096,
+     "depth": 1,
+     "capped": false,
+     "du_bytes": null
+    },
+    "libdnf5-cache": {
+     "path": "/var/cache/libdnf5",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "pacman-lib": {
+     "path": "/var/lib/pacman",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "pacman-local": {
+     "path": "/var/lib/pacman/local",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "pacman-sync": {
+     "path": "/var/lib/pacman/sync",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "pacman-cache": {
+     "path": "/var/cache/pacman",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "pacman-pkg": {
+     "path": "/var/cache/pacman/pkg",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "zypp-lib": {
+     "path": "/var/lib/zypp",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "zypp-cache": {
+     "path": "/var/cache/zypp",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "gentoo-vdb": {
+     "path": "/var/db/pkg",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "gentoo-distfiles": {
+     "path": "/var/cache/distfiles",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "gentoo-repos": {
+     "path": "/var/db/repos",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "gentoo-binpkgs": {
+     "path": "/var/cache/binpkgs",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "nix-store": {
+     "path": "/nix/store",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "nix-var": {
+     "path": "/nix/var/nix",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "nix-db": {
+     "path": "/nix/var/nix/db",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "nix-profiles": {
+     "path": "/nix/var/nix/profiles",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "nix-current": {
+     "path": "/run/current-system",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "apk-db": {
+     "path": "/lib/apk/db",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "apk-cache": {
+     "path": "/var/cache/apk",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    }
+   },
+   "trees_key": {
+    "rpm-lib": {
+     "files": 1,
+     "bytes": 26,
+     "du_bytes": null
+    },
+    "rpm-sysimage": {
+     "files": 5,
+     "bytes": 8343552,
+     "du_bytes": null
+    }
+   },
+   "primary_tree": "rpm-sysimage",
+   "snapshot_files": 53,
+   "snapshot_bytes": 3914112
+  },
+  "gentoo": {
+   "snapshot": "gentoo-arm64-2026-12-25",
+   "os_release": {
+    "NAME": "'Gentoo'",
+    "ID": "'gentoo'",
+    "PRETTY_NAME": "'Gentoo Linux'",
+    "VERSION": "'2.18'",
+    "VERSION_ID": "'2.18'",
+    "HOME_URL": "'https://www.gentoo.org/'",
+    "SUPPORT_URL": "'https://www.gentoo.org/support/'",
+    "BUG_REPORT_URL": "'https://bugs.gentoo.org/'",
+    "ANSI_COLOR": "'1;32'"
+   },
+   "image": "sha256:930b63ce3fac2e635f2ca26487b96412555f8a04f3b84c587133220b860de3d6 [gentoo/stage3@sha256:930b63ce3fac2e635f2ca26487b96412555f8a04f3b84c587133220b860de3d6]",
+   "managers": {
+    "count": 6,
+    "present": [
+     "ebuild",
+     "emerge",
+     "emerge-webrsync",
+     "eselect",
+     "portageq",
+     "qlist"
+    ],
+    "tools": [
+     {
+      "tool": "ebuild",
+      "path": "/usr/sbin/ebuild",
+      "version": "Portage 3.0.83",
+      "man_pages_as_shipped": "man1/ebuild.1.bz2,man5/ebuild.5.bz2",
+      "doc_dirs": "none",
+      "help_bytes": 852,
+      "help_truncated": false,
+      "card_baseline": {
+       "options": 7,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 2,
+       "description": true
+      },
+      "card_dev": {
+       "options": 7,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 2,
+       "description": true
+      }
+     },
+     {
+      "tool": "emerge",
+      "path": "/usr/sbin/emerge",
+      "version": "Portage 3.0.83",
+      "man_pages_as_shipped": "man1/emerge.1.bz2",
+      "doc_dirs": "none",
+      "help_bytes": 912,
+      "help_truncated": false,
+      "card_baseline": {
+       "options": 142,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 15,
+       "description": true
+      },
+      "card_dev": {
+       "options": 142,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 15,
+       "description": true
+      }
+     },
+     {
+      "tool": "emerge-webrsync",
+      "path": "/usr/sbin/emerge-webrsync",
+      "version": "unknown (no --version)",
+      "man_pages_as_shipped": "none",
+      "doc_dirs": "none",
+      "help_bytes": 583,
+      "help_truncated": false,
+      "card_baseline": {
+       "options": 7,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      },
+      "card_dev": {
+       "options": 7,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      }
+     },
+     {
+      "tool": "eselect",
+      "path": "/usr/sbin/eselect",
+      "version": "eselect 1.4.32",
+      "man_pages_as_shipped": "man1/eselect.1.bz2",
+      "doc_dirs": "doc/eselect-1.4.32-r1,doc/eselect-lib-bin-symlink-0.1.1-r1",
+      "help_bytes": 1678,
+      "help_truncated": false,
+      "card_baseline": {
+       "options": 4,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      },
+      "card_dev": {
+       "options": 4,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      }
+     },
+     {
+      "tool": "portageq",
+      "path": "/usr/sbin/portageq",
+      "version": "Portage 3.0.83",
+      "man_pages_as_shipped": "none",
+      "doc_dirs": "none",
+      "help_bytes": 6410,
+      "help_truncated": false,
+      "card_baseline": {
+       "options": 6,
+       "subcommands": null,
+       "env_vars": 1,
+       "config_files": 0,
+       "description": true
+      },
+      "card_dev": {
+       "options": 6,
+       "subcommands": null,
+       "env_vars": 1,
+       "config_files": 0,
+       "description": true
+      }
+     },
+     {
+      "tool": "qlist",
+      "path": "/usr/sbin/qlist",
+      "version": "portage-utils-0.97.1",
+      "man_pages_as_shipped": "man1/qlist.1.bz2",
+      "doc_dirs": "none",
+      "help_bytes": 1313,
+      "help_truncated": false,
+      "card_baseline": {
+       "options": 22,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      },
+      "card_dev": {
+       "options": 22,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      }
+     }
+    ],
+    "absent_candidates": [
+     "dpkg",
+     "dpkg-deb",
+     "dpkg-query",
+     "dpkg-divert",
+     "dpkg-split",
+     "apt",
+     "apt-get",
+     "apt-cache",
+     "apt-config",
+     "apt-mark",
+     "apt-key",
+     "aptitude",
+     "rpm",
+     "rpm2cpio",
+     "rpmkeys",
+     "rpmquery",
+     "rpmdb",
+     "dnf",
+     "dnf5",
+     "yum",
+     "repoquery",
+     "microdnf",
+     "pacman",
+     "pacman-key",
+     "makepkg",
+     "repo-add",
+     "vercmp",
+     "expac",
+     "zypper",
+     "equery",
+     "nix",
+     "nix-env",
+     "nix-store",
+     "nix-build",
+     "nix-shell",
+     "nix-collect-garbage",
+     "nixos-rebuild",
+     "nix-channel",
+     "nix-instantiate",
+     "nix-prefetch-url",
+     "apk",
+     "brew"
+    ],
+    "carded_baseline": [
+     "ebuild",
+     "emerge",
+     "emerge-webrsync",
+     "eselect",
+     "portageq",
+     "qlist"
+    ],
+    "carded_dev": [
+     "ebuild",
+     "emerge",
+     "emerge-webrsync",
+     "eselect",
+     "portageq",
+     "qlist"
+    ],
+    "uncarded": [],
+    "with_man_as_shipped": [
+     "ebuild",
+     "emerge",
+     "eselect",
+     "qlist"
+    ],
+    "with_help_captured": 6,
+    "help_truncated": []
+   },
+   "config": {
+    "entries": 3,
+    "files": 2,
+    "bytes": 1006,
+    "restricted": 0,
+    "content_hashes": 2
+   },
+   "config_paths": [
+    "/etc/portage/binrepos.conf/gentoo.conf",
+    "/etc/portage/make.conf",
+    "/etc/portage/make.profile"
+   ],
+   "installed": {
+    "total": 292,
+    "by_manager": {
+     "portage": 292
+    },
+    "with_summary": 292,
+    "desc_pct": 100.0,
+    "with_size": 292,
+    "with_homepage": 224,
+    "with_maintainer": 0,
+    "bytes_installed": 1479894971
+   },
+   "repo": {
+    "manager": "portage",
+    "universe": 33683,
+    "method": "emerge-webrsync then find /var/db/repos/gentoo -name \"*.ebuild\" | wc -l",
+    "detail": {
+     "tree_txt": "repos:\ngentoo\nebuilds:\n33683\ncats:\n185"
+    }
+   },
+   "trees": {
+    "dpkg-lib": {
+     "path": "/var/lib/dpkg",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "dpkg-status": {
+     "path": "/var/lib/dpkg/status",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "dpkg-info": {
+     "path": "/var/lib/dpkg/info",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "apt-lists": {
+     "path": "/var/lib/apt/lists",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "apt-cache": {
+     "path": "/var/cache/apt",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "apt-log": {
+     "path": "/var/log/apt",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "rpm-lib": {
+     "path": "/var/lib/rpm",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "dnf-cache": {
+     "path": "/var/cache/dnf",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "dnf-lib": {
+     "path": "/var/lib/dnf",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "libdnf5-cache": {
+     "path": "/var/cache/libdnf5",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "pacman-lib": {
+     "path": "/var/lib/pacman",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "pacman-local": {
+     "path": "/var/lib/pacman/local",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "pacman-sync": {
+     "path": "/var/lib/pacman/sync",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "pacman-cache": {
+     "path": "/var/cache/pacman",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "pacman-pkg": {
+     "path": "/var/cache/pacman/pkg",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "zypp-lib": {
+     "path": "/var/lib/zypp",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "zypp-cache": {
+     "path": "/var/cache/zypp",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "gentoo-vdb": {
+     "path": "/var/db/pkg",
+     "exists": true,
+     "files": 9800,
+     "dirs": 329,
+     "symlinks": 0,
+     "bytes": 50315264,
+     "depth": 3,
+     "capped": false,
+     "du_bytes": null
+    },
+    "gentoo-distfiles": {
+     "path": "/var/cache/distfiles",
+     "exists": true,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 4096,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "gentoo-repos": {
+     "path": "/var/db/repos",
+     "exists": true,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 4096,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "gentoo-binpkgs": {
+     "path": "/var/cache/binpkgs",
+     "exists": true,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 4096,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "nix-store": {
+     "path": "/nix/store",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "nix-var": {
+     "path": "/nix/var/nix",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "nix-db": {
+     "path": "/nix/var/nix/db",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "nix-profiles": {
+     "path": "/nix/var/nix/profiles",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "nix-current": {
+     "path": "/run/current-system",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "apk-db": {
+     "path": "/lib/apk/db",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "apk-cache": {
+     "path": "/var/cache/apk",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    }
+   },
+   "trees_key": {
+    "gentoo-vdb": {
+     "files": 9800,
+     "bytes": 50315264,
+     "du_bytes": null
+    },
+    "gentoo-repos": {
+     "files": 0,
+     "bytes": 4096,
+     "du_bytes": null
+    }
+   },
+   "primary_tree": "gentoo-vdb",
+   "snapshot_files": 41,
+   "snapshot_bytes": 276884
+  },
+  "macos": {
+   "snapshot": "macos-27.3-arm64-2026-12-25",
+   "os_release": {
+    "PRETTY_NAME": "macOS 27.3.1",
+    "ID": "macos"
+   },
+   "image": "",
+   "managers": {
+    "count": 1,
+    "present": [
+     "brew"
+    ],
+    "tools": [
+     {
+      "tool": "brew",
+      "path": "/opt/homebrew/bin/brew",
+      "version": "Homebrew 7.0.22",
+      "man_pages_as_shipped": "brew.1",
+      "doc_dirs": "share/man files=13441",
+      "help_bytes": 476,
+      "help_truncated": false,
+      "card_baseline": null,
+      "card_dev": null
+     }
+    ],
+    "absent_candidates": [
+     "dpkg",
+     "dpkg-deb",
+     "dpkg-query",
+     "dpkg-divert",
+     "dpkg-split",
+     "apt",
+     "apt-get",
+     "apt-cache",
+     "apt-config",
+     "apt-mark",
+     "apt-key",
+     "aptitude",
+     "rpm",
+     "rpm2cpio",
+     "rpmkeys",
+     "rpmquery",
+     "rpmdb",
+     "dnf",
+     "dnf5",
+     "yum",
+     "repoquery",
+     "microdnf",
+     "pacman",
+     "pacman-key",
+     "makepkg",
+     "repo-add",
+     "vercmp",
+     "expac",
+     "zypper",
+     "emerge",
+     "ebuild",
+     "equery",
+     "eselect",
+     "portageq",
+     "qlist",
+     "emerge-webrsync",
+     "nix",
+     "nix-env",
+     "nix-store",
+     "nix-build",
+     "nix-shell",
+     "nix-collect-garbage",
+     "nixos-rebuild",
+     "nix-channel",
+     "nix-instantiate",
+     "nix-prefetch-url",
+     "apk"
+    ],
+    "carded_baseline": [],
+    "carded_dev": [],
+    "uncarded": [
+     "brew"
+    ],
+    "with_man_as_shipped": [
+     "brew"
+    ],
+    "with_help_captured": 1,
+    "help_truncated": []
+   },
+   "config": {
+    "entries": 46,
+    "files": 14,
+    "bytes": 56607,
+    "restricted": 0,
+    "content_hashes": 0
+   },
+   "config_paths": [
+    "/opt/homebrew/etc",
+    "/opt/homebrew/etc/Caddyfile",
+    "/opt/homebrew/etc/Caddyfile.bak",
+    "/opt/homebrew/etc/bash_completion.d",
+    "/opt/homebrew/etc/ca-certificates",
+    "/opt/homebrew/etc/clang",
+    "/opt/homebrew/etc/fish",
+    "/opt/homebrew/etc/fonts",
+    "/opt/homebrew/etc/gitconfig",
+    "/opt/homebrew/etc/gitconfig.default",
+    "/opt/homebrew/etc/gnutls",
+    "/opt/homebrew/etc/julia",
+    "/opt/homebrew/etc/luarocks",
+    "/opt/homebrew/etc/lynx.cfg",
+    "/opt/homebrew/etc/lynx.lss",
+    "/opt/homebrew/etc/mc",
+    "/opt/homebrew/etc/nanorc",
+    "/opt/homebrew/etc/odbc.ini",
+    "/opt/homebrew/etc/odbcinst.ini",
+    "/opt/homebrew/etc/openssl@3",
+    "/opt/homebrew/etc/openssl@4",
+    "/opt/homebrew/etc/pkcs11",
+    "/opt/homebrew/etc/pkcs11.conf.example",
+    "/opt/homebrew/etc/rustup",
+    "/opt/homebrew/etc/slsh.rc",
+    "/opt/homebrew/etc/smartd.conf",
+    "/opt/homebrew/etc/smartd_warning.sh",
+    "/opt/homebrew/etc/target-spec-json-schema.json",
+    "/opt/homebrew/etc/vde2",
+    "/opt/homebrew/etc/vulkan",
+    "/opt/homebrew/etc/wgetrc",
+    "/Users/mds/.config",
+    "/Users/mds/.config/browser-harness",
+    "/Users/mds/.config/btop",
+    "/Users/mds/.config/fish",
+    "/Users/mds/.config/fresh",
+    "/Users/mds/.config/gh",
+    "/Users/mds/.config/htop",
+    "/Users/mds/.config/iterm2",
+    "/Users/mds/.config/mole",
+    "/Users/mds/.homebrew",
+    "/Users/mds/.homebrew/trust.json",
+    "/Users/mds/.homebrew/trust.json.lock",
+    "/Users/mds/.brewfile",
+    "/Users/mds/Brewfile",
+    "/Users/mds/.Brewfile"
+   ],
+   "installed": {
+    "total": 406,
+    "by_manager": {
+     "brew": 309,
+     "brew-cask": 97
+    },
+    "with_summary": 406,
+    "desc_pct": 100.0,
+    "with_size": 0,
+    "with_homepage": 406,
+    "with_maintainer": 0,
+    "bytes_installed": 0
+   },
+   "repo": {
+    "manager": "brew",
+    "universe": 16770,
+    "method": "Homebrew formula.json + cask.json (formulae.brew.sh API, cached 2-R46)",
+    "detail": {
+     "formulae": {
+      "count": 8803,
+      "with_desc": 8803,
+      "desc_pct": 100.0,
+      "bytes": 32905778
+     },
+     "casks": {
+      "count": 7967,
+      "with_desc": 7967,
+      "desc_pct": 100.0,
+      "bytes": 20019853
+     }
+    }
+   },
+   "trees": {
+    "homebrew-prefix": {
+     "path": "/opt/homebrew",
+     "exists": true,
+     "files": 242611,
+     "dirs": 27452,
+     "symlinks": 42301,
+     "bytes": 16852640106,
+     "depth": 18,
+     "capped": false,
+     "du_bytes": 17317736448
+    },
+    "homebrew-cellar": {
+     "path": "/opt/homebrew/Cellar",
+     "exists": true,
+     "files": 203153,
+     "dirs": 22551,
+     "symlinks": 15286,
+     "bytes": 15796315028,
+     "depth": 17,
+     "capped": false,
+     "du_bytes": 16228917248
+    },
+    "homebrew-caskroom": {
+     "path": "/opt/homebrew/Caskroom",
+     "exists": true,
+     "files": 2923,
+     "dirs": 693,
+     "symlinks": 2307,
+     "bytes": 252022717,
+     "depth": 12,
+     "capped": false,
+     "du_bytes": 253784064
+    },
+    "homebrew-etc": {
+     "path": "/opt/homebrew/etc",
+     "exists": true,
+     "files": 192,
+     "dirs": 26,
+     "symlinks": 80,
+     "bytes": 513604,
+     "depth": 2,
+     "capped": false,
+     "du_bytes": 872448
+    },
+    "homebrew-var": {
+     "path": "/opt/homebrew/var",
+     "exists": true,
+     "files": 37,
+     "dirs": 324,
+     "symlinks": 12,
+     "bytes": 28529068,
+     "depth": 6,
+     "capped": false,
+     "du_bytes": 29552640
+    },
+    "homebrew-share-man": {
+     "path": "/opt/homebrew/share/man",
+     "exists": true,
+     "files": 13441,
+     "dirs": 17,
+     "symlinks": 13441,
+     "bytes": 0,
+     "depth": 2,
+     "capped": false,
+     "du_bytes": 0
+    },
+    "homebrew-zsh-functions": {
+     "path": "/opt/homebrew/share/zsh/site-functions",
+     "exists": true,
+     "files": 53,
+     "dirs": 0,
+     "symlinks": 53,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": 0
+    },
+    "homebrew-cache": {
+     "path": "/Users/mds/Library/Caches/Homebrew",
+     "exists": true,
+     "files": 1053,
+     "dirs": 264,
+     "symlinks": 3,
+     "bytes": 43346951,
+     "depth": 5,
+     "capped": false,
+     "du_bytes": 45703168
+    },
+    "homebrew-cache-api": {
+     "path": "/Users/mds/Library/Caches/Homebrew/api",
+     "exists": true,
+     "files": 11,
+     "dirs": 3,
+     "symlinks": 0,
+     "bytes": 34788324,
+     "depth": 1,
+     "capped": false,
+     "du_bytes": 34811904
+    },
+    "homebrew-cache-downloads": {
+     "path": "/Users/mds/Library/Caches/Homebrew/downloads",
+     "exists": true,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": 0
+    }
+   },
+   "trees_key": {
+    "homebrew-prefix": {
+     "files": 242611,
+     "bytes": 16852640106,
+     "du_bytes": 17317736448
+    },
+    "homebrew-cellar": {
+     "files": 203153,
+     "bytes": 15796315028,
+     "du_bytes": 16228917248
+    },
+    "homebrew-caskroom": {
+     "files": 2923,
+     "bytes": 252022717,
+     "du_bytes": 253784064
+    },
+    "homebrew-etc": {
+     "files": 192,
+     "bytes": 513604,
+     "du_bytes": 872448
+    },
+    "homebrew-cache": {
+     "files": 1053,
+     "bytes": 43346951,
+     "du_bytes": 45703168
+    },
+    "homebrew-share-man": {
+     "files": 13441,
+     "bytes": 0,
+     "du_bytes": 0
+    }
+   },
+   "primary_tree": "homebrew-prefix",
+   "snapshot_files": 64,
+   "snapshot_bytes": 56545874
+  },
+  "nixos": {
+   "snapshot": "nixos-system-26.11-arm64-2026-12-25",
+   "os_release": {
+    "PRETTY_NAME": "unknown (no /etc/os-release in the image)",
+    "ID": "nixos"
+   },
+   "image": "sha256:c6d705b3a31501522d4492c4c136d785618a593ea0f30a6be1cbf3e5d8e0fc90 [nixos/nix@sha256:c6d705b3a31501522d4492c4c136d785618a593ea0f30a6be1cbf3e5d8e0fc90]",
+   "managers": {
+    "count": 10,
+    "present": [
+     "nix",
+     "nix-build",
+     "nix-channel",
+     "nix-collect-garbage",
+     "nix-copy-closure",
+     "nix-env",
+     "nix-instantiate",
+     "nix-prefetch-url",
+     "nix-shell",
+     "nix-store"
+    ],
+    "tools": [
+     {
+      "tool": "nix",
+      "path": "/root/.nix-profile/bin/nix",
+      "version": "nix (Nix) 2.36.1",
+      "man_pages_as_shipped": "none",
+      "doc_dirs": "none",
+      "help_bytes": 14496,
+      "help_truncated": false,
+      "card_baseline": {
+       "options": 2,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      },
+      "card_dev": {
+       "options": 2,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      }
+     },
+     {
+      "tool": "nix-build",
+      "path": "/root/.nix-profile/bin/nix-build",
+      "version": "nix-build (Nix) 2.36.1",
+      "man_pages_as_shipped": "none",
+      "doc_dirs": "none",
+      "help_bytes": 38,
+      "help_truncated": false,
+      "card_baseline": {
+       "options": 0,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      },
+      "card_dev": {
+       "options": 0,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      }
+     },
+     {
+      "tool": "nix-channel",
+      "path": "/root/.nix-profile/bin/nix-channel",
+      "version": "nix-channel (Nix) 2.36.1",
+      "man_pages_as_shipped": "none",
+      "doc_dirs": "none",
+      "help_bytes": 40,
+      "help_truncated": false,
+      "card_baseline": {
+       "options": 0,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      },
+      "card_dev": {
+       "options": 0,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      }
+     },
+     {
+      "tool": "nix-collect-garbage",
+      "path": "/root/.nix-profile/bin/nix-collect-garbage",
+      "version": "nix-collect-garbage (Nix) 2.36.1",
+      "man_pages_as_shipped": "none",
+      "doc_dirs": "none",
+      "help_bytes": 48,
+      "help_truncated": false,
+      "card_baseline": {
+       "options": 0,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      },
+      "card_dev": {
+       "options": 0,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      }
+     },
+     {
+      "tool": "nix-copy-closure",
+      "path": "/root/.nix-profile/bin/nix-copy-closure",
+      "version": "nix-copy-closure (Nix) 2.36.1",
+      "man_pages_as_shipped": "none",
+      "doc_dirs": "none",
+      "help_bytes": 45,
+      "help_truncated": false,
+      "card_baseline": {
+       "options": 0,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      },
+      "card_dev": {
+       "options": 0,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      }
+     },
+     {
+      "tool": "nix-env",
+      "path": "/root/.nix-profile/bin/nix-env",
+      "version": "nix-env (Nix) 2.36.1",
+      "man_pages_as_shipped": "none",
+      "doc_dirs": "none",
+      "help_bytes": 36,
+      "help_truncated": false,
+      "card_baseline": {
+       "options": 0,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      },
+      "card_dev": {
+       "options": 0,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      }
+     },
+     {
+      "tool": "nix-instantiate",
+      "path": "/root/.nix-profile/bin/nix-instantiate",
+      "version": "nix-instantiate (Nix) 2.36.1",
+      "man_pages_as_shipped": "none",
+      "doc_dirs": "none",
+      "help_bytes": 44,
+      "help_truncated": false,
+      "card_baseline": {
+       "options": 0,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      },
+      "card_dev": {
+       "options": 0,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      }
+     },
+     {
+      "tool": "nix-prefetch-url",
+      "path": "/root/.nix-profile/bin/nix-prefetch-url",
+      "version": "nix-prefetch-url (Nix) 2.36.1",
+      "man_pages_as_shipped": "none",
+      "doc_dirs": "none",
+      "help_bytes": 45,
+      "help_truncated": false,
+      "card_baseline": {
+       "options": 0,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      },
+      "card_dev": {
+       "options": 0,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      }
+     },
+     {
+      "tool": "nix-shell",
+      "path": "/root/.nix-profile/bin/nix-shell",
+      "version": "nix-shell (Nix) 2.36.1",
+      "man_pages_as_shipped": "none",
+      "doc_dirs": "none",
+      "help_bytes": 38,
+      "help_truncated": false,
+      "card_baseline": {
+       "options": 0,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      },
+      "card_dev": {
+       "options": 0,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      }
+     },
+     {
+      "tool": "nix-store",
+      "path": "/root/.nix-profile/bin/nix-store",
+      "version": "nix-store (Nix) 2.36.1",
+      "man_pages_as_shipped": "none",
+      "doc_dirs": "none",
+      "help_bytes": 38,
+      "help_truncated": false,
+      "card_baseline": {
+       "options": 0,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      },
+      "card_dev": {
+       "options": 0,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      }
+     }
+    ],
+    "absent_candidates": [
+     "dpkg",
+     "dpkg-deb",
+     "dpkg-query",
+     "dpkg-divert",
+     "dpkg-split",
+     "apt",
+     "apt-get",
+     "apt-cache",
+     "apt-config",
+     "apt-mark",
+     "apt-key",
+     "aptitude",
+     "rpm",
+     "rpm2cpio",
+     "rpmkeys",
+     "rpmquery",
+     "rpmdb",
+     "dnf",
+     "dnf5",
+     "yum",
+     "repoquery",
+     "microdnf",
+     "pacman",
+     "pacman-key",
+     "makepkg",
+     "repo-add",
+     "vercmp",
+     "expac",
+     "zypper",
+     "emerge",
+     "ebuild",
+     "equery",
+     "eselect",
+     "portageq",
+     "qlist",
+     "emerge-webrsync",
+     "nixos-rebuild",
+     "apk",
+     "brew"
+    ],
+    "carded_baseline": [
+     "nix",
+     "nix-build",
+     "nix-channel",
+     "nix-collect-garbage",
+     "nix-copy-closure",
+     "nix-env",
+     "nix-instantiate",
+     "nix-prefetch-url",
+     "nix-shell",
+     "nix-store"
+    ],
+    "carded_dev": [
+     "nix",
+     "nix-build",
+     "nix-channel",
+     "nix-collect-garbage",
+     "nix-copy-closure",
+     "nix-env",
+     "nix-instantiate",
+     "nix-prefetch-url",
+     "nix-shell",
+     "nix-store"
+    ],
+    "uncarded": [],
+    "with_man_as_shipped": [],
+    "with_help_captured": 10,
+    "help_truncated": []
+   },
+   "config": {
+    "entries": 1,
+    "files": 0,
+    "bytes": 0,
+    "restricted": 0,
+    "content_hashes": 0
+   },
+   "config_paths": [
+    "/etc/nix/nix.conf"
+   ],
+   "installed": {
+    "total": 122,
+    "by_manager": {
+     "nix": 122
+    },
+    "with_summary": 0,
+    "desc_pct": 0.0,
+    "with_size": 0,
+    "with_homepage": 0,
+    "with_maintainer": 0,
+    "bytes_installed": 0
+   },
+   "repo": {
+    "manager": "nixpkgs-channel",
+    "universe": 105450,
+    "method": "nix-channel nixpkgs-unstable; nix-env -qaP | wc -l",
+    "detail": {
+     "rc": [
+      "rc=0",
+      "105450"
+     ],
+     "err_head": "evaluation warning: 'coqPackages' is deprecated, use 'rocqPackages' instead\nevaluation warning: cudaPackages.cuda_cccl is deprecated, use cccl instead\nevaluation warning: cudaPackages.cuda_nvtx is deprecated, use nvtx instead\nevaluation warning: 'idris' is unmaintained upstream and will be removed in NixOS 27.05. Consider using 'idris2' instead.\nevaluation warning: wrapQtAppsNoGuiHook is deprecate"
+    }
+   },
+   "trees": {
+    "dpkg-lib": {
+     "path": "/var/lib/dpkg",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "dpkg-status": {
+     "path": "/var/lib/dpkg/status",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "dpkg-info": {
+     "path": "/var/lib/dpkg/info",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "apt-lists": {
+     "path": "/var/lib/apt/lists",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "apt-cache": {
+     "path": "/var/cache/apt",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "apt-log": {
+     "path": "/var/log/apt",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "rpm-lib": {
+     "path": "/var/lib/rpm",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "dnf-cache": {
+     "path": "/var/cache/dnf",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "dnf-lib": {
+     "path": "/var/lib/dnf",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "libdnf5-cache": {
+     "path": "/var/cache/libdnf5",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "pacman-lib": {
+     "path": "/var/lib/pacman",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "pacman-local": {
+     "path": "/var/lib/pacman/local",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "pacman-sync": {
+     "path": "/var/lib/pacman/sync",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "pacman-cache": {
+     "path": "/var/cache/pacman",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "pacman-pkg": {
+     "path": "/var/cache/pacman/pkg",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "zypp-lib": {
+     "path": "/var/lib/zypp",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "zypp-cache": {
+     "path": "/var/cache/zypp",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "gentoo-vdb": {
+     "path": "/var/db/pkg",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "gentoo-distfiles": {
+     "path": "/var/cache/distfiles",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "gentoo-repos": {
+     "path": "/var/db/repos",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "gentoo-binpkgs": {
+     "path": "/var/cache/binpkgs",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "nix-store": {
+     "path": "/nix/store",
+     "exists": true,
+     "files": 61512,
+     "dirs": 41439,
+     "symlinks": 2642,
+     "bytes": 883515392,
+     "depth": 15,
+     "capped": false,
+     "du_bytes": null
+    },
+    "nix-var": {
+     "path": "/nix/var/nix",
+     "exists": true,
+     "files": 4,
+     "dirs": 8,
+     "symlinks": 5,
+     "bytes": 8540160,
+     "depth": 4,
+     "capped": false,
+     "du_bytes": null
+    },
+    "nix-db": {
+     "path": "/nix/var/nix/db",
+     "exists": true,
+     "files": 4,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 8503296,
+     "depth": 1,
+     "capped": false,
+     "du_bytes": null
+    },
+    "nix-profiles": {
+     "path": "/nix/var/nix/profiles",
+     "exists": true,
+     "files": 0,
+     "dirs": 2,
+     "symlinks": 4,
+     "bytes": 16384,
+     "depth": 3,
+     "capped": false,
+     "du_bytes": null
+    },
+    "nix-current": {
+     "path": "/run/current-system",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "apk-db": {
+     "path": "/lib/apk/db",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "apk-cache": {
+     "path": "/var/cache/apk",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    }
+   },
+   "trees_key": {
+    "nix-store": {
+     "files": 61512,
+     "bytes": 883515392,
+     "du_bytes": null
+    },
+    "nix-var": {
+     "files": 4,
+     "bytes": 8540160,
+     "du_bytes": null
+    }
+   },
+   "primary_tree": "nix-store",
+   "snapshot_files": 51,
+   "snapshot_bytes": 15266679
+  },
+  "opensuse": {
+   "snapshot": "opensuse-tumbleweed-arm64-2026-12-25",
+   "os_release": {
+    "NAME": "openSUSE Tumbleweed",
+    "ID": "opensuse-tumbleweed",
+    "ID_LIKE": "opensuse suse",
+    "VERSION_ID": "20261223",
+    "PRETTY_NAME": "openSUSE Tumbleweed",
+    "ANSI_COLOR": "0;32",
+    "CPE_NAME": "cpe:2.3:o:opensuse:tumbleweed:20261223:*:*:*:*:*:*:*",
+    "BUG_REPORT_URL": "https://bugzilla.opensuse.org",
+    "SUPPORT_URL": "https://bugs.opensuse.org",
+    "HOME_URL": "https://www.opensuse.org",
+    "DOCUMENTATION_URL": "https://en.opensuse.org/Portal:Tumbleweed",
+    "LOGO": "distributor-logo-Tumbleweed"
+   },
+   "image": "sha256:494137cbe844dec13afe2a62d49f0a75d24ca6d2a41e98c1e7c022b10b8a84d0 [opensuse/tumbleweed@sha256:494137cbe844dec13afe2a62d49f0a75d24ca6d2a41e98c1e7c022b10b8a84d0]",
+   "managers": {
+    "count": 6,
+    "present": [
+     "rpm",
+     "rpm2cpio",
+     "rpmdb",
+     "rpmkeys",
+     "rpmquery",
+     "zypper"
+    ],
+    "tools": [
+     {
+      "tool": "rpm",
+      "path": "/usr/bin/rpm",
+      "version": "RPM version 4.20.1",
+      "man_pages_as_shipped": "none",
+      "doc_dirs": "none",
+      "help_bytes": 12441,
+      "help_truncated": false,
+      "card_baseline": {
+       "options": 125,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      },
+      "card_dev": {
+       "options": 125,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      }
+     },
+     {
+      "tool": "rpm2cpio",
+      "path": "/usr/bin/rpm2cpio",
+      "version": "--version: unknown option",
+      "man_pages_as_shipped": "none",
+      "doc_dirs": "none",
+      "help_bytes": 266,
+      "help_truncated": false,
+      "card_baseline": {
+       "options": 4,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      },
+      "card_dev": {
+       "options": 4,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      }
+     },
+     {
+      "tool": "rpmdb",
+      "path": "/usr/bin/rpmdb",
+      "version": "RPM version 4.20.1",
+      "man_pages_as_shipped": "none",
+      "doc_dirs": "none",
+      "help_bytes": 1704,
+      "help_truncated": false,
+      "card_baseline": {
+       "options": 24,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      },
+      "card_dev": {
+       "options": 24,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      }
+     },
+     {
+      "tool": "rpmkeys",
+      "path": "/usr/bin/rpmkeys",
+      "version": "RPM version 4.20.1",
+      "man_pages_as_shipped": "none",
+      "doc_dirs": "none",
+      "help_bytes": 1656,
+      "help_truncated": false,
+      "card_baseline": {
+       "options": 24,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      },
+      "card_dev": {
+       "options": 24,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      }
+     },
+     {
+      "tool": "rpmquery",
+      "path": "/usr/bin/rpmquery",
+      "version": "RPM version 4.20.1",
+      "man_pages_as_shipped": "none",
+      "doc_dirs": "none",
+      "help_bytes": 9648,
+      "help_truncated": false,
+      "card_baseline": {
+       "options": 85,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      },
+      "card_dev": {
+       "options": 85,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      }
+     },
+     {
+      "tool": "zypper",
+      "path": "/usr/bin/zypper",
+      "version": "zypper 1.14.103",
+      "man_pages_as_shipped": "none",
+      "doc_dirs": "none",
+      "help_bytes": 6885,
+      "help_truncated": false,
+      "card_baseline": {
+       "options": 126,
+       "subcommands": null,
+       "env_vars": 2,
+       "config_files": 0,
+       "description": true
+      },
+      "card_dev": {
+       "options": 126,
+       "subcommands": null,
+       "env_vars": 2,
+       "config_files": 0,
+       "description": true
+      }
+     }
+    ],
+    "absent_candidates": [
+     "dpkg",
+     "dpkg-deb",
+     "dpkg-query",
+     "dpkg-divert",
+     "dpkg-split",
+     "apt",
+     "apt-get",
+     "apt-cache",
+     "apt-config",
+     "apt-mark",
+     "apt-key",
+     "aptitude",
+     "dnf",
+     "dnf5",
+     "yum",
+     "repoquery",
+     "microdnf",
+     "pacman",
+     "pacman-key",
+     "makepkg",
+     "repo-add",
+     "vercmp",
+     "expac",
+     "emerge",
+     "ebuild",
+     "equery",
+     "eselect",
+     "portageq",
+     "qlist",
+     "emerge-webrsync",
+     "nix",
+     "nix-env",
+     "nix-store",
+     "nix-build",
+     "nix-shell",
+     "nix-collect-garbage",
+     "nixos-rebuild",
+     "nix-channel",
+     "nix-instantiate",
+     "nix-prefetch-url",
+     "apk",
+     "brew"
+    ],
+    "carded_baseline": [
+     "rpm",
+     "rpm2cpio",
+     "rpmdb",
+     "rpmkeys",
+     "rpmquery",
+     "zypper"
+    ],
+    "carded_dev": [
+     "rpm",
+     "rpm2cpio",
+     "rpmdb",
+     "rpmkeys",
+     "rpmquery",
+     "zypper"
+    ],
+    "uncarded": [],
+    "with_man_as_shipped": [],
+    "with_help_captured": 6,
+    "help_truncated": []
+   },
+   "config": {
+    "entries": 11,
+    "files": 11,
+    "bytes": 10858,
+    "restricted": 0,
+    "content_hashes": 11
+   },
+   "config_paths": [
+    "/etc/zypp/needreboot",
+    "/etc/zypp/repos.d/repo-debug.repo",
+    "/etc/zypp/repos.d/repo-non-oss.repo",
+    "/etc/zypp/repos.d/repo-openh264.repo",
+    "/etc/zypp/repos.d/repo-oss.repo",
+    "/etc/zypp/repos.d/repo-source.repo",
+    "/etc/zypp/repos.d/repo-update.repo",
+    "/etc/zypp/systemCheck",
+    "/etc/zypp/vendors.d/00-openSUSE.conf",
+    "/etc/zypp/zypp.conf.README",
+    "/etc/zypp/zypper.conf"
+   ],
+   "installed": {
+    "total": 123,
+    "by_manager": {
+     "rpm": 123
+    },
+    "with_summary": 123,
+    "desc_pct": 100.0,
+    "with_size": 123,
+    "with_homepage": 123,
+    "with_maintainer": 123,
+    "bytes_installed": 125882691
+   },
+   "repo": {
+    "manager": "zypper",
+    "universe": 51161,
+    "method": "zypper refresh; zypper pa | wc -l (minus 4 header lines)",
+    "detail": {
+     "raw_lines": 51165,
+     "repos": "Repository priorities are without effect. All enabled repositories share the same priority.\n\n# | Alias         | Name                                   | Enabled | GPG Check | Refresh\n--+---------------+----------------------------------------+---------+-----------+--------\n1 | repo-debug    | openSUSE-Tumbleweed-Debug              | No      | ----      | ----\n2 | repo-non-oss  | openSUSE-Tumbleweed-Non-Oss            | Yes     | (r ) Yes  | Yes\n3 | repo-openh264 | Open H.264 Codec (openSUSE Tumbleweed) | Yes     | (r ) Yes  | Yes\n4 | repo-oss      | openSUSE-Tumbleweed-Oss                | Ye"
+    }
+   },
+   "trees": {
+    "dpkg-lib": {
+     "path": "/var/lib/dpkg",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "dpkg-status": {
+     "path": "/var/lib/dpkg/status",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "dpkg-info": {
+     "path": "/var/lib/dpkg/info",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "apt-lists": {
+     "path": "/var/lib/apt/lists",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "apt-cache": {
+     "path": "/var/cache/apt",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "apt-log": {
+     "path": "/var/log/apt",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "rpm-lib": {
+     "path": "/var/lib/rpm",
+     "exists": true,
+     "files": 1,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 26,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "rpm-sysimage": {
+     "path": "/usr/lib/sysimage/rpm",
+     "exists": true,
+     "files": 3,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 14612816,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "dnf-cache": {
+     "path": "/var/cache/dnf",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "dnf-lib": {
+     "path": "/var/lib/dnf",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "libdnf5-cache": {
+     "path": "/var/cache/libdnf5",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "pacman-lib": {
+     "path": "/var/lib/pacman",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "pacman-local": {
+     "path": "/var/lib/pacman/local",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "pacman-sync": {
+     "path": "/var/lib/pacman/sync",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "pacman-cache": {
+     "path": "/var/cache/pacman",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "pacman-pkg": {
+     "path": "/var/cache/pacman/pkg",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "zypp-lib": {
+     "path": "/var/lib/zypp",
+     "exists": true,
+     "files": 2,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 1170,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "zypp-cache": {
+     "path": "/var/cache/zypp",
+     "exists": true,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "gentoo-vdb": {
+     "path": "/var/db/pkg",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "gentoo-distfiles": {
+     "path": "/var/cache/distfiles",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "gentoo-repos": {
+     "path": "/var/db/repos",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "gentoo-binpkgs": {
+     "path": "/var/cache/binpkgs",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "nix-store": {
+     "path": "/nix/store",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "nix-var": {
+     "path": "/nix/var/nix",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "nix-db": {
+     "path": "/nix/var/nix/db",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "nix-profiles": {
+     "path": "/nix/var/nix/profiles",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "nix-current": {
+     "path": "/run/current-system",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "apk-db": {
+     "path": "/lib/apk/db",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "apk-cache": {
+     "path": "/var/cache/apk",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    }
+   },
+   "trees_key": {
+    "rpm-lib": {
+     "files": 1,
+     "bytes": 26,
+     "du_bytes": null
+    },
+    "rpm-sysimage": {
+     "files": 3,
+     "bytes": 14612816,
+     "du_bytes": null
+    },
+    "zypp-lib": {
+     "files": 2,
+     "bytes": 1170,
+     "du_bytes": null
+    }
+   },
+   "primary_tree": "rpm-sysimage",
+   "snapshot_files": 54,
+   "snapshot_bytes": 9339454
+  },
+  "ubuntu": {
+   "snapshot": "ubuntu-26.04-arm64-2026-12-25",
+   "os_release": {
+    "PRETTY_NAME": "Ubuntu 26.04.1 LTS",
+    "NAME": "Ubuntu",
+    "VERSION_ID": "26.04",
+    "VERSION": "26.04.1 LTS (Resolute Raccoon)",
+    "VERSION_CODENAME": "resolute",
+    "ID": "ubuntu",
+    "ID_LIKE": "debian",
+    "HOME_URL": "https://www.ubuntu.com/",
+    "SUPPORT_URL": "https://help.ubuntu.com/",
+    "BUG_REPORT_URL": "https://bugs.launchpad.net/ubuntu/",
+    "PRIVACY_POLICY_URL": "https://www.ubuntu.com/legal/terms-and-policies/privacy-policy",
+    "UBUNTU_CODENAME": "resolute",
+    "LOGO": "ubuntu-logo"
+   },
+   "image": "sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd [ubuntu@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd]",
+   "managers": {
+    "count": 10,
+    "present": [
+     "apt",
+     "apt-cache",
+     "apt-config",
+     "apt-get",
+     "apt-mark",
+     "dpkg",
+     "dpkg-deb",
+     "dpkg-divert",
+     "dpkg-query",
+     "dpkg-split"
+    ],
+    "tools": [
+     {
+      "tool": "apt",
+      "path": "/usr/bin/apt",
+      "version": "apt 3.2.1 (arm64)",
+      "man_pages_as_shipped": "none",
+      "doc_dirs": "doc/apt",
+      "help_bytes": 1702,
+      "help_truncated": false,
+      "card_baseline": {
+       "options": 84,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      },
+      "card_dev": {
+       "options": 84,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      }
+     },
+     {
+      "tool": "apt-cache",
+      "path": "/usr/bin/apt-cache",
+      "version": "apt 3.2.1 (arm64)",
+      "man_pages_as_shipped": "none",
+      "doc_dirs": "none",
+      "help_bytes": 1197,
+      "help_truncated": false,
+      "card_baseline": {
+       "options": 30,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      },
+      "card_dev": {
+       "options": 30,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      }
+     },
+     {
+      "tool": "apt-config",
+      "path": "/usr/bin/apt-config",
+      "version": "apt 3.2.1 (arm64)",
+      "man_pages_as_shipped": "none",
+      "doc_dirs": "none",
+      "help_bytes": 642,
+      "help_truncated": false,
+      "card_baseline": {
+       "options": 9,
+       "subcommands": null,
+       "env_vars": 1,
+       "config_files": 0,
+       "description": true
+      },
+      "card_dev": {
+       "options": 9,
+       "subcommands": null,
+       "env_vars": 1,
+       "config_files": 0,
+       "description": true
+      }
+     },
+     {
+      "tool": "apt-get",
+      "path": "/usr/bin/apt-get",
+      "version": "apt 3.2.1 (arm64)",
+      "man_pages_as_shipped": "none",
+      "doc_dirs": "none",
+      "help_bytes": 1626,
+      "help_truncated": false,
+      "card_baseline": {
+       "options": 56,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      },
+      "card_dev": {
+       "options": 56,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      }
+     },
+     {
+      "tool": "apt-mark",
+      "path": "/usr/bin/apt-mark",
+      "version": "apt 3.2.1 (arm64)",
+      "man_pages_as_shipped": "none",
+      "doc_dirs": "none",
+      "help_bytes": 1125,
+      "help_truncated": false,
+      "card_baseline": {
+       "options": 8,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      },
+      "card_dev": {
+       "options": 8,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      }
+     },
+     {
+      "tool": "dpkg",
+      "path": "/usr/bin/dpkg",
+      "version": "Debian 'dpkg' package management program version 1.23.7 (arm64).",
+      "man_pages_as_shipped": "none",
+      "doc_dirs": "doc/dpkg",
+      "help_bytes": 4774,
+      "help_truncated": false,
+      "card_baseline": {
+       "options": 80,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      },
+      "card_dev": {
+       "options": 80,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      }
+     },
+     {
+      "tool": "dpkg-deb",
+      "path": "/usr/bin/dpkg-deb",
+      "version": "Debian 'dpkg-deb' package archive backend version 1.23.7 (arm64).",
+      "man_pages_as_shipped": "none",
+      "doc_dirs": "none",
+      "help_bytes": 2810,
+      "help_truncated": false,
+      "card_baseline": {
+       "options": 24,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      },
+      "card_dev": {
+       "options": 37,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      }
+     },
+     {
+      "tool": "dpkg-divert",
+      "path": "/usr/bin/dpkg-divert",
+      "version": "Debian dpkg-divert version 1.23.7 (arm64).",
+      "man_pages_as_shipped": "none",
+      "doc_dirs": "none",
+      "help_bytes": 1376,
+      "help_truncated": false,
+      "card_baseline": {
+       "options": 16,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      },
+      "card_dev": {
+       "options": 16,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      }
+     },
+     {
+      "tool": "dpkg-query",
+      "path": "/usr/bin/dpkg-query",
+      "version": "Debian dpkg-query package management program query tool version 1.23.7 (arm64).",
+      "man_pages_as_shipped": "none",
+      "doc_dirs": "none",
+      "help_bytes": 1646,
+      "help_truncated": false,
+      "card_baseline": {
+       "options": 16,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      },
+      "card_dev": {
+       "options": 29,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      }
+     },
+     {
+      "tool": "dpkg-split",
+      "path": "/usr/bin/dpkg-split",
+      "version": "Debian 'dpkg-split' package split/join tool; version 1.23.7 (arm64).",
+      "man_pages_as_shipped": "none",
+      "doc_dirs": "none",
+      "help_bytes": 1101,
+      "help_truncated": false,
+      "card_baseline": {
+       "options": 14,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      },
+      "card_dev": {
+       "options": 14,
+       "subcommands": null,
+       "env_vars": 0,
+       "config_files": 0,
+       "description": true
+      }
+     }
+    ],
+    "absent_candidates": [
+     "apt-key",
+     "aptitude",
+     "rpm",
+     "rpm2cpio",
+     "rpmkeys",
+     "rpmquery",
+     "rpmdb",
+     "dnf",
+     "dnf5",
+     "yum",
+     "repoquery",
+     "microdnf",
+     "pacman",
+     "pacman-key",
+     "makepkg",
+     "repo-add",
+     "vercmp",
+     "expac",
+     "zypper",
+     "emerge",
+     "ebuild",
+     "equery",
+     "eselect",
+     "portageq",
+     "qlist",
+     "emerge-webrsync",
+     "nix",
+     "nix-env",
+     "nix-store",
+     "nix-build",
+     "nix-shell",
+     "nix-collect-garbage",
+     "nixos-rebuild",
+     "nix-channel",
+     "nix-instantiate",
+     "nix-prefetch-url",
+     "apk",
+     "brew"
+    ],
+    "carded_baseline": [
+     "apt",
+     "apt-cache",
+     "apt-config",
+     "apt-get",
+     "apt-mark",
+     "dpkg",
+     "dpkg-deb",
+     "dpkg-divert",
+     "dpkg-query",
+     "dpkg-split"
+    ],
+    "carded_dev": [
+     "apt",
+     "apt-cache",
+     "apt-config",
+     "apt-get",
+     "apt-mark",
+     "dpkg",
+     "dpkg-deb",
+     "dpkg-divert",
+     "dpkg-query",
+     "dpkg-split"
+    ],
+    "uncarded": [],
+    "with_man_as_shipped": [],
+    "with_help_captured": 10,
+    "help_truncated": []
+   },
+   "config": {
+    "entries": 18,
+    "files": 17,
+    "bytes": 7348,
+    "restricted": 0,
+    "content_hashes": 17
+   },
+   "config_paths": [
+    "/etc/apt/apt.conf.d/01-vendor-ubuntu",
+    "/etc/apt/apt.conf.d/01autoremove",
+    "/etc/apt/apt.conf.d/70debconf",
+    "/etc/apt/apt.conf.d/docker-autoremove-suggests",
+    "/etc/apt/apt.conf.d/docker-clean",
+    "/etc/apt/apt.conf.d/docker-disable-periodic-update",
+    "/etc/apt/apt.conf.d/docker-gzip-indexes",
+    "/etc/apt/apt.conf.d/docker-no-languages",
+    "/etc/apt/sources.list",
+    "/etc/apt/sources.list.d/ubuntu.sources",
+    "/etc/apt/trusted.gpg.d/ubuntu-keyring-2012-cdimage.gpg",
+    "/etc/apt/trusted.gpg.d/ubuntu-keyring-2018-archive.gpg",
+    "/etc/dpkg/dpkg.cfg",
+    "/etc/dpkg/dpkg.cfg.d/docker-apt-speedup",
+    "/etc/dpkg/dpkg.cfg.d/excludes",
+    "/etc/dpkg/origins/debian",
+    "/etc/dpkg/origins/default",
+    "/etc/dpkg/origins/ubuntu"
+   ],
+   "installed": {
+    "total": 87,
+    "by_manager": {
+     "dpkg": 87
+    },
+    "with_summary": 87,
+    "desc_pct": 100.0,
+    "with_size": 87,
+    "with_homepage": 73,
+    "with_maintainer": 87,
+    "bytes_installed": 132672512
+   },
+   "repo": {
+    "manager": "apt",
+    "universe": 83514,
+    "method": "apt-get update -qq; apt-cache pkgnames | wc -l",
+    "detail": {
+     "update_rc": "ok",
+     "names_file_bytes": 1817767,
+     "stats": "Total package names: 182195 (5830 k)\nTotal package structures: 164799 (7251 k)\n  Normal packages: 83058\n  Pure virtual packages: 2296\n  Single virtual packages: 68936\n  Mixed virtual packages: 457\n  Missing: 10052\nTotal distinct source versions: 92307 (2215 k)\nTotal distinct versions: 92307 (8861 k)\nTotal distinct descriptions: 83550 (2005 k)\nTotal dependencies: 535435/135704 (12.9 M)\nTotal ver/file relations: 103819 (1661 k)\nTotal Desc/File relations: 92307 (1477 k)\nTotal Provides mappings: 86542 (2077 k)\nTotal globbed strings: 302417 (7796 k)\nTotal slack space: 88.2 k\nTotal space accounted f"
+    }
+   },
+   "trees": {
+    "dpkg-lib": {
+     "path": "/var/lib/dpkg",
+     "exists": true,
+     "files": 417,
+     "dirs": 5,
+     "symlinks": 0,
+     "bytes": 4243456,
+     "depth": 2,
+     "capped": false,
+     "du_bytes": null
+    },
+    "dpkg-status": {
+     "path": "/var/lib/dpkg/status",
+     "exists": true,
+     "files": 1,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 80959,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "dpkg-info": {
+     "path": "/var/lib/dpkg/info",
+     "exists": true,
+     "files": 402,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 4009984,
+     "depth": 1,
+     "capped": false,
+     "du_bytes": null
+    },
+    "apt-lists": {
+     "path": "/var/lib/apt/lists",
+     "exists": true,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 4096,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "apt-cache": {
+     "path": "/var/cache/apt",
+     "exists": true,
+     "files": 1,
+     "dirs": 2,
+     "symlinks": 0,
+     "bytes": 12288,
+     "depth": 2,
+     "capped": false,
+     "du_bytes": null
+    },
+    "apt-log": {
+     "path": "/var/log/apt",
+     "exists": true,
+     "files": 2,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 32768,
+     "depth": 1,
+     "capped": false,
+     "du_bytes": null
+    },
+    "rpm-lib": {
+     "path": "/var/lib/rpm",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "dnf-cache": {
+     "path": "/var/cache/dnf",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "dnf-lib": {
+     "path": "/var/lib/dnf",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "libdnf5-cache": {
+     "path": "/var/cache/libdnf5",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "pacman-lib": {
+     "path": "/var/lib/pacman",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "pacman-local": {
+     "path": "/var/lib/pacman/local",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "pacman-sync": {
+     "path": "/var/lib/pacman/sync",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "pacman-cache": {
+     "path": "/var/cache/pacman",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "pacman-pkg": {
+     "path": "/var/cache/pacman/pkg",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "zypp-lib": {
+     "path": "/var/lib/zypp",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "zypp-cache": {
+     "path": "/var/cache/zypp",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "gentoo-vdb": {
+     "path": "/var/db/pkg",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "gentoo-distfiles": {
+     "path": "/var/cache/distfiles",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "gentoo-repos": {
+     "path": "/var/db/repos",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "gentoo-binpkgs": {
+     "path": "/var/cache/binpkgs",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "nix-store": {
+     "path": "/nix/store",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "nix-var": {
+     "path": "/nix/var/nix",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "nix-db": {
+     "path": "/nix/var/nix/db",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "nix-profiles": {
+     "path": "/nix/var/nix/profiles",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "nix-current": {
+     "path": "/run/current-system",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "apk-db": {
+     "path": "/lib/apk/db",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    },
+    "apk-cache": {
+     "path": "/var/cache/apk",
+     "exists": false,
+     "files": 0,
+     "dirs": 0,
+     "symlinks": 0,
+     "bytes": 0,
+     "depth": 0,
+     "capped": false,
+     "du_bytes": null
+    }
+   },
+   "trees_key": {
+    "dpkg-lib": {
+     "files": 417,
+     "bytes": 4243456,
+     "du_bytes": null
+    },
+    "dpkg-status": {
+     "files": 1,
+     "bytes": 80959,
+     "du_bytes": null
+    },
+    "apt-lists": {
+     "files": 0,
+     "bytes": 4096,
+     "du_bytes": null
+    },
+    "apt-cache": {
+     "files": 1,
+     "bytes": 12288,
+     "du_bytes": null
+    }
+   },
+   "primary_tree": "dpkg-lib",
+   "snapshot_files": 74,
+   "snapshot_bytes": 1938558
+  }
+ }
+}

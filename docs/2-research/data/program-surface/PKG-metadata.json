@@ -1,0 +1,401 @@
+{
+ "round": "2-R50",
+ "families": {
+  "alpine": {
+   "installed": {
+    "total": 16,
+    "by_manager": {
+     "apk": 16
+    },
+    "with_summary": 16,
+    "desc_pct": 100.0,
+    "with_size": 16,
+    "with_homepage": 16,
+    "with_maintainer": 16,
+    "bytes_installed": 4045235
+   },
+   "repo": {
+    "manager": "apk",
+    "universe": 28576,
+    "method": "apk update; apk search -v | wc -l",
+    "detail": {
+     "search_file_bytes": 2193173
+    }
+   },
+   "trees_key": {
+    "apk-db": {
+     "files": 3,
+     "bytes": 28672,
+     "du_bytes": null
+    }
+   },
+   "trees_total": 32768,
+   "trees_du_total": 0
+  },
+  "arch": {
+   "installed": {
+    "total": 128,
+    "by_manager": {
+     "pacman": 128
+    },
+    "with_summary": 128,
+    "desc_pct": 100.0,
+    "with_size": 128,
+    "with_homepage": 128,
+    "with_maintainer": 128,
+    "bytes_installed": 622883848
+   },
+   "repo": {
+    "manager": "pacman",
+    "universe": 13665,
+    "method": "pacman -Sy --disable-sandbox; pacman -Slq | wc -l",
+    "detail": {
+     "repos": "core\nextra\nalarm\naur\nexit=0\n"
+    }
+   },
+   "trees_key": {
+    "pacman-lib": {
+     "files": 396,
+     "bytes": 4358144,
+     "du_bytes": null
+    },
+    "pacman-local": {
+     "files": 396,
+     "bytes": 4349952,
+     "du_bytes": null
+    },
+    "pacman-sync": {
+     "files": 0,
+     "bytes": 4096,
+     "du_bytes": null
+    },
+    "pacman-cache": {
+     "files": 0,
+     "bytes": 8192,
+     "du_bytes": null
+    }
+   },
+   "trees_total": 8724480,
+   "trees_du_total": 0
+  },
+  "debian": {
+   "installed": {
+    "total": 78,
+    "by_manager": {
+     "dpkg": 78
+    },
+    "with_summary": 78,
+    "desc_pct": 100.0,
+    "with_size": 78,
+    "with_homepage": 67,
+    "with_maintainer": 78,
+    "bytes_installed": 144946176
+   },
+   "repo": {
+    "manager": "apt",
+    "universe": 68294,
+    "method": "apt-get update -qq; apt-cache pkgnames | wc -l",
+    "detail": {
+     "update_rc": "ok",
+     "names_file_bytes": 1272374,
+     "stats": "Total package names: 159911 (5117 k)\nTotal package structures: 143713 (6323 k)\n  Normal packages: 67964\n  Pure virtual packages: 1177\n  Single virtual packages: 64555\n  Mixed virtual packages: 331\n  Missing: 9686\nTotal distinct source versions: 69612 (1671 k)\nTotal distinct versions: 69612 (6195 k)\nTotal distinct descriptions: 68297 (1639 k)\nTotal dependencies: 423641/118444 (10.4 M)\nTotal ver/file relations: 70801 (1133 k)\nTotal Desc/File relations: 69612 (1114 k)\nTotal Provides mappings: 69808 (1675 k)\nTotal globbed strings: 265165 (6472 k)\nTotal slack space: 104 k\nTotal space accounted for:"
+    }
+   },
+   "trees_key": {
+    "dpkg-lib": {
+     "files": 385,
+     "bytes": 4104192,
+     "du_bytes": null
+    },
+    "dpkg-status": {
+     "files": 1,
+     "bytes": 69889,
+     "du_bytes": null
+    },
+    "apt-lists": {
+     "files": 3,
+     "bytes": 241664,
+     "du_bytes": null
+    },
+    "apt-cache": {
+     "files": 0,
+     "bytes": 4096,
+     "du_bytes": null
+    }
+   },
+   "trees_total": 8253697,
+   "trees_du_total": 0
+  },
+  "fedora": {
+   "installed": {
+    "total": 149,
+    "by_manager": {
+     "rpm": 149
+    },
+    "with_summary": 149,
+    "desc_pct": 100.0,
+    "with_size": 149,
+    "with_homepage": 149,
+    "with_maintainer": 149,
+    "bytes_installed": 203531237
+   },
+   "repo": {
+    "manager": "dnf5",
+    "universe": 83451,
+    "method": "dnf -q makecache; dnf -q repoquery --available | wc -l",
+    "detail": {
+     "repolist": "timeout: the monitored command dumped core\nexit=153\n",
+     "note": "dnf5 queryformat does not interpret \\t/\\n: counts only, no summaries"
+    }
+   },
+   "trees_key": {
+    "rpm-lib": {
+     "files": 1,
+     "bytes": 26,
+     "du_bytes": null
+    },
+    "rpm-sysimage": {
+     "files": 5,
+     "bytes": 8343552,
+     "du_bytes": null
+    }
+   },
+   "trees_total": 8347674,
+   "trees_du_total": 0
+  },
+  "gentoo": {
+   "installed": {
+    "total": 292,
+    "by_manager": {
+     "portage": 292
+    },
+    "with_summary": 292,
+    "desc_pct": 100.0,
+    "with_size": 292,
+    "with_homepage": 224,
+    "with_maintainer": 0,
+    "bytes_installed": 1479894971
+   },
+   "repo": {
+    "manager": "portage",
+    "universe": 33683,
+    "method": "emerge-webrsync then find /var/db/repos/gentoo -name \"*.ebuild\" | wc -l",
+    "detail": {
+     "tree_txt": "repos:\ngentoo\nebuilds:\n33683\ncats:\n185"
+    }
+   },
+   "trees_key": {
+    "gentoo-vdb": {
+     "files": 9800,
+     "bytes": 50315264,
+     "du_bytes": null
+    },
+    "gentoo-repos": {
+     "files": 0,
+     "bytes": 4096,
+     "du_bytes": null
+    }
+   },
+   "trees_total": 50327552,
+   "trees_du_total": 0
+  },
+  "macos": {
+   "installed": {
+    "total": 406,
+    "by_manager": {
+     "brew": 309,
+     "brew-cask": 97
+    },
+    "with_summary": 406,
+    "desc_pct": 100.0,
+    "with_size": 0,
+    "with_homepage": 406,
+    "with_maintainer": 0,
+    "bytes_installed": 0
+   },
+   "repo": {
+    "manager": "brew",
+    "universe": 16770,
+    "method": "Homebrew formula.json + cask.json (formulae.brew.sh API, cached 2-R46)",
+    "detail": {
+     "formulae": {
+      "count": 8803,
+      "with_desc": 8803,
+      "desc_pct": 100.0,
+      "bytes": 32905778
+     },
+     "casks": {
+      "count": 7967,
+      "with_desc": 7967,
+      "desc_pct": 100.0,
+      "bytes": 20019853
+     }
+    }
+   },
+   "trees_key": {
+    "homebrew-prefix": {
+     "files": 242611,
+     "bytes": 16852640106,
+     "du_bytes": 17317736448
+    },
+    "homebrew-cellar": {
+     "files": 203153,
+     "bytes": 15796315028,
+     "du_bytes": 16228917248
+    },
+    "homebrew-caskroom": {
+     "files": 2923,
+     "bytes": 252022717,
+     "du_bytes": 253784064
+    },
+    "homebrew-etc": {
+     "files": 192,
+     "bytes": 513604,
+     "du_bytes": 872448
+    },
+    "homebrew-cache": {
+     "files": 1053,
+     "bytes": 43346951,
+     "du_bytes": 45703168
+    },
+    "homebrew-share-man": {
+     "files": 13441,
+     "bytes": 0,
+     "du_bytes": 0
+    }
+   },
+   "trees_total": 0,
+   "trees_du_total": 33911377920
+  },
+  "nixos": {
+   "installed": {
+    "total": 122,
+    "by_manager": {
+     "nix": 122
+    },
+    "with_summary": 0,
+    "desc_pct": 0.0,
+    "with_size": 0,
+    "with_homepage": 0,
+    "with_maintainer": 0,
+    "bytes_installed": 0
+   },
+   "repo": {
+    "manager": "nixpkgs-channel",
+    "universe": 105450,
+    "method": "nix-channel nixpkgs-unstable; nix-env -qaP | wc -l",
+    "detail": {
+     "rc": [
+      "rc=0",
+      "105450"
+     ],
+     "err_head": "evaluation warning: 'coqPackages' is deprecated, use 'rocqPackages' instead\nevaluation warning: cudaPackages.cuda_cccl is deprecated, use cccl instead\nevaluation warning: cudaPackages.cuda_nvtx is deprecated, use nvtx instead\nevaluation warning: 'idris' is unmaintained upstream and will be removed in NixOS 27.05. Consider using 'idris2' instead.\nevaluation warning: wrapQtAppsNoGuiHook is deprecate"
+    }
+   },
+   "trees_key": {
+    "nix-store": {
+     "files": 61512,
+     "bytes": 883515392,
+     "du_bytes": null
+    },
+    "nix-var": {
+     "files": 4,
+     "bytes": 8540160,
+     "du_bytes": null
+    }
+   },
+   "trees_total": 900575232,
+   "trees_du_total": 0
+  },
+  "opensuse": {
+   "installed": {
+    "total": 123,
+    "by_manager": {
+     "rpm": 123
+    },
+    "with_summary": 123,
+    "desc_pct": 100.0,
+    "with_size": 123,
+    "with_homepage": 123,
+    "with_maintainer": 123,
+    "bytes_installed": 125882691
+   },
+   "repo": {
+    "manager": "zypper",
+    "universe": 51161,
+    "method": "zypper refresh; zypper pa | wc -l (minus 4 header lines)",
+    "detail": {
+     "raw_lines": 51165,
+     "repos": "Repository priorities are without effect. All enabled repositories share the same priority.\n\n# | Alias         | Name                                   | Enabled | GPG Check | Refresh\n--+---------------+----------------------------------------+---------+-----------+--------\n1 | repo-debug    | openSUSE-Tumbleweed-Debug              | No      | ----      | ----\n2 | repo-non-oss  | openSUSE-Tumbleweed-Non-Oss            | Yes     | (r ) Yes  | Yes\n3 | repo-openh264 | Open H.264 Codec (openSUSE Tumbleweed) | Yes     | (r ) Yes  | Yes\n4 | repo-oss      | openSUSE-Tumbleweed-Oss                | Ye"
+    }
+   },
+   "trees_key": {
+    "rpm-lib": {
+     "files": 1,
+     "bytes": 26,
+     "du_bytes": null
+    },
+    "rpm-sysimage": {
+     "files": 3,
+     "bytes": 14612816,
+     "du_bytes": null
+    },
+    "zypp-lib": {
+     "files": 2,
+     "bytes": 1170,
+     "du_bytes": null
+    }
+   },
+   "trees_total": 14614012,
+   "trees_du_total": 0
+  },
+  "ubuntu": {
+   "installed": {
+    "total": 87,
+    "by_manager": {
+     "dpkg": 87
+    },
+    "with_summary": 87,
+    "desc_pct": 100.0,
+    "with_size": 87,
+    "with_homepage": 73,
+    "with_maintainer": 87,
+    "bytes_installed": 132672512
+   },
+   "repo": {
+    "manager": "apt",
+    "universe": 83514,
+    "method": "apt-get update -qq; apt-cache pkgnames | wc -l",
+    "detail": {
+     "update_rc": "ok",
+     "names_file_bytes": 1817767,
+     "stats": "Total package names: 182195 (5830 k)\nTotal package structures: 164799 (7251 k)\n  Normal packages: 83058\n  Pure virtual packages: 2296\n  Single virtual packages: 68936\n  Mixed virtual packages: 457\n  Missing: 10052\nTotal distinct source versions: 92307 (2215 k)\nTotal distinct versions: 92307 (8861 k)\nTotal distinct descriptions: 83550 (2005 k)\nTotal dependencies: 535435/135704 (12.9 M)\nTotal ver/file relations: 103819 (1661 k)\nTotal Desc/File relations: 92307 (1477 k)\nTotal Provides mappings: 86542 (2077 k)\nTotal globbed strings: 302417 (7796 k)\nTotal slack space: 88.2 k\nTotal space accounted f"
+    }
+   },
+   "trees_key": {
+    "dpkg-lib": {
+     "files": 417,
+     "bytes": 4243456,
+     "du_bytes": null
+    },
+    "dpkg-status": {
+     "files": 1,
+     "bytes": 80959,
+     "du_bytes": null
+    },
+    "apt-lists": {
+     "files": 0,
+     "bytes": 4096,
+     "du_bytes": null
+    },
+    "apt-cache": {
+     "files": 1,
+     "bytes": 12288,
+     "du_bytes": null
+    }
+   },
+   "trees_total": 8383551,
+   "trees_du_total": 0
+  }
+ }
+}
