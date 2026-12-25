@@ -118,7 +118,7 @@
     "W10",
     "W11"
    ],
-   "limitations": "Gemma Terms of Use (not OSI); 2048-token cap; needs task prompts ('task: search result | query: ', 'title: none | text: '); no fp16 activations; weight-only quantised ONNX is slower than fp32 on CPU \u2014 must use int8-compute build."
+   "limitations": "Gemma Terms of Use (not OSI); 2048-token cap; needs task prompts ('task: search result | query: ', 'title: none | text: '); no fp16 activations; weight-only quantised ONNX is slower than fp32 on CPU — must use int8-compute build."
   },
   {
    "id": "granite-embedding-97m-multilingual-r2",
@@ -252,7 +252,7 @@
     "W14",
     "W15"
    ],
-   "limitations": "CC BY-NC 4.0 \u2014 non-commercial only; no ONNX/GGUF path confirmed."
+   "limitations": "CC BY-NC 4.0 — non-commercial only; no ONNX/GGUF path confirmed."
   },
   {
    "id": "Qwen3-Embedding-0.6B",
@@ -289,7 +289,7 @@
     "W39",
     "W40"
    ],
-   "limitations": "Naive dynamic int8 quantisation degrades badly (cos 0.77; graded D) \u2014 needs q8 block quant; decoder so 32k context costs quadratic attention; ~18x bge-small compute per unit (modeled 15 h for 200k units)."
+   "limitations": "Naive dynamic int8 quantisation degrades badly (cos 0.77; graded D) — needs q8 block quant; decoder so 32k context costs quadratic attention; ~18x bge-small compute per unit (modeled 15 h for 200k units)."
   },
   {
    "id": "bge-m3",
@@ -484,7 +484,7 @@
     "W10",
     "W16"
    ],
-   "limitations": "740M total for text quality equal to the 300m model (61.36 vs 61.15 MMTEB v2) \u2014 the gain is multimodal; not a text-tier upgrade."
+   "limitations": "740M total for text quality equal to the 300m model (61.36 vs 61.15 MMTEB v2) — the gain is multimodal; not a text-tier upgrade."
   },
   {
    "id": "Qwen3-Embedding-4B",
@@ -597,7 +597,7 @@
    "availability": "ST, GGUF",
    "tier": "ultra",
    "scores": {
-    "notes": "dimension 10240 \u2014 largest per-vector cost in this list"
+    "notes": "dimension 10240 — largest per-vector cost in this list"
    },
    "file_int8_mb": 1697.0,
    "build_200k_units": {
@@ -739,6 +739,702 @@
     "W30"
    ],
    "limitations": "512-token cap; 'query: ' prefix required; MMTEB v2 63.22 below Qwen3-0.6B."
+  },
+  {
+   "id": "pplx-embed-v1-0.6b",
+   "name": "pplx-embed-v1-0.6b",
+   "org": "Perplexity",
+   "released": "2026-01",
+   "params_m": 595.8,
+   "dims": 1024,
+   "mrl": "yes (256-1024)",
+   "ctx": 32768,
+   "license": "MIT",
+   "availability": "official ONNX (emits native int8 and binary vectors), community GGUF/MLX, int8/binary by design",
+   "tier": "light",
+   "scores": {
+    "mteb_code_v1_repo": 75.85,
+    "mteb_mmteb_v2_repo": 64.37,
+    "rteb_v1_repo": 69.02
+   },
+   "file_int8_mb": 655.0,
+   "build_200k_units": {
+    "modeled_h": 17.8,
+    "modeled_ms_per_unit": null,
+    "measured": {}
+   },
+   "index_200k": {
+    "fp32_mb": 819.2,
+    "int8_mb": 204.8,
+    "binary_mb": 25.6
+   },
+   "sources": [
+    "W58",
+    "W59",
+    "W60",
+    "W61"
+   ],
+   "limitations": "No instruction prefix by design; mean pooling; bilingual? (card says multilingual). eng-v2 coverage in the repo is 3/41 so the 0.6B LIGHT claim rests on code (12/12) and vendor claims. Built on a diffusion-pretrained Qwen3.",
+   "new_in": "2-R47c",
+   "status": "NEW",
+   "repo_coverage": {
+    "eng_v2": "3/41 (58.22, not comparable)",
+    "code_v1": "12/12",
+    "mmteb_v2": "17/131",
+    "rteb_v1": "3/34"
+   },
+   "part1c_note": "Same 0.6B class as Qwen3-Embedding-0.6B with MIT licence, official ONNX int8-native output and 12/12 code tasks at 75.85 (Qwen3-0.6B 75.42) - a STANDARD-tier alternate; not a LIGHT model on build time."
+  },
+  {
+   "id": "voyage-4-nano",
+   "name": "voyage-4-nano",
+   "org": "MongoDB / Voyage AI",
+   "released": "2026-01",
+   "params_m": 346.5,
+   "dims": 1024,
+   "mrl": "256,512,1024,2048 (default 2048)",
+   "ctx": 32000,
+   "license": "Apache-2.0",
+   "availability": "official GGUF, community ONNX (onnx-community, int8/q4 variants), ST",
+   "tier": "light",
+   "scores": {
+    "rteb_v1_repo_single_task": 71.78
+   },
+   "file_int8_mb": 381.0,
+   "build_200k_units": {
+    "modeled_h": 10.4,
+    "modeled_ms_per_unit": null,
+    "measured": {}
+   },
+   "index_200k": {
+    "fp32_mb": 819.2,
+    "int8_mb": 204.8,
+    "binary_mb": 25.6
+   },
+   "sources": [
+    "W58",
+    "W60",
+    "W63"
+   ],
+   "limitations": "Voyage 4 family in open weights (first Voyage model with weights); repo coverage is far too thin to rank; 32k ctx, MRL, 346M.",
+   "new_in": "2-R47c",
+   "status": "NEW",
+   "repo_coverage": {
+    "eng_v2": "3/41 (72.14, not comparable)",
+    "mmteb_v2": "8/131",
+    "rteb_v1": "1/34"
+   },
+   "part1c_note": "New LIGHT challenger from a commercial vendor; must be measured on our corpus, cannot be placed from public boards."
+  },
+  {
+   "id": "LFM2.5-Embedding-350M",
+   "name": "LFM2.5-Embedding-350M",
+   "org": "LiquidAI",
+   "released": "2026-05",
+   "params_m": 354.5,
+   "dims": 1024,
+   "mrl": "no",
+   "ctx": 512,
+   "license": "LFM Open License v1.0 (not OSI)",
+   "availability": "official GGUF, official MLX (4/8-bit), ExecuTorch, LiteRT; community ONNX int8/fp16",
+   "tier": "light",
+   "scores": {
+    "nanobeir_multilingual_avg": 57.7,
+    "query_ms_reported": "1.5"
+   },
+   "file_int8_mb": 390.0,
+   "build_200k_units": {
+    "modeled_h": 10.6,
+    "modeled_ms_per_unit": null,
+    "measured": {
+     "query_ms_reported": 1.5
+    }
+   },
+   "index_200k": {
+    "fp32_mb": 819.2,
+    "int8_mb": 204.8,
+    "binary_mb": 25.6
+   },
+   "sources": [
+    "W58",
+    "W60",
+    "W64"
+   ],
+   "limitations": "512-token document limit (marketing: 'short-context retrieval'); LFM licence is not OSI; no MTEB-board rows in the repo. Vendor NanoBEIR-multilingual 0.577 vs Qwen3-Embedding-0.6B 0.556.",
+   "new_in": "2-R47c",
+   "status": "NEW",
+   "part1c_note": "Only useful for summary-length units (ours are <=256 tokens at 256 truncation anyway); licence review needed."
+  },
+  {
+   "id": "KaLM-embedding-multilingual-mini-instruct-v2.5",
+   "name": "KaLM-embedding-multilingual-mini-instruct-v2.5",
+   "org": "HIT-TMG / KaLM-Embedding",
+   "released": "2025-09",
+   "params_m": 494.0,
+   "dims": 896,
+   "mrl": "64,128,256,512,896",
+   "ctx": 32768,
+   "license": "Apache-2.0",
+   "availability": "community GGUF; ST",
+   "tier": "light",
+   "scores": {
+    "mteb_eng_v2_repo": 71.29,
+    "eng_v2_retrieval_10_repo": 58.45,
+    "mteb_code_v1_repo": 62.47,
+    "mmteb_v2_repo": 63.46,
+    "rteb_v1_repo": 55.21
+   },
+   "file_int8_mb": 543.0,
+   "build_200k_units": {
+    "modeled_h": 14.8,
+    "modeled_ms_per_unit": null,
+    "measured": {}
+   },
+   "index_200k": {
+    "fp32_mb": 716.8,
+    "int8_mb": 179.2,
+    "binary_mb": 22.4
+   },
+   "sources": [
+    "W58",
+    "W59",
+    "W65"
+   ],
+   "limitations": "Best eng-v2 score in the 11-model LIGHT grid (71.32 on 33 common tasks, above jina-v5-nano 71.09 and EmbeddingGemma-300m 68.28) but it is a 0.5B Qwen2.5 decoder: no official ONNX, no documented Apple-Silicon latency.",
+   "new_in": "2-R47c",
+   "status": "NEW",
+   "repo_coverage": {
+    "eng_v2": "41/41",
+    "code_v1": "12/12",
+    "mmteb_v2": "33/131",
+    "rteb_v1": "15/34"
+   },
+   "part1c_note": "New: the strongest sub-0.5B score on MTEB(eng, v2) in the 41/41 group; must be measured for build time before promotion."
+  },
+  {
+   "id": "EdgeCoder-Multilingual-61M",
+   "name": "EdgeCoder-Multilingual-61M",
+   "org": "knowledgator",
+   "released": "2026-10",
+   "params_m": 61.0,
+   "dims": 384,
+   "mrl": "no",
+   "ctx": 8192,
+   "license": "Apache-2.0",
+   "availability": "community GGUF (881 dl), LiteRT; no official ONNX",
+   "tier": "light",
+   "scores": {
+    "eng_v2_vendor_mean_type": 50.4,
+    "eng_v2_vendor_retrieval": 37.9
+   },
+   "file_int8_mb": 67.0,
+   "build_200k_units": {
+    "modeled_h": 1.8,
+    "modeled_ms_per_unit": null,
+    "measured": {}
+   },
+   "index_200k": {
+    "fp32_mb": 307.2,
+    "int8_mb": 76.8,
+    "binary_mb": 9.6
+   },
+   "sources": [
+    "W60",
+    "W66"
+   ],
+   "limitations": "Code-capable FlashDeBERTa (46 languages, 61M non-embedding params, 142M total); the card's numbers are for an MS MARCO fine-tune of the backbone, not the shipped checkpoint; below mmBERT-small (52.1).",
+   "new_in": "2-R47c",
+   "status": "NEW",
+   "part1c_note": "Code-specialised tiny encoder; interesting only as a lexical-ish baseline for J2 option text."
+  },
+  {
+   "id": "EdgeCoder-31M",
+   "name": "EdgeCoder-31M",
+   "org": "knowledgator",
+   "released": "2026-10",
+   "params_m": 31.0,
+   "dims": 384,
+   "mrl": "no",
+   "ctx": 8192,
+   "license": "Apache-2.0",
+   "availability": "community GGUF, LiteRT",
+   "tier": "light",
+   "scores": {},
+   "file_int8_mb": 34.0,
+   "build_200k_units": {
+    "modeled_h": 0.9,
+    "modeled_ms_per_unit": null,
+    "measured": {}
+   },
+   "index_200k": {
+    "fp32_mb": 307.2,
+    "int8_mb": 76.8,
+    "binary_mb": 9.6
+   },
+   "sources": [
+    "W60",
+    "W66"
+   ],
+   "limitations": "31M DeBERTa-v2 encoder; no published retrieval scores.",
+   "new_in": "2-R47c",
+   "status": "NEW",
+   "part1c_note": "Tiny code encoder; baseline candidate, no evidence yet."
+  },
+  {
+   "id": "blink-code-16M",
+   "name": "blink-code-16M",
+   "org": "Minish (minishlab)",
+   "released": "2026-11",
+   "params_m": 16.0,
+   "dims": 256,
+   "mrl": "no (static)",
+   "ctx": 512,
+   "license": "MIT",
+   "availability": "static lookup table, int8 build 16 MB; no ONNX/GGUF repo (model2vec runtime)",
+   "tier": "light",
+   "scores": {
+    "coir_10of12_repo": 46.82,
+    "rteb_code_7of13_repo": 30.58,
+    "bm25_coir": 42.31,
+    "hybrid_gain_coir": 2.54
+   },
+   "file_int8_mb": 18.0,
+   "build_200k_units": {
+    "modeled_h": 0.5,
+    "modeled_ms_per_unit": null,
+    "measured": {}
+   },
+   "index_200k": {
+    "fp32_mb": 204.8,
+    "int8_mb": 51.2,
+    "binary_mb": 6.4
+   },
+   "sources": [
+    "W58",
+    "W60",
+    "W68"
+   ],
+   "limitations": "Static (no transformer forward pass) - near-zero build cost; scores far below transformer embedders on AppsRetrieval-class tasks but competitive on CoIR as a whole; hybrid with BM25 is the documented use.",
+   "new_in": "2-R47c",
+   "status": "NEW",
+   "repo_coverage": {
+    "code_v1": "10/12",
+    "rteb_code_v1": "7/13"
+   },
+   "part1c_note": "Best evidence in the whole review for hybrid lexical+dense: +2.54 CoIR, +1.33 RTEB(Code), +5.13 CodeEditSearch over blink alone."
+  },
+  {
+   "id": "blink-8M",
+   "name": "blink-8M",
+   "org": "Minish (minishlab)",
+   "released": "2026-11",
+   "params_m": 7.7,
+   "dims": 256,
+   "mrl": "no (static)",
+   "ctx": 512,
+   "license": "MIT",
+   "availability": "static lookup table, 31 MB fp32; model2vec runtime",
+   "tier": "light",
+   "scores": {
+    "mteb_eng_v2_repo": 55.35,
+    "eng_v2_retrieval_vendor_256d": 38.86,
+    "rteb_eng_beta_vendor": 30.76
+   },
+   "file_int8_mb": 8.0,
+   "build_200k_units": {
+    "modeled_h": 0.2,
+    "modeled_ms_per_unit": null,
+    "measured": {}
+   },
+   "index_200k": {
+    "fp32_mb": 204.8,
+    "int8_mb": 51.2,
+    "binary_mb": 6.4
+   },
+   "sources": [
+    "W58",
+    "W60",
+    "W68"
+   ],
+   "limitations": "Static English embedder, 7.7M parameters; 5-6 points below bge-small on MTEB(eng, v2) at ~1/100 the compute; useful only as an ultra-cheap prefilter.",
+   "new_in": "2-R47c",
+   "status": "NEW",
+   "repo_coverage": {
+    "eng_v2": "41/41"
+   },
+   "part1c_note": "Static baseline: sets the floor for 'cheap enough to embed everything'."
+  },
+  {
+   "id": "hs-embed-1",
+   "name": "hs-embed-1",
+   "org": "hindsight-ai",
+   "released": "2026-10",
+   "params_m": 112.0,
+   "dims": 384,
+   "mrl": "64,128,256,384",
+   "ctx": 8192,
+   "license": "MIT",
+   "availability": "int8 ONNX shipped in repo (onnx/model.onnx), ST, TEI",
+   "tier": "light",
+   "scores": {},
+   "file_int8_mb": 123.0,
+   "build_200k_units": {
+    "modeled_h": 3.4,
+    "modeled_ms_per_unit": null,
+    "measured": {}
+   },
+   "index_200k": {
+    "fp32_mb": 307.2,
+    "int8_mb": 76.8,
+    "binary_mb": 9.6
+   },
+   "sources": [
+    "W60",
+    "W67"
+   ],
+   "limitations": "112M ModernBERT with 13M active parameters (98M is the embedding table), 384d, MRL to 64, 8192 ctx; no MTEB rows in the results repo, no published latency; ModernBERT int8 caveat applies.",
+   "new_in": "2-R47c",
+   "status": "NEW",
+   "part1c_note": "Structurally the cheapest transformer-class candidate (13M active params); needs measurement."
+  },
+  {
+   "id": "gte-modernbert-base",
+   "name": "gte-modernbert-base",
+   "org": "Alibaba-NLP (Tongyi)",
+   "released": "2025-01",
+   "params_m": 149.0,
+   "dims": 768,
+   "mrl": "no",
+   "ctx": 8192,
+   "license": "Apache-2.0",
+   "availability": "community ONNX (int8/f16) and GGUF, MLX 8-bit, TEI",
+   "tier": "light",
+   "scores": {
+    "mteb_eng_v2_repo": 73.43,
+    "mteb_code_v1_repo": 71.1,
+    "mteb_eng_v1_vendor": 64.38,
+    "beir_vendor": 46.47,
+    "coir_vendor": 59.24,
+    "loco_vendor": 46.47
+   },
+   "file_int8_mb": 164.0,
+   "build_200k_units": {
+    "modeled_h": 4.5,
+    "modeled_ms_per_unit": null,
+    "measured": {}
+   },
+   "index_200k": {
+    "fp32_mb": 614.4,
+    "int8_mb": 153.6,
+    "binary_mb": 19.2
+   },
+   "sources": [
+    "W58",
+    "W60",
+    "W69"
+   ],
+   "limitations": "Missing from part 1. 149M ModernBERT, 8192 ctx. Its eng-v2 mean is on 27/41 tasks only (not comparable to 41/41 rows); vendor MTEB-en v1 64.38 is above bge-base (63.55). ModernBERT dynamic-int8 caveat applies.",
+   "new_in": "2-R47c",
+   "status": "NEW",
+   "repo_coverage": {
+    "eng_v2": "27/41",
+    "code_v1": "10/12"
+   },
+   "part1c_note": "Missing LIGHT candidate with vendor-published BEIR 46.47 / LoCo 46.47 / CoIR 59.24 at 149M; add to part-2 LIGHT arm."
+  },
+  {
+   "id": "nomic-embed-text-v2-moe",
+   "name": "nomic-embed-text-v2-moe",
+   "org": "nomic-ai",
+   "released": "2025-02",
+   "params_m": 475.0,
+   "dims": 768,
+   "mrl": "64-768",
+   "ctx": 512,
+   "license": "Apache-2.0",
+   "availability": "official GGUF, ONNX, ST",
+   "tier": "light",
+   "scores": {
+    "mteb_eng_v2_repo": 63.38,
+    "eng_v2_retrieval_10_repo": 54.81,
+    "mmteb_v2_repo": 57.64,
+    "rteb_v1_repo": 55.04
+   },
+   "file_int8_mb": 522.0,
+   "build_200k_units": {
+    "modeled_h": 14.2,
+    "modeled_ms_per_unit": null,
+    "measured": {}
+   },
+   "index_200k": {
+    "fp32_mb": 614.4,
+    "int8_mb": 153.6,
+    "binary_mb": 19.2
+   },
+   "sources": [
+    "W58",
+    "W59"
+   ],
+   "limitations": "512-token cap (already noted in part 1's excluded list); 475M total / 305M active MoE; eng v2 63.38 sits between bge-small (60.38 grid) and EmbeddingGemma-300m (68.28); no code bench (2/12).",
+   "new_in": "2-R47c",
+   "status": "NEW",
+   "repo_coverage": {
+    "eng_v2": "41/41",
+    "mmteb_v2": "125/131",
+    "rteb_v1": "29/34"
+   },
+   "part1c_note": "Part 1 excluded it without a score; the repo puts it mid-LIGHT, not excluded-worthy. Keep excluded on the 512 cap and no code evidence."
+  },
+  {
+   "id": "Nemotron-3-Embed-1B",
+   "name": "Nemotron-3-Embed-1B-BF16",
+   "org": "NVIDIA",
+   "released": "2026-07",
+   "params_m": 1140.9,
+   "dims": 2048,
+   "mrl": "sliceable",
+   "ctx": 262144,
+   "license": "OpenMDW-1.1 (not OSI)",
+   "availability": "NVFP4 variant; NIM microservice; no ONNX/GGUF found",
+   "tier": "standard",
+   "scores": {
+    "rteb_v1_repo": 77.12,
+    "mmteb_v2_repo": 56.92,
+    "eng_v2_repo": 40.14
+   },
+   "file_int8_mb": 1255.0,
+   "build_200k_units": {
+    "modeled_h": 34.2,
+    "modeled_ms_per_unit": null,
+    "measured": {}
+   },
+   "index_200k": {
+    "fp32_mb": 1638.4,
+    "int8_mb": 409.6,
+    "binary_mb": 51.2
+   },
+   "sources": [
+    "W58",
+    "W70",
+    "W71"
+   ],
+   "limitations": "1.14B (pruned 3B -> 2B -> 1.14B, distilled from an 8B teacher); licence is NVIDIA's OpenMDW-1.1, not OSI; query:/passage: prefixes; 262k ctx; no local ONNX/GGUF build found.",
+   "new_in": "2-R47c",
+   "status": "NEW",
+   "repo_coverage": {
+    "rteb_v1": "28/34",
+    "mmteb_v2": "13/131",
+    "eng_v2": "3/41"
+   },
+   "part1c_note": "Second-highest RTEB(v1) in the repo (77.12, 28/34) after its 8B sibling; standard-tier quality anchor, licence needs review."
+  },
+  {
+   "id": "Nemotron-3-Embed-8B",
+   "name": "Nemotron-3-Embed-8B-BF16",
+   "org": "NVIDIA",
+   "released": "2026-07",
+   "params_m": 8000.0,
+   "dims": 4096,
+   "mrl": "sliceable",
+   "ctx": 262144,
+   "license": "OpenMDW-1.1 (not OSI)",
+   "availability": "NIM microservice; no ONNX/GGUF found",
+   "tier": "ultra",
+   "scores": {
+    "rteb_v1_repo": 80.06,
+    "mmteb_v2_repo": 66.08
+   },
+   "file_int8_mb": 8800.0,
+   "build_200k_units": {
+    "modeled_h": 239.5,
+    "modeled_ms_per_unit": null,
+    "measured": {}
+   },
+   "index_200k": {
+    "fp32_mb": 3276.8,
+    "int8_mb": 819.2,
+    "binary_mb": 102.4
+   },
+   "sources": [
+    "W58",
+    "W70",
+    "W71"
+   ],
+   "limitations": "RTEB #1 (NVIDIA blog: 78.5% RTEB; repo 80.06 on 29/34); 8B — ultra/API class only, ~226 h modeled ONNX build.",
+   "new_in": "2-R47c",
+   "status": "NEW",
+   "repo_coverage": {
+    "rteb_v1": "29/34",
+    "mmteb_v2": "10/131"
+   },
+   "part1c_note": "Replaces Qwen3-Embedding-8B as the RTEB #1 claim in part 1."
+  },
+  {
+   "id": "zembed-1",
+   "name": "zembed-1",
+   "org": "zeroentropy",
+   "released": "2026-03",
+   "params_m": 4022.5,
+   "dims": 2560,
+   "mrl": "no",
+   "ctx": 40960,
+   "license": "Apache-2.0",
+   "availability": "community GGUF/MLX, fp8/4-bit; no official ONNX",
+   "tier": "ultra",
+   "scores": {
+    "mteb_eng_v2_repo": 62.18,
+    "mteb_code_v1_repo": 92.57
+   },
+   "file_int8_mb": 4425.0,
+   "build_200k_units": {
+    "modeled_h": 120.4,
+    "modeled_ms_per_unit": null,
+    "measured": {}
+   },
+   "index_200k": {
+    "fp32_mb": 2048.0,
+    "int8_mb": 512.0,
+    "binary_mb": 64.0
+   },
+   "sources": [
+    "W58",
+    "W60",
+    "W72"
+   ],
+   "limitations": "4B, 2560d, 40k ctx; repo coverage is partial (21/41 eng, 1/12 code) so neither number is comparable.",
+   "new_in": "2-R47c",
+   "status": "NEW",
+   "repo_coverage": {
+    "eng_v2": "21/41",
+    "code_v1": "1/12"
+   },
+   "part1c_note": "Ultra-class; no evidence it beats the API option at our budget."
+  },
+  {
+   "id": "mxbai-embed-2d-large-v1",
+   "name": "mxbai-embed-2d-large-v1",
+   "org": "mixedbread-ai",
+   "released": "2024-03",
+   "params_m": 335.1,
+   "dims": 1024,
+   "mrl": "2-D: dims x layers",
+   "ctx": 512,
+   "license": "Apache-2.0",
+   "availability": "ONNX in repo (model.onnx, fp16, quantized), ST",
+   "tier": "light",
+   "scores": {
+    "mteb_eng_v2_repo": 72.81,
+    "mmteb_v2_repo": 77.43
+   },
+   "file_int8_mb": 369.0,
+   "build_200k_units": {
+    "modeled_h": 10.0,
+    "modeled_ms_per_unit": null,
+    "measured": {}
+   },
+   "index_200k": {
+    "fp32_mb": 819.2,
+    "int8_mb": 204.8,
+    "binary_mb": 25.6
+   },
+   "sources": [
+    "W58",
+    "W60",
+    "W73"
+   ],
+   "limitations": "Mixedbread's 2-D Matryoshka (dimension and layer truncation); 512 ctx; 27/41 coverage so 72.81 is not comparable; newest mixedbread embedder on the hub (no 2026 successor).",
+   "new_in": "2-R47c",
+   "status": "NEW",
+   "repo_coverage": {
+    "eng_v2": "27/41",
+    "mmteb_v2": "15/131"
+   },
+   "part1c_note": "Confirms mixedbread's newest embedder line is still 2d-large-v1 + mxbai-embed-large-v1; no 2026 release."
+  },
+  {
+   "id": "jina-embeddings-v5-text-small",
+   "name": "jina-embeddings-v5-text-small",
+   "org": "Jina AI",
+   "released": "2026-01",
+   "params_m": 596.0,
+   "dims": 1024,
+   "mrl": "32-1024",
+   "ctx": 32768,
+   "license": "CC-BY-NC-4.0",
+   "availability": "official GGUF and official MLX, ST",
+   "tier": "excluded",
+   "scores": {
+    "mteb_eng_v2_repo": 71.16,
+    "mteb_code_v1_repo": 73.34,
+    "mmteb_v2_repo": 66.73,
+    "rteb_v1_repo": 67.72
+   },
+   "file_int8_mb": 656.0,
+   "build_200k_units": {
+    "modeled_h": 17.8,
+    "modeled_ms_per_unit": null,
+    "measured": {}
+   },
+   "index_200k": {
+    "fp32_mb": 819.2,
+    "int8_mb": 204.8,
+    "binary_mb": 25.6
+   },
+   "sources": [
+    "W58",
+    "W60"
+   ],
+   "limitations": "CC-BY-NC-4.0 - non-commercial, excluded; 0.6B with 40/41 eng-v2 coverage.",
+   "new_in": "2-R47c",
+   "status": "NEW",
+   "repo_coverage": {
+    "eng_v2": "40/41",
+    "code_v1": "12/12",
+    "mmteb_v2": "125/131",
+    "rteb_v1": "15/34"
+   },
+   "part1c_note": "Licence excludes it; recorded because it is the strongest 0.6B on eng v2 (71.16) and shows the NCCL tier is where the quality is."
+  },
+  {
+   "id": "bge-en-icl",
+   "name": "bge-en-icl",
+   "org": "BAAI",
+   "released": "2024-07",
+   "params_m": 7110.0,
+   "dims": 4096,
+   "mrl": "no",
+   "ctx": 32768,
+   "license": "Apache-2.0",
+   "availability": "community GGUF/GPTQ; ST",
+   "tier": "excluded",
+   "scores": {
+    "mteb_eng_v2_repo": 80.57,
+    "mmteb_v2_repo": 82.71
+   },
+   "file_int8_mb": 7821.0,
+   "build_200k_units": {
+    "modeled_h": 212.9,
+    "modeled_ms_per_unit": null,
+    "measured": {}
+   },
+   "index_200k": {
+    "fp32_mb": 3276.8,
+    "int8_mb": 819.2,
+    "binary_mb": 102.4
+   },
+   "sources": [
+    "W58",
+    "W60",
+    "W76"
+   ],
+   "limitations": "7B Mistral-based in-context-learning embedder: needs example passages in every query; 80.57 on 25/41 tasks; not indexable at our budget.",
+   "new_in": "2-R47c",
+   "status": "NEW",
+   "repo_coverage": {
+    "eng_v2": "25/41",
+    "mmteb_v2": "15/131"
+   },
+   "part1c_note": "In-context learning does not fit an offline 200k index; excluded."
   }
  ],
  "rerankers": [
@@ -1034,5 +1730,141 @@
    "counted": 5884,
    "locale_dirs": 169
   }
+ },
+ "part1c": {
+  "round": "2-R47c",
+  "generated": "2026-12-25",
+  "what_changed": [
+   "20 new sources (W58-W89) in EMB-web2.json; 73 search calls across 6 providers (part 1: 48 calls, 2 providers).",
+   "Objective board numbers recomputed from the MTEB results repository for 59 model dirs on MTEB(eng, v2), MTEB(Code, v1), MTEB(Multilingual, v2), RTEB(v1)/(eng)/(Code) with coverage n/of on every row.",
+   "17 new embedder rows added (marked new_in 2-R47c, status NEW); 6 corrections logged in 'corrections'.",
+   "LIGHT shortlist unchanged (bge-small control, granite-97m-r2, EmbeddingGemma-300m, harrier-270m); gte-modernbert-base and KaLM-v2.5 are added as additional LIGHT challengers to measure; voyage-4-nano is a watch item with no comparable public numbers.",
+   "STANDARD shortlist unchanged (Qwen3-Embedding-0.6B first) but its build-time penalty is now known to be path-dependent (MLX vs ONNX CPU); pplx-embed-v1-0.6b added as alternate (MIT, official ONNX int8-native, code 75.85 at 12/12).",
+   "ULTRA: API pass still; RTEB ceiling is NVIDIA Nemotron-3-Embed-8B/1B; Microsoft Embedding 1 (Azure preview) added as API option.",
+   "RERANKER shortlist unchanged; FreshStack reports rerankers did not improve first-stage retrieval on 2/5 technical-doc topics."
+  ],
+  "corrections": [
+   {
+    "id": "X-1",
+    "what": "RTEB #1 holder",
+    "part1": "Qwen3-Embedding-8B still 1st on RTEB as of 2026-11-23 (W37, maximem blog)",
+    "part1c": "NVIDIA Nemotron-3-Embed-8B #1 since 2026-07 (W71); repo RTEB(v1) 80.06 (29/34) vs Qwen3-8B 73.70 (29/34); Nemotron-3-Embed-1B 77.12 (28/34)",
+    "sources": [
+     "W71",
+     "W58"
+    ]
+   },
+   {
+    "id": "X-2",
+    "what": "jina v5 binary availability",
+    "part1": "ONNX/GGUF builds exist for every shortlisted model except jina v5 (W52)",
+    "part1c": "jina-embeddings-v5-text-nano/small have official GGUF (retrieval-variant) and official MLX repos (W60); licence CC-BY-NC-4.0 still excludes them",
+    "sources": [
+     "W60"
+    ]
+   },
+   {
+    "id": "X-3",
+    "what": "EmbeddingGemma-2 text quality",
+    "part1": "text quality unchanged (61.36 vs 61.15 MMTEB v2) (W57)",
+    "part1c": "holds on the card (61.36 vs 61.15; eng v2 68.46 vs 68.35) but the results-repo submission is 66.31 (41/41) vs 68.56 for 300m, with 4 tasks far below (ArguAna 59.83 vs 71.54; FiQA 32.33 vs 47.74; Touche2020 43.43 vs 58.90; StackExchangeClustering 64.08 vs 90.94); prompt setup unverified",
+    "sources": [
+     "W58",
+     "W74"
+    ]
+   },
+   {
+    "id": "X-4",
+    "what": "Apple Silicon build-time column",
+    "part1": "modeled from parameter count on ONNX CPU; Qwen3-0.6B 17.8 h; explicitly excluded GPU/Metal/CoreML paths",
+    "part1c": "measured third-party MLX: Qwen3-0.6B 44,000 tokens/s at batch 32 on M2 Max (~20 min for 51.2M tokens) and 1-3 ms single; bge-small measured on 5 backends (llama.cpp Metal 1,176 sentences/s short bucket on M5 Max, MLX batch=100 3,099); the modeled column must be replaced by measurement for any MLX candidate",
+    "sources": [
+     "W77",
+     "W78"
+    ]
+   },
+   {
+    "id": "X-5",
+    "what": "int8 safety for ModernBERT shortlist rows",
+    "part1": "int8 storage near-free (~1 %), int8 compute needed for CPU speed",
+    "part1c": "naive dynamic int8 on ModernBERT (granite r2, gte-modernbert, hs-embed-1) collapses: min cosine 0.966, STS Spearman 0.979; selective FP32 for 84 nodes (attention MatMuls + mlp.Wo) restores 0.9988 and still gives 2.89x FP32 speed",
+    "sources": [
+     "W79"
+    ]
+   },
+   {
+    "id": "X-6",
+    "what": "nomic-embed-text-v2-moe excluded without a score",
+    "part1": "excluded (512 cap, MoE, no measured gain)",
+    "part1c": "repo: MTEB(eng,v2) 63.38 (41/41), retrieval 54.81, MMTEB v2 57.64, RTEB(v1) 55.04 - mid-LIGHT, above bge-small, below EmbeddingGemma-300m; 512 cap and missing code evidence still justify exclusion",
+    "sources": [
+     "W58"
+    ]
+   }
+  ],
+  "delivery_evidence": {
+   "hybrid": "add lexical: static blink-code + BM25 +2.54 CoIR / +1.33 RTEB(Code) / +5.13 CodeEditSearch over blink alone; BM25 alone 42.31 CoIR, 43.4 BEIR-18; TF-IDF graph index is the free lexical arm (W68, W82)",
+   "prefix": "follow the card: E5 prefixes required (FiQA -1.6 nDCG@10 dropped; wrong prefix -22.1); bge instruction optional; MiniLM never prefixed; instruction tuning worth ~2-3% (pplx); EmbeddingGemma needs task prompts (W81, W61, W74)",
+   "mrl": "768->256 costs 0.68 eng2 / 2.50 code; 768->128 costs 2.78 / 7.27; index is 77-205 MB int8 so MRL is optional speed, not storage (W74)",
+   "late_interaction": "ColBERT +1-5 pts over dense at same backbone but ~42x MiniLM index (62 KiB/passage), PLAID 92 MB / 608k vectors; not worth it for 200k short units (W83, W64, W86)",
+   "apple_silicon_speeds": {
+    "bge-small sentences/s short bucket (M5 Max / M4 Pro)": {
+     "llama.cpp Metal": [
+      1176,
+      933
+     ],
+     "MLX batch=100": [
+      3099,
+      869
+     ],
+     "MLX batch=1": [
+      562,
+      384
+     ],
+     "CoreML GPU": [
+      572,
+      173
+     ],
+     "CoreML ANE": [
+      89,
+      80
+     ],
+     "CoreML CPU": [
+      59,
+      73
+     ]
+    },
+    "Qwen3-Embedding-0.6B MLX (M2 Max)": {
+     "single_embedding_ms": "1-3",
+     "batch32_tokens_per_s": 44000
+    },
+    "LFM2.5-Embedding-350M": {
+     "query_ms_reported": 1.5
+    }
+   }
+  },
+  "mteb_common_grid": {
+   "eng_v2_33of41_11_light_models": {
+    "BAAI__bge-small-en-v1.5": 60.38,
+    "google__embeddinggemma-300m": 68.28,
+    "microsoft__harrier-oss-v1-270m": 66.94,
+    "ibm-granite__granite-embedding-english-r2": 63.18,
+    "nomic-ai__nomic-embed-text-v1.5": 58.22,
+    "mixedbread-ai__mxbai-embed-large-v1": 62.39,
+    "Snowflake__snowflake-arctic-embed-l-v2.0": 63.01,
+    "intfloat__multilingual-e5-large-instruct": 64.38,
+    "jinaai__jina-embeddings-v5-text-nano": 71.09,
+    "KaLM-Embedding__KaLM-embedding-multilingual-mini-instruct-v2.5": 71.32,
+    "ibm-granite__granite-embedding-small-english-r2": 61.49
+   }
+  },
+  "seen_but_not_added": [
+   "google/embeddinggemma-biomed (2026-11, Gemma licence, biomedical domain)",
+   "mistralai/Mistral-Multimodal-Embed-1B (2026-11, Apache-2.0, multimodal; no board rows)",
+   "tencent/WeMM-Embedding-2B/9B, Qwen3-VL-Embedding-2B/8B, jina v5 omni (multimodal/omni, out of scope)",
+   "KaLM-Embedding-Gemma3-12B-2511 (12B), nvidia Nemotron-3.5-Embed-1B/8B (newer NVIDIA line, 22 result files, no bench rows yet)",
+   "Linkup-Platform/linkup-racine-late / -sparse (2026-12, ModernBERT late-interaction/sparse, 298 downloads - too new to assess)",
+   "allenai/specter3-base (2026-12, scientific domain)"
+  ]
  }
 }

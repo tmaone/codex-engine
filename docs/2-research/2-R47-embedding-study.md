@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | **Item** | 2-R47 part 1 of 2 — web research on embedding and reranker models, tier shortlists, benchmark design; **no model downloads, no inference** (part 2) |
-| **Status** | complete — 48 search queries, 57 sources registered in `EMB-web.json`, 22 embedders + 6 rerankers + 10 API models profiled |
+| **Status** | complete — 48 search queries, 57 sources registered in `EMB-web.json`, 22 embedders + 6 rerankers + 10 API models profiled; **part 1c appended (§13): 73 more calls across 6 providers, 32 sources (W58–W89), per-task MTEB-results numbers for 59 model dirs, 17 new rows, 6 corrections** |
 | **Basis** | `2-R34` (F1 graph, bge-small int8, 6,231 units), `2-R35` (87 % program hit@5, top-14 labels), `2-R40` (122,474 units, TF-IDF fallback), `2-R41` (config/env), `2-R43` (lingual study, 82 knobs), `2-R45` (46,548 docs, 106,501 options), `2-R46`; `probes/graph/embed.py`; `data/cards`, `data/docs`, `data/graph` |
-| **Artifacts** | `docs/2-research/data/program-surface/EMB-web.json`, `EMB-candidates.json`, `EMB-bmark.json` |
+| **Artifacts** | `docs/2-research/data/program-surface/EMB-web.json`, `EMB-candidates.json`, `EMB-bmark.json`; part 1c: `EMB-web2.json` |
 | **Host** | macOS 27.3.1, Apple M1, 16 GB (all latency claims are for this class of machine unless marked measured/modeled) |
 | **Feeds** | part 2 (the measurement), protocol 28 claims, the retrieval layer design |
 
@@ -445,3 +445,305 @@ with the model). What would change the conclusion: a measured recall@5 gap of >1
 | protocol 27 documentation corpus | record that 5,884 translated pages (169 locale dirs) are unparsed and gate J6 on that parse |
 | (new) protocol 30 embedding layer | pin: unit variants C1/O2/D3/E0/K0, tier shortlists, index build time as a first-class metric, licence filter (no CC-BY-NC) |
 | probe layout | `probes/embed/{bmark_sets.py,run_bench.py,score.py}` in part 2; outputs `EMB-results.json`, `EMB-qsents.jsonl` |
+
+
+## 13. Part 1c — deep fan-out verification (2-R47c)
+
+*Second, deeper pass over the same question: multi-provider fan-out (not brave+exa), the MTEB results
+repository read directly for per-task numbers, an HF catalogue sweep, availability/quantisation and
+Apple-Silicon speed checks, and the retrieval-design evidence (hybrid, late interaction, prefixes,
+MRL). No model downloads, no inference, no API spend. Machine-readable: `EMB-web2.json` (37
+research queries + 36 per-provider sweep calls, 32 new sources W58–W89, 20 claims C1c-1..C1c-20,
+the recomputed board tables) and 17 new rows + 6 corrections in `EMB-candidates.json → part1c`.
+Part 1's sections and tables are not rewritten; where a part-1 fact is superseded it is listed in
+§13.9.*
+
+### 13.1 Method and yield
+
+| Provider route | Calls | Results kept | Notes |
+|---|---|---|---|
+| `web_search_plus(mode=research, count=20)` | 37 | 740 | fused tavily+exa on 35/37 queries, brave on 2; 20 results/query, 4–20 unique domains (mean 13) |
+| explicit per-provider sweep (`provider=brave, exa, parallel, keenable, tavily, firecrawl`, count=20) | 36 (6 queries × 6) | 656 | **all six answered**; 108–110 results and 38–74 unique domains per query; keenable capped at 10 |
+| **total** | **73** | **1,396** | part 1: 48 calls, brave+exa only |
+
+Primary reads this pass: sparse clone of `embeddings-benchmark/results` (HEAD 2026-12-25, 850 model
+dirs, 60 checked out, per-task JSON parsed locally) and the `mteb` benchmark definition files for
+the task lists; HF API for 309 catalogue repos plus `config.json`, `README.md`, safetensors totals
+and sibling file lists for 40 repos; arXiv API for 2 abstracts; 12 pages parsed for numbers.
+The MTEB leaderboard is still a JS app — the repository is the primary source and replaces the
+model-card/secondary-snapshot numbers part 1 had to use.
+
+### 13.2 Objective scores from the MTEB results repository
+
+Computed locally: per task, mean of `main_score` on the eval split, hf-subset-filtered where the
+benchmark names subsets (AmazonCounterfactual `en`, STS17 `en-en`, STS22.v2 `en`); benchmark =
+unweighted mean over the tasks present; **coverage (n/of) is printed with every number** because
+most 2026 submissions are partial. Not the leaderboard's own aggregation. Task counts in the current
+definition: MTEB(eng, v2) 41, MTEB(Code, v1) 12, MTEB(Multilingual, v2) 131, RTEB(v1) 34.
+
+**LIGHT candidates on a common 33-of-41 eng-v2 grid** (11 models, tasks present for all):
+
+| Model | eng v2 (33-task grid) | eng v2 all 41 | Code v1 (12) | MMTEB v2 (131) | RTEB v1 (34) |
+|---|---|---|---|---|---|
+| KaLM-embedding-multilingual-mini-instruct-v2.5 | **71.32** | 71.29 (41/41) | 62.47 | 63.46 (33/131) | 55.21 (15/34) |
+| jina-embeddings-v5-text-nano *(CC-BY-NC)* | 71.09 | 70.96 (41/41) | 71.09 | 65.23 (125/131) | 64.84 (15/34) |
+| embeddinggemma-300m | 68.28 | 68.56 (41/41) | 68.76 | 61.00 (125/131) | 61.15 (16/34) |
+| harrier-oss-v1-270m | 66.94 | 67.15 (41/41) | 63.44 | 66.07 (125/131) | 59.17 (29/34) |
+| multilingual-e5-large-instruct | 64.38 | 65.11 (41/41) | 60.55 (11/12) | 63.39 (125/131) | 61.62 (28/34) |
+| granite-embedding-english-r2 | 63.18 | 62.84 (41/41) | 57.22 | 64.19 (24/131) | 51.88 (28/34) |
+| snowflake-arctic-embed-l-v2.0 | 63.01 | 63.12 (41/41) | 53.24 (11/12) | 57.03 (125/131) | 61.74 (28/34) |
+| mxbai-embed-large-v1 | 62.39 | 63.54 (41/41) | 47.90 (11/12) | 45.88 (125/131) | 47.03 (28/34) |
+| granite-embedding-small-english-r2 | 61.49 | 61.07 (41/41) | 55.84 | 62.21 (24/131) | 49.35 (28/34) |
+| **bge-small-en-v1.5** (control) | 60.38 | 61.48 (41/41) | 47.33 (11/12) | 43.68 (125/131) | 43.77 (28/34) |
+| nomic-embed-text-v1.5 | 58.22 | 59.51 (41/41) | 40.39 (11/12) | 44.27 (125/131) | 19.69 (6/34) |
+
+New rows on the same boards: **pplx-embed-v1-0.6b** code v1 75.85 (12/12), MMTEB 64.37 (17/131),
+eng v2 58.22 (3/41 only); **gte-modernbert-base** eng v2 73.43 (27/41), code 71.10 (10/12), vendor
+MTEB-en v1 64.38 / BEIR 46.47 / CoIR 59.24; **KaLM-v2.5** as above; **blink-8M** eng v2 55.35 (41/41);
+**blink-code-16M** CoIR 46.82 (10/12); **Nemotron-3-Embed-1B** RTEB 77.12 (28/34); **Nemotron-3-Embed-8B**
+RTEB 80.06 (29/34); **voyage-4-nano** RTEB 71.78 on **one** task (1/34) — no comparable number.
+
+Readings:
+
+- **The LIGHT ordering is stable and the spread is ~11 points**: 71.3 (KaLM-v2.5) → 60.4 (bge-small)
+  on 33 common tasks. EmbeddingGemma-300m (68.28) and harrier-270m (66.94) are where part 1 put them;
+  **granite-97m-r2 cannot be placed on this grid** (29/41 tasks), its 60.35 all-task mean is depressed
+  by the 12 missing tasks and must not be compared with the 41/41 rows.
+- **The ordering inverts on retrieval-only and on code.** On the 10 eng-v2 retrieval tasks (41/41
+  models): Qwen3-8B 69.44 > Qwen3-4B 68.46 > gemini-001 64.35 > **Qwen3-0.6B 61.83** > jina-v5-nano
+  58.80 > arctic-l-v2 58.56 = KaLM-v2.5 58.45 = harrier-0.6b 58.45 > granite-english-r2 56.43 >
+  EmbeddingGemma-300m 55.69 > bge-small 55.36 > harrier-270m 53.90 > embeddinggemma-2 51.33. On
+  MTEB(Code, v1) (12/12 models): Qwen3-8B 80.69, Qwen3-4B 80.07, pplx-embed-v1-4b 78.73,
+  embeddinggemma-2 77.88, gemini-001 76.00, **pplx-embed-v1-0.6b 75.85**, **Qwen3-0.6B 75.42**,
+  jina-v5-small 73.34, harrier-0.6b 72.17, jina-v5-nano 71.09, EmbeddingGemma-300m 68.76,
+  harrier-270m 63.44, granite-97m-r2 60.43, granite-english-r2 57.22, **bge-small 47.33**,
+  nomic-v1.5 40.39, mxbai-large 47.90.
+- **Per-task code numbers say where the gap is** (nDCG@10): `AppsRetrieval` — bge-small 5.64,
+  nomic-v1.5 3.21, mxbai 6.05, granite-english-r2 13.96, harrier-270m 18.16, granite-97m 50.24,
+  Qwen3-0.6B 75.34, EmbeddingGemma-300m 84.39, embeddinggemma-2 89.29, Nemotron-3-1B 85.57;
+  `SyntheticText2SQL` (synthetic text → SQL, the closest board analogue to our structured records) —
+  bge-small 45.12, nomic-v1.5 48.12, granite-97m 52.31, EmbeddingGemma-300m 58.42, harrier-270m 59.65,
+  Qwen3-0.6B 76.74, Qwen3-8B 78.75; `CodeSearchNetRetrieval` is flat (77–93 for every 2024+ model).
+  A query→command retrieval task resembles AppsRetrieval/SyntheticText2SQL far more than
+  CodeSearchNet — which is the mechanism behind the F1 misses part 1 recorded, and argues for
+  measuring `AppsRetrieval`-class ability in part 2.
+- **RTEB(v1) (held-out retrieval) with ≥28 of 34 tasks**: Nemotron-3-Embed-8B 80.06 (29), Nemotron-3-Embed-1B
+  77.12 (28), gemini-embedding-001 76.61 (28), voyage-4 76.08 (29), Qwen3-8B 73.70 (29), Qwen3-4B
+  71.92 (29), text-embedding-3-large 65.95 (28), arctic-l-v2 61.74 (28), e5-large-instruct 61.62 (28),
+  bge-m3 59.18 (28), harrier-270m 59.17 (29), text-embedding-3-small 59.17 (28), nomic-v2-moe 55.04
+  (29), granite-english-r2 51.88 (28), bge-large 48.90 (28), bge-base 47.40 (28), mxbai-large 47.03
+  (28), bge-small 43.77 (28). RTEB(eng, v1) and RTEB(Code, v1) are thinner still (19–20/21 and 8–9/13).
+- **Two score discrepancies worth measuring rather than trusting.** (a) The repository submission for
+  **embeddinggemma-2 is 66.31 on eng v2 (41/41), 2.15 below its card's 68.46** and below
+  embeddinggemma-300m 68.56; the biggest per-task gaps are ArguAna 59.83 vs 71.54, FiQA2018 32.33 vs
+  47.74, Touche2020 43.43 vs 58.90, StackExchangeClustering 64.08 vs 90.94 — prompt/task-prefix setup
+  is the likely cause and is not verified here. Part 1's "text quality unchanged" holds on the card
+  (61.36 vs 61.15 MMTEB v2; code 78.68 vs 68.76) but not in the repository. (b) **Part 1's "Qwen3-Embedding-8B
+  still 1st on RTEB in Nov 2026" is stale**: NVIDIA announced Nemotron-3-Embed-8B as RTEB #1 in July
+  2026 (78.5 %) and the repository agrees (80.06 vs 73.70).
+
+### 13.3 HF catalogue sweep — what was missing, what does not exist
+
+HF API, `pipeline_tag=feature-extraction`, top 100 by downloads, likes and trending + 18 vendor
+searches = 309 distinct repos screened (2025–2026 `createdAt`). 17 rows added to
+`EMB-candidates.json` (marked `NEW`), all with params from safetensors, dims/ctx from `config.json`,
+licence and ONNX/GGUF/MLX from the sibling file lists:
+
+| New model (year) | Params | Dims (MRL) | Ctx | Licence | Builds | Note |
+|---|---|---|---|---|---|---|
+| **pplx-embed-v1-0.6b** (2026-01) | 596M | 1024 (256–1024) | 32k | MIT | official ONNX (int8+binary out), GGUF/MLX community | code 75.85 (12/12); no instruction prefix |
+| **voyage-4-nano** (2026-01) | 346M | 2048 (256–2048) | 32k | Apache-2.0 | official GGUF, onnx-community ONNX | Voyage 4 in open weights; 1/34 RTEB tasks only |
+| **LFM2.5-Embedding-350M** (2026-05) | 354M | 1024 | **512 doc** | LFM Open License v1.0 | official GGUF/MLX/ExecuTorch/LiteRT | vendor NanoBEIR-nl 0.577 vs Qwen3-0.6B 0.556; 1.5 ms query |
+| **KaLM-…-mini-instruct-v2.5** (2025-09) | 494M | 896 (64–896) | 32k | Apache-2.0 | GGUF community | best sub-0.5B on eng v2 (71.29, 41/41) |
+| **gte-modernbert-base** (2025-01) | 149M | 768 | 8k | Apache-2.0 | ONNX/GGUF community, MLX 8-bit | eng v2 73.43 (27/41); vendor BEIR 46.47, CoIR 59.24 |
+| **hs-embed-1** (2026-10) | 112M (13M active) | 384 (64–384) | 8k | MIT | int8 ONNX in repo | ModernBERT; no scores |
+| **EdgeCoder-Multilingual-61M / 31M** (2026-10) | 61M / 31M | 384 | 8k | Apache-2.0 | GGUF community | code-capable FlashDeBERTa; eng v2 mean(type) 50.4 |
+| **blink-code-16M / blink-8M** (2026-11) | 16M / 7.7M | 256 | 512 | MIT | static, 16 MB int8 | no transformer forward; CoIR 46.82; eng v2 55.35 |
+| **Nemotron-3-Embed-1B / 8B** (2026-07) | 1.14B / 8B | 2048 / 4096 | 262k | OpenMDW-1.1 | NVFP4 variant, NIM | RTEB 77.12 / 80.06 |
+| **zembed-1** (2026-03) | 4.02B | 2560 | 40k | Apache-2.0 | GGUF/MLX community | partial boards |
+| **mxbai-embed-2d-large-v1** (2024-03) | 335M | 1024 (2-D MRL) | 512 | Apache-2.0 | ONNX in repo | mixedbread's newest embedder on the hub |
+| jina-embeddings-v5-text-small (2026-01) | 596M | 1024 (32–1024) | 32k | **CC-BY-NC** | official GGUF + MLX | excluded; eng v2 71.16 (40/41) |
+| bge-en-icl (2024-07) | 7.1B | 4096 | 32k | Apache-2.0 | GGUF/GPTQ community | in-context learning, needs example passages; not indexable |
+| nomic-embed-text-v2-moe (2025-02) | 475M | 768 (64–768) | 512 | Apache-2.0 | official GGUF | was excluded without a score; repo 63.38 eng v2, 40.48 code — exclusion still holds on the 512 cap |
+
+**Verified absences** (searched 2026-12-25): no Qwen4-Embedding, no jina v6, no bge v3, no
+snowflake-arctic-embed v3 (the newest Snowflake embedders remain arctic-embed-l/m-v2.0 from 2024-11),
+no new mixedbread embedder after mxbai-embed-large-v1/2d-large-v1, no new stella, e5, LLM2Vec or
+MiniLM line (all still 2023–2024 controls). Seen and not added: `google/embeddinggemma-biomed`
+(biomedical, Gemma licence), `mistralai/Mistral-Multimodal-Embed-1B`, WeMM/Qwen3-VL/jina-omni
+(multimodal), KaLM-Gemma3-12B (12B), Nemotron-3.5-Embed-1B/8B (newer NVIDIA line, 22 result files,
+no board rows yet), `allenai/specter3-base` (science), Linkup racine-late/sparse (2026-12, too new).
+
+### 13.4 ONNX / GGUF / MLX availability and quantisation
+
+| Model | Official ONNX | GGUF | MLX | Notes |
+|---|---|---|---|---|
+| bge-small-en-v1.5 (control) | ONNX in repo (int8 in pipeline) | yes — ggml-org Q8_0, CompendiumLabs 1.1M dl | mlx-community 4/6/8/bf16 | the only model with a published 5-backend measurement (§13.5) |
+| embeddinggemma-300m | onnx-community (+ q8_0 QAT GGUF) | ggml-org, unsloth | mlx-community | weight-only int8 is slower than fp32 on CPU (part 1) |
+| embeddinggemma-2 | onnx-community (incl. q4/quantized) | ggml-org, unsloth | mlx-community bf16/8bit/mxfp8 | 744M |
+| granite-97m-r2 | **official repo**: onnx quint8_avx2 + OpenVINO int8 | community (mykor, cstr) | none | ModernBERT → see int8 caveat |
+| granite-311m-r2 | official (same pattern) | community | none | |
+| harrier-270m / 0.6b | onnx-community + int8 community | community (mradermacher, SuperPauly) | majentik 4/8-bit | |
+| Qwen3-Embedding-0.6B | onnx-community (q8/q4/int8) | **official** | mlx-community 4bit-DWQ (20k dl) | |
+| gte-modernbert-base | community int8/f16 | community | caslca 8-bit | ModernBERT → see caveat |
+| pplx-embed-v1-0.6b | **official** (int8 + binary outputs) | community | community | int8/binary *native*, no quantisation step |
+| voyage-4-nano | community (onnx-community) | **official** | community | |
+| LFM2.5-Embedding-350M | community int8/fp16 | **official** | mlx-community 4/8-bit/bf16 | also ExecuTorch, LiteRT |
+| hs-embed-1 | onnx/model.onnx (int8) in repo | none | none | 13M active params |
+| jina v5-text-nano/small | community | **official** | **official** | part 1 said "ST only" — corrected (§13.9) |
+
+Quantisation evidence: **naive dynamic int8 is not safe on ModernBERT** — the class that supplies
+granite-97m/311m-r2, gte-modernbert-base and hs-embed-1. A 2026 write-up on a ModernBERT embedder
+measured worst-case cosine **0.9656** and STS Spearman 0.979 against FP32 with naive dynamic QUInt8;
+keeping 84 nodes (56 dynamic attention MatMuls + 28 `mlp.Wo`) in FP32 restores min cosine 0.9988 and
+still runs **104.68 ms vs 302.79 ms** for PyTorch FP32 at 39 tokens (2.89x) and 507.12 vs 667.91 ms
+ONNX FP32 at 225 tokens [W79]. Arm64 per-channel dynamic int8 on MiniLM: **2.45x, −0.0096 STS**
+[W80]. Practical rule for part 2: export int8 per architecture and check cosine parity on 200 of our
+own units before adopting; for ModernBERT rows, quantise with the two W-avoidance exclusions or use
+the official OpenVINO/int8 build as shipped.
+
+### 13.5 Apple Silicon speed — what is measured now
+
+| Measurement | Value | Kind |
+|---|---|---|
+| bge-small-en-v1.5, short bucket, sentences/s, **M5 Max / M4 Pro** | llama.cpp Metal 1,176 / 933 · MLX batch=100 3,099 / 869 · MLX batch=1 562 / 384 · CoreML GPU 572 / 173 · **CoreML ANE 89 / 80** · CoreML CPU 59 / 73 | measured 5 backends [W77] |
+| Qwen3-Embedding-0.6B, MLX, M2 Max 32 GB | single embedding 1–3 ms; batch 32 **44,000 tokens/s** | measured [W78] |
+| LFM2.5-Embedding-350M | query embedding 1.5 ms (vendor) | measured [W64] |
+| EmbeddingGemma-300m int8, Apple M-series, 4 threads | 9.6 ms query (14 tok) / 81 ms doc (171 tok) | measured [W11], part 1 |
+| bge-small int8 ONNX, 256-token unit, 4 threads | 17.9 ms/unit | measured (2-R34) |
+| CPU spread across machines | 6.85x between fastest and slowest of 8 CPUs (847 vs 124 sentences/s) | measured [W89] |
+| Apple Silicon vs 1–2 vCPU cloud VM | order-of-magnitude throughput gap; runtime choice can dominate on small VMs | measured [W88] |
+
+Consequences: (a) **ANE is the wrong backend for this workload** — CoreML on the Neural Engine is
+slower than llama.cpp Metal by ~13x on bge-small (89 vs 1,176 sentences/s), and even CoreML GPU is
+only half of Metal; MLX batched is the fast path. (b) **The build-time column in part 1 is ONNX-CPU
+only and it distorts the STANDARD tier**: 44,000 tokens/s at batch 32 implies ~20 min for 51.2M
+tokens (200k units × 256), against the 17.8 h modeled for Qwen3-0.6B — a 50x gap. That number is one
+third-party repo on an M2 Max with short texts, not our corpus; part 2 must measure it, and until
+then the "0.6B is 18× the LIGHT build cost" claim should be treated as path-dependent, not a
+property of the model. (c) Still **no published Apple-Silicon measurement for granite-97m-r2,
+harrier-270m/0.6b, gte-modernbert-base, hs-embed-1, pplx-embed or voyage-4-nano** — the field is
+thin where our shortlist is.
+
+### 13.6 Retrieval-design evidence
+
+**Hybrid dense + BM25 — worth it, and nearly free for us.** The only measured head-to-head on short
+technical text: blink-code-16M alone scores 46.82 CoIR / 34.67 RTEB(Code); **BM25 alone** 42.31 /
+29.90; adding BM25 to the dense model gives **+2.54 CoIR, +1.33 RTEB(Code), +5.13 CodeEditSearch**
+(min-max score fusion, top-100 each) [W68]. BM25's BEIR-18 mean is 43.4 nDCG@10 and the two families
+fail orthogonally: exact terms, rare vocabulary and structured constraints for BM25, paraphrase for
+dense [W82]. Our graph already carries a TF-IDF index (2-R40) — that is the lexical arm at zero
+model cost. Expect most of the gain on J1h (vocabulary-gap intents), J2 (option-label words) and
+J4 (path/variable names), i.e. exactly the sets where F1's dense misses sat.
+
+**Late interaction (ColBERT/ColPals) — not for us.** Same-backbone gain is real but small at our
+size: LFM2.5-350M ColBERT 0.605 vs dense 0.577 (NanoBEIR multilingual avg), 0.694 vs 0.691 (English);
+pplx-embed-v2-late (128-d per token, MaxSim) and Microsoft Embedding 1 (32×128-d vectors) push the
+same trade. Cost: one vector per token ≈ **42x a MiniLM index**, 62 KiB/passage; PLAID compression
+brings 608k vectors to 92 MB, "comparable to a 4,096-d dense index" [W83]. For 200k short units the
+dense index is 77–205 MB; multi-vector would be 3–8 GB before compression and needs MaxSim per query.
+
+**Instruction prefixes — follow the card, expect ≤3 % except for E5.** Measured on three small
+models [W81]: E5 prefixes are load-bearing (dropping both costs 1.6 nDCG@10 on FiQA, CI −2.7..−0.6,
+within noise on SciFact/NFCorpus); **putting `passage: ` on E5 queries costs 22.1 points on FiQA**
+(0.373→0.151) and halves recall@10 (0.447→0.196); bge-v1.5's instruction is optional (+1.7 FiQA,
+−1.7 SciFact); adding E5 prefixes to all-MiniLM **hurts** 1.2–1.5 points. pplx-embed drops
+instruction prefixes by design and prices instruction tuning at "2 %–3 % lift" with prompt-selection
+risk [W61]; EmbeddingGemma-2 requires task prefixes and `title: none | text: …` formatting [W74];
+Qwen3/E5 keep `Instruct: … Query:` / `query: `. So: H0 (the model's own prefix) stays the default,
+one ablated arm without prefixes for the top-2 models only, never prefix a model trained without one.
+
+**Matryoshka — a search-speed option, not a storage need.** EmbeddingGemma-2 at fixed prompts [W74]:
+768→512 costs 0.05 eng v2 / 1.44 code; 768→**256 costs 0.68 / 2.50**; 768→128 costs 2.78 / 7.27.
+With a 77–205 MB int8 index, storage does not force truncation; if search latency on 200k×1024 becomes
+visible, truncate to 256 (re-normalise) and accept under 1 point on eng v2. The 2026 hierarchical/quantisation
+study part 1 cited [W42] (0.06 at 8d) matches the "cliff at ≤128d" shape.
+
+**Why our queries are lexical** — nothing new: FreshStack (below) shows unsupervised retrieval
+models underperform on technical documentation; the DocsQA and hybrid results above both point at
+keeping exact-term matching as a first-class path.
+
+### 13.7 2026 benchmarks for English technical / documentation / structured text
+
+| Benchmark | What it is | Relevant result |
+|---|---|---|
+| **DocsQA** (arXiv 2612.23599, 2026-12) | 467 real GitHub-Discussion questions → 4,860 documentation pages across four software products; 601 question-page labels; 5 static retrievers, 2 search settings, 3 agents over 1,401 episodes | indexed search agents used 59.0–60.5 % fewer runtime tokens than a filesystem agent; mean weighted answer coverage 71.1–72.2 % with all paired CIs spanning zero; page recovery, coverage and token use are separate metrics |
+| **FreshStack** (NeurIPS 2025 D&B, arXiv 2504.13128) | five niche technical-documentation domains from community Q&A; nugget-level support; hybrid/fusion retrieval | out-of-the-box retrievers significantly underperform the oracle on all five domains; **rerankers failed to improve first-stage retrieval on 2 of 5 topics** |
+| **MTEB(Code, v1)** (CoIR 10 + 2) | code retrieval incl. text→SQL | per-task table in §13.2; AppsRetrieval/SyntheticText2SQL separate models, CodeSearchNet does not |
+| **RTEB(v1)** | held-out retrieval incl. `FreshStackRetrieval`, `SWEbenchCodeRetrieval`, `DS1000Retrieval`, `WikiSQLRetrieval`, `AppsRetrieval` | RTEB(Code, v1) rows exist for 8–9/13 tasks per model: bge-small 47.06, EmbeddingGemma-300m 65.36, Qwen3-0.6B 79.48, granite-97m 66.76, granite-311m 70.73, harrier-270m 52.85 |
+| **CodeEditSearch** (blink-code card) | retrieves a code change (diff) from its commit message; 7 of 13 languages held out, **incl. Shell** | blink-code-16M 49.58 vs BM25 44.39; hybrid +5.13 — the only Shell-inclusive retrieval result found |
+| **thehclab CPU shootout** (2026-04) | technical Q&A accuracy vs latency on CPU | a 384-d 2022 model beats a 1536-d 2024 model at one-third the latency |
+
+No 2026 benchmark evaluates embedders specifically on **CLI command lines, option strings or man-page
+text**; FreshStack's Shell/CLI-adjacent coverage (CodeEditSearch) and RTEB(Code) are the closest, and
+our own J1–J5 sets remain the only measurement that fits the corpus. This supports S2/S3 of part 1
+and adds one metric: **report tokens-per-answered-query** as DocsQA does, since that is where index
+search pays off for an agent.
+
+### 13.8 Does the shortlist survive?
+
+Yes, with two additions and four corrections:
+
+| Tier | Part 1 shortlist | Part 1c verdict |
+|---|---|---|
+| LIGHT | bge-small (control), granite-97m-r2, EmbeddingGemma-300m, harrier-270m | **Holds.** Repo numbers put EmbeddingGemma-300m (68.28 grid) above harrier-270m (66.94) above bge-small (60.38); granite-97m-r2 still has no comparable board row. **Add gte-modernbert-base** (149M, Apache-2.0, 8k, ONNX/GGUF community, vendor BEIR 46.47 / CoIR 59.24) and **KaLM-v2.5** (494M, Apache-2.0, best sub-0.5B at 71.29) as extra challengers; **voyage-4-nano** as a watch item (no comparable public numbers). |
+| STANDARD | Qwen3-Embedding-0.6B (harrier-0.6b, granite-311m-r2, bge-m3 alternates) | **Holds** on quality (eng v2 69.37, eng-retrieval 61.83, code 75.42, RTEB 67.90 @19/34). Its build-time penalty is **path-dependent** (MLX 44k tok/s), to be measured. **Add pplx-embed-v1-0.6b** as alternate: MIT, official int8-native ONNX, code 75.85 (12/12). |
+| ULTRA | API pass (gemini-embedding-001 / text-embedding-3-large) | **Holds**; add **Microsoft Embedding 1** (Azure preview, dense + late interaction) as a third API arm and record that the RTEB ceiling is now **Nemotron-3-Embed-8B (80.06 / 77.12 for the 1B)** rather than Qwen3-8B. |
+| RERANKER | Qwen3-Reranker-0.6B vs bge-reranker-v2-m3 control | **Holds**; FreshStack's 2/5 null result on technical docs is the reason part 2 measures rerank as an ablation, not a default. |
+
+### 13.9 What changed versus part 1
+
+1. **RTEB #1 is NVIDIA, not Qwen** (since 2026-07): Nemotron-3-Embed-8B 80.06 (29/34) vs Qwen3-8B
+   73.70; Nemotron-3-Embed-1B 77.12. Part 1's §5.1/§5.4 should read "Qwen3-Embedding-8B was RTEB #1
+   until July 2026".
+2. **jina v5 does have official GGUF and MLX builds** (part 1: "ST only"); licence still excludes it.
+3. **EmbeddingGemma-2's repository submission is 2.15 points below its card** on eng v2 (66.31 vs
+   68.46, below embeddinggemma-300m in the same run) with four tasks far apart; "text quality unchanged"
+   is card-only until re-measured.
+4. **Build times: the modeled column is ONNX-CPU only.** MLX batching makes Qwen3-0.6B ~20 min per
+   200k×256-token pass on an M2 Max (44k tok/s), not 17.8 h; ANE/CoreML is the slow backend for this
+   workload (89 sentences/s on bge-small vs 1,176 llama.cpp Metal). Re-measure before tiering.
+5. **Naive dynamic int8 is unsafe for the ModernBERT shortlist rows** (granite r2, gte-modernbert,
+   hs-embed-1): min cosine 0.966 → 0.9988 only with 84 nodes kept FP32, still 2.89x faster than FP32.
+6. **nomic-embed-text-v2-moe now has board numbers** (eng v2 63.38, code 40.48): exclusion still holds
+   on the 512-token cap and absent code ability, but it is mid-LIGHT on English, not a marginal model.
+7. **17 new rows** (`EMB-candidates.json`, `new_in: 2-R47c`), 32 new sources, 20 claims; **no part-1
+   value was edited in place** — the six superseded facts are listed as `corrections X-1..X-6` in the
+   JSON and here.
+
+### 13.10 Sources added in this pass
+
+| Id | Source | Year |
+|---|---|---|
+| W58 | MTEB results repository — https://github.com/embeddings-benchmark/results | 2026 |
+| W59 | MTEB benchmark definitions (benchmarks.py, rteb_benchmarks.py) — https://github.com/embeddings-benchmark/mteb | 2026 |
+| W60 | HF API catalogue sweep (feature-extraction top-100 ×3 + 18 vendor searches) — https://huggingface.co/api/models | 2026 |
+| W61 | perplexity-ai/pplx-embed-v1-0.6b model card | 2026 |
+| W62 | perplexity-ai/pplx-embed-v2-late-0.6b model card | 2026 |
+| W63 | MongoDB/voyage-4-nano model card | 2026 |
+| W64 | LiquidAI/LFM2.5-Embedding-350M model card (+ GGUF/MLX/ExecuTorch/LiteRT) | 2026 |
+| W65 | KaLM-Embedding/KaLM-embedding-multilingual-mini-instruct-v2.5 model card | 2025 |
+| W66 | knowledgator/EdgeCoder-Multilingual-61M and EdgeCoder-31M model cards | 2026 |
+| W67 | hindsight-ai/hs-embed-1 model card | 2026 |
+| W68 | minishlab/blink-code-16M-int8 and blink-8M model cards | 2026 |
+| W69 | Alibaba-NLP/gte-modernbert-base model card | 2025 |
+| W70 | nvidia/Nemotron-3-Embed-1B-BF16 model card | 2026 |
+| W71 | NVIDIA: Nemotron 3 Embed ranks #1 overall on RTEB — https://huggingface.co/blog/nvidia/nemotron-3-embed-wins-rteb | 2026 |
+| W72 | zeroentropy/zembed-1-embedding model card | 2026 |
+| W73 | mixedbread-ai/mxbai-embed-2d-large-v1 model card | 2024 |
+| W74 | google/embeddinggemma-2 model card (MRL and text-quality tables) | 2026 |
+| W75 | google/embeddinggemma-biomed model card | 2026 |
+| W76 | BAAI/bge-en-icl model card | 2024 |
+| W77 | Apple Silicon embedding benchmark, five backends on bge-small — https://pmcdade.org/blog/apple-silicon-embed-bench/ | 2026 |
+| W78 | jakedahn/qwen3-embeddings-mlx (MLX Qwen3-Embedding server) | 2026 |
+| W79 | Avoiding ModernBERT GeGLU collapse in dynamic INT8 ONNX — https://huggingface.co/blog/ridloabelian/avoiding-modernbert-geglu-collapse-in-dynamic-int8 | 2026 |
+| W80 | armbench-minilm: FP32→INT8 MiniLM on native Arm64 | 2026 |
+| W81 | Do E5 and BGE embeddings need query and passage prefixes? (measured) — https://mixpeek.com/guides/do-e5-and-bge-embeddings-need-query-and-passage-prefixes | 2026 |
+| W82 | When embeddings aren't enough: hybrid retrieval decision framework — https://tianpan.co/blog/2026/04/17/hybrid-retrieval-architecture-beyond-embeddings | 2026 |
+| W83 | Multi-vector (late interaction) embedding models with Sentence Transformers — https://huggingface.co/blog/multi-vector-encoder | 2026 |
+| W84 | DocsQA (arXiv 2612.23599) | 2026 |
+| W85 | FreshStack (arXiv 2504.13128, NeurIPS 2025 D&B) | 2025 |
+| W86 | Microsoft Embedding 1 (Azure Cosmos DB preview) — https://devblogs.microsoft.com/cosmosdb/microsoft-embedding-one/ | 2026 |
+| W87 | Embedding model shootout: accuracy vs speed on CPU — https://www.thehclab.com/articles/embedding-model-shootout | 2026 |
+| W88 | Embedding models on affordable cloud VMs and Apple Silicon — https://nullmirror.com | 2026 |
+| W89 | CPU embedding benchmark: 8 CPUs tested — https://treeru.com/en/blog/cpu-embedding-benchmark-tool | 2026 |

@@ -1,0 +1,3803 @@
+{
+ "schema": "EMB-web-v2",
+ "round": "2-R47c",
+ "part": "1c — deep fan-out verification of the embedder survey",
+ "generated": "2026-12-25",
+ "method": {
+  "search": "web_search_plus mode=research count=20 (auto, fused providers) for 37 queries + explicit per-provider sweep (brave, exa, parallel, keenable, tavily, firecrawl; count=20) for 6 critical queries = 73 search calls",
+  "primary_reads": "MTEB results repo sparse clone (embeddings-benchmark/results HEAD; 60 model dirs; per-task JSON parsed locally); mteb benchmark definition files for task lists; HF API (model lists, config.json, README.md, safetensors totals) for 40+ repos; 6 model cards read in full plus 12 headline tables; arXiv API for 2 abstracts; 12 web pages parsed locally",
+  "no": "model downloads, no inference, no API spend",
+  "part1_difference": "part 1 answered with brave+exa only (48 queries, 57 sources, 0 per-task benchmark numbers); part 1c uses the full configured routing (6 providers all answering in the sweep), reads the benchmark repository directly and sweeps the HF catalogue."
+ },
+ "queries": {
+  "research_mode": [
+   {
+    "q": "best open source embedding models 2026 small English retrieval benchmark comparison",
+    "provider_mode": "research (auto)",
+    "providers": {
+     "tavily": 11,
+     "exa": 11
+    },
+    "results": 20,
+    "unique_domains": 19
+   },
+   {
+    "q": "bge-en-icl in-context learning embedding model MTEB English v2",
+    "provider_mode": "research (auto)",
+    "providers": {
+     "tavily": 13,
+     "exa": 13
+    },
+    "results": 20,
+    "unique_domains": 13
+   },
+   {
+    "q": "bge-small-en-v1.5 CPU tokens per second inference latency M1",
+    "provider_mode": "research (auto)",
+    "providers": {
+     "tavily": 11,
+     "exa": 10
+    },
+    "results": 20,
+    "unique_domains": 12
+   },
+   {
+    "q": "BM25 versus dense retrieval technical documentation search benchmark",
+    "provider_mode": "research (auto)",
+    "providers": {
+     "tavily": 10,
+     "exa": 10
+    },
+    "results": 20,
+    "unique_domains": 16
+   },
+   {
+    "q": "CoIR code information retrieval benchmark synthetic text to SQL AppsRetrieval",
+    "provider_mode": "research (auto)",
+    "providers": {
+     "tavily": 11,
+     "exa": 10
+    },
+    "results": 20,
+    "unique_domains": 10
+   },
+   {
+    "q": "documentation retrieval benchmark small embedding models 2026 technical text",
+    "provider_mode": "research (auto)",
+    "providers": {
+     "tavily": 10,
+     "exa": 10
+    },
+    "results": 20,
+    "unique_domains": 17
+   },
+   {
+    "q": "E5 query prefix instruction effect retrieval performance ablation",
+    "provider_mode": "research (auto)",
+    "providers": {
+     "tavily": 13,
+     "exa": 12
+    },
+    "results": 20,
+    "unique_domains": 16
+   },
+   {
+    "q": "embedding model structured text CLI commands logs retrieval",
+    "provider_mode": "research (auto)",
+    "providers": {
+     "tavily": 10,
+     "exa": 10
+    },
+    "results": 20,
+    "unique_domains": 7
+   },
+   {
+    "q": "EmbeddingGemma-2 740M embedding model release text quality benchmark",
+    "provider_mode": "research (auto)",
+    "providers": {
+     "tavily": 11,
+     "exa": 10
+    },
+    "results": 20,
+    "unique_domains": 17
+   },
+   {
+    "q": "EmbeddingGemma 300M ONNX int8 latency Apple M-series ms document",
+    "provider_mode": "research (auto)",
+    "providers": {
+     "tavily": 12,
+     "exa": 13
+    },
+    "results": 20,
+    "unique_domains": 7
+   },
+   {
+    "q": "fastembed supported embedding models ONNX list",
+    "provider_mode": "research (auto)",
+    "providers": {
+     "tavily": 11,
+     "exa": 10
+    },
+    "results": 20,
+    "unique_domains": 12
+   },
+   {
+    "q": "GGUF embedding models llama.cpp embeddings support embeddinggemma Qwen3",
+    "provider_mode": "research (auto)",
+    "providers": {
+     "exa": 10,
+     "tavily": 11
+    },
+    "results": 20,
+    "unique_domains": 9
+   },
+   {
+    "q": "gte-modernbert-base embedding model benchmark",
+    "provider_mode": "research (auto)",
+    "providers": {
+     "tavily": 11,
+     "exa": 10
+    },
+    "results": 20,
+    "unique_domains": 11
+   },
+   {
+    "q": "hybrid dense and BM25 retrieval small corpus benefit when is it worth it",
+    "provider_mode": "research (auto)",
+    "providers": {
+     "tavily": 11,
+     "exa": 10
+    },
+    "results": 20,
+    "unique_domains": 20
+   },
+   {
+    "q": "ibm granite-embedding r2 multilingual 97m 311m ONNX OpenVINO",
+    "provider_mode": "research (auto)",
+    "providers": {
+     "tavily": 13,
+     "exa": 11
+    },
+    "results": 20,
+    "unique_domains": 13
+   },
+   {
+    "q": "jina-embeddings-v5-text nano small MMTEB English v2 results",
+    "provider_mode": "research (auto)",
+    "providers": {
+     "tavily": 10,
+     "exa": 10
+    },
+    "results": 20,
+    "unique_domains": 8
+   },
+   {
+    "q": "KaLM-embedding multilingual mini instruct v2.5 benchmark MMTEB",
+    "provider_mode": "research (auto)",
+    "providers": {
+     "tavily": 12,
+     "exa": 11
+    },
+    "results": 20,
+    "unique_domains": 11
+   },
+   {
+    "q": "late interaction ColBERT short text retrieval versus dense embeddings",
+    "provider_mode": "research (auto)",
+    "providers": {
+     "tavily": 11,
+     "exa": 11
+    },
+    "results": 20,
+    "unique_domains": 17
+   },
+   {
+    "q": "LiquidAI LFM2.5-Embedding-350M retrieval model benchmark",
+    "provider_mode": "research (auto)",
+    "providers": {
+     "tavily": 13,
+     "exa": 13
+    },
+    "results": 20,
+    "unique_domains": 11
+   },
+   {
+    "q": "Matryoshka representation learning dimension truncation retrieval quality loss",
+    "provider_mode": "research (auto)",
+    "providers": {
+     "tavily": 10,
+     "exa": 11
+    },
+    "results": 20,
+    "unique_domains": 18
+   },
+   {
+    "q": "Microsoft Embedding 1 large model 2026 release",
+    "provider_mode": "research (auto)",
+    "providers": {
+     "tavily": 11,
+     "exa": 11
+    },
+    "results": 20,
+    "unique_domains": 14
+   },
+   {
+    "q": "microsoft harrier-oss-v1 270m 0.6b embedding model MMTEB benchmark",
+    "provider_mode": "research (auto)",
+    "providers": {
+     "tavily": 12,
+     "exa": 10
+    },
+    "results": 20,
+    "unique_domains": 16
+   },
+   {
+    "q": "mixedbread mxbai-embed 2d large v1 2026 embedding model",
+    "provider_mode": "research (auto)",
+    "providers": {
+     "tavily": 12,
+     "exa": 11
+    },
+    "results": 20,
+    "unique_domains": 15
+   },
+   {
+    "q": "MLX embeddings Apple Silicon model latency tokens per second",
+    "provider_mode": "research (auto)",
+    "providers": {
+     "tavily": 11,
+     "exa": 10
+    },
+    "results": 20,
+    "unique_domains": 14
+   },
+   {
+    "q": "MTEB(Code, v1) CoIR leaderboard code retrieval embedding models 2026",
+    "provider_mode": "research (auto)",
+    "providers": {
+     "exa": 10,
+     "tavily": 10
+    },
+    "results": 20,
+    "unique_domains": 18
+   },
+   {
+    "q": "MTEB(eng, v2) leaderboard retrieval nDCG top models 2026",
+    "provider_mode": "research (auto)",
+    "providers": {
+     "exa": 11,
+     "tavily": 11
+    },
+    "results": 20,
+    "unique_domains": 16
+   },
+   {
+    "q": "MTEB(Multilingual, v2) leaderboard top models 2026",
+    "provider_mode": "research (auto)",
+    "providers": {
+     "exa": 11,
+     "tavily": 11
+    },
+    "results": 20,
+    "unique_domains": 16
+   },
+   {
+    "q": "MTEB results repository per-model JSON github embeddings-benchmark results",
+    "provider_mode": "research (auto)",
+    "providers": {
+     "brave": 11,
+     "tavily": 11
+    },
+    "results": 20,
+    "unique_domains": 4
+   },
+   {
+    "q": "nomic-embed-text-v2-moe benchmark multilingual mixture of experts",
+    "provider_mode": "research (auto)",
+    "providers": {
+     "tavily": 12,
+     "exa": 11
+    },
+    "results": 20,
+    "unique_domains": 10
+   },
+   {
+    "q": "ONNX int8 embedding model inference Apple Silicon CPU speed benchmark",
+    "provider_mode": "research (auto)",
+    "providers": {
+     "tavily": 12,
+     "exa": 12
+    },
+    "results": 20,
+    "unique_domains": 9
+   },
+   {
+    "q": "ONNX Runtime dynamic quantization int8 embedding throughput benchmark",
+    "provider_mode": "research (auto)",
+    "providers": {
+     "tavily": 11,
+     "exa": 10
+    },
+    "results": 20,
+    "unique_domains": 11
+   },
+   {
+    "q": "Qwen3-Embedding 0.6B 4B 8B MTEB multilingual code results",
+    "provider_mode": "research (auto)",
+    "providers": {
+     "tavily": 11,
+     "exa": 12
+    },
+    "results": 20,
+    "unique_domains": 17
+   },
+   {
+    "q": "Qwen3-Embedding instruction prompt query improve retrieval results",
+    "provider_mode": "research (auto)",
+    "providers": {
+     "tavily": 10,
+     "exa": 10
+    },
+    "results": 20,
+    "unique_domains": 11
+   },
+   {
+    "q": "RTEB retrieval embedding benchmark held-out overfitting resistant results",
+    "provider_mode": "research (auto)",
+    "providers": {
+     "tavily": 12,
+     "exa": 12
+    },
+    "results": 20,
+    "unique_domains": 16
+   },
+   {
+    "q": "sentence-transformers ONNX backend int8 quantized embedding model",
+    "provider_mode": "research (auto)",
+    "providers": {
+     "tavily": 11,
+     "exa": 12
+    },
+    "results": 20,
+    "unique_domains": 8
+   },
+   {
+    "q": "small embedding model inference speed benchmark CPU 2026 tokens per second",
+    "provider_mode": "research (auto)",
+    "providers": {
+     "tavily": 13,
+     "exa": 11
+    },
+    "results": 20,
+    "unique_domains": 20
+   },
+   {
+    "q": "text embedding models under 1B parameters 2026 comparison table",
+    "provider_mode": "research (auto)",
+    "providers": {
+     "tavily": 10,
+     "exa": 10
+    },
+    "results": 20,
+    "unique_domains": 18
+   }
+  ],
+  "research_provider_totals": {
+   "tavily": 416,
+   "exa": 390,
+   "brave": 11
+  },
+  "provider_sweep": {
+   "best embedding models 2026 benchmark small English": {
+    "providers": {
+     "brave": 19,
+     "exa": 20,
+     "firecrawl": 20,
+     "keenable": 10,
+     "parallel": 20,
+     "tavily": 20
+    },
+    "results": 109,
+    "unique_domains": 74
+   },
+   "hybrid search BM25 dense retrieval benchmark worth it": {
+    "providers": {
+     "brave": 20,
+     "exa": 20,
+     "firecrawl": 20,
+     "keenable": 10,
+     "parallel": 20,
+     "tavily": 20
+    },
+    "results": 110,
+    "unique_domains": 63
+   },
+   "Matryoshka embedding dimension truncation retrieval quality": {
+    "providers": {
+     "brave": 20,
+     "exa": 20,
+     "firecrawl": 20,
+     "keenable": 10,
+     "parallel": 20,
+     "tavily": 20
+    },
+    "results": 110,
+    "unique_domains": 63
+   },
+   "MTEB leaderboard 2026 retrieval embedding models": {
+    "providers": {
+     "brave": 19,
+     "exa": 20,
+     "firecrawl": 20,
+     "keenable": 10,
+     "parallel": 20,
+     "tavily": 20
+    },
+    "results": 109,
+    "unique_domains": 62
+   },
+   "new small embedding model 2026 EmbeddingGemma 2 granite harrier": {
+    "providers": {
+     "brave": 18,
+     "exa": 20,
+     "firecrawl": 20,
+     "keenable": 10,
+     "parallel": 20,
+     "tavily": 20
+    },
+    "results": 108,
+    "unique_domains": 60
+   },
+   "ONNX int8 embedding model CPU latency Apple Silicon": {
+    "providers": {
+     "brave": 20,
+     "exa": 20,
+     "firecrawl": 20,
+     "keenable": 10,
+     "parallel": 20,
+     "tavily": 20
+    },
+    "results": 110,
+    "unique_domains": 38
+   }
+  },
+  "sweep_provider_totals": {
+   "brave": 116,
+   "exa": 120,
+   "firecrawl": 120,
+   "keenable": 60,
+   "parallel": 120,
+   "tavily": 120
+  },
+  "counts": {
+   "research_queries": 37,
+   "research_results": 740,
+   "sweep_queries": 6,
+   "sweep_calls": 36,
+   "sweep_results": 656,
+   "total_calls": 73
+  }
+ },
+ "sources": [
+  {
+   "id": "W58",
+   "url": "https://github.com/embeddings-benchmark/results",
+   "title": "MTEB results repository (per-model, per-task JSON)",
+   "year": "2026",
+   "kind": "benchmark",
+   "strength": "strong",
+   "claim": "850 model directories, results/<org>__<model>/<rev>/<Task>.json with scores[split][] main_score; every number in part 1c is recomputed from these files (sparse clone of HEAD, 2026-12-25)."
+  },
+  {
+   "id": "W59",
+   "url": "https://github.com/embeddings-benchmark/mteb/tree/main/mteb/benchmarks/benchmarks",
+   "title": "MTEB benchmark definitions (benchmarks.py, rteb_benchmarks.py)",
+   "year": "2026",
+   "kind": "benchmark",
+   "strength": "strong",
+   "claim": "Task lists used for the means: MTEB(eng, v2) 41 tasks (38 + AmazonCounterfactualClassification[en], STS17[en-en], STS22.v2[en]); MTEB(Code, v1) 12; MTEB(Multilingual, v2) 131; RTEB(v1) 34; RTEB(eng, v1) 21; RTEB(Code, v1) 13."
+  },
+  {
+   "id": "W60",
+   "url": "https://huggingface.co/api/models?pipeline_tag=feature-extraction&sort=downloads&direction=-1&limit=100&full=true",
+   "title": "HF API catalogue sweep: feature-extraction top-100 by downloads/likes/trending + 18 vendor searches",
+   "year": "2026",
+   "kind": "catalogue",
+   "strength": "strong",
+   "claim": "309 distinct repos; fields used: createdAt, downloads, likes, licence tag, siblings (onnx/gguf files), safetensors total (params) and config.json (dims, ctx)."
+  },
+  {
+   "id": "W61",
+   "url": "https://huggingface.co/perplexity-ai/pplx-embed-v1-0.6b",
+   "title": "pplx-embed-v1-0.6b model card",
+   "year": "2026",
+   "kind": "model card",
+   "strength": "strong",
+   "claim": "596M, 1024d, 32K, MRL, MIT; official ONNX export emitting native int8 and binary vectors; mean pooling; no instruction prefix by design ('instruction tuning can yield a 2%-3% lift' but adds prompt-selection risk)."
+  },
+  {
+   "id": "W62",
+   "url": "https://huggingface.co/perplexity-ai/pplx-embed-v2-late-0.6b",
+   "title": "pplx-embed-v2-late-0.6b model card",
+   "year": "2026",
+   "kind": "model card",
+   "strength": "strong",
+   "claim": "Late-interaction (ColBERT-style) on Qwen3.5, one 128-d vector per token, MaxSim scoring, MIT; 0.6B and 9B share an embedding space."
+  },
+  {
+   "id": "W63",
+   "url": "https://huggingface.co/MongoDB/voyage-4-nano",
+   "title": "voyage-4-nano model card",
+   "year": "2026",
+   "kind": "model card",
+   "strength": "strong",
+   "claim": "Voyage 4 family in open weights: 346M (180M non-embedding + 160M embedding), 32k ctx, MRL 256/512/1024/2048 (default 2048), Apache-2.0, multilingual."
+  },
+  {
+   "id": "W64",
+   "url": "https://huggingface.co/LiquidAI/LFM2.5-Embedding-350M",
+   "title": "LFM2.5-Embedding-350M (+ official GGUF, MLX, ExecuTorch, LiteRT builds)",
+   "year": "2026",
+   "kind": "model card",
+   "strength": "strong",
+   "claim": "354M, 1024d, 512-token document limit, LFM Open License v1.0 (not OSI), CLS pooling; NanoBEIR-multilingual ndcg@10 0.577 dense vs 0.556 Qwen3-Embedding-0.6B and 0.605 for the ColBERT sibling; query embedding 1.5 ms reported."
+  },
+  {
+   "id": "W65",
+   "url": "https://huggingface.co/KaLM-Embedding/KaLM-embedding-multilingual-mini-instruct-v2.5",
+   "title": "KaLM-embedding-multilingual-mini-instruct-v2.5 model card",
+   "year": "2025",
+   "kind": "model card",
+   "strength": "strong",
+   "claim": "494M, 896d, 32k ctx, MRL 896/512/256/128/64, Apache-2.0, Qwen2.5-0.5B base."
+  },
+  {
+   "id": "W66",
+   "url": "https://huggingface.co/knowledgator/EdgeCoder-Multilingual-61M",
+   "title": "EdgeCoder-Multilingual-61M and EdgeCoder-31M model cards",
+   "year": "2026",
+   "kind": "model card",
+   "strength": "medium",
+   "claim": "61M/16-layer FlashDeBERTa code-capable encoder, 46 languages, 8192 ctx, Apache-2.0; self-reported MTEB eng v2 Mean(Type) 50.4 (mmBERT-small 52.1), retrieval 37.9; the card's scores are for an MS MARCO fine-tune of the backbone, not the shipped checkpoint."
+  },
+  {
+   "id": "W67",
+   "url": "https://huggingface.co/hindsight-ai/hs-embed-1",
+   "title": "hs-embed-1 model card",
+   "year": "2026",
+   "kind": "model card",
+   "strength": "medium",
+   "claim": "112M ModernBERT (13M active parameters), 384d MRL 64-384, 8192 ctx, MIT, ships int8 ONNX for CPU; no MTEB rows in the results repo."
+  },
+  {
+   "id": "W68",
+   "url": "https://huggingface.co/minishlab/blink-code-16M-int8",
+   "title": "blink-8M and blink-code-16M static embedders (model cards)",
+   "year": "2026",
+   "kind": "model card",
+   "strength": "strong",
+   "claim": "Static token-lookup embedders (model2vec), MIT: blink-8M 7.7M/256d, MTEB(eng,v2) retrieval 38.86 at 256d and RTEB(eng,beta) 30.76 mean nDCG@10 (best static); blink-code-16M CoIR 46.82 vs BM25 42.31; hybrid with BM25 adds +2.54 CoIR, +1.33 RTEB(Code), +5.13 CodeEditSearch over blink alone (BM25 alone 29.90 on RTEB(Code))."
+  },
+  {
+   "id": "W69",
+   "url": "https://huggingface.co/Alibaba-NLP/gte-modernbert-base",
+   "title": "gte-modernbert-base model card",
+   "year": "2025",
+   "kind": "model card",
+   "strength": "strong",
+   "claim": "149M, 768d, 8192 ctx, Apache-2.0, ModernBERT; self-reported MTEB-en v1 64.38, BEIR 46.47, LoCo 46.47, CoIR 59.24; results repo has only 27/41 eng-v2 tasks."
+  },
+  {
+   "id": "W70",
+   "url": "https://huggingface.co/nvidia/Nemotron-3-Embed-1B-BF16",
+   "title": "Nemotron-3-Embed-1B-BF16 model card",
+   "year": "2026",
+   "kind": "model card",
+   "strength": "strong",
+   "claim": "1.14B (pruned from a 3B Ministral-3 parent, distilled from an 8B teacher), 2048d with slicing, 262k ctx, OpenMDW-1.1, query:/passage: prefixes; results repo: RTEB(v1) 77.12 on 28/34 tasks."
+  },
+  {
+   "id": "W71",
+   "url": "https://huggingface.co/blog/nvidia/nemotron-3-embed-wins-rteb",
+   "title": "NVIDIA: Nemotron 3 Embed ranks #1 overall on RTEB",
+   "year": "2026",
+   "kind": "vendor blog",
+   "strength": "medium",
+   "claim": "Nemotron-3-Embed-8B #1 on RTEB (78.5% on RTEB, 75.5% MMTEB Retrieval), 1B 72.4%; corrects part 1's claim that Qwen3-Embedding-8B was still RTEB #1 in Nov 2026 (that was true before July 2026)."
+  },
+  {
+   "id": "W72",
+   "url": "https://huggingface.co/zeroentropy/zembed-1-embedding",
+   "title": "zembed-1 model card",
+   "year": "2026",
+   "kind": "model card",
+   "strength": "medium",
+   "claim": "4.02B, 2560d, 40k ctx, Apache-2.0; results repo has 21/41 eng-v2 tasks (62.18) and 1 code task (92.57) - not comparable."
+  },
+  {
+   "id": "W73",
+   "url": "https://huggingface.co/mixedbread-ai/mxbai-embed-2d-large-v1",
+   "title": "mxbai-embed-2d-large-v1 model card",
+   "year": "2024",
+   "kind": "model card",
+   "strength": "medium",
+   "claim": "335M, 1024d, 512 ctx, Apache-2.0, ONNX in repo; 2-D Matryoshka (dimension x layer) - the newest mixedbread embedder on the hub (no 2026 successor found)."
+  },
+  {
+   "id": "W74",
+   "url": "https://huggingface.co/google/embeddinggemma-2",
+   "title": "EmbeddingGemma 2 model card (MRL table)",
+   "year": "2026",
+   "kind": "model card",
+   "strength": "strong",
+   "claim": "Truncation trade-off at fixed prompt: 768d 61.36/68.46/78.68 (MMTEB v2 / eng v2 / code v1) -> 512d 61.17/68.41/77.24 -> 256d 60.41/67.78/76.18 -> 128d 57.89/65.68/71.41."
+  },
+  {
+   "id": "W75",
+   "url": "https://huggingface.co/google/embeddinggemma-biomed",
+   "title": "embeddinggemma-biomed model card",
+   "year": "2026",
+   "kind": "model card",
+   "strength": "weak",
+   "claim": "Domain (biomedical) EmbeddingGemma-2 variant, Gemma licence; irrelevant to CLI/technical text."
+  },
+  {
+   "id": "W76",
+   "url": "https://huggingface.co/BAAI/bge-en-icl",
+   "title": "bge-en-icl model card",
+   "year": "2024",
+   "kind": "model card",
+   "strength": "medium",
+   "claim": "7B Mistral-based in-context-learning embedder, Apache-2.0; needs example passages per query; eng v2 80.57 on 25/41 tasks - not indexable."
+  },
+  {
+   "id": "W77",
+   "url": "https://pmcdade.org/blog/apple-silicon-embed-bench/",
+   "title": "Apple Silicon embedding benchmark: five backends on bge-small-en-v1.5",
+   "year": "2026",
+   "kind": "measurement",
+   "strength": "strong",
+   "claim": "Short-bucket sentences/s on M5 Max / M4 Pro: CoreML ANE 89/80, CoreML CPU 59/73, CoreML GPU 572/173, MLX batch=1 562/384, llama.cpp Metal 1,176/933, MLX batch=100 3,099/869; ANE is the slowest GPU-class backend, MLX batch=100 the fast path; numbers retracted once and corrected."
+  },
+  {
+   "id": "W78",
+   "url": "https://github.com/jakedahn/qwen3-embeddings-mlx",
+   "title": "qwen3-embeddings-mlx (MLX server for Qwen3-Embedding)",
+   "year": "2026",
+   "kind": "measurement",
+   "strength": "medium",
+   "claim": "M2 Max 32GB: single embedding 1-3 ms, batch of 32 = 44,000 tokens/s; 0.6B/4B/8B."
+  },
+  {
+   "id": "W79",
+   "url": "https://huggingface.co/blog/ridloabelian/avoiding-modernbert-geglu-collapse-in-dynamic-int8",
+   "title": "Avoiding ModernBERT GeGLU collapse in dynamic INT8 ONNX",
+   "year": "2026",
+   "kind": "measurement",
+   "strength": "strong",
+   "claim": "Naive dynamic QUInt8 on a ModernBERT embedder: worst-case cosine 0.9656 vs FP32, STS Spearman 0.979; keeping 84 nodes (56 attention MatMuls + 28 mlp.Wo) in FP32 -> min cosine 0.9988; selective INT8 104.68 ms vs PyTorch FP32 302.79 ms (39 tokens, 2.89x) and 507.12 vs 667.91 ms ONNX FP32 (225 tokens)."
+  },
+  {
+   "id": "W80",
+   "url": "https://github.com/yhay81/armbench-minilm",
+   "title": "armbench-minilm: FP32->INT8 MiniLM on native Arm64",
+   "year": "2026",
+   "kind": "measurement",
+   "strength": "medium",
+   "claim": "Dynamic per-channel INT8 ONNX on native Arm64: 2.45x speedup, -0.0096 STS points vs FP32."
+  },
+  {
+   "id": "W81",
+   "url": "https://mixpeek.com/guides/do-e5-and-bge-embeddings-need-query-and-passage-prefixes",
+   "title": "Do E5 and BGE embeddings need query and passage prefixes? (measured, 2026-11-05)",
+   "year": "2026",
+   "kind": "measurement",
+   "strength": "strong",
+   "claim": "e5-small-v2: dropping both prefixes costs 1.6 nDCG@10 on FiQA (CI -2.7..-0.6), within noise on SciFact/NFCorpus; using 'passage: ' on queries costs 22.1 points on FiQA (0.373->0.151) and halves recall@10 (0.447->0.196); bge-small-en-v1.5's instruction is optional (+1.7 FiQA, -1.7 SciFact); adding E5 prefixes to all-MiniLM costs 1.2-1.5 points."
+  },
+  {
+   "id": "W82",
+   "url": "https://tianpan.co/blog/2026/04/17/hybrid-retrieval-architecture-beyond-embeddings",
+   "title": "When embeddings aren't enough: a decision framework for hybrid retrieval",
+   "year": "2026",
+   "kind": "practice",
+   "strength": "medium",
+   "claim": "BM25 nDCG@10 43.4 on BEIR-18; BM25 and dense retrieval fail orthogonally (exact/rare terms and structured constraints vs paraphrase); hybrid costs one extra retrieval path; metadata filtering adds ~3x (category) to 8x (range) latency."
+  },
+  {
+   "id": "W83",
+   "url": "https://huggingface.co/blog/multi-vector-encoder",
+   "title": "Multi-vector (late interaction) embedding models with Sentence Transformers",
+   "year": "2026",
+   "kind": "practice",
+   "strength": "strong",
+   "claim": "Late interaction stores one vector per token: 4,874 NQ passages -> ~42x a MiniLM index (62 KiB/passage); PLAID-compressed 608,414 vectors = 92 MB, comparable to a 4,096-d dense index (~80 MB)."
+  },
+  {
+   "id": "W84",
+   "url": "https://arxiv.org/abs/2612.23599",
+   "title": "DocsQA: a benchmark for documentation retrieval and answer coverage in developer support",
+   "year": "2026",
+   "kind": "paper",
+   "strength": "strong",
+   "claim": "467 real GitHub-Discussion questions -> 4,860 documentation pages across four software products; five static retrievers in two settings; indexed-search agents used 59.0-60.5% fewer runtime tokens than a filesystem agent; mean weighted answer coverage 71.1-72.2%."
+  },
+  {
+   "id": "W85",
+   "url": "https://arxiv.org/abs/2504.13128",
+   "title": "FreshStack: realistic benchmarks for retrieval on technical documents (NeurIPS 2025 D&B)",
+   "year": "2025",
+   "kind": "paper",
+   "strength": "strong",
+   "claim": "Technical-documentation retrieval benchmark built from community Q&A on five niche domains; out-of-the-box retrievers underperform oracle on all five; rerankers failed to improve first-stage retrieval on 2 of 5 topics."
+  },
+  {
+   "id": "W86",
+   "url": "https://devblogs.microsoft.com/cosmosdb/microsoft-embedding-one/",
+   "title": "Microsoft Embedding 1 (Azure preview): dense + late interaction",
+   "year": "2026",
+   "kind": "vendor blog",
+   "strength": "medium",
+   "claim": "API-only preview; ViDoRe v3 66.24 nDCG@10; MRL 1024/1536/2048/2560; 32 vectors x 128 d (8 KB/page) costs ~3.4 nDCG for ~300x storage reduction; +3.8 points over text-embedding-3-large on BEIR-15 at 1536 d."
+  },
+  {
+   "id": "W87",
+   "url": "https://www.thehclab.com/articles/embedding-model-shootout",
+   "title": "Embedding model shootout: accuracy vs speed on CPU",
+   "year": "2026",
+   "kind": "measurement",
+   "strength": "medium",
+   "claim": "A 384-d model from 2022 beats a 1536-d model from 2024 on technical question answering at one-third the latency."
+  },
+  {
+   "id": "W88",
+   "url": "https://nullmirror.com/en/blog/2026-02-28-embedding-models-on-affordable-cloud-vms-and-apple-silicon",
+   "title": "Embedding models on affordable cloud VMs and Apple Silicon",
+   "year": "2026",
+   "kind": "measurement",
+   "strength": "medium",
+   "claim": "M4 Apple Silicon is an order of magnitude faster than 1-2 vCPU cloud VMs; runtime overhead (Ollama vs minimal llama.cpp server) can dominate on small VMs; batching/concurrency knobs can collapse bge-m3 throughput."
+  },
+  {
+   "id": "W89",
+   "url": "https://treeru.com/en/blog/cpu-embedding-benchmark-tool",
+   "title": "CPU embedding benchmark: 8 CPUs tested",
+   "year": "2026",
+   "kind": "measurement",
+   "strength": "weak",
+   "claim": "6.85x gap between fastest and slowest CPU (847.3 vs 123.7 sentences/s)."
+  }
+ ],
+ "claims": [
+  {
+   "id": "C1c-1",
+   "claim": "On the current MTEB results repository, MTEB(eng, v2) (41 tasks) separates the LIGHT tier by ~10 points between best and control: KaLM-v2.5 71.32, jina-v5-nano 71.09, EmbeddingGemma-300m 68.28, harrier-270m 66.94, e5-large-instruct 64.38, granite-english-r2 63.18, arctic-l-v2 63.01, mxbai-large 62.39, granite-small-english-r2 61.49, bge-small 60.38, nomic-v1.5 58.22 (11-model common 33-task grid).",
+   "sources": [
+    "W58",
+    "W59"
+   ],
+   "strength": "strong"
+  },
+  {
+   "id": "C1c-2",
+   "claim": "The LIGHT-tier ordering inverts on held-out retrieval: on the 41/41 models' 10 eng-v2 retrieval tasks, Qwen3-8B 69.44 > Qwen3-4B 68.46 > gemini-001 64.35 > Qwen3-0.6B 61.83 > jina-v5-nano 58.80 > arctic-l-v2 58.56 > KaLM-v2.5 58.45 = harrier-0.6b 58.45 > granite-english-r2 56.43 > EmbeddingGemma-300m 55.69 > bge-small 55.36 > harrier-270m 53.90 > granite-small-english-r2 53.93 > embeddinggemma-2 51.33.",
+   "sources": [
+    "W58",
+    "W59"
+   ],
+   "strength": "strong"
+  },
+  {
+   "id": "C1c-3",
+   "claim": "Code retrieval (MTEB(Code, v1), 12 tasks) is where the small-model gap is largest: bge-small 47.33, nomic-v1.5 40.39, granite-english-r2 57.22, harrier-270m 63.44, EmbeddingGemma-300m 68.76, pplx-embed-v1-0.6b 75.85, Qwen3-0.6B 75.42, embeddinggemma-2 77.88, Qwen3-8B 80.69; per task, AppsRetrieval is the discriminator (bge-small 5.64 vs EmbeddingGemma 84.39 vs Qwen3-0.6B 75.34) and SyntheticText2SQL the one that matches our structured text (bge-small 45.12, EmbeddingGemma 58.42, Qwen3-0.6B 76.74).",
+   "sources": [
+    "W58",
+    "W59"
+   ],
+   "strength": "strong"
+  },
+  {
+   "id": "C1c-4",
+   "claim": "RTEB(v1) (held-out retrieval, 28-29 of 34 tasks in the repo) is now led by NVIDIA, not Qwen: Nemotron-3-Embed-8B 80.06, Nemotron-3-Embed-1B 77.12, gemini-embedding-001 76.61, voyage-4 76.08, Qwen3-8B 73.70, Qwen3-4B 71.92, Qwen3-0.6B 67.90, text-embedding-3-large 65.95, jina-v5-nano 64.84, arctic-l-v2 61.74, EmbeddingGemma-300m 61.15, granite-english-r2 51.88, bge-small 43.77, nomic-v1.5 19.69.",
+   "sources": [
+    "W58",
+    "W70",
+    "W71"
+   ],
+   "strength": "strong"
+  },
+  {
+   "id": "C1c-5",
+   "claim": "Part 1's 'Qwen3-Embedding-8B is still 1st on RTEB as of 2026-11-23' is stale: NVIDIA reported Nemotron-3-Embed-8B #1 on RTEB in July 2026 (78.5% RTEB), and the results repo agrees (80.06 vs 73.70).",
+   "sources": [
+    "W71",
+    "W58"
+   ],
+   "strength": "strong"
+  },
+  {
+   "id": "C1c-6",
+   "claim": "EmbeddingGemma-2's 'text quality unchanged' claim holds on the card (MMTEB v2 61.36 vs 61.15; eng v2 68.46 vs 68.35) but not in the repository submission: 66.31 (41/41) vs 68.56 for 300m, with gaps on ArguAna (59.83 vs 71.54), FiQA2018 (32.33 vs 47.74), Touche2020 (43.43 vs 58.90), StackExchangeClustering (64.08 vs 90.94); prompt usage not verified.",
+   "sources": [
+    "W58",
+    "W74"
+   ],
+   "strength": "medium"
+  },
+  {
+   "id": "C1c-7",
+   "claim": "New 2026 embedders missing from part 1 (HF catalogue, params, licence, ctx, dims): pplx-embed-v1-0.6b (596M, MIT, 32k, MRL, official ONNX int8/binary), voyage-4-nano (346M, Apache-2.0, 32k, MRL, official GGUF), LFM2.5-Embedding-350M (354M, LFM licence, 512-token doc limit, 1024d), KaLM-v2.5 (494M, 896d, Apache-2.0), EdgeCoder-61M/31M (code encoder, Apache-2.0), hs-embed-1 (112M, 384d MRL, MIT, int8 ONNX), blink-8M/blink-code-16M (static, MIT), Nemotron-3-Embed-1B/8B (OpenMDW-1.1), zembed-1 (4B, Apache-2.0), gte-modernbert-base (149M, Apache-2.0, 8k) and mxbai-embed-2d-large-v1 (335M, 2-D MRL).",
+   "sources": [
+    "W60",
+    "W61",
+    "W63",
+    "W64",
+    "W65",
+    "W66",
+    "W67",
+    "W68",
+    "W70",
+    "W72",
+    "W69",
+    "W73"
+   ],
+   "strength": "strong"
+  },
+  {
+   "id": "C1c-8",
+   "claim": "No Qwen4-Embedding, jina v6, bge v3, snowflake arctic v3 or new mxbai embedder exists on the hub as of 2026-12-25: the 2026 releases are the vendors in C1c-7 plus EmbeddingGemma-2 (Sept), Harrier (Mar), granite r2 (Apr), jina v5 (Jan/Feb) and API-side Gemini Embedding 2 / Cohere Embed 5 / Microsoft Embedding 1.",
+   "sources": [
+    "W60",
+    "W86"
+   ],
+   "strength": "medium"
+  },
+  {
+   "id": "C1c-9",
+   "claim": "Availability correction: jina-embeddings-v5-text-nano/small do have official GGUF and official MLX repos (jinaai/jina-embeddings-v5-text-nano-retrieval-GGUF, ...-mlx), contrary to part 1's 'ST only' - the licence (CC-BY-NC-4.0) still excludes them. granite-97m-r2 ships official ONNX (quint8_avx2) + OpenVINO int8 in its own repo; harrier/gte-modernbert/bge-m3/mxbai/bge-small have community or in-repo ONNX; bge-small has GGUF (ggml-org Q8_0, CompendiumLabs 1M downloads) and MLX (mlx-community); pplx-embed and voyage-4-nano have official/community ONNX and GGUF.",
+   "sources": [
+    "W60",
+    "W63",
+    "W61"
+   ],
+   "strength": "strong"
+  },
+  {
+   "id": "C1c-10",
+   "claim": "Apple Silicon speed, still thin but no longer empty: bge-small-en-v1.5 (our control) measured in sentences/s on 5 backends (M5 Max / M4 Pro): llama.cpp Metal 1,176/933, MLX batch=100 3,099/869, MLX batch=1 562/384, CoreML GPU 572/173, CoreML ANE 89/80, CoreML CPU 59/73. Qwen3-Embedding-0.6B on MLX (M2 Max): 1-3 ms single, 44,000 tokens/s at batch 32. LFM2.5-Embedding-350M: 1.5 ms query embedding.",
+   "sources": [
+    "W77",
+    "W78",
+    "W64"
+   ],
+   "strength": "strong"
+  },
+  {
+   "id": "C1c-11",
+   "claim": "The part-1 build-time column (modeled from parameter count on ONNX CPU) overstates Qwen3-0.6B on Apple Silicon: 44,000 tokens/s at batch 32 implies ~20 min for 51.2M tokens (200k units x 256) vs the 17.8 h modeled, i.e. the MLX path can be within the LIGHT build budget; needs our own measurement. The same caveat applies to the 120-226 h figures for 4B/8B.",
+   "sources": [
+    "W78",
+    "W77"
+   ],
+   "strength": "medium"
+  },
+  {
+   "id": "C1c-12",
+   "claim": "Naive dynamic int8 ONNX is not safe for the ModernBERT-based shortlist rows (granite-97m/311m-r2, gte-modernbert, hs-embed-1): worst-case cosine drops to 0.966 and STS Spearman to 0.979 because of GeGLU mlp.Wo and dynamic attention MatMuls; keeping 84 nodes in FP32 restores min cosine 0.9988 at 2.89x FP32 speed (104.68 vs 302.79 ms, 39 tokens). Arm64 MiniLM per-channel dynamic int8: 2.45x, -0.0096 STS.",
+   "sources": [
+    "W79",
+    "W80"
+   ],
+   "strength": "strong"
+  },
+  {
+   "id": "C1c-13",
+   "claim": "Prefixes: effect is model-specific and asymmetric. E5 prefixes are load-bearing (FiQA -1.6 nDCG@10 when dropped; a wrong 'passage: ' prefix on queries costs 22.1 points and halves recall@10); bge-v1.5's instruction is optional (+1.7 FiQA / -1.7 SciFact); adding E5-style prefixes to MiniLM costs 1.2-1.5 points; pplx-embed deliberately has none and puts the value of instruction tuning at 2-3% of benchmark score; EmbeddingGemma-2 documents task prefixes and title:/text: formatting.",
+   "sources": [
+    "W81",
+    "W61",
+    "W74"
+   ],
+   "strength": "strong"
+  },
+  {
+   "id": "C1c-14",
+   "claim": "MRL cost curve (EmbeddingGemma-2 card, same prompts): 768->512 costs 0.05 eng2 / 1.44 code, 768->256 costs 0.68 eng2 / 2.50 code, 768->128 costs 2.78 eng2 / 7.27 code. At our index sizes (77-205 MB int8) MRL is an optional 3x search-speed saving, not a storage necessity; if used, cut to 256 and re-normalise.",
+   "sources": [
+    "W74"
+   ],
+   "strength": "strong"
+  },
+  {
+   "id": "C1c-15",
+   "claim": "Hybrid lexical+dense is the one retrieval-design change with measured gain at negligible cost for us: static blink-code-16M + BM25 adds +2.54 CoIR, +1.33 RTEB(Code), +5.13 CodeEditSearch over blink alone, and BM25 alone scores 42.31 on CoIR / 29.90 on RTEB(Code) vs 46.82 / 34.67 for the dense model; BM25 nDCG@10 43.4 on BEIR-18 and the two families fail orthogonally. Our graph already has a TF-IDF (BM25-like) index for free.",
+   "sources": [
+    "W68",
+    "W82"
+   ],
+   "strength": "strong"
+  },
+  {
+   "id": "C1c-16",
+   "claim": "Late interaction buys 1-5 points over a dense sibling at the same backbone (LFM2.5-350M: ColBERT 0.605 vs dense 0.577 NanoBEIR-multilingual avg; 0.694 vs 0.691 English) but costs ~42x a MiniLM index (62 KiB/passage); PLAID compression brings 608k vectors to 92 MB, comparable to a 4,096-d dense index; Microsoft Embedding 1 measures 32x128-d late vectors at ~3.4 nDCG below full for ~300x storage reduction. Not worth it for 200k short units.",
+   "sources": [
+    "W83",
+    "W64",
+    "W86"
+   ],
+   "strength": "strong"
+  },
+  {
+   "id": "C1c-17",
+   "claim": "2026 benchmarks for English technical/documentation text: DocsQA (467 GitHub-Discussion questions, 4,860 doc pages, four products; 5 static retrievers; answer coverage 71.1-72.2%; indexed search agents 59-60.5% fewer tokens than a filesystem agent) and FreshStack (NeurIPS 2025; five niche technical-documentation domains; rerankers failed to improve first-stage retrieval on 2/5 topics). FreshStack also notes out-of-the-box retrievers underperform oracle on all five topics.",
+   "sources": [
+    "W84",
+    "W85"
+   ],
+   "strength": "strong"
+  },
+  {
+   "id": "C1c-18",
+   "claim": "On technical question answering a 384-d 2022 model can beat a 1536-d 2024 model at one-third the latency (thehclab, 2026-04); a 384-d model from 2022 is not automatically worse than a 2026 0.6B decoder, which is what part 2 must settle on our own queries.",
+   "sources": [
+    "W87"
+   ],
+   "strength": "medium"
+  },
+  {
+   "id": "C1c-19",
+   "claim": "LFM2.5-Embedding-350M (354M, LFM Open License v1.0, 512-token document limit) reports NanoBEIR-multilingual 0.577 vs 0.556 for Qwen3-Embedding-0.6B; its 512-token limit makes it a summaries-only candidate (our doc D3 variant exceeds it).",
+   "sources": [
+    "W64"
+   ],
+   "strength": "medium"
+  },
+  {
+   "id": "C1c-20",
+   "claim": "Voyage's open-weights voyage-4-nano (346M, Apache-2.0, 32k, MRL) has only 3/41 eng-v2, 8/131 mm2 and 1/34 RTEB tasks in the repository (RTEB single-task 71.78), so no comparable board number exists; RMS on our corpus is the only way to place it.",
+   "sources": [
+    "W58",
+    "W63"
+   ],
+   "strength": "medium"
+  }
+ ],
+ "mteb_repository": {
+  "method": "computed from https://github.com/embeddings-benchmark/results (sparse clone of HEAD, 2026-12-25); per task mean of scores[split][].main_score (test>validation>dev>train), hf_subset-filtered where the benchmark names subsets; benchmark = unweighted mean over tasks present; coverage n/of given. NOT the leaderboard's own aggregation.",
+  "benchmarks": {
+   "MTEB(eng, v2)": 41,
+   "MTEB(Code, v1)": 12,
+   "MTEB(Multilingual, v2)": 131,
+   "RTEB(v1)": 34,
+   "RTEB(eng, v1)": 21,
+   "RTEB(Code, v1)": 13
+  },
+  "per_model": {
+   "Alibaba-NLP__gte-base-en-v1.5": {
+    "MTEB(eng, v2)": {
+     "mean": 72.87,
+     "n": 27,
+     "of": 41
+    },
+    "MTEB(Code, v1)": {
+     "mean": 5.33,
+     "n": 1,
+     "of": 12
+    },
+    "MTEB(Multilingual, v2)": {
+     "mean": 70.61,
+     "n": 17,
+     "of": 131
+    },
+    "RTEB(v1)": {
+     "mean": 48.47,
+     "n": 28,
+     "of": 34
+    },
+    "RTEB(eng, v1)": {
+     "mean": 53.42,
+     "n": 19,
+     "of": 21
+    },
+    "RTEB(Code, v1)": {
+     "mean": 48.44,
+     "n": 8,
+     "of": 13
+    }
+   },
+   "Alibaba-NLP__gte-modernbert-base": {
+    "MTEB(eng, v2)": {
+     "mean": 73.43,
+     "n": 27,
+     "of": 41
+    },
+    "MTEB(Code, v1)": {
+     "mean": 71.1,
+     "n": 10,
+     "of": 12
+    },
+    "MTEB(Multilingual, v2)": {
+     "mean": 78.23,
+     "n": 16,
+     "of": 131
+    },
+    "RTEB(v1)": {
+     "mean": 56.41,
+     "n": 1,
+     "of": 34
+    },
+    "RTEB(eng, v1)": {
+     "mean": 56.41,
+     "n": 1,
+     "of": 21
+    },
+    "RTEB(Code, v1)": {
+     "mean": 56.41,
+     "n": 1,
+     "of": 13
+    }
+   },
+   "BAAI__bge-base-en-v1.5": {
+    "MTEB(eng, v2)": {
+     "mean": 62.32,
+     "n": 41,
+     "of": 41
+    },
+    "MTEB(Code, v1)": {
+     "mean": 48.38,
+     "n": 11,
+     "of": 12
+    },
+    "MTEB(Multilingual, v2)": {
+     "mean": 44.48,
+     "n": 125,
+     "of": 131
+    },
+    "RTEB(v1)": {
+     "mean": 47.4,
+     "n": 28,
+     "of": 34
+    },
+    "RTEB(eng, v1)": {
+     "mean": 51.62,
+     "n": 19,
+     "of": 21
+    },
+    "RTEB(Code, v1)": {
+     "mean": 51.36,
+     "n": 8,
+     "of": 13
+    }
+   },
+   "BAAI__bge-en-icl": {
+    "MTEB(eng, v2)": {
+     "mean": 80.57,
+     "n": 25,
+     "of": 41
+    },
+    "MTEB(Multilingual, v2)": {
+     "mean": 82.71,
+     "n": 15,
+     "of": 131
+    }
+   },
+   "BAAI__bge-large-en-v1.5": {
+    "MTEB(eng, v2)": {
+     "mean": 63.0,
+     "n": 41,
+     "of": 41
+    },
+    "MTEB(Code, v1)": {
+     "mean": 50.15,
+     "n": 11,
+     "of": 12
+    },
+    "MTEB(Multilingual, v2)": {
+     "mean": 45.06,
+     "n": 125,
+     "of": 131
+    },
+    "RTEB(v1)": {
+     "mean": 48.9,
+     "n": 28,
+     "of": 34
+    },
+    "RTEB(eng, v1)": {
+     "mean": 52.58,
+     "n": 19,
+     "of": 21
+    },
+    "RTEB(Code, v1)": {
+     "mean": 51.11,
+     "n": 8,
+     "of": 13
+    }
+   },
+   "BAAI__bge-m3": {
+    "MTEB(eng, v2)": {
+     "mean": 63.62,
+     "n": 28,
+     "of": 41
+    },
+    "MTEB(Code, v1)": {
+     "mean": 47.67,
+     "n": 2,
+     "of": 12
+    },
+    "MTEB(Multilingual, v2)": {
+     "mean": 59.58,
+     "n": 125,
+     "of": 131
+    },
+    "RTEB(v1)": {
+     "mean": 59.18,
+     "n": 28,
+     "of": 34
+    },
+    "RTEB(eng, v1)": {
+     "mean": 54.46,
+     "n": 19,
+     "of": 21
+    },
+    "RTEB(Code, v1)": {
+     "mean": 55.18,
+     "n": 8,
+     "of": 13
+    }
+   },
+   "BAAI__bge-small-en-v1.5": {
+    "MTEB(eng, v2)": {
+     "mean": 61.48,
+     "n": 41,
+     "of": 41
+    },
+    "MTEB(Code, v1)": {
+     "mean": 47.33,
+     "n": 11,
+     "of": 12
+    },
+    "MTEB(Multilingual, v2)": {
+     "mean": 43.68,
+     "n": 125,
+     "of": 131
+    },
+    "RTEB(v1)": {
+     "mean": 43.77,
+     "n": 28,
+     "of": 34
+    },
+    "RTEB(eng, v1)": {
+     "mean": 48.42,
+     "n": 19,
+     "of": 21
+    },
+    "RTEB(Code, v1)": {
+     "mean": 47.06,
+     "n": 8,
+     "of": 13
+    }
+   },
+   "Cohere__Cohere-embed-v5.0-fast": {
+    "MTEB(Code, v1)": {
+     "mean": 41.06,
+     "n": 1,
+     "of": 12
+    },
+    "MTEB(Multilingual, v2)": {
+     "mean": 48.24,
+     "n": 2,
+     "of": 131
+    },
+    "RTEB(v1)": {
+     "mean": 61.97,
+     "n": 16,
+     "of": 34
+    },
+    "RTEB(eng, v1)": {
+     "mean": 61.14,
+     "n": 14,
+     "of": 21
+    },
+    "RTEB(Code, v1)": {
+     "mean": 61.35,
+     "n": 7,
+     "of": 13
+    }
+   },
+   "Cohere__Cohere-embed-v5.0-pro": {
+    "MTEB(Code, v1)": {
+     "mean": 60.91,
+     "n": 1,
+     "of": 12
+    },
+    "MTEB(Multilingual, v2)": {
+     "mean": 51.54,
+     "n": 2,
+     "of": 131
+    },
+    "RTEB(v1)": {
+     "mean": 65.8,
+     "n": 16,
+     "of": 34
+    },
+    "RTEB(eng, v1)": {
+     "mean": 65.09,
+     "n": 14,
+     "of": 21
+    },
+    "RTEB(Code, v1)": {
+     "mean": 66.06,
+     "n": 7,
+     "of": 13
+    }
+   },
+   "HIT-TMG__KaLM-embedding-multilingual-mini-instruct-v2": {
+    "MTEB(eng, v2)": {
+     "mean": 75.83,
+     "n": 27,
+     "of": 41
+    },
+    "MTEB(Multilingual, v2)": {
+     "mean": 77.85,
+     "n": 18,
+     "of": 131
+    }
+   },
+   "KaLM-Embedding__KaLM-embedding-multilingual-mini-instruct-v2.5": {
+    "MTEB(eng, v2)": {
+     "mean": 71.29,
+     "n": 41,
+     "of": 41
+    },
+    "MTEB(Code, v1)": {
+     "mean": 62.47,
+     "n": 12,
+     "of": 12
+    },
+    "MTEB(Multilingual, v2)": {
+     "mean": 63.46,
+     "n": 33,
+     "of": 131
+    },
+    "RTEB(v1)": {
+     "mean": 55.21,
+     "n": 15,
+     "of": 34
+    },
+    "RTEB(eng, v1)": {
+     "mean": 55.99,
+     "n": 14,
+     "of": 21
+    },
+    "RTEB(Code, v1)": {
+     "mean": 55.51,
+     "n": 7,
+     "of": 13
+    }
+   },
+   "LiquidAI__LFM2.5-Embedding-350M": {},
+   "McGill-NLP__LLM2Vec-Meta-Llama-3-8B-Instruct-mntp-supervised": {
+    "MTEB(eng, v2)": {
+     "mean": 74.82,
+     "n": 27,
+     "of": 41
+    },
+    "MTEB(Multilingual, v2)": {
+     "mean": 78.32,
+     "n": 15,
+     "of": 131
+    }
+   },
+   "Microsoft__microsoft-embedding-1-large": {},
+   "NovaSearch__stella_en_1.5B_v5": {
+    "MTEB(eng, v2)": {
+     "mean": 67.57,
+     "n": 41,
+     "of": 41
+    },
+    "MTEB(Code, v1)": {
+     "mean": 56.47,
+     "n": 11,
+     "of": 12
+    },
+    "MTEB(Multilingual, v2)": {
+     "mean": 56.42,
+     "n": 125,
+     "of": 131
+    },
+    "RTEB(v1)": {
+     "mean": 33.1,
+     "n": 6,
+     "of": 34
+    },
+    "RTEB(eng, v1)": {
+     "mean": 34.32,
+     "n": 4,
+     "of": 21
+    },
+    "RTEB(Code, v1)": {
+     "mean": 19.2,
+     "n": 1,
+     "of": 13
+    }
+   },
+   "NovaSearch__stella_en_400M_v5": {
+    "MTEB(eng, v2)": {
+     "mean": 65.88,
+     "n": 41,
+     "of": 41
+    },
+    "MTEB(Code, v1)": {
+     "mean": 53.65,
+     "n": 11,
+     "of": 12
+    },
+    "MTEB(Multilingual, v2)": {
+     "mean": 48.12,
+     "n": 125,
+     "of": 131
+    },
+    "RTEB(v1)": {
+     "mean": 28.7,
+     "n": 6,
+     "of": 34
+    },
+    "RTEB(eng, v1)": {
+     "mean": 35.11,
+     "n": 4,
+     "of": 21
+    },
+    "RTEB(Code, v1)": {
+     "mean": 12.28,
+     "n": 1,
+     "of": 13
+    }
+   },
+   "Qwen__Qwen3-Embedding-0.6B": {
+    "MTEB(eng, v2)": {
+     "mean": 69.37,
+     "n": 41,
+     "of": 41
+    },
+    "MTEB(Code, v1)": {
+     "mean": 75.42,
+     "n": 12,
+     "of": 12
+    },
+    "MTEB(Multilingual, v2)": {
+     "mean": 63.95,
+     "n": 125,
+     "of": 131
+    },
+    "RTEB(v1)": {
+     "mean": 67.9,
+     "n": 19,
+     "of": 34
+    },
+    "RTEB(eng, v1)": {
+     "mean": 64.52,
+     "n": 10,
+     "of": 21
+    },
+    "RTEB(Code, v1)": {
+     "mean": 79.48,
+     "n": 3,
+     "of": 13
+    }
+   },
+   "Qwen__Qwen3-Embedding-4B": {
+    "MTEB(eng, v2)": {
+     "mean": 74.16,
+     "n": 41,
+     "of": 41
+    },
+    "MTEB(Code, v1)": {
+     "mean": 80.07,
+     "n": 12,
+     "of": 12
+    },
+    "MTEB(Multilingual, v2)": {
+     "mean": 69.11,
+     "n": 125,
+     "of": 131
+    },
+    "RTEB(v1)": {
+     "mean": 71.92,
+     "n": 29,
+     "of": 34
+    },
+    "RTEB(eng, v1)": {
+     "mean": 68.54,
+     "n": 20,
+     "of": 21
+    },
+    "RTEB(Code, v1)": {
+     "mean": 71.97,
+     "n": 9,
+     "of": 13
+    }
+   },
+   "Qwen__Qwen3-Embedding-8B": {
+    "MTEB(eng, v2)": {
+     "mean": 74.87,
+     "n": 41,
+     "of": 41
+    },
+    "MTEB(Code, v1)": {
+     "mean": 80.69,
+     "n": 12,
+     "of": 12
+    },
+    "MTEB(Multilingual, v2)": {
+     "mean": 70.29,
+     "n": 125,
+     "of": 131
+    },
+    "RTEB(v1)": {
+     "mean": 73.7,
+     "n": 29,
+     "of": 34
+    },
+    "RTEB(eng, v1)": {
+     "mean": 70.6,
+     "n": 20,
+     "of": 21
+    },
+    "RTEB(Code, v1)": {
+     "mean": 73.34,
+     "n": 9,
+     "of": 13
+    }
+   },
+   "Snowflake__snowflake-arctic-embed-l-v2.0": {
+    "MTEB(eng, v2)": {
+     "mean": 63.12,
+     "n": 41,
+     "of": 41
+    },
+    "MTEB(Code, v1)": {
+     "mean": 53.24,
+     "n": 11,
+     "of": 12
+    },
+    "MTEB(Multilingual, v2)": {
+     "mean": 57.03,
+     "n": 125,
+     "of": 131
+    },
+    "RTEB(v1)": {
+     "mean": 61.74,
+     "n": 28,
+     "of": 34
+    },
+    "RTEB(eng, v1)": {
+     "mean": 56.22,
+     "n": 19,
+     "of": 21
+    },
+    "RTEB(Code, v1)": {
+     "mean": 57.25,
+     "n": 8,
+     "of": 13
+    }
+   },
+   "google__embeddinggemma-2": {
+    "MTEB(eng, v2)": {
+     "mean": 66.31,
+     "n": 41,
+     "of": 41
+    },
+    "MTEB(Code, v1)": {
+     "mean": 77.88,
+     "n": 12,
+     "of": 12
+    },
+    "MTEB(Multilingual, v2)": {
+     "mean": 60.26,
+     "n": 125,
+     "of": 131
+    },
+    "RTEB(v1)": {
+     "mean": 60.24,
+     "n": 3,
+     "of": 34
+    },
+    "RTEB(eng, v1)": {
+     "mean": 57.28,
+     "n": 2,
+     "of": 21
+    },
+    "RTEB(Code, v1)": {
+     "mean": 89.29,
+     "n": 1,
+     "of": 13
+    }
+   },
+   "google__embeddinggemma-300m": {
+    "MTEB(eng, v2)": {
+     "mean": 68.56,
+     "n": 41,
+     "of": 41
+    },
+    "MTEB(Code, v1)": {
+     "mean": 68.76,
+     "n": 12,
+     "of": 12
+    },
+    "MTEB(Multilingual, v2)": {
+     "mean": 61.0,
+     "n": 125,
+     "of": 131
+    },
+    "RTEB(v1)": {
+     "mean": 61.15,
+     "n": 16,
+     "of": 34
+    },
+    "RTEB(eng, v1)": {
+     "mean": 60.85,
+     "n": 14,
+     "of": 21
+    },
+    "RTEB(Code, v1)": {
+     "mean": 65.36,
+     "n": 7,
+     "of": 13
+    }
+   },
+   "google__gemini-embedding-001": {
+    "MTEB(eng, v2)": {
+     "mean": 72.99,
+     "n": 41,
+     "of": 41
+    },
+    "MTEB(Code, v1)": {
+     "mean": 76.0,
+     "n": 12,
+     "of": 12
+    },
+    "MTEB(Multilingual, v2)": {
+     "mean": 68.46,
+     "n": 125,
+     "of": 131
+    },
+    "RTEB(v1)": {
+     "mean": 76.61,
+     "n": 28,
+     "of": 34
+    },
+    "RTEB(eng, v1)": {
+     "mean": 73.63,
+     "n": 19,
+     "of": 21
+    },
+    "RTEB(Code, v1)": {
+     "mean": 83.11,
+     "n": 8,
+     "of": 13
+    }
+   },
+   "google__gemini-embedding-2": {},
+   "ibm-granite__granite-embedding-278m-multilingual": {
+    "MTEB(eng, v2)": {
+     "mean": 59.61,
+     "n": 41,
+     "of": 41
+    },
+    "MTEB(Code, v1)": {
+     "mean": 48.43,
+     "n": 12,
+     "of": 12
+    },
+    "MTEB(Multilingual, v2)": {
+     "mean": 53.78,
+     "n": 125,
+     "of": 131
+    },
+    "RTEB(v1)": {
+     "mean": 34.56,
+     "n": 6,
+     "of": 34
+    },
+    "RTEB(eng, v1)": {
+     "mean": 27.78,
+     "n": 4,
+     "of": 21
+    },
+    "RTEB(Code, v1)": {
+     "mean": 6.21,
+     "n": 1,
+     "of": 13
+    }
+   },
+   "ibm-granite__granite-embedding-30m-english": {
+    "MTEB(eng, v2)": {
+     "mean": 57.58,
+     "n": 41,
+     "of": 41
+    },
+    "MTEB(Code, v1)": {
+     "mean": 50.32,
+     "n": 12,
+     "of": 12
+    },
+    "MTEB(Multilingual, v2)": {
+     "mean": 42.42,
+     "n": 125,
+     "of": 131
+    },
+    "RTEB(v1)": {
+     "mean": 21.19,
+     "n": 6,
+     "of": 34
+    },
+    "RTEB(eng, v1)": {
+     "mean": 25.88,
+     "n": 4,
+     "of": 21
+    },
+    "RTEB(Code, v1)": {
+     "mean": 6.2,
+     "n": 1,
+     "of": 13
+    }
+   },
+   "ibm-granite__granite-embedding-311m-multilingual-r2": {
+    "MTEB(eng, v2)": {
+     "mean": 62.5,
+     "n": 29,
+     "of": 41
+    },
+    "MTEB(Code, v1)": {
+     "mean": 63.84,
+     "n": 12,
+     "of": 12
+    },
+    "MTEB(Multilingual, v2)": {
+     "mean": 55.51,
+     "n": 125,
+     "of": 131
+    },
+    "RTEB(v1)": {
+     "mean": 59.59,
+     "n": 24,
+     "of": 34
+    },
+    "RTEB(eng, v1)": {
+     "mean": 58.56,
+     "n": 18,
+     "of": 21
+    },
+    "RTEB(Code, v1)": {
+     "mean": 70.73,
+     "n": 8,
+     "of": 13
+    }
+   },
+   "ibm-granite__granite-embedding-97m-multilingual-r2": {
+    "MTEB(eng, v2)": {
+     "mean": 60.35,
+     "n": 29,
+     "of": 41
+    },
+    "MTEB(Code, v1)": {
+     "mean": 60.43,
+     "n": 12,
+     "of": 12
+    },
+    "MTEB(Multilingual, v2)": {
+     "mean": 51.55,
+     "n": 125,
+     "of": 131
+    },
+    "RTEB(v1)": {
+     "mean": 55.55,
+     "n": 24,
+     "of": 34
+    },
+    "RTEB(eng, v1)": {
+     "mean": 55.02,
+     "n": 18,
+     "of": 21
+    },
+    "RTEB(Code, v1)": {
+     "mean": 66.76,
+     "n": 8,
+     "of": 13
+    }
+   },
+   "ibm-granite__granite-embedding-english-r2": {
+    "MTEB(eng, v2)": {
+     "mean": 62.84,
+     "n": 41,
+     "of": 41
+    },
+    "MTEB(Code, v1)": {
+     "mean": 57.22,
+     "n": 12,
+     "of": 12
+    },
+    "MTEB(Multilingual, v2)": {
+     "mean": 64.19,
+     "n": 24,
+     "of": 131
+    },
+    "RTEB(v1)": {
+     "mean": 51.88,
+     "n": 28,
+     "of": 34
+    },
+    "RTEB(eng, v1)": {
+     "mean": 56.87,
+     "n": 19,
+     "of": 21
+    },
+    "RTEB(Code, v1)": {
+     "mean": 59.07,
+     "n": 8,
+     "of": 13
+    }
+   },
+   "ibm-granite__granite-embedding-small-english-r2": {
+    "MTEB(eng, v2)": {
+     "mean": 61.07,
+     "n": 41,
+     "of": 41
+    },
+    "MTEB(Code, v1)": {
+     "mean": 55.84,
+     "n": 12,
+     "of": 12
+    },
+    "MTEB(Multilingual, v2)": {
+     "mean": 62.21,
+     "n": 24,
+     "of": 131
+    },
+    "RTEB(v1)": {
+     "mean": 49.35,
+     "n": 28,
+     "of": 34
+    },
+    "RTEB(eng, v1)": {
+     "mean": 53.37,
+     "n": 19,
+     "of": 21
+    },
+    "RTEB(Code, v1)": {
+     "mean": 57.13,
+     "n": 8,
+     "of": 13
+    }
+   },
+   "intfloat__e5-base-v2": {
+    "MTEB(eng, v2)": {
+     "mean": 60.26,
+     "n": 41,
+     "of": 41
+    },
+    "MTEB(Code, v1)": {
+     "mean": 52.67,
+     "n": 11,
+     "of": 12
+    },
+    "MTEB(Multilingual, v2)": {
+     "mean": 45.77,
+     "n": 125,
+     "of": 131
+    },
+    "RTEB(v1)": {
+     "mean": 42.77,
+     "n": 16,
+     "of": 34
+    },
+    "RTEB(eng, v1)": {
+     "mean": 46.21,
+     "n": 14,
+     "of": 21
+    },
+    "RTEB(Code, v1)": {
+     "mean": 47.01,
+     "n": 7,
+     "of": 13
+    }
+   },
+   "intfloat__e5-large-v2": {
+    "MTEB(eng, v2)": {
+     "mean": 60.51,
+     "n": 41,
+     "of": 41
+    },
+    "MTEB(Code, v1)": {
+     "mean": 55.26,
+     "n": 11,
+     "of": 12
+    },
+    "MTEB(Multilingual, v2)": {
+     "mean": 46.76,
+     "n": 125,
+     "of": 131
+    },
+    "RTEB(v1)": {
+     "mean": 27.72,
+     "n": 6,
+     "of": 34
+    },
+    "RTEB(eng, v1)": {
+     "mean": 30.64,
+     "n": 4,
+     "of": 21
+    },
+    "RTEB(Code, v1)": {
+     "mean": 14.18,
+     "n": 1,
+     "of": 13
+    }
+   },
+   "intfloat__multilingual-e5-large-instruct": {
+    "MTEB(eng, v2)": {
+     "mean": 65.11,
+     "n": 41,
+     "of": 41
+    },
+    "MTEB(Code, v1)": {
+     "mean": 60.55,
+     "n": 11,
+     "of": 12
+    },
+    "MTEB(Multilingual, v2)": {
+     "mean": 63.39,
+     "n": 125,
+     "of": 131
+    },
+    "RTEB(v1)": {
+     "mean": 61.62,
+     "n": 28,
+     "of": 34
+    },
+    "RTEB(eng, v1)": {
+     "mean": 57.82,
+     "n": 19,
+     "of": 21
+    },
+    "RTEB(Code, v1)": {
+     "mean": 65.15,
+     "n": 8,
+     "of": 13
+    }
+   },
+   "jinaai__jina-embeddings-v5-text-nano": {
+    "MTEB(eng, v2)": {
+     "mean": 70.96,
+     "n": 41,
+     "of": 41
+    },
+    "MTEB(Code, v1)": {
+     "mean": 71.09,
+     "n": 12,
+     "of": 12
+    },
+    "MTEB(Multilingual, v2)": {
+     "mean": 65.23,
+     "n": 125,
+     "of": 131
+    },
+    "RTEB(v1)": {
+     "mean": 64.84,
+     "n": 15,
+     "of": 34
+    },
+    "RTEB(eng, v1)": {
+     "mean": 65.3,
+     "n": 13,
+     "of": 21
+    },
+    "RTEB(Code, v1)": {
+     "mean": 71.35,
+     "n": 6,
+     "of": 13
+    }
+   },
+   "jinaai__jina-embeddings-v5-text-small": {
+    "MTEB(eng, v2)": {
+     "mean": 71.16,
+     "n": 40,
+     "of": 41
+    },
+    "MTEB(Code, v1)": {
+     "mean": 73.34,
+     "n": 12,
+     "of": 12
+    },
+    "MTEB(Multilingual, v2)": {
+     "mean": 66.73,
+     "n": 125,
+     "of": 131
+    },
+    "RTEB(v1)": {
+     "mean": 67.72,
+     "n": 15,
+     "of": 34
+    },
+    "RTEB(eng, v1)": {
+     "mean": 68.13,
+     "n": 13,
+     "of": 21
+    },
+    "RTEB(Code, v1)": {
+     "mean": 75.7,
+     "n": 6,
+     "of": 13
+    }
+   },
+   "microsoft__harrier-oss-v1-0.6b": {
+    "MTEB(eng, v2)": {
+     "mean": 70.07,
+     "n": 41,
+     "of": 41
+    },
+    "MTEB(Code, v1)": {
+     "mean": 72.17,
+     "n": 12,
+     "of": 12
+    },
+    "MTEB(Multilingual, v2)": {
+     "mean": 68.76,
+     "n": 125,
+     "of": 131
+    },
+    "RTEB(v1)": {
+     "mean": 67.71,
+     "n": 19,
+     "of": 34
+    },
+    "RTEB(eng, v1)": {
+     "mean": 60.48,
+     "n": 10,
+     "of": 21
+    },
+    "RTEB(Code, v1)": {
+     "mean": 72.54,
+     "n": 3,
+     "of": 13
+    }
+   },
+   "microsoft__harrier-oss-v1-270m": {
+    "MTEB(eng, v2)": {
+     "mean": 67.15,
+     "n": 41,
+     "of": 41
+    },
+    "MTEB(Code, v1)": {
+     "mean": 63.44,
+     "n": 12,
+     "of": 12
+    },
+    "MTEB(Multilingual, v2)": {
+     "mean": 66.07,
+     "n": 125,
+     "of": 131
+    },
+    "RTEB(v1)": {
+     "mean": 59.17,
+     "n": 29,
+     "of": 34
+    },
+    "RTEB(eng, v1)": {
+     "mean": 54.29,
+     "n": 20,
+     "of": 21
+    },
+    "RTEB(Code, v1)": {
+     "mean": 52.85,
+     "n": 9,
+     "of": 13
+    }
+   },
+   "microsoft__harrier-oss-v1-27b": {
+    "MTEB(eng, v2)": {
+     "mean": 78.44,
+     "n": 21,
+     "of": 41
+    },
+    "MTEB(Code, v1)": {
+     "mean": 96.99,
+     "n": 1,
+     "of": 12
+    },
+    "MTEB(Multilingual, v2)": {
+     "mean": 74.01,
+     "n": 125,
+     "of": 131
+    },
+    "RTEB(v1)": {
+     "mean": 62.23,
+     "n": 2,
+     "of": 34
+    },
+    "RTEB(eng, v1)": {
+     "mean": 55.14,
+     "n": 1,
+     "of": 21
+    }
+   },
+   "minishlab__blink-8M": {
+    "MTEB(eng, v2)": {
+     "mean": 55.35,
+     "n": 41,
+     "of": 41
+    },
+    "MTEB(Multilingual, v2)": {
+     "mean": 62.12,
+     "n": 21,
+     "of": 131
+    }
+   },
+   "minishlab__blink-code-16M": {
+    "MTEB(Code, v1)": {
+     "mean": 46.82,
+     "n": 10,
+     "of": 12
+    },
+    "MTEB(Multilingual, v2)": {
+     "mean": 64.03,
+     "n": 1,
+     "of": 131
+    },
+    "RTEB(v1)": {
+     "mean": 30.58,
+     "n": 7,
+     "of": 34
+    },
+    "RTEB(eng, v1)": {
+     "mean": 30.58,
+     "n": 7,
+     "of": 21
+    },
+    "RTEB(Code, v1)": {
+     "mean": 30.58,
+     "n": 7,
+     "of": 13
+    }
+   },
+   "minishlab__blink-multilingual-64M": {
+    "MTEB(eng, v2)": {
+     "mean": 62.09,
+     "n": 21,
+     "of": 41
+    },
+    "MTEB(Code, v1)": {
+     "mean": 57.33,
+     "n": 1,
+     "of": 12
+    },
+    "MTEB(Multilingual, v2)": {
+     "mean": 51.22,
+     "n": 125,
+     "of": 131
+    },
+    "RTEB(v1)": {
+     "mean": 24.05,
+     "n": 2,
+     "of": 34
+    },
+    "RTEB(eng, v1)": {
+     "mean": 15.68,
+     "n": 1,
+     "of": 21
+    }
+   },
+   "mistralai__Mistral-Multimodal-Embed-1B": {},
+   "mixedbread-ai__mxbai-embed-2d-large-v1": {
+    "MTEB(eng, v2)": {
+     "mean": 72.81,
+     "n": 27,
+     "of": 41
+    },
+    "MTEB(Multilingual, v2)": {
+     "mean": 77.43,
+     "n": 15,
+     "of": 131
+    }
+   },
+   "mixedbread-ai__mxbai-embed-large-v1": {
+    "MTEB(eng, v2)": {
+     "mean": 63.54,
+     "n": 41,
+     "of": 41
+    },
+    "MTEB(Code, v1)": {
+     "mean": 47.9,
+     "n": 11,
+     "of": 12
+    },
+    "MTEB(Multilingual, v2)": {
+     "mean": 45.88,
+     "n": 125,
+     "of": 131
+    },
+    "RTEB(v1)": {
+     "mean": 47.03,
+     "n": 28,
+     "of": 34
+    },
+    "RTEB(eng, v1)": {
+     "mean": 51.27,
+     "n": 19,
+     "of": 21
+    },
+    "RTEB(Code, v1)": {
+     "mean": 47.48,
+     "n": 8,
+     "of": 13
+    }
+   },
+   "mixedbread-ai__mxbai-embed-xsmall-v1": {
+    "MTEB(eng, v2)": {
+     "mean": 42.79,
+     "n": 6,
+     "of": 41
+    },
+    "MTEB(Multilingual, v2)": {
+     "mean": 39.99,
+     "n": 3,
+     "of": 131
+    }
+   },
+   "mongodb__voyage-4": {
+    "MTEB(Code, v1)": {
+     "mean": 92.45,
+     "n": 1,
+     "of": 12
+    },
+    "MTEB(Multilingual, v2)": {
+     "mean": 55.24,
+     "n": 2,
+     "of": 131
+    },
+    "RTEB(v1)": {
+     "mean": 76.08,
+     "n": 29,
+     "of": 34
+    },
+    "RTEB(eng, v1)": {
+     "mean": 73.36,
+     "n": 20,
+     "of": 21
+    },
+    "RTEB(Code, v1)": {
+     "mean": 76.03,
+     "n": 9,
+     "of": 13
+    }
+   },
+   "mongodb__voyage-4-nano": {
+    "MTEB(eng, v2)": {
+     "mean": 72.14,
+     "n": 3,
+     "of": 41
+    },
+    "MTEB(Multilingual, v2)": {
+     "mean": 72.36,
+     "n": 8,
+     "of": 131
+    },
+    "RTEB(v1)": {
+     "mean": 71.78,
+     "n": 1,
+     "of": 34
+    }
+   },
+   "nomic-ai__modernbert-embed-base": {
+    "MTEB(eng, v2)": {
+     "mean": 71.48,
+     "n": 27,
+     "of": 41
+    },
+    "MTEB(Multilingual, v2)": {
+     "mean": 75.81,
+     "n": 15,
+     "of": 131
+    }
+   },
+   "nomic-ai__nomic-embed-text-v1.5": {
+    "MTEB(eng, v2)": {
+     "mean": 59.51,
+     "n": 41,
+     "of": 41
+    },
+    "MTEB(Code, v1)": {
+     "mean": 40.39,
+     "n": 11,
+     "of": 12
+    },
+    "MTEB(Multilingual, v2)": {
+     "mean": 44.27,
+     "n": 125,
+     "of": 131
+    },
+    "RTEB(v1)": {
+     "mean": 19.69,
+     "n": 6,
+     "of": 34
+    },
+    "RTEB(eng, v1)": {
+     "mean": 25.08,
+     "n": 4,
+     "of": 21
+    },
+    "RTEB(Code, v1)": {
+     "mean": 3.21,
+     "n": 1,
+     "of": 13
+    }
+   },
+   "nomic-ai__nomic-embed-text-v2-moe": {
+    "MTEB(eng, v2)": {
+     "mean": 63.38,
+     "n": 41,
+     "of": 41
+    },
+    "MTEB(Code, v1)": {
+     "mean": 40.48,
+     "n": 2,
+     "of": 12
+    },
+    "MTEB(Multilingual, v2)": {
+     "mean": 57.64,
+     "n": 125,
+     "of": 131
+    },
+    "RTEB(v1)": {
+     "mean": 55.04,
+     "n": 29,
+     "of": 34
+    },
+    "RTEB(eng, v1)": {
+     "mean": 48.9,
+     "n": 20,
+     "of": 21
+    },
+    "RTEB(Code, v1)": {
+     "mean": 46.45,
+     "n": 9,
+     "of": 13
+    }
+   },
+   "nvidia__Nemotron-3-Embed-1B-BF16": {
+    "MTEB(eng, v2)": {
+     "mean": 40.14,
+     "n": 3,
+     "of": 41
+    },
+    "MTEB(Code, v1)": {
+     "mean": 85.57,
+     "n": 1,
+     "of": 12
+    },
+    "MTEB(Multilingual, v2)": {
+     "mean": 56.92,
+     "n": 13,
+     "of": 131
+    },
+    "RTEB(v1)": {
+     "mean": 77.12,
+     "n": 28,
+     "of": 34
+    },
+    "RTEB(eng, v1)": {
+     "mean": 74.62,
+     "n": 19,
+     "of": 21
+    },
+    "RTEB(Code, v1)": {
+     "mean": 82.54,
+     "n": 8,
+     "of": 13
+    }
+   },
+   "nvidia__Nemotron-3-Embed-8B-BF16": {
+    "MTEB(eng, v2)": {
+     "mean": 60.53,
+     "n": 2,
+     "of": 41
+    },
+    "MTEB(Code, v1)": {
+     "mean": 95.92,
+     "n": 1,
+     "of": 12
+    },
+    "MTEB(Multilingual, v2)": {
+     "mean": 66.08,
+     "n": 10,
+     "of": 131
+    },
+    "RTEB(v1)": {
+     "mean": 80.06,
+     "n": 29,
+     "of": 34
+    },
+    "RTEB(eng, v1)": {
+     "mean": 77.22,
+     "n": 20,
+     "of": 21
+    },
+    "RTEB(Code, v1)": {
+     "mean": 78.94,
+     "n": 9,
+     "of": 13
+    }
+   },
+   "nvidia__Nemotron-3.5-Embed-1B-BF16": {},
+   "openai__text-embedding-3-large": {
+    "MTEB(eng, v2)": {
+     "mean": 56.39,
+     "n": 21,
+     "of": 41
+    },
+    "MTEB(Code, v1)": {
+     "mean": 65.73,
+     "n": 11,
+     "of": 12
+    },
+    "MTEB(Multilingual, v2)": {
+     "mean": 58.39,
+     "n": 113,
+     "of": 131
+    },
+    "RTEB(v1)": {
+     "mean": 65.95,
+     "n": 28,
+     "of": 34
+    },
+    "RTEB(eng, v1)": {
+     "mean": 63.61,
+     "n": 19,
+     "of": 21
+    },
+    "RTEB(Code, v1)": {
+     "mean": 68.79,
+     "n": 8,
+     "of": 13
+    }
+   },
+   "openai__text-embedding-3-small": {
+    "MTEB(eng, v2)": {
+     "mean": 53.54,
+     "n": 17,
+     "of": 41
+    },
+    "MTEB(Code, v1)": {
+     "mean": 57.92,
+     "n": 11,
+     "of": 12
+    },
+    "MTEB(Multilingual, v2)": {
+     "mean": 51.56,
+     "n": 112,
+     "of": 131
+    },
+    "RTEB(v1)": {
+     "mean": 59.17,
+     "n": 28,
+     "of": 34
+    },
+    "RTEB(eng, v1)": {
+     "mean": 57.17,
+     "n": 19,
+     "of": 21
+    },
+    "RTEB(Code, v1)": {
+     "mean": 61.25,
+     "n": 8,
+     "of": 13
+    }
+   },
+   "perplexity-ai__pplx-embed-v1-0.6b": {
+    "MTEB(eng, v2)": {
+     "mean": 58.22,
+     "n": 3,
+     "of": 41
+    },
+    "MTEB(Code, v1)": {
+     "mean": 75.85,
+     "n": 12,
+     "of": 12
+    },
+    "MTEB(Multilingual, v2)": {
+     "mean": 64.37,
+     "n": 17,
+     "of": 131
+    },
+    "RTEB(v1)": {
+     "mean": 69.02,
+     "n": 3,
+     "of": 34
+    },
+    "RTEB(eng, v1)": {
+     "mean": 69.25,
+     "n": 2,
+     "of": 21
+    },
+    "RTEB(Code, v1)": {
+     "mean": 78.66,
+     "n": 1,
+     "of": 13
+    }
+   },
+   "perplexity-ai__pplx-embed-v1-4b": {
+    "MTEB(eng, v2)": {
+     "mean": 59.82,
+     "n": 3,
+     "of": 41
+    },
+    "MTEB(Code, v1)": {
+     "mean": 78.73,
+     "n": 12,
+     "of": 12
+    },
+    "MTEB(Multilingual, v2)": {
+     "mean": 68.17,
+     "n": 17,
+     "of": 131
+    },
+    "RTEB(v1)": {
+     "mean": 71.68,
+     "n": 3,
+     "of": 34
+    },
+    "RTEB(eng, v1)": {
+     "mean": 74.4,
+     "n": 2,
+     "of": 21
+    },
+    "RTEB(Code, v1)": {
+     "mean": 87.81,
+     "n": 1,
+     "of": 13
+    }
+   },
+   "perplexity-ai__pplx-embed-v2-late-0.6b": {},
+   "zeroentropy__zembed-1": {
+    "MTEB(eng, v2)": {
+     "mean": 62.18,
+     "n": 21,
+     "of": 41
+    },
+    "MTEB(Code, v1)": {
+     "mean": 92.57,
+     "n": 1,
+     "of": 12
+    },
+    "MTEB(Multilingual, v2)": {
+     "mean": 56.24,
+     "n": 125,
+     "of": 131
+    },
+    "RTEB(v1)": {
+     "mean": 48.76,
+     "n": 2,
+     "of": 34
+    },
+    "RTEB(eng, v1)": {
+     "mean": 37.85,
+     "n": 1,
+     "of": 21
+    }
+   }
+  },
+  "common_grid_light_eng_v2": {
+   "n_tasks": 33,
+   "of": 41,
+   "models": 11,
+   "scores": {
+    "BAAI__bge-small-en-v1.5": 60.38,
+    "google__embeddinggemma-300m": 68.28,
+    "microsoft__harrier-oss-v1-270m": 66.94,
+    "ibm-granite__granite-embedding-english-r2": 63.18,
+    "nomic-ai__nomic-embed-text-v1.5": 58.22,
+    "mixedbread-ai__mxbai-embed-large-v1": 62.39,
+    "Snowflake__snowflake-arctic-embed-l-v2.0": 63.01,
+    "intfloat__multilingual-e5-large-instruct": 64.38,
+    "jinaai__jina-embeddings-v5-text-nano": 71.09,
+    "KaLM-Embedding__KaLM-embedding-multilingual-mini-instruct-v2.5": 71.32,
+    "ibm-granite__granite-embedding-small-english-r2": 61.49
+   }
+  },
+  "common_grid_light_code_v1": {
+   "note": "not computed on a common grid (most LIGHT models lack code task files); see code_v1_12of12 for full-coverage models and per_model for partial coverage"
+  },
+  "eng_v2_retrieval_only_41of41": {
+   "Qwen__Qwen3-Embedding-8B": 69.44,
+   "Qwen__Qwen3-Embedding-4B": 68.46,
+   "google__gemini-embedding-001": 64.35,
+   "Qwen__Qwen3-Embedding-0.6B": 61.83,
+   "jinaai__jina-embeddings-v5-text-nano": 58.8,
+   "Snowflake__snowflake-arctic-embed-l-v2.0": 58.56,
+   "KaLM-Embedding__KaLM-embedding-multilingual-mini-instruct-v2.5": 58.45,
+   "microsoft__harrier-oss-v1-0.6b": 58.45,
+   "BAAI__bge-large-en-v1.5": 56.6,
+   "ibm-granite__granite-embedding-english-r2": 56.43,
+   "BAAI__bge-base-en-v1.5": 56.32,
+   "google__embeddinggemma-300m": 55.69,
+   "mixedbread-ai__mxbai-embed-large-v1": 55.4,
+   "BAAI__bge-small-en-v1.5": 55.36,
+   "nomic-ai__nomic-embed-text-v2-moe": 54.81,
+   "ibm-granite__granite-embedding-small-english-r2": 53.93,
+   "microsoft__harrier-oss-v1-270m": 53.9,
+   "intfloat__multilingual-e5-large-instruct": 53.47,
+   "NovaSearch__stella_en_400M_v5": 52.36,
+   "ibm-granite__granite-embedding-30m-english": 51.82,
+   "NovaSearch__stella_en_1.5B_v5": 51.52,
+   "ibm-granite__granite-embedding-278m-multilingual": 51.45,
+   "google__embeddinggemma-2": 51.33,
+   "intfloat__e5-base-v2": 50.75,
+   "intfloat__e5-large-v2": 50.22,
+   "nomic-ai__nomic-embed-text-v1.5": 49.13,
+   "minishlab__blink-8M": 38.86
+  },
+  "code_v1_12of12": {
+   "Qwen__Qwen3-Embedding-8B": 80.69,
+   "Qwen__Qwen3-Embedding-4B": 80.07,
+   "perplexity-ai__pplx-embed-v1-4b": 78.73,
+   "google__embeddinggemma-2": 77.88,
+   "google__gemini-embedding-001": 76.0,
+   "perplexity-ai__pplx-embed-v1-0.6b": 75.85,
+   "Qwen__Qwen3-Embedding-0.6B": 75.42,
+   "jinaai__jina-embeddings-v5-text-small": 73.34,
+   "microsoft__harrier-oss-v1-0.6b": 72.17,
+   "jinaai__jina-embeddings-v5-text-nano": 71.09,
+   "google__embeddinggemma-300m": 68.76,
+   "ibm-granite__granite-embedding-311m-multilingual-r2": 63.84,
+   "microsoft__harrier-oss-v1-270m": 63.44,
+   "KaLM-Embedding__KaLM-embedding-multilingual-mini-instruct-v2.5": 62.47,
+   "ibm-granite__granite-embedding-97m-multilingual-r2": 60.43,
+   "ibm-granite__granite-embedding-english-r2": 57.22,
+   "ibm-granite__granite-embedding-small-english-r2": 55.84,
+   "ibm-granite__granite-embedding-30m-english": 50.32,
+   "ibm-granite__granite-embedding-278m-multilingual": 48.43
+  },
+  "rteb_v1_models_with_28plus_tasks": {
+   "nvidia__Nemotron-3-Embed-8B-BF16": {
+    "mean": 80.06,
+    "n": 29,
+    "of": 34
+   },
+   "nvidia__Nemotron-3-Embed-1B-BF16": {
+    "mean": 77.12,
+    "n": 28,
+    "of": 34
+   },
+   "google__gemini-embedding-001": {
+    "mean": 76.61,
+    "n": 28,
+    "of": 34
+   },
+   "mongodb__voyage-4": {
+    "mean": 76.08,
+    "n": 29,
+    "of": 34
+   },
+   "Qwen__Qwen3-Embedding-8B": {
+    "mean": 73.7,
+    "n": 29,
+    "of": 34
+   },
+   "Qwen__Qwen3-Embedding-4B": {
+    "mean": 71.92,
+    "n": 29,
+    "of": 34
+   },
+   "openai__text-embedding-3-large": {
+    "mean": 65.95,
+    "n": 28,
+    "of": 34
+   },
+   "Snowflake__snowflake-arctic-embed-l-v2.0": {
+    "mean": 61.74,
+    "n": 28,
+    "of": 34
+   },
+   "intfloat__multilingual-e5-large-instruct": {
+    "mean": 61.62,
+    "n": 28,
+    "of": 34
+   },
+   "BAAI__bge-m3": {
+    "mean": 59.18,
+    "n": 28,
+    "of": 34
+   },
+   "microsoft__harrier-oss-v1-270m": {
+    "mean": 59.17,
+    "n": 29,
+    "of": 34
+   },
+   "openai__text-embedding-3-small": {
+    "mean": 59.17,
+    "n": 28,
+    "of": 34
+   },
+   "nomic-ai__nomic-embed-text-v2-moe": {
+    "mean": 55.04,
+    "n": 29,
+    "of": 34
+   },
+   "ibm-granite__granite-embedding-english-r2": {
+    "mean": 51.88,
+    "n": 28,
+    "of": 34
+   },
+   "ibm-granite__granite-embedding-small-english-r2": {
+    "mean": 49.35,
+    "n": 28,
+    "of": 34
+   },
+   "BAAI__bge-large-en-v1.5": {
+    "mean": 48.9,
+    "n": 28,
+    "of": 34
+   },
+   "Alibaba-NLP__gte-base-en-v1.5": {
+    "mean": 48.47,
+    "n": 28,
+    "of": 34
+   },
+   "BAAI__bge-base-en-v1.5": {
+    "mean": 47.4,
+    "n": 28,
+    "of": 34
+   },
+   "mixedbread-ai__mxbai-embed-large-v1": {
+    "mean": 47.03,
+    "n": 28,
+    "of": 34
+   },
+   "BAAI__bge-small-en-v1.5": {
+    "mean": 43.77,
+    "n": 28,
+    "of": 34
+   }
+  },
+  "notes": [
+   "Coverage matters: many 2026 models have only 3-29 of 41 eng-v2 tasks in the repo; their means are not comparable to 41/41 rows and are shown with n/of.",
+   "MTEB(eng, v2) is 41 tasks in the current mteb main branch (38 main + AmazonCounterfactualClassification[en], STS17[en-en], STS22.v2[en]).",
+   "RTEB(v1) coverage is thin per model (28/34 best); RTEB(eng, v1) and RTEB(Code, v1) thinner still (19-20/21 and 8-9/13).",
+   "embeddinggemma-2: repo submission 66.31 (41/41) is 2.15 below its card's 68.46; biggest gaps ArguAna (59.83 vs 71.54 for 300m), FiQA2018 (32.33 vs 47.74), Touche2020 (43.43 vs 58.90), StackExchangeClustering (64.08 vs 90.94). Cause not established here (prompt usage suspected); measure before trusting either number."
+  ]
+ },
+ "availability_2026": {
+  "bge-small-en-v1.5": {
+   "onnx": [
+    [
+     "Qdrant/bge-small-en-v1.5-onnx-Q",
+     2749682,
+     6
+    ],
+    [
+     "onnx-community/bge-small-en-v1.5-ONNX",
+     4015,
+     1
+    ],
+    [
+     "Younicorn/bge-small-en-v1.5-ONNX",
+     109,
+     0
+    ],
+    [
+     "bolleman/setfit-absa-bge-small-en-v1.5-restaurants-polarity-ONNX",
+     23,
+     0
+    ],
+    [
+     "bolleman/setfit-absa-bge-small-en-v1.5-restaurants-aspect-ONNX",
+     20,
+     0
+    ]
+   ],
+   "gguf": [
+    [
+     "CompendiumLabs/bge-small-en-v1.5-gguf",
+     1080754,
+     8
+    ],
+    [
+     "unsloth/bge-small-en-v1.5-GGUF",
+     85468,
+     10
+    ],
+    [
+     "ggml-org/bge-small-en-v1.5-Q8_0-GGUF",
+     12675,
+     6
+    ],
+    [
+     "ChristianAzinn/bge-small-en-v1.5-gguf",
+     2835,
+     2
+    ],
+    [
+     "mradermacher/bge-medical-small-en-v1.5-GGUF",
+     1157,
+     0
+    ]
+   ],
+   "mlx": [
+    [
+     "mlx-community/bge-small-en-v1.5-bf16",
+     503,
+     2
+    ],
+    [
+     "mlx-community/bge-small-en-v1.5-8bit",
+     484,
+     1
+    ],
+    [
+     "mlx-community/bge-small-en-v1.5-4bit",
+     282,
+     1
+    ],
+    [
+     "mlx-community/bge-small-en-v1.5-6bit",
+     180,
+     0
+    ]
+   ]
+  },
+  "embeddinggemma-300m": {
+   "onnx": [
+    [
+     "onnx-community/embeddinggemma-300m-ONNX",
+     1151490,
+     74
+    ],
+    [
+     "Krisseck/embedding-gemma-300m-onnx-exported",
+     22,
+     0
+    ],
+    [
+     "huggingworld/embeddinggemma-300m-ONNX",
+     17,
+     0
+    ],
+    [
+     "electroglyph/embeddinggemma-300m-qat-q8_0-ONNX",
+     16,
+     0
+    ],
+    [
+     "ISOISS/embeddinggemma-300m-ONNX-sentencetransformers",
+     14,
+     0
+    ]
+   ],
+   "gguf": [
+    [
+     "ggml-org/embeddinggemma-300M-GGUF",
+     382263,
+     55
+    ],
+    [
+     "ente-ai/embeddinggemma-300m-gguf",
+     43903,
+     0
+    ],
+    [
+     "ggml-org/embeddinggemma-300m-qat-q8_0-GGUF",
+     28273,
+     24
+    ],
+    [
+     "unsloth/embeddinggemma-300m-GGUF",
+     11340,
+     92
+    ],
+    [
+     "lmstudio-community/embeddinggemma-300m-qat-GGUF",
+     9159,
+     11
+    ]
+   ],
+   "mlx": [
+    [
+     "mlx-community/embeddinggemma-300m-4bit",
+     1650,
+     8
+    ],
+    [
+     "mlx-community/embeddinggemma-300m-8bit",
+     523,
+     6
+    ],
+    [
+     "mlx-community/embeddinggemma-300m-bf16",
+     482,
+     5
+    ],
+    [
+     "mlx-community/embeddinggemma-300m-6bit",
+     235,
+     2
+    ],
+    [
+     "mlx-community/embeddinggemma-300m-qat-q8_0-unquantized-bf16",
+     71,
+     0
+    ]
+   ]
+  },
+  "embeddinggemma-2": {
+   "onnx": [
+    [
+     "onnx-community/embeddinggemma-2-ONNX",
+     325607,
+     50
+    ],
+    [
+     "lanicorp/embeddinggemma-2-onnx-q8",
+     159,
+     0
+    ],
+    [
+     "sjenit/embeddinggemma-2-ONNX-wasm",
+     122,
+     1
+    ],
+    [
+     "Younicorn/embeddinggemma-2-ONNX",
+     114,
+     0
+    ],
+    [
+     "digital-creature/embeddinggemma-2-text-onnx-int8",
+     59,
+     1
+    ]
+   ],
+   "gguf": [
+    [
+     "ggml-org/embeddinggemma-2-GGUF",
+     122372,
+     66
+    ],
+    [
+     "unsloth/embeddinggemma-2-GGUF",
+     78660,
+     378
+    ],
+    [
+     "ngquocvinh/EmbeddingGemma-2-GGUF",
+     4164,
+     1
+    ],
+    [
+     "AtomicChat/embeddinggemma-2-GGUF",
+     2712,
+     6
+    ],
+    [
+     "ggufvault/embeddinggemma-2-GGUF",
+     2288,
+     0
+    ]
+   ],
+   "mlx": [
+    [
+     "mlx-community/embeddinggemma-2-bf16",
+     2840,
+     11
+    ],
+    [
+     "mlx-community/embeddinggemma-2-8bit",
+     2279,
+     12
+    ],
+    [
+     "mlx-community/embeddinggemma-2-mxfp8",
+     1830,
+     6
+    ],
+    [
+     "mlx-community/embeddinggemma-2-nvfp4",
+     1677,
+     2
+    ],
+    [
+     "mlx-community/embeddinggemma-2-4bit",
+     618,
+     5
+    ]
+   ]
+  },
+  "granite-embedding-97m": {
+   "onnx": [
+    [
+     "onnx-community/granite-embedding-97m-multilingual-r2-ONNX",
+     79435,
+     3
+    ],
+    [
+     "tooape/granite-embedding-97m-multilingual-r2-GBQ4-ONNX",
+     432,
+     1
+    ],
+    [
+     "Younicorn/granite-embedding-97m-multilingual-r2-ONNX",
+     95,
+     0
+    ],
+    [
+     "yuiseki/granite-embedding-97m-multilingual-r2-ONNX",
+     38,
+     1
+    ],
+    [
+     "gagni/granite-embedding-97m-multilingual-r2-onnx-q8",
+     32,
+     0
+    ]
+   ],
+   "gguf": [
+    [
+     "mykor/granite-embedding-97m-multilingual-r2-GGUF",
+     3316,
+     1
+    ],
+    [
+     "xnohat/granite-embedding-97m-multilingual-r2-GGUF",
+     1014,
+     0
+    ],
+    [
+     "BOAR-App/granite-embedding-97m-multilingual-r2-GGUF",
+     360,
+     0
+    ],
+    [
+     "cstr/granite-embedding-97m-multilingual-r2-GGUF",
+     296,
+     0
+    ],
+    [
+     "Lorelum/granite-embedding-97m-multilingual-r2-GGUF",
+     196,
+     2
+    ]
+   ],
+   "openvino": [],
+   "mlx": []
+  },
+  "harrier-oss-v1-270m": {
+   "onnx": [
+    [
+     "onnx-community/harrier-oss-v1-270m-ONNX",
+     4407,
+     4
+    ],
+    [
+     "Parabol/harrier-oss-v1-270m-ONNX-INT8",
+     77,
+     0
+    ],
+    [
+     "tss-deposium/harrier-oss-v1-270m-onnx-int8",
+     13,
+     0
+    ],
+    [
+     "wjixiang/harrier-oss-v1-270m-onnx",
+     5,
+     0
+    ],
+    [
+     "anthonypjshaw/harrier-oss-v1-270m-onnx-cuda",
+     5,
+     0
+    ]
+   ],
+   "gguf": [
+    [
+     "mykor/harrier-oss-v1-270m-GGUF",
+     1350,
+     2
+    ],
+    [
+     "Seneelya/harrier-oss-v1-270m-GGUF",
+     263,
+     0
+    ],
+    [
+     "sonalect/harrier-oss-v1-270m-GGUF",
+     251,
+     0
+    ],
+    [
+     "keisuke-miyako/harrier-oss-v1-270m-gguf-q8_0",
+     157,
+     0
+    ],
+    [
+     "keisuke-miyako/harrier-oss-v1-270m-gguf-f16",
+     141,
+     0
+    ]
+   ],
+   "mlx": [
+    [
+     "majentik/harrier-oss-v1-270m-MLX-4bit",
+     165,
+     1
+    ],
+    [
+     "majentik/harrier-oss-v1-270m-MLX-8bit",
+     35,
+     1
+    ]
+   ]
+  },
+  "harrier-oss-v1-0.6b": {
+   "onnx": [
+    [
+     "onnx-community/harrier-oss-v1-0.6b-ONNX",
+     3213,
+     11
+    ],
+    [
+     "tss-deposium/harrier-oss-v1-0.6b-onnx-int8",
+     16,
+     0
+    ],
+    [
+     "keisuke-miyako/harrier-oss-v1-0.6b-onnx-int8",
+     14,
+     1
+    ],
+    [
+     "anthonypjshaw/harrier-oss-v1-0.6b-onnx-cuda",
+     5,
+     0
+    ]
+   ],
+   "gguf": [
+    [
+     "mradermacher/harrier-oss-v1-0.6b-GGUF",
+     4083,
+     4
+    ],
+    [
+     "SuperPauly/harrier-oss-v1-0.6b-gguf",
+     2177,
+     8
+    ],
+    [
+     "biamtech/harrier-oss-v1-0.6b-hollow-knight-GGUF",
+     474,
+     0
+    ],
+    [
+     "calculatortamer/harrier-oss-v1-0.6b-Q8_0-GGUF",
+     383,
+     0
+    ],
+    [
+     "lm-kit/harrier-oss-v1-0.6b-gguf",
+     353,
+     0
+    ]
+   ],
+   "mlx": [
+    [
+     "majentik/harrier-oss-v1-0.6b-MLX-4bit",
+     149,
+     1
+    ],
+    [
+     "majentik/harrier-oss-v1-0.6b-MLX-8bit",
+     99,
+     1
+    ]
+   ]
+  },
+  "Qwen3-Embedding-0.6B": {
+   "onnx": [
+    [
+     "onnx-community/Qwen3-Embedding-0.6B-ONNX",
+     24551,
+     46
+    ],
+    [
+     "Qdrant/Qwen3-Embedding-0.6B-onnx",
+     5833,
+     3
+    ],
+    [
+     "n24q02m/Qwen3-Embedding-0.6B-ONNX",
+     3332,
+     1
+    ],
+    [
+     "futur/Qwen3-Embedding-0.6B-model2vec-onnx",
+     948,
+     4
+    ],
+    [
+     "electroglyph/Qwen3-Embedding-0.6B-onnx-uint8",
+     295,
+     15
+    ]
+   ],
+   "gguf": [
+    [
+     "Qwen/Qwen3-Embedding-0.6B-GGUF",
+     322337,
+     594
+    ],
+    [
+     "PeterAM4/Qwen3-Embedding-0.6B-GGUF",
+     7535,
+     4
+    ],
+    [
+     "Mungert/Qwen3-Embedding-0.6B-GGUF",
+     2509,
+     4
+    ],
+    [
+     "mradermacher/Qwen3-Embedding-0.6B-GGUF",
+     2509,
+     4
+    ],
+    [
+     "ENOSYS/Qwen3-Embedding-0.6B-250-v1-GGUF",
+     1793,
+     1
+    ]
+   ],
+   "mlx": [
+    [
+     "mlx-community/Qwen3-Embedding-0.6B-4bit-DWQ",
+     20036,
+     16
+    ],
+    [
+     "mlx-community/Qwen3-Embedding-0.6B-8bit",
+     4313,
+     3
+    ],
+    [
+     "mlx-community/Qwen3-Embedding-0.6B-bf16",
+     900,
+     0
+    ],
+    [
+     "mlx-community/Qwen3-Embedding-0.6B-mxfp8",
+     725,
+     3
+    ],
+    [
+     "arlenecc/Qwen3-Embedding-0.6B-MLX-4bit-DWQ",
+     74,
+     0
+    ]
+   ]
+  },
+  "jina-embeddings-v5-text-nano": {
+   "onnx": [
+    [
+     "Younicorn/jina-embeddings-v5-text-nano-ONNX",
+     90,
+     0
+    ],
+    [
+     "tooape/jina-embeddings-v5-text-nano-retrieval-seek-GBQ4-ONNX",
+     31,
+     0
+    ],
+    [
+     "electroglyph/jina-embeddings-v5-text-nano-retrieval-onnx",
+     12,
+     0
+    ],
+    [
+     "TonitoMC/jina-embeddings-v5-text-nano-classification-onnx",
+     10,
+     0
+    ],
+    [
+     "arlenecc/jina-embeddings-v5-text-nano-onnx-int8",
+     5,
+     0
+    ]
+   ],
+   "gguf": [
+    [
+     "jinaai/jina-embeddings-v5-text-nano-retrieval-GGUF",
+     6200,
+     4
+    ],
+    [
+     "jinaai/jina-embeddings-v5-text-nano-classification-GGUF",
+     2172,
+     0
+    ],
+    [
+     "jinaai/jina-embeddings-v5-omni-nano-text-matching-GGUF",
+     1973,
+     1
+    ],
+    [
+     "jinaai/jina-embeddings-v5-text-nano-clustering-GGUF",
+     1854,
+     0
+    ],
+    [
+     "jinaai/jina-embeddings-v5.1-omni-nano-text-matching-GGUF",
+     1566,
+     0
+    ]
+   ],
+   "mlx": [
+    [
+     "jinaai/jina-embeddings-v5-text-nano-mlx",
+     115,
+     2
+    ],
+    [
+     "jinaai/jina-embeddings-v5.1-omni-nano-text-matching-mlx",
+     59,
+     0
+    ],
+    [
+     "jinaai/jina-embeddings-v5-text-nano-text-matching-mlx",
+     55,
+     1
+    ],
+    [
+     "jinaai/jina-embeddings-v5-text-nano-classification-mlx",
+     54,
+     0
+    ],
+    [
+     "jinaai/jina-embeddings-v5-text-nano-retrieval-mlx",
+     50,
+     0
+    ]
+   ]
+  },
+  "gte-modernbert-base": {
+   "onnx": [
+    [
+     "keisuke-miyako/gte-modernbert-base-onnx-f16",
+     211,
+     0
+    ],
+    [
+     "Younicorn/gte-modernbert-base-ONNX",
+     106,
+     0
+    ],
+    [
+     "keisuke-miyako/gte-modernbert-base-onnx-int8",
+     4,
+     0
+    ],
+    [
+     "keisuke-miyako/gte-reranker-modernbert-base-onnx-int8",
+     4,
+     0
+    ],
+    [
+     "keisuke-miyako/gte-modernbert-base-onnx-f32",
+     2,
+     0
+    ]
+   ],
+   "gguf": [
+    [
+     "jolleyboy/gte-reranker-modernbert-base-GGUF",
+     593,
+     0
+    ],
+    [
+     "cstr/gte-modernbert-base-GGUF",
+     562,
+     1
+    ],
+    [
+     "keisuke-miyako/gte-reranker-modernbert-base-gguf-q8_0",
+     252,
+     0
+    ],
+    [
+     "keisuke-miyako/gte-modernbert-base-gguf",
+     200,
+     0
+    ],
+    [
+     "thi3rrr/gte-reranker-modernbert-base-GGUF",
+     114,
+     0
+    ]
+   ],
+   "mlx": [
+    [
+     "afanjul/gte-reranker-modernbert-base-mlx",
+     111,
+     0
+    ],
+    [
+     "caslca/gte-modernbert-base-mlx-8bit",
+     24,
+     0
+    ]
+   ]
+  },
+  "pplx-embed-v1-0.6b": {
+   "onnx": [
+    [
+     "tss-deposium/pplx-embed-v1-0.6b-onnx-int8-standard",
+     1720,
+     1
+    ],
+    [
+     "Younicorn/pplx-embed-v1-0.6b-ONNX",
+     114,
+     0
+    ],
+    [
+     "tss-deposium/pplx-embed-v1-0.6b-onnx-int8-server",
+     12,
+     0
+    ],
+    [
+     "nynefold/pplx-embed-v1-0.6b-ONNX",
+     10,
+     0
+    ],
+    [
+     "keisuke-miyako/pplx-embed-v1-0.6b-onnx-int8",
+     3,
+     0
+    ]
+   ],
+   "gguf": [
+    [
+     "mykor/pplx-embed-v1-0.6b-GGUF",
+     1049,
+     1
+    ],
+    [
+     "argus-ai/pplx-embed-context-v1-0.6b-GGUF",
+     582,
+     2
+    ],
+    [
+     "bowang0911/pplx-embed-v1-0.6b-gguf",
+     213,
+     3
+    ],
+    [
+     "argus-ai/pplx-embed-v1-0.6b-GGUF",
+     137,
+     0
+    ]
+   ],
+   "mlx": [
+    [
+     "agentmish/pplx-embed-v1-0.6b-mlx",
+     25,
+     2
+    ],
+    [
+     "agentmish/pplx-embed-context-v1-0.6b-mlx",
+     17,
+     1
+    ]
+   ]
+  },
+  "voyage-4-nano": {
+   "onnx": [
+    [
+     "onnx-community/voyage-4-nano-ONNX",
+     1619,
+     2
+    ],
+    [
+     "thomasht86/voyage-4-nano-ONNX",
+     950,
+     5
+    ],
+    [
+     "jsonMartin/voyage-4-nano-ONNX-int8",
+     11,
+     0
+    ],
+    [
+     "jsonMartin/voyage-4-nano-ONNX",
+     8,
+     0
+    ],
+    [
+     "jsonMartin/voyage-4-nano-onnx-combined",
+     0,
+     0
+    ]
+   ],
+   "gguf": [
+    [
+     "MongoDB/voyage-4-nano-GGUF",
+     3292,
+     1
+    ],
+    [
+     "jsonMartin/voyage-4-nano-gguf",
+     226,
+     5
+    ]
+   ],
+   "mlx": [
+    [
+     "rao-studios/voyage-4-nano-mlx-8bit",
+     24,
+     0
+    ],
+    [
+     "sanjay920/voyage-4-nano-mlx-bf16",
+     23,
+     0
+    ],
+    [
+     "sanjay920/voyage-4-nano-mlx-8bit",
+     17,
+     0
+    ],
+    [
+     "sanjay920/voyage-4-nano-mlx-6bit",
+     12,
+     0
+    ],
+    [
+     "sanjay920/voyage-4-nano-mlx-4bit",
+     11,
+     0
+    ]
+   ]
+  },
+  "LFM2.5-Embedding-350M": {
+   "onnx": [
+    [
+     "dsaad68/LFM2.5-Embedding-350M-ONNX-int8",
+     29,
+     0
+    ],
+    [
+     "dsaad68/LFM2.5-Embedding-350M-ONNX-fp16",
+     23,
+     0
+    ]
+   ],
+   "gguf": [
+    [
+     "LiquidAI/LFM2.5-Embedding-350M-GGUF",
+     5449,
+     42
+    ],
+    [
+     "mradermacher/LFM2.5-Embedding-350M-GGUF",
+     271,
+     0
+    ]
+   ],
+   "mlx": [
+    [
+     "mlx-community/LFM2.5-Embedding-350M-4bit",
+     924,
+     2
+    ],
+    [
+     "mlx-community/LFM2.5-Embedding-350M-bf16",
+     344,
+     0
+    ],
+    [
+     "mlx-community/LFM2.5-Embedding-350M-8bit",
+     45,
+     0
+    ]
+   ]
+  },
+  "blink-code-16M": {
+   "onnx": [],
+   "gguf": []
+  },
+  "EdgeCoder-Multilingual-61M": {
+   "onnx": [],
+   "gguf": [
+    [
+     "Hansda/EdgeCoder-Multilingual-61M-GGUF",
+     881,
+     0
+    ]
+   ]
+  },
+  "hs-embed-1": {
+   "onnx": [],
+   "gguf": [],
+   "mlx": []
+  },
+  "granite-embedding-english-r2": {
+   "onnx": [
+    [
+     "onnx-community/granite-embedding-small-english-r2-ONNX",
+     22954,
+     2
+    ],
+    [
+     "keisuke-miyako/granite-embedding-reranker-english-r2-onnx-int8",
+     1280,
+     0
+    ],
+    [
+     "onnx-community/granite-embedding-english-r2-ONNX",
+     344,
+     0
+    ],
+    [
+     "zuliaio/granite-embedding-english-r2-onnx",
+     41,
+     0
+    ],
+    [
+     "nealfennimore/granite-embedding-small-english-r2-ONNX",
+     15,
+     0
+    ]
+   ],
+   "gguf": [
+    [
+     "generalinference/granite-embedding-small-english-r2-GGUF",
+     935,
+     0
+    ],
+    [
+     "mradermacher/granite-embedding-english-r2-GGUF",
+     547,
+     0
+    ],
+    [
+     "Pauliehedron/granite-embedding-reranker-english-r2-GGUF",
+     498,
+     0
+    ],
+    [
+     "mradermacher/granite-embedding-small-english-r2-GGUF",
+     470,
+     2
+    ],
+    [
+     "mrutkows/granite-embedding-reranker-english-r2-GGUF",
+     168,
+     0
+    ]
+   ]
+  },
+  "nomic-embed-text-v1.5": {
+   "onnx": [
+    [
+     "arlenecc/nomic-embed-text-v1.5-onnx-int8",
+     11,
+     0
+    ],
+    [
+     "keisuke-miyako/nomic-embed-text-v1.5-onnx-fp32",
+     9,
+     0
+    ],
+    [
+     "keisuke-miyako/nomic-embed-text-v1.5-onnx-int8",
+     7,
+     0
+    ],
+    [
+     "keisuke-miyako/nomic-embed-text-v1.5-onnx-fp16",
+     6,
+     0
+    ],
+    [
+     "Artain-AI/nomic-embed-text-v1.5-onnx",
+     6,
+     0
+    ]
+   ],
+   "gguf": [
+    [
+     "nomic-ai/nomic-embed-text-v1.5-GGUF",
+     360493,
+     146
+    ],
+    [
+     "second-state/Nomic-embed-text-v1.5-Embedding-GGUF",
+     2591,
+     6
+    ],
+    [
+     "gaianet/nomic-embed-text-v1.5-GGUF",
+     1330,
+     2
+    ],
+    [
+     "mradermacher/nomic-embed-text-v1.5-GGUF",
+     1255,
+     1
+    ],
+    [
+     "second-state/nomic-embed-text-v1.5-GGUF",
+     1103,
+     1
+    ]
+   ]
+  },
+  "bge-m3": {
+   "onnx": [
+    [
+     "onnx-community/bge-reranker-v2-m3-ONNX",
+     47074,
+     12
+    ],
+    [
+     "gpahal/bge-m3-onnx-int8",
+     9051,
+     3
+    ],
+    [
+     "woxpas-ai/bge-reranker-v2-m3-onnx",
+     7184,
+     0
+    ],
+    [
+     "onnx-community/bge-m3-ONNX",
+     2528,
+     3
+    ],
+    [
+     "hooman650/bge-m3-onnx-o4",
+     2417,
+     11
+    ]
+   ],
+   "gguf": [
+    [
+     "gpustack/bge-reranker-v2-m3-GGUF",
+     109726,
+     50
+    ],
+    [
+     "gpustack/bge-m3-GGUF",
+     65011,
+     60
+    ],
+    [
+     "ggml-org/bge-m3-Q8_0-GGUF",
+     32287,
+     26
+    ],
+    [
+     "lm-kit/bge-m3-gguf",
+     11009,
+     15
+    ],
+    [
+     "ggufvault/bge-m3-GGUF",
+     4170,
+     0
+    ]
+   ],
+   "mlx": [
+    [
+     "mlx-community/bge-m3-mlx-fp16",
+     7072,
+     4
+    ],
+    [
+     "mlx-community/bge-m3-mlx-8bit",
+     1665,
+     3
+    ],
+    [
+     "mlx-community/bge-m3-mlx-4bit",
+     704,
+     1
+    ],
+    [
+     "flaglow/BAAI-bge-reranker-v2-m3-mlx-fp16",
+     645,
+     2
+    ],
+    [
+     "roman220220/bge-m3-mlx-6bit",
+     271,
+     1
+    ]
+   ]
+  },
+  "mxbai-embed-large-v1": {
+   "onnx": [
+    [
+     "thomasht86/deepset-mxbai-embed-de-large-v1-onnx-fp16",
+     7,
+     0
+    ],
+    [
+     "keisuke-miyako/mxbai-embed-large-v1-onnx-f16",
+     1,
+     0
+    ],
+    [
+     "keisuke-miyako/deepset-mxbai-embed-de-large-v1-onnx-int8",
+     1,
+     0
+    ],
+    [
+     "keisuke-miyako/deepset-mxbai-embed-de-large-v1-onnx-f16",
+     0,
+     0
+    ],
+    [
+     "keisuke-miyako/mxbai-embed-large-v1-onnx-int8",
+     0,
+     0
+    ]
+   ],
+   "gguf": [
+    [
+     "ChristianAzinn/mxbai-embed-large-v1-gguf",
+     3671,
+     8
+    ],
+    [
+     "cstr/mxbai-embed-large-v1-GGUF",
+     840,
+     0
+    ],
+    [
+     "s3dev-ai/mxbai-embed-large-v1-gguf",
+     747,
+     0
+    ],
+    [
+     "smarttasks/mxbai-embed-large-v1-GGUF",
+     510,
+     0
+    ],
+    [
+     "magicunicorn/mxbai-embed-large-v1-Q8_0-GGUF",
+     413,
+     1
+    ]
+   ]
+  }
+ },
+ "yield": {
+  "queries": 73,
+  "sources_new": 32,
+  "claims": 20,
+  "models_recomputed": 59,
+  "hf_repos_screened": 309,
+  "providers_answering": [
+   "brave",
+   "exa",
+   "parallel",
+   "keenable",
+   "tavily",
+   "firecrawl"
+  ]
+ },
+ "notes": [
+  "2026 hub state (2026-12-25): no Qwen4-Embedding, jina v6, bge v3, arctic v3 or new mxbai embedder; EmbeddingGemma-2 (Sep) is the only new Google text embedder and its text quality is flat vs 300m.",
+  "Provider breadth: research mode fused tavily+exa on 35/37 queries (brave on 2); the explicit sweep is what exercises brave, parallel, keenable, firecrawl, and those returned 108-110 results/query over 38-74 unique domains, with keenable capped at 10.",
+  "MTEB leaderboard (leaderboard.mteb.org) is still a JS app; the results repository is the primary source and is what part 1c cites instead.",
+  "RTEB coverage per model in the repo is 28-29/34 at best; RTEB numbers here are computed on the tasks present and must not be read as the leaderboard's own RTEB mean."
+ ]
+}
