@@ -1,0 +1,239 @@
+{
+ "meta": {
+  "schema": "LINGUAL-floors-v1",
+  "round": "2-R43",
+  "generated": "2026-12-25",
+  "status": "proposal — soft floors and caps, per kind; not yet enforced by any builder",
+  "method": "Per kind: a floor = the shortest text that can state the required aspects, capped where the evidence shows cost (W05, W06, W12, W18, W19). Numbers are set by convention unless an evidence id is given; the two measured anchors are the 2-R30 §7 length rule (400–1000, target clamp(round100(available_words),400,1000)) and the 2-R42 ultra-tier synth (769 words median, support 0.844, 53/53 gate). `basis` marks each row: evidence / mixed / convention.",
+  "soft_rule": "A floor is soft: a record below floor is not deleted, it is flagged `below_floor: true` with `available_words` (what the evidence held) and `short_of_target: true`. A record above cap is cut at a sentence boundary (prose) or rejected and regenerated (synth). No builder pads a text to reach a floor.",
+  "word_unit": "whitespace tokens, the same counter as 2-R40's G8 (len(text.split()))",
+  "evidence_ids": "W01..W39 in LINGUAL-web.json"
+ },
+ "global_gate": {
+  "sentence_support": {"mean_min": 0.80, "per_sentence_drop_below": 0.6,
+   "basis": "2-R30 §8.2 (mean support ≥0.5 gate) raised to 0.80 because the ultra tier's 0.844 median passed 53/53 while the 2B's 0.609 passed 44/53 (2-R42); 0.80 separates the two tiers on the same 53 cards",
+   "measured": "ultra 0.844 median / 0.835 mean over 53 cards; per-sentence drop at 0.6 keeps 731 of 769 words median"},
+  "invented_terms": {"max": 0, "method": "closed-world: every option form, path, env name, literal value in the text must occur in the source document or the record's evidence span (2-R26 §5(a2) gate)",
+   "measured": "ultra tier produced 9 invented option names on 2 of 53 cards (ssh 7, infocmp 2), caught by the gate (2-R42 §1)"},
+  "literal_support": {"note": "for extractive/paraphrase text: every number, path, flag and upper-case token must appear in the record's own evidence span"},
+  "length_band": {"note": "a length check is a validator rule, not a grammar rule (2-R30 §9: the llama.cpp grammar cap was ignored above 2,000 chars)"},
+  "external_check": {"recommended": "SummaC-ZS style sentence NLI (W31) as a periodic audit, not the inline gate; lexical support stays inline (cost 0)"}
+ },
+ "kinds": {
+  "card.description": {
+   "record": "description (extractive, protocol 23 §2.3); description_synth is the same kind produced by the ultra tier and rendered in the same band",
+   "count_today": 9503, "unit": "words",
+   "min": 40, "target": "clamp(round100(available_words), 400, 1000) when available_words >= 400; else min(available_words, target) and short_of_target",
+   "max": 1000,
+   "floor_conditional": {"available_words_ge_400": 400, "short_of_target_below": 40},
+   "aspects": ["purpose (what the program does, in its own terms)", "mechanism / how it works or its scope", "option families and the named options a reader will use", "inputs and outputs (what it reads, what it writes)", "caveats / defaults / side effects"],
+   "aspect_tests": {"purpose": "first sentence states the program's function (NAME line or DESCRIPTION sentence 1)", "names_literal": ">= 3 of: option forms, paths, env names, numbers", "mentions_default": "regex default|by default|unless"},
+   "rubric": ["The first 25 words say what the program does for whom.", "Every option family named is one the card lists.", "No sentence without a span (extractive) or above the support gate (synth).", "No adjective that the source does not use.", "Length is inside the band or flagged short_of_target with available_words."],
+   "precision": "Name the specific paths, option forms and defaults the document contains; no 'various', 'etc', 'several', 'and other'.",
+   "gate": "global (sentence_support mean >= 0.80, invented terms 0, length band)",
+   "basis": "evidence", "evidence": ["2-R30 §7 rule R4", "2-R42 §1 (769 words median, 0.844)", "W05", "W06"],
+   "measured_today": {"p50": 119, "p10": 6, "p90": 964, "ge_400_pct": 24.2, "empty": 249, "below_40_words_pct": 33.3, "names_literal_pct": 74.9, "mentions_default_pct": 41.6}
+  },
+  "card.synopsis": {
+   "record": "synopsis.text (used as usage.text)", "count_today": 9503, "unit": "words",
+   "min": 4, "target": 14, "max": 40,
+   "aspects": ["what it does", "what it operates on"],
+   "aspect_tests": {"purpose": "one sentence, no option list"},
+   "rubric": ["One sentence.", "Names the operand class.", "No option list."],
+   "precision": "Use the document's own noun for the thing it operates on.",
+   "gate": "literal_support; extractive only",
+   "basis": "convention", "evidence": ["W21", "W23"],
+   "measured_today": {"p50": 14, "p10": 5, "p90": 34, "empty": 221}
+  },
+  "card.usage": {
+   "record": "usage.invocations[] (argv strings)", "count_today": 15111, "unit": "words",
+   "min": 1, "target": "1–3 invocations", "max": 30,
+   "aspects": ["the standard invocation", "the -h / --help or --version form when documented", "one argument-bearing form when the program takes options with arguments"],
+   "aspect_tests": {"grammar": "POSIX notation: [ ] optional, | choice, ... repeat, bold literal replaced by the grammar; every token must occur in the synopsis line (G1)"},
+   "rubric": ["A reader can type it as written.", "Every option in it is in the card.", "No invented operand."],
+   "precision": "Operands are named as the page names them.",
+   "gate": "grammar (GBNF/JSON schema) for the argv string; G1 closed-world on forms",
+   "basis": "evidence", "evidence": ["W22", "W21"],
+   "measured_today": {"cards_without_invocation": 2532}
+  },
+  "card.outcome": {
+   "record": "outcome.text + outcome.effects[]", "count_today": 9503, "unit": "words",
+   "min": 8, "target": 20, "max": 60,
+   "aspects": ["primary effect class (stdout | file write | state change | none)", "exit status: the documented codes, or an explicit 'not documented'", "side effects (files touched, network, signal)"],
+   "aspect_tests": {"effect_class": "at least one effects[].kind in the protocol 23 enum", "exit": "either numeric codes from an EXIT STATUS section or the exact sentence 'exit status not documented'", "no_template": "text must not equal the builder template 'Runs and writes its primary output to standard output...'"},
+   "rubric": ["A reader can predict what changes on disk or in the world.", "Exit behaviour is asserted or explicitly absent.", "Not boilerplate: differs from the generator's template."],
+   "precision": "Name the exit codes and files the document names.",
+   "gate": "global + no_template",
+   "basis": "evidence", "evidence": ["W23 (EXIT STATUS section)", "W24 (what happened + what to do)", "W27"],
+   "measured_today": {"template_sentence_pct": 96.5, "exit_documented_pct": 3.5, "words_p10_p90": [19, 19]}
+  },
+  "option.label": {
+   "record": "options[].label", "count_today": 94569, "unit": "words",
+   "min": 1, "target": 1, "max": 3,
+   "aspects": ["a word, kebab-case, from the document's long form or the short-label-map", "no letter placeholder (short-a, short-x-2)", "unique inside the card (G3)"],
+   "aspect_tests": {"placeholder": "label matches ^short-", "kebab": "^[a-z0-9]+(-[a-z0-9]+)*$"},
+   "rubric": ["Reads as a name for the action or setting.", "A reader could guess the flag from the label.", "Not a placeholder."],
+   "precision": "The label is the documented long word, not a paraphrase.",
+   "gate": "closed-world (the word occurs in the doc or in labels/short-label-map.json) + G3",
+   "basis": "evidence", "evidence": ["W21 (long-named options)", "2-R39 (short-label-map)"],
+   "measured_today": {"placeholder_pct": 26.0}
+  },
+  "option.description": {
+   "record": "options[].description", "count_today": 94569, "unit": "words",
+   "min": 6, "target": 14, "max": 40,
+   "aspects": ["action verb in the first position (what the option does)", "value kind + constraint when the option takes a value (a number, one of ...)", "default if any (default, by default, unless)", "interaction or restriction if any (implies, overrides, ignored, cannot be used with)"],
+   "aspect_tests": {"action_verb": "first token in the 200-verb list (probes/lingual/audit.py)", "value_kind": "audit.py VALUE_KIND regex", "default": "audit.py DEFAULT regex", "interaction": "audit.py INTERACTION regex", "names_literal": "audit.py LITERAL regex"},
+   "rubric": ["Does X to Y, in the voice of the page.", "If it takes a value, the legal values or the shape are named.", "A default or restriction is stated when the page states one.", "No sentence without support."],
+   "precision": "Every literal (flag, value, path, number) must occur in the option's own quote span; 'etc' / 'various' / 'other' are refused for the value set.",
+   "gate": "global; literal_support against the option's span",
+   "basis": "mixed", "evidence": ["W05 (allowed value, format, entity type)", "W02 (enum + description)", "W06 (opaque parameters)", "W21 ('beyond a crude list of unexplained option letters')"],
+   "measured_today": {"p50": 6, "p10": 2, "p90": 29, "empty_pct": 6.6, "ge_4_words_pct": 79.7, "ge_6_words_pct": 58.1, "word6_and_verb_and_literal_pct": 16.1, "action_verb_pct": 60.4, "value_kind_pct": 11.4, "default_pct": 7.4, "interaction_pct": 7.8}
+  },
+  "option.value_description": {
+   "record": "options[].value.description", "count_today": 32610, "unit": "words",
+   "min": 4, "target": 10, "max": 30,
+   "aspects": ["the kind (path, number, enum, regexp, time)", "units or range", "the closed set when enum", "how it is written (separator, quoting)"],
+   "aspect_tests": {"differs_from_option": "value.description != option.description", "kind_present": "options[].value.kind in the 11-kind enum"},
+   "rubric": ["A reader can write the value without opening the man page.", "Differs from the option's own text when the option text does not already say it.", "Units are given."],
+   "precision": "Give the literal syntax: separators, allowed letters, digit ranges.",
+   "gate": "global; grammar for the kind",
+   "basis": "mixed", "evidence": ["W05", "W08 (values must fall within possible answers)"],
+   "measured_today": {"p50": 7, "ge_4_words_pct": 87.7, "same_as_option_pct": 100.0, "kinds": {"text": 20978, "number": 3863, "file": 3372, "dir": 1064, "enum": 933, "path": 778, "time": 705, "regexp": 365, "device": 275, "port": 241, "url": 36}}
+  },
+  "env_var": {
+   "record": "env_vars[]", "count_today": 3019, "unit": "words",
+   "min": 6, "target": 20, "max": 50,
+   "aspects": ["meaning (what it stands for)", "type (path, string, bool, number, list, enum)", "effect (what changes when it is set)", "default or 'unset by default'", "precedence (what it overrides / when it is ignored)", "read_when if the page says a moment"],
+   "aspect_tests": {"meaning_ge4": ">= 4 words", "type_stated": "kind != string or ENV_TYPE regex", "effect": "ENV_EFFECT regex", "precedence": "PRECEDENCE regex", "default_stated": "default field non-null or DEFAULT regex"},
+   "rubric": ["Says what setting it does, not only what the name is.", "Type is stated or the kind field carries it.", "Default and overrides are stated when documented."],
+   "precision": "Name the values it may take and the default; do not say 'various settings'.",
+   "gate": "global; literal_support",
+   "basis": "mixed", "evidence": ["W05 (format/entity type)", "W23 (ENVIRONMENT section)", "2-R41 (man ENVIRONMENT blocks are the source)"],
+   "measured_today": {"p50": 20, "empty": 4, "word6_pct": 95.4, "effect_pct": 55.5, "type_pct": 51.2, "precedence_pct": 11.9, "default_pct": 22.6, "meets_3_of_4_pct": 14.1, "meets_4_of_4_pct": 0.7, "default_field_nonnull_pct": 2.9}
+  },
+  "config_path": {
+   "record": "config_files[]", "count_today": 2018, "unit": "words",
+   "min": 5, "target": 15, "max": 50,
+   "aspects": ["what is read from it (which keys or lines)", "format (one per line, key=value, plist, table)", "role (config, state, cache, data) and access (read, write)", "precedence (who overrides whom)", "default / created-if-missing"],
+   "aspect_tests": {"what_read": "CONFIG_WHAT_READ regex and >= 4 words", "format": "format field non-null or CONFIG_FORMAT regex", "precedence": "PRECEDENCE regex", "default": "DEFAULT regex"},
+   "rubric": ["A reader knows what setting a line in this file changes.", "The line shape is shown or described.", "Precedence is stated where documented."],
+   "precision": "Name the keys and paths the page names; no 'various options'.",
+   "gate": "global; literal_support",
+   "basis": "mixed", "evidence": ["W23 (FILES section)", "W05", "2-R41 §1 (FILES blocks strong, 601 cards)"],
+   "measured_today": {"p50": 7, "p10": 0, "p90": 30, "empty": 215, "word5_pct": 70.8, "what_read_pct": 33.1, "format_pct": 16.5, "precedence_pct": 3.8, "default_pct": 11.7, "format_field_nonnull_pct": 6.1, "word5_and_what_and_format_pct": 9.9}
+  },
+  "graph_node_type": {
+   "record": "graph node type gloss (protocol 24 vocabulary)", "count_today": "pending (type table)", "unit": "words",
+   "min": 3, "target": 8, "max": 15,
+   "aspects": ["category (does what)", "what it denotes", "one example id"],
+   "aspect_tests": {"example": "at least one concrete instance named"},
+   "rubric": ["One sentence.", "Reads the same way a schema type description does.", "Example carries an id."],
+   "precision": "Name the fields that make it a node (e.g. 'a config path from config_files[].path').",
+   "gate": "none (authored, reviewed)",
+   "basis": "convention", "evidence": ["W03 (tool annotation style)", "protocol 24"],
+   "measured_today": {"value": "no gloss today; the type table is bare names"}
+  },
+  "graph_edge_type": {
+   "record": "graph edge type gloss", "count_today": "pending", "unit": "words",
+   "min": 4, "target": 12, "max": 25,
+   "aspects": ["direction (from -> to)", "relation (reads, declares, overrides, enumerates)", "cardinality"],
+   "aspect_tests": {"direction": "arrow or 'from X to Y' named"},
+   "rubric": ["Direction is explicit.", "The verb is the relation, not a metaphor.", "Cardinality stated (one-to-many etc.)."],
+   "precision": "Use the edge id as the subject: 'reads_config: program -> config path, many-to-many'.",
+   "gate": "none",
+   "basis": "convention", "evidence": ["protocol 24", "protocol 25 §5"],
+   "measured_today": {"value": "no gloss today"}
+  },
+  "query_verb": {
+   "record": "graph query verb (protocol 24 §5 catalogue)", "count_today": 29, "unit": "words",
+   "min": 5, "target": 12, "max": 30,
+   "aspects": ["what it returns (one row shape)", "inputs (with their kinds)", "scope (single card, family, whole corpus)"],
+   "aspect_tests": {"returns": "noun phrase naming the row", "inputs": "parameter list"},
+   "rubric": ["A caller can pick the right verb without reading the implementation.", "Return row named.", "Inputs named and typed."],
+   "precision": "Name the node and edge types it traverses.",
+   "gate": "none",
+   "basis": "convention", "evidence": ["W03", "W02"],
+   "measured_today": {"value": "29 queries exist (2-R40 §6.1, 2-R41 §7); no gloss block"}
+  },
+  "intent_class": {
+   "record": "intent / slot class for the runtime (protocol 23 §8)", "count_today": "pending", "unit": "words",
+   "min": 3, "target": 10, "max": 20,
+   "aspects": ["user goal", "action class (list/read/write/search/transform/connect)", "expected program family"],
+   "aspect_tests": {"example": "one canonical utterance"},
+   "rubric": ["A reader can map an utterance to the class.", "One example starts with a verb.", "Action class named."],
+   "precision": "Name the verb family, not 'manage things'.",
+   "gate": "none (authored)",
+   "basis": "convention", "evidence": ["2-R35 (71 cases, 6 categories)", "W24"],
+   "measured_today": {"value": "6 categories in RUNTIME-set (simple, option, value, hostsplit, refuse, history), no descriptions"}
+  },
+  "system_knob": {
+   "record": "system knob (LINGUAL-system.json knobs[])", "count_today": 82, "unit": "words",
+   "min": 8, "target": 25, "max": 60,
+   "aspects": ["meaning", "type and units", "layer (L0–L4)", "default", "precedence (per family: first-wins, last-wins, ordered)", "how it is enumerated (the T2 command)", "volatility class"],
+   "aspect_tests": {"enumerator": "a program + argv is named", "layer": "L0..L7 named", "volatility": "static|slow|dynamic|volatile"},
+   "rubric": ["A reader knows what changing it does.", "Where it lives and which layer.", "How to read the current value.", "With no man5 page, says so (documented: false) rather than inventing one."],
+   "precision": "For a file: the path and the keys. For a kernel setting: the MIB name and the unit. For an env var: the name and where it is read.",
+   "gate": "global; support against the man5 page or the T2 enumerator, or evidence_tier T6 + needs_review",
+   "basis": "mixed", "evidence": ["protocol 25 §3", "W23", "W05"],
+   "measured_today": {"value": "74 of 82 knobs have a man5 page or a card env record; 8 have none (iogpu.wired_limit_mb, /etc/vconsole.conf, /etc/profile.d, /etc/ld.so.conf.d, DYLD_LIBRARY_PATH, DYLD_INSERT_LIBRARIES, com.apple.dock, com.apple.finder)"}
+  },
+  "error_class": {
+   "record": "error class (outcome / runtime refusal)", "count_today": "pending", "unit": "words",
+   "min": 4, "target": 12, "max": 30,
+   "aspects": ["when it is raised", "what it means", "the remedy (what to do next)", "exit code mapping when known"],
+   "aspect_tests": {"remedy": "imperative clause"},
+   "rubric": ["Says what is wrong and what to try.", "Names the program and the offending argument class.", "No jargon without a gloss."],
+   "precision": "Name the argument or path that caused it; quote the program's own error text where there is one.",
+   "gate": "none in v0.1 (no corpus of error strings yet)",
+   "basis": "evidence", "evidence": ["W24 (suggest what to do)", "W27 (actionable error messages)"],
+   "measured_today": {"value": "not built"}
+  },
+  "example": {
+   "record": "example (command + gloss), e.g. from tldr-style seeds", "count_today": 0, "unit": "words",
+   "min": 3, "target": 8, "max": 20,
+   "max_chars": 300,
+   "aspects": ["one command line, copyable", "3–15 word gloss of what it does", "the option names it uses are in the card"],
+   "aspect_tests": {"copyable": "single line, no placeholder angle brackets unless the gloss defines them", "closed_world": "every flag in the example is a form in the card"},
+   "rubric": ["Runs as written or says what to substitute.", "Gloss says the effect, not the flags again.", "Uses only carded options."],
+   "precision": "Real paths/values from the document or the case set, no <placeholder> without a gloss.",
+   "gate": "closed-world on forms; G1",
+   "basis": "evidence", "evidence": ["W28 (tldr)", "W24", "W25 (use of examples most lacking)"],
+   "measured_today": {"value": "0 on cards; RUNTIME-set has 71 intent utterances, not command examples"}
+  },
+  "lexicon_term": {
+   "record": "lexicon term (labels / vocabulary)", "count_today": "pending", "unit": "words",
+   "min": 1, "target": 3, "max": 5,
+   "aspects": ["the term (1–5 words)", "a definition of at most 25 words", "one example use"],
+   "aspect_tests": {"definition_words": "<= 25", "example": "one instance"},
+   "rubric": ["Singular noun phrase.", "Definition is one sentence a reader can apply.", "Example uses the term."],
+   "precision": "Define by what it does in the graph/card, not by analogy.",
+   "gate": "none",
+   "basis": "convention", "evidence": ["2-R39 (short-label-map)", "W23 (NAME line style)"],
+   "measured_today": {"value": "labels/short-label-map.json has 2,144 entries, no definitions"}
+  }
+ },
+ "summary_table": [
+  {"kind": "card.description", "min": 40, "target": "400–1000 (by available_words)", "max": 1000, "basis": "evidence"},
+  {"kind": "card.synopsis", "min": 4, "target": 14, "max": 40, "basis": "convention"},
+  {"kind": "card.usage", "min": 1, "target": "1–3 invocations", "max": 30, "basis": "evidence"},
+  {"kind": "card.outcome", "min": 8, "target": 20, "max": 60, "basis": "evidence"},
+  {"kind": "option.label", "min": 1, "target": 1, "max": 3, "basis": "evidence"},
+  {"kind": "option.description", "min": 6, "target": 14, "max": 40, "basis": "mixed"},
+  {"kind": "option.value_description", "min": 4, "target": 10, "max": 30, "basis": "mixed"},
+  {"kind": "env_var", "min": 6, "target": 20, "max": 50, "basis": "mixed"},
+  {"kind": "config_path", "min": 5, "target": 15, "max": 50, "basis": "mixed"},
+  {"kind": "graph_node_type", "min": 3, "target": 8, "max": 15, "basis": "convention"},
+  {"kind": "graph_edge_type", "min": 4, "target": 12, "max": 25, "basis": "convention"},
+  {"kind": "query_verb", "min": 5, "target": 12, "max": 30, "basis": "convention"},
+  {"kind": "intent_class", "min": 3, "target": 10, "max": 20, "basis": "convention"},
+  {"kind": "system_knob", "min": 8, "target": 25, "max": 60, "basis": "mixed"},
+  {"kind": "error_class", "min": 4, "target": 12, "max": 30, "basis": "evidence"},
+  {"kind": "example", "min": 3, "target": 8, "max": 20, "basis": "evidence"},
+  {"kind": "lexicon_term", "min": 1, "target": 3, "max": 5, "basis": "convention"}
+ ],
+ "budget": {
+  "per_card": {"description_max_words": 1000, "description_target_words": 400, "options_max_words_each": 40, "note": "at 94,569 options the option cap dominates the corpus budget: 40 words worst case is 3.8M words; at the target 14 it is 1.3M"},
+  "per_family_view": {"note": "a distribution renders the description band only (400-word target) and may drop description_synth (2-R30 §8); the full record stays in the dataset"},
+  "context_position": {"note": "purpose first (W18 primacy): the first sentence carries the what; details follow"}
+ }
+}

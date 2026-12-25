@@ -1,0 +1,848 @@
+{
+ "meta": {
+  "generated": "2026-12-25T14:11:44",
+  "script": "probes/lingual/audit.py",
+  "cards_dir": "data/cards",
+  "schema": "LINGUAL-audit-v1",
+  "round": "2-R43",
+  "seconds": 12.3,
+  "corpus": "data/cards, all snapshots, all cards (no sampling)"
+ },
+ "definitions": {
+  "words": "count of \\\\S+ tokens",
+  "action_verb": "first token in a 200-verb CLI list (probes/lingual/audit.py:ACTION_VERBS)",
+  "value_kind_regex": "<[a-z][^>]*>|\\b(?:a|an|the)\\s+(?:number|integer|string|path|file|directory|list|name|seconds?|bytes?|size|port|user|host|url|pattern|regex|expression|format|mode|level|time|date|command|program|address|key|id|character|letter|digit|value|word|line)\\b|\\bone of\\b|\\bvalues? (?:(?:are|is|include|may be|can be)|of the form)\\b|\\bcan be one of\\b|\\bin the form\\b|\\bspecified as\\b|\\b(?:followed by|takes) (?:a|an|the)\\b",
+  "default_regex": "\\b(default|by default|unless|initially|if not set|when not set)\\b",
+  "interaction_regex": "\\b(equivalent to|same as|same effect as|implies|requires|overrides?|ignored|incompatible|mutually exclusive|cannot be used with|must not|only (?:with|if|when)|when combined with|takes precedence|supersedes|alias for|instead of|without)\\b",
+  "precision_literal_regex": "(?<![\\w-])-{1,2}[A-Za-z][A-Za-z0-9-]*|/[A-Za-z0-9_.][A-Za-z0-9_./-]*|\\b[A-Z][A-Z0-9_]{2,}\\b|\\b\\d+\\b|\\\"[^\\\"]{1,40}\\\"|'[^']{1,40}'",
+  "config_format_regex": "\\b(format|one per line|one entry per line|lines? (?:of|with|containing)|syntax|each line|colon|key[ =]|key-value|contains?|consists of|fields? (?:are|is)|whitespace)\\b",
+  "env_effect_regex": "\\b(sets?|specifies|controls|determines|indicates|selects|changes|prefix|suffix|used by|used when|used as|used to|tells|holds|contains the)\\b",
+  "vague_terms": [
+   "etc",
+   "various",
+   "miscellaneous",
+   "several",
+   "and so on",
+   "among others",
+   "such as",
+   "and/or",
+   "more information",
+   "see above",
+   "some"
+  ],
+  "aspect_pct_base": "records that have non-empty text in that field"
+ },
+ "corpus": {
+  "cards": 9503,
+  "snapshots": [
+   "alpine-3.24-arm64-2026-12-23",
+   "arch-arm64-2026-12-23",
+   "debian-13-arm64-2026-12-23",
+   "fedora-45-arm64-2026-12-23",
+   "gentoo-arm64-2026-12-23",
+   "macos-27.3-arm64-2026-12-23",
+   "nixos-system-26.11-arm64-2026-12-23",
+   "opensuse-tumbleweed-arm64-2026-12-23",
+   "ubuntu-26.04-arm64-2026-12-23"
+  ],
+  "options": 94569,
+  "env_records": 3019,
+  "config_records": 2018
+ },
+ "description": {
+  "words": {
+   "n": 9503,
+   "p10": 6.0,
+   "p25": 13.0,
+   "p50": 119.0,
+   "p75": 377.0,
+   "p90": 964.0,
+   "p99": 998.0,
+   "mean": 265.48,
+   "max": 1000,
+   "zero": 249
+  },
+  "in_400_1000": 2297,
+  "in_400_1000_pct": 24.2,
+  "ge_400_pct": 24.2,
+  "g8_words_lt_400": 7206,
+  "available_words_from_synth_gate": {
+   "n": 9503,
+   "p10": 6.0,
+   "p25": 14.0,
+   "p50": 127.0,
+   "p75": 379.0,
+   "p90": 1038.0,
+   "p99": 5000.7,
+   "mean": 476.21,
+   "max": 28084,
+   "zero": 220
+  },
+  "available_words_ge_400": 2308,
+  "by_family_words": {
+   "alpine": {
+    "n": 329,
+    "p10": 9.8,
+    "p25": 19.0,
+    "p50": 39.0,
+    "p75": 86.0,
+    "p90": 274.2,
+    "p99": 993.0,
+    "mean": 104.27,
+    "max": 997,
+    "zero": 27
+   },
+   "arch": {
+    "n": 1600,
+    "p10": 6.0,
+    "p25": 6.0,
+    "p50": 69.0,
+    "p75": 304.0,
+    "p90": 919.7,
+    "p99": 998.0,
+    "mean": 223.92,
+    "max": 1000,
+    "zero": 9
+   },
+   "debian": {
+    "n": 733,
+    "p10": 36.2,
+    "p25": 98.0,
+    "p50": 218.0,
+    "p75": 607.0,
+    "p90": 984.0,
+    "p99": 999.0,
+    "mean": 374.15,
+    "max": 1000,
+    "zero": 10
+   },
+   "fedora": {
+    "n": 1437,
+    "p10": 6.0,
+    "p25": 6.0,
+    "p50": 72.0,
+    "p75": 292.0,
+    "p90": 888.4,
+    "p99": 998.0,
+    "mean": 221.82,
+    "max": 1000,
+    "zero": 14
+   },
+   "gentoo": {
+    "n": 1476,
+    "p10": 6.0,
+    "p25": 6.0,
+    "p50": 105.0,
+    "p75": 301.2,
+    "p90": 866.5,
+    "p99": 998.0,
+    "mean": 231.19,
+    "max": 1000,
+    "zero": 15
+   },
+   "macos": {
+    "n": 1566,
+    "p10": 4.0,
+    "p25": 19.0,
+    "p50": 116.0,
+    "p75": 403.0,
+    "p90": 923.0,
+    "p99": 998.0,
+    "mean": 262.63,
+    "max": 1000,
+    "zero": 142
+   },
+   "nixos": {
+    "n": 838,
+    "p10": 41.0,
+    "p25": 111.5,
+    "p50": 261.5,
+    "p75": 759.5,
+    "p90": 990.0,
+    "p99": 999.0,
+    "mean": 407.62,
+    "max": 1000,
+    "zero": 4
+   },
+   "opensuse": {
+    "n": 829,
+    "p10": 6.0,
+    "p25": 6.0,
+    "p50": 103.0,
+    "p75": 356.0,
+    "p90": 964.4,
+    "p99": 998.0,
+    "mean": 252.14,
+    "max": 1000,
+    "zero": 12
+   },
+   "ubuntu": {
+    "n": 695,
+    "p10": 36.0,
+    "p25": 86.0,
+    "p50": 187.0,
+    "p75": 506.0,
+    "p90": 978.6,
+    "p99": 998.1,
+    "mean": 336.92,
+    "max": 1000,
+    "zero": 16
+   }
+  },
+  "aspects": {
+   "has_text": {
+    "n": 9254,
+    "pct_of_records": 97.4
+   },
+   "action_verb": {
+    "n": 788,
+    "pct_of_records": 8.3
+   },
+   "names_literal": {
+    "n": 7117,
+    "pct_of_records": 74.9
+   },
+   "mentions_default": {
+    "n": 3952,
+    "pct_of_records": 41.6
+   },
+   "sentence_span_backed": {
+    "n": 9254,
+    "pct_of_records": 97.4
+   }
+  },
+  "vague_records": 3346,
+  "vague_pct": 35.2
+ },
+ "synopsis": {
+  "words": {
+   "n": 9503,
+   "p10": 5.0,
+   "p25": 6.0,
+   "p50": 14.0,
+   "p75": 24.0,
+   "p90": 34.0,
+   "p99": 54.0,
+   "mean": 16.88,
+   "max": 133,
+   "zero": 221
+  }
+ },
+ "usage": {
+  "words": {
+   "n": 9503,
+   "p10": 5.0,
+   "p25": 6.0,
+   "p50": 14.0,
+   "p75": 24.0,
+   "p90": 34.0,
+   "p99": 54.0,
+   "mean": 16.88,
+   "max": 133,
+   "zero": 221
+  },
+  "invocations_total": 15111,
+  "cards_without_invocation": 2532
+ },
+ "outcome": {
+  "words": {
+   "n": 9503,
+   "p10": 19.0,
+   "p25": 19.0,
+   "p50": 19.0,
+   "p75": 19.0,
+   "p90": 19.0,
+   "p99": 19.0,
+   "mean": 18.87,
+   "max": 44,
+   "zero": 0
+  },
+  "effects": {
+   "n": 9503,
+   "p10": 1.0,
+   "p25": 1.0,
+   "p50": 1.0,
+   "p75": 2.0,
+   "p90": 2.0,
+   "p99": 3.0,
+   "mean": 1.49,
+   "max": 3,
+   "zero": 0
+  },
+  "exit_documented": 334,
+  "exit_documented_pct": 3.5,
+  "aspects": {
+   "has_text": {
+    "n": 9503,
+    "pct_of_records": 100.0
+   },
+   "effect_list": {
+    "n": 9503,
+    "pct_of_records": 100.0
+   },
+   "action_verb": {
+    "n": 9503,
+    "pct_of_records": 100.0
+   }
+  }
+ },
+ "option": {
+  "records": 94569,
+  "description_words": {
+   "n": 94569,
+   "p10": 2.0,
+   "p25": 4.0,
+   "p50": 6.0,
+   "p75": 10.0,
+   "p90": 29.0,
+   "p99": 64.0,
+   "mean": 10.91,
+   "max": 112,
+   "zero": 6230
+  },
+  "description_words_by_family": {
+   "alpine": {
+    "n": 1087,
+    "p10": 1.0,
+    "p25": 3.0,
+    "p50": 4.0,
+    "p75": 6.0,
+    "p90": 8.0,
+    "p99": 14.0,
+    "mean": 4.46,
+    "max": 34,
+    "zero": 32
+   },
+   "arch": {
+    "n": 13735,
+    "p10": 2.0,
+    "p25": 4.0,
+    "p50": 6.0,
+    "p75": 9.0,
+    "p90": 25.0,
+    "p99": 61.0,
+    "mean": 9.95,
+    "max": 112,
+    "zero": 719
+   },
+   "debian": {
+    "n": 9499,
+    "p10": 0.8,
+    "p25": 3.0,
+    "p50": 6.0,
+    "p75": 9.0,
+    "p90": 24.0,
+    "p99": 63.0,
+    "mean": 9.67,
+    "max": 107,
+    "zero": 950
+   },
+   "fedora": {
+    "n": 12917,
+    "p10": 3.0,
+    "p25": 4.0,
+    "p50": 6.0,
+    "p75": 10.0,
+    "p90": 26.0,
+    "p99": 64.0,
+    "mean": 10.5,
+    "max": 112,
+    "zero": 548
+   },
+   "gentoo": {
+    "n": 16560,
+    "p10": 3.0,
+    "p25": 4.0,
+    "p50": 6.0,
+    "p75": 10.0,
+    "p90": 30.0,
+    "p99": 65.0,
+    "mean": 11.21,
+    "max": 112,
+    "zero": 599
+   },
+   "macos": {
+    "n": 11545,
+    "p10": 2.0,
+    "p25": 5.0,
+    "p50": 9.0,
+    "p75": 20.0,
+    "p90": 36.0,
+    "p99": 65.0,
+    "mean": 14.62,
+    "max": 107,
+    "zero": 938
+   },
+   "nixos": {
+    "n": 12941,
+    "p10": 2.0,
+    "p25": 4.0,
+    "p50": 6.0,
+    "p75": 11.0,
+    "p90": 33.0,
+    "p99": 67.0,
+    "mean": 11.55,
+    "max": 112,
+    "zero": 1109
+   },
+   "opensuse": {
+    "n": 7773,
+    "p10": 2.0,
+    "p25": 4.0,
+    "p50": 6.0,
+    "p75": 9.0,
+    "p90": 27.0,
+    "p99": 62.0,
+    "mean": 10.01,
+    "max": 112,
+    "zero": 647
+   },
+   "ubuntu": {
+    "n": 8512,
+    "p10": 2.0,
+    "p25": 4.0,
+    "p50": 6.0,
+    "p75": 9.0,
+    "p90": 21.0,
+    "p99": 63.9,
+    "mean": 9.51,
+    "max": 107,
+    "zero": 688
+   }
+  },
+  "description_empty": 6230,
+  "description_empty_pct": 6.6,
+  "label_words": {
+   "n": 94569,
+   "p10": 1.0,
+   "p25": 1.0,
+   "p50": 1.0,
+   "p75": 1.0,
+   "p90": 1.0,
+   "p99": 1.0,
+   "mean": 1.0,
+   "max": 1,
+   "zero": 0
+  },
+  "label_placeholder": 24675,
+  "label_word": 69894,
+  "forms_with_long": 69177,
+  "valued": 32610,
+  "valued_value_desc_words": {
+   "n": 32610,
+   "p10": 3.0,
+   "p25": 5.0,
+   "p50": 7.0,
+   "p75": 17.0,
+   "p90": 38.0,
+   "p99": 70.0,
+   "mean": 13.98,
+   "max": 112,
+   "zero": 1014
+  },
+  "valued_value_desc_same_as_option": 32610,
+  "valued_value_kind": {
+   "dir": 1064,
+   "file": 3372,
+   "text": 20978,
+   "number": 3863,
+   "time": 705,
+   "regexp": 365,
+   "device": 275,
+   "enum": 933,
+   "port": 241,
+   "path": 778,
+   "url": 36
+  },
+  "aspects": {
+   "has_text": {
+    "n": 88339,
+    "pct_of_records": 93.4
+   },
+   "action_verb": {
+    "n": 57084,
+    "pct_of_records": 60.4
+   },
+   "value_kind": {
+    "n": 10822,
+    "pct_of_records": 11.4
+   },
+   "default": {
+    "n": 6958,
+    "pct_of_records": 7.4
+   },
+   "interaction": {
+    "n": 7392,
+    "pct_of_records": 7.8
+   },
+   "names_literal": {
+    "n": 35548,
+    "pct_of_records": 37.6
+   },
+   "ge_6_words": {
+    "n": 54981,
+    "pct_of_records": 58.1
+   },
+   "ge_4_words": {
+    "n": 75390,
+    "pct_of_records": 79.7
+   }
+  },
+  "vague_records": 2148,
+  "vague_pct_of_with_text": 2.4,
+  "examples_empty": [
+   "adjtimex opt:adjtimex:-p",
+   "ash opt:ash:-i",
+   "awk opt:awk:-e",
+   "bzip2 opt:bzip2:-1",
+   "cpio opt:cpio:--ignore-devno"
+  ],
+  "examples_le2_words": [
+   {
+    "program": "addgroup",
+    "id": "opt:addgroup:-g",
+    "desc": "Group id"
+   },
+   {
+    "program": "adduser",
+    "id": "opt:adduser:-h",
+    "desc": "Home directory"
+   },
+   {
+    "program": "adduser",
+    "id": "opt:adduser:-g",
+    "desc": "GECOS field"
+   },
+   {
+    "program": "adduser",
+    "id": "opt:adduser:-s",
+    "desc": "Login shell"
+   },
+   {
+    "program": "adduser",
+    "id": "opt:adduser:-G",
+    "desc": "Group"
+   },
+   {
+    "program": "adduser",
+    "id": "opt:adduser:-u",
+    "desc": "User id"
+   },
+   {
+    "program": "adjtimex",
+    "id": "opt:adjtimex:-q",
+    "desc": "Quiet"
+   },
+   {
+    "program": "adjtimex",
+    "id": "opt:adjtimex:-p",
+    "desc": ""
+   },
+   {
+    "program": "arp",
+    "id": "opt:arp:-v",
+    "desc": "Verbose"
+   },
+   {
+    "program": "arp",
+    "id": "opt:arp:-i",
+    "desc": "Network interface"
+   },
+   {
+    "program": "arp",
+    "id": "opt:arp:-A",
+    "desc": "Protocol family"
+   },
+   {
+    "program": "arping",
+    "id": "opt:arping:-q",
+    "desc": "Quiet"
+   },
+   {
+    "program": "ash",
+    "id": "opt:ash:-i",
+    "desc": ""
+   },
+   {
+    "program": "awk",
+    "id": "opt:awk:-v",
+    "desc": "Set variable"
+   },
+   {
+    "program": "awk",
+    "id": "opt:awk:-e",
+    "desc": ""
+   },
+   {
+    "program": "base64",
+    "id": "opt:base64:-d",
+    "desc": "Decode data"
+   },
+   {
+    "program": "bc",
+    "id": "opt:bc:-q",
+    "desc": "Quiet"
+   },
+   {
+    "program": "beep",
+    "id": "opt:beep:-r",
+    "desc": "Repetitions"
+   },
+   {
+    "program": "blockdev",
+    "id": "opt:blockdev:--setro",
+    "desc": "Set ro"
+   },
+   {
+    "program": "blockdev",
+    "id": "opt:blockdev:--setrw",
+    "desc": "Set rw"
+   }
+  ]
+ },
+ "positionals": {
+  "description_words": {
+   "n": 3454,
+   "p10": 0.0,
+   "p25": 10.0,
+   "p50": 17.0,
+   "p75": 29.0,
+   "p90": 58.0,
+   "p99": 156.0,
+   "mean": 25.99,
+   "max": 195,
+   "zero": 452
+  }
+ },
+ "inputs": {
+  "description_words": {
+   "n": 5267,
+   "p10": 5.0,
+   "p25": 11.0,
+   "p50": 17.0,
+   "p75": 29.0,
+   "p90": 58.0,
+   "p99": 156.0,
+   "mean": 27.21,
+   "max": 195,
+   "zero": 456
+  }
+ },
+ "outputs": {
+  "description_words": {
+   "n": 9995,
+   "p10": 6.0,
+   "p25": 6.0,
+   "p50": 6.0,
+   "p75": 6.0,
+   "p90": 12.0,
+   "p99": 71.0,
+   "mean": 9.19,
+   "max": 194,
+   "zero": 0
+  }
+ },
+ "env": {
+  "records": 3019,
+  "description_words": {
+   "n": 3019,
+   "p10": 7.0,
+   "p25": 11.0,
+   "p50": 20.0,
+   "p75": 33.0,
+   "p90": 50.0,
+   "p99": 61.0,
+   "mean": 23.66,
+   "max": 70,
+   "zero": 4
+  },
+  "kind": {
+   "string": 1655,
+   "path": 837,
+   "number": 57,
+   "list": 87,
+   "bool": 363,
+   "enum": 16,
+   "other": 4
+  },
+  "default_nonnull": 88,
+  "default_nonnull_pct": 2.9,
+  "aspects": {
+   "meaning_ge4": {
+    "n": 2970,
+    "pct_of_records": 98.4
+   },
+   "type_stated": {
+    "n": 1546,
+    "pct_of_records": 51.2
+   },
+   "effect": {
+    "n": 1675,
+    "pct_of_records": 55.5
+   },
+   "precedence": {
+    "n": 359,
+    "pct_of_records": 11.9
+   },
+   "default_stated": {
+    "n": 683,
+    "pct_of_records": 22.6
+   },
+   "names_literal": {
+    "n": 2234,
+    "pct_of_records": 74.0
+   }
+  },
+  "vague_records": 209,
+  "examples_empty": [
+   {
+    "program": "irb",
+    "name": "IRBRC"
+   },
+   {
+    "program": "ri",
+    "name": "RI_PAGER"
+   },
+   {
+    "program": "ri",
+    "name": "HOME"
+   },
+   {
+    "program": "ri",
+    "name": "USERPROFILE"
+   }
+  ]
+ },
+ "config": {
+  "records": 2018,
+  "description_words": {
+   "n": 2018,
+   "p10": 0.0,
+   "p25": 4.0,
+   "p50": 7.0,
+   "p75": 14.0,
+   "p90": 30.0,
+   "p99": 55.5,
+   "mean": 11.52,
+   "max": 61,
+   "zero": 215
+  },
+  "format_nonnull": 124,
+  "format_nonnull_pct": 6.1,
+  "role": {
+   "config": 1096,
+   "cache": 108,
+   "runtime": 171,
+   "state": 56,
+   "data": 553,
+   "other": 34
+  },
+  "aspects": {
+   "what_read": {
+    "n": 667,
+    "pct_of_records": 33.1
+   },
+   "format": {
+    "n": 332,
+    "pct_of_records": 16.5
+   },
+   "precedence": {
+    "n": 76,
+    "pct_of_records": 3.8
+   },
+   "default": {
+    "n": 236,
+    "pct_of_records": 11.7
+   },
+   "names_literal": {
+    "n": 625,
+    "pct_of_records": 31.0
+   },
+   "ge_4_words": {
+    "n": 1590,
+    "pct_of_records": 78.8
+   }
+  },
+  "vague_records": 96,
+  "examples_empty": [
+   {
+    "program": "ssh-add",
+    "path": "~/.ssh/id_ecdsa"
+   },
+   {
+    "program": "ssh-add",
+    "path": "~/.ssh/id_ecdsa_sk"
+   },
+   {
+    "program": "ssh-add",
+    "path": "~/.ssh/id_ed25519"
+   },
+   {
+    "program": "ssh-add",
+    "path": "~/.ssh/id_ed25519_sk"
+   },
+   {
+    "program": "ssh-keygen",
+    "path": "~/.ssh/id_ecdsa"
+   }
+  ]
+ },
+ "floor_check": {
+  "note": "records meeting the proposed floors of LINGUAL-floors.json (probes/lingual/floor_check.py); counted over all records, 2026-12-25",
+  "description_words_ge_40": {
+   "n": 6341,
+   "of": 9503,
+   "pct": 66.7
+  },
+  "option_words_ge_6": {
+   "n": 54981,
+   "of": 94569,
+   "pct": 58.1
+  },
+  "option_word6_and_verb_and_literal": {
+   "n": 15182,
+   "of": 94569,
+   "pct": 16.1
+  },
+  "option_value_words_ge_4": {
+   "n": 28613,
+   "of": 32610,
+   "pct": 87.7
+  },
+  "env_words_ge_6": {
+   "n": 2880,
+   "of": 3019,
+   "pct": 95.4
+  },
+  "env_meets_3_of_4_aspects": {
+   "n": 425,
+   "of": 3019,
+   "pct": 14.1
+  },
+  "env_meets_4_of_4_aspects": {
+   "n": 20,
+   "of": 3019,
+   "pct": 0.7
+  },
+  "config_words_ge_5": {
+   "n": 1428,
+   "of": 2018,
+   "pct": 70.8
+  },
+  "config_word5_and_what_and_format": {
+   "n": 200,
+   "of": 2018,
+   "pct": 9.9
+  },
+  "outcome_template_sentence": {
+   "n": 9169,
+   "of": 9503,
+   "pct": 96.5
+  },
+  "option_label_placeholder": {
+   "n": 24635,
+   "of": 94569,
+   "pct": 26.0
+  }
+ }
+}

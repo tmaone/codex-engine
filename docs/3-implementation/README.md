@@ -38,6 +38,8 @@ consolidated report, §1.4).
 | `22-program-surface-dataset-protocol.md` | dataset protocol (snapshots, program dirs, docs, subcommands) |
 | `23-program-card-expression-protocol.md` | ProgramCard expression protocol: fields, derivation DAG, stages 0–6, graph sketch |
 | `24-program-graph-protocol.md` | ProgramGraph protocol (v0.1): node/edge types, operation overlay (D168–D170), resolver, exact + semantic query surface; prototype in `probes/graph/` |
+| `25-configuration-state-protocol.md` | configuration-state protocol (v0.1): declared / observed / effective planes, layers and precedence, system configuration landscape, evidence tiers T1–T6, capture pass |
+| `26-lingual-vendor-protocol.md` | lingual vendoring protocol (v0.1): asset record, 17 kinds with floors and caps, anchored-prompt family, gate G-L1…G-L7, releases, store layout `data/lingual/`, coverage queries, system-level subjects; companion to `2-R43` |
 | `2-10-implementation-research-report.md` | consolidated research report: roadmap items, one section per `2-R<n>`, annexes |
 | `../2-research/2-R<n>-<slug>.md` | per-item report: research question, elaboration, background, fan-out findings, try-outs and evaluation, observations, suggestions, conclusion, sources |
 | `../2-research/data/` | raw probes and provider output |

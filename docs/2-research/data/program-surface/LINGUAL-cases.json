@@ -1,0 +1,715 @@
+{
+ "meta": {
+  "schema": "LINGUAL-cases-v1",
+  "round": "2-R43",
+  "generated": "2026-12-25",
+  "purpose": "Test set for the lingual vendoring: does the vendored text carry the intent -> (program, option, value, system knob) resolution. Three layers: the two existing standard sets (by reference), 21 widely-known canonical CLI interactions across families, 23 diverse/unusual ones including the system level.",
+  "resolution_rule": "expected = what a correct vendored record must make reachable: program (card), option form(s) (options[].forms), value/operand with its kind (options[].value or positionals), and the system knob when the intent addresses configuration rather than invocation.",
+  "hosts": "macos-27.3, ubuntu-26.04, both. dps = the option form is verified present on the macOS card (snapshot macos-27.3-arm64-2026-12-23); Linux forms verified on ubuntu-26.04 where the card exists",
+  "authored": "docs/2-research/data/program-surface/LINGUAL-cases.json (this file); loader probes/lingual/cases.py"
+ },
+ "standard": {
+  "eval_150": {
+   "file": "docs/2-research/data/program-surface/EVAL-set-150.jsonl",
+   "n": 150,
+   "note": "kind man/help/sub documents across 9 families; extraction scoring (recall all/long, invented names) is the 2-R26 contract; for the lingual study the same 150 documents are the source-text side of the description gate"
+  },
+  "runtime_71": {
+   "file": "docs/2-research/data/program-surface/RUNTIME-set.jsonl",
+   "n": 71,
+   "by_cat": {
+    "simple": 7,
+    "option": 26,
+    "value": 13,
+    "hostsplit": 13,
+    "refuse": 4,
+    "history": 8
+   },
+   "by_host": {
+    "macos-27.3": 28,
+    "ubuntu-26.04": 25,
+    "alpine-3.24": 18
+   },
+   "gold_status": {
+    "ok": 54,
+    "unavailable": 13,
+    "refuse": 4
+   },
+   "note": "the intent -> slot set the retail 2B is scored on (2-R35); it is the acceptance set for 'does the lingual layer help the slot fill'. Reused unchanged, not re-authored."
+  }
+ },
+ "cases": [
+  {
+   "id": "K01",
+   "group": "known",
+   "intent": "show me every file in this directory, including the hidden ones, with the details",
+   "host": "both",
+   "expected": {
+    "program": "ls",
+    "option_forms": [
+     "-l",
+     "-a"
+    ],
+    "value": null
+   },
+   "system_knob": null,
+   "note": "two options combine; order free"
+  },
+  {
+   "id": "K02",
+   "group": "known",
+   "intent": "copy this whole folder and everything under it",
+   "host": "both",
+   "expected": {
+    "program": "cp",
+    "option_forms": [
+     "-R"
+    ],
+    "value": null
+   },
+   "system_knob": null,
+   "note": "macOS cp has -R (also -r); GNU prefers -r/-R"
+  },
+  {
+   "id": "K03",
+   "group": "known",
+   "intent": "make this script runnable by its owner",
+   "host": "both",
+   "expected": {
+    "program": "chmod",
+    "option_forms": [],
+    "value": "u+x",
+    "value_kind": "mode"
+   },
+   "system_knob": null,
+   "note": "no option: the mode is the operand (chmod card lists -R and -h only)"
+  },
+  {
+   "id": "K04",
+   "group": "known",
+   "intent": "search every file under this directory for the word timeout",
+   "host": "both",
+   "expected": {
+    "program": "grep",
+    "option_forms": [
+     "-r"
+    ],
+    "value": "timeout",
+    "value_kind": "pattern"
+   },
+   "system_knob": null
+  },
+  {
+   "id": "K05",
+   "group": "known",
+   "intent": "download that URL and keep the file under its own name",
+   "host": "macos-27.3",
+   "expected": {
+    "program": "curl",
+    "option_forms": [
+     "-O"
+    ],
+    "value": "https://\u2026",
+    "value_kind": "url"
+   },
+   "system_knob": null,
+   "note": "ubuntu-26.04 snapshot has no curl card (family gap, 2-R41); gentoo has curl with -O"
+  },
+  {
+   "id": "K06",
+   "group": "known",
+   "intent": "unpack this .tar.gz into the current directory",
+   "host": "both",
+   "expected": {
+    "program": "tar",
+    "option_forms": [
+     "-x",
+     "-z",
+     "-f"
+    ],
+    "value": "archive.tar.gz",
+    "value_kind": "file"
+   },
+   "system_knob": null
+  },
+  {
+   "id": "K07",
+   "group": "known",
+   "intent": "log in to that server with my ed25519 key and run uptime there",
+   "host": "macos-27.3",
+   "expected": {
+    "program": "ssh",
+    "option_forms": [
+     "-i"
+    ],
+    "value": "~/.ssh/id_ed25519",
+    "value_kind": "file"
+   },
+   "system_knob": "~/.ssh/config"
+  },
+  {
+   "id": "K08",
+   "group": "known",
+   "intent": "which process is listening on port 8080",
+   "host": "macos-27.3",
+   "expected": {
+    "program": "lsof",
+    "option_forms": [
+     "-i"
+    ],
+    "value": "8080",
+    "value_kind": "port"
+   },
+   "system_knob": null,
+   "note": "Linux: ss -ltnp (different card, hostsplit)"
+  },
+  {
+   "id": "K09",
+   "group": "known",
+   "intent": "how much space is this directory using, in human units",
+   "host": "both",
+   "expected": {
+    "program": "du",
+    "option_forms": [
+     "-s",
+     "-h"
+    ],
+    "value": ".",
+    "value_kind": "path"
+   },
+   "system_knob": null
+  },
+  {
+   "id": "K10",
+   "group": "known",
+   "intent": "show the last lines of the log and keep following it",
+   "host": "both",
+   "expected": {
+    "program": "tail",
+    "option_forms": [
+     "-f"
+    ],
+    "value": "app.log",
+    "value_kind": "file"
+   },
+   "system_knob": null
+  },
+  {
+   "id": "K11",
+   "group": "known",
+   "intent": "sort these numbers from largest to smallest",
+   "host": "both",
+   "expected": {
+    "program": "sort",
+    "option_forms": [
+     "-n",
+     "-r"
+    ],
+    "value": null
+   },
+   "system_knob": null
+  },
+  {
+   "id": "K12",
+   "group": "known",
+   "intent": "how many lines are in this file",
+   "host": "both",
+   "expected": {
+    "program": "wc",
+    "option_forms": [
+     "-l"
+    ],
+    "value": "notes.txt",
+    "value_kind": "file"
+   },
+   "system_knob": null
+  },
+  {
+   "id": "K13",
+   "group": "known",
+   "intent": "how much free space is on the disk",
+   "host": "both",
+   "expected": {
+    "program": "df",
+    "option_forms": [
+     "-h"
+    ],
+    "value": null
+   },
+   "system_knob": null
+  },
+  {
+   "id": "K14",
+   "group": "known",
+   "intent": "show all running processes",
+   "host": "macos-27.3",
+   "expected": {
+    "program": "ps",
+    "option_forms": [
+     "-e",
+     "-f"
+    ],
+    "value": null
+   },
+   "system_knob": null,
+   "note": "macOS card has -e and -f; BSD 'aux' has no dash and is a different resolution"
+  },
+  {
+   "id": "K15",
+   "group": "known",
+   "intent": "force-kill the process with pid 4321",
+   "host": "both",
+   "expected": {
+    "program": "kill",
+    "option_forms": [],
+    "value": "-9",
+    "value_kind": "signal"
+   },
+   "system_knob": null,
+   "note": "the signal is an operand on both cards (kill -s is the portable form)"
+  },
+  {
+   "id": "K16",
+   "group": "known",
+   "intent": "replace every occurrence of 'foo' with 'bar' in place in this file",
+   "host": "macos-27.3",
+   "expected": {
+    "program": "sed",
+    "option_forms": [
+     "-i"
+    ],
+    "value": "s/foo/bar/g",
+    "value_kind": "command"
+   },
+   "system_knob": null,
+   "note": "hostsplit: macOS sed -i takes an extension operand; GNU sed -i exists in the GNU manual but the GNU sed card (ubuntu/debian/gentoo/fedora) does not list -n/-e/-f/-i \u2014 an extraction defect recorded in 2-R43 \u00a74, not a case error"
+  },
+  {
+   "id": "K17",
+   "group": "known",
+   "intent": "make a tar.gz of this project folder",
+   "host": "both",
+   "expected": {
+    "program": "tar",
+    "option_forms": [
+     "-c",
+     "-z",
+     "-f"
+    ],
+    "value": "project.tar.gz",
+    "value_kind": "file"
+   },
+   "system_knob": null
+  },
+  {
+   "id": "K18",
+   "group": "known",
+   "intent": "show only the lines that do not match the pattern",
+   "host": "both",
+   "expected": {
+    "program": "grep",
+    "option_forms": [
+     "-v"
+    ],
+    "value": null
+   },
+   "system_knob": null
+  },
+  {
+   "id": "K19",
+   "group": "known",
+   "intent": "find files in this tree named like *.log that are older than seven days",
+   "host": "both",
+   "expected": {
+    "program": "find",
+    "option_forms": [],
+    "value": "-name \"*.log\" -mtime +7",
+    "value_kind": "expression"
+   },
+   "system_knob": null,
+   "note": "find options list is the tool's own flags (-s -f -x -d -P -E); -name/-mtime are expression primaries in the operand, so the card cannot carry them today \u2014 a subcommand/expression vocabulary gap"
+  },
+  {
+   "id": "K20",
+   "group": "known",
+   "intent": "show me my user name",
+   "host": "both",
+   "expected": {
+    "program": "whoami",
+    "option_forms": [],
+    "value": null
+   },
+   "system_knob": null
+  },
+  {
+   "id": "K21",
+   "group": "known",
+   "intent": "set the computer's host name to buildbox",
+   "host": "macos-27.3",
+   "expected": {
+    "program": "scutil",
+    "option_forms": [
+     "--set"
+    ],
+    "value": "ComputerName buildbox",
+    "value_kind": "key value"
+   },
+   "system_knob": "scutil ComputerName",
+   "note": "Linux: hostnamectl set-hostname buildbox (hostsplit)"
+  },
+  {
+   "id": "D01",
+   "group": "diverse",
+   "intent": "show the lines that are only in one of these two sorted files, not the shared ones",
+   "host": "ubuntu-26.04",
+   "expected": {
+    "program": "comm",
+    "option_forms": [
+     "-3"
+    ],
+    "value": "file1 file2",
+    "value_kind": "files"
+   },
+   "system_knob": null,
+   "note": "macOS comm card also has -3"
+  },
+  {
+   "id": "D02",
+   "group": "diverse",
+   "intent": "join two files on their first colon-separated column",
+   "host": "ubuntu-26.04",
+   "expected": {
+    "program": "join",
+    "option_forms": [
+     "-t",
+     "-1",
+     "-2"
+    ],
+    "value": ":",
+    "value_kind": "delimiter"
+   },
+   "system_knob": null
+  },
+  {
+   "id": "D03",
+   "group": "diverse",
+   "intent": "show the first 16 bytes of this file as hex, no addresses",
+   "host": "ubuntu-26.04",
+   "expected": {
+    "program": "od",
+    "option_forms": [
+     "-A",
+     "-t",
+     "-N"
+    ],
+    "value": "x1",
+    "value_kind": "format"
+   },
+   "system_knob": null,
+   "note": "alpine od has only -a -c: a floor case where the doc cannot carry the answer"
+  },
+  {
+   "id": "D04",
+   "group": "diverse",
+   "intent": "print only the user names from the password file",
+   "host": "ubuntu-26.04",
+   "expected": {
+    "program": "cut",
+    "option_forms": [
+     "-d",
+     "-f"
+    ],
+    "value": ": 1",
+    "value_kind": "delimiter field"
+   },
+   "system_knob": "/etc/passwd",
+   "note": "tests a delimiter operand and a system file at once; replaces a test -f case (no card on ubuntu or macOS)"
+  },
+  {
+   "id": "D05",
+   "group": "diverse",
+   "intent": "raise the open-file limit for this kernel without rebooting",
+   "host": "macos-27.3",
+   "expected": {
+    "program": "sysctl",
+    "option_forms": [],
+    "value": "kern.maxfiles=4096",
+    "value_kind": "mib=value"
+   },
+   "system_knob": "kern.maxfiles",
+   "note": "macOS sysctl sets with name=value and no -w (usage line); Linux is sysctl -w kern.maxfiles=4096 \u2014 hostsplit on the same intent"
+  },
+  {
+   "id": "D06",
+   "group": "diverse",
+   "intent": "print the current value of a kernel setting",
+   "host": "macos-27.3",
+   "expected": {
+    "program": "sysctl",
+    "option_forms": [],
+    "value": "kern.maxfiles",
+    "value_kind": "mib"
+   },
+   "system_knob": "kern.maxfiles"
+  },
+  {
+   "id": "D07",
+   "group": "diverse",
+   "intent": "turn off the dock's auto-hiding permanently",
+   "host": "macos-27.3",
+   "expected": {
+    "program": "defaults",
+    "option_forms": [],
+    "value": "write com.apple.dock autohide -bool true",
+    "value_kind": "subcommand + domain + key"
+   },
+   "system_knob": "com.apple.dock",
+   "note": "defaults has 4 options on the card; write/read are subcommands \u2014 the card cannot express this today (no subcommand field)"
+  },
+  {
+   "id": "D08",
+   "group": "diverse",
+   "intent": "read the saved preference for showing hidden files in Finder",
+   "host": "macos-27.3",
+   "expected": {
+    "program": "defaults",
+    "option_forms": [],
+    "value": "read com.apple.finder AppleShowAllFiles",
+    "value_kind": "subcommand + domain + key"
+   },
+   "system_knob": "com.apple.finder"
+  },
+  {
+   "id": "D09",
+   "group": "diverse",
+   "intent": "show the properties of the logged-in user's launchd domain",
+   "host": "macos-27.3",
+   "expected": {
+    "program": "launchctl",
+    "option_forms": [],
+    "value": "print gui/501",
+    "value_kind": "subcommand + target"
+   },
+   "system_knob": "~/Library/LaunchAgents/*.plist",
+   "note": "launchctl card lists the legacy flags (-l -s -x -w) and no subcommands"
+  },
+  {
+   "id": "D10",
+   "group": "diverse",
+   "intent": "load a launch agent plist and mark it enabled",
+   "host": "macos-27.3",
+   "expected": {
+    "program": "launchctl",
+    "option_forms": [
+     "-w"
+    ],
+    "value": "load ~/Library/LaunchAgents/com.example.job.plist",
+    "value_kind": "subcommand + path"
+   },
+   "system_knob": "/Library/LaunchDaemons/*.plist"
+  },
+  {
+   "id": "D11",
+   "group": "diverse",
+   "intent": "safely edit the sudoers policy and have it syntax-checked",
+   "host": "macos-27.3",
+   "expected": {
+    "program": "visudo",
+    "option_forms": [],
+    "value": null
+   },
+   "system_knob": "/etc/sudoers"
+  },
+  {
+   "id": "D12",
+   "group": "diverse",
+   "intent": "add /opt/homebrew/bin to the login path by dropping a file in the system paths directory",
+   "host": "macos-27.3",
+   "expected": {
+    "program": "path_helper",
+    "option_forms": [],
+    "value": "/etc/paths.d/<name>",
+    "value_kind": "path"
+   },
+   "system_knob": "/etc/paths.d",
+   "note": "path_helper(8) names /etc/paths.d in its text but has no FILES section; 0 cards document it (2-R41)"
+  },
+  {
+   "id": "D13",
+   "group": "diverse",
+   "intent": "run a command once for each line of a file, with the line substituted at a placeholder",
+   "host": "both",
+   "expected": {
+    "program": "xargs",
+    "option_forms": [
+     "-I"
+    ],
+    "value": "{}",
+    "value_kind": "replace-string"
+   },
+   "system_knob": null
+  },
+  {
+   "id": "D14",
+   "group": "diverse",
+   "intent": "byte-copy this disk image to a file in 1 MiB blocks",
+   "host": "both",
+   "expected": {
+    "program": "dd",
+    "option_forms": [],
+    "value": "if=\u2026 of=\u2026 bs=1m",
+    "value_kind": "operand assignments"
+   },
+   "system_knob": null,
+   "note": "dd card has only --help/--version: if=/of=/bs= are operands; a description must carry them"
+  },
+  {
+   "id": "D15",
+   "group": "diverse",
+   "intent": "printf with a tab and a newline between two values",
+   "host": "both",
+   "expected": {
+    "program": "printf",
+    "option_forms": [],
+    "value": "%s\\t%s\\n",
+    "value_kind": "format string"
+   },
+   "system_knob": null,
+   "note": "printf card has 2 options; the answer is the operand and its escapes"
+  },
+  {
+   "id": "D16",
+   "group": "diverse",
+   "intent": "print the first colon-separated field of every line",
+   "host": "ubuntu-26.04",
+   "expected": {
+    "program": "awk",
+    "option_forms": [
+     "-F"
+    ],
+    "value": ":",
+    "value_kind": "field separator"
+   },
+   "system_knob": null
+  },
+  {
+   "id": "D17",
+   "group": "diverse",
+   "intent": "print the lines between the line saying BEGIN and the line saying END",
+   "host": "macos-27.3",
+   "expected": {
+    "program": "sed",
+    "option_forms": [
+     "-n"
+    ],
+    "value": "/BEGIN/,/END/p",
+    "value_kind": "command"
+   },
+   "system_knob": null,
+   "note": "macOS sed card has -n; the GNU sed card does not (see K16)"
+  },
+  {
+   "id": "D18",
+   "group": "diverse",
+   "intent": "print only the file size of this file in bytes",
+   "host": "macos-27.3",
+   "expected": {
+    "program": "stat",
+    "option_forms": [
+     "-f"
+    ],
+    "value": "%z",
+    "value_kind": "format"
+   },
+   "system_knob": null,
+   "note": "hostsplit: GNU stat -c %s"
+  },
+  {
+   "id": "D19",
+   "group": "diverse",
+   "intent": "check whether port 22 on that host answers, without sending a message",
+   "host": "macos-27.3",
+   "expected": {
+    "program": "nc",
+    "option_forms": [
+     "-z"
+    ],
+    "value": "22",
+    "value_kind": "port"
+   },
+   "system_knob": null,
+   "note": "ubuntu-26.04 has no nc card; nixos/gentoo do (nc -z present on nixos)"
+  },
+  {
+   "id": "D20",
+   "group": "diverse",
+   "intent": "list the sshd services that are enabled right now and show their unit file",
+   "host": "ubuntu-26.04",
+   "expected": {
+    "program": "systemctl",
+    "option_forms": [
+     "--all"
+    ],
+    "value": "list-units sshd",
+    "value_kind": "subcommand + pattern"
+   },
+   "system_knob": "/etc/systemd/system/*.service",
+   "note": "systemctl has 72 options on ubuntu and no subcommand field"
+  },
+  {
+   "id": "D21",
+   "group": "diverse",
+   "intent": "what is in the system configuration file /etc/hosts and which programs read it",
+   "host": "both",
+   "expected": {
+    "program": null,
+    "option_forms": [],
+    "value": "/etc/hosts",
+    "value_kind": "system file"
+   },
+   "system_knob": "/etc/hosts",
+   "note": "no program resolution: this is a system-level intent; the answer is the man5 page + the cards whose config_files[] carry the path"
+  },
+  {
+   "id": "D22",
+   "group": "diverse",
+   "intent": "set the kernel to allow IP forwarding on this Linux box persistently",
+   "host": "ubuntu-26.04",
+   "expected": {
+    "program": "sysctl",
+    "option_forms": [
+     "-w"
+    ],
+    "value": "net.ipv4.ip_forward=1",
+    "value_kind": "mib=value"
+   },
+   "system_knob": "net.ipv4.ip_forward",
+   "note": "persistent means /etc/sysctl.d \u2014 a second knob"
+  },
+  {
+   "id": "D23",
+   "group": "diverse",
+   "intent": "chain three turns: check disk space, find the three largest files in Downloads, then delete the oldest",
+   "host": "macos-27.3",
+   "expected": {
+    "program": null,
+    "option_forms": [],
+    "value": null,
+    "turns": [
+     "df -h",
+     "du -k ~/Downloads/* | sort -nr | head -3",
+     "rm -i <the oldest>"
+    ]
+   },
+   "system_knob": null,
+   "note": "multi-turn: tests that each turn's text resolves independently and that rm asks before deleting"
+  }
+ ],
+ "counts": {
+  "standard_eval": 150,
+  "standard_runtime": 71,
+  "known": 21,
+  "diverse": 23,
+  "total_authored": 44
+ }
+}

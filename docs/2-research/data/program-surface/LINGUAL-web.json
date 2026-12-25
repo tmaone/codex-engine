@@ -1,0 +1,476 @@
+{
+ "meta": {
+  "schema": "LINGUAL-web-v1",
+  "round": "2-R43",
+  "generated": "2026-12-25",
+  "method": "web_search_plus (auto/exa/brave) + web_extract_plus (parallel) over 5 areas; snippets and abstracts read, 6 pages extracted in full; no source is cited for a claim it does not state. strength: A = peer-reviewed with measured numbers, B = official documentation/standards, C = vendor engineering blog or secondary write-up, D = preprint with numbers not reproduced"
+ },
+ "areas": {
+  "A1_tool_descriptions": "tool/function/argument description guidance and evidence",
+  "A2_context_compression": "prompt compression and context budget evidence",
+  "A3_cli_documentation": "CLI documentation --help / usage / man conventions and quality studies",
+  "A4_attribution": "attribution / faithfulness metrics for the gate",
+  "A5_structured_output": "constrained decoding: the grammar-vs-text division"
+ },
+ "sources": [
+  {
+   "id": "W01",
+   "area": "A1",
+   "title": "Writing effective tools for agents \u2014 with agents",
+   "author": "Anthropic (engineering)",
+   "year": 2025,
+   "url": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+   "strength": "C",
+   "claim": "Describe a tool the way you would describe it to a new hire; make implicit context explicit (query formats, niche terminology, resource relationships); name parameters unambiguously (user_id not user); avoid ambiguity by describing and enforcing with strict data models; small refinements to tool descriptions can yield dramatic improvements (SWE-bench Verified SOTA after precise tool-description refinements); tool-definition token cost is real (58 tools ~55K tokens up front; definitions seen at 134K tokens); token efficiency is a design principle.",
+   "used_for": "description = what + when + how + constraints; parameter naming; cap on length"
+  },
+  {
+   "id": "W02",
+   "area": "A1",
+   "title": "Function calling \u2014 Defining functions",
+   "author": "OpenAI API docs",
+   "year": 2025,
+   "url": "https://developers.openai.com/api/docs/guides/function-calling",
+   "strength": "B",
+   "claim": "description = 'Details on when and how to use the function'; parameters are a JSON Schema; enumerated legal values are expressed as enum with a short description ('Units the temperature will be returned in'); strict mode enforces the schema.",
+   "used_for": "value kind/constraints belong in the description AND the schema; enum for closed sets"
+  },
+  {
+   "id": "W03",
+   "area": "A1",
+   "title": "Model Context Protocol specification 2025-06-18 \u2014 Server / Tools",
+   "author": "MCP",
+   "year": 2025,
+   "url": "https://modelcontextprotocol.io/specification/2025-06-18/server/tools",
+   "strength": "B",
+   "claim": "A tool has name, description (human-readable, used by the model to choose and call) and inputSchema (JSON Schema); annotations disclose destructive/open-world behaviour.",
+   "used_for": "the record shape our lingual index mirrors: name + description + typed parameters + safety annotation"
+  },
+  {
+   "id": "W04",
+   "area": "A1",
+   "title": "Tools (LangChain OSS docs)",
+   "author": "LangChain",
+   "year": 2025,
+   "url": "https://docs.langchain.com/oss/python/langchain/tools",
+   "strength": "B",
+   "claim": "The function docstring becomes the tool description; 'the docstring should be informative and concise'; type hints are required and define the input schema; Args: entries document parameters.",
+   "used_for": "conciseness as a stated requirement; per-argument descriptions"
+  },
+  {
+   "id": "W05",
+   "area": "A1",
+   "title": "What Do Language Models Need to Know About Their Tools?",
+   "author": "R. Singh (Lucio AI)",
+   "year": 2026,
+   "url": "https://www.alphaxiv.org/abs/2611.singh2026tooldocs",
+   "strength": "D",
+   "claim": "Ablating each piece of a tool schema on BFCL multi-turn tasks for four models: only removing the parameter descriptions costs every model; the loss is in argument construction, on a handful of parameters whose descriptions were the only place an allowed value, a format or an entity type was stated. Constraints written into the schema restore baseline with all parameter descriptions blank; written into the tool description they restore it for 2 of 4 models. Removing every statement of what a tool does collapses tool selection on all three benchmarks.",
+   "used_for": "aspect checklist: parameter descriptions must state allowed values, format, entity type; purpose text is non-negotiable for selection",
+   "note": "arXiv id is as alphaXiv prints it (2611.singh2026tooldocs); the numeric arXiv id was not independently resolved"
+  },
+  {
+   "id": "W06",
+   "area": "A1",
+   "title": "Model Context Protocol (MCP) Tool Descriptions Are Smelly!",
+   "author": "Hasan, Li, Rajbahadur, Adams, Hassan",
+   "year": 2026,
+   "url": "https://arxiv.org/abs/2602.14878",
+   "strength": "D",
+   "claim": "856 tools / 103 MCP servers: 97.1% of descriptions carry at least one smell, 56% fail to state their purpose. A six-component rubric derived from 15 sources (purpose, usage guidance, limitation, parameter explanation, completeness/correctness, examples \u2014 five component names recovered from the replication package). Augmenting all components: median +5.85 pp task success, +15.12% partial goal completion, but +67.46% execution steps and regression in 16.67% of cases; compact component variants often preserve reliability with less token overhead.",
+   "used_for": "the aspects checklist per kind; the warning that adding text is not free (steps +67%)"
+  },
+  {
+   "id": "W07",
+   "area": "A1",
+   "title": "Tool Preferences in Agentic LLMs are Unreliable",
+   "author": "Faghih, Wang, Cheng, Bharti, Sriramanan, Balasubramanian, Hosseini, Feizi (EMNLP 2025)",
+   "year": 2025,
+   "url": "https://arxiv.org/abs/2505.18135",
+   "strength": "A",
+   "claim": "Controlled edits to tool descriptions change a tool's usage share by >10x for GPT-4.1 and Qwen2.5-7B against alternatives; studied across 17 models. Description wording is a bias vector, so it also needs caps and a house style rather than per-card optimisation for selection.",
+   "used_for": "why descriptions are gated against a fixed template instead of tuned; caps"
+  },
+  {
+   "id": "W08",
+   "area": "A1",
+   "title": "The Berkeley Function Calling Leaderboard (BFCL): From Tool Use to Agentic Evaluation of LLMs",
+   "author": "Patil et al. (ICML 2025)",
+   "year": 2025,
+   "url": "https://proceedings.mlr.press/v267/patil25a.html",
+   "strength": "A",
+   "claim": "AST-based evaluation of function calls; a call is correct only if the function name matches exactly and every parameter value falls within its possible answers; serial and parallel calls, multi-language.",
+   "used_for": "our case design: expected resolution is (program, option, value) with exact value/format; the grammar fixes names, the description fixes values"
+  },
+  {
+   "id": "W09",
+   "area": "A1",
+   "title": "Tool Documentation Enables Zero-Shot Tool-Usage with Large Language Models",
+   "author": "Hsieh et al.",
+   "year": 2023,
+   "url": "https://arxiv.org/abs/2308.00675",
+   "strength": "D",
+   "claim": "Tool documentation (per-API description + usage) is sufficient for zero-shot tool use, on par with few-shot demonstrations; documentation is more valuable than demonstrations on a realistic API set.",
+   "used_for": "the vendored description is the primary asset, not examples alone"
+  },
+  {
+   "id": "W10",
+   "area": "A1",
+   "title": "Gorilla: Large Language Model Connected with Massive APIs (APIBench)",
+   "author": "Patil et al. (NeurIPS 2024)",
+   "year": 2024,
+   "url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/e4c61f578ff07830f5c37378dd3ecb0d-Abstract-Conference.html",
+   "strength": "A",
+   "claim": "Retrieval-aware training against retrieved API documentation lets a model adapt to documentation changes; retrieval of the right document substantially mitigates hallucinated API use.",
+   "used_for": "retrieval is over vendored text, so the index precision rule matters as much as the text"
+  },
+  {
+   "id": "W11",
+   "area": "A1",
+   "title": "ToolACE: Winning the Points of LLM Function Calling",
+   "author": "Liu et al. (ICLR 2025)",
+   "year": 2024,
+   "url": "https://arxiv.org/abs/2409.00920",
+   "strength": "A",
+   "claim": "A synthetic API pool of 26,507 APIs needs a dual-layer verification system (rule-based + model-based) to keep generated function descriptions accurate.",
+   "used_for": "any model-written description passes a rule gate (closed-world terms + support) before acceptance"
+  },
+  {
+   "id": "W12",
+   "area": "A1",
+   "title": "EASYTOOL: Enhancing LLM-based agents with concise tool instruction",
+   "author": "Wu et al. (NAACL 2025)",
+   "year": 2025,
+   "url": "https://aclanthology.org/2025.naacl-long.44.pdf",
+   "strength": "A",
+   "claim": "Raw tool documentation is 'diverse, redundant, or incomplete' and its token footprint dwarfs the summaries (restbench: 3,881 doc tokens vs 58 description tokens per tool; toolalpaca 7,661 vs 567); unifying documentation into a concise instruction improves tool use.",
+   "used_for": "the per-kind cap; concision with structure"
+  },
+  {
+   "id": "W13",
+   "area": "A1",
+   "title": "Not All Descriptions Help: Efficient Tool Selection via Concise Representations and Dynamic Experience (ToolDoc)",
+   "author": "Springer LNCS chapter (authors not verified)",
+   "year": 2026,
+   "url": "https://link.springer.com/chapter/10.1007/978-981-92-3403-5_9",
+   "strength": "D",
+   "claim": "Descriptions are usually verbose, inconsistent and noisy; the 'more detail is better' assumption is unvalidated and can backfire; a concise static layer plus a dynamic experience layer improves selection and execution on API-Bank, ToolBench, FuncQA.",
+   "used_for": "caps; static card text vs observed experience kept apart",
+   "note": "503 to curl; abstract read via search snippet"
+  },
+  {
+   "id": "W14",
+   "area": "A1",
+   "title": "Understanding Tool Selection for AI Agents in Multi-Server MCP Environments",
+   "author": "CNSM 2026",
+   "year": 2026,
+   "url": "https://doi.org/10.23919/cnsm71600.2026.11814833",
+   "strength": "D",
+   "claim": "Shapley ablation of tool-definition fields (name, description, schema) over 21 MCP servers / 167 tools: qualified names carry enough semantic signal for routing; descriptions become useful only for models above 7B parameters.",
+   "used_for": "the ultra tier (35B) is the right producer; small-model extraction stays on names/options"
+  },
+  {
+   "id": "W15",
+   "area": "A1",
+   "title": "What makes a good tool description \u2014 practitioner guidance (2025\u20132026)",
+   "author": "Anthropic (2025), GitHub MCP consolida\u00e7\u00e3o (2025) via secondary summaries",
+   "year": 2025,
+   "url": "https://www.anthropic.com/research/writing-tools-for-agents",
+   "strength": "C",
+   "claim": "Tool-set size itself degrades selection: GitHub cut its default MCP tool count to 52 tools / 30.3k tokens in Oct 2025 citing selection degradation; Anthropic reports 5 servers / 58 tools ~55K tokens and seen definitions at 134K tokens.",
+   "used_for": "a hard cap per description and per card, and the store's per-family budget",
+   "note": "secondary summary for the GitHub 52-tool figure; not read on the GitHub blog itself"
+  },
+  {
+   "id": "W16",
+   "area": "A2",
+   "title": "LLMLingua: Compressing Prompts for Accelerated Inference of Large Language Models",
+   "author": "Jiang, Wu, Lin, Yang, Qiu (EMNLP 2023)",
+   "year": 2023,
+   "url": "https://arxiv.org/abs/2310.05736",
+   "strength": "A",
+   "claim": "Coarse-to-fine, budget-controlled token-level prompt compression: up to 20x compression with little performance loss on GSM8K, BBH, ShareGPT, Arxiv-March23 (MSR blog: 2,366 -> 117 tokens).",
+   "used_for": "a compressed representation can carry the semantic content of a long document; but compression works by dropping low-information tokens, which is what our extractive description already does with spans"
+  },
+  {
+   "id": "W17",
+   "area": "A2",
+   "title": "Learning to Compress Prompts with Gist Tokens",
+   "author": "Mu, Li, Goodman (NeurIPS 2023)",
+   "year": 2023,
+   "url": "https://arxiv.org/abs/2304.08467",
+   "strength": "A",
+   "claim": "Prompt compression into cached gist tokens reaches up to 26x with minimal quality loss; requires training the model, so it is not available on our frozen GGUF stack.",
+   "used_for": "not adoptable here; recorded so the choice is explicit"
+  },
+  {
+   "id": "W18",
+   "area": "A2",
+   "title": "Lost in the Middle: How Language Models Use Long Contexts",
+   "author": "Liu, Lin, Hewitt, Paranjape, Bevilacqua, Petroni, Liang (TACL 2024)",
+   "year": 2024,
+   "url": "https://aclanthology.org/2024.tacl-1.9/",
+   "strength": "A",
+   "claim": "Accuracy follows a U-shaped curve in the position of the relevant passage: better at the beginning and end of the context, significantly worse in the middle; degrades as the input grows.",
+   "used_for": "short per-field text placed near the query; long descriptions are not harmless; the key facts must be early in the text"
+  },
+  {
+   "id": "W19",
+   "area": "A2",
+   "title": "Context Rot: How Increasing Input Tokens Impacts LLM Performance",
+   "author": "Hong, Troynikov (Chroma technical report)",
+   "year": 2025,
+   "url": "https://www.trychroma.com/research/context-rot",
+   "strength": "D",
+   "claim": "Across 18 models (GPT-4.1, Claude 4, Gemini 2.5, Qwen3) performance varies significantly with input length even on simple tasks; needle-in-haystack with semantic distractors and coherent haystacks degrades performance; advertised context length is not effective context length.",
+   "used_for": "a per-card text budget: adding words degrades retrieval precision; cap by kind"
+  },
+  {
+   "id": "W20",
+   "area": "A2",
+   "title": "Anthropic \u2014 context engineering / token-efficient tool responses",
+   "author": "Anthropic",
+   "year": 2025,
+   "url": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+   "strength": "C",
+   "claim": "Tool responses and definitions are optimised for token efficiency; pagination and truncation are designed, not incidental; redundant calls and invalid-parameter errors are the two metrics to watch.",
+   "used_for": "per-kind caps + the request that a distribution may drop fields (e.g. description_synth)"
+  },
+  {
+   "id": "W21",
+   "area": "A3",
+   "title": "GNU Coding Standards \u00a74.7 Standards for Command Line Interfaces; \u00a74.6 --help output",
+   "author": "GNU Project",
+   "year": 2024,
+   "url": "https://ftp.gwdg.de/pub/gnu/www/prep/standards/html_node/Command_002dLine-Interfaces.html",
+   "strength": "B",
+   "claim": "Programs should support --version and --help; --help prints brief documentation for how to invoke the program and exits; long-named options equivalent to short ones; the Gnits standard says help must be 'meaningful enough to go beyond a crude list of unexplained option letters' and 'concise, yet complete'.",
+   "used_for": "a usage line plus one line per option is the convention baseline; 'unexplained option letters' is exactly our placeholder problem",
+   "note": "gnu.org timed out from this host; mirror used, content identical to the GNU Coding Standards \u00a74.7"
+  },
+  {
+   "id": "W22",
+   "area": "A3",
+   "title": "POSIX.1-2017 \u00a712.2 Utility Conventions (XCU)",
+   "author": "IEEE / The Open Group",
+   "year": 2018,
+   "url": "https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap12.html",
+   "strength": "B",
+   "claim": "Standard SYNOPSIS notation: options, option-arguments, operands; [-] [ ] | ... conventions; 'utility_name [-a][-b][-c option_argument]' as the required synopsis form.",
+   "used_for": "usage/card usage syntax and the option-argument distinction"
+  },
+  {
+   "id": "W23",
+   "area": "A3",
+   "title": "man-pages(7) \u2014 conventions for writing Linux man pages",
+   "author": "Michael Kerrisk / man-pages project",
+   "year": 2025,
+   "url": "https://man7.org/linux/man-pages/man7/man-pages.7.html",
+   "strength": "B",
+   "claim": "Ordered sections: NAME, SYNOPSIS, CONFIGURATION, DESCRIPTION, OPTIONS, EXIT STATUS, RETURN VALUE, ERRORS, ENVIRONMENT, FILES, VERSIONS, ATTRIBUTES, CONFORMING TO, NOTES, BUGS, EXAMPLE, SEE ALSO; SYNOPSIS syntax uses bold for literal, italic for replaceable, [] optional, | choice; DESCRIPTION explains what the command does; OPTIONS 'describes each option'.",
+   "used_for": "the system-level section checklist; why env/config extraction from ENVIRONMENT/FILES is the right source"
+  },
+  {
+   "id": "W24",
+   "area": "A3",
+   "title": "Command Line Interface Guidelines (clig.dev)",
+   "author": "A. Terhorst-North et al. (community)",
+   "year": 2021,
+   "url": "https://clig.dev/",
+   "strength": "C",
+   "claim": "Discoverable CLIs have comprehensive help texts, lots of examples, suggest the next command, and suggest what to do on error; help should be displayed when asked; error messages should point at the fix.",
+   "used_for": "aspect checklists for usage/outcome/error class; examples as first-class records"
+  },
+  {
+   "id": "W25",
+   "area": "A3",
+   "title": "Evaluating usage and quality of technical software documentation: an empirical study",
+   "author": "Garousi, Garousi-Yusifo\u011flu et al. (EASE 2013)",
+   "year": 2013,
+   "url": "https://pureadmin.qub.ac.uk/ws/portalfiles/portal/180441023/EASE_2013_paper_Garousi_et_al_camera_ready_mar_18.pdf",
+   "strength": "A",
+   "claim": "Ten quality attributes surveyed; the most lacking in practice are up-to-date-ness, preciseness and use of examples; completeness, accuracy, consistency also below expectation.",
+   "used_for": "preciseness (named literals) and examples are the two attributes the gate must measure"
+  },
+  {
+   "id": "W26",
+   "area": "A3",
+   "title": "Why Johnny the Developer Can't Work with Public Key Certificates (OpenSSL CLI usability experiment)",
+   "author": "Ukrop, Maty\u00e1\u0161 (RSA 2018)",
+   "year": 2018,
+   "url": "https://crocs.fi.muni.cz/_media/publications/pdf/2018-rsa-ukrop.pdf",
+   "strength": "A",
+   "claim": "87 developers/admins on two certificate tasks: OpenSSL CLI usability judged insufficient; documentation/help was a dominant theme; prior experience and the resources consulted correlated with outcomes.",
+   "used_for": "CLI text quality is measured by task success, not reading pleasure; ties the lingual gate to the runtime slot-fill eval"
+  },
+  {
+   "id": "W27",
+   "area": "A3",
+   "title": "Accessibility of Command Line Interfaces",
+   "author": "CHI 2021 paper (authors not verified)",
+   "year": 2021,
+   "url": "https://dl.acm.org/doi/fullHtml/10.1145/3411764.3445544",
+   "strength": "A",
+   "claim": "CLI text is unstructured; screen-reader users cannot navigate it; unclear, non-actionable error messages cost hours (one participant: 6 h on a 30 min task). Error text clarity and actionable wording matter.",
+   "used_for": "error-class description must say what happened and what to do",
+   "note": "403 to curl; snippets read via search and dl.acm fullHtml snippet"
+  },
+  {
+   "id": "W28",
+   "area": "A3",
+   "title": "tldr-pages (community simplified man pages) and explainshell",
+   "author": "tldr-pages contributors; explainshell",
+   "year": 2025,
+   "url": "https://github.com/tldr-pages/tldr",
+   "strength": "C",
+   "claim": "A widely-used alternative documentation form: one-line description per example, 5\u20138 examples per command, no prose; adopted because man pages are long and option-dense.",
+   "used_for": "examples as separate, capped records (one line + command), not prose",
+   "note": "project README, not a study; used as evidence of the practice, not of an effect"
+  },
+  {
+   "id": "W29",
+   "area": "A4",
+   "title": "Measuring Attribution in Natural Language Generation Models (AIS)",
+   "author": "Rashkin et al. (Computational Linguistics 49(4); arXiv 2021)",
+   "year": 2023,
+   "url": "https://arxiv.org/abs/2112.12870",
+   "strength": "A",
+   "claim": "Attributable to Identified Sources: an output is attributable if a generic listener would agree it is fully supported by the given source; the strictest reading requires every piece of information to be supported.",
+   "used_for": "the semantics our gate approximates; AIS itself needs human judges (or a model judge)"
+  },
+  {
+   "id": "W30",
+   "area": "A4",
+   "title": "FActScore: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation",
+   "author": "Min et al. (EMNLP 2023)",
+   "year": 2023,
+   "url": "https://arxiv.org/abs/2305.14251",
+   "strength": "A",
+   "claim": "Break a generation into atomic facts and compute the percentage supported by a knowledge source; binary whole-text judgments are inadequate; automation via a strong model is expensive but scales.",
+   "used_for": "atomic-claim view of a description sentence; our per-sentence support is the atomic unit"
+  },
+  {
+   "id": "W31",
+   "area": "A4",
+   "title": "SummaC: Re-Visiting NLI-based Models for Inconsistency Detection in Summarization",
+   "author": "Laban et al. (TACL 2022)",
+   "year": 2022,
+   "url": "https://aclanthology.org/2022.tacl-1.4/",
+   "strength": "A",
+   "claim": "Sentence-level NLI scoring between summary sentences and source paragraphs, aggregated as a matrix (SummaC-Conv/ZS); no QA generation or training required for the zero-shot variant.",
+   "used_for": "the cheapest external sentence-support checker if a lexical gate is not enough"
+  },
+  {
+   "id": "W32",
+   "area": "A4",
+   "title": "AlignScore: Evaluating Factual Consistency with a Unified Alignment Function",
+   "author": "Zha et al. (ACL 2023)",
+   "year": 2023,
+   "url": "https://aclanthology.org/2023.acl-long.565/",
+   "strength": "A",
+   "claim": "A single trained alignment model scores claim\u2013evidence pairs, unifying NLI, QA and paraphrasing signals; usable as a drop-in sentence-level scorer.",
+   "used_for": "a trained alternative to NLI; heavier than SummaC-ZS and needs a model download"
+  },
+  {
+   "id": "W33",
+   "area": "A4",
+   "title": "QAFactEval: Improved QA-Based Factual Consistency Evaluation for Summarization",
+   "author": "Fabbri et al. (NAACL 2022)",
+   "year": 2022,
+   "url": "https://aclanthology.org/2022.naacl-main.187/",
+   "strength": "A",
+   "claim": "Question generation + question answering over the source gives a graded consistency score; the strongest of the classic metrics, at the highest cost (a QG and a QA model).",
+   "used_for": "rejected for the inline gate: too heavy for 9,503 cards per release"
+  },
+  {
+   "id": "W34",
+   "area": "A5",
+   "title": "Let Me Speak Freely? A Study on the Impact of Format Restrictions on LLM Performance",
+   "author": "Tam et al. (EMNLP 2024 Industry)",
+   "year": 2024,
+   "url": "https://aclanthology.org/2024.emnlp-industry.91/",
+   "strength": "A",
+   "claim": "Constraining outputs to JSON/XML structures significantly reduces reasoning performance, and stricter constraints degrade it more.",
+   "used_for": "grammar on structure only; the content of a description is generated as free text then validated, not forced through a field-by-field grammar"
+  },
+  {
+   "id": "W35",
+   "area": "A5",
+   "title": "XGrammar: Flexible and Efficient Structured Generation Engine for LLMs",
+   "author": "Dong et al. (MLSys 2025)",
+   "year": 2024,
+   "url": "https://arxiv.org/abs/2411.15100",
+   "strength": "A",
+   "claim": "Context-free-grammar constrained decoding with pre-computed token masks; consistently lower per-token mask latency than llguidance/Outlines/llama.cpp baselines in the paper's comparison.",
+   "used_for": "structure guaranteed by grammar: ids, enum names, option forms, booleans"
+  },
+  {
+   "id": "W36",
+   "area": "A5",
+   "title": "llguidance \u2014 super-fast structured outputs",
+   "author": "Guidance AI",
+   "year": 2025,
+   "url": "https://github.com/guidance-ai/llguidance",
+   "strength": "C",
+   "claim": "Token masks computed on the fly with essentially no startup cost; used by OpenAI for JSON Schema structured outputs (since May 2025, guidance-ai blog); llguidance lower per-token latency than unconstrained in JSONSchemaBench (2501.10868).",
+   "used_for": "the grammar engine named in 2-R33; grammar can carry JSON schema + enum + regex"
+  },
+  {
+   "id": "W37",
+   "area": "A5",
+   "title": "Generating Structured Outputs from Language Models: Benchmark and Studies (JSONSchemaBench)",
+   "author": "Geng et al.",
+   "year": 2025,
+   "url": "https://arxiv.org/abs/2501.10868",
+   "strength": "D",
+   "claim": "10k JSON schemas; six constrained decoding frameworks evaluated for coverage and overhead; Guidance/llguidance achieves lower per-token latency than unconstrained generation; llama.cpp GBNF shares the grammar language with XGrammar.",
+   "used_for": "engine choice; the GBNF validator role in the current produce (2-R26)"
+  },
+  {
+   "id": "W38",
+   "area": "A5",
+   "title": "Guidance: a guidance language for controlling LLMs; Outlines (Willard & Louf 2023)",
+   "author": "Beurer-Kellner et al.; Willard & Louf",
+   "year": 2023,
+   "url": "https://arxiv.org/abs/2307.09702",
+   "strength": "A",
+   "claim": "Interleaved generation and validation; finite-state-machine indexing of token masks for regex/JSON-grammar-constrained sampling.",
+   "used_for": "the pattern 'generate text, validate with a rule, regenerate' as the fallback where grammar cannot express a constraint"
+  },
+  {
+   "id": "W39",
+   "area": "A5",
+   "title": "Grammar-Constrained Generation: the output reliability technique most teams skip (secondary)",
+   "author": "TianPan.co blog",
+   "year": 2026,
+   "url": "https://tianpan.co/blog/2026/04/16/grammar-constrained-generation-output-reliability",
+   "strength": "C",
+   "claim": "Constrained decoding guarantees schema-valid output at the token level and removes the validate-retry loop, but it guarantees syntax, not truth; semantic checks stay outside.",
+   "used_for": "the division: grammar = shape, support gate = truth"
+  }
+ ],
+ "synthesis": {
+  "length": [
+   "No paper gives a numeric word floor for a tool or argument description. Guidance says: state purpose and when to use it (W01, W02), state constraints/values/format (W05), keep it concise (W04, W12), examples help (W06, W28).",
+   "Evidence that length has a cost: description length competes for a fixed context (W01: 58 tools ~55K tokens; W15: GitHub cut to 52 tools), accuracy degrades with context length and with middle position (W18, W19), and augmenting every component raised execution steps by 67% (W06). Evidence that length has a value: parameter descriptions carry the only statement of allowed values/formats (W05); removal of purpose text collapses selection (W05); doc-only prompts match few-shot (W09).",
+   "Therefore: floors are per-kind and set at the shortest text that can carry the required aspects (derived from the aspects list, not from a paper); caps are set where the evidence shows cost (per-field hard cap, corpus-level budget). Numbers below are our convention, marked 'convention' where no paper supplies one."
+  ],
+  "aspects": [
+   "Purpose/what it does + when to use it (W01, W02, W05) \u2014 selection.",
+   "Parameter semantics: allowed values, format, entity type, units (W05, W02, W08) \u2014 argument construction; the single removal that cost every model.",
+   "Effects / limitations / safety (W03 annotations, W06 limitation component) \u2014 what it changes, what it cannot do.",
+   "Default and interaction (our card data, W08: values must fall within possible answers) \u2014 convention, no external study.",
+   "Examples (W06 examples component, W24, W25, W28) \u2014 the quality attribute practitioners rate most lacking (W25)."
+  ],
+  "gate": [
+   "AIS (W29) is the semantics; FActScore (W30) makes it sentence-atomic; SummaC (W31) / AlignScore (W32) score a claim against the source sentence-by-sentence; QAFactEval (W33) is the most accurate and the heaviest.",
+   "Pick SummaC-ZS-style sentence entailment as the external check when a model is affordable; keep the measured lexical sentence support (2-R30 \u00a72.3, 0.844 vs 0.609 in 2-R42) as the inline gate because it costs nothing and already separated the ultra tier from the 2B.",
+   "Add the closed-world term check (2-R26 \u00a75(a2): zero invented option names after the gate) as the 'invented-term' half of the gate; it is what catches the 9 invented names the ultra tier produced on 2 cards (2-R42)."
+  ],
+  "grammar_vs_text": [
+   "Grammar guarantees shape: record ids, enum/kind, booleans, option forms, JSON keys (W35, W36, W37). It cannot enforce truth or a length band (2-R30: grammar cap ignored above 2,000 chars in llama.cpp 1.2.0 \u2014 a validator rule, not a grammar rule).",
+   "Strict format constraints cost reasoning (W34); so the synthesised prose stays free text and is validated after generation (support gate, length band, literal check), while the machine-read fields stay grammar-bound.",
+   "Open question for the produce: one description per option and per card, or a single long card description? Evidence favours short, anchored, per-field text: per-field is what the grader compares (W08), and long text is where the middle is lost (W18)."
+  ]
+ }
+}

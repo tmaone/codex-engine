@@ -1,0 +1,6096 @@
+{
+ "meta": {
+  "generated": "2026-12-25T14:13:46",
+  "script": "probes/lingual/system_index.py",
+  "schema": "LINGUAL-system-v1",
+  "round": "2-R43"
+ },
+ "families": {
+  "arch-arm64-2026-12-23": {
+   "short": "arch",
+   "man_sections": {
+    "man1": 885,
+    "man4": 40,
+    "man5": 364,
+    "man7": 408,
+    "man8": 716
+   },
+   "info_files": 107,
+   "doc_files": 567
+  },
+  "debian-13-arm64-2026-12-23": {
+   "short": "debian",
+   "man_sections": {
+    "man1": 511,
+    "man4": 29,
+    "man5": 261,
+    "man7": 322,
+    "man8": 402
+   },
+   "info_files": 17,
+   "doc_files": 1461
+  },
+  "fedora-45-arm64-2026-12-23": {
+   "short": "fedora",
+   "man_sections": {
+    "man1": 487,
+    "man4": 42,
+    "man5": 344,
+    "man7": 195,
+    "man8": 590
+   },
+   "info_files": 37,
+   "doc_files": 793
+  },
+  "gentoo-arm64-2026-12-23": {
+   "short": "gentoo",
+   "man_sections": {
+    "man1": 879,
+    "man4": 40,
+    "man5": 248,
+    "man7": 354,
+    "man8": 376
+   },
+   "info_files": 105,
+   "doc_files": 2462
+  },
+  "macos-27.3-arm64-2026-12-23": {
+   "short": "macos",
+   "man_sections": {
+    "man1": 1180,
+    "man4": 49,
+    "man5": 197,
+    "man7": 46,
+    "man8": 853
+   },
+   "info_files": 0,
+   "doc_files": 286
+  },
+  "nixos-system-26.11-arm64-2026-12-23": {
+   "short": "nixos",
+   "man_sections": {
+    "man1": 1037,
+    "man4": 41,
+    "man5": 334,
+    "man7": 206,
+    "man8": 717
+   },
+   "info_files": 11,
+   "doc_files": 19
+  },
+  "opensuse-tumbleweed-arm64-2026-12-23": {
+   "short": "opensuse",
+   "man_sections": {
+    "man1": 341,
+    "man4": 39,
+    "man5": 262,
+    "man7": 322,
+    "man8": 190
+   },
+   "info_files": 22,
+   "doc_files": 312
+  },
+  "ubuntu-26.04-arm64-2026-12-23": {
+   "short": "ubuntu",
+   "man_sections": {
+    "man1": 493,
+    "man4": 29,
+    "man5": 248,
+    "man7": 165,
+    "man8": 236
+   },
+   "info_files": 18,
+   "doc_files": 902
+  }
+ },
+ "macos_man5": [
+  {
+   "page": "launchd.plist(5)",
+   "file": "os/man/man5/launchd.plist.5",
+   "name_desc": "System wide and per-user daemon/agent configuration files",
+   "sections": [],
+   "has_files": false,
+   "has_environment": false,
+   "has_examples": false,
+   "words": 5624
+  },
+  {
+   "page": "ssh_config(5)",
+   "file": "os/man/man5/ssh_config.5",
+   "name_desc": "OpenSSH client configuration file",
+   "sections": [],
+   "has_files": false,
+   "has_environment": false,
+   "has_examples": false,
+   "words": 11761
+  },
+  {
+   "page": "sshd_config(5)",
+   "file": "os/man/man5/sshd_config.5",
+   "name_desc": "OpenSSH daemon configuration file",
+   "sections": [],
+   "has_files": false,
+   "has_environment": false,
+   "has_examples": false,
+   "words": 10720
+  },
+  {
+   "page": "sudoers(5)",
+   "file": "os/man/man5/sudoers.5",
+   "name_desc": "default sudo security policy plugin",
+   "sections": [
+    "NAME",
+    "DESCRIPTION",
+    "SUDOERS FILE FORMAT",
+    "SUDOERS OPTIONS",
+    "GROUP PROVIDER PLUGINS",
+    "EVENT LOGGING",
+    "FILES",
+    "EXAMPLES",
+    "SECURITY NOTES",
+    "DEBUGGING",
+    "SEE ALSO",
+    "AUTHORS",
+    "CAVEATS",
+    "BUGS",
+    "SUPPORT",
+    "DISCLAIMER"
+   ],
+   "has_files": true,
+   "has_environment": false,
+   "has_examples": true,
+   "words": 30034
+  },
+  {
+   "page": "hosts(5)",
+   "file": "os/man/man5/hosts.5",
+   "name_desc": "host name data base",
+   "sections": [],
+   "has_files": false,
+   "has_environment": false,
+   "has_examples": false,
+   "words": 555
+  },
+  {
+   "page": "fstab(5)",
+   "file": "os/man/man5/fstab.5",
+   "name_desc": "static information about the filesystems",
+   "sections": [],
+   "has_files": false,
+   "has_environment": false,
+   "has_examples": false,
+   "words": 1181
+  },
+  {
+   "page": "sysctl.conf(5)",
+   "file": "os/man/man5/sysctl.conf.5",
+   "name_desc": "kernel state defaults",
+   "sections": [],
+   "has_files": false,
+   "has_environment": false,
+   "has_examples": false,
+   "words": 398
+  },
+  {
+   "page": "passwd(5)",
+   "file": "os/man/man5/passwd.5",
+   "name_desc": "format of the password file",
+   "sections": [],
+   "has_files": false,
+   "has_environment": false,
+   "has_examples": false,
+   "words": 994
+  },
+  {
+   "page": "master.passwd(5)",
+   "file": "os/man/man5/master.passwd.5",
+   "name_desc": null,
+   "sections": [],
+   "has_files": false,
+   "has_environment": false,
+   "has_examples": false,
+   "words": 2
+  },
+  {
+   "page": "group(5)",
+   "file": "os/man/man5/group.5",
+   "name_desc": "format of the group permissions file",
+   "sections": [],
+   "has_files": false,
+   "has_environment": false,
+   "has_examples": false,
+   "words": 739
+  },
+  {
+   "page": "shells(5)",
+   "file": "os/man/man5/shells.5",
+   "name_desc": "shell database",
+   "sections": [],
+   "has_files": false,
+   "has_environment": false,
+   "has_examples": false,
+   "words": 427
+  },
+  {
+   "page": "services(5)",
+   "file": "os/man/man5/services.5",
+   "name_desc": "service name data base",
+   "sections": [],
+   "has_files": false,
+   "has_environment": false,
+   "has_examples": false,
+   "words": 556
+  },
+  {
+   "page": "protocols(5)",
+   "file": "os/man/man5/protocols.5",
+   "name_desc": "protocol name data base",
+   "sections": [],
+   "has_files": false,
+   "has_environment": false,
+   "has_examples": false,
+   "words": 516
+  },
+  {
+   "page": "networks(5)",
+   "file": "os/man/man5/networks.5",
+   "name_desc": "network name data base",
+   "sections": [],
+   "has_files": false,
+   "has_environment": false,
+   "has_examples": false,
+   "words": 583
+  },
+  {
+   "page": "crontab(5)",
+   "file": "os/man/man5/crontab.5",
+   "name_desc": "tables for driving cron",
+   "sections": [],
+   "has_files": false,
+   "has_environment": false,
+   "has_examples": false,
+   "words": 1658
+  },
+  {
+   "page": "exports(5)",
+   "file": "os/man/man5/exports.5",
+   "name_desc": "define remote mount points for",
+   "sections": [],
+   "has_files": false,
+   "has_environment": false,
+   "has_examples": false,
+   "words": 2442
+  },
+  {
+   "page": "aliases(5)",
+   "file": "os/man/man5/aliases.5",
+   "name_desc": "Postfix local alias database format",
+   "sections": [
+    "NAME",
+    "SYNOPSIS",
+    "DESCRIPTION",
+    "ADDRESS EXTENSION",
+    "CASE FOLDING",
+    "REGULAR EXPRESSION TABLES",
+    "SECURITY",
+    "CONFIGURATION PARAMETERS",
+    "STANDARDS",
+    "SEE ALSO",
+    "README FILES",
+    "LICENSE"
+   ],
+   "has_files": false,
+   "has_environment": false,
+   "has_examples": false,
+   "words": 1109
+  },
+  {
+   "page": "asl.conf(5)",
+   "file": "os/man/man5/asl.conf.5",
+   "name_desc": "configuration file for",
+   "sections": [],
+   "has_files": false,
+   "has_environment": false,
+   "has_examples": false,
+   "words": 5598
+  },
+  {
+   "page": "syslog.conf(5)",
+   "file": "os/man/man5/syslog.conf.5",
+   "name_desc": "syslogd 8",
+   "sections": [],
+   "has_files": false,
+   "has_environment": false,
+   "has_examples": false,
+   "words": 1150
+  },
+  {
+   "page": "newsyslog.conf(5)",
+   "file": "os/man/man5/newsyslog.conf.5",
+   "name_desc": "newsyslog 8",
+   "sections": [],
+   "has_files": false,
+   "has_environment": false,
+   "has_examples": false,
+   "words": 1706
+  },
+  {
+   "page": "pam.conf(5)",
+   "file": "os/man/man5/pam.conf.5",
+   "name_desc": "PAM policy file format",
+   "sections": [],
+   "has_files": false,
+   "has_environment": false,
+   "has_examples": false,
+   "words": 925
+  },
+  {
+   "page": "synthetic.conf(5)",
+   "file": "os/man/man5/synthetic.conf.5",
+   "name_desc": "synthetic symbolic link and directory manifest",
+   "sections": [],
+   "has_files": false,
+   "has_environment": false,
+   "has_examples": false,
+   "words": 501
+  },
+  {
+   "page": "auto_master(5)",
+   "file": "os/man/man5/auto_master.5",
+   "name_desc": "automounter master map",
+   "sections": [],
+   "has_files": false,
+   "has_environment": false,
+   "has_examples": false,
+   "words": 2277
+  },
+  {
+   "page": "autofs.conf(5)",
+   "file": "os/man/man5/autofs.conf.5",
+   "name_desc": "automount 8",
+   "sections": [],
+   "has_files": false,
+   "has_environment": false,
+   "has_examples": false,
+   "words": 568
+  },
+  {
+   "page": "ttys(5)",
+   "file": "os/man/man5/ttys.5",
+   "name_desc": "terminal initialization information",
+   "sections": [],
+   "has_files": false,
+   "has_environment": false,
+   "has_examples": false,
+   "words": 1113
+  },
+  {
+   "page": "pf.conf(5)",
+   "file": "os/man/man5/pf.conf.5",
+   "name_desc": "packet filter configuration file",
+   "sections": [],
+   "has_files": false,
+   "has_environment": false,
+   "has_examples": false,
+   "words": 16165
+  },
+  {
+   "page": "sudo.conf(5)",
+   "file": "os/man/man5/sudo.conf.5",
+   "name_desc": "configuration for sudo front-end",
+   "sections": [
+    "NAME",
+    "DESCRIPTION",
+    "FILES",
+    "EXAMPLES",
+    "SEE ALSO",
+    "AUTHORS",
+    "BUGS",
+    "SUPPORT",
+    "DISCLAIMER"
+   ],
+   "has_files": true,
+   "has_environment": false,
+   "has_examples": true,
+   "words": 3652
+  },
+  {
+   "page": "nologin(5)",
+   "file": "os/man/man5/nologin.5",
+   "name_desc": "disallow logins",
+   "sections": [],
+   "has_files": false,
+   "has_environment": false,
+   "has_examples": false,
+   "words": 484
+  },
+  {
+   "page": "motd(5)",
+   "file": "os/man/man5/motd.5",
+   "name_desc": "file containing message(s) of the day",
+   "sections": [],
+   "has_files": false,
+   "has_environment": false,
+   "has_examples": false,
+   "words": 139
+  },
+  {
+   "page": "os_log(5)",
+   "file": "os/man/man5/os_log.5",
+   "name_desc": "logging configuration profiles",
+   "sections": [],
+   "has_files": false,
+   "has_environment": false,
+   "has_examples": false,
+   "words": 744
+  },
+  {
+   "page": "snmpd.conf(5)",
+   "file": "os/man/man5/snmpd.conf.5",
+   "name_desc": "configuration file for the Net-SNMP SNMP agent",
+   "sections": [
+    "NAME",
+    "DESCRIPTION",
+    "AGENT BEHAVIOUR",
+    "ACCESS CONTROL",
+    "SYSTEM INFORMATION",
+    "ACTIVE MONITORING",
+    "EXTENDING AGENT FUNCTIONALITY",
+    "OTHER CONFIGURATION",
+    "NOTES",
+    "EXAMPLE CONFIGURATION FILE",
+    "FILES",
+    "SEE ALSO"
+   ],
+   "has_files": true,
+   "has_environment": false,
+   "has_examples": false,
+   "words": 11842
+  },
+  {
+   "page": "gettytab(5)",
+   "file": "os/man/man5/gettytab.5",
+   "name_desc": "terminal configuration data base",
+   "sections": [],
+   "has_files": false,
+   "has_environment": false,
+   "has_examples": false,
+   "words": 2805
+  },
+  {
+   "page": "krb5.conf(5)",
+   "file": "os/man/man5/krb5.conf.5",
+   "name_desc": "configuration file for Kerberos 5",
+   "sections": [],
+   "has_files": false,
+   "has_environment": false,
+   "has_examples": false,
+   "words": 3173
+  },
+  {
+   "page": "xpcservice.plist(5)",
+   "file": "os/man/man5/xpcservice.plist.5",
+   "name_desc": "XPC Service configuration keys and values",
+   "sections": [],
+   "has_files": false,
+   "has_environment": false,
+   "has_examples": false,
+   "words": 677
+  },
+  {
+   "page": "com.apple.Boot.plist(5)",
+   "file": "os/man/man5/com.apple.Boot.plist.5",
+   "name_desc": "Configuration plist for OS X booter",
+   "sections": [],
+   "has_files": false,
+   "has_environment": false,
+   "has_examples": false,
+   "words": 772
+  },
+  {
+   "page": "man.conf(5)",
+   "file": "os/man/man5/man.conf.5",
+   "name_desc": "man 1",
+   "sections": [],
+   "has_files": false,
+   "has_environment": false,
+   "has_examples": false,
+   "words": 675
+  }
+ ],
+ "linux_key_pages": {
+  "ubuntu": {
+   "n_key_present": 51,
+   "pages": [
+    {
+     "page": "systemd.unit(5)",
+     "name_desc": "Unit configuration",
+     "words": 15418
+    },
+    {
+     "page": "systemd.exec(5)",
+     "name_desc": "Execution environment configuration",
+     "words": 34158
+    },
+    {
+     "page": "systemd.service(5)",
+     "name_desc": "Service unit configuration",
+     "words": 11834
+    },
+    {
+     "page": "systemd.timer(5)",
+     "name_desc": "Timer unit configuration",
+     "words": 2982
+    },
+    {
+     "page": "systemd.socket(5)",
+     "name_desc": "Socket unit configuration",
+     "words": 5548
+    },
+    {
+     "page": "systemd.mount(5)",
+     "name_desc": "Mount unit configuration",
+     "words": 3316
+    },
+    {
+     "page": "systemd.resource-control(5)",
+     "name_desc": "Resource control unit settings",
+     "words": 10001
+    },
+    {
+     "page": "systemd.kill(5)",
+     "name_desc": "Process killing procedure configuration",
+     "words": 904
+    },
+    {
+     "page": "systemd.preset(5)",
+     "name_desc": "Service enablement presets",
+     "words": 1297
+    },
+    {
+     "page": "journald.conf(5)",
+     "name_desc": "Journal service configuration files",
+     "words": 3609
+    },
+    {
+     "page": "logind.conf(5)",
+     "name_desc": "Login manager configuration files",
+     "words": 2487
+    },
+    {
+     "page": "systemd-sleep.conf(5)",
+     "name_desc": "Suspend and hibernation configuration file",
+     "words": 1544
+    },
+    {
+     "page": "hosts(5)",
+     "name_desc": "static table lookup for hostnames",
+     "words": 625
+    },
+    {
+     "page": "hostname(5)",
+     "name_desc": "Local hostname configuration file",
+     "words": 631
+    },
+    {
+     "page": "fstab(5)",
+     "name_desc": "static information about the filesystems",
+     "words": 1127
+    },
+    {
+     "page": "sysctl.conf(5)",
+     "name_desc": "Linux kernel configuration parameters",
+     "words": 372
+    },
+    {
+     "page": "sysctl.d(5)",
+     "name_desc": "Configure kernel parameters at boot",
+     "words": 1239
+    },
+    {
+     "page": "resolv.conf(5)",
+     "name_desc": "resolver configuration file",
+     "words": 2160
+    },
+    {
+     "page": "nsswitch.conf(5)",
+     "name_desc": "Name Service Switch configuration file",
+     "words": 1583
+    },
+    {
+     "page": "passwd(5)",
+     "name_desc": "the password file",
+     "words": 636
+    },
+    {
+     "page": "shadow(5)",
+     "name_desc": "shadowed password file",
+     "words": 841
+    },
+    {
+     "page": "group(5)",
+     "name_desc": "user group file",
+     "words": 175
+    },
+    {
+     "page": "gshadow(5)",
+     "name_desc": "shadowed group file",
+     "words": 419
+    },
+    {
+     "page": "shells(5)",
+     "name_desc": "pathnames of valid login shells",
+     "words": 137
+    },
+    {
+     "page": "services(5)",
+     "name_desc": "Internet network services list",
+     "words": 872
+    },
+    {
+     "page": "protocols(5)",
+     "name_desc": "protocols definition file",
+     "words": 261
+    },
+    {
+     "page": "networks(5)",
+     "name_desc": "network name information",
+     "words": 253
+    },
+    {
+     "page": "crontab(5)",
+     "name_desc": "tables for driving cron",
+     "words": 2867
+    },
+    {
+     "page": "os-release(5)",
+     "name_desc": "Operating system identification",
+     "words": 4092
+    },
+    {
+     "page": "machine-id(5)",
+     "name_desc": "Local machine ID configuration file",
+     "words": 1268
+    },
+    {
+     "page": "locale.conf(5)",
+     "name_desc": "Configuration file for locale settings",
+     "words": 367
+    },
+    {
+     "page": "login.defs(5)",
+     "name_desc": "shadow password suite configuration",
+     "words": 2914
+    },
+    {
+     "page": "limits.conf(5)",
+     "name_desc": "configuration file for the pam_limits module",
+     "words": 1279
+    },
+    {
+     "page": "securetty(5)",
+     "name_desc": "list of terminals on which root is allowed to login",
+     "words": 139
+    },
+    {
+     "page": "nologin(5)",
+     "name_desc": "prevent unprivileged users from logging into the system",
+     "words": 93
+    },
+    {
+     "page": "pam.conf(5)",
+     "name_desc": "PAM configuration files",
+     "words": 2089
+    },
+    {
+     "page": "pam_env.conf(5)",
+     "name_desc": "the environment variables config files",
+     "words": 576
+    },
+    {
+     "page": "modules-load.d(5)",
+     "name_desc": "Configure kernel modules to load at boot",
+     "words": 599
+    },
+    {
+     "page": "tmpfiles.d(5)",
+     "name_desc": "Configuration for creation, deletion, and cleaning of files and directories",
+     "words": 6159
+    },
+    {
+     "page": "sysusers.d(5)",
+     "name_desc": "Declarative allocation of system users and groups",
+     "words": 1965
+    },
+    {
+     "page": "binfmt.d(5)",
+     "name_desc": "Configure additional binary formats for executables at boot",
+     "words": 593
+    },
+    {
+     "page": "environment.d(5)",
+     "name_desc": "Definition of user service environment",
+     "words": 1321
+    },
+    {
+     "page": "tmpfs(5)",
+     "name_desc": "a virtual memory filesystem",
+     "words": 1046
+    },
+    {
+     "page": "localtime(5)",
+     "name_desc": "Local timezone configuration file",
+     "words": 241
+    },
+    {
+     "page": "manpath(5)",
+     "name_desc": "format of the /etc/manpath.config file",
+     "words": 1171
+    },
+    {
+     "page": "nss(5)",
+     "name_desc": "Name Service Switch configuration file",
+     "words": 470
+    },
+    {
+     "page": "filesystems(5)",
+     "name_desc": "Linux filesystem types: ext, ext2, ext3, ext4, hpfs, iso9660, JFS, minix, msdos, ncpfs nfs, ntfs, proc, Reiserfs, smb, sysv, umsdos, vfat, XFS, xiafs",
+     "words": 977
+    },
+    {
+     "page": "locale(5)",
+     "name_desc": "describes a locale definition file",
+     "words": 4810
+    },
+    {
+     "page": "motd(5)",
+     "name_desc": "message of the day",
+     "words": 130
+    },
+    {
+     "page": "issue(5)",
+     "name_desc": "prelogin message and identification file",
+     "words": 92
+    },
+    {
+     "page": "update-motd(5)",
+     "name_desc": "dynamic MOTD generation",
+     "words": 441
+    }
+   ]
+  },
+  "debian": {
+   "n_key_present": 51,
+   "pages": [
+    {
+     "page": "systemd.unit(5)",
+     "name_desc": "Unit configuration",
+     "words": 14942
+    },
+    {
+     "page": "systemd.exec(5)",
+     "name_desc": "Execution environment configuration",
+     "words": 31648
+    },
+    {
+     "page": "systemd.service(5)",
+     "name_desc": "Service unit configuration",
+     "words": 11701
+    },
+    {
+     "page": "systemd.timer(5)",
+     "name_desc": "Timer unit configuration",
+     "words": 2701
+    },
+    {
+     "page": "systemd.socket(5)",
+     "name_desc": "Socket unit configuration",
+     "words": 5134
+    },
+    {
+     "page": "systemd.mount(5)",
+     "name_desc": "Mount unit configuration",
+     "words": 3162
+    },
+    {
+     "page": "systemd.resource-control(5)",
+     "name_desc": "Resource control unit settings",
+     "words": 10070
+    },
+    {
+     "page": "systemd.kill(5)",
+     "name_desc": "Process killing procedure configuration",
+     "words": 904
+    },
+    {
+     "page": "systemd.preset(5)",
+     "name_desc": "Service enablement presets",
+     "words": 1281
+    },
+    {
+     "page": "journald.conf(5)",
+     "name_desc": "Journal service configuration files",
+     "words": 3590
+    },
+    {
+     "page": "logind.conf(5)",
+     "name_desc": "Login manager configuration files",
+     "words": 2441
+    },
+    {
+     "page": "systemd-sleep.conf(5)",
+     "name_desc": "Suspend and hibernation configuration file",
+     "words": 1544
+    },
+    {
+     "page": "ssh_config(5)",
+     "name_desc": "OpenSSH client configuration file",
+     "words": 11854
+    },
+    {
+     "page": "hosts(5)",
+     "name_desc": "static table lookup for hostnames",
+     "words": 627
+    },
+    {
+     "page": "hostname(5)",
+     "name_desc": "Local hostname configuration file",
+     "words": 585
+    },
+    {
+     "page": "fstab(5)",
+     "name_desc": "static information about the filesystems",
+     "words": 1127
+    },
+    {
+     "page": "sysctl.conf(5)",
+     "name_desc": "Linux kernel configuration parameters",
+     "words": 372
+    },
+    {
+     "page": "sysctl.d(5)",
+     "name_desc": "Configure kernel parameters at boot",
+     "words": 1239
+    },
+    {
+     "page": "resolv.conf(5)",
+     "name_desc": "resolver configuration file",
+     "words": 2157
+    },
+    {
+     "page": "nsswitch.conf(5)",
+     "name_desc": "Name Service Switch configuration file",
+     "words": 1581
+    },
+    {
+     "page": "passwd(5)",
+     "name_desc": "the password file",
+     "words": 636
+    },
+    {
+     "page": "shadow(5)",
+     "name_desc": "shadowed password file",
+     "words": 841
+    },
+    {
+     "page": "group(5)",
+     "name_desc": "user group file",
+     "words": 192
+    },
+    {
+     "page": "gshadow(5)",
+     "name_desc": "shadowed group file",
+     "words": 419
+    },
+    {
+     "page": "shells(5)",
+     "name_desc": "pathnames of valid login shells",
+     "words": 175
+    },
+    {
+     "page": "services(5)",
+     "name_desc": "Internet network services list",
+     "words": 919
+    },
+    {
+     "page": "protocols(5)",
+     "name_desc": "protocols definition file",
+     "words": 280
+    },
+    {
+     "page": "networks(5)",
+     "name_desc": "network name information",
+     "words": 255
+    },
+    {
+     "page": "crontab(5)",
+     "name_desc": "tables for driving cron",
+     "words": 2867
+    },
+    {
+     "page": "os-release(5)",
+     "name_desc": "Operating system identification",
+     "words": 3993
+    },
+    {
+     "page": "machine-id(5)",
+     "name_desc": "Local machine ID configuration file",
+     "words": 1268
+    },
+    {
+     "page": "locale.conf(5)",
+     "name_desc": "Configuration file for locale settings",
+     "words": 367
+    },
+    {
+     "page": "login.defs(5)",
+     "name_desc": "shadow password suite configuration",
+     "words": 2914
+    },
+    {
+     "page": "limits.conf(5)",
+     "name_desc": "configuration file for the pam_limits module",
+     "words": 1279
+    },
+    {
+     "page": "securetty(5)",
+     "name_desc": "list of terminals on which root is allowed to login",
+     "words": 156
+    },
+    {
+     "page": "nologin(5)",
+     "name_desc": "prevent unprivileged users from logging into the system",
+     "words": 122
+    },
+    {
+     "page": "pam.conf(5)",
+     "name_desc": "PAM configuration files",
+     "words": 2089
+    },
+    {
+     "page": "pam_env.conf(5)",
+     "name_desc": "the environment variables config files",
+     "words": 576
+    },
+    {
+     "page": "modules-load.d(5)",
+     "name_desc": "Configure kernel modules to load at boot",
+     "words": 599
+    },
+    {
+     "page": "tmpfiles.d(5)",
+     "name_desc": "Configuration for creation, deletion, and cleaning of files and directories",
+     "words": 6156
+    },
+    {
+     "page": "sysusers.d(5)",
+     "name_desc": "Declarative allocation of system users and groups",
+     "words": 1965
+    },
+    {
+     "page": "binfmt.d(5)",
+     "name_desc": "Configure additional binary formats for executables at boot",
+     "words": 593
+    },
+    {
+     "page": "environment.d(5)",
+     "name_desc": "Definition of user service environment",
+     "words": 957
+    },
+    {
+     "page": "tmpfs(5)",
+     "name_desc": "a virtual memory filesystem",
+     "words": 1039
+    },
+    {
+     "page": "localtime(5)",
+     "name_desc": "Local timezone configuration file",
+     "words": 241
+    },
+    {
+     "page": "manpath(5)",
+     "name_desc": "format of the /etc/manpath.config file",
+     "words": 1171
+    },
+    {
+     "page": "nss(5)",
+     "name_desc": "Name Service Switch configuration file",
+     "words": 459
+    },
+    {
+     "page": "filesystems(5)",
+     "name_desc": "Linux filesystem types: ext, ext2, ext3, ext4, hpfs, iso9660, JFS, minix, msdos, ncpfs nfs, ntfs, proc, Reiserfs, smb, sysv, umsdos, vfat, XFS, xiafs",
+     "words": 976
+    },
+    {
+     "page": "locale(5)",
+     "name_desc": "describes a locale definition file",
+     "words": 4814
+    },
+    {
+     "page": "motd(5)",
+     "name_desc": "message of the day",
+     "words": 160
+    },
+    {
+     "page": "issue(5)",
+     "name_desc": "prelogin message and identification file",
+     "words": 118
+    }
+   ]
+  },
+  "fedora": {
+   "n_key_present": 50,
+   "pages": [
+    {
+     "page": "systemd.unit(5)",
+     "name_desc": "Unit configuration",
+     "words": 16082
+    },
+    {
+     "page": "systemd.exec(5)",
+     "name_desc": "Execution environment configuration",
+     "words": 35373
+    },
+    {
+     "page": "systemd.service(5)",
+     "name_desc": "Service unit configuration",
+     "words": 13008
+    },
+    {
+     "page": "systemd.timer(5)",
+     "name_desc": "Timer unit configuration",
+     "words": 2982
+    },
+    {
+     "page": "systemd.socket(5)",
+     "name_desc": "Socket unit configuration",
+     "words": 5822
+    },
+    {
+     "page": "systemd.mount(5)",
+     "name_desc": "Mount unit configuration",
+     "words": 3316
+    },
+    {
+     "page": "systemd.resource-control(5)",
+     "name_desc": "Resource control unit settings",
+     "words": 10944
+    },
+    {
+     "page": "systemd.kill(5)",
+     "name_desc": "Process killing procedure configuration",
+     "words": 904
+    },
+    {
+     "page": "systemd.preset(5)",
+     "name_desc": "Service enablement presets",
+     "words": 1297
+    },
+    {
+     "page": "journald.conf(5)",
+     "name_desc": "Journal service configuration files",
+     "words": 3609
+    },
+    {
+     "page": "logind.conf(5)",
+     "name_desc": "Login manager configuration files",
+     "words": 2487
+    },
+    {
+     "page": "systemd-sleep.conf(5)",
+     "name_desc": "Suspend and hibernation configuration file",
+     "words": 1563
+    },
+    {
+     "page": "hosts(5)",
+     "name_desc": "static table lookup for hostnames",
+     "words": 627
+    },
+    {
+     "page": "hostname(5)",
+     "name_desc": "Local hostname configuration file",
+     "words": 1042
+    },
+    {
+     "page": "fstab(5)",
+     "name_desc": "static information about the filesystems",
+     "words": 1140
+    },
+    {
+     "page": "sysctl.d(5)",
+     "name_desc": "Configure kernel parameters at boot",
+     "words": 1239
+    },
+    {
+     "page": "resolv.conf(5)",
+     "name_desc": "resolver configuration file",
+     "words": 2146
+    },
+    {
+     "page": "nsswitch.conf(5)",
+     "name_desc": "Name Service Switch configuration file",
+     "words": 1561
+    },
+    {
+     "page": "passwd(5)",
+     "name_desc": "password file",
+     "words": 781
+    },
+    {
+     "page": "shadow(5)",
+     "name_desc": "shadowed password file",
+     "words": 770
+    },
+    {
+     "page": "group(5)",
+     "name_desc": "user group file",
+     "words": 192
+    },
+    {
+     "page": "gshadow(5)",
+     "name_desc": "shadowed group file",
+     "words": 419
+    },
+    {
+     "page": "shells(5)",
+     "name_desc": "pathnames of valid login shells",
+     "words": 175
+    },
+    {
+     "page": "services(5)",
+     "name_desc": "Internet network services list",
+     "words": 919
+    },
+    {
+     "page": "protocols(5)",
+     "name_desc": "protocols definition file",
+     "words": 280
+    },
+    {
+     "page": "networks(5)",
+     "name_desc": "network name information",
+     "words": 255
+    },
+    {
+     "page": "crontab(5)",
+     "name_desc": "files used to schedule the execution of programs",
+     "words": 2514
+    },
+    {
+     "page": "exports(5)",
+     "name_desc": "NFS server export table",
+     "words": 4334
+    },
+    {
+     "page": "os-release(5)",
+     "name_desc": "Operating system identification",
+     "words": 4344
+    },
+    {
+     "page": "machine-id(5)",
+     "name_desc": "Local machine ID configuration file",
+     "words": 1268
+    },
+    {
+     "page": "locale.conf(5)",
+     "name_desc": "Configuration file for locale settings",
+     "words": 367
+    },
+    {
+     "page": "vconsole.conf(5)",
+     "name_desc": "Configuration file for the virtual console",
+     "words": 543
+    },
+    {
+     "page": "login.defs(5)",
+     "name_desc": "shadow password suite configuration",
+     "words": 4111
+    },
+    {
+     "page": "limits.conf(5)",
+     "name_desc": "configuration file for the pam_limits module",
+     "words": 1249
+    },
+    {
+     "page": "securetty(5)",
+     "name_desc": "list of terminals on which root is allowed to login",
+     "words": 156
+    },
+    {
+     "page": "nologin(5)",
+     "name_desc": "prevent unprivileged users from logging into the system",
+     "words": 122
+    },
+    {
+     "page": "pam.conf(5)",
+     "name_desc": "PAM configuration files",
+     "words": 2089
+    },
+    {
+     "page": "pam_env.conf(5)",
+     "name_desc": "the environment variables config files",
+     "words": 576
+    },
+    {
+     "page": "modules-load.d(5)",
+     "name_desc": "Configure kernel modules to load at boot",
+     "words": 599
+    },
+    {
+     "page": "tmpfiles.d(5)",
+     "name_desc": "Configuration for creation, deletion, and cleaning of files and directories",
+     "words": 6457
+    },
+    {
+     "page": "binfmt.d(5)",
+     "name_desc": "Configure additional binary formats for executables at boot",
+     "words": 593
+    },
+    {
+     "page": "environment.d(5)",
+     "name_desc": "Definition of user service environment",
+     "words": 1321
+    },
+    {
+     "page": "tmpfs(5)",
+     "name_desc": "a virtual memory filesystem",
+     "words": 1039
+    },
+    {
+     "page": "localtime(5)",
+     "name_desc": "Local timezone configuration file",
+     "words": 241
+    },
+    {
+     "page": "manpath(5)",
+     "name_desc": "format of the /etc/man_db.conf file",
+     "words": 1171
+    },
+    {
+     "page": "nss(5)",
+     "name_desc": "Name Service Switch configuration file",
+     "words": 459
+    },
+    {
+     "page": "filesystems(5)",
+     "name_desc": "Linux filesystem types: ext, ext2, ext3, ext4, hpfs, iso9660, JFS, minix, msdos, ncpfs nfs, ntfs, proc, Reiserfs, smb, sysv, umsdos, vfat, XFS, xiafs",
+     "words": 976
+    },
+    {
+     "page": "locale(5)",
+     "name_desc": "describes a locale definition file",
+     "words": 4814
+    },
+    {
+     "page": "motd(5)",
+     "name_desc": "message of the day",
+     "words": 128
+    },
+    {
+     "page": "issue(5)",
+     "name_desc": "prelogin message and identification file",
+     "words": 118
+    }
+   ]
+  },
+  "gentoo": {
+   "n_key_present": 30,
+   "pages": [
+    {
+     "page": "sshd_config(5)",
+     "name_desc": "OpenSSH daemon configuration file",
+     "words": 10712
+    },
+    {
+     "page": "ssh_config(5)",
+     "name_desc": "OpenSSH client configuration file",
+     "words": 11635
+    },
+    {
+     "page": "hosts(5)",
+     "name_desc": "static table lookup for hostnames",
+     "words": 625
+    },
+    {
+     "page": "fstab(5)",
+     "name_desc": "static information about the filesystems",
+     "words": 1140
+    },
+    {
+     "page": "sysctl.conf(5)",
+     "name_desc": "Linux kernel configuration parameters",
+     "words": 402
+    },
+    {
+     "page": "sysctl.d(5)",
+     "name_desc": "Configure kernel parameters at boot",
+     "words": 1239
+    },
+    {
+     "page": "resolv.conf(5)",
+     "name_desc": "resolver configuration file",
+     "words": 2149
+    },
+    {
+     "page": "nsswitch.conf(5)",
+     "name_desc": "Name Service Switch configuration file",
+     "words": 1563
+    },
+    {
+     "page": "passwd(5)",
+     "name_desc": "the password file",
+     "words": 672
+    },
+    {
+     "page": "shadow(5)",
+     "name_desc": "shadowed password file",
+     "words": 770
+    },
+    {
+     "page": "group(5)",
+     "name_desc": "user group file",
+     "words": 175
+    },
+    {
+     "page": "gshadow(5)",
+     "name_desc": "shadowed group file",
+     "words": 419
+    },
+    {
+     "page": "shells(5)",
+     "name_desc": "pathnames of valid login shells",
+     "words": 137
+    },
+    {
+     "page": "services(5)",
+     "name_desc": "Internet network services list",
+     "words": 872
+    },
+    {
+     "page": "protocols(5)",
+     "name_desc": "protocols definition file",
+     "words": 261
+    },
+    {
+     "page": "networks(5)",
+     "name_desc": "network name information",
+     "words": 253
+    },
+    {
+     "page": "login.defs(5)",
+     "name_desc": "shadow password suite configuration",
+     "words": 4556
+    },
+    {
+     "page": "limits.conf(5)",
+     "name_desc": "configuration file for the pam_limits module",
+     "words": 1253
+    },
+    {
+     "page": "securetty(5)",
+     "name_desc": "list of terminals on which root is allowed to login",
+     "words": 139
+    },
+    {
+     "page": "nologin(5)",
+     "name_desc": "prevent unprivileged users from logging into the system",
+     "words": 93
+    },
+    {
+     "page": "pam.conf(5)",
+     "name_desc": "PAM configuration files",
+     "words": 2117
+    },
+    {
+     "page": "pam_env.conf(5)",
+     "name_desc": "the environment variables config files",
+     "words": 584
+    },
+    {
+     "page": "tmpfiles.d(5)",
+     "name_desc": "Configuration for creation, deletion, and cleaning of files and directories",
+     "words": 6158
+    },
+    {
+     "page": "tmpfs(5)",
+     "name_desc": "a virtual memory filesystem",
+     "words": 1046
+    },
+    {
+     "page": "manpath(5)",
+     "name_desc": "format of the /etc/man_db.conf file",
+     "words": 1171
+    },
+    {
+     "page": "nss(5)",
+     "name_desc": "Name Service Switch configuration file",
+     "words": 470
+    },
+    {
+     "page": "filesystems(5)",
+     "name_desc": "Linux filesystem types: ext, ext2, ext3, ext4, hpfs, iso9660, JFS, minix, msdos, ncpfs nfs, ntfs, proc, Reiserfs, smb, sysv, umsdos, vfat, XFS, xiafs",
+     "words": 977
+    },
+    {
+     "page": "locale(5)",
+     "name_desc": "describes a locale definition file",
+     "words": 4810
+    },
+    {
+     "page": "motd(5)",
+     "name_desc": "message of the day",
+     "words": 98
+    },
+    {
+     "page": "issue(5)",
+     "name_desc": "prelogin message and identification file",
+     "words": 92
+    }
+   ]
+  },
+  "arch": {
+   "n_key_present": 51,
+   "pages": [
+    {
+     "page": "systemd.unit(5)",
+     "name_desc": "Unit configuration",
+     "words": 16134
+    },
+    {
+     "page": "systemd.exec(5)",
+     "name_desc": "Execution environment configuration",
+     "words": 35491
+    },
+    {
+     "page": "systemd.service(5)",
+     "name_desc": "Service unit configuration",
+     "words": 12972
+    },
+    {
+     "page": "systemd.timer(5)",
+     "name_desc": "Timer unit configuration",
+     "words": 2982
+    },
+    {
+     "page": "systemd.socket(5)",
+     "name_desc": "Socket unit configuration",
+     "words": 5843
+    },
+    {
+     "page": "systemd.mount(5)",
+     "name_desc": "Mount unit configuration",
+     "words": 3316
+    },
+    {
+     "page": "systemd.resource-control(5)",
+     "name_desc": "Resource control unit settings",
+     "words": 10844
+    },
+    {
+     "page": "systemd.kill(5)",
+     "name_desc": "Process killing procedure configuration",
+     "words": 904
+    },
+    {
+     "page": "systemd.preset(5)",
+     "name_desc": "Service enablement presets",
+     "words": 1297
+    },
+    {
+     "page": "journald.conf(5)",
+     "name_desc": "Journal service configuration files",
+     "words": 3609
+    },
+    {
+     "page": "logind.conf(5)",
+     "name_desc": "Login manager configuration files",
+     "words": 2539
+    },
+    {
+     "page": "systemd-sleep.conf(5)",
+     "name_desc": "Suspend and hibernation configuration file",
+     "words": 1614
+    },
+    {
+     "page": "hosts(5)",
+     "name_desc": "static table lookup for hostnames",
+     "words": 625
+    },
+    {
+     "page": "hostname(5)",
+     "name_desc": "Local hostname configuration file",
+     "words": 1042
+    },
+    {
+     "page": "fstab(5)",
+     "name_desc": "static information about the filesystems",
+     "words": 1140
+    },
+    {
+     "page": "sysctl.conf(5)",
+     "name_desc": "Linux kernel configuration parameters",
+     "words": 402
+    },
+    {
+     "page": "sysctl.d(5)",
+     "name_desc": "Configure kernel parameters at boot",
+     "words": 1239
+    },
+    {
+     "page": "resolv.conf(5)",
+     "name_desc": "resolver configuration file",
+     "words": 2149
+    },
+    {
+     "page": "nsswitch.conf(5)",
+     "name_desc": "Name Service Switch configuration file",
+     "words": 1563
+    },
+    {
+     "page": "passwd(5)",
+     "name_desc": "the password file",
+     "words": 672
+    },
+    {
+     "page": "shadow(5)",
+     "name_desc": "shadowed password file",
+     "words": 770
+    },
+    {
+     "page": "group(5)",
+     "name_desc": "user group file",
+     "words": 175
+    },
+    {
+     "page": "gshadow(5)",
+     "name_desc": "shadowed group file",
+     "words": 419
+    },
+    {
+     "page": "shells(5)",
+     "name_desc": "pathnames of valid login shells",
+     "words": 137
+    },
+    {
+     "page": "services(5)",
+     "name_desc": "Internet network services list",
+     "words": 872
+    },
+    {
+     "page": "protocols(5)",
+     "name_desc": "protocols definition file",
+     "words": 261
+    },
+    {
+     "page": "networks(5)",
+     "name_desc": "network name information",
+     "words": 253
+    },
+    {
+     "page": "os-release(5)",
+     "name_desc": "Operating system identification",
+     "words": 4344
+    },
+    {
+     "page": "machine-id(5)",
+     "name_desc": "Local machine ID configuration file",
+     "words": 1268
+    },
+    {
+     "page": "locale.conf(5)",
+     "name_desc": "Configuration file for locale settings",
+     "words": 367
+    },
+    {
+     "page": "vconsole.conf(5)",
+     "name_desc": "Configuration file for the virtual console",
+     "words": 543
+    },
+    {
+     "page": "login.defs(5)",
+     "name_desc": "shadow password suite configuration",
+     "words": 3716
+    },
+    {
+     "page": "limits.conf(5)",
+     "name_desc": "configuration file for the pam_limits module",
+     "words": 1253
+    },
+    {
+     "page": "securetty(5)",
+     "name_desc": "list of terminals on which root is allowed to login",
+     "words": 139
+    },
+    {
+     "page": "nologin(5)",
+     "name_desc": "prevent unprivileged users from logging into the system",
+     "words": 93
+    },
+    {
+     "page": "pam.conf(5)",
+     "name_desc": "PAM configuration files",
+     "words": 2093
+    },
+    {
+     "page": "pam_env.conf(5)",
+     "name_desc": "the environment variables config files",
+     "words": 580
+    },
+    {
+     "page": "modules-load.d(5)",
+     "name_desc": "Configure kernel modules to load at boot",
+     "words": 599
+    },
+    {
+     "page": "tmpfiles.d(5)",
+     "name_desc": "Configuration for creation, deletion, and cleaning of files and directories",
+     "words": 6490
+    },
+    {
+     "page": "sysusers.d(5)",
+     "name_desc": "Declarative allocation of system users and groups",
+     "words": 1966
+    },
+    {
+     "page": "binfmt.d(5)",
+     "name_desc": "Configure additional binary formats for executables at boot",
+     "words": 593
+    },
+    {
+     "page": "environment.d(5)",
+     "name_desc": "Definition of user service environment",
+     "words": 1321
+    },
+    {
+     "page": "tmpfs(5)",
+     "name_desc": "a virtual memory filesystem",
+     "words": 1046
+    },
+    {
+     "page": "localtime(5)",
+     "name_desc": "Local timezone configuration file",
+     "words": 241
+    },
+    {
+     "page": "manpath(5)",
+     "name_desc": "format of the /etc/man_db.conf file",
+     "words": 1171
+    },
+    {
+     "page": "nss(5)",
+     "name_desc": "Name Service Switch configuration file",
+     "words": 470
+    },
+    {
+     "page": "filesystems(5)",
+     "name_desc": "Linux filesystem types: ext, ext2, ext3, ext4, hpfs, iso9660, JFS, minix, msdos, ncpfs nfs, ntfs, proc, Reiserfs, smb, sysv, umsdos, vfat, XFS, xiafs",
+     "words": 965
+    },
+    {
+     "page": "ld.so.conf(5)",
+     "name_desc": "ld.so configuration file",
+     "words": 120
+    },
+    {
+     "page": "locale(5)",
+     "name_desc": "describes a locale definition file",
+     "words": 4810
+    },
+    {
+     "page": "motd(5)",
+     "name_desc": "message of the day",
+     "words": 98
+    },
+    {
+     "page": "issue(5)",
+     "name_desc": "prelogin message and identification file",
+     "words": 92
+    }
+   ]
+  },
+  "opensuse": {
+   "n_key_present": 45,
+   "pages": [
+    {
+     "page": "systemd.unit(5)",
+     "name_desc": "Unit configuration",
+     "words": 16082
+    },
+    {
+     "page": "systemd.exec(5)",
+     "name_desc": "Execution environment configuration",
+     "words": 35373
+    },
+    {
+     "page": "systemd.service(5)",
+     "name_desc": "Service unit configuration",
+     "words": 13008
+    },
+    {
+     "page": "systemd.timer(5)",
+     "name_desc": "Timer unit configuration",
+     "words": 2982
+    },
+    {
+     "page": "systemd.socket(5)",
+     "name_desc": "Socket unit configuration",
+     "words": 5822
+    },
+    {
+     "page": "systemd.mount(5)",
+     "name_desc": "Mount unit configuration",
+     "words": 3316
+    },
+    {
+     "page": "systemd.resource-control(5)",
+     "name_desc": "Resource control unit settings",
+     "words": 10944
+    },
+    {
+     "page": "systemd.kill(5)",
+     "name_desc": "Process killing procedure configuration",
+     "words": 904
+    },
+    {
+     "page": "systemd.preset(5)",
+     "name_desc": "Service enablement presets",
+     "words": 1297
+    },
+    {
+     "page": "journald.conf(5)",
+     "name_desc": "Journal service configuration files",
+     "words": 3609
+    },
+    {
+     "page": "logind.conf(5)",
+     "name_desc": "Login manager configuration files",
+     "words": 2487
+    },
+    {
+     "page": "sshd_config(5)",
+     "name_desc": "OpenSSH daemon configuration file",
+     "words": 11275
+    },
+    {
+     "page": "ssh_config(5)",
+     "name_desc": "OpenSSH client configuration file",
+     "words": 12310
+    },
+    {
+     "page": "hosts(5)",
+     "name_desc": "static table lookup for hostnames",
+     "words": 625
+    },
+    {
+     "page": "hostname(5)",
+     "name_desc": "Local hostname configuration file",
+     "words": 1042
+    },
+    {
+     "page": "fstab(5)",
+     "name_desc": "static information about the filesystems",
+     "words": 1140
+    },
+    {
+     "page": "sysctl.conf(5)",
+     "name_desc": "Linux kernel configuration parameters",
+     "words": 402
+    },
+    {
+     "page": "sysctl.d(5)",
+     "name_desc": "Configure kernel parameters at boot",
+     "words": 1239
+    },
+    {
+     "page": "resolv.conf(5)",
+     "name_desc": "resolver configuration file",
+     "words": 2149
+    },
+    {
+     "page": "nsswitch.conf(5)",
+     "name_desc": "Name Service Switch configuration file",
+     "words": 1563
+    },
+    {
+     "page": "passwd(5)",
+     "name_desc": "password file",
+     "words": 732
+    },
+    {
+     "page": "shadow(5)",
+     "name_desc": "shadowed password file",
+     "words": 770
+    },
+    {
+     "page": "group(5)",
+     "name_desc": "user group file",
+     "words": 175
+    },
+    {
+     "page": "shells(5)",
+     "name_desc": "pathnames of valid login shells",
+     "words": 137
+    },
+    {
+     "page": "services(5)",
+     "name_desc": "Internet network services list",
+     "words": 872
+    },
+    {
+     "page": "protocols(5)",
+     "name_desc": "protocols definition file",
+     "words": 261
+    },
+    {
+     "page": "networks(5)",
+     "name_desc": "network name information",
+     "words": 253
+    },
+    {
+     "page": "os-release(5)",
+     "name_desc": "Operating system identification",
+     "words": 4344
+    },
+    {
+     "page": "machine-id(5)",
+     "name_desc": "Local machine ID configuration file",
+     "words": 1268
+    },
+    {
+     "page": "locale.conf(5)",
+     "name_desc": "Configuration file for locale settings",
+     "words": 367
+    },
+    {
+     "page": "login.defs(5)",
+     "name_desc": "shadow password suite configuration",
+     "words": 4556
+    },
+    {
+     "page": "securetty(5)",
+     "name_desc": "list of terminals on which root is allowed to login",
+     "words": 139
+    },
+    {
+     "page": "nologin(5)",
+     "name_desc": "prevent unprivileged users from logging into the system",
+     "words": 93
+    },
+    {
+     "page": "tmpfiles.d(5)",
+     "name_desc": "Configuration for creation, deletion, and cleaning of files and directories",
+     "words": 6457
+    },
+    {
+     "page": "sysusers.d(5)",
+     "name_desc": "Declarative allocation of system users and groups",
+     "words": 1966
+    },
+    {
+     "page": "binfmt.d(5)",
+     "name_desc": "Configure additional binary formats for executables at boot",
+     "words": 593
+    },
+    {
+     "page": "environment.d(5)",
+     "name_desc": "Definition of user service environment",
+     "words": 1321
+    },
+    {
+     "page": "tmpfs(5)",
+     "name_desc": "a virtual memory filesystem",
+     "words": 1046
+    },
+    {
+     "page": "localtime(5)",
+     "name_desc": "Local timezone configuration file",
+     "words": 241
+    },
+    {
+     "page": "manpath(5)",
+     "name_desc": "format of the /etc/manpath.config file",
+     "words": 1176
+    },
+    {
+     "page": "nss(5)",
+     "name_desc": "Name Service Switch configuration file",
+     "words": 470
+    },
+    {
+     "page": "filesystems(5)",
+     "name_desc": "Linux filesystem types: ext, ext2, ext3, ext4, hpfs, iso9660, JFS, minix, msdos, ncpfs nfs, ntfs, proc, Reiserfs, smb, sysv, umsdos, vfat, XFS, xiafs",
+     "words": 965
+    },
+    {
+     "page": "ld.so.conf(5)",
+     "name_desc": "ld.so configuration file",
+     "words": 120
+    },
+    {
+     "page": "locale(5)",
+     "name_desc": "describes a locale definition file",
+     "words": 4810
+    },
+    {
+     "page": "issue(5)",
+     "name_desc": "prelogin message and identification file",
+     "words": 92
+    }
+   ]
+  },
+  "nixos": {
+   "n_key_present": 51,
+   "pages": [
+    {
+     "page": "systemd.unit(5)",
+     "name_desc": "Unit configuration",
+     "words": 16082
+    },
+    {
+     "page": "systemd.exec(5)",
+     "name_desc": "Execution environment configuration",
+     "words": 35373
+    },
+    {
+     "page": "systemd.service(5)",
+     "name_desc": "Service unit configuration",
+     "words": 13008
+    },
+    {
+     "page": "systemd.timer(5)",
+     "name_desc": "Timer unit configuration",
+     "words": 2982
+    },
+    {
+     "page": "systemd.socket(5)",
+     "name_desc": "Socket unit configuration",
+     "words": 5822
+    },
+    {
+     "page": "systemd.mount(5)",
+     "name_desc": "Mount unit configuration",
+     "words": 3316
+    },
+    {
+     "page": "systemd.resource-control(5)",
+     "name_desc": "Resource control unit settings",
+     "words": 10944
+    },
+    {
+     "page": "systemd.kill(5)",
+     "name_desc": "Process killing procedure configuration",
+     "words": 904
+    },
+    {
+     "page": "systemd.preset(5)",
+     "name_desc": "Service enablement presets",
+     "words": 1297
+    },
+    {
+     "page": "journald.conf(5)",
+     "name_desc": "Journal service configuration files",
+     "words": 3609
+    },
+    {
+     "page": "logind.conf(5)",
+     "name_desc": "Login manager configuration files",
+     "words": 2487
+    },
+    {
+     "page": "systemd-sleep.conf(5)",
+     "name_desc": "Suspend and hibernation configuration file",
+     "words": 1563
+    },
+    {
+     "page": "sudoers(5)",
+     "name_desc": "default sudo security policy plugin",
+     "words": 32604
+    },
+    {
+     "page": "sudo.conf(5)",
+     "name_desc": "configuration for sudo front-end",
+     "words": 3926
+    },
+    {
+     "page": "hosts(5)",
+     "name_desc": "static table lookup for hostnames",
+     "words": 625
+    },
+    {
+     "page": "hostname(5)",
+     "name_desc": "Local hostname configuration file",
+     "words": 1042
+    },
+    {
+     "page": "fstab(5)",
+     "name_desc": "static information about the filesystems",
+     "words": 1140
+    },
+    {
+     "page": "sysctl.conf(5)",
+     "name_desc": "Linux kernel configuration parameters",
+     "words": 402
+    },
+    {
+     "page": "sysctl.d(5)",
+     "name_desc": "Configure kernel parameters at boot",
+     "words": 1239
+    },
+    {
+     "page": "resolv.conf(5)",
+     "name_desc": "resolver configuration file",
+     "words": 2149
+    },
+    {
+     "page": "nsswitch.conf(5)",
+     "name_desc": "Name Service Switch configuration file",
+     "words": 1563
+    },
+    {
+     "page": "passwd(5)",
+     "name_desc": "the password file",
+     "words": 672
+    },
+    {
+     "page": "shadow(5)",
+     "name_desc": "shadowed password file",
+     "words": 770
+    },
+    {
+     "page": "group(5)",
+     "name_desc": "user group file",
+     "words": 175
+    },
+    {
+     "page": "gshadow(5)",
+     "name_desc": "shadowed group file",
+     "words": 419
+    },
+    {
+     "page": "shells(5)",
+     "name_desc": "pathnames of valid login shells",
+     "words": 137
+    },
+    {
+     "page": "services(5)",
+     "name_desc": "Internet network services list",
+     "words": 872
+    },
+    {
+     "page": "protocols(5)",
+     "name_desc": "protocols definition file",
+     "words": 261
+    },
+    {
+     "page": "networks(5)",
+     "name_desc": "network name information",
+     "words": 253
+    },
+    {
+     "page": "crontab(5)",
+     "name_desc": "files used to schedule the execution of programs",
+     "words": 2442
+    },
+    {
+     "page": "os-release(5)",
+     "name_desc": "Operating system identification",
+     "words": 4344
+    },
+    {
+     "page": "machine-id(5)",
+     "name_desc": "Local machine ID configuration file",
+     "words": 1268
+    },
+    {
+     "page": "locale.conf(5)",
+     "name_desc": "Configuration file for locale settings",
+     "words": 367
+    },
+    {
+     "page": "vconsole.conf(5)",
+     "name_desc": "Configuration file for the virtual console",
+     "words": 543
+    },
+    {
+     "page": "login.defs(5)",
+     "name_desc": "shadow password suite configuration",
+     "words": 4296
+    },
+    {
+     "page": "securetty(5)",
+     "name_desc": "list of terminals on which root is allowed to login",
+     "words": 139
+    },
+    {
+     "page": "nologin(5)",
+     "name_desc": "prevent unprivileged users from logging into the system",
+     "words": 93
+    },
+    {
+     "page": "modules-load.d(5)",
+     "name_desc": "Configure kernel modules to load at boot",
+     "words": 599
+    },
+    {
+     "page": "tmpfiles.d(5)",
+     "name_desc": "Configuration for creation, deletion, and cleaning of files and directories",
+     "words": 6457
+    },
+    {
+     "page": "sysusers.d(5)",
+     "name_desc": "Declarative allocation of system users and groups",
+     "words": 1966
+    },
+    {
+     "page": "binfmt.d(5)",
+     "name_desc": "Configure additional binary formats for executables at boot",
+     "words": 593
+    },
+    {
+     "page": "environment.d(5)",
+     "name_desc": "Definition of user service environment",
+     "words": 1321
+    },
+    {
+     "page": "tmpfs(5)",
+     "name_desc": "a virtual memory filesystem",
+     "words": 1046
+    },
+    {
+     "page": "localtime(5)",
+     "name_desc": "Local timezone configuration file",
+     "words": 241
+    },
+    {
+     "page": "manpath(5)",
+     "name_desc": "format of the /nix/store/4r0vicswnpkxxvqh12ndawpvxd033aqd-man-db-2.13.1/etc/man_db.conf file",
+     "words": 1171
+    },
+    {
+     "page": "nss(5)",
+     "name_desc": "Name Service Switch configuration file",
+     "words": 470
+    },
+    {
+     "page": "filesystems(5)",
+     "name_desc": "Linux filesystem types: ext, ext2, ext3, ext4, hpfs, iso9660, JFS, minix, msdos, ncpfs nfs, ntfs, proc, Reiserfs, smb, sysv, umsdos, vfat, XFS, xiafs",
+     "words": 965
+    },
+    {
+     "page": "ld.so.conf(5)",
+     "name_desc": "ld.so configuration file",
+     "words": 120
+    },
+    {
+     "page": "locale(5)",
+     "name_desc": "describes a locale definition file",
+     "words": 4810
+    },
+    {
+     "page": "motd(5)",
+     "name_desc": "message of the day",
+     "words": 98
+    },
+    {
+     "page": "issue(5)",
+     "name_desc": "prelogin message and identification file",
+     "words": 92
+    }
+   ]
+  },
+  "alpine": {
+   "n_key_present": 0,
+   "pages": []
+  }
+ },
+ "knobs": [
+  {
+   "knob": "/etc/passwd",
+   "kind": "file",
+   "doc": {
+    "macos": {
+     "page": "passwd(5)",
+     "name_desc": "format of the password file"
+    },
+    "ubuntu": {
+     "page": "passwd(5)",
+     "name_desc": "the password file"
+    }
+   },
+   "documented": true
+  },
+  {
+   "knob": "/etc/group",
+   "kind": "file",
+   "doc": {
+    "macos": {
+     "page": "group(5)",
+     "name_desc": "format of the group permissions file"
+    },
+    "ubuntu": {
+     "page": "group(5)",
+     "name_desc": "user group file"
+    }
+   },
+   "documented": true
+  },
+  {
+   "knob": "/etc/shells",
+   "kind": "file",
+   "doc": {
+    "macos": {
+     "page": "shells(5)",
+     "name_desc": "shell database"
+    },
+    "ubuntu": {
+     "page": "shells(5)",
+     "name_desc": "pathnames of valid login shells"
+    }
+   },
+   "documented": true
+  },
+  {
+   "knob": "/etc/hosts",
+   "kind": "file",
+   "doc": {
+    "macos": {
+     "page": "hosts(5)",
+     "name_desc": "host name data base"
+    },
+    "ubuntu": {
+     "page": "hosts(5)",
+     "name_desc": "static table lookup for hostnames"
+    }
+   },
+   "documented": true
+  },
+  {
+   "knob": "/etc/services",
+   "kind": "file",
+   "doc": {
+    "macos": {
+     "page": "services(5)",
+     "name_desc": "service name data base"
+    },
+    "ubuntu": {
+     "page": "services(5)",
+     "name_desc": "Internet network services list"
+    }
+   },
+   "documented": true
+  },
+  {
+   "knob": "/etc/protocols",
+   "kind": "file",
+   "doc": {
+    "macos": {
+     "page": "protocols(5)",
+     "name_desc": "protocol name data base"
+    },
+    "ubuntu": {
+     "page": "protocols(5)",
+     "name_desc": "protocols definition file"
+    }
+   },
+   "documented": true
+  },
+  {
+   "knob": "/etc/networks",
+   "kind": "file",
+   "doc": {
+    "macos": {
+     "page": "networks(5)",
+     "name_desc": "network name data base"
+    },
+    "ubuntu": {
+     "page": "networks(5)",
+     "name_desc": "network name information"
+    }
+   },
+   "documented": true
+  },
+  {
+   "knob": "/etc/aliases",
+   "kind": "file",
+   "doc": {
+    "macos": {
+     "page": "aliases(5)",
+     "name_desc": "Postfix local alias database format"
+    },
+    "ubuntu": null
+   },
+   "documented": true
+  },
+  {
+   "knob": "/etc/motd",
+   "kind": "file",
+   "doc": {
+    "macos": {
+     "page": "motd(5)",
+     "name_desc": "file containing message(s) of the day"
+    },
+    "ubuntu": {
+     "page": "motd(5)",
+     "name_desc": "message of the day"
+    }
+   },
+   "documented": true
+  },
+  {
+   "knob": "/etc/nologin",
+   "kind": "file",
+   "doc": {
+    "macos": {
+     "page": "nologin(5)",
+     "name_desc": "disallow logins"
+    },
+    "ubuntu": {
+     "page": "nologin(5)",
+     "name_desc": "prevent unprivileged users from logging into the system"
+    }
+   },
+   "documented": true
+  },
+  {
+   "knob": "/etc/fstab",
+   "kind": "file",
+   "doc": {
+    "macos": {
+     "page": "fstab(5)",
+     "name_desc": "static information about the filesystems"
+    },
+    "ubuntu": {
+     "page": "fstab(5)",
+     "name_desc": "static information about the filesystems"
+    }
+   },
+   "documented": true
+  },
+  {
+   "knob": "/etc/exports",
+   "kind": "file",
+   "doc": {
+    "macos": {
+     "page": "exports(5)",
+     "name_desc": "define remote mount points for"
+    },
+    "ubuntu": null
+   },
+   "documented": true
+  },
+  {
+   "knob": "/etc/crontab",
+   "kind": "file",
+   "doc": {
+    "macos": {
+     "page": "crontab(5)",
+     "name_desc": "tables for driving cron"
+    },
+    "ubuntu": {
+     "page": "crontab(5)",
+     "name_desc": "tables for driving cron"
+    }
+   },
+   "documented": true
+  },
+  {
+   "knob": "/etc/ssh/ssh_config",
+   "kind": "file",
+   "doc": {
+    "macos": {
+     "page": "ssh_config(5)",
+     "name_desc": "OpenSSH client configuration file"
+    },
+    "ubuntu": null
+   },
+   "documented": true
+  },
+  {
+   "knob": "/etc/ssh/sshd_config",
+   "kind": "file",
+   "doc": {
+    "macos": {
+     "page": "sshd_config(5)",
+     "name_desc": "OpenSSH daemon configuration file"
+    },
+    "ubuntu": null
+   },
+   "documented": true
+  },
+  {
+   "knob": "~/.ssh/config",
+   "kind": "file",
+   "doc": {
+    "macos": {
+     "page": "ssh_config(5)",
+     "name_desc": "OpenSSH client configuration file"
+    },
+    "ubuntu": null
+   },
+   "documented": true
+  },
+  {
+   "knob": "/etc/sudoers",
+   "kind": "file",
+   "doc": {
+    "macos": {
+     "page": "sudoers(5)",
+     "name_desc": "default sudo security policy plugin"
+    },
+    "ubuntu": null
+   },
+   "documented": true
+  },
+  {
+   "knob": "/etc/sudoers.d",
+   "kind": "dir",
+   "doc": {
+    "macos": {
+     "page": "sudoers(5)",
+     "name_desc": "default sudo security policy plugin"
+    },
+    "ubuntu": null
+   },
+   "documented": true
+  },
+  {
+   "knob": "/etc/sudo.conf",
+   "kind": "file",
+   "doc": {
+    "macos": {
+     "page": "sudo.conf(5)",
+     "name_desc": "configuration for sudo front-end"
+    },
+    "ubuntu": null
+   },
+   "documented": true
+  },
+  {
+   "knob": "/etc/pam.conf",
+   "kind": "file",
+   "doc": {
+    "macos": {
+     "page": "pam.conf(5)",
+     "name_desc": "PAM policy file format"
+    },
+    "ubuntu": {
+     "page": "pam.conf(5)",
+     "name_desc": "PAM configuration files"
+    }
+   },
+   "documented": true
+  },
+  {
+   "knob": "/etc/sysctl.conf",
+   "kind": "file",
+   "doc": {
+    "macos": {
+     "page": "sysctl.conf(5)",
+     "name_desc": "kernel state defaults"
+    },
+    "ubuntu": {
+     "page": "sysctl.conf(5)",
+     "name_desc": "Linux kernel configuration parameters"
+    }
+   },
+   "documented": true
+  },
+  {
+   "knob": "/etc/sysctl.d",
+   "kind": "dir",
+   "doc": {
+    "ubuntu": {
+     "page": "sysctl.d(5)",
+     "name_desc": "Configure kernel parameters at boot"
+    },
+    "macos": null
+   },
+   "documented": true
+  },
+  {
+   "knob": "kern.maxfiles",
+   "kind": "kernel",
+   "doc": {
+    "macos": null
+   },
+   "documented": true,
+   "named_in_program_pages": {
+    "macos": [
+     "os/man/man8/sysctl.8",
+     "programs/sysctl/man/man8/sysctl.8"
+    ],
+    "ubuntu": []
+   }
+  },
+  {
+   "knob": "iogpu.wired_limit_mb",
+   "kind": "kernel",
+   "doc": {
+    "macos": null
+   },
+   "documented": false,
+   "named_in_program_pages": {
+    "macos": [],
+    "ubuntu": []
+   }
+  },
+  {
+   "knob": "vm.swappiness",
+   "kind": "kernel",
+   "doc": {
+    "ubuntu": {
+     "page": "proc_sys_vm(5)",
+     "name_desc": "virtual memory subsystem"
+    }
+   },
+   "documented": true
+  },
+  {
+   "knob": "net.ipv4.ip_forward",
+   "kind": "kernel",
+   "doc": {
+    "ubuntu": {
+     "page": "proc_sys_net_ipv4(5)",
+     "name_desc": "IPv4"
+    }
+   },
+   "documented": true
+  },
+  {
+   "knob": "kernel.sysrq",
+   "kind": "kernel",
+   "doc": {
+    "ubuntu": {
+     "page": "proc_sys_kernel(5)",
+     "name_desc": "control a range of kernel parameters"
+    }
+   },
+   "documented": true
+  },
+  {
+   "knob": "/etc/resolv.conf",
+   "kind": "file",
+   "doc": {
+    "macos": null,
+    "ubuntu": {
+     "page": "resolv.conf(5)",
+     "name_desc": "resolver configuration file"
+    }
+   },
+   "documented": true
+  },
+  {
+   "knob": "/etc/nsswitch.conf",
+   "kind": "file",
+   "doc": {
+    "ubuntu": {
+     "page": "nsswitch.conf(5)",
+     "name_desc": "Name Service Switch configuration file"
+    },
+    "macos": null
+   },
+   "documented": true
+  },
+  {
+   "knob": "/etc/launchd.conf",
+   "kind": "file",
+   "doc": {
+    "macos": null
+   },
+   "documented": true,
+   "named_in_program_pages": {
+    "macos": [
+     "os/man/man1/launchctl.1",
+     "programs/launchctl/man/man1/launchctl.1"
+    ],
+    "ubuntu": []
+   }
+  },
+  {
+   "knob": "~/Library/LaunchAgents/*.plist",
+   "kind": "file",
+   "doc": {
+    "macos": {
+     "page": "launchd.plist(5)",
+     "name_desc": "System wide and per-user daemon/agent configuration files"
+    }
+   },
+   "documented": true
+  },
+  {
+   "knob": "/Library/LaunchDaemons/*.plist",
+   "kind": "file",
+   "doc": {
+    "macos": {
+     "page": "launchd.plist(5)",
+     "name_desc": "System wide and per-user daemon/agent configuration files"
+    }
+   },
+   "documented": true
+  },
+  {
+   "knob": "/etc/systemd/system/*.service",
+   "kind": "file",
+   "doc": {
+    "ubuntu": {
+     "page": "systemd.service(5)",
+     "name_desc": "Service unit configuration"
+    }
+   },
+   "documented": true
+  },
+  {
+   "knob": "/etc/systemd/system/*.timer",
+   "kind": "file",
+   "doc": {
+    "ubuntu": {
+     "page": "systemd.timer(5)",
+     "name_desc": "Timer unit configuration"
+    }
+   },
+   "documented": true
+  },
+  {
+   "knob": "/etc/systemd/system/*.conf",
+   "kind": "drop-in",
+   "doc": {
+    "ubuntu": {
+     "page": "systemd.unit(5)",
+     "name_desc": "Unit configuration"
+    }
+   },
+   "documented": true
+  },
+  {
+   "knob": "/etc/systemd/journald.conf",
+   "kind": "file",
+   "doc": {
+    "ubuntu": {
+     "page": "journald.conf(5)",
+     "name_desc": "Journal service configuration files"
+    }
+   },
+   "documented": true
+  },
+  {
+   "knob": "/etc/systemd/logind.conf",
+   "kind": "file",
+   "doc": {
+    "ubuntu": {
+     "page": "logind.conf(5)",
+     "name_desc": "Login manager configuration files"
+    }
+   },
+   "documented": true
+  },
+  {
+   "knob": "/etc/tmpfiles.d",
+   "kind": "dir",
+   "doc": {
+    "ubuntu": {
+     "page": "tmpfiles.d(5)",
+     "name_desc": "Configuration for creation, deletion, and cleaning of files and directories"
+    },
+    "macos": null
+   },
+   "documented": true
+  },
+  {
+   "knob": "/etc/modules-load.d",
+   "kind": "dir",
+   "doc": {
+    "ubuntu": {
+     "page": "modules-load.d(5)",
+     "name_desc": "Configure kernel modules to load at boot"
+    },
+    "macos": null
+   },
+   "documented": true
+  },
+  {
+   "knob": "/etc/localtime",
+   "kind": "file",
+   "doc": {
+    "macos": null,
+    "ubuntu": {
+     "page": "localtime(5)",
+     "name_desc": "Local timezone configuration file"
+    }
+   },
+   "documented": true
+  },
+  {
+   "knob": "/etc/locale.conf",
+   "kind": "file",
+   "doc": {
+    "ubuntu": {
+     "page": "locale.conf(5)",
+     "name_desc": "Configuration file for locale settings"
+    },
+    "macos": null
+   },
+   "documented": true
+  },
+  {
+   "knob": "/etc/vconsole.conf",
+   "kind": "file",
+   "doc": {
+    "ubuntu": null,
+    "macos": null
+   },
+   "documented": false,
+   "named_in_program_pages": {
+    "macos": [],
+    "ubuntu": []
+   }
+  },
+  {
+   "knob": "/etc/os-release",
+   "kind": "file",
+   "doc": {
+    "ubuntu": {
+     "page": "os-release(5)",
+     "name_desc": "Operating system identification"
+    },
+    "macos": null
+   },
+   "documented": true
+  },
+  {
+   "knob": "/etc/asl.conf",
+   "kind": "file",
+   "doc": {
+    "macos": {
+     "page": "asl.conf(5)",
+     "name_desc": "configuration file for"
+    }
+   },
+   "documented": true
+  },
+  {
+   "knob": "/etc/syslog.conf",
+   "kind": "file",
+   "doc": {
+    "macos": {
+     "page": "syslog.conf(5)",
+     "name_desc": "syslogd 8"
+    }
+   },
+   "documented": true
+  },
+  {
+   "knob": "/etc/newsyslog.conf",
+   "kind": "file",
+   "doc": {
+    "macos": {
+     "page": "newsyslog.conf(5)",
+     "name_desc": "newsyslog 8"
+    }
+   },
+   "documented": true
+  },
+  {
+   "knob": "/etc/paths",
+   "kind": "file",
+   "doc": {
+    "macos": null
+   },
+   "documented": true,
+   "named_in_program_pages": {
+    "macos": [
+     "os/man/man8/path_helper.8",
+     "programs/path_helper/man/man8/path_helper.8"
+    ],
+    "ubuntu": []
+   }
+  },
+  {
+   "knob": "/etc/paths.d",
+   "kind": "dir",
+   "doc": {
+    "macos": null
+   },
+   "documented": true,
+   "named_in_program_pages": {
+    "macos": [
+     "os/man/man8/path_helper.8",
+     "programs/path_helper/man/man8/path_helper.8"
+    ],
+    "ubuntu": []
+   }
+  },
+  {
+   "knob": "/etc/profile",
+   "kind": "file",
+   "doc": {
+    "macos": null,
+    "ubuntu": null
+   },
+   "documented": true,
+   "named_in_program_pages": {
+    "macos": [
+     "os/man/man1/sh.1",
+     "os/man/man1/zshall.1",
+     "os/man/man1/zsh.1"
+    ],
+    "ubuntu": [
+     "os/man/man1/dash.1.gz",
+     "os/man/man1/bash.1.gz",
+     "programs/bash/man/man1/bash.1.gz"
+    ]
+   }
+  },
+  {
+   "knob": "/etc/profile.d",
+   "kind": "dir",
+   "doc": {
+    "ubuntu": null,
+    "macos": null
+   },
+   "documented": false,
+   "named_in_program_pages": {
+    "macos": [],
+    "ubuntu": []
+   }
+  },
+  {
+   "knob": "/etc/environment",
+   "kind": "file",
+   "doc": {
+    "ubuntu": null
+   },
+   "documented": true,
+   "named_in_program_pages": {
+    "macos": [
+     "os/man/man8/pam_env.8"
+    ],
+    "ubuntu": [
+     "os/man/man8/pam_getenv.8.gz",
+     "os/man/man8/cron.8.gz",
+     "os/man/man8/pam_env.8.gz"
+    ]
+   }
+  },
+  {
+   "knob": "/etc/ld.so.conf.d",
+   "kind": "dir",
+   "doc": {
+    "ubuntu": null,
+    "macos": null
+   },
+   "documented": false,
+   "named_in_program_pages": {
+    "macos": [],
+    "ubuntu": []
+   }
+  },
+  {
+   "knob": "/etc/manpath.config",
+   "kind": "file",
+   "doc": {
+    "ubuntu": {
+     "page": "manpath(5)",
+     "name_desc": "format of the /etc/manpath.config file"
+    },
+    "macos": null
+   },
+   "documented": true
+  },
+  {
+   "knob": "/etc/security/limits.conf",
+   "kind": "file",
+   "doc": {
+    "ubuntu": {
+     "page": "limits.conf(5)",
+     "name_desc": "configuration file for the pam_limits module"
+    },
+    "macos": null
+   },
+   "documented": true
+  },
+  {
+   "knob": "/etc/login.defs",
+   "kind": "file",
+   "doc": {
+    "ubuntu": {
+     "page": "login.defs(5)",
+     "name_desc": "shadow password suite configuration"
+    },
+    "macos": null
+   },
+   "documented": true
+  },
+  {
+   "knob": "/etc/securetty",
+   "kind": "file",
+   "doc": {
+    "ubuntu": {
+     "page": "securetty(5)",
+     "name_desc": "list of terminals on which root is allowed to login"
+    },
+    "macos": null
+   },
+   "documented": true
+  },
+  {
+   "knob": "/etc/pf.conf",
+   "kind": "file",
+   "doc": {
+    "macos": {
+     "page": "pf.conf(5)",
+     "name_desc": "packet filter configuration file"
+    }
+   },
+   "documented": true
+  },
+  {
+   "knob": "/etc/auto_master",
+   "kind": "file",
+   "doc": {
+    "macos": {
+     "page": "auto_master(5)",
+     "name_desc": "automounter master map"
+    }
+   },
+   "documented": true
+  },
+  {
+   "knob": "/etc/synthetic.conf",
+   "kind": "file",
+   "doc": {
+    "macos": {
+     "page": "synthetic.conf(5)",
+     "name_desc": "synthetic symbolic link and directory manifest"
+    }
+   },
+   "documented": true
+  },
+  {
+   "knob": "PATH",
+   "kind": "env",
+   "doc": {},
+   "documented": true,
+   "named_in_program_pages": {
+    "macos": [
+     "os/man/man1/env.1",
+     "os/man/man1/unzipsfx.1",
+     "os/man/man1/realpath.1"
+    ],
+    "ubuntu": [
+     "os/man/man1/su.1.gz",
+     "os/man/man1/dbus-send.1.gz",
+     "os/man/man1/gzexe.1.gz"
+    ]
+   },
+   "documented_by_cards": [
+    "busybox",
+    "csh",
+    "dash",
+    "find",
+    "gfind",
+    "init",
+    "less",
+    "login",
+    "manpath",
+    "more"
+   ],
+   "n_cards": 24
+  },
+  {
+   "knob": "HOME",
+   "kind": "env",
+   "doc": {},
+   "documented": true,
+   "named_in_program_pages": {
+    "macos": [
+     "os/man/man1/rview.1",
+     "os/man/man1/perldata.1",
+     "os/man/man1/perldebug.1"
+    ],
+    "ubuntu": [
+     "os/man/man1/su.1.gz",
+     "os/man/man1/dpkg.1.gz",
+     "os/man/man1/runuser.1.gz"
+    ]
+   },
+   "documented_by_cards": [
+    "bashbug",
+    "cal",
+    "cfdisk",
+    "column",
+    "csh",
+    "curl",
+    "dash",
+    "dmesg",
+    "fdisk",
+    "gawkbug"
+   ],
+   "n_cards": 42
+  },
+  {
+   "knob": "TMPDIR",
+   "kind": "env",
+   "doc": {},
+   "documented": true,
+   "named_in_program_pages": {
+    "macos": [
+     "os/man/man1/cups.1",
+     "os/man/man1/gpudebug.1",
+     "os/man/man1/zdiff.1"
+    ],
+    "ubuntu": [
+     "os/man/man1/dpkg.1.gz",
+     "os/man/man1/rust-sort.1.gz",
+     "os/man/man1/tempfile.1.gz"
+    ]
+   },
+   "documented_by_cards": [
+    "bashbug",
+    "gawkbug",
+    "gnumktemp",
+    "gpatch",
+    "gpudebug",
+    "mail",
+    "mktemp",
+    "patch",
+    "pax",
+    "sdiff"
+   ],
+   "n_cards": 13
+  },
+  {
+   "knob": "SSH_AUTH_SOCK",
+   "kind": "env",
+   "doc": {},
+   "documented": true,
+   "named_in_program_pages": {
+    "macos": [
+     "os/man/man1/slogin.1",
+     "os/man/man1/ssh.1",
+     "os/man/man1/ssh-add.1"
+    ],
+    "ubuntu": []
+   },
+   "documented_by_cards": [
+    "slogin",
+    "ssh",
+    "ssh-add",
+    "ssh-agent"
+   ],
+   "n_cards": 4
+  },
+  {
+   "knob": "DYLD_LIBRARY_PATH",
+   "kind": "env",
+   "doc": {},
+   "documented": false,
+   "named_in_program_pages": {
+    "macos": [
+     "os/man/man1/plockstat.1",
+     "os/man/man1/perl5300delta.1",
+     "os/man/man1/perl5282delta.1"
+    ],
+    "ubuntu": []
+   },
+   "documented_by_cards": [],
+   "n_cards": 0
+  },
+  {
+   "knob": "DYLD_INSERT_LIBRARIES",
+   "kind": "env",
+   "doc": {},
+   "documented": false,
+   "named_in_program_pages": {
+    "macos": [
+     "os/man/man1/dyld.1"
+    ],
+    "ubuntu": []
+   },
+   "documented_by_cards": [],
+   "n_cards": 0
+  },
+  {
+   "knob": "LANG",
+   "kind": "env",
+   "doc": {},
+   "documented": true,
+   "named_in_program_pages": {
+    "macos": [
+     "os/man/man1/csplit.1",
+     "os/man/man1/zshcompsys.1",
+     "os/man/man1/perl5005delta.1"
+    ],
+    "ubuntu": [
+     "os/man/man1/dpkg-query.1.gz",
+     "os/man/man1/systemd-run.1.gz",
+     "os/man/man1/nroff.1.gz"
+    ]
+   },
+   "documented_by_cards": [
+    "bsdcpio",
+    "bsdtar",
+    "cpio",
+    "csh",
+    "csplit",
+    "find",
+    "fuser",
+    "gfind",
+    "grep",
+    "less"
+   ],
+   "n_cards": 26
+  },
+  {
+   "knob": "LC_ALL",
+   "kind": "env",
+   "doc": {},
+   "documented": true,
+   "named_in_program_pages": {
+    "macos": [
+     "os/man/man1/csplit.1",
+     "os/man/man1/zshcompsys.1",
+     "os/man/man1/perl5005delta.1"
+    ],
+    "ubuntu": [
+     "os/man/man1/preconv.1.gz",
+     "os/man/man1/nroff.1.gz",
+     "os/man/man1/grep.1.gz"
+    ]
+   },
+   "documented_by_cards": [
+    "find",
+    "fuser",
+    "gfind",
+    "grep",
+    "locale",
+    "makewhatis",
+    "man",
+    "nroff",
+    "service",
+    "sort"
+   ],
+   "n_cards": 10
+  },
+  {
+   "knob": "EDITOR",
+   "kind": "env",
+   "doc": {},
+   "documented": true,
+   "named_in_program_pages": {
+    "macos": [
+     "os/man/man1/more.1.gz",
+     "os/man/man1/crontab.1",
+     "os/man/man1/tcsh.1"
+    ],
+    "ubuntu": [
+     "os/man/man1/more.1.gz",
+     "os/man/man1/sensible-browser.1.gz",
+     "os/man/man1/dash.1.gz"
+    ]
+   },
+   "documented_by_cards": [
+    "bashbug",
+    "csh",
+    "gawkbug",
+    "less",
+    "mail",
+    "more",
+    "open",
+    "reportbug",
+    "sdiff",
+    "sudo"
+   ],
+   "n_cards": 14
+  },
+  {
+   "knob": "VISUAL",
+   "kind": "env",
+   "doc": {},
+   "documented": true,
+   "named_in_program_pages": {
+    "macos": [
+     "os/man/man1/more.1.gz",
+     "os/man/man1/crontab.1",
+     "os/man/man1/tcsh.1"
+    ],
+    "ubuntu": [
+     "os/man/man1/more.1.gz",
+     "os/man/man1/sensible-editor.1.gz",
+     "os/man/man1/select-editor.1.gz"
+    ]
+   },
+   "documented_by_cards": [
+    "csh",
+    "less",
+    "mail",
+    "more",
+    "reportbug",
+    "sdiff",
+    "sudo",
+    "sudoedit",
+    "tcsh",
+    "vipw"
+   ],
+   "n_cards": 11
+  },
+  {
+   "knob": "PAGER",
+   "kind": "env",
+   "doc": {},
+   "documented": true,
+   "named_in_program_pages": {
+    "macos": [
+     "os/man/man1/perldebug.1",
+     "os/man/man1/zshzftpsys.1",
+     "os/man/man1/mandoc.1"
+    ],
+    "ubuntu": [
+     "os/man/man1/dpkg.1.gz",
+     "os/man/man1/systemd-inhibit.1.gz",
+     "os/man/man1/journalctl.1.gz"
+    ]
+   },
+   "documented_by_cards": [
+    "debugfs",
+    "mail",
+    "man",
+    "mandoc",
+    "ri",
+    "tnftp",
+    "zless",
+    "zmore"
+   ],
+   "n_cards": 8
+  },
+  {
+   "knob": "TERM",
+   "kind": "env",
+   "doc": {},
+   "documented": true,
+   "named_in_program_pages": {
+    "macos": [
+     "os/man/man1/csplit.1",
+     "os/man/man1/tset.1",
+     "os/man/man1/more.1.gz"
+    ],
+    "ubuntu": [
+     "os/man/man1/su.1.gz",
+     "os/man/man1/runuser.1.gz",
+     "os/man/man1/systemd-inhibit.1.gz"
+    ]
+   },
+   "documented_by_cards": [
+    "csh",
+    "dash",
+    "less",
+    "login",
+    "ls",
+    "more",
+    "reset",
+    "screen",
+    "service",
+    "su"
+   ],
+   "n_cards": 13
+  },
+  {
+   "knob": "XDG_CONFIG_HOME",
+   "kind": "env",
+   "doc": {},
+   "documented": true,
+   "named_in_program_pages": {
+    "macos": [
+     "os/man/man1/rview.1",
+     "os/man/man1/rvim.1",
+     "os/man/man1/more.1.gz"
+    ],
+    "ubuntu": [
+     "os/man/man1/systemd.1.gz",
+     "os/man/man1/hexdump.1.gz",
+     "os/man/man1/top.1.gz"
+    ]
+   },
+   "documented_by_cards": [
+    "curl",
+    "less",
+    "more"
+   ],
+   "n_cards": 3
+  },
+  {
+   "knob": "SUDO_ASKPASS",
+   "kind": "env",
+   "doc": {},
+   "documented": true,
+   "named_in_program_pages": {
+    "macos": [
+     "os/man/man8/sudo.8",
+     "programs/sudo/man/man8/sudo.8"
+    ],
+    "ubuntu": []
+   },
+   "documented_by_cards": [
+    "sudo",
+    "sudoedit"
+   ],
+   "n_cards": 2
+  },
+  {
+   "knob": "http_proxy",
+   "kind": "env",
+   "doc": {},
+   "documented": true,
+   "named_in_program_pages": {
+    "macos": [
+     "os/man/man1/perl5160delta.1",
+     "os/man/man1/curl.1",
+     "programs/curl/man/man1/curl.1"
+    ],
+    "ubuntu": [
+     "os/man/man1/tnftp.1.gz",
+     "os/man/man1/apt-transport-http.1.gz",
+     "os/man/man1/wget.1.gz"
+    ]
+   },
+   "documented_by_cards": [
+    "curl",
+    "querybts",
+    "reportbug",
+    "tnftp"
+   ],
+   "n_cards": 4
+  },
+  {
+   "knob": "MANPATH",
+   "kind": "env",
+   "doc": {},
+   "documented": true,
+   "named_in_program_pages": {
+    "macos": [
+     "os/man/man1/perldebug.1",
+     "os/man/man1/perltie.1",
+     "os/man/man1/mandoc.1"
+    ],
+    "ubuntu": [
+     "os/man/man1/manpath.1.gz",
+     "os/man/man1/apropos.1.gz",
+     "os/man/man1/man.1.gz"
+    ]
+   },
+   "documented_by_cards": [
+    "apropos",
+    "catman",
+    "makewhatis",
+    "man",
+    "manpath",
+    "whatis",
+    "whereis"
+   ],
+   "n_cards": 7
+  },
+  {
+   "knob": "CDPATH",
+   "kind": "env",
+   "doc": {},
+   "documented": true,
+   "named_in_program_pages": {
+    "macos": [
+     "os/man/man1/perlsec.1",
+     "os/man/man1/perltoc.1",
+     "os/man/man1/ksh.1"
+    ],
+    "ubuntu": [
+     "os/man/man1/dash.1.gz",
+     "os/man/man1/bash.1.gz",
+     "programs/bash/man/man1/bash.1.gz"
+    ]
+   },
+   "documented_by_cards": [
+    "dash"
+   ],
+   "n_cards": 1
+  },
+  {
+   "knob": "PS1",
+   "kind": "env",
+   "doc": {},
+   "documented": true,
+   "named_in_program_pages": {
+    "macos": [
+     "os/man/man1/zshcontrib.1",
+     "os/man/man1/ksh.1",
+     "os/man/man1/bash.1"
+    ],
+    "ubuntu": [
+     "os/man/man1/dash.1.gz",
+     "os/man/man1/intro.1.gz",
+     "os/man/man1/bash.1.gz"
+    ]
+   },
+   "documented_by_cards": [
+    "dash",
+    "lesspipe"
+   ],
+   "n_cards": 2
+  },
+  {
+   "knob": "IFS",
+   "kind": "env",
+   "doc": {},
+   "documented": true,
+   "named_in_program_pages": {
+    "macos": [
+     "os/man/man1/perl586delta.1",
+     "os/man/man1/perlsec.1",
+     "os/man/man1/zshall.1"
+    ],
+    "ubuntu": [
+     "os/man/man1/dash.1.gz",
+     "os/man/man1/flock.1.gz",
+     "os/man/man1/bash.1.gz"
+    ]
+   },
+   "documented_by_cards": [
+    "dash"
+   ],
+   "n_cards": 1
+  },
+  {
+   "knob": "MAIL",
+   "kind": "env",
+   "doc": {},
+   "documented": true,
+   "named_in_program_pages": {
+    "macos": [
+     "os/man/man1/zshzftpsys.1",
+     "os/man/man1/postalias.1",
+     "os/man/man1/postdrop.1"
+    ],
+    "ubuntu": [
+     "os/man/man1/dash.1.gz",
+     "os/man/man1/login.1.gz",
+     "os/man/man1/bash.1.gz"
+    ]
+   },
+   "documented_by_cards": [
+    "dash",
+    "login",
+    "mail",
+    "slogin",
+    "ssh",
+    "sudo",
+    "sudoedit"
+   ],
+   "n_cards": 7
+  },
+  {
+   "knob": "NSGlobalDomain (defaults -g)",
+   "kind": "defaults",
+   "doc": {
+    "macos": null
+   },
+   "documented": true,
+   "named_in_program_pages": {
+    "macos": [
+     "os/man/man1/head.1",
+     "os/man/man1/pod2readme5.34.1",
+     "os/man/man1/rview.1"
+    ],
+    "ubuntu": [
+     "os/man/man1/su.1.gz",
+     "os/man/man1/dbus-send.1.gz",
+     "os/man/man1/dpkg.1.gz"
+    ]
+   }
+  },
+  {
+   "knob": "com.apple.dock",
+   "kind": "defaults",
+   "doc": {
+    "macos": null
+   },
+   "documented": false,
+   "named_in_program_pages": {
+    "macos": [],
+    "ubuntu": []
+   }
+  },
+  {
+   "knob": "com.apple.finder",
+   "kind": "defaults",
+   "doc": {
+    "macos": null
+   },
+   "documented": false,
+   "named_in_program_pages": {
+    "macos": [],
+    "ubuntu": []
+   }
+  }
+ ],
+ "sys_tools": {
+  "macos": {
+   "n": 33,
+   "with_card": 33,
+   "tools": [
+    {
+     "tool": "sysctl",
+     "card": true
+    },
+    {
+     "tool": "nvram",
+     "card": true
+    },
+    {
+     "tool": "csrutil",
+     "card": true
+    },
+    {
+     "tool": "spctl",
+     "card": true
+    },
+    {
+     "tool": "defaults",
+     "card": true
+    },
+    {
+     "tool": "plutil",
+     "card": true
+    },
+    {
+     "tool": "scutil",
+     "card": true
+    },
+    {
+     "tool": "launchctl",
+     "card": true
+    },
+    {
+     "tool": "systemsetup",
+     "card": true
+    },
+    {
+     "tool": "system_profiler",
+     "card": true
+    },
+    {
+     "tool": "diskutil",
+     "card": true
+    },
+    {
+     "tool": "networksetup",
+     "card": true
+    },
+    {
+     "tool": "pmset",
+     "card": true
+    },
+    {
+     "tool": "ioreg",
+     "card": true
+    },
+    {
+     "tool": "security",
+     "card": true
+    },
+    {
+     "tool": "dscacheutil",
+     "card": true
+    },
+    {
+     "tool": "hostname",
+     "card": true
+    },
+    {
+     "tool": "sw_vers",
+     "card": true
+    },
+    {
+     "tool": "softwareupdate",
+     "card": true
+    },
+    {
+     "tool": "path_helper",
+     "card": true
+    },
+    {
+     "tool": "manpath",
+     "card": true
+    },
+    {
+     "tool": "log",
+     "card": true
+    },
+    {
+     "tool": "spindump",
+     "card": true
+    },
+    {
+     "tool": "xattr",
+     "card": true
+    },
+    {
+     "tool": "installer",
+     "card": true
+    },
+    {
+     "tool": "dscl",
+     "card": true
+    },
+    {
+     "tool": "kextstat",
+     "card": true
+    },
+    {
+     "tool": "kmutil",
+     "card": true
+    },
+    {
+     "tool": "bless",
+     "card": true
+    },
+    {
+     "tool": "fdesetup",
+     "card": true
+    },
+    {
+     "tool": "sharing",
+     "card": true
+    },
+    {
+     "tool": "sysadminctl",
+     "card": true
+    },
+    {
+     "tool": "profiles",
+     "card": true
+    }
+   ]
+  },
+  "linux": {
+   "n": 29,
+   "with_card": 27,
+   "tools": [
+    {
+     "tool": "sysctl",
+     "card": true
+    },
+    {
+     "tool": "systemctl",
+     "card": true
+    },
+    {
+     "tool": "journalctl",
+     "card": true
+    },
+    {
+     "tool": "systemd-analyze",
+     "card": true
+    },
+    {
+     "tool": "systemd-run",
+     "card": true
+    },
+    {
+     "tool": "hostnamectl",
+     "card": true
+    },
+    {
+     "tool": "localectl",
+     "card": true
+    },
+    {
+     "tool": "timedatectl",
+     "card": true
+    },
+    {
+     "tool": "loginctl",
+     "card": true
+    },
+    {
+     "tool": "udevadm",
+     "card": true
+    },
+    {
+     "tool": "modprobe",
+     "card": true
+    },
+    {
+     "tool": "syslogd",
+     "card": false
+    },
+    {
+     "tool": "dpkg",
+     "card": true
+    },
+    {
+     "tool": "apt",
+     "card": true
+    },
+    {
+     "tool": "apt-config",
+     "card": true
+    },
+    {
+     "tool": "rpm",
+     "card": true
+    },
+    {
+     "tool": "dnf",
+     "card": true
+    },
+    {
+     "tool": "pacman",
+     "card": true
+    },
+    {
+     "tool": "apk",
+     "card": false
+    },
+    {
+     "tool": "nixos-option",
+     "card": true
+    },
+    {
+     "tool": "update-ca-certificates",
+     "card": true
+    },
+    {
+     "tool": "update-alternatives",
+     "card": true
+    },
+    {
+     "tool": "ldconfig",
+     "card": true
+    },
+    {
+     "tool": "systemd-cat",
+     "card": true
+    },
+    {
+     "tool": "systemd-path",
+     "card": true
+    },
+    {
+     "tool": "systemd-tmpfiles",
+     "card": true
+    },
+    {
+     "tool": "systemd-sysusers",
+     "card": true
+    },
+    {
+     "tool": "resolvectl",
+     "card": true
+    },
+    {
+     "tool": "networkctl",
+     "card": true
+    }
+   ]
+  }
+ },
+ "env_documented_by_programs": {
+  "AFSUSER": [
+   "csh",
+   "tcsh"
+  ],
+  "ALL_PROXY": [
+   "curl"
+  ],
+  "APPDATA": [
+   "curl"
+  ],
+  "APPLE_SSH_ADD_BEHAVIOR": [
+   "ssh-add"
+  ],
+  "AUTHORS": [
+   "nixos-rebuild"
+  ],
+  "AWK": [
+   "tzselect"
+  ],
+  "BASH_ENV": [
+   "lesspipe",
+   "man",
+   "man.man-db"
+  ],
+  "BC_BANNER": [
+   "bc"
+  ],
+  "BC_DIGIT_CLAMP": [
+   "bc"
+  ],
+  "BC_ENV_ARGS": [
+   "bc"
+  ],
+  "BC_EXPR_EXIT": [
+   "bc"
+  ],
+  "BC_LINE_LENGTH": [
+   "bc"
+  ],
+  "BC_PROMPT": [
+   "bc"
+  ],
+  "BC_SIGINT_RESET": [
+   "bc"
+  ],
+  "BC_TTY_MODE": [
+   "bc"
+  ],
+  "BLOCKSIZE": [
+   "df",
+   "du",
+   "ls"
+  ],
+  "BROWSER": [
+   "man",
+   "sensible-browser"
+  ],
+  "CDPATH": [
+   "dash"
+  ],
+  "CLICOLOR": [
+   "ls"
+  ],
+  "CLICOLOR_FORCE": [
+   "ls"
+  ],
+  "CMD_ENV": [
+   "ps"
+  ],
+  "COLORFGBG": [
+   "ip"
+  ],
+  "COLORTERM": [
+   "login",
+   "ls"
+  ],
+  "COLUMNS": [
+   "column",
+   "csh",
+   "curl",
+   "less",
+   "ls",
+   "more",
+   "ps",
+   "sed",
+   "tcsh",
+   "tput"
+  ],
+  "COMMAND_LINE_INSTALL": [
+   "installer"
+  ],
+  "CONSOLE": [
+   "init"
+  ],
+  "CPATH": [
+   "pkgconf"
+  ],
+  "CPLUS_INCLUDE_PATH": [
+   "pkgconf"
+  ],
+  "CURL_CA_BUNDLE": [
+   "curl"
+  ],
+  "CURL_HOME": [
+   "curl"
+  ],
+  "CURL_SSL_BACKEND": [
+   "curl"
+  ],
+  "CVSIGNORE": [
+   "rsync"
+  ],
+  "C_INCLUDE_PATH": [
+   "pkgconf"
+  ],
+  "DATA": [
+   "ntfscat",
+   "ntfsfallocate",
+   "ntfstruncate"
+  ],
+  "DB_HOME": [
+   "db_archive",
+   "db_checkpoint",
+   "db_deadlock",
+   "db_dump",
+   "db_load",
+   "db_printlog",
+   "db_recover",
+   "db_stat",
+   "db_upgrade",
+   "db_verify"
+  ],
+  "DC_DIGIT_CLAMP": [
+   "dc"
+  ],
+  "DC_ENV_ARGS": [
+   "dc"
+  ],
+  "DC_EXPR_EXIT": [
+   "dc"
+  ],
+  "DC_LINE_LENGTH": [
+   "dc"
+  ],
+  "DC_PROMPT": [
+   "dc"
+  ],
+  "DC_SIGINT_RESET": [
+   "dc"
+  ],
+  "DC_TTY_MODE": [
+   "dc"
+  ],
+  "DEAD": [
+   "mail"
+  ],
+  "DEBEMAIL": [
+   "reportbug"
+  ],
+  "DEBFULLNAME": [
+   "reportbug"
+  ],
+  "DEBIAN_HAS_FRONTEND": [
+   "update-passwd"
+  ],
+  "DEBNAME": [
+   "reportbug"
+  ],
+  "DEBUGFS_PAGER": [
+   "debugfs"
+  ],
+  "DEFAULTCHARSET": [
+   "validlocale"
+  ],
+  "DESTDIR": [
+   "pkgconf"
+  ],
+  "DICPATH": [
+   "hunspell"
+  ],
+  "DICTIONARY": [
+   "hunspell"
+  ],
+  "DIFFCOLORS": [
+   "diff"
+  ],
+  "DIRMNGR_LDAP_PASS": [
+   "dirmngr_ldap"
+  ],
+  "DISPLAY": [
+   "csh",
+   "mtr",
+   "slogin",
+   "ssh",
+   "ssh-add",
+   "tcsh"
+  ],
+  "DITTOABORT": [
+   "ditto"
+  ],
+  "DITTOKEEPBINARIESDIR": [
+   "ditto"
+  ],
+  "DITTOKEEPBINARIESPATTERN": [
+   "ditto"
+  ],
+  "DITTONORSRC": [
+   "ditto"
+  ],
+  "DITTO_TEST_OPTIONS": [
+   "ditto"
+  ],
+  "DMEVENTD_THIN_POOL_DATA": [
+   "dmeventd"
+  ],
+  "DMEVENTD_THIN_POOL_METADATA": [
+   "dmeventd"
+  ],
+  "DMEVENTD_VDO_POOL": [
+   "dmeventd"
+  ],
+  "DM_DEBUG_WITH_LINE_NUMBERS": [
+   "dmsetup"
+  ],
+  "DM_DEFAULT_NAME_MANGLING_MODE": [
+   "dmsetup"
+  ],
+  "DM_DEV_DIR": [
+   "dmsetup"
+  ],
+  "DM_UDEV_COOKIE": [
+   "dmsetup"
+  ],
+  "DNF5_FORCE_COLUMNS": [
+   "dnf5"
+  ],
+  "DNF5_FORCE_INTERACTIVE": [
+   "dnf5"
+  ],
+  "DNF5_PLUGINS_DIR": [
+   "dnf5"
+  ],
+  "DPKG_ROOT": [
+   "add-shell",
+   "remove-shell"
+  ],
+  "E2FSCK_CONFIG": [
+   "e2fsck",
+   "fsck.ext3"
+  ],
+  "EDITOR": [
+   "bashbug",
+   "csh",
+   "gawkbug",
+   "less",
+   "mail",
+   "more",
+   "open",
+   "reportbug",
+   "sdiff",
+   "sudo"
+  ],
+  "EMAIL": [
+   "reportbug"
+  ],
+  "ENV": [
+   "jq",
+   "man",
+   "man.man-db",
+   "zsh"
+  ],
+  "EXAMPLES": [
+   "nixos-option"
+  ],
+  "FEATURES": [
+   "portageq"
+  ],
+  "FILES": [
+   "nixos-rebuild"
+  ],
+  "FINGER": [
+   "finger"
+  ],
+  "FLOCKER": [
+   "flock"
+  ],
+  "FTPANONPASS": [
+   "tnftp"
+  ],
+  "FTPMODE": [
+   "tnftp"
+  ],
+  "FTPPROMPT": [
+   "tnftp"
+  ],
+  "FTPRPROMPT": [
+   "tnftp"
+  ],
+  "FTPSERVER": [
+   "tnftp"
+  ],
+  "FTPSERVERPORT": [
+   "tnftp"
+  ],
+  "FTPSSLNOVERIFY": [
+   "tnftp"
+  ],
+  "FTPUSERAGENT": [
+   "tnftp"
+  ],
+  "GNUPGHOME": [
+   "gpgv",
+   "gpgv-reference"
+  ],
+  "GNUSORT_COMPATIBLE_BLANKS": [
+   "sort"
+  ],
+  "GNUSORT_NUMERIC_COMPATIBILITY": [
+   "sort"
+  ],
+  "GREP": [
+   "lzegrep",
+   "lzfgrep",
+   "lzgrep",
+   "xzegrep",
+   "xzfgrep",
+   "xzgrep"
+  ],
+  "GREP_COLORS": [
+   "grep"
+  ],
+  "GREP_OPTIONS": [
+   "bzegrep",
+   "bzfgrep",
+   "bzgrep",
+   "egrep",
+   "fgrep",
+   "grep",
+   "zegrep",
+   "zfgrep",
+   "zgrep"
+  ],
+  "GROFF_AWK_INTERPRETER": [
+   "pdfroff"
+  ],
+  "GROFF_BIN_PATH": [
+   "groff",
+   "mmroff",
+   "nroff"
+  ],
+  "GROFF_COMMAND_PREFIX": [
+   "groff"
+  ],
+  "GROFF_ENCODING": [
+   "groff"
+  ],
+  "GROFF_FONT_PATH": [
+   "grodvi",
+   "groff",
+   "grolbp",
+   "grolj4",
+   "gropdf",
+   "grops",
+   "grotty",
+   "gxditview",
+   "troff"
+  ],
+  "GROFF_GHOSTSCRIPT_INTERPRETER": [
+   "pdfroff"
+  ],
+  "GROFF_NO_SGR": [
+   "grotty"
+  ],
+  "GROFF_TMAC_PATH": [
+   "groff",
+   "troff"
+  ],
+  "GROFF_TMPDIR": [
+   "eqn2graph",
+   "grap2graph",
+   "groff",
+   "pdfroff",
+   "pic2graph"
+  ],
+  "GROFF_TYPESETTER": [
+   "groff",
+   "nroff",
+   "troff"
+  ],
+  "GROPDF_NOSLIDE": [
+   "gropdf"
+  ],
+  "GROPDF_OPTIONS": [
+   "gropdf"
+  ],
+  "GROPS_PROLOGUE": [
+   "grops"
+  ],
+  "GROUP": [
+   "csh",
+   "tcsh"
+  ],
+  "HISTSIZE": [
+   "dash"
+  ],
+  "HOME": [
+   "bashbug",
+   "cal",
+   "cfdisk",
+   "column",
+   "csh",
+   "curl",
+   "dash",
+   "dmesg",
+   "fdisk",
+   "gawkbug"
+  ],
+  "HOMEDRIVE": [
+   "less",
+   "more"
+  ],
+  "HOMEPATH": [
+   "less",
+   "more",
+   "ri"
+  ],
+  "HOST": [
+   "csh",
+   "tcsh"
+  ],
+  "HOSTNAME": [
+   "socat",
+   "socat1"
+  ],
+  "HOSTTYPE": [
+   "csh",
+   "tcsh"
+  ],
+  "HPATH": [
+   "csh",
+   "tcsh"
+  ],
+  "HTML_TIDY": [
+   "tidy"
+  ],
+  "HTTPS_PROXY": [
+   "curl"
+  ],
+  "I18NPATH": [
+   "localedef"
+  ],
+  "ICU_DATA": [
+   "derb",
+   "genbrk",
+   "gencmn",
+   "gencnval",
+   "gendict",
+   "genrb",
+   "gensprep",
+   "makeconv"
+  ],
+  "IFS": [
+   "dash"
+  ],
+  "IFSTAT_HISTORY": [
+   "ifstat"
+  ],
+  "IMSM_NO_PLATFORM": [
+   "mdadm"
+  ],
+  "INFOPATH": [
+   "pinfo"
+  ],
+  "INIT": [
+   "less",
+   "more"
+  ],
+  "INIT_VERSION": [
+   "init"
+  ],
+  "IPPFIND_SERVICE_DOMAIN": [
+   "ippfind"
+  ],
+  "IPPFIND_SERVICE_HOSTNAME": [
+   "ippfind"
+  ],
+  "IPPFIND_SERVICE_NAME": [
+   "ippfind"
+  ],
+  "IPPFIND_SERVICE_PORT": [
+   "ippfind"
+  ],
+  "IPPFIND_SERVICE_REGTYPE": [
+   "ippfind"
+  ],
+  "IPPFIND_SERVICE_SCHEME": [
+   "ippfind"
+  ],
+  "IPPFIND_SERVICE_URI": [
+   "ippfind"
+  ],
+  "IPPFIND_TXT_KEY": [
+   "ippfind"
+  ],
+  "IRBRC": [
+   "irb"
+  ],
+  "IRQBALANCE_BANNED_CPULIST": [
+   "irqbalance"
+  ],
+  "IRQBALANCE_BANNED_CPUS": [
+   "irqbalance"
+  ],
+  "IRQBALANCE_DEBUG": [
+   "irqbalance"
+  ],
+  "IRQBALANCE_ONESHOT": [
+   "irqbalance"
+  ],
+  "I_WANT_A_BROKEN_PS": [
+   "ps"
+  ],
+  "JAVA_HOME": [
+   "java_home"
+  ],
+  "KERNEL_INSTALL_ENTRY_NAME_FORMAT": [
+   "kernel-install"
+  ],
+  "KRB5CCNAME": [
+   "kinit"
+  ],
+  "KRB5_CONFIG": [
+   "kinit"
+  ],
+  "KRBTKFILE": [
+   "kinit"
+  ],
+  "LANG": [
+   "bsdcpio",
+   "bsdtar",
+   "cpio",
+   "csh",
+   "csplit",
+   "find",
+   "fuser",
+   "gfind",
+   "grep",
+   "less"
+  ],
+  "LANGUAGE": [
+   "service"
+  ],
+  "LC_ADDRESS": [
+   "service"
+  ],
+  "LC_ALL": [
+   "find",
+   "fuser",
+   "gfind",
+   "grep",
+   "locale",
+   "makewhatis",
+   "man",
+   "nroff",
+   "service",
+   "sort"
+  ],
+  "LC_COLLATE": [
+   "find",
+   "gfind",
+   "grep",
+   "locale",
+   "service",
+   "sort"
+  ],
+  "LC_CTYPE": [
+   "csh",
+   "find",
+   "fuser",
+   "gfind",
+   "grep",
+   "less",
+   "locale",
+   "makewhatis",
+   "man",
+   "mandoc"
+  ],
+  "LC_IDENTIFICATION": [
+   "service"
+  ],
+  "LC_MEASUREMENT": [
+   "service"
+  ],
+  "LC_MESSAGES": [
+   "find",
+   "fuser",
+   "gfind",
+   "grep",
+   "locale",
+   "man",
+   "service",
+   "sort"
+  ],
+  "LC_MONETARY": [
+   "locale",
+   "service"
+  ],
+  "LC_NAME": [
+   "service"
+  ],
+  "LC_NUMERIC": [
+   "locale",
+   "service",
+   "sort"
+  ],
+  "LC_PAPER": [
+   "service"
+  ],
+  "LC_TELEPHONE": [
+   "service"
+  ],
+  "LC_TIME": [
+   "locale",
+   "ps",
+   "service",
+   "sort"
+  ],
+  "LD_ASSUME_KERNEL": [
+   "ld",
+   "ld.so"
+  ],
+  "LD_AUDIT": [
+   "ld",
+   "ld.so"
+  ],
+  "LD_BIND_NOT": [
+   "ld",
+   "ld.so"
+  ],
+  "LD_BIND_NOW": [
+   "ld",
+   "ld.so"
+  ],
+  "LD_DEBUG": [
+   "ld",
+   "ld.so"
+  ],
+  "LD_DEBUG_OUTPUT": [
+   "ld",
+   "ld.so"
+  ],
+  "LD_DYNAMIC_WEAK": [
+   "ld",
+   "ld.so"
+  ],
+  "LD_HWCAP_MASK": [
+   "ld",
+   "ld.so"
+  ],
+  "LD_LIBRARY_PATH": [
+   "ld",
+   "ld.so",
+   "sudo",
+   "sudoedit"
+  ],
+  "LD_ORIGIN_PATH": [
+   "ld",
+   "ld.so"
+  ],
+  "LD_POINTER_GUARD": [
+   "ld",
+   "ld.so"
+  ],
+  "LD_PREFER_MAP_32BIT_EXEC": [
+   "ld",
+   "ld.so"
+  ],
+  "LD_PRELOAD": [
+   "ld",
+   "ld.so"
+  ],
+  "LD_PROFILE": [
+   "ld",
+   "ld.so"
+  ],
+  "LD_PROFILE_OUTPUT": [
+   "ld",
+   "ld.so"
+  ],
+  "LD_SHOW_AUXV": [
+   "ld",
+   "ld.so"
+  ],
+  "LD_TRACE_LOADED_OBJECTS": [
+   "ld",
+   "ld.so"
+  ],
+  "LD_TRACE_PRELINKING": [
+   "ld",
+   "ld.so"
+  ],
+  "LD_USE_LOAD_BIAS": [
+   "ld",
+   "ld.so"
+  ],
+  "LD_VERBOSE": [
+   "ld",
+   "ld.so"
+  ],
+  "LD_WARN": [
+   "ld",
+   "ld.so"
+  ],
+  "LESS": [
+   "less",
+   "more"
+  ],
+  "LESSANSIENDCHARS": [
+   "less",
+   "more"
+  ],
+  "LESSANSIMIDCHARS": [
+   "less",
+   "more"
+  ],
+  "LESSANSIOSCALLOW": [
+   "less"
+  ],
+  "LESSANSIOSCCHARS": [
+   "less"
+  ],
+  "LESSBINFMT": [
+   "less",
+   "more"
+  ],
+  "LESSCHARDEF": [
+   "less",
+   "more"
+  ],
+  "LESSCHARSET": [
+   "less",
+   "more"
+  ],
+  "LESSCLOSE": [
+   "less",
+   "more"
+  ],
+  "LESSECHO": [
+   "less",
+   "more"
+  ],
+  "LESSEDIT": [
+   "less",
+   "more"
+  ],
+  "LESSGLOBALTAGS": [
+   "less",
+   "more"
+  ],
+  "LESSHISTFILE": [
+   "less",
+   "more"
+  ],
+  "LESSHISTSIZE": [
+   "less",
+   "more"
+  ],
+  "LESSKEY": [
+   "less",
+   "more"
+  ],
+  "LESSKEYIN": [
+   "less",
+   "more"
+  ],
+  "LESSKEYIN_SYSTEM": [
+   "less",
+   "more"
+  ],
+  "LESSKEY_CONTENT": [
+   "less",
+   "more"
+  ],
+  "LESSKEY_SYSTEM": [
+   "less",
+   "more"
+  ],
+  "LESSMETACHARS": [
+   "less",
+   "lzless",
+   "more",
+   "xzless"
+  ],
+  "LESSMETAESCAPE": [
+   "less",
+   "more"
+  ],
+  "LESSMSG": [
+   "less"
+  ],
+  "LESSNOCONFIG": [
+   "less"
+  ],
+  "LESSOPEN": [
+   "less",
+   "lzless",
+   "more",
+   "xzless"
+  ],
+  "LESSSECURE": [
+   "less",
+   "more"
+  ],
+  "LESSSECURE_ALLOW": [
+   "less",
+   "more"
+  ],
+  "LESSSECURE_DISALLOW": [
+   "less"
+  ],
+  "LESSSEPARATOR": [
+   "less",
+   "more"
+  ],
+  "LESSUTFBINFMT": [
+   "less",
+   "more"
+  ],
+  "LESSUTFCHARDEF": [
+   "less",
+   "more"
+  ],
+  "LESS_COLUMNS": [
+   "less",
+   "more"
+  ],
+  "LESS_DATA_DELAY": [
+   "less",
+   "more"
+  ],
+  "LESS_IS_MORE": [
+   "less",
+   "more"
+  ],
+  "LESS_LINES": [
+   "less",
+   "more"
+  ],
+  "LESS_OSC8_ANY": [
+   "less",
+   "more"
+  ],
+  "LESS_OSC8_OPEN_ANY": [
+   "less"
+  ],
+  "LESS_OSC8_OPEN_NONE": [
+   "less"
+  ],
+  "LESS_SHELL_COPTION": [
+   "less"
+  ],
+  "LESS_SHELL_LINES": [
+   "less"
+  ],
+  "LESS_SIGUSR1": [
+   "less"
+  ],
+  "LESS_TERMCAP_BRACKETED_PASTE_END": [
+   "less"
+  ],
+  "LESS_TERMCAP_BRACKETED_PASTE_START": [
+   "less"
+  ],
+  "LESS_TERMCAP_MOUSE_END": [
+   "less"
+  ],
+  "LESS_TERMCAP_MOUSE_START": [
+   "less"
+  ],
+  "LESS_TERMCAP_RESUME": [
+   "less"
+  ],
+  "LESS_TERMCAP_SUSPEND": [
+   "less"
+  ],
+  "LESS_UNSUPPORT": [
+   "less",
+   "more"
+  ],
+  "LIBDNF_PLUGINS_CONFIG_DIR": [
+   "dnf5"
+  ],
+  "LIBPROC_HIDE_KERNEL": [
+   "ps"
+  ],
+  "LIBRARY_PATH": [
+   "pkgconf"
+  ],
+  "LINES": [
+   "csh",
+   "less",
+   "more",
+   "ps",
+   "screen",
+   "tcsh",
+   "tput",
+   "watch"
+  ],
+  "LISTER": [
+   "mail"
+  ],
+  "LOAD_PATH": [
+   "ruby"
+  ],
+  "LOCATE_CONFIG": [
+   "locate.updatedb"
+  ],
+  "LOCATE_PATH": [
+   "locate",
+   "plocate"
+  ],
+  "LOCKPRG": [
+   "screen"
+  ],
+  "LOCK_BLOCK_DEVICE": [
+   "cfdisk",
+   "fdisk",
+   "mkfs.bfs",
+   "mkfs.cramfs",
+   "mkfs.minix",
+   "mkswap",
+   "sfdisk",
+   "wipefs"
+  ],
+  "LOGNAME": [
+   "login",
+   "rsync",
+   "slogin",
+   "socat",
+   "socat1",
+   "ssh",
+   "sudo",
+   "sudoedit"
+  ],
+  "LOG_COLORS": [
+   "log"
+  ],
+  "LOG_STYLE": [
+   "log"
+  ],
+  "LSCOLORS": [
+   "ls"
+  ],
+  "LSOFDEVCACHE": [
+   "lsof"
+  ],
+  "LSOFPERSDCPATH": [
+   "lsof"
+  ],
+  "LS_COLORS": [
+   "bash",
+   "csh",
+   "tcsh"
+  ],
+  "LS_COLWIDTHS": [
+   "ls"
+  ],
+  "LS_SAMESORT": [
+   "ls"
+  ],
+  "LVM_RUN_BY_DMEVENTD": [
+   "dmeventd"
+  ],
+  "MACHINE": [
+   "makewhatis",
+   "man"
+  ],
+  "MACHINE_ARCH": [
+   "man"
+  ],
+  "MACHTYPE": [
+   "csh",
+   "tcsh"
+  ],
+  "MAIL": [
+   "dash",
+   "login",
+   "mail",
+   "slogin",
+   "ssh",
+   "sudo",
+   "sudoedit"
+  ],
+  "MAILBCC": [
+   "reportbug"
+  ],
+  "MAILCC": [
+   "reportbug"
+  ],
+  "MAILCHECK": [
+   "dash"
+  ],
+  "MAILPATH": [
+   "dash"
+  ],
+  "MAILRC": [
+   "mail"
+  ],
+  "MAIL_CONFIG": [
+   "postalias",
+   "postcat",
+   "postconf",
+   "postdrop",
+   "postfix",
+   "postkick",
+   "postlock",
+   "postlog",
+   "postmap",
+   "postmulti"
+  ],
+  "MAIL_DEBUG": [
+   "postfix",
+   "sendmail"
+  ],
+  "MAIL_VERBOSE": [
+   "postalias",
+   "postfix",
+   "postkick",
+   "postlock",
+   "postmap",
+   "postmulti",
+   "sendmail"
+  ],
+  "MANCOLOR": [
+   "man"
+  ],
+  "MANLESS": [
+   "man"
+  ],
+  "MANLOCALES": [
+   "manpath"
+  ],
+  "MANOPT": [
+   "man"
+  ],
+  "MANPAGER": [
+   "man",
+   "mandoc"
+  ],
+  "MANPATH": [
+   "apropos",
+   "catman",
+   "makewhatis",
+   "man",
+   "manpath",
+   "whatis",
+   "whereis"
+  ],
+  "MANROFFOPT": [
+   "man"
+  ],
+  "MANROFFSEQ": [
+   "man"
+  ],
+  "MANSECT": [
+   "catman",
+   "man"
+  ],
+  "MANWIDTH": [
+   "apropos",
+   "man",
+   "whatis"
+  ],
+  "MAN_DISABLE_SECCOMP": [
+   "man"
+  ],
+  "MAN_KEEP_FORMATTING": [
+   "man"
+  ],
+  "MAN_KEEP_STDERR": [
+   "man"
+  ],
+  "MAN_POSIXLY_CORRECT": [
+   "man"
+  ],
+  "MAWKBINMODE": [
+   "mawk"
+  ],
+  "MAWK_LONG_OPTIONS": [
+   "mawk"
+  ],
+  "MBOX": [
+   "mail"
+  ],
+  "MDADM_CONF_AUTO": [
+   "mdadm"
+  ],
+  "MDADM_GROW_ALLOW_OLD": [
+   "mdadm"
+  ],
+  "MDADM_NO_MDMON": [
+   "mdadm"
+  ],
+  "MDADM_NO_SYSTEMCTL": [
+   "mdadm"
+  ],
+  "MDADM_NO_UDEV": [
+   "mdadm"
+  ],
+  "MFT": [
+   "ntfs-3g"
+  ],
+  "MKE2FS_CONFIG": [
+   "mke2fs",
+   "mkfs.ext3"
+  ],
+  "MKE2FS_DEVICE_PHYS_SECTSIZE": [
+   "mke2fs",
+   "mkfs.ext3"
+  ],
+  "MKE2FS_DEVICE_SECTSIZE": [
+   "mke2fs",
+   "mkfs.ext3"
+  ],
+  "MKE2FS_FIRST_META_BG": [
+   "mke2fs",
+   "mkfs.ext3"
+  ],
+  "MKE2FS_SKIP_CHECK_MSG": [
+   "mke2fs",
+   "mkfs.ext3"
+  ],
+  "MKE2FS_SYNC": [
+   "mke2fs",
+   "mkfs.ext3"
+  ],
+  "MKPASSWD_OPTIONS": [
+   "mkpasswd"
+  ],
+  "MORE": [
+   "less",
+   "more"
+  ],
+  "MTR_OPTIONS": [
+   "mtr"
+  ],
+  "MTR_PACKET": [
+   "mtr"
+  ],
+  "NETHACKOPTIONS": [
+   "screen"
+  ],
+  "NETRC": [
+   "curl",
+   "tnftp"
+  ],
+  "NLSPATH": [
+   "find",
+   "fuser",
+   "gfind"
+  ],
+  "NOREBIND": [
+   "csh",
+   "tcsh"
+  ],
+  "NO_COLOR": [
+   "cal",
+   "cfdisk",
+   "column",
+   "dmesg",
+   "fdisk",
+   "hd",
+   "hexdump",
+   "login",
+   "lsblk",
+   "sfdisk"
+  ],
+  "NO_PROXY": [
+   "curl"
+  ],
+  "OBJC_INCLUDE_PATH": [
+   "pkgconf"
+  ],
+  "OLDPWD": [
+   "cd",
+   "dash"
+  ],
+  "OPTS": [
+   "apt-config"
+  ],
+  "ORIGIN": [
+   "jq",
+   "ld"
+  ],
+  "OSTYPE": [
+   "csh",
+   "pdfroff",
+   "tcsh"
+  ],
+  "OS_ACTIVITY_MODE": [
+   "log"
+  ],
+  "OS_ACTIVITY_PROPAGATE_MODE": [
+   "log"
+  ],
+  "OS_ACTIVITY_STREAM": [
+   "log"
+  ],
+  "PAGER": [
+   "debugfs",
+   "mail",
+   "man",
+   "mandoc",
+   "ri",
+   "tnftp",
+   "zless",
+   "zmore"
+  ],
+  "PATCH_GET": [
+   "gpatch",
+   "patch"
+  ],
+  "PATCH_VERBOSE": [
+   "patch"
+  ],
+  "PATCH_VERSION_CONTROL": [
+   "gpatch",
+   "patch"
+  ],
+  "PATH": [
+   "busybox",
+   "csh",
+   "dash",
+   "find",
+   "gfind",
+   "init",
+   "less",
+   "login",
+   "manpath",
+   "more"
+  ],
+  "PATH_SEPARATOR": [
+   "pdfroff"
+  ],
+  "PDFROFF_COLLATE": [
+   "pdfroff"
+  ],
+  "PDFROFF_KILL_NULL_PAGES": [
+   "pdfroff"
+  ],
+  "PDFROFF_POSTPROCESSOR_COMMAND": [
+   "pdfroff"
+  ],
+  "PIPELINE_DEBUG": [
+   "man"
+  ],
+  "PKG_CONFIG_ALLOW_SYSTEM_CFLAGS": [
+   "pkgconf"
+  ],
+  "PKG_CONFIG_ALLOW_SYSTEM_LIBS": [
+   "pkgconf"
+  ],
+  "PKG_CONFIG_DEBUG_SPEW": [
+   "bomtool",
+   "pkgconf",
+   "spdxtool"
+  ],
+  "PKG_CONFIG_DISABLE_UNINSTALLED": [
+   "pkgconf"
+  ],
+  "PKG_CONFIG_DONT_DEFINE_PREFIX": [
+   "pkgconf"
+  ],
+  "PKG_CONFIG_DONT_RELOCATE_PATHS": [
+   "pkgconf"
+  ],
+  "PKG_CONFIG_FDO_SYSROOT_RULES": [
+   "pkgconf"
+  ],
+  "PKG_CONFIG_IGNORE_CONFLICTS": [
+   "bomtool",
+   "pkgconf",
+   "spdxtool"
+  ],
+  "PKG_CONFIG_LIBDIR": [
+   "bomtool",
+   "pkgconf",
+   "spdxtool"
+  ],
+  "PKG_CONFIG_LOG": [
+   "pkgconf"
+  ],
+  "PKG_CONFIG_MAXIMUM_TRAVERSE_DEPTH": [
+   "bomtool",
+   "pkgconf",
+   "spdxtool"
+  ],
+  "PKG_CONFIG_MSVC_SYNTAX": [
+   "pkgconf"
+  ],
+  "PKG_CONFIG_PATH": [
+   "bomtool",
+   "pkgconf",
+   "spdxtool"
+  ],
+  "PKG_CONFIG_PRELOADED_FILES": [
+   "bomtool",
+   "pkgconf",
+   "spdxtool"
+  ],
+  "PKG_CONFIG_PURE_DEPGRAPH": [
+   "pkgconf"
+  ],
+  "PKG_CONFIG_RELOCATE_PATHS": [
+   "pkgconf"
+  ],
+  "PKG_CONFIG_SYSROOT_DIR": [
+   "pkgconf"
+  ],
+  "PKG_CONFIG_SYSTEM_INCLUDE_PATH": [
+   "pkgconf"
+  ],
+  "PKG_CONFIG_SYSTEM_LIBRARY_PATH": [
+   "pkgconf"
+  ],
+  "PKG_CONFIG_TOP_BUILD_DIR": [
+   "pkgconf"
+  ],
+  "POSIX2": [
+   "ps"
+  ],
+  "POSIXLY_CORRECT": [
+   "apropos",
+   "bc",
+   "find",
+   "getopt",
+   "gfind",
+   "gpatch",
+   "grep",
+   "less",
+   "localedef",
+   "patch"
+  ],
+  "PPID": [
+   "dash"
+  ],
+  "PREVLEVEL": [
+   "init"
+  ],
+  "PROCPS_CONTAINER": [
+   "uptime",
+   "w"
+  ],
+  "PROCPS_FROMLEN": [
+   "w"
+  ],
+  "PROCPS_USERLEN": [
+   "w"
+  ],
+  "PS1": [
+   "dash",
+   "lesspipe"
+  ],
+  "PS2": [
+   "dash"
+  ],
+  "PS4": [
+   "dash"
+  ],
+  "PS_COLORS": [
+   "ps"
+  ],
+  "PS_FORMAT": [
+   "ps"
+  ],
+  "PS_PERSONALITY": [
+   "ps"
+  ],
+  "PWD": [
+   "bash",
+   "csh",
+   "dash",
+   "pwd",
+   "tcsh"
+  ],
+  "PW_SCAN_BIG_IDS": [
+   "vipw"
+  ],
+  "PYTHONASYNCIODEBUG": [
+   "python3",
+   "python3.13",
+   "python3.14"
+  ],
+  "PYTHONBREAKPOINT": [
+   "python3",
+   "python3.13",
+   "python3.14"
+  ],
+  "PYTHONCOERCECLOCALE": [
+   "python3",
+   "python3.13",
+   "python3.14"
+  ],
+  "PYTHONDEBUG": [
+   "python3",
+   "python3.13",
+   "python3.14"
+  ],
+  "PYTHONDEVMODE": [
+   "python3",
+   "python3.13",
+   "python3.14"
+  ],
+  "PYTHONDONTWRITEBYTECODE": [
+   "python3",
+   "python3.13",
+   "python3.14"
+  ],
+  "PYTHONDUMPREFS": [
+   "python3",
+   "python3.13",
+   "python3.14"
+  ],
+  "PYTHONDUMPREFSFILE": [
+   "python3",
+   "python3.13",
+   "python3.14"
+  ],
+  "PYTHONEXECUTABLE": [
+   "python3",
+   "python3.13",
+   "python3.14"
+  ],
+  "PYTHONFAULTHANDLER": [
+   "python3",
+   "python3.13",
+   "python3.14"
+  ],
+  "PYTHONHASHSEED": [
+   "python3",
+   "python3.13",
+   "python3.14"
+  ],
+  "PYTHONHOME": [
+   "python3",
+   "python3.13",
+   "python3.14"
+  ],
+  "PYTHONINSPECT": [
+   "python3",
+   "python3.13",
+   "python3.14"
+  ],
+  "PYTHONINTMAXSTRDIGITS": [
+   "python3",
+   "python3.13",
+   "python3.14"
+  ],
+  "PYTHONIOENCODING": [
+   "python3",
+   "python3.13",
+   "python3.14"
+  ],
+  "PYTHONMALLOC": [
+   "python3",
+   "python3.13",
+   "python3.14"
+  ],
+  "PYTHONMALLOCSTATS": [
+   "python3",
+   "python3.13",
+   "python3.14"
+  ],
+  "PYTHONNODEBUGRANGES": [
+   "python3",
+   "python3.13",
+   "python3.14"
+  ],
+  "PYTHONNOUSERSITE": [
+   "python3",
+   "python3.13",
+   "python3.14"
+  ],
+  "PYTHONOPTIMIZE": [
+   "python3",
+   "python3.13",
+   "python3.14"
+  ],
+  "PYTHONPATH": [
+   "python3",
+   "python3.13",
+   "python3.14"
+  ],
+  "PYTHONPERFSUPPORT": [
+   "python3",
+   "python3.13",
+   "python3.14"
+  ],
+  "PYTHONPLATLIBDIR": [
+   "python3",
+   "python3.13",
+   "python3.14"
+  ],
+  "PYTHONPROFILEIMPORTTIME": [
+   "python3",
+   "python3.13",
+   "python3.14"
+  ],
+  "PYTHONPYCACHEPREFIX": [
+   "python3",
+   "python3.13",
+   "python3.14"
+  ],
+  "PYTHONSAFEPATH": [
+   "python3",
+   "python3.13",
+   "python3.14"
+  ],
+  "PYTHONSTARTUP": [
+   "python3",
+   "python3.13",
+   "python3.14"
+  ],
+  "PYTHONTRACEMALLOC": [
+   "python3",
+   "python3.13",
+   "python3.14"
+  ],
+  "PYTHONUNBUFFERED": [
+   "python3",
+   "python3.13",
+   "python3.14"
+  ],
+  "PYTHONUSERBASE": [
+   "python3",
+   "python3.13",
+   "python3.14"
+  ],
+  "PYTHONUTF8": [
+   "python3",
+   "python3.13",
+   "python3.14"
+  ],
+  "PYTHONVERBOSE": [
+   "python3",
+   "python3.13",
+   "python3.14"
+  ],
+  "PYTHONWARNDEFAULTENCODING": [
+   "python3",
+   "python3.13",
+   "python3.14"
+  ],
+  "PYTHONWARNINGS": [
+   "python3",
+   "python3.13",
+   "python3.14"
+  ],
+  "PYTHON_BASIC_REPL": [
+   "python3",
+   "python3.13",
+   "python3.14"
+  ],
+  "PYTHON_COLORS": [
+   "python3",
+   "python3.13",
+   "python3.14"
+  ],
+  "PYTHON_CPU_COUNT": [
+   "python3",
+   "python3.13",
+   "python3.14"
+  ],
+  "PYTHON_FROZEN_MODULES": [
+   "python3",
+   "python3.13",
+   "python3.14"
+  ],
+  "PYTHON_GIL": [
+   "python3",
+   "python3.13",
+   "python3.14"
+  ],
+  "PYTHON_HISTORY": [
+   "python3",
+   "python3.13",
+   "python3.14"
+  ],
+  "PYTHON_PERF_JIT_SUPPORT": [
+   "python3",
+   "python3.13",
+   "python3.14"
+  ],
+  "PYTHON_PRESITE": [
+   "python3",
+   "python3.13",
+   "python3.14"
+  ],
+  "QLOGDIR": [
+   "curl"
+  ],
+  "QUOTING_STYLE": [
+   "gpatch",
+   "patch"
+  ],
+  "RANDFILE": [
+   "wget",
+   "wget2"
+  ],
+  "RA_SERVER": [
+   "whois"
+  ],
+  "RC_BOOTLEVEL": [
+   "openrc-run"
+  ],
+  "RC_CMD": [
+   "openrc-run"
+  ],
+  "RC_DEFAULTLEVEL": [
+   "openrc-run"
+  ],
+  "RC_GOINGDOWN": [
+   "openrc-run"
+  ],
+  "RC_LIBEXECDIR": [
+   "openrc-run"
+  ],
+  "RC_NO_UMOUNTS": [
+   "openrc-run"
+  ],
+  "RC_REBOOT": [
+   "openrc-run"
+  ],
+  "RC_RUNLEVEL": [
+   "openrc-run"
+  ],
+  "RC_SERVICE": [
+   "openrc-run"
+  ],
+  "RC_SVCNAME": [
+   "openrc-run"
+  ],
+  "RC_SYS": [
+   "openrc-run"
+  ],
+  "RC_UNAME": [
+   "openrc-run"
+  ],
+  "REFER": [
+   "lkbib",
+   "refer"
+  ],
+  "REMOTEHOST": [
+   "csh",
+   "tcsh"
+  ],
+  "REPLYTO": [
+   "mail",
+   "reportbug"
+  ],
+  "REPORTBUGEMAIL": [
+   "reportbug"
+  ],
+  "RESOLV_ADD_TRIM_DOMAINS": [
+   "host"
+  ],
+  "RESOLV_HOST_CONF": [
+   "host"
+  ],
+  "RESOLV_MULTI": [
+   "host"
+  ],
+  "RESOLV_OVERRIDE_TRIM_DOMAINS": [
+   "host"
+  ],
+  "RESOLV_REORDER": [
+   "host"
+  ],
+  "RI": [
+   "ri"
+  ],
+  "RI_PAGER": [
+   "ri"
+  ],
+  "RSYNC_CHECKSUM_LIST": [
+   "rsync"
+  ],
+  "RSYNC_COMPRESS_LIST": [
+   "rsync"
+  ],
+  "RSYNC_CONNECT_PROG": [
+   "rsync"
+  ],
+  "RSYNC_ICONV": [
+   "rsync"
+  ],
+  "RSYNC_MAX_ALLOC": [
+   "rsync"
+  ],
+  "RSYNC_OLD_ARGS": [
+   "rsync"
+  ],
+  "RSYNC_PARTIAL_DIR": [
+   "rsync"
+  ],
+  "RSYNC_PASSWORD": [
+   "rsync"
+  ],
+  "RSYNC_PORT": [
+   "rsync"
+  ],
+  "RSYNC_PROTECT_ARGS": [
+   "rsync"
+  ],
+  "RSYNC_PROXY": [
+   "rsync"
+  ],
+  "RSYNC_RSH": [
+   "rsync"
+  ],
+  "RSYNC_SHELL": [
+   "rsync"
+  ],
+  "RSYNC_SSL_ALLOW_INSECURE_STUNNEL": [
+   "rsync-ssl"
+  ],
+  "RSYNC_SSL_CA_CERT": [
+   "rsync-ssl"
+  ],
+  "RSYNC_SSL_CERT": [
+   "rsync-ssl"
+  ],
+  "RSYNC_SSL_GNUTLS": [
+   "rsync-ssl"
+  ],
+  "RSYNC_SSL_KEY": [
+   "rsync-ssl"
+  ],
+  "RSYNC_SSL_OPENSSL": [
+   "rsync-ssl"
+  ],
+  "RSYNC_SSL_PORT": [
+   "rsync-ssl"
+  ],
+  "RSYNC_SSL_SKIP_HOSTNAME_CHECK": [
+   "rsync-ssl"
+  ],
+  "RSYNC_SSL_STUNNEL": [
+   "rsync-ssl"
+  ],
+  "RSYNC_SSL_TYPE": [
+   "rsync-ssl"
+  ],
+  "RSYSLOG_DEBUG": [
+   "rsyslogd"
+  ],
+  "RSYSLOG_DEBUGLOG": [
+   "rsyslogd"
+  ],
+  "RSYSLOG_MODDIR": [
+   "rsyslogd"
+  ],
+  "RUBYLIB": [
+   "ruby"
+  ],
+  "RUBYOPT": [
+   "ruby"
+  ],
+  "RUBYPATH": [
+   "ruby"
+  ],
+  "RUBYSHELL": [
+   "ruby"
+  ],
+  "RUNLEVEL": [
+   "init"
+  ],
+  "SCREENCAP": [
+   "screen"
+  ],
+  "SCREENDIR": [
+   "screen"
+  ],
+  "SCREENRC": [
+   "screen"
+  ],
+  "SCRIPT": [
+   "script"
+  ],
+  "SEQNUM": [
+   "mdev"
+  ],
+  "SHELL": [
+   "apply",
+   "chroot",
+   "curl",
+   "gnuchroot",
+   "less",
+   "login",
+   "mail",
+   "more",
+   "openvt",
+   "reset"
+  ],
+  "SHLVL": [
+   "csh",
+   "tcsh"
+  ],
+  "SHOW_PROGRESS": [
+   "pdfroff"
+  ],
+  "SIMPLE_BACKUP_SUFFIX": [
+   "gpatch",
+   "patch"
+  ],
+  "SMTPHOST": [
+   "sendmail"
+  ],
+  "SOCAT_DEFAULT_LISTEN_IP": [
+   "socat",
+   "socat1"
+  ],
+  "SOCAT_FORK_WAIT": [
+   "socat",
+   "socat1"
+  ],
+  "SOCAT_IPV6_DSTADDR": [
+   "socat",
+   "socat1"
+  ],
+  "SOCAT_IPV6_HOPLIMIT": [
+   "socat",
+   "socat1"
+  ],
+  "SOCAT_IPV6_TCLASS": [
+   "socat",
+   "socat1"
+  ],
+  "SOCAT_IP_DSTADDR": [
+   "socat",
+   "socat1"
+  ],
+  "SOCAT_IP_IF": [
+   "socat",
+   "socat1"
+  ],
+  "SOCAT_IP_LOCADDR": [
+   "socat",
+   "socat1"
+  ],
+  "SOCAT_IP_OPTIONS": [
+   "socat",
+   "socat1"
+  ],
+  "SOCAT_IP_TOS": [
+   "socat",
+   "socat1"
+  ],
+  "SOCAT_IP_TTL": [
+   "socat",
+   "socat1"
+  ],
+  "SOCAT_MAIN_WAIT": [
+   "socat",
+   "socat1"
+  ],
+  "SOCAT_OPENSSL_X509V3_DNS": [
+   "socat",
+   "socat1"
+  ],
+  "SOCAT_OPENSSL_X509_COMMONNAME": [
+   "socat",
+   "socat1"
+  ],
+  "SOCAT_OPENSSL_X509_ISSUER": [
+   "socat",
+   "socat1"
+  ],
+  "SOCAT_OPENSSL_X509_SUBJECT": [
+   "socat",
+   "socat1"
+  ],
+  "SOCAT_PEERADDR": [
+   "socat",
+   "socat1"
+  ],
+  "SOCAT_PEERPORT": [
+   "socat",
+   "socat1"
+  ],
+  "SOCAT_PID": [
+   "socat",
+   "socat1"
+  ],
+  "SOCAT_PPID": [
+   "socat",
+   "socat1"
+  ],
+  "SOCAT_PREFERRED_RESOLVE_IP": [
+   "socat",
+   "socat1"
+  ],
+  "SOCAT_SOCKADDR": [
+   "socat",
+   "socat1"
+  ],
+  "SOCAT_SOCKPORT": [
+   "socat",
+   "socat1"
+  ],
+  "SOCAT_TIMESTAMP": [
+   "socat",
+   "socat1"
+  ],
+  "SOCAT_TRANSFER_WAIT": [
+   "socat",
+   "socat1"
+  ],
+  "SOCAT_VERSION": [
+   "socat",
+   "socat1"
+  ],
+  "SOME": [
+   "homectl"
+  ],
+  "SOURCE_DATE_EPOCH": [
+   "bomtool",
+   "dnf5",
+   "groff",
+   "gropdf",
+   "grops",
+   "spdxtool",
+   "troff"
+  ],
+  "SSH_AGENT_PID": [
+   "ssh-agent"
+  ],
+  "SSH_ASKPASS": [
+   "slogin",
+   "ssh",
+   "ssh-add"
+  ],
+  "SSH_ASKPASS_REQUIRE": [
+   "slogin",
+   "ssh",
+   "ssh-add"
+  ],
+  "SSH_AUTH_SOCK": [
+   "slogin",
+   "ssh",
+   "ssh-add",
+   "ssh-agent"
+  ],
+  "SSH_CONNECTION": [
+   "slogin",
+   "ssh"
+  ],
+  "SSH_ORIGINAL_COMMAND": [
+   "slogin",
+   "ssh"
+  ],
+  "SSH_SK_PROVIDER": [
+   "ssh-add",
+   "ssh-keygen"
+  ],
+  "SSH_TTY": [
+   "slogin",
+   "ssh"
+  ],
+  "SSH_TUNNEL": [
+   "slogin",
+   "ssh"
+  ],
+  "SSH_USER_AUTH": [
+   "slogin",
+   "ssh"
+  ],
+  "SSLKEYLOGFILE": [
+   "curl"
+  ],
+  "SSL_CERT_DIR": [
+   "curl"
+  ],
+  "SSL_CERT_FILE": [
+   "curl"
+  ],
+  "STY": [
+   "screen",
+   "screen-5.0.2"
+  ],
+  "SUDO_ASKPASS": [
+   "sudo",
+   "sudoedit"
+  ],
+  "SUDO_COMMAND": [
+   "sudo",
+   "sudoedit"
+  ],
+  "SUDO_EDITOR": [
+   "sudo",
+   "sudoedit",
+   "visudo"
+  ],
+  "SUDO_GID": [
+   "sudo",
+   "sudoedit"
+  ],
+  "SUDO_HOME": [
+   "sudo",
+   "sudoedit"
+  ],
+  "SUDO_PROMPT": [
+   "sudo",
+   "sudoedit"
+  ],
+  "SUDO_PS1": [
+   "sudo",
+   "sudoedit"
+  ],
+  "SUDO_TTY": [
+   "sudo",
+   "sudoedit"
+  ],
+  "SUDO_UID": [
+   "sudo",
+   "sudoedit"
+  ],
+  "SUDO_USER": [
+   "sudo",
+   "sudoedit"
+  ],
+  "SYSSCREENRC": [
+   "screen"
+  ],
+  "SYSTEM": [
+   "apropos",
+   "man",
+   "manpath",
+   "whatis"
+  ],
+  "SYSTYPE": [
+   "csh",
+   "tcsh"
+  ],
+  "TAPE": [
+   "bsdtar",
+   "tar"
+  ],
+  "TAR_READER_OPTIONS": [
+   "bsdtar",
+   "tar"
+  ],
+  "TAR_WRITER_OPTIONS": [
+   "bsdtar",
+   "tar"
+  ],
+  "TEMP": [
+   "gpatch",
+   "patch"
+  ],
+  "TERM": [
+   "csh",
+   "dash",
+   "less",
+   "login",
+   "ls",
+   "more",
+   "reset",
+   "screen",
+   "service",
+   "su"
+  ],
+  "TERMCAP": [
+   "csh",
+   "reset",
+   "screen",
+   "tcsh",
+   "tset"
+  ],
+  "TERMINAL_EMULATOR": [
+   "sensible-terminal"
+  ],
+  "TERMPATH": [
+   "ncurses5.4-config"
+  ],
+  "TMP": [
+   "gpatch",
+   "patch"
+  ],
+  "TMPDIR": [
+   "bashbug",
+   "gawkbug",
+   "gnumktemp",
+   "gpatch",
+   "gpudebug",
+   "mail",
+   "mktemp",
+   "patch",
+   "pax",
+   "sdiff"
+  ],
+  "TZ": [
+   "bsdcpio",
+   "bsdtar",
+   "cpio",
+   "date",
+   "find",
+   "gfind",
+   "groff",
+   "gropdf",
+   "grops",
+   "ls"
+  ],
+  "TZDIR": [
+   "tzselect"
+  ],
+  "UNIX95": [
+   "ps"
+  ],
+  "USER": [
+   "bash",
+   "csh",
+   "login",
+   "mail",
+   "rsync",
+   "slogin",
+   "socat",
+   "socat1",
+   "ssh",
+   "su"
+  ],
+  "USERPROFILE": [
+   "curl",
+   "ri"
+  ],
+  "VAR": [
+   "eyapp",
+   "eyapp5.34"
+  ],
+  "VENDOR": [
+   "csh",
+   "tcsh"
+  ],
+  "VERSION_CONTROL": [
+   "gpatch",
+   "patch"
+  ],
+  "VIM_CLIENTSERVER": [
+   "ex",
+   "rview",
+   "rvim",
+   "view",
+   "vim"
+  ],
+  "VISUAL": [
+   "csh",
+   "less",
+   "mail",
+   "more",
+   "reportbug",
+   "sdiff",
+   "sudo",
+   "sudoedit",
+   "tcsh",
+   "vipw"
+  ],
+  "W3MMAN_MAN": [
+   "w3mman"
+  ],
+  "W3MMAN_W3M": [
+   "w3mman"
+  ],
+  "WATCH_INTERVAL": [
+   "watch"
+  ],
+  "WHINY_USERS": [
+   "mawk"
+  ],
+  "WHOIS_OPTIONS": [
+   "whois"
+  ],
+  "WHOIS_SERVER": [
+   "whois"
+  ],
+  "WINDOW": [
+   "screen"
+  ],
+  "WORDLIST": [
+   "hunspell"
+  ],
+  "XDG_CACHE_HOME": [
+   "zypper"
+  ],
+  "XDG_CONFIG_HOME": [
+   "curl",
+   "less",
+   "more"
+  ],
+  "XDG_DATA_DIRS": [
+   "hunspell"
+  ],
+  "XDG_DATA_HOME": [
+   "dbus-daemon",
+   "hunspell",
+   "less",
+   "more",
+   "wget",
+   "wget2"
+  ],
+  "XDG_RUNTIME_DIR": [
+   "dbus-daemon",
+   "gssproxy"
+  ],
+  "XDG_SESSION_TYPE": [
+   "homectl"
+  ],
+  "XDG_STATE_HOME": [
+   "less",
+   "more"
+  ],
+  "XZ_DEFAULTS": [
+   "lzcat",
+   "lzma",
+   "unlzma",
+   "unxz",
+   "xz",
+   "xzcat"
+  ],
+  "XZ_OPT": [
+   "lzcat",
+   "lzma",
+   "unlzma",
+   "unxz",
+   "xz",
+   "xzcat"
+  ],
+  "ZIP_OPTS": [
+   "zip"
+  ],
+  "ZYPP_CONF": [
+   "zypper"
+  ],
+  "ftp_proxy": [
+   "tnftp"
+  ],
+  "http_proxy": [
+   "curl",
+   "querybts",
+   "reportbug",
+   "tnftp"
+  ],
+  "https_proxy": [
+   "tnftp"
+  ],
+  "no_proxy": [
+   "tnftp"
+  ]
+ },
+ "env_n_documented": 560,
+ "man5_census": {
+  "arch-arm64-2026-12-23": {
+   "man5_files": 364,
+   "man5_with_name_sampled": 364,
+   "man5_with_name": 314
+  },
+  "debian-13-arm64-2026-12-23": {
+   "man5_files": 261,
+   "man5_with_name_sampled": 261,
+   "man5_with_name": 261
+  },
+  "fedora-45-arm64-2026-12-23": {
+   "man5_files": 344,
+   "man5_with_name_sampled": 344,
+   "man5_with_name": 309
+  },
+  "gentoo-arm64-2026-12-23": {
+   "man5_files": 248,
+   "man5_with_name_sampled": 248,
+   "man5_with_name": 230
+  },
+  "macos-27.3-arm64-2026-12-23": {
+   "man5_files": 197,
+   "man5_with_name_sampled": 197,
+   "man5_with_name": 190
+  },
+  "nixos-system-26.11-arm64-2026-12-23": {
+   "man5_files": 334,
+   "man5_with_name_sampled": 334,
+   "man5_with_name": 290
+  },
+  "opensuse-tumbleweed-arm64-2026-12-23": {
+   "man5_files": 262,
+   "man5_with_name_sampled": 262,
+   "man5_with_name": 241
+  },
+  "ubuntu-26.04-arm64-2026-12-23": {
+   "man5_files": 248,
+   "man5_with_name_sampled": 248,
+   "man5_with_name": 248
+  }
+ }
+}
