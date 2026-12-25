@@ -1,0 +1,360 @@
+{
+ "schema": "EMB-build-v1",
+ "round": "2-R47",
+ "part": 2,
+ "generated": "2026-12-25",
+ "method": "measured bulk embed of the 53,811-unit sample (ONNX 4 threads, batch 16, length-sorted; llama.cpp llama-server batch 32/16 on Metal); hours_200k = ms/unit x 200,000 / 3.6e6 (sample mix: 51 % options, 29 % docs, 18 % programs); build runs shared the machine 2-3 at a time (conservative, i.e. slower than solo)",
+ "full_corpus_units": 163992,
+ "embedders": {
+  "bge-small": {
+   "display": "bge-small-en-v1.5",
+   "engine": "onnx",
+   "dim": 384,
+   "model_size_bytes": 34472227,
+   "variant": {
+    "program": "C0",
+    "option": "O2",
+    "doc": "D2",
+    "config": "E0",
+    "envvar": "E0",
+    "knob": "K0"
+   },
+   "licence": "MIT",
+   "n_entries": 53811,
+   "ms_per_unit": 7.968,
+   "seconds_embed": 428.75,
+   "hours_200k_units": 0.44,
+   "run_on": "full 53.8k sample",
+   "index_fp32_bytes_at_sample": 82653696,
+   "index_int8_bytes_at_sample": 20663424,
+   "index_fp32_bytes_at_200k": 251891712,
+   "index_int8_bytes_at_200k": 62972928,
+   "parts_in_sample": {
+    "config": {
+     "kept": 802,
+     "total": 802
+    },
+    "doc": {
+     "kept": 15550,
+     "total": 46545
+    },
+    "envvar": {
+     "kept": 559,
+     "total": 559
+    },
+    "knob": {
+     "kept": 82,
+     "total": 82
+    },
+    "option": {
+     "kept": 27315,
+     "total": 106501
+    },
+    "program": {
+     "kept": 9503,
+     "total": 9503
+    }
+   }
+  },
+  "embeddinggemma": {
+   "display": "embeddinggemma-300m",
+   "engine": "llama.cpp",
+   "dim": 768,
+   "model_size_bytes": 328577056,
+   "variant": {
+    "program": "C0",
+    "option": "O2",
+    "doc": "D2",
+    "config": "E0",
+    "envvar": "E0",
+    "knob": "K0"
+   },
+   "licence": "Gemma Terms of Use (use-restricted)",
+   "n_entries": 53811,
+   "ms_per_unit": 10.074,
+   "seconds_embed": 542.09,
+   "hours_200k_units": 0.56,
+   "run_on": "full 53.8k sample",
+   "index_fp32_bytes_at_sample": 165307392,
+   "index_int8_bytes_at_sample": 41326848,
+   "index_fp32_bytes_at_200k": 503783424,
+   "index_int8_bytes_at_200k": 125945856,
+   "parts_in_sample": {
+    "config": {
+     "kept": 802,
+     "total": 802
+    },
+    "doc": {
+     "kept": 15550,
+     "total": 46545
+    },
+    "envvar": {
+     "kept": 559,
+     "total": 559
+    },
+    "knob": {
+     "kept": 82,
+     "total": 82
+    },
+    "option": {
+     "kept": 27315,
+     "total": 106501
+    },
+    "program": {
+     "kept": 9503,
+     "total": 9503
+    }
+   }
+  },
+  "granite-97m": {
+   "display": "granite-97m-multilingual-r2",
+   "engine": "onnx",
+   "dim": 384,
+   "model_size_bytes": 97858099,
+   "variant": {
+    "program": "C0",
+    "option": "O2",
+    "doc": "D2",
+    "config": "E0",
+    "envvar": "E0",
+    "knob": "K0"
+   },
+   "licence": "Apache-2.0",
+   "n_entries": 53811,
+   "ms_per_unit": 9.638,
+   "seconds_embed": 518.63,
+   "hours_200k_units": 0.54,
+   "run_on": "full 53.8k sample",
+   "index_fp32_bytes_at_sample": 82653696,
+   "index_int8_bytes_at_sample": 20663424,
+   "index_fp32_bytes_at_200k": 251891712,
+   "index_int8_bytes_at_200k": 62972928,
+   "parts_in_sample": {
+    "config": {
+     "kept": 802,
+     "total": 802
+    },
+    "doc": {
+     "kept": 15550,
+     "total": 46545
+    },
+    "envvar": {
+     "kept": 559,
+     "total": 559
+    },
+    "knob": {
+     "kept": 82,
+     "total": 82
+    },
+    "option": {
+     "kept": 27315,
+     "total": 106501
+    },
+    "program": {
+     "kept": 9503,
+     "total": 9503
+    }
+   }
+  },
+  "gte-modernbert": {
+   "display": "gte-modernbert-base",
+   "engine": "onnx",
+   "dim": 768,
+   "model_size_bytes": 150218016,
+   "variant": {
+    "program": "C0",
+    "option": "O2",
+    "doc": "D2",
+    "config": "E0",
+    "envvar": "E0",
+    "knob": "K0"
+   },
+   "licence": "Apache-2.0",
+   "n_entries": 16300,
+   "ms_per_unit": 24.809,
+   "seconds_embed": 404.39,
+   "hours_200k_units": 1.38,
+   "run_on": "16.3k slice",
+   "index_fp32_bytes_at_sample": 50073600,
+   "index_int8_bytes_at_sample": 12518400,
+   "index_fp32_bytes_at_200k": 503783424,
+   "index_int8_bytes_at_200k": 125945856,
+   "parts_in_sample": {
+    "config": {
+     "kept": 802,
+     "total": 802
+    },
+    "doc": {
+     "kept": 15550,
+     "total": 46545
+    },
+    "envvar": {
+     "kept": 559,
+     "total": 559
+    },
+    "knob": {
+     "kept": 82,
+     "total": 82
+    },
+    "option": {
+     "kept": 27315,
+     "total": 106501
+    },
+    "program": {
+     "kept": 9503,
+     "total": 9503
+    }
+   }
+  },
+  "harrier-270m": {
+   "display": "harrier-oss-v1-270m",
+   "engine": "onnx",
+   "dim": 640,
+   "model_size_bytes": 343945509,
+   "variant": {
+    "program": "C0",
+    "option": "O2",
+    "doc": "D2",
+    "config": "E0",
+    "envvar": "E0",
+    "knob": "K0"
+   },
+   "licence": "MIT",
+   "n_entries": 16300,
+   "ms_per_unit": 43.259,
+   "seconds_embed": 705.12,
+   "hours_200k_units": 2.4,
+   "run_on": "16.3k slice",
+   "index_fp32_bytes_at_sample": 41728000,
+   "index_int8_bytes_at_sample": 10432000,
+   "index_fp32_bytes_at_200k": 419819520,
+   "index_int8_bytes_at_200k": 104954880,
+   "parts_in_sample": {
+    "config": {
+     "kept": 802,
+     "total": 802
+    },
+    "doc": {
+     "kept": 15550,
+     "total": 46545
+    },
+    "envvar": {
+     "kept": 559,
+     "total": 559
+    },
+    "knob": {
+     "kept": 82,
+     "total": 82
+    },
+    "option": {
+     "kept": 27315,
+     "total": 106501
+    },
+    "program": {
+     "kept": 9503,
+     "total": 9503
+    }
+   }
+  },
+  "jina-v5-nano": {
+   "display": "jina-embeddings-v5-text-nano-retrieval",
+   "engine": "llama.cpp",
+   "dim": 768,
+   "model_size_bytes": 232883776,
+   "variant": {
+    "program": "C0",
+    "option": "O2",
+    "doc": "D2",
+    "config": "E0",
+    "envvar": "E0",
+    "knob": "K0"
+   },
+   "licence": "CC-BY-NC-4.0 (evaluation only — not shippable)",
+   "n_entries": 16300,
+   "ms_per_unit": 7.861,
+   "seconds_embed": 128.14,
+   "hours_200k_units": 0.44,
+   "run_on": "16.3k slice",
+   "index_fp32_bytes_at_sample": 50073600,
+   "index_int8_bytes_at_sample": 12518400,
+   "index_fp32_bytes_at_200k": 503783424,
+   "index_int8_bytes_at_200k": 125945856,
+   "parts_in_sample": {
+    "config": {
+     "kept": 802,
+     "total": 802
+    },
+    "doc": {
+     "kept": 15550,
+     "total": 46545
+    },
+    "envvar": {
+     "kept": 559,
+     "total": 559
+    },
+    "knob": {
+     "kept": 82,
+     "total": 82
+    },
+    "option": {
+     "kept": 27315,
+     "total": 106501
+    },
+    "program": {
+     "kept": 9503,
+     "total": 9503
+    }
+   }
+  },
+  "qwen3-emb": {
+   "display": "Qwen3-Embedding-0.6B",
+   "engine": "llama.cpp",
+   "dim": 1024,
+   "model_size_bytes": 639150592,
+   "variant": {
+    "program": "C0",
+    "option": "O2",
+    "doc": "D2",
+    "config": "E0",
+    "envvar": "E0",
+    "knob": "K0"
+   },
+   "licence": "Apache-2.0",
+   "n_entries": 16300,
+   "ms_per_unit": 31.398,
+   "seconds_embed": 511.79,
+   "hours_200k_units": 1.74,
+   "run_on": "16.3k slice",
+   "index_fp32_bytes_at_sample": 66764800,
+   "index_int8_bytes_at_sample": 16691200,
+   "index_fp32_bytes_at_200k": 671711232,
+   "index_int8_bytes_at_200k": 167927808,
+   "parts_in_sample": {
+    "config": {
+     "kept": 802,
+     "total": 802
+    },
+    "doc": {
+     "kept": 15550,
+     "total": 46545
+    },
+    "envvar": {
+     "kept": 559,
+     "total": 559
+    },
+    "knob": {
+     "kept": 82,
+     "total": 82
+    },
+    "option": {
+     "kept": 27315,
+     "total": 106501
+    },
+    "program": {
+     "kept": 9503,
+     "total": 9503
+    }
+   }
+  }
+ }
+}

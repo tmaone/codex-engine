@@ -1,0 +1,126 @@
+{
+ "schema": "EMB-latency-v1",
+ "round": "2-R47",
+ "part": 2,
+ "generated": "2026-12-25",
+ "method": "query embed = one query per call, warm, p50/p95 over 40 queries; search = single matvec over the indexed fp32 vectors; build = bulk embed of the sample",
+ "embedders": {
+  "bge-small": {
+   "display": "bge-small-en-v1.5",
+   "engine": "onnx",
+   "dim": 384,
+   "run_on": "53.8k sample",
+   "query_embed_ms_p50": 2.44,
+   "query_embed_ms_p95": 4.87,
+   "search_ms_p50": 1.84,
+   "end_to_end_ms_p50": 4.28,
+   "search_index_entries": 53811,
+   "build_ms_per_unit": 7.968,
+   "model_load_s": 0.09
+  },
+  "embeddinggemma": {
+   "display": "embeddinggemma-300m",
+   "engine": "llama.cpp",
+   "dim": 768,
+   "run_on": "53.8k sample",
+   "query_embed_ms_p50": 15.81,
+   "query_embed_ms_p95": 20.7,
+   "search_ms_p50": 5.23,
+   "end_to_end_ms_p50": 21.04,
+   "search_index_entries": 53811,
+   "build_ms_per_unit": 10.074,
+   "model_load_s": 0.93
+  },
+  "granite-97m": {
+   "display": "granite-97m-multilingual-r2",
+   "engine": "onnx",
+   "dim": 384,
+   "run_on": "53.8k sample",
+   "query_embed_ms_p50": 3.14,
+   "query_embed_ms_p95": 5.92,
+   "search_ms_p50": 1.85,
+   "end_to_end_ms_p50": 4.99,
+   "search_index_entries": 53811,
+   "build_ms_per_unit": 9.638,
+   "model_load_s": 0.74
+  },
+  "gte-modernbert": {
+   "display": "gte-modernbert-base",
+   "engine": "onnx",
+   "dim": 768,
+   "run_on": "16.3k slice",
+   "query_embed_ms_p50": 5.61,
+   "query_embed_ms_p95": 14.56,
+   "search_ms_p50": 1.4,
+   "end_to_end_ms_p50": 7.01,
+   "search_index_entries": 16300,
+   "build_ms_per_unit": 24.809,
+   "model_load_s": 0.33
+  },
+  "harrier-270m": {
+   "display": "harrier-oss-v1-270m",
+   "engine": "onnx",
+   "dim": 640,
+   "run_on": "16.3k slice",
+   "query_embed_ms_p50": 63.59,
+   "query_embed_ms_p95": 89.94,
+   "search_ms_p50": 1.23,
+   "end_to_end_ms_p50": 64.82,
+   "search_index_entries": 16300,
+   "build_ms_per_unit": 43.259,
+   "model_load_s": 0.59
+  },
+  "jina-v5-nano": {
+   "display": "jina-embeddings-v5-text-nano-retrieval",
+   "engine": "llama.cpp",
+   "dim": 768,
+   "run_on": "16.3k slice",
+   "query_embed_ms_p50": 15.01,
+   "query_embed_ms_p95": 22.49,
+   "search_ms_p50": 1.72,
+   "end_to_end_ms_p50": 16.72,
+   "search_index_entries": 16300,
+   "build_ms_per_unit": 7.861,
+   "model_load_s": 0.9
+  },
+  "qwen3-emb": {
+   "display": "Qwen3-Embedding-0.6B",
+   "engine": "llama.cpp",
+   "dim": 1024,
+   "run_on": "16.3k slice",
+   "query_embed_ms_p50": 33.25,
+   "query_embed_ms_p95": 49.04,
+   "search_ms_p50": 2.9,
+   "end_to_end_ms_p50": 36.15,
+   "search_index_entries": 16300,
+   "build_ms_per_unit": 31.398,
+   "model_load_s": 1.42
+  }
+ },
+ "rerankers": {
+  "bge-reranker": {
+   "name": "bge-reranker-v2-m3",
+   "kind": "onnx-cross-encoder",
+   "ms_per_pair_wall": 97.3,
+   "pairs_per_s": 10.3,
+   "top1_change_rate": 0.1667,
+   "by_job_ms_per_pair_p50": {
+    "J1": 38.1,
+    "J2": 50.0,
+    "J3": 90.7
+   }
+  },
+  "qwen3-reranker": {
+   "name": "Qwen3-Reranker-0.6B",
+   "kind": "llama.cpp-rerank",
+   "ms_per_pair_wall": 106.4,
+   "pairs_per_s": 9.4,
+   "top1_change_rate": 0.2667,
+   "by_job_ms_per_pair_p50": {
+    "J1": 70.7,
+    "J2": 63.6,
+    "J3": 90.7
+   }
+  }
+ }
+}

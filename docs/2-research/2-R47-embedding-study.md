@@ -1,11 +1,11 @@
-# 2-R47 — Embedding layer for retrieval over everything (part 1: models, tiers, benchmark design)
+# 2-R47 — Embedding layer for retrieval over everything (part 1: models, tiers, benchmark design; part 2: the measurement, §14)
 
 | Field | Value |
 |---|---|
-| **Item** | 2-R47 part 1 of 2 — web research on embedding and reranker models, tier shortlists, benchmark design; **no model downloads, no inference** (part 2) |
-| **Status** | complete — 48 search queries, 57 sources registered in `EMB-web.json`, 22 embedders + 6 rerankers + 10 API models profiled; **part 1c appended (§13): 73 more calls across 6 providers, 32 sources (W58–W89), per-task MTEB-results numbers for 59 model dirs, 17 new rows, 6 corrections** |
+| **Item** | 2-R47 part 1 of 2 — web research on embedding and reranker models, tier shortlists, benchmark design; **part 2 (§14) = the measurement on our own corpus** (1,437 queries, J1–J5; 8 embedders, 2 rerankers, hybrid arm; **$0 API spend**) |
+| **Status** | complete — part 1: 48 search queries, 57 sources in `EMB-web.json`, 22 embedders + 6 rerankers + 10 API models profiled; part 1c (§13): 73 more calls, 32 sources, per-task MTEB-results numbers; **part 2 (§14): corpus + 5 job sets built, 3 embedders on the 53.8k sample + 4 on a 16.3k slice, 2 rerankers on top-30 pools, dense+TF-IDF hybrid, build/latency measured** |
 | **Basis** | `2-R34` (F1 graph, bge-small int8, 6,231 units), `2-R35` (87 % program hit@5, top-14 labels), `2-R40` (122,474 units, TF-IDF fallback), `2-R41` (config/env), `2-R43` (lingual study, 82 knobs), `2-R45` (46,548 docs, 106,501 options), `2-R46`; `probes/graph/embed.py`; `data/cards`, `data/docs`, `data/graph` |
-| **Artifacts** | `docs/2-research/data/program-surface/EMB-web.json`, `EMB-candidates.json`, `EMB-bmark.json`; part 1c: `EMB-web2.json` |
+| **Artifacts** | `docs/2-research/data/program-surface/EMB-web.json`, `EMB-candidates.json`, `EMB-bmark.json`; part 1c: `EMB-web2.json`; part 2: `EMB-results.json`, `EMB-latency.json`, `EMB-build.json`; probe `probes/embed/`; indexes `data/emb/` (git-ignored) |
 | **Host** | macOS 27.3.1, Apple M1, 16 GB (all latency claims are for this class of machine unless marked measured/modeled) |
 | **Feeds** | part 2 (the measurement), protocol 28 claims, the retrieval layer design |
 
@@ -238,8 +238,15 @@ lift on top-50 pools for J1–J3 only.
   (Apache-2.0), EmbeddingGemma-2 (Apache-2.0), e5/multilingual-e5 (MIT), stella (MIT).
 - **Use-restricted**: embeddinggemma-300m under Gemma Terms of Use (no OSI licence; acceptable for
   internal use with terms attached).
-- **Non-commercial — excluded**: jina-embeddings-v3, v5-text-nano/small (CC-BY-NC-4.0),
-  jina-embeddings-v4 (Qwen Research), jina-reranker-v3 (CC-BY-NC-4.0).
+- **Non-commercial — licence recorded, evaluated (not excluded)**: jina-embeddings-v3, v5-text-nano/small
+  (CC-BY-NC-4.0), jina-embeddings-v4 (Qwen Research), jina-reranker-v3 (CC-BY-NC-4.0). Per the owner
+  rule (protocol 28 §6, "licence gates shipping, never evaluation") these are candidates in the
+  part-2 evaluation with the licence recorded as a column; the shipping decision is separate.
+- **Licence policy correction (owner rule)**: part 1 wrote the CC-BY-NC line as "excluded" and put a
+  licence filter first in the selection order. That was wrong for evaluation: spec P7 ("everything is
+  a candidate; the licence is a column") and protocol 28 §6 now read "licence gates shipping, never
+  evaluation" (project is non-commercial; models are user-downloaded at install). Part 2 therefore
+  evaluates jina-v5-text-nano and jina-reranker-v3 with the licence marked *evaluation only*.
 - **Availability**: official GGUF for Qwen3-Embedding and Qwen3-Reranker; official ONNX+OpenVINO
   for granite r2; `onnx-community` ONNX for embeddinggemma, bge-m3, bge-reranker-v2-m3, harrier-270m,
   granite-english-r2; bge-small's int8 ONNX is already in the pipeline.
@@ -362,8 +369,8 @@ int8: 17.9 ms/unit, 2.0–3.6 ms query) appears in every table.
 
 ## 10. Conclusion
 
-The embedding layer should be chosen by **an index-build budget and a licence filter first, then by
-recall on our own six jobs** — not by MMTEB rank. On the evidence available, the shortlist is:
+The embedding layer should be chosen by **an index-build budget first, then by recall on our own six
+jobs, with the licence recorded as a column for the later shipping decision** — not by MMTEB rank. On the evidence available, the shortlist is:
 LIGHT bge-small (control), granite-embedding-97m-multilingual-r2, EmbeddingGemma-300m, harrier-oss-v1-270m;
 STANDARD Qwen3-Embedding-0.6B (harrier-0.6b, granite-311m-r2 as alternates); ULTRA an API pass
 (gemini-embedding-001 / text-embedding-3-large, < $12) rather than a local 4B/8B; RERANKER
@@ -443,7 +450,7 @@ with the model). What would change the conclusion: a measured recall@5 gap of >1
 | roadmap 2-R47 | part 1 done (models + shortlist + benchmark spec); part 2 = run `EMB-bmark.json` |
 | protocol 28 knowledge root | add the claim-unit embedding variant (text + subject) to the retrieval unit table; claim units are not yet in the 200k budget |
 | protocol 27 documentation corpus | record that 5,884 translated pages (169 locale dirs) are unparsed and gate J6 on that parse |
-| (new) protocol 30 embedding layer | pin: unit variants C1/O2/D3/E0/K0, tier shortlists, index build time as a first-class metric, licence filter (no CC-BY-NC) |
+| (new) protocol 30 embedding layer | pin: unit variants C1/O2/D3/E0/K0, tier shortlists, index build time as a first-class metric, licence recorded as a column; evaluation is licence-blind |
 | probe layout | `probes/embed/{bmark_sets.py,run_bench.py,score.py}` in part 2; outputs `EMB-results.json`, `EMB-qsents.jsonl` |
 
 
@@ -562,7 +569,7 @@ licence and ONNX/GGUF/MLX from the sibling file lists:
 | **Nemotron-3-Embed-1B / 8B** (2026-07) | 1.14B / 8B | 2048 / 4096 | 262k | OpenMDW-1.1 | NVFP4 variant, NIM | RTEB 77.12 / 80.06 |
 | **zembed-1** (2026-03) | 4.02B | 2560 | 40k | Apache-2.0 | GGUF/MLX community | partial boards |
 | **mxbai-embed-2d-large-v1** (2024-03) | 335M | 1024 (2-D MRL) | 512 | Apache-2.0 | ONNX in repo | mixedbread's newest embedder on the hub |
-| jina-embeddings-v5-text-small (2026-01) | 596M | 1024 (32–1024) | 32k | **CC-BY-NC** | official GGUF + MLX | excluded; eng v2 71.16 (40/41) |
+| jina-embeddings-v5-text-small (2026-01) | 596M | 1024 (32–1024) | 32k | **CC-BY-NC** | official GGUF + MLX | licence recorded, evaluated (part 2 measures the nano); eng v2 71.16 (40/41) |
 | bge-en-icl (2024-07) | 7.1B | 4096 | 32k | Apache-2.0 | GGUF/GPTQ community | in-context learning, needs example passages; not indexable |
 | nomic-embed-text-v2-moe (2025-02) | 475M | 768 (64–768) | 512 | Apache-2.0 | official GGUF | was excluded without a score; repo 63.38 eng v2, 40.48 code — exclusion still holds on the 512 cap |
 
@@ -747,3 +754,227 @@ Yes, with two additions and four corrections:
 | W87 | Embedding model shootout: accuracy vs speed on CPU — https://www.thehclab.com/articles/embedding-model-shootout | 2026 |
 | W88 | Embedding models on affordable cloud VMs and Apple Silicon — https://nullmirror.com | 2026 |
 | W89 | CPU embedding benchmark: 8 CPUs tested — https://treeru.com/en/blog/cpu-embedding-benchmark-tool | 2026 |
+
+## 14. Part 2 — the measurement on our own data
+
+| Field | Value |
+|---|---|
+| **Item** | 2-R47 part 2 — benchmark built from `EMB-bmark.json`, LIGHT + STANDARD embedders measured on our corpus, rerankers on top-30 pools, dense+TF-IDF hybrid, ULTRA left as an expectation ($0 API budget) |
+| **Status** | complete — 5 job sets (1,437 queries), 163,992-unit corpus, 53,811-unit sample + 16,300-unit slice; 3 embedders on the full sample, 4 more on the slice, 2 rerankers, 1 reranker rejected, 1 embedder unrunnable; 2 h 35 min wall on one M1 |
+| **Artifacts** | `EMB-results.json` (scores, variants, hybrid, rerank, verdict), `EMB-latency.json`, `EMB-build.json`; probe `probes/embed/` (20 scripts); indexes and models under `data/emb/` (git-ignored) |
+| **Host** | macOS 27.3.1, Apple M1, 16 GB; ONNX CPU EP at 4 threads; llama.cpp via `llama-server` on Metal (ngl 99) for the GGUF models |
+
+### 14.1 Verdict first
+
+**Index-build time is no longer the binding constraint.** Measured on the 53.8k-unit sample, every
+candidate embeds 200k units in **0.4–2.4 h** (bge-small 0.44, granite-97m 0.54, EmbeddingGemma 0.56,
+jina-v5-nano 0.44, gte-modernbert 1.38, Qwen3-0.6B 1.74, harrier-270m 2.40) — the part-1 modeled
+column (1.0 / 2.9 / 9.0 / 17.8 / 8.0 h) was ONNX-CPU-only and off by 4–16× once llama.cpp Metal is
+used. What separates the models now is **quality on our five jobs** and, at query time, **latency**.
+
+| Tier | Recommendation | Evidence |
+|---|---|---|
+| **LIGHT** | **keep bge-small-en-v1.5 int8 as the default; no challenger is significantly better.** Runner-up **EmbeddingGemma-300m** (ahead on 4 of 5 jobs by 1.9–2.5 pp, CIs overlap; +15 pp on the 40 vocabulary-gap intents; 21 ms e2e vs 4.3 ms). Licence-clean second look: **gte-modernbert-base** (Apache-2.0, 150 MB, 7 ms e2e, slice-measured: +3.1 J1, +3.6 J3) | §14.4, §14.3 |
+| **STANDARD** | **Qwen3-Embedding-0.6B** (official GGUF Q8_0, 1.74 h/200k, 33 ms query, 205 MB index): the only model that clearly wins a job — **J3 docs recall@5 0.983 / nDCG@10 0.943 vs 0.906 / 0.770 for bge-small** (+7.7 pp recall@5, +29 pp recall@1 … 0.889 vs 0.558 on the slice). It is *not* better on J1/J2/J5 | §14.5 |
+| **ULTRA** | **not measured** ($0 budget, no API key). Offer at ship time as an **optional user-side index only** — an index must be built with the same model that embeds queries, so we can ship the export/import path, not the vectors. Part-1 expectation: $7–12 per 200k units, 3072-d (614 MB int8, 8× the 384-d index), MMTEB 58.9–68.4 vs local Qwen3-0.6B 64.3 | §14.8 |
+| **RERANKER** | **off by default.** No lift on J1/J2 (nDCG@10 −0.007…−0.023); **+0.042 (bge-reranker) / +0.052 (Qwen3-Reranker) on J3 docs only**, at 92–94 ms per pair = **~2.8 s for 30 candidates** against 4–21 ms for the whole retrieval step. Worth it only as a batch/offline refinement of documentation hits | §14.6 |
+| **What to embed** | **C0** `name — first sentence of synopsis` · **O2** `label (forms): description` · **D2** `title_line — summary` · **E0** `name: description` · **K0** knob | §14.2 |
+| **Hybrid dense+TF-IDF** | **no** — dense-only beats the sparse arm and the fusion at every alpha we tried | §14.7 |
+
+Build cost per 200k units at 1024-char units on one M1: see the table in §14.4. Index bytes at int8:
+384 d 63 MB · 640 d 105 MB · 768 d 126 MB · 1024 d 168 MB.
+
+### 14.2 What was built, and the unit-text decision
+
+- **Corpus** (from committed-in-data sources, `probes/embed/corpus.py`): **163,992 units** — 9,503
+  program units, 106,501 option units (cards), 46,545 doc records (`data/docs`), 802 config paths +
+  559 env vars (graph nodes), 82 knobs. Operations (18,393) are **not** indexed (label-level
+  duplicates of option units) and claims are not built (protocol 28 slot). J6 multilingual is
+  **not built**: the 5,884 locale pages are still unparsed (2-R45 S6).
+- **Sample**: **53,811 units (32.8 % of the corpus)** — programs, config, env and knobs 100 %;
+  options 25 % (27,315 of 106,501); docs 30 % (15,550 of 46,545); **all 2,049 query-gold units
+  force-included** so recall is measurable. Selection is `md5(uid) % 100 < pct`, seed 47.
+  **Slice**: 16,300 units (same rule, option 7.5 %, doc 3.3 %) for the models too slow or too late
+  for the full sample (gte-modernbert, harrier, jina, qwen3). Recall on both is an **upper bound**
+  relative to the 200k index — the comparison between models is the quantity read.
+- **Jobs** (`probes/embed/bmark_sets.py`, 1,437 queries, sha256 `a69c0570…`): **J1 332** (RUNTIME 50,
+  LINGUAL 42, G1 200 synopsis→program, G1h 40 authored vocabulary-gap), **J2 245** (G2a 120, G2b 80,
+  G2c 45; the 2-R39 24-query battery is an exact-key graph battery and was omitted), **J3 416**
+  (G3a 197, G3b 112, G3c 58 key pages, LINGUAL-system 49 knobs; short of the 462 planned because of
+  the generator filters), **J4 327** (G4a 138, G4b 149, G4c 40 program-set), **J5 117** (G5a 81, G5b
+  36 host-specific option ids). Every gold verified present in the corpus (0 missing). Queries are
+  name-leak-checked; `probes/embed/check_gold.py` re-checks gold coverage.
+- **Truncation**: one shared 1024-char clamp (≈256 tokens) for every model and variant.
+- **Unit-text variant sweep** (`variants_bge.json`, bge-small on a per-kind probe; probe sizes
+  3,971 programs / 8,656 options / 6,011 docs / 1,361 config+env):
+
+| Unit | Variants — recall@5 / nDCG@10 (ms/unit) | Chosen |
+|---|---|---|
+| program → J1 | **C0** 0.871 / 0.800 (1.8) · C1 0.855 / 0.780 (6.7) · C2 0.865 / 0.791 (16.3) · C3 0.868 / 0.820 (2.8) | **C0** |
+| option → J2 | O0 0.592 / 0.566 · O1 0.604 / 0.582 · **O2** 0.914 / 0.878 (3.3) · O3 0.706 / 0.660 | **O2** |
+| doc → J3 | D0 0.200 / 0.204 · D1 0.202 / 0.181 · **D2** 0.245 / 0.235 (6.8) · D3 0.243 / 0.230 (15.5) · D4 0.209 / 0.191 | **D2** |
+| config → J4 | **E0** 0.993 / 0.948 (3.8) · E1 0.502 / 0.431 | **E0** |
+
+C3 (synopsis only, no name) looks best on J1 overall, but G1 queries are *derived* from the synopsis,
+so that comparison is circular. On the held-out RUNTIME+LINGUAL subsets (`variants_program_by_source.json`)
+**C0 wins**: recall@5 0.630 vs C1 0.565 / C2 0.609 / C3 0.609; C2's nDCG edge (0.561 vs 0.559) does
+not pay for its 2× chunks and 9× embed cost. D3 (title+summary+description) buys nothing over D2 at
+2.3× the cost.
+
+### 14.3 Results — full 53.8k-unit sample (recall@5 / nDCG@10)
+
+| Model (engine, dim) | J1 program | J2 option | J3 docs | J4 config/env | J5 host split | recall@1 J1 / J3 |
+|---|---|---|---|---|---|---|
+| **bge-small-en-v1.5** (ONNX int8, 384) — control | 0.843 / 0.761 | 0.869 / 0.811 | 0.839 / 0.707 | 0.917 / 0.854 | 0.325 / 0.269 | 0.632 / 0.493 |
+| **EmbeddingGemma-300m** (llama.cpp QAT Q8_0, 768) | **0.868** / **0.796** | 0.865 / 0.796 | 0.861 / 0.702 | **0.936** / **0.879** | **0.350** / 0.257 | **0.672** / 0.462 |
+| granite-97m-multilingual-r2 (ONNX int8, 384) | 0.825 / 0.760 | 0.812 / 0.752 | 0.808 / 0.700 | 0.893 / 0.848 | 0.274 / 0.246 | 0.632 / 0.517 |
+
+- **No difference is significant at these n.** 95 % bootstrap CIs (1,000 resamples): J1 recall@5
+  bge-small [0.804, 0.880] vs EmbeddingGemma [0.831, 0.904]; J4 bge-small [0.884, 0.945] vs
+  EmbeddingGemma [0.905, 0.960]. EmbeddingGemma is ahead on 4 of 5 jobs and behind on J2 (−0.4 pp);
+  the direction is consistent but each job's gap is inside its CI.
+- **granite-97m-r2 loses to the control everywhere** (−1.8 pp J1, −5.7 J2, −3.1 J3, −2.4 J4, −5.1 J5
+  recall@5) at the same build cost. Part 1c already could not place it on the common eng-v2 grid.
+- **By source, where the models separate** (recall@5): G1h vocabulary-gap intents bge-small 0.80,
+  granite 0.85, EmbeddingGemma 0.95 (n=40, ±~10 pp — suggestive, and exactly the 2-R34 failure
+  class); RUNTIME 0.58 / 0.56 / 0.60; G2c form→label 0.53 / 0.40 / 0.56; G3a 0.79 / 0.76 / 0.80 and
+  G3b 0.84 / 0.80 / 0.88, G3c 0.97–0.98, LINGUAL-system 0.90 / 0.84 / 0.92; G4a/G4b 0.99–1.00,
+  G4c program-set 0.35 / 0.23 / 0.50; G5a 0.31 / 0.25 / 0.30, G5b 0.36 / 0.33 / 0.47.
+- J5 is the hardest job for every model (gold-in-top-10 0.35–0.44): the host token in the query is
+  not enough to pick the host-specific option, and the program is often not in the top-1.
+
+### 14.4 Build, latency, index (measured, one M1)
+
+| Model | engine | dim | model MB | ms/unit | h/200k | int8 idx @200k | query embed p50 | search p50 | e2e p50 | run | licence |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| bge-small-en-v1.5 | onnx | 384 | 34 | 7.97 | 0.44 | 63 MB | 2.4 ms | 1.8 ms | 4.3 ms | full sample | MIT |
+| EmbeddingGemma-300m | llama.cpp | 768 | 329 | 10.07 | 0.56 | 126 MB | 15.8 ms | 5.2 ms | 21.0 ms | full sample | Gemma Terms |
+| granite-97m-r2 | onnx | 384 | 98 | 9.64 | 0.54 | 63 MB | 3.1 ms | 1.9 ms | 5.0 ms | full sample | Apache-2.0 |
+| gte-modernbert-base | onnx | 768 | 150 | 24.81 | 1.38 | 126 MB | 5.6 ms | 1.4 ms | 7.0 ms | slice | Apache-2.0 |
+| harrier-oss-v1-270m | onnx | 640 | 344 | 43.26 | 2.40 | 105 MB | 63.6 ms | 1.2 ms | 64.8 ms | slice | MIT |
+| jina-embeddings-v5-text-nano | llama.cpp | 768 | 233 | 7.86 | 0.44 | 126 MB | 15.0 ms | 1.7 ms | 16.7 ms | slice | **CC-BY-NC-4.0** (evaluation only) |
+| Qwen3-Embedding-0.6B | llama.cpp | 1024 | 639 | 31.40 | 1.74 | 168 MB | 33.3 ms | 2.9 ms | 36.2 ms | slice | Apache-2.0 |
+
+Build runs shared the machine 2–3 at a time, so ms/unit is conservative (solo bge-small: 7.25 ms/unit
+at 4 threads). ONNX models ran on CPU (4 threads, batch 16, length-sorted); the GGUF models ran on
+Metal — the engine is part of the row, not a like-for-like CPU comparison. `pplx-embed-v1-0.6b` is
+**not measured**: the official ONNX fails in ORT 1.32 (`Reshape` in `repeat_kv`) and the community
+int8 export fails on longer inputs; it needs a GGUF/MLX path.
+
+### 14.5 Results — 16.3k-unit slice (recall@5 / nDCG@10; smaller index, so higher numbers)
+
+| Model | J1 | J2 | J3 | J4 | J5 | licence |
+|---|---|---|---|---|---|---|
+| bge-small-en-v1.5 (control) | 0.843/0.761 | 0.951/0.915 | 0.906/0.770 | 0.917/0.854 | 0.530/0.468 | MIT |
+| EmbeddingGemma-300m | 0.868/0.796 | **0.963**/0.917 | 0.909/0.747 | **0.936**/0.879 | **0.598**/0.496 | Gemma Terms |
+| granite-97m-r2 | 0.825/0.760 | 0.922/0.867 | 0.882/0.758 | 0.893/0.848 | 0.436/0.398 | Apache-2.0 |
+| **gte-modernbert-base** | **0.874**/0.786 | 0.947/0.916 | 0.942/0.869 | 0.927/0.873 | 0.547/0.494 | Apache-2.0 |
+| harrier-oss-v1-270m | 0.846/0.765 | 0.918/0.886 | 0.978/0.941 | 0.914/0.869 | 0.504/0.451 | MIT |
+| jina-v5-text-nano | 0.868/0.792 | 0.947/0.889 | 0.894/0.760 | 0.923/0.880 | 0.530/0.469 | CC-BY-NC (eval only) |
+| **Qwen3-Embedding-0.6B** | 0.834/0.765 | 0.935/0.897 | **0.983**/0.943 | 0.930/0.885 | 0.530/0.466 | Apache-2.0 |
+
+Readings: (a) **docs (J3) separate the decoder-style models** — Qwen3-0.6B 0.983/0.943 and
+harrier-270m 0.978/0.941 against 0.906/0.770 for bge-small and 0.909/0.747 for EmbeddingGemma;
+recall@1 is 0.889 for both against 0.558. (b) **gte-modernbert-base is the best Apache-2.0 LIGHT
+option on the slice** (best J1, J3 +3.6 pp, J5 +1.7 pp over the control; −0.4 J2). (c) jina-v5-nano
+(evaluation only) is *not* better than EmbeddingGemma at the same speed. (d) Every model beats the
+control on J1 except Qwen3-0.6B. (e) harrier-270m buys its J3 score with 43 ms/unit and 64 ms/query
+and is weaker on J1/J2 — not a query-time embedder.
+
+### 14.6 Rerankers — top-30 pools from bge-small, 40 queries per job
+
+| Pool ranking | J1 nDCG@10 | J2 nDCG@10 | J3 nDCG@10 | recall@1 J1/J2/J3 | ms per pair (docs) |
+|---|---|---|---|---|---|
+| none (bge-small top-30) | 0.760 | 0.868 | **0.619** | 0.650 / 0.825 / 0.350 | — |
+| bge-reranker-v2-m3 (ONNX int8, 571 MB) | 0.753 (−0.007) | 0.846 (−0.023) | 0.661 (+0.042) | 0.675 / 0.750 / 0.375 | 66 wall / 90.7 p50 |
+| Qwen3-Reranker-0.6B (GGUF Q8_0, 639 MB) | 0.746 (−0.014) | 0.847 (−0.021) | **0.670** (+0.052) | 0.575 / 0.750 / 0.375 | 106 wall / 90.7 p50 |
+
+- **No J1/J2 lift** and top-1 changes on 15–27 % of queries: at top-30 the first-stage ranking is
+  already as good, so reranking is noise there. **J3 does gain** (+4–5 pp nDCG@10, +2.5 pp recall@1),
+  consistent with the docs job being the one where first-stage precision is weakest.
+- **Latency rules it out at query time**: 66–106 ms per pair; 30 candidates = 2.0–3.2 s per query
+  while the whole dense step is 4–21 ms. Verdict: **default off**; allow as a batch/offline pass on
+  documentation hits if 3 s/query is acceptable.
+- **jina-reranker-v3** (CC-BY-NC, evaluation only): attempted via llama.cpp `/v1/rerank` with the
+  official Q4_K_M GGUF; the listwise model returns degenerate scores there (sanity 4/6 on fixed pairs,
+  nDCG@10 0.196 against baseline 0.749, top-1 change 98 %) — **not comparable**, needs the official
+  listwise inference path.
+- Pools were key-level: program names for J1, (program,label) for J2, doc pages for J3. Gold-in-pool:
+  J1 0.875, J2 0.925, **J3 1.000** — the J3 loss is ranking, not coverage, which is why reranking
+  helps only there.
+
+### 14.7 Hybrid dense + TF-IDF (same sample, 8,192 unigram+bigram features)
+
+| Arm | J1 | J2 | J3 | J4 | J5 |
+|---|---|---|---|---|---|
+| dense (bge-small) | **0.843**/0.761 | 0.869/0.811 | **0.240**/0.225 | **0.917**/0.854 | **0.325**/0.269 |
+| sparse (TF-IDF only) | 0.768/0.697 | 0.747/0.696 | 0.144/0.130 | 0.887/0.842 | 0.214/0.220 |
+| hybrid α=0.7 | 0.834/0.759 | **0.882**/0.817 | 0.226/0.209 | 0.908/0.861 | 0.316/0.287 |
+| hybrid α=0.5 | 0.807/0.728 | 0.837/0.758 | 0.197/0.181 | 0.905/0.854 | 0.299/0.250 |
+
+Dense dominates; fusion at 0.7 buys +1.3 pp J2 recall@5 and +0.7 pp J4 nDCG@10 and loses 0.9–1.4 pp
+on J1/J3/J5. **Don't add the sparse arm to the index path** (it costs a second index and 2.6 s of fit
+for no net gain); the TF-IDF fallback stays as the model-absent path only.
+
+### 14.8 ULTRA tier — stated expectation, not measured
+
+**No API call was made**: the owner set a $0 budget and no OpenAI/Gemini/Voyage key is configured in
+this environment. The tier is reported from part-1 evidence only, and the design consequence is
+structural: **an index must be embedded with the same model that embeds queries**, so an ultra
+index cannot be a prebuilt artifact we ship — it can only be a user-side index built with the user's
+own key (export/import of vectors + model id + dim). Evidence for whether to offer that option:
+API one-off cost $7–12 per 200k units at 3072 d (614 MB int8, 8× the 384-d index; MRL cut to
+512/1024 is the mitigation); part-1 MMTEB v2 / RTEB(v1) — gemini-embedding-001 68.37 / 76.61,
+text-embedding-3-large 58.93 / 65.95, against local Qwen3-Embedding-0.6B 64.33 / 67.90 and
+bge-small 43.76 / 43.77. Our own measurement shows Qwen3-0.6B already winning docs by 7–29 pp and
+the LIGHT tier within 2–5 pp on program/option/config jobs, so the expected ultra gain on this
+corpus is small relative to its cost and index size. **Recommendation: offer the import/export hook,
+do not promote the tier, revisit if a user-supplied key is ever available for a 200k pass.**
+
+### 14.9 Coverage, caveats, and what would change the answer
+
+1. **Coverage**: 53,811 of 163,992 units (32.8 %) for bge-small / EmbeddingGemma / granite-97m;
+   16,300 units for the rest. Recall is an upper bound vs the 200k index; the slice is easier still,
+   so slice rows are only compared with each other.
+2. **Engines differ**: GGUF models ran on Metal (llama.cpp), ONNX models on 4 CPU threads. Build and
+   query times are end-to-end for the engine named in the row, not a CPU-only comparison.
+3. **No J6** (multilingual; locale pages unparsed), **no host-prefilter variant** of J1/J5, **no
+   long-context (512/2048) variant** for docs, **no 4B/8B local**, **no API**.
+4. **Samples**: J1 332, J2 245, J3 416, J4 327, J5 117 → CIs of ±3–5 pp on recall@5 for J1–J4 and
+   ±9 pp for J5. The bge-small vs EmbeddingGemma gap (2–2.5 pp) is inside the CI; G1h (n=40) is not
+   decisive on its own.
+5. **What would change the call**: a full-sample run of gte-modernbert-base confirming its +3 pp J1 /
+   +3.6 pp J3 (it is the only Apache-2.0 LIGHT model that beats the control on 4 of 5 jobs), or a
+   paired test with more queries showing EmbeddingGemma's G1h gain (+15 pp) is real — either moves
+   LIGHT off bge-small. Nothing measured moves STANDARD off Qwen3-0.6B for docs, or justifies a
+   default reranker.
+
+### 14.10 What changed versus part 1
+
+1. **Build times collapse** (measured): Qwen3-0.6B 17.8 h → **1.74 h**, EmbeddingGemma 9.0 h → 0.56 h,
+   bge-small 1.0 h → 0.44 h per 200k units (part-1 numbers were ONNX-CPU modeled at 256-token caps;
+   part 1c had already flagged MLX as the cheap path). Build time is no longer a tier discriminator.
+2. **granite-97m-r2 is not a LIGHT upgrade**: worse than bge-small on all five jobs despite Apache-2.0
+   + official ONNX (part 1 ranked it first for LIGHT; part 1c could not place it on the board).
+3. **Docs (J3) are where a STANDARD model pays**: qwen3-0.6b recall@5 0.983 vs 0.906 (slice);
+   LIGHT models are within 2–5 pp on J1/J2/J4.
+4. **harrier-270m** is a doc specialist (J3 0.978) but 43 ms/unit and 64 ms/query; not a query-time
+   embedder. **gte-modernbert-base** (part 1c addition) is the strongest Apache LIGHT challenger on
+   the slice.
+5. **jina-v5-nano** (CC-BY-NC; evaluated, licence recorded per protocol 28 §6) is on par with
+   bge-small/EmbeddingGemma at 15 ms query — no reason to take the licence risk. **jina-reranker-v3**
+   could not be evaluated (listwise scores degenerate via llama.cpp).
+6. **Reranking is not free quality**: −0.7 to −2.3 pp on J1/J2, +4.2/+5.2 pp on J3, at 2–3 s per query.
+7. **Hybrid sparse+dense is not worth it** on this corpus (dense dominates; α=0.7 is a wash).
+8. **Unit text** is now measured and fixed: C0 / O2 / D2 / E0 / K0 (part 1 suggested C1/O2/D3/E0/K0).
+
+### 14.11 Files
+
+| Path | What |
+|---|---|
+| `probes/embed/{corpus,bmark_sets,build_sample,build_slice,check_gold}.py` | unit materialisation, generators, sample + slice, gold check |
+| `probes/embed/{models,run_bench,score,variant_sweep,variant_program_sources,rescore,score_slice}.py` | model adapters (ONNX / llama-server), index+score, variant sweep, re-scoring |
+| `probes/embed/{rerank,merge_rerank,hybrid,latency,aggregate,print_tables}.py` | rerankers, hybrid arm, latency pass, JSON assembly, table dump |
+| `probes/embed/{dl_models,dl_extra,dl_extra2,dl_pplx_alt}.sh` | model downloads (into `data/emb/models/`, git-ignored) |
+| `docs/2-research/data/program-surface/EMB-{results,latency,build}.json` | scores (per job/source/family, CIs, variants, hybrid, rerank, ULTRA expectation, verdict), latency, build/index |
+| `data/emb/{units.jsonl.gz,qsents.jsonl,sample.json,slice.json,variants_bge.json,rerank.json,hybrid.json,verdict.json,idx/*}` | working data (git-ignored) |
