@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """2-R51 — capability matrix probe, step 1: the name presence matrix.
 
-names x 8 families x {baseline, dev} from data/cards and data/cards-dev.
+names x 8 families x {baseline, dev} from data/cards and data/cards-development.
 
 Usage: python3 probes/capabilities/matrix.py
 Writes: docs/2-research/data/program-surface/CAP-matrix.json
@@ -17,7 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
 DATA = os.path.join(REPO, "docs", "2-research", "data", "program-surface")
 CARDS = os.path.join(REPO, "data", "cards")
-CARDS_DEV = os.path.join(REPO, "data", "cards-dev")
+CARDS_DEV = os.path.join(REPO, "data", "cards-development")
 FAMILIES = ["macos", "ubuntu", "debian", "fedora", "arch", "opensuse", "gentoo", "nixos"]
 
 
@@ -62,7 +62,7 @@ def main():
         "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "families": FAMILIES,
         "frames": {"baseline": "data/cards/<family>-arm64-2026-12-23",
-                   "dev": "data/cards-dev/<family>-arm64-2026-12-25"},
+                   "dev": "data/cards-development/<family>-arm64-2026-12-25"},
         "union": len(union),
         "per_family": per_family,
         "membership_histogram": {

@@ -7,7 +7,7 @@
   "canonical": "the name the as-shipped test looks for; '*' = any member counts as shipped (per-family native tools with no portable name)",
   "members": "program names that implement the capability, each with equivalence full|partial and a note on the delta; a capability is partial if any member is partial",
   "fill_hints": "package names that ship an implementation but are not named like the command (used only by the installability probe, nothing is installed)",
-  "evidence": "measured facts the bridge rests on: family coverage of each member (caps in data/cards + data/cards-dev) and implementation classes (data/graph/cards-full.db in_class)"
+  "evidence": "measured facts the bridge rests on: family coverage of each member (caps in data/cards + data/cards-development) and implementation classes (data/graph/cards-full.db in_class)"
  },
  "capabilities": [
   {"id": "capability:regex-search-text", "name": "search text with a regular expression", "canonical": "grep",

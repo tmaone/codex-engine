@@ -3,7 +3,7 @@ were built in two passes — the 7 families that finished first, then nixos with
 so the corpus-level JSONs are combined here)."""
 import json, os, shutil, sys
 
-STORE = '/Users/mds/codex-engine/data/cards-dev'
+STORE = '/Users/mds/codex-engine/data/cards-development'
 P1 = '/Users/mds/.hermes/cache/scratch/cards_part1'
 
 

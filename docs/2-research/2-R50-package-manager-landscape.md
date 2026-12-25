@@ -100,7 +100,7 @@ the NixOS/Alpine manager option sets (§1.1) can only be rebuilt from the captur
 `harvest/organize_packages.py` writes `managers.json` per snapshot: tool, path, version,
 man-pages-as-shipped, `/usr/share/doc` dirs, `--help` bytes (+ `--version`, `-h`, `help` forms),
 and the card status looked up in `data/cards/<baseline-snap>/<tool>/` and
-`data/cards-dev/<dev-snap>/<tool>/`.
+`data/cards-development/<dev-snap>/<tool>/`.
 
 | family | managers (present) | version | carded baseline / dev | man as shipped | `--help` | uncarded |
 |---|---|---|---|---|---|---|

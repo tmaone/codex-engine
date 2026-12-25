@@ -6,7 +6,7 @@
 | **Status** | **Part A complete** — 46,548 → **63,216** doc records (**+16,668 pages**, 0 errors), 6 families re-organized from `raw/tar`, 103,015 options; **Part B complete** — 9 snapshots (8 families + alpine), **1,483 service definitions** (systemd 464, launchd 923, OpenRC 94, cron 2), **2,776 `/etc` entries** inventoried, 4 JSON artifacts |
 | **Basis** | protocol `22` §6 (snapshot layout), `27` §4 (doc records), `25` §3 (system configuration landscape: surfaces, evidence tiers T1–T6, volatility), `2-R45` (46,548-page corpus), `2-R48` (the organize fix + the loss estimate), `2-R43` (`LINGUAL-system.json`, 82 curated knobs) |
 | **Host** | macOS 27.3.1 arm64 (native) + colima/docker: `ubuntu:26.04`, `debian:13`, `fedora:45`, `opensuse/tumbleweed`, `menci/archlinuxarm`, `gentoo/stage3`, `nixos/nix`, `alpine:3.24` (pulled for this round) |
-| **Artifacts** | `docs/2-research/data/program-surface/OS-{fix,services,inventory,knobs}.json`; snapshots `data/operating-system/<family>-arm64-2026-12-25/` (git-ignored, `data/.gitignore` → `operating-system/`); code `harvest/organize.py` (fix, 2-R48), `harvest/r49_baseline.py`, `harvest/tar_link_audit.py`, `harvest/docs_before_after.py`, `harvest/os_services_in_container.sh`, `harvest/run_os_services_family.sh`, `harvest/run_os_services_supp_openrc.sh`, `harvest/os_services_macos.py`, `harvest/organize_services.py`, `harvest/parse_services.py`, `harvest/os_services_inventory.py`, `harvest/os_services_knobs.py`; `probes/docs/parse.py` (`--round`, see_also section-case fallback) |
+| **Artifacts** | `docs/2-research/data/program-surface/OS-{fix,services,inventory,knobs}.json`; snapshots `data/system/<family>-arm64-2026-12-25/` (git-ignored, `data/.gitignore` → `system/`); code `harvest/organize.py` (fix, 2-R48), `harvest/r49_baseline.py`, `harvest/tar_link_audit.py`, `harvest/docs_before_after.py`, `harvest/os_services_in_container.sh`, `harvest/run_os_services_family.sh`, `harvest/run_os_services_supp_openrc.sh`, `harvest/os_services_macos.py`, `harvest/organize_services.py`, `harvest/parse_services.py`, `harvest/os_services_inventory.py`, `harvest/os_services_knobs.py`; `probes/docs/parse.py` (`--round`, see_also section-case fallback) |
 
 ---
 
@@ -152,7 +152,7 @@ after, link audit, note that the R45 as-shipped counts predate the fix).
 
 ## 3. Part B — the OS-services / system-configuration landscape
 
-Snapshots: `data/operating-system/<family>-arm64-2026-12-25/` with `raw/` (capture), `units/`
+Snapshots: `data/system/<family>-arm64-2026-12-25/` with `raw/` (capture), `units/`
 (extracted unit/plist/init trees), `etc/` (`etc-tree.tsv`, `etc-dirs.txt`, `files/`),
 `enum/`, `knobs/`, `cron/`, `meta/`, `services.jsonl`, `_snapshot.json`, `manifest.json`.
 `manifest.json` lists every file with bytes + sha256 (e.g. macos 1,422 files / 7.9 MB, arch 997 /
@@ -325,7 +325,7 @@ OpenRC builtins with no `command=` are the gap); dependencies (`after`/`requires
 
 - **Committed**: this report; `OS-{fix,services,inventory,knobs}.json`; `probes/docs/parse.py`
   (`--round`, see_also case fallback); the harness of §4; the erratum line in `2-R45`.
-- **Git-ignored** (`data/.gitignore`): `data/operating-system/<family>-arm64-2026-12-25/` (9
+- **Git-ignored** (`data/.gitignore`): `data/system/<family>-arm64-2026-12-25/` (9
   snapshots), the re-organized `data/programs/*` man trees, `data/docs/*` (63,216 records).
 - **Reproduce**: Part A — `python3 harvest/organize.py <snap>` per affected family, then
   `python3 probes/docs/parse.py --round "…"` (full pass), then `harvest/r49_baseline.py`;

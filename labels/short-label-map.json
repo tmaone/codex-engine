@@ -1344,7 +1344,7 @@
     "sort": "output-file",
     "time": "output-file",
     "truncate": "io-blocks",
-    "uname": "operating-system",
+    "uname": "system",
     "xargs": "open-tty"
    },
    "w": {
@@ -34245,7 +34245,7 @@
    ]
   },
   "o": {
-   "label": "operating-system",
+   "label": "system",
    "confidence": "high",
    "evidence": "man-help-pairing",
    "sources": [
@@ -34255,7 +34255,7 @@
       "-o",
       "--operating-system"
      ],
-     "label": "operating-system",
+     "label": "system",
      "kind": "man-help-pairing",
      "quote": "-o, --operating-system"
     },
@@ -34265,7 +34265,7 @@
       "-o",
       "--operating-system"
      ],
-     "label": "operating-system",
+     "label": "system",
      "kind": "same-program-consensus",
      "quote": "print the operating system name."
     }

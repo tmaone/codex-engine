@@ -1,8 +1,8 @@
 #!/bin/sh
 # Host driver for an OS-SERVICES / system-configuration landscape snapshot (2-R49).
 # usage: run_os_services_family.sh <family> <image> <snapshot-dir> [docker run opts...]
-#   e.g. run_os_services_family.sh ubuntu ubuntu:26.04 data/operating-system/ubuntu-26.04-arm64-2026-12-25
-#        run_os_services_family.sh nixos nixos/nix  data/operating-system/nixos-system-26.11-arm64-2026-12-25 --memory 8g
+#   e.g. run_os_services_family.sh ubuntu ubuntu:26.04 data/system/ubuntu-26.04-arm64-2026-12-25
+#        run_os_services_family.sh nixos nixos/nix  data/system/nixos-system-26.11-arm64-2026-12-25 --memory 8g
 # Container I/O goes through docker cp (bind mounts are empty on the colima host, protocol 22).
 set -eu
 FAM=$1; IMG=$2; SNAP=$3; shift 3

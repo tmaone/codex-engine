@@ -83,7 +83,7 @@ so every number in §1–§3 still refers to the same graph. 44.4 s + 23.1 s (TF
 ## 2. Name presence matrix (`CAP-matrix.json`)
 
 Read from the card directories themselves: `data/cards/<family>-arm64-2026-12-23/<name>/` and
-`data/cards-dev/<family>-arm64-2026-12-25/<name>/`. 8 families (macOS, Ubuntu, Debian, Fedora,
+`data/cards-development/<family>-arm64-2026-12-25/<name>/`. 8 families (macOS, Ubuntu, Debian, Fedora,
 Arch, openSUSE, Gentoo, NixOS; Alpine is the 9th family, baseline only, no dev frame).
 
 | family | baseline cards | dev cards | union (name has ≥1 card in either frame) | dev-only | baseline-only |

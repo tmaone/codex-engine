@@ -6,7 +6,7 @@
 | **Status** | complete (7 frames fully harvested; **gentoo** frame partial: `dev-vcs/git`/`dev-build/cmake` blocked by the stage3 openrc/systemd conflict — §8). **8 dev snapshots, 8,721 programs, 8,721 cards (0 invalid), 180,604 options, 78,898 doc records (0 errors), 60,004 development-level pages, 1,198 probed git subcommands, dev graph 396,073 nodes / 923,484 edges, battery 26/29 (baseline battery unchanged)** |
 | **Basis** | spec §32.8 (baseline frame), §12.3 (the OS dev-baseline table and the measured finding that Fedora `@Development Tools` ships no compiler); protocols `22` (dataset), `23` (cards), `24` (graph), `27` (documentation levels); `2-R40` (builder), `2-R41` (operational surface), `2-R45` (doc corpus: 46,548 pages, levels) |
 | **Host** | macOS 27.3.1 arm64 (native, Xcode 27.3 at `/Applications/Xcode.app` + CLT at `/Library/Developer/CommandLineTools`); colima/docker images `ubuntu:26.04`, `debian:13`, `fedora:45`, `menci/archlinuxarm:latest`, `opensuse/tumbleweed:latest`, `gentoo/stage3:latest`, `nixos/nix:latest` (8 GiB container) |
-| **Artifacts** | `docs/2-research/data/program-surface/DEV-{inventory,frame,parse,cards,graph,battery}.json`; snapshots `data/development/<family>-arm64-2026-12-25/` (git-ignored); cards `data/cards-dev/`, docs `data/docs-dev/`, graph `data/graph/dev.db` (git-ignored); code `harvest/prep-dev-*.sh`, `harvest/run_dev_family.sh`, `harvest/run_dev_family_nixos.sh`, `harvest/run_dev_subcommands.sh`, `harvest/harvest_macos_dev.py`, `harvest/organize_dev.py`, `harvest/dev_inventory.py`, `harvest/dev_git_seed.py`, `cards/merge_store_summary.py`, `cards/build_cards.py --include-dev`, `probes/docs/parse.py --dev`; amendment 22 §14 |
+| **Artifacts** | `docs/2-research/data/program-surface/DEV-{inventory,frame,parse,cards,graph,battery}.json`; snapshots `data/development/<family>-arm64-2026-12-25/` (git-ignored); cards `data/cards-development/`, docs `data/docs-development/`, graph `data/graph/dev.db` (git-ignored); code `harvest/prep-dev-*.sh`, `harvest/run_dev_family.sh`, `harvest/run_dev_family_nixos.sh`, `harvest/run_dev_subcommands.sh`, `harvest/harvest_macos_dev.py`, `harvest/organize_dev.py`, `harvest/dev_inventory.py`, `harvest/dev_git_seed.py`, `cards/merge_store_summary.py`, `cards/build_cards.py --include-dev`, `probes/docs/parse.py --dev`; amendment 22 §14 |
 
 ---
 
@@ -45,7 +45,7 @@ enumerating itself, recorded as the evidence) yields 165–184 names per family,
 has no git (§8).
 
 **4. Cards and docs come out clean.** 8,721 cards built with the unchanged builder (`--include-dev`,
-`data/cards-dev`), **8,721 valid / 0 invalid**, **180,604 options** (3,803 env vars, 1,580 config
+`data/cards-development`), **8,721 valid / 0 invalid**, **180,604 options** (3,803 env vars, 1,580 config
 paths), G8 span 8,721, description band 2,388; 78,898 doc records in 125 s with **0 errors**,
 400/400 mandoc cross-check; the dev graph is **396,073 nodes / 923,484 edges** with 60,004
 `describes_syscall` edges; the 29-query battery answers 26/29 on the dev graph (the 3 misses are
@@ -156,7 +156,7 @@ macos git 172, fedora git 169, opensuse 167, debian 163, `coreutils` 97, `loginc
 
 `cards/build_cards.py --include-dev` (discovery extended to `data/development/*`; two passes — 7
 families, then NixOS with `--reuse-index` — merged by `cards/merge_store_summary.py`), store
-`data/cards-dev/`:
+`data/cards-development/`:
 
 | snapshot | cards | valid | options | G8 span | G8 desc | short of 400 | provenance records |
 |---|---|---|---|---|---|---|---|
@@ -170,7 +170,7 @@ families, then NixOS with `--reuse-index` — merged by `cards/merge_store_summa
 | ubuntu | 895 | 895 | 38,082 | 895 | 363 | 532 | 13,516 |
 | **total** | **8,721** | **8,721** | **180,604** | **8,721** | **2,388** | **6,324** | **131,618** |
 
-- `cards/check_cards.py --root data/cards-dev`: **8,721 valid, 0 invalid**, every required field
+- `cards/check_cards.py --root data/cards-development`: **8,721 valid, 0 invalid**, every required field
   record present, `_build_stats` 8,721 rows, `_gates` 8 snapshots; 3,803 env-var records and 1,580
   config-path records (the 2-R41 operational surface reproduces on dev tooling: gcc/git/cmake/gdb
   man pages are ENVIRONMENT/FILES-rich).
@@ -186,11 +186,11 @@ families, then NixOS with `--reuse-index` — merged by `cards/merge_store_summa
 ## 6. Docs parse and graph
 
 - `probes/docs/parse.py --dev` (family list of snapshots under `data/development`, output
-  `data/docs-dev/<family>/`): **78,898 records, 0 errors, 125 s wall (7 workers), 9.65 ms/page**;
+  `data/docs-development/<family>/`): **78,898 records, 0 errors, 125 s wall (7 workers), 9.65 ms/page**;
   184,639 options on 8,094 command pages; `see_also` 109,159 resolved / 93,012 stubs; cross-links:
   6,347 pages attached to a card, 271 config paths, 62 knobs; `mandoc -T tree` 400/400.
 - Levels: program 8,815 / system 10,079 / development 60,004 (per-family in §3).
-- Graph `GRAPH_DOCS=data/docs-dev GRAPH_CARDS=data/cards-dev GRAPH_DB=data/graph/dev.db`:
+- Graph `GRAPH_DOCS=data/docs-development GRAPH_CARDS=data/cards-development GRAPH_DB=data/graph/dev.db`:
   **396,073 nodes / 923,484 edges** in 314 s + 63 s semantic (TF-IDF), db 4.19 GB. Node types: option
   180,604, doc 90,565 (78,898 corpus pages + card-level doc sources), value 53,807, positional 3,517,
   operation 31,326, program 8,721, api 25,201, config 492, envvar 463, knob 49, level 3. Edges:
@@ -233,7 +233,7 @@ forms, depth 2), `harvest/subcommands_macos.py`, `harvest/organize.py`,
 - `harvest/dev_inventory.py` — `DEV-inventory.json` / `DEV-frame.json` (tables in §3–§4).
 - `harvest/dev_git_seed.py` — merges `git --list-cmds` into the candidates (both layouts).
 - `cards/build_cards.py --include-dev` (dev root, `--snapshots` accepts the 2026-12-25 snapshots),
-  `cards/merge_store_summary.py`; `probes/docs/parse.py --dev` (`data/docs-dev`, `DEV-parse.json`);
+  `cards/merge_store_summary.py`; `probes/docs/parse.py --dev` (`data/docs-development`, `DEV-parse.json`);
   `probes/graph/graph.py` `GRAPH_DOCS` env override.
 
 **Bugs fixed (affect the baseline harness too)**:
@@ -293,13 +293,13 @@ forms, depth 2), `harvest/subcommands_macos.py`, `harvest/organize.py`,
 - **Snapshots** (git-ignored): `data/development/{macos-27.3,ubuntu-26.04,debian-13,fedora-45,arch,opensuse-tumbleweed,gentoo,nixos-system-26.11}-arm64-2026-12-25/`
   (`programs/`, `os/man`, `subcommands/`, `programs.jsonl`, `_snapshot.json` with `frame`,
   `dev_packages`, `docs_by_section`, `_image.txt`, `devlog/`).
-- **Derived** (git-ignored): `data/cards-dev/` (8,721 cards), `data/docs-dev/` (78,898 records),
+- **Derived** (git-ignored): `data/cards-development/` (8,721 cards), `data/docs-development/` (78,898 records),
   `data/graph/dev.db` + `data/graph/dev/{battery,coverage}.json`.
 - **Committed**: this report; `DEV-{inventory,frame,parse,cards,graph,battery}.json`; the scripts of
   §7; amendment 22 §14 (the dev dataset: what it is, its frame rule, `added_for_docs` meaning,
   store names); `harvest/organize.py` and `harvest/subcommands_report.py` fixes.
 - **Reproduce**: `sh harvest/run_dev_family.sh <family> <image> <owner> <snapshot>` per family
   (macOS: `harvest/harvest_macos_dev.py`, organize, `subcommands_macos.py candidates|probe|jsonl`),
-  then `cards/build_cards.py --include-dev --out data/cards-dev`, `cards/check_cards.py --root data/cards-dev`,
+  then `cards/build_cards.py --include-dev --out data/cards-development`, `cards/check_cards.py --root data/cards-development`,
   `probes/docs/parse.py --dev`, `GRAPH_DOCS=... probes/graph/build_graph.py`, `run_battery.py`,
   `harvest/dev_inventory.py`.

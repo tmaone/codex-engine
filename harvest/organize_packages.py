@@ -22,7 +22,7 @@ import time
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CARDS = os.path.join(REPO, 'data', 'cards')
-CARDS_DEV = os.path.join(REPO, 'data', 'cards-dev')
+CARDS_DEV = os.path.join(REPO, 'data', 'cards-development')
 
 BASE_SNAP = {
     'macos': 'macos-27.3-arm64-2026-12-23', 'ubuntu': 'ubuntu-26.04-arm64-2026-12-23',

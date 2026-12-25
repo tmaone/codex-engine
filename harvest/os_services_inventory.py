@@ -2,7 +2,7 @@
 """2-R49 Part B — OS-services landscape inventory across the family snapshots.
 
 usage: os_services_inventory.py [--write]
-Reads data/operating-system/<snap>/{services.jsonl,_snapshot.json,manifest.json} and writes
+Reads data/system/<snap>/{services.jsonl,_snapshot.json,manifest.json} and writes
   docs/2-research/data/program-surface/OS-services.json   (per-family service/config counts)
   docs/2-research/data/program-surface/OS-inventory.json  (surfaces captured, per family)
 """
@@ -12,7 +12,7 @@ import sys
 import collections
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ROOT = os.path.join(REPO, 'data', 'operating-system')
+ROOT = os.path.join(REPO, 'data', 'system')
 OUT = os.path.join(REPO, 'docs', '2-research', 'data', 'program-surface')
 ORDER = ['macos', 'ubuntu', 'debian', 'fedora', 'arch', 'opensuse', 'gentoo', 'nixos', 'alpine']
 

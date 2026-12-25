@@ -12,7 +12,7 @@ import os
 import re
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ROOT = os.path.join(REPO, 'data', 'operating-system')
+ROOT = os.path.join(REPO, 'data', 'system')
 OUT = os.path.join(REPO, 'docs', '2-research', 'data', 'program-surface', 'OS-knobs.json')
 LING = os.path.join(REPO, 'docs', '2-research', 'data', 'program-surface', 'LINGUAL-system.json')
 ORDER = ['macos', 'ubuntu', 'debian', 'fedora', 'arch', 'opensuse', 'gentoo', 'nixos', 'alpine']

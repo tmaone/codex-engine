@@ -221,9 +221,9 @@ superset of the first, harvested with the same harness (§4 steps) and the same 
   help text; `git --list-cmds=builtins,main,others` is run in the container and the result seeded
   into the candidate list (`harvest/dev_git_seed.py`), evidence `{"strategy": "list-cmds"}`. The
   deny list (R-PROG-10) still removes `init`, `rm`, `mv`, `fsck*` from the probe.
-- **Stores** (git-ignored): snapshots `data/development/`, cards `data/cards-dev/` (builder flag
+- **Stores** (git-ignored): snapshots `data/development/`, cards `data/cards-development/` (builder flag
   `--include-dev`; a separate store because a graph family key is derived from the snapshot name and
-  would collide with the baseline), doc records `data/docs-dev/` (`parse.py --dev`), graph
+  would collide with the baseline), doc records `data/docs-development/` (`parse.py --dev`), graph
   `data/graph/dev.db` (`GRAPH_DOCS`/`GRAPH_CARDS`/`GRAPH_DB`).
 - **Harness fixes forced by this round**: `organize.py` now dereferences tar SYMLINK/LNKTYPE members
   inside the doc trees (the baseline lost 17,532 man pages to the old skip — a re-organize of the

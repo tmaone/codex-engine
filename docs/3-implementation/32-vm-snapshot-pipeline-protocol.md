@@ -48,7 +48,7 @@ harvest/vm/retire.sh <family>     delete the legacy container image / colima whe
 ```
 
 Snapshots keep the existing layout and names (`data/programs/<family>-arm64-<date>/`,
-`data/operating-system/<family>-<date>/`, `data/packages/<family>-<date>/`), so cards, docs
+`data/system/<family>-<date>/`, `data/packages/<family>-<date>/`), so cards, docs
 parser, graph builder and claims read them unchanged; `_snapshot.json` gains
 `source: vm`, `pin`, `capture_date`.
 
