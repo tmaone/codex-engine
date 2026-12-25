@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | **Item** | Phase 1.x — the first deferred landscape: the **development dataset** (dev → os-services → package-manager). Spec §32.8 excluded development programmes from the baseline ("consider them in another dataset"); this round builds that dataset |
-| **Status** | complete (7 frames fully harvested; **gentoo** frame partial: `dev-vcs/git`/`dev-build/cmake` blocked by the stage3 openrc/systemd conflict — §9). **8 dev snapshots, 8,721 programs, 8,721 cards (0 invalid), 180,604 options, 78,898 doc records (0 errors), 60,004 development-level pages, 1,398 probed git subcommands, dev graph 396,073 nodes / 923,484 edges, battery 26/29 (baseline battery unchanged)** |
+| **Status** | complete (7 frames fully harvested; **gentoo** frame partial: `dev-vcs/git`/`dev-build/cmake` blocked by the stage3 openrc/systemd conflict — §8). **8 dev snapshots, 8,721 programs, 8,721 cards (0 invalid), 180,604 options, 78,898 doc records (0 errors), 60,004 development-level pages, 1,198 probed git subcommands, dev graph 396,073 nodes / 923,484 edges, battery 26/29 (baseline battery unchanged)** |
 | **Basis** | spec §32.8 (baseline frame), §12.3 (the OS dev-baseline table and the measured finding that Fedora `@Development Tools` ships no compiler); protocols `22` (dataset), `23` (cards), `24` (graph), `27` (documentation levels); `2-R40` (builder), `2-R41` (operational surface), `2-R45` (doc corpus: 46,548 pages, levels) |
 | **Host** | macOS 27.3.1 arm64 (native, Xcode 27.3 at `/Applications/Xcode.app` + CLT at `/Library/Developer/CommandLineTools`); colima/docker images `ubuntu:26.04`, `debian:13`, `fedora:45`, `menci/archlinuxarm:latest`, `opensuse/tumbleweed:latest`, `gentoo/stage3:latest`, `nixos/nix:latest` (8 GiB container) |
 | **Artifacts** | `docs/2-research/data/program-surface/DEV-{inventory,frame,parse,cards,graph,battery}.json`; snapshots `data/development/<family>-arm64-2026-12-25/` (git-ignored); cards `data/cards-dev/`, docs `data/docs-dev/`, graph `data/graph/dev.db` (git-ignored); code `harvest/prep-dev-*.sh`, `harvest/run_dev_family.sh`, `harvest/run_dev_family_nixos.sh`, `harvest/run_dev_subcommands.sh`, `harvest/harvest_macos_dev.py`, `harvest/organize_dev.py`, `harvest/dev_inventory.py`, `harvest/dev_git_seed.py`, `cards/merge_store_summary.py`, `cards/build_cards.py --include-dev`, `probes/docs/parse.py --dev`; amendment 22 §14 |
@@ -31,9 +31,9 @@ toolchain already present (CLT + XcodeDefault toolchain + Xcode `Developer/usr/b
 the compiler — the group set alone left gcc absent, exactly the finding §12.3 recorded) + git + cmake
 + python3-devel; Arch = `base-devel` + git + cmake + python + pkgconf + gdb + strace; openSUSE =
 `base` + `enhanced_base` + `devel_basis` + git + cmake + gawk; Gentoo = stage3 toolchain + git +
-cmake + pkgconf + gdb (blocked, §9); NixOS = one `nix-env -iA` call: the baseline profile plus gcc,
+cmake + pkgconf + gdb (blocked, §8); NixOS = one `nix-env -iA` call: the baseline profile plus gcc,
 gnumake, cmake, pkg-config, python3, gdb and the doc packages (git is the image's `git-minimal`;
-`nixpkgs.git` and `nixpkgs.binutils` cannot enter that profile — §9). Exact commands, resolved
+`nixpkgs.git` and `nixpkgs.binutils` cannot enter that profile — §8). Exact commands, resolved
 versions and notes: `DEV-frame.json` / each snapshot's `_snapshot.json.frame`.
 
 **3. git is complete up to the deny list.** git's own help prints only the ~20 "most commonly used"
@@ -42,7 +42,7 @@ enumerating itself, recorded as the evidence) yields 165–184 names per family,
 **1,198 of 1,214 were probed** (4 forms each: `--help`, `-h`, `help <sub>`, `<sub> help`);
 **16 are missing and all 16 are the R-PROG-10 deny list** (`init`, `rm` on six Linux families;
 `fsck`, `fsck-objects`, `mv`, `rm` on macOS) — a security contract, not an extraction miss. Gentoo
-has no git (§9).
+has no git (§8).
 
 **4. Cards and docs come out clean.** 8,721 cards built with the unchanged builder (`--include-dev`,
 `data/cards-dev`), **8,721 valid / 0 invalid**, **180,604 options** (3,803 env vars, 1,580 config
@@ -53,7 +53,7 @@ macOS `sort`/`tar`/`/etc/paths.d`, programs the Xcode frame does not contain). T
 store, doc store, graph and battery are untouched (separate stores because the graph family key is
 derived from the snapshot name and would collide: `ubuntu-26.04` vs `ubuntu-26.04`).
 
-**5. Two harness bugs surfaced and were fixed** (they affect the baseline too, quantified in §8):
+**5. Two harness bugs surfaced and were fixed** (they affect the baseline too, quantified in §7):
 `harvest/organize.py` skipped **symlinked** man pages (tar SYMLINK members) — 2,232 pages on Ubuntu
 alone, 17,532 across the six Linux baseline snapshots; `harvest/subcommands_report.py` wrote its
 markdown into a non-existent path (`harvest/../../2-research/...`).
@@ -70,7 +70,7 @@ markdown into a non-existent path (`harvest/../../2-research/...`).
 | **fedora** 45 | `standard` + **Development Tools** + **Development Libraries** + **@c-development** + git + cmake + python3-devel + gdb + strace | `man-db man-pages info bash-completion` | `prep-dev-fedora.sh`; `tsflags=nodocs` cleared, base packages reinstalled | 1,669 programs (+1,010), 5,275 pages; gcc 16.2.1 (a frame with only the two named groups had **no compiler**); no `man-pages-posix` in Fedora 45 |
 | **arch** (linuxarm) | `base-devel`, git, cmake, python, pkgconf, gdb, strace | `man-db man-pages bash-completion` (+ `man-pages-posix`, supplied by the repo's `man-pages`) | `prep-dev-arch.sh`; `pacman -Syu --disable-sandbox`; doc packages in two calls (a missing `man-pages-posix` target aborts the whole transaction) | 1,932 programs (+407), 19,944 pages (as shipped 8,056) |
 | **opensuse** TW | patterns `base` + `enhanced_base` (baseline) + `devel_basis`, git, cmake, gawk | `man man-pages man-pages-posix info bash-completion` | `prep-dev-opensuse.sh`; `rpm.install.excludedocs=no` | 1,115 programs (+506), 6,477 pages, man3p 882 |
-| **gentoo** | stage3 toolchain (gcc 16.2.1, binutils, make, python) + `dev-vcs/git`, `dev-build/cmake`, `dev-util/pkgconf`, `dev-debug/gdb` | `sys-apps/man-pages`, `man-pages-posix`, `man-db`, `texinfo`, `bash-completion`, `gentoolkit` | `prep-dev-gentoo.sh`; `emerge-webrsync`, binhost, `ACCEPT_LICENSE=*` (man-pages-posix is freedist-masked) | **partial**: 1,476 programs (+20), 14,619 pages, **no git/cmake** (blocker §9) |
+| **gentoo** | stage3 toolchain (gcc 16.2.1, binutils, make, python) + `dev-vcs/git`, `dev-build/cmake`, `dev-util/pkgconf`, `dev-debug/gdb` | `sys-apps/man-pages`, `man-pages-posix`, `man-db`, `texinfo`, `bash-completion`, `gentoolkit` | `prep-dev-gentoo.sh`; `emerge-webrsync`, binhost, `ACCEPT_LICENSE=*` (man-pages-posix is freedist-masked) | **partial**: 1,476 programs (+20), 14,619 pages, **no git/cmake** (blocker §8) |
 | **nixos** (26.11) | ONE `nix-env -iA`: baseline profile (core+default+network corePackages) + `gcc gnumake cmake pkg-config python3 gdb` | `man-pages man-pages-posix texinfoInteractive bash-completion zsh fish` | `prep-dev-nixos.sh` (`--memory 8g`); profile farm materialised into `/usr/share` | 526 programs (+524), 6,224 pages; git = image `git-minimal` 2.56.1 |
 
 ---
@@ -132,7 +132,7 @@ records the four tree sizes (CLT 290 / xcode 251 / toolchain 80 / sdk 14,821).
 | ubuntu | 2.53.0 | 169 | **167** | init, rm | 4 |
 | opensuse | 2.98.0 | 169 | **167** | init, rm | 4 |
 | debian | 2.47.3 | 165 | **163** | init, rm | 4 |
-| gentoo | — | — | **0** | frame blocked (§9) | — |
+| gentoo | — | — | **0** | frame blocked (§8) | — |
 | **total** | | **1,214** | **1,198** | 16 (all deny-listed) | |
 
 - `git --help` / `git -h` list only the common commands: the tolerant parser found **7** git
@@ -177,7 +177,7 @@ families, then NixOS with `--reuse-index` — merged by `cards/merge_store_summa
 - The card's option list is the **program-level** surface: git's card carries 25 options (the
   `git(1)` page) and **1,336 `subhelp` files** in `coverage` — subcommand option tables are stored in
   `programs/git/sub/` and counted, but not converted into options (a card per subcommand is the
-  open extension; §9).
+  open extension; §8).
 - 6,324 cards are below the 400-word description band (2,388 in band = the synth-eligible set); the
   same distribution as the baseline (median 144 words, p90 981).
 
@@ -281,7 +281,7 @@ forms, depth 2), `harvest/subcommands_macos.py`, `harvest/organize.py`,
   `pam.7.gz`) cannot both be stored on APFS; the second is skipped (the baseline has the same
   property).
 - **Subcommands are not cards**: subcommand help is stored and counted (`coverage.subhelp`), but a
-  card per subcommand (`git commit` with its 30+ options) is not built — the options of git's 1,398
+  card per subcommand (`git commit` with its 30+ options) is not built — the options of git's 1,198
   subcommands are outside the 180,604 counted options.
 - **Not in this round**: Alpine (a container-extension target, not a host family), package-manager
   and os-services landscapes (the next two deferred datasets).
