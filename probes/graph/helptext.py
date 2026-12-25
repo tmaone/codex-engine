@@ -72,6 +72,22 @@ def parse_header(header: str) -> dict | None:
                 arg = spec
             i += 1
             continue
+        # single-dash long forms (groff -asc-height, find -daystart, X -rv, java -classpath)
+        if not t.startswith("--") and len(t) > 2 and re.match(r"^-[A-Za-z][-A-Za-z0-9_]*", t):
+            m = re.match(r"^(-[A-Za-z][-A-Za-z0-9_]*)(.*)$", t)
+            if m:
+                name, rest = m.group(1), m.group(2)
+                spec = _arg_spec(rest)
+                if spec is None and i + 1 < len(toks) and ARG_TOKEN.match(toks[i + 1].rstrip(".,")):
+                    spec = _arg_spec(toks[i + 1])
+                    if spec:
+                        i += 1
+                forms.append({"form": name, "style": "long",
+                              "attachment": spec["attachment"] if spec else "none"})
+                if spec and arg is None:
+                    arg = spec
+                i += 1
+                continue
         if OPT_SHORT.match(t) and not t.startswith("--") and len(t) == 2:
             spec = None
             if i + 1 < len(toks) and ARG_TOKEN.match(toks[i + 1].rstrip(".,")):

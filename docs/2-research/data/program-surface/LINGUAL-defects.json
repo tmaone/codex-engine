@@ -1,0 +1,324 @@
+{
+ "meta": {
+  "schema": "LINGUAL-defects-v1",
+  "round": "2-R44",
+  "note": "card defects 2-R43 \u00a75 C.3 found, the class fix, and the classification of what is left"
+ },
+ "defects": [
+  {
+   "id": "DEF-1",
+   "title": "GNU sed (6 families) misses -n -e -f -i -E although sed.1 documents them",
+   "root_cause": "shape class: helptext options are documented by help2man as .HP blocks (tag on the plain line after .HP, body after .IP) and roff.ManPage._scan_blocks only recognised .It and .TP blocks; the class also covers pod2man/POSIX .IP <tag> [indent] blocks (binutils, ar, POSIX pages), asciidoctor plain tag line + .RS/.RE body (util-linux, agetty), .TQ continuations, and single-dash multi-letter forms (-asc-height, -daystart, -X32_64) that parse_header rejected",
+   "fix": "probes/graph/roff.py: option blocks now scanned as kinds hp / ip / pt / tq; pod2man paired short+long .IP tags merged (.IX/.PD gap, block without body); .IX/.PD/.TQ skipped in render; _ip_tag_text strips quotes and the indent number. probes/graph/helptext.py parse_header: single-dash long forms (-asc-height) accepted as style long. Rebuilt all 9,503 cards (cards/build_cards.py), check_cards 9,503/9,503 valid, 0 invalid, auditor probes/lingual/audit.py re-run",
+   "before": {
+    "cards": 9503,
+    "options": 94569,
+    "man_used_zero_man_opts": 2895,
+    "man_used_zero_man_opts_and_help_zero": 1250
+   },
+   "after": {
+    "cards": 9503,
+    "options": 106501,
+    "man_used_zero_man_opts": 1181,
+    "man_used_zero_man_opts_and_help_zero": 876
+   },
+   "sed_forms_now": {
+    "macos": {
+     "-n": true,
+     "-e": true,
+     "-f": true,
+     "-i": true,
+     "-E": true
+    },
+    "ubuntu": {
+     "-n": true,
+     "-e": true,
+     "-f": true,
+     "-i": true,
+     "-E": true
+    },
+    "arch": {
+     "-n": true,
+     "-e": true,
+     "-f": true,
+     "-i": true,
+     "-E": true
+    },
+    "debian": {
+     "-n": true,
+     "-e": true,
+     "-f": true,
+     "-i": true,
+     "-E": true
+    },
+    "fedora": {
+     "-n": true,
+     "-e": true,
+     "-f": true,
+     "-i": true,
+     "-E": true
+    },
+    "nixos": {
+     "-n": true,
+     "-e": true,
+     "-f": true,
+     "-i": true,
+     "-E": true
+    },
+    "opensuse": {
+     "-n": true,
+     "-e": true,
+     "-f": true,
+     "-i": true,
+     "-E": true
+    },
+    "gentoo": {
+     "-n": false,
+     "-e": false,
+     "-f": false,
+     "-i": false,
+     "-E": false
+    },
+    "alpine": {
+     "-n": true,
+     "-e": true,
+     "-f": true,
+     "-i": true,
+     "-E": true
+    }
+   },
+   "representative_programs": {
+    "ubuntu/grep": {
+     "n_forms": 84,
+     "has": {
+      "-a": true,
+      "--addresses": false,
+      "-F": true,
+      "-daystart": false,
+      "-8": false,
+      "--autologin": false
+     }
+    },
+    "ubuntu/sed": {
+     "n_forms": 26,
+     "has": {
+      "-n": true,
+      "-e": true,
+      "-f": true,
+      "-i": true,
+      "-E": true
+     }
+    },
+    "ubuntu/find": {
+     "n_forms": 88,
+     "has": {
+      "-a": false,
+      "--addresses": false,
+      "-F": false,
+      "-daystart": true,
+      "-8": false,
+      "--autologin": false
+     }
+    },
+    "ubuntu/tar": {
+     "n_forms": 215,
+     "has": {
+      "-a": true,
+      "--addresses": false,
+      "-F": true,
+      "-daystart": false,
+      "-8": false,
+      "--autologin": false
+     }
+    },
+    "ubuntu/less": {
+     "n_forms": null,
+     "has": {
+      "-a": false,
+      "--addresses": false,
+      "-F": false,
+      "-daystart": false,
+      "-8": false,
+      "--autologin": false
+     }
+    },
+    "arch/addr2line": {
+     "n_forms": 28,
+     "has": {
+      "-a": true,
+      "--addresses": true,
+      "-F": false,
+      "-daystart": false,
+      "-8": false,
+      "--autologin": false
+     }
+    },
+    "arch/ar": {
+     "n_forms": 8,
+     "has": {
+      "-a": false,
+      "--addresses": false,
+      "-F": false,
+      "-daystart": false,
+      "-8": false,
+      "--autologin": false
+     }
+    },
+    "arch/agetty": {
+     "n_forms": 58,
+     "has": {
+      "-a": true,
+      "--addresses": false,
+      "-F": false,
+      "-daystart": false,
+      "-8": true,
+      "--autologin": true
+     }
+    },
+    "arch/addftinfo": {
+     "n_forms": 8,
+     "has": {
+      "-a": false,
+      "--addresses": false,
+      "-F": false,
+      "-daystart": false,
+      "-8": false,
+      "--autologin": false
+     }
+    },
+    "arch/awk": {
+     "n_forms": 29,
+     "has": {
+      "-a": false,
+      "--addresses": false,
+      "-F": true,
+      "-daystart": false,
+      "-8": false,
+      "--autologin": false
+     }
+    },
+    "arch/curl": {
+     "n_forms": 330,
+     "has": {
+      "-a": true,
+      "--addresses": false,
+      "-F": true,
+      "-daystart": false,
+      "-8": false,
+      "--autologin": false
+     }
+    }
+   }
+  },
+  {
+   "id": "DEF-2",
+   "title": "2,895 cards record man_used but n_man_opts = 0 (1,250 also help = 0)",
+   "root_cause": "1,714 of the 2,895 were the DEF-1 parser shapes (hp/ip/pt) and are fixed by the same change; the 1,181 left are mostly pages that contain no option list at all (prose or NAME-only) \u2014 not a parser miss",
+   "remaining_classification": {
+    "n": 1181,
+    "by_class": {
+     "no-man-file": {
+      "n": 53,
+      "examples": [
+       "alpine-3.24/adjtimex",
+       "alpine-3.24/arp",
+       "alpine-3.24/basename",
+       "alpine-3.24/chmod",
+       "alpine-3.24/chown",
+       "alpine-3.24/chroot"
+      ]
+     },
+     "no OPTIONS section, no inline options": {
+      "n": 804,
+      "examples": [
+       "arch/addgnupghome",
+       "arch/applygnupgdefaults",
+       "arch/arptables-nft-restore",
+       "arch/attr",
+       "arch/bashbug",
+       "arch/captoinfo"
+      ]
+     },
+     "OPTIONS section without tag blocks (prose/flat list)": {
+      "n": 87,
+      "examples": [
+       "arch/brotli",
+       "arch/bsdcat",
+       "arch/gencat",
+       "arch/kpasswd",
+       "arch/mklost+found",
+       "arch/newgidmap"
+      ]
+     },
+     "options-inline-only (no tag list)": {
+      "n": 174,
+      "examples": [
+       "arch/certtool",
+       "arch/chem",
+       "arch/cryptsetup",
+       "arch/gapplication",
+       "arch/gdbus",
+       "arch/gio"
+      ]
+     },
+     "no-NAME-section (fragment)": {
+      "n": 11,
+      "examples": [
+       "arch/gio-querymodules",
+       "arch/gsettings",
+       "arch/neqn",
+       "debian-13/neqn",
+       "debian-13/shadowconfig",
+       "fedora-45/neqn"
+      ]
+     },
+     "parser-still-misses-block": {
+      "n": 9,
+      "examples": [
+       "debian-13/dpkg-maintscript-helper",
+       "fedora-45/ntfsusermap",
+       "gentoo/msguntypot",
+       "macos-27.3/printf",
+       "macos-27.3/treereg",
+       "macos-27.3/treereg5.34"
+      ]
+     },
+     "stub page (<=40 words)": {
+      "n": 43,
+      "examples": [
+       "debian-13/rbash",
+       "gentoo/rbash",
+       "macos-27.3/BootCacheControl",
+       "macos-27.3/SidecarDisplayAgent",
+       "macos-27.3/SidecarRelay",
+       "macos-27.3/TouchBarServer"
+      ]
+     }
+    }
+   },
+   "note": "no option record is invented for a page without an option list; the 9 remaining parser misses are `.IP --` dash bullets or `.IP` tags of non-options"
+  },
+  {
+   "id": "DEF-3",
+   "title": "no subcommands/mode-word field (defaults write, launchctl print, systemctl show, find -name)",
+   "status": "not fixed (structural, protocol 26 \u00a711): a subcommand record kind is a prerequisite; unchanged"
+  },
+  {
+   "id": "DEF-4",
+   "title": "outcome is the builder template on 96.5 % of cards",
+   "status": "not fixed this round: `outcome` is in the floors table (kind card.outcome, no template) but the pilot produce covers option/env/config/knob/card-description, not outcome"
+  }
+ ],
+ "audit_after": {
+  "options": 106501,
+  "option_description_p50_words": 8,
+  "note": "LINGUAL-audit.json re-run on the rebuilt store; option.description p50 6 \u2192 8 words"
+ },
+ "source_files": [
+  "probes/graph/roff.py",
+  "probes/graph/helptext.py",
+  "cards/build_cards.py",
+  "probes/lingual/audit.py",
+  "probes/lingual/floor_check.py"
+ ]
+}

@@ -1,11 +1,11 @@
 {
  "meta": {
-  "generated": "2026-12-25T14:11:44",
+  "generated": "2026-12-25T14:49:21",
   "script": "probes/lingual/audit.py",
   "cards_dir": "data/cards",
   "schema": "LINGUAL-audit-v1",
   "round": "2-R43",
-  "seconds": 12.3,
+  "seconds": 9.0,
   "corpus": "data/cards, all snapshots, all cards (no sampling)"
  },
  "definitions": {
@@ -45,9 +45,9 @@
    "opensuse-tumbleweed-arm64-2026-12-23",
    "ubuntu-26.04-arm64-2026-12-23"
   ],
-  "options": 94569,
-  "env_records": 3019,
-  "config_records": 2018
+  "options": 106501,
+  "env_records": 3071,
+  "config_records": 2094
  },
  "description": {
   "words": {
@@ -55,30 +55,30 @@
    "p10": 6.0,
    "p25": 13.0,
    "p50": 119.0,
-   "p75": 377.0,
+   "p75": 375.0,
    "p90": 964.0,
    "p99": 998.0,
-   "mean": 265.48,
+   "mean": 264.86,
    "max": 1000,
-   "zero": 249
+   "zero": 247
   },
-  "in_400_1000": 2297,
-  "in_400_1000_pct": 24.2,
-  "ge_400_pct": 24.2,
-  "g8_words_lt_400": 7206,
+  "in_400_1000": 2289,
+  "in_400_1000_pct": 24.1,
+  "ge_400_pct": 24.1,
+  "g8_words_lt_400": 7214,
   "available_words_from_synth_gate": {
    "n": 9503,
    "p10": 6.0,
    "p25": 14.0,
    "p50": 127.0,
-   "p75": 379.0,
-   "p90": 1038.0,
-   "p99": 5000.7,
-   "mean": 476.21,
+   "p75": 378.0,
+   "p90": 1037.0,
+   "p99": 4939.0,
+   "mean": 474.41,
    "max": 28084,
    "zero": 220
   },
-  "available_words_ge_400": 2308,
+  "available_words_ge_400": 2300,
   "by_family_words": {
    "alpine": {
     "n": 329,
@@ -96,23 +96,23 @@
     "n": 1600,
     "p10": 6.0,
     "p25": 6.0,
-    "p50": 69.0,
+    "p50": 68.5,
     "p75": 304.0,
-    "p90": 919.7,
+    "p90": 906.4,
     "p99": 998.0,
-    "mean": 223.92,
+    "mean": 223.5,
     "max": 1000,
     "zero": 9
    },
    "debian": {
     "n": 733,
     "p10": 36.2,
-    "p25": 98.0,
+    "p25": 97.0,
     "p50": 218.0,
     "p75": 607.0,
     "p90": 984.0,
     "p99": 999.0,
-    "mean": 374.15,
+    "mean": 372.67,
     "max": 1000,
     "zero": 10
    },
@@ -124,7 +124,7 @@
     "p75": 292.0,
     "p90": 888.4,
     "p99": 998.0,
-    "mean": 221.82,
+    "mean": 221.5,
     "max": 1000,
     "zero": 14
    },
@@ -133,34 +133,34 @@
     "p10": 6.0,
     "p25": 6.0,
     "p50": 105.0,
-    "p75": 301.2,
-    "p90": 866.5,
+    "p75": 300.2,
+    "p90": 854.0,
     "p99": 998.0,
-    "mean": 231.19,
+    "mean": 230.42,
     "max": 1000,
     "zero": 15
    },
    "macos": {
     "n": 1566,
-    "p10": 4.0,
+    "p10": 5.0,
     "p25": 19.0,
     "p50": 116.0,
-    "p75": 403.0,
+    "p75": 402.0,
     "p90": 923.0,
     "p99": 998.0,
-    "mean": 262.63,
+    "mean": 261.77,
     "max": 1000,
-    "zero": 142
+    "zero": 140
    },
    "nixos": {
     "n": 838,
     "p10": 41.0,
     "p25": 111.5,
-    "p50": 261.5,
+    "p50": 261.0,
     "p75": 759.5,
-    "p90": 990.0,
+    "p90": 989.0,
     "p99": 999.0,
-    "mean": 407.62,
+    "mean": 406.76,
     "max": 1000,
     "zero": 4
    },
@@ -172,7 +172,7 @@
     "p75": 356.0,
     "p90": 964.4,
     "p99": 998.0,
-    "mean": 252.14,
+    "mean": 252.06,
     "max": 1000,
     "zero": 12
    },
@@ -182,36 +182,36 @@
     "p25": 86.0,
     "p50": 187.0,
     "p75": 506.0,
-    "p90": 978.6,
-    "p99": 998.1,
-    "mean": 336.92,
+    "p90": 978.0,
+    "p99": 998.0,
+    "mean": 336.28,
     "max": 1000,
     "zero": 16
    }
   },
   "aspects": {
    "has_text": {
-    "n": 9254,
+    "n": 9256,
     "pct_of_records": 97.4
    },
    "action_verb": {
-    "n": 788,
-    "pct_of_records": 8.3
+    "n": 801,
+    "pct_of_records": 8.4
    },
    "names_literal": {
-    "n": 7117,
-    "pct_of_records": 74.9
+    "n": 7098,
+    "pct_of_records": 74.7
    },
    "mentions_default": {
     "n": 3952,
     "pct_of_records": 41.6
    },
    "sentence_span_backed": {
-    "n": 9254,
+    "n": 9256,
     "pct_of_records": 97.4
    }
   },
-  "vague_records": 3346,
+  "vague_records": 3348,
   "vague_pct": 35.2
  },
  "synopsis": {
@@ -221,11 +221,11 @@
    "p25": 6.0,
    "p50": 14.0,
    "p75": 24.0,
-   "p90": 34.0,
-   "p99": 54.0,
-   "mean": 16.88,
+   "p90": 33.0,
+   "p99": 53.0,
+   "mean": 16.77,
    "max": 133,
-   "zero": 221
+   "zero": 222
   }
  },
  "usage": {
@@ -235,13 +235,13 @@
    "p25": 6.0,
    "p50": 14.0,
    "p75": 24.0,
-   "p90": 34.0,
-   "p99": 54.0,
-   "mean": 16.88,
+   "p90": 33.0,
+   "p99": 53.0,
+   "mean": 16.77,
    "max": 133,
-   "zero": 221
+   "zero": 222
   },
-  "invocations_total": 15111,
+  "invocations_total": 15104,
   "cards_without_invocation": 2532
  },
  "outcome": {
@@ -265,7 +265,7 @@
    "p75": 2.0,
    "p90": 2.0,
    "p99": 3.0,
-   "mean": 1.49,
+   "mean": 1.5,
    "max": 3,
    "zero": 0
   },
@@ -287,133 +287,133 @@
   }
  },
  "option": {
-  "records": 94569,
+  "records": 106501,
   "description_words": {
-   "n": 94569,
+   "n": 106501,
    "p10": 2.0,
-   "p25": 4.0,
-   "p50": 6.0,
-   "p75": 10.0,
-   "p90": 29.0,
-   "p99": 64.0,
-   "mean": 10.91,
-   "max": 112,
-   "zero": 6230
+   "p25": 5.0,
+   "p50": 8.0,
+   "p75": 21.0,
+   "p90": 41.0,
+   "p99": 72.0,
+   "mean": 15.14,
+   "max": 147,
+   "zero": 6224
   },
   "description_words_by_family": {
    "alpine": {
-    "n": 1087,
+    "n": 1154,
     "p10": 1.0,
     "p25": 3.0,
     "p50": 4.0,
     "p75": 6.0,
     "p90": 8.0,
-    "p99": 14.0,
-    "mean": 4.46,
+    "p99": 13.0,
+    "mean": 4.44,
     "max": 34,
-    "zero": 32
+    "zero": 42
    },
    "arch": {
-    "n": 13735,
+    "n": 15063,
     "p10": 2.0,
-    "p25": 4.0,
-    "p50": 6.0,
-    "p75": 9.0,
-    "p90": 25.0,
-    "p99": 61.0,
-    "mean": 9.95,
-    "max": 112,
-    "zero": 719
+    "p25": 5.0,
+    "p50": 8.0,
+    "p75": 22.0,
+    "p90": 42.0,
+    "p99": 73.0,
+    "mean": 15.54,
+    "max": 147,
+    "zero": 1057
    },
    "debian": {
-    "n": 9499,
-    "p10": 0.8,
-    "p25": 3.0,
-    "p50": 6.0,
-    "p75": 9.0,
-    "p90": 24.0,
-    "p99": 63.0,
-    "mean": 9.67,
-    "max": 107,
-    "zero": 950
+    "n": 10096,
+    "p10": 2.0,
+    "p25": 5.0,
+    "p50": 8.0,
+    "p75": 20.0,
+    "p90": 40.0,
+    "p99": 72.0,
+    "mean": 14.86,
+    "max": 147,
+    "zero": 661
    },
    "fedora": {
-    "n": 12917,
+    "n": 13490,
     "p10": 3.0,
-    "p25": 4.0,
-    "p50": 6.0,
-    "p75": 10.0,
-    "p90": 26.0,
-    "p99": 64.0,
-    "mean": 10.5,
-    "max": 112,
-    "zero": 548
+    "p25": 5.0,
+    "p50": 8.0,
+    "p75": 22.0,
+    "p90": 42.0,
+    "p99": 74.0,
+    "mean": 15.89,
+    "max": 147,
+    "zero": 477
    },
    "gentoo": {
-    "n": 16560,
-    "p10": 3.0,
+    "n": 20982,
+    "p10": 1.0,
     "p25": 4.0,
     "p50": 6.0,
-    "p75": 10.0,
-    "p90": 30.0,
-    "p99": 65.0,
-    "mean": 11.21,
+    "p75": 12.0,
+    "p90": 35.0,
+    "p99": 69.0,
+    "mean": 12.21,
     "max": 112,
-    "zero": 599
+    "zero": 784
    },
    "macos": {
-    "n": 11545,
+    "n": 13916,
+    "p10": 2.0,
+    "p25": 5.0,
+    "p50": 10.0,
+    "p75": 22.0,
+    "p90": 39.0,
+    "p99": 69.0,
+    "mean": 15.81,
+    "max": 120,
+    "zero": 1182
+   },
+   "nixos": {
+    "n": 14021,
     "p10": 2.0,
     "p25": 5.0,
     "p50": 9.0,
-    "p75": 20.0,
-    "p90": 36.0,
-    "p99": 65.0,
-    "mean": 14.62,
-    "max": 107,
-    "zero": 938
-   },
-   "nixos": {
-    "n": 12941,
-    "p10": 2.0,
-    "p25": 4.0,
-    "p50": 6.0,
-    "p75": 11.0,
-    "p90": 33.0,
-    "p99": 67.0,
-    "mean": 11.55,
-    "max": 112,
-    "zero": 1109
+    "p75": 28.0,
+    "p90": 45.0,
+    "p99": 77.0,
+    "mean": 17.84,
+    "max": 147,
+    "zero": 1122
    },
    "opensuse": {
-    "n": 7773,
-    "p10": 2.0,
-    "p25": 4.0,
-    "p50": 6.0,
-    "p75": 9.0,
-    "p90": 27.0,
-    "p99": 62.0,
-    "mean": 10.01,
-    "max": 112,
-    "zero": 647
+    "n": 8712,
+    "p10": 3.0,
+    "p25": 5.0,
+    "p50": 8.0,
+    "p75": 25.0,
+    "p90": 44.0,
+    "p99": 76.0,
+    "mean": 16.95,
+    "max": 147,
+    "zero": 370
    },
    "ubuntu": {
-    "n": 8512,
-    "p10": 2.0,
-    "p25": 4.0,
-    "p50": 6.0,
-    "p75": 9.0,
-    "p90": 21.0,
-    "p99": 63.9,
-    "mean": 9.51,
-    "max": 107,
-    "zero": 688
+    "n": 9067,
+    "p10": 3.0,
+    "p25": 5.0,
+    "p50": 8.0,
+    "p75": 19.0,
+    "p90": 40.0,
+    "p99": 74.0,
+    "mean": 14.89,
+    "max": 147,
+    "zero": 529
    }
   },
-  "description_empty": 6230,
-  "description_empty_pct": 6.6,
+  "description_empty": 6224,
+  "description_empty_pct": 5.8,
   "label_words": {
-   "n": 94569,
+   "n": 106501,
    "p10": 1.0,
    "p25": 1.0,
    "p50": 1.0,
@@ -424,72 +424,72 @@
    "max": 1,
    "zero": 0
   },
-  "label_placeholder": 24675,
-  "label_word": 69894,
-  "forms_with_long": 69177,
-  "valued": 32610,
+  "label_placeholder": 23374,
+  "label_word": 83127,
+  "forms_with_long": 82443,
+  "valued": 38457,
   "valued_value_desc_words": {
-   "n": 32610,
+   "n": 38457,
    "p10": 3.0,
-   "p25": 5.0,
-   "p50": 7.0,
-   "p75": 17.0,
-   "p90": 38.0,
-   "p99": 70.0,
-   "mean": 13.98,
-   "max": 112,
-   "zero": 1014
+   "p25": 6.0,
+   "p50": 12.0,
+   "p75": 32.0,
+   "p90": 48.0,
+   "p99": 77.0,
+   "mean": 20.21,
+   "max": 147,
+   "zero": 1580
   },
-  "valued_value_desc_same_as_option": 32610,
+  "valued_value_desc_same_as_option": 38457,
   "valued_value_kind": {
-   "dir": 1064,
-   "file": 3372,
-   "text": 20978,
-   "number": 3863,
-   "time": 705,
-   "regexp": 365,
-   "device": 275,
-   "enum": 933,
-   "port": 241,
-   "path": 778,
-   "url": 36
+   "dir": 1213,
+   "file": 3997,
+   "text": 24874,
+   "number": 4362,
+   "time": 778,
+   "regexp": 478,
+   "device": 314,
+   "enum": 1339,
+   "port": 288,
+   "path": 750,
+   "url": 64
   },
   "aspects": {
    "has_text": {
-    "n": 88339,
-    "pct_of_records": 93.4
+    "n": 100277,
+    "pct_of_records": 94.2
    },
    "action_verb": {
-    "n": 57084,
-    "pct_of_records": 60.4
+    "n": 62254,
+    "pct_of_records": 58.5
    },
    "value_kind": {
-    "n": 10822,
-    "pct_of_records": 11.4
+    "n": 17931,
+    "pct_of_records": 16.8
    },
    "default": {
-    "n": 6958,
-    "pct_of_records": 7.4
+    "n": 10187,
+    "pct_of_records": 9.6
    },
    "interaction": {
-    "n": 7392,
-    "pct_of_records": 7.8
+    "n": 10474,
+    "pct_of_records": 9.8
    },
    "names_literal": {
-    "n": 35548,
-    "pct_of_records": 37.6
+    "n": 46847,
+    "pct_of_records": 44.0
    },
    "ge_6_words": {
-    "n": 54981,
-    "pct_of_records": 58.1
+    "n": 71329,
+    "pct_of_records": 67.0
    },
    "ge_4_words": {
-    "n": 75390,
-    "pct_of_records": 79.7
+    "n": 89510,
+    "pct_of_records": 84.0
    }
   },
-  "vague_records": 2148,
-  "vague_pct_of_with_text": 2.4,
+  "vague_records": 4104,
+  "vague_pct_of_with_text": 4.1,
   "examples_empty": [
    "adjtimex opt:adjtimex:-p",
    "ash opt:ash:-i",
@@ -602,247 +602,193 @@
  },
  "positionals": {
   "description_words": {
-   "n": 3454,
+   "n": 3536,
    "p10": 0.0,
    "p25": 10.0,
    "p50": 17.0,
-   "p75": 29.0,
-   "p90": 58.0,
+   "p75": 28.0,
+   "p90": 57.0,
    "p99": 156.0,
-   "mean": 25.99,
+   "mean": 25.66,
    "max": 195,
-   "zero": 452
+   "zero": 484
   }
  },
  "inputs": {
   "description_words": {
-   "n": 5267,
-   "p10": 5.0,
+   "n": 5349,
+   "p10": 4.0,
    "p25": 11.0,
    "p50": 17.0,
    "p75": 29.0,
-   "p90": 58.0,
+   "p90": 57.0,
    "p99": 156.0,
-   "mean": 27.21,
+   "mean": 26.98,
    "max": 195,
-   "zero": 456
+   "zero": 488
   }
  },
  "outputs": {
   "description_words": {
-   "n": 9995,
+   "n": 10024,
    "p10": 6.0,
    "p25": 6.0,
    "p50": 6.0,
    "p75": 6.0,
-   "p90": 12.0,
-   "p99": 71.0,
-   "mean": 9.19,
+   "p90": 15.0,
+   "p99": 73.5,
+   "mean": 9.6,
    "max": 194,
    "zero": 0
   }
  },
  "env": {
-  "records": 3019,
+  "records": 3071,
   "description_words": {
-   "n": 3019,
-   "p10": 7.0,
-   "p25": 11.0,
+   "n": 3071,
+   "p10": 6.0,
+   "p25": 10.0,
    "p50": 20.0,
-   "p75": 33.0,
+   "p75": 32.0,
    "p90": 50.0,
    "p99": 61.0,
-   "mean": 23.66,
+   "mean": 23.23,
    "max": 70,
-   "zero": 4
+   "zero": 58
   },
   "kind": {
    "string": 1655,
    "path": 837,
    "number": 57,
-   "list": 87,
+   "list": 85,
    "bool": 363,
-   "enum": 16,
-   "other": 4
+   "other": 58,
+   "enum": 16
   },
   "default_nonnull": 88,
   "default_nonnull_pct": 2.9,
   "aspects": {
    "meaning_ge4": {
-    "n": 2970,
-    "pct_of_records": 98.4
+    "n": 2968,
+    "pct_of_records": 96.6
    },
    "type_stated": {
-    "n": 1546,
-    "pct_of_records": 51.2
+    "n": 1544,
+    "pct_of_records": 50.3
    },
    "effect": {
     "n": 1675,
-    "pct_of_records": 55.5
+    "pct_of_records": 54.5
    },
    "precedence": {
-    "n": 359,
-    "pct_of_records": 11.9
+    "n": 357,
+    "pct_of_records": 11.6
    },
    "default_stated": {
     "n": 683,
-    "pct_of_records": 22.6
+    "pct_of_records": 22.2
    },
    "names_literal": {
     "n": 2234,
-    "pct_of_records": 74.0
+    "pct_of_records": 72.7
    }
   },
   "vague_records": 209,
   "examples_empty": [
    {
-    "program": "irb",
-    "name": "IRBRC"
+    "program": "eqn2graph",
+    "name": "GROFF_TMPDIR"
    },
    {
-    "program": "ri",
-    "name": "RI_PAGER"
+    "program": "eqn2graph",
+    "name": "TMPDIR"
    },
    {
-    "program": "ri",
-    "name": "HOME"
+    "program": "eqn2graph",
+    "name": "TMP"
    },
    {
-    "program": "ri",
-    "name": "USERPROFILE"
+    "program": "grap2graph",
+    "name": "GROFF_TMPDIR"
+   },
+   {
+    "program": "grap2graph",
+    "name": "TMPDIR"
    }
   ]
  },
  "config": {
-  "records": 2018,
+  "records": 2094,
   "description_words": {
-   "n": 2018,
+   "n": 2094,
    "p10": 0.0,
    "p25": 4.0,
    "p50": 7.0,
    "p75": 14.0,
    "p90": 30.0,
-   "p99": 55.5,
-   "mean": 11.52,
-   "max": 61,
-   "zero": 215
+   "p99": 56.0,
+   "mean": 11.25,
+   "max": 62,
+   "zero": 294
   },
   "format_nonnull": 124,
-  "format_nonnull_pct": 6.1,
+  "format_nonnull_pct": 5.9,
   "role": {
-   "config": 1096,
+   "config": 1099,
    "cache": 108,
-   "runtime": 171,
+   "runtime": 168,
    "state": 56,
-   "data": 553,
+   "data": 629,
    "other": 34
   },
   "aspects": {
    "what_read": {
-    "n": 667,
-    "pct_of_records": 33.1
+    "n": 671,
+    "pct_of_records": 32.0
    },
    "format": {
     "n": 332,
-    "pct_of_records": 16.5
+    "pct_of_records": 15.9
    },
    "precedence": {
     "n": 76,
-    "pct_of_records": 3.8
+    "pct_of_records": 3.6
    },
    "default": {
     "n": 236,
-    "pct_of_records": 11.7
+    "pct_of_records": 11.3
    },
    "names_literal": {
-    "n": 625,
-    "pct_of_records": 31.0
+    "n": 623,
+    "pct_of_records": 29.8
    },
    "ge_4_words": {
-    "n": 1590,
-    "pct_of_records": 78.8
+    "n": 1587,
+    "pct_of_records": 75.8
    }
   },
-  "vague_records": 96,
+  "vague_records": 94,
   "examples_empty": [
    {
-    "program": "ssh-add",
-    "path": "~/.ssh/id_ecdsa"
+    "program": "afmtodit",
+    "path": "/usr/share/groff/1.24.2/font/devps/generate/dingbats.map"
    },
    {
-    "program": "ssh-add",
-    "path": "~/.ssh/id_ecdsa_sk"
+    "program": "afmtodit",
+    "path": "/usr/share/groff/1.24.2/font/devps/generate/dingbats-reversed.map"
    },
    {
-    "program": "ssh-add",
-    "path": "~/.ssh/id_ed25519"
+    "program": "afmtodit",
+    "path": "/usr/share/groff/1.24.2/font/devps/generate/slanted-symbol.map"
    },
    {
-    "program": "ssh-add",
-    "path": "~/.ssh/id_ed25519_sk"
+    "program": "afmtodit",
+    "path": "/usr/share/groff/1.24.2/font/devps/generate/symbol.map"
    },
    {
-    "program": "ssh-keygen",
-    "path": "~/.ssh/id_ecdsa"
+    "program": "gxditview",
+    "path": "/usr/lib/X11/app-defaults/GXditview"
    }
   ]
- },
- "floor_check": {
-  "note": "records meeting the proposed floors of LINGUAL-floors.json (probes/lingual/floor_check.py); counted over all records, 2026-12-25",
-  "description_words_ge_40": {
-   "n": 6341,
-   "of": 9503,
-   "pct": 66.7
-  },
-  "option_words_ge_6": {
-   "n": 54981,
-   "of": 94569,
-   "pct": 58.1
-  },
-  "option_word6_and_verb_and_literal": {
-   "n": 15182,
-   "of": 94569,
-   "pct": 16.1
-  },
-  "option_value_words_ge_4": {
-   "n": 28613,
-   "of": 32610,
-   "pct": 87.7
-  },
-  "env_words_ge_6": {
-   "n": 2880,
-   "of": 3019,
-   "pct": 95.4
-  },
-  "env_meets_3_of_4_aspects": {
-   "n": 425,
-   "of": 3019,
-   "pct": 14.1
-  },
-  "env_meets_4_of_4_aspects": {
-   "n": 20,
-   "of": 3019,
-   "pct": 0.7
-  },
-  "config_words_ge_5": {
-   "n": 1428,
-   "of": 2018,
-   "pct": 70.8
-  },
-  "config_word5_and_what_and_format": {
-   "n": 200,
-   "of": 2018,
-   "pct": 9.9
-  },
-  "outcome_template_sentence": {
-   "n": 9169,
-   "of": 9503,
-   "pct": 96.5
-  },
-  "option_label_placeholder": {
-   "n": 24635,
-   "of": 94569,
-   "pct": 26.0
-  }
  }
 }

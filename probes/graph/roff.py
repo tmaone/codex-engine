@@ -223,6 +223,8 @@ def render_tag_line(raw: str, nm: str = "") -> str:
 # ------------------------------------------------------------------ page model
 SECTION_MACRO = re.compile(r"^\.(Sh|SH)\s+(.*)$")
 SUBSECTION_MACRO = re.compile(r"^\.(Ss|SS)\s+(.*)$")
+# man(7) tag macros that can carry an option header on their own line (a .TP/.TQ tag continuation)
+TAG_MACRO = re.compile(r"^\.(B|I|BI|BR|IB|IR|RB|RI|SM|SB|R|Fl|Cm|Li|Sy|Op|Nm)\s")
 
 
 class ManPage:
@@ -288,6 +290,20 @@ class ManPage:
         return self.render(a, b)
 
     # -- block scan --------------------------------------------------------
+    @staticmethod
+    def _ip_tag_text(rest: str) -> str:
+        """Tag text of a `.IP <tag> [indent]` line: quoted tag, or the text minus a trailing indent."""
+        s = rest.strip()
+        if s.startswith('"'):
+            m = re.match(r'^"((?:[^"\\]|\\.)*)"', s)
+            if m:
+                s = m.group(1)
+        else:
+            m = re.match(r"^(.*?)\s+(\d+)\s*$", s)
+            if m:
+                s = m.group(1)
+        return re.sub(r"\s+", " ", unescape(s)).strip()
+
     def _scan_blocks(self):
         lines = self.lines
         n = len(lines)
@@ -322,7 +338,7 @@ class ManPage:
                                     "body_end": body_end, "section": cur_sec})
                 i = body_end + 1 if body_end >= body_start else j
                 continue
-            if l in (".TP", ".TP 1", ".TP 2") or l.startswith(".TP "):
+            if l in (".TP", ".TP 1", ".TP 2") or l.startswith(".TP ") or l == ".TQ" or l.startswith(".TQ "):
                 j = i + 1
                 # skip leading blank lines
                 while j <= n and lines[j - 1].strip() == "":
@@ -334,8 +350,12 @@ class ManPage:
                     if raw.strip() == "":
                         break
                     tag_lines.append(raw)
-                    # a tag continues only when it ends with a comma or the line is a bare macro
-                    if raw.rstrip().endswith(",") or raw.strip() in (".B", ".I", ".BR", ".BI"):
+                    # a tag continues when it ends with a comma, is a bare macro, or the next line
+                    # is another tag macro (.BR/.B/...) continuing the same header
+                    nxt = lines[j] if j < n else ""
+                    nxt_tm = bool(TAG_MACRO.match(nxt))
+                    if raw.rstrip().endswith(",") or raw.strip() in (".B", ".I", ".BR", ".BI") \
+                            or (nxt_tm and raw.lstrip().startswith(".")):
                         j += 1
                         continue
                     break
@@ -348,6 +368,70 @@ class ManPage:
                                     "body_end": body_end, "section": cur_sec})
                 i = body_end + 1 if body_end >= body_start else body_start
                 continue
+            # .HP (help2man): the tag is the plain line(s) after .HP, the body follows the .IP
+            if l.strip() == ".HP" or l.startswith(".HP "):
+                j = i + 1
+                while j <= n and lines[j - 1].strip() == "":
+                    j += 1
+                tag_lines = []
+                tag_start = j
+                while j <= n and len(tag_lines) < 4:
+                    raw = lines[j - 1]
+                    if raw.strip() == "" or raw.lstrip().startswith("."):
+                        break
+                    tag_lines.append(raw)
+                    j += 1
+                    if not raw.rstrip().endswith(","):
+                        break
+                if not tag_lines:
+                    i += 1
+                    continue
+                tag_end = tag_start + len(tag_lines) - 1
+                body_start = tag_end + 1
+                while body_start <= n and lines[body_start - 1].strip() in (".IP", ".IP 0", ".IP 2", ".IP 4", ".IP 8"):
+                    body_start += 1
+                body_end = self._block_end(body_start, stop_on_it=False)
+                self.blocks.append({"kind": "hp", "tag_raw": " ".join(tag_lines), "tag_start": tag_start,
+                                    "tag_end": tag_end, "body_start": body_start,
+                                    "body_end": body_end, "section": cur_sec})
+                i = body_end + 1 if body_end >= body_start else body_start
+                continue
+            # .IP <tag> [indent] (pod2man, POSIX man pages): tag starts with '-' only
+            if l == ".IP" or l.startswith(".IP ") or l.startswith(".IP\t"):
+                rest = l[3:].strip()
+                tag = self._ip_tag_text(rest) if rest else ""
+                if tag.startswith("-") and len(tag) <= 100:
+                    body_start = i + 1
+                    body_end = self._block_end(body_start, stop_on_it=False)
+                    self.blocks.append({"kind": "ip", "tag_raw": rest, "tag_start": i, "tag_end": i,
+                                        "body_start": body_start, "body_end": body_end,
+                                        "section": cur_sec})
+                    i = body_end + 1 if body_end >= body_start else body_start
+                    continue
+                i += 1
+                continue
+            # asciidoctor (util-linux): an unmarked tag line starting with an option, body in .RS/.RE
+            if not l.startswith(".") and i < n and lines[i].lstrip().startswith(".RS"):
+                rm = re.sub(r"\s+", " ", unescape(l)).strip()
+                if rm.startswith("-") and len(rm) <= 120:
+                    body_start = i + 1
+                    depth = 0
+                    k = body_start
+                    while k <= n:
+                        s2 = lines[k - 1].strip()
+                        if s2.startswith(".RS"):
+                            depth += 1
+                        elif s2.startswith(".RE"):
+                            depth -= 1
+                            if depth <= 0:
+                                break
+                        k += 1
+                    body_end = min(k, n)
+                    self.blocks.append({"kind": "pt", "tag_raw": l, "tag_start": i, "tag_end": i,
+                                        "body_start": body_start, "body_end": body_end,
+                                        "section": cur_sec})
+                    i = body_end + 1
+                    continue
             i += 1
 
     def _block_end(self, j: int, stop_on_it: bool) -> int:
@@ -357,7 +441,10 @@ class ManPage:
         k = j
         while k <= n:
             s = lines[k - 1]
-            if SECTION_MACRO.match(s) or s.startswith(".TP") or s.startswith(".IP ") or s == ".IP":
+            if SECTION_MACRO.match(s) or s.startswith(".TP") or s.startswith(".TQ") or \
+                    s.startswith(".HP") or s.startswith(".IP ") or s == ".IP":
+                break
+            if s.startswith(".PD") or s.startswith(".IX") or s.startswith(".IX "):
                 break
             if stop_on_it and (s.startswith(".It ") or s == ".It" or s == ".El"):
                 break
@@ -393,7 +480,8 @@ class ManPage:
                     glue = False
                     continue
                 if mac in ("Dd", "Dt", "Os", "TH", "Sh", "SH", "Ss", "SS", "Bl", "El", "Bk", "Ek",
-                           "Sm", "Xo", "Xc", "Bd", "Ed", "RS", "RE", "TS", "TE", "T&", "It",
+                           "Sm", "Xo", "Xc", "Bd", "Ed", "RS", "RE", "TS", "TE", "T&", "It", "TQ",
+                           "PD", "IX",
                            "so", "nr", "ds", "if", "ie", "el", "UR", "UE", "MT", "ME", "EX",
                            "EE", "PD", "in", "ti", "ll", "ad", "hy", "na", "nh", "de"):
                     continue
@@ -516,18 +604,43 @@ class ManPage:
         return out
 
     def option_blocks(self) -> list[dict]:
-        """Blocks whose rendered tag starts with an option form."""
+        """Blocks whose rendered tag starts with an option form.
+
+        pod2man / POSIX pages put the short and long form of ONE option in two consecutive
+        `.IP` blocks (`.IP \\-a 4` / `.PD 0` / `.IP \\--addresses 4` / `.PD` / body): a block with
+        no body whose successor is separated only by `.IX`/`.PD` markers is merged into one option.
+        """
         out = []
         for b in self.blocks:
             if b["kind"] == "it":
                 tag = render_mdoc(b["tag_raw"].split(), self.nm)
+            elif b["kind"] == "ip":
+                tag = self._ip_tag_text(b["tag_raw"])
             else:
                 tag = render_tag_line(b["tag_raw"], self.nm)
             tag = re.sub(r"\s+", " ", tag).strip()
             if not tag or not tag.startswith("-"):
                 continue
             out.append(dict(b, tag_text=tag))
-        return out
+        merged = []
+        i = 0
+        while i < len(out):
+            b = out[i]
+            if b["body_end"] < b["body_start"] and i + 1 < len(out):
+                nx = out[i + 1]
+                gap = self.lines[b["tag_end"]:nx["tag_start"] - 1] if nx["tag_start"] > b["tag_end"] else []
+                if all((g.strip() == "" or g.startswith(".IX") or g.startswith(".PD")) for g in gap):
+                    m = dict(b)
+                    m["tag_text"] = b["tag_text"].rstrip(",") + ", " + nx["tag_text"]
+                    m["tag_end"] = nx["tag_end"]
+                    m["body_start"] = nx["body_start"]
+                    m["body_end"] = nx["body_end"]
+                    merged.append(m)
+                    i += 2
+                    continue
+            merged.append(b)
+            i += 1
+        return merged
 
     def inline_option_forms(self) -> list[dict]:
         """Options that occur as inline `Fl` macros (SYNOPSIS `.Op Fl x` or DESCRIPTION prose).
