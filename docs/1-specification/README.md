@@ -5,7 +5,7 @@ design conversation, its turn-by-turn analysis and requirements register, the ba
 the chapters cite, the inspiration material, the review rounds, and the specification editions
 themselves (at this folder's root, newest last in the table below).
 
-**The specification** is `codex-engine-spec-v3.3.md` (Edition 3.3). Earlier editions are kept for
+**The specification** is `codex-engine-spec-v3.6.md` (Edition 3.6). Earlier editions are kept for
 diffing. Subtasks sit in numbered folders in the order they feed the spec:
 
 | Folder | Holds | Feeds |
@@ -15,7 +15,7 @@ diffing. Subtasks sit in numbered folders in the order they feed the spec:
 | `02-research/` | **background research of the specification** — one file per research pass, the claim log `verification-log.md` (`V` rows), raw probes under `data/` | the chapters' citations and Annexes |
 | `03-inspiration/` | the Plan 9 / rio visual hint and notes | §15 aesthetic |
 | `04-review/` | per-round review material, lens audits, `neon-reviewer/` tooling, `out/` results | the next edition |
-| *(root)* | `codex-engine-spec-v0.1.md` … `codex-engine-spec-v3.3.md` | the specification itself |
+| *(root)* | `codex-engine-spec-v0.1.md` … `codex-engine-spec-v3.6.md` | the specification itself |
 
 This is the **specification's** research. The implementation-research pass (the `R-IMPL-1…14`
 questions the roadmap asks) is a separate, self-contained set at `docs/2-research/`.
@@ -89,7 +89,8 @@ questions the roadmap asks) is a separate, self-contained set at `docs/2-researc
 | `1-specification/codex-engine-spec-v2.5.md` | the previous iteration (Edition 2.5, round-14 review absorbed) | you want to diff against the prior review |
 | `1-specification/codex-engine-spec-v2.6.md` | the previous iteration (Edition 2.6, round-15 model runtime, learning and soft memory tiers) | you want to diff against the prior edition |
 | `1-specification/codex-engine-spec-v3.0.md` | the previous iteration (Edition 3.0, implementation research folded) | you want to diff against the prior edition |
-| `1-specification/codex-engine-spec-v3.1.md` | **The specification, Edition 3.1, for review** — Edition 3.0 + round 17 program surface (§32, Annex P: all help forms and documentation, ProgramSpec, datasets, model ladder) | you are reviewing the design |
+| `1-specification/codex-engine-spec-v3.1.md` | the previous iteration (Edition 3.1, round 17 program surface: §32, Annex P) | you want to diff against an older review |
+| `1-specification/codex-engine-spec-v3.6.md` | **The specification, Edition 3.6, for review** — Edition 3.5 + rounds 18–22 (Annex T: engine pin and knob profile, ladder closed at 2B/4B with no light tier, extraction pipeline 23, graph 24, runtime grammar, both adapters closed no-go) | you are reviewing the design |
 
 ## How to review
 
@@ -109,3 +110,11 @@ on request. It is the default, and it is why each round has an annex.
 ## v3.4 — round 20 (the language)
 
 `codex-engine-spec-v3.4.md` — Edition 3.4: §8.9–§8.14 and Annex S (methods and dispatch, namespace elevation, Query IR, env overlays, mounted functions, units/broadcast), R264–R285, D172–D181, Q95–Q97; see `01-analysis/review-round-20-plan.md` and `review-round-20.md`.
+
+## v3.5 — round-20 research
+
+`codex-engine-spec-v3.5.md` — Edition 3.5: §8.9–§8.13 amended from the dispatch/selector research, R286–R295, D182–D186, Q98–Q99.
+
+## v3.6 — rounds 18–22 (the program-surface fold)
+
+`codex-engine-spec-v3.6.md` — Edition 3.6: §30.5 the pinned engine pair (`llama-cpp-2 =0.1.161` + `llguidance 1.11.0`), §30.7 the measured runtime profile and the mandatory prefix/KV state reuse, §32.7–§32.9 the extraction pipeline (`docs/3-implementation/23`) and the program graph (`24`), §32.8 the eight host families with Alpine as a container extension (D187) and the ladder closed at 2B standard / 4B thorough with no light tier, and **Annex T** — R296–R312, D189–D196, NFR82–NFR85, Q100–Q102. Evidence: `docs/2-research/2-R25`…`2-R38`.

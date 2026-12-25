@@ -773,3 +773,47 @@ R286–R295: load-time ambiguity scan + immutable built-in table (R286, R288); u
 `where`/diagonal/invariance (R287); six-tier elevation T0–T5 (R289); one glob dialect (R290);
 `type` vs `mime` (R291); `@unset`/`@clear`, dispatch-time env snapshot (R292); job handle
 (R293); builder AST key (R294); static-kind completion (R295). Decisions D182–D186. Open Q98–Q99.
+
+---
+
+## Rounds 18–22 additions (v3.6 — engine, ladder, extraction, graph, runtime fold; `../codex-engine-spec-v3.6.md` Annex T)
+
+| Id | Statement | Status |
+|---|---|---|
+| D187 | Alpine is not a baseline family; containers are an extension — the baseline is the eight host families (macOS, Ubuntu, Debian, Fedora, openSUSE, Arch, Gentoo, NixOS) | agreed (r21, v3.5; row added retroactively) |
+| D188 | The engine build is broad by default; every knob is measured, not assumed (`sampler`, `openmp`, `dynamic-backends`; runtime adapter trialled) — superseded in part in v3.6 by D189, D190, D195 | agreed (r21, v3.5; row added retroactively) |
+| D189 | The decoder engine is `llama-cpp-2 =0.1.161` (`common`, `metal`, `llguidance`; `+openmp` on Linux) with `llguidance 1.11.0` / `toktrie 1.11.0`; the JSON Schema is compiled by LLGuidance per turn; GBNF is a fallback only; `mistral.rs`, `candle`, `mlx-rs`, `ort`-as-decoder rejected | agreed (v3.6) |
+| D190 | The runtime profile is measured and pinned; prefix/KV state reuse by `state_seq_get`/`state_seq_set` is mandatory on the runtime path | agreed (v3.6) |
+| D191 | The model ladder is closed: 2B standard, 4B thorough (2.2× latency, 3.2 GB, +2.6/+1.7 pp at the matched 50), no light tier; D171 closed | agreed (v3.6) |
+| D192 | The extraction pipeline is protocol 23: field-record cards with a content-hash derivation DAG, stages 0–6, gates G1–G8, model on residue only, confidence score + derived bucket, extractive description with gated synth, consensus annotation-only | agreed (v3.6) |
+| D193 | The program graph is protocol 24: eleven node types, twelve edge types, operations keyed `(name, label)` for ≥2 hosts, label the only cross-host join key, class on `resolves_to`, resolver errors never substitute, semantic hits are references | agreed (v3.6) |
+| D194 | The runtime contract is the per-turn grammar compiled from the retrieved candidates plus an error branch; history N=3; grammar is a UX/safety floor, not the security boundary | agreed (v3.6) |
+| D195 | Both adapters are closed no-go (`E-adapter` extraction, `H-runtime-adapter`/`H-neg` runtime); nothing shipped; the revisit conditions are recorded | agreed (v3.6) |
+| D196 | The deferred register is restated with status per hook and the remaining open items are named | agreed (v3.6) |
+| R296 | The decoder engine is pinned (`llama-cpp-2 =0.1.161` + `llguidance 1.11.0`/`toktrie 1.11.0`); the grammar asset is the Contract JSON Schema compiled per turn and cached by `schema_hash`; `maxLength`/`pattern` grammar-enforced | new |
+| R297 | The runtime profile: `n_ctx` 8192 extraction / 4096 runtime, 4 threads, `n_batch` 4096, default `n_ubatch`, flash attention auto, KV f16, mmap on, mlock off, `-ngl 99`, one `LlamaContext` per process reused | new |
+| R298 | Prefix state reuse by `state_seq_get`/`state_seq_set` is mandatory on the runtime path; state cached with `state_seq_save_file` keyed by prefix hash + KV type + `n_ctx`; `kv_cache_seq_rm` unusable on the Qwen3.5 hybrid | new |
+| R299 | A `ProgramCard` is thirteen field records plus `undocumented_candidates[]`, each an envelope with `record_id` = sha256 of `{field, depends_on, versions, value}` and an append-only `provenance.jsonl`; additive schema within 1.x | new |
+| R300 | Stages 0–6 of the extraction pipeline; missing doc = coverage-absent, bad meta = quarantine + log, rejected field = last accepted value or `pending` | new |
+| R301 | Stage 5 gates G1–G8 (name in the decoded full document, dash retained, label kebab-case/unique, kind in enum, no invented subcommand, required fields, provenance, description contract); every rejection logged with its gate | new |
+| R302 | The model fills residue only; option names never model-only; closed-world gate over the decoded full document; whitespace bounded ≤ 8; chunking over 12,000 chars at 6,000; fill flag; truncation doubles the cap once | new |
+| R303 | Confidence `{score, bucket, basis[], calibration, profile}` with the score authoritative and the bucket read from it, per platform and field class | new |
+| R304 | `description` = expanded extractive floor, span-exact, filled to `min(target, available_words)`, `short_of_target` flag; `description_synth` present always, populated only where grounded and support-gated | new |
+| R305 | Cross-family consensus is an annotation only, never an adoption rule; per-snapshot card authoritative; canonical overlay per (name, implementation class) | new |
+| R306 | The graph of protocol 24: eleven node types, twelve edge types; every edge carries method, confidence and `record_id` | new |
+| R307 | Operations keyed `(name, label)` for ≥2 hosts; label the only cross-host join key from a versioned `label-map`; class on `resolves_to`; resolver returns the host's argv fragment or an explicit error — no substitution | new |
+| R308 | Semantic units are program chunks and per-option units, embedded with bge-small int8 ONNX (TF-IDF fallback); a hit is a node id + score that resolves to a record and its spans | new |
+| R309 | The runtime contract is a per-turn llguidance schema compiled from the retrieved host-valid candidates plus an error branch; `args` typed per operation in fill order; `grammacheck` in CI | new |
+| R310 | Short-only options carry a `short-<letter>` placeholder; a curated short-label map is built from the 665 evidence-backed proposals (653 unanimous, 12 conflicts) under owner review | new |
+| R311 | Adapters are adopted only at +5 pp held out, latency ≤ 1.25×, parity on false-ok and after-gate invented names, surviving the family and doc-kind holdouts; neither adapter is shipped | new |
+| R312 | The deferred register is restated with status per hook; the remaining open items are named | new |
+| NFR82 | The runtime path reuses the card-prefix state (1.51 s vs 5.68 s, prefill 0.09 s, bit-identical) | new |
+| NFR83 | No quality-degrading knob is enabled: KV stays f16; a knob change is kept only after a 20-doc quality run with the text-equality count and after-gate invented rate | new |
+| NFR84 | Graph budget: 476-card build ≤ 1 s (0.48 s), exact query < 3 ms, semantic < 5 ms; full-corpus semantic index is a batch job (~37 min single-process) | new |
+| NFR85 | An adapter is adopted only at +5 pp held out, latency ≤ 1.25×, parity on false-ok/after-gate invented, surviving the holdouts; else the prompt + grammar incumbent stands | new |
+
+### Open questions Q100–Q102
+
+| Q100 | How does the runtime refuse? The 2B never uses the error branch | open — explicit `abstain`/`confidence` field plus a candidate-set score threshold | a refusal the model can decline to emit is not a refusal |
+| Q101 | Should the resolver refuse a low-confidence behaviour? | open — return it and let the caller decide (`score < 0.40` as caller policy) | a floor hides real options on thin documentation |
+| Q102 | Is there a third, cross-program behaviour vocabulary above `(name, label)` operations? | open — no third layer yet; cross-program semantic search only | a global verb namespace is a different contract |

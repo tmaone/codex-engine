@@ -11,14 +11,14 @@ ranked set of annotated candidates when the name is unknown, and **mutate** a sp
 real file with a validated, reversible write — instead of searching, grepping, reading, guessing and
 writing back on every prompt, on every machine. Rust, single daemon per machine, small surface.
 
-> **Status: specification only — no Rust code yet; the harvest/eval harness is live.** The design is at **v3.3** (Edition 3.3: §32 program surface, Annex P/Q/R — model ladder 2B standard / 4B thorough, 0.8B dropped, ProgramCard protocol 23) and open for review. The program-surface baseline dataset (9 families, aarch64) is harvested under `data/programs/`.
+> **Status: specification only — no Rust code yet; the harvest/eval harness is live.** The design is at **v3.6** (Edition 3.6: §32 program surface, Annexes P/Q/R/T — engine pin and knob profile, ladder 2B standard / 4B thorough and no light tier, ProgramCard protocol 23, ProgramGraph protocol 24, both adapters closed no-go) and open for review. The program-surface baseline dataset (9 families, aarch64) is harvested under `data/programs/`.
 > `codex-engine` is a working name: it is free on crates.io, `codex` is not (Q5).
 
 ## Repository layout
 
 | Path | What it is |
 |---|---|
-| `docs/` | everything that produces and supports the specification: `1-specification/` (the spec editions, analysis, requirements, background research), `2-research/` (research reports `2-R*`, dataset reports `2-12`, data), `3-implementation/` (research roadmaps, protocols `22`/`23`) |
+| `docs/` | everything that produces and supports the specification: `1-specification/` (the spec editions, analysis, requirements, background research), `2-research/` (research reports `2-R*`, dataset reports `2-12`, data), `3-implementation/` (research roadmaps, protocols `22`/`23`/`24`) |
 | `harvest/` | the dataset acquisition harness (families, macOS sweep, subcommand pass, census, consensus) — see `harvest/README.md` |
 | `eval/` | the model measurement harness (60-doc, 150-doc, description, confidence) — see `eval/README.md` |
 | `schemas/` | the data contracts (`program-card.schema.json`, worked example) — see `schemas/README.md` |
@@ -28,7 +28,7 @@ writing back on every prompt, on every machine. Rust, single daemon per machine,
 
 | Document | What it is |
 |---|---|
-| **[docs/1-specification/codex-engine-spec-v2.6.md](docs/1-specification/codex-engine-spec-v2.6.md)** | the specification, **Edition 2.6** — I Conception (§1–§5) · II Architecture (§6–§19) · III The system end to end (§20–§23) · IV Implementation and algorithms (§24–§31) · Annexes A–N. Read §1, §5, §20, then Annexes E and F |
+| **[docs/1-specification/codex-engine-spec-v3.6.md](docs/1-specification/codex-engine-spec-v3.6.md)** | the specification, **Edition 3.6** — I Conception (§1–§5) · II Architecture (§6–§19) · III The system end to end (§20–§23) · IV Implementation and algorithms (§24–§32) · Annexes A–T. Read §1, §5, §20, then Annexes E, F and T |
 | [docs/3-implementation/20-codex-engine-implementation-research.md](docs/3-implementation/20-codex-engine-implementation-research.md) | the implementation research roadmap (`codex-engine-implementation-research`) — from the spec into code, research agenda `R-IMPL-1…14`, intermediate rounds `20-11…` |
 | [docs/2-research/2-10-implementation-research-report.md](docs/2-research/2-10-implementation-research-report.md) | the consolidated implementation-research report — all 14 research items `R-IMPL-1…14`, cross-item synthesis, annexes |
 | [docs/1-specification/02-research/learning-and-model-runtime.md](docs/1-specification/02-research/learning-and-model-runtime.md) | round-15 research — local LLM runtimes, constrained decoding, asset stores, learning and deletion governance |

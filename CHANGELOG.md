@@ -18,6 +18,31 @@ iterations; the software version starts at M0.
   mean; exact queries < 3 ms; semantic 2–3.6 ms; 42 % of (operation, host) pairs unresolved —
   the short-only label vocabulary gap); `IR-V47`.
 
+## [3.6] — 2026-12-25 — rounds 18–22 folded (engine, knobs, ladder, extraction, graph, runtime, adapters)
+
+- **`docs/1-specification/codex-engine-spec-v3.6.md`** — Edition 3.6, built from v3.5 (untouched):
+  - **Annex T** — the round record and amendments: ids D189–D196, R296–R312, NFR82–NFR85,
+    Q100–Q102; the measured tables; errata in v3.5 corrected here.
+  - **§30.5** — the engine pair pinned: `llama-cpp-2 =0.1.161` (`common`, `metal`, `llguidance`;
+    `+openmp` on Linux) + `llguidance 1.11.0`/`toktrie 1.11.0`; the JSON Schema compiled per turn;
+    compile 0.27/0.68 ms, sampler tax +0.7–1.3 ms/token, +3.23 MiB, 0/248,320 token mismatches,
+    40/40 byte-identical to GBNF; `mistral.rs`, `candle`, `mlx-rs`, `ort` rejected.
+  - **§30.7** — the measured knob profile (n_ctx 8192/4096, 4 threads, batch 4096, flash auto, KV
+    f16, mmap on, mlock off, `-ngl 99`, one context per process) and the mandatory prefix/KV state
+    reuse: 5.68 s → 1.51 s per turn (−73 %), prefill 4.28 s → 0.09 s, bit-identical; `q4_0` KV
+    rejected (invented 31.0 % vs 13.5 %); `kv_cache_seq_rm` fails on the hybrid.
+  - **§32.7–§32.9** — protocol 23's field-record cards, stages 0–6, gates G1–G8; consensus
+    annotation-only (2.2 % adoption precision); the strings probe (64.1 % documented, family-unknown
+    tokens only).
+  - **§32.8** — dataset bullets become the eight host families, Alpine a container extension
+    (D187); the ladder closed: 2B standard, 4B thorough (2.2× latency, 3.2 GB, +2.6/+1.7 pp), no
+    light tier (D171 closed, D191).
+  - **§32.11** — measured-by-rounds-18–22 summary.
+  - D188 superseded in part (D189/D190/D195); D171 marked closed.
+- **`docs/1-specification/01-analysis/requirements-register.md`** — rounds 18–22 block: D187–D196
+  (D187/D188 added retroactively), R296–R312, NFR82–NFR85, Q100–Q102.
+- **`README.md`, `docs/README.md`, `docs/1-specification/README.md`** — point at v3.6.
+
 ## [3.5] — 2026-12-24 — round-20 research folded (dispatch, elevation, selectors, env, jobs)
 
 - **`docs/1-specification/codex-engine-spec-v3.5.md`** — Edition 3.5: §8.9–§8.13 amended from
