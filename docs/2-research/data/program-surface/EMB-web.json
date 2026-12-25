@@ -1,0 +1,590 @@
+{
+ "schema": "EMB-web-v1",
+ "round": "2-R47",
+ "generated": "2026-12-25",
+ "method": "web_search_plus (auto-routed; providers that answered: brave, exa) 48 queries in 7 batches; primary sources fetched with curl (HF README.md raw, arXiv API, GitHub API, vendor pages) and parsed locally",
+ "queries": 48,
+ "sources": [
+  {
+   "id": "W01",
+   "url": "https://leaderboard.mteb.org/",
+   "title": "MTEB leaderboard (leaderboard.mteb.org, HF Space mteb/leaderboard)",
+   "year": "2026",
+   "kind": "benchmark",
+   "strength": "strong",
+   "claim": "Current MTEB boards are MTEB(eng, v2) (41 tasks), MTEB(Multilingual, v2), MTEB(Code, v1) (12 tasks); scores on v1 and v2 boards are not comparable.",
+   "note": "retrieved 2026-12-25"
+  },
+  {
+   "id": "W02",
+   "url": "https://github.com/embeddings-benchmark/mteb/blob/main/docs/blog/posts/mteb-v2.md",
+   "title": "Introducing MTEB v2 (blog, 2025-09-22)",
+   "year": "2025",
+   "kind": "benchmark",
+   "strength": "strong",
+   "claim": "MTEB v2 refactor: consistent interface, multimodal and non-embedding retrieval systems; benchmarks are versioned (v2, v2.1...).",
+   "note": ""
+  },
+  {
+   "id": "W03",
+   "url": "https://arxiv.org/abs/2502.13595",
+   "title": "MMTEB: Massive Multilingual Text Embedding Benchmark (2025-02)",
+   "year": "2025",
+   "kind": "paper",
+   "strength": "strong",
+   "claim": "500+ tasks, 250+ languages, code and long-document retrieval included.",
+   "note": ""
+  },
+  {
+   "id": "W04",
+   "url": "https://arxiv.org/abs/2407.02883",
+   "title": "CoIR: A Comprehensive Benchmark for Code Information Retrieval (ACL 2025)",
+   "year": "2025",
+   "kind": "paper",
+   "strength": "strong",
+   "claim": "CoIR = 10 code-retrieval datasets; folded into MTEB as MTEB(Code, v1).",
+   "note": "also github.com/coir-team/coir"
+  },
+  {
+   "id": "W05",
+   "url": "https://arxiv.org/abs/2506.05176",
+   "title": "Qwen3 Embedding: Advancing Text Embedding and Reranking Through Foundation Models (2025-06-05)",
+   "year": "2025",
+   "kind": "paper",
+   "strength": "strong",
+   "claim": "Qwen3-Embedding 0.6B/4B/8B + Qwen3-Reranker 0.6B/4B/8B; MRL dims, instruction-aware, 32k ctx, 100+ languages. 8B was #1 MTEB multilingual (70.58) at release.",
+   "note": ""
+  },
+  {
+   "id": "W06",
+   "url": "https://huggingface.co/Qwen/Qwen3-Embedding-0.6B",
+   "title": "Qwen3-Embedding-0.6B model card",
+   "year": "2025",
+   "kind": "model_card",
+   "strength": "strong",
+   "claim": "0.6B, 1024 dims (MRL 32-1024), 32k ctx, apache-2.0; query format 'Instruct: {task}\\nQuery:{text}', documents bare; MMTEB table: 0.6B 64.33, 4B 69.45, 8B 70.58.",
+   "note": "card table also lists bge-m3 59.56, multilingual-e5-large-instruct 63.22, gte-Qwen2-7B 62.51, text-embedding-3-large 58.93"
+  },
+  {
+   "id": "W07",
+   "url": "https://huggingface.co/Qwen/Qwen3-Embedding-0.6B-GGUF",
+   "title": "Qwen3-Embedding-0.6B-GGUF (official)",
+   "year": "2025",
+   "kind": "model_card",
+   "strength": "strong",
+   "claim": "Official q8_0/f16 GGUF; llama-server --embedding --pooling last; 1.12 GB q8 (aaatmy ONNX q8 equivalent).",
+   "note": ""
+  },
+  {
+   "id": "W08",
+   "url": "https://huggingface.co/Qwen/Qwen3-Reranker-0.6B",
+   "title": "Qwen3-Reranker-0.6B model card",
+   "year": "2025",
+   "kind": "model_card",
+   "strength": "strong",
+   "claim": "0.6B/4B/8B rerankers, 32k ctx, apache-2.0, instruction-aware, <Instruct>/<Query>/<Document> chat template, yes/no logit scoring.",
+   "note": ""
+  },
+  {
+   "id": "W09",
+   "url": "https://arxiv.org/abs/2509.20354",
+   "title": "EmbeddingGemma: Powerful and Lightweight Text Representations (2025-09-24)",
+   "year": "2025",
+   "kind": "paper",
+   "strength": "strong",
+   "claim": "300M model, Gemma 3 (T5Gemma init), geometric distillation; SOTA under 500M at release.",
+   "note": ""
+  },
+  {
+   "id": "W10",
+   "url": "https://huggingface.co/onnx-community/embeddinggemma-300m-ONNX",
+   "title": "onnx-community/embeddinggemma-300m-ONNX model card",
+   "year": "2025",
+   "kind": "model_card",
+   "strength": "strong",
+   "claim": "300M, 768 dims (MRL 512/256/128), 2048 ctx, gemma licence, task prompts; MTEB Eng v2 68.36, Multilingual v2 61.15, Code v1 68.76; Q8_0 quant 60.93 multilingual. No fp16 activations.",
+   "note": ""
+  },
+  {
+   "id": "W11",
+   "url": "https://huggingface.co/digital-creature/embeddinggemma-300m-onnx-int8",
+   "title": "EmbeddingGemma 300M ONNX dynamic int8 (measured Apple M-series, 2026-10-07)",
+   "year": "2026",
+   "kind": "measurement",
+   "strength": "strong",
+   "claim": "14-token query 9.6 ms (4 threads) / 14.6 ms (1 thread); 171-token doc 81 ms; peak RSS 330-370 MB; cos 0.98-0.99 vs fp32; weight-only model_quantized.onnx is slower than fp32 on CPU.",
+   "note": ""
+  },
+  {
+   "id": "W12",
+   "url": "https://huggingface.co/microsoft/harrier-oss-v1-270m",
+   "title": "microsoft/harrier-oss-v1-270m model card",
+   "year": "2026",
+   "kind": "model_card",
+   "strength": "strong",
+   "claim": "MIT; 270M/640d, 0.6B/1024d, 27B/5376d; 32k ctx; decoder-only last-token pooling; MMTEB v2 66.5 / 69.0 / 74.3; instruction on query, documents bare.",
+   "note": ""
+  },
+  {
+   "id": "W13",
+   "url": "https://awesomeagents.ai/news/microsoft-harrier-oss-v1-multilingual-embeddings/",
+   "title": "Microsoft open-sources Harrier (2026-03-30)",
+   "year": "2026",
+   "kind": "news",
+   "strength": "moderate",
+   "claim": "Harrier-OSS-v1 released 2026-03-30, MIT, 94 languages, top MMTEB v2 claim (27B 74.3).",
+   "note": ""
+  },
+  {
+   "id": "W14",
+   "url": "https://huggingface.co/jinaai/jina-embeddings-v5-text-nano",
+   "title": "jina-embeddings-v5-text-nano model card (2026-02-18)",
+   "year": "2026",
+   "kind": "model_card",
+   "strength": "strong",
+   "claim": "239M params, 768 dims (MRL 32-768), 8k ctx (small 32k), cc-by-nc-4.0; MMTEB 65.5, MTEB Eng v2 71.0; 4 task LoRA adapters.",
+   "note": ""
+  },
+  {
+   "id": "W15",
+   "url": "https://arxiv.org/abs/2602.15547",
+   "title": "jina-embeddings-v5-text: Task-Targeted Embedding Distillation (2026)",
+   "year": "2026",
+   "kind": "paper",
+   "strength": "strong",
+   "claim": "Distillation + task-specific contrastive loss for sub-1B models; long text up to 32k; robust under binary quantisation.",
+   "note": ""
+  },
+  {
+   "id": "W16",
+   "url": "https://huggingface.co/jinaai/jina-embeddings-v3",
+   "title": "jina-embeddings-v3 model card (2024-09)",
+   "year": "2024",
+   "kind": "model_card",
+   "strength": "strong",
+   "claim": "572M params, 1024 dims (MRL 32-1024), 8192 ctx, task LoRA, cc-by-nc-4.0.",
+   "note": ""
+  },
+  {
+   "id": "W17",
+   "url": "https://huggingface.co/jinaai/jina-embeddings-v4",
+   "title": "jina-embeddings-v4 model card (2025-07)",
+   "year": "2025",
+   "kind": "model_card",
+   "strength": "strong",
+   "claim": "3.8B multimodal, 2048 dims (MRL 128-2048), 32k ctx, Qwen Research licence (non-commercial).",
+   "note": ""
+  },
+  {
+   "id": "W18",
+   "url": "https://huggingface.co/jinaai/jina-reranker-v3",
+   "title": "jina-reranker-v3 model card (2025-10)",
+   "year": "2025",
+   "kind": "model_card",
+   "strength": "strong",
+   "claim": "0.6B listwise reranker, cc-by-nc-4.0; BEIR 61.94, MIRACL 66.83, CoIR 70.64; GGUF and MLX builds exist; bge-reranker-v2-m3 in same table: BEIR 56.51, MIRACL 69.32, CoIR 36.28.",
+   "note": ""
+  },
+  {
+   "id": "W19",
+   "url": "https://huggingface.co/BAAI/bge-m3",
+   "title": "BAAI/bge-m3 model card (2024-02)",
+   "year": "2024",
+   "kind": "model_card",
+   "strength": "strong",
+   "claim": "568M XLM-R, 1024 dims, 8192 ctx, 100+ languages, dense+sparse+colbert; MIT; no query instruction needed.",
+   "note": ""
+  },
+  {
+   "id": "W20",
+   "url": "https://huggingface.co/BAAI/bge-small-en-v1.5",
+   "title": "BAAI/bge-small-en-v1.5 card + BGE docs",
+   "year": "2023",
+   "kind": "model_card",
+   "strength": "strong",
+   "claim": "33.4M params, 384 dims, 512 ctx, MIT; MTEB avg (v1, 56 tasks) 62.17, retrieval 51.68; bge-base-en-v1.5 109M, 768d, avg 63.55.",
+   "note": "bge-model.com/bge/bge_v1_v1.5.html"
+  },
+  {
+   "id": "W21",
+   "url": "https://huggingface.co/BAAI/bge-reranker-v2-m3",
+   "title": "BAAI/bge-reranker-v2-m3 model card",
+   "year": "2024",
+   "kind": "model_card",
+   "strength": "strong",
+   "claim": "568M XLM-R cross-encoder, multilingual, apache-2.0, layerwise cutoff; our P3 measured int8 933 ms/10 candidates at 1.70 GB.",
+   "note": ""
+  },
+  {
+   "id": "W22",
+   "url": "https://huggingface.co/mixedbread-ai/mxbai-embed-large-v1",
+   "title": "mixedbread-ai/mxbai-embed-large-v1 card (2024-03)",
+   "year": "2024",
+   "kind": "model_card",
+   "strength": "strong",
+   "claim": "335M, 1024 dims, 512 ctx, apache-2.0; MTEB avg 64.68 (AnglE); needs 'Represent this sentence for searching relevant passages: ' query prefix.",
+   "note": ""
+  },
+  {
+   "id": "W23",
+   "url": "https://huggingface.co/mixedbread-ai/mxbai-rerank-large-v2",
+   "title": "mxbai-rerank-large-v2 / ProRank-1.5B card (2025-03)",
+   "year": "2025",
+   "kind": "model_card",
+   "strength": "strong",
+   "claim": "1.5B, apache-2.0, 100+ languages, long context; jina table: BEIR 61.44, CoIR 70.87.",
+   "note": ""
+  },
+  {
+   "id": "W24",
+   "url": "https://huggingface.co/nomic-ai/nomic-embed-text-v1.5",
+   "title": "nomic-embed-text-v1.5 card",
+   "year": "2024",
+   "kind": "model_card",
+   "strength": "strong",
+   "claim": "137M, 768 dims (MRL 64-768), 8192 ctx via rotary, apache-2.0; requires search_query:/search_document: prefixes.",
+   "note": ""
+  },
+  {
+   "id": "W25",
+   "url": "https://huggingface.co/nomic-ai/nomic-embed-text-v2-moe",
+   "title": "nomic-embed-text-v2-moe card (2025-02)",
+   "year": "2025",
+   "kind": "model_card",
+   "strength": "strong",
+   "claim": "475M total / 305M active MoE, 768 dims (MRL to 256), 512 tokens, apache-2.0; task prefixes required.",
+   "note": ""
+  },
+  {
+   "id": "W26",
+   "url": "https://huggingface.co/Snowflake/snowflake-arctic-embed-l-v2.0",
+   "title": "snowflake-arctic-embed-l-v2.0 card (2024-11)",
+   "year": "2024",
+   "kind": "model_card",
+   "strength": "strong",
+   "claim": "568M (303M non-embedding), 1024 dims, 8192 ctx via RoPE, apache-2.0, 100+ languages; MTEB retrieval v2 avg 55.6.",
+   "note": ""
+  },
+  {
+   "id": "W27",
+   "url": "https://huggingface.co/ibm-granite/granite-embedding-english-r2",
+   "title": "granite-embedding-english-r2 card (2025-08)",
+   "year": "2025",
+   "kind": "model_card",
+   "strength": "strong",
+   "claim": "149M, 768 dims, 8192 ctx, apache-2.0; table: MTEB-v2 (41) 62.8, CoIR 55.3, BEIR 53.1; bge-base-en-v1.5 in same table MTEB-v2 retrieval 54.8.",
+   "note": ""
+  },
+  {
+   "id": "W28",
+   "url": "https://huggingface.co/ibm-granite/granite-embedding-97m-multilingual-r2",
+   "title": "granite-embedding-97m-multilingual-r2 card (2026-04-20)",
+   "year": "2026",
+   "kind": "model_card",
+   "strength": "strong",
+   "claim": "97M ModernBERT (12 layers), 384 dims, 32,768 ctx, apache-2.0, ONNX + OpenVINO + GGUF/llama.cpp; MMTEB retrieval 59.6, Eng v2 retrieval 50.1, Code v1 60.5, LongEmbed 65.5 (311m-r2: 64.0/52.6/63.9/71.7).",
+   "note": ""
+  },
+  {
+   "id": "W29",
+   "url": "https://huggingface.co/Alibaba-NLP/gte-Qwen2-7B-instruct",
+   "title": "gte-Qwen2-7B-instruct card",
+   "year": "2024",
+   "kind": "model_card",
+   "strength": "strong",
+   "claim": "7.6B, 3584 dims, 32k ctx, apache-2.0, instruction on query.",
+   "note": ""
+  },
+  {
+   "id": "W30",
+   "url": "https://huggingface.co/intfloat/e5-mistral-7b-instruct",
+   "title": "e5-mistral-7b-instruct card + paper arXiv 2401.00368",
+   "year": "2024",
+   "kind": "model_card",
+   "strength": "strong",
+   "claim": "7.1B, 4096 dims, 4096-token limit, MIT, query instruction required.",
+   "note": ""
+  },
+  {
+   "id": "W31",
+   "url": "https://arxiv.org/abs/2404.05961",
+   "title": "LLM2Vec (2024-04)",
+   "year": "2024",
+   "kind": "paper",
+   "strength": "strong",
+   "claim": "Bidirectional attention + MNTP + unsupervised contrastive turns decoder LLMs into encoders; superseded in practice by purpose-trained Qwen3/Harrier families.",
+   "note": ""
+  },
+  {
+   "id": "W32",
+   "url": "https://openai.com/index/new-embedding-models-and-api-updates/",
+   "title": "OpenAI text-embedding-3-large (2024-01); price $0.13/M tokens (2026 quotes)",
+   "year": "2024",
+   "kind": "vendor",
+   "strength": "strong",
+   "claim": "3072 dims (MRL), 8191-token input; Qwen3 table: MMTEB 58.93 (below Qwen3-0.6B 64.33).",
+   "note": "price from embeddingcost.com/openai 2026-12"
+  },
+  {
+   "id": "W33",
+   "url": "https://developers.googleblog.com/gemini-embedding-available-gemini-api/",
+   "title": "Gemini Embedding GA (2025-07); Gemini Embedding 2 (2026-10)",
+   "year": "2025",
+   "kind": "vendor",
+   "strength": "strong",
+   "claim": "gemini-embedding-001: 3072 dims (MRL 128-3072), 2048 tokens, $0.15/M; Qwen3 table MMTEB 68.37 (best API model at 2025-06); gemini-embedding-2: 8192 tokens, $0.20/M, multimodal.",
+   "note": ""
+  },
+  {
+   "id": "W34",
+   "url": "https://blog.voyageai.com/2026/01/15/voyage-4/",
+   "title": "Voyage 4 family (2026-01-15)",
+   "year": "2026",
+   "kind": "vendor",
+   "strength": "strong",
+   "claim": "voyage-4-large / voyage-4 / voyage-4-lite / open-weight voyage-4-nano; shared embedding space, 32k ctx, MRL 256-2048; voyage-4-large $0.12/M, lite $0.02/M.",
+   "note": ""
+  },
+  {
+   "id": "W35",
+   "url": "https://cohere.com/blog/embed-5",
+   "title": "Cohere Embed 5 (2026-09-30); Embed v4 (2025-04)",
+   "year": "2026",
+   "kind": "vendor",
+   "strength": "strong",
+   "claim": "Embed 5 Pro $0.12/M, Fast $0.08/M; 128k ctx, 100+ languages, MRL 256-2048 (default 2048); Embed v4: 1536 dims, 128k ctx.",
+   "note": "docs.cohere.com/docs/cohere-embed"
+  },
+  {
+   "id": "W36",
+   "url": "https://huggingface.co/blog/rteb",
+   "title": "Introducing RTEB: Retrieval Embedding Benchmark (2025-10)",
+   "year": "2025",
+   "kind": "benchmark",
+   "strength": "strong",
+   "claim": "Retrieval-only benchmark of held-out private datasets to resist contamination; complements MTEB.",
+   "note": ""
+  },
+  {
+   "id": "W37",
+   "url": "https://www.maximem.ai/blog/best-embedding-models-2026",
+   "title": "Qwen3-Embedding-8B #1 on RTEB (2026-11-23)",
+   "year": "2026",
+   "kind": "secondary",
+   "strength": "moderate",
+   "claim": "As of 2026-11: Qwen3-Embedding-8B 1st on RTEB, 5th MTEB Eng v2, 4th MTEB Multilingual v2.",
+   "note": "secondary summary; ranking claim corroborated by getaight 2026-11"
+  },
+  {
+   "id": "W38",
+   "url": "https://arxiv.org/abs/2610.10508",
+   "title": "Your Prompt Should Do More: Effects of Retrieval Instructions in Embedding Models (2026-10)",
+   "year": "2026",
+   "kind": "paper",
+   "strength": "strong",
+   "claim": "Query-side instructions are followed unreliably when query-side distractors exist; instruction effect is real but not free.",
+   "note": ""
+  },
+  {
+   "id": "W39",
+   "url": "https://huggingface.co/aaatmy/Qwen3-Embedding-0.6B-ONNX",
+   "title": "Qwen3-Embedding-0.6B ONNX (q8/int8-compute) + ironblock PR 72",
+   "year": "2025",
+   "kind": "measurement",
+   "strength": "strong",
+   "claim": "q8 block-32 weight-only 1.12 GB within 1.1 points of fp32; naive dynamic int8 all-MatMul degrades badly (cos 0.77). ironblock: Qwen3-Embedding int8 grades D on accuracy, onnx-cpu Qwen3 fp32 +1.7 GB.",
+   "note": "github.com/ironblock/sidekick/pull/72"
+  },
+  {
+   "id": "W40",
+   "url": "https://github.com/ironblock/sidekick/pull/115",
+   "title": "Qwen3-Embedding-0.6B ONNX at 4,096 tokens (measured)",
+   "year": "2026",
+   "kind": "measurement",
+   "strength": "strong",
+   "claim": "0.87-0.96 s per input at 512 tokens; 6.8-7.1 s at 2,400; 15-17 s at 4,096 (8 threads, machine not idle).",
+   "note": ""
+  },
+  {
+   "id": "W41",
+   "url": "https://huggingface.co/blog/embedding-quantization",
+   "title": "Binary and scalar embedding quantization (HF blog, 2024-03)",
+   "year": "2024",
+   "kind": "benchmark",
+   "strength": "strong",
+   "claim": "int8/binary storage quantisation is orthogonal to MRL; MRL truncation ~2% loss at 4x smaller; binary ~10% loss at 32x.",
+   "note": ""
+  },
+  {
+   "id": "W42",
+   "url": "https://arxiv.org/abs/2611.06859",
+   "title": "Balancing hierarchical representation and quantization (2026-11)",
+   "year": "2026",
+   "kind": "paper",
+   "strength": "moderate",
+   "claim": "Retrieval degrades fastest as Matryoshka dims are cut (0.06 at 8d); int8 preserves ranking; binary needs rescoring.",
+   "note": ""
+  },
+  {
+   "id": "W43",
+   "url": "https://arxiv.org/abs/2506.21182",
+   "title": "Maintaining MTEB: towards long-term usability and reproducibility (2025-06); Reimers critique (2024-12)",
+   "year": "2025",
+   "kind": "paper",
+   "strength": "moderate",
+   "claim": "MTEB scores are saturated by training-set overlap; rankings shift on in-domain data \u2014 evaluate on our own queries.",
+   "note": "x.com/Nils_Reimers/status/1870812625505849849"
+  },
+  {
+   "id": "W44",
+   "url": "https://huggingface.co/Voodisss/Qwen3-Reranker-0.6B-GGUF-llama_cpp",
+   "title": "Qwen3-Reranker-0.6B GGUF for llama.cpp (2026-03)",
+   "year": "2026",
+   "kind": "measurement",
+   "strength": "strong",
+   "claim": "Community GGUFs missing cls.output.weight give ~0 scores; official convert_hf_to_gguf.py works. Quant trade-off on AskUbuntuDup: Q4_K_M 0.37 GB -0.3% nDCG@10, Q2_K -28.7%.",
+   "note": "llama.cpp issue 16407"
+  },
+  {
+   "id": "W45",
+   "url": "https://www.benchmarkalmanac.com/benchmarks/mteb/",
+   "title": "MTEB leaderboard and scores (December 2026)",
+   "year": "2026",
+   "kind": "secondary",
+   "strength": "moderate",
+   "claim": "bge-small-en-v1.5 61.8 on the MTEB board it tracks (Dec 2026); ranking snapshot only.",
+   "note": ""
+  },
+  {
+   "id": "W46",
+   "url": "https://www.codesota.com/benchmark/mteb",
+   "title": "CodeSOTA MTEB evidence snapshot (2026-10-07)",
+   "year": "2026",
+   "kind": "secondary",
+   "strength": "moderate",
+   "claim": "Qwen3-Embedding-0.6B Mean(Task) 64.34, Retrieval 64.65 (MTEB Multilingual v2).",
+   "note": ""
+  },
+  {
+   "id": "W47",
+   "url": "https://www.mixedbread.com/blog/mxbai-rerank-v2",
+   "title": "Baked-in Brilliance: mxbai-rerank-v2 (2025-03-13)",
+   "year": "2025",
+   "kind": "vendor",
+   "strength": "moderate",
+   "claim": "ProRank RL prompt-warmup for small rerankers; 1.5B large model, 100+ languages.",
+   "note": ""
+  },
+  {
+   "id": "W48",
+   "url": "https://www.elastic.co/search-labs/blog/jina-embeddings-v5-text",
+   "title": "Elasticsearch Labs: jina-embeddings-v5-text (2026-02-23)",
+   "year": "2026",
+   "kind": "vendor",
+   "strength": "moderate",
+   "claim": "nano best under 500M on MMTEB at release; 8k/32k context.",
+   "note": ""
+  },
+  {
+   "id": "W49",
+   "url": "https://getaight.ai/blog/best-embedding-models/",
+   "title": "Best embedding models (Nov 2026): MTEB scores and prices",
+   "year": "2026",
+   "kind": "secondary",
+   "strength": "moderate",
+   "claim": "harrier-oss-v1-27b 74.27 top MMTEB v2; Qwen3-Embedding-8B best zero-shot; gemini-embedding-001 highest-ranked API; Nemotron-3-Embed-8B 2nd on RTEB.",
+   "note": ""
+  },
+  {
+   "id": "W50",
+   "url": "https://www.maximem.ai/blog/local-embedding-models",
+   "title": "Local embedding models in 2026 (2026-12-14)",
+   "year": "2026",
+   "kind": "secondary",
+   "strength": "moderate",
+   "claim": "Atomic Chat BEIR SciFact (5,183 docs, 300 queries) nDCG@10: Qwen3-Embedding-8B 0.7953, EmbeddingGemma-300M 0.7861, nomic-v1.5 0.7156, Qwen3-Embedding-0.6B 0.7011, BGE-M3 0.6510, BM25 0.6402; embedding throughput ordering is not parameter ordering (EmbeddingGemma-300M slower to index than BGE-M3 in their run).",
+   "note": "secondary \u2014 single third-party run"
+  },
+  {
+   "id": "W51",
+   "url": "https://lilting.ch/en/articles/qwen3-embedding-qdrant-cpu-benchmark",
+   "title": "Qwen3-Embedding + Qdrant on CPU (2026-09-08)",
+   "year": "2026",
+   "kind": "measurement",
+   "strength": "moderate",
+   "claim": "Qwen3-Embedding-0.6B via sentence-transformers on a CPU: ~1.1 s/item regardless of MRL truncation; RSS 1.5-1.7 GB; MRL only truncates the output vector.",
+   "note": ""
+  },
+  {
+   "id": "W52",
+   "url": "https://huggingface.co/onnx-community/harrier-oss-v1-270m-ONNX",
+   "title": "ONNX/GGUF availability per candidate (HF search, 2026-12-25)",
+   "year": "2026",
+   "kind": "model_card",
+   "strength": "strong",
+   "claim": "onnx-community builds exist for harrier-oss-v1-270m, granite-embedding-97m-multilingual-r2 (79k downloads), bge-m3, bge-reranker-v2-m3, embeddinggemma-300m; official Qwen3-Embedding GGUF; nomic v2-moe GGUF; granite-english-r2 ONNX.",
+   "note": ""
+  },
+  {
+   "id": "W53",
+   "url": "https://www.llmreference.com/benchmark/mteb-eng-v2",
+   "title": "MTEB(eng, v2) reference: Mean(Task) over 41 tasks",
+   "year": "2026",
+   "kind": "secondary",
+   "strength": "moderate",
+   "claim": "MTEB(eng, v2) aggregates 41 tasks; observed 2026-10-17.",
+   "note": ""
+  },
+  {
+   "id": "W54",
+   "url": "https://www.papr.ai/blog/introducing-papr-embed-schema-native",
+   "title": "papr-embed code-1 (2026-10-28): CoIR 80.13, MTEB Code 81.13",
+   "year": "2026",
+   "kind": "vendor",
+   "strength": "moderate",
+   "claim": "Newest code-retrieval leaders are code-specialised 4B/0.6B Apache-2.0 models \u2014 indicates code retrieval is now a separate specialty from shell-usage retrieval.",
+   "note": ""
+  },
+  {
+   "id": "W55",
+   "url": "https://arxiv.org/abs/2601.04720",
+   "title": "Qwen3-VL-Embedding and Qwen3-VL-Reranker (2026-01)",
+   "year": "2026",
+   "kind": "paper",
+   "strength": "moderate",
+   "claim": "Multimodal family (2B/8B) that also does text (67.9 MTEB multilingual); relevant only if docs images are indexed later.",
+   "note": ""
+  },
+  {
+   "id": "W56",
+   "url": "https://huggingface.co/NovaSearch/stella_en_1.5B_v5",
+   "title": "stella_en_1.5B_v5 model card (2024-07)",
+   "year": "2024",
+   "kind": "model_card",
+   "strength": "strong",
+   "claim": "1.5B, 10240 dims, 512-token cap, MIT; English.",
+   "note": ""
+  },
+  {
+   "id": "W57",
+   "url": "https://huggingface.co/google/embeddinggemma-2",
+   "title": "google/embeddinggemma-2 model card (2026-09-14)",
+   "year": "2026",
+   "kind": "model_card",
+   "strength": "strong",
+   "claim": "740M total (270M text backbone + 170M vision + 300M audio), 768 dims (MRL 128-768), 8192 ctx, Apache-2.0; MTEB multilingual v2 61.36 (text) vs 300m 61.15; MIEB gains multimodality; MTEB Code v1 78.68.",
+   "note": ""
+  }
+ ],
+ "yield": {
+  "queries": 48,
+  "sources": 57,
+  "primary_model_cards_read": 38,
+  "papers_read": 12,
+  "benchmark_sites": 4
+ },
+ "notes": [
+  "2026 field: Harrier-OSS-v1 (MIT, 2026-03), jina-embeddings-v5-text (cc-by-nc, 2026-02), EmbeddingGemma-2 (apache, 2026-09), granite multilingual r2 (apache, 2026-04), Cohere Embed 5 (2026-09), Voyage 4 (2026-01), Gemini Embedding 2 (2026-10).",
+  "Scores are self-reported on model cards unless the row says otherwise; MTEB v1 and v2 boards are not comparable \u2014 never mix columns across benchmarks."
+ ]
+}

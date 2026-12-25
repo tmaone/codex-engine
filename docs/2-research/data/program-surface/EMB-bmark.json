@@ -1,0 +1,342 @@
+{
+ "schema": "EMB-bmark-v1",
+ "round": "2-R47",
+ "generated": "2026-12-25",
+ "purpose": "the part-2 measurement: which embedder (and reranker) is best for retrieval over cards, docs, ops, config/env \u2014 per runtime tier \u2014 with enough precision to pick one LIGHT model and one STANDARD model, and to decide whether an index-time ULTRA pass pays.",
+ "corpus": {
+  "units_nominal": 200000,
+  "unit_counts_ref": "EMB-candidates.json unit_counts",
+  "text_inputs": {
+   "card": {
+    "fields": [
+     "program.name",
+     "synopsis.value.text",
+     "description.value.text (first 400 chars, or 2 chunks of <=256 tokens)",
+     "usage"
+    ],
+    "variants": "see unit_variants"
+   },
+   "option": {
+    "fields": [
+     "label",
+     "forms[].form",
+     "description"
+    ],
+    "n": 106501
+   },
+   "doc": {
+    "fields": [
+     "title_line",
+     "summary (median 36 words, capped ~40 in manifest)",
+     "description (full)",
+     "section",
+     "level"
+    ],
+    "n": 46548
+   },
+   "operation": {
+    "fields": [
+     "name(label)",
+     "program",
+     "description/label words"
+    ],
+    "n": 17148
+   },
+   "config": {
+    "fields": [
+     "path",
+     "kind",
+     "role",
+     "description",
+     "program"
+    ],
+    "n": 2018
+   },
+   "envvar": {
+    "fields": [
+     "name",
+     "kind",
+     "description",
+     "program"
+    ],
+    "n": 3019
+   },
+   "knob": {
+    "fields": [
+     "knob",
+     "kind",
+     "doc.name_desc",
+     "documented"
+    ],
+    "n": 82
+   },
+   "claim": {
+    "fields": [
+     "subject",
+     "claim text",
+     "source tier"
+    ],
+    "n": 0,
+    "note": "protocol 28 corpus not built; leave slot"
+   }
+  }
+ },
+ "unit_variants": {
+  "C0_name_synopsis": "'{name} \u2014 {synopsis first sentence}'",
+  "C1_name_synopsis_desc240": "C0 + ' ' + description[:240]",
+  "C2_chunks2x256": "C0 as chunk 0; description chunks of <=256 tokens (2 chunks) as chunk 1,2 \u2014 program unit = max over chunks (incumbent 2-R34 behaviour)",
+  "C3_synopsis_only": "synopsis only, no name (tests whether the name token carries retrieval)",
+  "O0_label": "'{label}'",
+  "O1_label_forms": "'{label} ({forms})'",
+  "O2_label_forms_desc": "O1 + ': ' + description",
+  "O3_desc_only": "description only (simulates a user describing the effect)",
+  "D0_title": "title_line",
+  "D1_summary": "summary",
+  "D2_title_summary": "title_line + ' \u2014 ' + summary",
+  "D3_summary_desc450": "title_line + summary + description[:450]",
+  "D4_desc_only": "description only",
+  "E0_env_desc": "'{name}: {description}'",
+  "E1_env_name_only": "name (reverse lookup test)",
+  "K0_knob": "'{knob} ({kind}): {doc.name_desc}'",
+  "P0_prefix_host": "host family short name + ': ' + unit text (tests whether host-conditioning helps or leaks)",
+  "H0_prefix_instruction": "model's required query prefix/instruction (E5 'query: ', Qwen3 'Instruct: {task}\\nQuery:', EmbeddingGemma 'task: search result | query: ', bge 'Represent this sentence for searching relevant passages: ') \u2014 Q-side only; document side per model card"
+ },
+ "query_sets": [
+  {
+   "id": "J1",
+   "name": "program selection (intent -> program)",
+   "unit_families": [
+    "program"
+   ],
+   "gold": "program name (all 9 families collapse to one class; per-family answers also recorded)",
+   "sources": [
+    {
+     "file": "docs/2-research/data/program-surface/RUNTIME-set.jsonl",
+     "n": 71,
+     "gold_field": "gold.program",
+     "note": "54 answerable + 13 unavailable/4 refuse in the 2-R35 grammar run; for retrieval use all 71 with gold.program where status=ok; answerable subset scored separately"
+    },
+    {
+     "file": "docs/2-research/data/program-surface/LINGUAL-cases.json",
+     "n": 44,
+     "gold_field": "expected.program",
+     "note": "21 known + 23 diverse; test-only, authored"
+    },
+    {
+     "id": "G1",
+     "n": 200,
+     "generator": "synopsis->program, name-stripped (spec below)"
+    },
+    {
+     "id": "G1h",
+     "n": 40,
+     "generator": "hand-authored 'vocabulary gap' intents whose gold programme is not lexically suggested (e.g. 'count the number of lines in a file' -> wc, 'print the last few lines' -> tail, 'which process is listening on port 8080' -> lsof); drawn from the failure cases in 2-R34 S1-S6 and 2-R35"
+    }
+   ],
+   "n_total": 355,
+   "scored": "recall@1/5/10 + MRR + nDCG@10 over program-level aggregation (max over the program's units)"
+  },
+  {
+   "id": "J2",
+   "name": "label/option (text -> family, program, label)",
+   "unit_families": [
+    "option"
+   ],
+   "gold": "(program, label); family recorded, any family accepted; label must match the label map value",
+   "sources": [
+    {
+     "id": "G2a",
+     "n": 120,
+     "generator": "option description -> option (description clause, form/label/name stripped)"
+    },
+    {
+     "id": "G2b",
+     "n": 80,
+     "generator": "label words -> option (label expanded by 6 fixed patterns, e.g. 'general-numeric-sort' -> 'sort numerically as general numbers')"
+    },
+    {
+     "id": "G2c",
+     "n": 50,
+     "generator": "form -> label ('--ignore-leading-blanks' -> ignore-leading-blanks; tests form-token leakage and label map)"
+    },
+    {
+     "id": "R39",
+     "n": 24,
+     "generator": "the 2-R39 24-query graph battery (12 exact + 12 semantic) as a smoke set, scored but not in the headline"
+    }
+   ],
+   "n_total": 274,
+   "scored": "recall@1/5/10 of the gold option id; label-level hit rate"
+  },
+  {
+   "id": "J3",
+   "name": "docs (question -> man/doc page)",
+   "unit_families": [
+    "doc"
+   ],
+   "gold": "doc_id (family/section/name); name-level and page-level both recorded",
+   "sources": [
+    {
+     "id": "G3a",
+     "n": 200,
+     "generator": "title_line -> doc (name stripped, stratified: development 50% / system 25% / program 25%, all 9 families)"
+    },
+    {
+     "id": "G3b",
+     "n": 120,
+     "generator": "summary first sentence -> doc (name stripped; only docs whose summary does not start with the name)"
+    },
+    {
+     "id": "G3c",
+     "n": 60,
+     "generator": "hand-authored system/development questions from LINGUAL-system 82 knobs and the 51 key Linux pages (e.g. 'where do daemon plists live' -> launchd.plist(5), 'how are unit dependencies ordered' -> systemd.unit(5))"
+    },
+    {
+     "id": "LINGUAL-system",
+     "n": 82,
+     "generator": "knob -> page (only the 74 documented knobs; gold = page from LINGUAL-system.json)"
+    }
+   ],
+   "n_total": 462,
+   "scored": "recall@1/5/10 at page level; cross-family collapse reported separately (same page in 9 families)"
+  },
+  {
+   "id": "J4",
+   "name": "config/env (query -> path or variable)",
+   "unit_families": [
+    "config",
+    "envvar"
+   ],
+   "gold": "config path or env var name (distinct: 764 / 560)",
+   "sources": [
+    {
+     "id": "G4a",
+     "n": 150,
+     "generator": "config record description -> path (from the 2,018 records; dedupe gold to distinct path, require description not containing the path)"
+    },
+    {
+     "id": "G4b",
+     "n": 150,
+     "generator": "env record description -> variable (from 3,019 records; dedupe to 560 names; description must not contain the name)"
+    },
+    {
+     "id": "G4c",
+     "n": 40,
+     "generator": "'which program reads X' reverse questions (e.g. SSH_AUTH_SOCK -> ssh/ssh-add/ssh-agent), gold = program set"
+    }
+   ],
+   "n_total": 340,
+   "scored": "recall@1/5/10 (name-level), plus program-set recall@3 for G4c"
+  },
+  {
+   "id": "J5",
+   "name": "host split / code switch (same intent, 9 families)",
+   "unit_families": [
+    "option",
+    "program"
+   ],
+   "gold": "per-host answer: (program, label, form) or 'unavailable' (behaviour_unavailable_on_host)",
+   "sources": [
+    {
+     "id": "G5a",
+     "n": 100,
+     "generator": "from the operation overlay: operations resolved on >=2 hosts with cross-class form differences (label shared, long form spelling differs, or short-only placeholder on busybox/macOS); query = label words + host ('how do I sort numerically on alpine'); gold = the host's form or unavailable"
+    },
+    {
+     "id": "G5b",
+     "n": 40,
+     "generator": "operations that resolve on some hosts and error on others (tar zstd on alpine; grep perl-regexp on macOS/alpine); gold = form or error"
+    }
+   ],
+   "n_total": 140,
+   "scored": "per-host exact accuracy; all-host agreement rate; unavailable-detection (recall of the error cases); no cross-host leakage (answer must not be another host's form)"
+  },
+  {
+   "id": "J6",
+   "name": "multilingual (optional)",
+   "unit_families": [
+    "doc"
+   ],
+   "gold": "doc_id in the locale (or the English page if cross-lingual)",
+   "sources": [
+    {
+     "id": "G6a",
+     "n": 60,
+     "generator": "after parsing the 5,884 translated pages (169 locale dirs, not yet parsed): 5 languages (fr, de, es, ja, pt) x title_line/summary from the translated page as query, gold = that doc; and 30 English queries -> translated page (cross-lingual)"
+    }
+   ],
+   "n_total": 90,
+   "status": "blocked on parsing translated pages; run only if the model shortlist keeps a multilingual candidate (granite-97m-r2, bge-m3, Qwen3-0.6B are multilingual)"
+  }
+ ],
+ "generators": {
+  "G1": "For each card in data/cards (9,503): s = synopsis.value.text. Drop sentence fragments that contain the program name, any alias (program.aliases), or any option form (--x, -x). Keep 6-30 words else resample. Reject any query whose lowercase tokens intersect {name, aliases}. Sample 200 stratified by family (9) x synopsis length (<=12 / >12 words). Gold = program name; acceptable = program + aliases. Optional hard variant G1x: replace the synopsis with a random option label's words ('what flag ignores leading blanks') and set gold to (program, label) \u2014 overlaps J2.",
+  "G2a": "For each option with a non-empty description longer than 6 words and a description that does not contain the label or a form: query = first clause of description (<=14 words). Reject if label/form tokens appear. Sample 120 across families, preferring options whose label is not a substring of the description.",
+  "G2b": "label -> words: apply six deterministic rewriters to kebab labels (e.g. 'general-numeric-sort' -> 'general numeric sort'; prepend 'option to '). Query must not contain the program name.",
+  "G3a": "doc.title_line is 'name - description' (or roff tail noise like 'nr *groff_addftinfo_1_man_C'): split on ' - ', take the tail, strip the name token and section suffix '(1)', reject <5 words or tails that are only a name list. Stratify by level and family.",
+  "G3b": "take the first sentence of doc.summary only when it is 8-40 words and does not contain the name; this is the hardest set because doc summaries are capped at ~40 words.",
+  "G4a": "record.description of config_files[] entries; require >=5 words and no occurrence of the path; if the path basename is in the description, mask it ('the X file'). Gold = path (deduped).",
+  "G4b": "record.description of env_vars[] entries; same masks; gold = env name (deduped to 560).",
+  "G5a": "from graph operation overlay (data/graph): for label L with resolved hosts H (|H|>=2) and forms F(h): query = 'how do I <L words> on <host family>' (or a card synopsis paraphrase if available); gold = F(h) for host h. Only use operations whose description/label is human-readable (not short-<letter>).",
+  "controls": "Every generated set is scored twice: with host filter on/off (J1, J5) and with a 'name-in-query' check that must be 0%. Held-out: G-sets are never used to tune unit variants \u2014 variant choice is made on the RUNTIME/LINGUAL sets only, then frozen."
+ },
+ "metrics": {
+  "retrieval": [
+   "recall@1",
+   "recall@5",
+   "recall@10",
+   "MRR@10",
+   "nDCG@10"
+  ],
+  "aggregation": "program-level: score(program)=max over its units; label-level: best option unit; doc-level: best doc unit; report micro (per query) and macro (per family)",
+  "latency": [
+   "query embed ms p50/p95 (single query, warm)",
+   "search ms at 200k units (dot product/matvec)",
+   "end-to-end ms = embed + search",
+   "index build s and ms/unit (4 threads, batch 16, <=256 tokens)",
+   "index bytes on disk (vectors only and SQLite total)",
+   "peak RSS"
+  ],
+  "rerank": [
+   "nDCG@10 after rerank of top-50 pools (gold-in-pool rate reported)",
+   "delta nDCG@10 vs no rerank",
+   "ms per candidate pair (p50)",
+   "rerank throughput (pairs/s)",
+   "top-1 change rate"
+  ],
+  "statistics": "bootstrap 95% CI over queries (1,000 resamples); two models counted as different only when CIs do not overlap; n=200 gives ~\u00b15.5 pp on recall@5 near 0.85",
+  "fairness_rules": [
+   "same unit text, same query set, same pooling for every model",
+   "each model gets its own required query prefix/instruction (H0) and the score is reported with and without it for at least the top-3 models",
+   "the incumbent bge-small int8 17.9 ms/unit, 2.0-3.6 ms query is the control row in every table",
+   "same truncation (256 tokens) for index-time; a 512/2048/8192 variant is measured only for J3 docs (long units)"
+  ]
+ },
+ "part2_run_plan": [
+  {
+   "step": 1,
+   "what": "build the 6 query sets deterministically (probes/embed/bmark_sets.py), write EMB-qsets.jsonl; freeze a hash",
+   "cost": "s"
+  },
+  {
+   "step": 2,
+   "what": "embed the 200k units with 4-6 models that pass the light/standard shortlist (bge-small control, granite-97m-r2, EmbeddingGemma-300m, Qwen3-0.6B, harrier-270m; bge-m3 optional) at 256 tokens; store fp32 + int8",
+   "cost": "~1 h (bge-small) + 3 h (granite) + 9 h (gemma) + 18 h (qwen) + 8 h (harrier) = ~39 h CPU if all run; run overnight or on a 256-unit sample first"
+  },
+  {
+   "step": 3,
+   "what": "score retrieval (all 6 jobs) + latency + index bytes; rerankers on top-50 pools for J1/J2/J3 only",
+   "cost": "s of scoring, rerank ~1 h"
+  },
+  {
+   "step": 4,
+   "what": "write EMB-results.json + section in 2-R47 part 2; pick LIGHT and STANDARD model; decide ULTRA (API pass at ~$8 per 200k units)",
+   "cost": "s"
+  }
+ ],
+ "what_we_should_measure_first": {
+  "light": "bge-small (control) vs granite-embedding-97m-multilingual-r2 vs EmbeddingGemma-300m on J1/J2 only (cheap, decides the query-time embedder)",
+  "standard": "Qwen3-Embedding-0.6B vs harrier-oss-v1-270m/0.6b (index-time cost is the deciding risk, not quality)",
+  "ultra": "one API pass (gemini-embedding-001 or text-embedding-3-large, <$10) on J1-J4 to see whether an offline quality ceiling is worth chasing; Qwen3-4B locally is not runnable (modeled 120 h)"
+ }
+}

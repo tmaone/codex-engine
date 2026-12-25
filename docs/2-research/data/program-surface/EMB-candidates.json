@@ -1,0 +1,1038 @@
+{
+ "schema": "EMB-candidates-v1",
+ "round": "2-R47",
+ "generated": "2026-12-25",
+ "unit_budget": 200000,
+ "unit_budget_note": "204k counted with the current commit: 28,232 program chunks + 106,501 card options + 46,548 doc records + 17,148 operations + 2,018 config records + 3,019 env records + 82 knobs = 203,548; nominal 200k used for all size/time tables. Claim units (protocol 28) not yet built.",
+ "modeled_basis": {
+  "baseline": "bge-small-en-v1.5 per unit 17.9 ms at 4 threads, <=256 tokens (2-R34, measured) -> 3,580 s per 200k units",
+  "method": "per-unit time scaled by parameter count ratio (transformer FLOPs ~ params x tokens) for text models at the same 256-token truncation; measured rows replace the model. Treat modeled_h as +-40% and confirm in part 2.",
+  "not_modeled": "M1 GPU/Metal and Core ML/ANE paths; batching >16; long-context units (>256 tokens) where attention becomes quadratic."
+ },
+ "embedders": [
+  {
+   "id": "bge-small-en-v1.5",
+   "name": "bge-small-en-v1.5",
+   "org": "BAAI",
+   "released": "2023",
+   "params_m": 33.4,
+   "dims": 384,
+   "mrl": "no",
+   "ctx": 512,
+   "license": "MIT",
+   "availability": "ONNX int8 (Xenova, in repo pipeline), GGUF (llama.cpp embed), ST",
+   "tier": "light",
+   "scores": {
+    "mteb_v1_en_avg_56": 62.17,
+    "mteb_v1_en_retrieval_15": 51.68,
+    "mteb_eng_v2": 61.8,
+    "mmteb_v2": 43.76
+   },
+   "file_int8_mb": 37.0,
+   "build_200k_units": {
+    "modeled_h": 1.0,
+    "modeled_ms_per_unit": null,
+    "measured": {
+     "measured_ms_per_unit": 17.9,
+     "measured_query_ms": "2.0-3.6 (6.2k index, 384d)"
+    }
+   },
+   "index_200k": {
+    "fp32_mb": 307.2,
+    "int8_mb": 76.8,
+    "binary_mb": 9.6
+   },
+   "sources": [
+    "W20",
+    "W45"
+   ],
+   "limitations": "512-token cap; English only; weakest on paraphrase/verbose intents (2-R34: 'count lines' misses wc); 384 dims limits headroom."
+  },
+  {
+   "id": "bge-base-en-v1.5",
+   "name": "bge-base-en-v1.5",
+   "org": "BAAI",
+   "released": "2023",
+   "params_m": 109.5,
+   "dims": 768,
+   "mrl": "no",
+   "ctx": 512,
+   "license": "MIT",
+   "availability": "ONNX (Xenova), ST",
+   "tier": "light",
+   "scores": {
+    "mteb_v1_en_avg_56": 63.55,
+    "mteb_v2_retrieval_10": 54.8
+   },
+   "file_int8_mb": 120.0,
+   "build_200k_units": {
+    "modeled_h": 3.3,
+    "modeled_ms_per_unit": 58.8,
+    "measured": {}
+   },
+   "index_200k": {
+    "fp32_mb": 614.4,
+    "int8_mb": 153.6,
+    "binary_mb": 19.2
+   },
+   "sources": [
+    "W20",
+    "W27"
+   ],
+   "limitations": "English only; 512 cap; 3.3x slower than bge-small for a modest MTEB gain."
+  },
+  {
+   "id": "embeddinggemma-300m",
+   "name": "EmbeddingGemma-300m",
+   "org": "Google DeepMind",
+   "released": "2025-09",
+   "params_m": 302.9,
+   "dims": 768,
+   "mrl": "512,256,128",
+   "ctx": 2048,
+   "license": "gemma (use-restricted)",
+   "availability": "ONNX (onnx-community; int8 build measured), GGUF (llama.cpp), ST, TEI",
+   "tier": "light",
+   "scores": {
+    "mteb_eng_v2": 68.36,
+    "mmteb_v2": 61.15,
+    "mteb_code_v1": 68.76,
+    "mmteb_v2_q8": 60.93,
+    "mmteb_v2_q4": 60.62
+   },
+   "file_int8_mb": 333.0,
+   "build_200k_units": {
+    "modeled_h": 9.0,
+    "modeled_ms_per_unit": null,
+    "measured": {
+     "measured_query_ms_14tok_4thr": 9.6,
+     "measured_doc_ms_171tok": 81.0
+    }
+   },
+   "index_200k": {
+    "fp32_mb": 614.4,
+    "int8_mb": 153.6,
+    "binary_mb": 19.2
+   },
+   "sources": [
+    "W10",
+    "W11"
+   ],
+   "limitations": "Gemma Terms of Use (not OSI); 2048-token cap; needs task prompts ('task: search result | query: ', 'title: none | text: '); no fp16 activations; weight-only quantised ONNX is slower than fp32 on CPU \u2014 must use int8-compute build."
+  },
+  {
+   "id": "granite-embedding-97m-multilingual-r2",
+   "name": "granite-embedding-97m-multilingual-r2",
+   "org": "IBM",
+   "released": "2026-04",
+   "params_m": 97.4,
+   "dims": 384,
+   "mrl": "no",
+   "ctx": 32768,
+   "license": "Apache-2.0",
+   "availability": "ONNX + OpenVINO official; GGUF (community); llama.cpp; ST",
+   "tier": "light",
+   "scores": {
+    "mmteb_retrieval_18": 59.6,
+    "mteb_eng_v2_retrieval_10": 50.1,
+    "mteb_code_v1": 60.5,
+    "longembed": 65.5,
+    "avg": 52.1
+   },
+   "file_int8_mb": 107.0,
+   "build_200k_units": {
+    "modeled_h": 2.9,
+    "modeled_ms_per_unit": 52.3,
+    "measured": {}
+   },
+   "index_200k": {
+    "fp32_mb": 307.2,
+    "int8_mb": 76.8,
+    "binary_mb": 9.6
+   },
+   "sources": [
+    "W28",
+    "W52"
+   ],
+   "limitations": "Pruned 12-layer model: lower English retrieval than larger siblings (50.1 vs 52.6 on MTEB eng v2 retrieval); summary/description-only quality untested on CLI text."
+  },
+  {
+   "id": "harrier-oss-v1-270m",
+   "name": "harrier-oss-v1-270m",
+   "org": "Microsoft",
+   "released": "2026-03",
+   "params_m": 268.1,
+   "dims": 640,
+   "mrl": "no",
+   "ctx": 32768,
+   "license": "MIT",
+   "availability": "ONNX (onnx-community), GGUF (community), ST",
+   "tier": "light",
+   "scores": {
+    "mmteb_v2": 66.5
+   },
+   "file_int8_mb": 295.0,
+   "build_200k_units": {
+    "modeled_h": 8.0,
+    "modeled_ms_per_unit": 143.9,
+    "measured": {}
+   },
+   "index_200k": {
+    "fp32_mb": 512.0,
+    "int8_mb": 128.0,
+    "binary_mb": 16.0
+   },
+   "sources": [
+    "W12",
+    "W52"
+   ],
+   "limitations": "No published ONNX int8 latency on Apple Silicon; decoder-style (last-token pooling) so padding costs; released 2026-03 with little third-party validation."
+  },
+  {
+   "id": "nomic-embed-text-v1.5",
+   "name": "nomic-embed-text-v1.5",
+   "org": "Nomic",
+   "released": "2024-02",
+   "params_m": 136.7,
+   "dims": 768,
+   "mrl": "64-768",
+   "ctx": 8192,
+   "license": "Apache-2.0",
+   "availability": "ONNX, GGUF, ST",
+   "tier": "light",
+   "scores": {
+    "mteb_v1_en_avg": 62.28,
+    "notes": "third-party SciFact nDCG@10 0.7156 (W50)"
+   },
+   "file_int8_mb": 150.0,
+   "build_200k_units": {
+    "modeled_h": 4.1,
+    "modeled_ms_per_unit": 73.3,
+    "measured": {}
+   },
+   "index_200k": {
+    "fp32_mb": 614.4,
+    "int8_mb": 153.6,
+    "binary_mb": 19.2
+   },
+   "sources": [
+    "W24",
+    "W50"
+   ],
+   "limitations": "Requires search_query:/search_document: prefixes (silent loss if omitted); 8192 via rotary but quality at long lengths weaker than bge-m3; English-focused."
+  },
+  {
+   "id": "jina-embeddings-v5-text-nano",
+   "name": "jina-embeddings-v5-text-nano",
+   "org": "Jina AI",
+   "released": "2026-02",
+   "params_m": 239.0,
+   "dims": 768,
+   "mrl": "32-768",
+   "ctx": 8192,
+   "license": "cc-by-nc-4.0 (non-commercial)",
+   "availability": "ST, API; GGUF not confirmed",
+   "tier": "light",
+   "scores": {
+    "mmteb_v2": 65.5,
+    "mteb_eng_v2": 71.0
+   },
+   "file_int8_mb": 263.0,
+   "build_200k_units": {
+    "modeled_h": 7.1,
+    "modeled_ms_per_unit": 128.2,
+    "measured": {}
+   },
+   "index_200k": {
+    "fp32_mb": 614.4,
+    "int8_mb": 153.6,
+    "binary_mb": 19.2
+   },
+   "sources": [
+    "W14",
+    "W15"
+   ],
+   "limitations": "CC BY-NC 4.0 \u2014 non-commercial only; no ONNX/GGUF path confirmed."
+  },
+  {
+   "id": "Qwen3-Embedding-0.6B",
+   "name": "Qwen3-Embedding-0.6B",
+   "org": "Alibaba Qwen",
+   "released": "2025-06",
+   "params_m": 595.8,
+   "dims": 1024,
+   "mrl": "32-1024",
+   "ctx": 32768,
+   "license": "Apache-2.0",
+   "availability": "official GGUF (llama.cpp/tool), ONNX q8 (community, 1.12 GB), ST, TEI, Ollama, API",
+   "tier": "light",
+   "scores": {
+    "mmteb_v2": 64.33,
+    "mmteb_v2_8b": 70.58,
+    "mteb_code_v1": "64.6 (retrieval)"
+   },
+   "file_int8_mb": 655.0,
+   "build_200k_units": {
+    "modeled_h": 17.8,
+    "modeled_ms_per_unit": 319.6,
+    "measured": {}
+   },
+   "index_200k": {
+    "fp32_mb": 819.2,
+    "int8_mb": 204.8,
+    "binary_mb": 25.6
+   },
+   "sources": [
+    "W05",
+    "W06",
+    "W07",
+    "W39",
+    "W40"
+   ],
+   "limitations": "Naive dynamic int8 quantisation degrades badly (cos 0.77; graded D) \u2014 needs q8 block quant; decoder so 32k context costs quadratic attention; ~18x bge-small compute per unit (modeled 15 h for 200k units)."
+  },
+  {
+   "id": "bge-m3",
+   "name": "bge-m3",
+   "org": "BAAI",
+   "released": "2024-02",
+   "params_m": 568.0,
+   "dims": 1024,
+   "mrl": "no",
+   "ctx": 8192,
+   "license": "MIT",
+   "availability": "ONNX (community), GGUF, ST, TEI",
+   "tier": "standard",
+   "scores": {
+    "mmteb_v2": 59.56,
+    "notes": "dense+sparse+colbert; source table W06"
+   },
+   "file_int8_mb": 625.0,
+   "build_200k_units": {
+    "modeled_h": 16.9,
+    "modeled_ms_per_unit": 304.8,
+    "measured": {}
+   },
+   "index_200k": {
+    "fp32_mb": 819.2,
+    "int8_mb": 204.8,
+    "binary_mb": 25.6
+   },
+   "sources": [
+    "W19",
+    "W06"
+   ],
+   "limitations": "568M XLM-R at 8192 ctx is expensive for 200k units; no MRL; dense output only (sparse/colbert not used here); MMTEB v2 59.56 below 2025-26 models."
+  },
+  {
+   "id": "mxbai-embed-large-v1",
+   "name": "mxbai-embed-large-v1",
+   "org": "Mixedbread",
+   "released": "2024-03",
+   "params_m": 335.1,
+   "dims": 1024,
+   "mrl": "no",
+   "ctx": 512,
+   "license": "Apache-2.0",
+   "availability": "ONNX (community), GGUF, ST",
+   "tier": "standard",
+   "scores": {
+    "mteb_v1_en_avg": 64.68
+   },
+   "file_int8_mb": 369.0,
+   "build_200k_units": {
+    "modeled_h": 10.0,
+    "modeled_ms_per_unit": 179.8,
+    "measured": {}
+   },
+   "index_200k": {
+    "fp32_mb": 819.2,
+    "int8_mb": 204.8,
+    "binary_mb": 25.6
+   },
+   "sources": [
+    "W22"
+   ],
+   "limitations": "512-token cap; English only; requires a query prefix; MTEB v1 numbers only."
+  },
+  {
+   "id": "snowflake-arctic-embed-l-v2.0",
+   "name": "snowflake-arctic-embed-l-v2.0",
+   "org": "Snowflake",
+   "released": "2024-11",
+   "params_m": 567.8,
+   "dims": 1024,
+   "mrl": "no",
+   "ctx": 8192,
+   "license": "Apache-2.0",
+   "availability": "ONNX (community), GGUF, ST",
+   "tier": "standard",
+   "scores": {
+    "mteb_v2_retrieval_avg": 55.6
+   },
+   "file_int8_mb": 625.0,
+   "build_200k_units": {
+    "modeled_h": 16.9,
+    "modeled_ms_per_unit": 304.7,
+    "measured": {}
+   },
+   "index_200k": {
+    "fp32_mb": 819.2,
+    "int8_mb": 204.8,
+    "binary_mb": 25.6
+   },
+   "sources": [
+    "W26"
+   ],
+   "limitations": "Good multilingual but no MRL; 568M for 55.6 retrieval; no distinct advantage over granite-311m-r2."
+  },
+  {
+   "id": "granite-embedding-311m-multilingual-r2",
+   "name": "granite-embedding-311m-multilingual-r2",
+   "org": "IBM",
+   "released": "2026-04",
+   "params_m": 311.7,
+   "dims": 768,
+   "mrl": "no",
+   "ctx": 32768,
+   "license": "Apache-2.0",
+   "availability": "ONNX + OpenVINO official; ST",
+   "tier": "standard",
+   "scores": {
+    "mmteb_retrieval_18": 64.0,
+    "mteb_eng_v2_retrieval_10": 52.6,
+    "mteb_code_v1": 63.9,
+    "longembed": 71.7,
+    "avg": 56.0
+   },
+   "file_int8_mb": 343.0,
+   "build_200k_units": {
+    "modeled_h": 9.3,
+    "modeled_ms_per_unit": 167.2,
+    "measured": {}
+   },
+   "index_200k": {
+    "fp32_mb": 614.4,
+    "int8_mb": 153.6,
+    "binary_mb": 19.2
+   },
+   "sources": [
+    "W28"
+   ],
+   "limitations": "768 dims, no MRL; 3x the compute of the 97m model for +4.4 MMTEB retrieval."
+  },
+  {
+   "id": "harrier-oss-v1-0.6b",
+   "name": "harrier-oss-v1-0.6b",
+   "org": "Microsoft",
+   "released": "2026-03",
+   "params_m": 596.0,
+   "dims": 1024,
+   "mrl": "no",
+   "ctx": 32768,
+   "license": "MIT",
+   "availability": "ST, ONNX (onnx-community for 270m; 0.6b same family)",
+   "tier": "standard",
+   "scores": {
+    "mmteb_v2": 69.0
+   },
+   "file_int8_mb": 656.0,
+   "build_200k_units": {
+    "modeled_h": 17.8,
+    "modeled_ms_per_unit": 319.7,
+    "measured": {}
+   },
+   "index_200k": {
+    "fp32_mb": 819.2,
+    "int8_mb": 204.8,
+    "binary_mb": 25.6
+   },
+   "sources": [
+    "W12"
+   ],
+   "limitations": "Same compute as Qwen3-0.6B; weaker instruction following evidence in third-party runs (not tested on CLI corpus)."
+  },
+  {
+   "id": "embeddinggemma-2",
+   "name": "EmbeddingGemma-2",
+   "org": "Google DeepMind",
+   "released": "2026-09",
+   "params_m": 744.4,
+   "dims": 768,
+   "mrl": "128-768",
+   "ctx": 8192,
+   "license": "Apache-2.0",
+   "availability": "ST, llama.cpp (embeddinggemma.c)",
+   "tier": "standard",
+   "scores": {
+    "mmteb_v2_text": 61.36,
+    "mteb_code_v1": 78.68,
+    "notes": "text quality ~= EmbeddingGemma-300m; gains are multimodal (image/audio/video), 740M total"
+   },
+   "file_int8_mb": 819.0,
+   "build_200k_units": {
+    "modeled_h": 22.2,
+    "modeled_ms_per_unit": 399.4,
+    "measured": {}
+   },
+   "index_200k": {
+    "fp32_mb": 614.4,
+    "int8_mb": 153.6,
+    "binary_mb": 19.2
+   },
+   "sources": [
+    "W10",
+    "W16"
+   ],
+   "limitations": "740M total for text quality equal to the 300m model (61.36 vs 61.15 MMTEB v2) \u2014 the gain is multimodal; not a text-tier upgrade."
+  },
+  {
+   "id": "Qwen3-Embedding-4B",
+   "name": "Qwen3-Embedding-4B",
+   "org": "Alibaba Qwen",
+   "released": "2025-06",
+   "params_m": 4022.0,
+   "dims": 2560,
+   "mrl": "32-2560",
+   "ctx": 32768,
+   "license": "Apache-2.0",
+   "availability": "GGUF, ST, TEI, API",
+   "tier": "ultra",
+   "scores": {
+    "mmteb_v2": 69.45
+   },
+   "file_int8_mb": 4424.0,
+   "build_200k_units": {
+    "modeled_h": 119.9,
+    "modeled_ms_per_unit": 2157.9,
+    "measured": {}
+   },
+   "index_200k": {
+    "fp32_mb": 2048.0,
+    "int8_mb": 512.0,
+    "binary_mb": 64.0
+   },
+   "sources": [
+    "W05",
+    "W06"
+   ],
+   "limitations": "Index-time only: modeled 2.2 s/unit on M1 -> ~120 h for 200k units; needs GPU or API; 2560 dims = 2 GB fp32 / 512 MB int8."
+  },
+  {
+   "id": "Qwen3-Embedding-8B",
+   "name": "Qwen3-Embedding-8B",
+   "org": "Alibaba Qwen",
+   "released": "2025-06",
+   "params_m": 7567.0,
+   "dims": 4096,
+   "mrl": "32-4096",
+   "ctx": 32768,
+   "license": "Apache-2.0",
+   "availability": "GGUF, ST, TEI, API",
+   "tier": "ultra",
+   "scores": {
+    "mmteb_v2": 70.58,
+    "rteb_rank": "1 (2026-11)"
+   },
+   "file_int8_mb": 8324.0,
+   "build_200k_units": {
+    "modeled_h": 225.6,
+    "modeled_ms_per_unit": 4060.0,
+    "measured": {}
+   },
+   "index_200k": {
+    "fp32_mb": 3276.8,
+    "int8_mb": 819.2,
+    "binary_mb": 102.4
+   },
+   "sources": [
+    "W05",
+    "W06",
+    "W37"
+   ],
+   "limitations": "Modeled ~4 s/unit -> ~226 h for 200k units: local indexing not practical; API/GPU only; 4096 dims."
+  },
+  {
+   "id": "gte-Qwen2-7B-instruct",
+   "name": "gte-Qwen2-7B-instruct",
+   "org": "Alibaba NLS",
+   "released": "2024-06",
+   "params_m": 7613.0,
+   "dims": 3584,
+   "mrl": "no",
+   "ctx": 32768,
+   "license": "Apache-2.0",
+   "availability": "ST, GGUF (community)",
+   "tier": "ultra",
+   "scores": {
+    "mmteb_v2_v1_board": 62.51
+   },
+   "file_int8_mb": 8374.0,
+   "build_200k_units": {
+    "modeled_h": 226.9,
+    "modeled_ms_per_unit": 4084.0,
+    "measured": {}
+   },
+   "index_200k": {
+    "fp32_mb": 2867.2,
+    "int8_mb": 716.8,
+    "binary_mb": 89.6
+   },
+   "sources": [
+    "W29",
+    "W06"
+   ],
+   "limitations": "Superseded by Qwen3-Embedding-8B; 3584 dims; no MRL."
+  },
+  {
+   "id": "stella_en_1.5B_v5",
+   "name": "stella_en_1.5B_v5",
+   "org": "NovaSearch",
+   "released": "2024-07",
+   "params_m": 1543.0,
+   "dims": 10240,
+   "mrl": "yes",
+   "ctx": 512,
+   "license": "MIT",
+   "availability": "ST, GGUF",
+   "tier": "ultra",
+   "scores": {
+    "notes": "dimension 10240 \u2014 largest per-vector cost in this list"
+   },
+   "file_int8_mb": 1697.0,
+   "build_200k_units": {
+    "modeled_h": 46.0,
+    "modeled_ms_per_unit": 828.0,
+    "measured": {}
+   },
+   "index_200k": {
+    "fp32_mb": 8192.0,
+    "int8_mb": 2048.0,
+    "binary_mb": 256.0
+   },
+   "sources": [
+    "W30"
+   ],
+   "limitations": "10240 dims (40 KB per fp32 vector; 2 GB per 200k); English only; 512 token cap."
+  },
+  {
+   "id": "e5-mistral-7b-instruct",
+   "name": "e5-mistral-7b-instruct",
+   "org": "intfloat",
+   "released": "2024-01",
+   "params_m": 7111.0,
+   "dims": 4096,
+   "mrl": "no",
+   "ctx": 4096,
+   "license": "MIT",
+   "availability": "ST, GGUF (community)",
+   "tier": "ultra",
+   "scores": {
+    "notes": "superseded by Qwen3-Embedding-8B at the same class"
+   },
+   "file_int8_mb": 7822.0,
+   "build_200k_units": {
+    "modeled_h": 212.0,
+    "modeled_ms_per_unit": 3815.0,
+    "measured": {}
+   },
+   "index_200k": {
+    "fp32_mb": 3276.8,
+    "int8_mb": 819.2,
+    "binary_mb": 102.4
+   },
+   "sources": [
+    "W30"
+   ],
+   "limitations": "4096-token cap; superseded."
+  },
+  {
+   "id": "jina-embeddings-v4",
+   "name": "jina-embeddings-v4",
+   "org": "Jina AI",
+   "released": "2025-07",
+   "params_m": 3755.0,
+   "dims": 2048,
+   "mrl": "128-2048",
+   "ctx": 32768,
+   "license": "Qwen Research (non-commercial)",
+   "availability": "ST, vLLM, GGUF (jina-embeddings-v4-gguf)",
+   "tier": "ultra",
+   "scores": {
+    "notes": "multimodal; licence blocks product use"
+   },
+   "file_int8_mb": 4130.0,
+   "build_200k_units": {
+    "modeled_h": 111.9,
+    "modeled_ms_per_unit": 2015.0,
+    "measured": {}
+   },
+   "index_200k": {
+    "fp32_mb": 1638.4,
+    "int8_mb": 409.6,
+    "binary_mb": 51.2
+   },
+   "sources": [
+    "W17"
+   ],
+   "limitations": "Non-commercial licence; multimodal cost without need."
+  },
+  {
+   "id": "jina-embeddings-v3",
+   "name": "jina-embeddings-v3",
+   "org": "Jina AI",
+   "released": "2024-09",
+   "params_m": 572.3,
+   "dims": 1024,
+   "mrl": "32-1024",
+   "ctx": 8192,
+   "license": "cc-by-nc-4.0",
+   "availability": "ST, API",
+   "tier": "standard",
+   "scores": {
+    "notes": "task LoRA needs task arg; licence blocks product use"
+   },
+   "file_int8_mb": 630.0,
+   "build_200k_units": {
+    "modeled_h": 17.1,
+    "modeled_ms_per_unit": 307.1,
+    "measured": {}
+   },
+   "index_200k": {
+    "fp32_mb": 819.2,
+    "int8_mb": 204.8,
+    "binary_mb": 25.6
+   },
+   "sources": [
+    "W16"
+   ],
+   "limitations": "Non-commercial licence; task-LoRA call signature complicates batch indexing."
+  },
+  {
+   "id": "multilingual-e5-large-instruct",
+   "name": "multilingual-e5-large-instruct",
+   "org": "intfloat / Microsoft",
+   "released": "2024-02",
+   "params_m": 559.9,
+   "dims": 1024,
+   "mrl": "no",
+   "ctx": 512,
+   "license": "MIT",
+   "availability": "ST, ONNX, GGUF, API",
+   "tier": "standard",
+   "scores": {
+    "mmteb_v2": 63.22
+   },
+   "file_int8_mb": 616.0,
+   "build_200k_units": {
+    "modeled_h": 16.7,
+    "modeled_ms_per_unit": 300.5,
+    "measured": {}
+   },
+   "index_200k": {
+    "fp32_mb": 819.2,
+    "int8_mb": 204.8,
+    "binary_mb": 25.6
+   },
+   "sources": [
+    "W06",
+    "W30"
+   ],
+   "limitations": "512-token cap; 'query: ' prefix required; MMTEB v2 63.22 below Qwen3-0.6B."
+  }
+ ],
+ "rerankers": [
+  {
+   "id": "bge-reranker-v2-m3",
+   "name": "bge-reranker-v2-m3",
+   "org": "BAAI",
+   "released": "2024",
+   "params_m": 567.8,
+   "ctx": 512,
+   "license": "Apache-2.0",
+   "runtime": "cross-encoder; ONNX int8 (community, 1.36 GB); layerwise cutoff",
+   "scores": {
+    "beir": 56.51,
+    "miracl": 69.32,
+    "coir": 36.28,
+    "measured": "P3: 933 ms / 10 candidates (int8, 1.70 GB)"
+   },
+   "sources": [
+    "W18",
+    "W21"
+   ],
+   "limitations": "Light tier: too slow for query-time on 50 candidates (4.7 s); batch only. Control reranker."
+  },
+  {
+   "id": "Qwen3-Reranker-0.6B",
+   "name": "Qwen3-Reranker-0.6B",
+   "org": "Alibaba Qwen",
+   "released": "2025-06",
+   "params_m": 595.8,
+   "ctx": 32768,
+   "license": "Apache-2.0",
+   "runtime": "causal LLM yes/no logit; GGUF Q4_K_M 0.37 GB (official convert only); ONNX (community)",
+   "scores": {
+    "beir": 56.28,
+    "miracl": 57.7,
+    "coir": 65.18,
+    "quant": "Q4_K_M -0.3 nDCG@10 vs F16; Q2_K -28.7"
+   },
+   "sources": [
+    "W08",
+    "W44",
+    "W18"
+   ],
+   "limitations": "Must use official convert_hf_to_gguf.py; broken community GGUFs give ~0 scores. Instruction prompt matters."
+  },
+  {
+   "id": "jina-reranker-v3",
+   "name": "jina-reranker-v3",
+   "org": "Jina AI",
+   "released": "2025-10",
+   "params_m": 596.8,
+   "ctx": 32768,
+   "license": "cc-by-nc-4.0",
+   "runtime": "listwise 0.6B (ranks up to 64 docs in one call); GGUF, MLX",
+   "scores": {
+    "beir": 61.94,
+    "miracl": 66.83,
+    "coir": 70.64
+   },
+   "sources": [
+    "W18"
+   ],
+   "limitations": "Non-commercial licence. Listwise = one forward pass per pool; attractive latency but licence blocks product use."
+  },
+  {
+   "id": "mxbai-rerank-large-v2",
+   "name": "mxbai-rerank-large-v2 (ProRank-1.5B)",
+   "org": "Mixedbread",
+   "released": "2025-03",
+   "params_m": 1543.7,
+   "ctx": 32768,
+   "license": "Apache-2.0",
+   "runtime": "1.5B; ST/ONNX",
+   "scores": {
+    "beir": 61.44,
+    "coir": 70.87
+   },
+   "sources": [
+    "W23",
+    "W18"
+   ],
+   "limitations": "1.5B -> modeled 3x bge-reranker per pair; apache is the reason to keep."
+  },
+  {
+   "id": "Qwen3-Reranker-4B",
+   "name": "Qwen3-Reranker-4B",
+   "org": "Alibaba Qwen",
+   "released": "2025-06",
+   "params_m": 4021.8,
+   "ctx": 32768,
+   "license": "Apache-2.0",
+   "runtime": "GGUF; ST",
+   "scores": {
+    "beir": 61.16,
+    "miracl": 67.52,
+    "coir": 73.91
+   },
+   "sources": [
+    "W08",
+    "W18"
+   ],
+   "limitations": "Standard/ultra batch rerank only (4B)."
+  },
+  {
+   "id": "Qwen3-Reranker-8B",
+   "name": "Qwen3-Reranker-8B",
+   "org": "Alibaba Qwen",
+   "released": "2025-06",
+   "params_m": 7567.0,
+   "ctx": 32768,
+   "license": "Apache-2.0",
+   "runtime": "API/GPU",
+   "scores": {},
+   "sources": [
+    "W08"
+   ],
+   "limitations": "Ultra / API batch only."
+  }
+ ],
+ "api": [
+  {
+   "id": "text-embedding-3-large",
+   "org": "OpenAI",
+   "dims": 3072,
+   "mrl": true,
+   "ctx": 8191,
+   "price_usd_per_M": 0.13,
+   "mmteb_v2": 58.93,
+   "source": "W32",
+   "cost_200k_units_usd": 7.8
+  },
+  {
+   "id": "text-embedding-3-small",
+   "org": "OpenAI",
+   "dims": 1536,
+   "mrl": true,
+   "ctx": 8191,
+   "price_usd_per_M": 0.02,
+   "source": "W32",
+   "cost_200k_units_usd": 1.2
+  },
+  {
+   "id": "gemini-embedding-001",
+   "org": "Google",
+   "dims": 3072,
+   "mrl": "128-3072",
+   "ctx": 2048,
+   "price_usd_per_M": 0.15,
+   "mmteb_v2": 68.37,
+   "source": "W33",
+   "cost_200k_units_usd": 9.0
+  },
+  {
+   "id": "gemini-embedding-2",
+   "org": "Google",
+   "dims": 3072,
+   "mrl": true,
+   "ctx": 8192,
+   "price_usd_per_M": 0.2,
+   "note": "multimodal (image/audio/video/PDF)",
+   "source": "W33",
+   "cost_200k_units_usd": 12.0
+  },
+  {
+   "id": "voyage-4-large",
+   "org": "Voyage/MongoDB",
+   "dims": 2048,
+   "mrl": "256-2048",
+   "ctx": 32000,
+   "price_usd_per_M": 0.12,
+   "source": "W34",
+   "cost_200k_units_usd": 7.2
+  },
+  {
+   "id": "voyage-4-lite",
+   "org": "Voyage/MongoDB",
+   "dims": "MRL 256-2048",
+   "ctx": 32000,
+   "price_usd_per_M": 0.02,
+   "source": "W34",
+   "cost_200k_units_usd": 1.2
+  },
+  {
+   "id": "voyage-4-nano",
+   "org": "Voyage/MongoDB",
+   "dims": null,
+   "ctx": 32000,
+   "price_usd_per_M": 0.0,
+   "note": "open weights",
+   "source": "W34",
+   "cost_200k_units_usd": 0.0
+  },
+  {
+   "id": "cohere-embed-v5.0-pro",
+   "org": "Cohere",
+   "dims": 2048,
+   "mrl": "256-2048",
+   "ctx": 128000,
+   "price_usd_per_M": 0.12,
+   "source": "W35",
+   "cost_200k_units_usd": 7.2
+  },
+  {
+   "id": "cohere-embed-v5.0-fast",
+   "org": "Cohere",
+   "dims": 2048,
+   "mrl": "256-2048",
+   "ctx": 128000,
+   "price_usd_per_M": 0.08,
+   "source": "W35",
+   "cost_200k_units_usd": 4.8
+  },
+  {
+   "id": "cohere-embed-v4.0",
+   "org": "Cohere",
+   "dims": 1536,
+   "mrl": true,
+   "ctx": 128000,
+   "price_usd_per_M": 0.12,
+   "source": "W35",
+   "cost_200k_units_usd": 7.2
+  }
+ ],
+ "light_shortlist": [
+  "bge-small-en-v1.5",
+  "granite-embedding-97m-multilingual-r2",
+  "embeddinggemma-300m",
+  "harrier-oss-v1-270m",
+  "Qwen3-Embedding-0.6B"
+ ],
+ "standard_shortlist": [
+  "Qwen3-Embedding-0.6B",
+  "harrier-oss-v1-0.6b",
+  "granite-embedding-311m-multilingual-r2",
+  "bge-m3",
+  "mxbai-embed-large-v1"
+ ],
+ "ultra_shortlist": [
+  "Qwen3-Embedding-4B",
+  "Qwen3-Embedding-8B",
+  "API: gemini-embedding-001, text-embedding-3-large, voyage-4-large"
+ ],
+ "excluded": {
+  "jina family": "cc-by-nc-4.0 (v3, v5 text, reranker v3) or Qwen Research licence (v4)",
+  "stella/e5-mistral/gte-Qwen2": "superseded; 7-10B with no MRL or 10k dims",
+  "nomic v2-moe": "512-token cap, 305M active MoE for no measured gain on this text"
+ },
+ "licence_flags": {
+  "non_commercial": [
+   "jina-embeddings-v3",
+   "jina-embeddings-v5-text-nano",
+   "jina-embeddings-v5-text-small",
+   "jina-embeddings-v4",
+   "jina-reranker-v3"
+  ],
+  "use_restricted": [
+   "embeddinggemma-300m (Gemma Terms)"
+  ],
+  "permissive": [
+   "BAAI bge-* (MIT)",
+   "Qwen3-* (Apache-2.0)",
+   "granite-* (Apache-2.0)",
+   "harrier-* (MIT)",
+   "nomic-* (Apache-2.0)",
+   "mxbai-* (Apache-2.0)",
+   "snowflake-arctic (Apache-2.0)",
+   "EmbeddingGemma-2 (Apache-2.0)"
+  ]
+ },
+ "unit_counts": {
+  "program_chunks": 28232,
+  "card_options": 106501,
+  "doc_records": 46548,
+  "operations": 17148,
+  "config_records": 2018,
+  "env_records": 3019,
+  "knobs": 82,
+  "positionals": 3442,
+  "total": 203548,
+  "docs_by_level": {
+   "program": 6382,
+   "system": 9214,
+   "development": 30952
+  },
+  "distinct": {
+   "program_names": 4516,
+   "config_paths": 764,
+   "env_names": 560
+  },
+  "translated_pages_on_disk": {
+   "parsed": 0,
+   "counted": 5884,
+   "locale_dirs": 169
+  }
+ }
+}
