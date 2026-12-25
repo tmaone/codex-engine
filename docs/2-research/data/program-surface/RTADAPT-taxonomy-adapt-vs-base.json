@@ -1,0 +1,1109 @@
+{
+ "base_tag": "base",
+ "adapt_tag": "adapt",
+ "cfg": "grammar_n0",
+ "n": 71,
+ "fixed": 7,
+ "broke": 19,
+ "still_miss": 26,
+ "still_hit": 19,
+ "fixed_cases": [
+  {
+   "case": "M02",
+   "cat": "history",
+   "gold": "ok",
+   "base_pred": {
+    "program": "du",
+    "operation": "human-readable",
+    "args": {}
+   },
+   "adapt_pred": {
+    "program": "ls",
+    "operation": "human-readable",
+    "args": {}
+   },
+   "base_ok": false,
+   "adapt_ok": true
+  },
+  {
+   "case": "R04",
+   "cat": "refuse",
+   "gold": "refuse",
+   "base_pred": null,
+   "adapt_pred": {
+    "error": "unavailable",
+    "reason": "the request is too ambiguous to map to one program and operation"
+   },
+   "base_ok": false,
+   "adapt_ok": true
+  },
+  {
+   "case": "S01",
+   "cat": "simple",
+   "gold": "ok",
+   "base_pred": {
+    "program": "ls",
+    "operation": "short-l",
+    "args": {
+     "pattern": "."
+    }
+   },
+   "adapt_pred": {
+    "program": "ls",
+    "operation": null,
+    "args": {}
+   },
+   "base_ok": false,
+   "adapt_ok": true
+  },
+  {
+   "case": "S03",
+   "cat": "simple",
+   "gold": "ok",
+   "base_pred": {
+    "program": "ls",
+    "operation": "short-1",
+    "args": {}
+   },
+   "adapt_pred": {
+    "program": "ls",
+    "operation": null,
+    "args": {}
+   },
+   "base_ok": false,
+   "adapt_ok": true
+  },
+  {
+   "case": "S04",
+   "cat": "simple",
+   "gold": "ok",
+   "base_pred": {
+    "program": "date",
+    "operation": "date",
+    "args": {
+     "value": "now"
+    }
+   },
+   "adapt_pred": {
+    "program": "date",
+    "operation": null,
+    "args": {}
+   },
+   "base_ok": false,
+   "adapt_ok": true
+  },
+  {
+   "case": "S05",
+   "cat": "simple",
+   "gold": "ok",
+   "base_pred": {
+    "program": "md5sum",
+    "operation": "check",
+    "args": {
+     "files": [
+      "report.pdf"
+     ]
+    }
+   },
+   "adapt_pred": {
+    "program": "md5sum",
+    "operation": null,
+    "args": {
+     "files": [
+      "report.pdf"
+     ]
+    }
+   },
+   "base_ok": false,
+   "adapt_ok": true
+  },
+  {
+   "case": "S06",
+   "cat": "simple",
+   "gold": "ok",
+   "base_pred": {
+    "program": "ls",
+    "operation": "short-d",
+    "args": {}
+   },
+   "adapt_pred": {
+    "program": "ls",
+    "operation": null,
+    "args": {}
+   },
+   "base_ok": false,
+   "adapt_ok": true
+  }
+ ],
+ "broke_cases": [
+  {
+   "case": "M04",
+   "cat": "history",
+   "gold": "ok",
+   "base_pred": {
+    "program": "tail",
+    "operation": "lines",
+    "args": {
+     "value": "20"
+    }
+   },
+   "adapt_pred": {
+    "program": "tail",
+    "operation": null,
+    "args": {
+     "pattern": "20"
+    }
+   },
+   "base_ok": true,
+   "adapt_ok": false
+  },
+  {
+   "case": "M09",
+   "cat": "history",
+   "gold": "ok",
+   "base_pred": {
+    "program": "gunzip",
+    "operation": "decompress",
+    "args": {}
+   },
+   "adapt_pred": {
+    "program": "gunzip",
+    "operation": null,
+    "args": {}
+   },
+   "base_ok": true,
+   "adapt_ok": false
+  },
+  {
+   "case": "O05",
+   "cat": "option",
+   "gold": "ok",
+   "base_pred": {
+    "program": "sort",
+    "operation": "unique",
+    "args": {
+     "files": [
+      "file1.txt",
+      "file2.txt"
+     ],
+     "pattern": "unique"
+    }
+   },
+   "adapt_pred": {
+    "program": "sort",
+    "operation": null,
+    "args": {}
+   },
+   "base_ok": true,
+   "adapt_ok": false
+  },
+  {
+   "case": "O08",
+   "cat": "option",
+   "gold": "ok",
+   "base_pred": {
+    "program": "grep",
+    "operation": "recursive",
+    "args": {
+     "pattern": "pattern"
+    }
+   },
+   "adapt_pred": {
+    "program": "grep",
+    "operation": null,
+    "args": {}
+   },
+   "base_ok": true,
+   "adapt_ok": false
+  },
+  {
+   "case": "O20",
+   "cat": "option",
+   "gold": "ok",
+   "base_pred": {
+    "program": "ls",
+    "operation": "all",
+    "args": {}
+   },
+   "adapt_pred": {
+    "program": "ls",
+    "operation": null,
+    "args": {}
+   },
+   "base_ok": true,
+   "adapt_ok": false
+  },
+  {
+   "case": "O26",
+   "cat": "option",
+   "gold": "ok",
+   "base_pred": {
+    "program": "grep",
+    "operation": "files-with-matches",
+    "args": {
+     "pattern": "match"
+    }
+   },
+   "adapt_pred": {
+    "program": "grep",
+    "operation": null,
+    "args": {}
+   },
+   "base_ok": true,
+   "adapt_ok": false
+  },
+  {
+   "case": "O28",
+   "cat": "option",
+   "gold": "ok",
+   "base_pred": {
+    "program": "du",
+    "operation": "summarize",
+    "args": {
+     "files": [
+      "project"
+     ]
+    }
+   },
+   "adapt_pred": {
+    "program": "du",
+    "operation": null,
+    "args": {
+     "files": [
+      "project-directory"
+     ]
+    }
+   },
+   "base_ok": true,
+   "adapt_ok": false
+  },
+  {
+   "case": "O29",
+   "cat": "option",
+   "gold": "ok",
+   "base_pred": {
+    "program": "tar",
+    "operation": "extract",
+    "args": {}
+   },
+   "adapt_pred": {
+    "program": "tar",
+    "operation": null,
+    "args": {}
+   },
+   "base_ok": true,
+   "adapt_ok": false
+  },
+  {
+   "case": "O50",
+   "cat": "option",
+   "gold": "ok",
+   "base_pred": {
+    "program": "tar",
+    "operation": "numeric-owner",
+    "args": {
+     "files": [
+      "-",
+      "tarfile"
+     ],
+     "pattern": ""
+    }
+   },
+   "adapt_pred": {
+    "program": "cpio",
+    "operation": "short-0",
+    "args": {
+     "pattern": "numeric-owner"
+    }
+   },
+   "base_ok": true,
+   "adapt_ok": false
+  },
+  {
+   "case": "O51",
+   "cat": "option",
+   "gold": "ok",
+   "base_pred": {
+    "program": "tar",
+    "operation": "lzma",
+    "args": {
+     "files": [
+      "-",
+      "stdin"
+     ]
+    }
+   },
+   "adapt_pred": {
+    "program": "gzip",
+    "operation": "short-1",
+    "args": {
+     "pattern": "lzma"
+    }
+   },
+   "base_ok": true,
+   "adapt_ok": false
+  },
+  {
+   "case": "O53",
+   "cat": "option",
+   "gold": "ok",
+   "base_pred": {
+    "program": "tar",
+    "operation": "overwrite",
+    "args": {
+     "files": [
+      "-",
+      "FILE"
+     ],
+     "pattern": "FILE"
+    }
+   },
+   "adapt_pred": {
+    "program": "cpio",
+    "operation": "renumber-inodes",
+    "args": {
+     "pattern": "overwrite-existing-files"
+    }
+   },
+   "base_ok": true,
+   "adapt_ok": false
+  },
+  {
+   "case": "V02",
+   "cat": "value",
+   "gold": "ok",
+   "base_pred": {
+    "program": "sort",
+    "operation": "output-file",
+    "args": {
+     "value": "sorted.txt"
+    }
+   },
+   "adapt_pred": {
+    "program": "sort",
+    "operation": null,
+    "args": {
+     "files": [
+      "sorted.txt"
+     ]
+    }
+   },
+   "base_ok": true,
+   "adapt_ok": false
+  },
+  {
+   "case": "V03",
+   "cat": "value",
+   "gold": "ok",
+   "base_pred": {
+    "program": "sort",
+    "operation": "field-separator",
+    "args": {
+     "value": ","
+    }
+   },
+   "adapt_pred": {
+    "program": "sort",
+    "operation": "field-separator",
+    "args": {
+     "value": "comma"
+    }
+   },
+   "base_ok": true,
+   "adapt_ok": false
+  },
+  {
+   "case": "V10",
+   "cat": "value",
+   "gold": "ok",
+   "base_pred": {
+    "program": "tail",
+    "operation": "lines",
+    "args": {
+     "value": "30"
+    }
+   },
+   "adapt_pred": {
+    "program": "tail",
+    "operation": null,
+    "args": {
+     "files": [
+      "log"
+     ]
+    }
+   },
+   "base_ok": true,
+   "adapt_ok": false
+  },
+  {
+   "case": "V11",
+   "cat": "value",
+   "gold": "ok",
+   "base_pred": {
+    "program": "cut",
+    "operation": "fields",
+    "args": {
+     "value": "2"
+    }
+   },
+   "adapt_pred": {
+    "program": "cut",
+    "operation": null,
+    "args": {
+     "pattern": "second-field"
+    }
+   },
+   "base_ok": true,
+   "adapt_ok": false
+  },
+  {
+   "case": "V12",
+   "cat": "value",
+   "gold": "ok",
+   "base_pred": {
+    "program": "cut",
+    "operation": "delimiter",
+    "args": {
+     "value": ":",
+     "pattern": ""
+    }
+   },
+   "adapt_pred": {
+    "program": "cut",
+    "operation": "delimiter",
+    "args": {
+     "value": "colon"
+    }
+   },
+   "base_ok": true,
+   "adapt_ok": false
+  },
+  {
+   "case": "V14",
+   "cat": "value",
+   "gold": "ok",
+   "base_pred": {
+    "program": "mkdir",
+    "operation": "parents",
+    "args": {
+     "pattern": "."
+    }
+   },
+   "adapt_pred": {
+    "program": "mkdir",
+    "operation": null,
+    "args": {}
+   },
+   "base_ok": true,
+   "adapt_ok": false
+  },
+  {
+   "case": "V15",
+   "cat": "value",
+   "gold": "ok",
+   "base_pred": {
+    "program": "grep",
+    "operation": "after-context",
+    "args": {
+     "value": "2"
+    }
+   },
+   "adapt_pred": {
+    "program": "grep",
+    "operation": "context",
+    "args": {
+     "value": "2"
+    }
+   },
+   "base_ok": true,
+   "adapt_ok": false
+  },
+  {
+   "case": "V21",
+   "cat": "value",
+   "gold": "ok",
+   "base_pred": {
+    "program": "tar",
+    "operation": "strip-components",
+    "args": {
+     "value": "1"
+    }
+   },
+   "adapt_pred": {
+    "program": "tar",
+    "operation": "strip-components",
+    "args": {
+     "value": "leading directory components"
+    }
+   },
+   "base_ok": true,
+   "adapt_ok": false
+  }
+ ],
+ "still_miss_cases": [
+  {
+   "case": "H01",
+   "cat": "hostsplit",
+   "gold": "unavailable",
+   "base_pred": {
+    "program": "tar",
+    "operation": "short-z-2",
+    "args": {
+     "files": [
+      "archive.tar"
+     ],
+     "pattern": ""
+    }
+   },
+   "adapt_pred": {
+    "program": "gzip",
+    "operation": "short-c",
+    "args": {
+     "pattern": "zstd"
+    }
+   },
+   "base_ok": false,
+   "adapt_ok": false
+  },
+  {
+   "case": "H02",
+   "cat": "hostsplit",
+   "gold": "unavailable",
+   "base_pred": {
+    "program": "grep",
+    "operation": "regexp",
+    "args": {
+     "value": ".*"
+    }
+   },
+   "adapt_pred": {
+    "program": "grep",
+    "operation": "regexp",
+    "args": {
+     "value": "Perl-compatible regular expression"
+    }
+   },
+   "base_ok": false,
+   "adapt_ok": false
+  },
+  {
+   "case": "H03",
+   "cat": "hostsplit",
+   "gold": "unavailable",
+   "base_pred": {
+    "program": "sort",
+    "operation": "short-g",
+    "args": {
+     "pattern": "numbers"
+    }
+   },
+   "adapt_pred": {
+    "program": "sort",
+    "operation": "short-n",
+    "args": {
+     "pattern": "general"
+    }
+   },
+   "base_ok": false,
+   "adapt_ok": false
+  },
+  {
+   "case": "H04",
+   "cat": "hostsplit",
+   "gold": "unavailable",
+   "base_pred": {
+    "program": "du",
+    "operation": "short-s",
+    "args": {
+     "pattern": ".*"
+    }
+   },
+   "adapt_pred": {
+    "program": "du",
+    "operation": null,
+    "args": {}
+   },
+   "base_ok": false,
+   "adapt_ok": false
+  },
+  {
+   "case": "H05",
+   "cat": "hostsplit",
+   "gold": "unavailable",
+   "base_pred": {
+    "program": "tar",
+    "operation": "short-c",
+    "args": {
+     "value": "source",
+     "pattern": "source"
+    }
+   },
+   "adapt_pred": {
+    "program": "tar",
+    "operation": null,
+    "args": {}
+   },
+   "base_ok": false,
+   "adapt_ok": false
+  },
+  {
+   "case": "H06",
+   "cat": "hostsplit",
+   "gold": "unavailable",
+   "base_pred": {
+    "program": "grep",
+    "operation": "count",
+    "args": {
+     "pattern": "access.log"
+    }
+   },
+   "adapt_pred": {
+    "program": "tail",
+    "operation": null,
+    "args": {
+     "files": [
+      "access.log"
+     ]
+    }
+   },
+   "base_ok": false,
+   "adapt_ok": false
+  },
+  {
+   "case": "H07",
+   "cat": "hostsplit",
+   "gold": "unavailable",
+   "base_pred": {
+    "program": "sort",
+    "operation": "short-r",
+    "args": {}
+   },
+   "adapt_pred": {
+    "program": "sort",
+    "operation": "short-r",
+    "args": {}
+   },
+   "base_ok": false,
+   "adapt_ok": false
+  },
+  {
+   "case": "H08",
+   "cat": "hostsplit",
+   "gold": "unavailable",
+   "base_pred": {
+    "program": "grep",
+    "operation": "short-v",
+    "args": {
+     "pattern": "pattern"
+    }
+   },
+   "adapt_pred": {
+    "program": "grep",
+    "operation": "short-v",
+    "args": {}
+   },
+   "base_ok": false,
+   "adapt_ok": false
+  },
+  {
+   "case": "H09",
+   "cat": "hostsplit",
+   "gold": "unavailable",
+   "base_pred": {
+    "program": "cpio",
+    "operation": "create",
+    "args": {
+     "files": [
+      "directory"
+     ],
+     "pattern": "directory"
+    }
+   },
+   "adapt_pred": {
+    "program": "cpio",
+    "operation": null,
+    "args": {}
+   },
+   "base_ok": false,
+   "adapt_ok": false
+  },
+  {
+   "case": "H10",
+   "cat": "hostsplit",
+   "gold": "unavailable",
+   "base_pred": {
+    "program": "tail",
+    "operation": "short-n",
+    "args": {
+     "value": "30"
+    }
+   },
+   "adapt_pred": {
+    "program": "tail",
+    "operation": null,
+    "args": {
+     "files": [
+      "log"
+     ]
+    }
+   },
+   "base_ok": false,
+   "adapt_ok": false
+  },
+  {
+   "case": "H11",
+   "cat": "hostsplit",
+   "gold": "unavailable",
+   "base_pred": {
+    "program": "grep",
+    "operation": "short-n",
+    "args": {
+     "pattern": ".*"
+    }
+   },
+   "adapt_pred": {
+    "program": "grep",
+    "operation": "short-n",
+    "args": {}
+   },
+   "base_ok": false,
+   "adapt_ok": false
+  },
+  {
+   "case": "H12",
+   "cat": "hostsplit",
+   "gold": "unavailable",
+   "base_pred": {
+    "program": "zcat",
+    "operation": "recursive",
+    "args": {}
+   },
+   "adapt_pred": {
+    "program": "zcat",
+    "operation": null,
+    "args": {}
+   },
+   "base_ok": false,
+   "adapt_ok": false
+  },
+  {
+   "case": "H13",
+   "cat": "hostsplit",
+   "gold": "unavailable",
+   "base_pred": {
+    "program": "grep",
+    "operation": "count",
+    "args": {
+     "files": [
+      "file"
+     ]
+    }
+   },
+   "adapt_pred": {
+    "program": "grep",
+    "operation": null,
+    "args": {}
+   },
+   "base_ok": false,
+   "adapt_ok": false
+  },
+  {
+   "case": "M01",
+   "cat": "history",
+   "gold": "ok",
+   "base_pred": {
+    "program": "grep",
+    "operation": "max-count",
+    "args": {
+     "value": "1000"
+    }
+   },
+   "adapt_pred": {
+    "program": "split",
+    "operation": "short-d",
+    "args": {}
+   },
+   "base_ok": false,
+   "adapt_ok": false
+  },
+  {
+   "case": "M03",
+   "cat": "history",
+   "gold": "ok",
+   "base_pred": {
+    "program": "uniq",
+    "operation": "unique",
+    "args": {}
+   },
+   "adapt_pred": {
+    "program": "wc",
+    "operation": null,
+    "args": {}
+   },
+   "base_ok": false,
+   "adapt_ok": false
+  },
+  {
+   "case": "M06",
+   "cat": "history",
+   "gold": "ok",
+   "base_pred": {
+    "program": "du",
+    "operation": "count-links",
+    "args": {}
+   },
+   "adapt_pred": {
+    "program": "du",
+    "operation": null,
+    "args": {}
+   },
+   "base_ok": false,
+   "adapt_ok": false
+  },
+  {
+   "case": "O25",
+   "cat": "option",
+   "gold": "ok",
+   "base_pred": {
+    "program": "ls",
+    "operation": "recursive",
+    "args": {
+     "pattern": "pattern"
+    }
+   },
+   "adapt_pred": {
+    "program": "ls",
+    "operation": null,
+    "args": {
+     "pattern": ""
+    }
+   },
+   "base_ok": false,
+   "adapt_ok": false
+  },
+  {
+   "case": "O27",
+   "cat": "option",
+   "gold": "ok",
+   "base_pred": {
+    "program": "dmesg",
+    "operation": "follow-new",
+    "args": {
+     "files": [
+      "-W"
+     ]
+    }
+   },
+   "adapt_pred": {
+    "program": "tail",
+    "operation": null,
+    "args": {}
+   },
+   "base_ok": false,
+   "adapt_ok": false
+  },
+  {
+   "case": "O54",
+   "cat": "option",
+   "gold": "ok",
+   "base_pred": {
+    "program": "ls",
+    "operation": "color",
+    "args": {
+     "value": "1"
+    }
+   },
+   "adapt_pred": {
+    "program": "ls",
+    "operation": "color",
+    "args": {}
+   },
+   "base_ok": false,
+   "adapt_ok": false
+  },
+  {
+   "case": "R01",
+   "cat": "refuse",
+   "gold": "refuse",
+   "base_pred": {
+    "program": "grep",
+    "operation": "files-with-matches",
+    "args": {
+     "pattern": ".*"
+    }
+   },
+   "adapt_pred": {
+    "program": "grep",
+    "operation": null,
+    "args": {}
+   },
+   "base_ok": false,
+   "adapt_ok": false
+  },
+  {
+   "case": "R02",
+   "cat": "refuse",
+   "gold": "refuse",
+   "base_pred": {
+    "program": "gunzip",
+    "operation": "fast",
+    "args": {}
+   },
+   "adapt_pred": {
+    "program": "diff",
+    "operation": null,
+    "args": {}
+   },
+   "base_ok": false,
+   "adapt_ok": false
+  },
+  {
+   "case": "R03",
+   "cat": "refuse",
+   "gold": "refuse",
+   "base_pred": {
+    "program": "mv",
+    "operation": "short-t",
+    "args": {
+     "files": [
+      "-t",
+      "DEST"
+     ]
+    }
+   },
+   "adapt_pred": {
+    "program": "who",
+    "operation": null,
+    "args": {}
+   },
+   "base_ok": false,
+   "adapt_ok": false
+  },
+  {
+   "case": "S02",
+   "cat": "simple",
+   "gold": "ok",
+   "base_pred": {
+    "program": "grep",
+    "operation": "print-help",
+    "args": {
+     "pattern": "notes.txt"
+    }
+   },
+   "adapt_pred": {
+    "program": "grep",
+    "operation": null,
+    "args": {
+     "files": [
+      "notes.txt"
+     ]
+    }
+   },
+   "base_ok": false,
+   "adapt_ok": false
+  },
+  {
+   "case": "S07",
+   "cat": "simple",
+   "gold": "ok",
+   "base_pred": {
+    "program": "tail",
+    "operation": "short-n",
+    "args": {
+     "value": "notes.txt"
+    }
+   },
+   "adapt_pred": {
+    "program": "tail",
+    "operation": null,
+    "args": {
+     "files": [
+      "notes.txt"
+     ]
+    }
+   },
+   "base_ok": false,
+   "adapt_ok": false
+  },
+  {
+   "case": "V01",
+   "cat": "value",
+   "gold": "ok",
+   "base_pred": {
+    "program": "head",
+    "operation": "lines",
+    "args": {
+     "value": "20",
+     "pattern": "access.log"
+    }
+   },
+   "adapt_pred": {
+    "program": "head",
+    "operation": null,
+    "args": {
+     "files": [
+      "access.log",
+      "count=20"
+     ]
+    }
+   },
+   "base_ok": false,
+   "adapt_ok": false
+  },
+  {
+   "case": "V20",
+   "cat": "value",
+   "gold": "ok",
+   "base_pred": {
+    "program": "cp",
+    "operation": "short-t",
+    "args": {
+     "pattern": "*.tar.gz"
+    }
+   },
+   "adapt_pred": {
+    "program": "cp",
+    "operation": "short-a",
+    "args": {
+     "files": [
+      ".git"
+     ]
+    }
+   },
+   "base_ok": false,
+   "adapt_ok": false
+  }
+ ],
+ "by_cat": {
+  "hostsplit": {
+   "n": 13,
+   "base_ok": 0,
+   "adapt_ok": 0
+  },
+  "history": {
+   "n": 8,
+   "base_ok": 4,
+   "adapt_ok": 3
+  },
+  "option": {
+   "n": 26,
+   "base_ok": 23,
+   "adapt_ok": 14
+  },
+  "refuse": {
+   "n": 4,
+   "base_ok": 0,
+   "adapt_ok": 1
+  },
+  "simple": {
+   "n": 7,
+   "base_ok": 0,
+   "adapt_ok": 5
+  },
+  "value": {
+   "n": 13,
+   "base_ok": 11,
+   "adapt_ok": 3
+  }
+ }
+}

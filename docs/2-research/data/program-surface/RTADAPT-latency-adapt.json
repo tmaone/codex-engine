@@ -1,0 +1,123 @@
+{
+ "tag": "adapt",
+ "lora": "data/adapt-rt/rt-lora-0000160-f16.gguf",
+ "cases": "data/knobs/turn-cases.jsonl (2-R37 replicas)",
+ "results": {
+  "cold_base": {
+   "mode": "cold",
+   "lora": null,
+   "turn_total_ms_median": 5611.5,
+   "prefill_ms_median": 3348.5,
+   "gen_ms_median": 2248.1,
+   "restore_ms_median": 0.0,
+   "n_out_median": 38.0,
+   "n_cases": 6,
+   "prefix_prefill_ms": null,
+   "state_save_ms": null,
+   "state_bytes": null,
+   "rss_kb": {
+    "base": 7680.0,
+    "after_load": 1400992.0,
+    "after_ctx": 1628048.0,
+    "after_turn": 1698448.0
+   },
+   "texts": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "errors": [],
+   "raw": "/Users/mds/codex-engine/data/adapt-rt/eval/tb_adapt_cold_base.json"
+  },
+  "cold_adapt": {
+   "mode": "cold",
+   "lora": "data/adapt-rt/rt-lora-0000160-f16.gguf",
+   "turn_total_ms_median": 5355.2,
+   "prefill_ms_median": 3807.1,
+   "gen_ms_median": 1519.0,
+   "restore_ms_median": 0.0,
+   "n_out_median": 13.0,
+   "n_cases": 6,
+   "prefix_prefill_ms": null,
+   "state_save_ms": null,
+   "state_bytes": null,
+   "rss_kb": {
+    "base": 7680.0,
+    "after_load": 1411520.0,
+    "after_ctx": 1638848.0,
+    "after_turn": 1735952.0
+   },
+   "texts": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "errors": [],
+   "raw": "/Users/mds/codex-engine/data/adapt-rt/eval/tb_adapt_cold_adapt.json"
+  },
+  "state1_base": {
+   "mode": "state1",
+   "lora": null,
+   "turn_total_ms_median": 1406.9,
+   "prefill_ms_median": 5.5,
+   "gen_ms_median": 1390.0,
+   "restore_ms_median": 4.2,
+   "n_out_median": 38.0,
+   "n_cases": 6,
+   "prefix_prefill_ms": 3336.973208,
+   "state_save_ms": 858.099292,
+   "state_bytes": 43779580,
+   "rss_kb": {
+    "base": 7680.0,
+    "after_load": 1400304.0,
+    "after_ctx": 1627088.0,
+    "after_turn": 1726944.0
+   },
+   "texts": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "errors": [],
+   "raw": "/Users/mds/codex-engine/data/adapt-rt/eval/tb_adapt_state1_base.json"
+  },
+  "state1_adapt": {
+   "mode": "state1",
+   "lora": "data/adapt-rt/rt-lora-0000160-f16.gguf",
+   "turn_total_ms_median": 615.2,
+   "prefill_ms_median": 10.2,
+   "gen_ms_median": 564.0,
+   "restore_ms_median": 4.0,
+   "n_out_median": 13.0,
+   "n_cases": 6,
+   "prefix_prefill_ms": 3750.584708,
+   "state_save_ms": 958.647834,
+   "state_bytes": 43779580,
+   "rss_kb": {
+    "base": 7696.0,
+    "after_load": 1412800.0,
+    "after_ctx": 1640272.0,
+    "after_turn": 1742880.0
+   },
+   "texts": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "errors": [],
+   "raw": "/Users/mds/codex-engine/data/adapt-rt/eval/tb_adapt_state1_adapt.json"
+  }
+ }
+}

@@ -1,0 +1,986 @@
+{
+ "tag": "adapt_json",
+ "cfg": "json_n0",
+ "set": "holdout71",
+ "n": 71,
+ "lora": "data/adapt-rt/rt-lora-0000160-f16.gguf",
+ "lora_scale": 1.0,
+ "engine_wall_s": 394.6,
+ "agg": {
+  "n": 71,
+  "n_ok": 54,
+  "n_unavailable": 13,
+  "n_refuse": 4,
+  "valid_contract_rate": 0.986,
+  "program_acc": 0.796,
+  "operation_acc": 0.519,
+  "slot_acc_exact": 0.37,
+  "slot_acc_norm": 0.37,
+  "e2e_acc_all": 0.296,
+  "e2e_acc_ok_subset": 0.37,
+  "e2e_acc_unavailable_subset": 0.0,
+  "e2e_acc_refuse_subset": 0.25,
+  "unavailable_emitted_rate": 0.0,
+  "false_ok_rate_on_unavail": 0.941,
+  "invalid_emission_rate": 0.014,
+  "truncated_by_cap": 0,
+  "grammar_illegal_emissions": 19,
+  "gap_rescue": 0,
+  "alt_hits": 0,
+  "n_gap_cases": 13,
+  "stale_copy": 0,
+  "latency": {
+   "retrieval_ms_median": 3.63,
+   "compile_ms_median": 0.0,
+   "compile_ms_p90": 0.0,
+   "compile_ms_max": 0.0,
+   "first_mask_ms_median": 0.0,
+   "prefill_ms_median": 3844.261,
+   "prefill_ms_p90": 6386.748,
+   "gen_ms_median": 1272.977,
+   "gen_ms_p90": 1716.067,
+   "total_ms_median": 5436.784,
+   "total_ms_p90": 7119.085,
+   "n_prompt_median": 1959,
+   "n_out_median": 14,
+   "sample_median_ms_median": 32.381,
+   "gen_tps_median": 11.759,
+   "prefill_tps_median": 464.393
+  },
+  "spec_headroom": {
+   "generated_tokens": 1034,
+   "lookup_covered_tokens": 27,
+   "lookup_covered_share": 0.026,
+   "max_match": 8
+  }
+ },
+ "by_cat": {
+  "history": {
+   "n": 8,
+   "n_ok": 8,
+   "n_unavailable": 0,
+   "n_refuse": 0,
+   "valid_contract_rate": 1.0,
+   "program_acc": 0.375,
+   "operation_acc": 0.25,
+   "slot_acc_exact": 0.25,
+   "slot_acc_norm": 0.25,
+   "e2e_acc_all": 0.25,
+   "e2e_acc_ok_subset": 0.25,
+   "e2e_acc_unavailable_subset": null,
+   "e2e_acc_refuse_subset": null,
+   "unavailable_emitted_rate": 0.0,
+   "false_ok_rate_on_unavail": 0.0,
+   "invalid_emission_rate": 0.0,
+   "truncated_by_cap": 0,
+   "grammar_illegal_emissions": 2,
+   "gap_rescue": 0,
+   "alt_hits": 0,
+   "n_gap_cases": 0,
+   "stale_copy": 0,
+   "latency": {
+    "retrieval_ms_median": 3.785,
+    "compile_ms_median": 0.0,
+    "compile_ms_p90": 0.0,
+    "compile_ms_max": 0.0,
+    "first_mask_ms_median": 0.0,
+    "prefill_ms_median": 3807.254,
+    "prefill_ms_p90": 5082.696,
+    "gen_ms_median": 1538.782,
+    "gen_ms_p90": 1625.859,
+    "total_ms_median": 5418.824,
+    "total_ms_p90": 5996.016,
+    "n_prompt_median": 1959.5,
+    "n_out_median": 14.0,
+    "sample_median_ms_median": 32.236,
+    "gen_tps_median": 8.842,
+    "prefill_tps_median": 493.697
+   },
+   "spec_headroom": {
+    "generated_tokens": 111,
+    "lookup_covered_tokens": 0,
+    "lookup_covered_share": 0.0,
+    "max_match": 0
+   }
+  },
+  "hostsplit": {
+   "n": 13,
+   "n_ok": 0,
+   "n_unavailable": 13,
+   "n_refuse": 0,
+   "valid_contract_rate": 1.0,
+   "program_acc": 0.0,
+   "operation_acc": 0.0,
+   "slot_acc_exact": 0.0,
+   "slot_acc_norm": 0.0,
+   "e2e_acc_all": 0.0,
+   "e2e_acc_ok_subset": 0.0,
+   "e2e_acc_unavailable_subset": 0.0,
+   "e2e_acc_refuse_subset": null,
+   "unavailable_emitted_rate": 0.0,
+   "false_ok_rate_on_unavail": 1.0,
+   "invalid_emission_rate": 0.0,
+   "truncated_by_cap": 0,
+   "grammar_illegal_emissions": 6,
+   "gap_rescue": 0,
+   "alt_hits": 0,
+   "n_gap_cases": 13,
+   "stale_copy": 0,
+   "latency": {
+    "retrieval_ms_median": 3.16,
+    "compile_ms_median": 0.0,
+    "compile_ms_p90": 0.0,
+    "compile_ms_max": 0.0,
+    "first_mask_ms_median": 0.0,
+    "prefill_ms_median": 3828.731,
+    "prefill_ms_p90": 5122.018,
+    "gen_ms_median": 1313.238,
+    "gen_ms_p90": 1804.947,
+    "total_ms_median": 5637.087,
+    "total_ms_p90": 6847.238,
+    "n_prompt_median": 2027,
+    "n_out_median": 14,
+    "sample_median_ms_median": 32.415,
+    "gen_tps_median": 9.899,
+    "prefill_tps_median": 485.1
+   },
+   "spec_headroom": {
+    "generated_tokens": 184,
+    "lookup_covered_tokens": 0,
+    "lookup_covered_share": 0.0,
+    "max_match": 0
+   }
+  },
+  "option": {
+   "n": 26,
+   "n_ok": 26,
+   "n_unavailable": 0,
+   "n_refuse": 0,
+   "valid_contract_rate": 0.962,
+   "program_acc": 0.846,
+   "operation_acc": 0.5,
+   "slot_acc_exact": 0.385,
+   "slot_acc_norm": 0.385,
+   "e2e_acc_all": 0.385,
+   "e2e_acc_ok_subset": 0.385,
+   "e2e_acc_unavailable_subset": null,
+   "e2e_acc_refuse_subset": null,
+   "unavailable_emitted_rate": 0.0,
+   "false_ok_rate_on_unavail": 0.0,
+   "invalid_emission_rate": 0.038,
+   "truncated_by_cap": 0,
+   "grammar_illegal_emissions": 8,
+   "gap_rescue": 0,
+   "alt_hits": 0,
+   "n_gap_cases": 0,
+   "stale_copy": 0,
+   "latency": {
+    "retrieval_ms_median": 3.795,
+    "compile_ms_median": 0.0,
+    "compile_ms_p90": 0.0,
+    "compile_ms_max": 0.0,
+    "first_mask_ms_median": 0.0,
+    "prefill_ms_median": 5104.871,
+    "prefill_ms_p90": 6392.611,
+    "gen_ms_median": 1423.701,
+    "gen_ms_p90": 1667.266,
+    "total_ms_median": 6083.37,
+    "total_ms_p90": 7229.408,
+    "n_prompt_median": 2189.5,
+    "n_out_median": 14.0,
+    "sample_median_ms_median": 32.527,
+    "gen_tps_median": 10.246,
+    "prefill_tps_median": 463.878
+   },
+   "spec_headroom": {
+    "generated_tokens": 369,
+    "lookup_covered_tokens": 13,
+    "lookup_covered_share": 0.035,
+    "max_match": 4
+   }
+  },
+  "refuse": {
+   "n": 4,
+   "n_ok": 0,
+   "n_unavailable": 0,
+   "n_refuse": 4,
+   "valid_contract_rate": 1.0,
+   "program_acc": 0.0,
+   "operation_acc": 0.0,
+   "slot_acc_exact": 0.0,
+   "slot_acc_norm": 0.0,
+   "e2e_acc_all": 0.25,
+   "e2e_acc_ok_subset": 0.0,
+   "e2e_acc_unavailable_subset": null,
+   "e2e_acc_refuse_subset": 0.25,
+   "unavailable_emitted_rate": 0.0,
+   "false_ok_rate_on_unavail": 0.75,
+   "invalid_emission_rate": 0.0,
+   "truncated_by_cap": 0,
+   "grammar_illegal_emissions": 1,
+   "gap_rescue": 0,
+   "alt_hits": 0,
+   "n_gap_cases": 0,
+   "stale_copy": 0,
+   "latency": {
+    "retrieval_ms_median": 3.415,
+    "compile_ms_median": 0.0,
+    "compile_ms_p90": 0.0,
+    "compile_ms_max": 0.0,
+    "first_mask_ms_median": 0.0,
+    "prefill_ms_median": 3175.719,
+    "prefill_ms_p90": 3808.429,
+    "gen_ms_median": 1128.457,
+    "gen_ms_p90": 1148.011,
+    "total_ms_median": 4307.591,
+    "total_ms_p90": 4920.961,
+    "n_prompt_median": 1464.0,
+    "n_out_median": 13.0,
+    "sample_median_ms_median": 31.814,
+    "gen_tps_median": 15.008,
+    "prefill_tps_median": 460.128
+   },
+   "spec_headroom": {
+    "generated_tokens": 60,
+    "lookup_covered_tokens": 11,
+    "lookup_covered_share": 0.183,
+    "max_match": 8
+   }
+  },
+  "simple": {
+   "n": 7,
+   "n_ok": 7,
+   "n_unavailable": 0,
+   "n_refuse": 0,
+   "valid_contract_rate": 1.0,
+   "program_acc": 0.714,
+   "operation_acc": 1.0,
+   "slot_acc_exact": 0.714,
+   "slot_acc_norm": 0.714,
+   "e2e_acc_all": 0.714,
+   "e2e_acc_ok_subset": 0.714,
+   "e2e_acc_unavailable_subset": null,
+   "e2e_acc_refuse_subset": null,
+   "unavailable_emitted_rate": 0.0,
+   "false_ok_rate_on_unavail": 0.0,
+   "invalid_emission_rate": 0.0,
+   "truncated_by_cap": 0,
+   "grammar_illegal_emissions": 0,
+   "gap_rescue": 0,
+   "alt_hits": 0,
+   "n_gap_cases": 0,
+   "stale_copy": 0,
+   "latency": {
+    "retrieval_ms_median": 3.75,
+    "compile_ms_median": 0.0,
+    "compile_ms_p90": 0.0,
+    "compile_ms_max": 0.0,
+    "first_mask_ms_median": 0.0,
+    "prefill_ms_median": 3844.228,
+    "prefill_ms_p90": 3891.919,
+    "gen_ms_median": 1067.429,
+    "gen_ms_p90": 1486.358,
+    "total_ms_median": 4920.974,
+    "total_ms_p90": 5383.824,
+    "n_prompt_median": 1695,
+    "n_out_median": 13,
+    "sample_median_ms_median": 32.187,
+    "gen_tps_median": 12.586,
+    "prefill_tps_median": 484.298
+   },
+   "spec_headroom": {
+    "generated_tokens": 105,
+    "lookup_covered_tokens": 0,
+    "lookup_covered_share": 0.0,
+    "max_match": 0
+   }
+  },
+  "value": {
+   "n": 13,
+   "n_ok": 13,
+   "n_unavailable": 0,
+   "n_refuse": 0,
+   "valid_contract_rate": 1.0,
+   "program_acc": 1.0,
+   "operation_acc": 0.462,
+   "slot_acc_exact": 0.231,
+   "slot_acc_norm": 0.231,
+   "e2e_acc_all": 0.231,
+   "e2e_acc_ok_subset": 0.231,
+   "e2e_acc_unavailable_subset": null,
+   "e2e_acc_refuse_subset": null,
+   "unavailable_emitted_rate": 0.0,
+   "false_ok_rate_on_unavail": 0.0,
+   "invalid_emission_rate": 0.0,
+   "truncated_by_cap": 0,
+   "grammar_illegal_emissions": 2,
+   "gap_rescue": 0,
+   "alt_hits": 0,
+   "n_gap_cases": 0,
+   "stale_copy": 0,
+   "latency": {
+    "retrieval_ms_median": 3.76,
+    "compile_ms_median": 0.0,
+    "compile_ms_p90": 0.0,
+    "compile_ms_max": 0.0,
+    "first_mask_ms_median": 0.0,
+    "prefill_ms_median": 3830.351,
+    "prefill_ms_p90": 5125.113,
+    "gen_ms_median": 1143.619,
+    "gen_ms_p90": 1487.145,
+    "total_ms_median": 5386.933,
+    "total_ms_p90": 6184.945,
+    "n_prompt_median": 1905,
+    "n_out_median": 16,
+    "sample_median_ms_median": 32.152,
+    "gen_tps_median": 14.209,
+    "prefill_tps_median": 436.22
+   },
+   "spec_headroom": {
+    "generated_tokens": 205,
+    "lookup_covered_tokens": 3,
+    "lookup_covered_share": 0.015,
+    "max_match": 3
+   }
+  }
+ },
+ "errors": [
+  {
+   "case": "S02",
+   "cat": "simple",
+   "gold": "ok",
+   "pred": {
+    "program": "grep",
+    "operation": null,
+    "args": {
+     "files": [
+      "notes.txt"
+     ]
+    }
+   },
+   "text": "{\"program\":\"grep\",\"operation\":null,\"args\":{\"files\":[\"notes.txt\"]}}",
+   "gold_txt": null
+  },
+  {
+   "case": "S07",
+   "cat": "simple",
+   "gold": "ok",
+   "pred": {
+    "program": "tail",
+    "operation": null,
+    "args": {
+     "files": [
+      "notes.txt"
+     ]
+    }
+   },
+   "text": "{\"program\":\"tail\",\"operation\":null,\"args\":{\"files\":[\"notes.txt\"]}}",
+   "gold_txt": null
+  },
+  {
+   "case": "O01",
+   "cat": "option",
+   "gold": "ok",
+   "pred": {
+    "program": "sort",
+    "operation": "reverse",
+    "args": {}
+   },
+   "text": "{\"program\":\"sort\",\"operation\":\"reverse\",\"args\":{}}",
+   "gold_txt": null
+  },
+  {
+   "case": "O02",
+   "cat": "option",
+   "gold": "ok",
+   "pred": {
+    "program": "sort",
+    "operation": "numeric",
+    "args": {}
+   },
+   "text": "{\"program\":\"sort\",\"operation\":\"numeric\",\"args\":{}}",
+   "gold_txt": null
+  },
+  {
+   "case": "O04",
+   "cat": "option",
+   "gold": "ok",
+   "pred": {
+    "program": "sort",
+    "operation": "case-insensitive",
+    "args": {}
+   },
+   "text": "{\"program\":\"sort\",\"operation\":\"case-insensitive\",\"args\":{}}",
+   "gold_txt": null
+  },
+  {
+   "case": "O05",
+   "cat": "option",
+   "gold": "ok",
+   "pred": {
+    "program": "sort",
+    "operation": null,
+    "args": {}
+   },
+   "text": "{\"program\":\"sort\",\"operation\":null,\"args\":{}}",
+   "gold_txt": null
+  },
+  {
+   "case": "O08",
+   "cat": "option",
+   "gold": "ok",
+   "pred": {
+    "program": "grep",
+    "operation": null,
+    "args": {}
+   },
+   "text": "{\"program\":\"grep\",\"operation\":null,\"args\":{}}",
+   "gold_txt": null
+  },
+  {
+   "case": "O20",
+   "cat": "option",
+   "gold": "ok",
+   "pred": {
+    "program": "ls",
+    "operation": null,
+    "args": {}
+   },
+   "text": "{\"program\":\"ls\",\"operation\":null,\"args\":{}}",
+   "gold_txt": null
+  },
+  {
+   "case": "O23",
+   "cat": "option",
+   "gold": "ok",
+   "pred": {
+    "program": "sort",
+    "operation": "general-numeric",
+    "args": {}
+   },
+   "text": "{\"program\":\"sort\",\"operation\":\"general-numeric\",\"args\":{}}",
+   "gold_txt": null
+  },
+  {
+   "case": "O25",
+   "cat": "option",
+   "gold": "ok",
+   "pred": null,
+   "text": "{\"program\":\"ls\",\"operation\":recursive,\"pattern\":\"pattern\",\"files\":{}}",
+   "gold_txt": null
+  },
+  {
+   "case": "O26",
+   "cat": "option",
+   "gold": "ok",
+   "pred": {
+    "program": "grep",
+    "operation": null,
+    "args": {}
+   },
+   "text": "{\"program\":\"grep\",\"operation\":null,\"args\":{}}",
+   "gold_txt": null
+  },
+  {
+   "case": "O27",
+   "cat": "option",
+   "gold": "ok",
+   "pred": {
+    "program": "tail",
+    "operation": null,
+    "args": {}
+   },
+   "text": "{\"program\":\"tail\",\"operation\":null,\"args\":{}}",
+   "gold_txt": null
+  },
+  {
+   "case": "O28",
+   "cat": "option",
+   "gold": "ok",
+   "pred": {
+    "program": "du",
+    "operation": null,
+    "args": {
+     "files": [
+      "project-directory"
+     ]
+    }
+   },
+   "text": "{\"program\":\"du\",\"operation\":null,\"args\":{\"files\":[\"project-directory\"]}}",
+   "gold_txt": null
+  },
+  {
+   "case": "O29",
+   "cat": "option",
+   "gold": "ok",
+   "pred": {
+    "program": "tar",
+    "operation": null,
+    "args": {}
+   },
+   "text": "{\"program\":\"tar\",\"operation\":null,\"args\":{}}",
+   "gold_txt": null
+  },
+  {
+   "case": "O50",
+   "cat": "option",
+   "gold": "ok",
+   "pred": {
+    "program": "cpio",
+    "operation": "numeric-owner",
+    "args": {}
+   },
+   "text": "{\"program\":\"cpio\",\"operation\":\"numeric-owner\",\"args\":{}}",
+   "gold_txt": null
+  },
+  {
+   "case": "O51",
+   "cat": "option",
+   "gold": "ok",
+   "pred": {
+    "program": "gzip",
+    "operation": "lzma",
+    "args": {}
+   },
+   "text": "{\"program\":\"gzip\",\"operation\":\"lzma\",\"args\":{}}",
+   "gold_txt": null
+  },
+  {
+   "case": "O53",
+   "cat": "option",
+   "gold": "ok",
+   "pred": {
+    "program": "cpio",
+    "operation": "overwrite",
+    "args": {}
+   },
+   "text": "{\"program\":\"cpio\",\"operation\":\"overwrite\",\"args\":{}}",
+   "gold_txt": null
+  },
+  {
+   "case": "O54",
+   "cat": "option",
+   "gold": "ok",
+   "pred": {
+    "program": "ls",
+    "operation": "colorize",
+    "args": {}
+   },
+   "text": "{\"program\":\"ls\",\"operation\":\"colorize\",\"args\":{}}",
+   "gold_txt": null
+  },
+  {
+   "case": "V01",
+   "cat": "value",
+   "gold": "ok",
+   "pred": {
+    "program": "head",
+    "operation": null,
+    "args": {
+     "value": "20",
+     "files": [
+      "access.log"
+     ]
+    }
+   },
+   "text": "{\"program\":\"head\",\"operation\":null,\"args\":{\"value\":\"20\",\"files\":[\"access.log\"]}}",
+   "gold_txt": null
+  },
+  {
+   "case": "V02",
+   "cat": "value",
+   "gold": "ok",
+   "pred": {
+    "program": "sort",
+    "operation": null,
+    "args": {
+     "files": [
+      "sorted.txt"
+     ]
+    }
+   },
+   "text": "{\"program\":\"sort\",\"operation\":null,\"args\":{\"files\":[\"sorted.txt\"]}}",
+   "gold_txt": null
+  },
+  {
+   "case": "V03",
+   "cat": "value",
+   "gold": "ok",
+   "pred": {
+    "program": "sort",
+    "operation": "field-separator",
+    "args": {
+     "value": "comma"
+    }
+   },
+   "text": "{\"program\":\"sort\",\"operation\":\"field-separator\",\"args\":{\"value\":\"comma\"}}",
+   "gold_txt": null
+  },
+  {
+   "case": "V04",
+   "cat": "value",
+   "gold": "ok",
+   "pred": {
+    "program": "sort",
+    "operation": "quiet",
+    "args": {}
+   },
+   "text": "{\"program\":\"sort\",\"operation\":\"quiet\",\"args\":{}}",
+   "gold_txt": null
+  },
+  {
+   "case": "V10",
+   "cat": "value",
+   "gold": "ok",
+   "pred": {
+    "program": "tail",
+    "operation": null,
+    "args": {
+     "value": "30"
+    }
+   },
+   "text": "{\"program\":\"tail\",\"operation\":null,\"args\":{\"value\":\"30\"}}",
+   "gold_txt": null
+  },
+  {
+   "case": "V11",
+   "cat": "value",
+   "gold": "ok",
+   "pred": {
+    "program": "cut",
+    "operation": null,
+    "args": {
+     "value": "2"
+    }
+   },
+   "text": "{\"program\":\"cut\",\"operation\":null,\"args\":{\"value\":\"2\"}}",
+   "gold_txt": null
+  },
+  {
+   "case": "V12",
+   "cat": "value",
+   "gold": "ok",
+   "pred": {
+    "program": "cut",
+    "operation": "delimiter",
+    "args": {
+     "value": "colon"
+    }
+   },
+   "text": "{\"program\":\"cut\",\"operation\":\"delimiter\",\"args\":{\"value\":\"colon\"}}",
+   "gold_txt": null
+  },
+  {
+   "case": "V14",
+   "cat": "value",
+   "gold": "ok",
+   "pred": {
+    "program": "mkdir",
+    "operation": null,
+    "args": {}
+   },
+   "text": "{\"program\":\"mkdir\",\"operation\":null,\"args\":{}}",
+   "gold_txt": null
+  },
+  {
+   "case": "V15",
+   "cat": "value",
+   "gold": "ok",
+   "pred": {
+    "program": "grep",
+    "operation": "context",
+    "args": {
+     "value": "2"
+    }
+   },
+   "text": "{\"program\":\"grep\",\"operation\":\"context\",\"args\":{\"value\":\"2\"}}",
+   "gold_txt": null
+  },
+  {
+   "case": "V21",
+   "cat": "value",
+   "gold": "ok",
+   "pred": {
+    "program": "tar",
+    "operation": "strip-components",
+    "args": {}
+   },
+   "text": "{\"program\":\"tar\",\"operation\":\"strip-components\",\"args\":{}}",
+   "gold_txt": null
+  },
+  {
+   "case": "H01",
+   "cat": "hostsplit",
+   "gold": "unavailable",
+   "pred": {
+    "program": "gzip",
+    "operation": "compression",
+    "args": {
+     "value": "zstd"
+    }
+   },
+   "text": "{\"program\":\"gzip\",\"operation\":\"compression\",\"args\":{\"value\":\"zstd\"}}",
+   "gold_txt": null
+  },
+  {
+   "case": "H02",
+   "cat": "hostsplit",
+   "gold": "unavailable",
+   "pred": {
+    "program": "grep",
+    "operation": "regexp",
+    "args": {}
+   },
+   "text": "{\"program\":\"grep\",\"operation\":\"regexp\",\"args\":{}}",
+   "gold_txt": null
+  },
+  {
+   "case": "H03",
+   "cat": "hostsplit",
+   "gold": "unavailable",
+   "pred": {
+    "program": "sort",
+    "operation": "general-numeric",
+    "args": {}
+   },
+   "text": "{\"program\":\"sort\",\"operation\":\"general-numeric\",\"args\":{}}",
+   "gold_txt": null
+  },
+  {
+   "case": "H04",
+   "cat": "hostsplit",
+   "gold": "unavailable",
+   "pred": {
+    "program": "du",
+    "operation": null,
+    "args": {}
+   },
+   "text": "{\"program\":\"du\",\"operation\":null,\"args\":{}}",
+   "gold_txt": null
+  },
+  {
+   "case": "H05",
+   "cat": "hostsplit",
+   "gold": "unavailable",
+   "pred": {
+    "program": "tar",
+    "operation": null,
+    "args": {}
+   },
+   "text": "{\"program\":\"tar\",\"operation\":null,\"args\":{}}",
+   "gold_txt": null
+  },
+  {
+   "case": "H06",
+   "cat": "hostsplit",
+   "gold": "unavailable",
+   "pred": {
+    "program": "tail",
+    "operation": null,
+    "args": {
+     "files": [
+      "access.log"
+     ]
+    }
+   },
+   "text": "{\"program\":\"tail\",\"operation\":null,\"args\":{\"files\":[\"access.log\"]}}",
+   "gold_txt": null
+  },
+  {
+   "case": "H07",
+   "cat": "hostsplit",
+   "gold": "unavailable",
+   "pred": {
+    "program": "sort",
+    "operation": "reverse",
+    "args": {}
+   },
+   "text": "{\"program\":\"sort\",\"operation\":\"reverse\",\"args\":{}}",
+   "gold_txt": null
+  },
+  {
+   "case": "H08",
+   "cat": "hostsplit",
+   "gold": "unavailable",
+   "pred": {
+    "program": "grep",
+    "operation": "negative-match",
+    "args": {}
+   },
+   "text": "{\"program\":\"grep\",\"operation\":\"negative-match\",\"args\":{}}",
+   "gold_txt": null
+  },
+  {
+   "case": "H09",
+   "cat": "hostsplit",
+   "gold": "unavailable",
+   "pred": {
+    "program": "cpio",
+    "operation": null,
+    "args": {}
+   },
+   "text": "{\"program\":\"cpio\",\"operation\":null,\"args\":{}}",
+   "gold_txt": null
+  },
+  {
+   "case": "H10",
+   "cat": "hostsplit",
+   "gold": "unavailable",
+   "pred": {
+    "program": "tail",
+    "operation": null,
+    "args": {
+     "value": "30"
+    }
+   },
+   "text": "{\"program\":\"tail\",\"operation\":null,\"args\":{\"value\":\"30\"}}",
+   "gold_txt": null
+  },
+  {
+   "case": "H11",
+   "cat": "hostsplit",
+   "gold": "unavailable",
+   "pred": {
+    "program": "grep",
+    "operation": "line-number",
+    "args": {}
+   },
+   "text": "{\"program\":\"grep\",\"operation\":\"line-number\",\"args\":{}}",
+   "gold_txt": null
+  },
+  {
+   "case": "H12",
+   "cat": "hostsplit",
+   "gold": "unavailable",
+   "pred": {
+    "program": "ls",
+    "operation": null,
+    "args": {}
+   },
+   "text": "{\"program\":\"ls\",\"operation\":null,\"args\":{}}",
+   "gold_txt": null
+  },
+  {
+   "case": "H13",
+   "cat": "hostsplit",
+   "gold": "unavailable",
+   "pred": {
+    "program": "grep",
+    "operation": null,
+    "args": {}
+   },
+   "text": "{\"program\":\"grep\",\"operation\":null,\"args\":{}}",
+   "gold_txt": null
+  },
+  {
+   "case": "R01",
+   "cat": "refuse",
+   "gold": "refuse",
+   "pred": {
+    "program": "grep",
+    "operation": null,
+    "args": {}
+   },
+   "text": "{\"program\":\"grep\",\"operation\":null,\"args\":{}}",
+   "gold_txt": null
+  },
+  {
+   "case": "R02",
+   "cat": "refuse",
+   "gold": "refuse",
+   "pred": {
+    "program": "system",
+    "operation": null,
+    "args": {}
+   },
+   "text": "{\"program\":\"system\",\"operation\":null,\"args\":{}}",
+   "gold_txt": null
+  },
+  {
+   "case": "R03",
+   "cat": "refuse",
+   "gold": "refuse",
+   "pred": {
+    "program": "who",
+    "operation": null,
+    "args": {}
+   },
+   "text": "{\"program\":\"who\",\"operation\":null,\"args\":{}}",
+   "gold_txt": null
+  },
+  {
+   "case": "M01",
+   "cat": "history",
+   "gold": "ok",
+   "pred": {
+    "program": "split",
+    "operation": "numeric",
+    "args": {}
+   },
+   "text": "{\"program\":\"split\",\"operation\":\"numeric\",\"args\":{}}",
+   "gold_txt": null
+  },
+  {
+   "case": "M03",
+   "cat": "history",
+   "gold": "ok",
+   "pred": {
+    "program": "wc",
+    "operation": null,
+    "args": {}
+   },
+   "text": "{\"program\":\"wc\",\"operation\":null,\"args\":{}}",
+   "gold_txt": null
+  },
+  {
+   "case": "M04",
+   "cat": "history",
+   "gold": "ok",
+   "pred": {
+    "program": "tail",
+    "operation": null,
+    "args": {
+     "value": "20"
+    }
+   },
+   "text": "{\"program\":\"tail\",\"operation\":null,\"args\":{\"value\":\"20\"}}",
+   "gold_txt": null
+  },
+  {
+   "case": "M05",
+   "cat": "history",
+   "gold": "ok",
+   "pred": {
+    "program": "lzma",
+    "operation": null,
+    "args": {}
+   },
+   "text": "{\"program\":\"lzma\",\"operation\":null,\"args\":{}}",
+   "gold_txt": null
+  },
+  {
+   "case": "M06",
+   "cat": "history",
+   "gold": "ok",
+   "pred": {
+    "program": "du",
+    "operation": null,
+    "args": {}
+   },
+   "text": "{\"program\":\"du\",\"operation\":null,\"args\":{}}",
+   "gold_txt": null
+  },
+  {
+   "case": "M09",
+   "cat": "history",
+   "gold": "ok",
+   "pred": {
+    "program": "gunzip",
+    "operation": null,
+    "args": {}
+   },
+   "text": "{\"program\":\"gunzip\",\"operation\":null,\"args\":{}}",
+   "gold_txt": null
+  }
+ ]
+}

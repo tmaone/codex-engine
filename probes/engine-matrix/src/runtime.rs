@@ -20,7 +20,7 @@ use llama_cpp_2::context::LlamaContext;
 use llama_cpp_2::llama_backend::LlamaBackend;
 use llama_cpp_2::llama_batch::LlamaBatch;
 use llama_cpp_2::model::params::LlamaModelParams;
-use llama_cpp_2::model::LlamaModel;
+use llama_cpp_2::model::{LlamaLoraAdapter, LlamaModel};
 use llama_cpp_2::sampling::LlamaSampler;
 use serde_json::{json, Value};
 
@@ -101,8 +101,22 @@ fn matcher_for(
     Ok(llguidance::Matcher::new(Ok(p)))
 }
 
+/// Step R (2-R38): optional LoRA adapter on the runtime path (EM_LORA=<gguf>, EM_LORA_SCALE=1.0).
+pub fn lora_from_env(model: &mut LlamaModel) -> Option<LlamaLoraAdapter> {
+    let path = env::var("EM_LORA").ok().filter(|s| !s.is_empty())?;
+    let a = model.lora_adapter_init(&path).expect("lora adapter init failed");
+    eprintln!("lora: {path}");
+    Some(a)
+}
+
+pub fn lora_scale_from_env() -> f32 {
+    env::var("EM_LORA_SCALE").ok().and_then(|s| s.parse().ok()).unwrap_or(1.0)
+}
+
 pub fn cmd_runtime(model_path: &str, req_path: &str, out_path: &str) {
-    let l = load_model(model_path, 999);
+    let mut l = load_model(model_path, 999);
+    let mut adapter = lora_from_env(&mut l.model);
+    let lora_scale = lora_scale_from_env();
     let reqs = read_lines(req_path);
     eprintln!("runtime: {} requests, load_ms={:.0}", reqs.len(), l.load_ms);
 
@@ -131,6 +145,9 @@ pub fn cmd_runtime(model_path: &str, req_path: &str, out_path: &str) {
             .to_vec();
         let n_prompt = tokens.len();
         let mut ctx = new_ctx(&l, 4096, 4);
+        if let Some(a) = adapter.as_mut() {
+            ctx.lora_adapter_set(a, lora_scale).expect("lora adapter set failed");
+        }
         let t_prompt = Instant::now();
         let mut batch = LlamaBatch::new(4096, 1);
         batch.add_sequence(&tokens, 0, false).expect("batch add");

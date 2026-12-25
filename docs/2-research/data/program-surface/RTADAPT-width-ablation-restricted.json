@@ -1,0 +1,48 @@
+{
+ "base": {
+  "n_gold_admitted": 57,
+  "n_gold_lost": 14,
+  "all": {
+   "e2e_acc_all": 0.493,
+   "e2e_acc_ok_subset": 0.611,
+   "program_acc": 0.796,
+   "operation_acc": 0.667,
+   "slot_acc_norm": 0.611
+  },
+  "admitted_subset": {
+   "n": 57,
+   "e2e_acc_all": 0.596,
+   "e2e_acc_ok_subset": 0.75,
+   "program_acc": 0.909,
+   "operation_acc": 0.818,
+   "slot_acc_norm": 0.75
+  },
+  "lost_subset": {
+   "n": 14,
+   "e2e_acc_all": 0.071
+  }
+ },
+ "adapt": {
+  "n_gold_admitted": 57,
+  "n_gold_lost": 14,
+  "all": {
+   "e2e_acc_all": 0.31,
+   "e2e_acc_ok_subset": 0.37,
+   "program_acc": 0.778,
+   "operation_acc": 0.481,
+   "slot_acc_norm": 0.389
+  },
+  "admitted_subset": {
+   "n": 57,
+   "e2e_acc_all": 0.351,
+   "e2e_acc_ok_subset": 0.455,
+   "program_acc": 0.886,
+   "operation_acc": 0.545,
+   "slot_acc_norm": 0.477
+  },
+  "lost_subset": {
+   "n": 14,
+   "e2e_acc_all": 0.143
+  }
+ }
+}

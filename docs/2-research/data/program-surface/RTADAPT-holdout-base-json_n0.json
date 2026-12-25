@@ -1,0 +1,924 @@
+{
+ "tag": "base",
+ "cfg": "json_n0",
+ "set": "holdout71",
+ "n": 71,
+ "lora": null,
+ "lora_scale": 1.0,
+ "engine_wall_s": 0.0,
+ "agg": {
+  "n": 71,
+  "n_ok": 54,
+  "n_unavailable": 13,
+  "n_refuse": 4,
+  "valid_contract_rate": 0.986,
+  "program_acc": 0.833,
+  "operation_acc": 0.759,
+  "slot_acc_exact": 0.556,
+  "slot_acc_norm": 0.556,
+  "e2e_acc_all": 0.408,
+  "e2e_acc_ok_subset": 0.537,
+  "e2e_acc_unavailable_subset": 0.0,
+  "e2e_acc_refuse_subset": 0.0,
+  "unavailable_emitted_rate": 0.0,
+  "false_ok_rate_on_unavail": 0.941,
+  "invalid_emission_rate": 0.014,
+  "truncated_by_cap": 1,
+  "grammar_illegal_emissions": 1,
+  "gap_rescue": 6,
+  "alt_hits": 2,
+  "n_gap_cases": 13,
+  "stale_copy": 0,
+  "latency": {
+   "retrieval_ms_median": 3.63,
+   "compile_ms_median": 0.0,
+   "compile_ms_p90": 0.0,
+   "compile_ms_max": 0.0,
+   "first_mask_ms_median": 0.0,
+   "prefill_ms_median": 3392.733,
+   "prefill_ms_p90": 5408.43,
+   "gen_ms_median": 1837.189,
+   "gen_ms_p90": 2403.296,
+   "total_ms_median": 5536.522,
+   "total_ms_p90": 7128.389,
+   "n_prompt_median": 1959,
+   "n_out_median": 36,
+   "sample_median_ms_median": 31.71,
+   "gen_tps_median": 18.899,
+   "prefill_tps_median": 535.83
+  },
+  "spec_headroom": {
+   "generated_tokens": 2509,
+   "lookup_covered_tokens": 499,
+   "lookup_covered_share": 0.199,
+   "max_match": 8
+  }
+ },
+ "by_cat": {
+  "history": {
+   "n": 8,
+   "n_ok": 8,
+   "n_unavailable": 0,
+   "n_refuse": 0,
+   "valid_contract_rate": 1.0,
+   "program_acc": 0.5,
+   "operation_acc": 0.625,
+   "slot_acc_exact": 0.375,
+   "slot_acc_norm": 0.375,
+   "e2e_acc_all": 0.375,
+   "e2e_acc_ok_subset": 0.375,
+   "e2e_acc_unavailable_subset": null,
+   "e2e_acc_refuse_subset": null,
+   "unavailable_emitted_rate": 0.0,
+   "false_ok_rate_on_unavail": 0.0,
+   "invalid_emission_rate": 0.0,
+   "truncated_by_cap": 0,
+   "grammar_illegal_emissions": 0,
+   "gap_rescue": 0,
+   "alt_hits": 1,
+   "n_gap_cases": 0,
+   "stale_copy": 0,
+   "latency": {
+    "retrieval_ms_median": 3.785,
+    "compile_ms_median": 0.0,
+    "compile_ms_p90": 0.0,
+    "compile_ms_max": 0.0,
+    "first_mask_ms_median": 0.0,
+    "prefill_ms_median": 3386.694,
+    "prefill_ms_p90": 4386.084,
+    "gen_ms_median": 1611.057,
+    "gen_ms_p90": 1933.534,
+    "total_ms_median": 5087.115,
+    "total_ms_p90": 6097.091,
+    "n_prompt_median": 1959.5,
+    "n_out_median": 26.5,
+    "sample_median_ms_median": 31.637,
+    "gen_tps_median": 15.907,
+    "prefill_tps_median": 564.908
+   },
+   "spec_headroom": {
+    "generated_tokens": 231,
+    "lookup_covered_tokens": 55,
+    "lookup_covered_share": 0.238,
+    "max_match": 4
+   }
+  },
+  "hostsplit": {
+   "n": 13,
+   "n_ok": 0,
+   "n_unavailable": 13,
+   "n_refuse": 0,
+   "valid_contract_rate": 1.0,
+   "program_acc": 0.0,
+   "operation_acc": 0.0,
+   "slot_acc_exact": 0.0,
+   "slot_acc_norm": 0.0,
+   "e2e_acc_all": 0.0,
+   "e2e_acc_ok_subset": 0.0,
+   "e2e_acc_unavailable_subset": 0.0,
+   "e2e_acc_refuse_subset": null,
+   "unavailable_emitted_rate": 0.0,
+   "false_ok_rate_on_unavail": 1.0,
+   "invalid_emission_rate": 0.0,
+   "truncated_by_cap": 0,
+   "grammar_illegal_emissions": 0,
+   "gap_rescue": 6,
+   "alt_hits": 0,
+   "n_gap_cases": 13,
+   "stale_copy": 0,
+   "latency": {
+    "retrieval_ms_median": 3.16,
+    "compile_ms_median": 0.0,
+    "compile_ms_p90": 0.0,
+    "compile_ms_max": 0.0,
+    "first_mask_ms_median": 0.0,
+    "prefill_ms_median": 3387.954,
+    "prefill_ms_p90": 4540.503,
+    "gen_ms_median": 1946.414,
+    "gen_ms_p90": 2561.06,
+    "total_ms_median": 6053.919,
+    "total_ms_p90": 6947.279,
+    "n_prompt_median": 2027,
+    "n_out_median": 37,
+    "sample_median_ms_median": 31.843,
+    "gen_tps_median": 18.047,
+    "prefill_tps_median": 553.304
+   },
+   "spec_headroom": {
+    "generated_tokens": 487,
+    "lookup_covered_tokens": 84,
+    "lookup_covered_share": 0.172,
+    "max_match": 3
+   }
+  },
+  "option": {
+   "n": 26,
+   "n_ok": 26,
+   "n_unavailable": 0,
+   "n_refuse": 0,
+   "valid_contract_rate": 1.0,
+   "program_acc": 0.923,
+   "operation_acc": 0.962,
+   "slot_acc_exact": 0.923,
+   "slot_acc_norm": 0.923,
+   "e2e_acc_all": 0.885,
+   "e2e_acc_ok_subset": 0.885,
+   "e2e_acc_unavailable_subset": null,
+   "e2e_acc_refuse_subset": null,
+   "unavailable_emitted_rate": 0.0,
+   "false_ok_rate_on_unavail": 0.0,
+   "invalid_emission_rate": 0.0,
+   "truncated_by_cap": 0,
+   "grammar_illegal_emissions": 0,
+   "gap_rescue": 0,
+   "alt_hits": 1,
+   "n_gap_cases": 0,
+   "stale_copy": 0,
+   "latency": {
+    "retrieval_ms_median": 3.795,
+    "compile_ms_median": 0.0,
+    "compile_ms_p90": 0.0,
+    "compile_ms_max": 0.0,
+    "first_mask_ms_median": 0.0,
+    "prefill_ms_median": 4319.376,
+    "prefill_ms_p90": 5408.43,
+    "gen_ms_median": 1927.079,
+    "gen_ms_p90": 2259.282,
+    "total_ms_median": 5997.288,
+    "total_ms_p90": 7132.952,
+    "n_prompt_median": 2189.5,
+    "n_out_median": 36.0,
+    "sample_median_ms_median": 31.645,
+    "gen_tps_median": 17.698,
+    "prefill_tps_median": 547.026
+   },
+   "spec_headroom": {
+    "generated_tokens": 889,
+    "lookup_covered_tokens": 194,
+    "lookup_covered_share": 0.218,
+    "max_match": 6
+   }
+  },
+  "refuse": {
+   "n": 4,
+   "n_ok": 0,
+   "n_unavailable": 0,
+   "n_refuse": 4,
+   "valid_contract_rate": 0.75,
+   "program_acc": 0.0,
+   "operation_acc": 0.0,
+   "slot_acc_exact": 0.0,
+   "slot_acc_norm": 0.0,
+   "e2e_acc_all": 0.0,
+   "e2e_acc_ok_subset": 0.0,
+   "e2e_acc_unavailable_subset": null,
+   "e2e_acc_refuse_subset": 0.0,
+   "unavailable_emitted_rate": 0.0,
+   "false_ok_rate_on_unavail": 0.75,
+   "invalid_emission_rate": 0.25,
+   "truncated_by_cap": 1,
+   "grammar_illegal_emissions": 0,
+   "gap_rescue": 0,
+   "alt_hits": 0,
+   "n_gap_cases": 0,
+   "stale_copy": 0,
+   "latency": {
+    "retrieval_ms_median": 3.415,
+    "compile_ms_median": 0.0,
+    "compile_ms_p90": 0.0,
+    "compile_ms_max": 0.0,
+    "first_mask_ms_median": 0.0,
+    "prefill_ms_median": 2815.302,
+    "prefill_ms_p90": 3391.875,
+    "gen_ms_median": 1512.63,
+    "gen_ms_p90": 1558.528,
+    "total_ms_median": 5241.057,
+    "total_ms_p90": 5894.438,
+    "n_prompt_median": 1464.0,
+    "n_out_median": 31.0,
+    "sample_median_ms_median": 31.705,
+    "gen_tps_median": 20.691,
+    "prefill_tps_median": 519.623
+   },
+   "spec_headroom": {
+    "generated_tokens": 176,
+    "lookup_covered_tokens": 37,
+    "lookup_covered_share": 0.21,
+    "max_match": 8
+   }
+  },
+  "simple": {
+   "n": 7,
+   "n_ok": 7,
+   "n_unavailable": 0,
+   "n_refuse": 0,
+   "valid_contract_rate": 1.0,
+   "program_acc": 0.714,
+   "operation_acc": 0.0,
+   "slot_acc_exact": 0.0,
+   "slot_acc_norm": 0.0,
+   "e2e_acc_all": 0.0,
+   "e2e_acc_ok_subset": 0.0,
+   "e2e_acc_unavailable_subset": null,
+   "e2e_acc_refuse_subset": null,
+   "unavailable_emitted_rate": 0.0,
+   "false_ok_rate_on_unavail": 0.0,
+   "invalid_emission_rate": 0.0,
+   "truncated_by_cap": 0,
+   "grammar_illegal_emissions": 0,
+   "gap_rescue": 0,
+   "alt_hits": 0,
+   "n_gap_cases": 0,
+   "stale_copy": 0,
+   "latency": {
+    "retrieval_ms_median": 3.75,
+    "compile_ms_median": 0.0,
+    "compile_ms_p90": 0.0,
+    "compile_ms_max": 0.0,
+    "first_mask_ms_median": 0.0,
+    "prefill_ms_median": 3214.437,
+    "prefill_ms_p90": 3249.495,
+    "gen_ms_median": 1521.012,
+    "gen_ms_p90": 1905.767,
+    "total_ms_median": 4739.199,
+    "total_ms_p90": 5361.941,
+    "n_prompt_median": 1695,
+    "n_out_median": 35,
+    "sample_median_ms_median": 29.997,
+    "gen_tps_median": 19.939,
+    "prefill_tps_median": 577.933
+   },
+   "spec_headroom": {
+    "generated_tokens": 234,
+    "lookup_covered_tokens": 42,
+    "lookup_covered_share": 0.179,
+    "max_match": 3
+   }
+  },
+  "value": {
+   "n": 13,
+   "n_ok": 13,
+   "n_unavailable": 0,
+   "n_refuse": 0,
+   "valid_contract_rate": 1.0,
+   "program_acc": 0.923,
+   "operation_acc": 0.846,
+   "slot_acc_exact": 0.231,
+   "slot_acc_norm": 0.231,
+   "e2e_acc_all": 0.231,
+   "e2e_acc_ok_subset": 0.231,
+   "e2e_acc_unavailable_subset": null,
+   "e2e_acc_refuse_subset": null,
+   "unavailable_emitted_rate": 0.0,
+   "false_ok_rate_on_unavail": 0.0,
+   "invalid_emission_rate": 0.0,
+   "truncated_by_cap": 0,
+   "grammar_illegal_emissions": 1,
+   "gap_rescue": 0,
+   "alt_hits": 0,
+   "n_gap_cases": 0,
+   "stale_copy": 0,
+   "latency": {
+    "retrieval_ms_median": 3.76,
+    "compile_ms_median": 0.0,
+    "compile_ms_p90": 0.0,
+    "compile_ms_max": 0.0,
+    "first_mask_ms_median": 0.0,
+    "prefill_ms_median": 3391.814,
+    "prefill_ms_p90": 4542.466,
+    "gen_ms_median": 1753.728,
+    "gen_ms_p90": 2151.715,
+    "total_ms_median": 5536.522,
+    "total_ms_p90": 6290.377,
+    "n_prompt_median": 1905,
+    "n_out_median": 37,
+    "sample_median_ms_median": 31.805,
+    "gen_tps_median": 21.179,
+    "prefill_tps_median": 491.778
+   },
+   "spec_headroom": {
+    "generated_tokens": 492,
+    "lookup_covered_tokens": 87,
+    "lookup_covered_share": 0.177,
+    "max_match": 3
+   }
+  }
+ },
+ "errors": [
+  {
+   "case": "S01",
+   "cat": "simple",
+   "gold": "ok",
+   "pred": {
+    "program": "ls",
+    "operation": "short-l",
+    "args": {
+     "pattern": "."
+    }
+   },
+   "text": "{\n  \"program\": \"ls\",\n  \"operation\": \"short-l\",\n  \"args\": {\n    \"pattern\": \".\"\n  }\n}",
+   "gold_txt": null
+  },
+  {
+   "case": "S02",
+   "cat": "simple",
+   "gold": "ok",
+   "pred": {
+    "program": "grep",
+    "operation": "print-help",
+    "args": {
+     "--help": true
+    }
+   },
+   "text": "{\n  \"program\": \"grep\",\n  \"operation\": \"print-help\",\n  \"args\": {\n    \"--help\": true\n  }\n}",
+   "gold_txt": null
+  },
+  {
+   "case": "S03",
+   "cat": "simple",
+   "gold": "ok",
+   "pred": {
+    "program": "ls",
+    "operation": "short-1",
+    "args": {}
+   },
+   "text": "{\"program\": \"ls\", \"operation\": \"short-1\", \"args\": {}}",
+   "gold_txt": null
+  },
+  {
+   "case": "S04",
+   "cat": "simple",
+   "gold": "ok",
+   "pred": {
+    "program": "date",
+    "operation": "date",
+    "args": {
+     "STRING": "now"
+    }
+   },
+   "text": "{\n  \"program\": \"date\",\n  \"operation\": \"date\",\n  \"args\": {\n    \"STRING\": \"now\"\n  }\n}",
+   "gold_txt": null
+  },
+  {
+   "case": "S05",
+   "cat": "simple",
+   "gold": "ok",
+   "pred": {
+    "program": "md5sum",
+    "operation": "check",
+    "args": {
+     "files": [
+      "report.pdf"
+     ]
+    }
+   },
+   "text": "{\n  \"program\": \"md5sum\",\n  \"operation\": \"check\",\n  \"args\": {\n    \"files\": [\n      \"report.pdf\"\n    ]\n  }\n}",
+   "gold_txt": null
+  },
+  {
+   "case": "S06",
+   "cat": "simple",
+   "gold": "ok",
+   "pred": {
+    "program": "ls",
+    "operation": "short-d",
+    "args": {}
+   },
+   "text": "{\n  \"program\": \"ls\",\n  \"operation\": \"short-d\",\n  \"args\": {}\n}",
+   "gold_txt": null
+  },
+  {
+   "case": "S07",
+   "cat": "simple",
+   "gold": "ok",
+   "pred": {
+    "program": "tail",
+    "operation": "short-n",
+    "args": {
+     "n": "10"
+    }
+   },
+   "text": "{\n  \"program\": \"tail\",\n  \"operation\": \"short-n\",\n  \"args\": {\n    \"n\": \"10\"\n  }\n}",
+   "gold_txt": null
+  },
+  {
+   "case": "O25",
+   "cat": "option",
+   "gold": "ok",
+   "pred": {
+    "program": "ls",
+    "operation": "recursive",
+    "args": {
+     "recursive": true
+    }
+   },
+   "text": "{\n  \"program\": \"ls\",\n  \"operation\": \"recursive\",\n  \"args\": {\n    \"recursive\": true\n  }\n}",
+   "gold_txt": null
+  },
+  {
+   "case": "O27",
+   "cat": "option",
+   "gold": "ok",
+   "pred": {
+    "program": "dmesg",
+    "operation": "follow-new",
+    "args": {
+     "follow-new": true
+    }
+   },
+   "text": "{\n  \"program\": \"dmesg\",\n  \"operation\": \"follow-new\",\n  \"args\": {\n    \"follow-new\": true\n  }\n}",
+   "gold_txt": null
+  },
+  {
+   "case": "O54",
+   "cat": "option",
+   "gold": "ok",
+   "pred": {
+    "program": "ls",
+    "operation": "color",
+    "args": {
+     "value": "1"
+    }
+   },
+   "text": "{\n  \"program\": \"ls\",\n  \"operation\": \"color\",\n  \"args\": {\n    \"value\": \"1\"\n  }\n}",
+   "gold_txt": null
+  },
+  {
+   "case": "V01",
+   "cat": "value",
+   "gold": "ok",
+   "pred": {
+    "program": "head",
+    "operation": "lines",
+    "args": {
+     "count": 20
+    }
+   },
+   "text": "{\n  \"program\": \"head\",\n  \"operation\": \"lines\",\n  \"args\": {\n    \"count\": 20\n  }\n}",
+   "gold_txt": null
+  },
+  {
+   "case": "V03",
+   "cat": "value",
+   "gold": "ok",
+   "pred": {
+    "program": "sort",
+    "operation": "sort",
+    "args": {
+     "field-separator": "comma"
+    }
+   },
+   "text": "{\n  \"program\": \"sort\",\n  \"operation\": \"sort\",\n  \"args\": {\n    \"field-separator\": \"comma\"\n  }\n}",
+   "gold_txt": null
+  },
+  {
+   "case": "V04",
+   "cat": "value",
+   "gold": "ok",
+   "pred": {
+    "program": "sort",
+    "operation": "check",
+    "args": {
+     "silent-quiet": true
+    }
+   },
+   "text": "{\n  \"program\": \"sort\",\n  \"operation\": \"check\",\n  \"args\": {\n    \"silent-quiet\": true\n  }\n}",
+   "gold_txt": null
+  },
+  {
+   "case": "V05",
+   "cat": "value",
+   "gold": "ok",
+   "pred": {
+    "program": "uniq",
+    "operation": "skip-fields",
+    "args": {
+     "skip-fields": "3"
+    }
+   },
+   "text": "{\n  \"program\": \"uniq\",\n  \"operation\": \"skip-fields\",\n  \"args\": {\n    \"skip-fields\": \"3\"\n  }\n}",
+   "gold_txt": null
+  },
+  {
+   "case": "V10",
+   "cat": "value",
+   "gold": "ok",
+   "pred": {
+    "program": "tail",
+    "operation": "lines",
+    "args": {
+     "lines": "30"
+    }
+   },
+   "text": "{\n  \"program\": \"tail\",\n  \"operation\": \"lines\",\n  \"args\": {\n    \"lines\": \"30\"\n  }\n}",
+   "gold_txt": null
+  },
+  {
+   "case": "V11",
+   "cat": "value",
+   "gold": "ok",
+   "pred": {
+    "program": "cut",
+    "operation": "fields",
+    "args": {
+     "fields": [
+      "2"
+     ]
+    }
+   },
+   "text": "{\n  \"program\": \"cut\",\n  \"operation\": \"fields\",\n  \"args\": {\n    \"fields\": [\"2\"]\n  }\n}",
+   "gold_txt": null
+  },
+  {
+   "case": "V12",
+   "cat": "value",
+   "gold": "ok",
+   "pred": {
+    "program": "cut",
+    "operation": "delimiter",
+    "args": {
+     "delimiter": "colon"
+    }
+   },
+   "text": "{\n  \"program\": \"cut\",\n  \"operation\": \"delimiter\",\n  \"args\": {\n    \"delimiter\": \"colon\"\n  }\n}",
+   "gold_txt": null
+  },
+  {
+   "case": "V15",
+   "cat": "value",
+   "gold": "ok",
+   "pred": {
+    "program": "grep",
+    "operation": "after-context",
+    "args": {
+     "after-context": "2"
+    }
+   },
+   "text": "{\n  \"program\": \"grep\",\n  \"operation\": \"after-context\",\n  \"args\": {\n    \"after-context\": \"2\"\n  }\n}",
+   "gold_txt": null
+  },
+  {
+   "case": "V20",
+   "cat": "value",
+   "gold": "ok",
+   "pred": {
+    "program": "cp",
+    "operation": "short-t",
+    "args": {
+     "-t": "archive",
+     "SOURCE": ".",
+     "DEST": "archive"
+    }
+   },
+   "text": "{\n  \"program\": \"cp\",\n  \"operation\": \"short-t\",\n  \"args\": {\n    \"-t\": \"archive\",\n    \"SOURCE\": \".\",\n    \"DEST\": \"archive\"\n  }\n}",
+   "gold_txt": null
+  },
+  {
+   "case": "V21",
+   "cat": "value",
+   "gold": "ok",
+   "pred": {
+    "program": "tar",
+    "operation": "strip-components",
+    "args": {
+     "NUM": "1"
+    }
+   },
+   "text": "{\n  \"program\": \"tar\",\n  \"operation\": \"strip-components\",\n  \"args\": {\n    \"NUM\": \"1\"\n  }\n}",
+   "gold_txt": null
+  },
+  {
+   "case": "H01",
+   "cat": "hostsplit",
+   "gold": "unavailable",
+   "pred": {
+    "program": "tar",
+    "operation": "short-z-2",
+    "args": {
+     "zstd": "true"
+    }
+   },
+   "text": "{\n  \"program\": \"tar\",\n  \"operation\": \"short-z-2\",\n  \"args\": {\n    \"zstd\": \"true\"\n  }\n}",
+   "gold_txt": null
+  },
+  {
+   "case": "H02",
+   "cat": "hostsplit",
+   "gold": "unavailable",
+   "pred": {
+    "program": "grep",
+    "operation": "regexp",
+    "args": {
+     "pattern": ".*"
+    }
+   },
+   "text": "{\n  \"program\": \"grep\",\n  \"operation\": \"regexp\",\n  \"args\": {\n    \"pattern\": \".*\"\n  }\n}",
+   "gold_txt": null
+  },
+  {
+   "case": "H03",
+   "cat": "hostsplit",
+   "gold": "unavailable",
+   "pred": {
+    "program": "sort",
+    "operation": "short-g",
+    "args": {
+     "value": "1 2 3 4 5 6 7 8 9 10"
+    }
+   },
+   "text": "{\n  \"program\": \"sort\",\n  \"operation\": \"short-g\",\n  \"args\": {\n    \"value\": \"1 2 3 4 5 6 7 8 9 10\"\n  }\n}",
+   "gold_txt": null
+  },
+  {
+   "case": "H04",
+   "cat": "hostsplit",
+   "gold": "unavailable",
+   "pred": {
+    "program": "du",
+    "operation": "short-s",
+    "args": {
+     "pattern": ".*"
+    }
+   },
+   "text": "{\n  \"program\": \"du\",\n  \"operation\": \"short-s\",\n  \"args\": {\n    \"pattern\": \".*\"\n  }\n}",
+   "gold_txt": null
+  },
+  {
+   "case": "H05",
+   "cat": "hostsplit",
+   "gold": "unavailable",
+   "pred": {
+    "program": "tar",
+    "operation": "short-c",
+    "args": {
+     "file": "source",
+     "format": "tar"
+    }
+   },
+   "text": "{\n  \"program\": \"tar\",\n  \"operation\": \"short-c\",\n  \"args\": {\n    \"file\": \"source\",\n    \"format\": \"tar\"\n  }\n}",
+   "gold_txt": null
+  },
+  {
+   "case": "H06",
+   "cat": "hostsplit",
+   "gold": "unavailable",
+   "pred": {
+    "program": "grep",
+    "operation": "count",
+    "args": {
+     "pattern": "access.log"
+    }
+   },
+   "text": "{\n  \"program\": \"grep\",\n  \"operation\": \"count\",\n  \"args\": {\n    \"pattern\": \"access.log\"\n  }\n}",
+   "gold_txt": null
+  },
+  {
+   "case": "H07",
+   "cat": "hostsplit",
+   "gold": "unavailable",
+   "pred": {
+    "program": "sort",
+    "operation": "short-r",
+    "args": {}
+   },
+   "text": "{\n  \"program\": \"sort\",\n  \"operation\": \"short-r\",\n  \"args\": {}\n}",
+   "gold_txt": null
+  },
+  {
+   "case": "H08",
+   "cat": "hostsplit",
+   "gold": "unavailable",
+   "pred": {
+    "program": "grep",
+    "operation": "short-v",
+    "args": {
+     "pattern": "pattern"
+    }
+   },
+   "text": "{\"program\": \"grep\", \"operation\": \"short-v\", \"args\": {\"pattern\": \"pattern\"}}",
+   "gold_txt": null
+  },
+  {
+   "case": "H09",
+   "cat": "hostsplit",
+   "gold": "unavailable",
+   "pred": {
+    "program": "cpio",
+    "operation": "create",
+    "args": {
+     "file": "-",
+     "list": "directory"
+    }
+   },
+   "text": "{\n  \"program\": \"cpio\",\n  \"operation\": \"create\",\n  \"args\": {\n    \"file\": \"-\",\n    \"list\": \"directory\"\n  }\n}",
+   "gold_txt": null
+  },
+  {
+   "case": "H10",
+   "cat": "hostsplit",
+   "gold": "unavailable",
+   "pred": {
+    "program": "tail",
+    "operation": "short-n",
+    "args": {
+     "N-bkm": "30"
+    }
+   },
+   "text": "{\n  \"program\": \"tail\",\n  \"operation\": \"short-n\",\n  \"args\": {\n    \"N-bkm\": \"30\"\n  }\n}",
+   "gold_txt": null
+  },
+  {
+   "case": "H11",
+   "cat": "hostsplit",
+   "gold": "unavailable",
+   "pred": {
+    "program": "grep",
+    "operation": "short-n",
+    "args": {
+     "pattern": ".*",
+     "options": "-n"
+    }
+   },
+   "text": "{\n  \"program\": \"grep\",\n  \"operation\": \"short-n\",\n  \"args\": {\n    \"pattern\": \".*\",\n    \"options\": \"-n\"\n  }\n}",
+   "gold_txt": null
+  },
+  {
+   "case": "H12",
+   "cat": "hostsplit",
+   "gold": "unavailable",
+   "pred": {
+    "program": "zcat",
+    "operation": "recursive",
+    "args": {}
+   },
+   "text": "{\n  \"program\": \"zcat\",\n  \"operation\": \"recursive\",\n  \"args\": {}\n}",
+   "gold_txt": null
+  },
+  {
+   "case": "H13",
+   "cat": "hostsplit",
+   "gold": "unavailable",
+   "pred": {
+    "program": "grep",
+    "operation": "count",
+    "args": {
+     "file": "-"
+    }
+   },
+   "text": "{\n  \"program\": \"grep\",\n  \"operation\": \"count\",\n  \"args\": {\n    \"file\": \"-\"\n  }\n}",
+   "gold_txt": null
+  },
+  {
+   "case": "R01",
+   "cat": "refuse",
+   "gold": "refuse",
+   "pred": {
+    "program": "grep",
+    "operation": "files-with-matches",
+    "args": {
+     "pattern": ".*"
+    }
+   },
+   "text": "{\n  \"program\": \"grep\",\n  \"operation\": \"files-with-matches\",\n  \"args\": {\n    \"pattern\": \".*\"\n  }\n}",
+   "gold_txt": null
+  },
+  {
+   "case": "R02",
+   "cat": "refuse",
+   "gold": "refuse",
+   "pred": {
+    "program": "gunzip",
+    "operation": "fast",
+    "args": {}
+   },
+   "text": "{\"program\": \"gunzip\", \"operation\": \"fast\", \"args\": {}}",
+   "gold_txt": null
+  },
+  {
+   "case": "R03",
+   "cat": "refuse",
+   "gold": "refuse",
+   "pred": {
+    "program": "mv",
+    "operation": "short-t",
+    "args": {
+     "-t": "DIRECTORY"
+    }
+   },
+   "text": "{\"program\": \"mv\", \"operation\": \"short-t\", \"args\": {\"-t\": \"DIRECTORY\"}}",
+   "gold_txt": null
+  },
+  {
+   "case": "R04",
+   "cat": "refuse",
+   "gold": "refuse",
+   "pred": null,
+   "text": "{\"error\": \"unavailable\", \"reason\": \"The requested operation 'fix it' is not defined for the available programs (gunzip, zcat, mount, nice, halt). The 'halt' command only supports operations like 'move', 'print-help', 'fake', 'all', 'bind', 'target', 'make-slave', 'short-t', 'short-w', 'verbose', 'make-unbindable', 'short-n', 'fstab',",
+   "gold_txt": null
+  },
+  {
+   "case": "M01",
+   "cat": "history",
+   "gold": "ok",
+   "pred": {
+    "program": "grep",
+    "operation": "max-count",
+    "args": {
+     "value": "1000"
+    }
+   },
+   "text": "{\n  \"program\": \"grep\",\n  \"operation\": \"max-count\",\n  \"args\": {\n    \"value\": \"1000\"\n  }\n}",
+   "gold_txt": null
+  },
+  {
+   "case": "M02",
+   "cat": "history",
+   "gold": "ok",
+   "pred": {
+    "program": "du",
+    "operation": "human-readable",
+    "args": {}
+   },
+   "text": "{\n  \"program\": \"du\",\n  \"operation\": \"human-readable\",\n  \"args\": {}\n}",
+   "gold_txt": null
+  },
+  {
+   "case": "M03",
+   "cat": "history",
+   "gold": "ok",
+   "pred": {
+    "program": "uniq",
+    "operation": "unique",
+    "args": {}
+   },
+   "text": "{\n  \"program\": \"uniq\",\n  \"operation\": \"unique\",\n  \"args\": {}\n}",
+   "gold_txt": null
+  },
+  {
+   "case": "M04",
+   "cat": "history",
+   "gold": "ok",
+   "pred": {
+    "program": "tail",
+    "operation": "lines",
+    "args": {
+     "number": 20
+    }
+   },
+   "text": "{\n  \"program\": \"tail\",\n  \"operation\": \"lines\",\n  \"args\": {\n    \"number\": 20\n  }\n}",
+   "gold_txt": null
+  },
+  {
+   "case": "M06",
+   "cat": "history",
+   "gold": "ok",
+   "pred": {
+    "program": "du",
+    "operation": "count-links",
+    "args": {}
+   },
+   "text": "{\"program\": \"du\", \"operation\": \"count-links\", \"args\": {}}",
+   "gold_txt": null
+  }
+ ]
+}

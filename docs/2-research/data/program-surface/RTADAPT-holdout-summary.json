@@ -1,0 +1,134 @@
+{
+ "adapt-grammar_n0": {
+  "n": 71,
+  "e2e_all": 0.366,
+  "e2e_ok": 0.463,
+  "program": 0.796,
+  "operation": 0.574,
+  "slot_norm": 0.481,
+  "false_ok": 0.941,
+  "unavail_emitted": 0.0,
+  "invalid": 0.0,
+  "grammar_illegal": 0,
+  "truncated": 0,
+  "gap_rescue": 3,
+  "latency_total_ms": 5355.546,
+  "latency_prefill_ms": 3820.253,
+  "latency_gen_ms": 1243.878,
+  "by_cat_e2e": {
+   "history": 0.375,
+   "hostsplit": 0.0,
+   "option": 0.538,
+   "refuse": 0.25,
+   "simple": 0.714,
+   "value": 0.231
+  },
+  "by_cat_e2e_ok": {
+   "history": 0.375,
+   "hostsplit": 0.0,
+   "option": 0.538,
+   "refuse": 0.0,
+   "simple": 0.714,
+   "value": 0.231
+  }
+ },
+ "adapt_json-json_n0": {
+  "n": 71,
+  "e2e_all": 0.296,
+  "e2e_ok": 0.37,
+  "program": 0.796,
+  "operation": 0.519,
+  "slot_norm": 0.37,
+  "false_ok": 0.941,
+  "unavail_emitted": 0.0,
+  "invalid": 0.014,
+  "grammar_illegal": 19,
+  "truncated": 0,
+  "gap_rescue": 0,
+  "latency_total_ms": 5436.784,
+  "latency_prefill_ms": 3844.261,
+  "latency_gen_ms": 1272.977,
+  "by_cat_e2e": {
+   "history": 0.25,
+   "hostsplit": 0.0,
+   "option": 0.385,
+   "refuse": 0.25,
+   "simple": 0.714,
+   "value": 0.231
+  },
+  "by_cat_e2e_ok": {
+   "history": 0.25,
+   "hostsplit": 0.0,
+   "option": 0.385,
+   "refuse": 0.0,
+   "simple": 0.714,
+   "value": 0.231
+  }
+ },
+ "base-grammar_n0": {
+  "n": 71,
+  "e2e_all": 0.535,
+  "e2e_ok": 0.704,
+  "program": 0.833,
+  "operation": 0.778,
+  "slot_norm": 0.722,
+  "false_ok": 0.941,
+  "unavail_emitted": 0.0,
+  "invalid": 0.014,
+  "grammar_illegal": 0,
+  "truncated": 1,
+  "gap_rescue": 6,
+  "latency_total_ms": 5322.058,
+  "latency_prefill_ms": 3222.56,
+  "latency_gen_ms": 1827.317,
+  "by_cat_e2e": {
+   "history": 0.5,
+   "hostsplit": 0.0,
+   "option": 0.885,
+   "refuse": 0.0,
+   "simple": 0.0,
+   "value": 0.846
+  },
+  "by_cat_e2e_ok": {
+   "history": 0.5,
+   "hostsplit": 0.0,
+   "option": 0.885,
+   "refuse": 0.0,
+   "simple": 0.0,
+   "value": 0.846
+  }
+ },
+ "base-json_n0": {
+  "n": 71,
+  "e2e_all": 0.408,
+  "e2e_ok": 0.537,
+  "program": 0.833,
+  "operation": 0.759,
+  "slot_norm": 0.556,
+  "false_ok": 0.941,
+  "unavail_emitted": 0.0,
+  "invalid": 0.014,
+  "grammar_illegal": 1,
+  "truncated": 1,
+  "gap_rescue": 6,
+  "latency_total_ms": 5536.522,
+  "latency_prefill_ms": 3392.733,
+  "latency_gen_ms": 1837.189,
+  "by_cat_e2e": {
+   "history": 0.375,
+   "hostsplit": 0.0,
+   "option": 0.885,
+   "refuse": 0.0,
+   "simple": 0.0,
+   "value": 0.231
+  },
+  "by_cat_e2e_ok": {
+   "history": 0.375,
+   "hostsplit": 0.0,
+   "option": 0.885,
+   "refuse": 0.0,
+   "simple": 0.0,
+   "value": 0.231
+  }
+ }
+}

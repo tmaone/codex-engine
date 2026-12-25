@@ -300,7 +300,9 @@ pub fn cmd_turnbench(model_path: &str, cases_path: &str, out_path: &str) {
     let k = Knobs::from_env();
     let mode = g("EM_TB_MODE", "cold");
     let rss_base = rss_kb();
-    let (backend, model, load_ms) = load(model_path, &k);
+    let (backend, mut model, load_ms) = load(model_path, &k);
+    let mut adapter = crate::runtime::lora_from_env(&mut model);
+    let lora_scale = crate::runtime::lora_scale_from_env();
     let rss_load = rss_kb();
     let devs = devices();
 
@@ -352,6 +354,9 @@ pub fn cmd_turnbench(model_path: &str, cases_path: &str, out_path: &str) {
         "cold" => {
             for c in &cases {
                 let mut ctx = model.new_context(&backend, k.ctx_params()).expect("context failed");
+                if let Some(a) = adapter.as_mut() {
+                    ctx.lora_adapter_set(a, lora_scale).expect("lora adapter set failed");
+                }
                 if rss_ctx == 0.0 {
                     rss_ctx = rss_kb();
                 }
@@ -376,6 +381,9 @@ pub fn cmd_turnbench(model_path: &str, cases_path: &str, out_path: &str) {
             // kv_cache_seq_rm (hybrid models need recurrent-state rollback, EM_RS).
             let c0 = &cases[0];
             let mut ctx = model.new_context(&backend, k.ctx_params()).expect("context failed");
+            if let Some(a) = adapter.as_mut() {
+                ctx.lora_adapter_set(a, lora_scale).expect("lora adapter set failed");
+            }
             rss_ctx = rss_kb();
             let mut first: Vec<i32> = c0.prefix_toks.clone();
             first.extend_from_slice(&c0.suffix_toks);
@@ -428,6 +436,9 @@ pub fn cmd_turnbench(model_path: &str, cases_path: &str, out_path: &str) {
             // every turn ("state1"): the in-process steady-state path.
             let c0 = &cases[0];
             let mut ctx = model.new_context(&backend, k.ctx_params()).expect("context failed");
+            if let Some(a) = adapter.as_mut() {
+                ctx.lora_adapter_set(a, lora_scale).expect("lora adapter set failed");
+            }
             rss_ctx = rss_kb();
             let prefill_prefix =
                 decode_chunked(&mut ctx, &c0.prefix_toks, 0, k.n_batch).expect("prefix prefill");
@@ -469,6 +480,9 @@ pub fn cmd_turnbench(model_path: &str, cases_path: &str, out_path: &str) {
                     None => {
                         ctx2_storage =
                             model.new_context(&backend, k.ctx_params()).expect("context failed");
+                        if let Some(a) = adapter.as_mut() {
+                            ctx2_storage.lora_adapter_set(a, lora_scale).expect("lora adapter set failed");
+                        }
                         ctx_create_ms = tc.elapsed().as_secs_f64() * 1000.0;
                         &mut ctx2_storage
                     }
