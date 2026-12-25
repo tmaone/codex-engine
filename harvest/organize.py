@@ -56,21 +56,53 @@ def main():
                 owners[parts[0]] = parts[1]
 
     # extract tars once into raw/_x
+    # Symlinked man pages (uutils `rust-*-` aliases, gcc `*-gnu-*` aliases, POSIX `.2const`/`.3`
+    # pages) are stored by tar as SYMLINK members pointing at the real page in the same tree.  The
+    # baseline skipped every non-regular member, which silently dropped 2,232 man pages on Ubuntu
+    # 26.04 (man2 860 -> 498).  Symlinks/hardlinks inside the corpus are therefore dereferenced:
+    # the content of the target member is written under the link's name (same for `tar -h`).
     xdir = os.path.join(raw, '_x')
     os.makedirs(xdir, exist_ok=True)
     for t in sorted(os.listdir(os.path.join(raw, 'tar'))):
         if t.endswith('.tar'):
+            links = []
+            done = {}            # archive name -> extracted path
             with tarfile.open(os.path.join(raw, 'tar', t)) as tf:
                 for m in tf:
-                    if not m.isfile():
-                        continue  # skip symlinks (.so stubs), dirs, devices
-                    dstp = os.path.join(xdir, m.name.lstrip('./'))
+                    if m.isfile():
+                        dstp = os.path.join(xdir, m.name.lstrip('./'))
+                        os.makedirs(os.path.dirname(dstp), exist_ok=True)
+                        src = tf.extractfile(m)
+                        if src is None:
+                            continue
+                        with open(dstp, 'wb') as out:
+                            shutil.copyfileobj(src, out)
+                        done[m.name] = dstp
+                    elif m.issym() or m.islnk():
+                        # symlink: relative to the member's directory; hardlink: archive-root path
+                        tgt = (os.path.normpath(os.path.join(os.path.dirname(m.name), m.linkname))
+                               if m.issym() else m.linkname)
+                        links.append((m.name, tgt.lstrip('./')))
+                # second pass: resolve link chains against extracted regular members
+                linkmap = dict(links)
+                for name, tgt in links:
+                    seen = 0
+                    while tgt not in done and seen < 8:
+                        nxt = linkmap.get(tgt)
+                        if not nxt:
+                            break
+                        tgt = nxt
+                        seen += 1
+                    if tgt not in done:
+                        continue          # a link to a file outside the corpus (.so, dir): skip
+                    dstp = os.path.join(xdir, name.lstrip('./'))
                     os.makedirs(os.path.dirname(dstp), exist_ok=True)
-                    src = tf.extractfile(m)
-                    if src is None:
+                    try:
+                        shutil.copyfile(done[tgt], dstp)
+                    except shutil.SameFileError:
+                        # host fs is case-insensitive: PAM.7.gz and pam.7.gz are one file here
                         continue
-                    with open(dstp, 'wb') as out:
-                        shutil.copyfileobj(src, out)
+                    done[name] = dstp
 
     manroot = os.path.join(xdir, 'usr', 'share', 'man')
     man_index = {}

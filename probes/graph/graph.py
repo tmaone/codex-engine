@@ -192,7 +192,7 @@ class Confidence:
 
 # --------------------------------------------------------------------------- build
 # --------------------------------------------------------------------------- docs (protocol 27)
-DOCS_DIR = os.path.join(REPO, "data", "docs")
+DOCS_DIR = os.environ.get("GRAPH_DOCS", os.path.join(REPO, "data", "docs"))
 LINGUAL_SUBJECTS = os.path.join(REPO, "data", "lingual", "subjects.json")
 
 

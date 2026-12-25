@@ -1,0 +1,5254 @@
+{
+ "generated_at": "2026-12-25T22:04:56Z",
+ "graph_db": "data/graph/dev.db",
+ "semantic_meta": {
+  "embedder_kind": "tfidf-fallback",
+  "embedder": "TF-IDF (unigram+bigram, l2-normalised, numpy)",
+  "dim": 4096,
+  "file_sha256": "f45c424270e5c419a41f360d38c6949cf2b4738f4d50c05037e60dd21f04ceb0",
+  "model_path": "",
+  "n_units": 210654,
+  "n_program_units": 30050,
+  "n_option_units": 180604,
+  "seconds_load": 10.11,
+  "seconds_embed": 17.14,
+  "ms_per_unit": 0.08,
+  "built_at": "2026-12-25T22:03:22Z"
+ },
+ "battery": [
+  {
+   "id": "Q1",
+   "question": "which programs have an option whose label is verbose",
+   "latency_ms_median": 60.631,
+   "latency_ms_min": 46.961,
+   "first_ms": 628.748,
+   "result": {
+    "2to3": [
+     "macos-27.3"
+    ],
+    "2to3-3.9": [
+     "macos-27.3"
+    ],
+    "TextureConverter": [
+     "macos-27.3"
+    ],
+    "aarch64-linux-gnu-as": [
+     "ubuntu-26.04"
+    ],
+    "aarch64-linux-gnu-gcov": [
+     "debian-13",
+     "ubuntu-26.04"
+    ],
+    "aarch64-linux-gnu-gcov-14": [
+     "debian-13"
+    ],
+    "aarch64-linux-gnu-gcov-15": [
+     "ubuntu-26.04"
+    ],
+    "aarch64-linux-gnu-objcopy": [
+     "debian-13",
+     "ubuntu-26.04"
+    ],
+    "aarch64-linux-gnu-pkg-config": [
+     "ubuntu-26.04"
+    ],
+    "aarch64-linux-gnu-pkgconf": [
+     "ubuntu-26.04"
+    ],
+    "aarch64-linux-gnu-run": [
+     "debian-13",
+     "ubuntu-26.04"
+    ],
+    "aarch64-linux-gnu-strip": [
+     "debian-13",
+     "ubuntu-26.04"
+    ],
+    "aarch64-redhat-linux-gnu-pkg-config": [
+     "fedora-45"
+    ],
+    "aarch64-suse-linux-gnu-pkg-config": [
+     "opensuse-tumbleweed"
+    ],
+    "aarch64-unknown-linux-gnu-gcov": [
+     "gentoo"
+    ],
+    "aarch64-unknown-linux-gnu-gcov-16": [
+     "gentoo"
+    ],
+    "aarch64-unknown-linux-gnu-ld": [
+     "gentoo"
+    ],
+    "aarch64-unknown-linux-gnu-ld.bfd": [
+     "gentoo"
+    ],
+    "aarch64-unknown-linux-gnu-objcopy": [
+     "gentoo"
+    ],
+    "aarch64-unknown-linux-gnu-pkg-config": [
+     "gentoo"
+    ],
+    "aarch64-unknown-linux-gnu-pkgconf": [
+     "gentoo"
+    ],
+    "aarch64-unknown-linux-gnu-strip": [
+     "gentoo"
+    ],
+    "aclocal": [
+     "arch",
+     "fedora-45",
+     "gentoo",
+     "opensuse-tumbleweed"
+    ],
+    "aclocal-1.18": [
+     "fedora-45"
+    ],
+    "aclocal-1.19": [
+     "gentoo"
+    ],
+    "aclocal-1.20": [
+     "arch",
+     "opensuse-tumbleweed"
+    ],
+    "addgroup": [
+     "debian-13",
+     "ubuntu-26.04"
+    ],
+    "adduser": [
+     "debian-13",
+     "ubuntu-26.04"
+    ],
+    "alternatives": [
+     "fedora-45"
+    ],
+    "altool": [
+     "macos-27.3"
+    ],
+    "apropos": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "apropos.man-db": [
+     "fedora-45"
+    ],
+    "apt": [
+     "debian-13",
+     "ubuntu-26.04"
+    ],
+    "apt-listchanges": [
+     "debian-13"
+    ],
+    "arp": [
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11"
+    ],
+    "arptables": [
+     "arch"
+    ],
+    "arptables-nft": [
+     "arch"
+    ],
+    "arptables-translate": [
+     "arch"
+    ],
+    "as": [
+     "arch",
+     "fedora-45",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "autoconf": [
+     "arch",
+     "fedora-45",
+     "gentoo",
+     "opensuse-tumbleweed"
+    ],
+    "autoconf-2.73": [
+     "gentoo"
+    ],
+    "autoheader": [
+     "arch",
+     "fedora-45",
+     "gentoo",
+     "opensuse-tumbleweed"
+    ],
+    "autoheader-2.73": [
+     "gentoo"
+    ],
+    "autom4te": [
+     "arch",
+     "fedora-45",
+     "gentoo",
+     "opensuse-tumbleweed"
+    ],
+    "autom4te-2.73": [
+     "gentoo"
+    ],
+    "automake": [
+     "arch",
+     "fedora-45",
+     "gentoo",
+     "opensuse-tumbleweed"
+    ],
+    "automake-1.18": [
+     "fedora-45"
+    ],
+    "automake-1.19": [
+     "gentoo"
+    ],
+    "automake-1.20": [
+     "arch",
+     "opensuse-tumbleweed"
+    ],
+    "autoreconf": [
+     "arch",
+     "fedora-45",
+     "gentoo",
+     "opensuse-tumbleweed"
+    ],
+    "autoreconf-2.73": [
+     "gentoo"
+    ],
+    "autoscan": [
+     "arch",
+     "fedora-45",
+     "gentoo",
+     "opensuse-tumbleweed"
+    ],
+    "autoscan-2.73": [
+     "gentoo"
+    ],
+    "autoupdate": [
+     "arch",
+     "fedora-45",
+     "gentoo",
+     "opensuse-tumbleweed"
+    ],
+    "autoupdate-2.73": [
+     "gentoo"
+    ],
+    "babeltrace": [
+     "opensuse-tumbleweed"
+    ],
+    "backup-tar": [
+     "gentoo"
+    ],
+    "bash": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "bison": [
+     "arch",
+     "fedora-45",
+     "gentoo",
+     "macos-27.3",
+     "opensuse-tumbleweed"
+    ],
+    "bitcode-build-tool": [
+     "macos-27.3"
+    ],
+    "blkdeactivate": [
+     "arch",
+     "fedora-45"
+    ],
+    "blkdiscard": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "blkzone": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed"
+    ],
+    "brotli": [
+     "arch"
+    ],
+    "bsdcpio": [
+     "arch",
+     "gentoo"
+    ],
+    "bsdtar": [
+     "arch",
+     "gentoo"
+    ],
+    "btrfs": [
+     "fedora-45"
+    ],
+    "build-docbook-catalog": [
+     "gentoo"
+    ],
+    "bunzip2": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "ubuntu-26.04"
+    ],
+    "busctl": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "bzcat": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "ubuntu-26.04"
+    ],
+    "bzip2": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "ubuntu-26.04"
+    ],
+    "bzip2-reference": [
+     "gentoo"
+    ],
+    "bzip2recover": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "ubuntu-26.04"
+    ],
+    "bzless": [
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "ubuntu-26.04"
+    ],
+    "bzmore": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "ubuntu-26.04"
+    ],
+    "captree": [
+     "arch",
+     "nixos-system-26.11"
+    ],
+    "cardos-tool": [
+     "fedora-45"
+    ],
+    "cc": [
+     "opensuse-tumbleweed"
+    ],
+    "certtool": [
+     "arch"
+    ],
+    "chcon": [
+     "debian-13",
+     "fedora-45",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "chgrp": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "chmem": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed"
+    ],
+    "chmod": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "ubuntu-26.04"
+    ],
+    "chown": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "ubuntu-26.04"
+    ],
+    "chrt": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "clang-format": [
+     "macos-27.3"
+    ],
+    "clang-format-diff.py": [
+     "macos-27.3"
+    ],
+    "clock": [
+     "fedora-45"
+    ],
+    "cmake": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "ubuntu-26.04"
+    ],
+    "cmp": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "copyfilerange": [
+     "arch",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed"
+    ],
+    "coresched": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed"
+    ],
+    "cp": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "cpack": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "cpack4": [
+     "fedora-45"
+    ],
+    "cpio": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "nixos-system-26.11",
+     "ubuntu-26.04"
+    ],
+    "cpp2html": [
+     "arch",
+     "fedora-45"
+    ],
+    "cryptoflex-tool": [
+     "fedora-45"
+    ],
+    "cryptsetup": [
+     "arch",
+     "fedora-45"
+    ],
+    "ctags": [
+     "fedora-45"
+    ],
+    "ctest": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "ctest4": [
+     "fedora-45"
+    ],
+    "curl": [
+     "arch",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed"
+    ],
+    "dbus-update-activation-environment": [
+     "arch",
+     "debian-13",
+     "ubuntu-26.04"
+    ],
+    "debconf-set-selections": [
+     "debian-13",
+     "ubuntu-26.04"
+    ],
+    "debugedit-classify-ar": [
+     "arch",
+     "gentoo"
+    ],
+    "debuginfod": [
+     "gentoo"
+    ],
+    "debuginfod-find": [
+     "fedora-45",
+     "gentoo"
+    ],
+    "delgroup": [
+     "debian-13",
+     "ubuntu-26.04"
+    ],
+    "deluser": [
+     "debian-13",
+     "ubuntu-26.04"
+    ],
+    "depmod": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo"
+    ],
+    "derb": [
+     "arch"
+    ],
+    "devicectl": [
+     "macos-27.3"
+    ],
+    "devlink": [
+     "arch",
+     "debian-13",
+     "gentoo",
+     "nixos-system-26.11"
+    ],
+    "dirmngr": [
+     "arch",
+     "fedora-45",
+     "gentoo"
+    ],
+    "dirmngr-client": [
+     "arch",
+     "fedora-45",
+     "gentoo"
+    ],
+    "dirmngr_ldap": [
+     "fedora-45"
+    ],
+    "dmsetup": [
+     "arch",
+     "fedora-45"
+    ],
+    "dmstats": [
+     "arch",
+     "fedora-45"
+    ],
+    "dmvdostats": [
+     "arch",
+     "fedora-45"
+    ],
+    "dnf-3": [
+     "fedora-45"
+    ],
+    "dnf4": [
+     "fedora-45"
+    ],
+    "dnie-tool": [
+     "fedora-45"
+    ],
+    "dos2unix": [
+     "fedora-45"
+    ],
+    "dpkg-deb": [
+     "debian-13",
+     "ubuntu-26.04"
+    ],
+    "dsymutil": [
+     "macos-27.3"
+    ],
+    "dtrust-tool": [
+     "fedora-45"
+    ],
+    "du": [
+     "ubuntu-26.04"
+    ],
+    "dumpelf": [
+     "gentoo"
+    ],
+    "dumpkeys": [
+     "arch",
+     "fedora-45",
+     "gentoo",
+     "opensuse-tumbleweed"
+    ],
+    "dumpsexp": [
+     "arch",
+     "gentoo"
+    ],
+    "dwarfdump": [
+     "macos-27.3"
+    ],
+    "dwp": [
+     "arch",
+     "fedora-45",
+     "nixos-system-26.11"
+    ],
+    "ebtables": [
+     "arch"
+    ],
+    "ebtables-nft": [
+     "arch"
+    ],
+    "eclean": [
+     "gentoo"
+    ],
+    "ed": [
+     "fedora-45",
+     "ubuntu-26.04"
+    ],
+    "ed2k-link": [
+     "arch",
+     "fedora-45"
+    ],
+    "editor": [
+     "ubuntu-26.04"
+    ],
+    "edonr256-hash": [
+     "arch",
+     "fedora-45"
+    ],
+    "edonr512-hash": [
+     "arch",
+     "fedora-45"
+    ],
+    "egencache": [
+     "gentoo"
+    ],
+    "egk-tool": [
+     "fedora-45"
+    ],
+    "eject": [
+     "arch",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed"
+    ],
+    "ekeyword": [
+     "gentoo"
+    ],
+    "emerge": [
+     "gentoo"
+    ],
+    "emerge-webrsync": [
+     "gentoo"
+    ],
+    "emirrordist": [
+     "gentoo"
+    ],
+    "etc-update": [
+     "gentoo"
+    ],
+    "eu-elfclassify": [
+     "arch",
+     "gentoo"
+    ],
+    "eu-elfcmp": [
+     "arch",
+     "gentoo"
+    ],
+    "eu-elfcompress": [
+     "arch",
+     "gentoo"
+    ],
+    "eu-srcfiles": [
+     "arch",
+     "gentoo"
+    ],
+    "eu-stack": [
+     "arch",
+     "gentoo"
+    ],
+    "eu-stackprof": [
+     "arch"
+    ],
+    "fallocate": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "filecap": [
+     "arch"
+    ],
+    "fillup": [
+     "opensuse-tumbleweed"
+    ],
+    "findmnt": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "ubuntu-26.04"
+    ],
+    "fish_key_reader": [
+     "nixos-system-26.11"
+    ],
+    "flex": [
+     "arch",
+     "fedora-45",
+     "gentoo",
+     "macos-27.3",
+     "opensuse-tumbleweed"
+    ],
+    "flex++": [
+     "arch",
+     "fedora-45",
+     "gentoo",
+     "macos-27.3",
+     "opensuse-tumbleweed"
+    ],
+    "flock": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "fsck.cramfs": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed"
+    ],
+    "fsck.exfat": [
+     "fedora-45"
+    ],
+    "fsck.minix": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed"
+    ],
+    "fstrim": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "fuser": [
+     "arch",
+     "gentoo",
+     "ubuntu-26.04"
+    ],
+    "g++": [
+     "arch",
+     "fedora-45",
+     "nixos-system-26.11"
+    ],
+    "g13": [
+     "arch",
+     "opensuse-tumbleweed"
+    ],
+    "g13-syshelp": [
+     "arch",
+     "opensuse-tumbleweed"
+    ],
+    "gcc": [
+     "arch",
+     "fedora-45",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed"
+    ],
+    "gcc-16": [
+     "opensuse-tumbleweed"
+    ],
+    "gcov": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "gcov-14": [
+     "debian-13"
+    ],
+    "gcov-15": [
+     "ubuntu-26.04"
+    ],
+    "gcov-16": [
+     "gentoo",
+     "opensuse-tumbleweed"
+    ],
+    "gcov-tool": [
+     "fedora-45"
+    ],
+    "genbrk": [
+     "arch"
+    ],
+    "gencfu": [
+     "arch"
+    ],
+    "gencmn": [
+     "arch"
+    ],
+    "gencnval": [
+     "arch"
+    ],
+    "gendict": [
+     "arch"
+    ],
+    "gennorm2": [
+     "arch"
+    ],
+    "genrb": [
+     "arch"
+    ],
+    "gensprep": [
+     "arch"
+    ],
+    "getent": [
+     "fedora-45",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed"
+    ],
+    "getpcaps": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11"
+    ],
+    "gi-compile-repository": [
+     "arch"
+    ],
+    "gids-tool": [
+     "fedora-45"
+    ],
+    "glilypond": [
+     "arch",
+     "debian-13",
+     "gentoo",
+     "ubuntu-26.04"
+    ],
+    "glsa-check": [
+     "gentoo"
+    ],
+    "gmsgfmt": [
+     "gentoo"
+    ],
+    "gnuchcon": [
+     "ubuntu-26.04"
+    ],
+    "gnuchgrp": [
+     "ubuntu-26.04"
+    ],
+    "gnuchmod": [
+     "ubuntu-26.04"
+    ],
+    "gnuchown": [
+     "ubuntu-26.04"
+    ],
+    "gnucp": [
+     "ubuntu-26.04"
+    ],
+    "gnuhead": [
+     "ubuntu-26.04"
+    ],
+    "gnuinstall": [
+     "ubuntu-26.04"
+    ],
+    "gnuln": [
+     "ubuntu-26.04"
+    ],
+    "gnumkdir": [
+     "ubuntu-26.04"
+    ],
+    "gnumv": [
+     "ubuntu-26.04"
+    ],
+    "gnupg-key-manage": [
+     "arch",
+     "fedora-45",
+     "gentoo"
+    ],
+    "gnureadlink": [
+     "ubuntu-26.04"
+    ],
+    "gnurm": [
+     "ubuntu-26.04"
+    ],
+    "gnurmdir": [
+     "ubuntu-26.04"
+    ],
+    "gnushred": [
+     "ubuntu-26.04"
+    ],
+    "gnusplit": [
+     "ubuntu-26.04"
+    ],
+    "gnutail": [
+     "ubuntu-26.04"
+    ],
+    "gnutimeout": [
+     "ubuntu-26.04"
+    ],
+    "gnutls-cli": [
+     "arch"
+    ],
+    "gnutls-cli-debug": [
+     "arch"
+    ],
+    "goid-tool": [
+     "fedora-45"
+    ],
+    "gost12-256-hash": [
+     "arch",
+     "fedora-45"
+    ],
+    "gost12-512-hash": [
+     "arch",
+     "fedora-45"
+    ],
+    "gp-archive": [
+     "arch",
+     "debian-13",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "gp-collect-app": [
+     "arch",
+     "debian-13",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "gp-display-html": [
+     "arch",
+     "debian-13",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "gp-display-src": [
+     "arch",
+     "debian-13",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "gp-display-text": [
+     "arch",
+     "debian-13",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "gpatch": [
+     "gentoo"
+    ],
+    "gpg": [
+     "arch",
+     "fedora-45",
+     "gentoo",
+     "opensuse-tumbleweed"
+    ],
+    "gpg-agent": [
+     "arch",
+     "fedora-45",
+     "gentoo",
+     "opensuse-tumbleweed"
+    ],
+    "gpg-auth": [
+     "gentoo",
+     "opensuse-tumbleweed"
+    ],
+    "gpg-card": [
+     "arch",
+     "gentoo",
+     "opensuse-tumbleweed"
+    ],
+    "gpg-check-pattern": [
+     "fedora-45",
+     "gentoo",
+     "opensuse-tumbleweed"
+    ],
+    "gpg-connect-agent": [
+     "arch",
+     "fedora-45",
+     "gentoo",
+     "opensuse-tumbleweed"
+    ],
+    "gpg-mail-tube": [
+     "arch",
+     "gentoo",
+     "opensuse-tumbleweed"
+    ],
+    "gpg-pair-tool": [
+     "gentoo",
+     "opensuse-tumbleweed"
+    ],
+    "gpg-preset-passphrase": [
+     "fedora-45",
+     "gentoo",
+     "opensuse-tumbleweed"
+    ],
+    "gpg-protect-tool": [
+     "fedora-45",
+     "gentoo",
+     "opensuse-tumbleweed"
+    ],
+    "gpg-reference": [
+     "gentoo"
+    ],
+    "gpg-wks-client": [
+     "arch",
+     "gentoo",
+     "opensuse-tumbleweed"
+    ],
+    "gpg-wks-server": [
+     "arch",
+     "opensuse-tumbleweed"
+    ],
+    "gpg2": [
+     "arch",
+     "fedora-45",
+     "gentoo",
+     "opensuse-tumbleweed"
+    ],
+    "gpgconf": [
+     "arch",
+     "fedora-45",
+     "gentoo",
+     "opensuse-tumbleweed"
+    ],
+    "gpgparsemail": [
+     "arch",
+     "gentoo",
+     "opensuse-tumbleweed"
+    ],
+    "gpgscm": [
+     "arch",
+     "opensuse-tumbleweed"
+    ],
+    "gpgsm": [
+     "arch",
+     "gentoo",
+     "opensuse-tumbleweed"
+    ],
+    "gpgsplit": [
+     "arch",
+     "gentoo",
+     "opensuse-tumbleweed"
+    ],
+    "gpgtar": [
+     "arch",
+     "gentoo",
+     "opensuse-tumbleweed"
+    ],
+    "gpgv": [
+     "arch",
+     "fedora-45",
+     "gentoo",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "gpgv-reference": [
+     "gentoo"
+    ],
+    "gpgv2": [
+     "arch",
+     "fedora-45",
+     "gentoo",
+     "opensuse-tumbleweed"
+    ],
+    "gprofng": [
+     "arch",
+     "debian-13",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "gprofng-archive": [
+     "arch",
+     "debian-13",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "gprofng-collect-app": [
+     "arch",
+     "debian-13",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "gprofng-display-html": [
+     "arch",
+     "debian-13",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "gprofng-display-src": [
+     "arch",
+     "debian-13",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "gprofng-display-text": [
+     "arch",
+     "debian-13",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "gtar": [
+     "fedora-45",
+     "gentoo"
+    ],
+    "gunzip": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "gunzip-reference": [
+     "gentoo"
+    ],
+    "gxargs": [
+     "gentoo"
+    ],
+    "gzip": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "gzip-reference": [
+     "gentoo"
+    ],
+    "hardlink": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "has160-hash": [
+     "arch",
+     "fedora-45"
+    ],
+    "hdparm": [
+     "ubuntu-26.04"
+    ],
+    "head": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "hostname": [
+     "gentoo",
+     "nixos-system-26.11"
+    ],
+    "hwclock": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed"
+    ],
+    "i686-pc-linux-gnu-pkg-config": [
+     "arch"
+    ],
+    "iasecc-tool": [
+     "fedora-45"
+    ],
+    "iconv": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "icuexportdata": [
+     "arch"
+    ],
+    "ifdown": [
+     "debian-13"
+    ],
+    "ifquery": [
+     "debian-13"
+    ],
+    "ifup": [
+     "debian-13"
+    ],
+    "insmod": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo"
+    ],
+    "install": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "install-xattr": [
+     "gentoo"
+    ],
+    "installkernel": [
+     "arch",
+     "fedora-45"
+    ],
+    "integritysetup": [
+     "arch"
+    ],
+    "ip6tables": [
+     "arch",
+     "fedora-45",
+     "gentoo"
+    ],
+    "ip6tables-legacy": [
+     "arch",
+     "fedora-45",
+     "gentoo"
+    ],
+    "ip6tables-nft": [
+     "arch"
+    ],
+    "ip6tables-translate": [
+     "arch"
+    ],
+    "ipatool": [
+     "macos-27.3"
+    ],
+    "ipatool2": [
+     "macos-27.3"
+    ],
+    "ipcrm": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "iptables": [
+     "arch",
+     "fedora-45",
+     "gentoo"
+    ],
+    "iptables-legacy": [
+     "arch",
+     "fedora-45",
+     "gentoo"
+    ],
+    "iptables-nft": [
+     "arch"
+    ],
+    "iptables-restore": [
+     "arch",
+     "fedora-45",
+     "gentoo"
+    ],
+    "iptables-translate": [
+     "arch"
+    ],
+    "iptables-xml": [
+     "arch",
+     "fedora-45",
+     "gentoo"
+    ],
+    "java2html": [
+     "arch",
+     "fedora-45"
+    ],
+    "journalctl": [
+     "arch",
+     "fedora-45",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "kbxutil": [
+     "arch",
+     "gentoo",
+     "opensuse-tumbleweed"
+    ],
+    "kdb5_util": [
+     "arch"
+    ],
+    "kernel-install": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "ubuntu-26.04"
+    ],
+    "keyboxd": [
+     "fedora-45",
+     "gentoo",
+     "opensuse-tumbleweed"
+    ],
+    "kill": [
+     "arch",
+     "fedora-45",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed"
+    ],
+    "killall": [
+     "arch",
+     "gentoo",
+     "ubuntu-26.04"
+    ],
+    "ld": [
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11"
+    ],
+    "ld.bfd": [
+     "arch",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed"
+    ],
+    "ld.gold": [
+     "arch",
+     "nixos-system-26.11"
+    ],
+    "ldconfig": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "ldd": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "lex": [
+     "arch",
+     "fedora-45",
+     "gentoo",
+     "macos-27.3",
+     "opensuse-tumbleweed"
+    ],
+    "libtool": [
+     "arch",
+     "fedora-45",
+     "gentoo",
+     "opensuse-tumbleweed"
+    ],
+    "libtoolize": [
+     "arch",
+     "fedora-45",
+     "gentoo",
+     "opensuse-tumbleweed"
+    ],
+    "linux32": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "linux64": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "llvm-dwarfdump": [
+     "macos-27.3"
+    ],
+    "ln": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "loadkeys": [
+     "arch",
+     "fedora-45",
+     "gentoo",
+     "opensuse-tumbleweed"
+    ],
+    "locale": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "localedef": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "logrotate": [
+     "debian-13",
+     "fedora-45",
+     "ubuntu-26.04"
+    ],
+    "losetup": [
+     "debian-13",
+     "ubuntu-26.04"
+    ],
+    "lsmod": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo"
+    ],
+    "lsusb": [
+     "fedora-45",
+     "ubuntu-26.04"
+    ],
+    "lz4": [
+     "arch"
+    ],
+    "lz4c": [
+     "arch"
+    ],
+    "lz4cat": [
+     "arch"
+    ],
+    "lzcat": [
+     "arch",
+     "debian-13",
+     "gentoo",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "lzma": [
+     "arch",
+     "debian-13",
+     "gentoo",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "mac2unix": [
+     "fedora-45"
+    ],
+    "magnet-link": [
+     "arch",
+     "fedora-45"
+    ],
+    "makeconv": [
+     "arch"
+    ],
+    "makeinfo": [
+     "arch",
+     "gentoo",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed"
+    ],
+    "mapscrn": [
+     "arch",
+     "fedora-45",
+     "gentoo",
+     "opensuse-tumbleweed"
+    ],
+    "mcookie": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "mdadm": [
+     "fedora-45"
+    ],
+    "mesg": [
+     "arch",
+     "fedora-45",
+     "nixos-system-26.11"
+    ],
+    "meson": [
+     "gentoo"
+    ],
+    "mii-tool": [
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11"
+    ],
+    "mkdir": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "mkfs": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "mkfs.bfs": [
+     "arch",
+     "debian-13",
+     "gentoo",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed"
+    ],
+    "mkfs.exfat": [
+     "fedora-45"
+    ],
+    "mkfs.ntfs": [
+     "fedora-45"
+    ],
+    "mkntfs": [
+     "fedora-45"
+    ],
+    "mkswap": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "mmdblookup": [
+     "fedora-45"
+    ],
+    "modprobe": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo"
+    ],
+    "modulemd-validator": [
+     "fedora-45"
+    ],
+    "modules-verifier": [
+     "macos-27.3"
+    ],
+    "mount": [
+     "arch",
+     "debian-13",
+     "gentoo",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "mount.cifs": [
+     "fedora-45"
+    ],
+    "mount.smb3": [
+     "fedora-45"
+    ],
+    "msgfmt": [
+     "arch",
+     "fedora-45",
+     "gentoo",
+     "opensuse-tumbleweed"
+    ],
+    "msgmerge": [
+     "arch",
+     "fedora-45",
+     "gentoo",
+     "opensuse-tumbleweed"
+    ],
+    "msgunfmt": [
+     "arch",
+     "fedora-45",
+     "gentoo",
+     "opensuse-tumbleweed"
+    ],
+    "mv": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "nc": [
+     "fedora-45"
+    ],
+    "ncat": [
+     "fedora-45"
+    ],
+    "netcap": [
+     "arch"
+    ],
+    "netstat": [
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11"
+    ],
+    "nfsconf": [
+     "fedora-45"
+    ],
+    "nfsstat": [
+     "fedora-45"
+    ],
+    "ninja": [
+     "gentoo"
+    ],
+    "ninja-reference": [
+     "gentoo"
+    ],
+    "normalizer": [
+     "debian-13",
+     "fedora-45",
+     "gentoo"
+    ],
+    "notarytool": [
+     "macos-27.3"
+    ],
+    "npa-tool": [
+     "fedora-45"
+    ],
+    "ntfscat": [
+     "fedora-45"
+    ],
+    "ntfscluster": [
+     "fedora-45"
+    ],
+    "ntfscmp": [
+     "fedora-45"
+    ],
+    "ntfscp": [
+     "fedora-45"
+    ],
+    "ntfsdecrypt": [
+     "fedora-45"
+    ],
+    "ntfsfallocate": [
+     "fedora-45"
+    ],
+    "ntfsinfo": [
+     "fedora-45"
+    ],
+    "ntfslabel": [
+     "fedora-45"
+    ],
+    "ntfsls": [
+     "fedora-45"
+    ],
+    "ntfsrecover": [
+     "fedora-45"
+    ],
+    "ntfsresize": [
+     "fedora-45"
+    ],
+    "ntfstruncate": [
+     "fedora-45"
+    ],
+    "ntfsundelete": [
+     "fedora-45"
+    ],
+    "ntfswipe": [
+     "fedora-45"
+    ],
+    "objcopy": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "ocsptool": [
+     "arch"
+    ],
+    "openpgp-tool": [
+     "fedora-45"
+    ],
+    "openrc": [
+     "gentoo"
+    ],
+    "openrc-run": [
+     "gentoo"
+    ],
+    "openrc-shutdown": [
+     "gentoo"
+    ],
+    "opensc-explorer": [
+     "fedora-45"
+    ],
+    "opensc-tool": [
+     "fedora-45"
+    ],
+    "openvt": [
+     "arch",
+     "fedora-45",
+     "gentoo",
+     "opensuse-tumbleweed"
+    ],
+    "p11-kit": [
+     "arch",
+     "fedora-45",
+     "opensuse-tumbleweed"
+    ],
+    "pacman": [
+     "arch"
+    ],
+    "pacman-conf": [
+     "arch"
+    ],
+    "pacman-key": [
+     "arch"
+    ],
+    "partx": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "patch": [
+     "arch",
+     "debian-13",
+     "gentoo",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "pdftexi2dvi": [
+     "arch",
+     "gentoo",
+     "nixos-system-26.11"
+    ],
+    "perl-cleaner": [
+     "gentoo"
+    ],
+    "pip": [
+     "debian-13",
+     "fedora-45",
+     "ubuntu-26.04"
+    ],
+    "pip-3": [
+     "fedora-45"
+    ],
+    "pip-3.15": [
+     "fedora-45"
+    ],
+    "pip3": [
+     "debian-13",
+     "fedora-45",
+     "macos-27.3",
+     "ubuntu-26.04"
+    ],
+    "pip3.15": [
+     "fedora-45"
+    ],
+    "pip3.9": [
+     "macos-27.3"
+    ],
+    "pipesz": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed"
+    ],
+    "piv-tool": [
+     "fedora-45"
+    ],
+    "pkaction": [
+     "fedora-45"
+    ],
+    "pkcs11-tool": [
+     "fedora-45"
+    ],
+    "pkcs15-crypt": [
+     "fedora-45"
+    ],
+    "pkcs15-init": [
+     "fedora-45"
+    ],
+    "pkcs15-tool": [
+     "fedora-45"
+    ],
+    "pkg-config": [
+     "arch",
+     "fedora-45",
+     "gentoo",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "pkgconf": [
+     "arch",
+     "fedora-45",
+     "gentoo",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "pkgdata": [
+     "arch"
+    ],
+    "po4a": [
+     "gentoo"
+    ],
+    "po4a-gettextize": [
+     "gentoo"
+    ],
+    "po4a-translate": [
+     "gentoo"
+    ],
+    "po4a-updatepo": [
+     "gentoo"
+    ],
+    "pod2man": [
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "pod2man-6.0.2-perl-5.44.0": [
+     "gentoo"
+    ],
+    "pod2usage": [
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "ubuntu-26.04"
+    ],
+    "pod2usage-2.50.0-perl-5.44.0": [
+     "gentoo"
+    ],
+    "prlimit": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "pscap": [
+     "arch"
+    ],
+    "pspax": [
+     "gentoo"
+    ],
+    "ptargrep": [
+     "debian-13",
+     "gentoo",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "ptargrep-3.120.0-perl-5.44.0": [
+     "gentoo"
+    ],
+    "pwqfilter": [
+     "fedora-45",
+     "gentoo"
+    ],
+    "py3clean": [
+     "debian-13",
+     "ubuntu-26.04"
+    ],
+    "py3compile": [
+     "debian-13",
+     "ubuntu-26.04"
+    ],
+    "pygettext.py": [
+     "fedora-45"
+    ],
+    "pygettext3": [
+     "debian-13",
+     "ubuntu-26.04"
+    ],
+    "pygettext3.13": [
+     "debian-13"
+    ],
+    "pygettext3.14": [
+     "ubuntu-26.04"
+    ],
+    "pygettext3.15.py": [
+     "fedora-45"
+    ],
+    "pygettext3.py": [
+     "fedora-45"
+    ],
+    "pzstd": [
+     "arch",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11"
+    ],
+    "q": [
+     "gentoo"
+    ],
+    "qatom": [
+     "gentoo"
+    ],
+    "qcheck": [
+     "gentoo"
+    ],
+    "qdepends": [
+     "gentoo"
+    ],
+    "qfile": [
+     "gentoo"
+    ],
+    "qgrep": [
+     "gentoo"
+    ],
+    "qkeyword": [
+     "gentoo"
+    ],
+    "qlist": [
+     "gentoo"
+    ],
+    "qlop": [
+     "gentoo"
+    ],
+    "qmanifest": [
+     "gentoo"
+    ],
+    "qmerge": [
+     "gentoo"
+    ],
+    "qpkg": [
+     "gentoo"
+    ],
+    "qsearch": [
+     "gentoo"
+    ],
+    "qsize": [
+     "gentoo"
+    ],
+    "qtbz2": [
+     "gentoo"
+    ],
+    "qtegrity": [
+     "gentoo"
+    ],
+    "quota": [
+     "fedora-45"
+    ],
+    "quotacheck": [
+     "fedora-45"
+    ],
+    "quotaoff": [
+     "fedora-45"
+    ],
+    "quotaon": [
+     "fedora-45"
+    ],
+    "quse": [
+     "gentoo"
+    ],
+    "qwhich": [
+     "gentoo"
+    ],
+    "qxpak": [
+     "gentoo"
+    ],
+    "rbash": [
+     "arch",
+     "debian-13",
+     "gentoo",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "rc-environ": [
+     "gentoo"
+    ],
+    "rc-service": [
+     "gentoo"
+    ],
+    "rc-status": [
+     "gentoo"
+    ],
+    "rc-update": [
+     "gentoo"
+    ],
+    "re2c": [
+     "gentoo"
+    ],
+    "re2go": [
+     "gentoo"
+    ],
+    "re2rust": [
+     "gentoo"
+    ],
+    "readlink": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "readprofile": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "realm": [
+     "fedora-45"
+    ],
+    "red": [
+     "fedora-45",
+     "ubuntu-26.04"
+    ],
+    "rename": [
+     "arch",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed"
+    ],
+    "rename.ul": [
+     "debian-13"
+    ],
+    "repquota": [
+     "fedora-45"
+    ],
+    "restore-tar": [
+     "gentoo"
+    ],
+    "revdep-rebuild": [
+     "gentoo"
+    ],
+    "revdep-rebuild.sh": [
+     "gentoo"
+    ],
+    "rhash": [
+     "arch",
+     "fedora-45"
+    ],
+    "rm": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "ubuntu-26.04"
+    ],
+    "rmdir": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "ubuntu-26.04"
+    ],
+    "rmmod": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo"
+    ],
+    "route": [
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11"
+    ],
+    "rpm": [
+     "fedora-45",
+     "opensuse-tumbleweed"
+    ],
+    "rpmdb": [
+     "fedora-45",
+     "opensuse-tumbleweed"
+    ],
+    "rpmgraph": [
+     "opensuse-tumbleweed"
+    ],
+    "rpmkeys": [
+     "fedora-45",
+     "opensuse-tumbleweed"
+    ],
+    "rpmquery": [
+     "fedora-45",
+     "opensuse-tumbleweed"
+    ],
+    "rpmsign": [
+     "opensuse-tumbleweed"
+    ],
+    "rpmverify": [
+     "fedora-45",
+     "opensuse-tumbleweed"
+    ],
+    "rsync": [
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "ubuntu-26.04"
+    ],
+    "rsync-ssl": [
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "ubuntu-26.04"
+    ],
+    "rtcwake": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "run-parts": [
+     "debian-13",
+     "ubuntu-26.04"
+    ],
+    "sc-hsm-tool": [
+     "fedora-45"
+    ],
+    "scanelf": [
+     "gentoo"
+    ],
+    "scanmacho": [
+     "gentoo"
+    ],
+    "scdaemon": [
+     "gentoo",
+     "opensuse-tumbleweed"
+    ],
+    "sensible-editor": [
+     "ubuntu-26.04"
+    ],
+    "setarch": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "setfont": [
+     "arch",
+     "fedora-45",
+     "gentoo",
+     "opensuse-tumbleweed"
+    ],
+    "setleds": [
+     "arch",
+     "fedora-45",
+     "gentoo",
+     "opensuse-tumbleweed"
+    ],
+    "sfv-hash": [
+     "arch",
+     "fedora-45"
+    ],
+    "sh": [
+     "arch",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed"
+    ],
+    "showconsolefont": [
+     "arch",
+     "fedora-45",
+     "gentoo",
+     "opensuse-tumbleweed"
+    ],
+    "shred": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "skill": [
+     "debian-13",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "smbinfo": [
+     "fedora-45"
+    ],
+    "snice": [
+     "debian-13",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "sos": [
+     "fedora-45"
+    ],
+    "source-highlight": [
+     "arch",
+     "fedora-45"
+    ],
+    "split": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "sqv": [
+     "debian-13"
+    ],
+    "stapler": [
+     "macos-27.3"
+    ],
+    "start-stop-daemon": [
+     "debian-13",
+     "gentoo",
+     "ubuntu-26.04"
+    ],
+    "strace": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "strip": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "supervise-daemon": [
+     "gentoo"
+    ],
+    "swapoff": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "swapon": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "swift-build": [
+     "macos-27.3"
+    ],
+    "swift-build-tool": [
+     "macos-27.3"
+    ],
+    "swift-package": [
+     "macos-27.3"
+    ],
+    "swift-package-registry": [
+     "macos-27.3"
+    ],
+    "swift-run": [
+     "macos-27.3"
+    ],
+    "swift-stdlib-tool": [
+     "macos-27.3"
+    ],
+    "swift-test": [
+     "macos-27.3"
+    ],
+    "swinfo": [
+     "macos-27.3"
+    ],
+    "systemctl": [
+     "arch",
+     "fedora-45",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "systemd-ac-power": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "systemd-run": [
+     "arch",
+     "fedora-45",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "tail": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "tar": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "texi2any": [
+     "arch",
+     "gentoo",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed"
+    ],
+    "texi2dvi": [
+     "arch",
+     "gentoo",
+     "nixos-system-26.11"
+    ],
+    "texi2pdf": [
+     "arch",
+     "gentoo",
+     "nixos-system-26.11"
+    ],
+    "tiger-hash": [
+     "arch",
+     "fedora-45"
+    ],
+    "time": [
+     "fedora-45",
+     "nixos-system-26.11",
+     "ubuntu-26.04"
+    ],
+    "timeout": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "tpm2daemon": [
+     "fedora-45"
+    ],
+    "trust": [
+     "arch",
+     "fedora-45",
+     "opensuse-tumbleweed"
+    ],
+    "tth-hash": [
+     "arch",
+     "fedora-45"
+    ],
+    "tune.exfat": [
+     "fedora-45"
+    ],
+    "ucf": [
+     "debian-13",
+     "ubuntu-26.04"
+    ],
+    "ucfr": [
+     "debian-13",
+     "ubuntu-26.04"
+    ],
+    "uclampset": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "uconv": [
+     "arch"
+    ],
+    "udevadm": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo"
+    ],
+    "uname26": [
+     "arch",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed"
+    ],
+    "uncompress": [
+     "arch",
+     "debian-13",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "unix2dos": [
+     "fedora-45"
+    ],
+    "unix2mac": [
+     "fedora-45"
+    ],
+    "unlz4": [
+     "arch"
+    ],
+    "unlzma": [
+     "arch",
+     "debian-13",
+     "gentoo",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "unxz": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "unzstd": [
+     "arch",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11"
+    ],
+    "update-alternatives": [
+     "debian-13",
+     "fedora-45",
+     "ubuntu-26.04"
+    ],
+    "update-ca-certificates": [
+     "debian-13",
+     "gentoo",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "update-desktop-database": [
+     "fedora-45"
+    ],
+    "update-passwd": [
+     "debian-13",
+     "ubuntu-26.04"
+    ],
+    "update-shells": [
+     "debian-13",
+     "ubuntu-26.04"
+    ],
+    "update-smart-drivedb": [
+     "fedora-45"
+    ],
+    "updatedb": [
+     "fedora-45"
+    ],
+    "veritysetup": [
+     "arch"
+    ],
+    "vmmap": [
+     "macos-27.3"
+    ],
+    "waitpid": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed"
+    ],
+    "watchgnupg": [
+     "arch",
+     "gentoo",
+     "opensuse-tumbleweed"
+    ],
+    "westcos-tool": [
+     "fedora-45"
+    ],
+    "wget": [
+     "debian-13",
+     "gentoo",
+     "ubuntu-26.04"
+    ],
+    "whatis": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "whatis.man-db": [
+     "fedora-45"
+    ],
+    "whirlpool-hash": [
+     "arch",
+     "fedora-45"
+    ],
+    "whois": [
+     "fedora-45"
+    ],
+    "whois.md": [
+     "fedora-45"
+    ],
+    "wtmpdbd": [
+     "opensuse-tumbleweed"
+    ],
+    "x86_64-pc-linux-gnu-pkg-config": [
+     "arch"
+    ],
+    "xargs": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "xcodebuild": [
+     "macos-27.3"
+    ],
+    "xctrace": [
+     "macos-27.3"
+    ],
+    "xgettext": [
+     "arch",
+     "fedora-45",
+     "gentoo",
+     "opensuse-tumbleweed"
+    ],
+    "xmlcatalog": [
+     "arch",
+     "fedora-45"
+    ],
+    "xsltproc": [
+     "gentoo"
+    ],
+    "xz": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "xzcat": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "yacc": [
+     "arch",
+     "gentoo",
+     "opensuse-tumbleweed"
+    ],
+    "yacc.bison": [
+     "gentoo"
+    ],
+    "yat2m": [
+     "arch",
+     "gentoo"
+    ],
+    "yzpper": [
+     "opensuse-tumbleweed"
+    ],
+    "zcat": [
+     "arch",
+     "debian-13",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11",
+     "opensuse-tumbleweed",
+     "ubuntu-26.04"
+    ],
+    "zcat-reference": [
+     "gentoo"
+    ],
+    "zsh": [
+     "nixos-system-26.11"
+    ],
+    "zstd": [
+     "arch",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11"
+    ],
+    "zstd-frugal": [
+     "gentoo"
+    ],
+    "zstdcat": [
+     "arch",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11"
+    ],
+    "zstdmt": [
+     "arch",
+     "fedora-45",
+     "gentoo",
+     "nixos-system-26.11"
+    ],
+    "zypper": [
+     "opensuse-tumbleweed"
+    ]
+   },
+   "summary": "589 programs: 2to3, 2to3-3.9, TextureConverter, aarch64-linux-gnu-as, aarch64-linux-gnu-gcov, aarch64-linux-gnu-gcov-14, aarch64-linux-gnu-gcov-15, aarch64-linux-gnu-objcopy, aarch64-linux-gnu-pkg-config, aarch64-linux-gnu-pkgconf, aarch64-linux-gnu-run, aarch64-linux-gnu-strip..."
+  },
+  {
+   "id": "Q2",
+   "question": "caps: tar --zstd on each installed host (D170 resolver)",
+   "latency_ms_median": 0.507,
+   "latency_ms_min": 0.193,
+   "first_ms": 5.217,
+   "result": {
+    "request": {
+     "name": "tar",
+     "label": "zstd",
+     "value": null
+    },
+    "hosts": {
+     "arch": {
+      "ok": true,
+      "argv_fragment": "--zstd",
+      "form": "--zstd",
+      "forms": [
+       "--zstd"
+      ],
+      "arity": "nullary",
+      "value_kind": null,
+      "class": "gnu",
+      "option": "bin:tar@arch/option/zstd",
+      "equivalents": []
+     },
+     "debian-13": {
+      "ok": true,
+      "argv_fragment": "--zstd",
+      "form": "--zstd",
+      "forms": [
+       "--zstd"
+      ],
+      "arity": "nullary",
+      "value_kind": null,
+      "class": "gnu",
+      "option": "bin:tar@debian-13/option/zstd",
+      "equivalents": []
+     },
+     "fedora-45": {
+      "ok": true,
+      "argv_fragment": "--zstd",
+      "form": "--zstd",
+      "forms": [
+       "--zstd"
+      ],
+      "arity": "nullary",
+      "value_kind": null,
+      "class": "gnu",
+      "option": "bin:tar@fedora-45/option/zstd",
+      "equivalents": []
+     },
+     "gentoo": {
+      "ok": true,
+      "argv_fragment": "--zstd",
+      "form": "--zstd",
+      "forms": [
+       "--zstd"
+      ],
+      "arity": "nullary",
+      "value_kind": null,
+      "class": "unknown",
+      "option": "bin:tar@gentoo/option/zstd",
+      "equivalents": []
+     },
+     "macos-27.3": {
+      "ok": false,
+      "error": "program_not_installed",
+      "host": "macos-27.3",
+      "message": "tar is not present on host macos-27.3 in this graph"
+     },
+     "nixos-system-26.11": {
+      "ok": true,
+      "argv_fragment": "--zstd",
+      "form": "--zstd",
+      "forms": [
+       "--zstd"
+      ],
+      "arity": "nullary",
+      "value_kind": null,
+      "class": "gnu",
+      "option": "bin:tar@nixos-system-26.11/option/zstd",
+      "equivalents": []
+     },
+     "opensuse-tumbleweed": {
+      "ok": true,
+      "argv_fragment": "--zstd",
+      "form": "--zstd",
+      "forms": [
+       "--zstd"
+      ],
+      "arity": "nullary",
+      "value_kind": null,
+      "class": "gnu",
+      "option": "bin:tar@opensuse-tumbleweed/option/zstd",
+      "equivalents": []
+     },
+     "ubuntu-26.04": {
+      "ok": true,
+      "argv_fragment": "--zstd",
+      "form": "--zstd",
+      "forms": [
+       "--zstd"
+      ],
+      "arity": "nullary",
+      "value_kind": null,
+      "class": "gnu",
+      "option": "bin:tar@ubuntu-26.04/option/zstd",
+      "equivalents": []
+     }
+    }
+   },
+   "summary": "arch: --zstd; debian-13: --zstd; fedora-45: --zstd; gentoo: --zstd; macos-27.3: ERROR program_not_installed; nixos-system-26.11: --zstd; opensuse-tumbleweed: --zstd; ubuntu-26.04: --zstd"
+  },
+  {
+   "id": "Q3",
+   "question": "operations: sort general-numeric-sort resolved on macOS vs Ubuntu vs Fedora vs Alpine",
+   "latency_ms_median": 0.181,
+   "latency_ms_min": 0.176,
+   "first_ms": 3.094,
+   "result": {
+    "request": {
+     "name": "sort",
+     "label": "general-numeric-sort",
+     "value": null
+    },
+    "hosts": {
+     "arch": {
+      "ok": true,
+      "argv_fragment": "--general-numeric-sort",
+      "form": "--general-numeric-sort",
+      "forms": [
+       "-g",
+       "--general-numeric-sort"
+      ],
+      "arity": "nullary",
+      "value_kind": null,
+      "class": "gnu",
+      "option": "bin:sort@arch/option/general-numeric-sort",
+      "equivalents": [
+       "-g"
+      ]
+     },
+     "debian-13": {
+      "ok": true,
+      "argv_fragment": "--general-numeric-sort",
+      "form": "--general-numeric-sort",
+      "forms": [
+       "-g",
+       "--general-numeric-sort"
+      ],
+      "arity": "nullary",
+      "value_kind": null,
+      "class": "gnu",
+      "option": "bin:sort@debian-13/option/general-numeric-sort",
+      "equivalents": [
+       "-g"
+      ]
+     },
+     "fedora-45": {
+      "ok": true,
+      "argv_fragment": "--general-numeric-sort",
+      "form": "--general-numeric-sort",
+      "forms": [
+       "-g",
+       "--general-numeric-sort"
+      ],
+      "arity": "nullary",
+      "value_kind": null,
+      "class": "gnu",
+      "option": "bin:sort@fedora-45/option/general-numeric-sort",
+      "equivalents": [
+       "-g"
+      ]
+     },
+     "gentoo": {
+      "ok": true,
+      "argv_fragment": "--general-numeric-sort",
+      "form": "--general-numeric-sort",
+      "forms": [
+       "-g",
+       "--general-numeric-sort"
+      ],
+      "arity": "nullary",
+      "value_kind": null,
+      "class": "gnu",
+      "option": "bin:sort@gentoo/option/general-numeric-sort",
+      "equivalents": [
+       "-g"
+      ]
+     },
+     "macos-27.3": {
+      "ok": false,
+      "error": "program_not_installed",
+      "host": "macos-27.3",
+      "message": "sort is not present on host macos-27.3 in this graph"
+     },
+     "nixos-system-26.11": {
+      "ok": true,
+      "argv_fragment": "--general-numeric-sort",
+      "form": "--general-numeric-sort",
+      "forms": [
+       "-g",
+       "--general-numeric-sort"
+      ],
+      "arity": "nullary",
+      "value_kind": null,
+      "class": "gnu",
+      "option": "bin:sort@nixos-system-26.11/option/general-numeric-sort",
+      "equivalents": [
+       "-g"
+      ]
+     },
+     "opensuse-tumbleweed": {
+      "ok": true,
+      "argv_fragment": "--general-numeric-sort",
+      "form": "--general-numeric-sort",
+      "forms": [
+       "-g",
+       "--general-numeric-sort"
+      ],
+      "arity": "nullary",
+      "value_kind": null,
+      "class": "gnu",
+      "option": "bin:sort@opensuse-tumbleweed/option/general-numeric-sort",
+      "equivalents": [
+       "-g"
+      ]
+     },
+     "ubuntu-26.04": {
+      "ok": true,
+      "argv_fragment": "--general-numeric-sort",
+      "form": "--general-numeric-sort",
+      "forms": [
+       "-g",
+       "--general-numeric-sort"
+      ],
+      "arity": "nullary",
+      "value_kind": null,
+      "class": "uutils",
+      "option": "bin:sort@ubuntu-26.04/option/general-numeric-sort",
+      "equivalents": [
+       "-g"
+      ]
+     }
+    }
+   },
+   "summary": "arch: --general-numeric-sort; debian-13: --general-numeric-sort; fedora-45: --general-numeric-sort; gentoo: --general-numeric-sort; macos-27.3: ERROR program_not_installed; nixos-system-26.11: --general-numeric-sort; opensuse-tumbleweed: --general-numeric-sort; ubuntu-26.04: --general-numeric-sort"
+  },
+  {
+   "id": "Q4",
+   "question": "resolve: sort output-file with a value (per-host spelling and attachment)",
+   "latency_ms_median": 0.184,
+   "latency_ms_min": 0.176,
+   "first_ms": 1.421,
+   "result": {
+    "request": {
+     "name": "sort",
+     "label": "output-file",
+     "value": "out.txt"
+    },
+    "hosts": {
+     "arch": {
+      "ok": true,
+      "argv_fragment": "--output=out.txt",
+      "form": "--output",
+      "forms": [
+       "-o",
+       "--output"
+      ],
+      "arity": "one",
+      "value_kind": "file",
+      "class": "gnu",
+      "option": "bin:sort@arch/option/output-file",
+      "equivalents": [
+       "-o"
+      ]
+     },
+     "debian-13": {
+      "ok": true,
+      "argv_fragment": "--output=out.txt",
+      "form": "--output",
+      "forms": [
+       "-o",
+       "--output"
+      ],
+      "arity": "one",
+      "value_kind": "file",
+      "class": "gnu",
+      "option": "bin:sort@debian-13/option/output-file",
+      "equivalents": [
+       "-o"
+      ]
+     },
+     "fedora-45": {
+      "ok": true,
+      "argv_fragment": "--output=out.txt",
+      "form": "--output",
+      "forms": [
+       "-o",
+       "--output"
+      ],
+      "arity": "one",
+      "value_kind": "file",
+      "class": "gnu",
+      "option": "bin:sort@fedora-45/option/output-file",
+      "equivalents": [
+       "-o"
+      ]
+     },
+     "gentoo": {
+      "ok": true,
+      "argv_fragment": "--output=out.txt",
+      "form": "--output",
+      "forms": [
+       "-o",
+       "--output"
+      ],
+      "arity": "one",
+      "value_kind": "file",
+      "class": "gnu",
+      "option": "bin:sort@gentoo/option/output-file",
+      "equivalents": [
+       "-o"
+      ]
+     },
+     "macos-27.3": {
+      "ok": false,
+      "error": "program_not_installed",
+      "host": "macos-27.3",
+      "message": "sort is not present on host macos-27.3 in this graph"
+     },
+     "nixos-system-26.11": {
+      "ok": true,
+      "argv_fragment": "--output=out.txt",
+      "form": "--output",
+      "forms": [
+       "-o",
+       "--output"
+      ],
+      "arity": "one",
+      "value_kind": "file",
+      "class": "gnu",
+      "option": "bin:sort@nixos-system-26.11/option/output-file",
+      "equivalents": [
+       "-o"
+      ]
+     },
+     "opensuse-tumbleweed": {
+      "ok": true,
+      "argv_fragment": "--output out.txt",
+      "form": "--output",
+      "forms": [
+       "-o",
+       "--output"
+      ],
+      "arity": "one",
+      "value_kind": "file",
+      "class": "gnu",
+      "option": "bin:sort@opensuse-tumbleweed/option/output-file",
+      "equivalents": [
+       "-o"
+      ]
+     },
+     "ubuntu-26.04": {
+      "ok": true,
+      "argv_fragment": "--output out.txt",
+      "form": "--output",
+      "forms": [
+       "-o",
+       "--output"
+      ],
+      "arity": "one",
+      "value_kind": "file",
+      "class": "uutils",
+      "option": "bin:sort@ubuntu-26.04/option/output-file",
+      "equivalents": [
+       "-o"
+      ]
+     }
+    }
+   },
+   "summary": "arch: --output=out.txt; debian-13: --output=out.txt; fedora-45: --output=out.txt; gentoo: --output=out.txt; macos-27.3: ERROR program_not_installed; nixos-system-26.11: --output=out.txt; opensuse-tumbleweed: --output out.txt; ubuntu-26.04: --output out.txt"
+  },
+  {
+   "id": "Q5",
+   "question": "operations over one program (sort): every operation and its per-host resolution",
+   "latency_ms_median": 15.011,
+   "latency_ms_min": 5.336,
+   "first_ms": 15.962,
+   "result": {
+    "n": 30,
+    "rows": [
+     {
+      "label": "batch-size",
+      "caps": {
+       "arch": "--batch-size=<NMERGE>",
+       "debian-13": "--batch-size=<NMERGE>",
+       "fedora-45": "--batch-size=<NMERGE>",
+       "gentoo": "--batch-size=<NMERGE>",
+       "macos-27.3": "ERROR:program_not_installed",
+       "nixos-system-26.11": "--batch-size=<NMERGE>",
+       "opensuse-tumbleweed": "--batch-size=<NMERGE>",
+       "ubuntu-26.04": "--batch-size <N_MERGE>"
+      }
+     },
+     {
+      "label": "buffer-size",
+      "caps": {
+       "arch": "--buffer-size=<SIZE>",
+       "debian-13": "--buffer-size=<SIZE>",
+       "fedora-45": "--buffer-size=<SIZE>",
+       "gentoo": "--buffer-size=<SIZE>",
+       "macos-27.3": "ERROR:program_not_installed",
+       "nixos-system-26.11": "--buffer-size=<SIZE>",
+       "opensuse-tumbleweed": "--buffer-size=<SIZE>",
+       "ubuntu-26.04": "--buffer-size <SIZE>"
+      }
+     },
+     {
+      "label": "check",
+      "caps": {
+       "arch": "--check=<quiet>",
+       "debian-13": "--check=<quiet>",
+       "fedora-45": "--check=<quiet>",
+       "gentoo": "--check=<quiet>",
+       "macos-27.3": "ERROR:program_not_installed",
+       "nixos-system-26.11": "--check=<quiet>",
+       "opensuse-tumbleweed": "-c",
+       "ubuntu-26.04": "--check[=<check-...>]"
+      }
+     },
+     {
+      "label": "compress-program",
+      "caps": {
+       "arch": "--compress-program=<PROG>",
+       "debian-13": "--compress-program=<PROG>",
+       "fedora-45": "--compress-program=<PROG>",
+       "gentoo": "--compress-program=<PROG>",
+       "macos-27.3": "ERROR:program_not_installed",
+       "nixos-system-26.11": "--compress-program=<PROG>",
+       "opensuse-tumbleweed": "--compress-program=<PROG>",
+       "ubuntu-26.04": "--compress-program <PROG>"
+      }
+     },
+     {
+      "label": "debug-output",
+      "caps": {
+       "arch": "--debug",
+       "debian-13": "--debug",
+       "fedora-45": "--debug",
+       "gentoo": "--debug",
+       "macos-27.3": "ERROR:program_not_installed",
+       "nixos-system-26.11": "--debug",
+       "opensuse-tumbleweed": "--debug",
+       "ubuntu-26.04": "--debug"
+      }
+     },
+     {
+      "label": "dictionary-order",
+      "caps": {
+       "arch": "--dictionary-order",
+       "debian-13": "--dictionary-order",
+       "fedora-45": "--dictionary-order",
+       "gentoo": "--dictionary-order",
+       "macos-27.3": "ERROR:program_not_installed",
+       "nixos-system-26.11": "--dictionary-order",
+       "opensuse-tumbleweed": "--dictionary-order",
+       "ubuntu-26.04": "--dictionary-order"
+      }
+     },
+     {
+      "label": "field-separator",
+      "caps": {
+       "arch": "--field-separator=<SEP>",
+       "debian-13": "--field-separator=<SEP>",
+       "fedora-45": "--field-separator=<SEP>",
+       "gentoo": "--field-separator=<SEP>",
+       "macos-27.3": "ERROR:program_not_installed",
+       "nixos-system-26.11": "--field-separator=<SEP>",
+       "opensuse-tumbleweed": "--field-separator <char>",
+       "ubuntu-26.04": "--field-separator <field-separator>"
+      }
+     },
+     {
+      "label": "files0-from",
+      "caps": {
+       "arch": "--files0-from=<F>",
+       "debian-13": "--files0-from=<F>",
+       "fedora-45": "--files0-from=<F>",
+       "gentoo": "--files0-from=<F>",
+       "macos-27.3": "ERROR:program_not_installed",
+       "nixos-system-26.11": "--files0-from=<F>",
+       "opensuse-tumbleweed": "--files0-from=<F>",
+       "ubuntu-26.04": "--files0-from <NUL_FILE>"
+      }
+     },
+     {
+      "label": "general-numeric-sort",
+      "caps": {
+       "arch": "--general-numeric-sort",
+       "debian-13": "--general-numeric-sort",
+       "fedora-45": "--general-numeric-sort",
+       "gentoo": "--general-numeric-sort",
+       "macos-27.3": "ERROR:program_not_installed",
+       "nixos-system-26.11": "--general-numeric-sort",
+       "opensuse-tumbleweed": "--general-numeric-sort",
+       "ubuntu-26.04": "--general-numeric-sort"
+      }
+     },
+     {
+      "label": "human-numeric-sort",
+      "caps": {
+       "arch": "--human-numeric-sort",
+       "debian-13": "--human-numeric-sort",
+       "fedora-45": "--human-numeric-sort",
+       "gentoo": "--human-numeric-sort",
+       "macos-27.3": "ERROR:program_not_installed",
+       "nixos-system-26.11": "--human-numeric-sort",
+       "opensuse-tumbleweed": "--human-numeric-sort",
+       "ubuntu-26.04": "--human-numeric-sort"
+      }
+     },
+     {
+      "label": "ignore-case",
+      "caps": {
+       "arch": "--ignore-case",
+       "debian-13": "--ignore-case",
+       "fedora-45": "--ignore-case",
+       "gentoo": "--ignore-case",
+       "macos-27.3": "ERROR:program_not_installed",
+       "nixos-system-26.11": "--ignore-case",
+       "opensuse-tumbleweed": "--ignore-case",
+       "ubuntu-26.04": "--ignore-case"
+      }
+     },
+     {
+      "label": "ignore-leading-blanks",
+      "caps": {
+       "arch": "--ignore-leading-blanks",
+       "debian-13": "--ignore-leading-blanks",
+       "fedora-45": "--ignore-leading-blanks",
+       "gentoo": "--ignore-leading-blanks",
+       "macos-27.3": "ERROR:program_not_installed",
+       "nixos-system-26.11": "--ignore-leading-blanks",
+       "opensuse-tumbleweed": "--ignore-leading-blanks",
+       "ubuntu-26.04": "--ignore-leading-blanks"
+      }
+     },
+     {
+      "label": "ignore-nonprinting",
+      "caps": {
+       "arch": "--ignore-nonprinting",
+       "debian-13": "--ignore-nonprinting",
+       "fedora-45": "--ignore-nonprinting",
+       "gentoo": "--ignore-nonprinting",
+       "macos-27.3": "ERROR:program_not_installed",
+       "nixos-system-26.11": "--ignore-nonprinting",
+       "opensuse-tumbleweed": "--ignore-nonprinting",
+       "ubuntu-26.04": "--ignore-nonprinting"
+      }
+     },
+     {
+      "label": "key",
+      "caps": {
+       "arch": "--key=<KEYDEF>",
+       "debian-13": "--key=<KEYDEF>",
+       "fedora-45": "--key=<KEYDEF>",
+       "gentoo": "--key=<KEYDEF>",
+       "macos-27.3": "ERROR:program_not_installed",
+       "nixos-system-26.11": "--key=<KEYDEF>",
+       "opensuse-tumbleweed": "--key <keydef>",
+       "ubuntu-26.04": "--key <key>"
+      }
+     },
+     {
+      "label": "merge",
+      "caps": {
+       "arch": "--merge",
+       "debian-13": "--merge",
+       "fedora-45": "--merge",
+       "gentoo": "--merge",
+       "macos-27.3": "ERROR:program_not_installed",
+       "nixos-system-26.11": "--merge",
+       "opensuse-tumbleweed": "--merge",
+       "ubuntu-26.04": "--merge"
+      }
+     },
+     {
+      "label": "month-sort",
+      "caps": {
+       "arch": "--month-sort",
+       "debian-13": "--month-sort",
+       "fedora-45": "--month-sort",
+       "gentoo": "--month-sort",
+       "macos-27.3": "ERROR:program_not_installed",
+       "nixos-system-26.11": "--month-sort",
+       "opensuse-tumbleweed": "--month-sort",
+       "ubuntu-26.04": "--month-sort"
+      }
+     },
+     {
+      "label": "numeric-sort",
+      "caps": {
+       "arch": "--numeric-sort",
+       "debian-13": "--numeric-sort",
+       "fedora-45": "--numeric-sort",
+       "gentoo": "--numeric-sort",
+       "macos-27.3": "ERROR:program_not_installed",
+       "nixos-system-26.11": "--numeric-sort",
+       "opensuse-tumbleweed": "--numeric-sort",
+       "ubuntu-26.04": "--numeric-sort"
+      }
+     },
+     {
+      "label": "output-file",
+      "caps": {
+       "arch": "--output=<FILE>",
+       "debian-13": "--output=<FILE>",
+       "fedora-45": "--output=<FILE>",
+       "gentoo": "--output=<FILE>",
+       "macos-27.3": "ERROR:program_not_installed",
+       "nixos-system-26.11": "--output=<FILE>",
+       "opensuse-tumbleweed": "--output <output>",
+       "ubuntu-26.04": "--output <FILENAME>"
+      }
+     },
+     {
+      "label": "parallel",
+      "caps": {
+       "arch": "--parallel=<N>",
+       "debian-13": "--parallel=<N>",
+       "fedora-45": "--parallel=<N>",
+       "gentoo": "--parallel=<N>",
+       "macos-27.3": "ERROR:program_not_installed",
+       "nixos-system-26.11": "--parallel=<N>",
+       "opensuse-tumbleweed": "--parallel=<N>",
+       "ubuntu-26.04": "--parallel <NUM_THREADS>"
+      }
+     },
+     {
+      "label": "print-help",
+      "caps": {
+       "arch": "--help",
+       "debian-13": "--help",
+       "fedora-45": "--help",
+       "gentoo": "--help",
+       "macos-27.3": "ERROR:program_not_installed",
+       "nixos-system-26.11": "--help",
+       "opensuse-tumbleweed": "--help",
+       "ubuntu-26.04": "--help"
+      }
+     },
+     {
+      "label": "print-version",
+      "caps": {
+       "arch": "--version",
+       "debian-13": "--version",
+       "fedora-45": "--version",
+       "gentoo": "--version",
+       "macos-27.3": "ERROR:program_not_installed",
+       "nixos-system-26.11": "--version",
+       "opensuse-tumbleweed": "--version",
+       "ubuntu-26.04": "--version"
+      }
+     },
+     {
+      "label": "random-sort",
+      "caps": {
+       "arch": "--random-sort",
+       "debian-13": "--random-sort",
+       "fedora-45": "--random-sort",
+       "gentoo": "--random-sort",
+       "macos-27.3": "ERROR:program_not_installed",
+       "nixos-system-26.11": "--random-sort",
+       "opensuse-tumbleweed": "--random-sort",
+       "ubuntu-26.04": "--random-sort"
+      }
+     },
+     {
+      "label": "random-source",
+      "caps": {
+       "arch": "--random-source=<FILE>",
+       "debian-13": "--random-source=<FILE>",
+       "fedora-45": "--random-source=<FILE>",
+       "gentoo": "--random-source=<FILE>",
+       "macos-27.3": "ERROR:program_not_installed",
+       "nixos-system-26.11": "--random-source=<FILE>",
+       "opensuse-tumbleweed": "--random-source=<FILE>",
+       "ubuntu-26.04": "--random-source <FILE>"
+      }
+     },
+     {
+      "label": "reverse-order",
+      "caps": {
+       "arch": "--reverse",
+       "debian-13": "--reverse",
+       "fedora-45": "--reverse",
+       "gentoo": "--reverse",
+       "macos-27.3": "ERROR:program_not_installed",
+       "nixos-system-26.11": "--reverse",
+       "opensuse-tumbleweed": "--reverse",
+       "ubuntu-26.04": "--reverse"
+      }
+     },
+     {
+      "label": "sort",
+      "caps": {
+       "arch": "--sort=<WORD>",
+       "debian-13": "--sort=<WORD>",
+       "fedora-45": "--sort=<WORD>",
+       "gentoo": "--sort=<WORD>",
+       "macos-27.3": "ERROR:program_not_installed",
+       "nixos-system-26.11": "--sort=<WORD>",
+       "opensuse-tumbleweed": "--sort=<WORD>",
+       "ubuntu-26.04": "--sort <sort>"
+      }
+     },
+     {
+      "label": "stable",
+      "caps": {
+       "arch": "--stable",
+       "debian-13": "--stable",
+       "fedora-45": "--stable",
+       "gentoo": "--stable",
+       "macos-27.3": "ERROR:program_not_installed",
+       "nixos-system-26.11": "--stable",
+       "opensuse-tumbleweed": "--stable",
+       "ubuntu-26.04": "--stable"
+      }
+     },
+     {
+      "label": "temporary-directory",
+      "caps": {
+       "arch": "--temporary-directory=<DIR>",
+       "debian-13": "--temporary-directory=<DIR>",
+       "fedora-45": "--temporary-directory=<DIR>",
+       "gentoo": "--temporary-directory=<DIR>",
+       "macos-27.3": "ERROR:program_not_installed",
+       "nixos-system-26.11": "--temporary-directory=<DIR>",
+       "opensuse-tumbleweed": "--temporary-directory=<DIR>",
+       "ubuntu-26.04": "--temporary-directory <DIR>"
+      }
+     },
+     {
+      "label": "unique",
+      "caps": {
+       "arch": "--unique",
+       "debian-13": "--unique",
+       "fedora-45": "--unique",
+       "gentoo": "--unique",
+       "macos-27.3": "ERROR:program_not_installed",
+       "nixos-system-26.11": "--unique",
+       "opensuse-tumbleweed": "--unique",
+       "ubuntu-26.04": "--unique"
+      }
+     },
+     {
+      "label": "version-sort",
+      "caps": {
+       "arch": "--version-sort",
+       "debian-13": "--version-sort",
+       "fedora-45": "--version-sort",
+       "gentoo": "--version-sort",
+       "macos-27.3": "ERROR:program_not_installed",
+       "nixos-system-26.11": "--version-sort",
+       "opensuse-tumbleweed": "--version-sort",
+       "ubuntu-26.04": "--version-sort"
+      }
+     },
+     {
+      "label": "zero-terminated",
+      "caps": {
+       "arch": "--zero-terminated",
+       "debian-13": "--zero-terminated",
+       "fedora-45": "--zero-terminated",
+       "gentoo": "--zero-terminated",
+       "macos-27.3": "ERROR:program_not_installed",
+       "nixos-system-26.11": "--zero-terminated",
+       "opensuse-tumbleweed": "--zero-terminated",
+       "ubuntu-26.04": "--zero-terminated"
+      }
+     }
+    ]
+   },
+   "summary": "30 operations; batch-size=7/4; buffer-size=7/4; check=7/4; compress-program=7/4; debug-output=7/4; dictionary-order=7/4; field-separator=7/4; files0-from=7/4 ..."
+  },
+  {
+   "id": "Q6",
+   "question": "see_also neighbours of sort on macOS (reference graph)",
+   "latency_ms_median": 186.171,
+   "latency_ms_min": 184.078,
+   "first_ms": 2217.541,
+   "result": [],
+   "summary": "(none)"
+  },
+  {
+   "id": "Q7",
+   "question": "see_also neighbours of sort on fedora (GNU man page)",
+   "latency_ms_median": 207.271,
+   "latency_ms_min": 193.296,
+   "first_ms": 179.449,
+   "result": [
+    {
+     "from": "bin:sort@fedora-45",
+     "to": "bin:shuf@fedora-45",
+     "target": "shuf(1)",
+     "resolved": true,
+     "dst_type": "program"
+    },
+    {
+     "from": "bin:sort@fedora-45",
+     "to": "bin:uniq@fedora-45",
+     "target": "uniq(1)",
+     "resolved": true,
+     "dst_type": "program"
+    }
+   ],
+   "summary": "shuf(1)(resolved), uniq(1)(resolved)"
+  },
+  {
+   "id": "Q8",
+   "question": "pattern: programs that provide data and have an option labelled output-file",
+   "latency_ms_median": 21.973,
+   "latency_ms_min": 12.228,
+   "first_ms": 34.161,
+   "result": [
+    "TextureConverter@macos-27.3",
+    "aarch64-linux-gnu-ar@debian-13",
+    "aarch64-linux-gnu-ar@ubuntu-26.04",
+    "aarch64-linux-gnu-gcov-tool@debian-13",
+    "aarch64-linux-gnu-gcov-tool@ubuntu-26.04",
+    "aarch64-linux-gnu-gcov-tool-14@debian-13",
+    "aarch64-linux-gnu-gcov-tool-15@ubuntu-26.04",
+    "aarch64-linux-gnu-ld@debian-13",
+    "aarch64-linux-gnu-ld@ubuntu-26.04",
+    "aarch64-linux-gnu-ld.bfd@debian-13",
+    "aarch64-linux-gnu-ld.bfd@ubuntu-26.04",
+    "aarch64-unknown-linux-gnu-gcov-tool@gentoo",
+    "aarch64-unknown-linux-gnu-ld@gentoo",
+    "aarch64-unknown-linux-gnu-ld.bfd@gentoo",
+    "aclocal@arch",
+    "aclocal@fedora-45",
+    "aclocal@gentoo",
+    "aclocal@opensuse-tumbleweed",
+    "aclocal-1.18@fedora-45",
+    "aclocal-1.19@gentoo",
+    "aclocal-1.20@arch",
+    "aclocal-1.20@opensuse-tumbleweed",
+    "appintentsmetadataprocessor@macos-27.3",
+    "appintentsskillsprocessor@macos-27.3",
+    "ar@arch",
+    "ar@debian-13",
+    "ar@fedora-45",
+    "ar@opensuse-tumbleweed",
+    "ar@ubuntu-26.04",
+    "asn1Coding@arch",
+    "asn1Coding@gentoo",
+    "asn1Parser@arch",
+    "asn1Parser@gentoo",
+    "autoconf@arch",
+    "autoconf@fedora-45",
+    "autoconf@gentoo",
+    "autoconf@opensuse-tumbleweed",
+    "autoconf-2.73@gentoo",
+    "autom4te@arch",
+    "autom4te@fedora-45",
+    "autom4te@gentoo",
+    "autom4te@opensuse-tumbleweed",
+    "autom4te-2.73@gentoo",
+    "babeltrace@opensuse-tumbleweed",
+    "bison@arch",
+    "bison@fedora-45",
+    "bison@gentoo",
+    "bison@macos-27.3",
+    "bison@opensuse-tumbleweed",
+    "blkid@arch",
+    "blkid@debian-13",
+    "blkid@fedora-45",
+    "blkid@gentoo",
+    "blkid@nixos-system-26.11",
+    "blkid@opensuse-tumbleweed",
+    "blkid@ubuntu-26.04",
+    "bomtool@arch",
+    "bomtool@gentoo",
+    "brotli@arch",
+    "byacc@macos-27.3",
+    "cc@opensuse-tumbleweed",
+    "coredumpctl@arch",
+    "coredumpctl@fedora-45",
+    "coredumpctl@opensuse-tumbleweed",
+    "cpp2html@arch",
+    "cpp2html@fedora-45",
+    "create-cracklib-dict@fedora-45",
+    "curl@arch",
+    "curl@fedora-45",
+    "curl@gentoo",
+    "curl@nixos-system-26.11",
+    "curl@opensuse-tumbleweed",
+    "cvtsudoers@arch",
+    "cvtsudoers@fedora-45",
+    "df@arch",
+    "df@debian-13",
+    "df@fedora-45",
+    "df@gentoo",
+    "df@nixos-system-26.11",
+    "df@opensuse-tumbleweed",
+    "df@ubuntu-26.04",
+    "dwp@arch",
+    "dwp@fedora-45",
+    "dwp@nixos-system-26.11",
+    "ed2k-link@arch",
+    "ed2k-link@fedora-45",
+    "edonr256-hash@arch",
+    "edonr256-hash@fedora-45",
+    "edonr512-hash@arch",
+    "edonr512-hash@fedora-45",
+    "eu-elfcompress@arch",
+    "eu-elfcompress@gentoo",
+    "eu-stackprof@arch",
+    "eu-strip@arch",
+    "eu-strip@gentoo",
+    "eu-unstrip@arch",
+    "eu-unstrip@gentoo",
+    "fdisk@arch",
+    "fdisk@debian-13",
+    "fdisk@fedora-45",
+    "fdisk@gentoo",
+    "fdisk@nixos-system-26.11",
+    "fdisk@opensuse-tumbleweed",
+    "fincore@arch",
+    "fincore@debian-13",
+    "fincore@fedora-45",
+    "fincore@gentoo",
+    "fincore@nixos-system-26.11",
+    "fincore@opensuse-tumbleweed",
+    "findmnt@arch",
+    "findmnt@debian-13",
+    "findmnt@fedora-45",
+    "findmnt@gentoo",
+    "findmnt@nixos-system-26.11",
+    "findmnt@ubuntu-26.04",
+    "g++@arch",
+    "g++@fedora-45",
+    "g++@nixos-system-26.11",
+    "g13@arch",
+    "g13@opensuse-tumbleweed",
+    "gcc@arch",
+    "gcc@fedora-45",
+    "gcc@nixos-system-26.11",
+    "gcc@opensuse-tumbleweed",
+    "gcc-16@opensuse-tumbleweed",
+    "gcov-tool@arch",
+    "gcov-tool@debian-13",
+    "gcov-tool@fedora-45",
+    "gcov-tool@gentoo",
+    "gcov-tool@opensuse-tumbleweed",
+    "gcov-tool@ubuntu-26.04",
+    "gcov-tool-14@debian-13",
+    "gcov-tool-15@ubuntu-26.04",
+    "gcov-tool-16@opensuse-tumbleweed",
+    "gencat@arch",
+    "gencat@debian-13",
+    "gencat@fedora-45",
+    "gencat@gentoo",
+    "gencat@opensuse-tumbleweed",
+    "gencat@ubuntu-26.04",
+    "gennorm2@arch",
+    "gi-compile-repository@arch",
+    "gi-decompile-typelib@arch",
+    "glilypond@arch",
+    "glilypond@debian-13",
+    "glilypond@gentoo",
+    "glilypond@ubuntu-26.04",
+    "gmsgfmt@gentoo",
+    "gnudf@ubuntu-26.04",
+    "gnushuf@ubuntu-26.04",
+    "gnusort@ubuntu-26.04",
+    "gnustdbuf@ubuntu-26.04",
+    "gost12-256-hash@arch",
+    "gost12-256-hash@fedora-45",
+    "gost12-512-hash@arch",
+    "gost12-512-hash@fedora-45",
+    "gperf@gentoo",
+    "gperf@macos-27.3",
+    "gpg@arch",
+    "gpg@fedora-45",
+    "gpg@gentoo",
+    "gpg@opensuse-tumbleweed",
+    "gpg-pair-tool@gentoo",
+    "gpg-pair-tool@opensuse-tumbleweed",
+    "gpg-reference@gentoo",
+    "gpg-wks-client@arch",
+    "gpg-wks-client@gentoo",
+    "gpg-wks-client@opensuse-tumbleweed",
+    "gpg-wks-server@arch",
+    "gpg-wks-server@opensuse-tumbleweed",
+    "gpg2@arch",
+    "gpg2@fedora-45",
+    "gpg2@gentoo",
+    "gpg2@opensuse-tumbleweed",
+    "gpgconf@arch",
+    "gpgconf@fedora-45",
+    "gpgconf@gentoo",
+    "gpgconf@opensuse-tumbleweed",
+    "gpgsm@arch",
+    "gpgsm@gentoo",
+    "gpgsm@opensuse-tumbleweed",
+    "gpgtar@arch",
+    "gpgtar@gentoo",
+    "gpgtar@opensuse-tumbleweed",
+    "gpgv@arch",
+    "gpgv@fedora-45",
+    "gpgv@gentoo",
+    "gpgv@opensuse-tumbleweed",
+    "gpgv@ubuntu-26.04",
+    "gpgv-reference@gentoo",
+    "gpgv2@arch",
+    "gpgv2@fedora-45",
+    "gpgv2@gentoo",
+    "gpgv2@opensuse-tumbleweed",
+    "gprofng-display-html@arch",
+    "gprofng-display-html@debian-13",
+    "gprofng-display-html@opensuse-tumbleweed",
+    "gprofng-display-html@ubuntu-26.04",
+    "has160-hash@arch",
+    "has160-hash@fedora-45",
+    "help2man@gentoo",
+    "iconv@arch",
+    "iconv@debian-13",
+    "iconv@fedora-45",
+    "iconv@gentoo",
+    "iconv@opensuse-tumbleweed",
+    "iconv@ubuntu-26.04",
+    "iconvconfig@arch",
+    "iconvconfig@debian-13",
+    "iconvconfig@fedora-45",
+    "iconvconfig@gentoo",
+    "iconvconfig@opensuse-tumbleweed",
+    "iconvconfig@ubuntu-26.04",
+    "info@arch",
+    "info@debian-13",
+    "info@fedora-45",
+    "info@gentoo",
+    "info@nixos-system-26.11",
+    "info@opensuse-tumbleweed",
+    "info@ubuntu-26.04",
+    "infobrowser@debian-13",
+    "infobrowser@ubuntu-26.04",
+    "ipatool@macos-27.3",
+    "ipatool2@macos-27.3",
+    "irqtop@arch",
+    "irqtop@fedora-45",
+    "irqtop@gentoo",
+    "irqtop@nixos-system-26.11",
+    "irqtop@opensuse-tumbleweed",
+    "java2html@arch",
+    "java2html@fedora-45",
+    "journalctl@arch",
+    "journalctl@debian-13",
+    "journalctl@fedora-45",
+    "journalctl@opensuse-tumbleweed",
+    "journalctl@ubuntu-26.04",
+    "kmod@arch",
+    "kmod@debian-13",
+    "kmod@fedora-45",
+    "kmod@gentoo",
+    "ld@arch",
+    "ld@debian-13",
+    "ld@fedora-45",
+    "ld@gentoo",
+    "ld@nixos-system-26.11",
+    "ld@opensuse-tumbleweed",
+    "ld@ubuntu-26.04",
+    "ld.bfd@arch",
+    "ld.bfd@debian-13",
+    "ld.bfd@fedora-45",
+    "ld.bfd@gentoo",
+    "ld.bfd@nixos-system-26.11",
+    "ld.bfd@opensuse-tumbleweed",
+    "ld.bfd@ubuntu-26.04",
+    "ld.gold@arch",
+    "ld.gold@nixos-system-26.11",
+    "llvm-profdata@macos-27.3",
+    "loadunimap@arch",
+    "loadunimap@fedora-45",
+    "loadunimap@gentoo",
+    "loadunimap@opensuse-tumbleweed",
+    "loginctl@arch",
+    "loginctl@debian-13",
+    "loginctl@fedora-45",
+    "loginctl@opensuse-tumbleweed",
+    "loginctl@ubuntu-26.04",
+    "losetup@arch",
+    "losetup@debian-13",
+    "losetup@fedora-45",
+    "losetup@gentoo",
+    "losetup@nixos-system-26.11",
+    "losetup@opensuse-tumbleweed",
+    "losetup@ubuntu-26.04",
+    "lsblk@arch",
+    "lsblk@debian-13",
+    "lsblk@fedora-45",
+    "lsblk@gentoo",
+    "lsblk@nixos-system-26.11",
+    "lsblk@ubuntu-26.04",
+    "lsclocks@arch",
+    "lsclocks@fedora-45",
+    "lsclocks@gentoo",
+    "lsclocks@nixos-system-26.11",
+    "lsclocks@opensuse-tumbleweed",
+    "lsfd@arch",
+    "lsfd@debian-13",
+    "lsfd@fedora-45",
+    "lsfd@gentoo",
+    "lsfd@nixos-system-26.11",
+    "lsfd@opensuse-tumbleweed",
+    "lsipc@arch",
+    "lsipc@debian-13",
+    "lsipc@fedora-45",
+    "lsipc@gentoo",
+    "lsipc@nixos-system-26.11",
+    "lsipc@opensuse-tumbleweed",
+    "lsipc@ubuntu-26.04",
+    "lsirq@arch",
+    "lsirq@debian-13",
+    "lsirq@fedora-45",
+    "lsirq@gentoo",
+    "lsirq@nixos-system-26.11",
+    "lsirq@opensuse-tumbleweed",
+    "lslocks@arch",
+    "lslocks@debian-13",
+    "lslocks@fedora-45",
+    "lslocks@gentoo",
+    "lslocks@nixos-system-26.11",
+    "lslocks@opensuse-tumbleweed",
+    "lslocks@ubuntu-26.04",
+    "lslogins@arch",
+    "lslogins@debian-13",
+    "lslogins@fedora-45",
+    "lslogins@gentoo",
+    "lslogins@nixos-system-26.11",
+    "lsmem@arch",
+    "lsmem@debian-13",
+    "lsmem@fedora-45",
+    "lsmem@gentoo",
+    "lsmem@nixos-system-26.11",
+    "lsmem@opensuse-tumbleweed",
+    "lsns@arch",
+    "lsns@debian-13",
+    "lsns@fedora-45",
+    "lsns@gentoo",
+    "lsns@nixos-system-26.11",
+    "lsns@opensuse-tumbleweed",
+    "lsns@ubuntu-26.04",
+    "machinectl@arch",
+    "magnet-link@arch",
+    "magnet-link@fedora-45",
+    "makedb@arch",
+    "makedb@gentoo",
+    "makeinfo@arch",
+    "makeinfo@gentoo",
+    "makeinfo@nixos-system-26.11",
+    "makeinfo@opensuse-tumbleweed",
+    "makepkg-template@arch",
+    "mapscrn@arch",
+    "mapscrn@fedora-45",
+    "mapscrn@gentoo",
+    "mapscrn@opensuse-tumbleweed",
+    "memusagestat@arch",
+    "meson@gentoo",
+    "msgattrib@arch",
+    "msgattrib@fedora-45",
+    "msgattrib@gentoo",
+    "msgattrib@opensuse-tumbleweed",
+    "msgcat@arch",
+    "msgcat@fedora-45",
+    "msgcat@gentoo",
+    "msgcat@opensuse-tumbleweed",
+    "msgcomm@arch",
+    "msgcomm@fedora-45",
+    "msgcomm@gentoo",
+    "msgcomm@opensuse-tumbleweed",
+    "msgconv@arch",
+    "msgconv@fedora-45",
+    "msgconv@gentoo",
+    "msgconv@opensuse-tumbleweed",
+    "msgen@arch",
+    "msgen@fedora-45",
+    "msgen@gentoo",
+    "msgen@opensuse-tumbleweed",
+    "msgfilter@arch",
+    "msgfilter@fedora-45",
+    "msgfilter@gentoo",
+    "msgfilter@opensuse-tumbleweed",
+    "msgfmt@arch",
+    "msgfmt@fedora-45",
+    "msgfmt@gentoo",
+    "msgfmt@opensuse-tumbleweed",
+    "msgfmt.py@fedora-45",
+    "msgfmt3.15.py@fedora-45",
+    "msgfmt3.py@fedora-45",
+    "msggrep@arch",
+    "msggrep@fedora-45",
+    "msggrep@gentoo",
+    "msggrep@opensuse-tumbleweed",
+    "msginit@arch",
+    "msginit@fedora-45",
+    "msginit@gentoo",
+    "msginit@opensuse-tumbleweed",
+    "msgmerge@arch",
+    "msgmerge@fedora-45",
+    "msgmerge@gentoo",
+    "msgmerge@opensuse-tumbleweed",
+    "msgpre@arch",
+    "msgpre@fedora-45",
+    "msgpre@opensuse-tumbleweed",
+    "msgunfmt@arch",
+    "msgunfmt@fedora-45",
+    "msgunfmt@gentoo",
+    "msgunfmt@opensuse-tumbleweed",
+    "msguniq@arch",
+    "msguniq@fedora-45",
+    "msguniq@gentoo",
+    "msguniq@opensuse-tumbleweed",
+    "nc@fedora-45",
+    "ncat@fedora-45",
+    "ntfsclone@fedora-45",
+    "ntfsundelete@fedora-45",
+    "partx@arch",
+    "partx@debian-13",
+    "partx@fedora-45",
+    "partx@gentoo",
+    "partx@nixos-system-26.11",
+    "partx@opensuse-tumbleweed",
+    "partx@ubuntu-26.04",
+    "pcre2grep@arch",
+    "pcre2grep@gentoo",
+    "pdftexi2dvi@arch",
+    "pdftexi2dvi@gentoo",
+    "pdftexi2dvi@nixos-system-26.11",
+    "pkcs11-tool@fedora-45",
+    "pkcs15-crypt@fedora-45",
+    "pkcs15-init@fedora-45",
+    "pkcs15-tool@fedora-45",
+    "pod2texi@arch",
+    "pod2texi@gentoo",
+    "pod2texi@nixos-system-26.11",
+    "prlimit@arch",
+    "prlimit@debian-13",
+    "prlimit@fedora-45",
+    "prlimit@gentoo",
+    "prlimit@nixos-system-26.11",
+    "prlimit@opensuse-tumbleweed",
+    "prlimit@ubuntu-26.04",
+    "pwqfilter@fedora-45",
+    "pwqfilter@gentoo",
+    "pygettext.py@fedora-45",
+    "pygettext3@debian-13",
+    "pygettext3@ubuntu-26.04",
+    "pygettext3.13@debian-13",
+    "pygettext3.14@ubuntu-26.04",
+    "pygettext3.15.py@fedora-45",
+    "pygettext3.py@fedora-45",
+    "re2c@gentoo",
+    "re2go@gentoo",
+    "re2rust@gentoo",
+    "reportbug@debian-13",
+    "repquota@fedora-45",
+    "rfkill@arch",
+    "rfkill@fedora-45",
+    "rfkill@gentoo",
+    "rfkill@nixos-system-26.11",
+    "rfkill@opensuse-tumbleweed",
+    "rhash@arch",
+    "rhash@fedora-45",
+    "scntool@macos-27.3",
+    "sdiff@arch",
+    "sdiff@debian-13",
+    "sdiff@fedora-45",
+    "sdiff@gentoo",
+    "sdiff@nixos-system-26.11",
+    "sdiff@opensuse-tumbleweed",
+    "sdiff@ubuntu-26.04",
+    "sfdisk@arch",
+    "sfdisk@debian-13",
+    "sfdisk@fedora-45",
+    "sfdisk@gentoo",
+    "sfdisk@nixos-system-26.11",
+    "sfdisk@opensuse-tumbleweed",
+    "sfv-hash@arch",
+    "sfv-hash@fedora-45",
+    "shuf@arch",
+    "shuf@debian-13",
+    "shuf@fedora-45",
+    "shuf@gentoo",
+    "shuf@nixos-system-26.11",
+    "shuf@opensuse-tumbleweed",
+    "shuf@ubuntu-26.04",
+    "sort@arch",
+    "sort@debian-13",
+    "sort@fedora-45",
+    "sort@gentoo",
+    "sort@nixos-system-26.11",
+    "sort@opensuse-tumbleweed",
+    "sort@ubuntu-26.04",
+    "sotruss@arch",
+    "sotruss@fedora-45",
+    "sotruss@gentoo",
+    "source-highlight@arch",
+    "source-highlight@fedora-45",
+    "spdxtool@arch",
+    "spdxtool@gentoo",
+    "sqv@debian-13",
+    "start-stop-daemon@debian-13",
+    "start-stop-daemon@ubuntu-26.04",
+    "stdbuf@arch",
+    "stdbuf@debian-13",
+    "stdbuf@fedora-45",
+    "stdbuf@gentoo",
+    "stdbuf@nixos-system-26.11",
+    "stdbuf@opensuse-tumbleweed",
+    "stdbuf@ubuntu-26.04",
+    "strace@arch",
+    "strace@debian-13",
+    "strace@fedora-45",
+    "strace@nixos-system-26.11",
+    "strace@opensuse-tumbleweed",
+    "strace@ubuntu-26.04",
+    "systemctl@arch",
+    "systemctl@debian-13",
+    "systemctl@fedora-45",
+    "systemctl@opensuse-tumbleweed",
+    "systemctl@ubuntu-26.04",
+    "systemd-run@arch",
+    "systemd-run@fedora-45",
+    "systemd-run@opensuse-tumbleweed",
+    "texi2any@arch",
+    "texi2any@gentoo",
+    "texi2any@nixos-system-26.11",
+    "texi2any@opensuse-tumbleweed",
+    "texi2dvi@arch",
+    "texi2dvi@gentoo",
+    "texi2dvi@nixos-system-26.11",
+    "texi2pdf@arch",
+    "texi2pdf@gentoo",
+    "texi2pdf@nixos-system-26.11",
+    "tiger-hash@arch",
+    "tiger-hash@fedora-45",
+    "time@fedora-45",
+    "time@nixos-system-26.11",
+    "time@ubuntu-26.04",
+    "trust@arch",
+    "trust@fedora-45",
+    "tth-hash@arch",
+    "tth-hash@fedora-45",
+    "uconv@arch",
+    "update-ca-trust@arch",
+    "update-ca-trust@fedora-45",
+    "updatedb@fedora-45",
+    "userdbctl@arch",
+    "userdbctl@fedora-45",
+    "userdbctl@opensuse-tumbleweed",
+    "utmpdump@arch",
+    "utmpdump@fedora-45",
+    "utmpdump@gentoo",
+    "utmpdump@nixos-system-26.11",
+    "utmpdump@opensuse-tumbleweed",
+    "uuidparse@arch",
+    "uuidparse@fedora-45",
+    "uuidparse@gentoo",
+    "uuidparse@nixos-system-26.11",
+    "uuidparse@opensuse-tumbleweed",
+    "wcurl@arch",
+    "wcurl@gentoo",
+    "wcurl@nixos-system-26.11",
+    "wdctl@arch",
+    "wdctl@debian-13",
+    "wdctl@fedora-45",
+    "wdctl@gentoo",
+    "wdctl@nixos-system-26.11",
+    "wdctl@opensuse-tumbleweed",
+    "wget@debian-13",
+    "wget@gentoo",
+    "wget@ubuntu-26.04",
+    "whirlpool-hash@arch",
+    "whirlpool-hash@fedora-45",
+    "wipefs@arch",
+    "wipefs@debian-13",
+    "wipefs@fedora-45",
+    "wipefs@gentoo",
+    "wipefs@nixos-system-26.11",
+    "wipefs@opensuse-tumbleweed",
+    "wipefs@ubuntu-26.04",
+    "xcprojformatter@macos-27.3",
+    "xctrace@macos-27.3",
+    "xgettext@arch",
+    "xgettext@fedora-45",
+    "xgettext@gentoo",
+    "xgettext@opensuse-tumbleweed",
+    "xmllint@arch",
+    "xmllint@fedora-45",
+    "xsltproc@gentoo",
+    "yacc@arch",
+    "yacc@gentoo",
+    "yacc@opensuse-tumbleweed",
+    "yacc.bison@gentoo",
+    "zramctl@arch",
+    "zramctl@debian-13",
+    "zramctl@fedora-45",
+    "zramctl@gentoo",
+    "zramctl@nixos-system-26.11",
+    "zramctl@opensuse-tumbleweed",
+    "zramctl@ubuntu-26.04"
+   ],
+   "summary": "587 program cards: TextureConverter@macos-27.3, aarch64-linux-gnu-ar@debian-13, aarch64-linux-gnu-ar@ubuntu-26.04, aarch64-linux-gnu-gcov-tool@debian-13, aarch64-linux-gnu-gcov-tool@ubuntu-26.04, aarch64-linux-gnu-gcov-tool-14@debian-13, aarch64-linux-gnu-gcov-tool-15@ubuntu-26.04, aarch64-linux-gnu-ld@debian-13..."
+  },
+  {
+   "id": "Q9",
+   "question": "options of tar on macOS (label, forms, arity, value kind, confidence)",
+   "latency_ms_median": 0.021,
+   "latency_ms_min": 0.02,
+   "first_ms": 0.161,
+   "result": [],
+   "summary": "0 options; e.g. "
+  },
+  {
+   "id": "Q10",
+   "question": "caps: sort stable-sort / reverse-order across hosts (behaviour vocabulary gap)",
+   "latency_ms_median": 0.891,
+   "latency_ms_min": 0.876,
+   "first_ms": 1.09,
+   "result": {
+    "stable-sort": {
+     "arch": "ERROR:behaviour_unavailable_on_host",
+     "debian-13": "ERROR:behaviour_unavailable_on_host",
+     "fedora-45": "ERROR:behaviour_unavailable_on_host",
+     "gentoo": "ERROR:behaviour_unavailable_on_host",
+     "macos-27.3": "ERROR:program_not_installed",
+     "nixos-system-26.11": "ERROR:behaviour_unavailable_on_host",
+     "opensuse-tumbleweed": "ERROR:behaviour_unavailable_on_host",
+     "ubuntu-26.04": "ERROR:behaviour_unavailable_on_host"
+    },
+    "reverse-order": {
+     "arch": "--reverse",
+     "debian-13": "--reverse",
+     "fedora-45": "--reverse",
+     "gentoo": "--reverse",
+     "macos-27.3": "ERROR:program_not_installed",
+     "nixos-system-26.11": "--reverse",
+     "opensuse-tumbleweed": "--reverse",
+     "ubuntu-26.04": "--reverse"
+    }
+   },
+   "summary": "stable-sort: arch=ERROR:behaviour_unavailable_on_host, debian-13=ERROR:behaviour_unavailable_on_host, fedora-45=ERROR:behaviour_unavailable_on_host, gentoo=ERROR:behaviour_unavailable_on_host, macos-27.3=ERROR:program_not_installed, nixos-system-26.11=ERROR:behaviour_unavailable_on_host, opensuse-tumbleweed=ERROR:behaviour_unavailable_on_host, ubuntu-26.04=ERROR:behaviour_unavailable_on_host; reverse-order: arch=--reverse, debian-13=--reverse, fedora-45=--reverse, gentoo=--reverse, macos-27.3=ERROR:program_not_installed, nixos-system-26.11=--reverse, opensuse-tumbleweed=--reverse, ubuntu-26.04=--reverse"
+  },
+  {
+   "id": "Q11",
+   "question": "caps: grep perl-regexp across hosts (GNU-vs-BSD implementation split)",
+   "latency_ms_median": 0.187,
+   "latency_ms_min": 0.184,
+   "first_ms": 2.16,
+   "result": {
+    "request": {
+     "name": "grep",
+     "label": "perl-regexp",
+     "value": null
+    },
+    "hosts": {
+     "arch": {
+      "ok": true,
+      "argv_fragment": "--perl-regexp",
+      "form": "--perl-regexp",
+      "forms": [
+       "-P",
+       "--perl-regexp"
+      ],
+      "arity": "nullary",
+      "value_kind": null,
+      "class": "unknown",
+      "option": "bin:grep@arch/option/perl-regexp",
+      "equivalents": [
+       "-P"
+      ]
+     },
+     "debian-13": {
+      "ok": true,
+      "argv_fragment": "--perl-regexp",
+      "form": "--perl-regexp",
+      "forms": [
+       "-P",
+       "--perl-regexp"
+      ],
+      "arity": "nullary",
+      "value_kind": null,
+      "class": "unknown",
+      "option": "bin:grep@debian-13/option/perl-regexp",
+      "equivalents": [
+       "-P"
+      ]
+     },
+     "fedora-45": {
+      "ok": true,
+      "argv_fragment": "--perl-regexp",
+      "form": "--perl-regexp",
+      "forms": [
+       "-P",
+       "--perl-regexp"
+      ],
+      "arity": "nullary",
+      "value_kind": null,
+      "class": "unknown",
+      "option": "bin:grep@fedora-45/option/perl-regexp",
+      "equivalents": [
+       "-P"
+      ]
+     },
+     "gentoo": {
+      "ok": true,
+      "argv_fragment": "--perl-regexp",
+      "form": "--perl-regexp",
+      "forms": [
+       "-P",
+       "--perl-regexp"
+      ],
+      "arity": "nullary",
+      "value_kind": null,
+      "class": "unknown",
+      "option": "bin:grep@gentoo/option/perl-regexp",
+      "equivalents": [
+       "-P"
+      ]
+     },
+     "macos-27.3": {
+      "ok": false,
+      "error": "program_not_installed",
+      "host": "macos-27.3",
+      "message": "grep is not present on host macos-27.3 in this graph"
+     },
+     "nixos-system-26.11": {
+      "ok": true,
+      "argv_fragment": "--perl-regexp",
+      "form": "--perl-regexp",
+      "forms": [
+       "-P",
+       "--perl-regexp"
+      ],
+      "arity": "nullary",
+      "value_kind": null,
+      "class": "gnu",
+      "option": "bin:grep@nixos-system-26.11/option/perl-regexp",
+      "equivalents": [
+       "-P"
+      ]
+     },
+     "opensuse-tumbleweed": {
+      "ok": true,
+      "argv_fragment": "--perl-regexp",
+      "form": "--perl-regexp",
+      "forms": [
+       "-P",
+       "--perl-regexp"
+      ],
+      "arity": "nullary",
+      "value_kind": null,
+      "class": "unknown",
+      "option": "bin:grep@opensuse-tumbleweed/option/perl-regexp",
+      "equivalents": [
+       "-P"
+      ]
+     },
+     "ubuntu-26.04": {
+      "ok": true,
+      "argv_fragment": "--perl-regexp",
+      "form": "--perl-regexp",
+      "forms": [
+       "-P",
+       "--perl-regexp"
+      ],
+      "arity": "nullary",
+      "value_kind": null,
+      "class": "unknown",
+      "option": "bin:grep@ubuntu-26.04/option/perl-regexp",
+      "equivalents": [
+       "-P"
+      ]
+     }
+    }
+   },
+   "summary": "arch: --perl-regexp; debian-13: --perl-regexp; fedora-45: --perl-regexp; gentoo: --perl-regexp; macos-27.3: ERROR program_not_installed; nixos-system-26.11: --perl-regexp; opensuse-tumbleweed: --perl-regexp; ubuntu-26.04: --perl-regexp"
+  },
+  {
+   "id": "Q12",
+   "question": "caps: sort check-sorted with optional value (per-host optional-argument shape)",
+   "latency_ms_median": 0.181,
+   "latency_ms_min": 0.179,
+   "first_ms": 0.211,
+   "result": {
+    "request": {
+     "name": "sort",
+     "label": "check",
+     "value": "quiet"
+    },
+    "hosts": {
+     "arch": {
+      "ok": true,
+      "argv_fragment": "--check=quiet",
+      "form": "--check",
+      "forms": [
+       "-c",
+       "--check",
+       "-C"
+      ],
+      "arity": "one",
+      "value_kind": "text",
+      "class": "gnu",
+      "option": "bin:sort@arch/option/check",
+      "equivalents": [
+       "-c",
+       "-C"
+      ]
+     },
+     "debian-13": {
+      "ok": true,
+      "argv_fragment": "--check=quiet",
+      "form": "--check",
+      "forms": [
+       "-c",
+       "--check",
+       "-C"
+      ],
+      "arity": "one",
+      "value_kind": "text",
+      "class": "gnu",
+      "option": "bin:sort@debian-13/option/check",
+      "equivalents": [
+       "-c",
+       "-C"
+      ]
+     },
+     "fedora-45": {
+      "ok": true,
+      "argv_fragment": "--check=quiet",
+      "form": "--check",
+      "forms": [
+       "-c",
+       "--check",
+       "-C"
+      ],
+      "arity": "one",
+      "value_kind": "text",
+      "class": "gnu",
+      "option": "bin:sort@fedora-45/option/check",
+      "equivalents": [
+       "-c",
+       "-C"
+      ]
+     },
+     "gentoo": {
+      "ok": true,
+      "argv_fragment": "--check=quiet",
+      "form": "--check",
+      "forms": [
+       "-c",
+       "--check",
+       "-C"
+      ],
+      "arity": "one",
+      "value_kind": "text",
+      "class": "gnu",
+      "option": "bin:sort@gentoo/option/check",
+      "equivalents": [
+       "-c",
+       "-C"
+      ]
+     },
+     "macos-27.3": {
+      "ok": false,
+      "error": "program_not_installed",
+      "host": "macos-27.3",
+      "message": "sort is not present on host macos-27.3 in this graph"
+     },
+     "nixos-system-26.11": {
+      "ok": true,
+      "argv_fragment": "--check=quiet",
+      "form": "--check",
+      "forms": [
+       "-c",
+       "--check",
+       "-C"
+      ],
+      "arity": "one",
+      "value_kind": "text",
+      "class": "gnu",
+      "option": "bin:sort@nixos-system-26.11/option/check",
+      "equivalents": [
+       "-c",
+       "-C"
+      ]
+     },
+     "opensuse-tumbleweed": {
+      "ok": true,
+      "argv_fragment": "-c",
+      "form": "-c",
+      "forms": [
+       "-c"
+      ],
+      "arity": "nullary",
+      "value_kind": null,
+      "class": "gnu",
+      "option": "bin:sort@opensuse-tumbleweed/option/check",
+      "equivalents": []
+     },
+     "ubuntu-26.04": {
+      "ok": true,
+      "argv_fragment": "--check[=quiet]",
+      "form": "--check",
+      "forms": [
+       "-c",
+       "--check"
+      ],
+      "arity": "optional",
+      "value_kind": "enum",
+      "class": "uutils",
+      "option": "bin:sort@ubuntu-26.04/option/check",
+      "equivalents": [
+       "-c"
+      ]
+     }
+    }
+   },
+   "summary": "arch: --check=quiet; debian-13: --check=quiet; fedora-45: --check=quiet; gentoo: --check=quiet; macos-27.3: ERROR program_not_installed; nixos-system-26.11: --check=quiet; opensuse-tumbleweed: -c; ubuntu-26.04: --check[=quiet]"
+  },
+  {
+   "id": "Q13",
+   "question": "which programs read /etc/paths.d (config path, prefix match)",
+   "latency_ms_median": 199.758,
+   "latency_ms_min": 164.366,
+   "first_ms": 155.557,
+   "result": [],
+   "summary": "0 cards: "
+  },
+  {
+   "id": "Q14",
+   "question": "which programs use the environment variable SSH_AUTH_SOCK",
+   "latency_ms_median": 210.245,
+   "latency_ms_min": 206.805,
+   "first_ms": 193.931,
+   "result": [
+    "ssh@debian-13",
+    "ssh@fedora-45",
+    "ssh@gentoo",
+    "ssh@opensuse-tumbleweed",
+    "ssh-add@debian-13",
+    "ssh-add@fedora-45",
+    "ssh-add@gentoo",
+    "ssh-add@opensuse-tumbleweed",
+    "ssh-agent@debian-13",
+    "ssh-agent@fedora-45",
+    "ssh-agent@gentoo",
+    "ssh-agent@opensuse-tumbleweed"
+   ],
+   "summary": "12 cards: ssh@debian-13, ssh@fedora-45, ssh@gentoo, ssh@opensuse-tumbleweed, ssh-add@debian-13, ssh-add@fedora-45, ssh-add@gentoo, ssh-add@opensuse-tumbleweed, ssh-agent@debian-13, ssh-agent@fedora-45..."
+  },
+  {
+   "id": "Q15",
+   "question": "which programs read ~/.ssh/config",
+   "latency_ms_median": 227.004,
+   "latency_ms_min": 192.96,
+   "first_ms": 165.93,
+   "result": [
+    "ssh@debian-13",
+    "ssh@fedora-45",
+    "ssh@gentoo",
+    "ssh@opensuse-tumbleweed"
+   ],
+   "summary": "4 cards: ssh@debian-13, ssh@fedora-45, ssh@gentoo, ssh@opensuse-tumbleweed"
+  },
+  {
+   "id": "Q16",
+   "question": "top environment variables by number of program cards (graph aggregate)",
+   "latency_ms_median": 196.068,
+   "latency_ms_min": 184.424,
+   "first_ms": 176.35,
+   "result": [
+    {
+     "name": "HOME",
+     "cards": 121,
+     "programs": 33
+    },
+    {
+     "name": "LANG",
+     "cards": 55,
+     "programs": 19
+    },
+    {
+     "name": "POSIXLY_CORRECT",
+     "cards": 54,
+     "programs": 14
+    },
+    {
+     "name": "NO_COLOR",
+     "cards": 53,
+     "programs": 10
+    },
+    {
+     "name": "GROFF_FONT_PATH",
+     "cards": 48,
+     "programs": 12
+    },
+    {
+     "name": "SHELL",
+     "cards": 48,
+     "programs": 12
+    },
+    {
+     "name": "LOCK_BLOCK_DEVICE",
+     "cards": 46,
+     "programs": 8
+    },
+    {
+     "name": "MANPATH",
+     "cards": 45,
+     "programs": 9
+    },
+    {
+     "name": "TERM",
+     "cards": 43,
+     "programs": 11
+    },
+    {
+     "name": "TZ",
+     "cards": 43,
+     "programs": 12
+    },
+    {
+     "name": "PATH",
+     "cards": 41,
+     "programs": 13
+    },
+    {
+     "name": "TMPDIR",
+     "cards": 40,
+     "programs": 18
+    },
+    {
+     "name": "LC_CTYPE",
+     "cards": 38,
+     "programs": 12
+    },
+    {
+     "name": "SOURCE_DATE_EPOCH",
+     "cards": 38,
+     "programs": 16
+    },
+    {
+     "name": "GREP",
+     "cards": 33,
+     "programs": 6
+    }
+   ],
+   "summary": "HOME(121), LANG(55), POSIXLY_CORRECT(54), NO_COLOR(53), GROFF_FONT_PATH(48), SHELL(48), LOCK_BLOCK_DEVICE(46), MANPATH(45), TERM(43), TZ(43), PATH(41), TMPDIR(40), LC_CTYPE(38), SOURCE_DATE_EPOCH(38), GREP(33)"
+  },
+  {
+   "id": "Q17",
+   "question": "top config paths by number of program cards (graph aggregate)",
+   "latency_ms_median": 208.833,
+   "latency_ms_min": 188.553,
+   "first_ms": 147.472,
+   "result": [
+    {
+     "path": "/usr/share/terminfo",
+     "cards": 29,
+     "programs": 8
+    },
+    {
+     "path": "/var/cache/man/index.(bt|db|dir|pag)",
+     "cards": 23,
+     "programs": 5
+    },
+    {
+     "path": "/proc",
+     "cards": 20,
+     "programs": 6
+    },
+    {
+     "path": "${exec_prefix}/bin/python",
+     "cards": 17,
+     "programs": 5
+    },
+    {
+     "path": "/usr/share/man/.../whatis",
+     "cards": 16,
+     "programs": 4
+    },
+    {
+     "path": "/usr/share/man/index.(bt|db|dir|pag)",
+     "cards": 16,
+     "programs": 4
+    },
+    {
+     "path": "/etc/termcap",
+     "cards": 15,
+     "programs": 3
+    },
+    {
+     "path": "/etc/ld.so.cache",
+     "cards": 14,
+     "programs": 3
+    },
+    {
+     "path": "/etc/terminfo",
+     "cards": 14,
+     "programs": 7
+    },
+    {
+     "path": "/etc/ttys",
+     "cards": 14,
+     "programs": 2
+    },
+    {
+     "path": "/lib/ld.so",
+     "cards": 14,
+     "programs": 3
+    },
+    {
+     "path": "/usr/man/index.(bt|db|dir|pag)",
+     "cards": 14,
+     "programs": 2
+    },
+    {
+     "path": "/var/catman/index.(bt|db|dir|pag)",
+     "cards": 14,
+     "programs": 2
+    },
+    {
+     "path": "/etc/man_db.conf",
+     "cards": 13,
+     "programs": 5
+    },
+    {
+     "path": "/usr/lib/locale/locale-archive",
+     "cards": 13,
+     "programs": 3
+    }
+   ],
+   "summary": "/usr/share/terminfo(29), /var/cache/man/index.(bt|db|dir|pag)(23), /proc(20), ${exec_prefix}/bin/python(17), /usr/share/man/.../whatis(16), /usr/share/man/index.(bt|db|dir|pag)(16), /etc/termcap(15), /etc/ld.so.cache(14), /etc/terminfo(14), /etc/ttys(14), /lib/ld.so(14), /usr/man/index.(bt|db|dir|pag)(14), /var/catman/index.(bt|db|dir|pag)(14), /etc/man_db.conf(13), /usr/lib/locale/locale-archive(13)"
+  },
+  {
+   "id": "S1",
+   "question": "semantic (program aggregate): show hidden files when listing a directory",
+   "latency_ms_median": 1079.455,
+   "latency_ms_min": 1011.852,
+   "first_ms": 11021.455,
+   "result": [
+    {
+     "score": 0.5858,
+     "program": "swift-help",
+     "host": "macos-27.3",
+     "kind": "option",
+     "ref": "bin:swift-help@macos-27.3/option/show-hidden",
+     "text": "show-hidden (-show-hidden): List hidden (unsupported) options"
+    },
+    {
+     "score": 0.5223,
+     "program": "gcc-15",
+     "host": "ubuntu-26.04",
+     "kind": "option",
+     "ref": "bin:gcc-15@ubuntu-26.04/option/fvisibility-inlines-hidden",
+     "text": "fvisibility-inlines-hidden (-fvisibility-inlines-hidden): "
+    },
+    {
+     "score": 0.5223,
+     "program": "gpg2",
+     "host": "opensuse-tumbleweed",
+     "kind": "option",
+     "ref": "bin:gpg2@opensuse-tumbleweed/option/hidden-recipient",
+     "text": "hidden-recipient (--hidden-recipient): "
+    },
+    {
+     "score": 0.5223,
+     "program": "gpg",
+     "host": "arch",
+     "kind": "option",
+     "ref": "bin:gpg@arch/option/hidden-recipient",
+     "text": "hidden-recipient (--hidden-recipient): "
+    },
+    {
+     "score": 0.5223,
+     "program": "g++-15",
+     "host": "ubuntu-26.04",
+     "kind": "option",
+     "ref": "bin:g++-15@ubuntu-26.04/option/fvisibility-inlines-hidden",
+     "text": "fvisibility-inlines-hidden (-fvisibility-inlines-hidden): "
+    }
+   ],
+   "summary": "swift-help@macos(option,0.5858); gcc-15@ubuntu(option,0.5223); gpg2@opensuse(option,0.5223); gpg@arch(option,0.5223); g++-15@ubuntu(option,0.5223)"
+  },
+  {
+   "id": "S1o",
+   "question": "semantic (option units): show hidden files when listing a directory",
+   "latency_ms_median": 991.673,
+   "latency_ms_min": 959.897,
+   "first_ms": 1054.115,
+   "result": [
+    {
+     "score": 0.5858,
+     "program": "swift-help",
+     "host": "macos-27.3",
+     "kind": "option",
+     "ref": "bin:swift-help@macos-27.3/option/show-hidden",
+     "text": "show-hidden (-show-hidden): List hidden (unsupported) options"
+    },
+    {
+     "score": 0.5223,
+     "program": "gcc-15",
+     "host": "ubuntu-26.04",
+     "kind": "option",
+     "ref": "bin:gcc-15@ubuntu-26.04/option/fvisibility-inlines-hidden",
+     "text": "fvisibility-inlines-hidden (-fvisibility-inlines-hidden): "
+    },
+    {
+     "score": 0.5223,
+     "program": "gpg2",
+     "host": "opensuse-tumbleweed",
+     "kind": "option",
+     "ref": "bin:gpg2@opensuse-tumbleweed/option/hidden-recipient",
+     "text": "hidden-recipient (--hidden-recipient): "
+    },
+    {
+     "score": 0.5223,
+     "program": "gpg",
+     "host": "arch",
+     "kind": "option",
+     "ref": "bin:gpg@arch/option/hidden-recipient",
+     "text": "hidden-recipient (--hidden-recipient): "
+    },
+    {
+     "score": 0.5223,
+     "program": "g++-15",
+     "host": "ubuntu-26.04",
+     "kind": "option",
+     "ref": "bin:g++-15@ubuntu-26.04/option/fvisibility-inlines-hidden",
+     "text": "fvisibility-inlines-hidden (-fvisibility-inlines-hidden): "
+    }
+   ],
+   "summary": "swift-help@macos show-hidden(0.5858); gcc-15@ubuntu fvisibility-inlines-hidden(0.5223); gpg2@opensuse hidden-recipient(0.5223); gpg@arch hidden-recipient(0.5223); g++-15@ubuntu fvisibility-inlines-hidden(0.5223)"
+  },
+  {
+   "id": "S2",
+   "question": "semantic (program aggregate): compress an archive with zstd",
+   "latency_ms_median": 1063.144,
+   "latency_ms_min": 987.399,
+   "first_ms": 974.479,
+   "result": [
+    {
+     "score": 0.5104,
+     "program": "tar",
+     "host": "opensuse-tumbleweed",
+     "kind": "option",
+     "ref": "bin:tar@opensuse-tumbleweed/option/compress",
+     "text": "compress (-Z, --compress, --uncompress): Filter the archive through compress(1)."
+    },
+    {
+     "score": 0.5104,
+     "program": "gtar",
+     "host": "gentoo",
+     "kind": "option",
+     "ref": "bin:gtar@gentoo/option/compress",
+     "text": "compress (-Z, --compress, --uncompress): Filter the archive through compress(1)."
+    },
+    {
+     "score": 0.5046,
+     "program": "ranlib",
+     "host": "opensuse-tumbleweed",
+     "kind": "program",
+     "ref": "bin:ranlib@opensuse-tumbleweed",
+     "text": "ranlib — generate an index to an archive. ranlib generates an index to the contents of an archive and stores it in the archive. ranlib generates an index to the contents of an archive and stores it in the archive. The index lists each symbol defined by a member of an archive that is a relocatable ob"
+    },
+    {
+     "score": 0.4892,
+     "program": "ar",
+     "host": "gentoo",
+     "kind": "program",
+     "ref": "bin:ar@gentoo",
+     "text": "ar — create and maintain library archives. The ar utility is part of the Software Development Utilities option. The ar utility is part of the Software Development Utilities option. The ar utility can be used to create and maintain groups of files combined into an archive. Once an archive has been cr"
+    },
+    {
+     "score": 0.4815,
+     "program": "xcodebuild",
+     "host": "macos-27.3",
+     "kind": "option",
+     "ref": "bin:xcodebuild@macos-27.3/option/exportnotarizedapp",
+     "text": "exportnotarizedapp (-exportNotarizedApp): Export an archive that has been notarized by Apple. Requires -archivePath and -exportPath."
+    }
+   ],
+   "summary": "tar@opensuse(option,0.5104); gtar@gentoo(option,0.5104); ranlib@opensuse(program,0.5046); ar@gentoo(program,0.4892); xcodebuild@macos(option,0.4815)"
+  },
+  {
+   "id": "S2o",
+   "question": "semantic (option units): compress an archive with zstd",
+   "latency_ms_median": 1108.342,
+   "latency_ms_min": 918.878,
+   "first_ms": 1136.066,
+   "result": [
+    {
+     "score": 0.5104,
+     "program": "tar",
+     "host": "opensuse-tumbleweed",
+     "kind": "option",
+     "ref": "bin:tar@opensuse-tumbleweed/option/compress",
+     "text": "compress (-Z, --compress, --uncompress): Filter the archive through compress(1)."
+    },
+    {
+     "score": 0.5104,
+     "program": "tar",
+     "host": "ubuntu-26.04",
+     "kind": "option",
+     "ref": "bin:tar@ubuntu-26.04/option/compress",
+     "text": "compress (-Z, --compress, --uncompress): Filter the archive through compress(1)."
+    },
+    {
+     "score": 0.5104,
+     "program": "tar",
+     "host": "fedora-45",
+     "kind": "option",
+     "ref": "bin:tar@fedora-45/option/compress",
+     "text": "compress (-Z, --compress, --uncompress): Filter the archive through compress(1)."
+    },
+    {
+     "score": 0.5104,
+     "program": "gtar",
+     "host": "gentoo",
+     "kind": "option",
+     "ref": "bin:gtar@gentoo/option/compress",
+     "text": "compress (-Z, --compress, --uncompress): Filter the archive through compress(1)."
+    },
+    {
+     "score": 0.5104,
+     "program": "gtar",
+     "host": "fedora-45",
+     "kind": "option",
+     "ref": "bin:gtar@fedora-45/option/compress",
+     "text": "compress (-Z, --compress, --uncompress): Filter the archive through compress(1)."
+    }
+   ],
+   "summary": "tar@opensuse compress(0.5104); tar@ubuntu compress(0.5104); tar@fedora compress(0.5104); gtar@gentoo compress(0.5104); gtar@fedora compress(0.5104)"
+  },
+  {
+   "id": "S3",
+   "question": "semantic (program aggregate): invert the match: select lines that do not match the pattern",
+   "latency_ms_median": 1018.901,
+   "latency_ms_min": 1001.975,
+   "first_ms": 1076.919,
+   "result": [
+    {
+     "score": 0.5916,
+     "program": "msggrep",
+     "host": "fedora-45",
+     "kind": "option",
+     "ref": "bin:msggrep@fedora-45/option/invert-match",
+     "text": "invert-match (-v, --invert-match): output only the messages that do not match any selection criterion"
+    },
+    {
+     "score": 0.526,
+     "program": "fgrep",
+     "host": "gentoo",
+     "kind": "option",
+     "ref": "bin:fgrep@gentoo/option/invert-match",
+     "text": "invert-match (-v, --invert-match): select non-matching lines"
+    },
+    {
+     "score": 0.526,
+     "program": "egrep",
+     "host": "opensuse-tumbleweed",
+     "kind": "option",
+     "ref": "bin:egrep@opensuse-tumbleweed/option/invert-match",
+     "text": "invert-match (-v, --invert-match): select non-matching lines"
+    },
+    {
+     "score": 0.524,
+     "program": "qgrep",
+     "host": "gentoo",
+     "kind": "option",
+     "ref": "bin:qgrep@gentoo/option/invert-match",
+     "text": "invert-match (-I, --invert-match): Select non-matching lines."
+    },
+    {
+     "score": 0.5174,
+     "program": "gcc",
+     "host": "fedora-45",
+     "kind": "option",
+     "ref": "bin:gcc@fedora-45/option/wstrict-selector-match",
+     "text": "wstrict-selector-match (-Wstrict-selector-match): "
+    }
+   ],
+   "summary": "msggrep@fedora(option,0.5916); fgrep@gentoo(option,0.526); egrep@opensuse(option,0.526); qgrep@gentoo(option,0.524); gcc@fedora(option,0.5174)"
+  },
+  {
+   "id": "S3o",
+   "question": "semantic (option units): invert the match: select lines that do not match the pattern",
+   "latency_ms_median": 1076.381,
+   "latency_ms_min": 922.44,
+   "first_ms": 936.76,
+   "result": [
+    {
+     "score": 0.5916,
+     "program": "msggrep",
+     "host": "fedora-45",
+     "kind": "option",
+     "ref": "bin:msggrep@fedora-45/option/invert-match",
+     "text": "invert-match (-v, --invert-match): output only the messages that do not match any selection criterion"
+    },
+    {
+     "score": 0.5916,
+     "program": "msggrep",
+     "host": "gentoo",
+     "kind": "option",
+     "ref": "bin:msggrep@gentoo/option/invert-match",
+     "text": "invert-match (-v, --invert-match): output only the messages that do not match any selection criterion"
+    },
+    {
+     "score": 0.5916,
+     "program": "msggrep",
+     "host": "arch",
+     "kind": "option",
+     "ref": "bin:msggrep@arch/option/invert-match",
+     "text": "invert-match (-v, --invert-match): output only the messages that do not match any selection criterion"
+    },
+    {
+     "score": 0.5916,
+     "program": "msggrep",
+     "host": "opensuse-tumbleweed",
+     "kind": "option",
+     "ref": "bin:msggrep@opensuse-tumbleweed/option/invert-match",
+     "text": "invert-match (-v, --invert-match): output only the messages that do not match any selection criterion"
+    },
+    {
+     "score": 0.526,
+     "program": "fgrep",
+     "host": "gentoo",
+     "kind": "option",
+     "ref": "bin:fgrep@gentoo/option/invert-match",
+     "text": "invert-match (-v, --invert-match): select non-matching lines"
+    }
+   ],
+   "summary": "msggrep@fedora invert-match(0.5916); msggrep@gentoo invert-match(0.5916); msggrep@arch invert-match(0.5916); msggrep@opensuse invert-match(0.5916); fgrep@gentoo invert-match(0.526)"
+  },
+  {
+   "id": "S4",
+   "question": "semantic (program aggregate): human readable file sizes",
+   "latency_ms_median": 925.673,
+   "latency_ms_min": 920.603,
+   "first_ms": 961.714,
+   "result": [
+    {
+     "score": 0.889,
+     "program": "dir",
+     "host": "ubuntu-26.04",
+     "kind": "option",
+     "ref": "bin:dir@ubuntu-26.04/option/human-readable",
+     "text": "human-readable (-h, --human-readable): Print human readable file sizes (e.g. 1K 234M 56G)."
+    },
+    {
+     "score": 0.889,
+     "program": "ls",
+     "host": "ubuntu-26.04",
+     "kind": "option",
+     "ref": "bin:ls@ubuntu-26.04/option/human-readable",
+     "text": "human-readable (-h, --human-readable): Print human readable file sizes (e.g. 1K 234M 56G)."
+    },
+    {
+     "score": 0.889,
+     "program": "vdir",
+     "host": "ubuntu-26.04",
+     "kind": "option",
+     "ref": "bin:vdir@ubuntu-26.04/option/human-readable",
+     "text": "human-readable (-h, --human-readable): Print human readable file sizes (e.g. 1K 234M 56G)."
+    },
+    {
+     "score": 0.8123,
+     "program": "gcov",
+     "host": "fedora-45",
+     "kind": "option",
+     "ref": "bin:gcov@fedora-45/option/human-readable-2",
+     "text": "human-readable-2 (--human-readable): "
+    },
+    {
+     "score": 0.8083,
+     "program": "du",
+     "host": "arch",
+     "kind": "option",
+     "ref": "bin:du@arch/option/human-readable",
+     "text": "human-readable (-h, --human-readable): print sizes in human readable format (e.g., 1K 234M 2G)"
+    }
+   ],
+   "summary": "dir@ubuntu(option,0.889); ls@ubuntu(option,0.889); vdir@ubuntu(option,0.889); gcov@fedora(option,0.8123); du@arch(option,0.8083)"
+  },
+  {
+   "id": "S4o",
+   "question": "semantic (option units): human readable file sizes",
+   "latency_ms_median": 978.672,
+   "latency_ms_min": 960.12,
+   "first_ms": 948.54,
+   "result": [
+    {
+     "score": 0.889,
+     "program": "dir",
+     "host": "ubuntu-26.04",
+     "kind": "option",
+     "ref": "bin:dir@ubuntu-26.04/option/human-readable",
+     "text": "human-readable (-h, --human-readable): Print human readable file sizes (e.g. 1K 234M 56G)."
+    },
+    {
+     "score": 0.889,
+     "program": "ls",
+     "host": "ubuntu-26.04",
+     "kind": "option",
+     "ref": "bin:ls@ubuntu-26.04/option/human-readable",
+     "text": "human-readable (-h, --human-readable): Print human readable file sizes (e.g. 1K 234M 56G)."
+    },
+    {
+     "score": 0.889,
+     "program": "vdir",
+     "host": "ubuntu-26.04",
+     "kind": "option",
+     "ref": "bin:vdir@ubuntu-26.04/option/human-readable",
+     "text": "human-readable (-h, --human-readable): Print human readable file sizes (e.g. 1K 234M 56G)."
+    },
+    {
+     "score": 0.8123,
+     "program": "gcov",
+     "host": "fedora-45",
+     "kind": "option",
+     "ref": "bin:gcov@fedora-45/option/human-readable-2",
+     "text": "human-readable-2 (--human-readable): "
+    },
+    {
+     "score": 0.8083,
+     "program": "du",
+     "host": "arch",
+     "kind": "option",
+     "ref": "bin:du@arch/option/human-readable",
+     "text": "human-readable (-h, --human-readable): print sizes in human readable format (e.g., 1K 234M 2G)"
+    }
+   ],
+   "summary": "dir@ubuntu human-readable(0.889); ls@ubuntu human-readable(0.889); vdir@ubuntu human-readable(0.889); gcov@fedora human-readable-2(0.8123); du@arch human-readable(0.8083)"
+  },
+  {
+   "id": "S5",
+   "question": "semantic (program aggregate): change file permissions recursively",
+   "latency_ms_median": 933.575,
+   "latency_ms_min": 916.496,
+   "first_ms": 891.228,
+   "result": [
+    {
+     "score": 0.4704,
+     "program": "cmake",
+     "host": "fedora-45",
+     "kind": "option",
+     "ref": "bin:cmake@fedora-45/option/default-directory-permissions",
+     "text": "default-directory-permissions (--default-directory-permissions): Default directory install permissions. Permissions in format <u=rwx,g=rx,o=rx>. 0.0"
+    },
+    {
+     "score": 0.458,
+     "program": "gtar",
+     "host": "gentoo",
+     "kind": "option",
+     "ref": "bin:gtar@gentoo/option/preserve-permissions",
+     "text": "preserve-permissions (-p, --preserve-permissions, --same-permissions): Set permissions of extracted files to those recorded in the archive (default for superuser)."
+    },
+    {
+     "score": 0.458,
+     "program": "tar",
+     "host": "arch",
+     "kind": "option",
+     "ref": "bin:tar@arch/option/preserve-permissions",
+     "text": "preserve-permissions (-p, --preserve-permissions, --same-permissions): Set permissions of extracted files to those recorded in the archive (default for superuser)."
+    },
+    {
+     "score": 0.4531,
+     "program": "wget",
+     "host": "ubuntu-26.04",
+     "kind": "option",
+     "ref": "bin:wget@ubuntu-26.04/option/preserve-permissions",
+     "text": "preserve-permissions (--preserve-permissions): preserve remote file permissions"
+    },
+    {
+     "score": 0.4251,
+     "program": "cardos-tool",
+     "host": "fedora-45",
+     "kind": "option",
+     "ref": "bin:cardos-tool@fedora-45/option/change-startkey",
+     "text": "change-startkey (--change-startkey, -S): Change Startkey with given APDU command."
+    }
+   ],
+   "summary": "cmake@fedora(option,0.4704); gtar@gentoo(option,0.458); tar@arch(option,0.458); wget@ubuntu(option,0.4531); cardos-tool@fedora(option,0.4251)"
+  },
+  {
+   "id": "S5o",
+   "question": "semantic (option units): change file permissions recursively",
+   "latency_ms_median": 913.125,
+   "latency_ms_min": 901.525,
+   "first_ms": 996.286,
+   "result": [
+    {
+     "score": 0.4704,
+     "program": "cmake",
+     "host": "fedora-45",
+     "kind": "option",
+     "ref": "bin:cmake@fedora-45/option/default-directory-permissions",
+     "text": "default-directory-permissions (--default-directory-permissions): Default directory install permissions. Permissions in format <u=rwx,g=rx,o=rx>. 0.0"
+    },
+    {
+     "score": 0.4704,
+     "program": "cmake",
+     "host": "arch",
+     "kind": "option",
+     "ref": "bin:cmake@arch/option/default-directory-permissions",
+     "text": "default-directory-permissions (--default-directory-permissions): Default directory install permissions. Permissions in format <u=rwx,g=rx,o=rx>. 0.0"
+    },
+    {
+     "score": 0.4704,
+     "program": "cmake",
+     "host": "ubuntu-26.04",
+     "kind": "option",
+     "ref": "bin:cmake@ubuntu-26.04/option/default-directory-permissions",
+     "text": "default-directory-permissions (--default-directory-permissions): Default directory install permissions. Permissions in format <u=rwx,g=rx,o=rx>. 0.0"
+    },
+    {
+     "score": 0.4704,
+     "program": "cmake",
+     "host": "debian-13",
+     "kind": "option",
+     "ref": "bin:cmake@debian-13/option/default-directory-permissions",
+     "text": "default-directory-permissions (--default-directory-permissions): Default directory install permissions. Permissions in format <u=rwx,g=rx,o=rx>. 0.0"
+    },
+    {
+     "score": 0.458,
+     "program": "gtar",
+     "host": "gentoo",
+     "kind": "option",
+     "ref": "bin:gtar@gentoo/option/preserve-permissions",
+     "text": "preserve-permissions (-p, --preserve-permissions, --same-permissions): Set permissions of extracted files to those recorded in the archive (default for superuser)."
+    }
+   ],
+   "summary": "cmake@fedora default-directory-permissions(0.4704); cmake@arch default-directory-permissions(0.4704); cmake@ubuntu default-directory-permissions(0.4704); cmake@debian default-directory-permissions(0.4704); gtar@gentoo preserve-permissions(0.458)"
+  },
+  {
+   "id": "S6",
+   "question": "semantic (program aggregate): count the number of lines in a file",
+   "latency_ms_median": 971.425,
+   "latency_ms_min": 926.113,
+   "first_ms": 989.473,
+   "result": [
+    {
+     "score": 0.6367,
+     "program": "sensible-pager",
+     "host": "ubuntu-26.04",
+     "kind": "option",
+     "ref": "bin:sensible-pager@ubuntu-26.04/option/lines",
+     "text": "lines (-n, --lines): the number of lines per screenful"
+    },
+    {
+     "score": 0.6367,
+     "program": "pager",
+     "host": "ubuntu-26.04",
+     "kind": "option",
+     "ref": "bin:pager@ubuntu-26.04/option/lines",
+     "text": "lines (-n, --lines): the number of lines per screenful"
+    },
+    {
+     "score": 0.6005,
+     "program": "uniq",
+     "host": "debian-13",
+     "kind": "option",
+     "ref": "bin:uniq@debian-13/option/count",
+     "text": "count (-c, --count): prefix lines by the number of occurrences"
+    },
+    {
+     "score": 0.6005,
+     "program": "gnuuniq",
+     "host": "ubuntu-26.04",
+     "kind": "option",
+     "ref": "bin:gnuuniq@ubuntu-26.04/option/count",
+     "text": "count (-c, --count): prefix lines by the number of occurrences"
+    },
+    {
+     "score": 0.5865,
+     "program": "pg",
+     "host": "gentoo",
+     "kind": "option",
+     "ref": "bin:pg@gentoo/option/number",
+     "text": "number (-number): The number of lines per page. By default, this is the number of CRT lines minus one."
+    }
+   ],
+   "summary": "sensible-pager@ubuntu(option,0.6367); pager@ubuntu(option,0.6367); uniq@debian(option,0.6005); gnuuniq@ubuntu(option,0.6005); pg@gentoo(option,0.5865)"
+  },
+  {
+   "id": "S6o",
+   "question": "semantic (option units): count the number of lines in a file",
+   "latency_ms_median": 959.681,
+   "latency_ms_min": 926.526,
+   "first_ms": 935.581,
+   "result": [
+    {
+     "score": 0.6367,
+     "program": "sensible-pager",
+     "host": "ubuntu-26.04",
+     "kind": "option",
+     "ref": "bin:sensible-pager@ubuntu-26.04/option/lines",
+     "text": "lines (-n, --lines): the number of lines per screenful"
+    },
+    {
+     "score": 0.6367,
+     "program": "pager",
+     "host": "ubuntu-26.04",
+     "kind": "option",
+     "ref": "bin:pager@ubuntu-26.04/option/lines",
+     "text": "lines (-n, --lines): the number of lines per screenful"
+    },
+    {
+     "score": 0.6005,
+     "program": "uniq",
+     "host": "debian-13",
+     "kind": "option",
+     "ref": "bin:uniq@debian-13/option/count",
+     "text": "count (-c, --count): prefix lines by the number of occurrences"
+    },
+    {
+     "score": 0.6005,
+     "program": "gnuuniq",
+     "host": "ubuntu-26.04",
+     "kind": "option",
+     "ref": "bin:gnuuniq@ubuntu-26.04/option/count",
+     "text": "count (-c, --count): prefix lines by the number of occurrences"
+    },
+    {
+     "score": 0.6005,
+     "program": "uniq",
+     "host": "gentoo",
+     "kind": "option",
+     "ref": "bin:uniq@gentoo/option/count",
+     "text": "count (-c, --count): prefix lines by the number of occurrences"
+    }
+   ],
+   "summary": "sensible-pager@ubuntu lines(0.6367); pager@ubuntu lines(0.6367); uniq@debian count(0.6005); gnuuniq@ubuntu count(0.6005); uniq@gentoo count(0.6005)"
+  }
+ ]
+}

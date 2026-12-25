@@ -1,0 +1,339 @@
+{
+ "nodes_by_type": {
+  "api": 25201,
+  "capability": 3,
+  "class": 7,
+  "config": 492,
+  "doc": 90565,
+  "envvar": 463,
+  "host": 8,
+  "kind": 11,
+  "knob": 49,
+  "level": 3,
+  "lingual": 77,
+  "operation": 31326,
+  "option": 180604,
+  "positional": 3517,
+  "program": 8721,
+  "reference": 1219,
+  "value": 53807
+ },
+ "edges_by_type": {
+  "belongs_to_level": 78898,
+  "consumes": 5404,
+  "describes_format": 271,
+  "describes_knob": 62,
+  "describes_syscall": 60004,
+  "documented_by": 144331,
+  "documents": 6347,
+  "equivalent_to": 93676,
+  "has_option": 180604,
+  "has_positional": 3517,
+  "in_class": 8721,
+  "in_host": 8721,
+  "is_source_of": 77,
+  "provides": 9388,
+  "reads_config": 1580,
+  "reads_env": 3803,
+  "requires": 13688,
+  "resolves_to": 125002,
+  "see_also": 109159,
+  "sees_also": 16424,
+  "takes_value": 53807
+ },
+ "n_nodes": 396073,
+ "n_edges": 923484,
+ "option_confidence": {
+  "high": 49513,
+  "low": 46168,
+  "medium": 84923
+ },
+ "option_confidence_calibration": {
+  "conf-v1:linux:logistic": 123362,
+  "conf-v1:linux:profile": 45687,
+  "conf-v1:macos:profile": 11555
+ },
+ "option_origin": {
+  "comp": 1963,
+  "help": 52754,
+  "man": 124297,
+  "man-inline": 44,
+  "usage": 1546
+ },
+ "option_label_basis": {
+  "form": 145996,
+  "override": 14728,
+  "short-label-map:completion-spec": 1,
+  "short-label-map:cross-program-unanimous": 70,
+  "short-label-map:man-help-pairing": 27,
+  "short-label-map:same-program-consensus": 21,
+  "short-placeholder": 19761
+ },
+ "class_by_family": {
+  "arch": {
+   "unknown": 1613,
+   "gnu": 308,
+   "bsd": 7,
+   "gawk": 4
+  },
+  "debian-13": {
+   "unknown": 591,
+   "gnu": 280,
+   "mawk": 3
+  },
+  "fedora-45": {
+   "unknown": 1408,
+   "gnu": 256,
+   "gawk": 3,
+   "bsd": 2
+  },
+  "gentoo": {
+   "unknown": 1147,
+   "gnu": 319,
+   "bsd": 7,
+   "gawk": 3
+  },
+  "macos-27.3": {
+   "bsd": 209,
+   "unknown": 25
+  },
+  "nixos-system-26.11": {
+   "unknown": 280,
+   "gnu": 244,
+   "gawk": 2
+  },
+  "opensuse-tumbleweed": {
+   "unknown": 874,
+   "gnu": 236,
+   "gawk": 3,
+   "bsd": 2
+  },
+  "ubuntu-26.04": {
+   "unknown": 525,
+   "gnu": 256,
+   "uutils": 109,
+   "mawk": 3,
+   "busybox": 2
+  }
+ },
+ "programs_by_family": {
+  "arch": 1932,
+  "debian-13": 874,
+  "fedora-45": 1669,
+  "gentoo": 1476,
+  "macos-27.3": 234,
+  "nixos-system-26.11": 526,
+  "opensuse-tumbleweed": 1115,
+  "ubuntu-26.04": 895
+ },
+ "options_per_program": {
+  "arch": 24.11,
+  "debian-13": 25.6,
+  "fedora-45": 28.96,
+  "gentoo": 22.9,
+  "macos-27.3": 64.55,
+  "nixos-system-26.11": 30.93,
+  "opensuse-tumbleweed": 35.78,
+  "ubuntu-26.04": 46.56
+ },
+ "zero_option_cards": 2927,
+ "sees_also_resolved": {
+  "resolved": 9636,
+  "stub": 6788
+ },
+ "n_operations": 31326,
+ "operations_by_hosts_resolved": {
+  "2": 10376,
+  "3": 2349,
+  "4": 6396,
+  "5": 5741,
+  "6": 2510,
+  "7": 3778,
+  "8": 176
+ },
+ "operations_cross_class": 11970,
+ "operations_same_class": 19356,
+ "operation_host_pairs": {
+  "present": 149877,
+  "resolved": 125002,
+  "gaps": 24875,
+  "gaps_by_host": {
+   "arch": 1310,
+   "debian-13": 6104,
+   "fedora-45": 1028,
+   "gentoo": 6549,
+   "macos-27.3": 5501,
+   "nixos-system-26.11": 1627,
+   "opensuse-tumbleweed": 812,
+   "ubuntu-26.04": 1944
+  }
+ },
+ "semantic": {
+  "embedder_kind": "tfidf-fallback",
+  "embedder": "TF-IDF (unigram+bigram, l2-normalised, numpy)",
+  "dim": 4096,
+  "file_sha256": "f45c424270e5c419a41f360d38c6949cf2b4738f4d50c05037e60dd21f04ceb0",
+  "model_path": "",
+  "n_units": 210654,
+  "n_program_units": 30050,
+  "n_option_units": 180604,
+  "seconds_load": 10.11,
+  "seconds_embed": 17.14,
+  "ms_per_unit": 0.08,
+  "built_at": "2026-12-25T22:03:22Z"
+ },
+ "build": {
+  "built_at": "2026-12-25T22:02:18Z",
+  "seconds": 311.96,
+  "cards": 8721,
+  "calls": {
+   "nodes": 396073,
+   "edges": 923484,
+   "ops": 31326,
+   "docs": {
+    "docs": 78898,
+    "by_level": {
+     "development": 60004,
+     "program": 8815,
+     "system": 10079
+    },
+    "by_family": {
+     "arch": 19944,
+     "debian": 4940,
+     "fedora": 5275,
+     "gentoo": 14619,
+     "macos": 15140,
+     "nixos": 6224,
+     "opensuse": 6477,
+     "ubuntu": 6279
+    },
+    "edges": {
+     "belongs_to_level": 78898,
+     "describes_syscall": 60004,
+     "see_also": 109159,
+     "documents": 6347,
+     "describes_format": 271,
+     "is_source_of": 77,
+     "describes_knob": 62
+    },
+    "documents": 6347,
+    "documents_unattached": 72551,
+    "describes_format": 271,
+    "describes_knob": 62,
+    "describes_syscall": 60004,
+    "see_also": 109159,
+    "is_source_of": 77
+   },
+   "nodes_by_type": {
+    "api": 25201,
+    "capability": 3,
+    "class": 7,
+    "config": 492,
+    "doc": 90565,
+    "envvar": 463,
+    "host": 8,
+    "kind": 11,
+    "knob": 49,
+    "level": 3,
+    "lingual": 77,
+    "operation": 31326,
+    "option": 180604,
+    "positional": 3517,
+    "program": 8721,
+    "reference": 1219,
+    "value": 53807
+   },
+   "edges_by_type": {
+    "belongs_to_level": 78898,
+    "consumes": 5404,
+    "describes_format": 271,
+    "describes_knob": 62,
+    "describes_syscall": 60004,
+    "documented_by": 144331,
+    "documents": 6347,
+    "equivalent_to": 93676,
+    "has_option": 180604,
+    "has_positional": 3517,
+    "in_class": 8721,
+    "in_host": 8721,
+    "is_source_of": 77,
+    "provides": 9388,
+    "reads_config": 1580,
+    "reads_env": 3803,
+    "requires": 13688,
+    "resolves_to": 125002,
+    "see_also": 109159,
+    "sees_also": 16424,
+    "takes_value": 53807
+   }
+  },
+  "manifest": {
+   "snapshots": [
+    "arch-arm64-2026-12-25",
+    "debian-13-arm64-2026-12-25",
+    "fedora-45-arm64-2026-12-25",
+    "gentoo-arm64-2026-12-25",
+    "macos-27.3-arm64-2026-12-25",
+    "opensuse-tumbleweed-arm64-2026-12-25",
+    "ubuntu-26.04-arm64-2026-12-25",
+    "nixos-system-26.11-arm64-2026-12-25"
+   ],
+   "n_names": 3725,
+   "cards": 8721,
+   "parser_versions": {
+    "program": "meta-identity-v1",
+    "synopsis": "synopsis-v1",
+    "description": "expanded-extractive-v1",
+    "description_synth": "placeholder-v1",
+    "usage": "synopsis-grammar-v1",
+    "inputs": "io-derive-v1",
+    "outputs": "io-derive-v1",
+    "options": "mdoc-options-v1",
+    "positionals": "operand-v1",
+    "outcome": "exit-status-v1",
+    "references": "see-also-v1",
+    "coverage": "inventory-v1",
+    "disagreements": "merge-v1",
+    "undocumented_candidates": "strings-candidates-v1",
+    "config_files": "op-surface-v1",
+    "env_vars": "op-surface-v1"
+   }
+  }
+ },
+ "card_build_ms": {
+  "n": 8721,
+  "mean": 18.3,
+  "median": 8.1,
+  "p95": 49.3,
+  "max": 2680.5,
+  "total_s": 159.34
+ },
+ "cards": 8721,
+ "gates_pass": {
+  "G1_forms_in_doc": 8721,
+  "G2_dash": 8721,
+  "G3_labels": 8721,
+  "G4_kinds": 8721,
+  "G8_description": 2388
+ },
+ "source_use": {
+  "man_used": 0,
+  "help_used": 0,
+  "comp_used": 0,
+  "whatis_used": 0,
+  "pkgdesc_used": 0
+ },
+ "usage_form_counts": {
+  "n_man_opts": 0,
+  "n_man_inline": 0,
+  "n_help_opts": 0,
+  "n_comp_opts": 0,
+  "n_usage_forms": 0,
+  "n_gate_dropped": 0,
+  "n_disagreements": 0
+ },
+ "desc_words": {
+  "mean": 295.9,
+  "median": 144
+ }
+}

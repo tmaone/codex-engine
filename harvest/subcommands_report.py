@@ -5,8 +5,8 @@ usage: subcommands_report.py <snapshot-dir> [--no-doc]
 """
 import json, os, sys, datetime, collections
 
-DOCDIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..',
-                      '2-research', 'data', 'program-surface')
+DOCDIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs', '2-research',
+                      'data', 'program-surface')
 
 
 def main():

@@ -52,18 +52,21 @@ import labels  # noqa: E402
 SCHEMA_PATH = os.path.join(REPO, "schemas", "program-card.schema.json")
 PROGRAMS_ROOT = os.path.join(REPO, "data", "programs")
 CONTAINER_ROOT = os.path.join(REPO, "data", "container-extension")
+DEV_ROOT = os.path.join(REPO, "data", "development")     # 2-R48 development landscape
 DEFAULT_OUT = os.path.join(REPO, "data", "cards")
 
 
 # --------------------------------------------------------------------------- stage 0: discovery
-def discover_snapshots(only: str | None = None):
+def discover_snapshots(only: str | None = None, include_dev: bool = False):
     out = []
-    for root in (PROGRAMS_ROOT, CONTAINER_ROOT):
+    for root in (PROGRAMS_ROOT, CONTAINER_ROOT, DEV_ROOT):
+        if root == DEV_ROOT and not include_dev:
+            continue
         if not os.path.isdir(root):
             continue
         for d in sorted(os.listdir(root)):
             p = os.path.join(root, d)
-            if not (os.path.isdir(p) and "-arm64-2026-12-23" in d):
+            if not (os.path.isdir(p) and "-arm64-" in d):
                 continue
             snapshot = d
             family_key = snapshot.split("-arm64-")[0]          # macos-27.3, alpine-3.24
@@ -73,7 +76,8 @@ def discover_snapshots(only: str | None = None):
                 if snapshot not in want and family_key not in want and family_short not in want:
                     continue
             out.append({"snapshot": snapshot, "dir": p, "family_key": family_key,
-                        "family_short": family_short, "root": root})
+                        "family_short": family_short, "root": root,
+                        "development": root == DEV_ROOT})
     return out
 
 
@@ -431,10 +435,12 @@ def main():
     ap.add_argument("--index-only", action="store_true")
     ap.add_argument("--reuse-index", action="store_true")
     ap.add_argument("--no-write", action="store_true")
+    ap.add_argument("--include-dev", action="store_true",
+                    help="also discover the development-landscape snapshots (data/development, 2-R48)")
     args = ap.parse_args()
 
     t0 = time.perf_counter()
-    snaps = discover_snapshots(args.snapshots)
+    snaps = discover_snapshots(args.snapshots, include_dev=args.include_dev)
     if not snaps:
         raise SystemExit("no snapshots found")
     os.makedirs(args.out, exist_ok=True)

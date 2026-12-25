@@ -48,6 +48,7 @@ CARDS = os.path.join(REPO, "data", "cards")
 DOCS = os.path.join(REPO, "data", "docs")
 SYSJSON = os.path.join(REPO, "docs", "2-research", "data", "program-surface", "LINGUAL-system.json")
 OUT_JSON = os.path.join(REPO, "docs", "2-research", "data", "program-surface", "DOCS-parse.json")
+_BASES = (PROG, EXT)          # snapshot roots scanned by families(); --dev switches it
 
 SEC_RE = re.compile(r"^man(\d\w*|n)$")
 FN_RE = re.compile(r"^(.*?)\.(\d\w*)(\.gz|\.bz2|\.xz|\.zst|\.lzma)?$")
@@ -65,7 +66,7 @@ def level_of(section: str) -> str:
     base = s[0] if s else ""
     if base in "16":
         return "program"
-    if base in "0239" or s in ("n", "3p", "3pm"):
+    if base in "0239" or s in ("n", "3p", "3pm", "ntcl"):
         return "development"
     if base in "4578":
         return "system"
@@ -89,7 +90,7 @@ def page_meta(fn: str, dirname: str):
 
 def families():
     out = []
-    for base in (PROG, EXT):
+    for base in _BASES:
         for d in sorted(os.listdir(base)):
             root = os.path.join(base, d, "os", "man")
             if os.path.isdir(root):
@@ -436,7 +437,15 @@ def main():
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--no-crosscheck", action="store_true")
+    ap.add_argument("--dev", action="store_true",
+                    help="parse the development-landscape snapshots (data/development -> data/docs-dev, 2-R48)")
     a = ap.parse_args()
+    if a.dev:
+        global CARDS, DOCS, OUT_JSON
+        CARDS = os.path.join(REPO, "data", "cards-dev")
+        DOCS = os.path.join(REPO, "data", "docs-dev")
+        OUT_JSON = os.path.join(REPO, "docs", "2-research", "data", "program-surface", "DEV-parse.json")
+        globals()["_BASES"] = (os.path.join(REPO, "data", "development"),)
     fams = [f for f in families() if not a.family or f[0] == a.family]
 
     ctx = build_context(fams)
@@ -535,7 +544,7 @@ def main():
         step = max(1, len(jobs) // 400)
         xc = mandoc_crosscheck([j[0] for j in jobs[::step]][:400])
 
-    summary = {"protocol": "27 (v0.1) §4", "round": "2-R45",
+    summary = {"protocol": "27 (v0.1) §4", "round": "2-R48 (development landscape)" if a.dev else "2-R45",
                "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                "wall_seconds": round(wall, 1), "workers": a.workers,
                "pages": len(jobs), "records": sum(p["records"] for p in per_fam.values()),
@@ -561,7 +570,7 @@ def main():
     if a.family and os.path.isfile(OUT_JSON):
         try:
             old = json.load(open(OUT_JSON))
-            if old.get("round") == "2-R45":
+            if old.get("round") in ("2-R45", "2-R48 (development landscape)"):
                 prev = old.get("families") or {}
                 if old.get("failures"):
                     failures = old["failures"][:200] + failures[:200]
@@ -592,9 +601,9 @@ def main():
     with open(OUT_JSON, "w") as f:
         json.dump(summary, f, indent=1)
     for fam, d in out_dir.items():
-        hdr = {"family": fam, "protocol": "27 (v0.1)", "round": "2-R45",
+        hdr = {"family": fam, "protocol": "27 (v0.1)", "round": summary["round"],
                "records": per_fam[fam]["records"], "errors": per_fam[fam]["errors"],
-               "manifest": f"data/docs/{fam}/_manifest.jsonl",
+               "manifest": os.path.relpath(os.path.join(DOCS, fam, "_manifest.jsonl"), REPO),
                "generated_at": summary["generated_at"]}
         json.dump(hdr, open(os.path.join(d, "_manifest.json"), "w"), indent=1)
     print(json.dumps({k: summary[k] for k in ("pages", "records", "errors", "levels", "options",

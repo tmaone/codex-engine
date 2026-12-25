@@ -192,3 +192,39 @@ the unit for *documented behaviour* (`launchd.plist(5)`, `systemd.unit(5)`, `ssh
   (git-ignored like `data/programs` and `data/cards`), per protocol 27 §4.
 - Translation locales are counted, not stored (§11 Locale unchanged).
 - §6 layout note: `osm`/`man` stays `os/man/`; the parsed corpus is `data/docs/`.
+
+## 14. Amendment — the development landscape (2-R48)
+
+The "second dataset" of §2 (By development: "development-oriented tools and packages … → second
+round") now exists: `data/development/<family>-arm64-<date>/`. It is a **second baseline**, not a
+superset of the first, harvested with the same harness (§4 steps) and the same layout (§6).
+
+- **Frame rule**: the development frame = the family's own dev baseline as §12.3 / R150 names it
+  (macOS: the Xcode/CLT toolchain already on the host; Debian/Ubuntu: `build-essential`; Fedora:
+  `@c-development` + Development Tools/Libraries; Arch: `base-devel`; openSUSE: `pattern devel_basis`;
+  Gentoo: the stage3 toolchain; NixOS: the baseline profile + gcc/gnumake/cmake/pkg-config/python3/gdb
+  in one `nix-env -iA`) **plus** git, cmake, python headers, gdb/strace where the distro has them, on
+  top of the baseline's desktop-minus-GUI frame (macOS excepted: its dev frame is the toolchain, not
+  the OS). The exact packages, per-family `matched_with`, resolved versions and notes are recorded in
+  `_snapshot.json` → `frame`, `dev_packages`; `notes` states every package that was absent or skipped
+  and why. A frame that cannot be installed in full is recorded as a blocker, not hidden.
+- **`added_for_docs` changes meaning in a dev snapshot**: the frame itself is installed by prep, so
+  `added_for_docs` = "owned by a documentation package" (man-db, manpages(-dev|-posix), man-pages,
+  info/texinfo, groff, bash-completion, gentoolkit); the new `frame_installed` flag marks programs
+  the frame added. `docs_by_section{as_shipped, after}` records the documentation level before and
+  after the frame.
+- **Documentation**: the development level (man2, man3, 3p, 3pm, 3const/3type, n, ntcl) is part of
+  the dev dataset by construction — it comes from the dev packages, not from a doc fetch. On macOS
+  Apple ships no man2/3 in `/usr/share/man`; they exist only inside `Xcode.app` (MacOSX SDK), which
+  the dev frame harvests and merges with the CLT/Xcode/toolchain man trees (first source wins).
+- **Subcommands**: the dev frame is where the stress cases are. git cannot be enumerated from its
+  help text; `git --list-cmds=builtins,main,others` is run in the container and the result seeded
+  into the candidate list (`harvest/dev_git_seed.py`), evidence `{"strategy": "list-cmds"}`. The
+  deny list (R-PROG-10) still removes `init`, `rm`, `mv`, `fsck*` from the probe.
+- **Stores** (git-ignored): snapshots `data/development/`, cards `data/cards-dev/` (builder flag
+  `--include-dev`; a separate store because a graph family key is derived from the snapshot name and
+  would collide with the baseline), doc records `data/docs-dev/` (`parse.py --dev`), graph
+  `data/graph/dev.db` (`GRAPH_DOCS`/`GRAPH_CARDS`/`GRAPH_DB`).
+- **Harness fixes forced by this round**: `organize.py` now dereferences tar SYMLINK/LNKTYPE members
+  inside the doc trees (the baseline lost 17,532 man pages to the old skip — a re-organize of the
+  baseline snapshots is the follow-up); `subcommands_report.py` writes to `docs/2-research/data/`.

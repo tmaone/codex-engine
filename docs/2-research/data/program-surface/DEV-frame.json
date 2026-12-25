@@ -1,0 +1,751 @@
+{
+ "round": "2-R48",
+ "families": {
+  "arch": {
+   "snapshot": "arch-arm64-2026-12-25",
+   "image": "archlinuxarm (menci/archlinuxarm, base-devel image)",
+   "matched_with": [
+    "base-devel",
+    "git",
+    "cmake",
+    "python",
+    "pkgconf",
+    "gdb",
+    "strace"
+   ],
+   "docs_packages": [
+    "man-db",
+    "man-pages",
+    "man-pages-posix",
+    "bash-completion"
+   ],
+   "notes": "Arch Linux ARM image (no official archlinux arm64 image; menci/archlinuxarm) + base-devel (gcc make binutils pkgconf ...) + git + cmake + python + gdb + strace; pacman -Syu --disable-sandbox. man-pages(-posix) give the full man2/man3/POSIX development level; Arch has no `info` package.",
+   "dev_packages": {
+    "base-devel": "1-2",
+    "git": "2.98.0-1",
+    "cmake": "4.5.2-1",
+    "python": "3.14.10-1",
+    "pkgconf": "3.0.11-1",
+    "gdb": "18.1-5",
+    "strace": "7.4-1",
+    "gcc": "16.1.1+r12+g301eb08fa2c5-1",
+    "make": "4.4.1-3",
+    "binutils": "2.46+r70+g155188ea10a7-1",
+    "man-db": "2.13.3-1",
+    "man-pages": "6.20-1",
+    "man-pages-posix": "absent",
+    "bash-completion": "2.19.0-1"
+   },
+   "docs": {
+    "sections": {
+     "as_shipped": {
+      "man1": 646,
+      "man2": 0,
+      "man3": 11243,
+      "man4": 0,
+      "man5": 189,
+      "man6": 0,
+      "man7": 453,
+      "man8": 743
+     },
+     "after": {
+      "ar": 0,
+      "cs": 0,
+      "da": 0,
+      "de": 0,
+      "es": 0,
+      "fr": 0,
+      "hr": 0,
+      "hu": 0,
+      "id": 0,
+      "it": 0,
+      "ja": 0,
+      "ko": 0,
+      "lv": 0,
+      "man0": 1,
+      "man0p": 82,
+      "man1": 1235,
+      "man1p": 175,
+      "man2": 513,
+      "man2const": 362,
+      "man2type": 10,
+      "man3": 14680,
+      "man3attr": 4,
+      "man3const": 18,
+      "man3head": 3,
+      "man3p": 882,
+      "man3type": 88,
+      "man4": 40,
+      "man5": 404,
+      "man6": 1,
+      "man7": 687,
+      "man8": 758,
+      "man9": 1,
+      "nl": 0,
+      "pl": 0,
+      "pt": 0,
+      "pt_BR": 0,
+      "ro": 0,
+      "ru": 0,
+      "sr": 0,
+      "sv": 0,
+      "tr": 0,
+      "uk": 0,
+      "zh_CN": 0,
+      "zh_TW": 0
+     }
+    },
+    "files": {
+     "as_shipped": 8056,
+     "after": 19944
+    },
+    "sources": null
+   },
+   "pkgmgr": ""
+  },
+  "debian": {
+   "snapshot": "debian-13-arm64-2026-12-25",
+   "image": "debian:13",
+   "matched_with": [
+    "standard-task",
+    "build-essential",
+    "git",
+    "cmake",
+    "pkg-config",
+    "python3-dev",
+    "python3-pip",
+    "gdb",
+    "strace"
+   ],
+   "docs_packages": [
+    "man-db",
+    "manpages",
+    "manpages-dev",
+    "info",
+    "bash-completion",
+    "groff"
+   ],
+   "notes": "Debian 13 (trixie) base image + tasksel standard (the baseline frame) + build-essential + git + cmake + pkg-config + python3-dev + python3-pip + gdb + strace; --no-install-recommends. manpages-dev supplies man2/man3; Debian 13 has no manpages-posix package (recorded absent).",
+   "dev_packages": {
+    "build-essential": "12.12",
+    "gcc": "4:14.2.0-1",
+    "g++": "4:14.2.0-1",
+    "make": "4.4.1-2",
+    "libc6-dev": "2.41-12+deb13u6",
+    "dpkg-dev": "1.22.22",
+    "git": "1:2.47.3-0+deb13u1",
+    "cmake": "3.31.6-2",
+    "pkg-config": "1.8.1-4",
+    "python3-dev": "3.13.5-1",
+    "python3-pip": "25.1.1+dfsg-1",
+    "gdb": "16.3-1",
+    "strace": "6.13+ds-1",
+    "man-db": "2.13.1-1",
+    "manpages": "6.9.1-1",
+    "manpages-dev": "6.9.1-1",
+    "manpages-posix": "absent",
+    "manpages-posix-dev": "absent",
+    "info": "7.1.1-1+b1",
+    "bash-completion": "1:2.16.0-7",
+    "groff": "1.23.0-9"
+   },
+   "docs": {
+    "sections": {
+     "as_shipped": {
+      "man1": 234,
+      "man5": 34,
+      "man7": 8,
+      "man8": 136
+     },
+     "after": {
+      "cs": 0,
+      "da": 0,
+      "de": 0,
+      "es": 0,
+      "fi": 0,
+      "fr": 0,
+      "hu": 0,
+      "id": 0,
+      "it": 0,
+      "ja": 0,
+      "ko": 0,
+      "man1": 894,
+      "man2": 712,
+      "man3": 1930,
+      "man4": 38,
+      "man5": 347,
+      "man6": 1,
+      "man7": 497,
+      "man8": 521,
+      "nl": 0,
+      "pl": 0,
+      "pt": 0,
+      "pt_BR": 0,
+      "ro": 0,
+      "ru": 0,
+      "sl": 0,
+      "sr": 0,
+      "sv": 0,
+      "tr": 0,
+      "uk": 0,
+      "zh_CN": 0,
+      "zh_TW": 0
+     }
+    },
+    "files": {
+     "as_shipped": 828,
+     "after": 4940
+    },
+    "sources": null
+   },
+   "pkgmgr": "Debian 'dpkg' package management program version 1.22.22 (arm64)."
+  },
+  "fedora": {
+   "snapshot": "fedora-45-arm64-2026-12-25",
+   "image": "fedora:45",
+   "matched_with": [
+    "@standard",
+    "@development-tools",
+    "@development-libraries",
+    "@c-development",
+    "git",
+    "cmake",
+    "python3-devel",
+    "gdb",
+    "strace"
+   ],
+   "docs_packages": [
+    "man-db",
+    "man-pages",
+    "info",
+    "bash-completion"
+   ],
+   "notes": "Fedora 45 base image + dnf groups standard (baseline parity), Development Tools, Development Libraries and c-development (spec sect 12.3 measured that @Development Tools ships no compiler - @c-development is the one that does) + git + cmake + python3-devel + gdb + strace; tsflags=nodocs cleared so every package keeps its man pages/info/doc; base packages reinstalled to restore their docs. Fedora 45 has no man-pages-posix package (recorded absent).",
+   "dev_packages": {
+    "git": "2.98.0-1.fc45",
+    "cmake": "4.3.0-7.fc45",
+    "python3-devel": "3.15.3-1.fc45",
+    "gdb": "18.1-1.fc45",
+    "strace": "7.4-1.fc45",
+    "gcc": "16.2.1-3.fc45",
+    "gcc-c++": "16.2.1-3.fc45",
+    "make": "4.4.1-13.fc45",
+    "binutils": "2.47-1.fc45",
+    "pkgconf-pkg-config": "2.5.1-2.fc45",
+    "man-db": "2.13.1-4.fc45",
+    "man-pages": "6.13-6.fc45",
+    "info": "7.3-3.fc45",
+    "bash-completion": "2.18-1.fc45",
+    "man-pages-posix": "package man-pages-posix is not installed"
+   },
+   "docs": {
+    "sections": {
+     "as_shipped": {
+      "man0p": 0,
+      "man1": 0,
+      "man1p": 0,
+      "man1x": 0,
+      "man2": 0,
+      "man2const": 0,
+      "man2type": 0,
+      "man2x": 0,
+      "man3": 0,
+      "man3const": 0,
+      "man3head": 0,
+      "man3p": 0,
+      "man3t": 0,
+      "man3type": 0,
+      "man3x": 0,
+      "man4": 0,
+      "man4x": 0,
+      "man5": 0,
+      "man5x": 0,
+      "man6": 0,
+      "man6x": 0,
+      "man7": 0,
+      "man7x": 0,
+      "man8": 0,
+      "man8x": 0,
+      "man9": 0,
+      "man9x": 0,
+      "mann": 0
+     },
+     "after": {
+      "man1": 951,
+      "man2": 502,
+      "man2const": 238,
+      "man2type": 1,
+      "man3": 1956,
+      "man3const": 18,
+      "man3head": 2,
+      "man3type": 87,
+      "man4": 43,
+      "man5": 392,
+      "man6": 1,
+      "man7": 321,
+      "man8": 763
+     }
+    },
+    "files": {
+     "as_shipped": 0,
+     "after": 5275
+    },
+    "sources": null
+   },
+   "pkgmgr": "RPM version 6.1.0"
+  },
+  "gentoo": {
+   "snapshot": "gentoo-arm64-2026-12-25",
+   "image": "gentoo/stage3:latest",
+   "matched_with": [
+    "stage3-toolchain",
+    "dev-vcs/git",
+    "dev-build/cmake",
+    "dev-util/pkgconf",
+    "dev-debug/gdb"
+   ],
+   "docs_packages": [
+    "sys-apps/man-pages",
+    "sys-apps/man-pages-posix",
+    "sys-apps/man-db",
+    "sys-apps/texinfo",
+    "app-shells/bash-completion",
+    "app-portage/gentoolkit"
+   ],
+   "notes": "Gentoo stage3 (openrc profile; gcc, binutils, make, python are in the stage3 toolchain) + dev-vcs/git + dev-build/cmake + dev-util/pkgconf + dev-debug/gdb; emerge-webrsync for the portage tree, official binhost, ACCEPT_LICENSE=* (man-pages-posix is freedist-masked). man-pages(-posix) supply the man2/man3/POSIX development level; texinfo supplies GNU info.",
+   "dev_packages": {
+    "sys-devel/gcc": "gcc-16.2.1_p20260926",
+    "sys-devel/binutils": "binutils-2.47",
+    "sys-devel/make": "absent",
+    "dev-vcs/git": "absent",
+    "dev-build/cmake": "absent",
+    "dev-util/pkgconf": "pkgconf-3.0.11",
+    "sys-debug/gdb": "absent",
+    "sys-apps/man-pages": "man-pages-6.17-r1",
+    "sys-apps/man-pages-posix": "man-pages-posix-2017a-r1",
+    "sys-apps/man-db": "man-db-2.13.3",
+    "sys-apps/texinfo": "texinfo-7.3",
+    "app-shells/bash-completion": "bash-completion-2.18.0",
+    "app-portage/gentoolkit": "gentoolkit-0.8.2",
+    "dev-lang/python": "python-3.13.18_p1"
+   },
+   "docs": {
+    "sections": {
+     "as_shipped": {
+      "man1": 976,
+      "man2": 514,
+      "man2const": 341,
+      "man2type": 6,
+      "man3": 10418,
+      "man3attr": 4,
+      "man3const": 18,
+      "man3head": 2,
+      "man3type": 87,
+      "man4": 40,
+      "man5": 249,
+      "man6": 1,
+      "man7": 438,
+      "man8": 383
+     },
+     "after": {
+      "ar": 0,
+      "ca": 0,
+      "cs": 0,
+      "da": 0,
+      "de": 0,
+      "de_DE": 0,
+      "el": 0,
+      "eo": 0,
+      "es": 0,
+      "fi": 0,
+      "fr": 0,
+      "fr_FR": 0,
+      "hr": 0,
+      "hu": 0,
+      "id": 0,
+      "it": 0,
+      "ja": 0,
+      "ko": 0,
+      "lv": 0,
+      "man0p": 82,
+      "man1": 987,
+      "man1p": 175,
+      "man2": 514,
+      "man2const": 341,
+      "man2type": 6,
+      "man3": 10409,
+      "man3attr": 4,
+      "man3const": 18,
+      "man3head": 2,
+      "man3p": 882,
+      "man3type": 87,
+      "man4": 40,
+      "man5": 250,
+      "man6": 1,
+      "man7": 438,
+      "man8": 383,
+      "nb": 0,
+      "nl": 0,
+      "pl": 0,
+      "pt": 0,
+      "pt_BR": 0,
+      "ro": 0,
+      "ru": 0,
+      "sr": 0,
+      "sr_Cyrl": 0,
+      "sv": 0,
+      "ta": 0,
+      "tr": 0,
+      "uk": 0,
+      "vi": 0,
+      "zh_CN": 0,
+      "zh_Hans": 0,
+      "zh_Hant": 0,
+      "zh_TW": 0
+     }
+    },
+    "files": {
+     "as_shipped": 7788,
+     "after": 14619
+    },
+    "sources": null
+   },
+   "pkgmgr": "!!! Section 'gentoo' in repos.conf has location attribute set to nonexistent directory: '/var/db/repos/gentoo'\n!!! Invalid Repository Location (not a dir): '/var/db/repos/gentoo'\nPortage 3.0.83 (python 3.14.10-final-0, unavailable, gcc-16, glibc-2.43-r8, 6.8.0-155-generic aarch64)"
+  },
+  "macos": {
+   "snapshot": "macos-27.3-arm64-2026-12-25",
+   "image": "macOS 27.3.1 (host)",
+   "matched_with": [
+    "xcode-toolchain",
+    "clt",
+    "usr-bin-shims"
+   ],
+   "docs_packages": [
+    "xcode-man",
+    "clt-man",
+    "sdk-man"
+   ],
+   "notes": "Xcode 27.3 toolchain already on the host: CLT usr/bin + XcodeDefault.xctoolchain usr/bin + Xcode Developer usr/bin + the /usr/bin xcode_select shims (clang ld make git swift xcodebuild ...). Man pages: CLT usr/share/man, Xcode Developer usr/share/man, toolchain usr/share/man and the MacOSX SDK usr/share/man (man2 270, man3 11,533); the four trees are merged, first source wins. Apple ships no man2/man3 in /usr/share/man (the baseline system corpus has none); they exist only inside Xcode.app.",
+   "dev_packages": {},
+   "docs": {
+    "sections": {
+     "as_shipped": {
+      "man1": 0,
+      "man2": 0,
+      "man3": 0,
+      "man5": 0,
+      "man7": 0,
+      "man8": 0
+     },
+     "after": {
+      "man1": 1453,
+      "man2": 270,
+      "man3": 11539,
+      "man4": 49,
+      "man5": 225,
+      "man6": 1,
+      "man7": 63,
+      "man8": 854,
+      "man9": 27,
+      "mann": 659
+     }
+    },
+    "files": {
+     "as_shipped": 0,
+     "after": 15140
+    },
+    "sources": [
+     [
+      "clt",
+      "/Library/Developer/CommandLineTools/usr/share/man",
+      "290"
+     ],
+     [
+      "xcode",
+      "/Applications/Xcode.app/Contents/Developer/usr/share/man",
+      "251"
+     ],
+     [
+      "toolchain",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/share/man",
+      "80"
+     ],
+     [
+      "sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/share/man",
+      "14821"
+     ]
+    ]
+   },
+   "pkgmgr": "macOS development frame: Xcode toolchain (no package manager)\nsw_vers: 27.3.1 (26C91)\nxcode-select -p: /Applications/Xcode.app/Contents/Developer\nXcode 27.3\nBuild version 27C47\nApple clang version 21.0.0 (clang-2100.5.3.3)\nApple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3)\nTarget: arm6"
+  },
+  "nixos": {
+   "snapshot": "nixos-system-26.11-arm64-2026-12-25",
+   "image": "nixos/nix:latest",
+   "matched_with": [
+    "nixpkgs.gcc",
+    "nixpkgs.gnumake",
+    "nixpkgs.cmake",
+    "nixpkgs.pkg-config",
+    "nixpkgs.python3",
+    "nixpkgs.gdb"
+   ],
+   "docs_packages": [
+    "man-pages",
+    "man-pages-posix",
+    "texinfo-interactive",
+    "bash-completion",
+    "zsh",
+    "fish"
+   ],
+   "notes": "nixos/nix:latest + ONE nix-env -iA call: the baseline NixOS frame (environment.corePackages+defaultPackages+network corePackages) + gcc gnumake cmake pkg-config python3 gdb + man-pages man-pages-posix texinfoInteractive bash-completion zsh fish. Two attr pairs cannot go into the same profile with the image's own set and are left out: nixpkgs.git (the image profile already carries git-minimal 2.56.1; nixpkgs.git collides on share/bash-completion/completions/git-prompt.sh) and nixpkgs.binutils (gcc-wrapper's binutils-wrapper and a separate binutils-wrapper both ship bin/gprof). The profile's buildEnv share farm is materialised into /usr/share (no FHS in the image).",
+   "dev_packages": {},
+   "docs": {
+    "sections": {
+     "as_shipped": {},
+     "after": {
+      "ar": 0,
+      "de": 0,
+      "fr": 0,
+      "it": 0,
+      "ko": 0,
+      "man0": 1,
+      "man0p": 82,
+      "man1": 634,
+      "man1p": 175,
+      "man2": 513,
+      "man2const": 362,
+      "man2type": 10,
+      "man3": 2808,
+      "man3attr": 4,
+      "man3const": 18,
+      "man3head": 3,
+      "man3p": 882,
+      "man3type": 88,
+      "man4": 40,
+      "man5": 198,
+      "man6": 1,
+      "man7": 178,
+      "man8": 226,
+      "man9": 1,
+      "pl": 0,
+      "pt_BR": 0,
+      "ro": 0,
+      "sr": 0,
+      "sv": 0,
+      "uk": 0,
+      "zh_CN": 0
+     }
+    },
+    "files": {
+     "as_shipped": 0,
+     "after": 6224
+    },
+    "sources": null
+   },
+   "pkgmgr": "nix (Nix) 2.36.1"
+  },
+  "opensuse": {
+   "snapshot": "opensuse-tumbleweed-arm64-2026-12-25",
+   "image": "opensuse/tumbleweed:latest",
+   "matched_with": [
+    "pattern:base",
+    "pattern:enhanced_base",
+    "pattern:devel_basis",
+    "git",
+    "cmake",
+    "gawk"
+   ],
+   "docs_packages": [
+    "man",
+    "man-pages",
+    "man-pages-posix",
+    "info",
+    "bash-completion"
+   ],
+   "notes": "openSUSE Tumbleweed + base/enhanced_base (baseline frame) + devel_basis (gcc make binutils pkg-config glibc-devel) + git + cmake + gawk; rpm.install.excludedocs=no overridden and installed packages re-fetched so their docs land. man-pages-posix 2017a supplies man0p/1p/3p.",
+   "dev_packages": {
+    "gcc": "16-1.1",
+    "gcc-c++": "package gcc-c++ is not installed",
+    "make": "4.4.1-3.10",
+    "binutils": "2.47-4.1",
+    "glibc-devel": "2.44-7.1",
+    "pkg-config": "package pkg-config is not installed",
+    "git": "2.98.0-1.1",
+    "cmake": "4.5.1-1.1",
+    "gdb": "17.2-2.1",
+    "strace": "7.3-1.1",
+    "man": "2.13.3-1.1",
+    "man-pages": "6.21-1.1",
+    "man-pages-posix": "2017a-2.3",
+    "info": "7.3-1.5",
+    "bash-completion": "2.19.0-3.1"
+   },
+   "docs": {
+    "sections": {
+     "as_shipped": {
+      "man1": 0,
+      "man2": 0,
+      "man3": 0,
+      "man4": 0,
+      "man5": 0,
+      "man6": 0,
+      "man7": 0,
+      "man8": 0,
+      "man9": 0,
+      "mann": 0
+     },
+     "after": {
+      "da": 0,
+      "de": 0,
+      "es": 0,
+      "fr": 0,
+      "id": 0,
+      "it": 0,
+      "ko": 0,
+      "lv": 0,
+      "man0": 1,
+      "man0p": 82,
+      "man1": 679,
+      "man1p": 175,
+      "man2": 515,
+      "man2const": 364,
+      "man2type": 10,
+      "man3": 2653,
+      "man3attr": 4,
+      "man3const": 18,
+      "man3head": 3,
+      "man3p": 882,
+      "man3type": 88,
+      "man4": 40,
+      "man5": 294,
+      "man6": 1,
+      "man7": 455,
+      "man8": 212,
+      "man9": 1,
+      "nl": 0,
+      "pl": 0,
+      "pt": 0,
+      "pt_BR": 0,
+      "ro": 0,
+      "ru": 0,
+      "sr": 0,
+      "sv": 0,
+      "tr": 0,
+      "uk": 0,
+      "zh_CN": 0,
+      "zh_TW": 0
+     }
+    },
+    "files": {
+     "as_shipped": 0,
+     "after": 6477
+    },
+    "sources": null
+   },
+   "pkgmgr": "RPM version 4.20.1\nzypper 1.14.103"
+  },
+  "ubuntu": {
+   "snapshot": "ubuntu-26.04-arm64-2026-12-25",
+   "image": "ubuntu:26.04",
+   "matched_with": [
+    "ubuntu-standard",
+    "build-essential",
+    "git",
+    "cmake",
+    "pkg-config",
+    "python3-dev",
+    "python3-pip",
+    "gdb",
+    "strace"
+   ],
+   "docs_packages": [
+    "man-db",
+    "manpages",
+    "manpages-dev",
+    "manpages-posix",
+    "manpages-posix-dev",
+    "info",
+    "bash-completion",
+    "groff"
+   ],
+   "notes": "Ubuntu 26.04 base image + ubuntu-standard (the baseline frame, for parity) + build-essential (gcc g++ make libc6-dev dpkg-dev) + git + cmake + pkg-config + python3-dev + python3-pip + gdb + strace; --no-install-recommends. Doc packages add the man2/man3/POSIX development level; /etc/dpkg/dpkg.cfg.d/excludes removed so dev packages keep their own man pages and /usr/share/doc.",
+   "dev_packages": {
+    "ubuntu-standard": "1.570.4",
+    "build-essential": "12.12ubuntu2.26.04.2",
+    "gcc": "4:15.2.0-5ubuntu1",
+    "g++": "4:15.2.0-5ubuntu1",
+    "make": "4.4.1-3",
+    "libc6-dev": "2.43-2ubuntu2.9",
+    "dpkg-dev": "1.23.7ubuntu1.1",
+    "git": "1:2.53.0-1ubuntu1.2",
+    "cmake": "4.2.3-2ubuntu2",
+    "pkg-config": "2.5.1-4",
+    "python3-dev": "3.14.3-0ubuntu2",
+    "python3-pip": "25.1.1+dfsg-1ubuntu2",
+    "gdb": "17.1-2ubuntu1",
+    "strace": "6.19+ds-0ubuntu5",
+    "man-db": "2.13.1-1build1",
+    "manpages": "6.17-1",
+    "manpages-dev": "6.17-1",
+    "manpages-posix": "2017a-2build1",
+    "manpages-posix-dev": "2017a-2build1",
+    "info": "7.2-5ubuntu2",
+    "bash-completion": "1:2.16.0-8build1",
+    "groff": "1.23.0-10"
+   },
+   "docs": {
+    "sections": {
+     "as_shipped": {
+      "man1": 0,
+      "man5": 0,
+      "man7": 0,
+      "man8": 0
+     },
+     "after": {
+      "ar": 0,
+      "cs": 0,
+      "da": 0,
+      "de": 0,
+      "es": 0,
+      "fi": 0,
+      "fr": 0,
+      "hr": 0,
+      "hu": 0,
+      "id": 0,
+      "it": 0,
+      "ja": 0,
+      "ko": 0,
+      "man1": 1279,
+      "man2": 860,
+      "man3": 2821,
+      "man4": 38,
+      "man5": 340,
+      "man6": 1,
+      "man7": 584,
+      "man8": 356,
+      "nl": 0,
+      "pl": 0,
+      "pt": 0,
+      "pt_BR": 0,
+      "ro": 0,
+      "ru": 0,
+      "sl": 0,
+      "sr": 0,
+      "sv": 0,
+      "tr": 0,
+      "uk": 0,
+      "zh_CN": 0,
+      "zh_TW": 0
+     }
+    },
+    "files": {
+     "as_shipped": 0,
+     "after": 6279
+    },
+    "sources": null
+   },
+   "pkgmgr": "Debian 'dpkg' package management program version 1.23.7 (arm64)."
+  }
+ }
+}
