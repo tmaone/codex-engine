@@ -515,6 +515,14 @@ class ManPage:
         out_chars: list[str] = []
         out_lines: list[int] = []
         prev_space = False
+        # next non-space character after each index (precomputed: the forward scan over
+        # chars[idx+1:] made render() quadratic and hung on multi-megabyte pages, 2-R45)
+        nxt_non = [""] * len(chars)
+        carry = ""
+        for i in range(len(chars) - 1, -1, -1):
+            nxt_non[i] = carry
+            if chars[i][0] not in (" ", "\n"):
+                carry = chars[i][0]
         for idx, (ch, ln) in enumerate(chars):
             if ch == "\n":
                 if out_chars and out_chars[-1] != "\n":
@@ -525,12 +533,7 @@ class ManPage:
             if ch == " ":
                 if prev_space or not out_chars or out_chars[-1] == "\n":
                     continue
-                nxt = ""
-                for c2, _ in chars[idx + 1:]:
-                    if c2 not in (" ", "\n"):
-                        nxt = c2
-                        break
-                if nxt in ".,;:)":
+                if nxt_non[idx] in ".,;:)":
                     continue
                 prev_space = True
             else:

@@ -265,3 +265,23 @@ and the curated table:
    candidate; the measured cost (2-R42: ~115 s per card document, 81 h for 2,516 cards) says
    option-level synth is a separate, much larger budget.
 3. Should `below_floor` text be shown to the agent at all, or hidden behind `missing`?
+
+## 13. Amendment — doc pages as lingual subjects (2-R45, protocol 27)
+
+The subject vocabulary of §4/§10 is extended from cards and the curated system table to the
+**documentation corpus**: every doc record of `data/docs/<family>/<section>/<name>.json`
+(protocol 27 §4; 46,548 pages, levels `program` / `system` / `development`) is a potential
+subject, anchored on its own page rather than on a card.
+
+- subject id `doc:<family>/<section>/<name>`; kinds available from the record: a page-level
+  `graph_node`-style summary gloss, `system_knob` (via `describes_knob`), and for command pages
+  the `option` / `env var` / `config path` kinds from `options[]`, `environment[]`, `files[]`.
+- the anchor is the page text (NAME/DESCRIPTION span) with the record's `sha256`, `family`,
+  `section`; floors, caps and the G-L1…G-L7 gate apply unchanged.
+- the system and development levels are produced **from these pages** (protocol 27 §7): man 5
+  format pages, man 8 admin pages, man 2/3 API pages are the evidence for the no-card surface, and
+  the 8 curated knobs without a page stay `curated`.
+- the graph link is `is_source_of`: doc → `lingual:<subject-id>` (`lingual` nodes, 77 edges for the
+  2-R44 pilot store `data/lingual/subjects.json`); the full corpus store is the same shape.
+- a doc page that is not attached to a card (`documents`) is a first-class lingual subject too —
+  `docs_not_attached` (40,248) is the queue.

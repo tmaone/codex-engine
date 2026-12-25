@@ -191,6 +191,177 @@ class Confidence:
 
 
 # --------------------------------------------------------------------------- build
+# --------------------------------------------------------------------------- docs (protocol 27)
+DOCS_DIR = os.path.join(REPO, "data", "docs")
+LINGUAL_SUBJECTS = os.path.join(REPO, "data", "lingual", "subjects.json")
+
+
+def add_doc_nodes(con, node, edge, node_once, fam_keys):
+    """Pass 1b: doc nodes and edges of protocol 27 §5 (2-R45).
+
+    Input: data/docs/<family>/_manifest.jsonl (written by probes/docs/parse.py) — one line per
+    man page of the family, with the compact fields the graph needs (summary, level, flags,
+    resolved see_also doc_ids, config-path / knob / card matches).
+
+    Nodes:  doc:<family>/<section>/<name>  type doc   (family attr = graph family key)
+            level:<program|system|development>          type level
+            api:<name>                                  type api   (development-level pages)
+            knob:<knob>                                 type knob  (2-R43 system index)
+            lingual:<subject-id>                        type lingual (2-R44 store, when present)
+    Edges:  belongs_to_level, documents (doc → program card), describes_format (doc → config),
+            describes_knob (doc → knob), describes_syscall (doc → api), see_also (doc → doc),
+            is_source_of (doc → lingual asset).
+    """
+    if not os.path.isdir(DOCS_DIR):
+        return {"docs": 0, "skipped": "no data/docs"}
+    short2fk = {}
+    for snap, fk in fam_keys.items():
+        short2fk[fk.split("-")[0]] = fk
+    have_prog = {r[0] for r in con.execute("SELECT id FROM nodes WHERE type='program'")}
+    docs = {
+        "docs": 0, "by_level": {}, "by_family": {}, "edges": {},
+        "documents": 0, "documents_unattached": 0, "describes_format": 0,
+        "describes_knob": 0, "describes_syscall": 0, "see_also": 0, "is_source_of": 0,
+    }
+
+    def bump(k):
+        docs["edges"][k] = docs["edges"].get(k, 0) + 1
+
+    lingual_by_doc = {}
+    if os.path.isfile(LINGUAL_SUBJECTS):
+        try:
+            subj = json.load(open(LINGUAL_SUBJECTS))
+        except Exception:
+            subj = {}
+
+        def host_short(h):
+            if not h:
+                return None
+            for fk in fam_keys.values():
+                if fk == h or fk.startswith(h) or h.startswith(fk.split("-")[0]):
+                    return fk.split("-")[0]
+            return h.split("-")[0]
+
+        for kind, items in subj.items():
+            for s in items or []:
+                sid = (s.get("subject") or {}).get("id")
+                if not sid:
+                    continue
+                an = s.get("anchor") or {}
+                host = host_short(s.get("host") or (s.get("subject") or {}).get("host"))
+                doc_id = None
+                if kind == "knobs":
+                    page = an.get("page") or ""
+                    if "(" in page:
+                        nm2, sec2 = page[:-1].split("(", 1)
+                        doc_id = f"{host}/{sec2}/{nm2}"
+                else:
+                    f = an.get("file") or ""
+                    # programs/<name>/man/man1/<name>.1  →  <host>/1/<name>
+                    parts = f.split("/")
+                    if "man" in parts:
+                        i = parts.index("man")
+                        if i + 2 < len(parts):
+                            sd = parts[i + 1].replace("man", "")
+                            fn = parts[i + 2]
+                            nm2 = fn.rsplit(".", 1)[0]
+                            doc_id = f"{host}/{sd}/{nm2}"
+                if doc_id:
+                    lingual_by_doc.setdefault(doc_id, []).append(
+                        {"id": sid, "kind": kind, "host": host, "snapshot": s.get("snapshot")})
+
+    for short, fk in sorted(short2fk.items()):
+        mf = os.path.join(DOCS_DIR, short, "_manifest.jsonl")
+        if not os.path.isfile(mf):
+            continue
+        for line in open(mf):
+            line = line.strip()
+            if not line:
+                continue
+            d = json.loads(line)
+            did = "doc:" + d["doc_id"]
+            lvl = d["level"]
+            node(did, "doc", name=d["name"], program=d.get("card") if d.get("card") else None,
+                 family=fk, label=lvl,
+                 props={"doc_id": d["doc_id"], "family": short, "section": d["section"],
+                        "level": lvl, "name": d["name"], "title_line": d.get("title_line", ""),
+                        "summary": d.get("summary", ""), "has_options": bool(d.get("has_options")),
+                        "n_options": d.get("n_options", 0), "n_files": d.get("n_files", 0),
+                        "n_env": d.get("n_env", 0), "words_desc": d.get("words_desc", 0),
+                        "see_also_refs": d.get("see_also_refs", 0),
+                        "mentions": d.get("mentions", []), "config_paths": d.get("config_paths", []),
+                        "knobs": d.get("knobs", []), "card": d.get("card"),
+                        "card_id": d.get("card_id"), "sha256": d.get("sha256"),
+                        "aliases": d.get("aliases", []),
+                        "file": d.get("file"), "compression": d.get("compression")})
+            docs["docs"] += 1
+            docs["by_level"][lvl] = docs["by_level"].get(lvl, 0) + 1
+            docs["by_family"][short] = docs["by_family"].get(short, 0) + 1
+
+            node_once(f"level:{lvl}", "level", name=lvl, props={"protocol": "27 §2"})
+            edge(did, f"level:{lvl}", "belongs_to_level", label=lvl, method="classified",
+                 conf=1.0, rid=rec_id(d["doc_id"], "level"))
+            bump("belongs_to_level")
+
+            # documents: doc → program card (command pages, name match, card present in the graph)
+            card = d.get("card")
+            if card and f"bin:{card}@{fk}" in have_prog:
+                edge(did, f"bin:{card}@{fk}", "documents", label=card, method="parsed",
+                     conf=1.0, rid=rec_id(d["doc_id"], "documents", card),
+                     props={"rule": "page name == card name, command section"})
+                docs["documents"] += 1
+                bump("documents")
+            else:
+                docs["documents_unattached"] += 1
+
+            # describes_format: man 4/5 page name == basename of a config path seen on cards
+            for path in d.get("config_paths") or []:
+                cid = f"config:{path}"
+                node_once(cid, "config", name=path, props={"from_doc": True})
+                edge(did, cid, "describes_format", label=path, method="name-match", conf=0.8,
+                     rid=rec_id(d["doc_id"], "format", path),
+                     props={"rule": "page name == basename(config path)"})
+                docs["describes_format"] += 1
+                bump("describes_format")
+
+            # describes_knob: the 2-R43 system index already names this page for the knob
+            for knob in d.get("knobs") or []:
+                kid = f"knob:{knob}"
+                node_once(kid, "knob", name=knob, props={"source": "LINGUAL-system.json"})
+                edge(did, kid, "describes_knob", label=knob, method="parsed", conf=1.0,
+                     rid=rec_id(d["doc_id"], "knob", knob))
+                docs["describes_knob"] += 1
+                bump("describes_knob")
+
+            # describes_syscall: development-level pages → api node (shared across families)
+            if lvl == "development":
+                aid = f"api:{d['name']}"
+                node_once(aid, "api", name=d["name"], props={"section": d["section"]})
+                edge(did, aid, "describes_syscall", label=f"{d['name']}({d['section']})",
+                     method="classified", conf=1.0, rid=rec_id(d["doc_id"], "api"),
+                     props={"section": d["section"], "family": short})
+                docs["describes_syscall"] += 1
+                bump("describes_syscall")
+
+            # see_also: resolved page refs inside the same family
+            for tgt in d.get("see_also") or []:
+                edge(did, "doc:" + tgt, "see_also", label=tgt, method="parsed", conf=1.0,
+                     rid=rec_id(d["doc_id"], "see_also", tgt), props={"resolved": True})
+                docs["see_also"] += 1
+                bump("see_also")
+
+            # is_source_of: the 2-R44 lingual assets anchored on this page
+            for a in lingual_by_doc.get(d["doc_id"], []):
+                lid = f"lingual:{a['id']}"
+                node_once(lid, "lingual", name=a["id"], family=fk,
+                          props={"subject": a["id"], "kind": a["kind"], "host": a["host"]})
+                edge(did, lid, "is_source_of", label=a["kind"], method="parsed", conf=1.0,
+                     rid=rec_id(d["doc_id"], "lingual", a["id"]))
+                docs["is_source_of"] += 1
+                bump("is_source_of")
+    return docs
+
+
 def build(db_path: str = DB_PATH, cards_dir: str = CARDS_DIR, verbose: bool = True):
     if os.path.exists(db_path):
         os.remove(db_path)
@@ -395,6 +566,14 @@ def build(db_path: str = DB_PATH, cards_dir: str = CARDS_DIR, verbose: bool = Tr
                         "related_option": ev.get("related_option"), "description": ev.get("description"),
                         "evidence": ev.get("evidence")})
 
+    # ---- pass 1b: documentation corpus (protocol 27 §5, 2-R45)
+    # GRAPH_NO_DOCS=1 builds the same graph without the doc pass (battery A/B, 2-R45)
+    if os.environ.get("GRAPH_NO_DOCS"):
+        docs_stats = {"docs": 0, "skipped": "GRAPH_NO_DOCS"}
+    else:
+        docs_stats = add_doc_nodes(con, node, edge, node_once, fam_keys)
+    stats["docs"] = docs_stats
+
     # drop program nodes created as placeholders by sees_also that have no card of their own
     cur = con.execute("SELECT id, props FROM nodes WHERE type='program'")
     for nid, props in cur.fetchall():
@@ -520,6 +699,104 @@ class Graph:
         return out
 
     # -- resolver (D170): operation -> per-host option -> argv fragment or host-specific error
+    # ---- docs (protocol 27 §5, 2-R45)
+    def doc_counts(self, family: str | None = None):
+        """Doc nodes and doc edges, optionally for one family key (e.g. ubuntu-26.04)."""
+        q = self.con.execute
+        w = " WHERE type='doc' AND json_extract(props,'$.doc_id') IS NOT NULL"
+        args = ()
+        if family:
+            w += " AND (json_extract(props,'$.family')=? OR family LIKE ?)"
+            args = (family, family.split("-")[0] + "%")
+        out = {"docs": q("SELECT COUNT(*) FROM nodes" + w, args).fetchone()[0]}
+        out["by_level"] = dict(q("SELECT label, COUNT(*) FROM nodes" + w +
+                                 " GROUP BY label", args).fetchall())
+        out["docs_by_family"] = dict(q("SELECT json_extract(props,'$.family'), COUNT(*) FROM nodes "
+                                       "WHERE type='doc' AND json_extract(props,'$.doc_id') "
+                                       "IS NOT NULL GROUP BY 1").fetchall())
+        ew = ""
+        eargs = ()
+        if family:
+            ew = (" WHERE src IN (SELECT id FROM nodes WHERE type='doc' AND "
+                  "json_extract(props,'$.doc_id') IS NOT NULL AND (json_extract(props,'$.family')=? "
+                  "OR family LIKE ?))")
+            eargs = (family, family.split("-")[0] + "%")
+        out["edges_by_type"] = {r[0]: r[1] for r in q(
+            "SELECT type, COUNT(*) FROM edges" + (ew or " WHERE type IN "
+            "('belongs_to_level','documents','describes_format','describes_knob',"
+            "'describes_syscall','is_source_of','see_also') AND src LIKE 'doc:%'") +
+            " GROUP BY type", eargs).fetchall()}
+        return out
+
+    def docs_by_level(self, family: str | None = None, level: str | None = None,
+                      limit: int | None = None):
+        """List (doc_id, section, name, family, summary) of the docs at a level; family is the
+        short name (ubuntu, macos) or a graph family key (ubuntu-26.04)."""
+        sql = ("SELECT id, json_extract(props,'$.family'), json_extract(props,'$.section'), "
+               "name, json_extract(props,'$.summary') FROM nodes WHERE type='doc' "
+               "AND json_extract(props,'$.doc_id') IS NOT NULL")
+        args = []
+        if family:
+            sql += " AND (json_extract(props,'$.family')=? OR family LIKE ?)"
+            args += [family, family.split("-")[0] + "%"]
+        if level:
+            sql += " AND label=?"
+            args.append(level)
+        sql += " ORDER BY json_extract(props,'$.family'), json_extract(props,'$.section'), name"
+        if limit:
+            sql += " LIMIT %d" % int(limit)
+        return [{"doc_id": r[0], "family": r[1], "section": r[2], "name": r[3], "summary": r[4]}
+                for r in self.con.execute(sql, args).fetchall()]
+
+    def docs_not_attached(self, family: str | None = None, level: str | None = None,
+                          limit: int | None = None):
+        """Docs with no `documents` edge to a program card (the no-card surface)."""
+        sql = ("SELECT n.id, json_extract(n.props,'$.family'), json_extract(n.props,'$.section'), "
+               "n.name, n.label, json_extract(n.props,'$.summary') FROM nodes n WHERE n.type='doc' "
+               "AND json_extract(n.props,'$.doc_id') IS NOT NULL "
+               "AND NOT EXISTS (SELECT 1 FROM edges e WHERE e.src=n.id AND e.type='documents')")
+        args = []
+        if family:
+            sql += " AND (json_extract(n.props,'$.family')=? OR n.family LIKE ?)"
+            args += [family, family.split("-")[0] + "%"]
+        if level:
+            sql += " AND n.label=?"
+            args.append(level)
+        sql += " ORDER BY n.family, n.name"
+        if limit:
+            sql += " LIMIT %d" % int(limit)
+        rows = self.con.execute(sql, args).fetchall()
+        total = self.con.execute(
+            "SELECT COUNT(*) FROM (" + sql.split(" ORDER BY")[0] + ")",
+            args).fetchone()[0]
+        return {"count": total,
+                "docs": [{"doc_id": r[0], "family": r[1], "section": r[2], "name": r[3],
+                          "level": r[4], "summary": r[5]} for r in rows]}
+
+    def docs_mentioning(self, term: str, family: str | None = None, limit: int | None = None):
+        """Docs whose indexed terms (or name/summary) mention `term`, e.g. ssh_config, systemd,
+        launchd, sysctl, sudoers."""
+        sql = ("SELECT n.id, json_extract(n.props,'$.family'), json_extract(n.props,'$.section'), "
+               "n.name, n.label, json_extract(n.props,'$.summary') FROM nodes n "
+               "WHERE n.type='doc' AND json_extract(n.props,'$.doc_id') IS NOT NULL AND ("
+               " EXISTS (SELECT 1 FROM json_each(json_extract(n.props,'$.mentions')) WHERE value=?) "
+               " OR n.name LIKE ? OR json_extract(n.props,'$.summary') LIKE ?)")
+        args = [term, "%" + term + "%", "%" + term + "%"]
+        if family:
+            sql += " AND (json_extract(n.props,'$.family')=? OR n.family LIKE ?)"
+            args += [family, family.split("-")[0] + "%"]
+        sql += " ORDER BY n.family, n.name"
+        if limit:
+            sql += " LIMIT %d" % int(limit)
+        rows = self.con.execute(sql, args).fetchall()
+        total = self.con.execute("SELECT COUNT(*) FROM (" + sql.split(" ORDER BY")[0] + ")", args).fetchone()[0]
+        by_family = {}
+        for r in rows:
+            by_family[r[1]] = by_family.get(r[1], 0) + 1
+        return {"term": term, "count": total, "by_family_shown": by_family,
+                "docs": [{"doc_id": r[0], "family": r[1], "section": r[2], "name": r[3],
+                          "level": r[4], "summary": r[5]} for r in rows]}
+
     def resolve(self, name: str, label: str, hosts: list[str] | None = None, value: str | None = None):
         all_hosts = self.hosts()
         want = hosts or all_hosts

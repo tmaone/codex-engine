@@ -1,0 +1,640 @@
+{
+ "round": "2-R45",
+ "protocol": "27 \u00a75 (v0.1)",
+ "db": "data/graph/cards-full.db",
+ "generated_at": "2026-12-25T16:40:37Z",
+ "counts": {
+  "doc_nodes": 60440,
+  "new_node_types": {
+   "doc_corpus_pages": 46548,
+   "doc_card_sources": 13892,
+   "api": 10029,
+   "knob": 49,
+   "level": 3,
+   "lingual": 77
+  },
+  "doc_edges": {
+   "belongs_to_level": 46548,
+   "describes_format": 442,
+   "describes_knob": 62,
+   "describes_syscall": 30952,
+   "documents": 6300,
+   "is_source_of": 77,
+   "see_also": 95735
+  },
+  "see_also_doc_edges": 95735,
+  "see_also_card_edges": 17483,
+  "describes_format_config_paths": 110
+ },
+ "docs_by_family_level": {
+  "alpine": {
+   "development": 1160,
+   "program": 19,
+   "system": 302
+  },
+  "arch": {
+   "development": 9074,
+   "program": 1061,
+   "system": 1528
+  },
+  "debian": {
+   "development": 2536,
+   "program": 534,
+   "system": 1099
+  },
+  "fedora": {
+   "development": 1581,
+   "program": 488,
+   "system": 1171
+  },
+  "gentoo": {
+   "development": 4859,
+   "program": 880,
+   "system": 1018
+  },
+  "macos": {
+   "development": 686,
+   "program": 1176,
+   "system": 1150
+  },
+  "nixos": {
+   "development": 4764,
+   "program": 1038,
+   "system": 1298
+  },
+  "opensuse": {
+   "development": 2717,
+   "program": 517,
+   "system": 813
+  },
+  "ubuntu": {
+   "development": 3575,
+   "program": 669,
+   "system": 835
+  }
+ },
+ "docs_with_documents_edge_by_family": {
+  "alpine": 11,
+  "arch": 901,
+  "debian": 652,
+  "fedora": 739,
+  "gentoo": 782,
+  "macos": 1287,
+  "nixos": 767,
+  "opensuse": 467,
+  "ubuntu": 694
+ },
+ "docs_not_attached": {
+  "count": 40248,
+  "by_level": {
+   "development": 30952,
+   "system": 7242,
+   "program": 2054
+  },
+  "by_family_level": {
+   "alpine/development": 1160,
+   "alpine/system": 301,
+   "alpine/program": 9,
+   "arch/system": 1264,
+   "arch/development": 9074,
+   "arch/program": 424,
+   "debian/program": 73,
+   "debian/development": 2536,
+   "debian/system": 908,
+   "fedora/system": 895,
+   "fedora/development": 1581,
+   "fedora/program": 25,
+   "gentoo/development": 4859,
+   "gentoo/program": 297,
+   "gentoo/system": 819,
+   "macos/system": 648,
+   "macos/program": 391,
+   "macos/development": 686,
+   "nixos/system": 1017,
+   "nixos/development": 4764,
+   "nixos/program": 552,
+   "opensuse/system": 687,
+   "opensuse/program": 176,
+   "opensuse/development": 2717,
+   "ubuntu/development": 3575,
+   "ubuntu/system": 703,
+   "ubuntu/program": 107
+  }
+ },
+ "queries": {
+  "docs_mentioning": {
+   "ssh_config": {
+    "count": 43,
+    "by_family": {
+     "arch": 1,
+     "debian": 9,
+     "fedora": 2,
+     "gentoo": 9,
+     "macos": 10,
+     "nixos": 2,
+     "opensuse": 9,
+     "ubuntu": 1
+    },
+    "sample": [
+     "doc:arch/1/systemd-ssh-proxy",
+     "doc:debian/1/scp",
+     "doc:debian/1/sftp",
+     "doc:debian/1/ssh",
+     "doc:debian/1/ssh-add",
+     "doc:debian/1/ssh-agent",
+     "doc:debian/1/ssh-copy-id",
+     "doc:debian/8/ssh-keysign"
+    ]
+   },
+   "sshd_config": {
+    "count": 31,
+    "by_family": {
+     "debian": 5,
+     "fedora": 1,
+     "gentoo": 8,
+     "macos": 9,
+     "opensuse": 8
+    },
+    "sample": [
+     "doc:debian/1/ssh",
+     "doc:debian/1/ssh-add",
+     "doc:debian/1/ssh-agent",
+     "doc:debian/1/ssh-keygen",
+     "doc:debian/5/ssh_config",
+     "doc:fedora/1/sss_ssh_authorizedkeys",
+     "doc:gentoo/8/sftp-server",
+     "doc:gentoo/1/ssh"
+    ]
+   },
+   "systemd": {
+    "count": 2103,
+    "by_family": {
+     "alpine": 4,
+     "arch": 620,
+     "debian": 181,
+     "fedora": 324,
+     "gentoo": 23,
+     "macos": 4,
+     "nixos": 617,
+     "opensuse": 157,
+     "ubuntu": 173
+    },
+    "sample": [
+     "doc:alpine/2const/PR_SET_CHILD_SUBREAPER",
+     "doc:alpine/7/boot",
+     "doc:alpine/5/core",
+     "doc:alpine/4/fuse",
+     "doc:arch/8/30-systemd-environment-d-generator",
+     "doc:arch/2const/PR_SET_CHILD_SUBREAPER",
+     "doc:arch/3/SD_ELF_NOTE_DLOPEN",
+     "doc:arch/5/auditd.conf"
+    ]
+   },
+   "launchd": {
+    "count": 84,
+    "by_family": {
+     "macos": 84
+    },
+    "sample": [
+     "doc:macos/8/AppleQEMUGuestAgent",
+     "doc:macos/8/FindMySecureEnvironmentXPCService",
+     "doc:macos/8/InternetSharing",
+     "doc:macos/8/NVMeAgent",
+     "doc:macos/8/PerfPowerServices",
+     "doc:macos/8/PerfPowerServicesExtended",
+     "doc:macos/8/PrintUITool",
+     "doc:macos/8/ReportCrash"
+    ]
+   },
+   "launchctl": {
+    "count": 5,
+    "by_family": {
+     "macos": 5
+    },
+    "sample": [
+     "doc:macos/1/launchctl",
+     "doc:macos/8/launchd",
+     "doc:macos/5/launchd.plist",
+     "doc:macos/8/usbnotificationagent",
+     "doc:macos/8/usbpowerd"
+    ]
+   },
+   "launchd.plist": {
+    "count": 3,
+    "by_family": {
+     "macos": 3
+    },
+    "sample": [
+     "doc:macos/5/crontab",
+     "doc:macos/1/imptrace",
+     "doc:macos/5/launchd.plist"
+    ]
+   },
+   "sysctl": {
+    "count": 188,
+    "by_family": {
+     "alpine": 12,
+     "arch": 25,
+     "debian": 23,
+     "fedora": 20,
+     "gentoo": 20,
+     "macos": 18,
+     "nixos": 26,
+     "opensuse": 22,
+     "ubuntu": 22
+    },
+    "sample": [
+     "doc:alpine/2const/TIOCSTI",
+     "doc:alpine/5/core",
+     "doc:alpine/2/landlock_add_rule",
+     "doc:alpine/5/proc",
+     "doc:alpine/5/proc_sys",
+     "doc:alpine/5/proc_sys_abi",
+     "doc:alpine/5/proc_sys_kernel",
+     "doc:alpine/7/rtnetlink"
+    ]
+   },
+   "sudoers": {
+    "count": 37,
+    "by_family": {
+     "alpine": 2,
+     "arch": 2,
+     "debian": 3,
+     "fedora": 2,
+     "gentoo": 2,
+     "macos": 7,
+     "nixos": 14,
+     "opensuse": 2,
+     "ubuntu": 3
+    },
+    "sample": [
+     "doc:alpine/5/nsswitch.conf",
+     "doc:alpine/5/proc",
+     "doc:arch/5/nsswitch.conf",
+     "doc:arch/5/proc",
+     "doc:debian/5/nsswitch.conf",
+     "doc:debian/5/proc",
+     "doc:debian/5/procfs",
+     "doc:fedora/5/nsswitch.conf"
+    ]
+   },
+   "fstab": {
+    "count": 172,
+    "by_family": {
+     "alpine": 4,
+     "arch": 24,
+     "debian": 30,
+     "fedora": 26,
+     "gentoo": 12,
+     "macos": 7,
+     "nixos": 27,
+     "opensuse": 12,
+     "ubuntu": 30
+    },
+    "sample": [
+     "doc:alpine/7/bootparam",
+     "doc:alpine/3/getfsent",
+     "doc:alpine/3/getmntent",
+     "doc:alpine/5/proc_pid_mounts",
+     "doc:arch/7/bootparam",
+     "doc:arch/5/crypttab",
+     "doc:arch/8/findmnt",
+     "doc:arch/8/fsck"
+    ]
+   },
+   "crontab": {
+    "count": 32,
+    "by_family": {
+     "arch": 3,
+     "debian": 3,
+     "fedora": 8,
+     "gentoo": 1,
+     "macos": 5,
+     "nixos": 7,
+     "opensuse": 1,
+     "ubuntu": 4
+    },
+    "sample": [
+     "doc:arch/1p/crontab",
+     "doc:arch/5/login.defs",
+     "doc:arch/1perl/perlpod",
+     "doc:debian/1/crontab",
+     "doc:debian/5/crontab",
+     "doc:debian/5/login.defs",
+     "doc:fedora/8/anacron",
+     "doc:fedora/5/anacrontab"
+    ]
+   },
+   "pf.conf": {
+    "count": 4,
+    "by_family": {
+     "macos": 4
+    },
+    "sample": [
+     "doc:macos/8/ftp-proxy",
+     "doc:macos/4/icmp6",
+     "doc:macos/5/pf.conf",
+     "doc:macos/8/pfctl"
+    ]
+   },
+   "resolv.conf": {
+    "count": 86,
+    "by_family": {
+     "alpine": 3,
+     "arch": 4,
+     "debian": 26,
+     "fedora": 8,
+     "gentoo": 9,
+     "macos": 5,
+     "nixos": 6,
+     "opensuse": 3,
+     "ubuntu": 22
+    },
+    "sample": [
+     "doc:alpine/5/nscd.conf",
+     "doc:alpine/5/resolv.conf",
+     "doc:alpine/3/resolver",
+     "doc:arch/8/ip-netns",
+     "doc:arch/5/resolv.conf",
+     "doc:arch/3/resolver",
+     "doc:arch/8/systemd-resolved.service",
+     "doc:debian/1/delv"
+    ]
+   }
+  }
+ },
+ "samples": [
+  {
+   "node": "doc:ubuntu/1/systemctl",
+   "family": "ubuntu-26.04",
+   "name": "systemctl",
+   "level": "program",
+   "title_line": "systemctl - Control the systemd system and service manager",
+   "summary": "systemctl may be used to introspect and control the state of the \"systemd\" system and service manager. Please refer to systemd(1) for an introduction into the basic concepts and functionality this tool manages.",
+   "edges": {
+    "belongs_to_level": 1,
+    "documents": 1,
+    "see_also": 10
+   }
+  },
+  {
+   "node": "doc:macos/5/launchd.plist",
+   "family": "macos-27.3",
+   "name": "launchd.plist",
+   "level": "system",
+   "title_line": "launchd.plist System wide and per-user daemon/agent configuration files",
+   "summary": "This document details the parameters that can be given to an XML property list that can be loaded into launchd with launchctl",
+   "edges": {
+    "belongs_to_level": 1,
+    "describes_knob": 2,
+    "is_source_of": 2,
+    "see_also": 3
+   }
+  },
+  {
+   "node": "doc:ubuntu/3p/close",
+   "family": "ubuntu-26.04",
+   "name": "close",
+   "level": "development",
+   "title_line": "close \u2014 close a file descriptor",
+   "summary": "The close() function shall deallocate the file descriptor indicated by fildes. To deallocate means to make the file descriptor available for return by subsequent calls to open() or other functions that allocate file descriptors.",
+   "edges": {
+    "belongs_to_level": 1,
+    "describes_syscall": 1
+   }
+  },
+  {
+   "node": "doc:arch/3/printf",
+   "family": "arch",
+   "name": "printf",
+   "level": "development",
+   "title_line": "printf, fprintf, dprintf, vprintf, vfprintf, vdprintf, - formatted output conversion",
+   "summary": "The functions in the printf() family produce output according to a format as described below. The functions printf() and vprintf() write output to stdout, the standard output stream; fprintf() and vfprintf() write output to the given output",
+   "edges": {
+    "belongs_to_level": 1,
+    "describes_syscall": 1,
+    "see_also": 10
+   }
+  }
+ ],
+ "seconds": 3.7,
+ "battery": {
+  "a_db": "/Users/mds/.hermes/cache/scratch/2r45/nodocs.db",
+  "b_db": "data/graph/cards-full.db",
+  "a_embedder": "tfidf-fallback",
+  "b_embedder": "tfidf-fallback",
+  "docs_vs_no_docs_same_cards": {
+   "n_queries": 29,
+   "n_differing": 0,
+   "diff": [],
+   "latency_ms_a": {
+    "Q1": 15.89,
+    "Q2": 0.195,
+    "Q3": 0.202,
+    "Q4": 0.199,
+    "Q5": 5.917,
+    "Q6": 35.137,
+    "Q7": 38.162,
+    "Q8": 8.34,
+    "Q9": 0.571,
+    "Q10": 0.342,
+    "Q11": 0.19,
+    "Q12": 0.197,
+    "Q13": 34.608,
+    "Q14": 34.685,
+    "Q15": 34.653,
+    "Q16": 38.068,
+    "Q17": 37.455,
+    "S1": 71.963,
+    "S1o": 75.075,
+    "S2": 72.919,
+    "S2o": 70.549,
+    "S3": 69.309,
+    "S3o": 71.014,
+    "S4": 68.458,
+    "S4o": 66.17,
+    "S5": 67.306,
+    "S5o": 66.85,
+    "S6": 69.602,
+    "S6o": 69.52
+   },
+   "latency_ms_b": {
+    "Q1": 18.899,
+    "Q2": 0.208,
+    "Q3": 0.215,
+    "Q4": 0.216,
+    "Q5": 6.392,
+    "Q6": 46.836,
+    "Q7": 47.111,
+    "Q8": 7.91,
+    "Q9": 0.574,
+    "Q10": 0.338,
+    "Q11": 0.188,
+    "Q12": 0.198,
+    "Q13": 46.869,
+    "Q14": 46.577,
+    "Q15": 46.808,
+    "Q16": 50.97,
+    "Q17": 49.775,
+    "S1": 93.34,
+    "S1o": 73.883,
+    "S2": 77.279,
+    "S2o": 71.564,
+    "S3": 72.115,
+    "S3o": 72.53,
+    "S4": 71.781,
+    "S4o": 69.862,
+    "S5": 69.84,
+    "S5o": 71.459,
+    "S6": 74.388,
+    "S6o": 74.03
+   }
+  },
+  "recorded_before_2R45_vs_now": {
+   "old_n_option_units": 94569,
+   "now_n_option_units": 106501,
+   "note": "the card set changed between the two runs (commit d74911d: 94,569 -> 106,501 options), not the doc pass",
+   "n_queries": 29,
+   "n_differing": 15,
+   "diff": [
+    {
+     "id": "Q1",
+     "why": "result differs",
+     "question": "which programs have an option whose label is verbose"
+    },
+    {
+     "id": "Q16",
+     "why": "result differs",
+     "question": "top environment variables by number of program cards (graph aggregate)"
+    },
+    {
+     "id": "Q8",
+     "why": "result differs",
+     "question": "pattern: programs that provide data and have an option labelled output-file"
+    },
+    {
+     "id": "S1",
+     "why": "result differs",
+     "question": "semantic (program aggregate): show hidden files when listing a directory"
+    },
+    {
+     "id": "S1o",
+     "why": "result differs",
+     "question": "semantic (option units): show hidden files when listing a directory"
+    },
+    {
+     "id": "S2",
+     "why": "result differs",
+     "question": "semantic (program aggregate): compress an archive with zstd"
+    },
+    {
+     "id": "S2o",
+     "why": "result differs",
+     "question": "semantic (option units): compress an archive with zstd"
+    },
+    {
+     "id": "S3",
+     "why": "result differs",
+     "question": "semantic (program aggregate): invert the match: select lines that do not match the pattern"
+    },
+    {
+     "id": "S3o",
+     "why": "result differs",
+     "question": "semantic (option units): invert the match: select lines that do not match the pattern"
+    },
+    {
+     "id": "S4",
+     "why": "result differs",
+     "question": "semantic (program aggregate): human readable file sizes"
+    },
+    {
+     "id": "S4o",
+     "why": "result differs",
+     "question": "semantic (option units): human readable file sizes"
+    },
+    {
+     "id": "S5",
+     "why": "result differs",
+     "question": "semantic (program aggregate): change file permissions recursively"
+    },
+    {
+     "id": "S5o",
+     "why": "result differs",
+     "question": "semantic (option units): change file permissions recursively"
+    },
+    {
+     "id": "S6",
+     "why": "result differs",
+     "question": "semantic (program aggregate): count the number of lines in a file"
+    },
+    {
+     "id": "S6o",
+     "why": "result differs",
+     "question": "semantic (option units): count the number of lines in a file"
+    }
+   ],
+   "latency_ms_a": {
+    "Q1": 15.201,
+    "Q2": 0.21,
+    "Q3": 0.282,
+    "Q4": 0.208,
+    "Q5": 6.037,
+    "Q6": 31.594,
+    "Q7": 31.503,
+    "Q8": 8.219,
+    "Q9": 0.585,
+    "Q10": 0.348,
+    "Q11": 0.195,
+    "Q12": 0.207,
+    "Q13": 30.972,
+    "Q14": 31.031,
+    "Q15": 30.953,
+    "Q16": 34.447,
+    "Q17": 34.037,
+    "S1": 60.127,
+    "S1o": 62.536,
+    "S2": 60.059,
+    "S2o": 58.714,
+    "S3": 61.553,
+    "S3o": 61.757,
+    "S4": 62.647,
+    "S4o": 60.436,
+    "S5": 59.269,
+    "S5o": 58.573,
+    "S6": 61.471,
+    "S6o": 61.455
+   },
+   "latency_ms_b": {
+    "Q1": 18.899,
+    "Q2": 0.208,
+    "Q3": 0.215,
+    "Q4": 0.216,
+    "Q5": 6.392,
+    "Q6": 46.836,
+    "Q7": 47.111,
+    "Q8": 7.91,
+    "Q9": 0.574,
+    "Q10": 0.338,
+    "Q11": 0.188,
+    "Q12": 0.198,
+    "Q13": 46.869,
+    "Q14": 46.577,
+    "Q15": 46.808,
+    "Q16": 50.97,
+    "Q17": 49.775,
+    "S1": 93.34,
+    "S1o": 73.883,
+    "S2": 77.279,
+    "S2o": 71.564,
+    "S3": 72.115,
+    "S3o": 72.53,
+    "S4": 71.781,
+    "S4o": 69.862,
+    "S5": 69.84,
+    "S5o": 71.459,
+    "S6": 74.388,
+    "S6o": 74.03
+   }
+  }
+ }
+}

@@ -1,0 +1,357 @@
+{
+ "round": "2-R45",
+ "protocol": "27 \u00a76 (v0.1)",
+ "generated_at": "2026-12-25T16:40:37Z",
+ "families_missing_level": [
+  {
+   "packages": [
+    "manpages-dev 6.9.1-1"
+   ],
+   "status": "fetched-partial",
+   "detail": "man2 1\u2192712, man3 27\u21921824; manpages-posix(-dev) is not in the trixie archive",
+   "family": "debian",
+   "level": "development",
+   "man2_as_shipped": 1,
+   "man3_as_shipped": 27,
+   "man2_completed": 712,
+   "man3_completed": 1824
+  },
+  {
+   "packages": [],
+   "status": "shipped-partial",
+   "detail": "man2 514 / man3 3887 as-shipped; sys-apps/man-pages-posix not installed and the family image is gone (no POSIX pages)",
+   "family": "gentoo",
+   "level": "development",
+   "man2_as_shipped": 514,
+   "man3_as_shipped": 3998,
+   "man2_completed": 514,
+   "man3_completed": 3998
+  },
+  {
+   "packages": [],
+   "status": "not-shipped",
+   "detail": "no man 2/3 in the base system (the Command Line Tools would carry some; they are dev and out of the baseline) \u2014 development level empty by design",
+   "family": "macos",
+   "level": "development",
+   "man2_as_shipped": 0,
+   "man3_as_shipped": 0,
+   "man2_completed": 0,
+   "man3_completed": 0
+  },
+  {
+   "packages": [],
+   "status": "shipped-partial",
+   "detail": "man2 540 / man3 3737 as-shipped; man-pages-posix not installed and no build image (no POSIX pages)",
+   "family": "nixos",
+   "level": "development",
+   "man2_as_shipped": 540,
+   "man3_as_shipped": 3850,
+   "man2_completed": 540,
+   "man3_completed": 3850
+  },
+  {
+   "packages": [
+    "manpages-dev 6.17-1",
+    "manpages-posix 2017a-2build1",
+    "manpages-posix-dev 2017a-2build1"
+   ],
+   "status": "fetched",
+   "detail": "man2 1\u2192860, man3 17\u21922715; posix man1p/man3p pages arrive as *.1posix/*.3posix",
+   "family": "ubuntu",
+   "level": "development",
+   "man2_as_shipped": 1,
+   "man3_as_shipped": 17,
+   "man2_completed": 860,
+   "man3_completed": 2715
+  }
+ ],
+ "docs_not_attached_to_a_card": {
+  "count": 40248,
+  "by_level": {
+   "development": 30952,
+   "system": 7242,
+   "program": 2054
+  },
+  "by_family_level": {
+   "alpine/development": 1160,
+   "alpine/system": 301,
+   "alpine/program": 9,
+   "arch/system": 1264,
+   "arch/development": 9074,
+   "arch/program": 424,
+   "debian/program": 73,
+   "debian/development": 2536,
+   "debian/system": 908,
+   "fedora/system": 895,
+   "fedora/development": 1581,
+   "fedora/program": 25,
+   "gentoo/development": 4859,
+   "gentoo/program": 297,
+   "gentoo/system": 819,
+   "macos/system": 648,
+   "macos/program": 391,
+   "macos/development": 686,
+   "nixos/system": 1017,
+   "nixos/development": 4764,
+   "nixos/program": 552,
+   "opensuse/system": 687,
+   "opensuse/program": 176,
+   "opensuse/development": 2717,
+   "ubuntu/development": 3575,
+   "ubuntu/system": 703,
+   "ubuntu/program": 107
+  }
+ },
+ "program_pages_without_card": {
+  "alpine": 9,
+  "arch": 424,
+  "debian": 73,
+  "fedora": 25,
+  "gentoo": 297,
+  "macos": 391,
+  "nixos": 552,
+  "opensuse": 176,
+  "ubuntu": 107
+ },
+ "cards_without_command_page": {
+  "alpine": {
+   "cards": 329,
+   "cards_without_command_page": 318,
+   "sample": [
+    "[",
+    "[[",
+    "acpid",
+    "add-shell",
+    "addgroup",
+    "adduser",
+    "adjtimex",
+    "apk",
+    "arch",
+    "arp",
+    "arping",
+    "ash",
+    "awk",
+    "base64",
+    "basename"
+   ]
+  },
+  "arch": {
+   "cards": 1600,
+   "cards_without_command_page": 773,
+   "sample": [
+    "[",
+    "archlinux-keyring-wkd-sync",
+    "bzcat",
+    "bzdiff",
+    "bzgrep",
+    "bzip2recover",
+    "bzmore",
+    "dbhash",
+    "dbtotxt",
+    "dbus-daemon-launch-helper",
+    "dumpsexp",
+    "dwp",
+    "e2initrd_helper",
+    "ebtables-nft-restore",
+    "ebtables-nft-save"
+   ]
+  },
+  "debian": {
+   "cards": 733,
+   "cards_without_command_page": 55,
+   "sample": [
+    "awk",
+    "bzcat",
+    "bzip2recover",
+    "chardetect",
+    "ctstat",
+    "debianbts",
+    "editor",
+    "ex",
+    "fsck.ext2",
+    "fsck.ext3",
+    "fsck.ext4",
+    "gettext.sh",
+    "ginstall-info",
+    "ifdown",
+    "ifquery"
+   ]
+  },
+  "fedora": {
+   "cards": 1437,
+   "cards_without_command_page": 672,
+   "sample": [
+    "7z",
+    "[",
+    "aarch64-redhat-linux-gnu-pkg-config",
+    "adduser",
+    "awk",
+    "bashbug-64",
+    "bzcat",
+    "bzip2recover",
+    "curl",
+    "cvtsudoers",
+    "cyrusbdb2current",
+    "dirmngr_ldap",
+    "dnf",
+    "dosfsck",
+    "dosfslabel"
+   ]
+  },
+  "gentoo": {
+   "cards": 1476,
+   "cards_without_command_page": 647,
+   "sample": [
+    "2to3",
+    "[",
+    "aarch64-unknown-linux-gnu-addr2line",
+    "aarch64-unknown-linux-gnu-ar",
+    "aarch64-unknown-linux-gnu-as",
+    "aarch64-unknown-linux-gnu-c++",
+    "aarch64-unknown-linux-gnu-c++-16",
+    "aarch64-unknown-linux-gnu-c++filt",
+    "aarch64-unknown-linux-gnu-cc",
+    "aarch64-unknown-linux-gnu-cpp",
+    "aarch64-unknown-linux-gnu-cpp-16",
+    "aarch64-unknown-linux-gnu-curl-config",
+    "aarch64-unknown-linux-gnu-elfedit",
+    "aarch64-unknown-linux-gnu-g++",
+    "aarch64-unknown-linux-gnu-g++-16"
+   ]
+  },
+  "macos": {
+   "cards": 1566,
+   "cards_without_command_page": 287,
+   "sample": [
+    "AdvancedCommandsMigrator",
+    "AirPlayXPCHelper",
+    "BlueTool",
+    "ContainerMigrationService",
+    "ContinuityCaptureAgent",
+    "DumpPanic",
+    "DumpPanicRecoveryOS",
+    "IOAccelMemory",
+    "IOAccelMemoryInfoCollector",
+    "IOMFBDiagnose",
+    "IOMFB_FDR_Loader",
+    "IOMFB_bics_daemon",
+    "IOSDebug",
+    "KeychainStasher",
+    "MSUEarlyBootTask"
+   ]
+  },
+  "nixos": {
+   "cards": 838,
+   "cards_without_command_page": 75,
+   "sample": [
+    "[",
+    "bzip2recover",
+    "dirmngr_ldap",
+    "egrep",
+    "fgrep",
+    "fibmap.f2fs",
+    "filan",
+    "fusermount3",
+    "getconf",
+    "git",
+    "git-cvsserver",
+    "git-http-backend",
+    "git-receive-pack",
+    "git-shell",
+    "git-upload-archive"
+   ]
+  },
+  "opensuse": {
+   "cards": 829,
+   "cards_without_command_page": 372,
+   "sample": [
+    "[",
+    "aarch64-suse-linux-gnu-pkg-config",
+    "arch",
+    "b2sum",
+    "base32",
+    "base64",
+    "basenc",
+    "chcon",
+    "chkstat",
+    "chroot",
+    "convertfs",
+    "create-import-pubring",
+    "dbus-broker",
+    "dbus-broker-launch",
+    "dir"
+   ]
+  },
+  "ubuntu": {
+   "cards": 695,
+   "cards_without_command_page": 60,
+   "sample": [
+    "[",
+    "busybox",
+    "dnsdomainname",
+    "domainname",
+    "dosfsck",
+    "dosfslabel",
+    "editor",
+    "fsck.ext2",
+    "fsck.ext3",
+    "fsck.ext4",
+    "fsck.msdos",
+    "fsck.vfat",
+    "ftp",
+    "geqn",
+    "getty"
+   ]
+  }
+ },
+ "knobs_without_doc": {
+  "count_from_index": 8,
+  "knobs": [
+   {
+    "knob": "iogpu.wired_limit_mb",
+    "kind": "kernel"
+   },
+   {
+    "knob": "/etc/vconsole.conf",
+    "kind": "file"
+   },
+   {
+    "knob": "/etc/profile.d",
+    "kind": "dir"
+   },
+   {
+    "knob": "/etc/ld.so.conf.d",
+    "kind": "dir"
+   },
+   {
+    "knob": "DYLD_LIBRARY_PATH",
+    "kind": "env"
+   },
+   {
+    "knob": "DYLD_INSERT_LIBRARIES",
+    "kind": "env"
+   },
+   {
+    "knob": "com.apple.dock",
+    "kind": "defaults"
+   },
+   {
+    "knob": "com.apple.finder",
+    "kind": "defaults"
+   }
+  ],
+  "describes_knob_edges": 62,
+  "distinct_knobs_described": 49
+ },
+ "limits": [
+  "info pages (/usr/share/info) and /usr/share/doc are counted in the inventory (not parsed): protocol 27 \u00a76 defers them to a later pass",
+  "translated man pages (locale dirs: 5,884 pages) are counted, not parsed",
+  "macOS ships no man 2/3: the development level is empty by design there (686 pages are man 9 / man n only)",
+  "POSIX man 1p/3p pages missing for fedora, gentoo, nixos (package not available / no build image); debian 13 dropped manpages-posix",
+  "alpine ships no man pages for the busybox applets (man1 = 18 pages)",
+  "describes_format matches page name == basename(config path): 442 edges over 110 distinct config paths only; the conservative rule misses paths whose basename is not a page name (drop-ins, /var paths)",
+  "options[] are parsed for program-level pages only (man 1/8/1p/8p); inline options in DESCRIPTION count only when they are an own .It/.TP block",
+  "see_also edges are the resolved ones only (95,735); the 24,776 unresolved refs are counted in DOCS-parse.json but do not enter the graph",
+  "lingual is_source_of edges exist only for the 2-R44 pilot store (data/lingual/subjects.json, 143 subjects)"
+ ]
+}

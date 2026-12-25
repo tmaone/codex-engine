@@ -358,3 +358,38 @@ graph is queryable only through semantic search.
   deterministic layer reaches, what needs the model, limits, F2 needs.
 - Store (git-ignored): `data/graph/cards/` (476 cards + manifest + build stats), `data/graph/graph.db`,
   `graph_build.json`, `battery.json`, `coverage.json`.
+
+## 13. Amendment — the `doc` node (2-R45, protocol 27 §5)
+
+The graph now carries the **documentation corpus** as first-class nodes, beside (not instead of) the
+existing `doc:<sha256>` source nodes that a card's provenance points at.
+
+- node `doc:<family>/<section>/<name>` — type **`doc`**, `label` = level, `props`: `doc_id`, `family`,
+  `section`, `level`, `name`, `title_line`, `summary`, `has_options`, `n_options`, `n_files`,
+  `n_env`, `words_desc`, `mentions[]`, `config_paths[]`, `knobs[]`, `card`, `sha256`, `file`,
+  `compression`. The family attribute is the graph family key (`ubuntu-26.04`); `props.family` is
+  the short name (`ubuntu`).
+- support node types: **`level`** `level:program|system|development`; **`api`** `api:<name>` (the
+  development-level page name, shared across families); **`knob`** `knob:<knob>` (2-R43 index);
+  **`lingual`** `lingual:<subject-id>` (2-R44 store, when present).
+- edges: **`belongs_to_level`** doc → level (46,548); **`documents`** doc → `bin:<name>@<family>`
+  for a command page (man 1/1p/1m/8) whose name (or NAME alias: `bzip2, bunzip2`) is a card of
+  that family, and the card node exists (6,300); **`describes_format`** doc → `config:<path>` when
+  the man 4/5 page name equals the
+  basename of a config path seen on cards — conservative (442 edges, 110 paths);
+  **`describes_knob`** doc → knob where `LINGUAL-system.json` names the page (62 edges, 49 knobs);
+  **`describes_syscall`** doc → api for every development-level page (30,952);
+  **`see_also`** doc → doc, resolved refs only (95,735; 24,776 stubs are counted in `DOCS-parse.json`
+  and stay out of the graph); **`is_source_of`** doc → lingual asset for the pilot store (77).
+- note the spelling split: card references stay **`sees_also`** (card → program/ref); doc references
+  are **`see_also`** (doc → doc, protocol 27 §5).
+- build: pass 1b in `graph.build()` reads `data/docs/<family>/_manifest.jsonl`; `GRAPH_NO_DOCS=1`
+  builds the same graph without the doc pass (battery A/B). Build cost: 43 s for 9,503 cards +
+  46,548 docs (the doc pass adds ≈ 3 s).
+- query surface (`Graph` + `query.py`): `docs [level] [--family f]` (counts + list), `doc_counts()`,
+  `docs_by_level()`, `docs_not_attached()` (no `documents` edge), `docs_mentioning(term)`
+  (`ssh_config`, `systemd`, `launchd`, `sysctl`, `sudoers`, …; indexed `mentions` + name/summary).
+- the battery is unchanged by the doc pass: 29/29 queries identical with and without docs on the same
+  cards (`DOCS-graph.json` · `battery.docs_vs_no_docs_same_cards`).
+- store: `data/docs/` (git-ignored), `probes/docs/{inventory,parse,graph_docs,merge_docs}.py`,
+  `DOCS-{inventory,parse,graph,missing}.json`.

@@ -46,6 +46,12 @@ def main():
     p = sub.add_parser("semantic"); p.add_argument("text"); p.add_argument("-k", type=int, default=5)
     p.add_argument("--kind"); p.add_argument("--no-aggregate", action="store_true")
     p.add_argument("--embedder", default="auto")
+    p = sub.add_parser("docs"); p.add_argument("level", nargs="?"); p.add_argument("--family")
+    p.add_argument("--limit", type=int, default=20)
+    p = sub.add_parser("docs-unattached"); p.add_argument("--family"); p.add_argument("--level")
+    p.add_argument("--limit", type=int, default=20)
+    p = sub.add_parser("docs-mention"); p.add_argument("term"); p.add_argument("--family")
+    p.add_argument("--limit", type=int, default=20)
     args = ap.parse_args()
     g = graph.Graph()
     if args.cmd == "stats":
@@ -94,6 +100,24 @@ def main():
             print(f"{r['program']:20s} {r['host']:14s} {r['name']:28s} {str(r['kind']):7s} "
                   f"conf={r['confidence']}  {r['description'][:80]}")
         print(f"# {len(rows)} edges, {len({(r['program'], r['host']) for r in rows})} program cards", file=sys.stderr)
+    elif args.cmd == "docs":
+        if not args.level:
+            print(json.dumps(g.doc_counts(args.family), indent=1))
+        else:
+            rows = g.docs_by_level(args.family, args.level, limit=None)
+            for r in rows[:args.limit]:
+                print(f"{r['doc_id']:34s} {r['summary'][:90] if r['summary'] else ''}")
+            print(f"# {len(rows)} docs", file=sys.stderr)
+    elif args.cmd == "docs-unattached":
+        res = g.docs_not_attached(args.family, args.level, limit=args.limit)
+        for r in res["docs"]:
+            print(f"{r['doc_id']:34s} {r['level']:11s} {r['summary'][:80] if r['summary'] else ''}")
+        print(f"# {res['count']} docs with no `documents` edge", file=sys.stderr)
+    elif args.cmd == "docs-mention":
+        res = g.docs_mentioning(args.term, args.family, limit=args.limit or 20)
+        for r in res["docs"]:
+            print(f"{r['doc_id']:34s} {r['level']:11s} {r['summary'][:80] if r['summary'] else ''}")
+        print(f"# {res['count']} docs mention {args.term}", file=sys.stderr)
     elif args.cmd == "semantic":
         sem = graph.Semantic(prefer=args.embedder)
         hits = sem.query(args.text, k=args.k, kind=args.kind, aggregate=not args.no_aggregate)

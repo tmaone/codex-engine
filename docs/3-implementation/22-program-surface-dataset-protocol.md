@@ -174,3 +174,21 @@ provenance, the field-record derivation DAG) and stages 0–6 that fill it; its 
 carries `cards/`); only the schema, the example and the builder are committed. Nothing in protocol
 22's layout changes: `programs/<name>/` stays the single per-program doc bundle; the cards are a
 derived layer.
+
+## 13. Amendment — the documentation corpus (2-R45, protocol 27)
+
+The scope rule of §2 ("OS-default programs") is **widened for documentation**: every manual page
+and documentation file present on a family is a subject in its own right, whether or not a program
+card owns it. Sections **2, 3, 3p, 4, 7, 8** — system calls, library functions, file formats, device
+and admin pages — are in the dataset surface even with no card, classified by level (`program` /
+`system` / `development`, protocol 27 §2). The card stays the unit for *commands*; the doc page is
+the unit for *documented behaviour* (`launchd.plist(5)`, `systemd.unit(5)`, `ssh_config(5)`,
+`sysctl(2)`, …).
+
+- Doc packages installed to complete a family image (protocol 22 §11 "Doc packages", protocol 27 §3)
+  are recorded in `_snapshot.json` as `added_for_docs` (packages, files per section, as-shipped and
+  completed counts); the as-shipped numbers stay in `docs_as_shipped` so both pictures survive.
+- The doc corpus is stored beside the cards: `data/docs/<family>/<section>/<name>.json` + manifest
+  (git-ignored like `data/programs` and `data/cards`), per protocol 27 §4.
+- Translation locales are counted, not stored (§11 Locale unchanged).
+- §6 layout note: `osm`/`man` stays `os/man/`; the parsed corpus is `data/docs/`.
