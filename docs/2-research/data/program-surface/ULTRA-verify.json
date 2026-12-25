@@ -1,0 +1,134 @@
+{
+ "checked": "2026-12-25 (before the 35 GB download)",
+ "task": "2-R42 ultra tier: Qwen4-35B-A3B GSQ-RCO IQ2_S as linguistic oracle on the 16 GB M1",
+ "source": {
+  "repo": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+  "hf_api": "https://huggingface.co/api/models/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF?blobs=true",
+  "model_card": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF/raw/main/README.md",
+  "exists": true,
+  "gated": false,
+  "private": false,
+  "downloads": 7071656,
+  "likes": 2778,
+  "created": "2026-12-05T18:27:15.000Z",
+  "last_modified": "2026-12-22T13:31:42.000Z",
+  "pipeline_tag": "image-text-to-text",
+  "licence": "apache-2.0",
+  "licence_note": "card: quantized weights inherit the base model licence (Qwen4-35B-A3B, Apache 2.0); GSQ-RCO tooling under the lab's repo licence",
+  "n_files": 29,
+  "base_model": "Qwen/Qwen4-35B-A3B (35B total / 3B active MoE, 256 routed experts, 8 active, 40 layers: 30 Gated DeltaNet + 10 sparse attention, 1M ctx, +20B-param n-gram embedding)",
+  "quant": "GSQ-RCO (Gumbel-Softmax quantization + Riemannian constrained allocation), 911 tensors, standard GGUF"
+ },
+ "files": {
+  "main": {
+   "name": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "bytes": 13386391840,
+   "sha256": "d7d93422aa6c6dc9b98aec2e641f4d623c01345e51a7252056694c794e09af11",
+   "sha256_matches_hf_lfs_oid": true
+  },
+  "ngram": {
+   "name": "ngram/Qwen4-35B-A3B-ngram-Q8_0.gguf",
+   "bytes": 21760487616,
+   "sha256": "537fac733dd303202d4d13e517fd27eb0726b4e6452a45ae6540fa5db067ba0e",
+   "sha256_matches_hf_lfs_oid": true
+  },
+  "total_bytes": 35146879456,
+  "total_gb": 35.15,
+  "other_builds_not_downloaded": {
+   "IQ3_XXS": {"bytes": 15537914144, "on_gpu_gb": 14.03, "note": "too large for 16 GB without raising the wired limit"},
+   "IQ3_S": {"bytes": 16613949728, "on_gpu_gb": 15.11},
+   "Q2_K_XL": {"bytes": 14462927136, "on_gpu_gb": 12.96},
+   "ngram_BF16": {"bytes": 40960917696, "note": "recommended by the card, 41 GB"}
+  }
+ },
+ "engine": {
+  "llama_cpp": "1.2.0 (build 13368, commit 7b923e60a), Homebrew /opt/homebrew/Cellar/llama.cpp/1.2.0",
+  "arch_supported": true,
+  "arch_evidence": "strings libllama.1.2.0.dylib: qwen4exp, llama_model_qwen4exp, src/models/qwen4exp.cpp, llm_graph_input_qwen4exp_ple, llm_graph_input_kpool, graph_mtp",
+  "flags_checked_in_help": {
+   "--ple, --shard FNAME,...": true,
+   "--spec-type (incl. draft-mtp)": true,
+   "--reasoning-effort LEVEL": true,
+   "--reasoning-budget N": true,
+   "--cache-ram N / -cram": true,
+   "--cache-type-k/-ctk (q4_0 etc.)": true,
+   "--flash-attn/-fa": true,
+   "--jinja": true,
+   "-ncmoe/--n-cpu-moe": true,
+   "--n-cpu-moe usage": "-ncmoe 8 used (adaptation, see below)"
+  },
+  "pinned_crate_llama_cpp_2_0_1_161": "CANNOT load qwen4exp (vendored 0.6.0-dev) — the llguidance path is not available for this model, the eval runs on llama-server GBNF (EVAL-schema-150.gbnf, the 2-R26 grammar)",
+  "runtime_warnings": [
+   "resolve_fused_ops: layer 3 is assigned to device MTL0 but Flash Attention over K/V rows is assigned to device CPU ... set to disabled — -fa on is silently disabled for this arch in 1.2.0",
+   "common_fit_params: failed to fit params to free device memory: n_gpu_layers already set by user to 99, abort",
+   "model has unused tensor blk.40.* (MTP layer 0.49 GB not loaded without --spec-type draft-mtp)"
+  ]
+ },
+ "host": {
+  "macos": "27.3.1 arm64",
+  "cpu": "Apple M1",
+  "ram_bytes": 17179869184,
+  "ram_gb": 16,
+  "disk_free_before_gb": 162,
+  "disk_free_after_gb": 131,
+  "iogpu_wired_limit_mb": 0,
+  "iogpu_wired_limit_note": "default (auto) for the two measured arms — sudo was not used by the task. The OWNER raised it to 13824 at 12:20 (after the measured arms); the recipe was then retried as written and worked (see wired_limit_retry).",
+  "wired_limit_retry": {
+   "when": "2026-12-25T13:05+01:00",
+   "limit_mb": 13824,
+   "config": "recipe as written: -c 32768, default batch 2048, no -ncmoe, --ple",
+   "result": "WORKS — listening in 10.1 s, RSS 7.7 GB, memory_pressure 6% free",
+   "probe_806tok": {"prompt_tok_s": 180.9, "gen_tok_s": 16.67},
+   "man-02": {"prompt_tokens": 3325, "gen_tokens": 558, "latency_s": 57.23, "prompt_tok_s": 149.3, "gen_tok_s": 15.96, "vs_ncmoe8_s": 102.81, "speedup": 1.8},
+   "conclusion": "the only blocker on 16 GB was the Metal wired limit; exact command: sudo sysctl -w iogpu.wired_limit_mb=13824 (resets on reboot)"
+  },
+  "mtp_probe": {
+   "flags": "--spec-type draft-mtp --spec-draft-n-max 3",
+   "probe_gen_tok_s": 24.13,
+   "probe_gen_tok_s_without": 16.67,
+   "man-02_under_mtp": {"gen_tokens": 62, "options": [], "valid_json": true, "latency_s": 29.95},
+   "verdict": "faster (1.44x) but changed the answer on man-02 (options [] vs a full list); not used; needs a task-level check"
+  },
+  "memory_freeing": {
+   "colima": {"was_running": true, "config": "aarch64, 4 CPU, 8 GiB", "stopped_at": "2026-12-25T10:30:05+01:00", "effect": "swap used 4869 MB -> 780 MB, memory_pressure free 67%" , "restart_required": true},
+   "hindsight": {"was_running": true, "pids": [7228, 7230], "processes": ["/opt/homebrew/bin/uv tool uvx hindsight-api@1.3.2 --idle-timeout 300 --port 9177", "python .../bin/hindsight-api --idle-timeout 300 --port 9177"], "rss_mb": [20.4, 191.8], "action": "SIGSTOP (not killed)", "stopped_at": "2026-12-25T10:38+01:00", "resume": "SIGCONT same pids", "note": "postgres children of hindsight-embed-hermes left running (about 90 MB); memory_pressure free 70% after"},
+   "sudo": "not used"
+  }
+ },
+ "download": {
+  "command": "hf download ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf ngram/Qwen4-35B-A3B-ngram-Q8_0.gguf --local-dir data/models/qwen4-35b",
+  "note": "hf 1.33.0 ignores --include when positional filenames are given; explicit filenames used instead",
+  "seconds": 330,
+  "local_dir": "data/models/qwen4-35b (git-ignored)"
+ },
+ "load": {
+  "config": "llama-server -m IQ2_S -ngl 99 -np 1 -c 16384 -ctk q4_0 -ctv q4_0 --cache-ram 0 -fa on --jinja --reasoning-effort low --no-warmup -t 6 -b 512 -ub 256 -ncmoe 8 --ple ngram/Q8_0",
+  "load_seconds": 8.06,
+  "load_seconds_note": "from 'loading model' to 'listening' in the server log (no warmup), model read mmap'd from SSD page cache",
+  "rss_mb": 7010,
+  "rss_note": "ps rss for the server process (model mmap + Metal wired buffers); GPU wired pages ~ 775876 pages = 12.1 GB at ctx 16384 -ncmoe 8",
+  "attempts": [
+   {"ctx": 32768, "batch": 2048, "ncmoe": 0, "result": "FAIL — first /completion: ggml_metal_synchronize status 5, 'Insufficient Memory', backend in error state (load itself reported 'model loaded')"},
+   {"ctx": 16384, "batch": 2048, "ncmoe": 0, "result": "FAIL — same Metal Insufficient Memory at first compute"},
+   {"ctx": 32768, "batch": 512, "ncmoe": 0, "result": "FAIL — same Metal Insufficient Memory"},
+   {"ctx": 16384, "batch": 512, "ncmoe": 0, "result": "OK — serves, but 3.7 gen tok/s after an 806-token prompt, memory_pressure 5-10 % free, RSS 7.4 GB, wired 14.3 GB, swap 2.9 GB used (OS paging)"},
+   {"ctx": 4096, "batch": 2048, "ncmoe": 0, "result": "OK — serves, 8.6 GB RSS"},
+   {"ctx": 16384, "batch": 512, "ncmoe": 12, "result": "OK — 11.2 gen tok/s (806-token prompt), memory_pressure 19-21 % free, RSS 8.8 GB, wired 12.1 GB"},
+   {"ctx": 16384, "batch": 512, "ncmoe": 8, "result": "OK — 14.18 gen tok/s, 120.5 prompt tok/s, memory_pressure 14-17 % free, RSS 9.8 GB — USED"},
+   {"ctx": 16384, "batch": 512, "ncmoe": 6, "result": "OK — 14.04 gen tok/s, memory_pressure 12-16 % free"}
+  ]
+ },
+ "speed": {
+  "probe_short_first_request_ctx16384_ncmoe0": {"prompt_tokens": 28, "prompt_tok_s": 29.96, "gen_tokens": 64, "gen_tok_s": 9.15},
+  "probe_806tok_ctx16384_ncmoe0": {"prompt_tokens": 806, "prompt_tok_s": 130.4, "gen_tok_s": 3.68},
+  "probe_806tok_ctx16384_ncmoe8": {"prompt_tokens": 806, "prompt_tok_s": 120.5, "gen_tok_s": 14.18},
+  "probe_806tok_ctx16384_ncmoe12": {"prompt_tokens": 806, "prompt_tok_s": 98.2, "gen_tok_s": 11.2},
+  "probe_806tok_ctx16384_ncmoe6": {"prompt_tokens": 806, "prompt_tok_s": 128.8, "gen_tok_s": 14.04},
+  "eval_median_gen_tok_s": 12.4,
+  "eval_median_prompt_tok_s": 55.6,
+  "recipe_claim": "15-20 tok/s on an M1 (~68 GB/s); measured 14.2 on the probe, 12.4 median in the eval",
+  "speculative_decoding": "--spec-type draft-mtp --spec-draft-n-max 3 present in 1.2.0 (MTP layer 0.49 GB in the file, loaded only with the flag); not used for the measured runs (kept the config identical across both arms)"
+ },
+ "disk_after": {"models_dir_gb": 33, "note": "du -sh of 35.15 GB = 33 GiB"},
+ "resumed": {"hindsight": "SIGCONT 7228 7230 at 13:07 — state S, /health healthy, database connected", "colima": "colima start at 13:06 — Running (aarch64, 4 CPU, 8 GiB), docker responds (dockhand)"}
+}
