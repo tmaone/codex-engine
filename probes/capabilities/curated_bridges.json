@@ -1,0 +1,402 @@
+{
+ "version": "0.1",
+ "round": "2-R51",
+ "protocol": "31 §5(c) — curated bridges, evidence tier T5",
+ "how_to_read": {
+  "id": "capability:<kebab>; the function, not the name (protocol 31 §1–2)",
+  "canonical": "the name the as-shipped test looks for; '*' = any member counts as shipped (per-family native tools with no portable name)",
+  "members": "program names that implement the capability, each with equivalence full|partial and a note on the delta; a capability is partial if any member is partial",
+  "fill_hints": "package names that ship an implementation but are not named like the command (used only by the installability probe, nothing is installed)",
+  "evidence": "measured facts the bridge rests on: family coverage of each member (caps in data/cards + data/cards-dev) and implementation classes (data/graph/cards-full.db in_class)"
+ },
+ "capabilities": [
+  {"id": "capability:regex-search-text", "name": "search text with a regular expression", "canonical": "grep",
+   "note": "POSIX BRE/ERE with GNU and BSD option deltas (-P/-o/-r are GNU; BSD grep has -P only in newer releases); the cards hold the option delta.",
+   "members": [
+    {"name": "grep", "equivalence": "full", "note": "the implementation on 8/8 families; classes gnu, bsd, busybox, uutils, unknown"},
+    {"name": "egrep", "equivalence": "full", "note": "deprecated spelling of grep -E; shipped as its own binary on all 8 families"},
+    {"name": "fgrep", "equivalence": "full", "note": "deprecated spelling of grep -F; shipped as its own binary on all 8 families"}]},
+
+  {"id": "capability:line-field-process", "name": "process lines by fields with an awk program", "canonical": "awk",
+   "note": "gawk-only extensions (gawk -i inplace, --csv, arrays of arrays) are partial; the card of the present awk holds its option set. This is the protocol 31 §1 example: awk on macOS/BSD, gawk or mawk on Linux.",
+   "members": [
+    {"name": "awk", "equivalence": "full", "note": "8/8 families; classes gawk (arch, fedora, opensuse, gentoo, nixos, ubuntu, debian), mawk (debian, ubuntu), bsd (macos, nixos?), busybox (alpine)"},
+    {"name": "gawk", "equivalence": "full", "note": "GNU awk; on arch/fedora/opensuse/gentoo/nixos the awk namesake resolves to it"},
+    {"name": "mawk", "equivalence": "full", "note": "Debian/Ubuntu default awk; POSIX-only"},
+    {"name": "nawk", "equivalence": "full", "note": "the one-true-awk (BSD awk) under its explicit name; ubuntu/debian dev"}]},
+
+  {"id": "capability:stream-edit-text", "name": "edit a text stream with a sed script", "canonical": "sed",
+   "note": "BSD sed -i takes a suffix argument, GNU sed -i does not: the one known call-site delta (cards record it).",
+   "members": [
+    {"name": "sed", "equivalence": "full", "note": "8/8 families; classes gnu, bsd, busybox, unknown"},
+    {"name": "gsed", "equivalence": "full", "note": "GNU sed under its g-name (gentoo dev, brew)"}]},
+
+  {"id": "capability:find-files", "name": "walk a directory tree selecting files by predicate", "canonical": "find",
+   "note": "GNU -printf/-regex/-regextype/-newermt have no BSD counterpart; BSD -E and -s differ; the traversal/predicate/action core is the same function.",
+   "members": [
+    {"name": "find", "equivalence": "full", "note": "8/8 families; classes gnu, bsd, busybox"},
+    {"name": "gfind", "equivalence": "full", "note": "GNU find on a BSD userland (gentoo dev)"}]},
+
+  {"id": "capability:sort-lines", "name": "sort lines of text", "canonical": "sort", "members": [
+    {"name": "sort", "equivalence": "full", "note": "8/8 families; classes gnu, bsd, busybox, uutils; -V/--parallel GNU-only"}]},
+
+  {"id": "capability:shuffle-lines", "name": "randomise line order", "canonical": "shuf", "members": [
+    {"name": "shuf", "equivalence": "full", "note": "7/8 families (absent on macOS baseline); GNU coreutils or uutils"}],
+   "fill_hints": {"*": ["coreutils"]}},
+
+  {"id": "capability:archive-tar", "name": "create and extract a tar archive", "canonical": "tar", "members": [
+    {"name": "tar", "equivalence": "full", "note": "8/8 families; GNU tar on Linux, bsdtar (libarchive) on macOS; classes gnu, bsd, busybox, unknown"},
+    {"name": "gtar", "equivalence": "full", "note": "GNU tar under its g-name"},
+    {"name": "bsdtar", "equivalence": "partial", "note": "libarchive: also reads zip/cpio/7z; lacks GNU --listed-incremental and --one-file-system semantics differ"}]},
+
+  {"id": "capability:copy-files", "name": "copy files and directory trees", "canonical": "cp", "members": [
+    {"name": "cp", "equivalence": "full", "note": "8/8 families; classes gnu, bsd, busybox; GNU -a/-c (reflink) and BSD -c (clonefile) differ in semantics"}]},
+
+  {"id": "capability:move-rename", "name": "move or rename files", "canonical": "mv", "members": [
+    {"name": "mv", "equivalence": "full", "note": "8/8 families; classes gnu, bsd, busybox"}]},
+
+  {"id": "capability:link-files", "name": "create hard and symbolic links", "canonical": "ln", "members": [
+    {"name": "ln", "equivalence": "full", "note": "8/8 families; classes gnu, bsd, busybox; BSD -h/-n vs GNU -n/-T delta"}]},
+
+  {"id": "capability:remove-files", "name": "remove files", "canonical": "rm", "members": [
+    {"name": "rm", "equivalence": "full", "note": "8/8 families; classes gnu, bsd, busybox, uutils"}]},
+
+  {"id": "capability:list-directory", "name": "list a directory", "canonical": "ls", "members": [
+    {"name": "ls", "equivalence": "full", "note": "8/8 families; classes gnu, bsd, busybox, uutils; --time-style/-T GNU-only, -D BSD-only"},
+    {"name": "dir", "equivalence": "full", "note": "ls -C -b variant (7/8)"},
+    {"name": "vdir", "equivalence": "full", "note": "ls -l -b variant (7/8)"}]},
+
+  {"id": "capability:change-mode", "name": "change file permission bits", "canonical": "chmod", "members": [
+    {"name": "chmod", "equivalence": "full", "note": "8/8 families; classes gnu, bsd, busybox; +a/-a operand syntax is GNU"}]},
+
+  {"id": "capability:change-owner", "name": "change file owner", "canonical": "chown", "members": [
+    {"name": "chown", "equivalence": "full", "note": "8/8 families; classes gnu, bsd, busybox"}]},
+
+  {"id": "capability:change-group", "name": "change file group", "canonical": "chgrp", "members": [
+    {"name": "chgrp", "equivalence": "full", "note": "8/8 families; classes gnu, bsd, busybox"}]},
+
+  {"id": "capability:hash-sha256", "name": "compute a SHA-256 digest of a file", "canonical": "sha256sum", "members": [
+    {"name": "sha256sum", "equivalence": "full", "note": "8/8 families (macOS has it too, via coreutils/shasum era); classes gnu, bsd, busybox, uutils"},
+    {"name": "shasum", "equivalence": "partial", "note": "Perl wrapper: needs -a 256, output '<hash>  <file>' identical; default is SHA-1"},
+    {"name": "sha256", "equivalence": "partial", "note": "macOS-only binary (shell function/wrapper); prints the same 64 hex digits with a different label"}]},
+
+  {"id": "capability:hash-md5", "name": "compute an MD5 digest of a file", "canonical": "md5sum", "members": [
+    {"name": "md5sum", "equivalence": "full", "note": "8/8 families; classes gnu, bsd, busybox, uutils"},
+    {"name": "md5", "equivalence": "partial", "note": "macOS md5: prints 'MD5 (file) = hash'; -q gives the bare digest, -r gives the md5sum format"}]},
+
+  {"id": "capability:encode-base64", "name": "base64-encode or decode data", "canonical": "base64", "members": [
+    {"name": "base64", "equivalence": "full", "note": "8/8 families; classes gnu, bsd, busybox; -d vs -D for decode (GNU -d, BSD -D)"}]},
+
+  {"id": "capability:date-time", "name": "print or set the system date and time", "canonical": "date", "members": [
+    {"name": "date", "equivalence": "full", "note": "8/8 families; classes gnu, bsd, busybox, uutils; BSD -v vs GNU -d/--date for parsing — the biggest option delta of the set"}]},
+
+  {"id": "capability:diff-text", "name": "compare two files or trees", "canonical": "diff", "members": [
+    {"name": "diff", "equivalence": "full", "note": "8/8 families; GNU diffutils on Linux, BSD diff on macOS; -r/-u on both, --color GNU-only"}]},
+
+  {"id": "capability:apply-patch", "name": "apply a unified diff to a tree", "canonical": "patch", "members": [
+    {"name": "patch", "equivalence": "full", "note": "GNU patch on all families that ship it; 6-7/8 as shipped"}]},
+
+  {"id": "capability:build-make", "name": "run a Makefile target", "canonical": "make", "members": [
+    {"name": "make", "equivalence": "full", "note": "7/8 as shipped (macOS dev frame only); GNU make 3.81 (macOS) vs 4.x (Linux) — older, same function"},
+    {"name": "gmake", "equivalence": "full", "note": "GNU make under its g-name on a BSD userland"}]},
+
+  {"id": "capability:compile-c", "name": "compile and link C source", "canonical": "cc", "members": [
+    {"name": "cc", "equivalence": "full", "note": "the driver: gcc on Linux, clang (Xcode) on macOS; 8/8 in the dev frame"},
+    {"name": "gcc", "equivalence": "full", "note": "GNU compiler; 8/8 in the dev frame"},
+    {"name": "clang", "equivalence": "full", "note": "Xcode LLVM on macOS — older and customized, still the compile capability (protocol 31 §1)"}]},
+
+  {"id": "capability:compress-xz", "name": "compress/decompress xz (LZMA2)", "canonical": "xz", "members": [
+    {"name": "xz", "equivalence": "full", "note": "8/8 families"},
+    {"name": "unxz", "equivalence": "full", "note": "xz -d wrapper"},
+    {"name": "xzcat", "equivalence": "full", "note": "xz -dc wrapper"}]},
+
+  {"id": "capability:compress-gzip", "name": "compress/decompress gzip", "canonical": "gzip", "members": [
+    {"name": "gzip", "equivalence": "full", "note": "8/8 families"},
+    {"name": "gunzip", "equivalence": "full", "note": "gzip -d wrapper"},
+    {"name": "zcat", "equivalence": "full", "note": "gzip -dc wrapper"}]},
+
+  {"id": "capability:compress-bzip2", "name": "compress/decompress bzip2", "canonical": "bzip2", "members": [
+    {"name": "bzip2", "equivalence": "full", "note": "8/8 families"},
+    {"name": "bunzip2", "equivalence": "full", "note": "bzip2 -d wrapper"},
+    {"name": "bzcat", "equivalence": "full", "note": "bzip2 -dc wrapper"}]},
+
+  {"id": "capability:compress-zstd", "name": "compress/decompress zstd", "canonical": "zstd", "members": [
+    {"name": "zstd", "equivalence": "full", "note": "7/8 as shipped (missing on alpine baseline); classes unknown"},
+    {"name": "unzstd", "equivalence": "full", "note": "zstd -d wrapper"},
+    {"name": "zstdcat", "equivalence": "full", "note": "zstd -dc wrapper"}]},
+
+  {"id": "capability:convert-charset", "name": "convert text between character sets", "canonical": "iconv", "members": [
+    {"name": "iconv", "equivalence": "full", "note": "8/8 families; glibc iconv vs libiconv (macOS); -f/-t identical"}],
+   "fill_hints": {"*": ["glibc"], "ubuntu": ["libc-bin"], "debian": ["libc-bin"]}},
+
+  {"id": "capability:host-name", "name": "show or set the host name", "canonical": "hostname", "members": [
+    {"name": "hostname", "equivalence": "full", "note": "8/8 families; classes bsd, busybox, unknown"}],
+   "fill_hints": {"*": ["hostname", "inetutils"]}},
+
+  {"id": "capability:list-processes", "name": "list running processes", "canonical": "ps", "members": [
+    {"name": "ps", "equivalence": "full", "note": "8/8 families; BSD ps (macOS) vs procps ps (Linux) vs busybox ps; `ps aux` and `ps -ef` are the portable forms; BSD has no --sort"}],
+   "fill_hints": {"*": ["procps-ng", "procps"]}},
+
+  {"id": "capability:signal-process", "name": "send a signal to a process", "canonical": "kill", "members": [
+    {"name": "kill", "equivalence": "full", "note": "8/8 families; also a shell builtin; classes bsd, gnu, busybox"}]},
+
+  {"id": "capability:disk-free-space", "name": "report free disk space per filesystem", "canonical": "df", "members": [
+    {"name": "df", "equivalence": "full", "note": "8/8 families; classes gnu, bsd, busybox, uutils"}]},
+
+  {"id": "capability:disk-usage", "name": "report disk usage of a tree", "canonical": "du", "members": [
+    {"name": "du", "equivalence": "full", "note": "8/8 families; classes gnu, bsd, busybox; -d/--max-depth GNU-only, -d BSD is depth too since macOS 10.15"}]},
+
+  {"id": "capability:memory-usage", "name": "report memory usage", "canonical": "free", "members": [
+    {"name": "free", "equivalence": "full", "note": "procps free; 7/9 families (no macOS, no fedora card)"},
+    {"name": "vm_stat", "equivalence": "partial", "note": "macOS: page counts only, no available-bytes or swap columns, no -h/-b/-m; no Linux counterpart"}],
+   "fill_hints": {"*": ["procps-ng", "procps"]}},
+
+  {"id": "capability:net-interface-config", "name": "inspect and configure network interfaces", "canonical": "ifconfig", "members": [
+    {"name": "ifconfig", "equivalence": "partial", "note": "BSD ifconfig (macOS, full featured) vs net-tools ifconfig (Linux, deprecated subset)"},
+    {"name": "ip", "equivalence": "partial", "note": "iproute2 superset on Linux (ip link/addr/route); different syntax; no macOS version"}],
+   "fill_hints": {"*": ["iproute2", "net-tools"]}},
+
+  {"id": "capability:net-socket-list", "name": "list open network sockets", "canonical": "netstat", "members": [
+    {"name": "netstat", "equivalence": "partial", "note": "macOS netstat (full) vs net-tools netstat (Linux, deprecated)"},
+    {"name": "ss", "equivalence": "partial", "note": "iproute2 socket statistics: superset on Linux, different flags (-tulpn vs -tuln)"}],
+   "fill_hints": {"*": ["iproute2", "net-tools"]}},
+
+  {"id": "capability:net-icmp-ping", "name": "send ICMP echo requests", "canonical": "ping", "members": [
+    {"name": "ping", "equivalence": "full", "note": "7/8 as shipped; iputils ping (Linux) vs BSD ping (macOS); -c same, -W gap differs"}],
+   "fill_hints": {"*": ["iputils"], "ubuntu": ["iputils-ping"], "debian": ["iputils-ping"]}},
+
+  {"id": "capability:http-fetch", "name": "fetch a URL over HTTP(S)", "canonical": "curl", "members": [
+    {"name": "curl", "equivalence": "full", "note": "libcurl CLI: HTTP/FTP/SFTP and more; 7/8 as shipped"},
+    {"name": "wget", "equivalence": "partial", "note": "retrieval and mirroring only, no upload/custom methods; GNU wget vs busybox wget (partial)"}]},
+
+  {"id": "capability:remote-shell", "name": "open an SSH session to a remote host", "canonical": "ssh", "members": [
+    {"name": "ssh", "equivalence": "full", "note": "OpenSSH on all families that ship it (5/8 as shipped + dev)"}],
+   "fill_hints": {"*": ["openssh", "openssh-client"], "ubuntu": ["openssh-client"], "debian": ["openssh-client"]}},
+
+  {"id": "capability:archive-unzip", "name": "extract or list a zip archive", "canonical": "unzip", "members": [
+    {"name": "unzip", "equivalence": "full", "note": "Info-ZIP unzip; 7/8 as shipped; busybox unzip is a partial subset"}]},
+
+  {"id": "capability:text-translate", "name": "translate or delete characters", "canonical": "tr", "members": [
+    {"name": "tr", "equivalence": "full", "note": "8/8 families; classes gnu, bsd, busybox, uutils"}]},
+
+  {"id": "capability:cut-fields", "name": "select fields or columns of each line", "canonical": "cut", "members": [
+    {"name": "cut", "equivalence": "full", "note": "8/8 families; classes gnu, bsd, busybox, uutils"}]},
+
+  {"id": "capability:count-lines", "name": "count lines, words and bytes", "canonical": "wc", "members": [
+    {"name": "wc", "equivalence": "full", "note": "8/8 families; classes gnu, bsd, busybox, uutils"}]},
+
+  {"id": "capability:head-lines", "name": "take the first lines of input", "canonical": "head", "members": [
+    {"name": "head", "equivalence": "full", "note": "8/8 families; classes gnu, bsd, busybox, uutils; BSD head lacks -c negatives/-z"}]},
+
+  {"id": "capability:tail-lines", "name": "take the last lines of input", "canonical": "tail", "members": [
+    {"name": "tail", "equivalence": "full", "note": "8/8 families; classes gnu, bsd, busybox, uutils; -f/-F semantics differ"}]},
+
+  {"id": "capability:tee-output", "name": "write output to a file while passing it on", "canonical": "tee", "members": [
+    {"name": "tee", "equivalence": "full", "note": "8/8 families; classes gnu, bsd, busybox, uutils"}]},
+
+  {"id": "capability:run-args", "name": "build and run command lines from stdin", "canonical": "xargs", "members": [
+    {"name": "xargs", "equivalence": "full", "note": "8/8 families; classes gnu, bsd, busybox, uutils; -P (parallel) GNU-only"}]},
+
+  {"id": "capability:make-temp", "name": "create a temporary file or directory safely", "canonical": "mktemp", "members": [
+    {"name": "mktemp", "equivalence": "full", "note": "8/8 families; classes gnu, bsd, busybox, uutils"}]},
+
+  {"id": "capability:locate-command", "name": "find where a command is installed", "canonical": "which", "members": [
+    {"name": "which", "equivalence": "full", "note": "7/8 as shipped; Debian's which is debianutils, others GNU which; no gentoo card"},
+    {"name": "command", "equivalence": "full", "note": "shell builtin: `command -v` prints the path; the portable form"}]},
+
+  {"id": "capability:current-user", "name": "identify the current user", "canonical": "whoami", "members": [
+    {"name": "whoami", "equivalence": "full", "note": "8/8 families; classes gnu, bsd, busybox, uutils"},
+    {"name": "id", "equivalence": "full", "note": "uid/gid/groups; the superset on all 8 families"}]},
+
+  {"id": "capability:system-info", "name": "report kernel and machine identity", "canonical": "uname", "members": [
+    {"name": "uname", "equivalence": "full", "note": "8/8 families; classes gnu, bsd, busybox, uutils"}]},
+
+  {"id": "capability:sleep-wait", "name": "delay execution for a time", "canonical": "sleep", "members": [
+    {"name": "sleep", "equivalence": "full", "note": "8/8 families; classes gnu, bsd, busybox, uutils; multiple operands GNU-only"}]},
+
+  {"id": "capability:time-command", "name": "measure the execution time of a command", "canonical": "time", "members": [
+    {"name": "time", "equivalence": "partial", "note": "bash/zsh keyword (no -v/-f, no custom format) vs /usr/bin/time: GNU time on Linux (-v), BSD time on macOS (-l); 5/8 as shipped"}]},
+
+  {"id": "capability:env-vars", "name": "run a command with a modified environment", "canonical": "env", "members": [
+    {"name": "env", "equivalence": "full", "note": "8/8 families; classes gnu, bsd, busybox, uutils"},
+    {"name": "printenv", "equivalence": "full", "note": "prints the environment only (no command execution); 7/8"}]},
+
+  {"id": "capability:resolve-path", "name": "canonicalise a path", "canonical": "realpath", "members": [
+    {"name": "realpath", "equivalence": "full", "note": "8/8 families; GNU realpath vs BSD (macOS 13+) — --relative-to GNU-only"},
+    {"name": "readlink", "equivalence": "partial", "note": "needs -f (GNU/BSD) or -e to canonicalise; prints the link target without it"}]},
+
+  {"id": "capability:make-directory", "name": "create directories", "canonical": "mkdir", "members": [
+    {"name": "mkdir", "equivalence": "full", "note": "8/8 families; classes gnu, bsd, busybox, uutils"}]},
+
+  {"id": "capability:remove-directory", "name": "remove empty directories", "canonical": "rmdir", "members": [
+    {"name": "rmdir", "equivalence": "full", "note": "8/8 families; classes gnu, bsd, busybox, uutils"}]},
+
+  {"id": "capability:touch-file", "name": "create a file or update its timestamps", "canonical": "touch", "members": [
+    {"name": "touch", "equivalence": "full", "note": "8/8 families; classes gnu, bsd, busybox, uutils"}]},
+
+  {"id": "capability:stat-file", "name": "report file metadata (size, inode, mode, times)", "canonical": "stat", "members": [
+    {"name": "stat", "equivalence": "full", "note": "8/8 families; BSD stat -f FORMAT vs GNU stat -c FORMAT: same data, different format syntax"}]},
+
+  {"id": "capability:identify-file-type", "name": "identify a file type by content", "canonical": "file", "members": [
+    {"name": "file", "equivalence": "full", "note": "6/8 as shipped; libmagic's file on all that ship it"}]},
+
+  {"id": "capability:pager", "name": "page long text output", "canonical": "less", "members": [
+    {"name": "less", "equivalence": "full", "note": "6/8 as shipped (macOS/gentoo/nixos dev; Debian cards record less 1 option?)"},
+    {"name": "more", "equivalence": "partial", "note": "forward-only pager; busybox more is a minimal subset (no -R/--raw, no -N)"}]},
+
+  {"id": "capability:man-page-view", "name": "read a manual page", "canonical": "man", "members": [
+    {"name": "man", "equivalence": "full", "note": "8/8 families; man-db on Linux, BSD man on macOS; -k (whatis) on both"}]},
+
+  {"id": "capability:clipboard-copy", "name": "put data on the system clipboard", "canonical": "pbcopy", "members": [
+    {"name": "pbcopy", "equivalence": "full", "note": "macOS: pipe to clipboard, no X11/Wayland needed"},
+    {"name": "xclip", "equivalence": "full", "note": "X11 selection: -selection clipboard -i; needs DISPLAY (no headless container)"},
+    {"name": "wl-copy", "equivalence": "full", "note": "Wayland counterpart, ships in wl-clipboard"}],
+   "fill_hints": {"*": ["xclip", "wl-clipboard"]}},
+
+  {"id": "capability:clipboard-paste", "name": "read data from the system clipboard", "canonical": "pbpaste", "members": [
+    {"name": "pbpaste", "equivalence": "full", "note": "macOS: clipboard to stdout"},
+    {"name": "xclip", "equivalence": "full", "note": "xclip -o -selection clipboard"},
+    {"name": "wl-paste", "equivalence": "full", "note": "wl-clipboard"}],
+   "fill_hints": {"*": ["xclip", "wl-clipboard"]}},
+
+  {"id": "capability:open-file-url", "name": "open a file or URL with the desktop default handler", "canonical": "open", "members": [
+    {"name": "open", "equivalence": "full", "note": "macOS LaunchServices. On Linux a binary named open is openvt (console), so care is needed in the resolver"},
+    {"name": "xdg-open", "equivalence": "full", "note": "freedesktop match; ships in xdg-utils"}],
+   "fill_hints": {"*": ["xdg-utils"]}},
+
+  {"id": "capability:inspect-object-file", "name": "inspect an executable object file (headers, load commands, disassembly)", "canonical": "readelf", "members": [
+    {"name": "otool", "equivalence": "partial", "note": "Mach-O only: -h headers, -l load commands, -L linked libraries, -t disassembly"},
+    {"name": "readelf", "equivalence": "partial", "note": "ELF only: -h headers, -d dynamic, -s symbols; binutils 2.x/2.4x"},
+    {"name": "objdump", "equivalence": "partial", "note": "ELF/PE disassembler and headers (-d/-h/-T); no Mach-O"}],
+   "fill_hints": {"*": ["binutils"]}},
+
+  {"id": "capability:symbols-list", "name": "list symbols in an object file", "canonical": "nm", "members": [
+    {"name": "nm", "equivalence": "full", "note": "binutils nm on Linux, Xcode nm on macOS; -g/-u on both; 8/8 in the dev frame"}]},
+
+  {"id": "capability:strings-extract", "name": "extract printable strings from a binary", "canonical": "strings", "members": [
+    {"name": "strings", "equivalence": "full", "note": "binutils/llvm strings on Linux, Xcode strings on macOS; 8/8 in the dev frame"}]},
+
+  {"id": "capability:strip-symbols", "name": "remove symbols from an object file", "canonical": "strip", "members": [
+    {"name": "strip", "equivalence": "full", "note": "binutils strip (Linux) vs Xcode strip (macOS); 8/8 in the dev frame"}]},
+
+  {"id": "capability:shared-lib-deps", "name": "list the shared libraries an executable needs", "canonical": "ldd", "members": [
+    {"name": "ldd", "equivalence": "full", "note": "glibc ldd on Linux, BSD/macOS ldd shim; absent on musl (alpine)"},
+    {"name": "otool", "equivalence": "partial", "note": "otool -L lists linked dylibs; macOS only"}],
+   "fill_hints": {"*": ["glibc", "libc6-compat"], "ubuntu": ["libc-bin"], "debian": ["libc-bin"]}},
+
+  {"id": "capability:code-sign", "name": "sign and verify code or files", "canonical": "codesign", "members": [
+    {"name": "codesign", "equivalence": "partial", "note": "macOS only: Mach-O code signatures that Gatekeeper/AMFI enforce"},
+    {"name": "gpg", "equivalence": "partial", "note": "OpenPGP detached signatures: signs and verifies files but is not a platform execution gate"}]},
+
+  {"id": "capability:plist-edit", "name": "read and edit a property list / JSON key", "canonical": "plutil", "members": [
+    {"name": "plutil", "equivalence": "partial", "note": "plist XML/binary ↔ json, -replace/-insert on macOS 12+"},
+    {"name": "jq", "equivalence": "partial", "note": "JSON only: works on `plutil -convert json` output; no binary plist"}]},
+
+  {"id": "capability:service-control", "name": "start, stop and enable a system service", "canonical": "systemctl", "members": [
+    {"name": "systemctl", "equivalence": "full", "note": "systemd: 6/8 families as shipped (ubuntu, debian, fedora, arch, opensuse, nixos)"},
+    {"name": "launchctl", "equivalence": "partial", "note": "macOS launchd: load/unload/bootstrap/bootout; different unit model (plists, no dependencies)"},
+    {"name": "service", "equivalence": "partial", "note": "SysV /etc/init.d wrapper; only for sysvinit compatibility scripts"},
+    {"name": "rc-service", "equivalence": "partial", "note": "OpenRC (gentoo): rc-service X start; different dependency model"}],
+   "fill_hints": {"gentoo": ["systemd"], "ubuntu": ["systemd"], "debian": ["systemd"]}},
+
+  {"id": "capability:installed-package-query", "name": "query installed packages and file ownership", "canonical": "*", "members": [
+    {"name": "dpkg", "equivalence": "full", "note": "ubuntu/debian: dpkg -l, -S (which package owns a file), -L"},
+    {"name": "dpkg-query", "equivalence": "full", "note": "scriptable form (-W -f)"},
+    {"name": "rpm", "equivalence": "full", "note": "fedora, opensuse: rpm -qa, -qf, -ql"},
+    {"name": "pacman", "equivalence": "full", "note": "arch: pacman -Q, -Qo, -Ql"},
+    {"name": "qlist", "equivalence": "full", "note": "gentoo portage-utils: qlist -I / -e"},
+    {"name": "apk", "equivalence": "partial", "note": "alpine: apk info; no card (image ships no man page)"},
+    {"name": "nix", "equivalence": "full", "note": "nixos: nix-env -q, nix-store -q --references"},
+    {"name": "pkgutil", "equivalence": "partial", "note": "macOS installer receipts: --pkgs, --files; does not see Homebrew"},
+    {"name": "brew", "equivalence": "partial", "note": "macOS Homebrew: brew list --versions; no card (2-R50 §8)"}]},
+
+  {"id": "capability:block-device-list", "name": "list block devices and their partitions", "canonical": "lsblk", "members": [
+    {"name": "lsblk", "equivalence": "full", "note": "util-linux: tree of disks/partitions, -f for filesystems; 7/8 as shipped"},
+    {"name": "diskutil", "equivalence": "partial", "note": "macOS diskutil list/info: same information, different model and output"}],
+   "fill_hints": {"*": ["util-linux"]}},
+
+  {"id": "capability:system-update", "name": "install available system updates", "canonical": "*", "members": [
+    {"name": "softwareupdate", "equivalence": "full", "note": "macOS: -l list, -i -a install all"},
+    {"name": "apt", "equivalence": "full", "note": "ubuntu/debian: apt update && apt upgrade"},
+    {"name": "dnf", "equivalence": "partial", "note": "fedora: dnf5 5.4.6 (dnf is a symlink to dnf5)"},
+    {"name": "zypper", "equivalence": "full", "note": "opensuse: zypper refresh && zypper update"},
+    {"name": "pacman", "equivalence": "full", "note": "arch: pacman -Syu"},
+    {"name": "apk", "equivalence": "partial", "note": "alpine: apk update && apk upgrade; no card"},
+    {"name": "nix", "equivalence": "partial", "note": "nixos: nix-channel --update; no nixos-rebuild in the image"},
+    {"name": "emerge", "equivalence": "full", "note": "gentoo: emerge --sync && emerge -uDN @world"}]},
+
+  {"id": "capability:os-version", "name": "report the OS name and version", "canonical": "sw_vers", "members": [
+    {"name": "sw_vers", "equivalence": "full", "note": "macOS: -productName/-productVersion/-buildVersion"},
+    {"name": "lsb_release", "equivalence": "partial", "note": "LSB: -a/-d/-r; missing on fedora (and on alpine); /etc/os-release is the portable source"}],
+   "fill_hints": {"*": ["lsb-release"], "fedora": ["redhat-lsb-core"], "opensuse": ["lsb-release"]}},
+
+  {"id": "capability:kernel-parameter", "name": "read or set kernel parameters", "canonical": "sysctl", "members": [
+    {"name": "sysctl", "equivalence": "full", "note": "8/9 families; macOS: sysctl -a, -w; Linux: -a, -w, -p (no fedora card)"}],
+   "fill_hints": {"*": ["procps-ng", "procps"], "fedora": ["procps-ng"], "ubuntu": ["procps"], "debian": ["procps"]}},
+
+  {"id": "capability:settings-store-write", "name": "write a preference key in a system settings store", "canonical": "defaults", "members": [
+    {"name": "defaults", "equivalence": "partial", "note": "macOS NSUserDefaults plist domains: read/write/delete a key"},
+    {"name": "gsettings", "equivalence": "partial", "note": "dconf/GSettings schemas (Linux desktop): same intent, schema-bound, not arbitrary app plists"}],
+   "fill_hints": {"*": ["glib2", "glib", "glib2-tools"], "ubuntu": ["libglib2.0-bin"], "debian": ["libglib2.0-bin"]}},
+
+  {"id": "capability:extended-attrs", "name": "get or set extended file attributes", "canonical": "xattr", "members": [
+    {"name": "xattr", "equivalence": "partial", "note": "macOS: -l/-p/-w/-d, also handles quarantine/com.apple.* namespaces"},
+    {"name": "getfattr", "equivalence": "partial", "note": "attr package (Linux): user.* namespace only; -l/-m/-p"},
+    {"name": "setfattr", "equivalence": "partial", "note": "attr package: -n/-v/-x"}],
+   "fill_hints": {"*": ["attr"], "alpine": ["attr"]}},
+
+  {"id": "capability:text-to-speech", "name": "speak text aloud", "canonical": "say", "members": [
+    {"name": "say", "equivalence": "partial", "note": "macOS SpeechSynthesis: -v voice, -o aiff, -r rate; the platform's TTS"}],
+   "fill_hints": {"*": ["espeak-ng", "espeak", "festival", "flite"]}},
+
+  {"id": "capability:keychain-secret-store", "name": "store and retrieve a secret in the system secret store", "canonical": "security", "members": [
+    {"name": "security", "equivalence": "partial", "note": "macOS keychain: add-generic-password/find-generic-password; ACL-guarded"},
+    {"name": "secret-tool", "equivalence": "partial", "note": "libsecret (freedesktop D-Bus Secret Service): lookup/store; needs a session daemon"}],
+   "fill_hints": {"*": ["libsecret"], "ubuntu": ["libsecret-tools"], "debian": ["libsecret-tools"]}},
+
+  {"id": "capability:desktop-script-bridge", "name": "drive applications through a system scripting bridge", "canonical": "osascript", "members": [
+    {"name": "osascript", "equivalence": "partial", "note": "macOS Open Scripting Architecture: AppleScript/JXA into any scriptable app; Linux has no system-wide counterpart (per-app D-Bus/CLI only) — recorded as no_equivalent when absent"}],
+   "fill_hints": {"*": []}},
+
+  {"id": "capability:spotlight-content-search", "name": "search file contents through the system index", "canonical": "mdfind", "members": [
+    {"name": "mdfind", "equivalence": "partial", "note": "macOS Spotlight metadata query (kMDItem*); nearest Linux relative is locate (file names only) or recoll (own index)"}],
+   "fill_hints": {"*": ["recoll", "plocate", "mlocate"]}},
+
+  {"id": "capability:mandatory-access-control-label", "name": "label and enforce mandatory access control on files", "canonical": "chcon", "members": [
+    {"name": "chcon", "equivalence": "partial", "note": "SELinux file context (GNU coreutils build with SELinux; debian/ubuntu/fedora/opensuse dev cards)"},
+    {"name": "restorecon", "equivalence": "partial", "note": "policycoreutils: reset labels from policy"},
+    {"name": "getenforce", "equivalence": "partial", "note": "policycoreutils: enforce/permissive state"},
+    {"name": "setenforce", "equivalence": "partial", "note": "policycoreutils: switch enforcing mode"},
+    {"name": "aa-status", "equivalence": "partial", "note": "AppArmor equivalent (apparmor-utils); absent from every card frame"}],
+   "note": "Linux-only concept: SELinux/AppArmor labels. macOS has no label-enforcement tool (SIP and the sandbox are not per-file labels) — a macOS gap is no_equivalent.",
+   "fill_hints": {"ubuntu": ["coreutils", "policycoreutils"], "debian": ["coreutils", "policycoreutils"],
+                  "fedora": ["coreutils", "policycoreutils"], "arch": ["coreutils"],
+                  "opensuse": ["coreutils", "policycoreutils"], "nixos": ["coreutils", "policycoreutils"],
+                  "gentoo": ["coreutils", "policycoreutils"]}},
+
+  {"id": "capability:kernel-module-control", "name": "load, unload and list kernel modules", "canonical": "modprobe", "members": [
+    {"name": "modprobe", "equivalence": "full", "note": "kmod (Linux); 5/8 as shipped + dev"},
+    {"name": "insmod", "equivalence": "full", "note": "kmod: load one .ko"},
+    {"name": "lsmod", "equivalence": "full", "note": "kmod: list loaded modules"},
+    {"name": "rmmod", "equivalence": "full", "note": "kmod: unload"},
+    {"name": "depmod", "equivalence": "full", "note": "kmod: module dependency map"},
+    {"name": "kmutil", "equivalence": "partial", "note": "macOS 11+: kext collection/loading (replaced kextload); different model, signed kexts only"}],
+   "fill_hints": {"*": ["kmod"]}},
+
+  {"id": "capability:prevent-sleep", "name": "keep the machine awake while a task runs", "canonical": "caffeinate", "members": [
+    {"name": "caffeinate", "equivalence": "full", "note": "macOS: -d/-i/-m assertions, wraps a command"},
+    {"name": "systemd-inhibit", "equivalence": "partial", "note": "logind inhibitor lock (--what=sleep): wraps a command; needs systemd-logind"}],
+   "fill_hints": {"*": ["util-linux", "systemd"]}},
+
+  {"id": "capability:code-sign-assessment", "name": "assess whether code is signed and allowed to run", "canonical": "spctl", "members": [
+    {"name": "spctl", "equivalence": "partial", "note": "macOS Gatekeeper policy assessment (--assess -v) and notarization state; no Linux counterpart (gpg verifies signatures but nothing enforces a launch policy)"}],
+   "fill_hints": {"*": []}},
+
+  {"id": "capability:screen-capture", "name": "capture the screen to a file", "canonical": "screencapture", "members": [
+    {"name": "screencapture", "equivalence": "partial", "note": "macOS: -x silent, -R region, -l window, -t png/pdf; needs a WindowServer session"},
+    {"name": "grim", "equivalence": "partial", "note": "wlroots Wayland screenshot (Linux)"},
+    {"name": "scrot", "equivalence": "partial", "note": "X11 screenshot (Linux)"},
+    {"name": "import", "equivalence": "partial", "note": "ImageMagick X11 screen capture"}],
+   "fill_hints": {"*": ["grim", "scrot", "imagemagick"], "fedora": ["grim", "scrot"], "opensuse": ["grim", "scrot"]}}
+ ]
+}
