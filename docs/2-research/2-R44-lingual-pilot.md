@@ -20,7 +20,7 @@ The GNU `sed` miss was not a sed-specific bug: help2man writes option headers as
 After the class fix (`probes/graph/roff.py` + `helptext.parse_header`) and a full rebuild: **94,569 → 106,501
 options (+12.6 %)**, `sed` now carries `-n -e -f -i -E` in 8 of the 9 snapshots (gentoo's sed card, 9 options
 and 0 man options, is unchanged), `grep` 84 forms (47 man blocks), `tar` 215 forms, `arch/curl` 330 forms and
-278 man blocks (was 3 blocks), `addr2line` 28, `agetty` 58; `check_cards` 9,503/9,503 valid, 0 invalid; option
+278 man blocks (0 parsed before the fix), `addr2line` 28, `agetty` 58; `check_cards` 9,503/9,503 valid, 0 invalid; option
 description p50 **6 → 8 words**. Cards with `man_used` and `n_man_opts = 0`: **2,895 → 1,181 (−1,714, 59 %)**.
 The remaining 1,181 are classified (`LINGUAL-defects.json`): **804** pages have no option list at all (prose or
 NAME-only), **174** document options inline in DESCRIPTION only (`.B \-x` prose mentions — a different extractor,
