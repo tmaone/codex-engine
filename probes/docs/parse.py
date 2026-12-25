@@ -299,6 +299,10 @@ def parse_one(job):
         for r in pg.see_also():
             nm2, sec2 = r["name"], norm_section(str(r.get("section", "")))
             did = docids.get((family, sec2, nm2))
+            if not did and sec2 != sec2.lower():
+                # refs write the section upper-case (`printf(3X)`, `printf(1M)`); the pages live
+                # in man3x / man1m (2-R49: the recovered alias pages carry many such refs)
+                did = docids.get((family, sec2.lower(), nm2))
             sa.append({"ref": f"{nm2}({sec2})", "name": nm2, "section": sec2,
                        "doc_id": did, "resolved": bool(did)})
 
@@ -439,6 +443,8 @@ def main():
     ap.add_argument("--no-crosscheck", action="store_true")
     ap.add_argument("--dev", action="store_true",
                     help="parse the development-landscape snapshots (data/development -> data/docs-dev, 2-R48)")
+    ap.add_argument("--round", default=None,
+                    help="label written to `round` (2-R49: --family re-parse after the symlink fix)")
     a = ap.parse_args()
     if a.dev:
         global CARDS, DOCS, OUT_JSON
@@ -544,7 +550,7 @@ def main():
         step = max(1, len(jobs) // 400)
         xc = mandoc_crosscheck([j[0] for j in jobs[::step]][:400])
 
-    summary = {"protocol": "27 (v0.1) §4", "round": "2-R48 (development landscape)" if a.dev else "2-R45",
+    summary = {"protocol": "27 (v0.1) §4", "round": a.round or ("2-R48 (development landscape)" if a.dev else "2-R45"),
                "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                "wall_seconds": round(wall, 1), "workers": a.workers,
                "pages": len(jobs), "records": sum(p["records"] for p in per_fam.values()),
@@ -570,7 +576,7 @@ def main():
     if a.family and os.path.isfile(OUT_JSON):
         try:
             old = json.load(open(OUT_JSON))
-            if old.get("round") in ("2-R45", "2-R48 (development landscape)"):
+            if str(old.get("round", "")).startswith(("2-R45", "2-R48", "2-R49")):
                 prev = old.get("families") or {}
                 if old.get("failures"):
                     failures = old["failures"][:200] + failures[:200]

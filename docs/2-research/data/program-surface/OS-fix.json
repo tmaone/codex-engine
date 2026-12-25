@@ -1,0 +1,249 @@
+{
+ "protocol": "22 \u00a76 (organize) / 27 \u00a74 (parse)",
+ "round": "2-R49 Part A",
+ "generated_at": "2026-12-25T22:39:52Z",
+ "fix": "harvest/organize.py dereferences tar SYMLINK/LNKTYPE man members (2-R48); re-run on the 6 affected baseline snapshots from raw/tar + probes/docs/parse.py full corpus",
+ "parse_summary": {
+  "round": "2-R49 (baseline symlink-man-page fix; full corpus)",
+  "generated_at": "2026-12-25T22:39:27Z",
+  "wall_seconds": 88.6,
+  "workers": 8,
+  "mandoc_crosscheck": {
+   "sampled": 400,
+   "mandoc_ok": 400,
+   "mandoc_fail": 0
+  },
+  "failure_count": 0
+ },
+ "per_family": [
+  {
+   "family": "ubuntu",
+   "snapshot": "ubuntu-26.04-arm64-2026-12-23",
+   "records_before": 5079,
+   "records_after": 5355,
+   "pages_added": 276,
+   "r48_tar_link_estimate": 483,
+   "man_symlink_members": 483,
+   "man_symlinks_unresolved": 29,
+   "duplicates_of_2R45_fetch": 178,
+   "levels_before": {
+    "program": 669,
+    "development": 3575,
+    "system": 835
+   },
+   "levels_after": {
+    "program": 805,
+    "development": 3575,
+    "system": 975
+   },
+   "new_sections": {
+    "1": 136,
+    "5": 23,
+    "8": 117
+   }
+  },
+  {
+   "family": "debian",
+   "snapshot": "debian-13-arm64-2026-12-23",
+   "records_before": 4169,
+   "records_after": 4473,
+   "pages_added": 304,
+   "r48_tar_link_estimate": 579,
+   "man_symlink_members": 579,
+   "man_symlinks_unresolved": 63,
+   "duplicates_of_2R45_fetch": 212,
+   "levels_before": {
+    "program": 534,
+    "development": 2536,
+    "system": 1099
+   },
+   "levels_after": {
+    "program": 619,
+    "development": 2540,
+    "system": 1314
+   },
+   "new_sections": {
+    "1ssl": 51,
+    "1": 34,
+    "3": 4,
+    "5": 22,
+    "7ssl": 84,
+    "8": 109
+   }
+  },
+  {
+   "family": "fedora",
+   "snapshot": "fedora-45-arm64-2026-12-23",
+   "records_before": 3240,
+   "records_after": 4535,
+   "pages_added": 1295,
+   "r48_tar_link_estimate": 1305,
+   "man_symlink_members": 1305,
+   "man_symlinks_unresolved": 9,
+   "duplicates_of_2R45_fetch": 1,
+   "levels_before": {
+    "program": 488,
+    "development": 1581,
+    "system": 1171
+   },
+   "levels_after": {
+    "program": 582,
+    "development": 2568,
+    "system": 1385
+   },
+   "new_sections": {
+    "1": 94,
+    "2": 92,
+    "2const": 76,
+    "3": 773,
+    "3const": 14,
+    "3type": 32,
+    "4": 1,
+    "5": 20,
+    "7": 43,
+    "8": 150
+   }
+  },
+  {
+   "family": "arch",
+   "snapshot": "arch-arm64-2026-12-23",
+   "records_before": 11663,
+   "records_after": 18531,
+   "pages_added": 6868,
+   "r48_tar_link_estimate": 7067,
+   "man_symlink_members": 7067,
+   "man_symlinks_unresolved": 0,
+   "duplicates_of_2R45_fetch": 199,
+   "levels_before": {
+    "development": 9074,
+    "program": 1061,
+    "system": 1528
+   },
+   "levels_after": {
+    "development": 15621,
+    "program": 1137,
+    "system": 1773
+   },
+   "new_sections": {
+    "1ssl": 50,
+    "1": 25,
+    "1perl": 1,
+    "3ssl": 5504,
+    "3x": 797,
+    "3": 229,
+    "3pcap": 17,
+    "5": 3,
+    "7ssl": 233,
+    "8": 9
+   }
+  },
+  {
+   "family": "opensuse",
+   "snapshot": "opensuse-tumbleweed-arm64-2026-12-23",
+   "records_before": 4047,
+   "records_after": 5249,
+   "pages_added": 1202,
+   "r48_tar_link_estimate": 1224,
+   "man_symlink_members": 1224,
+   "man_symlinks_unresolved": 2,
+   "duplicates_of_2R45_fetch": 20,
+   "levels_before": {
+    "development": 2717,
+    "program": 517,
+    "system": 813
+   },
+   "levels_after": {
+    "development": 3699,
+    "program": 590,
+    "system": 960
+   },
+   "new_sections": {
+    "13ssl": 51,
+    "1": 22,
+    "2": 95,
+    "2const": 92,
+    "3": 751,
+    "3const": 14,
+    "3type": 30,
+    "4": 1,
+    "5": 11,
+    "73ssl": 84,
+    "7": 29,
+    "8": 22
+   }
+  },
+  {
+   "family": "gentoo",
+   "snapshot": "gentoo-arm64-2026-12-23",
+   "records_before": 6757,
+   "records_after": 13480,
+   "pages_added": 6723,
+   "r48_tar_link_estimate": 6874,
+   "man_symlink_members": 6874,
+   "man_symlinks_unresolved": 0,
+   "duplicates_of_2R45_fetch": 151,
+   "levels_before": {
+    "program": 880,
+    "development": 4859,
+    "system": 1018
+   },
+   "levels_after": {
+    "program": 988,
+    "development": 11381,
+    "system": 1111
+   },
+   "new_sections": {
+    "1ossl": 51,
+    "1": 57,
+    "3ossl": 5477,
+    "3x": 797,
+    "3": 248,
+    "5": 2,
+    "7ossl": 84,
+    "8": 7
+   }
+  }
+ ],
+ "totals": {
+  "records_before": 46548,
+  "records_after": 63216,
+  "pages_added": 16668,
+  "r48_tar_link_estimate": 17532,
+  "levels_before": {
+   "program": 6382,
+   "system": 9214,
+   "development": 30952
+  },
+  "levels_after": {
+   "program": 6954,
+   "system": 10268,
+   "development": 45994
+  },
+  "options_before": 94029,
+  "options_after": 103015,
+  "see_also_before": {
+   "edges_resolved": 95735,
+   "stubs": 24776
+  },
+  "see_also_after": {
+   "edges_resolved": 111831,
+   "stubs": 76123
+  },
+  "cross_links_before": {
+   "card": 6300,
+   "config": 442,
+   "knobs": 62
+  },
+  "cross_links_after": {
+   "card": 6845,
+   "config": 448,
+   "knobs": 62
+  },
+  "errors": 0,
+  "unaffected": {
+   "macos": 3012,
+   "nixos": 7100,
+   "alpine": 1481
+  }
+ }
+}

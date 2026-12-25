@@ -1,0 +1,1057 @@
+{
+ "protocol": "25 \u00a73.1 (system knobs) / \u00a74 (declared plane)",
+ "round": "2-R49 Part B (stub)",
+ "families": {
+  "macos": {
+   "sysctl_files": [],
+   "sysctl_keys": {},
+   "sysctl_key_count": 0,
+   "sysctl_a_keys": 1795,
+   "boot_cmdline": "exit=1",
+   "modprobe_files": [],
+   "udev_rules_dirs": {}
+  },
+  "ubuntu": {
+   "sysctl_files": [
+    "units/usr/lib/sysctl.d/55-bufferbloat.conf",
+    "units/usr/lib/sysctl.d/55-console-messages.conf",
+    "units/usr/lib/sysctl.d/55-ipv6-privacy.conf",
+    "units/usr/lib/sysctl.d/55-kernel-hardening.conf",
+    "units/usr/lib/sysctl.d/55-magic-sysrq.conf",
+    "units/usr/lib/sysctl.d/55-map-count.conf",
+    "units/usr/lib/sysctl.d/55-network-security.conf",
+    "units/usr/lib/sysctl.d/55-ptrace.conf",
+    "units/usr/lib/sysctl.d/55-zeropage.conf"
+   ],
+   "sysctl_keys": {
+    "-net.core.default_qdisc": "fq_codel",
+    "kernel.printk": "4 4 1 7",
+    "net.ipv6.conf.all.use_tempaddr": "2",
+    "net.ipv6.conf.default.use_tempaddr": "2",
+    "kernel.kptr_restrict": "1",
+    "kernel.sysrq": "176",
+    "vm.max_map_count": "1048576",
+    "net.ipv4.conf.default.rp_filter": "2",
+    "net.ipv4.conf.all.rp_filter": "2",
+    "kernel.yama.ptrace_scope": "1",
+    "vm.mmap_min_addr": "32768"
+   },
+   "sysctl_key_count": 11,
+   "sysctl_a_keys": 1001,
+   "boot_cmdline": "BOOT_IMAGE=/vmlinuz-6.8.0-155-generic root=PARTUUID=b42f7b28-0777-4823-9ec1-0098926cabac ro console=tty1 console=ttyAMA0 panic=-1",
+   "modprobe_files": [],
+   "udev_rules_dirs": {
+    "/usr/lib/udev/rules.d": 3,
+    "/lib/udev/rules.d": 3
+   }
+  },
+  "debian": {
+   "sysctl_files": [],
+   "sysctl_keys": {},
+   "sysctl_key_count": 0,
+   "sysctl_a_keys": 0,
+   "boot_cmdline": "BOOT_IMAGE=/vmlinuz-6.8.0-155-generic root=PARTUUID=b42f7b28-0777-4823-9ec1-0098926cabac ro console=tty1 console=ttyAMA0 panic=-1",
+   "modprobe_files": [],
+   "udev_rules_dirs": {}
+  },
+  "fedora": {
+   "sysctl_files": [],
+   "sysctl_keys": {},
+   "sysctl_key_count": 0,
+   "sysctl_a_keys": 0,
+   "boot_cmdline": "BOOT_IMAGE=/vmlinuz-6.8.0-155-generic root=PARTUUID=b42f7b28-0777-4823-9ec1-0098926cabac ro console=tty1 console=ttyAMA0 panic=-1",
+   "modprobe_files": [],
+   "udev_rules_dirs": {
+    "/usr/lib/udev/rules.d": 2,
+    "/lib/udev/rules.d": 2
+   }
+  },
+  "arch": {
+   "sysctl_files": [
+    "units/usr/lib/sysctl.d/10-arch.conf",
+    "units/usr/lib/sysctl.d/50-coredump.conf",
+    "units/usr/lib/sysctl.d/50-default.conf",
+    "units/usr/lib/sysctl.d/50-pid-max.conf"
+   ],
+   "sysctl_keys": {
+    "fs.inotify.max_user_instances": "1024",
+    "fs.inotify.max_user_watches": "524288",
+    "vm.max_map_count": "1048576",
+    "net.ipv4.tcp_keepalive_time": "120",
+    "kernel.core_pattern": "|/usr/lib/systemd/systemd-coredump %P %u %g %s %t %c %h %d %F %I",
+    "kernel.core_pipe_limit": "16",
+    "fs.suid_dumpable": "2",
+    "kernel.sysrq": "16",
+    "kernel.core_uses_pid": "1",
+    "net.ipv4.conf.default.rp_filter": "2",
+    "net.ipv4.conf.*.rp_filter": "2",
+    "net.ipv4.conf.default.accept_source_route": "0",
+    "net.ipv4.conf.*.accept_source_route": "0",
+    "net.ipv4.conf.default.promote_secondaries": "1",
+    "net.ipv4.conf.*.promote_secondaries": "1",
+    "-net.ipv4.ping_group_range": "0 2147483647",
+    "-net.vsock.child_ns_mode": "local",
+    "-net.core.default_qdisc": "fq_codel",
+    "fs.protected_hardlinks": "1",
+    "fs.protected_symlinks": "1",
+    "fs.protected_regular": "1",
+    "fs.protected_fifos": "1",
+    "kernel.pid_max": "4194304"
+   },
+   "sysctl_key_count": 23,
+   "sysctl_a_keys": 1001,
+   "boot_cmdline": "BOOT_IMAGE=/vmlinuz-6.8.0-155-generic root=PARTUUID=b42f7b28-0777-4823-9ec1-0098926cabac ro console=tty1 console=ttyAMA0 panic=-1",
+   "modprobe_files": [
+    "units/usr/lib/modprobe.d/README",
+    "units/usr/lib/modprobe.d/systemd.conf"
+   ],
+   "udev_rules_dirs": {
+    "/usr/lib/udev/rules.d": 57,
+    "/lib/udev/rules.d": 57,
+    "/etc/udev/rules.d": 0
+   }
+  },
+  "opensuse": {
+   "sysctl_files": [
+    "units/usr/lib/sysctl.d/50-default.conf",
+    "units/usr/lib/sysctl.d/50-pid-max.conf",
+    "units/usr/lib/sysctl.d/51-network.conf"
+   ],
+   "sysctl_keys": {
+    "net.ipv4.icmp_echo_ignore_broadcasts": "1",
+    "net.ipv4.conf.default.rp_filter": "2",
+    "net.ipv4.conf.*.rp_filter": "2",
+    "net.ipv4.conf.default.promote_secondaries": "1",
+    "net.ipv4.conf.*.promote_secondaries": "1",
+    "net.ipv6.conf.default.use_tempaddr": "1",
+    "-net.ipv4.ping_group_range": "0 2147483647",
+    "fs.inotify.max_user_instances": "8192",
+    "kernel.sysrq": "184",
+    "fs.protected_hardlinks": "1",
+    "fs.protected_symlinks": "1",
+    "fs.protected_regular": "2",
+    "fs.protected_fifos": "2",
+    "kernel.kptr_restrict": "1",
+    "kernel.dmesg_restrict": "1",
+    "kernel.pid_max": "4194304",
+    "net.ipv4.conf.all.accept_redirects": "0",
+    "net.ipv4.conf.default.accept_redirects": "0",
+    "net.ipv4.conf.all.accept_source_route": "0",
+    "net.ipv4.conf.default.accept_source_route": "0",
+    "net.ipv6.conf.all.accept_redirects": "0",
+    "net.ipv6.conf.default.accept_redirects": "0"
+   },
+   "sysctl_key_count": 22,
+   "sysctl_a_keys": 1001,
+   "boot_cmdline": "BOOT_IMAGE=/vmlinuz-6.8.0-155-generic root=PARTUUID=b42f7b28-0777-4823-9ec1-0098926cabac ro console=tty1 console=ttyAMA0 panic=-1",
+   "modprobe_files": [],
+   "udev_rules_dirs": {
+    "/usr/lib/udev/rules.d": 1,
+    "/lib/udev/rules.d": 1
+   }
+  },
+  "gentoo": {
+   "sysctl_files": [
+    "units/usr/lib/sysctl.d/00protected-links.conf",
+    "units/usr/lib/sysctl.d/40-ping_group_range.conf",
+    "units/usr/lib/sysctl.d/50-default.conf",
+    "units/usr/lib/sysctl.d/50-pid-max.conf"
+   ],
+   "sysctl_keys": {
+    "fs.protected_symlinks": "1",
+    "fs.protected_hardlinks": "1",
+    "-net.ipv4.ping_group_range": "0 2147483647",
+    "kernel.sysrq": "16",
+    "kernel.core_uses_pid": "1",
+    "net.ipv4.conf.default.rp_filter": "2",
+    "net.ipv4.conf.*.rp_filter": "2",
+    "net.ipv4.conf.default.accept_source_route": "0",
+    "net.ipv4.conf.*.accept_source_route": "0",
+    "net.ipv4.conf.default.promote_secondaries": "1",
+    "net.ipv4.conf.*.promote_secondaries": "1",
+    "-net.core.default_qdisc": "fq_codel",
+    "fs.protected_regular": "1",
+    "fs.protected_fifos": "1",
+    "kernel.pid_max": "4194304"
+   },
+   "sysctl_key_count": 15,
+   "sysctl_a_keys": 1001,
+   "boot_cmdline": "BOOT_IMAGE=/vmlinuz-6.8.0-155-generic root=PARTUUID=b42f7b28-0777-4823-9ec1-0098926cabac ro console=tty1 console=ttyAMA0 panic=-1",
+   "modprobe_files": [
+    "units/usr/lib/modprobe.d/aliases.conf",
+    "units/usr/lib/modprobe.d/i386.conf"
+   ],
+   "udev_rules_dirs": {
+    "/usr/lib/udev/rules.d": 44,
+    "/lib/udev/rules.d": 44
+   }
+  },
+  "nixos": {
+   "sysctl_files": [],
+   "sysctl_keys": {},
+   "sysctl_key_count": 0,
+   "sysctl_a_keys": 0,
+   "boot_cmdline": "BOOT_IMAGE=/vmlinuz-6.8.0-155-generic root=PARTUUID=b42f7b28-0777-4823-9ec1-0098926cabac ro console=tty1 console=ttyAMA0 panic=-1",
+   "modprobe_files": [],
+   "udev_rules_dirs": {}
+  },
+  "alpine": {
+   "sysctl_files": [
+    "units/usr/lib/sysctl.d/00-alpine.conf",
+    "etc/files/etc/sysctl.conf"
+   ],
+   "sysctl_keys": {
+    "net.ipv4.tcp_syncookies": "1",
+    "net.ipv4.conf.default.rp_filter": "1",
+    "net.ipv4.conf.all.rp_filter": "1",
+    "net.ipv4.ping_group_range": "999 59999",
+    "net.ipv4.conf.all.accept_redirects": "0",
+    "net.ipv4.conf.all.secure_redirects": "1",
+    "net.ipv6.conf.all.accept_redirects": "0",
+    "net.ipv4.conf.all.accept_source_route": "0",
+    "net.ipv6.conf.all.accept_source_route": "0",
+    "net.ipv4.tcp_rfc1337": "1",
+    "net.ipv6.conf.default.use_tempaddr": "2",
+    "net.ipv6.conf.all.use_tempaddr": "2",
+    "kernel.panic": "120",
+    "fs.protected_hardlinks": "1",
+    "fs.protected_symlinks": "1",
+    "kernel.unprivileged_bpf_disabled": "1"
+   },
+   "sysctl_key_count": 16,
+   "sysctl_a_keys": 1013,
+   "boot_cmdline": "BOOT_IMAGE=/vmlinuz-6.8.0-155-generic root=PARTUUID=b42f7b28-0777-4823-9ec1-0098926cabac ro console=tty1 console=ttyAMA0 panic=-1",
+   "modprobe_files": [
+    "units/etc/modprobe.d/aliases.conf",
+    "units/etc/modprobe.d/blacklist.conf",
+    "units/etc/modprobe.d/i386.conf"
+   ],
+   "udev_rules_dirs": {}
+  }
+ },
+ "curated": [
+  {
+   "knob": "/etc/passwd",
+   "kind": "file",
+   "domain": "system",
+   "documented": true,
+   "page": {
+    "macos": "passwd(5)",
+    "ubuntu": "passwd(5)"
+   },
+   "in_capture": []
+  },
+  {
+   "knob": "/etc/group",
+   "kind": "file",
+   "domain": "system",
+   "documented": true,
+   "page": {
+    "macos": "group(5)",
+    "ubuntu": "group(5)"
+   },
+   "in_capture": []
+  },
+  {
+   "knob": "/etc/shells",
+   "kind": "file",
+   "domain": "system",
+   "documented": true,
+   "page": {
+    "macos": "shells(5)",
+    "ubuntu": "shells(5)"
+   },
+   "in_capture": []
+  },
+  {
+   "knob": "/etc/hosts",
+   "kind": "file",
+   "domain": "system",
+   "documented": true,
+   "page": {
+    "macos": "hosts(5)",
+    "ubuntu": "hosts(5)"
+   },
+   "in_capture": []
+  },
+  {
+   "knob": "/etc/services",
+   "kind": "file",
+   "domain": "system",
+   "documented": true,
+   "page": {
+    "macos": "services(5)",
+    "ubuntu": "services(5)"
+   },
+   "in_capture": []
+  },
+  {
+   "knob": "/etc/protocols",
+   "kind": "file",
+   "domain": "system",
+   "documented": true,
+   "page": {
+    "macos": "protocols(5)",
+    "ubuntu": "protocols(5)"
+   },
+   "in_capture": []
+  },
+  {
+   "knob": "/etc/networks",
+   "kind": "file",
+   "domain": "system",
+   "documented": true,
+   "page": {
+    "macos": "networks(5)",
+    "ubuntu": "networks(5)"
+   },
+   "in_capture": []
+  },
+  {
+   "knob": "/etc/aliases",
+   "kind": "file",
+   "domain": "system",
+   "documented": true,
+   "page": {
+    "macos": "aliases(5)",
+    "ubuntu": null
+   },
+   "in_capture": []
+  },
+  {
+   "knob": "/etc/motd",
+   "kind": "file",
+   "domain": "system",
+   "documented": true,
+   "page": {
+    "macos": "motd(5)",
+    "ubuntu": "motd(5)"
+   },
+   "in_capture": []
+  },
+  {
+   "knob": "/etc/nologin",
+   "kind": "file",
+   "domain": "system",
+   "documented": true,
+   "page": {
+    "macos": "nologin(5)",
+    "ubuntu": "nologin(5)"
+   },
+   "in_capture": []
+  },
+  {
+   "knob": "/etc/fstab",
+   "kind": "file",
+   "domain": "system",
+   "documented": true,
+   "page": {
+    "macos": "fstab(5)",
+    "ubuntu": "fstab(5)"
+   },
+   "in_capture": []
+  },
+  {
+   "knob": "/etc/exports",
+   "kind": "file",
+   "domain": "system",
+   "documented": true,
+   "page": {
+    "macos": "exports(5)",
+    "ubuntu": null
+   },
+   "in_capture": []
+  },
+  {
+   "knob": "/etc/crontab",
+   "kind": "file",
+   "domain": "system",
+   "documented": true,
+   "page": {
+    "macos": "crontab(5)",
+    "ubuntu": "crontab(5)"
+   },
+   "in_capture": []
+  },
+  {
+   "knob": "/etc/ssh/ssh_config",
+   "kind": "file",
+   "domain": "system",
+   "documented": true,
+   "page": {
+    "macos": "ssh_config(5)",
+    "ubuntu": null
+   },
+   "in_capture": []
+  },
+  {
+   "knob": "/etc/ssh/sshd_config",
+   "kind": "file",
+   "domain": "system",
+   "documented": true,
+   "page": {
+    "macos": "sshd_config(5)",
+    "ubuntu": null
+   },
+   "in_capture": []
+  },
+  {
+   "knob": "~/.ssh/config",
+   "kind": "file",
+   "domain": "system",
+   "documented": true,
+   "page": {
+    "macos": "ssh_config(5)",
+    "ubuntu": null
+   },
+   "in_capture": []
+  },
+  {
+   "knob": "/etc/sudoers",
+   "kind": "file",
+   "domain": "system",
+   "documented": true,
+   "page": {
+    "macos": "sudoers(5)",
+    "ubuntu": null
+   },
+   "in_capture": []
+  },
+  {
+   "knob": "/etc/sudoers.d",
+   "kind": "dir",
+   "domain": "system",
+   "documented": true,
+   "page": {
+    "macos": "sudoers(5)",
+    "ubuntu": null
+   },
+   "in_capture": []
+  },
+  {
+   "knob": "/etc/sudo.conf",
+   "kind": "file",
+   "domain": "system",
+   "documented": true,
+   "page": {
+    "macos": "sudo.conf(5)",
+    "ubuntu": null
+   },
+   "in_capture": []
+  },
+  {
+   "knob": "/etc/pam.conf",
+   "kind": "file",
+   "domain": "system",
+   "documented": true,
+   "page": {
+    "macos": "pam.conf(5)",
+    "ubuntu": "pam.conf(5)"
+   },
+   "in_capture": []
+  },
+  {
+   "knob": "/etc/sysctl.conf",
+   "kind": "file",
+   "domain": "system",
+   "documented": true,
+   "page": {
+    "macos": "sysctl.conf(5)",
+    "ubuntu": "sysctl.conf(5)"
+   },
+   "in_capture": []
+  },
+  {
+   "knob": "/etc/sysctl.d",
+   "kind": "dir",
+   "domain": "system",
+   "documented": true,
+   "page": {
+    "ubuntu": "sysctl.d(5)",
+    "macos": null
+   },
+   "in_capture": []
+  },
+  {
+   "knob": "kern.maxfiles",
+   "kind": "kernel",
+   "domain": "system",
+   "documented": true,
+   "page": {
+    "macos": null
+   },
+   "in_capture": []
+  },
+  {
+   "knob": "iogpu.wired_limit_mb",
+   "kind": "kernel",
+   "domain": "system",
+   "documented": false,
+   "page": {
+    "macos": null
+   },
+   "in_capture": []
+  },
+  {
+   "knob": "vm.swappiness",
+   "kind": "kernel",
+   "domain": "system",
+   "documented": true,
+   "page": {
+    "ubuntu": "proc_sys_vm(5)"
+   },
+   "in_capture": []
+  },
+  {
+   "knob": "net.ipv4.ip_forward",
+   "kind": "kernel",
+   "domain": "system",
+   "documented": true,
+   "page": {
+    "ubuntu": "proc_sys_net_ipv4(5)"
+   },
+   "in_capture": []
+  },
+  {
+   "knob": "kernel.sysrq",
+   "kind": "kernel",
+   "domain": "system",
+   "documented": true,
+   "page": {
+    "ubuntu": "proc_sys_kernel(5)"
+   },
+   "in_capture": [
+    "arch",
+    "gentoo",
+    "opensuse",
+    "ubuntu"
+   ]
+  },
+  {
+   "knob": "/etc/resolv.conf",
+   "kind": "file",
+   "domain": "system",
+   "documented": true,
+   "page": {
+    "macos": null,
+    "ubuntu": "resolv.conf(5)"
+   },
+   "in_capture": []
+  },
+  {
+   "knob": "/etc/nsswitch.conf",
+   "kind": "file",
+   "domain": "system",
+   "documented": true,
+   "page": {
+    "ubuntu": "nsswitch.conf(5)",
+    "macos": null
+   },
+   "in_capture": []
+  },
+  {
+   "knob": "/etc/launchd.conf",
+   "kind": "file",
+   "domain": "system",
+   "documented": true,
+   "page": {
+    "macos": null
+   },
+   "in_capture": []
+  },
+  {
+   "knob": "~/Library/LaunchAgents/*.plist",
+   "kind": "file",
+   "domain": "system",
+   "documented": true,
+   "page": {
+    "macos": "launchd.plist(5)"
+   },
+   "in_capture": []
+  },
+  {
+   "knob": "/Library/LaunchDaemons/*.plist",
+   "kind": "file",
+   "domain": "system",
+   "documented": true,
+   "page": {
+    "macos": "launchd.plist(5)"
+   },
+   "in_capture": []
+  },
+  {
+   "knob": "/etc/systemd/system/*.service",
+   "kind": "file",
+   "domain": "system",
+   "documented": true,
+   "page": {
+    "ubuntu": "systemd.service(5)"
+   },
+   "in_capture": []
+  },
+  {
+   "knob": "/etc/systemd/system/*.timer",
+   "kind": "file",
+   "domain": "system",
+   "documented": true,
+   "page": {
+    "ubuntu": "systemd.timer(5)"
+   },
+   "in_capture": []
+  },
+  {
+   "knob": "/etc/systemd/system/*.conf",
+   "kind": "drop-in",
+   "domain": "system",
+   "documented": true,
+   "page": {
+    "ubuntu": "systemd.unit(5)"
+   },
+   "in_capture": []
+  },
+  {
+   "knob": "/etc/systemd/journald.conf",
+   "kind": "file",
+   "domain": "system",
+   "documented": true,
+   "page": {
+    "ubuntu": "journald.conf(5)"
+   },
+   "in_capture": []
+  },
+  {
+   "knob": "/etc/systemd/logind.conf",
+   "kind": "file",
+   "domain": "system",
+   "documented": true,
+   "page": {
+    "ubuntu": "logind.conf(5)"
+   },
+   "in_capture": []
+  },
+  {
+   "knob": "/etc/tmpfiles.d",
+   "kind": "dir",
+   "domain": "system",
+   "documented": true,
+   "page": {
+    "ubuntu": "tmpfiles.d(5)",
+    "macos": null
+   },
+   "in_capture": []
+  },
+  {
+   "knob": "/etc/modules-load.d",
+   "kind": "dir",
+   "domain": "system",
+   "documented": true,
+   "page": {
+    "ubuntu": "modules-load.d(5)",
+    "macos": null
+   },
+   "in_capture": []
+  },
+  {
+   "knob": "/etc/localtime",
+   "kind": "file",
+   "domain": "system",
+   "documented": true,
+   "page": {
+    "macos": null,
+    "ubuntu": "localtime(5)"
+   },
+   "in_capture": []
+  },
+  {
+   "knob": "/etc/locale.conf",
+   "kind": "file",
+   "domain": "system",
+   "documented": true,
+   "page": {
+    "ubuntu": "locale.conf(5)",
+    "macos": null
+   },
+   "in_capture": []
+  },
+  {
+   "knob": "/etc/vconsole.conf",
+   "kind": "file",
+   "domain": "system",
+   "documented": false,
+   "page": {
+    "ubuntu": null,
+    "macos": null
+   },
+   "in_capture": []
+  },
+  {
+   "knob": "/etc/os-release",
+   "kind": "file",
+   "domain": "system",
+   "documented": true,
+   "page": {
+    "ubuntu": "os-release(5)",
+    "macos": null
+   },
+   "in_capture": []
+  },
+  {
+   "knob": "/etc/asl.conf",
+   "kind": "file",
+   "domain": "system",
+   "documented": true,
+   "page": {
+    "macos": "asl.conf(5)"
+   },
+   "in_capture": []
+  },
+  {
+   "knob": "/etc/syslog.conf",
+   "kind": "file",
+   "domain": "system",
+   "documented": true,
+   "page": {
+    "macos": "syslog.conf(5)"
+   },
+   "in_capture": []
+  },
+  {
+   "knob": "/etc/newsyslog.conf",
+   "kind": "file",
+   "domain": "system",
+   "documented": true,
+   "page": {
+    "macos": "newsyslog.conf(5)"
+   },
+   "in_capture": []
+  },
+  {
+   "knob": "/etc/paths",
+   "kind": "file",
+   "domain": "system",
+   "documented": true,
+   "page": {
+    "macos": null
+   },
+   "in_capture": []
+  },
+  {
+   "knob": "/etc/paths.d",
+   "kind": "dir",
+   "domain": "system",
+   "documented": true,
+   "page": {
+    "macos": null
+   },
+   "in_capture": []
+  },
+  {
+   "knob": "/etc/profile",
+   "kind": "file",
+   "domain": "system",
+   "documented": true,
+   "page": {
+    "macos": null,
+    "ubuntu": null
+   },
+   "in_capture": []
+  },
+  {
+   "knob": "/etc/profile.d",
+   "kind": "dir",
+   "domain": "system",
+   "documented": false,
+   "page": {
+    "ubuntu": null,
+    "macos": null
+   },
+   "in_capture": []
+  },
+  {
+   "knob": "/etc/environment",
+   "kind": "file",
+   "domain": "system",
+   "documented": true,
+   "page": {
+    "ubuntu": null
+   },
+   "in_capture": []
+  },
+  {
+   "knob": "/etc/ld.so.conf.d",
+   "kind": "dir",
+   "domain": "system",
+   "documented": false,
+   "page": {
+    "ubuntu": null,
+    "macos": null
+   },
+   "in_capture": []
+  },
+  {
+   "knob": "/etc/manpath.config",
+   "kind": "file",
+   "domain": "system",
+   "documented": true,
+   "page": {
+    "ubuntu": "manpath(5)",
+    "macos": null
+   },
+   "in_capture": []
+  },
+  {
+   "knob": "/etc/security/limits.conf",
+   "kind": "file",
+   "domain": "system",
+   "documented": true,
+   "page": {
+    "ubuntu": "limits.conf(5)",
+    "macos": null
+   },
+   "in_capture": []
+  },
+  {
+   "knob": "/etc/login.defs",
+   "kind": "file",
+   "domain": "system",
+   "documented": true,
+   "page": {
+    "ubuntu": "login.defs(5)",
+    "macos": null
+   },
+   "in_capture": []
+  },
+  {
+   "knob": "/etc/securetty",
+   "kind": "file",
+   "domain": "system",
+   "documented": true,
+   "page": {
+    "ubuntu": "securetty(5)",
+    "macos": null
+   },
+   "in_capture": []
+  },
+  {
+   "knob": "/etc/pf.conf",
+   "kind": "file",
+   "domain": "system",
+   "documented": true,
+   "page": {
+    "macos": "pf.conf(5)"
+   },
+   "in_capture": []
+  },
+  {
+   "knob": "/etc/auto_master",
+   "kind": "file",
+   "domain": "system",
+   "documented": true,
+   "page": {
+    "macos": "auto_master(5)"
+   },
+   "in_capture": []
+  },
+  {
+   "knob": "/etc/synthetic.conf",
+   "kind": "file",
+   "domain": "system",
+   "documented": true,
+   "page": {
+    "macos": "synthetic.conf(5)"
+   },
+   "in_capture": []
+  },
+  {
+   "knob": "PATH",
+   "kind": "env",
+   "domain": "system",
+   "documented": true,
+   "page": {},
+   "in_capture": []
+  },
+  {
+   "knob": "HOME",
+   "kind": "env",
+   "domain": "system",
+   "documented": true,
+   "page": {},
+   "in_capture": []
+  },
+  {
+   "knob": "TMPDIR",
+   "kind": "env",
+   "domain": "system",
+   "documented": true,
+   "page": {},
+   "in_capture": []
+  },
+  {
+   "knob": "SSH_AUTH_SOCK",
+   "kind": "env",
+   "domain": "system",
+   "documented": true,
+   "page": {},
+   "in_capture": []
+  },
+  {
+   "knob": "DYLD_LIBRARY_PATH",
+   "kind": "env",
+   "domain": "system",
+   "documented": false,
+   "page": {},
+   "in_capture": []
+  },
+  {
+   "knob": "DYLD_INSERT_LIBRARIES",
+   "kind": "env",
+   "domain": "system",
+   "documented": false,
+   "page": {},
+   "in_capture": []
+  },
+  {
+   "knob": "LANG",
+   "kind": "env",
+   "domain": "system",
+   "documented": true,
+   "page": {},
+   "in_capture": []
+  },
+  {
+   "knob": "LC_ALL",
+   "kind": "env",
+   "domain": "system",
+   "documented": true,
+   "page": {},
+   "in_capture": []
+  },
+  {
+   "knob": "EDITOR",
+   "kind": "env",
+   "domain": "system",
+   "documented": true,
+   "page": {},
+   "in_capture": []
+  },
+  {
+   "knob": "VISUAL",
+   "kind": "env",
+   "domain": "system",
+   "documented": true,
+   "page": {},
+   "in_capture": []
+  },
+  {
+   "knob": "PAGER",
+   "kind": "env",
+   "domain": "system",
+   "documented": true,
+   "page": {},
+   "in_capture": []
+  },
+  {
+   "knob": "TERM",
+   "kind": "env",
+   "domain": "system",
+   "documented": true,
+   "page": {},
+   "in_capture": []
+  },
+  {
+   "knob": "XDG_CONFIG_HOME",
+   "kind": "env",
+   "domain": "system",
+   "documented": true,
+   "page": {},
+   "in_capture": []
+  },
+  {
+   "knob": "SUDO_ASKPASS",
+   "kind": "env",
+   "domain": "system",
+   "documented": true,
+   "page": {},
+   "in_capture": []
+  },
+  {
+   "knob": "http_proxy",
+   "kind": "env",
+   "domain": "system",
+   "documented": true,
+   "page": {},
+   "in_capture": []
+  },
+  {
+   "knob": "MANPATH",
+   "kind": "env",
+   "domain": "system",
+   "documented": true,
+   "page": {},
+   "in_capture": []
+  },
+  {
+   "knob": "CDPATH",
+   "kind": "env",
+   "domain": "system",
+   "documented": true,
+   "page": {},
+   "in_capture": []
+  },
+  {
+   "knob": "PS1",
+   "kind": "env",
+   "domain": "system",
+   "documented": true,
+   "page": {},
+   "in_capture": []
+  },
+  {
+   "knob": "IFS",
+   "kind": "env",
+   "domain": "system",
+   "documented": true,
+   "page": {},
+   "in_capture": []
+  },
+  {
+   "knob": "MAIL",
+   "kind": "env",
+   "domain": "system",
+   "documented": true,
+   "page": {},
+   "in_capture": []
+  },
+  {
+   "knob": "NSGlobalDomain (defaults -g)",
+   "kind": "defaults",
+   "domain": "system",
+   "documented": true,
+   "page": {
+    "macos": null
+   },
+   "in_capture": []
+  },
+  {
+   "knob": "com.apple.dock",
+   "kind": "defaults",
+   "domain": "system",
+   "documented": false,
+   "page": {
+    "macos": null
+   },
+   "in_capture": []
+  },
+  {
+   "knob": "com.apple.finder",
+   "kind": "defaults",
+   "domain": "system",
+   "documented": false,
+   "page": {
+    "macos": null
+   },
+   "in_capture": []
+  }
+ ],
+ "curated_count": 82
+}

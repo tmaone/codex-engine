@@ -1,5 +1,14 @@
 # 2-R45 — The documentation corpus: inventory, fetch, parse, doc nodes
 
+> **Erratum (2-R49).** The 46,548 pages below are the count **before** the 2-R48 `organize.py`
+> symlink fix was applied to the baseline. Re-organized from `raw/tar` and re-parsed in 2-R49:
+> **63,216 doc records** (46,548 → 63,216, **+16,668**; arch +6,868, gentoo +6,723, fedora +1,295,
+> opensuse +1,202, debian +304, ubuntu +276; macos/nixos/alpine unchanged), 0 errors, 103,015 options
+> (was 94,029), levels program 6,954 / system 10,268 / development 45,994. The `added_for_docs` /
+> `docs_as_shipped` / `docs_completed` records of this round are kept unchanged (pre-fix as-shipped
+> counts); each affected snapshot's `_snapshot.json` now carries `r49_correction` with the before/after
+> numbers. Details and the per-family table: `2-R49-os-services-landscape.md` §2, `OS-fix.json`.
+
 | Field | Value |
 |---|---|
 | **Item** | Phase 1.x — protocol 27 implementation steps 1–3: inventory the man corpus per family/section (as-shipped vs completed), fetch the missing doc packages, parse every page into doc records with levels, add `doc` nodes + edges to the graph, amend protocols 22/24/26 |

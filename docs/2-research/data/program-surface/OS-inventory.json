@@ -1,0 +1,192 @@
+{
+ "protocol": "25 \u00a73.1 surfaces \u00d7 families",
+ "round": "2-R49 Part B",
+ "surfaces": {
+  "systemd_units": {
+   "macos": 0,
+   "ubuntu": 16,
+   "debian": 9,
+   "fedora": 9,
+   "arch": 398,
+   "opensuse": 12,
+   "gentoo": 20,
+   "nixos": 0,
+   "alpine": 0
+  },
+  "launchd_plists": {
+   "macos": 923,
+   "ubuntu": 0,
+   "debian": 0,
+   "fedora": 0,
+   "arch": 0,
+   "opensuse": 0,
+   "gentoo": 0,
+   "nixos": 0,
+   "alpine": 0
+  },
+  "openrc": {
+   "macos": 0,
+   "ubuntu": 1,
+   "debian": 0,
+   "fedora": 0,
+   "arch": 0,
+   "opensuse": 0,
+   "gentoo": 52,
+   "nixos": 0,
+   "alpine": 41
+  },
+  "cron": {
+   "macos": 0,
+   "ubuntu": 2,
+   "debian": 0,
+   "fedora": 0,
+   "arch": 0,
+   "opensuse": 0,
+   "gentoo": 0,
+   "nixos": 0,
+   "alpine": 0
+  },
+  "sysctl_files_and_sysctl_a": {
+   "macos": "sysctl -a",
+   "ubuntu": "sysctl -a",
+   "debian": "no sysctl",
+   "fedora": "no sysctl",
+   "arch": "sysctl -a",
+   "opensuse": "sysctl -a",
+   "gentoo": "sysctl -a",
+   "nixos": "no sysctl",
+   "alpine": "sysctl -a"
+  },
+  "proc_cmdline": {
+   "macos": "no (macOS: nvram boot-args)",
+   "ubuntu": "yes",
+   "debian": "yes",
+   "fedora": "yes",
+   "arch": "yes",
+   "opensuse": "yes",
+   "gentoo": "yes",
+   "nixos": "yes",
+   "alpine": "yes"
+  },
+  "modprobe_d_udev_rules": {
+   "macos": "yes",
+   "ubuntu": "yes",
+   "debian": "yes",
+   "fedora": "yes",
+   "arch": "yes",
+   "opensuse": "yes",
+   "gentoo": "yes",
+   "nixos": "yes",
+   "alpine": "yes"
+  },
+  "etc_tree_inventory": {
+   "macos": 231,
+   "ubuntu": 127,
+   "debian": 121,
+   "fedora": 782,
+   "arch": 850,
+   "opensuse": 75,
+   "gentoo": 534,
+   "nixos": 10,
+   "alpine": 46
+  },
+  "enumerator_outputs": {
+   "macos": 7,
+   "ubuntu": 0,
+   "debian": 0,
+   "fedora": 0,
+   "arch": 17,
+   "opensuse": 0,
+   "gentoo": 3,
+   "nixos": 0,
+   "alpine": 0
+  }
+ },
+ "tools": {
+  "macos": {
+   "present": [
+    "at",
+    "crontab",
+    "csrutil",
+    "defaults",
+    "dscl",
+    "launchctl",
+    "launchd",
+    "networksetup",
+    "nvram",
+    "plutil",
+    "pmset",
+    "scutil",
+    "softwareupdate",
+    "spctl",
+    "sysctl",
+    "systemsetup",
+    "tmutil"
+   ]
+  },
+  "ubuntu": {
+   "present": [
+    "dpkg",
+    "sysctl",
+    "update-alternatives"
+   ]
+  },
+  "debian": {
+   "present": [
+    "dpkg",
+    "update-alternatives"
+   ]
+  },
+  "fedora": {
+   "present": [
+    "dnf",
+    "rpm",
+    "update-alternatives"
+   ]
+  },
+  "arch": {
+   "present": [
+    "hostnamectl",
+    "localectl",
+    "modprobe",
+    "pacman",
+    "sysctl",
+    "systemctl",
+    "systemd-analyze",
+    "systemd-delta",
+    "timedatectl",
+    "udevadm"
+   ]
+  },
+  "opensuse": {
+   "present": [
+    "rpm",
+    "sysctl",
+    "zypper"
+   ]
+  },
+  "gentoo": {
+   "present": [
+    "modprobe",
+    "openrc",
+    "rc-service",
+    "rc-status",
+    "rc-update",
+    "sysctl",
+    "udevadm"
+   ]
+  },
+  "nixos": {
+   "present": []
+  },
+  "alpine": {
+   "present": [
+    "apk",
+    "crond",
+    "crontab",
+    "modprobe",
+    "sysctl"
+   ]
+  }
+ }
+}
