@@ -1,0 +1,764 @@
+{
+ "schema": "KDR-findings/v1",
+ "task": "2-R72",
+ "generated": "2026-12-26",
+ "state_snapshot": {
+  "harvest": "9 OS families, docs 72,742 + dev 102,223 records, 46k+ options, 12,877 cards",
+  "claims": "protocol 28: 2.5M claims subject x predicate x tier T1-T9, file+span+sha",
+  "lingual": "protocol 26: 17 kinds, P-*-v1/v2, ling-gate-v1.2; G-L2 sentence support >=0.80 (drop <0.6)",
+  "pilot": "ultra 35B-A3B IQ2_S 33/53 at v1 on cards (62%, 25 invented terms); 4B 30%->60% after sentence-boundary cut; 2B 3%; extractive fallback 21%",
+  "produce": "ultra card marathon 3,539 cards ~105 s/card; 4B for knobs (R69: 31/60 greedy, 39/60 with one T=0.4 regen); knobs corpus 46k, ~5.11 s/record at 4B",
+  "embeddings": "2-R47: bge-small int8 LIGHT (4.3 ms), Qwen3-Embedding-0.6B STANDARD (33-36 ms); unit texts C0/O2/D2/E0/K0; rerankers off by default (933 ms/10, +4-5 pp docs only); hybrid off; graph 364,950 nodes / 934,314 edges",
+  "runtime": "retrieve.py, resolver, KV state reuse (-73%), llguidance grammar; 71-case runtime set; 29 routines, 31 capabilities, 33 system-surface nodes, 9,503 programs / 106,501 options"
+ },
+ "verdict": [
+  {
+   "n": 1,
+   "id": "F01",
+   "line": "A",
+   "finding": "Support/factuality checking is its own research field with a hard ceiling.",
+   "evidence": [
+    "KDR-S006",
+    "KDR-S027",
+    "KDR-S041",
+    "KDR-S046",
+    "KDR-S055",
+    "KDR-S013"
+   ],
+   "action": "ADOPT (as calibration probe, not gate)",
+   "confidence": "high"
+  },
+  {
+   "n": 2,
+   "id": "F02",
+   "line": "A",
+   "finding": "ALCE: citation recall/precision evaluated by NLI at sentence level; even best systems on ELI5 lack complete citation support ~50% of the time.",
+   "evidence": [
+    "KDR-S023",
+    "KDR-S024",
+    "KDR-S053",
+    "KDR-S011",
+    "KDR-S012"
+   ],
+   "action": "ADOPT (confirms current design)",
+   "confidence": "high"
+  },
+  {
+   "n": 3,
+   "id": "F03",
+   "line": "A",
+   "finding": "FActScore decomposes long text into atomic facts and scores the supported fraction; its automatic estimator is within <2% error; SAFE (agentic, search + per-claim judge) wins 76% of the time against humans at >20x lower cost; OpenFActScore reimplements the pipeline with open models (Gemma best, 0.99 Pearson with the original).",
+   "evidence": [
+    "KDR-S025",
+    "KDR-S040",
+    "KDR-S052",
+    "KDR-S026",
+    "KDR-S014"
+   ],
+   "action": "ADOPT",
+   "confidence": "medium-high"
+  },
+  {
+   "n": 4,
+   "id": "F04",
+   "line": "A",
+   "finding": "Lost in the middle: performance degrades when the relevant evidence is in mid-context (U-shaped).",
+   "evidence": [
+    "KDR-S028",
+    "KDR-S029",
+    "KDR-S030"
+   ],
+   "action": "ADOPT",
+   "confidence": "high"
+  },
+  {
+   "n": 5,
+   "id": "F05",
+   "line": "A",
+   "finding": "Gemma 2 2B/9B are trained with knowledge distillation; Gemma 3 (1B-27B) is distilled.",
+   "evidence": [
+    "KDR-S037",
+    "KDR-S047",
+    "KDR-S008",
+    "KDR-S017",
+    "KDR-S018",
+    "KDR-S036",
+    "KDR-S009",
+    "KDR-S019",
+    "KDR-S056",
+    "KDR-S057",
+    "KDR-S051"
+   ],
+   "action": "CONSIDER (after ultra marathon yields >=1k accepted pairs)",
+   "confidence": "medium"
+  },
+  {
+   "n": 6,
+   "id": "F06",
+   "line": "A",
+   "finding": "Grammar-constrained decoding removes structural failure: on 0.6B-4B models JSON schema validity rises from 78.6-92.9% to 100%, but instruction-semantic failures (multi-step calls, wrong meaning) remain.",
+   "evidence": [
+    "KDR-S058",
+    "KDR-S059",
+    "KDR-S054",
+    "KDR-S020",
+    "KDR-S021",
+    "KDR-S039",
+    "KDR-S022",
+    "KDR-S060",
+    "KDR-S058"
+   ],
+   "action": "ADOPT",
+   "confidence": "high"
+  },
+  {
+   "n": 7,
+   "id": "F07",
+   "line": "A",
+   "finding": "LLM judges reach >80% agreement with human preference but have position, verbosity and self-enhancement biases; LLM evaluators demonstrably favour their own generations, causally linked to self-recognition.",
+   "evidence": [
+    "KDR-S032",
+    "KDR-S042",
+    "KDR-S033",
+    "KDR-S035",
+    "KDR-S034"
+   ],
+   "action": "ADOPT (as guardrail)",
+   "confidence": "high"
+  },
+  {
+   "n": 8,
+   "id": "F08",
+   "line": "A",
+   "finding": "Near-duplicates in training/eval data distort quality estimates; deduplicating improves models and memorisation.",
+   "evidence": [
+    "KDR-S007",
+    "KDR-S025"
+   ],
+   "action": "KEEP",
+   "confidence": "medium"
+  },
+  {
+   "n": 9,
+   "id": "F09",
+   "line": "B",
+   "finding": "Contextual Retrieval (Anthropic 2024): prepend an LLM-written, chunk-specific context before embedding/BM25 - top-20 retrieval failures 5.7% -> 3.7% (contextual embeddings, -35%), -> 2.9% (-49%) with contextual BM25, -> 1.9% (-67%) with reranking; the appendix gives per-dataset numbers (codebases, fiction, arXiv, science).",
+   "evidence": [
+    "KDR-S044",
+    "KDR-S098",
+    "KDR-S109"
+   ],
+   "action": "ADOPT (one new unit variant)",
+   "confidence": "medium-high"
+  },
+  {
+   "n": 10,
+   "id": "F10",
+   "line": "B",
+   "finding": "doc2query: predicted queries appended to documents improve sparse retrieval; Doc2Query-- shows small seq2seq models match large ones and that large-model expansion hallucinates terms that hurt retrieval; Doc2Query++ adds topic-coverage control (2025).",
+   "evidence": [
+    "KDR-S062",
+    "KDR-S082",
+    "KDR-S100",
+    "KDR-S073",
+    "KDR-S085",
+    "KDR-S074",
+    "KDR-S083",
+    "KDR-S084",
+    "KDR-S075",
+    "KDR-S076",
+    "KDR-S101",
+    "KDR-S077",
+    "KDR-S078"
+   ],
+   "action": "ADOPT (query generation on vocabulary)",
+   "confidence": "medium"
+  },
+  {
+   "n": 11,
+   "id": "F11",
+   "line": "B",
+   "finding": "Cross-encoder -> bi-encoder distillation is a mature line: margin-MSE (2020), TAS-B (2021), two-rankers multi-teacher (2021), ColBERTv2 denoised supervision (2022), FID reader-to-retriever (2020).",
+   "evidence": [
+    "KDR-S064",
+    "KDR-S067",
+    "KDR-S068",
+    "KDR-S066",
+    "KDR-S004",
+    "KDR-S087",
+    "KDR-S102",
+    "KDR-S103",
+    "KDR-S099",
+    "KDR-S107",
+    "KDR-S080"
+   ],
+   "action": "CONSIDER (post-2-R47 data, docs job only)",
+   "confidence": "medium"
+  },
+  {
+   "n": 12,
+   "id": "F12",
+   "line": "B",
+   "finding": "Semantic chunking is not worth its cost over fixed-size chunking; a 2026 taxonomy/evaluation of chunk-then-embed confirms chunking choices matter and structure-aware segmentation is the direction.",
+   "evidence": [
+    "KDR-S095",
+    "KDR-S108",
+    "KDR-S105",
+    "KDR-S106",
+    "KDR-S090",
+    "KDR-S091",
+    "KDR-S092",
+    "KDR-S093",
+    "KDR-S094"
+   ],
+   "action": "REJECT semantic chunking; KEEP structure-first units",
+   "confidence": "medium-high"
+  },
+  {
+   "n": 13,
+   "id": "F13",
+   "line": "B",
+   "finding": "Evaluation: BEIR (18 datasets) shows out-of-domain dense retrievers lose to BM25; MTEB (8 task families) and MMTEB (500+ tasks, 250+ languages) are the leaderboards; our own jobs (J1-J5, 1,437 queries) are a domain benchmark that the field lacks.",
+   "evidence": [
+    "KDR-S071",
+    "KDR-S081",
+    "KDR-S104",
+    "KDR-S096",
+    "KDR-S097",
+    "KDR-S112"
+   ],
+   "action": "KEEP",
+   "confidence": "high"
+  },
+  {
+   "n": 14,
+   "id": "F14",
+   "line": "C",
+   "finding": "RAG and long-context give comparable performance when the inputs are the same and RAG is far cheaper; a 2025 review finds LC generally better on QA benchmarks, summarisation-based retrieval comparable, chunk-based retrieval lagging.",
+   "evidence": [
+    "KDR-S124",
+    "KDR-S125"
+   ],
+   "action": "KEEP structured lookup first",
+   "confidence": "high"
+  },
+  {
+   "n": 15,
+   "id": "F15",
+   "line": "C",
+   "finding": "Abstention is unsolved: AbstentionBench (20 datasets, 20 frontier LLMs) finds abstention unsolved and reasoning fine-tuning degrades it by 24% on average; Abstention is weaker when more context is added (models get overconfident); large models answer incorrectly instead of abstaining when the context is insufficient, while smaller models are more conservative; a sufficiency classifier-guided abstention raises answer precision by 2-10%.",
+   "evidence": [
+    "KDR-S132",
+    "KDR-S126",
+    "KDR-S127",
+    "KDR-S110",
+    "KDR-S114",
+    "KDR-S136",
+    "KDR-S142"
+   ],
+   "action": "ADOPT",
+   "confidence": "medium-high"
+  }
+ ],
+ "findings": [
+  {
+   "id": "F01",
+   "line": "A",
+   "theme": "support verification",
+   "claim": "Support/factuality checking is its own research field with a hard ceiling. SummaC shows NLI works only after sentence-level windowing (74.4% balanced acc, 6 datasets); AlignScore (355M) matches GPT-4-based metrics on 22 datasets; MiniCheck reaches GPT-4-level at ~400x lower cost with 355M-770M models. On LLM-AggreFact the best sub-1B detectors sit at 65-69% accuracy (MiniCheck-Roberta-L 68.8, HHEM-2.1-Open 67.1, AlignScore-large 65.2) - i.e. roughly one error in three even for the best small checker. Our G-L2 (sentence overlap >=0.80, drop <0.6) is a precision-leaning proxy from this family: a fail is evidence of paraphrase, not proof of invention.",
+   "evidence": [
+    "KDR-S006",
+    "KDR-S027",
+    "KDR-S041",
+    "KDR-S046",
+    "KDR-S055",
+    "KDR-S013"
+   ],
+   "our_state": "ling-gate-v1.2 G-L2 sentence support measured by sentence overlap / NLI-ish score, 0.80 floor; short-anchor leniency; R69: G-L2-only failures 28/29 at 4B on knobs.",
+   "implication": "Keep G-L2 as the cheap gate, but stop reading a G-L2 fail as hallucination. Add an opt-in semantic checker (MiniCheck-Roberta-L 355M or HHEM-2.1-Open 110M, ONNX/GGUF) and recalibrate the overlap floor per kind against it on a 200-asset sample.",
+   "verdict": "ADOPT (as calibration probe, not gate)",
+   "confidence": "high"
+  },
+  {
+   "id": "F02",
+   "line": "A",
+   "theme": "citation quality is a retrieval property",
+   "claim": "ALCE: citation recall/precision evaluated by NLI at sentence level; even best systems on ELI5 lack complete citation support ~50% of the time. Evaluation of generative search engines: about half of generated sentences are fully supported by the cited source. Generation-time vs post-hoc citation (2025): retrieval quality dominates attribution in both paradigms; post-hoc citation achieves high coverage with competitive correctness at moderate latency; G-Cite favours precision at the cost of coverage and speed. Recommendation: retrieval-centric, post-hoc-first.",
+   "evidence": [
+    "KDR-S023",
+    "KDR-S024",
+    "KDR-S053",
+    "KDR-S011",
+    "KDR-S012"
+   ],
+   "our_state": "P-* prompts write free prose from one anchor span/block, then ling-gate-v1.2 runs post hoc; R69 block anchors + P-*-v2 moved knobs 11.7% -> 51.7% at 4B - a retrieval-side fix, not a generation-side fix.",
+   "implication": "Our produce design is the recommended one. Effort should keep going to anchor selection/quality (block anchors, evidence packs) rather than to longer prompts or regeneration loops.",
+   "verdict": "ADOPT (confirms current design)",
+   "confidence": "high"
+  },
+  {
+   "id": "F03",
+   "line": "A",
+   "theme": "atomic claims as the unit",
+   "claim": "FActScore decomposes long text into atomic facts and scores the supported fraction; its automatic estimator is within <2% error; SAFE (agentic, search + per-claim judge) wins 76% of the time against humans at >20x lower cost; OpenFActScore reimplements the pipeline with open models (Gemma best, 0.99 Pearson with the original). Chain-of-Verification shows decomposing a claim into verified sub-questions reduces hallucination.",
+   "evidence": [
+    "KDR-S025",
+    "KDR-S040",
+    "KDR-S052",
+    "KDR-S026",
+    "KDR-S014"
+   ],
+   "our_state": "Protocol 28 claim ledger: 2.5M claims subject x predicate x tier x file+span+sha; protocol 26 assets are field-structured (L6 field agreement) and anchored to a span.",
+   "implication": "Represent each produced asset as 1-3 atomic claims tied to the anchor, and let the gate check claim support rather than prose-sentence overlap. It also gives the store a queryable evidence layer (asset -> claim -> span) for the runtime and for cross-family dedupe (G-L5).",
+   "verdict": "ADOPT",
+   "confidence": "medium-high"
+  },
+  {
+   "id": "F04",
+   "line": "A",
+   "theme": "context window design",
+   "claim": "Lost in the middle: performance degrades when the relevant evidence is in mid-context (U-shaped). LLMLingua shows 20x prompt compression at little loss; LongLLMLingua reorders documents and compresses long RAG prompts. So order and density are levers independent of model size.",
+   "evidence": [
+    "KDR-S028",
+    "KDR-S029",
+    "KDR-S030"
+   ],
+   "our_state": "Context plan being designed (main + additional blocks per kind) at 2-R71; R69 showed the block anchor alone is worth 3-7x onshort kinds; knobs prompt ~280 tokens.",
+   "implication": "Main block = ANCHOR first (never mid-prompt), then DECLARED FIELDS as a labelled mini-record, then a capped RELATED CLAIMS block (<=3, ledger-sourced, tier-tagged). Total <= ~450 tokens; a second block only if it names the same subject. Never put the anchor after an examples block.",
+   "verdict": "ADOPT",
+   "confidence": "high"
+  },
+  {
+   "id": "F05",
+   "line": "A",
+   "theme": "small-model distillation",
+   "claim": "Gemma 2 2B/9B are trained with knowledge distillation; Gemma 3 (1B-27B) is distilled. Rationale/explanation distillation works: Fine-tune-CoT, Distilling Step-by-Step (770M T5 beats 540B on some tasks), Orca, Magpie, Self-Instruct. Capacity-gap law: for small students (<3B) the optimal teacher scales roughly linearly with student size - a much larger teacher can give a worse student. KD in post-training helps exactly when the teacher knows what the corpus does not, and staged curricula retain 94.7% of teacher at <1/10 parameters. For teacher data, score steps locally rather than picking the student-natural response.",
+   "evidence": [
+    "KDR-S037",
+    "KDR-S047",
+    "KDR-S008",
+    "KDR-S017",
+    "KDR-S018",
+    "KDR-S036",
+    "KDR-S009",
+    "KDR-S019",
+    "KDR-S056",
+    "KDR-S057",
+    "KDR-S051"
+   ],
+   "our_state": "Stack: Qwen3.5-2B / 4B / ultra 35B-A3B IQ2_S. Ultra marathon: 3,539 cards at ~105 s/card, gate v1.1 + sentence-boundary cut + extractive fallback. 4B is the knob/knobs-to-production model (51.7% greedy knobs, 65% with one T=0.4 regen). No training so far; 2B is the cheap tier.",
+   "implication": "For a 4B student the evidence points to a teacher in the 10-40B range - our 35B-A3B ultra is in range, not too small, so ultra-accepted records are the right SFT corpus (not a 200B API teacher). Distil only where the 4B fails and the ultra passes; stage by kind.",
+   "verdict": "CONSIDER (after ultra marathon yields >=1k accepted pairs)",
+   "confidence": "medium"
+  },
+  {
+   "id": "F06",
+   "line": "A",
+   "theme": "constrained decoding",
+   "claim": "Grammar-constrained decoding removes structural failure: on 0.6B-4B models JSON schema validity rises from 78.6-92.9% to 100%, but instruction-semantic failures (multi-step calls, wrong meaning) remain. Schema-key wording itself steers content under CD. JSONSchemaBench (10k schemas) is the benchmark for engine choice; llama.cpp supports llguidance (JSON Schema + Lark CFG) and states the grammar is not injected into the prompt; Outlines/XGrammar/SGLang are the other production engines.",
+   "evidence": [
+    "KDR-S058",
+    "KDR-S059",
+    "KDR-S054",
+    "KDR-S020",
+    "KDR-S021",
+    "KDR-S039",
+    "KDR-S022",
+    "KDR-S060",
+    "KDR-S058"
+   ],
+   "our_state": "llguidance grammar at runtime for actions; lingual produce uses JSON-schema-constrained output (G-L6 field agreement passes 100% for knob layer/volatility).",
+   "implication": "Keep the grammar, but (a) put the needed vocabulary in field names (e.g. default_value, volatility, unit), and (b) do not expect grammar to fix G-L3/G-L4 semantics - G-L4 aspects remain the semantic gate. Also: the grammar text is not in the prompt, so anything the model must know about field semantics has to be in the prompt text.",
+   "verdict": "ADOPT",
+   "confidence": "high"
+  },
+  {
+   "id": "F07",
+   "line": "A",
+   "theme": "judges and human loops",
+   "claim": "LLM judges reach >80% agreement with human preference but have position, verbosity and self-enhancement biases; LLM evaluators demonstrably favour their own generations, causally linked to self-recognition. G-Eval and RAGAS-style rubric scoring are the standard reference-free metrics; ChatGPT labels beat crowd workers on several labelling tasks at lower cost.",
+   "evidence": [
+    "KDR-S032",
+    "KDR-S042",
+    "KDR-S033",
+    "KDR-S035",
+    "KDR-S034"
+   ],
+   "our_state": "Gate is deterministic (overlap, term closed-world, aspects, agreement); review currently manual; extractive fallback 21%.",
+   "implication": "If a judge is added (for evidence packs or holdout verification), use a different family or a small NLI model, never the producing Qwen3.5, and rotate rubric order. Human spot-check stays at 5% of accepted assets.",
+   "verdict": "ADOPT (as guardrail)",
+   "confidence": "high"
+  },
+  {
+   "id": "F08",
+   "line": "A",
+   "theme": "dedupe and closed world",
+   "claim": "Near-duplicates in training/eval data distort quality estimates; deduplicating improves models and memorisation. Closed-world checking of content terms (no invented vocabulary) is the same idea as FActScore support against a trusted source: a term absent from anchor + declared fields is unsupported.",
+   "evidence": [
+    "KDR-S007",
+    "KDR-S025"
+   ],
+   "our_state": "G-L3 closed-world terms 0 invented (25 invented terms in the 53-card v1 pilot); G-L5 no template/dup with family-scope dedupe; 17 kinds.",
+   "implication": "Keep both; extend G-L5 to cross-family for doc pages only (same man page can exist in two families with different text).",
+   "verdict": "KEEP",
+   "confidence": "medium"
+  },
+  {
+   "id": "F09",
+   "line": "B",
+   "theme": "contextual unit text",
+   "claim": "Contextual Retrieval (Anthropic 2024): prepend an LLM-written, chunk-specific context before embedding/BM25 - top-20 retrieval failures 5.7% -> 3.7% (contextual embeddings, -35%), -> 2.9% (-49%) with contextual BM25, -> 1.9% (-67%) with reranking; the appendix gives per-dataset numbers (codebases, fiction, arXiv, science). An independent replication (9 codebases, 737 chunks, 248 queries) measured pass@5 80.9% -> 88.4% for contextual embeddings alone.",
+   "evidence": [
+    "KDR-S044",
+    "KDR-S098",
+    "KDR-S109"
+   ],
+   "our_state": "Embedding study 2-R47 measured unit texts C0/O2/D2/E0/K0; Qwen3-Embedding-0.6B STANDARD gives docs recall@5 0.983 / nDCG@10 0.943 vs bge-small 0.906/0.770; 12,877 cards, 46k options, 122k units.",
+   "implication": "Our lingual assets already carry the context (program + kind + subject). Test a contextual unit text X1 = \"<program> - <kind> - <section> - <subject>: <asset text>\" as a new variant in the 2-R47 bench; expected largest gain where the unit text is short (knobs, env).",
+   "verdict": "ADOPT (one new unit variant)",
+   "confidence": "medium-high"
+  },
+  {
+   "id": "F10",
+   "line": "B",
+   "theme": "synthetic queries, doc expansion",
+   "claim": "doc2query: predicted queries appended to documents improve sparse retrieval; Doc2Query-- shows small seq2seq models match large ones and that large-model expansion hallucinates terms that hurt retrieval; Doc2Query++ adds topic-coverage control (2025). InPars (LLM few-shot query generation) and InPars-v2, Promptagator (8 examples per task), Query2doc (pseudo-documents appended to the query) and prompted query expansion all buy large BM25/dense gains on out-of-domain sets; HyDE embeds a hypothetical answer. Qwen3-Embedding itself is trained on LLM-synthesised multi-language data.",
+   "evidence": [
+    "KDR-S062",
+    "KDR-S082",
+    "KDR-S100",
+    "KDR-S073",
+    "KDR-S085",
+    "KDR-S074",
+    "KDR-S083",
+    "KDR-S084",
+    "KDR-S075",
+    "KDR-S076",
+    "KDR-S101",
+    "KDR-S077",
+    "KDR-S078"
+   ],
+   "our_state": "Dense dominates on our corpus; hybrid off; rerankers off by default. We have 46k+ option names, 31 capability classes, 29 routines, protocol 26 kinds with controlled vocabularies. No synthetic query layer exists yet.",
+   "implication": "Generate queries closed-world from harvested vocabulary (option names, verbs, kinds), 3-5 per unit, reject any query term not in the unit or its record (Doc2Query-- lesson). Use them for (a) a synthetic-query eval set (recall@5), (b) possible fine-tuning of a small embedder.",
+   "verdict": "ADOPT (query generation on vocabulary)",
+   "confidence": "medium"
+  },
+  {
+   "id": "F11",
+   "line": "B",
+   "theme": "distilling the reranker",
+   "claim": "Cross-encoder -> bi-encoder distillation is a mature line: margin-MSE (2020), TAS-B (2021), two-rankers multi-teacher (2021), ColBERTv2 denoised supervision (2022), FID reader-to-retriever (2020). NV-Retriever: positive-aware hard-negative mining reaches 60.9 BEIR; naive hard negatives hurt. 2025 work: listwise cross-encoder distillation on synthetic queries fixes the failure of plain InfoNCE on strong embedders, and synthetic queries are about as useful as human queries; InF-IR adds instruction-aware hard negatives for encoder-only embedders. Qwen3-Embedding exposes instruction + MRL dimensions.",
+   "evidence": [
+    "KDR-S064",
+    "KDR-S067",
+    "KDR-S068",
+    "KDR-S066",
+    "KDR-S004",
+    "KDR-S087",
+    "KDR-S102",
+    "KDR-S103",
+    "KDR-S099",
+    "KDR-S107",
+    "KDR-S080"
+   ],
+   "our_state": "Rerankers off by default: no lift J1/J2, +4-5 pp nDCG@10 on J3 docs only, at 933 ms/10 (92-94 ms/pair) vs 4-21 ms retrieval; batch/offline refinement only. bge-reranker-v2-m3 and Qwen3-Reranker tested.",
+   "implication": "Distillation is the only route to capture the +4-5 pp on docs at query time: collect top-30 pools + reranker scores on the docs job (a few thousand pairs) and train a listwise-distilled Qwen3-Embedding-0.6B (LoRA). Only after that fails, consider reranking online.",
+   "verdict": "CONSIDER (post-2-R47 data, docs job only)",
+   "confidence": "medium"
+  },
+  {
+   "id": "F12",
+   "line": "B",
+   "theme": "chunking and structure",
+   "claim": "Semantic chunking is not worth its cost over fixed-size chunking; a 2026 taxonomy/evaluation of chunk-then-embed confirms chunking choices matter and structure-aware segmentation is the direction. DOS RAG: retrieve-then-read preserving original document structure matches or beats ReadAgent/RAPTOR at matched token budgets. RAPTOR (+20% abs on QuALITY) and GraphRAG pay off for multi-step/global sensemaking questions, over ~1M-token corpora - not for single-fact lookup.",
+   "evidence": [
+    "KDR-S095",
+    "KDR-S108",
+    "KDR-S105",
+    "KDR-S106",
+    "KDR-S090",
+    "KDR-S091",
+    "KDR-S092",
+    "KDR-S093",
+    "KDR-S094"
+   ],
+   "our_state": "Anchors are roff blocks/spans (whole man-page blocks, ENVIRONMENT/FILES blocks); units are cards, options, knobs. Graph 364,950 nodes / 934,314 edges used as resolution graph.",
+   "implication": "Do not adopt semantic chunking. Keep block/span units. Use the graph for exact resolution (program -> option -> knob -> claim), not for semantic retrieval; graph community summaries only for capability-style \"what can do X\" questions (31 capability classes are a cheaper approximation).",
+   "verdict": "REJECT semantic chunking; KEEP structure-first units",
+   "confidence": "medium-high"
+  },
+  {
+   "id": "F13",
+   "line": "B",
+   "theme": "benchmarks",
+   "claim": "Evaluation: BEIR (18 datasets) shows out-of-domain dense retrievers lose to BM25; MTEB (8 task families) and MMTEB (500+ tasks, 250+ languages) are the leaderboards; our own jobs (J1-J5, 1,437 queries) are a domain benchmark that the field lacks. RAGBench (100k) and CRAG (4,409 QA, web+KG mock APIs; LLMs <=34%) are RAG-level benchmarks, not retrieval benchmarks.",
+   "evidence": [
+    "KDR-S071",
+    "KDR-S081",
+    "KDR-S104",
+    "KDR-S096",
+    "KDR-S097",
+    "KDR-S112"
+   ],
+   "our_state": "2-R47 part 2: recall@5/nDCG@10 on J1-J5; doc-level micro/macro; unit text variants; 71-case runtime set; LINGUAL-cases.",
+   "implication": "Keep our job sets as the primary metric; report per-kind (knob/env/card/option) recall, since the field evidence says generic benchmarks do not predict tool-like/documentation retrieval.",
+   "verdict": "KEEP",
+   "confidence": "high"
+  },
+  {
+   "id": "F14",
+   "line": "C",
+   "theme": "RAG vs long context vs structured lookup",
+   "claim": "RAG and long-context give comparable performance when the inputs are the same and RAG is far cheaper; a 2025 review finds LC generally better on QA benchmarks, summarisation-based retrieval comparable, chunk-based retrieval lagging. Long-context models degrade with long in-context learning inputs.",
+   "evidence": [
+    "KDR-S124",
+    "KDR-S125"
+   ],
+   "our_state": "Runtime is structured lookup: intent -> resolve (program/option/knob) -> vendored text -> answer/act; KV state reuse measured -73%; llama.cpp prompt cache in use.",
+   "implication": "Structured lookup is the cheapest and most faithful of the three; long-context (8K budget) only as a fallback for doc pages where no card exists. Do not replace resolution with embedding RAG.",
+   "verdict": "KEEP structured lookup first",
+   "confidence": "high"
+  },
+  {
+   "id": "F15",
+   "line": "C",
+   "theme": "abstention / sufficiency",
+   "claim": "Abstention is unsolved: AbstentionBench (20 datasets, 20 frontier LLMs) finds abstention unsolved and reasoning fine-tuning degrades it by 24% on average; Abstention is weaker when more context is added (models get overconfident); large models answer incorrectly instead of abstaining when the context is insufficient, while smaller models are more conservative; a sufficiency classifier-guided abstention raises answer precision by 2-10%. Unanswerable-query benchmarks for RAG (UAEval4RAG, six categories) show no single configuration is best for answerable and unanswerable queries. SQuAD 2.0 and R-Tuning are the classic abstention data/recipes.",
+   "evidence": [
+    "KDR-S132",
+    "KDR-S126",
+    "KDR-S127",
+    "KDR-S110",
+    "KDR-S114",
+    "KDR-S136",
+    "KDR-S142"
+   ],
+   "our_state": "Runtime answers when resolve succeeds; no sufficiency/abstention gate measured; 71-case runtime set has no unanswerable cases documented.",
+   "implication": "Add a sufficiency gate in retrieve.py: if top resolution score < threshold or the anchor does not contain the requested predicate, return no-answer + candidates. Add 20 unanswerable/out-of-harvest cases to the 71-case set and report correct-abstention rate separately.",
+   "verdict": "ADOPT",
+   "confidence": "medium-high"
+  },
+  {
+   "id": "F16",
+   "line": "C",
+   "theme": "tool/intent retrieval",
+   "claim": "Tool retrieval is a different distribution from document retrieval: ToolRet (7.6k tasks, 43k tools) shows IR models strong on conventional benchmarks perform poorly on tool retrieval and that low retrieval quality cuts agent task pass rate; fine-tuning on 200k instances fixes much of it. On ToolBench, BM25 hits NDCG@5 0.853 vs dense 0.834 at router latency (OATS 2026). Gorilla and ToolLLM do retrieval over API docs/tools; ReAct is the agent loop.",
+   "evidence": [
+    "KDR-S133",
+    "KDR-S140",
+    "KDR-S115",
+    "KDR-S117",
+    "KDR-S116",
+    "KDR-S113"
+   ],
+   "our_state": "Protocol 29 routines/intents, 31 capability classes, 33 system-surface; intent classification then resolve.",
+   "implication": "Index intents/routines separately from documents, query them lexically first (names, verbs, flags), dense second. Fine-tune only if the intent set grows beyond a few hundred.",
+   "verdict": "ADOPT (lexical-first intent index)",
+   "confidence": "medium"
+  },
+  {
+   "id": "F17",
+   "line": "C",
+   "theme": "KV cache and latency",
+   "claim": "KV reuse is a prefix game: Prompt Cache (8x GPU / 60x CPU latency), RAGCache (up to 4x lower TTFT), CacheGen, chunk-level cache reuse (Cache-Craft: 51% less redundant compute than prefix caching), TurboRAG (precomputed chunk KV), and the 2026 chunk-level caching study showing prefix caching alone reuses little when the same chunk appears at varied positions. llama.cpp/llama-server: --cache-prompt on by default, --cache-reuse N, slot prompt similarity (-sps), --cache-ram host-memory cache.",
+   "evidence": [
+    "KDR-S120",
+    "KDR-S129",
+    "KDR-S121",
+    "KDR-S134",
+    "KDR-S135",
+    "KDR-S141",
+    "KDR-S131",
+    "KDR-S137",
+    "KDR-S138",
+    "KDR-S129",
+    "KDR-S139"
+   ],
+   "our_state": "KV state reuse measured -73%; one llama-server at a time; 105 s/card ultra; bge-small 4.3 ms, Qwen3-0.6B 33-36 ms, reranker 933 ms/10.",
+   "implication": "Keep prompt layout invariant-prefix-first (system, grammar, schema, examples) and variable (anchor, record) last. Do not adopt chunk-level KV caching (Cache-Craft/TurboRAG) at our scale; the implementation cost is not repaid for <=8K contexts. Document that a T=0.4 regeneration only invalidates the suffix.",
+   "verdict": "KEEP prefix reuse; REJECT chunk-level caching for now",
+   "confidence": "medium"
+  }
+ ],
+ "proposals": [
+  {
+   "id": "P1",
+   "priority": 1,
+   "title": "Evidence packs per lingual asset (3-block context plan)",
+   "change": "For every kind: block 1 = ANCHOR (block or span, first), block 2 = DECLARED FIELDS rendered as \"<field>: <value>\" lines (not prose), block 3 = RELATED CLAIMS from the ledger (max 3, same subject, tier-tagged). Cap total at ~450 tokens. No examples block before the anchor. Optional block only when it names the same subject.",
+   "effort": "S (1-2 days; prompt + context-plan change, no gate change)",
+   "expected_gain": "R69 shows block anchors + fields already give 3-7x on short kinds; expected: fewer G-L2 fails of the \"field not stated in prose\" kind and fewer G-L4 aspect misses. Ablate block 2 and 3 separately on the 2-R69 100-record sample (4B).",
+   "evidence": [
+    "KDR-S028",
+    "KDR-S030",
+    "KDR-S027",
+    "KDR-S025"
+   ],
+   "risk": "Longer prompts raise prefill; at 280 tokens now there is headroom."
+  },
+  {
+   "id": "P2",
+   "priority": 2,
+   "title": "Atomic-claim support check (G-L2b, opt-in)",
+   "change": "Add an opt-in rule version ling-gate-v1.3: each asset emits 1-3 atomic claims anchored to the evidence span; G-L2 remains sentence-overlap, G-L2b runs a small fact-checker (MiniCheck-Roberta-L 355M or HHEM-2.1-Open 110M, GGUF/ONNX) on claim vs anchor+fields and fails below a calibrated score. Calibrate on 200 assets with 2 human labels + G-L2 labels.",
+   "effort": "M (3-5 days: model integration, 200-asset gold set, calibration)",
+   "expected_gain": "Replaces a proxy with a 355M/110M detector at ~65-69% accuracy on LLM-AggreFact; expected to convert a meaningful share of the G-L2-only failures (28/29 at 4B) into passes without admitting inventions; gives a per-claim evidence layer for runtime.",
+   "evidence": [
+    "KDR-S041",
+    "KDR-S027",
+    "KDR-S006",
+    "KDR-S055",
+    "KDR-S046",
+    "KDR-S025"
+   ],
+   "risk": "Detector accuracy ceiling ~69%: use it for calibration and second opinion, not as a sole gate."
+  },
+  {
+   "id": "P3",
+   "priority": 3,
+   "title": "Contextual unit text X1 for embeddings",
+   "change": "Add unit variant X1 = \"<program> - <kind> - <ROFF section or block tag> - <subject>: <asset text>\" alongside C0/O2/D2/E0/K0, embed with bge-small and Qwen3-Embedding-0.6B, evaluate on J1-J5 (recall@5, nDCG@10).",
+   "effort": "S (1 day on the existing 2-R47 bench)",
+   "expected_gain": "Anthropic 35% fewer retrieval failures, replication +7.5 pp pass@5; expected largest on short units (knob/env) where the unit text alone lacks the program name.",
+   "evidence": [
+    "KDR-S044",
+    "KDR-S098",
+    "KDR-S109"
+   ],
+   "risk": "Card/option units already contain the program; gain may be small there."
+  },
+  {
+   "id": "P4",
+   "priority": 4,
+   "title": "Closed-world synthetic queries + instruction-aware query prefix",
+   "change": "Generate 3-5 queries per unit from harvested vocabulary only (option names, verbs from protocol 29, kinds from protocol 26); reject any query term not in vocab. Use as (a) a synthetic query set for recall@5 to complement J1-J5, (b) optional training data. Also test a Qwen3-Embedding instruction prefix for queries (\"given an OS task or question, retrieve the option/knob/card that answers it\").",
+   "effort": "M (2-4 days: generator + vocab filter + eval)",
+   "expected_gain": "InPars/Promptagator/Query2doc lineage; synthetic queries ~ human queries for training (2025). Free query-side vocabulary coverage; expected small recall@5 gain from instruction prefix on Qwen3 (R47 standard tier).",
+   "evidence": [
+    "KDR-S062",
+    "KDR-S082",
+    "KDR-S073",
+    "KDR-S074",
+    "KDR-S083",
+    "KDR-S102",
+    "KDR-S101",
+    "KDR-S077"
+   ],
+   "risk": "Doc2Query--: hallucinated expansion terms hurt; the vocab filter is mandatory."
+  },
+  {
+   "id": "P5",
+   "priority": 5,
+   "title": "Runtime sufficiency/abstention gate + unanswerable eval set",
+   "change": "In retrieve.py: return (answer, evidence_span, score, sufficiency). Abstain when score < threshold or anchor lacks the predicate. Add 20 unanswerable/out-of-harvest cases to the 71-case runtime set; report correct-abstention rate and answer precision separately.",
+   "effort": "M (3-4 days)",
+   "expected_gain": "Sufficiency-guided abstention reported +2-10% answer precision (Google 2025); abstention is the known weak point of small local models. Protects the runtime from confident wrong answers.",
+   "evidence": [
+    "KDR-S126",
+    "KDR-S132",
+    "KDR-S127",
+    "KDR-S136",
+    "KDR-S110"
+   ],
+   "risk": "Too-strict gate lowers answer rate; tune on the 71 cases."
+  },
+  {
+   "id": "P6",
+   "priority": 6,
+   "title": "Separate lexical-first intent/tool index",
+   "change": "Build an intent index over protocol 29 routines (names, verbs, flags), 31 capability classes and 33 system-surface nodes; query it with BM25 first, dense second; documents keep dense only.",
+   "effort": "M (2-3 days)",
+   "expected_gain": "Tool-retrieval evidence: generic IR models poor on tool retrieval; BM25 beats dense at router latency on ToolBench (NDCG@5 0.853 vs 0.834). Cheaper and more predictable intent routing.",
+   "evidence": [
+    "KDR-S133",
+    "KDR-S140",
+    "KDR-S117"
+   ],
+   "risk": "Low lexical overlap in OS vocabulary; keep dense fallback."
+  },
+  {
+   "id": "P7",
+   "priority": 7,
+   "title": "Ultra -> 4B distillation corpus from the marathon",
+   "change": "During the 3,539-card marathon, persist (anchor, record fields, accepted ultra text, gate outcome) pairs. After >=1k accepted pairs, LoRA/SFT the 4B on accepted pairs (optionally also on ultra answers where 4B currently fails). Stage by kind; evaluate on the holdout suite (2-R71).",
+   "effort": "L (1-2 weeks incl. training infra)",
+   "expected_gain": "Capacity-gap law puts a 10-40B teacher in the right range for 4B; Gemma 2/3 and IOA show distillation is how the 2B-4B class is built. Target: 4B from 51.7% to >=65% greedy on knobs at <=5 s/record (4B currently 5.11 s vs ultra 105 s).",
+   "evidence": [
+    "KDR-S037",
+    "KDR-S047",
+    "KDR-S019",
+    "KDR-S056",
+    "KDR-S057",
+    "KDR-S051",
+    "KDR-S017"
+   ],
+   "risk": "Cost of training infra; teacher data selection matters (score steps locally, not naturalness)."
+  },
+  {
+   "id": "P8",
+   "priority": 8,
+   "title": "Distil the reranker into the docs embedder (docs job only)",
+   "change": "Collect top-30 pools from bge-small on the J3 docs job, score with bge-reranker-v2-m3, train Qwen3-Embedding-0.6B (LoRA) with listwise KD + synthetic queries + positive-aware hard negatives.",
+   "effort": "L (1 week)",
+   "expected_gain": "Rerank lift is +4-5 pp nDCG@10 on docs at 933 ms/10; distillation moves it to query time at 33-36 ms. Only if docs retrieval is a runtime path (it is the fallback, not the first stage).",
+   "evidence": [
+    "KDR-S064",
+    "KDR-S067",
+    "KDR-S066",
+    "KDR-S087",
+    "KDR-S102",
+    "KDR-S103"
+   ],
+   "risk": "Overfits to the docs job; keep held-out families."
+  },
+  {
+   "id": "P9",
+   "priority": 9,
+   "title": "Prompt layout for KV-cache reuse (invariant prefix)",
+   "change": "Fix prompt order: system + grammar + schema + 1 example (invariant) -> anchor -> record -> ask. Pin one slot (-np 1, --cache-prompt, -sps 1.0), verify TTFT with and without; do not interleave per-card text before the invariant block.",
+   "effort": "S (hours: measure + document)",
+   "expected_gain": "Protects the measured -73% KV reuse; Prompt Cache reports 8x/60x latency reductions for shared prefixes; avoids silent cache invalidation when prompt text changes early.",
+   "evidence": [
+    "KDR-S120",
+    "KDR-S129",
+    "KDR-S131",
+    "KDR-S137",
+    "KDR-S138"
+   ],
+   "risk": "llama.cpp notes nondeterminism across batch sizes with cache reuse; pin temperature/seed."
+  },
+  {
+   "id": "P10",
+   "priority": 10,
+   "title": "Decisions to record as rejections",
+   "change": "Record: semantic chunking (not worth cost), chunk-level KV caching (Cache-Craft/TurboRAG: not at our scale), GraphRAG-style community summaries for fact lookup (use graph for resolution), hybrid dense+TF-IDF (dense dominates, measured), rerankers online by default (933 ms/10 for +4-5 pp docs only), LLM-judge from the producing family.",
+   "effort": "S (documentation)",
+   "expected_gain": "Avoids re-litigating measured decisions; keeps the research register aligned.",
+   "evidence": [
+    "KDR-S095",
+    "KDR-S134",
+    "KDR-S091",
+    "KDR-S032",
+    "KDR-S042"
+   ],
+   "risk": "Revisit when the corpus or hardware changes (e.g. 32 GB host)."
+  }
+ ],
+ "open_questions": [
+  "What is the human-agreement ceiling of G-L2 on our 200-asset sample, and does a 355M checker (MiniCheck-Roberta-L) agree with humans better than the overlap floor does?",
+  "Does the evidence-pack block 2 (declared fields) reduce G-L2-only failures or merely shift them to G-L4? Needs the block ablation on the R69 sample.",
+  "Is the ultra 35B-A3B IQ2_S a better teacher than the 4B self-consistency for a 4B student under the capacity-gap law (10-40B range)? Compare on 500 held-out knobs.",
+  "How much recall@5 does the contextual unit text X1 add over D2/E0 on knobs/env specifically (short units)?",
+  "Can we get a gold set for \"invented term\" (G-L3) and \"aspect missing\" (G-L4) without a bigger model? 5% human spot-check budget for 100k assets is ~5k reviews.",
+  "Runtime: what is the false-answer rate of resolve when the subject exists but the predicate does not (sufficiency gate threshold)?",
+  "Do doc pages (protocol 26 sec 13) need an evidence pack with ledger claims, or is the man-page block already sufficient?",
+  "Should the 4B distillation corpus include only accepted ultra outputs (precision) or also ultra answers the 4B fails but the gate passes (recall)?"
+ ],
+ "method": {
+  "web_search": "5 web_search_plus(mode=research, count=20) calls, auto-routed: exa+tavily (x2), tavily+exa (x1), brave+exa (x2), exa+tavily (x1); 20 results each; 8 query angles",
+  "donsetch": "2 donsetch_search calls (intent=code, intent=paper; bravesearch, 6 and 8 results) - llguidance/llama.cpp docs; CORE/Ettin reranker distillation pointers",
+  "arxiv": "arXiv API: id_list batches for 124 paper ids (5 batches) + 38 search queries (14, 28, 10, 2 queries per batch); metadata for every cited paper fetched from the API",
+  "sources": "142 registered sources: 61 line A, 49 line B, 33 line C (overlapping lines counted in each); 124 arXiv papers + 17 web/blog/docs/code sources",
+  "limits": "No local compute (parallel to 2-R71 GPU pilot); no page-level extraction beyond search passages for most web sources; venue strings for older papers are the arXiv comment when the journal ref was absent"
+ }
+}
