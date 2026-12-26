@@ -104,6 +104,169 @@ def field_anchor(rec: dict, snap: str) -> dict | None:
     return anchors[0]
 
 
+# --------------------------------------------------------------------------- block anchors (2-R69)
+# The provenance span of a card env/config record is the line range the card parser matched: often
+# one wrapped line, sometimes starting mid-sentence (2-R68 §6).  The block anchor is the man page's
+# ENVIRONMENT / FILES entry itself — the tag line and its whole paragraph — located in the roff
+# block table of the same page, so the gate scores against the complete block and the span is exact.
+ENV_SECTIONS = ("ENVIRONMENT",)
+CFG_SECTIONS = ("FILES", "CONFIGURATION FILES", "FILES AND CONFIGURATION")
+
+
+def _tag_candidates(tag: str) -> list[str]:
+    """Normalised names of a block tag: 'EDITOR, VISUAL' -> ['editor', 'visual']; '$FOO' -> 'foo'."""
+    t = re.sub(r"\(.*?\)", " ", tag or "")
+    t = t.replace("$", " ").replace("{", " ").replace("}", " ")
+    out = []
+    for part in re.split(r"[,;]|\band\b|\s+", t):
+        p = part.strip().strip("'\"").strip("/").lower()
+        if p and p not in out:
+            out.append(p)
+    return out
+
+
+def _target_norm(target: str) -> str:
+    t = (target or "").strip().strip("'\"").lower()
+    return t.replace("$", "").strip("/")
+
+
+def _clean_text(s: str) -> str:
+    """Drop the roff residue the renderer leaves in a few pages (\\:, \\*(Aq, \\*(lq/\\*(rq)."""
+    s = (s or "").replace("\\:", "").replace("\\*(Aq", "'").replace("\\*(aq", "'")
+    s = s.replace("\\*(lq", '"').replace("\\*(rq", '"').replace("\\*(Lq", '"').replace("\\*(Rq", '"')
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def _clean_title(title: str) -> str:
+    """NAME line, unless the page rendered macro residue into it (groff's generated pages)."""
+    t = _clean_text(title)
+    if not t or len(t) > 80 or re.search(r"\\n\[|\*groff|do-fallback|\$1|\$2", t):
+        return ""
+    return t
+
+
+def _block_matches(tag: str, target: str) -> int:
+    """0 = no match, 1 = loose (suffix/basename), 2 = exact tag word."""
+    tn = _target_norm(target)
+    if not tn:
+        return 0
+    cands = _tag_candidates(tag)
+    best = 0
+    for c in cands:
+        if c == tn or c == tn.replace("/", ""):
+            return 2
+        if tn.endswith("/" + c) or c.endswith("/" + tn) or tn.endswith(c) or c.endswith(tn):
+            best = max(best, 1)
+        elif c.split("/")[-1] == tn.split("/")[-1] and "/" in tn + c:
+            best = max(best, 1)
+    return best
+
+
+def field_block_anchor(rec: dict, snap: str, kind: str) -> dict | None:
+    """Anchor for an env var / config file record = the page's ENVIRONMENT / FILES block for it.
+
+    Returns the anchor dict (kind 'man-block', file, exact span [tag_start, body_end], sha256,
+    quote = NAME line + tag + paragraph) or None when no man page block matches (help-text records
+    keep `field_anchor`)."""
+    target = rec.get("name") if kind == "env_var" else rec.get("path")
+    if not target:
+        return None
+    secs = ENV_SECTIONS if kind == "env_var" else CFG_SECTIONS
+    srcs = sorted(((rec.get("provenance") or {}).get("sources") or []),
+                  key=lambda s: (0 if "man/" in (s.get("file") or "") else 1))
+    for s in srcs:
+        rel = s.get("file") or ""
+        if "man/" not in rel:
+            continue
+        path = os.path.join(PROG_ROOT, snap, rel)
+        if not os.path.exists(path):
+            continue
+        try:
+            pg = roff.ManPage(roff.read_text(path), path=path)
+        except Exception:
+            continue
+        hits = []
+        for sec in secs:
+            if not pg.section(sec):
+                continue
+            for b in pg.blocks:
+                if b.get("section") != sec.upper():
+                    continue
+                tag = pg.block_tag(b) if hasattr(pg, "block_tag") else re.sub(
+                    r"\s+", " ", pg.render(b["tag_start"], b["tag_end"])[0]).strip()
+                m = _block_matches(tag, target)
+                if m:
+                    hits.append((m, sec, b, tag))
+        if not hits:
+            # second pass: the record's provenance span is a line range; take the whole block that
+            # contains it (the paragraph the fragment came from), exact span = that block.
+            spans = [x.get("span") for x in ((rec.get("provenance") or {}).get("sources") or [])
+                     if (x.get("file") or "") == rel and x.get("span")]
+            if spans:
+                a, b = spans[0][0], spans[0][1]
+                cov = [x for x in pg.blocks if x["tag_start"] <= b and x["body_end"] >= a]
+                if cov:
+                    cov.sort(key=lambda x: (x["body_end"] - x["tag_start"]))
+                    blk = cov[0]
+                    tag = pg.block_tag(blk)
+                    hits.append((0, blk.get("section") or "", blk, tag))
+        if not hits:
+            continue
+        hits.sort(key=lambda x: (-x[0], len(x[3])))
+        _, sec, b, tag = hits[0]
+        body, _ = pg.render(b["body_start"], b["body_end"])
+        body = re.sub(r"\s+", " ", body).strip()
+        if not body:
+            continue
+        title, _ = pg.name_line()
+        title = _clean_title(title)
+        head = _clean_text(f"{tag} {body}".strip() if tag else body)
+        quote = f"{title}\n{head}" if title else head
+        return {"kind": "man-block", "file": rel, "span": [b["tag_start"], b["body_end"]],
+                "sha256": s.get("sha256"), "section": sec, "quote": quote[:1400],
+                "chars": len(quote), "match": hits[0][0]}
+    return None
+
+
+def field_para_anchor(rec: dict, snap: str) -> dict | None:
+    """Fallback anchor for a record with no matching ENVIRONMENT/FILES block: the provenance span
+    completed to its sentence end (the span is often one wrapped line that stops mid-sentence)."""
+    anchors = []
+    for s in (rec.get("provenance") or {}).get("sources") or []:
+        f = s.get("file") or ""
+        a, b = (s.get("span") or [0, 0])[:2]
+        if not f or not b:
+            continue
+        q0 = read_span(snap, f, a, b)
+        if not q0:
+            continue
+        b2 = b
+        if ("man/" in f) and not re.search(r"[.!?:]['\")\]]?\s*$", q0):
+            # extend until the sentence that contains the span ends
+            for extra in (4, 8):
+                qx = read_span(snap, f, a, b + extra)
+                m = re.search(r"[.!?][\"')\]]?(?:\s|$)", qx[max(0, len(q0) - 2):])
+                if m:
+                    q0 = qx[:max(0, len(q0) - 2) + m.end()].strip()
+                    b2 = b + extra
+                    break
+                q0 = qx
+                b2 = b + extra
+        anchors.append({"kind": s.get("kind"), "file": f, "span": [a, b2], "sha256": s.get("sha256"),
+                        "quote": _clean_text(q0)[:1400]})
+    if not anchors:
+        return None
+    anchors.sort(key=lambda x: (0 if x.get("kind") == "man" else 1, -len(x["quote"])))
+    return anchors[0]
+
+
+def env_or_cfg_anchor(rec: dict, snap: str, kind: str) -> dict | None:
+    """Strong anchor first (the ENVIRONMENT / FILES block), then the span completed to its
+    sentence, then the 2-R44 span (2-R68)."""
+    return (field_block_anchor(rec, snap, kind) or field_para_anchor(rec, snap)
+            or field_anchor(rec, snap))
+
+
 def doc_window_text(card: dict, snap: str, name: str, max_chars: int = WINDOW_CHARS) -> dict:
     """The P-desc-card document window exactly as the 2-R40/2-R42 runs built it: the card's primary
     documentation source through `desc_lib.doc_text` (mandoc -T utf8 for man pages), first 12,000

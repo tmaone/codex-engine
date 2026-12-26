@@ -31,6 +31,20 @@ Rule versions
                   metric was calibrated on 400-word documents, not on 1–3-line anchor spans), and
                   action_verb accepts one leading adverb ("Recursively copies").  Thresholds
                   (0.80, drop 0.6) are unchanged.
+  ling-gate-v1.2  short-span kinds (2-R69):
+                  (a) G-L2 short-anchor leniency: where the anchor is shorter than 200 words a
+                      sentence's support is min(1.0, matched / (n_content − 1)) for sentences of
+                      ≥ 3 content tokens — one unanchored content token is forgiven in a short
+                      condensation of a span anchor (the 0.80 floor and the 0.6 drop stay;
+                      sentences of 1–2 content tokens are scored as before);
+                  (b) G-L6 literal guard: "default is not stated" / "n/a" / an article or a
+                      non-scalar field value ('[ ]', '{ }', a Kconfig block) is not a stated
+                      default;  role/access check skipped when the declared role has no
+                      vocabulary row ("runtime");
+                  (c) P4 sentinels: a declared field equal to the n/a sentinel carries no value
+                      and does not make a default/precedence/format aspect required; env_var's
+                      `default_stated` is required only where the anchor or the record carries a
+                      default (the P4 rule config_path already had).
 """
 from __future__ import annotations
 
@@ -48,11 +62,65 @@ import desc_lib as DL  # noqa: E402  (2-R30 support scorer)
 import audit as AU  # noqa: E402      (2-R43 aspect regexes)
 
 GATE_VERSION = "ling-gate-v1"
-GATE_VERSIONS = ("ling-gate-v1", "ling-gate-v1.1")
+GATE_VERSIONS = ("ling-gate-v1", "ling-gate-v1.1", "ling-gate-v1.2")
 FLOORS_PATH = os.path.join(REPO, "lingual", "floors.json")
 
 SHORT_ANCHOR_WORDS = 200      # v1.1: below this the anchor is a span, not a document
+LENIENCY_WORDS = 200          # v1.2: below this one unanchored content token per sentence is forgiven
+LENIENCY_MIN_TOKENS = 3       # v1.2: only sentences with this many content tokens get the leniency
+SENTINELS = ("n/a", "na", "none", "unknown", "unset", "unspecified", "null")
 DUP_JACCARD = 0.85            # G-L5 near-duplicate threshold (token 4-gram shingles)
+
+
+def has_value(v) -> bool:
+    """A declared field carries a value (the n/a sentinel and the empty forms carry none, P4)."""
+    if v is None or v == "" or v == []:
+        return False
+    if isinstance(v, str) and v.strip().lower() in SENTINELS:
+        return False
+    return True
+
+
+def simple_literal(v) -> str | None:
+    """A field value usable as a literal comparison in G-L6 (a scalar, not a nested block)."""
+    if not has_value(v):
+        return None
+    s = str(v).strip()
+    if "\n" in s or len(s) > 40 or len(s.split()) > 4:
+        return None
+    if re.search(r"[{}\[\]]|kconfig|^config |^\s*tristate", s):
+        return None
+    return s.strip("'\"")
+
+
+NEGATION_VALUE_WORDS = {"not", "no", "none", "n/a", "na", "nothing", "unset", "unknown", "empty",
+                        "unspecified", "undefined", "absent", "missing", "a", "an", "the"}
+
+# v1.2 G-L2 evidence vocabulary: the declared fields the prompt is given (protocol 26 §4) are record
+# evidence for the support score of a span-anchored asset, alongside the anchor block.
+EVIDENCE_FIELDS = ("kind", "type", "knob_kind", "values", "format", "role", "access", "default",
+                   "layer", "volatility", "evidence_tier")
+# v1.2 G-L4 env effect: the verb stems of audit.ENV_EFFECT (the models write "controlling …
+# support", "setting …", which the inflected audit regex misses).
+ENV_EFFECT_STEM = re.compile(
+    r"\b(controlling|controls?|controlled|specif(?:y|ies|ied|ying)|determin(?:e|es|ed|ing)|"
+    r"indicat(?:e|es|ed|ing)|select(?:s|ed|ing)?|chang(?:e|es|ed|ing)|tell(?:s|ing)?|hold(?:s|ing)?|"
+    r"contain(?:s|ed|ing)?|provid(?:e|es|ed|ing)|affect(?:s|ed|ing)?|govern(?:s|ed|ing)?|"
+    r"driv(?:e|es|en|ing)|enabl(?:e|es|ed|ing)|disabl(?:e|es|ed|ing)|setting)\b", re.I)
+
+
+def field_vocab(fields: dict) -> str:
+    """The declared field values as support vocabulary (n/a sentinels skipped)."""
+    out = []
+    for k in EVIDENCE_FIELDS:
+        v = (fields or {}).get(k)
+        if not has_value(v):
+            continue
+        if isinstance(v, (list, tuple)):
+            out += [str(x) for x in v if has_value(x)]
+        else:
+            out.append(str(v))
+    return " ".join(out)
 
 # The outcome text the card builder (protocol 23) emitted on 96.5 % of cards (2-R43 audit).
 TEMPLATES = (
@@ -226,33 +294,41 @@ def allowed_forms(fields: dict, rec: dict) -> set:
 
 # --------------------------------------------------------------------------- G-L2 support
 def score_support(text: str | None, anchor_text: str | None, mode: str = "strict",
-                  drop_below: float = 0.6) -> dict:
+                  drop_below: float = 0.6, leniency: bool = False) -> dict:
     """Sentence support of `text` against `anchor_text` (2-R30/2-R44 scorer via desc_lib).
 
     mode "strict" = lowercased content tokens (>= 4 chars, minus stopwords) present in the anchor;
     mode "loose"  = stemmed forms accepted as well (desc_lib.sentence_support loose).
-    Sentences whose score is below `drop_below` are dropped before the mean (§5 G-L2)."""
+    leniency (v1.2) = for a sentence with >= LENIENCY_MIN_TOKENS content tokens one unanchored
+    content token is forgiven: score = min(1.0, matched / (n_content - 1)); the raw score is kept
+    in `score_raw`.  Sentences whose score is below `drop_below` are dropped before the mean."""
     doc_tok, doc_stem = DL.token_sets(anchor_text or "")
     rows = []
     for s in split_sentences(text):
         r = DL.sentence_support(s, doc_tok, doc_stem)
         if r is None:            # no content tokens: not scored (as in the 2-R44 pilot gate)
-            rows.append({"sentence": s, "score": None, "n_content": 0})
+            rows.append({"sentence": s, "score": None, "score_raw": None, "n_content": 0})
             continue
-        rows.append({"sentence": s, "score": round(r[mode], 3), "n_content": r["n"]})
+        raw = r[mode]
+        sc = raw
+        if leniency and r["n"] >= LENIENCY_MIN_TOKENS:
+            sc = min(1.0, (raw * r["n"]) / (r["n"] - 1))
+        rows.append({"sentence": s, "score": round(sc, 3), "score_raw": round(raw, 3), "n_content": r["n"]})
     scored = [r for r in rows if r["score"] is not None]
     kept = [r for r in scored if r["score"] >= drop_below]
     dropped = [r for r in scored if r["score"] < drop_below]
     mean = round(sum(r["score"] for r in kept) / len(kept), 3) if kept else 0.0
     mean_all = round(sum(r["score"] for r in scored) / len(scored), 3) if scored else 0.0
+    mean_raw = round(sum(r["score_raw"] for r in scored) / len(scored), 3) if scored else 0.0
     return {
-        "mode": mode, "drop_below": drop_below,
+        "mode": mode, "drop_below": drop_below, "leniency": bool(leniency),
         "n_sentences": len(rows), "n_scored": len(scored), "n_kept": len(kept),
-        "mean": mean, "mean_all_sentences": mean_all,
+        "mean": mean, "mean_all_sentences": mean_all, "mean_raw": mean_raw,
         "kept_text": " ".join(r["sentence"] for r in kept),
         "sentences_ge_08": round(sum(1 for r in scored if r["score"] >= 0.8) / max(1, len(scored)), 3),
         "dropped": dropped,
-        "sentences": [{"sentence": r["sentence"], "score": r["score"]} for r in rows],
+        "sentences": [{"sentence": r["sentence"], "score": r["score"], "score_raw": r["score_raw"],
+                       "n_content": r["n_content"]} for r in rows],
     }
 
 
@@ -329,10 +405,23 @@ verify view wait warn watch wrap write
 """.split())
 
 
-def anchor_states_default(anchor_text: str | None) -> bool:
-    """The anchor states a default (audit.DEFAULT, plus the verb form 'defaults to')."""
+def anchor_states_default(anchor_text: str | None, strict: bool = False) -> bool:
+    """The anchor states a default (audit.DEFAULT, plus the verb form 'defaults to').
+
+    strict (v1.2, used to decide whether the default aspect is *required*): the anchor names a
+    default value — 'default is X', 'defaults to X', 'default: X', 'default of X', 'if unset' —
+    not merely the adjective ('default session type', 'default directory'), which made the aspect
+    required on anchors that carry no default value."""
     a = anchor_text or ""
+    if strict:
+        return bool(DEFAULT_STATED_RE.search(a))
     return bool(AU.DEFAULT.search(a) or re.search(r"\bdefaults?\b", a, re.I))
+
+
+DEFAULT_STATED_RE = re.compile(
+    r"\bdefaults?\s+(?:value\s+)?(?:is|are|to|:|of|=)\b|\bdefaults?\s+to\b|"
+    r"\bdefault\s+(?:value\s+)?(?:is|:|=)\b|\b(?:if|when)\s+(?:not\s+set|unset)\b|"
+    r"\bunset by default\b|\bnot set\b[^.;]{0,30}\bdefault\b", re.I)
 
 IO_VERB = re.compile(
     r"\b(read|reads|reading|input|inputs|stdin|accepts?|takes?|operand|operands|argument|arguments|"
@@ -342,7 +431,7 @@ IO_VERB = re.compile(
 CARD_OUTCOME_TEMPLATE = TEMPLATES[0]
 
 ROLE_WORDS = {"config": ("configuration", "config", "settings"), "state": ("state",), "cache": ("cache",),
-              "data": ("data",)}
+              "data": ("data",), "runtime": ("runtime",)}
 ACCESS_WORDS = {"read": ("read", "reads", "read-only"), "write": ("write", "writes", "written")}
 VOLATILITY_WORDS = ("static", "slow", "dynamic", "volatile")
 LAYER_RE = re.compile(r"\bL[0-7]\b")
@@ -400,6 +489,7 @@ def aspects_for(kind: str, text: str, fields: dict, anchor_text: str, variant: s
     is required only where the anchor or the record's field carries it (precision rule P4)."""
     t = text or ""
     a = (anchor_text or "")
+    strict_def = variant == "ling-gate-v1.2"
     out = {"present": {}, "required": [], "n/a": []}
 
     def need(name, ok, req=True):
@@ -447,11 +537,12 @@ def aspects_for(kind: str, text: str, fields: dict, anchor_text: str, variant: s
         need("no_placeholder", not t.strip().lower().startswith("short-"))
         need("kebab", bool(re.match(r"^[a-z0-9]+(-[a-z0-9]+)*$", t.strip())))
     elif kind == "option.description":
-        need("action_verb", verb_initial(t) if variant == "ling-gate-v1.1" else AU.starts_with_verb(t))
+        need("action_verb", verb_initial(t) if variant in ("ling-gate-v1.1", "ling-gate-v1.2")
+             else AU.starts_with_verb(t))
         valued = fields.get("arity") not in (None, "nullary") or bool(fields.get("value_kind"))
         need("value_kind", _opt_value_kind(t) or bool(fields.get("value_kind") and _opt_value_kind(t)), req=valued)
         need("default", bool(AU.DEFAULT.search(t)) or fields.get("default") not in (None, ""),
-             req=bool(anchor_states_default(a)) or fields.get("default") not in (None, ""))
+             req=anchor_states_default(a, strict_def) or fields.get("default") not in (None, ""))
         need("interaction", bool(AU.INTERACTION.search(t)), req=bool(INTERACTION_STRONG.search(a)))
     elif kind == "option.value_description":
         need("kind", _opt_value_kind(t) or bool(_type_word_class(t)) or bool(fields.get("value_kind") and _type_word_class(t)))
@@ -461,18 +552,23 @@ def aspects_for(kind: str, text: str, fields: dict, anchor_text: str, variant: s
         need("meaning", words(t) >= 4 and bool(re.search(
             r"\b(is|are|set|sets|specifies|controls|determines|defines|indicates|name|names|holds?|"
             r"contains?|provides?|used|selects?|changes?|lists?|prefix|suffix|points?)\b", t, re.I)))
-        need("type_stated", bool(AU.ENV_TYPE.search(t)) or fields.get("kind") not in (None, "string"))
-        need("effect", bool(AU.ENV_EFFECT.search(t)))
-        need("default_stated", fields.get("default") not in (None, "", []) or bool(AU.DEFAULT.search(t)))
+        need("type_stated", bool(AU.ENV_TYPE.search(t)) or has_value(fields.get("kind"))
+             and str(fields.get("kind")).lower() != "string")
+        need("effect", bool(AU.ENV_EFFECT.search(t)) or (strict_def and bool(ENV_EFFECT_STEM.search(t))))
+        need("default_stated", has_value(fields.get("default")) or bool(AU.DEFAULT.search(t)),
+             req=(variant != "ling-gate-v1.2") or has_value(fields.get("default"))
+             or anchor_states_default(a, strict_def))
         need("precedence", bool(AU.PRECEDENCE.search(t)), req=bool(AU.PRECEDENCE.search(a)))
         need("read_when", bool(re.search(r"\b(when|if|after|before|during|while|on)\b", t, re.I)), req=False)
     elif kind == "config_path":
         need("what_read", bool(AU.CONFIG_WHAT_READ.search(t)) and words(t) >= 4)
-        need("format", bool(fields.get("format")) or bool(AU.CONFIG_FORMAT.search(t)))
-        need("role_access", fields.get("role") not in (None, "") or fields.get("access") not in (None, ""), req=False)
+        need("format", bool(has_value(fields.get("format"))) or bool(AU.CONFIG_FORMAT.search(t)),
+             req=(variant != "ling-gate-v1.2") or has_value(fields.get("format"))
+             or bool(AU.CONFIG_FORMAT.search(a)))
+        need("role_access", has_value(fields.get("role")) or has_value(fields.get("access")), req=False)
         need("precedence", bool(AU.PRECEDENCE.search(t)), req=bool(AU.PRECEDENCE.search(a)))
         need("default", bool(AU.DEFAULT.search(t)),
-             req=bool(anchor_states_default(a)) or fields.get("default") not in (None, ""))
+             req=anchor_states_default(a, strict_def) or has_value(fields.get("default")))
     elif kind == "system_knob":
         need("meaning", words(t) >= 4 and bool(re.search(
             r"\b(is|are|sets?|specifies|controls|determines|defines|indicates|enables?|disables?|holds?|"
@@ -481,17 +577,17 @@ def aspects_for(kind: str, text: str, fields: dict, anchor_text: str, variant: s
         need("type_units", bool(AU.ENV_TYPE.search(t)) or bool(AU.CONFIG_FORMAT.search(t))
              or bool(re.search(r"\b(format|file|line|key|entry|directory|integer|boolean|string|path|"
                                r"list|bitmask|bytes|seconds|milliseconds|numeric|value)\b", t, re.I))
-             or bool(fields.get("type")) or bool(fields.get("knob_kind")))
-        need("layer", fields.get("layer") not in (None, "") or bool(LAYER_RE.search(t)))
-        need("default", fields.get("default") not in (None, "") or bool(AU.DEFAULT.search(t)),
-             req=fields.get("default") not in (None, "") or bool(anchor_states_default(a)))
+             or bool(has_value(fields.get("type"))) or bool(has_value(fields.get("knob_kind"))))
+        need("layer", has_value(fields.get("layer")) or bool(LAYER_RE.search(t)))
+        need("default", has_value(fields.get("default")) or bool(AU.DEFAULT.search(t)),
+             req=has_value(fields.get("default")) or bool(anchor_states_default(a, strict_def)))
         need("precedence", bool(AU.PRECEDENCE.search(t)),
-             req=bool(AU.PRECEDENCE.search(a)) or fields.get("precedence") not in (None, ""))
-        need("enumerator", bool(fields.get("enumerator")) or bool(re.search(
+             req=bool(AU.PRECEDENCE.search(a)) or has_value(fields.get("precedence")))
+        need("enumerator", bool(has_value(fields.get("enumerator"))) or bool(re.search(
             r"(\bsysctl\b|\bdefaults read\b|\bsystemctl show\b|\blaunchctl\b|\bplutil\b|\bscutil\b|"
             r"\bcat\b|\bget\b|\bread\b|\bquery\b|\benumerate|\bdump\b)", t, re.I)),
-            req=bool(fields.get("enumerator")))
-        need("volatility", fields.get("volatility") not in (None, "")
+            req=has_value(fields.get("enumerator")))
+        need("volatility", has_value(fields.get("volatility"))
              or bool(re.search(r"\b(static|slow|dynamic|volatile)\b", t, re.I)))
     elif kind == "graph_node_type":
         need("category", bool(AU.starts_with_verb(t) or PURPOSE.search(t)))
@@ -536,27 +632,40 @@ def aspects_for(kind: str, text: str, fields: dict, anchor_text: str, variant: s
 
 
 # --------------------------------------------------------------------------- G-L6 agreement
-def agreement_violations(kind: str, text: str, fields: dict, anchor_text: str) -> list[str]:
+def agreement_violations(kind: str, text: str, fields: dict, anchor_text: str,
+                         variant: str = GATE_VERSION) -> list[str]:
     """A default, kind, precedence or role stated in the text must equal the record's field."""
     v = []
     t = text or ""
     a = anchor_text or ""
     f = fields or {}
+    v12 = variant == "ling-gate-v1.2"
 
     # --- default stated with a literal value ("default is X", "defaults to X", "default: X")
     m = re.search(r"\bdefaults?\s+(?:value\s+)?(?:is|are|to|:|=)\s*(?:the\s+)?[\"“']?([A-Za-z0-9_./:+~-]+)", t, re.I)
     if m:
         val = m.group(1).rstrip(".,;:")
-        fdef = f.get("default")
-        if fdef not in (None, "", []):
-            fdef_s = str(fdef)
-            if val.lower() not in fdef_s.lower() and fdef_s.lower() not in val.lower():
-                v.append(f"default '{val}' stated but field.default is '{fdef}'")
-        elif not anchor_states_default(a):
-            v.append(f"default '{val}' stated but the record has no default and the anchor states none")
+        if v12:
+            fdef = simple_literal(f.get("default"))
+            if val.lower() in NEGATION_VALUE_WORDS:
+                pass                  # "default is not stated", "default: n/a", "default is a string": no literal claim
+            elif fdef is not None:
+                if val.lower() not in fdef.lower() and fdef.lower() not in val.lower():
+                    v.append(f"default '{val}' stated but field.default is '{f.get('default')}'")
+            elif not anchor_states_default(a):
+                v.append(f"default '{val}' stated but the record has no default and the anchor states none")
+        else:
+            fdef = f.get("default")
+            if fdef not in (None, "", []):
+                fdef_s = str(fdef)
+                if val.lower() not in fdef_s.lower() and fdef_s.lower() not in val.lower():
+                    v.append(f"default '{val}' stated but field.default is '{fdef}'")
+            elif not anchor_states_default(a):
+                v.append(f"default '{val}' stated but the record has no default and the anchor states none")
     # "default is X" where field.default exists but X not mentioned anywhere in the text
-    if f.get("default") not in (None, "", []) and AU.DEFAULT.search(t):
-        dv = str(f["default"])
+    fdef_s = (simple_literal(f.get("default")) if v12 else f.get("default"))
+    if fdef_s not in (None, "", []) and AU.DEFAULT.search(t):
+        dv = str(fdef_s)
         if len(dv) >= 2 and dv.lower() not in t.lower() and not re.search(r"\bdefaults?\b", t, re.I):
             v.append(f"field.default '{dv}' not stated in the text")
 
@@ -594,8 +703,8 @@ def agreement_violations(kind: str, text: str, fields: dict, anchor_text: str) -
     if kind == "config_path":
         for fld, table in (("role", ROLE_WORDS), ("access", ACCESS_WORDS)):
             val = f.get(fld)
-            if not val:
-                continue
+            if not val or (v12 and str(val) not in table):
+                continue                  # v1.2: no vocabulary row for this declared value: no conflict to test
             val = str(val)
             for name, words_ in table.items():
                 if name == val:
@@ -683,11 +792,19 @@ def gate_record(rec: dict, floors: dict | None = None, peers: DuplicateIndex | N
 
     # ---- G-L2 support ----------------------------------------------------
     mode = "strict"
-    if variant == "ling-gate-v1.1" and words(a) < SHORT_ANCHOR_WORDS:
+    short_anchor = words(a) < SHORT_ANCHOR_WORDS
+    if variant in ("ling-gate-v1.1", "ling-gate-v1.2") and short_anchor:
         mode = "loose"
-    sup = score_support(text, a, mode=mode, drop_below=drop_below)
+    leniency = variant == "ling-gate-v1.2" and words(a) < LENIENCY_WORDS
+    ev_vocab = ""
+    if variant == "ling-gate-v1.2" and short_anchor:
+        ev_vocab = field_vocab(fields)
+    sup_anchor = (a + "\n" + ev_vocab) if ev_vocab else a
+    sup = score_support(text, sup_anchor, mode=mode, drop_below=drop_below, leniency=leniency)
     gl2_pass = sup["mean"] >= mean_min
     gl2 = {"pass": gl2_pass, "mode": mode, "mean": sup["mean"], "mean_all_sentences": sup["mean_all_sentences"],
+           "mean_raw": sup["mean_raw"], "leniency": sup["leniency"],
+           "evidence_fields": bool(ev_vocab),
            "n_sentences": sup["n_sentences"], "n_kept": sup["n_kept"], "n_dropped": len(sup["dropped"]),
            "dropped": [{"sentence": d["sentence"][:200], "score": d["score"]} for d in sup["dropped"]],
            "sentences_ge_08": sup["sentences_ge_08"], "threshold": mean_min, "drop_below": drop_below}
@@ -745,7 +862,7 @@ def gate_record(rec: dict, floors: dict | None = None, peers: DuplicateIndex | N
     rules["G-L5"] = gl5
 
     # ---- G-L6 declared-field agreement -----------------------------------
-    viol = agreement_violations(kind, text, fields, a)
+    viol = agreement_violations(kind, text, fields, a, variant)
     rules["G-L6"] = {"pass": not viol, "violations": viol}
     for x in viol:
         failures.append(f"G-L6 {x}")
@@ -772,6 +889,7 @@ def gate_record(rec: dict, floors: dict | None = None, peers: DuplicateIndex | N
     metrics = {
         "words": n_words, "chars": len(text), "sentences": sup["n_sentences"],
         "mean_sentence_support": sup["mean"], "support_mode": mode,
+        "support_leniency": sup["leniency"], "mean_sentence_support_raw": sup["mean_raw"],
         "sentences_ge_08": sup["sentences_ge_08"],
         "invented_terms": invented, "literals": lits, "literal_support": gl3["literal_support"],
         "dup_hash": dh,

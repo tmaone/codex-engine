@@ -1,0 +1,1794 @@
+{
+ "meta": {
+  "schema": "LINGUAL-short-span-v1",
+  "round": "2-R69",
+  "generated": "2026-12-26T20:53:14Z",
+  "script": "probes/lingual/short_span_pilot.py",
+  "gate_versions": [
+   "ling-gate-v1",
+   "ling-gate-v1.1",
+   "ling-gate-v1.2"
+  ],
+  "rule_version": "ling-gate-v1.2",
+  "prompts": {
+   "system_knob": "P-knob-v2",
+   "env_var": "P-env-v2",
+   "config_path": "P-cfg-v2"
+  },
+  "sample": {
+   "schema": "lingual-short-span-sample-v1",
+   "round": "2-R69",
+   "seed": 20261227,
+   "created": "2026-12-26T20:28:22Z",
+   "source_sample": "data/lingual/pilot/sample.json (2-R68, same item ids)",
+   "counts": {
+    "env_var": 20,
+    "config_path": 20,
+    "system_knob": 60
+   },
+   "anchor_methods": {
+    "span": 3,
+    "block": 33,
+    "para": 4,
+    "t7-record": 60
+   },
+   "prompt_versions": {
+    "system_knob": "P-knob-v2",
+    "env_var": "P-env-v2",
+    "config_path": "P-cfg-v2"
+   },
+   "knob_layer_volatility": {
+    "kconfig-db": {
+     "layer": "L0",
+     "volatility": "static"
+    },
+    "sysctl-db": {
+     "layer": "L0",
+     "volatility": "slow"
+    },
+    "nix": {
+     "layer": "L2",
+     "volatility": "static"
+    }
+   },
+   "stats": {
+    "env_var:span": 3,
+    "env_var:block": 13,
+    "env_var:para": 4,
+    "config_path:block": 20,
+    "knob:kconfig:L0/static": 25,
+    "knob:sysctl:L0/slow": 15,
+    "knob:nix:L2/static": 20
+   }
+  },
+  "note": "same 100 item ids as 2-R68 (60 system_knob, 20 env_var, 20 config_path); before = 2-R68 records (v1 prompts, span anchors, ling-gate-v1.1); after = P-*-v2 prompts, block anchors, fields with n/a sentinel, ling-gate-v1.2"
+ },
+ "before_v11": {
+  "2b": {
+   "system_knob": {
+    "n": 60,
+    "pass_v11": 5,
+    "pass_v11_pct": 8.3,
+    "words_median": 14,
+    "support_median": 0.0,
+    "timing": {
+     "mean_s": 1.81,
+     "median_s": 1.85,
+     "p90_s": 2.15,
+     "min_s": 1.21,
+     "max_s": 3.03,
+     "total_s": 108.4,
+     "prompt_tokens_mean": 280.0,
+     "out_tokens_mean": 42.0,
+     "pred_per_s_median": 34.2
+    },
+    "extrapolation": {
+     "corpus_n": 46000,
+     "hours_mean_s": 23.1,
+     "hours_median_s": 23.6,
+     "corpus_note": "task brief (nix 28k descriptions, kconfig 17.6k, sysctl 1.3k)"
+    }
+   },
+   "env_var": {
+    "n": 20,
+    "pass_v11": 1,
+    "pass_v11_pct": 5.0,
+    "words_median": 26,
+    "support_median": 0.0,
+    "timing": {
+     "mean_s": 1.74,
+     "median_s": 1.69,
+     "p90_s": 2.04,
+     "min_s": 1.39,
+     "max_s": 2.43,
+     "total_s": 34.8,
+     "prompt_tokens_mean": 205.0,
+     "out_tokens_mean": 45.0,
+     "pred_per_s_median": 35.7
+    },
+    "extrapolation": {
+     "corpus_n": 10286,
+     "hours_mean_s": 5.0,
+     "hours_median_s": 4.8,
+     "corpus_note": "task brief (current card store: 5,121)"
+    }
+   },
+   "config_path": {
+    "n": 20,
+    "pass_v11": 1,
+    "pass_v11_pct": 5.0,
+    "words_median": 13,
+    "support_median": 0.0,
+    "timing": {
+     "mean_s": 1.82,
+     "median_s": 1.5,
+     "p90_s": 1.93,
+     "min_s": 1.18,
+     "max_s": 8.56,
+     "total_s": 36.5,
+     "prompt_tokens_mean": 191.0,
+     "out_tokens_mean": 49.0,
+     "pred_per_s_median": 35.3
+    },
+    "extrapolation": {
+     "corpus_n": 5943,
+     "hours_mean_s": 3.0,
+     "hours_median_s": 2.5,
+     "corpus_note": "task brief (current card store: 3,250)"
+    }
+   }
+  },
+  "4b": {
+   "system_knob": {
+    "n": 60,
+    "pass_v11": 7,
+    "pass_v11_pct": 11.7,
+    "words_median": 23,
+    "support_median": 0.0,
+    "timing": {
+     "mean_s": 4.69,
+     "median_s": 4.65,
+     "p90_s": 5.46,
+     "min_s": 3.93,
+     "max_s": 6.15,
+     "total_s": 281.7,
+     "prompt_tokens_mean": 280.0,
+     "out_tokens_mean": 59.0,
+     "pred_per_s_median": 18.4
+    },
+    "extrapolation": {
+     "corpus_n": 46000,
+     "hours_mean_s": 59.9,
+     "hours_median_s": 59.4,
+     "corpus_note": "task brief (nix 28k descriptions, kconfig 17.6k, sysctl 1.3k)"
+    }
+   },
+   "env_var": {
+    "n": 20,
+    "pass_v11": 2,
+    "pass_v11_pct": 10.0,
+    "words_median": 22,
+    "support_median": 0.8,
+    "timing": {
+     "mean_s": 3.41,
+     "median_s": 3.44,
+     "p90_s": 4.02,
+     "min_s": 2.62,
+     "max_s": 4.31,
+     "total_s": 68.2,
+     "prompt_tokens_mean": 205.0,
+     "out_tokens_mean": 41.0,
+     "pred_per_s_median": 18.1
+    },
+    "extrapolation": {
+     "corpus_n": 10286,
+     "hours_mean_s": 9.7,
+     "hours_median_s": 9.8,
+     "corpus_note": "task brief (current card store: 5,121)"
+    }
+   },
+   "config_path": {
+    "n": 20,
+    "pass_v11": 2,
+    "pass_v11_pct": 10.0,
+    "words_median": 16,
+    "support_median": 0.0,
+    "timing": {
+     "mean_s": 2.93,
+     "median_s": 2.96,
+     "p90_s": 3.53,
+     "min_s": 2.2,
+     "max_s": 3.55,
+     "total_s": 58.7,
+     "prompt_tokens_mean": 191.0,
+     "out_tokens_mean": 33.0,
+     "pred_per_s_median": 17.9
+    },
+    "extrapolation": {
+     "corpus_n": 5943,
+     "hours_mean_s": 4.8,
+     "hours_median_s": 4.9,
+     "corpus_note": "task brief (current card store: 3,250)"
+    }
+   }
+  }
+ },
+ "after_v11": {
+  "2b": {
+   "model": "qwen3.5-2b-q4_k_m",
+   "n": 100,
+   "variant": "ling-gate-v1.1",
+   "by_kind": {
+    "system_knob": {
+     "n": 60,
+     "pass": 10,
+     "pass_pct": 16.7,
+     "status": {
+      "pass": 10,
+      "below_floor": 0,
+      "rejected": 50
+     },
+     "fail_by_rule_records": {
+      "G-L1": 2,
+      "G-L2": 50,
+      "G-L3": 0,
+      "G-L4": 12,
+      "G-L5": 0,
+      "G-L6": 3,
+      "G-L7": 0
+     },
+     "fail_by_rule_lines": {
+      "G-L1": 2,
+      "G-L2": 50,
+      "G-L3": 0,
+      "G-L4": 13,
+      "G-L5": 0,
+      "G-L6": 3,
+      "G-L7": 0
+     },
+     "aspect_missing": {
+      "default": 8,
+      "meaning": 5
+     },
+     "words_median": 15,
+     "support_median": 0.667,
+     "support_median_raw": 0.625,
+     "support_mean": 0.509,
+     "invented_records": 0,
+     "parsed": 60,
+     "only_gl2": 34,
+     "pass_if_gl2_waived": 44,
+     "gl6_types": {
+      "default": 3
+     },
+     "timing": {
+      "mean_s": 1.9,
+      "median_s": 1.84,
+      "p90_s": 2.26,
+      "prompt_tokens_mean": 363.0,
+      "out_tokens_mean": 42.0,
+      "pred_per_s_median": 35.3
+     },
+     "extrapolation_hours": 24.3,
+     "corpus_n": 46000,
+     "examples": {
+      "G-L2": [
+       {
+        "record_id": "ling:t7/knob:kconfig:VIA_RHINE/system_knob/r1",
+        "failure": "G-L2 support 0.0 < 0.8 (dropped 1/1 sentences < 0.6)",
+        "text": "Selects VIA Rhine Ethernet support, marked as static with T7 evidence.",
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:t7/knob:kconfig:CPU_HWMON/system_knob/r1",
+        "failure": "G-L2 support 0.778 < 0.8",
+        "text": "Loongson-3 CPU HWMon driver for temperature sensor, type bool, no default stated.",
+        "support": 0.778
+       },
+       {
+        "record_id": "ling:t7/knob:kconfig:FB_PM3/system_knob/r1",
+        "failure": "G-L2 support 0.0 < 0.8 (dropped 1/1 sentences < 0.6)",
+        "text": "This knob enables 3DLabs Permedia3 chipset support, a boolean type with no units, read-only.",
+        "support": 0.0
+       }
+      ],
+      "G-L4": [
+       {
+        "record_id": "ling:t7/knob:kconfig:CPU_HWMON/system_knob/r1",
+        "failure": "G-L4 aspect meaning missing",
+        "text": "Loongson-3 CPU HWMon driver for temperature sensor, type bool, no default stated.",
+        "support": 0.778
+       },
+       {
+        "record_id": "ling:t7/knob:kconfig:SND_AZT1605/system_knob/r1",
+        "failure": "G-L4 aspect meaning missing",
+        "text": "Include Aztech AZT1605 driver support, compile as module named snd-azt1605, type bool, no default value.",
+        "support": 0.692
+       },
+       {
+        "record_id": "ling:t7/knob:kconfig:HID_A4TECH/system_knob/r1",
+        "failure": "G-L4 aspect default missing",
+        "text": "This knob enables support for A4TECH mice with two scroll wheels. It is a boolean type with no units. The value is set by the kernel configuration system.",
+        "support": 0.714
+       }
+      ],
+      "G-L1": [
+       {
+        "record_id": "ling:t7/knob:sysctl:vm.watermark_boost_factor/system_knob/r1",
+        "failure": "G-L1 below_floor (7 < 8)",
+        "text": "Boosts reclaim percentage for fragmented memory zones.",
+        "support": 0.667
+       },
+       {
+        "record_id": "ling:t7/knob:nix:networking.wireguard.interfaces.<name>.type/system_knob/r1",
+        "failure": "G-L1 below_floor (7 < 8)",
+        "text": "Selects wireguard interface type, default is wireguard.",
+        "support": 0.0
+       }
+      ],
+      "G-L6": [
+       {
+        "record_id": "ling:t7/knob:sysctl:fs.file-max/system_knob/r1",
+        "failure": "G-L6 default 'stated' stated but field.default is 'n/a'",
+        "text": "This knob limits open file descriptors for user daemons. The anchor states it relates to file-max and nr_open, which are read from /proc/sys/fs/file-max. No default value is stated.",
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:t7/knob:nix:services.osrm.extraFlags/system_knob/r1",
+        "failure": "G-L6 default 'an' stated but field.default is 'n/a'",
+        "text": "Adds extra command line arguments to osrm-routed. Type is a list of strings. Default is an empty list.",
+        "support": 0.667
+       },
+       {
+        "record_id": "ling:t7/knob:nix:services.prometheus.exporters.exportarr-readarr.firewallFilter/system_knob/r1",
+        "failure": "G-L6 default 'null' stated but field.default is 'n/a'",
+        "text": "This knob sets iptables firewall filter for prometheus exporters. It accepts null or string values. Default is null.",
+        "support": 0.0
+       }
+      ]
+     },
+     "knob_layer_volatility_echo_agreement_pct": 100.0
+    },
+    "env_var": {
+     "n": 20,
+     "pass": 1,
+     "pass_pct": 5.0,
+     "status": {
+      "pass": 1,
+      "below_floor": 0,
+      "rejected": 19
+     },
+     "fail_by_rule_records": {
+      "G-L1": 0,
+      "G-L2": 15,
+      "G-L3": 0,
+      "G-L4": 9,
+      "G-L5": 4,
+      "G-L6": 5,
+      "G-L7": 0
+     },
+     "fail_by_rule_lines": {
+      "G-L1": 0,
+      "G-L2": 15,
+      "G-L3": 0,
+      "G-L4": 9,
+      "G-L5": 4,
+      "G-L6": 5,
+      "G-L7": 0
+     },
+     "aspect_missing": {
+      "default_stated": 9
+     },
+     "words_median": 33,
+     "support_median": 0.667,
+     "support_median_raw": 0.354,
+     "support_mean": 0.516,
+     "invented_records": 0,
+     "parsed": 20,
+     "only_gl2": 5,
+     "pass_if_gl2_waived": 6,
+     "gl6_types": {
+      "default": 3,
+      "field.default": 2
+     },
+     "timing": {
+      "mean_s": 2.14,
+      "median_s": 2.12,
+      "p90_s": 2.56,
+      "prompt_tokens_mean": 307.0,
+      "out_tokens_mean": 53.0,
+      "pred_per_s_median": 35.7
+     },
+     "extrapolation_hours": 6.1,
+     "corpus_n": 10286,
+     "examples": {
+      "G-L2": [
+       {
+        "record_id": "ling:alpine-3.24-arm64-2026-12-26/env:SMTPHOST/env_var/r1",
+        "failure": "G-L2 support 0.0 < 0.8 (dropped 2/2 sentences < 0.6)",
+        "text": "SMTPHOST is a string variable that selects the server address for sending mail. It defaults to 127.0.0.1 and is read before other options.",
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:arch-arm64-2026-12-26/env:XDG_SESSION_TYPE/env_var/r1",
+        "failure": "G-L2 support 0.0 < 0.8 (dropped 1/1 sentences < 0.6)",
+        "text": "The XDG_SESSION_TYPE variable holds a string value that selects the user's preferred session type, such as x11 or wayland, which the display manager uses to determine the active session.",
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:fedora-45-arm64-2026-12-26/env:MFT/env_var/r1",
+        "failure": "G-L2 support 0.667 < 0.8 (dropped 3/4 sentences < 0.6)",
+        "text": "MFT controls the third generation read/write NTFS driver. It holds a string value. The anchor states it is read by the driver. No default, precedence, or behavior is stated.",
+        "support": 0.667
+       }
+      ],
+      "G-L4": [
+       {
+        "record_id": "ling:alpine-3.24-arm64-2026-12-26/env:SMTPHOST/env_var/r1",
+        "failure": "G-L4 aspect default_stated missing",
+        "text": "SMTPHOST is a string variable that selects the server address for sending mail. It defaults to 127.0.0.1 and is read before other options.",
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:arch-arm64-2026-12-26/env:XDG_SESSION_TYPE/env_var/r1",
+        "failure": "G-L4 aspect default_stated missing",
+        "text": "The XDG_SESSION_TYPE variable holds a string value that selects the user's preferred session type, such as x11 or wayland, which the display manager uses to determine the active session.",
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:gentoo-arm64-2026-12-26/env:SHELL/env_var/r1",
+        "failure": "G-L4 aspect default_stated missing",
+        "text": "SHELL selects the shell to run session scripts, using timing info. It holds a string value. The anchor states it uses $SHELL, the passwd database shell, or _PATH_BSHELL in order. It is read when re-running session typesc",
+        "support": 0.732
+       }
+      ],
+      "G-L6": [
+       {
+        "record_id": "ling:alpine-3.24-arm64-2026-12-26/env:SMTPHOST/env_var/r1",
+        "failure": "G-L6 default '127.0.0.1' stated but field.default is 'n/a'",
+        "text": "SMTPHOST is a string variable that selects the server address for sending mail. It defaults to 127.0.0.1 and is read before other options.",
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:debian-13-arm64-2026-12-26/env:NO_COLOR/env_var/r1",
+        "failure": "G-L6 field.default 'n/a' not stated in the text",
+        "text": "The NO_COLOR environment variable disables output colorization unless explicitly enabled by a command-line option. It holds a string value. The anchor states it is supported since version 2.41. It is read at runtime.",
+        "support": 0.8
+       },
+       {
+        "record_id": "ling:macos-27.3-arm64-2026-12-23/env:SSH_ASKPASS/env_var/r1",
+        "failure": "G-L6 default 'ssh-askpass' stated but field.default is 'n/a'",
+        "text": "SSH_ASKPASS is a string variable that selects an askpass program for OpenSSH authentication. It holds a path to a program, defaults to ssh-askpass, and is read when DISPLAY and SSH_ASKPASS are set.",
+        "support": 0.702
+       }
+      ],
+      "G-L5": [
+       {
+        "record_id": "ling:debian-13-arm64-2026-12-26/env:NO_COLOR/env_var/r1",
+        "failure": "G-L5 near-duplicate of ling:arch-arm64-2026-12-26/env:NO_COLOR/env_var/r1 (j=1.0)",
+        "text": "The NO_COLOR environment variable disables output colorization unless explicitly enabled by a command-line option. It holds a string value. The anchor states it is supported since version 2.41. It is read at runtime.",
+        "support": 0.8
+       },
+       {
+        "record_id": "ling:opensuse-tumbleweed-arm64-2026-12-26/env:EDITOR/env_var/r1",
+        "failure": "G-L5 near-duplicate of ling:gentoo-arm64-2026-12-26/env:EDITOR/env_var/r1 (j=1.0)",
+        "text": "The EDITOR variable specifies the default editor for -e mode. It holds a string value. The anchor states it is used when neither SUDO_EDITOR nor VISUAL is set. It is read at the start of the command line.",
+        "support": 0.667
+       },
+       {
+        "record_id": "ling:gentoo-arm64-2026-12-26/env:EDITOR/env_var/r1",
+        "failure": "G-L5 near-duplicate of ling:opensuse-tumbleweed-arm64-2026-12-26/env:EDITOR/env_var/r1 (j=1.0)",
+        "text": "The EDITOR variable specifies the default editor for -e mode. It holds a string value. The anchor states it is used when neither SUDO_EDITOR nor VISUAL is set. It is read at the start of the command line.",
+        "support": 0.667
+       }
+      ]
+     }
+    },
+    "config_path": {
+     "n": 20,
+     "pass": 0,
+     "pass_pct": 0.0,
+     "status": {
+      "pass": 0,
+      "below_floor": 0,
+      "rejected": 20
+     },
+     "fail_by_rule_records": {
+      "G-L1": 3,
+      "G-L2": 19,
+      "G-L3": 0,
+      "G-L4": 4,
+      "G-L5": 0,
+      "G-L6": 4,
+      "G-L7": 0
+     },
+     "fail_by_rule_lines": {
+      "G-L1": 3,
+      "G-L2": 19,
+      "G-L3": 0,
+      "G-L4": 4,
+      "G-L5": 0,
+      "G-L6": 5,
+      "G-L7": 0
+     },
+     "aspect_missing": {
+      "format": 3,
+      "default": 1
+     },
+     "words_median": 30,
+     "support_median": 0.0,
+     "support_median_raw": 0.152,
+     "support_mean": 0.144,
+     "invented_records": 0,
+     "parsed": 20,
+     "only_gl2": 11,
+     "pass_if_gl2_waived": 11,
+     "gl6_types": {
+      "role": 2,
+      "default": 3
+     },
+     "timing": {
+      "mean_s": 2.1,
+      "median_s": 1.93,
+      "p90_s": 2.87,
+      "prompt_tokens_mean": 267.0,
+      "out_tokens_mean": 55.0,
+      "pred_per_s_median": 35.7
+     },
+     "extrapolation_hours": 3.5,
+     "corpus_n": 5943,
+     "examples": {
+      "G-L2": [
+       {
+        "record_id": "ling:alpine-3.24-arm64-2026-12-26/cfg:/var/run/utmp/config_path/r1",
+        "failure": "G-L2 support 0.0 < 0.8 (dropped 1/1 sentences < 0.6)",
+        "text": "utmp file holds user data, read by runtime, no precedence stated.",
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:arch-arm64-2026-12-26/cfg:/proc/config_path/r1",
+        "failure": "G-L2 support 0.0 < 0.8 (dropped 3/3 sentences < 0.6)",
+        "text": "The program reads from /proc, which holds process information. The path contains a directory listing. Only the anchor states this.",
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:debian-13-arm64-2026-12-26/cfg:/etc/termcap/config_path/r1",
+        "failure": "G-L2 support 0.0 < 0.8 (dropped 4/4 sentences < 0.6)",
+        "text": "The program reads the file, which holds a termcap description. It contains lines with keys and values. Only the user reads it. No precedence or defaults are stated.",
+        "support": 0.0
+       }
+      ],
+      "G-L4": [
+       {
+        "record_id": "ling:alpine-3.24-arm64-2026-12-26/cfg:/var/run/utmp/config_path/r1",
+        "failure": "G-L4 aspect format missing",
+        "text": "utmp file holds user data, read by runtime, no precedence stated.",
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:debian-13-arm64-2026-12-26/cfg:/etc/termcap/config_path/r1",
+        "failure": "G-L4 aspect default missing",
+        "text": "The program reads the file, which holds a termcap description. It contains lines with keys and values. Only the user reads it. No precedence or defaults are stated.",
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:alpine-3.24-arm64-2026-12-26/cfg:/lib/ld.so/config_path/r1",
+        "failure": "G-L4 aspect format missing",
+        "text": "The program reads the path for dynamic linker run-time bindings. The path holds the location of the run-time linker/loader. The anchor states the path is read by the program. The anchor states the path holds the location",
+        "support": 0.0
+       }
+      ],
+      "G-L6": [
+       {
+        "record_id": "ling:alpine-3.24-arm64-2026-12-26/cfg:/var/run/utmp/config_path/r1",
+        "failure": "G-L6 role 'runtime' declared but the text names 'data'",
+        "text": "utmp file holds user data, read by runtime, no precedence stated.",
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:fedora-45-arm64-2026-12-26/cfg:/usr/share/groff/1.24.1/tmac/eqnrc/config_path/r1",
+        "failure": "G-L6 default 'stated' stated but the record has no default and the anchor states none",
+        "text": "The program reads the file, which holds the preprocessor configuration. It contains no keys or lines. No one reads it. No precedence or defaults are stated.",
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:fedora-45-arm64-2026-12-26/cfg:/usr/share/groff/1.24.1/tmac/eqnrc/config_path/r1",
+        "failure": "G-L6 role 'data' declared but the text names 'config'",
+        "text": "The program reads the file, which holds the preprocessor configuration. It contains no keys or lines. No one reads it. No precedence or defaults are stated.",
+        "support": 0.0
+       }
+      ],
+      "G-L1": [
+       {
+        "record_id": "ling:nixos-26.11-arm64-2026-12-26/cfg:/lib/ld.so/config_path/r1",
+        "failure": "G-L1 above_cap (61 > 50)",
+        "text": "The path holds the dynamic linker. It is read by the loader. The loader reads the file. The file contains a.out. The loader reads the file. The loader reads the file. The loader reads the file. The loader reads the file.",
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:nixos-26.11-arm64-2026-12-26/cfg:/etc/ld.so.cache/config_path/r1",
+        "failure": "G-L1 above_cap (53 > 50)",
+        "text": "The program reads this file for shared object search paths and tunables. It holds a compiled list of directories and candidate shared objects. The file contains tunables to be applied. It is read by the dynamic linker/lo",
+        "support": 0.857
+       },
+       {
+        "record_id": "ling:alpine-3.24-arm64-2026-12-26/cfg:/lib/ld.so/config_path/r1",
+        "failure": "G-L1 above_cap (129 > 50)",
+        "text": "The program reads the path for dynamic linker run-time bindings. The path holds the location of the run-time linker/loader. The anchor states the path is read by the program. The anchor states the path holds the location",
+        "support": 0.0
+       }
+      ]
+     }
+    }
+   }
+  },
+  "4b": {
+   "model": "qwen3.5-4b-q4_k_m",
+   "n": 100,
+   "variant": "ling-gate-v1.1",
+   "by_kind": {
+    "system_knob": {
+     "n": 60,
+     "pass": 15,
+     "pass_pct": 25.0,
+     "status": {
+      "pass": 15,
+      "below_floor": 0,
+      "rejected": 45
+     },
+     "fail_by_rule_records": {
+      "G-L1": 0,
+      "G-L2": 43,
+      "G-L3": 1,
+      "G-L4": 9,
+      "G-L5": 0,
+      "G-L6": 4,
+      "G-L7": 0
+     },
+     "fail_by_rule_lines": {
+      "G-L1": 0,
+      "G-L2": 43,
+      "G-L3": 1,
+      "G-L4": 9,
+      "G-L5": 0,
+      "G-L6": 4,
+      "G-L7": 0
+     },
+     "aspect_missing": {
+      "default": 9
+     },
+     "words_median": 22,
+     "support_median": 0.714,
+     "support_median_raw": 0.533,
+     "support_mean": 0.6,
+     "invented_records": 1,
+     "parsed": 60,
+     "only_gl2": 32,
+     "pass_if_gl2_waived": 47,
+     "gl6_types": {
+      "default": 4
+     },
+     "timing": {
+      "mean_s": 5.11,
+      "median_s": 4.99,
+      "p90_s": 5.85,
+      "prompt_tokens_mean": 363.0,
+      "out_tokens_mean": 60.0,
+      "pred_per_s_median": 18.5
+     },
+     "extrapolation_hours": 65.3,
+     "corpus_n": 46000,
+     "examples": {
+      "G-L2": [
+       {
+        "record_id": "ling:t7/knob:kconfig:VIA_RHINE/system_knob/r1",
+        "failure": "G-L2 support 0.667 < 0.8 (dropped 2/3 sentences < 0.6)",
+        "text": "This knob enables VIA Rhine network card support. Say Y here to build in, choose M here for a module. The module is named via-rhine.",
+        "support": 0.667
+       },
+       {
+        "record_id": "ling:t7/knob:kconfig:CPU_HWMON/system_knob/r1",
+        "failure": "G-L2 support 0.0 < 0.8 (dropped 2/2 sentences < 0.6)",
+        "text": "This knob enables the Loongson-3A/3B CPU Hwmon driver for temperature sensors. It is a boolean option where users say Y to enable or N to disable the driver.",
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:t7/knob:kconfig:COMEDI_CB_PCIMDAS/system_knob/r1",
+        "failure": "G-L2 support 0.709 < 0.8 (dropped 1/3 sentences < 0.6)",
+        "text": "This knob enables MeasurementComputing PCIM-DAS1602/16 and PCIe-DAS1602/16 support. It is a bool type. Choose M here to build as module cb_pcimdas.",
+        "support": 0.709
+       }
+      ],
+      "G-L4": [
+       {
+        "record_id": "ling:t7/knob:kconfig:HID_A4TECH/system_knob/r1",
+        "failure": "G-L4 aspect default missing",
+        "text": "This knob enables support for A4TECH mice with two scroll wheels. It is a boolean option read or set via kconfig.",
+        "support": 0.714
+       },
+       {
+        "record_id": "ling:t7/knob:kconfig:COMMON_CLK_MT8192_AUDSYS/system_knob/r1",
+        "failure": "G-L4 aspect default missing",
+        "text": "This knob enables the MediaTek MT8192 audsys clock driver. It is a boolean tristate option read via kconfig, defaulting to ARM64 when selected.",
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:t7/knob:nix:programs.nushell.plugins/system_knob/r1",
+        "failure": "G-L4 aspect default missing",
+        "text": "This knob specifies a list of nushell plugins for the registry file. The type is a list of packages. It is set by providing package names in the list.",
+        "support": 0.691
+       }
+      ],
+      "G-L6": [
+       {
+        "record_id": "ling:t7/knob:sysctl:vm.watermark_boost_factor/system_knob/r1",
+        "failure": "G-L6 default '15' stated but field.default is 'n/a'",
+        "text": "This knob controls reclaim levels during memory fragmentation. Units are fractions of 10,000. Set via sysctl. Default is 15,000.",
+        "support": 0.905
+       },
+       {
+        "record_id": "ling:t7/knob:nix:services.graphite.carbon.config/system_knob/r1",
+        "failure": "G-L6 default 'an' stated but field.default is 'n/a'",
+        "text": "This knob sets the content of the carbon configuration file as a string. It defaults to an empty string containing cache and logging interface settings.",
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:t7/knob:nix:systemd.sysupdate.transfers/system_knob/r1",
+        "failure": "G-L6 default 'an' stated but field.default is 'n/a'",
+        "text": "This knob specifies transfer file names and their configurations for systemd sysupdate. It accepts an attribute set of INI file sections containing null, booleans, integers, floats, strings, or lists. The default is an e",
+        "support": 0.75
+       }
+      ],
+      "G-L3": [
+       {
+        "record_id": "ling:t7/knob:sysctl:net.appletalk.aarp-tick-time/system_knob/r1",
+        "failure": "G-L3 invented ['/write']",
+        "text": "This knob controls Appletalk socket expiration check rates. The anchor describes related /proc/net directories but does not state units, read/write methods, or defaults for this knob.",
+        "support": 0.0
+       }
+      ]
+     },
+     "knob_layer_volatility_echo_agreement_pct": 100.0
+    },
+    "env_var": {
+     "n": 20,
+     "pass": 1,
+     "pass_pct": 5.0,
+     "status": {
+      "pass": 1,
+      "below_floor": 0,
+      "rejected": 19
+     },
+     "fail_by_rule_records": {
+      "G-L1": 0,
+      "G-L2": 14,
+      "G-L3": 0,
+      "G-L4": 16,
+      "G-L5": 4,
+      "G-L6": 3,
+      "G-L7": 0
+     },
+     "fail_by_rule_lines": {
+      "G-L1": 0,
+      "G-L2": 14,
+      "G-L3": 0,
+      "G-L4": 22,
+      "G-L5": 4,
+      "G-L6": 3,
+      "G-L7": 0
+     },
+     "aspect_missing": {
+      "default_stated": 13,
+      "effect": 9
+     },
+     "words_median": 22,
+     "support_median": 0.714,
+     "support_median_raw": 0.615,
+     "support_mean": 0.671,
+     "invented_records": 0,
+     "parsed": 20,
+     "only_gl2": 1,
+     "pass_if_gl2_waived": 2,
+     "gl6_types": {
+      "field.default": 3
+     },
+     "timing": {
+      "mean_s": 3.87,
+      "median_s": 3.72,
+      "p90_s": 4.72,
+      "prompt_tokens_mean": 307.0,
+      "out_tokens_mean": 42.0,
+      "pred_per_s_median": 18.3
+     },
+     "extrapolation_hours": 11.1,
+     "corpus_n": 10286,
+     "examples": {
+      "G-L2": [
+       {
+        "record_id": "ling:arch-arm64-2026-12-26/env:XDG_SESSION_TYPE/env_var/r1",
+        "failure": "G-L2 support 0.625 < 0.8 (dropped 1/2 sentences < 0.6)",
+        "text": "XDG_SESSION_TYPE is a string variable controlling the user's preferred session type. The anchor states it accepts values like",
+        "support": 0.625
+       },
+       {
+        "record_id": "ling:debian-13-arm64-2026-12-26/env:NO_COLOR/env_var/r1",
+        "failure": "G-L2 support 0.742 < 0.8",
+        "text": "NO_COLOR is a string variable that disables output colorization unless a command-line option explicitly enables it. Since version 2.41, it is supported.",
+        "support": 0.742
+       },
+       {
+        "record_id": "ling:fedora-45-arm64-2026-12-26/env:MFT/env_var/r1",
+        "failure": "G-L2 support 0.664 < 0.8",
+        "text": "The MFT variable is a string that controls whether the Third Generation Read/Write NTFS Driver shows metafiles in directory listings. Its default behavior hides these special NTFS structure files unless the show_sys_file",
+        "support": 0.664
+       }
+      ],
+      "G-L4": [
+       {
+        "record_id": "ling:arch-arm64-2026-12-26/env:XDG_SESSION_TYPE/env_var/r1",
+        "failure": "G-L4 aspect effect missing",
+        "text": "XDG_SESSION_TYPE is a string variable controlling the user's preferred session type. The anchor states it accepts values like",
+        "support": 0.625
+       },
+       {
+        "record_id": "ling:arch-arm64-2026-12-26/env:XDG_SESSION_TYPE/env_var/r1",
+        "failure": "G-L4 aspect default_stated missing",
+        "text": "XDG_SESSION_TYPE is a string variable controlling the user's preferred session type. The anchor states it accepts values like",
+        "support": 0.625
+       },
+       {
+        "record_id": "ling:debian-13-arm64-2026-12-26/env:NO_COLOR/env_var/r1",
+        "failure": "G-L4 aspect effect missing",
+        "text": "NO_COLOR is a string variable that disables output colorization unless a command-line option explicitly enables it. Since version 2.41, it is supported.",
+        "support": 0.742
+       }
+      ],
+      "G-L5": [
+       {
+        "record_id": "ling:debian-13-arm64-2026-12-26/env:NO_COLOR/env_var/r1",
+        "failure": "G-L5 near-duplicate of ling:arch-arm64-2026-12-26/env:NO_COLOR/env_var/r1 (j=1.0)",
+        "text": "NO_COLOR is a string variable that disables output colorization unless a command-line option explicitly enables it. Since version 2.41, it is supported.",
+        "support": 0.742
+       },
+       {
+        "record_id": "ling:opensuse-tumbleweed-arm64-2026-12-26/env:EDITOR/env_var/r1",
+        "failure": "G-L5 near-duplicate of ling:gentoo-arm64-2026-12-26/env:EDITOR/env_var/r1 (j=1.0)",
+        "text": "EDITOR is a string variable controlling the default editor for sudoedit's -e mode. It is read when neither SUDO_EDITOR nor VISUAL is set.",
+        "support": 0.8
+       },
+       {
+        "record_id": "ling:gentoo-arm64-2026-12-26/env:EDITOR/env_var/r1",
+        "failure": "G-L5 near-duplicate of ling:opensuse-tumbleweed-arm64-2026-12-26/env:EDITOR/env_var/r1 (j=1.0)",
+        "text": "EDITOR is a string variable controlling the default editor for sudoedit's -e mode. It is read when neither SUDO_EDITOR nor VISUAL is set.",
+        "support": 0.8
+       }
+      ],
+      "G-L6": [
+       {
+        "record_id": "ling:debian-13-arm64-2026-12-26/env:NO_COLOR/env_var/r1",
+        "failure": "G-L6 field.default 'n/a' not stated in the text",
+        "text": "NO_COLOR is a string variable that disables output colorization unless a command-line option explicitly enables it. Since version 2.41, it is supported.",
+        "support": 0.742
+       },
+       {
+        "record_id": "ling:opensuse-tumbleweed-arm64-2026-12-26/env:MAIL/env_var/r1",
+        "failure": "G-L6 field.default 'n/a' not stated in the text",
+        "text": "MAIL is a string variable controlling the mail spool for the target user when -i is used or env_reset is enabled in sudoers, unless MAIL is in env_keep.",
+        "support": 0.714
+       },
+       {
+        "record_id": "ling:arch-arm64-2026-12-26/env:NO_COLOR/env_var/r1",
+        "failure": "G-L6 field.default 'n/a' not stated in the text",
+        "text": "NO_COLOR is a string variable that disables output colorization unless a command-line option explicitly enables it. Since version 2.41, it is supported.",
+        "support": 0.742
+       }
+      ]
+     }
+    },
+    "config_path": {
+     "n": 20,
+     "pass": 0,
+     "pass_pct": 0.0,
+     "status": {
+      "pass": 0,
+      "below_floor": 0,
+      "rejected": 20
+     },
+     "fail_by_rule_records": {
+      "G-L1": 0,
+      "G-L2": 20,
+      "G-L3": 0,
+      "G-L4": 14,
+      "G-L5": 2,
+      "G-L6": 0,
+      "G-L7": 0
+     },
+     "fail_by_rule_lines": {
+      "G-L1": 0,
+      "G-L2": 20,
+      "G-L3": 0,
+      "G-L4": 15,
+      "G-L5": 2,
+      "G-L6": 0,
+      "G-L7": 0
+     },
+     "aspect_missing": {
+      "format": 14,
+      "what_read": 1
+     },
+     "words_median": 13,
+     "support_median": 0.625,
+     "support_median_raw": 0.625,
+     "support_mean": 0.379,
+     "invented_records": 0,
+     "parsed": 20,
+     "only_gl2": 4,
+     "pass_if_gl2_waived": 4,
+     "gl6_types": {},
+     "timing": {
+      "mean_s": 3.15,
+      "median_s": 3.14,
+      "p90_s": 3.84,
+      "prompt_tokens_mean": 267.0,
+      "out_tokens_mean": 31.0,
+      "pred_per_s_median": 17.9
+     },
+     "extrapolation_hours": 5.2,
+     "corpus_n": 5943,
+     "examples": {
+      "G-L2": [
+       {
+        "record_id": "ling:alpine-3.24-arm64-2026-12-26/cfg:/var/run/utmp/config_path/r1",
+        "failure": "G-L2 support 0.7 < 0.8",
+        "text": "The program reads the /var/run/utmp user accounting database configured through _PATH_UTMP in paths.h.",
+        "support": 0.7
+       },
+       {
+        "record_id": "ling:arch-arm64-2026-12-26/cfg:/proc/config_path/r1",
+        "failure": "G-L2 support 0.7 < 0.8",
+        "text": "This path identifies processes using files or sockets and holds the proc file system location.",
+        "support": 0.7
+       },
+       {
+        "record_id": "ling:debian-13-arm64-2026-12-26/cfg:/etc/termcap/config_path/r1",
+        "failure": "G-L2 support 0.727 < 0.8",
+        "text": "The program reads the default termcap terminal capability database from /etc/termcap to convert it into a terminfo description.",
+        "support": 0.727
+       }
+      ],
+      "G-L4": [
+       {
+        "record_id": "ling:alpine-3.24-arm64-2026-12-26/cfg:/var/run/utmp/config_path/r1",
+        "failure": "G-L4 aspect format missing",
+        "text": "The program reads the /var/run/utmp user accounting database configured through _PATH_UTMP in paths.h.",
+        "support": 0.7
+       },
+       {
+        "record_id": "ling:arch-arm64-2026-12-26/cfg:/proc/config_path/r1",
+        "failure": "G-L4 aspect format missing",
+        "text": "This path identifies processes using files or sockets and holds the proc file system location.",
+        "support": 0.7
+       },
+       {
+        "record_id": "ling:debian-13-arm64-2026-12-26/cfg:/etc/termcap/config_path/r1",
+        "failure": "G-L4 aspect format missing",
+        "text": "The program reads the default termcap terminal capability database from /etc/termcap to convert it into a terminfo description.",
+        "support": 0.727
+       }
+      ],
+      "G-L5": [
+       {
+        "record_id": "ling:gentoo-arm64-2026-12-26/cfg:/etc/sudo.conf/config_path/r1",
+        "failure": "G-L5 near-duplicate of ling:opensuse-tumbleweed-arm64-2026-12-26/cfg:/usr/etc/sudo.conf/config_path/r1 (j=1.0)",
+        "text": "The sudo.conf file holds front-end configuration for executing commands as another user.",
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:opensuse-tumbleweed-arm64-2026-12-26/cfg:/usr/etc/sudo.conf/config_path/r1",
+        "failure": "G-L5 near-duplicate of ling:gentoo-arm64-2026-12-26/cfg:/etc/sudo.conf/config_path/r1 (j=1.0)",
+        "text": "The sudo.conf file holds front-end configuration for executing commands as another user.",
+        "support": 0.0
+       }
+      ]
+     }
+    }
+   }
+  }
+ },
+ "after_v12": {
+  "2b": {
+   "model": "qwen3.5-2b-q4_k_m",
+   "n": 100,
+   "variant": "ling-gate-v1.2",
+   "by_kind": {
+    "system_knob": {
+     "n": 60,
+     "pass": 18,
+     "pass_pct": 30.0,
+     "status": {
+      "pass": 18,
+      "below_floor": 0,
+      "rejected": 42
+     },
+     "fail_by_rule_records": {
+      "G-L1": 2,
+      "G-L2": 39,
+      "G-L3": 0,
+      "G-L4": 5,
+      "G-L5": 0,
+      "G-L6": 1,
+      "G-L7": 0
+     },
+     "fail_by_rule_lines": {
+      "G-L1": 2,
+      "G-L2": 39,
+      "G-L3": 0,
+      "G-L4": 6,
+      "G-L5": 0,
+      "G-L6": 1,
+      "G-L7": 0
+     },
+     "aspect_missing": {
+      "meaning": 5,
+      "default": 1
+     },
+     "words_median": 15,
+     "support_median": 0.75,
+     "support_median_raw": 0.667,
+     "support_mean": 0.67,
+     "invented_records": 0,
+     "parsed": 60,
+     "only_gl2": 35,
+     "pass_if_gl2_waived": 53,
+     "gl6_types": {
+      "default": 1
+     },
+     "timing": {
+      "mean_s": 1.9,
+      "median_s": 1.84,
+      "p90_s": 2.26,
+      "prompt_tokens_mean": 363.0,
+      "out_tokens_mean": 42.0,
+      "pred_per_s_median": 35.3
+     },
+     "extrapolation_hours": 24.3,
+     "corpus_n": 46000,
+     "examples": {
+      "G-L2": [
+       {
+        "record_id": "ling:t7/knob:kconfig:VIA_RHINE/system_knob/r1",
+        "failure": "G-L2 support 0.667 < 0.8",
+        "text": "Selects VIA Rhine Ethernet support, marked as static with T7 evidence.",
+        "support": 0.667
+       },
+       {
+        "record_id": "ling:t7/knob:kconfig:FB_PM3/system_knob/r1",
+        "failure": "G-L2 support 0.0 < 0.8 (dropped 1/1 sentences < 0.6)",
+        "text": "This knob enables 3DLabs Permedia3 chipset support, a boolean type with no units, read-only.",
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:t7/knob:kconfig:SND_AZT1605/system_knob/r1",
+        "failure": "G-L2 support 0.75 < 0.8",
+        "text": "Include Aztech AZT1605 driver support, compile as module named snd-azt1605, type bool, no default value.",
+        "support": 0.75
+       }
+      ],
+      "G-L4": [
+       {
+        "record_id": "ling:t7/knob:kconfig:CPU_HWMON/system_knob/r1",
+        "failure": "G-L4 aspect meaning missing",
+        "text": "Loongson-3 CPU HWMon driver for temperature sensor, type bool, no default stated.",
+        "support": 0.875
+       },
+       {
+        "record_id": "ling:t7/knob:kconfig:SND_AZT1605/system_knob/r1",
+        "failure": "G-L4 aspect meaning missing",
+        "text": "Include Aztech AZT1605 driver support, compile as module named snd-azt1605, type bool, no default value.",
+        "support": 0.75
+       },
+       {
+        "record_id": "ling:t7/knob:kconfig:PINCTRL_SDM660/system_knob/r1",
+        "failure": "G-L4 aspect meaning missing",
+        "text": "Qualcomm SDM660 pin controller driver, type bool, read via kconfig, no default stated.",
+        "support": 0.778
+       }
+      ],
+      "G-L1": [
+       {
+        "record_id": "ling:t7/knob:sysctl:vm.watermark_boost_factor/system_knob/r1",
+        "failure": "G-L1 below_floor (7 < 8)",
+        "text": "Boosts reclaim percentage for fragmented memory zones.",
+        "support": 0.8
+       },
+       {
+        "record_id": "ling:t7/knob:nix:networking.wireguard.interfaces.<name>.type/system_knob/r1",
+        "failure": "G-L1 below_floor (7 < 8)",
+        "text": "Selects wireguard interface type, default is wireguard.",
+        "support": 0.6
+       }
+      ],
+      "G-L6": [
+       {
+        "record_id": "ling:t7/knob:sysctl:fs.file-max/system_knob/r1",
+        "failure": "G-L6 default 'stated' stated but the record has no default and the anchor states none",
+        "text": "This knob limits open file descriptors for user daemons. The anchor states it relates to file-max and nr_open, which are read from /proc/sys/fs/file-max. No default value is stated.",
+        "support": 0.0
+       }
+      ]
+     },
+     "knob_layer_volatility_echo_agreement_pct": 100.0
+    },
+    "env_var": {
+     "n": 20,
+     "pass": 7,
+     "pass_pct": 35.0,
+     "status": {
+      "pass": 7,
+      "below_floor": 0,
+      "rejected": 13
+     },
+     "fail_by_rule_records": {
+      "G-L1": 0,
+      "G-L2": 10,
+      "G-L3": 0,
+      "G-L4": 0,
+      "G-L5": 4,
+      "G-L6": 1,
+      "G-L7": 0
+     },
+     "fail_by_rule_lines": {
+      "G-L1": 0,
+      "G-L2": 10,
+      "G-L3": 0,
+      "G-L4": 0,
+      "G-L5": 4,
+      "G-L6": 1,
+      "G-L7": 0
+     },
+     "aspect_missing": {},
+     "words_median": 33,
+     "support_median": 0.8,
+     "support_median_raw": 0.438,
+     "support_mean": 0.689,
+     "invented_records": 0,
+     "parsed": 20,
+     "only_gl2": 8,
+     "pass_if_gl2_waived": 15,
+     "gl6_types": {
+      "default": 1
+     },
+     "timing": {
+      "mean_s": 2.14,
+      "median_s": 2.12,
+      "p90_s": 2.56,
+      "prompt_tokens_mean": 307.0,
+      "out_tokens_mean": 53.0,
+      "pred_per_s_median": 35.7
+     },
+     "extrapolation_hours": 6.1,
+     "corpus_n": 10286,
+     "examples": {
+      "G-L2": [
+       {
+        "record_id": "ling:alpine-3.24-arm64-2026-12-26/env:SMTPHOST/env_var/r1",
+        "failure": "G-L2 support 0.0 < 0.8 (dropped 2/2 sentences < 0.6)",
+        "text": "SMTPHOST is a string variable that selects the server address for sending mail. It defaults to 127.0.0.1 and is read before other options.",
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:arch-arm64-2026-12-26/env:XDG_SESSION_TYPE/env_var/r1",
+        "failure": "G-L2 support 0.6 < 0.8",
+        "text": "The XDG_SESSION_TYPE variable holds a string value that selects the user's preferred session type, such as x11 or wayland, which the display manager uses to determine the active session.",
+        "support": 0.6
+       },
+       {
+        "record_id": "ling:nixos-26.11-arm64-2026-12-26/env:MKE2FS_SYNC/env_var/r1",
+        "failure": "G-L2 support 0.794 < 0.8 (dropped 1/4 sentences < 0.6)",
+        "text": "MKE2FS_SYNC controls inode table initialization sync frequency. It is a non-zero integer value. The manual states it determines sync(2) call timing during initialization. No default, precedence, or read timing is mention",
+        "support": 0.794
+       }
+      ],
+      "G-L5": [
+       {
+        "record_id": "ling:debian-13-arm64-2026-12-26/env:NO_COLOR/env_var/r1",
+        "failure": "G-L5 near-duplicate of ling:arch-arm64-2026-12-26/env:NO_COLOR/env_var/r1 (j=1.0)",
+        "text": "The NO_COLOR environment variable disables output colorization unless explicitly enabled by a command-line option. It holds a string value. The anchor states it is supported since version 2.41. It is read at runtime.",
+        "support": 0.875
+       },
+       {
+        "record_id": "ling:opensuse-tumbleweed-arm64-2026-12-26/env:EDITOR/env_var/r1",
+        "failure": "G-L5 near-duplicate of ling:gentoo-arm64-2026-12-26/env:EDITOR/env_var/r1 (j=1.0)",
+        "text": "The EDITOR variable specifies the default editor for -e mode. It holds a string value. The anchor states it is used when neither SUDO_EDITOR nor VISUAL is set. It is read at the start of the command line.",
+        "support": 0.7
+       },
+       {
+        "record_id": "ling:gentoo-arm64-2026-12-26/env:EDITOR/env_var/r1",
+        "failure": "G-L5 near-duplicate of ling:opensuse-tumbleweed-arm64-2026-12-26/env:EDITOR/env_var/r1 (j=1.0)",
+        "text": "The EDITOR variable specifies the default editor for -e mode. It holds a string value. The anchor states it is used when neither SUDO_EDITOR nor VISUAL is set. It is read at the start of the command line.",
+        "support": 0.7
+       }
+      ],
+      "G-L6": [
+       {
+        "record_id": "ling:ubuntu-26.04-arm64-2026-12-26/env:RSYSLOG_DEBUGLOG/env_var/r1",
+        "failure": "G-L6 default 'specified' stated but the record has no default and the anchor states none",
+        "text": "RSYSLOG_DEBUGLOG sets the syslogd debug log file path. It holds a string path value. The variable is read at startup. No default is specified. No precedence is stated. No behavior is described beyond writing to the file.",
+        "support": 1.0
+       }
+      ]
+     }
+    },
+    "config_path": {
+     "n": 20,
+     "pass": 3,
+     "pass_pct": 15.0,
+     "status": {
+      "pass": 3,
+      "below_floor": 0,
+      "rejected": 17
+     },
+     "fail_by_rule_records": {
+      "G-L1": 3,
+      "G-L2": 15,
+      "G-L3": 0,
+      "G-L4": 0,
+      "G-L5": 0,
+      "G-L6": 3,
+      "G-L7": 0
+     },
+     "fail_by_rule_lines": {
+      "G-L1": 3,
+      "G-L2": 15,
+      "G-L3": 0,
+      "G-L4": 0,
+      "G-L5": 0,
+      "G-L6": 4,
+      "G-L7": 0
+     },
+     "aspect_missing": {},
+     "words_median": 30,
+     "support_median": 0.0,
+     "support_median_raw": 0.268,
+     "support_mean": 0.365,
+     "invented_records": 0,
+     "parsed": 20,
+     "only_gl2": 11,
+     "pass_if_gl2_waived": 14,
+     "gl6_types": {
+      "role": 2,
+      "default": 2
+     },
+     "timing": {
+      "mean_s": 2.1,
+      "median_s": 1.93,
+      "p90_s": 2.87,
+      "prompt_tokens_mean": 267.0,
+      "out_tokens_mean": 55.0,
+      "pred_per_s_median": 35.7
+     },
+     "extrapolation_hours": 3.5,
+     "corpus_n": 5943,
+     "examples": {
+      "G-L2": [
+       {
+        "record_id": "ling:alpine-3.24-arm64-2026-12-26/cfg:/var/run/utmp/config_path/r1",
+        "failure": "G-L2 support 0.0 < 0.8 (dropped 1/1 sentences < 0.6)",
+        "text": "utmp file holds user data, read by runtime, no precedence stated.",
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:arch-arm64-2026-12-26/cfg:/proc/config_path/r1",
+        "failure": "G-L2 support 0.6 < 0.8 (dropped 2/3 sentences < 0.6)",
+        "text": "The program reads from /proc, which holds process information. The path contains a directory listing. Only the anchor states this.",
+        "support": 0.6
+       },
+       {
+        "record_id": "ling:debian-13-arm64-2026-12-26/cfg:/etc/termcap/config_path/r1",
+        "failure": "G-L2 support 0.0 < 0.8 (dropped 4/4 sentences < 0.6)",
+        "text": "The program reads the file, which holds a termcap description. It contains lines with keys and values. Only the user reads it. No precedence or defaults are stated.",
+        "support": 0.0
+       }
+      ],
+      "G-L6": [
+       {
+        "record_id": "ling:alpine-3.24-arm64-2026-12-26/cfg:/var/run/utmp/config_path/r1",
+        "failure": "G-L6 role 'runtime' declared but the text names 'data'",
+        "text": "utmp file holds user data, read by runtime, no precedence stated.",
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:fedora-45-arm64-2026-12-26/cfg:/usr/share/groff/1.24.1/tmac/eqnrc/config_path/r1",
+        "failure": "G-L6 default 'stated' stated but the record has no default and the anchor states none",
+        "text": "The program reads the file, which holds the preprocessor configuration. It contains no keys or lines. No one reads it. No precedence or defaults are stated.",
+        "support": 1.0
+       },
+       {
+        "record_id": "ling:fedora-45-arm64-2026-12-26/cfg:/usr/share/groff/1.24.1/tmac/eqnrc/config_path/r1",
+        "failure": "G-L6 role 'data' declared but the text names 'config'",
+        "text": "The program reads the file, which holds the preprocessor configuration. It contains no keys or lines. No one reads it. No precedence or defaults are stated.",
+        "support": 1.0
+       }
+      ],
+      "G-L1": [
+       {
+        "record_id": "ling:nixos-26.11-arm64-2026-12-26/cfg:/lib/ld.so/config_path/r1",
+        "failure": "G-L1 above_cap (61 > 50)",
+        "text": "The path holds the dynamic linker. It is read by the loader. The loader reads the file. The file contains a.out. The loader reads the file. The loader reads the file. The loader reads the file. The loader reads the file.",
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:nixos-26.11-arm64-2026-12-26/cfg:/etc/ld.so.cache/config_path/r1",
+        "failure": "G-L1 above_cap (53 > 50)",
+        "text": "The program reads this file for shared object search paths and tunables. It holds a compiled list of directories and candidate shared objects. The file contains tunables to be applied. It is read by the dynamic linker/lo",
+        "support": 0.887
+       },
+       {
+        "record_id": "ling:alpine-3.24-arm64-2026-12-26/cfg:/lib/ld.so/config_path/r1",
+        "failure": "G-L1 above_cap (129 > 50)",
+        "text": "The program reads the path for dynamic linker run-time bindings. The path holds the location of the run-time linker/loader. The anchor states the path is read by the program. The anchor states the path holds the location",
+        "support": 0.667
+       }
+      ]
+     }
+    }
+   }
+  },
+  "4b": {
+   "model": "qwen3.5-4b-q4_k_m",
+   "n": 100,
+   "variant": "ling-gate-v1.2",
+   "by_kind": {
+    "system_knob": {
+     "n": 60,
+     "pass": 31,
+     "pass_pct": 51.7,
+     "status": {
+      "pass": 31,
+      "below_floor": 0,
+      "rejected": 29
+     },
+     "fail_by_rule_records": {
+      "G-L1": 0,
+      "G-L2": 29,
+      "G-L3": 1,
+      "G-L4": 0,
+      "G-L5": 0,
+      "G-L6": 0,
+      "G-L7": 0
+     },
+     "fail_by_rule_lines": {
+      "G-L1": 0,
+      "G-L2": 29,
+      "G-L3": 1,
+      "G-L4": 0,
+      "G-L5": 0,
+      "G-L6": 0,
+      "G-L7": 0
+     },
+     "aspect_missing": {},
+     "words_median": 22,
+     "support_median": 0.8,
+     "support_median_raw": 0.535,
+     "support_mean": 0.738,
+     "invented_records": 1,
+     "parsed": 60,
+     "only_gl2": 28,
+     "pass_if_gl2_waived": 59,
+     "gl6_types": {},
+     "timing": {
+      "mean_s": 5.11,
+      "median_s": 4.99,
+      "p90_s": 5.85,
+      "prompt_tokens_mean": 363.0,
+      "out_tokens_mean": 60.0,
+      "pred_per_s_median": 18.5
+     },
+     "extrapolation_hours": 65.3,
+     "corpus_n": 46000,
+     "examples": {
+      "G-L2": [
+       {
+        "record_id": "ling:t7/knob:kconfig:CPU_HWMON/system_knob/r1",
+        "failure": "G-L2 support 0.667 < 0.8 (dropped 1/2 sentences < 0.6)",
+        "text": "This knob enables the Loongson-3A/3B CPU Hwmon driver for temperature sensors. It is a boolean option where users say Y to enable or N to disable the driver.",
+        "support": 0.667
+       },
+       {
+        "record_id": "ling:t7/knob:kconfig:FB_PM3/system_knob/r1",
+        "failure": "G-L2 support 0.778 < 0.8 (dropped 1/2 sentences < 0.6)",
+        "text": "This knob enables the frame buffer driver for the 3DLabs Permedia3 chipset used in specific boards. It is a boolean type setting.",
+        "support": 0.778
+       },
+       {
+        "record_id": "ling:t7/knob:kconfig:USB_GSPCA_SPCA506/system_knob/r1",
+        "failure": "G-L2 support 0.75 < 0.8 (dropped 1/2 sentences < 0.6)",
+        "text": "This knob enables the SPCA506 USB camera driver. Set to Y for built-in support or M for a module named gspca_spca506.",
+        "support": 0.75
+       }
+      ],
+      "G-L3": [
+       {
+        "record_id": "ling:t7/knob:sysctl:net.appletalk.aarp-tick-time/system_knob/r1",
+        "failure": "G-L3 invented ['/write']",
+        "text": "This knob controls Appletalk socket expiration check rates. The anchor describes related /proc/net directories but does not state units, read/write methods, or defaults for this knob.",
+        "support": 0.0
+       }
+      ]
+     },
+     "knob_layer_volatility_echo_agreement_pct": 100.0
+    },
+    "env_var": {
+     "n": 20,
+     "pass": 5,
+     "pass_pct": 25.0,
+     "status": {
+      "pass": 5,
+      "below_floor": 0,
+      "rejected": 15
+     },
+     "fail_by_rule_records": {
+      "G-L1": 0,
+      "G-L2": 9,
+      "G-L3": 0,
+      "G-L4": 2,
+      "G-L5": 4,
+      "G-L6": 0,
+      "G-L7": 0
+     },
+     "fail_by_rule_lines": {
+      "G-L1": 0,
+      "G-L2": 9,
+      "G-L3": 0,
+      "G-L4": 2,
+      "G-L5": 4,
+      "G-L6": 0,
+      "G-L7": 0
+     },
+     "aspect_missing": {
+      "effect": 2
+     },
+     "words_median": 22,
+     "support_median": 0.857,
+     "support_median_raw": 0.692,
+     "support_mean": 0.82,
+     "invented_records": 0,
+     "parsed": 20,
+     "only_gl2": 9,
+     "pass_if_gl2_waived": 14,
+     "gl6_types": {},
+     "timing": {
+      "mean_s": 3.87,
+      "median_s": 3.72,
+      "p90_s": 4.72,
+      "prompt_tokens_mean": 307.0,
+      "out_tokens_mean": 42.0,
+      "pred_per_s_median": 18.3
+     },
+     "extrapolation_hours": 11.1,
+     "corpus_n": 10286,
+     "examples": {
+      "G-L2": [
+       {
+        "record_id": "ling:arch-arm64-2026-12-26/env:XDG_SESSION_TYPE/env_var/r1",
+        "failure": "G-L2 support 0.714 < 0.8 (dropped 1/2 sentences < 0.6)",
+        "text": "XDG_SESSION_TYPE is a string variable controlling the user's preferred session type. The anchor states it accepts values like",
+        "support": 0.714
+       },
+       {
+        "record_id": "ling:fedora-45-arm64-2026-12-26/env:MFT/env_var/r1",
+        "failure": "G-L2 support 0.766 < 0.8",
+        "text": "The MFT variable is a string that controls whether the Third Generation Read/Write NTFS Driver shows metafiles in directory listings. Its default behavior hides these special NTFS structure files unless the show_sys_file",
+        "support": 0.766
+       },
+       {
+        "record_id": "ling:macos-27.3-arm64-2026-12-23/env:DISPLAY/env_var/r1",
+        "failure": "G-L2 support 0.769 < 0.8",
+        "text": "This string variable controls SSH passphrase input via X11 or askpass programs when DISPLAY is set, with no stated values, defaults, precedence, or read timing.",
+        "support": 0.769
+       }
+      ],
+      "G-L5": [
+       {
+        "record_id": "ling:debian-13-arm64-2026-12-26/env:NO_COLOR/env_var/r1",
+        "failure": "G-L5 near-duplicate of ling:arch-arm64-2026-12-26/env:NO_COLOR/env_var/r1 (j=1.0)",
+        "text": "NO_COLOR is a string variable that disables output colorization unless a command-line option explicitly enables it. Since version 2.41, it is supported.",
+        "support": 1.0
+       },
+       {
+        "record_id": "ling:opensuse-tumbleweed-arm64-2026-12-26/env:EDITOR/env_var/r1",
+        "failure": "G-L5 near-duplicate of ling:gentoo-arm64-2026-12-26/env:EDITOR/env_var/r1 (j=1.0)",
+        "text": "EDITOR is a string variable controlling the default editor for sudoedit's -e mode. It is read when neither SUDO_EDITOR nor VISUAL is set.",
+        "support": 1.0
+       },
+       {
+        "record_id": "ling:gentoo-arm64-2026-12-26/env:EDITOR/env_var/r1",
+        "failure": "G-L5 near-duplicate of ling:opensuse-tumbleweed-arm64-2026-12-26/env:EDITOR/env_var/r1 (j=1.0)",
+        "text": "EDITOR is a string variable controlling the default editor for sudoedit's -e mode. It is read when neither SUDO_EDITOR nor VISUAL is set.",
+        "support": 1.0
+       }
+      ],
+      "G-L4": [
+       {
+        "record_id": "ling:fedora-45-arm64-2026-12-26/env:OLDPWD/env_var/r1",
+        "failure": "G-L4 aspect effect missing",
+        "text": "HOME shell variable. If DIR is \"-\", it is converted to $OLDPWD.",
+        "support": 1.0
+       },
+       {
+        "record_id": "ling:alpine-3.24-arm64-2026-12-26/env:POSIXLY_CORRECT/env_var/r1",
+        "failure": "G-L4 aspect effect missing",
+        "text": "POSIXLY_CORRECT is a string variable that stops option processing when a nonoption argument is encountered.",
+        "support": 1.0
+       }
+      ]
+     }
+    },
+    "config_path": {
+     "n": 20,
+     "pass": 11,
+     "pass_pct": 55.0,
+     "status": {
+      "pass": 11,
+      "below_floor": 0,
+      "rejected": 9
+     },
+     "fail_by_rule_records": {
+      "G-L1": 0,
+      "G-L2": 9,
+      "G-L3": 0,
+      "G-L4": 1,
+      "G-L5": 2,
+      "G-L6": 0,
+      "G-L7": 0
+     },
+     "fail_by_rule_lines": {
+      "G-L1": 0,
+      "G-L2": 9,
+      "G-L3": 0,
+      "G-L4": 1,
+      "G-L5": 2,
+      "G-L6": 0,
+      "G-L7": 0
+     },
+     "aspect_missing": {
+      "what_read": 1
+     },
+     "words_median": 13,
+     "support_median": 0.833,
+     "support_median_raw": 0.714,
+     "support_mean": 0.617,
+     "invented_records": 0,
+     "parsed": 20,
+     "only_gl2": 6,
+     "pass_if_gl2_waived": 17,
+     "gl6_types": {},
+     "timing": {
+      "mean_s": 3.15,
+      "median_s": 3.14,
+      "p90_s": 3.84,
+      "prompt_tokens_mean": 267.0,
+      "out_tokens_mean": 31.0,
+      "pred_per_s_median": 17.9
+     },
+     "extrapolation_hours": 5.2,
+     "corpus_n": 5943,
+     "examples": {
+      "G-L2": [
+       {
+        "record_id": "ling:arch-arm64-2026-12-26/cfg:/proc/config_path/r1",
+        "failure": "G-L2 support 0.778 < 0.8",
+        "text": "This path identifies processes using files or sockets and holds the proc file system location.",
+        "support": 0.778
+       },
+       {
+        "record_id": "ling:fedora-45-arm64-2026-12-26/cfg:/usr/share/groff/1.24.1/tmac/eqnrc/config_path/r1",
+        "failure": "G-L2 support 0.667 < 0.8",
+        "text": "The program reads from /usr/share/groff/1.24.1/tmac/eqnrc to initialize the preprocessor for troff output, accepting any valid eqn input.",
+        "support": 0.667
+       },
+       {
+        "record_id": "ling:gentoo-arm64-2026-12-26/cfg:/etc/sudo.conf/config_path/r1",
+        "failure": "G-L2 support 0.0 < 0.8 (dropped 1/1 sentences < 0.6)",
+        "text": "The sudo.conf file holds front-end configuration for executing commands as another user.",
+        "support": 0.0
+       }
+      ],
+      "G-L5": [
+       {
+        "record_id": "ling:gentoo-arm64-2026-12-26/cfg:/etc/sudo.conf/config_path/r1",
+        "failure": "G-L5 near-duplicate of ling:opensuse-tumbleweed-arm64-2026-12-26/cfg:/usr/etc/sudo.conf/config_path/r1 (j=1.0)",
+        "text": "The sudo.conf file holds front-end configuration for executing commands as another user.",
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:opensuse-tumbleweed-arm64-2026-12-26/cfg:/usr/etc/sudo.conf/config_path/r1",
+        "failure": "G-L5 near-duplicate of ling:gentoo-arm64-2026-12-26/cfg:/etc/sudo.conf/config_path/r1 (j=1.0)",
+        "text": "The sudo.conf file holds front-end configuration for executing commands as another user.",
+        "support": 0.0
+       }
+      ],
+      "G-L4": [
+       {
+        "record_id": "ling:alpine-3.24-arm64-2026-12-26/cfg:/lib/ld.so/config_path/r1",
+        "failure": "G-L4 aspect what_read missing",
+        "text": "The dynamic linker run-time loader is /lib/ld.so.",
+        "support": 0.75
+       }
+      ]
+     }
+    }
+   }
+  }
+ },
+ "rule_only_v12_on_r68": {
+  "4b": {
+   "system_knob": {
+    "n": 60,
+    "pass": 23,
+    "pass_pct": 38.3,
+    "fail_by_rule_records": {
+     "G-L1": 0,
+     "G-L2": 34,
+     "G-L3": 3,
+     "G-L4": 1,
+     "G-L5": 0,
+     "G-L6": 7,
+     "G-L7": 0
+    },
+    "aspect_missing": {
+     "meaning": 1
+    },
+    "support_median": 0.75
+   },
+   "env_var": {
+    "n": 20,
+    "pass": 8,
+    "pass_pct": 40.0,
+    "fail_by_rule_records": {
+     "G-L1": 0,
+     "G-L2": 3,
+     "G-L3": 1,
+     "G-L4": 7,
+     "G-L5": 4,
+     "G-L6": 0,
+     "G-L7": 0
+    },
+    "aspect_missing": {
+     "effect": 4,
+     "type_stated": 3
+    },
+    "support_median": 1.0
+   },
+   "config_path": {
+    "n": 20,
+    "pass": 9,
+    "pass_pct": 45.0,
+    "fail_by_rule_records": {
+     "G-L1": 0,
+     "G-L2": 10,
+     "G-L3": 0,
+     "G-L4": 1,
+     "G-L5": 0,
+     "G-L6": 2,
+     "G-L7": 0
+    },
+    "aspect_missing": {
+     "what_read": 1
+    },
+    "support_median": 0.833
+   }
+  }
+ },
+ "prompt_anchor_only_v11_on_r69": {},
+ "excluded": {},
+ "retry_one_regeneration": {
+  "4b-greedy": {
+   "n": 43,
+   "flipped": 0,
+   "flipped_by_kind": {
+    "env_var": 0,
+    "config_path": 0,
+    "system_knob": 0
+   },
+   "temperature": null,
+   "top_k": null
+  },
+  "4b-t04": {
+   "n": 43,
+   "flipped": 11,
+   "flipped_by_kind": {
+    "env_var": 3,
+    "config_path": 0,
+    "system_knob": 8
+   },
+   "temperature": 0.4,
+   "top_k": 40
+  }
+ },
+ "rule_changes_v12": [
+  "G-L2 short-anchor leniency: anchor < 200 words -> a sentence with >= 3 content tokens is scored min(1.0, matched/(n_content-1)) (one unanchored content token forgiven); mean >= 0.80 and drop < 0.6 unchanged; sentences of 1-2 content tokens unchanged",
+  "G-L2 evidence vocabulary: for a span-anchored asset the support anchor is the anchor block + the record's declared field values (kind, type, knob_kind, values, format, role, access, default, layer, volatility, evidence_tier) - the fields protocol 26 \u00a74 gives the prompt",
+  "G-L4 env_var: default_stated required only where the record's default or the anchor carries a default (strict default-stated test: 'default is X', 'defaults to X', 'default: X', 'if unset'); effect accepts the verb stems of audit.ENV_EFFECT (controlling, setting, specifying ...)",
+  "G-L4 config_path: format required only where fields.format or the anchor carries it; role/access sentinel n/a",
+  "G-L4 system_knob / option.description: a default is required only where the anchor states a default value (strict test), not where the anchor merely uses the word 'default' as an adjective",
+  "G-L6: 'default is not stated' / 'default: n/a' / an article / a non-scalar field value ('[ ]', '{ }', a Kconfig block) is not a stated default; complex field defaults are not compared; role/access conflict is skipped when the declared value has no vocabulary row (runtime)",
+  "P4 sentinels: a declared field equal to the n/a sentinel carries no value and does not make an aspect required"
+ ],
+ "verdict": {
+  "system_knob": {
+   "produce_ready_4b": true,
+   "pass_v12": 51.7,
+   "model": "4b",
+   "prompt": "P-knob-v2",
+   "gate": "ling-gate-v1.2"
+  },
+  "env_var": {
+   "produce_ready_4b": false,
+   "qualification": "ENVIRONMENT-block subset only (13/20); 2B 7/13, 4B 4/13; 0/7 without a block",
+   "pass_v12": 25.0
+  },
+  "config_path": {
+   "produce_ready_4b": true,
+   "qualification": "FILES-block anchors only (20/20 of the sample); 5.2 h for 5,943 records",
+   "pass_v12": 55.0,
+   "model": "4b",
+   "prompt": "P-cfg-v2",
+   "gate": "ling-gate-v1.2"
+  }
+ },
+ "sample_diagnostics": {
+  "system_knob": {
+   "n": 60,
+   "anchor_words_p10": 13,
+   "anchor_words_median": 35,
+   "anchor_words_p90": 107,
+   "anchor_methods": {
+    "t7-record": 60
+   },
+   "fields_non_na": {
+    "default": 18,
+    "enumerator": 0,
+    "evidence_tier": 60,
+    "knob": 60,
+    "knob_kind": 60,
+    "layer": 60,
+    "type": 45,
+    "volatility": 60
+   }
+  },
+  "env_var": {
+   "n": 20,
+   "anchor_words_p10": 9,
+   "anchor_words_median": 22,
+   "anchor_words_p90": 150,
+   "anchor_methods": {
+    "span": 3,
+    "block": 13,
+    "para": 4
+   },
+   "fields_non_na": {
+    "default": 0,
+    "kind": 20,
+    "name": 20,
+    "related_option": 5,
+    "values": 0
+   }
+  },
+  "config_path": {
+   "n": 20,
+   "anchor_words_p10": 6,
+   "anchor_words_median": 14,
+   "anchor_words_p90": 33,
+   "anchor_methods": {
+    "block": 20
+   },
+   "fields_non_na": {
+    "access": 20,
+    "format": 6,
+    "path": 20,
+    "role": 20
+   }
+  }
+ }
+}

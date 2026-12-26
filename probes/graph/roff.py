@@ -606,6 +606,16 @@ class ManPage:
             out.append({"name": name, "section": secn, "line": ln})
         return out
 
+    def block_tag(self, b: dict) -> str:
+        """Rendered tag text of a scanned block of any kind (`.It`, `.IP`, `.TP`), one line."""
+        if b["kind"] == "it":
+            tag = render_mdoc(b["tag_raw"].split(), self.nm)
+        elif b["kind"] == "ip":
+            tag = self._ip_tag_text(b["tag_raw"])
+        else:
+            tag = render_tag_line(b["tag_raw"], self.nm)
+        return re.sub(r"\s+", " ", tag).strip()
+
     def option_blocks(self) -> list[dict]:
         """Blocks whose rendered tag starts with an option form.
 

@@ -12,12 +12,15 @@ One prompt per kind (`P-<kind>-v1`), each with an anchor, the structured fields 
 | `P-desc-opt-v1` (`option.description.md`) | `option.description` | synth | `JSON {text, claims[]}` | min 6, target 14, max 40 words |
 | `P-desc-val-v1` (`option.value_description.md`) | `option.value_description` | synth | `JSON {text}` | min 4, target 10, max 30 words |
 | `P-env-v1` (`env_var.md`) | `env_var` | synth | `JSON {text, precedence?, default?}` | min 6, target 20, max 50 words |
+| `P-env-v2` (`env_var.v2.md`) | `env_var` | synth | `JSON {text, precedence?, default?}` | min 6, target 20, max 50 words; 2-R69 — block anchor, no checklist echo, fields in the JSON |
 | `P-cfg-v1` (`config_path.md`) | `config_path` | synth | `JSON {text, format?}` | min 5, target 15, max 50 words |
+| `P-cfg-v2` (`config_path.v2.md`) | `config_path` | synth | `JSON {text, format?}` | min 5, target 15, max 50 words; 2-R69 — block anchor, no checklist echo, fields in the JSON |
 | `P-node-v1` (`graph_node_type.md`) | `graph_node_type` | authored | `JSON {text, example?}` | min 3, target 8, max 15 words |
 | `P-edge-v1` (`graph_edge_type.md`) | `graph_edge_type` | authored | `JSON {text, example?}` | min 4, target 12, max 25 words |
 | `P-verb-v1` (`query_verb.md`) | `query_verb` | authored | `JSON {text, example?}` | min 5, target 12, max 30 words |
 | `P-intent-v1` (`intent_class.md`) | `intent_class` | authored | `JSON {text, example?}` | min 3, target 10, max 20 words |
 | `P-knob-v1` (`system_knob.md`) | `system_knob` | synth | `JSON {text, layer, volatility}` | min 8, target 25, max 60 words |
+| `P-knob-v2` (`system_knob.v2.md`) | `system_knob` | synth | `JSON {text, layer, volatility}` | min 8, target 25, max 60 words; 2-R69 — declared layer/volatility returned in the JSON, no checklist echo, "say Y here" is not a default |
 | `P-err-v1` (`error_class.md`) | `error_class` | authored | `JSON {text}` | min 4, target 12, max 30 words |
 | `P-example-v1` (`example.md`) | `example` | extracted | `JSON {text}` | min 3, target 8, max 20 words, <= 300 chars |
 | `P-lex-v1` (`lexicon_term.md`) | `lexicon_term` | authored | `JSON {text}` | min 1, target 3, max 5 words (+ definition <= 25 words) |

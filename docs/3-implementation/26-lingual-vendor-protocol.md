@@ -308,3 +308,38 @@ required only where the anchor or the asset's `fields` carry them; a `system_kno
 `fields.layer` and `fields.volatility` (P-knob shape) — the 2-R44 pilot assets do not and fail G-L4.
 Calibration (2-R67): `docs/2-research/2-R67-lingual-gate-calibration.md`,
 `LINGUAL-gate-calibration.json`.
+
+## 15. Amendment — short-span kinds: rule version v1.2, prompts v2, block anchors (2-R69)
+
+`ling-gate-v1.2` is the rule version for span-anchored kinds (anchors shorter than 200 words); the
+thresholds of §5 and the floors are unchanged and v1 / v1.1 stay as written.
+
+- **G-L2 short-anchor leniency** — where the anchor is shorter than 200 words a sentence with ≥ 3
+  content tokens is scored `min(1.0, matched / (n_content − 1))`: one unanchored content token is
+  forgiven per sentence (a 1–3-sentence condensation of a 10–30-word block loses 0.80 on one word).
+  The mean ≥ 0.80 and the drop < 0.6 stay; sentences of 1–2 content tokens are scored as in v1.1.
+- **G-L2 evidence vocabulary** — the support anchor of a span-anchored asset is the anchor block
+  plus the record's declared field values (kind, type, knob_kind, values, format, role, access,
+  default, layer, volatility, evidence_tier): the structured fields §4 hands the prompt are evidence.
+- **P4 in the aspects** — env_var `default_stated` and config_path `format` are required only where
+  the record's field or the anchor carries them (as `config_path.default` already was); "the anchor
+  states a default" means a default *value* ("default is X", "defaults to X", "default: X", "if
+  unset"), not the adjective; the env effect aspect accepts the verb stems of `audit.ENV_EFFECT`
+  (controlling, setting, specifying …). A declared field equal to the `n/a` sentinel carries no value.
+- **G-L6** — "default is not stated", "default: n/a", an article or a non-scalar field value
+  (`[ ]`, `{ }`, a Kconfig block) is not a stated default; role/access conflicts are not tested for a
+  declared value with no vocabulary row (`runtime`).
+- **Prompts** — `P-knob-v2` (`lingual/prompts/system_knob.v2.md`, supersedes `P-knob-v1`), `P-env-v2`,
+  `P-cfg-v2`: the aspect checklist leaves the prose request, the structured fields are returned in
+  the JSON and not repeated as sentences, no "n/a" / "not stated" sentences, and a Kconfig build
+  instruction ("say Y here") is not a default. The v1 files stay.
+- **Anchors** — for `env_var` / `config_path` the anchor is the man page's ENVIRONMENT / FILES
+  **block** (`anchors.field_block_anchor`: NAME line + tag + paragraph, span = the block); an env
+  record whose name is only mentioned in prose (`man-environment` on a sentence that is not an
+  ENVIRONMENT entry) is not a subject for production. Knob assets declare `fields.layer` and
+  `fields.volatility` from the protocol 25 class (L0/static kconfig, L0/slow sysctl, L2/static nix;
+  `n/a` when no class applies) and keep `fields.default` only when it is a scalar.
+
+Re-pilot (2-R69): `docs/2-research/2-R69-lingual-short-span-kinds.md`, `LINGUAL-short-span.json` —
+system_knob 4B 31/60 (51.7 %, 65 % with one T = 0.4 regeneration), config_path 4B 11/20 (55 %),
+env_var 5/20 (25 %; 0/7 where no ENVIRONMENT block exists).
