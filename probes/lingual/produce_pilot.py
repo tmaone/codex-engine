@@ -108,14 +108,14 @@ def na(v):
 
 
 # --------------------------------------------------------------------------- prompts
-def load_prompt(kind: str) -> dict:
-    txt = open(os.path.join(PROMPT_DIR, KIND_PROMPT[kind])).read()
+def load_prompt(kind: str, fname: str | None = None) -> dict:
+    txt = open(os.path.join(PROMPT_DIR, fname or KIND_PROMPT[kind])).read()
     pid = re.search(r"^prompt_id:\s*(\S+)", txt, re.M).group(1)
     system = re.search(r"## System\s*\n+\s*```[^\n]*\n(.*?)\n```", txt, re.S).group(1).strip()
     user = re.search(r"## User template\s*\n+\s*```[^\n]*\n(.*?)\n```", txt, re.S).group(1).strip()
     ver = re.search(r"^version:\s*(\S+)", txt, re.M).group(1)
     return {"prompt_id": pid, "version": ver, "system": system, "user": user,
-            "file": os.path.join("lingual", "prompts", KIND_PROMPT[kind])}
+            "file": os.path.join("lingual", "prompts", fname or KIND_PROMPT[kind])}
 
 
 def fill_template(template: str, mapping: dict) -> str:
@@ -133,6 +133,8 @@ def prompt_mapping(item: dict) -> dict:
     f = item["fields"]
     base = {"anchor": (item.get("anchor") or {}).get("quote", ""), "target": item.get("target"),
             "min": item.get("min"), "max": item.get("max")}
+    if item.get("context_text"):
+        base["context"] = item["context_text"]     # ctxplan-v1 fed context (P-*-v3 prompts, protocol 26 §4b)
     if kind == "card.description":
         base.update({"name": f.get("name"), "family": item.get("family"), "n_options": f.get("n_options"),
                      "available_words": f.get("available_words"),
@@ -157,6 +159,52 @@ def prompt_mapping(item: dict) -> dict:
 def build_prompt(item: dict, prompt: dict) -> tuple[str, str]:
     user = fill_template(prompt["user"], prompt_mapping(item))
     return prompt["system"], user
+
+
+V3_PROMPT = {"card.description": "card.description.v3.md", "option.description": "option.description.v3.md",
+             "env_var": "env_var.v3.md", "config_path": "config_path.v3.md", "system_knob": "system_knob.v3.md"}
+
+
+def prepare_plan(item: dict, con=None) -> dict:
+    """ctxplan-v1 context for a produce item (protocol 26 §4b): sets item['context_text'].
+
+    The plan is built from the card record (or the knob's T7 fields) + the item's main text; the
+    fed blocks are assembled for the prompt and the evidence text becomes the gate anchor.
+    """
+    import context as CX
+    kind = item["kind"]
+    f = item["fields"]
+    snap, prog = item.get("snapshot"), item.get("program")
+    main_text = ((item.get("anchor") or {}).get("quote") or "")
+    if kind == "card.description":
+        card = json.load(open(os.path.join("data", "cards", snap, prog, "card.json")))
+        src = {"card": card, "snap": snap, "program": prog, "family": item.get("family"),
+               "document": item.get("document") or ""}
+    elif kind == "option.description":
+        card = json.load(open(os.path.join("data", "cards", snap, prog, "card.json")))
+        forms = set((f.get("forms") or []) if isinstance(f.get("forms"), list) else [])
+        opt = next((o for o in (card.get("options", {}).get("value") or [])
+                    if forms & {x.get("form") for x in (o.get("forms") or [])}), None)
+        if opt is None:
+            raise ValueError(f"option record not found for {item['item_id']}")
+        src = {"card": card, "snap": snap, "program": prog, "family": item.get("family"), "record": opt,
+               "main_text": main_text, "anchor_kind": (item.get("anchor") or {}).get("kind")}
+    elif kind in ("env_var", "config_path"):
+        card = json.load(open(os.path.join("data", "cards", snap, prog, "card.json")))
+        key = "name" if kind == "env_var" else "path"
+        target = (item["subject"].get("id") or "").split(":", 1)[1]
+        coll = ((card.get("env_vars") if kind == "env_var" else card.get("config_files")) or {}).get("value") or []
+        rec = next((r for r in coll if r.get(key) == target), None)
+        if rec is None:
+            raise ValueError(f"{kind} record not found for {item['item_id']}")
+        src = {"card": card, "snap": snap, "program": prog, "family": item.get("family"), "record": rec,
+               "main_text": main_text}
+    else:
+        src = {"fields": f, "main_text": main_text, "snap": None}
+    plan = CX.build(kind, src, con if con is not None else CX.connect())
+    item["context_text"] = CX.assemble_for_produce(plan)
+    item["context_plan"] = plan
+    return plan
 
 
 def build_chat(system: str, user: str, chat: str) -> str:
@@ -611,6 +659,9 @@ def produce_one(item: dict, model: str, port: int, floors: dict, prompts: dict) 
         claims = None
         model_fields = {}
     anchor_text = item.get("document") if kind == "card.description" else item["anchor"]["quote"]
+    if item.get("context_plan") is not None:      # ctxplan-v1 feed (protocol 26 §4d): gate on the fed blocks
+        import context as CX
+        anchor_text = CX.evidence_for_produce(item["context_plan"])
     rec = {
         "record_id": record_id_for(item),
         "kind": kind,
@@ -631,6 +682,9 @@ def produce_one(item: dict, model: str, port: int, floors: dict, prompts: dict) 
         "family": item.get("family"),
     }
     rec["anchor"]["quote"] = (item["anchor"]["quote"] or "")[:400]
+    if item.get("context_plan") is not None:
+        import context as CX
+        rec["context"] = CX.context_record(item["context_plan"])
     if kind == "card.description":
         rec["document"] = item["document"][:AN.WINDOW_CHARS]
     if kind == "option.description":
@@ -656,18 +710,21 @@ def cmd_produce(args):
         items = [x for x in items if x["kind"] in want]
     if args.limit:
         items = items[:args.limit]
-    prompts = {k: load_prompt(k) for k in KIND_PROMPT}
+    prompts = {k: (load_prompt(k, V3_PROMPT[k]) if getattr(args, "feed", "flat") == "plan" else load_prompt(k))
+               for k in KIND_PROMPT}
     done = load_done(model)
     todo = [x for x in items if record_id_for(x) not in done]
     d = mkdir_model(model)
     out_p = os.path.join(d, "records.jsonl")
     log_p = os.path.join(d, "run_log.jsonl")
     port = args.port or MODELS[model]["port"]
-    print(f"{model}: sample {len(items)} todo {len(todo)} port {port}", flush=True)
+    print(f"{model}: sample {len(items)} todo {len(todo)} port {port} feed {getattr(args, 'feed', 'flat')}", flush=True)
     t0 = time.time()
     n = 0
     for i, item in enumerate(todo, 1):
         try:
+            if getattr(args, "feed", "flat") == "plan":
+                prepare_plan(item)
             rec, log = produce_one(item, model, port, floors, prompts)
         except Exception as e:
             print("ERR", item["item_id"], repr(e)[:200], flush=True)
@@ -675,8 +732,12 @@ def cmd_produce(args):
                 f.write(json.dumps({"item_id": item["item_id"], "error": repr(e)[:300]}) + "\n")
             continue
         # gate: v1 (normative) + v1.1
-        res1 = G.gate_record(rec, floors=floors, variant="ling-gate-v1")
-        res11 = G.gate_record(rec, floors=floors, variant="ling-gate-v1.1")
+        at = None
+        if item.get("context_plan") is not None:
+            import context as CX
+            at = CX.evidence_for_produce(item["context_plan"])
+        res1 = G.gate_record(rec, floors=floors, variant="ling-gate-v1", anchor_text=at)
+        res11 = G.gate_record(rec, floors=floors, variant="ling-gate-v1.1", anchor_text=at)
         rec["gate"] = res1["gate"]
         rec["metrics"] = res1["metrics"]
         rec["aspects"] = res1["aspects"]
@@ -1017,6 +1078,8 @@ def main():
     p.add_argument("--port", type=int, default=None)
     p.add_argument("--kinds", default="")
     p.add_argument("--limit", type=int, default=0)
+    p.add_argument("--feed", default="flat", choices=["flat", "plan"],
+                   help="flat = single anchor (P-*-v1/v2); plan = ctxplan-v1 blocks (P-*-v3, protocol 26 §4b)")
     sub.add_parser("report")
     r = sub.add_parser("release")
     r.add_argument("--release", default="2026-12-26.2")

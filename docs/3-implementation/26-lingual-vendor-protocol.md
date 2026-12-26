@@ -4,8 +4,8 @@
 |---|---|
 | **Status** | draft v0.1 (round 23), owner brief 2026-12-25: every part of the graph and all landscapes must be linguistically vendored, descriptions produced by the ultra tier (2-R42) and gated, with custom soft floors/caps per level. Companion to protocol `23` (ProgramCard), `24` (ProgramGraph), `25` (configuration state) — this is the normative text the study `2-R43` measures against |
 | **Basis** | `2-R43` (floors, audit, system index, web evidence); `2-R30` §7–8 (length rule, support gate); `2-R40` §3.1 (G8); `2-R41` (env/config records, 560 env names, 764 config paths); `2-R42` (ultra tier: Qwen4-35B-A3B IQ2_S, support 0.844, 53/53); `2-R26` §5(a2) closed-world gate; `2-R35` (71-case runtime set) |
-| **Data** | `docs/2-research/data/program-surface/LINGUAL-floors.json` (the table, normative values), `LINGUAL-audit.json` (today's state), `LINGUAL-system.json` (system-level index), `LINGUAL-web.json` (evidence), `LINGUAL-cases.json` (test cases) |
-| **Code** | `probes/lingual/{audit.py,system_index.py,floor_check.py,cases.py}` |
+| **Data** | `docs/2-research/data/program-surface/LINGUAL-floors.json` (the table, normative values), `LINGUAL-audit.json` (today's state), `LINGUAL-system.json` (system-level index), `LINGUAL-web.json` (evidence), `LINGUAL-cases.json` (test cases v1, 44 authored intents), `LINGUAL-cases-v2.json` (verification suite, 599 stratified record-derived cases), `LINGUAL-extraction-design.json` (2-R71 design + pilot) |
+| **Code** | `probes/lingual/{audit.py,system_index.py,floor_check.py,cases.py,cases_v2.py,context_pilot.py}`, `lingual/context.py` (context plans, §4b–§4d) |
 | **Not in v0.1** | non-English assets; the embedding index over assets; per-host canonical overlays of an asset (assets are per snapshot); runtime caching; the ultra-tier produce itself (2-R42 recipe runs it) |
 
 ---
@@ -343,3 +343,279 @@ thresholds of §5 and the floors are unchanged and v1 / v1.1 stay as written.
 Re-pilot (2-R69): `docs/2-research/2-R69-lingual-short-span-kinds.md`, `LINGUAL-short-span.json` —
 system_knob 4B 31/60 (51.7 %, 65 % with one T = 0.4 regeneration), config_path 4B 11/20 (55 %),
 env_var 5/20 (25 %; 0/7 where no ENVIRONMENT block exists).
+
+## 16. Amendment — lingual extraction design: §4b context plan, §4c mappable-field inventory, §4d textual sectioning (2-R71)
+
+The three subsections below are normative and belong after §4 in the reading order of this
+protocol (`§4b`, `§4c`, `§4d`). They implement the owner brief of 2026-12-26: *feed the context
+discretized — main plus additionals; extract per field/attribute of function, usage, config,
+tune, mappable attribute or characteristic, everything we capture and maintain; textual sectioning
+per item: a main block + context, or on-demand auxiliaries constructed upon dispatch in the
+runtime; everything designed, identified, expanded, mapped, verified before the main extraction.*
+
+- **Code**: `lingual/context.py` — `PLANS` (all 17 kinds), `build(kind, src, con)`,
+  `assemble(plan, include/only)`, `evidence_text(plan)`, `context_record(plan)`,
+  `dispatch(kind, src, want)`. **Prompts**: `P-desc-card-v3`, `P-desc-opt-v3`, `P-env-v3`,
+  `P-cfg-v3`, `P-knob-v3` (`lingual/prompts/<kind>.v3.md`; the v1/v2 files stay). **Verification
+  suite**: `probes/lingual/cases_v2.py` → `LINGUAL-cases-v2.json`. **Pilot**:
+  `probes/lingual/context_pilot.py`. **Report**: `docs/2-research/2-R71-lingual-extraction-design.md`,
+  `LINGUAL-extraction-design.json`.
+- §1–§15 stand unchanged: A1–A4, the floors/caps of §3, P1–P4 of §3.2, the gate of §5 (all
+  versions), the division of §6 (prose is free; aspects are checked on finished sentences) and the
+  release rules of §7. Nothing in §4b–§4d glues fields into prose; they only say **which evidence a
+  producer is shown and where the rest is kept**.
+
+### §4b — Context plan per kind (normative)
+
+A **context plan** for a kind K is a versioned object `ctxplan-v<N>/<kind>` (today `ctxplan-v1`),
+defined in `lingual/context.py:PLANS`. It replaces the single flat anchor of §4 with an ordered,
+labelled list of blocks:
+
+```json
+{
+  "plan_id": "ctxplan-v1/card.description",
+  "main":  {"id": "name_synopsis_desc", "role": "main", "feed": "feed", "source": "doc:NAME+SYNOPSIS+DESCRIPTION", "budget": 1600, "rule": "always …"},
+  "additional": [
+    {"id": "options_span", "role": "evidence", "feed": "feed", "source": "doc:OPTIONS", "budget": 3000, "rule": "section present"},
+    {"id": "see_also", "role": "pointers", "feed": "on-demand", "source": "doc:SEE ALSO", "budget": 400, "rule": "never fed"}
+  ]
+}
+```
+
+Rules (R1–R8):
+
+- **R1 — one main block, always.** The main block is the defining evidence of the kind (NAME /
+  SYNOPSIS + first paragraph for a card, the option quote span, the ENVIRONMENT block, the FILES
+  line, the man 5 paragraph or T7 record for a knob, the completion description, the type-table
+  row, the error text). The asset's `anchor.quote` is the main block (truncated to 400 chars for
+  cards); a plan without a non-empty main block is not producible.
+- **R2 — additional blocks are named, typed by role and budgeted.** `role` ∈ `evidence`
+  (prose evidence of the same page or record), `named-items` (structured names or vendor
+  descriptions: the card's options index, sibling tag lines, a T7 completion description, an
+  enumerator's options), `pointers` (cross-references), `metadata` (owner, version, package,
+  licence), `aux` (program line). `feed` = `feed` for `main | evidence | named-items`;
+  `on-demand` for `pointers | metadata | aux` — the latter are **never** given to the producing
+  model (§4d).
+- **R3 — inclusion rules.** `always`; `if present` (non-empty source); `if thin` (the main block's
+  DESCRIPTION body is < 60 words → `help_output` for cards); `never fed` (on-demand). An empty
+  source yields no block (`included: false`, `reason`); a block over budget is **cut at a
+  whitespace boundary**, not rejected. Budgets are chars.
+- **R4 — order and labels.** The producer reads the blocks in plan order, each rendered
+  `=== <id> [<role>] ===` then the text. Prompt text is reproducible byte-for-byte from the
+  record: `build` is a pure function of the record, its snapshot and the claims ledger.
+- **R5 — the support anchor is the fed context.** G-L2 and G-L3 score the text against
+  `evidence_text(plan)` = main + every fed additional block, in order; G-L4/G-L6 read the same
+  anchor; the v1.2 evidence vocabulary (§15) still adds the declared fields. `evidence_sha256` is
+  recorded. The old single-span anchor is the special case where only the main block is fed.
+- **R6 — closed world is kept per source.** `named-items` blocks come from the record or the
+  claims ledger (never from a model); a form named in the options index is a literal the card
+  already holds; `pointers` and `metadata` are never evidence.
+- **R7 — caps.** At most 12 fed blocks per kind; total fed budget ≤ 9,500 chars for
+  `card.description`, ≤ 2,200 for `option.description`, ≤ 2,200 for `env_var` / `config_path`,
+  ≤ 2,500 for `system_knob`. A plan change is a new plan version and a new prompt id (`P-*-v4`).
+- **R8 — the plan is per kind, not per program.** No per-program prompts; a program's evidence
+  decides which blocks are non-empty, not the plan.
+- **R9 — evidence-pack layout (default for the short-span kinds).** Where the anchor is a span
+  (option, env, config, knob), the default fed layout is an **evidence pack**: (a) the anchor
+  (main block) first; (b) the record's structured fields as short lines (`forms: …`, `kind: …`,
+  `role: …`, `layer: …`, `volatility: …`); (c) at most **3** relevant ledger claims (a completion
+  description, the `has_field` spec, an example); total **≤ 450 tokens (~1,800 chars)** per item.
+  An additional block that would exceed the pack budget is dropped from the feed in plan order and
+  stays an on-demand auxiliary. `card.description` is exempt from the 450-token pack (its anchor
+  is a document): main ≤ 1,600 chars + fed additionals to the R7 cap. (2-R72 P1.)
+- **R10 — invariant prefix (KV-prefix reuse).** The prompt layout is prefix-stable: the system
+  text and the fixed header of the user template (the plan's boilerplate and the block-label
+  convention) come first and are identical for every item of a kind; the variable parts — the
+  record's field lines, then the anchor and the additional blocks — follow in a fixed order, so a
+  llama.cpp / KV prefix cache can be reused across items of the same kind. A block text is never
+  moved into the system part. (2-R72 P9.)
+- **R11 — anchor quality before wording.** Block/span selection dominates both the gate and
+  citation support (the ALCE/G-Cite finding of 2-R72): where a plan chooses between a longer span
+  and a cleaner block (the man OPTIONS block over a help line, the ENVIRONMENT block over a prose
+  mention, the NAME+SYNOPSIS+DESCRIPTION head over a flat window), the cleaner block wins even at
+  extra chars; prompt wording is the weaker lever.
+
+**The 17 plans of `ctxplan-v1`** (main block; additional blocks `id: role, budget`; `†` =
+on-demand, never fed):
+
+| # | kind | main block (defining evidence) | additional blocks (role, char budget) | inclusion rules |
+|---|---|---|---|---|
+| 1 | `card.description` | `name_synopsis_desc` — doc NAME + SYNOPSIS (≤ 700) + first DESCRIPTION paragraph(s) (1,600) | `description_rest`: evidence 3,000; `options_span`: evidence 3,000; `options_index`: named-items 1,000 (card options[] forms + label, ≤ 40 lines); `environment`: evidence 600; `files`: evidence 600; `examples`: evidence 1,000; `exit_status`: evidence 400; `help_output`: evidence 1,200; `completion_spec`: named-items 600; `see_also`†: pointers 400; `package_metadata`†: metadata 300 | sections cut at heading; help_output only if DESCRIPTION body < 60 words; completion_spec if the claims ledger holds ≥ 1 option description for the program; SEE ALSO and package metadata never fed |
+| 2 | `card.synopsis` | `record_fields` — program name, family, first sentence(s) of the description (600) | — | always; on-demand `program`† aux 160 |
+| 3 | `card.usage` | `synopsis_usage` — SYNOPSIS section + `usage.invocations[]` (600) | `options_index`: named-items 600 | if the card has options |
+| 4 | `card.outcome` | `effects_exit` — EXIT STATUS section + `outcome.effects[]` (800) | `environment`: evidence 300; `files`: evidence 300; `examples`: evidence 400 | if present |
+| 5 | `option.label` | `option_span` — the option's tag line (300) | `options_neighbours`: named-items 300 | if siblings exist (label uniqueness) |
+| 6 | `option.description` | `option_span` — the option's quote span (man OPTIONS block or help line) (1,400) | `option_neighbours`: named-items 300 (forms of ≤ 4 neighbours each side); `help_span`: evidence 400 (help capture line of the option, when the anchor is a man span); `related_env_files`: evidence 300 (env/config records whose related_option is a form); `completion_spec`: evidence 300 (carapace/fig description + value domain); `program`†: aux 160; `package_metadata`†: metadata 200 | neighbours if the card lists the option; completion_spec if the ledger holds the option (label, long form, short-x) |
+| 7 | `option.value_description` | `value_span` — the value constraint span of the option (800) | `option_span_rest`: evidence 400; `value_domain`: named-items 300 | valued options only; domain if the ledger holds it |
+| 8 | `env_var` | `env_block` — the man ENVIRONMENT block (NAME line + tag + paragraph) (1,000) | `program`: evidence 160; `related_option`: evidence 500; `siblings`: named-items 200 (names only ≤ 6); `files`: evidence 300; `package_metadata`†: metadata 200 | related_option if fields.related_option names an option or an option's text names the variable; block anchor required (help/para anchors keep only program + siblings) |
+| 9 | `config_path` | `files_block` — the man FILES block (NAME line + tag + paragraph) (1,000) | `program`: evidence 160; `related_option`: evidence 500 (option whose text names the path basename ≥ 4 chars); `siblings`: named-items 200; `environment`: evidence 300; `package_metadata`†: metadata 200 | block anchor first (§15); sibling paths from card.config_files[] |
+| 10 | `graph_node_type` | `type_row` — the type-table row + one instance id (400) | `instances`†: aux 300 | always; on-demand instance list |
+| 11 | `graph_edge_type` | `type_row` — the row + one instance edge (400) | `instances`†: aux 300 | as 10 |
+| 12 | `query_verb` | `verb_spec` — the catalogue row: inputs typed, returned columns, scope (400) | `example_call`†: aux 300 | always |
+| 13 | `intent_class` | `class_row` — the class row + one utterance (400) | `routed_programs`†: aux 300 | always |
+| 14 | `system_knob` | `knob_record` — the T7 record: has_description + type/default/summary lines (1,200) | `knob_spec`: evidence 400 (has_field: kconfig prompt/defaults, sysctl namespace/doc_path, nix location; dependency sexps dropped); `knob_example`: evidence 300; `enumerator`: named-items 300 (options of the T2 enumerator card: sysctl, defaults, nix-env); `siblings`: named-items 200 (names only); `package_metadata`†: metadata 200 | knob_spec if a has_field record exists; enumerator if the knob kind maps to a card; man 5 paragraph is the main block when the knob is a file path (protocol 25 §3) |
+| 15 | `error_class` | `error_text` — the program error message + exit code (600) | `program`: evidence 160; `examples`: evidence 300 | if present |
+| 16 | `example` | `command_gloss` — the example command + card option forms (400) | `option_spans`: evidence 600 (spans of the flags used) | flags closed-world to the card |
+| 17 | `lexicon_term` | `term_instances` — the term's instances (300) | `definition_source`: evidence 200 | if a definition sentence exists |
+
+Implemented builders today: kinds 1, 6, 8, 9, 14 (the five produced kinds). Kinds 2–5, 7,
+10–13, 15–17 are declared in `PLANS` with the record-fields main block and no fed additional
+block; their builders are a later increment (protocol §12 item 2 still applies to option-level
+synth volume).
+
+### §4c — Mappable-field inventory (normative)
+
+Every field or attribute the system captures and maintains is either **mapped to a prose kind**
+(has an asset that states it), **structured-only** (a declared field the producer is given and
+the gate reads — never prose), or **needs auxiliary** (no prose kind yet, or the fact lives in
+another record that must be attached as a context block). The inventory is the checklist for
+"everything we capture and maintain"; a field in no class is a gap.
+
+**Program card** (`schemas/program-card.schema.json`, 1.1) — subject class `program`:
+
+| field | source record field | disposition | kind / block |
+|---|---|---|---|
+| name, family, snapshot, paths, real_path, kind, class, owner, version, impl_class, binary_sha256, man_date | `program.value.*` | structured-only | declared fields; `owner`/`version` → `package_metadata`† |
+| synopsis text | `synopsis.value.text` | prose kind | `card.synopsis`; main of `card.description` |
+| extractive description | `description.value.text` (+ `available_words`) | prose kind (extractive) | `card.description` (method extracted) |
+| synthesised description | `description_synth.value.text` | prose kind (synth) | `card.description` (method synth) |
+| usage invocations | `usage.value.invocations[]` | prose kind | `card.usage`; SYNOPSIS block |
+| inputs / outputs (streams, files, destinations) | `inputs.value[]`, `outputs.value[]` | **needs auxiliary** (no kind today; proposed `card.io`) | DESCRIPTION / OPTIONS spans, FILES, help |
+| outcome text, effects[], extensible | `outcome.value.*` | prose kind | `card.outcome`; EXIT STATUS block |
+| options[] (index) | `options.value[]` | structured-only names + per-option kinds | `options_index` block; `option.*` kinds |
+| positionals[] | `positionals.value[]` | structured-only; **needs auxiliary** (`card.operands`) | SYNOPSIS block (operand class of `card.synopsis`) |
+| references[] (see also, name, section) | `references.value[]` | structured-only | `see_also`† pointers (never fed) |
+| coverage (man/help/subhelp/completions/info/docdir/whatis/pkgdesc) | `coverage.value.*` | structured-only | inclusion rule for `help_output`; anchor routing |
+| config_files[] | `config_files.value[]` | prose kind per record | `config_path` |
+| env_vars[] | `env_vars.value[]` | prose kind per record | `env_var` |
+| disagreements[] | `disagreements[]` | structured-only (QC) | never prose |
+| undocumented_candidates[] | `undocumented_candidates[]` | structured-only (never a record, A4) | never prose |
+| subcommands[] | `subcommands[]` | structured-only; **needs auxiliary**: the `subcommand` record kind of §11 is still missing | DESCRIPTION/COMMANDS span |
+| gates, build_stats, record_ids, schema_version, card_id | `gates.*`, `build_stats.*`, `record_ids.*` | structured-only (internal) | — |
+
+**Option** — subject class `option`:
+
+| field | source record field | disposition | kind / block |
+|---|---|---|---|
+| forms (form, style, attachment) | `options[].forms[]` | structured-only (literals) | declared field; `options_index`, `option_neighbours` |
+| label | `options[].label` | prose kind | `option.label` (kebab-case, unique, G-L7) |
+| setting, arity, attachment | `options[].setting`, `arity`, `forms[].attachment` | structured-only | declared fields in the prompt |
+| description (extractive phrase) | `options[].description` | prose kind | `option.description`; `related_option` block of env/config |
+| value kind + value domain (constraint, enum members, units, range) | `options[].features`, `value_kind` | prose kind when valued | `option.value_description`; declared `value_kind` |
+| default | text of the record or anchor; no field today | **needs auxiliary** (a declared `default` field is proposed) | anchor span; aspect only where the anchor states a value (P4) |
+| interaction / restriction (implies, overrides, ignored, conflicts, cannot be used with) | not a field | **needs auxiliary** | `option_neighbours`; the anchor text |
+| consensus, origin, label_basis | `options[].*` | structured-only (build metadata) | — |
+| provenance / field_provenance / confidence | `options[].provenance` | structured-only | anchor selection |
+
+**Environment variable** — subject class `env`:
+
+| field | source record field | disposition | kind / block |
+|---|---|---|---|
+| name | `env_vars[].name` | structured-only (literal) | declared; `siblings` |
+| description | `env_vars[].description` | prose kind | `env_var` |
+| kind (path/string/bool/number/enum/list/other) | `env_vars[].kind` | structured-only | declared field (`kind`) |
+| default | `env_vars[].default` | structured-only + aspect (P4) | declared; text only if anchor states a value |
+| values (enum members) | `env_vars[].values` | structured-only | declared |
+| required | `env_vars[].required` | structured-only | no gate rule today; **needs auxiliary** (not yet in the declared vocabulary) |
+| related_option | `env_vars[].related_option` | structured-only + block | `related_option` (the option's span/record) |
+| type / effect / precedence / read_when | aspects in the text; not fields | prose aspects (G-L4) | anchor; `program` block |
+| evidence, confidence, field_provenance, provenance | `env_vars[].*` | structured-only | anchor selection (`env_block` / para / span) |
+
+**Configuration path** — subject class `config`:
+
+| field | source record field | disposition | kind / block |
+|---|---|---|---|
+| path | `config_files[].path` | structured-only (literal) | declared; `siblings` |
+| kind (file / dir / glob) | `config_files[].kind` | structured-only | **needs auxiliary** in the prompt (not declared today) |
+| role (config/state/cache/data/runtime/other) | `config_files[].role` | structured-only | declared field |
+| access (read/write/read-write) | `config_files[].access` | structured-only | declared field |
+| format (ini/json/…/null) | `config_files[].format` | structured-only + aspect (P4) | declared |
+| description | `config_files[].description` | prose kind | `config_path` |
+| precedence, default, who reads it and when | aspects in the text; no fields | prose aspects (G-L4) | anchor; `related_option`, `environment` |
+| evidence, confidence, field_provenance, provenance | `config_files[].*` | structured-only | anchor selection |
+
+**System knob** — subject class `knob` (protocol 25 §3, claims ledger T7):
+
+| field | source record field | disposition | kind / block |
+|---|---|---|---|
+| knob name (and subject id `knob:<source>:<name>`) | claim `subject` | structured-only (literal) | declared |
+| description | claim `has_description` | prose kind | `system_knob` (main `knob_record`) |
+| type, default, summary | claims `has_type`, `has_default`, `has_summary` | structured-only; scalar default only (`n/a` else) | declared fields + `knob_record` lines |
+| prompt / defaults / namespace / doc_path / location | claim `has_field` (record) | structured-only (Kconfig sexps dropped) | `knob_spec` block |
+| example | claim `has_example` | structured-only (evidence) | `knob_example` block |
+| layer (L0–L7), volatility (static/slow/dynamic/volatile), evidence tier (T1–T7) | protocol 25 class per source table; `evidence_tier` from the claim tier | structured-only (declared, echoed in JSON) | declared fields `layer`, `volatility` |
+| kind (file/dir/drop-in/env/kernel/defaults) | protocol 25 §3 | structured-only | declared `knob_kind` |
+| enumerator tool | protocol 25 §3.2 / §10 enumerator list | structured-only + block | `enumerator` (T2 card options) |
+| values / range, precedence | not fields | prose aspects where the anchor states them (P4) | anchor; `knob_spec` |
+| man 5 paragraph | protocol 25/27 doc page | prose kind (main block when present) | `system_knob` main (file-path knobs) |
+
+**Other subject classes** (kinds 3–4, 7, 10–17 of §3):
+
+| subject class | fields captured | disposition | kind / auxiliary |
+|---|---|---|---|
+| card usage / outcome | usage invocations, effects, exit status | prose kinds | `card.usage`, `card.outcome` |
+| option value | value kind, enum members, units, range, syntax | prose kind | `option.value_description` |
+| error class | when raised, meaning, remedy, exit-code mapping, message text | prose kind | `error_class`; program line + examples blocks |
+| example | command, gloss, flags (closed-world to the card) | prose kind | `example`; `option_spans` block |
+| lexicon term | term, definition, use, instances | prose kind | `lexicon_term`; definition source block |
+| intent class | user goal, action class, program family, one utterance | prose kind | `intent_class`; `routed_programs`† |
+| graph node type | category, what it denotes, one example id | prose kind | `graph_node_type`; `instances`† |
+| graph edge type | direction, relation verb, cardinality | prose kind | `graph_edge_type`; `instances`† |
+| query verb | return row, typed inputs, scope | prose kind | `query_verb`; `example_call`† |
+| capability record (protocol 31 §2) | `capability_id`, `name`, `description`, `aliases`, `members[]{program, family, equivalence, note, evidence}`, claims `provides`/`satisfies`/`gap`/`fills_gap`/`no_equivalent`, class | `description`: **needs a new kind** (`capability.py`-style one-paragraph asset; no §3 row today — a floor row is a prerequisite); `aliases`, `members`, `equivalence` structured-only | proposed `capability` kind; members block as `named-items` |
+| doc page (protocol 27 §4) | page id, family, section, name, NAME line, text, sha256, `options[]`, `environment[]`, `files[]`, `describes_knob` | prose subject by §13; page-level summary **needs a kind** | §13 subject; page NAME + first paragraph as main |
+
+Reading of the inventory: 12 of the 17 §3 kinds are covered by §4b plans today; the gaps that
+matter for the next extraction pass are `inputs`/`outputs` and `positionals` (no kind), option
+`default` and `interaction` (no record field; anchor only), `env_vars[].required`, config `kind`,
+and a `capability` kind. Each is marked **needs auxiliary** above.
+
+### §4d — Textual sectioning and on-demand auxiliaries (normative)
+
+- **D1 — the distribution of an item is main + auxiliaries.** An item's context is the main block
+  (pre-produced, attached to the record as `context.main`) plus the auxiliary blocks kept in the
+  store (`context.additional[]`, each by id, role, source, budget, chars, sha256). Nothing is
+  **pre-glued**: the asset record stores block references and hashes, never the concatenated
+  context text, and the prose text stays free (§6 stands: the aspect list is never glued into the
+  asset). `lingual/context.py` rebuilds any block deterministically from the record, its snapshot
+  and the claims ledger.
+- **D2 — what is fed at produce.** Only blocks with `feed = feed` (roles `main`, `evidence`,
+  `named-items`) are assembled for the producing model, labelled `=== <id> [<role>] ===`, in plan
+  order. `pointers`, `metadata` and `aux` blocks (`see_also`, `package_metadata`, `program`,
+  instances, …) are **never fed**: they cannot leak into the text or widen the support anchor.
+- **D3 — what is on demand.** The runtime assembles an auxiliary when the dispatch asks for it:
+  `context.dispatch(kind, src, want=["see_also", "package_metadata"])` returns the main block and
+  the requested blocks only (e.g. "what else is related", "who owns it"). The runtime never reads
+  a block that is not in the plan; the store answers without re-running a model.
+- **D4 — the gate anchor is the fed context.** `evidence_text(plan)` (main + fed additional
+  blocks) is the support anchor for G-L2/G-L3/G-L4/G-L6; `evidence_sha256` and each block's sha256
+  are recorded in the asset's `context` block, so a text can be re-gated from the record alone.
+  `anchor.quote` holds the main block only.
+- **D5 — budgets.** Blocks are cut at whitespace to their budget; a cut is recorded in
+  `chars` vs `budget`. A block whose source is missing is recorded with `included: false` and a
+  reason. The prompt is reproducible: same record, same plan, same bytes.
+- **D6 — the asset record gains one block** (protocol §2):
+
+```json
+"context": {
+  "plan_id": "ctxplan-v1/card.description", "version": "ctxplan-v1",
+  "main": {"id": "name_synopsis_desc", "role": "main", "feed": "feed", "source": "doc:NAME+SYNOPSIS+DESCRIPTION",
+           "budget": 1600, "chars": 1112, "sha256": "6a6614c557e56829", "included": true},
+  "additional": [{"id": "options_span", "role": "evidence", "feed": "feed", "source": "doc:OPTIONS",
+                  "budget": 3000, "chars": 2995, "sha256": "c5582bddd3b654db", "included": true}],
+  "n_fed": 5, "fed_chars": 5693, "aux_chars": 58, "evidence_sha256": "…"
+}
+```
+
+  The `producer.prompt_id` names the prompt version (`P-*-v3` for a plan-fed produce) and the
+  release records the plan version beside the prompt and gate versions (§7).
+- **D7 — runtime consumers.** §9 query 10 (route coverage) reads the main block + `named-items`;
+  the on-demand blocks are the runtime's to ask for. A card's `see_also` stays a pointer, not a
+  sentence: it is what the runtime can fan out to, never what the description claims.
+
+**Candidate next gate check (not required now; 2-R72 P2).** `G-L8 atomic-claim support` — split the
+text into atomic claims and score each against the anchor with a small NLI fact-checker
+(MiniCheck-355M/110M; the best sub-1B checkers measure 65–69 % on LLM-AggreFact). Until such a
+check exists, G-L2 stays a *precision proxy*: a G-L2 failure is paraphrase evidence, not proof of
+invention, and the produce-side fixes for G-L2 are the ones §4b already names — a cleaner anchor
+block (R11) and an evidence pack (R9).

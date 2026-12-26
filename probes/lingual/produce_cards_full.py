@@ -45,6 +45,7 @@ for _p in (os.path.join(REPO, "lingual"), os.path.join(REPO, "eval"), HERE):
 import gate as G  # noqa: E402
 import store as ST  # noqa: E402
 import anchors as AN  # noqa: E402
+import context as CTX  # noqa: E402
 import produce_pilot as PP  # noqa: E402
 
 ROOT = os.path.join(REPO, "data", "lingual", "cards-full")
@@ -59,6 +60,7 @@ SERVER_PID = os.path.join(ROOT, "llama-server.pid")
 
 KIND = "card.description"
 PROMPT_FILE = "card.description.md"
+PROMPT_FILE_PLAN = "card.description.v3.md"      # ctxplan-v1 feed (protocol 26 §4b/§4d)
 N_PREDICT = 2400
 MIN_WORDS = 400
 MAX_WORDS = 1000
@@ -312,8 +314,13 @@ def llm(prompt: str, n_predict: int, schema: dict, port: int, timeout: int = 900
 
 
 # --------------------------------------------------------------------------- record building
-def build_item(sel: dict, cap: int | None) -> tuple[dict, str]:
-    """The 2-R68 prompt item: 12k document window + structured fields, target words."""
+def build_item(sel: dict, cap: int | None, feed: str = "flat") -> tuple[dict, str]:
+    """The 2-R68 prompt item: 12k document window + structured fields, target words.
+
+    feed="plan" replaces the flat window with the ctxplan-v1/card.description context plan
+    (protocol 26 §4b/§4d): item["context_text"] = assembled fed blocks,
+    item["document"] = evidence text (the gate's support anchor), item["context_plan"] = the plan.
+    """
     p = os.path.join(REPO, sel["card_path"])
     c = json.load(open(p))
     snap, prog = sel["snapshot"], sel["program"]
@@ -332,6 +339,17 @@ def build_item(sel: dict, cap: int | None) -> tuple[dict, str]:
         "evidence": [{"kind": "document-window", "file": w.get("file"), "quote": q[:300]}],
         "min": MIN_WORDS, "target": target, "max": MAX_WORDS,
     }
+    if feed == "plan":
+        plan = CTX.build(KIND, {"card": c, "snap": snap, "program": prog, "family": sel["family"],
+                                "document": q}, CTX.connect())
+        if not plan["main"]["included"]:
+            raise ValueError(f"context plan has an empty main block for {prog} — not producible")
+        item["context_plan"] = plan
+        item["context_text"] = CTX.assemble_for_produce(plan)
+        item["document"] = CTX.evidence_for_produce(plan)
+        item["anchor"].update({"quote": plan["main"]["text"][:400], "kind": "context-plan-main",
+                               "block": plan["main"]["id"], "chars": plan["main"]["chars"],
+                               "plan_id": plan["plan_id"]})
     extractive = (((c.get("description") or {}).get("value") or {}).get("text") or "").strip()
     return item, extractive
 
@@ -534,7 +552,8 @@ def _on_signal(signum, frame):
 
 def cmd_produce(args) -> dict:
     floors = G.load_floors()
-    prompt = PP.load_prompt(KIND)
+    feed = getattr(args, "feed", "flat")
+    prompt = PP.load_prompt(KIND, PROMPT_FILE_PLAN if feed == "plan" else PROMPT_FILE)
     sel = load_selection(args.reselect)
     items = sel["items"]
     state = load_state(args.release)
@@ -547,7 +566,7 @@ def cmd_produce(args) -> dict:
     done = set(done_ids(records_file)) | set(state.get("done") or [])
     todo = [x for x in items if PP.record_id_for({"snapshot": x["snapshot"], "subject": {"id": f"prog:{x['program']}"},
                                                   "kind": KIND}) not in done]
-    log(f"produce: release {release_id} gate {variant} | selection {len(items)} | done {len(done)} | todo {len(todo)}")
+    log(f"produce: release {release_id} feed {feed} gate {variant} | selection {len(items)} | done {len(done)} | todo {len(todo)}")
     if args.limit:
         todo = todo[:args.limit]
 
@@ -555,7 +574,7 @@ def cmd_produce(args) -> dict:
     if args.dry_run:
         log(f"dry-run: {len(todo)} item(s), prompt {prompt['prompt_id']}, records -> {os.path.relpath(records_file, REPO)}")
         for x in todo[:max(1, args.limit or 3)]:
-            item, ext = build_item(x, args.target_cap)
+            item, ext = build_item(x, args.target_cap, feed)
             system, user = PP.build_prompt(item, prompt)
             chat = PP.build_chat(system, user, "ultra")
             log(f"dry-run: {x['item_id']} aw={x['available_words']} window_words={x['window_words']} "
@@ -602,7 +621,7 @@ def cmd_produce(args) -> dict:
                 break
             t0 = time.time()
             try:
-                item, ext = build_item(x, args.target_cap)
+                item, ext = build_item(x, args.target_cap, feed)
                 system, user = PP.build_prompt(item, prompt)
                 chat = PP.build_chat(system, user, "ultra")
             except Exception as e:
@@ -648,10 +667,12 @@ def cmd_produce(args) -> dict:
                 continue
 
             secs = round(time.time() - t0, 1)
+            if item.get("context_plan") is not None:
+                rec["context"] = CTX.context_record(item["context_plan"])   # protocol 26 §4d D6
             rec["produce"] = {"item_id": x["item_id"], "window_words": x["window_words"],
                               "window_short": x["window_short"], "prompt_chars": len(chat),
                               "target": item["target"], "llm_wall_s": tim["wall_s"], "secs": secs,
-                              "parsed": info.get("synth_status") != "empty",
+                              "parsed": info.get("synth_status") != "empty", "feed": feed,
                               "fallback": info["fallback"], "cut": info["cut"]}
             if info["fallback"]:
                 rec.setdefault("producer", {})["fallback"] = dict(rec["producer"].get("fallback") or {},
@@ -779,6 +800,8 @@ def main():
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--reselect", action="store_true")
     p.add_argument("--variant", default="ling-gate-v1.1", choices=list(G.GATE_VERSIONS))
+    p.add_argument("--feed", default="flat", choices=["flat", "plan"],
+                   help="flat = the 12k document window (P-desc-card-v1); plan = ctxplan-v1 blocks (P-desc-card-v3)")
     p.add_argument("--checkpoint", type=int, default=25)
     p.add_argument("--port", type=int, default=8092)
     p.add_argument("--ctx", type=int, default=32768)

@@ -1,0 +1,1418 @@
+{
+ "meta": {
+  "schema": "LINGUAL-extraction-design-v1",
+  "round": "2-R71",
+  "generated": "2026-12-26",
+  "report": "docs/2-research/2-R71-lingual-extraction-design.md",
+  "protocol": "docs/3-implementation/26-lingual-vendor-protocol.md \u00a716 (\u00a74b, \u00a74c, \u00a74d)",
+  "code": [
+   "lingual/context.py",
+   "lingual/prompts/*.v3.md",
+   "probes/lingual/cases_v2.py",
+   "probes/lingual/context_pilot.py",
+   "probes/lingual/produce_cards_full.py (--feed plan)",
+   "probes/lingual/produce_pilot.py (--feed plan)"
+  ]
+ },
+ "verdict": {
+  "design_adopted": true,
+  "verification_suite": {
+   "file": "LINGUAL-cases-v2.json",
+   "cases": 599,
+   "dev": 420,
+   "holdout": 179,
+   "cards": 200,
+   "option.description": 100,
+   "env_var": 100,
+   "config_path": 100,
+   "system_knob": 99
+  },
+  "feed_policy": {
+   "card.description": "flat",
+   "option.description": "plan",
+   "env_var": "plan",
+   "config_path": "main-only",
+   "system_knob": "main-only"
+  },
+  "pilot_verdict": {
+   "card.description": {
+    "model": "ultra",
+    "n": 20,
+    "old_pass": 15,
+    "new_pass": 13,
+    "old_rate": 75.0,
+    "new_rate": 65.0,
+    "old_support": 0.805,
+    "new_support": 0.787,
+    "old_words": 537.8,
+    "new_words": 518.0,
+    "old_invented": 2,
+    "new_invented": 8,
+    "prompt_chars_old": 5298,
+    "prompt_chars_new": 4493,
+    "secs_old": 63.1,
+    "secs_new": 64.2,
+    "rich_stratum": {
+     "n": 9,
+     "old_pass": 9,
+     "new_pass": 8
+    },
+    "adopted": false,
+    "note": "plan feed loses; invented rise is section-label echo from the P-desc-card-v3 system text on help-only cards"
+   },
+   "option.description": {
+    "model": "2b",
+    "n": 28,
+    "old_pass": 5,
+    "new_pass": 9,
+    "old_rate": 17.9,
+    "new_rate": 32.1,
+    "old_support": 0.805,
+    "new_support": 0.975,
+    "adopted": true
+   },
+   "env_var": {
+    "model": "4b",
+    "n": 30,
+    "old_pass": 11,
+    "new_pass": 16,
+    "old_rate": 36.7,
+    "new_rate": 53.3,
+    "old_support": 0.717,
+    "new_support": 0.776,
+    "adopted": true,
+    "note": "2B: 12 -> 10"
+   },
+   "config_path": {
+    "model": "4b",
+    "n": 30,
+    "old_pass": 18,
+    "new_pass": 8,
+    "old_rate": 60.0,
+    "new_rate": 26.7,
+    "old_support": 0.813,
+    "new_support": 0.677,
+    "adopted": false,
+    "note": "2B: 8 -> 10"
+   },
+   "system_knob": {
+    "model": "4b",
+    "n": 29,
+    "old_pass": 15,
+    "new_pass": 14,
+    "old_rate": 51.7,
+    "new_rate": 48.3,
+    "old_support": 0.758,
+    "new_support": 0.727,
+    "adopted": false,
+    "note": "2B: 9 -> 7"
+   }
+  },
+  "signoff": {
+   "ultra_marathon": "run the 2-R70 driver unchanged: produce_cards_full.py produce --release 2026-12-26.4 --feed flat (default); --feed plan NOT adopted for cards until the v3 echo fix and wider options_span re-pilot",
+   "acceptance": "LINGUAL-cases-v2.json holdout via probes/lingual/cases_v2.py verify --release-dir",
+   "short_span_runs": [
+    "env_var 4B plan feed, ENVIRONMENT-block records only (53.3% here)",
+    "config_path 4B main-only (60% here)",
+    "system_knob 4B main-only (51.7% here)"
+   ],
+   "2-R72_steers": [
+    "P1 evidence pack -> protocol 26 \u00a74b R9 (anchor first, fields as lines, <=3 ledger claims, <=450 tokens; pilot evidence 309-513 chars mean, max 1519)",
+    "P2 atomic-claim support -> protocol 26 \u00a716 candidate G-L8 (MiniCheck-355M/110M; 65-69% sub-1B); G-L2 stays a precision proxy",
+    "P9 invariant prefix -> \u00a74b R10",
+    "anchor quality dominates citation support -> \u00a74b R11"
+   ],
+   "open": [
+    "option.description at 4B with plan feed unmeasured",
+    "config plan blocks to reshape (drop program/related_option) and re-pilot",
+    "ablate knob_spec on the 29 knobs",
+    "50-100 item re-pilot per adopted kind",
+    "\u00a74c gaps: inputs/outputs, positionals, option default/interaction, env required, config kind, capability kind",
+    "12 non-produced kinds: plan declared, record-fields main only",
+    "G-L8"
+   ]
+  }
+ },
+ "design": {
+  "plan_version": "ctxplan-v1",
+  "plans": {
+   "card.description": {
+    "main": {
+     "id": "name_synopsis_desc",
+     "role": "main",
+     "feed": "feed",
+     "source": "doc:NAME + SYNOPSIS + DESCRIPTION (first paragraph(s))",
+     "budget": 1600,
+     "rule": "always; the page's NAME, SYNOPSIS and the opening of DESCRIPTION at a paragraph boundary"
+    },
+    "additional": [
+     {
+      "id": "description_rest",
+      "role": "evidence",
+      "feed": "feed",
+      "source": "doc:DESCRIPTION beyond the main paragraphs",
+      "budget": 3000,
+      "rule": "if DESCRIPTION continues past the main block"
+     },
+     {
+      "id": "options_span",
+      "role": "evidence",
+      "feed": "feed",
+      "source": "doc:OPTIONS",
+      "budget": 3000,
+      "rule": "if the section exists (head at a block boundary)"
+     },
+     {
+      "id": "options_index",
+      "role": "named-items",
+      "feed": "feed",
+      "source": "card.options[] (forms + label)",
+      "budget": 1000,
+      "rule": "if the card has options; up to 40 lines"
+     },
+     {
+      "id": "environment",
+      "role": "evidence",
+      "feed": "feed",
+      "source": "doc:ENVIRONMENT | card.env_vars[]",
+      "budget": 600,
+      "rule": "if present"
+     },
+     {
+      "id": "files",
+      "role": "evidence",
+      "feed": "feed",
+      "source": "doc:FILES | card.config_files[]",
+      "budget": 600,
+      "rule": "if present"
+     },
+     {
+      "id": "examples",
+      "role": "evidence",
+      "feed": "feed",
+      "source": "doc:EXAMPLES",
+      "budget": 1000,
+      "rule": "if the section exists"
+     },
+     {
+      "id": "exit_status",
+      "role": "evidence",
+      "feed": "feed",
+      "source": "doc:EXIT STATUS",
+      "budget": 400,
+      "rule": "if the section exists"
+     },
+     {
+      "id": "help_output",
+      "role": "evidence",
+      "feed": "feed",
+      "source": "programs/<snap>/<help file> (head)",
+      "budget": 1200,
+      "rule": "if the man page is thin (< 200 words in the main block) and a help capture exists"
+     },
+     {
+      "id": "completion_spec",
+      "role": "named-items",
+      "feed": "feed",
+      "source": "claims: carapace/fig has_description for the program's options",
+      "budget": 600,
+      "rule": "if the claims ledger holds completion descriptions for the program"
+     },
+     {
+      "id": "see_also",
+      "role": "pointers",
+      "feed": "on-demand",
+      "source": "doc:SEE ALSO",
+      "budget": 400,
+      "rule": "never fed; runtime dispatch only"
+     },
+     {
+      "id": "package_metadata",
+      "role": "metadata",
+      "feed": "on-demand",
+      "source": "card.program{owner,version,kind,class} + claims cards/card_meta",
+      "budget": 300,
+      "rule": "never fed; runtime dispatch only"
+     }
+    ]
+   },
+   "option.description": {
+    "main": {
+     "id": "option_span",
+     "role": "main",
+     "feed": "feed",
+     "source": "doc:OPTIONS block of the option (anchors.option_anchor)",
+     "budget": 1400,
+     "rule": "always; the option's own quote span, extended past a bare tag line"
+    },
+    "additional": [
+     {
+      "id": "option_neighbours",
+      "role": "named-items",
+      "feed": "feed",
+      "source": "card.options[] neighbours: forms only",
+      "budget": 300,
+      "rule": "if the card lists the option; up to 4 tag lines before and after"
+     },
+     {
+      "id": "help_span",
+      "role": "evidence",
+      "feed": "feed",
+      "source": "programs/<snap>/<help file> line of the option",
+      "budget": 400,
+      "rule": "if a help capture carries the option and the anchor is a man span"
+     },
+     {
+      "id": "related_env_files",
+      "role": "evidence",
+      "feed": "feed",
+      "source": "card.env_vars[] / card.config_files[] naming the option",
+      "budget": 300,
+      "rule": "if a record's related_option is one of the option's forms"
+     },
+     {
+      "id": "completion_spec",
+      "role": "evidence",
+      "feed": "feed",
+      "source": "claims: carapace/fig has_description/has_value_domain for the option",
+      "budget": 300,
+      "rule": "if the claims ledger holds the option"
+     },
+     {
+      "id": "program",
+      "role": "aux",
+      "feed": "on-demand",
+      "source": "card.program + card.synopsis",
+      "budget": 160,
+      "rule": "never fed; runtime dispatch only"
+     },
+     {
+      "id": "package_metadata",
+      "role": "metadata",
+      "feed": "on-demand",
+      "source": "card.program{owner,version} + claims cards/card_meta",
+      "budget": 200,
+      "rule": "never fed; runtime dispatch only"
+     }
+    ]
+   },
+   "env_var": {
+    "main": {
+     "id": "env_block",
+     "role": "main",
+     "feed": "feed",
+     "source": "doc:ENVIRONMENT block of the variable (anchors.field_block_anchor)",
+     "budget": 1000,
+     "rule": "always; NAME line + tag + paragraph"
+    },
+    "additional": [
+     {
+      "id": "program",
+      "role": "evidence",
+      "feed": "feed",
+      "source": "doc:NAME line / card.synopsis",
+      "budget": 160,
+      "rule": "always when the page gives a NAME line"
+     },
+     {
+      "id": "related_option",
+      "role": "evidence",
+      "feed": "feed",
+      "source": "card.options[related_option] span or record description",
+      "budget": 500,
+      "rule": "if fields.related_option names an option of the card"
+     },
+     {
+      "id": "siblings",
+      "role": "named-items",
+      "feed": "feed",
+      "source": "card.env_vars[] names",
+      "budget": 200,
+      "rule": "if the card lists other env vars; names only"
+     },
+     {
+      "id": "files",
+      "role": "evidence",
+      "feed": "feed",
+      "source": "doc:FILES | card.config_files[] naming the variable",
+      "budget": 300,
+      "rule": "if a config record mentions the variable"
+     },
+     {
+      "id": "package_metadata",
+      "role": "metadata",
+      "feed": "on-demand",
+      "source": "card.program{owner,version} + claims cards/card_meta",
+      "budget": 200,
+      "rule": "never fed; runtime dispatch only"
+     }
+    ]
+   },
+   "config_path": {
+    "main": {
+     "id": "files_block",
+     "role": "main",
+     "feed": "feed",
+     "source": "doc:FILES block of the path (anchors.field_block_anchor)",
+     "budget": 1000,
+     "rule": "always; NAME line + tag + paragraph"
+    },
+    "additional": [
+     {
+      "id": "program",
+      "role": "evidence",
+      "feed": "feed",
+      "source": "doc:NAME line / card.synopsis",
+      "budget": 160,
+      "rule": "always when the page gives a NAME line"
+     },
+     {
+      "id": "related_option",
+      "role": "evidence",
+      "feed": "feed",
+      "source": "card.options[] option whose text names the path",
+      "budget": 500,
+      "rule": "if an option of the card names the path or fields.related_option is set"
+     },
+     {
+      "id": "siblings",
+      "role": "named-items",
+      "feed": "feed",
+      "source": "card.config_files[] paths",
+      "budget": 200,
+      "rule": "if the card lists other paths; names only"
+     },
+     {
+      "id": "environment",
+      "role": "evidence",
+      "feed": "feed",
+      "source": "card.env_vars[] naming the path",
+      "budget": 300,
+      "rule": "if an env record mentions the path"
+     },
+     {
+      "id": "package_metadata",
+      "role": "metadata",
+      "feed": "on-demand",
+      "source": "card.program{owner,version} + claims cards/card_meta",
+      "budget": 200,
+      "rule": "never fed; runtime dispatch only"
+     }
+    ]
+   },
+   "system_knob": {
+    "main": {
+     "id": "knob_record",
+     "role": "main",
+     "feed": "feed",
+     "source": "replicated claim: has_description (+ has_type, has_default, has_summary)",
+     "budget": 1200,
+     "rule": "always; the T7 description and its declared lines"
+    },
+    "additional": [
+     {
+      "id": "knob_spec",
+      "role": "evidence",
+      "feed": "feed",
+      "source": "replicated claim: has_field (kconfig prompt/depends/location, sysctl doc_path, nix location)",
+      "budget": 400,
+      "rule": "if a has_field record exists; long dependency sexps dropped"
+     },
+     {
+      "id": "knob_example",
+      "role": "evidence",
+      "feed": "feed",
+      "source": "replicated claim: has_example",
+      "budget": 300,
+      "rule": "if present"
+     },
+     {
+      "id": "enumerator",
+      "role": "named-items",
+      "feed": "feed",
+      "source": "T2 enumerator card options[] (sysctl, defaults, nix-env \u2026)",
+      "budget": 300,
+      "rule": "if the knob kind has a mapped enumerator card in the snapshot"
+     },
+     {
+      "id": "siblings",
+      "role": "named-items",
+      "feed": "feed",
+      "source": "knobs of the same source with the same prefix",
+      "budget": 200,
+      "rule": "if present; names only, up to 6"
+     },
+     {
+      "id": "package_metadata",
+      "role": "metadata",
+      "feed": "on-demand",
+      "source": "claim: licence/tier metadata",
+      "budget": 200,
+      "rule": "never fed; runtime dispatch only"
+     }
+    ]
+   },
+   "card.synopsis": {
+    "main": {
+     "id": "record_fields",
+     "role": "main",
+     "feed": "feed",
+     "source": "card.program + card.description (first sentences)",
+     "budget": 600,
+     "rule": "always"
+    },
+    "additional": []
+   },
+   "card.usage": {
+    "main": {
+     "id": "synopsis_usage",
+     "role": "main",
+     "feed": "feed",
+     "source": "doc:SYNOPSIS + card.usage.invocations",
+     "budget": 600,
+     "rule": "always"
+    },
+    "additional": []
+   },
+   "card.outcome": {
+    "main": {
+     "id": "effects_exit",
+     "role": "main",
+     "feed": "feed",
+     "source": "doc:EXIT STATUS + card.outcome.effects",
+     "budget": 800,
+     "rule": "always"
+    },
+    "additional": []
+   },
+   "option.label": {
+    "main": {
+     "id": "option_span",
+     "role": "main",
+     "feed": "feed",
+     "source": "doc:OPTIONS block tag line",
+     "budget": 300,
+     "rule": "always"
+    },
+    "additional": []
+   },
+   "option.value_description": {
+    "main": {
+     "id": "value_span",
+     "role": "main",
+     "feed": "feed",
+     "source": "doc:option span (value constraint)",
+     "budget": 800,
+     "rule": "always"
+    },
+    "additional": []
+   },
+   "graph_node_type": {
+    "main": {
+     "id": "type_row",
+     "role": "main",
+     "feed": "feed",
+     "source": "graph node type table row + one instance id",
+     "budget": 400,
+     "rule": "always"
+    },
+    "additional": []
+   },
+   "graph_edge_type": {
+    "main": {
+     "id": "type_row",
+     "role": "main",
+     "feed": "feed",
+     "source": "graph edge type table row + one instance edge",
+     "budget": 400,
+     "rule": "always"
+    },
+    "additional": []
+   },
+   "query_verb": {
+    "main": {
+     "id": "verb_spec",
+     "role": "main",
+     "feed": "feed",
+     "source": "query catalogue row (inputs, returned columns)",
+     "budget": 400,
+     "rule": "always"
+    },
+    "additional": []
+   },
+   "intent_class": {
+    "main": {
+     "id": "class_row",
+     "role": "main",
+     "feed": "feed",
+     "source": "runtime class row + one utterance",
+     "budget": 400,
+     "rule": "always"
+    },
+    "additional": []
+   },
+   "error_class": {
+    "main": {
+     "id": "error_text",
+     "role": "main",
+     "feed": "feed",
+     "source": "program error message + exit code",
+     "budget": 600,
+     "rule": "always"
+    },
+    "additional": []
+   },
+   "example": {
+    "main": {
+     "id": "command_gloss",
+     "role": "main",
+     "feed": "feed",
+     "source": "example command + card option forms",
+     "budget": 400,
+     "rule": "always"
+    },
+    "additional": []
+   },
+   "lexicon_term": {
+    "main": {
+     "id": "term_instances",
+     "role": "main",
+     "feed": "feed",
+     "source": "term's instances in the corpus",
+     "budget": 300,
+     "rule": "always"
+    },
+    "additional": []
+   }
+  },
+  "feed_policy": {
+   "card.description": "flat",
+   "option.description": "plan",
+   "env_var": "plan",
+   "config_path": "main-only",
+   "system_knob": "main-only"
+  },
+  "rules": [
+   "R1 one main block",
+   "R2 named/budgeted additional blocks by role",
+   "R3 inclusion rules",
+   "R4 order + labels, reproducible prompt",
+   "R5 support anchor = fed context",
+   "R6 closed world per source",
+   "R7 caps",
+   "R8 per kind not per program",
+   "R9 evidence pack (anchor first, fields as lines, <=3 ledger claims, <=450 tokens) [2-R72 P1]",
+   "R10 invariant prefix [2-R72 P9]",
+   "R11 anchor quality before wording"
+  ],
+  "on_demand_roles": [
+   "pointers",
+   "metadata",
+   "aux"
+  ],
+  "asset_context_block": [
+   "plan_id",
+   "version",
+   "main",
+   "additional[]",
+   "n_fed",
+   "fed_chars",
+   "aux_chars",
+   "evidence_sha256"
+  ],
+  "prompts": {
+   "card.description": "P-desc-card-v3",
+   "option.description": "P-desc-opt-v3",
+   "env_var": "P-env-v3",
+   "config_path": "P-cfg-v3",
+   "system_knob": "P-knob-v3"
+  }
+ },
+ "suite": {
+  "schema": "LINGUAL-cases-v2",
+  "file": "LINGUAL-cases-v2.json",
+  "generator": "probes/lingual/cases_v2.py",
+  "total": 599,
+  "counts": {
+   "total": 599,
+   "card.description|dev": 145,
+   "card.description|holdout": 55,
+   "config_path|dev": 68,
+   "config_path|holdout": 32,
+   "env_var|dev": 69,
+   "env_var|holdout": 31,
+   "option.description|dev": 68,
+   "option.description|holdout": 32,
+   "system_knob|dev": 70,
+   "system_knob|holdout": 29
+  },
+  "by_kind": {
+   "card.description": 200,
+   "config_path": 100,
+   "env_var": 100,
+   "option.description": 100,
+   "system_knob": 99
+  },
+  "strata_fields": {
+   "card.description": [
+    "family",
+    "richness",
+    "optbin",
+    "class",
+    "help_only"
+   ],
+   "option.description": [
+    "anchor",
+    "anchor_len",
+    "arity",
+    "family"
+   ],
+   "env_var": [
+    "anchor_method",
+    "anchor_kind",
+    "anchor_len",
+    "family"
+   ],
+   "config_path": [
+    "anchor_method",
+    "anchor_kind",
+    "anchor_len",
+    "family"
+   ],
+   "system_knob": [
+    "source",
+    "anchor_len",
+    "layer",
+    "volatility",
+    "has_field",
+    "domain"
+   ]
+  },
+  "strata": {
+   "card.description": {
+    "{\"class\": \"user/alias\", \"family\": \"alpine\", \"help_only\": true, \"optbin\": \"21-60\", \"richness\": \"help-only\"}": 1,
+    "{\"class\": \"admin/binary\", \"family\": \"alpine\", \"help_only\": true, \"optbin\": \"0-5\", \"richness\": \"help-only\"}": 1,
+    "{\"class\": \"admin/alias\", \"family\": \"alpine\", \"help_only\": true, \"optbin\": \"0-5\", \"richness\": \"help-only\"}": 1,
+    "{\"class\": \"user/binary\", \"family\": \"alpine\", \"help_only\": true, \"optbin\": \"61+\", \"richness\": \"help-only\"}": 1,
+    "{\"class\": \"user/binary\", \"family\": \"alpine\", \"help_only\": false, \"optbin\": \"6-20\", \"richness\": \"medium\"}": 2,
+    "{\"class\": \"user/binary\", \"family\": \"alpine\", \"help_only\": false, \"optbin\": \"0-5\", \"richness\": \"medium\"}": 1,
+    "{\"class\": \"user/multicall\", \"family\": \"alpine\", \"help_only\": false, \"optbin\": \"0-5\", \"richness\": \"medium\"}": 2,
+    "{\"class\": \"user/multicall\", \"family\": \"alpine\", \"help_only\": false, \"optbin\": \"0-5\", \"richness\": \"rich\"}": 4,
+    "{\"class\": \"user/binary\", \"family\": \"alpine\", \"help_only\": false, \"optbin\": \"6-20\", \"richness\": \"rich\"}": 2,
+    "{\"class\": \"user/binary\", \"family\": \"alpine\", \"help_only\": false, \"optbin\": \"0-5\", \"richness\": \"rich\"}": 2,
+    "{\"class\": \"user/alias\", \"family\": \"alpine\", \"help_only\": false, \"optbin\": \"0-5\", \"richness\": \"rich\"}": 1,
+    "{\"class\": \"user/binary\", \"family\": \"alpine\", \"help_only\": false, \"optbin\": \"0-5\", \"richness\": \"thin\"}": 2,
+    "{\"class\": \"user/multicall\", \"family\": \"alpine\", \"help_only\": false, \"optbin\": \"0-5\", \"richness\": \"thin\"}": 2,
+    "{\"class\": \"user/alias\", \"family\": \"arch\", \"help_only\": true, \"optbin\": \"6-20\", \"richness\": \"help-only\"}": 1,
+    "{\"class\": \"admin/alias\", \"family\": \"arch\", \"help_only\": true, \"optbin\": \"0-5\", \"richness\": \"help-only\"}": 1,
+    "{\"class\": \"admin/binary\", \"family\": \"arch\", \"help_only\": true, \"optbin\": \"0-5\", \"richness\": \"help-only\"}": 1,
+    "{\"class\": \"user/binary\", \"family\": \"arch\", \"help_only\": true, \"optbin\": \"6-20\", \"richness\": \"help-only\"}": 1,
+    "{\"class\": \"user/alias\", \"family\": \"arch\", \"help_only\": false, \"optbin\": \"21-60\", \"richness\": \"medium\"}": 1,
+    "{\"class\": \"admin/binary\", \"family\": \"arch\", \"help_only\": false, \"optbin\": \"6-20\", \"richness\": \"medium\"}": 1,
+    "{\"class\": \"user/alias\", \"family\": \"arch\", \"help_only\": false, \"optbin\": \"0-5\", \"richness\": \"medium\"}": 1,
+    "{\"class\": \"user/binary\", \"family\": \"arch\", \"help_only\": false, \"optbin\": \"6-20\", \"richness\": \"medium\"}": 1,
+    "{\"class\": \"user/binary\", \"family\": \"arch\", \"help_only\": false, \"optbin\": \"0-5\", \"richness\": \"medium\"}": 1,
+    "{\"class\": \"user/binary\", \"family\": \"arch\", \"help_only\": false, \"optbin\": \"6-20\", \"richness\": \"rich\"}": 3,
+    "{\"class\": \"user/binary\", \"family\": \"arch\", \"help_only\": false, \"optbin\": \"21-60\", \"richness\": \"rich\"}": 1,
+    "{\"class\": \"user/binary\", \"family\": \"arch\", \"help_only\": false, \"optbin\": \"61+\", \"richness\": \"rich\"}": 1,
+    "{\"class\": \"user/alias\", \"family\": \"arch\", \"help_only\": false, \"optbin\": \"6-20\", \"richness\": \"rich\"}": 4,
+    "{\"class\": \"user/alias\", \"family\": \"arch\", \"help_only\": false, \"optbin\": \"0-5\", \"richness\": \"thin\"}": 2,
+    "{\"class\": \"user/binary\", \"family\": \"arch\", \"help_only\": false, \"optbin\": \"0-5\", \"richness\": \"thin\"}": 2,
+    "{\"class\": \"admin/binary\", \"family\": \"debian\", \"help_only\": true, \"optbin\": \"6-20\", \"richness\": \"help-only\"}": 1,
+    "{\"class\": \"user/alias\", \"family\": \"debian\", \"help_only\": true, \"optbin\": \"21-60\", \"richness\": \"help-only\"}": 2,
+    "{\"class\": \"user/binary\", \"family\": \"debian\", \"help_only\": true, \"optbin\": \"0-5\", \"richness\": \"help-only\"}": 1,
+    "{\"class\": \"user/multicall\", \"family\": \"debian\", \"help_only\": false, \"optbin\": \"6-20\", \"richness\": \"medium\"}": 1,
+    "{\"class\": \"user/binary\", \"family\": \"debian\", \"help_only\": false, \"optbin\": \"6-20\", \"richness\": \"medium\"}": 2,
+    "{\"class\": \"user/alias\", \"family\": \"debian\", \"help_only\": false, \"optbin\": \"6-20\", \"richness\": \"medium\"}": 1,
+    "{\"class\": \"user/alias\", \"family\": \"debian\", \"help_only\": false, \"optbin\": \"0-5\", \"richness\": \"medium\"}": 1,
+    "{\"class\": \"user/binary\", \"family\": \"debian\", \"help_only\": false, \"optbin\": \"6-20\", \"richness\": \"rich\"}": 2,
+    "{\"class\": \"user/alias\", \"family\": \"debian\", \"help_only\": false, \"optbin\": \"21-60\", \"richness\": \"rich\"}": 2,
+    "{\"class\": \"user/alias\", \"family\": \"debian\", \"help_only\": false, \"optbin\": \"6-20\", \"richness\": \"rich\"}": 2,
+    "{\"class\": \"user/binary\", \"family\": \"debian\", \"help_only\": false, \"optbin\": \"0-5\", \"richness\": \"rich\"}": 2,
+    "{\"class\": \"admin/binary\", \"family\": \"debian\", \"help_only\": false, \"optbin\": \"6-20\", \"richness\": \"rich\"}": 1,
+    "{\"class\": \"user/alias\", \"family\": \"debian\", \"help_only\": false, \"optbin\": \"0-5\", \"richness\": \"thin\"}": 1,
+    "{\"class\": \"user/alias\", \"family\": \"debian\", \"help_only\": false, \"optbin\": \"21-60\", \"richness\": \"thin\"}": 1,
+    "{\"class\": \"user/binary\", \"family\": \"debian\", \"help_only\": false, \"optbin\": \"0-5\", \"richness\": \"thin\"}": 1,
+    "{\"class\": \"user/binary\", \"family\": \"debian\", \"help_only\": false, \"optbin\": \"61+\", \"richness\": \"thin\"}": 1,
+    "{\"class\": \"user/alias\", \"family\": \"fedora\", \"help_only\": true, \"optbin\": \"0-5\", \"richness\": \"help-only\"}": 1,
+    "{\"class\": \"user/binary\", \"family\": \"fedora\", \"help_only\": true, \"optbin\": \"0-5\", \"richness\": \"help-only\"}": 1,
+    "{\"class\": \"admin/binary\", \"family\": \"fedora\", \"help_only\": true, \"optbin\": \"0-5\", \"richness\": \"help-only\"}": 1,
+    "{\"class\": \"admin/binary\", \"family\": \"fedora\", \"help_only\": true, \"optbin\": \"6-20\", \"richness\": \"help-only\"}": 1,
+    "{\"class\": \"user/alias\", \"family\": \"fedora\", \"help_only\": false, \"optbin\": \"6-20\", \"richness\": \"medium\"}": 2,
+    "{\"class\": \"admin/binary\", \"family\": \"fedora\", \"help_only\": false, \"optbin\": \"0-5\", \"richness\": \"medium\"}": 1,
+    "{\"class\": \"user/binary\", \"family\": \"fedora\", \"help_only\": false, \"optbin\": \"6-20\", \"richness\": \"medium\"}": 1,
+    "{\"class\": \"admin/binary\", \"family\": \"fedora\", \"help_only\": false, \"optbin\": \"6-20\", \"richness\": \"medium\"}": 1,
+    "{\"class\": \"admin/binary\", \"family\": \"fedora\", \"help_only\": false, \"optbin\": \"0-5\", \"richness\": \"rich\"}": 1,
+    "{\"class\": \"user/binary\", \"family\": \"fedora\", \"help_only\": false, \"optbin\": \"6-20\", \"richness\": \"rich\"}": 3,
+    "{\"class\": \"user/alias\", \"family\": \"fedora\", \"help_only\": false, \"optbin\": \"6-20\", \"richness\": \"rich\"}": 2,
+    "{\"class\": \"user/alias\", \"family\": \"fedora\", \"help_only\": false, \"optbin\": \"0-5\", \"richness\": \"rich\"}": 2,
+    "{\"class\": \"user/binary\", \"family\": \"fedora\", \"help_only\": false, \"optbin\": \"61+\", \"richness\": \"rich\"}": 1,
+    "{\"class\": \"user/binary\", \"family\": \"fedora\", \"help_only\": false, \"optbin\": \"0-5\", \"richness\": \"thin\"}": 1,
+    "{\"class\": \"admin/binary\", \"family\": \"fedora\", \"help_only\": false, \"optbin\": \"0-5\", \"richness\": \"thin\"}": 2,
+    "{\"class\": \"user/alias\", \"family\": \"fedora\", \"help_only\": false, \"optbin\": \"6-20\", \"richness\": \"thin\"}": 1,
+    "{\"class\": \"admin/alias\", \"family\": \"gentoo\", \"help_only\": true, \"optbin\": \"21-60\", \"richness\": \"help-only\"}": 1,
+    "{\"class\": \"user/multicall\", \"family\": \"gentoo\", \"help_only\": true, \"optbin\": \"21-60\", \"richness\": \"help-only\"}": 1,
+    "{\"class\": \"admin/binary\", \"family\": \"gentoo\", \"help_only\": true, \"optbin\": \"0-5\", \"richness\": \"help-only\"}": 1,
+    "{\"class\": \"user/alias\", \"family\": \"gentoo\", \"help_only\": true, \"optbin\": \"6-20\", \"richness\": \"help-only\"}": 1,
+    "{\"class\": \"admin/binary\", \"family\": \"gentoo\", \"help_only\": false, \"optbin\": \"6-20\", \"richness\": \"medium\"}": 1,
+    "{\"class\": \"user/binary\", \"family\": \"gentoo\", \"help_only\": false, \"optbin\": \"6-20\", \"richness\": \"medium\"}": 1,
+    "{\"class\": \"user/alias\", \"family\": \"gentoo\", \"help_only\": false, \"optbin\": \"0-5\", \"richness\": \"medium\"}": 1,
+    "{\"class\": \"user/binary\", \"family\": \"gentoo\", \"help_only\": false, \"optbin\": \"0-5\", \"richness\": \"medium\"}": 1,
+    "{\"class\": \"user/multicall\", \"family\": \"gentoo\", \"help_only\": false, \"optbin\": \"6-20\", \"richness\": \"medium\"}": 1,
+    "{\"class\": \"user/multicall\", \"family\": \"gentoo\", \"help_only\": false, \"optbin\": \"0-5\", \"richness\": \"rich\"}": 1,
+    "{\"class\": \"user/binary\", \"family\": \"gentoo\", \"help_only\": false, \"optbin\": \"6-20\", \"richness\": \"rich\"}": 2,
+    "{\"class\": \"admin/binary\", \"family\": \"gentoo\", \"help_only\": false, \"optbin\": \"6-20\", \"richness\": \"rich\"}": 1,
+    "{\"class\": \"user/alias\", \"family\": \"gentoo\", \"help_only\": false, \"optbin\": \"6-20\", \"richness\": \"rich\"}": 1,
+    "{\"class\": \"user/multicall\", \"family\": \"gentoo\", \"help_only\": false, \"optbin\": \"61+\", \"richness\": \"rich\"}": 1,
+    "{\"class\": \"user/alias\", \"family\": \"gentoo\", \"help_only\": false, \"optbin\": \"21-60\", \"richness\": \"rich\"}": 2,
+    "{\"class\": \"admin/binary\", \"family\": \"gentoo\", \"help_only\": false, \"optbin\": \"21-60\", \"richness\": \"rich\"}": 1,
+    "{\"class\": \"admin/binary\", \"family\": \"gentoo\", \"help_only\": false, \"optbin\": \"21-60\", \"richness\": \"thin\"}": 1,
+    "{\"class\": \"admin/binary\", \"family\": \"gentoo\", \"help_only\": false, \"optbin\": \"61+\", \"richness\": \"thin\"}": 1,
+    "{\"class\": \"user/alias\", \"family\": \"gentoo\", \"help_only\": false, \"optbin\": \"0-5\", \"richness\": \"thin\"}": 1,
+    "{\"class\": \"user/binary\", \"family\": \"gentoo\", \"help_only\": false, \"optbin\": \"0-5\", \"richness\": \"thin\"}": 1,
+    "{\"class\": \"admin/alias\", \"family\": \"macos\", \"help_only\": true, \"optbin\": \"0-5\", \"richness\": \"help-only\"}": 1,
+    "{\"class\": \"user/binary\", \"family\": \"macos\", \"help_only\": true, \"optbin\": \"0-5\", \"richness\": \"help-only\"}": 1,
+    "{\"class\": \"user/alias\", \"family\": \"macos\", \"help_only\": true, \"optbin\": \"0-5\", \"richness\": \"help-only\"}": 1,
+    "{\"class\": \"admin/binary\", \"family\": \"macos\", \"help_only\": true, \"optbin\": \"0-5\", \"richness\": \"help-only\"}": 1,
+    "{\"class\": \"user/binary\", \"family\": \"macos\", \"help_only\": false, \"optbin\": \"6-20\", \"richness\": \"medium\"}": 2,
+    "{\"class\": \"admin/binary\", \"family\": \"macos\", \"help_only\": false, \"optbin\": \"0-5\", \"richness\": \"medium\"}": 1,
+    "{\"class\": \"user/alias\", \"family\": \"macos\", \"help_only\": false, \"optbin\": \"6-20\", \"richness\": \"medium\"}": 1,
+    "{\"class\": \"admin/binary\", \"family\": \"macos\", \"help_only\": false, \"optbin\": \"6-20\", \"richness\": \"medium\"}": 1,
+    "{\"class\": \"user/binary\", \"family\": \"macos\", \"help_only\": false, \"optbin\": \"6-20\", \"richness\": \"rich\"}": 4,
+    "{\"class\": \"admin/binary\", \"family\": \"macos\", \"help_only\": false, \"optbin\": \"6-20\", \"richness\": \"rich\"}": 2,
+    "{\"class\": \"user/alias\", \"family\": \"macos\", \"help_only\": false, \"optbin\": \"6-20\", \"richness\": \"rich\"}": 2,
+    "{\"class\": \"user/alias\", \"family\": \"macos\", \"help_only\": false, \"optbin\": \"61+\", \"richness\": \"rich\"}": 1,
+    "{\"class\": \"admin/binary\", \"family\": \"macos\", \"help_only\": false, \"optbin\": \"21-60\", \"richness\": \"rich\"}": 1,
+    "{\"class\": \"user/alias\", \"family\": \"macos\", \"help_only\": false, \"optbin\": \"0-5\", \"richness\": \"thin\"}": 1,
+    "{\"class\": \"admin/binary\", \"family\": \"macos\", \"help_only\": false, \"optbin\": \"0-5\", \"richness\": \"thin\"}": 2,
+    "{\"class\": \"user/binary\", \"family\": \"macos\", \"help_only\": false, \"optbin\": \"0-5\", \"richness\": \"thin\"}": 1,
+    "{\"class\": \"user/alias\", \"family\": \"nixos\", \"help_only\": true, \"optbin\": \"0-5\", \"richness\": \"help-only\"}": 1,
+    "{\"class\": \"user/binary\", \"family\": \"nixos\", \"help_only\": true, \"optbin\": \"0-5\", \"richness\": \"help-only\"}": 2,
+    "{\"class\": \"user/alias\", \"family\": \"nixos\", \"help_only\": true, \"optbin\": \"21-60\", \"richness\": \"help-only\"}": 1,
+    "{\"class\": \"user/binary\", \"family\": \"nixos\", \"help_only\": false, \"optbin\": \"0-5\", \"richness\": \"medium\"}": 2,
+    "{\"class\": \"user/alias\", \"family\": \"nixos\", \"help_only\": false, \"optbin\": \"6-20\", \"richness\": \"medium\"}": 2,
+    "{\"class\": \"user/binary\", \"family\": \"nixos\", \"help_only\": false, \"optbin\": \"6-20\", \"richness\": \"medium\"}": 1,
+    "{\"class\": \"user/multicall\", \"family\": \"nixos\", \"help_only\": false, \"optbin\": \"21-60\", \"richness\": \"rich\"}": 1,
+    "{\"class\": \"user/alias\", \"family\": \"nixos\", \"help_only\": false, \"optbin\": \"21-60\", \"richness\": \"rich\"}": 2,
+    "{\"class\": \"user/alias\", \"family\": \"nixos\", \"help_only\": false, \"optbin\": \"6-20\", \"richness\": \"rich\"}": 1,
+    "{\"class\": \"user/binary\", \"family\": \"nixos\", \"help_only\": false, \"optbin\": \"0-5\", \"richness\": \"rich\"}": 1,
+    "{\"class\": \"user/binary\", \"family\": \"nixos\", \"help_only\": false, \"optbin\": \"6-20\", \"richness\": \"rich\"}": 1,
+    "{\"class\": \"user/binary\", \"family\": \"nixos\", \"help_only\": false, \"optbin\": \"21-60\", \"richness\": \"rich\"}": 2,
+    "{\"class\": \"user/alias\", \"family\": \"nixos\", \"help_only\": false, \"optbin\": \"0-5\", \"richness\": \"rich\"}": 1,
+    "{\"class\": \"user/binary\", \"family\": \"nixos\", \"help_only\": false, \"optbin\": \"6-20\", \"richness\": \"thin\"}": 1,
+    "{\"class\": \"user/alias\", \"family\": \"nixos\", \"help_only\": false, \"optbin\": \"0-5\", \"richness\": \"thin\"}": 1,
+    "{\"class\": \"user/binary\", \"family\": \"nixos\", \"help_only\": false, \"optbin\": \"0-5\", \"richness\": \"thin\"}": 1,
+    "{\"class\": \"user/alias\", \"family\": \"nixos\", \"help_only\": false, \"optbin\": \"6-20\", \"richness\": \"thin\"}": 1,
+    "{\"class\": \"user/binary\", \"family\": \"opensuse\", \"help_only\": true, \"optbin\": \"0-5\", \"richness\": \"help-only\"}": 1,
+    "{\"class\": \"admin/binary\", \"family\": \"opensuse\", \"help_only\": true, \"optbin\": \"6-20\", \"richness\": \"help-only\"}": 1,
+    "{\"class\": \"user/alias\", \"family\": \"opensuse\", \"help_only\": true, \"optbin\": \"0-5\", \"richness\": \"help-only\"}": 1,
+    "{\"class\": \"admin/binary\", \"family\": \"opensuse\", \"help_only\": true, \"optbin\": \"0-5\", \"richness\": \"help-only\"}": 1,
+    "{\"class\": \"user/binary\", \"family\": \"opensuse\", \"help_only\": false, \"optbin\": \"6-20\", \"richness\": \"medium\"}": 2,
+    "{\"class\": \"user/alias\", \"family\": \"opensuse\", \"help_only\": false, \"optbin\": \"0-5\", \"richness\": \"medium\"}": 2,
+    "{\"class\": \"user/alias\", \"family\": \"opensuse\", \"help_only\": false, \"optbin\": \"6-20\", \"richness\": \"medium\"}": 1,
+    "{\"class\": \"user/binary\", \"family\": \"opensuse\", \"help_only\": false, \"optbin\": \"6-20\", \"richness\": \"rich\"}": 1,
+    "{\"class\": \"user/binary\", \"family\": \"opensuse\", \"help_only\": false, \"optbin\": \"0-5\", \"richness\": \"rich\"}": 1,
+    "{\"class\": \"user/binary\", \"family\": \"opensuse\", \"help_only\": false, \"optbin\": \"61+\", \"richness\": \"rich\"}": 1,
+    "{\"class\": \"user/alias\", \"family\": \"opensuse\", \"help_only\": false, \"optbin\": \"6-20\", \"richness\": \"rich\"}": 1,
+    "{\"class\": \"user/alias\", \"family\": \"opensuse\", \"help_only\": false, \"optbin\": \"0-5\", \"richness\": \"rich\"}": 4,
+    "{\"class\": \"user/binary\", \"family\": \"opensuse\", \"help_only\": false, \"optbin\": \"21-60\", \"richness\": \"rich\"}": 1,
+    "{\"class\": \"user/alias\", \"family\": \"opensuse\", \"help_only\": false, \"optbin\": \"6-20\", \"richness\": \"thin\"}": 1,
+    "{\"class\": \"user/binary\", \"family\": \"opensuse\", \"help_only\": false, \"optbin\": \"0-5\", \"richness\": \"thin\"}": 1,
+    "{\"class\": \"user/alias\", \"family\": \"opensuse\", \"help_only\": false, \"optbin\": \"0-5\", \"richness\": \"thin\"}": 1,
+    "{\"class\": \"user/multicall\", \"family\": \"opensuse\", \"help_only\": false, \"optbin\": \"0-5\", \"richness\": \"thin\"}": 1,
+    "{\"class\": \"user/binary\", \"family\": \"ubuntu\", \"help_only\": true, \"optbin\": \"0-5\", \"richness\": \"help-only\"}": 1,
+    "{\"class\": \"admin/binary\", \"family\": \"ubuntu\", \"help_only\": true, \"optbin\": \"6-20\", \"richness\": \"help-only\"}": 1,
+    "{\"class\": \"user/multicall\", \"family\": \"ubuntu\", \"help_only\": true, \"optbin\": \"6-20\", \"richness\": \"help-only\"}": 1,
+    "{\"class\": \"admin/binary\", \"family\": \"ubuntu\", \"help_only\": true, \"optbin\": \"0-5\", \"richness\": \"help-only\"}": 1,
+    "{\"class\": \"user/alias\", \"family\": \"ubuntu\", \"help_only\": false, \"optbin\": \"0-5\", \"richness\": \"medium\"}": 2,
+    "{\"class\": \"user/multicall\", \"family\": \"ubuntu\", \"help_only\": false, \"optbin\": \"6-20\", \"richness\": \"medium\"}": 1,
+    "{\"class\": \"user/binary\", \"family\": \"ubuntu\", \"help_only\": false, \"optbin\": \"6-20\", \"richness\": \"medium\"}": 3,
+    "{\"class\": \"admin/binary\", \"family\": \"ubuntu\", \"help_only\": false, \"optbin\": \"6-20\", \"richness\": \"rich\"}": 1,
+    "{\"class\": \"user/binary\", \"family\": \"ubuntu\", \"help_only\": false, \"optbin\": \"21-60\", \"richness\": \"rich\"}": 1,
+    "{\"class\": \"user/binary\", \"family\": \"ubuntu\", \"help_only\": false, \"optbin\": \"6-20\", \"richness\": \"rich\"}": 2,
+    "{\"class\": \"user/alias\", \"family\": \"ubuntu\", \"help_only\": false, \"optbin\": \"21-60\", \"richness\": \"rich\"}": 3,
+    "{\"class\": \"user/multicall\", \"family\": \"ubuntu\", \"help_only\": false, \"optbin\": \"21-60\", \"richness\": \"rich\"}": 1,
+    "{\"class\": \"user/multicall\", \"family\": \"ubuntu\", \"help_only\": false, \"optbin\": \"6-20\", \"richness\": \"rich\"}": 1,
+    "{\"class\": \"user/multicall\", \"family\": \"ubuntu\", \"help_only\": false, \"optbin\": \"0-5\", \"richness\": \"thin\"}": 1,
+    "{\"class\": \"user/alias\", \"family\": \"ubuntu\", \"help_only\": false, \"optbin\": \"0-5\", \"richness\": \"thin\"}": 1,
+    "{\"class\": \"user/binary\", \"family\": \"ubuntu\", \"help_only\": false, \"optbin\": \"6-20\", \"richness\": \"thin\"}": 1,
+    "{\"class\": \"user/alias\", \"family\": \"ubuntu\", \"help_only\": false, \"optbin\": \"6-20\", \"richness\": \"thin\"}": 1
+   },
+   "config_path": {
+    "{\"anchor_kind\": \"man-block\", \"anchor_len\": \"short<20\", \"anchor_method\": \"block\", \"family\": \"arch\", \"has_related_option\": false}": 10,
+    "{\"anchor_kind\": \"man-block\", \"anchor_len\": \"short<20\", \"anchor_method\": \"block\", \"family\": \"fedora\", \"has_related_option\": false}": 8,
+    "{\"anchor_kind\": \"man-block\", \"anchor_len\": \"20-59\", \"anchor_method\": \"block\", \"family\": \"macos\", \"has_related_option\": false}": 5,
+    "{\"anchor_kind\": \"man-block\", \"anchor_len\": \"20-59\", \"anchor_method\": \"block\", \"family\": \"debian\", \"has_related_option\": false}": 4,
+    "{\"anchor_kind\": \"man-block\", \"anchor_len\": \"short<20\", \"anchor_method\": \"block\", \"family\": \"nixos\", \"has_related_option\": false}": 10,
+    "{\"anchor_kind\": \"man-block\", \"anchor_len\": \"short<20\", \"anchor_method\": \"block\", \"family\": \"macos\", \"has_related_option\": false}": 9,
+    "{\"anchor_kind\": \"man\", \"anchor_len\": \"short<20\", \"anchor_method\": \"para\", \"family\": \"macos\", \"has_related_option\": false}": 2,
+    "{\"anchor_kind\": \"man-block\", \"anchor_len\": \"60-149\", \"anchor_method\": \"block\", \"family\": \"fedora\", \"has_related_option\": false}": 2,
+    "{\"anchor_kind\": \"man-block\", \"anchor_len\": \"short<20\", \"anchor_method\": \"block\", \"family\": \"debian\", \"has_related_option\": false}": 10,
+    "{\"anchor_kind\": \"man-block\", \"anchor_len\": \"20-59\", \"anchor_method\": \"block\", \"family\": \"nixos\", \"has_related_option\": false}": 1,
+    "{\"anchor_kind\": \"man-block\", \"anchor_len\": \"short<20\", \"anchor_method\": \"block\", \"family\": \"gentoo\", \"has_related_option\": false}": 4,
+    "{\"anchor_kind\": \"man-block\", \"anchor_len\": \"20-59\", \"anchor_method\": \"block\", \"family\": \"arch\", \"has_related_option\": false}": 2,
+    "{\"anchor_kind\": \"man-block\", \"anchor_len\": \"20-59\", \"anchor_method\": \"block\", \"family\": \"gentoo\", \"has_related_option\": false}": 1,
+    "{\"anchor_kind\": \"man-block\", \"anchor_len\": \"long150+\", \"anchor_method\": \"block\", \"family\": \"debian\", \"has_related_option\": false}": 2,
+    "{\"anchor_kind\": \"man-block\", \"anchor_len\": \"long150+\", \"anchor_method\": \"block\", \"family\": \"fedora\", \"has_related_option\": false}": 1,
+    "{\"anchor_kind\": \"man-block\", \"anchor_len\": \"short<20\", \"anchor_method\": \"block\", \"family\": \"ubuntu\", \"has_related_option\": false}": 7,
+    "{\"anchor_kind\": \"man\", \"anchor_len\": \"20-59\", \"anchor_method\": \"para\", \"family\": \"nixos\", \"has_related_option\": false}": 1,
+    "{\"anchor_kind\": \"man\", \"anchor_len\": \"short<20\", \"anchor_method\": \"para\", \"family\": \"nixos\", \"has_related_option\": false}": 2,
+    "{\"anchor_kind\": \"man\", \"anchor_len\": \"short<20\", \"anchor_method\": \"para\", \"family\": \"debian\", \"has_related_option\": false}": 1,
+    "{\"anchor_kind\": \"man-block\", \"anchor_len\": \"short<20\", \"anchor_method\": \"block\", \"family\": \"opensuse\", \"has_related_option\": false}": 5,
+    "{\"anchor_kind\": \"man\", \"anchor_len\": \"20-59\", \"anchor_method\": \"para\", \"family\": \"arch\", \"has_related_option\": false}": 1,
+    "{\"anchor_kind\": \"man-block\", \"anchor_len\": \"20-59\", \"anchor_method\": \"block\", \"family\": \"fedora\", \"has_related_option\": false}": 1,
+    "{\"anchor_kind\": \"man\", \"anchor_len\": \"short<20\", \"anchor_method\": \"para\", \"family\": \"fedora\", \"has_related_option\": false}": 1,
+    "{\"anchor_kind\": \"man-block\", \"anchor_len\": \"long150+\", \"anchor_method\": \"block\", \"family\": \"ubuntu\", \"has_related_option\": false}": 1,
+    "{\"anchor_kind\": \"man\", \"anchor_len\": \"short<20\", \"anchor_method\": \"para\", \"family\": \"ubuntu\", \"has_related_option\": false}": 1,
+    "{\"anchor_kind\": \"man-block\", \"anchor_len\": \"20-59\", \"anchor_method\": \"block\", \"family\": \"ubuntu\", \"has_related_option\": false}": 4,
+    "{\"anchor_kind\": \"man-block\", \"anchor_len\": \"20-59\", \"anchor_method\": \"block\", \"family\": \"opensuse\", \"has_related_option\": false}": 2,
+    "{\"anchor_kind\": \"man\", \"anchor_len\": \"20-59\", \"anchor_method\": \"para\", \"family\": \"gentoo\", \"has_related_option\": false}": 1,
+    "{\"anchor_kind\": \"man-block\", \"anchor_len\": \"60-149\", \"anchor_method\": \"block\", \"family\": \"arch\", \"has_related_option\": false}": 1
+   },
+   "env_var": {
+    "{\"anchor_kind\": \"man-block\", \"anchor_len\": \"20-59\", \"anchor_method\": \"block\", \"family\": \"macos\", \"has_related_option\": false}": 4,
+    "{\"anchor_kind\": \"man-block\", \"anchor_len\": \"20-59\", \"anchor_method\": \"block\", \"family\": \"opensuse\", \"has_related_option\": false}": 3,
+    "{\"anchor_kind\": \"man-block\", \"anchor_len\": \"20-59\", \"anchor_method\": \"block\", \"family\": \"arch\", \"has_related_option\": true}": 2,
+    "{\"anchor_kind\": \"man\", \"anchor_len\": \"20-59\", \"anchor_method\": \"para\", \"family\": \"arch\", \"has_related_option\": false}": 2,
+    "{\"anchor_kind\": \"man-block\", \"anchor_len\": \"long150+\", \"anchor_method\": \"block\", \"family\": \"arch\", \"has_related_option\": false}": 1,
+    "{\"anchor_kind\": \"man\", \"anchor_len\": \"short<20\", \"anchor_method\": \"para\", \"family\": \"nixos\", \"has_related_option\": false}": 1,
+    "{\"anchor_kind\": \"man-block\", \"anchor_len\": \"60-149\", \"anchor_method\": \"block\", \"family\": \"ubuntu\", \"has_related_option\": false}": 3,
+    "{\"anchor_kind\": \"man-block\", \"anchor_len\": \"short<20\", \"anchor_method\": \"block\", \"family\": \"nixos\", \"has_related_option\": false}": 2,
+    "{\"anchor_kind\": \"man-block\", \"anchor_len\": \"short<20\", \"anchor_method\": \"block\", \"family\": \"fedora\", \"has_related_option\": false}": 1,
+    "{\"anchor_kind\": \"man\", \"anchor_len\": \"short<20\", \"anchor_method\": \"para\", \"family\": \"arch\", \"has_related_option\": true}": 1,
+    "{\"anchor_kind\": \"man\", \"anchor_len\": \"short<20\", \"anchor_method\": \"para\", \"family\": \"debian\", \"has_related_option\": false}": 2,
+    "{\"anchor_kind\": \"man\", \"anchor_len\": \"20-59\", \"anchor_method\": \"para\", \"family\": \"ubuntu\", \"has_related_option\": false}": 3,
+    "{\"anchor_kind\": \"man-block\", \"anchor_len\": \"short<20\", \"anchor_method\": \"block\", \"family\": \"opensuse\", \"has_related_option\": false}": 3,
+    "{\"anchor_kind\": \"man-block\", \"anchor_len\": \"short<20\", \"anchor_method\": \"block\", \"family\": \"ubuntu\", \"has_related_option\": false}": 2,
+    "{\"anchor_kind\": \"man-block\", \"anchor_len\": \"20-59\", \"anchor_method\": \"block\", \"family\": \"nixos\", \"has_related_option\": false}": 4,
+    "{\"anchor_kind\": \"man\", \"anchor_len\": \"20-59\", \"anchor_method\": \"para\", \"family\": \"arch\", \"has_related_option\": true}": 1,
+    "{\"anchor_kind\": \"man-block\", \"anchor_len\": \"60-149\", \"anchor_method\": \"block\", \"family\": \"opensuse\", \"has_related_option\": false}": 3,
+    "{\"anchor_kind\": \"man\", \"anchor_len\": \"short<20\", \"anchor_method\": \"para\", \"family\": \"macos\", \"has_related_option\": true}": 1,
+    "{\"anchor_kind\": \"man\", \"anchor_len\": \"20-59\", \"anchor_method\": \"para\", \"family\": \"fedora\", \"has_related_option\": false}": 1,
+    "{\"anchor_kind\": \"man-block\", \"anchor_len\": \"short<20\", \"anchor_method\": \"block\", \"family\": \"arch\", \"has_related_option\": false}": 3,
+    "{\"anchor_kind\": \"man-block\", \"anchor_len\": \"20-59\", \"anchor_method\": \"block\", \"family\": \"gentoo\", \"has_related_option\": false}": 2,
+    "{\"anchor_kind\": \"man\", \"anchor_len\": \"20-59\", \"anchor_method\": \"para\", \"family\": \"debian\", \"has_related_option\": false}": 2,
+    "{\"anchor_kind\": \"man-block\", \"anchor_len\": \"60-149\", \"anchor_method\": \"block\", \"family\": \"debian\", \"has_related_option\": false}": 3,
+    "{\"anchor_kind\": \"man\", \"anchor_len\": \"20-59\", \"anchor_method\": \"para\", \"family\": \"opensuse\", \"has_related_option\": true}": 1,
+    "{\"anchor_kind\": \"man\", \"anchor_len\": \"short<20\", \"anchor_method\": \"para\", \"family\": \"macos\", \"has_related_option\": false}": 1,
+    "{\"anchor_kind\": \"man-block\", \"anchor_len\": \"20-59\", \"anchor_method\": \"block\", \"family\": \"fedora\", \"has_related_option\": false}": 1,
+    "{\"anchor_kind\": \"man-block\", \"anchor_len\": \"20-59\", \"anchor_method\": \"block\", \"family\": \"debian\", \"has_related_option\": false}": 4,
+    "{\"anchor_kind\": \"man-block\", \"anchor_len\": \"short<20\", \"anchor_method\": \"block\", \"family\": \"macos\", \"has_related_option\": false}": 4,
+    "{\"anchor_kind\": \"man\", \"anchor_len\": \"20-59\", \"anchor_method\": \"para\", \"family\": \"fedora\", \"has_related_option\": true}": 1,
+    "{\"anchor_kind\": \"man\", \"anchor_len\": \"short<20\", \"anchor_method\": \"para\", \"family\": \"arch\", \"has_related_option\": false}": 1,
+    "{\"anchor_kind\": \"man\", \"anchor_len\": \"20-59\", \"anchor_method\": \"para\", \"family\": \"nixos\", \"has_related_option\": true}": 1,
+    "{\"anchor_kind\": \"man\", \"anchor_len\": \"20-59\", \"anchor_method\": \"para\", \"family\": \"opensuse\", \"has_related_option\": false}": 1,
+    "{\"anchor_kind\": \"man-block\", \"anchor_len\": \"short<20\", \"anchor_method\": \"block\", \"family\": \"nixos\", \"has_related_option\": true}": 1,
+    "{\"anchor_kind\": \"help\", \"anchor_len\": \"short<20\", \"anchor_method\": \"span\", \"family\": \"debian\", \"has_related_option\": false}": 2,
+    "{\"anchor_kind\": \"man-block\", \"anchor_len\": \"20-59\", \"anchor_method\": \"block\", \"family\": \"ubuntu\", \"has_related_option\": false}": 3,
+    "{\"anchor_kind\": \"man-block\", \"anchor_len\": \"20-59\", \"anchor_method\": \"block\", \"family\": \"arch\", \"has_related_option\": false}": 4,
+    "{\"anchor_kind\": \"man-block\", \"anchor_len\": \"short<20\", \"anchor_method\": \"block\", \"family\": \"gentoo\", \"has_related_option\": false}": 2,
+    "{\"anchor_kind\": \"man-block\", \"anchor_len\": \"20-59\", \"anchor_method\": \"block\", \"family\": \"fedora\", \"has_related_option\": true}": 1,
+    "{\"anchor_kind\": \"man-block\", \"anchor_len\": \"60-149\", \"anchor_method\": \"block\", \"family\": \"fedora\", \"has_related_option\": false}": 1,
+    "{\"anchor_kind\": \"man-block\", \"anchor_len\": \"20-59\", \"anchor_method\": \"block\", \"family\": \"macos\", \"has_related_option\": true}": 1,
+    "{\"anchor_kind\": \"man-block\", \"anchor_len\": \"20-59\", \"anchor_method\": \"block\", \"family\": \"debian\", \"has_related_option\": true}": 1,
+    "{\"anchor_kind\": \"man-block\", \"anchor_len\": \"long150+\", \"anchor_method\": \"block\", \"family\": \"gentoo\", \"has_related_option\": false}": 1,
+    "{\"anchor_kind\": \"help\", \"anchor_len\": \"short<20\", \"anchor_method\": \"span\", \"family\": \"opensuse\", \"has_related_option\": false}": 1,
+    "{\"anchor_kind\": \"help\", \"anchor_len\": \"short<20\", \"anchor_method\": \"span\", \"family\": \"ubuntu\", \"has_related_option\": false}": 7,
+    "{\"anchor_kind\": \"help\", \"anchor_len\": \"short<20\", \"anchor_method\": \"span\", \"family\": \"nixos\", \"has_related_option\": true}": 3,
+    "{\"anchor_kind\": \"help\", \"anchor_len\": \"short<20\", \"anchor_method\": \"span\", \"family\": \"fedora\", \"has_related_option\": false}": 3,
+    "{\"anchor_kind\": \"help\", \"anchor_len\": \"short<20\", \"anchor_method\": \"span\", \"family\": \"nixos\", \"has_related_option\": false}": 2,
+    "{\"anchor_kind\": \"help\", \"anchor_len\": \"short<20\", \"anchor_method\": \"span\", \"family\": \"gentoo\", \"has_related_option\": false}": 1,
+    "{\"anchor_kind\": \"help\", \"anchor_len\": \"short<20\", \"anchor_method\": \"span\", \"family\": \"macos\", \"has_related_option\": true}": 1
+   },
+   "option.description": {
+    "{\"anchor\": \"help\", \"anchor_len\": \"20-59\", \"arity\": \"nullary\", \"family\": \"opensuse\", \"src_kinds\": \"help\"}": 2,
+    "{\"anchor\": \"man\", \"anchor_len\": \"short<20\", \"arity\": \"nullary\", \"family\": \"fedora\", \"src_kinds\": \"completions,help,man\"}": 1,
+    "{\"anchor\": \"man\", \"anchor_len\": \"short<20\", \"arity\": \"nullary\", \"family\": \"opensuse\", \"src_kinds\": \"man\"}": 1,
+    "{\"anchor\": \"man\", \"anchor_len\": \"60-149\", \"arity\": \"nullary\", \"family\": \"opensuse\", \"src_kinds\": \"man\"}": 3,
+    "{\"anchor\": \"man\", \"anchor_len\": \"20-59\", \"arity\": \"one\", \"family\": \"arch\", \"src_kinds\": \"man\"}": 2,
+    "{\"anchor\": \"help\", \"anchor_len\": \"20-59\", \"arity\": \"one\", \"family\": \"arch\", \"src_kinds\": \"help\"}": 1,
+    "{\"anchor\": \"man\", \"anchor_len\": \"short<20\", \"arity\": \"nullary\", \"family\": \"arch\", \"src_kinds\": \"help,man\"}": 1,
+    "{\"anchor\": \"help\", \"anchor_len\": \"20-59\", \"arity\": \"nullary\", \"family\": \"nixos\", \"src_kinds\": \"help\"}": 1,
+    "{\"anchor\": \"man\", \"anchor_len\": \"20-59\", \"arity\": \"nullary\", \"family\": \"nixos\", \"src_kinds\": \"completions,help,man\"}": 2,
+    "{\"anchor\": \"man\", \"anchor_len\": \"short<20\", \"arity\": \"nullary\", \"family\": \"ubuntu\", \"src_kinds\": \"completions,help,man\"}": 1,
+    "{\"anchor\": \"man\", \"anchor_len\": \"20-59\", \"arity\": \"one\", \"family\": \"macos\", \"src_kinds\": \"completions,help,man\"}": 1,
+    "{\"anchor\": \"man\", \"anchor_len\": \"20-59\", \"arity\": \"nullary\", \"family\": \"debian\", \"src_kinds\": \"man\"}": 1,
+    "{\"anchor\": \"man\", \"anchor_len\": \"20-59\", \"arity\": \"nullary\", \"family\": \"gentoo\", \"src_kinds\": \"help,man\"}": 1,
+    "{\"anchor\": \"man\", \"anchor_len\": \"20-59\", \"arity\": \"nullary\", \"family\": \"macos\", \"src_kinds\": \"man\"}": 1,
+    "{\"anchor\": \"man\", \"anchor_len\": \"20-59\", \"arity\": \"one\", \"family\": \"opensuse\", \"src_kinds\": \"man\"}": 1,
+    "{\"anchor\": \"man\", \"anchor_len\": \"20-59\", \"arity\": \"one\", \"family\": \"arch\", \"src_kinds\": \"completions,help,man\"}": 1,
+    "{\"anchor\": \"man\", \"anchor_len\": \"20-59\", \"arity\": \"nullary\", \"family\": \"nixos\", \"src_kinds\": \"completions,man\"}": 1,
+    "{\"anchor\": \"man\", \"anchor_len\": \"short<20\", \"arity\": \"nullary\", \"family\": \"debian\", \"src_kinds\": \"man\"}": 2,
+    "{\"anchor\": \"man\", \"anchor_len\": \"60-149\", \"arity\": \"one\", \"family\": \"debian\", \"src_kinds\": \"help,man\"}": 1,
+    "{\"anchor\": \"man\", \"anchor_len\": \"20-59\", \"arity\": \"nullary\", \"family\": \"fedora\", \"src_kinds\": \"man\"}": 2,
+    "{\"anchor\": \"man\", \"anchor_len\": \"short<20\", \"arity\": \"nullary\", \"family\": \"nixos\", \"src_kinds\": \"help,man\"}": 1,
+    "{\"anchor\": \"help\", \"anchor_len\": \"short<20\", \"arity\": \"nullary\", \"family\": \"gentoo\", \"src_kinds\": \"help\"}": 2,
+    "{\"anchor\": \"help\", \"anchor_len\": \"short<20\", \"arity\": \"nullary\", \"family\": \"ubuntu\", \"src_kinds\": \"help\"}": 1,
+    "{\"anchor\": \"man\", \"anchor_len\": \"20-59\", \"arity\": \"one\", \"family\": \"fedora\", \"src_kinds\": \"completions,help,man\"}": 3,
+    "{\"anchor\": \"man\", \"anchor_len\": \"long150+\", \"arity\": \"nullary\", \"family\": \"opensuse\", \"src_kinds\": \"man\"}": 2,
+    "{\"anchor\": \"help\", \"anchor_len\": \"20-59\", \"arity\": \"nullary\", \"family\": \"arch\", \"src_kinds\": \"help\"}": 1,
+    "{\"anchor\": \"man\", \"anchor_len\": \"short<20\", \"arity\": \"one\", \"family\": \"debian\", \"src_kinds\": \"man\"}": 1,
+    "{\"anchor\": \"man\", \"anchor_len\": \"short<20\", \"arity\": \"nullary\", \"family\": \"ubuntu\", \"src_kinds\": \"help,man\"}": 2,
+    "{\"anchor\": \"man\", \"anchor_len\": \"20-59\", \"arity\": \"one\", \"family\": \"ubuntu\", \"src_kinds\": \"man\"}": 2,
+    "{\"anchor\": \"man\", \"anchor_len\": \"long150+\", \"arity\": \"one\", \"family\": \"opensuse\", \"src_kinds\": \"help,man\"}": 1,
+    "{\"anchor\": \"man\", \"anchor_len\": \"short<20\", \"arity\": \"nullary\", \"family\": \"nixos\", \"src_kinds\": \"man\"}": 1,
+    "{\"anchor\": \"man\", \"anchor_len\": \"20-59\", \"arity\": \"nullary\", \"family\": \"gentoo\", \"src_kinds\": \"man\"}": 1,
+    "{\"anchor\": \"man\", \"anchor_len\": \"short<20\", \"arity\": \"nullary\", \"family\": \"macos\", \"src_kinds\": \"man\"}": 1,
+    "{\"anchor\": \"man\", \"anchor_len\": \"60-149\", \"arity\": \"one\", \"family\": \"ubuntu\", \"src_kinds\": \"help,man\"}": 2,
+    "{\"anchor\": \"man\", \"anchor_len\": \"short<20\", \"arity\": \"one\", \"family\": \"gentoo\", \"src_kinds\": \"man\"}": 1,
+    "{\"anchor\": \"man\", \"anchor_len\": \"short<20\", \"arity\": \"one\", \"family\": \"ubuntu\", \"src_kinds\": \"help,man\"}": 1,
+    "{\"anchor\": \"man\", \"anchor_len\": \"short<20\", \"arity\": \"nullary\", \"family\": \"fedora\", \"src_kinds\": \"help,man\"}": 1,
+    "{\"anchor\": \"man\", \"anchor_len\": \"short<20\", \"arity\": \"nullary\", \"family\": \"macos\", \"src_kinds\": \"completions,man\"}": 1,
+    "{\"anchor\": \"man\", \"anchor_len\": \"short<20\", \"arity\": \"nullary\", \"family\": \"fedora\", \"src_kinds\": \"man\"}": 1,
+    "{\"anchor\": \"man\", \"anchor_len\": \"20-59\", \"arity\": \"one\", \"family\": \"fedora\", \"src_kinds\": \"man\"}": 1,
+    "{\"anchor\": \"man\", \"anchor_len\": \"short<20\", \"arity\": \"one\", \"family\": \"macos\", \"src_kinds\": \"man\"}": 1,
+    "{\"anchor\": \"man\", \"anchor_len\": \"20-59\", \"arity\": \"nullary\", \"family\": \"fedora\", \"src_kinds\": \"help,man\"}": 1,
+    "{\"anchor\": \"man\", \"anchor_len\": \"20-59\", \"arity\": \"one\", \"family\": \"debian\", \"src_kinds\": \"completions,help,man\"}": 1,
+    "{\"anchor\": \"man\", \"anchor_len\": \"20-59\", \"arity\": \"one\", \"family\": \"ubuntu\", \"src_kinds\": \"help,man\"}": 1,
+    "{\"anchor\": \"man\", \"anchor_len\": \"20-59\", \"arity\": \"one\", \"family\": \"debian\", \"src_kinds\": \"help,man\"}": 2,
+    "{\"anchor\": \"man\", \"anchor_len\": \"60-149\", \"arity\": \"nullary\", \"family\": \"debian\", \"src_kinds\": \"man\"}": 2,
+    "{\"anchor\": \"man\", \"anchor_len\": \"20-59\", \"arity\": \"one\", \"family\": \"nixos\", \"src_kinds\": \"help,man\"}": 1,
+    "{\"anchor\": \"man\", \"anchor_len\": \"60-149\", \"arity\": \"one\", \"family\": \"nixos\", \"src_kinds\": \"completions,help,man\"}": 2,
+    "{\"anchor\": \"man\", \"anchor_len\": \"20-59\", \"arity\": \"nullary\", \"family\": \"ubuntu\", \"src_kinds\": \"man\"}": 1,
+    "{\"anchor\": \"man\", \"anchor_len\": \"20-59\", \"arity\": \"one\", \"family\": \"macos\", \"src_kinds\": \"man\"}": 1,
+    "{\"anchor\": \"man\", \"anchor_len\": \"20-59\", \"arity\": \"nullary\", \"family\": \"nixos\", \"src_kinds\": \"man\"}": 1,
+    "{\"anchor\": \"man\", \"anchor_len\": \"20-59\", \"arity\": \"nullary\", \"family\": \"ubuntu\", \"src_kinds\": \"help,man\"}": 1,
+    "{\"anchor\": \"man\", \"anchor_len\": \"60-149\", \"arity\": \"one\", \"family\": \"arch\", \"src_kinds\": \"completions,help,man\"}": 2,
+    "{\"anchor\": \"man\", \"anchor_len\": \"60-149\", \"arity\": \"one\", \"family\": \"fedora\", \"src_kinds\": \"completions,help,man\"}": 1,
+    "{\"anchor\": \"man\", \"anchor_len\": \"60-149\", \"arity\": \"one\", \"family\": \"opensuse\", \"src_kinds\": \"help,man\"}": 1,
+    "{\"anchor\": \"man\", \"anchor_len\": \"long150+\", \"arity\": \"one\", \"family\": \"arch\", \"src_kinds\": \"completions,help,man\"}": 2,
+    "{\"anchor\": \"man\", \"anchor_len\": \"60-149\", \"arity\": \"one\", \"family\": \"fedora\", \"src_kinds\": \"man\"}": 2,
+    "{\"anchor\": \"man\", \"anchor_len\": \"60-149\", \"arity\": \"one\", \"family\": \"macos\", \"src_kinds\": \"man\"}": 1,
+    "{\"anchor\": \"man\", \"anchor_len\": \"60-149\", \"arity\": \"nullary\", \"family\": \"gentoo\", \"src_kinds\": \"completions,man\"}": 1,
+    "{\"anchor\": \"man\", \"anchor_len\": \"60-149\", \"arity\": \"one\", \"family\": \"debian\", \"src_kinds\": \"completions,help,man\"}": 1,
+    "{\"anchor\": \"man\", \"anchor_len\": \"60-149\", \"arity\": \"one\", \"family\": \"fedora\", \"src_kinds\": \"help,man\"}": 2,
+    "{\"anchor\": \"man\", \"anchor_len\": \"60-149\", \"arity\": \"nullary\", \"family\": \"nixos\", \"src_kinds\": \"help,man\"}": 2,
+    "{\"anchor\": \"man\", \"anchor_len\": \"60-149\", \"arity\": \"nullary\", \"family\": \"fedora\", \"src_kinds\": \"completions,help,man\"}": 1,
+    "{\"anchor\": \"man\", \"anchor_len\": \"60-149\", \"arity\": \"one\", \"family\": \"nixos\", \"src_kinds\": \"man\"}": 1,
+    "{\"anchor\": \"man\", \"anchor_len\": \"60-149\", \"arity\": \"nullary\", \"family\": \"opensuse\", \"src_kinds\": \"completions,man\"}": 1,
+    "{\"anchor\": \"man\", \"anchor_len\": \"long150+\", \"arity\": \"nullary\", \"family\": \"arch\", \"src_kinds\": \"completions,help,man\"}": 1,
+    "{\"anchor\": \"man\", \"anchor_len\": \"60-149\", \"arity\": \"nullary\", \"family\": \"fedora\", \"src_kinds\": \"completions,man\"}": 1,
+    "{\"anchor\": \"man\", \"anchor_len\": \"60-149\", \"arity\": \"nullary\", \"family\": \"arch\", \"src_kinds\": \"help,man\"}": 1,
+    "{\"anchor\": \"man\", \"anchor_len\": \"60-149\", \"arity\": \"one\", \"family\": \"ubuntu\", \"src_kinds\": \"completions,man\"}": 1,
+    "{\"anchor\": \"man\", \"anchor_len\": \"60-149\", \"arity\": \"one\", \"family\": \"opensuse\", \"src_kinds\": \"completions,help,man\"}": 1,
+    "{\"anchor\": \"man\", \"anchor_len\": \"long150+\", \"arity\": \"nullary\", \"family\": \"arch\", \"src_kinds\": \"help,man\"}": 1,
+    "{\"anchor\": \"man\", \"anchor_len\": \"long150+\", \"arity\": \"one\", \"family\": \"fedora\", \"src_kinds\": \"help,man\"}": 1,
+    "{\"anchor\": \"man\", \"anchor_len\": \"long150+\", \"arity\": \"one\", \"family\": \"ubuntu\", \"src_kinds\": \"man\"}": 1,
+    "{\"anchor\": \"man\", \"anchor_len\": \"long150+\", \"arity\": \"one\", \"family\": \"ubuntu\", \"src_kinds\": \"help,man\"}": 1,
+    "{\"anchor\": \"man\", \"anchor_len\": \"long150+\", \"arity\": \"one\", \"family\": \"arch\", \"src_kinds\": \"man\"}": 1,
+    "{\"anchor\": \"man\", \"anchor_len\": \"long150+\", \"arity\": \"one\", \"family\": \"fedora\", \"src_kinds\": \"man\"}": 1,
+    "{\"anchor\": \"help\", \"anchor_len\": \"60-149\", \"arity\": \"nullary\", \"family\": \"debian\", \"src_kinds\": \"help,man\"}": 2
+   },
+   "system_knob": {
+    "{\"anchor_len\": \"20-59\", \"domain\": \"kconfig\", \"has_example\": false, \"has_field\": true, \"layer\": \"L0\", \"source\": \"kconfig\", \"volatility\": \"static\"}": 18,
+    "{\"anchor_len\": \"short<20\", \"domain\": \"kconfig\", \"has_example\": false, \"has_field\": true, \"layer\": \"L0\", \"source\": \"kconfig\", \"volatility\": \"static\"}": 10,
+    "{\"anchor_len\": \"60-149\", \"domain\": \"kconfig\", \"has_example\": false, \"has_field\": true, \"layer\": \"L0\", \"source\": \"kconfig\", \"volatility\": \"static\"}": 10,
+    "{\"anchor_len\": \"long150+\", \"domain\": \"kconfig\", \"has_example\": false, \"has_field\": true, \"layer\": \"L0\", \"source\": \"kconfig\", \"volatility\": \"static\"}": 1,
+    "{\"anchor_len\": \"short<20\", \"domain\": \"sysctl\", \"has_example\": false, \"has_field\": true, \"layer\": \"L0\", \"source\": \"sysctl\", \"volatility\": \"slow\"}": 3,
+    "{\"anchor_len\": \"20-59\", \"domain\": \"sysctl\", \"has_example\": false, \"has_field\": true, \"layer\": \"L0\", \"source\": \"sysctl\", \"volatility\": \"slow\"}": 8,
+    "{\"anchor_len\": \"60-149\", \"domain\": \"sysctl\", \"has_example\": false, \"has_field\": true, \"layer\": \"L0\", \"source\": \"sysctl\", \"volatility\": \"slow\"}": 7,
+    "{\"anchor_len\": \"long150+\", \"domain\": \"sysctl\", \"has_example\": false, \"has_field\": true, \"layer\": \"L0\", \"source\": \"sysctl\", \"volatility\": \"slow\"}": 2,
+    "{\"anchor_len\": \"60-149\", \"domain\": \"nix\", \"has_example\": false, \"has_field\": false, \"layer\": \"L2\", \"source\": \"nix\", \"volatility\": \"static\"}": 5,
+    "{\"anchor_len\": \"short<20\", \"domain\": \"nix\", \"has_example\": false, \"has_field\": false, \"layer\": \"L2\", \"source\": \"nix\", \"volatility\": \"static\"}": 18,
+    "{\"anchor_len\": \"20-59\", \"domain\": \"nix\", \"has_example\": false, \"has_field\": false, \"layer\": \"L2\", \"source\": \"nix\", \"volatility\": \"static\"}": 16,
+    "{\"anchor_len\": \"long150+\", \"domain\": \"nix\", \"has_example\": false, \"has_field\": false, \"layer\": \"L2\", \"source\": \"nix\", \"volatility\": \"static\"}": 1
+   }
+  },
+  "split_rule": "every third case of each (kind, stratum) is holdout; the rest dev",
+  "selection_rule": "score = sha256(seed|key) order inside each stratum; card cases prefer distinct programs",
+  "gold_rule": "fields = the record's declared fields; aspects_required = gate.aspects_for(kind, '', fields, anchor, rule version)['required']; literals = forms/name/path/knob; anchor = method, words, chars, sha",
+  "seed": "2-R71"
+ },
+ "pilot": {
+  "sample": "data/lingual/pilot/r71/sample.json (holdout of LINGUAL-cases-v2.json)",
+  "n": {
+   "card.description": 20,
+   "option.description": 28,
+   "env_var": 30,
+   "config_path": 30,
+   "system_knob": 29
+  },
+  "models": {
+   "2b": "Qwen3.5-2B-Q4_K_M (llama-server -c 8192)",
+   "4b": "Qwen3.5-4B-Q4_K_M (llama-server -c 8192)",
+   "ultra": "Qwen4-35B-A3B IQ2_S + ngram (2-R42 \u00a72.2 recipe, -c 32768)"
+  },
+  "gate": {
+   "card.description": "ling-gate-v1.1",
+   "short-span": "ling-gate-v1.2"
+  },
+  "results": {
+   "2b|old|option.description": {
+    "n": 28,
+    "pass": 5,
+    "pass_rate": 17.9,
+    "only_l2": 6,
+    "pass_if_l2_waived": 11,
+    "fail_rules": {
+     "G-L1": 2,
+     "G-L2": 10,
+     "G-L4": 20
+    },
+    "mean_support": 0.805,
+    "mean_words": 10.5,
+    "invented_total": 0,
+    "literal_support_mean": 1.0,
+    "prompt_chars_mean": 1306,
+    "evidence_chars_mean": 328,
+    "latency_mean_s": 2.3,
+    "aspects_missing": {
+     "value_kind": 11,
+     "action_verb": 5,
+     "default": 2,
+     "interaction": 2
+    },
+    "parsed": 28
+   },
+   "2b|old|env_var": {
+    "n": 30,
+    "pass": 12,
+    "pass_rate": 40.0,
+    "only_l2": 15,
+    "pass_if_l2_waived": 27,
+    "fail_rules": {
+     "G-L2": 15,
+     "G-L4": 1,
+     "G-L6": 2
+    },
+    "mean_support": 0.641,
+    "mean_words": 32.5,
+    "invented_total": 0,
+    "literal_support_mean": 1.0,
+    "prompt_chars_mean": 1321,
+    "evidence_chars_mean": 205,
+    "latency_mean_s": 2.1,
+    "aspects_missing": {
+     "default_stated": 1
+    },
+    "parsed": 30
+   },
+   "2b|old|config_path": {
+    "n": 30,
+    "pass": 8,
+    "pass_rate": 26.7,
+    "only_l2": 9,
+    "pass_if_l2_waived": 17,
+    "fail_rules": {
+     "G-L1": 2,
+     "G-L2": 17,
+     "G-L3": 1,
+     "G-L4": 3,
+     "G-L6": 14
+    },
+    "mean_support": 0.549,
+    "mean_words": 27.9,
+    "invented_total": 2,
+    "literal_support_mean": 0.978,
+    "prompt_chars_mean": 1230,
+    "evidence_chars_mean": 152,
+    "latency_mean_s": 2.5,
+    "aspects_missing": {
+     "format": 1,
+     "what_read": 2
+    },
+    "parsed": 28
+   },
+   "2b|old|system_knob": {
+    "n": 29,
+    "pass": 9,
+    "pass_rate": 31.0,
+    "only_l2": 16,
+    "pass_if_l2_waived": 25,
+    "fail_rules": {
+     "G-L2": 19,
+     "G-L4": 2,
+     "G-L6": 2
+    },
+    "mean_support": 0.695,
+    "mean_words": 17.1,
+    "invented_total": 0,
+    "literal_support_mean": 1.0,
+    "prompt_chars_mean": 1540,
+    "evidence_chars_mean": 286,
+    "latency_mean_s": 1.9,
+    "aspects_missing": {
+     "default": 1,
+     "meaning": 1
+    },
+    "parsed": 29
+   },
+   "2b|new|option.description": {
+    "n": 28,
+    "pass": 9,
+    "pass_rate": 32.1,
+    "only_l2": 1,
+    "pass_if_l2_waived": 10,
+    "fail_rules": {
+     "G-L1": 6,
+     "G-L2": 2,
+     "G-L4": 18
+    },
+    "mean_support": 0.975,
+    "mean_words": 7.7,
+    "invented_total": 0,
+    "literal_support_mean": 1.0,
+    "prompt_chars_mean": 1769,
+    "evidence_chars_mean": 513,
+    "latency_mean_s": 2.2,
+    "aspects_missing": {
+     "value_kind": 10,
+     "action_verb": 4,
+     "interaction": 2,
+     "default": 2
+    },
+    "parsed": 28
+   },
+   "2b|new|env_var": {
+    "n": 30,
+    "pass": 10,
+    "pass_rate": 33.3,
+    "only_l2": 19,
+    "pass_if_l2_waived": 29,
+    "fail_rules": {
+     "G-L2": 20,
+     "G-L6": 1
+    },
+    "mean_support": 0.63,
+    "mean_words": 35.4,
+    "invented_total": 0,
+    "literal_support_mean": 1.0,
+    "prompt_chars_mean": 1649,
+    "evidence_chars_mean": 309,
+    "latency_mean_s": 2.3,
+    "aspects_missing": {},
+    "parsed": 30
+   },
+   "2b|new|config_path": {
+    "n": 30,
+    "pass": 10,
+    "pass_rate": 33.3,
+    "only_l2": 8,
+    "pass_if_l2_waived": 18,
+    "fail_rules": {
+     "G-L1": 2,
+     "G-L2": 14,
+     "G-L4": 4,
+     "G-L6": 9
+    },
+    "mean_support": 0.71,
+    "mean_words": 39.9,
+    "invented_total": 0,
+    "literal_support_mean": 1.0,
+    "prompt_chars_mean": 1651,
+    "evidence_chars_mean": 351,
+    "latency_mean_s": 3.2,
+    "aspects_missing": {
+     "what_read": 2,
+     "precedence": 1,
+     "format": 1
+    },
+    "parsed": 28
+   },
+   "2b|new|system_knob": {
+    "n": 29,
+    "pass": 7,
+    "pass_rate": 24.1,
+    "only_l2": 19,
+    "pass_if_l2_waived": 26,
+    "fail_rules": {
+     "G-L2": 20,
+     "G-L4": 2,
+     "G-L6": 1
+    },
+    "mean_support": 0.533,
+    "mean_words": 22.7,
+    "invented_total": 0,
+    "literal_support_mean": 1.0,
+    "prompt_chars_mean": 1841,
+    "evidence_chars_mean": 321,
+    "latency_mean_s": 2.2,
+    "aspects_missing": {
+     "default": 1,
+     "meaning": 1
+    },
+    "parsed": 29
+   },
+   "4b|old|env_var": {
+    "n": 30,
+    "pass": 11,
+    "pass_rate": 36.7,
+    "only_l2": 12,
+    "pass_if_l2_waived": 23,
+    "fail_rules": {
+     "G-L2": 15,
+     "G-L3": 1,
+     "G-L4": 6,
+     "G-L6": 1
+    },
+    "mean_support": 0.717,
+    "mean_words": 21.4,
+    "invented_total": 1,
+    "literal_support_mean": 0.983,
+    "prompt_chars_mean": 1321,
+    "evidence_chars_mean": 205,
+    "latency_mean_s": 3.7,
+    "aspects_missing": {
+     "effect": 5,
+     "default_stated": 1
+    },
+    "parsed": 30
+   },
+   "4b|old|config_path": {
+    "n": 30,
+    "pass": 18,
+    "pass_rate": 60.0,
+    "only_l2": 5,
+    "pass_if_l2_waived": 23,
+    "fail_rules": {
+     "G-L2": 7,
+     "G-L4": 6,
+     "G-L6": 2
+    },
+    "mean_support": 0.813,
+    "mean_words": 13.5,
+    "invented_total": 0,
+    "literal_support_mean": 1.0,
+    "prompt_chars_mean": 1230,
+    "evidence_chars_mean": 152,
+    "latency_mean_s": 3.2,
+    "aspects_missing": {
+     "what_read": 3,
+     "format": 3
+    },
+    "parsed": 30
+   },
+   "4b|old|system_knob": {
+    "n": 29,
+    "pass": 15,
+    "pass_rate": 51.7,
+    "only_l2": 12,
+    "pass_if_l2_waived": 27,
+    "fail_rules": {
+     "G-L2": 14,
+     "G-L3": 1,
+     "G-L6": 1
+    },
+    "mean_support": 0.758,
+    "mean_words": 22.9,
+    "invented_total": 1,
+    "literal_support_mean": 0.966,
+    "prompt_chars_mean": 1540,
+    "evidence_chars_mean": 286,
+    "latency_mean_s": 5.1,
+    "aspects_missing": {},
+    "parsed": 29
+   },
+   "4b|new|env_var": {
+    "n": 30,
+    "pass": 16,
+    "pass_rate": 53.3,
+    "only_l2": 8,
+    "pass_if_l2_waived": 24,
+    "fail_rules": {
+     "G-L2": 10,
+     "G-L3": 1,
+     "G-L4": 3,
+     "G-L6": 3
+    },
+    "mean_support": 0.776,
+    "mean_words": 24.3,
+    "invented_total": 1,
+    "literal_support_mean": 0.983,
+    "prompt_chars_mean": 1649,
+    "evidence_chars_mean": 309,
+    "latency_mean_s": 4.3,
+    "aspects_missing": {
+     "effect": 1,
+     "precedence": 1,
+     "default_stated": 1
+    },
+    "parsed": 30
+   },
+   "4b|new|config_path": {
+    "n": 30,
+    "pass": 8,
+    "pass_rate": 26.7,
+    "only_l2": 11,
+    "pass_if_l2_waived": 19,
+    "fail_rules": {
+     "G-L2": 17,
+     "G-L4": 6,
+     "G-L6": 6
+    },
+    "mean_support": 0.677,
+    "mean_words": 15.6,
+    "invented_total": 0,
+    "literal_support_mean": 1.0,
+    "prompt_chars_mean": 1651,
+    "evidence_chars_mean": 351,
+    "latency_mean_s": 3.9,
+    "aspects_missing": {
+     "format": 5,
+     "precedence": 1
+    },
+    "parsed": 30
+   },
+   "4b|new|system_knob": {
+    "n": 29,
+    "pass": 14,
+    "pass_rate": 48.3,
+    "only_l2": 15,
+    "pass_if_l2_waived": 29,
+    "fail_rules": {
+     "G-L2": 15
+    },
+    "mean_support": 0.727,
+    "mean_words": 25.0,
+    "invented_total": 0,
+    "literal_support_mean": 1.0,
+    "prompt_chars_mean": 1841,
+    "evidence_chars_mean": 321,
+    "latency_mean_s": 5.5,
+    "aspects_missing": {},
+    "parsed": 29
+   },
+   "ultra|old|card.description": {
+    "n": 20,
+    "pass": 15,
+    "pass_rate": 75.0,
+    "only_l2": 3,
+    "pass_if_l2_waived": 18,
+    "fail_rules": {
+     "G-L2": 5,
+     "G-L3": 2
+    },
+    "mean_support": 0.805,
+    "mean_words": 537.8,
+    "invented_total": 2,
+    "literal_support_mean": 0.947,
+    "prompt_chars_mean": 5298,
+    "evidence_chars_mean": 4450,
+    "latency_mean_s": 63.1,
+    "aspects_missing": {},
+    "parsed": 20
+   },
+   "ultra|new|card.description": {
+    "n": 20,
+    "pass": 13,
+    "pass_rate": 65.0,
+    "only_l2": 4,
+    "pass_if_l2_waived": 17,
+    "fail_rules": {
+     "G-L2": 7,
+     "G-L3": 2,
+     "G-L6": 1
+    },
+    "mean_support": 0.787,
+    "mean_words": 518.0,
+    "invented_total": 8,
+    "literal_support_mean": 0.958,
+    "prompt_chars_mean": 4493,
+    "evidence_chars_mean": 3189,
+    "latency_mean_s": 64.2,
+    "aspects_missing": {},
+    "parsed": 20
+   }
+  }
+ }
+}
