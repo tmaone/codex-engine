@@ -1,6 +1,6 @@
 {
  "schema": "source-licences/v1",
- "generated_at": "2026-12-26T16:57:28Z",
+ "generated_at": "2026-12-26T17:32:31Z",
  "sources": {
   "tldr": {
    "source_id": "tldr",
@@ -210,6 +210,461 @@
     "has_summary": 510,
     "has_description": 14582
    }
+  },
+  "appstream-dep11": {
+   "source_id": "appstream-dep11",
+   "tier": "T7",
+   "licence": "AppStream DEP-11 catalogs published by Debian and Ubuntu; per-component metadata is contributed by each package's upstream (usually FSFAP / CC0-1.0 / MIT / permissive); catalog generator appstream-generator is LGPL-2.1",
+   "claim_licence": "AppStream DEP-11 catalog metadata (Debian/Ubuntu archive; per-package metadata licence)",
+   "licence_url": "https://www.freedesktop.org/software/appstream/docs/",
+   "redistribution": "long descriptions are upstream prose published in the archive metadata; keep source_id + component + app id on every claim; ship the attribution when text is shown",
+   "text_fields": [
+    "pkg_desc"
+   ],
+   "attribution": "Debian trixie + Ubuntu resolute AppStream DEP-11 catalogs (arm64)",
+   "release": "2026-12-26",
+   "claims": 4284,
+   "file": "data/claims/appstream-dep11/2026-12-26.jsonl",
+   "ledger_sha256": "27c5a6a244208a4d52ef6d7cee066f1b80b3215f7373536ddce1840fb28a2c50",
+   "snapshot_sha256": "e6624b27eef569c1599e2c007992d4f546c8cf511b7bf8922ade257535e5993b",
+   "sources_files": [
+    {
+     "name": "debian-main-arm64.yml.gz",
+     "sha256": "9797654b50046477f5cb903fef204b109cb02d7c0dc6f756c75c180e3d7edf58",
+     "url": "https://deb.debian.org/debian/dists/trixie/main/dep11/Components-arm64.yml.gz"
+    },
+    {
+     "name": "debian-contrib-arm64.yml.gz",
+     "sha256": "1d30cb7b44ae15bb6ccbbbb54451fa4b7ba43494495275016b64e0136f262249",
+     "url": "https://deb.debian.org/debian/dists/trixie/contrib/dep11/Components-arm64.yml.gz"
+    },
+    {
+     "name": "debian-non-free-arm64.yml.gz",
+     "sha256": "d6d46f8b59401255280d2188ed28c680a5cb256f853f82f8be4f23965570db01",
+     "url": "https://deb.debian.org/debian/dists/trixie/non-free/dep11/Components-arm64.yml.gz"
+    },
+    {
+     "name": "ubuntu-main-arm64.yml.gz",
+     "sha256": "eed4dbf653b2e9da9556b1a9baedee8621871c6c9d9b9fd5386d694cf87a0d77",
+     "url": "http://archive.ubuntu.com/ubuntu/dists/resolute/main/dep11/Components-arm64.yml.gz"
+    },
+    {
+     "name": "ubuntu-universe-arm64.yml.gz",
+     "sha256": "8b72f8867b2aecdaeefb57c0a5a6bbf1d6f7559469e9519b195d82c9e63a363a",
+     "url": "http://archive.ubuntu.com/ubuntu/dists/resolute/universe/dep11/Components-arm64.yml.gz"
+    },
+    {
+     "name": "ubuntu-multiverse-arm64.yml.gz",
+     "sha256": "9bb15f6a6dfa68c91a8d6d5d637c1de8d8285237ca842adf7ea6fb93953ef799",
+     "url": "http://archive.ubuntu.com/ubuntu/dists/resolute/multiverse/dep11/Components-arm64.yml.gz"
+    },
+    {
+     "name": "ubuntu-restricted-arm64.yml.gz",
+     "sha256": "b34b78fdf46f8e545f775ebec5582631b8a754f1fc451835130585459c0b3a64",
+     "url": "http://archive.ubuntu.com/ubuntu/dists/resolute/restricted/dep11/Components-arm64.yml.gz"
+    }
+   ],
+   "text_claims_by_predicate": {
+    "pkg_desc": 4284
+   }
+  },
+  "sysctl-db": {
+   "source_id": "sysctl-db",
+   "tier": "T7",
+   "licence": "Unlicense (leommxj/sysctl-list, the data behind sysctl.guide) over Linux kernel Documentation text (GPL-2.0, kernel authors)",
+   "claim_licence": "GPL-2.0 (Linux kernel Documentation text via sysctl.guide data; repo Unlicense)",
+   "licence_url": "https://github.com/leommxj/sysctl-list/blob/main/LICENSE",
+   "redistribution": "kernel doc prose under GPL-2.0: copy with the licence + attribution; the sysctl-list extraction is Unlicense; keep source_id + kernel doc path on every claim",
+   "text_fields": [
+    "has_description",
+    "has_default"
+   ],
+   "attribution": "leommxj/sysctl-list (sysctl.guide) over Linux kernel Documentation",
+   "release": "2026-12-26",
+   "claims": 2539,
+   "file": "data/claims/sysctl-db/2026-12-26.jsonl",
+   "ledger_sha256": "2a48168032c8c2b2f43020756671b114faaf1eab8bdc741f9073cb2a2b3cd085",
+   "snapshot_sha256": "9ee57ca7f8940ded2fd4240f7e5e1d147916ef8b41e4da589104b78af303b8d4",
+   "sources_files": [
+    {
+     "name": "catalog.json",
+     "sha256": "f151725f7b447d5aeea74d975adfbdd760ebd61b637e329cede1522200d6c3e1",
+     "url": "https://github.com/leommxj/sysctl-list/blob/main/data/generated/catalog.json"
+    },
+    {
+     "name": "versions.json",
+     "sha256": "b16692ec25195d4713f10a1f351b4d959e3c97c1fba5d24911857d90abc1d3af",
+     "url": "https://github.com/leommxj/sysctl-list/blob/main/data/generated/versions.json"
+    },
+    {
+     "name": "LICENSE",
+     "sha256": "6b0382b16279f26ff69014300541967a356a666eb0b91b422f6862f6b7dad17e",
+     "url": "https://github.com/leommxj/sysctl-list/blob/main/LICENSE"
+    },
+    {
+     "name": "README.md",
+     "sha256": "57262237811031a6af9fe373824ea4fde0cd9c07fc1a37b4e6a605fc9688d7a9",
+     "url": "https://github.com/leommxj/sysctl-list/blob/main/README.md"
+    }
+   ],
+   "text_claims_by_predicate": {
+    "has_description": 828,
+    "has_default": 427
+   }
+  },
+  "udev-modules": {
+   "source_id": "udev-modules",
+   "tier": "T7",
+   "licence": "systemd hwdb.d (LGPL-2.1+, systemd contributors) + Linux kernel module metadata (GPL-2.0, kernel; per-module licence in the has_licence claim); modules.alias is generated by depmod",
+   "claim_licence": "Debian 13 systemd hwdb.d + Linux kernel module metadata (per-module licence in value)",
+   "licence_url": "https://github.com/systemd/systemd/blob/main/LICENSE.LGPL2.1",
+   "redistribution": "hwdb match lines and module metadata are facts about the distribution; keep source_id + file + line; the kernel's GPL-2.0 applies to module metadata strings",
+   "text_fields": [
+    "has_description"
+   ],
+   "attribution": "Debian 13 (codex-debian-13 VM): /usr/lib/udev/hwdb.d, /lib/modules/*/modules.alias, modinfo",
+   "release": "2026-12-26",
+   "claims": 7131,
+   "file": "data/claims/udev-modules/2026-12-26.jsonl",
+   "ledger_sha256": "b0882d0a95d168138e83467f6dca14a04af6f5c3f6d5c24b34f5d287a00115cb",
+   "snapshot_sha256": "029c5ed67c3b0410f54649fcea5476dbb6967cca8a522dc5bc456904b0cd21a8",
+   "sources_files": [
+    {
+     "name": "udev-capture.tar.gz",
+     "sha256": "8e90efb00f8d62f4c11c288b2bd08a9c915ecce978d652a4a10ab47b4ab12211",
+     "url": "vm:codex-debian-13"
+    },
+    {
+     "name": "kernel-version.txt",
+     "sha256": "3bdb2ad4d803088ff99b72464d73dfa6f2b15cd71e950fa1279f39f7bc4ae3ad",
+     "url": "vm:codex-debian-13:data/sources/udev-modules/2026-12-26/udev/kernel-version.txt"
+    },
+    {
+     "name": "modinfo.txt",
+     "sha256": "ae7a993d5985581737b1edea29fbc5d6c3a02b7fff4c5ce9ddf95bf251655daf",
+     "url": "vm:codex-debian-13:data/sources/udev-modules/2026-12-26/udev/modinfo.txt"
+    },
+    {
+     "name": "module-names.txt",
+     "sha256": "ca344d95098877489d62ea2db79bb77df9ba2f428a980bbda58a1a290f9dc1f1",
+     "url": "vm:codex-debian-13:data/sources/udev-modules/2026-12-26/udev/module-names.txt"
+    },
+    {
+     "name": "modules.alias",
+     "sha256": "59721f6a577c7182ea112358f351138fe8773eb4a323297d1024fb31ab16ef75",
+     "url": "vm:codex-debian-13:data/sources/udev-modules/2026-12-26/udev/modules.alias"
+    },
+    {
+     "name": "modules.builtin.modinfo",
+     "sha256": "73ecce4e02aa86da2363cc962c7e72e68323760f3e1d6224e1d187d64fd39074",
+     "url": "vm:codex-debian-13:data/sources/udev-modules/2026-12-26/udev/modules.builtin.modinfo"
+    },
+    {
+     "name": "modules.dep",
+     "sha256": "83c5465a21cdaf488c3c48b0b33daeebe61eb90b66ad7adf6dd10b6b2485dd0c",
+     "url": "vm:codex-debian-13:data/sources/udev-modules/2026-12-26/udev/modules.dep"
+    },
+    {
+     "name": "hwdb.d/20-OUI.hwdb",
+     "sha256": "fc4adb6bf3bf14bd4451e65f07fd441446820ab3fbc93df3359aeb79169a7802",
+     "url": "vm:codex-debian-13:data/sources/udev-modules/2026-12-26/udev/hwdb.d/20-OUI.hwdb"
+    },
+    {
+     "name": "hwdb.d/20-acpi-vendor.hwdb",
+     "sha256": "2a6896d923c1589f9cbf8ae4573cd6311f4b979f823023865b32775b2399286e",
+     "url": "vm:codex-debian-13:data/sources/udev-modules/2026-12-26/udev/hwdb.d/20-acpi-vendor.hwdb"
+    },
+    {
+     "name": "hwdb.d/20-bluetooth-vendor-product.hwdb",
+     "sha256": "6a6ad8bd08e79a995f11459f6191d922126b4cc2452ca685c2c874b7839caae6",
+     "url": "vm:codex-debian-13:data/sources/udev-modules/2026-12-26/udev/hwdb.d/20-bluetooth-vendor-product.hwdb"
+    },
+    {
+     "name": "hwdb.d/20-dmi-id.hwdb",
+     "sha256": "91b4694073f120ebdc4711ced9c73ba1041333b1a6e91322b61dd93bc74b2611",
+     "url": "vm:codex-debian-13:data/sources/udev-modules/2026-12-26/udev/hwdb.d/20-dmi-id.hwdb"
+    },
+    {
+     "name": "hwdb.d/20-net-ifname.hwdb",
+     "sha256": "f59c9967b3c6665b1abc1ad115d1afe8ed18d451571476a5d14b9aff4d0e1488",
+     "url": "vm:codex-debian-13:data/sources/udev-modules/2026-12-26/udev/hwdb.d/20-net-ifname.hwdb"
+    },
+    {
+     "name": "hwdb.d/20-pci-classes.hwdb",
+     "sha256": "ffd30f04e8fba7b7fbe6808f4fd3385194f3886ee61f84c90b7dad6573174a6a",
+     "url": "vm:codex-debian-13:data/sources/udev-modules/2026-12-26/udev/hwdb.d/20-pci-classes.hwdb"
+    },
+    {
+     "name": "hwdb.d/20-pci-vendor-model.hwdb",
+     "sha256": "334e5504c04415671588ed41e8e66062bdc0b8ab6889d16b81802cb4e4a364a7",
+     "url": "vm:codex-debian-13:data/sources/udev-modules/2026-12-26/udev/hwdb.d/20-pci-vendor-model.hwdb"
+    },
+    {
+     "name": "hwdb.d/20-sdio-classes.hwdb",
+     "sha256": "acd02dcf5b5abfb44a46deabe5b0c038da1e7e4172a85f4f60d2d3b887adfbce",
+     "url": "vm:codex-debian-13:data/sources/udev-modules/2026-12-26/udev/hwdb.d/20-sdio-classes.hwdb"
+    },
+    {
+     "name": "hwdb.d/20-sdio-vendor-model.hwdb",
+     "sha256": "9eb89fc7a64772697cf84fb588197c057c3a8bb4ed2be7552b5a9dc48de2774a",
+     "url": "vm:codex-debian-13:data/sources/udev-modules/2026-12-26/udev/hwdb.d/20-sdio-vendor-model.hwdb"
+    },
+    {
+     "name": "hwdb.d/20-usb-classes.hwdb",
+     "sha256": "510b33148b2da0526b952c0cb827be0a7bd29643e218ce087448cb2a47af3a4b",
+     "url": "vm:codex-debian-13:data/sources/udev-modules/2026-12-26/udev/hwdb.d/20-usb-classes.hwdb"
+    },
+    {
+     "name": "hwdb.d/20-usb-vendor-model.hwdb",
+     "sha256": "fa66c19f94c2c299feec6c396a1e2f8cd96514f0ef08c2dbb833539bd0227b10",
+     "url": "vm:codex-debian-13:data/sources/udev-modules/2026-12-26/udev/hwdb.d/20-usb-vendor-model.hwdb"
+    },
+    {
+     "name": "hwdb.d/20-vmbus-class.hwdb",
+     "sha256": "08e7bdd8e85d9cbaa0cb8c44bda9bad6a784f316eb64fbd839d02588ae68c925",
+     "url": "vm:codex-debian-13:data/sources/udev-modules/2026-12-26/udev/hwdb.d/20-vmbus-class.hwdb"
+    },
+    {
+     "name": "hwdb.d/60-autosuspend-chromiumos.hwdb",
+     "sha256": "0cb1803ded893c92cec6e4d78deff1bb147fc32c0712ad41bc7294d3b790d7ff",
+     "url": "vm:codex-debian-13:data/sources/udev-modules/2026-12-26/udev/hwdb.d/60-autosuspend-chromiumos.hwdb"
+    },
+    {
+     "name": "hwdb.d/60-autosuspend-fingerprint-reader.hwdb",
+     "sha256": "0dab42bae1cbc12c81972f8de5c63289c2018096462047a7bd288a1a08160d32",
+     "url": "vm:codex-debian-13:data/sources/udev-modules/2026-12-26/udev/hwdb.d/60-autosuspend-fingerprint-reader.hwdb"
+    },
+    {
+     "name": "hwdb.d/60-autosuspend.hwdb",
+     "sha256": "dfa6d85cdc00b2cbfed6d8e63d16bd92f3875623b6ac1fe84d993481818e5d1a",
+     "url": "vm:codex-debian-13:data/sources/udev-modules/2026-12-26/udev/hwdb.d/60-autosuspend.hwdb"
+    },
+    {
+     "name": "hwdb.d/60-evdev.hwdb",
+     "sha256": "bf7886d1f2db8d800ea3d555452a4efc98f286b4f8370fe6d2c63013100c6ba7",
+     "url": "vm:codex-debian-13:data/sources/udev-modules/2026-12-26/udev/hwdb.d/60-evdev.hwdb"
+    },
+    {
+     "name": "hwdb.d/60-input-id.hwdb",
+     "sha256": "551c6a2f56e8e19ae94928983e4111cba5d03d1d34934630b82ed3bc19706af5",
+     "url": "vm:codex-debian-13:data/sources/udev-modules/2026-12-26/udev/hwdb.d/60-input-id.hwdb"
+    },
+    {
+     "name": "hwdb.d/60-keyboard.hwdb",
+     "sha256": "0c4708322a8bbd58073817d13d7b6fe94420b2d68e19e1893edc8dc9c9df88e5",
+     "url": "vm:codex-debian-13:data/sources/udev-modules/2026-12-26/udev/hwdb.d/60-keyboard.hwdb"
+    },
+    {
+     "name": "hwdb.d/60-seat.hwdb",
+     "sha256": "dcf105b747fddc8f0d70bc653e78e09fb92e4c2c3e156fd1bd068f9dcc712501",
+     "url": "vm:codex-debian-13:data/sources/udev-modules/2026-12-26/udev/hwdb.d/60-seat.hwdb"
+    },
+    {
+     "name": "hwdb.d/60-sensor.hwdb",
+     "sha256": "badeec1ee9dc091683e6127149e7c47ea40431ff9cdf1785c416cb220b58fb8a",
+     "url": "vm:codex-debian-13:data/sources/udev-modules/2026-12-26/udev/hwdb.d/60-sensor.hwdb"
+    },
+    {
+     "name": "hwdb.d/70-analyzers.hwdb",
+     "sha256": "45142275b7ef93ceda8467e9a14eadb1a9676fc4795ee263432cd466b03e7857",
+     "url": "vm:codex-debian-13:data/sources/udev-modules/2026-12-26/udev/hwdb.d/70-analyzers.hwdb"
+    },
+    {
+     "name": "hwdb.d/70-av-production.hwdb",
+     "sha256": "1953d840795cd1dbbba80d554cd67ca713e17d287a37c5913a57eb099deef028",
+     "url": "vm:codex-debian-13:data/sources/udev-modules/2026-12-26/udev/hwdb.d/70-av-production.hwdb"
+    },
+    {
+     "name": "hwdb.d/70-cameras.hwdb",
+     "sha256": "126c817553924120bea09451f4711f1dee770b63d88fa3dcd503b55f430888e2",
+     "url": "vm:codex-debian-13:data/sources/udev-modules/2026-12-26/udev/hwdb.d/70-cameras.hwdb"
+    },
+    {
+     "name": "hwdb.d/70-hardware-wallets.hwdb",
+     "sha256": "698aa552cd8696d34d22c9978bc034ebf7a86dddcde3c6fb497b400f54bb2150",
+     "url": "vm:codex-debian-13:data/sources/udev-modules/2026-12-26/udev/hwdb.d/70-hardware-wallets.hwdb"
+    },
+    {
+     "name": "hwdb.d/70-joystick.hwdb",
+     "sha256": "a43331fc7f5b5d6cde9904eddab3112a0add20ece01535cf805a9ebf49c01d7f",
+     "url": "vm:codex-debian-13:data/sources/udev-modules/2026-12-26/udev/hwdb.d/70-joystick.hwdb"
+    },
+    {
+     "name": "hwdb.d/70-maker-tools.hwdb",
+     "sha256": "003a100aea4f24f14f96cba471ec6c2f77a3f2b86bc5d0220aa16abe1bcefd38",
+     "url": "vm:codex-debian-13:data/sources/udev-modules/2026-12-26/udev/hwdb.d/70-maker-tools.hwdb"
+    },
+    {
+     "name": "hwdb.d/70-mouse.hwdb",
+     "sha256": "39c1febfb93dde2c0406fcff092591fa59f6d093e4d7f45ce273dd8bc3a7455d",
+     "url": "vm:codex-debian-13:data/sources/udev-modules/2026-12-26/udev/hwdb.d/70-mouse.hwdb"
+    },
+    {
+     "name": "hwdb.d/70-pda.hwdb",
+     "sha256": "e63bdbcaab2ee101a5007e6428ce9cdcd67cd27ec7c4c120789869d8ea45b1c4",
+     "url": "vm:codex-debian-13:data/sources/udev-modules/2026-12-26/udev/hwdb.d/70-pda.hwdb"
+    },
+    {
+     "name": "hwdb.d/70-pointingstick.hwdb",
+     "sha256": "2f896f73c4eeacd0380e674b2edc924245a9aa7cced17b67a8be85003343c674",
+     "url": "vm:codex-debian-13:data/sources/udev-modules/2026-12-26/udev/hwdb.d/70-pointingstick.hwdb"
+    },
+    {
+     "name": "hwdb.d/70-software-radio.hwdb",
+     "sha256": "f6220bebbd525c5fc2b1866577d43dcc58374f7755c7656d9ca19bb5b602c28a",
+     "url": "vm:codex-debian-13:data/sources/udev-modules/2026-12-26/udev/hwdb.d/70-software-radio.hwdb"
+    },
+    {
+     "name": "hwdb.d/70-sound-card.hwdb",
+     "sha256": "510ab2cd89530388e00fc0844e8db12673fb124054fa3979ebc288ad9f7a0749",
+     "url": "vm:codex-debian-13:data/sources/udev-modules/2026-12-26/udev/hwdb.d/70-sound-card.hwdb"
+    },
+    {
+     "name": "hwdb.d/70-touchpad.hwdb",
+     "sha256": "f6436452d4de344ed8edd7aaed302e662b6dca5e90f55eceb6e78a3fddeda551",
+     "url": "vm:codex-debian-13:data/sources/udev-modules/2026-12-26/udev/hwdb.d/70-touchpad.hwdb"
+    },
+    {
+     "name": "hwdb.d/80-ieee1394-unit-function.hwdb",
+     "sha256": "302b78f3f1f405790899ac186bfff5e7e9d7ec2780ad7f4dab56cd5c8ed5fed4",
+     "url": "vm:codex-debian-13:data/sources/udev-modules/2026-12-26/udev/hwdb.d/80-ieee1394-unit-function.hwdb"
+    },
+    {
+     "name": "hwdb.d/82-net-auto-link-local.hwdb",
+     "sha256": "2aea27db2b0fa51cf9b3f08d492ec9402d60f67846f5c2f721b16d789c98a73b",
+     "url": "vm:codex-debian-13:data/sources/udev-modules/2026-12-26/udev/hwdb.d/82-net-auto-link-local.hwdb"
+    }
+   ],
+   "text_claims_by_predicate": {
+    "has_description": 1176
+   }
+  },
+  "kconfig-db": {
+   "source_id": "kconfig-db",
+   "tier": "T7",
+   "licence": "GPL-2.0 (Linux kernel Kconfig symbols, prompts, defaults, help text); kconfiglib ISC (parser)",
+   "claim_licence": "GPL-2.0 (Linux kernel Kconfig symbol metadata: type, default, help text)",
+   "licence_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/COPYING",
+   "redistribution": "Kconfig help text is GPL-2.0 kernel source: copy with the licence + attribution; keep source_id + symbol in every claim",
+   "text_fields": [
+    "has_description",
+    "has_default",
+    "has_type",
+    "has_summary"
+   ],
+   "attribution": "Linux kernel Kconfig tree (v6.18.71), parsed with kconfiglib",
+   "release": "2026-12-26",
+   "claims": 68297,
+   "file": "data/claims/kconfig-db/2026-12-26.jsonl",
+   "ledger_sha256": "738f28a849ca075581a4e1a1d9cd0ca42c742d27766343e69b8173c39202da54",
+   "snapshot_sha256": "e19ec06ed11ae1d32b3ce5138bf4c08339cd7f9a22dd42657700fe48de84f9c6",
+   "sources_files": [
+    {
+     "name": "linux-6.12.123.tar.xz",
+     "sha256": "392e4f76ff9c70efabf4dc6d35ed340934b8b8c58e1c02fe8e19c53d842d37d5",
+     "url": "https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.12.123.tar.xz"
+    },
+    {
+     "name": "kconfig-db.json",
+     "sha256": "2031158b527d696479a194125c8a8ca25cf742fb851e1a8ec8cdf83efb1b2c67",
+     "url": "derived from https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.12.123.tar.xz"
+    }
+   ],
+   "text_claims_by_predicate": {
+    "has_type": 17579,
+    "has_description": 14409,
+    "has_summary": 14774,
+    "has_default": 3956
+   }
+  },
+  "arch-files": {
+   "source_id": "arch-files",
+   "tier": "T7",
+   "licence": "Arch Linux ARM .files databases (package file lists, desc: facts; per-package licence in the `note`/record, software licences vary)",
+   "claim_licence": "Arch Linux ARM .files database (package file list and desc; facts)",
+   "licence_url": "https://archlinuxarm.org/",
+   "redistribution": "file lists and package facts; no text is shipped; package licence stays with the package",
+   "text_fields": [],
+   "attribution": "Arch Linux ARM aarch64 (core, extra .files databases)",
+   "release": "2026-12-26",
+   "claims": 16311,
+   "file": "data/claims/arch-files/2026-12-26.jsonl",
+   "ledger_sha256": "5603959e241958a8b46dd11d41a1f7d9e9500ac277f7ec9081e7551b52c81499",
+   "snapshot_sha256": "2c53ae2b50ef4a7b27649e5241337bd1237030600ef496621c0c794c5eab1252",
+   "sources_files": [
+    {
+     "name": "core.files.tar.gz",
+     "sha256": "3a91b4125c6692a9cc178b967718cdba9f9447c95f0a0ca394252646655d9d3b",
+     "url": "http://mirror.archlinuxarm.org/aarch64/core/core.files.tar.gz"
+    },
+    {
+     "name": "extra.files.tar.gz",
+     "sha256": "fbef5378a1c2fc4e3e2f4486cb261032511dc7e72ef7523ba950e8dbe341b2a8",
+     "url": "http://mirror.archlinuxarm.org/aarch64/extra/extra.files.tar.gz"
+    }
+   ],
+   "text_claims_by_predicate": {}
+  },
+  "ubuntu-contents": {
+   "source_id": "ubuntu-contents",
+   "tier": "T7",
+   "licence": "Ubuntu archive Contents index (facts: file path → package; no copyright asserted on the rows)",
+   "claim_licence": "Ubuntu archive Contents index facts (file path → package; no copyright asserted)",
+   "licence_url": "https://ubuntu.com/legal/intellectual-property-policy",
+   "redistribution": "the rows are facts; no text is copied; keep source_id + file + Contents row in the anchors",
+   "text_fields": [],
+   "attribution": "Ubuntu archive (resolute, Contents-arm64)",
+   "release": "2026-12-26",
+   "claims": 87211,
+   "file": "data/claims/ubuntu-contents/2026-12-26.jsonl",
+   "ledger_sha256": "5bd1d6779c9c320912e84a2052320bf544a2f62fc3fb72e0e5f8858edf2432e9",
+   "snapshot_sha256": "4d30df349882263c2a712512b0eea2bb8aa2f7605e1af9b3f8ef36ab529b0d19",
+   "sources_files": [
+    {
+     "name": "Contents-arm64.gz",
+     "sha256": "a94ff839e0daba8ed091e7d518637fbf84e52e0e6d55f34cedfa7bfe655a328f",
+     "url": "http://archive.ubuntu.com/ubuntu/dists/resolute/Contents-arm64.gz"
+    }
+   ],
+   "text_claims_by_predicate": {}
+  },
+  "debian-contents": {
+   "source_id": "debian-contents",
+   "tier": "T7",
+   "licence": "Debian archive Contents index (facts: file path → package; no copyright asserted on the rows); apt-file is GPL-2.0 (tool only, not shipped)",
+   "claim_licence": "Debian archive Contents index facts (file path → package; no copyright asserted)",
+   "licence_url": "https://www.debian.org/legal/licenses/",
+   "redistribution": "the rows are facts; no text is copied; keep source_id + file + Contents row in the anchors",
+   "text_fields": [],
+   "attribution": "Debian archive (trixie main/contrib, Contents-arm64 + Contents-all)",
+   "release": "2026-12-26",
+   "claims": 71970,
+   "file": "data/claims/debian-contents/2026-12-26.jsonl",
+   "ledger_sha256": "d69942b3d7d615840ad458e18f11f878e9a581dc75111191bcc9cd57882f54f4",
+   "snapshot_sha256": "53c4cd42c34b26b66d6b6b9078c1fc38deb8be15764f2c5f2b038bbe2070db23",
+   "sources_files": [
+    {
+     "name": "Contents-main-arm64.gz",
+     "sha256": "2815863112604e36e8a4a4903cd5c7012e0a2ee99ce5e894c8fdbaa0fb5053f5",
+     "url": "https://deb.debian.org/debian/dists/trixie/main/Contents-arm64.gz"
+    },
+    {
+     "name": "Contents-main-all.gz",
+     "sha256": "6e22294506feb918d3cd53c3296512911c2fb7ce6bb695d8ee6020a452b39094",
+     "url": "https://deb.debian.org/debian/dists/trixie/main/Contents-all.gz"
+    },
+    {
+     "name": "Contents-contrib-arm64.gz",
+     "sha256": "fcdf14da1d544f79840b6e969d5afae9acd580b80485484d5de0704885588b40",
+     "url": "https://deb.debian.org/debian/dists/trixie/contrib/Contents-arm64.gz"
+    },
+    {
+     "name": "Contents-contrib-all.gz",
+     "sha256": "bc5f52133abdd71a99a9caeea3b890a8c024713f2baf2fe4d62014f1a1af4a12",
+     "url": "https://deb.debian.org/debian/dists/trixie/contrib/Contents-all.gz"
+    }
+   ],
+   "text_claims_by_predicate": {}
   }
  }
 }

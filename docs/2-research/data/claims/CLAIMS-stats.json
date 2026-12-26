@@ -1,9 +1,17 @@
 {
  "generated_at": "2026-12-26",
  "claim_version": "claim-v1",
- "claims": 2001133,
- "subjects": 222928,
+ "claims": 2258876,
+ "subjects": 341279,
  "by_source": {
+  "appstream-dep11": {
+   "release": "2026-12-26",
+   "claims": 4284
+  },
+  "arch-files": {
+   "release": "2026-12-26",
+   "claims": 16311
+  },
   "capabilities": {
    "release": "2026-12-26",
    "claims": 1457
@@ -19,6 +27,10 @@
   "cards-development": {
    "release": "2026-12-26",
    "claims": 461979
+  },
+  "debian-contents": {
+   "release": "2026-12-26",
+   "claims": 71970
   },
   "docs": {
    "release": "2026-12-26",
@@ -36,6 +48,10 @@
    "release": "2026-12-26",
    "claims": 64421
   },
+  "kconfig-db": {
+   "release": "2026-12-26",
+   "claims": 68297
+  },
   "labels": {
    "release": "2026-12-26",
    "claims": 6614
@@ -52,6 +68,10 @@
    "release": "2026-12-26",
    "claims": 4849
   },
+  "sysctl-db": {
+   "release": "2026-12-26",
+   "claims": 2539
+  },
   "system": {
    "release": "2026-12-26",
    "claims": 34574
@@ -63,6 +83,14 @@
   "ubuntu-cnf": {
    "release": "2026-12-26",
    "claims": 4007
+  },
+  "ubuntu-contents": {
+   "release": "2026-12-26",
+   "claims": 87211
+  },
+  "udev-modules": {
+   "release": "2026-12-26",
+   "claims": 7131
   }
  },
  "by_tier": {
@@ -71,42 +99,42 @@
   "T3": 18987,
   "T4": 10992,
   "T5": 8071,
-  "T7": 283843
+  "T7": 541586
  },
  "by_predicate_group": {
-  "declared": 1010050,
-  "meta": 327250,
-  "text": 348526,
+  "meta": 516069,
+  "declared": 1033924,
+  "text": 379713,
   "relation": 200794,
-  "packaging": 106638,
+  "packaging": 120501,
   "state": 7875
  },
  "by_predicate": {
+  "has_field": 489606,
   "has_option": 397808,
-  "has_field": 300787,
-  "has_summary": 214091,
+  "has_summary": 228865,
   "see_also": 177642,
   "belongs_to_level": 174961,
   "has_doc": 174961,
-  "has_description": 103661,
+  "has_description": 120074,
   "installed_at": 58157,
+  "has_type": 45844,
   "is_a": 37474,
+  "owned_by_package": 37295,
   "has_example": 34728,
-  "has_type": 28265,
-  "owned_by_package": 27716,
+  "has_default": 30731,
   "card_meta": 26463,
   "has_outcome": 26463,
   "has_usage": 26463,
-  "has_default": 26348,
+  "pkg_desc": 24299,
   "intent_example": 24071,
-  "pkg_desc": 20015,
   "documents": 18670,
   "has_homepage": 16771,
   "has_version": 16771,
   "has_env": 10286,
   "has_operand": 10173,
+  "has_licence": 9983,
   "has_config": 9153,
-  "has_licence": 8802,
   "has_label": 6703,
   "requires": 6325,
   "installed": 3874,
@@ -116,6 +144,7 @@
   "has_value_domain": 1965,
   "describes_format": 1031,
   "pkg_caveats": 750,
+  "has_alias": 731,
   "satisfies": 619,
   "equivalent_to": 224,
   "provides": 170,
@@ -125,33 +154,33 @@
   "no_equivalent": 13
  },
  "by_subject_class": {
+  "package": 111798,
   "doc": 102222,
+  "knob": 46429,
   "option": 36125,
-  "knob": 27566,
-  "program": 23897,
-  "package": 19823,
+  "program": 27369,
+  "system": 8677,
   "config": 5375,
-  "system": 4636,
   "service": 3195,
   "capability": 89
  },
  "by_status": {
-  "active": 1957041,
-  "conflict": 3737,
-  "proposed": 40355
+  "active": 2209041,
+  "conflict": 4458,
+  "proposed": 45377
  },
  "by_vtype": {
-  "record": 1109707,
-  "text": 417489,
+  "record": 1298526,
+  "text": 476103,
   "enum": 182762,
-  "ref": 116309,
-  "list": 114662,
+  "ref": 125888,
+  "list": 115393,
   "path": 59188,
   "absent": 1016
  },
  "by_method": {
-  "extracted": 1371320,
-  "mapped": 303756,
+  "extracted": 1619484,
+  "mapped": 313335,
   "verbatim": 160448,
   "inferred": 138012,
   "observed": 27597
@@ -160,18 +189,51 @@
   "corpus:per-page (T1 man/help/completions; licence of the shipped page, audit 2-R14)": 831130,
   "corpus:per-page (T1 documentation page; licence of the shipped page, audit 2-R14)": 827612,
   "MIT (nixpkgs/nix-darwin/home-manager module option metadata)": 93532,
+  "Ubuntu archive Contents index facts (file path → package; no copyright asserted)": 87211,
+  "Debian archive Contents index facts (file path → package; no copyright asserted)": 71970,
+  "GPL-2.0 (Linux kernel Kconfig symbol metadata: type, default, help text)": 68297,
   "Homebrew API data (BSD-2-Clause); per-formula licence in claim value where present": 64421,
   "CC-BY-SA-4.0 (tldr-pages page text, attribution: tldr-pages contributors)": 59454,
   "MIT (carapace-sh/carapace-bin completion spec, generated Go completer)": 42268,
   "MIT (withfig/autocomplete Fig spec, src/*.ts)": 20161,
   "host-observation (T3 /etc tree; factual state, NOASSERTION)": 18874,
+  "Arch Linux ARM .files database (package file list and desc; facts)": 16311,
   "unit-file (T1 systemd/launchd unit shipped by the distribution; licence per package)": 15762,
   "package-manifest (T4 vendor package DB; per-package licence in the record's `license`)": 10992,
   "MIT OR Apache-2.0 (project-curated T5, codex-engine repository)": 8071,
+  "Debian 13 systemd hwdb.d + Linux kernel module metadata (per-module licence in value)": 7131,
   "host-observation (T2/T3 system surface probe; factual state, NOASSERTION)": 4849,
-  "GPL-3.0 (Ubuntu command-not-found data; factual command→package rows)": 4007
+  "AppStream DEP-11 catalog metadata (Debian/Ubuntu archive; per-package metadata licence)": 4284,
+  "GPL-3.0 (Ubuntu command-not-found data; factual command→package rows)": 4007,
+  "GPL-2.0 (Linux kernel Documentation text via sysctl.guide data; repo Unlicense)": 2539
  },
  "releases": {
+  "appstream-dep11/2026-12-26": {
+   "claims": 4284,
+   "bytes": 6756354,
+   "sha256": "27c5a6a244208a4d52ef6d7cee066f1b80b3215f7373536ddce1840fb28a2c50",
+   "written_at": "2026-12-26 17:27:29",
+   "inputs": {
+    "derived": [
+     "appstream-index.json"
+    ],
+    "manifest": "data/sources/appstream-dep11/2026-12-26/_manifest.json",
+    "protocol": "28 §7 T7 adapter (2-R66a)"
+   }
+  },
+  "arch-files/2026-12-26": {
+   "claims": 16311,
+   "bytes": 19363458,
+   "sha256": "5603959e241958a8b46dd11d41a1f7d9e9500ac277f7ec9081e7551b52c81499",
+   "written_at": "2026-12-26 17:27:56",
+   "inputs": {
+    "derived": [
+     "arch-files-index.json"
+    ],
+    "manifest": "data/sources/arch-files/2026-12-26/_manifest.json",
+    "protocol": "28 §7 T7 adapter (2-R66a)"
+   }
+  },
   "capabilities/2026-12-26": {
    "claims": 1457,
    "bytes": 1479140,
@@ -206,7 +268,7 @@
    "claims": 42268,
    "bytes": 42085365,
    "sha256": "7e314ad897a692592669e3c8e0ad482fa7de97370d82d11f8522b404a99395cc",
-   "written_at": "2026-12-26 16:49:36",
+   "written_at": "2026-12-26 16:57:27",
    "inputs": {
     "commit": "939caa11374568f3d9ad20ee215699d20cd7bc44",
     "manifest": "data/sources/carapace/2026-12-26/_manifest.json",
@@ -303,6 +365,20 @@
     ]
    }
   },
+  "debian-contents/2026-12-26": {
+   "claims": 71970,
+   "bytes": 81296827,
+   "sha256": "d69942b3d7d615840ad458e18f11f878e9a581dc75111191bcc9cd57882f54f4",
+   "written_at": "2026-12-26 17:29:19",
+   "inputs": {
+    "derived": [
+     "exec-index.tsv",
+     "package-index.json"
+    ],
+    "manifest": "data/sources/debian-contents/2026-12-26/_manifest.json",
+    "protocol": "28 §7 T7 adapter (2-R66a)"
+   }
+  },
   "docs/2026-12-26": {
    "claims": 348400,
    "bytes": 581975465,
@@ -375,7 +451,7 @@
    "claims": 20161,
    "bytes": 19245525,
    "sha256": "11072a4468a54321497fc92ce4d3b6ecd76101464f57746448c7ff7b61558ded",
-   "written_at": "2026-12-26 16:49:12",
+   "written_at": "2026-12-26 16:57:10",
    "inputs": {
     "commit": "aef52acff84c45edde61ae610cc2c964802b9a38",
     "manifest": "data/sources/fig/2026-12-26/_manifest.json",
@@ -393,6 +469,18 @@
      "cask.json"
     ],
     "manifest": "data/sources/homebrew/2026-12-26/_manifest.json",
+    "protocol": "28 §7 T7 adapter (2-R66a)"
+   }
+  },
+  "kconfig-db/2026-12-26": {
+   "claims": 68297,
+   "bytes": 78068252,
+   "sha256": "738f28a849ca075581a4e1a1d9cd0ca42c742d27766343e69b8173c39202da54",
+   "written_at": "2026-12-26 17:27:38",
+   "inputs": {
+    "dump": "data/sources/kconfig-db/2026-12-26/kconfig-db.json",
+    "kernel_version": "6.12.123",
+    "manifest": "data/sources/kconfig-db/2026-12-26/_manifest.json",
     "protocol": "28 §7 T7 adapter (2-R66a)"
    }
   },
@@ -801,6 +889,19 @@
     ]
    }
   },
+  "sysctl-db/2026-12-26": {
+   "claims": 2539,
+   "bytes": 3012942,
+   "sha256": "2a48168032c8c2b2f43020756671b114faaf1eab8bdc741f9073cb2a2b3cd085",
+   "written_at": "2026-12-26 17:29:58",
+   "inputs": {
+    "derived": [
+     "sysctl-db-index.json"
+    ],
+    "manifest": "data/sources/sysctl-db/2026-12-26/_manifest.json",
+    "protocol": "28 §7 T7 adapter (2-R66a)"
+   }
+  },
   "system/2026-12-26": {
    "claims": 34574,
    "bytes": 38047812,
@@ -896,10 +997,38 @@
     "manifest": "data/sources/ubuntu-cnf/2026-12-26/_manifest.json",
     "protocol": "28 §7 T7 adapter (2-R66a)"
    }
+  },
+  "ubuntu-contents/2026-12-26": {
+   "claims": 87211,
+   "bytes": 99005444,
+   "sha256": "5bd1d6779c9c320912e84a2052320bf544a2f62fc3fb72e0e5f8858edf2432e9",
+   "written_at": "2026-12-26 17:28:41",
+   "inputs": {
+    "derived": [
+     "exec-index.tsv",
+     "package-index.json"
+    ],
+    "manifest": "data/sources/ubuntu-contents/2026-12-26/_manifest.json",
+    "protocol": "28 §7 T7 adapter (2-R66a)"
+   }
+  },
+  "udev-modules/2026-12-26": {
+   "claims": 7131,
+   "bytes": 7786537,
+   "sha256": "b0882d0a95d168138e83467f6dca14a04af6f5c3f6d5c24b34f5d287a00115cb",
+   "written_at": "2026-12-26 17:27:33",
+   "inputs": {
+    "derived": [
+     "udev-modules-index.json"
+    ],
+    "kernel": "6.12.122+deb13-cloud-arm64",
+    "manifest": "data/sources/udev-modules/2026-12-26/_manifest.json",
+    "protocol": "28 §7 T7 adapter (2-R66a)"
+   }
   }
  },
- "ledger_bytes": 4384505080,
- "db_bytes": 1370632192,
+ "ledger_bytes": 4679794894,
+ "db_bytes": 1557336064,
  "migration": {
   "cards": {
    "claims": 369151,
@@ -1027,38 +1156,47 @@
   "total_bytes": 5295759724
  },
  "t7": {
-  "claims": 283843,
+  "claims": 541586,
   "by_source": {
+   "appstream-dep11": 4284,
+   "arch-files": 16311,
    "carapace": 42268,
+   "debian-contents": 71970,
    "fig": 20161,
    "homebrew": 64421,
+   "kconfig-db": 68297,
    "nix": 93532,
+   "sysctl-db": 2539,
    "tldr": 59454,
-   "ubuntu-cnf": 4007
+   "ubuntu-cnf": 4007,
+   "ubuntu-contents": 87211,
+   "udev-modules": 7131
   },
   "by_predicate": {
-   "has_description": 74993,
+   "has_field": 188819,
+   "has_description": 91406,
+   "has_type": 45844,
    "has_example": 34728,
-   "has_type": 28265,
-   "has_default": 26348,
+   "has_default": 30731,
+   "has_summary": 27441,
    "intent_example": 24071,
-   "pkg_desc": 16771,
+   "pkg_desc": 21055,
    "has_version": 16771,
    "has_homepage": 16771,
-   "has_summary": 12667,
+   "owned_by_package": 13586,
+   "has_licence": 9983,
    "has_option": 9275,
-   "has_licence": 8802,
    "requires": 4556,
-   "owned_by_package": 4007,
    "deviates_from": 3103,
    "has_value_domain": 1965,
-   "pkg_caveats": 750
+   "pkg_caveats": 750,
+   "has_alias": 731
   },
   "by_status": {
-   "active": 271140,
-   "conflict": 3737,
-   "proposed": 8966
+   "active": 523140,
+   "conflict": 4458,
+   "proposed": 13988
   },
-  "share_of_ledger": 0.14184
+  "share_of_ledger": 0.23976
  }
 }

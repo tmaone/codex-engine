@@ -1,0 +1,737 @@
+{
+ "schema": "ADAPT-t7/v1",
+ "task": "2-R66c",
+ "generated_at": "2026-12-26T17:29:20Z",
+ "source_id": "debian-contents",
+ "tier": "T7",
+ "release": "2026-12-26",
+ "manifest": {
+  "schema": "source-manifest/v1",
+  "source_id": "debian-contents",
+  "tier": "T7",
+  "release": "2026-12-26",
+  "url": "https://deb.debian.org/debian/dists/trixie/{main,contrib}/Contents-{arm64,all}.gz (Debian 13 trixie, 2026-12-26)",
+  "fetched_at": "2026-12-26T17:14:57Z",
+  "retrieved_at": "2026-12-26",
+  "licence": "Debian archive Contents index (facts: file path → package; no copyright asserted on the rows); apt-file is GPL-2.0 (tool only, not shipped)",
+  "licence_id": "debian-contents",
+  "sha256": "53c4cd42c34b26b66d6b6b9078c1fc38deb8be15764f2c5f2b038bbe2070db23",
+  "files": [
+   {
+    "name": "Contents-main-arm64.gz",
+    "url": "https://deb.debian.org/debian/dists/trixie/main/Contents-arm64.gz",
+    "path": "data/sources/debian-contents/2026-12-26/Contents-main-arm64.gz",
+    "sha256": "2815863112604e36e8a4a4903cd5c7012e0a2ee99ce5e894c8fdbaa0fb5053f5",
+    "bytes": 12640831,
+    "origin": "staged",
+    "cache_path": null,
+    "cache_sha256": null,
+    "cache_changed": null,
+    "note": null
+   },
+   {
+    "name": "Contents-main-all.gz",
+    "url": "https://deb.debian.org/debian/dists/trixie/main/Contents-all.gz",
+    "path": "data/sources/debian-contents/2026-12-26/Contents-main-all.gz",
+    "sha256": "6e22294506feb918d3cd53c3296512911c2fb7ce6bb695d8ee6020a452b39094",
+    "bytes": 38216995,
+    "origin": "staged",
+    "cache_path": null,
+    "cache_sha256": null,
+    "cache_changed": null,
+    "note": null
+   },
+   {
+    "name": "Contents-contrib-arm64.gz",
+    "url": "https://deb.debian.org/debian/dists/trixie/contrib/Contents-arm64.gz",
+    "path": "data/sources/debian-contents/2026-12-26/Contents-contrib-arm64.gz",
+    "sha256": "fcdf14da1d544f79840b6e969d5afae9acd580b80485484d5de0704885588b40",
+    "bytes": 115330,
+    "origin": "staged",
+    "cache_path": null,
+    "cache_sha256": null,
+    "cache_changed": null,
+    "note": null
+   },
+   {
+    "name": "Contents-contrib-all.gz",
+    "url": "https://deb.debian.org/debian/dists/trixie/contrib/Contents-all.gz",
+    "path": "data/sources/debian-contents/2026-12-26/Contents-contrib-all.gz",
+    "sha256": "bc5f52133abdd71a99a9caeea3b890a8c024713f2baf2fe4d62014f1a1af4a12",
+    "bytes": 133992,
+    "origin": "staged",
+    "cache_path": null,
+    "cache_sha256": null,
+    "cache_changed": null,
+    "note": null
+   }
+  ],
+  "subject_policy": {
+   "active_requires_existing": true,
+   "active_prefixes": [
+    "package:dpkg:"
+   ],
+   "proposed_prefixes": [
+    "program:debian:"
+   ]
+  },
+  "inputs": {
+   "distro": "debian",
+   "suite": "trixie",
+   "release_name": "13",
+   "arch": [
+    "arm64",
+    "all"
+   ],
+   "components": [
+    "main",
+    "contrib"
+   ],
+   "files": {
+    "Contents-main-arm64.gz": {
+     "component": "main",
+     "arch": "arm64"
+    },
+    "Contents-main-all.gz": {
+     "component": "main",
+     "arch": "all"
+    },
+    "Contents-contrib-arm64.gz": {
+     "component": "contrib",
+     "arch": "arm64"
+    },
+    "Contents-contrib-all.gz": {
+     "component": "contrib",
+     "arch": "all"
+    }
+   }
+  }
+ },
+ "licence": {
+  "licence": "Debian archive Contents index (facts: file path → package; no copyright asserted on the rows); apt-file is GPL-2.0 (tool only, not shipped)",
+  "claim_licence": "Debian archive Contents index facts (file path → package; no copyright asserted)",
+  "licence_url": "https://www.debian.org/legal/licenses/",
+  "redistribution": "the rows are facts; no text is copied; keep source_id + file + Contents row in the anchors",
+  "text_fields": [],
+  "attribution": "Debian archive (trixie main/contrib, Contents-arm64 + Contents-all)",
+  "claims_all_carry_claim_licence": true
+ },
+ "ledger": {
+  "file": "data/claims/debian-contents/2026-12-26.jsonl",
+  "sha256": "d69942b3d7d615840ad458e18f11f878e9a581dc75111191bcc9cd57882f54f4",
+  "bytes": 81296827,
+  "claims": 71970
+ },
+ "claims": 71970,
+ "added": 0,
+ "duplicates": 71970,
+ "by_predicate": {
+  "owned_by_package": 3219,
+  "has_field": 68751
+ },
+ "by_status": {
+  "proposed": 2116,
+  "active": 69705,
+  "conflict": 149
+ },
+ "subjects": {
+  "mapped": 69556,
+  "existing": 1678,
+  "new": 67878,
+  "proposed": 2061
+ },
+ "unmapped": {
+  "count": 0,
+  "samples": []
+ },
+ "conflicts": {
+  "by_predicate": {
+   "owned_by_package": 149
+  },
+  "count": 149,
+  "agreements": {
+   "owned_by_package": 954
+  },
+  "samples": [
+   {
+    "subject": "program:debian:aarch64-linux-gnu-addr2line",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "debian",
+     "owner": "binutils-multiarch"
+    },
+    "other_claims": [
+     "sha256:1e474a328afe5a6b029a54a37163a2f12a3d904dbbe0f07c3e80971e9c2ff6e5"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:debian:aarch64-linux-gnu-ar",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "debian",
+     "owner": "binutils-multiarch"
+    },
+    "other_claims": [
+     "sha256:667c4c5393a4b7c5f124a34f0ee137530e7692adc4ce3a51f805ec51efc181c0"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:debian:aarch64-linux-gnu-cpp",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "debian",
+     "owner": "cpp-aarch64-linux-gnu"
+    },
+    "other_claims": [
+     "sha256:01919c4862aebfc742d4a64d55cfe8141d6f2719b90094f04499b225abe0a35e"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:debian:aarch64-linux-gnu-g++",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "debian",
+     "owner": "g++-aarch64-linux-gnu"
+    },
+    "other_claims": [
+     "sha256:a68ea180cf3257cd9e7925c86ab9c72db9f799507a20acb8ed09381eed091611"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:debian:aarch64-linux-gnu-gcc",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "debian",
+     "owner": "gcc-aarch64-linux-gnu"
+    },
+    "other_claims": [
+     "sha256:3910ca50ec3099836fff2cdd497473c44d8fd3f78e749bc2cdcaec919a64cc3c"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:debian:aarch64-linux-gnu-gcc-ar",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "debian",
+     "owner": "gcc-aarch64-linux-gnu"
+    },
+    "other_claims": [
+     "sha256:3b7f11d36f2575b5ce38c11e9698195b7849bf26092d046943f720756f6f8879"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:debian:aarch64-linux-gnu-gcc-nm",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "debian",
+     "owner": "gcc-aarch64-linux-gnu"
+    },
+    "other_claims": [
+     "sha256:d9ede70ae616d3a7e5c5fb8835b6e4a479b2e6a1a7b7bdf5abacee6663e53a94"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:debian:aarch64-linux-gnu-gcc-ranlib",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "debian",
+     "owner": "gcc-aarch64-linux-gnu"
+    },
+    "other_claims": [
+     "sha256:183f6f03d641b28c6eea9ed775997b838b83f370fff9e81d9b161a36afce971a"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:debian:aarch64-linux-gnu-gcov",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "debian",
+     "owner": "gcc-aarch64-linux-gnu"
+    },
+    "other_claims": [
+     "sha256:debd4df9188c21b229c8fe8b7c33b6b191ff65a8b4f19ca425089924576e5bf8"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:debian:aarch64-linux-gnu-gcov-dump",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "debian",
+     "owner": "gcc-aarch64-linux-gnu"
+    },
+    "other_claims": [
+     "sha256:e5b75672cfd6d06fb041e6896c32b623a6d0094c629bbede05c5deec032ef254"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:debian:aarch64-linux-gnu-gcov-tool",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "debian",
+     "owner": "gcc-aarch64-linux-gnu"
+    },
+    "other_claims": [
+     "sha256:bbab052ed3a059690f6f32c034ef90c2568ebeb032c4ea1adb82216f35a3a54d"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:debian:aarch64-linux-gnu-gprof",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "debian",
+     "owner": "binutils-multiarch"
+    },
+    "other_claims": [
+     "sha256:4dbba826fe56c02ac605fcfa7be46dbdd8dd2cc0778bc63ac307272208f94d0e"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:debian:aarch64-linux-gnu-lto-dump",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "debian",
+     "owner": "gcc-aarch64-linux-gnu"
+    },
+    "other_claims": [
+     "sha256:b0680c1a3b4bd65489b2698cda4b66e5a9aa73e296b94615cc3332e0ff3e4321"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:debian:aarch64-linux-gnu-nm",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "debian",
+     "owner": "binutils-multiarch"
+    },
+    "other_claims": [
+     "sha256:beb8d97fbec42b7681a1e02a8851d073bd7c8fa3b690f239c66f02db4aab87ac"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:debian:aarch64-linux-gnu-objcopy",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "debian",
+     "owner": "binutils-multiarch"
+    },
+    "other_claims": [
+     "sha256:4b3868908b3c4a5f8856e3e6245a4e6efbebdb84aa9b5241c89fbac5701281e2"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:debian:aarch64-linux-gnu-objdump",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "debian",
+     "owner": "binutils-multiarch"
+    },
+    "other_claims": [
+     "sha256:8a4cafd33e88a8953fe08e7bbb27de805310ce6e2d73fcffac3cb11dea3211c2"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:debian:aarch64-linux-gnu-pkg-config",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "debian",
+     "owner": "pkgconf"
+    },
+    "other_claims": [
+     "sha256:333fd4fdc896f32ffb2369b76e1f2c484ef1e400acfdd5644b4b6899e1080408"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:debian:aarch64-linux-gnu-pkgconf",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "debian",
+     "owner": "pkgconf"
+    },
+    "other_claims": [
+     "sha256:4966b3a4eb711c43e6b8f8e174d5737e7e5807e3aaa6d8b3ef89bc6b2c0f8c5e"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:debian:aarch64-linux-gnu-python3-config",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "debian",
+     "owner": "libpython3-dev"
+    },
+    "other_claims": [
+     "sha256:c6863474ce55b4136cc31749c938cb7fa0ff4098cff15ced58684e1835f6375c"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:debian:aarch64-linux-gnu-ranlib",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "debian",
+     "owner": "binutils-multiarch"
+    },
+    "other_claims": [
+     "sha256:1c40729e8fc90c17843682e7d1ca1bc45c6d34f25d544607d2d46d873e66510c"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:debian:aarch64-linux-gnu-readelf",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "debian",
+     "owner": "binutils-multiarch"
+    },
+    "other_claims": [
+     "sha256:4f1f23051404342525f5dc4561f5362a31c9cbf9d55c70eae3c0f1ff3ed76714"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:debian:aarch64-linux-gnu-size",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "debian",
+     "owner": "binutils-multiarch"
+    },
+    "other_claims": [
+     "sha256:9fff825b0984c92c499a5a50307ddd82664f62a733a164eaecb663dde3280106"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:debian:aarch64-linux-gnu-strings",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "debian",
+     "owner": "binutils-multiarch"
+    },
+    "other_claims": [
+     "sha256:f129c8d4452bf7c36317e1d5a1bb0e4315db91c00350043c406d9f87f792a2b9"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:debian:aarch64-linux-gnu-strip",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "debian",
+     "owner": "binutils-multiarch"
+    },
+    "other_claims": [
+     "sha256:88339ddeee10a89a11e670475abffd9179ba7b62c36bc9dbc229e0a39b2df4dc"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:debian:addr2line",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "debian",
+     "owner": "binutils"
+    },
+    "other_claims": [
+     "sha256:383f725f23b6fdaa2cb5005019026ce8bf041f84b39a65fba2c8dfd9c93366b8"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   }
+  ]
+ },
+ "extra": {
+  "family": "debian",
+  "files": {
+   "Contents-main-arm64.gz": {
+    "rows": 1832260,
+    "exec_rows": 37172,
+    "component": "main",
+    "arch": "arm64",
+    "sha256": "2815863112604e36e8a4a4903cd5c7012e0a2ee99ce5e894c8fdbaa0fb5053f5"
+   },
+   "Contents-main-all.gz": {
+    "rows": 6323990,
+    "exec_rows": 10585,
+    "component": "main",
+    "arch": "all",
+    "sha256": "6e22294506feb918d3cd53c3296512911c2fb7ce6bb695d8ee6020a452b39094"
+   },
+   "Contents-contrib-arm64.gz": {
+    "rows": 17405,
+    "exec_rows": 186,
+    "component": "contrib",
+    "arch": "arm64",
+    "sha256": "fcdf14da1d544f79840b6e969d5afae9acd580b80485484d5de0704885588b40"
+   },
+   "Contents-contrib-all.gz": {
+    "rows": 19986,
+    "exec_rows": 75,
+    "component": "contrib",
+    "arch": "all",
+    "sha256": "bc5f52133abdd71a99a9caeea3b890a8c024713f2baf2fe4d62014f1a1af4a12"
+   }
+  },
+  "rows_total": 8193641,
+  "exec_rows": 48018,
+  "distinct_exec_basenames": 47369,
+  "packages": 68751,
+  "packages_with_executables": 15215,
+  "program_pairs": 1103,
+  "program_pairs_proposed": 2116,
+  "programs_matched": 1021,
+  "programs_of_family": 1074,
+  "unmapped_commands": 44287,
+  "unmapped_file": "data/sources/debian-contents/2026-12-26/_unmapped.jsonl",
+  "unmapped_examples": [
+   "01-tailAndPrint",
+   "02-closeAndReopen",
+   "03-consumeJSON",
+   "0ad",
+   "0alias",
+   "0desktop",
+   "0install",
+   "0launch",
+   "0store",
+   "0store-secure-add",
+   "0xFFFF",
+   "1oom_classic_sdl2",
+   "1oom_cmdline",
+   "1oom_gfxconv",
+   "1oom_lbxedit",
+   "1oom_lbxview_sdl2",
+   "1oom_pbxdump",
+   "1oom_pbxmake",
+   "1oom_saveconv",
+   "2048",
+   "2048-qt",
+   "2csv",
+   "2d-slam-demo",
+   "2ff",
+   "2html"
+  ],
+  "exec_index": {
+   "file": "data/sources/debian-contents/2026-12-26/exec-index.tsv",
+   "sha256": "88a63ba084d53f2106685cbedb158be29640bfc2203a8039e8ff2b24c0dfe311",
+   "rows": 48018
+  },
+  "package_index": {
+   "file": "data/sources/debian-contents/2026-12-26/package-index.json",
+   "sha256": "f589b1e4c098daf2e6a429cd69acaa804e33fddd1a5cb9a11296bb45d4ab2343",
+   "packages": 68751
+  },
+  "subjects": {
+   "package_dpkg_existing_before": 74583
+  },
+  "distro": "debian",
+  "suite": "trixie",
+  "release_name": "13",
+  "arch": [
+   "arm64",
+   "all"
+  ],
+  "components": [
+   "main",
+   "contrib"
+  ]
+ },
+ "hits": {},
+ "validation": {
+  "source_id": "debian-contents",
+  "release": "2026-12-26",
+  "claims_validated": 71970,
+  "schema_errors": 0,
+  "errors": [],
+  "claim_id_recomputed_ok": 71970,
+  "anchors": {
+   "unique_files": 2,
+   "missing": 0,
+   "sha_checked": 2,
+   "sha_ok": 2,
+   "sha_bad": 0,
+   "line_checked": 1,
+   "line_bad": 0,
+   "pointer_checked": 68751,
+   "pointer_ok": 68751,
+   "pointer_bad": 0,
+   "pointer_unchecked": 3219,
+   "missing_files": [],
+   "sha_bad_files": [],
+   "bad_pointers": []
+  },
+  "licence": {
+   "Debian archive Contents index facts (file path → package; no copyright asserted)": 71970
+  },
+  "licence_missing": 0,
+  "subjects": {
+   "claims_on_preexisting": 1760,
+   "claims_on_new_allowed": 68094,
+   "proposed_claims": 2116,
+   "invented": 0,
+   "invented_samples": [],
+   "existing_subjects": 1678
+  },
+  "by_predicate": {
+   "owned_by_package": 3219,
+   "has_field": 68751
+  },
+  "by_status": {
+   "proposed": 2116,
+   "active": 69705,
+   "conflict": 149
+  },
+  "by_vtype": {
+   "ref": 3219,
+   "record": 68751
+  },
+  "ok": true,
+  "seconds": 2.0
+ },
+ "idempotence": {
+  "re_run_added": 0,
+  "re_run_duplicates": 71970,
+  "re_run_claims": 71970,
+  "ok": true
+ },
+ "seconds": 37.9
+}

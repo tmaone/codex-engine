@@ -1,0 +1,706 @@
+{
+ "schema": "ADAPT-t7/v1",
+ "task": "2-R66c",
+ "generated_at": "2026-12-26T17:27:57Z",
+ "source_id": "arch-files",
+ "tier": "T7",
+ "release": "2026-12-26",
+ "manifest": {
+  "schema": "source-manifest/v1",
+  "source_id": "arch-files",
+  "tier": "T7",
+  "release": "2026-12-26",
+  "url": "http://mirror.archlinuxarm.org/aarch64/{core,extra}/{core,extra}.files.tar.gz (Arch Linux ARM aarch64, 2026-12-26)",
+  "fetched_at": "2026-12-26T17:17:13Z",
+  "retrieved_at": "2026-12-26",
+  "licence": "Arch Linux ARM .files databases (package file lists, desc: facts; per-package licence in the `note`/record, software licences vary)",
+  "licence_id": "arch-files",
+  "sha256": "2c53ae2b50ef4a7b27649e5241337bd1237030600ef496621c0c794c5eab1252",
+  "files": [
+   {
+    "name": "core.files.tar.gz",
+    "url": "http://mirror.archlinuxarm.org/aarch64/core/core.files.tar.gz",
+    "path": "data/sources/arch-files/2026-12-26/core.files.tar.gz",
+    "sha256": "3a91b4125c6692a9cc178b967718cdba9f9447c95f0a0ca394252646655d9d3b",
+    "bytes": 1690929,
+    "origin": "staged",
+    "cache_path": null,
+    "cache_sha256": null,
+    "cache_changed": null,
+    "note": null
+   },
+   {
+    "name": "extra.files.tar.gz",
+    "url": "http://mirror.archlinuxarm.org/aarch64/extra/extra.files.tar.gz",
+    "path": "data/sources/arch-files/2026-12-26/extra.files.tar.gz",
+    "sha256": "fbef5378a1c2fc4e3e2f4486cb261032511dc7e72ef7523ba950e8dbe341b2a8",
+    "bytes": 45480979,
+    "origin": "staged",
+    "cache_path": null,
+    "cache_sha256": null,
+    "cache_changed": null,
+    "note": null
+   }
+  ],
+  "subject_policy": {
+   "active_requires_existing": true,
+   "active_prefixes": [
+    "package:pacman:"
+   ],
+   "proposed_prefixes": [
+    "program:arch:"
+   ]
+  },
+  "inputs": {
+   "distro": "archlinuxarm",
+   "arch": "aarch64",
+   "repos": [
+    "core",
+    "extra"
+   ],
+   "family": "arch"
+  }
+ },
+ "licence": {
+  "licence": "Arch Linux ARM .files databases (package file lists, desc: facts; per-package licence in the `note`/record, software licences vary)",
+  "claim_licence": "Arch Linux ARM .files database (package file list and desc; facts)",
+  "licence_url": "https://archlinuxarm.org/",
+  "redistribution": "file lists and package facts; no text is shipped; package licence stays with the package",
+  "text_fields": [],
+  "attribution": "Arch Linux ARM aarch64 (core, extra .files databases)",
+  "claims_all_carry_claim_licence": true
+ },
+ "ledger": {
+  "file": "data/claims/arch-files/2026-12-26.jsonl",
+  "sha256": "5603959e241958a8b46dd11d41a1f7d9e9500ac277f7ec9081e7551b52c81499",
+  "bytes": 19363458,
+  "claims": 16311
+ },
+ "claims": 16311,
+ "added": 0,
+ "duplicates": 16311,
+ "by_predicate": {
+  "owned_by_package": 2730,
+  "has_field": 13581
+ },
+ "by_status": {
+  "active": 14831,
+  "proposed": 1416,
+  "conflict": 64
+ },
+ "subjects": {
+  "mapped": 14841,
+  "existing": 1477,
+  "new": 13364,
+  "proposed": 1397
+ },
+ "unmapped": {
+  "count": 0,
+  "samples": []
+ },
+ "conflicts": {
+  "by_predicate": {
+   "owned_by_package": 64
+  },
+  "count": 64,
+  "agreements": {
+   "owned_by_package": 1250
+  },
+  "samples": [
+   {
+    "subject": "program:arch:arptables-nft",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "arch",
+     "owner": "iptables-legacy"
+    },
+    "other_claims": [
+     "sha256:d946d278564ee25b52ccca41bc61ca575c2ee8e31b7564c0c01e1c3b72530521",
+     "sha256:01c8915a0ebecc540dc324947da3bc5b5d4631fe93d7325246f6e49f273634f9"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards",
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:arch:arptables-nft-restore",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "arch",
+     "owner": "iptables-legacy"
+    },
+    "other_claims": [
+     "sha256:23f67460e890e8a3bcc019239906dc005cb8337f625b36eea08e26f4aa7e4a33",
+     "sha256:d9a0f317a3b38041ab3ae7caa9051583b98c80c2b9290a9c4dea1cd8fc728726"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards",
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:arch:arptables-nft-save",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "arch",
+     "owner": "iptables-legacy"
+    },
+    "other_claims": [
+     "sha256:0da41f495657be1b7ce0fe9b5756bdcbf0cf59d78c24508ffababf268f45ed1f",
+     "sha256:fb1114c1574d9b4ac9eb757e71ee9da0f6743a0c2d704700936b0a39a9f526ba"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards",
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:arch:arptables-translate",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "arch",
+     "owner": "iptables-legacy"
+    },
+    "other_claims": [
+     "sha256:f9b247786a6453d4a0468cbc56fb7353d6610262c48f4a72bd23b128da584895",
+     "sha256:ebaec690a8ce4881a3c4b8aa0e35b3d5c5c0d052f6a63b15a94efc54dc28bc3e"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards",
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:arch:ebtables-nft",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "arch",
+     "owner": "iptables-legacy"
+    },
+    "other_claims": [
+     "sha256:163ac739b1192bcca6db5f1f2a374c6caf55fefacefea55960810a71a0573d7e",
+     "sha256:e2bdf5070bb576bd0ecfe4fdbec1e16b5133b3b7ee174cf2fd1e1f8c3b6183a2"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards",
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:arch:ebtables-nft-restore",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "arch",
+     "owner": "iptables-legacy"
+    },
+    "other_claims": [
+     "sha256:71934668cb844a0f1a0ad50103da56d49c952ee55ae2f6ba72c28e6eef150380",
+     "sha256:c5652497d4cdb858b61f297cb1da77bea9c765f940906f6ac2416a98531165a4"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards",
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:arch:ebtables-nft-save",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "arch",
+     "owner": "iptables-legacy"
+    },
+    "other_claims": [
+     "sha256:f9964d68777b72d2076c0a47e7335192b00bcd2c0b63316e45ad88ebfde98815",
+     "sha256:2449b4efb9b77792d326c6b58c45200ad1c2436200c2d260d2db0fd72df18fe4"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards",
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:arch:ebtables-translate",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "arch",
+     "owner": "iptables-legacy"
+    },
+    "other_claims": [
+     "sha256:1504d4d60941f3f1e1a6b78ba5c65563d657779da2be4a450062e905be536354",
+     "sha256:7100cfa4d319dabf10a8a4f5dc6d786005b888d9924631d1288a930f967effb8"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards",
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:arch:ip6tables",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "arch",
+     "owner": "iptables-legacy"
+    },
+    "other_claims": [
+     "sha256:2053afda58351b33ef37fd3f118d64332b4ec319b5c94e7827ab357ae67ff8e2",
+     "sha256:e91c9e01b739d0cd8d4c8a77b1e1195e93c77a5e747ef4897377141e27aa2000"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards",
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:arch:ip6tables-apply",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "arch",
+     "owner": "iptables-legacy"
+    },
+    "other_claims": [
+     "sha256:15800235216fcfd57386304e618b7e645841dfe7865f9e3483815cf9a1a05421",
+     "sha256:1be83a6cfcce37acdf5b320b63c462bb635ef6df996778d07a19aa6dd8362d05"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards",
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:arch:ip6tables-legacy",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "arch",
+     "owner": "iptables-legacy"
+    },
+    "other_claims": [
+     "sha256:c84d782fea24288ce096ab9ea21c9af60cde0dfba0558d07c013403ab63dc349",
+     "sha256:9f0d5090e0c68ac5d70a2fe4309d26e904158f56a5116a0716b92cc90d93d50a"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards",
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:arch:ip6tables-legacy-restore",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "arch",
+     "owner": "iptables-legacy"
+    },
+    "other_claims": [
+     "sha256:53f4154813cc36533abfdf3b798988f4e9221addeaa21dd62f273f4558e8699f",
+     "sha256:f1ce0938780be5a587168c06d5bb62aa7f0ff796a5284180924953bb9b193db3"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards",
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:arch:ip6tables-legacy-save",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "arch",
+     "owner": "iptables-legacy"
+    },
+    "other_claims": [
+     "sha256:6a6a99d9c958c7ec4686f356045a8a07227a7c979aa4d3fa2061197e78e87ba4",
+     "sha256:bbde569277fb60ac021217c8b1e08f1489ae4800ec81aba6ad7e89dec750f580"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards",
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:arch:ip6tables-nft",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "arch",
+     "owner": "iptables-legacy"
+    },
+    "other_claims": [
+     "sha256:5bd913f2277a78074c60835f581c04b89d51c6d8007d5656a86bf174053c945d",
+     "sha256:0933d8aad37d149351d236f45bc56855a93def05cca801ad75a9eea313110a70"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards",
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:arch:ip6tables-nft-restore",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "arch",
+     "owner": "iptables-legacy"
+    },
+    "other_claims": [
+     "sha256:9e627e632b28c50dbdc694579d5d6a214535b28f1462971fce6af41a4463a682",
+     "sha256:1c71f82f44607ca7d41245ae03c7785656fc9b368e1cd831508c56a9fc0a485c"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards",
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:arch:ip6tables-nft-save",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "arch",
+     "owner": "iptables-legacy"
+    },
+    "other_claims": [
+     "sha256:445983e47155283817e9e42d312c0745f588622f92643f2c614f702ac49d06c3",
+     "sha256:507a91a4d20ca6cbb1ae396ed826194821321dbce4ca78237e9daeace1935291"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards",
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:arch:ip6tables-restore",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "arch",
+     "owner": "iptables-legacy"
+    },
+    "other_claims": [
+     "sha256:f3222faccb015ee3bd2812effebfeec71bca77bd1d33ff5e8c59ebf1c33c13d2",
+     "sha256:dad7413a39416273e5b0dd00bc882377a9c75cfe10889250ba9838c80dd6695b"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards",
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:arch:ip6tables-restore-translate",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "arch",
+     "owner": "iptables-legacy"
+    },
+    "other_claims": [
+     "sha256:3fd863d95c8bb94c8c526e8ff682590024e80d2cb33cc72769c6eaf58c2566ad",
+     "sha256:f45a97b83051c0dcb3506c345a7cfc583482a5b1e3b1623cac44f4313bc46fb8"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards",
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:arch:ip6tables-save",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "arch",
+     "owner": "iptables-legacy"
+    },
+    "other_claims": [
+     "sha256:18fc39cc2a6c2844ae549727622bb154060d5eb8516c1b721eeaf2a3be2af77f",
+     "sha256:eb82f19c6f19233a755abdd772767c85a558c870ade462c3ec48a01ecc25d097"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards",
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:arch:ip6tables-translate",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "arch",
+     "owner": "iptables-legacy"
+    },
+    "other_claims": [
+     "sha256:049f5b361f91ef179266d146cbb615b465ece6e3617940128d75d20a31a65563",
+     "sha256:4b4a3976131a07903d2f19d6931e22c55d6433e6b6d2a2ff3dfb67a37c1e988a"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards",
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:arch:iptables",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "arch",
+     "owner": "iptables-legacy"
+    },
+    "other_claims": [
+     "sha256:5095bd41f496db342a3e5a39e41a460751a01829c49d6026072cc742968378ad",
+     "sha256:5792f9d45be1a33b401c391586694d1cacfe6bf401a1ae298b799fe8d141d4f1"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards",
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:arch:iptables-apply",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "arch",
+     "owner": "iptables-legacy"
+    },
+    "other_claims": [
+     "sha256:261996a1a53f34ae390748fe08746b97455f982783d59496c143de7025db9790",
+     "sha256:10484e19bfa4240cf54f4fa8739f8d8d4b3407df008964b77318f840b3ec8d37"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards",
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:arch:iptables-legacy",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "arch",
+     "owner": "iptables-legacy"
+    },
+    "other_claims": [
+     "sha256:ac6e72074ce57e072126e292da77db1bccae147e37862d951d0e0035c045b3b9",
+     "sha256:cf6dcc2347aa57804c2015075edaa4cae3ae9f5728b5ad13731b3e5801888b09"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards",
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:arch:iptables-legacy-restore",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "arch",
+     "owner": "iptables-legacy"
+    },
+    "other_claims": [
+     "sha256:e3f0295ac5e8b1256d98c669b7ecdc43ddb898441f62753587ad0eff546a2091",
+     "sha256:234ce496bfdd74d321ae794582e588d7d81381597aca44e9cc891687c575e17e"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards",
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:arch:iptables-legacy-save",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "arch",
+     "owner": "iptables-legacy"
+    },
+    "other_claims": [
+     "sha256:e87d3095f10e73b4dbc9c02f4124ed36114af8c718581b10a6d847419685d071",
+     "sha256:73a41547af73c9dad27c27a12d27756335248a74bd661ac3560ce6cdb6558367"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards",
+     "cards-development"
+    ]
+   }
+  ]
+ },
+ "extra": {
+  "repos": {
+   "core.files.tar.gz": {
+    "repo": "core",
+    "packages": 314,
+    "paths": 215981,
+    "sha256": "3a91b4125c6692a9cc178b967718cdba9f9447c95f0a0ca394252646655d9d3b",
+    "bytes": 1690929
+   },
+   "extra.files.tar.gz": {
+    "repo": "extra",
+    "packages": 13267,
+    "paths": 5728052,
+    "sha256": "fbef5378a1c2fc4e3e2f4486cb261032511dc7e72ef7523ba950e8dbe341b2a8",
+    "bytes": 45480979
+   }
+  },
+  "packages": 13581,
+  "exec_rows": 21167,
+  "distinct_exec_basenames": 20814,
+  "programs_matched": 1260,
+  "programs_of_family": 2077,
+  "program_pairs": 1314,
+  "program_pairs_proposed": 1416,
+  "unmapped_commands": 18157,
+  "unmapped_file": "data/sources/arch-files/2026-12-26/_unmapped.jsonl",
+  "unmapped_examples": [
+   ".vglrun.vars64",
+   "411toppm",
+   "4channels",
+   "4ti2gmp",
+   "4ti2int32",
+   "4ti2int64",
+   "6to4test.sh",
+   "6tunnel",
+   "7za",
+   "7zr",
+   "AIDA-X",
+   "ATR_analysis",
+   "Adie.stx",
+   "AusweisApp",
+   "B_A",
+   "B_A_center",
+   "B_D",
+   "B_D_center",
+   "B_S",
+   "B_S_center",
+   "BespokeSynth",
+   "Cardinal",
+   "CardinalMini",
+   "CardinalNative",
+   "CheckLDAPStatus.py"
+  ],
+  "index": {
+   "file": "data/sources/arch-files/2026-12-26/arch-files-index.json",
+   "sha256": "bb66975ed04795bf2d5821e2cae9d4c7106de85c690d4c27711b9b523681839c",
+   "packages": 13581
+  },
+  "packages_with_executables": 6046
+ },
+ "hits": {},
+ "validation": {
+  "source_id": "arch-files",
+  "release": "2026-12-26",
+  "claims_validated": 16311,
+  "schema_errors": 0,
+  "errors": [],
+  "claim_id_recomputed_ok": 16311,
+  "anchors": {
+   "unique_files": 1,
+   "missing": 0,
+   "sha_checked": 1,
+   "sha_ok": 1,
+   "sha_bad": 0,
+   "line_checked": 0,
+   "line_bad": 0,
+   "pointer_checked": 16311,
+   "pointer_ok": 16311,
+   "pointer_bad": 0,
+   "pointer_unchecked": 0,
+   "missing_files": [],
+   "sha_bad_files": [],
+   "bad_pointers": []
+  },
+  "licence": {
+   "Arch Linux ARM .files database (package file list and desc; facts)": 16311
+  },
+  "licence_missing": 0,
+  "subjects": {
+   "claims_on_preexisting": 1531,
+   "claims_on_new_allowed": 13364,
+   "proposed_claims": 1416,
+   "invented": 0,
+   "invented_samples": [],
+   "existing_subjects": 1477
+  },
+  "by_predicate": {
+   "owned_by_package": 2730,
+   "has_field": 13581
+  },
+  "by_status": {
+   "active": 14831,
+   "proposed": 1416,
+   "conflict": 64
+  },
+  "by_vtype": {
+   "ref": 2730,
+   "record": 13581
+  },
+  "ok": true,
+  "seconds": 0.5
+ },
+ "idempotence": {
+  "re_run_added": 0,
+  "re_run_duplicates": 16311,
+  "re_run_claims": 16311,
+  "ok": true
+ },
+ "seconds": 17.4
+}

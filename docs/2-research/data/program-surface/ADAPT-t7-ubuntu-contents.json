@@ -1,0 +1,718 @@
+{
+ "schema": "ADAPT-t7/v1",
+ "task": "2-R66c",
+ "generated_at": "2026-12-26T17:28:42Z",
+ "source_id": "ubuntu-contents",
+ "tier": "T7",
+ "release": "2026-12-26",
+ "manifest": {
+  "schema": "source-manifest/v1",
+  "source_id": "ubuntu-contents",
+  "tier": "T7",
+  "release": "2026-12-26",
+  "url": "http://archive.ubuntu.com/ubuntu/dists/resolute/Contents-arm64.gz (Ubuntu 26.04 resolute, arm64; all components in one index)",
+  "fetched_at": "2026-12-26T17:15:50Z",
+  "retrieved_at": "2026-12-26",
+  "licence": "Ubuntu archive Contents index (facts: file path → package; no copyright asserted on the rows)",
+  "licence_id": "ubuntu-contents",
+  "sha256": "4d30df349882263c2a712512b0eea2bb8aa2f7605e1af9b3f8ef36ab529b0d19",
+  "files": [
+   {
+    "name": "Contents-arm64.gz",
+    "url": "http://archive.ubuntu.com/ubuntu/dists/resolute/Contents-arm64.gz",
+    "path": "data/sources/ubuntu-contents/2026-12-26/Contents-arm64.gz",
+    "sha256": "a94ff839e0daba8ed091e7d518637fbf84e52e0e6d55f34cedfa7bfe655a328f",
+    "bytes": 57329104,
+    "origin": "staged",
+    "cache_path": null,
+    "cache_sha256": null,
+    "cache_changed": null,
+    "note": null
+   }
+  ],
+  "subject_policy": {
+   "active_requires_existing": true,
+   "active_prefixes": [
+    "package:dpkg:"
+   ],
+   "proposed_prefixes": [
+    "program:ubuntu:"
+   ]
+  },
+  "inputs": {
+   "distro": "ubuntu",
+   "suite": "resolute",
+   "release_name": "26.04",
+   "arch": [
+    "arm64"
+   ],
+   "components": [
+    "main",
+    "universe",
+    "multiverse",
+    "restricted"
+   ],
+   "files": {
+    "Contents-arm64.gz": {
+     "component": "main",
+     "arch": "arm64"
+    }
+   }
+  }
+ },
+ "licence": {
+  "licence": "Ubuntu archive Contents index (facts: file path → package; no copyright asserted on the rows)",
+  "claim_licence": "Ubuntu archive Contents index facts (file path → package; no copyright asserted)",
+  "licence_url": "https://ubuntu.com/legal/intellectual-property-policy",
+  "redistribution": "the rows are facts; no text is copied; keep source_id + file + Contents row in the anchors",
+  "text_fields": [],
+  "attribution": "Ubuntu archive (resolute, Contents-arm64)",
+  "claims_all_carry_claim_licence": true
+ },
+ "ledger": {
+  "file": "data/claims/ubuntu-contents/2026-12-26.jsonl",
+  "sha256": "5bd1d6779c9c320912e84a2052320bf544a2f62fc3fb72e0e5f8858edf2432e9",
+  "bytes": 99005444,
+  "claims": 87211
+ },
+ "claims": 87211,
+ "added": 0,
+ "duplicates": 87211,
+ "by_predicate": {
+  "owned_by_package": 3630,
+  "has_field": 83581
+ },
+ "by_status": {
+  "active": 85221,
+  "proposed": 1490,
+  "conflict": 500
+ },
+ "subjects": {
+  "mapped": 76312,
+  "existing": 2529,
+  "new": 73783,
+  "proposed": 1423
+ },
+ "unmapped": {
+  "count": 0,
+  "samples": []
+ },
+ "conflicts": {
+  "by_predicate": {
+   "owned_by_package": 500
+  },
+  "count": 500,
+  "agreements": {
+   "owned_by_package": 1640
+  },
+  "samples": [
+   {
+    "subject": "program:ubuntu:[",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "ubuntu",
+     "owner": "coreutils-from-busybox"
+    },
+    "other_claims": [
+     "sha256:b25da308661514f3ac7b28f49e4393b0ffb047ce25803a4bf3e48f7bfbff0124",
+     "sha256:b4e13945e95ea03d7d7080426c2be996e3798cd955a16d6ac7d7dc07b4d77e04"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards",
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:ubuntu:[",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "ubuntu",
+     "owner": "coreutils-from-gnu"
+    },
+    "other_claims": [
+     "sha256:b25da308661514f3ac7b28f49e4393b0ffb047ce25803a4bf3e48f7bfbff0124",
+     "sha256:b4e13945e95ea03d7d7080426c2be996e3798cd955a16d6ac7d7dc07b4d77e04"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards",
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:ubuntu:[",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "ubuntu",
+     "owner": "coreutils-from-toybox"
+    },
+    "other_claims": [
+     "sha256:b25da308661514f3ac7b28f49e4393b0ffb047ce25803a4bf3e48f7bfbff0124",
+     "sha256:b4e13945e95ea03d7d7080426c2be996e3798cd955a16d6ac7d7dc07b4d77e04"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards",
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:ubuntu:[",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "ubuntu",
+     "owner": "coreutils-from-uutils"
+    },
+    "other_claims": [
+     "sha256:b25da308661514f3ac7b28f49e4393b0ffb047ce25803a4bf3e48f7bfbff0124",
+     "sha256:b4e13945e95ea03d7d7080426c2be996e3798cd955a16d6ac7d7dc07b4d77e04"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards",
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:ubuntu:aarch64-linux-gnu-addr2line",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "ubuntu",
+     "owner": "binutils-multiarch"
+    },
+    "other_claims": [
+     "sha256:92f07eeef2efd87284b2a518f14afb6fa2670ba01c026b50544c1178c228c573",
+     "sha256:b7f5f7fdc218e847855a15082ae1fe0fc1d62b14014a7040449fa78399be8f83",
+     "sha256:3fe8f76372a8d1f0ed54a087c582fdced1afe28c4187a6fd30554eee9e7f6b1c"
+    ],
+    "other_tiers": [
+     "T1",
+     "T7"
+    ],
+    "other_sources": [
+     "cards",
+     "cards-development",
+     "ubuntu-cnf"
+    ]
+   },
+   {
+    "subject": "program:ubuntu:aarch64-linux-gnu-ar",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "ubuntu",
+     "owner": "binutils-multiarch"
+    },
+    "other_claims": [
+     "sha256:bb805c2e70f3209f36a7ba2e10b50685354dc2b8bdab1d70e86b95f447f6e05c",
+     "sha256:434737c3badc0c49c47d66d9773dcddf7ef30221adf3ab1cdd0abf2bb6aad0ad",
+     "sha256:30a56e9039dbc0b9cd8a445dcaeaa7132672a2361d61f9dd07a4e79143c655d0"
+    ],
+    "other_tiers": [
+     "T1",
+     "T7"
+    ],
+    "other_sources": [
+     "cards",
+     "cards-development",
+     "ubuntu-cnf"
+    ]
+   },
+   {
+    "subject": "program:ubuntu:aarch64-linux-gnu-cpp",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "ubuntu",
+     "owner": "cpp-aarch64-linux-gnu"
+    },
+    "other_claims": [
+     "sha256:1e80032c3d7df881b5e0ed81c64b19355c9197cbe824ee9d6dea7cf4fe9fa787"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:ubuntu:aarch64-linux-gnu-g++",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "ubuntu",
+     "owner": "g++-aarch64-linux-gnu"
+    },
+    "other_claims": [
+     "sha256:e852a33692df112a533a8183e6a95f4767d8f812d3362da28ffd9f09d0f11d74"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:ubuntu:aarch64-linux-gnu-gcc",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "ubuntu",
+     "owner": "gcc-aarch64-linux-gnu"
+    },
+    "other_claims": [
+     "sha256:a59c755110db8b5d50dbe85e3e3a0f783820395c6436d6dd8115bc29e92cb158"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:ubuntu:aarch64-linux-gnu-gcc-ar",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "ubuntu",
+     "owner": "gcc-aarch64-linux-gnu"
+    },
+    "other_claims": [
+     "sha256:15a0b03c9a739301f3de7c18d88d67916150fea58723049234958cdbb4dafb4d"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:ubuntu:aarch64-linux-gnu-gcc-nm",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "ubuntu",
+     "owner": "gcc-aarch64-linux-gnu"
+    },
+    "other_claims": [
+     "sha256:e97b287636c4cc75606dd5bc85131e3cd6a2ffc8c00fa2c2de0f9358dd9bc539"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:ubuntu:aarch64-linux-gnu-gcc-ranlib",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "ubuntu",
+     "owner": "gcc-aarch64-linux-gnu"
+    },
+    "other_claims": [
+     "sha256:fa1ddb9d44cfa4cd1899b4fd2fef8fc39fd30e9d33ba4da17c7743b9f564318b"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:ubuntu:aarch64-linux-gnu-gcov",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "ubuntu",
+     "owner": "gcc-aarch64-linux-gnu"
+    },
+    "other_claims": [
+     "sha256:bb9ffa0307362440e78b41195919e40582284cc3126963b687e5241bc347b3cc"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:ubuntu:aarch64-linux-gnu-gcov-dump",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "ubuntu",
+     "owner": "gcc-aarch64-linux-gnu"
+    },
+    "other_claims": [
+     "sha256:b4f8f715b1018f95e05cc5137550efc708d9e2b95134a2dcccbe2eb21be735da"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:ubuntu:aarch64-linux-gnu-gcov-tool",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "ubuntu",
+     "owner": "gcc-aarch64-linux-gnu"
+    },
+    "other_claims": [
+     "sha256:eb719d0e044aa158278a51e54d4d8e2c9c7f6ec4b6877a9afe5a3e035ac85146"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:ubuntu:aarch64-linux-gnu-gprof",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "ubuntu",
+     "owner": "binutils-multiarch"
+    },
+    "other_claims": [
+     "sha256:d053d91d447dec5a40e02495a7108cd9b80a4572be1cc661c63909857b5d5b29",
+     "sha256:e639723e45f2e524c33225e3b7bc2a2460ce4b99f758f4b00a4303acae228ee1",
+     "sha256:c67d5200a16e2231c056d2341a1007c20a9b797f351b00e48951ff9d0218162b"
+    ],
+    "other_tiers": [
+     "T1",
+     "T7"
+    ],
+    "other_sources": [
+     "cards",
+     "cards-development",
+     "ubuntu-cnf"
+    ]
+   },
+   {
+    "subject": "program:ubuntu:aarch64-linux-gnu-lto-dump",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "ubuntu",
+     "owner": "gcc-aarch64-linux-gnu"
+    },
+    "other_claims": [
+     "sha256:1e0e062bb13909c6e38d4e9a0c03c857cab3c226698e04423fdf5290dbe923e1"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:ubuntu:aarch64-linux-gnu-nm",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "ubuntu",
+     "owner": "binutils-multiarch"
+    },
+    "other_claims": [
+     "sha256:26267983416ae153cc19e646f2c98bf196f7cb8729990e13732af5c453a03be6",
+     "sha256:64dfbd2c0d297510fb3c005d55c3ba432a761cfc956f7b38deb0fa2546b6fdb4",
+     "sha256:a3b1ae430b8a62cbb2eff5847034c5a68ed70cc5c2ac9496169707090bd14376"
+    ],
+    "other_tiers": [
+     "T1",
+     "T7"
+    ],
+    "other_sources": [
+     "cards",
+     "cards-development",
+     "ubuntu-cnf"
+    ]
+   },
+   {
+    "subject": "program:ubuntu:aarch64-linux-gnu-objcopy",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "ubuntu",
+     "owner": "binutils-multiarch"
+    },
+    "other_claims": [
+     "sha256:a67fb73208f0677612961c87871de5f19b4099674d33e84916af8ce96cc708ea",
+     "sha256:9a651c7c1e3fe80a220da8ee969065bdae6fcca2f2b63b2e4535b123c21e099f",
+     "sha256:256e9f36764a0ee3e81847f816fcc8b2f301b94ba87d6f617c2efec1b76f35e2"
+    ],
+    "other_tiers": [
+     "T1",
+     "T7"
+    ],
+    "other_sources": [
+     "cards",
+     "cards-development",
+     "ubuntu-cnf"
+    ]
+   },
+   {
+    "subject": "program:ubuntu:aarch64-linux-gnu-objdump",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "ubuntu",
+     "owner": "binutils-multiarch"
+    },
+    "other_claims": [
+     "sha256:fc4e419f73871ff0f813ad84fc58e872e14ad41fca1519341474711def3cd13d",
+     "sha256:f8bcae48d004bf3e3597f360b25db7e500b4331fa66795cce693607614294cb7",
+     "sha256:1d4e378b7260142ed6fa851381f334afb8ce68fa26df80216fabed29d24a1b3c"
+    ],
+    "other_tiers": [
+     "T1",
+     "T7"
+    ],
+    "other_sources": [
+     "cards",
+     "cards-development",
+     "ubuntu-cnf"
+    ]
+   },
+   {
+    "subject": "program:ubuntu:aarch64-linux-gnu-pkg-config",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "ubuntu",
+     "owner": "pkgconf"
+    },
+    "other_claims": [
+     "sha256:b9b5c6e5cb536c6dff09ae6ef2d386fe13fa35b951d996b907f9e6524800cb83"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:ubuntu:aarch64-linux-gnu-pkgconf",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "ubuntu",
+     "owner": "pkgconf"
+    },
+    "other_claims": [
+     "sha256:a237980dce50bbbb84ddedbbe44354a0d0dee1b19acd2df65e58493c97882ace"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:ubuntu:aarch64-linux-gnu-python3-config",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "ubuntu",
+     "owner": "libpython3-dev"
+    },
+    "other_claims": [
+     "sha256:8d69c780a9760bf7ae7a96e077dceb9e7200758861e63c6a920290d9755a1760"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:ubuntu:aarch64-linux-gnu-ranlib",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "ubuntu",
+     "owner": "binutils-multiarch"
+    },
+    "other_claims": [
+     "sha256:923bbd4d0e4faedb8a164b372bb6d3a6cdaffbec2d37d7116e3cf8fefdc5871e",
+     "sha256:c122e274d05b85987fede1fcfee3812a077a071ff70c9f6fbd8fc9a1cb6b3d51",
+     "sha256:3e752c91406159932e83fa366b2b6e1c1fb7143b328b8ed451f7ea91636fce5e"
+    ],
+    "other_tiers": [
+     "T1",
+     "T7"
+    ],
+    "other_sources": [
+     "cards",
+     "cards-development",
+     "ubuntu-cnf"
+    ]
+   },
+   {
+    "subject": "program:ubuntu:aarch64-linux-gnu-readelf",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "ubuntu",
+     "owner": "binutils-multiarch"
+    },
+    "other_claims": [
+     "sha256:2dd93f70a9baae013c40d42e24ae22c3fe082e45aba2e4b9020f9d4b8acf8ea1",
+     "sha256:d955891e1985e8e88356b8f7e7c8f3d3cb9ca30683f00aa01d46f106ea873d45",
+     "sha256:434f98fba052b22513360c196fea9d93e7f6d0273390641493abff6262fc26c0"
+    ],
+    "other_tiers": [
+     "T1",
+     "T7"
+    ],
+    "other_sources": [
+     "cards",
+     "cards-development",
+     "ubuntu-cnf"
+    ]
+   }
+  ]
+ },
+ "extra": {
+  "family": "ubuntu",
+  "files": {
+   "Contents-arm64.gz": {
+    "rows": 9349205,
+    "exec_rows": 51429,
+    "component": "main",
+    "arch": "arm64",
+    "sha256": "a94ff839e0daba8ed091e7d518637fbf84e52e0e6d55f34cedfa7bfe655a328f"
+   }
+  },
+  "rows_total": 9349205,
+  "exec_rows": 51429,
+  "distinct_exec_basenames": 50233,
+  "packages": 83581,
+  "packages_with_executables": 16265,
+  "program_pairs": 2140,
+  "program_pairs_proposed": 1490,
+  "programs_matched": 1819,
+  "programs_of_family": 1876,
+  "unmapped_commands": 46991,
+  "unmapped_file": "data/sources/ubuntu-contents/2026-12-26/_unmapped.jsonl",
+  "unmapped_examples": [
+   ".kcapi-hasher.hmac",
+   "01-tailAndPrint",
+   "02-closeAndReopen",
+   "03-consumeJSON",
+   "0ad",
+   "0alias",
+   "0desktop",
+   "0install",
+   "0launch",
+   "0store",
+   "0store-secure-add",
+   "0xFFFF",
+   "1oom_classic_sdl2",
+   "1oom_cmdline",
+   "1oom_gfxconv",
+   "1oom_lbxedit",
+   "1oom_lbxview_sdl2",
+   "1oom_pbxdump",
+   "1oom_pbxmake",
+   "1oom_saveconv",
+   "2048",
+   "2048-qt",
+   "2csv",
+   "2ff",
+   "2html"
+  ],
+  "exec_index": {
+   "file": "data/sources/ubuntu-contents/2026-12-26/exec-index.tsv",
+   "sha256": "b8e723b0403853b15feec2f789e214c0ad77b3a6e10a9494d9ebf256caa1e8ed",
+   "rows": 51429
+  },
+  "package_index": {
+   "file": "data/sources/ubuntu-contents/2026-12-26/package-index.json",
+   "sha256": "b4c9de51b19fe223e84f8170a411488b8b6352e63ca1246de63af8907da97b52",
+   "packages": 83581
+  },
+  "subjects": {
+   "package_dpkg_existing_before": 68775
+  },
+  "distro": "ubuntu",
+  "suite": "resolute",
+  "release_name": "26.04",
+  "arch": [
+   "arm64"
+  ],
+  "components": [
+   "main",
+   "universe",
+   "multiverse",
+   "restricted"
+  ]
+ },
+ "hits": {},
+ "validation": {
+  "source_id": "ubuntu-contents",
+  "release": "2026-12-26",
+  "claims_validated": 87211,
+  "schema_errors": 0,
+  "errors": [],
+  "claim_id_recomputed_ok": 87211,
+  "anchors": {
+   "unique_files": 2,
+   "missing": 0,
+   "sha_checked": 2,
+   "sha_ok": 2,
+   "sha_bad": 0,
+   "line_checked": 1,
+   "line_bad": 0,
+   "pointer_checked": 83581,
+   "pointer_ok": 83581,
+   "pointer_bad": 0,
+   "pointer_unchecked": 3630,
+   "missing_files": [],
+   "sha_bad_files": [],
+   "bad_pointers": []
+  },
+  "licence": {
+   "Ubuntu archive Contents index facts (file path → package; no copyright asserted)": 87211
+  },
+  "licence_missing": 0,
+  "subjects": {
+   "claims_on_preexisting": 2850,
+   "claims_on_new_allowed": 82871,
+   "proposed_claims": 1490,
+   "invented": 0,
+   "invented_samples": [],
+   "existing_subjects": 2529
+  },
+  "by_predicate": {
+   "owned_by_package": 3630,
+   "has_field": 83581
+  },
+  "by_status": {
+   "active": 85221,
+   "proposed": 1490,
+   "conflict": 500
+  },
+  "by_vtype": {
+   "ref": 3630,
+   "record": 83581
+  },
+  "ok": true,
+  "seconds": 2.5
+ },
+ "idempotence": {
+  "re_run_added": 0,
+  "re_run_duplicates": 87211,
+  "re_run_claims": 87211,
+  "ok": true
+ },
+ "seconds": 44.6
+}

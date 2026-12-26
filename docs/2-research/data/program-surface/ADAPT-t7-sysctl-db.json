@@ -1,0 +1,244 @@
+{
+ "schema": "ADAPT-t7/v1",
+ "task": "2-R66c",
+ "generated_at": "2026-12-26T17:32:30Z",
+ "source_id": "sysctl-db",
+ "tier": "T7",
+ "release": "2026-12-26",
+ "manifest": {
+  "schema": "source-manifest/v1",
+  "source_id": "sysctl-db",
+  "tier": "T7",
+  "release": "2026-12-26",
+  "url": "https://github.com/leommxj/sysctl-list @ commit (data/generated: params/*.json, blobs/*.json) — sysctl.guide data",
+  "fetched_at": "2026-12-26T17:19:06Z",
+  "retrieved_at": "2026-12-26",
+  "licence": "Unlicense (leommxj/sysctl-list, the data behind sysctl.guide) over Linux kernel Documentation text (GPL-2.0, kernel authors)",
+  "licence_id": "sysctl-db",
+  "sha256": "9ee57ca7f8940ded2fd4240f7e5e1d147916ef8b41e4da589104b78af303b8d4",
+  "files": [
+   {
+    "name": "catalog.json",
+    "url": "https://github.com/leommxj/sysctl-list/blob/main/data/generated/catalog.json",
+    "path": "data/sources/sysctl-db/2026-12-26/repo/data/generated/catalog.json",
+    "sha256": "f151725f7b447d5aeea74d975adfbdd760ebd61b637e329cede1522200d6c3e1",
+    "bytes": 1297827,
+    "origin": "git-clone",
+    "cache_path": null,
+    "cache_sha256": null,
+    "cache_changed": null,
+    "note": null
+   },
+   {
+    "name": "versions.json",
+    "url": "https://github.com/leommxj/sysctl-list/blob/main/data/generated/versions.json",
+    "path": "data/sources/sysctl-db/2026-12-26/repo/data/generated/versions.json",
+    "sha256": "b16692ec25195d4713f10a1f351b4d959e3c97c1fba5d24911857d90abc1d3af",
+    "bytes": 9255,
+    "origin": "git-clone",
+    "cache_path": null,
+    "cache_sha256": null,
+    "cache_changed": null,
+    "note": null
+   },
+   {
+    "name": "LICENSE",
+    "url": "https://github.com/leommxj/sysctl-list/blob/main/LICENSE",
+    "path": "data/sources/sysctl-db/2026-12-26/repo/LICENSE",
+    "sha256": "6b0382b16279f26ff69014300541967a356a666eb0b91b422f6862f6b7dad17e",
+    "bytes": 1211,
+    "origin": "git-clone",
+    "cache_path": null,
+    "cache_sha256": null,
+    "cache_changed": null,
+    "note": null
+   },
+   {
+    "name": "README.md",
+    "url": "https://github.com/leommxj/sysctl-list/blob/main/README.md",
+    "path": "data/sources/sysctl-db/2026-12-26/repo/README.md",
+    "sha256": "57262237811031a6af9fe373824ea4fde0cd9c07fc1a37b4e6a605fc9688d7a9",
+    "bytes": 485,
+    "origin": "git-clone",
+    "cache_path": null,
+    "cache_sha256": null,
+    "cache_changed": null,
+    "note": null
+   }
+  ],
+  "subject_policy": {
+   "active_requires_existing": false,
+   "active_prefixes": [
+    "knob:sysctl:"
+   ],
+   "proposed_prefixes": []
+  },
+  "inputs": {
+   "repo": "https://github.com/leommxj/sysctl-list",
+   "site": "https://sysctl.guide",
+   "family_domain": "sysctl",
+   "kernel_tags": "v2.6.11 … v6.19",
+   "repo_commit": "bda44e2440e3714541c9b7a1a92ddbd0e20d7087",
+   "repo_commit_date": "2026-03-22T19:21:33Z",
+   "params": 1284,
+   "blobs": 1554
+  }
+ },
+ "licence": {
+  "licence": "Unlicense (leommxj/sysctl-list, the data behind sysctl.guide) over Linux kernel Documentation text (GPL-2.0, kernel authors)",
+  "claim_licence": "GPL-2.0 (Linux kernel Documentation text via sysctl.guide data; repo Unlicense)",
+  "licence_url": "https://github.com/leommxj/sysctl-list/blob/main/LICENSE",
+  "redistribution": "kernel doc prose under GPL-2.0: copy with the licence + attribution; the sysctl-list extraction is Unlicense; keep source_id + kernel doc path on every claim",
+  "text_fields": [
+   "has_description",
+   "has_default"
+  ],
+  "attribution": "leommxj/sysctl-list (sysctl.guide) over Linux kernel Documentation",
+  "claims_all_carry_claim_licence": true
+ },
+ "ledger": {
+  "file": "data/claims/sysctl-db/2026-12-26.jsonl",
+  "sha256": "2a48168032c8c2b2f43020756671b114faaf1eab8bdc741f9073cb2a2b3cd085",
+  "bytes": 3012942,
+  "claims": 2539
+ },
+ "claims": 2539,
+ "added": 0,
+ "duplicates": 2539,
+ "by_predicate": {
+  "has_description": 828,
+  "has_field": 1284,
+  "has_default": 427
+ },
+ "by_status": {
+  "active": 2539
+ },
+ "subjects": {
+  "mapped": 1284,
+  "existing": 0,
+  "new": 1284,
+  "proposed": 0
+ },
+ "unmapped": {
+  "count": 0,
+  "samples": []
+ },
+ "conflicts": {
+  "by_predicate": {},
+  "count": 0,
+  "agreements": {},
+  "samples": []
+ },
+ "extra": {
+  "params": 1284,
+  "with_doc": 828,
+  "with_source": 968,
+  "default_extracted": 427,
+  "default_by": {
+   "doc-default-is": 67,
+   "doc-default-paren": 47,
+   "doc-default-colon": 313
+  },
+  "doc_version_not_latest": 72,
+  "doc_versions_used": {
+   "v2.6.12": 6,
+   "v2.6.17": 2,
+   "v2.6.26": 4,
+   "v2.6.29": 1,
+   "v2.6.34": 31,
+   "v3.0": 3,
+   "v3.10": 1,
+   "v3.12": 1,
+   "v3.14": 1,
+   "v3.16": 2,
+   "v3.17": 1,
+   "v3.5": 1,
+   "v3.8": 1,
+   "v3.9": 2,
+   "v4.10": 1,
+   "v4.11": 2,
+   "v4.13": 1,
+   "v4.16": 2,
+   "v4.19": 1,
+   "v5.11": 1,
+   "v5.13": 2,
+   "v5.15": 1,
+   "v5.17": 4,
+   "v5.19": 1,
+   "v5.2": 34,
+   "v5.3": 40,
+   "v5.6": 3,
+   "v6.0": 2,
+   "v6.15": 1,
+   "v6.16": 4,
+   "v6.17": 4,
+   "v6.18": 1,
+   "v6.19": 665,
+   "v6.6": 1
+  },
+  "index": {
+   "file": "data/sources/sysctl-db/2026-12-26/sysctl-db-index.json",
+   "sha256": "3909c13fbb266634d4956c7325b81f7b09ccfa36daf2e00ff19e7f4670d58c74",
+   "knobs": 1284
+  },
+  "type_note": "has_type not emitted: the database carries no type field"
+ },
+ "hits": {},
+ "validation": {
+  "source_id": "sysctl-db",
+  "release": "2026-12-26",
+  "claims_validated": 2539,
+  "schema_errors": 0,
+  "errors": [],
+  "claim_id_recomputed_ok": 2539,
+  "anchors": {
+   "unique_files": 1,
+   "missing": 0,
+   "sha_checked": 1,
+   "sha_ok": 1,
+   "sha_bad": 0,
+   "line_checked": 0,
+   "line_bad": 0,
+   "pointer_checked": 2539,
+   "pointer_ok": 2539,
+   "pointer_bad": 0,
+   "pointer_unchecked": 0,
+   "missing_files": [],
+   "sha_bad_files": [],
+   "bad_pointers": []
+  },
+  "licence": {
+   "GPL-2.0 (Linux kernel Documentation text via sysctl.guide data; repo Unlicense)": 2539
+  },
+  "licence_missing": 0,
+  "subjects": {
+   "claims_on_preexisting": 0,
+   "claims_on_new_allowed": 2539,
+   "proposed_claims": 0,
+   "invented": 0,
+   "invented_samples": [],
+   "existing_subjects": 0
+  },
+  "by_predicate": {
+   "has_description": 828,
+   "has_field": 1284,
+   "has_default": 427
+  },
+  "by_status": {
+   "active": 2539
+  },
+  "by_vtype": {
+   "text": 1255,
+   "record": 1284
+  },
+  "ok": true,
+  "seconds": 0.0
+ },
+ "idempotence": {
+  "re_run_added": 0,
+  "re_run_duplicates": 2539,
+  "re_run_claims": 2539,
+  "ok": true
+ },
+ "seconds": 1.6
+}

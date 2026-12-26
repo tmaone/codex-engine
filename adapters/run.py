@@ -29,8 +29,14 @@ import common as C  # noqa: E402
 from common import L, OUT, RELEASE, TIER, validate_source  # noqa: E402
 
 MODULES = {"tldr": "tldr_pages", "homebrew": "homebrew", "nix": "nix_options", "ubuntu-cnf": "ubuntu_cnf",
-           "carapace": "carapace", "fig": "fig"}
-ORDER = ["tldr", "homebrew", "nix", "ubuntu-cnf", "carapace", "fig"]
+           "carapace": "carapace", "fig": "fig", "debian-contents": "debian_contents",
+           "ubuntu-contents": "ubuntu_contents", "arch-files": "arch_files", "appstream-dep11": "appstream_dep11",
+           "sysctl-db": "sysctl_db", "kconfig-db": "kconfig_db", "udev-modules": "udev_modules"}
+ORDER = ["tldr", "homebrew", "nix", "ubuntu-cnf", "carapace", "fig", "debian-contents", "ubuntu-contents",
+         "arch-files", "appstream-dep11", "sysctl-db", "kconfig-db", "udev-modules"]
+TASKS = {"carapace": "2-R66b", "fig": "2-R66b"}
+TASKS.update({s: "2-R66c" for s in ("debian-contents", "ubuntu-contents", "arch-files", "appstream-dep11",
+                                    "sysctl-db", "kconfig-db", "udev-modules")})
 
 
 def run_one(sid: str, idempotence: bool = True, validate: bool = True) -> dict:
@@ -53,7 +59,7 @@ def run_one(sid: str, idempotence: bool = True, validate: bool = True) -> dict:
         print("  idempotence: added %d dup %d ok=%s" % (r2["added"], r2["duplicates"], idem["ok"]), flush=True)
     led_path = os.path.join(L.LEDGER_ROOT, sid, RELEASE + ".jsonl")
     summary = {
-        "schema": "ADAPT-t7/v1", "task": "2-R66b" if sid in ("carapace", "fig") else "2-R66a",
+        "schema": "ADAPT-t7/v1", "task": TASKS.get(sid, "2-R66a"),
         "generated_at": C.now_iso(),
         "source_id": sid, "tier": TIER, "release": RELEASE,
         "manifest": res["manifest"],

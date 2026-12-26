@@ -81,11 +81,23 @@ the subject is created under the declared prefix `option:` when T5 has no `has_l
 flag-set comparison. Raw files + manifest live under `data/sources/<source_id>/<release>/`
 (git-ignored); the committed record is `docs/2-research/data/program-surface/ADAPT-t7-*.json`
 (manifest, licence ledger per source, counts, conflicts, validation, idempotence) and the reports
-`2-R66a` / `2-R66b`. A T7 claim that disagrees with another tier on a single-valued predicate
+`2-R66a` / `2-R66b` / `2-R66c`. A T7 claim that disagrees with another tier on a single-valued predicate
 (`CONFLICT_PREDICATES` in `adapters/common.py`) is written with status `conflict` and
 `conflict_with`; nothing is overwritten. Completion-spec arity disagreement uses the relation
 predicate `deviates_from` with status `conflict` and the T1 `has_option` claim id in
 `conflict_with`.
+
+Phase 3 (`2-R66c`) adds the package-ownership, AppStream and system-schema sources (257,743
+claims, all T7, no new predicate — the records ride on `has_field` with a `field` name):
+`debian-contents` (71,970: `owned_by_package` 3,219 on `program:debian:*`, `has_field`
+`archive_contents` 68,751 on `package:dpkg:*`), `ubuntu-contents` (87,211: 3,630 / 83,581),
+`arch-files` (16,311: 2,730 on `program:arch:*`, 13,581 on `package:pacman:*`),
+`appstream-dep11` (4,284 `pkg_desc` long descriptions on `package:dpkg:*`),
+`sysctl-db` (2,539: `has_description` 828, `has_default` 427, `has_field` 1,284 on
+`knob:sysctl:*`), `kconfig-db` (68,297: `has_type` 17,579, `has_default` 3,956,
+`has_description` 14,409, `has_summary` 14,774, `has_field` 17,579 on `knob:kconfig:*`) and
+`udev-modules` (7,131 on `system:debian:module/*` and `system:debian:hwdb/*`). Two new knob
+domains (`sysctl`, `kconfig`) and the `system:` class for modules/hwdb.
 
 ## Files
 

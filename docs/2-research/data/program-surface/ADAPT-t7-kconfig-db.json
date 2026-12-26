@@ -1,0 +1,200 @@
+{
+ "schema": "ADAPT-t7/v1",
+ "task": "2-R66c",
+ "generated_at": "2026-12-26T17:27:39Z",
+ "source_id": "kconfig-db",
+ "tier": "T7",
+ "release": "2026-12-26",
+ "manifest": {
+  "schema": "source-manifest/v1",
+  "source_id": "kconfig-db",
+  "tier": "T7",
+  "release": "2026-12-26",
+  "url": "https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.12.123.tar.xz — Kconfig tree parsed with kconfiglib into kconfig-db.json",
+  "fetched_at": "2026-12-26T17:26:01Z",
+  "retrieved_at": "2026-12-26",
+  "licence": "GPL-2.0 (Linux kernel Kconfig symbols, prompts, defaults, help text); kconfiglib ISC (parser)",
+  "licence_id": "kconfig-db",
+  "sha256": "e19ec06ed11ae1d32b3ce5138bf4c08339cd7f9a22dd42657700fe48de84f9c6",
+  "files": [
+   {
+    "name": "linux-6.12.123.tar.xz",
+    "url": "https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.12.123.tar.xz",
+    "path": "data/sources/kconfig-db/2026-12-26/linux-6.12.123.tar.xz",
+    "sha256": "392e4f76ff9c70efabf4dc6d35ed340934b8b8c58e1c02fe8e19c53d842d37d5",
+    "bytes": 149272836,
+    "origin": "staged",
+    "cache_path": null,
+    "cache_sha256": null,
+    "cache_changed": null,
+    "note": null
+   },
+   {
+    "name": "kconfig-db.json",
+    "url": "derived from https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.12.123.tar.xz",
+    "path": "data/sources/kconfig-db/2026-12-26/kconfig-db.json",
+    "sha256": "2031158b527d696479a194125c8a8ca25cf742fb851e1a8ec8cdf83efb1b2c67",
+    "bytes": 18148415,
+    "origin": "derived",
+    "cache_path": null,
+    "cache_sha256": null,
+    "cache_changed": null,
+    "note": null
+   }
+  ],
+  "subject_policy": {
+   "active_requires_existing": false,
+   "active_prefixes": [
+    "knob:kconfig:"
+   ],
+   "proposed_prefixes": []
+  },
+  "inputs": {
+   "kernel_version": "6.12.123",
+   "arch": "arm64",
+   "parser": "kconfiglib",
+   "family_domain": "kconfig",
+   "kconfig_files": 2323,
+   "symbols": 17579,
+   "kconfiglib": [
+    14,
+    1,
+    0
+   ],
+   "kconfig_extract_dir": "/Users/mds/.hermes/cache/scratch/r66c-linux-src-6.12.123-c"
+  }
+ },
+ "licence": {
+  "licence": "GPL-2.0 (Linux kernel Kconfig symbols, prompts, defaults, help text); kconfiglib ISC (parser)",
+  "claim_licence": "GPL-2.0 (Linux kernel Kconfig symbol metadata: type, default, help text)",
+  "licence_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/COPYING",
+  "redistribution": "Kconfig help text is GPL-2.0 kernel source: copy with the licence + attribution; keep source_id + symbol in every claim",
+  "text_fields": [
+   "has_description",
+   "has_default",
+   "has_type",
+   "has_summary"
+  ],
+  "attribution": "Linux kernel Kconfig tree (v6.18.71), parsed with kconfiglib",
+  "claims_all_carry_claim_licence": true
+ },
+ "ledger": {
+  "file": "data/claims/kconfig-db/2026-12-26.jsonl",
+  "sha256": "738f28a849ca075581a4e1a1d9cd0ca42c742d27766343e69b8173c39202da54",
+  "bytes": 78068252,
+  "claims": 68297
+ },
+ "claims": 68297,
+ "added": 0,
+ "duplicates": 68297,
+ "by_predicate": {
+  "has_type": 17579,
+  "has_description": 14409,
+  "has_summary": 14774,
+  "has_field": 17579,
+  "has_default": 3956
+ },
+ "by_status": {
+  "active": 68297
+ },
+ "subjects": {
+  "mapped": 17579,
+  "existing": 0,
+  "new": 17579,
+  "proposed": 0
+ },
+ "unmapped": {
+  "count": 0,
+  "samples": []
+ },
+ "conflicts": {
+  "by_predicate": {},
+  "count": 0,
+  "agreements": {},
+  "samples": []
+ },
+ "extra": {
+  "kernel_version": "6.12.123",
+  "kconfiglib": [
+   14,
+   1,
+   0
+  ],
+  "kconfig_files": 2323,
+  "keyword_shim": {
+   "modules": 2,
+   "transitional": 0,
+   "files": 2
+  },
+  "symbols": 17579,
+  "with_type": 17579,
+  "with_default": 3956,
+  "with_help": 14409,
+  "with_prompt": 14774,
+  "dump": {
+   "file": "data/sources/kconfig-db/2026-12-26/kconfig-db.json",
+   "sha256": "2031158b527d696479a194125c8a8ca25cf742fb851e1a8ec8cdf83efb1b2c67",
+   "bytes": 18148415
+  }
+ },
+ "hits": {},
+ "validation": {
+  "source_id": "kconfig-db",
+  "release": "2026-12-26",
+  "claims_validated": 68297,
+  "schema_errors": 0,
+  "errors": [],
+  "claim_id_recomputed_ok": 68297,
+  "anchors": {
+   "unique_files": 1,
+   "missing": 0,
+   "sha_checked": 1,
+   "sha_ok": 1,
+   "sha_bad": 0,
+   "line_checked": 0,
+   "line_bad": 0,
+   "pointer_checked": 68297,
+   "pointer_ok": 68297,
+   "pointer_bad": 0,
+   "pointer_unchecked": 0,
+   "missing_files": [],
+   "sha_bad_files": [],
+   "bad_pointers": []
+  },
+  "licence": {
+   "GPL-2.0 (Linux kernel Kconfig symbol metadata: type, default, help text)": 68297
+  },
+  "licence_missing": 0,
+  "subjects": {
+   "claims_on_preexisting": 0,
+   "claims_on_new_allowed": 68297,
+   "proposed_claims": 0,
+   "invented": 0,
+   "invented_samples": [],
+   "existing_subjects": 0
+  },
+  "by_predicate": {
+   "has_type": 17579,
+   "has_description": 14409,
+   "has_summary": 14774,
+   "has_field": 17579,
+   "has_default": 3956
+  },
+  "by_status": {
+   "active": 68297
+  },
+  "by_vtype": {
+   "text": 50718,
+   "record": 17579
+  },
+  "ok": true,
+  "seconds": 1.6
+ },
+ "idempotence": {
+  "re_run_added": 0,
+  "re_run_duplicates": 68297,
+  "re_run_claims": 68297,
+  "ok": true
+ },
+ "seconds": 5.2
+}
