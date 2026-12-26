@@ -57,7 +57,26 @@ dpkg)
     rm -f "$DOCS_EXCLUDE" && echo "removed $DOCS_EXCLUDE"
   fi
   apt_step show apt-get update
-  apt_step quiet apt-get install -y --no-install-recommends $(cat "$HARVEST_DIR/frame_packages.txt")
+  # frame packages: plain package names + tasksel task entries (`@standard` — the Debian
+  # analogue of ubuntu-standard, as harvest/prep-debian.sh installs it)
+  FRAME_PLAIN=""; FRAME_TASKS=""
+  for p in $(cat "$HARVEST_DIR/frame_packages.txt"); do
+    case "$p" in
+      @*) FRAME_TASKS="$FRAME_TASKS ${p#@}" ;;
+      *)  FRAME_PLAIN="$FRAME_PLAIN $p" ;;
+    esac
+  done
+  [ -n "$FRAME_PLAIN" ] && apt_step quiet apt-get install -y --no-install-recommends $FRAME_PLAIN
+  for t in $FRAME_TASKS; do
+    apt_step quiet apt-get install -y --no-install-recommends tasksel
+    tasksel --task-packages "$t" >"$OUT/meta/tasksel-$t.txt" 2>/dev/null || true
+    if [ -s "$OUT/meta/tasksel-$t.txt" ]; then
+      echo "tasksel task $t: $(wc -l <"$OUT/meta/tasksel-$t.txt" | tr -d ' ') packages"
+      apt_step quiet apt-get install -y --no-install-recommends $(cat "$OUT/meta/tasksel-$t.txt")
+    else
+      echo "-- WARN: tasksel task $t has no package list"
+    fi
+  done
   apt_step quiet apt-get install -y --no-install-recommends $(cat "$HARVEST_DIR/doc_packages.txt")
   # restore the as-shipped documentation of the base packages
   apt_step quiet apt-get install -y --no-install-recommends --reinstall $(cat "$OUT/meta/base_packages.txt")
@@ -67,6 +86,7 @@ dpkg)
   dpkg --version | head -1 >"$OUT/meta/pkgmgr" 2>&1 || true
   : >"$OUT/meta/versions.tsv"
   for p in $(cat "$HARVEST_DIR/frame_packages.txt") $(cat "$HARVEST_DIR/doc_packages.txt"); do
+    case "$p" in @*) continue ;; esac
     v=$(dpkg-query -W -f='${Version}' "$p" 2>/dev/null)
     printf '%s\t%s\n' "$p" "${v:-absent}" >>"$OUT/meta/versions.tsv"
   done

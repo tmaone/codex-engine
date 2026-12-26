@@ -48,6 +48,20 @@ except Exception:  # pragma: no cover
 
 ARCH = "aarch64"
 RELEASE_RE = re.compile(r"release-(\d{4})(\d{2})(\d{2})")
+# Debian cloud images date their releases in the path, not with a `release-` prefix:
+#   https://cloud.debian.org/images/cloud/trixie/20261217-2695/debian-13-genericcloud-arm64-20261217-2695.qcow2
+DATED_RE = re.compile(r"(?:^|/)(\d{4})(\d{2})(\d{2})-(\d+)/")
+
+
+def release_of(url):
+    """(release, release_date) of a dated image URL; ("rolling", None) when undated."""
+    m = RELEASE_RE.search(url)
+    if m:
+        return "release-" + "".join(m.groups()), "%s-%s-%s" % m.groups()
+    m = DATED_RE.search(url)
+    if m:
+        return "%s%s%s-%s" % m.groups(), "%s-%s-%s" % m.groups()[:3]
+    return "rolling", None
 
 # Per-family expected identifiers + frame plan.  Only the pilot (ubuntu-26.04) is exercised;
 # the rest are parameterised for the following migration tasks (protocol 32 §8).
@@ -67,9 +81,13 @@ FAMILIES = {
         "distro": "debian", "version": "13", "codename": "trixie", "owner": "dpkg",
         "template": "debian-13.yaml", "expected_version_id": "13",
         "container_snapshot": "debian-13-arm64-2026-12-23",
-        "frame_packages": ["debian-standard", "man-db", "manpages", "info",
-                           "bash-completion", "groff"],
-        "doc_packages": ["manpages", "manpages-dev", "manpages-posix", "manpages-posix-dev"],
+        # container frame (harvest/prep-debian.sh): man-db manpages info bash-completion groff
+        # + the tasksel `standard` task (the Debian analogue of ubuntu-standard)
+        "frame_packages": ["man-db", "manpages", "info", "bash-completion", "groff", "@standard"],
+        # manpages-posix / manpages-posix-dev were dropped from trixie; manpages-dev restores
+        # man2/man3 (2-R45: container fetched manpages-dev 6.9.1)
+        "doc_packages": ["manpages", "manpages-dev"],
+        "doc_package_versions_expected": {"manpages": "6.9.1", "manpages-dev": "6.9.1"},
         "docs_suppression_file": "/etc/dpkg/dpkg.cfg.d/excludes",
     },
     "fedora-45": {
@@ -175,11 +193,12 @@ def pick_image(images, arch=ARCH):
         raise SystemExit("no %s image in the template" % arch)
     # server variant preferred over minimal; arm64 cloud image preferred over other variants
     cands = [im for im in cands if (im.get("variant") or "server") != "minimal"] or cands
-    pinned = [im for im in cands if RELEASE_RE.search(im.get("location", "")) and im.get("digest")]
+    dated = lambda u: release_of(u)[1] is not None  # noqa: E731  (release-YYYYMMDD or YYYYMMDD-NNNN)
+    pinned = [im for im in cands if dated(im.get("location", "")) and im.get("digest")]
     if pinned:
         return pinned[0], "template-pinned"
     # unpinned: the latest fallback URL
-    latest = [im for im in cands if not RELEASE_RE.search(im.get("location", ""))]
+    latest = [im for im in cands if not dated(im.get("location", ""))]
     if latest:
         return latest[0], "template-latest"
     return cands[0], "template"
@@ -248,16 +267,14 @@ def cmd_pin(family, update=False, no_download=False):
     old = pins["pins"].get(family)
 
     # an unpinned template URL is resolved to its dated release (deliberate, recorded)
-    if not RELEASE_RE.search(url):
+    if release_of(url)[1] is None:
         final = resolve_latest_url(url)
-        if RELEASE_RE.search(final):
+        if release_of(final)[1] is not None:
             url = final
             how += "+resolved-dated"
         else:
             how += "+resolved"
-    m = RELEASE_RE.search(url)
-    release = "release-" + "".join(m.groups()) if m else "rolling"
-    release_date = "%s-%s-%s" % m.groups() if m else None
+    release, release_date = release_of(url)
     fname = os.path.basename(url)
     local = os.path.join(IMAGES, fname)
 

@@ -1,5 +1,44 @@
 {
  "pins": {
+  "debian-13": {
+   "arch": "aarch64",
+   "codename": "trixie",
+   "container_snapshot": "debian-13-arm64-2026-12-23",
+   "digest_source": "lima-template:sha512",
+   "distro": "debian",
+   "doc_package_versions_expected": {
+    "manpages": "6.9.1",
+    "manpages-dev": "6.9.1"
+   },
+   "doc_packages": [
+    "manpages",
+    "manpages-dev"
+   ],
+   "docs_suppression_file": "/etc/dpkg/dpkg.cfg.d/excludes",
+   "expected_version_id": "13",
+   "family": "debian-13",
+   "frame_packages": [
+    "man-db",
+    "manpages",
+    "info",
+    "bash-completion",
+    "groff",
+    "@standard"
+   ],
+   "image_file": "debian-13-genericcloud-arm64-20261217-2695.qcow2",
+   "image_url": "https://cloud.debian.org/images/cloud/trixie/20261217-2695/debian-13-genericcloud-arm64-20261217-2695.qcow2",
+   "local_path": "data/vm/images/debian-13-genericcloud-arm64-20261217-2695.qcow2",
+   "owner": "dpkg",
+   "pinned_at": "2026-12-26",
+   "release": "20261217-2695",
+   "release_date": "2026-12-17",
+   "resolved_by": "template-pinned",
+   "sha256": "8027754de5a5838fbc511e142a4f9727e9477e77e61c531e52e29d6276c34ea9",
+   "size_bytes": 339214336,
+   "template": "debian-13.yaml",
+   "template_abs": "/opt/homebrew/share/lima/templates/debian-13.yaml",
+   "version": "13"
+  },
   "fedora-45": {
    "arch": "aarch64",
    "codename": null,
@@ -83,5 +122,5 @@
   }
  },
  "protocol": "32 \u00a72",
- "updated_at": "2026-12-26T00:23:25Z"
+ "updated_at": "2026-12-26T02:02:54Z"
 }

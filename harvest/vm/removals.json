@@ -36,6 +36,17 @@
     "reason": "container image build artifact: docker policy-rc.d stub that blocks service start during image build; unowned by any package; a booted VM has no policy-rc.d"
    }
   ],
+  "debian-13": [
+   {
+    "kind": "program",
+    "name": "policy-rc.d",
+    "paths": [
+     "/sbin/policy-rc.d",
+     "/usr/sbin/policy-rc.d"
+    ],
+    "reason": "container image build artifact: docker policy-rc.d stub (255 B, 'update-secureboot-policy' marker) that blocks service start during the image build; unowned by any dpkg package (owner empty), no man page, all 10 help forms empty; a booted VM has no policy-rc.d"
+   }
+  ],
   "fedora-45": [
    {
     "kind": "program",

@@ -1,5 +1,191 @@
 {
  "families": {
+  "debian-13": {
+   "capture_date": "2026-12-26",
+   "curated_bytes": 588450759,
+   "docs": {
+    "completions_attached": 301,
+    "doc_files": 2070,
+    "info": 28,
+    "os_man_pages": 4709,
+    "parse_ready": true,
+    "sections": {
+     "man1": 705,
+     "man2": 712,
+     "man3": 1828,
+     "man4": 38,
+     "man5": 329,
+     "man6": 1,
+     "man7": 463,
+     "man8": 633
+    }
+   },
+   "family": "debian-13",
+   "finished": "2026-12-26T02:08:31Z",
+   "packages": {
+    "apt_manual": "156",
+    "apt_pkgnames": "69395",
+    "installed": "371",
+    "repo_pkg_names": null
+   },
+   "pin": {
+    "image_url": "https://cloud.debian.org/images/cloud/trixie/20261217-2695/debian-13-genericcloud-arm64-20261217-2695.qcow2",
+    "release": "20261217-2695",
+    "release_date": "2026-12-17",
+    "sha256": "8027754de5a5838fbc511e142a4f9727e9477e77e61c531e52e29d6276c34ea9",
+    "template": "debian-13.yaml"
+   },
+   "programs": {
+    "added_for_docs": 118,
+    "help_forms": 10,
+    "owner_db": "dpkg",
+    "system_internal": 4,
+    "total": 933,
+    "unique_names": 933,
+    "with_help_capture": 886,
+    "with_man": 882
+   },
+   "protocol": "32 \u00a74 (capture)",
+   "raw_bytes": 149983587,
+   "recorded_at": "2026-12-26T02:11:17Z",
+   "round": "2-R52",
+   "services": {
+    "by_manager": {
+     "cron": 2,
+     "openrc": 17,
+     "systemd": 256
+    },
+    "etc": {
+     "bytes": 1729982,
+     "content_copied": 589,
+     "entries": 1142,
+     "files": 604,
+     "restricted": 9,
+     "symlinks": 538,
+     "top_dirs": {
+      "X11": 15,
+      "alternatives": 111,
+      "apparmor.d": 261,
+      "apt": 19,
+      "cloud": 56,
+      "cron.daily": 5,
+      "default": 11,
+      "grub.d": 10,
+      "init.d": 17,
+      "kernel": 5,
+      "logrotate.d": 8,
+      "network": 6,
+      "pam.d": 20,
+      "rc0.d": 8,
+      "rc2.d": 11,
+      "rc3.d": 11,
+      "rc4.d": 11,
+      "rc5.d": 11,
+      "rc6.d": 8,
+      "rcS.d": 6,
+      "security": 12,
+      "ssh": 13,
+      "ssl": 298,
+      "systemd": 60,
+      "xml": 6
+     }
+    },
+    "recorded": 275,
+    "units_extract": {
+     "dirs": 106,
+     "files": 518,
+     "skipped": 0,
+     "symlinks": 515
+    }
+   },
+   "snapshot": "debian-13-arm64-2026-12-26",
+   "source": "vm",
+   "started": "2026-12-26T02:06:08Z",
+   "subcommands": {
+    "depth2_candidates": 8,
+    "depth2_nodes_with_candidates": 2,
+    "depth2_tasks_pending": 0,
+    "empty_all_streams": 17,
+    "help_like_depth1": 512,
+    "help_like_depth2": 31,
+    "nodes_depth1": 182,
+    "nodes_depth1_with_any_help_like": 182,
+    "nodes_depth2": 8,
+    "nodes_depth2_with_any_help_like": 8,
+    "probes_depth1": 728,
+    "probes_depth2": 32,
+    "programs_probed": 33,
+    "records": 760,
+    "timeouts": 1,
+    "truncated": 0
+   },
+   "system": {
+    "areas": {
+     "devices": {
+      "bytes": 66816,
+      "entries": 8,
+      "files": 8
+     },
+     "etc-extra": {
+      "bytes": 730395,
+      "entries": 4,
+      "files": 138
+     },
+     "kernel": {
+      "bytes": 45350,
+      "entries": 11,
+      "files": 11
+     },
+     "logging": {
+      "bytes": 18738,
+      "entries": 7,
+      "files": 7
+     },
+     "network": {
+      "bytes": 7570,
+      "entries": 15,
+      "files": 15
+     },
+     "packages": {
+      "bytes": 1686504,
+      "entries": 9,
+      "files": 9
+     },
+     "pam": {
+      "bytes": 25426,
+      "entries": 11,
+      "files": 11
+     },
+     "state": {
+      "bytes": 156986,
+      "entries": 19,
+      "files": 19
+     },
+     "time": {
+      "bytes": 1166,
+      "entries": 10,
+      "files": 10
+     }
+    },
+    "cmdline": "BOOT_IMAGE=/boot/vmlinuz-6.12.122+deb13-cloud-arm64 root=PARTUUID=1c417ea7-39f3-445b-946d-5505bb63c1bc ro ",
+    "etc_extra_entries": "289",
+    "init": "systemd",
+    "kernel": "6.12.122+deb13-cloud-arm64",
+    "locale": "LANG=C.UTF-8",
+    "locales_available": "3",
+    "modprobe_files": "8",
+    "modules_loaded": "73",
+    "net_interfaces": "3",
+    "pam_modules": "49",
+    "pam_profiles": "20",
+    "sys_class_count": "32",
+    "sysctl_keys": "1069",
+    "systemd_state": "running",
+    "timezone": "/usr/share/zoneinfo/Europe/Stockholm",
+    "udev_rule_files": "129"
+   },
+   "vm": "codex-debian-13"
+  },
   "fedora-45": {
    "capture_date": "2026-12-26",
    "curated_bytes": 484318794,
@@ -379,5 +565,5 @@
  },
  "protocol": "32",
  "round": "2-R52",
- "updated_at": "2026-12-26T01:55:31Z"
+ "updated_at": "2026-12-26T02:11:17Z"
 }

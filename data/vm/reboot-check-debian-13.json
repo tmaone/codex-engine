@@ -1,0 +1,13 @@
+{
+ "at": "2026-12-26T02:12:04Z",
+ "cmdline": "BOOT_IMAGE=/boot/vmlinuz-6.12.122+deb13-cloud-arm64 root=PARTUUID=1c417ea7-39f3-445b-946d-5505bb63c1bc ro",
+ "failed_units": 0,
+ "family": "debian-13",
+ "init": "systemd",
+ "kernel": "6.12.122+deb13-cloud-arm64",
+ "running_services": 15,
+ "systemctl_is_system_running": "running",
+ "units_total": 286,
+ "vm": "codex-debian-13",
+ "what": "re-check after a clean stop+start of the VM following the capture: the program sweep runs with /boot and /boot/efi masked by a tmpfs in a private mount namespace (harvest/vm/in_vm_maskboot.sh); boot-config changes by the sweep recorded in raw/meta/vm-boot-config-changes.txt = 0"
+}

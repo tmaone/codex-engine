@@ -1,0 +1,21 @@
+{
+ "at": "2026-12-26T02:13:59Z",
+ "disk_file_mib": {
+  "allocated_after": 1457,
+  "allocated_before": 1615,
+  "apparent": 28672,
+  "reclaimed": 158
+ },
+ "family": "debian-13",
+ "fstrim_log": "data/vm/trim-debian-13.fstrim.log",
+ "instance_dir_mib": {
+  "after_fstrim_running": 1478,
+  "after_stop": 1478,
+  "before": 1635,
+  "reclaimed": 157
+ },
+ "protocol": "32 \u00a76 (trim)",
+ "round": "2-R52",
+ "vm": "codex-debian-13",
+ "vm_state": "stopped (left present for iteration)"
+}
