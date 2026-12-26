@@ -105,6 +105,15 @@ PREDICATES = {
     "gap": ("state", ["record", "enum"], "p31"),
     "fills_gap": ("state", ["record", "ref"], "p31"),
     "no_equivalent": ("state", ["record", "enum"], "p31"),
+    # --- protocol 34 capability accounting (the universal capability layer, 2-R73)
+    "provides_op": ("declared", ["record"], "p34"),
+    "via_subcommand": ("declared", ["record", "text"], "p34"),
+    "uses_option": ("declared", ["record"], "p34"),
+    "configured_by": ("declared", ["record"], "p34"),
+    "acts_on": ("declared", ["text", "enum"], "p34"),
+    "requires_privilege": ("declared", ["enum", "text"], "p34"),
+    "has_effect": ("declared", ["record"], "p34"),
+    "level_of": ("state", ["record", "enum"], "p34"),
     # --- 2-R63 extensions (registered, documented in the 2-R63 report §3)
     "has_field": ("meta", ["record", "list", "text", "number", "bool", "path", "enum", "absent"], "ext"),
     "card_meta": ("meta", ["record"], "ext"),

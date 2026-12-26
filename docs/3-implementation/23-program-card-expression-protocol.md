@@ -224,7 +224,6 @@ may override) when an intent requires a specific configuration.
 | `evidence` | which stage produced the item: `man-files` (the only stage this round) — kept so later sources stay distinguishable. |
 
 ### 2.15 `env_vars[]` — environment variables (v1.1, additive)
-
 `value = [{name, description, kind, default, values, required, related_option, provenance, confidence, evidence?, field_provenance?}]`.
 Each variable is one record so a chain can set, unset or default it without touching the program's
 options.
@@ -239,6 +238,78 @@ options.
 | `required` | `true` only when the document says "must be set/defined" / "is required"; `null` otherwise (absence is not "optional"). |
 | `related_option` | optional: the `options[].label` of an option the description names by its form (`TMPDIR` ↔ `-T`), else `null`. A link, not a merge. |
 | `provenance`, `confidence` | the §2.13 record; `high` = parsed from a man ENVIRONMENT block (`.It Ev VAR` / `.TP` + `.B VAR`), `medium` = extracted from a help-capture ENVIRONMENT block, `low` = inferred from an inline mention (`$VAR`, `.Ev VAR` in prose, `NAME =` help line) that carries an environment-signal sentence. `field_provenance`: `name` parsed, `description` extracted/pending, `kind`/`default`/`values` inferred. |
+
+### 2.16 `subcommands[]` — sub-command cards (v1.2, additive — **PROPOSED 2-R73, not built; built in 2-R74**)
+
+A program whose capability is reached through a subcommand (`git commit`, `dnf5 history undo`,
+`apt-get install`, `brew tap`) exposes nothing of that capability in `options[]`, which holds
+only the top-level options. The card gains an additive, extensible field:
+
+```
+value = [{
+  name,                 # the sub-command word as documented: "commit", "install", "history"
+  short,                # one-line description from the sub-command help capture (null if none)
+  options[]             # the sub-command's own options, same record shape as §2.7
+                        # ({forms[], setting, arity, label, description, provenance}), scoped here
+  # extensible (additionalProperties: true):
+  aliases[]?,           # e.g. "ci" for commit, "in" for install (help list "install, in")
+  arguments[]?,         # the sub-command's operands ("<pkg>..."), when the capture names them
+  depth,                # 1 = `tool sub`, 2 = `tool sub sub2`
+  parent?,              # the parent sub-command name for depth 2
+  source,               # "subhelp" = the captured `tool sub --help` text (evidence kind, §2.11
+                        # `coverage.subhelp`) or "completions" (T7 spec subcommand description)
+  provenance, confidence, field_provenance   # the §2.13 record, as on every field
+}]
+```
+
+Rules (proposed):
+
+- **Additive**: `schema_version` stays 1.x; cards without a capture keep `subcommands: []`
+  (never null, never guessed). Recognition gate `G5_subcommands` extends to a per-node check:
+  every `subcommands[].name` must appear in the captured `tool --help` command list or in the
+  docs synopsis (the same confirmation rule as protocol 34 §4.2).
+- **`options[]` are sub-command-scoped**: an option that the help lists only under `sub` lives
+  in `subcommands[].options[]`, not in the program's `options[]`; an option common to the tool
+  (global options) stays top-level and is referenced, not copied.
+- **`short`** is the one-line description exactly as the capture gives it (no synthesis); the
+  lingual description (protocol 26) is added later as its own record.
+- **`depth`**: 1 for `tool sub`, 2 for `tool sub sub2`; deeper levels are out of scope for the
+  first build (the capture holds none).
+- Derived from the sub-command help capture (`subcommands.jsonl` per family — the same store the
+  probes hold), never from the man page alone: the man page lists top-level options only.
+- The card is the *program* view; the capability view (protocol 34) links through
+  `via_subcommand` (`capability:<verb>-<object>` → tool + token + kind), so a subcommand card
+  needs no capability id of its own.
+
+**Captured material available (measured 2-R73; convention: node = unique (program, path) in a
+family's `subcommands.jsonl`, depth = len(path)):**
+
+| landscape | depth-1 | depth-2 | total nodes per family (sum) | union across families | programs with nodes |
+|---|---|---|---|---|---|
+| programs (8 VM + macOS) | 3,053 | 303 | 3,356 | 2,137 (1,921 / 216) | 204 |
+| development (8 VM + macOS) | 4,181 | 406 | 4,587 | 2,052 (1,761 / 291) | 160 |
+| — of which `git` | 1,370 | 56 | 1,426 per-family nodes (1,059 with rc-0 help) | 213 (185 depth-1 names / 28) | — |
+| — of which package managers | 684 rows across 7 tools (dnf5 136 nodes, microdnf 136, apt-mark 16, apt-cache 14, apt-config 4, eclean 4, portageq 1) | — | — | — | — |
+
+(An earlier count of 2,822 depth-1 / 174 depth-2 and git 1,198 quoted in the brief was not
+reproduced under the conventions tried; the figures above are reproducible with the convention
+stated.)
+
+**What the builder (2-R74) needs:**
+
+1. the per-node `--help` text (`text_file` of the `help_like` row with `rc == 0`) — present for
+   ~1,449 of 2,137 union program nodes and 1,059 of 1,426 git nodes (rc-0 help); the rest are
+   residue (the capture stored rc≠0 output or no help output);
+2. the option parser (the one in `probes/capabilities/capop_managers.py`: line-start option
+   regex with `, ` aliases and `=ARG`/`[ARG]` suffix) to fill `options[]` and the option
+   labels/descriptions — needs the label-map and value-kind mapping of §2.7;
+3. the parent program card id and the family snapshot (cards are per family);
+4. the completion-spec descriptions (T7 `carapace`/`fig` claims) to fill `short` where the
+   capture has none and to cross-check names (the 2-R66b mismatch report applies);
+5. a gate extension (G5 per node) + the count in `coverage.subhelp` (`present`, `count`).
+
+Estimated build: ~2,500–2,900 subcommand cards at depth 1 (union 2,137 program nodes + 2,052
+development nodes minus overlap, deduplicated by program+family), 200–300 at depth 2.
 
 ## 3. Storage: the card is a derivation DAG
 

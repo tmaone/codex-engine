@@ -1,0 +1,277 @@
+# 34 — Capability Accounting Protocol (draft v0.1)
+
+Status: **draft v0.1 (round 25)**, owner-directed 2026-12-26. Companion to `25` (configuration
+state), `28` (claims), `29` (routines), `30` (artifacts), `31` (capability normalization), `33`
+(system-surface exhaustiveness). First built instance: the package-manager operation matrix
+(`2-R73`, `CAPOP-managers.json`, 20 operations × 10 manager families = 200 cells).
+
+Owner brief (2026-12-26): capability *design, specification, identification and accounting* for
+**virtually everything across all landscapes** — programs, development, system, packages, and
+the engine itself. A capability is not a by-product of a card or a man page: it is a record
+with a verb, an object, preconditions, effects, a configuration surface, a level per
+family×host, its equivalents, its evidence tier and its routine binding — queryable on its own.
+
+---
+
+## 1. What a capability record is
+
+Protocol `31` defines the *satisfaction* question ("does this family have a function-equivalent
+implementation?"). This protocol defines the *object*: the capability as the unit of account
+for what a machine can be asked to do.
+
+A capability is `<verb> × <object>` at the intent level, not the command level:
+
+| field | meaning |
+|---|---|
+| `capability` | `capability:<verb>-<object>` (protocol 31 §2 form; kebab-case; `capability:install-package`, `capability:service-restart`, `capability:compile-source-file`) |
+| `verb`, `object` | the two dimensions; the object is what the capability acts on (`package`, `all-packages`, `package-repository`, `service`, `knob`, `file-tree`, `source-file` …) |
+| `domain` | the landscape the capability belongs to — `program \| development \| system \| packages \| engine` (§5) |
+| `definition` | one sentence, intent-level ("remove packages no longer needed as dependencies") |
+| `preconditions` | `present` (an implementation ships on this family), `privilege` (`root \| user \| root\|user`), `network` (bool), `config` (bool: needs configured sources/targets) — plus landscape-specific ones where they exist (e.g. systemd unit exists, kernel module loaded) |
+| `effects` | `{state[], artifacts[]}`: what changes in machine state and which artifacts (protocol 30) are produced/consumed |
+| `configuration surface` | `{keys[], files[], env[]}` — the knobs (protocol 25 declared plane) that govern the capability: config keys, files, env vars with which operations they apply to |
+| `level` | `L0..L3` per family × host (§3) |
+| `equivalents` | per family: `full \| partial` + `delta` (protocol 31 §2 `equivalent_to`), and `no_equivalent` where nothing implements it |
+| `evidence tier` | the strongest tier that confirms the capability's existence on that family: T1 (man/help/card/completions), T2 (enumerator/observed state), T5 (curated), T7 (external spec) — and the weakest link is named, not averaged |
+| `routine binding` | which routines (protocol 29) implement the capability and by which steps (§8) |
+| `member ops` | for one family the concrete command form(s): tool, subcommand / flag / config edit, key options, non-interactive and dry-run flags, exit semantics (§4) |
+
+A capability record is *not* a card field: the card says what a program documents about itself;
+the capability says what a machine can be asked to do and how it is reached on each family.
+
+### 1.1 Subjects and identity
+
+- Subject: `capability:<verb>-<object>` — the protocol 31 form is kept verbatim
+  (`capability:search-package`, `capability:service-restart`, `capability:refresh-package-index`).
+- One capability exists across landscapes only when it is genuinely the same intent across
+  families; a program-specific nicety is a capability of the program domain with a narrow scope,
+  not a new global capability. Capability ids are global, never per family.
+- Family/host facts are claims on the same subject with qualifiers (`manager`, `family`, `host`),
+  never new subjects (protocol 28 §8: no id encodes the family for `capability:`).
+- Collision rule with the protocol 31 curated 89: an id may not be defined twice with different
+  meaning; the curated set stays authoritative for its 89 ids; this protocol's ids are additive.
+
+---
+
+## 2. Predicates (claims on protocol 28)
+
+Every field of §1 is a claim on the capability subject. Predicates registered in this protocol
+(`claimlib.PREDICATES`, origin `p34`), besides the existing `equivalent_to`, `no_equivalent`,
+`requires`, `has_label`, `has_description`, `has_effect`:
+
+| predicate | value | meaning |
+|---|---|---|
+| `provides_op` | `{manager, tool, form, status, kind, confirm, hosts}` | this family implements the capability (`status: present \| partial \| absent`); the cell record |
+| `via_subcommand` | `{manager, tool, token, kind, form}` | the evidence token and how the implementation is reached (`subcommand \| flag \| config \| file`) |
+| `uses_option` | `{manager, form, label, role, form_source}` | a key option of the implementation; `role: key \| non_interactive \| dry_run` |
+| `configured_by` | `{manager, keys[], files[], env[]}` | the declared configuration surface governing the capability on that family |
+| `acts_on` | object (`package`, `package-cache`, `service`, …) | the object dimension |
+| `requires_privilege` | `root \| user \| root\|user` | the privilege the mutating form needs |
+| `has_effect` | `{state[], artifacts[], basis}` | state changes and artifacts |
+| `level_of` | `{manager, host, level, status, confirm}` | the L0–L3 level on a family×host |
+| `equivalent_to` | `{from, to, equivalence: full\|partial, delta}` | cross-family equivalence of implementations (per capability) |
+| `no_equivalent` | `{manager, reason, scope}` | negative: this family has no implementation |
+| `requires` | `{present, privilege, network, config}` | preconditions of the capability on that family |
+
+Queries this buys (examples): "which families implement capability:rollback-package-transaction
+and how" ; "at which level is capability:clean-package-cache on arch"; "which capabilities are
+L0 on every family"; "which managers need root for capability:remove-package"; "which
+capabilities have a declared knob but no observed configuration anywhere"; "which capabilities
+have no routine".
+
+---
+
+## 3. The level mechanism (L0–L3, tied to protocol 25 state)
+
+The level is the honest answer to "how far up the configuration stack does this capability go on
+this family×host". It is **monotone** and **evidence-backed**: each step requires the plane below.
+
+| level | name | rule | protocol 25 tie |
+|---|---|---|---|
+| **L0** | absent | no implementation of the capability in the family (negative record `no_equivalent`, reason) | — |
+| **L1** | unlocked | an implementation is present as-shipped and works with its defaults (a confirmed command form exists) | declared plane, vendor defaults only (L0 built-in layer) |
+| **L2** | configurable | the family exposes a documented configuration surface that applies to this capability (≥1 knob / env var / config file applicable to the op) | declared plane: the card/doc knobs (`configured_by` non-empty) |
+| **L3** | configured | on this host an observed configuration record exists for that surface (a config file of the family's surface present in the host snapshot, or a knob set) | observed plane: `data/packages/<snap>/config.json` / state store |
+
+Rules:
+
+1. **L0** is a claim with a reason (`no_equivalent`); a capability that is absent is recorded, not
+   omitted (§7).
+2. **L1** needs a *confirmed* implementation. An unconfirmed candidate (§4.2) is residue and
+   forces the level back to L1-at-most for the purpose of the census.
+3. **L2** is about *applicability*: a knob that does not govern the capability does not lift it.
+   The `applies_to` mapping (knob → ops) is curated (T5) and listed per manager.
+4. **L3** is per host, not per family: a family's level is the level on its reference host, and
+   `level_of` claims are emitted per host so a different host can differ.
+5. The level is **not** a quality judgement: L1 is not worse than L3; it says how much of the
+   capability's behaviour can be expressed/pinned by configuration.
+6. Levels do not replace protocol 25's L0–L7 layers; they summarise "declared ⇄ observed" for one
+   capability. A capability's `configured_by.keys` map onto protocol 25 layers (L1 system
+   defaults … L4 user, L5 session) and a deviation found there is the L3 evidence.
+
+Example (`2-R73` matrix, pkg managers):
+
+| capability | apt (ubuntu) | rpm (fedora) | apk (alpine) | brew (macos) |
+|---|---|---|---|---|
+| `capability:install-package` | L3 — `apt-get install`, 8 knobs (`APT::Install-Recommends` …), 10 files, 26 observed `/etc/apt` entries | L2 — `rpm -i <file.rpm>` (partial: no deps), 3 knobs, no `/etc/rpm` on the host | L3 — `apk add`, `/etc/apk/world` + `repositories` observed | L3 — `brew install`, 5 `HOMEBREW_*` knobs, 31 observed `/opt/homebrew/etc` entries |
+| `capability:rollback-package-transaction` | L3 — `apt history-undo` | L2 — `rpm -U --oldpackage` (partial: downgrade only) | L0 (emerge is L0 as well; brew L0) | L0 |
+| `capability:search-package` | L3 — `apt-cache search` | L2 — partial (installed DB only) | L3 | L3 |
+
+---
+
+## 4. Derivation method per landscape
+
+The method is the same everywhere: **evidence → candidates → confirmation → cell → level**.
+Curated knowledge never enters as a fact: it enters as a *candidate* that the captured evidence
+must confirm (§4.2).
+
+### 4.1 Capability domains and what the evidence is
+
+| landscape | capability domain | object kinds | derivation evidence (what we hold) |
+|---|---|---|---|
+| **programs** (baseline 8 VM + macOS) | one program verb×object from the synopsis and option clusters (`capability:hash-file`, `capability:search-text-regex`, `capability:list-directory`) | file, dir, text, process, stream, device | man NAME/synopsis (`<name> - <what>`), options as verbs (`-r/--recursive`), T7 completion specs' subcommand descriptions, help captures |
+| **development** | toolchain verbs: compile, link, test, lint, format, debug, package, vcs ops (`capability:compile-source-file`, `capability:run-tests`, `capability:commit-changes`) | source file, object, binary, test, repo, branch, commit, diff | dev landscape cards + docs (`docs-development`), dev programs (compilers, build tools, git …) |
+| **system** (protocol 33, 51 classes) | service actions (start/stop/restart/reload/enable/disable/status/logs), knob ops (get/set/persist), identity, storage, network, firewall, scheduling, logging, time, boot (`capability:service-restart`, `capability:knob-get`, `capability:schedule-job`) | unit/service, knob, user, group, route, rule, timer, job, boot-entry | `SYSTEM-catalogue.json` (classes → enumerators), unit types/actions (`systemctl` verbs, `launchctl` subcommands, `rc-service`), knob taxonomies (sysctl, defaults domains), the surface probe captures |
+| **packages** (built: `2-R73`) | the ~20-operation matrix (`capability:install-package` … `capability:export-import-package-set`) | package, all-packages, repository, index, cache, transaction, package-set | manager `--help` command lists, man synopsis, card option forms (sub-command help captures where present), T7 completion specs, docs FILES/ENVIRONMENT, observed config entries |
+| **engine** (this repo's own verbs) | graph/engine ops: query, resolve, route, explain, trace, diff (`capability:query-graph`, `capability:resolve-intent`, `capability:explain-claim`, `capability:trace-chain`, `capability:diff-snapshots`) | node, edge, claim, chain, snapshot, host | `claims/cli.py` verbs, `claims/claimlib.py` predicates, protocol 24 graph query catalogue, the resolver rules (31 §7) |
+
+### 4.2 Derivation procedure (per landscape)
+
+1. **Extract candidates** — per implementation, the candidate capability list from the structured
+   evidence that names verbs for that landscape (§4.3). Each candidate carries: tool, form,
+   token, kind (`subcommand | flag | config | file | usage`), key options, non-interactive and
+   dry-run candidates, privilege, status (present/partial/absent), note.
+2. **Confirm the token** against the captured evidence, in this order: help command list
+   (`token   description`), bare command list / usage line, option forms (card → docs → help
+   parse → sub-command help parse), docs synopsis, sub-command capture node, docs FILES /
+   observed config (config/file kinds), docs prose (only when the candidate is a documented
+   prose-only verb, flagged weaker). A token that only appears in prose does not confirm a
+   subcommand.
+3. **Resolve options**: each key-option, non-interactive and dry-run candidate is resolved to the
+   exact form the card/doc/help actually hold; unresolved candidates are kept as residue with the
+   candidate string (never dropped silently).
+4. **Attach the configuration surface**: docs FILES/ENVIRONMENT and "Configuration Item: …"
+   phrases (apt), curated knob→op applicability, observed config entries per host.
+5. **Compute the level** (§3) per family×host.
+6. **Equivalence**: per capability one canonical implementation (first family that is *present*
+   and *confirmed*); every other family gets `equivalent_to` with `full` (present, confirmed) or
+   `partial` (partial / unconfirmed) and the delta from its note; absent families get
+   `no_equivalent`.
+7. **Emit** the matrix JSON (one file per landscape instance) + claims (§2). The matrix JSON is
+   the store; the claims are the query surface.
+
+### 4.3 Sources per landscape (deterministic, no model)
+
+- **programs**: `data/docs/<family>/<sec>/<name>.json` synopsis (`name - summary`) + option
+  table; `data/cards/<snap>/<name>/card.json` options/positionals/outcome; T7 completion specs
+  (`data/sources/carapace`, `data/sources/fig`) subcommand descriptions; `subcommands.jsonl`
+  captures (the `tool sub --help` text).
+- **development**: same stores under `data/docs-development`, `data/cards-development`,
+  `data/development/<snap>/subcommands`.
+- **system**: `SYSTEM-catalogue.json` classes + `SYSTEM-enumerators.json` + unit-type/action
+  vocabularies from the unit files and the service manager's own help (`systemctl --help`,
+  `launchctl help`, `rc-service`), knob taxonomies from protocol 25 §3.1.
+- **packages**: manager `--help` command lists (`data/packages/<snap>/raw/managers/help/`),
+  man synopsis (`data/docs/<family>/8/<tool>.json`), card option forms, sub-command help
+  captures (`data/programs/<snap>/subcommands/`), the observed config entries.
+- **engine**: the repo's own CLIs and the protocol catalogues (24 §query catalogue, 28 predicates,
+  31 §7 resolver rule).
+
+---
+
+## 5. The exhaustiveness census (protocol 33 standard, applied to capabilities)
+
+A capability landscape is only claimed when the census closes. Per landscape:
+
+1. **Universe** — the enumerable candidate universe and where it comes from: programs
+   (`programs.jsonl` per snapshot, `man -k` index), development (dev programs + toolchain
+   verbs), system (51 classes × enumerators), packages (10 manager families × 20 operations), engine
+   (CLI verbs × protocol catalogues).
+2. **Designed** — the capability ids chosen (the verb×object set of the landscape).
+3. **Covered** — cells with a confirmed implementation (`status present|partial`, confirm ≠
+   unconfirmed), split by manager/family and by field.
+4. **Residue** — everything else, enumerated: unconfirmed candidates, unresolved option
+   candidates, absent cells (as negatives), cells whose fields are empty.
+5. **Negatives** — every `absent` cell / `no_equivalent` with its reason ("the tool has no such
+   verb" vs "not captured").
+6. **Level census** — per capability the count of families at L0/L1/L2/L3, and per family the
+   distribution (so "L0 on every family" is a query, not a guess).
+7. **Field completeness** — cells × fields filled (evidence, configuration, preconditions,
+   effects, privilege, interactive flags …).
+
+Numbers must be produced by code from the store (the builder prints them; the report quotes
+them). A landscape whose census is not closed is reported as *designed* with its residue, never
+as done.
+
+---
+
+## 6. The landscapes and what is built
+
+| landscape | status (2-R73) | next |
+|---|---|---|
+| packages | **built**: 20 ops × 10 manager families = 200 cells, 1,532 claims | extend to the 61 manager tools individually (helpers as first-class rows) |
+| system | designed (protocol 33 classes; 51 classes, 448 enumerators); the verb×object set for services / knobs is the first domain to build | needs the unit-type/action + knob vocabularies extracted |
+| programs | designed (universe = program cards; candidates from synopsis verbs + option clusters) | builder on the cards + completion specs |
+| development | designed (dev landscape cards, git 1,426 sub-command nodes) | builder, subcommand-card schema first (protocol 23 amendment) |
+| engine | designed (engine CLI verbs) | small, after the graph query layer is exposed |
+
+---
+
+## 7. Sub-command cards (protocol 23 amendment, proposed — not built)
+
+A program capability reached through a subcommand (`git commit`, `dnf5 history undo`) is not
+visible in the card: `options[]` only holds the top-level options. Protocol 23 gains an additive
+field `subcommands[]` (protocol 23 §2.16, text proposed in 2-R73, built in 2-R74):
+`{name, short, options[]}`, derived from the sub-command help captures, with the same
+provenance record. The builder needs: the captured `tool sub --help` text (we hold 3,356 program
+nodes + 4,587 development nodes), a per-node option/token parser, and the address of the node in
+the completion specs. `2-R74` builds it (≥3,000 captured subcommand cards: git 1,426 nodes,
+dnf5 68 …).
+
+---
+
+## 8. Routine binding (protocol 29)
+
+A capability is what a user can ask for; a routine is a chain that delivers it. Binding:
+
+- `capability:<id> has_routine routine:<rid>` (protocol 29 §6 `implements(function_id)` is the
+  same edge at the function level; the capability is the intent-level name).
+- Every routine step names the capability it exercises, so a routine is *accounted*: the
+  capability's members (one per family) say which program/subcommand a step binds to.
+- A capability with no routine is reported (`capability_without_routine`); a routine whose
+  capability is L0 on the host is not runnable there (resolver rule, 31 §7).
+- Equivalence at the capability level (full/partial + delta) is what lets one routine serve
+  every family: the steps are `uses: <primary program> | fallback`, the family binding table is
+  the routine's per-host resolution (29 §9).
+
+The packages instance gives the first bindings: `capability:install-package` → a
+`install_package` routine step `apt-get install -y {pkg}` / `dnf5 install -y {pkg}` /
+`pacman -S --noconfirm {pkg}` … one step, ten bindings.
+
+---
+
+## 9. Limits and open items
+
+- `exit_semantics` is curated (T5): the docs store captures no EXIT STATUS section for the
+  manager man pages (measured: 1 of 24 manager pages mentions exit status, in prose). Parsing
+  EXIT STATUS into the docs store is a task, not done here.
+- Config **values** are not part of the capability record (protocol 25 observed plane owns them);
+  the record holds the *surface* (keys/files/env) and the L3 fact.
+- The matrix is per manager **family** (10): helper tools (apt, apt-cache, apt-mark, dpkg,
+  nix-store, makepkg, equery …) appear as the tool of the cell, but the 61 manager tools are not
+  yet 61 rows.
+- Unconfirmed candidates (8 of 200) and unresolved option candidates (8) are residue (§5).
+- Level L2/L3 for a capability depends on a curated knob→op applicability table; that mapping is
+  T5 and named per manager in the store.
+- The programs / development / system / engine landscapes have their domains defined here and
+  their census plan, no builder yet.
+
+---
+
+## 10. Files
+
+- this protocol; `docs/2-research/2-R73-capability-accounting.md` (report) + JSON;
+- `probes/capabilities/capop_matrix_src.py` (T5 candidate matrix), `probes/capabilities/capop_managers.py`
+  (builder → `docs/2-research/data/program-surface/CAPOP-managers.json`),
+  `claims/migrate_capop.py` (claims, `--reset`, `--check`);
+- predicate registration in `claims/claimlib.py` (origin `p34`).

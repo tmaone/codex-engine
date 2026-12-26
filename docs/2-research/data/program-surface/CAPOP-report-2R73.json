@@ -1,0 +1,1254 @@
+{
+ "per_manager": {
+  "apt": {
+   "label": "apt / apt-get",
+   "tier": "high-level",
+   "hosts": [
+    "ubuntu",
+    "debian"
+   ],
+   "primary": "apt-get",
+   "cells": 20,
+   "present": 17,
+   "partial": 3,
+   "absent": 0,
+   "unconfirmed": 0,
+   "levels": {
+    "L3": 20
+   },
+   "tools_used": [
+    "apt",
+    "apt-cache",
+    "apt-get",
+    "apt-mark",
+    "dpkg",
+    "dpkg-query"
+   ],
+   "helper_cells": 9
+  },
+  "dpkg": {
+   "label": "dpkg",
+   "tier": "low-level",
+   "hosts": [
+    "ubuntu",
+    "debian"
+   ],
+   "primary": "dpkg",
+   "cells": 20,
+   "present": 8,
+   "partial": 6,
+   "absent": 6,
+   "unconfirmed": 1,
+   "levels": {
+    "L3": 13,
+    "L0": 6,
+    "L1": 1
+   },
+   "tools_used": [
+    "dpkg",
+    "dpkg-query"
+   ],
+   "helper_cells": 1
+  },
+  "dnf": {
+   "label": "dnf5",
+   "tier": "high-level",
+   "hosts": [
+    "fedora"
+   ],
+   "primary": "dnf5",
+   "cells": 20,
+   "present": 17,
+   "partial": 3,
+   "absent": 0,
+   "unconfirmed": 0,
+   "levels": {
+    "L3": 20
+   },
+   "tools_used": [
+    "dnf5"
+   ],
+   "helper_cells": 0
+  },
+  "rpm": {
+   "label": "rpm",
+   "tier": "low-level",
+   "hosts": [
+    "fedora",
+    "opensuse"
+   ],
+   "primary": "rpm",
+   "cells": 20,
+   "present": 5,
+   "partial": 6,
+   "absent": 9,
+   "unconfirmed": 0,
+   "levels": {
+    "L2": 11,
+    "L0": 9
+   },
+   "tools_used": [
+    "rpm"
+   ],
+   "helper_cells": 0
+  },
+  "pacman": {
+   "label": "pacman",
+   "tier": "high-level",
+   "hosts": [
+    "arch"
+   ],
+   "primary": "pacman",
+   "cells": 20,
+   "present": 14,
+   "partial": 6,
+   "absent": 0,
+   "unconfirmed": 2,
+   "levels": {
+    "L3": 9,
+    "L1": 11
+   },
+   "tools_used": [
+    "makepkg",
+    "pacman"
+   ],
+   "helper_cells": 1
+  },
+  "zypper": {
+   "label": "zypper",
+   "tier": "high-level",
+   "hosts": [
+    "opensuse"
+   ],
+   "primary": "zypper",
+   "cells": 20,
+   "present": 15,
+   "partial": 5,
+   "absent": 0,
+   "unconfirmed": 0,
+   "levels": {
+    "L3": 6,
+    "L2": 14
+   },
+   "tools_used": [
+    "rpm",
+    "zypper"
+   ],
+   "helper_cells": 1
+  },
+  "emerge": {
+   "label": "emerge (portage)",
+   "tier": "high-level",
+   "hosts": [
+    "gentoo"
+   ],
+   "primary": "emerge",
+   "cells": 20,
+   "present": 10,
+   "partial": 8,
+   "absent": 2,
+   "unconfirmed": 5,
+   "levels": {
+    "L3": 13,
+    "L1": 5,
+    "L0": 2
+   },
+   "tools_used": [
+    "eclean",
+    "emerge",
+    "equery",
+    "eselect"
+   ],
+   "helper_cells": 5
+  },
+  "nix": {
+   "label": "nix-env / nixos-rebuild",
+   "tier": "high-level",
+   "hosts": [
+    "nixos"
+   ],
+   "primary": "nix-env",
+   "cells": 20,
+   "present": 17,
+   "partial": 3,
+   "absent": 0,
+   "unconfirmed": 0,
+   "levels": {
+    "L3": 20
+   },
+   "tools_used": [
+    "nix",
+    "nix-build",
+    "nix-channel",
+    "nix-collect-garbage",
+    "nix-env",
+    "nix-store"
+   ],
+   "helper_cells": 13
+  },
+  "apk": {
+   "label": "apk",
+   "tier": "high-level",
+   "hosts": [
+    "alpine"
+   ],
+   "primary": "apk",
+   "cells": 20,
+   "present": 10,
+   "partial": 7,
+   "absent": 3,
+   "unconfirmed": 0,
+   "levels": {
+    "L3": 8,
+    "L1": 9,
+    "L0": 3
+   },
+   "tools_used": [
+    "apk"
+   ],
+   "helper_cells": 0
+  },
+  "brew": {
+   "label": "brew",
+   "tier": "high-level",
+   "hosts": [
+    "macos"
+   ],
+   "primary": "brew",
+   "cells": 20,
+   "present": 16,
+   "partial": 2,
+   "absent": 2,
+   "unconfirmed": 0,
+   "levels": {
+    "L3": 18,
+    "L0": 2
+   },
+   "tools_used": [
+    "brew"
+   ],
+   "helper_cells": 0
+  }
+ },
+ "per_op": {
+  "search": {
+   "capability": "capability:search-package",
+   "present": [
+    "apt",
+    "dnf",
+    "pacman",
+    "zypper",
+    "emerge",
+    "nix",
+    "apk",
+    "brew"
+   ],
+   "partial": [
+    "dpkg",
+    "rpm"
+   ],
+   "absent": [],
+   "unconfirmed": [],
+   "levels": {
+    "L0": 0,
+    "L1": 0,
+    "L2": 1,
+    "L3": 9
+   },
+   "extension": "native"
+  },
+  "info": {
+   "capability": "capability:describe-package",
+   "present": [
+    "apt",
+    "dpkg",
+    "dnf",
+    "rpm",
+    "pacman",
+    "zypper",
+    "apk",
+    "brew"
+   ],
+   "partial": [
+    "emerge",
+    "nix"
+   ],
+   "absent": [],
+   "unconfirmed": [],
+   "levels": {
+    "L0": 0,
+    "L1": 2,
+    "L2": 2,
+    "L3": 6
+   },
+   "extension": "native"
+  },
+  "install": {
+   "capability": "capability:install-package",
+   "present": [
+    "apt",
+    "dpkg",
+    "dnf",
+    "pacman",
+    "zypper",
+    "emerge",
+    "nix",
+    "apk",
+    "brew"
+   ],
+   "partial": [
+    "rpm"
+   ],
+   "absent": [],
+   "unconfirmed": [],
+   "levels": {
+    "L0": 0,
+    "L1": 0,
+    "L2": 1,
+    "L3": 9
+   },
+   "extension": "native"
+  },
+  "remove": {
+   "capability": "capability:remove-package",
+   "present": [
+    "apt",
+    "dpkg",
+    "dnf",
+    "rpm",
+    "pacman",
+    "zypper",
+    "nix",
+    "apk",
+    "brew"
+   ],
+   "partial": [
+    "emerge"
+   ],
+   "absent": [],
+   "unconfirmed": [],
+   "levels": {
+    "L0": 0,
+    "L1": 0,
+    "L2": 2,
+    "L3": 8
+   },
+   "extension": "native"
+  },
+  "upgrade-all": {
+   "capability": "capability:upgrade-all-packages",
+   "present": [
+    "apt",
+    "dnf",
+    "pacman",
+    "zypper",
+    "emerge",
+    "nix",
+    "apk",
+    "brew"
+   ],
+   "partial": [],
+   "absent": [
+    "dpkg",
+    "rpm"
+   ],
+   "unconfirmed": [],
+   "levels": {
+    "L0": 2,
+    "L1": 1,
+    "L2": 0,
+    "L3": 7
+   },
+   "extension": "native"
+  },
+  "upgrade-one": {
+   "capability": "capability:upgrade-package",
+   "present": [
+    "apt",
+    "dnf",
+    "pacman",
+    "zypper",
+    "emerge",
+    "nix",
+    "apk",
+    "brew"
+   ],
+   "partial": [
+    "dpkg",
+    "rpm"
+   ],
+   "absent": [],
+   "unconfirmed": [],
+   "levels": {
+    "L0": 0,
+    "L1": 2,
+    "L2": 2,
+    "L3": 6
+   },
+   "extension": "native"
+  },
+  "list-installed": {
+   "capability": "capability:list-installed-packages",
+   "present": [
+    "apt",
+    "dpkg",
+    "dnf",
+    "rpm",
+    "pacman",
+    "zypper",
+    "nix",
+    "apk",
+    "brew"
+   ],
+   "partial": [],
+   "absent": [],
+   "unconfirmed": [
+    "emerge"
+   ],
+   "levels": {
+    "L0": 0,
+    "L1": 3,
+    "L2": 2,
+    "L3": 5
+   },
+   "extension": "native"
+  },
+  "add-repo": {
+   "capability": "capability:add-package-repository",
+   "present": [
+    "dnf",
+    "zypper",
+    "nix",
+    "brew"
+   ],
+   "partial": [
+    "apt",
+    "pacman",
+    "apk"
+   ],
+   "absent": [
+    "dpkg",
+    "rpm"
+   ],
+   "unconfirmed": [
+    "emerge"
+   ],
+   "levels": {
+    "L0": 2,
+    "L1": 1,
+    "L2": 0,
+    "L3": 7
+   },
+   "extension": "native"
+  },
+  "remove-repo": {
+   "capability": "capability:remove-package-repository",
+   "present": [
+    "dnf",
+    "zypper",
+    "nix",
+    "brew"
+   ],
+   "partial": [
+    "apt",
+    "pacman",
+    "apk"
+   ],
+   "absent": [
+    "dpkg",
+    "rpm"
+   ],
+   "unconfirmed": [
+    "emerge"
+   ],
+   "levels": {
+    "L0": 2,
+    "L1": 1,
+    "L2": 0,
+    "L3": 7
+   },
+   "extension": "native"
+  },
+  "refresh-index": {
+   "capability": "capability:refresh-package-index",
+   "present": [
+    "apt",
+    "dnf",
+    "pacman",
+    "zypper",
+    "emerge",
+    "nix",
+    "apk",
+    "brew"
+   ],
+   "partial": [],
+   "absent": [
+    "dpkg",
+    "rpm"
+   ],
+   "unconfirmed": [],
+   "levels": {
+    "L0": 2,
+    "L1": 0,
+    "L2": 0,
+    "L3": 8
+   },
+   "extension": "native"
+  },
+  "clean-cache": {
+   "capability": "capability:clean-package-cache",
+   "present": [
+    "apt",
+    "dnf",
+    "pacman",
+    "zypper",
+    "emerge",
+    "nix",
+    "apk",
+    "brew"
+   ],
+   "partial": [],
+   "absent": [
+    "dpkg",
+    "rpm"
+   ],
+   "unconfirmed": [],
+   "levels": {
+    "L0": 2,
+    "L1": 1,
+    "L2": 1,
+    "L3": 6
+   },
+   "extension": "native"
+  },
+  "verify": {
+   "capability": "capability:verify-package-integrity",
+   "present": [
+    "apt",
+    "dpkg",
+    "dnf",
+    "rpm",
+    "pacman",
+    "zypper",
+    "nix"
+   ],
+   "partial": [
+    "apk",
+    "brew"
+   ],
+   "absent": [
+    "emerge"
+   ],
+   "unconfirmed": [],
+   "levels": {
+    "L0": 1,
+    "L1": 2,
+    "L2": 2,
+    "L3": 5
+   },
+   "extension": "native"
+  },
+  "hold-pin": {
+   "capability": "capability:hold-package",
+   "present": [
+    "apt",
+    "dpkg",
+    "dnf",
+    "zypper",
+    "brew"
+   ],
+   "partial": [
+    "nix",
+    "apk"
+   ],
+   "absent": [
+    "rpm"
+   ],
+   "unconfirmed": [
+    "pacman",
+    "emerge"
+   ],
+   "levels": {
+    "L0": 1,
+    "L1": 2,
+    "L2": 1,
+    "L3": 6
+   },
+   "extension": "native"
+  },
+  "history": {
+   "capability": "capability:package-history",
+   "present": [
+    "apt",
+    "dnf",
+    "nix"
+   ],
+   "partial": [
+    "zypper",
+    "emerge"
+   ],
+   "absent": [
+    "rpm",
+    "apk",
+    "brew"
+   ],
+   "unconfirmed": [
+    "dpkg",
+    "pacman"
+   ],
+   "levels": {
+    "L0": 3,
+    "L1": 2,
+    "L2": 1,
+    "L3": 4
+   },
+   "extension": "native"
+  },
+  "why-owner": {
+   "capability": "capability:explain-package-reason",
+   "present": [
+    "nix"
+   ],
+   "partial": [
+    "apt",
+    "dpkg",
+    "dnf",
+    "rpm",
+    "pacman",
+    "zypper",
+    "emerge",
+    "apk",
+    "brew"
+   ],
+   "absent": [],
+   "unconfirmed": [],
+   "levels": {
+    "L0": 0,
+    "L1": 2,
+    "L2": 2,
+    "L3": 6
+   },
+   "extension": "native"
+  },
+  "files-owned": {
+   "capability": "capability:list-package-files",
+   "present": [
+    "apt",
+    "dpkg",
+    "dnf",
+    "rpm",
+    "pacman",
+    "zypper",
+    "apk",
+    "brew"
+   ],
+   "partial": [
+    "nix"
+   ],
+   "absent": [],
+   "unconfirmed": [
+    "emerge"
+   ],
+   "levels": {
+    "L0": 0,
+    "L1": 3,
+    "L2": 2,
+    "L3": 5
+   },
+   "extension": "native"
+  },
+  "autoremove": {
+   "capability": "capability:autoremove-orphans",
+   "present": [
+    "apt",
+    "dnf",
+    "pacman",
+    "zypper",
+    "emerge",
+    "nix",
+    "brew"
+   ],
+   "partial": [],
+   "absent": [
+    "dpkg",
+    "rpm",
+    "apk"
+   ],
+   "unconfirmed": [],
+   "levels": {
+    "L0": 3,
+    "L1": 1,
+    "L2": 1,
+    "L3": 5
+   },
+   "extension": "native"
+  },
+  "build-from-source": {
+   "capability": "capability:build-package-from-source",
+   "present": [
+    "apt",
+    "pacman",
+    "emerge",
+    "nix",
+    "brew"
+   ],
+   "partial": [
+    "dpkg",
+    "dnf",
+    "zypper"
+   ],
+   "absent": [
+    "rpm",
+    "apk"
+   ],
+   "unconfirmed": [],
+   "levels": {
+    "L0": 2,
+    "L1": 0,
+    "L2": 1,
+    "L3": 7
+   },
+   "extension": "native"
+  },
+  "rollback": {
+   "capability": "capability:rollback-package-transaction",
+   "present": [
+    "apt",
+    "dnf",
+    "nix"
+   ],
+   "partial": [
+    "dpkg",
+    "rpm",
+    "pacman",
+    "zypper",
+    "apk"
+   ],
+   "absent": [
+    "emerge",
+    "brew"
+   ],
+   "unconfirmed": [],
+   "levels": {
+    "L0": 2,
+    "L1": 2,
+    "L2": 2,
+    "L3": 4
+   },
+   "extension": "native"
+  },
+  "export-import": {
+   "capability": "capability:export-import-package-set",
+   "present": [
+    "apt",
+    "dpkg",
+    "pacman",
+    "nix",
+    "brew"
+   ],
+   "partial": [
+    "dnf",
+    "rpm",
+    "zypper",
+    "emerge",
+    "apk"
+   ],
+   "absent": [],
+   "unconfirmed": [],
+   "levels": {
+    "L0": 0,
+    "L1": 1,
+    "L2": 2,
+    "L3": 7
+   },
+   "extension": "native"
+  }
+ },
+ "non_interactive_by_manager": {
+  "apt": {
+   "--yes": 5
+  },
+  "dnf": {
+   "--assumeyes": 6
+  },
+  "pacman": {
+   "--noconfirm": 7
+  },
+  "zypper": {
+   "--non-interactive": 5
+  }
+ },
+ "dry_run_by_manager": {
+  "apt": {
+   "--simulate": 7
+  },
+  "dpkg": {
+   "--no-act": 3
+  },
+  "dnf": {
+   "--assumeno": 5
+  },
+  "rpm": {
+   "--test": 3
+  },
+  "pacman": {
+   "--print": 4
+  },
+  "zypper": {
+   "--dry-run": 6
+  },
+  "emerge": {
+   "--pretend": 9
+  },
+  "nix": {
+   "--dry-run": 7
+  },
+  "brew": {
+   "--dry-run": 8
+  }
+ },
+ "residue": {
+  "unconfirmed": [
+   {
+    "cell": "dpkg:history",
+    "status": "partial",
+    "kind": "file",
+    "form": "read /var/log/dpkg.log",
+    "note": "the log file is written; there is no query verb"
+   },
+   {
+    "cell": "pacman:hold-pin",
+    "status": "partial",
+    "kind": "config",
+    "form": "IgnorePkg = <pkg> in /etc/pacman.conf",
+    "note": "no hold state: IgnorePkg (and IgnoreGroup) in pacman.conf; --ignore for one run"
+   },
+   {
+    "cell": "pacman:history",
+    "status": "partial",
+    "kind": "file",
+    "form": "read /var/log/pacman.log",
+    "note": "log file written by pacman; no query verb"
+   },
+   {
+    "cell": "emerge:list-installed",
+    "status": "present",
+    "kind": "subcommand",
+    "form": "equery list '*'",
+    "note": "equery list is a module (positional), not an option; `qlist -I` (helper) is the same"
+   },
+   {
+    "cell": "emerge:add-repo",
+    "status": "partial",
+    "kind": "subcommand",
+    "form": "eselect repository enable <name>",
+    "note": "eselect repository module (eselect-repository package); or write /etc/portage/repos.conf; overlays are repositories"
+   },
+   {
+    "cell": "emerge:remove-repo",
+    "status": "partial",
+    "kind": "subcommand",
+    "form": "eselect repository remove <name>",
+    "note": "same module; or delete the repos.conf stanza"
+   },
+   {
+    "cell": "emerge:hold-pin",
+    "status": "partial",
+    "kind": "config",
+    "form": "/etc/portage/package.mask (mask a version) ; /etc/portage/package.accept_keywords",
+    "note": "no hold state: package.mask / =cat/pkg-ver atoms in package.accept_keywords; --exclude for one run"
+   },
+   {
+    "cell": "emerge:files-owned",
+    "status": "present",
+    "kind": "subcommand",
+    "form": "equery belongs <path> | equery files <pkg>",
+    "note": "equery belongs = owner of a path, equery files = files of a package"
+   }
+  ],
+  "absent_cells": [
+   {
+    "cell": "dpkg:upgrade-all",
+    "note": "no transaction engine; `dpkg --configure -a` only finishes pending configuration"
+   },
+   {
+    "cell": "dpkg:add-repo",
+    "note": "no repository concept; sources belong to apt"
+   },
+   {
+    "cell": "dpkg:remove-repo",
+    "note": "no repository concept"
+   },
+   {
+    "cell": "dpkg:refresh-index",
+    "note": "no repository index (only --update-avail for a Packages file)"
+   },
+   {
+    "cell": "dpkg:clean-cache",
+    "note": "dpkg keeps no package cache"
+   },
+   {
+    "cell": "dpkg:autoremove",
+    "note": "no dependency model; autoremove belongs to apt"
+   },
+   {
+    "cell": "rpm:upgrade-all",
+    "note": "no transaction model; dnf/zypper do this"
+   },
+   {
+    "cell": "rpm:add-repo",
+    "note": "repository handling belongs to dnf/zypper"
+   },
+   {
+    "cell": "rpm:remove-repo",
+    "note": "repository handling belongs to dnf/zypper"
+   },
+   {
+    "cell": "rpm:refresh-index",
+    "note": "no repository index (rpm reads files)"
+   },
+   {
+    "cell": "rpm:clean-cache",
+    "note": "no package cache"
+   },
+   {
+    "cell": "rpm:hold-pin",
+    "note": "no hold state in rpm: versionlock (dnf) / addlock (zypper)"
+   },
+   {
+    "cell": "rpm:history",
+    "note": "no transaction history"
+   },
+   {
+    "cell": "rpm:autoremove",
+    "note": "no dependency model"
+   },
+   {
+    "cell": "rpm:build-from-source",
+    "note": "rpmbuild ships in rpm-build (not in the 61-manager set); no --build verb on this rpm"
+   },
+   {
+    "cell": "emerge:verify",
+    "note": "no integrity verb in emerge; qcheck (app-portage/portage-utils) is not in the manager set"
+   },
+   {
+    "cell": "emerge:rollback",
+    "note": "no transaction rollback; keep a world snapshot and downgrade with =cat/pkg-ver"
+   },
+   {
+    "cell": "apk:history",
+    "note": "no transaction history command and no log in the captured help"
+   },
+   {
+    "cell": "apk:autoremove",
+    "note": "no autoremove verb in apk 3.0.9 (orphan cleanup is manual via apk info -R / -W)"
+   },
+   {
+    "cell": "apk:build-from-source",
+    "note": "abuild (alpine-sdk) builds APKBUILDs; not in the manager set"
+   },
+   {
+    "cell": "brew:history",
+    "note": "no transaction history; `brew log` is git log of the tap, not the local transaction history"
+   },
+   {
+    "cell": "brew:rollback",
+    "note": "no rollback; pinned versions only via versioned formulae (<formula>@<ver>)"
+   }
+  ],
+  "unresolved_option_candidates": [
+   "--greedy",
+   "--installed",
+   "--out-path",
+   "--preserve-installed",
+   "--prune=all",
+   "clean",
+   "showhold",
+   "unhold"
+  ],
+  "unresolved_dry_run_candidates": [
+   [
+    "apk",
+    "--simulate"
+   ]
+  ],
+  "cells_without_key_options": 114
+ },
+ "field_fill": {
+  "form": {
+   "cells": 177,
+   "of": 200
+  },
+  "tool": {
+   "cells": 200,
+   "of": 200
+  },
+  "token": {
+   "cells": 172,
+   "of": 200
+  },
+  "kind": {
+   "cells": 200,
+   "of": 200
+  },
+  "key_options": {
+   "cells": 64,
+   "of": 200
+  },
+  "non_interactive": {
+   "cells": 23,
+   "of": 200
+  },
+  "dry_run": {
+   "cells": 52,
+   "of": 200
+  },
+  "privilege": {
+   "cells": 200,
+   "of": 200
+  },
+  "preconditions": {
+   "cells": 200,
+   "of": 200
+  },
+  "effects": {
+   "cells": 200,
+   "of": 200
+  },
+  "exit_semantics": {
+   "cells": 200,
+   "of": 200
+  },
+  "config": {
+   "cells": 200,
+   "of": 200
+  },
+  "level": {
+   "cells": 200,
+   "of": 200
+  },
+  "evidence": {
+   "cells": 200,
+   "of": 200
+  }
+ },
+ "completeness": {
+  "cells": 200,
+  "cells_with_status_present_or_partial": 178,
+  "fields": 13,
+  "field_fill": {
+   "form": {
+    "cells": 177,
+    "of": 200
+   },
+   "tool": {
+    "cells": 200,
+    "of": 200
+   },
+   "token": {
+    "cells": 172,
+    "of": 200
+   },
+   "kind": {
+    "cells": 200,
+    "of": 200
+   },
+   "key_options": {
+    "cells": 64,
+    "of": 200
+   },
+   "non_interactive": {
+    "cells": 23,
+    "of": 200
+   },
+   "dry_run": {
+    "cells": 52,
+    "of": 200
+   },
+   "privilege": {
+    "cells": 200,
+    "of": 200
+   },
+   "effects": {
+    "cells": 200,
+    "of": 200
+   },
+   "exit_semantics": {
+    "cells": 200,
+    "of": 200
+   },
+   "config": {
+    "cells": 200,
+    "of": 200
+   },
+   "level": {
+    "cells": 200,
+    "of": 200
+   },
+   "evidence": {
+    "cells": 200,
+    "of": 200
+   }
+  },
+  "exit_semantics_basis": "curated (docs store captures no EXIT STATUS for manager pages)"
+ },
+ "subcommand_nodes": {
+  "programs": {
+   "nodes_total": 3356,
+   "by_depth": {
+    "2": 303,
+    "1": 3053
+   },
+   "union_nodes": 2137,
+   "union_by_depth": {
+    "2": 216,
+    "1": 1921
+   },
+   "per_family": {
+    "alpine-3.24-arm64-2026-12-26": {
+     "2": 11,
+     "1": 300
+    },
+    "arch-arm64-2026-12-26": {
+     "2": 142,
+     "1": 207
+    },
+    "debian-13-arm64-2026-12-26": {
+     "1": 182,
+     "2": 8
+    },
+    "fedora-45-arm64-2026-12-26": {
+     "1": 362,
+     "2": 77
+    },
+    "gentoo-arm64-2026-12-26": {
+     "1": 118
+    },
+    "nixos-26.11-arm64-2026-12-26": {
+     "1": 185,
+     "2": 15
+    },
+    "opensuse-tumbleweed-arm64-2026-12-26": {
+     "1": 245,
+     "2": 23
+    },
+    "ubuntu-26.04-arm64-2026-12-26": {
+     "1": 1000,
+     "2": 19
+    },
+    "programs": {
+     "1": 454,
+     "2": 8
+    }
+   },
+   "git_nodes": 14,
+   "git_by_depth": {
+    "1": 14
+   },
+   "distinct_programs_with_nodes": 204
+  },
+  "development": {
+   "nodes_total": 4587,
+   "by_depth": {
+    "1": 4181,
+    "2": 406
+   },
+   "union_nodes": 2052,
+   "union_by_depth": {
+    "1": 1761,
+    "2": 291
+   },
+   "per_family": {
+    "alpine-3.24-arm64-2026-12-26": {
+     "1": 465,
+     "2": 11
+    },
+    "arch-arm64-2026-12-26": {
+     "1": 410,
+     "2": 168
+    },
+    "debian-13-arm64-2026-12-26": {
+     "1": 391,
+     "2": 8
+    },
+    "fedora-45-arm64-2026-12-26": {
+     "1": 614,
+     "2": 92
+    },
+    "gentoo-arm64-2026-12-26": {
+     "1": 312,
+     "2": 15
+    },
+    "nixos-26.11-arm64-2026-12-26": {
+     "1": 355,
+     "2": 15
+    },
+    "opensuse-tumbleweed-arm64-2026-12-26": {
+     "1": 422,
+     "2": 23
+    },
+    "ubuntu-26.04-arm64-2026-12-26": {
+     "1": 1212,
+     "2": 74
+    }
+   },
+   "git_nodes": 1426,
+   "git_by_depth": {
+    "1": 1370,
+    "2": 56
+   },
+   "distinct_programs_with_nodes": 160
+  },
+  "git_distinct_depth1_names": 185,
+  "git_nodes_with_rc0_help": 169,
+  "git_nodes_with_rc0_help_per_family": 1059,
+  "convention": "node = unique (program, path) in a family's subcommands.jsonl; 'nodes_total' sums families; 'union_nodes' dedupes across families; depth = len(path)",
+  "manager_programs_with_nodes": {
+   "apt-cache": 56,
+   "apt-config": 8,
+   "apt-mark": 64,
+   "dnf5": 272,
+   "microdnf": 272,
+   "eclean": 8,
+   "portageq": 4
+  },
+  "manager_nodes_total": 684
+ },
+ "program_snapshots": {
+  "alpine-3.24-arm64-2026-12-26": 594,
+  "arch-arm64-2026-12-26": 1781,
+  "debian-13-arm64-2026-12-26": 933,
+  "fedora-45-arm64-2026-12-26": 2146,
+  "gentoo-arm64-2026-12-26": 1525,
+  "macos-27.3-arm64-2026-12-23": 1566,
+  "nixos-26.11-arm64-2026-12-26": 1048,
+  "opensuse-tumbleweed-arm64-2026-12-26": 1507,
+  "ubuntu-26.04-arm64-2026-12-26": 1777
+ },
+ "dev_snapshots": {
+  "alpine-3.24-arm64-2026-12-26": 742,
+  "arch-arm64-2026-12-26": 2077,
+  "debian-13-arm64-2026-12-26": 1074,
+  "fedora-45-arm64-2026-12-26": 3157,
+  "gentoo-arm64-2026-12-26": 1565,
+  "macos-27.3-arm64-2026-12-25": 234,
+  "nixos-26.11-arm64-2026-12-26": 1093,
+  "opensuse-tumbleweed-arm64-2026-12-26": 1768,
+  "ubuntu-26.04-arm64-2026-12-26": 1876
+ },
+ "system_catalogue_keys": [
+  "schema",
+  "round",
+  "protocol",
+  "generated",
+  "family_groups",
+  "families",
+  "summary",
+  "classes"
+ ],
+ "system_classes": 51,
+ "system_summary": 11,
+ "ledger": {
+  "capability_ops_file_claims": 1532
+ }
+}
