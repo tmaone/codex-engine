@@ -1,12 +1,16 @@
 {
  "generated_at": "2026-12-26",
  "claim_version": "claim-v1",
- "claims": 1938704,
- "subjects": 191609,
+ "claims": 2001133,
+ "subjects": 222928,
  "by_source": {
   "capabilities": {
    "release": "2026-12-26",
    "claims": 1457
+  },
+  "carapace": {
+   "release": "2026-12-26",
+   "claims": 42268
   },
   "cards": {
    "release": "2026-12-26",
@@ -23,6 +27,10 @@
   "docs-development": {
    "release": "2026-12-26",
    "claims": 479212
+  },
+  "fig": {
+   "release": "2026-12-26",
+   "claims": 20161
   },
   "homebrew": {
    "release": "2026-12-26",
@@ -63,25 +71,25 @@
   "T3": 18987,
   "T4": 10992,
   "T5": 8071,
-  "T7": 221414
+  "T7": 283843
  },
  "by_predicate_group": {
-  "declared": 998810,
+  "declared": 1010050,
   "meta": 327250,
-  "text": 300440,
-  "relation": 197691,
+  "text": 348526,
+  "relation": 200794,
   "packaging": 106638,
   "state": 7875
  },
  "by_predicate": {
-  "has_option": 388533,
+  "has_option": 397808,
   "has_field": 300787,
-  "has_summary": 212736,
+  "has_summary": 214091,
   "see_also": 177642,
   "belongs_to_level": 174961,
   "has_doc": 174961,
+  "has_description": 103661,
   "installed_at": 58157,
-  "has_description": 56930,
   "is_a": 37474,
   "has_example": 34728,
   "has_type": 28265,
@@ -103,7 +111,9 @@
   "requires": 6325,
   "installed": 3874,
   "has_enablement": 3210,
+  "deviates_from": 3103,
   "has_exec": 2163,
+  "has_value_domain": 1965,
   "describes_format": 1031,
   "pkg_caveats": 750,
   "satisfies": 619,
@@ -116,23 +126,23 @@
  },
  "by_subject_class": {
   "doc": 102222,
+  "option": 36125,
   "knob": 27566,
-  "program": 22542,
+  "program": 23897,
   "package": 19823,
-  "option": 6161,
   "config": 5375,
   "system": 4636,
   "service": 3195,
   "capability": 89
  },
  "by_status": {
-  "active": 1899070,
-  "conflict": 634,
-  "proposed": 39000
+  "active": 1957041,
+  "conflict": 3737,
+  "proposed": 40355
  },
  "by_vtype": {
-  "record": 1095364,
-  "text": 369403,
+  "record": 1109707,
+  "text": 417489,
   "enum": 182762,
   "ref": 116309,
   "list": 114662,
@@ -140,8 +150,8 @@
   "absent": 1016
  },
  "by_method": {
-  "extracted": 1310246,
-  "mapped": 302401,
+  "extracted": 1371320,
+  "mapped": 303756,
   "verbatim": 160448,
   "inferred": 138012,
   "observed": 27597
@@ -152,6 +162,8 @@
   "MIT (nixpkgs/nix-darwin/home-manager module option metadata)": 93532,
   "Homebrew API data (BSD-2-Clause); per-formula licence in claim value where present": 64421,
   "CC-BY-SA-4.0 (tldr-pages page text, attribution: tldr-pages contributors)": 59454,
+  "MIT (carapace-sh/carapace-bin completion spec, generated Go completer)": 42268,
+  "MIT (withfig/autocomplete Fig spec, src/*.ts)": 20161,
   "host-observation (T3 /etc tree; factual state, NOASSERTION)": 18874,
   "unit-file (T1 systemd/launchd unit shipped by the distribution; licence per package)": 15762,
   "package-manifest (T4 vendor package DB; per-package licence in the record's `license`)": 10992,
@@ -188,6 +200,17 @@
      "docs/2-research/data/program-surface/CAP-classes.json",
      "docs/2-research/data/program-surface/CAP-matrix.json"
     ]
+   }
+  },
+  "carapace/2026-12-26": {
+   "claims": 42268,
+   "bytes": 42085365,
+   "sha256": "7e314ad897a692592669e3c8e0ad482fa7de97370d82d11f8522b404a99395cc",
+   "written_at": "2026-12-26 16:49:36",
+   "inputs": {
+    "commit": "939caa11374568f3d9ad20ee215699d20cd7bc44",
+    "manifest": "data/sources/carapace/2026-12-26/_manifest.json",
+    "protocol": "28 §7 T7 adapter (2-R66a)"
    }
   },
   "cards/2026-12-26": {
@@ -348,11 +371,22 @@
     ]
    }
   },
+  "fig/2026-12-26": {
+   "claims": 20161,
+   "bytes": 19245525,
+   "sha256": "11072a4468a54321497fc92ce4d3b6ecd76101464f57746448c7ff7b61558ded",
+   "written_at": "2026-12-26 16:49:12",
+   "inputs": {
+    "commit": "aef52acff84c45edde61ae610cc2c964802b9a38",
+    "manifest": "data/sources/fig/2026-12-26/_manifest.json",
+    "protocol": "28 §7 T7 adapter (2-R66a)"
+   }
+  },
   "homebrew/2026-12-26": {
    "claims": 64421,
    "bytes": 51509616,
    "sha256": "7e90c07ce584f73e9455ee0d915bccb73bbbb3a6540778a519ef4418e955b018",
-   "written_at": "2026-12-26 16:13:15",
+   "written_at": "2026-12-26 16:15:51",
    "inputs": {
     "files": [
      "formula.json",
@@ -864,8 +898,8 @@
    }
   }
  },
- "ledger_bytes": 4323174190,
- "db_bytes": 1344057344,
+ "ledger_bytes": 4384505080,
+ "db_bytes": 1370632192,
  "migration": {
   "cards": {
    "claims": 369151,
@@ -993,33 +1027,38 @@
   "total_bytes": 5295759724
  },
  "t7": {
-  "claims": 221414,
+  "claims": 283843,
   "by_source": {
+   "carapace": 42268,
+   "fig": 20161,
    "homebrew": 64421,
    "nix": 93532,
    "tldr": 59454,
    "ubuntu-cnf": 4007
   },
   "by_predicate": {
+   "has_description": 74993,
    "has_example": 34728,
    "has_type": 28265,
-   "has_description": 28262,
    "has_default": 26348,
    "intent_example": 24071,
    "pkg_desc": 16771,
    "has_version": 16771,
    "has_homepage": 16771,
-   "has_summary": 11312,
+   "has_summary": 12667,
+   "has_option": 9275,
    "has_licence": 8802,
    "requires": 4556,
    "owned_by_package": 4007,
+   "deviates_from": 3103,
+   "has_value_domain": 1965,
    "pkg_caveats": 750
   },
   "by_status": {
-   "active": 213169,
-   "conflict": 634,
-   "proposed": 7611
+   "active": 271140,
+   "conflict": 3737,
+   "proposed": 8966
   },
-  "share_of_ledger": 0.11421
+  "share_of_ledger": 0.14184
  }
 }

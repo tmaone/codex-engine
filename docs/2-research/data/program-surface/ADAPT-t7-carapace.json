@@ -1,0 +1,2425 @@
+{
+ "schema": "ADAPT-t7/v1",
+ "task": "2-R66b",
+ "generated_at": "2026-12-26T16:57:28Z",
+ "source_id": "carapace",
+ "tier": "T7",
+ "release": "2026-12-26",
+ "manifest": {
+  "schema": "source-manifest/v1",
+  "source_id": "carapace",
+  "tier": "T7",
+  "release": "2026-12-26",
+  "url": "https://codeload.github.com/carapace-sh/carapace-bin/tar.gz/939caa11374568f3d9ad20ee215699d20cd7bc44",
+  "fetched_at": "2026-12-26T16:33:35Z",
+  "retrieved_at": "2026-12-26",
+  "licence": "MIT (carapace-sh/carapace-bin)",
+  "licence_id": "carapace",
+  "sha256": "853aa29703aa065e19441a0cbeca505df7f439b49f53c8fc5fa406b7bb01ab56",
+  "files": [
+   {
+    "name": "carapace-bin-939caa113745.tar.gz",
+    "url": "https://codeload.github.com/carapace-sh/carapace-bin/tar.gz/939caa11374568f3d9ad20ee215699d20cd7bc44",
+    "path": "data/sources/carapace/2026-12-26/carapace-bin-939caa113745.tar.gz",
+    "sha256": "a1fd6380efcd6c7efd54d6b31f9808f7292866f4056a18157af460c2a39de178",
+    "bytes": 27732534,
+    "origin": "staged",
+    "cache_path": null,
+    "cache_sha256": null,
+    "cache_changed": null,
+    "note": "carapace-sh/carapace-bin master @ 939caa11374568f3d9ad20ee215699d20cd7bc44"
+   },
+   {
+    "name": "completers",
+    "url": "https://codeload.github.com/carapace-sh/carapace-bin/tar.gz/939caa11374568f3d9ad20ee215699d20cd7bc44",
+    "path": "data/sources/carapace/2026-12-26/completers",
+    "sha256": "a1fd6380efcd6c7efd54d6b31f9808f7292866f4056a18157af460c2a39de178",
+    "bytes": 0,
+    "origin": "extracted-selective",
+    "cache_path": null,
+    "cache_sha256": null,
+    "cache_changed": null,
+    "note": "completers/<platform>/<name>_completer/cmd/root.go only (1567 files)"
+   }
+  ],
+  "subject_policy": {},
+  "inputs": {
+   "commit": "939caa11374568f3d9ad20ee215699d20cd7bc44",
+   "upstream": "https://github.com/carapace-sh/carapace-bin",
+   "branch": "master",
+   "root_go_files": 1567,
+   "selection": "^completers/[a-z]+/[^/]+_completer/cmd/root\\.go$"
+  }
+ },
+ "licence": {
+  "licence": "MIT (carapace-sh/carapace-bin)",
+  "claim_licence": "MIT (carapace-sh/carapace-bin completion spec, generated Go completer)",
+  "licence_url": "https://github.com/carapace-sh/carapace-bin/blob/master/LICENSE",
+  "redistribution": "MIT: allowed with copyright + permission notice; flag descriptions are upstream prose, keep source_id + file anchor on every claim",
+  "text_fields": [
+   "has_description",
+   "has_summary"
+  ],
+  "attribution": "carapace-sh/carapace-bin (https://github.com/carapace-sh/carapace-bin)",
+  "claims_all_carry_claim_licence": true
+ },
+ "ledger": {
+  "file": "data/claims/carapace/2026-12-26.jsonl",
+  "sha256": "7e314ad897a692592669e3c8e0ad482fa7de97370d82d11f8522b404a99395cc",
+  "bytes": 42085365,
+  "claims": 42268
+ },
+ "claims": 42268,
+ "added": 0,
+ "duplicates": 42268,
+ "by_predicate": {
+  "has_option": 6139,
+  "has_summary": 845,
+  "has_description": 32149,
+  "deviates_from": 1848,
+  "has_value_domain": 1287
+ },
+ "by_status": {
+  "active": 39575,
+  "proposed": 845,
+  "conflict": 1848
+ },
+ "subjects": {
+  "mapped": 32205,
+  "existing": 5344,
+  "new": 26861,
+  "proposed": 845
+ },
+ "unmapped": {
+  "count": 845,
+  "samples": [
+   "abbr",
+   "acpi",
+   "adb",
+   "age",
+   "agg",
+   "agy",
+   "airport",
+   "alsamixer",
+   "am",
+   "anchor",
+   "ant",
+   "apfsctl",
+   "aplay",
+   "archlinux-java",
+   "arecord",
+   "argparse",
+   "aria2c",
+   "artisan",
+   "asciinema",
+   "asdf",
+   "assoc",
+   "attrib",
+   "atuin",
+   "auditpol",
+   "avdmanager"
+  ]
+ },
+ "conflicts": {
+  "by_predicate": {
+   "deviates_from": 1848
+  },
+  "count": 1848,
+  "agreements": {},
+  "samples": [
+   {
+    "subject": "option:alpine:acpid:short-l",
+    "predicate": "deviates_from",
+    "t7_value": {
+     "claim": "sha256:1cef178903ebeb8999d3a32968952af084bce78937c75733e163f84669b906eb",
+     "subject": "program:alpine:acpid",
+     "predicate": "has_option",
+     "field": "arity",
+     "t1": "one",
+     "t7": "nullary",
+     "form": "-l",
+     "spec": "carapace"
+    },
+    "other_claims": [
+     "sha256:1cef178903ebeb8999d3a32968952af084bce78937c75733e163f84669b906eb"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "option:macos:actool:include-partial-info-plist-localizations",
+    "predicate": "deviates_from",
+    "t7_value": {
+     "claim": "sha256:93d73193a2815073fb12896a050580ba7bd5ef59988f52b8da847640c0b7a9b5",
+     "subject": "program:macos:actool",
+     "predicate": "has_option",
+     "field": "arity",
+     "t1": "one",
+     "t7": "nullary",
+     "form": "--include-partial-info-plist-localizations",
+     "spec": "carapace"
+    },
+    "other_claims": [
+     "sha256:93d73193a2815073fb12896a050580ba7bd5ef59988f52b8da847640c0b7a9b5"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "option:macos:afconvert:short-h",
+    "predicate": "deviates_from",
+    "t7_value": {
+     "claim": "sha256:4f9a3a44533f83b21e63b42ac03ab530573e73b2520e7f54715070367914df32",
+     "subject": "program:macos:afconvert",
+     "predicate": "has_option",
+     "field": "arity",
+     "t1": "one",
+     "t7": "nullary",
+     "form": "-h",
+     "spec": "carapace"
+    },
+    "other_claims": [
+     "sha256:4f9a3a44533f83b21e63b42ac03ab530573e73b2520e7f54715070367914df32"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards"
+    ]
+   },
+   {
+    "subject": "option:macos:afplay:short-h",
+    "predicate": "deviates_from",
+    "t7_value": {
+     "claim": "sha256:1d769e3524790ca612935c4188fb5497f3aa7b7a540983abc00c9e2896779599",
+     "subject": "program:macos:afplay",
+     "predicate": "has_option",
+     "field": "arity",
+     "t1": "one",
+     "t7": "nullary",
+     "form": "-h",
+     "spec": "carapace"
+    },
+    "other_claims": [
+     "sha256:1d769e3524790ca612935c4188fb5497f3aa7b7a540983abc00c9e2896779599"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards"
+    ]
+   },
+   {
+    "subject": "option:debian:apt:host-architecture",
+    "predicate": "deviates_from",
+    "t7_value": {
+     "claim": "sha256:a0d0d8c8548a0aaa44b4ba9126d934411be02d418e6a7958eebff67981c02caf",
+     "subject": "program:debian:apt",
+     "predicate": "has_option",
+     "field": "arity",
+     "t1": "nullary",
+     "t7": "one",
+     "form": "--host-architecture",
+     "spec": "carapace"
+    },
+    "other_claims": [
+     "sha256:a0d0d8c8548a0aaa44b4ba9126d934411be02d418e6a7958eebff67981c02caf"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "option:debian:apt:target-release",
+    "predicate": "deviates_from",
+    "t7_value": {
+     "claim": "sha256:db509811d2e7238e7d23641fcd8328c5c1c4e2a3a9cdf0042712b2315139657a",
+     "subject": "program:debian:apt",
+     "predicate": "has_option",
+     "field": "arity",
+     "t1": "nullary",
+     "t7": "one",
+     "form": "--target-release",
+     "spec": "carapace"
+    },
+    "other_claims": [
+     "sha256:db509811d2e7238e7d23641fcd8328c5c1c4e2a3a9cdf0042712b2315139657a"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "option:ubuntu:apt:config-file",
+    "predicate": "deviates_from",
+    "t7_value": {
+     "claim": "sha256:ed31728df3a28b2210628492f45fd477f38ede3f54eca302ae32a440156bc253",
+     "subject": "program:ubuntu:apt",
+     "predicate": "has_option",
+     "field": "arity",
+     "t1": "nullary",
+     "t7": "one",
+     "form": "-c",
+     "spec": "carapace"
+    },
+    "other_claims": [
+     "sha256:ed31728df3a28b2210628492f45fd477f38ede3f54eca302ae32a440156bc253"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "option:ubuntu:apt:host-architecture",
+    "predicate": "deviates_from",
+    "t7_value": {
+     "claim": "sha256:6163debc7f1bfb6582f67ca560113b80e16b3570b512e58ccaa6a5de24008906",
+     "subject": "program:ubuntu:apt",
+     "predicate": "has_option",
+     "field": "arity",
+     "t1": "nullary",
+     "t7": "one",
+     "form": "--host-architecture",
+     "spec": "carapace"
+    },
+    "other_claims": [
+     "sha256:6163debc7f1bfb6582f67ca560113b80e16b3570b512e58ccaa6a5de24008906"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "option:ubuntu:apt:option",
+    "predicate": "deviates_from",
+    "t7_value": {
+     "claim": "sha256:1f1eca8db1cdea1aa3c97531700cc71028c931d423c5d32dd7c15d2684dcbaf6",
+     "subject": "program:ubuntu:apt",
+     "predicate": "has_option",
+     "field": "arity",
+     "t1": "nullary",
+     "t7": "one",
+     "form": "--option",
+     "spec": "carapace"
+    },
+    "other_claims": [
+     "sha256:1f1eca8db1cdea1aa3c97531700cc71028c931d423c5d32dd7c15d2684dcbaf6"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "option:ubuntu:apt:target-release",
+    "predicate": "deviates_from",
+    "t7_value": {
+     "claim": "sha256:1475d70a93c07f98f5148bd584b37e545f3d7ef8812dc43683a644a54db394ae",
+     "subject": "program:ubuntu:apt",
+     "predicate": "has_option",
+     "field": "arity",
+     "t1": "nullary",
+     "t7": "one",
+     "form": "--target-release",
+     "spec": "carapace"
+    },
+    "other_claims": [
+     "sha256:1475d70a93c07f98f5148bd584b37e545f3d7ef8812dc43683a644a54db394ae"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "option:debian:apt-cache:config-file",
+    "predicate": "deviates_from",
+    "t7_value": {
+     "claim": "sha256:6abf0befbee99794458e0532c5ae9ddfeadab9e7088ddca7b98c9d81bc0d8aa3",
+     "subject": "program:debian:apt-cache",
+     "predicate": "has_option",
+     "field": "arity",
+     "t1": "nullary",
+     "t7": "one",
+     "form": "--config-file",
+     "spec": "carapace"
+    },
+    "other_claims": [
+     "sha256:6abf0befbee99794458e0532c5ae9ddfeadab9e7088ddca7b98c9d81bc0d8aa3"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "option:debian:apt-cache:option",
+    "predicate": "deviates_from",
+    "t7_value": {
+     "claim": "sha256:59bf61eb326c0079430aade9a5d10d4fa9b003e992b038773dfeace7d4b1194b",
+     "subject": "program:debian:apt-cache",
+     "predicate": "has_option",
+     "field": "arity",
+     "t1": "nullary",
+     "t7": "one",
+     "form": "--option",
+     "spec": "carapace"
+    },
+    "other_claims": [
+     "sha256:59bf61eb326c0079430aade9a5d10d4fa9b003e992b038773dfeace7d4b1194b"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "option:debian:apt-cache:pkg-cache",
+    "predicate": "deviates_from",
+    "t7_value": {
+     "claim": "sha256:9a3da81dccd9e7cc7fcb4ae73f6afcdd476af217515847ac2cc8f60e1e30ac33",
+     "subject": "program:debian:apt-cache",
+     "predicate": "has_option",
+     "field": "arity",
+     "t1": "nullary",
+     "t7": "one",
+     "form": "--pkg-cache",
+     "spec": "carapace"
+    },
+    "other_claims": [
+     "sha256:9a3da81dccd9e7cc7fcb4ae73f6afcdd476af217515847ac2cc8f60e1e30ac33"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "option:debian:apt-cache:src-cache",
+    "predicate": "deviates_from",
+    "t7_value": {
+     "claim": "sha256:7ce8aa6774b99eaba1141f238d9ea9fc768767c5bf9f90ec1527bb04b6c6b388",
+     "subject": "program:debian:apt-cache",
+     "predicate": "has_option",
+     "field": "arity",
+     "t1": "nullary",
+     "t7": "one",
+     "form": "--src-cache",
+     "spec": "carapace"
+    },
+    "other_claims": [
+     "sha256:7ce8aa6774b99eaba1141f238d9ea9fc768767c5bf9f90ec1527bb04b6c6b388"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "option:ubuntu:apt-cache:config-file",
+    "predicate": "deviates_from",
+    "t7_value": {
+     "claim": "sha256:21713ccea7caa3fd924abe07be8cd4f665492eeba86c1522c0ef126eadb8c0a0",
+     "subject": "program:ubuntu:apt-cache",
+     "predicate": "has_option",
+     "field": "arity",
+     "t1": "nullary",
+     "t7": "one",
+     "form": "--config-file",
+     "spec": "carapace"
+    },
+    "other_claims": [
+     "sha256:21713ccea7caa3fd924abe07be8cd4f665492eeba86c1522c0ef126eadb8c0a0"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "option:ubuntu:apt-cache:option",
+    "predicate": "deviates_from",
+    "t7_value": {
+     "claim": "sha256:1baeaee9a39e21757375826d7b2bf01cdfd9591bc6c9b69763f470f200c72ca4",
+     "subject": "program:ubuntu:apt-cache",
+     "predicate": "has_option",
+     "field": "arity",
+     "t1": "nullary",
+     "t7": "one",
+     "form": "--option",
+     "spec": "carapace"
+    },
+    "other_claims": [
+     "sha256:1baeaee9a39e21757375826d7b2bf01cdfd9591bc6c9b69763f470f200c72ca4"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "option:ubuntu:apt-cache:pkg-cache",
+    "predicate": "deviates_from",
+    "t7_value": {
+     "claim": "sha256:3c63df332be7fcfbe5b57f8ee057fb756376023cf32a12ae53e282f8234e142f",
+     "subject": "program:ubuntu:apt-cache",
+     "predicate": "has_option",
+     "field": "arity",
+     "t1": "nullary",
+     "t7": "one",
+     "form": "--pkg-cache",
+     "spec": "carapace"
+    },
+    "other_claims": [
+     "sha256:3c63df332be7fcfbe5b57f8ee057fb756376023cf32a12ae53e282f8234e142f"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "option:ubuntu:apt-cache:src-cache",
+    "predicate": "deviates_from",
+    "t7_value": {
+     "claim": "sha256:c446b2db1c036b1bc54da22c9c777e305e264191df2b5b646ac3d0dfe21b099c",
+     "subject": "program:ubuntu:apt-cache",
+     "predicate": "has_option",
+     "field": "arity",
+     "t1": "nullary",
+     "t7": "one",
+     "form": "--src-cache",
+     "spec": "carapace"
+    },
+    "other_claims": [
+     "sha256:c446b2db1c036b1bc54da22c9c777e305e264191df2b5b646ac3d0dfe21b099c"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "option:macos:arch:short-c",
+    "predicate": "deviates_from",
+    "t7_value": {
+     "claim": "sha256:4157096c93cc4f406639270b25a027dfd4933402fa6b27ac2c9e2c3816f5b34d",
+     "subject": "program:macos:arch",
+     "predicate": "has_option",
+     "field": "arity",
+     "t1": "one",
+     "t7": "nullary",
+     "form": "-c",
+     "spec": "carapace"
+    },
+    "other_claims": [
+     "sha256:4157096c93cc4f406639270b25a027dfd4933402fa6b27ac2c9e2c3816f5b34d"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards"
+    ]
+   },
+   {
+    "subject": "option:macos:arch:print-help",
+    "predicate": "deviates_from",
+    "t7_value": {
+     "claim": "sha256:482341bcdbaaa0af2d3b460ce3ba31c52d68a2e4d1375dd9c993acdb1e24ea38",
+     "subject": "program:macos:arch",
+     "predicate": "has_option",
+     "field": "arity",
+     "t1": "one",
+     "t7": "nullary",
+     "form": "-h",
+     "spec": "carapace"
+    },
+    "other_claims": [
+     "sha256:482341bcdbaaa0af2d3b460ce3ba31c52d68a2e4d1375dd9c993acdb1e24ea38"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards"
+    ]
+   },
+   {
+    "subject": "option:macos:assetutil:info",
+    "predicate": "deviates_from",
+    "t7_value": {
+     "claim": "sha256:3b0489f7056574b0ed9375a18f4b73d18f3405cd4a6cb7baaf73664755ed6c32",
+     "subject": "program:macos:assetutil",
+     "predicate": "has_option",
+     "field": "arity",
+     "t1": "one",
+     "t7": "nullary",
+     "form": "-I",
+     "spec": "carapace"
+    },
+    "other_claims": [
+     "sha256:3b0489f7056574b0ed9375a18f4b73d18f3405cd4a6cb7baaf73664755ed6c32"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards"
+    ]
+   },
+   {
+    "subject": "option:macos:assetutil:memory",
+    "predicate": "deviates_from",
+    "t7_value": {
+     "claim": "sha256:94944c13db2df319c89b77ae19955b6d031bf9167ee56602fd756f3ff114866d",
+     "subject": "program:macos:assetutil",
+     "predicate": "has_option",
+     "field": "arity",
+     "t1": "one",
+     "t7": "nullary",
+     "form": "-M",
+     "spec": "carapace"
+    },
+    "other_claims": [
+     "sha256:94944c13db2df319c89b77ae19955b6d031bf9167ee56602fd756f3ff114866d"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards"
+    ]
+   },
+   {
+    "subject": "option:macos:assetutil:compare-thinning",
+    "predicate": "deviates_from",
+    "t7_value": {
+     "claim": "sha256:3ebd45abb628431c23669306303765995cec98aee2ec080935e69ba6938420ac",
+     "subject": "program:macos:assetutil",
+     "predicate": "has_option",
+     "field": "arity",
+     "t1": "one",
+     "t7": "nullary",
+     "form": "-T",
+     "spec": "carapace"
+    },
+    "other_claims": [
+     "sha256:3ebd45abb628431c23669306303765995cec98aee2ec080935e69ba6938420ac"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards"
+    ]
+   },
+   {
+    "subject": "option:macos:assetutil:hostedidioms",
+    "predicate": "deviates_from",
+    "t7_value": {
+     "claim": "sha256:56a09e0ae8613bb5fada9975e66e1db6ccf5e02996e7729cba31e4841fc45ce7",
+     "subject": "program:macos:assetutil",
+     "predicate": "has_option",
+     "field": "arity",
+     "t1": "one",
+     "t7": "nullary",
+     "form": "-h",
+     "spec": "carapace"
+    },
+    "other_claims": [
+     "sha256:56a09e0ae8613bb5fada9975e66e1db6ccf5e02996e7729cba31e4841fc45ce7"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards"
+    ]
+   },
+   {
+    "subject": "option:macos:at:short-c",
+    "predicate": "deviates_from",
+    "t7_value": {
+     "claim": "sha256:de0dfb59fb93a520fb46d7cc57dd8d767f3b61be1432c2c3dcb331dbaaee1652",
+     "subject": "program:macos:at",
+     "predicate": "has_option",
+     "field": "arity",
+     "t1": "one",
+     "t7": "nullary",
+     "form": "-c",
+     "spec": "carapace"
+    },
+    "other_claims": [
+     "sha256:de0dfb59fb93a520fb46d7cc57dd8d767f3b61be1432c2c3dcb331dbaaee1652"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards"
+    ]
+   }
+  ]
+ },
+ "extra": {
+  "completers": 1403,
+  "root_go_files": 1567,
+  "completers_with_errors": 0,
+  "families_platform_skipped": 217,
+  "names_platform_skipped": 25,
+  "specs_total": 1452,
+  "names_mapped": 533,
+  "names_proposed": 845,
+  "program_family_pairs": 2045,
+  "invalid_names": [],
+  "flags_per_program_median": 6,
+  "hits": {
+   "arity.conflict": 1848,
+   "arity.optional_differ": 667,
+   "claim.has_description": 32149,
+   "claim.has_value_domain": 1287,
+   "family:alpine": 167,
+   "family:arch": 224,
+   "family:debian": 213,
+   "family:fedora": 226,
+   "family:gentoo": 215,
+   "family:macos": 335,
+   "family:nixos": 233,
+   "family:opensuse": 213,
+   "family:ubuntu": 219,
+   "flag.matched": 32409,
+   "flag.spec_only": 6139,
+   "flag.t1_only": 51255,
+   "pairs": 2045,
+   "platform_skipped": 25,
+   "spec_no_flags": 47
+  },
+  "mismatch": {
+   "pairs": 2045,
+   "t1_options": 75109,
+   "spec_flags": 38548,
+   "matched": 32409,
+   "spec_only": 6139,
+   "t1_only": 51255,
+   "arity_conflict": 1848,
+   "arity_optional_differ": 667,
+   "desc_same": 8660,
+   "desc_differ": 22747,
+   "ambiguous_forms": 434,
+   "by_family": {
+    "alpine": {
+     "pairs": 167,
+     "t1_options": 2202,
+     "spec_flags": 3060,
+     "matched": 1198,
+     "spec_only": 1862,
+     "t1_only": 1216,
+     "arity_conflict": 80,
+     "arity_optional": 17,
+     "desc_same": 423,
+     "desc_differ": 614,
+     "ambiguous_forms": 33
+    },
+    "arch": {
+     "pairs": 224,
+     "t1_options": 9907,
+     "spec_flags": 4430,
+     "matched": 4247,
+     "spec_only": 183,
+     "t1_only": 6996,
+     "arity_conflict": 172,
+     "arity_optional": 96,
+     "desc_same": 1356,
+     "desc_differ": 2774,
+     "ambiguous_forms": 38
+    },
+    "debian": {
+     "pairs": 213,
+     "t1_options": 8652,
+     "spec_flags": 4277,
+     "matched": 3995,
+     "spec_only": 282,
+     "t1_only": 6340,
+     "arity_conflict": 177,
+     "arity_optional": 86,
+     "desc_same": 1257,
+     "desc_differ": 2649,
+     "ambiguous_forms": 27
+    },
+    "fedora": {
+     "pairs": 226,
+     "t1_options": 9798,
+     "spec_flags": 4534,
+     "matched": 4197,
+     "spec_only": 337,
+     "t1_only": 6819,
+     "arity_conflict": 252,
+     "arity_optional": 94,
+     "desc_same": 1242,
+     "desc_differ": 2871,
+     "ambiguous_forms": 46
+    },
+    "gentoo": {
+     "pairs": 215,
+     "t1_options": 9061,
+     "spec_flags": 4146,
+     "matched": 3929,
+     "spec_only": 217,
+     "t1_only": 6674,
+     "arity_conflict": 171,
+     "arity_optional": 90,
+     "desc_same": 1367,
+     "desc_differ": 2449,
+     "ambiguous_forms": 44
+    },
+    "macos": {
+     "pairs": 335,
+     "t1_options": 5934,
+     "spec_flags": 4595,
+     "matched": 3319,
+     "spec_only": 1276,
+     "t1_only": 2917,
+     "arity_conflict": 361,
+     "arity_optional": 22,
+     "desc_same": 264,
+     "desc_differ": 3002,
+     "ambiguous_forms": 12
+    },
+    "nixos": {
+     "pairs": 233,
+     "t1_options": 12503,
+     "spec_flags": 4958,
+     "matched": 4272,
+     "spec_only": 686,
+     "t1_only": 8249,
+     "arity_conflict": 260,
+     "arity_optional": 90,
+     "desc_same": 1307,
+     "desc_differ": 2827,
+     "ambiguous_forms": 155
+    },
+    "opensuse": {
+     "pairs": 213,
+     "t1_options": 7266,
+     "spec_flags": 4141,
+     "matched": 3107,
+     "spec_only": 1034,
+     "t1_only": 4979,
+     "arity_conflict": 160,
+     "arity_optional": 79,
+     "desc_same": 545,
+     "desc_differ": 2450,
+     "ambiguous_forms": 37
+    },
+    "ubuntu": {
+     "pairs": 219,
+     "t1_options": 9786,
+     "spec_flags": 4407,
+     "matched": 4145,
+     "spec_only": 262,
+     "t1_only": 7065,
+     "arity_conflict": 215,
+     "arity_optional": 93,
+     "desc_same": 899,
+     "desc_differ": 3111,
+     "ambiguous_forms": 42
+    }
+   },
+   "top_spec_only": [
+    {
+     "family": "nixos",
+     "program": "nix",
+     "n": 160,
+     "forms": [
+      "--accept-flake-config",
+      "--access-tokens",
+      "--allow-dirty",
+      "--allow-import-from-derivation",
+      "--allow-new-privileges",
+      "--allow-symlinked-store",
+      "--allow-unsafe-native-code-during-evaluation",
+      "--allowed-impure-host-deps",
+      "--allowed-uris",
+      "--allowed-users",
+      "--auto-optimise-store",
+      "--bash-prompt"
+     ]
+    },
+    {
+     "family": "alpine",
+     "program": "tar",
+     "n": 124,
+     "forms": [
+      "--absolute-names",
+      "--acls",
+      "--add-file",
+      "--after-date",
+      "--anchored",
+      "--backup",
+      "--block-number",
+      "--check-device",
+      "--check-links",
+      "--checkpoint",
+      "--checkpoint-action",
+      "--clamp-mtime"
+     ]
+    },
+    {
+     "family": "alpine",
+     "program": "wget",
+     "n": 123,
+     "forms": [
+      "--accept",
+      "--accept-regex",
+      "--adjust-extension",
+      "--append-output",
+      "--ask-password",
+      "--auth-no-challenge",
+      "--background",
+      "--backup-converted",
+      "--backups",
+      "--base",
+      "--body-data",
+      "--body-file"
+     ]
+    },
+    {
+     "family": "macos",
+     "program": "rsync",
+     "n": 105,
+     "forms": [
+      "--acls",
+      "--address",
+      "--append",
+      "--append-verify",
+      "--atimes",
+      "--backup-dir",
+      "--blocking-io",
+      "--bwlimit",
+      "--checksum-choice",
+      "--checksum-seed",
+      "--chmod",
+      "--chown"
+     ]
+    },
+    {
+     "family": "nixos",
+     "program": "nix-store",
+     "n": 77,
+     "forms": [
+      "--add",
+      "--add-fixed",
+      "--binding",
+      "--check",
+      "--check-contents",
+      "--check-validity",
+      "--cores",
+      "--debug",
+      "--deriver",
+      "--dry-run",
+      "--dump",
+      "--export"
+     ]
+    },
+    {
+     "family": "alpine",
+     "program": "tree",
+     "n": 67,
+     "forms": [
+      "-A",
+      "-C",
+      "-D",
+      "-F",
+      "-H",
+      "-I",
+      "-J",
+      "-L",
+      "-N",
+      "-P",
+      "-Q",
+      "-R"
+     ]
+    },
+    {
+     "family": "macos",
+     "program": "java",
+     "n": 60,
+     "forms": [
+      "-?",
+      "-D",
+      "-X",
+      "--add-modules",
+      "-agentlib",
+      "-agentpath",
+      "--class-path",
+      "-classpath",
+      "-cp",
+      "-d32",
+      "-d64",
+      "-da"
+     ]
+    },
+    {
+     "family": "opensuse",
+     "program": "dir",
+     "n": 59,
+     "forms": [
+      "-1",
+      "-C",
+      "-S",
+      "-U",
+      "-X",
+      "--all",
+      "--almost-all",
+      "--author",
+      "--block-size",
+      "-c",
+      "--classify",
+      "--color"
+     ]
+    },
+    {
+     "family": "opensuse",
+     "program": "vdir",
+     "n": 59,
+     "forms": [
+      "-1",
+      "-C",
+      "-S",
+      "-U",
+      "-X",
+      "--all",
+      "--almost-all",
+      "--author",
+      "--block-size",
+      "-c",
+      "--classify",
+      "--color"
+     ]
+    },
+    {
+     "family": "nixos",
+     "program": "nix-env",
+     "n": 58,
+     "forms": [
+      "--always",
+      "--arg-from-file",
+      "--arg-from-stdin",
+      "--attr",
+      "--attr-path",
+      "--available",
+      "--compare-versions",
+      "--cores",
+      "--debug",
+      "--description",
+      "--drv-path",
+      "--eq"
+     ]
+    },
+    {
+     "family": "fedora",
+     "program": "wget",
+     "n": 45,
+     "forms": [
+      "--ciphers",
+      "--follow-ftp",
+      "--ftp-password",
+      "--ftp-user",
+      "--ftps-clear-data-connection",
+      "--ftps-fallback-to-ftp",
+      "--ftps-implicit",
+      "--ftps-resume-ssl",
+      "--no-cache",
+      "--no-check-certificate",
+      "--no-clobber",
+      "--no-config"
+     ]
+    },
+    {
+     "family": "fedora",
+     "program": "7z",
+     "n": 44,
+     "forms": [
+      "-ai",
+      "-an",
+      "-ao",
+      "-ax",
+      "-bb",
+      "-bd",
+      "-bs",
+      "-bt",
+      "-i",
+      "-m",
+      "-o",
+      "-p"
+     ]
+    },
+    {
+     "family": "alpine",
+     "program": "find",
+     "n": 44,
+     "forms": [
+      "-D",
+      "-O0",
+      "-O1",
+      "-O2",
+      "-O3",
+      "-P",
+      "-amin",
+      "-anewer",
+      "-cmin",
+      "-cnewer",
+      "-context",
+      "-daystart"
+     ]
+    },
+    {
+     "family": "alpine",
+     "program": "ssh",
+     "n": 44,
+     "forms": [
+      "-4",
+      "-6",
+      "-A",
+      "-B",
+      "-C",
+      "-D",
+      "-E",
+      "-F",
+      "-G",
+      "-I",
+      "-J",
+      "-K"
+     ]
+    },
+    {
+     "family": "fedora",
+     "program": "mount",
+     "n": 43,
+     "forms": [
+      "--all",
+      "--beneath",
+      "--bind",
+      "--fake",
+      "--fork",
+      "--fstab",
+      "--help",
+      "--internal-only",
+      "--label",
+      "--make-private",
+      "--make-rprivate",
+      "--make-rshared"
+     ]
+    },
+    {
+     "family": "macos",
+     "program": "tcpdump",
+     "n": 43,
+     "forms": [
+      "--#",
+      "--A",
+      "--B",
+      "--C",
+      "--F",
+      "--G",
+      "--H",
+      "--I",
+      "--K",
+      "--L",
+      "--M",
+      "--N"
+     ]
+    },
+    {
+     "family": "alpine",
+     "program": "man",
+     "n": 42,
+     "forms": [
+      "-S",
+      "--ascii",
+      "--config-file",
+      "--debug",
+      "--default",
+      "--ditroff",
+      "--encoding",
+      "--extension",
+      "--global-apropos",
+      "--gxditview",
+      "--help",
+      "--html"
+     ]
+    },
+    {
+     "family": "alpine",
+     "program": "mount",
+     "n": 42,
+     "forms": [
+      "--all",
+      "--beneath",
+      "--bind",
+      "--fake",
+      "--fork",
+      "--fstab",
+      "--help",
+      "--internal-only",
+      "--label",
+      "--make-private",
+      "--make-rprivate",
+      "--make-rshared"
+     ]
+    },
+    {
+     "family": "alpine",
+     "program": "ssh-keygen",
+     "n": 42,
+     "forms": [
+      "-A",
+      "-B",
+      "-C",
+      "-D",
+      "-E",
+      "-F",
+      "-H",
+      "-I",
+      "-K",
+      "-L",
+      "-M",
+      "-N"
+     ]
+    },
+    {
+     "family": "macos",
+     "program": "systemsetup",
+     "n": 42,
+     "forms": [
+      "--getallowpowerbuttontosleep",
+      "--getcomputername",
+      "--getcomputersleep",
+      "--getdate",
+      "--getdisplaysleep",
+      "--getharddisksleep",
+      "--getlocalsubnetname",
+      "--getnetworktimeserver",
+      "--getremoteappleevents",
+      "--getremotelogin",
+      "--getremotemanagement",
+      "--getrestartfreeze"
+     ]
+    },
+    {
+     "family": "alpine",
+     "program": "diff",
+     "n": 40,
+     "forms": [
+      "--GTYPE-group-format",
+      "--LTYPE-line-format",
+      "--changed-group-format",
+      "--color",
+      "--exclude",
+      "--exclude-from",
+      "--from-file",
+      "--help",
+      "--horizon-lines",
+      "--ifdef",
+      "--ignore-file-name-case",
+      "--ignore-matching-lines"
+     ]
+    },
+    {
+     "family": "macos",
+     "program": "javac",
+     "n": 40,
+     "forms": [
+      "-?",
+      "-A",
+      "-J",
+      "-Werror",
+      "--add-modules",
+      "--boot-class-path",
+      "--class-path",
+      "-cp",
+      "-d",
+      "-deprecation",
+      "--enable-preview",
+      "-encoding"
+     ]
+    },
+    {
+     "family": "nixos",
+     "program": "nix-instantiate",
+     "n": 37,
+     "forms": [
+      "--arg-from-file",
+      "--arg-from-stdin",
+      "--attr",
+      "--cores",
+      "--debug",
+      "--dry-run",
+      "--eval",
+      "--eval-only",
+      "--eval-store",
+      "--expr",
+      "--fallback",
+      "--find-file"
+     ]
+    },
+    {
+     "family": "alpine",
+     "program": "supervise-daemon",
+     "n": 37,
+     "forms": [
+      "--capabilities",
+      "--chdir",
+      "--chroot",
+      "--env",
+      "--group",
+      "--healthcheck-delay",
+      "--healthcheck-timer",
+      "--help",
+      "--ionice",
+      "--nicelevel",
+      "--no-new-privs",
+      "--nocolor"
+     ]
+    },
+    {
+     "family": "macos",
+     "program": "nano",
+     "n": 36,
+     "forms": [
+      "--afterends",
+      "--autoindent",
+      "--backup",
+      "--backupdir",
+      "--boldtext",
+      "--bookstyle",
+      "--colonparsing",
+      "--constantshow",
+      "--guidestripe",
+      "--historylog",
+      "--ignorercfiles",
+      "--linenumbers"
+     ]
+    }
+   ],
+   "top_t1_only": [
+    {
+     "family": "nixos",
+     "program": "git",
+     "n": 476,
+     "forms": [
+      "--ignore-missing",
+      "-n",
+      "--dry-run",
+      "-v",
+      "--verbose",
+      "-f",
+      "--force",
+      "-i",
+      "--interactive",
+      "--patch",
+      "--no-auto-advance",
+      "-U"
+     ]
+    },
+    {
+     "family": "nixos",
+     "program": "gpg",
+     "n": 400,
+     "forms": [
+      "--version",
+      "--help",
+      "-h",
+      "--warranty",
+      "--dump-options",
+      "-s",
+      "--sign",
+      "--clearsign",
+      "-b",
+      "--detach-sign",
+      "-e",
+      "--encrypt"
+     ]
+    },
+    {
+     "family": "opensuse",
+     "program": "gpg",
+     "n": 400,
+     "forms": [
+      "--version",
+      "--help",
+      "-h",
+      "--warranty",
+      "--dump-options",
+      "-s",
+      "--sign",
+      "--clearsign",
+      "-b",
+      "--detach-sign",
+      "-e",
+      "--encrypt"
+     ]
+    },
+    {
+     "family": "gentoo",
+     "program": "gpg",
+     "n": 399,
+     "forms": [
+      "--version",
+      "--help",
+      "-h",
+      "--warranty",
+      "--dump-options",
+      "-s",
+      "--sign",
+      "--clearsign",
+      "-b",
+      "--detach-sign",
+      "-e",
+      "--encrypt"
+     ]
+    },
+    {
+     "family": "arch",
+     "program": "gpg",
+     "n": 384,
+     "forms": [
+      "--version",
+      "--help",
+      "-h",
+      "--warranty",
+      "--dump-options",
+      "-s",
+      "--sign",
+      "--clearsign",
+      "-b",
+      "--detach-sign",
+      "-e",
+      "--encrypt"
+     ]
+    },
+    {
+     "family": "fedora",
+     "program": "gpg",
+     "n": 384,
+     "forms": [
+      "--version",
+      "--help",
+      "-h",
+      "--warranty",
+      "--dump-options",
+      "-s",
+      "--sign",
+      "--clearsign",
+      "-b",
+      "--detach-sign",
+      "-e",
+      "--encrypt"
+     ]
+    },
+    {
+     "family": "ubuntu",
+     "program": "gpg",
+     "n": 384,
+     "forms": [
+      "--version",
+      "--help",
+      "-h",
+      "--warranty",
+      "--dump-options",
+      "-s",
+      "--sign",
+      "--clearsign",
+      "-b",
+      "--detach-sign",
+      "-e",
+      "--encrypt"
+     ]
+    },
+    {
+     "family": "arch",
+     "program": "curl",
+     "n": 330,
+     "forms": [
+      "--http0",
+      "--httpsig-algo",
+      "--httpsig-headers",
+      "--httpsig-key",
+      "--httpsig-keyid",
+      "--proxy-http3",
+      "--proxy1",
+      "--abstract-unix-socket",
+      "--alt-svc",
+      "--anyauth",
+      "-a",
+      "--append"
+     ]
+    },
+    {
+     "family": "gentoo",
+     "program": "curl",
+     "n": 330,
+     "forms": [
+      "--http0",
+      "--httpsig-algo",
+      "--httpsig-headers",
+      "--httpsig-key",
+      "--httpsig-keyid",
+      "--proxy-http3",
+      "--proxy1",
+      "--abstract-unix-socket",
+      "--alt-svc",
+      "--anyauth",
+      "-a",
+      "--append"
+     ]
+    },
+    {
+     "family": "nixos",
+     "program": "curl",
+     "n": 330,
+     "forms": [
+      "--http0",
+      "--httpsig-algo",
+      "--httpsig-headers",
+      "--httpsig-key",
+      "--httpsig-keyid",
+      "--proxy-http3",
+      "--proxy1",
+      "--abstract-unix-socket",
+      "--alt-svc",
+      "--anyauth",
+      "-a",
+      "--append"
+     ]
+    },
+    {
+     "family": "opensuse",
+     "program": "curl",
+     "n": 330,
+     "forms": [
+      "--http0",
+      "--httpsig-algo",
+      "--httpsig-headers",
+      "--httpsig-key",
+      "--httpsig-keyid",
+      "--proxy-http3",
+      "--proxy1",
+      "--abstract-unix-socket",
+      "--alt-svc",
+      "--anyauth",
+      "-a",
+      "--append"
+     ]
+    },
+    {
+     "family": "fedora",
+     "program": "curl",
+     "n": 326,
+     "forms": [
+      "--http0",
+      "--proxy-http3",
+      "--proxy1",
+      "--abstract-unix-socket",
+      "--alt-svc",
+      "--anyauth",
+      "-a",
+      "--append",
+      "--aws-sigv4",
+      "--basic",
+      "--ca-native",
+      "--cacert"
+     ]
+    },
+    {
+     "family": "ubuntu",
+     "program": "curl",
+     "n": 325,
+     "forms": [
+      "--http0",
+      "--proxy1",
+      "--abstract-unix-socket",
+      "--alt-svc",
+      "--anyauth",
+      "-a",
+      "--append",
+      "--aws-sigv4",
+      "--basic",
+      "--ca-native",
+      "--cacert",
+      "--capath"
+     ]
+    },
+    {
+     "family": "debian",
+     "program": "curl",
+     "n": 321,
+     "forms": [
+      "--http0",
+      "--proxy1",
+      "--abstract-unix-socket",
+      "--alt-svc",
+      "--anyauth",
+      "-a",
+      "--append",
+      "--aws-sigv4",
+      "--basic",
+      "--ca-native",
+      "--cacert",
+      "--capath"
+     ]
+    },
+    {
+     "family": "nixos",
+     "program": "rsync",
+     "n": 248,
+     "forms": [
+      "--inc-recursive",
+      "--i-r",
+      "--no-inc-recursive",
+      "--no-i-r",
+      "--copy-unsafe-links",
+      "--safe-links",
+      "--insecure-links",
+      "--confine-root",
+      "--drop-D",
+      "--no-whole-file",
+      "--no-W",
+      "-8"
+     ]
+    },
+    {
+     "family": "arch",
+     "program": "tar",
+     "n": 215,
+     "forms": [
+      "-A",
+      "--catenate",
+      "--concatenate",
+      "-c",
+      "--create",
+      "-d",
+      "--diff",
+      "--compare",
+      "--delete",
+      "-r",
+      "--append",
+      "-t"
+     ]
+    },
+    {
+     "family": "debian",
+     "program": "tar",
+     "n": 215,
+     "forms": [
+      "-A",
+      "--catenate",
+      "--concatenate",
+      "-c",
+      "--create",
+      "-d",
+      "--diff",
+      "--compare",
+      "--delete",
+      "-r",
+      "--append",
+      "-t"
+     ]
+    },
+    {
+     "family": "fedora",
+     "program": "tar",
+     "n": 215,
+     "forms": [
+      "-A",
+      "--catenate",
+      "--concatenate",
+      "-c",
+      "--create",
+      "-d",
+      "--diff",
+      "--compare",
+      "--delete",
+      "-r",
+      "--append",
+      "-t"
+     ]
+    },
+    {
+     "family": "gentoo",
+     "program": "tar",
+     "n": 215,
+     "forms": [
+      "-A",
+      "--catenate",
+      "--concatenate",
+      "-c",
+      "--create",
+      "-d",
+      "--diff",
+      "--compare",
+      "--delete",
+      "-r",
+      "--append",
+      "-t"
+     ]
+    },
+    {
+     "family": "nixos",
+     "program": "tar",
+     "n": 215,
+     "forms": [
+      "-A",
+      "--catenate",
+      "--concatenate",
+      "-c",
+      "--create",
+      "-d",
+      "--diff",
+      "--compare",
+      "--delete",
+      "-r",
+      "--append",
+      "-t"
+     ]
+    },
+    {
+     "family": "opensuse",
+     "program": "tar",
+     "n": 215,
+     "forms": [
+      "-A",
+      "--catenate",
+      "--concatenate",
+      "-c",
+      "--create",
+      "-d",
+      "--diff",
+      "--compare",
+      "--delete",
+      "-r",
+      "--append",
+      "-t"
+     ]
+    },
+    {
+     "family": "ubuntu",
+     "program": "tar",
+     "n": 215,
+     "forms": [
+      "-A",
+      "--catenate",
+      "--concatenate",
+      "-c",
+      "--create",
+      "-d",
+      "--diff",
+      "--compare",
+      "--delete",
+      "-r",
+      "--append",
+      "-t"
+     ]
+    },
+    {
+     "family": "arch",
+     "program": "rsync",
+     "n": 213,
+     "forms": [
+      "--inc-recursive",
+      "--i-r",
+      "--no-inc-recursive",
+      "--no-i-r",
+      "--copy-unsafe-links",
+      "--safe-links",
+      "--insecure-links",
+      "--confine-root",
+      "--drop-D",
+      "--no-whole-file",
+      "--no-W",
+      "--delay-symlinks"
+     ]
+    },
+    {
+     "family": "gentoo",
+     "program": "rsync",
+     "n": 213,
+     "forms": [
+      "--inc-recursive",
+      "--i-r",
+      "--no-inc-recursive",
+      "--no-i-r",
+      "--copy-unsafe-links",
+      "--safe-links",
+      "--insecure-links",
+      "--confine-root",
+      "--drop-D",
+      "--no-whole-file",
+      "--no-W",
+      "--delay-symlinks"
+     ]
+    },
+    {
+     "family": "opensuse",
+     "program": "rsync",
+     "n": 213,
+     "forms": [
+      "--inc-recursive",
+      "--i-r",
+      "--no-inc-recursive",
+      "--no-i-r",
+      "--copy-unsafe-links",
+      "--safe-links",
+      "--insecure-links",
+      "--confine-root",
+      "--drop-D",
+      "--no-whole-file",
+      "--no-W",
+      "--delay-symlinks"
+     ]
+    }
+   ],
+   "top_arity_conflict": [
+    {
+     "family": "alpine",
+     "program": "acpid",
+     "items": [
+      {
+       "form": "-l",
+       "label": "short-l",
+       "t1": "one",
+       "spec": "nullary"
+      }
+     ]
+    },
+    {
+     "family": "macos",
+     "program": "actool",
+     "items": [
+      {
+       "form": "--include-partial-info-plist-localizations",
+       "label": "include-partial-info-plist-localizations",
+       "t1": "one",
+       "spec": "nullary"
+      }
+     ]
+    },
+    {
+     "family": "macos",
+     "program": "afconvert",
+     "items": [
+      {
+       "form": "-h",
+       "label": "short-h",
+       "t1": "one",
+       "spec": "nullary"
+      }
+     ]
+    },
+    {
+     "family": "macos",
+     "program": "afplay",
+     "items": [
+      {
+       "form": "-h",
+       "label": "short-h",
+       "t1": "one",
+       "spec": "nullary"
+      }
+     ]
+    },
+    {
+     "family": "debian",
+     "program": "apt",
+     "items": [
+      {
+       "form": "--host-architecture",
+       "label": "host-architecture",
+       "t1": "nullary",
+       "spec": "one"
+      },
+      {
+       "form": "--target-release",
+       "label": "target-release",
+       "t1": "nullary",
+       "spec": "one"
+      }
+     ]
+    },
+    {
+     "family": "ubuntu",
+     "program": "apt",
+     "items": [
+      {
+       "form": "-c",
+       "label": "config-file",
+       "t1": "nullary",
+       "spec": "one"
+      },
+      {
+       "form": "--host-architecture",
+       "label": "host-architecture",
+       "t1": "nullary",
+       "spec": "one"
+      },
+      {
+       "form": "--option",
+       "label": "option",
+       "t1": "nullary",
+       "spec": "one"
+      },
+      {
+       "form": "--target-release",
+       "label": "target-release",
+       "t1": "nullary",
+       "spec": "one"
+      }
+     ]
+    },
+    {
+     "family": "debian",
+     "program": "apt-cache",
+     "items": [
+      {
+       "form": "--config-file",
+       "label": "config-file",
+       "t1": "nullary",
+       "spec": "one"
+      },
+      {
+       "form": "--option",
+       "label": "option",
+       "t1": "nullary",
+       "spec": "one"
+      },
+      {
+       "form": "--pkg-cache",
+       "label": "pkg-cache",
+       "t1": "nullary",
+       "spec": "one"
+      },
+      {
+       "form": "--src-cache",
+       "label": "src-cache",
+       "t1": "nullary",
+       "spec": "one"
+      }
+     ]
+    },
+    {
+     "family": "ubuntu",
+     "program": "apt-cache",
+     "items": [
+      {
+       "form": "--config-file",
+       "label": "config-file",
+       "t1": "nullary",
+       "spec": "one"
+      },
+      {
+       "form": "--option",
+       "label": "option",
+       "t1": "nullary",
+       "spec": "one"
+      },
+      {
+       "form": "--pkg-cache",
+       "label": "pkg-cache",
+       "t1": "nullary",
+       "spec": "one"
+      },
+      {
+       "form": "--src-cache",
+       "label": "src-cache",
+       "t1": "nullary",
+       "spec": "one"
+      }
+     ]
+    },
+    {
+     "family": "macos",
+     "program": "arch",
+     "items": [
+      {
+       "form": "-c",
+       "label": "short-c",
+       "t1": "one",
+       "spec": "nullary"
+      },
+      {
+       "form": "-h",
+       "label": "print-help",
+       "t1": "one",
+       "spec": "nullary"
+      }
+     ]
+    },
+    {
+     "family": "macos",
+     "program": "assetutil",
+     "items": [
+      {
+       "form": "-I",
+       "label": "info",
+       "t1": "one",
+       "spec": "nullary"
+      },
+      {
+       "form": "-M",
+       "label": "memory",
+       "t1": "one",
+       "spec": "nullary"
+      },
+      {
+       "form": "-T",
+       "label": "compare-thinning",
+       "t1": "one",
+       "spec": "nullary"
+      },
+      {
+       "form": "-h",
+       "label": "hostedidioms",
+       "t1": "one",
+       "spec": "nullary"
+      }
+     ]
+    },
+    {
+     "family": "macos",
+     "program": "at",
+     "items": [
+      {
+       "form": "-c",
+       "label": "short-c",
+       "t1": "one",
+       "spec": "nullary"
+      },
+      {
+       "form": "-t",
+       "label": "short-t",
+       "t1": "nullary",
+       "spec": "one"
+      }
+     ]
+    },
+    {
+     "family": "macos",
+     "program": "atos",
+     "items": [
+      {
+       "form": "-d",
+       "label": "short-d",
+       "t1": "one",
+       "spec": "nullary"
+      },
+      {
+       "form": "-p",
+       "label": "short-p",
+       "t1": "one",
+       "spec": "nullary"
+      },
+      {
+       "form": "-s",
+       "label": "short-s",
+       "t1": "one",
+       "spec": "nullary"
+      }
+     ]
+    },
+    {
+     "family": "macos",
+     "program": "automator",
+     "items": [
+      {
+       "form": "-v",
+       "label": "short-v",
+       "t1": "one",
+       "spec": "nullary"
+      }
+     ]
+    },
+    {
+     "family": "macos",
+     "program": "automount",
+     "items": [
+      {
+       "form": "-c",
+       "label": "short-c",
+       "t1": "one",
+       "spec": "nullary"
+      },
+      {
+       "form": "-u",
+       "label": "short-u",
+       "t1": "one",
+       "spec": "nullary"
+      },
+      {
+       "form": "-v",
+       "label": "short-v",
+       "t1": "one",
+       "spec": "nullary"
+      }
+     ]
+    },
+    {
+     "family": "macos",
+     "program": "auval",
+     "items": [
+      {
+       "form": "-a",
+       "label": "short-a",
+       "t1": "one",
+       "spec": "nullary"
+      },
+      {
+       "form": "-h",
+       "label": "short-h",
+       "t1": "one",
+       "spec": "nullary"
+      }
+     ]
+    },
+    {
+     "family": "macos",
+     "program": "avconvert",
+     "items": [
+      {
+       "form": "--help",
+       "label": "print-help",
+       "t1": "one",
+       "spec": "nullary"
+      },
+      {
+       "form": "--progress",
+       "label": "progress",
+       "t1": "one",
+       "spec": "nullary"
+      }
+     ]
+    },
+    {
+     "family": "macos",
+     "program": "avmediainfo",
+     "items": [
+      {
+       "form": "--metadata",
+       "label": "metadata",
+       "t1": "one",
+       "spec": "nullary"
+      }
+     ]
+    },
+    {
+     "family": "macos",
+     "program": "banner",
+     "items": [
+      {
+       "form": "-d",
+       "label": "short-d",
+       "t1": "one",
+       "spec": "nullary"
+      },
+      {
+       "form": "-t",
+       "label": "short-t",
+       "t1": "one",
+       "spec": "nullary"
+      }
+     ]
+    },
+    {
+     "family": "nixos",
+     "program": "base64",
+     "items": [
+      {
+       "form": "--ignore-garbage",
+       "label": "ignore-garbage",
+       "t1": "one",
+       "spec": "nullary"
+      }
+     ]
+    },
+    {
+     "family": "macos",
+     "program": "basename",
+     "items": [
+      {
+       "form": "-a",
+       "label": "a",
+       "t1": "one",
+       "spec": "nullary"
+      }
+     ]
+    },
+    {
+     "family": "alpine",
+     "program": "bash",
+     "items": [
+      {
+       "form": "-c",
+       "label": "ilrsd",
+       "t1": "one",
+       "spec": "nullary"
+      },
+      {
+       "form": "--init-file",
+       "label": "init-file",
+       "t1": "nullary",
+       "spec": "one"
+      },
+      {
+       "form": "--rcfile",
+       "label": "rcfile",
+       "t1": "nullary",
+       "spec": "one"
+      }
+     ]
+    },
+    {
+     "family": "arch",
+     "program": "bash",
+     "items": [
+      {
+       "form": "-c",
+       "label": "ilrsd",
+       "t1": "one",
+       "spec": "nullary"
+      },
+      {
+       "form": "-i",
+       "label": "short-i",
+       "t1": "one",
+       "spec": "nullary"
+      },
+      {
+       "form": "--init-file",
+       "label": "init-file",
+       "t1": "nullary",
+       "spec": "one"
+      },
+      {
+       "form": "-r",
+       "label": "short-r",
+       "t1": "one",
+       "spec": "nullary"
+      },
+      {
+       "form": "-s",
+       "label": "short-s",
+       "t1": "one",
+       "spec": "nullary"
+      }
+     ]
+    },
+    {
+     "family": "debian",
+     "program": "bash",
+     "items": [
+      {
+       "form": "-c",
+       "label": "ilrsd",
+       "t1": "one",
+       "spec": "nullary"
+      },
+      {
+       "form": "-i",
+       "label": "short-i",
+       "t1": "one",
+       "spec": "nullary"
+      },
+      {
+       "form": "-r",
+       "label": "short-r",
+       "t1": "one",
+       "spec": "nullary"
+      },
+      {
+       "form": "-s",
+       "label": "short-s",
+       "t1": "one",
+       "spec": "nullary"
+      }
+     ]
+    },
+    {
+     "family": "fedora",
+     "program": "bash",
+     "items": [
+      {
+       "form": "-c",
+       "label": "ilrsd",
+       "t1": "one",
+       "spec": "nullary"
+      },
+      {
+       "form": "-i",
+       "label": "short-i",
+       "t1": "one",
+       "spec": "nullary"
+      },
+      {
+       "form": "--init-file",
+       "label": "init-file",
+       "t1": "nullary",
+       "spec": "one"
+      },
+      {
+       "form": "-r",
+       "label": "short-r",
+       "t1": "one",
+       "spec": "nullary"
+      },
+      {
+       "form": "-s",
+       "label": "short-s",
+       "t1": "one",
+       "spec": "nullary"
+      }
+     ]
+    },
+    {
+     "family": "gentoo",
+     "program": "bash",
+     "items": [
+      {
+       "form": "-c",
+       "label": "ilrsd",
+       "t1": "one",
+       "spec": "nullary"
+      },
+      {
+       "form": "-i",
+       "label": "short-i",
+       "t1": "one",
+       "spec": "nullary"
+      },
+      {
+       "form": "--init-file",
+       "label": "init-file",
+       "t1": "nullary",
+       "spec": "one"
+      },
+      {
+       "form": "-r",
+       "label": "short-r",
+       "t1": "one",
+       "spec": "nullary"
+      },
+      {
+       "form": "-s",
+       "label": "short-s",
+       "t1": "one",
+       "spec": "nullary"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "hits": {},
+ "validation": {
+  "source_id": "carapace",
+  "release": "2026-12-26",
+  "claims_validated": 42268,
+  "schema_errors": 0,
+  "errors": [],
+  "claim_id_recomputed_ok": 42268,
+  "anchors": {
+   "unique_files": 1380,
+   "missing": 0,
+   "sha_checked": 1380,
+   "sha_ok": 1380,
+   "sha_bad": 0,
+   "line_checked": 1380,
+   "line_bad": 0,
+   "pointer_checked": 0,
+   "pointer_ok": 0,
+   "pointer_bad": 0,
+   "pointer_unchecked": 42268,
+   "missing_files": [],
+   "sha_bad_files": [],
+   "bad_pointers": []
+  },
+  "licence": {
+   "MIT (carapace-sh/carapace-bin completion spec, generated Go completer)": 42268
+  },
+  "licence_missing": 0,
+  "subjects": {
+   "claims_on_preexisting": 11157,
+   "claims_on_new_allowed": 30266,
+   "proposed_claims": 845,
+   "invented": 0,
+   "invented_samples": [],
+   "existing_subjects": 5344
+  },
+  "by_predicate": {
+   "has_option": 6139,
+   "has_summary": 845,
+   "has_description": 32149,
+   "deviates_from": 1848,
+   "has_value_domain": 1287
+  },
+  "by_status": {
+   "active": 39575,
+   "proposed": 845,
+   "conflict": 1848
+  },
+  "by_vtype": {
+   "record": 9274,
+   "text": 32994
+  },
+  "ok": true,
+  "seconds": 0.7
+ },
+ "idempotence": {
+  "re_run_added": 0,
+  "re_run_duplicates": 42268,
+  "re_run_claims": 42268,
+  "ok": true
+ },
+ "seconds": 17.1
+}

@@ -1,6 +1,6 @@
 {
  "schema": "source-licences/v1",
- "generated_at": "2026-12-26T16:13:22Z",
+ "generated_at": "2026-12-26T16:57:28Z",
  "sources": {
   "tldr": {
    "source_id": "tldr",
@@ -142,6 +142,74 @@
     }
    ],
    "text_claims_by_predicate": {}
+  },
+  "carapace": {
+   "source_id": "carapace",
+   "tier": "T7",
+   "licence": "MIT (carapace-sh/carapace-bin)",
+   "claim_licence": "MIT (carapace-sh/carapace-bin completion spec, generated Go completer)",
+   "licence_url": "https://github.com/carapace-sh/carapace-bin/blob/master/LICENSE",
+   "redistribution": "MIT: allowed with copyright + permission notice; flag descriptions are upstream prose, keep source_id + file anchor on every claim",
+   "text_fields": [
+    "has_description",
+    "has_summary"
+   ],
+   "attribution": "carapace-sh/carapace-bin (https://github.com/carapace-sh/carapace-bin)",
+   "release": "2026-12-26",
+   "claims": 42268,
+   "file": "data/claims/carapace/2026-12-26.jsonl",
+   "ledger_sha256": "7e314ad897a692592669e3c8e0ad482fa7de97370d82d11f8522b404a99395cc",
+   "snapshot_sha256": "853aa29703aa065e19441a0cbeca505df7f439b49f53c8fc5fa406b7bb01ab56",
+   "sources_files": [
+    {
+     "name": "carapace-bin-939caa113745.tar.gz",
+     "sha256": "a1fd6380efcd6c7efd54d6b31f9808f7292866f4056a18157af460c2a39de178",
+     "url": "https://codeload.github.com/carapace-sh/carapace-bin/tar.gz/939caa11374568f3d9ad20ee215699d20cd7bc44"
+    },
+    {
+     "name": "completers",
+     "sha256": "a1fd6380efcd6c7efd54d6b31f9808f7292866f4056a18157af460c2a39de178",
+     "url": "https://codeload.github.com/carapace-sh/carapace-bin/tar.gz/939caa11374568f3d9ad20ee215699d20cd7bc44"
+    }
+   ],
+   "text_claims_by_predicate": {
+    "has_summary": 845,
+    "has_description": 32149
+   }
+  },
+  "fig": {
+   "source_id": "fig",
+   "tier": "T7",
+   "licence": "MIT (withfig/autocomplete, archived 2025-05-05)",
+   "claim_licence": "MIT (withfig/autocomplete Fig spec, src/*.ts)",
+   "licence_url": "https://github.com/withfig/autocomplete/blob/master/LICENSE",
+   "redistribution": "MIT: allowed with copyright + permission notice; flag descriptions are spec-author prose, keep source_id + file anchor on every claim",
+   "text_fields": [
+    "has_description",
+    "has_summary"
+   ],
+   "attribution": "withfig/autocomplete (https://github.com/withfig/autocomplete)",
+   "release": "2026-12-26",
+   "claims": 20161,
+   "file": "data/claims/fig/2026-12-26.jsonl",
+   "ledger_sha256": "11072a4468a54321497fc92ce4d3b6ecd76101464f57746448c7ff7b61558ded",
+   "snapshot_sha256": "86db78cba22274b2cd02cd95992223530fe6c8adf08838216f4484b97d5e5f9a",
+   "sources_files": [
+    {
+     "name": "autocomplete-aef52acff84c.tar.gz",
+     "sha256": "44f11c63d150b2f77db35479871b026e0c9882e1049a29d201d0a8ab46c2aaab",
+     "url": "https://codeload.github.com/withfig/autocomplete/tar.gz/aef52acff84c45edde61ae610cc2c964802b9a38"
+    },
+    {
+     "name": "src",
+     "sha256": "44f11c63d150b2f77db35479871b026e0c9882e1049a29d201d0a8ab46c2aaab",
+     "url": "https://codeload.github.com/withfig/autocomplete/tar.gz/aef52acff84c45edde61ae610cc2c964802b9a38"
+    }
+   ],
+   "text_claims_by_predicate": {
+    "has_summary": 510,
+    "has_description": 14582
+   }
   }
  }
 }

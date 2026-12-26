@@ -28,8 +28,9 @@ if HERE not in sys.path:
 import common as C  # noqa: E402
 from common import L, OUT, RELEASE, TIER, validate_source  # noqa: E402
 
-MODULES = {"tldr": "tldr_pages", "homebrew": "homebrew", "nix": "nix_options", "ubuntu-cnf": "ubuntu_cnf"}
-ORDER = ["tldr", "homebrew", "nix", "ubuntu-cnf"]
+MODULES = {"tldr": "tldr_pages", "homebrew": "homebrew", "nix": "nix_options", "ubuntu-cnf": "ubuntu_cnf",
+           "carapace": "carapace", "fig": "fig"}
+ORDER = ["tldr", "homebrew", "nix", "ubuntu-cnf", "carapace", "fig"]
 
 
 def run_one(sid: str, idempotence: bool = True, validate: bool = True) -> dict:
@@ -52,7 +53,8 @@ def run_one(sid: str, idempotence: bool = True, validate: bool = True) -> dict:
         print("  idempotence: added %d dup %d ok=%s" % (r2["added"], r2["duplicates"], idem["ok"]), flush=True)
     led_path = os.path.join(L.LEDGER_ROOT, sid, RELEASE + ".jsonl")
     summary = {
-        "schema": "ADAPT-t7/v1", "task": "2-R66a", "generated_at": C.now_iso(),
+        "schema": "ADAPT-t7/v1", "task": "2-R66b" if sid in ("carapace", "fig") else "2-R66a",
+        "generated_at": C.now_iso(),
         "source_id": sid, "tier": TIER, "release": RELEASE,
         "manifest": res["manifest"],
         "licence": {k: C.LICENCES[sid].get(k) for k in ("licence", "claim_licence", "licence_url",
@@ -99,7 +101,7 @@ def write_summary() -> dict:
     by_src = {s: n for s, n in conn.execute(
         "SELECT source_id, COUNT(*) FROM claims WHERE tier='T7' GROUP BY 1").fetchall()}
     total = conn.execute("SELECT COUNT(*) FROM claims").fetchone()[0]
-    out = {"schema": "ADAPT-t7-summary/v1", "task": "2-R66a", "generated_at": C.now_iso(),
+    out = {"schema": "ADAPT-t7-summary/v1", "task": "2-R66b", "generated_at": C.now_iso(),
            "release": RELEASE, "tier": TIER, "sources": per,
            "ledger_t7": {"claims": t7, "by_source": by_src, "by_predicate": by_pred, "by_status": by_status,
                          "share_of_ledger": round(t7 / total, 5) if total else None},
@@ -150,6 +152,11 @@ def main() -> int:
             ap.error("unknown source %r" % sid)
         run_one(sid, idempotence=not a.no_idempotence, validate=not a.no_validate)
     s = write_summary()
+    if any(x in ("carapace", "fig") for x in todo):
+        import completion_specs as CS  # noqa: E402
+        mm = CS.write_mismatch_report()
+        if mm:
+            print("mismatch report: %s" % json.dumps(mm.get("totals", {})), flush=True)
     if a.ledger_docs:
         update_ledger_docs()
     print(json.dumps({"ledger_t7": s["ledger_t7"], "checks": s["checks"]}, indent=1))

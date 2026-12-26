@@ -90,6 +90,26 @@ LICENCES = {
         "text_fields": ["has_description", "has_default", "has_example", "has_type"],
         "attribution": "NixOS/nixpkgs, nix-community/home-manager, LnL7/nix-darwin; dump anotherhadi/nix-json",
     },
+    "carapace": {
+        "source_id": "carapace", "tier": "T7",
+        "licence": "MIT (carapace-sh/carapace-bin)",
+        "claim_licence": "MIT (carapace-sh/carapace-bin completion spec, generated Go completer)",
+        "licence_url": "https://github.com/carapace-sh/carapace-bin/blob/master/LICENSE",
+        "redistribution": "MIT: allowed with copyright + permission notice; flag descriptions are "
+                          "upstream prose, keep source_id + file anchor on every claim",
+        "text_fields": ["has_description", "has_summary"],
+        "attribution": "carapace-sh/carapace-bin (https://github.com/carapace-sh/carapace-bin)",
+    },
+    "fig": {
+        "source_id": "fig", "tier": "T7",
+        "licence": "MIT (withfig/autocomplete, archived 2025-05-05)",
+        "claim_licence": "MIT (withfig/autocomplete Fig spec, src/*.ts)",
+        "licence_url": "https://github.com/withfig/autocomplete/blob/master/LICENSE",
+        "redistribution": "MIT: allowed with copyright + permission notice; flag descriptions are "
+                          "spec-author prose, keep source_id + file anchor on every claim",
+        "text_fields": ["has_description", "has_summary"],
+        "attribution": "withfig/autocomplete (https://github.com/withfig/autocomplete)",
+    },
     "ubuntu-cnf": {
         "source_id": "ubuntu-cnf", "tier": "T7",
         "licence": "GPL-3.0 (command-not-found tool + data generation, Ubuntu archive); the "
@@ -382,12 +402,16 @@ class Adapter:
         return out
 
     def pre_exists(self, subject: str) -> bool:
+        """A subject grounded by another *tier* before this source (a T7 adapter's own tier does not
+        count: one adapter's claims must not make another T7 adapter's subject 'pre-existing', so the
+        existing/new split is order-independent — 2-R66b)."""
         if subject in self._pre:
             return self._pre[subject]
         r = self.conn.execute(
             "SELECT 1 FROM subjects s WHERE s.subject=? AND EXISTS (SELECT 1 FROM claims c "
-            "WHERE c.subject=s.subject AND NOT (c.source_id=? AND c.release=?) AND c.status!='proposed')",
-            (subject, self.sid, self.release)).fetchone()
+            "WHERE c.subject=s.subject AND c.tier<>? AND NOT (c.source_id=? AND c.release=?) "
+            "AND c.status!='proposed')",
+            (subject, TIER, self.sid, self.release)).fetchone()
         self._pre[subject] = bool(r)
         return self._pre[subject]
 

@@ -1,0 +1,2265 @@
+{
+ "schema": "ADAPT-t7/v1",
+ "task": "2-R66b",
+ "generated_at": "2026-12-26T16:57:10Z",
+ "source_id": "fig",
+ "tier": "T7",
+ "release": "2026-12-26",
+ "manifest": {
+  "schema": "source-manifest/v1",
+  "source_id": "fig",
+  "tier": "T7",
+  "release": "2026-12-26",
+  "url": "https://codeload.github.com/withfig/autocomplete/tar.gz/aef52acff84c45edde61ae610cc2c964802b9a38",
+  "fetched_at": "2026-12-26T16:35:03Z",
+  "retrieved_at": "2026-12-26",
+  "licence": "MIT (withfig/autocomplete, archived 2025-05-05)",
+  "licence_id": "fig",
+  "sha256": "86db78cba22274b2cd02cd95992223530fe6c8adf08838216f4484b97d5e5f9a",
+  "files": [
+   {
+    "name": "autocomplete-aef52acff84c.tar.gz",
+    "url": "https://codeload.github.com/withfig/autocomplete/tar.gz/aef52acff84c45edde61ae610cc2c964802b9a38",
+    "path": "data/sources/fig/2026-12-26/autocomplete-aef52acff84c.tar.gz",
+    "sha256": "44f11c63d150b2f77db35479871b026e0c9882e1049a29d201d0a8ab46c2aaab",
+    "bytes": 8182891,
+    "origin": "fresh",
+    "cache_path": null,
+    "cache_sha256": null,
+    "cache_changed": false,
+    "note": "withfig/autocomplete master @ aef52acff84c45edde61ae610cc2c964802b9a38"
+   },
+   {
+    "name": "src",
+    "url": "https://codeload.github.com/withfig/autocomplete/tar.gz/aef52acff84c45edde61ae610cc2c964802b9a38",
+    "path": "data/sources/fig/2026-12-26/src",
+    "sha256": "44f11c63d150b2f77db35479871b026e0c9882e1049a29d201d0a8ab46c2aaab",
+    "bytes": 0,
+    "origin": "extracted-selective",
+    "cache_path": null,
+    "cache_sha256": null,
+    "cache_changed": null,
+    "note": "src/*.ts + src/@scope/*.ts only (1484 files)"
+   }
+  ],
+  "subject_policy": {},
+  "inputs": {
+   "commit": "aef52acff84c45edde61ae610cc2c964802b9a38",
+   "upstream": "https://github.com/withfig/autocomplete",
+   "branch": "master",
+   "ts_files": 1484,
+   "selection": "^src/.+\\.ts$",
+   "archived": "2025-05-05"
+  }
+ },
+ "licence": {
+  "licence": "MIT (withfig/autocomplete, archived 2025-05-05)",
+  "claim_licence": "MIT (withfig/autocomplete Fig spec, src/*.ts)",
+  "licence_url": "https://github.com/withfig/autocomplete/blob/master/LICENSE",
+  "redistribution": "MIT: allowed with copyright + permission notice; flag descriptions are spec-author prose, keep source_id + file anchor on every claim",
+  "text_fields": [
+   "has_description",
+   "has_summary"
+  ],
+  "attribution": "withfig/autocomplete (https://github.com/withfig/autocomplete)",
+  "claims_all_carry_claim_licence": true
+ },
+ "ledger": {
+  "file": "data/claims/fig/2026-12-26.jsonl",
+  "sha256": "11072a4468a54321497fc92ce4d3b6ecd76101464f57746448c7ff7b61558ded",
+  "bytes": 19245525,
+  "claims": 20161
+ },
+ "claims": 20161,
+ "added": 0,
+ "duplicates": 20161,
+ "by_predicate": {
+  "has_summary": 510,
+  "has_option": 3136,
+  "has_description": 14582,
+  "deviates_from": 1255,
+  "has_value_domain": 678
+ },
+ "by_status": {
+  "proposed": 510,
+  "active": 18396,
+  "conflict": 1255
+ },
+ "subjects": {
+  "mapped": 14972,
+  "existing": 3138,
+  "new": 11834,
+  "proposed": 510
+ },
+ "unmapped": {
+  "count": 510,
+  "samples": [
+   "-",
+   "@commercelayer/cli",
+   "@fig/publish-spec",
+   "@forge/cli",
+   "@withfig/autocomplete-tools",
+   "@wordpress/create-block",
+   "R",
+   "Rscript",
+   "StepZen",
+   "act",
+   "adb",
+   "adr",
+   "aftman",
+   "ag",
+   "agrippa",
+   "airflow",
+   "aliases",
+   "amplify",
+   "ampx",
+   "ansible",
+   "ansible-config",
+   "ansible-doc",
+   "ansible-galaxy",
+   "ansible-lint",
+   "ansible-playbook"
+  ]
+ },
+ "conflicts": {
+  "by_predicate": {
+   "deviates_from": 1255
+  },
+  "count": 1255,
+  "agreements": {},
+  "samples": [
+   {
+    "subject": "option:macos:afplay:short-h",
+    "predicate": "deviates_from",
+    "t7_value": {
+     "claim": "sha256:1d769e3524790ca612935c4188fb5497f3aa7b7a540983abc00c9e2896779599",
+     "subject": "program:macos:afplay",
+     "predicate": "has_option",
+     "field": "arity",
+     "t1": "one",
+     "t7": "nullary",
+     "form": "-h",
+     "spec": "fig"
+    },
+    "other_claims": [
+     "sha256:1d769e3524790ca612935c4188fb5497f3aa7b7a540983abc00c9e2896779599"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards"
+    ]
+   },
+   {
+    "subject": "option:alpine:arch:short-d",
+    "predicate": "deviates_from",
+    "t7_value": {
+     "claim": "sha256:8b926a04a9b187fdc5a54b64804e284f5f7478e066fc49118a9ac26cf6e5dd11",
+     "subject": "program:alpine:arch",
+     "predicate": "has_option",
+     "field": "arity",
+     "t1": "nullary",
+     "t7": "one",
+     "form": "-d",
+     "spec": "fig"
+    },
+    "other_claims": [
+     "sha256:8b926a04a9b187fdc5a54b64804e284f5f7478e066fc49118a9ac26cf6e5dd11"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "option:debian:arch:short-d",
+    "predicate": "deviates_from",
+    "t7_value": {
+     "claim": "sha256:1ed1e3adc7441224f53b116952018e11436f5aef308d68ae4938ccb68805281a",
+     "subject": "program:debian:arch",
+     "predicate": "has_option",
+     "field": "arity",
+     "t1": "nullary",
+     "t7": "one",
+     "form": "-d",
+     "spec": "fig"
+    },
+    "other_claims": [
+     "sha256:1ed1e3adc7441224f53b116952018e11436f5aef308d68ae4938ccb68805281a"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "option:macos:arch:short-c",
+    "predicate": "deviates_from",
+    "t7_value": {
+     "claim": "sha256:4157096c93cc4f406639270b25a027dfd4933402fa6b27ac2c9e2c3816f5b34d",
+     "subject": "program:macos:arch",
+     "predicate": "has_option",
+     "field": "arity",
+     "t1": "one",
+     "t7": "nullary",
+     "form": "-c",
+     "spec": "fig"
+    },
+    "other_claims": [
+     "sha256:4157096c93cc4f406639270b25a027dfd4933402fa6b27ac2c9e2c3816f5b34d"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards"
+    ]
+   },
+   {
+    "subject": "option:macos:arch:print-help",
+    "predicate": "deviates_from",
+    "t7_value": {
+     "claim": "sha256:482341bcdbaaa0af2d3b460ce3ba31c52d68a2e4d1375dd9c993acdb1e24ea38",
+     "subject": "program:macos:arch",
+     "predicate": "has_option",
+     "field": "arity",
+     "t1": "one",
+     "t7": "nullary",
+     "form": "-h",
+     "spec": "fig"
+    },
+    "other_claims": [
+     "sha256:482341bcdbaaa0af2d3b460ce3ba31c52d68a2e4d1375dd9c993acdb1e24ea38"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards"
+    ]
+   },
+   {
+    "subject": "option:ubuntu:arch:short-d",
+    "predicate": "deviates_from",
+    "t7_value": {
+     "claim": "sha256:ec6385d3cc01e82c72d01a897ac69f43bd7ff167b35a366906078628a1db697d",
+     "subject": "program:ubuntu:arch",
+     "predicate": "has_option",
+     "field": "arity",
+     "t1": "nullary",
+     "t7": "one",
+     "form": "-d",
+     "spec": "fig"
+    },
+    "other_claims": [
+     "sha256:ec6385d3cc01e82c72d01a897ac69f43bd7ff167b35a366906078628a1db697d"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "option:macos:banner:short-t",
+    "predicate": "deviates_from",
+    "t7_value": {
+     "claim": "sha256:0c4b339f48a803bb5954dc35f42fc7da3dae75d952f37d46787fad98aeebdd4a",
+     "subject": "program:macos:banner",
+     "predicate": "has_option",
+     "field": "arity",
+     "t1": "one",
+     "t7": "nullary",
+     "form": "-t",
+     "spec": "fig"
+    },
+    "other_claims": [
+     "sha256:0c4b339f48a803bb5954dc35f42fc7da3dae75d952f37d46787fad98aeebdd4a"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards"
+    ]
+   },
+   {
+    "subject": "option:macos:banner:short-d",
+    "predicate": "deviates_from",
+    "t7_value": {
+     "claim": "sha256:5011bd7e49086306a3e294f94c79680b27b21d07cd804994b5d2bbd3a2e29730",
+     "subject": "program:macos:banner",
+     "predicate": "has_option",
+     "field": "arity",
+     "t1": "one",
+     "t7": "nullary",
+     "form": "-d",
+     "spec": "fig"
+    },
+    "other_claims": [
+     "sha256:5011bd7e49086306a3e294f94c79680b27b21d07cd804994b5d2bbd3a2e29730"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards"
+    ]
+   },
+   {
+    "subject": "option:macos:banner:short-w",
+    "predicate": "deviates_from",
+    "t7_value": {
+     "claim": "sha256:ae4da975a2e83f4799235db50c5aad7dcd0ef238f947f6c96dfbf4a6c5c6f285",
+     "subject": "program:macos:banner",
+     "predicate": "has_option",
+     "field": "arity",
+     "t1": "one",
+     "t7": "nullary",
+     "form": "-w",
+     "spec": "fig"
+    },
+    "other_claims": [
+     "sha256:ae4da975a2e83f4799235db50c5aad7dcd0ef238f947f6c96dfbf4a6c5c6f285"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards"
+    ]
+   },
+   {
+    "subject": "option:arch:base64:ignore-garbage",
+    "predicate": "deviates_from",
+    "t7_value": {
+     "claim": "sha256:53cccc8657cf6487bd3bc4490aaa714a9dca379c7f487bf0ca79ba1fca01f67d",
+     "subject": "program:arch:base64",
+     "predicate": "has_option",
+     "field": "arity",
+     "t1": "nullary",
+     "t7": "one",
+     "form": "-i",
+     "spec": "fig"
+    },
+    "other_claims": [
+     "sha256:53cccc8657cf6487bd3bc4490aaa714a9dca379c7f487bf0ca79ba1fca01f67d"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "option:debian:base64:ignore-garbage",
+    "predicate": "deviates_from",
+    "t7_value": {
+     "claim": "sha256:ab1e8dc18fc20c424f2d499e8afe1d12d3871ef96cdd88fde6a33fd8b703c49a",
+     "subject": "program:debian:base64",
+     "predicate": "has_option",
+     "field": "arity",
+     "t1": "nullary",
+     "t7": "one",
+     "form": "-i",
+     "spec": "fig"
+    },
+    "other_claims": [
+     "sha256:ab1e8dc18fc20c424f2d499e8afe1d12d3871ef96cdd88fde6a33fd8b703c49a"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "option:fedora:base64:ignore-garbage",
+    "predicate": "deviates_from",
+    "t7_value": {
+     "claim": "sha256:6a964b62df5e785ad3e0ec88c90a1d06ae4dc455eebc219a827d26f9d0af3e01",
+     "subject": "program:fedora:base64",
+     "predicate": "has_option",
+     "field": "arity",
+     "t1": "nullary",
+     "t7": "one",
+     "form": "-i",
+     "spec": "fig"
+    },
+    "other_claims": [
+     "sha256:6a964b62df5e785ad3e0ec88c90a1d06ae4dc455eebc219a827d26f9d0af3e01"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "option:gentoo:base64:ignore-garbage",
+    "predicate": "deviates_from",
+    "t7_value": {
+     "claim": "sha256:d57fd8aa219b82c0423c6e173c04b4361d2938b466f478fd4fa4019917485547",
+     "subject": "program:gentoo:base64",
+     "predicate": "has_option",
+     "field": "arity",
+     "t1": "nullary",
+     "t7": "one",
+     "form": "-i",
+     "spec": "fig"
+    },
+    "other_claims": [
+     "sha256:d57fd8aa219b82c0423c6e173c04b4361d2938b466f478fd4fa4019917485547"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "option:ubuntu:base64:ignore-garbage",
+    "predicate": "deviates_from",
+    "t7_value": {
+     "claim": "sha256:05c3e73018b81c6335e10a2dfd83e57b7c124eadf5d3bd04b41549ce2b8987ec",
+     "subject": "program:ubuntu:base64",
+     "predicate": "has_option",
+     "field": "arity",
+     "t1": "nullary",
+     "t7": "one",
+     "form": "-i",
+     "spec": "fig"
+    },
+    "other_claims": [
+     "sha256:05c3e73018b81c6335e10a2dfd83e57b7c124eadf5d3bd04b41549ce2b8987ec"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "option:macos:basename:a",
+    "predicate": "deviates_from",
+    "t7_value": {
+     "claim": "sha256:eb5fe5f4d1f89caf2060ba5467c996145f425621f931271d5ab0b5966ecfabbd",
+     "subject": "program:macos:basename",
+     "predicate": "has_option",
+     "field": "arity",
+     "t1": "one",
+     "t7": "nullary",
+     "form": "-a",
+     "spec": "fig"
+    },
+    "other_claims": [
+     "sha256:eb5fe5f4d1f89caf2060ba5467c996145f425621f931271d5ab0b5966ecfabbd"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards"
+    ]
+   },
+   {
+    "subject": "option:alpine:cal:short-m",
+    "predicate": "deviates_from",
+    "t7_value": {
+     "claim": "sha256:05c4adb293af381e00f2c033b23bdfd06fba06eb6bd149c9bc1df335d0e8b5cc",
+     "subject": "program:alpine:cal",
+     "predicate": "has_option",
+     "field": "arity",
+     "t1": "nullary",
+     "t7": "one",
+     "form": "-m",
+     "spec": "fig"
+    },
+    "other_claims": [
+     "sha256:05c4adb293af381e00f2c033b23bdfd06fba06eb6bd149c9bc1df335d0e8b5cc"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "option:arch:cal:monday",
+    "predicate": "deviates_from",
+    "t7_value": {
+     "claim": "sha256:c488582fc9ea4aebb24944985080dfce9703fb8952f3ef6fc267997c36692db1",
+     "subject": "program:arch:cal",
+     "predicate": "has_option",
+     "field": "arity",
+     "t1": "nullary",
+     "t7": "one",
+     "form": "-m",
+     "spec": "fig"
+    },
+    "other_claims": [
+     "sha256:c488582fc9ea4aebb24944985080dfce9703fb8952f3ef6fc267997c36692db1"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "option:fedora:cal:monday",
+    "predicate": "deviates_from",
+    "t7_value": {
+     "claim": "sha256:701a547e3d82a0cc78ffcc17252de46d4244f851d025b1ac157a2cd3c05e2975",
+     "subject": "program:fedora:cal",
+     "predicate": "has_option",
+     "field": "arity",
+     "t1": "nullary",
+     "t7": "one",
+     "form": "-m",
+     "spec": "fig"
+    },
+    "other_claims": [
+     "sha256:701a547e3d82a0cc78ffcc17252de46d4244f851d025b1ac157a2cd3c05e2975"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "option:gentoo:cal:monday",
+    "predicate": "deviates_from",
+    "t7_value": {
+     "claim": "sha256:2bfe926a59ac7cfdfe4994f81ca6f0dc93309addc6bad43fbe3d0af4a13175e0",
+     "subject": "program:gentoo:cal",
+     "predicate": "has_option",
+     "field": "arity",
+     "t1": "nullary",
+     "t7": "one",
+     "form": "-m",
+     "spec": "fig"
+    },
+    "other_claims": [
+     "sha256:2bfe926a59ac7cfdfe4994f81ca6f0dc93309addc6bad43fbe3d0af4a13175e0"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "option:nixos:cal:year",
+    "predicate": "deviates_from",
+    "t7_value": {
+     "claim": "sha256:a4219cd9c18b817605721fc362bdbe1c6c8def090c659dbb2207219e43c6f852",
+     "subject": "program:nixos:cal",
+     "predicate": "has_option",
+     "field": "arity",
+     "t1": "one",
+     "t7": "nullary",
+     "form": "-y",
+     "spec": "fig"
+    },
+    "other_claims": [
+     "sha256:a4219cd9c18b817605721fc362bdbe1c6c8def090c659dbb2207219e43c6f852"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "option:opensuse:cal:monday",
+    "predicate": "deviates_from",
+    "t7_value": {
+     "claim": "sha256:0e679441181716bd02b7cef3d4dccbc93f5b40d6a70364aa4684f52f0b65e1ee",
+     "subject": "program:opensuse:cal",
+     "predicate": "has_option",
+     "field": "arity",
+     "t1": "nullary",
+     "t7": "one",
+     "form": "-m",
+     "spec": "fig"
+    },
+    "other_claims": [
+     "sha256:0e679441181716bd02b7cef3d4dccbc93f5b40d6a70364aa4684f52f0b65e1ee"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "option:nixos:chsh:print-help",
+    "predicate": "deviates_from",
+    "t7_value": {
+     "claim": "sha256:d795c70ce21a54be4a1f0969550b6c0aede254c0f6bff0936301ae25e3307c32",
+     "subject": "program:nixos:chsh",
+     "predicate": "has_option",
+     "field": "arity",
+     "t1": "one",
+     "t7": "nullary",
+     "form": "--help",
+     "spec": "fig"
+    },
+    "other_claims": [
+     "sha256:d795c70ce21a54be4a1f0969550b6c0aede254c0f6bff0936301ae25e3307c32"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "option:alpine:cmake:print-help",
+    "predicate": "deviates_from",
+    "t7_value": {
+     "claim": "sha256:a1006a73590e0942bc02f5a2890ef75d32e28cea93c9d75188845751a40e0cf4",
+     "subject": "program:alpine:cmake",
+     "predicate": "has_option",
+     "field": "arity",
+     "t1": "one",
+     "t7": "nullary",
+     "form": "--help",
+     "spec": "fig"
+    },
+    "other_claims": [
+     "sha256:a1006a73590e0942bc02f5a2890ef75d32e28cea93c9d75188845751a40e0cf4"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "option:alpine:cmake:l",
+    "predicate": "deviates_from",
+    "t7_value": {
+     "claim": "sha256:a2cb4674cab3b1bb0e3c10f296a9a287bed6ee92cae076121892cf91c7b82a89",
+     "subject": "program:alpine:cmake",
+     "predicate": "has_option",
+     "field": "arity",
+     "t1": "one",
+     "t7": "nullary",
+     "form": "-L",
+     "spec": "fig"
+    },
+    "other_claims": [
+     "sha256:a2cb4674cab3b1bb0e3c10f296a9a287bed6ee92cae076121892cf91c7b82a89"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "option:arch:cmake:print-help",
+    "predicate": "deviates_from",
+    "t7_value": {
+     "claim": "sha256:ab5c3e5c83ffcd186e16f2f2ec8703b726374abac0386c54df927912b6a126b5",
+     "subject": "program:arch:cmake",
+     "predicate": "has_option",
+     "field": "arity",
+     "t1": "one",
+     "t7": "nullary",
+     "form": "--help",
+     "spec": "fig"
+    },
+    "other_claims": [
+     "sha256:ab5c3e5c83ffcd186e16f2f2ec8703b726374abac0386c54df927912b6a126b5"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   }
+  ]
+ },
+ "extra": {
+  "ts_files": 1484,
+  "specs_total": 703,
+  "specs_parsed": 703,
+  "nested_fragments_skipped": 763,
+  "spec_names_collapsed": 0,
+  "parse_errors": 18,
+  "parse_error_samples": [
+   "data/sources/fig/2026-12-26/src/br.ts: no completionSpec literal",
+   "data/sources/fig/2026-12-26/src/cl.ts: no completionSpec literal",
+   "data/sources/fig/2026-12-26/src/clion.ts: no completionSpec literal",
+   "data/sources/fig/2026-12-26/src/fly.ts: no completionSpec literal",
+   "data/sources/fig/2026-12-26/src/goland.ts: no completionSpec literal",
+   "data/sources/fig/2026-12-26/src/https.ts: no completionSpec literal",
+   "data/sources/fig/2026-12-26/src/hub.ts: no completionSpec literal",
+   "data/sources/fig/2026-12-26/src/kubecolor.ts: no completionSpec literal",
+   "data/sources/fig/2026-12-26/src/nativescript.ts: no completionSpec literal",
+   "data/sources/fig/2026-12-26/src/phpstorm.ts: no completionSpec literal",
+   "data/sources/fig/2026-12-26/src/preset.ts: no completionSpec literal",
+   "data/sources/fig/2026-12-26/src/pycharm.ts: no completionSpec literal",
+   "data/sources/fig/2026-12-26/src/rubymine.ts: no completionSpec literal",
+   "data/sources/fig/2026-12-26/src/rustrover.ts: no completionSpec literal",
+   "data/sources/fig/2026-12-26/src/sta.ts: no completionSpec literal"
+  ],
+  "subcommands_total": 6465,
+  "specs_with_subcommands": 351,
+  "scoped_specs": 5,
+  "names_mapped": 193,
+  "names_proposed": 510,
+  "program_family_pairs": 1003,
+  "invalid_names": [],
+  "flags_per_program_median": 3,
+  "hits": {
+   "arity.conflict": 1255,
+   "arity.optional_differ": 305,
+   "claim.has_description": 14582,
+   "claim.has_value_domain": 678,
+   "family:alpine": 101,
+   "family:arch": 106,
+   "family:debian": 108,
+   "family:fedora": 118,
+   "family:gentoo": 104,
+   "family:macos": 141,
+   "family:nixos": 111,
+   "family:opensuse": 102,
+   "family:ubuntu": 112,
+   "flag.matched": 14640,
+   "flag.spec_only": 3136,
+   "flag.t1_only": 45898,
+   "pairs": 1003,
+   "spec_no_flags": 28
+  },
+  "mismatch": {
+   "pairs": 1003,
+   "t1_options": 62453,
+   "spec_flags": 17776,
+   "matched": 14640,
+   "spec_only": 3136,
+   "t1_only": 45898,
+   "arity_conflict": 1255,
+   "arity_optional_differ": 305,
+   "desc_same": 2746,
+   "desc_differ": 11404,
+   "ambiguous_forms": 320,
+   "by_family": {
+    "alpine": {
+     "pairs": 101,
+     "t1_options": 1751,
+     "spec_flags": 1654,
+     "matched": 727,
+     "spec_only": 927,
+     "t1_only": 934,
+     "arity_conflict": 61,
+     "arity_optional": 17,
+     "desc_same": 130,
+     "desc_differ": 528,
+     "ambiguous_forms": 14
+    },
+    "arch": {
+     "pairs": 106,
+     "t1_options": 8902,
+     "spec_flags": 2012,
+     "matched": 1775,
+     "spec_only": 237,
+     "t1_only": 7361,
+     "arity_conflict": 147,
+     "arity_optional": 39,
+     "desc_same": 310,
+     "desc_differ": 1405,
+     "ambiguous_forms": 32
+    },
+    "debian": {
+     "pairs": 108,
+     "t1_options": 5931,
+     "spec_flags": 1922,
+     "matched": 1723,
+     "spec_only": 199,
+     "t1_only": 4083,
+     "arity_conflict": 151,
+     "arity_optional": 43,
+     "desc_same": 297,
+     "desc_differ": 1364,
+     "ambiguous_forms": 32
+    },
+    "fedora": {
+     "pairs": 118,
+     "t1_options": 10062,
+     "spec_flags": 2109,
+     "matched": 1806,
+     "spec_only": 303,
+     "t1_only": 7631,
+     "arity_conflict": 135,
+     "arity_optional": 37,
+     "desc_same": 280,
+     "desc_differ": 1484,
+     "ambiguous_forms": 31
+    },
+    "gentoo": {
+     "pairs": 104,
+     "t1_options": 6233,
+     "spec_flags": 1866,
+     "matched": 1637,
+     "spec_only": 229,
+     "t1_only": 4164,
+     "arity_conflict": 136,
+     "arity_optional": 20,
+     "desc_same": 308,
+     "desc_differ": 1266,
+     "ambiguous_forms": 31
+    },
+    "macos": {
+     "pairs": 141,
+     "t1_options": 4398,
+     "spec_flags": 2249,
+     "matched": 1787,
+     "spec_only": 462,
+     "t1_only": 2814,
+     "arity_conflict": 176,
+     "arity_optional": 43,
+     "desc_same": 540,
+     "desc_differ": 1228,
+     "ambiguous_forms": 30
+    },
+    "nixos": {
+     "pairs": 111,
+     "t1_options": 10917,
+     "spec_flags": 2013,
+     "matched": 1862,
+     "spec_only": 151,
+     "t1_only": 8317,
+     "arity_conflict": 169,
+     "arity_optional": 39,
+     "desc_same": 326,
+     "desc_differ": 1497,
+     "ambiguous_forms": 81
+    },
+    "opensuse": {
+     "pairs": 102,
+     "t1_options": 5184,
+     "spec_flags": 1919,
+     "matched": 1492,
+     "spec_only": 427,
+     "t1_only": 3200,
+     "arity_conflict": 124,
+     "arity_optional": 21,
+     "desc_same": 267,
+     "desc_differ": 1163,
+     "ambiguous_forms": 31
+    },
+    "ubuntu": {
+     "pairs": 112,
+     "t1_options": 9075,
+     "spec_flags": 2032,
+     "matched": 1831,
+     "spec_only": 201,
+     "t1_only": 7394,
+     "arity_conflict": 156,
+     "arity_optional": 46,
+     "desc_same": 288,
+     "desc_differ": 1469,
+     "ambiguous_forms": 38
+    }
+   },
+   "top_spec_only": [
+    {
+     "family": "alpine",
+     "program": "wget",
+     "n": 107,
+     "forms": [
+      "--version",
+      "--help",
+      "--background",
+      "--execute=COMMAND",
+      "--append-output=FILE",
+      "--verbose",
+      "--no-verbose",
+      "--report-speed=TYPE",
+      "--input-file=FILE",
+      "--force-html",
+      "--base=URL",
+      "--config=FILE"
+     ]
+    },
+    {
+     "family": "macos",
+     "program": "rsync",
+     "n": 95,
+     "forms": [
+      "--info",
+      "--debug",
+      "--msgs2stderr",
+      "--no-motd",
+      "--no-OPTION",
+      "--no-implied-dirs",
+      "--backup-dir",
+      "--suffix",
+      "--inplace",
+      "--append",
+      "--append-verify",
+      "--copy-unsafe-links"
+     ]
+    },
+    {
+     "family": "fedora",
+     "program": "wget",
+     "n": 62,
+     "forms": [
+      "--no-verbose",
+      "--report-speed=TYPE",
+      "--config=FILE",
+      "--no-config",
+      "--rejected-log=FILE",
+      "--no-clobber",
+      "--no-netrc",
+      "--start-pos=OFFSET",
+      "--progress=TYPE",
+      "--dns-timeout=SECS",
+      "--connect-timeout=SECS",
+      "--read-timeout=SECS"
+     ]
+    },
+    {
+     "family": "macos",
+     "program": "swift",
+     "n": 60,
+     "forms": [
+      "-access-notes-path",
+      "-async-main",
+      "-continue-building-after-errors",
+      "-coverage-prefix-map",
+      "-debug-info-format",
+      "-debug-info-store-invocation",
+      "-debug-prefix-map",
+      "-diagnostic-style",
+      "-disable-actor-data-race-checks",
+      "-disable-autolinking-runtime-compatibility-concurrency",
+      "-disable-autolinking-runtime-compatibility-dynamic-replacements",
+      "-disable-autolinking-runtime-compatibility"
+     ]
+    },
+    {
+     "family": "alpine",
+     "program": "less",
+     "n": 56,
+     "forms": [
+      "--help",
+      "--search-skip-screen",
+      "--SEARCH-SKIP-SCREEN",
+      "--buffers",
+      "--auto-buffers",
+      "--clear-screen",
+      "--CLEAR-SCREEN",
+      "--dumb",
+      "--color",
+      "--quit-at-eof",
+      "--force",
+      "--hilite-search"
+     ]
+    },
+    {
+     "family": "alpine",
+     "program": "tree",
+     "n": 49,
+     "forms": [
+      "-a",
+      "-d",
+      "-l",
+      "-f",
+      "-x",
+      "-L",
+      "-R",
+      "-P",
+      "-I",
+      "--ignore-case",
+      "--matchdirs",
+      "--noreport"
+     ]
+    },
+    {
+     "family": "arch",
+     "program": "wget",
+     "n": 46,
+     "forms": [
+      "--report-speed=TYPE",
+      "--config=FILE",
+      "--rejected-log=FILE",
+      "--start-pos=OFFSET",
+      "--progress=TYPE",
+      "--dns-timeout=SECS",
+      "--connect-timeout=SECS",
+      "--read-timeout=SECS",
+      "--waitretry=SECONDS",
+      "--bind-address=ADDRESS",
+      "--limit-rate=RATE",
+      "--restrict-file-names=OS"
+     ]
+    },
+    {
+     "family": "debian",
+     "program": "wget",
+     "n": 46,
+     "forms": [
+      "--report-speed=TYPE",
+      "--config=FILE",
+      "--rejected-log=FILE",
+      "--start-pos=OFFSET",
+      "--progress=TYPE",
+      "--dns-timeout=SECS",
+      "--connect-timeout=SECS",
+      "--read-timeout=SECS",
+      "--waitretry=SECONDS",
+      "--bind-address=ADDRESS",
+      "--limit-rate=RATE",
+      "--restrict-file-names=OS"
+     ]
+    },
+    {
+     "family": "gentoo",
+     "program": "wget",
+     "n": 46,
+     "forms": [
+      "--report-speed=TYPE",
+      "--config=FILE",
+      "--rejected-log=FILE",
+      "--start-pos=OFFSET",
+      "--progress=TYPE",
+      "--dns-timeout=SECS",
+      "--connect-timeout=SECS",
+      "--read-timeout=SECS",
+      "--waitretry=SECONDS",
+      "--bind-address=ADDRESS",
+      "--limit-rate=RATE",
+      "--restrict-file-names=OS"
+     ]
+    },
+    {
+     "family": "nixos",
+     "program": "wget",
+     "n": 46,
+     "forms": [
+      "--report-speed=TYPE",
+      "--config=FILE",
+      "--rejected-log=FILE",
+      "--start-pos=OFFSET",
+      "--progress=TYPE",
+      "--dns-timeout=SECS",
+      "--connect-timeout=SECS",
+      "--read-timeout=SECS",
+      "--waitretry=SECONDS",
+      "--bind-address=ADDRESS",
+      "--limit-rate=RATE",
+      "--restrict-file-names=OS"
+     ]
+    },
+    {
+     "family": "opensuse",
+     "program": "wget",
+     "n": 46,
+     "forms": [
+      "--report-speed=TYPE",
+      "--config=FILE",
+      "--rejected-log=FILE",
+      "--start-pos=OFFSET",
+      "--progress=TYPE",
+      "--dns-timeout=SECS",
+      "--connect-timeout=SECS",
+      "--read-timeout=SECS",
+      "--waitretry=SECONDS",
+      "--bind-address=ADDRESS",
+      "--limit-rate=RATE",
+      "--restrict-file-names=OS"
+     ]
+    },
+    {
+     "family": "ubuntu",
+     "program": "wget",
+     "n": 46,
+     "forms": [
+      "--report-speed=TYPE",
+      "--config=FILE",
+      "--rejected-log=FILE",
+      "--start-pos=OFFSET",
+      "--progress=TYPE",
+      "--dns-timeout=SECS",
+      "--connect-timeout=SECS",
+      "--read-timeout=SECS",
+      "--waitretry=SECONDS",
+      "--bind-address=ADDRESS",
+      "--limit-rate=RATE",
+      "--restrict-file-names=OS"
+     ]
+    },
+    {
+     "family": "alpine",
+     "program": "ssh-keygen",
+     "n": 42,
+     "forms": [
+      "-A",
+      "-a",
+      "-B",
+      "-b",
+      "-C",
+      "-c",
+      "-D",
+      "-E",
+      "-e",
+      "-F",
+      "-f",
+      "-g"
+     ]
+    },
+    {
+     "family": "alpine",
+     "program": "ssh",
+     "n": 41,
+     "forms": [
+      "-1",
+      "-2",
+      "-4",
+      "-6",
+      "-A",
+      "-a",
+      "-b",
+      "-C",
+      "-c",
+      "-D",
+      "-e",
+      "-F"
+     ]
+    },
+    {
+     "family": "alpine",
+     "program": "dos2unix",
+     "n": 36,
+     "forms": [
+      "--help",
+      "--",
+      "--allow-chown",
+      "-ascii",
+      "-iso",
+      "-1252",
+      "-437",
+      "-850",
+      "-860",
+      "-863",
+      "-865",
+      "-7"
+     ]
+    },
+    {
+     "family": "fedora",
+     "program": "mount",
+     "n": 34,
+     "forms": [
+      "--help",
+      "--all",
+      "--no-canonicalize",
+      "--fake",
+      "--fork",
+      "--fstab",
+      "--internal-only",
+      "--show-labels",
+      "--mkdir",
+      "--no-mtab",
+      "--options-mode",
+      "--options-source"
+     ]
+    },
+    {
+     "family": "alpine",
+     "program": "mount",
+     "n": 33,
+     "forms": [
+      "--help",
+      "--all",
+      "--no-canonicalize",
+      "--fake",
+      "--fork",
+      "--fstab",
+      "--internal-only",
+      "--show-labels",
+      "--mkdir",
+      "--no-mtab",
+      "--options-mode",
+      "--options-source"
+     ]
+    },
+    {
+     "family": "macos",
+     "program": "lsd",
+     "n": 32,
+     "forms": [
+      "--oneline",
+      "--almost-all",
+      "--all",
+      "--directory-only",
+      "--classify",
+      "--human-readable",
+      "--inode",
+      "--dereference",
+      "--long",
+      "--recursive",
+      "--reverse",
+      "--sizesort"
+     ]
+    },
+    {
+     "family": "alpine",
+     "program": "tar",
+     "n": 30,
+     "forms": [
+      "--listed-incremental",
+      "--incremental",
+      "--sparse-version",
+      "--sparse",
+      "--ignore-command-error",
+      "--no-ignore-command-error",
+      "--acls",
+      "--no-acls",
+      "--selinux",
+      "--no-selinux",
+      "--xattrs",
+      "--no-xattrs"
+     ]
+    },
+    {
+     "family": "alpine",
+     "program": "ping",
+     "n": 27,
+     "forms": [
+      "-a",
+      "-b",
+      "-C",
+      "-D",
+      "-d",
+      "-f",
+      "-G",
+      "-g",
+      "-h",
+      "-k",
+      "-K",
+      "-L"
+     ]
+    },
+    {
+     "family": "alpine",
+     "program": "diff",
+     "n": 26,
+     "forms": [
+      "--ignore-file-name-case",
+      "--no-ignore-file-name-case",
+      "--ignore-tab-expansion",
+      "--ignore-matching-lines",
+      "--strip-trailing-cr",
+      "--label",
+      "--show-c-function",
+      "--show-function-line",
+      "--normal",
+      "--rcs",
+      "--side-by-side",
+      "--width"
+     ]
+    },
+    {
+     "family": "macos",
+     "program": "mount",
+     "n": 26,
+     "forms": [
+      "--help",
+      "--no-canonicalize",
+      "--fstab",
+      "--internal-only",
+      "--show-labels",
+      "--mkdir",
+      "--no-mtab",
+      "--options-mode",
+      "--options-source",
+      "--options-source-force",
+      "--test-opts",
+      "--source"
+     ]
+    },
+    {
+     "family": "macos",
+     "program": "ps",
+     "n": 25,
+     "forms": [
+      "--deselect",
+      "-N",
+      "--pid",
+      "--ppid",
+      "--sid",
+      "--tty",
+      "--User",
+      "--user",
+      "--context",
+      "-F",
+      "--cols",
+      "--columns"
+     ]
+    },
+    {
+     "family": "macos",
+     "program": "tar",
+     "n": 25,
+     "forms": [
+      "--listed-incremental",
+      "--hole-detection",
+      "--incremental",
+      "--sparse-version",
+      "--ignore-command-error",
+      "--no-ignore-command-error",
+      "--selinux",
+      "--no-selinux",
+      "--xattrs-exclude",
+      "--xattrs-include",
+      "--backup",
+      "--no-null"
+     ]
+    },
+    {
+     "family": "alpine",
+     "program": "nc",
+     "n": 24,
+     "forms": [
+      "-4",
+      "-6",
+      "-A",
+      "-c",
+      "-D",
+      "-C",
+      "-d",
+      "-h",
+      "-G",
+      "-H",
+      "-I",
+      "-J"
+     ]
+    }
+   ],
+   "top_t1_only": [
+    {
+     "family": "nixos",
+     "program": "g++",
+     "n": 3038,
+     "forms": [
+      "-x",
+      "--language",
+      "-c",
+      "--compile",
+      "-S",
+      "--assemble",
+      "-E",
+      "--preprocess",
+      "-o",
+      "--output",
+      "-dumpbase",
+      "--dumpbase"
+     ]
+    },
+    {
+     "family": "arch",
+     "program": "g++",
+     "n": 3036,
+     "forms": [
+      "-x",
+      "--language",
+      "-c",
+      "--compile",
+      "-S",
+      "--assemble",
+      "-E",
+      "--preprocess",
+      "-o",
+      "--output",
+      "-dumpbase",
+      "--dumpbase"
+     ]
+    },
+    {
+     "family": "fedora",
+     "program": "g++",
+     "n": 3022,
+     "forms": [
+      "-x",
+      "--language",
+      "-c",
+      "--compile",
+      "-S",
+      "--assemble",
+      "-E",
+      "--preprocess",
+      "-o",
+      "--output",
+      "-dumpbase",
+      "--dumpbase"
+     ]
+    },
+    {
+     "family": "ubuntu",
+     "program": "g++",
+     "n": 2762,
+     "forms": [
+      "-x",
+      "-c",
+      "-S",
+      "-E",
+      "-o",
+      "-dumpbase",
+      "-dumpbase-ext",
+      "-dumpdir",
+      "-v",
+      "--help",
+      "--target-help",
+      "--version"
+     ]
+    },
+    {
+     "family": "macos",
+     "program": "clang++",
+     "n": 825,
+     "forms": [
+      "-E",
+      "-fsyntax-only",
+      "-S",
+      "-c",
+      "-x",
+      "-stdlib",
+      "-rtlib",
+      "-ansi",
+      "-ObjC",
+      "-trigraphs",
+      "-ffreestanding",
+      "-fno-builtin"
+     ]
+    },
+    {
+     "family": "macos",
+     "program": "g++",
+     "n": 784,
+     "forms": [
+      "--analyzer-output",
+      "--analyze",
+      "-B",
+      "-b",
+      "-cc1-args",
+      "-CC",
+      "-cl-denorms-are-zero",
+      "-cl-ext",
+      "-cl-fast-relaxed-math",
+      "-cl-finite-math-only",
+      "-cl-kernel-arg-info",
+      "-cl-mad-enable"
+     ]
+    },
+    {
+     "family": "nixos",
+     "program": "git",
+     "n": 476,
+     "forms": [
+      "--ignore-missing",
+      "-n",
+      "--dry-run",
+      "-v",
+      "--verbose",
+      "-f",
+      "--force",
+      "-i",
+      "--interactive",
+      "--patch",
+      "--no-auto-advance",
+      "-U"
+     ]
+    },
+    {
+     "family": "nixos",
+     "program": "gpg",
+     "n": 400,
+     "forms": [
+      "--version",
+      "--help",
+      "-h",
+      "--warranty",
+      "--dump-options",
+      "--sign",
+      "-s",
+      "--clear-sign",
+      "--clearsign",
+      "--detach-sign",
+      "-b",
+      "--encrypt"
+     ]
+    },
+    {
+     "family": "opensuse",
+     "program": "gpg",
+     "n": 400,
+     "forms": [
+      "--version",
+      "--help",
+      "-h",
+      "--warranty",
+      "--dump-options",
+      "--sign",
+      "-s",
+      "--clear-sign",
+      "--clearsign",
+      "--detach-sign",
+      "-b",
+      "--encrypt"
+     ]
+    },
+    {
+     "family": "gentoo",
+     "program": "gpg",
+     "n": 399,
+     "forms": [
+      "--version",
+      "--help",
+      "-h",
+      "--warranty",
+      "--dump-options",
+      "--sign",
+      "-s",
+      "--clear-sign",
+      "--clearsign",
+      "--detach-sign",
+      "-b",
+      "--encrypt"
+     ]
+    },
+    {
+     "family": "arch",
+     "program": "gpg",
+     "n": 384,
+     "forms": [
+      "--version",
+      "--help",
+      "-h",
+      "--warranty",
+      "--dump-options",
+      "--sign",
+      "-s",
+      "--clear-sign",
+      "--clearsign",
+      "--detach-sign",
+      "-b",
+      "--encrypt"
+     ]
+    },
+    {
+     "family": "fedora",
+     "program": "gpg",
+     "n": 384,
+     "forms": [
+      "--version",
+      "--help",
+      "-h",
+      "--warranty",
+      "--dump-options",
+      "--sign",
+      "-s",
+      "--clear-sign",
+      "--clearsign",
+      "--detach-sign",
+      "-b",
+      "--encrypt"
+     ]
+    },
+    {
+     "family": "ubuntu",
+     "program": "gpg",
+     "n": 384,
+     "forms": [
+      "--version",
+      "--help",
+      "-h",
+      "--warranty",
+      "--dump-options",
+      "--sign",
+      "-s",
+      "--clear-sign",
+      "--clearsign",
+      "--detach-sign",
+      "-b",
+      "--encrypt"
+     ]
+    },
+    {
+     "family": "arch",
+     "program": "curl",
+     "n": 330,
+     "forms": [
+      "--aws-sigv4",
+      "--ca-native",
+      "--create-file-mode",
+      "--curves",
+      "--doh-cert-status",
+      "--doh-insecure",
+      "--dump-ca-embed",
+      "--ech",
+      "--follow",
+      "--form-escape",
+      "--haproxy-clientip",
+      "--hostpubsha256"
+     ]
+    },
+    {
+     "family": "gentoo",
+     "program": "curl",
+     "n": 330,
+     "forms": [
+      "--aws-sigv4",
+      "--ca-native",
+      "--create-file-mode",
+      "--curves",
+      "--doh-cert-status",
+      "--doh-insecure",
+      "--dump-ca-embed",
+      "--ech",
+      "--follow",
+      "--form-escape",
+      "--haproxy-clientip",
+      "--hostpubsha256"
+     ]
+    },
+    {
+     "family": "nixos",
+     "program": "curl",
+     "n": 330,
+     "forms": [
+      "--aws-sigv4",
+      "--ca-native",
+      "--create-file-mode",
+      "--curves",
+      "--doh-cert-status",
+      "--doh-insecure",
+      "--dump-ca-embed",
+      "--ech",
+      "--follow",
+      "--form-escape",
+      "--haproxy-clientip",
+      "--hostpubsha256"
+     ]
+    },
+    {
+     "family": "opensuse",
+     "program": "curl",
+     "n": 330,
+     "forms": [
+      "--aws-sigv4",
+      "--ca-native",
+      "--create-file-mode",
+      "--curves",
+      "--doh-cert-status",
+      "--doh-insecure",
+      "--dump-ca-embed",
+      "--ech",
+      "--follow",
+      "--form-escape",
+      "--haproxy-clientip",
+      "--hostpubsha256"
+     ]
+    },
+    {
+     "family": "fedora",
+     "program": "curl",
+     "n": 326,
+     "forms": [
+      "--aws-sigv4",
+      "--ca-native",
+      "--create-file-mode",
+      "--curves",
+      "--doh-cert-status",
+      "--doh-insecure",
+      "--dump-ca-embed",
+      "--ech",
+      "--follow",
+      "--form-escape",
+      "--haproxy-clientip",
+      "--hostpubsha256"
+     ]
+    },
+    {
+     "family": "ubuntu",
+     "program": "curl",
+     "n": 325,
+     "forms": [
+      "--aws-sigv4",
+      "--ca-native",
+      "--create-file-mode",
+      "--curves",
+      "--doh-cert-status",
+      "--doh-insecure",
+      "--dump-ca-embed",
+      "--ech",
+      "--follow",
+      "--form-escape",
+      "--haproxy-clientip",
+      "--hostpubsha256"
+     ]
+    },
+    {
+     "family": "debian",
+     "program": "curl",
+     "n": 321,
+     "forms": [
+      "--aws-sigv4",
+      "--ca-native",
+      "--create-file-mode",
+      "--curves",
+      "--doh-cert-status",
+      "--doh-insecure",
+      "--dump-ca-embed",
+      "--ech",
+      "--form-escape",
+      "--haproxy-clientip",
+      "--hostpubsha256",
+      "--hsts"
+     ]
+    },
+    {
+     "family": "nixos",
+     "program": "rsync",
+     "n": 248,
+     "forms": [
+      "--stderr",
+      "--inc-recursive",
+      "--i-r",
+      "--no-inc-recursive",
+      "--no-i-r",
+      "--old-dirs",
+      "--old-d",
+      "--mkpath",
+      "--copy-unsafe-links",
+      "--safe-links",
+      "--insecure-links",
+      "--confine-root"
+     ]
+    },
+    {
+     "family": "arch",
+     "program": "tar",
+     "n": 215,
+     "forms": [
+      "-A",
+      "--catenate",
+      "--concatenate",
+      "-c",
+      "--create",
+      "-d",
+      "--diff",
+      "--compare",
+      "--delete",
+      "-r",
+      "--append",
+      "-t"
+     ]
+    },
+    {
+     "family": "debian",
+     "program": "tar",
+     "n": 215,
+     "forms": [
+      "-A",
+      "--catenate",
+      "--concatenate",
+      "-c",
+      "--create",
+      "-d",
+      "--diff",
+      "--compare",
+      "--delete",
+      "-r",
+      "--append",
+      "-t"
+     ]
+    },
+    {
+     "family": "fedora",
+     "program": "tar",
+     "n": 215,
+     "forms": [
+      "-A",
+      "--catenate",
+      "--concatenate",
+      "-c",
+      "--create",
+      "-d",
+      "--diff",
+      "--compare",
+      "--delete",
+      "-r",
+      "--append",
+      "-t"
+     ]
+    },
+    {
+     "family": "gentoo",
+     "program": "tar",
+     "n": 215,
+     "forms": [
+      "-A",
+      "--catenate",
+      "--concatenate",
+      "-c",
+      "--create",
+      "-d",
+      "--diff",
+      "--compare",
+      "--delete",
+      "-r",
+      "--append",
+      "-t"
+     ]
+    }
+   ],
+   "top_arity_conflict": [
+    {
+     "family": "macos",
+     "program": "afplay",
+     "items": [
+      {
+       "form": "-h",
+       "label": "short-h",
+       "t1": "one",
+       "spec": "nullary"
+      }
+     ]
+    },
+    {
+     "family": "alpine",
+     "program": "arch",
+     "items": [
+      {
+       "form": "-d",
+       "label": "short-d",
+       "t1": "nullary",
+       "spec": "one"
+      }
+     ]
+    },
+    {
+     "family": "debian",
+     "program": "arch",
+     "items": [
+      {
+       "form": "-d",
+       "label": "short-d",
+       "t1": "nullary",
+       "spec": "one"
+      }
+     ]
+    },
+    {
+     "family": "macos",
+     "program": "arch",
+     "items": [
+      {
+       "form": "-c",
+       "label": "short-c",
+       "t1": "one",
+       "spec": "nullary"
+      },
+      {
+       "form": "-h",
+       "label": "print-help",
+       "t1": "one",
+       "spec": "nullary"
+      }
+     ]
+    },
+    {
+     "family": "ubuntu",
+     "program": "arch",
+     "items": [
+      {
+       "form": "-d",
+       "label": "short-d",
+       "t1": "nullary",
+       "spec": "one"
+      }
+     ]
+    },
+    {
+     "family": "macos",
+     "program": "banner",
+     "items": [
+      {
+       "form": "-t",
+       "label": "short-t",
+       "t1": "one",
+       "spec": "nullary"
+      },
+      {
+       "form": "-d",
+       "label": "short-d",
+       "t1": "one",
+       "spec": "nullary"
+      },
+      {
+       "form": "-w",
+       "label": "short-w",
+       "t1": "one",
+       "spec": "nullary"
+      }
+     ]
+    },
+    {
+     "family": "arch",
+     "program": "base64",
+     "items": [
+      {
+       "form": "-i",
+       "label": "ignore-garbage",
+       "t1": "nullary",
+       "spec": "one"
+      }
+     ]
+    },
+    {
+     "family": "debian",
+     "program": "base64",
+     "items": [
+      {
+       "form": "-i",
+       "label": "ignore-garbage",
+       "t1": "nullary",
+       "spec": "one"
+      }
+     ]
+    },
+    {
+     "family": "fedora",
+     "program": "base64",
+     "items": [
+      {
+       "form": "-i",
+       "label": "ignore-garbage",
+       "t1": "nullary",
+       "spec": "one"
+      }
+     ]
+    },
+    {
+     "family": "gentoo",
+     "program": "base64",
+     "items": [
+      {
+       "form": "-i",
+       "label": "ignore-garbage",
+       "t1": "nullary",
+       "spec": "one"
+      }
+     ]
+    },
+    {
+     "family": "ubuntu",
+     "program": "base64",
+     "items": [
+      {
+       "form": "-i",
+       "label": "ignore-garbage",
+       "t1": "nullary",
+       "spec": "one"
+      }
+     ]
+    },
+    {
+     "family": "macos",
+     "program": "basename",
+     "items": [
+      {
+       "form": "-a",
+       "label": "a",
+       "t1": "one",
+       "spec": "nullary"
+      }
+     ]
+    },
+    {
+     "family": "alpine",
+     "program": "cal",
+     "items": [
+      {
+       "form": "-m",
+       "label": "short-m",
+       "t1": "nullary",
+       "spec": "one"
+      }
+     ]
+    },
+    {
+     "family": "arch",
+     "program": "cal",
+     "items": [
+      {
+       "form": "-m",
+       "label": "monday",
+       "t1": "nullary",
+       "spec": "one"
+      }
+     ]
+    },
+    {
+     "family": "fedora",
+     "program": "cal",
+     "items": [
+      {
+       "form": "-m",
+       "label": "monday",
+       "t1": "nullary",
+       "spec": "one"
+      }
+     ]
+    },
+    {
+     "family": "gentoo",
+     "program": "cal",
+     "items": [
+      {
+       "form": "-m",
+       "label": "monday",
+       "t1": "nullary",
+       "spec": "one"
+      }
+     ]
+    },
+    {
+     "family": "nixos",
+     "program": "cal",
+     "items": [
+      {
+       "form": "-y",
+       "label": "year",
+       "t1": "one",
+       "spec": "nullary"
+      }
+     ]
+    },
+    {
+     "family": "opensuse",
+     "program": "cal",
+     "items": [
+      {
+       "form": "-m",
+       "label": "monday",
+       "t1": "nullary",
+       "spec": "one"
+      }
+     ]
+    },
+    {
+     "family": "nixos",
+     "program": "chsh",
+     "items": [
+      {
+       "form": "--help",
+       "label": "print-help",
+       "t1": "one",
+       "spec": "nullary"
+      }
+     ]
+    },
+    {
+     "family": "alpine",
+     "program": "cmake",
+     "items": [
+      {
+       "form": "--help",
+       "label": "print-help",
+       "t1": "one",
+       "spec": "nullary"
+      },
+      {
+       "form": "-L",
+       "label": "l",
+       "t1": "one",
+       "spec": "nullary"
+      }
+     ]
+    },
+    {
+     "family": "arch",
+     "program": "cmake",
+     "items": [
+      {
+       "form": "--help",
+       "label": "print-help",
+       "t1": "one",
+       "spec": "nullary"
+      },
+      {
+       "form": "-L",
+       "label": "l",
+       "t1": "one",
+       "spec": "nullary"
+      }
+     ]
+    },
+    {
+     "family": "debian",
+     "program": "cmake",
+     "items": [
+      {
+       "form": "--help",
+       "label": "print-help",
+       "t1": "one",
+       "spec": "nullary"
+      },
+      {
+       "form": "-L",
+       "label": "l",
+       "t1": "one",
+       "spec": "nullary"
+      }
+     ]
+    },
+    {
+     "family": "fedora",
+     "program": "cmake",
+     "items": [
+      {
+       "form": "--help",
+       "label": "print-help",
+       "t1": "one",
+       "spec": "nullary"
+      },
+      {
+       "form": "-L",
+       "label": "l",
+       "t1": "one",
+       "spec": "nullary"
+      }
+     ]
+    },
+    {
+     "family": "gentoo",
+     "program": "cmake",
+     "items": [
+      {
+       "form": "--help",
+       "label": "print-help",
+       "t1": "one",
+       "spec": "nullary"
+      },
+      {
+       "form": "-L",
+       "label": "l",
+       "t1": "one",
+       "spec": "nullary"
+      }
+     ]
+    },
+    {
+     "family": "nixos",
+     "program": "cmake",
+     "items": [
+      {
+       "form": "--help",
+       "label": "print-help",
+       "t1": "one",
+       "spec": "nullary"
+      },
+      {
+       "form": "-L",
+       "label": "l",
+       "t1": "one",
+       "spec": "nullary"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "hits": {},
+ "validation": {
+  "source_id": "fig",
+  "release": "2026-12-26",
+  "claims_validated": 20161,
+  "schema_errors": 0,
+  "errors": [],
+  "claim_id_recomputed_ok": 20161,
+  "anchors": {
+   "unique_files": 675,
+   "missing": 0,
+   "sha_checked": 675,
+   "sha_ok": 675,
+   "sha_bad": 0,
+   "line_checked": 675,
+   "line_bad": 0,
+   "pointer_checked": 0,
+   "pointer_ok": 0,
+   "pointer_bad": 0,
+   "pointer_unchecked": 20161,
+   "missing_files": [],
+   "sha_bad_files": [],
+   "bad_pointers": []
+  },
+  "licence": {
+   "MIT (withfig/autocomplete Fig spec, src/*.ts)": 20161
+  },
+  "licence_missing": 0,
+  "subjects": {
+   "claims_on_preexisting": 6078,
+   "claims_on_new_allowed": 13573,
+   "proposed_claims": 510,
+   "invented": 0,
+   "invented_samples": [],
+   "existing_subjects": 3138
+  },
+  "by_predicate": {
+   "has_summary": 510,
+   "has_option": 3136,
+   "has_description": 14582,
+   "deviates_from": 1255,
+   "has_value_domain": 678
+  },
+  "by_status": {
+   "proposed": 510,
+   "active": 18396,
+   "conflict": 1255
+  },
+  "by_vtype": {
+   "text": 15092,
+   "record": 5069
+  },
+  "ok": true,
+  "seconds": 0.3
+ },
+ "idempotence": {
+  "re_run_added": 0,
+  "re_run_duplicates": 20161,
+  "re_run_claims": 20161,
+  "ok": true
+ },
+ "seconds": 14.3
+}

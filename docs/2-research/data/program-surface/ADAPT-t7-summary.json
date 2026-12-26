@@ -1,7 +1,7 @@
 {
  "schema": "ADAPT-t7-summary/v1",
- "task": "2-R66a",
- "generated_at": "2026-12-26T16:13:22Z",
+ "task": "2-R66b",
+ "generated_at": "2026-12-26T16:57:28Z",
  "release": "2026-12-26",
  "tier": "T7",
  "sources": {
@@ -643,39 +643,1276 @@
    "validation_ok": true,
    "idempotence_ok": true,
    "unmapped": 46805
+  },
+  "carapace": {
+   "claims": 42268,
+   "added": 0,
+   "by_predicate": {
+    "has_option": 6139,
+    "has_summary": 845,
+    "has_description": 32149,
+    "deviates_from": 1848,
+    "has_value_domain": 1287
+   },
+   "by_status": {
+    "active": 39575,
+    "proposed": 845,
+    "conflict": 1848
+   },
+   "subjects": {
+    "mapped": 32205,
+    "existing": 5344,
+    "new": 26861,
+    "proposed": 845
+   },
+   "conflicts": {
+    "by_predicate": {
+     "deviates_from": 1848
+    },
+    "count": 1848,
+    "agreements": {},
+    "samples": [
+     {
+      "subject": "option:alpine:acpid:short-l",
+      "predicate": "deviates_from",
+      "t7_value": {
+       "claim": "sha256:1cef178903ebeb8999d3a32968952af084bce78937c75733e163f84669b906eb",
+       "subject": "program:alpine:acpid",
+       "predicate": "has_option",
+       "field": "arity",
+       "t1": "one",
+       "t7": "nullary",
+       "form": "-l",
+       "spec": "carapace"
+      },
+      "other_claims": [
+       "sha256:1cef178903ebeb8999d3a32968952af084bce78937c75733e163f84669b906eb"
+      ],
+      "other_tiers": [
+       "T1"
+      ],
+      "other_sources": [
+       "cards-development"
+      ]
+     },
+     {
+      "subject": "option:macos:actool:include-partial-info-plist-localizations",
+      "predicate": "deviates_from",
+      "t7_value": {
+       "claim": "sha256:93d73193a2815073fb12896a050580ba7bd5ef59988f52b8da847640c0b7a9b5",
+       "subject": "program:macos:actool",
+       "predicate": "has_option",
+       "field": "arity",
+       "t1": "one",
+       "t7": "nullary",
+       "form": "--include-partial-info-plist-localizations",
+       "spec": "carapace"
+      },
+      "other_claims": [
+       "sha256:93d73193a2815073fb12896a050580ba7bd5ef59988f52b8da847640c0b7a9b5"
+      ],
+      "other_tiers": [
+       "T1"
+      ],
+      "other_sources": [
+       "cards-development"
+      ]
+     },
+     {
+      "subject": "option:macos:afconvert:short-h",
+      "predicate": "deviates_from",
+      "t7_value": {
+       "claim": "sha256:4f9a3a44533f83b21e63b42ac03ab530573e73b2520e7f54715070367914df32",
+       "subject": "program:macos:afconvert",
+       "predicate": "has_option",
+       "field": "arity",
+       "t1": "one",
+       "t7": "nullary",
+       "form": "-h",
+       "spec": "carapace"
+      },
+      "other_claims": [
+       "sha256:4f9a3a44533f83b21e63b42ac03ab530573e73b2520e7f54715070367914df32"
+      ],
+      "other_tiers": [
+       "T1"
+      ],
+      "other_sources": [
+       "cards"
+      ]
+     },
+     {
+      "subject": "option:macos:afplay:short-h",
+      "predicate": "deviates_from",
+      "t7_value": {
+       "claim": "sha256:1d769e3524790ca612935c4188fb5497f3aa7b7a540983abc00c9e2896779599",
+       "subject": "program:macos:afplay",
+       "predicate": "has_option",
+       "field": "arity",
+       "t1": "one",
+       "t7": "nullary",
+       "form": "-h",
+       "spec": "carapace"
+      },
+      "other_claims": [
+       "sha256:1d769e3524790ca612935c4188fb5497f3aa7b7a540983abc00c9e2896779599"
+      ],
+      "other_tiers": [
+       "T1"
+      ],
+      "other_sources": [
+       "cards"
+      ]
+     },
+     {
+      "subject": "option:debian:apt:host-architecture",
+      "predicate": "deviates_from",
+      "t7_value": {
+       "claim": "sha256:a0d0d8c8548a0aaa44b4ba9126d934411be02d418e6a7958eebff67981c02caf",
+       "subject": "program:debian:apt",
+       "predicate": "has_option",
+       "field": "arity",
+       "t1": "nullary",
+       "t7": "one",
+       "form": "--host-architecture",
+       "spec": "carapace"
+      },
+      "other_claims": [
+       "sha256:a0d0d8c8548a0aaa44b4ba9126d934411be02d418e6a7958eebff67981c02caf"
+      ],
+      "other_tiers": [
+       "T1"
+      ],
+      "other_sources": [
+       "cards-development"
+      ]
+     },
+     {
+      "subject": "option:debian:apt:target-release",
+      "predicate": "deviates_from",
+      "t7_value": {
+       "claim": "sha256:db509811d2e7238e7d23641fcd8328c5c1c4e2a3a9cdf0042712b2315139657a",
+       "subject": "program:debian:apt",
+       "predicate": "has_option",
+       "field": "arity",
+       "t1": "nullary",
+       "t7": "one",
+       "form": "--target-release",
+       "spec": "carapace"
+      },
+      "other_claims": [
+       "sha256:db509811d2e7238e7d23641fcd8328c5c1c4e2a3a9cdf0042712b2315139657a"
+      ],
+      "other_tiers": [
+       "T1"
+      ],
+      "other_sources": [
+       "cards-development"
+      ]
+     },
+     {
+      "subject": "option:ubuntu:apt:config-file",
+      "predicate": "deviates_from",
+      "t7_value": {
+       "claim": "sha256:ed31728df3a28b2210628492f45fd477f38ede3f54eca302ae32a440156bc253",
+       "subject": "program:ubuntu:apt",
+       "predicate": "has_option",
+       "field": "arity",
+       "t1": "nullary",
+       "t7": "one",
+       "form": "-c",
+       "spec": "carapace"
+      },
+      "other_claims": [
+       "sha256:ed31728df3a28b2210628492f45fd477f38ede3f54eca302ae32a440156bc253"
+      ],
+      "other_tiers": [
+       "T1"
+      ],
+      "other_sources": [
+       "cards-development"
+      ]
+     },
+     {
+      "subject": "option:ubuntu:apt:host-architecture",
+      "predicate": "deviates_from",
+      "t7_value": {
+       "claim": "sha256:6163debc7f1bfb6582f67ca560113b80e16b3570b512e58ccaa6a5de24008906",
+       "subject": "program:ubuntu:apt",
+       "predicate": "has_option",
+       "field": "arity",
+       "t1": "nullary",
+       "t7": "one",
+       "form": "--host-architecture",
+       "spec": "carapace"
+      },
+      "other_claims": [
+       "sha256:6163debc7f1bfb6582f67ca560113b80e16b3570b512e58ccaa6a5de24008906"
+      ],
+      "other_tiers": [
+       "T1"
+      ],
+      "other_sources": [
+       "cards-development"
+      ]
+     },
+     {
+      "subject": "option:ubuntu:apt:option",
+      "predicate": "deviates_from",
+      "t7_value": {
+       "claim": "sha256:1f1eca8db1cdea1aa3c97531700cc71028c931d423c5d32dd7c15d2684dcbaf6",
+       "subject": "program:ubuntu:apt",
+       "predicate": "has_option",
+       "field": "arity",
+       "t1": "nullary",
+       "t7": "one",
+       "form": "--option",
+       "spec": "carapace"
+      },
+      "other_claims": [
+       "sha256:1f1eca8db1cdea1aa3c97531700cc71028c931d423c5d32dd7c15d2684dcbaf6"
+      ],
+      "other_tiers": [
+       "T1"
+      ],
+      "other_sources": [
+       "cards-development"
+      ]
+     },
+     {
+      "subject": "option:ubuntu:apt:target-release",
+      "predicate": "deviates_from",
+      "t7_value": {
+       "claim": "sha256:1475d70a93c07f98f5148bd584b37e545f3d7ef8812dc43683a644a54db394ae",
+       "subject": "program:ubuntu:apt",
+       "predicate": "has_option",
+       "field": "arity",
+       "t1": "nullary",
+       "t7": "one",
+       "form": "--target-release",
+       "spec": "carapace"
+      },
+      "other_claims": [
+       "sha256:1475d70a93c07f98f5148bd584b37e545f3d7ef8812dc43683a644a54db394ae"
+      ],
+      "other_tiers": [
+       "T1"
+      ],
+      "other_sources": [
+       "cards-development"
+      ]
+     },
+     {
+      "subject": "option:debian:apt-cache:config-file",
+      "predicate": "deviates_from",
+      "t7_value": {
+       "claim": "sha256:6abf0befbee99794458e0532c5ae9ddfeadab9e7088ddca7b98c9d81bc0d8aa3",
+       "subject": "program:debian:apt-cache",
+       "predicate": "has_option",
+       "field": "arity",
+       "t1": "nullary",
+       "t7": "one",
+       "form": "--config-file",
+       "spec": "carapace"
+      },
+      "other_claims": [
+       "sha256:6abf0befbee99794458e0532c5ae9ddfeadab9e7088ddca7b98c9d81bc0d8aa3"
+      ],
+      "other_tiers": [
+       "T1"
+      ],
+      "other_sources": [
+       "cards-development"
+      ]
+     },
+     {
+      "subject": "option:debian:apt-cache:option",
+      "predicate": "deviates_from",
+      "t7_value": {
+       "claim": "sha256:59bf61eb326c0079430aade9a5d10d4fa9b003e992b038773dfeace7d4b1194b",
+       "subject": "program:debian:apt-cache",
+       "predicate": "has_option",
+       "field": "arity",
+       "t1": "nullary",
+       "t7": "one",
+       "form": "--option",
+       "spec": "carapace"
+      },
+      "other_claims": [
+       "sha256:59bf61eb326c0079430aade9a5d10d4fa9b003e992b038773dfeace7d4b1194b"
+      ],
+      "other_tiers": [
+       "T1"
+      ],
+      "other_sources": [
+       "cards-development"
+      ]
+     },
+     {
+      "subject": "option:debian:apt-cache:pkg-cache",
+      "predicate": "deviates_from",
+      "t7_value": {
+       "claim": "sha256:9a3da81dccd9e7cc7fcb4ae73f6afcdd476af217515847ac2cc8f60e1e30ac33",
+       "subject": "program:debian:apt-cache",
+       "predicate": "has_option",
+       "field": "arity",
+       "t1": "nullary",
+       "t7": "one",
+       "form": "--pkg-cache",
+       "spec": "carapace"
+      },
+      "other_claims": [
+       "sha256:9a3da81dccd9e7cc7fcb4ae73f6afcdd476af217515847ac2cc8f60e1e30ac33"
+      ],
+      "other_tiers": [
+       "T1"
+      ],
+      "other_sources": [
+       "cards-development"
+      ]
+     },
+     {
+      "subject": "option:debian:apt-cache:src-cache",
+      "predicate": "deviates_from",
+      "t7_value": {
+       "claim": "sha256:7ce8aa6774b99eaba1141f238d9ea9fc768767c5bf9f90ec1527bb04b6c6b388",
+       "subject": "program:debian:apt-cache",
+       "predicate": "has_option",
+       "field": "arity",
+       "t1": "nullary",
+       "t7": "one",
+       "form": "--src-cache",
+       "spec": "carapace"
+      },
+      "other_claims": [
+       "sha256:7ce8aa6774b99eaba1141f238d9ea9fc768767c5bf9f90ec1527bb04b6c6b388"
+      ],
+      "other_tiers": [
+       "T1"
+      ],
+      "other_sources": [
+       "cards-development"
+      ]
+     },
+     {
+      "subject": "option:ubuntu:apt-cache:config-file",
+      "predicate": "deviates_from",
+      "t7_value": {
+       "claim": "sha256:21713ccea7caa3fd924abe07be8cd4f665492eeba86c1522c0ef126eadb8c0a0",
+       "subject": "program:ubuntu:apt-cache",
+       "predicate": "has_option",
+       "field": "arity",
+       "t1": "nullary",
+       "t7": "one",
+       "form": "--config-file",
+       "spec": "carapace"
+      },
+      "other_claims": [
+       "sha256:21713ccea7caa3fd924abe07be8cd4f665492eeba86c1522c0ef126eadb8c0a0"
+      ],
+      "other_tiers": [
+       "T1"
+      ],
+      "other_sources": [
+       "cards-development"
+      ]
+     },
+     {
+      "subject": "option:ubuntu:apt-cache:option",
+      "predicate": "deviates_from",
+      "t7_value": {
+       "claim": "sha256:1baeaee9a39e21757375826d7b2bf01cdfd9591bc6c9b69763f470f200c72ca4",
+       "subject": "program:ubuntu:apt-cache",
+       "predicate": "has_option",
+       "field": "arity",
+       "t1": "nullary",
+       "t7": "one",
+       "form": "--option",
+       "spec": "carapace"
+      },
+      "other_claims": [
+       "sha256:1baeaee9a39e21757375826d7b2bf01cdfd9591bc6c9b69763f470f200c72ca4"
+      ],
+      "other_tiers": [
+       "T1"
+      ],
+      "other_sources": [
+       "cards-development"
+      ]
+     },
+     {
+      "subject": "option:ubuntu:apt-cache:pkg-cache",
+      "predicate": "deviates_from",
+      "t7_value": {
+       "claim": "sha256:3c63df332be7fcfbe5b57f8ee057fb756376023cf32a12ae53e282f8234e142f",
+       "subject": "program:ubuntu:apt-cache",
+       "predicate": "has_option",
+       "field": "arity",
+       "t1": "nullary",
+       "t7": "one",
+       "form": "--pkg-cache",
+       "spec": "carapace"
+      },
+      "other_claims": [
+       "sha256:3c63df332be7fcfbe5b57f8ee057fb756376023cf32a12ae53e282f8234e142f"
+      ],
+      "other_tiers": [
+       "T1"
+      ],
+      "other_sources": [
+       "cards-development"
+      ]
+     },
+     {
+      "subject": "option:ubuntu:apt-cache:src-cache",
+      "predicate": "deviates_from",
+      "t7_value": {
+       "claim": "sha256:c446b2db1c036b1bc54da22c9c777e305e264191df2b5b646ac3d0dfe21b099c",
+       "subject": "program:ubuntu:apt-cache",
+       "predicate": "has_option",
+       "field": "arity",
+       "t1": "nullary",
+       "t7": "one",
+       "form": "--src-cache",
+       "spec": "carapace"
+      },
+      "other_claims": [
+       "sha256:c446b2db1c036b1bc54da22c9c777e305e264191df2b5b646ac3d0dfe21b099c"
+      ],
+      "other_tiers": [
+       "T1"
+      ],
+      "other_sources": [
+       "cards-development"
+      ]
+     },
+     {
+      "subject": "option:macos:arch:short-c",
+      "predicate": "deviates_from",
+      "t7_value": {
+       "claim": "sha256:4157096c93cc4f406639270b25a027dfd4933402fa6b27ac2c9e2c3816f5b34d",
+       "subject": "program:macos:arch",
+       "predicate": "has_option",
+       "field": "arity",
+       "t1": "one",
+       "t7": "nullary",
+       "form": "-c",
+       "spec": "carapace"
+      },
+      "other_claims": [
+       "sha256:4157096c93cc4f406639270b25a027dfd4933402fa6b27ac2c9e2c3816f5b34d"
+      ],
+      "other_tiers": [
+       "T1"
+      ],
+      "other_sources": [
+       "cards"
+      ]
+     },
+     {
+      "subject": "option:macos:arch:print-help",
+      "predicate": "deviates_from",
+      "t7_value": {
+       "claim": "sha256:482341bcdbaaa0af2d3b460ce3ba31c52d68a2e4d1375dd9c993acdb1e24ea38",
+       "subject": "program:macos:arch",
+       "predicate": "has_option",
+       "field": "arity",
+       "t1": "one",
+       "t7": "nullary",
+       "form": "-h",
+       "spec": "carapace"
+      },
+      "other_claims": [
+       "sha256:482341bcdbaaa0af2d3b460ce3ba31c52d68a2e4d1375dd9c993acdb1e24ea38"
+      ],
+      "other_tiers": [
+       "T1"
+      ],
+      "other_sources": [
+       "cards"
+      ]
+     },
+     {
+      "subject": "option:macos:assetutil:info",
+      "predicate": "deviates_from",
+      "t7_value": {
+       "claim": "sha256:3b0489f7056574b0ed9375a18f4b73d18f3405cd4a6cb7baaf73664755ed6c32",
+       "subject": "program:macos:assetutil",
+       "predicate": "has_option",
+       "field": "arity",
+       "t1": "one",
+       "t7": "nullary",
+       "form": "-I",
+       "spec": "carapace"
+      },
+      "other_claims": [
+       "sha256:3b0489f7056574b0ed9375a18f4b73d18f3405cd4a6cb7baaf73664755ed6c32"
+      ],
+      "other_tiers": [
+       "T1"
+      ],
+      "other_sources": [
+       "cards"
+      ]
+     },
+     {
+      "subject": "option:macos:assetutil:memory",
+      "predicate": "deviates_from",
+      "t7_value": {
+       "claim": "sha256:94944c13db2df319c89b77ae19955b6d031bf9167ee56602fd756f3ff114866d",
+       "subject": "program:macos:assetutil",
+       "predicate": "has_option",
+       "field": "arity",
+       "t1": "one",
+       "t7": "nullary",
+       "form": "-M",
+       "spec": "carapace"
+      },
+      "other_claims": [
+       "sha256:94944c13db2df319c89b77ae19955b6d031bf9167ee56602fd756f3ff114866d"
+      ],
+      "other_tiers": [
+       "T1"
+      ],
+      "other_sources": [
+       "cards"
+      ]
+     },
+     {
+      "subject": "option:macos:assetutil:compare-thinning",
+      "predicate": "deviates_from",
+      "t7_value": {
+       "claim": "sha256:3ebd45abb628431c23669306303765995cec98aee2ec080935e69ba6938420ac",
+       "subject": "program:macos:assetutil",
+       "predicate": "has_option",
+       "field": "arity",
+       "t1": "one",
+       "t7": "nullary",
+       "form": "-T",
+       "spec": "carapace"
+      },
+      "other_claims": [
+       "sha256:3ebd45abb628431c23669306303765995cec98aee2ec080935e69ba6938420ac"
+      ],
+      "other_tiers": [
+       "T1"
+      ],
+      "other_sources": [
+       "cards"
+      ]
+     },
+     {
+      "subject": "option:macos:assetutil:hostedidioms",
+      "predicate": "deviates_from",
+      "t7_value": {
+       "claim": "sha256:56a09e0ae8613bb5fada9975e66e1db6ccf5e02996e7729cba31e4841fc45ce7",
+       "subject": "program:macos:assetutil",
+       "predicate": "has_option",
+       "field": "arity",
+       "t1": "one",
+       "t7": "nullary",
+       "form": "-h",
+       "spec": "carapace"
+      },
+      "other_claims": [
+       "sha256:56a09e0ae8613bb5fada9975e66e1db6ccf5e02996e7729cba31e4841fc45ce7"
+      ],
+      "other_tiers": [
+       "T1"
+      ],
+      "other_sources": [
+       "cards"
+      ]
+     },
+     {
+      "subject": "option:macos:at:short-c",
+      "predicate": "deviates_from",
+      "t7_value": {
+       "claim": "sha256:de0dfb59fb93a520fb46d7cc57dd8d767f3b61be1432c2c3dcb331dbaaee1652",
+       "subject": "program:macos:at",
+       "predicate": "has_option",
+       "field": "arity",
+       "t1": "one",
+       "t7": "nullary",
+       "form": "-c",
+       "spec": "carapace"
+      },
+      "other_claims": [
+       "sha256:de0dfb59fb93a520fb46d7cc57dd8d767f3b61be1432c2c3dcb331dbaaee1652"
+      ],
+      "other_tiers": [
+       "T1"
+      ],
+      "other_sources": [
+       "cards"
+      ]
+     }
+    ]
+   },
+   "licence": "MIT (carapace-sh/carapace-bin)",
+   "ledger": {
+    "file": "data/claims/carapace/2026-12-26.jsonl",
+    "sha256": "7e314ad897a692592669e3c8e0ad482fa7de97370d82d11f8522b404a99395cc",
+    "bytes": 42085365,
+    "claims": 42268
+   },
+   "validation_ok": true,
+   "idempotence_ok": true,
+   "unmapped": 845
+  },
+  "fig": {
+   "claims": 20161,
+   "added": 0,
+   "by_predicate": {
+    "has_summary": 510,
+    "has_option": 3136,
+    "has_description": 14582,
+    "deviates_from": 1255,
+    "has_value_domain": 678
+   },
+   "by_status": {
+    "proposed": 510,
+    "active": 18396,
+    "conflict": 1255
+   },
+   "subjects": {
+    "mapped": 14972,
+    "existing": 3138,
+    "new": 11834,
+    "proposed": 510
+   },
+   "conflicts": {
+    "by_predicate": {
+     "deviates_from": 1255
+    },
+    "count": 1255,
+    "agreements": {},
+    "samples": [
+     {
+      "subject": "option:macos:afplay:short-h",
+      "predicate": "deviates_from",
+      "t7_value": {
+       "claim": "sha256:1d769e3524790ca612935c4188fb5497f3aa7b7a540983abc00c9e2896779599",
+       "subject": "program:macos:afplay",
+       "predicate": "has_option",
+       "field": "arity",
+       "t1": "one",
+       "t7": "nullary",
+       "form": "-h",
+       "spec": "fig"
+      },
+      "other_claims": [
+       "sha256:1d769e3524790ca612935c4188fb5497f3aa7b7a540983abc00c9e2896779599"
+      ],
+      "other_tiers": [
+       "T1"
+      ],
+      "other_sources": [
+       "cards"
+      ]
+     },
+     {
+      "subject": "option:alpine:arch:short-d",
+      "predicate": "deviates_from",
+      "t7_value": {
+       "claim": "sha256:8b926a04a9b187fdc5a54b64804e284f5f7478e066fc49118a9ac26cf6e5dd11",
+       "subject": "program:alpine:arch",
+       "predicate": "has_option",
+       "field": "arity",
+       "t1": "nullary",
+       "t7": "one",
+       "form": "-d",
+       "spec": "fig"
+      },
+      "other_claims": [
+       "sha256:8b926a04a9b187fdc5a54b64804e284f5f7478e066fc49118a9ac26cf6e5dd11"
+      ],
+      "other_tiers": [
+       "T1"
+      ],
+      "other_sources": [
+       "cards-development"
+      ]
+     },
+     {
+      "subject": "option:debian:arch:short-d",
+      "predicate": "deviates_from",
+      "t7_value": {
+       "claim": "sha256:1ed1e3adc7441224f53b116952018e11436f5aef308d68ae4938ccb68805281a",
+       "subject": "program:debian:arch",
+       "predicate": "has_option",
+       "field": "arity",
+       "t1": "nullary",
+       "t7": "one",
+       "form": "-d",
+       "spec": "fig"
+      },
+      "other_claims": [
+       "sha256:1ed1e3adc7441224f53b116952018e11436f5aef308d68ae4938ccb68805281a"
+      ],
+      "other_tiers": [
+       "T1"
+      ],
+      "other_sources": [
+       "cards-development"
+      ]
+     },
+     {
+      "subject": "option:macos:arch:short-c",
+      "predicate": "deviates_from",
+      "t7_value": {
+       "claim": "sha256:4157096c93cc4f406639270b25a027dfd4933402fa6b27ac2c9e2c3816f5b34d",
+       "subject": "program:macos:arch",
+       "predicate": "has_option",
+       "field": "arity",
+       "t1": "one",
+       "t7": "nullary",
+       "form": "-c",
+       "spec": "fig"
+      },
+      "other_claims": [
+       "sha256:4157096c93cc4f406639270b25a027dfd4933402fa6b27ac2c9e2c3816f5b34d"
+      ],
+      "other_tiers": [
+       "T1"
+      ],
+      "other_sources": [
+       "cards"
+      ]
+     },
+     {
+      "subject": "option:macos:arch:print-help",
+      "predicate": "deviates_from",
+      "t7_value": {
+       "claim": "sha256:482341bcdbaaa0af2d3b460ce3ba31c52d68a2e4d1375dd9c993acdb1e24ea38",
+       "subject": "program:macos:arch",
+       "predicate": "has_option",
+       "field": "arity",
+       "t1": "one",
+       "t7": "nullary",
+       "form": "-h",
+       "spec": "fig"
+      },
+      "other_claims": [
+       "sha256:482341bcdbaaa0af2d3b460ce3ba31c52d68a2e4d1375dd9c993acdb1e24ea38"
+      ],
+      "other_tiers": [
+       "T1"
+      ],
+      "other_sources": [
+       "cards"
+      ]
+     },
+     {
+      "subject": "option:ubuntu:arch:short-d",
+      "predicate": "deviates_from",
+      "t7_value": {
+       "claim": "sha256:ec6385d3cc01e82c72d01a897ac69f43bd7ff167b35a366906078628a1db697d",
+       "subject": "program:ubuntu:arch",
+       "predicate": "has_option",
+       "field": "arity",
+       "t1": "nullary",
+       "t7": "one",
+       "form": "-d",
+       "spec": "fig"
+      },
+      "other_claims": [
+       "sha256:ec6385d3cc01e82c72d01a897ac69f43bd7ff167b35a366906078628a1db697d"
+      ],
+      "other_tiers": [
+       "T1"
+      ],
+      "other_sources": [
+       "cards-development"
+      ]
+     },
+     {
+      "subject": "option:macos:banner:short-t",
+      "predicate": "deviates_from",
+      "t7_value": {
+       "claim": "sha256:0c4b339f48a803bb5954dc35f42fc7da3dae75d952f37d46787fad98aeebdd4a",
+       "subject": "program:macos:banner",
+       "predicate": "has_option",
+       "field": "arity",
+       "t1": "one",
+       "t7": "nullary",
+       "form": "-t",
+       "spec": "fig"
+      },
+      "other_claims": [
+       "sha256:0c4b339f48a803bb5954dc35f42fc7da3dae75d952f37d46787fad98aeebdd4a"
+      ],
+      "other_tiers": [
+       "T1"
+      ],
+      "other_sources": [
+       "cards"
+      ]
+     },
+     {
+      "subject": "option:macos:banner:short-d",
+      "predicate": "deviates_from",
+      "t7_value": {
+       "claim": "sha256:5011bd7e49086306a3e294f94c79680b27b21d07cd804994b5d2bbd3a2e29730",
+       "subject": "program:macos:banner",
+       "predicate": "has_option",
+       "field": "arity",
+       "t1": "one",
+       "t7": "nullary",
+       "form": "-d",
+       "spec": "fig"
+      },
+      "other_claims": [
+       "sha256:5011bd7e49086306a3e294f94c79680b27b21d07cd804994b5d2bbd3a2e29730"
+      ],
+      "other_tiers": [
+       "T1"
+      ],
+      "other_sources": [
+       "cards"
+      ]
+     },
+     {
+      "subject": "option:macos:banner:short-w",
+      "predicate": "deviates_from",
+      "t7_value": {
+       "claim": "sha256:ae4da975a2e83f4799235db50c5aad7dcd0ef238f947f6c96dfbf4a6c5c6f285",
+       "subject": "program:macos:banner",
+       "predicate": "has_option",
+       "field": "arity",
+       "t1": "one",
+       "t7": "nullary",
+       "form": "-w",
+       "spec": "fig"
+      },
+      "other_claims": [
+       "sha256:ae4da975a2e83f4799235db50c5aad7dcd0ef238f947f6c96dfbf4a6c5c6f285"
+      ],
+      "other_tiers": [
+       "T1"
+      ],
+      "other_sources": [
+       "cards"
+      ]
+     },
+     {
+      "subject": "option:arch:base64:ignore-garbage",
+      "predicate": "deviates_from",
+      "t7_value": {
+       "claim": "sha256:53cccc8657cf6487bd3bc4490aaa714a9dca379c7f487bf0ca79ba1fca01f67d",
+       "subject": "program:arch:base64",
+       "predicate": "has_option",
+       "field": "arity",
+       "t1": "nullary",
+       "t7": "one",
+       "form": "-i",
+       "spec": "fig"
+      },
+      "other_claims": [
+       "sha256:53cccc8657cf6487bd3bc4490aaa714a9dca379c7f487bf0ca79ba1fca01f67d"
+      ],
+      "other_tiers": [
+       "T1"
+      ],
+      "other_sources": [
+       "cards-development"
+      ]
+     },
+     {
+      "subject": "option:debian:base64:ignore-garbage",
+      "predicate": "deviates_from",
+      "t7_value": {
+       "claim": "sha256:ab1e8dc18fc20c424f2d499e8afe1d12d3871ef96cdd88fde6a33fd8b703c49a",
+       "subject": "program:debian:base64",
+       "predicate": "has_option",
+       "field": "arity",
+       "t1": "nullary",
+       "t7": "one",
+       "form": "-i",
+       "spec": "fig"
+      },
+      "other_claims": [
+       "sha256:ab1e8dc18fc20c424f2d499e8afe1d12d3871ef96cdd88fde6a33fd8b703c49a"
+      ],
+      "other_tiers": [
+       "T1"
+      ],
+      "other_sources": [
+       "cards-development"
+      ]
+     },
+     {
+      "subject": "option:fedora:base64:ignore-garbage",
+      "predicate": "deviates_from",
+      "t7_value": {
+       "claim": "sha256:6a964b62df5e785ad3e0ec88c90a1d06ae4dc455eebc219a827d26f9d0af3e01",
+       "subject": "program:fedora:base64",
+       "predicate": "has_option",
+       "field": "arity",
+       "t1": "nullary",
+       "t7": "one",
+       "form": "-i",
+       "spec": "fig"
+      },
+      "other_claims": [
+       "sha256:6a964b62df5e785ad3e0ec88c90a1d06ae4dc455eebc219a827d26f9d0af3e01"
+      ],
+      "other_tiers": [
+       "T1"
+      ],
+      "other_sources": [
+       "cards-development"
+      ]
+     },
+     {
+      "subject": "option:gentoo:base64:ignore-garbage",
+      "predicate": "deviates_from",
+      "t7_value": {
+       "claim": "sha256:d57fd8aa219b82c0423c6e173c04b4361d2938b466f478fd4fa4019917485547",
+       "subject": "program:gentoo:base64",
+       "predicate": "has_option",
+       "field": "arity",
+       "t1": "nullary",
+       "t7": "one",
+       "form": "-i",
+       "spec": "fig"
+      },
+      "other_claims": [
+       "sha256:d57fd8aa219b82c0423c6e173c04b4361d2938b466f478fd4fa4019917485547"
+      ],
+      "other_tiers": [
+       "T1"
+      ],
+      "other_sources": [
+       "cards-development"
+      ]
+     },
+     {
+      "subject": "option:ubuntu:base64:ignore-garbage",
+      "predicate": "deviates_from",
+      "t7_value": {
+       "claim": "sha256:05c3e73018b81c6335e10a2dfd83e57b7c124eadf5d3bd04b41549ce2b8987ec",
+       "subject": "program:ubuntu:base64",
+       "predicate": "has_option",
+       "field": "arity",
+       "t1": "nullary",
+       "t7": "one",
+       "form": "-i",
+       "spec": "fig"
+      },
+      "other_claims": [
+       "sha256:05c3e73018b81c6335e10a2dfd83e57b7c124eadf5d3bd04b41549ce2b8987ec"
+      ],
+      "other_tiers": [
+       "T1"
+      ],
+      "other_sources": [
+       "cards-development"
+      ]
+     },
+     {
+      "subject": "option:macos:basename:a",
+      "predicate": "deviates_from",
+      "t7_value": {
+       "claim": "sha256:eb5fe5f4d1f89caf2060ba5467c996145f425621f931271d5ab0b5966ecfabbd",
+       "subject": "program:macos:basename",
+       "predicate": "has_option",
+       "field": "arity",
+       "t1": "one",
+       "t7": "nullary",
+       "form": "-a",
+       "spec": "fig"
+      },
+      "other_claims": [
+       "sha256:eb5fe5f4d1f89caf2060ba5467c996145f425621f931271d5ab0b5966ecfabbd"
+      ],
+      "other_tiers": [
+       "T1"
+      ],
+      "other_sources": [
+       "cards"
+      ]
+     },
+     {
+      "subject": "option:alpine:cal:short-m",
+      "predicate": "deviates_from",
+      "t7_value": {
+       "claim": "sha256:05c4adb293af381e00f2c033b23bdfd06fba06eb6bd149c9bc1df335d0e8b5cc",
+       "subject": "program:alpine:cal",
+       "predicate": "has_option",
+       "field": "arity",
+       "t1": "nullary",
+       "t7": "one",
+       "form": "-m",
+       "spec": "fig"
+      },
+      "other_claims": [
+       "sha256:05c4adb293af381e00f2c033b23bdfd06fba06eb6bd149c9bc1df335d0e8b5cc"
+      ],
+      "other_tiers": [
+       "T1"
+      ],
+      "other_sources": [
+       "cards-development"
+      ]
+     },
+     {
+      "subject": "option:arch:cal:monday",
+      "predicate": "deviates_from",
+      "t7_value": {
+       "claim": "sha256:c488582fc9ea4aebb24944985080dfce9703fb8952f3ef6fc267997c36692db1",
+       "subject": "program:arch:cal",
+       "predicate": "has_option",
+       "field": "arity",
+       "t1": "nullary",
+       "t7": "one",
+       "form": "-m",
+       "spec": "fig"
+      },
+      "other_claims": [
+       "sha256:c488582fc9ea4aebb24944985080dfce9703fb8952f3ef6fc267997c36692db1"
+      ],
+      "other_tiers": [
+       "T1"
+      ],
+      "other_sources": [
+       "cards-development"
+      ]
+     },
+     {
+      "subject": "option:fedora:cal:monday",
+      "predicate": "deviates_from",
+      "t7_value": {
+       "claim": "sha256:701a547e3d82a0cc78ffcc17252de46d4244f851d025b1ac157a2cd3c05e2975",
+       "subject": "program:fedora:cal",
+       "predicate": "has_option",
+       "field": "arity",
+       "t1": "nullary",
+       "t7": "one",
+       "form": "-m",
+       "spec": "fig"
+      },
+      "other_claims": [
+       "sha256:701a547e3d82a0cc78ffcc17252de46d4244f851d025b1ac157a2cd3c05e2975"
+      ],
+      "other_tiers": [
+       "T1"
+      ],
+      "other_sources": [
+       "cards-development"
+      ]
+     },
+     {
+      "subject": "option:gentoo:cal:monday",
+      "predicate": "deviates_from",
+      "t7_value": {
+       "claim": "sha256:2bfe926a59ac7cfdfe4994f81ca6f0dc93309addc6bad43fbe3d0af4a13175e0",
+       "subject": "program:gentoo:cal",
+       "predicate": "has_option",
+       "field": "arity",
+       "t1": "nullary",
+       "t7": "one",
+       "form": "-m",
+       "spec": "fig"
+      },
+      "other_claims": [
+       "sha256:2bfe926a59ac7cfdfe4994f81ca6f0dc93309addc6bad43fbe3d0af4a13175e0"
+      ],
+      "other_tiers": [
+       "T1"
+      ],
+      "other_sources": [
+       "cards-development"
+      ]
+     },
+     {
+      "subject": "option:nixos:cal:year",
+      "predicate": "deviates_from",
+      "t7_value": {
+       "claim": "sha256:a4219cd9c18b817605721fc362bdbe1c6c8def090c659dbb2207219e43c6f852",
+       "subject": "program:nixos:cal",
+       "predicate": "has_option",
+       "field": "arity",
+       "t1": "one",
+       "t7": "nullary",
+       "form": "-y",
+       "spec": "fig"
+      },
+      "other_claims": [
+       "sha256:a4219cd9c18b817605721fc362bdbe1c6c8def090c659dbb2207219e43c6f852"
+      ],
+      "other_tiers": [
+       "T1"
+      ],
+      "other_sources": [
+       "cards-development"
+      ]
+     },
+     {
+      "subject": "option:opensuse:cal:monday",
+      "predicate": "deviates_from",
+      "t7_value": {
+       "claim": "sha256:0e679441181716bd02b7cef3d4dccbc93f5b40d6a70364aa4684f52f0b65e1ee",
+       "subject": "program:opensuse:cal",
+       "predicate": "has_option",
+       "field": "arity",
+       "t1": "nullary",
+       "t7": "one",
+       "form": "-m",
+       "spec": "fig"
+      },
+      "other_claims": [
+       "sha256:0e679441181716bd02b7cef3d4dccbc93f5b40d6a70364aa4684f52f0b65e1ee"
+      ],
+      "other_tiers": [
+       "T1"
+      ],
+      "other_sources": [
+       "cards-development"
+      ]
+     },
+     {
+      "subject": "option:nixos:chsh:print-help",
+      "predicate": "deviates_from",
+      "t7_value": {
+       "claim": "sha256:d795c70ce21a54be4a1f0969550b6c0aede254c0f6bff0936301ae25e3307c32",
+       "subject": "program:nixos:chsh",
+       "predicate": "has_option",
+       "field": "arity",
+       "t1": "one",
+       "t7": "nullary",
+       "form": "--help",
+       "spec": "fig"
+      },
+      "other_claims": [
+       "sha256:d795c70ce21a54be4a1f0969550b6c0aede254c0f6bff0936301ae25e3307c32"
+      ],
+      "other_tiers": [
+       "T1"
+      ],
+      "other_sources": [
+       "cards-development"
+      ]
+     },
+     {
+      "subject": "option:alpine:cmake:print-help",
+      "predicate": "deviates_from",
+      "t7_value": {
+       "claim": "sha256:a1006a73590e0942bc02f5a2890ef75d32e28cea93c9d75188845751a40e0cf4",
+       "subject": "program:alpine:cmake",
+       "predicate": "has_option",
+       "field": "arity",
+       "t1": "one",
+       "t7": "nullary",
+       "form": "--help",
+       "spec": "fig"
+      },
+      "other_claims": [
+       "sha256:a1006a73590e0942bc02f5a2890ef75d32e28cea93c9d75188845751a40e0cf4"
+      ],
+      "other_tiers": [
+       "T1"
+      ],
+      "other_sources": [
+       "cards-development"
+      ]
+     },
+     {
+      "subject": "option:alpine:cmake:l",
+      "predicate": "deviates_from",
+      "t7_value": {
+       "claim": "sha256:a2cb4674cab3b1bb0e3c10f296a9a287bed6ee92cae076121892cf91c7b82a89",
+       "subject": "program:alpine:cmake",
+       "predicate": "has_option",
+       "field": "arity",
+       "t1": "one",
+       "t7": "nullary",
+       "form": "-L",
+       "spec": "fig"
+      },
+      "other_claims": [
+       "sha256:a2cb4674cab3b1bb0e3c10f296a9a287bed6ee92cae076121892cf91c7b82a89"
+      ],
+      "other_tiers": [
+       "T1"
+      ],
+      "other_sources": [
+       "cards-development"
+      ]
+     },
+     {
+      "subject": "option:arch:cmake:print-help",
+      "predicate": "deviates_from",
+      "t7_value": {
+       "claim": "sha256:ab5c3e5c83ffcd186e16f2f2ec8703b726374abac0386c54df927912b6a126b5",
+       "subject": "program:arch:cmake",
+       "predicate": "has_option",
+       "field": "arity",
+       "t1": "one",
+       "t7": "nullary",
+       "form": "--help",
+       "spec": "fig"
+      },
+      "other_claims": [
+       "sha256:ab5c3e5c83ffcd186e16f2f2ec8703b726374abac0386c54df927912b6a126b5"
+      ],
+      "other_tiers": [
+       "T1"
+      ],
+      "other_sources": [
+       "cards-development"
+      ]
+     }
+    ]
+   },
+   "licence": "MIT (withfig/autocomplete, archived 2025-05-05)",
+   "ledger": {
+    "file": "data/claims/fig/2026-12-26.jsonl",
+    "sha256": "11072a4468a54321497fc92ce4d3b6ecd76101464f57746448c7ff7b61558ded",
+    "bytes": 19245525,
+    "claims": 20161
+   },
+   "validation_ok": true,
+   "idempotence_ok": true,
+   "unmapped": 510
   }
  },
  "ledger_t7": {
-  "claims": 221414,
+  "claims": 283843,
   "by_source": {
+   "carapace": 42268,
+   "fig": 20161,
    "homebrew": 64421,
    "nix": 93532,
    "tldr": 59454,
    "ubuntu-cnf": 4007
   },
   "by_predicate": {
+   "has_description": 74993,
    "has_example": 34728,
    "has_type": 28265,
-   "has_description": 28262,
    "has_default": 26348,
    "intent_example": 24071,
    "pkg_desc": 16771,
    "has_version": 16771,
    "has_homepage": 16771,
-   "has_summary": 11312,
+   "has_summary": 12667,
+   "has_option": 9275,
    "has_licence": 8802,
    "requires": 4556,
    "owned_by_package": 4007,
+   "deviates_from": 3103,
+   "has_value_domain": 1965,
    "pkg_caveats": 750
   },
   "by_status": {
-   "active": 213169,
-   "conflict": 634,
-   "proposed": 7611
+   "active": 271140,
+   "conflict": 3737,
+   "proposed": 8966
   },
-  "share_of_ledger": 0.11421
+  "share_of_ledger": 0.14184
  },
- "ledger_total_claims": 1938704,
+ "ledger_total_claims": 2001133,
  "checks": {
   "all_validations_ok": true,
   "all_idempotent": true

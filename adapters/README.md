@@ -12,8 +12,9 @@ source → adapter (fetch + normalise + snapshot hash + licence)      adapters/c
 ```
 
 ```bash
-python3 adapters/run.py all                 # tldr, homebrew, nix, ubuntu-cnf (≈1 min, second pass 0 added)
+python3 adapters/run.py all                 # tldr, homebrew, nix, ubuntu-cnf, carapace, fig (second pass 0 added)
 python3 adapters/run.py tldr                # one source
+python3 adapters/run.py carapace            # carapace-bin completion specs (2-R66b)
 python3 adapters/run.py all --ledger-docs   # also refresh docs/2-research/data/claims/CLAIMS-{stats,validation}.json (≈2 min)
 ```
 
@@ -26,7 +27,10 @@ python3 adapters/run.py all --ledger-docs   # also refresh docs/2-research/data/
 | `homebrew.py` | `formulae.brew.sh` `formula.json` + `cask.json` → `package:brew:<name>` / `package:brew-cask:<token>`: `pkg_desc`, `pkg_caveats`, `has_version`, `has_licence`, `has_homepage`, `requires` |
 | `nix_options.py` | anotherhadi/nix-json `nixos.json`, `home-manager.json`, `darwin.json` → `knob:nix:<option>`: `has_type`, `has_default`, `has_description`, `has_example`; module in the qualifiers |
 | `ubuntu_cnf.py` | Ubuntu 26.04 `commands.db` (copied from the `codex-ubuntu-26.04` VM) → `program:ubuntu:<cmd>` `owned_by_package` `{family, owner}`; other-family commands `proposed`; the rest in `_unmapped.jsonl` |
-| `run.py` | per source: fetch/stage → ingest → validate → second ingest (idempotence) → `ADAPT-t7-<sid>.json`; then `ADAPT-t7-summary.json`, `ADAPT-t7-licences.json`, `data/sources/LICENCES.json` |
+| `completion_specs.py` | 2-R66b shared mapper for completion specs: normalised record → `has_description` / `has_value_domain` on `option:<family>:<program>:<label>`, `has_option` (T1-shaped record, `t1_missing`) on the program subject for spec-only flags, `deviates_from` (status `conflict`) for arity disagreement, `proposed` `program:<sid>:<name>` for unmapped names; `_mismatch.json` + `ADAPT-t7-completion-mismatch.json` |
+| `carapace.py` | carapace-sh/carapace-bin master (pinned commit): `completers/<platform>/<name>_completer/cmd/root.go` flags (`Flags().StringP/BoolS/...`, `NoOptDefVal`, `FlagCompletion(ActionMap{ActionValues(...)})`) → normalised records; platform chosen per family (macos → darwin > common > unix, Linux → linux > common > unix) |
+| `fig.py` | withfig/autocomplete master (pinned commit, archived 2025-05-05): `src/*.ts` + `src/@scope/*.ts` Fig spec literals (lenient JS-literal parser) → normalised records; `src/aws|az|gcloud/...` subcommand fragments skipped; no platform field, the tldr name→family rule applies |
+| `run.py` | per source: fetch/stage → ingest → validate → second ingest (idempotence) → `ADAPT-t7-<sid>.json`; then `ADAPT-t7-summary.json`, `ADAPT-t7-licences.json`, `ADAPT-t7-completion-mismatch.json` (carapace/fig), `data/sources/LICENCES.json` |
 
 ## Staging and the 2-R46 cache
 
@@ -43,7 +47,9 @@ the cache is used (`cache-fallback`). A re-run finds the staged file and does no
   bytes/origin), `subject_policy`.
 * `_mapping.json`: `existing_subjects` (the pre-ingest subjects the mapper resolved to),
   `new_subjects` (counts by prefix), `proposed_subjects`, `unmapped` (+ adapter extras).
-  `existing` = the subject already had a non-proposed claim from another source before this ingest.
+  `existing` = the subject already had a non-proposed claim from **another tier** before this
+  ingest (another T7 source does not count, so the existing/new split is order-independent and a
+  re-run reports the same numbers).
 * `_unmapped.jsonl` (ubuntu-cnf): the command→package rows with no program subject in any family.
 * Licence ledger: `data/sources/LICENCES.json` (working) = `ADAPT-t7-licences.json` (committed).
 
@@ -56,6 +62,25 @@ claim is written with `status: conflict` and `qualifiers.conflict_with` (claim i
 `conflict_tiers`; the other claim is never touched. Equal value → agreement (counted, both stay
 `active`). Descriptive text (examples, summaries, descriptions) is an alternate by definition and
 is never flagged.
+
+## Completion specs (2-R66b: `carapace`, `fig`)
+
+Both sources normalise to one record (`completion_specs.py`): program name, one-line summary,
+flags (forms long/short, description, arity `nullary | one | optional`, static value completions,
+anchor file+sha+line). Mapping rules, all T7 alternate (never an overwrite):
+
+| situation | claims |
+|---|---|
+| flag matches a T1 `has_option` by form (the T1 option's `label` names the subject) | `option:<family>:<program>:<label>`: `has_description` (text), `has_value_domain` (record `{spec, command, flag, kind, values}`); the option subject is created under `active_prefixes: ["option:"]` when T5 has not labelled it yet |
+| T1 and spec disagree flag-vs-value (`nullary` ↔ `one`) | `deviates_from` (record, **status `conflict`**, `qualifiers.conflict_with` = the T1 claim id) on the option subject; `optional` vs `one`/`nullary` is only counted |
+| flag absent from T1 (spec-only, a `missing_record` candidate) | `has_option` on `program:<family>:<name>` with a T1-shaped record (`id`, `forms`, `label`, `setting`, `arity`, `description`, `spec`, `value_domain`) + `qualifiers.t1_missing` |
+| spec name held by no family | `proposed` `program:<sid>:<name>` `has_summary` (`candidate_match: []`) |
+| T1 option no spec flag names | only in the mismatch report (`t1_only`) |
+
+The report is `docs/2-research/data/program-surface/ADAPT-t7-completion-mismatch.json`
+(per-source + per-family totals, every `(family, program)` pair, samples); the full per-pair
+detail is `<source>/<release>/_mismatch.json` (git-ignored). `validate_source` also checks that
+the new `option:` subjects are witnessed by a T1 `has_option` (option orphans 0).
 
 ## Validation (`common.validate_source`)
 
