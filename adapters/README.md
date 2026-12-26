@@ -39,6 +39,12 @@ python3 adapters/run.py all --ledger-docs   # also refresh docs/2-research/data/
 | `sysctl_db.py` | leommxj/sysctl-list (sysctl.guide data, kernel docs v2.6.11–v6.19) → `knob:sysctl:<name>`: `has_description`, `has_default` (regex from kernel prose, evidence in qualifiers), `has_field` `sysctl_record`; `has_type` not emitted (no type field in the DB) |
 | `kconfig_db.py` | Linux 6.12.123 (longterm) Kconfig tree parsed with kconfiglib into `kconfig-db.json` → `knob:kconfig:<SYMBOL>`: `has_type`, `has_default`, `has_description` (help), `has_summary` (prompt), `has_field` `kconfig_record`; two Kconfig keywords unknown to kconfiglib 14.1.0 (`modules`, `transitional`) are shimmed out before parsing |
 | `udev_modules.py` | Debian 13 VM capture (systemd `hwdb.d`, `modules.alias`, `modinfo` dump, 1,319 modules) → `system:debian:module/<name>` (`has_description`, `has_licence`, `has_alias`, `has_field` `module_record`) and `system:debian:hwdb/<pattern>` (`has_field` `hwdb_record`, vendor-name tables excluded) |
+| `intent_corpus.py` | 2-R66d shared mapper for intent/example corpora: `leading_program` (first command word, wrapper/flag/assignment skipping), family targets for a program name, the placeholder/file-name filter of proposals, subject policy, `_unmapped.jsonl` writer |
+| `nl2bash.py` | TellinaTool/nl2bash **data/bash** (MIT; `all.nl` + `all.cm`, 12,607 line-aligned NL↔command pairs, pinned commit) → `intent_example` + `has_example` on `program:<family>:<name>` for every family holding the invoked program; the `(GNU specific)` / `(Linux specific)` / `(Mac OSX specific)` / `(BSD specific)` marker restricts the families and is kept in `qualifiers.platform_note`; unknown names → `proposed` `program:nl2bash:<name>` |
+| `cheat_sheet_common.py` | 2-R66d shared mapper + parser for cheatsheet corpora (cheat `# comment` / navi `% tags` / `$ var` syntax, `# or:` alternatives, `\` continuations): entries → `intent_example` + `has_example` on the invoked program's families (sheet stem as fallback for a lowercase command word); unmapped **sheet** names → `proposed` |
+| `cheat_sheets.py` | cheat/cheatsheets master tarball (pinned commit, 275 sheets, **CC0-1.0** — plan said MIT) → 17,816 claims, 108 `proposed` `program:cheat-sheets:*` sheet names |
+| `navi_cheats.py` | denisidoro/cheats (navi) master tarball (33 `*.cheat`, CC0-1.0) → 4,090 claims, `os/osx.cheat` restricted to macos, 14 `proposed` `program:navi-cheats:*` sheet names |
+| `unixman_corpus.py` | UnixMan Corpus (Richardson & Kuhn, LREC 2014) `data/unixman/` in yakazimir/Code-Datasets: `unixman.e` descriptions + `unixman.f` **tokenised** commands (11,484 pairs), no licence file → 29,418 claims, `command_form: tokenized`, no proposals |
 
 ## Staging and the 2-R46 cache
 
@@ -89,6 +95,24 @@ The report is `docs/2-research/data/program-surface/ADAPT-t7-completion-mismatch
 (per-source + per-family totals, every `(family, program)` pair, samples); the full per-pair
 detail is `<source>/<release>/_mismatch.json` (git-ignored). `validate_source` also checks that
 the new `option:` subjects are witnessed by a T1 `has_option` (option orphans 0).
+
+## Intent/example corpora (2-R66d: `nl2bash`, `cheat-sheets`, `navi-cheats`, `unixman`)
+
+All four carry the same shape — an English description and the shell command that does it — and
+enter the way `tldr` does (`intent_example` text + `has_example` record on `program:<family>:<name>`,
+a descriptive alternate, never a conflict):
+
+| situation | claims |
+|---|---|
+| the invoked program (first command word of the command: flags, `VAR=` assignments and wrapper words such as `sudo`/`xargs`/`env` skipped; a wrapper that is itself a known program stays the subject) is held by ≥ 1 family | `intent_example` (the description) + `has_example` (record `{corpus, index/sheet, intent, command, language, …}`) on **every** family holding that name; anchors: the comment/description line and the command line of the staged source (sha256 per file) |
+| the command word is not a program of any family, sheet source | the sheet's own name stands in for lowercase commands (a sheet is the unit of curation) |
+| the description/command did not parse, or the name is a shell builtin, a placeholder (`foo`, `my_program`, …) or a file name (`script.sh`) | no claim; `_unmapped.jsonl` + counts |
+| name held by no family | `nl2bash`: one `proposed` `program:nl2bash:<name>` per name (has_example record of the first pair); sheet sources: one `proposed` `program:<sid>:<sheet>` per unmapped **sheet**; `unixman`: none (the released commands are tokenised, the leading word is often a command type) |
+
+Family count comes from the pre-ingest program universe (order-independent, as in 2-R66a). Platform:
+nl2bash `(GNU specific)`/`(Linux specific)` → the 8 Linux families, `(Mac OSX specific)`/`(BSD specific)`
+→ macos, unmarked → all families; navi `os/osx.cheat` → macos. Ingesting ~205k claims for nl2bash
+takes ~25 s; the ledger grows ~234 MB.
 
 ## Validation (`common.validate_source`)
 

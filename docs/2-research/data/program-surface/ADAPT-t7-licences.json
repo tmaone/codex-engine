@@ -1,6 +1,6 @@
 {
  "schema": "source-licences/v1",
- "generated_at": "2026-12-26T17:32:31Z",
+ "generated_at": "2026-12-26T17:57:42Z",
  "sources": {
   "tldr": {
    "source_id": "tldr",
@@ -665,6 +665,163 @@
     }
    ],
    "text_claims_by_predicate": {}
+  },
+  "navi-cheats": {
+   "source_id": "navi-cheats",
+   "tier": "T7",
+   "licence": "CC0-1.0 (denisidoro/cheats, the community cheatsheet repository of navi; LICENSE = CC0 1.0 Universal). The navi tool itself is Apache-2.0 and is not ingested",
+   "claim_licence": "CC0-1.0 (denisidoro/cheats, navi community cheatsheets)",
+   "licence_url": "https://github.com/denisidoro/cheats/blob/master/LICENSE",
+   "redistribution": "CC0-1.0: public-domain dedication, no conditions; the descriptions and commands ship as text fields, keep source_id + sheet + line",
+   "text_fields": [
+    "intent_example",
+    "has_example"
+   ],
+   "attribution": "denisidoro/cheats (navi cheatsheets, https://github.com/denisidoro/cheats)",
+   "release": "2026-12-26",
+   "claims": 4090,
+   "file": "data/claims/navi-cheats/2026-12-26.jsonl",
+   "ledger_sha256": "542e1a32a638c0029ca73de2b2129ec04e53c86126e4b5ff5f554c0d3db7ee93",
+   "snapshot_sha256": "e72e0d5b0ff322e96877203c62f6898c43371857367cd1a1d0d5d22e92a13aa3",
+   "sources_files": [
+    {
+     "name": "navi-cheats-1339965e9615.tar.gz",
+     "sha256": "55fe91628ab1397c74a9cae3574969ab7b21ba1319f824e2d6f3a3e48623fb77",
+     "url": "https://codeload.github.com/denisidoro/cheats/tar.gz/1339965e9615ce00174cc308a41279d9c59aa75f"
+    },
+    {
+     "name": "sheets",
+     "sha256": "55fe91628ab1397c74a9cae3574969ab7b21ba1319f824e2d6f3a3e48623fb77",
+     "url": "https://codeload.github.com/denisidoro/cheats/tar.gz/1339965e9615ce00174cc308a41279d9c59aa75f"
+    },
+    {
+     "name": "LICENSE",
+     "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+     "url": "https://github.com/denisidoro/cheats/blob/1339965e9615ce00174cc308a41279d9c59aa75f/LICENSE"
+    }
+   ],
+   "text_claims_by_predicate": {
+    "intent_example": 2038,
+    "has_example": 2052
+   }
+  },
+  "cheat-sheets": {
+   "source_id": "cheat-sheets",
+   "tier": "T7",
+   "licence": "CC0-1.0 (cheat/cheatsheets: README 'Cheatsheets are licensed under Creative Commons CC0 1.0' and .github/LICENSE.txt = CC0 1.0 Universal). NOTE: the 2-R46 plan listed this repo as MIT; the repo is CC0-1.0",
+   "claim_licence": "CC0-1.0 (cheat/cheatsheets, cheat community cheatsheets)",
+   "licence_url": "https://github.com/cheat/cheatsheets/blob/master/.github/LICENSE.txt",
+   "redistribution": "CC0-1.0: public-domain dedication, no conditions; the sheet comments and commands ship as text fields, keep source_id + sheet + line",
+   "text_fields": [
+    "intent_example",
+    "has_example"
+   ],
+   "attribution": "cheat/cheatsheets (https://github.com/cheat/cheatsheets)",
+   "release": "2026-12-26",
+   "claims": 17816,
+   "file": "data/claims/cheat-sheets/2026-12-26.jsonl",
+   "ledger_sha256": "0491c218723993a51a41dc11fd4e33a76b557faeecec307dce5836cd2621e82b",
+   "snapshot_sha256": "75d1b6a63d6fed36a63c4d8f5ed6c1624704d07464615a3106ebc96f509552fb",
+   "sources_files": [
+    {
+     "name": "cheatsheets-36bdb99dcfad.tar.gz",
+     "sha256": "172a3fc8c78056798485344ad501005c2d47b11e1b022b7f099942c453cfa451",
+     "url": "https://codeload.github.com/cheat/cheatsheets/tar.gz/36bdb99dcfadde210503d8c2dcf94b34ee950e1d"
+    },
+    {
+     "name": "sheets",
+     "sha256": "172a3fc8c78056798485344ad501005c2d47b11e1b022b7f099942c453cfa451",
+     "url": "https://codeload.github.com/cheat/cheatsheets/tar.gz/36bdb99dcfadde210503d8c2dcf94b34ee950e1d"
+    },
+    {
+     "name": "LICENSE.txt",
+     "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+     "url": "https://github.com/cheat/cheatsheets/blob/36bdb99dcfadde210503d8c2dcf94b34ee950e1d/.github/LICENSE.txt"
+    }
+   ],
+   "text_claims_by_predicate": {
+    "has_example": 9073,
+    "intent_example": 8743
+   }
+  },
+  "unixman": {
+   "source_id": "unixman",
+   "tier": "T7",
+   "licence": "NO LICENCE STATED: the UnixMan Corpus (Richardson & Kuhn, LREC 2014) is published as research data in yakazimir/Code-Datasets (data/unixman/), which has no LICENSE file; the corpus is mined from Unix/Linux/macOS man pages (mixed per-page licences, mostly GFDL/BSD)",
+   "claim_licence": "No licence stated (UnixMan Corpus, Richardson & Kuhn 2014; public research data, no LICENSE file)",
+   "licence_url": "https://github.com/yakazimir/Code-Datasets/tree/master/data/unixman",
+   "licence_status": "unstated - evaluate now, shipping/bundling decision reviewed separately (protocol 28 §6.3)",
+   "redistribution": "not stated: protocol 28 §6.3 (licence gates shipping, never evaluation) - the text fields are ingested for evaluation; do not bundle the text until a licence is confirmed with the authors; keep source_id + line",
+   "text_fields": [
+    "intent_example",
+    "has_example"
+   ],
+   "attribution": "UnixMan Corpus (Kyle Richardson & Jonas Kuhn, LREC 2014); data/unixman in yakazimir/Code-Datasets",
+   "release": "2026-12-26",
+   "claims": 29418,
+   "file": "data/claims/unixman/2026-12-26.jsonl",
+   "ledger_sha256": "80a42481ee95f8cf0f1e99792eed5959d545f226737ce41a2482ddd50f8ffc03",
+   "snapshot_sha256": "bfe7e5557f78c17890e913bda4781ce8917b2b9d8df20f8ee36aca0613d98a85",
+   "sources_files": [
+    {
+     "name": "unixman.e",
+     "sha256": "7cb89fb96a3877150624f4bace2e2607c8a54083c6baae937d870f397d9a3040",
+     "url": "https://raw.githubusercontent.com/yakazimir/Code-Datasets/c2233baf0d2a266b6567fbdb99671d604925759c/data/unixman/unixman.e"
+    },
+    {
+     "name": "unixman.f",
+     "sha256": "e95a321e3928759206fab25a746bb5cdf076aa1beb296ae8442e51eaac37b1fa",
+     "url": "https://raw.githubusercontent.com/yakazimir/Code-Datasets/c2233baf0d2a266b6567fbdb99671d604925759c/data/unixman/unixman.f"
+    },
+    {
+     "name": "data_info.txt",
+     "sha256": "61047f789bbb94f29fb1f21e5238fe77f731c671bec2509e6ad95afb22c4952b",
+     "url": "https://raw.githubusercontent.com/yakazimir/Code-Datasets/c2233baf0d2a266b6567fbdb99671d604925759c/data/unixman/data_info.txt"
+    }
+   ],
+   "text_claims_by_predicate": {
+    "intent_example": 14709,
+    "has_example": 14709
+   }
+  },
+  "nl2bash": {
+   "source_id": "nl2bash",
+   "tier": "T7",
+   "licence": "MIT (NL2Bash dataset, data/bash split: all.nl, all.cm, LICENSE Copyright (c) 2020 NL2Bash dataset). The repository code outside data/bash is GPL-3.0 and is NOT ingested",
+   "claim_licence": "MIT (NL2Bash dataset, TellinaTool/nl2bash data/bash; NL<->command pairs)",
+   "licence_url": "https://github.com/TellinaTool/nl2bash/blob/master/data/bash/LICENSE",
+   "redistribution": "MIT: copy with the copyright + permission notice; the NL descriptions and commands ship as text fields (intent_example, has_example), keep source_id + all.nl/all.cm line; data/bash only - nothing from the GPL-3.0 code tree is used",
+   "text_fields": [
+    "intent_example",
+    "has_example"
+   ],
+   "attribution": "NL2Bash (Lin et al., 2018), TellinaTool/nl2bash data/bash",
+   "release": "2026-12-26",
+   "claims": 205030,
+   "file": "data/claims/nl2bash/2026-12-26.jsonl",
+   "ledger_sha256": "3f55f485e343e5dad7dd65c2224af00e63a343c61e4ea9c49c36ef401e2ba9e7",
+   "snapshot_sha256": "69c7efb8c0456c0171bf70442d93a39e6d1c5a6c271328986034aee60615a16b",
+   "sources_files": [
+    {
+     "name": "all.nl",
+     "sha256": "1db0c529c350b463919624550b8f5882a97c42ad5051c7d49fbc496bc4e8b770",
+     "url": "https://raw.githubusercontent.com/TellinaTool/nl2bash/d6b9f5bdff45621d190134e31ab63b7bf7002190/data/bash/all.nl"
+    },
+    {
+     "name": "all.cm",
+     "sha256": "3a72eaced7fa14a0938354cefc42b2dcafb2d47297102f1279086e18c3abe57e",
+     "url": "https://raw.githubusercontent.com/TellinaTool/nl2bash/d6b9f5bdff45621d190134e31ab63b7bf7002190/data/bash/all.cm"
+    },
+    {
+     "name": "LICENSE",
+     "sha256": "4ac5c8b7fb1d1fccfa52916749674d67b2024c76616fed89db7f67a976056750",
+     "url": "https://raw.githubusercontent.com/TellinaTool/nl2bash/d6b9f5bdff45621d190134e31ab63b7bf7002190/data/bash/LICENSE"
+    }
+   ],
+   "text_claims_by_predicate": {
+    "intent_example": 102495,
+    "has_example": 102535
+   }
   }
  }
 }

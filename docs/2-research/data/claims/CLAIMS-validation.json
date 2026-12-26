@@ -1,16 +1,16 @@
 {
- "claims_validated": 2258876,
- "files": 22,
+ "claims_validated": 2515230,
+ "files": 26,
  "schema_errors": 0,
  "errors": [],
- "claim_id_recomputed_ok": 2258876,
+ "claim_id_recomputed_ok": 2515230,
  "anchors": {
-  "unique_files": 214054,
+  "unique_files": 214360,
   "missing": 0,
-  "sha_checked": 214054,
-  "sha_ok": 214054,
+  "sha_checked": 214360,
+  "sha_ok": 214360,
   "sha_bad": 0,
-  "line_checked": 9411,
+  "line_checked": 9717,
   "line_bad": 0,
   "missing_files": [],
   "sha_bad_files": []
@@ -21,9 +21,9 @@
   "samples": []
  },
  "bad_subject_classes": [],
- "subjects": 341279,
+ "subjects": 341441,
  "by_tier": {
-  "T7": 541586,
+  "T7": 797940,
   "T5": 8071,
   "T1": 1674504,
   "T4": 10992,
@@ -32,7 +32,7 @@
  },
  "by_subject_class": {
   "package": 245610,
-  "program": 915505,
+  "program": 1171859,
   "capability": 1233,
   "option": 57994,
   "doc": 827612,
@@ -47,12 +47,15 @@
   "MIT OR Apache-2.0 (project-curated T5, codex-engine repository)": 8071,
   "MIT (carapace-sh/carapace-bin completion spec, generated Go completer)": 42268,
   "corpus:per-page (T1 man/help/completions; licence of the shipped page, audit 2-R14)": 831130,
+  "CC0-1.0 (cheat/cheatsheets, cheat community cheatsheets)": 17816,
   "Debian archive Contents index facts (file path → package; no copyright asserted)": 71970,
   "corpus:per-page (T1 documentation page; licence of the shipped page, audit 2-R14)": 827612,
   "MIT (withfig/autocomplete Fig spec, src/*.ts)": 20161,
   "Homebrew API data (BSD-2-Clause); per-formula licence in claim value where present": 64421,
   "GPL-2.0 (Linux kernel Kconfig symbol metadata: type, default, help text)": 68297,
+  "CC0-1.0 (denisidoro/cheats, navi community cheatsheets)": 4090,
   "MIT (nixpkgs/nix-darwin/home-manager module option metadata)": 93532,
+  "MIT (NL2Bash dataset, TellinaTool/nl2bash data/bash; NL<->command pairs)": 205030,
   "package-manifest (T4 vendor package DB; per-package licence in the record's `license`)": 10992,
   "host-observation (T3 /etc tree; factual state, NOASSERTION)": 18874,
   "host-observation (T2/T3 system surface probe; factual state, NOASSERTION)": 4849,
@@ -61,7 +64,8 @@
   "CC-BY-SA-4.0 (tldr-pages page text, attribution: tldr-pages contributors)": 59454,
   "GPL-3.0 (Ubuntu command-not-found data; factual command→package rows)": 4007,
   "Ubuntu archive Contents index facts (file path → package; no copyright asserted)": 87211,
-  "Debian 13 systemd hwdb.d + Linux kernel module metadata (per-module licence in value)": 7131
+  "Debian 13 systemd hwdb.d + Linux kernel module metadata (per-module licence in value)": 7131,
+  "No licence stated (UnixMan Corpus, Richardson & Kuhn 2014; public research data, no LICENSE file)": 29418
  },
  "licence_missing": 0
 }

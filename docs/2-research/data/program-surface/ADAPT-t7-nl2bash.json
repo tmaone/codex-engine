@@ -1,0 +1,301 @@
+{
+ "schema": "ADAPT-t7/v1",
+ "task": "2-R66d",
+ "generated_at": "2026-12-26T17:57:34Z",
+ "source_id": "nl2bash",
+ "tier": "T7",
+ "release": "2026-12-26",
+ "manifest": {
+  "schema": "source-manifest/v1",
+  "source_id": "nl2bash",
+  "tier": "T7",
+  "release": "2026-12-26",
+  "url": "https://github.com/TellinaTool/nl2bash/tree/d6b9f5bdff45621d190134e31ab63b7bf7002190/data/bash",
+  "fetched_at": "2026-12-26T17:46:49Z",
+  "retrieved_at": "2026-12-26",
+  "licence": "MIT (NL2Bash dataset, data/bash split: all.nl, all.cm, LICENSE Copyright (c) 2020 NL2Bash dataset). The repository code outside data/bash is GPL-3.0 and is NOT ingested",
+  "licence_id": "nl2bash",
+  "sha256": "69c7efb8c0456c0171bf70442d93a39e6d1c5a6c271328986034aee60615a16b",
+  "files": [
+   {
+    "name": "all.nl",
+    "url": "https://raw.githubusercontent.com/TellinaTool/nl2bash/d6b9f5bdff45621d190134e31ab63b7bf7002190/data/bash/all.nl",
+    "path": "data/sources/nl2bash/2026-12-26/all.nl",
+    "sha256": "1db0c529c350b463919624550b8f5882a97c42ad5051c7d49fbc496bc4e8b770",
+    "bytes": 1032340,
+    "origin": "fresh",
+    "cache_path": null,
+    "cache_sha256": null,
+    "cache_changed": false,
+    "note": "NL2Bash data/bash @ d6b9f5bdff45"
+   },
+   {
+    "name": "all.cm",
+    "url": "https://raw.githubusercontent.com/TellinaTool/nl2bash/d6b9f5bdff45621d190134e31ab63b7bf7002190/data/bash/all.cm",
+    "path": "data/sources/nl2bash/2026-12-26/all.cm",
+    "sha256": "3a72eaced7fa14a0938354cefc42b2dcafb2d47297102f1279086e18c3abe57e",
+    "bytes": 575091,
+    "origin": "fresh",
+    "cache_path": null,
+    "cache_sha256": null,
+    "cache_changed": false,
+    "note": "NL2Bash data/bash @ d6b9f5bdff45"
+   },
+   {
+    "name": "LICENSE",
+    "url": "https://raw.githubusercontent.com/TellinaTool/nl2bash/d6b9f5bdff45621d190134e31ab63b7bf7002190/data/bash/LICENSE",
+    "path": "data/sources/nl2bash/2026-12-26/LICENSE",
+    "sha256": "4ac5c8b7fb1d1fccfa52916749674d67b2024c76616fed89db7f67a976056750",
+    "bytes": 1075,
+    "origin": "fresh",
+    "cache_path": null,
+    "cache_sha256": null,
+    "cache_changed": false,
+    "note": "NL2Bash data/bash @ d6b9f5bdff45"
+   }
+  ],
+  "subject_policy": {
+   "active_requires_existing": true,
+   "active_prefixes": [],
+   "proposed_prefixes": [
+    "program:nl2bash:"
+   ]
+  },
+  "inputs": {
+   "commit": "d6b9f5bdff45621d190134e31ab63b7bf7002190",
+   "upstream": "https://github.com/TellinaTool/nl2bash",
+   "upstream_ref": "master @ 2026-12-26T17:46:49Z",
+   "dataset": "data/bash (MIT); repository code (GPL-3.0) not ingested",
+   "pair_lines": {
+    "all.nl": 12608,
+    "all.cm": 12608
+   }
+  }
+ },
+ "licence": {
+  "licence": "MIT (NL2Bash dataset, data/bash split: all.nl, all.cm, LICENSE Copyright (c) 2020 NL2Bash dataset). The repository code outside data/bash is GPL-3.0 and is NOT ingested",
+  "claim_licence": "MIT (NL2Bash dataset, TellinaTool/nl2bash data/bash; NL<->command pairs)",
+  "licence_url": "https://github.com/TellinaTool/nl2bash/blob/master/data/bash/LICENSE",
+  "redistribution": "MIT: copy with the copyright + permission notice; the NL descriptions and commands ship as text fields (intent_example, has_example), keep source_id + all.nl/all.cm line; data/bash only - nothing from the GPL-3.0 code tree is used",
+  "text_fields": [
+   "intent_example",
+   "has_example"
+  ],
+  "attribution": "NL2Bash (Lin et al., 2018), TellinaTool/nl2bash data/bash",
+  "claims_all_carry_claim_licence": true
+ },
+ "ledger": {
+  "file": "data/claims/nl2bash/2026-12-26.jsonl",
+  "sha256": "3f55f485e343e5dad7dd65c2224af00e63a343c61e4ea9c49c36ef401e2ba9e7",
+  "bytes": 193149497,
+  "claims": 205030
+ },
+ "claims": 205030,
+ "added": 0,
+ "duplicates": 205030,
+ "by_predicate": {
+  "intent_example": 102495,
+  "has_example": 102535
+ },
+ "by_status": {
+  "active": 204990,
+  "proposed": 40
+ },
+ "subjects": {
+  "mapped": 1237,
+  "existing": 1237,
+  "new": 0,
+  "proposed": 40
+ },
+ "unmapped": {
+  "count": 103,
+  "samples": [
+   "1",
+   "2",
+   "255",
+   "5",
+   "ADDRESS",
+   "Hello",
+   "KEY+",
+   "LBUFFER+",
+   "Prints",
+   "a.out",
+   "aaa.sh",
+   "ant",
+   "any_command_what_produces_relative_path_names",
+   "axfr",
+   "bar",
+   "bind",
+   "chromium",
+   "command_that_writes_to_stdout",
+   "compaudit",
+   "cowsay",
+   "cpuinfo",
+   "csvtopretty",
+   "days",
+   "directory",
+   "emacs-manager.XXXXXX"
+  ]
+ },
+ "conflicts": {
+  "by_predicate": {},
+  "count": 0,
+  "agreements": {},
+  "samples": []
+ },
+ "extra": {
+  "pairs_total": 12607,
+  "pairs_mapped": 11904,
+  "pairs_unmapped": 703,
+  "pair_family_claims": 102495,
+  "pairs_empty": 0,
+  "names_mapped": 173,
+  "families": {
+   "macos": 11606,
+   "alpine": 11269,
+   "arch": 11297,
+   "debian": 11307,
+   "fedora": 11779,
+   "gentoo": 11308,
+   "nixos": 11395,
+   "opensuse": 11182,
+   "ubuntu": 11352
+  },
+  "platform_notes": {
+   "BSD specific": 1,
+   "GNU specific": 28,
+   "GNU specific: top": 1,
+   "Linux specific": 7,
+   "Linux-specific": 5,
+   "Mac OSX specific": 3
+  },
+  "unmapped_names": 103,
+  "unmapped_by_why": {
+   "not_proposable": 14,
+   "builtin": 14,
+   "unparsed": 1,
+   "unmapped_program": 40,
+   "placeholder": 24,
+   "file_like": 11
+  },
+  "proposed_subjects": 40,
+  "proposed_names": [
+   "ant",
+   "any_command_what_produces_relative_path_names",
+   "axfr",
+   "chromium",
+   "command_that_writes_to_stdout",
+   "compaudit",
+   "cowsay",
+   "cpuinfo",
+   "csvtopretty",
+   "en1",
+   "find-repos-of-install",
+   "hw",
+   "inotifywait",
+   "localtime",
+   "ls-files",
+   "mate",
+   "matlab",
+   "mongo",
+   "mpv",
+   "mvn",
+   "mysqldump",
+   "node",
+   "octave",
+   "oracle",
+   "parec",
+   "pdfunite",
+   "pg_dump",
+   "php",
+   "qstat",
+   "series.bc",
+   "skype",
+   "sshpass",
+   "st",
+   "timex",
+   "update-client",
+   "urandom",
+   "uuid",
+   "vagrant",
+   "xhost",
+   "xxx"
+  ],
+  "anchor_files": {
+   "nl": {
+    "file": "data/sources/nl2bash/2026-12-26/all.nl",
+    "sha256": "1db0c529c350b463919624550b8f5882a97c42ad5051c7d49fbc496bc4e8b770",
+    "lines": 12607
+   },
+   "cm": {
+    "file": "data/sources/nl2bash/2026-12-26/all.cm",
+    "sha256": "3a72eaced7fa14a0938354cefc42b2dcafb2d47297102f1279086e18c3abe57e",
+    "lines": 12607
+   }
+  },
+  "files_ingested": [
+   "all.nl",
+   "all.cm",
+   "LICENSE"
+  ],
+  "licence_note": "data/bash only (MIT); the GPL-3.0 code tree of the repository is not ingested"
+ },
+ "hits": {},
+ "validation": {
+  "source_id": "nl2bash",
+  "release": "2026-12-26",
+  "claims_validated": 205030,
+  "schema_errors": 0,
+  "errors": [],
+  "claim_id_recomputed_ok": 205030,
+  "anchors": {
+   "unique_files": 2,
+   "missing": 0,
+   "sha_checked": 2,
+   "sha_ok": 2,
+   "sha_bad": 0,
+   "line_checked": 2,
+   "line_bad": 0,
+   "pointer_checked": 0,
+   "pointer_ok": 0,
+   "pointer_bad": 0,
+   "pointer_unchecked": 205030,
+   "missing_files": [],
+   "sha_bad_files": [],
+   "bad_pointers": []
+  },
+  "licence": {
+   "MIT (NL2Bash dataset, TellinaTool/nl2bash data/bash; NL<->command pairs)": 205030
+  },
+  "licence_missing": 0,
+  "subjects": {
+   "claims_on_preexisting": 204990,
+   "claims_on_new_allowed": 0,
+   "proposed_claims": 40,
+   "invented": 0,
+   "invented_samples": [],
+   "existing_subjects": 1237
+  },
+  "by_predicate": {
+   "intent_example": 102495,
+   "has_example": 102535
+  },
+  "by_status": {
+   "active": 204990,
+   "proposed": 40
+  },
+  "by_vtype": {
+   "text": 102495,
+   "record": 102535
+  },
+  "ok": true,
+  "seconds": 3.0
+ },
+ "idempotence": {
+  "re_run_added": 0,
+  "re_run_duplicates": 205030,
+  "re_run_claims": 205030,
+  "ok": true
+ },
+ "seconds": 8.6
+}

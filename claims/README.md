@@ -99,6 +99,16 @@ claims, all T7, no new predicate — the records ride on `has_field` with a `fie
 `udev-modules` (7,131 on `system:debian:module/*` and `system:debian:hwdb/*`). Two new knob
 domains (`sysctl`, `kconfig`) and the `system:` class for modules/hwdb.
 
+Phase 4 (`2-R66d`) adds the intent/example corpora (256,354 claims, all T7, all on `program:`
+subjects, predicates `intent_example` + `has_example` — the pair tldr already used, no new
+predicate, 0 conflicts: descriptive alternates): `nl2bash` (205,030: 12,607 NL↔command pairs,
+11,904 mapped × families, 40 `proposed` `program:nl2bash:*`), `unixman` (29,418: UnixMan Corpus
+pairs; the released commands are **tokenised** — `command_form: tokenized` on every record;
+**no licence stated** upstream), `cheat-sheets` (17,816: cheat/cheatsheets, **CC0-1.0** — the
+2-R46 plan's "MIT" is wrong; 108 `proposed` `program:cheat-sheets:*` sheet names) and
+`navi-cheats` (4,090: denisidoro/cheats CC0-1.0; 14 proposed sheet names). Ledger after phase
+4: 2,515,230 claims, 341,441 subjects, T7 797,940 (31.7 %).
+
 ## Files
 
 | File | Role |
@@ -130,5 +140,5 @@ python3 claims/run_all.py            # full pipeline (≈11 min), rewrites the t
 `python3 claims/cli.py add --source <id> --release <rel> --tier T5 file.jsonl` appends external
 claims (protocol 28 §7 ingestion contract: adapter → mapper → validator → ledger).
 
-T7 adapters: `python3 adapters/run.py all` (or one of `tldr|homebrew|nix|ubuntu-cnf|carapace|fig`; add
+T7 adapters: `python3 adapters/run.py all` (or one of `tldr|homebrew|nix|ubuntu-cnf|carapace|fig|debian-contents|ubuntu-contents|arch-files|appstream-dep11|sysctl-db|kconfig-db|udev-modules|nl2bash|cheat-sheets|navi-cheats|unixman`; add
 `--ledger-docs` to also refresh `CLAIMS-{stats,validation}.json`) — see `adapters/README.md`.

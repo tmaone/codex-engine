@@ -1,8 +1,8 @@
 {
  "generated_at": "2026-12-26",
  "claim_version": "claim-v1",
- "claims": 2258876,
- "subjects": 341279,
+ "claims": 2515230,
+ "subjects": 341441,
  "by_source": {
   "appstream-dep11": {
    "release": "2026-12-26",
@@ -27,6 +27,10 @@
   "cards-development": {
    "release": "2026-12-26",
    "claims": 461979
+  },
+  "cheat-sheets": {
+   "release": "2026-12-26",
+   "claims": 17816
   },
   "debian-contents": {
    "release": "2026-12-26",
@@ -56,9 +60,17 @@
    "release": "2026-12-26",
    "claims": 6614
   },
+  "navi-cheats": {
+   "release": "2026-12-26",
+   "claims": 4090
+  },
   "nix": {
    "release": "2026-12-26",
    "claims": 93532
+  },
+  "nl2bash": {
+   "release": "2026-12-26",
+   "claims": 205030
   },
   "packages": {
    "release": "2026-12-26",
@@ -91,6 +103,10 @@
   "udev-modules": {
    "release": "2026-12-26",
    "claims": 7131
+  },
+  "unixman": {
+   "release": "2026-12-26",
+   "claims": 29418
   }
  },
  "by_tier": {
@@ -99,12 +115,12 @@
   "T3": 18987,
   "T4": 10992,
   "T5": 8071,
-  "T7": 541586
+  "T7": 797940
  },
  "by_predicate_group": {
   "meta": 516069,
-  "declared": 1033924,
-  "text": 379713,
+  "declared": 1162293,
+  "text": 507698,
   "relation": 200794,
   "packaging": 120501,
   "state": 7875
@@ -116,18 +132,18 @@
   "see_also": 177642,
   "belongs_to_level": 174961,
   "has_doc": 174961,
+  "has_example": 163097,
+  "intent_example": 152056,
   "has_description": 120074,
   "installed_at": 58157,
   "has_type": 45844,
   "is_a": 37474,
   "owned_by_package": 37295,
-  "has_example": 34728,
   "has_default": 30731,
   "card_meta": 26463,
   "has_outcome": 26463,
   "has_usage": 26463,
   "pkg_desc": 24299,
-  "intent_example": 24071,
   "documents": 18670,
   "has_homepage": 16771,
   "has_version": 16771,
@@ -158,20 +174,20 @@
   "doc": 102222,
   "knob": 46429,
   "option": 36125,
-  "program": 27369,
+  "program": 27531,
   "system": 8677,
   "config": 5375,
   "service": 3195,
   "capability": 89
  },
  "by_status": {
-  "active": 2209041,
+  "active": 2465233,
   "conflict": 4458,
-  "proposed": 45377
+  "proposed": 45539
  },
  "by_vtype": {
-  "record": 1298526,
-  "text": 476103,
+  "record": 1426895,
+  "text": 604088,
   "enum": 182762,
   "ref": 125888,
   "list": 115393,
@@ -179,8 +195,8 @@
   "absent": 1016
  },
  "by_method": {
-  "extracted": 1619484,
-  "mapped": 313335,
+  "extracted": 1875676,
+  "mapped": 313497,
   "verbatim": 160448,
   "inferred": 138012,
   "observed": 27597
@@ -188,6 +204,7 @@
  "by_licence": {
   "corpus:per-page (T1 man/help/completions; licence of the shipped page, audit 2-R14)": 831130,
   "corpus:per-page (T1 documentation page; licence of the shipped page, audit 2-R14)": 827612,
+  "MIT (NL2Bash dataset, TellinaTool/nl2bash data/bash; NL<->command pairs)": 205030,
   "MIT (nixpkgs/nix-darwin/home-manager module option metadata)": 93532,
   "Ubuntu archive Contents index facts (file path → package; no copyright asserted)": 87211,
   "Debian archive Contents index facts (file path → package; no copyright asserted)": 71970,
@@ -195,8 +212,10 @@
   "Homebrew API data (BSD-2-Clause); per-formula licence in claim value where present": 64421,
   "CC-BY-SA-4.0 (tldr-pages page text, attribution: tldr-pages contributors)": 59454,
   "MIT (carapace-sh/carapace-bin completion spec, generated Go completer)": 42268,
+  "No licence stated (UnixMan Corpus, Richardson & Kuhn 2014; public research data, no LICENSE file)": 29418,
   "MIT (withfig/autocomplete Fig spec, src/*.ts)": 20161,
   "host-observation (T3 /etc tree; factual state, NOASSERTION)": 18874,
+  "CC0-1.0 (cheat/cheatsheets, cheat community cheatsheets)": 17816,
   "Arch Linux ARM .files database (package file list and desc; facts)": 16311,
   "unit-file (T1 systemd/launchd unit shipped by the distribution; licence per package)": 15762,
   "package-manifest (T4 vendor package DB; per-package licence in the record's `license`)": 10992,
@@ -204,6 +223,7 @@
   "Debian 13 systemd hwdb.d + Linux kernel module metadata (per-module licence in value)": 7131,
   "host-observation (T2/T3 system surface probe; factual state, NOASSERTION)": 4849,
   "AppStream DEP-11 catalog metadata (Debian/Ubuntu archive; per-package metadata licence)": 4284,
+  "CC0-1.0 (denisidoro/cheats, navi community cheatsheets)": 4090,
   "GPL-3.0 (Ubuntu command-not-found data; factual command→package rows)": 4007,
   "GPL-2.0 (Linux kernel Documentation text via sysctl.guide data; repo Unlicense)": 2539
  },
@@ -363,6 +383,17 @@
     "stores": [
      "data/cards-development"
     ]
+   }
+  },
+  "cheat-sheets/2026-12-26": {
+   "claims": 17816,
+   "bytes": 16440906,
+   "sha256": "0491c218723993a51a41dc11fd4e33a76b557faeecec307dce5836cd2621e82b",
+   "written_at": "2026-12-26 17:50:30",
+   "inputs": {
+    "commit": "36bdb99dcfadde210503d8c2dcf94b34ee950e1d",
+    "manifest": "data/sources/cheat-sheets/2026-12-26/_manifest.json",
+    "protocol": "28 §7 T7 adapter (2-R66a)"
    }
   },
   "debian-contents/2026-12-26": {
@@ -767,6 +798,17 @@
     "unmatched_n": 419
    }
   },
+  "navi-cheats/2026-12-26": {
+   "claims": 4090,
+   "bytes": 4019139,
+   "sha256": "542e1a32a638c0029ca73de2b2129ec04e53c86126e4b5ff5f554c0d3db7ee93",
+   "written_at": "2026-12-26 17:51:15",
+   "inputs": {
+    "commit": "1339965e9615ce00174cc308a41279d9c59aa75f",
+    "manifest": "data/sources/navi-cheats/2026-12-26/_manifest.json",
+    "protocol": "28 §7 T7 adapter (2-R66a)"
+   }
+  },
   "nix/2026-12-26": {
    "claims": 93532,
    "bytes": 83628525,
@@ -779,6 +821,17 @@
      "darwin.json"
     ],
     "manifest": "data/sources/nix/2026-12-26/_manifest.json",
+    "protocol": "28 §7 T7 adapter (2-R66a)"
+   }
+  },
+  "nl2bash/2026-12-26": {
+   "claims": 205030,
+   "bytes": 193149497,
+   "sha256": "3f55f485e343e5dad7dd65c2224af00e63a343c61e4ea9c49c36ef401e2ba9e7",
+   "written_at": "2026-12-26 17:51:10",
+   "inputs": {
+    "commit": "d6b9f5bdff45621d190134e31ab63b7bf7002190",
+    "manifest": "data/sources/nl2bash/2026-12-26/_manifest.json",
     "protocol": "28 §7 T7 adapter (2-R66a)"
    }
   },
@@ -893,7 +946,7 @@
    "claims": 2539,
    "bytes": 3012942,
    "sha256": "2a48168032c8c2b2f43020756671b114faaf1eab8bdc741f9073cb2a2b3cd085",
-   "written_at": "2026-12-26 17:29:58",
+   "written_at": "2026-12-26 17:32:30",
    "inputs": {
     "derived": [
      "sysctl-db-index.json"
@@ -1025,10 +1078,22 @@
     "manifest": "data/sources/udev-modules/2026-12-26/_manifest.json",
     "protocol": "28 §7 T7 adapter (2-R66a)"
    }
+  },
+  "unixman/2026-12-26": {
+   "claims": 29418,
+   "bytes": 26598986,
+   "sha256": "80a42481ee95f8cf0f1e99792eed5959d545f226737ce41a2482ddd50f8ffc03",
+   "written_at": "2026-12-26 17:50:36",
+   "inputs": {
+    "command_form": "tokenized",
+    "commit": "c2233baf0d2a266b6567fbdb99671d604925759c",
+    "manifest": "data/sources/unixman/2026-12-26/_manifest.json",
+    "protocol": "28 §7 T7 adapter (2-R66a)"
+   }
   }
  },
- "ledger_bytes": 4679794894,
- "db_bytes": 1557336064,
+ "ledger_bytes": 4920003422,
+ "db_bytes": 1723035648,
  "migration": {
   "cards": {
    "claims": 369151,
@@ -1156,30 +1221,34 @@
   "total_bytes": 5295759724
  },
  "t7": {
-  "claims": 541586,
+  "claims": 797940,
   "by_source": {
    "appstream-dep11": 4284,
    "arch-files": 16311,
    "carapace": 42268,
+   "cheat-sheets": 17816,
    "debian-contents": 71970,
    "fig": 20161,
    "homebrew": 64421,
    "kconfig-db": 68297,
+   "navi-cheats": 4090,
    "nix": 93532,
+   "nl2bash": 205030,
    "sysctl-db": 2539,
    "tldr": 59454,
    "ubuntu-cnf": 4007,
    "ubuntu-contents": 87211,
-   "udev-modules": 7131
+   "udev-modules": 7131,
+   "unixman": 29418
   },
   "by_predicate": {
    "has_field": 188819,
+   "has_example": 163097,
+   "intent_example": 152056,
    "has_description": 91406,
    "has_type": 45844,
-   "has_example": 34728,
    "has_default": 30731,
    "has_summary": 27441,
-   "intent_example": 24071,
    "pkg_desc": 21055,
    "has_version": 16771,
    "has_homepage": 16771,
@@ -1193,10 +1262,10 @@
    "has_alias": 731
   },
   "by_status": {
-   "active": 523140,
+   "active": 779332,
    "conflict": 4458,
-   "proposed": 13988
+   "proposed": 14150
   },
-  "share_of_ledger": 0.23976
+  "share_of_ledger": 0.31724
  }
 }

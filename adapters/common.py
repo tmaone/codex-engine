@@ -195,6 +195,58 @@ LICENCES = {
         "text_fields": ["has_description"],
         "attribution": "Debian 13 (codex-debian-13 VM): /usr/lib/udev/hwdb.d, /lib/modules/*/modules.alias, modinfo",
     },
+    # ---------------------------------------------------------------- 2-R66d phase 4
+    # Intent / example corpora.  Every claim of these sources is a descriptive alternate
+    # (intent_example / has_example, protocol 28 §3) and never a conflict candidate.
+    "nl2bash": {
+        "source_id": "nl2bash", "tier": "T7",
+        "licence": "MIT (NL2Bash dataset, data/bash split: all.nl, all.cm, LICENSE Copyright (c) 2020 NL2Bash "
+                   "dataset). The repository code outside data/bash is GPL-3.0 and is NOT ingested",
+        "claim_licence": "MIT (NL2Bash dataset, TellinaTool/nl2bash data/bash; NL<->command pairs)",
+        "licence_url": "https://github.com/TellinaTool/nl2bash/blob/master/data/bash/LICENSE",
+        "redistribution": "MIT: copy with the copyright + permission notice; the NL descriptions and commands ship "
+                          "as text fields (intent_example, has_example), keep source_id + all.nl/all.cm line; "
+                          "data/bash only - nothing from the GPL-3.0 code tree is used",
+        "text_fields": ["intent_example", "has_example"],
+        "attribution": "NL2Bash (Lin et al., 2018), TellinaTool/nl2bash data/bash",
+    },
+    "cheat-sheets": {
+        "source_id": "cheat-sheets", "tier": "T7",
+        "licence": "CC0-1.0 (cheat/cheatsheets: README 'Cheatsheets are licensed under Creative Commons CC0 1.0' "
+                   "and .github/LICENSE.txt = CC0 1.0 Universal). NOTE: the 2-R46 plan listed this repo as MIT; "
+                   "the repo is CC0-1.0",
+        "claim_licence": "CC0-1.0 (cheat/cheatsheets, cheat community cheatsheets)",
+        "licence_url": "https://github.com/cheat/cheatsheets/blob/master/.github/LICENSE.txt",
+        "redistribution": "CC0-1.0: public-domain dedication, no conditions; the sheet comments and commands ship "
+                          "as text fields, keep source_id + sheet + line",
+        "text_fields": ["intent_example", "has_example"],
+        "attribution": "cheat/cheatsheets (https://github.com/cheat/cheatsheets)",
+    },
+    "navi-cheats": {
+        "source_id": "navi-cheats", "tier": "T7",
+        "licence": "CC0-1.0 (denisidoro/cheats, the community cheatsheet repository of navi; LICENSE = CC0 1.0 "
+                   "Universal). The navi tool itself is Apache-2.0 and is not ingested",
+        "claim_licence": "CC0-1.0 (denisidoro/cheats, navi community cheatsheets)",
+        "licence_url": "https://github.com/denisidoro/cheats/blob/master/LICENSE",
+        "redistribution": "CC0-1.0: public-domain dedication, no conditions; the descriptions and commands ship as "
+                          "text fields, keep source_id + sheet + line",
+        "text_fields": ["intent_example", "has_example"],
+        "attribution": "denisidoro/cheats (navi cheatsheets, https://github.com/denisidoro/cheats)",
+    },
+    "unixman": {
+        "source_id": "unixman", "tier": "T7",
+        "licence": "NO LICENCE STATED: the UnixMan Corpus (Richardson & Kuhn, LREC 2014) is published as research "
+                   "data in yakazimir/Code-Datasets (data/unixman/), which has no LICENSE file; the corpus is mined "
+                   "from Unix/Linux/macOS man pages (mixed per-page licences, mostly GFDL/BSD)",
+        "claim_licence": "No licence stated (UnixMan Corpus, Richardson & Kuhn 2014; public research data, no LICENSE file)",
+        "licence_url": "https://github.com/yakazimir/Code-Datasets/tree/master/data/unixman",
+        "licence_status": "unstated - evaluate now, shipping/bundling decision reviewed separately (protocol 28 §6.3)",
+        "redistribution": "not stated: protocol 28 §6.3 (licence gates shipping, never evaluation) - the text fields "
+                          "are ingested for evaluation; do not bundle the text until a licence is confirmed with the "
+                          "authors; keep source_id + line",
+        "text_fields": ["intent_example", "has_example"],
+        "attribution": "UnixMan Corpus (Kyle Richardson & Jonas Kuhn, LREC 2014); data/unixman in yakazimir/Code-Datasets",
+    },
 }
 
 # Predicates whose value is a single fact about the subject: a different value held by another

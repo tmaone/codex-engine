@@ -1,0 +1,249 @@
+{
+ "schema": "ADAPT-t7/v1",
+ "task": "2-R66d",
+ "generated_at": "2026-12-26T17:57:38Z",
+ "source_id": "navi-cheats",
+ "tier": "T7",
+ "release": "2026-12-26",
+ "manifest": {
+  "schema": "source-manifest/v1",
+  "source_id": "navi-cheats",
+  "tier": "T7",
+  "release": "2026-12-26",
+  "url": "https://github.com/denisidoro/cheats",
+  "fetched_at": "2026-12-26T17:46:44Z",
+  "retrieved_at": "2026-12-26",
+  "licence": "CC0-1.0 (denisidoro/cheats, the community cheatsheet repository of navi; LICENSE = CC0 1.0 Universal). The navi tool itself is Apache-2.0 and is not ingested",
+  "licence_id": "navi-cheats",
+  "sha256": "e72e0d5b0ff322e96877203c62f6898c43371857367cd1a1d0d5d22e92a13aa3",
+  "files": [
+   {
+    "name": "navi-cheats-1339965e9615.tar.gz",
+    "url": "https://codeload.github.com/denisidoro/cheats/tar.gz/1339965e9615ce00174cc308a41279d9c59aa75f",
+    "path": "data/sources/navi-cheats/2026-12-26/navi-cheats-1339965e9615.tar.gz",
+    "sha256": "55fe91628ab1397c74a9cae3574969ab7b21ba1319f824e2d6f3a3e48623fb77",
+    "bytes": 19277,
+    "origin": "fresh",
+    "cache_path": null,
+    "cache_sha256": null,
+    "cache_changed": false,
+    "note": "denisidoro/cheats master tarball"
+   },
+   {
+    "name": "sheets",
+    "url": "https://codeload.github.com/denisidoro/cheats/tar.gz/1339965e9615ce00174cc308a41279d9c59aa75f",
+    "path": "data/sources/navi-cheats/2026-12-26/sheets",
+    "sha256": "55fe91628ab1397c74a9cae3574969ab7b21ba1319f824e2d6f3a3e48623fb77",
+    "bytes": 0,
+    "origin": "extracted",
+    "cache_path": null,
+    "cache_sha256": null,
+    "cache_changed": null,
+    "note": "tarball extracted with top dir stripped (33 .cheat files)"
+   },
+   {
+    "name": "LICENSE",
+    "url": "https://github.com/denisidoro/cheats/blob/1339965e9615ce00174cc308a41279d9c59aa75f/LICENSE",
+    "path": "data/sources/navi-cheats/2026-12-26/sheets/LICENSE",
+    "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "bytes": 7048,
+    "origin": "extracted",
+    "cache_path": null,
+    "cache_sha256": null,
+    "cache_changed": null,
+    "note": "CC0 1.0 Universal (licence text)"
+   }
+  ],
+  "subject_policy": {
+   "active_requires_existing": true,
+   "active_prefixes": [],
+   "proposed_prefixes": [
+    "program:navi-cheats:"
+   ]
+  },
+  "inputs": {
+   "commit": "1339965e9615ce00174cc308a41279d9c59aa75f",
+   "upstream": "https://github.com/denisidoro/cheats",
+   "cheat_files": 33,
+   "licence_file": "LICENSE (CC0 1.0)"
+  }
+ },
+ "licence": {
+  "licence": "CC0-1.0 (denisidoro/cheats, the community cheatsheet repository of navi; LICENSE = CC0 1.0 Universal). The navi tool itself is Apache-2.0 and is not ingested",
+  "claim_licence": "CC0-1.0 (denisidoro/cheats, navi community cheatsheets)",
+  "licence_url": "https://github.com/denisidoro/cheats/blob/master/LICENSE",
+  "redistribution": "CC0-1.0: public-domain dedication, no conditions; the descriptions and commands ship as text fields, keep source_id + sheet + line",
+  "text_fields": [
+   "intent_example",
+   "has_example"
+  ],
+  "attribution": "denisidoro/cheats (navi cheatsheets, https://github.com/denisidoro/cheats)",
+  "claims_all_carry_claim_licence": true
+ },
+ "ledger": {
+  "file": "data/claims/navi-cheats/2026-12-26.jsonl",
+  "sha256": "542e1a32a638c0029ca73de2b2129ec04e53c86126e4b5ff5f554c0d3db7ee93",
+  "bytes": 4019139,
+  "claims": 4090
+ },
+ "claims": 4090,
+ "added": 0,
+ "duplicates": 4090,
+ "by_predicate": {
+  "intent_example": 2038,
+  "has_example": 2052
+ },
+ "by_status": {
+  "active": 4076,
+  "proposed": 14
+ },
+ "subjects": {
+  "mapped": 382,
+  "existing": 382,
+  "new": 0,
+  "proposed": 14
+ },
+ "unmapped": {
+  "count": 26,
+  "samples": [
+   "adb",
+   "cf",
+   "docker",
+   "docker-compose",
+   "emulator",
+   "eopkg",
+   "exit",
+   "export",
+   "firebase",
+   "flatpak",
+   "fly",
+   "help",
+   "http",
+   "k3d",
+   "kubectl",
+   "kubens",
+   "ll",
+   "mysql",
+   "mysqldump",
+   "npm",
+   "nvm",
+   "rsfetch",
+   "shell",
+   "ssh",
+   "unset"
+  ]
+ },
+ "conflicts": {
+  "by_predicate": {},
+  "count": 0,
+  "agreements": {},
+  "samples": []
+ },
+ "extra": {
+  "sheets": 33,
+  "lines": 2104,
+  "entries": 611,
+  "entries_mapped": 347,
+  "entries_unmapped": 264,
+  "intent_missing": 0,
+  "entry_family_claims": 2038,
+  "families": {
+   "alpine": 168,
+   "arch": 229,
+   "debian": 230,
+   "fedora": 249,
+   "gentoo": 213,
+   "macos": 258,
+   "nixos": 204,
+   "opensuse": 245,
+   "ubuntu": 242
+  },
+  "unmapped_names": 26,
+  "unmapped_by_why": {
+   "unmapped_program": 20,
+   "builtin": 4,
+   "unparsed": 2
+  },
+  "proposed_sheets": 14,
+  "proposed_names": [
+   "android",
+   "cf",
+   "docker",
+   "eopkg",
+   "firebase",
+   "flatpak",
+   "fly",
+   "httpie",
+   "javascript",
+   "k3d",
+   "kubernetes",
+   "mysql",
+   "rsfetch",
+   "shell"
+  ],
+  "platform_scoped_sheets": {
+   "os/osx.cheat": [
+    "macos"
+   ]
+  },
+  "sheets_with_tags": 33
+ },
+ "hits": {},
+ "validation": {
+  "source_id": "navi-cheats",
+  "release": "2026-12-26",
+  "claims_validated": 4090,
+  "schema_errors": 0,
+  "errors": [],
+  "claim_id_recomputed_ok": 4090,
+  "anchors": {
+   "unique_files": 32,
+   "missing": 0,
+   "sha_checked": 32,
+   "sha_ok": 32,
+   "sha_bad": 0,
+   "line_checked": 32,
+   "line_bad": 0,
+   "pointer_checked": 0,
+   "pointer_ok": 0,
+   "pointer_bad": 0,
+   "pointer_unchecked": 4090,
+   "missing_files": [],
+   "sha_bad_files": [],
+   "bad_pointers": []
+  },
+  "licence": {
+   "CC0-1.0 (denisidoro/cheats, navi community cheatsheets)": 4090
+  },
+  "licence_missing": 0,
+  "subjects": {
+   "claims_on_preexisting": 4076,
+   "claims_on_new_allowed": 0,
+   "proposed_claims": 14,
+   "invented": 0,
+   "invented_samples": [],
+   "existing_subjects": 382
+  },
+  "by_predicate": {
+   "intent_example": 2038,
+   "has_example": 2052
+  },
+  "by_status": {
+   "active": 4076,
+   "proposed": 14
+  },
+  "by_vtype": {
+   "text": 2038,
+   "record": 2052
+  },
+  "ok": true,
+  "seconds": 0.1
+ },
+ "idempotence": {
+  "re_run_added": 0,
+  "re_run_duplicates": 4090,
+  "re_run_claims": 4090,
+  "ok": true
+ },
+ "seconds": 1.2
+}

@@ -31,12 +31,16 @@ from common import L, OUT, RELEASE, TIER, validate_source  # noqa: E402
 MODULES = {"tldr": "tldr_pages", "homebrew": "homebrew", "nix": "nix_options", "ubuntu-cnf": "ubuntu_cnf",
            "carapace": "carapace", "fig": "fig", "debian-contents": "debian_contents",
            "ubuntu-contents": "ubuntu_contents", "arch-files": "arch_files", "appstream-dep11": "appstream_dep11",
-           "sysctl-db": "sysctl_db", "kconfig-db": "kconfig_db", "udev-modules": "udev_modules"}
+           "sysctl-db": "sysctl_db", "kconfig-db": "kconfig_db", "udev-modules": "udev_modules",
+           "nl2bash": "nl2bash", "cheat-sheets": "cheat_sheets", "navi-cheats": "navi_cheats",
+           "unixman": "unixman_corpus"}
 ORDER = ["tldr", "homebrew", "nix", "ubuntu-cnf", "carapace", "fig", "debian-contents", "ubuntu-contents",
-         "arch-files", "appstream-dep11", "sysctl-db", "kconfig-db", "udev-modules"]
+         "arch-files", "appstream-dep11", "sysctl-db", "kconfig-db", "udev-modules",
+         "nl2bash", "cheat-sheets", "navi-cheats", "unixman"]
 TASKS = {"carapace": "2-R66b", "fig": "2-R66b"}
 TASKS.update({s: "2-R66c" for s in ("debian-contents", "ubuntu-contents", "arch-files", "appstream-dep11",
                                     "sysctl-db", "kconfig-db", "udev-modules")})
+TASKS.update({s: "2-R66d" for s in ("nl2bash", "cheat-sheets", "navi-cheats", "unixman")})
 
 
 def run_one(sid: str, idempotence: bool = True, validate: bool = True) -> dict:

@@ -1,0 +1,246 @@
+{
+ "schema": "ADAPT-t7/v1",
+ "task": "2-R66d",
+ "generated_at": "2026-12-26T17:57:41Z",
+ "source_id": "unixman",
+ "tier": "T7",
+ "release": "2026-12-26",
+ "manifest": {
+  "schema": "source-manifest/v1",
+  "source_id": "unixman",
+  "tier": "T7",
+  "release": "2026-12-26",
+  "url": "https://github.com/yakazimir/Code-Datasets/tree/c2233baf0d2a266b6567fbdb99671d604925759c/data/unixman",
+  "fetched_at": "2026-12-26T17:46:47Z",
+  "retrieved_at": "2026-12-26",
+  "licence": "NO LICENCE STATED: the UnixMan Corpus (Richardson & Kuhn, LREC 2014) is published as research data in yakazimir/Code-Datasets (data/unixman/), which has no LICENSE file; the corpus is mined from Unix/Linux/macOS man pages (mixed per-page licences, mostly GFDL/BSD)",
+  "licence_id": "unixman",
+  "sha256": "bfe7e5557f78c17890e913bda4781ce8917b2b9d8df20f8ee36aca0613d98a85",
+  "files": [
+   {
+    "name": "unixman.e",
+    "url": "https://raw.githubusercontent.com/yakazimir/Code-Datasets/c2233baf0d2a266b6567fbdb99671d604925759c/data/unixman/unixman.e",
+    "path": "data/sources/unixman/2026-12-26/unixman.e",
+    "sha256": "7cb89fb96a3877150624f4bace2e2607c8a54083c6baae937d870f397d9a3040",
+    "bytes": 191416,
+    "origin": "fresh",
+    "cache_path": null,
+    "cache_sha256": null,
+    "cache_changed": false,
+    "note": "UnixMan data/unixman @ c2233baf0d2a"
+   },
+   {
+    "name": "unixman.f",
+    "url": "https://raw.githubusercontent.com/yakazimir/Code-Datasets/c2233baf0d2a266b6567fbdb99671d604925759c/data/unixman/unixman.f",
+    "path": "data/sources/unixman/2026-12-26/unixman.f",
+    "sha256": "e95a321e3928759206fab25a746bb5cdf076aa1beb296ae8442e51eaac37b1fa",
+    "bytes": 120706,
+    "origin": "fresh",
+    "cache_path": null,
+    "cache_sha256": null,
+    "cache_changed": false,
+    "note": "UnixMan data/unixman @ c2233baf0d2a"
+   },
+   {
+    "name": "data_info.txt",
+    "url": "https://raw.githubusercontent.com/yakazimir/Code-Datasets/c2233baf0d2a266b6567fbdb99671d604925759c/data/unixman/data_info.txt",
+    "path": "data/sources/unixman/2026-12-26/data_info.txt",
+    "sha256": "61047f789bbb94f29fb1f21e5238fe77f731c671bec2509e6ad95afb22c4952b",
+    "bytes": 199,
+    "origin": "fresh",
+    "cache_path": null,
+    "cache_sha256": null,
+    "cache_changed": false,
+    "note": "UnixMan data/unixman @ c2233baf0d2a"
+   }
+  ],
+  "subject_policy": {
+   "active_requires_existing": true,
+   "active_prefixes": [],
+   "proposed_prefixes": []
+  },
+  "inputs": {
+   "commit": "c2233baf0d2a266b6567fbdb99671d604925759c",
+   "upstream": "https://github.com/yakazimir/Code-Datasets",
+   "citation": "Richardson, K. & Kuhn, J. (2014). UnixMan Corpus: A Resource for Language Learning in the Unix Domain. LREC 2014, pp. 2985-2989. https://aclanthology.org/L14-1635/",
+   "pair_lines": {
+    "unixman.e": 11485,
+    "unixman.f": 11485
+   },
+   "licence_note": "no LICENSE file in the repository; licence not stated",
+   "command_form": "tokenized (as released)"
+  }
+ },
+ "licence": {
+  "licence": "NO LICENCE STATED: the UnixMan Corpus (Richardson & Kuhn, LREC 2014) is published as research data in yakazimir/Code-Datasets (data/unixman/), which has no LICENSE file; the corpus is mined from Unix/Linux/macOS man pages (mixed per-page licences, mostly GFDL/BSD)",
+  "claim_licence": "No licence stated (UnixMan Corpus, Richardson & Kuhn 2014; public research data, no LICENSE file)",
+  "licence_url": "https://github.com/yakazimir/Code-Datasets/tree/master/data/unixman",
+  "redistribution": "not stated: protocol 28 §6.3 (licence gates shipping, never evaluation) - the text fields are ingested for evaluation; do not bundle the text until a licence is confirmed with the authors; keep source_id + line",
+  "text_fields": [
+   "intent_example",
+   "has_example"
+  ],
+  "attribution": "UnixMan Corpus (Kyle Richardson & Jonas Kuhn, LREC 2014); data/unixman in yakazimir/Code-Datasets",
+  "claims_all_carry_claim_licence": true
+ },
+ "ledger": {
+  "file": "data/claims/unixman/2026-12-26.jsonl",
+  "sha256": "80a42481ee95f8cf0f1e99792eed5959d545f226737ce41a2482ddd50f8ffc03",
+  "bytes": 26598986,
+  "claims": 29418
+ },
+ "claims": 29418,
+ "added": 0,
+ "duplicates": 29418,
+ "by_predicate": {
+  "intent_example": 14709,
+  "has_example": 14709
+ },
+ "by_status": {
+  "active": 29418
+ },
+ "subjects": {
+  "mapped": 668,
+  "existing": 668,
+  "new": 0,
+  "proposed": 0
+ },
+ "unmapped": {
+  "count": 381,
+  "samples": [
+   "abort",
+   "add",
+   "address",
+   "addrtype",
+   "alg",
+   "algorithm",
+   "all",
+   "alter",
+   "apmformat",
+   "application",
+   "apxs",
+   "archive",
+   "arg",
+   "args",
+   "arguments",
+   "asn1parse",
+   "attribute",
+   "authcid",
+   "authenticator",
+   "authorization",
+   "authzid",
+   "base",
+   "begin",
+   "bom",
+   "branch"
+  ]
+ },
+ "conflicts": {
+  "by_predicate": {},
+  "count": 0,
+  "agreements": {},
+  "samples": []
+ },
+ "extra": {
+  "pairs_total": 11484,
+  "pairs_mapped": 2951,
+  "pairs_unmapped": 8533,
+  "pairs_empty": 0,
+  "pair_family_claims": 14709,
+  "names_mapped": 185,
+  "families": {
+   "macos": 2784,
+   "alpine": 1318,
+   "arch": 1447,
+   "debian": 1485,
+   "fedora": 1783,
+   "gentoo": 1498,
+   "nixos": 1495,
+   "opensuse": 1417,
+   "ubuntu": 1482
+  },
+  "unmapped_names": 381,
+  "unmapped_by_why": {
+   "unmapped_program": 359,
+   "placeholder": 10,
+   "builtin": 7,
+   "unparsed": 1,
+   "not_proposable": 4,
+   "file_like": 1
+  },
+  "proposed_names": 0,
+  "propose_note": "not proposed: the released commands are tokenised typed skeletons, so the leading word is often a command type (alter, name, filename), not a program name",
+  "command_form": "tokenized (as released; original strings not in the release)",
+  "anchor_files": {
+   "e": {
+    "file": "data/sources/unixman/2026-12-26/unixman.e",
+    "sha256": "7cb89fb96a3877150624f4bace2e2607c8a54083c6baae937d870f397d9a3040",
+    "lines": 11484
+   },
+   "f": {
+    "file": "data/sources/unixman/2026-12-26/unixman.f",
+    "sha256": "e95a321e3928759206fab25a746bb5cdf076aa1beb296ae8442e51eaac37b1fa",
+    "lines": 11484
+   }
+  },
+  "citation": "Richardson, K. & Kuhn, J. (2014). UnixMan Corpus: A Resource for Language Learning in the Unix Domain. LREC 2014, pp. 2985-2989. https://aclanthology.org/L14-1635/",
+  "licence_status": "unstated"
+ },
+ "hits": {},
+ "validation": {
+  "source_id": "unixman",
+  "release": "2026-12-26",
+  "claims_validated": 29418,
+  "schema_errors": 0,
+  "errors": [],
+  "claim_id_recomputed_ok": 29418,
+  "anchors": {
+   "unique_files": 2,
+   "missing": 0,
+   "sha_checked": 2,
+   "sha_ok": 2,
+   "sha_bad": 0,
+   "line_checked": 2,
+   "line_bad": 0,
+   "pointer_checked": 0,
+   "pointer_ok": 0,
+   "pointer_bad": 0,
+   "pointer_unchecked": 29418,
+   "missing_files": [],
+   "sha_bad_files": [],
+   "bad_pointers": []
+  },
+  "licence": {
+   "No licence stated (UnixMan Corpus, Richardson & Kuhn 2014; public research data, no LICENSE file)": 29418
+  },
+  "licence_missing": 0,
+  "subjects": {
+   "claims_on_preexisting": 29418,
+   "claims_on_new_allowed": 0,
+   "proposed_claims": 0,
+   "invented": 0,
+   "invented_samples": [],
+   "existing_subjects": 668
+  },
+  "by_predicate": {
+   "intent_example": 14709,
+   "has_example": 14709
+  },
+  "by_status": {
+   "active": 29418
+  },
+  "by_vtype": {
+   "text": 14709,
+   "record": 14709
+  },
+  "ok": true,
+  "seconds": 0.4
+ },
+ "idempotence": {
+  "re_run_added": 0,
+  "re_run_duplicates": 29418,
+  "re_run_claims": 29418,
+  "ok": true
+ },
+ "seconds": 2.2
+}

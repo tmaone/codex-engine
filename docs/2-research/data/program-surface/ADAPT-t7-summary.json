@@ -1,7 +1,7 @@
 {
  "schema": "ADAPT-t7-summary/v1",
  "task": "2-R66b",
- "generated_at": "2026-12-26T17:32:31Z",
+ "generated_at": "2026-12-26T17:57:42Z",
  "release": "2026-12-26",
  "tier": "T7",
  "sources": {
@@ -3625,33 +3625,172 @@
    "validation_ok": true,
    "idempotence_ok": true,
    "unmapped": 0
+  },
+  "nl2bash": {
+   "claims": 205030,
+   "added": 0,
+   "by_predicate": {
+    "intent_example": 102495,
+    "has_example": 102535
+   },
+   "by_status": {
+    "active": 204990,
+    "proposed": 40
+   },
+   "subjects": {
+    "mapped": 1237,
+    "existing": 1237,
+    "new": 0,
+    "proposed": 40
+   },
+   "conflicts": {
+    "by_predicate": {},
+    "count": 0,
+    "agreements": {},
+    "samples": []
+   },
+   "licence": "MIT (NL2Bash dataset, data/bash split: all.nl, all.cm, LICENSE Copyright (c) 2020 NL2Bash dataset). The repository code outside data/bash is GPL-3.0 and is NOT ingested",
+   "ledger": {
+    "file": "data/claims/nl2bash/2026-12-26.jsonl",
+    "sha256": "3f55f485e343e5dad7dd65c2224af00e63a343c61e4ea9c49c36ef401e2ba9e7",
+    "bytes": 193149497,
+    "claims": 205030
+   },
+   "validation_ok": true,
+   "idempotence_ok": true,
+   "unmapped": 103
+  },
+  "cheat-sheets": {
+   "claims": 17816,
+   "added": 0,
+   "by_predicate": {
+    "has_example": 9073,
+    "intent_example": 8743
+   },
+   "by_status": {
+    "active": 17708,
+    "proposed": 108
+   },
+   "subjects": {
+    "mapped": 1207,
+    "existing": 1207,
+    "new": 0,
+    "proposed": 108
+   },
+   "conflicts": {
+    "by_predicate": {},
+    "count": 0,
+    "agreements": {},
+    "samples": []
+   },
+   "licence": "CC0-1.0 (cheat/cheatsheets: README 'Cheatsheets are licensed under Creative Commons CC0 1.0' and .github/LICENSE.txt = CC0 1.0 Universal). NOTE: the 2-R46 plan listed this repo as MIT; the repo is CC0-1.0",
+   "ledger": {
+    "file": "data/claims/cheat-sheets/2026-12-26.jsonl",
+    "sha256": "0491c218723993a51a41dc11fd4e33a76b557faeecec307dce5836cd2621e82b",
+    "bytes": 16440906,
+    "claims": 17816
+   },
+   "validation_ok": true,
+   "idempotence_ok": true,
+   "unmapped": 570
+  },
+  "navi-cheats": {
+   "claims": 4090,
+   "added": 0,
+   "by_predicate": {
+    "intent_example": 2038,
+    "has_example": 2052
+   },
+   "by_status": {
+    "active": 4076,
+    "proposed": 14
+   },
+   "subjects": {
+    "mapped": 382,
+    "existing": 382,
+    "new": 0,
+    "proposed": 14
+   },
+   "conflicts": {
+    "by_predicate": {},
+    "count": 0,
+    "agreements": {},
+    "samples": []
+   },
+   "licence": "CC0-1.0 (denisidoro/cheats, the community cheatsheet repository of navi; LICENSE = CC0 1.0 Universal). The navi tool itself is Apache-2.0 and is not ingested",
+   "ledger": {
+    "file": "data/claims/navi-cheats/2026-12-26.jsonl",
+    "sha256": "542e1a32a638c0029ca73de2b2129ec04e53c86126e4b5ff5f554c0d3db7ee93",
+    "bytes": 4019139,
+    "claims": 4090
+   },
+   "validation_ok": true,
+   "idempotence_ok": true,
+   "unmapped": 26
+  },
+  "unixman": {
+   "claims": 29418,
+   "added": 0,
+   "by_predicate": {
+    "intent_example": 14709,
+    "has_example": 14709
+   },
+   "by_status": {
+    "active": 29418
+   },
+   "subjects": {
+    "mapped": 668,
+    "existing": 668,
+    "new": 0,
+    "proposed": 0
+   },
+   "conflicts": {
+    "by_predicate": {},
+    "count": 0,
+    "agreements": {},
+    "samples": []
+   },
+   "licence": "NO LICENCE STATED: the UnixMan Corpus (Richardson & Kuhn, LREC 2014) is published as research data in yakazimir/Code-Datasets (data/unixman/), which has no LICENSE file; the corpus is mined from Unix/Linux/macOS man pages (mixed per-page licences, mostly GFDL/BSD)",
+   "ledger": {
+    "file": "data/claims/unixman/2026-12-26.jsonl",
+    "sha256": "80a42481ee95f8cf0f1e99792eed5959d545f226737ce41a2482ddd50f8ffc03",
+    "bytes": 26598986,
+    "claims": 29418
+   },
+   "validation_ok": true,
+   "idempotence_ok": true,
+   "unmapped": 381
   }
  },
  "ledger_t7": {
-  "claims": 541586,
+  "claims": 797940,
   "by_source": {
    "appstream-dep11": 4284,
    "arch-files": 16311,
    "carapace": 42268,
+   "cheat-sheets": 17816,
    "debian-contents": 71970,
    "fig": 20161,
    "homebrew": 64421,
    "kconfig-db": 68297,
+   "navi-cheats": 4090,
    "nix": 93532,
+   "nl2bash": 205030,
    "sysctl-db": 2539,
    "tldr": 59454,
    "ubuntu-cnf": 4007,
    "ubuntu-contents": 87211,
-   "udev-modules": 7131
+   "udev-modules": 7131,
+   "unixman": 29418
   },
   "by_predicate": {
    "has_field": 188819,
+   "has_example": 163097,
+   "intent_example": 152056,
    "has_description": 91406,
    "has_type": 45844,
-   "has_example": 34728,
    "has_default": 30731,
    "has_summary": 27441,
-   "intent_example": 24071,
    "pkg_desc": 21055,
    "has_version": 16771,
    "has_homepage": 16771,
@@ -3665,13 +3804,13 @@
    "has_alias": 731
   },
   "by_status": {
-   "active": 523140,
+   "active": 779332,
    "conflict": 4458,
-   "proposed": 13988
+   "proposed": 14150
   },
-  "share_of_ledger": 0.23976
+  "share_of_ledger": 0.31724
  },
- "ledger_total_claims": 2258876,
+ "ledger_total_claims": 2515230,
  "checks": {
   "all_validations_ok": true,
   "all_idempotent": true
