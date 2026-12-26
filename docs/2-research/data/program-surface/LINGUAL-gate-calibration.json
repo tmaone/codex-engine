@@ -1,0 +1,2597 @@
+{
+ "meta": {
+  "schema": "LINGUAL-gate-calibration-v1",
+  "round": "2-R67",
+  "generated": "2026-12-26T18:32:47Z",
+  "gate_version": "ling-gate-v1",
+  "variants": [
+   "ling-gate-v1",
+   "ling-gate-v1.1"
+  ],
+  "seed": 20261226,
+  "script": "probes/lingual/gate_calibrate.py",
+  "code": [
+   "lingual/gate.py",
+   "lingual/store.py",
+   "lingual/anchors.py"
+  ],
+  "floors": "lingual/floors.json (copy of LINGUAL-floors.json)",
+  "seconds": 22.0
+ },
+ "arms": {
+  "pilot_ultra": {
+   "n": 110,
+   "kinds": {
+    "card.description": 4,
+    "option.description": 57,
+    "system_knob": 49
+   },
+   "reanchor": {
+    "doc_windows_chars": {
+     "ling:ubuntu-26.04-arm64-2026-12-23/prog-ls-ubuntu-26.04/card.description/r1": 10701,
+     "ling:ubuntu-26.04-arm64-2026-12-23/prog-tar-ubuntu-26.04/card.description/r1": 12000,
+     "ling:ubuntu-26.04-arm64-2026-12-23/prog-sed-ubuntu-26.04/card.description/r1": 11073,
+     "ling:ubuntu-26.04-arm64-2026-12-23/prog-sysctl-ubuntu-26.04/card.description/r1": 3925
+    },
+    "reanchor": {
+     "card_reanchored": 4,
+     "option_stored_quote": 45,
+     "option_reanchored": 12,
+     "knob_reanchored": 36,
+     "knob_stored_quote": 13
+    }
+   },
+   "variants": {
+    "ling-gate-v1": {
+     "n": 110,
+     "pass": 14,
+     "below_floor": 1,
+     "rejected": 95,
+     "pass_pct": 12.7,
+     "rule_pass_pct": {
+      "G-L1": 97.3,
+      "G-L2": 44.5,
+      "G-L3": 98.2,
+      "G-L4": 30.0,
+      "G-L5": 100.0,
+      "G-L6": 100.0,
+      "G-L7": 100.0
+     },
+     "rule_fail_records": {
+      "G-L1": 3,
+      "G-L2": 61,
+      "G-L3": 2,
+      "G-L4": 77,
+      "G-L5": 0,
+      "G-L6": 0,
+      "G-L7": 0
+     },
+     "fail_by_rule": {
+      "G-L1": 3,
+      "G-L2": 61,
+      "G-L3": 2,
+      "G-L4": 147,
+      "G-L5": 0,
+      "G-L6": 0,
+      "G-L7": 0
+     },
+     "aspect_missing": {
+      "system_knob:layer": 49,
+      "system_knob:volatility": 47,
+      "option.description:action_verb": 15,
+      "option.description:value_kind": 11,
+      "system_knob:default": 10,
+      "option.description:interaction": 6,
+      "option.description:default": 3,
+      "system_knob:precedence": 3,
+      "system_knob:meaning": 2,
+      "system_knob:type_units": 1
+     },
+     "words_median": 21,
+     "support_median": 0.765,
+     "support_mean": 0.619,
+     "invented_terms_total": 14,
+     "by_kind": {
+      "card.description": {
+       "n": 4,
+       "pass": 3,
+       "below_floor": 0,
+       "rejected": 1,
+       "fail_by_rule": {
+        "G-L3": 1
+       }
+      },
+      "option.description": {
+       "n": 57,
+       "pass": 11,
+       "below_floor": 1,
+       "rejected": 45,
+       "fail_by_rule": {
+        "G-L1": 2,
+        "G-L4": 35,
+        "G-L2": 37,
+        "G-L3": 1
+       }
+      },
+      "system_knob": {
+       "n": 49,
+       "pass": 0,
+       "below_floor": 0,
+       "rejected": 49,
+       "fail_by_rule": {
+        "G-L4": 112,
+        "G-L2": 24,
+        "G-L1": 1
+       }
+      }
+     },
+     "examples": {
+      "G-L3": [
+       {
+        "record_id": "ling:ubuntu-26.04-arm64-2026-12-23/prog-sysctl-ubuntu-26.04/card.description/r1",
+        "kind": "card.description",
+        "family": null,
+        "failure": "G-L3 invented ['--binary', '--help', '--ignore', '--load', '--pattern', '--quiet', '--values', '/etc/sysctl.conf']",
+        "text": "sysctl is used to modify kernel parameters at runtime. The parameters available are those listed under /proc/sys/, and procfs is required for sysctl support in Linux. You can use sysctl to both read and write sysctl data. The basic invocation is sysctl with options followed by ze"
+       },
+       {
+        "record_id": "ling:macos-27.3-arm64-2026-12-23/opt-scutil---set-macos-27.3/option.description/r1",
+        "kind": "option.description",
+        "family": null,
+        "failure": "G-L3 invented ['--arg']",
+        "text": "--set takes one value, the new preference value, given as --arg V; if the new value is not specified on the command line it is read from standard input."
+       }
+      ],
+      "G-L1": [
+       {
+        "record_id": "ling:ubuntu-26.04-arm64-2026-12-23/opt-ls--l-ubuntu-26.04/option.description/r1",
+        "kind": "option.description",
+        "family": null,
+        "failure": "G-L1 below_floor (3 < 6)",
+        "text": "Display detailed information."
+       },
+       {
+        "record_id": "ling:ubuntu-26.04-arm64-2026-12-23/opt-tar--z-ubuntu-26.04/option.description/r1",
+        "kind": "option.description",
+        "family": null,
+        "failure": "G-L1 below_floor (5 < 6)",
+        "text": "Filter the archive through gzip(1)."
+       },
+       {
+        "record_id": "ling:macos-27.3-arm64-2026-12-23/knob-_etc_crontab/system_knob/r1",
+        "kind": "system_knob",
+        "family": null,
+        "failure": "G-L1 above_cap (64 > 60)",
+        "text": "A crontab file contains instructions to the cron(8) daemon of the general form: run this command at this time on this date. Each user has their own crontab, and commands in any given crontab are executed as the user who owns the crontab. Blank lines and leading spaces and tabs ar"
+       }
+      ],
+      "G-L4": [
+       {
+        "record_id": "ling:ubuntu-26.04-arm64-2026-12-23/opt-ls--l-ubuntu-26.04/option.description/r1",
+        "kind": "option.description",
+        "family": null,
+        "failure": "G-L4 aspect interaction missing",
+        "text": "Display detailed information."
+       },
+       {
+        "record_id": "ling:macos-27.3-arm64-2026-12-23/opt-cp--R-macos-27.3/option.description/r1",
+        "kind": "option.description",
+        "family": null,
+        "failure": "G-L4 aspect action_verb missing",
+        "text": "Flag taking no value; copies directories recursively, follows symbolic links, and continues copying despite errors."
+       },
+       {
+        "record_id": "ling:ubuntu-26.04-arm64-2026-12-23/opt-cp--R-ubuntu-26.04/option.description/r1",
+        "kind": "option.description",
+        "family": null,
+        "failure": "G-L4 aspect action_verb missing",
+        "text": "Copies directories recursively; it is a flag taking no value, and the anchor states no default."
+       },
+       {
+        "record_id": "ling:macos-27.3-arm64-2026-12-23/opt-tar--f-macos-27.3/option.description/r1",
+        "kind": "option.description",
+        "family": null,
+        "failure": "G-L4 aspect value_kind missing",
+        "text": "Read the archive from or write the archive to the specified file, which may be - for standard input or standard output. The default varies by system; on, the default is /dev/sa0; on Linux, the default is /dev/st0."
+       },
+       {
+        "record_id": "ling:ubuntu-26.04-arm64-2026-12-23/opt-tar--f-ubuntu-26.04/option.description/r1",
+        "kind": "option.description",
+        "family": null,
+        "failure": "G-L4 aspect value_kind missing",
+        "text": "Use archive file or device ARCHIVE; if not given, tar examines TAPE, else uses the compiled-in default."
+       },
+       {
+        "record_id": "ling:macos-27.3-arm64-2026-12-23/opt-ssh--i-macos-27.3/option.description/r1",
+        "kind": "option.description",
+        "family": null,
+        "failure": "G-L4 aspect value_kind missing",
+        "text": "Selects an identity file for public key authentication, defaulting to ~/.ssh/id_rsa and others; multiple -i options allowed."
+       }
+      ],
+      "G-L2": [
+       {
+        "record_id": "ling:macos-27.3-arm64-2026-12-23/opt-ls--a-macos-27.3/option.description/r1",
+        "kind": "option.description",
+        "family": null,
+        "failure": "G-L2 support 0.625 < 0.8",
+        "text": "Include directory entries whose names begin with a dot; the flag takes no value."
+       },
+       {
+        "record_id": "ling:ubuntu-26.04-arm64-2026-12-23/opt-ls--a-ubuntu-26.04/option.description/r1",
+        "kind": "option.description",
+        "family": null,
+        "failure": "G-L2 support 0.625 < 0.8",
+        "text": "Do not ignore hidden files, whose names start with '.'; the flag takes no value."
+       },
+       {
+        "record_id": "ling:macos-27.3-arm64-2026-12-23/opt-cp--R-macos-27.3/option.description/r1",
+        "kind": "option.description",
+        "family": null,
+        "failure": "G-L2 support 0.0 < 0.8 (dropped 1/1 sentences < 0.6)",
+        "text": "Flag taking no value; copies directories recursively, follows symbolic links, and continues copying despite errors."
+       },
+       {
+        "record_id": "ling:ubuntu-26.04-arm64-2026-12-23/opt-cp--R-ubuntu-26.04/option.description/r1",
+        "kind": "option.description",
+        "family": null,
+        "failure": "G-L2 support 0.0 < 0.8 (dropped 1/1 sentences < 0.6)",
+        "text": "Copies directories recursively; it is a flag taking no value, and the anchor states no default."
+       },
+       {
+        "record_id": "ling:macos-27.3-arm64-2026-12-23/opt-grep--r-macos-27.3/option.description/r1",
+        "kind": "option.description",
+        "family": null,
+        "failure": "G-L2 support 0.0 < 0.8 (dropped 1/1 sentences < 0.6)",
+        "text": "Search subdirectories listed recursively; takes no value, forcing grep to behave as rgrep."
+       },
+       {
+        "record_id": "ling:macos-27.3-arm64-2026-12-23/opt-tar--x-macos-27.3/option.description/r1",
+        "kind": "option.description",
+        "family": null,
+        "failure": "G-L2 support 0.0 < 0.8 (dropped 1/1 sentences < 0.6)",
+        "text": "Extracts archive contents to disk; takes no value; repeated names extract each copy, later copies overwriting earlier ones."
+       }
+      ]
+     }
+    },
+    "ling-gate-v1.1": {
+     "n": 110,
+     "pass": 19,
+     "below_floor": 1,
+     "rejected": 90,
+     "pass_pct": 17.3,
+     "rule_pass_pct": {
+      "G-L1": 97.3,
+      "G-L2": 60.9,
+      "G-L3": 98.2,
+      "G-L4": 30.9,
+      "G-L5": 100.0,
+      "G-L6": 100.0,
+      "G-L7": 100.0
+     },
+     "rule_fail_records": {
+      "G-L1": 3,
+      "G-L2": 43,
+      "G-L3": 2,
+      "G-L4": 76,
+      "G-L5": 0,
+      "G-L6": 0,
+      "G-L7": 0
+     },
+     "fail_by_rule": {
+      "G-L1": 3,
+      "G-L2": 43,
+      "G-L3": 2,
+      "G-L4": 146,
+      "G-L5": 0,
+      "G-L6": 0,
+      "G-L7": 0
+     },
+     "aspect_missing": {
+      "system_knob:layer": 49,
+      "system_knob:volatility": 47,
+      "option.description:action_verb": 14,
+      "option.description:value_kind": 11,
+      "system_knob:default": 10,
+      "option.description:interaction": 6,
+      "option.description:default": 3,
+      "system_knob:precedence": 3,
+      "system_knob:meaning": 2,
+      "system_knob:type_units": 1
+     },
+     "words_median": 21,
+     "support_median": 0.825,
+     "support_mean": 0.722,
+     "invented_terms_total": 14,
+     "by_kind": {
+      "card.description": {
+       "n": 4,
+       "pass": 3,
+       "below_floor": 0,
+       "rejected": 1,
+       "fail_by_rule": {
+        "G-L3": 1
+       }
+      },
+      "option.description": {
+       "n": 57,
+       "pass": 16,
+       "below_floor": 1,
+       "rejected": 40,
+       "fail_by_rule": {
+        "G-L1": 2,
+        "G-L4": 34,
+        "G-L2": 27,
+        "G-L3": 1
+       }
+      },
+      "system_knob": {
+       "n": 49,
+       "pass": 0,
+       "below_floor": 0,
+       "rejected": 49,
+       "fail_by_rule": {
+        "G-L4": 112,
+        "G-L2": 16,
+        "G-L1": 1
+       }
+      }
+     },
+     "examples": {
+      "G-L3": [
+       {
+        "record_id": "ling:ubuntu-26.04-arm64-2026-12-23/prog-sysctl-ubuntu-26.04/card.description/r1",
+        "kind": "card.description",
+        "family": null,
+        "failure": "G-L3 invented ['--binary', '--help', '--ignore', '--load', '--pattern', '--quiet', '--values', '/etc/sysctl.conf']",
+        "text": "sysctl is used to modify kernel parameters at runtime. The parameters available are those listed under /proc/sys/, and procfs is required for sysctl support in Linux. You can use sysctl to both read and write sysctl data. The basic invocation is sysctl with options followed by ze"
+       },
+       {
+        "record_id": "ling:macos-27.3-arm64-2026-12-23/opt-scutil---set-macos-27.3/option.description/r1",
+        "kind": "option.description",
+        "family": null,
+        "failure": "G-L3 invented ['--arg']",
+        "text": "--set takes one value, the new preference value, given as --arg V; if the new value is not specified on the command line it is read from standard input."
+       }
+      ],
+      "G-L1": [
+       {
+        "record_id": "ling:ubuntu-26.04-arm64-2026-12-23/opt-ls--l-ubuntu-26.04/option.description/r1",
+        "kind": "option.description",
+        "family": null,
+        "failure": "G-L1 below_floor (3 < 6)",
+        "text": "Display detailed information."
+       },
+       {
+        "record_id": "ling:ubuntu-26.04-arm64-2026-12-23/opt-tar--z-ubuntu-26.04/option.description/r1",
+        "kind": "option.description",
+        "family": null,
+        "failure": "G-L1 below_floor (5 < 6)",
+        "text": "Filter the archive through gzip(1)."
+       },
+       {
+        "record_id": "ling:macos-27.3-arm64-2026-12-23/knob-_etc_crontab/system_knob/r1",
+        "kind": "system_knob",
+        "family": null,
+        "failure": "G-L1 above_cap (64 > 60)",
+        "text": "A crontab file contains instructions to the cron(8) daemon of the general form: run this command at this time on this date. Each user has their own crontab, and commands in any given crontab are executed as the user who owns the crontab. Blank lines and leading spaces and tabs ar"
+       }
+      ],
+      "G-L4": [
+       {
+        "record_id": "ling:ubuntu-26.04-arm64-2026-12-23/opt-ls--l-ubuntu-26.04/option.description/r1",
+        "kind": "option.description",
+        "family": null,
+        "failure": "G-L4 aspect interaction missing",
+        "text": "Display detailed information."
+       },
+       {
+        "record_id": "ling:macos-27.3-arm64-2026-12-23/opt-cp--R-macos-27.3/option.description/r1",
+        "kind": "option.description",
+        "family": null,
+        "failure": "G-L4 aspect action_verb missing",
+        "text": "Flag taking no value; copies directories recursively, follows symbolic links, and continues copying despite errors."
+       },
+       {
+        "record_id": "ling:ubuntu-26.04-arm64-2026-12-23/opt-cp--R-ubuntu-26.04/option.description/r1",
+        "kind": "option.description",
+        "family": null,
+        "failure": "G-L4 aspect action_verb missing",
+        "text": "Copies directories recursively; it is a flag taking no value, and the anchor states no default."
+       },
+       {
+        "record_id": "ling:macos-27.3-arm64-2026-12-23/opt-tar--f-macos-27.3/option.description/r1",
+        "kind": "option.description",
+        "family": null,
+        "failure": "G-L4 aspect value_kind missing",
+        "text": "Read the archive from or write the archive to the specified file, which may be - for standard input or standard output. The default varies by system; on, the default is /dev/sa0; on Linux, the default is /dev/st0."
+       },
+       {
+        "record_id": "ling:ubuntu-26.04-arm64-2026-12-23/opt-tar--f-ubuntu-26.04/option.description/r1",
+        "kind": "option.description",
+        "family": null,
+        "failure": "G-L4 aspect value_kind missing",
+        "text": "Use archive file or device ARCHIVE; if not given, tar examines TAPE, else uses the compiled-in default."
+       },
+       {
+        "record_id": "ling:macos-27.3-arm64-2026-12-23/opt-ssh--i-macos-27.3/option.description/r1",
+        "kind": "option.description",
+        "family": null,
+        "failure": "G-L4 aspect value_kind missing",
+        "text": "Selects an identity file for public key authentication, defaulting to ~/.ssh/id_rsa and others; multiple -i options allowed."
+       }
+      ],
+      "G-L2": [
+       {
+        "record_id": "ling:macos-27.3-arm64-2026-12-23/opt-ls--a-macos-27.3/option.description/r1",
+        "kind": "option.description",
+        "family": null,
+        "failure": "G-L2 support 0.625 < 0.8",
+        "text": "Include directory entries whose names begin with a dot; the flag takes no value."
+       },
+       {
+        "record_id": "ling:ubuntu-26.04-arm64-2026-12-23/opt-ls--a-ubuntu-26.04/option.description/r1",
+        "kind": "option.description",
+        "family": null,
+        "failure": "G-L2 support 0.625 < 0.8",
+        "text": "Do not ignore hidden files, whose names start with '.'; the flag takes no value."
+       },
+       {
+        "record_id": "ling:macos-27.3-arm64-2026-12-23/opt-cp--R-macos-27.3/option.description/r1",
+        "kind": "option.description",
+        "family": null,
+        "failure": "G-L2 support 0.0 < 0.8 (dropped 1/1 sentences < 0.6)",
+        "text": "Flag taking no value; copies directories recursively, follows symbolic links, and continues copying despite errors."
+       },
+       {
+        "record_id": "ling:ubuntu-26.04-arm64-2026-12-23/opt-cp--R-ubuntu-26.04/option.description/r1",
+        "kind": "option.description",
+        "family": null,
+        "failure": "G-L2 support 0.0 < 0.8 (dropped 1/1 sentences < 0.6)",
+        "text": "Copies directories recursively; it is a flag taking no value, and the anchor states no default."
+       },
+       {
+        "record_id": "ling:macos-27.3-arm64-2026-12-23/opt-grep--r-macos-27.3/option.description/r1",
+        "kind": "option.description",
+        "family": null,
+        "failure": "G-L2 support 0.0 < 0.8 (dropped 1/1 sentences < 0.6)",
+        "text": "Search subdirectories listed recursively; takes no value, forcing grep to behave as rgrep."
+       },
+       {
+        "record_id": "ling:macos-27.3-arm64-2026-12-23/opt-tar--x-macos-27.3/option.description/r1",
+        "kind": "option.description",
+        "family": null,
+        "failure": "G-L2 support 0.667 < 0.8",
+        "text": "Extracts archive contents to disk; takes no value; repeated names extract each copy, later copies overwriting earlier ones."
+       }
+      ]
+     }
+    }
+   },
+   "knob_fields_filled_v1": {
+    "n": 49,
+    "pass": 16,
+    "pass_pct": 32.7,
+    "rule_fail_records": {
+     "G-L1": 1,
+     "G-L2": 24,
+     "G-L3": 0,
+     "G-L4": 13,
+     "G-L5": 0,
+     "G-L6": 1,
+     "G-L7": 0
+    },
+    "aspect_missing": {
+     "system_knob:default": 10,
+     "system_knob:precedence": 3,
+     "system_knob:meaning": 2,
+     "system_knob:type_units": 1
+    },
+    "note": "fields.layer='L4', fields.volatility='dynamic' set as placeholders so the \u00a74 P-knob shape is complete; G-L6 still checks agreement where the text names a layer/volatility"
+   }
+  },
+  "ultra53": {
+   "n": 53,
+   "skipped": [],
+   "variants": {
+    "ling-gate-v1": {
+     "n": 53,
+     "pass": 33,
+     "below_floor": 0,
+     "rejected": 20,
+     "pass_pct": 62.3,
+     "rule_pass_pct": {
+      "G-L1": 90.6,
+      "G-L2": 94.3,
+      "G-L3": 81.1,
+      "G-L4": 100.0,
+      "G-L5": 96.2,
+      "G-L6": 100.0,
+      "G-L7": 100.0
+     },
+     "rule_fail_records": {
+      "G-L1": 5,
+      "G-L2": 3,
+      "G-L3": 10,
+      "G-L4": 0,
+      "G-L5": 2,
+      "G-L6": 0,
+      "G-L7": 0
+     },
+     "fail_by_rule": {
+      "G-L1": 5,
+      "G-L2": 3,
+      "G-L3": 10,
+      "G-L4": 0,
+      "G-L5": 2,
+      "G-L6": 0,
+      "G-L7": 0
+     },
+     "aspect_missing": {},
+     "words_median": 769,
+     "support_median": 0.882,
+     "support_mean": 0.869,
+     "invented_terms_total": 25,
+     "by_kind": {
+      "card.description": {
+       "n": 53,
+       "pass": 33,
+       "below_floor": 0,
+       "rejected": 20,
+       "fail_by_rule": {
+        "G-L3": 10,
+        "G-L1": 5,
+        "G-L2": 3,
+        "G-L5": 2
+       }
+      }
+     },
+     "examples": {
+      "G-L3": [
+       {
+        "record_id": "ultra53:systemd-firstboot|arch-arm64-2026-12-23",
+        "kind": "card.description",
+        "family": "arch",
+        "failure": "G-L3 invented ['--chrome', '--mute-console', '--welcome', '/LoadCredential', '/SetCredential', '/etc/passwd', '/etc/shadow', '/modifying']",
+        "text": "systemd-firstboot is a command and a corresponding systemd unit (systemd-firstboot.service) used to initialize basic system settings on or before the first boot-up of a system. The documentation describes it as one of the units used to initialize machine configuration during \"Fir"
+       },
+       {
+        "record_id": "ultra53:openssl|debian-13-arm64-2026-12-23",
+        "kind": "card.description",
+        "family": "debian",
+        "failure": "G-L3 invented ['/192/256']",
+        "text": "The program documented here is openssl, the OpenSSL command line program. The manual describes OpenSSL as a cryptography toolkit implementing the Secure Sockets Layer (SSL) and Transport Layer Security (TLS) network protocols and the related cryptography standards required by the"
+       },
+       {
+        "record_id": "ultra53:reportbug|debian-13-arm64-2026-12-23",
+        "kind": "card.description",
+        "family": "debian",
+        "failure": "G-L3 invented ['/ftp-master.debian.org/new.html']",
+        "text": "reportbug is a command-line program whose documented purpose is to report a bug to a debbugs server. It is described as primarily designed to report bugs in the Debian distribution: by default it creates an email to the Debian bug tracking system at submit@bugs.debian.org contain"
+       },
+       {
+        "record_id": "ultra53:systemd-firstboot|debian-13-arm64-2026-12-23",
+        "kind": "card.description",
+        "family": "debian",
+        "failure": "G-L3 invented ['/modifying']",
+        "text": "systemd-firstboot is a tool and accompanying service unit (systemd-firstboot.service) used to initialize basic system settings on or before the first boot-up of a system, i.e. when the machine is freshly installed or after a factory reset. The systemd manager itself initializes m"
+       },
+       {
+        "record_id": "ultra53:ldapmodify|macos-27.3-arm64-2026-12-23",
+        "kind": "card.description",
+        "family": "macos",
+        "failure": "G-L3 invented ['/add/delete', '/path']",
+        "text": "ldapmodify is documented as a shell-accessible interface to the ldap_add_ext(3), ldap_modify_ext(3), ldap_delete_ext(3) and ldap_rename(3) library calls. It opens a connection to an LDAP server, binds, and modifies or adds entries. A companion tool, ldapadd, is implemented as a h"
+       },
+       {
+        "record_id": "ultra53:getent|nixos-system-26.11-arm64-2026-12-23",
+        "kind": "card.description",
+        "family": "nixos",
+        "failure": "G-L3 invented ['/ent/end']",
+        "text": "getent is a command-line utility that displays entries from databases supported by the Name Service Switch libraries, which are configured in /etc/nsswitch.conf. Its synopsis is getent [option ...] database key ..., where the first argument names the database and any remaining ar"
+       }
+      ],
+      "G-L1": [
+       {
+        "record_id": "ultra53:hexdump|debian-13-arm64-2026-12-23",
+        "kind": "card.description",
+        "family": "debian",
+        "failure": "G-L1 above_cap (1121 > 1000)",
+        "text": "hexdump is a user command (also invoked as hd) that displays file contents in hexadecimal, decimal, octal, or ASCII. It is described as a filter: it reads the specified files, or standard input if no files are given, and writes the transformed data to standard output. The synopsi"
+       },
+       {
+        "record_id": "ultra53:ssh|debian-13-arm64-2026-12-23",
+        "kind": "card.description",
+        "family": "debian",
+        "failure": "G-L1 above_cap (1066 > 1000)",
+        "text": "ssh is the OpenSSH remote login client. As documented, it is a program for logging into a remote machine and for executing commands on a remote machine, intended to provide secure encrypted communications between two untrusted hosts over an insecure network. X11 connections, arbi"
+       },
+       {
+        "record_id": "ultra53:lsblk|nixos-system-26.11-arm64-2026-12-23",
+        "kind": "card.description",
+        "family": "nixos",
+        "failure": "G-L1 above_cap (1015 > 1000)",
+        "text": "lsblk is a command-line utility documented in its manual page (LSBLK(8), System Administration) as a tool to list block devices. Its synopsis is `lsblk [options] [device...]`: it takes an optional list of device arguments and a set of options, and prints information about all ava"
+       },
+       {
+        "record_id": "ultra53:reset|nixos-system-26.11-arm64-2026-12-23",
+        "kind": "card.description",
+        "family": "nixos",
+        "failure": "G-L1 above_cap (1332 > 1000)",
+        "text": "The program documented here is tset, also invoked as reset, whose stated purpose is to initialize or reset terminal state. The synopsis given is `tset [-IQVcqrsw] [-] [-e ch] [-i ch] [-k ch] [-m mapping] [terminal-type]`, with the identical option list for reset.\n\nAs tset (initia"
+       },
+       {
+        "record_id": "ultra53:tnftp|ubuntu-26.04-arm64-2026-12-23",
+        "kind": "card.description",
+        "family": "ubuntu",
+        "failure": "G-L1 above_cap (1005 > 1000)",
+        "text": "tnftp is documented as an Internet file transfer program: the user interface to the Internet standard File Transfer Protocol, allowing a user to transfer files to and from a remote network site. Its synopsis shows a single command form, tnftp, accepting a set of single-letter fla"
+       }
+      ],
+      "G-L2": [
+       {
+        "record_id": "ultra53:test|debian-13-arm64-2026-12-23",
+        "kind": "card.description",
+        "family": "debian",
+        "failure": "G-L2 support 0.796 < 0.8 (dropped 3/22 sentences < 0.6)",
+        "text": "test is a user command, documented as part of GNU coreutils (version 9.7, June 2025, packaged by Debian 9.7-3), whose stated purpose is to check file types and compare values. Its synopsis lists four invocation forms: `test EXPRESSION`, `test` with no arguments, `[ EXPRESSION ]`,"
+       },
+       {
+        "record_id": "ultra53:aclocal-1.19|gentoo-arm64-2026-12-23",
+        "kind": "card.description",
+        "family": "gentoo",
+        "failure": "G-L2 support 0.697 < 0.8 (dropped 9/25 sentences < 0.6)",
+        "text": "aclocal-1.19 is the aclocal program from GNU automake 1.19. Its documented purpose is to generate 'aclocal.m4' by scanning 'configure.ac' or 'configure.in'. The synopsis is 'aclocal [OPTION]...', so the program is invoked with options and derives its input from the configure scri"
+       },
+       {
+        "record_id": "ultra53:apt-cache|ubuntu-26.04-arm64-2026-12-23",
+        "kind": "card.description",
+        "family": "ubuntu",
+        "failure": "G-L2 support 0.773 < 0.8 (dropped 1/10 sentences < 0.6)",
+        "text": "apt-cache is a command-line utility documented in the APT manual page apt-cache(8) that queries APT's package cache. It performs a variety of operations on the cache, searching and generating output from package metadata. The documentation states that apt-cache does not manipulat"
+       }
+      ],
+      "G-L5": [
+       {
+        "record_id": "ultra53:su|gentoo-arm64-2026-12-23",
+        "kind": "card.description",
+        "family": "gentoo",
+        "failure": "G-L5 near-duplicate of ultra53:su|opensuse-tumbleweed-arm64-2026-12-23 (j=1.0)",
+        "text": "su is a util-linux command (documented for util-linux 2.42.4) that runs a command with a substitute user and group ID. Its synopsis is `su [options] [-] [user|UID [argument...]]`. When called with no user specified, it defaults to running an interactive shell as root. When a user"
+       },
+       {
+        "record_id": "ultra53:su|opensuse-tumbleweed-arm64-2026-12-23",
+        "kind": "card.description",
+        "family": "opensuse",
+        "failure": "G-L5 near-duplicate of ultra53:su|gentoo-arm64-2026-12-23 (j=1.0)",
+        "text": "su is a util-linux command (documented for util-linux 2.42.4) that runs a command with a substitute user and group ID. Its synopsis is `su [options] [-] [user|UID [argument...]]`. When called with no user specified, it defaults to running an interactive shell as root. When a user"
+       }
+      ]
+     }
+    },
+    "ling-gate-v1.1": {
+     "n": 53,
+     "pass": 33,
+     "below_floor": 0,
+     "rejected": 20,
+     "pass_pct": 62.3,
+     "rule_pass_pct": {
+      "G-L1": 90.6,
+      "G-L2": 94.3,
+      "G-L3": 81.1,
+      "G-L4": 100.0,
+      "G-L5": 96.2,
+      "G-L6": 100.0,
+      "G-L7": 100.0
+     },
+     "rule_fail_records": {
+      "G-L1": 5,
+      "G-L2": 3,
+      "G-L3": 10,
+      "G-L4": 0,
+      "G-L5": 2,
+      "G-L6": 0,
+      "G-L7": 0
+     },
+     "fail_by_rule": {
+      "G-L1": 5,
+      "G-L2": 3,
+      "G-L3": 10,
+      "G-L4": 0,
+      "G-L5": 2,
+      "G-L6": 0,
+      "G-L7": 0
+     },
+     "aspect_missing": {},
+     "words_median": 769,
+     "support_median": 0.882,
+     "support_mean": 0.869,
+     "invented_terms_total": 25,
+     "by_kind": {
+      "card.description": {
+       "n": 53,
+       "pass": 33,
+       "below_floor": 0,
+       "rejected": 20,
+       "fail_by_rule": {
+        "G-L3": 10,
+        "G-L1": 5,
+        "G-L2": 3,
+        "G-L5": 2
+       }
+      }
+     },
+     "examples": {
+      "G-L3": [
+       {
+        "record_id": "ultra53:systemd-firstboot|arch-arm64-2026-12-23",
+        "kind": "card.description",
+        "family": "arch",
+        "failure": "G-L3 invented ['--chrome', '--mute-console', '--welcome', '/LoadCredential', '/SetCredential', '/etc/passwd', '/etc/shadow', '/modifying']",
+        "text": "systemd-firstboot is a command and a corresponding systemd unit (systemd-firstboot.service) used to initialize basic system settings on or before the first boot-up of a system. The documentation describes it as one of the units used to initialize machine configuration during \"Fir"
+       },
+       {
+        "record_id": "ultra53:openssl|debian-13-arm64-2026-12-23",
+        "kind": "card.description",
+        "family": "debian",
+        "failure": "G-L3 invented ['/192/256']",
+        "text": "The program documented here is openssl, the OpenSSL command line program. The manual describes OpenSSL as a cryptography toolkit implementing the Secure Sockets Layer (SSL) and Transport Layer Security (TLS) network protocols and the related cryptography standards required by the"
+       },
+       {
+        "record_id": "ultra53:reportbug|debian-13-arm64-2026-12-23",
+        "kind": "card.description",
+        "family": "debian",
+        "failure": "G-L3 invented ['/ftp-master.debian.org/new.html']",
+        "text": "reportbug is a command-line program whose documented purpose is to report a bug to a debbugs server. It is described as primarily designed to report bugs in the Debian distribution: by default it creates an email to the Debian bug tracking system at submit@bugs.debian.org contain"
+       },
+       {
+        "record_id": "ultra53:systemd-firstboot|debian-13-arm64-2026-12-23",
+        "kind": "card.description",
+        "family": "debian",
+        "failure": "G-L3 invented ['/modifying']",
+        "text": "systemd-firstboot is a tool and accompanying service unit (systemd-firstboot.service) used to initialize basic system settings on or before the first boot-up of a system, i.e. when the machine is freshly installed or after a factory reset. The systemd manager itself initializes m"
+       },
+       {
+        "record_id": "ultra53:ldapmodify|macos-27.3-arm64-2026-12-23",
+        "kind": "card.description",
+        "family": "macos",
+        "failure": "G-L3 invented ['/add/delete', '/path']",
+        "text": "ldapmodify is documented as a shell-accessible interface to the ldap_add_ext(3), ldap_modify_ext(3), ldap_delete_ext(3) and ldap_rename(3) library calls. It opens a connection to an LDAP server, binds, and modifies or adds entries. A companion tool, ldapadd, is implemented as a h"
+       },
+       {
+        "record_id": "ultra53:getent|nixos-system-26.11-arm64-2026-12-23",
+        "kind": "card.description",
+        "family": "nixos",
+        "failure": "G-L3 invented ['/ent/end']",
+        "text": "getent is a command-line utility that displays entries from databases supported by the Name Service Switch libraries, which are configured in /etc/nsswitch.conf. Its synopsis is getent [option ...] database key ..., where the first argument names the database and any remaining ar"
+       }
+      ],
+      "G-L1": [
+       {
+        "record_id": "ultra53:hexdump|debian-13-arm64-2026-12-23",
+        "kind": "card.description",
+        "family": "debian",
+        "failure": "G-L1 above_cap (1121 > 1000)",
+        "text": "hexdump is a user command (also invoked as hd) that displays file contents in hexadecimal, decimal, octal, or ASCII. It is described as a filter: it reads the specified files, or standard input if no files are given, and writes the transformed data to standard output. The synopsi"
+       },
+       {
+        "record_id": "ultra53:ssh|debian-13-arm64-2026-12-23",
+        "kind": "card.description",
+        "family": "debian",
+        "failure": "G-L1 above_cap (1066 > 1000)",
+        "text": "ssh is the OpenSSH remote login client. As documented, it is a program for logging into a remote machine and for executing commands on a remote machine, intended to provide secure encrypted communications between two untrusted hosts over an insecure network. X11 connections, arbi"
+       },
+       {
+        "record_id": "ultra53:lsblk|nixos-system-26.11-arm64-2026-12-23",
+        "kind": "card.description",
+        "family": "nixos",
+        "failure": "G-L1 above_cap (1015 > 1000)",
+        "text": "lsblk is a command-line utility documented in its manual page (LSBLK(8), System Administration) as a tool to list block devices. Its synopsis is `lsblk [options] [device...]`: it takes an optional list of device arguments and a set of options, and prints information about all ava"
+       },
+       {
+        "record_id": "ultra53:reset|nixos-system-26.11-arm64-2026-12-23",
+        "kind": "card.description",
+        "family": "nixos",
+        "failure": "G-L1 above_cap (1332 > 1000)",
+        "text": "The program documented here is tset, also invoked as reset, whose stated purpose is to initialize or reset terminal state. The synopsis given is `tset [-IQVcqrsw] [-] [-e ch] [-i ch] [-k ch] [-m mapping] [terminal-type]`, with the identical option list for reset.\n\nAs tset (initia"
+       },
+       {
+        "record_id": "ultra53:tnftp|ubuntu-26.04-arm64-2026-12-23",
+        "kind": "card.description",
+        "family": "ubuntu",
+        "failure": "G-L1 above_cap (1005 > 1000)",
+        "text": "tnftp is documented as an Internet file transfer program: the user interface to the Internet standard File Transfer Protocol, allowing a user to transfer files to and from a remote network site. Its synopsis shows a single command form, tnftp, accepting a set of single-letter fla"
+       }
+      ],
+      "G-L2": [
+       {
+        "record_id": "ultra53:test|debian-13-arm64-2026-12-23",
+        "kind": "card.description",
+        "family": "debian",
+        "failure": "G-L2 support 0.796 < 0.8 (dropped 3/22 sentences < 0.6)",
+        "text": "test is a user command, documented as part of GNU coreutils (version 9.7, June 2025, packaged by Debian 9.7-3), whose stated purpose is to check file types and compare values. Its synopsis lists four invocation forms: `test EXPRESSION`, `test` with no arguments, `[ EXPRESSION ]`,"
+       },
+       {
+        "record_id": "ultra53:aclocal-1.19|gentoo-arm64-2026-12-23",
+        "kind": "card.description",
+        "family": "gentoo",
+        "failure": "G-L2 support 0.697 < 0.8 (dropped 9/25 sentences < 0.6)",
+        "text": "aclocal-1.19 is the aclocal program from GNU automake 1.19. Its documented purpose is to generate 'aclocal.m4' by scanning 'configure.ac' or 'configure.in'. The synopsis is 'aclocal [OPTION]...', so the program is invoked with options and derives its input from the configure scri"
+       },
+       {
+        "record_id": "ultra53:apt-cache|ubuntu-26.04-arm64-2026-12-23",
+        "kind": "card.description",
+        "family": "ubuntu",
+        "failure": "G-L2 support 0.773 < 0.8 (dropped 1/10 sentences < 0.6)",
+        "text": "apt-cache is a command-line utility documented in the APT manual page apt-cache(8) that queries APT's package cache. It performs a variety of operations on the cache, searching and generating output from package metadata. The documentation states that apt-cache does not manipulat"
+       }
+      ],
+      "G-L5": [
+       {
+        "record_id": "ultra53:su|gentoo-arm64-2026-12-23",
+        "kind": "card.description",
+        "family": "gentoo",
+        "failure": "G-L5 near-duplicate of ultra53:su|opensuse-tumbleweed-arm64-2026-12-23 (j=1.0)",
+        "text": "su is a util-linux command (documented for util-linux 2.42.4) that runs a command with a substitute user and group ID. Its synopsis is `su [options] [-] [user|UID [argument...]]`. When called with no user specified, it defaults to running an interactive shell as root. When a user"
+       },
+       {
+        "record_id": "ultra53:su|opensuse-tumbleweed-arm64-2026-12-23",
+        "kind": "card.description",
+        "family": "opensuse",
+        "failure": "G-L5 near-duplicate of ultra53:su|gentoo-arm64-2026-12-23 (j=1.0)",
+        "text": "su is a util-linux command (documented for util-linux 2.42.4) that runs a command with a substitute user and group ID. Its synopsis is `su [options] [-] [user|UID [argument...]]`. When called with no user specified, it defaults to running an interactive shell as root. When a user"
+       }
+      ]
+     }
+    }
+   }
+  },
+  "extractive": {
+   "n": 1000,
+   "meta": {
+    "n": 1000,
+    "diag": {},
+    "sample": {
+     "cards_available": 12877,
+     "options_with_text": 141180,
+     "env_with_text": 5051,
+     "config_with_text": 2812
+    },
+    "seed": 20261226
+   },
+   "variants": {
+    "ling-gate-v1": {
+     "n": 1000,
+     "pass": 209,
+     "below_floor": 42,
+     "rejected": 749,
+     "pass_pct": 20.9,
+     "rule_pass_pct": {
+      "G-L1": 66.6,
+      "G-L2": 96.1,
+      "G-L3": 97.4,
+      "G-L4": 35.6,
+      "G-L5": 92.4,
+      "G-L6": 96.7,
+      "G-L7": 100.0
+     },
+     "rule_fail_records": {
+      "G-L1": 334,
+      "G-L2": 39,
+      "G-L3": 26,
+      "G-L4": 644,
+      "G-L5": 76,
+      "G-L6": 33,
+      "G-L7": 0
+     },
+     "fail_by_rule": {
+      "G-L1": 334,
+      "G-L2": 39,
+      "G-L3": 26,
+      "G-L4": 1061,
+      "G-L5": 76,
+      "G-L6": 33,
+      "G-L7": 0
+     },
+     "aspect_missing": {
+      "option.description:action_verb": 202,
+      "system_knob:layer": 200,
+      "system_knob:volatility": 200,
+      "option.description:value_kind": 150,
+      "system_knob:meaning": 50,
+      "env_var:default_stated": 42,
+      "config_path:format": 41,
+      "option.description:default": 34,
+      "card.description:purpose": 27,
+      "config_path:what_read": 26,
+      "env_var:type_stated": 21,
+      "env_var:effect": 19,
+      "option.description:interaction": 15,
+      "card.description:named_options": 10,
+      "card.description:inputs_outputs": 9,
+      "env_var:meaning": 6,
+      "card.description:caveats": 4,
+      "card.description:mechanism": 3,
+      "system_knob:default": 2
+     },
+     "words_median": 14,
+     "support_median": 1.0,
+     "support_mean": 0.962,
+     "invented_terms_total": 111,
+     "by_kind": {
+      "card.description": {
+       "n": 200,
+       "pass": 92,
+       "below_floor": 4,
+       "rejected": 104,
+       "fail_by_rule": {
+        "G-L1": 57,
+        "G-L5": 36,
+        "G-L2": 12,
+        "G-L4": 53,
+        "G-L3": 24
+       }
+      },
+      "config_path": {
+       "n": 50,
+       "pass": 5,
+       "below_floor": 0,
+       "rejected": 45,
+       "fail_by_rule": {
+        "G-L4": 67,
+        "G-L1": 13,
+        "G-L6": 4,
+        "G-L5": 7
+       }
+      },
+      "env_var": {
+       "n": 50,
+       "pass": 4,
+       "below_floor": 0,
+       "rejected": 46,
+       "fail_by_rule": {
+        "G-L4": 88,
+        "G-L6": 6,
+        "G-L1": 5,
+        "G-L5": 4
+       }
+      },
+      "option.description": {
+       "n": 500,
+       "pass": 108,
+       "below_floor": 38,
+       "rejected": 354,
+       "fail_by_rule": {
+        "G-L1": 183,
+        "G-L2": 27,
+        "G-L4": 401,
+        "G-L5": 29,
+        "G-L6": 20,
+        "G-L3": 2
+       }
+      },
+      "system_knob": {
+       "n": 200,
+       "pass": 0,
+       "below_floor": 0,
+       "rejected": 200,
+       "fail_by_rule": {
+        "G-L1": 76,
+        "G-L4": 452,
+        "G-L6": 3
+       }
+      }
+     },
+     "examples": {
+      "G-L1": [
+       {
+        "record_id": "ext:card.description:fedora-45-arm64-2026-12-26/librpm.so.10.8.0",
+        "kind": "card.description",
+        "family": "fedora",
+        "failure": "G-L1 below_floor (6 < 40)",
+        "text": "timeout: the monitored command dumped core"
+       },
+       {
+        "record_id": "ext:card.description:gentoo-arm64-2026-12-26/libpanelw.so.6",
+        "kind": "card.description",
+        "family": "gentoo",
+        "failure": "G-L1 below_floor (0 < 40)",
+        "text": ""
+       },
+       {
+        "record_id": "ext:card.description:macos-27.3-arm64-2026-12-23/xgettext5.34.pl",
+        "kind": "card.description",
+        "family": "macos",
+        "failure": "G-L1 below_floor (22 < 40)",
+        "text": "Unknown option: usage Error in tempfile() using template /var/folders/lv/35fpsmnj09s92bfn_1rpjn1h0000gn/T/machprobe-uovudg40/p-9ylbi2bq/w/XXXXXXXXXX: Could not create temp file /var/folders/lv/35fpsmnj09s92bfn_1rpjn1h0000gn/T/machprobe-uovudg40/p-9ylbi2bq/w/msaJv5kvCv: Operation "
+       },
+       {
+        "record_id": "ext:card.description:arch-arm64-2026-12-26/libxml2.so",
+        "kind": "card.description",
+        "family": "arch",
+        "failure": "G-L1 below_floor (6 < 40)",
+        "text": "timeout: the monitored command dumped core"
+       },
+       {
+        "record_id": "ext:card.description:opensuse-tumbleweed-arm64-2026-12-26/libINIReader.so.0",
+        "kind": "card.description",
+        "family": "opensuse",
+        "failure": "G-L1 below_floor (6 < 40)",
+        "text": "timeout: the monitored command dumped core"
+       },
+       {
+        "record_id": "ext:card.description:gentoo-arm64-2026-12-26/libexpat.so.1",
+        "kind": "card.description",
+        "family": "gentoo",
+        "failure": "G-L1 below_floor (0 < 40)",
+        "text": ""
+       }
+      ],
+      "G-L5": [
+       {
+        "record_id": "ext:card.description:fedora-45-arm64-2026-12-26/librpm.so.10.8.0",
+        "kind": "card.description",
+        "family": "fedora",
+        "failure": "G-L5 near-duplicate of ext:card.description:arch-arm64-2026-12-26/libxml2.so (j=1.0)",
+        "text": "timeout: the monitored command dumped core"
+       },
+       {
+        "record_id": "ext:card.description:arch-arm64-2026-12-26/libxml2.so",
+        "kind": "card.description",
+        "family": "arch",
+        "failure": "G-L5 near-duplicate of ext:card.description:fedora-45-arm64-2026-12-26/librpm.so.10.8.0 (j=1.0)",
+        "text": "timeout: the monitored command dumped core"
+       },
+       {
+        "record_id": "ext:card.description:opensuse-tumbleweed-arm64-2026-12-26/libINIReader.so.0",
+        "kind": "card.description",
+        "family": "opensuse",
+        "failure": "G-L5 near-duplicate of ext:card.description:fedora-45-arm64-2026-12-26/librpm.so.10.8.0 (j=1.0)",
+        "text": "timeout: the monitored command dumped core"
+       },
+       {
+        "record_id": "ext:card.description:arch-arm64-2026-12-26/libpcre2-posix.so",
+        "kind": "card.description",
+        "family": "arch",
+        "failure": "G-L5 near-duplicate of ext:card.description:fedora-45-arm64-2026-12-26/librpm.so.10.8.0 (j=1.0)",
+        "text": "timeout: the monitored command dumped core"
+       },
+       {
+        "record_id": "ext:card.description:arch-arm64-2026-12-26/libtss2-tcti-swtpm.so.0",
+        "kind": "card.description",
+        "family": "arch",
+        "failure": "G-L5 near-duplicate of ext:card.description:fedora-45-arm64-2026-12-26/librpm.so.10.8.0 (j=1.0)",
+        "text": "timeout: the monitored command dumped core"
+       },
+       {
+        "record_id": "ext:card.description:arch-arm64-2026-12-26/libgmodule-2.0.so.0.9000.3",
+        "kind": "card.description",
+        "family": "arch",
+        "failure": "G-L5 near-duplicate of ext:card.description:fedora-45-arm64-2026-12-26/librpm.so.10.8.0 (j=1.0)",
+        "text": "timeout: the monitored command dumped core"
+       }
+      ],
+      "G-L2": [
+       {
+        "record_id": "ext:card.description:gentoo-arm64-2026-12-26/libpanelw.so.6",
+        "kind": "card.description",
+        "family": "gentoo",
+        "failure": "G-L2 support 0.0 < 0.8",
+        "text": ""
+       },
+       {
+        "record_id": "ext:card.description:gentoo-arm64-2026-12-26/libexpat.so.1",
+        "kind": "card.description",
+        "family": "gentoo",
+        "failure": "G-L2 support 0.0 < 0.8",
+        "text": ""
+       },
+       {
+        "record_id": "ext:card.description:alpine-3.24-arm64-2026-12-26/libsqlite3.so.3.53.4",
+        "kind": "card.description",
+        "family": "alpine",
+        "failure": "G-L2 support 0.0 < 0.8",
+        "text": ""
+       },
+       {
+        "record_id": "ext:card.description:gentoo-arm64-2026-12-26/libtasn1.so",
+        "kind": "card.description",
+        "family": "gentoo",
+        "failure": "G-L2 support 0.0 < 0.8",
+        "text": ""
+       },
+       {
+        "record_id": "ext:card.description:macos-27.3-arm64-2026-12-23/gamesaved",
+        "kind": "card.description",
+        "family": "macos",
+        "failure": "G-L2 support 0.0 < 0.8",
+        "text": ""
+       },
+       {
+        "record_id": "ext:card.description:gentoo-arm64-2026-12-26/libcurl.so.4",
+        "kind": "card.description",
+        "family": "gentoo",
+        "failure": "G-L2 support 0.0 < 0.8",
+        "text": ""
+       }
+      ],
+      "G-L4": [
+       {
+        "record_id": "ext:card.description:gentoo-arm64-2026-12-26/libpanelw.so.6",
+        "kind": "card.description",
+        "family": "gentoo",
+        "failure": "G-L4 aspect purpose missing",
+        "text": ""
+       },
+       {
+        "record_id": "ext:card.description:macos-27.3-arm64-2026-12-23/xgettext5.34.pl",
+        "kind": "card.description",
+        "family": "macos",
+        "failure": "G-L4 aspect inputs_outputs missing",
+        "text": "Unknown option: usage Error in tempfile() using template /var/folders/lv/35fpsmnj09s92bfn_1rpjn1h0000gn/T/machprobe-uovudg40/p-9ylbi2bq/w/XXXXXXXXXX: Could not create temp file /var/folders/lv/35fpsmnj09s92bfn_1rpjn1h0000gn/T/machprobe-uovudg40/p-9ylbi2bq/w/msaJv5kvCv: Operation "
+       },
+       {
+        "record_id": "ext:card.description:nixos-26.11-arm64-2026-12-26/zless",
+        "kind": "card.description",
+        "family": "nixos",
+        "failure": "G-L4 aspect inputs_outputs missing",
+        "text": "The zless command is a filter which allows examination of compressed or plain text files one screenful at a time on a soft-copy terminal. It is the equivalent of setting the environment variable LESSOPEN to '|gzip -cdfq -- %s', and the environment variable LESSMETACHARS to '<spac"
+       },
+       {
+        "record_id": "ext:card.description:nixos-26.11-arm64-2026-12-26/zless",
+        "kind": "card.description",
+        "family": "nixos",
+        "failure": "G-L4 aspect caveats missing",
+        "text": "The zless command is a filter which allows examination of compressed or plain text files one screenful at a time on a soft-copy terminal. It is the equivalent of setting the environment variable LESSOPEN to '|gzip -cdfq -- %s', and the environment variable LESSMETACHARS to '<spac"
+       },
+       {
+        "record_id": "ext:card.description:opensuse-tumbleweed-arm64-2026-12-26/fips-finish-install",
+        "kind": "card.description",
+        "family": "opensuse",
+        "failure": "G-L4 aspect inputs_outputs missing",
+        "text": "fips-finish-install(8) is used by the fips-mode-setup(8) command to complete the installation of the system FIPS modules. The tool is not supposed to be called directly by the system administrator, but it is possible to do so. The only recognized and mandatory option is:\n--comple"
+       },
+       {
+        "record_id": "ext:card.description:nixos-26.11-arm64-2026-12-26/whatis",
+        "kind": "card.description",
+        "family": "nixos",
+        "failure": "G-L4 aspect purpose missing",
+        "text": "Each manual page has a short description available within it. whatis searches the manual page names and displays the manual page descriptions of any name matched. name may contain wildcards (-w) or be a regular expression (-r). Using these options, it may be necessary to quote th"
+       }
+      ],
+      "G-L3": [
+       {
+        "record_id": "ext:card.description:macos-27.3-arm64-2026-12-23/pkgbuild",
+        "kind": "card.description",
+        "family": "macos",
+        "failure": "G-L3 invented ['/tmp/Sample.dst']",
+        "text": "A \"component\" package contains payload to be installed by the macOS Installer. Although a component package can be installed on its own, it is typically incorporated into a product archive, along with a \"distribution\" and localized resources, using productbuild(1). To create a pr"
+       },
+       {
+        "record_id": "ext:card.description:gentoo-arm64-2026-12-26/gawk",
+        "kind": "card.description",
+        "family": "gentoo",
+        "failure": "G-L3 invented ['--field-separatorfs', '--fileprogram-file', '--loadlib', '--sourceprogram-text', '-Ffs', '-eprogram-text', '-fprogram-file', '-llib']",
+        "text": "Gawk is the \\*(GN Project's implementation of the \\*(AK programming language. It conforms to the definition of the language in the \\*(PX 1003.1 standard. This version in turn is based on the description in TheAWKProgrammingLanguage, by Aho, Kernighan, and Weinberger. Gawk provide"
+       },
+       {
+        "record_id": "ext:card.description:nixos-26.11-arm64-2026-12-26/homectl",
+        "kind": "card.description",
+        "family": "nixos",
+        "failure": "G-L3 invented ['+03', '-04']",
+        "text": "homectl may be used to create, remove, change or inspect a user\\*(Aqs home directory. It\\*(Aqs primarily a command interfacing with systemd-homed.service(8) which manages home directories of users. Home directories managed by systemd-homed.service are self-contained, and thus inc"
+       },
+       {
+        "record_id": "ext:card.description:fedora-45-arm64-2026-12-26/passt",
+        "kind": "card.description",
+        "family": "fedora",
+        "failure": "G-L3 invented ['--addressaddr', '--conf-pathpath', '--gatewayaddr', '--log-filePATH', '--log-sizeSIZE', '--mac-addraddr', '--mtumtu', '--netmaskmask']",
+        "text": "passt (Plug A Simple Socket Transport) provides full, quasi-native network connectivity to virtual machines in user-mode without requiring any capabilities or privileges. The data plane implements a translation layer between a Layer-2 virtual network interface and native Layer-4 "
+       },
+       {
+        "record_id": "ext:card.description:gentoo-arm64-2026-12-26/numfmt",
+        "kind": "card.description",
+        "family": "gentoo",
+        "failure": "G-L3 invented ['/mono']",
+        "text": "Reformat NUMBER(s), or the numbers from standard input if none are specified. Mandatory arguments to long options are mandatory for short options too.\n--debug print warnings about invalid input\n-d, --delimiter=X use X instead of whitespace for field delimiter\n--field=FIELDS repla"
+       },
+       {
+        "record_id": "ext:card.description:opensuse-tumbleweed-arm64-2026-12-26/findmnt",
+        "kind": "card.description",
+        "family": "opensuse",
+        "failure": "G-L3 invented ['+03', '-04']",
+        "text": "findmnt will list all mounted filesystems or search for a filesystem. The findmnt command is able to search in /etc/fstab, /etc/mtab or /proc/self/mountinfo. If device or mountpoint is not given, all filesystems are shown. The device may be specified by device name, major:minor n"
+       }
+      ],
+      "G-L6": [
+       {
+        "record_id": "ext:option.description:nixos-26.11-arm64-2026-12-26/btrfs-map-logical/-o",
+        "kind": "option.description",
+        "family": "nixos",
+        "failure": "G-L6 value kind 'enum' declared but the text states no value kind",
+        "text": "Output file to hold the extent."
+       },
+       {
+        "record_id": "ext:option.description:fedora-45-arm64-2026-12-26/zless/-p",
+        "kind": "option.description",
+        "family": "fedora",
+        "failure": "G-L6 value kind 'number' declared but the text states no value kind",
+        "text": "--pattern=[_\bp_\ba_\bt_\bt_\be_\br_\bn]"
+       },
+       {
+        "record_id": "ext:option.description:ubuntu-26.04-arm64-2026-12-26/sg_copy_results/-V",
+        "kind": "option.description",
+        "family": "ubuntu",
+        "failure": "G-L6 value kind 'enum' declared but the text states no value kind",
+        "text": "print the version string and then exit."
+       },
+       {
+        "record_id": "ext:option.description:fedora-45-arm64-2026-12-26/grub2-mount/-K",
+        "kind": "option.description",
+        "family": "fedora",
+        "failure": "G-L6 value kind 'enum' declared but the text states no value kind",
+        "text": "Load zfs crypto key."
+       },
+       {
+        "record_id": "ext:option.description:macos-27.3-arm64-2026-12-23/textutil/-modificationtime",
+        "kind": "option.description",
+        "family": "macos",
+        "failure": "G-L6 value kind 'time' declared but the text states no value kind",
+        "text": "Specify the modification time metadata attribute for output files."
+       },
+       {
+        "record_id": "ext:option.description:gentoo-arm64-2026-12-26/ld.bfd/--sort-section",
+        "kind": "option.description",
+        "family": "gentoo",
+        "failure": "G-L6 value kind 'enum' declared but the text states no value kind",
+        "text": "Sort sections by name or maximum alignment"
+       }
+      ]
+     }
+    },
+    "ling-gate-v1.1": {
+     "n": 1000,
+     "pass": 221,
+     "below_floor": 44,
+     "rejected": 735,
+     "pass_pct": 22.1,
+     "rule_pass_pct": {
+      "G-L1": 66.6,
+      "G-L2": 96.2,
+      "G-L3": 97.4,
+      "G-L4": 36.9,
+      "G-L5": 92.4,
+      "G-L6": 96.7,
+      "G-L7": 100.0
+     },
+     "rule_fail_records": {
+      "G-L1": 334,
+      "G-L2": 38,
+      "G-L3": 26,
+      "G-L4": 631,
+      "G-L5": 76,
+      "G-L6": 33,
+      "G-L7": 0
+     },
+     "fail_by_rule": {
+      "G-L1": 334,
+      "G-L2": 38,
+      "G-L3": 26,
+      "G-L4": 1039,
+      "G-L5": 76,
+      "G-L6": 33,
+      "G-L7": 0
+     },
+     "aspect_missing": {
+      "system_knob:layer": 200,
+      "system_knob:volatility": 200,
+      "option.description:action_verb": 180,
+      "option.description:value_kind": 150,
+      "system_knob:meaning": 50,
+      "env_var:default_stated": 42,
+      "config_path:format": 41,
+      "option.description:default": 34,
+      "card.description:purpose": 27,
+      "config_path:what_read": 26,
+      "env_var:type_stated": 21,
+      "env_var:effect": 19,
+      "option.description:interaction": 15,
+      "card.description:named_options": 10,
+      "card.description:inputs_outputs": 9,
+      "env_var:meaning": 6,
+      "card.description:caveats": 4,
+      "card.description:mechanism": 3,
+      "system_knob:default": 2
+     },
+     "words_median": 14,
+     "support_median": 1.0,
+     "support_mean": 0.964,
+     "invented_terms_total": 111,
+     "by_kind": {
+      "card.description": {
+       "n": 200,
+       "pass": 92,
+       "below_floor": 4,
+       "rejected": 104,
+       "fail_by_rule": {
+        "G-L1": 57,
+        "G-L5": 36,
+        "G-L2": 12,
+        "G-L4": 53,
+        "G-L3": 24
+       }
+      },
+      "config_path": {
+       "n": 50,
+       "pass": 5,
+       "below_floor": 0,
+       "rejected": 45,
+       "fail_by_rule": {
+        "G-L4": 67,
+        "G-L1": 13,
+        "G-L6": 4,
+        "G-L5": 7
+       }
+      },
+      "env_var": {
+       "n": 50,
+       "pass": 4,
+       "below_floor": 0,
+       "rejected": 46,
+       "fail_by_rule": {
+        "G-L4": 88,
+        "G-L6": 6,
+        "G-L1": 5,
+        "G-L5": 4
+       }
+      },
+      "option.description": {
+       "n": 500,
+       "pass": 120,
+       "below_floor": 40,
+       "rejected": 340,
+       "fail_by_rule": {
+        "G-L1": 183,
+        "G-L2": 26,
+        "G-L4": 379,
+        "G-L5": 29,
+        "G-L6": 20,
+        "G-L3": 2
+       }
+      },
+      "system_knob": {
+       "n": 200,
+       "pass": 0,
+       "below_floor": 0,
+       "rejected": 200,
+       "fail_by_rule": {
+        "G-L1": 76,
+        "G-L4": 452,
+        "G-L6": 3
+       }
+      }
+     },
+     "examples": {
+      "G-L1": [
+       {
+        "record_id": "ext:card.description:fedora-45-arm64-2026-12-26/librpm.so.10.8.0",
+        "kind": "card.description",
+        "family": "fedora",
+        "failure": "G-L1 below_floor (6 < 40)",
+        "text": "timeout: the monitored command dumped core"
+       },
+       {
+        "record_id": "ext:card.description:gentoo-arm64-2026-12-26/libpanelw.so.6",
+        "kind": "card.description",
+        "family": "gentoo",
+        "failure": "G-L1 below_floor (0 < 40)",
+        "text": ""
+       },
+       {
+        "record_id": "ext:card.description:macos-27.3-arm64-2026-12-23/xgettext5.34.pl",
+        "kind": "card.description",
+        "family": "macos",
+        "failure": "G-L1 below_floor (22 < 40)",
+        "text": "Unknown option: usage Error in tempfile() using template /var/folders/lv/35fpsmnj09s92bfn_1rpjn1h0000gn/T/machprobe-uovudg40/p-9ylbi2bq/w/XXXXXXXXXX: Could not create temp file /var/folders/lv/35fpsmnj09s92bfn_1rpjn1h0000gn/T/machprobe-uovudg40/p-9ylbi2bq/w/msaJv5kvCv: Operation "
+       },
+       {
+        "record_id": "ext:card.description:arch-arm64-2026-12-26/libxml2.so",
+        "kind": "card.description",
+        "family": "arch",
+        "failure": "G-L1 below_floor (6 < 40)",
+        "text": "timeout: the monitored command dumped core"
+       },
+       {
+        "record_id": "ext:card.description:opensuse-tumbleweed-arm64-2026-12-26/libINIReader.so.0",
+        "kind": "card.description",
+        "family": "opensuse",
+        "failure": "G-L1 below_floor (6 < 40)",
+        "text": "timeout: the monitored command dumped core"
+       },
+       {
+        "record_id": "ext:card.description:gentoo-arm64-2026-12-26/libexpat.so.1",
+        "kind": "card.description",
+        "family": "gentoo",
+        "failure": "G-L1 below_floor (0 < 40)",
+        "text": ""
+       }
+      ],
+      "G-L5": [
+       {
+        "record_id": "ext:card.description:fedora-45-arm64-2026-12-26/librpm.so.10.8.0",
+        "kind": "card.description",
+        "family": "fedora",
+        "failure": "G-L5 near-duplicate of ext:card.description:arch-arm64-2026-12-26/libxml2.so (j=1.0)",
+        "text": "timeout: the monitored command dumped core"
+       },
+       {
+        "record_id": "ext:card.description:arch-arm64-2026-12-26/libxml2.so",
+        "kind": "card.description",
+        "family": "arch",
+        "failure": "G-L5 near-duplicate of ext:card.description:fedora-45-arm64-2026-12-26/librpm.so.10.8.0 (j=1.0)",
+        "text": "timeout: the monitored command dumped core"
+       },
+       {
+        "record_id": "ext:card.description:opensuse-tumbleweed-arm64-2026-12-26/libINIReader.so.0",
+        "kind": "card.description",
+        "family": "opensuse",
+        "failure": "G-L5 near-duplicate of ext:card.description:fedora-45-arm64-2026-12-26/librpm.so.10.8.0 (j=1.0)",
+        "text": "timeout: the monitored command dumped core"
+       },
+       {
+        "record_id": "ext:card.description:arch-arm64-2026-12-26/libpcre2-posix.so",
+        "kind": "card.description",
+        "family": "arch",
+        "failure": "G-L5 near-duplicate of ext:card.description:fedora-45-arm64-2026-12-26/librpm.so.10.8.0 (j=1.0)",
+        "text": "timeout: the monitored command dumped core"
+       },
+       {
+        "record_id": "ext:card.description:arch-arm64-2026-12-26/libtss2-tcti-swtpm.so.0",
+        "kind": "card.description",
+        "family": "arch",
+        "failure": "G-L5 near-duplicate of ext:card.description:fedora-45-arm64-2026-12-26/librpm.so.10.8.0 (j=1.0)",
+        "text": "timeout: the monitored command dumped core"
+       },
+       {
+        "record_id": "ext:card.description:arch-arm64-2026-12-26/libgmodule-2.0.so.0.9000.3",
+        "kind": "card.description",
+        "family": "arch",
+        "failure": "G-L5 near-duplicate of ext:card.description:fedora-45-arm64-2026-12-26/librpm.so.10.8.0 (j=1.0)",
+        "text": "timeout: the monitored command dumped core"
+       }
+      ],
+      "G-L2": [
+       {
+        "record_id": "ext:card.description:gentoo-arm64-2026-12-26/libpanelw.so.6",
+        "kind": "card.description",
+        "family": "gentoo",
+        "failure": "G-L2 support 0.0 < 0.8",
+        "text": ""
+       },
+       {
+        "record_id": "ext:card.description:gentoo-arm64-2026-12-26/libexpat.so.1",
+        "kind": "card.description",
+        "family": "gentoo",
+        "failure": "G-L2 support 0.0 < 0.8",
+        "text": ""
+       },
+       {
+        "record_id": "ext:card.description:alpine-3.24-arm64-2026-12-26/libsqlite3.so.3.53.4",
+        "kind": "card.description",
+        "family": "alpine",
+        "failure": "G-L2 support 0.0 < 0.8",
+        "text": ""
+       },
+       {
+        "record_id": "ext:card.description:gentoo-arm64-2026-12-26/libtasn1.so",
+        "kind": "card.description",
+        "family": "gentoo",
+        "failure": "G-L2 support 0.0 < 0.8",
+        "text": ""
+       },
+       {
+        "record_id": "ext:card.description:macos-27.3-arm64-2026-12-23/gamesaved",
+        "kind": "card.description",
+        "family": "macos",
+        "failure": "G-L2 support 0.0 < 0.8",
+        "text": ""
+       },
+       {
+        "record_id": "ext:card.description:gentoo-arm64-2026-12-26/libcurl.so.4",
+        "kind": "card.description",
+        "family": "gentoo",
+        "failure": "G-L2 support 0.0 < 0.8",
+        "text": ""
+       }
+      ],
+      "G-L4": [
+       {
+        "record_id": "ext:card.description:gentoo-arm64-2026-12-26/libpanelw.so.6",
+        "kind": "card.description",
+        "family": "gentoo",
+        "failure": "G-L4 aspect purpose missing",
+        "text": ""
+       },
+       {
+        "record_id": "ext:card.description:macos-27.3-arm64-2026-12-23/xgettext5.34.pl",
+        "kind": "card.description",
+        "family": "macos",
+        "failure": "G-L4 aspect inputs_outputs missing",
+        "text": "Unknown option: usage Error in tempfile() using template /var/folders/lv/35fpsmnj09s92bfn_1rpjn1h0000gn/T/machprobe-uovudg40/p-9ylbi2bq/w/XXXXXXXXXX: Could not create temp file /var/folders/lv/35fpsmnj09s92bfn_1rpjn1h0000gn/T/machprobe-uovudg40/p-9ylbi2bq/w/msaJv5kvCv: Operation "
+       },
+       {
+        "record_id": "ext:card.description:nixos-26.11-arm64-2026-12-26/zless",
+        "kind": "card.description",
+        "family": "nixos",
+        "failure": "G-L4 aspect inputs_outputs missing",
+        "text": "The zless command is a filter which allows examination of compressed or plain text files one screenful at a time on a soft-copy terminal. It is the equivalent of setting the environment variable LESSOPEN to '|gzip -cdfq -- %s', and the environment variable LESSMETACHARS to '<spac"
+       },
+       {
+        "record_id": "ext:card.description:nixos-26.11-arm64-2026-12-26/zless",
+        "kind": "card.description",
+        "family": "nixos",
+        "failure": "G-L4 aspect caveats missing",
+        "text": "The zless command is a filter which allows examination of compressed or plain text files one screenful at a time on a soft-copy terminal. It is the equivalent of setting the environment variable LESSOPEN to '|gzip -cdfq -- %s', and the environment variable LESSMETACHARS to '<spac"
+       },
+       {
+        "record_id": "ext:card.description:opensuse-tumbleweed-arm64-2026-12-26/fips-finish-install",
+        "kind": "card.description",
+        "family": "opensuse",
+        "failure": "G-L4 aspect inputs_outputs missing",
+        "text": "fips-finish-install(8) is used by the fips-mode-setup(8) command to complete the installation of the system FIPS modules. The tool is not supposed to be called directly by the system administrator, but it is possible to do so. The only recognized and mandatory option is:\n--comple"
+       },
+       {
+        "record_id": "ext:card.description:nixos-26.11-arm64-2026-12-26/whatis",
+        "kind": "card.description",
+        "family": "nixos",
+        "failure": "G-L4 aspect purpose missing",
+        "text": "Each manual page has a short description available within it. whatis searches the manual page names and displays the manual page descriptions of any name matched. name may contain wildcards (-w) or be a regular expression (-r). Using these options, it may be necessary to quote th"
+       }
+      ],
+      "G-L3": [
+       {
+        "record_id": "ext:card.description:macos-27.3-arm64-2026-12-23/pkgbuild",
+        "kind": "card.description",
+        "family": "macos",
+        "failure": "G-L3 invented ['/tmp/Sample.dst']",
+        "text": "A \"component\" package contains payload to be installed by the macOS Installer. Although a component package can be installed on its own, it is typically incorporated into a product archive, along with a \"distribution\" and localized resources, using productbuild(1). To create a pr"
+       },
+       {
+        "record_id": "ext:card.description:gentoo-arm64-2026-12-26/gawk",
+        "kind": "card.description",
+        "family": "gentoo",
+        "failure": "G-L3 invented ['--field-separatorfs', '--fileprogram-file', '--loadlib', '--sourceprogram-text', '-Ffs', '-eprogram-text', '-fprogram-file', '-llib']",
+        "text": "Gawk is the \\*(GN Project's implementation of the \\*(AK programming language. It conforms to the definition of the language in the \\*(PX 1003.1 standard. This version in turn is based on the description in TheAWKProgrammingLanguage, by Aho, Kernighan, and Weinberger. Gawk provide"
+       },
+       {
+        "record_id": "ext:card.description:nixos-26.11-arm64-2026-12-26/homectl",
+        "kind": "card.description",
+        "family": "nixos",
+        "failure": "G-L3 invented ['+03', '-04']",
+        "text": "homectl may be used to create, remove, change or inspect a user\\*(Aqs home directory. It\\*(Aqs primarily a command interfacing with systemd-homed.service(8) which manages home directories of users. Home directories managed by systemd-homed.service are self-contained, and thus inc"
+       },
+       {
+        "record_id": "ext:card.description:fedora-45-arm64-2026-12-26/passt",
+        "kind": "card.description",
+        "family": "fedora",
+        "failure": "G-L3 invented ['--addressaddr', '--conf-pathpath', '--gatewayaddr', '--log-filePATH', '--log-sizeSIZE', '--mac-addraddr', '--mtumtu', '--netmaskmask']",
+        "text": "passt (Plug A Simple Socket Transport) provides full, quasi-native network connectivity to virtual machines in user-mode without requiring any capabilities or privileges. The data plane implements a translation layer between a Layer-2 virtual network interface and native Layer-4 "
+       },
+       {
+        "record_id": "ext:card.description:gentoo-arm64-2026-12-26/numfmt",
+        "kind": "card.description",
+        "family": "gentoo",
+        "failure": "G-L3 invented ['/mono']",
+        "text": "Reformat NUMBER(s), or the numbers from standard input if none are specified. Mandatory arguments to long options are mandatory for short options too.\n--debug print warnings about invalid input\n-d, --delimiter=X use X instead of whitespace for field delimiter\n--field=FIELDS repla"
+       },
+       {
+        "record_id": "ext:card.description:opensuse-tumbleweed-arm64-2026-12-26/findmnt",
+        "kind": "card.description",
+        "family": "opensuse",
+        "failure": "G-L3 invented ['+03', '-04']",
+        "text": "findmnt will list all mounted filesystems or search for a filesystem. The findmnt command is able to search in /etc/fstab, /etc/mtab or /proc/self/mountinfo. If device or mountpoint is not given, all filesystems are shown. The device may be specified by device name, major:minor n"
+       }
+      ],
+      "G-L6": [
+       {
+        "record_id": "ext:option.description:nixos-26.11-arm64-2026-12-26/btrfs-map-logical/-o",
+        "kind": "option.description",
+        "family": "nixos",
+        "failure": "G-L6 value kind 'enum' declared but the text states no value kind",
+        "text": "Output file to hold the extent."
+       },
+       {
+        "record_id": "ext:option.description:fedora-45-arm64-2026-12-26/zless/-p",
+        "kind": "option.description",
+        "family": "fedora",
+        "failure": "G-L6 value kind 'number' declared but the text states no value kind",
+        "text": "--pattern=[_\bp_\ba_\bt_\bt_\be_\br_\bn]"
+       },
+       {
+        "record_id": "ext:option.description:ubuntu-26.04-arm64-2026-12-26/sg_copy_results/-V",
+        "kind": "option.description",
+        "family": "ubuntu",
+        "failure": "G-L6 value kind 'enum' declared but the text states no value kind",
+        "text": "print the version string and then exit."
+       },
+       {
+        "record_id": "ext:option.description:fedora-45-arm64-2026-12-26/grub2-mount/-K",
+        "kind": "option.description",
+        "family": "fedora",
+        "failure": "G-L6 value kind 'enum' declared but the text states no value kind",
+        "text": "Load zfs crypto key."
+       },
+       {
+        "record_id": "ext:option.description:macos-27.3-arm64-2026-12-23/textutil/-modificationtime",
+        "kind": "option.description",
+        "family": "macos",
+        "failure": "G-L6 value kind 'time' declared but the text states no value kind",
+        "text": "Specify the modification time metadata attribute for output files."
+       },
+       {
+        "record_id": "ext:option.description:gentoo-arm64-2026-12-26/ld.bfd/--sort-section",
+        "kind": "option.description",
+        "family": "gentoo",
+        "failure": "G-L6 value kind 'enum' declared but the text states no value kind",
+        "text": "Sort sections by name or maximum alignment"
+       }
+      ]
+     }
+    }
+   },
+   "kinds": {
+    "card.description": 200,
+    "option.description": 500,
+    "env_var": 50,
+    "config_path": 50,
+    "system_knob": 200
+   },
+   "knob_fields_filled_v1": {
+    "n": 200,
+    "pass": 103,
+    "pass_pct": 51.5,
+    "rule_fail_records": {
+     "G-L1": 76,
+     "G-L2": 0,
+     "G-L3": 0,
+     "G-L4": 52,
+     "G-L5": 0,
+     "G-L6": 3,
+     "G-L7": 0
+    },
+    "aspect_missing": {
+     "system_knob:meaning": 50,
+     "system_knob:default": 2
+    },
+    "note": "fields.layer='L4', fields.volatility='dynamic' set as placeholders so the \u00a74 P-knob shape is complete; G-L6 still checks agreement where the text names a layer/volatility"
+   }
+  }
+ },
+ "pilot_rule_attribution": {
+  "stored_strict_pass": 38,
+  "stored_v11_pass": 54,
+  "stored_strict_by_kind": {
+   "card.description": 4,
+   "option.description": 12,
+   "system_knob": 22
+  },
+  "stored_v11_by_kind": {
+   "card.description": 4,
+   "option.description": 20,
+   "system_knob": 30
+  },
+  "ling_gate_v1_pass": 14,
+  "ling_gate_v1_pass_pct": 12.7,
+  "failure_combinations_top": [
+   [
+    "G-L2+G-L4",
+    44
+   ],
+   [
+    "G-L4",
+    30
+   ],
+   [
+    "G-L2",
+    17
+   ],
+   [
+    "pass",
+    14
+   ],
+   [
+    "G-L1+G-L4",
+    2
+   ],
+   [
+    "G-L3",
+    1
+   ],
+   [
+    "G-L1",
+    1
+   ],
+   [
+    "G-L3+G-L4",
+    1
+   ]
+  ],
+  "l2_vs_verb": {
+   "neither": 47,
+   "G-L2": 48,
+   "G-L2+action_verb": 13,
+   "+action_verb": 2
+  }
+ },
+ "reference_2b_4b": {
+  "note": "2-R42 \u00a74.2 on the same 53 eligible cards. The 2B per-record texts lived in git-ignored data/cards/_model_sample/runs_synth.jsonl and are no longer on disk; the 53 rows here are the stored aggregate of the same strict scorer ling-gate-v1 uses. 4B description_synth was not run.",
+  "2B_53": {
+   "n": 53,
+   "valid": 52,
+   "truncated": 1,
+   "words_median": 342,
+   "words_mean": 376.0,
+   "mean_support_median": 0.609,
+   "mean_support_mean": 0.612,
+   "sentences_ge_08_mean": 0.162,
+   "support_gate_passed": 44
+  },
+  "2B_53_all": {
+   "n": 53,
+   "valid": 52,
+   "valid_pct": 98.1,
+   "truncated": 1,
+   "truncated_pct": 1.9,
+   "latency_median_s": 19.37,
+   "latency_mean_s": 21.86,
+   "words_median": 342,
+   "words_mean": 376.0,
+   "mean_support_median": 0.609,
+   "mean_support_mean": 0.612,
+   "sentences_ge_08_mean": 0.162,
+   "support_gate_passed": 44,
+   "gate_pct_of_eligible": 83.0,
+   "invented_options_total": 0,
+   "invented_options_docs": 0,
+   "words_after_06_gate_median": 211.5
+  },
+  "ultra_53": {
+   "n": 53,
+   "valid": 53,
+   "words_median": 769,
+   "mean_support_median": 0.844,
+   "mean_support_mean": 0.835,
+   "support_gate_passed": 53
+  }
+ },
+ "release_skeleton": {
+  "release_id": "2026-12-26.1",
+  "dir": "data/lingual/releases/2026-12-26.1",
+  "counts": {
+   "by_kind": {
+    "card.description": {
+     "n": 4,
+     "pass": 3,
+     "below_floor": 0,
+     "rejected": 1
+    },
+    "option.description": {
+     "n": 57,
+     "pass": 11,
+     "below_floor": 1,
+     "rejected": 45
+    },
+    "system_knob": {
+     "n": 49,
+     "pass": 0,
+     "below_floor": 0,
+     "rejected": 49
+    }
+   },
+   "pass": 14,
+   "below_floor": 1,
+   "rejected": 95,
+   "total": 110
+  },
+  "manifest_sha256": "9a4082913ee7df18473c5978b361681d630a54d57f5e6cd1483935dbf59faa7c",
+  "gate_report_rules": {
+   "G-L1": {
+    "fail": 3
+   },
+   "G-L2": {
+    "fail": 61
+   },
+   "G-L3": {
+    "fail": 2
+   },
+   "G-L4": {
+    "fail": 147
+   },
+   "G-L5": {
+    "fail": 0
+   },
+   "G-L6": {
+    "fail": 0
+   },
+   "G-L7": {
+    "fail": 0
+   }
+  },
+  "note": "calibration subset = the 110 pilot assets re-gated under ling-gate-v1 (index.sqlite rebuilt over every release on disk; `current` not moved)"
+ },
+ "cases_on_pilot_release": {
+  "release": "2026-12-25.1",
+  "cases": 44,
+  "cases_with_checks": 37,
+  "cases_all_pass": 8,
+  "checks_total": 56,
+  "checks_pass": 15
+ },
+ "cases_on_calibration_release": {
+  "release": "2026-12-26.1",
+  "cases": 44,
+  "cases_with_checks": 37,
+  "cases_all_pass": 7,
+  "checks_total": 56,
+  "checks_pass": 12
+ },
+ "cases_detail": [
+  {
+   "id": "K01",
+   "group": "known",
+   "program": "ls",
+   "checks": [
+    {
+     "form": "-l",
+     "status_by_host": {
+      "macos": "pass",
+      "ubuntu": "rejected"
+     },
+     "pass": true
+    },
+    {
+     "form": "-a",
+     "status_by_host": {
+      "macos": "rejected",
+      "ubuntu": "rejected"
+     },
+     "pass": false
+    }
+   ],
+   "all_pass": false
+  },
+  {
+   "id": "K02",
+   "group": "known",
+   "program": "cp",
+   "checks": [
+    {
+     "form": "-R",
+     "status_by_host": {
+      "macos": "rejected",
+      "ubuntu": "rejected"
+     },
+     "pass": false
+    }
+   ],
+   "all_pass": false
+  },
+  {
+   "id": "K03",
+   "group": "known",
+   "program": "chmod",
+   "checks": [],
+   "all_pass": false
+  },
+  {
+   "id": "K04",
+   "group": "known",
+   "program": "grep",
+   "checks": [
+    {
+     "form": "-r",
+     "status_by_host": {
+      "macos": "rejected",
+      "ubuntu": "pass"
+     },
+     "pass": true
+    }
+   ],
+   "all_pass": true
+  },
+  {
+   "id": "K05",
+   "group": "known",
+   "program": "curl",
+   "checks": [
+    {
+     "form": "-O",
+     "status_by_host": {
+      "macos": "pass"
+     },
+     "pass": true
+    }
+   ],
+   "all_pass": true
+  },
+  {
+   "id": "K06",
+   "group": "known",
+   "program": "tar",
+   "checks": [
+    {
+     "form": "-x",
+     "status_by_host": {
+      "macos": "rejected",
+      "ubuntu": "rejected"
+     },
+     "pass": false
+    },
+    {
+     "form": "-z",
+     "status_by_host": {
+      "macos": "pass",
+      "ubuntu": "below_floor"
+     },
+     "pass": true
+    },
+    {
+     "form": "-f",
+     "status_by_host": {
+      "macos": "rejected",
+      "ubuntu": "rejected"
+     },
+     "pass": false
+    }
+   ],
+   "all_pass": false
+  },
+  {
+   "id": "K07",
+   "group": "known",
+   "program": "ssh",
+   "checks": [
+    {
+     "form": "-i",
+     "status_by_host": {
+      "macos": "rejected"
+     },
+     "pass": false
+    },
+    {
+     "knob": "~/.ssh/config",
+     "status_by_host": {
+      "all": "rejected"
+     },
+     "pass": false
+    }
+   ],
+   "all_pass": false
+  },
+  {
+   "id": "K08",
+   "group": "known",
+   "program": "lsof",
+   "checks": [
+    {
+     "form": "-i",
+     "status_by_host": {
+      "macos": "pass"
+     },
+     "pass": true
+    }
+   ],
+   "all_pass": true
+  },
+  {
+   "id": "K09",
+   "group": "known",
+   "program": "du",
+   "checks": [
+    {
+     "form": "-s",
+     "status_by_host": {
+      "macos": "rejected",
+      "ubuntu": "rejected"
+     },
+     "pass": false
+    },
+    {
+     "form": "-h",
+     "status_by_host": {
+      "macos": "pass",
+      "ubuntu": "rejected"
+     },
+     "pass": true
+    }
+   ],
+   "all_pass": false
+  },
+  {
+   "id": "K10",
+   "group": "known",
+   "program": "tail",
+   "checks": [
+    {
+     "form": "-f",
+     "status_by_host": {
+      "macos": "pass",
+      "ubuntu": "rejected"
+     },
+     "pass": true
+    }
+   ],
+   "all_pass": true
+  },
+  {
+   "id": "K11",
+   "group": "known",
+   "program": "sort",
+   "checks": [
+    {
+     "form": "-n",
+     "status_by_host": {
+      "macos": "rejected",
+      "ubuntu": "rejected"
+     },
+     "pass": false
+    },
+    {
+     "form": "-r",
+     "status_by_host": {
+      "macos": "rejected",
+      "ubuntu": "rejected"
+     },
+     "pass": false
+    }
+   ],
+   "all_pass": false
+  },
+  {
+   "id": "K12",
+   "group": "known",
+   "program": "wc",
+   "checks": [
+    {
+     "form": "-l",
+     "status_by_host": {
+      "macos": "pass",
+      "ubuntu": "rejected"
+     },
+     "pass": true
+    }
+   ],
+   "all_pass": true
+  },
+  {
+   "id": "K13",
+   "group": "known",
+   "program": "df",
+   "checks": [
+    {
+     "form": "-h",
+     "status_by_host": {
+      "macos": "rejected",
+      "ubuntu": "rejected"
+     },
+     "pass": false
+    }
+   ],
+   "all_pass": false
+  },
+  {
+   "id": "K14",
+   "group": "known",
+   "program": "ps",
+   "checks": [
+    {
+     "form": "-e",
+     "status_by_host": {
+      "macos": "rejected"
+     },
+     "pass": false
+    },
+    {
+     "form": "-f",
+     "status_by_host": {
+      "macos": "rejected"
+     },
+     "pass": false
+    }
+   ],
+   "all_pass": false
+  },
+  {
+   "id": "K15",
+   "group": "known",
+   "program": "kill",
+   "checks": [],
+   "all_pass": false
+  },
+  {
+   "id": "K16",
+   "group": "known",
+   "program": "sed",
+   "checks": [
+    {
+     "form": "-i",
+     "status_by_host": {
+      "macos": "rejected"
+     },
+     "pass": false
+    }
+   ],
+   "all_pass": false
+  },
+  {
+   "id": "K17",
+   "group": "known",
+   "program": "tar",
+   "checks": [
+    {
+     "form": "-c",
+     "status_by_host": {
+      "macos": "rejected",
+      "ubuntu": "pass"
+     },
+     "pass": true
+    },
+    {
+     "form": "-z",
+     "status_by_host": {
+      "macos": "pass",
+      "ubuntu": "below_floor"
+     },
+     "pass": true
+    },
+    {
+     "form": "-f",
+     "status_by_host": {
+      "macos": "rejected",
+      "ubuntu": "rejected"
+     },
+     "pass": false
+    }
+   ],
+   "all_pass": false
+  },
+  {
+   "id": "K18",
+   "group": "known",
+   "program": "grep",
+   "checks": [
+    {
+     "form": "-v",
+     "status_by_host": {
+      "macos": "rejected",
+      "ubuntu": "rejected"
+     },
+     "pass": false
+    }
+   ],
+   "all_pass": false
+  },
+  {
+   "id": "K19",
+   "group": "known",
+   "program": "find",
+   "checks": [],
+   "all_pass": false
+  },
+  {
+   "id": "K20",
+   "group": "known",
+   "program": "whoami",
+   "checks": [],
+   "all_pass": false
+  },
+  {
+   "id": "K21",
+   "group": "known",
+   "program": "scutil",
+   "checks": [
+    {
+     "form": "--set",
+     "status_by_host": {
+      "macos": "rejected"
+     },
+     "pass": false
+    },
+    {
+     "knob": "scutil ComputerName",
+     "status_by_host": {
+      "all": null
+     },
+     "pass": false
+    }
+   ],
+   "all_pass": false
+  },
+  {
+   "id": "D01",
+   "group": "diverse",
+   "program": "comm",
+   "checks": [
+    {
+     "form": "-3",
+     "status_by_host": {
+      "ubuntu": "pass"
+     },
+     "pass": true
+    }
+   ],
+   "all_pass": true
+  },
+  {
+   "id": "D02",
+   "group": "diverse",
+   "program": "join",
+   "checks": [
+    {
+     "form": "-t",
+     "status_by_host": {
+      "ubuntu": "rejected"
+     },
+     "pass": false
+    },
+    {
+     "form": "-1",
+     "status_by_host": {
+      "ubuntu": "rejected"
+     },
+     "pass": false
+    },
+    {
+     "form": "-2",
+     "status_by_host": {
+      "ubuntu": "rejected"
+     },
+     "pass": false
+    }
+   ],
+   "all_pass": false
+  },
+  {
+   "id": "D03",
+   "group": "diverse",
+   "program": "od",
+   "checks": [
+    {
+     "form": "-A",
+     "status_by_host": {
+      "ubuntu": "rejected"
+     },
+     "pass": false
+    },
+    {
+     "form": "-t",
+     "status_by_host": {
+      "ubuntu": "rejected"
+     },
+     "pass": false
+    },
+    {
+     "form": "-N",
+     "status_by_host": {
+      "ubuntu": "rejected"
+     },
+     "pass": false
+    }
+   ],
+   "all_pass": false
+  },
+  {
+   "id": "D04",
+   "group": "diverse",
+   "program": "cut",
+   "checks": [
+    {
+     "form": "-d",
+     "status_by_host": {
+      "ubuntu": "rejected"
+     },
+     "pass": false
+    },
+    {
+     "form": "-f",
+     "status_by_host": {
+      "ubuntu": "rejected"
+     },
+     "pass": false
+    },
+    {
+     "knob": "/etc/passwd",
+     "status_by_host": {
+      "all": "rejected"
+     },
+     "pass": false
+    }
+   ],
+   "all_pass": false
+  },
+  {
+   "id": "D05",
+   "group": "diverse",
+   "program": "sysctl",
+   "checks": [
+    {
+     "knob": "kern.maxfiles",
+     "status_by_host": {
+      "all": null
+     },
+     "pass": false
+    }
+   ],
+   "all_pass": false
+  },
+  {
+   "id": "D06",
+   "group": "diverse",
+   "program": "sysctl",
+   "checks": [
+    {
+     "knob": "kern.maxfiles",
+     "status_by_host": {
+      "all": null
+     },
+     "pass": false
+    }
+   ],
+   "all_pass": false
+  },
+  {
+   "id": "D07",
+   "group": "diverse",
+   "program": "defaults",
+   "checks": [
+    {
+     "knob": "com.apple.dock",
+     "status_by_host": {
+      "all": null
+     },
+     "pass": false
+    }
+   ],
+   "all_pass": false
+  },
+  {
+   "id": "D08",
+   "group": "diverse",
+   "program": "defaults",
+   "checks": [
+    {
+     "knob": "com.apple.finder",
+     "status_by_host": {
+      "all": null
+     },
+     "pass": false
+    }
+   ],
+   "all_pass": false
+  },
+  {
+   "id": "D09",
+   "group": "diverse",
+   "program": "launchctl",
+   "checks": [
+    {
+     "knob": "~/Library/LaunchAgents/*.plist",
+     "status_by_host": {
+      "all": "rejected"
+     },
+     "pass": false
+    }
+   ],
+   "all_pass": false
+  },
+  {
+   "id": "D10",
+   "group": "diverse",
+   "program": "launchctl",
+   "checks": [
+    {
+     "form": "-w",
+     "status_by_host": {
+      "macos": "rejected"
+     },
+     "pass": false
+    },
+    {
+     "knob": "/Library/LaunchDaemons/*.plist",
+     "status_by_host": {
+      "all": "rejected"
+     },
+     "pass": false
+    }
+   ],
+   "all_pass": false
+  },
+  {
+   "id": "D11",
+   "group": "diverse",
+   "program": "visudo",
+   "checks": [
+    {
+     "knob": "/etc/sudoers",
+     "status_by_host": {
+      "all": "rejected"
+     },
+     "pass": false
+    }
+   ],
+   "all_pass": false
+  },
+  {
+   "id": "D12",
+   "group": "diverse",
+   "program": "path_helper",
+   "checks": [
+    {
+     "knob": "/etc/paths.d",
+     "status_by_host": {
+      "all": null
+     },
+     "pass": false
+    }
+   ],
+   "all_pass": false
+  },
+  {
+   "id": "D13",
+   "group": "diverse",
+   "program": "xargs",
+   "checks": [
+    {
+     "form": "-I",
+     "status_by_host": {
+      "macos": "rejected",
+      "ubuntu": "rejected"
+     },
+     "pass": false
+    }
+   ],
+   "all_pass": false
+  },
+  {
+   "id": "D14",
+   "group": "diverse",
+   "program": "dd",
+   "checks": [],
+   "all_pass": false
+  },
+  {
+   "id": "D15",
+   "group": "diverse",
+   "program": "printf",
+   "checks": [],
+   "all_pass": false
+  },
+  {
+   "id": "D16",
+   "group": "diverse",
+   "program": "awk",
+   "checks": [
+    {
+     "form": "-F",
+     "status_by_host": {
+      "ubuntu": "rejected"
+     },
+     "pass": false
+    }
+   ],
+   "all_pass": false
+  },
+  {
+   "id": "D17",
+   "group": "diverse",
+   "program": "sed",
+   "checks": [
+    {
+     "form": "-n",
+     "status_by_host": {
+      "macos": "pass"
+     },
+     "pass": true
+    }
+   ],
+   "all_pass": true
+  },
+  {
+   "id": "D18",
+   "group": "diverse",
+   "program": "stat",
+   "checks": [
+    {
+     "form": "-f",
+     "status_by_host": {
+      "macos": "rejected"
+     },
+     "pass": false
+    }
+   ],
+   "all_pass": false
+  },
+  {
+   "id": "D19",
+   "group": "diverse",
+   "program": "nc",
+   "checks": [
+    {
+     "form": "-z",
+     "status_by_host": {
+      "macos": "rejected"
+     },
+     "pass": false
+    }
+   ],
+   "all_pass": false
+  },
+  {
+   "id": "D20",
+   "group": "diverse",
+   "program": "systemctl",
+   "checks": [
+    {
+     "form": "--all",
+     "status_by_host": {
+      "ubuntu": "rejected"
+     },
+     "pass": false
+    },
+    {
+     "knob": "/etc/systemd/system/*.service",
+     "status_by_host": {
+      "all": "rejected"
+     },
+     "pass": false
+    }
+   ],
+   "all_pass": false
+  },
+  {
+   "id": "D21",
+   "group": "diverse",
+   "program": null,
+   "checks": [
+    {
+     "knob": "/etc/hosts",
+     "status_by_host": {
+      "all": "rejected"
+     },
+     "pass": false
+    }
+   ],
+   "all_pass": false
+  },
+  {
+   "id": "D22",
+   "group": "diverse",
+   "program": "sysctl",
+   "checks": [
+    {
+     "form": "-w",
+     "status_by_host": {
+      "ubuntu": "rejected"
+     },
+     "pass": false
+    },
+    {
+     "knob": "net.ipv4.ip_forward",
+     "status_by_host": {
+      "all": "rejected"
+     },
+     "pass": false
+    }
+   ],
+   "all_pass": false
+  },
+  {
+   "id": "D23",
+   "group": "diverse",
+   "program": null,
+   "checks": [],
+   "all_pass": false
+  }
+ ]
+}

@@ -285,3 +285,26 @@ subject, anchored on its own page rather than on a card.
   2-R44 pilot store `data/lingual/subjects.json`); the full corpus store is the same shape.
 - a doc page that is not attached to a card (`documents`) is a first-class lingual subject too —
   `docs_not_attached` (40,248) is the queue.
+
+## 14. Amendment — implementation and calibration (2-R67)
+
+The package `lingual/` is the normative code of §2–§9: `floors.json` (copy of the 2-R43 table),
+`prompts/<kind>.md` (one file per kind of §3, `P-<kind>-v1`, with anchor, structured fields, shape
+grammar and text template), `gate.py` (G-L1…G-L7), `anchors.py` (anchor texts from the stores) and
+`store.py` (release builder + the §9 queries 1–10 + FTS search). Prompt ids: `P-desc-card-v1`,
+`P-syn-v1`, `P-usage-v1`, `P-outcome-v1`, `P-label-v1`, `P-desc-opt-v1`, `P-desc-val-v1`, `P-env-v1`,
+`P-cfg-v1`, `P-node-v1`, `P-edge-v1`, `P-verb-v1`, `P-intent-v1`, `P-knob-v1`, `P-err-v1`,
+`P-example-v1`, `P-lex-v1`.
+
+Two gate rule versions exist. `ling-gate-v1` is §5 as written (strict content-token support, mean
+≥ 0.80 over sentences ≥ 0.6). `ling-gate-v1.1` keeps those thresholds and changes only (i) the support
+scorer to the stemmed variant where the anchor is shorter than 200 words (the strict metric was
+calibrated on 400-word documents, 2-R44 §4) and (ii) the action-verb aspect to accept one leading
+adverb. Span-anchored kinds (`option.description`, `option.value_description`, `env_var`, `config_path`)
+use v1.1; document-anchored kinds use v1. G-L3's closed-world terms are option forms, paths, env names,
+upper-case tokens, numbers and quoted single-token values (a multi-word quoted phrase is prose, scored
+by G-L2). G-L4 aspects that depend on the evidence (default, interaction, precedence, format) are
+required only where the anchor or the asset's `fields` carry them; a `system_knob` asset must declare
+`fields.layer` and `fields.volatility` (P-knob shape) — the 2-R44 pilot assets do not and fail G-L4.
+Calibration (2-R67): `docs/2-research/2-R67-lingual-gate-calibration.md`,
+`LINGUAL-gate-calibration.json`.
