@@ -12,10 +12,10 @@ harvest/vm/vmrun.sh <family> <stage>        pin | update-pin | create | provisio
 
 | Stage | Script | What it does |
 |---|---|---|
-| pin | `pin.sh` → `vmpin.py` | resolve the newest pinned release image of the Lima template for aarch64 (URL + digest), download to `data/vm/images/` (git-ignored), sha256, record `pins.json` + `VM-pin.json` |
+| pin | `pin.sh` → `vmpin.py` | resolve the newest pinned release image of the Lima template for aarch64 (URL + digest), download to `data/vm/images/` (git-ignored), sha256, record `pins.json` + `VM-pin.json`. **Built images** (`local_image` in the family plan, archlinux): the template's aarch64 image is unusable, so the pin records the derived qcow2 sha256 plus `built_image` (builder, layout, provenance, source tarball URL/mirror/sha256/bytes/date, rejected template image) |
 | update pin | `update_pin.sh` | deliberate bump: re-resolve latest, re-hash, keep the old pin in `history` |
 | create | `create.sh` → `lima_yaml.py` | `limactl create --name codex-<family> --mount-none` from a generated YAML (vz, 4 CPU / 4 GiB / 28 GiB sparse, no mounts, no GUI, no containerd, pinned local image) |
-| provision | `provision.sh` → in-VM `in_vm_provision.sh` | dpkg branch: drop `dpkg.cfg.d/excludes`, `apt-get update`, frame packages + doc packages + `--reinstall` of the as-shipped base packages (docs restored), logged; an `@<task>` entry in the frame list is a **tasksel task** (`@standard` — Debian has no `debian-standard` package). rpm branch: clear `tsflags=nodocs` in `/etc/dnf/dnf.conf`, `dnf install` the doc packages then the frame group (`@standard`), `dnf reinstall --skip-unavailable` the base packages **without the kernel packages** (their reinstall drops `/boot/initramfs-*.img`), restore `/boot/efi/EFI/fedora/grub.cfg` if the grub2 reinstall rewrote it with the image-build (mock) prefix. **Frame alignment** (`vmframe.py` + `in_vm_align.sh`, apt or dnf): the VM package set is compared with the container snapshot's package DB (the default-release frame); missing frame packages are installed (never GUI); container-image-only identity packages are documented in `frame_exclusions.json`; the as-shipped cloud baseline is recorded before. `PROV_REBOOT=1` stops+starts the VM at the end and prints the booted state (an unbootable provisioned guest fails here, not on the next family's reboot) |
+| provision | `provision.sh` → in-VM `in_vm_provision.sh` | dpkg branch: drop `dpkg.cfg.d/excludes`, `apt-get update`, frame packages + doc packages + `--reinstall` of the as-shipped base packages (docs restored), logged; an `@<task>` entry in the frame list is a **tasksel task** (`@standard` — Debian has no `debian-standard` package). rpm branch: clear `tsflags=nodocs` in `/etc/dnf/dnf.conf`, `dnf install` the doc packages then the frame group (`@standard`), `dnf reinstall --skip-unavailable` the base packages **without the kernel packages** (their reinstall drops `/boot/initramfs-*.img`), restore `/boot/efi/EFI/fedora/grub.cfg` if the grub2 reinstall rewrote it with the image-build (mock) prefix. pacman branch (Arch Linux ARM, rolling): Arch ships its own documentation (nothing to un-exclude, no base reinstall) — `pacman -Syu --noconfirm`, `pacman -S --noconfirm --needed <frame + doc packages>`, `pacman -Q`/`-Qi` dumps, `pacman -Slq` sync names, `mandb`. **Frame alignment** (`vmframe.py` + `in_vm_align.sh`, apt or dnf or pacman): the VM package set is compared with the container snapshot's package DB (the default-release frame); missing frame packages are installed (never GUI); container-image-only identity packages are documented in `frame_exclusions.json`; the as-shipped cloud baseline is recorded before. `PROV_REBOOT=1` stops+starts the VM at the end and prints the booted state (an unbootable provisioned guest fails here, not on the next family's reboot) |
 | capture | `capture.sh` → in-VM `in_vm_capture.sh` | (1) `harvest/in_container.sh` (programs, owners, man/info/doc trees, 10 help forms, package DB), (2) `harvest/os_services_in_container.sh` (systemd unit files, `systemctl list-unit-files`/`show` samples, sysctl, `/proc/cmdline`, udev, `/etc` tree root-enabled with shadow hash-only), (3) `in_vm_extra.sh` (init identity, systemd state, kernel, modprobe/udev counts, package counts), (4) `in_vm_system.sh` (whole-system landscape: state, kernel, devices, network, logging, PAM/login, time/locale, package DBs, extra `/etc` tar), then the uncapped subcommand pass in-VM (`harvest/probe_subcommands.sh`), pulled to `data/programs/<family>-arm64-<date>/raw/` |
 | organize | `organize.sh` → `harvest/organize.py`, `organize_services.py`, `vmreport.py` | snapshot layout `programs/ os/man… os/services os/etc os/system`, `_snapshot.json` (`source: vm`, `pin`, `capture_date`, frame alignment), `manifest.json` (sha256 of every curated file) |
 | verify | `verify.sh` → `verify_vm.py` | protocol 32 §5 checks: non-empty, superset of the container snapshot (program names + man pages), frame alignment, structural (meta.json, man parsable, zero-byte, symlinks, manifest), 20-program spot re-read, root-only fields, leak check, whole-system layer → `data/vm/verify-<family>.json` + `VM-verify.json`, exit code |
@@ -28,10 +28,19 @@ Helpers: `vmlib.sh` (limactl shell/sudo/copy/tar-pull — no host mounts, files 
 `docs/2-research/data/program-surface/`), `in_vm_maskboot.sh` (runs the program sweep and the
 subcommand probe with `/boot` + `/boot/efi` masked by a tmpfs in a private mount namespace — a
 help-looking argument must not be able to rewrite the boot configuration), `frame_exclusions.json`
-(container-image-only packages excluded from the frame-alignment target, with reasons).
+(container-image-only packages excluded from the frame-alignment target, with reasons),
+`arch_img_build.sh` (builds the aarch64 Arch Linux ARM cloud image — ESP + systemd-boot + ext4
+root + cloud-init — from `ArchLinuxARM-aarch64-latest.tar.gz` inside an aarch64 Linux helper VM;
+the Lima `archlinux.yaml` aarch64 image has no EFI loader and does not boot).
+
+`vmsanitize.py` removes credential material (`os/redacted.json`) and prunes zero-byte files from
+the unattached doc corpora (`os/zero-byte-removed.json`; program help forms keep their empty
+outputs). The sweep timeout is `timeout -k 2 1` where supported: `timeout 1` (SIGTERM) is ignored
+by vim (`/bin/vi` on Arch), which hangs the worker.
 
 Stop the VM only after `trim.sh` has run: `trim.sh` needs the guest running for `fstrim -av`
 (run it while the captured guest is still up; it stops the VM itself).
 
 Reports: `docs/2-research/2-R52-vm-pipeline-ubuntu.md` (pipeline, Ubuntu 26.04),
-`docs/2-research/2-R53-vm-fedora.md` (Fedora 45), `docs/2-research/2-R54-vm-debian.md` (Debian 13).
+`docs/2-research/2-R53-vm-fedora.md` (Fedora 45), `docs/2-research/2-R54-vm-debian.md` (Debian 13),
+`docs/2-research/2-R55-vm-arch.md` (Arch Linux ARM, built image).

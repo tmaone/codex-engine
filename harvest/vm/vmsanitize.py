@@ -64,6 +64,40 @@ def sanitize_tar(tarp, redacted):
     redacted.extend(removed)
 
 
+def prune_empty(snap):
+    """Zero-byte files in the unattached doc corpora carry nothing (upstream packages ship
+    empty AUTHORS/NEWS files, e.g. libnsl in Arch Linux ARM) and fail the structural zero-byte
+    check: drop them from os/{docs,info,help,completions} and record what was dropped in
+    os/zero-byte-removed.json.  Program help forms are NOT pruned: an empty `<n>.out`/`<n>.err`
+    is the real output of a help form (its exit code stays in `<n>.rc`)."""
+    roots = ["os/docs", "os/info", "os/help", "os/completions"]
+    pruned = []
+    empty_hash = hashlib.sha256(b"").hexdigest()
+    def walk(root):
+        for dp, _dn, fn in os.walk(root):
+            for f in fn:
+                fp = os.path.join(dp, f)
+                if os.path.islink(fp) or not os.path.isfile(fp):
+                    continue
+                if os.path.getsize(fp) == 0:
+                    pruned.append({"path": os.path.relpath(fp, snap), "bytes": 0, "sha256": empty_hash})
+                    os.unlink(fp)
+    for r in roots:
+        p = os.path.join(snap, r)
+        if os.path.isdir(p):
+            walk(p)
+    out = {"snapshot": os.path.basename(snap),
+           "pruned_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+           "rule": "zero-byte files in the unattached doc corpora carry no content and are dropped (recorded here); program help forms are kept (an empty output is a real capture)",
+           "count": len(pruned), "removed": sorted(pruned, key=lambda x: x["path"])}
+    with open(os.path.join(snap, "os", "zero-byte-removed.json"), "w") as f:
+        json.dump(out, f, indent=1)
+        f.write("\n")
+    for r in out["removed"]:
+        print("pruned zero-byte: %s" % r["path"])
+    print("prune: %d zero-byte doc/help files removed -> os/zero-byte-removed.json" % len(pruned))
+
+
 def main():
     snap = os.path.abspath(sys.argv[1].rstrip("/"))
     redacted = []
@@ -113,6 +147,7 @@ def main():
     for r in out["redacted"]:
         print("redacted: %s (%s)" % (r["path"], r["reason"]))
     print("sanitize: %d credential files removed -> os/redacted.json" % len(redacted))
+    prune_empty(snap)
 
 
 if __name__ == "__main__":

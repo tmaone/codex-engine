@@ -1,5 +1,621 @@
 {
  "families": {
+  "archlinux": {
+   "blocking": [],
+   "checks": [
+    {
+     "detail": "programs 1781 (floor 1600), docs pages 19405, services 431, init=systemd, systemd=running",
+     "docs_pages": 19405,
+     "id": "non_empty",
+     "init": "systemd",
+     "kernel": "7.4.0-4-aarch64-ARCH",
+     "ok": true,
+     "programs": 1781,
+     "programs_floor": 1600,
+     "services": 431,
+     "systemd_state": "running"
+    },
+    {
+     "detail": "VM 1781 vs container 1600 names: lost 0 (documented removals 9), new 190",
+     "documented_removals": [
+      {
+       "name": "libarchive.so.13.8.11",
+       "reason": "versioned shared-library filename (not a program): the container image (arch-arm64-2026-12-23) ships the older update of this library (libarchive 3.8.11-2); the VM (Arch Linux ARM rolling, sysupgraded to the 2026-12-26 mirrors) ships libarchive.so.13.8.12 (3.8.12-2); the soname link and the pacman owner DB are present in the VM"
+      },
+      {
+       "name": "libgio-2.0.so.0.9000.2",
+       "reason": "versioned shared-library filename (not a program): the container image (arch-arm64-2026-12-23) ships the older update of this library (glib2 2.90.2-1); the VM (Arch Linux ARM rolling, sysupgraded to the 2026-12-26 mirrors) ships libgio-2.0.so.0.9000.3 (2.90.3-1); the soname link and the pacman owner DB are present in the VM"
+      },
+      {
+       "name": "libgirepository-2.0.so.0.9000.2",
+       "reason": "versioned shared-library filename (not a program): the container image (arch-arm64-2026-12-23) ships the older update of this library (glib2 2.90.2-1); the VM (Arch Linux ARM rolling, sysupgraded to the 2026-12-26 mirrors) ships libgirepository-2.0.so.0.9000.3 (2.90.3-1); the soname link and the pacman owner DB are present in the VM"
+      },
+      {
+       "name": "libglib-2.0.so.0.9000.2",
+       "reason": "versioned shared-library filename (not a program): the container image (arch-arm64-2026-12-23) ships the older update of this library (glib2 2.90.2-1); the VM (Arch Linux ARM rolling, sysupgraded to the 2026-12-26 mirrors) ships libglib-2.0.so.0.9000.3 (2.90.3-1); the soname link and the pacman owner DB are present in the VM"
+      },
+      {
+       "name": "libgmodule-2.0.so.0.9000.2",
+       "reason": "versioned shared-library filename (not a program): the container image (arch-arm64-2026-12-23) ships the older update of this library (glib2 2.90.2-1); the VM (Arch Linux ARM rolling, sysupgraded to the 2026-12-26 mirrors) ships libgmodule-2.0.so.0.9000.3 (2.90.3-1); the soname link and the pacman owner DB are present in the VM"
+      },
+      {
+       "name": "libgobject-2.0.so.0.9000.2",
+       "reason": "versioned shared-library filename (not a program): the container image (arch-arm64-2026-12-23) ships the older update of this library (glib2 2.90.2-1); the VM (Arch Linux ARM rolling, sysupgraded to the 2026-12-26 mirrors) ships libgobject-2.0.so.0.9000.3 (2.90.3-1); the soname link and the pacman owner DB are present in the VM"
+      },
+      {
+       "name": "libgthread-2.0.so.0.9000.2",
+       "reason": "versioned shared-library filename (not a program): the container image (arch-arm64-2026-12-23) ships the older update of this library (glib2 2.90.2-1); the VM (Arch Linux ARM rolling, sysupgraded to the 2026-12-26 mirrors) ships libgthread-2.0.so.0.9000.3 (2.90.3-1); the soname link and the pacman owner DB are present in the VM"
+      },
+      {
+       "name": "libsystemd.so.0.45.0",
+       "reason": "versioned shared-library filename (not a program): the container image (arch-arm64-2026-12-23) ships the older update of this library (systemd-libs 262.3-1); the VM (Arch Linux ARM rolling, sysupgraded to the 2026-12-26 mirrors) ships libsystemd.so.0.46.0 (263-1); the soname link and the pacman owner DB are present in the VM"
+      },
+      {
+       "name": "libudev.so.1.7.15",
+       "reason": "versioned shared-library filename (not a program): the container image (arch-arm64-2026-12-23) ships the older update of this library (systemd-libs 262.3-1); the VM (Arch Linux ARM rolling, sysupgraded to the 2026-12-26 mirrors) ships libudev.so.1.7.16 (263-1); the soname link and the pacman owner DB are present in the VM"
+      }
+     ],
+     "id": "superset_programs",
+     "lost": [],
+     "lost_count": 0,
+     "new_count": 190,
+     "ok": true
+    },
+    {
+     "detail": "VM 19405 vs container 18531 pages: lost 0 (documented 7), new 881",
+     "documented_removals": [
+      {
+       "page": "man3/OPENSSL_VERSION_BUILD_METADATA.3ssl",
+       "reason": "case-collision alias on the case-insensitive macOS host: the VM's man tar carries both case spellings (openssl 4.1.1 / pam / glibc man pages ship the name as a .so alias); organize keeps one, the VM snapshot stores man3/OPENSSL_version_build_metadata.3ssl; the container snapshot kept the other case spelling"
+      },
+      {
+       "page": "man3/OPENSSL_version_minor.3ssl",
+       "reason": "case-collision alias on the case-insensitive macOS host: the VM's man tar carries both case spellings (openssl 4.1.1 / pam / glibc man pages ship the name as a .so alias); organize keeps one, the VM snapshot stores man3/OPENSSL_VERSION_MINOR.3ssl; the container snapshot kept the other case spelling"
+      },
+      {
+       "page": "man3/OPENSSL_version_patch.3ssl",
+       "reason": "case-collision alias on the case-insensitive macOS host: the VM's man tar carries both case spellings (openssl 4.1.1 / pam / glibc man pages ship the name as a .so alias); organize keeps one, the VM snapshot stores man3/OPENSSL_VERSION_PATCH.3ssl; the container snapshot kept the other case spelling"
+      },
+      {
+       "page": "man3/OSSL_trace_begin.3ssl",
+       "reason": "case-collision alias on the case-insensitive macOS host: the VM's man tar carries both case spellings (openssl 4.1.1 / pam / glibc man pages ship the name as a .so alias); organize keeps one, the VM snapshot stores man3/OSSL_TRACE_BEGIN.3ssl; the container snapshot kept the other case spelling"
+      },
+      {
+       "page": "man3/OSSL_trace_end.3ssl",
+       "reason": "case-collision alias on the case-insensitive macOS host: the VM's man tar carries both case spellings (openssl 4.1.1 / pam / glibc man pages ship the name as a .so alias); organize keeps one, the VM snapshot stores man3/OSSL_TRACE_END.3ssl; the container snapshot kept the other case spelling"
+      },
+      {
+       "page": "man3/_Exit.3",
+       "reason": "case-collision alias on the case-insensitive macOS host: the VM's man tar carries both case spellings (openssl 4.1.1 / pam / glibc man pages ship the name as a .so alias); organize keeps one, the VM snapshot stores man3/_exit.3; the container snapshot kept the other case spelling"
+      },
+      {
+       "page": "man8/PAM.8",
+       "reason": "case-collision alias on the case-insensitive macOS host: the VM's man tar carries both case spellings (openssl 4.1.1 / pam / glibc man pages ship the name as a .so alias); organize keeps one, the VM snapshot stores man8/pam.8; the container snapshot kept the other case spelling"
+      }
+     ],
+     "id": "superset_docs",
+     "lost": [],
+     "lost_count": 0,
+     "new_count": 881,
+     "ok": true
+    },
+    {
+     "delta_after": {
+      "excluded_container_only": [],
+      "excluded_count": 0,
+      "extra_vm_only_count": 72,
+      "extra_vm_only_sample": [
+       "cdrtools",
+       "cloud-guest-utils",
+       "cloud-image-utils",
+       "cloud-init",
+       "cloud-utils",
+       "dhcpcd",
+       "diffutils",
+       "ex-vi-compat",
+       "fuse-common",
+       "fuse3",
+       "gpm",
+       "libaio",
+       "libbsd",
+       "libedit",
+       "libmd",
+       "liburing",
+       "libyaml",
+       "linux-aarch64",
+       "linux-firmware",
+       "linux-firmware-amd",
+       "linux-firmware-amdgpu",
+       "linux-firmware-atheros",
+       "linux-firmware-broadcom",
+       "linux-firmware-cirrus",
+       "linux-firmware-intel",
+       "linux-firmware-mediatek",
+       "linux-firmware-nvidia",
+       "linux-firmware-other",
+       "linux-firmware-radeon",
+       "linux-firmware-realtek",
+       "linux-firmware-ti",
+       "linux-firmware-whence",
+       "mkinitcpio",
+       "mkinitcpio-busybox",
+       "mpdecimal",
+       "nano",
+       "net-tools",
+       "netctl",
+       "numactl",
+       "openbsd-netcat"
+      ],
+      "frame_metapackages": [
+       "man-db",
+       "man-pages",
+       "bash-completion"
+      ],
+      "missing": [],
+      "missing_all_container_only": [],
+      "missing_count": 0,
+      "missing_installable": [],
+      "missing_uninstallable": [],
+      "target_installed": 145,
+      "target_package_db": "data/programs/arch-arm64-2026-12-23/os/package-db/packages.tsv",
+      "target_snapshot": "arch-arm64-2026-12-23",
+      "verdict": "aligned",
+      "vm_installed": 217
+     },
+     "delta_before": {
+      "excluded_container_only": [],
+      "excluded_count": 0,
+      "extra_vm_only_count": 72,
+      "extra_vm_only_sample": [
+       "cdrtools",
+       "cloud-guest-utils",
+       "cloud-image-utils",
+       "cloud-init",
+       "cloud-utils",
+       "dhcpcd",
+       "diffutils",
+       "ex-vi-compat",
+       "fuse-common",
+       "fuse3",
+       "gpm",
+       "libaio",
+       "libbsd",
+       "libedit",
+       "libmd",
+       "liburing",
+       "libyaml",
+       "linux-aarch64",
+       "linux-firmware",
+       "linux-firmware-amd",
+       "linux-firmware-amdgpu",
+       "linux-firmware-atheros",
+       "linux-firmware-broadcom",
+       "linux-firmware-cirrus",
+       "linux-firmware-intel",
+       "linux-firmware-mediatek",
+       "linux-firmware-nvidia",
+       "linux-firmware-other",
+       "linux-firmware-radeon",
+       "linux-firmware-realtek",
+       "linux-firmware-ti",
+       "linux-firmware-whence",
+       "mkinitcpio",
+       "mkinitcpio-busybox",
+       "mpdecimal",
+       "nano",
+       "net-tools",
+       "netctl",
+       "numactl",
+       "openbsd-netcat"
+      ],
+      "frame_metapackages": [
+       "man-db",
+       "man-pages",
+       "bash-completion"
+      ],
+      "missing": [],
+      "missing_all_container_only": [],
+      "missing_count": 0,
+      "missing_installable": [],
+      "missing_uninstallable": [],
+      "target_installed": 145,
+      "target_package_db": "data/programs/arch-arm64-2026-12-23/os/package-db/packages.tsv",
+      "target_snapshot": "arch-arm64-2026-12-23",
+      "verdict": "aligned",
+      "vm_installed": 217
+     },
+     "detail": "cloud image 217 pkgs (as shipped) -> 217 pkgs; frame target arch-arm64-2026-12-23 (145 pkgs): missing before 0, installed 0, remaining 0",
+     "id": "frame_alignment",
+     "ok": true
+    },
+    {
+     "detail": "program dirs 1781, meta.json 0 missing, jsonl records 1781, drift 0",
+     "drift": [],
+     "id": "structural_meta",
+     "no_meta": [],
+     "ok": true
+    },
+    {
+     "detail": "man pages parsed 19405, errors 0, zero-byte 0",
+     "errors": [],
+     "id": "structural_man_parse",
+     "ok": true,
+     "zero_byte": []
+    },
+    {
+     "detail": "zero-byte doc files in os/{docs,info,help,completions}: 0",
+     "files": [],
+     "id": "structural_zero_byte",
+     "ok": true
+    },
+    {
+     "dangling": [
+      "os/system/etc-extra/root/etc/resolv.conf",
+      "os/system/etc-extra/root/etc/profile.d/70-systemd-shell-extra.sh",
+      "os/system/etc-extra/root/etc/profile.d/80-systemd-osc-context.sh",
+      "os/system/etc-extra/root/etc/xdg/systemd/user",
+      "os/services/units/etc/systemd/user/sockets.target.wants/p11-kit-server.socket",
+      "os/services/units/etc/systemd/system/dbus-org.freedesktop.network1.service",
+      "os/services/units/etc/systemd/system/autovt@.service",
+      "os/services/units/etc/systemd/system/dbus-org.freedesktop.resolve1.service",
+      "os/services/units/etc/systemd/system/dbus-org.freedesktop.timesync1.service",
+      "os/services/units/etc/systemd/system/getty.target.wants/getty@tty1.service",
+      "os/services/units/etc/systemd/system/sysinit.target.wants/systemd-timesyncd.service",
+      "os/services/units/etc/systemd/system/sysinit.target.wants/systemd-network-generator.service",
+      "os/services/units/etc/systemd/system/sysinit.target.wants/systemd-resolved.service",
+      "os/services/units/etc/systemd/system/cloud-init.target.wants/cloud-init-local.service",
+      "os/services/units/etc/systemd/system/cloud-init.target.wants/cloud-config.service",
+      "os/services/units/etc/systemd/system/cloud-init.target.wants/cloud-config.target",
+      "os/services/units/etc/systemd/system/cloud-init.target.wants/cloud-final.service",
+      "os/services/units/etc/systemd/system/cloud-init.target.wants/cloud-init-main.service",
+      "os/services/units/etc/systemd/system/sockets.target.wants/systemd-resolved-varlink.socket",
+      "os/services/units/etc/systemd/system/sockets.target.wants/systemd-networkd-varlink.socket",
+      "os/services/units/etc/systemd/system/sockets.target.wants/systemd-networkd-varlink-metrics.socket",
+      "os/services/units/etc/systemd/system/sockets.target.wants/systemd-networkd-resolve-hook.socket",
+      "os/services/units/etc/systemd/system/sockets.target.wants/systemd-networkd.socket",
+      "os/services/units/etc/systemd/system/sockets.target.wants/systemd-resolved-monitor.socket",
+      "os/services/units/etc/systemd/system/sockets.target.wants/systemd-userdbd.socket",
+      "os/services/units/etc/systemd/system/network-online.target.wants/systemd-networkd-wait-online.service",
+      "os/services/units/etc/systemd/system/multi-user.target.wants/systemd-networkd.service",
+      "os/services/units/etc/systemd/system/multi-user.target.wants/remote-fs.target",
+      "os/services/units/etc/systemd/system/multi-user.target.wants/cloud-init.target",
+      "os/services/units/etc/systemd/system/multi-user.target.wants/lima-guestagent.service",
+      "os/services/units/etc/systemd/system/multi-user.target.wants/sshd.service",
+      "os/services/units/etc/ssh/ssh_config.d/20-systemd-ssh-proxy.conf",
+      "os/services/units/etc/ssh/sshd_config.d/20-systemd-userdb.conf",
+      "os/services/units/lib/udev/rules.d/64-btrfs.rules",
+      "os/services/units/lib/udev/rules.d/99-fuse3.rules",
+      "os/services/units/lib/udev/rules.d/60-infiniband.rules",
+      "os/services/units/lib/udev/rules.d/10-dm.rules",
+      "os/services/units/lib/udev/rules.d/60-persistent-hidraw.rules",
+      "os/services/units/lib/udev/rules.d/61-block-hwdb.rules",
+      "os/services/units/lib/udev/rules.d/60-tpm2-id.rules"
+     ],
+     "detail": "symlinks 790, dangling 648 (recorded; dangling are unit masks -> /dev/null)",
+     "id": "structural_symlinks",
+     "ok": true
+    },
+    {
+     "bad": [],
+     "detail": "manifest files 91717: bad sha 0, missing 0, unlisted 0",
+     "id": "structural_manifest",
+     "missing": [],
+     "ok": true,
+     "unlisted": []
+    },
+    {
+     "detail": "sample 20 programs re-read from disk: ok 20, mismatches 0",
+     "id": "spot_reread",
+     "mismatches": [],
+     "ok": true,
+     "sample": 20,
+     "sample_names": [
+      "ktutil",
+      "libnss_compat.so",
+      "libevent_core-2.1.so",
+      "xxh3sum",
+      "glib-gettextize",
+      "systemd-stdio-bridge",
+      "tabs",
+      "mount.storage",
+      "libauparse.so.0.0.0",
+      "libcom_err.so.2",
+      "libnl-cli-3.so.200.26.0",
+      "libtss2-tcti-spidev.so.0.0.0",
+      "libdevmapper-event.so.1.02",
+      "eqn2graph",
+      "gi-inspect-typelib",
+      "libproc2.so.1.0.3",
+      "vimtutor",
+      "nl-rule-list",
+      "nsenter",
+      "uuidparse"
+     ]
+    },
+    {
+     "cmdline": true,
+     "detail": "restricted /etc rows 11 (shadow hash-only=True, content copies 0), sysctl -a True, /proc/cmdline True, modprobe files 5, udev rules 160",
+     "id": "root_fields",
+     "modprobe_udev": true,
+     "ok": true,
+     "restricted_copies": [],
+     "restricted_rows": 11,
+     "shadow_hash_only": true,
+     "sysctl": true
+    },
+    {
+     "allowlisted": {
+      "doc_examples": 49,
+      "public_keys": 18
+     },
+     "detail": "scanned 91717 files: leak hits 0 (allowlisted public: 49 doc examples, 18 public-key texts); redacted 8 files verified absent",
+     "hits": [],
+     "id": "leak_check",
+     "ok": true
+    },
+    {
+     "areas": {
+      "devices": 8,
+      "etc-extra": 117,
+      "kernel": 12,
+      "logging": 7,
+      "network": 15,
+      "packages": 22,
+      "pam": 9,
+      "state": 19,
+      "time": 10
+     },
+     "detail": "areas 9/9 (missing []), facts missing [], etc_extra_entries 137",
+     "facts": {
+      "cmdline": "initrd=\\initramfs-linux.img root=UUID=d6c1d330-5040-4c11-94e5-02537e22dd44 rw quiet console=ttyAMA0 console=hvc0 ",
+      "default_target": "graphical.target",
+      "etc_extra_bytes": "3389440",
+      "etc_extra_entries": "137",
+      "init": "systemd",
+      "installed_explicit": "18",
+      "installed_packages": "217",
+      "kernel": "7.4.0-4-aarch64-ARCH",
+      "locale": "LANG=en_US.UTF-8",
+      "locales_available": "4",
+      "modprobe_files": "5",
+      "modules_loaded": "48",
+      "net_interfaces": "3",
+      "pam_modules": "48",
+      "pam_profiles": "20",
+      "repo_pkg_names": "13665",
+      "sys_class_count": "77",
+      "sysctl_keys": "1111",
+      "systemctl_version": "systemd 263 (263-1-arch)",
+      "systemd_state": "running",
+      "timezone": "/usr/share/zoneinfo/Europe/Stockholm",
+      "udev_rule_files": "160",
+      "units_all": "234",
+      "units_failed": "0",
+      "units_running": "15"
+     },
+     "id": "system_layer",
+     "ok": true
+    }
+   ],
+   "container_snapshot": "arch-arm64-2026-12-23",
+   "family": "archlinux",
+   "ok": true,
+   "protocol": "32 \u00a75 (sanity checks)",
+   "round": "2-R52",
+   "snapshot": "archlinux-arm64-2026-12-26",
+   "summary": {
+    "docs_pages": 19405,
+    "init": "systemd",
+    "kernel": "7.4.0-4-aarch64-ARCH",
+    "manifest_files": 91717,
+    "programs": 1781,
+    "services": 431,
+    "systemd_state": "running"
+   },
+   "tables": {
+    "docs": {
+     "container": 18531,
+     "container_only": 7,
+     "container_only_all": [
+      "man3/OPENSSL_VERSION_BUILD_METADATA.3ssl",
+      "man3/OPENSSL_version_minor.3ssl",
+      "man3/OPENSSL_version_patch.3ssl",
+      "man3/OSSL_trace_begin.3ssl",
+      "man3/OSSL_trace_end.3ssl",
+      "man3/_Exit.3",
+      "man8/PAM.8"
+     ],
+     "documented_removals": [
+      {
+       "page": "man3/OPENSSL_VERSION_BUILD_METADATA.3ssl",
+       "reason": "case-collision alias on the case-insensitive macOS host: the VM's man tar carries both case spellings (openssl 4.1.1 / pam / glibc man pages ship the name as a .so alias); organize keeps one, the VM snapshot stores man3/OPENSSL_version_build_metadata.3ssl; the container snapshot kept the other case spelling"
+      },
+      {
+       "page": "man3/OPENSSL_version_minor.3ssl",
+       "reason": "case-collision alias on the case-insensitive macOS host: the VM's man tar carries both case spellings (openssl 4.1.1 / pam / glibc man pages ship the name as a .so alias); organize keeps one, the VM snapshot stores man3/OPENSSL_VERSION_MINOR.3ssl; the container snapshot kept the other case spelling"
+      },
+      {
+       "page": "man3/OPENSSL_version_patch.3ssl",
+       "reason": "case-collision alias on the case-insensitive macOS host: the VM's man tar carries both case spellings (openssl 4.1.1 / pam / glibc man pages ship the name as a .so alias); organize keeps one, the VM snapshot stores man3/OPENSSL_VERSION_PATCH.3ssl; the container snapshot kept the other case spelling"
+      },
+      {
+       "page": "man3/OSSL_trace_begin.3ssl",
+       "reason": "case-collision alias on the case-insensitive macOS host: the VM's man tar carries both case spellings (openssl 4.1.1 / pam / glibc man pages ship the name as a .so alias); organize keeps one, the VM snapshot stores man3/OSSL_TRACE_BEGIN.3ssl; the container snapshot kept the other case spelling"
+      },
+      {
+       "page": "man3/OSSL_trace_end.3ssl",
+       "reason": "case-collision alias on the case-insensitive macOS host: the VM's man tar carries both case spellings (openssl 4.1.1 / pam / glibc man pages ship the name as a .so alias); organize keeps one, the VM snapshot stores man3/OSSL_TRACE_END.3ssl; the container snapshot kept the other case spelling"
+      },
+      {
+       "page": "man3/_Exit.3",
+       "reason": "case-collision alias on the case-insensitive macOS host: the VM's man tar carries both case spellings (openssl 4.1.1 / pam / glibc man pages ship the name as a .so alias); organize keeps one, the VM snapshot stores man3/_exit.3; the container snapshot kept the other case spelling"
+      },
+      {
+       "page": "man8/PAM.8",
+       "reason": "case-collision alias on the case-insensitive macOS host: the VM's man tar carries both case spellings (openssl 4.1.1 / pam / glibc man pages ship the name as a .so alias); organize keeps one, the VM snapshot stores man8/pam.8; the container snapshot kept the other case spelling"
+      }
+     ],
+     "vm": 19405,
+     "vm_only": 881
+    },
+    "frame_alignment": {
+     "as_shipped_cloud_packages": 217,
+     "cloud_docs_pages": 8743,
+     "frame_metapackages": [
+      "man-db",
+      "man-pages",
+      "bash-completion"
+     ],
+     "frame_target_packages": 145,
+     "frame_target_snapshot": "arch-arm64-2026-12-23",
+     "installed_for_alignment": [],
+     "missing_before": [],
+     "missing_before_count": 0,
+     "remaining_missing": [],
+     "vm_only_extra_count": 72,
+     "vm_only_extra_sample": [
+      "cdrtools",
+      "cloud-guest-utils",
+      "cloud-image-utils",
+      "cloud-init",
+      "cloud-utils",
+      "dhcpcd",
+      "diffutils",
+      "ex-vi-compat",
+      "fuse-common",
+      "fuse3",
+      "gpm",
+      "libaio",
+      "libbsd",
+      "libedit",
+      "libmd",
+      "liburing",
+      "libyaml",
+      "linux-aarch64",
+      "linux-firmware",
+      "linux-firmware-amd",
+      "linux-firmware-amdgpu",
+      "linux-firmware-atheros",
+      "linux-firmware-broadcom",
+      "linux-firmware-cirrus",
+      "linux-firmware-intel",
+      "linux-firmware-mediatek",
+      "linux-firmware-nvidia",
+      "linux-firmware-other",
+      "linux-firmware-radeon",
+      "linux-firmware-realtek",
+      "linux-firmware-ti",
+      "linux-firmware-whence",
+      "mkinitcpio",
+      "mkinitcpio-busybox",
+      "mpdecimal",
+      "nano",
+      "net-tools",
+      "netctl",
+      "numactl",
+      "openbsd-netcat"
+     ]
+    },
+    "programs": {
+     "container": 1600,
+     "container_only": 9,
+     "container_only_all": [
+      "libarchive.so.13.8.11",
+      "libgio-2.0.so.0.9000.2",
+      "libgirepository-2.0.so.0.9000.2",
+      "libglib-2.0.so.0.9000.2",
+      "libgmodule-2.0.so.0.9000.2",
+      "libgobject-2.0.so.0.9000.2",
+      "libgthread-2.0.so.0.9000.2",
+      "libsystemd.so.0.45.0",
+      "libudev.so.1.7.15"
+     ],
+     "documented_removals": [
+      {
+       "name": "libarchive.so.13.8.11",
+       "reason": "versioned shared-library filename (not a program): the container image (arch-arm64-2026-12-23) ships the older update of this library (libarchive 3.8.11-2); the VM (Arch Linux ARM rolling, sysupgraded to the 2026-12-26 mirrors) ships libarchive.so.13.8.12 (3.8.12-2); the soname link and the pacman owner DB are present in the VM"
+      },
+      {
+       "name": "libgio-2.0.so.0.9000.2",
+       "reason": "versioned shared-library filename (not a program): the container image (arch-arm64-2026-12-23) ships the older update of this library (glib2 2.90.2-1); the VM (Arch Linux ARM rolling, sysupgraded to the 2026-12-26 mirrors) ships libgio-2.0.so.0.9000.3 (2.90.3-1); the soname link and the pacman owner DB are present in the VM"
+      },
+      {
+       "name": "libgirepository-2.0.so.0.9000.2",
+       "reason": "versioned shared-library filename (not a program): the container image (arch-arm64-2026-12-23) ships the older update of this library (glib2 2.90.2-1); the VM (Arch Linux ARM rolling, sysupgraded to the 2026-12-26 mirrors) ships libgirepository-2.0.so.0.9000.3 (2.90.3-1); the soname link and the pacman owner DB are present in the VM"
+      },
+      {
+       "name": "libglib-2.0.so.0.9000.2",
+       "reason": "versioned shared-library filename (not a program): the container image (arch-arm64-2026-12-23) ships the older update of this library (glib2 2.90.2-1); the VM (Arch Linux ARM rolling, sysupgraded to the 2026-12-26 mirrors) ships libglib-2.0.so.0.9000.3 (2.90.3-1); the soname link and the pacman owner DB are present in the VM"
+      },
+      {
+       "name": "libgmodule-2.0.so.0.9000.2",
+       "reason": "versioned shared-library filename (not a program): the container image (arch-arm64-2026-12-23) ships the older update of this library (glib2 2.90.2-1); the VM (Arch Linux ARM rolling, sysupgraded to the 2026-12-26 mirrors) ships libgmodule-2.0.so.0.9000.3 (2.90.3-1); the soname link and the pacman owner DB are present in the VM"
+      },
+      {
+       "name": "libgobject-2.0.so.0.9000.2",
+       "reason": "versioned shared-library filename (not a program): the container image (arch-arm64-2026-12-23) ships the older update of this library (glib2 2.90.2-1); the VM (Arch Linux ARM rolling, sysupgraded to the 2026-12-26 mirrors) ships libgobject-2.0.so.0.9000.3 (2.90.3-1); the soname link and the pacman owner DB are present in the VM"
+      },
+      {
+       "name": "libgthread-2.0.so.0.9000.2",
+       "reason": "versioned shared-library filename (not a program): the container image (arch-arm64-2026-12-23) ships the older update of this library (glib2 2.90.2-1); the VM (Arch Linux ARM rolling, sysupgraded to the 2026-12-26 mirrors) ships libgthread-2.0.so.0.9000.3 (2.90.3-1); the soname link and the pacman owner DB are present in the VM"
+      },
+      {
+       "name": "libsystemd.so.0.45.0",
+       "reason": "versioned shared-library filename (not a program): the container image (arch-arm64-2026-12-23) ships the older update of this library (systemd-libs 262.3-1); the VM (Arch Linux ARM rolling, sysupgraded to the 2026-12-26 mirrors) ships libsystemd.so.0.46.0 (263-1); the soname link and the pacman owner DB are present in the VM"
+      },
+      {
+       "name": "libudev.so.1.7.15",
+       "reason": "versioned shared-library filename (not a program): the container image (arch-arm64-2026-12-23) ships the older update of this library (systemd-libs 262.3-1); the VM (Arch Linux ARM rolling, sysupgraded to the 2026-12-26 mirrors) ships libudev.so.1.7.16 (263-1); the soname link and the pacman owner DB are present in the VM"
+      }
+     ],
+     "vm": 1781,
+     "vm_only": 190,
+     "vm_only_sample": [
+      "arp",
+      "btcflash",
+      "cdda2mp3",
+      "cdda2ogg",
+      "cdda2wav",
+      "cdrecord",
+      "cloud-id",
+      "cloud-init",
+      "cloud-init-per",
+      "cloud-localds",
+      "cmp",
+      "cvtsudoers",
+      "devdump",
+      "dhcpcd",
+      "diff",
+      "diff3",
+      "disable-paste",
+      "display-buttons",
+      "display-coords",
+      "ec2metadata",
+      "edit",
+      "ex",
+      "findssl.sh",
+      "fusermount3",
+      "genisoimage",
+      "get-versions",
+      "gpm",
+      "gpm-root",
+      "growpart",
+      "hltest",
+      "icedax",
+      "idle",
+      "idle3",
+      "idle3.14",
+      "idna",
+      "ifconfig",
+      "ipmaddr",
+      "iptunnel",
+      "isodebug",
+      "isodump"
+     ]
+    }
+   },
+   "verified_at": "2026-12-26T03:11:16Z"
+  },
   "debian-13": {
    "blocking": [],
    "checks": [
@@ -1691,5 +2307,5 @@
  },
  "protocol": "32 \u00a75",
  "round": "2-R52",
- "updated_at": "2026-12-26T02:11:47Z"
+ "updated_at": "2026-12-26T03:11:16Z"
 }

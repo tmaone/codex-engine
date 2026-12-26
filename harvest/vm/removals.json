@@ -1,39 +1,85 @@
 {
- "protocol": "32 \u00a75.2 (documented removals from the container snapshot)",
- "note": "Program names (kind=program, default) and man pages (kind=doc) present in the container snapshot but absent from the VM snapshot, with the reason. Each entry is a documented absence, not a silent loss; anything not listed here fails verify.sh.",
  "families": {
-  "ubuntu-26.04": [
+  "archlinux": [
    {
-    "name": "initctl",
-    "paths": [
-     "/sbin/initctl",
-     "/usr/sbin/initctl"
-    ],
-    "reason": "container image build artifact: upstart compatibility shim, unowned by any dpkg package (owner empty), no man page, no help output; not shipped by the Ubuntu 26.04 server cloud image"
+    "kind": "program",
+    "name": "libarchive.so.13.8.11",
+    "reason": "versioned shared-library filename (not a program): the container image (arch-arm64-2026-12-23) ships the older update of this library (libarchive 3.8.11-2); the VM (Arch Linux ARM rolling, sysupgraded to the 2026-12-26 mirrors) ships libarchive.so.13.8.12 (3.8.12-2); the soname link and the pacman owner DB are present in the VM"
    },
    {
-    "name": "man.REAL",
-    "paths": [
-     "/bin/man.REAL",
-     "/usr/bin/man.REAL"
-    ],
-    "reason": "container image build artifact: dpkg-divert local diversion target for man in the docker image (owner string 'local diversion from'), no man page, no help output"
+    "kind": "program",
+    "name": "libgio-2.0.so.0.9000.2",
+    "reason": "versioned shared-library filename (not a program): the container image (arch-arm64-2026-12-23) ships the older update of this library (glib2 2.90.2-1); the VM (Arch Linux ARM rolling, sysupgraded to the 2026-12-26 mirrors) ships libgio-2.0.so.0.9000.3 (2.90.3-1); the soname link and the pacman owner DB are present in the VM"
    },
    {
-    "name": "pebble",
-    "paths": [
-     "/bin/pebble",
-     "/usr/bin/pebble"
-    ],
-    "reason": "container image build artifact: unowned binary (owner empty; 'pebble' is not in the image's dpkg package DB), no man page, no help output; absent from the cloud image"
+    "kind": "program",
+    "name": "libgirepository-2.0.so.0.9000.2",
+    "reason": "versioned shared-library filename (not a program): the container image (arch-arm64-2026-12-23) ships the older update of this library (glib2 2.90.2-1); the VM (Arch Linux ARM rolling, sysupgraded to the 2026-12-26 mirrors) ships libgirepository-2.0.so.0.9000.3 (2.90.3-1); the soname link and the pacman owner DB are present in the VM"
    },
    {
-    "name": "policy-rc.d",
-    "paths": [
-     "/sbin/policy-rc.d",
-     "/usr/sbin/policy-rc.d"
-    ],
-    "reason": "container image build artifact: docker policy-rc.d stub that blocks service start during image build; unowned by any package; a booted VM has no policy-rc.d"
+    "kind": "program",
+    "name": "libglib-2.0.so.0.9000.2",
+    "reason": "versioned shared-library filename (not a program): the container image (arch-arm64-2026-12-23) ships the older update of this library (glib2 2.90.2-1); the VM (Arch Linux ARM rolling, sysupgraded to the 2026-12-26 mirrors) ships libglib-2.0.so.0.9000.3 (2.90.3-1); the soname link and the pacman owner DB are present in the VM"
+   },
+   {
+    "kind": "program",
+    "name": "libgmodule-2.0.so.0.9000.2",
+    "reason": "versioned shared-library filename (not a program): the container image (arch-arm64-2026-12-23) ships the older update of this library (glib2 2.90.2-1); the VM (Arch Linux ARM rolling, sysupgraded to the 2026-12-26 mirrors) ships libgmodule-2.0.so.0.9000.3 (2.90.3-1); the soname link and the pacman owner DB are present in the VM"
+   },
+   {
+    "kind": "program",
+    "name": "libgobject-2.0.so.0.9000.2",
+    "reason": "versioned shared-library filename (not a program): the container image (arch-arm64-2026-12-23) ships the older update of this library (glib2 2.90.2-1); the VM (Arch Linux ARM rolling, sysupgraded to the 2026-12-26 mirrors) ships libgobject-2.0.so.0.9000.3 (2.90.3-1); the soname link and the pacman owner DB are present in the VM"
+   },
+   {
+    "kind": "program",
+    "name": "libgthread-2.0.so.0.9000.2",
+    "reason": "versioned shared-library filename (not a program): the container image (arch-arm64-2026-12-23) ships the older update of this library (glib2 2.90.2-1); the VM (Arch Linux ARM rolling, sysupgraded to the 2026-12-26 mirrors) ships libgthread-2.0.so.0.9000.3 (2.90.3-1); the soname link and the pacman owner DB are present in the VM"
+   },
+   {
+    "kind": "program",
+    "name": "libsystemd.so.0.45.0",
+    "reason": "versioned shared-library filename (not a program): the container image (arch-arm64-2026-12-23) ships the older update of this library (systemd-libs 262.3-1); the VM (Arch Linux ARM rolling, sysupgraded to the 2026-12-26 mirrors) ships libsystemd.so.0.46.0 (263-1); the soname link and the pacman owner DB are present in the VM"
+   },
+   {
+    "kind": "program",
+    "name": "libudev.so.1.7.15",
+    "reason": "versioned shared-library filename (not a program): the container image (arch-arm64-2026-12-23) ships the older update of this library (systemd-libs 262.3-1); the VM (Arch Linux ARM rolling, sysupgraded to the 2026-12-26 mirrors) ships libudev.so.1.7.16 (263-1); the soname link and the pacman owner DB are present in the VM"
+   },
+   {
+    "kind": "doc",
+    "name": "man3/OPENSSL_VERSION_BUILD_METADATA.3ssl",
+    "reason": "case-collision alias on the case-insensitive macOS host: the VM's man tar carries both case spellings (openssl 4.1.1 / pam / glibc man pages ship the name as a .so alias); organize keeps one, the VM snapshot stores man3/OPENSSL_version_build_metadata.3ssl; the container snapshot kept the other case spelling"
+   },
+   {
+    "kind": "doc",
+    "name": "man3/OPENSSL_version_minor.3ssl",
+    "reason": "case-collision alias on the case-insensitive macOS host: the VM's man tar carries both case spellings (openssl 4.1.1 / pam / glibc man pages ship the name as a .so alias); organize keeps one, the VM snapshot stores man3/OPENSSL_VERSION_MINOR.3ssl; the container snapshot kept the other case spelling"
+   },
+   {
+    "kind": "doc",
+    "name": "man3/OPENSSL_version_patch.3ssl",
+    "reason": "case-collision alias on the case-insensitive macOS host: the VM's man tar carries both case spellings (openssl 4.1.1 / pam / glibc man pages ship the name as a .so alias); organize keeps one, the VM snapshot stores man3/OPENSSL_VERSION_PATCH.3ssl; the container snapshot kept the other case spelling"
+   },
+   {
+    "kind": "doc",
+    "name": "man3/OSSL_trace_begin.3ssl",
+    "reason": "case-collision alias on the case-insensitive macOS host: the VM's man tar carries both case spellings (openssl 4.1.1 / pam / glibc man pages ship the name as a .so alias); organize keeps one, the VM snapshot stores man3/OSSL_TRACE_BEGIN.3ssl; the container snapshot kept the other case spelling"
+   },
+   {
+    "kind": "doc",
+    "name": "man3/OSSL_trace_end.3ssl",
+    "reason": "case-collision alias on the case-insensitive macOS host: the VM's man tar carries both case spellings (openssl 4.1.1 / pam / glibc man pages ship the name as a .so alias); organize keeps one, the VM snapshot stores man3/OSSL_TRACE_END.3ssl; the container snapshot kept the other case spelling"
+   },
+   {
+    "kind": "doc",
+    "name": "man3/_Exit.3",
+    "reason": "case-collision alias on the case-insensitive macOS host: the VM's man tar carries both case spellings (openssl 4.1.1 / pam / glibc man pages ship the name as a .so alias); organize keeps one, the VM snapshot stores man3/_exit.3; the container snapshot kept the other case spelling"
+   },
+   {
+    "kind": "doc",
+    "name": "man8/PAM.8",
+    "reason": "case-collision alias on the case-insensitive macOS host: the VM's man tar carries both case spellings (openssl 4.1.1 / pam / glibc man pages ship the name as a .so alias); organize keeps one, the VM snapshot stores man8/pam.8; the container snapshot kept the other case spelling"
    }
   ],
   "debian-13": [
@@ -153,6 +199,42 @@
     "name": "man5/lesskey.5",
     "reason": "package version skew: man5/lesskey.5.gz ships in the container image's less 710-2.fc45; the VM's pinned cloud image has less 704-4.fc45 which has lesskey.1 only (not in the VM man tar); recovered by a later pin/upgrade of the image"
    }
+  ],
+  "ubuntu-26.04": [
+   {
+    "name": "initctl",
+    "paths": [
+     "/sbin/initctl",
+     "/usr/sbin/initctl"
+    ],
+    "reason": "container image build artifact: upstart compatibility shim, unowned by any dpkg package (owner empty), no man page, no help output; not shipped by the Ubuntu 26.04 server cloud image"
+   },
+   {
+    "name": "man.REAL",
+    "paths": [
+     "/bin/man.REAL",
+     "/usr/bin/man.REAL"
+    ],
+    "reason": "container image build artifact: dpkg-divert local diversion target for man in the docker image (owner string 'local diversion from'), no man page, no help output"
+   },
+   {
+    "name": "pebble",
+    "paths": [
+     "/bin/pebble",
+     "/usr/bin/pebble"
+    ],
+    "reason": "container image build artifact: unowned binary (owner empty; 'pebble' is not in the image's dpkg package DB), no man page, no help output; absent from the cloud image"
+   },
+   {
+    "name": "policy-rc.d",
+    "paths": [
+     "/sbin/policy-rc.d",
+     "/usr/sbin/policy-rc.d"
+    ],
+    "reason": "container image build artifact: docker policy-rc.d stub that blocks service start during image build; unowned by any package; a booted VM has no policy-rc.d"
+   }
   ]
- }
+ },
+ "note": "Program names (kind=program, default) and man pages (kind=doc) present in the container snapshot but absent from the VM snapshot, with the reason. Each entry is a documented absence, not a silent loss; anything not listed here fails verify.sh.",
+ "protocol": "32 \u00a75.2 (documented removals from the container snapshot)"
 }

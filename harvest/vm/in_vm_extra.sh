@@ -82,6 +82,12 @@ case "$OWNER" in
       fact repo_pkg_names "$(cat /var/tmp/codex-prov/meta/apt_pkgnames_count.txt)"
     fi
     ;;
+  pacman)
+    pacman -Q 2>/dev/null | wc -l | tr -d ' ' >"$M/vm-installed-count.txt"
+    pacman -Slq 2>/dev/null | LC_ALL=C sort -u | wc -l | tr -d ' ' >"$M/vm-repo-pkgnames-count.txt"
+    fact installed_packages "$(cat "$M/vm-installed-count.txt")"
+    fact repo_pkg_names "$(cat "$M/vm-repo-pkgnames-count.txt")"
+    ;;
 esac
 # ---- block devices / filesystem -------------------------------------------
 df -h / >"$M/vm-df.txt" 2>&1 || true

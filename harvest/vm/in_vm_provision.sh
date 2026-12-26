@@ -157,7 +157,35 @@ rpm)
     apt_step quiet mandb --quiet
   fi
   ;;
-pacman|apk|emerge)
+pacman)
+  # Arch Linux ARM (rolling): the image ships its own documentation (no doc-stripping, no
+  # `!docs` option), so there is nothing to un-exclude and no base reinstall: bring the image
+  # to the current sync databases once (`pacman -Syu`), then install the frame + doc packages
+  # (harvest/prep-arch.sh: man-db man-pages bash-completion) with --needed.
+  pacman --version | head -1 >"$OUT/meta/pkgmgr" 2>&1 || true
+  pacman -Q >"$OUT/meta/packages_before.tsv" 2>/dev/null || true
+  awk '{print $1}' "$OUT/meta/packages_before.tsv" >"$OUT/meta/base_packages.txt"
+  echo "base packages: $(grep -c '' "$OUT/meta/packages_before.tsv")"
+  apt_step show pacman -Syu --noconfirm
+  apt_step quiet pacman -S --noconfirm --needed $(cat "$HARVEST_DIR/frame_packages.txt" "$HARVEST_DIR/doc_packages.txt")
+  pacman -Q >"$OUT/meta/packages.tsv" 2>/dev/null || true
+  pacman -Qi >"$OUT/meta/pkg-info.txt" 2>/dev/null || true
+  # name <TAB> description from `pacman -Qi`
+  awk -F' : ' '/^Name[ ]*:/{n=$2} /^Description[ ]*:/{printf "%s\t%s\n", n, $2}' \
+    "$OUT/meta/pkg-info.txt" | LC_ALL=C sort >"$OUT/meta/descriptions.tsv" 2>/dev/null || true
+  : >"$OUT/meta/versions.tsv"
+  for p in $(cat "$HARVEST_DIR/frame_packages.txt") $(cat "$HARVEST_DIR/doc_packages.txt"); do
+    v=$(pacman -Q "$p" 2>/dev/null | awk '{print $2}')
+    printf '%s\t%s\n' "$p" "${v:-absent}" >>"$OUT/meta/versions.tsv"
+  done
+  pacman -Slq 2>/dev/null | LC_ALL=C sort -u >"$OUT/meta/repo_pkgnames.txt" || true
+  wc -l <"$OUT/meta/repo_pkgnames.txt" | tr -d ' ' >"$OUT/meta/apt_pkgnames_count.txt"
+  cp "$OUT/meta/repo_pkgnames.txt" "$OUT/meta/apt_pkgnames.txt" 2>/dev/null || true
+  if command -v mandb >/dev/null 2>&1; then
+    apt_step quiet mandb --quiet
+  fi
+  ;;
+apk|emerge)
   echo "PROVISION-FAIL: owner $OWNER not implemented yet (this branch is filled in the family's migration task)"
   exit 3
   ;;

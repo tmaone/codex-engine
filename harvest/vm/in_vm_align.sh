@@ -21,6 +21,7 @@ package_available() {
   case "$OWNER" in
     dpkg) apt-cache show --no-all-versions "$1" >/dev/null 2>&1 ;;
     rpm)  dnf -q list --available "$1" >/dev/null 2>&1 || dnf -q list --installed "$1" >/dev/null 2>&1 ;;
+    pacman) pacman -Si "$1" >/dev/null 2>&1 || pacman -Q "$1" >/dev/null 2>&1 ;;
     *)    return 1 ;;
   esac
 }
@@ -29,6 +30,7 @@ pkg_version() {
   case "$OWNER" in
     dpkg) dpkg-query -W -f='${Version}' "$1" 2>/dev/null || echo absent ;;
     rpm)  rpm -q --qf '%{VERSION}-%{RELEASE}' "$1" 2>/dev/null || echo absent ;;
+    pacman) _v=$(pacman -Q "$1" 2>/dev/null | awk '{print $2}'); echo "${_v:-absent}" ;;
     *)    echo absent ;;
   esac
 }
@@ -43,6 +45,12 @@ pkg_dump() {
       rpm -qa --qf '%{NAME}\t%{VERSION}-%{RELEASE}\t%{ARCH}\t%{VENDOR}\n' 2>/dev/null | LC_ALL=C sort >"$OUT/meta/packages.tsv"
       rpm -qa --qf '%{NAME}\t%{SUMMARY}\n' 2>/dev/null | LC_ALL=C sort >"$OUT/meta/descriptions.tsv"
       rpm -qa --qf '%{NAME}\t%{LICENSE}\n' 2>/dev/null | LC_ALL=C sort >"$OUT/meta/licenses.tsv"
+      ;;
+    pacman)
+      pacman -Q >"$OUT/meta/packages.tsv" 2>/dev/null || true
+      pacman -Qi >"$OUT/meta/pkg-info.txt" 2>/dev/null || true
+      awk -F' : ' '/^Name[ ]*:/{n=$2} /^Description[ ]*:/{printf "%s\t%s\n", n, $2}' \
+        "$OUT/meta/pkg-info.txt" | LC_ALL=C sort >"$OUT/meta/descriptions.tsv" 2>/dev/null || true
       ;;
   esac
 }
@@ -68,6 +76,10 @@ if [ -s "$A/installable.txt" ]; then
       ;;
     rpm)
       dnf install -y --setopt=install_weak_deps=False $PKGS >>"$LOG" 2>&1
+      rc=$?
+      ;;
+    pacman)
+      pacman -S --noconfirm --needed $PKGS >>"$LOG" 2>&1
       rc=$?
       ;;
     *) rc=3 ;;

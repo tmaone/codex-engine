@@ -33,10 +33,16 @@ ARCH_RE = re.compile(r"^(noarch|aarch64|x86_64|arm64|i686|ppc64le|s390x|riscv64|
 
 def installed(path):
     """name -> version of the installed set.  Understands dpkg (4 cols, Status last),
-    apt (2 cols) and rpm (`rpm -qa --qf '%{NAME}\\t%{VERSION}-%{RELEASE}\\t%{ARCH}\\t%{VENDOR}'`)."""
+    apt (2 cols), rpm (`rpm -qa --qf '%{NAME}\\t%{VERSION}-%{RELEASE}\\t%{ARCH}\\t%{VENDOR}'`)
+    and pacman (`pacman -Q`: `name version`, whitespace separated)."""
     out = {}
     for line in open(path, encoding="utf-8", errors="replace"):
-        p = line.rstrip("\n").split("\t")
+        line = line.rstrip("\n")
+        if not line.strip():
+            continue
+        p = line.split("\t")
+        if len(p) == 1:
+            p = line.split()          # pacman -Q: "name version"
         if len(p) < 2:
             continue
         if ("install ok installed" in line or len(p) == 2 or p[-1].startswith("ii")

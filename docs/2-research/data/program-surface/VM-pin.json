@@ -1,5 +1,55 @@
 {
  "pins": {
+  "archlinux": {
+   "arch": "aarch64",
+   "built_image": {
+    "builder": "harvest/vm/arch_img_build.sh",
+    "layout": "GPT: 512 MiB FAT32 ESP (systemd-boot EFI/BOOT/BOOTAA64.EFI, /Image, /initramfs-linux.img, loader entries) + 7 GiB ext4 root; cloud-init (NoCloud), openssh, systemd-networkd DHCP, cloud-utils/growpart",
+    "provenance": "official Arch Linux ARM aarch64 rootfs tarball (archlinuxarm.org) -> cloud image; mirrors: core/extra/alarm/aur from mirror.archlinuxarm.org",
+    "rejected_template_image": "Lima archlinux.yaml aarch64 image (github.com/mcginty/arch-boxes-arm v20220323, sha256 2495262e\u2026): no EFI loader, unbootable under vz/qemu-EFI",
+    "source_tarball_bytes": 829367415,
+    "source_tarball_cached": true,
+    "source_tarball_date": "2026-12-26",
+    "source_tarball_mirror": "http://va.us.mirror.archlinuxarm.org/os/ArchLinuxARM-aarch64-latest.tar.gz",
+    "source_tarball_sha256": "42a4eeaa038994ffd31fa173256ef2f0ef511358eeb41b9ea1f8626391b9b319",
+    "source_tarball_url": "http://os.archlinuxarm.org/os/ArchLinuxARM-aarch64-latest.tar.gz",
+    "source_tarball_verified": true
+   },
+   "codename": null,
+   "container_snapshot": "arch-arm64-2026-12-23",
+   "digest_source": "built-at-pin:sha256 of the derived qcow2 (Lima verifies this)",
+   "distro": "arch",
+   "doc_package_versions_expected": {
+    "bash-completion": "2.19.0",
+    "man-db": "2.13.3",
+    "man-pages": "6.20"
+   },
+   "doc_packages": [
+    "man-pages",
+    "man-db"
+   ],
+   "docs_suppression_file": null,
+   "expected_version_id": null,
+   "family": "archlinux",
+   "frame_packages": [
+    "man-db",
+    "man-pages",
+    "bash-completion"
+   ],
+   "image_file": "Arch-Linux-aarch64-cloudimg-2026-12-26.qcow2",
+   "image_url": "http://os.archlinuxarm.org/os/ArchLinuxARM-aarch64-latest.tar.gz",
+   "local_path": "data/vm/images/Arch-Linux-aarch64-cloudimg-2026-12-26.qcow2",
+   "owner": "pacman",
+   "pinned_at": "2026-12-26",
+   "release": "rolling",
+   "release_date": "2026-12-26",
+   "resolved_by": "built-from-official-tarball",
+   "sha256": "3bd6f2382d7645b72e1928efb85419c4ebd942a317a5d1a87f39106048c2d9c3",
+   "size_bytes": 983482880,
+   "template": "archlinux.yaml",
+   "template_abs": "/opt/homebrew/share/lima/templates/archlinux.yaml",
+   "version": "rolling"
+  },
   "debian-13": {
    "arch": "aarch64",
    "codename": "trixie",
@@ -123,5 +173,5 @@
  },
  "protocol": "32 \u00a72",
  "round": "2-R52",
- "updated_at": "2026-12-26T02:02:54Z"
+ "updated_at": "2026-12-26T02:45:23Z"
 }

@@ -1,5 +1,241 @@
 {
  "families": {
+  "archlinux": {
+   "apt_cache_pkgnames": 13665,
+   "apt_commands": [
+    {
+     "command": "pacman -Syu --noconfirm",
+     "n": 1,
+     "rc": 0
+    },
+    {
+     "command": "pacman -S --noconfirm --needed man-db man-pages bash-completion man-pages man-db",
+     "n": 2,
+     "rc": 0
+    },
+    {
+     "command": "mandb --quiet",
+     "n": 3,
+     "rc": 0
+    }
+   ],
+   "apt_errors": [],
+   "apt_log_bytes": 1874,
+   "base_packages": 209,
+   "doc_packages": [
+    "man-pages",
+    "man-db"
+   ],
+   "docs_pages_after": 14307,
+   "docs_pages_before": 8743,
+   "docs_sections_after": {
+    "man0": 1,
+    "man0p": 82,
+    "man1": 1027,
+    "man1p": 175,
+    "man2": 517,
+    "man2const": 362,
+    "man2type": 10,
+    "man3": 14369,
+    "man3attr": 4,
+    "man3const": 18,
+    "man3head": 3,
+    "man3p": 882,
+    "man3type": 88,
+    "man4": 40,
+    "man5": 390,
+    "man6": 1,
+    "man7": 656,
+    "man8": 793,
+    "man9": 1
+   },
+   "docs_sections_before": {
+    "man1": 708,
+    "man2": 4,
+    "man3": 11866,
+    "man4": 0,
+    "man5": 208,
+    "man6": 0,
+    "man7": 468,
+    "man8": 783
+   },
+   "docs_suppression_file_removed": null,
+   "expected_doc_versions": {
+    "bash-completion": "2.19.0",
+    "man-db": "2.13.3",
+    "man-pages": "6.20"
+   },
+   "family": "archlinux",
+   "finished": "2026-12-26T02:46:59Z",
+   "frame_alignment": {
+    "after": {
+     "excluded_container_only": [],
+     "excluded_count": 0,
+     "extra_vm_only_count": 72,
+     "extra_vm_only_sample": [
+      "cdrtools",
+      "cloud-guest-utils",
+      "cloud-image-utils",
+      "cloud-init",
+      "cloud-utils",
+      "dhcpcd",
+      "diffutils",
+      "ex-vi-compat",
+      "fuse-common",
+      "fuse3",
+      "gpm",
+      "libaio",
+      "libbsd",
+      "libedit",
+      "libmd",
+      "liburing",
+      "libyaml",
+      "linux-aarch64",
+      "linux-firmware",
+      "linux-firmware-amd",
+      "linux-firmware-amdgpu",
+      "linux-firmware-atheros",
+      "linux-firmware-broadcom",
+      "linux-firmware-cirrus",
+      "linux-firmware-intel",
+      "linux-firmware-mediatek",
+      "linux-firmware-nvidia",
+      "linux-firmware-other",
+      "linux-firmware-radeon",
+      "linux-firmware-realtek",
+      "linux-firmware-ti",
+      "linux-firmware-whence",
+      "mkinitcpio",
+      "mkinitcpio-busybox",
+      "mpdecimal",
+      "nano",
+      "net-tools",
+      "netctl",
+      "numactl",
+      "openbsd-netcat"
+     ],
+     "frame_metapackages": [
+      "man-db",
+      "man-pages",
+      "bash-completion"
+     ],
+     "missing": [],
+     "missing_all_container_only": [],
+     "missing_count": 0,
+     "missing_installable": [],
+     "missing_uninstallable": [],
+     "target_installed": 145,
+     "target_package_db": "data/programs/arch-arm64-2026-12-23/os/package-db/packages.tsv",
+     "target_snapshot": "arch-arm64-2026-12-23",
+     "verdict": "aligned",
+     "vm_installed": 217
+    },
+    "before": {
+     "excluded_container_only": [],
+     "excluded_count": 0,
+     "extra_vm_only_count": 72,
+     "extra_vm_only_sample": [
+      "cdrtools",
+      "cloud-guest-utils",
+      "cloud-image-utils",
+      "cloud-init",
+      "cloud-utils",
+      "dhcpcd",
+      "diffutils",
+      "ex-vi-compat",
+      "fuse-common",
+      "fuse3",
+      "gpm",
+      "libaio",
+      "libbsd",
+      "libedit",
+      "libmd",
+      "liburing",
+      "libyaml",
+      "linux-aarch64",
+      "linux-firmware",
+      "linux-firmware-amd",
+      "linux-firmware-amdgpu",
+      "linux-firmware-atheros",
+      "linux-firmware-broadcom",
+      "linux-firmware-cirrus",
+      "linux-firmware-intel",
+      "linux-firmware-mediatek",
+      "linux-firmware-nvidia",
+      "linux-firmware-other",
+      "linux-firmware-radeon",
+      "linux-firmware-realtek",
+      "linux-firmware-ti",
+      "linux-firmware-whence",
+      "mkinitcpio",
+      "mkinitcpio-busybox",
+      "mpdecimal",
+      "nano",
+      "net-tools",
+      "netctl",
+      "numactl",
+      "openbsd-netcat"
+     ],
+     "frame_metapackages": [
+      "man-db",
+      "man-pages",
+      "bash-completion"
+     ],
+     "missing": [],
+     "missing_all_container_only": [],
+     "missing_count": 0,
+     "missing_installable": [],
+     "missing_uninstallable": [],
+     "target_installed": 145,
+     "target_package_db": "data/programs/arch-arm64-2026-12-23/os/package-db/packages.tsv",
+     "target_snapshot": "arch-arm64-2026-12-23",
+     "verdict": "aligned",
+     "vm_installed": 217
+    }
+   },
+   "frame_packages": [
+    "man-db",
+    "man-pages",
+    "bash-completion"
+   ],
+   "kernel": "Linux lima-codex-archlinux 7.1.6-1-aarch64-ARCH #1 SMP PREEMPT_DYNAMIC Wed Aug  5 00:20:13 UTC 2026 aarch64 GNU/Linux",
+   "os_release": {
+    "ANSI_COLOR": "38;2;23;147;209",
+    "BUG_REPORT_URL": "https://github.com/archlinuxarm/PKGBUILDs/issues",
+    "BUILD_ID": "rolling",
+    "DOCUMENTATION_URL": "https://archlinuxarm.org/wiki",
+    "HOME_URL": "https://archlinuxarm.org/",
+    "ID": "archarm",
+    "ID_LIKE": "arch",
+    "LOGO": "archlinux-logo",
+    "NAME": "Arch Linux ARM",
+    "PRETTY_NAME": "Arch Linux ARM",
+    "SUPPORT_URL": "https://archlinuxarm.org/forum"
+   },
+   "owner": "pacman",
+   "packages_added": 8,
+   "packages_after": 217,
+   "packages_before": 209,
+   "pin": {
+    "image_url": "http://os.archlinuxarm.org/os/ArchLinuxARM-aarch64-latest.tar.gz",
+    "release": "rolling",
+    "release_date": "2026-12-26",
+    "sha256": "3bd6f2382d7645b72e1928efb85419c4ebd942a317a5d1a87f39106048c2d9c3",
+    "template": "archlinux.yaml"
+   },
+   "programs_after": 5162,
+   "programs_before": 4935,
+   "protocol": "32 \u00a74 (provision)",
+   "recorded_at": "2026-12-26T02:47:35Z",
+   "round": "2-R52",
+   "started": "2026-12-26T02:46:36Z",
+   "versions": {
+    "bash-completion": "2.19.0-1",
+    "man-db": "2.13.3-1",
+    "man-pages": "6.20-1"
+   },
+   "vm": "codex-archlinux"
+  },
   "debian-13": {
    "apt_cache_pkgnames": 69395,
    "apt_commands": [
@@ -830,5 +1066,5 @@
  },
  "protocol": "32",
  "round": "2-R52",
- "updated_at": "2026-12-26T02:05:41Z"
+ "updated_at": "2026-12-26T02:47:35Z"
 }

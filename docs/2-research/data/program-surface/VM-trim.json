@@ -1,5 +1,26 @@
 {
  "families": {
+  "archlinux": {
+   "at": "2026-12-26T03:14:10Z",
+   "disk_file_mib": {
+    "allocated_after": 3423,
+    "allocated_before": 4255,
+    "apparent": 28672,
+    "reclaimed": 832
+   },
+   "family": "archlinux",
+   "fstrim_log": "data/vm/trim-archlinux.fstrim.log",
+   "instance_dir_mib": {
+    "after_fstrim_running": 3443,
+    "after_stop": 3444,
+    "before": 4276,
+    "reclaimed": 832
+   },
+   "protocol": "32 \u00a76 (trim)",
+   "round": "2-R52",
+   "vm": "codex-archlinux",
+   "vm_state": "stopped (left present for iteration)"
+  },
   "debian-13": {
    "at": "2026-12-26T02:13:59Z",
    "disk_file_mib": {

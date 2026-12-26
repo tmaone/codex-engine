@@ -107,8 +107,32 @@ FAMILIES = {
     "archlinux": {
         "distro": "arch", "version": "rolling", "owner": "pacman",
         "template": "archlinux.yaml", "expected_version_id": None,
-        "container_snapshot": "arch-arm64-2026-12-23", "frame_packages": [],
+        "container_snapshot": "arch-arm64-2026-12-23",
+        # container frame (harvest/prep-arch.sh): pacman -Syu man-db man-pages bash-completion
+        # on the menci/archlinuxarm base (Arch Linux ARM, ID=archarm)
+        "frame_packages": ["man-db", "man-pages", "bash-completion"],
         "doc_packages": ["man-pages", "man-db"],
+        "doc_package_versions_expected": {"man-db": "2.13.3", "man-pages": "6.20",
+                                          "bash-completion": "2.19.0"},
+        # the Lima archlinux.yaml aarch64 entry is the community arch-boxes-arm v20220323 build:
+        # it ships no EFI loader (u-boot layout /Image + /dtbs, no /EFI/BOOT/BOOTAA64.EFI) and
+        # neither vz nor qemu-EFI can boot it (2-R55).  The image is therefore built from the
+        # official Arch Linux ARM aarch64 rootfs tarball by harvest/vm/arch_img_build.sh.
+        "local_image": {
+            "image_file": "Arch-Linux-aarch64-cloudimg-2026-12-26.qcow2",
+            "resolved_by": "built-from-official-tarball",
+            "release": "rolling", "release_date": "2026-12-26",
+            "source_tarball_url": "http://os.archlinuxarm.org/os/ArchLinuxARM-aarch64-latest.tar.gz",
+            "source_tarball_mirror": "http://va.us.mirror.archlinuxarm.org/os/ArchLinuxARM-aarch64-latest.tar.gz",
+            "source_tarball_file": "ArchLinuxARM-aarch64-latest.tar.gz",
+            "source_tarball_sha256": "42a4eeaa038994ffd31fa173256ef2f0ef511358eeb41b9ea1f8626391b9b319",
+            "source_tarball_bytes": 829367415,
+            "source_tarball_date": "2026-12-26",
+            "builder": "harvest/vm/arch_img_build.sh",
+            "layout": "GPT: 512 MiB FAT32 ESP (systemd-boot EFI/BOOT/BOOTAA64.EFI, /Image, /initramfs-linux.img, loader entries) + 7 GiB ext4 root; cloud-init (NoCloud), openssh, systemd-networkd DHCP, cloud-utils/growpart",
+            "provenance": "official Arch Linux ARM aarch64 rootfs tarball (archlinuxarm.org) -> cloud image; mirrors: core/extra/alarm/aur from mirror.archlinuxarm.org",
+            "rejected": "Lima archlinux.yaml aarch64 image (github.com/mcginty/arch-boxes-arm v20220323, sha256 2495262e…): no EFI loader, unbootable under vz/qemu-EFI",
+        },
     },
     "opensuse-tumbleweed": {
         "distro": "opensuse", "version": "rolling", "owner": "rpm",
@@ -257,6 +281,59 @@ def cmd_pin(family, update=False, no_download=False):
     if not tpath:
         raise SystemExit("no Lima template for %s (%s) under %s" % (family, tname, TEMPLATES))
     images = load_template_images(tpath)
+    pins = load_pins()
+
+    # ---- a family whose image is BUILT from an official rootfs tarball (archlinux, 2-R55):
+    # the template's aarch64 entry is unusable, so the pin records the derived cloud image
+    # (sha256 of the qcow2 Lima verifies) plus the source tarball URL + sha256 + builder.
+    cfg_local = cfg.get("local_image")
+    if cfg_local:
+        local = os.path.join(IMAGES, cfg_local["image_file"])
+        if not os.path.isfile(local):
+            raise SystemExit("derived image missing: %s (build it with %s)"
+                             % (local, cfg_local.get("builder")))
+        src = os.path.join(IMAGES, cfg_local["source_tarball_file"])
+        calc = sha256_file(local)
+        old = pins["pins"].get(family)
+        entry = {
+            "family": family, "distro": cfg["distro"], "version": cfg["version"],
+            "codename": cfg.get("codename"), "arch": ARCH, "owner": cfg.get("owner"),
+            "template": tname, "template_abs": tpath,
+            "resolved_by": cfg_local["resolved_by"],
+            "image_url": cfg_local["source_tarball_url"], "image_file": cfg_local["image_file"],
+            "sha256": calc, "size_bytes": os.path.getsize(local),
+            "release": cfg_local["release"], "release_date": cfg_local["release_date"],
+            "pinned_at": now()[:10], "expected_version_id": cfg.get("expected_version_id"),
+            "container_snapshot": cfg.get("container_snapshot"),
+            "frame_packages": cfg.get("frame_packages", []),
+            "doc_packages": cfg.get("doc_packages", []),
+            "doc_package_versions_expected": cfg.get("doc_package_versions_expected", {}),
+            "docs_suppression_file": cfg.get("docs_suppression_file"),
+            "local_path": os.path.relpath(local, REPO),
+            "digest_source": "built-at-pin:sha256 of the derived qcow2 (Lima verifies this)",
+            "built_image": {
+                "builder": cfg_local["builder"], "layout": cfg_local["layout"],
+                "provenance": cfg_local["provenance"], "rejected_template_image": cfg_local["rejected"],
+                "source_tarball_url": cfg_local["source_tarball_url"],
+                "source_tarball_mirror": cfg_local["source_tarball_mirror"],
+                "source_tarball_sha256": cfg_local["source_tarball_sha256"],
+                "source_tarball_bytes": cfg_local["source_tarball_bytes"],
+                "source_tarball_date": cfg_local["source_tarball_date"],
+                "source_tarball_cached": os.path.isfile(src),
+                "source_tarball_verified": (os.path.isfile(src) and
+                                            sha256_file(src) == cfg_local["source_tarball_sha256"]),
+            },
+        }
+        if old and old.get("sha256") == calc and old.get("image_file") == entry["image_file"]:
+            print("pin %s: unchanged (built image %s, sha256 %s…)" % (family, entry["release"], calc[:12]))
+            entry = old
+        else:
+            pins["pins"][family] = entry
+            save_pins(pins)
+            print("pin %s: %s  sha256 %s  (%s)" % (family, entry["release"], calc[:16], entry["resolved_by"]))
+        report(family, entry)
+        return entry
+
     im, how = pick_image(images)
     url = im["location"]
     digest_raw = im.get("digest") or ""

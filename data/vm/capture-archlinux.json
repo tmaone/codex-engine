@@ -1,0 +1,195 @@
+{
+ "capture_date": "2026-12-26",
+ "curated_bytes": 603557788,
+ "docs": {
+  "completions_attached": 249,
+  "doc_files": 720,
+  "info": 112,
+  "os_man_pages": 19405,
+  "parse_ready": true,
+  "sections": {
+   "man0": 1,
+   "man0p": 82,
+   "man1": 1027,
+   "man1p": 175,
+   "man2": 517,
+   "man2const": 362,
+   "man2type": 10,
+   "man3": 14354,
+   "man3attr": 4,
+   "man3const": 18,
+   "man3head": 3,
+   "man3p": 882,
+   "man3type": 88,
+   "man4": 40,
+   "man5": 392,
+   "man6": 1,
+   "man7": 656,
+   "man8": 792,
+   "man9": 1
+  }
+ },
+ "family": "archlinux",
+ "finished": "2026-12-26T03:04:45Z",
+ "packages": {
+  "apt_manual": null,
+  "apt_pkgnames": null,
+  "installed": "217",
+  "repo_pkg_names": "13665"
+ },
+ "pin": {
+  "image_url": "http://os.archlinuxarm.org/os/ArchLinuxARM-aarch64-latest.tar.gz",
+  "release": "rolling",
+  "release_date": "2026-12-26",
+  "sha256": "3bd6f2382d7645b72e1928efb85419c4ebd942a317a5d1a87f39106048c2d9c3",
+  "template": "archlinux.yaml"
+ },
+ "programs": {
+  "added_for_docs": 65,
+  "help_forms": 10,
+  "owner_db": "pacman",
+  "system_internal": 654,
+  "total": 1781,
+  "unique_names": 1781,
+  "with_help_capture": 1739,
+  "with_man": 941
+ },
+ "protocol": "32 \u00a74 (capture)",
+ "raw_bytes": 202130118,
+ "recorded_at": "2026-12-26T03:10:58Z",
+ "round": "2-R52",
+ "services": {
+  "by_manager": {
+   "systemd": 431
+  },
+  "etc": {
+   "bytes": 5167139,
+   "content_copied": 257,
+   "entries": 1002,
+   "files": 394,
+   "restricted": 11,
+   "symlinks": 608,
+   "top_dirs": {
+    ".pwd.lock": 1,
+    ".updated": 1,
+    "X11": 1,
+    "arch-release": 1,
+    "arptables.conf": 1,
+    "audit": 2,
+    "bash.bash_logout": 1,
+    "bash.bashrc": 1,
+    "ca-certificates": 348,
+    "cloud": 56,
+    "default": 3,
+    "iptables": 4,
+    "libnl": 2,
+    "makepkg.conf.d": 2,
+    "netctl": 21,
+    "pacman.d": 11,
+    "pam.d": 20,
+    "profile.d": 10,
+    "security": 9,
+    "skel": 3,
+    "ssh": 15,
+    "ssl": 352,
+    "systemd": 49,
+    "tpm2-tss": 13,
+    "udev": 2
+   }
+  },
+  "recorded": 431,
+  "units_extract": {
+   "dirs": 93,
+   "files": 714,
+   "skipped": 0,
+   "symlinks": 785
+  }
+ },
+ "snapshot": "archlinux-arm64-2026-12-26",
+ "source": "vm",
+ "started": "2026-12-26T02:47:42Z",
+ "subcommands": {
+  "depth2_candidates": 142,
+  "depth2_nodes_with_candidates": 10,
+  "depth2_tasks_pending": 0,
+  "empty_all_streams": 19,
+  "help_like_depth1": 569,
+  "help_like_depth2": 552,
+  "nodes_depth1": 207,
+  "nodes_depth1_with_any_help_like": 205,
+  "nodes_depth2": 142,
+  "nodes_depth2_with_any_help_like": 142,
+  "probes_depth1": 828,
+  "probes_depth2": 568,
+  "programs_probed": 35,
+  "records": 1396,
+  "timeouts": 13,
+  "truncated": 0
+ },
+ "system": {
+  "areas": {
+   "devices": {
+    "bytes": 92841,
+    "entries": 8,
+    "files": 8
+   },
+   "etc-extra": {
+    "bytes": 6670368,
+    "entries": 4,
+    "files": 117
+   },
+   "kernel": {
+    "bytes": 394034,
+    "entries": 12,
+    "files": 12
+   },
+   "logging": {
+    "bytes": 16073,
+    "entries": 7,
+    "files": 7
+   },
+   "network": {
+    "bytes": 7455,
+    "entries": 15,
+    "files": 15
+   },
+   "packages": {
+    "bytes": 3237978,
+    "entries": 13,
+    "files": 22
+   },
+   "pam": {
+    "bytes": 15624,
+    "entries": 9,
+    "files": 9
+   },
+   "state": {
+    "bytes": 170635,
+    "entries": 19,
+    "files": 19
+   },
+   "time": {
+    "bytes": 1266,
+    "entries": 10,
+    "files": 10
+   }
+  },
+  "cmdline": "initrd=\\initramfs-linux.img root=UUID=d6c1d330-5040-4c11-94e5-02537e22dd44 rw quiet console=ttyAMA0 console=hvc0 ",
+  "etc_extra_entries": "137",
+  "init": "systemd",
+  "kernel": "7.4.0-4-aarch64-ARCH",
+  "locale": "LANG=en_US.UTF-8",
+  "locales_available": "4",
+  "modprobe_files": "5",
+  "modules_loaded": "48",
+  "net_interfaces": "3",
+  "pam_modules": "48",
+  "pam_profiles": "20",
+  "sys_class_count": "77",
+  "sysctl_keys": "1111",
+  "systemd_state": "running",
+  "timezone": "/usr/share/zoneinfo/Europe/Stockholm",
+  "udev_rule_files": "160"
+ },
+ "vm": "codex-archlinux"
+}

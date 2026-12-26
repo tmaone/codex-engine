@@ -136,6 +136,11 @@ grep -q 'run/current-system/sw/bin' "$R/names_firstpath.tsv" && echo "nix paths 
 # HELP_PAR (default 1 = the container contract, serial): the VM capture sets >1 to run the
 # sweep across workers (one worker per slice of the name list, forms of one program stay serial).
 HELP_PAR=${HELP_PAR:-1}
+# `timeout 1` sends only SIGTERM: vim ignores it and the worker hangs forever (2-R55 archlinux:
+# `/bin/vi` = vim, `vi -C -u NONE help` never returns) — use -k 2 (SIGKILL after 2 s) where the
+# coreutils timeout supports it; busybox timeout (alpine) has no -k and keeps the plain form.
+TO="timeout 1"
+if timeout -k 1 1 true >/dev/null 2>&1; then TO="timeout -k 2 1"; fi
 help_loop() {
   while IFS="$(printf '\t')" read -r nm path; do
     case " $DENY " in *" $nm "*) continue ;; esac
@@ -146,7 +151,7 @@ help_loop() {
       i=$((i + 1))
       # timeout: coreutils timeout (fractional ok) / busybox timeout (integer)
       # cap each output at 256 KiB (ulimit -f is in 512-byte blocks) so a verbosity bomb cannot fill the disk
-      ( ulimit -f 512; timeout 1 "$path" "$form" </dev/null >"$hd/$i.out" 2>"$hd/$i.err" ) 2>/dev/null
+      ( ulimit -f 512; $TO "$path" "$form" </dev/null >"$hd/$i.out" 2>"$hd/$i.err" ) 2>/dev/null
       echo "$? $form" >"$hd/$i.rc"
     done <"$R/meta/forms.txt"
   done <"$1"

@@ -188,6 +188,25 @@ case "${OWNER:-}" in
       fact repo_pkg_names_provision "$(grep -c '' /var/tmp/codex-out.prov/meta/repo_pkgnames.txt)"
     fi
     ;;
+  pacman)
+    # Arch Linux ARM: the whole pacman state — installed set, sync databases, config, mirrors
+    pacman -Q >"$S/packages/pacman-packages.tsv" 2>/dev/null || true
+    pacman -Qi >"$S/packages/pacman-qi.txt" 2>/dev/null || true
+    pacman -Qe >"$S/packages/pacman-explicit.txt" 2>/dev/null || true
+    pacman -Qd >"$S/packages/pacman-deps.txt" 2>/dev/null || true
+    pacman -Qm >"$S/packages/pacman-foreign.txt" 2>/dev/null || true
+    cap 512 "$S/packages/pacman-version.txt" pacman --version
+    cap 512 "$S/packages/pacman-conf.txt" pacman-conf
+    cap 512 "$S/packages/pacman-database.txt" pacman -Dk
+    ls -la /var/lib/pacman /var/lib/pacman/sync >"$S/packages/pacman-db-listing.txt" 2>&1
+    ls -la /var/cache/pacman/pkg >"$S/packages/pacman-cache-listing.txt" 2>&1
+    cp /etc/pacman.conf "$S/packages/pacman.conf.txt" 2>/dev/null || true
+    cp -R /etc/pacman.d "$S/packages/pacman.d" 2>/dev/null || true
+    ( pacman -Slq 2>/dev/null | LC_ALL=C sort -u ) >"$S/packages/pacman-sync-names.txt" || true
+    fact installed_packages "$(grep -c '' "$S/packages/pacman-packages.tsv" 2>/dev/null)"
+    fact installed_explicit "$(grep -c '' "$S/packages/pacman-explicit.txt" 2>/dev/null)"
+    fact repo_pkg_names "$(grep -c '' "$S/packages/pacman-sync-names.txt" 2>/dev/null)"
+    ;;
 esac
 
 # ---- extra /etc trees (tar, filtered: no machine-id / no secrets) ---------
@@ -201,6 +220,7 @@ esac
     etc/netconfig etc/protocols etc/services etc/rpc \
     etc/dnf etc/yum.repos.d etc/selinux etc/cloud etc/firewalld etc/NetworkManager etc/sysconfig \
     etc/locale.conf etc/vconsole.conf etc/kdump etc/chrony.conf etc/chrony.keys etc/ssh/sshd_config \
+    etc/pacman.conf etc/pacman.d etc/systemd/boot etc/mkinitcpio.conf etc/mkinitcpio.conf.d etc/makepkg.conf \
     2>"$S/etc-extra/tar.err" ) || true
 ( cd / && tar -tf "$S/etc-extra/etc-extra.tar" 2>/dev/null | wc -l | tr -d ' ' >"$S/etc-extra/etc-extra-entries.txt" )
 fact etc_extra_entries "$(cat "$S/etc-extra/etc-extra-entries.txt" 2>/dev/null)"
