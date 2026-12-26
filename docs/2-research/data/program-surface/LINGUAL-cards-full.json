@@ -1,0 +1,363 @@
+{
+ "schema": "LINGUAL-cards-full-v1",
+ "round": "2-R70",
+ "generated": "2026-12-26",
+ "driver": "probes/lingual/produce_cards_full.py",
+ "selection": {
+  "rule": {
+   "eligible": "description.value.available_words >= 400 (the 2-R68 / protocol 26 §3 floor rule); no other filter — a card whose 12k document window is short of 400 words is kept and flagged window_short (its synth is expected to fall back to extractive)",
+   "universe": "12877 cards under data/cards/*/*/card.json (9 snapshot stores, 2026-12-26)",
+   "order": "round-robin over families, program-sorted within a family (deterministic, no seed)",
+   "window": "AN.doc_window_text(card, snapshot, program) first 12,000 chars; window_short when chars < 2000 or words < 400"
+  },
+  "counts": {
+   "cards_scanned": 12877,
+   "eligible": 3539,
+   "window_short": 15,
+   "window_ok": 3524
+  },
+  "by_family": {
+   "alpine": 22,
+   "arch": 399,
+   "debian": 394,
+   "fedora": 520,
+   "gentoo": 329,
+   "macos": 403,
+   "nixos": 426,
+   "opensuse": 406,
+   "ubuntu": 640
+  },
+  "window_short_ids": [
+   "card:arch-arm64-2026-12-26:zstdless",
+   "card:debian-13-arm64-2026-12-26:sensible-pager",
+   "card:debian-13-arm64-2026-12-26:zstdless",
+   "card:fedora-45-arm64-2026-12-26:grub2-mknetdir",
+   "card:fedora-45-arm64-2026-12-26:zstdless",
+   "card:gentoo-arm64-2026-12-26:autoheader-2.73",
+   "card:gentoo-arm64-2026-12-26:zstdless",
+   "card:macos-27.3-arm64-2026-12-23:afconvert",
+   "card:macos-27.3-arm64-2026-12-23:avconvert",
+   "card:macos-27.3-arm64-2026-12-23:symbolscache",
+   "card:macos-27.3-arm64-2026-12-23:systemstats",
+   "card:nixos-26.11-arm64-2026-12-26:zstdless",
+   "card:opensuse-tumbleweed-arm64-2026-12-26:zstdless",
+   "card:ubuntu-26.04-arm64-2026-12-26:sensible-pager",
+   "card:ubuntu-26.04-arm64-2026-12-26:zstdless"
+  ]
+ },
+ "config": {
+  "release": "2026-12-26.3",
+  "gate_version": "ling-gate-v1.1",
+  "prompt": "P-desc-card-v1",
+  "model": "qwen4-35b-a3b-iq2_s",
+  "recipe": "llama-server -m Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf --ple ngram/Qwen4-35B-A3B-ngram-Q8_0.gguf -ngl 99 -np 1 -c 32768 -ctk q4_0 -ctv q4_0 --cache-ram 0 --jinja --reasoning-effort low --no-warmup -t 6 -b 512 -ub 256 -ncmoe 8",
+  "ctx": 32768,
+  "target_cap": 800,
+  "n_predict": 2400,
+  "variant": "greedy (T 0, top_k 1, seed 42), one attempt"
+ },
+ "validation": {
+  "n": 10,
+  "pass": 9,
+  "below_floor": 0,
+  "rejected": 1,
+  "fallback_extractive": 1,
+  "cut": 1,
+  "secs": {
+   "mean": 106.42,
+   "median": 109.85,
+   "min": 56.3,
+   "max": 135.4,
+   "total_s": 1064.2
+  },
+  "words": {
+   "mean": 833.8,
+   "median": 947,
+   "min": 463,
+   "max": 984
+  },
+  "support": {
+   "mean": 0.914,
+   "min": 0.872,
+   "median": 0.91
+  },
+  "tokens": {
+   "prompt_mean": 2502.9,
+   "out_mean": 1204.9,
+   "pred_per_s_mean": 14.49
+  },
+  "extrapolation_3539": {
+   "hours_mean_s": 104.6,
+   "hours_median_s": 108.0,
+   "days_mean": 4.36
+  },
+  "items": [
+   {
+    "item_id": "card:alpine-3.24-arm64-2026-12-26:adjtimex",
+    "record_id": "ling:alpine-3.24-arm64-2026-12-26/prog:adjtimex/card.description/r1",
+    "family": null,
+    "words": 949,
+    "support": 0.928,
+    "gate": "pass",
+    "fallback": false,
+    "cut": false,
+    "secs": 135.4,
+    "llm_s": 135.32,
+    "n_prompt": 3012,
+    "n_out": 1566,
+    "pred_per_s": 14.9,
+    "failures": []
+   },
+   {
+    "item_id": "card:arch-arm64-2026-12-26:addr2line",
+    "record_id": "ling:arch-arm64-2026-12-26/prog:addr2line/card.description/r1",
+    "family": null,
+    "words": 863,
+    "support": 0.899,
+    "gate": "pass",
+    "fallback": false,
+    "cut": false,
+    "secs": 96.3,
+    "llm_s": 96.29,
+    "n_prompt": 1920,
+    "n_out": 1184,
+    "pred_per_s": 14.8,
+    "failures": []
+   },
+   {
+    "item_id": "card:debian-13-arm64-2026-12-26:aa-status",
+    "record_id": "ling:debian-13-arm64-2026-12-26/prog:aa-status/card.description/r1",
+    "family": null,
+    "words": 500,
+    "support": 0.91,
+    "gate": "pass",
+    "fallback": false,
+    "cut": false,
+    "secs": 56.3,
+    "llm_s": 56.32,
+    "n_prompt": 1145,
+    "n_out": 701,
+    "pred_per_s": 15.0,
+    "failures": []
+   },
+   {
+    "item_id": "card:fedora-45-arm64-2026-12-26:ac",
+    "record_id": "ling:fedora-45-arm64-2026-12-26/prog:ac/card.description/r1",
+    "family": null,
+    "words": 845,
+    "support": 0.872,
+    "gate": "pass",
+    "fallback": false,
+    "cut": false,
+    "secs": 97.2,
+    "llm_s": 97.17,
+    "n_prompt": 1703,
+    "n_out": 1171,
+    "pred_per_s": 14.7,
+    "failures": []
+   },
+   {
+    "item_id": "card:gentoo-arm64-2026-12-26:aarch64-unknown-linux-gnu-ld",
+    "record_id": "ling:gentoo-arm64-2026-12-26/prog:aarch64-unknown-linux-gnu-ld/card.description/r1",
+    "family": null,
+    "words": 947,
+    "support": 1.0,
+    "gate": "rejected",
+    "fallback": true,
+    "cut": false,
+    "secs": 102.3,
+    "llm_s": 102.28,
+    "n_prompt": 2723,
+    "n_out": 1165,
+    "pred_per_s": 14.8,
+    "failures": [
+     "G-L3 invented ['--be8', '--cmse-implib', '--discard-sframe', '--fix-cortex-a53-835769', '--fix-cortex-a53-843419', '--fix-stm32l4xx-629360', '--fix-v4bx', '--fix-v4bx-interworking']",
+     "G-L4 aspect purpose missing"
+    ]
+   },
+   {
+    "item_id": "card:macos-27.3-arm64-2026-12-23:IOAccelMemory",
+    "record_id": "ling:macos-27.3-arm64-2026-12-23/prog:IOAccelMemory/card.description/r1",
+    "family": null,
+    "words": 463,
+    "support": 0.889,
+    "gate": "pass",
+    "fallback": false,
+    "cut": false,
+    "secs": 71.5,
+    "llm_s": 71.46,
+    "n_prompt": 2757,
+    "n_out": 619,
+    "pred_per_s": 13.0,
+    "failures": []
+   },
+   {
+    "item_id": "card:nixos-26.11-arm64-2026-12-26:agetty",
+    "record_id": "ling:nixos-26.11-arm64-2026-12-26/prog:agetty/card.description/r1",
+    "family": null,
+    "words": 984,
+    "support": 0.935,
+    "gate": "pass",
+    "fallback": false,
+    "cut": true,
+    "secs": 132.9,
+    "llm_s": 132.83,
+    "n_prompt": 2917,
+    "n_out": 1551,
+    "pred_per_s": 14.7,
+    "failures": []
+   },
+   {
+    "item_id": "card:opensuse-tumbleweed-arm64-2026-12-26:agetty",
+    "record_id": "ling:opensuse-tumbleweed-arm64-2026-12-26/prog:agetty/card.description/r1",
+    "family": null,
+    "words": 870,
+    "support": 0.894,
+    "gate": "pass",
+    "fallback": false,
+    "cut": false,
+    "secs": 117.4,
+    "llm_s": 117.38,
+    "n_prompt": 2916,
+    "n_out": 1333,
+    "pred_per_s": 14.6,
+    "failures": []
+   },
+   {
+    "item_id": "card:ubuntu-26.04-arm64-2026-12-26:3cpio",
+    "record_id": "ling:ubuntu-26.04-arm64-2026-12-26/prog:3cpio/card.description/r1",
+    "family": null,
+    "words": 956,
+    "support": 0.88,
+    "gate": "pass",
+    "fallback": false,
+    "cut": false,
+    "secs": 121.5,
+    "llm_s": 121.48,
+    "n_prompt": 3299,
+    "n_out": 1294,
+    "pred_per_s": 14.1,
+    "failures": []
+   },
+   {
+    "item_id": "card:alpine-3.24-arm64-2026-12-26:arp",
+    "record_id": "ling:alpine-3.24-arm64-2026-12-26/prog:arp/card.description/r1",
+    "family": null,
+    "words": 961,
+    "support": 0.93,
+    "gate": "pass",
+    "fallback": false,
+    "cut": false,
+    "secs": 133.4,
+    "llm_s": 133.35,
+    "n_prompt": 2637,
+    "n_out": 1465,
+    "pred_per_s": 14.3,
+    "failures": []
+   }
+  ],
+  "fallback_record": {
+   "record_id": "ling:gentoo-arm64-2026-12-26/prog:aarch64-unknown-linux-gnu-ld/card.description/r1",
+   "synth_gate": {
+    "rule_version": "ling-gate-v1.1",
+    "pass": false,
+    "status": "rejected",
+    "failures": [
+     "G-L2 support 0.755 < 0.8 (dropped 8/32 sentences < 0.6)"
+    ]
+   },
+   "final_gate": [
+    "G-L3 invented ['--be8', '--cmse-implib', '--discard-sframe', '--fix-cortex-a53-835769', '--fix-cortex-a53-843419', '--fix-stm32l4xx-629360', '--fix-v4bx', '--fix-v4bx-interworking']",
+    "G-L4 aspect purpose missing"
+   ],
+   "producer_fallback": {
+    "from": "synth",
+    "reason": "gate_rejected",
+    "model": "qwen4-35b-a3b-iq2_s",
+    "prompt_id": "P-desc-card-v1",
+    "attempted": true,
+    "gate_failures": [
+     "G-L2 support 0.755 < 0.8 (dropped 8/32 sentences < 0.6)"
+    ],
+    "synth_words": 694,
+    "synth_support": 0.755,
+    "synth_sha256": "614edd9df287060ce0e573fa19f741ab20bd54e5b9603e54f7465bd1a9b9a3e7",
+    "latency_s": 102.28,
+    "cut": {
+     "applied": false
+    }
+   }
+  }
+ },
+ "target_cap_probe": {
+  "note": "2 further cards produced with target 600 (not written to the release)",
+  "items": [
+   {
+    "item_id": "card:arch-arm64-2026-12-26:afmtodit",
+    "target": 600,
+    "words": 975,
+    "n_out": 1360,
+    "secs": 120.9,
+    "gate": "pass"
+   },
+   {
+    "item_id": "card:debian-13-arm64-2026-12-26:addgroup",
+    "target": 600,
+    "words": 772,
+    "n_out": 1089,
+    "secs": 99.5,
+    "gate": "pass"
+   }
+  ]
+ },
+ "synth_fallback_selftest": {
+  "cases": [
+   "fabricated text -> fallback extractive, synth failures G-L1/G-L2/G-L3 recorded",
+   "unparsable reply -> fallback extractive, reason empty_reply",
+   "1123-word anchored text -> cut to 986 words -> gate pass"
+  ]
+ },
+ "release": {
+  "manifest_sha256": "6f4b25c2f8aaf491229b45aed6b5c1123a3d7f44db7e7af85418f3168c0b228c",
+  "counts": {
+   "by_kind": {
+    "card.description": {
+     "n": 10,
+     "pass": 9,
+     "below_floor": 0,
+     "rejected": 1
+    }
+   },
+   "pass": 9,
+   "below_floor": 0,
+   "rejected": 1,
+   "total": 10
+  },
+  "dir": "data/lingual/releases/2026-12-26.3",
+  "rebuilt_by": "manifest",
+  "status_delta_vs_produce_time": {
+   "pass": 0,
+   "rejected": 0
+  }
+ },
+ "resume": {
+  "runs": [
+   {
+    "started": "2026-12-26T20:59:54Z",
+    "todo": 3,
+    "produced": 3
+   },
+   {
+    "started": "2026-12-26T21:05:07Z",
+    "todo": 6,
+    "produced": 6
+   },
+   {
+    "started": "2026-12-26T21:17:53Z",
+    "todo": 1,
+    "produced": 1
+   }
+  ],
+  "done_after": 10
+ }
+}
