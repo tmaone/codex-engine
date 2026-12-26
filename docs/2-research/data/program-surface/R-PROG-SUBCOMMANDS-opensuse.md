@@ -1,10 +1,10 @@
 # R-PROG-SUBCOMMANDS-opensuse — subcommand help pass (phase 2, opensuse)
 
-**Snapshot:** `data/programs/opensuse-tumbleweed-arm64-2026-12-23/` (git-ignored) · **Protocol:** `docs/3-implementation/22-program-surface-dataset-protocol.md` §4 step 4, §11 (subcommands: not capped)
+**Snapshot:** `data/programs/opensuse-tumbleweed-arm64-2026-12-26/` (git-ignored) · **Protocol:** `docs/3-implementation/22-program-surface-dataset-protocol.md` §4 step 4, §11 (subcommands: not capped)
 **Harness:** `harvest/{extract_subcommands.py, organize_subcommands.py, probe_subcommands.sh, run_subcommands.sh, subcommands_report.py}`
 
 ```
-sh harvest/run_subcommands.sh opensuse opensuse/tumbleweed:latest none data/programs/opensuse-tumbleweed-arm64-2026-12-23
+sh harvest/run_subcommands.sh opensuse <image> none data/programs/opensuse-tumbleweed-arm64-2026-12-26
 ```
 
 Same image, same `prep-opensuse.sh` as the phase-1 harvest, fresh container (`sub-opensuse`), then the
@@ -41,44 +41,44 @@ in-container probe `probe_subcommands.sh` (1 s timeout, stdin `/dev/null`, `ulim
 
 | metric | value |
 |---|---|
-| programs with a help capture | 798 |
-| programs with a command list (candidates found) | 15 |
-| candidate subcommands | 86 |
-| — from multicall applet runs (none) | 0 |
-| — from command tables / usage alternations | 86 |
-| programs probed | 15 |
-| depth-1 nodes probed | 83 |
-| depth-1 probes (4 forms each) | 332 |
-| depth-2 nodes probed | 0 |
-| depth-2 probes | 0 |
-| probes total | 332 |
-| depth-1 nodes with a help-like hit (≥1 of 4 forms) | 81 |
-| depth-2 nodes with a help-like hit | 0 |
-| help-like probes (form level) | 199 / 0 |
-| depth-1 nodes that expanded to a depth-2 list | 0 |
-| depth-2 candidates probed | 0 |
-| timeouts (rc 124) | 1 |
-| probes empty on both streams | 3 |
+| programs with a help capture | 1458 |
+| programs with a command list (candidates found) | 35 |
+| candidate subcommands | 250 |
+| — from multicall applet runs (cloud-init) | 9 |
+| — from command tables / usage alternations | 241 |
+| programs probed | 35 |
+| depth-1 nodes probed | 245 |
+| depth-1 probes (4 forms each) | 980 |
+| depth-2 nodes probed | 23 |
+| depth-2 probes | 92 |
+| probes total | 1072 |
+| depth-1 nodes with a help-like hit (≥1 of 4 forms) | 243 |
+| depth-2 nodes with a help-like hit | 23 |
+| help-like probes (form level) | 717 / 76 |
+| depth-1 nodes that expanded to a depth-2 list | 3 |
+| depth-2 candidates probed | 23 |
+| timeouts (rc 124) | 4 |
+| probes empty on both streams | 13 |
 | probes truncated at 256 KiB | 0 |
 
 ## Top programs by probed subcommand nodes
 
 | program | depth-1 nodes | nodes with help-like output | depth-2 nodes | depth-2 nodes with help-like output | kind |
 |---|---|---|---|---|---|
+| `lvm` | 44 | 44 | 0 | 0 |  |
+| `pdata_tools` | 24 | 24 | 0 | 0 |  |
+| `gio` | 17 | 17 | 0 | 0 |  |
 | `p11-kit` | 14 | 12 | 0 | 0 |  |
 | `loginctl` | 11 | 11 | 0 | 0 |  |
+| `cloud-init` | 10 | 10 | 8 | 8 | multicall |
 | `gpg-wks-client` | 10 | 10 | 0 | 0 |  |
-| `yzpper` | 7 | 7 | 0 | 0 |  |
-| `blkzone` | 6 | 6 | 0 | 0 |  |
-| `systemd-id128` | 6 | 6 | 0 | 0 |  |
-| `trust` | 6 | 6 | 0 | 0 |  |
-| `systemd-analyze` | 5 | 5 | 0 | 0 |  |
-| `g13` | 4 | 4 | 0 | 0 |  |
-| `rfkill` | 3 | 3 | 0 | 0 |  |
+| `grub2-fstest` | 9 | 9 | 0 | 0 |  |
+| `udevadm` | 9 | 9 | 15 | 15 |  |
+| `rchaveged` | 7 | 7 | 0 | 0 |  |
 
 All programs with a command list (depth-1 nodes probed / nodes with help-like output):
 
-`p11-kit` 14/12, `loginctl` 11/11, `gpg-wks-client` 10/10, `yzpper` 7/7, `blkzone` 6/6, `systemd-id128` 6/6, `trust` 6/6, `systemd-analyze` 5/5, `g13` 4/4, `rfkill` 3/3, `timedatectl` 3/3, `tput` 3/3, `coresched` 2/2, `man` 2/2, `varlinkctl` 1/1
+`lvm` 44/44, `pdata_tools` 24/24, `gio` 17/17, `p11-kit` 14/12, `loginctl` 11/11, `cloud-init` 10/10, `gpg-wks-client` 10/10, `grub2-fstest` 9/9, `udevadm` 9/9, `rchaveged` 7/7, `yzpper` 7/7, `blkzone` 6/6, `systemd-id128` 6/6, `trust` 6/6, `gapplication` 5/5, `gdbus` 5/5, `maturin` 5/5, `maturin-3.13` 5/5, `systemd-analyze` 5/5, `e4crypt` 4/4, `g13` 4/4, `gresource` 4/4, `grub2-editenv` 4/4, `fixfiles` 3/3, `rfkill` 3/3, `timedatectl` 3/3, `tput` 3/3, `cffi-gen-src` 2/2, `cffi-gen-src-3.13` 2/2, `coresched` 2/2, `man` 2/2, `kmod` 1/1, `systemd-cryptsetup` 1/1, `varlinkctl` 1/1, `wpa_cli` 1/1
 
 ## Failures and caveats
 
@@ -89,7 +89,7 @@ All programs with a command list (depth-1 nodes probed / nodes with help-like ou
   processes and are safe to skip: `killall5` and `linuxrc` (busybox init alias — `busybox linuxrc -h`
   halted the probe shell in the first Ubuntu run; the probe checks the deny list on the subcommand token too).
 - 0 programs had candidates but **no** help-like output on any of the 4 forms: none.
-- Timeouts (rc 124): 1 probes; empty on both streams: 3 probes.
+- Timeouts (rc 124): 4 probes; empty on both streams: 13 probes.
 - Multicall programs (`busybox`, `coreutils`) contribute applet names parsed from the comma-separated
   `Currently defined functions:` block; `busybox <applet> --help` is applet help, not a subcommand tree,
   and is reported as `multicall` above so it can be excluded from subcommand statistics.

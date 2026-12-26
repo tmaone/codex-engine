@@ -1798,6 +1798,573 @@
    },
    "verified_at": "2026-12-26T01:55:53Z"
   },
+  "opensuse-tumbleweed": {
+   "blocking": [],
+   "checks": [
+    {
+     "detail": "programs 1507 (floor 829), docs pages 6015, services 324, init=systemd, systemd=running",
+     "docs_pages": 6015,
+     "id": "non_empty",
+     "init": "systemd",
+     "kernel": "7.3.10-1-default",
+     "ok": true,
+     "programs": 1507,
+     "programs_floor": 829,
+     "services": 324,
+     "systemd_state": "running"
+    },
+    {
+     "detail": "VM 1507 vs container 829 names: lost 0 (documented removals 4), new 682",
+     "documented_removals": [
+      {
+       "name": "libglib-2.0.so.0.9000.2",
+       "reason": "versioned shared-library filename (not a program): the container image (opensuse-tumbleweed-arm64-2026-12-23, VERSION_ID 20261221) ships libglib-2_0-0 2.90.2-2.1; the native VM (Tumbleweed snapshot 20261223, the pinned openSUSE-Tumbleweed-Minimal-VM aarch64 cloud image + zypper refresh) ships libglib-2_0-0 2.90.3-1.1 with libglib-2.0.so.0.9000.3; the libglib-2.0.so.0 soname link and the rpm owner DB are present in the VM"
+      },
+      {
+       "name": "libnghttp3.so.9.9.1",
+       "reason": "versioned shared-library filename (not a program): the container image ships libnghttp3-9 1.19.0-1.1; the VM ships libnghttp3-9 1.20.0-1.1 with libnghttp3.so.9.10.0; the libnghttp3.so.9 soname link and the rpm owner DB are present in the VM"
+      },
+      {
+       "name": "libngtcp2.so.16.12.0",
+       "reason": "versioned shared-library filename (not a program): the container image ships libngtcp2-16 1.26.0-1.1; the VM ships libngtcp2-16 1.27.0-1.1 with libngtcp2.so.16.13.0; the libngtcp2.so.16 soname link and the rpm owner DB are present in the VM"
+      },
+      {
+       "name": "libngtcp2_crypto_ossl.so.0.3.2",
+       "reason": "versioned shared-library filename (not a program): the container image ships libngtcp2_crypto_ossl0 1.26.0-1.1; the VM ships 1.27.0-1.1 with libngtcp2_crypto_ossl.so.0.3.3; the libngtcp2_crypto_ossl.so.0 soname link and the rpm owner DB are present in the VM"
+      }
+     ],
+     "id": "superset_programs",
+     "lost": [],
+     "lost_count": 0,
+     "new_count": 682,
+     "ok": true
+    },
+    {
+     "detail": "VM 6015 vs container 5249 pages: lost 0 (documented 0), new 766",
+     "documented_removals": [],
+     "id": "superset_docs",
+     "lost": [],
+     "lost_count": 0,
+     "new_count": 766,
+     "ok": true
+    },
+    {
+     "delta_after": {
+      "excluded_container_only": [
+       {
+        "package": "libcurl-mini4",
+        "reason": "container-only minimal curl build: the VM's full libcurl4 (8.23.0-3.1) obsoletes libcurl-mini4 <= 8.23.0, so zypper refuses to install both (it would deinstall libcurl4)"
+       },
+       {
+        "package": "openSUSE-release-appliance-docker",
+        "reason": "container-image release identity (openSUSE-release-appliance-docker marks a Docker appliance); the native VM carries the cloud image's own identity package openSUSE-release-appliance-openstack"
+       }
+      ],
+      "excluded_count": 2,
+      "extra_vm_only_count": 199,
+      "extra_vm_only_sample": [
+       "NetworkManager",
+       "NetworkManager-branding-openSUSE",
+       "NetworkManager-tui",
+       "aaa_base-extras",
+       "acl",
+       "audit",
+       "audit-rules",
+       "bc",
+       "btrfsprogs",
+       "btrfsprogs-udev-rules",
+       "cloud-init",
+       "cloud-init-config-suse",
+       "combustion",
+       "cpio",
+       "cracklib",
+       "cryptsetup",
+       "device-mapper",
+       "dhcpcd",
+       "dialog",
+       "dosfstools",
+       "dracut",
+       "dracut-fips",
+       "dracut-kiwi-lib",
+       "dracut-kiwi-oem-repart",
+       "e2fsprogs",
+       "efibootmgr",
+       "elfutils",
+       "envsubst",
+       "file",
+       "file-magic",
+       "fipscheck",
+       "fuse3",
+       "gettext-runtime",
+       "gio-branding-openSUSE",
+       "glib2-tools",
+       "gptfdisk",
+       "growpart",
+       "grub2",
+       "grub2-arm64-efi",
+       "grub2-branding-openSUSE"
+      ],
+      "frame_metapackages": [
+       "man",
+       "man-pages",
+       "info",
+       "bash-completion",
+       "gawk",
+       "patterns-base-base",
+       "patterns-base-enhanced_base"
+      ],
+      "missing": [],
+      "missing_all_container_only": [
+       "libcurl-mini4",
+       "openSUSE-release-appliance-docker"
+      ],
+      "missing_count": 0,
+      "missing_installable": [],
+      "missing_uninstallable": [],
+      "target_installed": 186,
+      "target_package_db": "data/programs/opensuse-tumbleweed-arm64-2026-12-23/os/package-db/packages.tsv",
+      "target_snapshot": "opensuse-tumbleweed-arm64-2026-12-23",
+      "verdict": "aligned",
+      "vm_installed": 383
+     },
+     "delta_before": {
+      "excluded_container_only": [
+       {
+        "package": "libcurl-mini4",
+        "reason": "container-only minimal curl build: the VM's full libcurl4 (8.23.0-3.1) obsoletes libcurl-mini4 <= 8.23.0, so zypper refuses to install both (it would deinstall libcurl4)"
+       },
+       {
+        "package": "openSUSE-release-appliance-docker",
+        "reason": "container-image release identity (openSUSE-release-appliance-docker marks a Docker appliance); the native VM carries the cloud image's own identity package openSUSE-release-appliance-openstack"
+       }
+      ],
+      "excluded_count": 2,
+      "extra_vm_only_count": 196,
+      "extra_vm_only_sample": [
+       "NetworkManager",
+       "NetworkManager-branding-openSUSE",
+       "NetworkManager-tui",
+       "aaa_base-extras",
+       "acl",
+       "audit",
+       "audit-rules",
+       "bc",
+       "btrfsprogs",
+       "btrfsprogs-udev-rules",
+       "cloud-init",
+       "cloud-init-config-suse",
+       "combustion",
+       "cpio",
+       "cracklib",
+       "cryptsetup",
+       "device-mapper",
+       "dhcpcd",
+       "dialog",
+       "dosfstools",
+       "dracut",
+       "dracut-kiwi-lib",
+       "dracut-kiwi-oem-repart",
+       "e2fsprogs",
+       "efibootmgr",
+       "elfutils",
+       "envsubst",
+       "file",
+       "file-magic",
+       "fipscheck",
+       "fuse3",
+       "gettext-runtime",
+       "gio-branding-openSUSE",
+       "glib2-tools",
+       "gptfdisk",
+       "growpart",
+       "grub2",
+       "grub2-arm64-efi",
+       "grub2-branding-openSUSE",
+       "grub2-common"
+      ],
+      "frame_metapackages": [
+       "man",
+       "man-pages",
+       "info",
+       "bash-completion",
+       "gawk",
+       "patterns-base-base",
+       "patterns-base-enhanced_base"
+      ],
+      "missing": [
+       "crypto-policies-scripts",
+       "libopenssl-3-fips-provider",
+       "lsb-release",
+       "patterns-base-fips"
+      ],
+      "missing_all_container_only": [
+       "crypto-policies-scripts",
+       "libcurl-mini4",
+       "libopenssl-3-fips-provider",
+       "lsb-release",
+       "openSUSE-release-appliance-docker",
+       "patterns-base-fips"
+      ],
+      "missing_count": 4,
+      "missing_installable": [
+       "crypto-policies-scripts",
+       "libopenssl-3-fips-provider",
+       "lsb-release",
+       "patterns-base-fips"
+      ],
+      "missing_uninstallable": [],
+      "target_installed": 186,
+      "target_package_db": "data/programs/opensuse-tumbleweed-arm64-2026-12-23/os/package-db/packages.tsv",
+      "target_snapshot": "opensuse-tumbleweed-arm64-2026-12-23",
+      "verdict": "installable",
+      "vm_installed": 376
+     },
+     "detail": "cloud image 376 pkgs (as shipped) -> 388 pkgs; frame target opensuse-tumbleweed-arm64-2026-12-23 (186 pkgs): missing before 4, installed 4, remaining 0",
+     "id": "frame_alignment",
+     "ok": true
+    },
+    {
+     "detail": "program dirs 1507, meta.json 0 missing, jsonl records 1507, drift 0",
+     "drift": [],
+     "id": "structural_meta",
+     "no_meta": [],
+     "ok": true
+    },
+    {
+     "detail": "man pages parsed 6015, errors 0, zero-byte 0",
+     "errors": [],
+     "id": "structural_man_parse",
+     "ok": true,
+     "zero_byte": []
+    },
+    {
+     "detail": "zero-byte doc files in os/{docs,info,help,completions}: 0",
+     "files": [],
+     "id": "structural_zero_byte",
+     "ok": true
+    },
+    {
+     "dangling": [
+      "os/system/etc-extra/root/etc/xdg/systemd/user",
+      "os/services/units/usr/lib/sysctl.d/99-sysctl.conf",
+      "os/services/units/usr/lib/systemd/system/dracut-shutdown-onfailure.service",
+      "os/services/units/usr/lib/systemd/system/dracut-cmdline.service",
+      "os/services/units/usr/lib/systemd/system/dracut-shutdown.service",
+      "os/services/units/usr/lib/systemd/system/dracut-pre-trigger.service",
+      "os/services/units/usr/lib/systemd/system/dracut-pre-udev.service",
+      "os/services/units/usr/lib/systemd/system/dracut-pre-mount.service",
+      "os/services/units/usr/lib/systemd/system/dracut-initqueue.service",
+      "os/services/units/usr/lib/systemd/system/dracut-pre-pivot.service",
+      "os/services/units/usr/lib/systemd/system/dracut-mount.service",
+      "os/services/units/usr/lib/systemd/system/sysinit.target.wants/dracut-shutdown.service",
+      "os/services/units/usr/lib/systemd/system/initrd.target.wants/dracut-cmdline.service",
+      "os/services/units/usr/lib/systemd/system/initrd.target.wants/dracut-pre-trigger.service",
+      "os/services/units/usr/lib/systemd/system/initrd.target.wants/dracut-pre-udev.service",
+      "os/services/units/usr/lib/systemd/system/initrd.target.wants/dracut-pre-mount.service",
+      "os/services/units/usr/lib/systemd/system/initrd.target.wants/dracut-initqueue.service",
+      "os/services/units/usr/lib/systemd/system/initrd.target.wants/dracut-pre-pivot.service",
+      "os/services/units/usr/lib/systemd/system/initrd.target.wants/dracut-mount.service",
+      "os/services/units/etc/systemd/user/dbus.service",
+      "os/services/units/etc/systemd/user/timers.target.wants/systemd-tmpfiles-clean.timer",
+      "os/services/units/etc/systemd/user/basic.target.wants/systemd-tmpfiles-setup.service",
+      "os/services/units/etc/systemd/system/network.service",
+      "os/services/units/etc/systemd/system/dbus.service",
+      "os/services/units/etc/systemd/system/autovt@.service",
+      "os/services/units/etc/systemd/system/default.target",
+      "os/services/units/etc/systemd/system/dbus-org.freedesktop.nm-dispatcher.service",
+      "os/services/units/etc/systemd/system/getty.target.wants/getty@tty1.service",
+      "os/services/units/etc/systemd/system/sysinit.target.wants/lvm2-lvmpolld.socket",
+      "os/services/units/etc/systemd/system/sysinit.target.wants/systemd-pstore.service",
+      "os/services/units/etc/systemd/system/sysinit.target.wants/blk-availability.service",
+      "os/services/units/etc/systemd/system/mdmonitor.service.wants/mdmonitor-oneshot.timer",
+      "os/services/units/etc/systemd/system/mdmonitor.service.wants/mdcheck_continue.timer",
+      "os/services/units/etc/systemd/system/mdmonitor.service.wants/mdcheck_start.timer",
+      "os/services/units/etc/systemd/system/timers.target.wants/check-battery.timer",
+      "os/services/units/etc/systemd/system/timers.target.wants/fstrim.timer",
+      "os/services/units/etc/systemd/system/timers.target.wants/backup-sysconfig.timer",
+      "os/services/units/etc/systemd/system/timers.target.wants/backup-rpmdb.timer",
+      "os/services/units/etc/systemd/system/timers.target.wants/man-db.timer",
+      "os/services/units/etc/systemd/system/timers.target.wants/wtmpdb-rotate.timer"
+     ],
+     "detail": "symlinks 656, dangling 561 (recorded; dangling are unit masks -> /dev/null)",
+     "id": "structural_symlinks",
+     "ok": true
+    },
+    {
+     "bad": [],
+     "detail": "manifest files 60501: bad sha 0, missing 0, unlisted 0",
+     "id": "structural_manifest",
+     "missing": [],
+     "ok": true,
+     "unlisted": []
+    },
+    {
+     "detail": "sample 20 programs re-read from disk: ok 20, mismatches 0",
+     "id": "spot_reread",
+     "mismatches": [],
+     "ok": true,
+     "sample": 20,
+     "sample_names": [
+      "eu-strip",
+      "busctl",
+      "libpcre2-8.so.0.17.0",
+      "xzfgrep",
+      "basename",
+      "ssh-add",
+      "lsfd",
+      "era_invalidate",
+      "libndp.so.0.3.0",
+      "libkeymap.so.1",
+      "cache_writeback",
+      "xfs_info",
+      "get_kernel_version",
+      "vmstat",
+      "libusb-1.0.so.0.6.0",
+      "libsemanage.so.2",
+      "systemd-notify",
+      "tset",
+      "sync",
+      "libcap-ng.so.0.0.0"
+     ]
+    },
+    {
+     "cmdline": true,
+     "detail": "restricted /etc rows 7 (shadow hash-only=True, content copies 0), sysctl -a True, /proc/cmdline True, modprobe files 114, udev rules 179",
+     "id": "root_fields",
+     "modprobe_udev": true,
+     "ok": true,
+     "restricted_copies": [],
+     "restricted_rows": 7,
+     "shadow_hash_only": true,
+     "sysctl": true
+    },
+    {
+     "allowlisted": {
+      "doc_examples": 1,
+      "public_keys": 8
+     },
+     "detail": "scanned 60499 files: leak hits 0 (allowlisted public: 1 doc examples, 8 public-key texts); redacted 4 files verified absent",
+     "hits": [],
+     "id": "leak_check",
+     "ok": true
+    },
+    {
+     "areas": {
+      "devices": 8,
+      "etc-extra": 1474,
+      "kernel": 12,
+      "logging": 7,
+      "network": 12,
+      "packages": 26,
+      "pam": 9,
+      "state": 19,
+      "time": 10
+     },
+     "detail": "areas 9/9 (missing []), facts missing [], etc_extra_entries 1959",
+     "facts": {
+      "cmdline": "BOOT_IMAGE=/boot/Image-7.3.10-1-default root=UUID=c9d192fa-0f3d-475e-7f85-2888ad38991b rw quiet systemd.show_status=1 console=ttyAMA0,115200 console=tty0 security=selinux selinux=1 ",
+      "default_target": "multi-user.target",
+      "etc_extra_bytes": "28887040",
+      "etc_extra_entries": "1959",
+      "init": "systemd",
+      "installed_packages": "383",
+      "installed_packages_rpm": "383",
+      "kernel": "7.3.10-1-default",
+      "locale": "LANG=en_US.UTF-8",
+      "locales_available": "4",
+      "modprobe_files": "114",
+      "modules_loaded": "68",
+      "net_interfaces": "3",
+      "pam_modules": "53",
+      "pam_profiles": "18",
+      "repo_pkg_names": "51134",
+      "repo_pkg_names_provision": "51134",
+      "sys_class_count": "54",
+      "sysctl_keys": "1097",
+      "systemctl_version": "systemd 262 (262.2)",
+      "systemd_state": "running",
+      "timezone": "/usr/share/zoneinfo/Europe/Stockholm",
+      "udev_rule_files": "179",
+      "units_all": "250",
+      "units_failed": "0",
+      "units_running": "16",
+      "zypper_version": "zypper 1.14.103"
+     },
+     "id": "system_layer",
+     "ok": true
+    }
+   ],
+   "container_snapshot": "opensuse-tumbleweed-arm64-2026-12-23",
+   "family": "opensuse-tumbleweed",
+   "ok": true,
+   "protocol": "32 \u00a75 (sanity checks)",
+   "round": "2-R52",
+   "snapshot": "opensuse-tumbleweed-arm64-2026-12-26",
+   "summary": {
+    "docs_pages": 6015,
+    "init": "systemd",
+    "kernel": "7.3.10-1-default",
+    "manifest_files": 60501,
+    "programs": 1507,
+    "services": 324,
+    "systemd_state": "running"
+   },
+   "tables": {
+    "docs": {
+     "container": 5249,
+     "container_only": 0,
+     "container_only_all": [],
+     "documented_removals": [],
+     "vm": 6015,
+     "vm_only": 766
+    },
+    "frame_alignment": {
+     "as_shipped_cloud_packages": 376,
+     "cloud_docs_pages": 0,
+     "frame_metapackages": [
+      "man",
+      "man-pages",
+      "info",
+      "bash-completion",
+      "gawk",
+      "patterns-base-base",
+      "patterns-base-enhanced_base"
+     ],
+     "frame_target_packages": 186,
+     "frame_target_snapshot": "opensuse-tumbleweed-arm64-2026-12-23",
+     "installed_for_alignment": [
+      "crypto-policies-scripts",
+      "libopenssl-3-fips-provider",
+      "lsb-release",
+      "patterns-base-fips"
+     ],
+     "missing_before": [
+      "crypto-policies-scripts",
+      "libopenssl-3-fips-provider",
+      "lsb-release",
+      "patterns-base-fips"
+     ],
+     "missing_before_count": 4,
+     "remaining_missing": [],
+     "vm_only_extra_count": 199,
+     "vm_only_extra_sample": [
+      "NetworkManager",
+      "NetworkManager-branding-openSUSE",
+      "NetworkManager-tui",
+      "aaa_base-extras",
+      "acl",
+      "audit",
+      "audit-rules",
+      "bc",
+      "btrfsprogs",
+      "btrfsprogs-udev-rules",
+      "cloud-init",
+      "cloud-init-config-suse",
+      "combustion",
+      "cpio",
+      "cracklib",
+      "cryptsetup",
+      "device-mapper",
+      "dhcpcd",
+      "dialog",
+      "dosfstools",
+      "dracut",
+      "dracut-fips",
+      "dracut-kiwi-lib",
+      "dracut-kiwi-oem-repart",
+      "e2fsprogs",
+      "efibootmgr",
+      "elfutils",
+      "envsubst",
+      "file",
+      "file-magic",
+      "fipscheck",
+      "fuse3",
+      "gettext-runtime",
+      "gio-branding-openSUSE",
+      "glib2-tools",
+      "gptfdisk",
+      "growpart",
+      "grub2",
+      "grub2-arm64-efi",
+      "grub2-branding-openSUSE"
+     ]
+    },
+    "programs": {
+     "container": 829,
+     "container_only": 4,
+     "container_only_all": [
+      "libglib-2.0.so.0.9000.2",
+      "libnghttp3.so.9.9.1",
+      "libngtcp2.so.16.12.0",
+      "libngtcp2_crypto_ossl.so.0.3.2"
+     ],
+     "documented_removals": [
+      {
+       "name": "libglib-2.0.so.0.9000.2",
+       "reason": "versioned shared-library filename (not a program): the container image (opensuse-tumbleweed-arm64-2026-12-23, VERSION_ID 20261221) ships libglib-2_0-0 2.90.2-2.1; the native VM (Tumbleweed snapshot 20261223, the pinned openSUSE-Tumbleweed-Minimal-VM aarch64 cloud image + zypper refresh) ships libglib-2_0-0 2.90.3-1.1 with libglib-2.0.so.0.9000.3; the libglib-2.0.so.0 soname link and the rpm owner DB are present in the VM"
+      },
+      {
+       "name": "libnghttp3.so.9.9.1",
+       "reason": "versioned shared-library filename (not a program): the container image ships libnghttp3-9 1.19.0-1.1; the VM ships libnghttp3-9 1.20.0-1.1 with libnghttp3.so.9.10.0; the libnghttp3.so.9 soname link and the rpm owner DB are present in the VM"
+      },
+      {
+       "name": "libngtcp2.so.16.12.0",
+       "reason": "versioned shared-library filename (not a program): the container image ships libngtcp2-16 1.26.0-1.1; the VM ships libngtcp2-16 1.27.0-1.1 with libngtcp2.so.16.13.0; the libngtcp2.so.16 soname link and the rpm owner DB are present in the VM"
+      },
+      {
+       "name": "libngtcp2_crypto_ossl.so.0.3.2",
+       "reason": "versioned shared-library filename (not a program): the container image ships libngtcp2_crypto_ossl0 1.26.0-1.1; the VM ships 1.27.0-1.1 with libngtcp2_crypto_ossl.so.0.3.3; the libngtcp2_crypto_ossl.so.0 soname link and the rpm owner DB are present in the VM"
+      }
+     ],
+     "vm": 1507,
+     "vm_only": 682,
+     "vm_only_sample": [
+      "NetworkManager",
+      "arping",
+      "arptables-nft",
+      "arptables-nft-restore",
+      "arptables-nft-save",
+      "arptables-translate",
+      "audisp-af_unix",
+      "audisp-syslog",
+      "auditctl",
+      "auditd",
+      "augenrules",
+      "aulast",
+      "aulastlog",
+      "aureport",
+      "ausearch",
+      "ausyscall",
+      "avcstat",
+      "badblocks",
+      "bc",
+      "blkdeactivate",
+      "bootctl",
+      "bridge",
+      "btrfs",
+      "btrfs-convert",
+      "btrfs-find-root",
+      "btrfs-image",
+      "btrfs-map-logical",
+      "btrfsck",
+      "btrfstune",
+      "cache_check",
+      "cache_dump",
+      "cache_metadata_size",
+      "cache_repair",
+      "cache_restore",
+      "cache_writeback",
+      "cffi-gen-src",
+      "cffi-gen-src-3.13",
+      "cgdisk",
+      "chacl",
+      "chattr"
+     ]
+    }
+   },
+   "verified_at": "2026-12-26T03:31:02Z"
+  },
   "ubuntu-26.04": {
    "blocking": [],
    "checks": [
@@ -2307,5 +2874,5 @@
  },
  "protocol": "32 \u00a75",
  "round": "2-R52",
- "updated_at": "2026-12-26T03:11:16Z"
+ "updated_at": "2026-12-26T03:31:02Z"
 }

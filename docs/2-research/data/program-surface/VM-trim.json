@@ -83,6 +83,27 @@
    "vm": "codex-fedora-45",
    "vm_state": "stopped (left present for iteration)"
   },
+  "opensuse-tumbleweed": {
+   "at": "2026-12-26T03:33:38Z",
+   "disk_file_mib": {
+    "allocated_after": 1223,
+    "allocated_before": 1463,
+    "apparent": 28672,
+    "reclaimed": 240
+   },
+   "family": "opensuse-tumbleweed",
+   "fstrim_log": "data/vm/trim-opensuse-tumbleweed.fstrim.log",
+   "instance_dir_mib": {
+    "after_fstrim_running": 1244,
+    "after_stop": 1244,
+    "before": 1483,
+    "reclaimed": 239
+   },
+   "protocol": "32 \u00a76 (trim)",
+   "round": "2-R52",
+   "vm": "codex-opensuse-tumbleweed",
+   "vm_state": "stopped (left present for iteration)"
+  },
   "ubuntu-26.04": {
    "at": "2026-12-26T00:18:32Z",
    "disk_file_mib": {

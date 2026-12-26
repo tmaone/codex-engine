@@ -127,6 +127,49 @@
    "template_abs": "/opt/homebrew/share/lima/templates/fedora-45.yaml",
    "version": "45"
   },
+  "opensuse-tumbleweed": {
+   "arch": "aarch64",
+   "codename": null,
+   "container_snapshot": "opensuse-tumbleweed-arm64-2026-12-23",
+   "digest_source": "computed-at-pin",
+   "distro": "opensuse",
+   "doc_package_versions_expected": {
+    "bash-completion": "2.19.0",
+    "info": "7.3",
+    "man": "2.13.3",
+    "man-pages": "6.20",
+    "man-pages-posix": "2017a"
+   },
+   "doc_packages": [
+    "man-pages-posix"
+   ],
+   "docs_suppression_file": "/usr/etc/zypp/zypp.conf.d/50-excludedocs.conf",
+   "expected_version_id": null,
+   "family": "opensuse-tumbleweed",
+   "frame_packages": [
+    "man",
+    "man-pages",
+    "info",
+    "bash-completion",
+    "gawk",
+    "patterns-base-base",
+    "patterns-base-enhanced_base"
+   ],
+   "image_file": "openSUSE-Tumbleweed-Minimal-VM.aarch64-Cloud.qcow2",
+   "image_url": "https://download.opensuse.org/ports/aarch64/tumbleweed/appliances/openSUSE-Tumbleweed-Minimal-VM.aarch64-Cloud.qcow2",
+   "local_path": "data/vm/images/openSUSE-Tumbleweed-Minimal-VM.aarch64-Cloud.qcow2",
+   "owner": "rpm",
+   "pinned_at": "2026-12-26",
+   "release": "rolling",
+   "release_date": null,
+   "resolved_by": "template-latest+resolved",
+   "sha256": "21d425d2d9d68ed54be22a6c733f3d065c6ff4796281d296c5763cd0aa3c4b44",
+   "size_bytes": 290610688,
+   "template": "experimental/opensuse-tumbleweed.yaml",
+   "template_abs": "/opt/homebrew/share/lima/templates/experimental/opensuse-tumbleweed.yaml",
+   "template_url": "https://download.opensuse.org/ports/aarch64/tumbleweed/appliances/openSUSE-Tumbleweed-Minimal-VM.aarch64-Cloud.qcow2",
+   "version": "rolling"
+  },
   "ubuntu-26.04": {
    "arch": "aarch64",
    "codename": "resolute",
@@ -172,5 +215,5 @@
   }
  },
  "protocol": "32 \u00a72",
- "updated_at": "2026-12-26T02:45:23Z"
+ "updated_at": "2026-12-26T03:17:17Z"
 }

@@ -30,6 +30,16 @@ env OUT="$OUT/osraw" sh "$HARVEST_DIR/os_services_in_container.sh" "$FAM"
 # stop).  Back up the boot configuration before the sweep and restore any change afterwards.
 BOOTBAK=$HARVEST_DIR/bootbak
 rm -rf "$BOOTBAK"; mkdir -p "$BOOTBAK"
+# same <f> <backup>: byte-identical?  cmp is not on every minimal image (openSUSE Minimal-VM
+# ships no diffutils): fall back to sha256sum, or the sweep is wrongly reported as having
+# changed every boot file and the restore happens unconditionally.
+same() {
+  if command -v cmp >/dev/null 2>&1; then
+    cmp -s "$1" "$2"
+  else
+    [ "$(sha256sum <"$1" 2>/dev/null)" = "$(sha256sum <"$2" 2>/dev/null)" ]
+  fi
+}
 BOOTFILES=""
 for f in /boot/efi/EFI/fedora/grub.cfg /boot/efi/EFI/BOOT/grub.cfg /boot/grub2/grub.cfg /boot/grub/grub.cfg /boot/extlinux/extlinux.conf; do
   [ -f "$f" ] || continue
@@ -52,7 +62,7 @@ BOOTCHANGES="$OUT/meta/vm-boot-config-changes.txt"
 : >"$BOOTCHANGES"
 for b in $BOOTFILES; do
   f="/$(echo "$b" | sed 's#^_##; s#_#/#g')"
-  if ! cmp -s "$BOOTBAK/$b" "$f"; then
+  if ! same "$f" "$BOOTBAK/$b"; then
     echo "restored $f (changed by the sweep)" >>"$BOOTCHANGES"
     cp -a "$BOOTBAK/$b" "$f" 2>/dev/null || true
   fi
@@ -61,7 +71,7 @@ if [ -d "$BOOTBAK/loader-entries" ] && [ -d /boot/loader/entries ]; then
   for e in "$BOOTBAK"/loader-entries/*; do
     [ -f "$e" ] || continue
     base=${e##*/}
-    if [ -f "/boot/loader/entries/$base" ] && ! cmp -s "$e" "/boot/loader/entries/$base"; then
+    if [ -f "/boot/loader/entries/$base" ] && ! same "/boot/loader/entries/$base" "$e"; then
       echo "restored /boot/loader/entries/$base (changed by the sweep)" >>"$BOOTCHANGES"
       cp -a "$e" "/boot/loader/entries/$base" 2>/dev/null || true
     fi

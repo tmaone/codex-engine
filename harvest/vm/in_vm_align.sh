@@ -20,7 +20,11 @@ SEQ=$(tail -1 "$APP" 2>/dev/null | cut -f1); SEQ=${SEQ:-0}
 package_available() {
   case "$OWNER" in
     dpkg) apt-cache show --no-all-versions "$1" >/dev/null 2>&1 ;;
-    rpm)  dnf -q list --available "$1" >/dev/null 2>&1 || dnf -q list --installed "$1" >/dev/null 2>&1 ;;
+    rpm)  if command -v zypper >/dev/null 2>&1; then
+            zypper --no-refresh -n info "$1" >/dev/null 2>&1
+          else
+            dnf -q list --available "$1" >/dev/null 2>&1 || dnf -q list --installed "$1" >/dev/null 2>&1
+          fi ;;
     pacman) pacman -Si "$1" >/dev/null 2>&1 || pacman -Q "$1" >/dev/null 2>&1 ;;
     *)    return 1 ;;
   esac
@@ -55,6 +59,15 @@ pkg_dump() {
   esac
 }
 
+# align_label: the install command recorded in the provision log (apt / dnf / zypper / pacman)
+align_label() {
+  case "$OWNER" in
+    dpkg) echo "apt-get install -y --no-install-recommends" ;;
+    rpm)  if command -v zypper >/dev/null 2>&1; then echo "zypper -n install -y"; else echo "dnf install -y --setopt=install_weak_deps=False"; fi ;;
+    pacman) echo "pacman -S --noconfirm --needed" ;;
+  esac
+}
+
 for p in $(cat "$HARVEST_DIR/align_packages.txt"); do
   if package_available "$p"; then
     echo "$p" >>"$A/installable.txt"
@@ -67,15 +80,20 @@ echo "frame-align: $(grep -c '' "$A/installable.txt") installable, $(grep -c '' 
 if [ -s "$A/installable.txt" ]; then
   SEQ=$((SEQ + 1))
   PKGS=$(tr '\n' ' ' <"$A/installable.txt")
-  echo "${SEQ}${TAB}apt-get install -y --no-install-recommends $PKGS" >>"$APP"
-  echo "\$ apt-get install -y --no-install-recommends $PKGS" >>"$LOG"
+  AL=$(align_label)
+  echo "${SEQ}${TAB}$AL $PKGS" >>"$APP"
+  echo "\$ $AL $PKGS" >>"$LOG"
   case "$OWNER" in
     dpkg)
       DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends $PKGS >>"$LOG" 2>&1
       rc=$?
       ;;
     rpm)
-      dnf install -y --setopt=install_weak_deps=False $PKGS >>"$LOG" 2>&1
+      if command -v zypper >/dev/null 2>&1; then
+        zypper -n install -y $PKGS >>"$LOG" 2>&1
+      else
+        dnf install -y --setopt=install_weak_deps=False $PKGS >>"$LOG" 2>&1
+      fi
       rc=$?
       ;;
     pacman)

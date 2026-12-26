@@ -571,6 +571,201 @@
    },
    "vm": "codex-fedora-45"
   },
+  "opensuse-tumbleweed": {
+   "capture_date": "2026-12-26",
+   "curated_bytes": 287521683,
+   "docs": {
+    "completions_attached": 200,
+    "doc_files": 709,
+    "info": 32,
+    "os_man_pages": 6015,
+    "parse_ready": true,
+    "sections": {
+     "man0": 1,
+     "man0p": 82,
+     "man1": 504,
+     "man1p": 175,
+     "man2": 541,
+     "man2const": 364,
+     "man2type": 10,
+     "man3": 1745,
+     "man3attr": 4,
+     "man3const": 18,
+     "man3head": 3,
+     "man3p": 882,
+     "man3type": 88,
+     "man4": 41,
+     "man5": 357,
+     "man6": 1,
+     "man7": 457,
+     "man8": 741,
+     "man9": 1
+    }
+   },
+   "family": "opensuse-tumbleweed",
+   "finished": "2026-12-26T03:27:11Z",
+   "packages": {
+    "apt_manual": null,
+    "apt_pkgnames": null,
+    "installed": "383",
+    "repo_pkg_names": "51134"
+   },
+   "pin": {
+    "image_url": "https://download.opensuse.org/ports/aarch64/tumbleweed/appliances/openSUSE-Tumbleweed-Minimal-VM.aarch64-Cloud.qcow2",
+    "release": "rolling",
+    "release_date": null,
+    "sha256": "21d425d2d9d68ed54be22a6c733f3d065c6ff4796281d296c5763cd0aa3c4b44",
+    "template": "experimental/opensuse-tumbleweed.yaml"
+   },
+   "programs": {
+    "added_for_docs": 52,
+    "help_forms": 10,
+    "owner_db": "rpm",
+    "system_internal": 25,
+    "total": 1507,
+    "unique_names": 1507,
+    "with_help_capture": 1458,
+    "with_man": 848
+   },
+   "protocol": "32 \u00a74 (capture)",
+   "raw_bytes": 156103454,
+   "recorded_at": "2026-12-26T03:30:36Z",
+   "round": "2-R52",
+   "services": {
+    "by_manager": {
+     "systemd": 324
+    },
+    "etc": {
+     "bytes": 39804889,
+     "content_copied": 1563,
+     "entries": 1661,
+     "files": 1585,
+     "restricted": 7,
+     "symlinks": 76,
+     "top_dirs": {
+      ".pwd.lock": 1,
+      ".updated": 1,
+      "NetworkManager": 2,
+      "YaST2": 1,
+      "aliases": 1,
+      "audit": 7,
+      "cloud": 45,
+      "crypto-policies": 14,
+      "dbus-1": 2,
+      "default": 2,
+      "dracut.conf.d": 3,
+      "gcrypt": 2,
+      "grub.d": 13,
+      "libnl": 2,
+      "lvm": 10,
+      "pam.d": 18,
+      "products.d": 2,
+      "profile.d": 7,
+      "selinux": 1379,
+      "ssh": 9,
+      "ssl": 6,
+      "sysconfig": 11,
+      "systemd": 49,
+      "uefi": 2,
+      "zypp": 12
+     }
+    },
+    "recorded": 324,
+    "units_extract": {
+     "dirs": 123,
+     "files": 611,
+     "skipped": 0,
+     "symlinks": 653
+    }
+   },
+   "snapshot": "opensuse-tumbleweed-arm64-2026-12-26",
+   "source": "vm",
+   "started": "2026-12-26T03:24:21Z",
+   "subcommands": {
+    "depth2_candidates": 23,
+    "depth2_nodes_with_candidates": 3,
+    "depth2_tasks_pending": 0,
+    "empty_all_streams": 13,
+    "help_like_depth1": 717,
+    "help_like_depth2": 76,
+    "nodes_depth1": 245,
+    "nodes_depth1_with_any_help_like": 243,
+    "nodes_depth2": 23,
+    "nodes_depth2_with_any_help_like": 23,
+    "probes_depth1": 980,
+    "probes_depth2": 92,
+    "programs_probed": 35,
+    "records": 1072,
+    "timeouts": 4,
+    "truncated": 0
+   },
+   "system": {
+    "areas": {
+     "devices": {
+      "bytes": 113474,
+      "entries": 8,
+      "files": 8
+     },
+     "etc-extra": {
+      "bytes": 54268209,
+      "entries": 4,
+      "files": 1474
+     },
+     "kernel": {
+      "bytes": 431120,
+      "entries": 12,
+      "files": 12
+     },
+     "logging": {
+      "bytes": 17794,
+      "entries": 7,
+      "files": 7
+     },
+     "network": {
+      "bytes": 3448,
+      "entries": 12,
+      "files": 12
+     },
+     "packages": {
+      "bytes": 1050179,
+      "entries": 15,
+      "files": 26
+     },
+     "pam": {
+      "bytes": 8598,
+      "entries": 9,
+      "files": 9
+     },
+     "state": {
+      "bytes": 161468,
+      "entries": 19,
+      "files": 19
+     },
+     "time": {
+      "bytes": 1298,
+      "entries": 10,
+      "files": 10
+     }
+    },
+    "cmdline": "BOOT_IMAGE=/boot/Image-7.3.10-1-default root=UUID=c9d192fa-0f3d-475e-7f85-2888ad38991b rw quiet systemd.show_status=1 console=ttyAMA0,115200 console=tty0 security=selinux selinux=1 ",
+    "etc_extra_entries": "1959",
+    "init": "systemd",
+    "kernel": "7.3.10-1-default",
+    "locale": "LANG=en_US.UTF-8",
+    "locales_available": "4",
+    "modprobe_files": "114",
+    "modules_loaded": "68",
+    "net_interfaces": "3",
+    "pam_modules": "53",
+    "pam_profiles": "18",
+    "sys_class_count": "54",
+    "sysctl_keys": "1097",
+    "systemd_state": "running",
+    "timezone": "/usr/share/zoneinfo/Europe/Stockholm",
+    "udev_rule_files": "179"
+   },
+   "vm": "codex-opensuse-tumbleweed"
+  },
   "ubuntu-26.04": {
    "capture_date": "2026-12-26",
    "curated_bytes": 852928695,
@@ -760,5 +955,5 @@
  },
  "protocol": "32",
  "round": "2-R52",
- "updated_at": "2026-12-26T03:10:58Z"
+ "updated_at": "2026-12-26T03:30:36Z"
 }

@@ -98,6 +98,56 @@ dpkg)
   fi
   ;;
 rpm)
+  if command -v zypper >/dev/null 2>&1; then
+    # ---- openSUSE Tumbleweed (zypper; pin owner is rpm: rpm package DB, zypper installer).
+    # The image ships the vendor drop-in /usr/etc/zypp/zypp.conf.d/50-excludedocs.conf
+    # (rpm.install.excludedocs = yes): the as-shipped image has 0 man files.  Override it in
+    # /etc/zypp/zypp.conf.d/99-docs.conf (later file wins; harvest/prep-opensuse.sh), refresh,
+    # install the doc + frame packages, then force-reinstall (-f) every installed package that
+    # owns documentation paths so its own docs land.
+    rpm -qa --qf '%{NAME}\t%{VERSION}-%{RELEASE}\t%{ARCH}\t%{VENDOR}\n' 2>/dev/null | LC_ALL=C sort >"$OUT/meta/packages_before.tsv"
+    awk -F"$TAB" '$1!="gpg-pubkey" && $1 !~ /^gpg-pubkey-/{print $1}' "$OUT/meta/packages_before.tsv" | LC_ALL=C sort -u >"$OUT/meta/base_packages.txt"
+    echo "base packages: $(grep -c '' "$OUT/meta/base_packages.txt")"
+    [ -n "${DOCS_EXCLUDE:-}" ] && [ -f "$DOCS_EXCLUDE" ] && cp "$DOCS_EXCLUDE" "$OUT/meta/zypp-excludedocs.vendor.conf" 2>/dev/null
+    mkdir -p /etc/zypp/zypp.conf.d
+    printf '[main]\nrpm.install.excludedocs = no\n' >/etc/zypp/zypp.conf.d/99-docs.conf
+    echo "docs override: /etc/zypp/zypp.conf.d/99-docs.conf (rpm.install.excludedocs = no)"
+    apt_step show zypper -n --gpg-auto-import-keys refresh
+    # patterns-base-* carry their members as Recommends: install WITHOUT --no-recommends
+    apt_step quiet zypper -n install -y $(cat "$HARVEST_DIR/frame_packages.txt") $(cat "$HARVEST_DIR/doc_packages.txt")
+    # packages that own documentation paths (the doc files were excluded at image build time):
+    # reinstall them with -f.  Kernel packages are skipped: their post-install scripts rebuild the
+    # initramfs and a reinstall can leave the VM unbootable (2-R53 fedora-45).
+    : >"$OUT/meta/doc_owning_packages.txt"
+    for p in $(cat "$OUT/meta/base_packages.txt"); do
+      case "$p" in kernel-*) continue ;; esac
+      if rpm -ql "$p" 2>/dev/null | grep -qE '^/usr/share/(man|doc|info|licenses|help)/'; then
+        echo "$p" >>"$OUT/meta/doc_owning_packages.txt"
+      fi
+    done
+    echo "doc-owning base packages: $(grep -c '' "$OUT/meta/doc_owning_packages.txt")"
+    if [ -s "$OUT/meta/doc_owning_packages.txt" ]; then
+      apt_step quiet zypper -n install -y -f --no-recommends $(cat "$OUT/meta/doc_owning_packages.txt")
+    fi
+    rpm -qa --qf '%{NAME}\t%{VERSION}-%{RELEASE}\t%{ARCH}\t%{VENDOR}\n' 2>/dev/null | LC_ALL=C sort >"$OUT/meta/packages.tsv"
+    rpm -qa --qf '%{NAME}\t%{SUMMARY}\n' 2>/dev/null | LC_ALL=C sort >"$OUT/meta/descriptions.tsv"
+    rpm -qa --qf '%{NAME}\t%{LICENSE}\n' 2>/dev/null | LC_ALL=C sort >"$OUT/meta/licenses.tsv"
+    { rpm --version | head -1; zypper --version; } >"$OUT/meta/pkgmgr" 2>&1 || true
+    : >"$OUT/meta/versions.tsv"
+    for p in $(cat "$HARVEST_DIR/frame_packages.txt") $(cat "$HARVEST_DIR/doc_packages.txt"); do
+      v=$(rpm -q --qf '%{VERSION}-%{RELEASE}' "$p" 2>/dev/null)
+      printf '%s\t%s\n' "$p" "${v:-absent}" >>"$OUT/meta/versions.tsv"
+    done
+    # available package names from the configured repositories (`zypper packages`: S|Repo|Name|Ver|Arch)
+    zypper --no-refresh -n packages 2>/dev/null \
+      | awk -F'|' 'NF>=5 && $3 !~ /^ *Name *$/ && $1 !~ /^-/ {gsub(/^ +| +$/,"",$3); print $3}' \
+      | LC_ALL=C sort -u >"$OUT/meta/repo_pkgnames.txt"
+    wc -l <"$OUT/meta/repo_pkgnames.txt" | tr -d ' ' >"$OUT/meta/apt_pkgnames_count.txt"
+    cp "$OUT/meta/repo_pkgnames.txt" "$OUT/meta/apt_pkgnames.txt" 2>/dev/null || true
+    if command -v mandb >/dev/null 2>&1; then
+      apt_step quiet mandb --quiet
+    fi
+  else
   # Fedora/RHEL: /etc/dnf/dnf.conf sets tsflags=nodocs in the container image (and may in the
   # cloud image) — clear it, install the doc packages + frame group, then reinstall the
   # as-shipped package set so its own documentation lands (mirrors harvest/prep-fedora.sh).
@@ -155,6 +205,7 @@ rpm)
   cp "$OUT/meta/repo_pkgnames.txt" "$OUT/meta/apt_pkgnames.txt" 2>/dev/null || true
   if command -v mandb >/dev/null 2>&1; then
     apt_step quiet mandb --quiet
+  fi
   fi
   ;;
 pacman)

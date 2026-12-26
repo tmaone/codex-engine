@@ -1,0 +1,2 @@
+/boot/efi: 498.7 MiB (522960896 bytes) trimmed on /dev/vda1
+/: 27.5 GiB (29526831104 bytes) trimmed on /dev/vda2

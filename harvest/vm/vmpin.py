@@ -137,8 +137,19 @@ FAMILIES = {
     "opensuse-tumbleweed": {
         "distro": "opensuse", "version": "rolling", "owner": "rpm",
         "template": "experimental/opensuse-tumbleweed.yaml", "expected_version_id": None,
-        "container_snapshot": "opensuse-tumbleweed-arm64-2026-12-23", "frame_packages": [],
-        "doc_packages": ["man-pages", "man-pages-posix", "man-db"],
+        "container_snapshot": "opensuse-tumbleweed-arm64-2026-12-23",
+        # container frame (harvest/prep-opensuse.sh): gawk + man man-pages bash-completion info
+        # + the base/enhanced_base patterns (zypper -t pattern base enhanced_base)
+        "frame_packages": ["man", "man-pages", "info", "bash-completion", "gawk",
+                           "patterns-base-base", "patterns-base-enhanced_base"],
+        # man-pages-posix 2017a is the 2-R45 fetch (man0p/man1p/man3p): installed natively here
+        "doc_packages": ["man-pages-posix"],
+        "doc_package_versions_expected": {"man": "2.13.3", "man-pages": "6.20",
+                                          "man-pages-posix": "2017a", "bash-completion": "2.19.0",
+                                          "info": "7.3"},
+        # the Tumbleweed image ships /usr/etc/zypp/zypp.conf.d/50-excludedocs.conf
+        # (rpm.install.excludedocs = yes) — docs are stripped unless overridden
+        "docs_suppression_file": "/usr/etc/zypp/zypp.conf.d/50-excludedocs.conf",
     },
     "gentoo": {
         "distro": "gentoo", "version": "rolling", "owner": "emerge",
@@ -387,6 +398,9 @@ def cmd_pin(family, update=False, no_download=False):
             "codename": cfg.get("codename"), "arch": ARCH, "owner": cfg.get("owner"),
             "template": tname, "template_abs": tpath, "resolved_by": how,
             "image_url": url, "image_file": fname, "sha256": calc,
+            # the URL the template named (download.opensuse.org redirects to a rotating mirror;
+            # the sha256 is the pin, the mirror only the fetch path)
+            "template_url": im["location"],
             "size_bytes": os.path.getsize(local), "release": release, "release_date": release_date,
             "pinned_at": now()[:10], "expected_version_id": cfg.get("expected_version_id"),
             "container_snapshot": cfg.get("container_snapshot"),

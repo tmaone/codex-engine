@@ -1,0 +1,16 @@
+{
+ "at": "2026-12-26T03:31:20Z",
+ "boot_entry": "grub2 menu on the ESP (/boot/efi/EFI/BOOT/grub.cfg -> /boot/grub2/grub.cfg); /boot/Image -> Image-7.3.10-1-default",
+ "boot_image_sha256": "2a7ec3298fb37774d16fb4303024db1d40f83685ab0c8dba0f63af54d3afeae1",
+ "cmdline": "BOOT_IMAGE=/boot/Image-7.3.10-1-default root=UUID=c9d192fa-0f3d-475e-7f85-2888ad38991b rw quiet systemd.show_status=1 console=ttyAMA0,115200 console=tty0 security=selinux selinux=1",
+ "failed_units": 0,
+ "family": "opensuse-tumbleweed",
+ "init": "systemd",
+ "kernel": "7.3.10-1-default",
+ "running_services": 16,
+ "systemctl_is_system_running": "running",
+ "units_total": 347,
+ "units_loaded": 134,
+ "vm": "codex-opensuse-tumbleweed",
+ "what": "re-check after a clean stop+start of the VM following the capture: the program sweep runs with /boot masked by a tmpfs in a private mount namespace (harvest/vm/in_vm_maskboot.sh); the VM boots back to running with 0 failed units (the transient failed run-media-system-*.mount units + sshd.service seen right after the sweep are gone after the reboot). Post-provision reboot check also recorded state=running"
+}

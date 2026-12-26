@@ -200,6 +200,28 @@
     "reason": "package version skew: man5/lesskey.5.gz ships in the container image's less 710-2.fc45; the VM's pinned cloud image has less 704-4.fc45 which has lesskey.1 only (not in the VM man tar); recovered by a later pin/upgrade of the image"
    }
   ],
+  "opensuse-tumbleweed": [
+   {
+    "kind": "program",
+    "name": "libglib-2.0.so.0.9000.2",
+    "reason": "versioned shared-library filename (not a program): the container image (opensuse-tumbleweed-arm64-2026-12-23, VERSION_ID 20261221) ships libglib-2_0-0 2.90.2-2.1; the native VM (Tumbleweed snapshot 20261223, the pinned openSUSE-Tumbleweed-Minimal-VM aarch64 cloud image + zypper refresh) ships libglib-2_0-0 2.90.3-1.1 with libglib-2.0.so.0.9000.3; the libglib-2.0.so.0 soname link and the rpm owner DB are present in the VM"
+   },
+   {
+    "kind": "program",
+    "name": "libnghttp3.so.9.9.1",
+    "reason": "versioned shared-library filename (not a program): the container image ships libnghttp3-9 1.19.0-1.1; the VM ships libnghttp3-9 1.20.0-1.1 with libnghttp3.so.9.10.0; the libnghttp3.so.9 soname link and the rpm owner DB are present in the VM"
+   },
+   {
+    "kind": "program",
+    "name": "libngtcp2.so.16.12.0",
+    "reason": "versioned shared-library filename (not a program): the container image ships libngtcp2-16 1.26.0-1.1; the VM ships libngtcp2-16 1.27.0-1.1 with libngtcp2.so.16.13.0; the libngtcp2.so.16 soname link and the rpm owner DB are present in the VM"
+   },
+   {
+    "kind": "program",
+    "name": "libngtcp2_crypto_ossl.so.0.3.2",
+    "reason": "versioned shared-library filename (not a program): the container image ships libngtcp2_crypto_ossl0 1.26.0-1.1; the VM ships 1.27.0-1.1 with libngtcp2_crypto_ossl.so.0.3.3; the libngtcp2_crypto_ossl.so.0 soname link and the rpm owner DB are present in the VM"
+   }
+  ],
   "ubuntu-26.04": [
    {
     "name": "initctl",

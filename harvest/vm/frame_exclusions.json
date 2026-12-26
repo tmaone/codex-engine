@@ -8,6 +8,10 @@
    "fedora-release-identity-container": "container-image identity marker; conflicts with fedora-release-identity-cloud",
    "systemd-standalone-sysusers": "container split of systemd-sysusers; conflicts with the VM's systemd-sysusers",
    "icu-tzdata": "container-only ICU timezone split; the cloud image ships icu + tzdata (no icu-tzdata subpackage installed)"
+  },
+  "opensuse-tumbleweed": {
+   "openSUSE-release-appliance-docker": "container-image release identity (openSUSE-release-appliance-docker marks a Docker appliance); the native VM carries the cloud image's own identity package openSUSE-release-appliance-openstack",
+   "libcurl-mini4": "container-only minimal curl build: the VM's full libcurl4 (8.23.0-3.1) obsoletes libcurl-mini4 <= 8.23.0, so zypper refuses to install both (it would deinstall libcurl4)"
   }
  }
 }

@@ -174,15 +174,44 @@ case "${OWNER:-}" in
     ;;
   rpm)
     rpm -qa --qf '%{NAME}\t%{VERSION}-%{RELEASE}\t%{ARCH}\t%{VENDOR}\n' 2>/dev/null | LC_ALL=C sort >"$S/packages/rpm-packages.tsv"
-    cap 512 "$S/packages/dnf-repolist.txt" dnf repolist
-    cap 512 "$S/packages/dnf-group-list-installed.txt" dnf group list --installed
-    cap 512 "$S/packages/dnf-history.txt" dnf history list
-    ( cat /etc/dnf/dnf.conf 2>/dev/null; echo "## /etc/yum.repos.d"; ls -A /etc/yum.repos.d 2>/dev/null;
-      for f in /etc/yum.repos.d/*.repo; do [ -f "$f" ] && { echo "### $f"; cat "$f"; }; done ) >"$S/packages/dnf-config.txt" 2>&1
+    if command -v zypper >/dev/null 2>&1; then
+      # openSUSE Tumbleweed (zypper): repos, patterns, installed/available package lists, config
+      cap 512 "$S/packages/zypper-repos.txt" zypper -n lr -d
+      cap 512 "$S/packages/zypper-repos-list.txt" zypper --no-refresh -n lr
+      cap 512 "$S/packages/zypper-patterns-installed.txt" zypper --no-refresh -n patterns -i
+      cap 512 "$S/packages/zypper-patterns-available.txt" zypper --no-refresh -n patterns -a
+      cap 1024 "$S/packages/zypper-packages-installed.txt" zypper --no-refresh -n packages -i
+      cap 512 "$S/packages/zypper-products.txt" zypper --no-refresh -n products -i
+      cap 512 "$S/packages/zypper-vendors.txt" zypper --no-refresh -n vendors
+      cap 512 "$S/packages/zypper-services.txt" zypper --no-refresh -n services -d
+      cap 512 "$S/packages/zypper-repos-priorities.txt" zypper --no-refresh -n repos
+      ( cat /usr/etc/zypp/zypp.conf 2>/dev/null; echo "## /usr/etc/zypp/zypp.conf.d";
+        ls -A /usr/etc/zypp/zypp.conf.d 2>/dev/null;
+        for f in /usr/etc/zypp/zypp.conf.d/*; do [ -f "$f" ] && { echo "### $f"; cat "$f"; }; done;
+        echo "## /etc/zypp/zypp.conf"; cat /etc/zypp/zypp.conf 2>/dev/null;
+        echo "## /etc/zypp/zypp.conf.d"; ls -A /etc/zypp/zypp.conf.d 2>/dev/null;
+        for f in /etc/zypp/zypp.conf.d/*; do [ -f "$f" ] && { echo "### $f"; cat "$f"; }; done;
+        echo "## /etc/zypp/zypper.conf"; cat /etc/zypp/zypper.conf 2>/dev/null;
+        echo "## /etc/zypp/repos.d"; ls -A /etc/zypp/repos.d 2>/dev/null;
+        for f in /etc/zypp/repos.d/*.repo; do [ -f "$f" ] && { echo "### $f"; cat "$f"; }; done ) >"$S/packages/zypper-config.txt" 2>&1
+      cp -R /etc/zypp "$S/packages/zypp" 2>/dev/null || true
+      ls -la /var/lib/zypp /var/cache/zypp /var/cache/zypp/raw /var/cache/zypp/solv >"$S/packages/zypp-db-listing.txt" 2>&1
+      cp /usr/etc/zypp/zypp.conf "$S/packages/zypp.conf.vendor.txt" 2>/dev/null || true
+      zypper --no-refresh -n packages 2>/dev/null \
+        | awk -F'|' 'NF>=5 && $3 !~ /^ *Name *$/ && $1 !~ /^-/ {gsub(/^ +| +$/,"",$3); print $3}' \
+        | LC_ALL=C sort -u >"$S/packages/repo-pkgnames.txt" || true
+      fact zypper_version "$(zypper --version 2>/dev/null | tail -1)"
+    else
+      cap 512 "$S/packages/dnf-repolist.txt" dnf repolist
+      cap 512 "$S/packages/dnf-group-list-installed.txt" dnf group list --installed
+      cap 512 "$S/packages/dnf-history.txt" dnf history list
+      ( cat /etc/dnf/dnf.conf 2>/dev/null; echo "## /etc/yum.repos.d"; ls -A /etc/yum.repos.d 2>/dev/null;
+        for f in /etc/yum.repos.d/*.repo; do [ -f "$f" ] && { echo "### $f"; cat "$f"; }; done ) >"$S/packages/dnf-config.txt" 2>&1
+      ( dnf -q repoquery --available --qf '%{name}\n' 2>/dev/null | LC_ALL=C sort -u || true ) >"$S/packages/repo-pkgnames.txt"
+    fi
     r=$(rpm -qa --qf '%{NAME}\n' 2>/dev/null | grep -vc '^gpg-pubkey')
     fact installed_packages "$r"
     fact installed_packages_rpm "$(grep -vc '^gpg-pubkey' "$S/packages/rpm-packages.tsv" 2>/dev/null)"
-    ( dnf -q repoquery --available --qf '%{name}\n' 2>/dev/null | LC_ALL=C sort -u || true ) >"$S/packages/repo-pkgnames.txt"
     fact repo_pkg_names "$(grep -c '' "$S/packages/repo-pkgnames.txt" 2>/dev/null)"
     if [ -f /var/tmp/codex-out.prov/meta/repo_pkgnames.txt ]; then
       fact repo_pkg_names_provision "$(grep -c '' /var/tmp/codex-out.prov/meta/repo_pkgnames.txt)"
@@ -221,6 +250,7 @@ esac
     etc/dnf etc/yum.repos.d etc/selinux etc/cloud etc/firewalld etc/NetworkManager etc/sysconfig \
     etc/locale.conf etc/vconsole.conf etc/kdump etc/chrony.conf etc/chrony.keys etc/ssh/sshd_config \
     etc/pacman.conf etc/pacman.d etc/systemd/boot etc/mkinitcpio.conf etc/mkinitcpio.conf.d etc/makepkg.conf \
+    etc/zypp \
     2>"$S/etc-extra/tar.err" ) || true
 ( cd / && tar -tf "$S/etc-extra/etc-extra.tar" 2>/dev/null | wc -l | tr -d ' ' >"$S/etc-extra/etc-extra-entries.txt" )
 fact etc_extra_entries "$(cat "$S/etc-extra/etc-extra-entries.txt" 2>/dev/null)"
