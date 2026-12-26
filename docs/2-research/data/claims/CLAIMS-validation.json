@@ -1,0 +1,50 @@
+{
+ "claims_validated": 1712441,
+ "files": 8,
+ "schema_errors": 0,
+ "errors": [],
+ "claim_id_recomputed_ok": 1712441,
+ "anchors": {
+  "unique_files": 201464,
+  "missing": 0,
+  "sha_checked": 201464,
+  "sha_ok": 201464,
+  "sha_bad": 0,
+  "line_checked": 27,
+  "line_bad": 0,
+  "missing_files": [],
+  "sha_bad_files": []
+ },
+ "orphans": {
+  "option_claims": 6195,
+  "option_orphans": 0,
+  "samples": []
+ },
+ "bad_subject_classes": [],
+ "subjects": 135655,
+ "by_tier": {
+  "T5": 8071,
+  "T1": 1674504,
+  "T4": 10992,
+  "T3": 15664,
+  "T2": 3210
+ },
+ "by_subject_class": {
+  "capability": 1233,
+  "program": 831835,
+  "doc": 827612,
+  "option": 6195,
+  "package": 10992,
+  "service": 18972,
+  "config": 15602
+ },
+ "licence": {
+  "MIT OR Apache-2.0 (project-curated T5, codex-engine repository)": 8071,
+  "corpus:per-page (T1 man/help/completions; licence of the shipped page, audit 2-R14)": 831130,
+  "corpus:per-page (T1 documentation page; licence of the shipped page, audit 2-R14)": 827612,
+  "package-manifest (T4 vendor package DB; per-package licence in the record's `license`)": 10992,
+  "host-observation (T3 /etc tree; factual state, NOASSERTION)": 18874,
+  "unit-file (T1 systemd/launchd unit shipped by the distribution; licence per package)": 15762
+ },
+ "licence_missing": 0
+}

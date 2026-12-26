@@ -1,0 +1,83 @@
+# `claims/` — the claim ledger (protocol 28, 2-R63)
+
+The ledger is the canonical record of what the system knows: one **subject** (protocol 28 §8),
+one **predicate** (ontology §4.1 + protocol 31 §2 + the 2-R63 extensions registered in
+`claimlib.PREDICATES`), one typed **value**, one **source** (tier T1–T9 + a resolvable anchor).
+Cards, doc records, graph edges, state observations and lingual assets are views over it.
+
+## Store (git-ignored, under `data/claims/`)
+
+```
+data/claims/<source_id>/<release>.jsonl    append-only ledger, one claim per line
+data/claims/claims.db                      SQLite index (metadata + (file, offset, length) into the JSONL)
+data/claims/_aux/                          migration side files (option index for labels, parity scratch)
+data/claims/_aux/cards-options-*.jsonl     (family, program, label, forms) written by migrate_cards
+```
+
+Sources migrated in 2-R63: `cards`, `cards-development`, `docs`, `docs-development`, `system`,
+`packages`, `capabilities`, `labels` (release `2026-12-26`).  A source is re-ingested by release
+and is **idempotent on `claim_id`**: re-running `run_all.py` adds 0 claims.
+
+## Claim record (§4)
+
+```json
+{"claim_version":"claim-v1","claim_id":"sha256:…","subject":"program:macos:ls","predicate":"has_option",
+ "value":{…},"vtype":"record","qualifiers":{"family":"macos","snapshot":"…","frame":"baseline","index":3},
+ "source":{"tier":"T1","source_id":"cards","release":"2026-12-26",
+           "record":{"kind":"store-record","file":"data/cards/…/card.json","sha256":"…","pointer":"options[3]"}},
+ "licence":"corpus:per-page (…)", "method":"extracted","confidence":0.4256,"status":"active",
+ "retrieved_at":"2026-12-26"}
+```
+
+* `claim_id = sha256(canon([subject, predicate, value_hash, source_hash]))`, `value_hash =
+  sha256(canon(value))`, `source_hash = sha256(canon({tier, record}))` — the anchor (file+pointer/
+  line+sha) is part of the identity, so the same content at two places in a record stays two claims.
+* `record` is always a local pointer: `file` (repo-relative) + `sha256` + optional `line`, `end_line`,
+  `pointer` (JSON pointer-ish path inside the file).  Validation resolves every anchor.
+* `method`: verbatim | extracted | summarised | generated | observed | mapped | inferred.
+  `status`: active | superseded_by | conflict | proposed (placeholder records and unmatched label
+  candidates are `proposed`).
+
+## Predicates
+
+Core ontology of protocol 28 §4.1 plus:
+
+| extension | basis | used for |
+|---|---|---|
+| `has_field` | 2-R63 | a named field record with no dedicated predicate (`description_synth`, `inputs`, `outputs`, `coverage`, `disagreements`, `cross_links`, `service_record`, `etc_entry`, `package_record`, `manager_tool`, `capability_class`, `cap_summary`) |
+| `card_meta` | 2-R63 | card envelope: `schema_version`, `card_id`, `gates`, `build_stats`, `record_ids`, the provenance envelope of every card field, unknown top-level keys |
+| `see_also` | protocol 27/24 spelling | card references / doc SEE ALSO |
+| `has_exec` | 2-R63 | service argv (ExecStart / ProgramArguments) |
+| `has_enablement` | 2-R63 | service enumerator state (enablement, enabled_by, masked, disabled) |
+| `installed` | 2-R63 | package installed state on a family |
+| `satisfies`, `gap`, `fills_gap`, `no_equivalent` | protocol 31 §2 | capability satisfaction per family |
+
+## Files
+
+| File | Role |
+|---|---|
+| `claimlib.py` | ontology, subject-id grammar, `claim_id`, `Writer` (append + index), `Ledger` (query/stats) |
+| `cli.py` | `add` (append claims from JSONL, idempotent), `query` (subject/predicate/tier/source/status/vtype), `stats`, `validate` |
+| `migrate_cards.py` | cards + cards-development → program claims (also writes the option index for labels) |
+| `migrate_docs.py` | docs + docs-development → doc claims |
+| `migrate_system.py` | services.jsonl + etc-tree.tsv → service / config claims |
+| `migrate_packages.py` | packages.jsonl + managers.json → package claims / manager-tool claims |
+| `migrate_capabilities.py` | CAP-gaps / CAP-classes / curated_bridges (+ matrix presence) → capability claims |
+| `migrate_labels.py` | `labels/short-label-map.json` → T5 `has_label` claims on option subjects |
+| `parity.py` | loss parity: reconstruct every record from its claims; counts vs stores |
+| `validate.py` | schema, claim_id recomputation, anchor resolution (existence + sha256 + line), orphans, licence |
+| `run_all.py` | migrate → re-ingest (idempotence) → parity → validate → `docs/2-research/data/claims/CLAIMS-*.json` |
+
+## Usage
+
+```bash
+python3 claims/cli.py stats
+python3 claims/cli.py query --subject program:macos:ls --predicate has_option --limit 5
+python3 claims/cli.py query --predicate satisfies --source capabilities --limit 10
+python3 claims/cli.py query --subject 'doc:ubuntu:5:*' --regex --predicate belongs_to_level
+python3 claims/cli.py validate
+python3 claims/run_all.py            # full pipeline (≈11 min), rewrites the three CLAIMS-*.json
+```
+
+`python3 claims/cli.py add --source <id> --release <rel> --tier T5 file.jsonl` appends external
+claims (protocol 28 §7 ingestion contract: adapter → mapper → validator → ledger).

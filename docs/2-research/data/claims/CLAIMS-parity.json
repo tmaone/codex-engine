@@ -1,0 +1,328 @@
+{
+ "cards": {
+  "source": "cards",
+  "cards": 12877,
+  "claims": 369151,
+  "reconstructed_ok": 12877,
+  "mismatch": 0,
+  "mismatch_samples": [],
+  "field_claims": {
+   "card_meta": 12877,
+   "is_a": 12877,
+   "has_summary": 12877,
+   "has_description": 12877,
+   "has_usage": 12877,
+   "has_outcome": 12877,
+   "has_field": 51508,
+   "owned_by_package": 11522,
+   "installed_at": 27755,
+   "has_option": 152036,
+   "see_also": 35609,
+   "has_operand": 5088,
+   "has_env": 5121,
+   "has_config": 3250
+  },
+  "errors": [],
+  "store_options": 152036,
+  "store_positionals": 5088,
+  "store_env": 5121,
+  "store_config": 3250,
+  "store_references": 35609,
+  "store_subcommands": 0,
+  "store_cards_have_fields": {
+   "schema_version": 12877,
+   "card_id": 12877,
+   "program": 12877,
+   "synopsis": 12877,
+   "description": 12877,
+   "description_synth": 12877,
+   "usage": 12877,
+   "inputs": 12877,
+   "outputs": 12877,
+   "options": 12877,
+   "positionals": 12877,
+   "outcome": 12877,
+   "references": 12877,
+   "coverage": 12877,
+   "config_files": 12877,
+   "env_vars": 12877,
+   "disagreements": 12877,
+   "gates": 12877,
+   "build_stats": 12877,
+   "record_ids": 12877,
+   "undocumented_candidates": 289
+  },
+  "counts": {
+   "cards": {
+    "store": 12877,
+    "card_meta_claims": 12877
+   },
+   "options": {
+    "store": 152036,
+    "has_option_claims": 152036
+   },
+   "positionals": {
+    "store": 5088,
+    "has_operand_claims": 5088
+   },
+   "env_vars": {
+    "store": 5121,
+    "has_env_claims": 5121
+   },
+   "config_files": {
+    "store": 3250,
+    "has_config_claims": 3250
+   },
+   "references": {
+    "store": 35609,
+    "see_also_claims": 35609
+   },
+   "subcommands": {
+    "store": 0,
+    "has_subcommand_claims": 0
+   }
+  },
+  "counts_ok": true
+ },
+ "cards-development": {
+  "source": "cards-development",
+  "cards": 13586,
+  "claims": 461979,
+  "reconstructed_ok": 13586,
+  "mismatch": 0,
+  "mismatch_samples": [],
+  "field_claims": {
+   "card_meta": 13586,
+   "is_a": 13586,
+   "has_summary": 13586,
+   "has_description": 13586,
+   "has_usage": 13586,
+   "has_outcome": 13586,
+   "has_field": 54344,
+   "owned_by_package": 12187,
+   "installed_at": 30402,
+   "has_option": 236497,
+   "has_operand": 5085,
+   "see_also": 34090,
+   "has_env": 5165,
+   "has_config": 2693
+  },
+  "errors": [],
+  "store_options": 236497,
+  "store_positionals": 5085,
+  "store_env": 5165,
+  "store_config": 2693,
+  "store_references": 34090,
+  "store_subcommands": 0,
+  "store_cards_have_fields": {
+   "schema_version": 13586,
+   "card_id": 13586,
+   "program": 13586,
+   "synopsis": 13586,
+   "description": 13586,
+   "description_synth": 13586,
+   "usage": 13586,
+   "inputs": 13586,
+   "outputs": 13586,
+   "options": 13586,
+   "positionals": 13586,
+   "outcome": 13586,
+   "references": 13586,
+   "coverage": 13586,
+   "config_files": 13586,
+   "env_vars": 13586,
+   "disagreements": 13586,
+   "gates": 13586,
+   "build_stats": 13586,
+   "record_ids": 13586,
+   "undocumented_candidates": 3
+  },
+  "counts": {
+   "cards": {
+    "store": 13586,
+    "card_meta_claims": 13586
+   },
+   "options": {
+    "store": 236497,
+    "has_option_claims": 236497
+   },
+   "positionals": {
+    "store": 5085,
+    "has_operand_claims": 5085
+   },
+   "env_vars": {
+    "store": 5165,
+    "has_env_claims": 5165
+   },
+   "config_files": {
+    "store": 2693,
+    "has_config_claims": 2693
+   },
+   "references": {
+    "store": 34090,
+    "see_also_claims": 34090
+   },
+   "subcommands": {
+    "store": 0,
+    "has_subcommand_claims": 0
+   }
+  },
+  "counts_ok": true
+ },
+ "docs": {
+  "source": "docs",
+  "records": 72739,
+  "claims": 348400,
+  "reconstructed_ok": 72739,
+  "mismatch": 0,
+  "mismatch_samples": [],
+  "predicates": {
+   "has_doc": 72739,
+   "has_summary": 72739,
+   "belongs_to_level": 72739,
+   "see_also": 47367,
+   "has_field": 72739,
+   "documents": 9441,
+   "describes_format": 574,
+   "describes_knob": 62
+  },
+  "counts_ok": true,
+  "manifest_records": 72742,
+  "manifest_vs_files": 3
+ },
+ "docs-development": {
+  "source": "docs-development",
+  "records": 102222,
+  "claims": 479212,
+  "reconstructed_ok": 102222,
+  "mismatch": 0,
+  "mismatch_samples": [],
+  "predicates": {
+   "has_doc": 102222,
+   "has_summary": 102222,
+   "belongs_to_level": 102222,
+   "has_field": 102222,
+   "see_also": 60576,
+   "documents": 9229,
+   "describes_format": 457,
+   "describes_knob": 62
+  },
+  "counts_ok": true,
+  "manifest_records": 102223,
+  "manifest_vs_files": 1
+ },
+ "system": {
+  "source": "system",
+  "services": 3210,
+  "etc": 7801,
+  "claims": 34574,
+  "services_ok": 3210,
+  "etc_ok": 7801,
+  "mismatch": 0,
+  "samples": [],
+  "predicates": {
+   "has_field": 11011,
+   "is_a": 11011,
+   "has_exec": 2163,
+   "requires": 1769,
+   "has_config": 3210,
+   "has_enablement": 3210,
+   "has_description": 2200
+  },
+  "units_with_text": 3177,
+  "units_without_capture": 33,
+  "duplicate_subjects": 15,
+  "duplicate_subject_samples": [
+   "service:debian:e2scrub_all",
+   "service:macos:com.apple.AssetCacheLocatorService",
+   "service:macos:com.apple.ContainerMigrationService",
+   "service:macos:com.apple.akd",
+   "service:macos:com.apple.cloudd",
+   "service:macos:com.apple.ctkd",
+   "service:macos:com.apple.dprivacyd",
+   "service:macos:com.apple.findmymacmessenger",
+   "service:macos:com.apple.iconservices.iconservicesagent",
+   "service:macos:com.apple.lsd"
+  ],
+  "store_services": 3210,
+  "store_etc": 7801,
+  "counts_ok": true
+ },
+ "packages": {
+  "source": "packages",
+  "packages": 3874,
+  "manager_tools": 62,
+  "claims": 11054,
+  "records_ok": 3874,
+  "tools_ok": 62,
+  "mismatch": 0,
+  "samples": [],
+  "predicates": {
+   "pkg_desc": 3244,
+   "has_field": 3936,
+   "installed": 3874
+  },
+  "installed_claims": 3874,
+  "duplicate_subjects": 414,
+  "store_packages": 3874,
+  "store_manager_tools": 62,
+  "counts_ok": true
+ },
+ "capabilities": {
+  "source": "capabilities",
+  "claims": 1457,
+  "capabilities": 89,
+  "bridges": 89,
+  "status_pairs": 712,
+  "status_pairs_ok": 712,
+  "provides_claims": 170,
+  "bridges_members": 170,
+  "fills_gap": 66,
+  "no_equivalent": 13,
+  "predicates": {
+   "has_label": 89,
+   "has_description": 5,
+   "has_field": 178,
+   "provides": 170,
+   "equivalent_to": 224,
+   "satisfies": 619,
+   "gap": 93,
+   "fills_gap": 66,
+   "no_equivalent": 13
+  },
+  "mismatch": 0,
+  "samples": [],
+  "collapsed_pairs": 0,
+  "store_capabilities": 89,
+  "counts_ok": true
+ },
+ "labels": {
+  "source": "labels",
+  "label_map_entries": 1359,
+  "claims": 6614,
+  "active_has_label": 6195,
+  "proposed_has_label": 419,
+  "proposed_by_confidence": {
+   "low": 415,
+   "medium": 4
+  },
+  "meta_counts": {
+   "programs": 112,
+   "program_letter_entries": 943,
+   "description_derived_entries": 415,
+   "global_entries": 1,
+   "conflicts_resolved": 27,
+   "letters": 56,
+   "collision_letters": 52,
+   "description_skipped": 143
+  },
+  "counts_ok": null,
+  "note": "each entry resolves to >=1 active claim per family where the option exists, else 1 proposed claim"
+ },
+ "summary": {
+  "stores": 6,
+  "sources": 8,
+  "all_counts_ok": true,
+  "mismatches": 0
+ }
+}

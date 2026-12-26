@@ -1,0 +1,830 @@
+{
+ "generated_at": "2026-12-26",
+ "claim_version": "claim-v1",
+ "claims": 1712441,
+ "subjects": 135655,
+ "by_source": {
+  "capabilities": {
+   "release": "2026-12-26",
+   "claims": 1457
+  },
+  "cards": {
+   "release": "2026-12-26",
+   "claims": 369151
+  },
+  "cards-development": {
+   "release": "2026-12-26",
+   "claims": 461979
+  },
+  "docs": {
+   "release": "2026-12-26",
+   "claims": 348400
+  },
+  "docs-development": {
+   "release": "2026-12-26",
+   "claims": 479212
+  },
+  "labels": {
+   "release": "2026-12-26",
+   "claims": 6614
+  },
+  "packages": {
+   "release": "2026-12-26",
+   "claims": 11054
+  },
+  "system": {
+   "release": "2026-12-26",
+   "claims": 34574
+  }
+ },
+ "by_tier": {
+  "T1": 1674504,
+  "T2": 3210,
+  "T3": 15664,
+  "T4": 10992,
+  "T5": 8071
+ },
+ "by_predicate_group": {
+  "declared": 862569,
+  "meta": 322401,
+  "text": 236795,
+  "relation": 197691,
+  "packaging": 85110,
+  "state": 7875
+ },
+ "by_predicate": {
+  "has_option": 388533,
+  "has_field": 295938,
+  "has_summary": 201424,
+  "see_also": 177642,
+  "belongs_to_level": 174961,
+  "has_doc": 174961,
+  "installed_at": 58157,
+  "is_a": 37474,
+  "has_description": 28668,
+  "card_meta": 26463,
+  "has_outcome": 26463,
+  "has_usage": 26463,
+  "owned_by_package": 23709,
+  "documents": 18670,
+  "has_env": 10286,
+  "has_operand": 10173,
+  "has_config": 9153,
+  "has_label": 6703,
+  "installed": 3874,
+  "pkg_desc": 3244,
+  "has_enablement": 3210,
+  "has_exec": 2163,
+  "requires": 1769,
+  "describes_format": 1031,
+  "satisfies": 619,
+  "equivalent_to": 224,
+  "provides": 170,
+  "describes_knob": 124,
+  "gap": 93,
+  "fills_gap": 66,
+  "no_equivalent": 13
+ },
+ "by_subject_class": {
+  "doc": 102222,
+  "program": 15161,
+  "option": 6161,
+  "config": 5375,
+  "package": 3452,
+  "service": 3195,
+  "capability": 89
+ },
+ "by_status": {
+  "active": 1681052,
+  "proposed": 31389
+ },
+ "by_vtype": {
+  "record": 1067460,
+  "enum": 182762,
+  "text": 180623,
+  "ref": 112302,
+  "list": 110106,
+  "path": 59188
+ },
+ "by_method": {
+  "extracted": 1256697,
+  "mapped": 287933,
+  "inferred": 138012,
+  "observed": 22748,
+  "verbatim": 7051
+ },
+ "by_licence": {
+  "corpus:per-page (T1 man/help/completions; licence of the shipped page, audit 2-R14)": 831130,
+  "corpus:per-page (T1 documentation page; licence of the shipped page, audit 2-R14)": 827612,
+  "host-observation (T3 /etc tree; factual state, NOASSERTION)": 18874,
+  "unit-file (T1 systemd/launchd unit shipped by the distribution; licence per package)": 15762,
+  "package-manifest (T4 vendor package DB; per-package licence in the record's `license`)": 10992,
+  "MIT OR Apache-2.0 (project-curated T5, codex-engine repository)": 8071
+ },
+ "releases": {
+  "capabilities/2026-12-26": {
+   "claims": 1457,
+   "bytes": 1479140,
+   "sha256": "33b718c670d57a31b00a8915da5654d6ae336d351739bb2658699973fe0c5f82",
+   "written_at": "2026-12-26 12:43:03",
+   "inputs": {
+    "capabilities": 89,
+    "capability_family_pairs": 712,
+    "claims_by_predicate": {
+     "cap_summary": 89,
+     "capability_class": 89,
+     "equivalent_to": 224,
+     "fills_gap": 66,
+     "gap": 93,
+     "has_description": 5,
+     "has_label": 89,
+     "no_equivalent": 13,
+     "provides": 170,
+     "satisfies": 619
+    },
+    "members": 170,
+    "protocol": "31 (v0.1)",
+    "stores": [
+     "probes/capabilities/curated_bridges.json",
+     "docs/2-research/data/program-surface/CAP-gaps.json",
+     "docs/2-research/data/program-surface/CAP-classes.json",
+     "docs/2-research/data/program-surface/CAP-matrix.json"
+    ]
+   }
+  },
+  "cards/2026-12-26": {
+   "claims": 369151,
+   "bytes": 1150267191,
+   "sha256": "a41b83fda0d244a51967963df960e130c26ede843ca8c2ff31148ac98159460b",
+   "written_at": "2026-12-26 12:41:37",
+   "inputs": {
+    "cards": 12877,
+    "claims_by_predicate": {
+     "card_meta": 12877,
+     "has_config": 3250,
+     "has_description": 12877,
+     "has_env": 5121,
+     "has_field": 51508,
+     "has_operand": 5088,
+     "has_option": 152036,
+     "has_outcome": 12877,
+     "has_summary": 12877,
+     "has_usage": 12877,
+     "installed_at": 27755,
+     "is_a": 12877,
+     "owned_by_package": 11522,
+     "see_also": 35609
+    },
+    "config_files": 3250,
+    "env_vars": 5121,
+    "options": 152036,
+    "positionals": 5088,
+    "protocol": "23 (ProgramCard v1.1)",
+    "references": 35609,
+    "snapshots": [
+     "alpine-3.24-arm64-2026-12-26",
+     "arch-arm64-2026-12-26",
+     "debian-13-arm64-2026-12-26",
+     "fedora-45-arm64-2026-12-26",
+     "gentoo-arm64-2026-12-26",
+     "macos-27.3-arm64-2026-12-23",
+     "nixos-26.11-arm64-2026-12-26",
+     "opensuse-tumbleweed-arm64-2026-12-26",
+     "ubuntu-26.04-arm64-2026-12-26"
+    ],
+    "stores": [
+     "data/cards"
+    ]
+   }
+  },
+  "cards-development/2026-12-26": {
+   "claims": 461979,
+   "bytes": 1487162934,
+   "sha256": "2ace693aea97689aa7f3755ea90eb1cc1428523ccb7bba1425e0b3b90a0e6ea2",
+   "written_at": "2026-12-26 12:42:12",
+   "inputs": {
+    "cards": 13586,
+    "claims_by_predicate": {
+     "card_meta": 13586,
+     "has_config": 2693,
+     "has_description": 13586,
+     "has_env": 5165,
+     "has_field": 54344,
+     "has_operand": 5085,
+     "has_option": 236497,
+     "has_outcome": 13586,
+     "has_summary": 13586,
+     "has_usage": 13586,
+     "installed_at": 30402,
+     "is_a": 13586,
+     "owned_by_package": 12187,
+     "see_also": 34090
+    },
+    "config_files": 2693,
+    "env_vars": 5165,
+    "options": 236497,
+    "positionals": 5085,
+    "protocol": "23 (ProgramCard v1.1)",
+    "references": 34090,
+    "snapshots": [
+     "alpine-3.24-arm64-2026-12-26",
+     "arch-arm64-2026-12-26",
+     "debian-13-arm64-2026-12-26",
+     "fedora-45-arm64-2026-12-26",
+     "gentoo-arm64-2026-12-26",
+     "macos-27.3-arm64-2026-12-25",
+     "nixos-26.11-arm64-2026-12-26",
+     "opensuse-tumbleweed-arm64-2026-12-26",
+     "ubuntu-26.04-arm64-2026-12-26"
+    ],
+    "stores": [
+     "data/cards-development"
+    ]
+   }
+  },
+  "docs/2026-12-26": {
+   "claims": 348400,
+   "bytes": 581975465,
+   "sha256": "95b2b8ab37cdc58b3915f1a321e6dcdfee5d779d155095720b43ab1a71b31b64",
+   "written_at": "2026-12-26 12:42:32",
+   "inputs": {
+    "claims_by_predicate": {
+     "belongs_to_level": 72739,
+     "describes_format": 574,
+     "describes_knob": 62,
+     "documents": 9441,
+     "has_doc": 72739,
+     "has_field": 72739,
+     "has_summary": 72739,
+     "see_also": 47367
+    },
+    "per_family": {
+     "alpine": 3086,
+     "arch": 19405,
+     "debian": 4709,
+     "fedora": 6023,
+     "gentoo": 14882,
+     "macos": 3012,
+     "nixos": 8157,
+     "opensuse": 6015,
+     "ubuntu": 7450
+    },
+    "protocol": "27 (doc record)",
+    "records": 72739,
+    "stores": [
+     "data/docs"
+    ]
+   }
+  },
+  "docs-development/2026-12-26": {
+   "claims": 479212,
+   "bytes": 848269693,
+   "sha256": "6c105c2741a9286a7b38fcd288ba5d5ef28d838f08f0ccd152f77cdab4ea58a5",
+   "written_at": "2026-12-26 12:43:01",
+   "inputs": {
+    "claims_by_predicate": {
+     "belongs_to_level": 102222,
+     "describes_format": 457,
+     "describes_knob": 62,
+     "documents": 9229,
+     "has_doc": 102222,
+     "has_field": 102222,
+     "has_summary": 102222,
+     "see_also": 60576
+    },
+    "per_family": {
+     "alpine": 4225,
+     "arch": 20676,
+     "debian": 5175,
+     "fedora": 17608,
+     "gentoo": 15132,
+     "macos": 15140,
+     "nixos": 9317,
+     "opensuse": 7222,
+     "ubuntu": 7727
+    },
+    "protocol": "27 (doc record)",
+    "records": 102222,
+    "stores": [
+     "data/docs-development"
+    ]
+   }
+  },
+  "labels/2026-12-26": {
+   "claims": 6614,
+   "bytes": 7644852,
+   "sha256": "056b7c35a400849a2cc03ec6efd5e58aeff6084a5363193687b1a38077c8c7cf",
+   "written_at": "2026-12-26 12:43:04",
+   "inputs": {
+    "counts": {
+     "entries_matched": 940,
+     "entries_unmatched": 419,
+     "has_label": 6195,
+     "has_label_proposed": 419
+    },
+    "entries": 1359,
+    "label_map": "labels/short-label-map.json",
+    "meta_counts": {
+     "collision_letters": 52,
+     "conflicts_resolved": 27,
+     "description_derived_entries": 415,
+     "description_skipped": 143,
+     "global_entries": 1,
+     "letters": 56,
+     "program_letter_entries": 943,
+     "programs": 112
+    },
+    "protocol": "28 §8 labels map",
+    "stores": [
+     "labels/short-label-map.json"
+    ],
+    "unmatched": [
+     {
+      "label": "exists-owned-effective",
+      "letter": "G",
+      "program": "["
+     },
+     {
+      "label": "exists-symbolic-link",
+      "letter": "L",
+      "program": "["
+     },
+     {
+      "label": "exists-has-been",
+      "letter": "N",
+      "program": "["
+     },
+     {
+      "label": "exists-owned-effective",
+      "letter": "O",
+      "program": "["
+     },
+     {
+      "label": "exists-socket",
+      "letter": "S",
+      "program": "["
+     },
+     {
+      "label": "exists-block-special",
+      "letter": "b",
+      "program": "["
+     },
+     {
+      "label": "exists-character-special",
+      "letter": "c",
+      "program": "["
+     },
+     {
+      "label": "exists-directory",
+      "letter": "d",
+      "program": "["
+     },
+     {
+      "label": "exists",
+      "letter": "e",
+      "program": "["
+     },
+     {
+      "label": "exists-regular",
+      "letter": "f",
+      "program": "["
+     },
+     {
+      "label": "exists-set-group",
+      "letter": "g",
+      "program": "["
+     },
+     {
+      "label": "exists-has-sticky",
+      "letter": "k",
+      "program": "["
+     },
+     {
+      "label": "length-string-nonzero",
+      "letter": "n",
+      "program": "["
+     },
+     {
+      "label": "exists-named-pipe",
+      "letter": "p",
+      "program": "["
+     },
+     {
+      "label": "exists-read-permission",
+      "letter": "r",
+      "program": "["
+     },
+     {
+      "label": "exists-has-size",
+      "letter": "s",
+      "program": "["
+     },
+     {
+      "label": "descriptor-fd-opened",
+      "letter": "t",
+      "program": "["
+     },
+     {
+      "label": "exists-set-id",
+      "letter": "u",
+      "program": "["
+     },
+     {
+      "label": "exists-write-permission",
+      "letter": "w",
+      "program": "["
+     },
+     {
+      "label": "exists-execute-permission",
+      "letter": "x",
+      "program": "["
+     },
+     {
+      "label": "length-string-zero",
+      "letter": "z",
+      "program": "["
+     },
+     {
+      "label": "clears-environment-passed",
+      "letter": "c",
+      "program": "arch"
+     },
+     {
+      "label": "deletes-named-environment",
+      "letter": "d",
+      "program": "arch"
+     },
+     {
+      "label": "assigns-named-environment",
+      "letter": "e",
+      "program": "arch"
+     },
+     {
+      "label": "field-separator-fs",
+      "letter": "F",
+      "program": "awk"
+     },
+     {
+      "label": "version-information-exit",
+      "letter": "W",
+      "program": "awk"
+     },
+     {
+      "label": "program-text-read",
+      "letter": "f",
+      "program": "awk"
+     },
+     {
+      "label": "assigns-program-variable",
+      "letter": "v",
+      "program": "awk"
+     },
+     {
+      "label": "non-printing-characters",
+      "letter": "e",
+      "program": "cat"
+     },
+     {
+      "label": "exclusive-advisory-lock",
+      "letter": "l",
+      "program": "cat"
+     },
+     {
+      "label": "non-printing-characters",
+      "letter": "t",
+      "program": "cat"
+     },
+     {
+      "label": "disable-output-buffering",
+      "letter": "u",
+      "program": "cat"
+     },
+     {
+      "label": "symbolic-links-line",
+      "letter": "H",
+      "program": "chgrp"
+     },
+     {
+      "label": "symbolic-links-followed",
+      "letter": "L",
+      "program": "chgrp"
+     },
+     {
+      "label": "no-symbolic-links-followed",
+      "letter": "P",
+      "program": "chgrp"
+     },
+     {
+      "label": "interpret-group-id",
+      "letter": "n",
+      "program": "chgrp"
+     },
+     {
+      "label": "system-mount-points",
+      "letter": "x",
+      "program": "chgrp"
+     },
+     {
+      "label": "returns-false-named",
+      "letter": "C",
+      "program": "chmod"
+     },
+     {
+      "label": "reads-acl-information",
+      "letter": "E",
+      "program": "chmod"
+     },
+     {
+      "label": "symbolic-links-line",
+      "letter": "H",
+      "program": "chmod"
+     },
+     {
+      "label": "removes-inherited-entries",
+      "letter": "I",
+      "program": "chmod"
+     },
+     {
+      "label": "symbolic-links-followed",
+      "letter": "L",
+      "program": "chmod"
+     },
+     {
+      "label": "removes-acl-named",
+      "letter": "N",
+      "program": "chmod"
+     },
+     {
+      "label": "no-symbolic-links-followed",
+      "letter": "P",
+      "program": "chmod"
+     },
+     {
+      "label": "mode-used-delete",
+      "letter": "a",
+      "program": "chmod"
+     },
+     {
+      "label": "removes-bit-entries",
+      "letter": "i",
+      "program": "chmod"
+     },
+     {
+      "label": "symbolic-links-line",
+      "letter": "H",
+      "program": "chown"
+     },
+     {
+      "label": "symbolic-links-followed",
+      "letter": "L",
+      "program": "chown"
+     },
+     {
+      "label": "no-symbolic-links-followed",
+      "letter": "P",
+      "program": "chown"
+     },
+     {
+      "label": "interpret-id-group",
+      "letter": "n",
+      "program": "chown"
+     }
+    ],
+    "unmatched_n": 419
+   }
+  },
+  "packages/2026-12-26": {
+   "claims": 11054,
+   "bytes": 11033597,
+   "sha256": "8b20d65cc740dec4780ee44c4021505ff9beb6b095d975256a881688b5a023c6",
+   "written_at": "2026-12-26 12:43:03",
+   "inputs": {
+    "claims_by_predicate": {
+     "installed": 3874,
+     "manager_tool": 62,
+     "package_record": 3874,
+     "pkg_desc": 3244
+    },
+    "manager_tools": 62,
+    "packages": 3874,
+    "protocol": "25/28 (package manifest T4)",
+    "snapshots": [
+     "alpine-3.24-arm64-2026-12-26",
+     "arch-arm64-2026-12-26",
+     "debian-13-arm64-2026-12-26",
+     "fedora-45-arm64-2026-12-26",
+     "gentoo-arm64-2026-12-26",
+     "macos-27.3-arm64-2026-12-25",
+     "nixos-26.11-arm64-2026-12-26",
+     "opensuse-tumbleweed-arm64-2026-12-26",
+     "ubuntu-26.04-arm64-2026-12-26"
+    ],
+    "stores": [
+     "data/packages"
+    ]
+   }
+  },
+  "system/2026-12-26": {
+   "claims": 34574,
+   "bytes": 38047812,
+   "sha256": "2423087c1f068ea80a2603ce31a3b515e2b1b05b8e39dfdd42cc7bef6af5f420",
+   "written_at": "2026-12-26 12:43:02",
+   "inputs": {
+    "claims_by_predicate": {
+     "etc_entry": 7801,
+     "has_config": 3210,
+     "has_description": 2200,
+     "has_enablement": 3210,
+     "has_exec": 2163,
+     "is_a": 3210,
+     "is_a_etc": 7801,
+     "requires": 1769,
+     "service_record": 3210
+    },
+    "etc_entries": 7801,
+    "per_snapshot": {
+     "alpine-3.24-arm64-2026-12-26": {
+      "etc": 352,
+      "services": 63
+     },
+     "arch-arm64-2026-12-26": {
+      "etc": 1002,
+      "services": 431
+     },
+     "debian-13-arm64-2026-12-26": {
+      "etc": 1142,
+      "services": 275
+     },
+     "fedora-45-arm64-2026-12-26": {
+      "etc": 1232,
+      "services": 460
+     },
+     "gentoo-arm64-2026-12-26": {
+      "etc": 582,
+      "services": 74
+     },
+     "macos-27.3-arm64-2026-12-25": {
+      "etc": 231,
+      "services": 923
+     },
+     "nixos-26.11-arm64-2026-12-26": {
+      "etc": 144,
+      "services": 227
+     },
+     "opensuse-tumbleweed-arm64-2026-12-26": {
+      "etc": 1661,
+      "services": 324
+     },
+     "ubuntu-26.04-arm64-2026-12-26": {
+      "etc": 1455,
+      "services": 433
+     }
+    },
+    "protocol": "25 (system store)",
+    "services": 3210,
+    "snapshots": [
+     "alpine-3.24-arm64-2026-12-26",
+     "arch-arm64-2026-12-26",
+     "debian-13-arm64-2026-12-26",
+     "fedora-45-arm64-2026-12-26",
+     "gentoo-arm64-2026-12-26",
+     "macos-27.3-arm64-2026-12-25",
+     "nixos-26.11-arm64-2026-12-26",
+     "opensuse-tumbleweed-arm64-2026-12-26",
+     "ubuntu-26.04-arm64-2026-12-26"
+    ],
+    "stores": [
+     "data/system"
+    ]
+   }
+  }
+ },
+ "ledger_bytes": 4125880684,
+ "db_bytes": 1169879040,
+ "migration": {
+  "cards": {
+   "claims": 369151,
+   "added": 0,
+   "duplicates": 369151,
+   "bytes": 1150267191,
+   "seconds": 25.7
+  },
+  "cards-development": {
+   "claims": 461979,
+   "added": 0,
+   "duplicates": 461979,
+   "bytes": 1487162934,
+   "seconds": 35.7
+  },
+  "docs": {
+   "claims": 348400,
+   "added": 0,
+   "duplicates": 348400,
+   "bytes": 581975465,
+   "seconds": 20.6
+  },
+  "docs-development": {
+   "claims": 479212,
+   "added": 0,
+   "duplicates": 479212,
+   "bytes": 848269693,
+   "seconds": 28.2
+  },
+  "system": {
+   "claims": 34574,
+   "added": 0,
+   "duplicates": 34574,
+   "bytes": 38047812,
+   "seconds": 1.3
+  },
+  "packages": {
+   "claims": 11054,
+   "added": 0,
+   "duplicates": 11054,
+   "bytes": 11033597,
+   "seconds": 0.4
+  },
+  "capabilities": {
+   "claims": 1457,
+   "added": 0,
+   "duplicates": 1457,
+   "bytes": 1479140,
+   "seconds": 0.3
+  },
+  "labels": {
+   "claims": 6614,
+   "added": 0,
+   "duplicates": 6614,
+   "bytes": 7644852,
+   "seconds": 1.2
+  }
+ },
+ "idempotence": {
+  "re_run_added": 0,
+  "re_run_duplicates": 1712441,
+  "by_source": {
+   "cards": {
+    "claims": 369151,
+    "added": 0,
+    "duplicates": 369151,
+    "bytes": 1150267191,
+    "seconds": 27.7
+   },
+   "cards-development": {
+    "claims": 461979,
+    "added": 0,
+    "duplicates": 461979,
+    "bytes": 1487162934,
+    "seconds": 35.0
+   },
+   "docs": {
+    "claims": 348400,
+    "added": 0,
+    "duplicates": 348400,
+    "bytes": 581975465,
+    "seconds": 19.7
+   },
+   "docs-development": {
+    "claims": 479212,
+    "added": 0,
+    "duplicates": 479212,
+    "bytes": 848269693,
+    "seconds": 28.3
+   },
+   "system": {
+    "claims": 34574,
+    "added": 0,
+    "duplicates": 34574,
+    "bytes": 38047812,
+    "seconds": 1.3
+   },
+   "packages": {
+    "claims": 11054,
+    "added": 0,
+    "duplicates": 11054,
+    "bytes": 11033597,
+    "seconds": 0.4
+   },
+   "capabilities": {
+    "claims": 1457,
+    "added": 0,
+    "duplicates": 1457,
+    "bytes": 1479140,
+    "seconds": 0.3
+   },
+   "labels": {
+    "claims": 6614,
+    "added": 0,
+    "duplicates": 6614,
+    "bytes": 7644852,
+    "seconds": 1.2
+   }
+  },
+  "ok": true
+ },
+ "storage": {
+  "ledger_bytes": 4125880684,
+  "db_bytes": 1169879040,
+  "total_bytes": 5295759724
+ }
+}
