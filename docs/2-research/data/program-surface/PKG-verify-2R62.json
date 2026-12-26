@@ -1,0 +1,950 @@
+{
+ "round": "2-R62",
+ "families": [
+  {
+   "family": "ubuntu",
+   "snapshot": "ubuntu-26.04-arm64-2026-12-26",
+   "round": "2-R62 (package-manager landscape, VM)",
+   "source": "vm",
+   "managers": 10,
+   "managers_present": [
+    "apt",
+    "apt-cache",
+    "apt-config",
+    "apt-get",
+    "apt-mark",
+    "dpkg",
+    "dpkg-deb",
+    "dpkg-divert",
+    "dpkg-query",
+    "dpkg-split"
+   ],
+   "carded_baseline": [
+    "apt",
+    "apt-cache",
+    "apt-config",
+    "apt-get",
+    "apt-mark",
+    "dpkg",
+    "dpkg-deb",
+    "dpkg-divert",
+    "dpkg-query",
+    "dpkg-split"
+   ],
+   "carded_dev": [
+    "apt",
+    "apt-cache",
+    "apt-config",
+    "apt-get",
+    "apt-mark",
+    "dpkg",
+    "dpkg-deb",
+    "dpkg-divert",
+    "dpkg-query",
+    "dpkg-split"
+   ],
+   "uncarded": [],
+   "docs_in_store": [
+    "apt",
+    "apt-cache",
+    "apt-config",
+    "apt-get",
+    "apt-mark",
+    "dpkg",
+    "dpkg-deb",
+    "dpkg-divert",
+    "dpkg-query",
+    "dpkg-split"
+   ],
+   "man_with_manpage": [
+    "apt",
+    "apt-cache",
+    "apt-config",
+    "apt-get",
+    "apt-mark",
+    "dpkg",
+    "dpkg-deb",
+    "dpkg-divert",
+    "dpkg-query",
+    "dpkg-split"
+   ],
+   "help_captured": 10,
+   "config_entries": 26,
+   "config_files": 25,
+   "config_bytes": 20526,
+   "config_restricted": 0,
+   "installed": 685,
+   "with_summary": 685,
+   "desc_pct": 100.0,
+   "with_size": 685,
+   "with_homepage": 575,
+   "with_maintainer": 685,
+   "bytes_installed": 2625008640,
+   "repo_manager": "apt",
+   "repo_universe": 83514,
+   "repo_method": "apt-cache pkgnames | wc -l (VM repo indices, captured 2026-12-26; no refresh)",
+   "trees_existing": {
+    "apt-cache": {
+     "files": 688,
+     "bytes": 1170743296
+    },
+    "apt-lists": {
+     "files": 63,
+     "bytes": 179933184
+    },
+    "apt-log": {
+     "files": 3,
+     "bytes": 266240
+    },
+    "dpkg-info": {
+     "files": 2941,
+     "bytes": 37351424
+    },
+    "dpkg-lib": {
+     "files": 2999,
+     "bytes": 39198720
+    },
+    "dpkg-status": {
+     "files": 1,
+     "bytes": 686229
+    }
+   },
+   "manifest_files": 124,
+   "manifest_bytes": 2536323,
+   "errors": [],
+   "r50": {
+    "snapshot": "ubuntu-26.04-arm64-2026-12-25",
+    "source": "container",
+    "managers": 10,
+    "config_entries": 18,
+    "installed": 87,
+    "desc_pct": 100.0,
+    "repo_universe": 83514,
+    "repo_method": "apt-get update -qq; apt-cache pkgnames | wc -l",
+    "unique": 83514,
+    "unique_method": "apt-cache pkgnames (unique names)",
+    "same_names": true,
+    "only_r50": 0,
+    "only_vm": 0
+   }
+  },
+  {
+   "family": "debian",
+   "snapshot": "debian-13-arm64-2026-12-26",
+   "round": "2-R62 (package-manager landscape, VM)",
+   "source": "vm",
+   "managers": 11,
+   "managers_present": [
+    "apt",
+    "apt-cache",
+    "apt-config",
+    "apt-get",
+    "apt-mark",
+    "apt-sortpkgs",
+    "dpkg",
+    "dpkg-deb",
+    "dpkg-divert",
+    "dpkg-query",
+    "dpkg-split"
+   ],
+   "carded_baseline": [
+    "apt",
+    "apt-cache",
+    "apt-config",
+    "apt-get",
+    "apt-mark",
+    "apt-sortpkgs",
+    "dpkg",
+    "dpkg-deb",
+    "dpkg-divert",
+    "dpkg-query",
+    "dpkg-split"
+   ],
+   "carded_dev": [
+    "apt",
+    "apt-cache",
+    "apt-config",
+    "apt-get",
+    "apt-mark",
+    "apt-sortpkgs",
+    "dpkg",
+    "dpkg-deb",
+    "dpkg-divert",
+    "dpkg-query",
+    "dpkg-split"
+   ],
+   "uncarded": [],
+   "docs_in_store": [
+    "apt",
+    "apt-cache",
+    "apt-config",
+    "apt-get",
+    "apt-mark",
+    "apt-sortpkgs",
+    "dpkg",
+    "dpkg-deb",
+    "dpkg-divert",
+    "dpkg-query",
+    "dpkg-split"
+   ],
+   "man_with_manpage": [
+    "apt",
+    "apt-cache",
+    "apt-config",
+    "apt-get",
+    "apt-mark",
+    "apt-sortpkgs",
+    "dpkg",
+    "dpkg-deb",
+    "dpkg-divert",
+    "dpkg-query",
+    "dpkg-split"
+   ],
+   "help_captured": 11,
+   "config_entries": 22,
+   "config_files": 21,
+   "config_bytes": 85982,
+   "config_restricted": 0,
+   "installed": 371,
+   "with_summary": 371,
+   "desc_pct": 100.0,
+   "with_size": 371,
+   "with_homepage": 305,
+   "with_maintainer": 371,
+   "bytes_installed": 676288512,
+   "repo_manager": "apt",
+   "repo_universe": 69395,
+   "repo_method": "apt-cache pkgnames | wc -l (VM repo indices, captured 2026-12-26; no refresh)",
+   "trees_existing": {
+    "apt-cache": {
+     "files": 375,
+     "bytes": 263589888
+    },
+    "apt-lists": {
+     "files": 17,
+     "bytes": 171282432
+    },
+    "apt-log": {
+     "files": 3,
+     "bytes": 167936
+    },
+    "dpkg-info": {
+     "files": 1659,
+     "bytes": 12423168
+    },
+    "dpkg-lib": {
+     "files": 1709,
+     "bytes": 13352960
+    },
+    "dpkg-status": {
+     "files": 1,
+     "bytes": 364467
+    }
+   },
+   "manifest_files": 124,
+   "manifest_bytes": 1788058,
+   "errors": [],
+   "r50": {
+    "snapshot": "debian-13-arm64-2026-12-25",
+    "source": "container",
+    "managers": 10,
+    "config_entries": 20,
+    "installed": 78,
+    "desc_pct": 100.0,
+    "repo_universe": 68294,
+    "repo_method": "apt-get update -qq; apt-cache pkgnames | wc -l",
+    "unique": 68294,
+    "unique_method": "apt-cache pkgnames (unique names)",
+    "same_names": false,
+    "only_r50": 0,
+    "only_vm": 1101
+   }
+  },
+  {
+   "family": "fedora",
+   "snapshot": "fedora-45-arm64-2026-12-26",
+   "round": "2-R62 (package-manager landscape, VM)",
+   "source": "vm",
+   "managers": 9,
+   "managers_present": [
+    "dnf",
+    "dnf5",
+    "microdnf",
+    "rpm",
+    "rpm2cpio",
+    "rpmdb",
+    "rpmkeys",
+    "rpmquery",
+    "yum"
+   ],
+   "carded_baseline": [
+    "dnf",
+    "dnf5",
+    "microdnf",
+    "rpm",
+    "rpm2cpio",
+    "rpmdb",
+    "rpmkeys",
+    "rpmquery",
+    "yum"
+   ],
+   "carded_dev": [
+    "dnf",
+    "dnf5",
+    "microdnf",
+    "rpm",
+    "rpm2cpio",
+    "rpmdb",
+    "rpmkeys",
+    "rpmquery",
+    "yum"
+   ],
+   "uncarded": [],
+   "docs_in_store": [
+    "dnf",
+    "dnf5",
+    "microdnf",
+    "rpm",
+    "rpm2cpio",
+    "rpmdb",
+    "rpmkeys",
+    "yum"
+   ],
+   "man_with_manpage": [
+    "dnf",
+    "dnf5",
+    "microdnf",
+    "rpm",
+    "rpm2cpio",
+    "rpmdb",
+    "rpmkeys",
+    "yum"
+   ],
+   "help_captured": 9,
+   "config_entries": 11,
+   "config_files": 11,
+   "config_bytes": 444,
+   "config_restricted": 0,
+   "installed": 575,
+   "with_summary": 575,
+   "desc_pct": 100.0,
+   "with_size": 575,
+   "with_homepage": 575,
+   "with_maintainer": 575,
+   "bytes_installed": 1523061038,
+   "repo_manager": "dnf5",
+   "repo_universe": 68029,
+   "repo_method": "dnf -q repoquery --available --qf %{name} | LC_ALL=C sort -u (VM repo indices)",
+   "trees_existing": {
+    "dnf-cache": {
+     "files": 1,
+     "bytes": 4096
+    },
+    "dnf-lib": {
+     "files": 3,
+     "bytes": 8192
+    },
+    "libdnf5-cache": {
+     "files": 18,
+     "bytes": 96608256
+    },
+    "rpm-lib": {
+     "files": 1,
+     "bytes": 26
+    },
+    "rpm-sysimage": {
+     "files": 5,
+     "bytes": 54767616
+    }
+   },
+   "manifest_files": 98,
+   "manifest_bytes": 2078055,
+   "errors": [],
+   "r50": {
+    "snapshot": "fedora-45-arm64-2026-12-25",
+    "source": "container",
+    "managers": 9,
+    "config_entries": 4,
+    "installed": 149,
+    "desc_pct": 100.0,
+    "repo_universe": 83451,
+    "repo_method": "dnf -q makecache; dnf -q repoquery --available | wc -l",
+    "unique": 68029,
+    "unique_method": "dnf repoquery --available NEVRA lines -> distinct name",
+    "same_names": true,
+    "only_r50": 0,
+    "only_vm": 0
+   }
+  },
+  {
+   "family": "arch",
+   "snapshot": "arch-arm64-2026-12-26",
+   "round": "2-R62 (package-manager landscape, VM)",
+   "source": "vm",
+   "managers": 5,
+   "managers_present": [
+    "makepkg",
+    "pacman",
+    "pacman-key",
+    "repo-add",
+    "vercmp"
+   ],
+   "carded_baseline": [
+    "makepkg",
+    "pacman",
+    "pacman-key",
+    "repo-add",
+    "vercmp"
+   ],
+   "carded_dev": [
+    "makepkg",
+    "pacman",
+    "pacman-key",
+    "repo-add",
+    "vercmp"
+   ],
+   "uncarded": [],
+   "docs_in_store": [
+    "makepkg",
+    "pacman",
+    "pacman-key",
+    "repo-add",
+    "vercmp"
+   ],
+   "man_with_manpage": [
+    "makepkg",
+    "pacman",
+    "pacman-key",
+    "repo-add",
+    "vercmp"
+   ],
+   "help_captured": 5,
+   "config_entries": 12,
+   "config_files": 12,
+   "config_bytes": 2823975,
+   "config_restricted": 1,
+   "installed": 217,
+   "with_summary": 217,
+   "desc_pct": 100.0,
+   "with_size": 217,
+   "with_homepage": 217,
+   "with_maintainer": 217,
+   "bytes_installed": 2457488443,
+   "repo_manager": "pacman",
+   "repo_universe": 13665,
+   "repo_method": "pacman -Slq | LC_ALL=C sort -u (VM pacman sync databases)",
+   "trees_existing": {
+    "pacman-cache": {
+     "files": 300,
+     "bytes": 502099968
+    },
+    "pacman-lib": {
+     "files": 670,
+     "bytes": 19873792
+    },
+    "pacman-local": {
+     "files": 666,
+     "bytes": 8683520
+    },
+    "pacman-pkg": {
+     "files": 300,
+     "bytes": 502095872
+    },
+    "pacman-sync": {
+     "files": 4,
+     "bytes": 11186176
+    }
+   },
+   "manifest_files": 78,
+   "manifest_bytes": 833108,
+   "errors": [],
+   "r50": {
+    "snapshot": "arch-arm64-2026-12-25",
+    "source": "container",
+    "managers": 5,
+    "config_entries": 9,
+    "installed": 128,
+    "desc_pct": 100.0,
+    "repo_universe": 13665,
+    "repo_method": "pacman -Sy --disable-sandbox; pacman -Slq | wc -l",
+    "unique": 13665,
+    "unique_method": "pacman -Sl -> distinct name",
+    "same_names": true,
+    "only_r50": 0,
+    "only_vm": 0
+   }
+  },
+  {
+   "family": "opensuse",
+   "snapshot": "opensuse-tumbleweed-arm64-2026-12-26",
+   "round": "2-R62 (package-manager landscape, VM)",
+   "source": "vm",
+   "managers": 6,
+   "managers_present": [
+    "rpm",
+    "rpm2cpio",
+    "rpmdb",
+    "rpmkeys",
+    "rpmquery",
+    "zypper"
+   ],
+   "carded_baseline": [
+    "rpm",
+    "rpm2cpio",
+    "rpmdb",
+    "rpmkeys",
+    "rpmquery",
+    "zypper"
+   ],
+   "carded_dev": [
+    "rpm",
+    "rpm2cpio",
+    "rpmdb",
+    "rpmkeys",
+    "rpmquery",
+    "zypper"
+   ],
+   "uncarded": [],
+   "docs_in_store": [
+    "rpm",
+    "rpm2cpio",
+    "rpmdb",
+    "rpmkeys",
+    "zypper"
+   ],
+   "man_with_manpage": [
+    "rpm",
+    "rpm2cpio",
+    "rpmdb",
+    "rpmkeys",
+    "zypper"
+   ],
+   "help_captured": 6,
+   "config_entries": 12,
+   "config_files": 12,
+   "config_bytes": 10894,
+   "config_restricted": 0,
+   "installed": 388,
+   "with_summary": 388,
+   "desc_pct": 100.0,
+   "with_size": 388,
+   "with_homepage": 388,
+   "with_maintainer": 388,
+   "bytes_installed": 723797992,
+   "repo_manager": "zypper",
+   "repo_universe": 51134,
+   "repo_method": "zypper --no-refresh -n packages | awk Name | LC_ALL=C sort -u (VM solv cache)",
+   "trees_existing": {
+    "rpm-lib": {
+     "files": 1,
+     "bytes": 26
+    },
+    "rpm-sysimage": {
+     "files": 3,
+     "bytes": 37670912
+    },
+    "zypp-cache": {
+     "files": 45,
+     "bytes": 71311360
+    },
+    "zypp-lib": {
+     "files": 3,
+     "bytes": 12288
+    }
+   },
+   "manifest_files": 81,
+   "manifest_bytes": 1352212,
+   "errors": [],
+   "r50": {
+    "snapshot": "opensuse-tumbleweed-arm64-2026-12-25",
+    "source": "container",
+    "managers": 6,
+    "config_entries": 11,
+    "installed": 123,
+    "desc_pct": 100.0,
+    "repo_universe": 51161,
+    "repo_method": "zypper refresh; zypper pa | wc -l (minus 4 header lines)",
+    "unique": 51134,
+    "unique_method": "zypper pa rows -> distinct name",
+    "same_names": true,
+    "only_r50": 0,
+    "only_vm": 0
+   }
+  },
+  {
+   "family": "alpine",
+   "snapshot": "alpine-3.24-arm64-2026-12-26",
+   "round": "2-R62 (package-manager landscape, VM)",
+   "source": "vm",
+   "managers": 1,
+   "managers_present": [
+    "apk"
+   ],
+   "carded_baseline": [
+    "apk"
+   ],
+   "carded_dev": [],
+   "uncarded": [],
+   "docs_in_store": [],
+   "man_with_manpage": [],
+   "help_captured": 1,
+   "config_entries": 5,
+   "config_files": 5,
+   "config_bytes": 1634,
+   "config_restricted": 0,
+   "installed": 213,
+   "with_summary": 213,
+   "desc_pct": 100.0,
+   "with_size": 213,
+   "with_homepage": 213,
+   "with_maintainer": 205,
+   "bytes_installed": 79585313,
+   "repo_manager": "apk",
+   "repo_universe": 28567,
+   "repo_method": "APKINDEX P: names from /var/cache/apk/*.tar.gz | LC_ALL=C sort -u (fallback apk search -q)",
+   "trees_existing": {
+    "apk-cache": {
+     "files": 2,
+     "bytes": 3039232
+    },
+    "apk-db": {
+     "files": 4,
+     "bytes": 583680
+    }
+   },
+   "manifest_files": 50,
+   "manifest_bytes": 1734780,
+   "errors": [],
+   "r50": {
+    "snapshot": "alpine-3.24-arm64-2026-12-25",
+    "source": "container",
+    "managers": 1,
+    "config_entries": 5,
+    "installed": 16,
+    "desc_pct": 100.0,
+    "repo_universe": 28576,
+    "repo_method": "apk update; apk search -v | wc -l",
+    "unique": 28576,
+    "unique_method": "apk search -v lines"
+   }
+  },
+  {
+   "family": "gentoo",
+   "snapshot": "gentoo-arm64-2026-12-26",
+   "round": "2-R62 (package-manager landscape, VM)",
+   "source": "vm",
+   "managers": 8,
+   "managers_present": [
+    "ebuild",
+    "eclean",
+    "emerge",
+    "emerge-webrsync",
+    "equery",
+    "eselect",
+    "portageq",
+    "qlist"
+   ],
+   "carded_baseline": [
+    "ebuild",
+    "eclean",
+    "emerge",
+    "emerge-webrsync",
+    "equery",
+    "eselect",
+    "portageq",
+    "qlist"
+   ],
+   "carded_dev": [
+    "ebuild",
+    "eclean",
+    "emerge",
+    "emerge-webrsync",
+    "equery",
+    "eselect",
+    "portageq",
+    "qlist"
+   ],
+   "uncarded": [],
+   "docs_in_store": [
+    "ebuild",
+    "eclean",
+    "emerge",
+    "equery",
+    "eselect",
+    "qlist"
+   ],
+   "man_with_manpage": [
+    "ebuild",
+    "eclean",
+    "emerge",
+    "equery",
+    "eselect",
+    "qlist"
+   ],
+   "help_captured": 8,
+   "config_entries": 17,
+   "config_files": 16,
+   "config_bytes": 94694,
+   "config_restricted": 2,
+   "installed": 302,
+   "with_summary": 302,
+   "desc_pct": 100.0,
+   "with_size": 302,
+   "with_homepage": 234,
+   "with_maintainer": 0,
+   "bytes_installed": 1633314019,
+   "repo_manager": "portage",
+   "repo_universe": 33678,
+   "repo_method": "find /var/db/repos/gentoo -name *.ebuild | wc -l (VM synced tree; distinct <cat>/<pkg> in detail)",
+   "trees_existing": {
+    "gentoo-binpkgs": {
+     "files": 18,
+     "bytes": 25042944
+    },
+    "gentoo-distfiles": {
+     "files": 0,
+     "bytes": 4096
+    },
+    "gentoo-repos": {
+     "files": 133738,
+     "bytes": 755253248
+    },
+    "gentoo-vdb": {
+     "files": 10143,
+     "bytes": 52543488
+    }
+   },
+   "manifest_files": 91,
+   "manifest_bytes": 786524,
+   "errors": [],
+   "r50": {
+    "snapshot": "gentoo-arm64-2026-12-25",
+    "source": "container",
+    "managers": 6,
+    "config_entries": 3,
+    "installed": 292,
+    "desc_pct": 100.0,
+    "repo_universe": 33683,
+    "repo_method": "emerge-webrsync then find /var/db/repos/gentoo -name \"*.ebuild\" | wc -l",
+    "unique": 33683,
+    "unique_method": "find ebuilds"
+   }
+  },
+  {
+   "family": "nixos",
+   "snapshot": "nixos-26.11-arm64-2026-12-26",
+   "round": "2-R62 (package-manager landscape, VM)",
+   "source": "vm",
+   "managers": 11,
+   "managers_present": [
+    "nix",
+    "nix-build",
+    "nix-channel",
+    "nix-collect-garbage",
+    "nix-copy-closure",
+    "nix-env",
+    "nix-instantiate",
+    "nix-prefetch-url",
+    "nix-shell",
+    "nix-store",
+    "nixos-rebuild"
+   ],
+   "carded_baseline": [
+    "nix",
+    "nix-build",
+    "nix-channel",
+    "nix-collect-garbage",
+    "nix-copy-closure",
+    "nix-env",
+    "nix-instantiate",
+    "nix-prefetch-url",
+    "nix-shell",
+    "nix-store",
+    "nixos-rebuild"
+   ],
+   "carded_dev": [
+    "nix",
+    "nix-build",
+    "nix-channel",
+    "nix-collect-garbage",
+    "nix-copy-closure",
+    "nix-env",
+    "nix-instantiate",
+    "nix-prefetch-url",
+    "nix-shell",
+    "nix-store"
+   ],
+   "uncarded": [],
+   "docs_in_store": [
+    "nix",
+    "nix-build",
+    "nix-channel",
+    "nix-collect-garbage",
+    "nix-copy-closure",
+    "nix-env",
+    "nix-instantiate",
+    "nix-prefetch-url",
+    "nix-shell",
+    "nix-store",
+    "nixos-rebuild"
+   ],
+   "man_with_manpage": [
+    "nix",
+    "nix-build",
+    "nix-channel",
+    "nix-collect-garbage",
+    "nix-copy-closure",
+    "nix-env",
+    "nix-instantiate",
+    "nix-prefetch-url",
+    "nix-shell",
+    "nix-store",
+    "nixos-rebuild"
+   ],
+   "help_captured": 11,
+   "config_entries": 2,
+   "config_files": 0,
+   "config_bytes": 0,
+   "config_restricted": 0,
+   "installed": 717,
+   "with_summary": 87,
+   "desc_pct": 12.1,
+   "with_size": 0,
+   "with_homepage": 0,
+   "with_maintainer": 0,
+   "bytes_installed": 0,
+   "repo_manager": "nixpkgs-attrs",
+   "repo_universe": 28879,
+   "repo_method": "nixpkgs top-level attrNames (builtins.attrNames (import <nixpkgs> {}), nix-instantiate eval)",
+   "trees_existing": {
+    "nix-current": {
+     "files": 1,
+     "bytes": 86
+    },
+    "nix-db": {
+     "files": 6,
+     "bytes": 3756032
+    },
+    "nix-profiles": {
+     "files": 0,
+     "bytes": 24576
+    },
+    "nix-store": {
+     "files": 223605,
+     "bytes": 3490824192
+    },
+    "nix-var": {
+     "files": 11,
+     "bytes": 3817472
+    }
+   },
+   "manifest_files": 94,
+   "manifest_bytes": 1648705,
+   "errors": [],
+   "r50": {
+    "snapshot": "nixos-system-26.11-arm64-2026-12-25",
+    "source": "container",
+    "managers": 10,
+    "config_entries": 1,
+    "installed": 122,
+    "desc_pct": 0.0,
+    "repo_universe": 105450,
+    "repo_method": "nix-channel nixpkgs-unstable; nix-env -qaP | wc -l",
+    "unique": 105450,
+    "unique_method": "nix-env -qaP attribute paths"
+   }
+  },
+  {
+   "family": "macos",
+   "snapshot": "macos-27.3-arm64-2026-12-25",
+   "round": "2-R50 (package-manager landscape)",
+   "source": null,
+   "managers": 1,
+   "managers_present": [
+    "brew"
+   ],
+   "carded_baseline": [],
+   "carded_dev": [],
+   "uncarded": [
+    "brew"
+   ],
+   "docs_in_store": [],
+   "man_with_manpage": [
+    "brew"
+   ],
+   "help_captured": 1,
+   "config_entries": 46,
+   "config_files": 14,
+   "config_bytes": 56607,
+   "config_restricted": 0,
+   "installed": 406,
+   "with_summary": 406,
+   "desc_pct": 100.0,
+   "with_size": 0,
+   "with_homepage": 406,
+   "with_maintainer": 0,
+   "bytes_installed": 0,
+   "repo_manager": "brew",
+   "repo_universe": 16770,
+   "repo_method": "Homebrew formula.json + cask.json (formulae.brew.sh API, cached 2-R46)",
+   "trees_existing": {
+    "homebrew-prefix": {
+     "files": 242611,
+     "bytes": 16852640106
+    },
+    "homebrew-cellar": {
+     "files": 203153,
+     "bytes": 15796315028
+    },
+    "homebrew-caskroom": {
+     "files": 2923,
+     "bytes": 252022717
+    },
+    "homebrew-etc": {
+     "files": 192,
+     "bytes": 513604
+    },
+    "homebrew-var": {
+     "files": 37,
+     "bytes": 28529068
+    },
+    "homebrew-share-man": {
+     "files": 13441,
+     "bytes": 0
+    },
+    "homebrew-zsh-functions": {
+     "files": 53,
+     "bytes": 0
+    },
+    "homebrew-cache": {
+     "files": 1053,
+     "bytes": 43346951
+    },
+    "homebrew-cache-api": {
+     "files": 11,
+     "bytes": 34788324
+    },
+    "homebrew-cache-downloads": {
+     "files": 0,
+     "bytes": 0
+    }
+   },
+   "manifest_files": 64,
+   "manifest_bytes": 56545874,
+   "errors": [],
+   "r50": {
+    "snapshot": "macos-27.3-arm64-2026-12-25",
+    "source": "container",
+    "managers": 1,
+    "config_entries": 46,
+    "installed": 406,
+    "desc_pct": 100.0,
+    "repo_universe": 16770,
+    "repo_method": "Homebrew formula.json + cask.json (formulae.brew.sh API, cached 2-R46)",
+    "unique": null,
+    "unique_method": null
+   }
+  }
+ ],
+ "errors": 0
+}

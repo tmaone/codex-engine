@@ -16,6 +16,9 @@ import sys
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.join(REPO, 'data', 'packages')
 OUT = os.path.join(REPO, 'docs', '2-research', 'data', 'program-surface')
+if os.path.join(REPO, 'harvest') not in sys.path:
+    sys.path.insert(0, os.path.join(REPO, 'harvest'))
+import snapselect  # noqa: E402
 ORDER = ['macos', 'ubuntu', 'debian', 'fedora', 'arch', 'opensuse', 'gentoo', 'nixos', 'alpine']
 KEY_TREES = ['dpkg-lib', 'dpkg-status', 'apt-lists', 'apt-cache', 'rpm-lib', 'rpm-sysimage', 'dnf-cache',
              'pacman-lib', 'pacman-local', 'pacman-sync', 'pacman-cache', 'zypp-lib',
@@ -29,8 +32,10 @@ PRIMARY = {'ubuntu': 'dpkg-lib', 'debian': 'dpkg-lib', 'fedora': 'rpm-sysimage',
 
 def main():
     fams = {}
-    for snap in sorted(os.listdir(ROOT)):
-        sdir = os.path.join(ROOT, snap)
+    # 2-R62: one snapshot per canonical family (VM/host over container), snapselect rule
+    for c in snapselect.select(roots=[ROOT]):
+        snap = c['snapshot']
+        sdir = c['dir']
         sj = os.path.join(sdir, '_snapshot.json')
         if not os.path.isfile(sj):
             continue
@@ -52,6 +57,8 @@ def main():
                  for t in tr['trees']}
         fams[fam] = {
             'snapshot': snap,
+            'round': s.get('round'),
+            'source': s.get('source') or c['source'],
             'os_release': s.get('os_release'),
             'image': s.get('image', ''),
             'managers': {
@@ -59,11 +66,12 @@ def main():
                 'present': mg['present_names'],
                 'tools': [{k: m.get(k) for k in ('tool', 'path', 'version', 'man_pages_as_shipped',
                                                  'doc_dirs', 'help_bytes', 'help_truncated',
-                                                 'card_baseline', 'card_dev')}
+                                                 'card_baseline', 'card_dev', 'docs_in_store')}
                           for m in mg['present']],
                 'absent_candidates': mg['absent_candidates'],
                 'carded_baseline': [m['tool'] for m in mg['present'] if m.get('card_baseline')],
                 'carded_dev': [m['tool'] for m in mg['present'] if m.get('card_dev')],
+                'docs_in_store': [m['tool'] for m in mg['present'] if m.get('docs_in_store')],
                 'uncarded': [m['tool'] for m in mg['present']
                              if not m.get('card_baseline') and not m.get('card_dev')],
                 'with_man_as_shipped': [m['tool'] for m in mg['present']
@@ -91,14 +99,16 @@ def main():
             'snapshot_bytes': man.get('bytes', 0),
         }
     out = {'protocol': '25 §3 (system configuration landscape: package manifests T4) + 28 (claims: package subject)',
-           'round': '2-R50', 'families': fams}
+           'round': '2-R62', 'families': fams}
     if '--write' in sys.argv:
         os.makedirs(OUT, exist_ok=True)
         json.dump(out, open(os.path.join(OUT, 'PKG-inventory.json'), 'w'), indent=1)
-        json.dump({'round': '2-R50', 'candidates': mg_candidates(fams),
+        json.dump({'round': '2-R62', 'candidates': mg_candidates(fams),
                    'families': {f: fams[f]['managers'] for f in fams}},
                   open(os.path.join(OUT, 'PKG-managers.json'), 'w'), indent=1)
-        json.dump({'round': '2-R50',
+        json.dump({'round': '2-R62',
+                   'sources': {f: {'snapshot': fams[f]['snapshot'], 'source': fams[f]['source']}
+                               for f in fams},
                    'families': {f: {'installed': fams[f]['installed'], 'repo': fams[f]['repo'],
                                     'trees_key': fams[f]['trees_key'],
                                     'trees_total': sum(t['bytes'] for t in fams[f]['trees'].values()

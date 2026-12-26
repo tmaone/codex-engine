@@ -1,151 +1,201 @@
 {
- "round": "2-R50",
+ "round": "2-R62",
+ "sources": {
+  "alpine": {
+   "snapshot": "alpine-3.24-arm64-2026-12-26",
+   "source": "vm"
+  },
+  "arch": {
+   "snapshot": "arch-arm64-2026-12-26",
+   "source": "vm"
+  },
+  "debian": {
+   "snapshot": "debian-13-arm64-2026-12-26",
+   "source": "vm"
+  },
+  "fedora": {
+   "snapshot": "fedora-45-arm64-2026-12-26",
+   "source": "vm"
+  },
+  "gentoo": {
+   "snapshot": "gentoo-arm64-2026-12-26",
+   "source": "vm"
+  },
+  "macos": {
+   "snapshot": "macos-27.3-arm64-2026-12-25",
+   "source": "host"
+  },
+  "nixos": {
+   "snapshot": "nixos-26.11-arm64-2026-12-26",
+   "source": "vm"
+  },
+  "opensuse": {
+   "snapshot": "opensuse-tumbleweed-arm64-2026-12-26",
+   "source": "vm"
+  },
+  "ubuntu": {
+   "snapshot": "ubuntu-26.04-arm64-2026-12-26",
+   "source": "vm"
+  }
+ },
  "families": {
   "alpine": {
    "installed": {
-    "total": 16,
+    "total": 213,
     "by_manager": {
-     "apk": 16
+     "apk": 213
     },
-    "with_summary": 16,
+    "with_summary": 213,
     "desc_pct": 100.0,
-    "with_size": 16,
-    "with_homepage": 16,
-    "with_maintainer": 16,
-    "bytes_installed": 4045235
+    "with_size": 213,
+    "with_homepage": 213,
+    "with_maintainer": 205,
+    "bytes_installed": 79585313
    },
    "repo": {
     "manager": "apk",
-    "universe": 28576,
-    "method": "apk update; apk search -v | wc -l",
+    "universe": 28567,
+    "method": "APKINDEX P: names from /var/cache/apk/*.tar.gz | LC_ALL=C sort -u (fallback apk search -q)",
     "detail": {
-     "search_file_bytes": 2193173
+     "names_file": "repo-pkgnames.txt",
+     "names_file_bytes": 441030,
+     "captured_by": "data/programs/alpine-3.24-arm64-2026-12-26/os/system/packages/repo-pkgnames.txt",
+     "policy": "exit=0\n",
+     "repositories": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main\nhttps://dl-cdn.alpinelinux.org/alpine/v3.24/community\n#https://dl-cdn.alpinelinux.org/alpine/v3.24/testing\n"
     }
    },
    "trees_key": {
     "apk-db": {
-     "files": 3,
-     "bytes": 28672,
+     "files": 4,
+     "bytes": 583680,
      "du_bytes": null
     }
    },
-   "trees_total": 32768,
+   "trees_total": 3622912,
    "trees_du_total": 0
   },
   "arch": {
    "installed": {
-    "total": 128,
+    "total": 217,
     "by_manager": {
-     "pacman": 128
+     "pacman": 217
     },
-    "with_summary": 128,
+    "with_summary": 217,
     "desc_pct": 100.0,
-    "with_size": 128,
-    "with_homepage": 128,
-    "with_maintainer": 128,
-    "bytes_installed": 622883848
+    "with_size": 217,
+    "with_homepage": 217,
+    "with_maintainer": 217,
+    "bytes_installed": 2457488443
    },
    "repo": {
     "manager": "pacman",
     "universe": 13665,
-    "method": "pacman -Sy --disable-sandbox; pacman -Slq | wc -l",
+    "method": "pacman -Slq | LC_ALL=C sort -u (VM pacman sync databases)",
     "detail": {
-     "repos": "core\nextra\nalarm\naur\nexit=0\n"
+     "names_file": "pacman-sync-names.txt",
+     "names_file_bytes": 189719,
+     "captured_by": "data/programs/arch-arm64-2026-12-26/os/system/packages/pacman-sync-names.txt",
+     "repos": "[options]\nRootDir = /\nDBPath = /var/lib/pacman/\nCacheDir = /var/cache/pacman/pkg/\nHookDir = /etc/pacman.d/hooks/\nGPGDir = /etc/pacman.d/gnupg/\nLogFile = /var/log/pacman.log\nDownloadUser = alpm\nHoldPkg = pacman\nHoldPkg = glibc\nArchitecture = aarch64\nCheckSpace\nParallelDownloads = 5\nCleanMethod = KeepInstalled\nSigLevel = PackageRequired\nSigLevel = PackageTrustedOnly\nSigLevel = DatabaseOptional\nSigLe"
     }
    },
    "trees_key": {
     "pacman-lib": {
-     "files": 396,
-     "bytes": 4358144,
+     "files": 670,
+     "bytes": 19873792,
      "du_bytes": null
     },
     "pacman-local": {
-     "files": 396,
-     "bytes": 4349952,
+     "files": 666,
+     "bytes": 8683520,
      "du_bytes": null
     },
     "pacman-sync": {
-     "files": 0,
-     "bytes": 4096,
+     "files": 4,
+     "bytes": 11186176,
      "du_bytes": null
     },
     "pacman-cache": {
-     "files": 0,
-     "bytes": 8192,
+     "files": 300,
+     "bytes": 502099968,
      "du_bytes": null
     }
    },
-   "trees_total": 8724480,
+   "trees_total": 1043939328,
    "trees_du_total": 0
   },
   "debian": {
    "installed": {
-    "total": 78,
+    "total": 371,
     "by_manager": {
-     "dpkg": 78
+     "dpkg": 371
     },
-    "with_summary": 78,
+    "with_summary": 371,
     "desc_pct": 100.0,
-    "with_size": 78,
-    "with_homepage": 67,
-    "with_maintainer": 78,
-    "bytes_installed": 144946176
+    "with_size": 371,
+    "with_homepage": 305,
+    "with_maintainer": 371,
+    "bytes_installed": 676288512
    },
    "repo": {
     "manager": "apt",
-    "universe": 68294,
-    "method": "apt-get update -qq; apt-cache pkgnames | wc -l",
+    "universe": 69395,
+    "method": "apt-cache pkgnames | wc -l (VM repo indices, captured 2026-12-26; no refresh)",
     "detail": {
-     "update_rc": "ok",
-     "names_file_bytes": 1272374,
-     "stats": "Total package names: 159911 (5117 k)\nTotal package structures: 143713 (6323 k)\n  Normal packages: 67964\n  Pure virtual packages: 1177\n  Single virtual packages: 64555\n  Mixed virtual packages: 331\n  Missing: 9686\nTotal distinct source versions: 69612 (1671 k)\nTotal distinct versions: 69612 (6195 k)\nTotal distinct descriptions: 68297 (1639 k)\nTotal dependencies: 423641/118444 (10.4 M)\nTotal ver/file relations: 70801 (1133 k)\nTotal Desc/File relations: 69612 (1114 k)\nTotal Provides mappings: 69808 (1675 k)\nTotal globbed strings: 265165 (6472 k)\nTotal slack space: 104 k\nTotal space accounted for:"
+     "names_file": "apt-pkgnames.txt",
+     "names_file_bytes": 1299216,
+     "captured_by": "data/programs/debian-13-arm64-2026-12-26/os/system/packages/apt-pkgnames.txt",
+     "stats": "Total package names: 161664 (5173 k)\nTotal package structures: 145349 (6395 k)\n  Normal packages: 69050\n  Pure virtual packages: 1383\n  Single virtual packages: 64618\n  Mixed virtual packages: 346\n  Missing: 9952\nTotal distinct source versions: 72691 (1745 k)\nTotal distinct versions: 72691 (6469 k)\nTotal distinct descriptions: 139176 (3340 k)\nTotal dependencies: 447335/120942 (10.9 M)\nTotal ver/file relations: 74173 (1187 k)\nTotal Desc/File relations: 146175 (2339 k)\nTotal Provides mappings: 70741 (1698 k)\nTotal globbed strings: 269142 (6578 k)\nTotal slack space: 94.1 k\nTotal space accounted f",
+     "sources": "# See /etc/apt/sources.list.d/debian.sources\ndebian.sources\nTypes: deb deb-src\nURIs: mirror+file:///etc/apt/mirrors/debian.list\nSuites: trixie trixie-updates trixie-backports\nComponents: main\nSigned-By: /usr/share/keyrings/debian-archive-keyring.gpg\n\nTypes: deb deb-src\nURIs: mirror+file:///etc/apt/mirrors/debian-security.list\nSuites: trixie-security\nComponents: main\nSigned-By: /usr/share/keyrings/"
     }
    },
    "trees_key": {
     "dpkg-lib": {
-     "files": 385,
-     "bytes": 4104192,
+     "files": 1709,
+     "bytes": 13352960,
      "du_bytes": null
     },
     "dpkg-status": {
      "files": 1,
-     "bytes": 69889,
+     "bytes": 364467,
      "du_bytes": null
     },
     "apt-lists": {
-     "files": 3,
-     "bytes": 241664,
+     "files": 17,
+     "bytes": 171282432,
      "du_bytes": null
     },
     "apt-cache": {
-     "files": 0,
-     "bytes": 4096,
+     "files": 375,
+     "bytes": 263589888,
      "du_bytes": null
     }
    },
-   "trees_total": 8253697,
+   "trees_total": 461180851,
    "trees_du_total": 0
   },
   "fedora": {
    "installed": {
-    "total": 149,
+    "total": 575,
     "by_manager": {
-     "rpm": 149
+     "rpm": 575
     },
-    "with_summary": 149,
+    "with_summary": 575,
     "desc_pct": 100.0,
-    "with_size": 149,
-    "with_homepage": 149,
-    "with_maintainer": 149,
-    "bytes_installed": 203531237
+    "with_size": 575,
+    "with_homepage": 575,
+    "with_maintainer": 575,
+    "bytes_installed": 1523061038
    },
    "repo": {
     "manager": "dnf5",
-    "universe": 83451,
-    "method": "dnf -q makecache; dnf -q repoquery --available | wc -l",
+    "universe": 68029,
+    "method": "dnf -q repoquery --available --qf %{name} | LC_ALL=C sort -u (VM repo indices)",
     "detail": {
-     "repolist": "timeout: the monitored command dumped core\nexit=153\n",
-     "note": "dnf5 queryformat does not interpret \\t/\\n: counts only, no summaries"
+     "names_file": "repo-pkgnames.txt",
+     "names_file_bytes": 1409553,
+     "captured_by": "data/programs/fedora-45-arm64-2026-12-26/os/system/packages/repo-pkgnames.txt",
+     "repolist": "repo id               repo name\nfedora                Fedora 45 - aarch64\nfedora-cisco-openh264 Fedora 45 openh264 (From Cisco) - aarch64\nupdates               Fedora 45 - aarch64 - Updates\nexit=0\n",
+     "note": "dnf5 queryformat does not interpret \\t/\\n: names only"
     }
    },
    "trees_key": {
@@ -156,47 +206,59 @@
     },
     "rpm-sysimage": {
      "files": 5,
-     "bytes": 8343552,
-     "du_bytes": null
-    }
-   },
-   "trees_total": 8347674,
-   "trees_du_total": 0
-  },
-  "gentoo": {
-   "installed": {
-    "total": 292,
-    "by_manager": {
-     "portage": 292
-    },
-    "with_summary": 292,
-    "desc_pct": 100.0,
-    "with_size": 292,
-    "with_homepage": 224,
-    "with_maintainer": 0,
-    "bytes_installed": 1479894971
-   },
-   "repo": {
-    "manager": "portage",
-    "universe": 33683,
-    "method": "emerge-webrsync then find /var/db/repos/gentoo -name \"*.ebuild\" | wc -l",
-    "detail": {
-     "tree_txt": "repos:\ngentoo\nebuilds:\n33683\ncats:\n185"
-    }
-   },
-   "trees_key": {
-    "gentoo-vdb": {
-     "files": 9800,
-     "bytes": 50315264,
+     "bytes": 54767616,
      "du_bytes": null
     },
-    "gentoo-repos": {
-     "files": 0,
+    "dnf-cache": {
+     "files": 1,
      "bytes": 4096,
      "du_bytes": null
     }
    },
-   "trees_total": 50327552,
+   "trees_total": 151388186,
+   "trees_du_total": 0
+  },
+  "gentoo": {
+   "installed": {
+    "total": 302,
+    "by_manager": {
+     "portage": 302
+    },
+    "with_summary": 302,
+    "desc_pct": 100.0,
+    "with_size": 302,
+    "with_homepage": 234,
+    "with_maintainer": 0,
+    "bytes_installed": 1633314019
+   },
+   "repo": {
+    "manager": "portage",
+    "universe": 33678,
+    "method": "find /var/db/repos/gentoo -name *.ebuild | wc -l (VM synced tree; distinct <cat>/<pkg> in detail)",
+    "detail": {
+     "names_file": "repo-pkgnames.txt",
+     "names_file_bytes": 414961,
+     "captured_by": "data/programs/gentoo-arm64-2026-12-26/os/system/packages/repo-pkgnames.txt",
+     "ebuilds": 33678,
+     "categories": 180,
+     "method_note": "distinct <cat>/<pkg> names in the synced tree; ebuild count in ebuilds",
+     "binhost_names": 0,
+     "distinct_packages": 19469
+    }
+   },
+   "trees_key": {
+    "gentoo-vdb": {
+     "files": 10143,
+     "bytes": 52543488,
+     "du_bytes": null
+    },
+    "gentoo-repos": {
+     "files": 133738,
+     "bytes": 755253248,
+     "du_bytes": null
+    }
+   },
+   "trees_total": 832843776,
    "trees_du_total": 0
   },
   "macos": {
@@ -269,64 +331,67 @@
   },
   "nixos": {
    "installed": {
-    "total": 122,
+    "total": 717,
     "by_manager": {
-     "nix": 122
+     "nix": 717
     },
-    "with_summary": 0,
-    "desc_pct": 0.0,
+    "with_summary": 87,
+    "desc_pct": 12.1,
     "with_size": 0,
     "with_homepage": 0,
     "with_maintainer": 0,
     "bytes_installed": 0
    },
    "repo": {
-    "manager": "nixpkgs-channel",
-    "universe": 105450,
-    "method": "nix-channel nixpkgs-unstable; nix-env -qaP | wc -l",
+    "manager": "nixpkgs-attrs",
+    "universe": 28879,
+    "method": "nixpkgs top-level attrNames (builtins.attrNames (import <nixpkgs> {}), nix-instantiate eval)",
     "detail": {
-     "rc": [
-      "rc=0",
-      "105450"
-     ],
-     "err_head": "evaluation warning: 'coqPackages' is deprecated, use 'rocqPackages' instead\nevaluation warning: cudaPackages.cuda_cccl is deprecated, use cccl instead\nevaluation warning: cudaPackages.cuda_nvtx is deprecated, use nvtx instead\nevaluation warning: 'idris' is unmaintained upstream and will be removed in NixOS 27.05. Consider using 'idris2' instead.\nevaluation warning: wrapQtAppsNoGuiHook is deprecate"
+     "names_file": "repo-pkgnames.txt",
+     "names_file_bytes": 317682,
+     "captured_by": "data/programs/nixos-26.11-arm64-2026-12-26/os/system/packages/repo-pkgnames.txt",
+     "channels": "nixos https://channels.nixos.org/nixos-26.11\n",
+     "nixos_version": "26.11.2320.ff8c1669a92f (Zokor)\n",
+     "method_note": "top-level nixpkgs attrNames; 2-R50 counted `nix-env -qaP` attribute paths (105,450) in a container"
     }
    },
    "trees_key": {
     "nix-store": {
-     "files": 61512,
-     "bytes": 883515392,
+     "files": 223605,
+     "bytes": 3490824192,
      "du_bytes": null
     },
     "nix-var": {
-     "files": 4,
-     "bytes": 8540160,
+     "files": 11,
+     "bytes": 3817472,
      "du_bytes": null
     }
    },
-   "trees_total": 900575232,
+   "trees_total": 3498422358,
    "trees_du_total": 0
   },
   "opensuse": {
    "installed": {
-    "total": 123,
+    "total": 388,
     "by_manager": {
-     "rpm": 123
+     "rpm": 388
     },
-    "with_summary": 123,
+    "with_summary": 388,
     "desc_pct": 100.0,
-    "with_size": 123,
-    "with_homepage": 123,
-    "with_maintainer": 123,
-    "bytes_installed": 125882691
+    "with_size": 388,
+    "with_homepage": 388,
+    "with_maintainer": 388,
+    "bytes_installed": 723797992
    },
    "repo": {
     "manager": "zypper",
-    "universe": 51161,
-    "method": "zypper refresh; zypper pa | wc -l (minus 4 header lines)",
+    "universe": 51134,
+    "method": "zypper --no-refresh -n packages | awk Name | LC_ALL=C sort -u (VM solv cache)",
     "detail": {
-     "raw_lines": 51165,
-     "repos": "Repository priorities are without effect. All enabled repositories share the same priority.\n\n# | Alias         | Name                                   | Enabled | GPG Check | Refresh\n--+---------------+----------------------------------------+---------+-----------+--------\n1 | repo-debug    | openSUSE-Tumbleweed-Debug              | No      | ----      | ----\n2 | repo-non-oss  | openSUSE-Tumbleweed-Non-Oss            | Yes     | (r ) Yes  | Yes\n3 | repo-openh264 | Open H.264 Codec (openSUSE Tumbleweed) | Yes     | (r ) Yes  | Yes\n4 | repo-oss      | openSUSE-Tumbleweed-Oss                | Ye"
+     "names_file": "repo-pkgnames.txt",
+     "names_file_bytes": 958921,
+     "captured_by": "data/programs/opensuse-tumbleweed-arm64-2026-12-26/os/system/packages/repo-pkgnames.txt",
+     "repos": "# | Alias         | Name                                   | Enabled | GPG Check | Refresh | Keep | Priority | Type   | URI                                                                    | Service\n--+---------------+----------------------------------------+---------+-----------+---------+------+----------+--------+------------------------------------------------------------------------+--------\n1 | repo-debug    | openSUSE-Tumbleweed-Debug              | No      | ----      | ----    | -    |   99     | N/A    | http://download.opensuse.org/ports/aarch64/debug/tumbleweed/repo/oss/  | \n2 | "
     }
    },
    "trees_key": {
@@ -337,64 +402,66 @@
     },
     "rpm-sysimage": {
      "files": 3,
-     "bytes": 14612816,
+     "bytes": 37670912,
      "du_bytes": null
     },
     "zypp-lib": {
-     "files": 2,
-     "bytes": 1170,
-     "du_bytes": null
-    }
-   },
-   "trees_total": 14614012,
-   "trees_du_total": 0
-  },
-  "ubuntu": {
-   "installed": {
-    "total": 87,
-    "by_manager": {
-     "dpkg": 87
-    },
-    "with_summary": 87,
-    "desc_pct": 100.0,
-    "with_size": 87,
-    "with_homepage": 73,
-    "with_maintainer": 87,
-    "bytes_installed": 132672512
-   },
-   "repo": {
-    "manager": "apt",
-    "universe": 83514,
-    "method": "apt-get update -qq; apt-cache pkgnames | wc -l",
-    "detail": {
-     "update_rc": "ok",
-     "names_file_bytes": 1817767,
-     "stats": "Total package names: 182195 (5830 k)\nTotal package structures: 164799 (7251 k)\n  Normal packages: 83058\n  Pure virtual packages: 2296\n  Single virtual packages: 68936\n  Mixed virtual packages: 457\n  Missing: 10052\nTotal distinct source versions: 92307 (2215 k)\nTotal distinct versions: 92307 (8861 k)\nTotal distinct descriptions: 83550 (2005 k)\nTotal dependencies: 535435/135704 (12.9 M)\nTotal ver/file relations: 103819 (1661 k)\nTotal Desc/File relations: 92307 (1477 k)\nTotal Provides mappings: 86542 (2077 k)\nTotal globbed strings: 302417 (7796 k)\nTotal slack space: 88.2 k\nTotal space accounted f"
-    }
-   },
-   "trees_key": {
-    "dpkg-lib": {
-     "files": 417,
-     "bytes": 4243456,
-     "du_bytes": null
-    },
-    "dpkg-status": {
-     "files": 1,
-     "bytes": 80959,
-     "du_bytes": null
-    },
-    "apt-lists": {
-     "files": 0,
-     "bytes": 4096,
-     "du_bytes": null
-    },
-    "apt-cache": {
-     "files": 1,
+     "files": 3,
      "bytes": 12288,
      "du_bytes": null
     }
    },
-   "trees_total": 8383551,
+   "trees_total": 108994586,
+   "trees_du_total": 0
+  },
+  "ubuntu": {
+   "installed": {
+    "total": 685,
+    "by_manager": {
+     "dpkg": 685
+    },
+    "with_summary": 685,
+    "desc_pct": 100.0,
+    "with_size": 685,
+    "with_homepage": 575,
+    "with_maintainer": 685,
+    "bytes_installed": 2625008640
+   },
+   "repo": {
+    "manager": "apt",
+    "universe": 83514,
+    "method": "apt-cache pkgnames | wc -l (VM repo indices, captured 2026-12-26; no refresh)",
+    "detail": {
+     "names_file": "apt-pkgnames.txt",
+     "names_file_bytes": 1817767,
+     "captured_by": "data/programs/ubuntu-26.04-arm64-2026-12-26/os/system/packages/apt-pkgnames.txt",
+     "stats": "Total package names: 182195 (5830 k)\nTotal package structures: 164799 (7251 k)\n  Normal packages: 83058\n  Pure virtual packages: 2296\n  Single virtual packages: 68936\n  Mixed virtual packages: 457\n  Missing: 10052\nTotal distinct source versions: 92291 (2215 k)\nTotal distinct versions: 92291 (8860 k)\nTotal distinct descriptions: 167068 (4010 k)\nTotal dependencies: 535271/135696 (12.9 M)\nTotal ver/file relations: 104417 (1671 k)\nTotal Desc/File relations: 195848 (3134 k)\nTotal Provides mappings: 86529 (2077 k)\nTotal globbed strings: 302409 (7797 k)\nTotal slack space: 91.6 k\nTotal space accounted",
+     "sources": "# Ubuntu sources have moved to the /etc/apt/sources.list.d/ubuntu.sources\n# file, which uses the deb822 format. Use deb822-formatted .sources files\n# to manage package sources in the /etc/apt/sources.list.d/ directory.\n# See the sources.list(5) manual page for details.\nubuntu.sources\n## Note, this file is written by cloud-init on first boot of an instance\n## modifications made here will not surviv"
+    }
+   },
+   "trees_key": {
+    "dpkg-lib": {
+     "files": 2999,
+     "bytes": 39198720,
+     "du_bytes": null
+    },
+    "dpkg-status": {
+     "files": 1,
+     "bytes": 686229,
+     "du_bytes": null
+    },
+    "apt-lists": {
+     "files": 63,
+     "bytes": 179933184,
+     "du_bytes": null
+    },
+    "apt-cache": {
+     "files": 688,
+     "bytes": 1170743296,
+     "du_bytes": null
+    }
+   },
+   "trees_total": 1428179093,
    "trees_du_total": 0
   }
  }

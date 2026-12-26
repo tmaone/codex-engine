@@ -203,8 +203,15 @@ def _apk_rec(fam, d):
 
 def parse_nix(raw, fam):
     """Nix has no per-package description database in the store: names parsed from store paths
-    (<32-char hash>-<name>-<version>); the image profile (`nix-env -q`) is the installed set."""
+    (<32-char hash>-<name>-<version>); the image profile (`nix-env -q`) is the installed set.
+    2-R62: optional raw/pkgs/nix-descriptions.tsv (name-version \\t description) joins the
+    nixpkgs metadata the VM provisioner evaluated for the frame/doc attrs."""
     out = []
+    desc = {}
+    for line in rd(os.path.join(raw, 'pkgs', 'nix-descriptions.tsv')).splitlines():
+        p = line.split('\t', 1)
+        if len(p) == 2 and p[0].strip():
+            desc[p[0].strip()] = p[1].strip()
     profile = [l.strip() for l in rd(os.path.join(raw, 'pkgs', 'nix-env-q.txt')).splitlines() if l.strip()]
     seen = {}
     for line in rd(os.path.join(raw, 'pkgs', 'nix-store-list.txt')).splitlines():
@@ -221,9 +228,10 @@ def parse_nix(raw, fam):
         if key in seen:
             continue
         seen[key] = True
-        out.append(rec(fam, 'nix', name, ver, None, None, None, None, None, None,
+        summary = desc.get('%s-%s' % (name, ver)) or desc.get(name) or None
+        out.append(rec(fam, 'nix', name, ver, summary, None, None, None, None, None,
                        source_db='/nix/store', extra={'store_path': n, 'in_profile': name in profile,
-                                                      'described': False}))
+                                                      'described': bool(summary)}))
     return out
 
 
@@ -313,6 +321,23 @@ def clean_ver(ver, vtxt):
     return ver or 'unknown'
 
 
+DOCS = os.path.join(REPO, 'data', 'docs')
+
+
+def docs_in_store(fam, tool):
+    """True when data/docs/<family>/<section>/<tool>.json (a manager doc record) exists (2-R62)."""
+    d = os.path.join(DOCS, fam)
+    if not os.path.isdir(d):
+        return False
+    try:
+        for sec in os.listdir(d):
+            if os.path.isfile(os.path.join(d, sec, tool + '.json')):
+                return True
+    except OSError:
+        return False
+    return False
+
+
 def managers(raw, fam):
     present = []
     for line in rd(os.path.join(raw, 'managers', 'tools.tsv')).splitlines():
@@ -336,7 +361,8 @@ def managers(raw, fam):
         present.append({'tool': tool, 'path': path, 'version': ver,
                         'man_pages_as_shipped': mans, 'doc_dirs': docs,
                         'help_captured': True, 'help_bytes': hb, 'help_truncated': bool(htrunc),
-                        'card_baseline': base, 'card_dev': dev})
+                        'card_baseline': base, 'card_dev': dev,
+                        'docs_in_store': docs_in_store(fam, tool)})
     names = [m['tool'] for m in present]
     return {'family': fam, 'present': present, 'present_names': names,
             'absent_candidates': [t for t in CANDIDATES if t not in names]}
@@ -348,6 +374,18 @@ def repo(raw, fam):
     rdir = os.path.join(raw, 'pkgs', 'repo')
     out = {'family': fam, 'manager': None, 'universe': None, 'method': None, 'detail': {}}
     files = os.listdir(rdir) if os.path.isdir(rdir) else []
+
+    # 2-R62 VM-sourced: the VM package sweep already captured the repository name universe
+    # (os/system/packages/*-pkgnames.txt) — the host assembler writes vm-repo.json with the
+    # manager, count, method and detail, plus the name list as repo-names.txt.
+    if 'vm-repo.json' in files:
+        try:
+            vm = json.load(open(os.path.join(rdir, 'vm-repo.json')))
+            out.update(manager=vm.get('manager'), universe=vm.get('universe'),
+                       method=vm.get('method'), detail=vm.get('detail') or {})
+        except Exception:  # noqa: BLE001
+            pass
+        return out
 
     def cnt(name):
         t = rd(os.path.join(rdir, name)).strip().split('\n')[0].strip()
@@ -432,9 +470,11 @@ def conf(raw, fam):
             t = 'file'
         elif t == 'l':
             t = 'symlink'
+        # capture columns: path type size mtime mode sha256 restricted link-target
+        # (2-R50's organizer read p[3] (mtime) as the hash; fixed 2-R62 — real sha256 at p[5])
         rows.append({'path': p[0], 'type': t,
                      'size': int(p[2]) if p[2].isdigit() else 0,
-                     'sha256': p[3] if p[3] != '-' else None,
+                     'sha256': p[5] if len(p) > 5 and p[5] not in ('-', '') else None,
                      'restricted': (p[6] == '1') if len(p) > 6 else False,
                      'link_target': p[7] if len(p) > 7 and p[7] else None})
     files = [r for r in rows if r['type'] == 'file']
@@ -487,7 +527,8 @@ def main():
         by_mgr[r['manager']] = by_mgr.get(r['manager'], 0) + 1
     summary = {
         'protocol': '25 §3 (system configuration landscape) / 22 §6 layout — package-manager layer',
-        'round': '2-R50 (package-manager landscape)',
+        'round': ('2-R62 (package-manager landscape, VM)' if rd(os.path.join(raw, 'meta', 'source.txt')).strip() == 'vm'
+                  else '2-R50 (package-manager landscape)'),
         'snapshot': os.path.basename(snap),
         'family': fam,
         'os_release': osr,
@@ -497,6 +538,7 @@ def main():
         'managers': {'present': mg['present_names'], 'count': len(mg['present_names']),
                      'carded_baseline': [m['tool'] for m in mg['present'] if m['card_baseline']],
                      'carded_dev': [m['tool'] for m in mg['present'] if m['card_dev']],
+                     'docs_in_store': [m['tool'] for m in mg['present'] if m.get('docs_in_store')],
                      'uncarded': [m['tool'] for m in mg['present']
                                   if not m['card_baseline'] and not m['card_dev']]},
         'installed': {'total': len(pkgs), 'by_manager': by_mgr, 'with_summary': with_summary,
@@ -508,6 +550,11 @@ def main():
         'trees': {t['name']: {'files': t['files'], 'bytes': t['bytes']}
                   for t in tr['trees'] if t['exists']},
     }
+    src = rd(os.path.join(raw, 'meta', 'source.txt')).strip()
+    if src:
+        summary['source'] = src
+        summary['vm'] = rd(os.path.join(raw, 'meta', 'vm.txt')).strip() or None
+        summary['program_snapshot'] = rd(os.path.join(raw, 'meta', 'program_snapshot.txt')).strip() or None
     json.dump(summary, open(os.path.join(snap, '_snapshot.json'), 'w'), indent=1)
 
     files = []
