@@ -1,0 +1,172 @@
+{
+ "apt_cache_pkgnames": 19469,
+ "apt_commands": [
+  {
+   "command": "env USE=-systemd -sendmail -selinux ACCEPT_KEYWORDS=~arm64 emerge --getbinpkg --usepkgonly --binpkg-respect-use=n --quiet-build=y -q --noreplace app-shells/bash-completion app-portage/gentoolkit sys-apps/man-db sys-apps/man-pages sys-apps/texinfo sys-apps/man-pages-posix",
+   "n": 1,
+   "rc": 0
+  },
+  {
+   "command": "mandb --quiet",
+   "n": 2,
+   "rc": 0
+  }
+ ],
+ "apt_errors": [],
+ "apt_log_bytes": 24116,
+ "base_packages": 294,
+ "doc_packages": [
+  "sys-apps/man-pages-posix"
+ ],
+ "docs_pages_after": 9204,
+ "docs_pages_before": 8053,
+ "docs_sections_after": {
+  "man0p": 82,
+  "man1": 988,
+  "man1p": 175,
+  "man2": 514,
+  "man2const": 341,
+  "man2type": 6,
+  "man3": 10633,
+  "man3attr": 4,
+  "man3const": 18,
+  "man3head": 2,
+  "man3p": 882,
+  "man3type": 87,
+  "man4": 40,
+  "man5": 280,
+  "man6": 1,
+  "man7": 438,
+  "man8": 403
+ },
+ "docs_sections_before": {
+  "man1": 977,
+  "man2": 514,
+  "man2const": 341,
+  "man2type": 6,
+  "man3": 10633,
+  "man3attr": 4,
+  "man3const": 18,
+  "man3head": 2,
+  "man3type": 87,
+  "man4": 40,
+  "man5": 279,
+  "man6": 1,
+  "man7": 438,
+  "man8": 403
+ },
+ "docs_suppression_file_removed": null,
+ "expected_doc_versions": {
+  "man-db": "2.13.3",
+  "man-pages": "6.17",
+  "man-pages-posix": "2017a",
+  "texinfo": "7.3"
+ },
+ "family": "gentoo",
+ "finished": "2026-12-26T06:00:48Z",
+ "frame_alignment": {
+  "after": {
+   "excluded_container_only": [],
+   "excluded_count": 0,
+   "extra_vm_only_count": 5,
+   "extra_vm_only_sample": [
+    "app-admin/sudo",
+    "sys-apps/man-pages-posix",
+    "sys-fs/growpart",
+    "sys-libs/libselinux",
+    "sys-libs/libsepol"
+   ],
+   "frame_metapackages": [
+    "app-shells/bash-completion",
+    "app-portage/gentoolkit",
+    "sys-apps/man-db",
+    "sys-apps/man-pages",
+    "sys-apps/texinfo"
+   ],
+   "missing": [],
+   "missing_all_container_only": [],
+   "missing_count": 0,
+   "missing_installable": [],
+   "missing_uninstallable": [],
+   "target_installed": 294,
+   "target_package_db": "data/programs/gentoo-arm64-2026-12-23/os/package-db/packages.tsv",
+   "target_snapshot": "gentoo-arm64-2026-12-23",
+   "verdict": "aligned",
+   "vm_installed": 299
+  },
+  "before": {
+   "excluded_container_only": [],
+   "excluded_count": 0,
+   "extra_vm_only_count": 5,
+   "extra_vm_only_sample": [
+    "app-admin/sudo",
+    "sys-apps/man-pages-posix",
+    "sys-fs/growpart",
+    "sys-libs/libselinux",
+    "sys-libs/libsepol"
+   ],
+   "frame_metapackages": [
+    "app-shells/bash-completion",
+    "app-portage/gentoolkit",
+    "sys-apps/man-db",
+    "sys-apps/man-pages",
+    "sys-apps/texinfo"
+   ],
+   "missing": [],
+   "missing_all_container_only": [],
+   "missing_count": 0,
+   "missing_installable": [],
+   "missing_uninstallable": [],
+   "target_installed": 294,
+   "target_package_db": "data/programs/gentoo-arm64-2026-12-23/os/package-db/packages.tsv",
+   "target_snapshot": "gentoo-arm64-2026-12-23",
+   "verdict": "aligned",
+   "vm_installed": 299
+  }
+ },
+ "frame_packages": [
+  "app-shells/bash-completion",
+  "app-portage/gentoolkit",
+  "sys-apps/man-db",
+  "sys-apps/man-pages",
+  "sys-apps/texinfo"
+ ],
+ "kernel": "Linux gentoo 6.18.68-gentoo-dist #1 SMP PREEMPT_DYNAMIC Mon Dec 21 03:21:33 UTC 2026 aarch64 GNU/Linux",
+ "os_release": {
+  "ANSI_COLOR": "'1;32'",
+  "BUG_REPORT_URL": "'https://bugs.gentoo.org/'",
+  "HOME_URL": "'https://www.gentoo.org/'",
+  "ID": "'gentoo'",
+  "NAME": "'Gentoo'",
+  "PRETTY_NAME": "'Gentoo Linux'",
+  "SUPPORT_URL": "'https://www.gentoo.org/support/'",
+  "VERSION": "'2.18'",
+  "VERSION_ID": "'2.18'"
+ },
+ "owner": "emerge",
+ "packages_added": 6,
+ "packages_after": 302,
+ "packages_before": 296,
+ "pin": {
+  "image_url": "https://distfiles.gentoo.org/releases/arm64/autobuilds/20261220T234601Z/stage3-arm64-openrc-20261220T234601Z.tar.xz",
+  "release": "rolling",
+  "release_date": "2026-12-26",
+  "sha256": "6352622d47a5b49abbc576101e311d99783ff36be068982444ff5cc2f42e4f60",
+  "template": "experimental/gentoo.yaml"
+ },
+ "programs_after": 4864,
+ "programs_before": 4790,
+ "protocol": "32 \u00a74 (provision)",
+ "recorded_at": "2026-12-26T06:00:48Z",
+ "round": "2-R52",
+ "started": "2026-12-26T05:59:48Z",
+ "versions": {
+  "app-portage/gentoolkit": "0.8.2",
+  "app-shells/bash-completion": "2.18.0",
+  "sys-apps/man-db": "2.13.3",
+  "sys-apps/man-pages": "6.17-r1",
+  "sys-apps/man-pages-posix": "2013a",
+  "sys-apps/texinfo": "7.3"
+ },
+ "vm": "codex-gentoo"
+}

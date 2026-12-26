@@ -200,6 +200,38 @@
     "reason": "package version skew: man5/lesskey.5.gz ships in the container image's less 710-2.fc45; the VM's pinned cloud image has less 704-4.fc45 which has lesskey.1 only (not in the VM man tar); recovered by a later pin/upgrade of the image"
    }
   ],
+  "gentoo": [
+   {
+    "kind": "doc",
+    "name": "man3/OPENSSL_VERSION_MINOR.3ossl",
+    "reason": "case-collision alias on the case-insensitive macOS host: the container's dev-libs/openssl 3.5.10 man3 ships the name as a .so alias (OPENSSL_VERSION_MINOR/OPENSSL_version_build_metadata/OSSL_TRACE_BEGIN spellings); the VM's dev-libs/openssl 3.6.x man tar carries the other case spelling, organize keeps one and the VM snapshot stores man3/OPENSSL_version_minor.3ossl; both spellings alias the same page"
+   },
+   {
+    "kind": "doc",
+    "name": "man3/OPENSSL_version_build_metadata.3ossl",
+    "reason": "case-collision alias on the case-insensitive macOS host: the container's dev-libs/openssl 3.5.10 man3 ships the name as a .so alias (OPENSSL_VERSION_MINOR/OPENSSL_version_build_metadata/OSSL_TRACE_BEGIN spellings); the VM's dev-libs/openssl 3.6.x man tar carries the other case spelling, organize keeps one and the VM snapshot stores man3/OPENSSL_VERSION_BUILD_METADATA.3ossl; both spellings alias the same page"
+   },
+   {
+    "kind": "doc",
+    "name": "man3/OPENSSL_version_patch.3ossl",
+    "reason": "case-collision alias on the case-insensitive macOS host: the container's dev-libs/openssl 3.5.10 man3 ships the name as a .so alias (OPENSSL_VERSION_MINOR/OPENSSL_version_build_metadata/OSSL_TRACE_BEGIN spellings); the VM's dev-libs/openssl 3.6.x man tar carries the other case spelling, organize keeps one and the VM snapshot stores man3/OPENSSL_VERSION_PATCH.3ossl; both spellings alias the same page"
+   },
+   {
+    "kind": "doc",
+    "name": "man3/OPENSSL_version_pre_release.3ossl",
+    "reason": "case-collision alias on the case-insensitive macOS host: the container's dev-libs/openssl 3.5.10 man3 ships the name as a .so alias (OPENSSL_VERSION_MINOR/OPENSSL_version_build_metadata/OSSL_TRACE_BEGIN spellings); the VM's dev-libs/openssl 3.6.x man tar carries the other case spelling, organize keeps one and the VM snapshot stores man3/OPENSSL_VERSION_PRE_RELEASE.3ossl; both spellings alias the same page"
+   },
+   {
+    "kind": "doc",
+    "name": "man3/OSSL_TRACE_BEGIN.3ossl",
+    "reason": "case-collision alias on the case-insensitive macOS host: the container's dev-libs/openssl 3.5.10 man3 ships the name as a .so alias (OPENSSL_VERSION_MINOR/OPENSSL_version_build_metadata/OSSL_TRACE_BEGIN spellings); the VM's dev-libs/openssl 3.6.x man tar carries the other case spelling, organize keeps one and the VM snapshot stores man3/OSSL_trace_begin.3ossl; both spellings alias the same page"
+   },
+   {
+    "kind": "doc",
+    "name": "man3/OSSL_TRACE_STRING.3ossl",
+    "reason": "case-collision alias on the case-insensitive macOS host: the container's dev-libs/openssl 3.5.10 man3 ships the name as a .so alias (OPENSSL_VERSION_MINOR/OPENSSL_version_build_metadata/OSSL_TRACE_BEGIN spellings); the VM's dev-libs/openssl 3.6.x man tar carries the other case spelling, organize keeps one and the VM snapshot stores man3/OSSL_trace_string.3ossl; both spellings alias the same page"
+   }
+  ],
   "opensuse-tumbleweed": [
    {
     "kind": "program",

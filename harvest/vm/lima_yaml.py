@@ -39,6 +39,9 @@ def main():
         "base:",
         "- template:" + tmpl,
         "vmType: " + vmtype,
+        # the gentoo template sets `mountType: 9p` (qemu-only); the VZ driver rejects it even
+        # with no mounts (2-R58): pin the mount type to the driver's own (virtiofs)
+        ("mountType: virtiofs" if vmtype == "vz" else "mountType: 9p"),
         "os: Linux",
         "arch: " + p["arch"],
         "cpus: %d" % cpus,

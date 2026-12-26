@@ -1,0 +1,21 @@
+{
+ "at": "2026-12-26T06:23:51Z",
+ "disk_file_mib": {
+  "allocated_after": 3025,
+  "allocated_before": 3456,
+  "apparent": 28672,
+  "reclaimed": 431
+ },
+ "family": "gentoo",
+ "fstrim_log": "data/vm/trim-gentoo.fstrim.txt",
+ "instance_dir_mib": {
+  "after_fstrim_running": 3046,
+  "after_stop": 3046,
+  "before": 3477,
+  "reclaimed": 431
+ },
+ "protocol": "32 \u00a76 (trim)",
+ "round": "2-R52",
+ "vm": "codex-gentoo",
+ "vm_state": "stopped (left present for iteration)"
+}

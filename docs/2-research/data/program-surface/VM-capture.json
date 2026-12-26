@@ -761,6 +761,200 @@
    },
    "vm": "codex-fedora-45"
   },
+  "gentoo": {
+   "capture_date": "2026-12-26",
+   "curated_bytes": 379182088,
+   "docs": {
+    "completions_attached": 167,
+    "doc_files": 2436,
+    "info": 106,
+    "os_man_pages": 14885,
+    "parse_ready": true,
+    "sections": {
+     "man0p": 82,
+     "man1": 988,
+     "man1p": 175,
+     "man2": 514,
+     "man2const": 341,
+     "man2type": 6,
+     "man3": 10624,
+     "man3attr": 4,
+     "man3const": 18,
+     "man3head": 2,
+     "man3p": 882,
+     "man3type": 87,
+     "man4": 40,
+     "man5": 280,
+     "man6": 1,
+     "man7": 438,
+     "man8": 403
+    }
+   },
+   "family": "gentoo",
+   "finished": "2026-12-26T06:20:28Z",
+   "packages": {
+    "apt_manual": null,
+    "apt_pkgnames": null,
+    "installed": "302",
+    "repo_pkg_names": "19469"
+   },
+   "pin": {
+    "image_url": "https://distfiles.gentoo.org/releases/arm64/autobuilds/20261220T234601Z/stage3-arm64-openrc-20261220T234601Z.tar.xz",
+    "release": "rolling",
+    "release_date": "2026-12-26",
+    "sha256": "6352622d47a5b49abbc576101e311d99783ff36be068982444ff5cc2f42e4f60",
+    "template": "experimental/gentoo.yaml"
+   },
+   "programs": {
+    "added_for_docs": 20,
+    "help_forms": 10,
+    "owner_db": "emerge",
+    "system_internal": 14,
+    "total": 1525,
+    "unique_names": 1525,
+    "with_help_capture": 1473,
+    "with_man": 882
+   },
+   "protocol": "32 \u00a74 (capture)",
+   "raw_bytes": 218440089,
+   "recorded_at": "2026-12-26T06:22:37Z",
+   "round": "2-R52",
+   "services": {
+    "by_manager": {
+     "openrc": 54,
+     "systemd": 20
+    },
+    "etc": {
+     "bytes": 14992720,
+     "content_copied": 277,
+     "entries": 582,
+     "files": 297,
+     "restricted": 12,
+     "symlinks": 285,
+     "top_dirs": {
+      ".pwd.lock": 1,
+      "DIR_COLORS": 1,
+      "bash": 5,
+      "bash_completion.d": 1,
+      "bindresvport.blacklist": 1,
+      "ca-certificates.conf": 1,
+      "conf.d": 29,
+      "cron.daily": 2,
+      "eclean": 2,
+      "env.d": 17,
+      "fonts": 13,
+      "init.d": 55,
+      "logrotate.d": 3,
+      "pam.d": 31,
+      "portage": 17,
+      "profile.d": 5,
+      "runlevels": 35,
+      "sandbox.d": 3,
+      "security": 2,
+      "sgml": 7,
+      "skel": 3,
+      "ssh": 17,
+      "ssl": 246,
+      "udev": 3,
+      "xml": 6
+     }
+    },
+    "recorded": 74,
+    "units_extract": {
+     "dirs": 28,
+     "files": 251,
+     "skipped": 0,
+     "symlinks": 110
+    }
+   },
+   "snapshot": "gentoo-arm64-2026-12-26",
+   "source": "vm",
+   "started": "2026-12-26T06:19:10Z",
+   "subcommands": {
+    "depth2_candidates": 0,
+    "depth2_nodes_with_candidates": 0,
+    "depth2_tasks_pending": 0,
+    "empty_all_streams": 13,
+    "help_like_depth1": 305,
+    "help_like_depth2": 0,
+    "nodes_depth1": 118,
+    "nodes_depth1_with_any_help_like": 118,
+    "nodes_depth2": 0,
+    "nodes_depth2_with_any_help_like": 0,
+    "probes_depth1": 472,
+    "probes_depth2": 0,
+    "programs_probed": 25,
+    "records": 472,
+    "timeouts": 3,
+    "truncated": 0
+   },
+   "system": {
+    "areas": {
+     "devices": {
+      "bytes": 116922,
+      "entries": 8,
+      "files": 8
+     },
+     "etc-extra": {
+      "bytes": 27868779,
+      "entries": 4,
+      "files": 146
+     },
+     "kernel": {
+      "bytes": 377024,
+      "entries": 12,
+      "files": 12
+     },
+     "logging": {
+      "bytes": 1095,
+      "entries": 4,
+      "files": 4
+     },
+     "network": {
+      "bytes": 4063,
+      "entries": 12,
+      "files": 12
+     },
+     "packages": {
+      "bytes": 532404,
+      "entries": 11,
+      "files": 24
+     },
+     "pam": {
+      "bytes": 21084,
+      "entries": 10,
+      "files": 10
+     },
+     "state": {
+      "bytes": 9439,
+      "entries": 11,
+      "files": 11
+     },
+     "time": {
+      "bytes": 567,
+      "entries": 6,
+      "files": 6
+     }
+    },
+    "cmdline": "BOOT_IMAGE=/kernel-6.18.68-gentoo-dist root=UUID=cac7bb55-c00d-4a7f-91fc-eb736fe08045 ro console=ttyAMA0 console=hvc0 net.ifnames=0 ",
+    "etc_extra_entries": "213",
+    "init": "init",
+    "kernel": "6.18.68-gentoo-dist",
+    "locale": "",
+    "locales_available": "3",
+    "modprobe_files": "5",
+    "modules_loaded": "27",
+    "net_interfaces": "3",
+    "pam_modules": "49",
+    "pam_profiles": "31",
+    "sys_class_count": "63",
+    "sysctl_keys": "1041",
+    "systemd_state": null,
+    "timezone": "/usr/share/zoneinfo/Factory",
+    "udev_rule_files": "126"
+   },
+   "vm": "codex-gentoo"
+  },
   "opensuse-tumbleweed": {
    "capture_date": "2026-12-26",
    "curated_bytes": 287521683,
@@ -1145,5 +1339,5 @@
  },
  "protocol": "32",
  "round": "2-R52",
- "updated_at": "2026-12-26T04:21:03Z"
+ "updated_at": "2026-12-26T06:22:37Z"
 }

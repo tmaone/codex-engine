@@ -1,10 +1,10 @@
 # R-PROG-SUBCOMMANDS-gentoo — subcommand help pass (phase 2, gentoo)
 
-**Snapshot:** `data/programs/gentoo-arm64-2026-12-23/` (git-ignored) · **Protocol:** `docs/3-implementation/22-program-surface-dataset-protocol.md` §4 step 4, §11 (subcommands: not capped)
+**Snapshot:** `data/programs/gentoo-arm64-2026-12-26/` (git-ignored) · **Protocol:** `docs/3-implementation/22-program-surface-dataset-protocol.md` §4 step 4, §11 (subcommands: not capped)
 **Harness:** `harvest/{extract_subcommands.py, organize_subcommands.py, probe_subcommands.sh, run_subcommands.sh, subcommands_report.py}`
 
 ```
-sh harvest/run_subcommands.sh gentoo gentoo/stage3:latest none data/programs/gentoo-arm64-2026-12-23
+sh harvest/run_subcommands.sh gentoo <image> none data/programs/gentoo-arm64-2026-12-26
 ```
 
 Same image, same `prep-gentoo.sh` as the phase-1 harvest, fresh container (`sub-gentoo`), then the
@@ -41,32 +41,31 @@ in-container probe `probe_subcommands.sh` (1 s timeout, stdin `/dev/null`, `ulim
 
 | metric | value |
 |---|---|
-| programs with a help capture | 1438 |
-| programs with a command list (candidates found) | 26 |
-| candidate subcommands | 137 |
+| programs with a help capture | 1473 |
+| programs with a command list (candidates found) | 25 |
+| candidate subcommands | 119 |
 | — from multicall applet runs (none) | 0 |
-| — from command tables / usage alternations | 137 |
-| programs probed | 26 |
-| depth-1 nodes probed | 135 |
-| depth-1 probes (4 forms each) | 540 |
-| depth-2 nodes probed | 53 |
-| depth-2 probes | 212 |
-| probes total | 752 |
-| depth-1 nodes with a help-like hit (≥1 of 4 forms) | 134 |
-| depth-2 nodes with a help-like hit | 53 |
-| help-like probes (form level) | 337 / 57 |
-| depth-1 nodes that expanded to a depth-2 list | 14 |
-| depth-2 candidates probed | 53 |
+| — from command tables / usage alternations | 119 |
+| programs probed | 25 |
+| depth-1 nodes probed | 118 |
+| depth-1 probes (4 forms each) | 472 |
+| depth-2 nodes probed | 0 |
+| depth-2 probes | 0 |
+| probes total | 472 |
+| depth-1 nodes with a help-like hit (≥1 of 4 forms) | 118 |
+| depth-2 nodes with a help-like hit | 0 |
+| help-like probes (form level) | 305 / 0 |
+| depth-1 nodes that expanded to a depth-2 list | 0 |
+| depth-2 candidates probed | 0 |
 | timeouts (rc 124) | 3 |
-| probes empty on both streams | 22 |
-| probes truncated at 256 KiB | 1 |
+| probes empty on both streams | 13 |
+| probes truncated at 256 KiB | 0 |
 
 ## Top programs by probed subcommand nodes
 
 | program | depth-1 nodes | nodes with help-like output | depth-2 nodes | depth-2 nodes with help-like output | kind |
 |---|---|---|---|---|---|
 | `q` | 18 | 18 | 0 | 0 |  |
-| `eselect` | 17 | 16 | 53 | 53 |  |
 | `emaint` | 11 | 11 | 0 | 0 |  |
 | `udevadm` | 11 | 11 | 0 | 0 |  |
 | `gpg-wks-client` | 10 | 10 | 0 | 0 |  |
@@ -75,10 +74,11 @@ in-container probe `probe_subcommands.sh` (1 s timeout, stdin `/dev/null`, `ulim
 | `kernel-config` | 6 | 6 | 0 | 0 |  |
 | `wheel` | 6 | 6 | 0 | 0 |  |
 | `e4crypt` | 4 | 4 | 0 | 0 |  |
+| `hatchling` | 4 | 4 | 0 | 0 |  |
 
 All programs with a command list (depth-1 nodes probed / nodes with help-like output):
 
-`q` 18/18, `eselect` 17/16, `emaint` 11/11, `udevadm` 11/11, `gpg-wks-client` 10/10, `gpg-error` 7/7, `blkzone` 6/6, `kernel-config` 6/6, `wheel` 6/6, `e4crypt` 4/4, `hatchling` 4/4, `iptunnel` 4/4, `rc-config` 4/4, `profile-config` 3/3, `rfkill` 3/3, `tput` 3/3, `coresched` 2/2, `eclean` 2/2, `eshowkw` 2/2, `gnupg-key-manage` 2/2, `routel` 2/2, `setuptools-scm` 2/2, `systemd-hwdb` 2/2, `vcs-versioning` 2/2, `kmod` 1/1, `portageq` 1/1
+`q` 18/18, `emaint` 11/11, `udevadm` 11/11, `gpg-wks-client` 10/10, `gpg-error` 7/7, `blkzone` 6/6, `kernel-config` 6/6, `wheel` 6/6, `e4crypt` 4/4, `hatchling` 4/4, `iptunnel` 4/4, `rc-config` 4/4, `profile-config` 3/3, `rfkill` 3/3, `tput` 3/3, `coresched` 2/2, `eclean` 2/2, `eshowkw` 2/2, `gnupg-key-manage` 2/2, `routel` 2/2, `setuptools-scm` 2/2, `systemd-hwdb` 2/2, `vcs-versioning` 2/2, `kmod` 1/1, `portageq` 1/1
 
 ## Failures and caveats
 
@@ -89,7 +89,7 @@ All programs with a command list (depth-1 nodes probed / nodes with help-like ou
   processes and are safe to skip: `killall5` and `linuxrc` (busybox init alias — `busybox linuxrc -h`
   halted the probe shell in the first Ubuntu run; the probe checks the deny list on the subcommand token too).
 - 0 programs had candidates but **no** help-like output on any of the 4 forms: none.
-- Timeouts (rc 124): 3 probes; empty on both streams: 22 probes.
+- Timeouts (rc 124): 3 probes; empty on both streams: 13 probes.
 - Multicall programs (`busybox`, `coreutils`) contribute applet names parsed from the comma-separated
   `Currently defined functions:` block; `busybox <applet> --help` is applet help, not a subcommand tree,
   and is reported as `multicall` above so it can be excluded from subcommand statistics.

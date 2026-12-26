@@ -163,8 +163,41 @@ FAMILIES = {
     "gentoo": {
         "distro": "gentoo", "version": "rolling", "owner": "emerge",
         "template": "experimental/gentoo.yaml", "expected_version_id": None,
-        "container_snapshot": "gentoo-arm64-2026-12-23", "frame_packages": [],
-        "doc_packages": ["man-pages-posix"],
+        "container_snapshot": "gentoo-arm64-2026-12-23",
+        # container frame (harvest/prep-gentoo.sh): the official gentoo/stage3 openrc image
+        # already ships man-db / man-pages / texinfo; prep adds bash-completion + gentoolkit
+        "frame_packages": ["app-shells/bash-completion", "app-portage/gentoolkit",
+                           "sys-apps/man-db", "sys-apps/man-pages", "sys-apps/texinfo"],
+        "doc_packages": ["sys-apps/man-pages-posix"],
+        # the official arm64 binhost carries man-pages-posix 2013a (2-R45's 2017a was the Fedora
+        # rpm fetch; sys-apps/man-pages 6.17-r1 is what the container frame holds)
+        "doc_package_versions_expected": {"man-pages": "6.17", "man-db": "2.13.3",
+                                          "texinfo": "7.3", "man-pages-posix": "2013a"},
+        # emerge has no doc-stripping switch; the stage3 ships its docs (man-db + man-pages)
+        "docs_suppression_file": None,
+        # the Lima experimental/gentoo.yaml template has ONE image, x86_64 only (qemu, amd64
+        # openstack) — no aarch64 entry.  Gentoo releng's only aarch64 disk image
+        # (releases/arm64/autobuilds/20261220T234601Z/di-arm64-cloudinit-20261220T234601Z.qcow2,
+        # sha256 f0f7263f…, 1.19 GB) is built from the systemd profile (make.profile ->
+        # .../23.0/systemd, sys-apps/systemd-261.2) and carries no OpenRC init; the container
+        # snapshot is the official stage3 OpenRC image.  The image is therefore built from the
+        # official stage3-arm64-openrc tarball by harvest/vm/gentoo_img_build.sh (the Arch
+        # precedent, 2-R55): OpenRC + GRUB arm64-efi + gentoo-kernel-bin + cloud-init NoCloud.
+        "local_image": {
+            "image_file": "gentoo-openrc-arm64-cloudimg-2026-12-26.qcow2",
+            "resolved_by": "built-from-official-stage3",
+            "release": "rolling", "release_date": "2026-12-26",
+            "source_tarball_url": "https://distfiles.gentoo.org/releases/arm64/autobuilds/20261220T234601Z/stage3-arm64-openrc-20261220T234601Z.tar.xz",
+            "source_tarball_mirror": "https://gentoo.osuosl.org/releases/arm64/autobuilds/20261220T234601Z/stage3-arm64-openrc-20261220T234601Z.tar.xz",
+            "source_tarball_file": "stage3-arm64-openrc-20261220T234601Z.tar.xz",
+            "source_tarball_sha256": "78769068434c7378f0628b1b5e054ac3d57022107358073853b68c37de6341cb",
+            "source_tarball_bytes": 247971820,
+            "source_tarball_date": "2026-12-20",
+            "builder": "harvest/vm/gentoo_img_build.sh",
+            "layout": "GPT: 512 MiB FAT32 ESP (releng GRUB arm64-efi removable EFI/BOOT/BOOTAA64.EFI + /boot/grub/arm64-efi, /boot/kernel-6.18.68-gentoo-dist + initramfs-6.18.68-gentoo-dist.img, manual grub.cfg with net.ifnames=0) + 7 GiB ext4 root taken from the official di-arm64-cloudinit image (kernel, initramfs, GRUB and /usr/lib/modules/6.18.68-gentoo-dist are the releng systemd-profile artefacts — the arm64 binhost has no sys-kernel/gentoo-kernel-bin); OpenRC (PID 1 sysvinit -> openrc, udev-init-scripts), sshd + dhcpcd in the default runlevel (netifrc config_eth0=dhcp), virtio_pci/virtio_mmio/virtio_net in /etc/conf.d/modules (udev coldplug did not load virtio_net under VZ), sudo 1.9.17_p2 + growpart 0.0.32-r1 + libselinux/libsepol (--nodeps binpkgs: a full resolution of sudo pulls virtual/mta->nullmailer->virtual/logger->systemd), Lima user mds (uid 1000, wheel/users, NOPASSWD sudo) + the host's Lima public key baked in /home/mds/.ssh/authorized_keys (cloud-init is ~arm64 and absent from the binhost: no cloud-init on this image), no ssh host keys / empty machine-id",
+            "provenance": "official Gentoo stage3-arm64-openrc tarball (distfiles.gentoo.org/releases/arm64/autobuilds/20261220T234601Z) + official arm64 binhost (distfiles.gentoo.org/releases/arm64/binpackages/23.0/arm64, openrc 23.0 profile)",
+            "rejected": "Lima experimental/gentoo.yaml has no aarch64 image (one x86_64 qemu/amd64 openstack image: gentoo-openstack-amd64-default-latest.qcow2, no digest, vmType qemu); the only official aarch64 cloud image (di-arm64-cloudinit-20261220T234601Z.qcow2, sha256 f0f7263f18b4c0bb7021e46aa1e124658f3730c9171d6ae7217ed4e4c6e42451) is systemd-profile (make.profile -> 23.0/systemd, sys-apps/systemd-261.2)",
+        },
     },
 }
 

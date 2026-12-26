@@ -47,7 +47,22 @@ Reports: `docs/2-research/2-R52-vm-pipeline-ubuntu.md` (pipeline, Ubuntu 26.04),
 `docs/2-research/2-R53-vm-fedora.md` (Fedora 45), `docs/2-research/2-R54-vm-debian.md` (Debian 13),
 `docs/2-research/2-R55-vm-arch.md` (Arch Linux ARM, built image),
 `docs/2-research/2-R56-vm-opensuse.md` (openSUSE Tumbleweed, zypper),
-`docs/2-research/2-R57-vm-alpine.md` (Alpine 3.24, apk + OpenRC, container snapshot under `data/container-extension/`).
+`docs/2-research/2-R57-vm-alpine.md` (Alpine 3.24, apk + OpenRC, container snapshot under `data/container-extension/`),
+`docs/2-research/2-R58-vm-gentoo.md` (Gentoo arm64, emerge + OpenRC, **built image** from the official stage3
+`openrc` tarball — the Lima `experimental/gentoo.yaml` template is x86_64-only and Gentoo's only aarch64 cloud image
+is systemd-profile).
+
+Gentoo notes (2-R58): `experimental/gentoo.yaml` sets `vmType: qemu` + `mountType: 9p` (the VZ driver rejects 9p,
+`lima_yaml.py` now pins `mountType: virtiofs` for `vz`); the image is built by `gentoo_img_build.sh` from
+`stage3-arm64-openrc` + the releng boot artefacts (kernel/initramfs/GRUB/modules) of the official `di-arm64-cloudinit`
+qcow2 (`gentoo_ref_extract.sh`), with `gentoo_finalize_img.sh` to apply the Lima user/SSH block to a finished qcow2;
+`gentoo_build_vm.sh` drives the whole build inside a helper VM (download the reference image, extract, build) and
+`gentoo_cleanup.sh` / `gentoo_reset.sh` clear the helper's `/var/tmp` build workspace;
+`/etc/conf.d/modules` must load `virtio_pci virtio_mmio virtio_net` and the cmdline needs `net.ifnames=0`; the Lima user
+is `usermod -p '*'` (a password-locked account is refused by sshd); the official arm64 binhost is systemd-profile USE,
+so sudo/growpart are merged `--nodeps` (a full resolution reaches `virtual/logger -> systemd`); `/bin/halt.sh` (execs
+`/sbin/poweroff`) powered the guest off during the first sweep and is on the deny list, as are `revdep-rebuild.sh`,
+`openrc-shutdown`, `openrc-init`, `eselect`, `etc-update`, `dispatch-conf`, `env-update`, `emerge-webrsync`, `gcc-config`.
 
 Alpine notes (2-R57): no systemd — init is busybox `init` under OpenRC (`openrc_state` from `rc-status
 --all`, `init_manager` fact; busybox `ps` has no `-p`, so init is read from `/proc/1/comm`); busybox

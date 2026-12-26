@@ -115,6 +115,18 @@ case "$OWNER" in
     fact repo_pkg_names "$(cat "$M/vm-repo-pkgnames-count.txt")"
     fact apk_version "$(apk --version 2>/dev/null | head -1)"
     ;;
+  emerge)
+    # Gentoo: the installed set is the vdb (/var/db/pkg/<cat>/<pkg-ver>); the universe is the
+    # binhost index (or the ebuild tree) counted by the provisioner -> repo_pkgnames.txt
+    ls -d /var/db/pkg/*/* 2>/dev/null | wc -l | tr -d ' ' >"$M/vm-installed-count.txt"
+    fact installed_packages "$(cat "$M/vm-installed-count.txt")"
+    if [ -f "$OUT/meta/repo_pkgnames.txt" ]; then
+      fact repo_pkg_names "$(grep -c '' "$OUT/meta/repo_pkgnames.txt")"
+    elif [ -f /var/tmp/codex-prov/meta/apt_pkgnames_count.txt ]; then
+      fact repo_pkg_names "$(cat /var/tmp/codex-prov/meta/apt_pkgnames_count.txt)"
+    fi
+    fact emerge_version "$(emerge --version 2>/dev/null | head -1)"
+    ;;
 esac
 # ---- block devices / filesystem -------------------------------------------
 df -h / >"$M/vm-df.txt" 2>&1 || true

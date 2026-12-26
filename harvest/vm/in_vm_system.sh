@@ -303,6 +303,36 @@ case "${OWNER:-}" in
     fact repo_pkg_names "$(grep -c '' "$S/packages/repo-pkgnames.txt" 2>/dev/null)"
     fact apk_version "$(apk --version 2>/dev/null | head -1)"
     ;;
+  emerge)
+    # Gentoo (portage 3 + /var/db/pkg): installed set, world, make.conf/profile/binrepos,
+    # emerge --info, ebuild tree names (= the repository universe) and the binhost index.
+    ls -d /var/db/pkg/*/* 2>/dev/null | sed 's#^/var/db/pkg/##' | LC_ALL=C sort >"$S/packages/portage-packages.tsv"
+    cp /var/lib/portage/world "$S/packages/portage-world.txt" 2>/dev/null || true
+    cp /etc/portage/make.conf "$S/packages/portage-make.conf.txt" 2>/dev/null || true
+    readlink -f /etc/portage/make.profile >"$S/packages/portage-profile.txt" 2>&1
+    cap 1024 "$S/packages/portage-emerge-info.txt" emerge --info
+    cap 512 "$S/packages/portage-version.txt" emerge --version
+    cp -R /etc/portage "$S/packages/portage.d" 2>/dev/null || true
+    ls -la /var/db/pkg /var/cache/binhost/gentoo /var/cache/distfiles /var/tmp/portage >"$S/packages/portage-db-listing.txt" 2>&1
+    ls -la /var/db/repos/gentoo >"$S/packages/portage-repo-listing.txt" 2>&1
+    # repository package names: <cat>/<pkg> of every ebuild in the synced tree
+    find /var/db/repos/gentoo -maxdepth 3 -name '*.ebuild' 2>/dev/null \
+      | sed 's#^/var/db/repos/gentoo/##; s#/[^/]*\.ebuild$##' | LC_ALL=C sort -u >"$S/packages/repo-pkgnames.txt"
+    # binhost index (official arm64 binpackages): distinct CPV names available as binaries
+    : >"$S/packages/binhost-pkgnames.txt"
+    for f in /var/cache/binhost/gentoo/Packages /var/cache/binhost/gentoo/Packages.gz; do
+      [ -f "$f" ] || continue
+      case "$f" in
+        *.gz) gzip -dc "$f" 2>/dev/null ;;
+        *) cat "$f" 2>/dev/null ;;
+      esac | sed -n 's/^CPV: //p' | sed 's#-[0-9][^-]*\(-r[0-9]\+\)\?$##' | LC_ALL=C sort -u >>"$S/packages/binhost-pkgnames.txt"
+      break
+    done
+    fact installed_packages "$(grep -c '' "$S/packages/portage-packages.tsv" 2>/dev/null)"
+    fact repo_pkg_names "$(grep -c '' "$S/packages/repo-pkgnames.txt" 2>/dev/null)"
+    fact binhost_pkg_names "$(grep -c '' "$S/packages/binhost-pkgnames.txt" 2>/dev/null)"
+    fact emerge_version "$(emerge --version 2>/dev/null | head -1)"
+    ;;
 esac
 
 # ---- extra /etc trees (tar, filtered: no machine-id / no secrets) ---------
@@ -318,6 +348,7 @@ esac
     etc/locale.conf etc/vconsole.conf etc/kdump etc/chrony.conf etc/chrony.keys etc/ssh/sshd_config \
     etc/pacman.conf etc/pacman.d etc/systemd/boot etc/mkinitcpio.conf etc/mkinitcpio.conf.d etc/makepkg.conf \
     etc/zypp etc/apk etc/conf.d etc/init.d etc/runlevels etc/periodic etc/crontabs \
+    etc/portage etc/gentoo-release etc/rc.conf etc/kernel etc/modprobe.d etc/sandbox.d etc/udev etc/mke2fs.conf \
     2>"$S/etc-extra/tar.err" ) || true
 ( cd / && tar -tf "$S/etc-extra/etc-extra.tar" 2>/dev/null | wc -l | tr -d ' ' >"$S/etc-extra/etc-extra-entries.txt" )
 fact etc_extra_entries "$(cat "$S/etc-extra/etc-extra-entries.txt" 2>/dev/null)"

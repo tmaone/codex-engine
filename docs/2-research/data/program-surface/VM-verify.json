@@ -2267,6 +2267,435 @@
    },
    "verified_at": "2026-12-26T01:55:53Z"
   },
+  "gentoo": {
+   "blocking": [],
+   "checks": [
+    {
+     "detail": "programs 1525 (floor 1476), docs pages 14885, services 74, init=init (openrc), state=running",
+     "docs_pages": 14885,
+     "id": "non_empty",
+     "init": "init",
+     "init_manager": "openrc",
+     "kernel": "6.18.68-gentoo-dist",
+     "ok": true,
+     "openrc_state": "running",
+     "programs": 1525,
+     "programs_floor": 1476,
+     "services": 74,
+     "systemd_state": ""
+    },
+    {
+     "detail": "VM 1525 vs container 1476 names: lost 0 (documented removals 0), new 49",
+     "documented_removals": [],
+     "id": "superset_programs",
+     "lost": [],
+     "lost_count": 0,
+     "new_count": 49,
+     "ok": true
+    },
+    {
+     "detail": "VM 14885 vs container 13480 pages: lost 0 (documented 6), new 1411",
+     "documented_removals": [
+      {
+       "page": "man3/OPENSSL_VERSION_MINOR.3ossl",
+       "reason": "case-collision alias on the case-insensitive macOS host: the container's dev-libs/openssl 3.5.10 man3 ships the name as a .so alias (OPENSSL_VERSION_MINOR/OPENSSL_version_build_metadata/OSSL_TRACE_BEGIN spellings); the VM's dev-libs/openssl 3.6.x man tar carries the other case spelling, organize keeps one and the VM snapshot stores man3/OPENSSL_version_minor.3ossl; both spellings alias the same page"
+      },
+      {
+       "page": "man3/OPENSSL_version_build_metadata.3ossl",
+       "reason": "case-collision alias on the case-insensitive macOS host: the container's dev-libs/openssl 3.5.10 man3 ships the name as a .so alias (OPENSSL_VERSION_MINOR/OPENSSL_version_build_metadata/OSSL_TRACE_BEGIN spellings); the VM's dev-libs/openssl 3.6.x man tar carries the other case spelling, organize keeps one and the VM snapshot stores man3/OPENSSL_VERSION_BUILD_METADATA.3ossl; both spellings alias the same page"
+      },
+      {
+       "page": "man3/OPENSSL_version_patch.3ossl",
+       "reason": "case-collision alias on the case-insensitive macOS host: the container's dev-libs/openssl 3.5.10 man3 ships the name as a .so alias (OPENSSL_VERSION_MINOR/OPENSSL_version_build_metadata/OSSL_TRACE_BEGIN spellings); the VM's dev-libs/openssl 3.6.x man tar carries the other case spelling, organize keeps one and the VM snapshot stores man3/OPENSSL_VERSION_PATCH.3ossl; both spellings alias the same page"
+      },
+      {
+       "page": "man3/OPENSSL_version_pre_release.3ossl",
+       "reason": "case-collision alias on the case-insensitive macOS host: the container's dev-libs/openssl 3.5.10 man3 ships the name as a .so alias (OPENSSL_VERSION_MINOR/OPENSSL_version_build_metadata/OSSL_TRACE_BEGIN spellings); the VM's dev-libs/openssl 3.6.x man tar carries the other case spelling, organize keeps one and the VM snapshot stores man3/OPENSSL_VERSION_PRE_RELEASE.3ossl; both spellings alias the same page"
+      },
+      {
+       "page": "man3/OSSL_TRACE_BEGIN.3ossl",
+       "reason": "case-collision alias on the case-insensitive macOS host: the container's dev-libs/openssl 3.5.10 man3 ships the name as a .so alias (OPENSSL_VERSION_MINOR/OPENSSL_version_build_metadata/OSSL_TRACE_BEGIN spellings); the VM's dev-libs/openssl 3.6.x man tar carries the other case spelling, organize keeps one and the VM snapshot stores man3/OSSL_trace_begin.3ossl; both spellings alias the same page"
+      },
+      {
+       "page": "man3/OSSL_TRACE_STRING.3ossl",
+       "reason": "case-collision alias on the case-insensitive macOS host: the container's dev-libs/openssl 3.5.10 man3 ships the name as a .so alias (OPENSSL_VERSION_MINOR/OPENSSL_version_build_metadata/OSSL_TRACE_BEGIN spellings); the VM's dev-libs/openssl 3.6.x man tar carries the other case spelling, organize keeps one and the VM snapshot stores man3/OSSL_trace_string.3ossl; both spellings alias the same page"
+      }
+     ],
+     "id": "superset_docs",
+     "lost": [],
+     "lost_count": 0,
+     "new_count": 1411,
+     "ok": true
+    },
+    {
+     "delta_after": {
+      "excluded_container_only": [],
+      "excluded_count": 0,
+      "extra_vm_only_count": 5,
+      "extra_vm_only_sample": [
+       "app-admin/sudo",
+       "sys-apps/man-pages-posix",
+       "sys-fs/growpart",
+       "sys-libs/libselinux",
+       "sys-libs/libsepol"
+      ],
+      "frame_metapackages": [
+       "app-shells/bash-completion",
+       "app-portage/gentoolkit",
+       "sys-apps/man-db",
+       "sys-apps/man-pages",
+       "sys-apps/texinfo"
+      ],
+      "missing": [],
+      "missing_all_container_only": [],
+      "missing_count": 0,
+      "missing_installable": [],
+      "missing_uninstallable": [],
+      "target_installed": 294,
+      "target_package_db": "data/programs/gentoo-arm64-2026-12-23/os/package-db/packages.tsv",
+      "target_snapshot": "gentoo-arm64-2026-12-23",
+      "verdict": "aligned",
+      "vm_installed": 299
+     },
+     "delta_before": {
+      "excluded_container_only": [],
+      "excluded_count": 0,
+      "extra_vm_only_count": 5,
+      "extra_vm_only_sample": [
+       "app-admin/sudo",
+       "sys-apps/man-pages-posix",
+       "sys-fs/growpart",
+       "sys-libs/libselinux",
+       "sys-libs/libsepol"
+      ],
+      "frame_metapackages": [
+       "app-shells/bash-completion",
+       "app-portage/gentoolkit",
+       "sys-apps/man-db",
+       "sys-apps/man-pages",
+       "sys-apps/texinfo"
+      ],
+      "missing": [],
+      "missing_all_container_only": [],
+      "missing_count": 0,
+      "missing_installable": [],
+      "missing_uninstallable": [],
+      "target_installed": 294,
+      "target_package_db": "data/programs/gentoo-arm64-2026-12-23/os/package-db/packages.tsv",
+      "target_snapshot": "gentoo-arm64-2026-12-23",
+      "verdict": "aligned",
+      "vm_installed": 299
+     },
+     "detail": "cloud image 299 pkgs (as shipped) -> 302 pkgs; frame target gentoo-arm64-2026-12-23 (294 pkgs): missing before 0, installed 0, remaining 0",
+     "id": "frame_alignment",
+     "ok": true
+    },
+    {
+     "detail": "program dirs 1525, meta.json 0 missing, jsonl records 1525, drift 0",
+     "drift": [],
+     "id": "structural_meta",
+     "no_meta": [],
+     "ok": true
+    },
+    {
+     "detail": "man pages parsed 14885, errors 0, zero-byte 0",
+     "errors": [],
+     "id": "structural_man_parse",
+     "ok": true,
+     "zero_byte": []
+    },
+    {
+     "detail": "zero-byte doc files in os/{docs,info,help,completions}: 0",
+     "files": [],
+     "id": "structural_zero_byte",
+     "ok": true
+    },
+    {
+     "dangling": [
+      "os/system/etc-extra/root/etc/localtime",
+      "os/system/etc-extra/root/etc/init.d/functions.sh",
+      "os/system/etc-extra/root/etc/runlevels/shutdown/killprocs",
+      "os/system/etc-extra/root/etc/runlevels/shutdown/savecache",
+      "os/system/etc-extra/root/etc/runlevels/shutdown/mount-ro",
+      "os/system/etc-extra/root/etc/runlevels/boot/save-termencoding",
+      "os/system/etc-extra/root/etc/runlevels/boot/seedrng",
+      "os/system/etc-extra/root/etc/runlevels/boot/fsck",
+      "os/system/etc-extra/root/etc/runlevels/boot/systemd-tmpfiles-setup",
+      "os/system/etc-extra/root/etc/runlevels/boot/sysctl",
+      "os/system/etc-extra/root/etc/runlevels/boot/binfmt",
+      "os/system/etc-extra/root/etc/runlevels/boot/termencoding",
+      "os/system/etc-extra/root/etc/runlevels/boot/swap",
+      "os/system/etc-extra/root/etc/runlevels/boot/keymaps",
+      "os/system/etc-extra/root/etc/runlevels/boot/bootmisc",
+      "os/system/etc-extra/root/etc/runlevels/boot/loopback",
+      "os/system/etc-extra/root/etc/runlevels/boot/localmount",
+      "os/system/etc-extra/root/etc/runlevels/boot/root",
+      "os/system/etc-extra/root/etc/runlevels/boot/hostname",
+      "os/system/etc-extra/root/etc/runlevels/boot/procfs",
+      "os/system/etc-extra/root/etc/runlevels/boot/mtab",
+      "os/system/etc-extra/root/etc/runlevels/boot/hwclock",
+      "os/system/etc-extra/root/etc/runlevels/boot/modules",
+      "os/system/etc-extra/root/etc/runlevels/boot/save-keymaps",
+      "os/system/etc-extra/root/etc/runlevels/sysinit/kmod-static-nodes",
+      "os/system/etc-extra/root/etc/runlevels/sysinit/udev",
+      "os/system/etc-extra/root/etc/runlevels/sysinit/sysfs",
+      "os/system/etc-extra/root/etc/runlevels/sysinit/udev-trigger",
+      "os/system/etc-extra/root/etc/runlevels/sysinit/systemd-tmpfiles-setup-dev",
+      "os/system/etc-extra/root/etc/runlevels/sysinit/devfs",
+      "os/system/etc-extra/root/etc/runlevels/sysinit/dmesg",
+      "os/system/etc-extra/root/etc/runlevels/sysinit/cgroups",
+      "os/system/etc-extra/root/etc/runlevels/default/sshd",
+      "os/system/etc-extra/root/etc/runlevels/default/dhcpcd",
+      "os/system/etc-extra/root/etc/runlevels/default/local",
+      "os/system/etc-extra/root/etc/runlevels/default/netmount",
+      "os/system/etc-extra/root/etc/runlevels/nonetwork/local",
+      "os/system/etc-extra/root/etc/portage/make.profile",
+      "os/system/packages/portage.d/make.profile",
+      "os/services/units/etc/init.d/functions.sh"
+     ],
+     "detail": "symlinks 151, dangling 140 (recorded; dangling are unit masks -> /dev/null)",
+     "id": "structural_symlinks",
+     "ok": true
+    },
+    {
+     "bad": [],
+     "detail": "manifest files 67830: bad sha 0, missing 0, unlisted 0",
+     "id": "structural_manifest",
+     "missing": [],
+     "ok": true,
+     "unlisted": []
+    },
+    {
+     "detail": "sample 20 programs re-read from disk: ok 20, mismatches 0",
+     "id": "spot_reread",
+     "mismatches": [],
+     "ok": true,
+     "sample": 20,
+     "sample_names": [
+      "symtree",
+      "selinux_check_access",
+      "libleancrypto-fips.so",
+      "recode-sr-latin",
+      "ip6tables-restore",
+      "capsh",
+      "libBrokenLocale.so",
+      "setmetamode",
+      "pkg-config",
+      "ip6tables-legacy",
+      "libarchive.so.13",
+      "libgnutls-openssl.so.27.0.2",
+      "libmicrohttpd.so",
+      "revdep-rebuild.sh",
+      "bzless",
+      "xtables-legacy-multi",
+      "libpopt.so.0.0.2",
+      "selabel_partial_match",
+      "libpcre2-16.so.0.16.1",
+      "libc.so.6"
+     ]
+    },
+    {
+     "cmdline": true,
+     "detail": "restricted /etc rows 12 (shadow hash-only=True, content copies 0), sysctl -a True, /proc/cmdline True, modprobe files 5, udev rules 126",
+     "id": "root_fields",
+     "modprobe_udev": true,
+     "ok": true,
+     "restricted_copies": [],
+     "restricted_rows": 12,
+     "shadow_hash_only": true,
+     "sysctl": true
+    },
+    {
+     "allowlisted": {
+      "doc_examples": 3,
+      "public_keys": 4
+     },
+     "detail": "scanned 67828 files: leak hits 0 (allowlisted public: 3 doc examples, 4 public-key texts); redacted 10 files verified absent",
+     "hits": [],
+     "id": "leak_check",
+     "ok": true
+    },
+    {
+     "areas": {
+      "devices": 8,
+      "etc-extra": 146,
+      "kernel": 12,
+      "logging": 4,
+      "network": 12,
+      "packages": 24,
+      "pam": 10,
+      "state": 11,
+      "time": 6
+     },
+     "detail": "areas 9/9 (missing []), facts missing [], etc_extra_entries 213",
+     "facts": {
+      "binhost_pkg_names": "0",
+      "cmdline": "BOOT_IMAGE=/kernel-6.18.68-gentoo-dist root=UUID=cac7bb55-c00d-4a7f-91fc-eb736fe08045 ro console=ttyAMA0 console=hvc0 net.ifnames=0 ",
+      "emerge_version": "Portage 3.0.83 (python 3.13.18-final-0, default/linux/arm64/23.0, gcc-16, glibc-2.43-r8, 6.18.68-gentoo-dist aarch64)",
+      "etc_extra_bytes": "14018560",
+      "etc_extra_entries": "213",
+      "init": "init",
+      "init_manager": "openrc",
+      "installed_packages": "302",
+      "kernel": "6.18.68-gentoo-dist",
+      "locale": "",
+      "locales_available": "3",
+      "modprobe_files": "5",
+      "modules_loaded": "27",
+      "net_interfaces": "3",
+      "openrc_state": "running",
+      "openrc_version": "openrc (OpenRC) 0.64.4 (Gentoo Linux)",
+      "pam_modules": "49",
+      "pam_profiles": "31",
+      "repo_pkg_names": "19469",
+      "services_crashed": "0",
+      "services_started": "32",
+      "sys_class_count": "63",
+      "sysctl_keys": "1041",
+      "timezone": "/usr/share/zoneinfo/Factory",
+      "udev_rule_files": "126",
+      "units_all": "55"
+     },
+     "id": "system_layer",
+     "ok": true
+    }
+   ],
+   "container_snapshot": "gentoo-arm64-2026-12-23",
+   "family": "gentoo",
+   "ok": true,
+   "protocol": "32 \u00a75 (sanity checks)",
+   "round": "2-R52",
+   "snapshot": "gentoo-arm64-2026-12-26",
+   "summary": {
+    "docs_pages": 14885,
+    "init": "init",
+    "init_manager": "openrc",
+    "kernel": "6.18.68-gentoo-dist",
+    "manifest_files": 67830,
+    "openrc_state": "running",
+    "programs": 1525,
+    "services": 74,
+    "systemd_state": ""
+   },
+   "tables": {
+    "docs": {
+     "container": 13480,
+     "container_only": 6,
+     "container_only_all": [
+      "man3/OPENSSL_VERSION_MINOR.3ossl",
+      "man3/OPENSSL_version_build_metadata.3ossl",
+      "man3/OPENSSL_version_patch.3ossl",
+      "man3/OPENSSL_version_pre_release.3ossl",
+      "man3/OSSL_TRACE_BEGIN.3ossl",
+      "man3/OSSL_TRACE_STRING.3ossl"
+     ],
+     "documented_removals": [
+      {
+       "page": "man3/OPENSSL_VERSION_MINOR.3ossl",
+       "reason": "case-collision alias on the case-insensitive macOS host: the container's dev-libs/openssl 3.5.10 man3 ships the name as a .so alias (OPENSSL_VERSION_MINOR/OPENSSL_version_build_metadata/OSSL_TRACE_BEGIN spellings); the VM's dev-libs/openssl 3.6.x man tar carries the other case spelling, organize keeps one and the VM snapshot stores man3/OPENSSL_version_minor.3ossl; both spellings alias the same page"
+      },
+      {
+       "page": "man3/OPENSSL_version_build_metadata.3ossl",
+       "reason": "case-collision alias on the case-insensitive macOS host: the container's dev-libs/openssl 3.5.10 man3 ships the name as a .so alias (OPENSSL_VERSION_MINOR/OPENSSL_version_build_metadata/OSSL_TRACE_BEGIN spellings); the VM's dev-libs/openssl 3.6.x man tar carries the other case spelling, organize keeps one and the VM snapshot stores man3/OPENSSL_VERSION_BUILD_METADATA.3ossl; both spellings alias the same page"
+      },
+      {
+       "page": "man3/OPENSSL_version_patch.3ossl",
+       "reason": "case-collision alias on the case-insensitive macOS host: the container's dev-libs/openssl 3.5.10 man3 ships the name as a .so alias (OPENSSL_VERSION_MINOR/OPENSSL_version_build_metadata/OSSL_TRACE_BEGIN spellings); the VM's dev-libs/openssl 3.6.x man tar carries the other case spelling, organize keeps one and the VM snapshot stores man3/OPENSSL_VERSION_PATCH.3ossl; both spellings alias the same page"
+      },
+      {
+       "page": "man3/OPENSSL_version_pre_release.3ossl",
+       "reason": "case-collision alias on the case-insensitive macOS host: the container's dev-libs/openssl 3.5.10 man3 ships the name as a .so alias (OPENSSL_VERSION_MINOR/OPENSSL_version_build_metadata/OSSL_TRACE_BEGIN spellings); the VM's dev-libs/openssl 3.6.x man tar carries the other case spelling, organize keeps one and the VM snapshot stores man3/OPENSSL_VERSION_PRE_RELEASE.3ossl; both spellings alias the same page"
+      },
+      {
+       "page": "man3/OSSL_TRACE_BEGIN.3ossl",
+       "reason": "case-collision alias on the case-insensitive macOS host: the container's dev-libs/openssl 3.5.10 man3 ships the name as a .so alias (OPENSSL_VERSION_MINOR/OPENSSL_version_build_metadata/OSSL_TRACE_BEGIN spellings); the VM's dev-libs/openssl 3.6.x man tar carries the other case spelling, organize keeps one and the VM snapshot stores man3/OSSL_trace_begin.3ossl; both spellings alias the same page"
+      },
+      {
+       "page": "man3/OSSL_TRACE_STRING.3ossl",
+       "reason": "case-collision alias on the case-insensitive macOS host: the container's dev-libs/openssl 3.5.10 man3 ships the name as a .so alias (OPENSSL_VERSION_MINOR/OPENSSL_version_build_metadata/OSSL_TRACE_BEGIN spellings); the VM's dev-libs/openssl 3.6.x man tar carries the other case spelling, organize keeps one and the VM snapshot stores man3/OSSL_trace_string.3ossl; both spellings alias the same page"
+      }
+     ],
+     "vm": 14885,
+     "vm_only": 1411
+    },
+    "frame_alignment": {
+     "as_shipped_cloud_packages": 299,
+     "cloud_docs_pages": 8053,
+     "frame_metapackages": [
+      "app-shells/bash-completion",
+      "app-portage/gentoolkit",
+      "sys-apps/man-db",
+      "sys-apps/man-pages",
+      "sys-apps/texinfo"
+     ],
+     "frame_target_packages": 294,
+     "frame_target_snapshot": "gentoo-arm64-2026-12-23",
+     "installed_for_alignment": [],
+     "missing_before": [],
+     "missing_before_count": 0,
+     "remaining_missing": [],
+     "vm_only_extra_count": 5,
+     "vm_only_extra_sample": [
+      "app-admin/sudo",
+      "sys-apps/man-pages-posix",
+      "sys-fs/growpart",
+      "sys-libs/libselinux",
+      "sys-libs/libsepol"
+     ]
+    },
+    "programs": {
+     "container": 1476,
+     "container_only": 0,
+     "container_only_all": [],
+     "documented_removals": [],
+     "vm": 1525,
+     "vm_only": 49,
+     "vm_only_sample": [
+      "avcstat",
+      "chkcon",
+      "compute_av",
+      "compute_create",
+      "compute_member",
+      "compute_relabel",
+      "cvtsudoers",
+      "getconlist",
+      "getdefaultcon",
+      "getenforce",
+      "getfilecon",
+      "getpidcon",
+      "getpidprevcon",
+      "getpolicyload",
+      "getsebool",
+      "getseuser",
+      "growpart",
+      "libselinux.so",
+      "libselinux.so.1",
+      "libsepol.so",
+      "libsepol.so.2",
+      "matchpathcon",
+      "policyvers",
+      "sefcontext_compile",
+      "selabel_compare",
+      "selabel_digest",
+      "selabel_get_digests_all_partial_matches",
+      "selabel_lookup",
+      "selabel_lookup_best_match",
+      "selabel_partial_match",
+      "selinux_check_access",
+      "selinux_check_securetty_context",
+      "selinuxenabled",
+      "selinuxexeccon",
+      "sepol_check_access",
+      "sepol_compute_av",
+      "sepol_compute_member",
+      "sepol_compute_relabel",
+      "sepol_validate_transition",
+      "setenforce"
+     ]
+    }
+   },
+   "verified_at": "2026-12-26T06:23:18Z"
+  },
   "opensuse-tumbleweed": {
    "blocking": [],
    "checks": [
@@ -3343,5 +3772,5 @@
  },
  "protocol": "32 \u00a75",
  "round": "2-R52",
- "updated_at": "2026-12-26T04:21:06Z"
+ "updated_at": "2026-12-26T06:23:18Z"
 }

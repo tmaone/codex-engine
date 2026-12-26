@@ -271,8 +271,60 @@ apk)
   fi
   ;;
 emerge)
-  echo "PROVISION-FAIL: owner $OWNER not implemented yet (this branch is filled in the family's migration task)"
-  exit 3
+  # ---- Gentoo (portage 3 + emerge): the cloud image is built from the official
+  # stage3-arm64-openrc tarball (harvest/vm/gentoo_img_build.sh) and ships its documentation
+  # (man-db + man-pages + texinfo, docs are never stripped by portage).  The frame packages
+  # (harvest/prep-gentoo.sh) and the POSIX man pages (2-R45) come from the official arm64
+  # binhost as binaries only: --getbinpkg --usepkgonly --binpkg-respect-use=n.  The binhost is
+  # built with the systemd profile's USE (sys-apps/dbus: USE=systemd) — USE="-systemd -sendmail -selinux" keeps
+  # portage from scheduling sys-apps/systemd, which blocks this openrc stage3 (2-R48 lesson).
+  emerge --version 2>&1 | head -2 >"$OUT/meta/pkgmgr"
+  ls -d /var/db/pkg/*/* 2>/dev/null | sed 's#^/var/db/pkg/##' | LC_ALL=C sort >"$OUT/meta/packages_before.tsv"
+  ls -d /var/db/pkg/*/* 2>/dev/null | sed 's#^/var/db/pkg/##; s#-[0-9][^-]*\(-r[0-9]\+\)\?$##' | LC_ALL=C sort -u >"$OUT/meta/base_packages.txt"
+  echo "base packages: $(grep -c '' "$OUT/meta/packages_before.tsv")"
+  cp /etc/portage/make.conf "$OUT/meta/make.conf" 2>/dev/null || true
+  readlink -f /etc/portage/make.profile >"$OUT/meta/make.profile" 2>&1
+  cp /etc/portage/binrepos.conf/gentoo.conf "$OUT/meta/binrepos-gentoo.conf" 2>/dev/null || true
+  cp /var/lib/portage/world "$OUT/meta/world.txt" 2>/dev/null || true
+  emerge --info >"$OUT/meta/emerge-info.txt" 2>&1 || true
+  FRAME_DOC="$(cat "$HARVEST_DIR/frame_packages.txt") $(cat "$HARVEST_DIR/doc_packages.txt")"
+  apt_step show env USE="-systemd -sendmail -selinux" ACCEPT_KEYWORDS="~arm64" emerge --getbinpkg --usepkgonly \
+    --binpkg-respect-use=n --quiet-build=y -q --noreplace $FRAME_DOC
+  ls -d /var/db/pkg/*/* 2>/dev/null | sed 's#^/var/db/pkg/##' | LC_ALL=C sort >"$OUT/meta/packages.tsv"
+  # descriptions from the vdb DESCRIPTION files
+  : >"$OUT/meta/descriptions.tsv"
+  for d in /var/db/pkg/*/*; do
+    [ -f "$d/DESCRIPTION" ] || continue
+    n=$(echo "${d#/var/db/pkg/}" | sed 's#-[0-9][^-]*\(-r[0-9]\+\)\?$##')
+    printf '%s\t%s\n' "$n" "$(head -1 "$d/DESCRIPTION" 2>/dev/null)" >>"$OUT/meta/descriptions.tsv"
+  done
+  LC_ALL=C sort -o "$OUT/meta/descriptions.tsv" "$OUT/meta/descriptions.tsv" 2>/dev/null || true
+  ls -d /var/db/pkg/*/* >"$OUT/meta/vdb-listing.txt" 2>/dev/null || true
+  : >"$OUT/meta/versions.tsv"
+  for p in $FRAME_DOC; do
+    v=$(ls -d /var/db/pkg/"$p"-* 2>/dev/null | head -1 | sed "s#^/var/db/pkg/$p-##")
+    printf '%s\t%s\n' "$p" "${v:-absent}" >>"$OUT/meta/versions.tsv"
+  done
+  # available package names: the cached binhost index (official arm64 binpackages), else the
+  # ebuild tree's <cat>/<pkg> names
+  : >"$OUT/meta/repo_pkgnames.txt"
+  for f in /var/cache/binhost/gentoo/Packages /var/cache/binhost/gentoo/Packages.gz; do
+    [ -f "$f" ] || continue
+    case "$f" in
+      *.gz) gzip -dc "$f" 2>/dev/null ;;
+      *) cat "$f" 2>/dev/null ;;
+    esac | sed -n 's/^CPV: //p' | sed 's#-[0-9][^-]*\(-r[0-9]\+\)\?$##' | LC_ALL=C sort -u >"$OUT/meta/repo_pkgnames.txt"
+    break
+  done
+  if [ ! -s "$OUT/meta/repo_pkgnames.txt" ]; then
+    find /var/db/repos/gentoo -maxdepth 3 -name '*.ebuild' 2>/dev/null \
+      | sed 's#^/var/db/repos/gentoo/##; s#/[^/]*\.ebuild$##' | LC_ALL=C sort -u >"$OUT/meta/repo_pkgnames.txt"
+  fi
+  wc -l <"$OUT/meta/repo_pkgnames.txt" | tr -d ' ' >"$OUT/meta/apt_pkgnames_count.txt"
+  cp "$OUT/meta/repo_pkgnames.txt" "$OUT/meta/apt_pkgnames.txt" 2>/dev/null || true
+  if command -v mandb >/dev/null 2>&1; then
+    apt_step quiet mandb --quiet
+  fi
   ;;
 *)
   echo "PROVISION-FAIL: unknown owner '$OWNER'"; exit 3 ;;

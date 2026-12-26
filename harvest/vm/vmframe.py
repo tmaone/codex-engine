@@ -45,8 +45,10 @@ def installed(path):
         if len(p) == 1:
             p = line.split()          # pacman -Q: "name version"
             if len(p) == 1:
-                # apk `apk info -v`: "busybox-1.37.0-r31" (name-version-rN)
-                m = re.match(r"^(.+?)-([^-]+-r\d+)$", p[0])
+                # apk `apk info -v`: "busybox-1.37.0-r31" (name-version-rN); gentoo vdb
+                # `ls -d /var/db/pkg/*/*`: "category/name-version(-rN)" (2-R58)
+                m = re.match(r"^(.+?)-([^-]+-r\d+)$", p[0]) or \
+                    re.match(r"^([a-z0-9-]+/[A-Za-z0-9_.+-]+)-(\d[^-]*(?:-r\d+)?)$", p[0])
                 if m:
                     out[m.group(1)] = m.group(2)
                 continue
