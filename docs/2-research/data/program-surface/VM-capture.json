@@ -1,0 +1,193 @@
+{
+ "families": {
+  "ubuntu-26.04": {
+   "capture_date": "2026-12-26",
+   "curated_bytes": 852928695,
+   "docs": {
+    "completions_attached": 392,
+    "doc_files": 4132,
+    "info": 37,
+    "os_man_pages": 7450,
+    "parse_ready": true,
+    "sections": {
+     "man1": 1449,
+     "man2": 861,
+     "man3": 2937,
+     "man4": 39,
+     "man5": 380,
+     "man6": 1,
+     "man7": 577,
+     "man8": 1205,
+     "man9": 1
+    }
+   },
+   "family": "ubuntu-26.04",
+   "finished": "2026-12-25T23:52:16Z",
+   "packages": {
+    "apt_manual": "50",
+    "apt_pkgnames": "83514",
+    "installed": "685"
+   },
+   "pin": {
+    "image_url": "https://cloud-images.ubuntu.com/releases/resolute/release-20261212/ubuntu-26.04-server-cloudimg-arm64.img",
+    "release": "release-20261212",
+    "release_date": "2026-12-12",
+    "sha256": "7fd0f52ad740e2ab1b174b3019eded655ed9334a5815098eb0e8c0056b9ee950",
+    "template": "ubuntu-26.04.yaml"
+   },
+   "programs": {
+    "added_for_docs": 29,
+    "help_forms": 10,
+    "owner_db": "dpkg",
+    "system_internal": 15,
+    "total": 1777,
+    "unique_names": 1777,
+    "with_help_capture": 1732,
+    "with_man": 1605
+   },
+   "protocol": "32 \u00a74 (capture)",
+   "raw_bytes": 188799343,
+   "recorded_at": "2026-12-26T00:20:57Z",
+   "round": "2-R52",
+   "services": {
+    "by_manager": {
+     "cron": 2,
+     "openrc": 22,
+     "systemd": 409
+    },
+    "etc": {
+     "bytes": 2425960,
+     "content_copied": 870,
+     "entries": 1455,
+     "files": 891,
+     "restricted": 9,
+     "symlinks": 564,
+     "top_dirs": {
+      "X11": 18,
+      "alternatives": 118,
+      "apparmor.d": 340,
+      "apt": 21,
+      "cloud": 12,
+      "console-setup": 39,
+      "default": 20,
+      "grub.d": 12,
+      "init.d": 22,
+      "libibverbs.d": 18,
+      "logrotate.d": 14,
+      "needrestart": 17,
+      "pam.d": 22,
+      "profile.d": 11,
+      "rc2.d": 11,
+      "rc3.d": 11,
+      "rc4.d": 11,
+      "rc5.d": 11,
+      "rcS.d": 11,
+      "security": 13,
+      "ssh": 13,
+      "ssl": 226,
+      "systemd": 144,
+      "update-motd.d": 13,
+      "vmware-tools": 19
+     }
+    },
+    "recorded": 433,
+    "units_extract": {
+     "dirs": 141,
+     "files": 815,
+     "skipped": 0,
+     "symlinks": 897
+    }
+   },
+   "snapshot": "ubuntu-26.04-arm64-2026-12-26",
+   "source": "vm",
+   "started": "2026-12-25T23:30:05Z",
+   "subcommands": {
+    "depth2_candidates": 19,
+    "depth2_nodes_with_candidates": 6,
+    "depth2_tasks_pending": 0,
+    "empty_all_streams": 211,
+    "help_like_depth1": 2660,
+    "help_like_depth2": 59,
+    "nodes_depth1": 1000,
+    "nodes_depth1_with_any_help_like": 985,
+    "nodes_depth2": 19,
+    "nodes_depth2_with_any_help_like": 17,
+    "probes_depth1": 4000,
+    "probes_depth2": 76,
+    "programs_probed": 92,
+    "records": 4076,
+    "timeouts": 122,
+    "truncated": 1
+   },
+   "system": {
+    "areas": {
+     "devices": {
+      "bytes": 131704,
+      "entries": 8,
+      "files": 8
+     },
+     "etc-extra": {
+      "bytes": 404144,
+      "entries": 4,
+      "files": 103
+     },
+     "kernel": {
+      "bytes": 51670,
+      "entries": 11,
+      "files": 11
+     },
+     "logging": {
+      "bytes": 25086,
+      "entries": 7,
+      "files": 7
+     },
+     "network": {
+      "bytes": 7881,
+      "entries": 15,
+      "files": 15
+     },
+     "packages": {
+      "bytes": 2549222,
+      "entries": 9,
+      "files": 9
+     },
+     "pam": {
+      "bytes": 26302,
+      "entries": 11,
+      "files": 11
+     },
+     "state": {
+      "bytes": 209359,
+      "entries": 19,
+      "files": 19
+     },
+     "time": {
+      "bytes": 1307,
+      "entries": 10,
+      "files": 10
+     }
+    },
+    "cmdline": "BOOT_IMAGE=/vmlinuz-7.0.0-48-generic root=LABEL=cloudimg-rootfs ro console=tty1 console=ttyAMA0 ",
+    "etc_extra_entries": "256",
+    "init": "systemd",
+    "kernel": "7.0.0-48-generic",
+    "locale": "LANG=C.UTF-8",
+    "locales_available": "4",
+    "modprobe_files": "19",
+    "modules_loaded": "111",
+    "net_interfaces": "3",
+    "pam_modules": "51",
+    "pam_profiles": "22",
+    "sys_class_count": "79",
+    "sysctl_keys": "1163",
+    "systemd_state": "degraded",
+    "timezone": "/usr/share/zoneinfo/Europe/Stockholm",
+    "udev_rule_files": "265"
+   },
+   "vm": "codex-ubuntu-26.04"
+  }
+ },
+ "protocol": "32",
+ "round": "2-R52",
+ "updated_at": "2026-12-26T00:20:57Z"
+}

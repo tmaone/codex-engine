@@ -1,0 +1,88 @@
+{
+ "protocol": "27 (v0.1) \u00a74",
+ "round": "2-R52 (VM pilot)",
+ "generated_at": "2026-12-26T00:19:11Z",
+ "wall_seconds": 3.9,
+ "workers": 8,
+ "pages": 7450,
+ "records": 7450,
+ "errors": 0,
+ "ms_per_page_cpu": 2.99,
+ "levels": {
+  "program": 1450,
+  "system": 2201,
+  "development": 3799
+ },
+ "options": 31600,
+ "pages_with_options": 2001,
+ "pages_with_files": 532,
+ "pages_with_env": 184,
+ "see_also": {
+  "edges_resolved": 22103,
+  "stubs": 6578
+ },
+ "cross_links": {
+  "card": 1885,
+  "config": 41,
+  "knobs": 33
+ },
+ "families": {
+  "ubuntu": {
+   "records": 7450,
+   "errors": 0,
+   "pages": 0,
+   "ms": 22251.949999999906,
+   "by_section": {
+    "1": 1160,
+    "1ssl": 112,
+    "1p": 177,
+    "2const": 340,
+    "2": 515,
+    "2type": 6,
+    "3": 1767,
+    "3const": 18,
+    "3pm": 164,
+    "3p": 882,
+    "3type": 87,
+    "3am": 11,
+    "3attr": 4,
+    "3readline": 2,
+    "3head": 2,
+    "4": 39,
+    "5": 376,
+    "5ssl": 3,
+    "5edit": 1,
+    "6": 1,
+    "7ssl": 241,
+    "7": 253,
+    "7p": 82,
+    "7edit": 1,
+    "8": 1205,
+    "9": 1
+   },
+   "by_level": {
+    "program": 1450,
+    "development": 3799,
+    "system": 2201
+   },
+   "with_options": 2001,
+   "n_options": 31600,
+   "with_files": 532,
+   "with_env": 184,
+   "with_see_also": 5493,
+   "see_also_resolved": 22103,
+   "see_also_stubs": 6578,
+   "n_cards": 1885,
+   "n_config": 41,
+   "n_knobs": 33,
+   "words_desc": 2134888
+  }
+ },
+ "failures": [],
+ "failure_count": 0,
+ "mandoc_crosscheck": {
+  "sampled": 400,
+  "mandoc_ok": 400,
+  "mandoc_fail": 0
+ }
+}

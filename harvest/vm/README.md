@@ -1,0 +1,30 @@
+# `harvest/vm/` — native-Lima-VM snapshot pipeline (protocol 32)
+
+One **native VM per family** (Lima / Apple Virtualization `vz`, aarch64) from the distro's
+official cloud image: booted init, real kernel, real services, complete `/etc`, package DBs.
+Replaces the container harvest (`harvest/run_family.sh`) family by family; the container
+snapshots stay in `data/` until a later cleanup decision.
+
+```
+harvest/vm/vmrun.sh <family> <stage>        pin | update-pin | create | provision | capture |
+                                            organize | verify | trim | retire | all
+```
+
+| Stage | Script | What it does |
+|---|---|---|
+| pin | `pin.sh` → `vmpin.py` | resolve the newest pinned release image of the Lima template for aarch64 (URL + digest), download to `data/vm/images/` (git-ignored), sha256, record `pins.json` + `VM-pin.json` |
+| update pin | `update_pin.sh` | deliberate bump: re-resolve latest, re-hash, keep the old pin in `history` |
+| create | `create.sh` → `lima_yaml.py` | `limactl create --name codex-<family> --mount-none` from a generated YAML (vz, 4 CPU / 4 GiB / 28 GiB sparse, no mounts, no GUI, no containerd, pinned local image) |
+| provision | `provision.sh` → in-VM `in_vm_provision.sh` | drop `dpkg.cfg.d/excludes`, `apt-get update`, frame packages + doc packages + `--reinstall` of the as-shipped base packages (docs restored), logged; **frame alignment** (`vmframe.py` + `in_vm_align.sh`) — the VM package set is compared with the container snapshot's package DB (the default-release frame) and missing frame packages are installed (never GUI); the as-shipped cloud baseline is recorded before |
+| capture | `capture.sh` → in-VM `in_vm_capture.sh` | (1) `harvest/in_container.sh` (programs, owners, man/info/doc trees, 10 help forms, package DB), (2) `harvest/os_services_in_container.sh` (systemd unit files, `systemctl list-unit-files`/`show` samples, sysctl, `/proc/cmdline`, udev, `/etc` tree root-enabled with shadow hash-only), (3) `in_vm_extra.sh` (init identity, systemd state, kernel, modprobe/udev counts, package counts), (4) `in_vm_system.sh` (whole-system landscape: state, kernel, devices, network, logging, PAM/login, time/locale, package DBs, extra `/etc` tar), then the uncapped subcommand pass in-VM (`harvest/probe_subcommands.sh`), pulled to `data/programs/<family>-arm64-<date>/raw/` |
+| organize | `organize.sh` → `harvest/organize.py`, `organize_services.py`, `vmreport.py` | snapshot layout `programs/ os/man… os/services os/etc os/system`, `_snapshot.json` (`source: vm`, `pin`, `capture_date`, frame alignment), `manifest.json` (sha256 of every curated file) |
+| verify | `verify.sh` → `verify_vm.py` | protocol 32 §5 checks: non-empty, superset of the container snapshot (program names + man pages), frame alignment, structural (meta.json, man parsable, zero-byte, symlinks, manifest), 20-program spot re-read, root-only fields, leak check, whole-system layer → `data/vm/verify-<family>.json` + `VM-verify.json`, exit code |
+| trim | `trim.sh` | `fstrim -av` inside, stop, measure `~/.lima/codex-<family>` before/after → `data/vm/trim-<family>.json` |
+| retire | `retire.sh` | guarded (`ALLOW_RETIRE=1` + verify OK): `docker rmi` the family image; `--colima` after the last family |
+
+Helpers: `vmlib.sh` (limactl shell/sudo/copy/tar-pull — no host mounts, files move over scp),
+`vm_common.sh` (in-guest census/owner helpers, same as `in_container.sh`), `vmreport.py`
+(report assembly, `VM-{pin,provision,capture,verify,trim}.json` in
+`docs/2-research/data/program-surface/`).
+
+Reports: `docs/2-research/2-R52-vm-pipeline-ubuntu.md`.

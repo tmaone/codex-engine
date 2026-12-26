@@ -1,0 +1,52 @@
+{
+ "at": "2026-12-26T00:18:32Z",
+ "disk_file_mib": {
+  "allocated_after": 4938,
+  "allocated_before": 4942,
+  "apparent": 28672,
+  "reclaimed": 4
+ },
+ "family": "ubuntu-26.04",
+ "fstrim_log": "data/vm/trim-ubuntu-26.04.fstrim.txt",
+ "instance_dir_mib": {
+  "after_fstrim_running": 4958,
+  "after_stop": 4958,
+  "before": 4962,
+  "reclaimed": 4
+ },
+ "passes": [
+  {
+   "at": "2026-12-26T00:18:09Z",
+   "fstrim_trimmed": {
+    "dev_vda13_boot": "687.1 MiB",
+    "dev_vda15_efi": "91 MiB",
+    "dev_vda1_root": "21.6 GiB"
+   },
+   "instance_dir_du_sh": {
+    "after_stop": "4.8G",
+    "before_running": "5.1G"
+   },
+   "note": "first pass (after capture, capture-time boot): fstrim discarded the free extents of the 28 GiB sparse disk; du -sh rounds to 0.1G; the JSON step failed on macOS du --apparent-size (fixed to os.path.getsize)"
+  },
+  {
+   "at": "2026-12-26T00:18:32Z",
+   "instance_dir_mib": {
+    "after_fstrim_running": 4958,
+    "after_stop": 4958,
+    "before": 4962,
+    "reclaimed": 4
+   },
+   "note": "second pass after a reboot: idempotent, 4 MiB"
+  }
+ ],
+ "protocol": "32 \u00a76 (trim)",
+ "round": "2-R52",
+ "summary": {
+  "disk_file_mib_apparent": 28672,
+  "disk_file_mib_stopped": 4938,
+  "fstrim_first_pass": "21.6 GiB of free extents discarded on /",
+  "instance_dir_du_sh": "5.1G running -> 4.8G stopped after fstrim"
+ },
+ "vm": "codex-ubuntu-26.04",
+ "vm_state": "stopped (left present for iteration)"
+}

@@ -442,17 +442,35 @@ def main():
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--no-crosscheck", action="store_true")
     ap.add_argument("--dev", action="store_true",
-                    help="parse the development-landscape snapshots (data/development -> data/docs-dev, 2-R48)")
+                    help="parse the development-landscape snapshots (data/development -> data/docs-development, 2-R48)")
     ap.add_argument("--round", default=None,
                     help="label written to `round` (2-R49: --family re-parse after the symlink fix)")
+    ap.add_argument("--programs-root", default=None,
+                    help="snapshot root to scan instead of data/programs (2-R52: VM pilot)")
+    ap.add_argument("--snapshots", default=None,
+                    help="comma-separated snapshot dir names to include (default: every snapshot)")
+    ap.add_argument("--cards-root", default=None, help="cards store for cross-links (default data/cards)")
+    ap.add_argument("--docs", default=None, help="docs store to write (default data/docs)")
+    ap.add_argument("--out-json", default=None, help="summary JSON path (default DOCS-parse.json)")
     a = ap.parse_args()
     if a.dev:
         global CARDS, DOCS, OUT_JSON
-        CARDS = os.path.join(REPO, "data", "cards-dev")
-        DOCS = os.path.join(REPO, "data", "docs-dev")
+        CARDS = os.path.join(REPO, "data", "cards-development")
+        DOCS = os.path.join(REPO, "data", "docs-development")
         OUT_JSON = os.path.join(REPO, "docs", "2-research", "data", "program-surface", "DEV-parse.json")
         globals()["_BASES"] = (os.path.join(REPO, "data", "development"),)
-    fams = [f for f in families() if not a.family or f[0] == a.family]
+    if a.programs_root:
+        globals()["_BASES"] = (a.programs_root if os.path.isabs(a.programs_root)
+                               else os.path.join(REPO, a.programs_root),)
+    if a.cards_root:
+        globals()["CARDS"] = a.cards_root if os.path.isabs(a.cards_root) else os.path.join(REPO, a.cards_root)
+    if a.docs:
+        globals()["DOCS"] = a.docs if os.path.isabs(a.docs) else os.path.join(REPO, a.docs)
+    if a.out_json:
+        globals()["OUT_JSON"] = a.out_json if os.path.isabs(a.out_json) else os.path.join(REPO, a.out_json)
+    only_snaps = {x.strip() for x in a.snapshots.split(",") if x.strip()} if a.snapshots else None
+    fams = [f for f in families() if (not a.family or f[0] == a.family)
+            and (only_snaps is None or f[1] in only_snaps)]
 
     ctx = build_context(fams)
     jobs = []

@@ -1,0 +1,27 @@
+{
+ "families": {
+  "ubuntu-26.04": {
+   "at": "2026-12-26T00:18:32Z",
+   "disk_file_mib": {
+    "allocated_after": 4938,
+    "allocated_before": 4942,
+    "apparent": 28672,
+    "reclaimed": 4
+   },
+   "family": "ubuntu-26.04",
+   "fstrim_log": "data/vm/trim-ubuntu-26.04.fstrim.txt",
+   "instance_dir_mib": {
+    "after_fstrim_running": 4958,
+    "after_stop": 4958,
+    "before": 4962,
+    "reclaimed": 4
+   },
+   "protocol": "32 \u00a76 (trim)",
+   "round": "2-R52",
+   "vm": "codex-ubuntu-26.04",
+   "vm_state": "stopped (left present for iteration)"
+  }
+ },
+ "protocol": "32 \u00a76",
+ "round": "2-R52"
+}

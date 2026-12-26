@@ -1,0 +1,362 @@
+#!/usr/bin/env python3
+"""harvest/vm/vmpin.py — image pin for the VM snapshot pipeline (protocol 32 §2).
+
+One pin per family in harvest/vm/pins.json: distro release, image URL, **sha256**, release
+date, arch aarch64, the Lima template it was resolved from, and the expected version
+identifiers (/etc/os-release VERSION_ID).  The image file is cached under data/vm/images/
+(git-ignored) and checksum-verified on every create.
+
+usage:
+  vmpin.py pin <family> [--update] [--no-download]   resolve + download + verify + record
+  vmpin.py show [<family>]                            print the pin(s)
+  vmpin.py path <family>                              print the cached image path
+  vmpin.py verify <family>                            re-verify the cached image sha256
+
+Pin rules (protocol 32 §2):
+  * "latest at pin time, pinned once": the resolver prefers the newest **pinned release**
+    entry of the Lima image list (location carries `release-YYYYMMDD` and a digest) for the
+    host arch; when the template carries only an unpinned `release/` URL (no digest), that
+    URL is resolved once (redirect → the dated release), downloaded and hashed, and the
+    resulting URL+sha256 are frozen into pins.json.
+  * `--update` re-resolves the unpinned latest URL, downloads, hashes and records the
+    change (old pin kept in `history`) — a pin bump is a deliberate, recorded event.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import hashlib
+import json
+import os
+import re
+import shutil
+import sys
+import urllib.request
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(os.path.dirname(HERE))
+PINS = os.path.join(HERE, "pins.json")
+IMAGES = os.path.join(REPO, "data", "vm", "images")
+DATA_VM = os.path.join(REPO, "data", "vm")
+REPORT_DIR = os.path.join(REPO, "docs", "2-research", "data", "program-surface")
+TEMPLATES = os.environ.get("LIMA_TEMPLATES", "/opt/homebrew/share/lima/templates")
+
+try:
+    import yaml
+except Exception:  # pragma: no cover
+    yaml = None
+
+ARCH = "aarch64"
+RELEASE_RE = re.compile(r"release-(\d{4})(\d{2})(\d{2})")
+
+# Per-family expected identifiers + frame plan.  Only the pilot (ubuntu-26.04) is exercised;
+# the rest are parameterised for the following migration tasks (protocol 32 §8).
+FAMILIES = {
+    "ubuntu-26.04": {
+        "distro": "ubuntu", "version": "26.04", "codename": "resolute", "owner": "dpkg",
+        "template": "ubuntu-26.04.yaml", "expected_version_id": "26.04",
+        "container_snapshot": "ubuntu-26.04-arm64-2026-12-23",
+        "frame_packages": ["ubuntu-standard", "man-db", "manpages", "info",
+                           "bash-completion", "groff"],
+        "doc_packages": ["manpages", "manpages-dev", "manpages-posix", "manpages-posix-dev"],
+        "doc_package_versions_expected": {"manpages": "6.17", "manpages-dev": "6.17",
+                                          "manpages-posix": "2017a", "manpages-posix-dev": "2017a"},
+        "docs_suppression_file": "/etc/dpkg/dpkg.cfg.d/excludes",
+    },
+    "debian-13": {
+        "distro": "debian", "version": "13", "codename": "trixie", "owner": "dpkg",
+        "template": "debian-13.yaml", "expected_version_id": "13",
+        "container_snapshot": "debian-13-arm64-2026-12-23",
+        "frame_packages": ["debian-standard", "man-db", "manpages", "info",
+                           "bash-completion", "groff"],
+        "doc_packages": ["manpages", "manpages-dev", "manpages-posix", "manpages-posix-dev"],
+        "docs_suppression_file": "/etc/dpkg/dpkg.cfg.d/excludes",
+    },
+    "fedora-45": {
+        "distro": "fedora", "version": "45", "owner": "rpm",
+        "template": "fedora-45.yaml", "expected_version_id": "45",
+        "container_snapshot": "fedora-45-arm64-2026-12-23",
+        "frame_packages": ["@standard", "@c-development"], "doc_packages": ["man-pages", "man-db", "info", "bash-completion", "groff"],
+        "docs_suppression_file": "/etc/dnf/dnf.conf",
+    },
+    "alpine-3.24": {
+        "distro": "alpine", "version": "3.24", "owner": "apk",
+        "template": "alpine-3.24.yaml", "expected_version_id": "3.24",
+        "container_snapshot": None, "frame_packages": [], "doc_packages": ["man-pages", "man-db"],
+    },
+    "archlinux": {
+        "distro": "arch", "version": "rolling", "owner": "pacman",
+        "template": "archlinux.yaml", "expected_version_id": None,
+        "container_snapshot": "arch-arm64-2026-12-23", "frame_packages": [],
+        "doc_packages": ["man-pages", "man-db"],
+    },
+    "opensuse-tumbleweed": {
+        "distro": "opensuse", "version": "rolling", "owner": "rpm",
+        "template": "experimental/opensuse-tumbleweed.yaml", "expected_version_id": None,
+        "container_snapshot": "opensuse-tumbleweed-arm64-2026-12-23", "frame_packages": [],
+        "doc_packages": ["man-pages", "man-pages-posix", "man-db"],
+    },
+    "gentoo": {
+        "distro": "gentoo", "version": "rolling", "owner": "emerge",
+        "template": "experimental/gentoo.yaml", "expected_version_id": None,
+        "container_snapshot": "gentoo-arm64-2026-12-23", "frame_packages": [],
+        "doc_packages": ["man-pages-posix"],
+    },
+}
+
+
+def now():
+    return dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def sha256_file(path, bufsize=1 << 20):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for b in iter(lambda: f.read(bufsize), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+# --------------------------------------------------------------------------- template resolution
+def find_template(name):
+    for cand in (name, os.path.join("experimental", name), os.path.basename(name)):
+        p = os.path.join(TEMPLATES, cand)
+        if os.path.isfile(p):
+            return p
+    return None
+
+
+def load_template_images(tpath, seen=None):
+    """Collect the image list(s) of a Lima template, following its `base:` chain (base first)."""
+    seen = seen or set()
+    if tpath in seen:
+        return []
+    seen.add(tpath)
+    txt = open(tpath, encoding="utf-8").read()
+    doc = yaml.safe_load(txt) or {} if yaml else {}
+    out = []
+    if yaml:
+        base = doc.get("base") or []
+        if isinstance(base, str):
+            base = [base]
+        for b in base:
+            if isinstance(b, str) and b.startswith("template:"):
+                ref = b.split(":", 1)[1]
+                if "_images/" in ref or not ref.endswith(".yaml"):
+                    ref = ref if ref.endswith(".yaml") else ref + ".yaml"
+                    p = find_template(ref.split("/")[-1]) if "_images/" not in ref else (
+                        os.path.join(TEMPLATES, ref) if ref.endswith(".yaml") else os.path.join(TEMPLATES, ref + ".yaml"))
+                else:
+                    p = find_template(ref)
+                if p and os.path.isfile(p):
+                    out.extend(load_template_images(p, seen))
+        out.extend(doc.get("images") or [])
+    else:
+        # minimal fallback parser (no PyYAML): base references + images block
+        for m in re.finditer(r"^-\s*template:(\S+)", txt, re.M):
+            ref = m.group(1)
+            p = os.path.join(TEMPLATES, ref if ref.endswith(".yaml") else ref + ".yaml")
+            if os.path.isfile(p):
+                out.extend(load_template_images(p, seen))
+        block = re.search(r"^images:\n((?:[ \t].*\n|\n)*)", txt, re.M)
+        if block:
+            for m in re.finditer(r"-\s*location:\s*\"?([^\s\"]+)\"?\s*\n\s*arch:\s*\"?([^\s\"]+)\"?\s*"
+                                 r"(?:\n\s*digest:\s*\"?sha256:([0-9a-f]+)\"?)?", block.group(1)):
+                out.append({"location": m.group(1), "arch": m.group(2),
+                            **({"digest": "sha256:" + m.group(3)} if m.group(3) else {})})
+    return out
+
+
+def pick_image(images, arch=ARCH):
+    cands = [im for im in images if (im.get("arch") or "").lower() in (arch, "arm64", "aarch64")]
+    if not cands:
+        raise SystemExit("no %s image in the template" % arch)
+    # server variant preferred over minimal; arm64 cloud image preferred over other variants
+    cands = [im for im in cands if (im.get("variant") or "server") != "minimal"] or cands
+    pinned = [im for im in cands if RELEASE_RE.search(im.get("location", "")) and im.get("digest")]
+    if pinned:
+        return pinned[0], "template-pinned"
+    # unpinned: the latest fallback URL
+    latest = [im for im in cands if not RELEASE_RE.search(im.get("location", ""))]
+    if latest:
+        return latest[0], "template-latest"
+    return cands[0], "template"
+
+
+def resolve_latest_url(url):
+    """HEAD/redirect an unpinned release URL → the dated release URL it points at."""
+    req = urllib.request.Request(url, method="HEAD")
+    with urllib.request.urlopen(req, timeout=60) as r:
+        final = r.geturl()
+    return final
+
+
+def download(url, dst):
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    tmp = dst + ".part"
+    req = urllib.request.Request(url, headers={"User-Agent": "codex-engine-vmpin/1"})
+    with urllib.request.urlopen(req, timeout=120) as r, open(tmp, "wb") as f:
+        total = int(r.headers.get("Content-Length") or 0)
+        done = 0
+        while True:
+            b = r.read(1 << 20)
+            if not b:
+                break
+            f.write(b)
+            done += len(b)
+            if total and done % (128 << 20) < (1 << 20):
+                print("  download %d/%d MiB" % (done >> 20, total >> 20), flush=True)
+    os.replace(tmp, dst)
+    return os.path.getsize(dst)
+
+
+def load_pins():
+    if os.path.isfile(PINS):
+        return json.load(open(PINS))
+    return {"protocol": "32 §2", "pins": {}}
+
+
+def save_pins(d):
+    d["updated_at"] = now()
+    with open(PINS, "w") as f:
+        json.dump(d, f, indent=1, sort_keys=True)
+        f.write("\n")
+
+
+def cmd_pin(family, update=False, no_download=False):
+    cfg = FAMILIES.get(family)
+    if cfg is None:
+        # generic family config: `<distro>-<version>`
+        distro = family.split("-")[0]
+        cfg = {"distro": distro, "version": family.split("-", 1)[1] if "-" in family else "rolling",
+               "owner": None, "template": family + ".yaml", "expected_version_id": None,
+               "container_snapshot": None, "frame_packages": [], "doc_packages": []}
+    tname = cfg.get("template") or (family + ".yaml")
+    tpath = find_template(tname)
+    if not tpath:
+        raise SystemExit("no Lima template for %s (%s) under %s" % (family, tname, TEMPLATES))
+    images = load_template_images(tpath)
+    im, how = pick_image(images)
+    url = im["location"]
+    digest_raw = im.get("digest") or ""
+    digest_alg = digest_raw.split(":", 1)[0] if ":" in digest_raw else "sha256"
+    digest = digest_raw.split(":", 1)[1] if ":" in digest_raw else (digest_raw or None)
+
+    pins = load_pins()
+    old = pins["pins"].get(family)
+
+    # an unpinned template URL is resolved to its dated release (deliberate, recorded)
+    if not RELEASE_RE.search(url):
+        final = resolve_latest_url(url)
+        if RELEASE_RE.search(final):
+            url = final
+            how += "+resolved-dated"
+        else:
+            how += "+resolved"
+    m = RELEASE_RE.search(url)
+    release = "release-" + "".join(m.groups()) if m else "rolling"
+    release_date = "%s-%s-%s" % m.groups() if m else None
+    fname = os.path.basename(url)
+    local = os.path.join(IMAGES, fname)
+
+    pinned_ok = bool(old and old.get("image_url") == url and old.get("sha256") and
+                     os.path.isfile(local) and sha256_file(local) == old["sha256"])
+    if update and old and old.get("image_url") == url and not pinned_ok:
+        pass
+    if no_download and not os.path.isfile(local):
+        raise SystemExit("image not cached and --no-download: " + local)
+
+    if pinned_ok:
+        print("pin %s: unchanged (%s, sha256 %s…)" % (family, release, old["sha256"][:12]))
+        entry = old
+        verified = True
+    else:
+        if update or not os.path.isfile(local) or (digest and sha256_file(local) != digest):
+            if update and old and old.get("image_url") == url and os.path.isfile(local):
+                # update means "re-resolve latest": drop the cache if the pin is being bumped
+                pass
+            size = download(url, local)
+            print("  downloaded %s (%d MiB)" % (fname, size >> 20))
+        calc = sha256_file(local)
+        if digest:
+            h = hashlib.new(digest_alg)
+            with open(local, "rb") as _f:
+                for _b in iter(lambda: _f.read(1 << 20), b""):
+                    h.update(_b)
+            if h.hexdigest() != digest:
+                raise SystemExit("%s mismatch vs template digest for %s: %s != %s"
+                                 % (digest_alg, fname, h.hexdigest(), digest))
+        entry = {
+            "family": family, "distro": cfg["distro"], "version": cfg["version"],
+            "codename": cfg.get("codename"), "arch": ARCH, "owner": cfg.get("owner"),
+            "template": tname, "template_abs": tpath, "resolved_by": how,
+            "image_url": url, "image_file": fname, "sha256": calc,
+            "size_bytes": os.path.getsize(local), "release": release, "release_date": release_date,
+            "pinned_at": now()[:10], "expected_version_id": cfg.get("expected_version_id"),
+            "container_snapshot": cfg.get("container_snapshot"),
+            "frame_packages": cfg.get("frame_packages", []),
+            "doc_packages": cfg.get("doc_packages", []),
+            "doc_package_versions_expected": cfg.get("doc_package_versions_expected", {}),
+            "docs_suppression_file": cfg.get("docs_suppression_file"),
+            "local_path": os.path.relpath(local, REPO),
+            "digest_source": ("lima-template:" + digest_alg) if digest else "computed-at-pin",
+        }
+        if old and (old.get("sha256") != calc or old.get("image_url") != url):
+            hist = list(old.get("history") or [])
+            hist.append({k: old.get(k) for k in ("image_url", "sha256", "release", "release_date", "pinned_at")})
+            entry["history"] = hist
+            entry["bumped_at"] = now()[:10]
+        pins["pins"][family] = entry
+        save_pins(pins)
+        print("pin %s: %s  sha256 %s  (%s)" % (family, release, calc[:16], how))
+    report(family, entry)
+    return entry
+
+
+def report(family, entry):
+    os.makedirs(REPORT_DIR, exist_ok=True)
+    p = os.path.join(REPORT_DIR, "VM-pin.json")
+    d = json.load(open(p)) if os.path.isfile(p) else {"protocol": "32 §2", "round": "2-R52", "pins": {}}
+    d["updated_at"] = now()
+    d["pins"][family] = entry
+    with open(p, "w") as f:
+        json.dump(d, f, indent=1, sort_keys=True)
+        f.write("\n")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    p = sub.add_parser("pin")
+    p.add_argument("family")
+    p.add_argument("--update", action="store_true")
+    p.add_argument("--no-download", action="store_true")
+    s = sub.add_parser("show")
+    s.add_argument("family", nargs="?")
+    q = sub.add_parser("path")
+    q.add_argument("family")
+    v = sub.add_parser("verify")
+    v.add_argument("family")
+    a = ap.parse_args()
+    if a.cmd == "pin":
+        cmd_pin(a.family, a.update, a.no_download)
+    elif a.cmd == "show":
+        pins = load_pins()["pins"]
+        for k, e in sorted(pins.items()):
+            if not a.family or a.family == k:
+                print(json.dumps(e, indent=1, sort_keys=True))
+    elif a.cmd == "path":
+        pins = load_pins()["pins"]
+        print(os.path.join(REPO, pins[a.family]["local_path"]))
+    elif a.cmd == "verify":
+        pins = load_pins()["pins"]
+        e = pins[a.family]
+        path = os.path.join(REPO, e["local_path"])
+        calc = sha256_file(path)
+        ok = calc == e["sha256"]
+        print(("OK " if ok else "FAIL ") + a.family + " sha256 " + calc)
+        sys.exit(0 if ok else 1)
+
+
+if __name__ == "__main__":
+    main()

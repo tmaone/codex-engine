@@ -42,6 +42,7 @@ docs-development/
 vm/images/
 vm/prov/
 vm/instances/
+vm/*.log
 cards-vm/
 docs-vm/
 vm/docs/

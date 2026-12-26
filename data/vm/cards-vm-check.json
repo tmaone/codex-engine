@@ -1,0 +1,86 @@
+{
+ "total": {
+  "cards": 1777,
+  "valid": 1777,
+  "invalid": 0,
+  "options": 27422,
+  "positionals": 1077,
+  "G8_span_contract": 1777,
+  "G8_description": 637,
+  "short_of_target": 1137,
+  "prov_lines": 26801
+ },
+ "families": {
+  "ubuntu-26.04-arm64-2026-12-26": {
+   "snapshot": "ubuntu-26.04-arm64-2026-12-26",
+   "cards": 1777,
+   "valid": 1777,
+   "invalid": 0,
+   "options": 27422,
+   "positionals": 1077,
+   "G8_span_contract": 1777,
+   "G8_description": 637,
+   "G1_forms_in_doc": 1777,
+   "G2_dash": 1777,
+   "G3_labels": 1777,
+   "G4_kinds": 1777,
+   "G5_subcommands": 1777,
+   "G6_required_fields": 1777,
+   "G7_provenance": 1777,
+   "short_of_target": 1137,
+   "desc_words": 691217,
+   "prov_lines": 26801,
+   "G7_fail_reasons": {},
+   "G1_rejected_candidates": 146,
+   "fields": {
+    "inputs": 1777,
+    "options": 1777,
+    "coverage": 1777,
+    "disagreements": 1777,
+    "outputs": 1777,
+    "references": 1777,
+    "env_vars": 1777,
+    "program": 1777,
+    "description": 1777,
+    "outcome": 1777,
+    "config_files": 1777,
+    "usage": 1777,
+    "positionals": 1777,
+    "description_synth": 1777,
+    "synopsis": 1777
+   },
+   "desc_words_stats": {
+    "median": 230,
+    "p90": 987,
+    "max": 1000
+   }
+  }
+ },
+ "field_totals": {
+  "inputs": 1777,
+  "options": 1777,
+  "coverage": 1777,
+  "disagreements": 1777,
+  "outputs": 1777,
+  "references": 1777,
+  "env_vars": 1777,
+  "program": 1777,
+  "description": 1777,
+  "outcome": 1777,
+  "config_files": 1777,
+  "usage": 1777,
+  "positionals": 1777,
+  "description_synth": 1777,
+  "synopsis": 1777
+ },
+ "invalid_samples": [],
+ "schema_checked": true,
+ "g7_fail_by_field": {},
+ "g1_rejected_candidates": 146,
+ "desc_words": {
+  "median": 230,
+  "p90": 987,
+  "max": 1000,
+  "in_band_400_1000": 637
+ }
+}

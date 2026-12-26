@@ -1,0 +1,13 @@
+{
+ "family": "ubuntu-26.04",
+ "vm": "codex-ubuntu-26.04",
+ "at": "2026-12-26T00:18:06Z",
+ "what": "re-check after a clean stop+start of the VM (the capture-time state was 'degraded' because probing `lxc` spawned 15 failed lxd-installer@*.service transient units)",
+ "init": "systemd",
+ "systemctl_is_system_running": "running",
+ "failed_units": 0,
+ "running_services": 23,
+ "kernel": "7.0.0-56-generic",
+ "cmdline": "BOOT_IMAGE=/vmlinuz-7.0.0-56-generic root=UUID=1d088c8e-9615-4c89-9de5-8cf925e2507b ro console=tty1 console=ttyAMA0",
+ "note": "the kernel changed from 7.0.0-48 (running at capture) to 7.0.0-56 because the provision --reinstall pulled the newer kernel package; the snapshot records the 7.0.0-48 boot"
+}

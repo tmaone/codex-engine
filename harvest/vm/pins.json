@@ -1,0 +1,49 @@
+{
+ "pins": {
+  "ubuntu-26.04": {
+   "arch": "aarch64",
+   "codename": "resolute",
+   "container_snapshot": "ubuntu-26.04-arm64-2026-12-23",
+   "digest_source": "lima-template:sha256",
+   "distro": "ubuntu",
+   "doc_package_versions_expected": {
+    "manpages": "6.17",
+    "manpages-dev": "6.17",
+    "manpages-posix": "2017a",
+    "manpages-posix-dev": "2017a"
+   },
+   "doc_packages": [
+    "manpages",
+    "manpages-dev",
+    "manpages-posix",
+    "manpages-posix-dev"
+   ],
+   "docs_suppression_file": "/etc/dpkg/dpkg.cfg.d/excludes",
+   "expected_version_id": "26.04",
+   "family": "ubuntu-26.04",
+   "frame_packages": [
+    "ubuntu-standard",
+    "man-db",
+    "manpages",
+    "info",
+    "bash-completion",
+    "groff"
+   ],
+   "image_file": "ubuntu-26.04-server-cloudimg-arm64.img",
+   "image_url": "https://cloud-images.ubuntu.com/releases/resolute/release-20261212/ubuntu-26.04-server-cloudimg-arm64.img",
+   "local_path": "data/vm/images/ubuntu-26.04-server-cloudimg-arm64.img",
+   "owner": "dpkg",
+   "pinned_at": "2026-12-25",
+   "release": "release-20261212",
+   "release_date": "2026-12-12",
+   "resolved_by": "template-pinned",
+   "sha256": "7fd0f52ad740e2ab1b174b3019eded655ed9334a5815098eb0e8c0056b9ee950",
+   "size_bytes": 929249792,
+   "template": "ubuntu-26.04.yaml",
+   "template_abs": "/opt/homebrew/share/lima/templates/ubuntu-26.04.yaml",
+   "version": "26.04"
+  }
+ },
+ "protocol": "32 \u00a72",
+ "updated_at": "2026-12-25T23:23:10Z"
+}

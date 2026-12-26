@@ -1,0 +1,16 @@
+{
+ "protocol": "32 §5.2 (documented removals from the container snapshot)",
+ "note": "Program names present in the container snapshot but absent from the VM snapshot, with the reason. Anything not listed here fails verify.sh.",
+ "families": {
+  "ubuntu-26.04": [
+   {"name": "initctl", "paths": ["/sbin/initctl", "/usr/sbin/initctl"],
+    "reason": "container image build artifact: upstart compatibility shim, unowned by any dpkg package (owner empty), no man page, no help output; not shipped by the Ubuntu 26.04 server cloud image"},
+   {"name": "man.REAL", "paths": ["/bin/man.REAL", "/usr/bin/man.REAL"],
+    "reason": "container image build artifact: dpkg-divert local diversion target for man in the docker image (owner string 'local diversion from'), no man page, no help output"},
+   {"name": "pebble", "paths": ["/bin/pebble", "/usr/bin/pebble"],
+    "reason": "container image build artifact: unowned binary (owner empty; 'pebble' is not in the image's dpkg package DB), no man page, no help output; absent from the cloud image"},
+   {"name": "policy-rc.d", "paths": ["/sbin/policy-rc.d", "/usr/sbin/policy-rc.d"],
+    "reason": "container image build artifact: docker policy-rc.d stub that blocks service start during image build; unowned by any package; a booted VM has no policy-rc.d"}
+  ]
+ }
+}

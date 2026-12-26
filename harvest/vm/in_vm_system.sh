@@ -1,0 +1,189 @@
+#!/bin/sh
+# harvest/vm/in_vm_system.sh — the WHOLE-SYSTEM landscape a container cannot give
+# (owner clarification, 2-R52): booted init/unit state, kernel, devices, network config,
+# logging config, PAM/login, time/locale, package DBs, extra /etc trees.
+# Runs INSIDE the VM as root.  Writes $OUT/sys/<area>/… (+ a flat facts tsv).
+set -u
+OUT=${OUT:-/var/tmp/codex-out}
+HARVEST_DIR=${HARVEST_DIR:-/tmp/codex-harvest}
+. "$HARVEST_DIR/cfg.env"
+S="$OUT/sys"
+for a in state kernel devices network logging pam time packages etc-extra; do mkdir -p "$S/$a"; done
+FACTS="$S/system-facts.tsv"
+: >"$FACTS"
+TAB=$(printf '\t')
+fact() { printf '%s\t%s\n' "$1" "$2" >>"$FACTS"; }
+# cap <blocks-of-2KiB> <outfile> <cmd...>: capped run, exit code appended
+cap() {
+  _blocks=$1; _f=$2; shift 2
+  ( ulimit -f "$_blocks"; "$@" ) >"$_f" 2>&1
+  _rc=$?
+  printf 'exit=%s\n' "$_rc" >>"$_f"
+  return 0
+}
+
+# ---- state: init + units ---------------------------------------------------
+if command -v systemctl >/dev/null 2>&1; then
+  cap 512 "$S/state/init-ps.txt" ps -p 1 -o pid,ppid,user,comm,args
+  cap 512 "$S/state/is-system-running.txt" systemctl is-system-running
+  cap 512 "$S/state/systemctl-show-environment.txt" systemctl show-environment
+  cap 1024 "$S/state/systemctl-list-units.txt" systemctl list-units --all --no-pager
+  cap 512 "$S/state/systemctl-list-units-failed.txt" systemctl list-units --failed --no-pager
+  for u in ssh.service ssh.socket systemd-journald.service systemd-networkd.service systemd-resolved.service \
+           cron.service dbus.service getty@tty1.service cloud-init.service snapd.service unattended-upgrades.service; do
+    cap 256 "$S/state/show-$(echo "$u" | tr '@/' '__').txt" systemctl show --no-pager "$u"
+  done
+  cap 512 "$S/state/systemd-analyze-time.txt" systemd-analyze time
+  cap 1024 "$S/state/systemd-analyze-blame.txt" systemd-analyze blame
+  cap 512 "$S/state/systemd-analyze-critical-chain.txt" systemd-analyze critical-chain
+  fact systemd_state "$(cat "$S/state/is-system-running.txt" | head -1)"
+  fact units_all "$(grep -c '\.service\|\.timer\|\.socket\|\.target\|\.mount\|\.path' "$S/state/systemctl-list-units.txt" 2>/dev/null)"
+fi
+# ---- kernel ----------------------------------------------------------------
+cap 512 "$S/kernel/uname.txt" uname -a
+cp /proc/version "$S/kernel/proc-version.txt" 2>/dev/null || true
+cp /proc/cmdline "$S/kernel/proc-cmdline.txt" 2>/dev/null || true
+cp /proc/filesystems "$S/kernel/proc-filesystems.txt" 2>/dev/null || true
+cp /proc/devices "$S/kernel/proc-devices.txt" 2>/dev/null || true
+[ -f /proc/config.gz ] && zcat /proc/config.gz >"$S/kernel/kernel-config.txt" 2>/dev/null
+ls /boot >"$S/kernel/boot-listing.txt" 2>&1
+cap 4096 "$S/kernel/sysctl-a.txt" sysctl -a
+cap 1024 "$S/kernel/lsmod.txt" lsmod
+ls /sys/module 2>/dev/null | LC_ALL=C sort >"$S/kernel/sys-modules.txt"
+ls /proc/sys >"$S/kernel/proc-sys-areas.txt" 2>/dev/null
+{
+  for d in /etc/modprobe.d /usr/lib/modprobe.d /lib/modprobe.d /run/modprobe.d /etc/modules-load.d /usr/lib/modules-load.d; do
+    [ -d "$d" ] || continue
+    printf '%s\t%s\n' "$d" "$(ls -A "$d" 2>/dev/null | wc -l | tr -d ' ')"
+  done
+} >"$S/kernel/modprobe-dirs.tsv"
+fact sysctl_keys "$(grep -c '^[a-z]' "$S/kernel/sysctl-a.txt")"
+fact modules_loaded "$(grep -c '' "$S/kernel/lsmod.txt")"
+fact modprobe_files "$(awk -F"$TAB" '{s+=$2} END{print s+0}' "$S/kernel/modprobe-dirs.tsv")"
+fact kernel "$(uname -r)"
+fact cmdline "$(tr '\n' ' ' < /proc/cmdline 2>/dev/null)"
+
+# ---- devices ---------------------------------------------------------------
+cap 2048 "$S/devices/dev-listing.txt" ls -l /dev
+cap 512 "$S/devices/disk-by-id.txt" ls -l /dev/disk/by-id
+cap 512 "$S/devices/lsblk.txt" lsblk -a -o NAME,MAJ:MIN,SIZE,TYPE,FSTYPE,MOUNTPOINT,RO,MODEL
+cap 512 "$S/devices/proc-partitions.txt" cat /proc/partitions
+cap 4096 "$S/devices/udev-db.txt" udevadm info --export-db
+ls /run/udev/data 2>/dev/null | wc -l | tr -d ' ' >"$S/devices/udev-data-entries.txt"
+{
+  for c in /sys/class/*; do
+    [ -d "$c" ] || continue
+    printf '%s\t%s\n' "${c##*/}" "$(ls "$c" 2>/dev/null | wc -l | tr -d ' ')"
+  done
+} >"$S/devices/sys-class-counts.tsv"
+{
+  for d in /etc/udev/rules.d /usr/lib/udev/rules.d /lib/udev/rules.d /run/udev/rules.d /etc/udev/hwdb.d /usr/lib/udev/hwdb.d; do
+    [ -d "$d" ] || continue
+    printf '%s\t%s\n' "$d" "$(ls -A "$d" 2>/dev/null | wc -l | tr -d ' ')"
+  done
+} >"$S/devices/udev-dirs.tsv"
+fact udev_rule_files "$(awk -F"$TAB" '{s+=$2} END{print s+0}' "$S/devices/udev-dirs.tsv")"
+fact sys_class_count "$(grep -c '' "$S/devices/sys-class-counts.tsv")"
+
+# ---- network config --------------------------------------------------------
+if command -v ip >/dev/null 2>&1; then
+  cap 256 "$S/network/ip-brief-link.txt" ip -br link
+  cap 256 "$S/network/ip-brief-addr.txt" ip -br addr
+  cap 512 "$S/network/ip-route.txt" ip route show table all
+  cap 512 "$S/network/ip-neigh.txt" ip neigh
+fi
+command -v ss >/dev/null 2>&1 && cap 1024 "$S/network/ss-listen.txt" ss -tulpn
+command -v networkctl >/dev/null 2>&1 && { cap 512 "$S/network/networkctl-status.txt" networkctl status --no-pager; cap 256 "$S/network/networkctl-list.txt" networkctl list --no-pager; }
+command -v resolvectl >/dev/null 2>&1 && cap 512 "$S/network/resolvectl-status.txt" resolvectl status
+cat /etc/hosts >"$S/network/hosts.txt" 2>&1
+cat /etc/nsswitch.conf >"$S/network/nsswitch.conf.txt" 2>&1
+ls -la /etc/resolv.conf >"$S/network/resolv-conf-link.txt" 2>&1; readlink -f /etc/resolv.conf >>"$S/network/resolv-conf-link.txt" 2>&1
+cat /etc/resolv.conf >"$S/network/resolv.conf.txt" 2>&1
+cap 512 "$S/network/hostnamectl.txt" hostnamectl
+cat /etc/hostname >"$S/network/hostname.txt" 2>/dev/null || true
+{
+  for d in /etc/netplan /etc/network /etc/systemd/network /etc/NetworkManager; do
+    [ -d "$d" ] || continue
+    echo "## $d"
+    ls -A "$d"
+    for f in "$d"/*; do [ -f "$f" ] && { echo "### $f"; cat "$f"; }; done
+  done
+} >"$S/network/config-files.txt" 2>&1
+fact net_interfaces "$(grep -c '' "$S/network/ip-brief-link.txt" 2>/dev/null)"
+
+# ---- logging config --------------------------------------------------------
+command -v journalctl >/dev/null 2>&1 && {
+  cap 256 "$S/logging/journal-disk-usage.txt" journalctl --disk-usage
+  cap 1024 "$S/logging/journal-boot-tail.txt" journalctl -b --no-pager -n 120
+  cap 512 "$S/logging/journal-header.txt" journalctl --header
+}
+ls -la /var/log >"$S/logging/var-log-listing.txt" 2>&1
+{
+  for d in /etc/rsyslog.conf /etc/rsyslog.d /etc/logrotate.conf /etc/logrotate.d /etc/systemd/journald.conf /etc/systemd/journald.conf.d /usr/lib/systemd/journald.conf.d /etc/default/rsyslog /etc/init.d/rsyslog; do
+    [ -e "$d" ] || continue
+    echo "## $d"
+    if [ -d "$d" ]; then ls -A "$d"; for f in "$d"/*; do [ -f "$f" ] && { echo "### $f"; cat "$f"; }; done; else cat "$d"; fi
+  done
+} >"$S/logging/config-files.txt" 2>&1
+cat /etc/rsyslog.conf >"$S/logging/rsyslog.conf.txt" 2>/dev/null || true
+ls /etc/rsyslog.d >"$S/logging/rsyslog.d-listing.txt" 2>/dev/null || true
+
+# ---- PAM / login -----------------------------------------------------------
+ls -A /etc/pam.d 2>/dev/null | LC_ALL=C sort >"$S/pam/pam.d-listing.txt"
+cat /etc/pam.d/common-auth /etc/pam.d/common-account /etc/pam.d/common-password /etc/pam.d/common-session /etc/pam.d/login /etc/pam.d/sshd /etc/pam.d/su >"$S/pam/pam.d-key-files.txt" 2>&1
+ls /usr/lib/*/security /lib/*/security 2>/dev/null | LC_ALL=C sort -u >"$S/pam/pam-modules.txt"
+[ -f /etc/pam.conf ] && cp /etc/pam.conf "$S/pam/pam.conf" 2>/dev/null
+cat /etc/login.defs >"$S/pam/login.defs.txt" 2>&1
+ls -la /etc/security >"$S/pam/security-dir.txt" 2>&1
+ls -l /etc/shadow /etc/gshadow /etc/passwd /etc/group >"$S/pam/authz-files-metadata.txt" 2>&1
+cut -d: -f1,3,4,6,7 /etc/passwd >"$S/pam/passwd-fields.txt" 2>&1
+cut -d: -f1,3,4 /etc/group >"$S/pam/group-fields.txt" 2>&1
+command -v getent >/dev/null 2>&1 && getent passwd | cut -d: -f1,3,4,6,7 >"$S/pam/getent-passwd.txt" 2>&1
+command -v pam-auth-update >/dev/null 2>&1 && cap 256 "$S/pam/pam-auth-update-packages.txt" pam-auth-update --package
+fact pam_profiles "$(grep -c '' "$S/pam/pam.d-listing.txt" 2>/dev/null)"
+fact pam_modules "$(grep -c '' "$S/pam/pam-modules.txt" 2>/dev/null)"
+
+# ---- time / locale ---------------------------------------------------------
+command -v timedatectl >/dev/null 2>&1 && { cap 256 "$S/time/timedatectl.txt" timedatectl; cap 256 "$S/time/timedatectl-show.txt" timedatectl show; }
+command -v localectl >/dev/null 2>&1 && { cap 256 "$S/time/localectl.txt" localectl; cap 256 "$S/time/localectl-status.txt" localectl status; }
+cap 256 "$S/time/locale.txt" locale
+command -v locale >/dev/null 2>&1 && locale -a >"$S/time/locale-a.txt" 2>&1
+cat /etc/timezone >"$S/time/etc-timezone.txt" 2>&1
+ls -la /etc/localtime >"$S/time/etc-localtime.txt" 2>&1; readlink -f /etc/localtime >>"$S/time/etc-localtime.txt" 2>&1
+cat /etc/default/locale >"$S/time/default-locale.txt" 2>&1
+cat /etc/default/keyboard >"$S/time/default-keyboard.txt" 2>&1
+fact timezone "$(readlink -f /etc/localtime 2>/dev/null)"
+fact locale "$(grep '^LANG=' /etc/default/locale 2>/dev/null || locale 2>/dev/null | head -1)"
+fact locales_available "$(grep -c '' "$S/time/locale-a.txt" 2>/dev/null)"
+
+# ---- package DBs -----------------------------------------------------------
+case "${OWNER:-}" in
+  dpkg)
+    dpkg-query -W -f='${Package}\t${Version}\t${Architecture}\t${Status}\n' >"$S/packages/dpkg-packages.tsv" 2>/dev/null
+    cp /var/lib/dpkg/status "$S/packages/dpkg-status.txt" 2>/dev/null || true
+    apt-mark showmanual >"$S/packages/apt-manual.txt" 2>/dev/null || true
+    apt-mark showhold >"$S/packages/apt-hold.txt" 2>/dev/null || true
+    cap 512 "$S/packages/apt-cache-stats.txt" apt-cache stats
+    cap 512 "$S/packages/apt-cache-policy.txt" apt-cache policy
+    apt-cache pkgnames >"$S/packages/apt-pkgnames.txt" 2>/dev/null || true
+    dpkg --print-architecture >"$S/packages/dpkg-arch.txt" 2>&1
+    ( cd /etc/apt && { cat apt.conf 2>/dev/null; cat sources.list 2>/dev/null; ls -A sources.list.d 2>/dev/null; for f in sources.list.d/*; do [ -f "$f" ] && cat "$f"; done; } ) >"$S/packages/apt-sources.txt" 2>&1
+    fact installed_packages "$(grep -c 'install ok installed' "$S/packages/dpkg-packages.tsv" 2>/dev/null)"
+    fact apt_manual "$(grep -c '' "$S/packages/apt-manual.txt" 2>/dev/null)"
+    fact apt_pkgnames "$(grep -c '' "$S/packages/apt-pkgnames.txt" 2>/dev/null)"
+    ;;
+esac
+
+# ---- extra /etc trees (tar, filtered: no machine-id / no secrets) ---------
+: >"$S/etc-extra/tar.err"
+( cd / && tar -cf "$S/etc-extra/etc-extra.tar" \
+    etc/netplan etc/network etc/hosts etc/nsswitch.conf etc/resolv.conf etc/hostname etc/host.conf \
+    etc/login.defs etc/security etc/default etc/timezone etc/localtime etc/rsyslog.conf etc/rsyslog.d \
+    etc/apt etc/systemd/network etc/ld.so.conf etc/ld.so.conf.d etc/environment etc/profile \
+    etc/profile.d etc/bash.bashrc etc/skel etc/alternatives etc/machine-info etc/locale.alias \
+    etc/fonts etc/xdg etc/dpkg etc/ucf.conf etc/deluser.conf etc/adduser.conf etc/gai.conf \
+    etc/netconfig etc/protocols etc/services etc/rpc 2>"$S/etc-extra/tar.err" ) || true
+( cd / && tar -tf "$S/etc-extra/etc-extra.tar" 2>/dev/null | wc -l | tr -d ' ' >"$S/etc-extra/etc-extra-entries.txt" )
+fact etc_extra_entries "$(cat "$S/etc-extra/etc-extra-entries.txt" 2>/dev/null)"
+fact etc_extra_bytes "$(wc -c <"$S/etc-extra/etc-extra.tar" 2>/dev/null | tr -d ' ')"
+echo "system facts:"; sed 's/^/  /' "$FACTS"
