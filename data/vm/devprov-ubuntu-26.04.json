@@ -1,0 +1,292 @@
+{
+ "added_packages": [
+  {
+   "name": "build-essential",
+   "version": "12.12ubuntu2.26.04.2"
+  },
+  {
+   "name": "bzip2",
+   "version": "1.0.8-6ubuntu0.1"
+  },
+  {
+   "name": "cmake",
+   "version": "4.2.3-2ubuntu2"
+  },
+  {
+   "name": "cmake-data",
+   "version": "4.2.3-2ubuntu2"
+  },
+  {
+   "name": "cpp",
+   "version": "4:15.2.0-5ubuntu1"
+  },
+  {
+   "name": "cpp-15",
+   "version": "15.2.0-16ubuntu1"
+  },
+  {
+   "name": "cpp-15-aarch64-linux-gnu",
+   "version": "15.2.0-16ubuntu1"
+  },
+  {
+   "name": "cpp-aarch64-linux-gnu",
+   "version": "4:15.2.0-5ubuntu1"
+  },
+  {
+   "name": "dpkg-dev",
+   "version": "1.23.7ubuntu1.1"
+  },
+  {
+   "name": "g++",
+   "version": "4:15.2.0-5ubuntu1"
+  },
+  {
+   "name": "g++-15",
+   "version": "15.2.0-16ubuntu1"
+  },
+  {
+   "name": "g++-15-aarch64-linux-gnu",
+   "version": "15.2.0-16ubuntu1"
+  },
+  {
+   "name": "g++-aarch64-linux-gnu",
+   "version": "4:15.2.0-5ubuntu1"
+  },
+  {
+   "name": "gcc",
+   "version": "4:15.2.0-5ubuntu1"
+  },
+  {
+   "name": "gcc-15",
+   "version": "15.2.0-16ubuntu1"
+  },
+  {
+   "name": "gcc-15-aarch64-linux-gnu",
+   "version": "15.2.0-16ubuntu1"
+  },
+  {
+   "name": "gcc-15-base",
+   "version": "15.2.0-16ubuntu1"
+  },
+  {
+   "name": "gcc-aarch64-linux-gnu",
+   "version": "4:15.2.0-5ubuntu1"
+  },
+  {
+   "name": "gdb",
+   "version": "17.1-2ubuntu1"
+  },
+  {
+   "name": "libarchive13t64",
+   "version": "3.8.5-1ubuntu2.4"
+  },
+  {
+   "name": "libasan8",
+   "version": "16-20260322-1ubuntu1.1"
+  },
+  {
+   "name": "libbabeltrace1",
+   "version": "1.5.11-5build1"
+  },
+  {
+   "name": "libcc1-0",
+   "version": "16-20260322-1ubuntu1.1"
+  },
+  {
+   "name": "libcrypt-dev",
+   "version": "1:4.5.1-1"
+  },
+  {
+   "name": "libdpkg-perl",
+   "version": "1.23.7ubuntu1.1"
+  },
+  {
+   "name": "libexpat1-dev",
+   "version": "2.7.4-1ubuntu0.6"
+  },
+  {
+   "name": "libgcc-15-dev",
+   "version": "15.2.0-16ubuntu1"
+  },
+  {
+   "name": "libgomp1",
+   "version": "16-20260322-1ubuntu1.1"
+  },
+  {
+   "name": "libhwasan0",
+   "version": "16-20260322-1ubuntu1.1"
+  },
+  {
+   "name": "libisl23",
+   "version": "0.27-1build1"
+  },
+  {
+   "name": "libitm1",
+   "version": "16-20260322-1ubuntu1.1"
+  },
+  {
+   "name": "libjsoncpp26",
+   "version": "1.9.6-5"
+  },
+  {
+   "name": "liblsan0",
+   "version": "16-20260322-1ubuntu1.1"
+  },
+  {
+   "name": "libmpc3",
+   "version": "1.3.1-3"
+  },
+  {
+   "name": "libpkgconf7",
+   "version": "2.5.1-4"
+  },
+  {
+   "name": "libpython3-dev",
+   "version": "3.14.3-0ubuntu2"
+  },
+  {
+   "name": "libpython3.14-dev",
+   "version": "3.14.4-1ubuntu0.2"
+  },
+  {
+   "name": "librhash1",
+   "version": "1.4.6-1.1"
+  },
+  {
+   "name": "libsource-highlight-common",
+   "version": "3.1.9-4.3build2"
+  },
+  {
+   "name": "libsource-highlight4t64",
+   "version": "3.1.9-4.3build2"
+  },
+  {
+   "name": "libstdc++-15-dev",
+   "version": "15.2.0-16ubuntu1"
+  },
+  {
+   "name": "libtsan2",
+   "version": "16-20260322-1ubuntu1.1"
+  },
+  {
+   "name": "libubsan1",
+   "version": "16-20260322-1ubuntu1.1"
+  },
+  {
+   "name": "lto-disabled-list",
+   "version": "79"
+  },
+  {
+   "name": "make",
+   "version": "4.4.1-3"
+  },
+  {
+   "name": "pkg-config",
+   "version": "2.5.1-4"
+  },
+  {
+   "name": "pkgconf",
+   "version": "2.5.1-4"
+  },
+  {
+   "name": "pkgconf-bin",
+   "version": "2.5.1-4"
+  },
+  {
+   "name": "python3-dev",
+   "version": "3.14.3-0ubuntu2"
+  },
+  {
+   "name": "python3-pip",
+   "version": "25.1.1+dfsg-1ubuntu2"
+  },
+  {
+   "name": "python3-wheel",
+   "version": "0.46.3-2"
+  },
+  {
+   "name": "python3.14-dev",
+   "version": "3.14.4-1ubuntu0.2"
+  },
+  {
+   "name": "zlib1g-dev",
+   "version": "1:1.3.dfsg+really1.3.1-1ubuntu3.2"
+  }
+ ],
+ "apt_commands": [
+  {
+   "command": "apt-get update",
+   "n": 1,
+   "rc": 0
+  },
+  {
+   "command": "apt-get install -y --no-install-recommends ubuntu-standard build-essential git cmake pkg-config python3-dev python3-pip gdb strace",
+   "n": 2,
+   "rc": 0
+  },
+  {
+   "command": "apt-get install -y --no-install-recommends man-db manpages manpages-dev manpages-posix manpages-posix-dev info bash-completion groff",
+   "n": 3,
+   "rc": 0
+  },
+  {
+   "command": "mandb --quiet",
+   "n": 4,
+   "rc": 0
+  }
+ ],
+ "dev_frame_ref": "harvest/vm/devframes.json",
+ "dev_packages": {
+  "bash-completion": "1:2.16.0-8build1",
+  "build-essential": "12.12ubuntu2.26.04.2",
+  "cmake": "4.2.3-2ubuntu2",
+  "dpkg-dev": "1.23.7ubuntu1.1",
+  "g++": "4:15.2.0-5ubuntu1",
+  "gcc": "4:15.2.0-5ubuntu1",
+  "gdb": "17.1-2ubuntu1",
+  "git": "1:2.53.0-1ubuntu1.2",
+  "groff": "1.23.0-10",
+  "info": "7.2-5ubuntu2",
+  "libc6-dev": "2.43-2ubuntu2.9",
+  "make": "4.4.1-3",
+  "man-db": "2.13.1-1build1",
+  "manpages": "6.17-1",
+  "manpages-dev": "6.17-1",
+  "manpages-posix": "2017a-2build1",
+  "manpages-posix-dev": "2017a-2build1",
+  "pkg-config": "2.5.1-4",
+  "python3-dev": "3.14.3-0ubuntu2",
+  "python3-pip": "25.1.1+dfsg-1ubuntu2",
+  "strace": "6.19+ds-0ubuntu5",
+  "ubuntu-standard": "1.570.4"
+ },
+ "doc_packages_absent": [],
+ "docs_pages_after": 9158,
+ "docs_pages_before": 8651,
+ "family": "ubuntu-26.04",
+ "finished": "2026-12-26T09:04:05Z",
+ "frame": {
+  "canonical": "ubuntu-26.04",
+  "docs_packages": "man-db manpages manpages-dev manpages-posix manpages-posix-dev info bash-completion groff",
+  "family": "ubuntu",
+  "frame": "development",
+  "image": "ubuntu:26.04",
+  "matched_with": "ubuntu-standard build-essential git cmake pkg-config python3-dev python3-pip gdb strace",
+  "notes": "Ubuntu 26.04 base image + ubuntu-standard (the baseline frame, for parity) + build-essential (gcc g++ make libc6-dev dpkg-dev) + git + cmake + pkg-config + python3-dev + python3-pip + gdb + strace; --no-install-recommends. Doc packages add the man2/man3/POSIX development level; /etc/dpkg/dpkg.cfg.d/excludes removed so dev packages keep their own man pages and /usr/share/doc.",
+  "owner_db": "dpkg",
+  "prep_ref": "harvest/prep-dev-ubuntu.sh",
+  "round": "2-R61a",
+  "source": "vm",
+  "vm": "codex-ubuntu-26.04"
+ },
+ "packages_added_count": 53,
+ "packages_after": 738,
+ "packages_before": 685,
+ "programs_after": 3746,
+ "programs_before": 3547,
+ "protocol": "32 \u00a74 (dev frame, 2-R61a)",
+ "recorded_at": "2026-12-26T09:04:05Z",
+ "round": "2-R61a",
+ "started": "2026-12-26T09:03:36Z",
+ "vm": "codex-ubuntu-26.04"
+}

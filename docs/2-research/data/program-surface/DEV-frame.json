@@ -1,8 +1,11 @@
 {
- "round": "2-R48",
+ "round": "2-R61a (ubuntu-26.04 + debian-13 VM); other 6 = 2-R48 container",
  "families": {
   "arch": {
    "snapshot": "arch-arm64-2026-12-25",
+   "source": "container",
+   "vm": null,
+   "added_packages_count": null,
    "image": "archlinuxarm (menci/archlinuxarm, base-devel image)",
    "matched_with": [
     "base-devel",
@@ -104,7 +107,15 @@
    "pkgmgr": ""
   },
   "debian": {
-   "snapshot": "debian-13-arm64-2026-12-25",
+   "snapshot": "debian-13-arm64-2026-12-26",
+   "source": "vm",
+   "vm": {
+    "name": "codex-debian-13",
+    "vmType": "vz",
+    "arch": "aarch64",
+    "instance_dir": "~/.lima/codex-debian-13"
+   },
+   "added_packages_count": 79,
    "image": "debian:13",
    "matched_with": [
     "standard-task",
@@ -152,10 +163,14 @@
    "docs": {
     "sections": {
      "as_shipped": {
-      "man1": 234,
-      "man5": 34,
-      "man7": 8,
-      "man8": 136
+      "man1": 733,
+      "man2": 713,
+      "man3": 1829,
+      "man4": 38,
+      "man5": 329,
+      "man6": 1,
+      "man7": 465,
+      "man8": 635
      },
      "after": {
       "cs": 0,
@@ -164,19 +179,20 @@
       "es": 0,
       "fi": 0,
       "fr": 0,
+      "hr": 0,
       "hu": 0,
       "id": 0,
       "it": 0,
       "ja": 0,
       "ko": 0,
-      "man1": 894,
+      "man1": 981,
       "man2": 712,
       "man3": 1930,
       "man4": 38,
-      "man5": 347,
+      "man5": 376,
       "man6": 1,
-      "man7": 497,
-      "man8": 521,
+      "man7": 504,
+      "man8": 633,
       "nl": 0,
       "pl": 0,
       "pt": 0,
@@ -193,8 +209,9 @@
      }
     },
     "files": {
-     "as_shipped": 828,
-     "after": 4940
+     "as_shipped": 4743,
+     "after": 5175,
+     "as_shipped_all_man_files": 3788
     },
     "sources": null
    },
@@ -202,6 +219,9 @@
   },
   "fedora": {
    "snapshot": "fedora-45-arm64-2026-12-25",
+   "source": "container",
+   "vm": null,
+   "added_packages_count": null,
    "image": "fedora:45",
    "matched_with": [
     "@standard",
@@ -296,6 +316,9 @@
   },
   "gentoo": {
    "snapshot": "gentoo-arm64-2026-12-25",
+   "source": "container",
+   "vm": null,
+   "added_packages_count": null,
    "image": "gentoo/stage3:latest",
    "matched_with": [
     "stage3-toolchain",
@@ -414,6 +437,9 @@
   },
   "macos": {
    "snapshot": "macos-27.3-arm64-2026-12-25",
+   "source": "container",
+   "vm": null,
+   "added_packages_count": null,
    "image": "macOS 27.3.1 (host)",
    "matched_with": [
     "xcode-toolchain",
@@ -481,6 +507,9 @@
   },
   "nixos": {
    "snapshot": "nixos-system-26.11-arm64-2026-12-25",
+   "source": "container",
+   "vm": null,
+   "added_packages_count": null,
    "image": "nixos/nix:latest",
    "matched_with": [
     "nixpkgs.gcc",
@@ -547,6 +576,9 @@
   },
   "opensuse": {
    "snapshot": "opensuse-tumbleweed-arm64-2026-12-25",
+   "source": "container",
+   "vm": null,
+   "added_packages_count": null,
    "image": "opensuse/tumbleweed:latest",
    "matched_with": [
     "pattern:base",
@@ -646,7 +678,15 @@
    "pkgmgr": "RPM version 4.20.1\nzypper 1.14.103"
   },
   "ubuntu": {
-   "snapshot": "ubuntu-26.04-arm64-2026-12-25",
+   "snapshot": "ubuntu-26.04-arm64-2026-12-26",
+   "source": "vm",
+   "vm": {
+    "name": "codex-ubuntu-26.04",
+    "vmType": "vz",
+    "arch": "aarch64",
+    "instance_dir": "~/.lima/codex-ubuntu-26.04"
+   },
+   "added_packages_count": 53,
    "image": "ubuntu:26.04",
    "matched_with": [
     "ubuntu-standard",
@@ -697,10 +737,15 @@
    "docs": {
     "sections": {
      "as_shipped": {
-      "man1": 0,
-      "man5": 0,
-      "man7": 0,
-      "man8": 0
+      "man1": 1477,
+      "man2": 862,
+      "man3": 2938,
+      "man4": 39,
+      "man5": 381,
+      "man6": 1,
+      "man7": 579,
+      "man8": 1209,
+      "man9": 1
      },
      "after": {
       "ar": 0,
@@ -716,14 +761,15 @@
       "it": 0,
       "ja": 0,
       "ko": 0,
-      "man1": 1279,
-      "man2": 860,
-      "man3": 2821,
-      "man4": 38,
-      "man5": 340,
+      "man1": 1567,
+      "man2": 861,
+      "man3": 3038,
+      "man4": 39,
+      "man5": 410,
       "man6": 1,
-      "man7": 584,
-      "man8": 356,
+      "man7": 605,
+      "man8": 1205,
+      "man9": 1,
       "nl": 0,
       "pl": 0,
       "pt": 0,
@@ -740,8 +786,9 @@
      }
     },
     "files": {
-     "as_shipped": 0,
-     "after": 6279
+     "as_shipped": 7487,
+     "after": 7727,
+     "as_shipped_all_man_files": 8651
     },
     "sources": null
    },

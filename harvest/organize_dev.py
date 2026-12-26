@@ -138,31 +138,87 @@ def main():
                            if os.path.exists(os.path.join(meta, "docs_before_total.txt")) else 0) or 0),
         "after": sum(after.values()),
     }
+    # 2-R61a VM snapshots: docs_before_total.txt is the VM's `find /usr/share/man -type f` count
+    # (includes locale sub-trees) while `after` counts section dirs only — compare like with like:
+    # as_shipped = the sum of the docs_before.tsv section counts; keep the raw find count aside.
+    if frame.get("source") == "vm":
+        snapj["docs_files"]["as_shipped_all_man_files"] = snapj["docs_files"]["as_shipped"]
+        snapj["docs_files"]["as_shipped"] = sum(as_shipped.values())
     snapj["programs_added_for_docs"] = n_doc_tooling
     snapj["development"] = True
+
+    # 2-R61a: VM-sourced dev snapshot (raw/meta/dev_frame.txt carries source=vm / vm= / canonical=)
+    is_vm = frame.get("source") == "vm"
+    if is_vm:
+        pin = {}
+        pp = os.path.join(HERE, "vm", "pins.json")
+        canon = frame.get("canonical") or snap.split("-arm64-")[0]
+        if os.path.exists(pp):
+            try:
+                pin = json.load(open(pp, encoding="utf-8"))["pins"].get(canon, {})
+            except Exception:
+                pin = {}
+        vname = frame.get("vm") or ("codex-" + canon)
+        mdate = re.search(r"-arm64-(\d{4}-\d{2}-\d{2})$", os.path.basename(snap))
+        snapj["source"] = "vm"
+        snapj["snapshot"] = os.path.basename(snap)
+        snapj["capture_date"] = mdate.group(1) if mdate else None
+        snapj["round"] = frame.get("round", "2-R61a")
+        snapj["vm"] = {"name": vname, "vmType": "vz", "arch": pin.get("arch") or "aarch64",
+                       "instance_dir": "~/.lima/" + vname}
+        snapj["pin"] = {k: pin.get(k) for k in ("image_url", "sha256", "release", "release_date",
+                                                "template", "pinned_at", "expected_version_id",
+                                                "digest_source", "local_path")}
+        snapj["added_packages"] = {}
+        ap = os.path.join(meta, "added_packages.tsv")
+        if os.path.exists(ap):
+            for line in open(ap, encoding="utf-8", errors="replace"):
+                parts = line.rstrip("\n").split("\t")
+                if len(parts) >= 2 and parts[0]:
+                    snapj["added_packages"][parts[0]] = parts[1]
+        snapj["added_packages_count"] = len(snapj["added_packages"])
+        snapj["dev_frame_ref"] = frame.get("prep_ref") or "harvest/vm/devframes.json"
+        snapj["frame"]["source"] = "vm"
+        snapj["frame"]["vm"] = vname
+        snapj["frame"]["container_image_label"] = image
     json.dump(snapj, open(sj, "w", encoding="utf-8"), indent=1)
 
     # _image.txt
     lines = [f"image: {image}"]
-    try:
-        iid = subprocess.run(["docker", "image", "inspect", image, "--format", "{{.Id}}"],
-                             capture_output=True, text=True, timeout=60).stdout.strip()
-        rep = subprocess.run(["docker", "image", "inspect", image, "--format", "{{.RepoDigests}}"],
-                             capture_output=True, text=True, timeout=60).stdout.strip()
-        if iid:
-            lines.append(f"image id: {iid}")
-        if rep and rep != "[]":
-            lines.append("repo digest: " + rep.strip('[]"'))
-    except Exception:
-        pass
-    lines.append(f"platform: linux/arm64 (host and container are both arm64; no emulation)")
+    if is_vm:
+        lines = ["source: vm (Lima vz, aarch64)",
+                 f"vm: {frame.get('vm', '')}",
+                 f"image: {pin.get('image_url', image)}",
+                 f"sha256: {pin.get('sha256', '')}",
+                 f"release: {pin.get('release')} ({pin.get('release_date')})",
+                 f"pin: harvest/vm/pins.json",
+                 "platform: linux/arm64 (native vfkit/vz on an arm64 host; no emulation)"]
+    else:
+        try:
+            iid = subprocess.run(["docker", "image", "inspect", image, "--format", "{{.Id}}"],
+                                 capture_output=True, text=True, timeout=60).stdout.strip()
+            rep = subprocess.run(["docker", "image", "inspect", image, "--format", "{{.RepoDigests}}"],
+                                 capture_output=True, text=True, timeout=60).stdout.strip()
+            if iid:
+                lines.append(f"image id: {iid}")
+            if rep and rep != "[]":
+                lines.append("repo digest: " + rep.strip('[]"'))
+        except Exception:
+            pass
+        lines.append(f"platform: linux/arm64 (host and container are both arm64; no emulation)")
     lines.append(f"owner db: {frame.get('owner_db', '')}")
     lines.append(f"snapshot: {snap}")
     lines.append("")
-    lines.append(f"frame (development, 2-R48): {frame.get('matched_with', '')}")
+    rd = "2-R61a" if is_vm else "2-R48"
+    lines.append(f"frame (development, {rd}): {frame.get('matched_with', '')}")
     lines.append(f"doc packages: {frame.get('docs_packages', '')}")
     lines.append(f"notes: {frame.get('notes', '')}")
-    lines.append(f"prep: harvest/prep-dev-{frame.get('family', '')}.sh")
+    lines.append(f"prep: {frame.get('prep_ref') or 'harvest/prep-dev-' + frame.get('family', '') + '.sh'}")
+    if is_vm and snapj.get("added_packages"):
+        lines.append("")
+        lines.append("packages added by the dev frame:")
+        for k, v in snapj["added_packages"].items():
+            lines.append(f"  {k} {v}")
     lines.append("")
     lines.append("dev packages (resolved):")
     for k, v in dev_packages.items():

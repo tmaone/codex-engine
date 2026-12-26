@@ -1,0 +1,489 @@
+{
+ "blocking_failures": [],
+ "checks": [
+  {
+   "blocking": true,
+   "detail": "source=vm development=True programs=1074 docs_pages=5175 frame.kind=development",
+   "docs_pages": 5175,
+   "id": "non_empty",
+   "ok": true,
+   "programs": 1074
+  },
+  {
+   "blocking": true,
+   "detail": "VM dev 1074 vs container dev 874 names: lost 0 (documented removals 1), new 201",
+   "documented_removals": [
+    {
+     "name": "policy-rc.d",
+     "reason": "container image build artifact: docker policy-rc.d stub (255 B, 'update-secureboot-policy' marker) that blocks service start during the image build; unowned by any dpkg package (owner empty), no man page, all 10 help forms empty; a booted VM has no policy-rc.d"
+    }
+   ],
+   "id": "superset_programs",
+   "lost": [],
+   "lost_count": 0,
+   "new_count": 201,
+   "new_sample": [
+    "aa-enabled",
+    "aa-exec",
+    "aa-features-abi",
+    "aa-load",
+    "aa-remove-unknown",
+    "aa-status",
+    "aa-teardown",
+    "apparmor_parser",
+    "apparmor_status",
+    "arptables",
+    "arptables-nft",
+    "arptables-nft-restore",
+    "arptables-nft-save",
+    "arptables-restore",
+    "arptables-save",
+    "arptables-translate",
+    "blkdeactivate",
+    "cgdisk",
+    "cloud-id",
+    "cloud-init",
+    "cloud-init-per",
+    "cloud-localds",
+    "curl",
+    "cvtsudoers",
+    "devdump",
+    "dh_installxmlcatalogs",
+    "dirsplit",
+    "dmsetup",
+    "dmstats",
+    "dosfsck",
+    "dosfslabel",
+    "ebtables",
+    "ebtables-nft",
+    "ebtables-nft-restore",
+    "ebtables-nft-save",
+    "ebtables-restore",
+    "ebtables-save",
+    "ebtables-translate",
+    "ec2metadata",
+    "eject"
+   ],
+   "ok": true
+  },
+  {
+   "blocking": true,
+   "detail": "VM dev 5175 vs container dev 4940 pages: lost 0, new 235",
+   "id": "superset_docs",
+   "lost": [],
+   "lost_count": 0,
+   "new_count": 235,
+   "ok": true
+  },
+  {
+   "blocking": true,
+   "detail": "matched_with == (9), docs_packages == (6), devframes.json ==; versions: 21 same, 0 changed, 0 missing, 0 new; absent parity True",
+   "docs_packages": {
+    "container": [
+     "man-db",
+     "manpages",
+     "manpages-dev",
+     "info",
+     "bash-completion",
+     "groff"
+    ],
+    "equal": true,
+    "vm": [
+     "man-db",
+     "manpages",
+     "manpages-dev",
+     "info",
+     "bash-completion",
+     "groff"
+    ]
+   },
+   "id": "frame_aligned",
+   "matched_with": {
+    "container": [
+     "standard-task",
+     "build-essential",
+     "git",
+     "cmake",
+     "pkg-config",
+     "python3-dev",
+     "python3-pip",
+     "gdb",
+     "strace"
+    ],
+    "equal": true,
+    "vm": [
+     "standard-task",
+     "build-essential",
+     "git",
+     "cmake",
+     "pkg-config",
+     "python3-dev",
+     "python3-pip",
+     "gdb",
+     "strace"
+    ]
+   },
+   "ok": true,
+   "versions_changed": {},
+   "versions_missing": [],
+   "versions_new": [],
+   "versions_same": 21
+  },
+  {
+   "added_packages_count": 79,
+   "blocking": true,
+   "detail": "dev frame added 79 packages (8 from devframes install list), 141 frame_installed programs, 41 doc-tooling programs, docs files 4743 -> 5175",
+   "doc_tooling": 41,
+   "docs_files": {
+    "after": 5175,
+    "as_shipped": 4743,
+    "as_shipped_all_man_files": 3788
+   },
+   "frame_installed": 141,
+   "id": "as_shipped_added",
+   "ok": true
+  },
+  {
+   "blocking": true,
+   "detail": "program dirs 1074, jsonl 1074, no meta 0, meta drift 0, missing man 0, zero man 0, help form mismatch 0",
+   "drift": [],
+   "help_mismatch": [],
+   "id": "structural",
+   "missing_man": [],
+   "no_meta": [],
+   "ok": true,
+   "zero_man": []
+  },
+  {
+   "blocking": false,
+   "container": {
+    "completion_files": 285,
+    "doc_dirs": 753,
+    "help_forms": 8330,
+    "with_completions": 266,
+    "with_help": 833,
+    "with_man": 800
+   },
+   "container_subcommand_records": 1364,
+   "detail": "help 1027/833 programs, completions 300/266, doc_dir 947/753, subcommand records 1596 (container 1364)",
+   "id": "help_completions_subcommands",
+   "ok": true,
+   "subcommand_records": 1596,
+   "vm": {
+    "completion_files": 321,
+    "doc_dirs": 947,
+    "help_forms": 10270,
+    "with_completions": 300,
+    "with_help": 1027,
+    "with_man": 979
+   }
+  }
+ ],
+ "container_snapshot": "debian-13-arm64-2026-12-25",
+ "family": "debian-13",
+ "ok": true,
+ "protocol": "32 \u00a75 (adapted to the development landscape, 2-R61a)",
+ "recorded_at": "2026-12-26T09:11:57Z",
+ "round": "2-R61a",
+ "snapshot": "debian-13-arm64-2026-12-26",
+ "tables": {
+  "as_shipped_added": {
+   "added_packages": {
+    "binutils": "2.44-3",
+    "binutils-aarch64-linux-gnu": "2.44-3",
+    "binutils-common": "2.44-3",
+    "build-essential": "12.12",
+    "cmake": "3.31.6-2",
+    "cmake-data": "3.31.6-2",
+    "cpp": "4:14.2.0-1",
+    "cpp-14": "14.2.0-19",
+    "cpp-14-aarch64-linux-gnu": "14.2.0-19",
+    "cpp-aarch64-linux-gnu": "4:14.2.0-1",
+    "dpkg-dev": "1.22.22",
+    "g++": "4:14.2.0-1",
+    "g++-14": "14.2.0-19",
+    "g++-14-aarch64-linux-gnu": "14.2.0-19",
+    "g++-aarch64-linux-gnu": "4:14.2.0-1",
+    "gcc": "4:14.2.0-1",
+    "gcc-14": "14.2.0-19",
+    "gcc-14-aarch64-linux-gnu": "14.2.0-19",
+    "gcc-aarch64-linux-gnu": "4:14.2.0-1",
+    "gdb": "16.3-1",
+    "git": "1:2.47.3-0+deb13u1",
+    "git-man": "1:2.47.3-0+deb13u1",
+    "libarchive13t64": "3.7.4-4+deb13u1",
+    "libasan8": "14.2.0-19",
+    "libbabeltrace1": "1.5.11-4+b2",
+    "libbinutils": "2.44-3",
+    "libc-dev-bin": "2.41-12+deb13u6",
+    "libc6-dev": "2.41-12+deb13u6",
+    "libcc1-0": "14.2.0-19",
+    "libcrypt-dev": "1:4.4.38-1",
+    "libctf-nobfd0": "2.44-3",
+    "libctf0": "2.44-3",
+    "libcurl3t64-gnutls": "8.14.1-2+deb13u7",
+    "libdebuginfod-common": "0.192-4",
+    "libdebuginfod1t64": "0.192-4",
+    "libdpkg-perl": "1.22.22",
+    "libdw1t64": "0.192-4",
+    "liberror-perl": "0.17030-1",
+    "libexpat1-dev": "2.9.0-1~deb13u1",
+    "libgcc-14-dev": "14.2.0-19",
+    "libgomp1": "14.2.0-19",
+    "libgprofng0": "2.44-3",
+    "libhwasan0": "14.2.0-19",
+    "libisl23": "0.27-1",
+    "libitm1": "14.2.0-19",
+    "libjs-jquery": "3.6.1+dfsg+~3.5.14-1",
+    "libjs-sphinxdoc": "8.1.3-5",
+    "libjs-underscore": "1.13.4~dfsg+~1.11.4-3",
+    "libjsoncpp26": "1.9.6-3",
+    "liblsan0": "14.2.0-19",
+    "libmpc3": "1.3.1-1+b3",
+    "libmpfr6": "4.2.2-1",
+    "libngtcp2-16": "1.11.0-1+deb13u1",
+    "libngtcp2-crypto-gnutls8": "1.11.0-1+deb13u1",
+    "libpkgconf3": "1.8.1-4",
+    "libpython3-dev": "3.13.5-1",
+    "libpython3.13": "3.13.5-2+deb13u5",
+    "libpython3.13-dev": "3.13.5-2+deb13u5",
+    "librhash1": "1.4.5-1",
+    "libsframe1": "2.44-3",
+    "libsource-highlight-common": "3.1.9-4.3",
+    "libsource-highlight4t64": "3.1.9-4.3+b1",
+    "libstdc++-14-dev": "14.2.0-19",
+    "libtsan2": "14.2.0-19",
+    "libubsan1": "14.2.0-19",
+    "linux-libc-dev": "6.12.122-1",
+    "make": "4.4.1-2",
+    "patch": "2.8-2+deb13u1",
+    "pkg-config": "1.8.1-4",
+    "pkgconf": "1.8.1-4",
+    "pkgconf-bin": "1.8.1-4",
+    "python3-dev": "3.13.5-1",
+    "python3-packaging": "25.0-1",
+    "python3-pip": "25.1.1+dfsg-1",
+    "python3-wheel": "0.46.1-2",
+    "python3.13-dev": "3.13.5-2+deb13u5",
+    "rpcsvc-proto": "1.4.3-1+b1",
+    "strace": "6.13+ds-1",
+    "zlib1g-dev": "1:1.3.dfsg+really1.3.1-1+deb13u1"
+   },
+   "container_added_packages_note": "2-R48 recorded frame-installed counts by pre-prep census, not the package diff",
+   "container_doc_tooling": 41,
+   "container_docs_files": {
+    "after": 4940,
+    "as_shipped": 828
+   },
+   "container_frame_installed": 498,
+   "doc_tooling_programs": 41,
+   "docs_files": {
+    "after": 5175,
+    "as_shipped": 4743,
+    "as_shipped_all_man_files": 3788
+   },
+   "frame_installed_programs": 141
+  },
+  "docs": {
+   "container": 4940,
+   "container_only": [],
+   "container_only_all": [],
+   "sections": {
+    "man1": {
+     "container": 894,
+     "delta": 87,
+     "vm": 981
+    },
+    "man2": {
+     "container": 712,
+     "delta": 0,
+     "vm": 712
+    },
+    "man3": {
+     "container": 1930,
+     "delta": 0,
+     "vm": 1930
+    },
+    "man4": {
+     "container": 38,
+     "delta": 0,
+     "vm": 38
+    },
+    "man5": {
+     "container": 347,
+     "delta": 29,
+     "vm": 376
+    },
+    "man6": {
+     "container": 1,
+     "delta": 0,
+     "vm": 1
+    },
+    "man7": {
+     "container": 497,
+     "delta": 7,
+     "vm": 504
+    },
+    "man8": {
+     "container": 521,
+     "delta": 112,
+     "vm": 633
+    }
+   },
+   "vm": 5175,
+   "vm_only": 235
+  },
+  "frame": {
+   "devframes_json_equal": true,
+   "docs_files_container": {
+    "after": 4940,
+    "as_shipped": 828
+   },
+   "docs_files_vm": {
+    "after": 5175,
+    "as_shipped": 4743,
+    "as_shipped_all_man_files": 3788
+   },
+   "docs_packages_container": [
+    "man-db",
+    "manpages",
+    "manpages-dev",
+    "info",
+    "bash-completion",
+    "groff"
+   ],
+   "docs_packages_equal": true,
+   "docs_packages_vm": [
+    "man-db",
+    "manpages",
+    "manpages-dev",
+    "info",
+    "bash-completion",
+    "groff"
+   ],
+   "matched_with_container": [
+    "standard-task",
+    "build-essential",
+    "git",
+    "cmake",
+    "pkg-config",
+    "python3-dev",
+    "python3-pip",
+    "gdb",
+    "strace"
+   ],
+   "matched_with_equal": true,
+   "matched_with_vm": [
+    "standard-task",
+    "build-essential",
+    "git",
+    "cmake",
+    "pkg-config",
+    "python3-dev",
+    "python3-pip",
+    "gdb",
+    "strace"
+   ],
+   "versions_changed": {},
+   "versions_missing": [],
+   "versions_new": [],
+   "versions_same": 21
+  },
+  "help_completions_subcommands": {
+   "container": {
+    "completion_files": 285,
+    "doc_dirs": 753,
+    "help_forms": 8330,
+    "with_completions": 266,
+    "with_help": 833,
+    "with_man": 800
+   },
+   "container_subcommand_records": 1364,
+   "subcommand_records": 1596,
+   "vm": {
+    "completion_files": 321,
+    "doc_dirs": 947,
+    "help_forms": 10270,
+    "with_completions": 300,
+    "with_help": 1027,
+    "with_man": 979
+   }
+  },
+  "programs": {
+   "container": 874,
+   "container_only": 1,
+   "documented_removals": [
+    {
+     "name": "policy-rc.d",
+     "reason": "container image build artifact: docker policy-rc.d stub (255 B, 'update-secureboot-policy' marker) that blocks service start during the image build; unowned by any dpkg package (owner empty), no man page, all 10 help forms empty; a booted VM has no policy-rc.d"
+    }
+   ],
+   "lost": [],
+   "vm": 1074,
+   "vm_only": 201,
+   "vm_only_sample": [
+    "aa-enabled",
+    "aa-exec",
+    "aa-features-abi",
+    "aa-load",
+    "aa-remove-unknown",
+    "aa-status",
+    "aa-teardown",
+    "apparmor_parser",
+    "apparmor_status",
+    "arptables",
+    "arptables-nft",
+    "arptables-nft-restore",
+    "arptables-nft-save",
+    "arptables-restore",
+    "arptables-save",
+    "arptables-translate",
+    "blkdeactivate",
+    "cgdisk",
+    "cloud-id",
+    "cloud-init",
+    "cloud-init-per",
+    "cloud-localds",
+    "curl",
+    "cvtsudoers",
+    "devdump",
+    "dh_installxmlcatalogs",
+    "dirsplit",
+    "dmsetup",
+    "dmstats",
+    "dosfsck",
+    "dosfslabel",
+    "ebtables",
+    "ebtables-nft",
+    "ebtables-nft-restore",
+    "ebtables-nft-save",
+    "ebtables-restore",
+    "ebtables-save",
+    "ebtables-translate",
+    "ec2metadata",
+    "eject",
+    "ethtool",
+    "fatlabel",
+    "filan",
+    "fixparts",
+    "fsck.fat",
+    "fsck.msdos",
+    "fsck.vfat",
+    "fuser",
+    "gdisk",
+    "genisoimage",
+    "geteltorito",
+    "growpart",
+    "grub-editenv",
+    "grub-file",
+    "grub-fstest",
+    "grub-glue-efi",
+    "grub-install",
+    "grub-kbdcomp",
+    "grub-macbless",
+    "grub-menulst2cfg"
+   ]
+  }
+ },
+ "vm": "codex-debian-13"
+}

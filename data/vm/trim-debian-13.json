@@ -1,19 +1,39 @@
 {
- "at": "2026-12-26T02:13:59Z",
+ "at": "2026-12-26T09:22:18Z",
  "disk_file_mib": {
-  "allocated_after": 1457,
-  "allocated_before": 1615,
+  "allocated_after": 2025,
+  "allocated_before": 2026,
   "apparent": 28672,
-  "reclaimed": 158
+  "reclaimed": 1
  },
  "family": "debian-13",
- "fstrim_log": "data/vm/trim-debian-13.fstrim.log",
+ "fstrim_log": "data/vm/trim-debian-13.fstrim.txt",
  "instance_dir_mib": {
-  "after_fstrim_running": 1478,
-  "after_stop": 1478,
-  "before": 1635,
-  "reclaimed": 157
+  "after_fstrim_running": 2046,
+  "after_stop": 2045,
+  "before": 2046,
+  "reclaimed": 1
  },
+ "passes": [
+  {
+   "at": "2026-12-26T02:13:59Z",
+   "instance_dir_mib": {
+    "after_fstrim_running": 1478,
+    "after_stop": 1478,
+    "before": 1635,
+    "reclaimed": 157
+   }
+  },
+  {
+   "at": "2026-12-26T09:22:18Z",
+   "instance_dir_mib": {
+    "after_fstrim_running": 2046,
+    "after_stop": 2045,
+    "before": 2046,
+    "reclaimed": 1
+   }
+  }
+ ],
  "protocol": "32 \u00a76 (trim)",
  "round": "2-R52",
  "vm": "codex-debian-13",

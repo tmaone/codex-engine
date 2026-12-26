@@ -1,0 +1,407 @@
+{
+ "added_packages": [
+  {
+   "name": "binutils",
+   "version": "2.44-3"
+  },
+  {
+   "name": "binutils-aarch64-linux-gnu",
+   "version": "2.44-3"
+  },
+  {
+   "name": "binutils-common",
+   "version": "2.44-3"
+  },
+  {
+   "name": "build-essential",
+   "version": "12.12"
+  },
+  {
+   "name": "cmake",
+   "version": "3.31.6-2"
+  },
+  {
+   "name": "cmake-data",
+   "version": "3.31.6-2"
+  },
+  {
+   "name": "cpp",
+   "version": "4:14.2.0-1"
+  },
+  {
+   "name": "cpp-14",
+   "version": "14.2.0-19"
+  },
+  {
+   "name": "cpp-14-aarch64-linux-gnu",
+   "version": "14.2.0-19"
+  },
+  {
+   "name": "cpp-aarch64-linux-gnu",
+   "version": "4:14.2.0-1"
+  },
+  {
+   "name": "dpkg-dev",
+   "version": "1.22.22"
+  },
+  {
+   "name": "g++",
+   "version": "4:14.2.0-1"
+  },
+  {
+   "name": "g++-14",
+   "version": "14.2.0-19"
+  },
+  {
+   "name": "g++-14-aarch64-linux-gnu",
+   "version": "14.2.0-19"
+  },
+  {
+   "name": "g++-aarch64-linux-gnu",
+   "version": "4:14.2.0-1"
+  },
+  {
+   "name": "gcc",
+   "version": "4:14.2.0-1"
+  },
+  {
+   "name": "gcc-14",
+   "version": "14.2.0-19"
+  },
+  {
+   "name": "gcc-14-aarch64-linux-gnu",
+   "version": "14.2.0-19"
+  },
+  {
+   "name": "gcc-aarch64-linux-gnu",
+   "version": "4:14.2.0-1"
+  },
+  {
+   "name": "gdb",
+   "version": "16.3-1"
+  },
+  {
+   "name": "git",
+   "version": "1:2.47.3-0+deb13u1"
+  },
+  {
+   "name": "git-man",
+   "version": "1:2.47.3-0+deb13u1"
+  },
+  {
+   "name": "libarchive13t64",
+   "version": "3.7.4-4+deb13u1"
+  },
+  {
+   "name": "libasan8",
+   "version": "14.2.0-19"
+  },
+  {
+   "name": "libbabeltrace1",
+   "version": "1.5.11-4+b2"
+  },
+  {
+   "name": "libbinutils",
+   "version": "2.44-3"
+  },
+  {
+   "name": "libc-dev-bin",
+   "version": "2.41-12+deb13u6"
+  },
+  {
+   "name": "libc6-dev",
+   "version": "2.41-12+deb13u6"
+  },
+  {
+   "name": "libcc1-0",
+   "version": "14.2.0-19"
+  },
+  {
+   "name": "libcrypt-dev",
+   "version": "1:4.4.38-1"
+  },
+  {
+   "name": "libctf-nobfd0",
+   "version": "2.44-3"
+  },
+  {
+   "name": "libctf0",
+   "version": "2.44-3"
+  },
+  {
+   "name": "libcurl3t64-gnutls",
+   "version": "8.14.1-2+deb13u7"
+  },
+  {
+   "name": "libdebuginfod-common",
+   "version": "0.192-4"
+  },
+  {
+   "name": "libdebuginfod1t64",
+   "version": "0.192-4"
+  },
+  {
+   "name": "libdpkg-perl",
+   "version": "1.22.22"
+  },
+  {
+   "name": "libdw1t64",
+   "version": "0.192-4"
+  },
+  {
+   "name": "liberror-perl",
+   "version": "0.17030-1"
+  },
+  {
+   "name": "libexpat1-dev",
+   "version": "2.9.0-1~deb13u1"
+  },
+  {
+   "name": "libgcc-14-dev",
+   "version": "14.2.0-19"
+  },
+  {
+   "name": "libgomp1",
+   "version": "14.2.0-19"
+  },
+  {
+   "name": "libgprofng0",
+   "version": "2.44-3"
+  },
+  {
+   "name": "libhwasan0",
+   "version": "14.2.0-19"
+  },
+  {
+   "name": "libisl23",
+   "version": "0.27-1"
+  },
+  {
+   "name": "libitm1",
+   "version": "14.2.0-19"
+  },
+  {
+   "name": "libjs-jquery",
+   "version": "3.6.1+dfsg+~3.5.14-1"
+  },
+  {
+   "name": "libjs-sphinxdoc",
+   "version": "8.1.3-5"
+  },
+  {
+   "name": "libjs-underscore",
+   "version": "1.13.4~dfsg+~1.11.4-3"
+  },
+  {
+   "name": "libjsoncpp26",
+   "version": "1.9.6-3"
+  },
+  {
+   "name": "liblsan0",
+   "version": "14.2.0-19"
+  },
+  {
+   "name": "libmpc3",
+   "version": "1.3.1-1+b3"
+  },
+  {
+   "name": "libmpfr6",
+   "version": "4.2.2-1"
+  },
+  {
+   "name": "libngtcp2-16",
+   "version": "1.11.0-1+deb13u1"
+  },
+  {
+   "name": "libngtcp2-crypto-gnutls8",
+   "version": "1.11.0-1+deb13u1"
+  },
+  {
+   "name": "libpkgconf3",
+   "version": "1.8.1-4"
+  },
+  {
+   "name": "libpython3-dev",
+   "version": "3.13.5-1"
+  },
+  {
+   "name": "libpython3.13",
+   "version": "3.13.5-2+deb13u5"
+  },
+  {
+   "name": "libpython3.13-dev",
+   "version": "3.13.5-2+deb13u5"
+  },
+  {
+   "name": "librhash1",
+   "version": "1.4.5-1"
+  },
+  {
+   "name": "libsframe1",
+   "version": "2.44-3"
+  },
+  {
+   "name": "libsource-highlight-common",
+   "version": "3.1.9-4.3"
+  },
+  {
+   "name": "libsource-highlight4t64",
+   "version": "3.1.9-4.3+b1"
+  },
+  {
+   "name": "libstdc++-14-dev",
+   "version": "14.2.0-19"
+  },
+  {
+   "name": "libtsan2",
+   "version": "14.2.0-19"
+  },
+  {
+   "name": "libubsan1",
+   "version": "14.2.0-19"
+  },
+  {
+   "name": "linux-libc-dev",
+   "version": "6.12.122-1"
+  },
+  {
+   "name": "make",
+   "version": "4.4.1-2"
+  },
+  {
+   "name": "patch",
+   "version": "2.8-2+deb13u1"
+  },
+  {
+   "name": "pkg-config",
+   "version": "1.8.1-4"
+  },
+  {
+   "name": "pkgconf",
+   "version": "1.8.1-4"
+  },
+  {
+   "name": "pkgconf-bin",
+   "version": "1.8.1-4"
+  },
+  {
+   "name": "python3-dev",
+   "version": "3.13.5-1"
+  },
+  {
+   "name": "python3-packaging",
+   "version": "25.0-1"
+  },
+  {
+   "name": "python3-pip",
+   "version": "25.1.1+dfsg-1"
+  },
+  {
+   "name": "python3-wheel",
+   "version": "0.46.1-2"
+  },
+  {
+   "name": "python3.13-dev",
+   "version": "3.13.5-2+deb13u5"
+  },
+  {
+   "name": "rpcsvc-proto",
+   "version": "1.4.3-1+b1"
+  },
+  {
+   "name": "strace",
+   "version": "6.13+ds-1"
+  },
+  {
+   "name": "zlib1g-dev",
+   "version": "1:1.3.dfsg+really1.3.1-1+deb13u1"
+  }
+ ],
+ "apt_commands": [
+  {
+   "command": "apt-get update",
+   "n": 1,
+   "rc": 0
+  },
+  {
+   "command": "apt-get install -y --no-install-recommends build-essential git cmake pkg-config python3-dev python3-pip gdb strace",
+   "n": 2,
+   "rc": 0
+  },
+  {
+   "command": "apt-get install -y --no-install-recommends tasksel",
+   "n": 3,
+   "rc": 0
+  },
+  {
+   "command": "apt-get install -y --no-install-recommends openssh-client",
+   "n": 4,
+   "rc": 0
+  },
+  {
+   "command": "apt-get install -y --no-install-recommends man-db manpages manpages-dev info bash-completion groff",
+   "n": 5,
+   "rc": 0
+  },
+  {
+   "command": "mandb --quiet",
+   "n": 6,
+   "rc": 0
+  }
+ ],
+ "dev_frame_ref": "harvest/vm/devframes.json",
+ "dev_packages": {
+  "bash-completion": "1:2.16.0-7",
+  "build-essential": "12.12",
+  "cmake": "3.31.6-2",
+  "dpkg-dev": "1.22.22",
+  "g++": "4:14.2.0-1",
+  "gcc": "4:14.2.0-1",
+  "gdb": "16.3-1",
+  "git": "1:2.47.3-0+deb13u1",
+  "groff": "1.23.0-9",
+  "info": "7.1.1-1+b1",
+  "libc6-dev": "2.41-12+deb13u6",
+  "make": "4.4.1-2",
+  "man-db": "2.13.1-1",
+  "manpages": "6.9.1-1",
+  "manpages-dev": "6.9.1-1",
+  "manpages-posix": "absent",
+  "manpages-posix-dev": "absent",
+  "pkg-config": "1.8.1-4",
+  "python3-dev": "3.13.5-1",
+  "python3-pip": "25.1.1+dfsg-1",
+  "strace": "6.13+ds-1"
+ },
+ "doc_packages_absent": [],
+ "docs_pages_after": 6613,
+ "docs_pages_before": 3788,
+ "family": "debian-13",
+ "finished": "2026-12-26T09:05:53Z",
+ "frame": {
+  "canonical": "debian-13",
+  "docs_packages": "man-db manpages manpages-dev info bash-completion groff",
+  "family": "debian",
+  "frame": "development",
+  "image": "debian:13",
+  "matched_with": "standard-task build-essential git cmake pkg-config python3-dev python3-pip gdb strace",
+  "notes": "Debian 13 (trixie) base image + tasksel standard (the baseline frame) + build-essential + git + cmake + pkg-config + python3-dev + python3-pip + gdb + strace; --no-install-recommends. manpages-dev supplies man2/man3; Debian 13 has no manpages-posix package (recorded absent).",
+  "owner_db": "dpkg",
+  "prep_ref": "harvest/prep-dev-debian.sh",
+  "round": "2-R61a",
+  "source": "vm",
+  "vm": "codex-debian-13"
+ },
+ "packages_added_count": 79,
+ "packages_after": 450,
+ "packages_before": 371,
+ "pre_dev_state_source": "baseline VM snapshot package-db + provision record: the dev frame was installed by an idempotent re-run whose pre-dev OUT was wiped by the host; restored from data/programs/debian-13-arm64-2026-12-26 and data/vm/prov/debian-13",
+ "programs_after": 2142,
+ "programs_before": 1868,
+ "protocol": "32 \u00a74 (dev frame, 2-R61a)",
+ "recorded_at": "2026-12-26T09:05:54Z",
+ "round": "2-R61a",
+ "ssh_restore_note": "the dev provision tasksel step (2-R61a first run) pulled openssh-common from trixie-backports and removed openssh-server; fixed (tasks removed from devframes debian-13) and openssh-server/sftp-server/ssh-import-id reinstalled from trixie main (1:10.0p1-7+deb13u4), ssh active",
+ "started": "2026-12-26T09:05:40Z",
+ "vm": "codex-debian-13"
+}

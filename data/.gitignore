@@ -41,6 +41,7 @@ docs-development/
 # cards/build_cards.py --snapshots <vm-snapshot> --out data/cards-vm, probes/docs/parse.py ...).
 vm/images/
 vm/prov/
+vm/devprov/
 vm/instances/
 vm/*.log
 cards-vm/

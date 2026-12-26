@@ -1,0 +1,103 @@
+{
+ "protocol": "32 §4 (development frame, 2-R61a)",
+ "round": "2-R61a",
+ "note": "The development frame per canonical family, taken verbatim from the 2-R48 container development landscape (data/development/*-2026-12-25/_snapshot.json frame + harvest/prep-dev-*.sh). in_vm_provision_dev.sh installs these packages inside the VM on top of the baseline (protocol-32) provision; the dev snapshot is then captured into data/development/<family>-arm64-2026-12-26. `install` = the frame packages the provisioner installs (tasks are prefixed @ for the dpkg tasksel branch); `docs_packages` = the documentation-level packages (installed in a second apt call, missing ones recorded absent). `version_packages` are the packages whose resolved versions go to dev_packages.tsv (the 2-R48 prep-dev loop). status=active = exercised by the VM dev pipeline; planned = frame recorded for the later batches (2-R61b/c).",
+ "families": {
+  "ubuntu-26.04": {
+   "status": "active",
+   "owner": "dpkg",
+   "family": "ubuntu",
+   "image": "ubuntu:26.04",
+   "container_snapshot": "ubuntu-26.04-arm64-2026-12-25",
+   "matched_with": ["ubuntu-standard", "build-essential", "git", "cmake", "pkg-config", "python3-dev", "python3-pip", "gdb", "strace"],
+   "install": ["ubuntu-standard", "build-essential", "git", "cmake", "pkg-config", "python3-dev", "python3-pip", "gdb", "strace"],
+   "docs_packages": ["man-db", "manpages", "manpages-dev", "manpages-posix", "manpages-posix-dev", "info", "bash-completion", "groff"],
+   "version_packages": ["ubuntu-standard", "build-essential", "gcc", "g++", "make", "libc6-dev", "dpkg-dev", "git", "cmake", "pkg-config", "python3-dev", "python3-pip", "gdb", "strace", "man-db", "manpages", "manpages-dev", "manpages-posix", "manpages-posix-dev", "info", "bash-completion", "groff"],
+   "docs_suppression_file": "/etc/dpkg/dpkg.cfg.d/excludes",
+   "notes": "Ubuntu 26.04 base image + ubuntu-standard (the baseline frame, for parity) + build-essential (gcc g++ make libc6-dev dpkg-dev) + git + cmake + pkg-config + python3-dev + python3-pip + gdb + strace; --no-install-recommends. Doc packages add the man2/man3/POSIX development level; /etc/dpkg/dpkg.cfg.d/excludes removed so dev packages keep their own man pages and /usr/share/doc.",
+   "prep_ref": "harvest/prep-dev-ubuntu.sh"
+  },
+  "debian-13": {
+   "status": "active",
+   "owner": "dpkg",
+   "family": "debian",
+   "image": "debian:13",
+   "container_snapshot": "debian-13-arm64-2026-12-25",
+   "matched_with": ["standard-task", "build-essential", "git", "cmake", "pkg-config", "python3-dev", "python3-pip", "gdb", "strace"],
+   "install": ["build-essential", "git", "cmake", "pkg-config", "python3-dev", "python3-pip", "gdb", "strace"],
+   "tasks": [],
+   "tasks_note": "the baseline protocol-32 provision already installed tasksel task standard (@standard in pins.json frame_packages); re-running tasksel for the dev frame on 2026-12-26 pulled openssh-common from trixie-backports and removed openssh-server (conflict) — baseline parity is already in place, so the dev frame installs only the dev packages",
+   "docs_packages": ["man-db", "manpages", "manpages-dev", "info", "bash-completion", "groff"],
+   "version_packages": ["build-essential", "gcc", "g++", "make", "libc6-dev", "dpkg-dev", "git", "cmake", "pkg-config", "python3-dev", "python3-pip", "gdb", "strace", "man-db", "manpages", "manpages-dev", "manpages-posix", "manpages-posix-dev", "info", "bash-completion", "groff"],
+   "docs_suppression_file": "/etc/dpkg/dpkg.cfg.d/excludes",
+   "notes": "Debian 13 (trixie) base image + tasksel standard (the baseline frame) + build-essential + git + cmake + pkg-config + python3-dev + python3-pip + gdb + strace; --no-install-recommends. manpages-dev supplies man2/man3; Debian 13 has no manpages-posix package (recorded absent).",
+   "prep_ref": "harvest/prep-dev-debian.sh"
+  },
+  "fedora-45": {
+   "status": "planned",
+   "owner": "rpm",
+   "family": "fedora",
+   "image": "fedora:45",
+   "container_snapshot": "fedora-45-arm64-2026-12-25",
+   "matched_with": ["@standard", "@development-tools", "@development-libraries", "@c-development", "git", "cmake", "python3-devel", "gdb", "strace"],
+   "install": ["@standard", "@development-tools", "@development-libraries", "@c-development", "git", "cmake", "python3-devel", "gdb", "strace"],
+   "docs_packages": ["man-db", "man-pages", "info", "bash-completion"],
+   "version_packages": ["gcc", "git", "cmake", "python3-devel", "man-db", "man-pages", "info", "bash-completion"],
+   "docs_suppression_file": "/etc/dnf/dnf.conf",
+   "notes": "Fedora 45 base image + dnf groups standard (baseline parity), Development Tools, Development Libraries and c-development (spec sect 12.3 measured that @Development Tools ships no compiler - @c-development is the one that does) + git + cmake + python3-devel + gdb + strace; tsflags=nodocs cleared so every package keeps its man pages/info/doc; base packages reinstalled to restore their docs. Fedora 45 has no man-pages-posix package (recorded absent).",
+   "prep_ref": "harvest/prep-dev-fedora.sh"
+  },
+  "arch": {
+   "status": "planned",
+   "owner": "pacman",
+   "family": "arch",
+   "image": "archlinuxarm (base-devel image)",
+   "container_snapshot": "arch-arm64-2026-12-25",
+   "matched_with": ["base-devel", "git", "cmake", "python", "pkgconf", "gdb", "strace"],
+   "install": ["base-devel", "git", "cmake", "python", "pkgconf", "gdb", "strace"],
+   "docs_packages": ["man-db", "man-pages", "man-pages-posix", "bash-completion"],
+   "version_packages": ["gcc", "base-devel", "git", "cmake", "python", "pkgconf", "gdb", "strace", "man-db", "man-pages", "bash-completion"],
+   "notes": "Arch Linux ARM image + base-devel (gcc make binutils pkgconf ...) + git + cmake + python + gdb + strace; pacman -Syu --disable-sandbox. man-pages(-posix) give the full man2/man3/POSIX development level; Arch has no `info` package.",
+   "prep_ref": "harvest/prep-dev-arch.sh"
+  },
+  "opensuse-tumbleweed": {
+   "status": "planned",
+   "owner": "rpm",
+   "family": "opensuse",
+   "image": "opensuse/tumbleweed:latest",
+   "container_snapshot": "opensuse-tumbleweed-arm64-2026-12-25",
+   "matched_with": ["pattern:base", "pattern:enhanced_base", "pattern:devel_basis", "git", "cmake", "gawk"],
+   "install": ["patterns-base-base", "patterns-base-enhanced_base", "patterns-devel-base-devel_basis", "git", "cmake", "gawk"],
+   "docs_packages": ["man", "man-pages", "man-pages-posix", "info", "bash-completion"],
+   "version_packages": ["gcc", "git", "cmake", "gawk", "man", "man-pages", "man-pages-posix", "info", "bash-completion"],
+   "notes": "openSUSE Tumbleweed + base/enhanced_base (baseline frame) + devel_basis (gcc make binutils pkg-config glibc-devel) + git + cmake + gawk; rpm.install.excludedocs=no overridden and installed packages re-fetched so their docs land. man-pages-posix 2017a supplies man0p/1p/3p.",
+   "prep_ref": "harvest/prep-dev-opensuse.sh"
+  },
+  "gentoo": {
+   "status": "planned",
+   "owner": "emerge",
+   "family": "gentoo",
+   "image": "gentoo/stage3:latest",
+   "container_snapshot": "gentoo-arm64-2026-12-25",
+   "matched_with": ["stage3-toolchain", "dev-vcs/git", "dev-build/cmake", "dev-util/pkgconf", "dev-debug/gdb"],
+   "install": ["dev-vcs/git", "dev-build/cmake", "dev-util/pkgconf", "dev-debug/gdb"],
+   "docs_packages": ["sys-apps/man-pages", "sys-apps/man-pages-posix", "sys-apps/man-db", "sys-apps/texinfo", "app-shells/bash-completion", "app-portage/gentoolkit"],
+   "version_packages": ["gcc", "dev-vcs/git", "dev-build/cmake", "dev-util/pkgconf", "dev-debug/gdb", "sys-apps/man-pages", "sys-apps/man-pages-posix", "sys-apps/man-db", "sys-apps/texinfo", "app-shells/bash-completion", "app-portage/gentoolkit"],
+   "notes": "Gentoo stage3 (openrc profile; gcc, binutils, make, python are in the stage3 toolchain) + dev-vcs/git + dev-build/cmake + dev-util/pkgconf + dev-debug/gdb; emerge-webrsync for the portage tree, official binhost, ACCEPT_LICENSE=* (man-pages-posix is freedist-masked). man-pages(-posix) supply the man2/man3/POSIX development level; texinfo supplies GNU info.",
+   "prep_ref": "harvest/prep-dev-gentoo.sh"
+  },
+  "nixos-26.11": {
+   "status": "planned",
+   "owner": "nix",
+   "family": "nixos",
+   "image": "nixos/nix:latest",
+   "container_snapshot": "nixos-system-26.11-arm64-2026-12-25",
+   "matched_with": ["nixpkgs.gcc", "nixpkgs.gnumake", "nixpkgs.cmake", "nixpkgs.pkg-config", "nixpkgs.python3", "nixpkgs.gdb"],
+   "install": ["gcc", "gnumake", "cmake", "pkg-config", "python3", "gdb"],
+   "docs_packages": ["man-pages", "man-pages-posix", "texinfoInteractive", "bash-completion", "zsh", "fish"],
+   "version_packages": ["gcc", "gnumake", "cmake", "pkg-config", "python3", "gdb", "man-pages", "man-pages-posix", "texinfoInteractive", "bash-completion", "zsh", "fish"],
+   "notes": "NixOS + ONE nix-env/-iA style profile: the baseline NixOS frame + gcc gnumake cmake pkg-config python3 gdb + man-pages man-pages-posix texinfoInteractive bash-completion zsh fish. nixpkgs.git and nixpkgs.binutils collide with the image's own set (2-R48 §8).",
+   "prep_ref": "harvest/prep-dev-nixos.sh"
+  }
+ }
+}

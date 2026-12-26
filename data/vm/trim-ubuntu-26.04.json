@@ -1,18 +1,18 @@
 {
- "at": "2026-12-26T00:18:32Z",
+ "at": "2026-12-26T09:22:14Z",
  "disk_file_mib": {
-  "allocated_after": 4938,
-  "allocated_before": 4942,
+  "allocated_after": 5400,
+  "allocated_before": 5399,
   "apparent": 28672,
-  "reclaimed": 4
+  "reclaimed": -1
  },
  "family": "ubuntu-26.04",
  "fstrim_log": "data/vm/trim-ubuntu-26.04.fstrim.txt",
  "instance_dir_mib": {
-  "after_fstrim_running": 4958,
-  "after_stop": 4958,
-  "before": 4962,
-  "reclaimed": 4
+  "after_fstrim_running": 5419,
+  "after_stop": 5420,
+  "before": 5419,
+  "reclaimed": -1
  },
  "passes": [
   {
@@ -37,16 +37,19 @@
     "reclaimed": 4
    },
    "note": "second pass after a reboot: idempotent, 4 MiB"
+  },
+  {
+   "at": "2026-12-26T09:22:14Z",
+   "instance_dir_mib": {
+    "after_fstrim_running": 5419,
+    "after_stop": 5420,
+    "before": 5419,
+    "reclaimed": -1
+   }
   }
  ],
  "protocol": "32 \u00a76 (trim)",
  "round": "2-R52",
- "summary": {
-  "disk_file_mib_apparent": 28672,
-  "disk_file_mib_stopped": 4938,
-  "fstrim_first_pass": "21.6 GiB of free extents discarded on /",
-  "instance_dir_du_sh": "5.1G running -> 4.8G stopped after fstrim"
- },
  "vm": "codex-ubuntu-26.04",
  "vm_state": "stopped (left present for iteration)"
 }

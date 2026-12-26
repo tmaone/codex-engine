@@ -61,10 +61,11 @@ def section_of(fn: str) -> str:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=os.path.join(REPO, "data", "development"))
+    ap.add_argument("--round", default="2-R48")
     a = ap.parse_args()
 
-    inv = {"round": "2-R48", "root": os.path.relpath(a.root, REPO), "families": {}, "totals": {}}
-    frame = {"round": "2-R48", "families": {}}
+    inv = {"round": a.round, "root": os.path.relpath(a.root, REPO), "families": {}, "totals": {}}
+    frame = {"round": a.round, "families": {}}
     tot = collections.Counter()
     lvl_tot = collections.Counter()
 
@@ -158,6 +159,9 @@ def main():
         block = {
             "snapshot": snap,
             "family": fam,
+            "source": s.get("source", "container"),
+            "vm": s.get("vm"),
+            "added_packages_count": s.get("added_packages_count"),
             "programs": programs,
             "frame_installed": s.get("frame_installed"),
             "doc_tooling": s.get("doc_tooling"),
@@ -192,6 +196,9 @@ def main():
         fr = s.get("frame", {})
         frame["families"][fam] = {
             "snapshot": snap,
+            "source": s.get("source", "container"),
+            "vm": s.get("vm"),
+            "added_packages_count": s.get("added_packages_count"),
             "image": fr.get("image"),
             "matched_with": fr.get("matched_with"),
             "docs_packages": fr.get("docs_packages"),

@@ -1,0 +1,1542 @@
+{
+ "protocol": "32 \u00a74/\u00a75 (development landscape, VM)",
+ "round": "2-R61a",
+ "task": "reproduce the 2-R48 development landscape for ubuntu-26.04 and debian-13 inside their VMs (batch 1 of 3)",
+ "recorded_at": "2026-12-26T09:22:28Z",
+ "devframes_ref": "harvest/vm/devframes.json",
+ "families": {
+  "ubuntu-26.04": {
+   "snapshot": "ubuntu-26.04-arm64-2026-12-26",
+   "source": "vm",
+   "vm": {
+    "name": "codex-ubuntu-26.04",
+    "vmType": "vz",
+    "arch": "aarch64",
+    "instance_dir": "~/.lima/codex-ubuntu-26.04"
+   },
+   "round": "2-R61a",
+   "frame": {
+    "kind": "development",
+    "family": "ubuntu",
+    "image": "ubuntu:26.04",
+    "matched_with": [
+     "ubuntu-standard",
+     "build-essential",
+     "git",
+     "cmake",
+     "pkg-config",
+     "python3-dev",
+     "python3-pip",
+     "gdb",
+     "strace"
+    ],
+    "docs_packages": [
+     "man-db",
+     "manpages",
+     "manpages-dev",
+     "manpages-posix",
+     "manpages-posix-dev",
+     "info",
+     "bash-completion",
+     "groff"
+    ],
+    "notes": "Ubuntu 26.04 base image + ubuntu-standard (the baseline frame, for parity) + build-essential (gcc g++ make libc6-dev dpkg-dev) + git + cmake + pkg-config + python3-dev + python3-pip + gdb + strace; --no-install-recommends. Doc packages add the man2/man3/POSIX development level; /etc/dpkg/dpkg.cfg.d/excludes removed so dev packages keep their own man pages and /usr/share/doc.",
+    "owner_db": null,
+    "pkgmgr": "Debian 'dpkg' package management program version 1.23.7 (arm64).",
+    "source": "vm",
+    "vm": "codex-ubuntu-26.04",
+    "container_image_label": "ubuntu:26.04"
+   },
+   "dev_frame_ref": "harvest/prep-dev-ubuntu.sh",
+   "dev_packages": {
+    "ubuntu-standard": "1.570.4",
+    "build-essential": "12.12ubuntu2.26.04.2",
+    "gcc": "4:15.2.0-5ubuntu1",
+    "g++": "4:15.2.0-5ubuntu1",
+    "make": "4.4.1-3",
+    "libc6-dev": "2.43-2ubuntu2.9",
+    "dpkg-dev": "1.23.7ubuntu1.1",
+    "git": "1:2.53.0-1ubuntu1.2",
+    "cmake": "4.2.3-2ubuntu2",
+    "pkg-config": "2.5.1-4",
+    "python3-dev": "3.14.3-0ubuntu2",
+    "python3-pip": "25.1.1+dfsg-1ubuntu2",
+    "gdb": "17.1-2ubuntu1",
+    "strace": "6.19+ds-0ubuntu5",
+    "man-db": "2.13.1-1build1",
+    "manpages": "6.17-1",
+    "manpages-dev": "6.17-1",
+    "manpages-posix": "2017a-2build1",
+    "manpages-posix-dev": "2017a-2build1",
+    "info": "7.2-5ubuntu2",
+    "bash-completion": "1:2.16.0-8build1",
+    "groff": "1.23.0-10"
+   },
+   "added_packages": {
+    "build-essential": "12.12ubuntu2.26.04.2",
+    "bzip2": "1.0.8-6ubuntu0.1",
+    "cmake": "4.2.3-2ubuntu2",
+    "cmake-data": "4.2.3-2ubuntu2",
+    "cpp": "4:15.2.0-5ubuntu1",
+    "cpp-15": "15.2.0-16ubuntu1",
+    "cpp-15-aarch64-linux-gnu": "15.2.0-16ubuntu1",
+    "cpp-aarch64-linux-gnu": "4:15.2.0-5ubuntu1",
+    "dpkg-dev": "1.23.7ubuntu1.1",
+    "g++": "4:15.2.0-5ubuntu1",
+    "g++-15": "15.2.0-16ubuntu1",
+    "g++-15-aarch64-linux-gnu": "15.2.0-16ubuntu1",
+    "g++-aarch64-linux-gnu": "4:15.2.0-5ubuntu1",
+    "gcc": "4:15.2.0-5ubuntu1",
+    "gcc-15": "15.2.0-16ubuntu1",
+    "gcc-15-aarch64-linux-gnu": "15.2.0-16ubuntu1",
+    "gcc-15-base": "15.2.0-16ubuntu1",
+    "gcc-aarch64-linux-gnu": "4:15.2.0-5ubuntu1",
+    "gdb": "17.1-2ubuntu1",
+    "libarchive13t64": "3.8.5-1ubuntu2.4",
+    "libasan8": "16-20260322-1ubuntu1.1",
+    "libbabeltrace1": "1.5.11-5build1",
+    "libcc1-0": "16-20260322-1ubuntu1.1",
+    "libcrypt-dev": "1:4.5.1-1",
+    "libdpkg-perl": "1.23.7ubuntu1.1",
+    "libexpat1-dev": "2.7.4-1ubuntu0.6",
+    "libgcc-15-dev": "15.2.0-16ubuntu1",
+    "libgomp1": "16-20260322-1ubuntu1.1",
+    "libhwasan0": "16-20260322-1ubuntu1.1",
+    "libisl23": "0.27-1build1",
+    "libitm1": "16-20260322-1ubuntu1.1",
+    "libjsoncpp26": "1.9.6-5",
+    "liblsan0": "16-20260322-1ubuntu1.1",
+    "libmpc3": "1.3.1-3",
+    "libpkgconf7": "2.5.1-4",
+    "libpython3-dev": "3.14.3-0ubuntu2",
+    "libpython3.14-dev": "3.14.4-1ubuntu0.2",
+    "librhash1": "1.4.6-1.1",
+    "libsource-highlight-common": "3.1.9-4.3build2",
+    "libsource-highlight4t64": "3.1.9-4.3build2",
+    "libstdc++-15-dev": "15.2.0-16ubuntu1",
+    "libtsan2": "16-20260322-1ubuntu1.1",
+    "libubsan1": "16-20260322-1ubuntu1.1",
+    "lto-disabled-list": "79",
+    "make": "4.4.1-3",
+    "pkg-config": "2.5.1-4",
+    "pkgconf": "2.5.1-4",
+    "pkgconf-bin": "2.5.1-4",
+    "python3-dev": "3.14.3-0ubuntu2",
+    "python3-pip": "25.1.1+dfsg-1ubuntu2",
+    "python3-wheel": "0.46.3-2",
+    "python3.14-dev": "3.14.4-1ubuntu0.2",
+    "zlib1g-dev": "1:1.3.dfsg+really1.3.1-1ubuntu3.2"
+   },
+   "added_packages_count": 53,
+   "devprov": {
+    "packages_before": 685,
+    "packages_after": 738,
+    "packages_added_count": 53,
+    "programs_before": 3547,
+    "programs_after": 3746,
+    "docs_pages_before": 8651,
+    "docs_pages_after": 9158,
+    "pre_dev_state_source": null,
+    "ssh_restore_note": null
+   },
+   "snapshot_summary": {
+    "programs_total": 1876,
+    "programs_added_for_docs": 41,
+    "frame_installed": 99,
+    "doc_tooling": 41,
+    "docs_files": {
+     "as_shipped": 7487,
+     "after": 7727,
+     "as_shipped_all_man_files": 8651
+    },
+    "docs_by_section": {
+     "as_shipped": {
+      "man1": 1477,
+      "man2": 862,
+      "man3": 2938,
+      "man4": 39,
+      "man5": 381,
+      "man6": 1,
+      "man7": 579,
+      "man8": 1209,
+      "man9": 1
+     },
+     "after": {
+      "ar": 0,
+      "cs": 0,
+      "da": 0,
+      "de": 0,
+      "es": 0,
+      "fi": 0,
+      "fr": 0,
+      "hr": 0,
+      "hu": 0,
+      "id": 0,
+      "it": 0,
+      "ja": 0,
+      "ko": 0,
+      "man1": 1567,
+      "man2": 861,
+      "man3": 3038,
+      "man4": 39,
+      "man5": 410,
+      "man6": 1,
+      "man7": 605,
+      "man8": 1205,
+      "man9": 1,
+      "nl": 0,
+      "pl": 0,
+      "pt": 0,
+      "pt_BR": 0,
+      "ro": 0,
+      "ru": 0,
+      "sl": 0,
+      "sr": 0,
+      "sv": 0,
+      "tr": 0,
+      "uk": 0,
+      "zh_CN": 0,
+      "zh_TW": 0
+     }
+    },
+    "with_man": 1694,
+    "with_help_capture": 1827
+   },
+   "verify": {
+    "ok": true,
+    "blocking_failures": [],
+    "checks": [
+     {
+      "id": "non_empty",
+      "ok": true,
+      "blocking": true,
+      "detail": "source=vm development=True programs=1876 docs_pages=7727 frame.kind=development"
+     },
+     {
+      "id": "superset_programs",
+      "ok": true,
+      "blocking": true,
+      "detail": "VM dev 1876 vs container dev 895 names: lost 0 (documented removals 4), new 985"
+     },
+     {
+      "id": "superset_docs",
+      "ok": true,
+      "blocking": true,
+      "detail": "VM dev 7727 vs container dev 6279 pages: lost 0, new 1448"
+     },
+     {
+      "id": "frame_aligned",
+      "ok": true,
+      "blocking": true,
+      "detail": "matched_with == (9), docs_packages == (8), devframes.json ==; versions: 22 same, 0 changed, 0 missing, 0 new; absent parity True"
+     },
+     {
+      "id": "as_shipped_added",
+      "ok": true,
+      "blocking": true,
+      "detail": "dev frame added 53 packages (9 from devframes install list), 99 frame_installed programs, 41 doc-tooling programs, docs files 7487 -> 7727"
+     },
+     {
+      "id": "structural",
+      "ok": true,
+      "blocking": true,
+      "detail": "program dirs 1876, jsonl 1876, no meta 0, meta drift 0, missing man 0, zero man 0, help form mismatch 0"
+     },
+     {
+      "id": "help_completions_subcommands",
+      "ok": true,
+      "blocking": false,
+      "detail": "help 1827/857 programs, completions 386/211, doc_dir 1752/777, subcommand records 5144 (container 2648)"
+     }
+    ],
+    "tables": {
+     "as_shipped_added": {
+      "added_packages": {
+       "build-essential": "12.12ubuntu2.26.04.2",
+       "bzip2": "1.0.8-6ubuntu0.1",
+       "cmake": "4.2.3-2ubuntu2",
+       "cmake-data": "4.2.3-2ubuntu2",
+       "cpp": "4:15.2.0-5ubuntu1",
+       "cpp-15": "15.2.0-16ubuntu1",
+       "cpp-15-aarch64-linux-gnu": "15.2.0-16ubuntu1",
+       "cpp-aarch64-linux-gnu": "4:15.2.0-5ubuntu1",
+       "dpkg-dev": "1.23.7ubuntu1.1",
+       "g++": "4:15.2.0-5ubuntu1",
+       "g++-15": "15.2.0-16ubuntu1",
+       "g++-15-aarch64-linux-gnu": "15.2.0-16ubuntu1",
+       "g++-aarch64-linux-gnu": "4:15.2.0-5ubuntu1",
+       "gcc": "4:15.2.0-5ubuntu1",
+       "gcc-15": "15.2.0-16ubuntu1",
+       "gcc-15-aarch64-linux-gnu": "15.2.0-16ubuntu1",
+       "gcc-15-base": "15.2.0-16ubuntu1",
+       "gcc-aarch64-linux-gnu": "4:15.2.0-5ubuntu1",
+       "gdb": "17.1-2ubuntu1",
+       "libarchive13t64": "3.8.5-1ubuntu2.4",
+       "libasan8": "16-20260322-1ubuntu1.1",
+       "libbabeltrace1": "1.5.11-5build1",
+       "libcc1-0": "16-20260322-1ubuntu1.1",
+       "libcrypt-dev": "1:4.5.1-1",
+       "libdpkg-perl": "1.23.7ubuntu1.1",
+       "libexpat1-dev": "2.7.4-1ubuntu0.6",
+       "libgcc-15-dev": "15.2.0-16ubuntu1",
+       "libgomp1": "16-20260322-1ubuntu1.1",
+       "libhwasan0": "16-20260322-1ubuntu1.1",
+       "libisl23": "0.27-1build1",
+       "libitm1": "16-20260322-1ubuntu1.1",
+       "libjsoncpp26": "1.9.6-5",
+       "liblsan0": "16-20260322-1ubuntu1.1",
+       "libmpc3": "1.3.1-3",
+       "libpkgconf7": "2.5.1-4",
+       "libpython3-dev": "3.14.3-0ubuntu2",
+       "libpython3.14-dev": "3.14.4-1ubuntu0.2",
+       "librhash1": "1.4.6-1.1",
+       "libsource-highlight-common": "3.1.9-4.3build2",
+       "libsource-highlight4t64": "3.1.9-4.3build2",
+       "libstdc++-15-dev": "15.2.0-16ubuntu1",
+       "libtsan2": "16-20260322-1ubuntu1.1",
+       "libubsan1": "16-20260322-1ubuntu1.1",
+       "lto-disabled-list": "79",
+       "make": "4.4.1-3",
+       "pkg-config": "2.5.1-4",
+       "pkgconf": "2.5.1-4",
+       "pkgconf-bin": "2.5.1-4",
+       "python3-dev": "3.14.3-0ubuntu2",
+       "python3-pip": "25.1.1+dfsg-1ubuntu2",
+       "python3-wheel": "0.46.3-2",
+       "python3.14-dev": "3.14.4-1ubuntu0.2",
+       "zlib1g-dev": "1:1.3.dfsg+really1.3.1-1ubuntu3.2"
+      },
+      "container_added_packages_note": "2-R48 recorded frame-installed counts by pre-prep census, not the package diff",
+      "container_doc_tooling": 40,
+      "container_docs_files": {
+       "after": 6279,
+       "as_shipped": 0
+      },
+      "container_frame_installed": 364,
+      "doc_tooling_programs": 41,
+      "docs_files": {
+       "after": 7727,
+       "as_shipped": 7487,
+       "as_shipped_all_man_files": 8651
+      },
+      "frame_installed_programs": 99
+     },
+     "docs": {
+      "container": 6279,
+      "container_only": [],
+      "container_only_all": [],
+      "sections": {
+       "man1": {
+        "container": 1279,
+        "delta": 288,
+        "vm": 1567
+       },
+       "man2": {
+        "container": 860,
+        "delta": 1,
+        "vm": 861
+       },
+       "man3": {
+        "container": 2821,
+        "delta": 217,
+        "vm": 3038
+       },
+       "man4": {
+        "container": 38,
+        "delta": 1,
+        "vm": 39
+       },
+       "man5": {
+        "container": 340,
+        "delta": 70,
+        "vm": 410
+       },
+       "man6": {
+        "container": 1,
+        "delta": 0,
+        "vm": 1
+       },
+       "man7": {
+        "container": 584,
+        "delta": 21,
+        "vm": 605
+       },
+       "man8": {
+        "container": 356,
+        "delta": 849,
+        "vm": 1205
+       },
+       "man9": {
+        "container": 0,
+        "delta": 1,
+        "vm": 1
+       }
+      },
+      "vm": 7727,
+      "vm_only": 1448
+     },
+     "frame": {
+      "devframes_json_equal": true,
+      "docs_files_container": {
+       "after": 6279,
+       "as_shipped": 0
+      },
+      "docs_files_vm": {
+       "after": 7727,
+       "as_shipped": 7487,
+       "as_shipped_all_man_files": 8651
+      },
+      "docs_packages_container": [
+       "man-db",
+       "manpages",
+       "manpages-dev",
+       "manpages-posix",
+       "manpages-posix-dev",
+       "info",
+       "bash-completion",
+       "groff"
+      ],
+      "docs_packages_equal": true,
+      "docs_packages_vm": [
+       "man-db",
+       "manpages",
+       "manpages-dev",
+       "manpages-posix",
+       "manpages-posix-dev",
+       "info",
+       "bash-completion",
+       "groff"
+      ],
+      "matched_with_container": [
+       "ubuntu-standard",
+       "build-essential",
+       "git",
+       "cmake",
+       "pkg-config",
+       "python3-dev",
+       "python3-pip",
+       "gdb",
+       "strace"
+      ],
+      "matched_with_equal": true,
+      "matched_with_vm": [
+       "ubuntu-standard",
+       "build-essential",
+       "git",
+       "cmake",
+       "pkg-config",
+       "python3-dev",
+       "python3-pip",
+       "gdb",
+       "strace"
+      ],
+      "versions_changed": {},
+      "versions_missing": [],
+      "versions_new": [],
+      "versions_same": 22
+     },
+     "help_completions_subcommands": {
+      "container": {
+       "completion_files": 221,
+       "doc_dirs": 777,
+       "help_forms": 8570,
+       "with_completions": 211,
+       "with_help": 857,
+       "with_man": 835
+      },
+      "container_subcommand_records": 2648,
+      "subcommand_records": 5144,
+      "vm": {
+       "completion_files": 408,
+       "doc_dirs": 1752,
+       "help_forms": 18270,
+       "with_completions": 386,
+       "with_help": 1827,
+       "with_man": 1694
+      }
+     },
+     "programs": {
+      "container": 895,
+      "container_only": 4,
+      "documented_removals": [
+       {
+        "name": "initctl",
+        "reason": "container image build artifact: upstart compatibility shim, unowned by any dpkg package (owner empty), no man page, no help output; not shipped by the Ubuntu 26.04 server cloud image"
+       },
+       {
+        "name": "man.REAL",
+        "reason": "container image build artifact: dpkg-divert local diversion target for man in the docker image (owner string 'local diversion from'), no man page, no help output"
+       },
+       {
+        "name": "pebble",
+        "reason": "container image build artifact: unowned binary (owner empty; 'pebble' is not in the image's dpkg package DB), no man page, no help output; absent from the cloud image"
+       },
+       {
+        "name": "policy-rc.d",
+        "reason": "container image build artifact: docker policy-rc.d stub that blocks service start during image build; unowned by any package; a booted VM has no policy-rc.d"
+       }
+      ],
+      "lost": [],
+      "vm": 1876,
+      "vm_only": 985,
+      "vm_only_sample": [
+       "3cpio",
+       "ModemManager",
+       "VGAuthService",
+       "aa-enabled",
+       "aa-exec",
+       "aa-features-abi",
+       "aa-load",
+       "aa-remove-unknown",
+       "aa-status",
+       "aa-teardown",
+       "acpidbg",
+       "add-apt-repository",
+       "addgnupghome",
+       "addpart",
+       "apparmor_parser",
+       "apparmor_status",
+       "applygnupgdefaults",
+       "apport-bug",
+       "apport-cli",
+       "apport-collect",
+       "apport-unpack",
+       "appstreamcli",
+       "apt-add-repository",
+       "argdist-bpfcc",
+       "arpd",
+       "arptables",
+       "arptables-nft",
+       "arptables-nft-restore",
+       "arptables-nft-save",
+       "arptables-restore",
+       "arptables-save",
+       "arptables-translate",
+       "automat-visualize3",
+       "bashreadline-bpfcc",
+       "bashreadline.bt",
+       "bc",
+       "bcache-super-show",
+       "bindsnoop-bpfcc",
+       "biolatency-bpfcc",
+       "biolatency-kp.bt",
+       "biolatency.bt",
+       "biolatpcts-bpfcc",
+       "biopattern-bpfcc",
+       "biosnoop-bpfcc",
+       "biosnoop.bt",
+       "biostacks.bt",
+       "biotop-bpfcc",
+       "bitesize-bpfcc",
+       "bitesize.bt",
+       "bits",
+       "blkdeactivate",
+       "blkpr",
+       "blkzone",
+       "boltctl",
+       "boltd",
+       "bpflist-bpfcc",
+       "bpftool",
+       "bpftrace",
+       "bpftrace-aotrt",
+       "bridge"
+      ]
+     }
+    }
+   },
+   "inventory": {
+    "snapshot": "ubuntu-26.04-arm64-2026-12-26",
+    "family": "ubuntu",
+    "source": "vm",
+    "vm": {
+     "name": "codex-ubuntu-26.04",
+     "vmType": "vz",
+     "arch": "aarch64",
+     "instance_dir": "~/.lima/codex-ubuntu-26.04"
+    },
+    "added_packages_count": 53,
+    "programs": 1876,
+    "frame_installed": 99,
+    "doc_tooling": 41,
+    "with_man": 1694,
+    "man_files_attached": 1890,
+    "with_help_capture": 1827,
+    "docs_files": {
+     "as_shipped": 7487,
+     "after": 7727,
+     "as_shipped_all_man_files": 8651
+    },
+    "docs_by_section": {
+     "1": 1278,
+     "1p": 2,
+     "1posix": 175,
+     "1ssl": 112,
+     "2": 515,
+     "2const": 340,
+     "2type": 6,
+     "3": 1777,
+     "3am": 11,
+     "3attr": 4,
+     "3const": 18,
+     "3head": 2,
+     "3perl": 91,
+     "3pm": 164,
+     "3posix": 882,
+     "3readline": 2,
+     "3type": 87,
+     "4": 39,
+     "5": 406,
+     "5edit": 1,
+     "5ssl": 3,
+     "6": 1,
+     "7": 278,
+     "7edit": 1,
+     "7gcc": 3,
+     "7posix": 82,
+     "7ssl": 241,
+     "8": 1205,
+     "9": 1
+    },
+    "docs_by_level": {
+     "program": 1568,
+     "development": 3900,
+     "system": 2259
+    },
+    "subcommands": {
+     "candidates": 1098,
+     "programs_with_command_list": 95,
+     "nodes_depth1": 1212,
+     "nodes_depth2": 74,
+     "probes": 5144,
+     "help_like_depth1": 3266,
+     "timeouts": 59,
+     "programs_with_sub_nodes": 95,
+     "top_programs": [
+      [
+       "busybox",
+       976
+      ],
+      [
+       "git",
+       668
+      ],
+      [
+       "coreutils",
+       388
+      ],
+      [
+       "lxc",
+       292
+      ],
+      [
+       "lvm",
+       176
+      ],
+      [
+       "pkgcli",
+       116
+      ],
+      [
+       "trace-cmd",
+       108
+      ],
+      [
+       "pdata_tools",
+       96
+      ]
+     ]
+    },
+    "git": {
+     "subcommand_nodes": 167,
+     "probed_records": 668,
+     "forms_per_sub": [
+      "1.rc",
+      "2.rc",
+      "3.rc",
+      "4.rc"
+     ]
+    }
+   },
+   "parse": {
+    "records": 7727,
+    "errors": 0,
+    "pages": 0,
+    "ms": 22655.80000000001,
+    "by_section": {
+     "1": 1278,
+     "1ssl": 112,
+     "1p": 177,
+     "2const": 340,
+     "2": 515,
+     "2type": 6,
+     "3": 1777,
+     "3perl": 91,
+     "3const": 18,
+     "3pm": 164,
+     "3p": 882,
+     "3type": 87,
+     "3am": 11,
+     "3attr": 4,
+     "3readline": 2,
+     "3head": 2,
+     "4": 39,
+     "5": 406,
+     "5ssl": 3,
+     "5edit": 1,
+     "6": 1,
+     "7ssl": 241,
+     "7": 278,
+     "7p": 82,
+     "7edit": 1,
+     "7gcc": 3,
+     "8": 1205,
+     "9": 1
+    },
+    "by_level": {
+     "program": 1568,
+     "development": 3900,
+     "system": 2259
+    },
+    "with_options": 2098,
+    "n_options": 54991,
+    "with_files": 534,
+    "with_env": 186,
+    "with_see_also": 5596,
+    "see_also_resolved": 22472,
+    "see_also_stubs": 6618,
+    "n_cards": 1975,
+    "n_config": 53,
+    "n_knobs": 33,
+    "words_desc": 2172001
+   },
+   "cards": {
+    "snapshot": "ubuntu-26.04-arm64-2026-12-26",
+    "cards": 1876,
+    "valid": 1876,
+    "invalid": 0,
+    "options": 52869,
+    "positionals": 1100,
+    "G8_span_contract": 1876,
+    "G8_description": 681,
+    "G1_forms_in_doc": 1876,
+    "G2_dash": 1876,
+    "G3_labels": 1876,
+    "G4_kinds": 1876,
+    "G5_subcommands": 1876,
+    "G6_required_fields": 1876,
+    "G7_provenance": 1876,
+    "short_of_target": 1192,
+    "desc_words": 735276,
+    "prov_lines": 28288,
+    "G7_fail_reasons": {},
+    "G1_rejected_candidates": 148,
+    "fields": {
+     "outputs": 1876,
+     "usage": 1876,
+     "config_files": 1876,
+     "program": 1876,
+     "outcome": 1876,
+     "inputs": 1876,
+     "coverage": 1876,
+     "disagreements": 1876,
+     "options": 1876,
+     "description_synth": 1876,
+     "references": 1876,
+     "description": 1876,
+     "positionals": 1876,
+     "env_vars": 1876,
+     "synopsis": 1876
+    },
+    "desc_words_stats": {
+     "median": 230,
+     "p90": 987,
+     "max": 1000
+    }
+   }
+  },
+  "debian-13": {
+   "snapshot": "debian-13-arm64-2026-12-26",
+   "source": "vm",
+   "vm": {
+    "name": "codex-debian-13",
+    "vmType": "vz",
+    "arch": "aarch64",
+    "instance_dir": "~/.lima/codex-debian-13"
+   },
+   "round": "2-R61a",
+   "frame": {
+    "kind": "development",
+    "family": "debian",
+    "image": "debian:13",
+    "matched_with": [
+     "standard-task",
+     "build-essential",
+     "git",
+     "cmake",
+     "pkg-config",
+     "python3-dev",
+     "python3-pip",
+     "gdb",
+     "strace"
+    ],
+    "docs_packages": [
+     "man-db",
+     "manpages",
+     "manpages-dev",
+     "info",
+     "bash-completion",
+     "groff"
+    ],
+    "notes": "Debian 13 (trixie) base image + tasksel standard (the baseline frame) + build-essential + git + cmake + pkg-config + python3-dev + python3-pip + gdb + strace; --no-install-recommends. manpages-dev supplies man2/man3; Debian 13 has no manpages-posix package (recorded absent).",
+    "owner_db": null,
+    "pkgmgr": "Debian 'dpkg' package management program version 1.22.22 (arm64).",
+    "source": "vm",
+    "vm": "codex-debian-13",
+    "container_image_label": "debian:13"
+   },
+   "dev_frame_ref": "harvest/prep-dev-debian.sh",
+   "dev_packages": {
+    "build-essential": "12.12",
+    "gcc": "4:14.2.0-1",
+    "g++": "4:14.2.0-1",
+    "make": "4.4.1-2",
+    "libc6-dev": "2.41-12+deb13u6",
+    "dpkg-dev": "1.22.22",
+    "git": "1:2.47.3-0+deb13u1",
+    "cmake": "3.31.6-2",
+    "pkg-config": "1.8.1-4",
+    "python3-dev": "3.13.5-1",
+    "python3-pip": "25.1.1+dfsg-1",
+    "gdb": "16.3-1",
+    "strace": "6.13+ds-1",
+    "man-db": "2.13.1-1",
+    "manpages": "6.9.1-1",
+    "manpages-dev": "6.9.1-1",
+    "manpages-posix": "absent",
+    "manpages-posix-dev": "absent",
+    "info": "7.1.1-1+b1",
+    "bash-completion": "1:2.16.0-7",
+    "groff": "1.23.0-9"
+   },
+   "added_packages": {
+    "binutils": "2.44-3",
+    "binutils-aarch64-linux-gnu": "2.44-3",
+    "binutils-common": "2.44-3",
+    "build-essential": "12.12",
+    "cmake": "3.31.6-2",
+    "cmake-data": "3.31.6-2",
+    "cpp": "4:14.2.0-1",
+    "cpp-14": "14.2.0-19",
+    "cpp-14-aarch64-linux-gnu": "14.2.0-19",
+    "cpp-aarch64-linux-gnu": "4:14.2.0-1",
+    "dpkg-dev": "1.22.22",
+    "g++": "4:14.2.0-1",
+    "g++-14": "14.2.0-19",
+    "g++-14-aarch64-linux-gnu": "14.2.0-19",
+    "g++-aarch64-linux-gnu": "4:14.2.0-1",
+    "gcc": "4:14.2.0-1",
+    "gcc-14": "14.2.0-19",
+    "gcc-14-aarch64-linux-gnu": "14.2.0-19",
+    "gcc-aarch64-linux-gnu": "4:14.2.0-1",
+    "gdb": "16.3-1",
+    "git": "1:2.47.3-0+deb13u1",
+    "git-man": "1:2.47.3-0+deb13u1",
+    "libarchive13t64": "3.7.4-4+deb13u1",
+    "libasan8": "14.2.0-19",
+    "libbabeltrace1": "1.5.11-4+b2",
+    "libbinutils": "2.44-3",
+    "libc-dev-bin": "2.41-12+deb13u6",
+    "libc6-dev": "2.41-12+deb13u6",
+    "libcc1-0": "14.2.0-19",
+    "libcrypt-dev": "1:4.4.38-1",
+    "libctf-nobfd0": "2.44-3",
+    "libctf0": "2.44-3",
+    "libcurl3t64-gnutls": "8.14.1-2+deb13u7",
+    "libdebuginfod-common": "0.192-4",
+    "libdebuginfod1t64": "0.192-4",
+    "libdpkg-perl": "1.22.22",
+    "libdw1t64": "0.192-4",
+    "liberror-perl": "0.17030-1",
+    "libexpat1-dev": "2.9.0-1~deb13u1",
+    "libgcc-14-dev": "14.2.0-19",
+    "libgomp1": "14.2.0-19",
+    "libgprofng0": "2.44-3",
+    "libhwasan0": "14.2.0-19",
+    "libisl23": "0.27-1",
+    "libitm1": "14.2.0-19",
+    "libjs-jquery": "3.6.1+dfsg+~3.5.14-1",
+    "libjs-sphinxdoc": "8.1.3-5",
+    "libjs-underscore": "1.13.4~dfsg+~1.11.4-3",
+    "libjsoncpp26": "1.9.6-3",
+    "liblsan0": "14.2.0-19",
+    "libmpc3": "1.3.1-1+b3",
+    "libmpfr6": "4.2.2-1",
+    "libngtcp2-16": "1.11.0-1+deb13u1",
+    "libngtcp2-crypto-gnutls8": "1.11.0-1+deb13u1",
+    "libpkgconf3": "1.8.1-4",
+    "libpython3-dev": "3.13.5-1",
+    "libpython3.13": "3.13.5-2+deb13u5",
+    "libpython3.13-dev": "3.13.5-2+deb13u5",
+    "librhash1": "1.4.5-1",
+    "libsframe1": "2.44-3",
+    "libsource-highlight-common": "3.1.9-4.3",
+    "libsource-highlight4t64": "3.1.9-4.3+b1",
+    "libstdc++-14-dev": "14.2.0-19",
+    "libtsan2": "14.2.0-19",
+    "libubsan1": "14.2.0-19",
+    "linux-libc-dev": "6.12.122-1",
+    "make": "4.4.1-2",
+    "patch": "2.8-2+deb13u1",
+    "pkg-config": "1.8.1-4",
+    "pkgconf": "1.8.1-4",
+    "pkgconf-bin": "1.8.1-4",
+    "python3-dev": "3.13.5-1",
+    "python3-packaging": "25.0-1",
+    "python3-pip": "25.1.1+dfsg-1",
+    "python3-wheel": "0.46.1-2",
+    "python3.13-dev": "3.13.5-2+deb13u5",
+    "rpcsvc-proto": "1.4.3-1+b1",
+    "strace": "6.13+ds-1",
+    "zlib1g-dev": "1:1.3.dfsg+really1.3.1-1+deb13u1"
+   },
+   "added_packages_count": 79,
+   "devprov": {
+    "packages_before": 371,
+    "packages_after": 450,
+    "packages_added_count": 79,
+    "programs_before": 1868,
+    "programs_after": 2142,
+    "docs_pages_before": 3788,
+    "docs_pages_after": 6613,
+    "pre_dev_state_source": "baseline VM snapshot package-db + provision record: the dev frame was installed by an idempotent re-run whose pre-dev OUT was wiped by the host; restored from data/programs/debian-13-arm64-2026-12-26 and data/vm/prov/debian-13",
+    "ssh_restore_note": "the dev provision tasksel step (2-R61a first run) pulled openssh-common from trixie-backports and removed openssh-server; fixed (tasks removed from devframes debian-13) and openssh-server/sftp-server/ssh-import-id reinstalled from trixie main (1:10.0p1-7+deb13u4), ssh active"
+   },
+   "snapshot_summary": {
+    "programs_total": 1074,
+    "programs_added_for_docs": 41,
+    "frame_installed": 141,
+    "doc_tooling": 41,
+    "docs_files": {
+     "as_shipped": 4743,
+     "after": 5175,
+     "as_shipped_all_man_files": 3788
+    },
+    "docs_by_section": {
+     "as_shipped": {
+      "man1": 733,
+      "man2": 713,
+      "man3": 1829,
+      "man4": 38,
+      "man5": 329,
+      "man6": 1,
+      "man7": 465,
+      "man8": 635
+     },
+     "after": {
+      "cs": 0,
+      "da": 0,
+      "de": 0,
+      "es": 0,
+      "fi": 0,
+      "fr": 0,
+      "hr": 0,
+      "hu": 0,
+      "id": 0,
+      "it": 0,
+      "ja": 0,
+      "ko": 0,
+      "man1": 981,
+      "man2": 712,
+      "man3": 1930,
+      "man4": 38,
+      "man5": 376,
+      "man6": 1,
+      "man7": 504,
+      "man8": 633,
+      "nl": 0,
+      "pl": 0,
+      "pt": 0,
+      "pt_BR": 0,
+      "ro": 0,
+      "ru": 0,
+      "sl": 0,
+      "sr": 0,
+      "sv": 0,
+      "tr": 0,
+      "uk": 0,
+      "zh_CN": 0,
+      "zh_TW": 0
+     }
+    },
+    "with_man": 979,
+    "with_help_capture": 1027
+   },
+   "verify": {
+    "ok": true,
+    "blocking_failures": [],
+    "checks": [
+     {
+      "id": "non_empty",
+      "ok": true,
+      "blocking": true,
+      "detail": "source=vm development=True programs=1074 docs_pages=5175 frame.kind=development"
+     },
+     {
+      "id": "superset_programs",
+      "ok": true,
+      "blocking": true,
+      "detail": "VM dev 1074 vs container dev 874 names: lost 0 (documented removals 1), new 201"
+     },
+     {
+      "id": "superset_docs",
+      "ok": true,
+      "blocking": true,
+      "detail": "VM dev 5175 vs container dev 4940 pages: lost 0, new 235"
+     },
+     {
+      "id": "frame_aligned",
+      "ok": true,
+      "blocking": true,
+      "detail": "matched_with == (9), docs_packages == (6), devframes.json ==; versions: 21 same, 0 changed, 0 missing, 0 new; absent parity True"
+     },
+     {
+      "id": "as_shipped_added",
+      "ok": true,
+      "blocking": true,
+      "detail": "dev frame added 79 packages (8 from devframes install list), 141 frame_installed programs, 41 doc-tooling programs, docs files 4743 -> 5175"
+     },
+     {
+      "id": "structural",
+      "ok": true,
+      "blocking": true,
+      "detail": "program dirs 1074, jsonl 1074, no meta 0, meta drift 0, missing man 0, zero man 0, help form mismatch 0"
+     },
+     {
+      "id": "help_completions_subcommands",
+      "ok": true,
+      "blocking": false,
+      "detail": "help 1027/833 programs, completions 300/266, doc_dir 947/753, subcommand records 1596 (container 1364)"
+     }
+    ],
+    "tables": {
+     "as_shipped_added": {
+      "added_packages": {
+       "binutils": "2.44-3",
+       "binutils-aarch64-linux-gnu": "2.44-3",
+       "binutils-common": "2.44-3",
+       "build-essential": "12.12",
+       "cmake": "3.31.6-2",
+       "cmake-data": "3.31.6-2",
+       "cpp": "4:14.2.0-1",
+       "cpp-14": "14.2.0-19",
+       "cpp-14-aarch64-linux-gnu": "14.2.0-19",
+       "cpp-aarch64-linux-gnu": "4:14.2.0-1",
+       "dpkg-dev": "1.22.22",
+       "g++": "4:14.2.0-1",
+       "g++-14": "14.2.0-19",
+       "g++-14-aarch64-linux-gnu": "14.2.0-19",
+       "g++-aarch64-linux-gnu": "4:14.2.0-1",
+       "gcc": "4:14.2.0-1",
+       "gcc-14": "14.2.0-19",
+       "gcc-14-aarch64-linux-gnu": "14.2.0-19",
+       "gcc-aarch64-linux-gnu": "4:14.2.0-1",
+       "gdb": "16.3-1",
+       "git": "1:2.47.3-0+deb13u1",
+       "git-man": "1:2.47.3-0+deb13u1",
+       "libarchive13t64": "3.7.4-4+deb13u1",
+       "libasan8": "14.2.0-19",
+       "libbabeltrace1": "1.5.11-4+b2",
+       "libbinutils": "2.44-3",
+       "libc-dev-bin": "2.41-12+deb13u6",
+       "libc6-dev": "2.41-12+deb13u6",
+       "libcc1-0": "14.2.0-19",
+       "libcrypt-dev": "1:4.4.38-1",
+       "libctf-nobfd0": "2.44-3",
+       "libctf0": "2.44-3",
+       "libcurl3t64-gnutls": "8.14.1-2+deb13u7",
+       "libdebuginfod-common": "0.192-4",
+       "libdebuginfod1t64": "0.192-4",
+       "libdpkg-perl": "1.22.22",
+       "libdw1t64": "0.192-4",
+       "liberror-perl": "0.17030-1",
+       "libexpat1-dev": "2.9.0-1~deb13u1",
+       "libgcc-14-dev": "14.2.0-19",
+       "libgomp1": "14.2.0-19",
+       "libgprofng0": "2.44-3",
+       "libhwasan0": "14.2.0-19",
+       "libisl23": "0.27-1",
+       "libitm1": "14.2.0-19",
+       "libjs-jquery": "3.6.1+dfsg+~3.5.14-1",
+       "libjs-sphinxdoc": "8.1.3-5",
+       "libjs-underscore": "1.13.4~dfsg+~1.11.4-3",
+       "libjsoncpp26": "1.9.6-3",
+       "liblsan0": "14.2.0-19",
+       "libmpc3": "1.3.1-1+b3",
+       "libmpfr6": "4.2.2-1",
+       "libngtcp2-16": "1.11.0-1+deb13u1",
+       "libngtcp2-crypto-gnutls8": "1.11.0-1+deb13u1",
+       "libpkgconf3": "1.8.1-4",
+       "libpython3-dev": "3.13.5-1",
+       "libpython3.13": "3.13.5-2+deb13u5",
+       "libpython3.13-dev": "3.13.5-2+deb13u5",
+       "librhash1": "1.4.5-1",
+       "libsframe1": "2.44-3",
+       "libsource-highlight-common": "3.1.9-4.3",
+       "libsource-highlight4t64": "3.1.9-4.3+b1",
+       "libstdc++-14-dev": "14.2.0-19",
+       "libtsan2": "14.2.0-19",
+       "libubsan1": "14.2.0-19",
+       "linux-libc-dev": "6.12.122-1",
+       "make": "4.4.1-2",
+       "patch": "2.8-2+deb13u1",
+       "pkg-config": "1.8.1-4",
+       "pkgconf": "1.8.1-4",
+       "pkgconf-bin": "1.8.1-4",
+       "python3-dev": "3.13.5-1",
+       "python3-packaging": "25.0-1",
+       "python3-pip": "25.1.1+dfsg-1",
+       "python3-wheel": "0.46.1-2",
+       "python3.13-dev": "3.13.5-2+deb13u5",
+       "rpcsvc-proto": "1.4.3-1+b1",
+       "strace": "6.13+ds-1",
+       "zlib1g-dev": "1:1.3.dfsg+really1.3.1-1+deb13u1"
+      },
+      "container_added_packages_note": "2-R48 recorded frame-installed counts by pre-prep census, not the package diff",
+      "container_doc_tooling": 41,
+      "container_docs_files": {
+       "after": 4940,
+       "as_shipped": 828
+      },
+      "container_frame_installed": 498,
+      "doc_tooling_programs": 41,
+      "docs_files": {
+       "after": 5175,
+       "as_shipped": 4743,
+       "as_shipped_all_man_files": 3788
+      },
+      "frame_installed_programs": 141
+     },
+     "docs": {
+      "container": 4940,
+      "container_only": [],
+      "container_only_all": [],
+      "sections": {
+       "man1": {
+        "container": 894,
+        "delta": 87,
+        "vm": 981
+       },
+       "man2": {
+        "container": 712,
+        "delta": 0,
+        "vm": 712
+       },
+       "man3": {
+        "container": 1930,
+        "delta": 0,
+        "vm": 1930
+       },
+       "man4": {
+        "container": 38,
+        "delta": 0,
+        "vm": 38
+       },
+       "man5": {
+        "container": 347,
+        "delta": 29,
+        "vm": 376
+       },
+       "man6": {
+        "container": 1,
+        "delta": 0,
+        "vm": 1
+       },
+       "man7": {
+        "container": 497,
+        "delta": 7,
+        "vm": 504
+       },
+       "man8": {
+        "container": 521,
+        "delta": 112,
+        "vm": 633
+       }
+      },
+      "vm": 5175,
+      "vm_only": 235
+     },
+     "frame": {
+      "devframes_json_equal": true,
+      "docs_files_container": {
+       "after": 4940,
+       "as_shipped": 828
+      },
+      "docs_files_vm": {
+       "after": 5175,
+       "as_shipped": 4743,
+       "as_shipped_all_man_files": 3788
+      },
+      "docs_packages_container": [
+       "man-db",
+       "manpages",
+       "manpages-dev",
+       "info",
+       "bash-completion",
+       "groff"
+      ],
+      "docs_packages_equal": true,
+      "docs_packages_vm": [
+       "man-db",
+       "manpages",
+       "manpages-dev",
+       "info",
+       "bash-completion",
+       "groff"
+      ],
+      "matched_with_container": [
+       "standard-task",
+       "build-essential",
+       "git",
+       "cmake",
+       "pkg-config",
+       "python3-dev",
+       "python3-pip",
+       "gdb",
+       "strace"
+      ],
+      "matched_with_equal": true,
+      "matched_with_vm": [
+       "standard-task",
+       "build-essential",
+       "git",
+       "cmake",
+       "pkg-config",
+       "python3-dev",
+       "python3-pip",
+       "gdb",
+       "strace"
+      ],
+      "versions_changed": {},
+      "versions_missing": [],
+      "versions_new": [],
+      "versions_same": 21
+     },
+     "help_completions_subcommands": {
+      "container": {
+       "completion_files": 285,
+       "doc_dirs": 753,
+       "help_forms": 8330,
+       "with_completions": 266,
+       "with_help": 833,
+       "with_man": 800
+      },
+      "container_subcommand_records": 1364,
+      "subcommand_records": 1596,
+      "vm": {
+       "completion_files": 321,
+       "doc_dirs": 947,
+       "help_forms": 10270,
+       "with_completions": 300,
+       "with_help": 1027,
+       "with_man": 979
+      }
+     },
+     "programs": {
+      "container": 874,
+      "container_only": 1,
+      "documented_removals": [
+       {
+        "name": "policy-rc.d",
+        "reason": "container image build artifact: docker policy-rc.d stub (255 B, 'update-secureboot-policy' marker) that blocks service start during the image build; unowned by any dpkg package (owner empty), no man page, all 10 help forms empty; a booted VM has no policy-rc.d"
+       }
+      ],
+      "lost": [],
+      "vm": 1074,
+      "vm_only": 201,
+      "vm_only_sample": [
+       "aa-enabled",
+       "aa-exec",
+       "aa-features-abi",
+       "aa-load",
+       "aa-remove-unknown",
+       "aa-status",
+       "aa-teardown",
+       "apparmor_parser",
+       "apparmor_status",
+       "arptables",
+       "arptables-nft",
+       "arptables-nft-restore",
+       "arptables-nft-save",
+       "arptables-restore",
+       "arptables-save",
+       "arptables-translate",
+       "blkdeactivate",
+       "cgdisk",
+       "cloud-id",
+       "cloud-init",
+       "cloud-init-per",
+       "cloud-localds",
+       "curl",
+       "cvtsudoers",
+       "devdump",
+       "dh_installxmlcatalogs",
+       "dirsplit",
+       "dmsetup",
+       "dmstats",
+       "dosfsck",
+       "dosfslabel",
+       "ebtables",
+       "ebtables-nft",
+       "ebtables-nft-restore",
+       "ebtables-nft-save",
+       "ebtables-restore",
+       "ebtables-save",
+       "ebtables-translate",
+       "ec2metadata",
+       "eject",
+       "ethtool",
+       "fatlabel",
+       "filan",
+       "fixparts",
+       "fsck.fat",
+       "fsck.msdos",
+       "fsck.vfat",
+       "fuser",
+       "gdisk",
+       "genisoimage",
+       "geteltorito",
+       "growpart",
+       "grub-editenv",
+       "grub-file",
+       "grub-fstest",
+       "grub-glue-efi",
+       "grub-install",
+       "grub-kbdcomp",
+       "grub-macbless",
+       "grub-menulst2cfg"
+      ]
+     }
+    }
+   },
+   "inventory": {
+    "snapshot": "debian-13-arm64-2026-12-26",
+    "family": "debian",
+    "source": "vm",
+    "vm": {
+     "name": "codex-debian-13",
+     "vmType": "vz",
+     "arch": "aarch64",
+     "instance_dir": "~/.lima/codex-debian-13"
+    },
+    "added_packages_count": 79,
+    "programs": 1074,
+    "frame_installed": 141,
+    "doc_tooling": 41,
+    "with_man": 979,
+    "man_files_attached": 1044,
+    "with_help_capture": 1027,
+    "docs_files": {
+     "as_shipped": 4743,
+     "after": 5175,
+     "as_shipped_all_man_files": 3788
+    },
+    "docs_by_section": {
+     "1": 867,
+     "1p": 2,
+     "1ssl": 112,
+     "2": 502,
+     "2const": 209,
+     "2type": 1,
+     "3": 1725,
+     "3const": 18,
+     "3head": 2,
+     "3perl": 89,
+     "3pm": 7,
+     "3readline": 2,
+     "3type": 87,
+     "4": 38,
+     "5": 372,
+     "5edit": 1,
+     "5ssl": 3,
+     "6": 1,
+     "7": 262,
+     "7edit": 1,
+     "7ssl": 241,
+     "8": 633
+    },
+    "docs_by_level": {
+     "program": 982,
+     "development": 2642,
+     "system": 1551
+    },
+    "subcommands": {
+     "candidates": 239,
+     "programs_with_command_list": 39,
+     "nodes_depth1": 391,
+     "nodes_depth2": 8,
+     "probes": 1596,
+     "help_like_depth1": 1055,
+     "timeouts": 4,
+     "programs_with_sub_nodes": 39,
+     "top_programs": [
+      [
+       "git",
+       652
+      ],
+      [
+       "loginctl",
+       92
+      ],
+      [
+       "resolvectl",
+       84
+      ],
+      [
+       "cloud-init",
+       72
+      ],
+      [
+       "pip",
+       68
+      ],
+      [
+       "pip3",
+       68
+      ],
+      [
+       "udevadm",
+       40
+      ],
+      [
+       "networkctl",
+       36
+      ]
+     ]
+    },
+    "git": {
+     "subcommand_nodes": 163,
+     "probed_records": 652,
+     "forms_per_sub": [
+      "1.rc",
+      "2.rc",
+      "3.rc",
+      "4.rc"
+     ]
+    }
+   },
+   "parse": {
+    "records": 5175,
+    "errors": 0,
+    "pages": 0,
+    "ms": 16222.439999999957,
+    "by_section": {
+     "1ssl": 112,
+     "1": 867,
+     "1p": 2,
+     "2const": 209,
+     "2": 502,
+     "2type": 1,
+     "3": 1725,
+     "3perl": 89,
+     "3const": 18,
+     "3pm": 7,
+     "3type": 87,
+     "3readline": 2,
+     "3head": 2,
+     "4": 38,
+     "5": 372,
+     "5ssl": 3,
+     "5edit": 1,
+     "6": 1,
+     "7ssl": 241,
+     "7": 262,
+     "7edit": 1,
+     "8": 633
+    },
+    "by_level": {
+     "program": 982,
+     "development": 2642,
+     "system": 1551
+    },
+    "with_options": 1155,
+    "n_options": 20712,
+    "with_files": 482,
+    "with_env": 155,
+    "with_see_also": 4587,
+    "see_also_resolved": 17655,
+    "see_also_stubs": 5541,
+    "n_cards": 1041,
+    "n_config": 49,
+    "n_knobs": 0,
+    "words_desc": 1728176
+   },
+   "cards": {
+    "snapshot": "debian-13-arm64-2026-12-26",
+    "cards": 1074,
+    "valid": 1074,
+    "invalid": 0,
+    "options": 24459,
+    "positionals": 597,
+    "G8_span_contract": 1074,
+    "G8_description": 448,
+    "G1_forms_in_doc": 1074,
+    "G2_dash": 1074,
+    "G3_labels": 1074,
+    "G4_kinds": 1074,
+    "G5_subcommands": 1074,
+    "G6_required_fields": 1074,
+    "G7_provenance": 1074,
+    "short_of_target": 624,
+    "desc_words": 460347,
+    "prov_lines": 16240,
+    "G7_fail_reasons": {},
+    "G1_rejected_candidates": 130,
+    "fields": {
+     "outputs": 1074,
+     "usage": 1074,
+     "config_files": 1074,
+     "program": 1074,
+     "outcome": 1074,
+     "inputs": 1074,
+     "coverage": 1074,
+     "disagreements": 1074,
+     "options": 1074,
+     "description_synth": 1074,
+     "references": 1074,
+     "description": 1074,
+     "positionals": 1074,
+     "env_vars": 1074,
+     "synopsis": 1074
+    },
+    "desc_words_stats": {
+     "median": 272,
+     "p90": 991,
+     "max": 1000
+    }
+   }
+  }
+ },
+ "totals": {
+  "programs_dev_store": 9902,
+  "records_dev_docs": 80581,
+  "levels": {
+   "program": 9190,
+   "system": 11168,
+   "development": 60223
+  },
+  "cards_dev_store": 9902,
+  "cards_valid": 9902,
+  "cards_invalid": 0,
+  "options_dev_store": 199395,
+  "snapshots_vm": [
+   "ubuntu-26.04-arm64-2026-12-26",
+   "debian-13-arm64-2026-12-26"
+  ],
+  "retired": [
+   "data/development/ubuntu-26.04-arm64-2026-12-25",
+   "data/development/debian-13-arm64-2026-12-25",
+   "data/cards-development/ubuntu-26.04-arm64-2026-12-25",
+   "data/cards-development/debian-13-arm64-2026-12-25"
+  ]
+ }
+}
