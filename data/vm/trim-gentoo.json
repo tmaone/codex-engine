@@ -1,19 +1,39 @@
 {
- "at": "2026-12-26T06:23:51Z",
+ "at": "2026-12-26T11:24:10Z",
  "disk_file_mib": {
-  "allocated_after": 3025,
-  "allocated_before": 3456,
+  "allocated_after": 3211,
+  "allocated_before": 3416,
   "apparent": 28672,
-  "reclaimed": 431
+  "reclaimed": 205
  },
  "family": "gentoo",
  "fstrim_log": "data/vm/trim-gentoo.fstrim.txt",
  "instance_dir_mib": {
-  "after_fstrim_running": 3046,
-  "after_stop": 3046,
-  "before": 3477,
-  "reclaimed": 431
+  "after_fstrim_running": 3231,
+  "after_stop": 3231,
+  "before": 3436,
+  "reclaimed": 205
  },
+ "passes": [
+  {
+   "at": "2026-12-26T06:23:51Z",
+   "instance_dir_mib": {
+    "after_fstrim_running": 3046,
+    "after_stop": 3046,
+    "before": 3477,
+    "reclaimed": 431
+   }
+  },
+  {
+   "at": "2026-12-26T11:24:10Z",
+   "instance_dir_mib": {
+    "after_fstrim_running": 3231,
+    "after_stop": 3231,
+    "before": 3436,
+    "reclaimed": 205
+   }
+  }
+ ],
  "protocol": "32 \u00a76 (trim)",
  "round": "2-R52",
  "vm": "codex-gentoo",

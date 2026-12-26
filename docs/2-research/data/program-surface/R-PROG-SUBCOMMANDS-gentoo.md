@@ -41,44 +41,44 @@ in-container probe `probe_subcommands.sh` (1 s timeout, stdin `/dev/null`, `ulim
 
 | metric | value |
 |---|---|
-| programs with a help capture | 1473 |
-| programs with a command list (candidates found) | 25 |
-| candidate subcommands | 119 |
+| programs with a help capture | 1513 |
+| programs with a command list (candidates found) | 28 |
+| candidate subcommands | 143 |
 | — from multicall applet runs (none) | 0 |
-| — from command tables / usage alternations | 119 |
-| programs probed | 25 |
-| depth-1 nodes probed | 118 |
-| depth-1 probes (4 forms each) | 472 |
-| depth-2 nodes probed | 0 |
-| depth-2 probes | 0 |
-| probes total | 472 |
-| depth-1 nodes with a help-like hit (≥1 of 4 forms) | 118 |
-| depth-2 nodes with a help-like hit | 0 |
-| help-like probes (form level) | 305 / 0 |
-| depth-1 nodes that expanded to a depth-2 list | 0 |
-| depth-2 candidates probed | 0 |
-| timeouts (rc 124) | 3 |
-| probes empty on both streams | 13 |
-| probes truncated at 256 KiB | 0 |
+| — from command tables / usage alternations | 143 |
+| programs probed | 28 |
+| depth-1 nodes probed | 312 |
+| depth-1 probes (4 forms each) | 1248 |
+| depth-2 nodes probed | 15 |
+| depth-2 probes | 60 |
+| probes total | 1308 |
+| depth-1 nodes with a help-like hit (≥1 of 4 forms) | 289 |
+| depth-2 nodes with a help-like hit | 2 |
+| help-like probes (form level) | 789 / 7 |
+| depth-1 nodes that expanded to a depth-2 list | 7 |
+| depth-2 candidates probed | 15 |
+| timeouts (rc 124) | 7 |
+| probes empty on both streams | 23 |
+| probes truncated at 256 KiB | 2 |
 
 ## Top programs by probed subcommand nodes
 
 | program | depth-1 nodes | nodes with help-like output | depth-2 nodes | depth-2 nodes with help-like output | kind |
 |---|---|---|---|---|---|
+| `git` | 179 | 160 | 15 | 2 |  |
 | `q` | 18 | 18 | 0 | 0 |  |
 | `emaint` | 11 | 11 | 0 | 0 |  |
+| `scalar` | 11 | 7 | 0 | 0 |  |
 | `udevadm` | 11 | 11 | 0 | 0 |  |
 | `gpg-wks-client` | 10 | 10 | 0 | 0 |  |
 | `gpg-error` | 7 | 7 | 0 | 0 |  |
 | `blkzone` | 6 | 6 | 0 | 0 |  |
 | `kernel-config` | 6 | 6 | 0 | 0 |  |
 | `wheel` | 6 | 6 | 0 | 0 |  |
-| `e4crypt` | 4 | 4 | 0 | 0 |  |
-| `hatchling` | 4 | 4 | 0 | 0 |  |
 
 All programs with a command list (depth-1 nodes probed / nodes with help-like output):
 
-`q` 18/18, `emaint` 11/11, `udevadm` 11/11, `gpg-wks-client` 10/10, `gpg-error` 7/7, `blkzone` 6/6, `kernel-config` 6/6, `wheel` 6/6, `e4crypt` 4/4, `hatchling` 4/4, `iptunnel` 4/4, `rc-config` 4/4, `profile-config` 3/3, `rfkill` 3/3, `tput` 3/3, `coresched` 2/2, `eclean` 2/2, `eshowkw` 2/2, `gnupg-key-manage` 2/2, `routel` 2/2, `setuptools-scm` 2/2, `systemd-hwdb` 2/2, `vcs-versioning` 2/2, `kmod` 1/1, `portageq` 1/1
+`git` 179/160, `q` 18/18, `emaint` 11/11, `scalar` 11/7, `udevadm` 11/11, `gpg-wks-client` 10/10, `gpg-error` 7/7, `blkzone` 6/6, `kernel-config` 6/6, `wheel` 6/6, `e4crypt` 4/4, `hatchling` 4/4, `import-tars` 4/4, `iptunnel` 4/4, `rc-config` 4/4, `profile-config` 3/3, `rfkill` 3/3, `tput` 3/3, `coresched` 2/2, `eclean` 2/2, `eshowkw` 2/2, `gnupg-key-manage` 2/2, `routel` 2/2, `setuptools-scm` 2/2, `systemd-hwdb` 2/2, `vcs-versioning` 2/2, `kmod` 1/1, `portageq` 1/1
 
 ## Failures and caveats
 
@@ -89,7 +89,7 @@ All programs with a command list (depth-1 nodes probed / nodes with help-like ou
   processes and are safe to skip: `killall5` and `linuxrc` (busybox init alias — `busybox linuxrc -h`
   halted the probe shell in the first Ubuntu run; the probe checks the deny list on the subcommand token too).
 - 0 programs had candidates but **no** help-like output on any of the 4 forms: none.
-- Timeouts (rc 124): 3 probes; empty on both streams: 13 probes.
+- Timeouts (rc 124): 7 probes; empty on both streams: 23 probes.
 - Multicall programs (`busybox`, `coreutils`) contribute applet names parsed from the comma-separated
   `Currently defined functions:` block; `busybox <applet> --help` is applet help, not a subcommand tree,
   and is reported as `multicall` above so it can be excluded from subcommand statistics.

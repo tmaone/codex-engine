@@ -1,0 +1,511 @@
+{
+ "baseline_snapshot": "alpine-3.24-arm64-2026-12-26",
+ "blocking_failures": [],
+ "checks": [
+  {
+   "blocking": true,
+   "detail": "source=vm development=True programs=742 docs_pages=4225 frame.kind=development",
+   "docs_pages": 4225,
+   "id": "non_empty",
+   "ok": true,
+   "programs": 742
+  },
+  {
+   "blocking": true,
+   "detail": "VM dev 742 vs VM baseline 594 names: lost 0 (documented removals 0), new 148",
+   "documented_removals": [],
+   "id": "superset_programs",
+   "lost": [],
+   "lost_count": 0,
+   "new_count": 148,
+   "new_sample": [
+    "aarch64-alpine-linux-musl-c++",
+    "aarch64-alpine-linux-musl-cc",
+    "aarch64-alpine-linux-musl-g++",
+    "aarch64-alpine-linux-musl-gcc",
+    "aarch64-alpine-linux-musl-gcc-15.2.0",
+    "aarch64-alpine-linux-musl-gcc-ar",
+    "aarch64-alpine-linux-musl-gcc-nm",
+    "aarch64-alpine-linux-musl-gcc-ranlib",
+    "addr2line",
+    "ar",
+    "as",
+    "bomtool",
+    "c++",
+    "c++filt",
+    "c89",
+    "c99",
+    "cc",
+    "cmake",
+    "cmake3.5",
+    "cpack",
+    "cpp",
+    "ctest",
+    "ctest3.5",
+    "debuginfod-find",
+    "dwp",
+    "elfedit",
+    "file",
+    "g++",
+    "gcc",
+    "gcc-ar",
+    "gcc-nm",
+    "gcc-ranlib",
+    "gcore",
+    "gcov",
+    "gcov-dump",
+    "gcov-tool",
+    "gdb",
+    "gdb-add-index",
+    "gdbserver",
+    "git"
+   ],
+   "ok": true
+  },
+  {
+   "blocking": true,
+   "detail": "VM dev 4225 vs VM baseline 3086 pages: lost 0 (documented 0), new 1139",
+   "documented_removals": [],
+   "id": "superset_docs",
+   "lost": [],
+   "lost_count": 0,
+   "new_count": 1139,
+   "ok": true
+  },
+  {
+   "absent_parity_ok": true,
+   "blocked_in_container_resolved": [],
+   "blocking": true,
+   "detail": "matched_with == (6), docs_packages == (5), devframes.json ==; versions: 0 same, 0 changed, 0 missing, 17 new; absent parity True (container-blocked keys now present: 0)",
+   "docs_packages": {
+    "container": [
+     "man-pages",
+     "man-pages-posix",
+     "mandoc",
+     "texinfo",
+     "bash-completion"
+    ],
+    "equal": true,
+    "vm": [
+     "man-pages",
+     "man-pages-posix",
+     "mandoc",
+     "texinfo",
+     "bash-completion"
+    ]
+   },
+   "id": "frame_aligned",
+   "matched_with": {
+    "container": [
+     "build-base",
+     "git",
+     "cmake",
+     "pkgconf",
+     "gdb",
+     "strace"
+    ],
+    "equal": true,
+    "vm": [
+     "build-base",
+     "git",
+     "cmake",
+     "pkgconf",
+     "gdb",
+     "strace"
+    ]
+   },
+   "ok": true,
+   "regressed": [],
+   "versions_changed": {},
+   "versions_missing": [],
+   "versions_new": [
+    "build-base",
+    "gcc",
+    "g++",
+    "make",
+    "binutils",
+    "musl-dev",
+    "linux-headers",
+    "git",
+    "cmake",
+    "pkgconf",
+    "gdb",
+    "strace",
+    "man-pages",
+    "man-pages-posix",
+    "mandoc",
+    "texinfo",
+    "bash-completion"
+   ],
+   "versions_same": 0
+  },
+  {
+   "added_packages_count": 52,
+   "blocking": true,
+   "detail": "dev frame added 52 packages (6 from devframes install list), 148 frame_installed programs, 0 doc-tooling programs, docs files 3088 -> 4225",
+   "doc_tooling": 0,
+   "docs_files": {
+    "after": 4225,
+    "as_shipped": 3088,
+    "as_shipped_all_man_files": 3088
+   },
+   "frame_installed": 148,
+   "id": "as_shipped_added",
+   "ok": true
+  },
+  {
+   "blocking": true,
+   "detail": "program dirs 742, jsonl 742, no meta 0, meta drift 0, missing man 0, zero man 0, help form mismatch 0",
+   "drift": [],
+   "help_mismatch": [],
+   "id": "structural",
+   "missing_man": [],
+   "no_meta": [],
+   "ok": true,
+   "zero_man": []
+  },
+  {
+   "blocking": false,
+   "container": {
+    "completion_files": 0,
+    "doc_dirs": 0,
+    "help_forms": 5280,
+    "with_completions": 0,
+    "with_help": 528,
+    "with_man": 60
+   },
+   "container_subcommand_records": 1244,
+   "detail": "help 676/528 programs, completions 144/0, doc_dir 0/0, subcommand records 1904 (container 1244)",
+   "id": "help_completions_subcommands",
+   "ok": true,
+   "subcommand_records": 1904,
+   "vm": {
+    "completion_files": 146,
+    "doc_dirs": 0,
+    "help_forms": 6760,
+    "with_completions": 144,
+    "with_help": 676,
+    "with_man": 135
+   }
+  }
+ ],
+ "comparison": "vm-baseline",
+ "container_snapshot": null,
+ "family": "alpine-3.24",
+ "no_container_dev_snapshot": true,
+ "ok": true,
+ "protocol": "32 \u00a75 (adapted to the development landscape, 2-R61a/b/c)",
+ "recorded_at": "2026-12-26T10:22:35Z",
+ "round": "2-R61c",
+ "snapshot": "alpine-3.24-arm64-2026-12-26",
+ "tables": {
+  "as_shipped_added": {
+   "added_packages": {
+    "bash": "5.3.9-r1",
+    "bash-completion": "2.17.0-r1",
+    "binutils": "2.45.1-r1",
+    "brotli-libs": "1.2.1-r0",
+    "build-base": "0.5-r4",
+    "c-ares": "1.34.9-r0",
+    "cmake": "4.2.3-r0",
+    "cmake-bash-completion": "4.2.3-r0",
+    "file": "5.47-r2",
+    "fortify-headers": "3.0.1-r2",
+    "g++": "15.2.0-r5",
+    "gcc": "15.2.0-r5",
+    "gcc-gdb": "15.2.0-r5",
+    "gdb": "16.3-r4",
+    "git": "2.54.1-r0",
+    "git-bash-completion": "2.54.1-r0",
+    "git-init-template": "2.54.1-r0",
+    "git-perl": "2.54.1-r0",
+    "gmp": "6.3.0-r4",
+    "isl26": "0.26-r2",
+    "jansson": "2.15.0-r0",
+    "kmod-bash-completion": "34.2-r1",
+    "libarchive": "3.8.11-r0",
+    "libatomic": "15.2.0-r5",
+    "libcurl": "8.23.0-r0",
+    "libdebuginfod": "0.195-r0",
+    "libdw": "0.195-r0",
+    "libgcc-static": "15.2.0-r5",
+    "libgomp": "15.2.0-r5",
+    "libmagic": "5.47-r2",
+    "libpsl": "0.21.5-r3",
+    "libstdc++-dev": "15.2.0-r5",
+    "libuv": "1.52.1-r0",
+    "make": "4.4.1-r4",
+    "man-pages-posix": "2017a-r0",
+    "mpc1": "1.3.1-r1",
+    "mpfr4": "4.2.2-r0",
+    "musl-dbg": "1.2.6-r3",
+    "musl-dev": "1.2.6-r3",
+    "musl-fts": "1.2.7-r7",
+    "nghttp2-libs": "1.70.0-r0",
+    "nvme-cli-bash-completion": "2.16-r1",
+    "openrc-bash-completion": "0.63.2-r0",
+    "patch": "2.8.1-r0",
+    "pcre2": "10.49-r0",
+    "perl": "5.42.3-r0",
+    "perl-error": "0.17030-r0",
+    "perl-git": "2.54.1-r0",
+    "pkgconf": "2.5.1-r0",
+    "rhash-libs": "1.4.6-r0",
+    "strace": "6.19-r1",
+    "texinfo": "7.3-r0"
+   },
+   "container_added_packages_note": "2-R48 recorded frame-installed counts by pre-prep census, not the package diff",
+   "container_doc_tooling": null,
+   "container_docs_files": null,
+   "container_frame_installed": null,
+   "doc_tooling_programs": 0,
+   "docs_files": {
+    "after": 4225,
+    "as_shipped": 3088,
+    "as_shipped_all_man_files": 3088
+   },
+   "frame_installed_programs": 148
+  },
+  "docs": {
+   "container": 3086,
+   "container_only": [],
+   "container_only_all": [],
+   "documented_removals": [],
+   "sections": {
+    "man0": {
+     "container": 0,
+     "delta": 82,
+     "vm": 82
+    },
+    "man1": {
+     "container": 18,
+     "delta": 175,
+     "vm": 193
+    },
+    "man2": {
+     "container": 514,
+     "delta": 0,
+     "vm": 514
+    },
+    "man2const": {
+     "container": 341,
+     "delta": 0,
+     "vm": 341
+    },
+    "man2type": {
+     "container": 6,
+     "delta": 0,
+     "vm": 6
+    },
+    "man3": {
+     "container": 1720,
+     "delta": 882,
+     "vm": 2602
+    },
+    "man3attr": {
+     "container": 4,
+     "delta": 0,
+     "vm": 4
+    },
+    "man3const": {
+     "container": 18,
+     "delta": 0,
+     "vm": 18
+    },
+    "man3head": {
+     "container": 2,
+     "delta": 0,
+     "vm": 2
+    },
+    "man3type": {
+     "container": 87,
+     "delta": 0,
+     "vm": 87
+    },
+    "man4": {
+     "container": 40,
+     "delta": 0,
+     "vm": 40
+    },
+    "man5": {
+     "container": 158,
+     "delta": 0,
+     "vm": 158
+    },
+    "man6": {
+     "container": 1,
+     "delta": 0,
+     "vm": 1
+    },
+    "man7": {
+     "container": 169,
+     "delta": 0,
+     "vm": 169
+    },
+    "man8": {
+     "container": 8,
+     "delta": 0,
+     "vm": 8
+    }
+   },
+   "vm": 4225,
+   "vm_only": 1139
+  },
+  "frame": {
+   "blocked_in_container_resolved": [],
+   "devframes_json_equal": true,
+   "docs_files_container": null,
+   "docs_files_vm": {
+    "after": 4225,
+    "as_shipped": 3088,
+    "as_shipped_all_man_files": 3088
+   },
+   "docs_packages_container": [
+    "man-pages",
+    "man-pages-posix",
+    "mandoc",
+    "texinfo",
+    "bash-completion"
+   ],
+   "docs_packages_equal": true,
+   "docs_packages_vm": [
+    "man-pages",
+    "man-pages-posix",
+    "mandoc",
+    "texinfo",
+    "bash-completion"
+   ],
+   "matched_with_container": [
+    "build-base",
+    "git",
+    "cmake",
+    "pkgconf",
+    "gdb",
+    "strace"
+   ],
+   "matched_with_equal": true,
+   "matched_with_vm": [
+    "build-base",
+    "git",
+    "cmake",
+    "pkgconf",
+    "gdb",
+    "strace"
+   ],
+   "regressed": [],
+   "versions_changed": {},
+   "versions_missing": [],
+   "versions_new": [
+    "build-base",
+    "gcc",
+    "g++",
+    "make",
+    "binutils",
+    "musl-dev",
+    "linux-headers",
+    "git",
+    "cmake",
+    "pkgconf",
+    "gdb",
+    "strace",
+    "man-pages",
+    "man-pages-posix",
+    "mandoc",
+    "texinfo",
+    "bash-completion"
+   ],
+   "versions_same": 0
+  },
+  "help_completions_subcommands": {
+   "container": {
+    "completion_files": 0,
+    "doc_dirs": 0,
+    "help_forms": 5280,
+    "with_completions": 0,
+    "with_help": 528,
+    "with_man": 60
+   },
+   "container_subcommand_records": 1244,
+   "subcommand_records": 1904,
+   "vm": {
+    "completion_files": 146,
+    "doc_dirs": 0,
+    "help_forms": 6760,
+    "with_completions": 144,
+    "with_help": 676,
+    "with_man": 135
+   }
+  },
+  "programs": {
+   "container": 594,
+   "container_only": 0,
+   "documented_removals": [],
+   "lost": [],
+   "vm": 742,
+   "vm_only": 148,
+   "vm_only_sample": [
+    "aarch64-alpine-linux-musl-c++",
+    "aarch64-alpine-linux-musl-cc",
+    "aarch64-alpine-linux-musl-g++",
+    "aarch64-alpine-linux-musl-gcc",
+    "aarch64-alpine-linux-musl-gcc-15.2.0",
+    "aarch64-alpine-linux-musl-gcc-ar",
+    "aarch64-alpine-linux-musl-gcc-nm",
+    "aarch64-alpine-linux-musl-gcc-ranlib",
+    "addr2line",
+    "ar",
+    "as",
+    "bomtool",
+    "c++",
+    "c++filt",
+    "c89",
+    "c99",
+    "cc",
+    "cmake",
+    "cmake3.5",
+    "cpack",
+    "cpp",
+    "ctest",
+    "ctest3.5",
+    "debuginfod-find",
+    "dwp",
+    "elfedit",
+    "file",
+    "g++",
+    "gcc",
+    "gcc-ar",
+    "gcc-nm",
+    "gcc-ranlib",
+    "gcore",
+    "gcov",
+    "gcov-dump",
+    "gcov-tool",
+    "gdb",
+    "gdb-add-index",
+    "gdbserver",
+    "git",
+    "git-receive-pack",
+    "git-shell",
+    "git-upload-archive",
+    "git-upload-pack",
+    "gmake",
+    "gprof",
+    "gstack",
+    "info",
+    "install-info",
+    "ld",
+    "ld.bfd",
+    "libarchive.so.13",
+    "libarchive.so.13.8.11",
+    "libatomic.so",
+    "libatomic.so.1",
+    "libatomic.so.1.2.0",
+    "libbfd-2.45.1.so",
+    "libbrotlicommon.so.1",
+    "libbrotlicommon.so.1.2.1",
+    "libbrotlidec.so.1"
+   ]
+  }
+ },
+ "vm": "codex-alpine-3.24"
+}

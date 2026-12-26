@@ -1,0 +1,149 @@
+{
+ "added_packages": [
+  {
+   "name": "app-crypt/rhash",
+   "version": "rhash-1.4.6-r1"
+  },
+  {
+   "name": "dev-build/cmake",
+   "version": "cmake-4.3.6"
+  },
+  {
+   "name": "dev-debug/gdb",
+   "version": "gdb-18.1-r5"
+  },
+  {
+   "name": "dev-libs/jsoncpp",
+   "version": "jsoncpp-1.9.8"
+  },
+  {
+   "name": "dev-libs/libuv",
+   "version": "libuv-1.52.1"
+  },
+  {
+   "name": "dev-vcs/git",
+   "version": "git-2.56.1"
+  }
+ ],
+ "apt_commands": [
+  {
+   "command": "env USE=-systemd -sendmail -selinux ACCEPT_KEYWORDS=~arm64 emerge --getbinpkg --usepkgonly --binpkg-respect-use=n --quiet-build=y -q --noreplace dev-vcs/git dev-build/cmake dev-util/pkgconf dev-debug/gdb sys-apps/man-pages sys-apps/man-pages-posix sys-apps/man-db sys-apps/texinfo app-shells/bash-completion app-portage/gentoolkit",
+   "n": 1,
+   "rc": 1
+  },
+  {
+   "command": "env USE=-systemd -sendmail -selinux ACCEPT_KEYWORDS=~arm64 emerge --getbinpkg --usepkgonly --binpkg-respect-use=n --quiet-build=y -q --noreplace dev-vcs/git",
+   "n": 2,
+   "rc": 1
+  },
+  {
+   "command": "env USE=-systemd -sendmail -selinux ACCEPT_KEYWORDS=~arm64 emerge --getbinpkg --usepkgonly --binpkg-respect-use=n --quiet-build=y -q --noreplace --nodeps dev-vcs/git",
+   "n": 3,
+   "rc": 0
+  },
+  {
+   "command": "env USE=-systemd -sendmail -selinux ACCEPT_KEYWORDS=~arm64 emerge --getbinpkg --usepkgonly --binpkg-respect-use=n --quiet-build=y -q --noreplace dev-build/cmake",
+   "n": 4,
+   "rc": 0
+  },
+  {
+   "command": "env USE=-systemd -sendmail -selinux ACCEPT_KEYWORDS=~arm64 emerge --getbinpkg --usepkgonly --binpkg-respect-use=n --quiet-build=y -q --noreplace dev-util/pkgconf",
+   "n": 5,
+   "rc": 0
+  },
+  {
+   "command": "env USE=-systemd -sendmail -selinux ACCEPT_KEYWORDS=~arm64 emerge --getbinpkg --usepkgonly --binpkg-respect-use=n --quiet-build=y -q --noreplace dev-debug/gdb",
+   "n": 6,
+   "rc": 0
+  },
+  {
+   "command": "env USE=-systemd -sendmail -selinux ACCEPT_KEYWORDS=~arm64 emerge --getbinpkg --usepkgonly --binpkg-respect-use=n --quiet-build=y -q --noreplace sys-apps/man-pages",
+   "n": 7,
+   "rc": 0
+  },
+  {
+   "command": "env USE=-systemd -sendmail -selinux ACCEPT_KEYWORDS=~arm64 emerge --getbinpkg --usepkgonly --binpkg-respect-use=n --quiet-build=y -q --noreplace sys-apps/man-pages-posix",
+   "n": 8,
+   "rc": 0
+  },
+  {
+   "command": "env USE=-systemd -sendmail -selinux ACCEPT_KEYWORDS=~arm64 emerge --getbinpkg --usepkgonly --binpkg-respect-use=n --quiet-build=y -q --noreplace sys-apps/man-db",
+   "n": 9,
+   "rc": 0
+  },
+  {
+   "command": "env USE=-systemd -sendmail -selinux ACCEPT_KEYWORDS=~arm64 emerge --getbinpkg --usepkgonly --binpkg-respect-use=n --quiet-build=y -q --noreplace sys-apps/texinfo",
+   "n": 10,
+   "rc": 0
+  },
+  {
+   "command": "env USE=-systemd -sendmail -selinux ACCEPT_KEYWORDS=~arm64 emerge --getbinpkg --usepkgonly --binpkg-respect-use=n --quiet-build=y -q --noreplace app-shells/bash-completion",
+   "n": 11,
+   "rc": 0
+  },
+  {
+   "command": "env USE=-systemd -sendmail -selinux ACCEPT_KEYWORDS=~arm64 emerge --getbinpkg --usepkgonly --binpkg-respect-use=n --quiet-build=y -q --noreplace app-portage/gentoolkit",
+   "n": 12,
+   "rc": 0
+  },
+  {
+   "command": "mandb --quiet",
+   "n": 13,
+   "rc": 0
+  }
+ ],
+ "dev_frame_ref": "harvest/vm/devframes.json",
+ "dev_packages": {
+  "app-portage/gentoolkit": "gentoolkit-0.8.2",
+  "app-shells/bash-completion": "bash-completion-2.18.0",
+  "dev-build/cmake": "cmake-4.3.6",
+  "dev-debug/gdb": "gdb-18.1-r5",
+  "dev-lang/python": "python-3.13.18_p1",
+  "dev-util/pkgconf": "pkgconf-3.0.11",
+  "dev-vcs/git": "git-2.56.1",
+  "sys-apps/man-db": "man-db-2.13.3",
+  "sys-apps/man-pages": "man-pages-6.17-r1",
+  "sys-apps/man-pages-posix": "man-pages-posix-2013a",
+  "sys-apps/texinfo": "texinfo-7.3",
+  "sys-debug/gdb": "absent",
+  "sys-devel/binutils": "binutils-2.47",
+  "sys-devel/gcc": "gcc-16.2.1_p20260926",
+  "sys-devel/make": "absent"
+ },
+ "doc_packages_absent": [],
+ "docs_pages_after": 16329,
+ "docs_pages_before": 16079,
+ "family": "gentoo",
+ "finished": "2026-12-26T11:17:36Z",
+ "frame": {
+  "canonical": "gentoo",
+  "docs_packages": "sys-apps/man-pages sys-apps/man-pages-posix sys-apps/man-db sys-apps/texinfo app-shells/bash-completion app-portage/gentoolkit",
+  "family": "gentoo",
+  "frame": "development",
+  "image": "gentoo/stage3:latest",
+  "matched_with": "stage3-toolchain dev-vcs/git dev-build/cmake dev-util/pkgconf dev-debug/gdb",
+  "notes": "Gentoo stage3 (openrc profile; gcc, binutils, make, python are in the stage3 toolchain) + dev-vcs/git + dev-build/cmake + dev-util/pkgconf + dev-debug/gdb; emerge-webrsync for the portage tree, official binhost, ACCEPT_LICENSE=* (man-pages-posix is freedist-masked). man-pages(-posix) supply the man2/man3/POSIX development level; texinfo supplies GNU info.",
+  "owner_db": "emerge",
+  "prep_ref": "harvest/prep-dev-gentoo.sh",
+  "round": "2-R61c",
+  "source": "vm",
+  "vm": "codex-gentoo"
+ },
+ "packages_added_count": 6,
+ "packages_after": 305,
+ "packages_before": 299,
+ "programs_after": 4997,
+ "programs_before": 4864,
+ "protocol": "32 \u00a74 (dev frame, 2-R61a/b)",
+ "recorded_at": "2026-12-26T11:17:36Z",
+ "round": "2-R61c",
+ "ssh_after": {
+  "listen22": "2",
+  "sshd_processes": "3",
+  "state_after": "started",
+  "state_before": "started",
+  "unit": "openrc:sshd"
+ },
+ "started": "2026-12-26T11:16:59Z",
+ "vm": "codex-gentoo"
+}

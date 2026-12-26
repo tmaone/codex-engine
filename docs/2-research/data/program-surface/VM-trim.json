@@ -174,42 +174,82 @@
    "vm_state": "stopped (left present for iteration)"
   },
   "gentoo": {
-   "at": "2026-12-26T06:23:51Z",
+   "at": "2026-12-26T11:24:10Z",
    "disk_file_mib": {
-    "allocated_after": 3025,
-    "allocated_before": 3456,
+    "allocated_after": 3211,
+    "allocated_before": 3416,
     "apparent": 28672,
-    "reclaimed": 431
+    "reclaimed": 205
    },
    "family": "gentoo",
    "fstrim_log": "data/vm/trim-gentoo.fstrim.txt",
    "instance_dir_mib": {
-    "after_fstrim_running": 3046,
-    "after_stop": 3046,
-    "before": 3477,
-    "reclaimed": 431
+    "after_fstrim_running": 3231,
+    "after_stop": 3231,
+    "before": 3436,
+    "reclaimed": 205
    },
+   "passes": [
+    {
+     "at": "2026-12-26T06:23:51Z",
+     "instance_dir_mib": {
+      "after_fstrim_running": 3046,
+      "after_stop": 3046,
+      "before": 3477,
+      "reclaimed": 431
+     }
+    },
+    {
+     "at": "2026-12-26T11:24:10Z",
+     "instance_dir_mib": {
+      "after_fstrim_running": 3231,
+      "after_stop": 3231,
+      "before": 3436,
+      "reclaimed": 205
+     }
+    }
+   ],
    "protocol": "32 \u00a76 (trim)",
    "round": "2-R52",
    "vm": "codex-gentoo",
    "vm_state": "stopped (left present for iteration)"
   },
   "nixos-26.11": {
-   "at": "2026-12-26T07:48:36Z",
+   "at": "2026-12-26T11:31:26Z",
    "disk_file_mib": {
-    "allocated_after": 3874,
-    "allocated_before": 4018,
+    "allocated_after": 5036,
+    "allocated_before": 5307,
     "apparent": 28672,
-    "reclaimed": 144
+    "reclaimed": 271
    },
    "family": "nixos-26.11",
-   "fstrim_log": "data/vm/trim-nixos.fstrim.txt",
+   "fstrim_log": "data/vm/trim-nixos-26.11.fstrim.txt",
    "instance_dir_mib": {
-    "after_fstrim_running": 3895,
-    "after_stop": 3895,
-    "before": 4038,
-    "reclaimed": 143
+    "after_fstrim_running": 5057,
+    "after_stop": 5057,
+    "before": 5327,
+    "reclaimed": 270
    },
+   "passes": [
+    {
+     "at": "2026-12-26T07:48:36Z",
+     "instance_dir_mib": {
+      "after_fstrim_running": 3895,
+      "after_stop": 3895,
+      "before": 4038,
+      "reclaimed": 143
+     }
+    },
+    {
+     "at": "2026-12-26T11:31:26Z",
+     "instance_dir_mib": {
+      "after_fstrim_running": 5057,
+      "after_stop": 5057,
+      "before": 5327,
+      "reclaimed": 270
+     }
+    }
+   ],
    "protocol": "32 \u00a76 (trim)",
    "round": "2-R52",
    "vm": "codex-nixos-26.11",

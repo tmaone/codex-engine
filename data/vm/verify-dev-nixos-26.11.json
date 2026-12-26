@@ -1,0 +1,511 @@
+{
+ "baseline_snapshot": null,
+ "blocking_failures": [],
+ "checks": [
+  {
+   "blocking": true,
+   "detail": "source=vm development=True programs=1093 docs_pages=9317 frame.kind=development",
+   "docs_pages": 9317,
+   "id": "non_empty",
+   "ok": true,
+   "programs": 1093
+  },
+  {
+   "blocking": true,
+   "detail": "VM dev 1093 vs container dev 526 names: lost 0 (documented removals 0), new 567",
+   "documented_removals": [],
+   "id": "superset_programs",
+   "lost": [],
+   "lost_count": 0,
+   "new_count": 567,
+   "new_sample": [
+    "addgnupghome",
+    "amuFormat.sh",
+    "anacron",
+    "applygnupgdefaults",
+    "arptables",
+    "arptables-nft",
+    "arptables-nft-restore",
+    "arptables-nft-save",
+    "arptables-restore",
+    "arptables-save",
+    "arptables-translate",
+    "badblocks",
+    "bcache",
+    "bcache-super-show",
+    "bootctl",
+    "btrfs",
+    "btrfs-convert",
+    "btrfs-find-root",
+    "btrfs-image",
+    "btrfs-map-logical",
+    "btrfs-select-super",
+    "btrfsck",
+    "btrfstune",
+    "busctl",
+    "ccat",
+    "ccdecrypt",
+    "ccencrypt",
+    "ccguess",
+    "ccrypt",
+    "cgdisk",
+    "chage",
+    "chattr",
+    "chgpasswd",
+    "chpasswd",
+    "chvt",
+    "cifs.idmap",
+    "cifs.upcall",
+    "cifscreds",
+    "clrunimap",
+    "command-not-found"
+   ],
+   "ok": true
+  },
+  {
+   "blocking": true,
+   "detail": "VM dev 9317 vs container dev 6224 pages: lost 0 (documented 1), new 3094",
+   "documented_removals": [
+    {
+     "page": "man3/_Exit.3",
+     "reason": "case-collision alias on the case-insensitive macOS host: glibc's man page is man3/_Exit.3.gz in the container profile (glibc 2.44-79 as installed by nix-env) and man3/_exit.3.gz in the default NixOS system's glibc man output; the VM snapshot stores man3/_exit.3.gz (same page: _Exit(3)/_exit(3))"
+    }
+   ],
+   "id": "superset_docs",
+   "lost": [],
+   "lost_count": 0,
+   "new_count": 3094,
+   "ok": true
+  },
+  {
+   "absent_parity_ok": true,
+   "blocked_in_container_resolved": [],
+   "blocking": true,
+   "detail": "matched_with == (6), docs_packages == (6), devframes.json ==; versions: 0 same, 0 changed, 0 missing, 12 new; absent parity True (container-blocked keys now present: 0)",
+   "docs_packages": {
+    "container": [
+     "man-pages",
+     "man-pages-posix",
+     "texinfo-interactive",
+     "bash-completion",
+     "zsh",
+     "fish"
+    ],
+    "equal": true,
+    "vm": [
+     "man-pages",
+     "man-pages-posix",
+     "texinfo-interactive",
+     "bash-completion",
+     "zsh",
+     "fish"
+    ]
+   },
+   "id": "frame_aligned",
+   "matched_with": {
+    "container": [
+     "nixpkgs.gcc",
+     "nixpkgs.gnumake",
+     "nixpkgs.cmake",
+     "nixpkgs.pkg-config",
+     "nixpkgs.python3",
+     "nixpkgs.gdb"
+    ],
+    "equal": true,
+    "vm": [
+     "nixpkgs.gcc",
+     "nixpkgs.gnumake",
+     "nixpkgs.cmake",
+     "nixpkgs.pkg-config",
+     "nixpkgs.python3",
+     "nixpkgs.gdb"
+    ]
+   },
+   "ok": true,
+   "regressed": [],
+   "versions_changed": {},
+   "versions_missing": [],
+   "versions_new": [
+    "gcc",
+    "gnumake",
+    "cmake",
+    "pkg-config",
+    "python3",
+    "gdb",
+    "man-pages",
+    "man-pages-posix",
+    "texinfoInteractive",
+    "bash-completion",
+    "zsh",
+    "fish"
+   ],
+   "versions_same": 0
+  },
+  {
+   "added_packages_count": 22,
+   "blocking": true,
+   "detail": "dev frame added 22 packages (6 from devframes install list), 45 frame_installed programs, 0 doc-tooling programs, docs files 8164 -> 9317",
+   "doc_tooling": 0,
+   "docs_files": {
+    "after": 9317,
+    "as_shipped": 8164,
+    "as_shipped_all_man_files": 9054
+   },
+   "frame_installed": 45,
+   "id": "as_shipped_added",
+   "ok": true
+  },
+  {
+   "blocking": true,
+   "detail": "program dirs 1093, jsonl 1093, no meta 0, meta drift 0, missing man 0, zero man 0, help form mismatch 0",
+   "drift": [],
+   "help_mismatch": [],
+   "id": "structural",
+   "missing_man": [],
+   "no_meta": [],
+   "ok": true,
+   "zero_man": []
+  },
+  {
+   "blocking": false,
+   "container": {
+    "completion_files": 128,
+    "doc_dirs": 0,
+    "help_forms": 5090,
+    "with_completions": 126,
+    "with_help": 509,
+    "with_man": 451
+   },
+   "container_subcommand_records": 804,
+   "detail": "help 1039/509 programs, completions 370/126, doc_dir 0/0, subcommand records 1480 (container 804)",
+   "id": "help_completions_subcommands",
+   "ok": true,
+   "subcommand_records": 1480,
+   "vm": {
+    "completion_files": 437,
+    "doc_dirs": 0,
+    "help_forms": 10390,
+    "with_completions": 370,
+    "with_help": 1039,
+    "with_man": 977
+   }
+  }
+ ],
+ "comparison": "container-dev",
+ "container_snapshot": "nixos-system-26.11-arm64-2026-12-25",
+ "family": "nixos-26.11",
+ "no_container_dev_snapshot": false,
+ "ok": true,
+ "protocol": "32 \u00a75 (adapted to the development landscape, 2-R61a/b/c)",
+ "recorded_at": "2026-12-26T11:31:20Z",
+ "round": "2-R61c",
+ "snapshot": "nixos-26.11-arm64-2026-12-26",
+ "tables": {
+  "as_shipped_added": {
+   "added_packages": {
+    "9i063j0xqc2gfc9500air24ligs9j0ys-jr1d19v2ipanzdx66a9q74vpy2hi0nml-w01qa1sw0wmz6i6m2xxsbrn9p1y9fx5j": "8dnrjwmmxbrh2a8n6q5wi8kqsmg4bakl-source",
+    "binutils": "2.46",
+    "binutils-wrapper": "2.46",
+    "cmake": "4.5.0",
+    "expand-response-params": "absent",
+    "gcc-wrapper": "16.2.0",
+    "gdb": "17.2",
+    "gmp": "6.3.0",
+    "gnumake": "4.4.1",
+    "isl": "0.20",
+    "libipt": "2.2",
+    "libmpc": "1.4.1",
+    "linux-headers": "7.3",
+    "man-pages-posix": "2017a",
+    "mpfr": "4.2.2",
+    "pkg-config": "0.29.2",
+    "pkg-config-wrapper": "0.29.2",
+    "python3.14": "3.14.10",
+    "rhash": "1.4.6",
+    "setup-debug-info-dirs-hook": "absent",
+    "source-highlight": "3.1.9",
+    "strip.sh": "absent"
+   },
+   "container_added_packages_note": "2-R48 recorded frame-installed counts by pre-prep census, not the package diff",
+   "container_doc_tooling": 0,
+   "container_docs_files": {
+    "after": 6224,
+    "as_shipped": 0
+   },
+   "container_frame_installed": 524,
+   "doc_tooling_programs": 0,
+   "docs_files": {
+    "after": 9317,
+    "as_shipped": 8164,
+    "as_shipped_all_man_files": 9054
+   },
+   "frame_installed_programs": 45
+  },
+  "docs": {
+   "container": 6224,
+   "container_only": [],
+   "container_only_all": [],
+   "documented_removals": [
+    {
+     "page": "man3/_Exit.3",
+     "reason": "case-collision alias on the case-insensitive macOS host: glibc's man page is man3/_Exit.3.gz in the container profile (glibc 2.44-79 as installed by nix-env) and man3/_exit.3.gz in the default NixOS system's glibc man output; the VM snapshot stores man3/_exit.3.gz (same page: _Exit(3)/_exit(3))"
+    }
+   ],
+   "sections": {
+    "man0": {
+     "container": 1,
+     "delta": 0,
+     "vm": 1
+    },
+    "man0p": {
+     "container": 82,
+     "delta": 0,
+     "vm": 82
+    },
+    "man1": {
+     "container": 634,
+     "delta": 655,
+     "vm": 1289
+    },
+    "man1p": {
+     "container": 175,
+     "delta": 0,
+     "vm": 175
+    },
+    "man2": {
+     "container": 513,
+     "delta": 27,
+     "vm": 540
+    },
+    "man2const": {
+     "container": 362,
+     "delta": 0,
+     "vm": 362
+    },
+    "man2type": {
+     "container": 10,
+     "delta": 0,
+     "vm": 10
+    },
+    "man3": {
+     "container": 2808,
+     "delta": 1541,
+     "vm": 4349
+    },
+    "man3attr": {
+     "container": 4,
+     "delta": 0,
+     "vm": 4
+    },
+    "man3const": {
+     "container": 18,
+     "delta": 0,
+     "vm": 18
+    },
+    "man3head": {
+     "container": 3,
+     "delta": 0,
+     "vm": 3
+    },
+    "man3p": {
+     "container": 882,
+     "delta": 0,
+     "vm": 882
+    },
+    "man3type": {
+     "container": 88,
+     "delta": 0,
+     "vm": 88
+    },
+    "man4": {
+     "container": 40,
+     "delta": 1,
+     "vm": 41
+    },
+    "man5": {
+     "container": 198,
+     "delta": 165,
+     "vm": 363
+    },
+    "man6": {
+     "container": 1,
+     "delta": 0,
+     "vm": 1
+    },
+    "man7": {
+     "container": 178,
+     "delta": 41,
+     "vm": 219
+    },
+    "man8": {
+     "container": 226,
+     "delta": 663,
+     "vm": 889
+    },
+    "man9": {
+     "container": 1,
+     "delta": 0,
+     "vm": 1
+    }
+   },
+   "vm": 9317,
+   "vm_only": 3094
+  },
+  "frame": {
+   "blocked_in_container_resolved": [],
+   "devframes_json_equal": true,
+   "docs_files_container": {
+    "after": 6224,
+    "as_shipped": 0
+   },
+   "docs_files_vm": {
+    "after": 9317,
+    "as_shipped": 8164,
+    "as_shipped_all_man_files": 9054
+   },
+   "docs_packages_container": [
+    "man-pages",
+    "man-pages-posix",
+    "texinfo-interactive",
+    "bash-completion",
+    "zsh",
+    "fish"
+   ],
+   "docs_packages_equal": true,
+   "docs_packages_vm": [
+    "man-pages",
+    "man-pages-posix",
+    "texinfo-interactive",
+    "bash-completion",
+    "zsh",
+    "fish"
+   ],
+   "matched_with_container": [
+    "nixpkgs.gcc",
+    "nixpkgs.gnumake",
+    "nixpkgs.cmake",
+    "nixpkgs.pkg-config",
+    "nixpkgs.python3",
+    "nixpkgs.gdb"
+   ],
+   "matched_with_equal": true,
+   "matched_with_vm": [
+    "nixpkgs.gcc",
+    "nixpkgs.gnumake",
+    "nixpkgs.cmake",
+    "nixpkgs.pkg-config",
+    "nixpkgs.python3",
+    "nixpkgs.gdb"
+   ],
+   "regressed": [],
+   "versions_changed": {},
+   "versions_missing": [],
+   "versions_new": [
+    "gcc",
+    "gnumake",
+    "cmake",
+    "pkg-config",
+    "python3",
+    "gdb",
+    "man-pages",
+    "man-pages-posix",
+    "texinfoInteractive",
+    "bash-completion",
+    "zsh",
+    "fish"
+   ],
+   "versions_same": 0
+  },
+  "help_completions_subcommands": {
+   "container": {
+    "completion_files": 128,
+    "doc_dirs": 0,
+    "help_forms": 5090,
+    "with_completions": 126,
+    "with_help": 509,
+    "with_man": 451
+   },
+   "container_subcommand_records": 804,
+   "subcommand_records": 1480,
+   "vm": {
+    "completion_files": 437,
+    "doc_dirs": 0,
+    "help_forms": 10390,
+    "with_completions": 370,
+    "with_help": 1039,
+    "with_man": 977
+   }
+  },
+  "programs": {
+   "container": 526,
+   "container_only": 0,
+   "documented_removals": [],
+   "lost": [],
+   "vm": 1093,
+   "vm_only": 567,
+   "vm_only_sample": [
+    "addgnupghome",
+    "amuFormat.sh",
+    "anacron",
+    "applygnupgdefaults",
+    "arptables",
+    "arptables-nft",
+    "arptables-nft-restore",
+    "arptables-nft-save",
+    "arptables-restore",
+    "arptables-save",
+    "arptables-translate",
+    "badblocks",
+    "bcache",
+    "bcache-super-show",
+    "bootctl",
+    "btrfs",
+    "btrfs-convert",
+    "btrfs-find-root",
+    "btrfs-image",
+    "btrfs-map-logical",
+    "btrfs-select-super",
+    "btrfsck",
+    "btrfstune",
+    "busctl",
+    "ccat",
+    "ccdecrypt",
+    "ccencrypt",
+    "ccguess",
+    "ccrypt",
+    "cgdisk",
+    "chage",
+    "chattr",
+    "chgpasswd",
+    "chpasswd",
+    "chvt",
+    "cifs.idmap",
+    "cifs.upcall",
+    "cifscreds",
+    "clrunimap",
+    "command-not-found",
+    "coredumpctl",
+    "crond",
+    "cronnext",
+    "crontab",
+    "cryptsetup",
+    "cvtsudoers",
+    "dbus-broker",
+    "dbus-broker-launch",
+    "dbus-cleanup-sockets",
+    "dbus-daemon",
+    "dbus-launch",
+    "dbus-monitor",
+    "dbus-run-session",
+    "dbus-send",
+    "dbus-test-tool",
+    "dbus-update-activation-environment",
+    "dbus-uuidgen",
+    "ddrescue",
+    "ddrescuelog",
+    "deallocvt"
+   ]
+  }
+ },
+ "vm": "codex-nixos-26.11"
+}

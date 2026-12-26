@@ -41,24 +41,24 @@ in-container probe `probe_subcommands.sh` (1 s timeout, stdin `/dev/null`, `ulim
 
 | metric | value |
 |---|---|
-| programs with a help capture | 528 |
-| programs with a command list (candidates found) | 10 |
-| candidate subcommands | 328 |
+| programs with a help capture | 676 |
+| programs with a command list (candidates found) | 11 |
+| candidate subcommands | 336 |
 | — from multicall applet runs (busybox, cloud-init) | 306 |
-| — from command tables / usage alternations | 22 |
-| programs probed | 10 |
-| depth-1 nodes probed | 300 |
-| depth-1 probes (4 forms each) | 1200 |
+| — from command tables / usage alternations | 30 |
+| programs probed | 11 |
+| depth-1 nodes probed | 465 |
+| depth-1 probes (4 forms each) | 1860 |
 | depth-2 nodes probed | 11 |
 | depth-2 probes | 44 |
-| probes total | 1244 |
-| depth-1 nodes with a help-like hit (≥1 of 4 forms) | 290 |
+| probes total | 1904 |
+| depth-1 nodes with a help-like hit (≥1 of 4 forms) | 417 |
 | depth-2 nodes with a help-like hit | 8 |
-| help-like probes (form level) | 624 / 30 |
+| help-like probes (form level) | 760 / 30 |
 | depth-1 nodes that expanded to a depth-2 list | 3 |
 | depth-2 candidates probed | 11 |
 | timeouts (rc 124) | 0 |
-| probes empty on both streams | 61 |
+| probes empty on both streams | 73 |
 | probes truncated at 256 KiB | 0 |
 
 ## Top programs by probed subcommand nodes
@@ -66,6 +66,7 @@ in-container probe `probe_subcommands.sh` (1 s timeout, stdin `/dev/null`, `ulim
 | program | depth-1 nodes | nodes with help-like output | depth-2 nodes | depth-2 nodes with help-like output | kind |
 |---|---|---|---|---|---|
 | `busybox` | 270 | 263 | 3 | 0 | multicall |
+| `git` | 165 | 127 | 0 | 0 |  |
 | `cloud-init` | 10 | 10 | 8 | 8 | multicall |
 | `ifupdown` | 5 | 5 | 0 | 0 |  |
 | `e4crypt` | 4 | 4 | 0 | 0 |  |
@@ -74,11 +75,10 @@ in-container probe `probe_subcommands.sh` (1 s timeout, stdin `/dev/null`, `ulim
 | `jsonschema-3` | 2 | 2 | 0 | 0 |  |
 | `route` | 2 | 2 | 0 | 0 |  |
 | `kmod` | 1 | 1 | 0 | 0 |  |
-| `rfkill` | 1 | 1 | 0 | 0 |  |
 
 All programs with a command list (depth-1 nodes probed / nodes with help-like output):
 
-`busybox` 270/263, `cloud-init` 10/10, `ifupdown` 5/5, `e4crypt` 4/4, `brctl` 3/0, `jsonschema` 2/2, `jsonschema-3` 2/2, `route` 2/2, `kmod` 1/1, `rfkill` 1/1
+`busybox` 270/263, `git` 165/127, `cloud-init` 10/10, `ifupdown` 5/5, `e4crypt` 4/4, `brctl` 3/0, `jsonschema` 2/2, `jsonschema-3` 2/2, `route` 2/2, `kmod` 1/1, `rfkill` 1/1
 
 ## Failures and caveats
 
@@ -89,7 +89,7 @@ All programs with a command list (depth-1 nodes probed / nodes with help-like ou
   processes and are safe to skip: `killall5` and `linuxrc` (busybox init alias — `busybox linuxrc -h`
   halted the probe shell in the first Ubuntu run; the probe checks the deny list on the subcommand token too).
 - 1 programs had candidates but **no** help-like output on any of the 4 forms: `brctl` (3).
-- Timeouts (rc 124): 0 probes; empty on both streams: 61 probes.
+- Timeouts (rc 124): 0 probes; empty on both streams: 73 probes.
 - Multicall programs (`busybox`, `coreutils`) contribute applet names parsed from the comma-separated
   `Currently defined functions:` block; `busybox <applet> --help` is applet help, not a subcommand tree,
   and is reported as `multicall` above so it can be excluded from subcommand statistics.

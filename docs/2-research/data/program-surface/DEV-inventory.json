@@ -1,7 +1,108 @@
 {
- "round": "2-R61b",
+ "round": "2-R61c",
  "root": "data/development",
  "families": {
+  "alpine": {
+   "snapshot": "alpine-3.24-arm64-2026-12-26",
+   "family": "alpine",
+   "source": "vm",
+   "vm": {
+    "name": "codex-alpine-3.24",
+    "vmType": "vz",
+    "arch": "aarch64",
+    "instance_dir": "~/.lima/codex-alpine-3.24"
+   },
+   "added_packages_count": 52,
+   "programs": 742,
+   "frame_installed": 148,
+   "doc_tooling": 0,
+   "with_man": 135,
+   "man_files_attached": 182,
+   "with_help_capture": 676,
+   "docs_files": {
+    "as_shipped": 3088,
+    "after": 4225,
+    "as_shipped_all_man_files": 3088
+   },
+   "docs_by_section": {
+    "0p": 82,
+    "1": 18,
+    "1p": 175,
+    "2": 514,
+    "2const": 341,
+    "2type": 6,
+    "3": 1720,
+    "3attr": 4,
+    "3const": 18,
+    "3head": 2,
+    "3p": 882,
+    "3type": 87,
+    "4": 40,
+    "5": 158,
+    "6": 1,
+    "7": 169,
+    "8": 8
+   },
+   "docs_by_level": {
+    "development": 3656,
+    "program": 194,
+    "system": 375
+   },
+   "subcommands": {
+    "candidates": 336,
+    "programs_with_command_list": 11,
+    "nodes_depth1": 465,
+    "nodes_depth2": 11,
+    "probes": 1904,
+    "help_like_depth1": 760,
+    "timeouts": 0,
+    "programs_with_sub_nodes": 11,
+    "top_programs": [
+     [
+      "busybox",
+      1092
+     ],
+     [
+      "git",
+      660
+     ],
+     [
+      "cloud-init",
+      72
+     ],
+     [
+      "ifupdown",
+      20
+     ],
+     [
+      "e4crypt",
+      16
+     ],
+     [
+      "brctl",
+      12
+     ],
+     [
+      "jsonschema",
+      8
+     ],
+     [
+      "jsonschema-3",
+      8
+     ]
+    ]
+   },
+   "git": {
+    "subcommand_nodes": 165,
+    "probed_records": 660,
+    "forms_per_sub": [
+     "1.rc",
+     "2.rc",
+     "3.rc",
+     "4.rc"
+    ]
+   }
+  },
   "arch": {
    "snapshot": "arch-arm64-2026-12-26",
    "family": "arch",
@@ -335,31 +436,37 @@
    }
   },
   "gentoo": {
-   "snapshot": "gentoo-arm64-2026-12-25",
+   "snapshot": "gentoo-arm64-2026-12-26",
    "family": "gentoo",
-   "source": "container",
-   "vm": null,
-   "added_packages_count": null,
-   "programs": 1476,
-   "frame_installed": 20,
+   "source": "vm",
+   "vm": {
+    "name": "codex-gentoo",
+    "vmType": "vz",
+    "arch": "aarch64",
+    "instance_dir": "~/.lima/codex-gentoo"
+   },
+   "added_packages_count": 6,
+   "programs": 1565,
+   "frame_installed": 40,
    "doc_tooling": 0,
-   "with_man": 854,
-   "man_files_attached": 1047,
-   "with_help_capture": 1438,
+   "with_man": 910,
+   "man_files_attached": 1104,
+   "with_help_capture": 1513,
    "docs_files": {
-    "as_shipped": 7788,
-    "after": 14619
+    "as_shipped": 14894,
+    "after": 15135,
+    "as_shipped_all_man_files": 16079
    },
    "docs_by_section": {
     "0p": 82,
-    "1": 864,
+    "1": 1056,
     "1m": 5,
     "1ossl": 112,
     "1p": 181,
     "2": 514,
     "2const": 341,
     "2type": 6,
-    "3": 3304,
+    "3": 3519,
     "3am": 12,
     "3attr": 4,
     "3const": 18,
@@ -370,31 +477,31 @@
     "3type": 87,
     "3x": 917,
     "4": 40,
-    "5": 247,
+    "5": 297,
     "5ossl": 3,
     "6": 1,
-    "7": 197,
+    "7": 236,
     "7ossl": 241,
-    "8": 383
+    "8": 403
    },
    "docs_by_level": {
-    "development": 12345,
-    "program": 1163,
-    "system": 1111
+    "development": 12560,
+    "program": 1355,
+    "system": 1220
    },
    "subcommands": {
-    "candidates": 137,
-    "programs_with_command_list": 26,
-    "nodes_depth1": 135,
-    "nodes_depth2": 53,
-    "probes": 752,
-    "help_like_depth1": 336,
-    "timeouts": 32,
-    "programs_with_sub_nodes": 26,
+    "candidates": 143,
+    "programs_with_command_list": 28,
+    "nodes_depth1": 312,
+    "nodes_depth2": 15,
+    "probes": 1308,
+    "help_like_depth1": 789,
+    "timeouts": 7,
+    "programs_with_sub_nodes": 28,
     "top_programs": [
      [
-      "eselect",
-      280
+      "git",
+      776
      ],
      [
       "q",
@@ -402,6 +509,10 @@
      ],
      [
       "emaint",
+      44
+     ],
+     [
+      "scalar",
       44
      ],
      [
@@ -419,16 +530,18 @@
      [
       "blkzone",
       24
-     ],
-     [
-      "kernel-config",
-      24
      ]
     ]
    },
    "git": {
-    "subcommand_nodes": 0,
-    "probed_records": 0
+    "subcommand_nodes": 179,
+    "probed_records": 776,
+    "forms_per_sub": [
+     "1.rc",
+     "2.rc",
+     "3.rc",
+     "4.rc"
+    ]
    }
   },
   "macos": {
@@ -528,31 +641,37 @@
    }
   },
   "nixos": {
-   "snapshot": "nixos-system-26.11-arm64-2026-12-25",
+   "snapshot": "nixos-26.11-arm64-2026-12-26",
    "family": "nixos",
-   "source": "container",
-   "vm": null,
-   "added_packages_count": null,
-   "programs": 526,
-   "frame_installed": 524,
+   "source": "vm",
+   "vm": {
+    "name": "codex-nixos-26.11",
+    "vmType": "vz",
+    "arch": "aarch64",
+    "instance_dir": "~/.lima/codex-nixos-26.11"
+   },
+   "added_packages_count": 22,
+   "programs": 1093,
+   "frame_installed": 45,
    "doc_tooling": 0,
-   "with_man": 451,
-   "man_files_attached": 638,
-   "with_help_capture": 509,
+   "with_man": 977,
+   "man_files_attached": 1174,
+   "with_help_capture": 1039,
    "docs_files": {
-    "as_shipped": 0,
-    "after": 6224
+    "as_shipped": 8164,
+    "after": 9317,
+    "as_shipped_all_man_files": 9054
    },
    "docs_by_section": {
     "0": 1,
     "0p": 82,
-    "1": 629,
+    "1": 1284,
     "1m": 5,
     "1p": 175,
-    "2": 513,
+    "2": 540,
     "2const": 362,
     "2type": 10,
-    "3": 1879,
+    "3": 3420,
     "3am": 12,
     "3attr": 4,
     "3const": 18,
@@ -560,51 +679,59 @@
     "3p": 882,
     "3type": 88,
     "3x": 917,
-    "4": 40,
-    "5": 198,
+    "4": 41,
+    "5": 363,
     "6": 1,
-    "7": 178,
-    "8": 226,
+    "7": 219,
+    "8": 889,
     "9": 1
    },
    "docs_by_level": {
-    "development": 4772,
-    "program": 810,
-    "system": 642
+    "development": 6340,
+    "program": 1465,
+    "system": 1512
    },
    "subcommands": {
-    "candidates": 33,
-    "programs_with_command_list": 6,
-    "nodes_depth1": 201,
-    "nodes_depth2": 0,
-    "probes": 804,
-    "help_like_depth1": 185,
-    "timeouts": 3,
-    "programs_with_sub_nodes": 6,
+    "candidates": 188,
+    "programs_with_command_list": 23,
+    "nodes_depth1": 355,
+    "nodes_depth2": 15,
+    "probes": 1480,
+    "help_like_depth1": 598,
+    "timeouts": 5,
+    "programs_with_sub_nodes": 23,
     "top_programs": [
      [
       "git",
       712
      ],
      [
-      "scalar",
-      36
+      "lvm",
+      176
      ],
      [
-      "blkzone",
-      24
+      "udevadm",
+      96
      ],
      [
-      "rfkill",
-      12
+      "f2fs_io",
+      84
      ],
      [
-      "tput",
-      12
+      "homectl",
+      60
      ],
      [
-      "coresched",
-      8
+      "machinectl",
+      48
+     ],
+     [
+      "loginctl",
+      44
+     ],
+     [
+      "gpg-wks-client",
+      40
      ]
     ]
    },
@@ -845,16 +972,16 @@
   }
  },
  "totals": {
-  "programs": 12188,
-  "with_man": 7696,
-  "with_help_capture": 11887,
-  "dev_doc_files": 94389,
-  "subcommand_nodes": 335
+  "programs": 13586,
+  "with_man": 8413,
+  "with_help_capture": 13168,
+  "dev_doc_files": 102223,
+  "subcommand_nodes": 365
  },
  "docs_by_level_total": {
-  "development": 71313,
-  "program": 10344,
-  "system": 12731,
+  "development": 76752,
+  "program": 11385,
+  "system": 14085,
   "other": 1
  }
 }

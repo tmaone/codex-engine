@@ -1,0 +1,280 @@
+{
+ "added_packages": [
+  {
+   "name": "bash",
+   "version": "5.3.9-r1"
+  },
+  {
+   "name": "bash-completion",
+   "version": "2.17.0-r1"
+  },
+  {
+   "name": "binutils",
+   "version": "2.45.1-r1"
+  },
+  {
+   "name": "brotli-libs",
+   "version": "1.2.1-r0"
+  },
+  {
+   "name": "build-base",
+   "version": "0.5-r4"
+  },
+  {
+   "name": "c-ares",
+   "version": "1.34.9-r0"
+  },
+  {
+   "name": "cmake",
+   "version": "4.2.3-r0"
+  },
+  {
+   "name": "cmake-bash-completion",
+   "version": "4.2.3-r0"
+  },
+  {
+   "name": "file",
+   "version": "5.47-r2"
+  },
+  {
+   "name": "fortify-headers",
+   "version": "3.0.1-r2"
+  },
+  {
+   "name": "g++",
+   "version": "15.2.0-r5"
+  },
+  {
+   "name": "gcc",
+   "version": "15.2.0-r5"
+  },
+  {
+   "name": "gcc-gdb",
+   "version": "15.2.0-r5"
+  },
+  {
+   "name": "gdb",
+   "version": "16.3-r4"
+  },
+  {
+   "name": "git",
+   "version": "2.54.1-r0"
+  },
+  {
+   "name": "git-bash-completion",
+   "version": "2.54.1-r0"
+  },
+  {
+   "name": "git-init-template",
+   "version": "2.54.1-r0"
+  },
+  {
+   "name": "git-perl",
+   "version": "2.54.1-r0"
+  },
+  {
+   "name": "gmp",
+   "version": "6.3.0-r4"
+  },
+  {
+   "name": "isl26",
+   "version": "0.26-r2"
+  },
+  {
+   "name": "jansson",
+   "version": "2.15.0-r0"
+  },
+  {
+   "name": "kmod-bash-completion",
+   "version": "34.2-r1"
+  },
+  {
+   "name": "libarchive",
+   "version": "3.8.11-r0"
+  },
+  {
+   "name": "libatomic",
+   "version": "15.2.0-r5"
+  },
+  {
+   "name": "libcurl",
+   "version": "8.23.0-r0"
+  },
+  {
+   "name": "libdebuginfod",
+   "version": "0.195-r0"
+  },
+  {
+   "name": "libdw",
+   "version": "0.195-r0"
+  },
+  {
+   "name": "libgcc-static",
+   "version": "15.2.0-r5"
+  },
+  {
+   "name": "libgomp",
+   "version": "15.2.0-r5"
+  },
+  {
+   "name": "libmagic",
+   "version": "5.47-r2"
+  },
+  {
+   "name": "libpsl",
+   "version": "0.21.5-r3"
+  },
+  {
+   "name": "libstdc++-dev",
+   "version": "15.2.0-r5"
+  },
+  {
+   "name": "libuv",
+   "version": "1.52.1-r0"
+  },
+  {
+   "name": "make",
+   "version": "4.4.1-r4"
+  },
+  {
+   "name": "man-pages-posix",
+   "version": "2017a-r0"
+  },
+  {
+   "name": "mpc1",
+   "version": "1.3.1-r1"
+  },
+  {
+   "name": "mpfr4",
+   "version": "4.2.2-r0"
+  },
+  {
+   "name": "musl-dbg",
+   "version": "1.2.6-r3"
+  },
+  {
+   "name": "musl-dev",
+   "version": "1.2.6-r3"
+  },
+  {
+   "name": "musl-fts",
+   "version": "1.2.7-r7"
+  },
+  {
+   "name": "nghttp2-libs",
+   "version": "1.70.0-r0"
+  },
+  {
+   "name": "nvme-cli-bash-completion",
+   "version": "2.16-r1"
+  },
+  {
+   "name": "openrc-bash-completion",
+   "version": "0.63.2-r0"
+  },
+  {
+   "name": "patch",
+   "version": "2.8.1-r0"
+  },
+  {
+   "name": "pcre2",
+   "version": "10.49-r0"
+  },
+  {
+   "name": "perl",
+   "version": "5.42.3-r0"
+  },
+  {
+   "name": "perl-error",
+   "version": "0.17030-r0"
+  },
+  {
+   "name": "perl-git",
+   "version": "2.54.1-r0"
+  },
+  {
+   "name": "pkgconf",
+   "version": "2.5.1-r0"
+  },
+  {
+   "name": "rhash-libs",
+   "version": "1.4.6-r0"
+  },
+  {
+   "name": "strace",
+   "version": "6.19-r1"
+  },
+  {
+   "name": "texinfo",
+   "version": "7.3-r0"
+  }
+ ],
+ "apt_commands": [
+  {
+   "command": "apk update",
+   "n": 1,
+   "rc": 0
+  },
+  {
+   "command": "apk add --no-cache build-base git cmake pkgconf gdb strace man-pages man-pages-posix mandoc texinfo bash-completion",
+   "n": 2,
+   "rc": 0
+  }
+ ],
+ "dev_frame_ref": "harvest/vm/devframes.json",
+ "dev_packages": {
+  "bash-completion": "2.17.0-r1",
+  "binutils": "2.45.1-r1",
+  "build-base": "0.5-r4",
+  "cmake": "4.2.3-r0",
+  "g++": "15.2.0-r5",
+  "gcc": "15.2.0-r5",
+  "gdb": "16.3-r4",
+  "git": "2.54.1-r0",
+  "linux-headers": "absent",
+  "make": "4.4.1-r4",
+  "man-pages": "6.18-r0",
+  "man-pages-posix": "2017a-r0",
+  "mandoc": "1.14.6-r15",
+  "musl-dev": "1.2.6-r3",
+  "pkgconf": "2.5.1-r0",
+  "strace": "6.19-r1",
+  "texinfo": "7.3-r0"
+ },
+ "doc_packages_absent": [],
+ "docs_pages_after": 4227,
+ "docs_pages_before": 3088,
+ "family": "alpine-3.24",
+ "finished": "2026-12-26T10:20:51Z",
+ "frame": {
+  "canonical": "alpine-3.24",
+  "docs_packages": "man-pages man-pages-posix mandoc texinfo bash-completion",
+  "family": "alpine",
+  "frame": "development",
+  "image": "alpine-3.24.4-aarch64-cloudinit",
+  "matched_with": "build-base git cmake pkgconf gdb strace",
+  "notes": "Alpine 3.24 cloud image (apk, OpenRC) + build-base + git + cmake + pkgconf + gdb + strace; doc packages man-pages, man-pages-posix (2017a: man0p/1p/3p), mandoc, texinfo, bash-completion. apk has no doc-stripping: docs arrive with the packages.",
+  "owner_db": "apk",
+  "prep_ref": "harvest/vm/devframes.json (2-R61c, new frame \u2014 no 2-R48 container counterpart)",
+  "round": "2-R61c",
+  "source": "vm",
+  "vm": "codex-alpine-3.24"
+ },
+ "packages_added_count": 52,
+ "packages_after": 265,
+ "packages_before": 213,
+ "programs_after": 742,
+ "programs_before": 594,
+ "protocol": "32 \u00a74 (dev frame, 2-R61a/b)",
+ "recorded_at": "2026-12-26T10:20:52Z",
+ "round": "2-R61c",
+ "ssh_after": {
+  "listen22": "2",
+  "sshd_processes": "0",
+  "state_after": "started",
+  "state_before": "started",
+  "unit": "openrc:sshd"
+ },
+ "started": "2026-12-26T10:20:45Z",
+ "vm": "codex-alpine-3.24"
+}

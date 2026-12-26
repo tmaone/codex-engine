@@ -1,0 +1,155 @@
+{
+ "added_packages": [
+  {
+   "name": "9i063j0xqc2gfc9500air24ligs9j0ys-jr1d19v2ipanzdx66a9q74vpy2hi0nml-w01qa1sw0wmz6i6m2xxsbrn9p1y9fx5j",
+   "version": "8dnrjwmmxbrh2a8n6q5wi8kqsmg4bakl-source"
+  },
+  {
+   "name": "binutils",
+   "version": "2.46"
+  },
+  {
+   "name": "binutils-wrapper",
+   "version": "2.46"
+  },
+  {
+   "name": "cmake",
+   "version": "4.5.0"
+  },
+  {
+   "name": "expand-response-params",
+   "version": "absent"
+  },
+  {
+   "name": "gcc-wrapper",
+   "version": "16.2.0"
+  },
+  {
+   "name": "gdb",
+   "version": "17.2"
+  },
+  {
+   "name": "gmp",
+   "version": "6.3.0"
+  },
+  {
+   "name": "gnumake",
+   "version": "4.4.1"
+  },
+  {
+   "name": "isl",
+   "version": "0.20"
+  },
+  {
+   "name": "libipt",
+   "version": "2.2"
+  },
+  {
+   "name": "libmpc",
+   "version": "1.4.1"
+  },
+  {
+   "name": "linux-headers",
+   "version": "7.3"
+  },
+  {
+   "name": "man-pages-posix",
+   "version": "2017a"
+  },
+  {
+   "name": "mpfr",
+   "version": "4.2.2"
+  },
+  {
+   "name": "pkg-config",
+   "version": "0.29.2"
+  },
+  {
+   "name": "pkg-config-wrapper",
+   "version": "0.29.2"
+  },
+  {
+   "name": "python3.14",
+   "version": "3.14.10"
+  },
+  {
+   "name": "rhash",
+   "version": "1.4.6"
+  },
+  {
+   "name": "setup-debug-info-dirs-hook",
+   "version": "absent"
+  },
+  {
+   "name": "source-highlight",
+   "version": "3.1.9"
+  },
+  {
+   "name": "strip.sh",
+   "version": "absent"
+  }
+ ],
+ "apt_commands": [
+  {
+   "command": "env NIX_PATH=nixpkgs=/nix/store/9i063j0xqc2gfc9500air24ligs9j0ys-jr1d19v2ipanzdx66a9q74vpy2hi0nml-w01qa1sw0wmz6i6m2xxsbrn9p1y9fx5j-8dnrjwmmxbrh2a8n6q5wi8kqsmg4bakl-source nixos-config=/etc/nixos/configuration.nix nixos-rebuild switch",
+   "n": 1,
+   "rc": 4
+  },
+  {
+   "command": "mandb --quiet",
+   "n": 2,
+   "rc": 0
+  }
+ ],
+ "dev_frame_ref": "harvest/vm/devframes.json",
+ "dev_packages": {
+  "bash-completion": "2.18.0",
+  "cmake": "4.5.0",
+  "fish": "4.9.3",
+  "gcc": "16.2.0",
+  "gdb": "17.2",
+  "gnumake": "4.4.1",
+  "man-pages": "6.20",
+  "man-pages-posix": "2017a",
+  "pkg-config": "0.29.2",
+  "python3": "3.14.10",
+  "texinfoInteractive": "7.3",
+  "zsh": "5.9.2"
+ },
+ "doc_packages_absent": [],
+ "docs_pages_after": 10214,
+ "docs_pages_before": 9054,
+ "family": "nixos-26.11",
+ "finished": "2026-12-26T11:26:17Z",
+ "frame": {
+  "canonical": "nixos-26.11",
+  "docs_packages": "man-pages man-pages-posix texinfo-interactive bash-completion zsh fish",
+  "family": "nixos",
+  "frame": "development",
+  "image": "nixos/nix:latest",
+  "matched_with": "nixpkgs.gcc nixpkgs.gnumake nixpkgs.cmake nixpkgs.pkg-config nixpkgs.python3 nixpkgs.gdb",
+  "notes": "NixOS + ONE nix-env/-iA style profile: the baseline NixOS frame + gcc gnumake cmake pkg-config python3 gdb + man-pages man-pages-posix texinfoInteractive bash-completion zsh fish. nixpkgs.git and nixpkgs.binutils collide with the image's own set (2-R48 \u00a78).",
+  "owner_db": "nix",
+  "prep_ref": "harvest/prep-dev-nixos.sh",
+  "round": "2-R61c",
+  "source": "vm",
+  "vm": "codex-nixos-26.11"
+ },
+ "packages_added_count": 22,
+ "packages_after": 576,
+ "packages_before": 555,
+ "programs_after": 1096,
+ "programs_before": 1051,
+ "protocol": "32 \u00a74 (dev frame, 2-R61a/b)",
+ "recorded_at": "2026-12-26T11:26:18Z",
+ "round": "2-R61c",
+ "ssh_after": {
+  "listen22": "2",
+  "sshd_processes": "4",
+  "state_after": "active",
+  "state_before": "active",
+  "unit": "sshd"
+ },
+ "started": "2026-12-26T11:25:53Z",
+ "vm": "codex-nixos-26.11"
+}

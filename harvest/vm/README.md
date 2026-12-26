@@ -84,6 +84,12 @@ is `usermod -p '*'` (a password-locked account is refused by sshd); the official
 so sudo/growpart are merged `--nodeps` (a full resolution reaches `virtual/logger -> systemd`); `/bin/halt.sh` (execs
 `/sbin/poweroff`) powered the guest off during the first sweep and is on the deny list, as are `revdep-rebuild.sh`,
 `openrc-shutdown`, `openrc-init`, `eselect`, `etc-update`, `dispatch-conf`, `env-update`, `emerge-webrsync`, `gcc-config`.
+Started again after a reboot (2-R61c): the image has no cloud-init, so nothing mounts the cidata ISO or writes
+`/run/lima-ssh-ready` and `limactl start` waits at "User session to be ready for SSH" with a booted guest that answers
+ssh. Over ssh: `mount -o ro /dev/disk/by-label/cidata /mnt/lima-cidata`, copy it somewhere writable (ISO files are
+0644), `chmod +x` the `boot.*.sh` scripts and run `LIMA_CIDATA_MNT=<copy> sh <copy>/boot.sh`; the hostagent then
+proceeds to READY. The dev frame (`provision_dev.sh`) hits the same systemd-USE binhost block on `dev-vcs/git`
+(keyring -> gnome-keyring -> systemd): `in_vm_provision_dev.sh` falls back to per-atom merges and `--nodeps`.
 
 Alpine notes (2-R57): no systemd — init is busybox `init` under OpenRC (`openrc_state` from `rc-status
 --all`, `init_manager` fact; busybox `ps` has no `-p`, so init is read from `/proc/1/comm`); busybox

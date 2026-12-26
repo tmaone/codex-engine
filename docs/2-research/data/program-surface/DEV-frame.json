@@ -1,6 +1,97 @@
 {
- "round": "2-R61b",
+ "round": "2-R61c",
  "families": {
+  "alpine": {
+   "snapshot": "alpine-3.24-arm64-2026-12-26",
+   "source": "vm",
+   "vm": {
+    "name": "codex-alpine-3.24",
+    "vmType": "vz",
+    "arch": "aarch64",
+    "instance_dir": "~/.lima/codex-alpine-3.24"
+   },
+   "added_packages_count": 52,
+   "image": "alpine-3.24.4-aarch64-cloudinit",
+   "matched_with": [
+    "build-base",
+    "git",
+    "cmake",
+    "pkgconf",
+    "gdb",
+    "strace"
+   ],
+   "docs_packages": [
+    "man-pages",
+    "man-pages-posix",
+    "mandoc",
+    "texinfo",
+    "bash-completion"
+   ],
+   "notes": "Alpine 3.24 cloud image (apk, OpenRC) + build-base + git + cmake + pkgconf + gdb + strace; doc packages man-pages, man-pages-posix (2017a: man0p/1p/3p), mandoc, texinfo, bash-completion. apk has no doc-stripping: docs arrive with the packages.",
+   "dev_packages": {
+    "build-base": "0.5-r4",
+    "gcc": "15.2.0-r5",
+    "g++": "15.2.0-r5",
+    "make": "4.4.1-r4",
+    "binutils": "2.45.1-r1",
+    "musl-dev": "1.2.6-r3",
+    "linux-headers": "absent",
+    "git": "2.54.1-r0",
+    "cmake": "4.2.3-r0",
+    "pkgconf": "2.5.1-r0",
+    "gdb": "16.3-r4",
+    "strace": "6.19-r1",
+    "man-pages": "6.18-r0",
+    "man-pages-posix": "2017a-r0",
+    "mandoc": "1.14.6-r15",
+    "texinfo": "7.3-r0",
+    "bash-completion": "2.17.0-r1"
+   },
+   "docs": {
+    "sections": {
+     "as_shipped": {
+      "man1": 18,
+      "man2": 515,
+      "man2const": 341,
+      "man2type": 6,
+      "man3": 1721,
+      "man3attr": 4,
+      "man3const": 18,
+      "man3head": 2,
+      "man3type": 87,
+      "man4": 40,
+      "man5": 158,
+      "man6": 1,
+      "man7": 169,
+      "man8": 8
+     },
+     "after": {
+      "man0": 82,
+      "man1": 193,
+      "man2": 514,
+      "man2const": 341,
+      "man2type": 6,
+      "man3": 2602,
+      "man3attr": 4,
+      "man3const": 18,
+      "man3head": 2,
+      "man3type": 87,
+      "man4": 40,
+      "man5": 158,
+      "man6": 1,
+      "man7": 169,
+      "man8": 8
+     }
+    },
+    "files": {
+     "as_shipped": 3088,
+     "after": 4225,
+     "as_shipped_all_man_files": 3088
+    },
+    "sources": null
+   },
+   "pkgmgr": "apk-tools 3.0.9-r0, compiled for aarch64."
+  },
   "arch": {
    "snapshot": "arch-arm64-2026-12-26",
    "source": "vm",
@@ -382,10 +473,15 @@
    "pkgmgr": "RPM version 6.1.0"
   },
   "gentoo": {
-   "snapshot": "gentoo-arm64-2026-12-25",
-   "source": "container",
-   "vm": null,
-   "added_packages_count": null,
+   "snapshot": "gentoo-arm64-2026-12-26",
+   "source": "vm",
+   "vm": {
+    "name": "codex-gentoo",
+    "vmType": "vz",
+    "arch": "aarch64",
+    "instance_dir": "~/.lima/codex-gentoo"
+   },
+   "added_packages_count": 6,
    "image": "gentoo/stage3:latest",
    "matched_with": [
     "stage3-toolchain",
@@ -407,12 +503,13 @@
     "sys-devel/gcc": "gcc-16.2.1_p20260926",
     "sys-devel/binutils": "binutils-2.47",
     "sys-devel/make": "absent",
-    "dev-vcs/git": "absent",
-    "dev-build/cmake": "absent",
+    "dev-vcs/git": "git-2.56.1",
+    "dev-build/cmake": "cmake-4.3.6",
     "dev-util/pkgconf": "pkgconf-3.0.11",
     "sys-debug/gdb": "absent",
+    "dev-debug/gdb": "gdb-18.1-r5",
     "sys-apps/man-pages": "man-pages-6.17-r1",
-    "sys-apps/man-pages-posix": "man-pages-posix-2017a-r1",
+    "sys-apps/man-pages-posix": "man-pages-posix-2013a",
     "sys-apps/man-db": "man-db-2.13.3",
     "sys-apps/texinfo": "texinfo-7.3",
     "app-shells/bash-completion": "bash-completion-2.18.0",
@@ -422,20 +519,23 @@
    "docs": {
     "sections": {
      "as_shipped": {
-      "man1": 976,
+      "man0p": 82,
+      "man1": 988,
+      "man1p": 175,
       "man2": 514,
       "man2const": 341,
       "man2type": 6,
-      "man3": 10418,
+      "man3": 10633,
       "man3attr": 4,
       "man3const": 18,
       "man3head": 2,
+      "man3p": 882,
       "man3type": 87,
       "man4": 40,
-      "man5": 249,
+      "man5": 280,
       "man6": 1,
       "man7": 438,
-      "man8": 383
+      "man8": 403
      },
      "after": {
       "ar": 0,
@@ -458,22 +558,22 @@
       "ko": 0,
       "lv": 0,
       "man0p": 82,
-      "man1": 987,
+      "man1": 1179,
       "man1p": 175,
       "man2": 514,
       "man2const": 341,
       "man2type": 6,
-      "man3": 10409,
+      "man3": 10624,
       "man3attr": 4,
       "man3const": 18,
       "man3head": 2,
       "man3p": 882,
       "man3type": 87,
       "man4": 40,
-      "man5": 250,
+      "man5": 300,
       "man6": 1,
-      "man7": 438,
-      "man8": 383,
+      "man7": 477,
+      "man8": 403,
       "nb": 0,
       "nl": 0,
       "pl": 0,
@@ -495,12 +595,13 @@
      }
     },
     "files": {
-     "as_shipped": 7788,
-     "after": 14619
+     "as_shipped": 14894,
+     "after": 15135,
+     "as_shipped_all_man_files": 16079
     },
     "sources": null
    },
-   "pkgmgr": "!!! Section 'gentoo' in repos.conf has location attribute set to nonexistent directory: '/var/db/repos/gentoo'\n!!! Invalid Repository Location (not a dir): '/var/db/repos/gentoo'\nPortage 3.0.83 (python 3.14.10-final-0, unavailable, gcc-16, glibc-2.43-r8, 6.8.0-155-generic aarch64)"
+   "pkgmgr": "Portage 3.0.83 (python 3.13.18-final-0, default/linux/arm64/23.0, gcc-16, glibc-2.43-r8, 6.18.68-gentoo-dist aarch64)"
   },
   "macos": {
    "snapshot": "macos-27.3-arm64-2026-12-25",
@@ -573,10 +674,15 @@
    "pkgmgr": "macOS development frame: Xcode toolchain (no package manager)\nsw_vers: 27.3.1 (26C91)\nxcode-select -p: /Applications/Xcode.app/Contents/Developer\nXcode 27.3\nBuild version 27C47\nApple clang version 21.0.0 (clang-2100.5.3.3)\nApple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3)\nTarget: arm6"
   },
   "nixos": {
-   "snapshot": "nixos-system-26.11-arm64-2026-12-25",
-   "source": "container",
-   "vm": null,
-   "added_packages_count": null,
+   "snapshot": "nixos-26.11-arm64-2026-12-26",
+   "source": "vm",
+   "vm": {
+    "name": "codex-nixos-26.11",
+    "vmType": "vz",
+    "arch": "aarch64",
+    "instance_dir": "~/.lima/codex-nixos-26.11"
+   },
+   "added_packages_count": 22,
    "image": "nixos/nix:latest",
    "matched_with": [
     "nixpkgs.gcc",
@@ -594,52 +700,108 @@
     "zsh",
     "fish"
    ],
-   "notes": "nixos/nix:latest + ONE nix-env -iA call: the baseline NixOS frame (environment.corePackages+defaultPackages+network corePackages) + gcc gnumake cmake pkg-config python3 gdb + man-pages man-pages-posix texinfoInteractive bash-completion zsh fish. Two attr pairs cannot go into the same profile with the image's own set and are left out: nixpkgs.git (the image profile already carries git-minimal 2.56.1; nixpkgs.git collides on share/bash-completion/completions/git-prompt.sh) and nixpkgs.binutils (gcc-wrapper's binutils-wrapper and a separate binutils-wrapper both ship bin/gprof). The profile's buildEnv share farm is materialised into /usr/share (no FHS in the image).",
-   "dev_packages": {},
+   "notes": "NixOS + ONE nix-env/-iA style profile: the baseline NixOS frame + gcc gnumake cmake pkg-config python3 gdb + man-pages man-pages-posix texinfoInteractive bash-completion zsh fish. nixpkgs.git and nixpkgs.binutils collide with the image's own set (2-R48 \u00a78).",
+   "dev_packages": {
+    "gcc": "16.2.0",
+    "gnumake": "4.4.1",
+    "cmake": "4.5.0",
+    "pkg-config": "0.29.2",
+    "python3": "3.14.10",
+    "gdb": "17.2",
+    "man-pages": "6.20",
+    "man-pages-posix": "2017a",
+    "texinfoInteractive": "7.3",
+    "bash-completion": "2.18.0",
+    "zsh": "5.9.2",
+    "fish": "4.9.3"
+   },
    "docs": {
     "sections": {
-     "as_shipped": {},
+     "as_shipped": {
+      "man0": 1,
+      "man1": 1272,
+      "man2": 540,
+      "man2const": 362,
+      "man2type": 10,
+      "man3": 4355,
+      "man3attr": 4,
+      "man3const": 18,
+      "man3head": 3,
+      "man3type": 88,
+      "man4": 41,
+      "man5": 362,
+      "man6": 1,
+      "man7": 216,
+      "man8": 890,
+      "man9": 1
+     },
      "after": {
       "ar": 0,
+      "cs": 0,
+      "da": 0,
+      "da.ISO8859-1": 0,
+      "da.UTF-8": 0,
       "de": 0,
+      "de.ISO8859-1": 0,
+      "de.UTF-8": 0,
+      "fi": 0,
       "fr": 0,
+      "fr.ISO8859-1": 0,
+      "fr.UTF-8": 0,
+      "hu": 0,
+      "id": 0,
       "it": 0,
+      "it.ISO8859-1": 0,
+      "it.UTF-8": 0,
+      "ja": 0,
       "ko": 0,
       "man0": 1,
       "man0p": 82,
-      "man1": 634,
+      "man1": 1289,
       "man1p": 175,
-      "man2": 513,
+      "man2": 540,
       "man2const": 362,
       "man2type": 10,
-      "man3": 2808,
+      "man3": 4349,
       "man3attr": 4,
       "man3const": 18,
       "man3head": 3,
       "man3p": 882,
       "man3type": 88,
-      "man4": 40,
-      "man5": 198,
+      "man4": 41,
+      "man5": 363,
       "man6": 1,
-      "man7": 178,
-      "man8": 226,
+      "man7": 219,
+      "man8": 889,
       "man9": 1,
       "pl": 0,
+      "pl.ISO8859-2": 0,
+      "pl.UTF-8": 0,
       "pt_BR": 0,
       "ro": 0,
+      "ru": 0,
+      "ru.KOI8-R": 0,
+      "ru.UTF-8": 0,
       "sr": 0,
       "sv": 0,
+      "sv.ISO8859-1": 0,
+      "sv.UTF-8": 0,
+      "tr": 0,
+      "tr.ISO8859-9": 0,
+      "tr.UTF-8": 0,
       "uk": 0,
-      "zh_CN": 0
+      "zh_CN": 0,
+      "zh_TW": 0
      }
     },
     "files": {
-     "as_shipped": 0,
-     "after": 6224
+     "as_shipped": 8164,
+     "after": 9317,
+     "as_shipped_all_man_files": 9054
     },
     "sources": null
    },
-   "pkgmgr": "nix (Nix) 2.36.1"
+   "pkgmgr": "nix (Nix) 2.35.6"
   },
   "opensuse": {
    "snapshot": "opensuse-tumbleweed-arm64-2026-12-26",

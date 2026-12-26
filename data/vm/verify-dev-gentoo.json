@@ -1,0 +1,531 @@
+{
+ "baseline_snapshot": null,
+ "blocking_failures": [],
+ "checks": [
+  {
+   "blocking": true,
+   "detail": "source=vm development=True programs=1565 docs_pages=15135 frame.kind=development",
+   "docs_pages": 15135,
+   "id": "non_empty",
+   "ok": true,
+   "programs": 1565
+  },
+  {
+   "blocking": true,
+   "detail": "VM dev 1565 vs container dev 1476 names: lost 0 (documented removals 0), new 89",
+   "documented_removals": [],
+   "id": "superset_programs",
+   "lost": [],
+   "lost_count": 0,
+   "new_count": 89,
+   "new_sample": [
+    "avcstat",
+    "ccmake",
+    "chkcon",
+    "cmake",
+    "compute_av",
+    "compute_create",
+    "compute_member",
+    "compute_relabel",
+    "cpack",
+    "ctest",
+    "cvtsudoers",
+    "diff-highlight",
+    "ed2k-link",
+    "edonr256-hash",
+    "edonr512-hash",
+    "gcore",
+    "gdb",
+    "gdb-add-index",
+    "gdbreplay",
+    "gdbserver",
+    "getconlist",
+    "getdefaultcon",
+    "getenforce",
+    "getfilecon",
+    "getpidcon",
+    "getpidprevcon",
+    "getpolicyload",
+    "getsebool",
+    "getseuser",
+    "git",
+    "git-cvsserver",
+    "git-receive-pack",
+    "git-shell",
+    "git-upload-archive",
+    "git-upload-pack",
+    "gost12-256-hash",
+    "gost12-512-hash",
+    "growpart",
+    "gstack",
+    "has160-hash"
+   ],
+   "ok": true
+  },
+  {
+   "blocking": true,
+   "detail": "VM dev 15135 vs container dev 14619 pages: lost 0 (documented 6), new 522",
+   "documented_removals": [
+    {
+     "page": "man3/OPENSSL_VERSION_MINOR.3ossl",
+     "reason": "case-collision alias on the case-insensitive macOS host: the container's dev-libs/openssl 3.5.10 man3 ships the name as a .so alias (OPENSSL_VERSION_MINOR/OPENSSL_version_build_metadata/OSSL_TRACE_BEGIN spellings); the VM's dev-libs/openssl 3.6.x man tar carries the other case spelling, organize keeps one and the VM snapshot stores man3/OPENSSL_version_minor.3ossl; both spellings alias the same page"
+    },
+    {
+     "page": "man3/OPENSSL_version_build_metadata.3ossl",
+     "reason": "case-collision alias on the case-insensitive macOS host: the container's dev-libs/openssl 3.5.10 man3 ships the name as a .so alias (OPENSSL_VERSION_MINOR/OPENSSL_version_build_metadata/OSSL_TRACE_BEGIN spellings); the VM's dev-libs/openssl 3.6.x man tar carries the other case spelling, organize keeps one and the VM snapshot stores man3/OPENSSL_VERSION_BUILD_METADATA.3ossl; both spellings alias the same page"
+    },
+    {
+     "page": "man3/OPENSSL_version_patch.3ossl",
+     "reason": "case-collision alias on the case-insensitive macOS host: the container's dev-libs/openssl 3.5.10 man3 ships the name as a .so alias (OPENSSL_VERSION_MINOR/OPENSSL_version_build_metadata/OSSL_TRACE_BEGIN spellings); the VM's dev-libs/openssl 3.6.x man tar carries the other case spelling, organize keeps one and the VM snapshot stores man3/OPENSSL_VERSION_PATCH.3ossl; both spellings alias the same page"
+    },
+    {
+     "page": "man3/OPENSSL_version_pre_release.3ossl",
+     "reason": "case-collision alias on the case-insensitive macOS host: the container's dev-libs/openssl 3.5.10 man3 ships the name as a .so alias (OPENSSL_VERSION_MINOR/OPENSSL_version_build_metadata/OSSL_TRACE_BEGIN spellings); the VM's dev-libs/openssl 3.6.x man tar carries the other case spelling, organize keeps one and the VM snapshot stores man3/OPENSSL_VERSION_PRE_RELEASE.3ossl; both spellings alias the same page"
+    },
+    {
+     "page": "man3/OSSL_TRACE_BEGIN.3ossl",
+     "reason": "case-collision alias on the case-insensitive macOS host: the container's dev-libs/openssl 3.5.10 man3 ships the name as a .so alias (OPENSSL_VERSION_MINOR/OPENSSL_version_build_metadata/OSSL_TRACE_BEGIN spellings); the VM's dev-libs/openssl 3.6.x man tar carries the other case spelling, organize keeps one and the VM snapshot stores man3/OSSL_trace_begin.3ossl; both spellings alias the same page"
+    },
+    {
+     "page": "man3/OSSL_TRACE_STRING.3ossl",
+     "reason": "case-collision alias on the case-insensitive macOS host: the container's dev-libs/openssl 3.5.10 man3 ships the name as a .so alias (OPENSSL_VERSION_MINOR/OPENSSL_version_build_metadata/OSSL_TRACE_BEGIN spellings); the VM's dev-libs/openssl 3.6.x man tar carries the other case spelling, organize keeps one and the VM snapshot stores man3/OSSL_trace_string.3ossl; both spellings alias the same page"
+    }
+   ],
+   "id": "superset_docs",
+   "lost": [],
+   "lost_count": 0,
+   "new_count": 522,
+   "ok": true
+  },
+  {
+   "absent_parity_ok": true,
+   "blocked_in_container_resolved": [
+    "dev-build/cmake",
+    "dev-vcs/git"
+   ],
+   "blocking": true,
+   "detail": "matched_with == (5), docs_packages == (6), devframes.json ==; versions: 11 same, 3 changed, 0 missing, 1 new; absent parity True (container-blocked keys now present: 2: dev-build/cmake, dev-vcs/git)",
+   "docs_packages": {
+    "container": [
+     "sys-apps/man-pages",
+     "sys-apps/man-pages-posix",
+     "sys-apps/man-db",
+     "sys-apps/texinfo",
+     "app-shells/bash-completion",
+     "app-portage/gentoolkit"
+    ],
+    "equal": true,
+    "vm": [
+     "sys-apps/man-pages",
+     "sys-apps/man-pages-posix",
+     "sys-apps/man-db",
+     "sys-apps/texinfo",
+     "app-shells/bash-completion",
+     "app-portage/gentoolkit"
+    ]
+   },
+   "id": "frame_aligned",
+   "matched_with": {
+    "container": [
+     "stage3-toolchain",
+     "dev-vcs/git",
+     "dev-build/cmake",
+     "dev-util/pkgconf",
+     "dev-debug/gdb"
+    ],
+    "equal": true,
+    "vm": [
+     "stage3-toolchain",
+     "dev-vcs/git",
+     "dev-build/cmake",
+     "dev-util/pkgconf",
+     "dev-debug/gdb"
+    ]
+   },
+   "ok": true,
+   "regressed": [],
+   "versions_changed": {
+    "dev-build/cmake": {
+     "container": "absent",
+     "vm": "cmake-4.3.6"
+    },
+    "dev-vcs/git": {
+     "container": "absent",
+     "vm": "git-2.56.1"
+    },
+    "sys-apps/man-pages-posix": {
+     "container": "man-pages-posix-2017a-r1",
+     "vm": "man-pages-posix-2013a"
+    }
+   },
+   "versions_missing": [],
+   "versions_new": [
+    "dev-debug/gdb"
+   ],
+   "versions_same": 11
+  },
+  {
+   "added_packages_count": 6,
+   "blocking": true,
+   "detail": "dev frame added 6 packages (4 from devframes install list), 40 frame_installed programs, 0 doc-tooling programs, docs files 14894 -> 15135",
+   "doc_tooling": 0,
+   "docs_files": {
+    "after": 15135,
+    "as_shipped": 14894,
+    "as_shipped_all_man_files": 16079
+   },
+   "frame_installed": 40,
+   "id": "as_shipped_added",
+   "ok": true
+  },
+  {
+   "blocking": true,
+   "detail": "program dirs 1565, jsonl 1565, no meta 0, meta drift 0, missing man 0, zero man 0, help form mismatch 0",
+   "drift": [],
+   "help_mismatch": [],
+   "id": "structural",
+   "missing_man": [],
+   "no_meta": [],
+   "ok": true,
+   "zero_man": []
+  },
+  {
+   "blocking": false,
+   "container": {
+    "completion_files": 167,
+    "doc_dirs": 0,
+    "help_forms": 14380,
+    "with_completions": 153,
+    "with_help": 1438,
+    "with_man": 854
+   },
+   "container_subcommand_records": 752,
+   "detail": "help 1513/1438 programs, completions 157/153, doc_dir 0/0, subcommand records 1308 (container 752)",
+   "id": "help_completions_subcommands",
+   "ok": true,
+   "subcommand_records": 1308,
+   "vm": {
+    "completion_files": 172,
+    "doc_dirs": 0,
+    "help_forms": 15130,
+    "with_completions": 157,
+    "with_help": 1513,
+    "with_man": 910
+   }
+  }
+ ],
+ "comparison": "container-dev",
+ "container_snapshot": "gentoo-arm64-2026-12-25",
+ "family": "gentoo",
+ "no_container_dev_snapshot": false,
+ "ok": true,
+ "protocol": "32 \u00a75 (adapted to the development landscape, 2-R61a/b/c)",
+ "recorded_at": "2026-12-26T11:23:29Z",
+ "round": "2-R61c",
+ "snapshot": "gentoo-arm64-2026-12-26",
+ "tables": {
+  "as_shipped_added": {
+   "added_packages": {
+    "app-crypt/rhash": "rhash-1.4.6-r1",
+    "dev-build/cmake": "cmake-4.3.6",
+    "dev-debug/gdb": "gdb-18.1-r5",
+    "dev-libs/jsoncpp": "jsoncpp-1.9.8",
+    "dev-libs/libuv": "libuv-1.52.1",
+    "dev-vcs/git": "git-2.56.1"
+   },
+   "container_added_packages_note": "2-R48 recorded frame-installed counts by pre-prep census, not the package diff",
+   "container_doc_tooling": 0,
+   "container_docs_files": {
+    "after": 14619,
+    "as_shipped": 7788
+   },
+   "container_frame_installed": 20,
+   "doc_tooling_programs": 0,
+   "docs_files": {
+    "after": 15135,
+    "as_shipped": 14894,
+    "as_shipped_all_man_files": 16079
+   },
+   "frame_installed_programs": 40
+  },
+  "docs": {
+   "container": 14619,
+   "container_only": [],
+   "container_only_all": [],
+   "documented_removals": [
+    {
+     "page": "man3/OPENSSL_VERSION_MINOR.3ossl",
+     "reason": "case-collision alias on the case-insensitive macOS host: the container's dev-libs/openssl 3.5.10 man3 ships the name as a .so alias (OPENSSL_VERSION_MINOR/OPENSSL_version_build_metadata/OSSL_TRACE_BEGIN spellings); the VM's dev-libs/openssl 3.6.x man tar carries the other case spelling, organize keeps one and the VM snapshot stores man3/OPENSSL_version_minor.3ossl; both spellings alias the same page"
+    },
+    {
+     "page": "man3/OPENSSL_version_build_metadata.3ossl",
+     "reason": "case-collision alias on the case-insensitive macOS host: the container's dev-libs/openssl 3.5.10 man3 ships the name as a .so alias (OPENSSL_VERSION_MINOR/OPENSSL_version_build_metadata/OSSL_TRACE_BEGIN spellings); the VM's dev-libs/openssl 3.6.x man tar carries the other case spelling, organize keeps one and the VM snapshot stores man3/OPENSSL_VERSION_BUILD_METADATA.3ossl; both spellings alias the same page"
+    },
+    {
+     "page": "man3/OPENSSL_version_patch.3ossl",
+     "reason": "case-collision alias on the case-insensitive macOS host: the container's dev-libs/openssl 3.5.10 man3 ships the name as a .so alias (OPENSSL_VERSION_MINOR/OPENSSL_version_build_metadata/OSSL_TRACE_BEGIN spellings); the VM's dev-libs/openssl 3.6.x man tar carries the other case spelling, organize keeps one and the VM snapshot stores man3/OPENSSL_VERSION_PATCH.3ossl; both spellings alias the same page"
+    },
+    {
+     "page": "man3/OPENSSL_version_pre_release.3ossl",
+     "reason": "case-collision alias on the case-insensitive macOS host: the container's dev-libs/openssl 3.5.10 man3 ships the name as a .so alias (OPENSSL_VERSION_MINOR/OPENSSL_version_build_metadata/OSSL_TRACE_BEGIN spellings); the VM's dev-libs/openssl 3.6.x man tar carries the other case spelling, organize keeps one and the VM snapshot stores man3/OPENSSL_VERSION_PRE_RELEASE.3ossl; both spellings alias the same page"
+    },
+    {
+     "page": "man3/OSSL_TRACE_BEGIN.3ossl",
+     "reason": "case-collision alias on the case-insensitive macOS host: the container's dev-libs/openssl 3.5.10 man3 ships the name as a .so alias (OPENSSL_VERSION_MINOR/OPENSSL_version_build_metadata/OSSL_TRACE_BEGIN spellings); the VM's dev-libs/openssl 3.6.x man tar carries the other case spelling, organize keeps one and the VM snapshot stores man3/OSSL_trace_begin.3ossl; both spellings alias the same page"
+    },
+    {
+     "page": "man3/OSSL_TRACE_STRING.3ossl",
+     "reason": "case-collision alias on the case-insensitive macOS host: the container's dev-libs/openssl 3.5.10 man3 ships the name as a .so alias (OPENSSL_VERSION_MINOR/OPENSSL_version_build_metadata/OSSL_TRACE_BEGIN spellings); the VM's dev-libs/openssl 3.6.x man tar carries the other case spelling, organize keeps one and the VM snapshot stores man3/OSSL_trace_string.3ossl; both spellings alias the same page"
+    }
+   ],
+   "sections": {
+    "man0p": {
+     "container": 82,
+     "delta": 0,
+     "vm": 82
+    },
+    "man1": {
+     "container": 987,
+     "delta": 192,
+     "vm": 1179
+    },
+    "man1p": {
+     "container": 175,
+     "delta": 0,
+     "vm": 175
+    },
+    "man2": {
+     "container": 514,
+     "delta": 0,
+     "vm": 514
+    },
+    "man2const": {
+     "container": 341,
+     "delta": 0,
+     "vm": 341
+    },
+    "man2type": {
+     "container": 6,
+     "delta": 0,
+     "vm": 6
+    },
+    "man3": {
+     "container": 10409,
+     "delta": 215,
+     "vm": 10624
+    },
+    "man3attr": {
+     "container": 4,
+     "delta": 0,
+     "vm": 4
+    },
+    "man3const": {
+     "container": 18,
+     "delta": 0,
+     "vm": 18
+    },
+    "man3head": {
+     "container": 2,
+     "delta": 0,
+     "vm": 2
+    },
+    "man3p": {
+     "container": 882,
+     "delta": 0,
+     "vm": 882
+    },
+    "man3type": {
+     "container": 87,
+     "delta": 0,
+     "vm": 87
+    },
+    "man4": {
+     "container": 40,
+     "delta": 0,
+     "vm": 40
+    },
+    "man5": {
+     "container": 250,
+     "delta": 50,
+     "vm": 300
+    },
+    "man6": {
+     "container": 1,
+     "delta": 0,
+     "vm": 1
+    },
+    "man7": {
+     "container": 438,
+     "delta": 39,
+     "vm": 477
+    },
+    "man8": {
+     "container": 383,
+     "delta": 20,
+     "vm": 403
+    }
+   },
+   "vm": 15135,
+   "vm_only": 522
+  },
+  "frame": {
+   "blocked_in_container_resolved": [
+    "dev-build/cmake",
+    "dev-vcs/git"
+   ],
+   "devframes_json_equal": true,
+   "docs_files_container": {
+    "after": 14619,
+    "as_shipped": 7788
+   },
+   "docs_files_vm": {
+    "after": 15135,
+    "as_shipped": 14894,
+    "as_shipped_all_man_files": 16079
+   },
+   "docs_packages_container": [
+    "sys-apps/man-pages",
+    "sys-apps/man-pages-posix",
+    "sys-apps/man-db",
+    "sys-apps/texinfo",
+    "app-shells/bash-completion",
+    "app-portage/gentoolkit"
+   ],
+   "docs_packages_equal": true,
+   "docs_packages_vm": [
+    "sys-apps/man-pages",
+    "sys-apps/man-pages-posix",
+    "sys-apps/man-db",
+    "sys-apps/texinfo",
+    "app-shells/bash-completion",
+    "app-portage/gentoolkit"
+   ],
+   "matched_with_container": [
+    "stage3-toolchain",
+    "dev-vcs/git",
+    "dev-build/cmake",
+    "dev-util/pkgconf",
+    "dev-debug/gdb"
+   ],
+   "matched_with_equal": true,
+   "matched_with_vm": [
+    "stage3-toolchain",
+    "dev-vcs/git",
+    "dev-build/cmake",
+    "dev-util/pkgconf",
+    "dev-debug/gdb"
+   ],
+   "regressed": [],
+   "versions_changed": {
+    "dev-build/cmake": {
+     "container": "absent",
+     "vm": "cmake-4.3.6"
+    },
+    "dev-vcs/git": {
+     "container": "absent",
+     "vm": "git-2.56.1"
+    },
+    "sys-apps/man-pages-posix": {
+     "container": "man-pages-posix-2017a-r1",
+     "vm": "man-pages-posix-2013a"
+    }
+   },
+   "versions_missing": [],
+   "versions_new": [
+    "dev-debug/gdb"
+   ],
+   "versions_same": 11
+  },
+  "help_completions_subcommands": {
+   "container": {
+    "completion_files": 167,
+    "doc_dirs": 0,
+    "help_forms": 14380,
+    "with_completions": 153,
+    "with_help": 1438,
+    "with_man": 854
+   },
+   "container_subcommand_records": 752,
+   "subcommand_records": 1308,
+   "vm": {
+    "completion_files": 172,
+    "doc_dirs": 0,
+    "help_forms": 15130,
+    "with_completions": 157,
+    "with_help": 1513,
+    "with_man": 910
+   }
+  },
+  "programs": {
+   "container": 1476,
+   "container_only": 0,
+   "documented_removals": [],
+   "lost": [],
+   "vm": 1565,
+   "vm_only": 89,
+   "vm_only_sample": [
+    "avcstat",
+    "ccmake",
+    "chkcon",
+    "cmake",
+    "compute_av",
+    "compute_create",
+    "compute_member",
+    "compute_relabel",
+    "cpack",
+    "ctest",
+    "cvtsudoers",
+    "diff-highlight",
+    "ed2k-link",
+    "edonr256-hash",
+    "edonr512-hash",
+    "gcore",
+    "gdb",
+    "gdb-add-index",
+    "gdbreplay",
+    "gdbserver",
+    "getconlist",
+    "getdefaultcon",
+    "getenforce",
+    "getfilecon",
+    "getpidcon",
+    "getpidprevcon",
+    "getpolicyload",
+    "getsebool",
+    "getseuser",
+    "git",
+    "git-cvsserver",
+    "git-receive-pack",
+    "git-shell",
+    "git-upload-archive",
+    "git-upload-pack",
+    "gost12-256-hash",
+    "gost12-512-hash",
+    "growpart",
+    "gstack",
+    "has160-hash",
+    "import-tars",
+    "libinproctrace.so",
+    "libjsoncpp.so",
+    "libjsoncpp.so.27",
+    "librhash.so",
+    "librhash.so.1",
+    "librhash.so.1.4.6",
+    "libselinux.so",
+    "libselinux.so.1",
+    "libsepol.so",
+    "libsepol.so.2",
+    "libuv.so",
+    "libuv.so.1",
+    "libuv.so.1.0.0",
+    "magnet-link",
+    "matchpathcon",
+    "policyvers",
+    "rhash",
+    "scalar",
+    "sefcontext_compile"
+   ]
+  }
+ },
+ "vm": "codex-gentoo"
+}

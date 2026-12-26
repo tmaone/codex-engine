@@ -20,6 +20,7 @@ docs/2-research/data/program-surface/DEV-verify-2R61a.json. Exit 0 only if block
 """
 from __future__ import annotations
 
+import glob
 import json
 import os
 import re
@@ -93,15 +94,38 @@ def main():
     cdir = os.path.abspath((sys.argv[3] if len(sys.argv) > 3 else
                             os.path.join(DEV, fam + "-arm64-2026-12-25")).rstrip("/"))
     entry = json.load(open(os.path.join(snap, "_snapshot.json")))
+    devframe0 = json.load(open(FRAMES))["families"].get(fam, {})
+    baseline_mode = False
+    base_snap = None
     if not os.path.isdir(cdir):
-        # the comparison target is the 2-R48 container dev snapshot: verify MUST run before it is
-        # retired (2-R61a order: verify -> trashed the container snapshot).  Refuse rather than
-        # overwrite a good record with a frame_aligned failure.
-        print("verify-dev %s: cannot compare — container dev snapshot %s is absent "
-              "(retired?); run verify before retiring it" % (fam, cdir))
-        sys.exit(2)
-    centry = json.load(open(os.path.join(cdir, "_snapshot.json")))
-    devframe = json.load(open(FRAMES))["families"].get(fam, {})
+        # 2-R61c: a family that NEVER had a container dev snapshot (alpine-3.24: 2-R48 §8, a
+        # container-extension target) is verified against its own devframes.json definition and
+        # the VM BASELINE snapshot (dev frame must be a superset of the baseline VM), recorded as
+        # comparison: vm-baseline.  For every other family the container dev snapshot is the
+        # comparison target and verify MUST run before it is retired (2-R61a order).
+        if devframe0.get("container_snapshot") is None:
+            cand = sorted(glob.glob(os.path.join(REPO, "data", "programs", fam + "-arm64-*")))
+            if not cand:
+                print("verify-dev %s: no container dev snapshot and no VM baseline snapshot for %s"
+                      % (fam, fam))
+                sys.exit(2)
+            base_snap = cand[-1]
+            baseline_mode = True
+            cdir = base_snap  # the superset checks compare against the VM baseline snapshot
+            print("verify-dev %s: no container dev snapshot (frame has none) — comparing against the "
+                  "VM baseline snapshot %s" % (fam, os.path.basename(base_snap)))
+        else:
+            # the comparison target is the 2-R48 container dev snapshot: verify MUST run before it is
+            # retired (2-R61a order: verify -> trashed the container snapshot).  Refuse rather than
+            # overwrite a good record with a frame_aligned failure.
+            print("verify-dev %s: cannot compare — container dev snapshot %s is absent "
+                  "(retired?); run verify before retiring it" % (fam, cdir))
+            sys.exit(2)
+    if baseline_mode:
+        centry = json.load(open(os.path.join(base_snap, "_snapshot.json")))
+    else:
+        centry = json.load(open(os.path.join(cdir, "_snapshot.json")))
+    devframe = devframe0
     checks, tables = [], {}
 
     def add(cid, ok, detail, blocking=True, **extra):
@@ -143,8 +167,8 @@ def main():
     documented = [{"name": n, "reason": rem[n].get("reason")} for n in lost_all if n in rem]
     lost = [n for n in lost_all if n not in rem]
     add("superset_programs", not lost,
-        "VM dev %d vs container dev %d names: lost %d (documented removals %d), new %d"
-        % (len(v_names), len(c_names), len(lost), len(documented), len(added)),
+        "VM dev %d vs %s %d names: lost %d (documented removals %d), new %d"
+        % (len(v_names), "VM baseline" if baseline_mode else "container dev", len(c_names), len(lost), len(documented), len(added)),
         lost=lost[:80], lost_count=len(lost), documented_removals=documented,
         new_count=len(added), new_sample=added[:40])
     tables["programs"] = {"vm": len(v_names), "container": len(c_names),
@@ -172,8 +196,8 @@ def main():
         sec_rows[sec] = {"vm": vsc.get(sec, 0), "container": csc.get(sec, 0),
                          "delta": vsc.get(sec, 0) - csc.get(sec, 0)}
     add("superset_docs", not lost_p,
-        "VM dev %d vs container dev %d pages: lost %d (documented %d), new %d"
-        % (len(v_pages), len(c_pages), len(lost_p), len(documented_p), len(new_p)),
+        "VM dev %d vs %s %d pages: lost %d (documented %d), new %d"
+        % (len(v_pages), "VM baseline" if baseline_mode else "container dev", len(c_pages), len(lost_p), len(documented_p), len(new_p)),
         lost=lost_p[:80], lost_count=len(lost_p), new_count=len(new_p),
         documented_removals=documented_p)
     tables["docs"] = {"vm": len(v_pages), "container": len(c_pages), "vm_only": len(new_p),
@@ -185,13 +209,17 @@ def main():
     vf, cf = entry.get("frame") or {}, centry.get("frame") or {}
     v_mw, c_mw = vf.get("matched_with") or [], cf.get("matched_with") or []
     v_dp, c_dp = vf.get("docs_packages") or [], cf.get("docs_packages") or []
+    if baseline_mode:
+        # no container frame: the definition in devframes.json is the reference
+        c_mw = devframe.get("matched_with") or []
+        c_dp = devframe.get("docs_packages") or []
     mw_ok = sorted(v_mw) == sorted(c_mw)
     dp_ok = sorted(v_dp) == sorted(c_dp)
     # also the curated devframes.json definition
     def_ok = sorted(devframe.get("matched_with") or []) == sorted(c_mw) and \
              sorted(devframe.get("docs_packages") or []) == sorted(c_dp)
     v_ver = entry.get("dev_packages") or {}
-    c_ver = centry.get("dev_packages") or {}
+    c_ver = {} if baseline_mode else (centry.get("dev_packages") or {})
     ver_changed, ver_same, ver_missing, ver_new = {}, [], [], []
     for p, cv in c_ver.items():
         if p not in v_ver:
@@ -203,22 +231,32 @@ def main():
     for p, vv in v_ver.items():
         if p not in c_ver:
             ver_new.append(p)
-    absent_ok = all((v_ver.get(p) == "absent") == (c_ver.get(p) == "absent")
-                    for p in set(v_ver) & set(c_ver))
+    # 2-R61c: a key the container recorded ABSENT because its frame was blocked (gentoo: git,
+    # cmake, gdb) and the VM now carries is an improvement, not an absence-parity failure;
+    # only a VM-absent key the container had is a regression (blocking).
+    resolved_in_vm = sorted(p for p in set(v_ver) & set(c_ver)
+                            if c_ver[p] == "absent" and v_ver.get(p) not in (None, "absent"))
+    regressed = sorted(p for p in set(v_ver) & set(c_ver)
+                       if c_ver[p] != "absent" and v_ver.get(p) == "absent")
+    absent_ok = not regressed
     add("frame_aligned", mw_ok and dp_ok and def_ok and not ver_missing and absent_ok,
-        "matched_with %s (%d), docs_packages %s (%d), devframes.json %s; versions: %d same, %d changed, %d missing, %d new; absent parity %s"
+        "matched_with %s (%d), docs_packages %s (%d), devframes.json %s; versions: %d same, %d changed, %d missing, %d new; absent parity %s (container-blocked keys now present: %d%s)"
         % ("==" if mw_ok else "!=", len(v_mw), "==" if dp_ok else "!=", len(v_dp),
            "==" if def_ok else "!=", len(ver_same), len(ver_changed), len(ver_missing),
-           len(ver_new), absent_ok),
+           len(ver_new), absent_ok, len(resolved_in_vm),
+           (": " + ", ".join(resolved_in_vm)) if resolved_in_vm else ""),
         matched_with={"vm": v_mw, "container": c_mw, "equal": mw_ok},
         docs_packages={"vm": v_dp, "container": c_dp, "equal": dp_ok},
         versions_changed=ver_changed, versions_missing=ver_missing, versions_new=ver_new,
-        versions_same=len(ver_same))
+        versions_same=len(ver_same), absent_parity_ok=absent_ok,
+        blocked_in_container_resolved=resolved_in_vm, regressed=regressed)
     tables["frame"] = {"matched_with_vm": v_mw, "matched_with_container": c_mw, "matched_with_equal": mw_ok,
                        "docs_packages_vm": v_dp, "docs_packages_container": c_dp, "docs_packages_equal": dp_ok,
                        "devframes_json_equal": def_ok, "versions_same": len(ver_same),
                        "versions_changed": ver_changed, "versions_missing": ver_missing,
-                       "versions_new": ver_new, "docs_files_vm": entry.get("docs_files"),
+                       "versions_new": ver_new, "blocked_in_container_resolved": resolved_in_vm,
+                       "regressed": regressed,
+                       "docs_files_vm": entry.get("docs_files"),
                        "docs_files_container": centry.get("docs_files")}
 
     # 5 as shipped vs added
@@ -304,9 +342,13 @@ def main():
 
     blocking_fail = [c["id"] for c in checks if c["blocking"] and not c["ok"]]
     rec = {
-        "protocol": "32 §5 (adapted to the development landscape, 2-R61a/b)",
+        "protocol": "32 §5 (adapted to the development landscape, 2-R61a/b/c)",
         "round": ROUND, "family": fam, "vm": "codex-" + fam,
-        "snapshot": os.path.basename(snap), "container_snapshot": os.path.basename(cdir),
+        "snapshot": os.path.basename(snap),
+        "comparison": "vm-baseline" if baseline_mode else "container-dev",
+        "container_snapshot": None if baseline_mode else os.path.basename(cdir),
+        "baseline_snapshot": os.path.basename(base_snap) if baseline_mode else None,
+        "no_container_dev_snapshot": baseline_mode,
         "recorded_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "ok": not blocking_fail, "blocking_failures": blocking_fail,
         "checks": checks, "tables": tables,
