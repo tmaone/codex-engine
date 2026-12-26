@@ -57,6 +57,27 @@ done
 # tar preserving symlinks (masked units -> /dev/null stay links); some dirs may be unreadable
 ( cd / && tar -cf "$OUT/units/units.tar" $dirs ) 2> "$OUT/units/tar.err"
 printf '%s\n' $dirs > "$OUT/units/dirs.txt"
+# NixOS (2-R59): the unit trees are symlinks into /nix/store (/etc/systemd/system/*.service ->
+# /nix/store/…-unit-<name>/<name>).  The symlinks stay in units.tar; the unit FILE contents
+# are recorded separately (dereferenced) so the services parser can read them on the host.
+# Masked units (-> /dev/null) are skipped: /dev/null is not a regular file.
+if [ -d /run/current-system ]; then
+  _w=/tmp/codex-unitcontent
+  rm -rf "$_w"; mkdir -p "$_w"
+  for d in $dirs; do
+    [ -d "/$d" ] || continue
+    for f in "/$d"/*; do
+      [ -L "$f" ] || continue
+      _t=$(readlink -f "$f" 2>/dev/null) || continue
+      [ -f "$_t" ] || continue
+      _rel=${f#/}
+      mkdir -p "$_w/$(dirname "$_rel")" 2>/dev/null
+      cp -L "$f" "$_w/$_rel" 2>/dev/null || true
+    done
+  done
+  ( cd "$_w" && tar -cf "$OUT/units/units-content.tar" . ) 2>> "$OUT/units/tar.err"
+  rm -rf "$_w"
+fi
 # listing without `find` (the openSUSE image has no findutils)
 : > "$OUT/units/listing.txt"
 for d in $dirs; do
@@ -130,7 +151,9 @@ walk_etc() {
       h=$(sha256sum "$e" 2>/dev/null | cut -d' ' -f1)
       printf '%s\tf\t%s\t%s\t%s\t%s\t%s\t\n' "$e" "$sz" "$mt" "$md" "${h:--}" "$r" >> "$TSV"
       # copy content of non-restricted regular files up to 64 KiB into the snapshot
-      if [ "$r" = 0 ] && [ "$sz" -le 65536 ]; then
+      # (NixOS 2-R59: skip the empty /etc/NIXOS install marker — on the case-insensitive
+      # APFS host it collides with the /etc/nixos/ directory in the same tree)
+      if [ "$r" = 0 ] && [ "$sz" -le 65536 ] && [ "$e" != /etc/NIXOS ]; then
         dst="$OUT/etc/files$e"
         mkdir -p "$(dirname "$dst")" 2>/dev/null
         cp "$e" "$dst" 2>/dev/null

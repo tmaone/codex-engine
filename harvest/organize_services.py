@@ -73,6 +73,40 @@ def extract_tar(tarp, dst):
     return n
 
 
+def overlay_tar(tarp, dst):
+    """Extract only the regular files of a tar over existing entries (2-R59: NixOS unit files
+    are symlinks into /nix/store in units.tar; raw/units/units-content.tar carries their
+    contents and replaces the symlinks)."""
+    n = {'files': 0, 'skipped': 0}
+    if not os.path.isfile(tarp):
+        return n
+    with tarfile.open(tarp) as tf:
+        for m in tf:
+            rel = safe_rel(m.name)
+            if not rel or not m.isfile():
+                continue
+            out = os.path.join(dst, rel)
+            d = os.path.dirname(out)
+            try:
+                os.makedirs(d, exist_ok=True)
+            except (FileExistsError, NotADirectoryError):
+                # a symlink (into /nix/store, dangling on the host) sits where a directory is
+                # needed: replace it with a real directory
+                if os.path.islink(d):
+                    os.unlink(d)
+                os.makedirs(d, exist_ok=True)
+            if os.path.lexists(out):
+                os.unlink(out)
+            src = tf.extractfile(m)
+            if src is None:
+                n['skipped'] += 1
+                continue
+            with open(out, 'wb') as f:
+                shutil.copyfileobj(src, f)
+            n['files'] += 1
+    return n
+
+
 def force_cp(src, dst):
     """copy over a read-only destination (docker cp preserves 0400 files: sudoers, proc files)."""
     os.makedirs(os.path.dirname(dst), exist_ok=True)
@@ -135,6 +169,10 @@ def main():
 
     # raw/units/units.tar -> units/  (systemd unit trees, launchd plists, openrc init.d, cron.d)
     ext = extract_tar(os.path.join(raw, 'units', 'units.tar'), os.path.join(snap, 'units'))
+    # nixos (2-R59): dereferenced unit file contents (units are symlinks into /nix/store)
+    cext = overlay_tar(os.path.join(raw, 'units', 'units-content.tar'), os.path.join(snap, 'units'))
+    if cext['files']:
+        ext['content_files'] = cext['files']
     for f in ('dirs.txt', 'listing.txt'):
         src = os.path.join(raw, 'units', f)
         if os.path.isfile(src):

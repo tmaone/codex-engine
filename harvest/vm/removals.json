@@ -232,6 +232,18 @@
     "reason": "case-collision alias on the case-insensitive macOS host: the container's dev-libs/openssl 3.5.10 man3 ships the name as a .so alias (OPENSSL_VERSION_MINOR/OPENSSL_version_build_metadata/OSSL_TRACE_BEGIN spellings); the VM's dev-libs/openssl 3.6.x man tar carries the other case spelling, organize keeps one and the VM snapshot stores man3/OSSL_trace_string.3ossl; both spellings alias the same page"
    }
   ],
+  "nixos": [
+   {
+    "kind": "doc",
+    "name": "man3/_Exit.3",
+    "reason": "case-collision alias on the case-insensitive macOS host: glibc's man page is man3/_Exit.3.gz in the container profile (glibc 2.44-79 as installed by nix-env) and man3/_exit.3.gz in the default NixOS system's glibc man output; the VM snapshot stores man3/_exit.3.gz (same page: _Exit(3)/_exit(3))"
+   },
+   {
+    "kind": "doc",
+    "name": "man3/sd_id128_to_string.3",
+    "reason": "systemd man page naming: the container profile carried the lowercase alias sd_id128_to_string.3; the VM's systemd man output ships the uppercase page man3/SD_ID128_TO_STRING.3.gz (the page is present, different spelling)"
+   }
+  ],
   "opensuse-tumbleweed": [
    {
     "kind": "program",

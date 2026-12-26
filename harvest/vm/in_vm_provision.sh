@@ -326,6 +326,77 @@ emerge)
     apt_step quiet mandb --quiet
   fi
   ;;
+
+nix)
+# ---- NixOS (2-R59): owner = nix; the installed set is the system path profile
+# (`nix-env -q -p /run/current-system/sw`, name-version lines).  The image is a default
+# minimal NixOS built from the container snapshot's nixpkgs channel revision
+# (26.11.2320.ff8c1669a92f).  The container frame (37 corePackages/defaultPackages +
+# 47 system + 7 image-default attrs, plus the 5 doc attrs) goes into
+# /etc/nixos/configuration.nix (environment.systemPackages) and the system is rebuilt with
+# `nixos-rebuild switch` — the nixpkgs source store path is in the image (nix.nixPath),
+# so the rebuild evaluates <nixpkgs> with no channel fetch.  nix has no doc-stripping:
+# the docs arrive with the packages (share/man, share/info, share/doc linked into
+# /run/current-system/sw by environment.pathsToLink).
+  nix --version 2>&1 | head -1 >"$OUT/meta/pkgmgr"
+  nix_sys_pkgs >"$OUT/meta/packages_before.tsv"
+  echo "base packages: $(grep -c '' "$OUT/meta/packages_before.tsv")"
+  cp /etc/nixos/configuration.nix "$OUT/meta/configuration.before.nix" 2>/dev/null || true
+  cp /etc/os-release "$OUT/meta/os-release" 2>/dev/null || true
+  # the nixpkgs source the image was built from = <nixpkgs> of the running system
+  NIXPKGS=$(ls -d /nix/store/*-source/nixos 2>/dev/null | head -1 | sed 's,/nixos$,,')
+  echo "$NIXPKGS" >"$OUT/meta/nixpkgs-path.txt"
+  echo "nixpkgs source: ${NIXPKGS:-NOT FOUND}"
+  FRAME_DOC="$(cat "$HARVEST_DIR/frame_packages.txt") $(cat "$HARVEST_DIR/doc_packages.txt")"
+  if grep -q 'environment.systemPackages = \[ \];' /etc/nixos/configuration.nix; then
+    sed -i "s|^  environment.systemPackages = \[ \];|  environment.systemPackages = with pkgs; [ $FRAME_DOC ];|" \
+      /etc/nixos/configuration.nix
+    echo "-- configuration.nix: environment.systemPackages = the container frame ($(echo $FRAME_DOC | wc -w | tr -d ' ') attrs)"
+  else
+    echo "-- configuration.nix already carries environment.systemPackages (kept)"
+  fi
+  grep -n 'environment.systemPackages' /etc/nixos/configuration.nix | head -2 >"$OUT/meta/configuration.patch.txt" 2>&1 || true
+  cp /etc/nixos/configuration.nix "$OUT/meta/configuration.after.nix" 2>/dev/null || true
+  apt_step show env NIX_PATH="nixpkgs=$NIXPKGS nixos-config=/etc/nixos/configuration.nix" nixos-rebuild switch
+  nix_sys_pkgs >"$OUT/meta/packages.tsv"
+  # descriptions + versions of the frame/doc attrs, from the nixpkgs metadata of the source
+  # the image was built from (nixpkgs attr eval — the container snapshot's descriptions came
+  # from `nix-env -q --json --meta` on its profile; NixOS's system path has no manifest, so
+  # the attr list is the frame itself).  Base default-system packages: no description.
+  JQ=/run/current-system/sw/bin/jq
+  [ -x "$JQ" ] || JQ=$(command -v jq 2>/dev/null || true)
+  _list=$(echo $FRAME_DOC | tr ' ' '\n' | sed 's/^/"/; s/$/"/' | tr '\n' ' ')
+  nix-instantiate --eval --strict --json -E \
+    "let p = import <nixpkgs> {}; as = [ \"$_list\" ]; in map (a: { name = p.\${a}.name or a; attr = a; version = p.\${a}.version or \"\"; description = p.\${a}.meta.description or \"\"; }) as" \
+    >"$OUT/meta/attr-meta.json" 2>"$OUT/meta/attr-meta.err" || true
+  if [ -s "$OUT/meta/attr-meta.json" ] && [ -n "$JQ" ]; then
+    "$JQ" -r '.[] | [.name, .description] | @tsv' "$OUT/meta/attr-meta.json" | LC_ALL=C sort >"$OUT/meta/descriptions.tsv"
+    "$JQ" -r '.[] | [.attr, .version] | @tsv' "$OUT/meta/attr-meta.json" | LC_ALL=C sort >"$OUT/meta/versions.tsv"
+  fi
+  # repository package-name universe: the nixpkgs top-level attribute names
+  # (`builtins.attrNames (import <nixpkgs> {})` — one eval, ~29k attributes in 1 s); if the
+  # evaluation does not finish the source-derived attribute names are recorded instead
+  nix-instantiate --eval --strict --json -E "builtins.attrNames (import <nixpkgs> {})" \
+    >"$OUT/meta/nixpkgs-attrs.json" 2>"$OUT/meta/nixpkgs-attrs.err" &
+  _npid=$!
+  _w=0
+  while kill -0 "$_npid" 2>/dev/null && [ "$_w" -lt 420 ]; do sleep 5; _w=$((_w + 5)); done
+  if kill -0 "$_npid" 2>/dev/null; then kill "$_npid" 2>/dev/null; echo "attr eval timeout after ${_w}s"; fi
+  if [ -s "$OUT/meta/nixpkgs-attrs.json" ] && [ -x /run/current-system/sw/bin/jq ]; then
+    /run/current-system/sw/bin/jq -r '.[]' "$OUT/meta/nixpkgs-attrs.json" | LC_ALL=C sort -u >"$OUT/meta/repo_pkgnames.txt"
+    echo "repo names: nixpkgs attrNames (nix-instantiate eval)"
+  else
+    { [ -n "$NIXPKGS" ] && grep -oE "^  [a-zA-Z_][a-zA-Z0-9_'-]* =" "$NIXPKGS/pkgs/top-level/all-packages.nix" | sed "s/ =//; s/^  //"
+      [ -n "$NIXPKGS" ] && ls "$NIXPKGS/pkgs/by-name"/*/*/package.nix 2>/dev/null | awk -F/ '{print $(NF-2)}'
+    } | LC_ALL=C sort -u >"$OUT/meta/repo_pkgnames.txt"
+    echo "-- attr eval did not complete; repo names from the nixpkgs source tree: $(grep -c '' "$OUT/meta/repo_pkgnames.txt")"
+  fi
+  wc -l <"$OUT/meta/repo_pkgnames.txt" | tr -d ' ' >"$OUT/meta/apt_pkgnames_count.txt"
+  cp "$OUT/meta/repo_pkgnames.txt" "$OUT/meta/apt_pkgnames.txt" 2>/dev/null || true
+  if command -v mandb >/dev/null 2>&1; then
+    apt_step quiet mandb --quiet
+  fi
+  ;;
 *)
   echo "PROVISION-FAIL: unknown owner '$OWNER'"; exit 3 ;;
 esac

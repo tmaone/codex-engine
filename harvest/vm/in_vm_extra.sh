@@ -127,6 +127,19 @@ case "$OWNER" in
     fi
     fact emerge_version "$(emerge --version 2>/dev/null | head -1)"
     ;;
+  nix)
+    # NixOS (2-R59): installed set = the system path profile (`nix-env -q -p
+    # /run/current-system/sw`); the universe = the nixpkgs attribute names the provisioner
+    # recorded (repo_pkgnames.txt in the provision / capture output)
+    nix_sys_pkgs | wc -l | tr -d ' ' >"$M/vm-installed-count.txt"
+    fact installed_packages "$(cat "$M/vm-installed-count.txt")"
+    for _f in "$OUT/meta/repo_pkgnames.txt" /var/tmp/codex-out.prov/meta/repo_pkgnames.txt \
+              /var/tmp/codex-prov/meta/repo_pkgnames.txt; do
+      [ -f "$_f" ] && { fact repo_pkg_names "$(grep -c '' "$_f")"; break; }
+    done
+    fact nix_version "$(nix --version 2>/dev/null)"
+    fact nixos_version "$(nixos-version 2>/dev/null)"
+    ;;
 esac
 # ---- block devices / filesystem -------------------------------------------
 df -h / >"$M/vm-df.txt" 2>&1 || true

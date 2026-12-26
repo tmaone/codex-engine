@@ -7,6 +7,7 @@
 set -u
 OUT=${OUT:-/var/tmp/codex-out.prov}
 HARVEST_DIR=${HARVEST_DIR:-/tmp/codex-harvest}
+. "$HARVEST_DIR/vm_common.sh"
 . "$HARVEST_DIR/cfg.env"
 LOG=$OUT/apt.log
 TAB=$(printf '\t')
@@ -30,6 +31,12 @@ package_available() {
     emerge) ls -d /var/db/pkg/"$1"-* >/dev/null 2>&1 || \
             grep -q "^CPV: $1-" /var/cache/binhost/gentoo/Packages 2>/dev/null || \
             ( [ -f /var/cache/binhost/gentoo/Packages.gz ] && gzip -dc /var/cache/binhost/gentoo/Packages.gz 2>/dev/null | grep -q "^CPV: $1-" ) ;; 
+    nix)  # NixOS: the name is a profile package name (name-version); its attribute name is the
+          # name without the version — available when the provisioner's nixpkgs attr name
+          # universe (repo_pkgnames.txt) carries it
+          _a=$(echo "$1" | sed -E 's/-[0-9].*$//')
+          grep -qx "$_a" /var/tmp/codex-out.prov/meta/repo_pkgnames.txt 2>/dev/null || \
+          grep -qx "$_a" /var/tmp/codex-prov/meta/repo_pkgnames.txt 2>/dev/null ;;
     *)    return 1 ;;
   esac
 }
@@ -41,6 +48,9 @@ pkg_version() {
     pacman) _v=$(pacman -Q "$1" 2>/dev/null | awk '{print $2}'); echo "${_v:-absent}" ;;
     apk)  _v=$(apk list --installed "$1" 2>/dev/null | head -1 | awk '{print $1}' | sed "s/^$1-//"); echo "${_v:-absent}" ;;
     emerge) _v=$(ls -d /var/db/pkg/"$1"-* 2>/dev/null | head -1 | sed "s#^/var/db/pkg/$1-##"); echo "${_v:-absent}" ;;
+    nix)  _n=$(echo "$1" | sed -E 's/-[0-9].*$//')
+          _v=$(nix_sys_pkgs | grep -E "^${_n}-[0-9]" | head -1 | sed -E "s/^${_n}-//")
+          echo "${_v:-absent}" ;;
     *)    echo absent ;;
   esac
 }
@@ -77,6 +87,9 @@ pkg_dump() {
       done
       LC_ALL=C sort -o "$OUT/meta/descriptions.tsv" "$OUT/meta/descriptions.tsv" 2>/dev/null || true
       ;;
+    nix)
+      nix_sys_pkgs >"$OUT/meta/packages.tsv"
+      ;;
   esac
 }
 
@@ -88,6 +101,7 @@ align_label() {
     pacman) echo "pacman -S --noconfirm --needed" ;;
     apk) echo "apk add --no-cache" ;;
     emerge) echo "env USE=-systemd ACCEPT_KEYWORDS=~arm64 emerge --getbinpkg --usepkgonly --binpkg-respect-use=n -q --noreplace" ;;
+    nix) echo "nixos-rebuild switch (configuration.nix environment.systemPackages)" ;;
   esac
 }
 
@@ -130,6 +144,18 @@ if [ -s "$A/installable.txt" ]; then
     emerge)
       USE="-systemd -sendmail -selinux" ACCEPT_KEYWORDS="~arm64" emerge --getbinpkg --usepkgonly --binpkg-respect-use=n \
         --quiet-build=y -q --noreplace $PKGS >>"$LOG" 2>&1
+      rc=$?
+      ;;
+    nix)
+      PKGATTRS=""
+      for p in $PKGS; do PKGATTRS="$PKGATTRS $(echo "$p" | sed -E 's/-[0-9].*$//')"; done
+      if grep -q 'environment.systemPackages = \[ \];' /etc/nixos/configuration.nix; then
+        sed -i "s|^  environment.systemPackages = \[ \];|  environment.systemPackages = with pkgs; [ $PKGATTRS ];|" /etc/nixos/configuration.nix
+      elif grep -q 'environment.systemPackages = with pkgs; \[ ' /etc/nixos/configuration.nix; then
+        sed -i "s|^  environment.systemPackages = with pkgs; \[ \(.*\) \];|  environment.systemPackages = with pkgs; [ \1 $PKGATTRS ];|" /etc/nixos/configuration.nix
+      fi
+      NIXPKGS=$(ls -d /nix/store/*-source/nixos 2>/dev/null | head -1 | sed 's,/nixos$,,')
+      env NIX_PATH="nixpkgs=$NIXPKGS nixos-config=/etc/nixos/configuration.nix" nixos-rebuild switch >>"$LOG" 2>&1
       rc=$?
       ;;
     *) rc=3 ;;

@@ -1,0 +1,193 @@
+{
+ "capture_date": "2026-12-26",
+ "curated_bytes": 436866733,
+ "docs": {
+  "completions_attached": 420,
+  "doc_files": 1173,
+  "info": 56,
+  "os_man_pages": 8157,
+  "parse_ready": true,
+  "sections": {
+   "man0": 1,
+   "man1": 1272,
+   "man2": 540,
+   "man2const": 362,
+   "man2type": 10,
+   "man3": 4349,
+   "man3attr": 4,
+   "man3const": 18,
+   "man3head": 3,
+   "man3type": 88,
+   "man4": 41,
+   "man5": 362,
+   "man6": 1,
+   "man7": 216,
+   "man8": 889,
+   "man9": 1
+  }
+ },
+ "family": "nixos",
+ "finished": "2026-12-26T07:33:26Z",
+ "packages": {
+  "apt_manual": null,
+  "apt_pkgnames": null,
+  "installed": "579",
+  "repo_pkg_names": "28879"
+ },
+ "pin": {
+  "image_url": "https://releases.nixos.org/nixos/26.11/nixos-26.11.2320.ff8c1669a92f/nixexprs.tar.xz",
+  "release": "26.11.2320.ff8c1669a92f",
+  "release_date": "2026-12-26",
+  "sha256": "13b59b2119d30e0a7ac7dc544149bc4710a624ea7e7deaa089314d5a6d8d907f",
+  "template": null
+ },
+ "programs": {
+  "added_for_docs": 0,
+  "help_forms": 10,
+  "owner_db": "nix",
+  "system_internal": 0,
+  "total": 1048,
+  "unique_names": 1048,
+  "with_help_capture": 994,
+  "with_man": 953
+ },
+ "protocol": "32 \u00a74 (capture)",
+ "raw_bytes": 280520139,
+ "recorded_at": "2026-12-26T07:47:34Z",
+ "round": "2-R52",
+ "services": {
+  "by_manager": {
+   "systemd": 227
+  },
+  "etc": {
+   "bytes": 24278,
+   "content_copied": 18,
+   "entries": 144,
+   "files": 30,
+   "restricted": 7,
+   "symlinks": 114,
+   "top_dirs": {
+    ".clean": 1,
+    ".pwd.lock": 1,
+    ".updated": 1,
+    "NIXOS": 1,
+    "bash_logout": 1,
+    "bashrc": 1,
+    "binfmt.d": 1,
+    "cloud": 2,
+    "dbus-1": 1,
+    "default": 1,
+    "dhcpcd.exit-hook": 1,
+    "environment": 1,
+    "environment.d": 1,
+    "fonts": 1,
+    "fstab": 1,
+    "gai.conf": 1,
+    "modprobe.d": 5,
+    "nix": 2,
+    "pam.d": 20,
+    "ssh": 12,
+    "ssl": 3,
+    "sysctl.d": 4,
+    "systemd": 18,
+    "tmpfiles.d": 17,
+    "udev": 2
+   }
+  },
+  "recorded": 227,
+  "units_extract": {
+   "content_files": 323,
+   "dirs": 12,
+   "files": 12,
+   "skipped": 0,
+   "symlinks": 57
+  }
+ },
+ "snapshot": "nixos-arm64-2026-12-26",
+ "source": "vm",
+ "started": "2026-12-26T07:32:05Z",
+ "subcommands": {
+  "depth2_candidates": 15,
+  "depth2_nodes_with_candidates": 1,
+  "depth2_tasks_pending": 0,
+  "empty_all_streams": 4,
+  "help_like_depth1": 464,
+  "help_like_depth2": 45,
+  "nodes_depth1": 185,
+  "nodes_depth1_with_any_help_like": 180,
+  "nodes_depth2": 15,
+  "nodes_depth2_with_any_help_like": 15,
+  "probes_depth1": 740,
+  "probes_depth2": 60,
+  "programs_probed": 23,
+  "records": 800,
+  "timeouts": 2,
+  "truncated": 0
+ },
+ "system": {
+  "areas": {
+   "devices": {
+    "bytes": 152549,
+    "entries": 8,
+    "files": 8
+   },
+   "etc-extra": {
+    "bytes": 50552,
+    "entries": 4,
+    "files": 10
+   },
+   "kernel": {
+    "bytes": 408717,
+    "entries": 12,
+    "files": 12
+   },
+   "logging": {
+    "bytes": 15958,
+    "entries": 7,
+    "files": 7
+   },
+   "network": {
+    "bytes": 3514,
+    "entries": 15,
+    "files": 15
+   },
+   "packages": {
+    "bytes": 17685658,
+    "entries": 12,
+    "files": 12
+   },
+   "pam": {
+    "bytes": 13130,
+    "entries": 10,
+    "files": 10
+   },
+   "state": {
+    "bytes": 162608,
+    "entries": 19,
+    "files": 19
+   },
+   "time": {
+    "bytes": 1231,
+    "entries": 10,
+    "files": 10
+   }
+  },
+  "cmdline": "initrd=\\EFI\\nixos\\p5rmq5fzrkv6alkm4183b2g71mmh7yl6-initrd-linux-6.18.67-initrd.efi init=/nix/store/g2khwblw3lfjnmgn8k2rymrjrgad4g3c-nixos-system-nixos-26.11.2320.ff8c1669a92f/init console=ttyAMA0 console=hvc0 root=fstab loglevel=4 lsm=landlock,yama,bpf ",
+  "etc_extra_entries": "41",
+  "init": "systemd",
+  "kernel": "6.18.67",
+  "locale": "",
+  "locales_available": "4",
+  "modprobe_files": "6",
+  "modules_loaded": "40",
+  "net_interfaces": "3",
+  "pam_modules": "44",
+  "pam_profiles": "20",
+  "sys_class_count": "75",
+  "sysctl_keys": "1071",
+  "systemd_state": "degraded",
+  "timezone": "/nix/store/axq197qw5qcwvgs6bpnxndhj5v4xa31p-tzdata-2026f/share/zoneinfo/UTC",
+  "udev_rule_files": "55"
+ },
+ "vm": "codex-nixos"
+}

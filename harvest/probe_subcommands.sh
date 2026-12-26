@@ -17,7 +17,7 @@ PAR=${PAR:-6}
 SELF=$0
 OUT=${OUT:-/out}
 # deny: destructive / state-changing programs are never invoked (R-PROG-10, same list as in_container.sh)
-DENY=" rm rmdir dd mkfs mkfs.ext4 shutdown reboot halt poweroff kill killall killall5 pkill su sudo login passwd chpasswd useradd userdel groupadd groupdel vipw visudo mount umount fdisk parted swapon swapoff modprobe insmod lsmod init telinit linuxrc systemctl service crontab at batch chmod chown setfacl restorecon semanage sestatus update-alternatives dpkg-reconfigure apt-get apt dnf yum zypper pacman apk emerge portage ninja iptables nft sysctl halt.sh revdep-rebuild.sh openrc-shutdown openrc-init eselect etc-update dispatch-conf env-update emerge-webrsync"
+DENY=" rm rmdir dd mkfs mkfs.ext4 shutdown reboot halt poweroff kill killall killall5 pkill su sudo login passwd chpasswd useradd userdel groupadd groupdel vipw visudo mount umount fdisk parted swapon swapoff modprobe insmod lsmod init telinit linuxrc systemctl service crontab at batch chmod chown setfacl restorecon semanage sestatus update-alternatives dpkg-reconfigure apt-get apt dnf yum zypper pacman apk emerge portage ninja iptables nft sysctl halt.sh revdep-rebuild.sh openrc-shutdown openrc-init eselect etc-update dispatch-conf env-update emerge-webrsync nixos-rebuild nixos-install nixos-enter nixos-build-vms switch-to-configuration nix-collect-garbage nix-channel nix-store nix-daemon nix-env nix-copy-closure nix-prefetch-url nix-prefetch-git nix-hash nix-optimise"
 
 run_task() {
   name=$1; path=$2; sub=$3; sub2=$4; fid=$5

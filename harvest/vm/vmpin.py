@@ -199,6 +199,68 @@ FAMILIES = {
             "rejected": "Lima experimental/gentoo.yaml has no aarch64 image (one x86_64 qemu/amd64 openstack image: gentoo-openstack-amd64-default-latest.qcow2, no digest, vmType qemu); the only official aarch64 cloud image (di-arm64-cloudinit-20261220T234601Z.qcow2, sha256 f0f7263f18b4c0bb7021e46aa1e124658f3730c9171d6ae7217ed4e4c6e42451) is systemd-profile (make.profile -> 23.0/systemd, sys-apps/systemd-261.2)",
         },
     },
+    "nixos": {
+        "distro": "nixos", "version": "26.11", "owner": "nix",
+        # no Lima template exists for NixOS (/opt/homebrew/share/lima/templates has none) —
+        # the image is built (below), the generated YAML carries no `base:` template
+        "template": None, "expected_version_id": "26.11",
+        "container_snapshot": "nixos-system-26.11-arm64-2026-12-23",
+        # container frame (harvest/prep-nixos-system.sh): the nixos/nix:latest image default
+        # profile (16 packages) + ONE nix-env -iA call with 89 attrs = 37 frame attrs
+        # (environment.corePackages + defaultPackages + network-interfaces corePackages) +
+        # 47 system attrs (systemd, nixos-* tools, base.nix installer tools, filesystem tools)
+        # + 5 doc attrs; nixpkgs-unstable channel 26.11, git ff8c1669a92f.  95 profile packages.
+        "frame_packages": [
+            # 37 frame attrs (container nix-frame-attrs.txt)
+            "acl", "attr", "bashInteractive", "bzip2", "coreutils-full", "cpio", "curl",
+            "diffutils", "findutils", "gawk", "getent", "getconf", "gnugrep", "gnupatch",
+            "gnused", "gnutar", "gzip", "xz", "less", "libcap", "ncurses", "netcat", "mkpasswd",
+            "procps", "su", "time", "util-linux", "which", "zstd", "perl", "rsync", "strace",
+            "host", "hostname", "iproute2", "iputils", "nettools",
+            # 47 system attrs (container nix-system-attrs.txt)
+            "systemd", "nixos-rebuild", "nixos-install", "nixos-enter", "nixos-option",
+            "nixos-build-vms", "w3m-nographics", "testdisk", "ms-sys", "efibootmgr", "efivar",
+            "parted", "gptfdisk", "ddrescue", "ccrypt", "cryptsetup", "vim", "fuse3",
+            "sshfs-fuse", "socat", "screen", "tcpdump", "sdparm", "hdparm", "smartmontools",
+            "pciutils", "usbutils", "nvme-cli", "unzip", "zip", "jq", "e2fsprogs", "dosfstools",
+            "xfsprogs", "btrfs-progs", "f2fs-tools", "ntfs3g", "cifs-utils", "shadow", "sudo",
+            "dbus", "kmod", "logrotate", "file", "psmisc", "cronie", "gnupg",
+            # the 7 image-default packages not already in the 37 frame attrs (the nixos/nix
+            # image's default profile: nix-env -q on the container image) — attr names:
+            # gitMinimal (name git-minimal-*), cacert (name nss-cacert-*)
+            "gitMinimal", "iana-etc", "man-db", "nix", "cacert", "openssh", "wget",
+        ],
+        "doc_packages": ["man-pages", "texinfoInteractive", "bash-completion", "zsh", "fish"],
+        "doc_package_versions_expected": {"man-pages": "6.20", "texinfo": "7.3",
+                                          "bash-completion": "2.18.0", "zsh": "5.9.2",
+                                          "fish": "4.9.3"},
+        # nix has no doc-stripping: the docs come with the packages (share/man, share/info,
+        # share/doc linked into /run/current-system/sw by environment.pathsToLink)
+        "docs_suppression_file": None,
+        # NixOS 26.11 aarch64 publishes ONLY install ISOs (releases.nixos.org: nixos-minimal +
+        # nixos-graphical, 1.84 / 4.03 GB, sha256 pinned) — no cloud image, no qcow2, no OVA
+        # — and Lima ships no nixos template.  The image is therefore built from the SAME
+        # nixpkgs revision the container snapshot came from (26.11.2320.ff8c1669a92f) with
+        # nixpkgs' own image builder (nixos/lib/make-disk-image.nix) and a default minimal
+        # NixOS configuration (harvest/vm/nixos_img/configuration.nix): systemd-boot on the
+        # ESP, ext4 root by label, systemd PID 1, growPartition, sshd + the Lima user.
+        "local_image": {
+            "image_file": "nixos-26.11.2320-aarch64-cloudimg-2026-12-26.qcow2",
+            "resolved_by": "built-from-nixpkgs-system-closure",
+            "release": "26.11.2320.ff8c1669a92f", "release_date": "2026-12-26",
+            "source_tarball_url": "https://releases.nixos.org/nixos/26.11/nixos-26.11.2320.ff8c1669a92f/nixexprs.tar.xz",
+            "source_tarball_mirror": "https://nix-releases.s3.amazonaws.com/nixos/26.11/nixos-26.11.2320.ff8c1669a92f/nixexprs.tar.xz",
+            "source_tarball_file": "nixexprs-26.11.2320.ff8c1669a92f.tar.xz",
+            "source_tarball_sha256": "83f014a327ca46babc95c3a8dd0bd04a042a3bd763b7a163d644e7d37d2752f7",
+            "source_tarball_bytes": 43268176,
+            "source_tarball_date": "2026-12-26",
+            "builder": "harvest/vm/nixos_img_build.sh",
+            "lima_user": {"name": "mds", "home": "/home/mds", "shell": "/run/current-system/sw/bin/bash"},
+            "layout": "GPT: 260 MiB FAT32 ESP (systemd-boot: EFI/BOOT/BOOTAA64.EFI + EFI/systemd/systemd-bootaa64.efi, loader/entries/nixos.conf -> EFI/nixos/kernel.efi + initrd.efi, options init=/nix/store/...-nixos-system-nixos-26.11.2320.ff8c1669a92f/init) + 6 GiB ext4 root labelled nixos (growPartition/autoResize to Lima's 28 GiB disk); the closure is registered into the image's /nix/var/nix/db with `nix-env --store <root>` (the chroot store nixos-install uses); default minimal configuration.nix (no GUI, no desktop) at /etc/nixos/configuration.nix; systemd PID 1, sshd (key-only), DHCP, the Lima user mds (wheel, NOPASSWD sudo) with the host's Lima public key baked in /home/mds/.ssh/authorized_keys (no cloud-init), no ssh host keys / empty machine-id, root channel = the 26.11.2320.ff8c1669a92f nixpkgs source and nix.nixPath = it so nixos-rebuild works in the VM",
+            "provenance": "official nixpkgs 26.11 channel (nixos-26.11.2320.ff8c1669a92f, git ff8c1669a92f2e940794464130164ea73ed8c9a6 — the container snapshot's channel revision): the system toplevel is built from that source inside the nixos/nix:latest container (closure from cache.nixos.org, nothing compiled) and the disk image is assembled by harvest/vm/nixos_img/assemble_image.sh (nix-env --store chroot store, systemd-boot on the ESP, mke2fs -d)",
+            "rejected": "NixOS 26.11 aarch64 has no cloud/qcow2/OVA image — releases.nixos.org/nixos/26.11/nixos-26.11.2320.ff8c1669a92f/ carries only nixos-minimal-26.11.2320.ff8c1669a92f-aarch64-linux.iso (1842065408 B, sha256 eec62be2eeb9cb96eba5328bdeda56f22bc577de11b49fb349bb2b5214779cbd) and nixos-graphical-…-aarch64-linux.iso (4033630208 B) + nixexprs.tar.xz; Lima has no nixos template (/opt/homebrew/share/lima/templates)",
+        },
+    },
 }
 
 
@@ -329,11 +391,11 @@ def cmd_pin(family, update=False, no_download=False):
         cfg = {"distro": distro, "version": family.split("-", 1)[1] if "-" in family else "rolling",
                "owner": None, "template": family + ".yaml", "expected_version_id": None,
                "container_snapshot": None, "frame_packages": [], "doc_packages": []}
-    tname = cfg.get("template") or (family + ".yaml")
-    tpath = find_template(tname)
-    if not tpath:
+    tname = cfg["template"] if "template" in cfg else (family + ".yaml")
+    tpath = find_template(tname) if (tname or not cfg.get("local_image")) else None
+    if not tpath and not cfg.get("local_image"):
         raise SystemExit("no Lima template for %s (%s) under %s" % (family, tname, TEMPLATES))
-    images = load_template_images(tpath)
+    images = load_template_images(tpath) if tpath else []
     pins = load_pins()
 
     # ---- a family whose image is BUILT from an official rootfs tarball (archlinux, 2-R55):
@@ -363,6 +425,7 @@ def cmd_pin(family, update=False, no_download=False):
             "doc_package_versions_expected": cfg.get("doc_package_versions_expected", {}),
             "docs_suppression_file": cfg.get("docs_suppression_file"),
             "local_path": os.path.relpath(local, REPO),
+            "lima_user": cfg_local.get("lima_user"),
             "digest_source": "built-at-pin:sha256 of the derived qcow2 (Lima verifies this)",
             "built_image": {
                 "builder": cfg_local["builder"], "layout": cfg_local["layout"],

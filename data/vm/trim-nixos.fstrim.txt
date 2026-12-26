@@ -1,0 +1,2 @@
+/boot: 163.1 MiB (170977280 bytes) trimmed on /dev/vda1
+/: 23.7 GiB (25439862784 bytes) trimmed on /dev/vda2

@@ -31,17 +31,30 @@ PINS = os.path.join(HERE, "pins.json")
 ARCH_RE = re.compile(r"^(noarch|aarch64|x86_64|arm64|i686|ppc64le|s390x|riscv64|all)$")
 
 
-def installed(path):
+def installed(path, nix=False):
     """name -> version of the installed set.  Understands dpkg (4 cols, Status last),
     apt (2 cols), rpm (`rpm -qa --qf '%{NAME}\\t%{VERSION}-%{RELEASE}\\t%{ARCH}\\t%{VENDOR}'`),
-    pacman (`pacman -Q`: `name version`, whitespace separated) and apk (`apk info -v`:
-    one `name-version-release` token per line — the alpine container frame)."""
+    pacman (`pacman -Q`: `name version`, whitespace separated), apk (`apk info -v`:
+    one `name-version-release` token per line — the alpine container frame) and nix
+    (`nix-env -q`: `name-version`, no release suffix — the nixos container frame and VM)."""
     out = {}
     for line in open(path, encoding="utf-8", errors="replace"):
         line = line.rstrip("\n")
         if not line.strip():
             continue
         p = line.split("\t")
+        if nix and len(p) == 1:
+            # nix profiles (2-R59): `nix-env -q` lines are "name-version" (no release); the
+            # container's nix-profile.txt has several sections (`## nix-env -q`,
+            # `## nix-env -q --out-path` with per-output store paths, ...) — take the first
+            # token of each line, skip the `##` headings and any non-package text
+            tok = line.split()[0] if line.split() else ""
+            if (not tok or tok.startswith("#") or ":" in tok
+                    or not re.match(r"^[A-Za-z0-9]", tok)):
+                continue
+            m = re.match(r"^(.+?)-(\d[^\s]*)$", tok)
+            out[m.group(1) if m else tok] = m.group(2) if m else ""
+            continue
         if len(p) == 1:
             p = line.split()          # pacman -Q: "name version"
             if len(p) == 1:
@@ -49,12 +62,20 @@ def installed(path):
                 # `ls -d /var/db/pkg/*/*`: "category/name-version(-rN)" (2-R58)
                 m = re.match(r"^(.+?)-([^-]+-r\d+)$", p[0]) or \
                     re.match(r"^([a-z0-9-]+/[A-Za-z0-9_.+-]+)-(\d[^-]*(?:-r\d+)?)$", p[0])
+                if not m and nix:
+                    # nix `nix-env -q` (2-R59): "coreutils-full-9.12", "getconf-glibc-2.44-79",
+                    # "nixos-build-vms" (no version -> name only)
+                    m = re.match(r"^(.+?)-(\d[^\s]*)$", p[0])
+                    if not m:
+                        if not p[0].startswith("#"):
+                            out[p[0]] = ""
+                        continue
                 if m:
                     out[m.group(1)] = m.group(2)
                 continue
         if len(p) < 2:
             continue
-        if ("install ok installed" in line or len(p) == 2 or p[-1].startswith("ii")
+        if (("install ok installed" in line) or len(p) == 2 or p[-1].startswith("ii")
                 or (len(p) == 4 and ARCH_RE.match(p[2]))):
             out[p[0]] = p[1]
     return out
@@ -69,14 +90,25 @@ def main():
     if not csnap:
         print(json.dumps({"target": None, "verdict": "no-container-snapshot"}))
         return
-    cfile = os.path.join(REPO, "data", pins.get("container_snapshot_root") or "programs", csnap,
-                         "os", "package-db", "packages.tsv")
-    if not os.path.isfile(cfile):
-        cfile = os.path.join(REPO, "data", "programs", csnap, "os", "package-db", "packages.tsv")
-    if not os.path.isfile(cfile):
-        cfile = os.path.join(REPO, "data", "container-extension", csnap, "os", "package-db", "packages.tsv")
-    c = installed(cfile)
-    v = installed(vm_tsv)
+    cdirs = [os.path.join(REPO, "data", pins.get("container_snapshot_root") or "programs", csnap, "os", "package-db"),
+             os.path.join(REPO, "data", "programs", csnap, "os", "package-db"),
+             os.path.join(REPO, "data", "container-extension", csnap, "os", "package-db")]
+    # nixos (2-R59): the container snapshot has no packages.tsv — its package DB is the nix
+    # profile list (`nix-env -q`, os/package-db/nix-profile.txt, 95 packages)
+    cfile = None
+    for cd in cdirs:
+        for cand in ("packages.tsv", "nix-profile.txt", "nix-profile-packages.txt"):
+            p = os.path.join(cd, cand)
+            if os.path.isfile(p):
+                cfile = p
+                break
+        if cfile:
+            break
+    if not cfile:
+        raise SystemExit("no container package DB for %s (looked in %s)" % (csnap, ", ".join(cdirs)))
+    nix = pins.get("owner") == "nix"
+    c = installed(cfile, nix=nix)
+    v = installed(vm_tsv, nix=nix)
     # documented container-image-only packages (harvest/vm/frame_exclusions.json): the container
     # frame's own identity/split packages conflict with the VM's packages and cannot exist there
     excl = {}

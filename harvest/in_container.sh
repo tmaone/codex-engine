@@ -79,11 +79,24 @@ while IFS= read -r rp; do
 done <"$R/reals.txt"
 
 # ---- static documentation corpora ----
+# NixOS (2-R59): there is no /usr/share — the corpora are the symlink farm of the system
+# path (/run/current-system/sw/share/…, each file a symlink into /nix/store).  Tar them
+# dereferenced (-h) under the usr/share/… member names organize.py expects (--transform).
+DOCROOT=/
+if [ "$OWNER" = nix ] && [ ! -d /usr/share/man ] && [ -d /run/current-system/sw/share/man ]; then
+  DOCROOT=/run/current-system/sw
+fi
 for d in usr/share/man usr/local/share/man usr/share/info usr/share/doc usr/share/help \
          usr/share/bash-completion usr/share/zsh usr/share/fish usr/share/doc-base; do
-  [ -d "/$d" ] || continue
   b=$(echo "$d" | tr '/' '_')
-  tar -C / -cf "$R/tar/$b.tar" "$d" 2>/dev/null || echo "tar failed: $d"
+  if [ "$DOCROOT" = / ]; then
+    [ -d "/$d" ] || continue
+    tar -C / -cf "$R/tar/$b.tar" "$d" 2>/dev/null || echo "tar failed: $d"
+  else
+    sub=${d#usr/}
+    [ -d "$DOCROOT/$sub" ] || continue
+    tar -C "$DOCROOT" -h --transform "s,^$sub,$d," -cf "$R/tar/$b.tar" "$sub" 2>/dev/null || echo "tar failed: $d"
+  fi
 done
 for f in usr/share/man/whatis var/cache/man/index.db usr/share/man/whatis.db; do
   [ -f "/$f" ] && cp "/$f" "$R/meta/$(basename "$f")" 2>/dev/null
@@ -116,8 +129,16 @@ case "$OWNER" in
     ls -d /var/db/pkg/*/* 2>/dev/null | sed 's#^/var/db/pkg/##' >"$R/meta/packages.tsv" || true
     ;;
   nix)
-    nix profile list >"$R/meta/nix-profile.txt" 2>/dev/null || true
-    echo "" >"$R/meta/packages.tsv"
+    # NixOS VM (2-R59): the installed set is the system path (/run/current-system/sw, a
+    # buildEnv with manifest.nix) — `nix-env -q -p` prints its packages as name-version.
+    # The container image had no /run/current-system; its profile list is `nix profile list`.
+    if [ -d /run/current-system/sw ]; then
+      nix-env -q -p /run/current-system/sw >"$R/meta/packages.tsv" 2>/dev/null || true
+      nix-env -q -p /run/current-system/sw >"$R/meta/nix-profile.txt" 2>/dev/null || true
+    else
+      nix profile list >"$R/meta/nix-profile.txt" 2>/dev/null || true
+      echo "" >"$R/meta/packages.tsv"
+    fi
     ;;
 esac
 
@@ -129,7 +150,7 @@ printf '%s\n' '--help' '-h' '-help' '-?' '--usage' '-H' 'help' 'h' '?' 'usage' >
 # (it wrote /etc/sudoers.apk-new and replaced sshd's config, so the guest no longer started
 # sshd); update-kernel/mkinitfs rebuild the kernel, lbu* writes the whole rootfs, setup-* are
 # interactive installers.  None of them may be invoked by the help sweep.
-DENY=" rm rmdir dd mkfs mkfs.ext4 shutdown reboot halt poweroff kill killall pkill su sudo login passwd chpasswd useradd userdel groupadd groupdel vipw visudo mount umount fdisk parted swapon swapoff modprobe insmod lsmod init telinit systemctl service crontab at batch chmod chown setfacl restorecon semanage sestatus update-alternatives dpkg-reconfigure apt-get apt dnf yum zypper pacman apk emerge portage ninja iptables nft sysctl grubby grub2-mkconfig grub2-install grub2-switch-to-blscfg kernel-install dracut efibootmgr bootctl mokutil sdbootutil kdumpctl update-conf update-kernel mkinitfs lbu lbu_commit lbu_include lbu_exclude setup-acf setup-alpine setup-apkcache setup-apkrepos setup-bootable setup-cloud-init setup-desktop setup-devd setup-disk setup-dns setup-hostname setup-interfaces setup-keymap setup-lbu setup-mta setup-ntp setup-proxy setup-sshd setup-timezone setup-user setup-wayland-base setup-xen-dom0 setup-xorg-base emerge-webrsync etc-update dispatch-conf env-update fixpackages glsa-check gcc-config eselect halt.sh revdep-rebuild.sh openrc-shutdown openrc-init"
+DENY=" rm rmdir dd mkfs mkfs.ext4 shutdown reboot halt poweroff kill killall pkill su sudo login passwd chpasswd useradd userdel groupadd groupdel vipw visudo mount umount fdisk parted swapon swapoff modprobe insmod lsmod init telinit systemctl service crontab at batch chmod chown setfacl restorecon semanage sestatus update-alternatives dpkg-reconfigure apt-get apt dnf yum zypper pacman apk emerge portage ninja iptables nft sysctl grubby grub2-mkconfig grub2-install grub2-switch-to-blscfg kernel-install dracut efibootmgr bootctl mokutil sdbootutil kdumpctl update-conf update-kernel mkinitfs lbu lbu_commit lbu_include lbu_exclude setup-acf setup-alpine setup-apkcache setup-apkrepos setup-bootable setup-cloud-init setup-desktop setup-devd setup-disk setup-dns setup-hostname setup-interfaces setup-keymap setup-lbu setup-mta setup-ntp setup-proxy setup-sshd setup-timezone setup-user setup-wayland-base setup-xen-dom0 setup-xorg-base emerge-webrsync etc-update dispatch-conf env-update fixpackages glsa-check gcc-config eselect halt.sh revdep-rebuild.sh openrc-shutdown openrc-init nixos-rebuild nixos-install nixos-enter nixos-build-vms switch-to-configuration nix-collect-garbage nix-channel nix-store nix-daemon nix-env nix-copy-closure nix-prefetch-url nix-prefetch-git nix-hash nix-optimise"
 # unique names: first path wins (inode aliases keep their first name entry)
 awk -F'\t' '!seen[$2]++ {print $2 "\t" $1}' "$R/programs_after.tsv" | sort >"$R/names_firstpath.tsv"
 grep -q 'run/current-system/sw/bin' "$R/names_firstpath.tsv" && echo "nix paths present" || true

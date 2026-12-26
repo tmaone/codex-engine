@@ -1,0 +1,21 @@
+{
+ "at": "2026-12-26T07:48:36Z",
+ "disk_file_mib": {
+  "allocated_after": 3874,
+  "allocated_before": 4018,
+  "apparent": 28672,
+  "reclaimed": 144
+ },
+ "family": "nixos",
+ "fstrim_log": "data/vm/trim-nixos.fstrim.txt",
+ "instance_dir_mib": {
+  "after_fstrim_running": 3895,
+  "after_stop": 3895,
+  "before": 4038,
+  "reclaimed": 143
+ },
+ "protocol": "32 \u00a76 (trim)",
+ "round": "2-R52",
+ "vm": "codex-nixos",
+ "vm_state": "stopped (left present for iteration)"
+}

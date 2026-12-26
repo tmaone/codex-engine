@@ -50,7 +50,28 @@ Reports: `docs/2-research/2-R52-vm-pipeline-ubuntu.md` (pipeline, Ubuntu 26.04),
 `docs/2-research/2-R57-vm-alpine.md` (Alpine 3.24, apk + OpenRC, container snapshot under `data/container-extension/`),
 `docs/2-research/2-R58-vm-gentoo.md` (Gentoo arm64, emerge + OpenRC, **built image** from the official stage3
 `openrc` tarball — the Lima `experimental/gentoo.yaml` template is x86_64-only and Gentoo's only aarch64 cloud image
-is systemd-profile).
+is systemd-profile),
+`docs/2-research/2-R59-vm-nixos.md` (NixOS 26.11, `nix` owner, **built image** from the nixpkgs 26.11.2320 closure —
+no aarch64 cloud image exists, no Lima template).
+
+NixOS notes (2-R59): there is **no nixos Lima template** — `vmpin.py` accepts `template: null` with a `local_image`
+pin and `lima_yaml.py` omits `base:` and emits a guest `user:` block (the image carries the Lima user). The image is
+built by `nixos_img_build.sh`: the toplevel from `nixos_img/system.nix` (nixpkgs 26.11.2320.ff8c1669a92f, the container
+snapshot's channel revision) inside the `nixos/nix:latest` container, then `nixos_img/assemble_image.sh` (a
+`nix-env --store <root>` chroot store for the closure + registration, systemd-boot on the ESP, `mke2fs -d` for the ext4
+root, `mcopy` for the ESP, qcow2 on the host). Do **not** use `nixos/lib/make-disk-image.nix` here: its helper VM needs
+`requiredSystemFeatures = kvm` and virtiofsd (`/dev/fuse`), and its `cptofs` (LKL) fails with EINVAL on readdir in the
+staging root. The guest needs `services.cloud-init` (Lima provisions through the cidata ISO), `/bin/bash` (Lima's SSH
+probe runs `/bin/bash -c`; NixOS only has `/bin/sh`), and `nix.nixPath` with both `nixpkgs` and `nixos-config`. NixOS
+has no `/usr/share`: the doc corpora are `/run/current-system/sw/share/*` symlinks (`in_container.sh` tars them
+dereferenced), `/etc/systemd/system/*.service` are store symlinks (units-content.tar overlay in `organize_services.py`),
+PAM modules live in the `linux-pam` store path, and a NixOS system path is a buildEnv with **no manifest.nix** — the
+package set is the closure (`nix_sys_pkgs` in `vm_common.sh`, `nix-store -qR /run/current-system`). `/etc/NIXOS` (the
+empty install marker) is not copied: it case-collides with `/etc/nixos/` on APFS. The shell probe deny list grew by the
+nix state-changers (`nixos-rebuild`, `nixos-install`, `nixos-enter`, `nixos-build-vms`, `switch-to-configuration`,
+`nix-collect-garbage`, `nix-channel`, `nix-store`, `nix-daemon`, `nix-env`, `nix-copy-closure`, `nix-prefetch-url`,
+`nix-prefetch-git`, `nix-hash`, `nix-optimise`). `systemd_state` is `degraded`: `cloud-final.service` fails because
+Lima's own `00-lima.boot.sh` rootless/guest-agent boot scripts exit 1 on NixOS (183 of 184 units active).
 
 Gentoo notes (2-R58): `experimental/gentoo.yaml` sets `vmType: qemu` + `mountType: 9p` (the VZ driver rejects 9p,
 `lima_yaml.py` now pins `mountType: virtiofs` for `vz`); the image is built by `gentoo_img_build.sh` from

@@ -6,6 +6,7 @@
 set -u
 OUT=${OUT:-/var/tmp/codex-out}
 HARVEST_DIR=${HARVEST_DIR:-/tmp/codex-harvest}
+. "$HARVEST_DIR/vm_common.sh"
 . "$HARVEST_DIR/cfg.env"
 S="$OUT/sys"
 for a in state kernel devices network logging pam time packages etc-extra; do mkdir -p "$S/$a"; done
@@ -158,6 +159,12 @@ ls /etc/rsyslog.d >"$S/logging/rsyslog.d-listing.txt" 2>/dev/null || true
 ls -A /etc/pam.d 2>/dev/null | LC_ALL=C sort >"$S/pam/pam.d-listing.txt"
 cat /etc/pam.d/common-auth /etc/pam.d/common-account /etc/pam.d/common-password /etc/pam.d/common-session /etc/pam.d/login /etc/pam.d/sshd /etc/pam.d/su >"$S/pam/pam.d-key-files.txt" 2>&1
 ls /usr/lib/*/security /usr/lib64/security /usr/lib/security /lib/*/security /lib64/security 2>/dev/null | LC_ALL=C sort -u >"$S/pam/pam-modules.txt"
+if [ "${OWNER:-}" = nix ] && [ ! -s "$S/pam/pam-modules.txt" ]; then
+  # NixOS (2-R59): PAM modules live in the linux-pam store path, not under /usr/lib
+  for _d in $(ls -d /nix/store/*-linux-pam-*/lib/security 2>/dev/null | head -2); do
+    ls "$_d" 2>/dev/null
+  done | LC_ALL=C sort -u >"$S/pam/pam-modules.txt"
+fi
 [ -f /etc/pam.conf ] && cp /etc/pam.conf "$S/pam/pam.conf" 2>/dev/null
 cat /etc/login.defs >"$S/pam/login.defs.txt" 2>&1
 ls -la /etc/security >"$S/pam/security-dir.txt" 2>&1
@@ -333,6 +340,30 @@ case "${OWNER:-}" in
     fact binhost_pkg_names "$(grep -c '' "$S/packages/binhost-pkgnames.txt" 2>/dev/null)"
     fact emerge_version "$(emerge --version 2>/dev/null | head -1)"
     ;;
+  nix)
+    # NixOS (2-R59): the installed set is the system path profile (`nix-env -q -p
+    # /run/current-system/sw`); the config is /etc/nixos + /etc/nix/nix.conf; the store is
+    # /nix/store (NixOS has no /var/lib/<pkgmgr>).  The repository universe is the nixpkgs
+    # attribute-name list the provisioner recorded (repo_pkgnames.txt).
+    nix_sys_pkgs >"$S/packages/nix-profile.txt"
+    cp /etc/nixos/configuration.nix "$S/packages/nixos-configuration.nix" 2>/dev/null || true
+    cp /etc/nix/nix.conf "$S/packages/nix.conf.txt" 2>/dev/null || true
+    cp /nix/var/nix/profiles/per-user/root/channels/nixos/programs.sqlite "$S/packages/" 2>/dev/null || true
+    nix --version >"$S/packages/nix-version.txt" 2>&1
+    nixos-version >"$S/packages/nixos-version.txt" 2>&1
+    nix-channel --list >"$S/packages/nix-channels.txt" 2>&1
+    nix-store -q --references /run/current-system 2>/dev/null | LC_ALL=C sort >"$S/packages/nix-system-references.txt" || true
+    nix-store -qR /run/current-system 2>/dev/null | wc -l | tr -d ' ' >"$S/packages/nix-store-closure-count.txt" || true
+    ls -A /nix/store 2>/dev/null | wc -l | tr -d ' ' >"$S/packages/nix-store-paths-count.txt" || true
+    ls -la /nix/var/nix/profiles /nix/var/nix/gcroots >"$S/packages/nix-profiles-listing.txt" 2>&1 || true
+    for _f in /var/tmp/codex-out.prov/meta/repo_pkgnames.txt /var/tmp/codex-prov/meta/repo_pkgnames.txt; do
+      [ -f "$_f" ] && cp "$_f" "$S/packages/repo-pkgnames.txt" && break
+    done
+    fact installed_packages "$(grep -c '' "$S/packages/nix-profile.txt")"
+    fact repo_pkg_names "$(grep -c '' "$S/packages/repo-pkgnames.txt" 2>/dev/null)"
+    fact nix_version "$(head -1 "$S/packages/nix-version.txt")"
+    fact nixos_version "$(head -1 "$S/packages/nixos-version.txt")"
+    ;;
 esac
 
 # ---- extra /etc trees (tar, filtered: no machine-id / no secrets) ---------
@@ -349,6 +380,7 @@ esac
     etc/pacman.conf etc/pacman.d etc/systemd/boot etc/mkinitcpio.conf etc/mkinitcpio.conf.d etc/makepkg.conf \
     etc/zypp etc/apk etc/conf.d etc/init.d etc/runlevels etc/periodic etc/crontabs \
     etc/portage etc/gentoo-release etc/rc.conf etc/kernel etc/modprobe.d etc/sandbox.d etc/udev etc/mke2fs.conf \
+    etc/nixos etc/nix etc/set-environment etc/bashrc etc/nix-registry.json \
     2>"$S/etc-extra/tar.err" ) || true
 ( cd / && tar -tf "$S/etc-extra/etc-extra.tar" 2>/dev/null | wc -l | tr -d ' ' >"$S/etc-extra/etc-extra-entries.txt" )
 fact etc_extra_entries "$(cat "$S/etc-extra/etc-extra-entries.txt" 2>/dev/null)"

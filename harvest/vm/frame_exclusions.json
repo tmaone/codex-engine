@@ -12,6 +12,10 @@
   "opensuse-tumbleweed": {
    "openSUSE-release-appliance-docker": "container-image release identity (openSUSE-release-appliance-docker marks a Docker appliance); the native VM carries the cloud image's own identity package openSUSE-release-appliance-openstack",
    "libcurl-mini4": "container-only minimal curl build: the VM's full libcurl4 (8.23.0-3.1) obsoletes libcurl-mini4 <= 8.23.0, so zypper refuses to install both (it would deinstall libcurl4)"
+  },
+  "nixos": {
+   "getconf-glibc": "the container profile installed nixpkgs' standalone getconf-glibc; the default NixOS system provides bin/getconf from glibc-2.44-79-bin and buildEnv collision resolution keeps that one — the getconf program is present in the VM (/run/current-system/sw/bin/getconf), only the profile package identity differs",
+   "hostname-hostname-debian": "the container profile installed hostname-hostname-debian; the default NixOS system's net-tools provides bin/hostname (buildEnv collision resolution) — the hostname-hostname-debian store path is in the VM's closure but contributes no /run/current-system/sw entries of its own; iana-etc and nss-cacert from the container profile are likewise in the VM closure (iana-etc-20251215, nss-cacert-3.131.1) and provide /etc files only"
   }
  }
 }

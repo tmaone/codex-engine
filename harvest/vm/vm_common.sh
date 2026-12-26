@@ -37,10 +37,29 @@ vm_owner_of() {
   esac
 }
 
-# vm_docs_counts <out.tsv>: pages per /usr/share/man/man* section directory
+# nix_sys_pkgs: the installed package set of a NixOS system (2-R59).  NixOS's system path
+# (/run/current-system/sw) is a buildEnv with no manifest.nix, so `nix-env -q -p` prints
+# nothing — enumerate the store paths of the system's runtime closure instead
+# (`nix-store -qR /run/current-system`, the analogue of `dpkg -l` / `rpm -qa`: every package
+# and library the system references) and normalise: drop the hash and the output suffix
+# (-bin/-man/-info/-doc/-su/-nc/-lib/-p11kit/...), sort -u.  Output: `name-version` lines.
+nix_sys_pkgs() {
+  nix-store -qR "${1:-/run/current-system}" 2>/dev/null \
+    | sed -e 's|^/nix/store/[a-z0-9]\{32\}-||' \
+          -E -e 's#-(bin|man|info|doc|su|nc|lib|dev|out|terminfo|-p11kit|p11kit)$##' \
+    | LC_ALL=C sort -u
+}
+
+# vm_docs_counts <out.tsv>: pages per /usr/share/man/man* section directory.
+# NixOS (2-R59) has no /usr/share/man: the man corpus is linked into the system path
+# (/run/current-system/sw/share/man) as symlinks into /nix/store — follow them (-L).
 vm_docs_counts() {
-  for _s in /usr/share/man/man*; do
+  _man=/usr/share/man
+  if [ ! -d "$_man" ] && [ -d /run/current-system/sw/share/man ]; then
+    _man=/run/current-system/sw/share/man
+  fi
+  for _s in "$_man"/man*; do
     [ -d "$_s" ] && printf '%s\t%s\n' "${_s##*/}" "$(ls "$_s" 2>/dev/null | wc -l)"
   done >"$1"
-  find /usr/share/man -type f 2>/dev/null | wc -l
+  find -L "$_man" -type f 2>/dev/null | wc -l
 }
