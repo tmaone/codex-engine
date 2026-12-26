@@ -6,7 +6,7 @@
   "apparent": 28672,
   "reclaimed": 832
  },
- "family": "archlinux",
+ "family": "arch",
  "fstrim_log": "data/vm/trim-archlinux.fstrim.log",
  "instance_dir_mib": {
   "after_fstrim_running": 3443,

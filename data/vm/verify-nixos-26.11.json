@@ -495,7 +495,7 @@
   }
  ],
  "container_snapshot": "nixos-system-26.11-arm64-2026-12-23",
- "family": "nixos",
+ "family": "nixos-26.11",
  "ok": true,
  "protocol": "32 \u00a75 (sanity checks)",
  "round": "2-R52",

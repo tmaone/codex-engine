@@ -4,7 +4,7 @@
  "boot_image_sha256": "fc0aadd6332a9839306d4da6085242271742b168d47eef8089ce859a17093e57",
  "cmdline": "initrd=\\initramfs-linux.img root=UUID=d6c1d330-5040-4c11-94e5-02537e22dd44 rw quiet console=ttyAMA0 console=hvc0",
  "failed_units": 0,
- "family": "archlinux",
+ "family": "arch",
  "init": "systemd",
  "kernel": "7.4.0-4-aarch64-ARCH",
  "running_services": 15,

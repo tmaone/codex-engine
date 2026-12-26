@@ -6,7 +6,7 @@
   "apparent": 28672,
   "reclaimed": 144
  },
- "family": "nixos",
+ "family": "nixos-26.11",
  "fstrim_log": "data/vm/trim-nixos.fstrim.txt",
  "instance_dir_mib": {
   "after_fstrim_running": 3895,

@@ -221,7 +221,7 @@
      "man9": 1
     }
    },
-   "family": "archlinux",
+   "family": "arch",
    "finished": "2026-12-26T03:04:45Z",
    "packages": {
     "apt_manual": null,
@@ -983,7 +983,7 @@
      "man9": 1
     }
    },
-   "family": "nixos",
+   "family": "nixos-26.11",
    "finished": "2026-12-26T07:33:26Z",
    "packages": {
     "apt_manual": null,

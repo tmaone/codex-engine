@@ -68,7 +68,7 @@
   "texinfo": "7.3",
   "zsh": "5.9.2"
  },
- "family": "nixos",
+ "family": "nixos-26.11",
  "finished": "2026-12-26T07:29:13Z",
  "frame_alignment": {
   "after": {
@@ -457,10 +457,10 @@
   "BUG_REPORT_URL": "https://github.com/NixOS/nixpkgs/issues",
   "BUILD_ID": "26.11.2320.ff8c1669a92f",
   "CPE_NAME": "cpe:/o:nixos:nixos:26.11",
-  "DEFAULT_HOSTNAME": "nixos",
+  "DEFAULT_HOSTNAME": "nixos-26.11",
   "DOCUMENTATION_URL": "https://nixos.org/learn.html",
   "HOME_URL": "https://nixos.org/",
-  "ID": "nixos",
+  "ID": "nixos-26.11",
   "LOGO": "nix-snowflake",
   "NAME": "NixOS",
   "PRETTY_NAME": "NixOS 26.11 (Zokor)",

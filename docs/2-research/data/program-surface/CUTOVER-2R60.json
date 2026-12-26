@@ -441,7 +441,7 @@
    "canonical": "nixos-26.11",
    "source": "container",
    "date": "2026-12-25",
-   "family_field": "nixos",
+   "family_field": "nixos-26.11",
    "capture_date": null,
    "pin_sha256": null,
    "verify": null

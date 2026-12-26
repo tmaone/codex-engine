@@ -68,7 +68,7 @@
    ],
    "docs_suppression_file": null,
    "expected_version_id": null,
-   "family": "archlinux",
+   "family": "arch",
    "frame_packages": [
     "man-db",
     "man-pages",
@@ -253,7 +253,7 @@
    ],
    "docs_suppression_file": null,
    "expected_version_id": "26.11",
-   "family": "nixos",
+   "family": "nixos-26.11",
    "frame_packages": [
     "acl",
     "attr",
