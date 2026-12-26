@@ -1,0 +1,2587 @@
+{
+ "meta": {
+  "schema": "LINGUAL-produce-pilot-v1",
+  "round": "2-R68",
+  "generated": "2026-12-26T20:15:24Z",
+  "gate_versions": [
+   "ling-gate-v1",
+   "ling-gate-v1.1"
+  ],
+  "recommended_release_variant": "ling-gate-v1.1",
+  "seed": 20261227,
+  "script": "probes/lingual/produce_pilot.py",
+  "code": [
+   "lingual/gate.py",
+   "lingual/store.py",
+   "lingual/anchors.py",
+   "lingual/prompts/*.md",
+   "probes/lingual/produce_pilot.py"
+  ],
+  "models": {
+   "2b": {
+    "model": "qwen3.5-2b-q4_k_m",
+    "recipe": "llama-server -ngl 99 -c 8192 -t 4 -np 1 --no-warmup (2-R30)",
+    "chat": "qwen"
+   },
+   "4b": {
+    "model": "qwen3.5-4b-q4_k_m",
+    "recipe": "llama-server -ngl 99 -c 8192 -t 4 -np 1 --no-warmup (2-R30)",
+    "chat": "qwen"
+   },
+   "ultra": {
+    "model": "qwen4-35b-a3b-iq2_s",
+    "recipe": "start_ultra_recipe.sh (2-R42 \u00a74.4, -c 32768, wired limit 13824)",
+    "chat": "ultra"
+   }
+  },
+  "sample": {
+   "schema": "lingual-produce-pilot-sample-v1",
+   "round": "2-R68",
+   "seed": 20261227,
+   "created": "2026-12-26T18:48:36Z",
+   "snapshots": {
+    "alpine-3.24": "alpine-3.24-arm64-2026-12-26",
+    "arch": "arch-arm64-2026-12-26",
+    "debian-13": "debian-13-arm64-2026-12-26",
+    "fedora-45": "fedora-45-arm64-2026-12-26",
+    "gentoo": "gentoo-arm64-2026-12-26",
+    "macos-27.3": "macos-27.3-arm64-2026-12-23",
+    "nixos-26.11": "nixos-26.11-arm64-2026-12-26",
+    "opensuse-tumbleweed": "opensuse-tumbleweed-arm64-2026-12-26",
+    "ubuntu-26.04": "ubuntu-26.04-arm64-2026-12-26"
+   },
+   "counts": {
+    "card.description": 30,
+    "option.description": 40,
+    "env_var": 20,
+    "config_path": 20,
+    "system_knob": 60
+   },
+   "by_family": {
+    "alpine": 16,
+    "arch": 15,
+    "debian": 13,
+    "fedora": 11,
+    "gentoo": 11,
+    "macos": 11,
+    "nixos": 11,
+    "opensuse": 11,
+    "ubuntu": 11,
+    "kconfig": 25,
+    "sysctl": 15,
+    "nix": 20
+   },
+   "options_by_anchor_kind": {
+    "man": 28,
+    "help": 12
+   },
+   "knobs_by_source": {
+    "kconfig": 25,
+    "sysctl": 15,
+    "nix": 20
+   },
+   "knob_layer_volatility": {
+    "kconfig-db": {
+     "layer": "L0",
+     "volatility": "static"
+    },
+    "sysctl-db": {
+     "layer": "L0",
+     "volatility": "slow"
+    },
+    "nix": {
+     "layer": "L2",
+     "volatility": "static"
+    }
+   },
+   "ultra_ids": [
+    "card:alpine-3.24-arm64-2026-12-26:getopt",
+    "card:arch-arm64-2026-12-26:homectl",
+    "card:debian-13-arm64-2026-12-26:ip6tables",
+    "opt:alpine-3.24-arm64-2026-12-26:getent:-i",
+    "opt:arch-arm64-2026-12-26:homectl:--timezone",
+    "opt:alpine-3.24-arm64-2026-12-26:sum:-s",
+    "env:alpine-3.24-arm64-2026-12-26:sendmail:SMTPHOST",
+    "cfg:alpine-3.24-arm64-2026-12-26:login:/var/run/utmp",
+    "knob:kconfig-db:kconfig:PINCTRL_BCM6358",
+    "knob:nix:nix:programs.nushell.plugins"
+   ]
+  },
+  "produce": "one greedy attempt per record (temperature 0, top_k 1, seed 42), no regeneration; JSON-schema constrained reply; prompt = P-*-v1 system + filled user template",
+  "gate_note": "ling-gate-v1 (G-L1..G-L7) and ling-gate-v1.1 (stemmed support for anchors < 200 words + adverb-tolerant action verb) measured on every record; G-L5 peers = the model's own 170-record candidate set"
+ },
+ "corpus": {
+  "card.description": {
+   "n": 3539,
+   "note": "eligible cards, available_words >= 400 (measured on the current 12,877-card store; 2-R42's 2,516 was the older 9,503-card store)"
+  },
+  "option.description": {
+   "n": 305000,
+   "note": "106k baseline + 199k dev (task brief); the current card store carries 152,036 options in 12,877 cards"
+  },
+  "env_var": {
+   "n": 10286,
+   "note": "task brief (current card store: 5,121)"
+  },
+  "config_path": {
+   "n": 5943,
+   "note": "task brief (current card store: 3,250)"
+  },
+  "system_knob": {
+   "n": 46000,
+   "note": "task brief (nix 28k descriptions, kconfig 17.6k, sysctl 1.3k)"
+  }
+ },
+ "models": {
+  "2b": {
+   "model": "qwen3.5-2b-q4_k_m",
+   "n": 170,
+   "by_kind": {
+    "card.description": {
+     "n": 30,
+     "pass_v1": 1,
+     "pass_v1_pct": 3.3,
+     "pass_v11": 1,
+     "pass_v11_pct": 3.3,
+     "below_floor": 0,
+     "rejected": 29,
+     "fail_by_rule_records": {
+      "G-L1": 17,
+      "G-L2": 29,
+      "G-L3": 1,
+      "G-L4": 13,
+      "G-L5": 0,
+      "G-L6": 0,
+      "G-L7": 0
+     },
+     "fail_by_rule_lines": {
+      "G-L1": 17,
+      "G-L2": 29,
+      "G-L3": 1,
+      "G-L4": 43,
+      "G-L5": 0,
+      "G-L6": 0,
+      "G-L7": 0
+     },
+     "aspect_missing": {
+      "named_options": 12,
+      "inputs_outputs": 11,
+      "purpose": 10,
+      "caveats": 10
+     },
+     "words_median": 374,
+     "words_mean": 310.6,
+     "support_median": 0.672,
+     "support_mean": 0.474,
+     "invented_records": 1,
+     "invented_terms": 1,
+     "parsed": 20,
+     "nonempty_text": 20,
+     "only_gl2_failures_v11": 11,
+     "pass_if_gl2_waived_v11": 12,
+     "gl6_failure_types_v11": {},
+     "timing": {
+      "mean_s": 37.34,
+      "median_s": 25.44,
+      "p90_s": 72.68,
+      "min_s": 12.09,
+      "max_s": 72.73,
+      "total_s": 1120.2,
+      "prompt_tokens_mean": 2361.0,
+      "out_tokens_mean": 1183.0,
+      "pred_per_s_median": 36.0
+     },
+     "extrapolation": {
+      "corpus_n": 3539,
+      "hours_mean_s": 36.7,
+      "hours_median_s": 25.0,
+      "corpus_note": "eligible cards, available_words >= 400 (measured on the current 12,877-card store; 2-R42's 2,516 was the older 9,503-card store)"
+     },
+     "examples": {
+      "G-L2": [
+       {
+        "record_id": "ling:alpine-3.24-arm64-2026-12-26/prog:getopt/card.description/r1",
+        "item_id": "card:alpine-3.24-arm64-2026-12-26:getopt",
+        "failure": "G-L2 support 0.637 < 0.8 (dropped 11/15 sentences < 0.6)",
+        "text": "The getopt function serves as a command-line argument parser for C programs, designed to extract and process options from the standard argument vector provided by the operating system. Its primary purpose is to scan through the argc and arg",
+        "words": 416,
+        "support": 0.637
+       },
+       {
+        "record_id": "ling:arch-arm64-2026-12-26/prog:homectl/card.description/r1",
+        "item_id": "card:arch-arm64-2026-12-26:homectl",
+        "failure": "G-L2 support 0.775 < 0.8 (dropped 4/21 sentences < 0.6)",
+        "text": "The homectl program serves as a command-line interface for managing user home directories within the systemd-homed.service service. Its primary purpose is to create, remove, modify, or inspect the home directories associated with regular hu",
+        "words": 591,
+        "support": 0.775
+       },
+       {
+        "record_id": "ling:debian-13-arm64-2026-12-26/prog:ip6tables/card.description/r1",
+        "item_id": "card:debian-13-arm64-2026-12-26:ip6tables",
+        "failure": "G-L2 support 0.0 < 0.8",
+        "text": "",
+        "words": 0,
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:fedora-45-arm64-2026-12-26/prog:bootctl/card.description/r1",
+        "item_id": "card:fedora-45-arm64-2026-12-26:bootctl",
+        "failure": "G-L2 support 0.0 < 0.8",
+        "text": "",
+        "words": 0,
+        "support": 0.0
+       }
+      ],
+      "G-L1": [
+       {
+        "record_id": "ling:debian-13-arm64-2026-12-26/prog:ip6tables/card.description/r1",
+        "item_id": "card:debian-13-arm64-2026-12-26:ip6tables",
+        "failure": "G-L1 below_floor (0 < 400)",
+        "text": "",
+        "words": 0,
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:fedora-45-arm64-2026-12-26/prog:bootctl/card.description/r1",
+        "item_id": "card:fedora-45-arm64-2026-12-26:bootctl",
+        "failure": "G-L1 below_floor (0 < 400)",
+        "text": "",
+        "words": 0,
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:nixos-26.11-arm64-2026-12-26/prog:vgexport/card.description/r1",
+        "item_id": "card:nixos-26.11-arm64-2026-12-26:vgexport",
+        "failure": "G-L1 below_floor (0 < 400)",
+        "text": "",
+        "words": 0,
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:ubuntu-26.04-arm64-2026-12-26/prog:kvmexit-bpfcc/card.description/r1",
+        "item_id": "card:ubuntu-26.04-arm64-2026-12-26:kvmexit-bpfcc",
+        "failure": "G-L1 below_floor (335 < 400)",
+        "text": "The kvmexit program is designed to analyze and display the exit reasons and statistics for each virtual machine exit event. Its primary purpose is to help system administrators locate frequent reasons for virtual machine exits and find solu",
+        "words": 335,
+        "support": 0.68
+       }
+      ],
+      "G-L4": [
+       {
+        "record_id": "ling:debian-13-arm64-2026-12-26/prog:ip6tables/card.description/r1",
+        "item_id": "card:debian-13-arm64-2026-12-26:ip6tables",
+        "failure": "G-L4 aspect purpose missing",
+        "text": "",
+        "words": 0,
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:debian-13-arm64-2026-12-26/prog:ip6tables/card.description/r1",
+        "item_id": "card:debian-13-arm64-2026-12-26:ip6tables",
+        "failure": "G-L4 aspect named_options missing",
+        "text": "",
+        "words": 0,
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:debian-13-arm64-2026-12-26/prog:ip6tables/card.description/r1",
+        "item_id": "card:debian-13-arm64-2026-12-26:ip6tables",
+        "failure": "G-L4 aspect inputs_outputs missing",
+        "text": "",
+        "words": 0,
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:debian-13-arm64-2026-12-26/prog:ip6tables/card.description/r1",
+        "item_id": "card:debian-13-arm64-2026-12-26:ip6tables",
+        "failure": "G-L4 aspect caveats missing",
+        "text": "",
+        "words": 0,
+        "support": 0.0
+       }
+      ],
+      "G-L3": [
+       {
+        "record_id": "ling:opensuse-tumbleweed-arm64-2026-12-26/prog:btrfstune/card.description/r1",
+        "item_id": "card:opensuse-tumbleweed-arm64-2026-12-26:btrfstune",
+        "failure": "G-L3 invented ['682']",
+        "text": "btrfstune is a utility designed to manage and configure various filesystem parameters within the Btrfs storage system. Its primary purpose is to enable, disable, or set specific features that were not configured during the initial creation ",
+        "words": 586,
+        "support": 0.675
+       }
+      ]
+     }
+    },
+    "option.description": {
+     "n": 40,
+     "pass_v1": 4,
+     "pass_v1_pct": 10.0,
+     "pass_v11": 6,
+     "pass_v11_pct": 15.0,
+     "below_floor": 3,
+     "rejected": 33,
+     "fail_by_rule_records": {
+      "G-L1": 5,
+      "G-L2": 26,
+      "G-L3": 0,
+      "G-L4": 14,
+      "G-L5": 2,
+      "G-L6": 2,
+      "G-L7": 0
+     },
+     "fail_by_rule_lines": {
+      "G-L1": 5,
+      "G-L2": 26,
+      "G-L3": 0,
+      "G-L4": 17,
+      "G-L5": 2,
+      "G-L6": 2,
+      "G-L7": 0
+     },
+     "aspect_missing": {
+      "value_kind": 10,
+      "default": 4,
+      "interaction": 3
+     },
+     "words_median": 8,
+     "words_mean": 8.9,
+     "support_median": 0.75,
+     "support_mean": 0.547,
+     "invented_records": 0,
+     "invented_terms": 0,
+     "parsed": 40,
+     "nonempty_text": 40,
+     "only_gl2_failures_v11": 14,
+     "pass_if_gl2_waived_v11": 20,
+     "gl6_failure_types_v11": {
+      "value kind": 2
+     },
+     "timing": {
+      "mean_s": 2.05,
+      "median_s": 1.96,
+      "p90_s": 2.89,
+      "min_s": 1.44,
+      "max_s": 3.08,
+      "total_s": 81.8,
+      "prompt_tokens_mean": 267.0,
+      "out_tokens_mean": 55.0,
+      "pred_per_s_median": 37.0
+     },
+     "extrapolation": {
+      "corpus_n": 305000,
+      "hours_mean_s": 173.7,
+      "hours_median_s": 166.1,
+      "corpus_note": "106k baseline + 199k dev (task brief); the current card store carries 152,036 options in 12,877 cards"
+     },
+     "examples": {
+      "G-L2": [
+       {
+        "record_id": "ling:alpine-3.24-arm64-2026-12-26/opt:getent:-i/option.description/r1",
+        "item_id": "opt:alpine-3.24-arm64-2026-12-26:getent:-i",
+        "failure": "G-L2 support 0.75 < 0.8",
+        "text": "Disables IDN encoding in lookups for ahosts/getaddrinfo.",
+        "words": 7,
+        "support": 0.75
+       },
+       {
+        "record_id": "ling:arch-arm64-2026-12-26/opt:homectl:--timezone/option.description/r1",
+        "item_id": "opt:arch-arm64-2026-12-26:homectl:--timezone",
+        "failure": "G-L2 support 0.75 < 0.8",
+        "text": "Sets the timezone for the specified user by assigning a time zone name.",
+        "words": 13,
+        "support": 0.75
+       },
+       {
+        "record_id": "ling:macos-27.3-arm64-2026-12-23/opt:pfctl:-t/option.description/r1",
+        "item_id": "opt:macos-27.3-arm64-2026-12-23:pfctl:-t",
+        "failure": "G-L2 support 0.667 < 0.8",
+        "text": "Specify the name of the table, producing more verbose output.",
+        "words": 10,
+        "support": 0.667
+       },
+       {
+        "record_id": "ling:nixos-26.11-arm64-2026-12-26/opt:mkfs.ext2:-V/option.description/r1",
+        "item_id": "opt:nixos-26.11-arm64-2026-12-26:mkfs.ext2:-V",
+        "failure": "G-L2 support 0.0 < 0.8 (dropped 1/1 sentences < 0.6)",
+        "text": "Prints the version number and exits.",
+        "words": 6,
+        "support": 0.0
+       }
+      ],
+      "G-L4": [
+       {
+        "record_id": "ling:fedora-45-arm64-2026-12-26/opt:varlinkctl:--system/option.description/r1",
+        "item_id": "opt:fedora-45-arm64-2026-12-26:varlinkctl:--system",
+        "failure": "G-L4 aspect default missing",
+        "text": "Determines registry query scope for list-registry command.",
+        "words": 7,
+        "support": 0.833
+       },
+       {
+        "record_id": "ling:opensuse-tumbleweed-arm64-2026-12-26/opt:sudoedit:-H/option.description/r1",
+        "item_id": "opt:opensuse-tumbleweed-arm64-2026-12-26:sudoedit:-H",
+        "failure": "G-L4 aspect default missing",
+        "text": "Set HOME to target user's password database entry.",
+        "words": 8,
+        "support": 1.0
+       },
+       {
+        "record_id": "ling:debian-13-arm64-2026-12-26/opt:dpkg-statoverride:--admindir/option.description/r1",
+        "item_id": "opt:debian-13-arm64-2026-12-26:dpkg-statoverride:--admindir",
+        "failure": "G-L4 aspect value_kind missing",
+        "text": "Set the administrative directory where the statoverride file is stored.",
+        "words": 10,
+        "support": 1.0
+       },
+       {
+        "record_id": "ling:debian-13-arm64-2026-12-26/opt:dpkg-statoverride:--admindir/option.description/r1",
+        "item_id": "opt:debian-13-arm64-2026-12-26:dpkg-statoverride:--admindir",
+        "failure": "G-L4 aspect default missing",
+        "text": "Set the administrative directory where the statoverride file is stored.",
+        "words": 10,
+        "support": 1.0
+       }
+      ],
+      "G-L1": [
+       {
+        "record_id": "ling:gentoo-arm64-2026-12-26/opt:tr:-c/option.description/r1",
+        "item_id": "opt:gentoo-arm64-2026-12-26:tr:-c",
+        "failure": "G-L1 below_floor (5 < 6)",
+        "text": "Use the complement of ARRAY1",
+        "words": 5,
+        "support": 1.0
+       },
+       {
+        "record_id": "ling:ubuntu-26.04-arm64-2026-12-26/opt:chattr:-v/option.description/r1",
+        "item_id": "opt:ubuntu-26.04-arm64-2026-12-26:chattr:-v",
+        "failure": "G-L1 below_floor (5 < 6)",
+        "text": "Set the file's version number.",
+        "words": 5,
+        "support": 0.667
+       },
+       {
+        "record_id": "ling:ubuntu-26.04-arm64-2026-12-26/opt:chattr:-p/option.description/r1",
+        "item_id": "opt:ubuntu-26.04-arm64-2026-12-26:chattr:-p",
+        "failure": "G-L1 below_floor (5 < 6)",
+        "text": "Set the file's project number.",
+        "words": 5,
+        "support": 1.0
+       },
+       {
+        "record_id": "ling:fedora-45-arm64-2026-12-26/opt:sync:--help/option.description/r1",
+        "item_id": "opt:fedora-45-arm64-2026-12-26:sync:--help",
+        "failure": "G-L1 below_floor (4 < 6)",
+        "text": "Displays help and exits",
+        "words": 4,
+        "support": 0.0
+       }
+      ],
+      "G-L6": [
+       {
+        "record_id": "ling:nixos-26.11-arm64-2026-12-26/opt:mkfs.ext2:-d/option.description/r1",
+        "item_id": "opt:nixos-26.11-arm64-2026-12-26:mkfs.ext2:-d",
+        "failure": "G-L6 value kind 'enum' declared but the text states no value kind",
+        "text": "Copy contents of directory or tarball to root directory.",
+        "words": 9,
+        "support": 0.833
+       },
+       {
+        "record_id": "ling:arch-arm64-2026-12-26/opt:homectl:--luks-sector-size/option.description/r1",
+        "item_id": "opt:arch-arm64-2026-12-26:homectl:--luks-sector-size",
+        "failure": "G-L6 value kind 'number' declared but the text states no value kind",
+        "text": "Specify sector size in bytes for LUKS encryption.",
+        "words": 8,
+        "support": 0.667
+       }
+      ],
+      "G-L5": [
+       {
+        "record_id": "ling:opensuse-tumbleweed-arm64-2026-12-26/opt:sudoedit:-S/option.description/r1",
+        "item_id": "opt:opensuse-tumbleweed-arm64-2026-12-26:sudoedit:-S",
+        "failure": "G-L5 near-duplicate of ling:macos-27.3-arm64-2026-12-23/opt:w:-d/option.description/r1 (j=1.0)",
+        "text": "Starts with a verb, states the value kind if it takes a value, the default if the anchor states one, and any interaction the anchor states.",
+        "words": 26,
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:macos-27.3-arm64-2026-12-23/opt:w:-d/option.description/r1",
+        "item_id": "opt:macos-27.3-arm64-2026-12-23:w:-d",
+        "failure": "G-L5 near-duplicate of ling:opensuse-tumbleweed-arm64-2026-12-26/opt:sudoedit:-S/option.description/r1 (j=1.0)",
+        "text": "Starts with a verb, states the value kind if it takes a value, the default if the anchor states one, and any interaction the anchor states.",
+        "words": 26,
+        "support": 0.0
+       }
+      ]
+     },
+     "claims": {
+      "total_sentences": 40,
+      "quote_in_anchor": 38,
+      "sentence_in_text": 17,
+      "quote_in_anchor_pct": 95.0,
+      "sentence_in_text_pct": 42.5
+     }
+    },
+    "env_var": {
+     "n": 20,
+     "pass_v1": 0,
+     "pass_v1_pct": 0.0,
+     "pass_v11": 1,
+     "pass_v11_pct": 5.0,
+     "below_floor": 0,
+     "rejected": 20,
+     "fail_by_rule_records": {
+      "G-L1": 0,
+      "G-L2": 20,
+      "G-L3": 2,
+      "G-L4": 6,
+      "G-L5": 4,
+      "G-L6": 2,
+      "G-L7": 0
+     },
+     "fail_by_rule_lines": {
+      "G-L1": 0,
+      "G-L2": 20,
+      "G-L3": 2,
+      "G-L4": 9,
+      "G-L5": 4,
+      "G-L6": 2,
+      "G-L7": 0
+     },
+     "aspect_missing": {
+      "effect": 5,
+      "default_stated": 2,
+      "meaning": 1,
+      "type_stated": 1
+     },
+     "words_median": 26,
+     "words_mean": 25.2,
+     "support_median": 0.0,
+     "support_mean": 0.237,
+     "invented_records": 2,
+     "invented_terms": 2,
+     "parsed": 20,
+     "nonempty_text": 20,
+     "only_gl2_failures_v11": 7,
+     "pass_if_gl2_waived_v11": 8,
+     "gl6_failure_types_v11": {
+      "default": 2
+     },
+     "timing": {
+      "mean_s": 1.74,
+      "median_s": 1.69,
+      "p90_s": 2.04,
+      "min_s": 1.39,
+      "max_s": 2.43,
+      "total_s": 34.8,
+      "prompt_tokens_mean": 205.0,
+      "out_tokens_mean": 45.0,
+      "pred_per_s_median": 35.7
+     },
+     "extrapolation": {
+      "corpus_n": 10286,
+      "hours_mean_s": 5.0,
+      "hours_median_s": 4.8,
+      "corpus_note": "task brief (current card store: 5,121)"
+     },
+     "examples": {
+      "G-L2": [
+       {
+        "record_id": "ling:alpine-3.24-arm64-2026-12-26/env:SMTPHOST/env_var/r1",
+        "item_id": "env:alpine-3.24-arm64-2026-12-26:sendmail:SMTPHOST",
+        "failure": "G-L2 support 0.0 < 0.8 (dropped 3/3 sentences < 0.6)",
+        "text": "SMTPHOST is a string variable. It sets the server host, defaulting to 127.0.0.1. It is read before other options, with no precedence or interaction defined.",
+        "words": 25,
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:arch-arm64-2026-12-26/env:XDG_SESSION_TYPE/env_var/r1",
+        "item_id": "env:arch-arm64-2026-12-26:homectl:XDG_SESSION_TYPE",
+        "failure": "G-L2 support 0.6 < 0.8 (dropped 3/4 sentences < 0.6)",
+        "text": "XDG_SESSION_TYPE specifies the display session type. It is a string. It is read by the display manager to determine the user's current session. No default, precedence, or interaction is stated.",
+        "words": 30,
+        "support": 0.6
+       },
+       {
+        "record_id": "ling:debian-13-arm64-2026-12-26/env:NO_COLOR/env_var/r1",
+        "item_id": "env:debian-13-arm64-2026-12-26:hd:NO_COLOR",
+        "failure": "G-L2 support 0.0 < 0.8 (dropped 4/4 sentences < 0.6)",
+        "text": "The NO_COLOR environment variable indicates no color preference. It is a string type. It has no default, precedence, or interaction. It is read when the application starts.",
+        "words": 27,
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:fedora-45-arm64-2026-12-26/env:MFT/env_var/r1",
+        "item_id": "env:fedora-45-arm64-2026-12-26:ntfs-3g:MFT",
+        "failure": "G-L2 support 0.0 < 0.8 (dropped 3/3 sentences < 0.6)",
+        "text": "MFT is a string option that specifies the file type for the MFT structure. It has no default, precedence, or interaction. It is read when the option is specified.",
+        "words": 29,
+        "support": 0.0
+       }
+      ],
+      "G-L4": [
+       {
+        "record_id": "ling:alpine-3.24-arm64-2026-12-26/env:SMTPHOST/env_var/r1",
+        "item_id": "env:alpine-3.24-arm64-2026-12-26:sendmail:SMTPHOST",
+        "failure": "G-L4 aspect default_stated missing",
+        "text": "SMTPHOST is a string variable. It sets the server host, defaulting to 127.0.0.1. It is read before other options, with no precedence or interaction defined.",
+        "words": 25,
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:gentoo-arm64-2026-12-26/env:SHELL/env_var/r1",
+        "item_id": "env:gentoo-arm64-2026-12-26:scriptlive:SHELL",
+        "failure": "G-L4 aspect effect missing",
+        "text": "SHELL is a string type. It defines the execution shell. It is read before PATH_BSHELL. No default or precedence is stated.",
+        "words": 21,
+        "support": 0.667
+       },
+       {
+        "record_id": "ling:macos-27.3-arm64-2026-12-23/env:DISPLAY/env_var/r1",
+        "item_id": "env:macos-27.3-arm64-2026-12-23:ssh-add:DISPLAY",
+        "failure": "G-L4 aspect meaning missing",
+        "text": "DISPLAY reads passphrases from terminal or SSH_ASKPASS, with 'force' always using SSH_ASKPASS.",
+        "words": 12,
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:macos-27.3-arm64-2026-12-23/env:DISPLAY/env_var/r1",
+        "item_id": "env:macos-27.3-arm64-2026-12-23:ssh-add:DISPLAY",
+        "failure": "G-L4 aspect type_stated missing",
+        "text": "DISPLAY reads passphrases from terminal or SSH_ASKPASS, with 'force' always using SSH_ASKPASS.",
+        "words": 12,
+        "support": 0.0
+       }
+      ],
+      "G-L5": [
+       {
+        "record_id": "ling:debian-13-arm64-2026-12-26/env:NO_COLOR/env_var/r1",
+        "item_id": "env:debian-13-arm64-2026-12-26:hd:NO_COLOR",
+        "failure": "G-L5 near-duplicate of ling:arch-arm64-2026-12-26/env:NO_COLOR/env_var/r1 (j=1.0)",
+        "text": "The NO_COLOR environment variable indicates no color preference. It is a string type. It has no default, precedence, or interaction. It is read when the application starts.",
+        "words": 27,
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:opensuse-tumbleweed-arm64-2026-12-26/env:EDITOR/env_var/r1",
+        "item_id": "env:opensuse-tumbleweed-arm64-2026-12-26:sudoedit:EDITOR",
+        "failure": "G-L5 near-duplicate of ling:gentoo-arm64-2026-12-26/env:EDITOR/env_var/r1 (j=1.0)",
+        "text": "EDITOR is a string type. It sets the default editor for -e mode. It is read before SUDO_EDITOR or VISUAL. No default or precedence is defined.",
+        "words": 26,
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:gentoo-arm64-2026-12-26/env:EDITOR/env_var/r1",
+        "item_id": "env:gentoo-arm64-2026-12-26:sudoedit:EDITOR",
+        "failure": "G-L5 near-duplicate of ling:opensuse-tumbleweed-arm64-2026-12-26/env:EDITOR/env_var/r1 (j=1.0)",
+        "text": "EDITOR is a string type. It sets the default editor for -e mode. It is read before SUDO_EDITOR or VISUAL. No default or precedence is defined.",
+        "words": 26,
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:arch-arm64-2026-12-26/env:NO_COLOR/env_var/r1",
+        "item_id": "env:arch-arm64-2026-12-26:column:NO_COLOR",
+        "failure": "G-L5 near-duplicate of ling:debian-13-arm64-2026-12-26/env:NO_COLOR/env_var/r1 (j=1.0)",
+        "text": "The NO_COLOR environment variable indicates no color preference. It is a string type. It has no default, precedence, or interaction. It is read when the application starts.",
+        "words": 27,
+        "support": 0.0
+       }
+      ],
+      "G-L3": [
+       {
+        "record_id": "ling:macos-27.3-arm64-2026-12-23/env:DISPLAY/env_var/r1",
+        "item_id": "env:macos-27.3-arm64-2026-12-23:ssh-add:DISPLAY",
+        "failure": "G-L3 invented ['force']",
+        "text": "DISPLAY reads passphrases from terminal or SSH_ASKPASS, with 'force' always using SSH_ASKPASS.",
+        "words": 12,
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:macos-27.3-arm64-2026-12-23/env:SSH_ASKPASS/env_var/r1",
+        "item_id": "env:macos-27.3-arm64-2026-12-23:ssh-add:SSH_ASKPASS",
+        "failure": "G-L3 invented ['TTY']",
+        "text": "SSH_ASKPASS reads passphrases from a terminal or X11 window. Type: string. Effect: Uses SSH-askpass or TTY. Default: n/a. Precedence: None. Read: When a terminal is unavailable.",
+        "words": 26,
+        "support": 0.667
+       }
+      ],
+      "G-L6": [
+       {
+        "record_id": "ling:alpine-3.24-arm64-2026-12-26/env:EDITOR/env_var/r1",
+        "item_id": "env:alpine-3.24-arm64-2026-12-26:econftool:EDITOR",
+        "failure": "G-L6 default 'n/a' stated but the record has no default and the anchor states none",
+        "text": "The EDITOR variable specifies the name of the text editor to launch. It is a string type. Setting it starts the specified application. The default is n/a. It is read at the start of the script.",
+        "words": 36,
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:ubuntu-26.04-arm64-2026-12-26/env:RSYSLOG_DEBUGLOG/env_var/r1",
+        "item_id": "env:ubuntu-26.04-arm64-2026-12-26:rsyslogd:RSYSLOG_DEBUGLOG",
+        "failure": "G-L6 default 'n/a' stated but the record has no default and the anchor states none",
+        "text": "RSYSLOG_DEBUGLOG sets a path for writing debug logs. It affects all debug messages. Default is n/a. Read at startup.",
+        "words": 19,
+        "support": 0.0
+       }
+      ]
+     }
+    },
+    "config_path": {
+     "n": 20,
+     "pass_v1": 0,
+     "pass_v1_pct": 0.0,
+     "pass_v11": 1,
+     "pass_v11_pct": 5.0,
+     "below_floor": 0,
+     "rejected": 20,
+     "fail_by_rule_records": {
+      "G-L1": 1,
+      "G-L2": 19,
+      "G-L3": 0,
+      "G-L4": 2,
+      "G-L5": 0,
+      "G-L6": 0,
+      "G-L7": 0
+     },
+     "fail_by_rule_lines": {
+      "G-L1": 1,
+      "G-L2": 19,
+      "G-L3": 0,
+      "G-L4": 3,
+      "G-L5": 0,
+      "G-L6": 0,
+      "G-L7": 0
+     },
+     "aspect_missing": {
+      "format": 2,
+      "what_read": 1
+     },
+     "words_median": 13,
+     "words_mean": 13.6,
+     "support_median": 0.0,
+     "support_mean": 0.106,
+     "invented_records": 0,
+     "invented_terms": 0,
+     "parsed": 19,
+     "nonempty_text": 19,
+     "only_gl2_failures_v11": 17,
+     "pass_if_gl2_waived_v11": 18,
+     "gl6_failure_types_v11": {},
+     "timing": {
+      "mean_s": 1.82,
+      "median_s": 1.5,
+      "p90_s": 1.93,
+      "min_s": 1.18,
+      "max_s": 8.56,
+      "total_s": 36.5,
+      "prompt_tokens_mean": 191.0,
+      "out_tokens_mean": 49.0,
+      "pred_per_s_median": 35.3
+     },
+     "extrapolation": {
+      "corpus_n": 5943,
+      "hours_mean_s": 3.0,
+      "hours_median_s": 2.5,
+      "corpus_note": "task brief (current card store: 3,250)"
+     },
+     "examples": {
+      "G-L2": [
+       {
+        "record_id": "ling:alpine-3.24-arm64-2026-12-26/cfg:/var/run/utmp/config_path/r1",
+        "item_id": "cfg:alpine-3.24-arm64-2026-12-26:login:/var/run/utmp",
+        "failure": "G-L2 support 0.0 < 0.8 (dropped 1/1 sentences < 0.6)",
+        "text": "Reads utmp file, format n/a, role runtime, access read, no precedence or default.",
+        "words": 13,
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:arch-arm64-2026-12-26/cfg:/proc/config_path/r1",
+        "item_id": "cfg:arch-arm64-2026-12-26:fuser:/proc",
+        "failure": "G-L2 support 0.0 < 0.8 (dropped 1/1 sentences < 0.6)",
+        "text": "File: /proc; Format: n/a; Role: config; Access: read; Precedence: none; Default: none",
+        "words": 12,
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:debian-13-arm64-2026-12-26/cfg:/etc/termcap/config_path/r1",
+        "item_id": "cfg:debian-13-arm64-2026-12-26:captoinfo:/etc/termcap",
+        "failure": "G-L2 support 0.0 < 0.8 (dropped 1/1 sentences < 0.6)",
+        "text": "Reads termcap database, format n/a, role config, access read, no precedence or default.",
+        "words": 13,
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:fedora-45-arm64-2026-12-26/cfg:/usr/share/groff/1.24.1/tmac/eqnrc/config_path/r1",
+        "item_id": "cfg:fedora-45-arm64-2026-12-26:geqn:/usr/share/groff/1.24.1/tmac/eqnrc",
+        "failure": "G-L2 support 0.0 < 0.8 (dropped 5/5 sentences < 0.6)",
+        "text": "File: /usr/share/groff/1.24.1/tmac/eqnrc. Role: data. Access: read. Format: n/a. No precedence or default specified.",
+        "words": 13,
+        "support": 0.0
+       }
+      ],
+      "G-L1": [
+       {
+        "record_id": "ling:nixos-26.11-arm64-2026-12-26/cfg:/lib/ld.so/config_path/r1",
+        "item_id": "cfg:nixos-26.11-arm64-2026-12-26:ld.so:/lib/ld.so",
+        "failure": "G-L1 below_floor (0 < 5)",
+        "text": "",
+        "words": 0,
+        "support": 0.0
+       }
+      ],
+      "G-L4": [
+       {
+        "record_id": "ling:nixos-26.11-arm64-2026-12-26/cfg:/lib/ld.so/config_path/r1",
+        "item_id": "cfg:nixos-26.11-arm64-2026-12-26:ld.so:/lib/ld.so",
+        "failure": "G-L4 aspect what_read missing",
+        "text": "",
+        "words": 0,
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:nixos-26.11-arm64-2026-12-26/cfg:/lib/ld.so/config_path/r1",
+        "item_id": "cfg:nixos-26.11-arm64-2026-12-26:ld.so:/lib/ld.so",
+        "failure": "G-L4 aspect format missing",
+        "text": "",
+        "words": 0,
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:arch-arm64-2026-12-26/cfg:/usr/share/groff/1.24.2/tmac/lj4.tmac/config_path/r1",
+        "item_id": "cfg:arch-arm64-2026-12-26:grolj4:/usr/share/groff/1.24.2/tmac/lj4.tmac",
+        "failure": "G-L4 aspect format missing",
+        "text": "File defines macros for lj4 output device. Automatically loaded by troffrc when device selected. No default or precedence stated.",
+        "words": 19,
+        "support": 0.9
+       }
+      ]
+     }
+    },
+    "system_knob": {
+     "n": 60,
+     "pass_v1": 1,
+     "pass_v1_pct": 1.7,
+     "pass_v11": 5,
+     "pass_v11_pct": 8.3,
+     "below_floor": 0,
+     "rejected": 59,
+     "fail_by_rule_records": {
+      "G-L1": 6,
+      "G-L2": 55,
+      "G-L3": 6,
+      "G-L4": 26,
+      "G-L5": 0,
+      "G-L6": 1,
+      "G-L7": 0
+     },
+     "fail_by_rule_lines": {
+      "G-L1": 6,
+      "G-L2": 55,
+      "G-L3": 6,
+      "G-L4": 27,
+      "G-L5": 0,
+      "G-L6": 1,
+      "G-L7": 0
+     },
+     "aspect_missing": {
+      "meaning": 26,
+      "default": 1
+     },
+     "words_median": 14,
+     "words_mean": 13.0,
+     "support_median": 0.0,
+     "support_mean": 0.212,
+     "invented_records": 6,
+     "invented_terms": 7,
+     "parsed": 60,
+     "nonempty_text": 60,
+     "only_gl2_failures_v11": 25,
+     "pass_if_gl2_waived_v11": 30,
+     "gl6_failure_types_v11": {
+      "default": 1
+     },
+     "timing": {
+      "mean_s": 1.81,
+      "median_s": 1.85,
+      "p90_s": 2.15,
+      "min_s": 1.21,
+      "max_s": 3.03,
+      "total_s": 108.4,
+      "prompt_tokens_mean": 280.0,
+      "out_tokens_mean": 42.0,
+      "pred_per_s_median": 34.2
+     },
+     "extrapolation": {
+      "corpus_n": 46000,
+      "hours_mean_s": 23.1,
+      "hours_median_s": 23.6,
+      "corpus_note": "task brief (nix 28k descriptions, kconfig 17.6k, sysctl 1.3k)"
+     },
+     "examples": {
+      "G-L2": [
+       {
+        "record_id": "ling:t7/knob:kconfig:PINCTRL_BCM6358/system_knob/r1",
+        "item_id": "knob:kconfig-db:kconfig:PINCTRL_BCM6358",
+        "failure": "G-L2 support 0.0 < 0.8 (dropped 1/1 sentences < 0.6)",
+        "text": "Enable Broadcom BCM6358 GPIO driver via kconfig, type: bool, layer: L0, default: static, read: manual page",
+        "words": 16,
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:t7/knob:kconfig:VIA_RHINE/system_knob/r1",
+        "item_id": "knob:kconfig-db:kconfig:VIA_RHINE",
+        "failure": "G-L2 support 0.0 < 0.8 (dropped 1/1 sentences < 0.6)",
+        "text": "Selects VIA Rhine Ethernet support, type bool, layer L0, static, no default, read via config",
+        "words": 15,
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:t7/knob:kconfig:FB_PM3/system_knob/r1",
+        "item_id": "knob:kconfig-db:kconfig:FB_PM3",
+        "failure": "G-L2 support 0.0 < 0.8 (dropped 1/1 sentences < 0.6)",
+        "text": "3DLabs Permedia3 chipset support, type bool, layer L0, static, no default, read via kconfig",
+        "words": 14,
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:t7/knob:kconfig:SND_AZT1605/system_knob/r1",
+        "item_id": "knob:kconfig-db:kconfig:SND_AZT1605",
+        "failure": "G-L2 support 0.0 < 0.8 (dropped 1/1 sentences < 0.6)",
+        "text": "Include Aztech AZT1605 driver, type bool, layer L0, static, no default, read via config",
+        "words": 14,
+        "support": 0.0
+       }
+      ],
+      "G-L1": [
+       {
+        "record_id": "ling:t7/knob:kconfig:CPU_HWMON/system_knob/r1",
+        "item_id": "knob:kconfig-db:kconfig:CPU_HWMON",
+        "failure": "G-L1 below_floor (7 < 8)",
+        "text": "Loongson-3 CPU HWMon driver for temperature sensors",
+        "words": 7,
+        "support": 0.8
+       },
+       {
+        "record_id": "ling:t7/knob:kconfig:MIPS_AU1X00_ENET/system_knob/r1",
+        "item_id": "knob:kconfig-db:kconfig:MIPS_AU1X00_ENET",
+        "failure": "G-L1 below_floor (5 < 8)",
+        "text": "Alchemy Semi AU1X00 Ethernet support",
+        "words": 5,
+        "support": 1.0
+       },
+       {
+        "record_id": "ling:t7/knob:sysctl:net.ipv4.tcp_frto/system_knob/r1",
+        "item_id": "knob:sysctl-db:sysctl:net.ipv4.tcp_frto",
+        "failure": "G-L1 below_floor (7 < 8)",
+        "text": "TCP retransmission timeout recovery for fluctuating RTT",
+        "words": 7,
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:t7/knob:nix:services.litellm.settings.model_list/system_knob/r1",
+        "item_id": "knob:nix:nix:services.litellm.settings.model_list",
+        "failure": "G-L1 below_floor (7 < 8)",
+        "text": "Configures supported LLM models with YAML configs.",
+        "words": 7,
+        "support": 0.8
+       }
+      ],
+      "G-L4": [
+       {
+        "record_id": "ling:t7/knob:kconfig:CPU_HWMON/system_knob/r1",
+        "item_id": "knob:kconfig-db:kconfig:CPU_HWMON",
+        "failure": "G-L4 aspect meaning missing",
+        "text": "Loongson-3 CPU HWMon driver for temperature sensors",
+        "words": 7,
+        "support": 0.8
+       },
+       {
+        "record_id": "ling:t7/knob:kconfig:FB_PM3/system_knob/r1",
+        "item_id": "knob:kconfig-db:kconfig:FB_PM3",
+        "failure": "G-L4 aspect meaning missing",
+        "text": "3DLabs Permedia3 chipset support, type bool, layer L0, static, no default, read via kconfig",
+        "words": 14,
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:t7/knob:kconfig:SND_AZT1605/system_knob/r1",
+        "item_id": "knob:kconfig-db:kconfig:SND_AZT1605",
+        "failure": "G-L4 aspect meaning missing",
+        "text": "Include Aztech AZT1605 driver, type bool, layer L0, static, no default, read via config",
+        "words": 14,
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:t7/knob:kconfig:VIDEO_CX88_BLACKBIRD/system_knob/r1",
+        "item_id": "knob:kconfig-db:kconfig:VIDEO_CX88_BLACKBIRD",
+        "failure": "G-L4 aspect meaning missing",
+        "text": "Adds Blackbird MPEG encoder support via Conexant chips, type bool, layer L0, static, read via kconfig.",
+        "words": 16,
+        "support": 0.615
+       }
+      ],
+      "G-L3": [
+       {
+        "record_id": "ling:t7/knob:kconfig:DVB_USB_AF9005_REMOTE/system_knob/r1",
+        "item_id": "knob:kconfig-db:kconfig:DVB_USB_AF9005_REMOTE",
+        "failure": "G-L3 invented ['DVB', 'USB']",
+        "text": "Enable DVB USB AF9005 remote decoding, type bool, layer L0, static, no default, read via kconfig.",
+        "words": 16,
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:t7/knob:sysctl:vm.watermark_boost_factor/system_knob/r1",
+        "item_id": "knob:sysctl-db:sysctl:vm.watermark_boost_factor",
+        "failure": "G-L3 invented ['15000']",
+        "text": "Boosts reclaim percentage for fragmented memory zones, default 15000, read via sysctl.",
+        "words": 12,
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:t7/knob:sysctl:vm.dirtytime_expire_seconds/system_knob/r1",
+        "item_id": "knob:sysctl-db:sysctl:vm.dirtytime_expire_seconds",
+        "failure": "G-L3 invented ['0']",
+        "text": "Defines dirtytime inode writeback interval, units: seconds, layer: L0, volatility: slow, default: 0, read: sysctl",
+        "words": 15,
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:t7/knob:sysctl:net.smc.smcr_max_recv_wr/system_knob/r1",
+        "item_id": "knob:sysctl-db:sysctl:net.smc.smcr_max_recv_wr",
+        "failure": "G-L3 invented ['48']",
+        "text": "Configurable SMCR buffers for RDMA receive path, default 48, read via sysctl.",
+        "words": 12,
+        "support": 0.0
+       }
+      ],
+      "G-L6": [
+       {
+        "record_id": "ling:t7/knob:nix:programs.nushell.plugins/system_knob/r1",
+        "item_id": "knob:nix:nix:programs.nushell.plugins",
+        "failure": "G-L6 default 'an' stated but field.default is '[ ]'",
+        "text": "Configure nushell plugins for the L2 layer with static volatility. Default is an empty list, read from the registry file.",
+        "words": 20,
+        "support": 0.667
+       }
+      ]
+     },
+     "knob_layer_volatility_echo_agreement_pct": 100.0
+    }
+   },
+   "overall": {
+    "n": 170,
+    "pass_v1": 6,
+    "pass_v11": 14,
+    "pass_v1_pct": 3.5,
+    "pass_v11_pct": 8.2
+   },
+   "run_log": {
+    "rows": 170,
+    "errors": 0
+   }
+  },
+  "4b": {
+   "model": "qwen3.5-4b-q4_k_m",
+   "n": 170,
+   "by_kind": {
+    "card.description": {
+     "n": 30,
+     "pass_v1": 9,
+     "pass_v1_pct": 30.0,
+     "pass_v11": 9,
+     "pass_v11_pct": 30.0,
+     "below_floor": 2,
+     "rejected": 19,
+     "fail_by_rule_records": {
+      "G-L1": 18,
+      "G-L2": 10,
+      "G-L3": 0,
+      "G-L4": 6,
+      "G-L5": 2,
+      "G-L6": 0,
+      "G-L7": 0
+     },
+     "fail_by_rule_lines": {
+      "G-L1": 18,
+      "G-L2": 10,
+      "G-L3": 0,
+      "G-L4": 21,
+      "G-L5": 2,
+      "G-L6": 0,
+      "G-L7": 0
+     },
+     "aspect_missing": {
+      "caveats": 6,
+      "purpose": 5,
+      "named_options": 5,
+      "inputs_outputs": 5
+     },
+     "words_median": 746,
+     "words_mean": 711.9,
+     "support_median": 0.882,
+     "support_mean": 0.741,
+     "invented_records": 0,
+     "invented_terms": 0,
+     "parsed": 25,
+     "nonempty_text": 25,
+     "only_gl2_failures_v11": 3,
+     "pass_if_gl2_waived_v11": 12,
+     "gl6_failure_types_v11": {},
+     "timing": {
+      "mean_s": 85.14,
+      "median_s": 83.78,
+      "p90_s": 147.38,
+      "min_s": 17.08,
+      "max_s": 149.68,
+      "total_s": 2554.3,
+      "prompt_tokens_mean": 2361.0,
+      "out_tokens_mean": 1327.0,
+      "pred_per_s_median": 18.0
+     },
+     "extrapolation": {
+      "corpus_n": 3539,
+      "hours_mean_s": 83.7,
+      "hours_median_s": 82.4,
+      "corpus_note": "eligible cards, available_words >= 400 (measured on the current 12,877-card store; 2-R42's 2,516 was the older 9,503-card store)"
+     },
+     "examples": {
+      "G-L1": [
+       {
+        "record_id": "ling:arch-arm64-2026-12-26/prog:homectl/card.description/r1",
+        "item_id": "card:arch-arm64-2026-12-26:homectl",
+        "failure": "G-L1 above_cap (1238 > 1000)",
+        "text": "homectl is a command-line tool designed to create, remove, change, or inspect home directories. It functions primarily as an interface for systemd-homed.service, which manages the home directories of users. The tool treats the user account ",
+        "words": 1238,
+        "support": 0.888
+       },
+       {
+        "record_id": "ling:debian-13-arm64-2026-12-26/prog:ip6tables/card.description/r1",
+        "item_id": "card:debian-13-arm64-2026-12-26:ip6tables",
+        "failure": "G-L1 above_cap (1419 > 1000)",
+        "text": "The program iptables and ip6tables serves as an administration tool designed to set up, maintain, and inspect the tables of IPv4 and IPv6 packet filter rules within the Linux kernel. Several different tables may be defined, and each table c",
+        "words": 1419,
+        "support": 0.961
+       },
+       {
+        "record_id": "ling:fedora-45-arm64-2026-12-26/prog:bootctl/card.description/r1",
+        "item_id": "card:fedora-45-arm64-2026-12-26:bootctl",
+        "failure": "G-L1 below_floor (0 < 400)",
+        "text": "",
+        "words": 0,
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:gentoo-arm64-2026-12-26/prog:sudoedit/card.description/r1",
+        "item_id": "card:gentoo-arm64-2026-12-26:sudoedit",
+        "failure": "G-L1 above_cap (1470 > 1000)",
+        "text": "sudo and sudoedit are utilities designed to allow a permitted user to execute a command as the superuser or another user, as specified by a security policy. The invoking user's real user-ID is used to determine the user name with which to q",
+        "words": 1470,
+        "support": 0.979
+       }
+      ],
+      "G-L2": [
+       {
+        "record_id": "ling:fedora-45-arm64-2026-12-26/prog:bootctl/card.description/r1",
+        "item_id": "card:fedora-45-arm64-2026-12-26:bootctl",
+        "failure": "G-L2 support 0.0 < 0.8",
+        "text": "",
+        "words": 0,
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:opensuse-tumbleweed-arm64-2026-12-26/prog:timedatectl/card.description/r1",
+        "item_id": "card:opensuse-tumbleweed-arm64-2026-12-26:timedatectl",
+        "failure": "G-L2 support 0.778 < 0.8 (dropped 8/33 sentences < 0.6)",
+        "text": "timedatectl is a utility designed to control the system time and date, query and change system clock settings, and manage time synchronization services. It serves as the primary interface for administrators to handle temporal configuration ",
+        "words": 589,
+        "support": 0.778
+       },
+       {
+        "record_id": "ling:ubuntu-26.04-arm64-2026-12-26/prog:kvmexit-bpfcc/card.description/r1",
+        "item_id": "card:ubuntu-26.04-arm64-2026-12-26:kvmexit-bpfcc",
+        "failure": "G-L2 support 0.716 < 0.8 (dropped 13/23 sentences < 0.6)",
+        "text": "kvmexit is a system manager tool designed to display the exit_reason and its statistics for each virtual machine exit. Its primary purpose is to address performance problems caused by frequent virtual machine exits by locating frequent exit",
+        "words": 420,
+        "support": 0.716
+       },
+       {
+        "record_id": "ling:ubuntu-26.04-arm64-2026-12-26/prog:mount.fuse/card.description/r1",
+        "item_id": "card:ubuntu-26.04-arm64-2026-12-26:mount.fuse",
+        "failure": "G-L2 support 0.0 < 0.8",
+        "text": "",
+        "words": 0,
+        "support": 0.0
+       }
+      ],
+      "G-L4": [
+       {
+        "record_id": "ling:fedora-45-arm64-2026-12-26/prog:bootctl/card.description/r1",
+        "item_id": "card:fedora-45-arm64-2026-12-26:bootctl",
+        "failure": "G-L4 aspect purpose missing",
+        "text": "",
+        "words": 0,
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:fedora-45-arm64-2026-12-26/prog:bootctl/card.description/r1",
+        "item_id": "card:fedora-45-arm64-2026-12-26:bootctl",
+        "failure": "G-L4 aspect named_options missing",
+        "text": "",
+        "words": 0,
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:fedora-45-arm64-2026-12-26/prog:bootctl/card.description/r1",
+        "item_id": "card:fedora-45-arm64-2026-12-26:bootctl",
+        "failure": "G-L4 aspect inputs_outputs missing",
+        "text": "",
+        "words": 0,
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:fedora-45-arm64-2026-12-26/prog:bootctl/card.description/r1",
+        "item_id": "card:fedora-45-arm64-2026-12-26:bootctl",
+        "failure": "G-L4 aspect caveats missing",
+        "text": "",
+        "words": 0,
+        "support": 0.0
+       }
+      ],
+      "G-L5": [
+       {
+        "record_id": "ling:gentoo-arm64-2026-12-26/prog:sudoedit/card.description/r1",
+        "item_id": "card:gentoo-arm64-2026-12-26:sudoedit",
+        "failure": "G-L5 near-duplicate of ling:opensuse-tumbleweed-arm64-2026-12-26/prog:sudoedit/card.description/r1 (j=0.949)",
+        "text": "sudo and sudoedit are utilities designed to allow a permitted user to execute a command as the superuser or another user, as specified by a security policy. The invoking user's real user-ID is used to determine the user name with which to q",
+        "words": 1470,
+        "support": 0.979
+       },
+       {
+        "record_id": "ling:opensuse-tumbleweed-arm64-2026-12-26/prog:sudoedit/card.description/r1",
+        "item_id": "card:opensuse-tumbleweed-arm64-2026-12-26:sudoedit",
+        "failure": "G-L5 near-duplicate of ling:gentoo-arm64-2026-12-26/prog:sudoedit/card.description/r1 (j=0.949)",
+        "text": "sudo and sudoedit are utilities designed to allow a permitted user to execute a command as the superuser or another user, as specified by a security policy. The invoking user's real user-ID is used to determine the user name with which to q",
+        "words": 1450,
+        "support": 0.973
+       }
+      ]
+     }
+    },
+    "option.description": {
+     "n": 40,
+     "pass_v1": 11,
+     "pass_v1_pct": 27.5,
+     "pass_v11": 12,
+     "pass_v11_pct": 30.0,
+     "below_floor": 2,
+     "rejected": 27,
+     "fail_by_rule_records": {
+      "G-L1": 6,
+      "G-L2": 19,
+      "G-L3": 0,
+      "G-L4": 16,
+      "G-L5": 0,
+      "G-L6": 2,
+      "G-L7": 0
+     },
+     "fail_by_rule_lines": {
+      "G-L1": 6,
+      "G-L2": 19,
+      "G-L3": 0,
+      "G-L4": 18,
+      "G-L5": 0,
+      "G-L6": 2,
+      "G-L7": 0
+     },
+     "aspect_missing": {
+      "value_kind": 12,
+      "interaction": 3,
+      "default": 2,
+      "action_verb": 1
+     },
+     "words_median": 8,
+     "words_mean": 8.6,
+     "support_median": 0.833,
+     "support_mean": 0.631,
+     "invented_records": 0,
+     "invented_terms": 0,
+     "parsed": 40,
+     "nonempty_text": 40,
+     "only_gl2_failures_v11": 8,
+     "pass_if_gl2_waived_v11": 20,
+     "gl6_failure_types_v11": {
+      "value kind": 2
+     },
+     "timing": {
+      "mean_s": 4.57,
+      "median_s": 4.37,
+      "p90_s": 6.81,
+      "min_s": 2.92,
+      "max_s": 6.97,
+      "total_s": 182.8,
+      "prompt_tokens_mean": 267.0,
+      "out_tokens_mean": 60.0,
+      "pred_per_s_median": 18.6
+     },
+     "extrapolation": {
+      "corpus_n": 305000,
+      "hours_mean_s": 387.2,
+      "hours_median_s": 370.2,
+      "corpus_note": "106k baseline + 199k dev (task brief); the current card store carries 152,036 options in 12,877 cards"
+     },
+     "examples": {
+      "G-L4": [
+       {
+        "record_id": "ling:debian-13-arm64-2026-12-26/opt:dpkg-statoverride:--root/option.description/r1",
+        "item_id": "opt:debian-13-arm64-2026-12-26:dpkg-statoverride:--root",
+        "failure": "G-L4 aspect value_kind missing",
+        "text": "Set the root directory to directory, which sets the installation directory to directory and the administrative directory to directory/var/lib/dpkg.",
+        "words": 19,
+        "support": 0.9
+       },
+       {
+        "record_id": "ling:macos-27.3-arm64-2026-12-23/opt:pfctl:-t/option.description/r1",
+        "item_id": "opt:macos-27.3-arm64-2026-12-23:pfctl:-t",
+        "failure": "G-L4 aspect value_kind missing",
+        "text": "Specify table name for verbose output; second use of -v increases verbosity.",
+        "words": 12,
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:opensuse-tumbleweed-arm64-2026-12-26/opt:sudoedit:-H/option.description/r1",
+        "item_id": "opt:opensuse-tumbleweed-arm64-2026-12-26:sudoedit:-H",
+        "failure": "G-L4 aspect default missing",
+        "text": "Request security policy set HOME to target user's home directory.",
+        "words": 10,
+        "support": 0.875
+       },
+       {
+        "record_id": "ling:debian-13-arm64-2026-12-26/opt:dpkg-statoverride:--admindir/option.description/r1",
+        "item_id": "opt:debian-13-arm64-2026-12-26:dpkg-statoverride:--admindir",
+        "failure": "G-L4 aspect value_kind missing",
+        "text": "Set the administrative directory to dir, defaulting to /var/lib/dpkg if DPKG_ADMINDIR is unset.",
+        "words": 13,
+        "support": 0.667
+       }
+      ],
+      "G-L2": [
+       {
+        "record_id": "ling:macos-27.3-arm64-2026-12-23/opt:pfctl:-t/option.description/r1",
+        "item_id": "opt:macos-27.3-arm64-2026-12-23:pfctl:-t",
+        "failure": "G-L2 support 0.0 < 0.8 (dropped 1/1 sentences < 0.6)",
+        "text": "Specify table name for verbose output; second use of -v increases verbosity.",
+        "words": 12,
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:nixos-26.11-arm64-2026-12-26/opt:mkfs.ext2:-V/option.description/r1",
+        "item_id": "opt:nixos-26.11-arm64-2026-12-26:mkfs.ext2:-V",
+        "failure": "G-L2 support 0.6 < 0.8",
+        "text": "Prints the version number of mke2fs and exits.",
+        "words": 8,
+        "support": 0.6
+       },
+       {
+        "record_id": "ling:ubuntu-26.04-arm64-2026-12-26/opt:chattr:-v/option.description/r1",
+        "item_id": "opt:ubuntu-26.04-arm64-2026-12-26:chattr:-v",
+        "failure": "G-L2 support 0.0 < 0.8 (dropped 1/1 sentences < 0.6)",
+        "text": "Set the file's version number with text.",
+        "words": 7,
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:arch-arm64-2026-12-26/opt:homectl:--fido2-device/option.description/r1",
+        "item_id": "opt:arch-arm64-2026-12-26:homectl:--fido2-device",
+        "failure": "G-L2 support 0.667 < 0.8",
+        "text": "Specify a path to a FIDO2 device with hmac-secret extension.",
+        "words": 10,
+        "support": 0.667
+       }
+      ],
+      "G-L6": [
+       {
+        "record_id": "ling:nixos-26.11-arm64-2026-12-26/opt:mkfs.ext2:-d/option.description/r1",
+        "item_id": "opt:nixos-26.11-arm64-2026-12-26:mkfs.ext2:-d",
+        "failure": "G-L6 value kind 'enum' declared but the text states no value kind",
+        "text": "Copy directory or tarball contents to root directory.",
+        "words": 8,
+        "support": 0.833
+       },
+       {
+        "record_id": "ling:arch-arm64-2026-12-26/opt:homectl:--luks-sector-size/option.description/r1",
+        "item_id": "opt:arch-arm64-2026-12-26:homectl:--luks-sector-size",
+        "failure": "G-L6 value kind 'number' declared but the text states no value kind",
+        "text": "Set LUKS sector size in bytes.",
+        "words": 6,
+        "support": 0.75
+       }
+      ],
+      "G-L1": [
+       {
+        "record_id": "ling:fedora-45-arm64-2026-12-26/opt:sync:--help/option.description/r1",
+        "item_id": "opt:fedora-45-arm64-2026-12-26:sync:--help",
+        "failure": "G-L1 below_floor (4 < 6)",
+        "text": "Displays help and exits.",
+        "words": 4,
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:debian-13-arm64-2026-12-26/opt:dpkg-statoverride:--refuse-/option.description/r1",
+        "item_id": "opt:debian-13-arm64-2026-12-26:dpkg-statoverride:--refuse-",
+        "failure": "G-L1 below_floor (5 < 6)",
+        "text": "refuse-<thing> ditto --quiet --help --version",
+        "words": 5,
+        "support": 0.833
+       },
+       {
+        "record_id": "ling:fedora-45-arm64-2026-12-26/opt:fc:-l/option.description/r1",
+        "item_id": "opt:fedora-45-arm64-2026-12-26:fc:-l",
+        "failure": "G-L1 below_floor (5 < 6)",
+        "text": "list lines instead of editing",
+        "words": 5,
+        "support": 1.0
+       },
+       {
+        "record_id": "ling:gentoo-arm64-2026-12-26/opt:egrep:--include/option.description/r1",
+        "item_id": "opt:gentoo-arm64-2026-12-26:egrep:--include",
+        "failure": "G-L1 below_floor (5 < 6)",
+        "text": "Search only files matching GLOB.",
+        "words": 5,
+        "support": 0.6
+       }
+      ]
+     },
+     "claims": {
+      "total_sentences": 40,
+      "quote_in_anchor": 38,
+      "sentence_in_text": 39,
+      "quote_in_anchor_pct": 95.0,
+      "sentence_in_text_pct": 97.5
+     }
+    },
+    "env_var": {
+     "n": 20,
+     "pass_v1": 2,
+     "pass_v1_pct": 10.0,
+     "pass_v11": 2,
+     "pass_v11_pct": 10.0,
+     "below_floor": 0,
+     "rejected": 18,
+     "fail_by_rule_records": {
+      "G-L1": 0,
+      "G-L2": 10,
+      "G-L3": 1,
+      "G-L4": 14,
+      "G-L5": 4,
+      "G-L6": 0,
+      "G-L7": 0
+     },
+     "fail_by_rule_lines": {
+      "G-L1": 0,
+      "G-L2": 10,
+      "G-L3": 1,
+      "G-L4": 18,
+      "G-L5": 4,
+      "G-L6": 0,
+      "G-L7": 0
+     },
+     "aspect_missing": {
+      "default_stated": 8,
+      "effect": 7,
+      "type_stated": 3
+     },
+     "words_median": 22,
+     "words_mean": 21.0,
+     "support_median": 0.8,
+     "support_mean": 0.581,
+     "invented_records": 1,
+     "invented_terms": 1,
+     "parsed": 20,
+     "nonempty_text": 20,
+     "only_gl2_failures_v11": 2,
+     "pass_if_gl2_waived_v11": 4,
+     "gl6_failure_types_v11": {},
+     "timing": {
+      "mean_s": 3.41,
+      "median_s": 3.44,
+      "p90_s": 4.02,
+      "min_s": 2.62,
+      "max_s": 4.31,
+      "total_s": 68.2,
+      "prompt_tokens_mean": 205.0,
+      "out_tokens_mean": 41.0,
+      "pred_per_s_median": 18.1
+     },
+     "extrapolation": {
+      "corpus_n": 10286,
+      "hours_mean_s": 9.7,
+      "hours_median_s": 9.8,
+      "corpus_note": "task brief (current card store: 5,121)"
+     },
+     "examples": {
+      "G-L4": [
+       {
+        "record_id": "ling:arch-arm64-2026-12-26/env:XDG_SESSION_TYPE/env_var/r1",
+        "item_id": "env:arch-arm64-2026-12-26:homectl:XDG_SESSION_TYPE",
+        "failure": "G-L4 aspect effect missing",
+        "text": "XDG_SESSION_TYPE is a string read by the display manager to pick the default session type the user is logged into.",
+        "words": 20,
+        "support": 0.833
+       },
+       {
+        "record_id": "ling:debian-13-arm64-2026-12-26/env:NO_COLOR/env_var/r1",
+        "item_id": "env:debian-13-arm64-2026-12-26:hd:NO_COLOR",
+        "failure": "G-L4 aspect effect missing",
+        "text": "NO_COLOR is a string variable supported since version 2.41. Its value is n/a. The anchor does not state the default, effect, precedence, or when it is read.",
+        "words": 27,
+        "support": 0.833
+       },
+       {
+        "record_id": "ling:fedora-45-arm64-2026-12-26/env:MFT/env_var/r1",
+        "item_id": "env:fedora-45-arm64-2026-12-26:ntfs-3g:MFT",
+        "failure": "G-L4 aspect effect missing",
+        "text": "MFT is a string variable. The anchor states that even when specified, \"$MFT\" may be used.",
+        "words": 16,
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:fedora-45-arm64-2026-12-26/env:MFT/env_var/r1",
+        "item_id": "env:fedora-45-arm64-2026-12-26:ntfs-3g:MFT",
+        "failure": "G-L4 aspect default_stated missing",
+        "text": "MFT is a string variable. The anchor states that even when specified, \"$MFT\" may be used.",
+        "words": 16,
+        "support": 0.0
+       }
+      ],
+      "G-L5": [
+       {
+        "record_id": "ling:debian-13-arm64-2026-12-26/env:NO_COLOR/env_var/r1",
+        "item_id": "env:debian-13-arm64-2026-12-26:hd:NO_COLOR",
+        "failure": "G-L5 near-duplicate of ling:arch-arm64-2026-12-26/env:NO_COLOR/env_var/r1 (j=1.0)",
+        "text": "NO_COLOR is a string variable supported since version 2.41. Its value is n/a. The anchor does not state the default, effect, precedence, or when it is read.",
+        "words": 27,
+        "support": 0.833
+       },
+       {
+        "record_id": "ling:opensuse-tumbleweed-arm64-2026-12-26/env:EDITOR/env_var/r1",
+        "item_id": "env:opensuse-tumbleweed-arm64-2026-12-26:sudoedit:EDITOR",
+        "failure": "G-L5 near-duplicate of ling:gentoo-arm64-2026-12-26/env:EDITOR/env_var/r1 (j=1.0)",
+        "text": "Default editor for sudoedit -e mode if SUDO_EDITOR and VISUAL are unset. Type: string. Value: n/a. Read when neither SUDO_EDITOR nor VISUAL is set.",
+        "words": 24,
+        "support": 0.829
+       },
+       {
+        "record_id": "ling:gentoo-arm64-2026-12-26/env:EDITOR/env_var/r1",
+        "item_id": "env:gentoo-arm64-2026-12-26:sudoedit:EDITOR",
+        "failure": "G-L5 near-duplicate of ling:opensuse-tumbleweed-arm64-2026-12-26/env:EDITOR/env_var/r1 (j=1.0)",
+        "text": "Default editor for sudoedit -e mode if SUDO_EDITOR and VISUAL are unset. Type: string. Value: n/a. Read when neither SUDO_EDITOR nor VISUAL is set.",
+        "words": 24,
+        "support": 0.829
+       },
+       {
+        "record_id": "ling:arch-arm64-2026-12-26/env:NO_COLOR/env_var/r1",
+        "item_id": "env:arch-arm64-2026-12-26:column:NO_COLOR",
+        "failure": "G-L5 near-duplicate of ling:debian-13-arm64-2026-12-26/env:NO_COLOR/env_var/r1 (j=1.0)",
+        "text": "NO_COLOR is a string variable supported since version 2.41. Its value is n/a. The anchor does not state the default, effect, precedence, or when it is read.",
+        "words": 27,
+        "support": 0.833
+       }
+      ],
+      "G-L2": [
+       {
+        "record_id": "ling:fedora-45-arm64-2026-12-26/env:MFT/env_var/r1",
+        "item_id": "env:fedora-45-arm64-2026-12-26:ntfs-3g:MFT",
+        "failure": "G-L2 support 0.0 < 0.8 (dropped 2/2 sentences < 0.6)",
+        "text": "MFT is a string variable. The anchor states that even when specified, \"$MFT\" may be used.",
+        "words": 16,
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:macos-27.3-arm64-2026-12-23/env:DISPLAY/env_var/r1",
+        "item_id": "env:macos-27.3-arm64-2026-12-23:ssh-add:DISPLAY",
+        "failure": "G-L2 support 0.0 < 0.8 (dropped 4/4 sentences < 0.6)",
+        "text": "Reads from terminal, SSH_ASKPASS, or never/prefer/force. Default: n/a. Precedence: n/a. Effect: Controls passphrase input method.",
+        "words": 15,
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:nixos-26.11-arm64-2026-12-26/env:MKE2FS_SYNC/env_var/r1",
+        "item_id": "env:nixos-26.11-arm64-2026-12-26:mkfs.ext2:MKE2FS_SYNC",
+        "failure": "G-L2 support 0.7 < 0.8 (dropped 1/2 sentences < 0.6)",
+        "text": "MKE2FS_SYNC is a bool variable. If set to a non-zero integer, it determines sync(2) call frequency during inode table initialization.",
+        "words": 20,
+        "support": 0.7
+       },
+       {
+        "record_id": "ling:ubuntu-26.04-arm64-2026-12-26/env:RSYSLOG_DEBUG/env_var/r1",
+        "item_id": "env:ubuntu-26.04-arm64-2026-12-26:rsyslogd:RSYSLOG_DEBUG",
+        "failure": "G-L2 support 0.0 < 0.8 (dropped 2/2 sentences < 0.6)",
+        "text": "RSYSLOG_DEBUG is a string variable controlling runtime debug support via an option string. It is case insensitive.",
+        "words": 17,
+        "support": 0.0
+       }
+      ],
+      "G-L3": [
+       {
+        "record_id": "ling:macos-27.3-arm64-2026-12-23/env:DISPLAY/env_var/r1",
+        "item_id": "env:macos-27.3-arm64-2026-12-23:ssh-add:DISPLAY",
+        "failure": "G-L3 invented ['/prefer/force']",
+        "text": "Reads from terminal, SSH_ASKPASS, or never/prefer/force. Default: n/a. Precedence: n/a. Effect: Controls passphrase input method.",
+        "words": 15,
+        "support": 0.0
+       }
+      ]
+     }
+    },
+    "config_path": {
+     "n": 20,
+     "pass_v1": 2,
+     "pass_v1_pct": 10.0,
+     "pass_v11": 2,
+     "pass_v11_pct": 10.0,
+     "below_floor": 0,
+     "rejected": 18,
+     "fail_by_rule_records": {
+      "G-L1": 0,
+      "G-L2": 16,
+      "G-L3": 0,
+      "G-L4": 3,
+      "G-L5": 0,
+      "G-L6": 2,
+      "G-L7": 0
+     },
+     "fail_by_rule_lines": {
+      "G-L1": 0,
+      "G-L2": 16,
+      "G-L3": 0,
+      "G-L4": 4,
+      "G-L5": 0,
+      "G-L6": 2,
+      "G-L7": 0
+     },
+     "aspect_missing": {
+      "format": 3,
+      "what_read": 1
+     },
+     "words_median": 16,
+     "words_mean": 13.6,
+     "support_median": 0.0,
+     "support_mean": 0.342,
+     "invented_records": 0,
+     "invented_terms": 0,
+     "parsed": 20,
+     "nonempty_text": 20,
+     "only_gl2_failures_v11": 13,
+     "pass_if_gl2_waived_v11": 15,
+     "gl6_failure_types_v11": {
+      "role": 2
+     },
+     "timing": {
+      "mean_s": 2.93,
+      "median_s": 2.96,
+      "p90_s": 3.53,
+      "min_s": 2.2,
+      "max_s": 3.55,
+      "total_s": 58.7,
+      "prompt_tokens_mean": 191.0,
+      "out_tokens_mean": 33.0,
+      "pred_per_s_median": 17.9
+     },
+     "extrapolation": {
+      "corpus_n": 5943,
+      "hours_mean_s": 4.8,
+      "hours_median_s": 4.9,
+      "corpus_note": "task brief (current card store: 3,250)"
+     },
+     "examples": {
+      "G-L2": [
+       {
+        "record_id": "ling:alpine-3.24-arm64-2026-12-26/cfg:/var/run/utmp/config_path/r1",
+        "item_id": "cfg:alpine-3.24-arm64-2026-12-26:login:/var/run/utmp",
+        "failure": "G-L2 support 0.0 < 0.8 (dropped 1/1 sentences < 0.6)",
+        "text": "Reads user accounting data; role is runtime; access is read; format is n/a; configured via _PATH_UTMP.",
+        "words": 16,
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:arch-arm64-2026-12-26/cfg:/proc/config_path/r1",
+        "item_id": "cfg:arch-arm64-2026-12-26:fuser:/proc",
+        "failure": "G-L2 support 0.0 < 0.8 (dropped 1/1 sentences < 0.6)",
+        "text": "Path: /proc; role: config; access: read; format: n/a",
+        "words": 8,
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:debian-13-arm64-2026-12-26/cfg:/etc/termcap/config_path/r1",
+        "item_id": "cfg:debian-13-arm64-2026-12-26:captoinfo:/etc/termcap",
+        "failure": "G-L2 support 0.0 < 0.8 (dropped 1/1 sentences < 0.6)",
+        "text": "Reads termcap terminal capability database; role config; access read; format n/a; default termcap.",
+        "words": 13,
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:fedora-45-arm64-2026-12-26/cfg:/usr/share/groff/1.24.1/tmac/eqnrc/config_path/r1",
+        "item_id": "cfg:fedora-45-arm64-2026-12-26:geqn:/usr/share/groff/1.24.1/tmac/eqnrc",
+        "failure": "G-L2 support 0.0 < 0.8 (dropped 1/1 sentences < 0.6)",
+        "text": "eqnrc initializes troff preprocessor; accepts valid eqn input; read access; role data; format n/a; no defaults stated.",
+        "words": 17,
+        "support": 0.0
+       }
+      ],
+      "G-L6": [
+       {
+        "record_id": "ling:alpine-3.24-arm64-2026-12-26/cfg:/var/run/utmp/config_path/r1",
+        "item_id": "cfg:alpine-3.24-arm64-2026-12-26:login:/var/run/utmp",
+        "failure": "G-L6 role 'runtime' declared but the text names 'data'",
+        "text": "Reads user accounting data; role is runtime; access is read; format is n/a; configured via _PATH_UTMP.",
+        "words": 16,
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:alpine-3.24-arm64-2026-12-26/cfg:/var/log/wtmp/config_path/r1",
+        "item_id": "cfg:alpine-3.24-arm64-2026-12-26:login:/var/log/wtmp",
+        "failure": "G-L6 role 'state' declared but the text names 'data'",
+        "text": "Reads user accounting data; role is state; access is read; format is n/a; path is /var/log/wtmp.",
+        "words": 16,
+        "support": 0.0
+       }
+      ],
+      "G-L4": [
+       {
+        "record_id": "ling:nixos-26.11-arm64-2026-12-26/cfg:/lib/ld.so/config_path/r1",
+        "item_id": "cfg:nixos-26.11-arm64-2026-12-26:ld.so:/lib/ld.so",
+        "failure": "G-L4 aspect what_read missing",
+        "text": "/lib/ld.so a.out dynamic linker/loader /lib/ld-linux.so.{1,2} ELF dynamic linker/loader",
+        "words": 8,
+        "support": 1.0
+       },
+       {
+        "record_id": "ling:nixos-26.11-arm64-2026-12-26/cfg:/lib/ld.so/config_path/r1",
+        "item_id": "cfg:nixos-26.11-arm64-2026-12-26:ld.so:/lib/ld.so",
+        "failure": "G-L4 aspect format missing",
+        "text": "/lib/ld.so a.out dynamic linker/loader /lib/ld-linux.so.{1,2} ELF dynamic linker/loader",
+        "words": 8,
+        "support": 1.0
+       },
+       {
+        "record_id": "ling:macos-27.3-arm64-2026-12-23/cfg:/etc/pf.os/config_path/r1",
+        "item_id": "cfg:macos-27.3-arm64-2026-12-23:pfctl:/etc/pf.os",
+        "failure": "G-L4 aspect format missing",
+        "text": "Passive operating system fingerprint database read from /etc/pf.os.",
+        "words": 8,
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:arch-arm64-2026-12-26/cfg:/usr/share/groff/1.24.2/tmac/lj4.tmac/config_path/r1",
+        "item_id": "cfg:arch-arm64-2026-12-26:grolj4:/usr/share/groff/1.24.2/tmac/lj4.tmac",
+        "failure": "G-L4 aspect format missing",
+        "text": "The lj4.tmac file defines macros for the lj4 output device, loaded automatically by troffrc when that device is selected.",
+        "words": 19,
+        "support": 0.818
+       }
+      ]
+     }
+    },
+    "system_knob": {
+     "n": 60,
+     "pass_v1": 7,
+     "pass_v1_pct": 11.7,
+     "pass_v11": 7,
+     "pass_v11_pct": 11.7,
+     "below_floor": 0,
+     "rejected": 53,
+     "fail_by_rule_records": {
+      "G-L1": 0,
+      "G-L2": 52,
+      "G-L3": 3,
+      "G-L4": 1,
+      "G-L5": 0,
+      "G-L6": 19,
+      "G-L7": 0
+     },
+     "fail_by_rule_lines": {
+      "G-L1": 0,
+      "G-L2": 52,
+      "G-L3": 3,
+      "G-L4": 1,
+      "G-L5": 0,
+      "G-L6": 19,
+      "G-L7": 0
+     },
+     "aspect_missing": {
+      "meaning": 1
+     },
+     "words_median": 23,
+     "words_mean": 23.1,
+     "support_median": 0.0,
+     "support_mean": 0.297,
+     "invented_records": 3,
+     "invented_terms": 6,
+     "parsed": 60,
+     "nonempty_text": 60,
+     "only_gl2_failures_v11": 31,
+     "pass_if_gl2_waived_v11": 38,
+     "gl6_failure_types_v11": {
+      "default": 19
+     },
+     "timing": {
+      "mean_s": 4.69,
+      "median_s": 4.65,
+      "p90_s": 5.46,
+      "min_s": 3.93,
+      "max_s": 6.15,
+      "total_s": 281.7,
+      "prompt_tokens_mean": 280.0,
+      "out_tokens_mean": 59.0,
+      "pred_per_s_median": 18.4
+     },
+     "extrapolation": {
+      "corpus_n": 46000,
+      "hours_mean_s": 59.9,
+      "hours_median_s": 59.4,
+      "corpus_note": "task brief (nix 28k descriptions, kconfig 17.6k, sysctl 1.3k)"
+     },
+     "examples": {
+      "G-L2": [
+       {
+        "record_id": "ling:t7/knob:kconfig:PINCTRL_BCM6358/system_knob/r1",
+        "item_id": "knob:kconfig-db:kconfig:PINCTRL_BCM6358",
+        "failure": "G-L2 support 0.667 < 0.8 (dropped 3/4 sentences < 0.6)",
+        "text": "This knob enables the Broadcom BCM6358 GPIO driver. It is a boolean type in layer L0 with static volatility. Default is Y. Read via kconfig.",
+        "words": 25,
+        "support": 0.667
+       },
+       {
+        "record_id": "ling:t7/knob:kconfig:VIA_RHINE/system_knob/r1",
+        "item_id": "knob:kconfig-db:kconfig:VIA_RHINE",
+        "failure": "G-L2 support 0.0 < 0.8 (dropped 6/6 sentences < 0.6)",
+        "text": "This knob enables VIA Rhine network card support. Type is bool. Layer is L0. Volatility is static. Default is Y. Read via kconfig.",
+        "words": 23,
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:t7/knob:kconfig:CPU_HWMON/system_knob/r1",
+        "item_id": "knob:kconfig-db:kconfig:CPU_HWMON",
+        "failure": "G-L2 support 0.0 < 0.8 (dropped 2/2 sentences < 0.6)",
+        "text": "This knob enables the Loongson-3 CPU HWMon driver for temperature sensors. It is a boolean setting in layer L0 with static volatility.",
+        "words": 22,
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:t7/knob:kconfig:COMEDI_CB_PCIMDAS/system_knob/r1",
+        "item_id": "knob:kconfig-db:kconfig:COMEDI_CB_PCIMDAS",
+        "failure": "G-L2 support 0.667 < 0.8 (dropped 4/5 sentences < 0.6)",
+        "text": "Enables MeasurementComputing PCIM-DAS1602/16 support. Type bool. Layer L0. Static. Default M for module cb_pcimdas.",
+        "words": 14,
+        "support": 0.667
+       }
+      ],
+      "G-L6": [
+       {
+        "record_id": "ling:t7/knob:kconfig:PINCTRL_BCM6358/system_knob/r1",
+        "item_id": "knob:kconfig-db:kconfig:PINCTRL_BCM6358",
+        "failure": "G-L6 default 'Y' stated but the record has no default and the anchor states none",
+        "text": "This knob enables the Broadcom BCM6358 GPIO driver. It is a boolean type in layer L0 with static volatility. Default is Y. Read via kconfig.",
+        "words": 25,
+        "support": 0.667
+       },
+       {
+        "record_id": "ling:t7/knob:kconfig:VIA_RHINE/system_knob/r1",
+        "item_id": "knob:kconfig-db:kconfig:VIA_RHINE",
+        "failure": "G-L6 default 'Y' stated but the record has no default and the anchor states none",
+        "text": "This knob enables VIA Rhine network card support. Type is bool. Layer is L0. Volatility is static. Default is Y. Read via kconfig.",
+        "words": 23,
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:t7/knob:kconfig:SND_AZT1605/system_knob/r1",
+        "item_id": "knob:kconfig-db:kconfig:SND_AZT1605",
+        "failure": "G-L6 default 'not' stated but the record has no default and the anchor states none",
+        "text": "This knob enables Aztech AZT1605 driver support. Type is bool. Layer is L0. Volatility is static. Default is not stated. Read via kconfig.",
+        "words": 23,
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:t7/knob:kconfig:HOTPLUG_PCI_COMPAQ/system_knob/r1",
+        "item_id": "knob:kconfig-db:kconfig:HOTPLUG_PCI_COMPAQ",
+        "failure": "G-L6 default 'N' stated but the record has no default and the anchor states none",
+        "text": "This knob enables the Compaq PCI Hotplug driver. Type is bool. Layer is L0. Volatility is static. Default is N. Read via kconfig.",
+        "words": 23,
+        "support": 0.0
+       }
+      ],
+      "G-L3": [
+       {
+        "record_id": "ling:t7/knob:sysctl:vm.watermark_boost_factor/system_knob/r1",
+        "item_id": "knob:sysctl-db:sysctl:vm.watermark_boost_factor",
+        "failure": "G-L3 invented ['000', '10', '15']",
+        "text": "This sysctl knob controls reclaim percentage for fragmented memory zones. Units are fractions of 10,000. Default is 15,000. Read via sysctl.",
+        "words": 21,
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:t7/knob:sysctl:net.smc.smcr_max_recv_wr/system_knob/r1",
+        "item_id": "knob:sysctl-db:sysctl:net.smc.smcr_max_recv_wr",
+        "failure": "G-L3 invented ['48']",
+        "text": "This knob configures max work request buffers for RDMA receive paths. Type is integer. Layer is L0. Default is 48. Read via sysctl.",
+        "words": 23,
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:t7/knob:nix:services.xtreemfs.dir.syncMode/system_knob/r1",
+        "item_id": "knob:nix:nix:services.xtreemfs.dir.syncMode",
+        "failure": "G-L3 invented ['FDATASYNC', 'FSYNC']",
+        "text": "This knob sets disk log sync mode for xtreemfs.dir, choosing between ASYNC, SYNC_WRITE_METADATA, SYNC_WRITE, FDATASYNC, or FSYNC. It is a static L2 string defaulting to FSYNC.",
+        "words": 26,
+        "support": 0.0
+       }
+      ],
+      "G-L4": [
+       {
+        "record_id": "ling:t7/knob:nix:services.grafana.openFirewall/system_knob/r1",
+        "item_id": "knob:nix:nix:services.grafana.openFirewall",
+        "failure": "G-L4 aspect meaning missing",
+        "text": "Opens firewall ports for the server. Boolean type. Layer L2. Static volatility. Default false. Read via nix:services.grafana.openFirewall.",
+        "words": 17,
+        "support": 0.75
+       }
+      ]
+     },
+     "knob_layer_volatility_echo_agreement_pct": 100.0
+    }
+   },
+   "overall": {
+    "n": 170,
+    "pass_v1": 31,
+    "pass_v11": 32,
+    "pass_v1_pct": 18.2,
+    "pass_v11_pct": 18.8
+   },
+   "run_log": {
+    "rows": 170,
+    "errors": 0
+   }
+  },
+  "ultra": {
+   "model": "qwen4-35b-a3b-iq2_s",
+   "n": 10,
+   "by_kind": {
+    "card.description": {
+     "n": 3,
+     "pass_v1": 0,
+     "pass_v1_pct": 0.0,
+     "pass_v11": 0,
+     "pass_v11_pct": 0.0,
+     "below_floor": 0,
+     "rejected": 3,
+     "fail_by_rule_records": {
+      "G-L1": 3,
+      "G-L2": 0,
+      "G-L3": 0,
+      "G-L4": 0,
+      "G-L5": 0,
+      "G-L6": 0,
+      "G-L7": 0
+     },
+     "fail_by_rule_lines": {
+      "G-L1": 3,
+      "G-L2": 0,
+      "G-L3": 0,
+      "G-L4": 0,
+      "G-L5": 0,
+      "G-L6": 0,
+      "G-L7": 0
+     },
+     "aspect_missing": {},
+     "words_median": 1068,
+     "words_mean": 1077.3,
+     "support_median": 0.917,
+     "support_mean": 0.92,
+     "invented_records": 0,
+     "invented_terms": 0,
+     "parsed": 3,
+     "nonempty_text": 3,
+     "only_gl2_failures_v11": 0,
+     "pass_if_gl2_waived_v11": 0,
+     "gl6_failure_types_v11": {},
+     "timing": {
+      "mean_s": 105.46,
+      "median_s": 105.86,
+      "p90_s": 105.98,
+      "min_s": 104.54,
+      "max_s": 105.98,
+      "total_s": 316.4,
+      "prompt_tokens_mean": 2731.0,
+      "out_tokens_mean": 1434.0,
+      "pred_per_s_median": 16.3
+     },
+     "extrapolation": {
+      "corpus_n": 3539,
+      "hours_mean_s": 103.7,
+      "hours_median_s": 104.1,
+      "corpus_note": "eligible cards, available_words >= 400 (measured on the current 12,877-card store; 2-R42's 2,516 was the older 9,503-card store)"
+     },
+     "examples": {
+      "G-L1": [
+       {
+        "record_id": "ling:alpine-3.24-arm64-2026-12-26/prog:getopt/card.description/r1",
+        "item_id": "card:alpine-3.24-arm64-2026-12-26:getopt",
+        "failure": "G-L1 above_cap (1101 > 1000)",
+        "text": "getopt is not a standalone program in the sense of a command you run; the manual page describes it as a library function, part of the Standard C library (libc, -lc), declared in unistd.h, whose purpose is to parse command-line options. The ",
+        "words": 1101,
+        "support": 0.938
+       },
+       {
+        "record_id": "ling:arch-arm64-2026-12-26/prog:homectl/card.description/r1",
+        "item_id": "card:arch-arm64-2026-12-26:homectl",
+        "failure": "G-L1 above_cap (1063 > 1000)",
+        "text": "homectl is the command line tool for creating, removing, changing or inspecting a user's home directory. It is primarily a command that interfaces with systemd-homed.service, the component that manages home directories of users. The manual ",
+        "words": 1063,
+        "support": 0.917
+       },
+       {
+        "record_id": "ling:debian-13-arm64-2026-12-26/prog:ip6tables/card.description/r1",
+        "item_id": "card:debian-13-arm64-2026-12-26:ip6tables",
+        "failure": "G-L1 above_cap (1068 > 1000)",
+        "text": "ip6tables is the IPv6 half of the administration tool for packet filtering and NAT, sharing its interface and option set with iptables, which handles IPv4. Both are used to set up, maintain, and inspect the tables of packet filter rules in ",
+        "words": 1068,
+        "support": 0.904
+       }
+      ]
+     }
+    },
+    "option.description": {
+     "n": 3,
+     "pass_v1": 0,
+     "pass_v1_pct": 0.0,
+     "pass_v11": 0,
+     "pass_v11_pct": 0.0,
+     "below_floor": 0,
+     "rejected": 3,
+     "fail_by_rule_records": {
+      "G-L1": 0,
+      "G-L2": 3,
+      "G-L3": 0,
+      "G-L4": 1,
+      "G-L5": 0,
+      "G-L6": 0,
+      "G-L7": 0
+     },
+     "fail_by_rule_lines": {
+      "G-L1": 0,
+      "G-L2": 3,
+      "G-L3": 0,
+      "G-L4": 1,
+      "G-L5": 0,
+      "G-L6": 0,
+      "G-L7": 0
+     },
+     "aspect_missing": {
+      "action_verb": 1
+     },
+     "words_median": 16,
+     "words_mean": 14.7,
+     "support_median": 0.667,
+     "support_mean": 0.465,
+     "invented_records": 0,
+     "invented_terms": 0,
+     "parsed": 3,
+     "nonempty_text": 3,
+     "only_gl2_failures_v11": 2,
+     "pass_if_gl2_waived_v11": 2,
+     "gl6_failure_types_v11": {},
+     "timing": {
+      "mean_s": 6.68,
+      "median_s": 6.4,
+      "p90_s": 7.29,
+      "min_s": 6.35,
+      "max_s": 7.29,
+      "total_s": 20.0,
+      "prompt_tokens_mean": 261.0,
+      "out_tokens_mean": 84.0,
+      "pred_per_s_median": 16.9
+     },
+     "extrapolation": {
+      "corpus_n": 305000,
+      "hours_mean_s": 565.9,
+      "hours_median_s": 542.2,
+      "corpus_note": "106k baseline + 199k dev (task brief); the current card store carries 152,036 options in 12,877 cards"
+     },
+     "examples": {
+      "G-L2": [
+       {
+        "record_id": "ling:alpine-3.24-arm64-2026-12-26/opt:getent:-i/option.description/r1",
+        "item_id": "opt:alpine-3.24-arm64-2026-12-26:getent:-i",
+        "failure": "G-L2 support 0.667 < 0.8",
+        "text": "Disables IDN encoding in lookups for ahosts/getaddrinfo(3); it takes no value.",
+        "words": 11,
+        "support": 0.667
+       },
+       {
+        "record_id": "ling:arch-arm64-2026-12-26/opt:homectl:--timezone/option.description/r1",
+        "item_id": "opt:arch-arm64-2026-12-26:homectl:--timezone",
+        "failure": "G-L2 support 0.727 < 0.8",
+        "text": "Takes a time zone location name setting the timezone for the specified user, initializing $TZ at login.",
+        "words": 17,
+        "support": 0.727
+       },
+       {
+        "record_id": "ling:alpine-3.24-arm64-2026-12-26/opt:sum:-s/option.description/r1",
+        "item_id": "opt:alpine-3.24-arm64-2026-12-26:sum:-s",
+        "failure": "G-L2 support 0.0 < 0.8 (dropped 1/1 sentences < 0.6)",
+        "text": "Selects the System V sum algorithm, using 512byte blocks; a valueless flag with no stated default.",
+        "words": 16,
+        "support": 0.0
+       }
+      ],
+      "G-L4": [
+       {
+        "record_id": "ling:arch-arm64-2026-12-26/opt:homectl:--timezone/option.description/r1",
+        "item_id": "opt:arch-arm64-2026-12-26:homectl:--timezone",
+        "failure": "G-L4 aspect action_verb missing",
+        "text": "Takes a time zone location name setting the timezone for the specified user, initializing $TZ at login.",
+        "words": 17,
+        "support": 0.727
+       }
+      ]
+     },
+     "claims": {
+      "total_sentences": 3,
+      "quote_in_anchor": 3,
+      "sentence_in_text": 3,
+      "quote_in_anchor_pct": 100.0,
+      "sentence_in_text_pct": 100.0
+     }
+    },
+    "env_var": {
+     "n": 1,
+     "pass_v1": 0,
+     "pass_v1_pct": 0.0,
+     "pass_v11": 0,
+     "pass_v11_pct": 0.0,
+     "below_floor": 0,
+     "rejected": 1,
+     "fail_by_rule_records": {
+      "G-L1": 0,
+      "G-L2": 1,
+      "G-L3": 0,
+      "G-L4": 1,
+      "G-L5": 0,
+      "G-L6": 0,
+      "G-L7": 0
+     },
+     "fail_by_rule_lines": {
+      "G-L1": 0,
+      "G-L2": 1,
+      "G-L3": 0,
+      "G-L4": 3,
+      "G-L5": 0,
+      "G-L6": 0,
+      "G-L7": 0
+     },
+     "aspect_missing": {
+      "meaning": 1,
+      "effect": 1,
+      "default_stated": 1
+     },
+     "words_median": 19,
+     "words_mean": 19.0,
+     "support_median": 0.0,
+     "support_mean": 0.0,
+     "invented_records": 0,
+     "invented_terms": 0,
+     "parsed": 1,
+     "nonempty_text": 1,
+     "only_gl2_failures_v11": 0,
+     "pass_if_gl2_waived_v11": 0,
+     "gl6_failure_types_v11": {},
+     "timing": {
+      "mean_s": 4.55,
+      "median_s": 4.55,
+      "p90_s": 4.55,
+      "min_s": 4.55,
+      "max_s": 4.55,
+      "total_s": 4.5,
+      "prompt_tokens_mean": 183.0,
+      "out_tokens_mean": 51.0,
+      "pred_per_s_median": 16.0
+     },
+     "extrapolation": {
+      "corpus_n": 10286,
+      "hours_mean_s": 13.0,
+      "hours_median_s": 13.0,
+      "corpus_note": "task brief (current card store: 5,121)"
+     },
+     "examples": {
+      "G-L2": [
+       {
+        "record_id": "ling:alpine-3.24-arm64-2026-12-26/env:SMTPHOST/env_var/r1",
+        "item_id": "env:alpine-3.24-arm64-2026-12-26:sendmail:SMTPHOST",
+        "failure": "G-L2 support 0.0 < 0.8 (dropped 2/2 sentences < 0.6)",
+        "text": "SMTPHOST supplies the host for the `-S HOST[:PORT]` option, which defaults to $SMTPHOST or 127.0.0.1 when unset. Type: string.",
+        "words": 19,
+        "support": 0.0
+       }
+      ],
+      "G-L4": [
+       {
+        "record_id": "ling:alpine-3.24-arm64-2026-12-26/env:SMTPHOST/env_var/r1",
+        "item_id": "env:alpine-3.24-arm64-2026-12-26:sendmail:SMTPHOST",
+        "failure": "G-L4 aspect meaning missing",
+        "text": "SMTPHOST supplies the host for the `-S HOST[:PORT]` option, which defaults to $SMTPHOST or 127.0.0.1 when unset. Type: string.",
+        "words": 19,
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:alpine-3.24-arm64-2026-12-26/env:SMTPHOST/env_var/r1",
+        "item_id": "env:alpine-3.24-arm64-2026-12-26:sendmail:SMTPHOST",
+        "failure": "G-L4 aspect effect missing",
+        "text": "SMTPHOST supplies the host for the `-S HOST[:PORT]` option, which defaults to $SMTPHOST or 127.0.0.1 when unset. Type: string.",
+        "words": 19,
+        "support": 0.0
+       },
+       {
+        "record_id": "ling:alpine-3.24-arm64-2026-12-26/env:SMTPHOST/env_var/r1",
+        "item_id": "env:alpine-3.24-arm64-2026-12-26:sendmail:SMTPHOST",
+        "failure": "G-L4 aspect default_stated missing",
+        "text": "SMTPHOST supplies the host for the `-S HOST[:PORT]` option, which defaults to $SMTPHOST or 127.0.0.1 when unset. Type: string.",
+        "words": 19,
+        "support": 0.0
+       }
+      ]
+     }
+    },
+    "config_path": {
+     "n": 1,
+     "pass_v1": 1,
+     "pass_v1_pct": 100.0,
+     "pass_v11": 1,
+     "pass_v11_pct": 100.0,
+     "below_floor": 0,
+     "rejected": 0,
+     "fail_by_rule_records": {
+      "G-L1": 0,
+      "G-L2": 0,
+      "G-L3": 0,
+      "G-L4": 0,
+      "G-L5": 0,
+      "G-L6": 0,
+      "G-L7": 0
+     },
+     "fail_by_rule_lines": {
+      "G-L1": 0,
+      "G-L2": 0,
+      "G-L3": 0,
+      "G-L4": 0,
+      "G-L5": 0,
+      "G-L6": 0,
+      "G-L7": 0
+     },
+     "aspect_missing": {},
+     "words_median": 27,
+     "words_mean": 27.0,
+     "support_median": 0.875,
+     "support_mean": 0.875,
+     "invented_records": 0,
+     "invented_terms": 0,
+     "parsed": 1,
+     "nonempty_text": 1,
+     "only_gl2_failures_v11": 0,
+     "pass_if_gl2_waived_v11": 1,
+     "gl6_failure_types_v11": {},
+     "timing": {
+      "mean_s": 4.15,
+      "median_s": 4.15,
+      "p90_s": 4.15,
+      "min_s": 4.15,
+      "max_s": 4.15,
+      "total_s": 4.2,
+      "prompt_tokens_mean": 181.0,
+      "out_tokens_mean": 46.0,
+      "pred_per_s_median": 16.4
+     },
+     "extrapolation": {
+      "corpus_n": 5943,
+      "hours_mean_s": 6.9,
+      "hours_median_s": 6.9,
+      "corpus_note": "task brief (current card store: 3,250)"
+     },
+     "examples": {}
+    },
+    "system_knob": {
+     "n": 2,
+     "pass_v1": 0,
+     "pass_v1_pct": 0.0,
+     "pass_v11": 0,
+     "pass_v11_pct": 0.0,
+     "below_floor": 0,
+     "rejected": 2,
+     "fail_by_rule_records": {
+      "G-L1": 0,
+      "G-L2": 2,
+      "G-L3": 1,
+      "G-L4": 0,
+      "G-L5": 0,
+      "G-L6": 0,
+      "G-L7": 0
+     },
+     "fail_by_rule_lines": {
+      "G-L1": 0,
+      "G-L2": 2,
+      "G-L3": 1,
+      "G-L4": 0,
+      "G-L5": 0,
+      "G-L6": 0,
+      "G-L7": 0
+     },
+     "aspect_missing": {},
+     "words_median": 32,
+     "words_mean": 26.5,
+     "support_median": 0.667,
+     "support_mean": 0.633,
+     "invented_records": 1,
+     "invented_terms": 1,
+     "parsed": 2,
+     "nonempty_text": 2,
+     "only_gl2_failures_v11": 1,
+     "pass_if_gl2_waived_v11": 1,
+     "gl6_failure_types_v11": {},
+     "timing": {
+      "mean_s": 5.28,
+      "median_s": 5.31,
+      "p90_s": 5.31,
+      "min_s": 5.25,
+      "max_s": 5.31,
+      "total_s": 10.6,
+      "prompt_tokens_mean": 220.0,
+      "out_tokens_mean": 62.0,
+      "pred_per_s_median": 16.5
+     },
+     "extrapolation": {
+      "corpus_n": 46000,
+      "hours_mean_s": 67.5,
+      "hours_median_s": 67.8,
+      "corpus_note": "task brief (nix 28k descriptions, kconfig 17.6k, sysctl 1.3k)"
+     },
+     "examples": {
+      "G-L2": [
+       {
+        "record_id": "ling:t7/knob:kconfig:PINCTRL_BCM6358/system_knob/r1",
+        "item_id": "knob:kconfig-db:kconfig:PINCTRL_BCM6358",
+        "failure": "G-L2 support 0.667 < 0.8 (dropped 1/3 sentences < 0.6)",
+        "text": "PINCTRL_BCM6358 enables the Broadcom BCM6358 GPIO driver. It is a bool option, set to Y to enable it. It is an L0 static kernel configuration knob, read from the kernel build configuration.",
+        "words": 32,
+        "support": 0.667
+       },
+       {
+        "record_id": "ling:t7/knob:nix:programs.nushell.plugins/system_knob/r1",
+        "item_id": "knob:nix:nix:programs.nushell.plugins",
+        "failure": "G-L2 support 0.6 < 0.8 (dropped 1/2 sentences < 0.6)",
+        "text": "nix:programs.nushell.plugins is a list of packages naming nushell plugins written to the plugin registry file. Layer L2, static, default [ ].",
+        "words": 21,
+        "support": 0.6
+       }
+      ],
+      "G-L3": [
+       {
+        "record_id": "ling:t7/knob:kconfig:PINCTRL_BCM6358/system_knob/r1",
+        "item_id": "knob:kconfig-db:kconfig:PINCTRL_BCM6358",
+        "failure": "G-L3 invented ['PINCTRL_BCM6358']",
+        "text": "PINCTRL_BCM6358 enables the Broadcom BCM6358 GPIO driver. It is a bool option, set to Y to enable it. It is an L0 static kernel configuration knob, read from the kernel build configuration.",
+        "words": 32,
+        "support": 0.667
+       }
+      ]
+     },
+     "knob_layer_volatility_echo_agreement_pct": 100.0
+    }
+   },
+   "overall": {
+    "n": 10,
+    "pass_v1": 1,
+    "pass_v11": 1,
+    "pass_v1_pct": 10.0,
+    "pass_v11_pct": 10.0
+   },
+   "run_log": {
+    "rows": 10,
+    "errors": 0
+   }
+  }
+ },
+ "sample_diagnostics": {
+  "card.description": {
+   "n": 30,
+   "anchor_words_median": 1536,
+   "anchor_words_p10": 614,
+   "anchor_words_p90": 1719,
+   "anchor_kinds": {
+    "document-window": 30
+   },
+   "families": {
+    "alpine": 4,
+    "arch": 4,
+    "debian": 4,
+    "fedora": 3,
+    "gentoo": 3,
+    "macos": 3,
+    "nixos": 3,
+    "opensuse": 3,
+    "ubuntu": 3
+   }
+  },
+  "option.description": {
+   "n": 40,
+   "anchor_words_median": 21,
+   "anchor_words_p10": 10,
+   "anchor_words_p90": 53,
+   "anchor_kinds": {
+    "man": 28,
+    "help": 12
+   },
+   "families": {
+    "alpine": 6,
+    "arch": 5,
+    "debian": 5,
+    "fedora": 4,
+    "gentoo": 4,
+    "macos": 4,
+    "nixos": 4,
+    "opensuse": 4,
+    "ubuntu": 4
+   }
+  },
+  "env_var": {
+   "n": 20,
+   "anchor_words_median": 17,
+   "anchor_words_p10": 9,
+   "anchor_words_p90": 137,
+   "anchor_kinds": {
+    "help": 3,
+    "man": 17
+   },
+   "families": {
+    "alpine": 3,
+    "arch": 3,
+    "debian": 2,
+    "fedora": 2,
+    "gentoo": 2,
+    "macos": 2,
+    "nixos": 2,
+    "opensuse": 2,
+    "ubuntu": 2
+   }
+  },
+  "config_path": {
+   "n": 20,
+   "anchor_words_median": 10,
+   "anchor_words_p10": 5,
+   "anchor_words_p90": 31,
+   "anchor_kinds": {
+    "man": 20
+   },
+   "families": {
+    "alpine": 3,
+    "arch": 3,
+    "debian": 2,
+    "fedora": 2,
+    "gentoo": 2,
+    "macos": 2,
+    "nixos": 2,
+    "opensuse": 2,
+    "ubuntu": 2
+   }
+  },
+  "system_knob": {
+   "n": 60,
+   "anchor_words_median": 35,
+   "anchor_words_p10": 13,
+   "anchor_words_p90": 107,
+   "anchor_kinds": {
+    "t7-record": 60
+   },
+   "families": {
+    "kconfig": 25,
+    "sysctl": 15,
+    "nix": 20
+   }
+  }
+ },
+ "counterfactual_card_sentence_boundary_cut": {
+  "2b": {
+   "n_cards": 30,
+   "above_cap": 0,
+   "pass_v11_before": 1,
+   "pass_v11_after_cut": 1,
+   "pct_after_cut": 3.3
+  },
+  "4b": {
+   "n_cards": 30,
+   "above_cap": 9,
+   "pass_v11_before": 9,
+   "pass_v11_after_cut": 18,
+   "pct_after_cut": 60.0
+  },
+  "ultra": {
+   "n_cards": 3,
+   "above_cap": 3,
+   "pass_v11_before": 0,
+   "pass_v11_after_cut": 3,
+   "pct_after_cut": 100.0
+  }
+ },
+ "pilot_release": {
+  "release_id": "2026-12-26.2",
+  "dir": "data/lingual/releases/2026-12-26.2",
+  "gate_version": "ling-gate-v1.1",
+  "counts": {
+   "by_kind": {
+    "card.description": {
+     "n": 9,
+     "pass": 9,
+     "below_floor": 0,
+     "rejected": 0
+    },
+    "config_path": {
+     "n": 2,
+     "pass": 2,
+     "below_floor": 0,
+     "rejected": 0
+    },
+    "env_var": {
+     "n": 2,
+     "pass": 2,
+     "below_floor": 0,
+     "rejected": 0
+    },
+    "option.description": {
+     "n": 12,
+     "pass": 12,
+     "below_floor": 0,
+     "rejected": 0
+    },
+    "system_knob": {
+     "n": 7,
+     "pass": 7,
+     "below_floor": 0,
+     "rejected": 0
+    }
+   },
+   "pass": 32,
+   "below_floor": 0,
+   "rejected": 0,
+   "total": 32
+  },
+  "manifest_sha256": "6c820f3d3d61b3409aacde5f6d7c12a5b583921cd5279a274136c0bcf83ae646",
+  "producer": {
+   "method": "synth",
+   "model": {
+    "card.description": "qwen3.5-4b-q4_k_m",
+    "option.description": "qwen3.5-4b-q4_k_m",
+    "env_var": "qwen3.5-4b-q4_k_m",
+    "config_path": "qwen3.5-4b-q4_k_m",
+    "system_knob": "qwen3.5-4b-q4_k_m"
+   },
+   "recipe": "2-R68 produce pilot, P-*-v1 anchored prompts, greedy; passing assets only (ling-gate-v1.1)"
+  },
+  "note": "passing assets only, model = 4b for every kind; supersedes 2026-12-26.1; current pointer not moved"
+ }
+}
