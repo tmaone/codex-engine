@@ -3,26 +3,25 @@
  "round": "2-R64",
  "protocol": "33",
  "generated": "2026-12-26",
- "n": 448,
+ "n": 452,
  "by_family": {
   "ubuntu": 232,
   "debian": 232,
   "fedora": 227,
   "opensuse": 227,
   "arch": 223,
-  "nixos": 231,
-  "gentoo": 182,
-  "alpine": 185,
+  "nixos": 233,
+  "gentoo": 184,
+  "alpine": 186,
   "macos": 169
  },
  "by_primary_class": {
-  "init.services": 48,
+  "init.services": 51,
   "registry.declarative": 3,
   "env.defaults": 12,
   "init.config-layers": 7,
   "policy.posture": 5,
   "scheduling.jobs": 12,
-  "registry.format": 15,
   "image.generations": 6,
   "kernel.knobs": 12,
   "kernel.modules": 10,
@@ -38,6 +37,7 @@
   "boot.trust": 5,
   "policy.mac": 8,
   "policy.consent": 6,
+  "registry.format": 13,
   "identity.accounts": 11,
   "identity.directory": 3,
   "identity.authn": 12,
@@ -46,7 +46,7 @@
   "identity.privilege": 3,
   "policy.firewall": 8,
   "policy.audit-integrity": 11,
-  "packages.installed": 16,
+  "packages.installed": 17,
   "macos.mdm": 2,
   "macos.defaults": 7,
   "logging.config": 9,
@@ -60,7 +60,7 @@
   "locale.time-input": 13,
   "packages.sources": 11,
   "registry.subsystems": 8,
-  "update.channel": 7,
+  "update.channel": 9,
   "cloud.provisioning": 5,
   "virt.containers": 7,
   "power.policy": 6,
@@ -960,9 +960,10 @@
    "root": false,
    "notes": "nixos-option absent in 26.11? check; nix eval fallback below",
    "classes": [
+    "init.services",
     "registry.format"
    ],
-   "primary_class": "registry.format"
+   "primary_class": "init.services"
   },
   {
    "id": "E-044",
@@ -978,9 +979,10 @@
    "root": false,
    "notes": "needs the flake path; use /etc/nixos if no flake",
    "classes": [
+    "init.services",
     "registry.format"
    ],
-   "primary_class": "registry.format"
+   "primary_class": "init.services"
   },
   {
    "id": "E-045",
@@ -996,9 +998,10 @@
    "root": false,
    "notes": "channel-based fallback when no flake",
    "classes": [
+    "init.services",
     "registry.format"
    ],
-   "primary_class": "registry.format"
+   "primary_class": "init.services"
   },
   {
    "id": "E-046",
@@ -9750,6 +9753,81 @@
     "init.services"
    ],
    "primary_class": "init.services"
+  },
+  {
+   "id": "E-449",
+   "cmd": "ls -1d /var/db/pkg/*/*; qlist -IC 2>/dev/null | head -20; ls -1 /var/db/pkg | head -30",
+   "package": "portage",
+   "man": "portage(5)",
+   "sizes": "installed package universe (portage /var/db/pkg category/pkg entries, rows)",
+   "mode": "enumerable",
+   "fam_code": "G",
+   "families": [
+    "gentoo"
+   ],
+   "root": false,
+   "notes": "gentoo: the installed-package census needs no tool; qlist (app-portage/portage-utils) is optional",
+   "classes": [
+    "packages.installed"
+   ],
+   "primary_class": "packages.installed"
+  },
+  {
+   "id": "E-450",
+   "cmd": "nix-channel --list; nixos-version; cat /etc/nix/channels 2>/dev/null",
+   "package": "nix",
+   "man": "nix-channel(1)",
+   "sizes": "update channel: channel list + nixos-version (rows)",
+   "mode": "enumerable",
+   "fam_code": "N",
+   "families": [
+    "nixos"
+   ],
+   "root": false,
+   "notes": "nixos: channels are the update source; generations are the history (image.generations)",
+   "classes": [
+    "packages.sources",
+    "update.channel"
+   ],
+   "primary_class": "update.channel"
+  },
+  {
+   "id": "E-451",
+   "cmd": "cat /etc/os-release; cat /etc/apk/repositories 2>/dev/null; ls -1 /var/db/repos 2>/dev/null; eselect news list 2>/dev/null | head -10; eselect profile show 2>/dev/null",
+   "package": "openrc",
+   "man": "os-release(5)",
+   "sizes": "update channel config: release, apk repositories / portage repo, news (rows)",
+   "mode": "enumerable",
+   "fam_code": "O",
+   "families": [
+    "gentoo",
+    "alpine"
+   ],
+   "root": false,
+   "notes": "openrc: alpine apk repositories, gentoo eselect profile + news",
+   "classes": [
+    "packages.sources",
+    "update.channel"
+   ],
+   "primary_class": "update.channel"
+  },
+  {
+   "id": "E-452",
+   "cmd": "ls -1 /run/current-system/sw/bin | wc -l; ls -1 /run/current-system/sw/bin | head -40; ls -1 /run/current-system/sw/share",
+   "package": "nixos",
+   "man": "nixos(5)",
+   "sizes": "system profile bin registry entries (the /run/current-system/sw/bin symlink set; NixOS has no update-alternatives)",
+   "mode": "enumerable",
+   "fam_code": "N",
+   "families": [
+    "nixos"
+   ],
+   "root": false,
+   "notes": "nixos counterpart of the alternatives registry",
+   "classes": [
+    "registry.format"
+   ],
+   "primary_class": "registry.format"
   }
  ]
 }

@@ -10,13 +10,13 @@
 | Evidence grade | strong for class list + enumerator existence (docs corpus `man 5/8` names + web primary docs); medium for the macOS/Linux capability correspondences (all marked draft) |
 | Fan-out | web_search_plus (mode=research) × 8 queries, web_extract_plus × 1 (systemd-analyze man page), web fetches of freedesktop/NixOS/Alpine/Gentoo/Apple docs via the research summaries · 1 doc page read in full · 20 local macOS probes |
 | Corpus | `data/docs` 72,742 manifest records, 2905 sec-5 pages, 6590 sec-8 pages (measured this round) |
-| Outputs | this report + `SYSTEM-catalogue.json` (51 classes), `SYSTEM-enumerators.json` (448 enumerators), `SYSTEM-correspondence.json` (51 pairs), `SYSTEM-corpus-crosscheck.json` |
+| Outputs | this report + `SYSTEM-catalogue.json` (51 classes), `SYSTEM-enumerators.json` (452 enumerators), `SYSTEM-correspondence.json` (51 pairs), `SYSTEM-corpus-crosscheck.json` |
 
 ## 1. Verdict
 
-The full spectrum has **51 classes in 20 topical groups** (protocol 33 §2 listed 16). Mode split by family group: systemd-Linux 30 enumerable / 14 attributable / 5 absent / 1 derived / 1 observable; NixOS 30 / 13 / 5 / 2 / 1; OpenRC 30 / 14 / 5 / 1 / 1; macOS 39 / 5 / 5 / 1 / 1. The `absent` five on Linux are the macOS-only classes (defaults, ioreg-profile, MDM, platform-tools, consent) and on macOS the Linux-only ones (procfs, udev, MAC, declarative drop-ins, cloud-init): each is a checked negative claim, not an omission. **448 enumerators** are catalogued, each with the universe it sizes: 89 need root, 57 are conditional (tool may be absent — the absence is itself a negative claim). Verdict on the provisional table: it was **structurally right and materially incomplete** — it missed the classes that explain *how* `/etc` diverges from the package conffile universe (declarative drop-in mechanisms), the NixOS generation/store universe, configuration profiles/MDM, OS update channels, cloud provisioning, format/dispatch registries, and the derived/observable pair.
+The full spectrum has **51 classes in 20 topical groups** (protocol 33 §2 listed 16). Mode split by family group: systemd-Linux 30 enumerable / 14 attributable / 5 absent / 1 derived / 1 observable; NixOS 30 / 13 / 5 / 2 / 1; OpenRC 30 / 14 / 5 / 1 / 1; macOS 39 / 5 / 5 / 1 / 1. The `absent` five on Linux are the macOS-only classes (defaults, ioreg-profile, MDM, platform-tools, consent) and on macOS the Linux-only ones (procfs, udev, MAC, declarative drop-ins, cloud-init): each is a checked negative claim, not an omission. **452 enumerators** are catalogued, each with the universe it sizes: 89 need root, 57 are conditional (tool may be absent — the absence is itself a negative claim). Verdict on the provisional table: it was **structurally right and materially incomplete** — it missed the classes that explain *how* `/etc` diverges from the package conffile universe (declarative drop-in mechanisms), the NixOS generation/store universe, configuration profiles/MDM, OS update channels, cloud provisioning, format/dispatch registries, and the derived/observable pair.
 
-**What is uncovered today** — of the 51 classes, the 9 snapshot areas (`system/kernel|devices|network|logging|pam|time|packages|state|etc-extra`) touch 33 partially and **18 not at all**: `storage.attributes`, `identity.privilege`, `policy.mac`, `policy.firewall`, `policy.audit-integrity`, `runtime.limits`, `runtime.sessions`, `registry.declarative`, `registry.subsystems`, `image.generations`, `update.channel`, `cloud.provisioning`, `crypto.trust`, `virt.containers`, `macos.ioreg-profile`, `macos.mdm`, `policy.posture`, `behavior.dynamic`. On the Linux families the largest holes are policy (MAC, firewall, audit), identity depth (sudoers, sshd effective config), boot/initramfs, storage attributes, crypto/trust, generation/store and declarative registries; on macOS the holes are nearly the whole tool surface (defaults values, ioreg/system_profiler, TCC, profiles/MDM, security/power tools), of which only 7 invocations were captured. **The probe's workload is 1908 enumerator-family pairs** (ubuntu 232, debian 232, fedora 227, opensuse 227, arch 223, nixos 231, gentoo 182, alpine 185, macos 169); 89 of the 448 enumerators are root-gated and 57 conditional (a root-gated enumerator applies to several families, hence fewer than pairs).
+**What is uncovered today** — of the 51 classes, the 9 snapshot areas (`system/kernel|devices|network|logging|pam|time|packages|state|etc-extra`) touch 33 partially and **18 not at all**: `storage.attributes`, `identity.privilege`, `policy.mac`, `policy.firewall`, `policy.audit-integrity`, `runtime.limits`, `runtime.sessions`, `registry.declarative`, `registry.subsystems`, `image.generations`, `update.channel`, `cloud.provisioning`, `crypto.trust`, `virt.containers`, `macos.ioreg-profile`, `macos.mdm`, `policy.posture`, `behavior.dynamic`. On the Linux families the largest holes are policy (MAC, firewall, audit), identity depth (sudoers, sshd effective config), boot/initramfs, storage attributes, crypto/trust, generation/store and declarative registries; on macOS the holes are nearly the whole tool surface (defaults values, ioreg/system_profiler, TCC, profiles/MDM, security/power tools), of which only 7 invocations were captured. **The probe's workload is 1913 enumerator-family pairs** (ubuntu 232, debian 232, fedora 227, opensuse 227, arch 223, nixos 233, gentoo 184, alpine 186, macos 169); 89 of the 452 enumerators are root-gated and 57 conditional (a root-gated enumerator applies to several families, hence fewer than pairs).
 
 **Corpus cross-check**: 50 of 51 classes have at least one documented page (man 1/5/7/8) in our corpus; the one with none is `policy.posture` (lynis/oscap never got a page in any family). The split the protocol predicted holds: the enumerable classes are exactly the ones with a *page family* (proc_*(5) 118 pages, systemd.*(5) 14, launchd.plist(5), pf.conf(5)), while macOS's section 8 is a *daemon name list* (858 pages) not an enumerator list — so documentation coverage tracks **attributable** classes, and the enumerable ones are sized by running the enumerator (§7).
 
@@ -183,7 +183,7 @@ Two of them are structural, not additive: `registry.declarative` (tmpfiles/sysus
 
 The NixOS column is in `SYSTEM-catalogue.json` (`universe.nixos`) — it equals the systemd column plus the *declared* source (`nix eval` of `nixosConfigurations.<host>.config`, `nixos-option`, the generation's unit directory); where it differs materially the class notes say so (`init.services`, `kernel.knobs`, `registry.declarative`, `image.generations`).
 
-## 6. Enumerator catalogue (448 entries)
+## 6. Enumerator catalogue (452 entries)
 
 | Family | enumerators applicable | of which root |
 |---|---|---|
@@ -192,12 +192,12 @@ The NixOS column is in `SYSTEM-catalogue.json` (`universe.nixos`) — it equals 
 | fedora | 227 | 39 |
 | opensuse | 227 | 39 |
 | arch | 223 | 38 |
-| nixos | 231 | 38 |
-| gentoo | 182 | 36 |
-| alpine | 185 | 37 |
+| nixos | 233 | 38 |
+| gentoo | 184 | 36 |
+| alpine | 186 | 37 |
 | macos | 169 | 45 |
 
-448 entries: 89 root-gated, 57 conditional (tool may be absent → the run records a negative claim). Each entry in `SYSTEM-enumerators.json` carries `cmd` (exact, with flags), `package`, `man`, `sizes` (the universe it sizes), `families`, `root`, `notes` (measured sizes and traps), `primary_class`, `classes`. A few of the load-bearing ones:
+452 entries: 89 root-gated, 57 conditional (tool may be absent → the run records a negative claim). Each entry in `SYSTEM-enumerators.json` carries `cmd` (exact, with flags), `package`, `man`, `sizes` (the universe it sizes), `families`, `root`, `notes` (measured sizes and traps), `primary_class`, `classes`. A few of the load-bearing ones:
 
 | Enumerator | Class | Sizes | Notes |
 |---|---|---|---|
@@ -267,8 +267,8 @@ The NixOS column is in `SYSTEM-catalogue.json` (`universe.nixos`) — it equals 
 | `localectl --json=pretty; localectl list-locales / wc -l; localectl list-keymaps / wc -l` | `locale.time-input` | locale + keymap + X11 keymap config | captured (localectl-status) |
 | `systemctl show-environment` | `env.defaults` | manager environment block (system and --user) | captured in system/state |
 | `launchctl export` | `env.defaults` | domain environment + overrides dump (also launchctl getenv <V… | getenv returned empty PATH on the host (no manager env set) |
-| `nixos-option -r systemd.services` | `registry.format` | declared service definitions (attr names) in the evaluated co… | nixos-option absent in 26.11? check; nix eval fallback below |
-| `nix eval --json .#nixosConfigurations.<host>.config.systemd.services --apply builtins.a…` | `registry.format` | same universe via flake; also .config.systemd.sockets/timers/… | needs the flake path; use /etc/nixos if no flake |
+| `bless --info /System/Library/CoreServices` | `registry.format` | current boot volume/EFI blessing |  |
+| `update-alternatives --get-selections; update-alternatives --display <name>` | `registry.format` | alternatives links + their candidate sets | Ubuntu/Debian; captured in meta/tools.txt as present |
 | `systemctl show --all -p Id,Names,LoadState,ActiveState,SubState,UnitFileState,UnitFileP…` | `registry.declarative` | one record per unit; property set is the schema | loop over list-unit-files; show with no -p dumps the whole property set (~150… |
 | `cat /etc/modprobe.d/*.conf /lib/modprobe.d/*.conf /etc/modules-load.d/*.conf /etc/modul…` | `registry.declarative` | module blacklist/options + auto-load list | in /etc tree |
 | `lpstat -t; lpstat -v; ls -1 /etc/cups /etc/cups/ppd` | `registry.subsystems` | printers, queues, classes, devices | cups may be absent in server images (negative) |
@@ -564,11 +564,11 @@ Snapshot areas (per `data/system/<family>/`): `kernel` (sysctl -a, proc-sys *are
 | fedora | 227 | 39 | 49 | 18 |
 | opensuse | 227 | 39 | 49 | 18 |
 | arch | 223 | 38 | 49 | 18 |
-| nixos | 231 | 38 | 50 | 18 |
-| gentoo | 182 | 36 | 50 | 18 |
-| alpine | 185 | 37 | 50 | 18 |
+| nixos | 233 | 38 | 50 | 18 |
+| gentoo | 184 | 36 | 50 | 18 |
+| alpine | 186 | 37 | 50 | 18 |
 | macos | 169 | 45 | 5 | 18 |
-| **total** | **1908** | | | |
+| **total** | **1913** | | | |
 
 Three probe-shaping notes: (a) ~60% of enumerators are cheap one-shots — a full 8-VM sweep is minutes of CPU, not hours, provided `system_profiler`, `sysdiagnose`, `ioreg -l`, `lsof` and `journalctl` are bounded as their `notes` say; (b) the root-gated share is real (sshd -T, nft, auditctl, LVM/LUKS, dscl deep read, TCC, btm) — the probe should record `unreadable` rather than drop them; (c) every conditional enumerator is a negative-claim generator, which is what makes §4.3 answerable.
 

@@ -1,5 +1,5 @@
 import json, re, os, sys, collections
-sys.path.insert(0, "/Users/mds/.hermes/cache/scratch")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # 2-R65b: import the repo modules, never a scratch copy
 
 import r64_enum_a, r64_enum_b, r64_enum_c, r64_enum_d, r64_classes, r64_corr
 
@@ -16,6 +16,8 @@ GROUPS = {
     "macos": ["macos"],
 }
 FAM2GROUP = {f: g for g, fs in GROUPS.items() for f in fs}
+# families whose per-class enumerator list is filtered by enumerator.families (2-R65b)
+FILTER_FAMS = {"gentoo", "alpine", "nixos"}
 FAMCODE = {
     "A": FAMILIES,
     "L": ["ubuntu", "debian", "fedora", "opensuse", "arch", "nixos", "gentoo", "alpine"],
@@ -53,6 +55,8 @@ for i, x in enumerate(raw, 1):
         "classes": [],
         "primary_class": None,
     })
+
+BY_ID = {e["id"]: e for e in ENUM}
 
 # ------------------------------------------------------------------ classes
 CLASSES = r64_classes.C
@@ -108,7 +112,41 @@ for c in CLASSES:
                     break
         c["enumerators_group"][g] = sorted(set(hits))
         for fam in GROUPS[g]:
-            c["enumerators_family"][fam] = sorted(set(hits))
+            if fam in FILTER_FAMS:
+                # 2-R65b: the openrc + nixos families get family-filtered lists — an enumerator
+                # is listed for a family only when its `families` contains that family.
+                c["enumerators_family"][fam] = sorted(i for i in set(hits) if fam in BY_ID[i]["families"])
+            else:
+                # the systemd-Linux + macOS families keep the 2-R64 group-union list: 2-R65a ran
+                # and stored ubuntu-26.04 against it (cross-family entries there are recorded
+                # residue).  Frozen below so the batch-b catalogue edits cannot drift it; a
+                # filtered list for these five needs a re-probe of the 5 systemd VMs (batch c).
+                c["enumerators_family"][fam] = sorted(set(hits))
+
+# ---- freeze the 2-R65a mapping for the non-filtered families (systemd-Linux + macOS):
+# the 2-R64 key list and the 2-R64 enumerator set (E-001..E-448) only.  BATCHB_KEYS/BATCHB_IDS
+# are the 2-R65b additions; leaving them out keeps ubuntu-26.04's stored surface census valid.
+BATCHB_KEYS = {"systemd.services", "/var/db/pkg", "qlist", "nix-channel", "nixos-version",
+               "eselect news", "/run/current-system/sw/bin"}
+BATCHB_ENUM = [e for e in ENUM if e["id"] in ("E-449", "E-450", "E-451", "E-452")]
+ENUM = [e for e in ENUM if e["id"] not in ("E-449", "E-450", "E-451", "E-452")]
+for c in CLASSES:
+    keys0 = [k for k in c["keys"] if k not in BATCHB_KEYS]
+    for fam in FAMILIES:
+        if fam in FILTER_FAMS:
+            continue
+        g = FAM2GROUP[fam]
+        hits = []
+        for e in ENUM:
+            cmd = e["cmd"].lower()
+            if g == "macos" and "macos" not in e["families"]:
+                continue
+            if g != "macos" and "macos" in e["families"] and len(e["families"]) == 1:
+                continue
+            if any(k.lower() in cmd for k in keys0):
+                hits.append(e["id"])
+        c["enumerators_family"][fam] = sorted(set(hits))
+ENUM = ENUM + BATCHB_ENUM
 
 # classes with zero matched enumerators → flag
 zero = [c["id"] for c in CLASSES if not any(c["enumerators_group"].values())]

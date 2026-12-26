@@ -141,6 +141,12 @@ OVERRIDES = {
     "E-369": "cat /run/cloud-init/instance-data.json 2>/dev/null | head -c 4000",
     "E-233": "lsof -nP -i -sTCP:LISTEN 2>/dev/null; lsof +D /var/lib 2>/dev/null | head -20",
     "E-049": "find /proc/sys -type f | sort",
+    # --- openrc (gentoo/alpine) and nixos (2-R65b): instantiate the openrc / nix placeholders
+    "E-027": "for s in $(ls /etc/init.d | head -25); do echo \"== $s\"; rc-service \"$s\" status; done",
+    "E-341": "apk info; for p in $(apk info | head -5); do echo \"== $p\"; apk info -L \"$p\"; done; "
+             "apk audit 2>&1 | head -40",
+    "E-046": "for g in $(ls -d /nix/var/nix/profiles/system-*-link 2>/dev/null | head -5); do "
+             "echo \"== $g\"; ls -1 \"$g/etc/systemd/system/\" | head -40; done",
     "E-076": "ls -1 /sys/class/*/; echo '== dmi'; cat /sys/class/dmi/id/* 2>&1",
     # --- macOS
     "E-033": "launchctl print gui/$(id -u)",
@@ -220,6 +226,9 @@ TIMEOUTS = {  # seconds; default 60
     "E-398": 90, "E-111": 60, "E-114": 60, "E-260": 60, "E-409": 60, "E-074": 90,
     "E-071": 60, "E-380": 30, "E-377": 30, "E-409 ": 60, "E-310": 60, "E-314": 30,
     "E-121": 60, "E-409": 60, "E-409": 60,
+    # nix eval / nix-store closures are slow on first call (2-R65b)
+    "E-045": 240, "E-043": 120, "E-343": 180, "E-344": 180, "E-345": 90, "E-346": 90,
+    "E-347": 120, "E-348": 90, "E-349": 180,
 }
 REDACT = {"E-138": "hash-only", "E-369": "secretlines", "E-415": "secretlines"}
 
@@ -392,6 +401,52 @@ NEG_COMMON = [
     ("N-136", "policy.mac", "/etc/apparmor.d", "test -d /etc/apparmor.d && echo present || echo absent"),
 ]
 
+# --- openrc (gentoo, alpine) and nixos: the group-specific feature checks (2-R65b)
+NEG_OPENRC = [
+    ("N-301", "init.services", "rc-status binary", "command -v rc-status >/dev/null && echo present || echo absent"),
+    ("N-302", "init.services", "rc-update binary", "command -v rc-update >/dev/null && echo present || echo absent"),
+    ("N-303", "init.services", "current runlevel (/run/openrc/softlevel)", "test -f /run/openrc/softlevel && echo present || echo absent"),
+    ("N-304", "init.services", "systemd as init (/run/systemd/system)", "test -d /run/systemd/system && echo present || echo absent"),
+    ("N-305", "init.services", "/etc/init.d directory", "test -d /etc/init.d && echo present || echo absent"),
+    ("N-306", "init.config-layers", "/etc/runlevels directory", "test -d /etc/runlevels && echo present || echo absent"),
+    ("N-307", "init.config-layers", "/etc/conf.d directory", "test -d /etc/conf.d && echo present || echo absent"),
+    ("N-308", "runtime.sessions", "loginctl binary (systemd)", "command -v loginctl >/dev/null && echo present || echo absent"),
+    ("N-309", "packages.installed", "apk binary (alpine)", "command -v apk >/dev/null && echo present || echo absent"),
+    ("N-310", "packages.installed", "emerge binary (gentoo)", "command -v emerge >/dev/null && echo present || echo absent"),
+    ("N-311", "packages.installed", "portage database (/var/db/pkg)", "test -d /var/db/pkg && echo present || echo absent"),
+    ("N-312", "packages.sources", "/etc/apk/repositories (alpine)", "test -f /etc/apk/repositories && echo present || echo absent"),
+    ("N-313", "registry.format", "update-alternatives (dpkg)", "command -v update-alternatives >/dev/null && echo present || echo absent"),
+    ("N-314", "registry.format", "eselect binary (gentoo)", "command -v eselect >/dev/null && echo present || echo absent"),
+    ("N-315", "scheduling.jobs", "cron daemon binary (cron/crond)", "(command -v cron >/dev/null || command -v crond >/dev/null) && echo present || echo absent"),
+    ("N-316", "logging.config", "syslogd binary (busybox/openrc)", "command -v syslogd >/dev/null && echo present || echo absent"),
+    ("N-317", "update.channel", "/etc/periodic (alpine)", "test -d /etc/periodic && echo present || echo absent"),
+    ("N-318", "boot.chain", "/etc/default/grub", "test -f /etc/default/grub && echo present || echo absent"),
+    ("N-319", "virt.containers", "systemd-detect-virt binary", "command -v systemd-detect-virt >/dev/null && echo present || echo absent"),
+    ("N-320", "diagnostics.capture", "coredumpctl binary", "command -v coredumpctl >/dev/null && echo present || echo absent"),
+    ("N-321", "policy.firewall", "nftables service script (/etc/init.d/nftables)", "test -e /etc/init.d/nftables && echo present || echo absent"),
+]
+
+NEG_NIXOS = [
+    ("N-401", "image.generations", "system generation links (/nix/var/nix/profiles/system-*-link)", "ls /nix/var/nix/profiles/system-*-link >/dev/null 2>&1 && echo present || echo absent"),
+    ("N-402", "init.services", "/etc/systemd/system directory", "test -d /etc/systemd/system && echo present || echo absent"),
+    ("N-403", "init.services", "systemctl binary", "command -v systemctl >/dev/null && echo present || echo absent"),
+    ("N-404", "image.generations", "/nix/store directory", "test -d /nix/store && echo present || echo absent"),
+    ("N-405", "image.generations", "nix-store binary", "command -v nix-store >/dev/null && echo present || echo absent"),
+    ("N-406", "image.generations", "nixos-rebuild binary", "command -v nixos-rebuild >/dev/null && echo present || echo absent"),
+    ("N-407", "image.generations", "/run/current-system symlink", "test -L /run/current-system && echo present || echo absent"),
+    ("N-408", "image.generations", "nix-env binary", "command -v nix-env >/dev/null && echo present || echo absent"),
+    ("N-409", "registry.declarative", "/etc/nixos/configuration.nix", "test -f /etc/nixos/configuration.nix && echo present || echo absent"),
+    ("N-410", "registry.declarative", "nixos-option binary", "command -v nixos-option >/dev/null && echo present || echo absent"),
+    ("N-411", "registry.format", "update-alternatives (absent on NixOS)", "command -v update-alternatives >/dev/null && echo present || echo absent"),
+    ("N-412", "registry.format", "/run/current-system/sw/bin symlink farm", "test -d /run/current-system/sw/bin && echo present || echo absent"),
+    ("N-413", "packages.installed", "/run/current-system closure", "test -e /run/current-system && echo present || echo absent"),
+    ("N-414", "packages.sources", "/etc/nix/nix.conf", "test -f /etc/nix/nix.conf && echo present || echo absent"),
+    ("N-415", "packages.sources", "/etc/nixos/flake.lock", "test -f /etc/nixos/flake.lock && echo present || echo absent"),
+    ("N-416", "update.channel", "nix-channel binary", "command -v nix-channel >/dev/null && echo present || echo absent"),
+    ("N-417", "boot.chain", "/boot/loader/loader.conf (systemd-boot)", "test -f /boot/loader/loader.conf && echo present || echo absent"),
+    ("N-418", "virt.containers", "systemd-nspawn binary", "command -v systemd-nspawn >/dev/null && echo present || echo absent"),
+]
+
 NEG_MACOS = [
     ("N-201", "policy.mac", "selinux (absent on macOS)", "test -d /sys/fs/selinux && echo present || echo absent"),
     ("N-202", "policy.mac", "apparmor (absent on macOS)", "test -d /sys/kernel/security/apparmor && echo present || echo absent"),
@@ -485,7 +540,8 @@ def redact(text: str, how: str) -> tuple[str, int]:
 
 def classify(rc: int, out_b: bytes, err: str) -> str:
     if rc == 127:
-        return "tool-absent"
+        # 2-R65b: a compound command whose last tool is missing still produced output
+        return "tool-absent" if not out_b else "ok-partial"
     if not out_b:
         if re.search(r"command not found|not found", err) and not re.search(r"No such file", err):
             return "tool-absent"
@@ -494,7 +550,7 @@ def classify(rc: int, out_b: bytes, err: str) -> str:
     if rc == 0:
         return "ok" if out_b else "empty"
     if "command not found" in err:
-        return "tool-absent"
+        return "tool-absent" if not out_b else "ok-partial"
     if rc == 124 or "Terminated" in err or "timed out" in err:
         return "timeout"
     if out_b:
@@ -776,6 +832,96 @@ UNIVERSE_MACOS = {
     "behavior.dynamic": (None, "none", "observable: deferred per protocol 33 §4.4"),
 }
 
+# --- 2-R65b: the openrc group (gentoo, alpine) — rc-* universes instead of systemd's --------
+UNIVERSE_OPENRC = {
+    "init.services": ("E-025", "rows", "init scripts in /etc/init.d (ls -1)"),
+    "init.config-layers": ("E-026", "rows", "runlevel symlinks (ls -1 /etc/runlevels/*/)"),
+    "kernel.knobs": ("E-049", "rows", "/proc/sys files (find /proc/sys -type f)"),
+    "kernel.modules": ("E-055", "rows", "available module files in /lib/modules/<rel>"),
+    "kernel.interfaces": ("E-060", "rows", "/proc top-level files + /proc/self entries"),
+    "devices.inventory": ("E-071", "deviceP", "udev devices in export-db (P: blocks)"),
+    "devices.udev": ("E-073", "rules", "udev rule files across the rule dirs"),
+    "devices.firmware": ("E-081", "guid", "EFI variables (efivars GUID names)"),
+    "storage.mounts": ("E-091", "rows", "mounted filesystems (findmnt --real)"),
+    "storage.block": ("E-094", "lsblk", "block devices (lsblk -J -O)"),
+    "storage.attributes": (None, "none", "attributable: ACL/xattr/immutable/snapshot/encryption/backup set"),
+    "boot.chain": ("E-120", "rows", "/boot + ESP entries"),
+    "boot.trust": (None, "none", "attributable: SB state, MOK, TPM2 PCRs, lockdown, IMA"),
+    "identity.accounts": ("E-137", "passwdgroup", "passwd + group accounts (getent)"),
+    "identity.authn": ("E-144", "rows", "sshd -T effective options"),
+    "identity.directory": ("E-140", "rows", "nsswitch.conf lines + localhost lookup"),
+    "identity.privilege": ("E-164", "pkaction", "polkit actions (pkaction)"),
+    "policy.mac": ("E-169", "rows", "/etc/apparmor.d profile files"),
+    "policy.firewall": ("E-170", "rows", "nftables ruleset rows"),
+    "policy.audit-integrity": ("E-176", "rows", "audit rules.d listing + auditd.conf"),
+    "network.interfaces": ("E-204", "ifname", "links in ip -j link show"),
+    "network.addressing": ("E-205", "routes", "routes across all tables (ip -j route)"),
+    "network.listeners": ("E-208", "sslisten", "listening sockets (ss -tulpnH)"),
+    "network.config-sources": (None, "none", "attributable: OpenRC netifrc / ifupdown-ng config dirs"),
+    "runtime.processes": ("E-231", "rows", "processes (ps -eo)"),
+    "runtime.limits": ("E-236", "rows", "ulimit + limits.conf rows"),
+    "runtime.sessions": ("E-241", "rows", "who / w / last rows (no logind on OpenRC)"),
+    "scheduling.jobs": ("E-252", "rows", "cron.d entries + /etc/crontab rows"),
+    "logging.config": ("E-267", "rows", "/var/log entries (ls -1R)"),
+    "diagnostics.capture": (None, "none", "attributable: crash dumps + diagnostic bundles (no enumerator on OpenRC)"),
+    "locale.time-input": ("E-281", "rows", "locale -a + locale.conf rows"),
+    "env.defaults": ("E-148", "rows", "shells/profile.d/environment rows"),
+    "registry.format": (None, "none", "no single registry universe on OpenRC (no update-alternatives; eselect has no listing)"),
+    "registry.declarative": ("E-313", "rows", "modprobe.d + modules-load.d drop-in rows"),
+    "registry.subsystems": ("E-320", "rows", "cups lpstat rows"),
+    "packages.installed": ("E-341", "rows", "installed packages (apk info rows)"),
+    "packages.sources": ("E-361", "rows", "apk repositories + /etc/apk entries (alpine default)"),
+    "image.generations": (None, "none", "attributable: gentoo/alpine are not transactional (no generations)"),
+    "update.channel": ("E-451", "rows", "os-release + apk repositories / portage repo rows"),
+    "cloud.provisioning": ("E-371", "rows", "/etc/cloud rows"),
+    "crypto.trust": ("E-375", "lastint", "/etc/ca-certificates.conf entries (wc -l)"),
+    "virt.containers": (None, "none", "attributable: container runtime presence + namespaces"),
+    "virt.machines": ("E-075", "rows", "cpuinfo/meminfo/uname/lscpu rows"),
+    "power.policy": ("E-403", "rows", "power_supply + thermal rows"),
+    "macos.defaults": (None, "none", "absent on Linux (macOS-only class)"),
+    "macos.ioreg-profile": (None, "none", "absent on Linux (macOS-only class)"),
+    "macos.mdm": (None, "none", "absent on Linux (macOS-only class)"),
+    "macos.platform-tools": (None, "none", "absent on Linux (macOS-only class)"),
+    "policy.consent": (None, "none", "absent on Linux (macOS-only class)"),
+    "policy.posture": (None, "none", "derived: posture scores computed from the other classes"),
+    "behavior.dynamic": (None, "none", "observable: deferred per protocol 33 §4.4"),
+}
+
+# --- 2-R65b: the nixos group — systemd universes + the nix generation/store universes --------
+UNIVERSE_NIXOS = dict(UNIVERSE)
+UNIVERSE_NIXOS.update({
+    "init.services": ("E-001", "rows", "unit files (systemctl list-unit-files); declared set is E-043/E-045"),
+    "init.config-layers": ("E-016", "rows", "systemd-delta rows (overridden/extended/masked)"),
+    "runtime.sessions": ("E-239", "rows", "loginctl sessions/users output"),
+    "registry.format": ("E-452", "firstint", "system bin registry entries (ls /run/current-system/sw/bin | wc -l)"),
+    "packages.installed": ("E-344", "firstint", "system closure requisites (nix-store -q --requisites /run/current-system | wc -l)"),
+    "packages.sources": ("E-363", "rows", "configuration.nix + channels rows"),
+    "image.generations": ("E-347", "rows", "NixOS system generations (nixos-rebuild list-generations)"),
+    "update.channel": ("E-450", "rows", "nix channels + nixos-version rows"),
+})
+
+# family overrides on top of the group table (gentoo vs alpine package managers)
+UNIVERSE_FAM = {
+    ("gentoo", "packages.installed"): ("E-449", "rows", "installed portage packages (/var/db/pkg/*/* rows)"),
+    ("gentoo", "packages.sources"): ("E-362", "rows", "portage repos.conf + /etc/portage rows"),
+    ("alpine", "packages.sources"): ("E-361", "rows", "apk repositories + /etc/apk entries"),
+}
+
+
+def universe_for(group, famkey):
+    if group == "macos":
+        return UNIVERSE_MACOS
+    if group == "openrc":
+        return UNIVERSE_OPENRC
+    if group == "nixos":
+        return UNIVERSE_NIXOS
+    return UNIVERSE
+
+
+def negatives_for(group):
+    return {"macos": NEG_MACOS, "openrc": NEG_OPENRC, "nixos": NEG_NIXOS}.get(group, NEG_COMMON)
+
+
 UNIV_HOW = {
     "deviceP": lambda t: sum(1 for ln in t.split("\n") if ln.startswith("P: ")),
     "rules": lambda t: sum(1 for ln in t.split("\n") if ln.strip().endswith(".rules")),
@@ -828,6 +974,15 @@ PAIRS = {
                           "a_names": "getent_passwd", "b_names": "etc_passwd"},
     "registry.format": {"a": "E-303", "b": "E-304", "label": "update-alternatives selections vs /var/lib/dpkg/alternatives",
                         "a_names": "alt_selections", "b_names": "alt_db"},
+}
+
+# 2-R65b: per-group pair overrides — on OpenRC the init universe is /etc/init.d vs rc-update show
+PAIRS_GROUP = {
+    "openrc": {
+        "init.services": {"a": "E-025", "b": "E-022",
+                          "label": "init scripts in /etc/init.d (E-025) vs rc-update show -v entries (E-022)",
+                          "a_names": "etc_initd", "b_names": "rc_update_show"},
+    },
 }
 
 UNIT_RE = re.compile(r"^[A-Za-z0-9@_.:\\-]+\.(service|socket|device|mount|automount|swap|target|path|timer|slice|scope)$")
@@ -910,6 +1065,22 @@ def names_from(how, text):
             s = ln.strip()
             if s and not s.endswith(":") and not s.startswith("total"):
                 out.add(os.path.basename(s))
+    elif how == "etc_initd":
+        for ln in text.split("\n"):
+            s = ln.strip()
+            if s and not s.endswith(":") and " " not in s:
+                out.add(os.path.basename(s))
+    elif how == "runlevel_names":
+        for ln in text.split("\n"):
+            s = ln.strip()
+            if s and not s.endswith(":") and " " not in s:
+                out.add(os.path.basename(s))
+    elif how == "rc_update_show":
+        for ln in text.split("\n"):
+            if "|" in ln:
+                nm = ln.split("|")[0].strip()
+                if nm and " " not in nm:
+                    out.add(nm)
     return out
 
 
@@ -986,7 +1157,10 @@ class Organizer:
                          "tool_present": meta.get("tool_present"), "secs": meta.get("secs"),
                          "redacted": meta.get("redacted", 0), "truncated": meta.get("truncated", False)})
         # ---- universe
-        uid, how, umeasure = (UNIVERSE_MACOS if self.group == "macos" else UNIVERSE).get(cls, (None, "none", ""))
+        uid, how, umeasure = universe_for(self.group, self.famkey).get(cls, (None, "none", ""))
+        _ov = UNIVERSE_FAM.get((self.famkey, cls))
+        if _ov:
+            uid, how, umeasure = _ov
         uni = {"source": c["universe"].get(self.group), "measure": umeasure, "enumerator": uid,
                "count": None, "method": how, "evidence": None}
         byid = {r["id"]: r for r in recs}
@@ -1044,7 +1218,7 @@ class Organizer:
                         "tool_present": r["tool_present"]})
         # ---- paired diff
         pair = None
-        ps = PAIRS.get(cls)
+        ps = (PAIRS_GROUP.get(self.group) or {}).get(cls) or PAIRS.get(cls)
         if ps and self.group != "macos":
             ta = read_raw(rawdir, ps["a"])["out"] if ps["a"] in byid else ""
             tb = read_raw(rawdir, ps["b"])["out"] if ps["b"] in byid else ""
@@ -1122,7 +1296,7 @@ class Organizer:
         return out
 
     def neg_checks(self):
-        return NEG_MACOS if self.group == "macos" else NEG_COMMON
+        return negatives_for(self.group)
 
     @staticmethod
     def write_json(path, obj):
@@ -1248,7 +1422,7 @@ def presence_sweep_macos(surf):
     return present
 
 
-def run_family(family, snapshot, only_classes, skip_run, limit_enum, do_run=True, only_group=None):
+def run_family(family, snapshot, only_classes, skip_run, limit_enum, do_run=True, only_group=None, as_root=False):
     cat, enum_by_id = load_catalogue()
     famkey = family_key(family)
     group = group_of(cat, famkey)
@@ -1267,7 +1441,7 @@ def run_family(family, snapshot, only_classes, skip_run, limit_enum, do_run=True
     # --- negatives / presence checks
     neg_dir = os.path.join(surf, "_negatives", "raw")
     os.makedirs(neg_dir, exist_ok=True)
-    neg_list = NEG_MACOS if macos else NEG_COMMON
+    neg_list = negatives_for(group)
     if do_run and not skip_run:
         items = [{"id": nid, "cmd": cmd, "root": False, "timeout": 20} for nid, _c, _k, cmd in neg_list]
         if macos:
@@ -1299,7 +1473,7 @@ def run_family(family, snapshot, only_classes, skip_run, limit_enum, do_run=True
             if not e:
                 continue
             it = prepare(eid, e, famkey)
-            if macos and it.get("root") and not it.get("skip"):
+            if macos and it.get("root") and not it.get("skip") and not (as_root or os.geteuid() == 0):
                 it.update(cmd=None, skip="skipped-root", timeout=0,
                           skip_reason="needs sudo; the macOS host pilot has no root (root-gated residue)")
             items.append(it)
@@ -1404,9 +1578,13 @@ def main():
     ap.add_argument("--skip-run", action="store_true")
     ap.add_argument("--organize-only", action="store_true")
     ap.add_argument("--limit-enum", type=int, default=0)
+    ap.add_argument("--as-root", action="store_true",
+                    help="macOS host: run root-gated enumerators too (invoke the probe via sudo)")
+    ap.add_argument("--run", action="store_true", help="run the enumerators (default; accepted for compatibility)")
+    ap.add_argument("--local", action="store_true", help="local runner (implied for the macOS group)")
     a = ap.parse_args()
     only = set(x for x in a.classes.split(",") if x)
-    run_family(a.family, a.snapshot, only or None, a.skip_run, a.limit_enum, do_run=not a.organize_only)
+    run_family(a.family, a.snapshot, only or None, a.skip_run, a.limit_enum, do_run=not a.organize_only, as_root=a.as_root)
 
 
 if __name__ == "__main__":

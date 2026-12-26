@@ -136,3 +136,9 @@ e("fs_usage -w -f filesys 3 2>/dev/null | head -50", "macOS", "fs_usage(1)", "li
 e("eslogger exec 2>/dev/null | head", "macOS", "eslogger(1)", "Endpoint Security event stream (process exec, open)", "M", 1, "needs FD E entitlement/root; macOS 13+; deferred")
 e("log stream --predicate 'eventMessage CONTAINS \"...\"' --style compact", "macOS", "log(1)", "live unified-log stream (observable behaviour)", "M", 0, "deferred")
 e("systemd-analyze dump | grep -c 'Unit '", "systemd", "systemd-analyze(1)", "loaded unit object count (sanity check vs list-units)", "S", 0, "")
+
+# ---------------------------------------------------------------- 2-R65b additions (openrc / nixos universes)
+e("ls -1d /var/db/pkg/*/*; qlist -IC 2>/dev/null | head -20; ls -1 /var/db/pkg | head -30", "portage", "portage(5)", "installed package universe (portage /var/db/pkg category/pkg entries, rows)", "G", 0, "gentoo: the installed-package census needs no tool; qlist (app-portage/portage-utils) is optional")
+e("nix-channel --list; nixos-version; cat /etc/nix/channels 2>/dev/null", "nix", "nix-channel(1)", "update channel: channel list + nixos-version (rows)", "N", 0, "nixos: channels are the update source; generations are the history (image.generations)")
+e("cat /etc/os-release; cat /etc/apk/repositories 2>/dev/null; ls -1 /var/db/repos 2>/dev/null; eselect news list 2>/dev/null | head -10; eselect profile show 2>/dev/null", "openrc", "os-release(5)", "update channel config: release, apk repositories / portage repo, news (rows)", "O", 0, "openrc: alpine apk repositories, gentoo eselect profile + news")
+e("ls -1 /run/current-system/sw/bin | wc -l; ls -1 /run/current-system/sw/bin | head -40; ls -1 /run/current-system/sw/share", "nixos", "nixos(5)", "system profile bin registry entries (the /run/current-system/sw/bin symlink set; NixOS has no update-alternatives)", "N", 0, "nixos counterpart of the alternatives registry")
