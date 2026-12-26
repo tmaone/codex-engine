@@ -1,0 +1,13 @@
+{
+ "schema": "surface-2r65c-v1",
+ "round": "2-R65c",
+ "family": "macos-27.3",
+ "snapshot": "macos-27.3-arm64-2026-12-25",
+ "run": "sudo sh harvest/vm/surface_probe_macos_sudo.sh (harvest/vm/surface_probe.py --as-root)",
+ "before": {"with_capture": 39, "universe_measured": 34, "enumerators_ok": 179, "enumerators": 258, "residue": 79, "root_gated": 60, "negatives": 16},
+ "after": {"with_capture": 43, "universe_measured": 36, "enumerators_ok": 214, "enumerators": 258, "residue": 48, "gap_total": 38, "checked_absent": 10, "root_gated": 0, "negatives": 19, "captured_bytes": 16825389, "captured_rows": 176024},
+ "residue_by_reason": {"error": 14, "skipped-placeholder": 4, "timeout": 7, "skipped-interactive": 2, "empty": 2, "tool-absent": 3, "absent-file": 5, "skipped-mutating": 4, "no-enumerators-in-catalogue": 1, "skipped-denylist": 1, "skipped-sensitive-domains": 1, "skipped-observable": 4},
+ "gap_by_reason": {"error": 14, "skipped-placeholder": 4, "timeout": 7, "skipped-interactive": 2, "skipped-mutating": 4, "no-enumerators-in-catalogue": 1, "skipped-denylist": 1, "skipped-sensitive-domains": 1, "skipped-observable": 4},
+ "ledger": {"surface_claims": 4849, "macos_added": 218, "claims_total": 1717290, "schema_errors": 0, "anchors_sha_ok": 204657, "licence_missing": 0},
+ "runtime_seconds": 592
+}
