@@ -400,7 +400,7 @@
  "ok": true,
  "protocol": "32 \u00a75 (sanity checks)",
  "round": "2-R52",
- "snapshot": "archlinux-arm64-2026-12-26",
+ "snapshot": "arch-arm64-2026-12-26",
  "summary": {
   "docs_pages": 19405,
   "init": "systemd",

@@ -190,7 +190,7 @@
    },
    "vm": "codex-alpine-3.24"
   },
-  "archlinux": {
+  "arch": {
    "capture_date": "2026-12-26",
    "curated_bytes": 603557788,
    "docs": {
@@ -297,7 +297,7 @@
      "symlinks": 785
     }
    },
-   "snapshot": "archlinux-arm64-2026-12-26",
+   "snapshot": "arch-arm64-2026-12-26",
    "source": "vm",
    "started": "2026-12-26T02:47:42Z",
    "subcommands": {
@@ -383,7 +383,7 @@
     "timezone": "/usr/share/zoneinfo/Europe/Stockholm",
     "udev_rule_files": "160"
    },
-   "vm": "codex-archlinux"
+   "vm": "codex-arch"
   },
   "debian-13": {
    "capture_date": "2026-12-26",
@@ -955,7 +955,7 @@
    },
    "vm": "codex-gentoo"
   },
-  "nixos": {
+  "nixos-26.11": {
    "capture_date": "2026-12-26",
    "curated_bytes": 436866733,
    "docs": {
@@ -1060,7 +1060,7 @@
      "symlinks": 57
     }
    },
-   "snapshot": "nixos-arm64-2026-12-26",
+   "snapshot": "nixos-26.11-arm64-2026-12-26",
    "source": "vm",
    "started": "2026-12-26T07:32:05Z",
    "subcommands": {
@@ -1146,7 +1146,7 @@
     "timezone": "/nix/store/axq197qw5qcwvgs6bpnxndhj5v4xa31p-tzdata-2026f/share/zoneinfo/UTC",
     "udev_rule_files": "55"
    },
-   "vm": "codex-nixos"
+   "vm": "codex-nixos-26.11"
   },
   "opensuse-tumbleweed": {
    "capture_date": "2026-12-26",

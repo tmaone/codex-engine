@@ -23,12 +23,15 @@ NAME_RE = re.compile(r"^(.*?)\.(\d\w*)(\.gz|\.bz2|\.xz|\.zst|\.lzma)?$")
 
 
 def fam_dir(fam):
-    for base in (PROG, EXT):
-        for d in os.listdir(base):
-            key = d.split("-arm64-")[0]
-            if key == fam or key.split("-")[0] == fam:
-                return os.path.join(base, d)
-    raise SystemExit("no snapshot for " + fam)
+    """The family's canonical snapshot (2-R60: VM/host snapshot first, then latest date)."""
+    import sys
+    if os.path.join(REPO, "harvest") not in sys.path:
+        sys.path.insert(0, os.path.join(REPO, "harvest"))
+    import snapselect
+    c = snapselect.snapshot_of(fam, roots=[PROG, EXT])
+    if not c:
+        raise SystemExit("no snapshot for " + fam)
+    return c["dir"]
 
 
 def page_key(fn):

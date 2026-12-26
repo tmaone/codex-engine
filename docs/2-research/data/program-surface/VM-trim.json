@@ -41,7 +41,7 @@
    "vm": "codex-alpine-3.24",
    "vm_state": "stopped (left present for iteration)"
   },
-  "archlinux": {
+  "arch": {
    "at": "2026-12-26T03:14:10Z",
    "disk_file_mib": {
     "allocated_after": 3423,
@@ -59,7 +59,7 @@
    },
    "protocol": "32 \u00a76 (trim)",
    "round": "2-R52",
-   "vm": "codex-archlinux",
+   "vm": "codex-arch",
    "vm_state": "stopped (left present for iteration)"
   },
   "debian-13": {
@@ -145,7 +145,7 @@
    "vm": "codex-gentoo",
    "vm_state": "stopped (left present for iteration)"
   },
-  "nixos": {
+  "nixos-26.11": {
    "at": "2026-12-26T07:48:36Z",
    "disk_file_mib": {
     "allocated_after": 3874,
@@ -163,7 +163,7 @@
    },
    "protocol": "32 \u00a76 (trim)",
    "round": "2-R52",
-   "vm": "codex-nixos",
+   "vm": "codex-nixos-26.11",
    "vm_state": "stopped (left present for iteration)"
   },
   "opensuse-tumbleweed": {

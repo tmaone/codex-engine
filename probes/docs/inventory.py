@@ -48,12 +48,16 @@ def fam_short(snap: str) -> str:
 
 
 def roots():
+    """One snapshot per canonical family (2-R60): VM/host snapshot first, then latest date."""
+    import sys
+    if os.path.join(REPO, "harvest") not in sys.path:
+        sys.path.insert(0, os.path.join(REPO, "harvest"))
+    import snapselect
     out = []
-    for base in (PROG, EXT):
-        for d in sorted(os.listdir(base)):
-            m = os.path.join(base, d, "os", "man")
-            if os.path.isdir(m):
-                out.append((fam_short(d), d, m))
+    for c in snapselect.select(roots=[PROG, EXT]):
+        m = os.path.join(c["dir"], "os", "man")
+        if os.path.isdir(m):
+            out.append((c["family_short"], c["snapshot"], m))
     return out
 
 

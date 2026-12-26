@@ -55,29 +55,29 @@ CONTAINER_ROOT = os.path.join(REPO, "data", "container-extension")
 DEV_ROOT = os.path.join(REPO, "data", "development")     # 2-R48 development landscape
 DEFAULT_OUT = os.path.join(REPO, "data", "cards")
 
+import snapselect  # noqa: E402  (2-R60: one canonical snapshot per family, VM/host first)
+
 
 # --------------------------------------------------------------------------- stage 0: discovery
 def discover_snapshots(only: str | None = None, include_dev: bool = False):
+    """One snapshot per family, deterministically (harvest/snapselect.py, 2-R60).
+
+    VM / host snapshots beat the container ones and the latest date wins, so a family that
+    still has a container snapshot (2026-12-23) AND a VM snapshot (2026-12-26) is built from
+    the VM one only.  `include_dev` selects the development landscape root instead."""
+    roots = [DEV_ROOT] if include_dev else [PROGRAMS_ROOT, CONTAINER_ROOT]
     out = []
-    for root in (PROGRAMS_ROOT, CONTAINER_ROOT, DEV_ROOT):
-        if root == DEV_ROOT and not include_dev:
-            continue
-        if not os.path.isdir(root):
-            continue
-        for d in sorted(os.listdir(root)):
-            p = os.path.join(root, d)
-            if not (os.path.isdir(p) and "-arm64-" in d):
+    for c in snapselect.select(roots=roots):
+        snapshot = c["snapshot"]
+        family_key = snapshot.split("-arm64-")[0]          # arch, nixos-26.11, macos-27.3
+        family_short = family_key.split("-")[0]            # macos, alpine, nixos
+        if only and only != "all":
+            want = {x.strip() for x in only.split(",") if x.strip()}
+            if snapshot not in want and family_key not in want and family_short not in want:
                 continue
-            snapshot = d
-            family_key = snapshot.split("-arm64-")[0]          # macos-27.3, alpine-3.24
-            family_short = family_key.split("-")[0]            # macos, alpine
-            if only and only != "all":
-                want = {x.strip() for x in only.split(",") if x.strip()}
-                if snapshot not in want and family_key not in want and family_short not in want:
-                    continue
-            out.append({"snapshot": snapshot, "dir": p, "family_key": family_key,
-                        "family_short": family_short, "root": root,
-                        "development": root == DEV_ROOT})
+        out.append({"snapshot": snapshot, "dir": c["dir"], "family_key": family_key,
+                    "family_short": family_short, "root": c["root"],
+                    "source": c["source"], "development": c["development"]})
     return out
 
 

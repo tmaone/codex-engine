@@ -16,6 +16,6 @@
  },
  "protocol": "32 \u00a76 (trim)",
  "round": "2-R52",
- "vm": "codex-archlinux",
+ "vm": "codex-arch",
  "vm_state": "stopped (left present for iteration)"
 }

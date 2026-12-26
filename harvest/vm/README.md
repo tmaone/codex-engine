@@ -91,3 +91,25 @@ Alpine notes (2-R57): no systemd — init is busybox `init` under OpenRC (`openr
 state-changers (`update-conf` walks `/etc` and rewrites config files, `update-kernel`, `mkinitfs`, `lbu*`,
 `setup-*`); the busiest open item is the busybox multicall subcommand probe leaving the guest unable to
 bring sshd back on the next stop+start (see 2-R57 §11).
+
+## Cutover (2-R60): canonical ids, one snapshot per family, VM-sourced stores
+
+* **Family id = canonical id.** `FAMILIES` keys in `vmpin.py` are the canonical ids: `ubuntu-26.04`, `debian-13`,
+  `fedora-45`, `arch`, `opensuse-tumbleweed`, `alpine-3.24`, `gentoo`, `nixos-26.11`. The instance is always
+  `codex-<family>`, the snapshot `data/programs/<family>-arm64-<date>`: `archlinux` → `arch` and `nixos` →
+  `nixos-26.11` were renamed (2026-12-26). `macos-27.3` is the host snapshot, not a VM.
+* **Reader rule — `harvest/snapselect.py`.** Every reader (docs parse/inventory/merge, cards build, graph sample,
+  capability matrix, lingual/runtime maps, `model_residue.py`, `os_services_inventory.py`) picks **one** snapshot
+  per family: source rank (`vm`/`host` > `container`), then latest date, then name. Legacy container names resolve
+  through `ALIASES`. Do not re-introduce `-arm64-` directory scans or literal snapshot dates in a reader.
+* **`harvest/vm/system_store.py`** materialises `data/system/<snap>` (the 2-R49 layout: `units enum knobs cron meta
+  services.jsonl etc system`) from `os/services` + `os/etc` + `os/system` of the VM snapshot, `_snapshot.json`
+  marked `source: vm`. Run it after a capture; `harvest/os_services_inventory.py --write` then rewrites
+  `OS-services.json` / `OS-inventory.json`.
+* **`harvest/cutover_audit.py`** prints/records the inventory (root, snapshot, source, date, verify) and the store
+  state → `docs/2-research/data/program-surface/CUTOVER-2R60.json`.
+* **Retired in 2-R60**: the container programme snapshots, `data/container-extension`, the container `data/system`
+  snapshots, the 2-R52…59 pilot stores (`data/cards-vm`, `data/docs-vm`), colima and the `p4-*` test VMs — all via
+  `~/.Trash`. Still container-era and queued: `data/development` (+ `cards-development`, `docs-development`,
+  `graph/dev.db`) and `data/packages`.
+* Report: `docs/2-research/2-R60-cutover-audit.md`.

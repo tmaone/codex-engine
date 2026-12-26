@@ -44,11 +44,17 @@ import cardbuild  # noqa: E402
 
 PROG = os.path.join(REPO, "data", "programs")
 EXT = os.path.join(REPO, "data", "container-extension")
+DEV = os.path.join(REPO, "data", "development")
 CARDS = os.path.join(REPO, "data", "cards")
 DOCS = os.path.join(REPO, "data", "docs")
 SYSJSON = os.path.join(REPO, "docs", "2-research", "data", "program-surface", "LINGUAL-system.json")
 OUT_JSON = os.path.join(REPO, "docs", "2-research", "data", "program-surface", "DOCS-parse.json")
 _BASES = (PROG, EXT)          # snapshot roots scanned by families(); --dev switches it
+
+for _p in (os.path.join(REPO, "harvest"),):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+import snapselect  # noqa: E402  (2-R60: one canonical snapshot per family, VM/host first)
 
 SEC_RE = re.compile(r"^man(\d\w*|n)$")
 FN_RE = re.compile(r"^(.*?)\.(\d\w*)(\.gz|\.bz2|\.xz|\.zst|\.lzma)?$")
@@ -89,12 +95,15 @@ def page_meta(fn: str, dirname: str):
 
 
 def families():
+    """One snapshot per canonical family (2-R60): VM/host snapshot first, then latest date.
+
+    Previously every snapshot directory under the roots was scanned, so a family with both a
+    container and a VM snapshot was parsed twice into the same data/docs/<family> records."""
     out = []
-    for base in _BASES:
-        for d in sorted(os.listdir(base)):
-            root = os.path.join(base, d, "os", "man")
-            if os.path.isdir(root):
-                out.append((d.split("-arm64-")[0].split("-")[0], d, root))
+    for c in snapselect.select(roots=list(_BASES)):
+        root = os.path.join(c["dir"], "os", "man")
+        if os.path.isdir(root):
+            out.append((c["family_short"], c["snapshot"], root))
     return out
 
 

@@ -19,13 +19,18 @@ ORDER = ['macos', 'ubuntu', 'debian', 'fedora', 'arch', 'opensuse', 'gentoo', 'n
 
 def main():
     fams = {}
-    for snap in sorted(os.listdir(ROOT)):
+    # 2-R60: one snapshot per family, VM/host capture first, latest date (harvest/snapselect.py)
+    if os.path.join(REPO, 'harvest') not in sys.path:
+        sys.path.insert(0, os.path.join(REPO, 'harvest'))
+    import snapselect
+    for c in snapselect.select(roots=[ROOT]):
+        snap = c['snapshot']
         sdir = os.path.join(ROOT, snap)
         sj = os.path.join(sdir, '_snapshot.json')
         if not os.path.isfile(sj):
             continue
         s = json.load(open(sj))
-        fam = s['family']
+        fam = s['family'].split('-')[0]      # ubuntu-26.04 -> ubuntu (canonical id since 2-R60)
         recs = []
         p = os.path.join(sdir, 'services.jsonl')
         if os.path.isfile(p):

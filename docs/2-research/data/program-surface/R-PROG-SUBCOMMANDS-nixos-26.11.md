@@ -1,10 +1,10 @@
 # R-PROG-SUBCOMMANDS-nixos — subcommand help pass (phase 2, nixos)
 
-**Snapshot:** `data/programs/nixos-arm64-2026-12-26/` (git-ignored) · **Protocol:** `docs/3-implementation/22-program-surface-dataset-protocol.md` §4 step 4, §11 (subcommands: not capped)
+**Snapshot:** `data/programs/nixos-26.11-arm64-2026-12-26/` (git-ignored) · **Protocol:** `docs/3-implementation/22-program-surface-dataset-protocol.md` §4 step 4, §11 (subcommands: not capped)
 **Harness:** `harvest/{extract_subcommands.py, organize_subcommands.py, probe_subcommands.sh, run_subcommands.sh, subcommands_report.py}`
 
 ```
-sh harvest/run_subcommands.sh nixos <image> none data/programs/nixos-arm64-2026-12-26
+sh harvest/run_subcommands.sh nixos <image> none data/programs/nixos-26.11-arm64-2026-12-26
 ```
 
 Same image, same `prep-nixos.sh` as the phase-1 harvest, fresh container (`sub-nixos`), then the

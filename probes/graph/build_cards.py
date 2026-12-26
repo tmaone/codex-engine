@@ -31,17 +31,15 @@ PARSER_VERSIONS = {"roff": "roff-mdoc-v1", "help": "help-table-v1", "completions
 
 
 def snapshot_dirs(programs_root=PROGRAMS_ROOT):
-    """Snapshot directories under data/programs, plus the container-extension snapshots
-    (the Alpine busybox snapshot lives in data/container-extension/, 2-12)."""
+    """{family: (root, snapshot)} — one snapshot per canonical family (2-R60: VM/host snapshot
+    first, then the latest date; the container-extension root is the fallback only)."""
     out = {}
     roots = [programs_root, os.path.join(REPO, "data", "container-extension")]
-    for root in roots:
-        if not os.path.isdir(root):
-            continue
-        for d in sorted(os.listdir(root)):
-            p = os.path.join(root, d)
-            if os.path.isdir(p) and "-arm64-" in d and d.split("-arm64-")[0] not in out:
-                out[d.split("-arm64-")[0]] = (root, d)
+    if os.path.join(REPO, "harvest") not in sys.path:
+        sys.path.insert(0, os.path.join(REPO, "harvest"))
+    import snapselect
+    for c in snapselect.select(roots=roots):
+        out[c["family_short"]] = (c["root"], c["snapshot"])
     return out
 
 

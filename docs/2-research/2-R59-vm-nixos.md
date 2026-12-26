@@ -3,8 +3,8 @@
 | | |
 |---|---|
 | **Item** | Task 2-R59 — run the `harvest/vm/` pipeline (protocol 32 §4) for **NixOS 26.11**: pin → create → provision → capture → organize → verify → trim; cards + docs parser on the VM snapshot |
-| **Status** | **complete** — VM snapshot `data/programs/nixos-arm64-2026-12-26/` (`source: vm`) verified **13/13** protocol-32 §5 checks (superset of the container snapshot: 0 programs lost, +210; docs 8,157 pages vs 7,100, 2 documented case-collision aliases; 227 systemd services where the container had 0); frame aligned (container frame 95 pkgs, `getconf-glibc` documented as a buildEnv collision alias; system closure 579 pkgs, 555 as shipped before the frame); 0 leaks; cards 1,048 valid; docs parse 8,157 / 0 errors; trim reclaimed 143 MiB; VM left stopped, present |
-| **Snapshot** | `data/programs/nixos-arm64-2026-12-26/` (curated 646 MiB, raw 382 MiB, git-ignored) |
+| **Status** | **complete** — VM snapshot `data/programs/nixos-26.11-arm64-2026-12-26/` (`source: vm`) verified **13/13** protocol-32 §5 checks (superset of the container snapshot: 0 programs lost, +210; docs 8,157 pages vs 7,100, 2 documented case-collision aliases; 227 systemd services where the container had 0); frame aligned (container frame 95 pkgs, `getconf-glibc` documented as a buildEnv collision alias; system closure 579 pkgs, 555 as shipped before the frame); 0 leaks; cards 1,048 valid; docs parse 8,157 / 0 errors; trim reclaimed 143 MiB; VM left stopped, present |
+| **Snapshot** | `data/programs/nixos-26.11-arm64-2026-12-26/` (curated 646 MiB, raw 382 MiB, git-ignored) |
 | **Artifacts** | `data/vm/{provision,capture,verify,trim}-nixos.json`, `data/vm/trim-nixos.fstrim.txt`, `data/vm/cards-vm-check.json` · `docs/2-research/data/program-surface/VM-{pin,provision,capture,verify,trim,docs-parse}.json`, `R-PROG-SUBCOMMANDS-nixos.md` · isolated stores `data/cards-vm`, `data/docs-vm` · image build `harvest/vm/nixos_img_build.sh` + `harvest/vm/nixos_img/{configuration.nix,system.nix,channel.nix,assemble_image.sh}` |
 | **Pipeline changes** | `nix` owner branch in `in_vm_provision.sh` / `in_vm_align.sh` / `in_vm_extra.sh` / `in_vm_system.sh`; `nix_sys_pkgs` + NixOS man root in `vm_common.sh`; `vmframe.py` (nix profile parse + local-image pins); `vmpin.py` (template-less family, built image pin); `lima_yaml.py` (no `base:` template, guest `user:`); `in_container.sh` (docroot `/run/current-system/sw` for the `share/*` corpora, `nix-env -q -p` package DB, nix deny list); `probe_subcommands.sh` (nix deny list); `organize_services.py` (dereferenced unit contents overlay from `units-content.tar`); `os_services_in_container.sh` (unit-file contents for NixOS, skip the empty `/etc/NIXOS` marker — case-collides with `/etc/nixos/` on APFS); `frame_exclusions.json` + `removals.json` (nixos entries) |
 
@@ -101,7 +101,7 @@ units are `active`.
 
 ## 4. Verify (protocol 32 §5)
 
-`sh harvest/vm/vmrun.sh nixos verify` → **13/13 PASS** (`data/vm/verify-nixos.json`):
+`sh harvest/vm/vmrun.sh nixos verify` → **13/13 PASS** (`data/vm/verify-nixos-26.11.json`):
 non_empty (1,048 ≥ 838, docs 8,157, services 227, init=systemd) · superset_programs (lost 0, +210) · superset_docs (lost 0,
 2 documented, +1,059) · frame_alignment (missing 0) · structural meta / man parse / zero-byte / symlinks (30 dangling =
 unit masks → `/dev/null`, recorded) / manifest (45,546 files, 0 bad sha) · spot_reread 20/20 · root_fields (shadow
@@ -114,10 +114,10 @@ Two documented doc absences (`removals.json` nixos, both case spellings of the s
 ## 5. Second line: cards and docs parser
 
 Isolated stores (`data/cards-vm`, `data/docs-vm`; container stores untouched):
-- `cards/build_cards.py --snapshots nixos-arm64-2026-12-26 --out data/cards-vm` — **1,048 cards, 1,048 valid, 0 invalid,
+- `cards/build_cards.py --snapshots nixos-26.11-arm64-2026-12-26 --out data/cards-vm` — **1,048 cards, 1,048 valid, 0 invalid,
   0 errors**, 17,854 options, 530 env vars, 365 config files, G8 425, short 622.
 - `cards/check_cards.py --root data/cards-vm --json data/vm/cards-vm-check.json` — valid 1,048, invalid 0.
-- `probes/docs/parse.py --snapshots nixos-arm64-2026-12-26 --cards-root data/cards-vm --docs data/docs-vm` — **8,157
+- `probes/docs/parse.py --snapshots nixos-26.11-arm64-2026-12-26 --cards-root data/cards-vm --docs data/docs-vm` — **8,157
   pages, 8,157 records, 0 errors**, 17,281 options on 1,104 pages, 299 with files, 131 with env, see-also 21,726 resolved /
   1,638 stubs, cross-links 958 card / 30 config, level split program 1,273 / system 1,508 / development 5,376,
   1,902,737 description words, mandoc cross-check 400/400.
@@ -127,11 +127,11 @@ Isolated stores (`data/cards-vm`, `data/docs-vm`; container stores untouched):
 
 | measure | value |
 |---|---|
-| `~/.lima/codex-nixos` before | 4,038 MiB |
+| `~/.lima/codex-nixos-26.11` before | 4,038 MiB |
 | `fstrim -av` inside | `/: 23.7 GiB trimmed (dev/vda2)` |
 | after fstrim / after stop | **3,895 / 3,895 MiB** (reclaimed 143) · disk file 4,018 → 3,874 MiB allocated, 28,672 MiB apparent |
 
-VM left **stopped, present** (`codex-nixos`, ~3.9 GiB); `limactl delete` frees it. `retire.sh` not run; docker images
+VM left **stopped, present** (`codex-nixos-26.11`, ~3.9 GiB); `limactl delete` frees it. `retire.sh` not run; docker images
 untouched (`nixos/nix:latest` still there, the build container `codex-nixos-build` is a `sleep infinity` container that can
 be removed with `docker rm -f codex-nixos-build`).
 

@@ -2,6 +2,7 @@
  "pins": {
   "alpine-3.24": {
    "arch": "aarch64",
+   "canonical": "alpine-3.24",
    "codename": null,
    "container_snapshot": "alpine-3.24-arm64-2026-12-23",
    "container_snapshot_root": "container-extension",
@@ -25,6 +26,7 @@
    ],
    "image_file": "alpine-3.24.4-aarch64-cloudinit-r0.qcow2",
    "image_url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/releases/cloud/alpine-3.24.4-aarch64-cloudinit-r0.qcow2",
+   "lima_instance": "codex-alpine-3.24",
    "local_path": "data/vm/images/alpine-3.24.4-aarch64-cloudinit-r0.qcow2",
    "owner": "apk",
    "pinned_at": "2026-12-26",
@@ -33,12 +35,13 @@
    "resolved_by": "template-latest+resolved",
    "sha256": "19635be325f3544d3dee458f1db437ecdca2d07dde8a30dd2b7569dbadf14f9a",
    "size_bytes": 192020480,
+   "snapshot": "alpine-3.24-arm64-2026-12-26",
    "template": "alpine-3.24.yaml",
    "template_abs": "/opt/homebrew/share/lima/templates/alpine-3.24.yaml",
    "template_url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/releases/cloud/alpine-3.24.4-aarch64-cloudinit-r0.qcow2",
    "version": "3.24"
   },
-  "archlinux": {
+  "arch": {
    "arch": "aarch64",
    "built_image": {
     "builder": "harvest/vm/arch_img_build.sh",
@@ -53,6 +56,7 @@
     "source_tarball_url": "http://os.archlinuxarm.org/os/ArchLinuxARM-aarch64-latest.tar.gz",
     "source_tarball_verified": true
    },
+   "canonical": "arch",
    "codename": null,
    "container_snapshot": "arch-arm64-2026-12-23",
    "digest_source": "built-at-pin:sha256 of the derived qcow2 (Lima verifies this)",
@@ -76,6 +80,7 @@
    ],
    "image_file": "Arch-Linux-aarch64-cloudimg-2026-12-26.qcow2",
    "image_url": "http://os.archlinuxarm.org/os/ArchLinuxARM-aarch64-latest.tar.gz",
+   "lima_instance": "codex-arch",
    "local_path": "data/vm/images/Arch-Linux-aarch64-cloudimg-2026-12-26.qcow2",
    "owner": "pacman",
    "pinned_at": "2026-12-26",
@@ -84,12 +89,14 @@
    "resolved_by": "built-from-official-tarball",
    "sha256": "3bd6f2382d7645b72e1928efb85419c4ebd942a317a5d1a87f39106048c2d9c3",
    "size_bytes": 983482880,
+   "snapshot": "arch-arm64-2026-12-26",
    "template": "archlinux.yaml",
    "template_abs": "/opt/homebrew/share/lima/templates/archlinux.yaml",
    "version": "rolling"
   },
   "debian-13": {
    "arch": "aarch64",
+   "canonical": "debian-13",
    "codename": "trixie",
    "container_snapshot": "debian-13-arm64-2026-12-23",
    "digest_source": "lima-template:sha512",
@@ -115,6 +122,7 @@
    ],
    "image_file": "debian-13-genericcloud-arm64-20261217-2695.qcow2",
    "image_url": "https://cloud.debian.org/images/cloud/trixie/20261217-2695/debian-13-genericcloud-arm64-20261217-2695.qcow2",
+   "lima_instance": "codex-debian-13",
    "local_path": "data/vm/images/debian-13-genericcloud-arm64-20261217-2695.qcow2",
    "owner": "dpkg",
    "pinned_at": "2026-12-26",
@@ -123,12 +131,14 @@
    "resolved_by": "template-pinned",
    "sha256": "8027754de5a5838fbc511e142a4f9727e9477e77e61c531e52e29d6276c34ea9",
    "size_bytes": 339214336,
+   "snapshot": "debian-13-arm64-2026-12-26",
    "template": "debian-13.yaml",
    "template_abs": "/opt/homebrew/share/lima/templates/debian-13.yaml",
    "version": "13"
   },
   "fedora-45": {
    "arch": "aarch64",
+   "canonical": "fedora-45",
    "codename": null,
    "container_snapshot": "fedora-45-arm64-2026-12-23",
    "digest_source": "lima-template:sha256",
@@ -153,6 +163,7 @@
    ],
    "image_file": "Fedora-Cloud-Base-Generic-45-1.4.aarch64.qcow2",
    "image_url": "https://download.fedoraproject.org/pub/fedora/linux/releases/45/Cloud/aarch64/images/Fedora-Cloud-Base-Generic-45-1.4.aarch64.qcow2",
+   "lima_instance": "codex-fedora-45",
    "local_path": "data/vm/images/Fedora-Cloud-Base-Generic-45-1.4.aarch64.qcow2",
    "owner": "rpm",
    "pinned_at": "2026-12-26",
@@ -161,6 +172,7 @@
    "resolved_by": "template-latest+resolved",
    "sha256": "1632acc8bc14d45b6c9596a0acc71b070d3748d1abdcf1a519be5c983bb0286c",
    "size_bytes": 596705280,
+   "snapshot": "fedora-45-arm64-2026-12-26",
    "template": "fedora-45.yaml",
    "template_abs": "/opt/homebrew/share/lima/templates/fedora-45.yaml",
    "version": "45"
@@ -180,6 +192,7 @@
     "source_tarball_url": "https://distfiles.gentoo.org/releases/arm64/autobuilds/20261220T234601Z/stage3-arm64-openrc-20261220T234601Z.tar.xz",
     "source_tarball_verified": true
    },
+   "canonical": "gentoo",
    "codename": null,
    "container_snapshot": "gentoo-arm64-2026-12-23",
    "digest_source": "built-at-pin:sha256 of the derived qcow2 (Lima verifies this)",
@@ -206,6 +219,7 @@
    "image_file": "gentoo-openrc-arm64-cloudimg-2026-12-26.qcow2",
    "image_url": "https://distfiles.gentoo.org/releases/arm64/autobuilds/20261220T234601Z/stage3-arm64-openrc-20261220T234601Z.tar.xz",
    "layout": "GPT: 512 MiB FAT32 ESP (releng GRUB arm64-efi removable EFI/BOOT/BOOTAA64.EFI + /boot/grub/arm64-efi, /boot/kernel-6.18.68-gentoo-dist + initramfs-6.18.68-gentoo-dist.img, manual grub.cfg with net.ifnames=0) + 7 GiB ext4 root taken from the official di-arm64-cloudinit image (kernel, initramfs, GRUB and /usr/lib/modules/6.18.68-gentoo-dist are the releng systemd-profile artefacts \u2014 the arm64 binhost has no sys-kernel/gentoo-kernel-bin); OpenRC (PID 1 sysvinit -> openrc, udev-init-scripts), sshd + dhcpcd in the default runlevel (netifrc config_eth0=dhcp), virtio_pci/virtio_mmio/virtio_net in /etc/conf.d/modules (udev coldplug did not load virtio_net under VZ), sudo 1.9.17_p2 + growpart 0.0.32-r1 + libselinux/libsepol (--nodeps binpkgs: a full resolution of sudo pulls virtual/mta->nullmailer->virtual/logger->systemd), Lima user mds (uid 1000, wheel/users, NOPASSWD sudo) + the host's Lima public key baked in /home/mds/.ssh/authorized_keys (cloud-init is ~arm64 and absent from the binhost: no cloud-init on this image), no ssh host keys / empty machine-id",
+   "lima_instance": "codex-gentoo",
    "local_path": "data/vm/images/gentoo-openrc-arm64-cloudimg-2026-12-26.qcow2",
    "owner": "emerge",
    "pinned_at": "2026-12-26",
@@ -214,11 +228,12 @@
    "resolved_by": "built-from-official-stage3",
    "sha256": "6352622d47a5b49abbc576101e311d99783ff36be068982444ff5cc2f42e4f60",
    "size_bytes": 944701440,
+   "snapshot": "gentoo-arm64-2026-12-26",
    "template": "experimental/gentoo.yaml",
    "template_abs": "/opt/homebrew/share/lima/templates/experimental/gentoo.yaml",
    "version": "rolling"
   },
-  "nixos": {
+  "nixos-26.11": {
    "arch": "aarch64",
    "built_image": {
     "builder": "harvest/vm/nixos_img_build.sh",
@@ -233,6 +248,7 @@
     "source_tarball_url": "https://releases.nixos.org/nixos/26.11/nixos-26.11.2320.ff8c1669a92f/nixexprs.tar.xz",
     "source_tarball_verified": true
    },
+   "canonical": "nixos-26.11",
    "codename": null,
    "container_snapshot": "nixos-system-26.11-arm64-2026-12-23",
    "digest_source": "built-at-pin:sha256 of the derived qcow2 (Lima verifies this)",
@@ -349,6 +365,7 @@
    ],
    "image_file": "nixos-26.11.2320-aarch64-cloudimg-2026-12-26.qcow2",
    "image_url": "https://releases.nixos.org/nixos/26.11/nixos-26.11.2320.ff8c1669a92f/nixexprs.tar.xz",
+   "lima_instance": "codex-nixos-26.11",
    "lima_user": {
     "home": "/home/mds",
     "name": "mds",
@@ -362,12 +379,14 @@
    "resolved_by": "built-from-nixpkgs-system-closure",
    "sha256": "13b59b2119d30e0a7ac7dc544149bc4710a624ea7e7deaa089314d5a6d8d907f",
    "size_bytes": 682295296,
+   "snapshot": "nixos-26.11-arm64-2026-12-26",
    "template": null,
    "template_abs": null,
    "version": "26.11"
   },
   "opensuse-tumbleweed": {
    "arch": "aarch64",
+   "canonical": "opensuse-tumbleweed",
    "codename": null,
    "container_snapshot": "opensuse-tumbleweed-arm64-2026-12-23",
    "digest_source": "computed-at-pin",
@@ -396,6 +415,7 @@
    ],
    "image_file": "openSUSE-Tumbleweed-Minimal-VM.aarch64-Cloud.qcow2",
    "image_url": "https://download.opensuse.org/ports/aarch64/tumbleweed/appliances/openSUSE-Tumbleweed-Minimal-VM.aarch64-Cloud.qcow2",
+   "lima_instance": "codex-opensuse-tumbleweed",
    "local_path": "data/vm/images/openSUSE-Tumbleweed-Minimal-VM.aarch64-Cloud.qcow2",
    "owner": "rpm",
    "pinned_at": "2026-12-26",
@@ -404,6 +424,7 @@
    "resolved_by": "template-latest+resolved",
    "sha256": "21d425d2d9d68ed54be22a6c733f3d065c6ff4796281d296c5763cd0aa3c4b44",
    "size_bytes": 290610688,
+   "snapshot": "opensuse-tumbleweed-arm64-2026-12-26",
    "template": "experimental/opensuse-tumbleweed.yaml",
    "template_abs": "/opt/homebrew/share/lima/templates/experimental/opensuse-tumbleweed.yaml",
    "template_url": "https://download.opensuse.org/ports/aarch64/tumbleweed/appliances/openSUSE-Tumbleweed-Minimal-VM.aarch64-Cloud.qcow2",
@@ -411,6 +432,7 @@
   },
   "ubuntu-26.04": {
    "arch": "aarch64",
+   "canonical": "ubuntu-26.04",
    "codename": "resolute",
    "container_snapshot": "ubuntu-26.04-arm64-2026-12-23",
    "digest_source": "lima-template:sha256",
@@ -440,6 +462,7 @@
    ],
    "image_file": "ubuntu-26.04-server-cloudimg-arm64.img",
    "image_url": "https://cloud-images.ubuntu.com/releases/resolute/release-20261212/ubuntu-26.04-server-cloudimg-arm64.img",
+   "lima_instance": "codex-ubuntu-26.04",
    "local_path": "data/vm/images/ubuntu-26.04-server-cloudimg-arm64.img",
    "owner": "dpkg",
    "pinned_at": "2026-12-25",
@@ -448,11 +471,13 @@
    "resolved_by": "template-pinned",
    "sha256": "7fd0f52ad740e2ab1b174b3019eded655ed9334a5815098eb0e8c0056b9ee950",
    "size_bytes": 929249792,
+   "snapshot": "ubuntu-26.04-arm64-2026-12-26",
    "template": "ubuntu-26.04.yaml",
    "template_abs": "/opt/homebrew/share/lima/templates/ubuntu-26.04.yaml",
    "version": "26.04"
   }
  },
  "protocol": "32 \u00a72",
- "updated_at": "2026-12-26T07:24:10Z"
+ "snapshot_selection": "one canonical snapshot per family: data/programs/<canonical>-arm64-<date>; source filter source=vm (macos-27.3 = host snapshot); reader rule in harvest/snapselect.py",
+ "updated_at": "2026-12-26T09:00:00Z"
 }

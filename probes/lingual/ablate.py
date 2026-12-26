@@ -38,6 +38,9 @@ WORK = os.path.join(REPO, "data", "lingual", "ablation")
 CASE_FILE = os.path.join(REPO, "docs", "2-research", "data", "program-surface", "LINGUAL-cases.json")
 REL = os.environ.get("LINGUAL_RELEASE", "2026-12-25.1")
 SNAP = dict(V.SNAP, **{"alpine-3.24": "alpine-3.24-arm64-2026-12-23", "fedora-45": "fedora-45-arm64-2026-12-23"})
+# 2-R60: resolve the store snapshot dirs (VM-first / latest date) through harvest/snapselect.py
+import snapselect as _SS  # noqa: E402
+SNAP = _SS.resolve_store_snaps(V.CARDS, SNAP)
 
 ARM_L_SYS = ("You are a precise command-line assistant. You choose the program, the options and the value for "
              "the user's request on the named host, using only the candidate cards you are given. Copy option "

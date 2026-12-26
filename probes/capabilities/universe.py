@@ -39,6 +39,23 @@ SNAPS = {
 }
 
 
+def _latest_pkg_snaps():
+    """2-R60: follow the package-landscape store — latest snapshot per family (the 2-R50
+    container captures today; a VM re-capture lands as a newer date and is picked up)."""
+    import sys
+    if os.path.join(REPO, "harvest") not in sys.path:
+        sys.path.insert(0, os.path.join(REPO, "harvest"))
+    import snapselect
+    out = {}
+    for fam, snap in SNAPS.items():
+        out[fam] = snap if os.path.isdir(os.path.join(PKG, snap)) else (
+            snapselect.store_snapshot(PKG, fam) or snap)
+    return out
+
+
+SNAPS = _latest_pkg_snaps()
+
+
 def _repo(fam):
     return os.path.join(PKG, SNAPS[fam], "raw", "pkgs", "repo")
 

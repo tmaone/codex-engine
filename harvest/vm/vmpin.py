@@ -113,7 +113,8 @@ FAMILIES = {
         # alpine-cloudimages ships docs (no doc-strip option in apk); nothing to override
         "docs_suppression_file": None,
     },
-    "archlinux": {
+    # 2-R60: the family key IS the canonical id (arch-arm64-<date>, data/system/arch, data/docs/arch)
+    "arch": {
         "distro": "arch", "version": "rolling", "owner": "pacman",
         "template": "archlinux.yaml", "expected_version_id": None,
         "container_snapshot": "arch-arm64-2026-12-23",
@@ -199,7 +200,8 @@ FAMILIES = {
             "rejected": "Lima experimental/gentoo.yaml has no aarch64 image (one x86_64 qemu/amd64 openstack image: gentoo-openstack-amd64-default-latest.qcow2, no digest, vmType qemu); the only official aarch64 cloud image (di-arm64-cloudinit-20261220T234601Z.qcow2, sha256 f0f7263f18b4c0bb7021e46aa1e124658f3730c9171d6ae7217ed4e4c6e42451) is systemd-profile (make.profile -> 23.0/systemd, sys-apps/systemd-261.2)",
         },
     },
-    "nixos": {
+    # 2-R60: canonical id nixos-26.11 (nixos-26.11-arm64-<date>, data/system/nixos-26.11, data/docs/nixos)
+    "nixos-26.11": {
         "distro": "nixos", "version": "26.11", "owner": "nix",
         # no Lima template exists for NixOS (/opt/homebrew/share/lima/templates has none) —
         # the image is built (below), the generated YAML carries no `base:` template
@@ -411,7 +413,8 @@ def cmd_pin(family, update=False, no_download=False):
         calc = sha256_file(local)
         old = pins["pins"].get(family)
         entry = {
-            "family": family, "distro": cfg["distro"], "version": cfg["version"],
+            "family": family, "canonical": family, "lima_instance": "codex-" + family,
+            "distro": cfg["distro"], "version": cfg["version"],
             "codename": cfg.get("codename"), "arch": ARCH, "owner": cfg.get("owner"),
             "template": tname, "template_abs": tpath,
             "resolved_by": cfg_local["resolved_by"],
@@ -499,7 +502,8 @@ def cmd_pin(family, update=False, no_download=False):
                 raise SystemExit("%s mismatch vs template digest for %s: %s != %s"
                                  % (digest_alg, fname, h.hexdigest(), digest))
         entry = {
-            "family": family, "distro": cfg["distro"], "version": cfg["version"],
+            "family": family, "canonical": family, "lima_instance": "codex-" + family,
+            "distro": cfg["distro"], "version": cfg["version"],
             "codename": cfg.get("codename"), "arch": ARCH, "owner": cfg.get("owner"),
             "template": tname, "template_abs": tpath, "resolved_by": how,
             "image_url": url, "image_file": fname, "sha256": calc,

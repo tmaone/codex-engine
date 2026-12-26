@@ -1,10 +1,10 @@
 # R-PROG-SUBCOMMANDS-archlinux — subcommand help pass (phase 2, archlinux)
 
-**Snapshot:** `data/programs/archlinux-arm64-2026-12-26/` (git-ignored) · **Protocol:** `docs/3-implementation/22-program-surface-dataset-protocol.md` §4 step 4, §11 (subcommands: not capped)
+**Snapshot:** `data/programs/arch-arm64-2026-12-26/` (git-ignored) · **Protocol:** `docs/3-implementation/22-program-surface-dataset-protocol.md` §4 step 4, §11 (subcommands: not capped)
 **Harness:** `harvest/{extract_subcommands.py, organize_subcommands.py, probe_subcommands.sh, run_subcommands.sh, subcommands_report.py}`
 
 ```
-sh harvest/run_subcommands.sh archlinux <image> none data/programs/archlinux-arm64-2026-12-26
+sh harvest/run_subcommands.sh archlinux <image> none data/programs/arch-arm64-2026-12-26
 ```
 
 Same image, same `prep-archlinux.sh` as the phase-1 harvest, fresh container (`sub-archlinux`), then the

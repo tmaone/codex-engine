@@ -499,7 +499,7 @@
  "ok": true,
  "protocol": "32 \u00a75 (sanity checks)",
  "round": "2-R52",
- "snapshot": "nixos-arm64-2026-12-26",
+ "snapshot": "nixos-26.11-arm64-2026-12-26",
  "summary": {
   "docs_pages": 8157,
   "init": "systemd",

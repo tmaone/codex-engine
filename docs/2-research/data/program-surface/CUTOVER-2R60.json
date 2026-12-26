@@ -1,0 +1,673 @@
+{
+ "round": "2-R60",
+ "protocol": "32 \u00a77 (cutover audit)",
+ "generated_at": "2026-12-26T08:23:06Z",
+ "snapshots": [
+  {
+   "root": "data/programs",
+   "dir": "alpine-3.24-arm64-2026-12-26",
+   "canonical": "alpine-3.24",
+   "source": "vm",
+   "date": "2026-12-26",
+   "family_field": "alpine",
+   "capture_date": "2026-12-26",
+   "pin_sha256": "19635be325f3544d3dee458f1db437ecdca2d07dde8a30dd2b7569dbadf14f9a",
+   "verify": {
+    "ok": true,
+    "checks": 13,
+    "checks_ok": 13,
+    "blocking": []
+   }
+  },
+  {
+   "root": "data/programs",
+   "dir": "arch-arm64-2026-12-26",
+   "canonical": "arch",
+   "source": "vm",
+   "date": "2026-12-26",
+   "family_field": "archarm",
+   "capture_date": "2026-12-26",
+   "pin_sha256": "3bd6f2382d7645b72e1928efb85419c4ebd942a317a5d1a87f39106048c2d9c3",
+   "verify": {
+    "ok": true,
+    "checks": 13,
+    "checks_ok": 13,
+    "blocking": []
+   }
+  },
+  {
+   "root": "data/programs",
+   "dir": "debian-13-arm64-2026-12-26",
+   "canonical": "debian-13",
+   "source": "vm",
+   "date": "2026-12-26",
+   "family_field": "debian",
+   "capture_date": "2026-12-26",
+   "pin_sha256": "8027754de5a5838fbc511e142a4f9727e9477e77e61c531e52e29d6276c34ea9",
+   "verify": {
+    "ok": true,
+    "checks": 13,
+    "checks_ok": 13,
+    "blocking": []
+   }
+  },
+  {
+   "root": "data/programs",
+   "dir": "fedora-45-arm64-2026-12-26",
+   "canonical": "fedora-45",
+   "source": "vm",
+   "date": "2026-12-26",
+   "family_field": "fedora",
+   "capture_date": "2026-12-26",
+   "pin_sha256": "1632acc8bc14d45b6c9596a0acc71b070d3748d1abdcf1a519be5c983bb0286c",
+   "verify": {
+    "ok": true,
+    "checks": 13,
+    "checks_ok": 13,
+    "blocking": []
+   }
+  },
+  {
+   "root": "data/programs",
+   "dir": "gentoo-arm64-2026-12-26",
+   "canonical": "gentoo",
+   "source": "vm",
+   "date": "2026-12-26",
+   "family_field": "'gentoo'",
+   "capture_date": "2026-12-26",
+   "pin_sha256": "6352622d47a5b49abbc576101e311d99783ff36be068982444ff5cc2f42e4f60",
+   "verify": {
+    "ok": true,
+    "checks": 13,
+    "checks_ok": 13,
+    "blocking": []
+   }
+  },
+  {
+   "root": "data/programs",
+   "dir": "macos-27.3-arm64-2026-12-23",
+   "canonical": "macos-27.3",
+   "source": "host",
+   "date": "2026-12-23",
+   "family_field": "macos",
+   "capture_date": null,
+   "pin_sha256": null,
+   "verify": null
+  },
+  {
+   "root": "data/programs",
+   "dir": "nixos-26.11-arm64-2026-12-26",
+   "canonical": "nixos-26.11",
+   "source": "vm",
+   "date": "2026-12-26",
+   "family_field": "nixos",
+   "capture_date": "2026-12-26",
+   "pin_sha256": "13b59b2119d30e0a7ac7dc544149bc4710a624ea7e7deaa089314d5a6d8d907f",
+   "verify": {
+    "ok": true,
+    "checks": 13,
+    "checks_ok": 13,
+    "blocking": []
+   }
+  },
+  {
+   "root": "data/programs",
+   "dir": "opensuse-tumbleweed-arm64-2026-12-26",
+   "canonical": "opensuse-tumbleweed",
+   "source": "vm",
+   "date": "2026-12-26",
+   "family_field": "opensuse-tumbleweed",
+   "capture_date": "2026-12-26",
+   "pin_sha256": "21d425d2d9d68ed54be22a6c733f3d065c6ff4796281d296c5763cd0aa3c4b44",
+   "verify": {
+    "ok": true,
+    "checks": 13,
+    "checks_ok": 13,
+    "blocking": []
+   }
+  },
+  {
+   "root": "data/programs",
+   "dir": "ubuntu-26.04-arm64-2026-12-26",
+   "canonical": "ubuntu-26.04",
+   "source": "vm",
+   "date": "2026-12-26",
+   "family_field": "ubuntu",
+   "capture_date": "2026-12-26",
+   "pin_sha256": "7fd0f52ad740e2ab1b174b3019eded655ed9334a5815098eb0e8c0056b9ee950",
+   "verify": {
+    "ok": true,
+    "checks": 13,
+    "checks_ok": 13,
+    "blocking": []
+   }
+  },
+  {
+   "root": "data/development",
+   "dir": "arch-arm64-2026-12-25",
+   "canonical": "arch",
+   "source": "container",
+   "date": "2026-12-25",
+   "family_field": "archarm",
+   "capture_date": null,
+   "pin_sha256": null,
+   "verify": null
+  },
+  {
+   "root": "data/development",
+   "dir": "debian-13-arm64-2026-12-25",
+   "canonical": "debian-13",
+   "source": "container",
+   "date": "2026-12-25",
+   "family_field": "debian",
+   "capture_date": null,
+   "pin_sha256": null,
+   "verify": null
+  },
+  {
+   "root": "data/development",
+   "dir": "fedora-45-arm64-2026-12-25",
+   "canonical": "fedora-45",
+   "source": "container",
+   "date": "2026-12-25",
+   "family_field": "fedora",
+   "capture_date": null,
+   "pin_sha256": null,
+   "verify": null
+  },
+  {
+   "root": "data/development",
+   "dir": "gentoo-arm64-2026-12-25",
+   "canonical": "gentoo",
+   "source": "container",
+   "date": "2026-12-25",
+   "family_field": "'gentoo'",
+   "capture_date": null,
+   "pin_sha256": null,
+   "verify": null
+  },
+  {
+   "root": "data/development",
+   "dir": "macos-27.3-arm64-2026-12-25",
+   "canonical": "macos-27.3",
+   "source": "host",
+   "date": "2026-12-25",
+   "family_field": "macos",
+   "capture_date": null,
+   "pin_sha256": null,
+   "verify": null
+  },
+  {
+   "root": "data/development",
+   "dir": "nixos-system-26.11-arm64-2026-12-25",
+   "canonical": "nixos-26.11",
+   "source": "container",
+   "date": "2026-12-25",
+   "family_field": "nixos-system",
+   "capture_date": null,
+   "pin_sha256": null,
+   "verify": null
+  },
+  {
+   "root": "data/development",
+   "dir": "opensuse-tumbleweed-arm64-2026-12-25",
+   "canonical": "opensuse-tumbleweed",
+   "source": "container",
+   "date": "2026-12-25",
+   "family_field": "opensuse-tumbleweed",
+   "capture_date": null,
+   "pin_sha256": null,
+   "verify": null
+  },
+  {
+   "root": "data/development",
+   "dir": "ubuntu-26.04-arm64-2026-12-25",
+   "canonical": "ubuntu-26.04",
+   "source": "container",
+   "date": "2026-12-25",
+   "family_field": "ubuntu",
+   "capture_date": null,
+   "pin_sha256": null,
+   "verify": null
+  },
+  {
+   "root": "data/system",
+   "dir": "alpine-3.24-arm64-2026-12-26",
+   "canonical": "alpine-3.24",
+   "source": "vm",
+   "date": "2026-12-26",
+   "family_field": "alpine-3.24",
+   "capture_date": null,
+   "pin_sha256": null,
+   "verify": {
+    "ok": true,
+    "checks": 13,
+    "checks_ok": 13,
+    "blocking": []
+   }
+  },
+  {
+   "root": "data/system",
+   "dir": "arch-arm64-2026-12-26",
+   "canonical": "arch",
+   "source": "vm",
+   "date": "2026-12-26",
+   "family_field": "arch",
+   "capture_date": null,
+   "pin_sha256": null,
+   "verify": {
+    "ok": true,
+    "checks": 13,
+    "checks_ok": 13,
+    "blocking": []
+   }
+  },
+  {
+   "root": "data/system",
+   "dir": "debian-13-arm64-2026-12-26",
+   "canonical": "debian-13",
+   "source": "vm",
+   "date": "2026-12-26",
+   "family_field": "debian-13",
+   "capture_date": null,
+   "pin_sha256": null,
+   "verify": {
+    "ok": true,
+    "checks": 13,
+    "checks_ok": 13,
+    "blocking": []
+   }
+  },
+  {
+   "root": "data/system",
+   "dir": "fedora-45-arm64-2026-12-26",
+   "canonical": "fedora-45",
+   "source": "vm",
+   "date": "2026-12-26",
+   "family_field": "fedora-45",
+   "capture_date": null,
+   "pin_sha256": null,
+   "verify": {
+    "ok": true,
+    "checks": 13,
+    "checks_ok": 13,
+    "blocking": []
+   }
+  },
+  {
+   "root": "data/system",
+   "dir": "gentoo-arm64-2026-12-26",
+   "canonical": "gentoo",
+   "source": "vm",
+   "date": "2026-12-26",
+   "family_field": "gentoo",
+   "capture_date": null,
+   "pin_sha256": null,
+   "verify": {
+    "ok": true,
+    "checks": 13,
+    "checks_ok": 13,
+    "blocking": []
+   }
+  },
+  {
+   "root": "data/system",
+   "dir": "macos-27.3-arm64-2026-12-25",
+   "canonical": "macos-27.3",
+   "source": "host",
+   "date": "2026-12-25",
+   "family_field": "macos",
+   "capture_date": null,
+   "pin_sha256": null,
+   "verify": null
+  },
+  {
+   "root": "data/system",
+   "dir": "nixos-26.11-arm64-2026-12-26",
+   "canonical": "nixos-26.11",
+   "source": "vm",
+   "date": "2026-12-26",
+   "family_field": "nixos-26.11",
+   "capture_date": null,
+   "pin_sha256": null,
+   "verify": {
+    "ok": true,
+    "checks": 13,
+    "checks_ok": 13,
+    "blocking": []
+   }
+  },
+  {
+   "root": "data/system",
+   "dir": "opensuse-tumbleweed-arm64-2026-12-26",
+   "canonical": "opensuse-tumbleweed",
+   "source": "vm",
+   "date": "2026-12-26",
+   "family_field": "opensuse-tumbleweed",
+   "capture_date": null,
+   "pin_sha256": null,
+   "verify": {
+    "ok": true,
+    "checks": 13,
+    "checks_ok": 13,
+    "blocking": []
+   }
+  },
+  {
+   "root": "data/system",
+   "dir": "ubuntu-26.04-arm64-2026-12-26",
+   "canonical": "ubuntu-26.04",
+   "source": "vm",
+   "date": "2026-12-26",
+   "family_field": "ubuntu-26.04",
+   "capture_date": null,
+   "pin_sha256": null,
+   "verify": {
+    "ok": true,
+    "checks": 13,
+    "checks_ok": 13,
+    "blocking": []
+   }
+  },
+  {
+   "root": "data/packages",
+   "dir": "alpine-3.24-arm64-2026-12-25",
+   "canonical": "alpine-3.24",
+   "source": "container",
+   "date": "2026-12-25",
+   "family_field": "alpine",
+   "capture_date": null,
+   "pin_sha256": null,
+   "verify": null
+  },
+  {
+   "root": "data/packages",
+   "dir": "arch-arm64-2026-12-25",
+   "canonical": "arch",
+   "source": "container",
+   "date": "2026-12-25",
+   "family_field": "arch",
+   "capture_date": null,
+   "pin_sha256": null,
+   "verify": null
+  },
+  {
+   "root": "data/packages",
+   "dir": "debian-13-arm64-2026-12-25",
+   "canonical": "debian-13",
+   "source": "container",
+   "date": "2026-12-25",
+   "family_field": "debian",
+   "capture_date": null,
+   "pin_sha256": null,
+   "verify": null
+  },
+  {
+   "root": "data/packages",
+   "dir": "fedora-45-arm64-2026-12-25",
+   "canonical": "fedora-45",
+   "source": "container",
+   "date": "2026-12-25",
+   "family_field": "fedora",
+   "capture_date": null,
+   "pin_sha256": null,
+   "verify": null
+  },
+  {
+   "root": "data/packages",
+   "dir": "gentoo-arm64-2026-12-25",
+   "canonical": "gentoo",
+   "source": "container",
+   "date": "2026-12-25",
+   "family_field": "gentoo",
+   "capture_date": null,
+   "pin_sha256": null,
+   "verify": null
+  },
+  {
+   "root": "data/packages",
+   "dir": "macos-27.3-arm64-2026-12-25",
+   "canonical": "macos-27.3",
+   "source": "host",
+   "date": "2026-12-25",
+   "family_field": "macos",
+   "capture_date": null,
+   "pin_sha256": null,
+   "verify": null
+  },
+  {
+   "root": "data/packages",
+   "dir": "nixos-system-26.11-arm64-2026-12-25",
+   "canonical": "nixos-26.11",
+   "source": "container",
+   "date": "2026-12-25",
+   "family_field": "nixos",
+   "capture_date": null,
+   "pin_sha256": null,
+   "verify": null
+  },
+  {
+   "root": "data/packages",
+   "dir": "opensuse-tumbleweed-arm64-2026-12-25",
+   "canonical": "opensuse-tumbleweed",
+   "source": "container",
+   "date": "2026-12-25",
+   "family_field": "opensuse",
+   "capture_date": null,
+   "pin_sha256": null,
+   "verify": null
+  },
+  {
+   "root": "data/packages",
+   "dir": "ubuntu-26.04-arm64-2026-12-25",
+   "canonical": "ubuntu-26.04",
+   "source": "container",
+   "date": "2026-12-25",
+   "family_field": "ubuntu",
+   "capture_date": null,
+   "pin_sha256": null,
+   "verify": null
+  }
+ ],
+ "selected": [
+  {
+   "canonical": "alpine-3.24",
+   "snapshot": "alpine-3.24-arm64-2026-12-26",
+   "source": "vm",
+   "date": "2026-12-26"
+  },
+  {
+   "canonical": "arch",
+   "snapshot": "arch-arm64-2026-12-26",
+   "source": "vm",
+   "date": "2026-12-26"
+  },
+  {
+   "canonical": "debian-13",
+   "snapshot": "debian-13-arm64-2026-12-26",
+   "source": "vm",
+   "date": "2026-12-26"
+  },
+  {
+   "canonical": "fedora-45",
+   "snapshot": "fedora-45-arm64-2026-12-26",
+   "source": "vm",
+   "date": "2026-12-26"
+  },
+  {
+   "canonical": "gentoo",
+   "snapshot": "gentoo-arm64-2026-12-26",
+   "source": "vm",
+   "date": "2026-12-26"
+  },
+  {
+   "canonical": "macos-27.3",
+   "snapshot": "macos-27.3-arm64-2026-12-23",
+   "source": "host",
+   "date": "2026-12-23"
+  },
+  {
+   "canonical": "nixos-26.11",
+   "snapshot": "nixos-26.11-arm64-2026-12-26",
+   "source": "vm",
+   "date": "2026-12-26"
+  },
+  {
+   "canonical": "opensuse-tumbleweed",
+   "snapshot": "opensuse-tumbleweed-arm64-2026-12-26",
+   "source": "vm",
+   "date": "2026-12-26"
+  },
+  {
+   "canonical": "ubuntu-26.04",
+   "snapshot": "ubuntu-26.04-arm64-2026-12-26",
+   "source": "vm",
+   "date": "2026-12-26"
+  }
+ ],
+ "stores": {
+  "docs": {
+   "per_family": {
+    "alpine": {
+     "records": 3086,
+     "errors": 0,
+     "round": "2-R60 (VM snapshots + macOS host, canonical stores)"
+    },
+    "arch": {
+     "records": 19405,
+     "errors": 0,
+     "round": "2-R60 (VM snapshots + macOS host, canonical stores)"
+    },
+    "debian": {
+     "records": 4709,
+     "errors": 0,
+     "round": "2-R60 (VM snapshots + macOS host, canonical stores)"
+    },
+    "fedora": {
+     "records": 6023,
+     "errors": 0,
+     "round": "2-R60 (VM snapshots + macOS host, canonical stores)"
+    },
+    "gentoo": {
+     "records": 14885,
+     "errors": 0,
+     "round": "2-R60 (VM snapshots + macOS host, canonical stores)"
+    },
+    "macos": {
+     "records": 3012,
+     "errors": 0,
+     "round": "2-R60 (VM snapshots + macOS host, canonical stores)"
+    },
+    "nixos": {
+     "records": 8157,
+     "errors": 0,
+     "round": "2-R60 (VM snapshots + macOS host, canonical stores)"
+    },
+    "opensuse": {
+     "records": 6015,
+     "errors": 0,
+     "round": "2-R60 (VM snapshots + macOS host, canonical stores)"
+    },
+    "ubuntu": {
+     "records": 7450,
+     "errors": 0,
+     "round": "2-R60 (VM snapshots + macOS host, canonical stores)"
+    }
+   },
+   "total": 72742
+  },
+  "cards": {
+   "total": 12877,
+   "per_family": {
+    "alpine-3.24-arm64-2026-12-26": 594,
+    "arch-arm64-2026-12-26": 1781,
+    "debian-13-arm64-2026-12-26": 933,
+    "fedora-45-arm64-2026-12-26": 2146,
+    "gentoo-arm64-2026-12-26": 1525,
+    "macos-27.3-arm64-2026-12-23": 1566,
+    "nixos-26.11-arm64-2026-12-26": 1048,
+    "opensuse-tumbleweed-arm64-2026-12-26": 1507,
+    "ubuntu-26.04-arm64-2026-12-26": 1777
+   },
+   "valid": 12877,
+   "invalid": 0,
+   "snapshots": [
+    "alpine-3.24-arm64-2026-12-26",
+    "arch-arm64-2026-12-26",
+    "debian-13-arm64-2026-12-26",
+    "fedora-45-arm64-2026-12-26",
+    "gentoo-arm64-2026-12-26",
+    "macos-27.3-arm64-2026-12-23",
+    "nixos-26.11-arm64-2026-12-26",
+    "opensuse-tumbleweed-arm64-2026-12-26",
+    "ubuntu-26.04-arm64-2026-12-26"
+   ],
+   "built_at": "2026-12-26T08:11:38Z"
+  },
+  "system": {
+   "alpine-3.24-arm64-2026-12-26": {
+    "source": "vm",
+    "services": 63,
+    "family": "alpine-3.24"
+   },
+   "arch-arm64-2026-12-26": {
+    "source": "vm",
+    "services": 431,
+    "family": "arch"
+   },
+   "debian-13-arm64-2026-12-26": {
+    "source": "vm",
+    "services": 275,
+    "family": "debian-13"
+   },
+   "fedora-45-arm64-2026-12-26": {
+    "source": "vm",
+    "services": 460,
+    "family": "fedora-45"
+   },
+   "gentoo-arm64-2026-12-26": {
+    "source": "vm",
+    "services": 74,
+    "family": "gentoo"
+   },
+   "macos-27.3-arm64-2026-12-25": {
+    "source": "host",
+    "services": 923,
+    "family": "macos"
+   },
+   "nixos-26.11-arm64-2026-12-26": {
+    "source": "vm",
+    "services": 227,
+    "family": "nixos-26.11"
+   },
+   "opensuse-tumbleweed-arm64-2026-12-26": {
+    "source": "vm",
+    "services": 324,
+    "family": "opensuse-tumbleweed"
+   },
+   "ubuntu-26.04-arm64-2026-12-26": {
+    "source": "vm",
+    "services": 433,
+    "family": "ubuntu-26.04"
+   }
+  },
+  "graph_full": {
+   "db": "data/graph/cards-full.db",
+   "nodes": 364950,
+   "edges": 934314,
+   "bytes": 3915137024
+  },
+  "graph_sample": {
+   "db": "data/graph/graph.db",
+   "nodes": 40239,
+   "edges": 120543,
+   "bytes": 250503168
+  },
+  "graph_dev": {
+   "db": "data/graph/dev.db",
+   "nodes": 396073,
+   "edges": 923484,
+   "bytes": 4194533376
+  }
+ }
+}

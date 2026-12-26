@@ -103,7 +103,7 @@
    "symlinks": 57
   }
  },
- "snapshot": "nixos-arm64-2026-12-26",
+ "snapshot": "nixos-26.11-arm64-2026-12-26",
  "source": "vm",
  "started": "2026-12-26T07:32:05Z",
  "subcommands": {
@@ -189,5 +189,5 @@
   "timezone": "/nix/store/axq197qw5qcwvgs6bpnxndhj5v4xa31p-tzdata-2026f/share/zoneinfo/UTC",
   "udev_rule_files": "55"
  },
- "vm": "codex-nixos"
+ "vm": "codex-nixos-26.11"
 }

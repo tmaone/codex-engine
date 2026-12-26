@@ -10,6 +10,6 @@
  "running_services": 15,
  "systemctl_is_system_running": "running",
  "units_total": 455,
- "vm": "codex-archlinux",
+ "vm": "codex-arch",
  "what": "re-check after a clean stop+start of the VM following the capture: the program sweep runs with /boot masked by a tmpfs in a private mount namespace (harvest/vm/in_vm_maskboot.sh); boot-config changes by the sweep recorded in raw/meta/vm-boot-config-changes.txt = 0"
 }

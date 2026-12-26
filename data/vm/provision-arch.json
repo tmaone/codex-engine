@@ -196,7 +196,7 @@
   "man-pages",
   "bash-completion"
  ],
- "kernel": "Linux lima-codex-archlinux 7.1.6-1-aarch64-ARCH #1 SMP PREEMPT_DYNAMIC Wed Aug  5 00:20:13 UTC 2026 aarch64 GNU/Linux",
+ "kernel": "Linux lima-codex-arch 7.1.6-1-aarch64-ARCH #1 SMP PREEMPT_DYNAMIC Wed Aug  5 00:20:13 UTC 2026 aarch64 GNU/Linux",
  "os_release": {
   "ANSI_COLOR": "38;2;23;147;209",
   "BUG_REPORT_URL": "https://github.com/archlinuxarm/PKGBUILDs/issues",
@@ -232,5 +232,5 @@
   "man-db": "2.13.3-1",
   "man-pages": "6.20-1"
  },
- "vm": "codex-archlinux"
+ "vm": "codex-arch"
 }

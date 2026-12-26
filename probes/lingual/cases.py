@@ -11,6 +11,18 @@ import os
 
 SNAP = {"macos-27.3": "macos-27.3-arm64-2026-12-23", "ubuntu-26.04": "ubuntu-26.04-arm64-2026-12-23"}
 
+
+def _resolve_snaps():
+    """2-R60: the snapshot dirs of the live data/cards store (VM-first / latest date)."""
+    import sys
+    repo = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    if os.path.join(repo, "harvest") not in sys.path:
+        sys.path.insert(0, os.path.join(repo, "harvest"))
+    import snapselect
+    return snapselect.resolve_store_snaps(os.path.join(repo, "data", "cards"), SNAP)
+
+
+SNAP = _resolve_snaps()
 CASE_FILE = "docs/2-research/data/program-surface/LINGUAL-cases.json"
 
 

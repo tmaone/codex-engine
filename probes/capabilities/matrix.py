@@ -25,22 +25,37 @@ def names(p):
     return {d for d in os.listdir(p) if os.path.isdir(os.path.join(p, d)) and not d.startswith("_")}
 
 
-def load(root, suffix):
+def load(root, suffix=None):
+    """One snapshot per family from a cards store (2-R60: latest date wins, `suffix` = optional
+    legacy date filter kept for callers that still pass one)."""
     out = {}
+    hits = {}
     for d in sorted(os.listdir(root)):
-        if d.startswith("_") or not d.endswith(suffix):
+        if d.startswith("_") or "-arm64-" not in d:
+            continue
+        if suffix and not d.endswith(suffix):
             continue
         fam = d.split("-arm64")[0].split("-")[0]
         if fam not in FAMILIES:
             continue
+        date = d.split("-arm64-")[-1]
+        if fam not in hits or date >= hits[fam][0]:
+            hits[fam] = (date, d)
+    for fam, (_, d) in hits.items():
         out[fam] = names(os.path.join(root, d))
     return out
 
 
+def frame_label(root):
+    """Human-readable description of the snapshots actually loaded (one per family)."""
+    snaps = [d for d in sorted(os.listdir(root)) if "-arm64-" in d and not d.startswith("_")]
+    return "%s (one snapshot per family: %s)" % (os.path.relpath(root, REPO), ", ".join(snaps))
+
+
 def main():
     t0 = time.perf_counter()
-    base = load(CARDS, "2026-12-23")
-    dev = load(CARDS_DEV, "2026-12-25")
+    base = load(CARDS)
+    dev = load(CARDS_DEV)
     union = set()
     for f in FAMILIES:
         union |= base.get(f, set()) | dev.get(f, set())
@@ -58,11 +73,10 @@ def main():
                       "baseline_only": len(base.get(f, set()) - dev.get(f, set()))}
                   for f in FAMILIES}
     out = {
-        "round": "2-R51", "protocol": "31 §6 (v0.1)",
+        "round": "2-R60", "protocol": "31 §6 (v0.1)",
         "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "families": FAMILIES,
-        "frames": {"baseline": "data/cards/<family>-arm64-2026-12-23",
-                   "dev": "data/cards-development/<family>-arm64-2026-12-25"},
+        "frames": {"baseline": frame_label(CARDS), "dev": frame_label(CARDS_DEV)},
         "union": len(union),
         "per_family": per_family,
         "membership_histogram": {

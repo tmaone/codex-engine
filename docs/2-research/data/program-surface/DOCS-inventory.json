@@ -2,69 +2,168 @@
  "protocol": "27 (v0.1)",
  "round": "2-R45",
  "families": {
+  "alpine": {
+   "sections": {
+    "man1": 18,
+    "man2": 514,
+    "man2const": 341,
+    "man2type": 6,
+    "man3": 1720,
+    "man3attr": 4,
+    "man3const": 18,
+    "man3head": 2,
+    "man3type": 87,
+    "man4": 40,
+    "man5": 158,
+    "man6": 1,
+    "man7": 169,
+    "man8": 8
+   },
+   "pages": 3086,
+   "file_sections": {
+    "1": 18,
+    "2": 514,
+    "2const": 341,
+    "2type": 6,
+    "3": 1720,
+    "3attr": 4,
+    "3const": 18,
+    "3head": 2,
+    "3type": 87,
+    "4": 40,
+    "5": 158,
+    "6": 1,
+    "7": 169,
+    "8": 8
+   },
+   "levels": {
+    "program": 19,
+    "system": 375,
+    "development": 2692
+   },
+   "locales": {},
+   "locale_count": 0,
+   "locale_pages": 0,
+   "other": {},
+   "compression": {
+    "gz": 3086
+   },
+   "snapshot": "alpine-3.24-arm64-2026-12-26",
+   "root": "data/programs/alpine-3.24-arm64-2026-12-26/os/man",
+   "as_shipped": {
+    "pages": 3086,
+    "sections": {
+     "man1": 18,
+     "man2": 514,
+     "man2const": 341,
+     "man2type": 6,
+     "man3": 1720,
+     "man3attr": 4,
+     "man3const": 18,
+     "man3head": 2,
+     "man3type": 87,
+     "man4": 40,
+     "man5": 158,
+     "man6": 1,
+     "man7": 169,
+     "man8": 8
+    },
+    "levels": {
+     "program": 19,
+     "system": 375,
+     "development": 2692
+    }
+   },
+   "added_for_docs": null,
+   "completed": {
+    "pages": 3086,
+    "sections": {
+     "man1": 18,
+     "man2": 514,
+     "man2const": 341,
+     "man2type": 6,
+     "man3": 1720,
+     "man3attr": 4,
+     "man3const": 18,
+     "man3head": 2,
+     "man3type": 87,
+     "man4": 40,
+     "man5": 158,
+     "man6": 1,
+     "man7": 169,
+     "man8": 8
+    },
+    "levels": {
+     "program": 19,
+     "system": 375,
+     "development": 2692
+    }
+   }
+  },
   "arch": {
    "sections": {
     "man0": 1,
     "man0p": 82,
-    "man1": 885,
+    "man1": 1027,
     "man1p": 175,
-    "man2": 513,
+    "man2": 517,
     "man2const": 362,
     "man2type": 10,
-    "man3": 7110,
+    "man3": 14354,
     "man3attr": 4,
     "man3const": 18,
     "man3head": 3,
     "man3p": 882,
     "man3type": 88,
     "man4": 40,
-    "man5": 364,
+    "man5": 392,
     "man6": 1,
-    "man7": 408,
-    "man8": 716,
+    "man7": 656,
+    "man8": 792,
     "man9": 1
    },
-   "pages": 11663,
+   "pages": 19405,
    "file_sections": {
     "0": 1,
     "0p": 82,
-    "1ssl": 62,
-    "1perl": 256,
-    "1": 562,
+    "1ssl": 112,
+    "1perl": 257,
+    "1": 653,
     "1m": 5,
     "1p": 175,
-    "2": 513,
+    "2": 517,
     "2const": 362,
     "2type": 10,
-    "3ssl": 680,
-    "3": 5496,
+    "3": 6187,
+    "3ssl": 6184,
+    "3x": 917,
     "3perl": 709,
+    "3bsd": 235,
     "3t": 35,
-    "3pcap": 58,
+    "3pcap": 75,
     "3am": 12,
-    "3x": 120,
     "3attr": 4,
     "3const": 18,
     "3head": 3,
     "3p": 882,
     "3type": 88,
     "4": 40,
-    "5": 361,
+    "5": 389,
     "5ssl": 3,
     "6": 1,
-    "7ssl": 167,
-    "7": 241,
-    "8": 716,
+    "7ssl": 400,
+    "7": 256,
+    "8": 792,
     "9": 1
    },
    "levels": {
-    "program": 1061,
-    "system": 1528,
-    "development": 9074
+    "program": 1203,
+    "system": 1880,
+    "development": 16322
    },
    "locales": {
     "ar": {
-     "files": 158,
+     "files": 174,
      "subdirs": [
       "man1",
       "man3",
@@ -81,20 +180,44 @@
      ]
     },
     "da": {
-     "files": 16,
+     "files": 21,
      "subdirs": [
       "man1",
       "man5",
       "man8"
      ]
     },
+    "da.ISO8859-1": {
+     "files": 5,
+     "subdirs": [
+      "man1"
+     ]
+    },
+    "da.UTF-8": {
+     "files": 5,
+     "subdirs": [
+      "man1"
+     ]
+    },
     "de": {
-     "files": 219,
+     "files": 238,
      "subdirs": [
       "man1",
       "man3",
       "man5",
       "man8"
+     ]
+    },
+    "de.ISO8859-1": {
+     "files": 3,
+     "subdirs": [
+      "man1"
+     ]
+    },
+    "de.UTF-8": {
+     "files": 3,
+     "subdirs": [
+      "man1"
      ]
     },
     "es": {
@@ -107,12 +230,24 @@
      ]
     },
     "fr": {
-     "files": 108,
+     "files": 121,
      "subdirs": [
       "man1",
       "man3",
       "man5",
       "man8"
+     ]
+    },
+    "fr.ISO8859-1": {
+     "files": 6,
+     "subdirs": [
+      "man1"
+     ]
+    },
+    "fr.UTF-8": {
+     "files": 6,
+     "subdirs": [
+      "man1"
      ]
     },
     "hr": {
@@ -137,7 +272,7 @@
      ]
     },
     "it": {
-     "files": 43,
+     "files": 65,
      "subdirs": [
       "man1",
       "man3",
@@ -145,8 +280,20 @@
       "man8"
      ]
     },
+    "it.ISO8859-1": {
+     "files": 6,
+     "subdirs": [
+      "man1"
+     ]
+    },
+    "it.UTF-8": {
+     "files": 6,
+     "subdirs": [
+      "man1"
+     ]
+    },
     "ja": {
-     "files": 35,
+     "files": 41,
      "subdirs": [
       "man1",
       "man5",
@@ -154,7 +301,7 @@
      ]
     },
     "ko": {
-     "files": 42,
+     "files": 58,
      "subdirs": [
       "man1",
       "man3",
@@ -163,7 +310,7 @@
      ]
     },
     "lv": {
-     "files": 19,
+     "files": 35,
      "subdirs": [
       "man1",
       "man5",
@@ -179,12 +326,24 @@
      ]
     },
     "pl": {
-     "files": 179,
+     "files": 185,
      "subdirs": [
       "man1",
       "man3",
       "man5",
       "man8"
+     ]
+    },
+    "pl.ISO8859-2": {
+     "files": 6,
+     "subdirs": [
+      "man1"
+     ]
+    },
+    "pl.UTF-8": {
+     "files": 6,
+     "subdirs": [
+      "man1"
      ]
     },
     "pt": {
@@ -196,7 +355,7 @@
      ]
     },
     "pt_BR": {
-     "files": 47,
+     "files": 54,
      "subdirs": [
       "man1",
       "man5",
@@ -204,7 +363,7 @@
      ]
     },
     "ro": {
-     "files": 192,
+     "files": 208,
      "subdirs": [
       "man1",
       "man3",
@@ -221,8 +380,20 @@
       "man8"
      ]
     },
+    "ru.KOI8-R": {
+     "files": 6,
+     "subdirs": [
+      "man1"
+     ]
+    },
+    "ru.UTF-8": {
+     "files": 6,
+     "subdirs": [
+      "man1"
+     ]
+    },
     "sr": {
-     "files": 157,
+     "files": 173,
      "subdirs": [
       "man1",
       "man3",
@@ -231,7 +402,7 @@
      ]
     },
     "sv": {
-     "files": 208,
+     "files": 230,
      "subdirs": [
       "man1",
       "man3",
@@ -239,16 +410,40 @@
       "man8"
      ]
     },
+    "sv.ISO8859-1": {
+     "files": 6,
+     "subdirs": [
+      "man1"
+     ]
+    },
+    "sv.UTF-8": {
+     "files": 6,
+     "subdirs": [
+      "man1"
+     ]
+    },
     "tr": {
-     "files": 22,
+     "files": 27,
      "subdirs": [
       "man1",
       "man5",
       "man8"
      ]
     },
+    "tr.ISO8859-9": {
+     "files": 5,
+     "subdirs": [
+      "man1"
+     ]
+    },
+    "tr.UTF-8": {
+     "files": 5,
+     "subdirs": [
+      "man1"
+     ]
+    },
     "uk": {
-     "files": 176,
+     "files": 192,
      "subdirs": [
       "man1",
       "man3",
@@ -257,7 +452,7 @@
      ]
     },
     "zh_CN": {
-     "files": 60,
+     "files": 76,
      "subdirs": [
       "man1",
       "man3",
@@ -266,7 +461,7 @@
      ]
     },
     "zh_TW": {
-     "files": 27,
+     "files": 43,
      "subdirs": [
       "man1",
       "man5",
@@ -274,114 +469,114 @@
      ]
     }
    },
-   "locale_count": 25,
-   "locale_pages": 1832,
+   "locale_count": 41,
+   "locale_pages": 2151,
    "other": {},
    "compression": {
-    "gz": 10438,
+    "gz": 18180,
     "none": 1225
    },
-   "snapshot": "arch-arm64-2026-12-23",
-   "root": "data/programs/arch-arm64-2026-12-23/os/man",
+   "snapshot": "arch-arm64-2026-12-26",
+   "root": "data/programs/arch-arm64-2026-12-26/os/man",
    "as_shipped": {
-    "pages": 11663,
+    "pages": 19405,
     "sections": {
      "man0": 1,
      "man0p": 82,
-     "man1": 885,
+     "man1": 1027,
      "man1p": 175,
-     "man2": 513,
+     "man2": 517,
      "man2const": 362,
      "man2type": 10,
-     "man3": 7110,
+     "man3": 14354,
      "man3attr": 4,
      "man3const": 18,
      "man3head": 3,
      "man3p": 882,
      "man3type": 88,
      "man4": 40,
-     "man5": 364,
+     "man5": 392,
      "man6": 1,
-     "man7": 408,
-     "man8": 716,
+     "man7": 656,
+     "man8": 792,
      "man9": 1
     },
     "levels": {
-     "program": 1061,
-     "system": 1528,
-     "development": 9074
+     "program": 1203,
+     "system": 1880,
+     "development": 16322
     }
    },
    "added_for_docs": null,
    "completed": {
-    "pages": 11663,
+    "pages": 19405,
     "sections": {
      "man0": 1,
      "man0p": 82,
-     "man1": 885,
+     "man1": 1027,
      "man1p": 175,
-     "man2": 513,
+     "man2": 517,
      "man2const": 362,
      "man2type": 10,
-     "man3": 7110,
+     "man3": 14354,
      "man3attr": 4,
      "man3const": 18,
      "man3head": 3,
      "man3p": 882,
      "man3type": 88,
      "man4": 40,
-     "man5": 364,
+     "man5": 392,
      "man6": 1,
-     "man7": 408,
-     "man8": 716,
+     "man7": 656,
+     "man8": 792,
      "man9": 1
     },
     "levels": {
-     "program": 1061,
-     "system": 1528,
-     "development": 9074
+     "program": 1203,
+     "system": 1880,
+     "development": 16322
     }
    }
   },
   "debian": {
    "sections": {
-    "man1": 533,
+    "man1": 705,
     "man2": 712,
-    "man3": 1824,
+    "man3": 1828,
     "man4": 38,
-    "man5": 277,
+    "man5": 329,
     "man6": 1,
-    "man7": 372,
-    "man8": 412
+    "man7": 463,
+    "man8": 633
    },
-   "pages": 4169,
+   "pages": 4709,
    "file_sections": {
-    "1ssl": 61,
-    "1": 470,
+    "1ssl": 112,
+    "1": 591,
     "1p": 2,
     "2": 502,
     "2const": 209,
     "2type": 1,
-    "3": 1711,
+    "3": 1715,
     "3const": 18,
     "3type": 87,
     "3head": 2,
     "3readline": 2,
     "3pm": 4,
     "4": 38,
-    "5": 273,
+    "5": 325,
     "5ssl": 3,
     "5edit": 1,
     "6": 1,
-    "7ssl": 157,
-    "7": 214,
+    "7ssl": 241,
+    "7": 221,
     "7edit": 1,
-    "8": 412
+    "8": 633
    },
    "levels": {
-    "program": 534,
-    "system": 1099,
-    "development": 2536
+    "program": 706,
+    "system": 1463,
+    "development": 2540
    },
    "locales": {
     "cs": {
@@ -393,7 +588,7 @@
      ]
     },
     "da": {
-     "files": 21,
+     "files": 27,
      "subdirs": [
       "man1",
       "man5",
@@ -401,7 +596,7 @@
      ]
     },
     "de": {
-     "files": 116,
+     "files": 138,
      "subdirs": [
       "man1",
       "man5",
@@ -424,12 +619,18 @@
      ]
     },
     "fr": {
-     "files": 111,
+     "files": 133,
      "subdirs": [
       "man1",
       "man5",
       "man7",
       "man8"
+     ]
+    },
+    "hr": {
+     "files": 6,
+     "subdirs": [
+      "man1"
      ]
     },
     "hu": {
@@ -448,7 +649,7 @@
      ]
     },
     "it": {
-     "files": 56,
+     "files": 69,
      "subdirs": [
       "man1",
       "man5",
@@ -456,7 +657,7 @@
      ]
     },
     "ja": {
-     "files": 53,
+     "files": 60,
      "subdirs": [
       "man1",
       "man5",
@@ -464,7 +665,7 @@
      ]
     },
     "ko": {
-     "files": 19,
+     "files": 32,
      "subdirs": [
       "man1",
       "man5",
@@ -472,7 +673,7 @@
      ]
     },
     "nl": {
-     "files": 48,
+     "files": 51,
      "subdirs": [
       "man1",
       "man5",
@@ -481,7 +682,7 @@
      ]
     },
     "pl": {
-     "files": 53,
+     "files": 57,
      "subdirs": [
       "man1",
       "man3",
@@ -490,7 +691,7 @@
      ]
     },
     "pt": {
-     "files": 66,
+     "files": 69,
      "subdirs": [
       "man1",
       "man5",
@@ -499,7 +700,7 @@
      ]
     },
     "pt_BR": {
-     "files": 36,
+     "files": 48,
      "subdirs": [
       "man1",
       "man5",
@@ -507,7 +708,7 @@
      ]
     },
     "ro": {
-     "files": 54,
+     "files": 69,
      "subdirs": [
       "man1",
       "man3",
@@ -516,7 +717,7 @@
      ]
     },
     "ru": {
-     "files": 48,
+     "files": 61,
      "subdirs": [
       "man1",
       "man5",
@@ -531,7 +732,7 @@
      ]
     },
     "sr": {
-     "files": 18,
+     "files": 30,
      "subdirs": [
       "man1",
       "man5",
@@ -539,7 +740,7 @@
      ]
     },
     "sv": {
-     "files": 59,
+     "files": 66,
      "subdirs": [
       "man1",
       "man3",
@@ -549,7 +750,7 @@
      ]
     },
     "tr": {
-     "files": 25,
+     "files": 26,
      "subdirs": [
       "man1",
       "man5",
@@ -557,7 +758,7 @@
      ]
     },
     "uk": {
-     "files": 61,
+     "files": 77,
      "subdirs": [
       "man1",
       "man3",
@@ -566,7 +767,7 @@
      ]
     },
     "zh_CN": {
-     "files": 35,
+     "files": 39,
      "subdirs": [
       "man1",
       "man5",
@@ -582,245 +783,448 @@
      ]
     }
    },
-   "locale_count": 24,
-   "locale_pages": 963,
+   "locale_count": 25,
+   "locale_pages": 1142,
    "other": {},
    "compression": {
-    "gz": 4169
+    "gz": 4709
    },
-   "snapshot": "debian-13-arm64-2026-12-23",
-   "root": "data/programs/debian-13-arm64-2026-12-23/os/man",
+   "snapshot": "debian-13-arm64-2026-12-26",
+   "root": "data/programs/debian-13-arm64-2026-12-26/os/man",
    "as_shipped": {
-    "pages": 1554,
+    "pages": 4709,
     "sections": {
-     "man1": 511,
-     "man2": 1,
-     "man3": 27,
-     "man4": 29,
-     "man5": 261,
+     "man1": 705,
+     "man2": 712,
+     "man3": 1828,
+     "man4": 38,
+     "man5": 329,
      "man6": 1,
-     "man7": 322,
-     "man8": 402
+     "man7": 463,
+     "man8": 633
     },
     "levels": {
-     "program": 512,
-     "system": 1014,
-     "development": 28
+     "program": 706,
+     "system": 1463,
+     "development": 2540
     }
    },
-   "added_for_docs": {
-    "protocol": "22 \u00a7added_for_docs / 27 (v0.1)",
-    "round": "2-R45",
-    "date": "2026-12-25",
-    "image": "debian:13",
-    "packages": [
-     {
-      "name": "manpages",
-      "version": "6.9.1-1"
-     },
-     {
-      "name": "manpages-dev",
-      "version": "6.9.1-1"
-     }
-    ],
-    "files_added": 2615,
-    "files_skipped": 758,
-    "added_by_section": {
-     "man1": 22,
-     "man2": 711,
-     "man3": 1797,
-     "man4": 9,
-     "man5": 16,
-     "man7": 50,
-     "man8": 10
-    },
-    "notes": "manpages-dev 6.9.1 restores man 2/3 (as-shipped man2=1 man3=27); manpages-posix(-dev) is not in the trixie archive (removed) so no *.posix pages",
-    "as_shipped": {
-     "man1": 511,
-     "man2": 1,
-     "man3": 27,
-     "man4": 29,
-     "man5": 261,
-     "man6": 1,
-     "man7": 322,
-     "man8": 402
-    },
-    "completed": {
-     "man1": 533,
-     "man2": 712,
-     "man3": 1824,
-     "man4": 38,
-     "man5": 277,
-     "man6": 1,
-     "man7": 372,
-     "man8": 412
-    }
-   },
+   "added_for_docs": null,
    "completed": {
-    "pages": 4169,
+    "pages": 4709,
     "sections": {
-     "man1": 533,
+     "man1": 705,
      "man2": 712,
-     "man3": 1824,
+     "man3": 1828,
      "man4": 38,
-     "man5": 277,
+     "man5": 329,
      "man6": 1,
-     "man7": 372,
-     "man8": 412
+     "man7": 463,
+     "man8": 633
     },
     "levels": {
-     "program": 534,
-     "system": 1099,
-     "development": 2536
+     "program": 706,
+     "system": 1463,
+     "development": 2540
     }
    }
   },
   "fedora": {
    "sections": {
-    "man1": 487,
-    "man2": 410,
-    "man2const": 162,
+    "man1": 1222,
+    "man2": 502,
+    "man2const": 238,
     "man2type": 1,
-    "man3": 947,
-    "man3const": 4,
+    "man3": 1721,
+    "man3const": 18,
     "man3head": 2,
-    "man3type": 55,
-    "man4": 42,
-    "man5": 344,
+    "man3type": 87,
+    "man4": 43,
+    "man5": 468,
     "man6": 1,
-    "man7": 195,
-    "man8": 590
+    "man7": 659,
+    "man8": 1061
    },
-   "pages": 3240,
+   "pages": 6023,
    "file_sections": {
-    "1": 487,
-    "2": 410,
-    "2const": 162,
+    "1ossl": 110,
+    "1": 1107,
+    "1m": 5,
+    "2": 502,
+    "2const": 238,
     "2type": 1,
-    "3": 935,
+    "3": 1709,
     "3am": 12,
-    "3const": 4,
+    "3const": 18,
     "3head": 2,
-    "3type": 55,
-    "4": 42,
-    "5": 344,
+    "3type": 87,
+    "4": 43,
+    "5": 466,
+    "5ossl": 2,
     "6": 1,
-    "7": 195,
-    "8": 590
+    "7ossl": 394,
+    "7": 265,
+    "8": 1061
    },
    "levels": {
-    "program": 488,
-    "system": 1171,
-    "development": 1581
+    "program": 1223,
+    "system": 2231,
+    "development": 2569
    },
-   "locales": {},
-   "locale_count": 0,
-   "locale_pages": 0,
+   "locales": {
+    "ar": {
+     "files": 11,
+     "subdirs": [
+      "man1"
+     ]
+    },
+    "ca": {
+     "files": 4,
+     "subdirs": [
+      "man5",
+      "man7",
+      "man8"
+     ]
+    },
+    "cs": {
+     "files": 11,
+     "subdirs": [
+      "man1",
+      "man5",
+      "man7",
+      "man8"
+     ]
+    },
+    "da": {
+     "files": 20,
+     "subdirs": [
+      "man1",
+      "man5",
+      "man8"
+     ]
+    },
+    "de": {
+     "files": 62,
+     "subdirs": [
+      "man1",
+      "man3",
+      "man5",
+      "man8"
+     ]
+    },
+    "es": {
+     "files": 35,
+     "subdirs": [
+      "man1",
+      "man5",
+      "man7",
+      "man8"
+     ]
+    },
+    "fi": {
+     "files": 3,
+     "subdirs": [
+      "man5",
+      "man7",
+      "man8"
+     ]
+    },
+    "fr": {
+     "files": 63,
+     "subdirs": [
+      "man1",
+      "man3",
+      "man5",
+      "man7",
+      "man8"
+     ]
+    },
+    "hr": {
+     "files": 6,
+     "subdirs": [
+      "man1"
+     ]
+    },
+    "hu": {
+     "files": 6,
+     "subdirs": [
+      "man1",
+      "man5"
+     ]
+    },
+    "id": {
+     "files": 17,
+     "subdirs": [
+      "man1",
+      "man5",
+      "man7",
+      "man8"
+     ]
+    },
+    "it": {
+     "files": 51,
+     "subdirs": [
+      "man1",
+      "man3",
+      "man5",
+      "man7",
+      "man8"
+     ]
+    },
+    "ja": {
+     "files": 39,
+     "subdirs": [
+      "man1",
+      "man5",
+      "man7",
+      "man8"
+     ]
+    },
+    "ka": {
+     "files": 3,
+     "subdirs": [
+      "man5",
+      "man7",
+      "man8"
+     ]
+    },
+    "ko": {
+     "files": 38,
+     "subdirs": [
+      "man1",
+      "man5",
+      "man7",
+      "man8"
+     ]
+    },
+    "lo": {
+     "files": 3,
+     "subdirs": [
+      "man5",
+      "man7",
+      "man8"
+     ]
+    },
+    "nl": {
+     "files": 19,
+     "subdirs": [
+      "man1",
+      "man5",
+      "man7",
+      "man8"
+     ]
+    },
+    "pl": {
+     "files": 28,
+     "subdirs": [
+      "man1",
+      "man3",
+      "man5",
+      "man8"
+     ]
+    },
+    "pt": {
+     "files": 35,
+     "subdirs": [
+      "man1",
+      "man5",
+      "man7",
+      "man8"
+     ]
+    },
+    "pt_BR": {
+     "files": 35,
+     "subdirs": [
+      "man1",
+      "man5",
+      "man7",
+      "man8"
+     ]
+    },
+    "ro": {
+     "files": 33,
+     "subdirs": [
+      "man1",
+      "man5",
+      "man8"
+     ]
+    },
+    "ru": {
+     "files": 65,
+     "subdirs": [
+      "man1",
+      "man3",
+      "man5",
+      "man7",
+      "man8"
+     ]
+    },
+    "sr": {
+     "files": 33,
+     "subdirs": [
+      "man1",
+      "man5",
+      "man8"
+     ]
+    },
+    "sv": {
+     "files": 67,
+     "subdirs": [
+      "man1",
+      "man3",
+      "man5",
+      "man7",
+      "man8"
+     ]
+    },
+    "tr": {
+     "files": 25,
+     "subdirs": [
+      "man1",
+      "man5",
+      "man7",
+      "man8"
+     ]
+    },
+    "uk": {
+     "files": 80,
+     "subdirs": [
+      "man1",
+      "man3",
+      "man5",
+      "man7",
+      "man8"
+     ]
+    },
+    "zh_CN": {
+     "files": 44,
+     "subdirs": [
+      "man1",
+      "man3",
+      "man5",
+      "man8"
+     ]
+    },
+    "zh_TW": {
+     "files": 9,
+     "subdirs": [
+      "man1",
+      "man8"
+     ]
+    }
+   },
+   "locale_count": 28,
+   "locale_pages": 845,
    "other": {},
    "compression": {
-    "gz": 3240
+    "gz": 6023
    },
-   "snapshot": "fedora-45-arm64-2026-12-23",
-   "root": "data/programs/fedora-45-arm64-2026-12-23/os/man",
+   "snapshot": "fedora-45-arm64-2026-12-26",
+   "root": "data/programs/fedora-45-arm64-2026-12-26/os/man",
    "as_shipped": {
-    "pages": 3240,
+    "pages": 6023,
     "sections": {
-     "man1": 487,
-     "man2": 410,
-     "man2const": 162,
+     "man1": 1222,
+     "man2": 502,
+     "man2const": 238,
      "man2type": 1,
-     "man3": 947,
-     "man3const": 4,
+     "man3": 1721,
+     "man3const": 18,
      "man3head": 2,
-     "man3type": 55,
-     "man4": 42,
-     "man5": 344,
+     "man3type": 87,
+     "man4": 43,
+     "man5": 468,
      "man6": 1,
-     "man7": 195,
-     "man8": 590
+     "man7": 659,
+     "man8": 1061
     },
     "levels": {
-     "program": 488,
-     "system": 1171,
-     "development": 1581
+     "program": 1223,
+     "system": 2231,
+     "development": 2569
     }
    },
    "added_for_docs": null,
    "completed": {
-    "pages": 3240,
+    "pages": 6023,
     "sections": {
-     "man1": 487,
-     "man2": 410,
-     "man2const": 162,
+     "man1": 1222,
+     "man2": 502,
+     "man2const": 238,
      "man2type": 1,
-     "man3": 947,
-     "man3const": 4,
+     "man3": 1721,
+     "man3const": 18,
      "man3head": 2,
-     "man3type": 55,
-     "man4": 42,
-     "man5": 344,
+     "man3type": 87,
+     "man4": 43,
+     "man5": 468,
      "man6": 1,
-     "man7": 195,
-     "man8": 590
+     "man7": 659,
+     "man8": 1061
     },
     "levels": {
-     "program": 488,
-     "system": 1171,
-     "development": 1581
+     "program": 1223,
+     "system": 2231,
+     "development": 2569
     }
    }
   },
   "gentoo": {
    "sections": {
-    "man1": 879,
+    "man0p": 82,
+    "man1": 988,
+    "man1p": 175,
     "man2": 514,
     "man2const": 341,
     "man2type": 6,
-    "man3": 3887,
+    "man3": 10624,
     "man3attr": 4,
     "man3const": 18,
     "man3head": 2,
+    "man3p": 882,
     "man3type": 87,
     "man4": 40,
-    "man5": 248,
+    "man5": 280,
     "man6": 1,
-    "man7": 354,
-    "man8": 376
+    "man7": 438,
+    "man8": 403
    },
-   "pages": 6757,
+   "pages": 14885,
    "file_sections": {
-    "1": 807,
-    "1p": 6,
-    "1ossl": 61,
+    "0p": 82,
+    "1": 865,
+    "1ossl": 112,
+    "1p": 181,
     "1m": 5,
     "2": 514,
     "2const": 341,
     "2type": 6,
-    "3": 3056,
-    "3ossl": 680,
-    "3x": 120,
+    "3ossl": 6157,
+    "3": 3519,
+    "3x": 917,
     "3am": 12,
     "3t": 19,
     "3attr": 4,
     "3const": 18,
     "3head": 2,
+    "3p": 882,
     "3type": 87,
     "4": 40,
-    "5": 245,
+    "5": 277,
     "5ossl": 3,
     "6": 1,
-    "7ossl": 157,
+    "7ossl": 241,
     "7": 197,
-    "8": 376
+    "8": 403
    },
    "levels": {
-    "program": 880,
-    "system": 1018,
-    "development": 4859
+    "program": 1164,
+    "system": 1161,
+    "development": 12560
    },
    "locales": {
     "ar": {
-     "files": 7,
+     "files": 23,
      "subdirs": [
       "man1"
      ]
@@ -848,7 +1252,7 @@
      ]
     },
     "de": {
-     "files": 100,
+     "files": 116,
      "subdirs": [
       "man1",
       "man3",
@@ -893,7 +1297,7 @@
      ]
     },
     "fr": {
-     "files": 82,
+     "files": 89,
      "subdirs": [
       "man1",
       "man3",
@@ -933,7 +1337,7 @@
      ]
     },
     "it": {
-     "files": 60,
+     "files": 76,
      "subdirs": [
       "man1",
       "man3",
@@ -952,7 +1356,7 @@
      ]
     },
     "ko": {
-     "files": 32,
+     "files": 48,
      "subdirs": [
       "man1",
       "man5",
@@ -1001,7 +1405,7 @@
      ]
     },
     "pt_BR": {
-     "files": 51,
+     "files": 58,
      "subdirs": [
       "man1",
       "man5",
@@ -1010,7 +1414,7 @@
      ]
     },
     "ro": {
-     "files": 54,
+     "files": 70,
      "subdirs": [
       "man1",
       "man3",
@@ -1030,7 +1434,7 @@
      ]
     },
     "sr": {
-     "files": 35,
+     "files": 51,
      "subdirs": [
       "man1",
       "man5",
@@ -1046,7 +1450,7 @@
      ]
     },
     "sv": {
-     "files": 65,
+     "files": 81,
      "subdirs": [
       "man1",
       "man3",
@@ -1070,7 +1474,7 @@
      ]
     },
     "uk": {
-     "files": 88,
+     "files": 104,
      "subdirs": [
       "man1",
       "man3",
@@ -1116,61 +1520,67 @@
     }
    },
    "locale_count": 37,
-   "locale_pages": 1043,
+   "locale_pages": 1185,
    "other": {},
    "compression": {
-    "bz2": 4810,
-    "none": 1947
+    "bz2": 12777,
+    "none": 2108
    },
-   "snapshot": "gentoo-arm64-2026-12-23",
-   "root": "data/programs/gentoo-arm64-2026-12-23/os/man",
+   "snapshot": "gentoo-arm64-2026-12-26",
+   "root": "data/programs/gentoo-arm64-2026-12-26/os/man",
    "as_shipped": {
-    "pages": 6757,
+    "pages": 14885,
     "sections": {
-     "man1": 879,
+     "man0p": 82,
+     "man1": 988,
+     "man1p": 175,
      "man2": 514,
      "man2const": 341,
      "man2type": 6,
-     "man3": 3887,
+     "man3": 10624,
      "man3attr": 4,
      "man3const": 18,
      "man3head": 2,
+     "man3p": 882,
      "man3type": 87,
      "man4": 40,
-     "man5": 248,
+     "man5": 280,
      "man6": 1,
-     "man7": 354,
-     "man8": 376
+     "man7": 438,
+     "man8": 403
     },
     "levels": {
-     "program": 880,
-     "system": 1018,
-     "development": 4859
+     "program": 1164,
+     "system": 1161,
+     "development": 12560
     }
    },
    "added_for_docs": null,
    "completed": {
-    "pages": 6757,
+    "pages": 14885,
     "sections": {
-     "man1": 879,
+     "man0p": 82,
+     "man1": 988,
+     "man1p": 175,
      "man2": 514,
      "man2const": 341,
      "man2type": 6,
-     "man3": 3887,
+     "man3": 10624,
      "man3attr": 4,
      "man3const": 18,
      "man3head": 2,
+     "man3p": 882,
      "man3type": 87,
      "man4": 40,
-     "man5": 248,
+     "man5": 280,
      "man6": 1,
-     "man7": 354,
-     "man8": 376
+     "man7": 438,
+     "man8": 403
     },
     "levels": {
-     "program": 880,
-     "system": 1018,
-     "development": 4859
+     "program": 1164,
+     "system": 1161,
+     "development": 12560
     }
    }
   },
@@ -1254,31 +1664,31 @@
   "nixos": {
    "sections": {
     "man0": 1,
-    "man1": 1037,
+    "man1": 1272,
     "man2": 540,
     "man2const": 362,
     "man2type": 10,
-    "man3": 3737,
+    "man3": 4349,
     "man3attr": 4,
     "man3const": 18,
     "man3head": 3,
     "man3type": 88,
     "man4": 41,
-    "man5": 334,
+    "man5": 362,
     "man6": 1,
-    "man7": 206,
-    "man8": 717,
+    "man7": 216,
+    "man8": 889,
     "man9": 1
    },
-   "pages": 7100,
+   "pages": 8157,
    "file_sections": {
     "0": 1,
-    "1": 1032,
+    "1": 1267,
     "1m": 5,
     "2": 540,
     "2const": 362,
     "2type": 10,
-    "3": 2808,
+    "3": 3420,
     "3x": 917,
     "3am": 12,
     "3attr": 4,
@@ -1286,16 +1696,16 @@
     "3head": 3,
     "3type": 88,
     "4": 41,
-    "5": 334,
+    "5": 362,
     "6": 1,
-    "7": 206,
-    "8": 717,
+    "7": 216,
+    "8": 889,
     "9": 1
    },
    "levels": {
-    "program": 1038,
-    "system": 1298,
-    "development": 4764
+    "program": 1273,
+    "system": 1508,
+    "development": 5376
    },
    "locales": {
     "ar": {
@@ -1568,61 +1978,61 @@
    "locale_pages": 890,
    "other": {},
    "compression": {
-    "gz": 7100
+    "gz": 8157
    },
-   "snapshot": "nixos-system-26.11-arm64-2026-12-23",
-   "root": "data/programs/nixos-system-26.11-arm64-2026-12-23/os/man",
+   "snapshot": "nixos-26.11-arm64-2026-12-26",
+   "root": "data/programs/nixos-26.11-arm64-2026-12-26/os/man",
    "as_shipped": {
-    "pages": 7100,
+    "pages": 8157,
     "sections": {
      "man0": 1,
-     "man1": 1037,
+     "man1": 1272,
      "man2": 540,
      "man2const": 362,
      "man2type": 10,
-     "man3": 3737,
+     "man3": 4349,
      "man3attr": 4,
      "man3const": 18,
      "man3head": 3,
      "man3type": 88,
      "man4": 41,
-     "man5": 334,
+     "man5": 362,
      "man6": 1,
-     "man7": 206,
-     "man8": 717,
+     "man7": 216,
+     "man8": 889,
      "man9": 1
     },
     "levels": {
-     "program": 1038,
-     "system": 1298,
-     "development": 4764
+     "program": 1273,
+     "system": 1508,
+     "development": 5376
     }
    },
    "added_for_docs": null,
    "completed": {
-    "pages": 7100,
+    "pages": 8157,
     "sections": {
      "man0": 1,
-     "man1": 1037,
+     "man1": 1272,
      "man2": 540,
      "man2const": 362,
      "man2type": 10,
-     "man3": 3737,
+     "man3": 4349,
      "man3attr": 4,
      "man3const": 18,
      "man3head": 3,
      "man3type": 88,
      "man4": 41,
-     "man5": 334,
+     "man5": 362,
      "man6": 1,
-     "man7": 206,
-     "man8": 717,
+     "man7": 216,
+     "man8": 889,
      "man9": 1
     },
     "levels": {
-     "program": 1038,
-     "system": 1298,
-     "development": 4764
+     "program": 1273,
+     "system": 1508,
+     "development": 5376
     }
    }
   },
@@ -1630,58 +2040,58 @@
    "sections": {
     "man0": 1,
     "man0p": 82,
-    "man1": 341,
+    "man1": 504,
     "man1p": 175,
-    "man2": 418,
-    "man2const": 270,
+    "man2": 541,
+    "man2const": 364,
     "man2type": 10,
-    "man3": 984,
+    "man3": 1745,
     "man3attr": 4,
-    "man3const": 4,
+    "man3const": 18,
     "man3head": 3,
     "man3p": 882,
-    "man3type": 58,
-    "man4": 39,
-    "man5": 262,
+    "man3type": 88,
+    "man4": 41,
+    "man5": 357,
     "man6": 1,
-    "man7": 322,
-    "man8": 190,
+    "man7": 457,
+    "man8": 741,
     "man9": 1
    },
-   "pages": 4047,
+   "pages": 6015,
    "file_sections": {
     "0": 1,
     "0p": 82,
-    "1": 280,
-    "13ssl": 61,
+    "1": 392,
+    "13ssl": 112,
     "1p": 175,
-    "2": 418,
-    "2const": 270,
+    "2": 541,
+    "2const": 364,
     "2type": 10,
-    "3": 972,
+    "3": 1733,
     "3am": 12,
     "3attr": 4,
-    "3const": 4,
+    "3const": 18,
     "3head": 3,
     "3p": 882,
-    "3type": 58,
-    "4": 39,
-    "5": 260,
+    "3type": 88,
+    "4": 41,
+    "5": 355,
     "53ssl": 2,
     "6": 1,
-    "7": 164,
-    "73ssl": 158,
-    "8": 190,
+    "7": 215,
+    "73ssl": 242,
+    "8": 741,
     "9": 1
    },
    "levels": {
-    "program": 517,
-    "system": 813,
-    "development": 2717
+    "program": 680,
+    "system": 1596,
+    "development": 3739
    },
    "locales": {
     "da": {
-     "files": 12,
+     "files": 13,
      "subdirs": [
       "man1",
       "man5",
@@ -1689,7 +2099,7 @@
      ]
     },
     "de": {
-     "files": 12,
+     "files": 16,
      "subdirs": [
       "man1",
       "man5",
@@ -1697,7 +2107,7 @@
      ]
     },
     "es": {
-     "files": 12,
+     "files": 13,
      "subdirs": [
       "man1",
       "man5",
@@ -1705,7 +2115,7 @@
      ]
     },
     "fr": {
-     "files": 12,
+     "files": 16,
      "subdirs": [
       "man1",
       "man5",
@@ -1713,7 +2123,7 @@
      ]
     },
     "id": {
-     "files": 12,
+     "files": 13,
      "subdirs": [
       "man1",
       "man5",
@@ -1721,7 +2131,7 @@
      ]
     },
     "it": {
-     "files": 9,
+     "files": 10,
      "subdirs": [
       "man1",
       "man5",
@@ -1729,7 +2139,7 @@
      ]
     },
     "ko": {
-     "files": 12,
+     "files": 13,
      "subdirs": [
       "man1",
       "man5",
@@ -1737,7 +2147,7 @@
      ]
     },
     "lv": {
-     "files": 12,
+     "files": 13,
      "subdirs": [
       "man1",
       "man5",
@@ -1745,7 +2155,7 @@
      ]
     },
     "nl": {
-     "files": 12,
+     "files": 13,
      "subdirs": [
       "man1",
       "man5",
@@ -1753,7 +2163,7 @@
      ]
     },
     "pl": {
-     "files": 12,
+     "files": 13,
      "subdirs": [
       "man1",
       "man5",
@@ -1761,7 +2171,7 @@
      ]
     },
     "pt": {
-     "files": 12,
+     "files": 13,
      "subdirs": [
       "man1",
       "man5",
@@ -1769,7 +2179,7 @@
      ]
     },
     "pt_BR": {
-     "files": 12,
+     "files": 13,
      "subdirs": [
       "man1",
       "man5",
@@ -1777,7 +2187,7 @@
      ]
     },
     "ro": {
-     "files": 12,
+     "files": 13,
      "subdirs": [
       "man1",
       "man5",
@@ -1785,7 +2195,7 @@
      ]
     },
     "ru": {
-     "files": 12,
+     "files": 13,
      "subdirs": [
       "man1",
       "man5",
@@ -1793,7 +2203,7 @@
      ]
     },
     "sr": {
-     "files": 12,
+     "files": 13,
      "subdirs": [
       "man1",
       "man5",
@@ -1801,7 +2211,7 @@
      ]
     },
     "sv": {
-     "files": 12,
+     "files": 13,
      "subdirs": [
       "man1",
       "man5",
@@ -1809,7 +2219,7 @@
      ]
     },
     "tr": {
-     "files": 12,
+     "files": 13,
      "subdirs": [
       "man1",
       "man5",
@@ -1817,7 +2227,7 @@
      ]
     },
     "uk": {
-     "files": 12,
+     "files": 13,
      "subdirs": [
       "man1",
       "man5",
@@ -1825,7 +2235,7 @@
      ]
     },
     "zh_CN": {
-     "files": 12,
+     "files": 13,
      "subdirs": [
       "man1",
       "man5",
@@ -1833,7 +2243,7 @@
      ]
     },
     "zh_TW": {
-     "files": 12,
+     "files": 13,
      "subdirs": [
       "man1",
       "man5",
@@ -1842,126 +2252,122 @@
     }
    },
    "locale_count": 20,
-   "locale_pages": 237,
+   "locale_pages": 263,
    "other": {},
    "compression": {
-    "gz": 4047
+    "gz": 6015
    },
-   "snapshot": "opensuse-tumbleweed-arm64-2026-12-23",
-   "root": "data/programs/opensuse-tumbleweed-arm64-2026-12-23/os/man",
+   "snapshot": "opensuse-tumbleweed-arm64-2026-12-26",
+   "root": "data/programs/opensuse-tumbleweed-arm64-2026-12-26/os/man",
    "as_shipped": {
-    "pages": 2908,
-    "sections": {
-     "man0": 1,
-     "man1": 341,
-     "man2": 418,
-     "man2const": 270,
-     "man2type": 10,
-     "man3": 984,
-     "man3attr": 4,
-     "man3const": 4,
-     "man3head": 3,
-     "man3type": 58,
-     "man4": 39,
-     "man5": 262,
-     "man6": 1,
-     "man7": 322,
-     "man8": 190,
-     "man9": 1
-    },
-    "levels": {
-     "program": 342,
-     "system": 813,
-     "development": 1753
-    }
-   },
-   "added_for_docs": {
-    "protocol": "22 \u00a7added_for_docs / 27 (v0.1)",
-    "round": "2-R45",
-    "date": "2026-12-25",
-    "image": "opensuse/tumbleweed",
-    "packages": [],
-    "files_added": 1139,
-    "files_skipped": 0,
-    "added_by_section": {
-     "man0p": 82,
-     "man1p": 175,
-     "man3p": 882
-    },
-    "notes": "man-pages-posix 2017a (man0p/man1p/man3p) extracted from rpm (openSUSE container sets rpm.install.excludedocs)"
-   },
-   "completed": {
-    "pages": 4047,
+    "pages": 6015,
     "sections": {
      "man0": 1,
      "man0p": 82,
-     "man1": 341,
+     "man1": 504,
      "man1p": 175,
-     "man2": 418,
-     "man2const": 270,
+     "man2": 541,
+     "man2const": 364,
      "man2type": 10,
-     "man3": 984,
+     "man3": 1745,
      "man3attr": 4,
-     "man3const": 4,
+     "man3const": 18,
      "man3head": 3,
      "man3p": 882,
-     "man3type": 58,
-     "man4": 39,
-     "man5": 262,
+     "man3type": 88,
+     "man4": 41,
+     "man5": 357,
      "man6": 1,
-     "man7": 322,
-     "man8": 190,
+     "man7": 457,
+     "man8": 741,
      "man9": 1
     },
     "levels": {
-     "program": 517,
-     "system": 813,
-     "development": 2717
+     "program": 680,
+     "system": 1596,
+     "development": 3739
+    }
+   },
+   "added_for_docs": null,
+   "completed": {
+    "pages": 6015,
+    "sections": {
+     "man0": 1,
+     "man0p": 82,
+     "man1": 504,
+     "man1p": 175,
+     "man2": 541,
+     "man2const": 364,
+     "man2type": 10,
+     "man3": 1745,
+     "man3attr": 4,
+     "man3const": 18,
+     "man3head": 3,
+     "man3p": 882,
+     "man3type": 88,
+     "man4": 41,
+     "man5": 357,
+     "man6": 1,
+     "man7": 457,
+     "man8": 741,
+     "man9": 1
+    },
+    "levels": {
+     "program": 680,
+     "system": 1596,
+     "development": 3739
     }
    }
   },
   "ubuntu": {
    "sections": {
-    "man1": 668,
-    "man2": 860,
-    "man3": 2715,
-    "man4": 38,
-    "man5": 262,
+    "man1": 1449,
+    "man2": 861,
+    "man3": 2937,
+    "man4": 39,
+    "man5": 380,
     "man6": 1,
-    "man7": 297,
-    "man8": 238
+    "man7": 577,
+    "man8": 1205,
+    "man9": 1
    },
-   "pages": 5079,
+   "pages": 7450,
    "file_sections": {
+    "1": 1160,
     "1p": 177,
-    "1": 491,
-    "2": 514,
+    "1ssl": 112,
+    "2": 515,
     "2const": 340,
     "2type": 6,
     "3p": 882,
-    "3": 1720,
+    "3": 1767,
     "3const": 18,
     "3type": 87,
+    "3am": 11,
+    "3pm": 164,
     "3head": 2,
     "3attr": 4,
     "3readline": 2,
-    "4": 38,
-    "5": 261,
+    "4": 39,
+    "5": 376,
+    "5ssl": 3,
     "5edit": 1,
     "6": 1,
-    "7": 214,
+    "7ssl": 241,
+    "7": 253,
     "7p": 82,
     "7edit": 1,
-    "8": 238
+    "8": 1205,
+    "9": 1
    },
    "levels": {
-    "program": 669,
-    "system": 835,
-    "development": 3575
+    "program": 1450,
+    "system": 2201,
+    "development": 3799
    },
    "locales": {
     "ar": {
-     "files": 3,
+     "files": 9,
      "subdirs": [
       "man1"
      ]
@@ -1975,7 +2381,7 @@
      ]
     },
     "da": {
-     "files": 19,
+     "files": 27,
      "subdirs": [
       "man1",
       "man5",
@@ -1983,7 +2389,7 @@
      ]
     },
     "de": {
-     "files": 106,
+     "files": 133,
      "subdirs": [
       "man1",
       "man5",
@@ -1992,7 +2398,7 @@
      ]
     },
     "es": {
-     "files": 25,
+     "files": 35,
      "subdirs": [
       "man1",
       "man5",
@@ -2006,7 +2412,7 @@
      ]
     },
     "fr": {
-     "files": 101,
+     "files": 130,
      "subdirs": [
       "man1",
       "man5",
@@ -2036,7 +2442,7 @@
      ]
     },
     "it": {
-     "files": 49,
+     "files": 65,
      "subdirs": [
       "man1",
       "man5",
@@ -2044,7 +2450,7 @@
      ]
     },
     "ja": {
-     "files": 47,
+     "files": 57,
      "subdirs": [
       "man1",
       "man5",
@@ -2052,7 +2458,7 @@
      ]
     },
     "ko": {
-     "files": 25,
+     "files": 32,
      "subdirs": [
       "man1",
       "man5",
@@ -2060,7 +2466,7 @@
      ]
     },
     "nl": {
-     "files": 44,
+     "files": 47,
      "subdirs": [
       "man1",
       "man5",
@@ -2069,7 +2475,7 @@
      ]
     },
     "pl": {
-     "files": 46,
+     "files": 54,
      "subdirs": [
       "man1",
       "man3",
@@ -2078,7 +2484,7 @@
      ]
     },
     "pt": {
-     "files": 55,
+     "files": 67,
      "subdirs": [
       "man1",
       "man5",
@@ -2087,7 +2493,7 @@
      ]
     },
     "pt_BR": {
-     "files": 40,
+     "files": 48,
      "subdirs": [
       "man1",
       "man5",
@@ -2095,7 +2501,7 @@
      ]
     },
     "ro": {
-     "files": 49,
+     "files": 67,
      "subdirs": [
       "man1",
       "man3",
@@ -2104,7 +2510,7 @@
      ]
     },
     "ru": {
-     "files": 43,
+     "files": 62,
      "subdirs": [
       "man1",
       "man5",
@@ -2119,7 +2525,7 @@
      ]
     },
     "sr": {
-     "files": 23,
+     "files": 29,
      "subdirs": [
       "man1",
       "man5",
@@ -2127,7 +2533,7 @@
      ]
     },
     "sv": {
-     "files": 68,
+     "files": 79,
      "subdirs": [
       "man1",
       "man3",
@@ -2137,7 +2543,7 @@
      ]
     },
     "tr": {
-     "files": 23,
+     "files": 26,
      "subdirs": [
       "man1",
       "man5",
@@ -2145,7 +2551,7 @@
      ]
     },
     "uk": {
-     "files": 66,
+     "files": 76,
      "subdirs": [
       "man1",
       "man3",
@@ -2154,7 +2560,7 @@
      ]
     },
     "zh_CN": {
-     "files": 35,
+     "files": 39,
      "subdirs": [
       "man1",
       "man5",
@@ -2171,199 +2577,55 @@
     }
    },
    "locale_count": 26,
-   "locale_pages": 919,
+   "locale_pages": 1134,
    "other": {},
    "compression": {
-    "gz": 5079
+    "gz": 7450
    },
-   "snapshot": "ubuntu-26.04-arm64-2026-12-23",
-   "root": "data/programs/ubuntu-26.04-arm64-2026-12-23/os/man",
+   "snapshot": "ubuntu-26.04-arm64-2026-12-26",
+   "root": "data/programs/ubuntu-26.04-arm64-2026-12-26/os/man",
    "as_shipped": {
-    "pages": 1190,
+    "pages": 7450,
     "sections": {
-     "man1": 493,
-     "man2": 1,
-     "man3": 17,
-     "man4": 29,
-     "man5": 248,
+     "man1": 1449,
+     "man2": 861,
+     "man3": 2937,
+     "man4": 39,
+     "man5": 380,
      "man6": 1,
-     "man7": 165,
-     "man8": 236
+     "man7": 577,
+     "man8": 1205,
+     "man9": 1
     },
     "levels": {
-     "program": 494,
-     "system": 678,
-     "development": 18
-    }
-   },
-   "added_for_docs": {
-    "protocol": "22 \u00a7added_for_docs / 27 (v0.1)",
-    "round": "2-R45",
-    "date": "2026-12-25",
-    "image": "ubuntu:26.04",
-    "packages": [
-     {
-      "name": "manpages",
-      "version": "6.17-1"
-     },
-     {
-      "name": "manpages-dev",
-      "version": "6.17-1"
-     },
-     {
-      "name": "manpages-posix",
-      "version": "2017a-2build1"
-     },
-     {
-      "name": "manpages-posix-dev",
-      "version": "2017a-2build1"
-     }
-    ],
-    "files_added": 3889,
-    "files_skipped": 333,
-    "added_by_section": {
-     "man1": 175,
-     "man2": 859,
-     "man3": 2698,
-     "man4": 9,
-     "man5": 14,
-     "man7": 132,
-     "man8": 2
-    },
-    "notes": "manpages-dev 6.17 restores man 2/3 (as-shipped man2=1 man3=17); manpages-posix(-dev) 2017a adds *.1posix/*.3posix pages in man1/man3"
-   },
-   "completed": {
-    "pages": 5079,
-    "sections": {
-     "man1": 668,
-     "man2": 860,
-     "man3": 2715,
-     "man4": 38,
-     "man5": 262,
-     "man6": 1,
-     "man7": 297,
-     "man8": 238
-    },
-    "levels": {
-     "program": 669,
-     "system": 835,
-     "development": 3575
-    }
-   }
-  },
-  "alpine": {
-   "sections": {
-    "man1": 18,
-    "man2": 288,
-    "man2const": 206,
-    "man2type": 5,
-    "man3": 612,
-    "man3attr": 4,
-    "man3const": 3,
-    "man3head": 2,
-    "man3type": 40,
-    "man4": 31,
-    "man5": 144,
-    "man6": 1,
-    "man7": 121,
-    "man8": 6
-   },
-   "pages": 1481,
-   "file_sections": {
-    "1": 18,
-    "2": 288,
-    "2const": 206,
-    "2type": 5,
-    "3": 612,
-    "3attr": 4,
-    "3const": 3,
-    "3head": 2,
-    "3type": 40,
-    "4": 31,
-    "5": 144,
-    "6": 1,
-    "7": 121,
-    "8": 6
-   },
-   "levels": {
-    "program": 19,
-    "system": 302,
-    "development": 1160
-   },
-   "locales": {},
-   "locale_count": 0,
-   "locale_pages": 0,
-   "other": {},
-   "compression": {
-    "gz": 1481
-   },
-   "snapshot": "alpine-3.24-arm64-2026-12-23",
-   "root": "data/container-extension/alpine-3.24-arm64-2026-12-23/os/man",
-   "as_shipped": {
-    "pages": 1481,
-    "sections": {
-     "man1": 18,
-     "man2": 288,
-     "man2const": 206,
-     "man2type": 5,
-     "man3": 612,
-     "man3attr": 4,
-     "man3const": 3,
-     "man3head": 2,
-     "man3type": 40,
-     "man4": 31,
-     "man5": 144,
-     "man6": 1,
-     "man7": 121,
-     "man8": 6
-    },
-    "levels": {
-     "program": 19,
-     "system": 302,
-     "development": 1160
+     "program": 1450,
+     "system": 2201,
+     "development": 3799
     }
    },
    "added_for_docs": null,
    "completed": {
-    "pages": 1481,
+    "pages": 7450,
     "sections": {
-     "man1": 18,
-     "man2": 288,
-     "man2const": 206,
-     "man2type": 5,
-     "man3": 612,
-     "man3attr": 4,
-     "man3const": 3,
-     "man3head": 2,
-     "man3type": 40,
-     "man4": 31,
-     "man5": 144,
+     "man1": 1449,
+     "man2": 861,
+     "man3": 2937,
+     "man4": 39,
+     "man5": 380,
      "man6": 1,
-     "man7": 121,
-     "man8": 6
+     "man7": 577,
+     "man8": 1205,
+     "man9": 1
     },
     "levels": {
-     "program": 19,
-     "system": 302,
-     "development": 1160
+     "program": 1450,
+     "system": 2201,
+     "development": 3799
     }
    }
   }
  },
  "missing_level": [
-  {
-   "packages": [
-    "manpages-dev 6.9.1-1"
-   ],
-   "status": "fetched-partial",
-   "detail": "man2 1\u2192712, man3 27\u21921824; manpages-posix(-dev) is not in the trixie archive",
-   "family": "debian",
-   "level": "development",
-   "man2_as_shipped": 1,
-   "man3_as_shipped": 27,
-   "man2_completed": 712,
-   "man3_completed": 1824
-  },
   {
    "packages": [],
    "status": "shipped-partial",
@@ -2371,9 +2633,9 @@
    "family": "gentoo",
    "level": "development",
    "man2_as_shipped": 514,
-   "man3_as_shipped": 3998,
+   "man3_as_shipped": 10735,
    "man2_completed": 514,
-   "man3_completed": 3998
+   "man3_completed": 10735
   },
   {
    "packages": [],
@@ -2393,40 +2655,25 @@
    "family": "nixos",
    "level": "development",
    "man2_as_shipped": 540,
-   "man3_as_shipped": 3850,
+   "man3_as_shipped": 4462,
    "man2_completed": 540,
-   "man3_completed": 3850
-  },
-  {
-   "packages": [
-    "manpages-dev 6.17-1",
-    "manpages-posix 2017a-2build1",
-    "manpages-posix-dev 2017a-2build1"
-   ],
-   "status": "fetched",
-   "detail": "man2 1\u2192860, man3 17\u21922715; posix man1p/man3p pages arrive as *.1posix/*.3posix",
-   "family": "ubuntu",
-   "level": "development",
-   "man2_as_shipped": 1,
-   "man3_as_shipped": 17,
-   "man2_completed": 860,
-   "man3_completed": 2715
+   "man3_completed": 4462
   }
  ],
  "totals": {
-  "pages": 46548,
-  "pages_as_shipped": 38905,
-  "locales": 169,
-  "locale_pages": 5884,
+  "pages": 72742,
+  "pages_as_shipped": 72742,
+  "locales": 214,
+  "locale_pages": 7610,
   "levels": {
-   "program": 6387,
-   "system": 9209,
-   "development": 30952
+   "program": 8899,
+   "system": 13560,
+   "development": 50283
   },
   "levels_as_shipped": {
-   "program": 6015,
-   "system": 8967,
-   "development": 23923
+   "program": 8899,
+   "system": 13560,
+   "development": 50283
   }
  }
 }

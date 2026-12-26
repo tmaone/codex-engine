@@ -143,7 +143,7 @@ def main():
         })
 
     out = {
-        "round": "2-R51", "protocol": "31 §2, §5 (v0.1)",
+        "round": "2-R60 (re-run on the VM card store)", "protocol": "31 §2, §5 (v0.1)",
         "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "graph": {
             "db_baseline": "data/graph/cards-full.db", "db_dev": "data/graph/dev.db",

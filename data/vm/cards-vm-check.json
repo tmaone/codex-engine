@@ -56,7 +56,7 @@
    }
   },
   "archlinux-arm64-2026-12-26": {
-   "snapshot": "archlinux-arm64-2026-12-26",
+   "snapshot": "arch-arm64-2026-12-26",
    "cards": 1781,
    "valid": 1781,
    "invalid": 0,
@@ -232,7 +232,7 @@
    }
   },
   "nixos-arm64-2026-12-26": {
-   "snapshot": "nixos-arm64-2026-12-26",
+   "snapshot": "nixos-26.11-arm64-2026-12-26",
    "cards": 1048,
    "valid": 1048,
    "invalid": 0,

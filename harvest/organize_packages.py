@@ -23,6 +23,14 @@ import time
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CARDS = os.path.join(REPO, 'data', 'cards')
 CARDS_DEV = os.path.join(REPO, 'data', 'cards-development')
+if os.path.join(REPO, 'harvest') not in sys.path:
+    sys.path.insert(0, os.path.join(REPO, 'harvest'))
+import snapselect  # noqa: E402
+
+
+def _snap(store, fam):
+    """The family's snapshot dir in a cards store (2-R60: latest date / VM-sourced)."""
+    return snapselect.store_snapshot(store, fam)
 
 BASE_SNAP = {
     'macos': 'macos-27.3-arm64-2026-12-23', 'ubuntu': 'ubuntu-26.04-arm64-2026-12-23',
@@ -32,6 +40,12 @@ BASE_SNAP = {
     'alpine': 'alpine-3.24-arm64-2026-12-23',
 }
 DEV_SNAP = {k: v.replace('2026-12-23', '2026-12-25') for k, v in BASE_SNAP.items()}
+# 2-R60: the 2-R50 package landscape (data/packages/*-2026-12-25) is still the CONTAINER
+# capture; the programme snapshots named in BASE_SNAP/DEV_SNAP are the container-era ones the
+# 2-R60 cutover retired, so the card lookups below no longer find them — they now resolve the
+# live store snapshots through harvest/snapselect.py (data/cards is VM-sourced since 2-R60).
+# The packages landscape itself is queued for a VM re-capture (2-R61): that task replaces
+# BASE_SNAP/DEV_SNAP with the VM snapshot names and a new capture date.
 
 # candidate manager toolchain per family (the capture looks for all of them on every family)
 CANDIDATES = ['dpkg', 'dpkg-deb', 'dpkg-query', 'dpkg-divert', 'dpkg-split', 'apt', 'apt-get',
@@ -313,8 +327,12 @@ def managers(raw, fam):
         htrunc = os.path.isfile(helpf) and os.path.getsize(helpf) >= 262144
         vtxt = rd(os.path.join(raw, 'managers', 'version', '%s.version.txt' % tool))
         ver = clean_ver(ver, vtxt)
-        base = card_info(os.path.join(CARDS, BASE_SNAP.get(fam, ''), tool, 'card.json'))
-        dev = card_info(os.path.join(CARDS_DEV, DEV_SNAP.get(fam, ''), tool, 'card.json'))
+        # 2-R60: the card lookups follow the live stores (VM-sourced since the cutover); the
+        # BASE_SNAP/DEV_SNAP container-era dirs no longer exist.
+        _c = _snap(CARDS, fam)
+        _d = _snap(CARDS_DEV, fam)
+        base = card_info(os.path.join(CARDS, _c, tool, 'card.json')) if _c else None
+        dev = card_info(os.path.join(CARDS_DEV, _d, tool, 'card.json')) if _d else None
         present.append({'tool': tool, 'path': path, 'version': ver,
                         'man_pages_as_shipped': mans, 'doc_dirs': docs,
                         'help_captured': True, 'help_bytes': hb, 'help_truncated': bool(htrunc),

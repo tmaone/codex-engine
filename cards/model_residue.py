@@ -102,13 +102,15 @@ def call(port, system, user, grammar, n_predict=N_PREDICT):
 
 # --------------------------------------------------------------------------- sample
 def snapshot_roots():
+    """{snapshot: dir} — the canonical snapshot of every family (2-R60: VM/host first)."""
+    import sys
+    if os.path.join(REPO, "harvest") not in sys.path:
+        sys.path.insert(0, os.path.join(REPO, "harvest"))
+    import snapselect
     roots = {}
-    for base in (os.path.join(REPO, "data", "programs"), os.path.join(REPO, "data", "container-extension")):
-        if not os.path.isdir(base):
-            continue
-        for d in sorted(os.listdir(base)):
-            if "-arm64-2026-12-23" in d and os.path.isdir(os.path.join(base, d)):
-                roots[d] = os.path.join(base, d)
+    for c in snapselect.select(roots=[os.path.join(REPO, "data", "programs"),
+                                      os.path.join(REPO, "data", "container-extension")]):
+        roots[c["snapshot"]] = c["dir"]
     return roots
 
 

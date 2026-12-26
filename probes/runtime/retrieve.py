@@ -28,6 +28,11 @@ DB = os.path.join(GRAPH_DIR, "graph.db")
 CARDS = os.path.join(GRAPH_DIR, "cards")
 SNAP = {"macos-27.3": "macos-27.3-arm64-2026-12-23", "ubuntu-26.04": "ubuntu-26.04-arm64-2026-12-23",
         "alpine-3.24": "alpine-3.24-arm64-2026-12-23", "fedora-45": "fedora-45-arm64-2026-12-23"}
+# 2-R60: the sample graph store's snapshot dirs follow what is in data/graph/cards
+if os.path.join(REPO, "harvest") not in sys.path:
+    sys.path.insert(0, os.path.join(REPO, "harvest"))
+import snapselect as _SS  # noqa: E402
+SNAP = _SS.resolve_store_snaps(CARDS, SNAP)
 HOST_LABEL = {"macos-27.3": "macOS 27.3 (bsd tools)", "ubuntu-26.04": "Ubuntu 26.04 (uutils coreutils / GNU)",
               "alpine-3.24": "Alpine 3.24 (busybox)", "fedora-45": "Fedora 45 (GNU)"}
 

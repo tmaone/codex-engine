@@ -1,7 +1,7 @@
 {
-"round": "2-R51",
+"round": "2-R60 (re-run on the VM card store)",
 "protocol": "31 \u00a73, \u00a76 (v0.1)",
-"generated_at": "2026-12-25T23:13:23Z",
+"generated_at": "2026-12-26T08:16:55Z",
 "families": [
 "macos",
 "ubuntu",
@@ -25,84 +25,84 @@
 "gap_no_equivalent": 1
 },
 "ubuntu": {
-"as_shipped": 65,
-"as_shipped_dev_only": 8,
-"gap": 21,
-"gap_installable": 19,
-"by_equivalent": 3,
-"by_equivalent_partial": 3,
+"as_shipped": 71,
+"as_shipped_dev_only": 3,
+"by_equivalent": 7,
+"by_equivalent_partial": 7,
+"gap": 11,
+"gap_installable": 9,
 "as_shipped_partial": 3,
 "gap_no_equivalent": 2
 },
 "debian": {
-"as_shipped": 68,
+"as_shipped": 70,
 "as_shipped_dev_only": 7,
-"gap": 17,
-"gap_installable": 15,
 "by_equivalent": 4,
 "by_equivalent_partial": 4,
+"gap": 15,
+"gap_installable": 13,
 "as_shipped_partial": 2,
 "gap_no_equivalent": 2
 },
 "fedora": {
-"as_shipped": 68,
-"gap": 16,
-"gap_installable": 14,
-"as_shipped_dev_only": 7,
+"as_shipped": 73,
+"gap": 9,
+"gap_installable": 7,
+"as_shipped_dev_only": 6,
 "as_shipped_partial": 6,
-"by_equivalent": 5,
-"by_equivalent_partial": 4,
+"by_equivalent": 7,
+"by_equivalent_partial": 6,
 "gap_no_equivalent": 2
 },
 "arch": {
-"as_shipped": 67,
-"as_shipped_dev_only": 5,
-"gap": 15,
-"gap_installable": 13,
-"by_equivalent": 7,
-"by_equivalent_partial": 7,
-"as_shipped_partial": 1,
+"as_shipped": 70,
+"as_shipped_dev_only": 3,
+"gap": 14,
+"gap_installable": 12,
+"as_shipped_partial": 3,
+"by_equivalent": 5,
+"by_equivalent_partial": 5,
 "gap_no_equivalent": 2
 },
 "opensuse": {
-"as_shipped": 62,
+"as_shipped": 68,
 "as_shipped_dev_only": 8,
-"gap": 24,
-"gap_installable": 22,
+"gap": 15,
+"gap_installable": 13,
+"by_equivalent": 6,
+"by_equivalent_partial": 6,
 "as_shipped_partial": 2,
-"by_equivalent": 3,
-"by_equivalent_partial": 3,
 "gap_no_equivalent": 2
 },
 "gentoo": {
 "as_shipped": 71,
 "as_shipped_partial": 3,
-"gap": 15,
-"gap_unmeasured": 15,
-"by_equivalent": 3,
-"by_equivalent_partial": 3
+"gap": 14,
+"gap_unmeasured": 14,
+"by_equivalent": 4,
+"by_equivalent_partial": 4
 },
 "nixos": {
-"as_shipped": 72,
+"as_shipped": 74,
 "as_shipped_dev_only": 6,
-"gap": 13,
-"gap_installable": 11,
 "as_shipped_partial": 6,
+"gap": 11,
+"gap_installable": 9,
 "by_equivalent": 4,
 "by_equivalent_partial": 4,
 "gap_no_equivalent": 2
 }
 },
 "coverage_curated_total": {
-"as_shipped": 552,
-"gap": 125,
-"gap_installable": 97,
-"as_shipped_dev_only": 46,
-"by_equivalent": 35,
-"by_equivalent_partial": 34,
-"as_shipped_partial": 37,
+"as_shipped": 576,
+"gap": 93,
+"gap_installable": 66,
+"as_shipped_dev_only": 38,
+"by_equivalent": 43,
+"by_equivalent_partial": 42,
+"as_shipped_partial": 39,
 "gap_no_equivalent": 13,
-"gap_unmeasured": 15,
+"gap_unmeasured": 14,
 "capability_family_pairs": 712
 },
 "coverage_derived_name_classes": {
@@ -110,56 +110,56 @@
 "baseline": 1566,
 "dev": 234,
 "union": 1791,
-"pct_union": 35.5
+"pct_union": 28.3
 },
 "ubuntu": {
-"baseline": 695,
+"baseline": 1777,
 "dev": 895,
-"union": 895,
-"pct_union": 17.7
+"union": 1880,
+"pct_union": 29.7
 },
 "debian": {
-"baseline": 733,
+"baseline": 933,
 "dev": 874,
-"union": 874,
-"pct_union": 17.3
+"union": 1075,
+"pct_union": 17.0
 },
 "fedora": {
-"baseline": 1437,
+"baseline": 2146,
 "dev": 1669,
-"union": 1674,
-"pct_union": 33.2
+"union": 2355,
+"pct_union": 37.2
 },
 "arch": {
-"baseline": 1600,
+"baseline": 1781,
 "dev": 1932,
-"union": 1950,
-"pct_union": 38.6
+"union": 2077,
+"pct_union": 32.8
 },
 "opensuse": {
-"baseline": 829,
+"baseline": 1507,
 "dev": 1115,
-"union": 1119,
-"pct_union": 22.2
+"union": 1768,
+"pct_union": 27.9
 },
 "gentoo": {
-"baseline": 1476,
+"baseline": 1525,
 "dev": 1476,
-"union": 1476,
-"pct_union": 29.2
+"union": 1525,
+"pct_union": 24.1
 },
 "nixos": {
-"baseline": 838,
+"baseline": 1048,
 "dev": 526,
-"union": 883,
-"pct_union": 17.5
+"union": 1093,
+"pct_union": 17.2
 },
 "_all_8_families": {
-"names": 173,
-"pct": 3.4
+"names": 206,
+"pct": 3.3
 }
 },
-"derived_union_names": 5048,
+"derived_union_names": 6338,
 "per_capability": {
 "capability:regex-search-text": {
 "name": "search text with a regular expression",
@@ -424,40 +424,40 @@
 "capability:compress-zstd": {
 "name": "compress/decompress zstd",
 "equivalence": "full",
-"as_shipped": 4,
+"as_shipped": 7,
 "by_equivalent": 0,
-"gap": 4,
-"gap_installable": 4,
+"gap": 1,
+"gap_installable": 1,
 "gap_no_equivalent": 0,
 "gap_unmeasured": 0
 },
 "capability:convert-charset": {
 "name": "convert text between character sets",
 "equivalence": "full",
-"as_shipped": 7,
+"as_shipped": 8,
 "by_equivalent": 0,
-"gap": 1,
-"gap_installable": 1,
+"gap": 0,
+"gap_installable": 0,
 "gap_no_equivalent": 0,
 "gap_unmeasured": 0
 },
 "capability:host-name": {
 "name": "show or set the host name",
 "equivalence": "full",
-"as_shipped": 5,
+"as_shipped": 7,
 "by_equivalent": 0,
-"gap": 3,
-"gap_installable": 3,
+"gap": 1,
+"gap_installable": 1,
 "gap_no_equivalent": 0,
 "gap_unmeasured": 0
 },
 "capability:list-processes": {
 "name": "list running processes",
 "equivalence": "full",
-"as_shipped": 7,
+"as_shipped": 8,
 "by_equivalent": 0,
-"gap": 1,
-"gap_installable": 1,
+"gap": 0,
+"gap_installable": 0,
 "gap_no_equivalent": 0,
 "gap_unmeasured": 0
 },
@@ -494,48 +494,48 @@
 "capability:memory-usage": {
 "name": "report memory usage",
 "equivalence": "partial",
-"as_shipped": 6,
+"as_shipped": 7,
 "by_equivalent": 1,
-"gap": 1,
-"gap_installable": 1,
+"gap": 0,
+"gap_installable": 0,
 "gap_no_equivalent": 0,
 "gap_unmeasured": 0
 },
 "capability:net-interface-config": {
 "name": "inspect and configure network interfaces",
 "equivalence": "partial",
-"as_shipped": 4,
-"by_equivalent": 2,
-"gap": 2,
-"gap_installable": 2,
+"as_shipped": 5,
+"by_equivalent": 3,
+"gap": 0,
+"gap_installable": 0,
 "gap_no_equivalent": 0,
 "gap_unmeasured": 0
 },
 "capability:net-socket-list": {
 "name": "list open network sockets",
 "equivalence": "partial",
-"as_shipped": 4,
-"by_equivalent": 2,
-"gap": 2,
-"gap_installable": 2,
+"as_shipped": 5,
+"by_equivalent": 3,
+"gap": 0,
+"gap_installable": 0,
 "gap_no_equivalent": 0,
 "gap_unmeasured": 0
 },
 "capability:net-icmp-ping": {
 "name": "send ICMP echo requests",
 "equivalence": "full",
-"as_shipped": 5,
+"as_shipped": 8,
 "by_equivalent": 0,
-"gap": 3,
-"gap_installable": 3,
+"gap": 0,
+"gap_installable": 0,
 "gap_no_equivalent": 0,
 "gap_unmeasured": 0
 },
 "capability:http-fetch": {
 "name": "fetch a URL over HTTP(S)",
 "equivalence": "partial",
-"as_shipped": 6,
-"by_equivalent": 2,
+"as_shipped": 8,
+"by_equivalent": 0,
 "gap": 0,
 "gap_installable": 0,
 "gap_no_equivalent": 0,
@@ -544,10 +544,10 @@
 "capability:remote-shell": {
 "name": "open an SSH session to a remote host",
 "equivalence": "full",
-"as_shipped": 6,
+"as_shipped": 8,
 "by_equivalent": 0,
-"gap": 2,
-"gap_installable": 2,
+"gap": 0,
+"gap_installable": 0,
 "gap_no_equivalent": 0,
 "gap_unmeasured": 0
 },
@@ -754,18 +754,18 @@
 "capability:identify-file-type": {
 "name": "identify a file type by content",
 "equivalence": "full",
-"as_shipped": 7,
+"as_shipped": 8,
 "by_equivalent": 0,
-"gap": 1,
-"gap_installable": 1,
+"gap": 0,
+"gap_installable": 0,
 "gap_no_equivalent": 0,
 "gap_unmeasured": 0
 },
 "capability:pager": {
 "name": "page long text output",
 "equivalence": "partial",
-"as_shipped": 7,
-"by_equivalent": 1,
+"as_shipped": 8,
+"by_equivalent": 0,
 "gap": 0,
 "gap_installable": 0,
 "gap_no_equivalent": 0,
@@ -854,10 +854,10 @@
 "capability:shared-lib-deps": {
 "name": "list the shared libraries an executable needs",
 "equivalence": "partial",
-"as_shipped": 6,
+"as_shipped": 7,
 "by_equivalent": 1,
-"gap": 1,
-"gap_installable": 1,
+"gap": 0,
+"gap_installable": 0,
 "gap_no_equivalent": 0,
 "gap_unmeasured": 0
 },
@@ -865,9 +865,9 @@
 "name": "sign and verify code or files",
 "equivalence": "partial",
 "as_shipped": 1,
-"by_equivalent": 5,
-"gap": 2,
-"gap_installable": 2,
+"by_equivalent": 6,
+"gap": 1,
+"gap_installable": 1,
 "gap_no_equivalent": 0,
 "gap_unmeasured": 0
 },
@@ -875,9 +875,9 @@
 "name": "read and edit a property list / JSON key",
 "equivalence": "partial",
 "as_shipped": 1,
-"by_equivalent": 1,
-"gap": 6,
-"gap_installable": 5,
+"by_equivalent": 3,
+"gap": 4,
+"gap_installable": 3,
 "gap_no_equivalent": 0,
 "gap_unmeasured": 1
 },
@@ -904,10 +904,10 @@
 "capability:block-device-list": {
 "name": "list block devices and their partitions",
 "equivalence": "partial",
-"as_shipped": 6,
+"as_shipped": 7,
 "by_equivalent": 1,
-"gap": 1,
-"gap_installable": 1,
+"gap": 0,
+"gap_installable": 0,
 "gap_no_equivalent": 0,
 "gap_unmeasured": 0
 },
@@ -925,19 +925,19 @@
 "name": "report the OS name and version",
 "equivalence": "partial",
 "as_shipped": 1,
-"by_equivalent": 1,
-"gap": 6,
-"gap_installable": 5,
+"by_equivalent": 3,
+"gap": 4,
+"gap_installable": 3,
 "gap_no_equivalent": 0,
 "gap_unmeasured": 1
 },
 "capability:kernel-parameter": {
 "name": "read or set kernel parameters",
 "equivalence": "full",
-"as_shipped": 7,
+"as_shipped": 8,
 "by_equivalent": 0,
-"gap": 1,
-"gap_installable": 1,
+"gap": 0,
+"gap_installable": 0,
 "gap_no_equivalent": 0,
 "gap_unmeasured": 0
 },
@@ -945,9 +945,9 @@
 "name": "write a preference key in a system settings store",
 "equivalence": "partial",
 "as_shipped": 1,
-"by_equivalent": 2,
-"gap": 5,
-"gap_installable": 4,
+"by_equivalent": 4,
+"gap": 3,
+"gap_installable": 2,
 "gap_no_equivalent": 0,
 "gap_unmeasured": 1
 },
@@ -975,9 +975,9 @@
 "name": "store and retrieve a secret in the system secret store",
 "equivalence": "partial",
 "as_shipped": 1,
-"by_equivalent": 1,
-"gap": 6,
-"gap_installable": 5,
+"by_equivalent": 2,
+"gap": 5,
+"gap_installable": 4,
 "gap_no_equivalent": 0,
 "gap_unmeasured": 1
 },
@@ -1005,19 +1005,19 @@
 "name": "label and enforce mandatory access control on files",
 "equivalence": "partial",
 "as_shipped": 5,
-"by_equivalent": 0,
-"gap": 3,
+"by_equivalent": 1,
+"gap": 2,
 "gap_installable": 1,
 "gap_no_equivalent": 1,
-"gap_unmeasured": 1
+"gap_unmeasured": 0
 },
 "capability:kernel-module-control": {
 "name": "load, unload and list kernel modules",
 "equivalence": "partial",
-"as_shipped": 5,
+"as_shipped": 7,
 "by_equivalent": 1,
-"gap": 2,
-"gap_installable": 2,
+"gap": 0,
+"gap_installable": 0,
 "gap_no_equivalent": 0,
 "gap_unmeasured": 0
 },
@@ -1113,78 +1113,6 @@
 ],
 "ubuntu": [
 {
-"capability_id": "capability:compress-zstd",
-"name": "compress/decompress zstd",
-"equivalence": "full",
-"status": "gap",
-"install": "gap_installable",
-"package": "zstd",
-"via": "universe name=zstd",
-"candidates_tried": [
-"zstd",
-"unzstd",
-"zstdcat"
-]
-},
-{
-"capability_id": "capability:net-interface-config",
-"name": "inspect and configure network interfaces",
-"equivalence": "partial",
-"status": "gap",
-"install": "gap_installable",
-"package": "iproute2",
-"via": "universe name=iproute2",
-"candidates_tried": [
-"iproute2",
-"net-tools",
-"ifconfig",
-"ip"
-]
-},
-{
-"capability_id": "capability:net-socket-list",
-"name": "list open network sockets",
-"equivalence": "partial",
-"status": "gap",
-"install": "gap_installable",
-"package": "iproute2",
-"via": "universe name=iproute2",
-"candidates_tried": [
-"iproute2",
-"net-tools",
-"netstat",
-"ss"
-]
-},
-{
-"capability_id": "capability:net-icmp-ping",
-"name": "send ICMP echo requests",
-"equivalence": "full",
-"status": "gap",
-"install": "gap_installable",
-"package": "iputils-ping",
-"via": "universe name=iputils-ping",
-"candidates_tried": [
-"iputils-ping",
-"iputils",
-"ping"
-]
-},
-{
-"capability_id": "capability:remote-shell",
-"name": "open an SSH session to a remote host",
-"equivalence": "full",
-"status": "gap",
-"install": "gap_installable",
-"package": "openssh-client",
-"via": "universe name=openssh-client",
-"candidates_tried": [
-"openssh-client",
-"openssh",
-"ssh"
-]
-},
-{
 "capability_id": "capability:archive-unzip",
 "name": "extract or list a zip archive",
 "equivalence": "full",
@@ -1238,63 +1166,6 @@
 "xdg-utils",
 "open",
 "xdg-open"
-]
-},
-{
-"capability_id": "capability:code-sign",
-"name": "sign and verify code or files",
-"equivalence": "partial",
-"status": "gap",
-"install": "gap_installable",
-"package": "gpg",
-"via": "universe name=gpg",
-"candidates_tried": [
-"codesign",
-"gpg"
-]
-},
-{
-"capability_id": "capability:plist-edit",
-"name": "read and edit a property list / JSON key",
-"equivalence": "partial",
-"status": "gap",
-"install": "gap_installable",
-"package": "jq",
-"via": "universe name=jq",
-"candidates_tried": [
-"plutil",
-"jq"
-]
-},
-{
-"capability_id": "capability:os-version",
-"name": "report the OS name and version",
-"equivalence": "partial",
-"status": "gap",
-"install": "gap_installable",
-"package": "lsb-release",
-"via": "universe name=lsb-release",
-"candidates_tried": [
-"lsb-release",
-"sw_vers",
-"lsb_release"
-]
-},
-{
-"capability_id": "capability:settings-store-write",
-"name": "write a preference key in a system settings store",
-"equivalence": "partial",
-"status": "gap",
-"install": "gap_installable",
-"package": "libglib2.0-bin",
-"via": "universe name=libglib2.0-bin",
-"candidates_tried": [
-"libglib2.0-bin",
-"glib2",
-"glib",
-"glib2-tools",
-"defaults",
-"gsettings"
 ]
 },
 {
@@ -1370,24 +1241,6 @@
 ]
 },
 {
-"capability_id": "capability:kernel-module-control",
-"name": "load, unload and list kernel modules",
-"equivalence": "partial",
-"status": "gap",
-"install": "gap_installable",
-"package": "kmod",
-"via": "universe name=kmod",
-"candidates_tried": [
-"kmod",
-"modprobe",
-"insmod",
-"lsmod",
-"rmmod",
-"depmod",
-"kmutil"
-]
-},
-{
 "capability_id": "capability:code-sign-assessment",
 "name": "assess whether code is signed and allowed to run",
 "equivalence": "partial",
@@ -1416,20 +1269,6 @@
 }
 ],
 "debian": [
-{
-"capability_id": "capability:compress-zstd",
-"name": "compress/decompress zstd",
-"equivalence": "full",
-"status": "gap",
-"install": "gap_installable",
-"package": "zstd",
-"via": "universe name=zstd",
-"candidates_tried": [
-"zstd",
-"unzstd",
-"zstdcat"
-]
-},
 {
 "capability_id": "capability:archive-unzip",
 "name": "extract or list a zip archive",
@@ -1522,20 +1361,6 @@
 "candidates_tried": [
 "plutil",
 "jq"
-]
-},
-{
-"capability_id": "capability:os-version",
-"name": "report the OS name and version",
-"equivalence": "partial",
-"status": "gap",
-"install": "gap_installable",
-"package": "lsb-release",
-"via": "universe name=lsb-release",
-"candidates_tried": [
-"lsb-release",
-"sw_vers",
-"lsb_release"
 ]
 },
 {
@@ -1669,61 +1494,6 @@
 ]
 },
 {
-"capability_id": "capability:host-name",
-"name": "show or set the host name",
-"equivalence": "full",
-"status": "gap",
-"install": "gap_installable",
-"package": "hostname",
-"via": "universe name=hostname",
-"candidates_tried": [
-"hostname",
-"inetutils"
-]
-},
-{
-"capability_id": "capability:list-processes",
-"name": "list running processes",
-"equivalence": "full",
-"status": "gap",
-"install": "gap_installable",
-"package": "procps-ng",
-"via": "universe name=procps-ng",
-"candidates_tried": [
-"procps-ng",
-"procps",
-"ps"
-]
-},
-{
-"capability_id": "capability:memory-usage",
-"name": "report memory usage",
-"equivalence": "partial",
-"status": "gap",
-"install": "gap_installable",
-"package": "procps-ng",
-"via": "universe name=procps-ng",
-"candidates_tried": [
-"procps-ng",
-"procps",
-"free",
-"vm_stat"
-]
-},
-{
-"capability_id": "capability:net-icmp-ping",
-"name": "send ICMP echo requests",
-"equivalence": "full",
-"status": "gap",
-"install": "gap_installable",
-"package": "iputils",
-"via": "universe name=iputils",
-"candidates_tried": [
-"iputils",
-"ping"
-]
-},
-{
 "capability_id": "capability:clipboard-copy",
 "name": "put data on the system clipboard",
 "equivalence": "full",
@@ -1754,19 +1524,6 @@
 ]
 },
 {
-"capability_id": "capability:plist-edit",
-"name": "read and edit a property list / JSON key",
-"equivalence": "partial",
-"status": "gap",
-"install": "gap_installable",
-"package": "jq",
-"via": "universe name=jq",
-"candidates_tried": [
-"plutil",
-"jq"
-]
-},
-{
 "capability_id": "capability:os-version",
 "name": "report the OS name and version",
 "equivalence": "partial",
@@ -1779,20 +1536,6 @@
 "lsb-release",
 "sw_vers",
 "lsb_release"
-]
-},
-{
-"capability_id": "capability:kernel-parameter",
-"name": "read or set kernel parameters",
-"equivalence": "full",
-"status": "gap",
-"install": "gap_installable",
-"package": "procps-ng",
-"via": "universe name=procps-ng",
-"candidates_tried": [
-"procps-ng",
-"procps",
-"sysctl"
 ]
 },
 {
@@ -1809,20 +1552,6 @@
 "festival",
 "flite",
 "say"
-]
-},
-{
-"capability_id": "capability:keychain-secret-store",
-"name": "store and retrieve a secret in the system secret store",
-"equivalence": "partial",
-"status": "gap",
-"install": "gap_installable",
-"package": "libsecret",
-"via": "universe name=libsecret",
-"candidates_tried": [
-"libsecret",
-"security",
-"secret-tool"
 ]
 },
 {
@@ -1891,20 +1620,6 @@
 "candidates_tried": [
 "hostname",
 "inetutils"
-]
-},
-{
-"capability_id": "capability:remote-shell",
-"name": "open an SSH session to a remote host",
-"equivalence": "full",
-"status": "gap",
-"install": "gap_installable",
-"package": "openssh",
-"via": "universe name=openssh",
-"candidates_tried": [
-"openssh",
-"openssh-client",
-"ssh"
 ]
 },
 {
@@ -2105,76 +1820,6 @@
 ]
 },
 {
-"capability_id": "capability:compress-zstd",
-"name": "compress/decompress zstd",
-"equivalence": "full",
-"status": "gap",
-"install": "gap_installable",
-"package": "zstd",
-"via": "universe name=zstd",
-"candidates_tried": [
-"zstd",
-"unzstd",
-"zstdcat"
-]
-},
-{
-"capability_id": "capability:host-name",
-"name": "show or set the host name",
-"equivalence": "full",
-"status": "gap",
-"install": "gap_installable",
-"package": "hostname",
-"via": "universe name=hostname",
-"candidates_tried": [
-"hostname",
-"inetutils"
-]
-},
-{
-"capability_id": "capability:net-interface-config",
-"name": "inspect and configure network interfaces",
-"equivalence": "partial",
-"status": "gap",
-"install": "gap_installable",
-"package": "iproute2",
-"via": "universe name=iproute2",
-"candidates_tried": [
-"iproute2",
-"net-tools",
-"ifconfig",
-"ip"
-]
-},
-{
-"capability_id": "capability:net-socket-list",
-"name": "list open network sockets",
-"equivalence": "partial",
-"status": "gap",
-"install": "gap_installable",
-"package": "iproute2",
-"via": "universe name=iproute2",
-"candidates_tried": [
-"iproute2",
-"net-tools",
-"netstat",
-"ss"
-]
-},
-{
-"capability_id": "capability:net-icmp-ping",
-"name": "send ICMP echo requests",
-"equivalence": "full",
-"status": "gap",
-"install": "gap_installable",
-"package": "iputils",
-"via": "universe name=iputils",
-"candidates_tried": [
-"iputils",
-"ping"
-]
-},
-{
 "capability_id": "capability:archive-unzip",
 "name": "extract or list a zip archive",
 "equivalence": "full",
@@ -2209,18 +1854,6 @@
 "via": "universe name=time",
 "candidates_tried": [
 "time"
-]
-},
-{
-"capability_id": "capability:identify-file-type",
-"name": "identify a file type by content",
-"equivalence": "full",
-"status": "gap",
-"install": "gap_installable",
-"package": "file",
-"via": "universe name=file",
-"candidates_tried": [
-"file"
 ]
 },
 {
@@ -2278,36 +1911,6 @@
 "candidates_tried": [
 "plutil",
 "jq"
-]
-},
-{
-"capability_id": "capability:block-device-list",
-"name": "list block devices and their partitions",
-"equivalence": "partial",
-"status": "gap",
-"install": "gap_installable",
-"package": "util-linux",
-"via": "universe name=util-linux",
-"candidates_tried": [
-"util-linux",
-"lsblk",
-"diskutil"
-]
-},
-{
-"capability_id": "capability:settings-store-write",
-"name": "write a preference key in a system settings store",
-"equivalence": "partial",
-"status": "gap",
-"install": "gap_installable",
-"package": "glib2-tools",
-"via": "universe name=glib2-tools",
-"candidates_tried": [
-"glib2",
-"glib",
-"glib2-tools",
-"defaults",
-"gsettings"
 ]
 },
 {
@@ -2379,24 +1982,6 @@
 "plocate",
 "mlocate",
 "mdfind"
-]
-},
-{
-"capability_id": "capability:kernel-module-control",
-"name": "load, unload and list kernel modules",
-"equivalence": "partial",
-"status": "gap",
-"install": "gap_installable",
-"package": "kmod",
-"via": "universe name=kmod",
-"candidates_tried": [
-"kmod",
-"modprobe",
-"insmod",
-"lsmod",
-"rmmod",
-"depmod",
-"kmutil"
 ]
 },
 {
@@ -2574,23 +2159,6 @@
 "why": "gentoo universe is a count only (33,683 ebuilds, tree not archived)"
 },
 {
-"capability_id": "capability:mandatory-access-control-label",
-"name": "label and enforce mandatory access control on files",
-"equivalence": "partial",
-"status": "gap",
-"install": "gap_unmeasured",
-"candidates_tried": [
-"coreutils",
-"policycoreutils",
-"chcon",
-"restorecon",
-"getenforce",
-"setenforce",
-"aa-status"
-],
-"why": "gentoo universe is a count only (33,683 ebuilds, tree not archived)"
-},
-{
 "capability_id": "capability:prevent-sleep",
 "name": "keep the machine awake while a task runs",
 "equivalence": "partial",
@@ -2633,19 +2201,6 @@
 ],
 "nixos": [
 {
-"capability_id": "capability:convert-charset",
-"name": "convert text between character sets",
-"equivalence": "full",
-"status": "gap",
-"install": "gap_installable",
-"package": "nixpkgs.glibc",
-"via": "universe name=glibc",
-"candidates_tried": [
-"glibc",
-"iconv"
-]
-},
-{
 "capability_id": "capability:clipboard-copy",
 "name": "put data on the system clipboard",
 "equivalence": "full",
@@ -2687,21 +2242,6 @@
 "xdg-utils",
 "open",
 "xdg-open"
-]
-},
-{
-"capability_id": "capability:shared-lib-deps",
-"name": "list the shared libraries an executable needs",
-"equivalence": "partial",
-"status": "gap",
-"install": "gap_installable",
-"package": "nixpkgs.glibc",
-"via": "universe name=glibc",
-"candidates_tried": [
-"glibc",
-"libc6-compat",
-"ldd",
-"otool"
 ]
 },
 {
@@ -3802,7 +3342,7 @@
 "arch": {
 "status": "as_shipped",
 "member": "diff",
-"frame": "dev",
+"frame": "baseline",
 "equivalence": "full"
 },
 "opensuse": {
@@ -3834,7 +3374,7 @@
 "ubuntu": {
 "status": "as_shipped",
 "member": "patch",
-"frame": "dev",
+"frame": "baseline",
 "equivalence": "full"
 },
 "debian": {
@@ -4150,26 +3690,16 @@
 ]
 },
 "ubuntu": {
-"status": "gap",
-"install": "gap_installable",
-"package": "zstd",
-"via": "universe name=zstd",
-"candidates_tried": [
-"zstd",
-"unzstd",
-"zstdcat"
-]
+"status": "as_shipped",
+"member": "zstd",
+"frame": "baseline",
+"equivalence": "full"
 },
 "debian": {
-"status": "gap",
-"install": "gap_installable",
-"package": "zstd",
-"via": "universe name=zstd",
-"candidates_tried": [
-"zstd",
-"unzstd",
-"zstdcat"
-]
+"status": "as_shipped",
+"member": "zstd",
+"frame": "baseline",
+"equivalence": "full"
 },
 "fedora": {
 "status": "as_shipped",
@@ -4184,15 +3714,10 @@
 "equivalence": "full"
 },
 "opensuse": {
-"status": "gap",
-"install": "gap_installable",
-"package": "zstd",
-"via": "universe name=zstd",
-"candidates_tried": [
-"zstd",
-"unzstd",
-"zstdcat"
-]
+"status": "as_shipped",
+"member": "zstd",
+"frame": "baseline",
+"equivalence": "full"
 },
 "gentoo": {
 "status": "as_shipped",
@@ -4251,14 +3776,10 @@
 "equivalence": "full"
 },
 "nixos": {
-"status": "gap",
-"install": "gap_installable",
-"package": "nixpkgs.glibc",
-"via": "universe name=glibc",
-"candidates_tried": [
-"glibc",
-"iconv"
-]
+"status": "as_shipped",
+"member": "iconv",
+"frame": "baseline",
+"equivalence": "full"
 }
 },
 "capability:host-name": {
@@ -4281,14 +3802,10 @@
 "equivalence": "full"
 },
 "fedora": {
-"status": "gap",
-"install": "gap_installable",
-"package": "hostname",
-"via": "universe name=hostname",
-"candidates_tried": [
-"hostname",
-"inetutils"
-]
+"status": "as_shipped",
+"member": "hostname",
+"frame": "baseline",
+"equivalence": "full"
 },
 "arch": {
 "status": "gap",
@@ -4301,14 +3818,10 @@
 ]
 },
 "opensuse": {
-"status": "gap",
-"install": "gap_installable",
-"package": "hostname",
-"via": "universe name=hostname",
-"candidates_tried": [
-"hostname",
-"inetutils"
-]
+"status": "as_shipped",
+"member": "hostname",
+"frame": "baseline",
+"equivalence": "full"
 },
 "gentoo": {
 "status": "as_shipped",
@@ -4343,15 +3856,10 @@
 "equivalence": "full"
 },
 "fedora": {
-"status": "gap",
-"install": "gap_installable",
-"package": "procps-ng",
-"via": "universe name=procps-ng",
-"candidates_tried": [
-"procps-ng",
-"procps",
-"ps"
-]
+"status": "as_shipped",
+"member": "ps",
+"frame": "baseline",
+"equivalence": "full"
 },
 "arch": {
 "status": "as_shipped",
@@ -4549,16 +4057,10 @@
 "equivalence": "full"
 },
 "fedora": {
-"status": "gap",
-"install": "gap_installable",
-"package": "procps-ng",
-"via": "universe name=procps-ng",
-"candidates_tried": [
-"procps-ng",
-"procps",
-"free",
-"vm_stat"
-]
+"status": "as_shipped",
+"member": "free",
+"frame": "baseline",
+"equivalence": "full"
 },
 "arch": {
 "status": "as_shipped",
@@ -4593,16 +4095,11 @@
 "equivalence": "partial"
 },
 "ubuntu": {
-"status": "gap",
-"install": "gap_installable",
-"package": "iproute2",
-"via": "universe name=iproute2",
-"candidates_tried": [
-"iproute2",
-"net-tools",
-"ifconfig",
-"ip"
-]
+"status": "by_equivalent",
+"member": "ip",
+"frame": "baseline",
+"equivalence": "partial",
+"asked_for": "ifconfig"
 },
 "debian": {
 "status": "by_equivalent",
@@ -4618,23 +4115,17 @@
 "equivalence": "partial"
 },
 "arch": {
+"status": "as_shipped",
+"member": "ifconfig",
+"frame": "baseline",
+"equivalence": "partial"
+},
+"opensuse": {
 "status": "by_equivalent",
 "member": "ip",
 "frame": "baseline",
 "equivalence": "partial",
 "asked_for": "ifconfig"
-},
-"opensuse": {
-"status": "gap",
-"install": "gap_installable",
-"package": "iproute2",
-"via": "universe name=iproute2",
-"candidates_tried": [
-"iproute2",
-"net-tools",
-"ifconfig",
-"ip"
-]
 },
 "gentoo": {
 "status": "as_shipped",
@@ -4657,16 +4148,11 @@
 "equivalence": "partial"
 },
 "ubuntu": {
-"status": "gap",
-"install": "gap_installable",
-"package": "iproute2",
-"via": "universe name=iproute2",
-"candidates_tried": [
-"iproute2",
-"net-tools",
-"netstat",
-"ss"
-]
+"status": "by_equivalent",
+"member": "ss",
+"frame": "baseline",
+"equivalence": "partial",
+"asked_for": "netstat"
 },
 "debian": {
 "status": "by_equivalent",
@@ -4682,23 +4168,17 @@
 "equivalence": "partial"
 },
 "arch": {
+"status": "as_shipped",
+"member": "netstat",
+"frame": "baseline",
+"equivalence": "partial"
+},
+"opensuse": {
 "status": "by_equivalent",
 "member": "ss",
 "frame": "baseline",
 "equivalence": "partial",
 "asked_for": "netstat"
-},
-"opensuse": {
-"status": "gap",
-"install": "gap_installable",
-"package": "iproute2",
-"via": "universe name=iproute2",
-"candidates_tried": [
-"iproute2",
-"net-tools",
-"netstat",
-"ss"
-]
 },
 "gentoo": {
 "status": "as_shipped",
@@ -4721,15 +4201,10 @@
 "equivalence": "full"
 },
 "ubuntu": {
-"status": "gap",
-"install": "gap_installable",
-"package": "iputils-ping",
-"via": "universe name=iputils-ping",
-"candidates_tried": [
-"iputils-ping",
-"iputils",
-"ping"
-]
+"status": "as_shipped",
+"member": "ping",
+"frame": "baseline",
+"equivalence": "full"
 },
 "debian": {
 "status": "as_shipped",
@@ -4738,14 +4213,10 @@
 "equivalence": "full"
 },
 "fedora": {
-"status": "gap",
-"install": "gap_installable",
-"package": "iputils",
-"via": "universe name=iputils",
-"candidates_tried": [
-"iputils",
-"ping"
-]
+"status": "as_shipped",
+"member": "ping",
+"frame": "baseline",
+"equivalence": "full"
 },
 "arch": {
 "status": "as_shipped",
@@ -4754,14 +4225,10 @@
 "equivalence": "full"
 },
 "opensuse": {
-"status": "gap",
-"install": "gap_installable",
-"package": "iputils",
-"via": "universe name=iputils",
-"candidates_tried": [
-"iputils",
-"ping"
-]
+"status": "as_shipped",
+"member": "ping",
+"frame": "baseline",
+"equivalence": "full"
 },
 "gentoo": {
 "status": "as_shipped",
@@ -4784,18 +4251,16 @@
 "equivalence": "full"
 },
 "ubuntu": {
-"status": "by_equivalent",
-"member": "wget",
+"status": "as_shipped",
+"member": "curl",
 "frame": "baseline",
-"equivalence": "partial",
-"asked_for": "curl"
+"equivalence": "full"
 },
 "debian": {
-"status": "by_equivalent",
-"member": "wget",
+"status": "as_shipped",
+"member": "curl",
 "frame": "baseline",
-"equivalence": "partial",
-"asked_for": "curl"
+"equivalence": "full"
 },
 "fedora": {
 "status": "as_shipped",
@@ -4836,15 +4301,10 @@
 "equivalence": "full"
 },
 "ubuntu": {
-"status": "gap",
-"install": "gap_installable",
-"package": "openssh-client",
-"via": "universe name=openssh-client",
-"candidates_tried": [
-"openssh-client",
-"openssh",
-"ssh"
-]
+"status": "as_shipped",
+"member": "ssh",
+"frame": "baseline",
+"equivalence": "full"
 },
 "debian": {
 "status": "as_shipped",
@@ -4855,19 +4315,14 @@
 "fedora": {
 "status": "as_shipped",
 "member": "ssh",
-"frame": "dev",
+"frame": "baseline",
 "equivalence": "full"
 },
 "arch": {
-"status": "gap",
-"install": "gap_installable",
-"package": "openssh",
-"via": "universe name=openssh",
-"candidates_tried": [
-"openssh",
-"openssh-client",
-"ssh"
-]
+"status": "as_shipped",
+"member": "ssh",
+"frame": "baseline",
+"equivalence": "full"
 },
 "opensuse": {
 "status": "as_shipped",
@@ -5378,7 +4833,7 @@
 "arch": {
 "status": "as_shipped",
 "member": "which",
-"frame": "dev",
+"frame": "baseline",
 "equivalence": "full"
 },
 "opensuse": {
@@ -5947,13 +5402,10 @@
 "equivalence": "full"
 },
 "opensuse": {
-"status": "gap",
-"install": "gap_installable",
-"package": "file",
-"via": "universe name=file",
-"candidates_tried": [
-"file"
-]
+"status": "as_shipped",
+"member": "file",
+"frame": "baseline",
+"equivalence": "full"
 },
 "gentoo": {
 "status": "as_shipped",
@@ -5976,11 +5428,10 @@
 "equivalence": "full"
 },
 "ubuntu": {
-"status": "by_equivalent",
-"member": "more",
+"status": "as_shipped",
+"member": "less",
 "frame": "baseline",
-"equivalence": "partial",
-"asked_for": "less"
+"equivalence": "full"
 },
 "debian": {
 "status": "as_shipped",
@@ -6342,7 +5793,7 @@
 "ubuntu": {
 "status": "as_shipped",
 "member": "readelf",
-"frame": "dev",
+"frame": "baseline",
 "equivalence": "partial"
 },
 "debian": {
@@ -6392,7 +5843,7 @@
 "ubuntu": {
 "status": "as_shipped",
 "member": "nm",
-"frame": "dev",
+"frame": "baseline",
 "equivalence": "full"
 },
 "debian": {
@@ -6442,7 +5893,7 @@
 "ubuntu": {
 "status": "as_shipped",
 "member": "strings",
-"frame": "dev",
+"frame": "baseline",
 "equivalence": "full"
 },
 "debian": {
@@ -6492,7 +5943,7 @@
 "ubuntu": {
 "status": "as_shipped",
 "member": "strip",
-"frame": "dev",
+"frame": "baseline",
 "equivalence": "full"
 },
 "debian": {
@@ -6577,16 +6028,10 @@
 "equivalence": "full"
 },
 "nixos": {
-"status": "gap",
-"install": "gap_installable",
-"package": "nixpkgs.glibc",
-"via": "universe name=glibc",
-"candidates_tried": [
-"glibc",
-"libc6-compat",
-"ldd",
-"otool"
-]
+"status": "as_shipped",
+"member": "ldd",
+"frame": "baseline",
+"equivalence": "full"
 }
 },
 "capability:code-sign": {
@@ -6597,14 +6042,11 @@
 "equivalence": "partial"
 },
 "ubuntu": {
-"status": "gap",
-"install": "gap_installable",
-"package": "gpg",
-"via": "universe name=gpg",
-"candidates_tried": [
-"codesign",
-"gpg"
-]
+"status": "by_equivalent",
+"member": "gpg",
+"frame": "baseline",
+"equivalence": "partial",
+"asked_for": "codesign"
 },
 "debian": {
 "status": "gap",
@@ -6660,14 +6102,11 @@
 "equivalence": "partial"
 },
 "ubuntu": {
-"status": "gap",
-"install": "gap_installable",
-"package": "jq",
-"via": "universe name=jq",
-"candidates_tried": [
-"plutil",
-"jq"
-]
+"status": "by_equivalent",
+"member": "jq",
+"frame": "baseline",
+"equivalence": "partial",
+"asked_for": "plutil"
 },
 "debian": {
 "status": "gap",
@@ -6680,14 +6119,11 @@
 ]
 },
 "fedora": {
-"status": "gap",
-"install": "gap_installable",
-"package": "jq",
-"via": "universe name=jq",
-"candidates_tried": [
-"plutil",
-"jq"
-]
+"status": "by_equivalent",
+"member": "jq",
+"frame": "baseline",
+"equivalence": "partial",
+"asked_for": "plutil"
 },
 "arch": {
 "status": "gap",
@@ -6861,15 +6297,10 @@
 "equivalence": "full"
 },
 "opensuse": {
-"status": "gap",
-"install": "gap_installable",
-"package": "util-linux",
-"via": "universe name=util-linux",
-"candidates_tried": [
-"util-linux",
-"lsblk",
-"diskutil"
-]
+"status": "as_shipped",
+"member": "lsblk",
+"frame": "baseline",
+"equivalence": "full"
 },
 "gentoo": {
 "status": "as_shipped",
@@ -6942,26 +6373,18 @@
 "equivalence": "full"
 },
 "ubuntu": {
-"status": "gap",
-"install": "gap_installable",
-"package": "lsb-release",
-"via": "universe name=lsb-release",
-"candidates_tried": [
-"lsb-release",
-"sw_vers",
-"lsb_release"
-]
+"status": "by_equivalent",
+"member": "lsb_release",
+"frame": "baseline",
+"equivalence": "partial",
+"asked_for": "sw_vers"
 },
 "debian": {
-"status": "gap",
-"install": "gap_installable",
-"package": "lsb-release",
-"via": "universe name=lsb-release",
-"candidates_tried": [
-"lsb-release",
-"sw_vers",
-"lsb_release"
-]
+"status": "by_equivalent",
+"member": "lsb_release",
+"frame": "baseline",
+"equivalence": "partial",
+"asked_for": "sw_vers"
 },
 "fedora": {
 "status": "gap",
@@ -7035,15 +6458,10 @@
 "equivalence": "full"
 },
 "fedora": {
-"status": "gap",
-"install": "gap_installable",
-"package": "procps-ng",
-"via": "universe name=procps-ng",
-"candidates_tried": [
-"procps-ng",
-"procps",
-"sysctl"
-]
+"status": "as_shipped",
+"member": "sysctl",
+"frame": "baseline",
+"equivalence": "full"
 },
 "arch": {
 "status": "as_shipped",
@@ -7078,18 +6496,11 @@
 "equivalence": "partial"
 },
 "ubuntu": {
-"status": "gap",
-"install": "gap_installable",
-"package": "libglib2.0-bin",
-"via": "universe name=libglib2.0-bin",
-"candidates_tried": [
-"libglib2.0-bin",
-"glib2",
-"glib",
-"glib2-tools",
-"defaults",
-"gsettings"
-]
+"status": "by_equivalent",
+"member": "gsettings",
+"frame": "baseline",
+"equivalence": "partial",
+"asked_for": "defaults"
 },
 "debian": {
 "status": "gap",
@@ -7120,17 +6531,11 @@
 "asked_for": "defaults"
 },
 "opensuse": {
-"status": "gap",
-"install": "gap_installable",
-"package": "glib2-tools",
-"via": "universe name=glib2-tools",
-"candidates_tried": [
-"glib2",
-"glib",
-"glib2-tools",
-"defaults",
-"gsettings"
-]
+"status": "by_equivalent",
+"member": "gsettings",
+"frame": "baseline",
+"equivalence": "partial",
+"asked_for": "defaults"
 },
 "gentoo": {
 "status": "gap",
@@ -7360,15 +6765,11 @@
 ]
 },
 "fedora": {
-"status": "gap",
-"install": "gap_installable",
-"package": "libsecret",
-"via": "universe name=libsecret",
-"candidates_tried": [
-"libsecret",
-"security",
-"secret-tool"
-]
+"status": "by_equivalent",
+"member": "secret-tool",
+"frame": "baseline",
+"equivalence": "partial",
+"asked_for": "security"
 },
 "arch": {
 "status": "by_equivalent",
@@ -7617,18 +7018,11 @@
 "equivalence": "partial"
 },
 "gentoo": {
-"status": "gap",
-"install": "gap_unmeasured",
-"candidates_tried": [
-"coreutils",
-"policycoreutils",
-"chcon",
-"restorecon",
-"getenforce",
-"setenforce",
-"aa-status"
-],
-"why": "gentoo universe is a count only (33,683 ebuilds, tree not archived)"
+"status": "by_equivalent",
+"member": "getenforce",
+"frame": "baseline",
+"equivalence": "partial",
+"asked_for": "chcon"
 },
 "nixos": {
 "status": "as_shipped",
@@ -7646,19 +7040,10 @@
 "asked_for": "modprobe"
 },
 "ubuntu": {
-"status": "gap",
-"install": "gap_installable",
-"package": "kmod",
-"via": "universe name=kmod",
-"candidates_tried": [
-"kmod",
-"modprobe",
-"insmod",
-"lsmod",
-"rmmod",
-"depmod",
-"kmutil"
-]
+"status": "as_shipped",
+"member": "modprobe",
+"frame": "baseline",
+"equivalence": "full"
 },
 "debian": {
 "status": "as_shipped",
@@ -7679,19 +7064,10 @@
 "equivalence": "full"
 },
 "opensuse": {
-"status": "gap",
-"install": "gap_installable",
-"package": "kmod",
-"via": "universe name=kmod",
-"candidates_tried": [
-"kmod",
-"modprobe",
-"insmod",
-"lsmod",
-"rmmod",
-"depmod",
-"kmutil"
-]
+"status": "as_shipped",
+"member": "modprobe",
+"frame": "baseline",
+"equivalence": "full"
 },
 "gentoo": {
 "status": "as_shipped",
@@ -7933,7 +7309,7 @@
 "install_probe": {
 "method": "name match of the capability's member names + fill_hints against the family package universe (data/packages/<snap>/raw/pkgs/repo listings, 2-R50); debian/ubuntu additionally via Debian Contents usr/bin/<cmd> (arm64).",
 "universes": {
-"macos": 8803,
+"macos": 8802,
 "ubuntu": 83514,
 "debian": 68294,
 "fedora": 68029,

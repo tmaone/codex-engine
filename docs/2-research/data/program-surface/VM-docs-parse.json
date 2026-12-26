@@ -27,7 +27,7 @@
   "knobs": 0
  },
  "families": {
-  "nixos": {
+  "nixos-26.11": {
    "records": 8157,
    "errors": 0,
    "pages": 0,

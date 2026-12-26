@@ -3,10 +3,10 @@
 | Field | Value |
 |---|---|
 | **Item** | Task 2-R55 — run the `harvest/vm/` pipeline (protocol 32 §4) for **Arch Linux ARM**: pin → create → provision → capture → organize → verify → trim; cards + docs parser on the VM snapshot |
-| **Status** | **complete** — VM snapshot `data/programs/archlinux-arm64-2026-12-26/` (`source: vm`) verified **13/13** protocol-32 §5 checks (superset of the container snapshot: 9 + 7 documented absences, 0 lost; docs 19,405 vs 18,531 pages); frame aligned (cloud image 217 pkgs vs frame 145, missing 0, 72 VM-only extras); 0 leaks; cards 1,781 valid; docs parse 19,405 / 0 errors; trim 4,276 → 3,444 MiB; VM left stopped, present, reboot-checked (`running`) |
+| **Status** | **complete** — VM snapshot `data/programs/arch-arm64-2026-12-26/` (`source: vm`) verified **13/13** protocol-32 §5 checks (superset of the container snapshot: 9 + 7 documented absences, 0 lost; docs 19,405 vs 18,531 pages); frame aligned (cloud image 217 pkgs vs frame 145, missing 0, 72 VM-only extras); 0 leaks; cards 1,781 valid; docs parse 19,405 / 0 errors; trim 4,276 → 3,444 MiB; VM left stopped, present, reboot-checked (`running`) |
 | **Basis** | protocol `32` v0.1, `22`, `25`, `27`; container snapshot `arch-arm64-2026-12-23` (Arch Linux ARM `menci/archlinuxarm`, 1,600 programs, 18,531 man pages post-2-R49; system landscape `data/system/arch-arm64-2026-12-25`, 398 unit-file service records, 850 `/etc` rows); `2-R52`/`2-R53`/`2-R54` pipeline; `harvest/prep-arch.sh` (frame = `man-db man-pages bash-completion`) |
 | **Host** | macOS 27.3.1 arm64 · limactl 2.3.2 · `vmType: vz` · 4 vCPU / 4 GiB / 28 GiB sparse · no host mounts, no GUI, no containerd |
-| **Artifacts** | snapshot `data/programs/archlinux-arm64-2026-12-26/` (576 MiB curated + 193 MiB raw, git-ignored) · `data/vm/{provision,capture,verify,trim}-archlinux.json`, `data/vm/reboot-check-archlinux.json`, `data/vm/cards-vm-check.json` · `docs/2-research/data/program-surface/VM-{pin,provision,capture,verify,trim,docs-parse}.json` · isolated stores `data/cards-vm`, `data/docs-vm` · pipeline changes in `harvest/vm/` + `harvest/in_container.sh` (§2) |
+| **Artifacts** | snapshot `data/programs/arch-arm64-2026-12-26/` (576 MiB curated + 193 MiB raw, git-ignored) · `data/vm/{provision,capture,verify,trim}-archlinux.json`, `data/vm/reboot-check-archlinux.json`, `data/vm/cards-vm-check.json` · `docs/2-research/data/program-surface/VM-{pin,provision,capture,verify,trim,docs-parse}.json` · isolated stores `data/cards-vm`, `data/docs-vm` · pipeline changes in `harvest/vm/` + `harvest/in_container.sh` (§2) |
 
 ---
 
@@ -74,7 +74,7 @@ verify ~10 s; trim ~20 s; card build 46 s; docs parse 10 s.
 **4,276 → 3,444 MiB** (832 MiB reclaimed), disk file 4,255 → 3,423 MiB allocated of 28,672 MiB
 apparent. The instance is larger than the other families because the built image is a full
 2.1 GiB Arch Linux ARM rootfs (kernel, firmware, python/cloud-init) on a 7 GiB root that grew to
-27 GiB. VM left **stopped, present** (`codex-archlinux`); `retire.sh` not run, docker untouched.
+27 GiB. VM left **stopped, present** (`codex-arch`); `retire.sh` not run, docker untouched.
 
 **7. No blockers.** 16 documented absences (9 versioned shared-library file names where the VM is
 *newer* than the container image, 7 case-collision man-page aliases) and 1 pruned zero-byte doc
@@ -146,7 +146,7 @@ SIGTERM and wedged a worker (hold at 1,728 / 1,781 names for 10 min) until the v
 processes were killed; the sweep then finished. Fixed in `harvest/in_container.sh` (§2). The
 `vi`/`vim` forms released that way are recorded as empty output with a non-zero rc.
 
-## 6. Verify (protocol 32 §5) — `data/vm/verify-archlinux.json`
+## 6. Verify (protocol 32 §5) — `data/vm/verify-arch.json`
 
 | # | check | result |
 |---|---|---|
@@ -226,14 +226,14 @@ processes were killed; the sweep then finished. Fixed in `harvest/in_container.s
 Isolated stores (`data/cards-vm`, `data/docs-vm`; the container stores `data/cards`,
 `data/docs` are untouched):
 
-- `cards/build_cards.py --snapshots archlinux-arm64-2026-12-26 --out data/cards-vm` — **1,781
+- `cards/build_cards.py --snapshots arch-arm64-2026-12-26 --out data/cards-vm` — **1,781
   cards, 1,781 valid, 0 invalid, 0 quarantined**, 18,839 options, 578 positionals, 615 env vars,
   377 config files, G8 span contract 1,781/1,781, description in band 398, short of target 1,382,
   desc words 440,446, 46 s (needs `jsonschema` — scratch venv).
 - `cards/check_cards.py --root data/cards-vm --json data/vm/cards-vm-check.json` — valid 1,781,
   invalid 0, per-field records 15 × 1,781, G7 provenance 0 failures (26,831 prov lines), G1 116
   rejected candidates logged.
-- `probes/docs/parse.py --snapshots archlinux-arm64-2026-12-26 --cards-root data/cards-vm --docs
+- `probes/docs/parse.py --snapshots arch-arm64-2026-12-26 --cards-root data/cards-vm --docs
   data/docs-vm --out-json …/VM-docs-parse.json` — **19,405 pages, 19,405 records, 0 errors**,
   17,814 options on 1,118 pages, see-also 22,327 resolved / 29,839 stubs, cross-links 1,089 card /
   23 config, level split program 1,203 / system 1,880 / development 16,322, wall 9.8 s, mandoc
@@ -243,11 +243,11 @@ Isolated stores (`data/cards-vm`, `data/docs-vm`; the container stores `data/car
 
 | measure | value |
 |---|---|
-| `~/.lima/codex-archlinux` before fstrim (after capture + reboot check) | 4,276 MiB |
+| `~/.lima/codex-arch` before fstrim (after capture + reboot check) | 4,276 MiB |
 | `fstrim -av` inside | `/` **23.9 GiB** · `/boot` 285.2 MiB |
 | after stop | **3,444 MiB** (832 MiB reclaimed) · disk file 4,255 → **3,423 MiB** allocated, 28,672 MiB apparent |
 
-VM left **stopped, present** (`codex-archlinux`); `limactl delete` frees it. `retire.sh` not run.
+VM left **stopped, present** (`codex-arch`); `limactl delete` frees it. `retire.sh` not run.
 
 ## 10. Files changed
 
@@ -258,7 +258,7 @@ VM left **stopped, present** (`codex-archlinux`); `limactl delete` frees it. `re
   (archlinux entry), `R-PROG-SUBCOMMANDS-archlinux.md` (regenerated from the VM snapshot).
 - `data/vm/{provision,capture,verify,trim}-archlinux.json`, `data/vm/reboot-check-archlinux.json`,
   `data/vm/cards-vm-check.json`, `data/vm/trim-archlinux.fstrim.txt`, build/capture/cards logs.
-- snapshot `data/programs/archlinux-arm64-2026-12-26/` (git-ignored), `data/cards-vm/archlinux-…`,
+- snapshot `data/programs/arch-arm64-2026-12-26/` (git-ignored), `data/cards-vm/archlinux-…`,
   `data/docs-vm/archlinux`.
 - images `data/vm/images/ArchLinuxARM-aarch64-latest.tar.gz` (source tarball, 829 MB),
   `data/vm/images/Arch-Linux-aarch64-cloudimg-2026-12-26.qcow2` (built, 936 MiB); the rejected

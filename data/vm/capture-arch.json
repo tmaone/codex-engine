@@ -105,7 +105,7 @@
    "symlinks": 785
   }
  },
- "snapshot": "archlinux-arm64-2026-12-26",
+ "snapshot": "arch-arm64-2026-12-26",
  "source": "vm",
  "started": "2026-12-26T02:47:42Z",
  "subcommands": {
@@ -191,5 +191,5 @@
   "timezone": "/usr/share/zoneinfo/Europe/Stockholm",
   "udev_rule_files": "160"
  },
- "vm": "codex-archlinux"
+ "vm": "codex-arch"
 }

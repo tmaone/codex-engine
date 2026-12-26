@@ -44,6 +44,10 @@ RELEASE = os.environ.get("LINGUAL_RELEASE", "2026-12-25.1")
 SERVER = os.environ.get("LINGUAL_SERVER", "http://127.0.0.1:8092")
 MODEL = "qwen4-35b-a3b-iq2_s"
 SNAP = {"macos-27.3": "macos-27.3-arm64-2026-12-23", "ubuntu-26.04": "ubuntu-26.04-arm64-2026-12-23"}
+if os.path.join(REPO, "harvest") not in sys.path:
+    sys.path.insert(0, os.path.join(REPO, "harvest"))
+import snapselect as _SS  # noqa: E402  (2-R60: follow the live store)
+SNAP = _SS.resolve_store_snaps(CARDS, SNAP)
 GATE_VERSION = "ling-gate-v1"
 FLOORS = json.load(open(os.path.join(REPO, "docs", "2-research", "data", "program-surface",
                                      "LINGUAL-floors.json")))
@@ -117,7 +121,7 @@ def option_subject(host, prog, form):
 
 def find_man5(page, snap_pref):
     """Locate `page` (name(sec)) in the preferred family: os/man and the program's own man dir."""
-    fam = "macos-27.3-arm64-2026-12-23" if snap_pref == "macos" else "ubuntu-26.04-arm64-2026-12-23"
+    fam = SNAP["macos-27.3"] if snap_pref == "macos" else SNAP["ubuntu-26.04"]
     m = re.match(r"^(.+)\((\w+)\)$", page)
     if not m:
         return None
@@ -145,7 +149,7 @@ def find_man5(page, snap_pref):
 
 def knob_anchor(knob, page, snap_pref):
     """Find the man page of a knob in the preferred family and return its NAME + best paragraph."""
-    fam = "macos-27.3-arm64-2026-12-23" if snap_pref == "macos" else "ubuntu-26.04-arm64-2026-12-23"
+    fam = SNAP["macos-27.3"] if snap_pref == "macos" else SNAP["ubuntu-26.04"]
     p = find_man5(page, snap_pref)
     if not p:
         return None
@@ -210,7 +214,7 @@ def knob_subjects():
         out.append({"subject": {"type": "knob", "id": f"knob:{knob}", "program": None, "host": "both"},
                     "kind": "system_knob", "knob": knob, "knob_kind": k.get("kind"),
                     "documented": True, "host": anchors[0]["family"],
-                    "snapshot": "macos-27.3-arm64-2026-12-23" if anchors[0]["family"] == "macos" else "ubuntu-26.04-arm64-2026-12-23",
+                    "snapshot": SNAP["macos-27.3"] if anchors[0]["family"] == "macos" else SNAP["ubuntu-26.04"],
                     "fields": {"knob": knob, "kind": k.get("kind"), "layer": None, "volatility": None,
                                "evidence_tier": "T1" if anchors[0]["family"] == "macos" else "T1"},
                     "anchor": anchors[0], "evidence": anchors[:2],

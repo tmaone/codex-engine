@@ -209,7 +209,7 @@
    },
    "vm": "codex-alpine-3.24"
   },
-  "archlinux": {
+  "arch": {
    "apt_cache_pkgnames": 13665,
    "apt_commands": [
     {
@@ -407,7 +407,7 @@
     "man-pages",
     "bash-completion"
    ],
-   "kernel": "Linux lima-codex-archlinux 7.1.6-1-aarch64-ARCH #1 SMP PREEMPT_DYNAMIC Wed Aug  5 00:20:13 UTC 2026 aarch64 GNU/Linux",
+   "kernel": "Linux lima-codex-arch 7.1.6-1-aarch64-ARCH #1 SMP PREEMPT_DYNAMIC Wed Aug  5 00:20:13 UTC 2026 aarch64 GNU/Linux",
    "os_release": {
     "ANSI_COLOR": "38;2;23;147;209",
     "BUG_REPORT_URL": "https://github.com/archlinuxarm/PKGBUILDs/issues",
@@ -443,7 +443,7 @@
     "man-db": "2.13.3-1",
     "man-pages": "6.20-1"
    },
-   "vm": "codex-archlinux"
+   "vm": "codex-arch"
   },
   "debian-13": {
    "apt_cache_pkgnames": 69395,
@@ -1193,7 +1193,7 @@
    },
    "vm": "codex-gentoo"
   },
-  "nixos": {
+  "nixos-26.11": {
    "apt_cache_pkgnames": 28879,
    "apt_commands": [
     {
@@ -1646,7 +1646,7 @@
     "openssh",
     "wget"
    ],
-   "kernel": "Linux lima-codex-nixos 6.18.67 #1-NixOS SMP PREEMPT @1796515771 aarch64 GNU/Linux",
+   "kernel": "Linux lima-codex-nixos-26.11 6.18.67 #1-NixOS SMP PREEMPT @1796515771 aarch64 GNU/Linux",
    "os_release": {
     "ANSI_COLOR": "0;38;2;126;186;228",
     "BUG_REPORT_URL": "https://github.com/NixOS/nixpkgs/issues",
@@ -1782,7 +1782,7 @@
     "zsh": "5.9.2",
     "zstd": "1.6.0"
    },
-   "vm": "codex-nixos"
+   "vm": "codex-nixos-26.11"
   },
   "opensuse-tumbleweed": {
    "apt_cache_pkgnames": 51134,

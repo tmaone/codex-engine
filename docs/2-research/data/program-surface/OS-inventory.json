@@ -4,13 +4,13 @@
  "surfaces": {
   "systemd_units": {
    "macos": 0,
-   "ubuntu": 16,
-   "debian": 9,
-   "fedora": 9,
-   "arch": 398,
-   "opensuse": 12,
+   "ubuntu": 409,
+   "debian": 256,
+   "fedora": 459,
+   "arch": 431,
+   "opensuse": 324,
    "gentoo": 20,
-   "nixos": 0,
+   "nixos": 227,
    "alpine": 0
   },
   "launchd_plists": {
@@ -26,20 +26,20 @@
   },
   "openrc": {
    "macos": 0,
-   "ubuntu": 1,
-   "debian": 0,
+   "ubuntu": 22,
+   "debian": 17,
    "fedora": 0,
    "arch": 0,
    "opensuse": 0,
-   "gentoo": 52,
+   "gentoo": 54,
    "nixos": 0,
-   "alpine": 41
+   "alpine": 63
   },
   "cron": {
    "macos": 0,
    "ubuntu": 2,
-   "debian": 0,
-   "fedora": 0,
+   "debian": 2,
+   "fedora": 1,
    "arch": 0,
    "opensuse": 0,
    "gentoo": 0,
@@ -49,12 +49,12 @@
   "sysctl_files_and_sysctl_a": {
    "macos": "sysctl -a",
    "ubuntu": "sysctl -a",
-   "debian": "no sysctl",
-   "fedora": "no sysctl",
+   "debian": "sysctl -a",
+   "fedora": "sysctl -a",
    "arch": "sysctl -a",
    "opensuse": "sysctl -a",
    "gentoo": "sysctl -a",
-   "nixos": "no sysctl",
+   "nixos": "sysctl -a",
    "alpine": "sysctl -a"
   },
   "proc_cmdline": {
@@ -81,25 +81,25 @@
   },
   "etc_tree_inventory": {
    "macos": 231,
-   "ubuntu": 127,
-   "debian": 121,
-   "fedora": 782,
-   "arch": 850,
-   "opensuse": 75,
-   "gentoo": 534,
-   "nixos": 10,
-   "alpine": 46
+   "ubuntu": 1455,
+   "debian": 1142,
+   "fedora": 1232,
+   "arch": 1002,
+   "opensuse": 1661,
+   "gentoo": 582,
+   "nixos": 144,
+   "alpine": 352
   },
   "enumerator_outputs": {
    "macos": 7,
-   "ubuntu": 0,
-   "debian": 0,
-   "fedora": 0,
+   "ubuntu": 17,
+   "debian": 17,
+   "fedora": 17,
    "arch": 17,
-   "opensuse": 0,
+   "opensuse": 17,
    "gentoo": 3,
-   "nixos": 0,
-   "alpine": 0
+   "nixos": 17,
+   "alpine": 3
   }
  },
  "tools": {
@@ -126,21 +126,55 @@
   },
   "ubuntu": {
    "present": [
+    "cron",
+    "crontab",
     "dpkg",
+    "hostnamectl",
+    "localectl",
+    "modprobe",
     "sysctl",
+    "systemctl",
+    "systemd-analyze",
+    "systemd-delta",
+    "timedatectl",
+    "udevadm",
     "update-alternatives"
    ]
   },
   "debian": {
    "present": [
+    "cron",
+    "crontab",
     "dpkg",
+    "hostnamectl",
+    "localectl",
+    "modprobe",
+    "sysctl",
+    "systemctl",
+    "systemd-analyze",
+    "systemd-delta",
+    "timedatectl",
+    "udevadm",
     "update-alternatives"
    ]
   },
   "fedora": {
    "present": [
+    "at",
+    "atd",
+    "crond",
+    "crontab",
     "dnf",
+    "hostnamectl",
+    "localectl",
+    "modprobe",
     "rpm",
+    "sysctl",
+    "systemctl",
+    "systemd-analyze",
+    "systemd-delta",
+    "timedatectl",
+    "udevadm",
     "update-alternatives"
    ]
   },
@@ -160,8 +194,16 @@
   },
   "opensuse": {
    "present": [
+    "hostnamectl",
+    "localectl",
+    "modprobe",
     "rpm",
     "sysctl",
+    "systemctl",
+    "systemd-analyze",
+    "systemd-delta",
+    "timedatectl",
+    "udevadm",
     "zypper"
    ]
   },
@@ -177,7 +219,19 @@
    ]
   },
   "nixos": {
-   "present": []
+   "present": [
+    "crond",
+    "crontab",
+    "hostnamectl",
+    "localectl",
+    "modprobe",
+    "sysctl",
+    "systemctl",
+    "systemd-analyze",
+    "systemd-delta",
+    "timedatectl",
+    "udevadm"
+   ]
   },
   "alpine": {
    "present": [
@@ -185,6 +239,10 @@
     "crond",
     "crontab",
     "modprobe",
+    "openrc",
+    "rc-service",
+    "rc-status",
+    "rc-update",
     "sysctl"
    ]
   }

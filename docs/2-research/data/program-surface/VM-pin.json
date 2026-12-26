@@ -38,7 +38,7 @@
    "template_url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/releases/cloud/alpine-3.24.4-aarch64-cloudinit-r0.qcow2",
    "version": "3.24"
   },
-  "archlinux": {
+  "arch": {
    "arch": "aarch64",
    "built_image": {
     "builder": "harvest/vm/arch_img_build.sh",
@@ -218,7 +218,7 @@
    "template_abs": "/opt/homebrew/share/lima/templates/experimental/gentoo.yaml",
    "version": "rolling"
   },
-  "nixos": {
+  "nixos-26.11": {
    "arch": "aarch64",
    "built_image": {
     "builder": "harvest/vm/nixos_img_build.sh",
