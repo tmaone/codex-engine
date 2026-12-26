@@ -98,6 +98,39 @@ state-changers (`update-conf` walks `/etc` and rewrites config files, `update-ke
 `setup-*`); the busiest open item is the busybox multicall subcommand probe leaving the guest unable to
 bring sshd back on the next stop+start (see 2-R57 §11).
 
+## Surface probe (2-R65a, protocol 33)
+
+`surface_probe.py` executes the `system` catalogue (`SYSTEM-catalogue.json` 51 classes +
+`SYSTEM-enumerators.json` 448) against one family and writes the exhaustiveness proof:
+universe census, coverage diff, negatives, mode declared (§4 of protocol 33).
+
+```
+python3 harvest/vm/surface_probe.py --family ubuntu-26.04 --snapshot ubuntu-26.04-arm64-2026-12-26
+python3 harvest/vm/surface_probe.py --family macos-27.3 --snapshot macos-27.3-arm64-2026-12-25   # local, no sudo
+python3 harvest/vm/surface_probe.py --family <id> --snapshot <snap> --organize-only               # re-derive census
+python3 harvest/vm/surface_report_data.py            # fold pilots → docs/2-research/data/program-surface/SURFACE-2R65a.json
+python3 claims/migrate_surface.py                    # census T2 + files T3 + negatives absent T2 → ledger
+```
+
+* One generated `sh` script per class runs on the guest (`limactl shell`, `sudo -n` for the
+  catalogue's root-gated enumerators, `timeout -k 5 N`, output tar-pulled). The macOS host
+  runs each enumerator locally with `sh -c`; root-gated ones are residue (`ROOT-GATED.json`).
+* Placeholders (`<unit>`, `<name>`, `<dev>`, `<timer>`, …) are instantiated from the live
+  system or skipped and recorded; brace forms become an explicit loop; commands are checked
+  against a deny list (state changers, prompts, tracers, multi-GB producers); output is
+  bounded (8 MB/file) and redacted (hash-only shadow dump, private-key blocks, secret lines,
+  `defaults export` skips credential-like domains).
+* A non-root enumerator the guest refuses is retried once as root and flagged `elevated`.
+* Storage: `data/system/<snapshot>/surface/<class>/raw/<E-id>.{out,err,rc,meta.json}` +
+  `<class>/{census,diff,negatives}.json` + `_negatives/raw/N-xxxx.*` +
+  `SURFACE-{census,diff,negatives,run}.json` (+ `ROOT-GATED.json` on macOS).
+* Universes are counted per class from the enumerator that sizes it (`UNIVERSE` /
+  `UNIVERSE_MACOS` tables: rows, udev blocks, rules, GUIDs, lsblk JSON, passwd/group
+  field-count, pkaction blocks, wc-l last integer, comma list). `PAIRS` holds the classes
+  where two enumerators describe the same set (real set diffs).
+* Report: `docs/2-research/2-R65a-surface-probe-ubuntu-macos.md`. Batch b = `--family` for the
+  other 7 VMs, then `migrate_surface.py`.
+
 ## Cutover (2-R60): canonical ids, one snapshot per family, VM-sourced stores
 
 * **Family id = canonical id.** `FAMILIES` keys in `vmpin.py` are the canonical ids: `ubuntu-26.04`, `debian-13`,

@@ -20,6 +20,7 @@ from __future__ import annotations
 import argparse
 import collections
 import glob
+import hashlib
 import json
 import os
 import sys
@@ -33,6 +34,14 @@ import migrate_cards as MC  # noqa: E402
 REPO = L.REPO
 RELEASE = "2026-12-26"
 ETC_TYPES = {"f": "file", "d": "dir", "l": "symlink"}
+
+
+def sha_file(path: str) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for b in iter(lambda: fh.read(1 << 20), b""):
+            h.update(b)
+    return h.hexdigest()
 
 
 def groups(rel_file):
@@ -370,6 +379,86 @@ def parity_capabilities() -> dict:
     return out
 
 
+def parity_surface() -> dict:
+    """Loss parity of the 2-R65a surface probe → claims: every SURFACE-census class record,
+    every raw enumerator output and every absent check is one claim, with the value verbatim."""
+    rel = f"data/claims/surface/{RELEASE}.jsonl"
+    out = {"source": "surface", "snapshots": {}, "claims": 0, "census_claims": 0, "file_claims": 0,
+           "negative_claims": 0, "census_ok": 0, "files_ok": 0, "negatives_ok": 0, "mismatch": 0,
+           "samples": [], "fields": collections.Counter()}
+    claims = {"class": {}, "surface": {}, "absent": {}}
+    for c in L.read_ledger(rel):
+        out["claims"] += 1
+        f = c["qualifiers"].get("field")
+        out["fields"][f] += 1
+        if f == "surface_census":
+            claims["class"][(c["qualifiers"]["snapshot"], c["qualifiers"]["class"])] = c["value"]
+            out["census_claims"] += 1
+        elif f == "surface_file":
+            claims["surface"][(c["qualifiers"]["snapshot"], c["qualifiers"]["class"], c["qualifiers"]["enumerator"])] = (c["value"], c["source"]["record"])
+            out["file_claims"] += 1
+        elif f == "surface_negative":
+            claims["absent"].setdefault(c["qualifiers"]["snapshot"], []).append(c["value"])
+            out["negative_claims"] += 1
+            if c["value"] is None and c["vtype"] == "absent":
+                out["negatives_ok"] += 1
+    store_counts = {"classes": 0, "files": 0, "negatives": 0}
+    for snap in sorted(d for d in os.listdir(os.path.join(REPO, "data", "system"))
+                       if os.path.isdir(os.path.join(REPO, "data", "system", d, "surface"))):
+        sdir = os.path.join(REPO, "data", "system", snap, "surface")
+        cen = json.load(open(os.path.join(sdir, "SURFACE-census.json")))
+        snap_rec = {"classes": len(cen["classes"]), "files": 0, "negatives": 0, "census_ok": 0, "files_ok": 0}
+        for cls, rec in cen["classes"].items():
+            store_counts["classes"] += 1
+            got = claims["class"].get((snap, cls))
+            if got == rec:
+                snap_rec["census_ok"] += 1
+                out["census_ok"] += 1
+            else:
+                out["mismatch"] += 1
+                if len(out["samples"]) < 10:
+                    out["samples"].append({"census": cls, "snapshot": snap})
+        for cls in sorted(os.listdir(sdir)):
+            raw = os.path.join(sdir, cls, "raw")
+            if not os.path.isdir(raw):
+                continue
+            for fn in sorted(os.listdir(raw)):
+                if not fn.endswith(".meta.json"):
+                    continue
+                eid = fn[:-10]
+                outp = os.path.join(raw, eid + ".out")
+                if not os.path.exists(outp):
+                    continue
+                store_counts["files"] += 1
+                snap_rec["files"] += 1
+                got = claims["surface"].get((snap, cls, eid))
+                ok = False
+                if got:
+                    val, anchor = got
+                    if (val.get("path") == os.path.relpath(outp, REPO)
+                            and val.get("bytes") == os.path.getsize(outp)
+                            and anchor.get("sha256") == sha_file(outp)):
+                        ok = True
+                if ok:
+                    snap_rec["files_ok"] += 1
+                    out["files_ok"] += 1
+                else:
+                    out["mismatch"] += 1
+                    if len(out["samples"]) < 10:
+                        out["samples"].append({"file": os.path.relpath(outp, REPO)})
+        neg = json.load(open(os.path.join(sdir, "SURFACE-negatives.json")))
+        want = sum(1 for c in (neg.get("absent") or []) if c.get("kind") != "placeholder")
+        store_counts["negatives"] += want
+        snap_rec["negatives"] = want
+        out["snapshots"][snap] = snap_rec
+    out["fields"] = dict(out["fields"])
+    out["store"] = store_counts
+    out["counts_ok"] = (store_counts["classes"] == out["census_claims"] == out["census_ok"]
+                        and store_counts["files"] == out["file_claims"] == out["files_ok"]
+                        and store_counts["negatives"] == out["negative_claims"])
+    return out
+
+
 def parity_labels() -> dict:
     rel = f"data/claims/labels/{RELEASE}.jsonl"
     lm = json.load(open(os.path.join(REPO, "labels/short-label-map.json")))
@@ -397,7 +486,7 @@ def parity_labels() -> dict:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--stores", default="cards,docs,system,packages,capabilities,labels")
+    ap.add_argument("--stores", default="cards,docs,system,packages,capabilities,labels,surface")
     ap.add_argument("--out")
     a = ap.parse_args()
     want = set(a.stores.split(","))
@@ -422,6 +511,9 @@ def main():
     if "labels" in want:
         rep["labels"] = parity_labels()
         print("labels", rep["labels"])
+    if "surface" in want:
+        rep["surface"] = parity_surface()
+        print("surface", {k: v for k, v in rep["surface"].items() if k not in ("snapshots", "samples")})
     if a.out:
         with open(a.out, "w", encoding="utf-8") as fh:
             json.dump(rep, fh, indent=1, ensure_ascii=False)

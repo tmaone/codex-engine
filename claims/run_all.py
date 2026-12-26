@@ -26,6 +26,7 @@ import migrate_cards as MC  # noqa: E402
 import migrate_docs as MD  # noqa: E402
 import migrate_labels as ML  # noqa: E402
 import migrate_packages as MP  # noqa: E402
+import migrate_surface as MSURF  # noqa: E402
 import migrate_system as MS  # noqa: E402
 import migrate_capabilities as MCAP  # noqa: E402
 import parity as PAR  # noqa: E402
@@ -42,6 +43,7 @@ def migrate_all():
         ("docs", lambda: MD.run("docs")),
         ("docs-development", lambda: MD.run("docs-development")),
         ("system", MS.run),
+        ("surface", MSURF.run),
         ("packages", MP.run),
         ("capabilities", MCAP.run),
         ("labels", ML.run),
@@ -95,11 +97,12 @@ def main():
         rep["packages"] = PAR.parity_packages()
         rep["capabilities"] = PAR.parity_capabilities()
         rep["labels"] = PAR.parity_labels()
+        rep["surface"] = PAR.parity_surface()
         rep["summary"] = {
-            "stores": 6, "sources": 8,
+            "stores": 7, "sources": 9,
             "all_counts_ok": all(rep[k].get("counts_ok") for k in ("cards", "cards-development", "docs",
                                                                    "docs-development", "system", "packages",
-                                                                   "capabilities")),
+                                                                   "capabilities", "surface")),
             "mismatches": sum(rep[k].get("mismatch", 0) for k in rep if isinstance(rep[k], dict)),
         }
         with open(os.path.join(OUT, "CLAIMS-parity.json"), "w", encoding="utf-8") as fh:

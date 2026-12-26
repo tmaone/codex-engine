@@ -15,8 +15,14 @@ data/claims/_aux/cards-options-*.jsonl     (family, program, label, forms) writt
 ```
 
 Sources migrated in 2-R63: `cards`, `cards-development`, `docs`, `docs-development`, `system`,
-`packages`, `capabilities`, `labels` (release `2026-12-26`).  A source is re-ingested by release
+`packages`, `capabilities`, `labels` (release `2026-12-26`). A source is re-ingested by release
 and is **idempotent on `claim_id`**: re-running `run_all.py` adds 0 claims.
+
+Added in 2-R65a: `surface` — the system-surface probe (`harvest/vm/surface_probe.py`) outputs:
+per-class census records (`system:<family>:class/<class>`, T2), raw enumerator files
+(`system:<family>:surface/<class>/<E-id>`, T3, sha256 anchor on the `.out`), and negative
+checks (`system:<family>:absent/<class>/<id>`, value `absent`, T2). The `system` subject class
+(`system:<family>:<rest>`, protocol 33 §7) is registered in `claimlib.SUBJECT_CLASSES`.
 
 ## Claim record (§4)
 
@@ -61,10 +67,11 @@ Core ontology of protocol 28 §4.1 plus:
 | `migrate_cards.py` | cards + cards-development → program claims (also writes the option index for labels) |
 | `migrate_docs.py` | docs + docs-development → doc claims |
 | `migrate_system.py` | services.jsonl + etc-tree.tsv → service / config claims |
+| `migrate_surface.py` | `data/system/*/surface/` → census (T2), raw files (T3), negatives absent (T2) |
 | `migrate_packages.py` | packages.jsonl + managers.json → package claims / manager-tool claims |
 | `migrate_capabilities.py` | CAP-gaps / CAP-classes / curated_bridges (+ matrix presence) → capability claims |
 | `migrate_labels.py` | `labels/short-label-map.json` → T5 `has_label` claims on option subjects |
-| `parity.py` | loss parity: reconstruct every record from its claims; counts vs stores |
+| `parity.py` | loss parity: reconstruct every record from its claims; counts vs stores (`parity_surface` checks the surface census/file/negative claims against `SURFACE-*.json` + the raw files) |
 | `validate.py` | schema, claim_id recomputation, anchor resolution (existence + sha256 + line), orphans, licence |
 | `run_all.py` | migrate → re-ingest (idempotence) → parity → validate → `docs/2-research/data/claims/CLAIMS-*.json` |
 

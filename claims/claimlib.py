@@ -50,6 +50,7 @@ LIC = {
     "etc-observed": "host-observation (T3 /etc tree; factual state, NOASSERTION)",
     "package": "package-manifest (T4 vendor package DB; per-package licence in the record's `license`)",
     "curated": "MIT OR Apache-2.0 (project-curated T5, codex-engine repository)",
+    "surface": "host-observation (T2/T3 system surface probe; factual state, NOASSERTION)",
 }
 
 # Predicate ontology.  value = (group, allowed vtypes, origin)
@@ -120,7 +121,7 @@ ORIGIN_OF = {p: v[2] for p, v in PREDICATES.items()}
 
 # ---------------------------------------------------------------- subject ids (protocol 28 §8)
 SUBJECT_CLASSES = ["program", "option", "env", "config", "knob", "package", "doc", "capability",
-                   "service", "intent", "verb", "err", "edge", "node", "ctx"]
+                   "service", "intent", "verb", "err", "edge", "node", "ctx", "system"]
 SUBJECT_RE = {
     "program": re.compile(r"^program:[a-z0-9][a-z0-9.\-]*:[^:\s]+(#[^:\s]+)?$"),
     "option": re.compile(r"^option:[^:\s]+:[^:\s]+:[^:\s]+$"),
@@ -131,6 +132,7 @@ SUBJECT_RE = {
     "doc": re.compile(r"^doc:[^:\s]+:[^:\s]+:.+$"),
     "capability": re.compile(r"^capability:[a-z0-9][a-z0-9\-]*$"),
     "service": re.compile(r"^service:[^:\s]+:.+$"),
+    "system": re.compile(r"^system:[^:\s]+:.+$"),
 }
 VALUE_KEYS_SKIP = ("value",)
 
