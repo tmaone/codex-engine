@@ -1,5 +1,43 @@
 {
  "pins": {
+  "alpine-3.24": {
+   "arch": "aarch64",
+   "codename": null,
+   "container_snapshot": "alpine-3.24-arm64-2026-12-23",
+   "container_snapshot_root": "container-extension",
+   "digest_source": "lima-template:sha512",
+   "distro": "alpine",
+   "doc_package_versions_expected": {
+    "man-pages": "6.18",
+    "mandoc": "1.14.6"
+   },
+   "doc_packages": [
+    "man-pages",
+    "mandoc"
+   ],
+   "docs_suppression_file": null,
+   "expected_version_id": "3.24",
+   "family": "alpine-3.24",
+   "frame_packages": [
+    "man-pages",
+    "mandoc",
+    "openrc"
+   ],
+   "image_file": "alpine-3.24.4-aarch64-cloudinit-r0.qcow2",
+   "image_url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/releases/cloud/alpine-3.24.4-aarch64-cloudinit-r0.qcow2",
+   "local_path": "data/vm/images/alpine-3.24.4-aarch64-cloudinit-r0.qcow2",
+   "owner": "apk",
+   "pinned_at": "2026-12-26",
+   "release": "rolling",
+   "release_date": null,
+   "resolved_by": "template-latest+resolved",
+   "sha256": "19635be325f3544d3dee458f1db437ecdca2d07dde8a30dd2b7569dbadf14f9a",
+   "size_bytes": 192020480,
+   "template": "alpine-3.24.yaml",
+   "template_abs": "/opt/homebrew/share/lima/templates/alpine-3.24.yaml",
+   "template_url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/releases/cloud/alpine-3.24.4-aarch64-cloudinit-r0.qcow2",
+   "version": "3.24"
+  },
   "archlinux": {
    "arch": "aarch64",
    "built_image": {
@@ -216,5 +254,5 @@
  },
  "protocol": "32 \u00a72",
  "round": "2-R52",
- "updated_at": "2026-12-26T03:17:17Z"
+ "updated_at": "2026-12-26T03:38:11Z"
 }

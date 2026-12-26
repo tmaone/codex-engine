@@ -15,10 +15,16 @@ FACTS="$OUT/vm-facts.tsv"
 fact() { printf '%s\t%s\n' "$1" "$2" >>"$FACTS"; }
 
 # ---- init identity (protocol 32 §5 check 1) ---------------------------------
-ps -p 1 -o pid,comm,args >"$M/vm-init.txt" 2>&1
-INIT=$(ps -p 1 -o comm= 2>/dev/null | tr -d ' ')
+# /proc/1/comm is the init identity on every Linux: busybox `ps` (alpine) has no -p option
+{
+  if ps -p 1 -o pid,comm,args >/dev/null 2>&1; then ps -p 1 -o pid,comm,args 2>&1; else ps -o pid,comm,args 2>&1 | head -4; fi
+  printf 'proc1_comm\t%s\n' "$(cat /proc/1/comm 2>/dev/null)"
+  printf 'proc1_cmdline\t%s\n' "$(tr '\0' ' ' < /proc/1/cmdline 2>/dev/null)"
+} >"$M/vm-init.txt" 2>&1
+INIT=$(cat /proc/1/comm 2>/dev/null | tr -d ' ')
 fact init "$INIT"
 if command -v systemctl >/dev/null 2>&1; then
+  fact init_manager "systemd"
   systemctl is-system-running >"$M/vm-system-running.txt" 2>&1
   fact systemd_state "$(cat "$M/vm-system-running.txt")"
   systemctl --version | head -2 >"$M/vm-systemctl-version.txt" 2>&1
@@ -35,7 +41,21 @@ if command -v systemctl >/dev/null 2>&1; then
   systemctl show --no-pager systemd-journald.service >"$M/vm-systemctl-show-systemd-journald.txt" 2>&1 || true
 fi
 if command -v rc-status >/dev/null 2>&1; then
+  # OpenRC (alpine): the VM's real service manager — no systemd on the image at all.  State is
+  # the runlevel view: `rc-status --all` lists every started/stopped service; `rc-status
+  # --crashed` is ALSO kept but is not the state source — on the alpine cloud image it lists
+  # chronyd/syslog/acpid (started in two runlevels, daemonised via start-stop-daemon) while
+  # `--all` shows them started.  openrc_state = running unless some service shows "crashed".
   rc-status --all >"$M/vm-rc-status.txt" 2>&1 || true
+  rc-status --crashed >"$M/vm-rc-crashed.txt" 2>&1 || true
+  openrc --version >"$M/vm-openrc-version.txt" 2>&1 || true
+  fact init_manager "openrc"
+  fact openrc_version "$(head -1 "$M/vm-openrc-version.txt")"
+  _started=$(grep -c 'started' "$M/vm-rc-status.txt" 2>/dev/null)
+  _crashed=$(grep -c 'crashed' "$M/vm-rc-status.txt" 2>/dev/null)
+  fact services_started "${_started:-0}"
+  fact services_crashed "${_crashed:-0}"
+  if [ "${_crashed:-0}" -gt 0 ]; then fact openrc_state "degraded"; else fact openrc_state "running"; fi
 fi
 # ---- kernel ----------------------------------------------------------------
 uname -a >"$M/vm-uname.txt" 2>&1
@@ -87,6 +107,13 @@ case "$OWNER" in
     pacman -Slq 2>/dev/null | LC_ALL=C sort -u | wc -l | tr -d ' ' >"$M/vm-repo-pkgnames-count.txt"
     fact installed_packages "$(cat "$M/vm-installed-count.txt")"
     fact repo_pkg_names "$(cat "$M/vm-repo-pkgnames-count.txt")"
+    ;;
+  apk)
+    apk info -v 2>/dev/null | wc -l | tr -d ' ' >"$M/vm-installed-count.txt"
+    apk search -q 2>/dev/null | LC_ALL=C sort -u | wc -l | tr -d ' ' >"$M/vm-repo-pkgnames-count.txt"
+    fact installed_packages "$(cat "$M/vm-installed-count.txt")"
+    fact repo_pkg_names "$(cat "$M/vm-repo-pkgnames-count.txt")"
+    fact apk_version "$(apk --version 2>/dev/null | head -1)"
     ;;
 esac
 # ---- block devices / filesystem -------------------------------------------

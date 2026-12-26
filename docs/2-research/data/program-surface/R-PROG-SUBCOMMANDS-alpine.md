@@ -1,10 +1,10 @@
 # R-PROG-SUBCOMMANDS-alpine — subcommand help pass (phase 2, alpine)
 
-**Snapshot:** `data/programs/alpine-3.24-arm64-2026-12-23/` (git-ignored) · **Protocol:** `docs/3-implementation/22-program-surface-dataset-protocol.md` §4 step 4, §11 (subcommands: not capped)
+**Snapshot:** `data/programs/alpine-3.24-arm64-2026-12-26/` (git-ignored) · **Protocol:** `docs/3-implementation/22-program-surface-dataset-protocol.md` §4 step 4, §11 (subcommands: not capped)
 **Harness:** `harvest/{extract_subcommands.py, organize_subcommands.py, probe_subcommands.sh, run_subcommands.sh, subcommands_report.py}`
 
 ```
-sh harvest/run_subcommands.sh alpine alpine:3.24 none data/programs/alpine-3.24-arm64-2026-12-23
+sh harvest/run_subcommands.sh alpine <image> none data/programs/alpine-3.24-arm64-2026-12-26
 ```
 
 Same image, same `prep-alpine.sh` as the phase-1 harvest, fresh container (`sub-alpine`), then the
@@ -41,38 +41,44 @@ in-container probe `probe_subcommands.sh` (1 s timeout, stdin `/dev/null`, `ulim
 
 | metric | value |
 |---|---|
-| programs with a help capture | 302 |
-| programs with a command list (candidates found) | 4 |
-| candidate subcommands | 303 |
-| — from multicall applet runs (busybox) | 297 |
-| — from command tables / usage alternations | 6 |
-| programs probed | 4 |
-| depth-1 nodes probed | 276 |
-| depth-1 probes (4 forms each) | 1104 |
-| depth-2 nodes probed | 3 |
-| depth-2 probes | 12 |
-| probes total | 1116 |
-| depth-1 nodes with a help-like hit (≥1 of 4 forms) | 266 |
-| depth-2 nodes with a help-like hit | 0 |
-| help-like probes (form level) | 538 / 0 |
-| depth-1 nodes that expanded to a depth-2 list | 1 |
-| depth-2 candidates probed | 3 |
+| programs with a help capture | 528 |
+| programs with a command list (candidates found) | 10 |
+| candidate subcommands | 328 |
+| — from multicall applet runs (busybox, cloud-init) | 306 |
+| — from command tables / usage alternations | 22 |
+| programs probed | 10 |
+| depth-1 nodes probed | 300 |
+| depth-1 probes (4 forms each) | 1200 |
+| depth-2 nodes probed | 11 |
+| depth-2 probes | 44 |
+| probes total | 1244 |
+| depth-1 nodes with a help-like hit (≥1 of 4 forms) | 290 |
+| depth-2 nodes with a help-like hit | 8 |
+| help-like probes (form level) | 624 / 30 |
+| depth-1 nodes that expanded to a depth-2 list | 3 |
+| depth-2 candidates probed | 11 |
 | timeouts (rc 124) | 0 |
-| probes empty on both streams | 44 |
-| probes truncated at 256 KiB | 1 |
+| probes empty on both streams | 61 |
+| probes truncated at 256 KiB | 0 |
 
 ## Top programs by probed subcommand nodes
 
 | program | depth-1 nodes | nodes with help-like output | depth-2 nodes | depth-2 nodes with help-like output | kind |
 |---|---|---|---|---|---|
 | `busybox` | 270 | 263 | 3 | 0 | multicall |
+| `cloud-init` | 10 | 10 | 8 | 8 | multicall |
+| `ifupdown` | 5 | 5 | 0 | 0 |  |
+| `e4crypt` | 4 | 4 | 0 | 0 |  |
 | `brctl` | 3 | 0 | 0 | 0 |  |
+| `jsonschema` | 2 | 2 | 0 | 0 |  |
+| `jsonschema-3` | 2 | 2 | 0 | 0 |  |
 | `route` | 2 | 2 | 0 | 0 |  |
+| `kmod` | 1 | 1 | 0 | 0 |  |
 | `rfkill` | 1 | 1 | 0 | 0 |  |
 
 All programs with a command list (depth-1 nodes probed / nodes with help-like output):
 
-`busybox` 270/263, `brctl` 3/0, `route` 2/2, `rfkill` 1/1
+`busybox` 270/263, `cloud-init` 10/10, `ifupdown` 5/5, `e4crypt` 4/4, `brctl` 3/0, `jsonschema` 2/2, `jsonschema-3` 2/2, `route` 2/2, `kmod` 1/1, `rfkill` 1/1
 
 ## Failures and caveats
 
@@ -83,7 +89,7 @@ All programs with a command list (depth-1 nodes probed / nodes with help-like ou
   processes and are safe to skip: `killall5` and `linuxrc` (busybox init alias — `busybox linuxrc -h`
   halted the probe shell in the first Ubuntu run; the probe checks the deny list on the subcommand token too).
 - 1 programs had candidates but **no** help-like output on any of the 4 forms: `brctl` (3).
-- Timeouts (rc 124): 0 probes; empty on both streams: 44 probes.
+- Timeouts (rc 124): 0 probes; empty on both streams: 61 probes.
 - Multicall programs (`busybox`, `coreutils`) contribute applet names parsed from the comma-separated
   `Currently defined functions:` block; `busybox <applet> --help` is applet help, not a subcommand tree,
   and is reported as `multicall` above so it can be excluded from subcommand statistics.

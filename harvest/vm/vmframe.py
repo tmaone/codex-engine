@@ -33,8 +33,9 @@ ARCH_RE = re.compile(r"^(noarch|aarch64|x86_64|arm64|i686|ppc64le|s390x|riscv64|
 
 def installed(path):
     """name -> version of the installed set.  Understands dpkg (4 cols, Status last),
-    apt (2 cols), rpm (`rpm -qa --qf '%{NAME}\\t%{VERSION}-%{RELEASE}\\t%{ARCH}\\t%{VENDOR}'`)
-    and pacman (`pacman -Q`: `name version`, whitespace separated)."""
+    apt (2 cols), rpm (`rpm -qa --qf '%{NAME}\\t%{VERSION}-%{RELEASE}\\t%{ARCH}\\t%{VENDOR}'`),
+    pacman (`pacman -Q`: `name version`, whitespace separated) and apk (`apk info -v`:
+    one `name-version-release` token per line — the alpine container frame)."""
     out = {}
     for line in open(path, encoding="utf-8", errors="replace"):
         line = line.rstrip("\n")
@@ -43,6 +44,12 @@ def installed(path):
         p = line.split("\t")
         if len(p) == 1:
             p = line.split()          # pacman -Q: "name version"
+            if len(p) == 1:
+                # apk `apk info -v`: "busybox-1.37.0-r31" (name-version-rN)
+                m = re.match(r"^(.+?)-([^-]+-r\d+)$", p[0])
+                if m:
+                    out[m.group(1)] = m.group(2)
+                continue
         if len(p) < 2:
             continue
         if ("install ok installed" in line or len(p) == 2 or p[-1].startswith("ii")
@@ -60,7 +67,12 @@ def main():
     if not csnap:
         print(json.dumps({"target": None, "verdict": "no-container-snapshot"}))
         return
-    cfile = os.path.join(REPO, "data", "programs", csnap, "os", "package-db", "packages.tsv")
+    cfile = os.path.join(REPO, "data", pins.get("container_snapshot_root") or "programs", csnap,
+                         "os", "package-db", "packages.tsv")
+    if not os.path.isfile(cfile):
+        cfile = os.path.join(REPO, "data", "programs", csnap, "os", "package-db", "packages.tsv")
+    if not os.path.isfile(cfile):
+        cfile = os.path.join(REPO, "data", "container-extension", csnap, "os", "package-db", "packages.tsv")
     c = installed(cfile)
     v = installed(vm_tsv)
     # documented container-image-only packages (harvest/vm/frame_exclusions.json): the container

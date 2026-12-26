@@ -102,7 +102,16 @@ FAMILIES = {
     "alpine-3.24": {
         "distro": "alpine", "version": "3.24", "owner": "apk",
         "template": "alpine-3.24.yaml", "expected_version_id": "3.24",
-        "container_snapshot": None, "frame_packages": [], "doc_packages": ["man-pages", "man-db"],
+        # container-extension snapshot (data/container-extension/, not data/programs/): the
+        # alpine minirootfs 3.24.4 frame = 18 packages, plus prep-alpine.sh's man-pages + mandoc
+        # (2-R45 docs) and the 2-R49 openrc supplemental install (apk add openrc)
+        "container_snapshot": "alpine-3.24-arm64-2026-12-23",
+        "container_snapshot_root": "container-extension",
+        "frame_packages": ["man-pages", "mandoc", "openrc"],
+        "doc_packages": ["man-pages", "mandoc"],
+        "doc_package_versions_expected": {"man-pages": "6.18", "mandoc": "1.14.6"},
+        # alpine-cloudimages ships docs (no doc-strip option in apk); nothing to override
+        "docs_suppression_file": None,
     },
     "archlinux": {
         "distro": "arch", "version": "rolling", "owner": "pacman",
@@ -404,6 +413,7 @@ def cmd_pin(family, update=False, no_download=False):
             "size_bytes": os.path.getsize(local), "release": release, "release_date": release_date,
             "pinned_at": now()[:10], "expected_version_id": cfg.get("expected_version_id"),
             "container_snapshot": cfg.get("container_snapshot"),
+            "container_snapshot_root": cfg.get("container_snapshot_root"),
             "frame_packages": cfg.get("frame_packages", []),
             "doc_packages": cfg.get("doc_packages", []),
             "doc_package_versions_expected": cfg.get("doc_package_versions_expected", {}),

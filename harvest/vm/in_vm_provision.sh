@@ -236,7 +236,41 @@ pacman)
     apt_step quiet mandb --quiet
   fi
   ;;
-apk|emerge)
+apk)
+  # ---- Alpine Linux (apk; owner = apk, apk-tools 3): the alpine-cloudimage aarch64 image is
+  # minimal — 211 packages as shipped, init = busybox `init` under OpenRC, and NO /usr/share/man
+  # at all.  apk has no doc-stripping option: there is nothing to un-exclude and no base
+  # reinstall; docs arrive with the packages that ship them (harvest/prep-alpine.sh: man-pages
+  # mandoc; 2-R49: openrc is the service manager in the VM, the container needed `apk add openrc`).
+  apk --version 2>&1 | head -1 >"$OUT/meta/pkgmgr"
+  apk info -v 2>/dev/null | LC_ALL=C sort >"$OUT/meta/packages_before.tsv"
+  apk info 2>/dev/null | LC_ALL=C sort -u >"$OUT/meta/base_packages.txt"
+  echo "base packages: $(grep -c '' "$OUT/meta/packages_before.tsv")"
+  # as shipped: man pages present before any install (0 on this image)
+  cp /etc/apk/repositories "$OUT/meta/apk-repositories.txt" 2>/dev/null || true
+  apt_step show apk update
+  apt_step quiet apk add --no-cache $(cat "$HARVEST_DIR/frame_packages.txt") $(cat "$HARVEST_DIR/doc_packages.txt")
+  apk info -v 2>/dev/null | LC_ALL=C sort >"$OUT/meta/packages.tsv"
+  # descriptions: `apk info` is the installed name list on apk-tools 3 (as in the container
+  # harvest, in_container.sh apk arm: apk info > descriptions.tsv); `apk list --installed`
+  # carries origin/licence per package for the packages layer.
+  apk info 2>/dev/null | LC_ALL=C sort >"$OUT/meta/descriptions.tsv"
+  apk list --installed 2>/dev/null | LC_ALL=C sort >"$OUT/meta/apk-list-installed.txt"
+  : >"$OUT/meta/versions.tsv"
+  for p in $(cat "$HARVEST_DIR/frame_packages.txt") $(cat "$HARVEST_DIR/doc_packages.txt"); do
+    v=$(apk list --installed "$p" 2>/dev/null | head -1 | awk '{print $1}' | sed "s/^$p-//")
+    printf '%s\t%s\n' "$p" "${v:-absent}" >>"$OUT/meta/versions.tsv"
+  done
+  # available package names in the configured repositories (main + community indexes)
+  apk search -q 2>/dev/null | LC_ALL=C sort -u >"$OUT/meta/repo_pkgnames.txt"
+  wc -l <"$OUT/meta/repo_pkgnames.txt" | tr -d ' ' >"$OUT/meta/apt_pkgnames_count.txt"
+  cp "$OUT/meta/repo_pkgnames.txt" "$OUT/meta/apt_pkgnames.txt" 2>/dev/null || true
+  # mandoc's index rebuild (makewhatis) when mandoc is installed
+  if command -v makewhatis >/dev/null 2>&1; then
+    apt_step quiet makewhatis
+  fi
+  ;;
+emerge)
   echo "PROVISION-FAIL: owner $OWNER not implemented yet (this branch is filled in the family's migration task)"
   exit 3
   ;;

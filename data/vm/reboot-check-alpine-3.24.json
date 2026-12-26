@@ -1,0 +1,23 @@
+{
+ "at": "2026-12-26T04:52:00Z",
+ "boot": "vz direct kernel boot (cloud image, root=LABEL=/ on /dev/vda2, initrd=\\initramfs-virt); /boot holds 1 boot entry and is masked by a tmpfs in a private mount namespace during the sweep (harvest/vm/in_vm_maskboot.sh); boot-config changes by the sweep: 0",
+ "family": "alpine-3.24",
+ "init": "init",
+ "init_manager": "openrc",
+ "kernel": "6.18.60-0-virt",
+ "openrc_version": "openrc (OpenRC) 0.63.2",
+ "openrc_state": "running",
+ "services_started": 28,
+ "services_crashed": 0,
+ "installed_packages": 213,
+ "man_files": 1481,
+ "post_provision_reboot": "state=running (openrc) kernel=6.18.60-0-virt (PROV_REBOOT=1)",
+ "vm": "codex-alpine-3.24",
+ "what": "post-provision reboot check plus two clean stop+start cycles of the provisioned VM (state=running, 28 OpenRC services started, 0 crashed). The VM instance left present is a fresh provision of the pinned image (same 213-package frame, 1,481 man files) booted twice and trimmed after the trim stage. See 2-R57 section 1.7: the guest that produced the snapshot did not come back on sshd after a stop+start following the busybox multicall subcommand probe (root, 1,080 applet probes); bisected to that probe (the program sweep alone reboots clean, and `busybox addgroup help` / `add-shell help` / `depmod --help` alone reboot clean) — the cause inside the busybox applet sweep is not identified yet and is listed as an open item.",
+ "verification": {
+  "program_sweep_only_then_reboot": "ok (READY, kernel 6.18.60-0-virt)",
+  "busybox_subcommand_probe_then_reboot": "sshd unreachable after stop+start (deterministic, 3/3)",
+  "/etc diff after the busybox probe": "only /etc/group, /etc/passwd, /etc/shadow backups and the group `help` (busybox addgroup help); /etc/resolv.conf (cloud-init); nothing else in /etc changed",
+  "addgroup/add-shell/depmod --help only then reboot": "ok (READY, kernel 6.18.60-0-virt)"
+ }
+}

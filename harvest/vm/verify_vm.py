@@ -63,6 +63,21 @@ def page_key(fname):
     return f
 
 
+def container_dir(pins):
+    """The container snapshot a VM snapshot is verified against.  Most families keep it under
+    data/programs/; the alpine-3.24 container snapshot lives in data/container-extension/
+    (pins.container_snapshot_root = "container-extension")."""
+    csnap = pins.get("container_snapshot")
+    if not csnap:
+        return None
+    roots = [pins.get("container_snapshot_root") or "programs", "programs"]
+    for r in dict.fromkeys(roots):
+        p = os.path.join(REPO, "data", r, csnap)
+        if os.path.isdir(p):
+            return p
+    return os.path.join(PROGRAMS, csnap)
+
+
 def pages_of(snap, sub=("os", "man")):
     root = os.path.join(snap, *sub)
     out = {}
@@ -85,7 +100,7 @@ def main():
     snap = os.path.abspath(sys.argv[2].rstrip("/"))
     pins = json.load(open(PINS))["pins"][family]
     csnap = pins.get("container_snapshot")
-    cdir = os.path.join(PROGRAMS, csnap) if csnap else None
+    cdir = container_dir(pins)
     d = json.load(open(os.path.join(snap, "_snapshot.json")))
     checks = []
     tables = {}
@@ -101,6 +116,11 @@ def main():
     sysfacts = d.get("os_layer", {}).get("system_facts") or {}
     init = (sysfacts.get("init") or "").strip()
     sstate = (sysfacts.get("systemd_state") or "").strip()
+    # non-systemd init (alpine: OpenRC, PID 1 = busybox `init`, no systemd at all): the service
+    # manager identity + state are recorded as init_manager / openrc_state instead
+    init_mgr = (sysfacts.get("init_manager") or ("systemd" if sstate else "")).strip()
+    ostate = (sysfacts.get("openrc_state") or "").strip()
+    boot_state = sstate if init_mgr == "systemd" else ostate
     c_prog = json.load(open(os.path.join(cdir, "_snapshot.json"))) if cdir else {}
     prog_floor = c_prog.get("programs_total") or 0
     n_prog = d.get("programs_total") or 0
@@ -109,11 +129,13 @@ def main():
     svc = (sv.get("services") or {}) if isinstance(sv.get("services"), dict) else {}
     n_svc = svc.get("total") or 0
     add("non_empty", n_prog >= prog_floor and n_prog > 0 and n_docs > 0 and n_svc > 0
-        and init == "systemd" and sstate in ("running", "degraded", "starting"),
-        "programs %d (floor %d), docs pages %d, services %d, init=%s, systemd=%s"
-        % (n_prog, prog_floor, n_docs, n_svc, init or "?", sstate or "?"),
+        and (init == "systemd" or init_mgr in ("openrc", "runit", "sysvinit"))
+        and boot_state in ("running", "degraded", "starting"),
+        "programs %d (floor %d), docs pages %d, services %d, init=%s (%s), state=%s"
+        % (n_prog, prog_floor, n_docs, n_svc, init or "?", init_mgr or "?", boot_state or "?"),
         programs=n_prog, programs_floor=prog_floor, docs_pages=n_docs, services=n_svc,
-        init=init, systemd_state=sstate, kernel=sysfacts.get("kernel"))
+        init=init, init_manager=init_mgr, systemd_state=sstate, openrc_state=ostate,
+        kernel=sysfacts.get("kernel"))
 
     # ---------------------------------------------------------------- 2 superset (names + pages)
     def prog_names(path):
@@ -435,11 +457,21 @@ def main():
     areas = d.get("os_layer", {}).get("system_areas") or {}
     need = ["state", "kernel", "devices", "network", "logging", "pam", "time", "packages", "etc-extra"]
     missing_areas = [a for a in need if not (areas.get(a) or {}).get("files")]
-    req_facts = ["init", "systemd_state", "kernel", "cmdline", "modules_loaded", "modprobe_files",
-                 "udev_rule_files", "sysctl_keys", "pam_profiles", "pam_modules", "timezone",
-                 "locales_available", "installed_packages", "apt_pkgnames"]
-    empty_facts = [k for k in req_facts if not sysfacts.get(k)
-                   and not (k == "apt_pkgnames" and sysfacts.get("repo_pkg_names"))]
+    req_facts = ["init", "kernel", "cmdline", "modules_loaded", "modprobe_files",
+                 "udev_rule_files", "sysctl_keys", "timezone", "installed_packages"]
+    empty_facts = [k for k in req_facts if not sysfacts.get(k)]
+    # init state: systemd_state for systemd distros, openrc_state for OpenRC (alpine)
+    if not (sysfacts.get("systemd_state") or sysfacts.get("openrc_state")):
+        empty_facts.append("systemd_state|openrc_state")
+    # PAM is absent on some images (alpine): the auth stack is then recorded as a fact instead
+    if not (sysfacts.get("pam_profiles") and sysfacts.get("pam_modules")) and not sysfacts.get("auth_stack"):
+        empty_facts.append("pam_profiles/pam_modules")
+    # locales: musl images ship no locale archive (fact locale_support / locales_available)
+    if not (sysfacts.get("locales_available") or sysfacts.get("locale_support")):
+        empty_facts.append("locales_available")
+    # package-name universe: apt_pkgnames (dpkg) or repo_pkg_names (rpm/pacman/apk)
+    if not (sysfacts.get("apt_pkgnames") or sysfacts.get("repo_pkg_names")):
+        empty_facts.append("apt_pkgnames|repo_pkg_names")
     add("system_layer", not missing_areas and not empty_facts,
         "areas %d/%d (missing %s), facts missing %s, etc_extra_entries %s"
         % (len(need) - len(missing_areas), len(need), missing_areas, empty_facts,
@@ -454,7 +486,8 @@ def main():
         "verified_at": now(), "ok": not blocking, "blocking": blocking,
         "checks": checks, "tables": tables,
         "summary": {"programs": n_prog, "docs_pages": n_docs, "services": n_svc,
-                    "init": init, "systemd_state": sstate, "kernel": sysfacts.get("kernel"),
+                    "init": init, "init_manager": init_mgr, "systemd_state": sstate,
+                    "openrc_state": ostate, "kernel": sysfacts.get("kernel"),
                     "manifest_files": (json.load(open(mf)).get("files_count") if os.path.isfile(mf) else 0)},
     }
     os.makedirs(DATA_VM, exist_ok=True)

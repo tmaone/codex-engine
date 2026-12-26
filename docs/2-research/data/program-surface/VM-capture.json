@@ -1,5 +1,195 @@
 {
  "families": {
+  "alpine-3.24": {
+   "capture_date": "2026-12-26",
+   "curated_bytes": 40754901,
+   "docs": {
+    "completions_attached": 0,
+    "doc_files": 0,
+    "info": 0,
+    "os_man_pages": 3086,
+    "parse_ready": true,
+    "sections": {
+     "man1": 18,
+     "man2": 514,
+     "man2const": 341,
+     "man2type": 6,
+     "man3": 1720,
+     "man3attr": 4,
+     "man3const": 18,
+     "man3head": 2,
+     "man3type": 87,
+     "man4": 40,
+     "man5": 158,
+     "man6": 1,
+     "man7": 169,
+     "man8": 8
+    }
+   },
+   "family": "alpine-3.24",
+   "finished": "2026-12-26T04:20:40Z",
+   "packages": {
+    "apt_manual": null,
+    "apt_pkgnames": null,
+    "installed": "213",
+    "repo_pkg_names": "28567"
+   },
+   "pin": {
+    "image_url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/releases/cloud/alpine-3.24.4-aarch64-cloudinit-r0.qcow2",
+    "release": "rolling",
+    "release_date": null,
+    "sha256": "19635be325f3544d3dee458f1db437ecdca2d07dde8a30dd2b7569dbadf14f9a",
+    "template": "alpine-3.24.yaml"
+   },
+   "programs": {
+    "added_for_docs": 11,
+    "help_forms": 10,
+    "owner_db": "apk",
+    "system_internal": 109,
+    "total": 594,
+    "unique_names": 594,
+    "with_help_capture": 528,
+    "with_man": 60
+   },
+   "protocol": "32 \u00a74 (capture)",
+   "raw_bytes": 21014561,
+   "recorded_at": "2026-12-26T04:21:03Z",
+   "round": "2-R52",
+   "services": {
+    "by_manager": {
+     "openrc": 63
+    },
+    "etc": {
+     "bytes": 1319475,
+     "content_copied": 302,
+     "entries": 352,
+     "files": 313,
+     "restricted": 6,
+     "symlinks": 39,
+     "top_dirs": {
+      "acpi": 1,
+      "alpine-release": 1,
+      "apk": 5,
+      "busybox-paths.d": 1,
+      "chrony": 1,
+      "cloud": 18,
+      "conf.d": 30,
+      "crontabs": 1,
+      "dhcpcd.conf": 1,
+      "doas.conf": 1,
+      "doas.d": 1,
+      "init.d": 64,
+      "logrotate.d": 4,
+      "mkinitfs": 63,
+      "modprobe.d": 3,
+      "network": 4,
+      "pam.d": 7,
+      "profile.d": 4,
+      "runlevels": 26,
+      "security": 9,
+      "ssh": 11,
+      "ssl": 6,
+      "ssl1.1": 2,
+      "sudoers.d": 2,
+      "terminfo": 41
+     }
+    },
+    "recorded": 63,
+    "units_extract": {
+     "dirs": 25,
+     "files": 127,
+     "skipped": 0,
+     "symlinks": 33
+    }
+   },
+   "snapshot": "alpine-3.24-arm64-2026-12-26",
+   "source": "vm",
+   "started": "2026-12-26T04:19:58Z",
+   "subcommands": {
+    "depth2_candidates": 11,
+    "depth2_nodes_with_candidates": 3,
+    "depth2_tasks_pending": 0,
+    "empty_all_streams": 61,
+    "help_like_depth1": 624,
+    "help_like_depth2": 30,
+    "nodes_depth1": 300,
+    "nodes_depth1_with_any_help_like": 290,
+    "nodes_depth2": 11,
+    "nodes_depth2_with_any_help_like": 8,
+    "probes_depth1": 1200,
+    "probes_depth2": 44,
+    "programs_probed": 10,
+    "records": 1244,
+    "timeouts": 0,
+    "truncated": 0
+   },
+   "system": {
+    "areas": {
+     "devices": {
+      "bytes": 8956,
+      "entries": 8,
+      "files": 8
+     },
+     "etc-extra": {
+      "bytes": 504353,
+      "entries": 4,
+      "files": 146
+     },
+     "kernel": {
+      "bytes": 46730,
+      "entries": 11,
+      "files": 11
+     },
+     "logging": {
+      "bytes": 1717,
+      "entries": 4,
+      "files": 4
+     },
+     "network": {
+      "bytes": 2523,
+      "entries": 11,
+      "files": 11
+     },
+     "packages": {
+      "bytes": 471212,
+      "entries": 10,
+      "files": 14
+     },
+     "pam": {
+      "bytes": 4885,
+      "entries": 10,
+      "files": 10
+     },
+     "state": {
+      "bytes": 9673,
+      "entries": 16,
+      "files": 16
+     },
+     "time": {
+      "bytes": 370,
+      "entries": 5,
+      "files": 5
+     }
+    },
+    "cmdline": "initrd=\\\\initramfs-virt root=LABEL=/ modules=sd-mod,usb-storage,ext4,gpio_pl061,ena,gve,mana console=ttyS0,115200n8 console=ttyAMA0,115200n8 console=tty0 autodetect_serial=setconsole=[Aa]mazon,Google,dmi.chassis_asset_tag=^(7783-7084-3265-9085-8269-3286-77|OracleCloud[.]com)$ ",
+    "etc_extra_entries": "206",
+    "init": "init",
+    "kernel": "6.18.60-0-virt",
+    "locale": "",
+    "locales_available": "musl (C.UTF-8/POSIX built in; no locale archive)",
+    "modprobe_files": "3",
+    "modules_loaded": "100",
+    "net_interfaces": "3",
+    "pam_modules": "41",
+    "pam_profiles": "7",
+    "sys_class_count": "33",
+    "sysctl_keys": "1072",
+    "systemd_state": null,
+    "timezone": "/usr/share/zoneinfo/Europe/Stockholm",
+    "udev_rule_files": "1"
+   },
+   "vm": "codex-alpine-3.24"
+  },
   "archlinux": {
    "capture_date": "2026-12-26",
    "curated_bytes": 603557788,
@@ -955,5 +1145,5 @@
  },
  "protocol": "32",
  "round": "2-R52",
- "updated_at": "2026-12-26T03:30:36Z"
+ "updated_at": "2026-12-26T04:21:03Z"
 }

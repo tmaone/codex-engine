@@ -26,6 +26,7 @@ package_available() {
             dnf -q list --available "$1" >/dev/null 2>&1 || dnf -q list --installed "$1" >/dev/null 2>&1
           fi ;;
     pacman) pacman -Si "$1" >/dev/null 2>&1 || pacman -Q "$1" >/dev/null 2>&1 ;;
+    apk)  apk info -e "$1" >/dev/null 2>&1 || apk search -q "$1" 2>/dev/null | grep -qx "$1" ;;
     *)    return 1 ;;
   esac
 }
@@ -35,6 +36,7 @@ pkg_version() {
     dpkg) dpkg-query -W -f='${Version}' "$1" 2>/dev/null || echo absent ;;
     rpm)  rpm -q --qf '%{VERSION}-%{RELEASE}' "$1" 2>/dev/null || echo absent ;;
     pacman) _v=$(pacman -Q "$1" 2>/dev/null | awk '{print $2}'); echo "${_v:-absent}" ;;
+    apk)  _v=$(apk list --installed "$1" 2>/dev/null | head -1 | awk '{print $1}' | sed "s/^$1-//"); echo "${_v:-absent}" ;;
     *)    echo absent ;;
   esac
 }
@@ -56,6 +58,11 @@ pkg_dump() {
       awk -F' : ' '/^Name[ ]*:/{n=$2} /^Description[ ]*:/{printf "%s\t%s\n", n, $2}' \
         "$OUT/meta/pkg-info.txt" | LC_ALL=C sort >"$OUT/meta/descriptions.tsv" 2>/dev/null || true
       ;;
+    apk)
+      apk info -v 2>/dev/null | LC_ALL=C sort >"$OUT/meta/packages.tsv"
+      apk info 2>/dev/null | LC_ALL=C sort >"$OUT/meta/descriptions.tsv"
+      apk list --installed 2>/dev/null | LC_ALL=C sort >"$OUT/meta/apk-list-installed.txt"
+      ;;
   esac
 }
 
@@ -65,6 +72,7 @@ align_label() {
     dpkg) echo "apt-get install -y --no-install-recommends" ;;
     rpm)  if command -v zypper >/dev/null 2>&1; then echo "zypper -n install -y"; else echo "dnf install -y --setopt=install_weak_deps=False"; fi ;;
     pacman) echo "pacman -S --noconfirm --needed" ;;
+    apk) echo "apk add --no-cache" ;;
   esac
 }
 
@@ -98,6 +106,10 @@ if [ -s "$A/installable.txt" ]; then
       ;;
     pacman)
       pacman -S --noconfirm --needed $PKGS >>"$LOG" 2>&1
+      rc=$?
+      ;;
+    apk)
+      apk add --no-cache $PKGS >>"$LOG" 2>&1
       rc=$?
       ;;
     *) rc=3 ;;

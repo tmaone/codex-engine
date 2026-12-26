@@ -1,5 +1,46 @@
 {
  "families": {
+  "alpine-3.24": {
+   "at": "2026-12-26T04:46:58Z",
+   "disk_file_mib": {
+    "allocated_after": 267,
+    "allocated_before": 258,
+    "apparent": 28672,
+    "reclaimed": -9
+   },
+   "family": "alpine-3.24",
+   "fstrim_log": "data/vm/trim-alpine-3.24.fstrim.txt",
+   "instance_dir_mib": {
+    "after_fstrim_running": 286,
+    "after_stop": 287,
+    "before": 278,
+    "reclaimed": -9
+   },
+   "passes": [
+    {
+     "at": "2026-12-26T03:49:53Z",
+     "instance_dir_mib": {
+      "after_fstrim_running": 335,
+      "after_stop": 335,
+      "before": 335,
+      "reclaimed": 0
+     }
+    },
+    {
+     "at": "2026-12-26T04:46:58Z",
+     "instance_dir_mib": {
+      "after_fstrim_running": 286,
+      "after_stop": 287,
+      "before": 278,
+      "reclaimed": -9
+     }
+    }
+   ],
+   "protocol": "32 \u00a76 (trim)",
+   "round": "2-R52",
+   "vm": "codex-alpine-3.24",
+   "vm_state": "stopped (left present for iteration)"
+  },
   "archlinux": {
    "at": "2026-12-26T03:14:10Z",
    "disk_file_mib": {

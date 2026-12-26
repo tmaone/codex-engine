@@ -38,6 +38,32 @@ if command -v systemctl >/dev/null 2>&1; then
   cap 512 "$S/state/systemd-analyze-critical-chain.txt" systemd-analyze critical-chain
   fact systemd_state "$(cat "$S/state/is-system-running.txt" | head -1)"
   fact units_all "$(grep -c '\.service\|\.timer\|\.socket\|\.target\|\.mount\|\.path' "$S/state/systemctl-list-units.txt" 2>/dev/null)"
+elif command -v rc-status >/dev/null 2>&1; then
+  # OpenRC (alpine): no systemd at all.  PID 1 is busybox `init`; the service manager state is
+  # the runlevel view (rc-status --all / --crashed, rc-update show, rc-service --list) plus the
+  # init.d scripts and runlevel symlinks.  busybox ps has no -p: read /proc/1 directly.
+  { printf 'proc1_comm\t%s\n' "$(cat /proc/1/comm 2>/dev/null)"
+    printf 'proc1_cmdline\t%s\n' "$(tr '\0' ' ' < /proc/1/cmdline 2>/dev/null)"
+    ps -o pid,ppid,user,comm,args 2>&1 | head -8; } >"$S/state/init-ps.txt" 2>&1
+  cap 1024 "$S/state/rc-status-all.txt" rc-status --all
+  cap 256 "$S/state/rc-status-crashed.txt" rc-status --crashed
+  cap 512 "$S/state/rc-status-default.txt" rc-status default
+  cap 1024 "$S/state/rc-update-show.txt" rc-update show -v
+  cap 512 "$S/state/rc-service-list.txt" rc-service --list
+  cap 256 "$S/state/openrc-version.txt" openrc --version
+  ls /etc/init.d >"$S/state/initd-listing.txt" 2>&1
+  for rl in boot sysinit default shutdown nonetwork; do
+    [ -d "/etc/runlevels/$rl" ] && { echo "## $rl"; ls "/etc/runlevels/$rl"; }
+  done >"$S/state/runlevels.txt" 2>&1
+  for s in sshd networking crond chronyd acpid syslog local; do
+    [ -x "/etc/init.d/$s" ] || continue
+    cap 128 "$S/state/rc-service-$s-status.txt" rc-service "$s" status
+  done
+  fact init_manager openrc
+  fact openrc_version "$(head -1 "$S/state/openrc-version.txt")"
+  fact openrc_state "$(if grep -q 'crashed' "$S/state/rc-status-all.txt" 2>/dev/null; then echo degraded; else echo running; fi)"
+  fact services_started "$(grep -c 'started' "$S/state/rc-status-all.txt" 2>/dev/null)"
+  fact units_all "$(ls /etc/init.d 2>/dev/null | wc -l | tr -d ' ')"
 fi
 # ---- kernel ----------------------------------------------------------------
 cap 512 "$S/kernel/uname.txt" uname -a
@@ -119,7 +145,7 @@ command -v journalctl >/dev/null 2>&1 && {
 }
 ls -la /var/log >"$S/logging/var-log-listing.txt" 2>&1
 {
-  for d in /etc/rsyslog.conf /etc/rsyslog.d /etc/logrotate.conf /etc/logrotate.d /etc/systemd/journald.conf /etc/systemd/journald.conf.d /usr/lib/systemd/journald.conf.d /etc/default/rsyslog /etc/init.d/rsyslog; do
+  for d in /etc/rsyslog.conf /etc/rsyslog.d /etc/logrotate.conf /etc/logrotate.d /etc/systemd/journald.conf /etc/systemd/journald.conf.d /usr/lib/systemd/journald.conf.d /etc/default/rsyslog /etc/init.d/rsyslog /etc/syslog.conf /etc/conf.d/syslog /etc/conf.d/rsyslog /etc/crontabs; do
     [ -e "$d" ] || continue
     echo "## $d"
     if [ -d "$d" ]; then ls -A "$d"; for f in "$d"/*; do [ -f "$f" ] && { echo "### $f"; cat "$f"; }; done; else cat "$d"; fi
@@ -142,6 +168,9 @@ command -v getent >/dev/null 2>&1 && getent passwd | cut -d: -f1,3,4,6,7 >"$S/pa
 command -v pam-auth-update >/dev/null 2>&1 && cap 256 "$S/pam/pam-auth-update-packages.txt" pam-auth-update --package
 fact pam_profiles "$(grep -c '' "$S/pam/pam.d-listing.txt" 2>/dev/null)"
 fact pam_modules "$(grep -c '' "$S/pam/pam-modules.txt" 2>/dev/null)"
+# PAM-less images (alpine): record the auth stack the init system actually uses
+if [ ! -d /etc/pam.d ]; then fact auth_stack "shadow(/etc/shadow + /etc/passwd, busybox login, no PAM)"; fi
+ls -l /etc/pam.d 2>/dev/null | head -20 >"$S/pam/pam.d-listing-detail.txt" 2>&1
 
 # ---- time / locale ---------------------------------------------------------
 command -v timedatectl >/dev/null 2>&1 && { cap 256 "$S/time/timedatectl.txt" timedatectl; cap 256 "$S/time/timedatectl-show.txt" timedatectl show; }
@@ -153,8 +182,14 @@ ls -la /etc/localtime >"$S/time/etc-localtime.txt" 2>&1; readlink -f /etc/localt
 cat /etc/default/locale >"$S/time/default-locale.txt" 2>&1
 cat /etc/default/keyboard >"$S/time/default-keyboard.txt" 2>&1
 fact timezone "$(readlink -f /etc/localtime 2>/dev/null)"
-fact locale "$(grep '^LANG=' /etc/default/locale 2>/dev/null || locale 2>/dev/null | head -1)"
-fact locales_available "$(grep -c '' "$S/time/locale-a.txt" 2>/dev/null)"
+fact locale "$(grep -h '^LANG=' /etc/default/locale /etc/profile.d/*.sh /etc/conf.d/* 2>/dev/null | head -1)"
+# musl images (alpine) have no locale archive and no `locale` command: record the support fact
+if command -v locale >/dev/null 2>&1; then
+  fact locales_available "$(grep -c '' "$S/time/locale-a.txt" 2>/dev/null)"
+else
+  fact locales_available "musl (C.UTF-8/POSIX built in; no locale archive)"
+  fact locale_support "musl"
+fi
 
 # ---- package DBs -----------------------------------------------------------
 case "${OWNER:-}" in
@@ -236,6 +271,38 @@ case "${OWNER:-}" in
     fact installed_explicit "$(grep -c '' "$S/packages/pacman-explicit.txt" 2>/dev/null)"
     fact repo_pkg_names "$(grep -c '' "$S/packages/pacman-sync-names.txt" 2>/dev/null)"
     ;;
+  apk)
+    # Alpine Linux: apk-tools 3 installed world, repositories, index, cache.  `apk list
+    # --installed` carries origin/licence per package; `apk policy` the repository policy.
+    apk info -v 2>/dev/null | LC_ALL=C sort >"$S/packages/apk-packages.tsv"
+    apk info 2>/dev/null | LC_ALL=C sort >"$S/packages/apk-world.txt"
+    apk list --installed 2>/dev/null | LC_ALL=C sort >"$S/packages/apk-list-installed.txt"
+    cap 512 "$S/packages/apk-policy.txt" apk policy
+    cap 512 "$S/packages/apk-version.txt" apk --version
+    cp /etc/apk/repositories "$S/packages/apk-repositories.txt" 2>/dev/null || true
+    cp -R /etc/apk "$S/packages/apk.d" 2>/dev/null || true
+    ls -la /var/cache/apk /lib/apk/db /var/lib/apk 2>&1 >"$S/packages/apk-db-listing.txt"
+    {
+      echo "## /etc/apk/world"; cat /etc/apk/world 2>/dev/null
+      echo "## /etc/apk/arch"; cat /etc/apk/arch 2>/dev/null
+      echo "## /etc/apk/repositories"; cat /etc/apk/repositories 2>/dev/null
+      echo "## /etc/apk/keys"; ls -A /etc/apk/keys 2>/dev/null
+      for f in /etc/apk/keys/*; do [ -f "$f" ] && echo "### $f (key)"; done
+    } >"$S/packages/apk-config.txt" 2>&1
+    # repository package-name universe from the cached APKINDEX archives (P:<name> records)
+    : >"$S/packages/repo-pkgnames.txt"
+    for f in /var/cache/apk/APKINDEX.*.tar.gz; do
+      [ -f "$f" ] || continue
+      tar -xzOf "$f" APKINDEX 2>/dev/null | sed -n 's/^P://p' >>"$S/packages/repo-pkgnames.txt"
+    done
+    LC_ALL=C sort -u -o "$S/packages/repo-pkgnames.txt" "$S/packages/repo-pkgnames.txt" 2>/dev/null || true
+    if [ ! -s "$S/packages/repo-pkgnames.txt" ]; then
+      apk search -q 2>/dev/null | LC_ALL=C sort -u >"$S/packages/repo-pkgnames.txt" || true
+    fi
+    fact installed_packages "$(grep -c '' "$S/packages/apk-packages.tsv" 2>/dev/null)"
+    fact repo_pkg_names "$(grep -c '' "$S/packages/repo-pkgnames.txt" 2>/dev/null)"
+    fact apk_version "$(apk --version 2>/dev/null | head -1)"
+    ;;
 esac
 
 # ---- extra /etc trees (tar, filtered: no machine-id / no secrets) ---------
@@ -250,7 +317,7 @@ esac
     etc/dnf etc/yum.repos.d etc/selinux etc/cloud etc/firewalld etc/NetworkManager etc/sysconfig \
     etc/locale.conf etc/vconsole.conf etc/kdump etc/chrony.conf etc/chrony.keys etc/ssh/sshd_config \
     etc/pacman.conf etc/pacman.d etc/systemd/boot etc/mkinitcpio.conf etc/mkinitcpio.conf.d etc/makepkg.conf \
-    etc/zypp \
+    etc/zypp etc/apk etc/conf.d etc/init.d etc/runlevels etc/periodic etc/crontabs \
     2>"$S/etc-extra/tar.err" ) || true
 ( cd / && tar -tf "$S/etc-extra/etc-extra.tar" 2>/dev/null | wc -l | tr -d ' ' >"$S/etc-extra/etc-extra-entries.txt" )
 fact etc_extra_entries "$(cat "$S/etc-extra/etc-extra-entries.txt" 2>/dev/null)"

@@ -10,7 +10,15 @@ BEFORE=$(du -sm "$LIMA_STATE" 2>/dev/null | cut -f1 || echo 0)
 DISK_BEFORE=$(du -sm "$LIMA_STATE/disk" 2>/dev/null | cut -f1 || echo 0)
 if [ "$(vm_status)" = "Running" ]; then
   echo "-- fstrim -av inside $NAME"
-  vm_sudo fstrim -av | tee "$REPO/data/vm/trim-$FAM.fstrim.txt" || true
+  # busybox fstrim (alpine) understands only -o/-l/-m/-v and a MOUNTPOINT, no -a: the util-linux
+  # form fails with "unrecognized option: a" and nothing is discarded — fall back to `fstrim -v /`
+  if vm_sudo fstrim -av >"$REPO/data/vm/trim-$FAM.fstrim.txt" 2>&1 && [ -s "$REPO/data/vm/trim-$FAM.fstrim.txt" ]; then
+    cat "$REPO/data/vm/trim-$FAM.fstrim.txt"
+  else
+    echo "-- fstrim -av unsupported in the guest (busybox fstrim?): trying fstrim -v /"
+    { echo "\$ fstrim -av"; cat "$REPO/data/vm/trim-$FAM.fstrim.txt" 2>/dev/null; echo "\$ fstrim -v /"; vm_sudo fstrim -v / 2>&1; } \
+      | tee "$REPO/data/vm/trim-$FAM.fstrim.txt" || true
+  fi
   DURING=$(du -sm "$LIMA_STATE" 2>/dev/null | cut -f1 || echo 0)
   echo "-- stop $NAME"
   limactl stop --tty=false "$NAME" >/dev/null
@@ -30,7 +38,7 @@ entry = {"protocol": "32 §6 (trim)", "round": "2-R52", "family": fam, "vm": "co
                               "reclaimed": before - after},
          "disk_file_mib": {"allocated_before": db, "allocated_after": da, "apparent": ap,
                            "reclaimed": db - da},
-         "fstrim_log": "data/vm/trim-%s.fstrim.log" % fam,
+         "fstrim_log": "data/vm/trim-%s.fstrim.txt" % fam,
          "vm_state": "stopped (left present for iteration)"}
 os.makedirs(os.path.join(repo, "data", "vm"), exist_ok=True)
 p = os.path.join(repo, "data", "vm", "trim-%s.json" % fam)

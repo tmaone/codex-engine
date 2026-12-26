@@ -72,6 +72,9 @@ if [ "${PROV_REBOOT:-0}" = 1 ]; then
   echo "-- post-provision reboot check"
   limactl stop --tty=false "$NAME" >/dev/null
   limactl start --tty=false "$NAME" >/dev/null 2>&1
-  vm_sh sh -c 'echo "post-provision boot: state=$(systemctl is-system-running 2>&1) kernel=$(uname -r)"' \
+  # systemd distros: is-system-running; OpenRC (alpine): the runlevel view (`rc-status --all`),
+  # NOT `rc-status --crashed` (which lists chronyd/syslog/acpid on this image although --all
+  # shows them started).  Poll up to ~30 s for the boot to settle.
+  vm_sh sh -c 'if command -v systemctl >/dev/null 2>&1; then s=$(systemctl is-system-running 2>&1); else i=0; while [ $i -lt 15 ]; do c=$(rc-status --all 2>/dev/null | grep -c crashed); [ "$c" = 0 ] && break; i=$((i+1)); sleep 2; done; if [ "$c" = 0 ]; then s="running (openrc)"; else s="degraded (openrc: $c crashed)"; fi; fi; echo "post-provision boot: state=$s kernel=$(uname -r)"' \
     | tee -a "$STAGE/report.txt"
 fi

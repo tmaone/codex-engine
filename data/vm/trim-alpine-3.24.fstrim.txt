@@ -1,0 +1,4 @@
+$ fstrim -av
+$ fstrim -av
+$ fstrim -v /
+/: 27856856064 bytes trimmed
