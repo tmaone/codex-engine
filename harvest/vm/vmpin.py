@@ -76,7 +76,9 @@ FAMILIES = {
         "distro": "fedora", "version": "45", "owner": "rpm",
         "template": "fedora-45.yaml", "expected_version_id": "45",
         "container_snapshot": "fedora-45-arm64-2026-12-23",
-        "frame_packages": ["@standard", "@c-development"], "doc_packages": ["man-pages", "man-db", "info", "bash-completion", "groff"],
+        "frame_packages": ["@standard"], "doc_packages": ["man-pages", "man-db", "info", "bash-completion"],
+        "doc_package_versions_expected": {"man-pages": "6.13", "man-db": "2.13.1", "info": "7.3",
+                                          "bash-completion": "2.18"},
         "docs_suppression_file": "/etc/dnf/dnf.conf",
     },
     "alpine-3.24": {

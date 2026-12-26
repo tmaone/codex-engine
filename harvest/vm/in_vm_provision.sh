@@ -77,7 +77,67 @@ dpkg)
     apt_step quiet mandb --quiet
   fi
   ;;
-rpm|pacman|apk|emerge)
+rpm)
+  # Fedora/RHEL: /etc/dnf/dnf.conf sets tsflags=nodocs in the container image (and may in the
+  # cloud image) — clear it, install the doc packages + frame group, then reinstall the
+  # as-shipped package set so its own documentation lands (mirrors harvest/prep-fedora.sh).
+  rpm -qa --qf '%{NAME}\t%{VERSION}-%{RELEASE}\t%{ARCH}\t%{VENDOR}\n' 2>/dev/null | LC_ALL=C sort >"$OUT/meta/packages_before.tsv"
+  awk -F"$TAB" '$1!="gpg-pubkey" && $1 !~ /^gpg-pubkey-/{print $1}' "$OUT/meta/packages_before.tsv" | LC_ALL=C sort -u >"$OUT/meta/base_packages.txt"
+  # kernel packages own /boot/initramfs-*.img: a reinstall deletes the image and (dnf5 on this
+  # cloud image) does not re-run the dracut generation, leaving the VM unbootable after a stop
+  # (2-R53 fedora-45). They ship no man pages, so excluding them costs nothing; the guard below
+  # rebuilds the initramfs if it is never the less missing.
+  grep -vE '^(kernel|kernel-core|kernel-modules|kernel-modules-core|kernel-modules-extra|kernel-devel)$' \
+    "$OUT/meta/base_packages.txt" >"$OUT/meta/base_packages.nokernel.txt"
+  mv "$OUT/meta/base_packages.nokernel.txt" "$OUT/meta/base_packages.txt"
+  echo "base packages: $(grep -c '' "$OUT/meta/base_packages.txt")"
+  if [ -n "${DOCS_EXCLUDE:-}" ] && [ -f "$DOCS_EXCLUDE" ]; then
+    sed -i 's/^tsflags=nodocs/#tsflags=nodocs (cleared by codex vm provision)/' "$DOCS_EXCLUDE" && echo "cleared tsflags=nodocs in $DOCS_EXCLUDE"
+  fi
+  apt_step show dnf -q makecache --refresh
+  apt_step quiet dnf install -y $(cat "$HARVEST_DIR/doc_packages.txt")
+  apt_step quiet dnf install -y $(cat "$HARVEST_DIR/frame_packages.txt")
+  apt_step quiet dnf reinstall -y --skip-unavailable $(cat "$OUT/meta/base_packages.txt")
+  # The grub2-* reinstall rewrites /boot/efi/EFI/fedora/grub.cfg with the image-build (mock/kiwi)
+  # prefix: the next boot then cannot find /boot/grub2 and the VM never reaches systemd (2-R53
+  # fedora-45). Restore the canonical Fedora ESP stub that points at the root fs UUID.
+  ESPCFG=/boot/efi/EFI/fedora/grub.cfg
+  if [ -f "$ESPCFG" ] && ! grep -q 'set prefix=($root)/boot/grub2' "$ESPCFG"; then
+    _uuid=$(findmnt -no UUID / 2>/dev/null || awk -F'root=UUID=' '{print $2}' /proc/cmdline 2>/dev/null | cut -d' ' -f1)
+    if [ -n "$_uuid" ]; then
+      cp "$ESPCFG" "$OUT/meta/esp-grub.cfg.after-reinstall" 2>/dev/null || true
+      {
+        echo "search --no-floppy --fs-uuid --set=root $_uuid"
+        echo "set prefix=(\$root)/boot/grub2"
+        echo "configfile (\$root)/boot/grub2/grub.cfg"
+      } >"$ESPCFG"
+      echo "-- restored ESP stub $ESPCFG (root UUID $_uuid)"
+    fi
+  fi
+  cp "$ESPCFG" "$OUT/meta/esp-grub.cfg.final" 2>/dev/null || true
+  if ! ls /boot/initramfs-*.img >/dev/null 2>&1; then
+    echo "-- initramfs missing after the reinstall: regenerating with dracut"
+    apt_step show dracut --force --kver "$(uname -r)" "/boot/initramfs-$(uname -r).img"
+  fi
+  ls -l /boot/initramfs-*.img >"$OUT/meta/initramfs.txt" 2>&1 || true
+  rpm -qa --qf '%{NAME}\t%{VERSION}-%{RELEASE}\t%{ARCH}\t%{VENDOR}\n' 2>/dev/null | LC_ALL=C sort >"$OUT/meta/packages.tsv"
+  rpm -qa --qf '%{NAME}\t%{SUMMARY}\n' 2>/dev/null | LC_ALL=C sort >"$OUT/meta/descriptions.tsv"
+  rpm -qa --qf '%{NAME}\t%{LICENSE}\n' 2>/dev/null | LC_ALL=C sort >"$OUT/meta/licenses.tsv"
+  rpm --version | head -1 >"$OUT/meta/pkgmgr" 2>&1 || true
+  : >"$OUT/meta/versions.tsv"
+  for p in $(cat "$HARVEST_DIR/frame_packages.txt") $(cat "$HARVEST_DIR/doc_packages.txt"); do
+    case "$p" in @*) continue ;; esac
+    v=$(rpm -q --qf '%{VERSION}-%{RELEASE}' "$p" 2>/dev/null)
+    printf '%s\t%s\n' "$p" "${v:-absent}" >>"$OUT/meta/versions.tsv"
+  done
+  ( dnf -q repoquery --available --qf '%{name}\n' 2>/dev/null | LC_ALL=C sort -u || true ) >"$OUT/meta/repo_pkgnames.txt"
+  wc -l <"$OUT/meta/repo_pkgnames.txt" | tr -d ' ' >"$OUT/meta/apt_pkgnames_count.txt"
+  cp "$OUT/meta/repo_pkgnames.txt" "$OUT/meta/apt_pkgnames.txt" 2>/dev/null || true
+  if command -v mandb >/dev/null 2>&1; then
+    apt_step quiet mandb --quiet
+  fi
+  ;;
+pacman|apk|emerge)
   echo "PROVISION-FAIL: owner $OWNER not implemented yet (this branch is filled in the family's migration task)"
   exit 3
   ;;

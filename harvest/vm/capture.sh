@@ -16,7 +16,7 @@ mkdir -p "$SNAP" "$SNAP/subcommands"
 echo "== capture $FAM in $NAME -> $SNAP"
 
 vm_sh mkdir -p "$VM_WORK"
-for f in vm_common.sh in_vm_capture.sh in_vm_extra.sh in_vm_system.sh; do vm_put "$V/$f"; done
+for f in vm_common.sh in_vm_capture.sh in_vm_extra.sh in_vm_system.sh in_vm_maskboot.sh; do vm_put "$V/$f"; done
 vm_put "$REPO/harvest/in_container.sh"
 vm_put "$REPO/harvest/os_services_in_container.sh"
 vm_put "$REPO/harvest/probe_subcommands.sh" probe.sh
@@ -52,7 +52,7 @@ echo "-- subcommand pass: depth-1 tasks $N1"
 vm_sh mkdir -p "$VM_OUT.sub"
 vm_sudo rm -rf "$VM_OUT.sub"
 vm_put "$SNAP/subcommands/tasks_depth1.tsv" tasks_depth1.tsv
-vm_sudo env OUT="$VM_OUT.sub" PAR=4 sh "$VM_WORK/probe.sh" "$VM_WORK/tasks_depth1.tsv" "$VM_OUT.sub" \
+vm_sudo unshare -m sh "$VM_WORK/in_vm_maskboot.sh" env OUT="$VM_OUT.sub" PAR=4 sh "$VM_WORK/probe.sh" "$VM_WORK/tasks_depth1.tsv" "$VM_OUT.sub" \
   2>&1 | tee "$SNAP/subcommands/probe_depth1.log" | tail -2
 rm -rf "$SNAP/sub1"; vm_tar_pull "$VM_OUT.sub" "$SNAP/sub1"
 rm -rf "$SNAP/raw/sub"; mv "$SNAP/sub1/sub" "$SNAP/raw/sub"; rm -rf "$SNAP/sub1"
@@ -62,7 +62,7 @@ echo "-- subcommand pass: depth-2 tasks $N2"
 if [ "$N2" -gt 0 ]; then
   vm_sudo rm -rf "$VM_OUT.sub"
   vm_put "$SNAP/subcommands/tasks_depth2.tsv" tasks_depth2.tsv
-  vm_sudo env OUT="$VM_OUT.sub" PAR=4 sh "$VM_WORK/probe.sh" "$VM_WORK/tasks_depth2.tsv" "$VM_OUT.sub" \
+  vm_sudo unshare -m sh "$VM_WORK/in_vm_maskboot.sh" env OUT="$VM_OUT.sub" PAR=4 sh "$VM_WORK/probe.sh" "$VM_WORK/tasks_depth2.tsv" "$VM_OUT.sub" \
     2>&1 | tee "$SNAP/subcommands/probe_depth2.log" | tail -2
   rm -rf "$SNAP/sub2"; vm_tar_pull "$VM_OUT.sub" "$SNAP/sub2"
   cp -R "$SNAP/sub2/sub/." "$SNAP/raw/sub/"

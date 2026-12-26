@@ -1,5 +1,43 @@
 {
  "pins": {
+  "fedora-45": {
+   "arch": "aarch64",
+   "codename": null,
+   "container_snapshot": "fedora-45-arm64-2026-12-23",
+   "digest_source": "lima-template:sha256",
+   "distro": "fedora",
+   "doc_package_versions_expected": {
+    "bash-completion": "2.18",
+    "info": "7.3",
+    "man-db": "2.13.1",
+    "man-pages": "6.13"
+   },
+   "doc_packages": [
+    "man-pages",
+    "man-db",
+    "info",
+    "bash-completion"
+   ],
+   "docs_suppression_file": "/etc/dnf/dnf.conf",
+   "expected_version_id": "45",
+   "family": "fedora-45",
+   "frame_packages": [
+    "@standard"
+   ],
+   "image_file": "Fedora-Cloud-Base-Generic-45-1.4.aarch64.qcow2",
+   "image_url": "https://download.fedoraproject.org/pub/fedora/linux/releases/45/Cloud/aarch64/images/Fedora-Cloud-Base-Generic-45-1.4.aarch64.qcow2",
+   "local_path": "data/vm/images/Fedora-Cloud-Base-Generic-45-1.4.aarch64.qcow2",
+   "owner": "rpm",
+   "pinned_at": "2026-12-26",
+   "release": "rolling",
+   "release_date": null,
+   "resolved_by": "template-latest+resolved",
+   "sha256": "1632acc8bc14d45b6c9596a0acc71b070d3748d1abdcf1a519be5c983bb0286c",
+   "size_bytes": 596705280,
+   "template": "fedora-45.yaml",
+   "template_abs": "/opt/homebrew/share/lima/templates/fedora-45.yaml",
+   "version": "45"
+  },
   "ubuntu-26.04": {
    "arch": "aarch64",
    "codename": "resolute",
@@ -45,5 +83,5 @@
   }
  },
  "protocol": "32 \u00a72",
- "updated_at": "2026-12-25T23:23:10Z"
+ "updated_at": "2026-12-26T00:23:25Z"
 }

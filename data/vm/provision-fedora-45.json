@@ -1,0 +1,323 @@
+{
+ "apt_cache_pkgnames": 68029,
+ "apt_commands": [
+  {
+   "command": "dnf -q makecache --refresh",
+   "n": 1,
+   "rc": 0
+  },
+  {
+   "command": "dnf install -y man-pages man-db info bash-completion",
+   "n": 2,
+   "rc": 0
+  },
+  {
+   "command": "dnf install -y @standard",
+   "n": 3,
+   "rc": 0
+  },
+  {
+   "command": "dnf reinstall -y --skip-unavailable 7zip NetworkManager NetworkManager-libnm aardvark-dns abattis-cantarell-vf-fonts adwaita-mono-fonts adwaita-sans-fonts alternatives audit audit-libs audit-rules authselect authselect-libs bash bash-completion btrfs-progs bzip2-libs c-ares ca-certificates catatonit checkpolicy chrony cloud-init cloud-utils-growpart composefs composefs-libs conmon console-login-helper-messages console-login-helper-messages-issuegen console-login-helper-messages-motdgen console-login-helper-messages-profile container-selinux containers-common containers-common-extra coreutils coreutils-common cpio cracklib cracklib-dicts criu criu-libs crun crypto-policies crypto-policies-scripts cryptsetup-libs curl cyrus-sasl-gssapi cyrus-sasl-lib dbus dbus-broker dbus-common dbus-libs default-fonts-core-sans device-mapper device-mapper-event device-mapper-event-libs device-mapper-libs device-mapper-persistent-data dhcpcd diffutils dnf-data dnf5 dnf5-plugins dns-root-data dracut dracut-config-generic duktape e2fsprogs e2fsprogs-libs efi-filesystem efibootmgr efivar-libs elfutils-debuginfod-client elfutils-libelf elfutils-libs expat fedora-gpg-keys fedora-release-cloud fedora-release-common fedora-release-identity-cloud fedora-repos file file-libs filesystem findutils fips-provider fmt fontconfig fonts-filesystem freetype fuse-common fuse-overlayfs fuse3 fuse3-libs gawk gawk-all-langpacks gdbm gdbm-libs gettext-envsubst gettext-libs gettext-runtime glib-networking glib2 glibc glibc-common glibc-gconv-extra glibc-langpack-en glibc-minimal-langpack gmp gnulib-l10n gnupg2 gnupg2-dirmngr gnupg2-gpg-agent gnupg2-gpgconf gnupg2-keyboxd gnupg2-verify gnutls google-noto-fonts-common google-noto-sans-vf-fonts gpgme graphite2 grep groff-base grub2-common grub2-efi-aa64 grub2-efi-aa64-modules grub2-tools grub2-tools-extra grub2-tools-minimal grubby gsettings-desktop-schemas gzip harfbuzz hiredis hostname hwdata ima-evm-utils-libs inih initscripts-service iproute iptables-libs iputils jansson jq json-c kbd kbd-legacy kbd-misc keyutils-libs kmod kmod-libs kmscon kmscon-freetype kpartx krb5-libs less libacl libaio libarchive libassuan libattr libblkid libbpf libbrotli libbsd libcap libcap-ng libcbor libcom_err libcomps libcurl libdhash libdnf libdnf5 libdnf5-cli libdnf5-plugin-systemd-inhibit libdrm libeconf libedit libevent libfdisk libffi libfido2 libfsverity libgcc libgcrypt libgomp libgpg-error libicu libidn2 libini_config libkcapi libkcapi-hasher libkcapi-hmaccalc libksba liblastlog2 libldb libmd libmnl libmodulemd libmount libndp libnet libnetfilter_conntrack libnfnetlink libnftnl libnghttp2 libnghttp3 libnl3 libnsl2 libnvme libpciaccess libpipeline libpkgconf libpng libproxy libpsl libpwquality librepo libretls libseccomp libsecret libselinux libselinux-utils libsemanage libsepol libsmartcols libsolv libss libssh libssh-config libsss_certmap libsss_idmap libsss_nss_idmap libsss_sudo libstdc++ libtalloc libtasn1 libtdb libtevent libtextstyle libtirpc libtool-ltdl libtsm libunistring liburing libusb1 libuuid libverto libxcrypt libxkbcommon libxml2 libyaml libzstd lmdb-libs logrotate lua-libs lvm2 lvm2-libs lz4-libs lzo man-db memstrack mkpasswd mokutil mpdecimal mpfr mtools nano nano-default-editor ncurses ncurses-base ncurses-libs netavark netcat nettle nftables nftables-services ngtcp2 ngtcp2-crypto-ossl npth numactl-libs oniguruma openldap openssh openssh-clients openssh-server openssl openssl-libs os-prober p11-kit p11-kit-trust pam pam-libs parted passt passt-selinux pcre2 pcre2-syntax pinentry pkcs11-provider pkgconf pkgconf-m4 pkgconf-pkg-config podman podman-sequoia policycoreutils popt prefixdevname procps-ng protobuf3-c psmisc publicsuffix-list-dafsa python-pip-wheel python-unversioned-command python3 python3-attrs python3-audit python3-charset-normalizer python3-configobj python3-dbus python3-distro python3-dnf python3-dnf-plugin-tracer python3-dnf-plugins-extras-common python3-hawkey python3-html2text python3-idna python3-jinja2 python3-jsonpatch python3-jsonpointer python3-jsonschema python3-jsonschema-specifications python3-libcomps python3-libdnf python3-libdnf5 python3-libs python3-libselinux python3-libsemanage python3-markupsafe python3-oauthlib python3-policycoreutils python3-psutil python3-pysocks python3-pyyaml python3-referencing python3-requests python3-rpds-py python3-rpm python3-setools python3-six python3-tracer python3-unbound python3-urllib3 python3-urllib3+socks qemu-guest-agent qemu-user-static qemu-user-static-aarch64 qemu-user-static-alpha qemu-user-static-arm qemu-user-static-hexagon qemu-user-static-hppa qemu-user-static-loongarch64 qemu-user-static-m68k qemu-user-static-microblaze qemu-user-static-mips qemu-user-static-or1k qemu-user-static-ppc qemu-user-static-riscv qemu-user-static-s390x qemu-user-static-sh4 qemu-user-static-sparc qemu-user-static-x86 qemu-user-static-xtensa readline redhat-systemd-presets redhat-systemd-presets-common rootfiles rpm rpm-build-libs rpm-libs rpm-plugin-audit rpm-plugin-selinux rpm-plugin-systemd-inhibit rpm-sequoia rpm-sign-libs rsync samba-common samba-core-libs samba-ndr-libs sdbus-cpp sed selinux-policy selinux-policy-targeted setup shadow-utils shadow-utils-subid shim-aa64 sqlite-libs sssd-client sssd-common sssd-kcm sssd-krb5-common sudo systemd systemd-libs systemd-networkd systemd-oomd-defaults systemd-pam systemd-resolved systemd-shared systemd-sysusers systemd-udev tar tpm2-tools tpm2-tss tpm2-tss-fapi tracer-common tzdata unbound-anchor unbound-libs unzip userspace-rcu util-linux util-linux-core vim-data vim-minimal wcurl whois-nls xfsprogs xkeyboard-config xml-common xxhash-libs xz xz-libs zchunk-libs zlib-ng-compat zram-generator zram-generator-defaults zstd",
+   "n": 4,
+   "rc": 0
+  },
+  {
+   "command": "mandb --quiet",
+   "n": 5,
+   "rc": 0
+  }
+ ],
+ "apt_errors": [],
+ "apt_log_bytes": 281266,
+ "base_packages": 440,
+ "doc_packages": [
+  "man-pages",
+  "man-db",
+  "info",
+  "bash-completion"
+ ],
+ "docs_pages_after": 6371,
+ "docs_pages_before": 3054,
+ "docs_sections_after": {
+  "man0p": 0,
+  "man1": 1229,
+  "man1p": 0,
+  "man1x": 0,
+  "man2": 503,
+  "man2const": 238,
+  "man2type": 1,
+  "man2x": 0,
+  "man3": 1722,
+  "man3const": 18,
+  "man3head": 2,
+  "man3p": 0,
+  "man3t": 0,
+  "man3type": 87,
+  "man3x": 0,
+  "man4": 43,
+  "man4x": 0,
+  "man5": 465,
+  "man5x": 0,
+  "man6": 1,
+  "man6x": 0,
+  "man7": 659,
+  "man7x": 0,
+  "man8": 1062,
+  "man8x": 0,
+  "man9": 0,
+  "man9x": 0,
+  "mann": 0
+ },
+ "docs_sections_before": {
+  "man0p": 0,
+  "man1": 1082,
+  "man1p": 0,
+  "man1x": 0,
+  "man2": 0,
+  "man2const": 0,
+  "man2type": 0,
+  "man2x": 0,
+  "man3": 23,
+  "man3const": 0,
+  "man3head": 0,
+  "man3p": 0,
+  "man3t": 0,
+  "man3type": 0,
+  "man3x": 0,
+  "man4": 0,
+  "man4x": 0,
+  "man5": 277,
+  "man5x": 0,
+  "man6": 0,
+  "man6x": 0,
+  "man7": 486,
+  "man7x": 0,
+  "man8": 850,
+  "man8x": 0,
+  "man9": 0,
+  "man9x": 0,
+  "mann": 0
+ },
+ "docs_suppression_file_removed": "/etc/dnf/dnf.conf",
+ "expected_doc_versions": {
+  "bash-completion": "2.18",
+  "info": "7.3",
+  "man-db": "2.13.1",
+  "man-pages": "6.13"
+ },
+ "family": "fedora-45",
+ "finished": "2026-12-26T01:48:02Z",
+ "frame_alignment": {
+  "after": {
+   "excluded_container_only": [
+    {
+     "package": "fedora-release-container",
+     "reason": "container-image release identity; conflicts with the VM's fedora-release-identity-cloud (Fedora Cloud Edition)"
+    },
+    {
+     "package": "fedora-release-identity-container",
+     "reason": "container-image identity marker; conflicts with fedora-release-identity-cloud"
+    },
+    {
+     "package": "icu-tzdata",
+     "reason": "container-only ICU timezone split; the cloud image ships icu + tzdata (no icu-tzdata subpackage installed)"
+    },
+    {
+     "package": "systemd-standalone-sysusers",
+     "reason": "container split of systemd-sysusers; conflicts with the VM's systemd-sysusers"
+    }
+   ],
+   "excluded_count": 4,
+   "extra_vm_only_count": 201,
+   "extra_vm_only_sample": [
+    "NetworkManager",
+    "NetworkManager-libnm",
+    "aardvark-dns",
+    "abattis-cantarell-vf-fonts",
+    "adwaita-mono-fonts",
+    "adwaita-sans-fonts",
+    "audit",
+    "audit-rules",
+    "catatonit",
+    "checkpolicy",
+    "cloud-init",
+    "cloud-utils-growpart",
+    "composefs",
+    "composefs-libs",
+    "conmon",
+    "console-login-helper-messages",
+    "console-login-helper-messages-issuegen",
+    "console-login-helper-messages-motdgen",
+    "console-login-helper-messages-profile",
+    "container-selinux",
+    "containers-common",
+    "containers-common-extra",
+    "cracklib-dicts",
+    "criu",
+    "criu-libs",
+    "crun",
+    "crypto-policies-scripts",
+    "cyrus-sasl-gssapi",
+    "default-fonts-core-sans",
+    "device-mapper-event",
+    "device-mapper-event-libs",
+    "device-mapper-persistent-data",
+    "dhcpcd",
+    "dnf-data",
+    "dracut",
+    "dracut-config-generic",
+    "e2fsprogs",
+    "efi-filesystem",
+    "efibootmgr",
+    "efivar-libs"
+   ],
+   "frame_metapackages": [],
+   "missing": [],
+   "missing_all_container_only": [
+    "fedora-release-container",
+    "fedora-release-identity-container",
+    "icu-tzdata",
+    "systemd-standalone-sysusers"
+   ],
+   "missing_count": 0,
+   "missing_installable": [],
+   "missing_uninstallable": [],
+   "target_installed": 377,
+   "target_package_db": "data/programs/fedora-45-arm64-2026-12-23/os/package-db/packages.tsv",
+   "target_snapshot": "fedora-45-arm64-2026-12-23",
+   "verdict": "aligned",
+   "vm_installed": 574
+  },
+  "before": {
+   "excluded_container_only": [
+    {
+     "package": "fedora-release-container",
+     "reason": "container-image release identity; conflicts with the VM's fedora-release-identity-cloud (Fedora Cloud Edition)"
+    },
+    {
+     "package": "fedora-release-identity-container",
+     "reason": "container-image identity marker; conflicts with fedora-release-identity-cloud"
+    },
+    {
+     "package": "icu-tzdata",
+     "reason": "container-only ICU timezone split; the cloud image ships icu + tzdata (no icu-tzdata subpackage installed)"
+    },
+    {
+     "package": "systemd-standalone-sysusers",
+     "reason": "container split of systemd-sysusers; conflicts with the VM's systemd-sysusers"
+    }
+   ],
+   "excluded_count": 4,
+   "extra_vm_only_count": 201,
+   "extra_vm_only_sample": [
+    "NetworkManager",
+    "NetworkManager-libnm",
+    "aardvark-dns",
+    "abattis-cantarell-vf-fonts",
+    "adwaita-mono-fonts",
+    "adwaita-sans-fonts",
+    "audit",
+    "audit-rules",
+    "catatonit",
+    "checkpolicy",
+    "cloud-init",
+    "cloud-utils-growpart",
+    "composefs",
+    "composefs-libs",
+    "conmon",
+    "console-login-helper-messages",
+    "console-login-helper-messages-issuegen",
+    "console-login-helper-messages-motdgen",
+    "console-login-helper-messages-profile",
+    "container-selinux",
+    "containers-common",
+    "containers-common-extra",
+    "cracklib-dicts",
+    "criu",
+    "criu-libs",
+    "crun",
+    "crypto-policies-scripts",
+    "cyrus-sasl-gssapi",
+    "default-fonts-core-sans",
+    "device-mapper-event",
+    "device-mapper-event-libs",
+    "device-mapper-persistent-data",
+    "dhcpcd",
+    "dnf-data",
+    "dracut",
+    "dracut-config-generic",
+    "e2fsprogs",
+    "efi-filesystem",
+    "efibootmgr",
+    "efivar-libs"
+   ],
+   "frame_metapackages": [],
+   "missing": [],
+   "missing_all_container_only": [
+    "fedora-release-container",
+    "fedora-release-identity-container",
+    "icu-tzdata",
+    "systemd-standalone-sysusers"
+   ],
+   "missing_count": 0,
+   "missing_installable": [],
+   "missing_uninstallable": [],
+   "target_installed": 377,
+   "target_package_db": "data/programs/fedora-45-arm64-2026-12-23/os/package-db/packages.tsv",
+   "target_snapshot": "fedora-45-arm64-2026-12-23",
+   "verdict": "aligned",
+   "vm_installed": 574
+  }
+ },
+ "frame_packages": [
+  "@standard"
+ ],
+ "kernel": "Linux lima-codex-fedora-45 7.2.11-300.fc45.aarch64 #1 SMP PREEMPT_DYNAMIC Thu Oct 15 16:01:14 UTC 2026 aarch64 GNU/Linux",
+ "os_release": {
+  "ANSI_COLOR": "0;38;2;60;110;180",
+  "BUG_REPORT_URL": "https://bugzilla.redhat.com/",
+  "CPE_NAME": "cpe:/o:fedoraproject:fedora:45",
+  "DOCUMENTATION_URL": "https://docs.fedoraproject.org/en-US/fedora/f45/",
+  "HOME_URL": "https://fedoraproject.org/",
+  "ID": "fedora",
+  "LOGO": "fedora-logo-icon",
+  "NAME": "Fedora Linux",
+  "PRETTY_NAME": "Fedora Linux 45 (Cloud Edition)",
+  "REDHAT_BUGZILLA_PRODUCT": "Fedora",
+  "REDHAT_BUGZILLA_PRODUCT_VERSION": "45",
+  "REDHAT_SUPPORT_PRODUCT": "Fedora",
+  "REDHAT_SUPPORT_PRODUCT_VERSION": "45",
+  "RELEASE_TYPE": "stable",
+  "SUPPORT_END": "2027-11-24",
+  "SUPPORT_URL": "https://ask.fedoraproject.org/",
+  "VARIANT": "Cloud Edition",
+  "VARIANT_ID": "cloud",
+  "VERSION": "45 (Cloud Edition)",
+  "VERSION_CODENAME": "",
+  "VERSION_ID": "45"
+ },
+ "owner": "rpm",
+ "packages_added": 133,
+ "packages_after": 575,
+ "packages_before": 442,
+ "pin": {
+  "image_url": "https://download.fedoraproject.org/pub/fedora/linux/releases/45/Cloud/aarch64/images/Fedora-Cloud-Base-Generic-45-1.4.aarch64.qcow2",
+  "release": "rolling",
+  "release_date": null,
+  "sha256": "1632acc8bc14d45b6c9596a0acc71b070d3748d1abdcf1a519be5c983bb0286c",
+  "template": "fedora-45.yaml"
+ },
+ "programs_after": 6535,
+ "programs_before": 5258,
+ "protocol": "32 \u00a74 (provision)",
+ "recorded_at": "2026-12-26T01:48:03Z",
+ "round": "2-R52",
+ "started": "2026-12-26T01:46:10Z",
+ "versions": {
+  "bash-completion": "2.18-1.fc45",
+  "info": "7.3-3.fc45",
+  "man-db": "2.13.1-4.fc45",
+  "man-pages": "6.13-6.fc45"
+ },
+ "vm": "codex-fedora-45"
+}

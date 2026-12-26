@@ -131,7 +131,7 @@ ls /etc/rsyslog.d >"$S/logging/rsyslog.d-listing.txt" 2>/dev/null || true
 # ---- PAM / login -----------------------------------------------------------
 ls -A /etc/pam.d 2>/dev/null | LC_ALL=C sort >"$S/pam/pam.d-listing.txt"
 cat /etc/pam.d/common-auth /etc/pam.d/common-account /etc/pam.d/common-password /etc/pam.d/common-session /etc/pam.d/login /etc/pam.d/sshd /etc/pam.d/su >"$S/pam/pam.d-key-files.txt" 2>&1
-ls /usr/lib/*/security /lib/*/security 2>/dev/null | LC_ALL=C sort -u >"$S/pam/pam-modules.txt"
+ls /usr/lib/*/security /usr/lib64/security /usr/lib/security /lib/*/security /lib64/security 2>/dev/null | LC_ALL=C sort -u >"$S/pam/pam-modules.txt"
 [ -f /etc/pam.conf ] && cp /etc/pam.conf "$S/pam/pam.conf" 2>/dev/null
 cat /etc/login.defs >"$S/pam/login.defs.txt" 2>&1
 ls -la /etc/security >"$S/pam/security-dir.txt" 2>&1
@@ -172,6 +172,22 @@ case "${OWNER:-}" in
     fact apt_manual "$(grep -c '' "$S/packages/apt-manual.txt" 2>/dev/null)"
     fact apt_pkgnames "$(grep -c '' "$S/packages/apt-pkgnames.txt" 2>/dev/null)"
     ;;
+  rpm)
+    rpm -qa --qf '%{NAME}\t%{VERSION}-%{RELEASE}\t%{ARCH}\t%{VENDOR}\n' 2>/dev/null | LC_ALL=C sort >"$S/packages/rpm-packages.tsv"
+    cap 512 "$S/packages/dnf-repolist.txt" dnf repolist
+    cap 512 "$S/packages/dnf-group-list-installed.txt" dnf group list --installed
+    cap 512 "$S/packages/dnf-history.txt" dnf history list
+    ( cat /etc/dnf/dnf.conf 2>/dev/null; echo "## /etc/yum.repos.d"; ls -A /etc/yum.repos.d 2>/dev/null;
+      for f in /etc/yum.repos.d/*.repo; do [ -f "$f" ] && { echo "### $f"; cat "$f"; }; done ) >"$S/packages/dnf-config.txt" 2>&1
+    r=$(rpm -qa --qf '%{NAME}\n' 2>/dev/null | grep -vc '^gpg-pubkey')
+    fact installed_packages "$r"
+    fact installed_packages_rpm "$(grep -vc '^gpg-pubkey' "$S/packages/rpm-packages.tsv" 2>/dev/null)"
+    ( dnf -q repoquery --available --qf '%{name}\n' 2>/dev/null | LC_ALL=C sort -u || true ) >"$S/packages/repo-pkgnames.txt"
+    fact repo_pkg_names "$(grep -c '' "$S/packages/repo-pkgnames.txt" 2>/dev/null)"
+    if [ -f /var/tmp/codex-out.prov/meta/repo_pkgnames.txt ]; then
+      fact repo_pkg_names_provision "$(grep -c '' /var/tmp/codex-out.prov/meta/repo_pkgnames.txt)"
+    fi
+    ;;
 esac
 
 # ---- extra /etc trees (tar, filtered: no machine-id / no secrets) ---------
@@ -182,7 +198,10 @@ esac
     etc/apt etc/systemd/network etc/ld.so.conf etc/ld.so.conf.d etc/environment etc/profile \
     etc/profile.d etc/bash.bashrc etc/skel etc/alternatives etc/machine-info etc/locale.alias \
     etc/fonts etc/xdg etc/dpkg etc/ucf.conf etc/deluser.conf etc/adduser.conf etc/gai.conf \
-    etc/netconfig etc/protocols etc/services etc/rpc 2>"$S/etc-extra/tar.err" ) || true
+    etc/netconfig etc/protocols etc/services etc/rpc \
+    etc/dnf etc/yum.repos.d etc/selinux etc/cloud etc/firewalld etc/NetworkManager etc/sysconfig \
+    etc/locale.conf etc/vconsole.conf etc/kdump etc/chrony.conf etc/chrony.keys etc/ssh/sshd_config \
+    2>"$S/etc-extra/tar.err" ) || true
 ( cd / && tar -tf "$S/etc-extra/etc-extra.tar" 2>/dev/null | wc -l | tr -d ' ' >"$S/etc-extra/etc-extra-entries.txt" )
 fact etc_extra_entries "$(cat "$S/etc-extra/etc-extra-entries.txt" 2>/dev/null)"
 fact etc_extra_bytes "$(wc -c <"$S/etc-extra/etc-extra.tar" 2>/dev/null | tr -d ' ')"

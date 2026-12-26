@@ -73,6 +73,15 @@ case "$OWNER" in
     fact installed_packages "$(cat "$M/vm-installed-count.txt")"
     fact apt_pkgnames "$(cat "$M/vm-apt-pkgnames-count.txt")"
     ;;
+  rpm)
+    rpm -qa 2>/dev/null | grep -vc '^gpg-pubkey' >"$M/vm-installed-count.txt"
+    fact installed_packages "$(cat "$M/vm-installed-count.txt")"
+    if [ -f "$OUT/meta/repo_pkgnames.txt" ]; then
+      fact repo_pkg_names "$(grep -c '' "$OUT/meta/repo_pkgnames.txt")"
+    elif [ -f /var/tmp/codex-prov/meta/apt_pkgnames_count.txt ]; then
+      fact repo_pkg_names "$(cat /var/tmp/codex-prov/meta/apt_pkgnames_count.txt)"
+    fi
+    ;;
 esac
 # ---- block devices / filesystem -------------------------------------------
 df -h / >"$M/vm-df.txt" 2>&1 || true

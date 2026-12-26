@@ -63,3 +63,15 @@ else
   cp "$STAGE/align-before.json" "$STAGE/align-after.json"
 fi
 python3 "$V/vmreport.py" provision "$FAM" "$STAGE/out" | tee "$STAGE/report.txt"
+
+# optional post-provision boot check (PROV_REBOOT=1): the provisioned guest must still boot
+# (2-R53 fedora-45: a kernel-core reinstall deleted /boot/initramfs-*.img and the VM never
+# came back after the first stop; this check catches that class of breakage in the stage that
+# caused it, not on the next family's reboot)
+if [ "${PROV_REBOOT:-0}" = 1 ]; then
+  echo "-- post-provision reboot check"
+  limactl stop --tty=false "$NAME" >/dev/null
+  limactl start --tty=false "$NAME" >/dev/null 2>&1
+  vm_sh sh -c 'echo "post-provision boot: state=$(systemctl is-system-running 2>&1) kernel=$(uname -r)"' \
+    | tee -a "$STAGE/report.txt"
+fi

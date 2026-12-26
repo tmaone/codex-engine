@@ -125,7 +125,7 @@ esac
 # forms list (index order is recorded in meta/forms.txt)
 printf '%s\n' '--help' '-h' '-help' '-?' '--usage' '-H' 'help' 'h' '?' 'usage' >"$R/meta/forms.txt"
 # deny: destructive / state-changing programs are never invoked (R-PROG-10)
-DENY=" rm rmdir dd mkfs mkfs.ext4 shutdown reboot halt poweroff kill killall pkill su sudo login passwd chpasswd useradd userdel groupadd groupdel vipw visudo mount umount fdisk parted swapon swapoff modprobe insmod lsmod init telinit systemctl service crontab at batch chmod chown setfacl restorecon semanage sestatus update-alternatives dpkg-reconfigure apt-get apt dnf yum zypper pacman apk emerge portage ninja iptables nft sysctl"
+DENY=" rm rmdir dd mkfs mkfs.ext4 shutdown reboot halt poweroff kill killall pkill su sudo login passwd chpasswd useradd userdel groupadd groupdel vipw visudo mount umount fdisk parted swapon swapoff modprobe insmod lsmod init telinit systemctl service crontab at batch chmod chown setfacl restorecon semanage sestatus update-alternatives dpkg-reconfigure apt-get apt dnf yum zypper pacman apk emerge portage ninja iptables nft sysctl grubby grub2-mkconfig grub2-install grub2-switch-to-blscfg kernel-install dracut efibootmgr bootctl mokutil sdbootutil kdumpctl"
 # unique names: first path wins (inode aliases keep their first name entry)
 awk -F'\t' '!seen[$2]++ {print $2 "\t" $1}' "$R/programs_after.tsv" | sort >"$R/names_firstpath.tsv"
 grep -q 'run/current-system/sw/bin' "$R/names_firstpath.tsv" && echo "nix paths present" || true
@@ -133,19 +133,37 @@ grep -q 'run/current-system/sw/bin' "$R/names_firstpath.tsv" && echo "nix paths 
 
 # NB: IFS must be set from a real TAB via printf — $'\t' is a bashism and dash (Ubuntu/Debian
 # /bin/sh) reads it as IFS='$\t', which splits program names on 't' and corrupts help/ dirs.
-while IFS="$(printf '\t')" read -r nm path; do
-  case " $DENY " in *" $nm "*) continue ;; esac
-  hd="$R/help/$nm"
-  mkdir -p "$hd"
-  i=0
-  while IFS= read -r form; do
-    i=$((i + 1))
-    # timeout: coreutils timeout (fractional ok) / busybox timeout (integer)
-    # cap each output at 256 KiB (ulimit -f is in 512-byte blocks) so a verbosity bomb cannot fill the disk
-    ( ulimit -f 512; timeout 1 "$path" "$form" </dev/null >"$hd/$i.out" 2>"$hd/$i.err" ) 2>/dev/null
-    echo "$? $form" >"$hd/$i.rc"
-  done <"$R/meta/forms.txt"
-done <"$R/names_firstpath.tsv"
+# HELP_PAR (default 1 = the container contract, serial): the VM capture sets >1 to run the
+# sweep across workers (one worker per slice of the name list, forms of one program stay serial).
+HELP_PAR=${HELP_PAR:-1}
+help_loop() {
+  while IFS="$(printf '\t')" read -r nm path; do
+    case " $DENY " in *" $nm "*) continue ;; esac
+    hd="$R/help/$nm"
+    mkdir -p "$hd"
+    i=0
+    while IFS= read -r form; do
+      i=$((i + 1))
+      # timeout: coreutils timeout (fractional ok) / busybox timeout (integer)
+      # cap each output at 256 KiB (ulimit -f is in 512-byte blocks) so a verbosity bomb cannot fill the disk
+      ( ulimit -f 512; timeout 1 "$path" "$form" </dev/null >"$hd/$i.out" 2>"$hd/$i.err" ) 2>/dev/null
+      echo "$? $form" >"$hd/$i.rc"
+    done <"$R/meta/forms.txt"
+  done <"$1"
+}
+if [ "$HELP_PAR" -gt 1 ] 2>/dev/null; then
+  echo "-- help sweep parallel: $HELP_PAR workers"
+  k=0
+  while [ "$k" -lt "$HELP_PAR" ]; do
+    k=$((k + 1))
+    awk -v k="$k" -v n="$HELP_PAR" 'NR % n == (k - 1)' "$R/names_firstpath.tsv" >"$R/.help_chunk.$k"
+    help_loop "$R/.help_chunk.$k" &
+  done
+  wait
+  rm -f "$R"/.help_chunk.*
+else
+  help_loop "$R/names_firstpath.tsv"
+fi
 
 date -u +%FT%TZ >"$R/meta/finished"
 echo "== harvest $FAM done"

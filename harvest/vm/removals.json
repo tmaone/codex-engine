@@ -1,16 +1,147 @@
 {
- "protocol": "32 §5.2 (documented removals from the container snapshot)",
- "note": "Program names present in the container snapshot but absent from the VM snapshot, with the reason. Anything not listed here fails verify.sh.",
+ "protocol": "32 \u00a75.2 (documented removals from the container snapshot)",
+ "note": "Program names (kind=program, default) and man pages (kind=doc) present in the container snapshot but absent from the VM snapshot, with the reason. Each entry is a documented absence, not a silent loss; anything not listed here fails verify.sh.",
  "families": {
   "ubuntu-26.04": [
-   {"name": "initctl", "paths": ["/sbin/initctl", "/usr/sbin/initctl"],
-    "reason": "container image build artifact: upstart compatibility shim, unowned by any dpkg package (owner empty), no man page, no help output; not shipped by the Ubuntu 26.04 server cloud image"},
-   {"name": "man.REAL", "paths": ["/bin/man.REAL", "/usr/bin/man.REAL"],
-    "reason": "container image build artifact: dpkg-divert local diversion target for man in the docker image (owner string 'local diversion from'), no man page, no help output"},
-   {"name": "pebble", "paths": ["/bin/pebble", "/usr/bin/pebble"],
-    "reason": "container image build artifact: unowned binary (owner empty; 'pebble' is not in the image's dpkg package DB), no man page, no help output; absent from the cloud image"},
-   {"name": "policy-rc.d", "paths": ["/sbin/policy-rc.d", "/usr/sbin/policy-rc.d"],
-    "reason": "container image build artifact: docker policy-rc.d stub that blocks service start during image build; unowned by any package; a booted VM has no policy-rc.d"}
+   {
+    "name": "initctl",
+    "paths": [
+     "/sbin/initctl",
+     "/usr/sbin/initctl"
+    ],
+    "reason": "container image build artifact: upstart compatibility shim, unowned by any dpkg package (owner empty), no man page, no help output; not shipped by the Ubuntu 26.04 server cloud image"
+   },
+   {
+    "name": "man.REAL",
+    "paths": [
+     "/bin/man.REAL",
+     "/usr/bin/man.REAL"
+    ],
+    "reason": "container image build artifact: dpkg-divert local diversion target for man in the docker image (owner string 'local diversion from'), no man page, no help output"
+   },
+   {
+    "name": "pebble",
+    "paths": [
+     "/bin/pebble",
+     "/usr/bin/pebble"
+    ],
+    "reason": "container image build artifact: unowned binary (owner empty; 'pebble' is not in the image's dpkg package DB), no man page, no help output; absent from the cloud image"
+   },
+   {
+    "name": "policy-rc.d",
+    "paths": [
+     "/sbin/policy-rc.d",
+     "/usr/sbin/policy-rc.d"
+    ],
+    "reason": "container image build artifact: docker policy-rc.d stub that blocks service start during image build; unowned by any package; a booted VM has no policy-rc.d"
+   }
+  ],
+  "fedora-45": [
+   {
+    "kind": "program",
+    "name": "libcares.so.2.19.8",
+    "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libcares.so.2.19.7 instead; the soname link libcares.so.<major> is present in the VM and the rpm owner DB is complete"
+   },
+   {
+    "kind": "program",
+    "name": "libdbus-1.so.3.38.5",
+    "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libdbus-1.so.3.38.3 instead; the soname link libdbus-1.so.<major> is present in the VM and the rpm owner DB is complete"
+   },
+   {
+    "kind": "program",
+    "name": "libexpat.so.1.14.0",
+    "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libexpat.so.1.12.3 instead; the soname link libexpat.so.<major> is present in the VM and the rpm owner DB is complete"
+   },
+   {
+    "kind": "program",
+    "name": "libgcc_s-16-20261029.so.1",
+    "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libgcc_s-16-20260819.so.1 instead; the soname link libgcc_s-16-20261029.so.<major> is present in the VM and the rpm owner DB is complete"
+   },
+   {
+    "kind": "program",
+    "name": "libgio-2.0.so.0.9000.1",
+    "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libgio-2.0.so.0.9000.0 instead; the soname link libgio-2.0.so.<major> is present in the VM and the rpm owner DB is complete"
+   },
+   {
+    "kind": "program",
+    "name": "libgirepository-2.0.so.0.9000.1",
+    "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libgirepository-2.0.so.0.9000.0 instead; the soname link libgirepository-2.0.so.<major> is present in the VM and the rpm owner DB is complete"
+   },
+   {
+    "kind": "program",
+    "name": "libglib-2.0.so.0.9000.1",
+    "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libglib-2.0.so.0.9000.0 instead; the soname link libglib-2.0.so.<major> is present in the VM and the rpm owner DB is complete"
+   },
+   {
+    "kind": "program",
+    "name": "libgmodule-2.0.so.0.9000.1",
+    "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libgmodule-2.0.so.0.9000.0 instead; the soname link libgmodule-2.0.so.<major> is present in the VM and the rpm owner DB is complete"
+   },
+   {
+    "kind": "program",
+    "name": "libgobject-2.0.so.0.9000.1",
+    "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libgobject-2.0.so.0.9000.0 instead; the soname link libgobject-2.0.so.<major> is present in the VM and the rpm owner DB is complete"
+   },
+   {
+    "kind": "program",
+    "name": "libgpgme.so.45.3.1",
+    "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libgpgme.so.45.0.1 instead; the soname link libgpgme.so.<major> is present in the VM and the rpm owner DB is complete"
+   },
+   {
+    "kind": "program",
+    "name": "libgthread-2.0.so.0.9000.1",
+    "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libgthread-2.0.so.0.9000.0 instead; the soname link libgthread-2.0.so.<major> is present in the VM and the rpm owner DB is complete"
+   },
+   {
+    "kind": "program",
+    "name": "libndr.so.6.2.0",
+    "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libndr.so.6.1.0 instead; the soname link libndr.so.<major> is present in the VM and the rpm owner DB is complete"
+   },
+   {
+    "kind": "program",
+    "name": "libntfs-3g.so.89",
+    "reason": "versioned shared-library filename (not a program): the container image ships ntfs-3g's libntfs-3g.so.89 (older soname major); the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libntfs-3g.so.93 / libntfs-3g.so.93.0.0; rpm owner DB complete"
+   },
+   {
+    "kind": "program",
+    "name": "libntfs-3g.so.89.0.0",
+    "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libntfs-3g.so.93.0.0 instead; the soname link libntfs-3g.so.<major> is present in the VM and the rpm owner DB is complete"
+   },
+   {
+    "kind": "program",
+    "name": "libtevent.so.0.17.4",
+    "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libtevent.so.0.17.2 instead; the soname link libtevent.so.<major> is present in the VM and the rpm owner DB is complete"
+   },
+   {
+    "kind": "program",
+    "name": "libunbound.so.8.1.42",
+    "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libunbound.so.8.1.40 instead; the soname link libunbound.so.<major> is present in the VM and the rpm owner DB is complete"
+   },
+   {
+    "kind": "program",
+    "name": "liburing-ffi.so.2.15",
+    "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships liburing-ffi.so.2.13 instead; the soname link liburing-ffi.so.<major> is present in the VM and the rpm owner DB is complete"
+   },
+   {
+    "kind": "program",
+    "name": "liburing.so.2.15",
+    "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships liburing.so.2.13 instead; the soname link liburing.so.<major> is present in the VM and the rpm owner DB is complete"
+   },
+   {
+    "kind": "program",
+    "name": "libzck.so.1.5.5",
+    "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libzck.so.1.5.4 instead; the soname link libzck.so.<major> is present in the VM and the rpm owner DB is complete"
+   },
+   {
+    "kind": "doc",
+    "name": "man2/_exit.2",
+    "reason": "case-collision alias on the case-insensitive macOS host: Fedora man-pages 6.13 ships man2/_exit.2.gz (real page, 1,595 B) and man2/_Exit.2.gz (37 B .so stub); both are in the VM's man tar, the host FS keeps one (the VM snapshot stores the 1,595 B page as man2/_Exit.2.gz); the container snapshot kept the other case spelling"
+   },
+   {
+    "kind": "doc",
+    "name": "man5/lesskey.5",
+    "reason": "package version skew: man5/lesskey.5.gz ships in the container image's less 710-2.fc45; the VM's pinned cloud image has less 704-4.fc45 which has lesskey.1 only (not in the VM man tar); recovered by a later pin/upgrade of the image"
+   }
   ]
  }
 }

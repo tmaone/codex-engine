@@ -3,6 +3,7 @@
 # install the container-frame packages the cloud image lacks (never GUI), record the delta.
 # Input: $HARVEST_DIR/align_packages.txt (package names, one per line; from harvest/vm/vmframe.py).
 # Writes $OUT/align/{installable.txt,uninstallable.txt,installed.tsv}
+# Branches: OWNER=dpkg (apt) | rpm (dnf) — the rest is filled in the family's migration task.
 set -u
 OUT=${OUT:-/var/tmp/codex-out.prov}
 HARVEST_DIR=${HARVEST_DIR:-/tmp/codex-harvest}
@@ -15,8 +16,39 @@ APP=$OUT/meta/apt_commands.tsv
 SEQ=$(tail -1 "$APP" 2>/dev/null | cut -f1); SEQ=${SEQ:-0}
 : >"$A/installable.txt"; : >"$A/uninstallable.txt"
 
+# package_available <name>: is the name resolvable in the configured archive?
+package_available() {
+  case "$OWNER" in
+    dpkg) apt-cache show --no-all-versions "$1" >/dev/null 2>&1 ;;
+    rpm)  dnf -q list --available "$1" >/dev/null 2>&1 || dnf -q list --installed "$1" >/dev/null 2>&1 ;;
+    *)    return 1 ;;
+  esac
+}
+# pkg_version <name>: installed version (or "absent")
+pkg_version() {
+  case "$OWNER" in
+    dpkg) dpkg-query -W -f='${Version}' "$1" 2>/dev/null || echo absent ;;
+    rpm)  rpm -q --qf '%{VERSION}-%{RELEASE}' "$1" 2>/dev/null || echo absent ;;
+    *)    echo absent ;;
+  esac
+}
+pkg_dump() {
+  case "$OWNER" in
+    dpkg)
+      dpkg-query -W -f='${Package}\t${Version}\t${Architecture}\t${Status}\n' >"$OUT/meta/packages.tsv" 2>/dev/null
+      dpkg-query -W -f='${Package}\t${Version}\t${Description}\n' >"$OUT/meta/descriptions.tsv" 2>/dev/null
+      cp /var/lib/dpkg/status "$OUT/meta/dpkg-status.txt" 2>/dev/null || true
+      ;;
+    rpm)
+      rpm -qa --qf '%{NAME}\t%{VERSION}-%{RELEASE}\t%{ARCH}\t%{VENDOR}\n' 2>/dev/null | LC_ALL=C sort >"$OUT/meta/packages.tsv"
+      rpm -qa --qf '%{NAME}\t%{SUMMARY}\n' 2>/dev/null | LC_ALL=C sort >"$OUT/meta/descriptions.tsv"
+      rpm -qa --qf '%{NAME}\t%{LICENSE}\n' 2>/dev/null | LC_ALL=C sort >"$OUT/meta/licenses.tsv"
+      ;;
+  esac
+}
+
 for p in $(cat "$HARVEST_DIR/align_packages.txt"); do
-  if apt-cache show --no-all-versions "$p" >/dev/null 2>&1; then
+  if package_available "$p"; then
     echo "$p" >>"$A/installable.txt"
   else
     echo "$p" >>"$A/uninstallable.txt"
@@ -29,21 +61,30 @@ if [ -s "$A/installable.txt" ]; then
   PKGS=$(tr '\n' ' ' <"$A/installable.txt")
   echo "${SEQ}${TAB}apt-get install -y --no-install-recommends $PKGS" >>"$APP"
   echo "\$ apt-get install -y --no-install-recommends $PKGS" >>"$LOG"
-  DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends $PKGS >>"$LOG" 2>&1
-  rc=$?
+  case "$OWNER" in
+    dpkg)
+      DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends $PKGS >>"$LOG" 2>&1
+      rc=$?
+      ;;
+    rpm)
+      dnf install -y --setopt=install_weak_deps=False $PKGS >>"$LOG" 2>&1
+      rc=$?
+      ;;
+    *) rc=3 ;;
+  esac
   echo "rc=$rc" >>"$LOG"
-  echo "${SEQ}${TAB}rc=$rc${TAB}apt-get install -y --no-install-recommends $PKGS" >>"$OUT/meta/apt_rc.tsv"
+  echo "${SEQ}${TAB}rc=$rc${TAB}install -y $PKGS" >>"$OUT/meta/apt_rc.tsv"
   if [ "$rc" != 0 ]; then
     # a name the archive cannot resolve (renamed/virtual) is dropped, the rest retried
     : >"$A/retry.txt"
-    for p in $(cat "$A/installable.txt"); do apt-cache show --no-all-versions "$p" >/dev/null 2>&1 && echo "$p" >>"$A/retry.txt"; done
+    for p in $(cat "$A/installable.txt"); do package_available "$p" && echo "$p" >>"$A/retry.txt"; done
     echo "retry with $(grep -c '' "$A/retry.txt") candidates"
   fi
 fi
-{ echo "package${TAB}version"; for p in $(cat "$A/installable.txt"); do printf '%s\t%s\n' "$p" "$(dpkg-query -W -f='${Version}' "$p" 2>/dev/null || echo absent)"; done; } >"$A/installed.tsv"
-DEBIAN_FRONTEND=noninteractive dpkg --configure -a >>"$LOG" 2>&1 || true
-dpkg-query -W -f='${Package}\t${Version}\t${Architecture}\t${Status}\n' >"$OUT/meta/packages.tsv" 2>/dev/null
-dpkg-query -W -f='${Package}\t${Version}\t${Description}\n' >"$OUT/meta/descriptions.tsv" 2>/dev/null
-cp /var/lib/dpkg/status "$OUT/meta/dpkg-status.txt" 2>/dev/null || true
+{ echo "package${TAB}version"; for p in $(cat "$A/installable.txt"); do printf '%s\t%s\n' "$p" "$(pkg_version "$p")"; done; } >"$A/installed.tsv"
+case "$OWNER" in
+  dpkg) DEBIAN_FRONTEND=noninteractive dpkg --configure -a >>"$LOG" 2>&1 || true ;;
+esac
+pkg_dump
 date -u +%FT%TZ >"$OUT/meta/align_finished"
 echo "frame-align done $(date -u +%FT%TZ)"

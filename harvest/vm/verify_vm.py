@@ -127,11 +127,17 @@ def main():
     v_names, c_names = prog_names(snap), prog_names(cdir) if cdir else set()
     lost_all = sorted(c_names - v_names)
     added = sorted(v_names - c_names)
-    # documented removals (container image-build artifacts, harvest/vm/removals.json)
+    # documented removals (container image-build artifacts, harvest/vm/removals.json); kind=doc entries
+    # are documented absent man pages (case-collision aliases, package-version skew)
     rem_doc = {}
+    rem_doc_pages = {}
     rp = os.path.join(HERE, "removals.json")
     if os.path.isfile(rp):
-        rem_doc = {r["name"]: r for r in (json.load(open(rp)).get("families", {}).get(family) or [])}
+        for r in (json.load(open(rp)).get("families", {}).get(family) or []):
+            if r.get("kind") == "doc":
+                rem_doc_pages[r["name"]] = r
+            else:
+                rem_doc[r["name"]] = r
     documented = [dict(name=n, reason=rem_doc[n].get("reason")) for n in lost_all if n in rem_doc]
     lost = [n for n in lost_all if n not in rem_doc]
     add("superset_programs", not lost,
@@ -143,16 +149,20 @@ def main():
                           "documented_removals": documented,
                           "vm_only_sample": added[:40], "container_only_all": lost_all}
     v_pages = pages_of(snap)
-    c_pages = pages_of(cdir) if cdir else {}
-    lost_p = sorted(set(c_pages) - set(v_pages))
+    c_pages = pages_of(cdir) if cdir else set()
+    lost_p_all = sorted(set(c_pages) - set(v_pages))
+    lost_p = [k for k in lost_p_all if "%s/%s" % k not in rem_doc_pages]
+    documented_p = [dict(page="%s/%s" % k, reason=rem_doc_pages["%s/%s" % k].get("reason"))
+                    for k in lost_p_all if "%s/%s" % k in rem_doc_pages]
     new_p = sorted(set(v_pages) - set(c_pages))
     add("superset_docs", not lost_p,
-        "VM %d vs container %d pages: lost %d, new %d"
-        % (len(v_pages), len(c_pages), len(lost_p), len(new_p)),
-        lost=["%s/%s" % k for k in lost_p[:80]], lost_count=len(lost_p), new_count=len(new_p))
+        "VM %d vs container %d pages: lost %d (documented %d), new %d"
+        % (len(v_pages), len(c_pages), len(lost_p), len(documented_p), len(new_p)),
+        lost=["%s/%s" % k for k in lost_p[:80]], lost_count=len(lost_p), new_count=len(new_p),
+        documented_removals=documented_p)
     tables["docs"] = {"vm": len(v_pages), "container": len(c_pages), "vm_only": len(new_p),
-                      "container_only": len(lost_p),
-                      "container_only_all": ["%s/%s" % k for k in lost_p[:200]]}
+                      "container_only": len(lost_p_all), "documented_removals": documented_p,
+                      "container_only_all": ["%s/%s" % k for k in lost_p_all[:200]]}
 
     # ---------------------------------------------------------------- 2.5 frame alignment
     fa = d.get("frame_alignment") or {}
@@ -391,7 +401,13 @@ def main():
             scanned += 1
             m = host_pat.search(txt)
             if m:
-                leaks.append({"file": rel, "match": "host path: " + m.group(0)[:40]})
+                g = m.group(0)
+                # a generic other-user path (e.g. /Users/me/ in an upstream doc example) inside a
+                # documentation corpus is an example, not a host leak; our own host path is /Users/mds
+                if g.startswith("/Users/") and g != "/Users/mds" and rel.startswith(doc_pref):
+                    allow["host_path_doc_examples"] = allow.get("host_path_doc_examples", 0) + 1
+                else:
+                    leaks.append({"file": rel, "match": "host path: " + g[:40]})
                 continue
             m = priv_pat.search(txt)
             if m:
@@ -422,7 +438,8 @@ def main():
     req_facts = ["init", "systemd_state", "kernel", "cmdline", "modules_loaded", "modprobe_files",
                  "udev_rule_files", "sysctl_keys", "pam_profiles", "pam_modules", "timezone",
                  "locales_available", "installed_packages", "apt_pkgnames"]
-    empty_facts = [k for k in req_facts if not sysfacts.get(k)]
+    empty_facts = [k for k in req_facts if not sysfacts.get(k)
+                   and not (k == "apt_pkgnames" and sysfacts.get("repo_pkg_names"))]
     add("system_layer", not missing_areas and not empty_facts,
         "areas %d/%d (missing %s), facts missing %s, etc_extra_entries %s"
         % (len(need) - len(missing_areas), len(need), missing_areas, empty_facts,

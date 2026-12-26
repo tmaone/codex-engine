@@ -1,0 +1,13 @@
+{
+ "at": "2026-12-26T01:56:04Z",
+ "cmdline": "BOOT_IMAGE=(hd0,gpt2)/boot/vmlinuz-7.2.11-300.fc45.aarch64 no_timer_check console=tty1 console=ttyAMA0,115200n8 systemd.firstboot=off root=UUID=d751d330-1a8f-4e36-a511-d727edf3dbca rootflags=subvol=root",
+ "failed_units": 0,
+ "family": "fedora-45",
+ "init": "systemd",
+ "kernel": "7.2.11-300.fc45.aarch64",
+ "note": "without the mask the captured VM did not come back after a stop (no disk writes at all): the sweep rewrote /boot (in a probe run the BLS entry /boot/loader/entries/*.conf was rewritten with duplicated rootflags; the provisioned VM never reached systemd)",
+ "running_services": 25,
+ "systemctl_is_system_running": "running",
+ "vm": "codex-fedora-45",
+ "what": "re-check after a clean stop+start of the VM following the capture: the program sweep runs with /boot and /boot/efi masked by a tmpfs in a private mount namespace (harvest/vm/in_vm_maskboot.sh)"
+}

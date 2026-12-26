@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import subprocess
 import sys
 
@@ -27,11 +28,19 @@ REPO = os.path.dirname(os.path.dirname(HERE))
 PINS = os.path.join(HERE, "pins.json")
 
 
+ARCH_RE = re.compile(r"^(noarch|aarch64|x86_64|arm64|i686|ppc64le|s390x|riscv64|all)$")
+
+
 def installed(path):
+    """name -> version of the installed set.  Understands dpkg (4 cols, Status last),
+    apt (2 cols) and rpm (`rpm -qa --qf '%{NAME}\\t%{VERSION}-%{RELEASE}\\t%{ARCH}\\t%{VENDOR}'`)."""
     out = {}
     for line in open(path, encoding="utf-8", errors="replace"):
         p = line.rstrip("\n").split("\t")
-        if len(p) >= 2 and ("install ok installed" in line or len(p) == 2 or p[-1].startswith("ii")):
+        if len(p) < 2:
+            continue
+        if ("install ok installed" in line or len(p) == 2 or p[-1].startswith("ii")
+                or (len(p) == 4 and ARCH_RE.match(p[2]))):
             out[p[0]] = p[1]
     return out
 
@@ -48,9 +57,17 @@ def main():
     cfile = os.path.join(REPO, "data", "programs", csnap, "os", "package-db", "packages.tsv")
     c = installed(cfile)
     v = installed(vm_tsv)
-    missing = sorted(set(c) - set(v))
+    # documented container-image-only packages (harvest/vm/frame_exclusions.json): the container
+    # frame's own identity/split packages conflict with the VM's packages and cannot exist there
+    excl = {}
+    xp = os.path.join(HERE, "frame_exclusions.json")
+    if os.path.isfile(xp):
+        excl = (json.load(open(xp)).get("families", {}).get(fam) or {})
+    missing_all = sorted(set(c) - set(v))
+    excluded = [{"package": n, "reason": excl[n]} for n in missing_all if n in excl]
+    missing = [n for n in missing_all if n not in excl]
     extra = sorted(set(v) - set(c))
-    # the in-guest align step filters virtual / uninstallable names (apt-cache show there)
+    # the in-guest align step filters virtual / uninstallable names (dnf list there)
     installable = list(missing)
     uninstallable = []
     os.makedirs(workdir, exist_ok=True)
@@ -62,6 +79,8 @@ def main():
         "target_snapshot": csnap, "target_package_db": os.path.relpath(cfile, REPO),
         "target_installed": len(c), "vm_installed": len(v),
         "missing": missing, "missing_count": len(missing),
+        "missing_all_container_only": missing_all,
+        "excluded_container_only": excluded, "excluded_count": len(excluded),
         "missing_installable": installable, "missing_uninstallable": uninstallable,
         "extra_vm_only_count": len(extra), "extra_vm_only_sample": extra[:40],
         "frame_metapackages": frame_meta,

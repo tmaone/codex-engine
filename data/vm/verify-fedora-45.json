@@ -1,0 +1,697 @@
+{
+ "blocking": [],
+ "checks": [
+  {
+   "detail": "programs 2146 (floor 1437), docs pages 6023, services 460, init=systemd, systemd=running",
+   "docs_pages": 6023,
+   "id": "non_empty",
+   "init": "systemd",
+   "kernel": "7.2.11-300.fc45.aarch64",
+   "ok": true,
+   "programs": 2146,
+   "programs_floor": 1437,
+   "services": 460,
+   "systemd_state": "running"
+  },
+  {
+   "detail": "VM 2146 vs container 1437 names: lost 0 (documented removals 19), new 728",
+   "documented_removals": [
+    {
+     "name": "libcares.so.2.19.8",
+     "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libcares.so.2.19.7 instead; the soname link libcares.so.<major> is present in the VM and the rpm owner DB is complete"
+    },
+    {
+     "name": "libdbus-1.so.3.38.5",
+     "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libdbus-1.so.3.38.3 instead; the soname link libdbus-1.so.<major> is present in the VM and the rpm owner DB is complete"
+    },
+    {
+     "name": "libexpat.so.1.14.0",
+     "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libexpat.so.1.12.3 instead; the soname link libexpat.so.<major> is present in the VM and the rpm owner DB is complete"
+    },
+    {
+     "name": "libgcc_s-16-20261029.so.1",
+     "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libgcc_s-16-20260819.so.1 instead; the soname link libgcc_s-16-20261029.so.<major> is present in the VM and the rpm owner DB is complete"
+    },
+    {
+     "name": "libgio-2.0.so.0.9000.1",
+     "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libgio-2.0.so.0.9000.0 instead; the soname link libgio-2.0.so.<major> is present in the VM and the rpm owner DB is complete"
+    },
+    {
+     "name": "libgirepository-2.0.so.0.9000.1",
+     "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libgirepository-2.0.so.0.9000.0 instead; the soname link libgirepository-2.0.so.<major> is present in the VM and the rpm owner DB is complete"
+    },
+    {
+     "name": "libglib-2.0.so.0.9000.1",
+     "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libglib-2.0.so.0.9000.0 instead; the soname link libglib-2.0.so.<major> is present in the VM and the rpm owner DB is complete"
+    },
+    {
+     "name": "libgmodule-2.0.so.0.9000.1",
+     "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libgmodule-2.0.so.0.9000.0 instead; the soname link libgmodule-2.0.so.<major> is present in the VM and the rpm owner DB is complete"
+    },
+    {
+     "name": "libgobject-2.0.so.0.9000.1",
+     "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libgobject-2.0.so.0.9000.0 instead; the soname link libgobject-2.0.so.<major> is present in the VM and the rpm owner DB is complete"
+    },
+    {
+     "name": "libgpgme.so.45.3.1",
+     "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libgpgme.so.45.0.1 instead; the soname link libgpgme.so.<major> is present in the VM and the rpm owner DB is complete"
+    },
+    {
+     "name": "libgthread-2.0.so.0.9000.1",
+     "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libgthread-2.0.so.0.9000.0 instead; the soname link libgthread-2.0.so.<major> is present in the VM and the rpm owner DB is complete"
+    },
+    {
+     "name": "libndr.so.6.2.0",
+     "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libndr.so.6.1.0 instead; the soname link libndr.so.<major> is present in the VM and the rpm owner DB is complete"
+    },
+    {
+     "name": "libntfs-3g.so.89",
+     "reason": "versioned shared-library filename (not a program): the container image ships ntfs-3g's libntfs-3g.so.89 (older soname major); the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libntfs-3g.so.93 / libntfs-3g.so.93.0.0; rpm owner DB complete"
+    },
+    {
+     "name": "libntfs-3g.so.89.0.0",
+     "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libntfs-3g.so.93.0.0 instead; the soname link libntfs-3g.so.<major> is present in the VM and the rpm owner DB is complete"
+    },
+    {
+     "name": "libtevent.so.0.17.4",
+     "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libtevent.so.0.17.2 instead; the soname link libtevent.so.<major> is present in the VM and the rpm owner DB is complete"
+    },
+    {
+     "name": "libunbound.so.8.1.42",
+     "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libunbound.so.8.1.40 instead; the soname link libunbound.so.<major> is present in the VM and the rpm owner DB is complete"
+    },
+    {
+     "name": "liburing-ffi.so.2.15",
+     "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships liburing-ffi.so.2.13 instead; the soname link liburing-ffi.so.<major> is present in the VM and the rpm owner DB is complete"
+    },
+    {
+     "name": "liburing.so.2.15",
+     "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships liburing.so.2.13 instead; the soname link liburing.so.<major> is present in the VM and the rpm owner DB is complete"
+    },
+    {
+     "name": "libzck.so.1.5.5",
+     "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libzck.so.1.5.4 instead; the soname link libzck.so.<major> is present in the VM and the rpm owner DB is complete"
+    }
+   ],
+   "id": "superset_programs",
+   "lost": [],
+   "lost_count": 0,
+   "new_count": 728,
+   "ok": true
+  },
+  {
+   "detail": "VM 6023 vs container 4535 pages: lost 0 (documented 2), new 1490",
+   "documented_removals": [
+    {
+     "page": "man2/_exit.2",
+     "reason": "case-collision alias on the case-insensitive macOS host: Fedora man-pages 6.13 ships man2/_exit.2.gz (real page, 1,595 B) and man2/_Exit.2.gz (37 B .so stub); both are in the VM's man tar, the host FS keeps one (the VM snapshot stores the 1,595 B page as man2/_Exit.2.gz); the container snapshot kept the other case spelling"
+    },
+    {
+     "page": "man5/lesskey.5",
+     "reason": "package version skew: man5/lesskey.5.gz ships in the container image's less 710-2.fc45; the VM's pinned cloud image has less 704-4.fc45 which has lesskey.1 only (not in the VM man tar); recovered by a later pin/upgrade of the image"
+    }
+   ],
+   "id": "superset_docs",
+   "lost": [],
+   "lost_count": 0,
+   "new_count": 1490,
+   "ok": true
+  },
+  {
+   "delta_after": {
+    "excluded_container_only": [
+     {
+      "package": "fedora-release-container",
+      "reason": "container-image release identity; conflicts with the VM's fedora-release-identity-cloud (Fedora Cloud Edition)"
+     },
+     {
+      "package": "fedora-release-identity-container",
+      "reason": "container-image identity marker; conflicts with fedora-release-identity-cloud"
+     },
+     {
+      "package": "icu-tzdata",
+      "reason": "container-only ICU timezone split; the cloud image ships icu + tzdata (no icu-tzdata subpackage installed)"
+     },
+     {
+      "package": "systemd-standalone-sysusers",
+      "reason": "container split of systemd-sysusers; conflicts with the VM's systemd-sysusers"
+     }
+    ],
+    "excluded_count": 4,
+    "extra_vm_only_count": 201,
+    "extra_vm_only_sample": [
+     "NetworkManager",
+     "NetworkManager-libnm",
+     "aardvark-dns",
+     "abattis-cantarell-vf-fonts",
+     "adwaita-mono-fonts",
+     "adwaita-sans-fonts",
+     "audit",
+     "audit-rules",
+     "catatonit",
+     "checkpolicy",
+     "cloud-init",
+     "cloud-utils-growpart",
+     "composefs",
+     "composefs-libs",
+     "conmon",
+     "console-login-helper-messages",
+     "console-login-helper-messages-issuegen",
+     "console-login-helper-messages-motdgen",
+     "console-login-helper-messages-profile",
+     "container-selinux",
+     "containers-common",
+     "containers-common-extra",
+     "cracklib-dicts",
+     "criu",
+     "criu-libs",
+     "crun",
+     "crypto-policies-scripts",
+     "cyrus-sasl-gssapi",
+     "default-fonts-core-sans",
+     "device-mapper-event",
+     "device-mapper-event-libs",
+     "device-mapper-persistent-data",
+     "dhcpcd",
+     "dnf-data",
+     "dracut",
+     "dracut-config-generic",
+     "e2fsprogs",
+     "efi-filesystem",
+     "efibootmgr",
+     "efivar-libs"
+    ],
+    "frame_metapackages": [],
+    "missing": [],
+    "missing_all_container_only": [
+     "fedora-release-container",
+     "fedora-release-identity-container",
+     "icu-tzdata",
+     "systemd-standalone-sysusers"
+    ],
+    "missing_count": 0,
+    "missing_installable": [],
+    "missing_uninstallable": [],
+    "target_installed": 377,
+    "target_package_db": "data/programs/fedora-45-arm64-2026-12-23/os/package-db/packages.tsv",
+    "target_snapshot": "fedora-45-arm64-2026-12-23",
+    "verdict": "aligned",
+    "vm_installed": 574
+   },
+   "delta_before": {
+    "excluded_container_only": [
+     {
+      "package": "fedora-release-container",
+      "reason": "container-image release identity; conflicts with the VM's fedora-release-identity-cloud (Fedora Cloud Edition)"
+     },
+     {
+      "package": "fedora-release-identity-container",
+      "reason": "container-image identity marker; conflicts with fedora-release-identity-cloud"
+     },
+     {
+      "package": "icu-tzdata",
+      "reason": "container-only ICU timezone split; the cloud image ships icu + tzdata (no icu-tzdata subpackage installed)"
+     },
+     {
+      "package": "systemd-standalone-sysusers",
+      "reason": "container split of systemd-sysusers; conflicts with the VM's systemd-sysusers"
+     }
+    ],
+    "excluded_count": 4,
+    "extra_vm_only_count": 201,
+    "extra_vm_only_sample": [
+     "NetworkManager",
+     "NetworkManager-libnm",
+     "aardvark-dns",
+     "abattis-cantarell-vf-fonts",
+     "adwaita-mono-fonts",
+     "adwaita-sans-fonts",
+     "audit",
+     "audit-rules",
+     "catatonit",
+     "checkpolicy",
+     "cloud-init",
+     "cloud-utils-growpart",
+     "composefs",
+     "composefs-libs",
+     "conmon",
+     "console-login-helper-messages",
+     "console-login-helper-messages-issuegen",
+     "console-login-helper-messages-motdgen",
+     "console-login-helper-messages-profile",
+     "container-selinux",
+     "containers-common",
+     "containers-common-extra",
+     "cracklib-dicts",
+     "criu",
+     "criu-libs",
+     "crun",
+     "crypto-policies-scripts",
+     "cyrus-sasl-gssapi",
+     "default-fonts-core-sans",
+     "device-mapper-event",
+     "device-mapper-event-libs",
+     "device-mapper-persistent-data",
+     "dhcpcd",
+     "dnf-data",
+     "dracut",
+     "dracut-config-generic",
+     "e2fsprogs",
+     "efi-filesystem",
+     "efibootmgr",
+     "efivar-libs"
+    ],
+    "frame_metapackages": [],
+    "missing": [],
+    "missing_all_container_only": [
+     "fedora-release-container",
+     "fedora-release-identity-container",
+     "icu-tzdata",
+     "systemd-standalone-sysusers"
+    ],
+    "missing_count": 0,
+    "missing_installable": [],
+    "missing_uninstallable": [],
+    "target_installed": 377,
+    "target_package_db": "data/programs/fedora-45-arm64-2026-12-23/os/package-db/packages.tsv",
+    "target_snapshot": "fedora-45-arm64-2026-12-23",
+    "verdict": "aligned",
+    "vm_installed": 574
+   },
+   "detail": "cloud image 574 pkgs (as shipped) -> 575 pkgs; frame target fedora-45-arm64-2026-12-23 (377 pkgs): missing before 0, installed 0, remaining 0",
+   "id": "frame_alignment",
+   "ok": true
+  },
+  {
+   "detail": "program dirs 2146, meta.json 0 missing, jsonl records 2146, drift 0",
+   "drift": [],
+   "id": "structural_meta",
+   "no_meta": [],
+   "ok": true
+  },
+  {
+   "detail": "man pages parsed 6023, errors 0, zero-byte 0",
+   "errors": [],
+   "id": "structural_man_parse",
+   "ok": true,
+   "zero_byte": []
+  },
+  {
+   "detail": "zero-byte doc files in os/{docs,info,help,completions}: 0",
+   "files": [],
+   "id": "structural_zero_byte",
+   "ok": true
+  },
+  {
+   "dangling": [
+    "os/system/etc-extra/root/etc/resolv.conf",
+    "os/system/etc-extra/root/etc/nsswitch.conf",
+    "os/system/etc-extra/root/etc/profile.d/70-systemd-shell-extra.sh",
+    "os/system/etc-extra/root/etc/profile.d/console-login-helper-messages-profile.sh",
+    "os/system/etc-extra/root/etc/profile.d/80-systemd-osc-context.sh",
+    "os/system/etc-extra/root/etc/alternatives/man",
+    "os/system/etc-extra/root/etc/alternatives/ip6tables-save",
+    "os/system/etc-extra/root/etc/alternatives/nc-man",
+    "os/system/etc-extra/root/etc/alternatives/soelim",
+    "os/system/etc-extra/root/etc/alternatives/whatis",
+    "os/system/etc-extra/root/etc/alternatives/whois",
+    "os/system/etc-extra/root/etc/alternatives/apropos.1.gz",
+    "os/system/etc-extra/root/etc/alternatives/apropos",
+    "os/system/etc-extra/root/etc/alternatives/man.1.gz",
+    "os/system/etc-extra/root/etc/alternatives/ip6tables",
+    "os/system/etc-extra/root/etc/alternatives/nc",
+    "os/system/etc-extra/root/etc/alternatives/cifs-idmap-plugin",
+    "os/system/etc-extra/root/etc/alternatives/whatis.1.gz",
+    "os/system/etc-extra/root/etc/alternatives/libnssckbi.so",
+    "os/system/etc-extra/root/etc/alternatives/ip6tables-restore",
+    "os/system/etc-extra/root/etc/alternatives/iptables",
+    "os/system/etc-extra/root/etc/alternatives/soelim.1.gz",
+    "os/system/etc-extra/root/etc/alternatives/whois-man",
+    "os/system/etc-extra/root/etc/alternatives/iptables-restore",
+    "os/system/etc-extra/root/etc/alternatives/iptables-save",
+    "os/system/etc-extra/root/etc/fonts/conf.d/56-google-noto-sans-vf.conf",
+    "os/system/etc-extra/root/etc/fonts/conf.d/30-metric-aliases.conf",
+    "os/system/etc-extra/root/etc/fonts/conf.d/48-guessfamily.conf",
+    "os/system/etc-extra/root/etc/fonts/conf.d/11-lcdfilter-default.conf",
+    "os/system/etc-extra/root/etc/fonts/conf.d/80-delicious.conf",
+    "os/system/etc-extra/root/etc/fonts/conf.d/20-unhint-small-vera.conf",
+    "os/system/etc-extra/root/etc/fonts/conf.d/65-fonts-persian.conf",
+    "os/system/etc-extra/root/etc/fonts/conf.d/10-yes-antialias.conf",
+    "os/system/etc-extra/root/etc/fonts/conf.d/10-hinting-slight.conf",
+    "os/system/etc-extra/root/etc/fonts/conf.d/51-local.conf",
+    "os/system/etc-extra/root/etc/fonts/conf.d/45-latin.conf",
+    "os/system/etc-extra/root/etc/fonts/conf.d/31-cantarell-vf.conf",
+    "os/system/etc-extra/root/etc/fonts/conf.d/59-adwaita-mono-fonts.conf",
+    "os/system/etc-extra/root/etc/fonts/conf.d/49-sansserif.conf",
+    "os/system/etc-extra/root/etc/fonts/conf.d/40-nonlatin.conf"
+   ],
+   "detail": "symlinks 942, dangling 826 (recorded; dangling are unit masks -> /dev/null)",
+   "id": "structural_symlinks",
+   "ok": true
+  },
+  {
+   "bad": [],
+   "detail": "manifest files 88775: bad sha 0, missing 0, unlisted 0",
+   "id": "structural_manifest",
+   "missing": [],
+   "ok": true,
+   "unlisted": []
+  },
+  {
+   "detail": "sample 20 programs re-read from disk: ok 20, mismatches 0",
+   "id": "spot_reread",
+   "mismatches": [],
+   "ok": true,
+   "sample": 20,
+   "sample_names": [
+    "libmlx5.so.1",
+    "fprintd-delete",
+    "pcscd",
+    "libpsx.so.2",
+    "libicui18n.so.78.3",
+    "libldb.so.2",
+    "libpamc.so.0",
+    "tpm2_createprimary",
+    "tpm2_policypassword",
+    "libsmm-local.so.13.0.0",
+    "nm-initrd-generator",
+    "vgrename",
+    "ntfsmftalloc",
+    "ncat",
+    "semodule_link",
+    "libicuuc.so.78",
+    "chcon",
+    "tss2_unseal",
+    "libjson-c.so.5.4.0",
+    "realpath"
+   ]
+  },
+  {
+   "cmdline": true,
+   "detail": "restricted /etc rows 12 (shadow hash-only=True, content copies 0), sysctl -a True, /proc/cmdline True, modprobe files 8, udev rules 190",
+   "id": "root_fields",
+   "modprobe_udev": true,
+   "ok": true,
+   "restricted_copies": [],
+   "restricted_rows": 12,
+   "shadow_hash_only": true,
+   "sysctl": true
+  },
+  {
+   "allowlisted": {
+    "doc_examples": 49,
+    "host_path_doc_examples": 4,
+    "public_keys": 37
+   },
+   "detail": "scanned 88774 files: leak hits 0 (allowlisted public: 49 doc examples, 37 public-key texts); redacted 14 files verified absent",
+   "hits": [],
+   "id": "leak_check",
+   "ok": true
+  },
+  {
+   "areas": {
+    "devices": 8,
+    "etc-extra": 194,
+    "kernel": 11,
+    "logging": 7,
+    "network": 15,
+    "packages": 6,
+    "pam": 9,
+    "state": 19,
+    "time": 10
+   },
+   "detail": "areas 9/9 (missing []), facts missing [], etc_extra_entries 299",
+   "facts": {
+    "cmdline": "BOOT_IMAGE=(hd0,gpt2)/boot/vmlinuz-7.2.11-300.fc45.aarch64 no_timer_check console=tty1 console=ttyAMA0,115200n8 systemd.firstboot=off root=UUID=d751d330-1a8f-4e36-a511-d727edf3dbca rootflags=subvol=root ",
+    "default_target": "multi-user.target",
+    "etc_extra_bytes": "5847040",
+    "etc_extra_entries": "299",
+    "init": "systemd",
+    "installed_packages": "574",
+    "installed_packages_rpm": "574",
+    "kernel": "7.2.11-300.fc45.aarch64",
+    "locale": "LANG=en_US.UTF-8",
+    "locales_available": "39",
+    "modprobe_files": "8",
+    "modules_loaded": "48",
+    "net_interfaces": "3",
+    "pam_modules": "65",
+    "pam_profiles": "26",
+    "repo_pkg_names": "68029",
+    "repo_pkg_names_provision": "68029",
+    "sys_class_count": "61",
+    "sysctl_keys": "1295",
+    "systemctl_version": "systemd 262 (262-3.fc45)",
+    "systemd_state": "running",
+    "timezone": "/usr/share/zoneinfo/Europe/Stockholm",
+    "udev_rule_files": "190",
+    "units_all": "301",
+    "units_failed": "0",
+    "units_running": "25"
+   },
+   "id": "system_layer",
+   "ok": true
+  }
+ ],
+ "container_snapshot": "fedora-45-arm64-2026-12-23",
+ "family": "fedora-45",
+ "ok": true,
+ "protocol": "32 \u00a75 (sanity checks)",
+ "round": "2-R52",
+ "snapshot": "fedora-45-arm64-2026-12-26",
+ "summary": {
+  "docs_pages": 6023,
+  "init": "systemd",
+  "kernel": "7.2.11-300.fc45.aarch64",
+  "manifest_files": 88775,
+  "programs": 2146,
+  "services": 460,
+  "systemd_state": "running"
+ },
+ "tables": {
+  "docs": {
+   "container": 4535,
+   "container_only": 2,
+   "container_only_all": [
+    "man2/_exit.2",
+    "man5/lesskey.5"
+   ],
+   "documented_removals": [
+    {
+     "page": "man2/_exit.2",
+     "reason": "case-collision alias on the case-insensitive macOS host: Fedora man-pages 6.13 ships man2/_exit.2.gz (real page, 1,595 B) and man2/_Exit.2.gz (37 B .so stub); both are in the VM's man tar, the host FS keeps one (the VM snapshot stores the 1,595 B page as man2/_Exit.2.gz); the container snapshot kept the other case spelling"
+    },
+    {
+     "page": "man5/lesskey.5",
+     "reason": "package version skew: man5/lesskey.5.gz ships in the container image's less 710-2.fc45; the VM's pinned cloud image has less 704-4.fc45 which has lesskey.1 only (not in the VM man tar); recovered by a later pin/upgrade of the image"
+    }
+   ],
+   "vm": 6023,
+   "vm_only": 1490
+  },
+  "frame_alignment": {
+   "as_shipped_cloud_packages": 574,
+   "cloud_docs_pages": 3054,
+   "frame_metapackages": [
+    "@standard"
+   ],
+   "frame_target_packages": 377,
+   "frame_target_snapshot": "fedora-45-arm64-2026-12-23",
+   "installed_for_alignment": [],
+   "missing_before": [],
+   "missing_before_count": 0,
+   "remaining_missing": [],
+   "vm_only_extra_count": 201,
+   "vm_only_extra_sample": [
+    "NetworkManager",
+    "NetworkManager-libnm",
+    "aardvark-dns",
+    "abattis-cantarell-vf-fonts",
+    "adwaita-mono-fonts",
+    "adwaita-sans-fonts",
+    "audit",
+    "audit-rules",
+    "catatonit",
+    "checkpolicy",
+    "cloud-init",
+    "cloud-utils-growpart",
+    "composefs",
+    "composefs-libs",
+    "conmon",
+    "console-login-helper-messages",
+    "console-login-helper-messages-issuegen",
+    "console-login-helper-messages-motdgen",
+    "console-login-helper-messages-profile",
+    "container-selinux",
+    "containers-common",
+    "containers-common-extra",
+    "cracklib-dicts",
+    "criu",
+    "criu-libs",
+    "crun",
+    "crypto-policies-scripts",
+    "cyrus-sasl-gssapi",
+    "default-fonts-core-sans",
+    "device-mapper-event",
+    "device-mapper-event-libs",
+    "device-mapper-persistent-data",
+    "dhcpcd",
+    "dnf-data",
+    "dracut",
+    "dracut-config-generic",
+    "e2fsprogs",
+    "efi-filesystem",
+    "efibootmgr",
+    "efivar-libs"
+   ]
+  },
+  "programs": {
+   "container": 1437,
+   "container_only": 19,
+   "container_only_all": [
+    "libcares.so.2.19.8",
+    "libdbus-1.so.3.38.5",
+    "libexpat.so.1.14.0",
+    "libgcc_s-16-20261029.so.1",
+    "libgio-2.0.so.0.9000.1",
+    "libgirepository-2.0.so.0.9000.1",
+    "libglib-2.0.so.0.9000.1",
+    "libgmodule-2.0.so.0.9000.1",
+    "libgobject-2.0.so.0.9000.1",
+    "libgpgme.so.45.3.1",
+    "libgthread-2.0.so.0.9000.1",
+    "libndr.so.6.2.0",
+    "libntfs-3g.so.89",
+    "libntfs-3g.so.89.0.0",
+    "libtevent.so.0.17.4",
+    "libunbound.so.8.1.42",
+    "liburing-ffi.so.2.15",
+    "liburing.so.2.15",
+    "libzck.so.1.5.5"
+   ],
+   "documented_removals": [
+    {
+     "name": "libcares.so.2.19.8",
+     "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libcares.so.2.19.7 instead; the soname link libcares.so.<major> is present in the VM and the rpm owner DB is complete"
+    },
+    {
+     "name": "libdbus-1.so.3.38.5",
+     "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libdbus-1.so.3.38.3 instead; the soname link libdbus-1.so.<major> is present in the VM and the rpm owner DB is complete"
+    },
+    {
+     "name": "libexpat.so.1.14.0",
+     "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libexpat.so.1.12.3 instead; the soname link libexpat.so.<major> is present in the VM and the rpm owner DB is complete"
+    },
+    {
+     "name": "libgcc_s-16-20261029.so.1",
+     "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libgcc_s-16-20260819.so.1 instead; the soname link libgcc_s-16-20261029.so.<major> is present in the VM and the rpm owner DB is complete"
+    },
+    {
+     "name": "libgio-2.0.so.0.9000.1",
+     "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libgio-2.0.so.0.9000.0 instead; the soname link libgio-2.0.so.<major> is present in the VM and the rpm owner DB is complete"
+    },
+    {
+     "name": "libgirepository-2.0.so.0.9000.1",
+     "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libgirepository-2.0.so.0.9000.0 instead; the soname link libgirepository-2.0.so.<major> is present in the VM and the rpm owner DB is complete"
+    },
+    {
+     "name": "libglib-2.0.so.0.9000.1",
+     "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libglib-2.0.so.0.9000.0 instead; the soname link libglib-2.0.so.<major> is present in the VM and the rpm owner DB is complete"
+    },
+    {
+     "name": "libgmodule-2.0.so.0.9000.1",
+     "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libgmodule-2.0.so.0.9000.0 instead; the soname link libgmodule-2.0.so.<major> is present in the VM and the rpm owner DB is complete"
+    },
+    {
+     "name": "libgobject-2.0.so.0.9000.1",
+     "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libgobject-2.0.so.0.9000.0 instead; the soname link libgobject-2.0.so.<major> is present in the VM and the rpm owner DB is complete"
+    },
+    {
+     "name": "libgpgme.so.45.3.1",
+     "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libgpgme.so.45.0.1 instead; the soname link libgpgme.so.<major> is present in the VM and the rpm owner DB is complete"
+    },
+    {
+     "name": "libgthread-2.0.so.0.9000.1",
+     "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libgthread-2.0.so.0.9000.0 instead; the soname link libgthread-2.0.so.<major> is present in the VM and the rpm owner DB is complete"
+    },
+    {
+     "name": "libndr.so.6.2.0",
+     "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libndr.so.6.1.0 instead; the soname link libndr.so.<major> is present in the VM and the rpm owner DB is complete"
+    },
+    {
+     "name": "libntfs-3g.so.89",
+     "reason": "versioned shared-library filename (not a program): the container image ships ntfs-3g's libntfs-3g.so.89 (older soname major); the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libntfs-3g.so.93 / libntfs-3g.so.93.0.0; rpm owner DB complete"
+    },
+    {
+     "name": "libntfs-3g.so.89.0.0",
+     "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libntfs-3g.so.93.0.0 instead; the soname link libntfs-3g.so.<major> is present in the VM and the rpm owner DB is complete"
+    },
+    {
+     "name": "libtevent.so.0.17.4",
+     "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libtevent.so.0.17.2 instead; the soname link libtevent.so.<major> is present in the VM and the rpm owner DB is complete"
+    },
+    {
+     "name": "libunbound.so.8.1.42",
+     "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libunbound.so.8.1.40 instead; the soname link libunbound.so.<major> is present in the VM and the rpm owner DB is complete"
+    },
+    {
+     "name": "liburing-ffi.so.2.15",
+     "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships liburing-ffi.so.2.13 instead; the soname link liburing-ffi.so.<major> is present in the VM and the rpm owner DB is complete"
+    },
+    {
+     "name": "liburing.so.2.15",
+     "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships liburing.so.2.13 instead; the soname link liburing.so.<major> is present in the VM and the rpm owner DB is complete"
+    },
+    {
+     "name": "libzck.so.1.5.5",
+     "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libzck.so.1.5.4 instead; the soname link libzck.so.<major> is present in the VM and the rpm owner DB is complete"
+    }
+   ],
+   "vm": 2146,
+   "vm_only": 728,
+   "vm_only_sample": [
+    "NetworkManager",
+    "amuFormat.sh",
+    "arping",
+    "audit2allow",
+    "audit2why",
+    "auditctl",
+    "auditd",
+    "augenrules",
+    "aulast",
+    "aulastlog",
+    "aureport",
+    "ausearch",
+    "ausyscall",
+    "avcstat",
+    "badblocks",
+    "bridge",
+    "cache_check",
+    "cache_dump",
+    "cache_metadata_size",
+    "cache_repair",
+    "cache_restore",
+    "cache_writeback",
+    "captoinfo",
+    "chattr",
+    "chcat",
+    "checkmodule",
+    "checkpolicy",
+    "clear",
+    "clockdiff",
+    "cloud-id",
+    "cloud-init",
+    "cloud-init-per",
+    "composefs-info",
+    "conmon",
+    "criu",
+    "crun",
+    "ctstat",
+    "dcb",
+    "debugfs",
+    "debuginfod-find"
+   ]
+  }
+ },
+ "verified_at": "2026-12-26T01:55:53Z"
+}

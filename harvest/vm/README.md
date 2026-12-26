@@ -15,7 +15,7 @@ harvest/vm/vmrun.sh <family> <stage>        pin | update-pin | create | provisio
 | pin | `pin.sh` → `vmpin.py` | resolve the newest pinned release image of the Lima template for aarch64 (URL + digest), download to `data/vm/images/` (git-ignored), sha256, record `pins.json` + `VM-pin.json` |
 | update pin | `update_pin.sh` | deliberate bump: re-resolve latest, re-hash, keep the old pin in `history` |
 | create | `create.sh` → `lima_yaml.py` | `limactl create --name codex-<family> --mount-none` from a generated YAML (vz, 4 CPU / 4 GiB / 28 GiB sparse, no mounts, no GUI, no containerd, pinned local image) |
-| provision | `provision.sh` → in-VM `in_vm_provision.sh` | drop `dpkg.cfg.d/excludes`, `apt-get update`, frame packages + doc packages + `--reinstall` of the as-shipped base packages (docs restored), logged; **frame alignment** (`vmframe.py` + `in_vm_align.sh`) — the VM package set is compared with the container snapshot's package DB (the default-release frame) and missing frame packages are installed (never GUI); the as-shipped cloud baseline is recorded before |
+| provision | `provision.sh` → in-VM `in_vm_provision.sh` | dpkg branch: drop `dpkg.cfg.d/excludes`, `apt-get update`, frame packages + doc packages + `--reinstall` of the as-shipped base packages (docs restored), logged. rpm branch: clear `tsflags=nodocs` in `/etc/dnf/dnf.conf`, `dnf install` the doc packages then the frame group (`@standard`), `dnf reinstall --skip-unavailable` the base packages **without the kernel packages** (their reinstall drops `/boot/initramfs-*.img`), restore `/boot/efi/EFI/fedora/grub.cfg` if the grub2 reinstall rewrote it with the image-build (mock) prefix. **Frame alignment** (`vmframe.py` + `in_vm_align.sh`, apt or dnf): the VM package set is compared with the container snapshot's package DB (the default-release frame); missing frame packages are installed (never GUI); container-image-only identity packages are documented in `frame_exclusions.json`; the as-shipped cloud baseline is recorded before. `PROV_REBOOT=1` stops+starts the VM at the end and prints the booted state (an unbootable provisioned guest fails here, not on the next family's reboot) |
 | capture | `capture.sh` → in-VM `in_vm_capture.sh` | (1) `harvest/in_container.sh` (programs, owners, man/info/doc trees, 10 help forms, package DB), (2) `harvest/os_services_in_container.sh` (systemd unit files, `systemctl list-unit-files`/`show` samples, sysctl, `/proc/cmdline`, udev, `/etc` tree root-enabled with shadow hash-only), (3) `in_vm_extra.sh` (init identity, systemd state, kernel, modprobe/udev counts, package counts), (4) `in_vm_system.sh` (whole-system landscape: state, kernel, devices, network, logging, PAM/login, time/locale, package DBs, extra `/etc` tar), then the uncapped subcommand pass in-VM (`harvest/probe_subcommands.sh`), pulled to `data/programs/<family>-arm64-<date>/raw/` |
 | organize | `organize.sh` → `harvest/organize.py`, `organize_services.py`, `vmreport.py` | snapshot layout `programs/ os/man… os/services os/etc os/system`, `_snapshot.json` (`source: vm`, `pin`, `capture_date`, frame alignment), `manifest.json` (sha256 of every curated file) |
 | verify | `verify.sh` → `verify_vm.py` | protocol 32 §5 checks: non-empty, superset of the container snapshot (program names + man pages), frame alignment, structural (meta.json, man parsable, zero-byte, symlinks, manifest), 20-program spot re-read, root-only fields, leak check, whole-system layer → `data/vm/verify-<family>.json` + `VM-verify.json`, exit code |
@@ -25,6 +25,13 @@ harvest/vm/vmrun.sh <family> <stage>        pin | update-pin | create | provisio
 Helpers: `vmlib.sh` (limactl shell/sudo/copy/tar-pull — no host mounts, files move over scp),
 `vm_common.sh` (in-guest census/owner helpers, same as `in_container.sh`), `vmreport.py`
 (report assembly, `VM-{pin,provision,capture,verify,trim}.json` in
-`docs/2-research/data/program-surface/`).
+`docs/2-research/data/program-surface/`), `in_vm_maskboot.sh` (runs the program sweep and the
+subcommand probe with `/boot` + `/boot/efi` masked by a tmpfs in a private mount namespace — a
+help-looking argument must not be able to rewrite the boot configuration), `frame_exclusions.json`
+(container-image-only packages excluded from the frame-alignment target, with reasons).
 
-Reports: `docs/2-research/2-R52-vm-pipeline-ubuntu.md`.
+Stop the VM only after `trim.sh` has run: `trim.sh` needs the guest running for `fstrim -av`
+(run it while the captured guest is still up; it stops the VM itself).
+
+Reports: `docs/2-research/2-R52-vm-pipeline-ubuntu.md` (pipeline, Ubuntu 26.04),
+`docs/2-research/2-R53-vm-fedora.md` (Fedora 45).

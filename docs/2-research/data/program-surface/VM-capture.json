@@ -1,5 +1,195 @@
 {
  "families": {
+  "fedora-45": {
+   "capture_date": "2026-12-26",
+   "curated_bytes": 484318794,
+   "docs": {
+    "completions_attached": 286,
+    "doc_files": 1589,
+    "info": 42,
+    "os_man_pages": 6023,
+    "parse_ready": true,
+    "sections": {
+     "man1": 1222,
+     "man2": 502,
+     "man2const": 238,
+     "man2type": 1,
+     "man3": 1721,
+     "man3const": 18,
+     "man3head": 2,
+     "man3type": 87,
+     "man4": 43,
+     "man5": 468,
+     "man6": 1,
+     "man7": 659,
+     "man8": 1061
+    }
+   },
+   "family": "fedora-45",
+   "finished": "2026-12-26T01:54:00Z",
+   "packages": {
+    "apt_manual": null,
+    "apt_pkgnames": null,
+    "installed": "574",
+    "repo_pkg_names": "68029"
+   },
+   "pin": {
+    "image_url": "https://download.fedoraproject.org/pub/fedora/linux/releases/45/Cloud/aarch64/images/Fedora-Cloud-Base-Generic-45-1.4.aarch64.qcow2",
+    "release": "rolling",
+    "release_date": null,
+    "sha256": "1632acc8bc14d45b6c9596a0acc71b070d3748d1abdcf1a519be5c983bb0286c",
+    "template": "fedora-45.yaml"
+   },
+   "programs": {
+    "added_for_docs": 388,
+    "help_forms": 10,
+    "owner_db": "rpm",
+    "system_internal": 24,
+    "total": 2146,
+    "unique_names": 2146,
+    "with_help_capture": 2087,
+    "with_man": 1333
+   },
+   "protocol": "32 \u00a74 (capture)",
+   "raw_bytes": 141928252,
+   "recorded_at": "2026-12-26T01:55:31Z",
+   "round": "2-R52",
+   "services": {
+    "by_manager": {
+     "cron": 1,
+     "systemd": 459
+    },
+    "etc": {
+     "bytes": 22673773,
+     "content_copied": 435,
+     "entries": 1232,
+     "files": 581,
+     "restricted": 12,
+     "symlinks": 651,
+     "top_dirs": {
+      "NetworkManager": 4,
+      "alternatives": 20,
+      "audit": 4,
+      "authselect": 10,
+      "cloud": 56,
+      "crypto-policies": 16,
+      "dnf": 11,
+      "eac": 6,
+      "fonts": 29,
+      "grub.d": 15,
+      "keys": 9,
+      "libibverbs.d": 18,
+      "logrotate.d": 8,
+      "lvm": 10,
+      "nftables": 4,
+      "pam.d": 26,
+      "pki": 612,
+      "profile.d": 29,
+      "security": 13,
+      "selinux": 41,
+      "ssh": 15,
+      "ssl": 7,
+      "sysconfig": 17,
+      "systemd": 79,
+      "tpm2-tss": 11
+     }
+    },
+    "recorded": 460,
+    "units_extract": {
+     "dirs": 135,
+     "files": 796,
+     "skipped": 0,
+     "symlinks": 887
+    }
+   },
+   "snapshot": "fedora-45-arm64-2026-12-26",
+   "source": "vm",
+   "started": "2026-12-26T01:48:18Z",
+   "subcommands": {
+    "depth2_candidates": 77,
+    "depth2_nodes_with_candidates": 16,
+    "depth2_tasks_pending": 0,
+    "empty_all_streams": 22,
+    "help_like_depth1": 934,
+    "help_like_depth2": 184,
+    "nodes_depth1": 362,
+    "nodes_depth1_with_any_help_like": 359,
+    "nodes_depth2": 77,
+    "nodes_depth2_with_any_help_like": 77,
+    "probes_depth1": 1448,
+    "probes_depth2": 308,
+    "programs_probed": 39,
+    "records": 1756,
+    "timeouts": 12,
+    "truncated": 0
+   },
+   "system": {
+    "areas": {
+     "devices": {
+      "bytes": 118863,
+      "entries": 8,
+      "files": 8
+     },
+     "etc-extra": {
+      "bytes": 11464034,
+      "entries": 4,
+      "files": 194
+     },
+     "kernel": {
+      "bytes": 63709,
+      "entries": 11,
+      "files": 11
+     },
+     "logging": {
+      "bytes": 42527,
+      "entries": 7,
+      "files": 7
+     },
+     "network": {
+      "bytes": 8866,
+      "entries": 15,
+      "files": 15
+     },
+     "packages": {
+      "bytes": 1438317,
+      "entries": 6,
+      "files": 6
+     },
+     "pam": {
+      "bytes": 16451,
+      "entries": 9,
+      "files": 9
+     },
+     "state": {
+      "bytes": 182991,
+      "entries": 19,
+      "files": 19
+     },
+     "time": {
+      "bytes": 1711,
+      "entries": 10,
+      "files": 10
+     }
+    },
+    "cmdline": "BOOT_IMAGE=(hd0,gpt2)/boot/vmlinuz-7.2.11-300.fc45.aarch64 no_timer_check console=tty1 console=ttyAMA0,115200n8 systemd.firstboot=off root=UUID=d751d330-1a8f-4e36-a511-d727edf3dbca rootflags=subvol=root ",
+    "etc_extra_entries": "299",
+    "init": "systemd",
+    "kernel": "7.2.11-300.fc45.aarch64",
+    "locale": "LANG=en_US.UTF-8",
+    "locales_available": "39",
+    "modprobe_files": "8",
+    "modules_loaded": "48",
+    "net_interfaces": "3",
+    "pam_modules": "65",
+    "pam_profiles": "26",
+    "sys_class_count": "61",
+    "sysctl_keys": "1295",
+    "systemd_state": "running",
+    "timezone": "/usr/share/zoneinfo/Europe/Stockholm",
+    "udev_rule_files": "190"
+   },
+   "vm": "codex-fedora-45"
+  },
   "ubuntu-26.04": {
    "capture_date": "2026-12-26",
    "curated_bytes": 852928695,
@@ -189,5 +379,5 @@
  },
  "protocol": "32",
  "round": "2-R52",
- "updated_at": "2026-12-26T00:20:57Z"
+ "updated_at": "2026-12-26T01:55:31Z"
 }

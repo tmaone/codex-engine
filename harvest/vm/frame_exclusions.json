@@ -1,0 +1,13 @@
+{
+ "protocol": "32 §5.2 (frame alignment — documented exclusions)",
+ "round": "2-R53",
+ "note": "Container-image-only packages that cannot exist in the native VM: the container frame's own release identity / split packaging conflicts with the cloud image's packages. Anything not listed here that is missing from the VM fails the frame_alignment check.",
+ "families": {
+  "fedora-45": {
+   "fedora-release-container": "container-image release identity; conflicts with the VM's fedora-release-identity-cloud (Fedora Cloud Edition)",
+   "fedora-release-identity-container": "container-image identity marker; conflicts with fedora-release-identity-cloud",
+   "systemd-standalone-sysusers": "container split of systemd-sysusers; conflicts with the VM's systemd-sysusers",
+   "icu-tzdata": "container-only ICU timezone split; the cloud image ships icu + tzdata (no icu-tzdata subpackage installed)"
+  }
+ }
+}
