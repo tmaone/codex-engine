@@ -1,0 +1,223 @@
+{
+ "schema": "ADAPT-t7/v1",
+ "task": "2-R66a",
+ "generated_at": "2026-12-26T16:13:10Z",
+ "source_id": "tldr",
+ "tier": "T7",
+ "release": "2026-12-26",
+ "manifest": {
+  "schema": "source-manifest/v1",
+  "source_id": "tldr",
+  "tier": "T7",
+  "release": "2026-12-26",
+  "url": "https://codeload.github.com/tldr-pages/tldr/tar.gz/c7ce2b9080babb298550a6804a6cd7728a3c0a91",
+  "fetched_at": "2026-12-26T16:03:37Z",
+  "retrieved_at": "2026-12-26",
+  "licence": "CC-BY-SA-4.0 (page text, tldr-pages contributors); MIT (repository scripts)",
+  "licence_id": "tldr",
+  "sha256": "0c5f29dcc8a7b3498cd46987f2b54341d05a9105a92d14920b3bafd4a2d4c897",
+  "files": [
+   {
+    "name": "tldr-c7ce2b9080ba.tar.gz",
+    "url": "https://codeload.github.com/tldr-pages/tldr/tar.gz/c7ce2b9080babb298550a6804a6cd7728a3c0a91",
+    "path": "data/sources/tldr/2026-12-26/tldr-c7ce2b9080ba.tar.gz",
+    "sha256": "eda6d76535c93562c7189c4f8c89dd61f77b6a2ddd48fdb9c103866ad0e9b3fc",
+    "bytes": 7427915,
+    "origin": "refetched",
+    "cache_path": "/Users/mds/.hermes/cache/scratch/tldr-pages-main-c7ce2b9080ba.tar.gz",
+    "cache_sha256": "563abea112cf9a3013fd5b9a41bec8b250b04e030767b6c44886d0af196ea774",
+    "cache_changed": true,
+    "note": "tldr-pages main"
+   },
+   {
+    "name": "pages",
+    "url": "https://codeload.github.com/tldr-pages/tldr/tar.gz/c7ce2b9080babb298550a6804a6cd7728a3c0a91",
+    "path": "data/sources/tldr/2026-12-26/pages",
+    "sha256": "eda6d76535c93562c7189c4f8c89dd61f77b6a2ddd48fdb9c103866ad0e9b3fc",
+    "bytes": 0,
+    "origin": "extracted",
+    "cache_path": null,
+    "cache_sha256": null,
+    "cache_changed": null,
+    "note": "tarball extracted with top dir stripped"
+   }
+  ],
+  "subject_policy": {
+   "active_requires_existing": true,
+   "active_prefixes": [],
+   "proposed_prefixes": [
+    "program:tldr:"
+   ]
+  },
+  "inputs": {
+   "commit": "c7ce2b9080babb298550a6804a6cd7728a3c0a91",
+   "upstream": "https://github.com/tldr-pages/tldr",
+   "page_count": 0
+  }
+ },
+ "licence": {
+  "licence": "CC-BY-SA-4.0 (page text, tldr-pages contributors); MIT (repository scripts)",
+  "claim_licence": "CC-BY-SA-4.0 (tldr-pages page text, attribution: tldr-pages contributors)",
+  "licence_url": "https://github.com/tldr-pages/tldr/blob/main/LICENSE.md",
+  "redistribution": "allowed with attribution and share-alike on derived text; keep source_id + licence on every claim, carry attribution when text ships",
+  "text_fields": [
+   "has_example",
+   "intent_example",
+   "has_summary"
+  ],
+  "attribution": "tldr-pages contributors (https://github.com/tldr-pages/tldr)",
+  "claims_all_carry_claim_licence": true
+ },
+ "ledger": {
+  "file": "data/claims/tldr/2026-12-26.jsonl",
+  "sha256": "ad3fd52cd7101614e2b11d49fc52762a5600733e4108455aad94dba1a03e25e6",
+  "bytes": 53113672,
+  "claims": 59454
+ },
+ "claims": 59454,
+ "added": 0,
+ "duplicates": 59454,
+ "by_predicate": {
+  "has_summary": 11312,
+  "has_example": 24071,
+  "intent_example": 24071
+ },
+ "by_status": {
+  "active": 53549,
+  "proposed": 5905
+ },
+ "subjects": {
+  "mapped": 5407,
+  "existing": 5407,
+  "new": 0,
+  "proposed": 5905
+ },
+ "unmapped": {
+  "count": 5905,
+  "samples": [
+   "!",
+   "$",
+   "%",
+   "((",
+   ",",
+   ".",
+   "2048",
+   "3d-ascii-viewer",
+   "7-days-to-die",
+   "7za",
+   "7zr",
+   "]",
+   "]]",
+   "^",
+   "a2disconf",
+   "a2dismod",
+   "a2dissite",
+   "a2enconf",
+   "a2enmod",
+   "a2ensite",
+   "a2ping",
+   "a2query",
+   "aa-audit",
+   "aa-cleanprof",
+   "aa-complain"
+  ]
+ },
+ "conflicts": {
+  "by_predicate": {},
+  "count": 0,
+  "agreements": {},
+  "samples": []
+ },
+ "extra": {
+  "pages_total": 7787,
+  "pages_mapped": 1422,
+  "page_family_pairs": 5407,
+  "platform_skipped": 33,
+  "names_total": 7284,
+  "names_unmapped": 5905,
+  "names_mapped": 1379,
+  "families": {
+   "gentoo": 537,
+   "macos": 485,
+   "fedora": 797,
+   "alpine": 352,
+   "arch": 601,
+   "debian": 574,
+   "nixos": 639,
+   "opensuse": 620,
+   "ubuntu": 802
+  },
+  "platform_files": {
+   "common": 4855,
+   "linux": 2138,
+   "osx": 377,
+   "windows": 306,
+   "freebsd": 16,
+   "openbsd": 10,
+   "netbsd": 8,
+   "sunos": 11,
+   "android": 23,
+   "dos": 26,
+   "cisco-ios": 17
+  }
+ },
+ "hits": {},
+ "validation": {
+  "source_id": "tldr",
+  "release": "2026-12-26",
+  "claims_validated": 59454,
+  "schema_errors": 0,
+  "errors": [],
+  "claim_id_recomputed_ok": 59454,
+  "anchors": {
+   "unique_files": 7327,
+   "missing": 0,
+   "sha_checked": 7327,
+   "sha_ok": 7327,
+   "sha_bad": 0,
+   "line_checked": 7327,
+   "line_bad": 0,
+   "pointer_checked": 0,
+   "pointer_ok": 0,
+   "pointer_bad": 0,
+   "pointer_unchecked": 59454,
+   "missing_files": [],
+   "sha_bad_files": [],
+   "bad_pointers": []
+  },
+  "licence": {
+   "CC-BY-SA-4.0 (tldr-pages page text, attribution: tldr-pages contributors)": 59454
+  },
+  "licence_missing": 0,
+  "subjects": {
+   "claims_on_preexisting": 53549,
+   "claims_on_new_allowed": 0,
+   "proposed_claims": 5905,
+   "invented": 0,
+   "invented_samples": [],
+   "existing_subjects": 5407
+  },
+  "by_predicate": {
+   "has_summary": 11312,
+   "has_example": 24071,
+   "intent_example": 24071
+  },
+  "by_status": {
+   "active": 53549,
+   "proposed": 5905
+  },
+  "by_vtype": {
+   "text": 35383,
+   "record": 24071
+  },
+  "ok": true,
+  "seconds": 1.2
+ },
+ "idempotence": {
+  "re_run_added": 0,
+  "re_run_duplicates": 59454,
+  "re_run_claims": 59454,
+  "ok": true
+ },
+ "seconds": 4.0
+}

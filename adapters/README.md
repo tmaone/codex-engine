@@ -1,0 +1,80 @@
+# `adapters/` — external T7 adapter framework (protocol 28 §7, 2-R66a)
+
+Third-party datasets enter the claim ledger as **T7** (authority only as alternate, seed, example).
+One adapter per source, run by `adapters/run.py`:
+
+```
+source → adapter (fetch + normalise + snapshot hash + licence)      adapters/common.py: stage_url / stage_local / ensure_extract
+       → mapper   (records → candidate claims, entity resolution)   Adapter.emit + the subject-id helpers (§8)
+       → validator(schema, anchor resolvable, licence, no invented subject)   common.validate_source
+       → ledger   (data/claims/<source_id>/<release>.jsonl, append-only, idempotent on claim_id)
+       → views    (rebuilt from the ledger; the adapters write no view)
+```
+
+```bash
+python3 adapters/run.py all                 # tldr, homebrew, nix, ubuntu-cnf (≈1 min, second pass 0 added)
+python3 adapters/run.py tldr                # one source
+python3 adapters/run.py all --ledger-docs   # also refresh docs/2-research/data/claims/CLAIMS-{stats,validation}.json (≈2 min)
+```
+
+## Files
+
+| File | Role |
+|---|---|
+| `common.py` | licence ledger (`LICENCES`), staging + manifest (`data/sources/<sid>/<release>/_manifest.json`), subject-id builders, `Adapter` (emit, conflict check, subject classification, mapping side file), `validate_source`, `update_licence_ledger` |
+| `tldr_pages.py` | tldr-pages main tarball (pinned commit) → `has_example`, `intent_example`, `has_summary` on `program:<family>:<name>`; unknown names → `proposed` `program:tldr:<name>` |
+| `homebrew.py` | `formulae.brew.sh` `formula.json` + `cask.json` → `package:brew:<name>` / `package:brew-cask:<token>`: `pkg_desc`, `pkg_caveats`, `has_version`, `has_licence`, `has_homepage`, `requires` |
+| `nix_options.py` | anotherhadi/nix-json `nixos.json`, `home-manager.json`, `darwin.json` → `knob:nix:<option>`: `has_type`, `has_default`, `has_description`, `has_example`; module in the qualifiers |
+| `ubuntu_cnf.py` | Ubuntu 26.04 `commands.db` (copied from the `codex-ubuntu-26.04` VM) → `program:ubuntu:<cmd>` `owned_by_package` `{family, owner}`; other-family commands `proposed`; the rest in `_unmapped.jsonl` |
+| `run.py` | per source: fetch/stage → ingest → validate → second ingest (idempotence) → `ADAPT-t7-<sid>.json`; then `ADAPT-t7-summary.json`, `ADAPT-t7-licences.json`, `data/sources/LICENCES.json` |
+
+## Staging and the 2-R46 cache
+
+Raw files live under `data/sources/<source_id>/<release>/` (git-ignored). `stage_url` downloads
+the URL, and when a 2-R46 cached copy exists it compares sha256 with the fresh file: equal → the
+cached copy is staged (`origin: cache-reuse`); different → the **fresh** file is staged
+(`origin: refetched`, `cache_changed: true`, both hashes in the manifest); the download failed →
+the cache is used (`cache-fallback`). A re-run finds the staged file and does not download again.
+
+## Manifest, licence ledger, mapping side files
+
+* `data/sources/<sid>/<release>/_manifest.json`: `source_id`, `tier`, `release`, `url`, `sha256`
+  (snapshot digest over the file list), `fetched_at`, `licence`, `files[]` (name/url/path/sha256/
+  bytes/origin), `subject_policy`.
+* `_mapping.json`: `existing_subjects` (the pre-ingest subjects the mapper resolved to),
+  `new_subjects` (counts by prefix), `proposed_subjects`, `unmapped` (+ adapter extras).
+  `existing` = the subject already had a non-proposed claim from another source before this ingest.
+* `_unmapped.jsonl` (ubuntu-cnf): the command→package rows with no program subject in any family.
+* Licence ledger: `data/sources/LICENCES.json` (working) = `ADAPT-t7-licences.json` (committed).
+
+## Conflict rule (protocol 28 §6.4)
+
+`CONFLICT_PREDICATES` = single-valued facts (`pkg_desc`, `pkg_caveats`, `has_version`,
+`has_licence`, `has_homepage`, `owned_by_package`, `shipped_by_package`, `has_type`, `has_default`).
+When another tier already holds a **different** value for the same (subject, predicate), the T7
+claim is written with `status: conflict` and `qualifiers.conflict_with` (claim ids) +
+`conflict_tiers`; the other claim is never touched. Equal value → agreement (counted, both stay
+`active`). Descriptive text (examples, summaries, descriptions) is an alternate by definition and
+is never flagged.
+
+## Validation (`common.validate_source`)
+
+Per source ledger file: §4 required fields; predicate in the ontology and vtype allowed; method /
+status / confidence / tier domains; licence present and equal to the source claim licence;
+`claim_id` recomputed from (subject, predicate, value hash, source hash); anchors: file exists,
+sha256 matches the manifest, line/end_line inside the file, JSON pointer resolvable by walking the
+JSON file, SQLite pointer (`table.column:rowid`) resolvable by a row lookup; **no invented
+subject**: an `active` claim is allowed only on a subject in `_mapping.json.existing_subjects` or
+under the manifest's `active_prefixes` (`knob:nix:`, `package:brew:`, `package:brew-cask:`), a
+`proposed` claim only under `proposed_prefixes` (`program:tldr:`, `program:ubuntu:`).
+
+## Add a source
+
+1. Add its `LICENCES` entry in `common.py`.
+2. Write `<source>.py` with `fetch(release)` (stage files → `build_manifest` → `save_manifest`) and
+   `ingest(release)` (open an `Adapter` with a `subject_policy`, emit claims with anchors,
+   `a.finish(extra=...)`).
+3. Register it in `MODULES`/`ORDER` in `run.py`.
+
+Outputs: `docs/2-research/data/program-surface/ADAPT-t7-<source>.json`, `ADAPT-t7-summary.json`,
+`ADAPT-t7-licences.json`.

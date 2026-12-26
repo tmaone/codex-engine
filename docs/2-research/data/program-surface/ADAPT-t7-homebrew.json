@@ -1,0 +1,202 @@
+{
+ "schema": "ADAPT-t7/v1",
+ "task": "2-R66a",
+ "generated_at": "2026-12-26T16:15:51Z",
+ "source_id": "homebrew",
+ "tier": "T7",
+ "release": "2026-12-26",
+ "manifest": {
+  "schema": "source-manifest/v1",
+  "source_id": "homebrew",
+  "tier": "T7",
+  "release": "2026-12-26",
+  "url": [
+   "https://formulae.brew.sh/api/formula.json",
+   "https://formulae.brew.sh/api/cask.json"
+  ],
+  "fetched_at": "2026-12-26T16:05:28Z",
+  "retrieved_at": "2026-12-26",
+  "licence": "Homebrew API data (formula.json / cask.json, Homebrew project, BSD-2-Clause); per-formula licence in the `has_licence` claim value",
+  "licence_id": "homebrew",
+  "sha256": "eacf5102a31422b0c63f26ff2df965d8c7132fc0d3f24f2be528f87321e4342f",
+  "files": [
+   {
+    "name": "formula.json",
+    "url": "https://formulae.brew.sh/api/formula.json",
+    "path": "data/sources/homebrew/2026-12-26/formula.json",
+    "sha256": "088752dccb3d10a6245a8b30fbd93846a9b77dd155ef67ecec1525bdcec23d83",
+    "bytes": 32904684,
+    "origin": "refetched",
+    "cache_path": "/Users/mds/.hermes/cache/scratch/formula.json",
+    "cache_sha256": "925838a7a07ebabcba1c39038688618596531f37ec38528465a334749cd4370c",
+    "cache_changed": true,
+    "note": "Homebrew API; 2-R46 cache reused when sha identical"
+   },
+   {
+    "name": "cask.json",
+    "url": "https://formulae.brew.sh/api/cask.json",
+    "path": "data/sources/homebrew/2026-12-26/cask.json",
+    "sha256": "9648618296f91b4565e17dd8e35f1cae3b8949d2d6ed920fe9431615a0aa0a18",
+    "bytes": 20027169,
+    "origin": "refetched",
+    "cache_path": "/Users/mds/.hermes/cache/scratch/cask.json",
+    "cache_sha256": "46eb96909924a5ba5462b3836bd952c631b43da4691e3d6ff2ad4c23fa21f92e",
+    "cache_changed": true,
+    "note": "Homebrew API; 2-R46 cache reused when sha identical"
+   }
+  ],
+  "subject_policy": {
+   "active_requires_existing": false,
+   "active_prefixes": [
+    "package:brew:",
+    "package:brew-cask:"
+   ],
+   "proposed_prefixes": []
+  },
+  "inputs": {
+   "api": "https://formulae.brew.sh/api",
+   "cached_from": "2-R46 (~/.hermes/cache/scratch)"
+  }
+ },
+ "licence": {
+  "licence": "Homebrew API data (formula.json / cask.json, Homebrew project, BSD-2-Clause); per-formula licence in the `has_licence` claim value",
+  "claim_licence": "Homebrew API data (BSD-2-Clause); per-formula licence in claim value where present",
+  "licence_url": "https://github.com/Homebrew/brew/blob/master/LICENSE.txt",
+  "redistribution": "metadata facts clean; caveats are user-facing prose, attribute Homebrew; each formula's own licence applies to the software, not to the metadata row",
+  "text_fields": [
+   "pkg_desc",
+   "pkg_caveats"
+  ],
+  "attribution": "Homebrew (https://formulae.brew.sh)",
+  "claims_all_carry_claim_licence": true
+ },
+ "ledger": {
+  "file": "data/claims/homebrew/2026-12-26.jsonl",
+  "sha256": "7e90c07ce584f73e9455ee0d915bccb73bbbb3a6540778a519ef4418e955b018",
+  "bytes": 51509616,
+  "claims": 64421
+ },
+ "claims": 64421,
+ "added": 0,
+ "duplicates": 64421,
+ "by_predicate": {
+  "pkg_desc": 16771,
+  "has_version": 16771,
+  "has_licence": 8802,
+  "has_homepage": 16771,
+  "requires": 4556,
+  "pkg_caveats": 750
+ },
+ "by_status": {
+  "active": 64420,
+  "conflict": 1
+ },
+ "subjects": {
+  "mapped": 16771,
+  "existing": 400,
+  "new": 16371,
+  "proposed": 0
+ },
+ "unmapped": {
+  "count": 0,
+  "samples": []
+ },
+ "conflicts": {
+  "by_predicate": {
+   "pkg_desc": 1
+  },
+  "count": 1,
+  "agreements": {
+   "pkg_desc": 399
+  },
+  "samples": [
+   {
+    "subject": "package:brew:clojure",
+    "predicate": "pkg_desc",
+    "t7_value": "Dynamic, general-purpose programming language",
+    "other_claims": [
+     "sha256:4589c10ef90294770389a22e402a0448d4f05577b506e39f644db6687024750c"
+    ],
+    "other_tiers": [
+     "T4"
+    ],
+    "other_sources": [
+     "packages"
+    ]
+   }
+  ]
+ },
+ "extra": {
+  "formulas": 8802,
+  "casks": 7969,
+  "formulas_with_caveats": 545,
+  "casks_with_caveats": 205,
+  "requires_claims": 4556,
+  "formulas_with_dependencies": 4484,
+  "casks_with_depends_on": 72,
+  "formulas_with_license": 8802,
+  "casks_with_license_field": 0
+ },
+ "hits": {},
+ "validation": {
+  "source_id": "homebrew",
+  "release": "2026-12-26",
+  "claims_validated": 64421,
+  "schema_errors": 0,
+  "errors": [],
+  "claim_id_recomputed_ok": 64421,
+  "anchors": {
+   "unique_files": 2,
+   "missing": 0,
+   "sha_checked": 2,
+   "sha_ok": 2,
+   "sha_bad": 0,
+   "line_checked": 0,
+   "line_bad": 0,
+   "pointer_checked": 64421,
+   "pointer_ok": 64421,
+   "pointer_bad": 0,
+   "pointer_unchecked": 0,
+   "missing_files": [],
+   "sha_bad_files": [],
+   "bad_pointers": []
+  },
+  "licence": {
+   "Homebrew API data (BSD-2-Clause); per-formula licence in claim value where present": 64421
+  },
+  "licence_missing": 0,
+  "subjects": {
+   "claims_on_preexisting": 1707,
+   "claims_on_new_allowed": 62714,
+   "proposed_claims": 0,
+   "invented": 0,
+   "invented_samples": [],
+   "existing_subjects": 400
+  },
+  "by_predicate": {
+   "pkg_desc": 16771,
+   "has_licence": 8802,
+   "has_homepage": 16771,
+   "requires": 4556,
+   "pkg_caveats": 750,
+   "has_version": 16771
+  },
+  "by_status": {
+   "active": 64420,
+   "conflict": 1
+  },
+  "by_vtype": {
+   "text": 59865,
+   "list": 4556
+  },
+  "ok": true,
+  "seconds": 1.2
+ },
+ "idempotence": {
+  "re_run_added": 0,
+  "re_run_duplicates": 64421,
+  "re_run_claims": 64421,
+  "ok": true
+ },
+ "seconds": 5.1
+}

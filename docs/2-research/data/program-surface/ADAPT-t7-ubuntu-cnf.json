@@ -1,0 +1,708 @@
+{
+ "schema": "ADAPT-t7/v1",
+ "task": "2-R66a",
+ "generated_at": "2026-12-26T16:13:22Z",
+ "source_id": "ubuntu-cnf",
+ "tier": "T7",
+ "release": "2026-12-26",
+ "manifest": {
+  "schema": "source-manifest/v1",
+  "source_id": "ubuntu-cnf",
+  "tier": "T7",
+  "release": "2026-12-26",
+  "url": "vm:codex-ubuntu-26.04:/var/lib/command-not-found/commands.db (Ubuntu 26.04 resolute arm64 cloud image, lima codex-ubuntu-26.04)",
+  "fetched_at": "2026-12-26T16:06:38Z",
+  "retrieved_at": "2026-12-26",
+  "licence": "GPL-3.0 (command-not-found tool + data generation, Ubuntu archive); the command→package rows are facts",
+  "licence_id": "ubuntu-cnf",
+  "sha256": "7310c968e7cb41ba84b9c2ce594c9f27ec551fe291b62a6d88d894f4e477ed45",
+  "files": [
+   {
+    "name": "commands.db",
+    "url": "vm:codex-ubuntu-26.04:/var/lib/command-not-found/commands.db (Ubuntu 26.04 resolute arm64 cloud image, lima codex-ubuntu-26.04)",
+    "path": "data/sources/ubuntu-cnf/2026-12-26/commands.db",
+    "sha256": "b584e532d35a2e14429ad4c52417bdd0b925deae716d28b27607cf092c6ea1ad",
+    "bytes": 3538944,
+    "origin": "staged",
+    "cache_path": null,
+    "cache_sha256": null,
+    "cache_changed": null,
+    "note": "SQLite command→package database, Ubuntu 26.04 resolute arm64"
+   },
+   {
+    "name": "commands.db.metadata",
+    "url": "vm:codex-ubuntu-26.04:/var/lib/command-not-found/commands.db (Ubuntu 26.04 resolute arm64 cloud image, lima codex-ubuntu-26.04).metadata",
+    "path": "data/sources/ubuntu-cnf/2026-12-26/commands.db.metadata",
+    "sha256": "0e876b96813cf4c49e792e5c74982eec38d6f15a2b8aa0683d93db1c9aa667a2",
+    "bytes": 3263,
+    "origin": "vm-copy",
+    "cache_path": null,
+    "cache_sha256": null,
+    "cache_changed": null,
+    "note": "CnF index metadata of the archive lists the db was built from"
+   }
+  ],
+  "subject_policy": {
+   "active_requires_existing": true,
+   "active_prefixes": [],
+   "proposed_prefixes": [
+    "program:ubuntu:"
+   ]
+  },
+  "inputs": {
+   "vm": "codex-ubuntu-26.04",
+   "vm_path": "/var/lib/command-not-found/commands.db",
+   "snapshot": "ubuntu-26.04-arm64-2026-12-26",
+   "ubuntu_suite": "resolute",
+   "arch": "arm64"
+  }
+ },
+ "licence": {
+  "licence": "GPL-3.0 (command-not-found tool + data generation, Ubuntu archive); the command→package rows are facts",
+  "claim_licence": "GPL-3.0 (Ubuntu command-not-found data; factual command→package rows)",
+  "licence_url": "https://git.launchpad.net/command-not-found",
+  "redistribution": "the database ships with Ubuntu under GPL-3.0; we ingest rows only, as claims with pointer into commands.db (no redistribution of the DB)",
+  "text_fields": [],
+  "attribution": "Ubuntu archive / command-not-found (resolute, arm64)",
+  "claims_all_carry_claim_licence": true
+ },
+ "ledger": {
+  "file": "data/claims/ubuntu-cnf/2026-12-26.jsonl",
+  "sha256": "92794777f173aea658d2bdf241768262619096c42cbb78b538dfede9cd0fa7c3",
+  "bytes": 3718314,
+  "claims": 4007
+ },
+ "claims": 4007,
+ "added": 0,
+ "duplicates": 4007,
+ "by_predicate": {
+  "owned_by_package": 4007
+ },
+ "by_status": {
+  "proposed": 1706,
+  "active": 1668,
+  "conflict": 633
+ },
+ "subjects": {
+  "mapped": 1854,
+  "existing": 1854,
+  "new": 0,
+  "proposed": 1476
+ },
+ "unmapped": {
+  "count": 46805,
+  "samples": [
+   ".kcapi-hasher.hmac",
+   "01-tailAndPrint",
+   "02-closeAndReopen",
+   "03-consumeJSON",
+   "0ad",
+   "0alias",
+   "0desktop",
+   "0install",
+   "0launch",
+   "0store",
+   "0store-secure-add",
+   "0xFFFF",
+   "1oom_classic_sdl2",
+   "1oom_cmdline",
+   "1oom_gfxconv",
+   "1oom_lbxedit",
+   "1oom_lbxview_sdl2",
+   "1oom_pbxdump",
+   "1oom_pbxmake",
+   "1oom_saveconv",
+   "2048",
+   "2048-qt",
+   "2csv",
+   "2ff",
+   "2html"
+  ]
+ },
+ "conflicts": {
+  "by_predicate": {
+   "owned_by_package": 633
+  },
+  "count": 633,
+  "agreements": {
+   "owned_by_package": 1668
+  },
+  "samples": [
+   {
+    "subject": "program:ubuntu:perldoc",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "ubuntu",
+     "owner": "perl-doc"
+    },
+    "other_claims": [
+     "sha256:9c3866d9ec3310026df9fadf7a8d86a43776b0f8709750af230dc9181f0aefb1",
+     "sha256:c2606c65d0a8f28eece67151a5cd48091aa1847c025d039347e25aa03bca433f"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards",
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:ubuntu:python3.14-config",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "ubuntu",
+     "owner": "python3.14-dev"
+    },
+    "other_claims": [
+     "sha256:5e8015b1f6583b5d6eefd1f8be8006da6828d78bcc8b3a2749df4754b488aa78"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:ubuntu:python3.14",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "ubuntu",
+     "owner": "python3.14"
+    },
+    "other_claims": [
+     "sha256:acd912a56906d5f449436a37acd5234a6b872fd15dd8e1a587bf4b14d2fe27d8",
+     "sha256:cc1d583f5db528c2502f420228f537d4a0acb41bea342efee0e9f126113e354f"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards",
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:ubuntu:editor",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "ubuntu",
+     "owner": "vim"
+    },
+    "other_claims": [
+     "sha256:5b01aaa270f0f6bd204ffca126f0ba86ea961cc28d9181077b56a2c11ef66c56",
+     "sha256:761a1e848fb0aba52a4c3b216d399e650a5a97cc096f1e1107a94b21f6b971a9"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards",
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:ubuntu:editor",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "ubuntu",
+     "owner": "vim-tiny"
+    },
+    "other_claims": [
+     "sha256:5b01aaa270f0f6bd204ffca126f0ba86ea961cc28d9181077b56a2c11ef66c56",
+     "sha256:761a1e848fb0aba52a4c3b216d399e650a5a97cc096f1e1107a94b21f6b971a9"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards",
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:ubuntu:ex",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "ubuntu",
+     "owner": "vim-tiny"
+    },
+    "other_claims": [
+     "sha256:cc5e77c679bde280689b429f346e77e5c56841532e0c9bb5e9d0319b1d089918",
+     "sha256:2f10aeebffe73ec0d91661b462f500b73806f0be5881d0f266075ec51aea2e28"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards",
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:ubuntu:rview",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "ubuntu",
+     "owner": "vim-tiny"
+    },
+    "other_claims": [
+     "sha256:d83a28934ae86b00a4b7dca0480721660d44081a6504c808c824353ee93d7d05",
+     "sha256:80a3e804ffd98b7e44a8fad490cd8771192ed2a2c9aba900837b1d9d3e56ca6b"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards",
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:ubuntu:vi",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "ubuntu",
+     "owner": "vim-tiny"
+    },
+    "other_claims": [
+     "sha256:5ca93bc9c136deb504cde58726e980d9294196f9da348bd472090528d7e7a349",
+     "sha256:240642b97bc4a47f13e3a97e12133e6c9f4c2022e53df37d387158230a5acd6c"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards",
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:ubuntu:view",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "ubuntu",
+     "owner": "vim-tiny"
+    },
+    "other_claims": [
+     "sha256:030b561f25cbbcbc1e247ad89243c9d8e992856b939472ff3fb8b637fc3ac04b",
+     "sha256:b5a7369fe20f5c032bf0e2c5831a6160997bdd63daac1cb11b6fc5c722b89419"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards",
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:ubuntu:ftp",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "ubuntu",
+     "owner": "inetutils-ftp"
+    },
+    "other_claims": [
+     "sha256:587a3b578b6ce1c50590d9d341abc0cc654bd3130a970d510b8412b30c86dcab",
+     "sha256:c14546f0e63a8a2268efc2bd80d79e4f4c453158143135d444fc25420586ae6d"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards",
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:ubuntu:ping",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "ubuntu",
+     "owner": "inetutils-ping"
+    },
+    "other_claims": [
+     "sha256:53f3dff039315e83e0242296bfb5fe67e1acbb975d3c491a843344b3a91f7e56",
+     "sha256:713afd8d979faeb7cdc23d218f0d795d578987c700f6e1ae54c72a86c277586e"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards",
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:ubuntu:ping6",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "ubuntu",
+     "owner": "inetutils-ping"
+    },
+    "other_claims": [
+     "sha256:d56032a3b4195fe5179ab0661788e35cd4f09d278a68193ea8e0f617c7a6662f",
+     "sha256:60a78a4a567f4e371ac0b08937d29a7f1e1089628c3ceb76a0e01b4809ad51f7"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards",
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:ubuntu:editor",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "ubuntu",
+     "owner": "nano-tiny"
+    },
+    "other_claims": [
+     "sha256:5b01aaa270f0f6bd204ffca126f0ba86ea961cc28d9181077b56a2c11ef66c56",
+     "sha256:761a1e848fb0aba52a4c3b216d399e650a5a97cc096f1e1107a94b21f6b971a9"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards",
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:ubuntu:editor",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "ubuntu",
+     "owner": "vim-gtk3"
+    },
+    "other_claims": [
+     "sha256:5b01aaa270f0f6bd204ffca126f0ba86ea961cc28d9181077b56a2c11ef66c56",
+     "sha256:761a1e848fb0aba52a4c3b216d399e650a5a97cc096f1e1107a94b21f6b971a9"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards",
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:ubuntu:ex",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "ubuntu",
+     "owner": "vim-gtk3"
+    },
+    "other_claims": [
+     "sha256:cc5e77c679bde280689b429f346e77e5c56841532e0c9bb5e9d0319b1d089918",
+     "sha256:2f10aeebffe73ec0d91661b462f500b73806f0be5881d0f266075ec51aea2e28"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards",
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:ubuntu:rview",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "ubuntu",
+     "owner": "vim-gtk3"
+    },
+    "other_claims": [
+     "sha256:d83a28934ae86b00a4b7dca0480721660d44081a6504c808c824353ee93d7d05",
+     "sha256:80a3e804ffd98b7e44a8fad490cd8771192ed2a2c9aba900837b1d9d3e56ca6b"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards",
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:ubuntu:rvim",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "ubuntu",
+     "owner": "vim-gtk3"
+    },
+    "other_claims": [
+     "sha256:f5a59b80ecf4defd202499ef82f6d466d410668d9f881e5d762620b08f5c150b",
+     "sha256:d12906acf3fd4e4c235d41eee869e746cba045001528ff7fa5ce38fb9d26cc5a"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards",
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:ubuntu:vi",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "ubuntu",
+     "owner": "vim-gtk3"
+    },
+    "other_claims": [
+     "sha256:5ca93bc9c136deb504cde58726e980d9294196f9da348bd472090528d7e7a349",
+     "sha256:240642b97bc4a47f13e3a97e12133e6c9f4c2022e53df37d387158230a5acd6c"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards",
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:ubuntu:view",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "ubuntu",
+     "owner": "vim-gtk3"
+    },
+    "other_claims": [
+     "sha256:030b561f25cbbcbc1e247ad89243c9d8e992856b939472ff3fb8b637fc3ac04b",
+     "sha256:b5a7369fe20f5c032bf0e2c5831a6160997bdd63daac1cb11b6fc5c722b89419"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards",
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:ubuntu:vim",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "ubuntu",
+     "owner": "vim-gtk3"
+    },
+    "other_claims": [
+     "sha256:bea39fc160268700adc7c1e2bec5d7f0e495f994942e1e78266797cf0e3f45a6",
+     "sha256:3a8547210969678c7e19aa0a34148d5f1ccdff35d206547aad702b3c20bc12a3"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards",
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:ubuntu:vimdiff",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "ubuntu",
+     "owner": "vim-gtk3"
+    },
+    "other_claims": [
+     "sha256:be555dcd52bb83e35b79421b0c747eb062c66b13eacf44e16c576ff98129cbfd",
+     "sha256:0c29ca6daf05f0b910ddf96f5c4bcb2ed5d37d8ee23e60e3d2550448213a6488"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards",
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:ubuntu:editor",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "ubuntu",
+     "owner": "vim-motif"
+    },
+    "other_claims": [
+     "sha256:5b01aaa270f0f6bd204ffca126f0ba86ea961cc28d9181077b56a2c11ef66c56",
+     "sha256:761a1e848fb0aba52a4c3b216d399e650a5a97cc096f1e1107a94b21f6b971a9"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards",
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:ubuntu:ex",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "ubuntu",
+     "owner": "vim-motif"
+    },
+    "other_claims": [
+     "sha256:cc5e77c679bde280689b429f346e77e5c56841532e0c9bb5e9d0319b1d089918",
+     "sha256:2f10aeebffe73ec0d91661b462f500b73806f0be5881d0f266075ec51aea2e28"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards",
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:ubuntu:rview",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "ubuntu",
+     "owner": "vim-motif"
+    },
+    "other_claims": [
+     "sha256:d83a28934ae86b00a4b7dca0480721660d44081a6504c808c824353ee93d7d05",
+     "sha256:80a3e804ffd98b7e44a8fad490cd8771192ed2a2c9aba900837b1d9d3e56ca6b"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards",
+     "cards-development"
+    ]
+   },
+   {
+    "subject": "program:ubuntu:rvim",
+    "predicate": "owned_by_package",
+    "t7_value": {
+     "family": "ubuntu",
+     "owner": "vim-motif"
+    },
+    "other_claims": [
+     "sha256:f5a59b80ecf4defd202499ef82f6d466d410668d9f881e5d762620b08f5c150b",
+     "sha256:d12906acf3fd4e4c235d41eee869e746cba045001528ff7fa5ce38fb9d26cc5a"
+    ],
+    "other_tiers": [
+     "T1"
+    ],
+    "other_sources": [
+     "cards",
+     "cards-development"
+    ]
+   }
+  ]
+ },
+ "extra": {
+  "command_rows": 52036,
+  "commands_table": 52036,
+  "orphan_command_rows": 0,
+  "packages_table": 16108,
+  "distinct_commands": 50136,
+  "distinct_packages_with_commands": 16108,
+  "matched_ubuntu_programs": 2301,
+  "matched_ubuntu_distinct_commands": 1854,
+  "matched_other_family_commands_proposed": 1706,
+  "matched_other_family_distinct_commands": 1476,
+  "unmapped_rows": 48027,
+  "unmapped_distinct_commands": 46805,
+  "empty_command_rows": 2,
+  "unmapped_file": "data/sources/ubuntu-cnf/2026-12-26/_unmapped.jsonl",
+  "unmapped_examples": [
+   ".kcapi-hasher.hmac",
+   "01-tailAndPrint",
+   "02-closeAndReopen",
+   "03-consumeJSON",
+   "0ad",
+   "0alias",
+   "0desktop",
+   "0install",
+   "0launch",
+   "0store",
+   "0store-secure-add",
+   "0xFFFF",
+   "1oom_classic_sdl2",
+   "1oom_cmdline",
+   "1oom_gfxconv",
+   "1oom_lbxedit",
+   "1oom_lbxview_sdl2",
+   "1oom_pbxdump",
+   "1oom_pbxmake",
+   "1oom_saveconv",
+   "2048",
+   "2048-qt",
+   "2csv",
+   "2ff",
+   "2html"
+  ],
+  "packages_in_ledger_before": 734,
+  "ubuntu_packages_referenced": 365
+ },
+ "hits": {},
+ "validation": {
+  "source_id": "ubuntu-cnf",
+  "release": "2026-12-26",
+  "claims_validated": 4007,
+  "schema_errors": 0,
+  "errors": [],
+  "claim_id_recomputed_ok": 4007,
+  "anchors": {
+   "unique_files": 1,
+   "missing": 0,
+   "sha_checked": 1,
+   "sha_ok": 1,
+   "sha_bad": 0,
+   "line_checked": 0,
+   "line_bad": 0,
+   "pointer_checked": 4007,
+   "pointer_ok": 4007,
+   "pointer_bad": 0,
+   "pointer_unchecked": 0,
+   "missing_files": [],
+   "sha_bad_files": [],
+   "bad_pointers": []
+  },
+  "licence": {
+   "GPL-3.0 (Ubuntu command-not-found data; factual command→package rows)": 4007
+  },
+  "licence_missing": 0,
+  "subjects": {
+   "claims_on_preexisting": 2301,
+   "claims_on_new_allowed": 0,
+   "proposed_claims": 1706,
+   "invented": 0,
+   "invented_samples": [],
+   "existing_subjects": 1854
+  },
+  "by_predicate": {
+   "owned_by_package": 4007
+  },
+  "by_status": {
+   "proposed": 1706,
+   "active": 1668,
+   "conflict": 633
+  },
+  "by_vtype": {
+   "ref": 4007
+  },
+  "ok": true,
+  "seconds": 0.1
+ },
+ "idempotence": {
+  "re_run_added": 0,
+  "re_run_duplicates": 4007,
+  "re_run_claims": 4007,
+  "ok": true
+ },
+ "seconds": 2.0
+}

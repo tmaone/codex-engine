@@ -111,6 +111,10 @@ PREDICATES = {
     "has_exec": ("declared", ["list", "record"], "ext"),
     "has_enablement": ("state", ["record", "enum"], "ext"),
     "installed": ("state", ["record", "bool"], "ext"),
+    # 2-R66a extensions (T7 adapters): package/knob metadata fields with no core predicate
+    "has_version": ("declared", ["text"], "ext"),
+    "has_licence": ("declared", ["text"], "ext"),
+    "has_homepage": ("declared", ["text"], "ext"),
     "see_also": ("relation", ["list", "record", "ref"], "ext"),
 }
 PREDICATE_ALIASES = {"sees_also": "sees_also"}  # canonical spelling kept; see_also is the 2-R63 alias

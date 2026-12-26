@@ -1,0 +1,309 @@
+{
+ "schema": "ADAPT-t7/v1",
+ "task": "2-R66a",
+ "generated_at": "2026-12-26T16:13:20Z",
+ "source_id": "nix",
+ "tier": "T7",
+ "release": "2026-12-26",
+ "manifest": {
+  "schema": "source-manifest/v1",
+  "source_id": "nix",
+  "tier": "T7",
+  "release": "2026-12-26",
+  "url": [
+   "https://github.com/anotherhadi/nix-json/releases/download/latest/nixos.json",
+   "https://github.com/anotherhadi/nix-json/releases/download/latest/home-manager.json",
+   "https://github.com/anotherhadi/nix-json/releases/download/latest/darwin.json"
+  ],
+  "fetched_at": "2026-12-26T16:06:16Z",
+  "retrieved_at": "2026-12-26",
+  "licence": "MIT (nixpkgs / nix-darwin / home-manager module options; anotherhadi/nix-json dump MIT)",
+  "licence_id": "nix",
+  "sha256": "c5f67722bba88e91aba8a715bf7cdba8228013ccfeea0ff17b63a95e89a6c2b9",
+  "files": [
+   {
+    "name": "nixos.json",
+    "url": "https://github.com/anotherhadi/nix-json/releases/download/latest/nixos.json",
+    "path": "data/sources/nix/2026-12-26/nixos.json",
+    "sha256": "92ccee358eda9b16cf9e89c715245a58e1125b3b2b6f1be6bcf85c92ac4bacf8",
+    "bytes": 10200414,
+    "origin": "cache-reuse",
+    "cache_path": "/Users/mds/.hermes/cache/scratch/nixos.json",
+    "cache_sha256": "92ccee358eda9b16cf9e89c715245a58e1125b3b2b6f1be6bcf85c92ac4bacf8",
+    "cache_changed": null,
+    "note": "anotherhadi/nix-json release latest; 2-R46 cache reused when sha identical"
+   },
+   {
+    "name": "home-manager.json",
+    "url": "https://github.com/anotherhadi/nix-json/releases/download/latest/home-manager.json",
+    "path": "data/sources/nix/2026-12-26/home-manager.json",
+    "sha256": "6972993c7ef6bda8a925b4424442e821a63aac85f45e44e9c980c1ff2f9d8e44",
+    "bytes": 2582026,
+    "origin": "cache-reuse",
+    "cache_path": "/Users/mds/.hermes/cache/scratch/home-manager.json",
+    "cache_sha256": "6972993c7ef6bda8a925b4424442e821a63aac85f45e44e9c980c1ff2f9d8e44",
+    "cache_changed": null,
+    "note": "anotherhadi/nix-json release latest; 2-R46 cache reused when sha identical"
+   },
+   {
+    "name": "darwin.json",
+    "url": "https://github.com/anotherhadi/nix-json/releases/download/latest/darwin.json",
+    "path": "data/sources/nix/2026-12-26/darwin.json",
+    "sha256": "afc89e1a66bef1052f1ac83358cd55dc09a74a62a8128c8d58c45f32962e8d9a",
+    "bytes": 506129,
+    "origin": "cache-reuse",
+    "cache_path": "/Users/mds/.hermes/cache/scratch/darwin.json",
+    "cache_sha256": "afc89e1a66bef1052f1ac83358cd55dc09a74a62a8128c8d58c45f32962e8d9a",
+    "cache_changed": null,
+    "note": "anotherhadi/nix-json release latest; 2-R46 cache reused when sha identical"
+   }
+  ],
+  "subject_policy": {
+   "active_requires_existing": false,
+   "active_prefixes": [
+    "knob:nix:"
+   ],
+   "proposed_prefixes": []
+  },
+  "inputs": {
+   "upstream": "https://github.com/anotherhadi/nix-json",
+   "release_tag": "latest",
+   "published": "2025-04-04T22:38:00Z",
+   "archived_note": "nix-json is an archived snapshot; refresh route is nixosOptionsDoc on a pinned nixpkgs (2-R46 E05)",
+   "cached_from": "2-R46 (~/.hermes/cache/scratch)"
+  }
+ },
+ "licence": {
+  "licence": "MIT (nixpkgs / nix-darwin / home-manager module options; anotherhadi/nix-json dump MIT)",
+  "claim_licence": "MIT (nixpkgs/nix-darwin/home-manager module option metadata)",
+  "licence_url": "https://github.com/NixOS/nixpkgs/blob/master/COPYING",
+  "redistribution": "MIT: allowed with copyright + permission notice; option descriptions are module-author prose, keep source_id + declaration path",
+  "text_fields": [
+   "has_description",
+   "has_default",
+   "has_example",
+   "has_type"
+  ],
+  "attribution": "NixOS/nixpkgs, nix-community/home-manager, LnL7/nix-darwin; dump anotherhadi/nix-json",
+  "claims_all_carry_claim_licence": true
+ },
+ "ledger": {
+  "file": "data/claims/nix/2026-12-26.jsonl",
+  "sha256": "37bc10ca23da93b3360f02c43ffdf11d50a0a5b21cab7811540eea417e23d922",
+  "bytes": 83628525,
+  "claims": 93532
+ },
+ "claims": 93532,
+ "added": 0,
+ "duplicates": 93532,
+ "by_predicate": {
+  "has_type": 28265,
+  "has_description": 28262,
+  "has_default": 26348,
+  "has_example": 10657
+ },
+ "by_status": {
+  "active": 93532
+ },
+ "subjects": {
+  "mapped": 27566,
+  "existing": 0,
+  "new": 27566,
+  "proposed": 0
+ },
+ "unmapped": {
+  "count": 0,
+  "samples": []
+ },
+ "conflicts": {
+  "by_predicate": {},
+  "count": 0,
+  "agreements": {},
+  "samples": []
+ },
+ "extra": {
+  "modules": {
+   "nixos": {
+    "file": "nixos.json",
+    "options": 22628,
+    "claims": {
+     "has_type": 22628,
+     "has_description": 22622,
+     "has_default": 20988,
+     "has_example": 7869
+    },
+    "irregular_names": 5,
+    "with_type": 22628,
+    "with_default": 20988,
+    "with_description": 22622,
+    "with_example": 7869
+   },
+   "home-manager": {
+    "file": "home-manager.json",
+    "options": 4561,
+    "claims": {
+     "has_type": 4561,
+     "has_description": 4560,
+     "has_default": 4334,
+     "has_example": 2533
+    },
+    "irregular_names": 3,
+    "with_type": 4561,
+    "with_default": 4334,
+    "with_description": 4560,
+    "with_example": 2533
+   },
+   "nix-darwin": {
+    "file": "darwin.json",
+    "options": 1080,
+    "claims": {
+     "has_description": 1080,
+     "has_type": 1076,
+     "has_default": 1026,
+     "has_example": 255
+    },
+    "irregular_names": 5,
+    "with_type": 1076,
+    "with_default": 1026,
+    "with_description": 1080,
+    "with_example": 255
+   }
+  },
+  "option_names": {
+   "total": 27566,
+   "shared_across_modules": 644,
+   "shared_samples": [
+    "_module.args",
+    "documentation.doc.enable",
+    "documentation.enable",
+    "documentation.info.enable",
+    "documentation.man.enable",
+    "environment.defaultPackages",
+    "environment.enableAllTerminfo",
+    "environment.etc",
+    "environment.etc.<name>.enable",
+    "environment.etc.<name>.source",
+    "environment.etc.<name>.target",
+    "environment.etc.<name>.text",
+    "environment.extraInit",
+    "environment.extraOutputsToInstall",
+    "environment.extraSetup",
+    "environment.interactiveShellInit",
+    "environment.loginShellInit",
+    "environment.pathsToLink",
+    "environment.profiles",
+    "environment.shellAliases"
+   ]
+  },
+  "scope_divergent_knobs": {
+   "count": 189,
+   "default_or_type": [
+    "environment.defaultPackages",
+    "environment.etc.<name>.target",
+    "environment.etc.<name>.text",
+    "environment.extraInit",
+    "environment.extraSetup",
+    "environment.interactiveShellInit",
+    "environment.loginShellInit",
+    "environment.profiles",
+    "environment.shellAliases",
+    "environment.shellInit",
+    "environment.variables",
+    "fonts.fontconfig.defaultFonts.emoji",
+    "fonts.fontconfig.defaultFonts.monospace",
+    "fonts.fontconfig.defaultFonts.sansSerif",
+    "fonts.fontconfig.defaultFonts.serif",
+    "fonts.fontconfig.enable",
+    "i18n.glibcLocales",
+    "i18n.inputMethod.enabled",
+    "i18n.inputMethod.fcitx5.settings.addons",
+    "i18n.inputMethod.type",
+    "i18n.inputMethod.uim.toolbar",
+    "networking.fqdnOrHostName",
+    "networking.hostName",
+    "networking.wg-quick.interfaces.<name>.address",
+    "networking.wg-quick.interfaces.<name>.peers.*.allowedIPs",
+    "networking.wg-quick.interfaces.<name>.peers.*.publicKey",
+    "networking.wg-quick.interfaces.<name>.postDown",
+    "networking.wg-quick.interfaces.<name>.postUp",
+    "networking.wg-quick.interfaces.<name>.preDown",
+    "networking.wg-quick.interfaces.<name>.preUp",
+    "networking.wg-quick.interfaces.<name>.privateKeyFile",
+    "nix.buildMachines.*.protocol",
+    "nix.extraOptions",
+    "nix.gc.dates",
+    "nix.gc.options",
+    "nix.nixPath",
+    "nix.nrBuildUsers",
+    "nix.package",
+    "nix.registry.<name>.from",
+    "nix.registry.<name>.to"
+   ],
+   "by_pair": {
+    "nixos|home-manager": 98,
+    "nixos|nix-darwin": 95,
+    "home-manager|nix-darwin": 26
+   }
+  },
+  "read_when": 0,
+  "read_when_note": "the nix-json option record has no read_when field (keys: type, default, description, example, declarations, loc, readOnly)"
+ },
+ "hits": {},
+ "validation": {
+  "source_id": "nix",
+  "release": "2026-12-26",
+  "claims_validated": 93532,
+  "schema_errors": 0,
+  "errors": [],
+  "claim_id_recomputed_ok": 93532,
+  "anchors": {
+   "unique_files": 3,
+   "missing": 0,
+   "sha_checked": 3,
+   "sha_ok": 3,
+   "sha_bad": 0,
+   "line_checked": 0,
+   "line_bad": 0,
+   "pointer_checked": 93532,
+   "pointer_ok": 93532,
+   "pointer_bad": 0,
+   "pointer_unchecked": 0,
+   "missing_files": [],
+   "sha_bad_files": [],
+   "bad_pointers": []
+  },
+  "licence": {
+   "MIT (nixpkgs/nix-darwin/home-manager module option metadata)": 93532
+  },
+  "licence_missing": 0,
+  "subjects": {
+   "claims_on_preexisting": 0,
+   "claims_on_new_allowed": 93532,
+   "proposed_claims": 0,
+   "invented": 0,
+   "invented_samples": [],
+   "existing_subjects": 0
+  },
+  "by_predicate": {
+   "has_type": 28265,
+   "has_description": 28262,
+   "has_default": 26348,
+   "has_example": 10657
+  },
+  "by_status": {
+   "active": 93532
+  },
+  "by_vtype": {
+   "text": 93532
+  },
+  "ok": true,
+  "seconds": 1.3
+ },
+ "idempotence": {
+  "re_run_added": 0,
+  "re_run_duplicates": 93532,
+  "re_run_claims": 93532,
+  "ok": true
+ },
+ "seconds": 5.2
+}

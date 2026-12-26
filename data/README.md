@@ -9,6 +9,7 @@ Not committed. The dataset is reproducible from `harvest/` (aarch64 snapshots, 2
 | `programs/_eval/` | pinned eval-set text snapshots |
 | `cards/<snapshot>/<name>/` | ProgramCards: `card.json`, `fields/*.json`, `provenance.jsonl` (protocol 23) |
 | `adapters/` | trained adapters (Step E), by sha256 |
+| `sources/<source_id>/<release>/` | external T7 source cache (2-R66a, protocol 28 §7): the staged raw files (tldr tarball + `pages/`, `formula.json`/`cask.json`, `nixos.json`/`home-manager.json`/`darwin.json`, `commands.db`), `_manifest.json` (source_id, url, sha256, licence, fetched_at, release, subject policy), `_mapping.json`, `_unmapped.jsonl`; `data/sources/LICENCES.json` is the licence ledger |
 | `development/`, `operating-system/`, `packages/` | reserved for the later dataset rounds |
 
 Rebuild: `harvest/run_family.sh <family> <image> <owner> data/programs/<snapshot>` then

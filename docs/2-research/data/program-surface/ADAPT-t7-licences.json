@@ -1,0 +1,147 @@
+{
+ "schema": "source-licences/v1",
+ "generated_at": "2026-12-26T16:13:22Z",
+ "sources": {
+  "tldr": {
+   "source_id": "tldr",
+   "tier": "T7",
+   "licence": "CC-BY-SA-4.0 (page text, tldr-pages contributors); MIT (repository scripts)",
+   "claim_licence": "CC-BY-SA-4.0 (tldr-pages page text, attribution: tldr-pages contributors)",
+   "licence_url": "https://github.com/tldr-pages/tldr/blob/main/LICENSE.md",
+   "redistribution": "allowed with attribution and share-alike on derived text; keep source_id + licence on every claim, carry attribution when text ships",
+   "text_fields": [
+    "has_example",
+    "intent_example",
+    "has_summary"
+   ],
+   "attribution": "tldr-pages contributors (https://github.com/tldr-pages/tldr)",
+   "release": "2026-12-26",
+   "claims": 59454,
+   "file": "data/claims/tldr/2026-12-26.jsonl",
+   "ledger_sha256": "ad3fd52cd7101614e2b11d49fc52762a5600733e4108455aad94dba1a03e25e6",
+   "snapshot_sha256": "0c5f29dcc8a7b3498cd46987f2b54341d05a9105a92d14920b3bafd4a2d4c897",
+   "sources_files": [
+    {
+     "name": "tldr-c7ce2b9080ba.tar.gz",
+     "sha256": "eda6d76535c93562c7189c4f8c89dd61f77b6a2ddd48fdb9c103866ad0e9b3fc",
+     "url": "https://codeload.github.com/tldr-pages/tldr/tar.gz/c7ce2b9080babb298550a6804a6cd7728a3c0a91"
+    },
+    {
+     "name": "pages",
+     "sha256": "eda6d76535c93562c7189c4f8c89dd61f77b6a2ddd48fdb9c103866ad0e9b3fc",
+     "url": "https://codeload.github.com/tldr-pages/tldr/tar.gz/c7ce2b9080babb298550a6804a6cd7728a3c0a91"
+    }
+   ],
+   "text_claims_by_predicate": {
+    "has_summary": 11312,
+    "has_example": 24071,
+    "intent_example": 24071
+   }
+  },
+  "homebrew": {
+   "source_id": "homebrew",
+   "tier": "T7",
+   "licence": "Homebrew API data (formula.json / cask.json, Homebrew project, BSD-2-Clause); per-formula licence in the `has_licence` claim value",
+   "claim_licence": "Homebrew API data (BSD-2-Clause); per-formula licence in claim value where present",
+   "licence_url": "https://github.com/Homebrew/brew/blob/master/LICENSE.txt",
+   "redistribution": "metadata facts clean; caveats are user-facing prose, attribute Homebrew; each formula's own licence applies to the software, not to the metadata row",
+   "text_fields": [
+    "pkg_desc",
+    "pkg_caveats"
+   ],
+   "attribution": "Homebrew (https://formulae.brew.sh)",
+   "release": "2026-12-26",
+   "claims": 64421,
+   "file": "data/claims/homebrew/2026-12-26.jsonl",
+   "ledger_sha256": "7e90c07ce584f73e9455ee0d915bccb73bbbb3a6540778a519ef4418e955b018",
+   "snapshot_sha256": "eacf5102a31422b0c63f26ff2df965d8c7132fc0d3f24f2be528f87321e4342f",
+   "sources_files": [
+    {
+     "name": "formula.json",
+     "sha256": "088752dccb3d10a6245a8b30fbd93846a9b77dd155ef67ecec1525bdcec23d83",
+     "url": "https://formulae.brew.sh/api/formula.json"
+    },
+    {
+     "name": "cask.json",
+     "sha256": "9648618296f91b4565e17dd8e35f1cae3b8949d2d6ed920fe9431615a0aa0a18",
+     "url": "https://formulae.brew.sh/api/cask.json"
+    }
+   ],
+   "text_claims_by_predicate": {
+    "pkg_desc": 16771,
+    "pkg_caveats": 750
+   }
+  },
+  "nix": {
+   "source_id": "nix",
+   "tier": "T7",
+   "licence": "MIT (nixpkgs / nix-darwin / home-manager module options; anotherhadi/nix-json dump MIT)",
+   "claim_licence": "MIT (nixpkgs/nix-darwin/home-manager module option metadata)",
+   "licence_url": "https://github.com/NixOS/nixpkgs/blob/master/COPYING",
+   "redistribution": "MIT: allowed with copyright + permission notice; option descriptions are module-author prose, keep source_id + declaration path",
+   "text_fields": [
+    "has_description",
+    "has_default",
+    "has_example",
+    "has_type"
+   ],
+   "attribution": "NixOS/nixpkgs, nix-community/home-manager, LnL7/nix-darwin; dump anotherhadi/nix-json",
+   "release": "2026-12-26",
+   "claims": 93532,
+   "file": "data/claims/nix/2026-12-26.jsonl",
+   "ledger_sha256": "37bc10ca23da93b3360f02c43ffdf11d50a0a5b21cab7811540eea417e23d922",
+   "snapshot_sha256": "c5f67722bba88e91aba8a715bf7cdba8228013ccfeea0ff17b63a95e89a6c2b9",
+   "sources_files": [
+    {
+     "name": "nixos.json",
+     "sha256": "92ccee358eda9b16cf9e89c715245a58e1125b3b2b6f1be6bcf85c92ac4bacf8",
+     "url": "https://github.com/anotherhadi/nix-json/releases/download/latest/nixos.json"
+    },
+    {
+     "name": "home-manager.json",
+     "sha256": "6972993c7ef6bda8a925b4424442e821a63aac85f45e44e9c980c1ff2f9d8e44",
+     "url": "https://github.com/anotherhadi/nix-json/releases/download/latest/home-manager.json"
+    },
+    {
+     "name": "darwin.json",
+     "sha256": "afc89e1a66bef1052f1ac83358cd55dc09a74a62a8128c8d58c45f32962e8d9a",
+     "url": "https://github.com/anotherhadi/nix-json/releases/download/latest/darwin.json"
+    }
+   ],
+   "text_claims_by_predicate": {
+    "has_type": 28265,
+    "has_description": 28262,
+    "has_default": 26348,
+    "has_example": 10657
+   }
+  },
+  "ubuntu-cnf": {
+   "source_id": "ubuntu-cnf",
+   "tier": "T7",
+   "licence": "GPL-3.0 (command-not-found tool + data generation, Ubuntu archive); the command→package rows are facts",
+   "claim_licence": "GPL-3.0 (Ubuntu command-not-found data; factual command→package rows)",
+   "licence_url": "https://git.launchpad.net/command-not-found",
+   "redistribution": "the database ships with Ubuntu under GPL-3.0; we ingest rows only, as claims with pointer into commands.db (no redistribution of the DB)",
+   "text_fields": [],
+   "attribution": "Ubuntu archive / command-not-found (resolute, arm64)",
+   "release": "2026-12-26",
+   "claims": 4007,
+   "file": "data/claims/ubuntu-cnf/2026-12-26.jsonl",
+   "ledger_sha256": "92794777f173aea658d2bdf241768262619096c42cbb78b538dfede9cd0fa7c3",
+   "snapshot_sha256": "7310c968e7cb41ba84b9c2ce594c9f27ec551fe291b62a6d88d894f4e477ed45",
+   "sources_files": [
+    {
+     "name": "commands.db",
+     "sha256": "b584e532d35a2e14429ad4c52417bdd0b925deae716d28b27607cf092c6ea1ad",
+     "url": "vm:codex-ubuntu-26.04:/var/lib/command-not-found/commands.db (Ubuntu 26.04 resolute arm64 cloud image, lima codex-ubuntu-26.04)"
+    },
+    {
+     "name": "commands.db.metadata",
+     "sha256": "0e876b96813cf4c49e792e5c74982eec38d6f15a2b8aa0683d93db1c9aa667a2",
+     "url": "vm:codex-ubuntu-26.04:/var/lib/command-not-found/commands.db (Ubuntu 26.04 resolute arm64 cloud image, lima codex-ubuntu-26.04).metadata"
+    }
+   ],
+   "text_claims_by_predicate": {}
+  }
+ }
+}

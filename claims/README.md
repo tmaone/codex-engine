@@ -56,7 +56,26 @@ Core ontology of protocol 28 §4.1 plus:
 | `has_exec` | 2-R63 | service argv (ExecStart / ProgramArguments) |
 | `has_enablement` | 2-R63 | service enumerator state (enablement, enabled_by, masked, disabled) |
 | `installed` | 2-R63 | package installed state on a family |
+| `has_version` | 2-R66a | package version from an external API (Homebrew `versions.stable` / cask `version`) |
+| `has_licence` | 2-R66a | per-package licence string from an external API (Homebrew `license`) |
+| `has_homepage` | 2-R66a | package homepage URL from an external API |
 | `satisfies`, `gap`, `fills_gap`, `no_equivalent` | protocol 31 §2 | capability satisfaction per family |
+
+## T7 external sources (2-R66a, `adapters/`)
+
+Four phase-0 external sources enter as **T7** (protocol 28 §3: authority only as alternate, seed,
+example) through `adapters/run.py <source>`: `tldr` (59,454 claims: `has_example`, `intent_example`,
+`has_summary` on `program:<family>:<name>`; unknowns `proposed` on `program:tldr:<name>`),
+`homebrew` (64,421: `pkg_desc`, `pkg_caveats`, `has_version`, `has_licence`, `has_homepage`,
+`requires` on `package:brew:<name>` / `package:brew-cask:<token>`), `nix` (93,532: `has_type`,
+`has_default`, `has_description`, `has_example` on `knob:nix:<option>`; module in the qualifiers)
+and `ubuntu-cnf` (4,007: `owned_by_package` `{"family":"ubuntu","owner":<pkg>}` on
+`program:ubuntu:<cmd>`, the value shape the T1 cards use so the conflict check compares like with
+like). Raw files + manifest live under `data/sources/<source_id>/<release>/` (git-ignored); the
+committed record is `docs/2-research/data/program-surface/ADAPT-t7-*.json` (manifest, licence
+ledger per source, counts, conflicts, validation, idempotence) and the report `2-R66a`. A T7
+claim that disagrees with another tier on a single-valued predicate (`CONFLICT_PREDICATES` in
+`adapters/common.py`) is written with status `conflict` and `conflict_with`; nothing is overwritten.
 
 ## Files
 
@@ -88,3 +107,6 @@ python3 claims/run_all.py            # full pipeline (≈11 min), rewrites the t
 
 `python3 claims/cli.py add --source <id> --release <rel> --tier T5 file.jsonl` appends external
 claims (protocol 28 §7 ingestion contract: adapter → mapper → validator → ledger).
+
+T7 adapters: `python3 adapters/run.py all` (or one of `tldr|homebrew|nix|ubuntu-cnf`; add
+`--ledger-docs` to also refresh `CLAIMS-{stats,validation}.json`) — see `adapters/README.md`.
