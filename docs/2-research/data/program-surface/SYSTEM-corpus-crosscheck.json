@@ -1,0 +1,4767 @@
+{
+ "schema": "system-corpus-crosscheck/1",
+ "round": "2-R64",
+ "generated": "2026-12-26",
+ "per_class": {
+  "init.services": {
+   "corpus": {
+    "ubuntu": {
+     "sec5": 13,
+     "sec8": 0,
+     "sec7": 1,
+     "sec1": 0
+    },
+    "debian": {
+     "sec5": 13,
+     "sec8": 0,
+     "sec7": 1,
+     "sec1": 0
+    },
+    "fedora": {
+     "sec5": 12,
+     "sec8": 0,
+     "sec7": 1,
+     "sec1": 0
+    },
+    "opensuse": {
+     "sec5": 12,
+     "sec8": 0,
+     "sec7": 1,
+     "sec1": 0
+    },
+    "arch": {
+     "sec5": 12,
+     "sec8": 0,
+     "sec7": 1,
+     "sec1": 0
+    },
+    "nixos": {
+     "sec5": 12,
+     "sec8": 0,
+     "sec7": 1,
+     "sec1": 0
+    },
+    "gentoo": {
+     "sec5": 2,
+     "sec8": 4,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "alpine": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "macos": {
+     "sec5": 1,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 1
+    }
+   },
+   "documented_in": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "opensuse",
+    "arch",
+    "nixos",
+    "gentoo",
+    "macos"
+   ]
+  },
+  "init.config-layers": {
+   "corpus": {
+    "ubuntu": {
+     "sec5": 8,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "debian": {
+     "sec5": 8,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "fedora": {
+     "sec5": 8,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "opensuse": {
+     "sec5": 8,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "arch": {
+     "sec5": 8,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "nixos": {
+     "sec5": 8,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "gentoo": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "alpine": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "macos": {
+     "sec5": 1,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    }
+   },
+   "documented_in": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "opensuse",
+    "arch",
+    "nixos",
+    "macos"
+   ]
+  },
+  "kernel.knobs": {
+   "corpus": {
+    "ubuntu": {
+     "sec5": 16,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "debian": {
+     "sec5": 15,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "fedora": {
+     "sec5": 15,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "opensuse": {
+     "sec5": 17,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "arch": {
+     "sec5": 17,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "nixos": {
+     "sec5": 17,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "gentoo": {
+     "sec5": 16,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "alpine": {
+     "sec5": 14,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "macos": {
+     "sec5": 1,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    }
+   },
+   "documented_in": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "opensuse",
+    "arch",
+    "nixos",
+    "gentoo",
+    "alpine",
+    "macos"
+   ]
+  },
+  "kernel.modules": {
+   "corpus": {
+    "ubuntu": {
+     "sec5": 6,
+     "sec8": 1,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "debian": {
+     "sec5": 6,
+     "sec8": 1,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "fedora": {
+     "sec5": 6,
+     "sec8": 1,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "opensuse": {
+     "sec5": 6,
+     "sec8": 1,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "arch": {
+     "sec5": 6,
+     "sec8": 1,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "nixos": {
+     "sec5": 5,
+     "sec8": 1,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "gentoo": {
+     "sec5": 5,
+     "sec8": 1,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "alpine": {
+     "sec5": 1,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "macos": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    }
+   },
+   "documented_in": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "opensuse",
+    "arch",
+    "nixos",
+    "gentoo",
+    "alpine"
+   ]
+  },
+  "kernel.interfaces": {
+   "corpus": {
+    "ubuntu": {
+     "sec5": 118,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "debian": {
+     "sec5": 117,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "fedora": {
+     "sec5": 117,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "opensuse": {
+     "sec5": 137,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "arch": {
+     "sec5": 137,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "nixos": {
+     "sec5": 137,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "gentoo": {
+     "sec5": 118,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "alpine": {
+     "sec5": 118,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "macos": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    }
+   },
+   "documented_in": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "opensuse",
+    "arch",
+    "nixos",
+    "gentoo",
+    "alpine"
+   ]
+  },
+  "devices.inventory": {
+   "corpus": {
+    "ubuntu": {
+     "sec5": 7,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "debian": {
+     "sec5": 7,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "fedora": {
+     "sec5": 6,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "opensuse": {
+     "sec5": 10,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "arch": {
+     "sec5": 11,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "nixos": {
+     "sec5": 11,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "gentoo": {
+     "sec5": 6,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "alpine": {
+     "sec5": 6,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "macos": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    }
+   },
+   "documented_in": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "opensuse",
+    "arch",
+    "nixos",
+    "gentoo",
+    "alpine"
+   ]
+  },
+  "devices.udev": {
+   "corpus": {
+    "ubuntu": {
+     "sec5": 2,
+     "sec8": 0,
+     "sec7": 2,
+     "sec1": 0
+    },
+    "debian": {
+     "sec5": 2,
+     "sec8": 0,
+     "sec7": 2,
+     "sec1": 0
+    },
+    "fedora": {
+     "sec5": 2,
+     "sec8": 0,
+     "sec7": 2,
+     "sec1": 0
+    },
+    "opensuse": {
+     "sec5": 2,
+     "sec8": 0,
+     "sec7": 2,
+     "sec1": 0
+    },
+    "arch": {
+     "sec5": 2,
+     "sec8": 0,
+     "sec7": 2,
+     "sec1": 0
+    },
+    "nixos": {
+     "sec5": 2,
+     "sec8": 0,
+     "sec7": 2,
+     "sec1": 0
+    },
+    "gentoo": {
+     "sec5": 1,
+     "sec8": 0,
+     "sec7": 2,
+     "sec1": 0
+    },
+    "alpine": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "macos": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    }
+   },
+   "documented_in": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "opensuse",
+    "arch",
+    "nixos",
+    "gentoo"
+   ]
+  },
+  "devices.firmware": {
+   "corpus": {
+    "ubuntu": {
+     "sec5": 2,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "debian": {
+     "sec5": 2,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "fedora": {
+     "sec5": 2,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "opensuse": {
+     "sec5": 3,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "arch": {
+     "sec5": 3,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "nixos": {
+     "sec5": 3,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "gentoo": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "alpine": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "macos": {
+     "sec5": 0,
+     "sec8": 1,
+     "sec7": 0,
+     "sec1": 0
+    }
+   },
+   "documented_in": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "opensuse",
+    "arch",
+    "nixos",
+    "macos"
+   ]
+  },
+  "storage.mounts": {
+   "corpus": {
+    "ubuntu": {
+     "sec5": 5,
+     "sec8": 1,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "debian": {
+     "sec5": 5,
+     "sec8": 1,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "fedora": {
+     "sec5": 5,
+     "sec8": 1,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "opensuse": {
+     "sec5": 5,
+     "sec8": 1,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "arch": {
+     "sec5": 5,
+     "sec8": 1,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "nixos": {
+     "sec5": 5,
+     "sec8": 1,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "gentoo": {
+     "sec5": 5,
+     "sec8": 1,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "alpine": {
+     "sec5": 3,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "macos": {
+     "sec5": 3,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    }
+   },
+   "documented_in": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "opensuse",
+    "arch",
+    "nixos",
+    "gentoo",
+    "alpine",
+    "macos"
+   ]
+  },
+  "storage.block": {
+   "corpus": {
+    "ubuntu": {
+     "sec5": 13,
+     "sec8": 1,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "debian": {
+     "sec5": 5,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "fedora": {
+     "sec5": 12,
+     "sec8": 1,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "opensuse": {
+     "sec5": 12,
+     "sec8": 1,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "arch": {
+     "sec5": 8,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "nixos": {
+     "sec5": 11,
+     "sec8": 1,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "gentoo": {
+     "sec5": 5,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "alpine": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "macos": {
+     "sec5": 1,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    }
+   },
+   "documented_in": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "opensuse",
+    "arch",
+    "nixos",
+    "gentoo",
+    "macos"
+   ]
+  },
+  "storage.attributes": {
+   "corpus": {
+    "ubuntu": {
+     "sec5": 4,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "debian": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "fedora": {
+     "sec5": 4,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 1
+    },
+    "opensuse": {
+     "sec5": 4,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "arch": {
+     "sec5": 3,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "nixos": {
+     "sec5": 3,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "gentoo": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "alpine": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "macos": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 1
+    }
+   },
+   "documented_in": [
+    "ubuntu",
+    "fedora",
+    "opensuse",
+    "arch",
+    "nixos",
+    "macos"
+   ]
+  },
+  "boot.chain": {
+   "corpus": {
+    "ubuntu": {
+     "sec5": 2,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "debian": {
+     "sec5": 1,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "fedora": {
+     "sec5": 1,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 1
+    },
+    "opensuse": {
+     "sec5": 1,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 1
+    },
+    "arch": {
+     "sec5": 2,
+     "sec8": 1,
+     "sec7": 1,
+     "sec1": 1
+    },
+    "nixos": {
+     "sec5": 1,
+     "sec8": 0,
+     "sec7": 1,
+     "sec1": 1
+    },
+    "gentoo": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "alpine": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "macos": {
+     "sec5": 1,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    }
+   },
+   "documented_in": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "opensuse",
+    "arch",
+    "nixos",
+    "macos"
+   ]
+  },
+  "boot.trust": {
+   "corpus": {
+    "ubuntu": {
+     "sec5": 4,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "debian": {
+     "sec5": 2,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "fedora": {
+     "sec5": 4,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "opensuse": {
+     "sec5": 4,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "arch": {
+     "sec5": 4,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "nixos": {
+     "sec5": 4,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "gentoo": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "alpine": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "macos": {
+     "sec5": 1,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    }
+   },
+   "documented_in": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "opensuse",
+    "arch",
+    "nixos",
+    "macos"
+   ]
+  },
+  "identity.accounts": {
+   "corpus": {
+    "ubuntu": {
+     "sec5": 12,
+     "sec8": 1,
+     "sec7": 0,
+     "sec1": 1
+    },
+    "debian": {
+     "sec5": 12,
+     "sec8": 1,
+     "sec7": 0,
+     "sec1": 1
+    },
+    "fedora": {
+     "sec5": 10,
+     "sec8": 1,
+     "sec7": 0,
+     "sec1": 1
+    },
+    "opensuse": {
+     "sec5": 9,
+     "sec8": 1,
+     "sec7": 0,
+     "sec1": 1
+    },
+    "arch": {
+     "sec5": 10,
+     "sec8": 1,
+     "sec7": 0,
+     "sec1": 1
+    },
+    "nixos": {
+     "sec5": 10,
+     "sec8": 1,
+     "sec7": 0,
+     "sec1": 1
+    },
+    "gentoo": {
+     "sec5": 10,
+     "sec8": 1,
+     "sec7": 0,
+     "sec1": 1
+    },
+    "alpine": {
+     "sec5": 5,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "macos": {
+     "sec5": 7,
+     "sec8": 1,
+     "sec7": 0,
+     "sec1": 1
+    }
+   },
+   "documented_in": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "opensuse",
+    "arch",
+    "nixos",
+    "gentoo",
+    "alpine",
+    "macos"
+   ]
+  },
+  "identity.authn": {
+   "corpus": {
+    "ubuntu": {
+     "sec5": 15,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "debian": {
+     "sec5": 14,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "fedora": {
+     "sec5": 12,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "opensuse": {
+     "sec5": 5,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "arch": {
+     "sec5": 11,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "nixos": {
+     "sec5": 10,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "gentoo": {
+     "sec5": 10,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "alpine": {
+     "sec5": 1,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "macos": {
+     "sec5": 6,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    }
+   },
+   "documented_in": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "opensuse",
+    "arch",
+    "nixos",
+    "gentoo",
+    "alpine",
+    "macos"
+   ]
+  },
+  "identity.directory": {
+   "corpus": {
+    "ubuntu": {
+     "sec5": 7,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "debian": {
+     "sec5": 6,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "fedora": {
+     "sec5": 11,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "opensuse": {
+     "sec5": 8,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "arch": {
+     "sec5": 9,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "nixos": {
+     "sec5": 8,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "gentoo": {
+     "sec5": 8,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "alpine": {
+     "sec5": 7,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "macos": {
+     "sec5": 30,
+     "sec8": 2,
+     "sec7": 0,
+     "sec1": 0
+    }
+   },
+   "documented_in": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "opensuse",
+    "arch",
+    "nixos",
+    "gentoo",
+    "alpine",
+    "macos"
+   ]
+  },
+  "identity.privilege": {
+   "corpus": {
+    "ubuntu": {
+     "sec5": 6,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "debian": {
+     "sec5": 5,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "fedora": {
+     "sec5": 7,
+     "sec8": 1,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "opensuse": {
+     "sec5": 2,
+     "sec8": 1,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "arch": {
+     "sec5": 5,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "nixos": {
+     "sec5": 5,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "gentoo": {
+     "sec5": 5,
+     "sec8": 1,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "alpine": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "macos": {
+     "sec5": 2,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    }
+   },
+   "documented_in": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "opensuse",
+    "arch",
+    "nixos",
+    "gentoo",
+    "macos"
+   ]
+  },
+  "policy.mac": {
+   "corpus": {
+    "ubuntu": {
+     "sec5": 4,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "debian": {
+     "sec5": 4,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "fedora": {
+     "sec5": 2,
+     "sec8": 1,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "opensuse": {
+     "sec5": 1,
+     "sec8": 1,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "arch": {
+     "sec5": 1,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "nixos": {
+     "sec5": 1,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "gentoo": {
+     "sec5": 0,
+     "sec8": 1,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "alpine": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "macos": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 1
+    }
+   },
+   "documented_in": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "opensuse",
+    "arch",
+    "nixos",
+    "gentoo",
+    "macos"
+   ]
+  },
+  "policy.firewall": {
+   "corpus": {
+    "ubuntu": {
+     "sec5": 3,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "debian": {
+     "sec5": 3,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "fedora": {
+     "sec5": 1,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "opensuse": {
+     "sec5": 1,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "arch": {
+     "sec5": 1,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "nixos": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "gentoo": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "alpine": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "macos": {
+     "sec5": 2,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    }
+   },
+   "documented_in": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "opensuse",
+    "arch",
+    "macos"
+   ]
+  },
+  "policy.consent": {
+   "corpus": {
+    "ubuntu": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "debian": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "fedora": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "opensuse": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "arch": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "nixos": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "gentoo": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "alpine": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "macos": {
+     "sec5": 1,
+     "sec8": 2,
+     "sec7": 0,
+     "sec1": 1
+    }
+   },
+   "documented_in": [
+    "macos"
+   ]
+  },
+  "policy.audit-integrity": {
+   "corpus": {
+    "ubuntu": {
+     "sec5": 2,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "debian": {
+     "sec5": 2,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "fedora": {
+     "sec5": 3,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "opensuse": {
+     "sec5": 2,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "arch": {
+     "sec5": 2,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "nixos": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "gentoo": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "alpine": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "macos": {
+     "sec5": 6,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    }
+   },
+   "documented_in": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "opensuse",
+    "arch",
+    "macos"
+   ]
+  },
+  "network.interfaces": {
+   "corpus": {
+    "ubuntu": {
+     "sec5": 7,
+     "sec8": 1,
+     "sec7": 1,
+     "sec1": 1
+    },
+    "debian": {
+     "sec5": 8,
+     "sec8": 1,
+     "sec7": 1,
+     "sec1": 1
+    },
+    "fedora": {
+     "sec5": 7,
+     "sec8": 0,
+     "sec7": 1,
+     "sec1": 1
+    },
+    "opensuse": {
+     "sec5": 6,
+     "sec8": 0,
+     "sec7": 1,
+     "sec1": 1
+    },
+    "arch": {
+     "sec5": 7,
+     "sec8": 0,
+     "sec7": 1,
+     "sec1": 0
+    },
+    "nixos": {
+     "sec5": 7,
+     "sec8": 0,
+     "sec7": 1,
+     "sec1": 1
+    },
+    "gentoo": {
+     "sec5": 4,
+     "sec8": 0,
+     "sec7": 1,
+     "sec1": 1
+    },
+    "alpine": {
+     "sec5": 1,
+     "sec8": 0,
+     "sec7": 1,
+     "sec1": 0
+    },
+    "macos": {
+     "sec5": 1,
+     "sec8": 0,
+     "sec7": 1,
+     "sec1": 1
+    }
+   },
+   "documented_in": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "opensuse",
+    "arch",
+    "nixos",
+    "gentoo",
+    "alpine",
+    "macos"
+   ]
+  },
+  "network.addressing": {
+   "corpus": {
+    "ubuntu": {
+     "sec5": 7,
+     "sec8": 0,
+     "sec7": 1,
+     "sec1": 1
+    },
+    "debian": {
+     "sec5": 7,
+     "sec8": 0,
+     "sec7": 1,
+     "sec1": 1
+    },
+    "fedora": {
+     "sec5": 7,
+     "sec8": 0,
+     "sec7": 1,
+     "sec1": 1
+    },
+    "opensuse": {
+     "sec5": 5,
+     "sec8": 0,
+     "sec7": 1,
+     "sec1": 1
+    },
+    "arch": {
+     "sec5": 7,
+     "sec8": 0,
+     "sec7": 1,
+     "sec1": 0
+    },
+    "nixos": {
+     "sec5": 7,
+     "sec8": 0,
+     "sec7": 1,
+     "sec1": 1
+    },
+    "gentoo": {
+     "sec5": 4,
+     "sec8": 0,
+     "sec7": 1,
+     "sec1": 1
+    },
+    "alpine": {
+     "sec5": 4,
+     "sec8": 0,
+     "sec7": 1,
+     "sec1": 0
+    },
+    "macos": {
+     "sec5": 3,
+     "sec8": 1,
+     "sec7": 1,
+     "sec1": 1
+    }
+   },
+   "documented_in": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "opensuse",
+    "arch",
+    "nixos",
+    "gentoo",
+    "alpine",
+    "macos"
+   ]
+  },
+  "network.listeners": {
+   "corpus": {
+    "ubuntu": {
+     "sec5": 3,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "debian": {
+     "sec5": 3,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "fedora": {
+     "sec5": 3,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "opensuse": {
+     "sec5": 3,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "arch": {
+     "sec5": 3,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "nixos": {
+     "sec5": 3,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "gentoo": {
+     "sec5": 3,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "alpine": {
+     "sec5": 3,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "macos": {
+     "sec5": 2,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    }
+   },
+   "documented_in": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "opensuse",
+    "arch",
+    "nixos",
+    "gentoo",
+    "alpine",
+    "macos"
+   ]
+  },
+  "network.config-sources": {
+   "corpus": {
+    "ubuntu": {
+     "sec5": 7,
+     "sec8": 1,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "debian": {
+     "sec5": 8,
+     "sec8": 1,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "fedora": {
+     "sec5": 7,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "opensuse": {
+     "sec5": 6,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "arch": {
+     "sec5": 6,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "nixos": {
+     "sec5": 6,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "gentoo": {
+     "sec5": 3,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "alpine": {
+     "sec5": 1,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "macos": {
+     "sec5": 1,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    }
+   },
+   "documented_in": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "opensuse",
+    "arch",
+    "nixos",
+    "gentoo",
+    "alpine",
+    "macos"
+   ]
+  },
+  "runtime.processes": {
+   "corpus": {
+    "ubuntu": {
+     "sec5": 8,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 1
+    },
+    "debian": {
+     "sec5": 8,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 1
+    },
+    "fedora": {
+     "sec5": 8,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 1
+    },
+    "opensuse": {
+     "sec5": 8,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 1
+    },
+    "arch": {
+     "sec5": 8,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 1
+    },
+    "nixos": {
+     "sec5": 8,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 1
+    },
+    "gentoo": {
+     "sec5": 8,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 1
+    },
+    "alpine": {
+     "sec5": 8,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "macos": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 2
+    }
+   },
+   "documented_in": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "opensuse",
+    "arch",
+    "nixos",
+    "gentoo",
+    "alpine",
+    "macos"
+   ]
+  },
+  "runtime.limits": {
+   "corpus": {
+    "ubuntu": {
+     "sec5": 4,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "debian": {
+     "sec5": 4,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "fedora": {
+     "sec5": 4,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "opensuse": {
+     "sec5": 4,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "arch": {
+     "sec5": 5,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "nixos": {
+     "sec5": 5,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "gentoo": {
+     "sec5": 3,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "alpine": {
+     "sec5": 2,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "macos": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    }
+   },
+   "documented_in": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "opensuse",
+    "arch",
+    "nixos",
+    "gentoo",
+    "alpine"
+   ]
+  },
+  "runtime.sessions": {
+   "corpus": {
+    "ubuntu": {
+     "sec5": 6,
+     "sec8": 1,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "debian": {
+     "sec5": 6,
+     "sec8": 1,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "fedora": {
+     "sec5": 6,
+     "sec8": 1,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "opensuse": {
+     "sec5": 6,
+     "sec8": 1,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "arch": {
+     "sec5": 6,
+     "sec8": 1,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "nixos": {
+     "sec5": 6,
+     "sec8": 1,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "gentoo": {
+     "sec5": 4,
+     "sec8": 2,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "alpine": {
+     "sec5": 4,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "macos": {
+     "sec5": 7,
+     "sec8": 1,
+     "sec7": 0,
+     "sec1": 0
+    }
+   },
+   "documented_in": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "opensuse",
+    "arch",
+    "nixos",
+    "gentoo",
+    "alpine",
+    "macos"
+   ]
+  },
+  "scheduling.jobs": {
+   "corpus": {
+    "ubuntu": {
+     "sec5": 1,
+     "sec8": 1,
+     "sec7": 0,
+     "sec1": 1
+    },
+    "debian": {
+     "sec5": 1,
+     "sec8": 1,
+     "sec7": 0,
+     "sec1": 1
+    },
+    "fedora": {
+     "sec5": 4,
+     "sec8": 2,
+     "sec7": 0,
+     "sec1": 1
+    },
+    "opensuse": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "arch": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "nixos": {
+     "sec5": 2,
+     "sec8": 2,
+     "sec7": 0,
+     "sec1": 1
+    },
+    "gentoo": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "alpine": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "macos": {
+     "sec5": 1,
+     "sec8": 1,
+     "sec7": 0,
+     "sec1": 1
+    }
+   },
+   "documented_in": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "nixos",
+    "macos"
+   ]
+  },
+  "logging.config": {
+   "corpus": {
+    "ubuntu": {
+     "sec5": 5,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "debian": {
+     "sec5": 4,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "fedora": {
+     "sec5": 5,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "opensuse": {
+     "sec5": 3,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "arch": {
+     "sec5": 4,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "nixos": {
+     "sec5": 5,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "gentoo": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "alpine": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "macos": {
+     "sec5": 3,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    }
+   },
+   "documented_in": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "opensuse",
+    "arch",
+    "nixos",
+    "macos"
+   ]
+  },
+  "diagnostics.capture": {
+   "corpus": {
+    "ubuntu": {
+     "sec5": 1,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "debian": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "fedora": {
+     "sec5": 3,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "opensuse": {
+     "sec5": 2,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "arch": {
+     "sec5": 2,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "nixos": {
+     "sec5": 2,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "gentoo": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "alpine": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "macos": {
+     "sec5": 0,
+     "sec8": 2,
+     "sec7": 0,
+     "sec1": 1
+    }
+   },
+   "documented_in": [
+    "ubuntu",
+    "fedora",
+    "opensuse",
+    "arch",
+    "nixos",
+    "macos"
+   ]
+  },
+  "locale.time-input": {
+   "corpus": {
+    "ubuntu": {
+     "sec5": 13,
+     "sec8": 0,
+     "sec7": 2,
+     "sec1": 1
+    },
+    "debian": {
+     "sec5": 10,
+     "sec8": 0,
+     "sec7": 2,
+     "sec1": 1
+    },
+    "fedora": {
+     "sec5": 11,
+     "sec8": 0,
+     "sec7": 2,
+     "sec1": 1
+    },
+    "opensuse": {
+     "sec5": 11,
+     "sec8": 0,
+     "sec7": 1,
+     "sec1": 1
+    },
+    "arch": {
+     "sec5": 11,
+     "sec8": 0,
+     "sec7": 2,
+     "sec1": 1
+    },
+    "nixos": {
+     "sec5": 11,
+     "sec8": 0,
+     "sec7": 2,
+     "sec1": 1
+    },
+    "gentoo": {
+     "sec5": 9,
+     "sec8": 0,
+     "sec7": 2,
+     "sec1": 1
+    },
+    "alpine": {
+     "sec5": 3,
+     "sec8": 0,
+     "sec7": 1,
+     "sec1": 1
+    },
+    "macos": {
+     "sec5": 3,
+     "sec8": 0,
+     "sec7": 1,
+     "sec1": 1
+    }
+   },
+   "documented_in": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "opensuse",
+    "arch",
+    "nixos",
+    "gentoo",
+    "alpine",
+    "macos"
+   ]
+  },
+  "env.defaults": {
+   "corpus": {
+    "ubuntu": {
+     "sec5": 7,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 1
+    },
+    "debian": {
+     "sec5": 7,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 1
+    },
+    "fedora": {
+     "sec5": 7,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 1
+    },
+    "opensuse": {
+     "sec5": 6,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "arch": {
+     "sec5": 8,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "nixos": {
+     "sec5": 8,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "gentoo": {
+     "sec5": 7,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "alpine": {
+     "sec5": 3,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "macos": {
+     "sec5": 2,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 1
+    }
+   },
+   "documented_in": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "opensuse",
+    "arch",
+    "nixos",
+    "gentoo",
+    "alpine",
+    "macos"
+   ]
+  },
+  "registry.format": {
+   "corpus": {
+    "ubuntu": {
+     "sec5": 7,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 1
+    },
+    "debian": {
+     "sec5": 7,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 1
+    },
+    "fedora": {
+     "sec5": 8,
+     "sec8": 1,
+     "sec7": 0,
+     "sec1": 1
+    },
+    "opensuse": {
+     "sec5": 8,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 1
+    },
+    "arch": {
+     "sec5": 8,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "nixos": {
+     "sec5": 7,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "gentoo": {
+     "sec5": 7,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 1
+    },
+    "alpine": {
+     "sec5": 4,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "macos": {
+     "sec5": 6,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    }
+   },
+   "documented_in": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "opensuse",
+    "arch",
+    "nixos",
+    "gentoo",
+    "alpine",
+    "macos"
+   ]
+  },
+  "registry.declarative": {
+   "corpus": {
+    "ubuntu": {
+     "sec5": 11,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "debian": {
+     "sec5": 7,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "fedora": {
+     "sec5": 15,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "opensuse": {
+     "sec5": 12,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "arch": {
+     "sec5": 15,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "nixos": {
+     "sec5": 15,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "gentoo": {
+     "sec5": 2,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "alpine": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "macos": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    }
+   },
+   "documented_in": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "opensuse",
+    "arch",
+    "nixos",
+    "gentoo"
+   ]
+  },
+  "registry.subsystems": {
+   "corpus": {
+    "ubuntu": {
+     "sec5": 1,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "debian": {
+     "sec5": 1,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "fedora": {
+     "sec5": 2,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "opensuse": {
+     "sec5": 1,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "arch": {
+     "sec5": 1,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "nixos": {
+     "sec5": 1,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "gentoo": {
+     "sec5": 2,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "alpine": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "macos": {
+     "sec5": 9,
+     "sec8": 2,
+     "sec7": 0,
+     "sec1": 3
+    }
+   },
+   "documented_in": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "opensuse",
+    "arch",
+    "nixos",
+    "gentoo",
+    "macos"
+   ]
+  },
+  "packages.installed": {
+   "corpus": {
+    "ubuntu": {
+     "sec5": 4,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 1
+    },
+    "debian": {
+     "sec5": 4,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 1
+    },
+    "fedora": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "opensuse": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "arch": {
+     "sec5": 1,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "nixos": {
+     "sec5": 1,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "gentoo": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "alpine": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "macos": {
+     "sec5": 0,
+     "sec8": 1,
+     "sec7": 0,
+     "sec1": 1
+    }
+   },
+   "documented_in": [
+    "ubuntu",
+    "debian",
+    "arch",
+    "nixos",
+    "macos"
+   ]
+  },
+  "packages.sources": {
+   "corpus": {
+    "ubuntu": {
+     "sec5": 3,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "debian": {
+     "sec5": 3,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "fedora": {
+     "sec5": 0,
+     "sec8": 1,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "opensuse": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "arch": {
+     "sec5": 1,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "nixos": {
+     "sec5": 2,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "gentoo": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "alpine": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "macos": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    }
+   },
+   "documented_in": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "arch",
+    "nixos"
+   ]
+  },
+  "image.generations": {
+   "corpus": {
+    "ubuntu": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "debian": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "fedora": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "opensuse": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "arch": {
+     "sec5": 1,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "nixos": {
+     "sec5": 3,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "gentoo": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "alpine": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "macos": {
+     "sec5": 0,
+     "sec8": 1,
+     "sec7": 0,
+     "sec1": 0
+    }
+   },
+   "documented_in": [
+    "arch",
+    "nixos",
+    "macos"
+   ]
+  },
+  "update.channel": {
+   "corpus": {
+    "ubuntu": {
+     "sec5": 2,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "debian": {
+     "sec5": 2,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "fedora": {
+     "sec5": 0,
+     "sec8": 1,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "opensuse": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "arch": {
+     "sec5": 1,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "nixos": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "gentoo": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "alpine": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "macos": {
+     "sec5": 0,
+     "sec8": 1,
+     "sec7": 0,
+     "sec1": 0
+    }
+   },
+   "documented_in": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "arch",
+    "macos"
+   ]
+  },
+  "cloud.provisioning": {
+   "corpus": {
+    "ubuntu": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 1
+    },
+    "debian": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 1
+    },
+    "fedora": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 1
+    },
+    "opensuse": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 1
+    },
+    "arch": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 1
+    },
+    "nixos": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "gentoo": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "alpine": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "macos": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    }
+   },
+   "documented_in": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "opensuse",
+    "arch"
+   ]
+  },
+  "crypto.trust": {
+   "corpus": {
+    "ubuntu": {
+     "sec5": 5,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "debian": {
+     "sec5": 4,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "fedora": {
+     "sec5": 6,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "opensuse": {
+     "sec5": 4,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "arch": {
+     "sec5": 5,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "nixos": {
+     "sec5": 5,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "gentoo": {
+     "sec5": 3,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "alpine": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "macos": {
+     "sec5": 5,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    }
+   },
+   "documented_in": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "opensuse",
+    "arch",
+    "nixos",
+    "gentoo",
+    "macos"
+   ]
+  },
+  "virt.containers": {
+   "corpus": {
+    "ubuntu": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "debian": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "fedora": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "opensuse": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "arch": {
+     "sec5": 1,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 1
+    },
+    "nixos": {
+     "sec5": 1,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 1
+    },
+    "gentoo": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "alpine": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "macos": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    }
+   },
+   "documented_in": [
+    "arch",
+    "nixos"
+   ]
+  },
+  "virt.machines": {
+   "corpus": {
+    "ubuntu": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "debian": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "fedora": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "opensuse": {
+     "sec5": 1,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "arch": {
+     "sec5": 1,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "nixos": {
+     "sec5": 1,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "gentoo": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "alpine": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "macos": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    }
+   },
+   "documented_in": [
+    "opensuse",
+    "arch",
+    "nixos"
+   ]
+  },
+  "power.policy": {
+   "corpus": {
+    "ubuntu": {
+     "sec5": 3,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "debian": {
+     "sec5": 3,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "fedora": {
+     "sec5": 3,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "opensuse": {
+     "sec5": 3,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "arch": {
+     "sec5": 3,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "nixos": {
+     "sec5": 3,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "gentoo": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "alpine": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "macos": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 2
+    }
+   },
+   "documented_in": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "opensuse",
+    "arch",
+    "nixos",
+    "macos"
+   ]
+  },
+  "macos.defaults": {
+   "corpus": {
+    "ubuntu": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "debian": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "fedora": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "opensuse": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "arch": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "nixos": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "gentoo": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "alpine": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "macos": {
+     "sec5": 2,
+     "sec8": 4,
+     "sec7": 0,
+     "sec1": 1
+    }
+   },
+   "documented_in": [
+    "macos"
+   ]
+  },
+  "macos.ioreg-profile": {
+   "corpus": {
+    "ubuntu": {
+     "sec5": 1,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "debian": {
+     "sec5": 1,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "fedora": {
+     "sec5": 1,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "opensuse": {
+     "sec5": 1,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "arch": {
+     "sec5": 1,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "nixos": {
+     "sec5": 1,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "gentoo": {
+     "sec5": 1,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "alpine": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "macos": {
+     "sec5": 1,
+     "sec8": 2,
+     "sec7": 0,
+     "sec1": 0
+    }
+   },
+   "documented_in": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "opensuse",
+    "arch",
+    "nixos",
+    "gentoo",
+    "macos"
+   ]
+  },
+  "macos.mdm": {
+   "corpus": {
+    "ubuntu": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "debian": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "fedora": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "opensuse": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "arch": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "nixos": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "gentoo": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "alpine": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "macos": {
+     "sec5": 0,
+     "sec8": 1,
+     "sec7": 0,
+     "sec1": 1
+    }
+   },
+   "documented_in": [
+    "macos"
+   ]
+  },
+  "macos.platform-tools": {
+   "corpus": {
+    "ubuntu": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "debian": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "fedora": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "opensuse": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "arch": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "nixos": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "gentoo": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "alpine": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "macos": {
+     "sec5": 0,
+     "sec8": 11,
+     "sec7": 0,
+     "sec1": 7
+    }
+   },
+   "documented_in": [
+    "macos"
+   ]
+  },
+  "policy.posture": {
+   "corpus": {
+    "ubuntu": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "debian": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "fedora": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "opensuse": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "arch": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "nixos": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "gentoo": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "alpine": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "macos": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    }
+   },
+   "documented_in": []
+  },
+  "behavior.dynamic": {
+   "corpus": {
+    "ubuntu": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 1
+    },
+    "debian": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "fedora": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "opensuse": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "arch": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "nixos": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 1
+    },
+    "gentoo": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "alpine": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 0
+    },
+    "macos": {
+     "sec5": 0,
+     "sec8": 0,
+     "sec7": 0,
+     "sec1": 3
+    }
+   },
+   "documented_in": [
+    "ubuntu",
+    "nixos",
+    "macos"
+   ]
+  }
+ },
+ "section_counts": {
+  "ubuntu": {
+   "5": 376,
+   "8": 1205,
+   "7": 253,
+   "1": 1160
+  },
+  "debian": {
+   "5": 325,
+   "8": 633,
+   "7": 221,
+   "1": 591
+  },
+  "fedora": {
+   "5": 466,
+   "8": 1061,
+   "7": 265,
+   "1": 1107
+  },
+  "opensuse": {
+   "5": 355,
+   "8": 741,
+   "7": 215,
+   "1": 392
+  },
+  "arch": {
+   "5": 389,
+   "8": 792,
+   "7": 256,
+   "1": 653
+  },
+  "nixos": {
+   "5": 362,
+   "8": 889,
+   "7": 216,
+   "1": 1267
+  },
+  "gentoo": {
+   "5": 277,
+   "8": 403,
+   "7": 197,
+   "1": 865
+  },
+  "alpine": {
+   "5": 158,
+   "8": 8,
+   "7": 169,
+   "1": 18
+  },
+  "macos": {
+   "5": 197,
+   "8": 858,
+   "7": 46,
+   "1": 1126
+  }
+ },
+ "key_pages": {
+  "proc": {
+   "ubuntu": "5",
+   "debian": "5",
+   "fedora": "5",
+   "opensuse": "5",
+   "arch": "5",
+   "nixos": "5",
+   "gentoo": "5",
+   "alpine": "5",
+   "macos": null
+  },
+  "systemd.unit": {
+   "ubuntu": "5",
+   "debian": "5",
+   "fedora": "5",
+   "opensuse": "5",
+   "arch": "5",
+   "nixos": "5",
+   "gentoo": null,
+   "alpine": null,
+   "macos": null
+  },
+  "systemd.service": {
+   "ubuntu": "5",
+   "debian": "5",
+   "fedora": "5",
+   "opensuse": "5",
+   "arch": "5",
+   "nixos": "5",
+   "gentoo": null,
+   "alpine": null,
+   "macos": null
+  },
+  "systemd.timer": {
+   "ubuntu": "5",
+   "debian": "5",
+   "fedora": "5",
+   "opensuse": "5",
+   "arch": "5",
+   "nixos": "5",
+   "gentoo": null,
+   "alpine": null,
+   "macos": null
+  },
+  "systemd.network": {
+   "ubuntu": "5",
+   "debian": "5",
+   "fedora": "5",
+   "opensuse": null,
+   "arch": "5",
+   "nixos": "5",
+   "gentoo": null,
+   "alpine": null,
+   "macos": null
+  },
+  "systemd.preset": {
+   "ubuntu": "5",
+   "debian": "5",
+   "fedora": "5",
+   "opensuse": "5",
+   "arch": "5",
+   "nixos": "5",
+   "gentoo": null,
+   "alpine": null,
+   "macos": null
+  },
+  "systemd.exec": {
+   "ubuntu": "5",
+   "debian": "5",
+   "fedora": "5",
+   "opensuse": "5",
+   "arch": "5",
+   "nixos": "5",
+   "gentoo": null,
+   "alpine": null,
+   "macos": null
+  },
+  "launchd.plist": {
+   "ubuntu": null,
+   "debian": null,
+   "fedora": null,
+   "opensuse": null,
+   "arch": null,
+   "nixos": null,
+   "gentoo": null,
+   "alpine": null,
+   "macos": "5"
+  },
+  "launchctl": {
+   "ubuntu": null,
+   "debian": null,
+   "fedora": null,
+   "opensuse": null,
+   "arch": null,
+   "nixos": null,
+   "gentoo": null,
+   "alpine": null,
+   "macos": "1"
+  },
+  "sysctl.conf": {
+   "ubuntu": "5",
+   "debian": "5",
+   "fedora": "5",
+   "opensuse": "5",
+   "arch": "5",
+   "nixos": "5",
+   "gentoo": "5",
+   "alpine": null,
+   "macos": "5"
+  },
+  "pf.conf": {
+   "ubuntu": null,
+   "debian": null,
+   "fedora": null,
+   "opensuse": null,
+   "arch": null,
+   "nixos": null,
+   "gentoo": null,
+   "alpine": null,
+   "macos": "5"
+  },
+  "passwd": {
+   "ubuntu": "5",
+   "debian": "5",
+   "fedora": "5",
+   "opensuse": "5",
+   "arch": "5",
+   "nixos": "5",
+   "gentoo": "5",
+   "alpine": "5",
+   "macos": "5"
+  },
+  "master.passwd": {
+   "ubuntu": null,
+   "debian": null,
+   "fedora": null,
+   "opensuse": null,
+   "arch": null,
+   "nixos": null,
+   "gentoo": null,
+   "alpine": null,
+   "macos": "5"
+  },
+  "sudoers": {
+   "ubuntu": null,
+   "debian": "5",
+   "fedora": "5",
+   "opensuse": "5",
+   "arch": "5",
+   "nixos": "5",
+   "gentoo": "5",
+   "alpine": null,
+   "macos": "5"
+  },
+  "sshd_config": {
+   "ubuntu": "5",
+   "debian": "5",
+   "fedora": "5",
+   "opensuse": "5",
+   "arch": "5",
+   "nixos": "5",
+   "gentoo": "5",
+   "alpine": null,
+   "macos": "5"
+  },
+  "pam.conf": {
+   "ubuntu": "5",
+   "debian": "5",
+   "fedora": "5",
+   "opensuse": null,
+   "arch": "5",
+   "nixos": "5",
+   "gentoo": "5",
+   "alpine": null,
+   "macos": "5"
+  },
+  "fstab": {
+   "ubuntu": "5",
+   "debian": "5",
+   "fedora": "5",
+   "opensuse": "5",
+   "arch": "5",
+   "nixos": "5",
+   "gentoo": "5",
+   "alpine": null,
+   "macos": "5"
+  },
+  "auto_master": {
+   "ubuntu": null,
+   "debian": null,
+   "fedora": null,
+   "opensuse": null,
+   "arch": null,
+   "nixos": null,
+   "gentoo": null,
+   "alpine": null,
+   "macos": "5"
+  },
+  "crontab": {
+   "ubuntu": "5",
+   "debian": "5",
+   "fedora": "5",
+   "opensuse": null,
+   "arch": null,
+   "nixos": "5",
+   "gentoo": null,
+   "alpine": null,
+   "macos": "5"
+  },
+  "periodic": {
+   "ubuntu": null,
+   "debian": null,
+   "fedora": null,
+   "opensuse": null,
+   "arch": null,
+   "nixos": null,
+   "gentoo": null,
+   "alpine": null,
+   "macos": null
+  },
+  "tmpfiles.d": {
+   "ubuntu": "5",
+   "debian": "5",
+   "fedora": "5",
+   "opensuse": "5",
+   "arch": "5",
+   "nixos": "5",
+   "gentoo": "5",
+   "alpine": null,
+   "macos": null
+  },
+  "sysusers.d": {
+   "ubuntu": "5",
+   "debian": "5",
+   "fedora": "5",
+   "opensuse": "5",
+   "arch": "5",
+   "nixos": "5",
+   "gentoo": null,
+   "alpine": null,
+   "macos": null
+  },
+  "sysctl.d": {
+   "ubuntu": "5",
+   "debian": "5",
+   "fedora": "5",
+   "opensuse": "5",
+   "arch": "5",
+   "nixos": "5",
+   "gentoo": "5",
+   "alpine": null,
+   "macos": null
+  },
+  "polkitd.conf": {
+   "ubuntu": "5",
+   "debian": null,
+   "fedora": "5",
+   "opensuse": null,
+   "arch": null,
+   "nixos": null,
+   "gentoo": null,
+   "alpine": null,
+   "macos": null
+  },
+  "auditd.conf": {
+   "ubuntu": null,
+   "debian": null,
+   "fedora": "5",
+   "opensuse": "5",
+   "arch": "5",
+   "nixos": null,
+   "gentoo": null,
+   "alpine": null,
+   "macos": null
+  },
+  "audit_control": {
+   "ubuntu": null,
+   "debian": null,
+   "fedora": null,
+   "opensuse": null,
+   "arch": null,
+   "nixos": null,
+   "gentoo": null,
+   "alpine": null,
+   "macos": "5"
+  },
+  "ldap.conf": {
+   "ubuntu": "5",
+   "debian": null,
+   "fedora": "5",
+   "opensuse": null,
+   "arch": "5",
+   "nixos": null,
+   "gentoo": null,
+   "alpine": null,
+   "macos": "5"
+  },
+  "krb5.conf": {
+   "ubuntu": null,
+   "debian": null,
+   "fedora": "5",
+   "opensuse": null,
+   "arch": "5",
+   "nixos": null,
+   "gentoo": null,
+   "alpine": null,
+   "macos": "5"
+  },
+  "nsswitch.conf": {
+   "ubuntu": "5",
+   "debian": "5",
+   "fedora": "5",
+   "opensuse": "5",
+   "arch": "5",
+   "nixos": "5",
+   "gentoo": "5",
+   "alpine": "5",
+   "macos": null
+  },
+  "resolv.conf": {
+   "ubuntu": "5",
+   "debian": "5",
+   "fedora": "5",
+   "opensuse": "5",
+   "arch": "5",
+   "nixos": "5",
+   "gentoo": "5",
+   "alpine": "5",
+   "macos": null
+  },
+  "resolver": {
+   "ubuntu": "5",
+   "debian": "5",
+   "fedora": "5",
+   "opensuse": "5",
+   "arch": "5",
+   "nixos": "5",
+   "gentoo": "5",
+   "alpine": "5",
+   "macos": "5"
+  },
+  "hosts": {
+   "ubuntu": "5",
+   "debian": "5",
+   "fedora": "5",
+   "opensuse": "5",
+   "arch": "5",
+   "nixos": "5",
+   "gentoo": "5",
+   "alpine": "5",
+   "macos": "5"
+  },
+  "services": {
+   "ubuntu": "5",
+   "debian": "5",
+   "fedora": "5",
+   "opensuse": "5",
+   "arch": "5",
+   "nixos": "5",
+   "gentoo": "5",
+   "alpine": "5",
+   "macos": "5"
+  },
+  "magic": {
+   "ubuntu": "5",
+   "debian": "5",
+   "fedora": "5",
+   "opensuse": "5",
+   "arch": "5",
+   "nixos": null,
+   "gentoo": "5",
+   "alpine": null,
+   "macos": "5"
+  },
+  "mime.types": {
+   "ubuntu": null,
+   "debian": null,
+   "fedora": null,
+   "opensuse": null,
+   "arch": null,
+   "nixos": null,
+   "gentoo": null,
+   "alpine": null,
+   "macos": "5"
+  },
+  "terminfo": {
+   "ubuntu": "5",
+   "debian": "5",
+   "fedora": "5",
+   "opensuse": "5",
+   "arch": "5",
+   "nixos": "5",
+   "gentoo": "5",
+   "alpine": null,
+   "macos": "5"
+  },
+  "termcap": {
+   "ubuntu": "5",
+   "debian": "5",
+   "fedora": "5",
+   "opensuse": "5",
+   "arch": "5",
+   "nixos": "5",
+   "gentoo": "5",
+   "alpine": "5",
+   "macos": null
+  },
+  "login.defs": {
+   "ubuntu": "5",
+   "debian": "5",
+   "fedora": "5",
+   "opensuse": "5",
+   "arch": "5",
+   "nixos": "5",
+   "gentoo": "5",
+   "alpine": null,
+   "macos": null
+  },
+  "limits.conf": {
+   "ubuntu": "5",
+   "debian": "5",
+   "fedora": "5",
+   "opensuse": null,
+   "arch": "5",
+   "nixos": "5",
+   "gentoo": "5",
+   "alpine": null,
+   "macos": null
+  },
+  "cupsd.conf": {
+   "ubuntu": null,
+   "debian": null,
+   "fedora": null,
+   "opensuse": null,
+   "arch": null,
+   "nixos": null,
+   "gentoo": null,
+   "alpine": null,
+   "macos": "5"
+  },
+  "printers.conf": {
+   "ubuntu": null,
+   "debian": null,
+   "fedora": null,
+   "opensuse": null,
+   "arch": null,
+   "nixos": null,
+   "gentoo": null,
+   "alpine": null,
+   "macos": "5"
+  },
+  "newsyslog.conf": {
+   "ubuntu": null,
+   "debian": null,
+   "fedora": null,
+   "opensuse": null,
+   "arch": null,
+   "nixos": null,
+   "gentoo": null,
+   "alpine": null,
+   "macos": "5"
+  },
+  "rsyslog.conf": {
+   "ubuntu": "5",
+   "debian": null,
+   "fedora": "5",
+   "opensuse": null,
+   "arch": null,
+   "nixos": null,
+   "gentoo": null,
+   "alpine": null,
+   "macos": null
+  },
+  "journald.conf": {
+   "ubuntu": "5",
+   "debian": "5",
+   "fedora": "5",
+   "opensuse": "5",
+   "arch": "5",
+   "nixos": "5",
+   "gentoo": null,
+   "alpine": null,
+   "macos": null
+  },
+  "logrotate.conf": {
+   "ubuntu": "5",
+   "debian": "5",
+   "fedora": "5",
+   "opensuse": null,
+   "arch": null,
+   "nixos": "5",
+   "gentoo": null,
+   "alpine": null,
+   "macos": null
+  },
+  "syslog.conf": {
+   "ubuntu": null,
+   "debian": null,
+   "fedora": null,
+   "opensuse": null,
+   "arch": null,
+   "nixos": null,
+   "gentoo": null,
+   "alpine": null,
+   "macos": "5"
+  },
+  "asl.conf": {
+   "ubuntu": null,
+   "debian": null,
+   "fedora": null,
+   "opensuse": null,
+   "arch": null,
+   "nixos": null,
+   "gentoo": null,
+   "alpine": null,
+   "macos": "5"
+  },
+  "nix.conf": {
+   "ubuntu": null,
+   "debian": null,
+   "fedora": null,
+   "opensuse": null,
+   "arch": null,
+   "nixos": "5",
+   "gentoo": null,
+   "alpine": null,
+   "macos": null
+  },
+  "nix-profiles": {
+   "ubuntu": null,
+   "debian": null,
+   "fedora": null,
+   "opensuse": null,
+   "arch": null,
+   "nixos": "5",
+   "gentoo": null,
+   "alpine": null,
+   "macos": null
+  },
+  "configuration.nix": {
+   "ubuntu": null,
+   "debian": null,
+   "fedora": null,
+   "opensuse": null,
+   "arch": null,
+   "nixos": "5",
+   "gentoo": null,
+   "alpine": null,
+   "macos": null
+  },
+  "modules.dep": {
+   "ubuntu": "5",
+   "debian": "5",
+   "fedora": "5",
+   "opensuse": "5",
+   "arch": "5",
+   "nixos": "5",
+   "gentoo": "5",
+   "alpine": null,
+   "macos": null
+  },
+  "modprobe.d": {
+   "ubuntu": "5",
+   "debian": "5",
+   "fedora": "5",
+   "opensuse": "5",
+   "arch": "5",
+   "nixos": "5",
+   "gentoo": "5",
+   "alpine": null,
+   "macos": null
+  },
+  "udev.conf": {
+   "ubuntu": "5",
+   "debian": "5",
+   "fedora": "5",
+   "opensuse": "5",
+   "arch": "5",
+   "nixos": "5",
+   "gentoo": "5",
+   "alpine": null,
+   "macos": null
+  },
+  "sysfs": {
+   "ubuntu": "5",
+   "debian": "5",
+   "fedora": "5",
+   "opensuse": "5",
+   "arch": "5",
+   "nixos": "5",
+   "gentoo": "5",
+   "alpine": "5",
+   "macos": null
+  },
+  "proc_cpuinfo": {
+   "ubuntu": "5",
+   "debian": "5",
+   "fedora": "5",
+   "opensuse": "5",
+   "arch": "5",
+   "nixos": "5",
+   "gentoo": "5",
+   "alpine": "5",
+   "macos": null
+  },
+  "vconsole.conf": {
+   "ubuntu": null,
+   "debian": null,
+   "fedora": "5",
+   "opensuse": "5",
+   "arch": "5",
+   "nixos": "5",
+   "gentoo": null,
+   "alpine": null,
+   "macos": null
+  },
+  "locale.conf": {
+   "ubuntu": "5",
+   "debian": "5",
+   "fedora": "5",
+   "opensuse": "5",
+   "arch": "5",
+   "nixos": "5",
+   "gentoo": null,
+   "alpine": null,
+   "macos": null
+  },
+  "localtime": {
+   "ubuntu": "5",
+   "debian": "5",
+   "fedora": "5",
+   "opensuse": "5",
+   "arch": "5",
+   "nixos": "5",
+   "gentoo": null,
+   "alpine": null,
+   "macos": null
+  },
+  "shells": {
+   "ubuntu": "5",
+   "debian": "5",
+   "fedora": "5",
+   "opensuse": "5",
+   "arch": "5",
+   "nixos": "5",
+   "gentoo": "5",
+   "alpine": "5",
+   "macos": "5"
+  },
+  "environment": {
+   "ubuntu": "5",
+   "debian": "5",
+   "fedora": "5",
+   "opensuse": null,
+   "arch": "5",
+   "nixos": "5",
+   "gentoo": "5",
+   "alpine": null,
+   "macos": null
+  },
+  "environment.d": {
+   "ubuntu": "5",
+   "debian": "5",
+   "fedora": "5",
+   "opensuse": "5",
+   "arch": "5",
+   "nixos": "5",
+   "gentoo": null,
+   "alpine": null,
+   "macos": null
+  },
+  "os-release": {
+   "ubuntu": "5",
+   "debian": "5",
+   "fedora": "5",
+   "opensuse": "5",
+   "arch": "5",
+   "nixos": "5",
+   "gentoo": null,
+   "alpine": null,
+   "macos": null
+  },
+  "machine-id": {
+   "ubuntu": "5",
+   "debian": "5",
+   "fedora": "5",
+   "opensuse": "5",
+   "arch": "5",
+   "nixos": "5",
+   "gentoo": null,
+   "alpine": null,
+   "macos": null
+  },
+  "machine-info": {
+   "ubuntu": "5",
+   "debian": "5",
+   "fedora": "5",
+   "opensuse": "5",
+   "arch": "5",
+   "nixos": "5",
+   "gentoo": null,
+   "alpine": null,
+   "macos": null
+  },
+  "veritytab": {
+   "ubuntu": "5",
+   "debian": null,
+   "fedora": "5",
+   "opensuse": "5",
+   "arch": "5",
+   "nixos": "5",
+   "gentoo": null,
+   "alpine": null,
+   "macos": null
+  },
+  "crypttab": {
+   "ubuntu": "5",
+   "debian": null,
+   "fedora": "5",
+   "opensuse": "5",
+   "arch": "5",
+   "nixos": "5",
+   "gentoo": null,
+   "alpine": null,
+   "macos": null
+  },
+  "integritytab": {
+   "ubuntu": "5",
+   "debian": null,
+   "fedora": "5",
+   "opensuse": "5",
+   "arch": "5",
+   "nixos": "5",
+   "gentoo": null,
+   "alpine": null,
+   "macos": null
+  },
+  "repart.d": {
+   "ubuntu": null,
+   "debian": null,
+   "fedora": "5",
+   "opensuse": "5",
+   "arch": "5",
+   "nixos": "5",
+   "gentoo": null,
+   "alpine": null,
+   "macos": null
+  },
+  "sysext.conf": {
+   "ubuntu": "5",
+   "debian": null,
+   "fedora": "5",
+   "opensuse": "5",
+   "arch": "5",
+   "nixos": "5",
+   "gentoo": null,
+   "alpine": null,
+   "macos": null
+  },
+  "sources.list": {
+   "ubuntu": "5",
+   "debian": "5",
+   "fedora": null,
+   "opensuse": null,
+   "arch": null,
+   "nixos": null,
+   "gentoo": null,
+   "alpine": null,
+   "macos": null
+  },
+  "apt.conf": {
+   "ubuntu": "5",
+   "debian": "5",
+   "fedora": null,
+   "opensuse": null,
+   "arch": null,
+   "nixos": null,
+   "gentoo": null,
+   "alpine": null,
+   "macos": null
+  },
+  "dpkg.cfg": {
+   "ubuntu": "5",
+   "debian": "5",
+   "fedora": null,
+   "opensuse": null,
+   "arch": null,
+   "nixos": null,
+   "gentoo": null,
+   "alpine": null,
+   "macos": null
+  },
+  "apk-repositories": {
+   "ubuntu": null,
+   "debian": null,
+   "fedora": null,
+   "opensuse": null,
+   "arch": null,
+   "nixos": null,
+   "gentoo": null,
+   "alpine": null,
+   "macos": null
+  },
+  "pacman.conf": {
+   "ubuntu": null,
+   "debian": null,
+   "fedora": null,
+   "opensuse": null,
+   "arch": "5",
+   "nixos": null,
+   "gentoo": null,
+   "alpine": null,
+   "macos": null
+  },
+  "repos.conf": {
+   "ubuntu": null,
+   "debian": null,
+   "fedora": null,
+   "opensuse": null,
+   "arch": null,
+   "nixos": null,
+   "gentoo": null,
+   "alpine": null,
+   "macos": null
+  },
+  "plist": {
+   "ubuntu": null,
+   "debian": null,
+   "fedora": null,
+   "opensuse": null,
+   "arch": null,
+   "nixos": null,
+   "gentoo": null,
+   "alpine": null,
+   "macos": "5"
+  },
+  "profiles": {
+   "ubuntu": null,
+   "debian": null,
+   "fedora": null,
+   "opensuse": null,
+   "arch": null,
+   "nixos": null,
+   "gentoo": null,
+   "alpine": null,
+   "macos": "1"
+  },
+  "csrutil": {
+   "ubuntu": null,
+   "debian": null,
+   "fedora": null,
+   "opensuse": null,
+   "arch": null,
+   "nixos": null,
+   "gentoo": null,
+   "alpine": null,
+   "macos": "8"
+  },
+  "spctl": {
+   "ubuntu": null,
+   "debian": null,
+   "fedora": null,
+   "opensuse": null,
+   "arch": null,
+   "nixos": null,
+   "gentoo": null,
+   "alpine": null,
+   "macos": "8"
+  },
+  "fdesetup": {
+   "ubuntu": null,
+   "debian": null,
+   "fedora": null,
+   "opensuse": null,
+   "arch": null,
+   "nixos": null,
+   "gentoo": null,
+   "alpine": null,
+   "macos": "8"
+  },
+  "tmutil": {
+   "ubuntu": null,
+   "debian": null,
+   "fedora": null,
+   "opensuse": null,
+   "arch": null,
+   "nixos": null,
+   "gentoo": null,
+   "alpine": null,
+   "macos": "8"
+  },
+  "softwareupdate": {
+   "ubuntu": null,
+   "debian": null,
+   "fedora": null,
+   "opensuse": null,
+   "arch": null,
+   "nixos": null,
+   "gentoo": null,
+   "alpine": null,
+   "macos": "8"
+  },
+  "socketfilterfw": {
+   "ubuntu": null,
+   "debian": null,
+   "fedora": null,
+   "opensuse": null,
+   "arch": null,
+   "nixos": null,
+   "gentoo": null,
+   "alpine": null,
+   "macos": "8"
+  },
+  "nvram": {
+   "ubuntu": null,
+   "debian": null,
+   "fedora": null,
+   "opensuse": null,
+   "arch": null,
+   "nixos": null,
+   "gentoo": null,
+   "alpine": null,
+   "macos": "8"
+  },
+  "scutil": {
+   "ubuntu": null,
+   "debian": null,
+   "fedora": null,
+   "opensuse": null,
+   "arch": null,
+   "nixos": null,
+   "gentoo": null,
+   "alpine": null,
+   "macos": "8"
+  },
+  "dscl": {
+   "ubuntu": null,
+   "debian": null,
+   "fedora": null,
+   "opensuse": null,
+   "arch": null,
+   "nixos": null,
+   "gentoo": null,
+   "alpine": null,
+   "macos": "1"
+  },
+  "pmset": {
+   "ubuntu": null,
+   "debian": null,
+   "fedora": null,
+   "opensuse": null,
+   "arch": null,
+   "nixos": null,
+   "gentoo": null,
+   "alpine": null,
+   "macos": "1"
+  },
+  "ioreg": {
+   "ubuntu": null,
+   "debian": null,
+   "fedora": null,
+   "opensuse": null,
+   "arch": null,
+   "nixos": null,
+   "gentoo": null,
+   "alpine": null,
+   "macos": "8"
+  },
+  "system_profiler": {
+   "ubuntu": null,
+   "debian": null,
+   "fedora": null,
+   "opensuse": null,
+   "arch": null,
+   "nixos": null,
+   "gentoo": null,
+   "alpine": null,
+   "macos": "8"
+  },
+  "audit_class": {
+   "ubuntu": null,
+   "debian": null,
+   "fedora": null,
+   "opensuse": null,
+   "arch": null,
+   "nixos": null,
+   "gentoo": null,
+   "alpine": null,
+   "macos": "5"
+  },
+  "audit_user": {
+   "ubuntu": null,
+   "debian": null,
+   "fedora": null,
+   "opensuse": null,
+   "arch": null,
+   "nixos": null,
+   "gentoo": null,
+   "alpine": null,
+   "macos": "5"
+  },
+  "systemd.resource-control": {
+   "ubuntu": "5",
+   "debian": "5",
+   "fedora": "5",
+   "opensuse": "5",
+   "arch": "5",
+   "nixos": "5",
+   "gentoo": null,
+   "alpine": null,
+   "macos": null
+  },
+  "systemd.pcrlock": {
+   "ubuntu": "5",
+   "debian": "5",
+   "fedora": "5",
+   "opensuse": "5",
+   "arch": "5",
+   "nixos": "5",
+   "gentoo": null,
+   "alpine": null,
+   "macos": null
+  },
+  "systemd.special": {
+   "ubuntu": "7",
+   "debian": "7",
+   "fedora": "7",
+   "opensuse": "7",
+   "arch": "7",
+   "nixos": "7",
+   "gentoo": null,
+   "alpine": null,
+   "macos": null
+  },
+  "hostname": {
+   "ubuntu": "5",
+   "debian": "5",
+   "fedora": "5",
+   "opensuse": "5",
+   "arch": "5",
+   "nixos": "5",
+   "gentoo": "7",
+   "alpine": "7",
+   "macos": "7"
+  },
+  "hosts.equiv": {
+   "ubuntu": "5",
+   "debian": "5",
+   "fedora": "5",
+   "opensuse": "5",
+   "arch": "5",
+   "nixos": "5",
+   "gentoo": "5",
+   "alpine": "5",
+   "macos": "5"
+  },
+  "ethers": {
+   "ubuntu": null,
+   "debian": null,
+   "fedora": "5",
+   "opensuse": "5",
+   "arch": "5",
+   "nixos": "5",
+   "gentoo": "5",
+   "alpine": null,
+   "macos": null
+  },
+  "networks": {
+   "ubuntu": "5",
+   "debian": "5",
+   "fedora": "5",
+   "opensuse": "5",
+   "arch": "5",
+   "nixos": "5",
+   "gentoo": "5",
+   "alpine": "5",
+   "macos": "5"
+  },
+  "protocols": {
+   "ubuntu": "5",
+   "debian": "5",
+   "fedora": "5",
+   "opensuse": "5",
+   "arch": "5",
+   "nixos": "5",
+   "gentoo": "5",
+   "alpine": "5",
+   "macos": "5"
+  },
+  "sepermit.conf": {
+   "ubuntu": "5",
+   "debian": "5",
+   "fedora": "5",
+   "opensuse": null,
+   "arch": null,
+   "nixos": null,
+   "gentoo": null,
+   "alpine": null,
+   "macos": null
+  },
+  "faillock.conf": {
+   "ubuntu": "5",
+   "debian": "5",
+   "fedora": "5",
+   "opensuse": null,
+   "arch": "5",
+   "nixos": "5",
+   "gentoo": "5",
+   "alpine": null,
+   "macos": null
+  },
+  "nologin": {
+   "ubuntu": "5",
+   "debian": "5",
+   "fedora": "5",
+   "opensuse": "5",
+   "arch": "5",
+   "nixos": "5",
+   "gentoo": "5",
+   "alpine": "5",
+   "macos": "5"
+  },
+  "utmp": {
+   "ubuntu": "5",
+   "debian": "5",
+   "fedora": "5",
+   "opensuse": "5",
+   "arch": "5",
+   "nixos": "5",
+   "gentoo": "5",
+   "alpine": "5",
+   "macos": "5"
+  },
+  "wtmp": {
+   "ubuntu": "5",
+   "debian": "5",
+   "fedora": "5",
+   "opensuse": "5",
+   "arch": "5",
+   "nixos": "5",
+   "gentoo": "5",
+   "alpine": "5",
+   "macos": "5"
+  },
+  "init-d-script": {
+   "ubuntu": "5",
+   "debian": "5",
+   "fedora": null,
+   "opensuse": null,
+   "arch": null,
+   "nixos": null,
+   "gentoo": null,
+   "alpine": null,
+   "macos": null
+  },
+  "inittab": {
+   "ubuntu": null,
+   "debian": null,
+   "fedora": null,
+   "opensuse": null,
+   "arch": null,
+   "nixos": null,
+   "gentoo": "5",
+   "alpine": null,
+   "macos": null
+  },
+  "loader.conf": {
+   "ubuntu": null,
+   "debian": null,
+   "fedora": null,
+   "opensuse": null,
+   "arch": "5",
+   "nixos": "5",
+   "gentoo": null,
+   "alpine": null,
+   "macos": null
+  },
+  "dracut.conf": {
+   "ubuntu": "5",
+   "debian": null,
+   "fedora": "5",
+   "opensuse": "5",
+   "arch": null,
+   "nixos": null,
+   "gentoo": null,
+   "alpine": null,
+   "macos": null
+  },
+  "initramfs.conf": {
+   "ubuntu": "5",
+   "debian": "5",
+   "fedora": null,
+   "opensuse": null,
+   "arch": null,
+   "nixos": null,
+   "gentoo": null,
+   "alpine": null,
+   "macos": null
+  },
+  "mkinitcpio.conf": {
+   "ubuntu": null,
+   "debian": null,
+   "fedora": null,
+   "opensuse": null,
+   "arch": "5",
+   "nixos": null,
+   "gentoo": null,
+   "alpine": null,
+   "macos": null
+  },
+  "grub": {
+   "ubuntu": null,
+   "debian": null,
+   "fedora": null,
+   "opensuse": null,
+   "arch": null,
+   "nixos": null,
+   "gentoo": null,
+   "alpine": null,
+   "macos": null
+  },
+  "com.apple.Boot.plist": {
+   "ubuntu": null,
+   "debian": null,
+   "fedora": null,
+   "opensuse": null,
+   "arch": null,
+   "nixos": null,
+   "gentoo": null,
+   "alpine": null,
+   "macos": "5"
+  },
+  "apt_preferences": {
+   "ubuntu": "5",
+   "debian": "5",
+   "fedora": null,
+   "opensuse": null,
+   "arch": null,
+   "nixos": null,
+   "gentoo": null,
+   "alpine": null,
+   "macos": null
+  },
+  "pam.d": {
+   "ubuntu": "5",
+   "debian": "5",
+   "fedora": "5",
+   "opensuse": null,
+   "arch": "5",
+   "nixos": "5",
+   "gentoo": "5",
+   "alpine": null,
+   "macos": null
+  },
+  "authorized_keys": {
+   "ubuntu": "5",
+   "debian": "5",
+   "fedora": null,
+   "opensuse": null,
+   "arch": null,
+   "nixos": null,
+   "gentoo": null,
+   "alpine": null,
+   "macos": null
+  },
+  "ssh_config": {
+   "ubuntu": "5",
+   "debian": "5",
+   "fedora": "5",
+   "opensuse": "5",
+   "arch": "5",
+   "nixos": "5",
+   "gentoo": "5",
+   "alpine": null,
+   "macos": "5"
+  },
+  "shadow": {
+   "ubuntu": "5",
+   "debian": "5",
+   "fedora": "5",
+   "opensuse": "5",
+   "arch": "5",
+   "nixos": "5",
+   "gentoo": "5",
+   "alpine": null,
+   "macos": null
+  },
+  "group": {
+   "ubuntu": "5",
+   "debian": "5",
+   "fedora": "5",
+   "opensuse": "5",
+   "arch": "5",
+   "nixos": "5",
+   "gentoo": "5",
+   "alpine": "5",
+   "macos": "5"
+  },
+  "defaults": {
+   "ubuntu": null,
+   "debian": null,
+   "fedora": null,
+   "opensuse": null,
+   "arch": null,
+   "nixos": null,
+   "gentoo": null,
+   "alpine": null,
+   "macos": "1"
+  }
+ }
+}
