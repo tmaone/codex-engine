@@ -1,18 +1,18 @@
 {
- "at": "2026-12-26T01:57:07Z",
+ "at": "2026-12-26T09:59:26Z",
  "disk_file_mib": {
-  "allocated_after": 1265,
-  "allocated_before": 1415,
+  "allocated_after": 2704,
+  "allocated_before": 2933,
   "apparent": 28672,
-  "reclaimed": 150
+  "reclaimed": 229
  },
  "family": "fedora-45",
  "fstrim_log": "data/vm/trim-fedora-45.fstrim.txt",
  "instance_dir_mib": {
-  "after_fstrim_running": 1282,
-  "after_stop": 1285,
-  "before": 1436,
-  "reclaimed": 151
+  "after_fstrim_running": 2724,
+  "after_stop": 2725,
+  "before": 2953,
+  "reclaimed": 228
  },
  "passes": [
   {
@@ -32,10 +32,19 @@
     "before": 1436,
     "reclaimed": 151
    }
+  },
+  {
+   "at": "2026-12-26T09:59:26Z",
+   "instance_dir_mib": {
+    "after_fstrim_running": 2724,
+    "after_stop": 2725,
+    "before": 2953,
+    "reclaimed": 228
+   }
   }
  ],
  "protocol": "32 \u00a76 (trim)",
- "round": "2-R53",
+ "round": "2-R52",
  "vm": "codex-fedora-45",
  "vm_state": "stopped (left present for iteration)"
 }

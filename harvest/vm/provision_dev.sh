@@ -6,6 +6,7 @@
 # data/vm/devprov/<canonical>/ (+ data/vm/devprov-<canonical>.json). The VM is left running.
 set -eu
 FAM=${1:?usage: provision_dev.sh <canonical>}
+ROUND=${ROUND:-2-R61a}
 . "$(dirname "$0")/vmlib.sh"
 vm_init
 vm_ensure
@@ -30,9 +31,9 @@ vm_tar_pull() {
 
 STAGE="$REPO/data/vm/devprov/$FAM"
 mkdir -p "$STAGE"
-python3 - "$FAM" "$V/devframes.json" "$V/pins.json" "$STAGE" <<'PY'
+python3 - "$FAM" "$V/devframes.json" "$V/pins.json" "$STAGE" "$ROUND" <<'PY'
 import json, os, sys
-fam, df, pf, stage = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
+fam, df, pf, stage, rnd = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4], sys.argv[5]
 d = json.load(open(df))["families"][fam]
 p = json.load(open(pf))["pins"].get(fam, {})
 owner = d.get("owner") or p.get("owner") or "none"
@@ -43,19 +44,24 @@ for x in install:
     if x.startswith("@") and x[1:] not in tasks:
         tasks.append(x[1:])
 plain = [x for x in install if not x.startswith("@")]
+def shq(s):
+    return "'" + str(s).replace("'", "") + "'"
+
+
 open(os.path.join(stage, "cfg_dev.env"), "w").write(
-    "FAM=%s\nSHORT=%s\nOWNER=%s\nDOCS_EXCLUDE=%s\nIMAGE=%s\nROUND=2-R61a\n"
-    % (fam, short, owner, d.get("docs_suppression_file") or p.get("docs_suppression_file") or "",
-       d.get("image", "")))
+    "FAM=%s\nSHORT=%s\nOWNER=%s\nDOCS_EXCLUDE=%s\nIMAGE=%s\nROUND=%s\n"
+    % (shq(fam), shq(short), shq(owner),
+       shq(d.get("docs_suppression_file") or p.get("docs_suppression_file") or ""),
+       shq(d.get("image", "")), shq(rnd)))
 open(os.path.join(stage, "frame_packages.txt"), "w").write(" ".join(plain) + "\n")
 open(os.path.join(stage, "tasks.txt"), "w").write(" ".join(tasks) + "\n")
 open(os.path.join(stage, "doc_packages.txt"), "w").write(" ".join(d.get("docs_packages") or []) + "\n")
 open(os.path.join(stage, "version_packages.txt"), "w").write(" ".join(d.get("version_packages") or []) + "\n")
 open(os.path.join(stage, "dev_frame.txt"), "w").write(
     "family=%s\nimage=%s\nframe=development\nmatched_with=%s\ndocs_packages=%s\nnotes=%s\n"
-    "vm=codex-%s\ncanonical=%s\nsource=vm\nround=2-R61a\nowner_db=%s\nprep_ref=%s\n"
+    "vm=codex-%s\ncanonical=%s\nsource=vm\nround=%s\nowner_db=%s\nprep_ref=%s\n"
     % (short, d.get("image", ""), " ".join(d.get("matched_with") or []),
-       " ".join(d.get("docs_packages") or []), d.get("notes", ""), fam, fam, owner,
+       " ".join(d.get("docs_packages") or []), d.get("notes", ""), fam, fam, rnd, owner,
        d.get("prep_ref", "harvest/vm/devframes.json")))
 PY
 
@@ -82,9 +88,9 @@ else
 fi
 
 # report: as-shipped vs added (packages and programs), commands, docs pages
-python3 - "$FAM" "$REPO" "$STAGE/out" <<'PY'
+python3 - "$FAM" "$REPO" "$STAGE/out" "$ROUND" <<'PY'
 import json, os, sys, time
-fam, repo, out = sys.argv[1], sys.argv[2], sys.argv[3]
+fam, repo, out, rnd = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
 m = os.path.join(out, "meta")
 def rd(p):
     try: return open(p, encoding="utf-8", errors="replace").read()
@@ -113,19 +119,29 @@ for r in tsv(os.path.join(m, "apt_commands.tsv")):
         try: n = int(r[0])
         except Exception: continue
         cmds.append({"n": n, "command": r[1], "rc": rcs.get(n)})
+# packages_before / after: the dpkg branch reports rows with a status column; the rpm/pacman
+# branches name the installed set in base_packages.txt / packages_after_names.txt (2-R61b)
+def nlines(p):
+    return len([x for x in rd(p).splitlines() if x.strip()])
+n_before = len([r for r in tsv(os.path.join(m, "packages_before.tsv")) if len(r) > 3 and r[3] == "install ok installed"])
+n_after = len([r for r in tsv(os.path.join(m, "packages.tsv")) if len(r) > 3 and r[3] == "install ok installed"])
+if not n_before:
+    n_before = nlines(os.path.join(m, "base_packages.txt"))
+if not n_after:
+    n_after = nlines(os.path.join(m, "packages_after_names.txt")) or nlines(os.path.join(m, "packages.tsv"))
 entry = {
-    "protocol": "32 §4 (dev frame, 2-R61a)", "round": "2-R61a", "family": fam,
+    "protocol": "32 §4 (dev frame, 2-R61a/b)", "round": rnd, "family": fam,
     "vm": "codex-" + fam, "dev_frame_ref": "harvest/vm/devframes.json",
     "frame": frame, "dev_packages": devpk,
     "doc_packages_absent": [x for x in rd(os.path.join(m, "doc_packages_absent.txt")).strip().split(",") if x],
-    "packages_before": len(tsv(os.path.join(m, "base_packages.txt"), 1)) and
-                       len([r for r in tsv(os.path.join(m, "packages_before.tsv")) if len(r) > 3 and r[3] == "install ok installed"]),
-    "packages_after": len([r for r in tsv(os.path.join(m, "packages.tsv")) if len(r) > 3 and r[3] == "install ok installed"]),
+    "packages_before": n_before,
+    "packages_after": n_after,
     "packages_added_count": len(added), "added_packages": added,
     "programs_before": len(rd(os.path.join(out, "programs_before.tsv")).splitlines()),
     "programs_after": len(rd(os.path.join(out, "programs_after.tsv")).splitlines()),
     "docs_pages_before": int((rd(os.path.join(m, "docs_before_total.txt")).strip() or "0")),
     "docs_pages_after": int((rd(os.path.join(m, "docs_after_total.txt")).strip() or "0")),
+    "ssh_after": {k: v for k, v in (l.split("=", 1) for l in rd(os.path.join(m, "ssh_after.txt")).splitlines() if "=" in l)},
     "apt_commands": cmds,
     "started": rd(os.path.join(m, "devprov_started")).strip(),
     "finished": rd(os.path.join(m, "devprov_finished")).strip(),

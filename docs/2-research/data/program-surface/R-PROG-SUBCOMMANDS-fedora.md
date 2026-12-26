@@ -41,30 +41,31 @@ in-container probe `probe_subcommands.sh` (1 s timeout, stdin `/dev/null`, `ulim
 
 | metric | value |
 |---|---|
-| programs with a help capture | 2087 |
-| programs with a command list (candidates found) | 39 |
-| candidate subcommands | 367 |
+| programs with a help capture | 3098 |
+| programs with a command list (candidates found) | 53 |
+| candidate subcommands | 459 |
 | — from multicall applet runs (cloud-init) | 9 |
-| — from command tables / usage alternations | 358 |
-| programs probed | 39 |
-| depth-1 nodes probed | 362 |
-| depth-1 probes (4 forms each) | 1448 |
-| depth-2 nodes probed | 77 |
-| depth-2 probes | 308 |
-| probes total | 1756 |
-| depth-1 nodes with a help-like hit (≥1 of 4 forms) | 359 |
-| depth-2 nodes with a help-like hit | 77 |
-| help-like probes (form level) | 934 / 184 |
-| depth-1 nodes that expanded to a depth-2 list | 16 |
-| depth-2 candidates probed | 77 |
-| timeouts (rc 124) | 12 |
+| — from command tables / usage alternations | 450 |
+| programs probed | 53 |
+| depth-1 nodes probed | 614 |
+| depth-1 probes (4 forms each) | 2456 |
+| depth-2 nodes probed | 92 |
+| depth-2 probes | 368 |
+| probes total | 2824 |
+| depth-1 nodes with a help-like hit (≥1 of 4 forms) | 591 |
+| depth-2 nodes with a help-like hit | 79 |
+| help-like probes (form level) | 1615 / 191 |
+| depth-1 nodes that expanded to a depth-2 list | 23 |
+| depth-2 candidates probed | 92 |
+| timeouts (rc 124) | 25 |
 | probes empty on both streams | 22 |
-| probes truncated at 256 KiB | 0 |
+| probes truncated at 256 KiB | 7 |
 
 ## Top programs by probed subcommand nodes
 
 | program | depth-1 nodes | nodes with help-like output | depth-2 nodes | depth-2 nodes with help-like output | kind |
 |---|---|---|---|---|---|
+| `git` | 169 | 153 | 15 | 2 |  |
 | `dnf5` | 44 | 44 | 24 | 24 |  |
 | `lvm` | 44 | 44 | 0 | 0 |  |
 | `microdnf` | 44 | 44 | 24 | 24 |  |
@@ -74,11 +75,10 @@ in-container probe `probe_subcommands.sh` (1 s timeout, stdin `/dev/null`, `ulim
 | `homectl` | 15 | 15 | 0 | 0 |  |
 | `p11-kit` | 14 | 12 | 0 | 0 |  |
 | `gsettings` | 13 | 13 | 0 | 0 |  |
-| `loginctl` | 11 | 11 | 0 | 0 |  |
 
 All programs with a command list (depth-1 nodes probed / nodes with help-like output):
 
-`dnf5` 44/44, `lvm` 44/44, `microdnf` 44/44, `pdata_tools` 24/24, `gio` 17/17, `crun` 15/15, `homectl` 15/15, `p11-kit` 14/12, `gsettings` 13/13, `loginctl` 11/11, `cloud-init` 10/10, `udevadm` 9/9, `grub2-fstest` 8/8, `criu` 7/7, `gpg-error` 7/7, `nfsdctl` 7/7, `blkzone` 6/6, `systemd-id128` 6/6, `trust` 6/5, `gapplication` 5/5, `gdbus` 5/5, `grub2-editenv` 5/5, `systemd-analyze` 5/5, `e4crypt` 4/4, `iptunnel` 4/4, `fixfiles` 3/3, `rfkill` 3/3, `timedatectl` 3/3, `tput` 3/3, `coresched` 2/2, `gnupg-key-manage` 2/2, `jsonschema` 2/2, `ndptool` 2/2, `podman` 2/2, `installkernel` 1/1, `kmod` 1/1, `resolvectl` 1/1, `systemd-cryptsetup` 1/1, `varlinkctl` 1/1
+`git` 169/153, `dnf5` 44/44, `lvm` 44/44, `microdnf` 44/44, `pdata_tools` 24/24, `gio` 17/17, `crun` 15/15, `homectl` 15/15, `p11-kit` 14/12, `gsettings` 13/13, `loginctl` 11/11, `scalar` 11/7, `cloud-init` 10/10, `pip` 9/9, `pip-3` 9/9, `pip-3.15` 9/9, `pip3` 9/9, `pip3.15` 9/9, `udevadm` 9/9, `grub2-fstest` 8/8, `svnadmin` 8/8, `criu` 7/7, `gpg-error` 7/7, `nfsdctl` 7/7, `svnlook` 7/7, `blkzone` 6/6, `systemd-id128` 6/6, `trust` 6/5, `gapplication` 5/5, `gdbus` 5/5, `grub2-editenv` 5/5, `systemd-analyze` 5/5, `e4crypt` 4/4, `gresource` 4/4, `iptunnel` 4/4, `fixfiles` 3/3, `rfkill` 3/3, `timedatectl` 3/3, `tput` 3/3, `coresched` 2/2, `flexiblas` 2/2, `gnupg-key-manage` 2/2, `jsonschema` 2/2, `ndptool` 2/2, `podman` 2/2, `svn` 2/2, `svndumpfilter` 2/2, `svnrdump` 2/2, `installkernel` 1/1, `kmod` 1/1, `resolvectl` 1/1, `systemd-cryptsetup` 1/1, `varlinkctl` 1/1
 
 ## Failures and caveats
 
@@ -89,7 +89,7 @@ All programs with a command list (depth-1 nodes probed / nodes with help-like ou
   processes and are safe to skip: `killall5` and `linuxrc` (busybox init alias — `busybox linuxrc -h`
   halted the probe shell in the first Ubuntu run; the probe checks the deny list on the subcommand token too).
 - 0 programs had candidates but **no** help-like output on any of the 4 forms: none.
-- Timeouts (rc 124): 12 probes; empty on both streams: 22 probes.
+- Timeouts (rc 124): 25 probes; empty on both streams: 22 probes.
 - Multicall programs (`busybox`, `coreutils`) contribute applet names parsed from the comma-separated
   `Currently defined functions:` block; `busybox <applet> --help` is applet help, not a subcommand tree,
   and is reported as `multicall` above so it can be excluded from subcommand statistics.

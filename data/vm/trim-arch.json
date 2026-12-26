@@ -1,19 +1,39 @@
 {
- "at": "2026-12-26T03:14:10Z",
+ "at": "2026-12-26T09:59:23Z",
  "disk_file_mib": {
-  "allocated_after": 3423,
-  "allocated_before": 4255,
+  "allocated_after": 4222,
+  "allocated_before": 4515,
   "apparent": 28672,
-  "reclaimed": 832
+  "reclaimed": 293
  },
  "family": "arch",
- "fstrim_log": "data/vm/trim-archlinux.fstrim.log",
+ "fstrim_log": "data/vm/trim-arch.fstrim.txt",
  "instance_dir_mib": {
-  "after_fstrim_running": 3443,
-  "after_stop": 3444,
-  "before": 4276,
-  "reclaimed": 832
+  "after_fstrim_running": 4239,
+  "after_stop": 4243,
+  "before": 4535,
+  "reclaimed": 292
  },
+ "passes": [
+  {
+   "at": "2026-12-26T03:14:10Z",
+   "instance_dir_mib": {
+    "after_fstrim_running": 3443,
+    "after_stop": 3444,
+    "before": 4276,
+    "reclaimed": 832
+   }
+  },
+  {
+   "at": "2026-12-26T09:59:23Z",
+   "instance_dir_mib": {
+    "after_fstrim_running": 4239,
+    "after_stop": 4243,
+    "before": 4535,
+    "reclaimed": 292
+   }
+  }
+ ],
  "protocol": "32 \u00a76 (trim)",
  "round": "2-R52",
  "vm": "codex-arch",

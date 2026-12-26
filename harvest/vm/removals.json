@@ -198,6 +198,76 @@
     "kind": "doc",
     "name": "man5/lesskey.5",
     "reason": "package version skew: man5/lesskey.5.gz ships in the container image's less 710-2.fc45; the VM's pinned cloud image has less 704-4.fc45 which has lesskey.1 only (not in the VM man tar); recovered by a later pin/upgrade of the image"
+   },
+   {
+    "kind": "program",
+    "name": "bat",
+    "reason": "container dev-prep artifact (2-R61b): the 2-R48 container dev prep reinstalled the base package set and that reinstall upgraded less 704 to less-color 710, whose Recommends is bat; bat 0.26.1 therefore landed in the container dev snapshot (program bat + man1/bat.1 + libgit2_1.9/libssh2/llhttp). bat is not a member of the dev frame (not in @standard, @development-tools, @development-libraries, @c-development, nor named by prep-dev-fedora.sh) and today's development-tools comps does not list it. The VM dev provision does not reinstall/upgrade the base set (2-R53: a second base reinstall rewrote the ESP grub stub and dropped the initramfs), so the VM keeps the pinned cloud image's less 704 and no bat. bat IS available in the Fedora 45 repo (bat-0.26.1-4.fc45); installing it would recover bat + the four libgit2/libssh2/llhttp names — tried on 2026-12-26 but the guest had no egress (dnf metalink download failed), so it stays a documented absence until a re-run on a working network"
+   },
+   {
+    "kind": "program",
+    "name": "archive_color",
+    "reason": "container dev-prep artifact (2-R61b): provided by less-color 710-2.fc45, which the 2-R48 container dev prep's base reinstall pulled over less 704 (less-color Recommends bat); the VM dev frame keeps the pinned cloud image's less 704 and does not install less-color (it would replace the baseline less), so archive_color is absent; less 704 ships no archive_color"
+   },
+   {
+    "kind": "program",
+    "name": "libgit2.so.1.9",
+    "reason": "versioned shared-library filename (not a program) of the container dev-prep artifact bat: container dev has libgit2_1.9 1.9.8 (pulled by bat); the VM dev frame has no bat (see bat) and therefore no libgit2_1.9"
+   },
+   {
+    "kind": "program",
+    "name": "libgit2.so.1.9.8",
+    "reason": "versioned shared-library filename (not a program): libgit2_1.9 1.9.8 came in with the container dev-prep artifact bat; the VM dev frame has no bat (see bat)"
+   },
+   {
+    "kind": "program",
+    "name": "libssh2.so.1",
+    "reason": "versioned shared-library filename (not a program): soname link of libssh2 1.11.1, a dependency of libgit2_1.9 which came in with the container dev-prep artifact bat; the VM dev frame has no bat/libgit2 (see bat)"
+   },
+   {
+    "kind": "program",
+    "name": "libssh2.so.1.0.1",
+    "reason": "versioned shared-library filename (not a program): libssh2 1.11.1 came in with the container dev-prep artifact bat (dependency of libgit2_1.9); the VM dev frame has no bat/libgit2 (see bat)"
+   },
+   {
+    "kind": "program",
+    "name": "libllhttp.so.9.4",
+    "reason": "versioned shared-library filename (not a program): soname link of llhttp 9.4.4, a dependency of libgit2_1.9 which came in with the container dev-prep artifact bat; the VM dev frame has no bat/libgit2 (see bat)"
+   },
+   {
+    "kind": "program",
+    "name": "libllhttp.so.9.4.4",
+    "reason": "versioned shared-library filename (not a program): llhttp 9.4.4 came in with the container dev-prep artifact bat (dependency of libgit2_1.9); the VM dev frame has no bat/libgit2 (see bat)"
+   },
+   {
+    "kind": "program",
+    "name": "libnghttp3.so.9.9.0",
+    "reason": "versioned shared-library filename (not a program): package version skew on rolling Fedora updates — the container dev image (2026-12-25) ships libnghttp3 9.9.0; the VM dev snapshot (2026-12-26, pinned cloud image + the dev frame's updates) ships libnghttp3.so.9.9.1 (soname link libnghttp3.so.9 present)"
+   },
+   {
+    "kind": "program",
+    "name": "libpcre2-8.so.0.15.0",
+    "reason": "versioned shared-library filename (not a program): package version skew — container dev has pcre2 10.47 (libpcre2-8.so.0.15.0); the VM dev snapshot has pcre2 10.49 (libpcre2-8.so.0.16.1, soname link libpcre2-8.so.0 present)"
+   },
+   {
+    "kind": "program",
+    "name": "libpcre2-posix.so.3.0.7",
+    "reason": "versioned shared-library filename (not a program): package version skew — container dev has pcre2 10.47 (libpcre2-posix.so.3.0.7); the VM dev snapshot has pcre2 10.49 (libpcre2-posix.so.3.0.16.1, soname link libpcre2-posix.so.3 present)"
+   },
+   {
+    "kind": "program",
+    "name": "libzstd.so.1.5.7",
+    "reason": "versioned shared-library filename (not a program): package version skew — container dev has libzstd 1.5.7; the VM dev snapshot has libzstd 1.6.0 (libzstd.so.1.6.0, soname link libzstd.so.1 present)"
+   },
+   {
+    "kind": "doc",
+    "name": "man1/bat.1",
+    "reason": "documentation of the container dev-prep artifact bat (less-color 710 Recommends bat in the 2-R48 container dev prep); the VM dev frame has no bat (see bat)"
+   },
+   {
+    "kind": "doc",
+    "name": "man3/Pod::perldoc.3pm",
+    "reason": "case-collision alias on the case-insensitive macOS host: the container dev snapshot keeps Pod::perldoc.3pm, the VM dev snapshot (perl 5.44.0-1.2, newer than the container's perl) ships both Pod::Perldoc.3pm.gz and Pod::perldoc.3pm.gz and the host FS keeps Pod::Perldoc.3pm.gz (same page: perldoc)"
    }
   ],
   "gentoo": [

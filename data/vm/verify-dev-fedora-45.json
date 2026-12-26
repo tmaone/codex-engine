@@ -1,0 +1,1116 @@
+{
+ "blocking_failures": [],
+ "checks": [
+  {
+   "blocking": true,
+   "detail": "source=vm development=True programs=3157 docs_pages=17606 frame.kind=development",
+   "docs_pages": 17606,
+   "id": "non_empty",
+   "ok": true,
+   "programs": 3157
+  },
+  {
+   "blocking": true,
+   "detail": "VM dev 3157 vs container dev 1669 names: lost 0 (documented removals 26), new 1514",
+   "documented_removals": [
+    {
+     "name": "archive_color",
+     "reason": "container dev-prep artifact (2-R61b): provided by less-color 710-2.fc45, which the 2-R48 container dev prep's base reinstall pulled over less 704 (less-color Recommends bat); the VM dev frame keeps the pinned cloud image's less 704 and does not install less-color (it would replace the baseline less), so archive_color is absent; less 704 ships no archive_color"
+    },
+    {
+     "name": "bat",
+     "reason": "container dev-prep artifact (2-R61b): the 2-R48 container dev prep reinstalled the base package set and that reinstall upgraded less 704 to less-color 710, whose Recommends is bat; bat 0.26.1 therefore landed in the container dev snapshot (program bat + man1/bat.1 + libgit2_1.9/libssh2/llhttp). bat is not a member of the dev frame (not in @standard, @development-tools, @development-libraries, @c-development, nor named by prep-dev-fedora.sh) and today's development-tools comps does not list it. The VM dev provision does not reinstall/upgrade the base set (2-R53: a second base reinstall rewrote the ESP grub stub and dropped the initramfs), so the VM keeps the pinned cloud image's less 704 and no bat. bat IS available in the Fedora 45 repo (bat-0.26.1-4.fc45); installing it would recover bat + the four libgit2/libssh2/llhttp names \u2014 tried on 2026-12-26 but the guest had no egress (dnf metalink download failed), so it stays a documented absence until a re-run on a working network"
+    },
+    {
+     "name": "libcares.so.2.19.8",
+     "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libcares.so.2.19.7 instead; the soname link libcares.so.<major> is present in the VM and the rpm owner DB is complete"
+    },
+    {
+     "name": "libgio-2.0.so.0.9000.1",
+     "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libgio-2.0.so.0.9000.0 instead; the soname link libgio-2.0.so.<major> is present in the VM and the rpm owner DB is complete"
+    },
+    {
+     "name": "libgirepository-2.0.so.0.9000.1",
+     "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libgirepository-2.0.so.0.9000.0 instead; the soname link libgirepository-2.0.so.<major> is present in the VM and the rpm owner DB is complete"
+    },
+    {
+     "name": "libgit2.so.1.9",
+     "reason": "versioned shared-library filename (not a program) of the container dev-prep artifact bat: container dev has libgit2_1.9 1.9.8 (pulled by bat); the VM dev frame has no bat (see bat) and therefore no libgit2_1.9"
+    },
+    {
+     "name": "libgit2.so.1.9.8",
+     "reason": "versioned shared-library filename (not a program): libgit2_1.9 1.9.8 came in with the container dev-prep artifact bat; the VM dev frame has no bat (see bat)"
+    },
+    {
+     "name": "libglib-2.0.so.0.9000.1",
+     "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libglib-2.0.so.0.9000.0 instead; the soname link libglib-2.0.so.<major> is present in the VM and the rpm owner DB is complete"
+    },
+    {
+     "name": "libgmodule-2.0.so.0.9000.1",
+     "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libgmodule-2.0.so.0.9000.0 instead; the soname link libgmodule-2.0.so.<major> is present in the VM and the rpm owner DB is complete"
+    },
+    {
+     "name": "libgobject-2.0.so.0.9000.1",
+     "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libgobject-2.0.so.0.9000.0 instead; the soname link libgobject-2.0.so.<major> is present in the VM and the rpm owner DB is complete"
+    },
+    {
+     "name": "libgpgme.so.45.3.1",
+     "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libgpgme.so.45.0.1 instead; the soname link libgpgme.so.<major> is present in the VM and the rpm owner DB is complete"
+    },
+    {
+     "name": "libgthread-2.0.so.0.9000.1",
+     "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libgthread-2.0.so.0.9000.0 instead; the soname link libgthread-2.0.so.<major> is present in the VM and the rpm owner DB is complete"
+    },
+    {
+     "name": "libllhttp.so.9.4",
+     "reason": "versioned shared-library filename (not a program): soname link of llhttp 9.4.4, a dependency of libgit2_1.9 which came in with the container dev-prep artifact bat; the VM dev frame has no bat/libgit2 (see bat)"
+    },
+    {
+     "name": "libllhttp.so.9.4.4",
+     "reason": "versioned shared-library filename (not a program): llhttp 9.4.4 came in with the container dev-prep artifact bat (dependency of libgit2_1.9); the VM dev frame has no bat/libgit2 (see bat)"
+    },
+    {
+     "name": "libndr.so.6.2.0",
+     "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libndr.so.6.1.0 instead; the soname link libndr.so.<major> is present in the VM and the rpm owner DB is complete"
+    },
+    {
+     "name": "libnghttp3.so.9.9.0",
+     "reason": "versioned shared-library filename (not a program): package version skew on rolling Fedora updates \u2014 the container dev image (2026-12-25) ships libnghttp3 9.9.0; the VM dev snapshot (2026-12-26, pinned cloud image + the dev frame's updates) ships libnghttp3.so.9.9.1 (soname link libnghttp3.so.9 present)"
+    },
+    {
+     "name": "libpcre2-8.so.0.15.0",
+     "reason": "versioned shared-library filename (not a program): package version skew \u2014 container dev has pcre2 10.47 (libpcre2-8.so.0.15.0); the VM dev snapshot has pcre2 10.49 (libpcre2-8.so.0.16.1, soname link libpcre2-8.so.0 present)"
+    },
+    {
+     "name": "libpcre2-posix.so.3.0.7",
+     "reason": "versioned shared-library filename (not a program): package version skew \u2014 container dev has pcre2 10.47 (libpcre2-posix.so.3.0.7); the VM dev snapshot has pcre2 10.49 (libpcre2-posix.so.3.0.16.1, soname link libpcre2-posix.so.3 present)"
+    },
+    {
+     "name": "libssh2.so.1",
+     "reason": "versioned shared-library filename (not a program): soname link of libssh2 1.11.1, a dependency of libgit2_1.9 which came in with the container dev-prep artifact bat; the VM dev frame has no bat/libgit2 (see bat)"
+    },
+    {
+     "name": "libssh2.so.1.0.1",
+     "reason": "versioned shared-library filename (not a program): libssh2 1.11.1 came in with the container dev-prep artifact bat (dependency of libgit2_1.9); the VM dev frame has no bat/libgit2 (see bat)"
+    },
+    {
+     "name": "libtevent.so.0.17.4",
+     "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libtevent.so.0.17.2 instead; the soname link libtevent.so.<major> is present in the VM and the rpm owner DB is complete"
+    },
+    {
+     "name": "libunbound.so.8.1.42",
+     "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libunbound.so.8.1.40 instead; the soname link libunbound.so.<major> is present in the VM and the rpm owner DB is complete"
+    },
+    {
+     "name": "liburing-ffi.so.2.15",
+     "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships liburing-ffi.so.2.13 instead; the soname link liburing-ffi.so.<major> is present in the VM and the rpm owner DB is complete"
+    },
+    {
+     "name": "liburing.so.2.15",
+     "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships liburing.so.2.13 instead; the soname link liburing.so.<major> is present in the VM and the rpm owner DB is complete"
+    },
+    {
+     "name": "libzck.so.1.5.5",
+     "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libzck.so.1.5.4 instead; the soname link libzck.so.<major> is present in the VM and the rpm owner DB is complete"
+    },
+    {
+     "name": "libzstd.so.1.5.7",
+     "reason": "versioned shared-library filename (not a program): package version skew \u2014 container dev has libzstd 1.5.7; the VM dev snapshot has libzstd 1.6.0 (libzstd.so.1.6.0, soname link libzstd.so.1 present)"
+    }
+   ],
+   "id": "superset_programs",
+   "lost": [],
+   "lost_count": 0,
+   "new_count": 1514,
+   "new_sample": [
+    "LLVMgold.so",
+    "NetworkManager",
+    "acyclic",
+    "add-det",
+    "add-determinism",
+    "amuFormat.sh",
+    "arping",
+    "audit2allow",
+    "audit2why",
+    "auditctl",
+    "auditd",
+    "augenrules",
+    "aulast",
+    "aulastlog",
+    "aureport",
+    "ausearch",
+    "ausyscall",
+    "avcstat",
+    "badblocks",
+    "bcomps",
+    "bridge",
+    "brotli",
+    "bwrap",
+    "byacc",
+    "cache_check",
+    "cache_dump",
+    "cache_metadata_size",
+    "cache_repair",
+    "cache_restore",
+    "cache_writeback",
+    "callgrind_annotate",
+    "callgrind_control",
+    "ccache",
+    "ccomps",
+    "cg_annotate",
+    "cg_diff",
+    "cg_merge",
+    "chattr",
+    "chcat",
+    "checkmodule"
+   ],
+   "ok": true
+  },
+  {
+   "blocking": true,
+   "detail": "VM dev 17606 vs container dev 5275 pages: lost 0 (documented 4), new 12335",
+   "documented_removals": [
+    {
+     "page": "man1/bat.1",
+     "reason": "documentation of the container dev-prep artifact bat (less-color 710 Recommends bat in the 2-R48 container dev prep); the VM dev frame has no bat (see bat)"
+    },
+    {
+     "page": "man2/_exit.2",
+     "reason": "case-collision alias on the case-insensitive macOS host: Fedora man-pages 6.13 ships man2/_exit.2.gz (real page, 1,595 B) and man2/_Exit.2.gz (37 B .so stub); both are in the VM's man tar, the host FS keeps one (the VM snapshot stores the 1,595 B page as man2/_Exit.2.gz); the container snapshot kept the other case spelling"
+    },
+    {
+     "page": "man3/Pod::perldoc.3pm",
+     "reason": "case-collision alias on the case-insensitive macOS host: the container dev snapshot keeps Pod::perldoc.3pm, the VM dev snapshot (perl 5.44.0-1.2, newer than the container's perl) ships both Pod::Perldoc.3pm.gz and Pod::perldoc.3pm.gz and the host FS keeps Pod::Perldoc.3pm.gz (same page: perldoc)"
+    },
+    {
+     "page": "man5/lesskey.5",
+     "reason": "package version skew: man5/lesskey.5.gz ships in the container image's less 710-2.fc45; the VM's pinned cloud image has less 704-4.fc45 which has lesskey.1 only (not in the VM man tar); recovered by a later pin/upgrade of the image"
+    }
+   ],
+   "id": "superset_docs",
+   "lost": [],
+   "lost_count": 0,
+   "new_count": 12335,
+   "ok": true
+  },
+  {
+   "blocking": true,
+   "detail": "matched_with == (9), docs_packages == (4), devframes.json ==; versions: 15 same, 0 changed, 0 missing, 0 new; absent parity True",
+   "docs_packages": {
+    "container": [
+     "man-db",
+     "man-pages",
+     "info",
+     "bash-completion"
+    ],
+    "equal": true,
+    "vm": [
+     "man-db",
+     "man-pages",
+     "info",
+     "bash-completion"
+    ]
+   },
+   "id": "frame_aligned",
+   "matched_with": {
+    "container": [
+     "@standard",
+     "@development-tools",
+     "@development-libraries",
+     "@c-development",
+     "git",
+     "cmake",
+     "python3-devel",
+     "gdb",
+     "strace"
+    ],
+    "equal": true,
+    "vm": [
+     "@standard",
+     "@development-tools",
+     "@development-libraries",
+     "@c-development",
+     "git",
+     "cmake",
+     "python3-devel",
+     "gdb",
+     "strace"
+    ]
+   },
+   "ok": true,
+   "versions_changed": {},
+   "versions_missing": [],
+   "versions_new": [],
+   "versions_same": 15
+  },
+  {
+   "added_packages_count": 453,
+   "blocking": true,
+   "detail": "dev frame added 453 packages (9 from devframes install list), 1028 frame_installed programs, 15 doc-tooling programs, docs files 6030 -> 17606",
+   "doc_tooling": 15,
+   "docs_files": {
+    "after": 17606,
+    "as_shipped": 6030,
+    "as_shipped_all_man_files": 6879
+   },
+   "frame_installed": 1028,
+   "id": "as_shipped_added",
+   "ok": true
+  },
+  {
+   "blocking": true,
+   "detail": "program dirs 3157, jsonl 3157, no meta 0, meta drift 0, missing man 0, zero man 0, help form mismatch 0",
+   "drift": [],
+   "help_mismatch": [],
+   "id": "structural",
+   "missing_man": [],
+   "no_meta": [],
+   "ok": true,
+   "zero_man": []
+  },
+  {
+   "blocking": false,
+   "container": {
+    "completion_files": 239,
+    "doc_dirs": 996,
+    "help_forms": 16290,
+    "with_completions": 204,
+    "with_help": 1629,
+    "with_man": 958
+   },
+   "container_subcommand_records": 2144,
+   "detail": "help 3098/1629 programs, completions 284/204, doc_dir 1955/996, subcommand records 2824 (container 2144)",
+   "id": "help_completions_subcommands",
+   "ok": true,
+   "subcommand_records": 2824,
+   "vm": {
+    "completion_files": 320,
+    "doc_dirs": 1955,
+    "help_forms": 30980,
+    "with_completions": 284,
+    "with_help": 3098,
+    "with_man": 1619
+   }
+  }
+ ],
+ "container_snapshot": "fedora-45-arm64-2026-12-25",
+ "family": "fedora-45",
+ "ok": true,
+ "protocol": "32 \u00a75 (adapted to the development landscape, 2-R61a/b)",
+ "recorded_at": "2026-12-26T09:53:09Z",
+ "round": "2-R61b",
+ "snapshot": "fedora-45-arm64-2026-12-26",
+ "tables": {
+  "as_shipped_added": {
+   "added_packages": {
+    "R-srpm-macros": "1.3.7-3.fc45",
+    "aalib-libs": "1.4.0-0.59.rc5.fc45",
+    "add-determinism": "0.7.3-3.fc45",
+    "adobe-mappings-cmap": "20231115-6.fc45",
+    "adobe-mappings-cmap-deprecated": "20231115-6.fc45",
+    "adobe-mappings-pdf": "20190401-13.fc45",
+    "annobin-docs": "13.28-1.fc45",
+    "annobin-plugin-gcc": "13.28-1.fc45",
+    "ansible-srpm-macros": "1-22.fc45",
+    "apr": "1.7.6-8.fc45",
+    "apr-util": "1.6.5-2.fc45",
+    "apr-util-lmdb": "1.6.5-2.fc45",
+    "apr-util-openssl": "1.6.5-2.fc45",
+    "aribb24": "1.0.3^20160216git5e9be27-6.fc45",
+    "autoconf": "2.73-4.fc45",
+    "automake": "1.18.1-5.fc45",
+    "avahi-libs": "0.9~rc2-9.fc45",
+    "binutils": "2.47-1.fc45",
+    "binutils-devel": "2.47-1.fc45",
+    "bison": "3.8.2-16.fc45",
+    "boost": "1.90.0-13.fc45",
+    "boost-atomic": "1.90.0-13.fc45",
+    "boost-charconv": "1.90.0-13.fc45",
+    "boost-chrono": "1.90.0-13.fc45",
+    "boost-cobalt": "1.90.0-13.fc45",
+    "boost-container": "1.90.0-13.fc45",
+    "boost-context": "1.90.0-13.fc45",
+    "boost-contract": "1.90.0-13.fc45",
+    "boost-coroutine": "1.90.0-13.fc45",
+    "boost-date-time": "1.90.0-13.fc45",
+    "boost-devel": "1.90.0-13.fc45",
+    "boost-fiber": "1.90.0-13.fc45",
+    "boost-filesystem": "1.90.0-13.fc45",
+    "boost-graph": "1.90.0-13.fc45",
+    "boost-iostreams": "1.90.0-13.fc45",
+    "boost-json": "1.90.0-13.fc45",
+    "boost-locale": "1.90.0-13.fc45",
+    "boost-log": "1.90.0-13.fc45",
+    "boost-math": "1.90.0-13.fc45",
+    "boost-nowide": "1.90.0-13.fc45",
+    "boost-numpy3": "1.90.0-13.fc45",
+    "boost-process": "1.90.0-13.fc45",
+    "boost-program-options": "1.90.0-13.fc45",
+    "boost-python3": "1.90.0-13.fc45",
+    "boost-random": "1.90.0-13.fc45",
+    "boost-regex": "1.90.0-13.fc45",
+    "boost-serialization": "1.90.0-13.fc45",
+    "boost-stacktrace": "1.90.0-13.fc45",
+    "boost-test": "1.90.0-13.fc45",
+    "boost-thread": "1.90.0-13.fc45",
+    "boost-timer": "1.90.0-13.fc45",
+    "boost-type_erasure": "1.90.0-13.fc45",
+    "boost-url": "1.90.0-13.fc45",
+    "boost-wave": "1.90.0-13.fc45",
+    "brotli": "1.2.1-1.fc45",
+    "brotli-devel": "1.2.1-1.fc45",
+    "bubblewrap": "0.13.1-1.fc45",
+    "build-reproducibility-srpm-macros": "0.7.3-3.fc45",
+    "byacc": "2.0.20260126-1.fc45",
+    "bzip2-devel": "1.0.8-24.fc45",
+    "cairo": "1.18.6-1.fc45",
+    "cairo-gobject": "1.18.6-1.fc45",
+    "capstone": "5.0.6-6.fc45",
+    "ccache": "4.13.6-3.fc45",
+    "clang-libs": "23.1.8-2.fc45",
+    "clang-resource-filesystem": "23.1.8-2.fc45",
+    "cmake": "4.3.0-7.fc45",
+    "cmake-data": "4.3.0-7.fc45",
+    "cmake-filesystem": "4.3.0-7.fc45",
+    "cmake-srpm-macros": "4.3.0-7.fc45",
+    "codec2": "1.2.0-10.fc45",
+    "compiler-rt": "23.1.8-2.fc45",
+    "cpp": "16.2.1-3.fc45",
+    "cscope": "15.9-32.fc45",
+    "ctags": "6.2.1-5.fc45",
+    "cups-filesystem": "2.4.21-3.fc45",
+    "cups-libs": "2.4.21-3.fc45",
+    "cyrus-sasl": "2.1.28-37.fc45",
+    "cyrus-sasl-devel": "2.1.28-37.fc45",
+    "dbus-devel": "1.16.6-1.fc45",
+    "diffstat": "1.69-2.fc45",
+    "dnf-plugins-core": "4.10.1-11.fc45",
+    "doxygen": "1.18.0-1.fc45",
+    "dwz": "0.17-3.fc45",
+    "dyninst": "13.0.0-11.fc45",
+    "efi-srpm-macros": "6-9.fc45",
+    "elfutils": "0.197-1.fc45",
+    "elfutils-debuginfod-client-devel": "0.197-1.fc45",
+    "elfutils-devel": "0.197-1.fc45",
+    "elfutils-libelf-devel": "0.197-1.fc45",
+    "erlang-srpm-macros": "0.4.2-1.fc45",
+    "fdk-aac-free": "2.0.3-3.fc45",
+    "filesystem-srpm-macros": "3.18-59.fc45",
+    "flex": "2.6.4-25.fc45",
+    "flexiblas": "3.6.0-1.fc45",
+    "flexiblas-netlib": "3.6.0-1.fc45",
+    "flexiblas-openblas-openmp": "3.6.0-1.fc45",
+    "fonts-srpm-macros": "5.0.0-4.fc45",
+    "forge-srpm-macros": "0.4.0-5.fc45",
+    "fpc-srpm-macros": "1.3-17.fc45",
+    "fribidi": "1.0.18-1.fc45",
+    "gap-srpm-macros": "2-3.fc45",
+    "gcc": "16.2.1-3.fc45",
+    "gcc-c++": "16.2.1-3.fc45",
+    "gcc-plugin-annobin": "16.2.1-3.fc45",
+    "gdb": "18.1-1.fc45",
+    "gdb-headless": "18.1-1.fc45",
+    "gdk-pixbuf2": "2.44.8-3.fc45",
+    "gettext": "1.0-6.fc45",
+    "gettext-common-devel": "1.0-6.fc45",
+    "gettext-devel": "1.0-6.fc45",
+    "ghc-srpm-macros": "1.10-2.fc45",
+    "git": "2.98.0-1.fc45",
+    "git-core": "2.98.0-1.fc45",
+    "git-core-doc": "2.98.0-1.fc45",
+    "glib2-devel": "2.90.2-1.fc45",
+    "glibc-devel": "2.44-3.fc45",
+    "glycin-libs": "2.2.6-1.fc45",
+    "glycin-loaders": "2.2.6-1.fc45",
+    "gmp-c++": "6.3.0-6.fc45",
+    "gmp-devel": "6.3.0-6.fc45",
+    "gnat-srpm-macros": "7-3.fc45",
+    "gnome-srpm-macros": "1.0-2.fc45",
+    "go-srpm-macros": "3.8.0-3.fc45",
+    "gobject-introspection": "1.86.0-11.fc45",
+    "google-droid-sans-fonts": "20200215-25.fc45",
+    "gpgmepp": "2.0.0-2.fc45",
+    "gpgverify": "2.2-5.fc45",
+    "gpm-libs": "1.20.7-54.fc45",
+    "graphviz": "15.1.1-2.fc45",
+    "graphviz-libs": "15.1.1-2.fc45",
+    "gsm": "1.0.24-3.fc45",
+    "gts": "0.7.6-53.20121130.fc45",
+    "highway": "1.3.0-3.fc45",
+    "icu-tzdata": "2026f-1.fc45",
+    "ilbc": "3.0.4-21.fc45",
+    "indent": "2.2.13-12.fc45",
+    "java-srpm-macros": "1-9.fc45",
+    "jbig2dec-libs": "0.20-9.fc45",
+    "jbigkit-libs": "2.1-34.fc45",
+    "js-doxygen": "1.18.0-1.fc45",
+    "jsoncpp": "1.9.6-3.fc44",
+    "kernel-devel": "7.3.11-300.fc45",
+    "kernel-headers": "7.3.3-300.fc45",
+    "kernel-srpm-macros": "1.0-30.fc45",
+    "keyutils-libs-devel": "1.6.3-8.fc45",
+    "krb5-devel": "1.22.3-1.fc45",
+    "lame-libs": "4.1-2.fc45",
+    "lasi": "1.1.3-19.fc45",
+    "lcms2": "2.16-8.fc45",
+    "libICE": "1.1.2-5.fc45",
+    "libSM": "1.2.5-5.fc45",
+    "libX11": "1.8.13-3.fc45",
+    "libX11-common": "1.8.13-3.fc45",
+    "libX11-xcb": "1.8.13-3.fc45",
+    "libXau": "1.0.12-5.fc45",
+    "libXext": "1.3.6-6.fc45",
+    "libXfixes": "6.0.1-8.fc45",
+    "libXft": "2.3.8-11.fc45",
+    "libXrender": "0.9.12-5.fc45",
+    "libXt": "1.3.1-5.fc45",
+    "libXxf86vm": "1.1.6-5.fc45",
+    "libacl-devel": "2.4.0-2.fc45",
+    "libaom": "3.15.3-1.fc45",
+    "libaribcaption": "1.1.1-5.fc45",
+    "libasan": "16.2.1-3.fc45",
+    "libatomic": "16.2.1-3.fc45",
+    "libattr-devel": "2.6.0-2.fc45",
+    "libavcodec-free": "9.0.3-1.fc45",
+    "libavutil-free": "9.0.3-1.fc45",
+    "libbabeltrace2": "2.1.2-10.fc45",
+    "libblkid-devel": "2.42.4-1.fc45",
+    "libcap-devel": "2.78-2.fc45",
+    "libcom_err-devel": "1.47.4-2.fc45",
+    "libcurl-devel": "8.21.0-13.fc45",
+    "libdatrie": "0.2.14-3.fc45",
+    "libdav1d": "1.5.5-1.fc45",
+    "libdb": "5.3.28-68.fc45",
+    "libdb-devel": "5.3.28-68.fc45",
+    "libffi-devel": "3.5.2-3.fc45",
+    "libgfortran": "16.2.1-3.fc45",
+    "libglvnd": "1.7.0-10.fc45",
+    "libglvnd-glx": "1.7.0-10.fc45",
+    "libgs": "10.07.1-5.fc45",
+    "libheif": "1.23.7-1.fc45",
+    "libheif-ffmpeg": "1.23.7-1.fc45",
+    "libicu-devel": "78.3-9.fc45",
+    "libidn2-devel": "2.3.8-4.fc45",
+    "libijs": "0.35-27.fc45",
+    "libjpeg-turbo": "3.1.4.1-2.fc45",
+    "libjxl": "0.11.2-3.fc45",
+    "libkadm5": "1.22.3-1.fc45",
+    "liblc3": "1.1.3-9.fc45",
+    "liblerc": "4.3.1-1.fc45",
+    "libmount-devel": "2.42.4-1.fc45",
+    "libmpc": "1.4.1-2.fc45",
+    "libnghttp2-devel": "1.69.0-6.fc45",
+    "libnghttp3-devel": "1.19.0-1.fc45",
+    "libogg": "1.3.6-4.fc45",
+    "libogg-devel": "1.3.6-4.fc45",
+    "libomp": "23.1.8-2.fc45",
+    "libomp-devel": "23.1.8-2.fc45",
+    "libopenjph": "0.31.0-1.fc45",
+    "libpaper": "2.1.1-11.fc45",
+    "libpfm": "4.14.1-2.fc45",
+    "libpsl-devel": "0.23.1-1.fc45",
+    "librsvg2": "2.63.4-1.fc45",
+    "libselinux-devel": "3.11-5.fc45",
+    "libsepol-devel": "3.11-2.fc45",
+    "libserf": "1.3.10-15.fc45",
+    "libssh-devel": "0.12.2-1.fc45",
+    "libstdc++-devel": "16.2.1-3.fc45",
+    "libswresample-free": "9.0.3-1.fc45",
+    "libthai": "0.1.30-3.fc45",
+    "libtheora": "1.1.1-42.fc45",
+    "libtiff": "4.7.2-3.fc45",
+    "libtool": "2.5.4-11.fc45",
+    "libtraceevent": "1.8.4-6.fc45",
+    "libubsan": "16.2.1-3.fc45",
+    "libuser": "0.64-21.fc45",
+    "libuser-devel": "0.64-21.fc45",
+    "libva": "2.24.1-2.fc45",
+    "libvdpau": "1.5-12.fc45",
+    "libverto-devel": "0.3.2-13.fc45",
+    "libvorbis": "1.3.7-21.fc45",
+    "libvorbis-devel": "1.3.7-21.fc45",
+    "libvpx": "1.17.0-1.fc45",
+    "libwayland-client": "1.26.0-3.fc45",
+    "libwebp": "1.6.0-4.fc45",
+    "libxcb": "1.17.0-8.fc45",
+    "libxcrypt-devel": "4.5.2-4.fc45",
+    "libxml2-devel": "2.15.4-1.fc45",
+    "libxshmfence": "1.3.2-9.fc45",
+    "libzstd-devel": "1.6.0-1.fc45",
+    "linkdupes": "0.7.3-3.fc45",
+    "llvm-filesystem": "23.1.8-2.fc45",
+    "llvm-libs": "23.1.8-2.fc45",
+    "lm_sensors-libs": "3.6.0-25.fc45",
+    "lockdev": "1.0.4-0.55.20111007git.fc45",
+    "lockdev-devel": "1.0.4-0.55.20111007git.fc45",
+    "lpcnetfreedv": "0.5-11.fc45",
+    "ltrace": "0.8.1-3.fc45",
+    "lua-srpm-macros": "1-18.fc45",
+    "m4": "1.4.21-3.fc45",
+    "make": "4.4.1-13.fc45",
+    "mesa-dri-drivers": "26.3.2-2.fc45",
+    "mesa-filesystem": "26.3.2-2.fc45",
+    "mesa-libGL": "26.3.2-2.fc45",
+    "mesa-libgbm": "26.3.2-2.fc45",
+    "meson-srpm-macros": "1.12.1-3.fc45",
+    "mpg123-libs": "1.33.6-3.fc45",
+    "ncurses-c++-libs": "6.6-3.fc45",
+    "ncurses-devel": "6.6-3.fc45",
+    "netpbm": "11.14-3.fc45",
+    "ngtcp2-crypto-ossl-devel": "1.22.1-3.fc45",
+    "ngtcp2-devel": "1.22.1-3.fc45",
+    "nspr": "4.41.0-2.fc45",
+    "nss": "3.135.0-1.fc45",
+    "nss-softokn": "3.135.0-1.fc45",
+    "nss-softokn-freebl": "3.135.0-1.fc45",
+    "nss-sysinit": "3.135.0-1.fc45",
+    "nss-util": "3.135.0-1.fc45",
+    "ocaml-srpm-macros": "11-4.fc45",
+    "openapv-libs": "1.1.3.0-1.fc45",
+    "openblas": "0.3.34-1.fc45",
+    "openblas-openmp": "0.3.34-1.fc45",
+    "openblas-srpm-macros": "2-22.fc45",
+    "opencore-amr": "0.1.6-11.fc45",
+    "opencsd": "1.8.2-1.fc45",
+    "openh264": "2.6.0-3.fc45",
+    "openjpeg": "2.5.4-5.fc45",
+    "openldap-devel": "2.6.16-1.fc45",
+    "openssl-devel": "4.0.3-1.fc45",
+    "opus": "1.6-3.fc45",
+    "package-notes-srpm-macros": "0.20-2.fc45",
+    "pam-devel": "1.7.2-4.fc45",
+    "pango": "1.58.3-1.fc45",
+    "patch": "2.8.1-1.fc45",
+    "patchutils": "0.4.5-2.fc45",
+    "pciutils-devel": "3.15.0-2.fc45",
+    "pcre2-devel": "10.49-1.fc45",
+    "pcre2-utf16": "10.49-1.fc45",
+    "pcre2-utf32": "10.49-1.fc45",
+    "pcsc-lite-devel": "2.5.5-1.fc45",
+    "perf": "7.3.11-300.fc45",
+    "perl-AutoSplit": "5.74-527.fc45",
+    "perl-B": "1.92-527.fc45",
+    "perl-Benchmark": "1.27-527.fc45",
+    "perl-CPAN-Meta": "2.150015-1.fc45",
+    "perl-CPAN-Meta-Requirements": "2.145-4.fc45",
+    "perl-CPAN-Meta-YAML": "0.022-1.fc45",
+    "perl-Carp": "1.54-527.fc45",
+    "perl-Class-Struct": "0.68-527.fc45",
+    "perl-Data-Dumper": "2.192-528.fc45",
+    "perl-Devel-PPPort": "3.73-527.fc45",
+    "perl-Digest": "1.20-527.fc45",
+    "perl-Digest-MD5": "2.59-527.fc45",
+    "perl-DynaLoader": "1.57-527.fc45",
+    "perl-Encode": "3.24-527.fc45",
+    "perl-Errno": "1.39-527.fc45",
+    "perl-Error": "0.17032-1.fc45",
+    "perl-Exporter": "5.79-527.fc45",
+    "perl-ExtUtils-Command": "7.78-527.fc45",
+    "perl-ExtUtils-Constant": "0.25-527.fc45",
+    "perl-ExtUtils-Install": "2.22-527.fc45",
+    "perl-ExtUtils-MakeMaker": "7.78-527.fc45",
+    "perl-ExtUtils-Manifest": "1.75-527.fc45",
+    "perl-ExtUtils-ParseXS": "3.64-1.fc45",
+    "perl-Fcntl": "1.20-527.fc45",
+    "perl-File-Basename": "2.86-527.fc45",
+    "perl-File-Compare": "1.100.800-527.fc45",
+    "perl-File-Copy": "2.43-527.fc45",
+    "perl-File-Find": "1.44-527.fc45",
+    "perl-File-Path": "2.24-1.fc45",
+    "perl-File-Temp": "0.231.200-527.fc45",
+    "perl-File-stat": "1.15-527.fc45",
+    "perl-FileHandle": "2.05-527.fc45",
+    "perl-Getopt-Long": "2.58-527.fc45",
+    "perl-Getopt-Std": "1.15-527.fc45",
+    "perl-Git": "2.98.0-1.fc45",
+    "perl-HTTP-Tiny": "0.096-528.fc45",
+    "perl-Hash-Util": "0.32-527.fc45",
+    "perl-Hash-Util-FieldHash": "1.27-527.fc45",
+    "perl-IO": "1.56-527.fc45",
+    "perl-IO-Socket-IP": "0.44-527.fc45",
+    "perl-IO-Socket-SSL": "2.099-2.fc45",
+    "perl-IPC-Open3": "1.24-527.fc45",
+    "perl-JSON-PP": "4.19-1.fc45",
+    "perl-MIME-Base32": "1.303-26.fc45",
+    "perl-MIME-Base64": "3.16-527.fc45",
+    "perl-Math-BigInt": "2.0050.03-527.fc45",
+    "perl-Math-Complex": "1.63-527.fc45",
+    "perl-NDBM_File": "1.18-527.fc45",
+    "perl-Net-SSLeay": "2.00-1.fc45",
+    "perl-POSIX": "2.26-527.fc45",
+    "perl-PathTools": "3.95-527.fc45",
+    "perl-Pod-Escapes": "1.07-527.fc45",
+    "perl-Pod-Perldoc": "3.28.01-527.fc45",
+    "perl-Pod-Simple": "3.48-527.fc45",
+    "perl-Pod-Usage": "2.05-527.fc45",
+    "perl-Scalar-List-Utils": "1.70-527.fc45",
+    "perl-SelectSaver": "1.03-527.fc45",
+    "perl-Socket": "2.043-1.fc45",
+    "perl-Storable": "3.41-527.fc45",
+    "perl-Symbol": "1.09-527.fc45",
+    "perl-Term-ANSIColor": "5.01-527.fc45",
+    "perl-Term-Cap": "1.18-527.fc45",
+    "perl-TermReadKey": "2.38-29.fc45",
+    "perl-Test-Harness": "3.52-528.fc45",
+    "perl-Text-ParseWords": "3.31-527.fc45",
+    "perl-Text-Tabs+Wrap": "2024.001-527.fc45",
+    "perl-Thread-Queue": "3.14-527.fc45",
+    "perl-Time-HiRes": "1.9780-527.fc45",
+    "perl-Time-Local": "1.350-527.fc45",
+    "perl-URI": "5.40-1.fc45",
+    "perl-Unicode-Normalize": "1.32-527.fc45",
+    "perl-base": "2.27-527.fc45",
+    "perl-constant": "1.33-528.fc45",
+    "perl-devel": "5.44.0-527.fc45",
+    "perl-doc": "5.44.0-527.fc45",
+    "perl-fields": "2.27-527.fc45",
+    "perl-if": "0.61.000-527.fc45",
+    "perl-interpreter": "5.44.0-527.fc45",
+    "perl-lib": "0.65-527.fc45",
+    "perl-libnet": "3.18-1.fc45",
+    "perl-libs": "5.44.0-527.fc45",
+    "perl-locale": "1.13-527.fc45",
+    "perl-mro": "1.30-527.fc45",
+    "perl-overload": "1.40-527.fc45",
+    "perl-overloading": "0.03-527.fc45",
+    "perl-parent": "0.244-527.fc45",
+    "perl-podlators": "6.1.1-1.fc45",
+    "perl-srpm-macros": "1-65.fc45",
+    "perl-threads": "2.45-527.fc45",
+    "perl-threads-shared": "1.73-527.fc45",
+    "perl-vars": "1.05-527.fc45",
+    "perl-version": "0.99.34-527.fc45",
+    "poppler": "26.08.0-2.fc45",
+    "poppler-data": "0.4.11-12.fc45",
+    "poppler-glib": "26.08.0-2.fc45",
+    "popt-devel": "1.19-11.fc45",
+    "publicsuffix-list": "20261213-1.fc45",
+    "pyproject-srpm-macros": "1.24.2-1.fc45",
+    "python-srpm-macros": "3.15-3.fc45",
+    "python3-devel": "3.15.3-1.fc45",
+    "python3-dnf-plugins-core": "4.10.1-11.fc45",
+    "python3-numpy": "2.5.5-1.fc45",
+    "python3-numpy-f2py": "2.5.5-1.fc45",
+    "python3-pip": "26.1.2-5.fc45",
+    "python3-pyparsing": "3.1.2-18.fc45",
+    "python3-systemd": "236-5.fc45",
+    "qt5-srpm-macros": "5.15.18-3.fc45",
+    "qt6-srpm-macros": "6.12.1-1.fc45",
+    "rav1e-libs": "0.8.1-4.fc45",
+    "readline-devel": "8.3-6.fc45",
+    "redhat-rpm-config": "345-5.fc45",
+    "rhash": "1.4.5-5.fc45",
+    "rpm-devel": "6.1.0-1.fc45",
+    "rust-srpm-macros": "28.5-2.fc45",
+    "shared-mime-info": "2.5.1-3.fc45",
+    "slang": "2.3.3-10.fc45",
+    "slang-devel": "2.3.3-10.fc45",
+    "source-highlight": "3.1.9-28.fc45",
+    "soxr": "0.1.3-22.fc45",
+    "spdlog": "1.17.0-3.fc45",
+    "speex": "1.2.0-22.fc45",
+    "spirv-tools-libs": "2026.4-1.fc45",
+    "strace": "7.4-1.fc45",
+    "subversion": "1.15.0-2.fc45",
+    "subversion-libs": "1.15.0-2.fc45",
+    "svt-av1-libs": "3.1.2-3.fc45",
+    "sysprof-capture-devel": "51.0-1.fc45",
+    "systemd-devel": "262.2-1.fc45",
+    "systemtap": "5.6-2.fc45",
+    "systemtap-client": "5.6-2.fc45",
+    "systemtap-devel": "5.6-2.fc45",
+    "systemtap-runtime": "5.6-2.fc45",
+    "systemtap-sdt-devel": "5.6-2.fc45",
+    "systemtap-sdt-dtrace": "5.6-2.fc45",
+    "tbb": "2023.2.0-1.fc45",
+    "tree-sitter-srpm-macros": "0.4.6-2.fc45",
+    "twolame-libs": "0.4.0-10.fc45",
+    "urw-base35-bookman-fonts": "20200910-29.fc45",
+    "urw-base35-c059-fonts": "20200910-29.fc45",
+    "urw-base35-d050000l-fonts": "20200910-29.fc45",
+    "urw-base35-fonts": "20200910-29.fc45",
+    "urw-base35-fonts-common": "20200910-29.fc45",
+    "urw-base35-gothic-fonts": "20200910-29.fc45",
+    "urw-base35-nimbus-mono-ps-fonts": "20200910-29.fc45",
+    "urw-base35-nimbus-roman-fonts": "20200910-29.fc45",
+    "urw-base35-nimbus-sans-fonts": "20200910-29.fc45",
+    "urw-base35-p052-fonts": "20200910-29.fc45",
+    "urw-base35-standard-symbols-ps-fonts": "20200910-29.fc45",
+    "urw-base35-z003-fonts": "20200910-29.fc45",
+    "utf8proc": "2.11.3-3.fc45",
+    "valgrind": "3.28.1-1.fc45",
+    "valgrind-docs": "3.28.1-1.fc45",
+    "valgrind-gdb": "3.28.1-1.fc45",
+    "valgrind-scripts": "3.28.1-1.fc45",
+    "vim-filesystem": "9.2.1514-1.fc45",
+    "vo-amrwbenc": "0.1.3-25.fc45",
+    "web-assets-filesystem": "5-26.fc45",
+    "xapian-core-libs": "1.4.31-2.fc45",
+    "xevd-libs": "0.7.0-2.fc45",
+    "xeve-libs": "0.7.0-2.fc45",
+    "xvidcore": "1.3.7-20.fc45",
+    "xz-devel": "5.8.3-2.fc45",
+    "yama-ptrace-enable": "0.197-1.fc45",
+    "zig-srpm-macros": "1-9.fc45",
+    "zlib-ng": "2.3.3-6.fc45",
+    "zlib-ng-compat-devel": "2.3.3-6.fc45",
+    "zlib-ng-devel": "2.3.3-6.fc45",
+    "zvbi": "0.2.46-1.fc45"
+   },
+   "container_added_packages_note": "2-R48 recorded frame-installed counts by pre-prep census, not the package diff",
+   "container_doc_tooling": 15,
+   "container_docs_files": {
+    "after": 5275,
+    "as_shipped": 0
+   },
+   "container_frame_installed": 1010,
+   "doc_tooling_programs": 15,
+   "docs_files": {
+    "after": 17606,
+    "as_shipped": 6030,
+    "as_shipped_all_man_files": 6879
+   },
+   "frame_installed_programs": 1028
+  },
+  "docs": {
+   "container": 5275,
+   "container_only": [],
+   "container_only_all": [],
+   "documented_removals": [
+    {
+     "page": "man1/bat.1",
+     "reason": "documentation of the container dev-prep artifact bat (less-color 710 Recommends bat in the 2-R48 container dev prep); the VM dev frame has no bat (see bat)"
+    },
+    {
+     "page": "man2/_exit.2",
+     "reason": "case-collision alias on the case-insensitive macOS host: Fedora man-pages 6.13 ships man2/_exit.2.gz (real page, 1,595 B) and man2/_Exit.2.gz (37 B .so stub); both are in the VM's man tar, the host FS keeps one (the VM snapshot stores the 1,595 B page as man2/_Exit.2.gz); the container snapshot kept the other case spelling"
+    },
+    {
+     "page": "man3/Pod::perldoc.3pm",
+     "reason": "case-collision alias on the case-insensitive macOS host: the container dev snapshot keeps Pod::perldoc.3pm, the VM dev snapshot (perl 5.44.0-1.2, newer than the container's perl) ships both Pod::Perldoc.3pm.gz and Pod::perldoc.3pm.gz and the host FS keeps Pod::Perldoc.3pm.gz (same page: perldoc)"
+    },
+    {
+     "page": "man5/lesskey.5",
+     "reason": "package version skew: man5/lesskey.5.gz ships in the container image's less 710-2.fc45; the VM's pinned cloud image has less 704-4.fc45 which has lesskey.1 only (not in the VM man tar); recovered by a later pin/upgrade of the image"
+    }
+   ],
+   "sections": {
+    "man1": {
+     "container": 951,
+     "delta": 1023,
+     "vm": 1974
+    },
+    "man2": {
+     "container": 502,
+     "delta": 0,
+     "vm": 502
+    },
+    "man2const": {
+     "container": 238,
+     "delta": 0,
+     "vm": 238
+    },
+    "man2type": {
+     "container": 1,
+     "delta": 0,
+     "vm": 1
+    },
+    "man3": {
+     "container": 1956,
+     "delta": 10440,
+     "vm": 12396
+    },
+    "man3const": {
+     "container": 18,
+     "delta": 0,
+     "vm": 18
+    },
+    "man3head": {
+     "container": 2,
+     "delta": 0,
+     "vm": 2
+    },
+    "man3type": {
+     "container": 87,
+     "delta": 0,
+     "vm": 87
+    },
+    "man4": {
+     "container": 43,
+     "delta": 0,
+     "vm": 43
+    },
+    "man5": {
+     "container": 392,
+     "delta": 103,
+     "vm": 495
+    },
+    "man6": {
+     "container": 1,
+     "delta": 0,
+     "vm": 1
+    },
+    "man7": {
+     "container": 321,
+     "delta": 436,
+     "vm": 757
+    },
+    "man8": {
+     "container": 763,
+     "delta": 329,
+     "vm": 1092
+    }
+   },
+   "vm": 17606,
+   "vm_only": 12335
+  },
+  "frame": {
+   "devframes_json_equal": true,
+   "docs_files_container": {
+    "after": 5275,
+    "as_shipped": 0
+   },
+   "docs_files_vm": {
+    "after": 17606,
+    "as_shipped": 6030,
+    "as_shipped_all_man_files": 6879
+   },
+   "docs_packages_container": [
+    "man-db",
+    "man-pages",
+    "info",
+    "bash-completion"
+   ],
+   "docs_packages_equal": true,
+   "docs_packages_vm": [
+    "man-db",
+    "man-pages",
+    "info",
+    "bash-completion"
+   ],
+   "matched_with_container": [
+    "@standard",
+    "@development-tools",
+    "@development-libraries",
+    "@c-development",
+    "git",
+    "cmake",
+    "python3-devel",
+    "gdb",
+    "strace"
+   ],
+   "matched_with_equal": true,
+   "matched_with_vm": [
+    "@standard",
+    "@development-tools",
+    "@development-libraries",
+    "@c-development",
+    "git",
+    "cmake",
+    "python3-devel",
+    "gdb",
+    "strace"
+   ],
+   "versions_changed": {},
+   "versions_missing": [],
+   "versions_new": [],
+   "versions_same": 15
+  },
+  "help_completions_subcommands": {
+   "container": {
+    "completion_files": 239,
+    "doc_dirs": 996,
+    "help_forms": 16290,
+    "with_completions": 204,
+    "with_help": 1629,
+    "with_man": 958
+   },
+   "container_subcommand_records": 2144,
+   "subcommand_records": 2824,
+   "vm": {
+    "completion_files": 320,
+    "doc_dirs": 1955,
+    "help_forms": 30980,
+    "with_completions": 284,
+    "with_help": 3098,
+    "with_man": 1619
+   }
+  },
+  "programs": {
+   "container": 1669,
+   "container_only": 26,
+   "documented_removals": [
+    {
+     "name": "archive_color",
+     "reason": "container dev-prep artifact (2-R61b): provided by less-color 710-2.fc45, which the 2-R48 container dev prep's base reinstall pulled over less 704 (less-color Recommends bat); the VM dev frame keeps the pinned cloud image's less 704 and does not install less-color (it would replace the baseline less), so archive_color is absent; less 704 ships no archive_color"
+    },
+    {
+     "name": "bat",
+     "reason": "container dev-prep artifact (2-R61b): the 2-R48 container dev prep reinstalled the base package set and that reinstall upgraded less 704 to less-color 710, whose Recommends is bat; bat 0.26.1 therefore landed in the container dev snapshot (program bat + man1/bat.1 + libgit2_1.9/libssh2/llhttp). bat is not a member of the dev frame (not in @standard, @development-tools, @development-libraries, @c-development, nor named by prep-dev-fedora.sh) and today's development-tools comps does not list it. The VM dev provision does not reinstall/upgrade the base set (2-R53: a second base reinstall rewrote the ESP grub stub and dropped the initramfs), so the VM keeps the pinned cloud image's less 704 and no bat. bat IS available in the Fedora 45 repo (bat-0.26.1-4.fc45); installing it would recover bat + the four libgit2/libssh2/llhttp names \u2014 tried on 2026-12-26 but the guest had no egress (dnf metalink download failed), so it stays a documented absence until a re-run on a working network"
+    },
+    {
+     "name": "libcares.so.2.19.8",
+     "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libcares.so.2.19.7 instead; the soname link libcares.so.<major> is present in the VM and the rpm owner DB is complete"
+    },
+    {
+     "name": "libgio-2.0.so.0.9000.1",
+     "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libgio-2.0.so.0.9000.0 instead; the soname link libgio-2.0.so.<major> is present in the VM and the rpm owner DB is complete"
+    },
+    {
+     "name": "libgirepository-2.0.so.0.9000.1",
+     "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libgirepository-2.0.so.0.9000.0 instead; the soname link libgirepository-2.0.so.<major> is present in the VM and the rpm owner DB is complete"
+    },
+    {
+     "name": "libgit2.so.1.9",
+     "reason": "versioned shared-library filename (not a program) of the container dev-prep artifact bat: container dev has libgit2_1.9 1.9.8 (pulled by bat); the VM dev frame has no bat (see bat) and therefore no libgit2_1.9"
+    },
+    {
+     "name": "libgit2.so.1.9.8",
+     "reason": "versioned shared-library filename (not a program): libgit2_1.9 1.9.8 came in with the container dev-prep artifact bat; the VM dev frame has no bat (see bat)"
+    },
+    {
+     "name": "libglib-2.0.so.0.9000.1",
+     "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libglib-2.0.so.0.9000.0 instead; the soname link libglib-2.0.so.<major> is present in the VM and the rpm owner DB is complete"
+    },
+    {
+     "name": "libgmodule-2.0.so.0.9000.1",
+     "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libgmodule-2.0.so.0.9000.0 instead; the soname link libgmodule-2.0.so.<major> is present in the VM and the rpm owner DB is complete"
+    },
+    {
+     "name": "libgobject-2.0.so.0.9000.1",
+     "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libgobject-2.0.so.0.9000.0 instead; the soname link libgobject-2.0.so.<major> is present in the VM and the rpm owner DB is complete"
+    },
+    {
+     "name": "libgpgme.so.45.3.1",
+     "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libgpgme.so.45.0.1 instead; the soname link libgpgme.so.<major> is present in the VM and the rpm owner DB is complete"
+    },
+    {
+     "name": "libgthread-2.0.so.0.9000.1",
+     "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libgthread-2.0.so.0.9000.0 instead; the soname link libgthread-2.0.so.<major> is present in the VM and the rpm owner DB is complete"
+    },
+    {
+     "name": "libllhttp.so.9.4",
+     "reason": "versioned shared-library filename (not a program): soname link of llhttp 9.4.4, a dependency of libgit2_1.9 which came in with the container dev-prep artifact bat; the VM dev frame has no bat/libgit2 (see bat)"
+    },
+    {
+     "name": "libllhttp.so.9.4.4",
+     "reason": "versioned shared-library filename (not a program): llhttp 9.4.4 came in with the container dev-prep artifact bat (dependency of libgit2_1.9); the VM dev frame has no bat/libgit2 (see bat)"
+    },
+    {
+     "name": "libndr.so.6.2.0",
+     "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libndr.so.6.1.0 instead; the soname link libndr.so.<major> is present in the VM and the rpm owner DB is complete"
+    },
+    {
+     "name": "libnghttp3.so.9.9.0",
+     "reason": "versioned shared-library filename (not a program): package version skew on rolling Fedora updates \u2014 the container dev image (2026-12-25) ships libnghttp3 9.9.0; the VM dev snapshot (2026-12-26, pinned cloud image + the dev frame's updates) ships libnghttp3.so.9.9.1 (soname link libnghttp3.so.9 present)"
+    },
+    {
+     "name": "libpcre2-8.so.0.15.0",
+     "reason": "versioned shared-library filename (not a program): package version skew \u2014 container dev has pcre2 10.47 (libpcre2-8.so.0.15.0); the VM dev snapshot has pcre2 10.49 (libpcre2-8.so.0.16.1, soname link libpcre2-8.so.0 present)"
+    },
+    {
+     "name": "libpcre2-posix.so.3.0.7",
+     "reason": "versioned shared-library filename (not a program): package version skew \u2014 container dev has pcre2 10.47 (libpcre2-posix.so.3.0.7); the VM dev snapshot has pcre2 10.49 (libpcre2-posix.so.3.0.16.1, soname link libpcre2-posix.so.3 present)"
+    },
+    {
+     "name": "libssh2.so.1",
+     "reason": "versioned shared-library filename (not a program): soname link of libssh2 1.11.1, a dependency of libgit2_1.9 which came in with the container dev-prep artifact bat; the VM dev frame has no bat/libgit2 (see bat)"
+    },
+    {
+     "name": "libssh2.so.1.0.1",
+     "reason": "versioned shared-library filename (not a program): libssh2 1.11.1 came in with the container dev-prep artifact bat (dependency of libgit2_1.9); the VM dev frame has no bat/libgit2 (see bat)"
+    },
+    {
+     "name": "libtevent.so.0.17.4",
+     "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libtevent.so.0.17.2 instead; the soname link libtevent.so.<major> is present in the VM and the rpm owner DB is complete"
+    },
+    {
+     "name": "libunbound.so.8.1.42",
+     "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libunbound.so.8.1.40 instead; the soname link libunbound.so.<major> is present in the VM and the rpm owner DB is complete"
+    },
+    {
+     "name": "liburing-ffi.so.2.15",
+     "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships liburing-ffi.so.2.13 instead; the soname link liburing-ffi.so.<major> is present in the VM and the rpm owner DB is complete"
+    },
+    {
+     "name": "liburing.so.2.15",
+     "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships liburing.so.2.13 instead; the soname link liburing.so.<major> is present in the VM and the rpm owner DB is complete"
+    },
+    {
+     "name": "libzck.so.1.5.5",
+     "reason": "versioned shared-library filename (not a program): the container image ships the newer update of this library, the VM's pinned Fedora Cloud Base 45-1.4 cloud image ships libzck.so.1.5.4 instead; the soname link libzck.so.<major> is present in the VM and the rpm owner DB is complete"
+    },
+    {
+     "name": "libzstd.so.1.5.7",
+     "reason": "versioned shared-library filename (not a program): package version skew \u2014 container dev has libzstd 1.5.7; the VM dev snapshot has libzstd 1.6.0 (libzstd.so.1.6.0, soname link libzstd.so.1 present)"
+    }
+   ],
+   "lost": [],
+   "vm": 3157,
+   "vm_only": 1514,
+   "vm_only_sample": [
+    "LLVMgold.so",
+    "NetworkManager",
+    "acyclic",
+    "add-det",
+    "add-determinism",
+    "amuFormat.sh",
+    "arping",
+    "audit2allow",
+    "audit2why",
+    "auditctl",
+    "auditd",
+    "augenrules",
+    "aulast",
+    "aulastlog",
+    "aureport",
+    "ausearch",
+    "ausyscall",
+    "avcstat",
+    "badblocks",
+    "bcomps",
+    "bridge",
+    "brotli",
+    "bwrap",
+    "byacc",
+    "cache_check",
+    "cache_dump",
+    "cache_metadata_size",
+    "cache_repair",
+    "cache_restore",
+    "cache_writeback",
+    "callgrind_annotate",
+    "callgrind_control",
+    "ccache",
+    "ccomps",
+    "cg_annotate",
+    "cg_diff",
+    "cg_merge",
+    "chattr",
+    "chcat",
+    "checkmodule",
+    "checkpolicy",
+    "circo",
+    "clockdiff",
+    "cloud-id",
+    "cloud-init",
+    "cloud-init-per",
+    "cluster",
+    "combinediff",
+    "compile_et",
+    "composefs-info",
+    "conmon",
+    "criu",
+    "crun",
+    "cscope",
+    "cscope-indexer",
+    "cstool",
+    "ctstat",
+    "curl-config",
+    "dcb",
+    "debugfs"
+   ]
+  }
+ },
+ "vm": "codex-fedora-45"
+}

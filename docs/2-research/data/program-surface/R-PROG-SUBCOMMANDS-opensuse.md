@@ -41,30 +41,31 @@ in-container probe `probe_subcommands.sh` (1 s timeout, stdin `/dev/null`, `ulim
 
 | metric | value |
 |---|---|
-| programs with a help capture | 1458 |
-| programs with a command list (candidates found) | 35 |
-| candidate subcommands | 250 |
+| programs with a help capture | 1719 |
+| programs with a command list (candidates found) | 38 |
+| candidate subcommands | 269 |
 | — from multicall applet runs (cloud-init) | 9 |
-| — from command tables / usage alternations | 241 |
-| programs probed | 35 |
-| depth-1 nodes probed | 245 |
-| depth-1 probes (4 forms each) | 980 |
+| — from command tables / usage alternations | 260 |
+| programs probed | 38 |
+| depth-1 nodes probed | 422 |
+| depth-1 probes (4 forms each) | 1688 |
 | depth-2 nodes probed | 23 |
 | depth-2 probes | 92 |
-| probes total | 1072 |
-| depth-1 nodes with a help-like hit (≥1 of 4 forms) | 243 |
+| probes total | 1780 |
+| depth-1 nodes with a help-like hit (≥1 of 4 forms) | 399 |
 | depth-2 nodes with a help-like hit | 23 |
-| help-like probes (form level) | 717 / 76 |
+| help-like probes (form level) | 1166 / 76 |
 | depth-1 nodes that expanded to a depth-2 list | 3 |
 | depth-2 candidates probed | 23 |
-| timeouts (rc 124) | 4 |
-| probes empty on both streams | 13 |
-| probes truncated at 256 KiB | 0 |
+| timeouts (rc 124) | 13 |
+| probes empty on both streams | 24 |
+| probes truncated at 256 KiB | 2 |
 
 ## Top programs by probed subcommand nodes
 
 | program | depth-1 nodes | nodes with help-like output | depth-2 nodes | depth-2 nodes with help-like output | kind |
 |---|---|---|---|---|---|
+| `git` | 167 | 151 | 0 | 0 |  |
 | `lvm` | 44 | 44 | 0 | 0 |  |
 | `pdata_tools` | 24 | 24 | 0 | 0 |  |
 | `gio` | 17 | 17 | 0 | 0 |  |
@@ -73,12 +74,11 @@ in-container probe `probe_subcommands.sh` (1 s timeout, stdin `/dev/null`, `ulim
 | `cloud-init` | 10 | 10 | 8 | 8 | multicall |
 | `gpg-wks-client` | 10 | 10 | 0 | 0 |  |
 | `grub2-fstest` | 9 | 9 | 0 | 0 |  |
-| `udevadm` | 9 | 9 | 15 | 15 |  |
-| `rchaveged` | 7 | 7 | 0 | 0 |  |
+| `scalar` | 9 | 5 | 0 | 0 |  |
 
 All programs with a command list (depth-1 nodes probed / nodes with help-like output):
 
-`lvm` 44/44, `pdata_tools` 24/24, `gio` 17/17, `p11-kit` 14/12, `loginctl` 11/11, `cloud-init` 10/10, `gpg-wks-client` 10/10, `grub2-fstest` 9/9, `udevadm` 9/9, `rchaveged` 7/7, `yzpper` 7/7, `blkzone` 6/6, `systemd-id128` 6/6, `trust` 6/6, `gapplication` 5/5, `gdbus` 5/5, `maturin` 5/5, `maturin-3.13` 5/5, `systemd-analyze` 5/5, `e4crypt` 4/4, `g13` 4/4, `gresource` 4/4, `grub2-editenv` 4/4, `fixfiles` 3/3, `rfkill` 3/3, `timedatectl` 3/3, `tput` 3/3, `cffi-gen-src` 2/2, `cffi-gen-src-3.13` 2/2, `coresched` 2/2, `man` 2/2, `kmod` 1/1, `systemd-cryptsetup` 1/1, `varlinkctl` 1/1, `wpa_cli` 1/1
+`git` 167/151, `lvm` 44/44, `pdata_tools` 24/24, `gio` 17/17, `p11-kit` 14/12, `loginctl` 11/11, `cloud-init` 10/10, `gpg-wks-client` 10/10, `grub2-fstest` 9/9, `scalar` 9/5, `udevadm` 9/9, `rchaveged` 7/7, `yzpper` 7/7, `blkzone` 6/6, `systemd-id128` 6/6, `trust` 6/6, `gapplication` 5/5, `gdbus` 5/5, `maturin` 5/5, `maturin-3.13` 5/5, `systemd-analyze` 5/5, `e4crypt` 4/4, `g13` 4/4, `gresource` 4/4, `grub2-editenv` 4/4, `fixfiles` 3/3, `rfkill` 3/3, `timedatectl` 3/3, `tput` 3/3, `cffi-gen-src` 2/2, `cffi-gen-src-3.13` 2/2, `coresched` 2/2, `man` 2/2, `gprofng` 1/0, `kmod` 1/1, `systemd-cryptsetup` 1/1, `varlinkctl` 1/1, `wpa_cli` 1/1
 
 ## Failures and caveats
 
@@ -88,8 +88,8 @@ All programs with a command list (depth-1 nodes probed / nodes with help-like ou
   is therefore thin by design. The subcommand pass extends the list with two multicall applets that signal
   processes and are safe to skip: `killall5` and `linuxrc` (busybox init alias — `busybox linuxrc -h`
   halted the probe shell in the first Ubuntu run; the probe checks the deny list on the subcommand token too).
-- 0 programs had candidates but **no** help-like output on any of the 4 forms: none.
-- Timeouts (rc 124): 4 probes; empty on both streams: 13 probes.
+- 1 programs had candidates but **no** help-like output on any of the 4 forms: `gprofng` (1).
+- Timeouts (rc 124): 13 probes; empty on both streams: 24 probes.
 - Multicall programs (`busybox`, `coreutils`) contribute applet names parsed from the comma-separated
   `Currently defined functions:` block; `busybox <applet> --help` is applet help, not a subcommand tree,
   and is reported as `multicall` above so it can be excluded from subcommand statistics.

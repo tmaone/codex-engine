@@ -1,7 +1,7 @@
 {
- "protocol": "32 §4 (development frame, 2-R61a)",
- "round": "2-R61a",
- "note": "The development frame per canonical family, taken verbatim from the 2-R48 container development landscape (data/development/*-2026-12-25/_snapshot.json frame + harvest/prep-dev-*.sh). in_vm_provision_dev.sh installs these packages inside the VM on top of the baseline (protocol-32) provision; the dev snapshot is then captured into data/development/<family>-arm64-2026-12-26. `install` = the frame packages the provisioner installs (tasks are prefixed @ for the dpkg tasksel branch); `docs_packages` = the documentation-level packages (installed in a second apt call, missing ones recorded absent). `version_packages` are the packages whose resolved versions go to dev_packages.tsv (the 2-R48 prep-dev loop). status=active = exercised by the VM dev pipeline; planned = frame recorded for the later batches (2-R61b/c).",
+ "protocol": "32 §4 (development frame, 2-R61a/b)",
+ "round": "2-R61b",
+ "note": "The development frame per canonical family, taken verbatim from the 2-R48 container development landscape (data/development/*-2026-12-25/_snapshot.json frame + harvest/prep-dev-*.sh). in_vm_provision_dev.sh installs these packages inside the VM on top of the baseline (protocol-32) provision; the dev snapshot is then captured into data/development/<family>-arm64-2026-12-26. `install` = the frame packages the provisioner installs (@ entries are a tasksel task in the dpkg branch, a dnf group in the rpm branch); `docs_packages` = the documentation-level packages (installed in a second package-manager call, missing ones recorded absent). `version_packages` are the packages whose resolved versions go to dev_packages.tsv — EXACTLY the package list of the 2-R48 prep-dev-*.sh loop (the container snapshot's dev_packages keys; verify_dev.py compares the two key sets and requires no missing key), so the rpm/pacman entries were aligned to that loop in 2-R61b. status=active = exercised by the VM dev pipeline; planned = frame recorded for the later batches (2-R61b/c).",
  "families": {
   "ubuntu-26.04": {
    "status": "active",
@@ -34,21 +34,22 @@
    "prep_ref": "harvest/prep-dev-debian.sh"
   },
   "fedora-45": {
-   "status": "planned",
+   "status": "active",
    "owner": "rpm",
    "family": "fedora",
    "image": "fedora:45",
    "container_snapshot": "fedora-45-arm64-2026-12-25",
    "matched_with": ["@standard", "@development-tools", "@development-libraries", "@c-development", "git", "cmake", "python3-devel", "gdb", "strace"],
-   "install": ["@standard", "@development-tools", "@development-libraries", "@c-development", "git", "cmake", "python3-devel", "gdb", "strace"],
+   "install": ["@standard", "@development-tools", "@development-libs", "@c-development", "git", "cmake", "python3-devel", "gdb", "strace"],
    "docs_packages": ["man-db", "man-pages", "info", "bash-completion"],
-   "version_packages": ["gcc", "git", "cmake", "python3-devel", "man-db", "man-pages", "info", "bash-completion"],
+   "version_packages": ["git", "cmake", "python3-devel", "gdb", "strace", "gcc", "gcc-c++", "make", "binutils", "pkgconf-pkg-config", "man-db", "man-pages", "info", "bash-completion", "man-pages-posix"],
    "docs_suppression_file": "/etc/dnf/dnf.conf",
+   "install_note": "dnf GROUP IDS (2-R61b, `dnf group list --hidden` on Fedora 45): standard, development-tools, development-libs (= 'Development Libraries'), c-development. The 2-R48 matched_with spells the third as @development-libraries (the group's name in prep-dev-fedora.sh); the provisioner installs by id, so `install` names development-libs. The compiler set (gcc gcc-c++ autoconf automake libtool flex bison) is installed explicitly if the groups leave gcc out (@Development Tools ships no compiler on Fedora 45). bat is NOT in the frame: the 2-R48 container dev snapshot carries bat 0.26.1 (+ archive_color, man1/bat.1, libgit2_1.9/libssh2/llhttp) only because the container prep's base reinstall upgraded less 704 to less-color 710, whose Recommends is bat; the VM dev provision does not reinstall/upgrade the base set (2-R53). Those names are documented in harvest/vm/removals.json (fedora-45). bat IS in the Fedora 45 repo (bat-0.26.1-4.fc45); it was added to `install` for a FORCE_DEV=1 second pass on 2026-12-26, but the guest had no network egress (dnf metalink download failed, rc!=0), nothing was installed, and the entry was reverted so the frame equals what the VM actually carries.",
    "notes": "Fedora 45 base image + dnf groups standard (baseline parity), Development Tools, Development Libraries and c-development (spec sect 12.3 measured that @Development Tools ships no compiler - @c-development is the one that does) + git + cmake + python3-devel + gdb + strace; tsflags=nodocs cleared so every package keeps its man pages/info/doc; base packages reinstalled to restore their docs. Fedora 45 has no man-pages-posix package (recorded absent).",
    "prep_ref": "harvest/prep-dev-fedora.sh"
   },
   "arch": {
-   "status": "planned",
+   "status": "active",
    "owner": "pacman",
    "family": "arch",
    "image": "archlinuxarm (base-devel image)",
@@ -56,20 +57,21 @@
    "matched_with": ["base-devel", "git", "cmake", "python", "pkgconf", "gdb", "strace"],
    "install": ["base-devel", "git", "cmake", "python", "pkgconf", "gdb", "strace"],
    "docs_packages": ["man-db", "man-pages", "man-pages-posix", "bash-completion"],
-   "version_packages": ["gcc", "base-devel", "git", "cmake", "python", "pkgconf", "gdb", "strace", "man-db", "man-pages", "bash-completion"],
+   "version_packages": ["base-devel", "git", "cmake", "python", "pkgconf", "gdb", "strace", "gcc", "make", "binutils", "man-db", "man-pages", "man-pages-posix", "bash-completion"],
    "notes": "Arch Linux ARM image + base-devel (gcc make binutils pkgconf ...) + git + cmake + python + gdb + strace; pacman -Syu --disable-sandbox. man-pages(-posix) give the full man2/man3/POSIX development level; Arch has no `info` package.",
    "prep_ref": "harvest/prep-dev-arch.sh"
   },
   "opensuse-tumbleweed": {
-   "status": "planned",
+   "status": "active",
    "owner": "rpm",
    "family": "opensuse",
    "image": "opensuse/tumbleweed:latest",
    "container_snapshot": "opensuse-tumbleweed-arm64-2026-12-25",
    "matched_with": ["pattern:base", "pattern:enhanced_base", "pattern:devel_basis", "git", "cmake", "gawk"],
-   "install": ["patterns-base-base", "patterns-base-enhanced_base", "patterns-devel-base-devel_basis", "git", "cmake", "gawk"],
+   "install": ["patterns-base-base", "patterns-base-enhanced_base", "patterns-devel-base-devel_basis", "git", "cmake", "gawk", "gdb", "strace"],
    "docs_packages": ["man", "man-pages", "man-pages-posix", "info", "bash-completion"],
-   "version_packages": ["gcc", "git", "cmake", "gawk", "man", "man-pages", "man-pages-posix", "info", "bash-completion"],
+   "version_packages": ["gcc", "gcc-c++", "make", "binutils", "glibc-devel", "pkg-config", "git", "cmake", "gdb", "strace", "man", "man-pages", "man-pages-posix", "info", "bash-completion"],
+   "install_note": "2-R61b: `install` also carries gdb + strace. The 2-R48 matched_with string does not list them (prep-dev-opensuse.sh installed them as plain packages, not as part of a pattern), but the container dev snapshot HAS them (dev_packages gdb 17.2-2.1, strace 7.3-1.1) and both are container-dev programs, so a frame without them loses two programs. The first VM pass omitted them (gdb/strace recorded 'package gdb is not installed'); the frame was corrected and the dev provision re-run (FORCE_DEV=1) — see docs/2-research/2-R61b §5.",
    "notes": "openSUSE Tumbleweed + base/enhanced_base (baseline frame) + devel_basis (gcc make binutils pkg-config glibc-devel) + git + cmake + gawk; rpm.install.excludedocs=no overridden and installed packages re-fetched so their docs land. man-pages-posix 2017a supplies man0p/1p/3p.",
    "prep_ref": "harvest/prep-dev-opensuse.sh"
   },

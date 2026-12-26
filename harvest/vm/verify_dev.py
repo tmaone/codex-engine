@@ -30,7 +30,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
 VM = os.path.join(REPO, "data", "vm")
 DEV = os.path.join(REPO, "data", "development")
-REPORT = os.path.join(REPO, "docs", "2-research", "data", "program-surface", "DEV-verify-2R61a.json")
+ROUND = os.environ.get("ROUND", "2-R61a")
+REPORT = os.path.join(REPO, "docs", "2-research", "data", "program-surface",
+                      "DEV-verify-%s.json" % ROUND.replace("-", ""))
 FRAMES = os.path.join(HERE, "devframes.json")
 SEC_RE = re.compile(r"^man(\d\w*|n)$")
 
@@ -91,7 +93,14 @@ def main():
     cdir = os.path.abspath((sys.argv[3] if len(sys.argv) > 3 else
                             os.path.join(DEV, fam + "-arm64-2026-12-25")).rstrip("/"))
     entry = json.load(open(os.path.join(snap, "_snapshot.json")))
-    centry = json.load(open(os.path.join(cdir, "_snapshot.json"))) if os.path.isdir(cdir) else {}
+    if not os.path.isdir(cdir):
+        # the comparison target is the 2-R48 container dev snapshot: verify MUST run before it is
+        # retired (2-R61a order: verify -> trashed the container snapshot).  Refuse rather than
+        # overwrite a good record with a frame_aligned failure.
+        print("verify-dev %s: cannot compare — container dev snapshot %s is absent "
+              "(retired?); run verify before retiring it" % (fam, cdir))
+        sys.exit(2)
+    centry = json.load(open(os.path.join(cdir, "_snapshot.json")))
     devframe = json.load(open(FRAMES))["families"].get(fam, {})
     checks, tables = [], {}
 
@@ -119,13 +128,18 @@ def main():
     c_names = {r["name"] for r in c_recs}
     lost_all = sorted(c_names - v_names)
     added = sorted(v_names - c_names)
-    # documented removals (same list the baseline verify uses; kind != doc = program-level)
+    # documented removals (container image-build artifacts, harvest/vm/removals.json); kind=doc entries
+    # are documented absent man pages (case-collision aliases, package-version skew).
+    # removals.json keys some families by their legacy id (arch -> "archlinux", nixos-26.11 -> "nixos")
     rem = {}
     rp = os.path.join(HERE, "removals.json")
+    _remfams = {}
     if os.path.isfile(rp):
-        for r in (json.load(open(rp)).get("families", {}).get(fam) or []):
+        _remfams = json.load(open(rp)).get("families", {})
+    for _k in (fam, {"arch": "archlinux", "nixos-26.11": "nixos"}.get(fam), fam.split("-")[0]):
+        for r in (_remfams.get(_k) or []):
             if r.get("kind") != "doc":
-                rem[r["name"]] = r
+                rem.setdefault(r["name"], r)
     documented = [{"name": n, "reason": rem[n].get("reason")} for n in lost_all if n in rem]
     lost = [n for n in lost_all if n not in rem]
     add("superset_programs", not lost,
@@ -141,7 +155,16 @@ def main():
     # 3 superset docs
     v_pages, c_pages = pages_of(snap), pages_of(cdir)
     lost_p_all = sorted(set(c_pages) - set(v_pages))
-    lost_p = ["%s/%s" % k for k in lost_p_all]
+    # documented doc removals (kind=doc in removals.json: case-collision aliases on the
+    # case-insensitive host, package-version skew) are subtracted, as verify_vm.py does
+    rem_doc_pages = {}
+    for _k in (fam, {"arch": "archlinux", "nixos-26.11": "nixos"}.get(fam), fam.split("-")[0]):
+        for r in (_remfams.get(_k) or []):
+            if r.get("kind") == "doc":
+                rem_doc_pages.setdefault(r["name"], r)
+    lost_p = ["%s/%s" % k for k in lost_p_all if "%s/%s" % k not in rem_doc_pages]
+    documented_p = [{"page": "%s/%s" % k, "reason": rem_doc_pages["%s/%s" % k].get("reason")}
+                    for k in lost_p_all if "%s/%s" % k in rem_doc_pages]
     new_p = sorted(set(v_pages) - set(c_pages))
     vsc, csc = section_counts(snap), section_counts(cdir)
     sec_rows = {}
@@ -149,11 +172,13 @@ def main():
         sec_rows[sec] = {"vm": vsc.get(sec, 0), "container": csc.get(sec, 0),
                          "delta": vsc.get(sec, 0) - csc.get(sec, 0)}
     add("superset_docs", not lost_p,
-        "VM dev %d vs container dev %d pages: lost %d, new %d"
-        % (len(v_pages), len(c_pages), len(lost_p), len(new_p)),
-        lost=lost_p[:80], lost_count=len(lost_p), new_count=len(new_p))
+        "VM dev %d vs container dev %d pages: lost %d (documented %d), new %d"
+        % (len(v_pages), len(c_pages), len(lost_p), len(documented_p), len(new_p)),
+        lost=lost_p[:80], lost_count=len(lost_p), new_count=len(new_p),
+        documented_removals=documented_p)
     tables["docs"] = {"vm": len(v_pages), "container": len(c_pages), "vm_only": len(new_p),
                       "container_only": lost_p, "container_only_all": lost_p[:200],
+                      "documented_removals": documented_p,
                       "sections": sec_rows}
 
     # 4 frame aligned
@@ -279,8 +304,8 @@ def main():
 
     blocking_fail = [c["id"] for c in checks if c["blocking"] and not c["ok"]]
     rec = {
-        "protocol": "32 §5 (adapted to the development landscape, 2-R61a)",
-        "round": "2-R61a", "family": fam, "vm": "codex-" + fam,
+        "protocol": "32 §5 (adapted to the development landscape, 2-R61a/b)",
+        "round": ROUND, "family": fam, "vm": "codex-" + fam,
         "snapshot": os.path.basename(snap), "container_snapshot": os.path.basename(cdir),
         "recorded_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "ok": not blocking_fail, "blocking_failures": blocking_fail,
@@ -289,7 +314,7 @@ def main():
     os.makedirs(VM, exist_ok=True)
     json.dump(rec, open(os.path.join(VM, "verify-dev-%s.json" % fam), "w"), indent=1, sort_keys=True)
     os.makedirs(os.path.dirname(REPORT), exist_ok=True)
-    d = json.load(open(REPORT)) if os.path.isfile(REPORT) else {"round": "2-R61a", "families": {}}
+    d = json.load(open(REPORT)) if os.path.isfile(REPORT) else {"round": ROUND, "families": {}}
     d["updated_at"] = rec["recorded_at"]
     d["families"][fam] = rec
     json.dump(d, open(REPORT, "w"), indent=1, sort_keys=True)

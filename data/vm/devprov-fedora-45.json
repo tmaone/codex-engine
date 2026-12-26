@@ -1,0 +1,1970 @@
+{
+ "added_packages": [
+  {
+   "name": "R-srpm-macros",
+   "version": "1.3.7-3.fc45"
+  },
+  {
+   "name": "aalib-libs",
+   "version": "1.4.0-0.59.rc5.fc45"
+  },
+  {
+   "name": "add-determinism",
+   "version": "0.7.3-3.fc45"
+  },
+  {
+   "name": "adobe-mappings-cmap",
+   "version": "20231115-6.fc45"
+  },
+  {
+   "name": "adobe-mappings-cmap-deprecated",
+   "version": "20231115-6.fc45"
+  },
+  {
+   "name": "adobe-mappings-pdf",
+   "version": "20190401-13.fc45"
+  },
+  {
+   "name": "annobin-docs",
+   "version": "13.28-1.fc45"
+  },
+  {
+   "name": "annobin-plugin-gcc",
+   "version": "13.28-1.fc45"
+  },
+  {
+   "name": "ansible-srpm-macros",
+   "version": "1-22.fc45"
+  },
+  {
+   "name": "apr",
+   "version": "1.7.6-8.fc45"
+  },
+  {
+   "name": "apr-util",
+   "version": "1.6.5-2.fc45"
+  },
+  {
+   "name": "apr-util-lmdb",
+   "version": "1.6.5-2.fc45"
+  },
+  {
+   "name": "apr-util-openssl",
+   "version": "1.6.5-2.fc45"
+  },
+  {
+   "name": "aribb24",
+   "version": "1.0.3^20160216git5e9be27-6.fc45"
+  },
+  {
+   "name": "autoconf",
+   "version": "2.73-4.fc45"
+  },
+  {
+   "name": "automake",
+   "version": "1.18.1-5.fc45"
+  },
+  {
+   "name": "avahi-libs",
+   "version": "0.9~rc2-9.fc45"
+  },
+  {
+   "name": "binutils",
+   "version": "2.47-1.fc45"
+  },
+  {
+   "name": "binutils-devel",
+   "version": "2.47-1.fc45"
+  },
+  {
+   "name": "bison",
+   "version": "3.8.2-16.fc45"
+  },
+  {
+   "name": "boost",
+   "version": "1.90.0-13.fc45"
+  },
+  {
+   "name": "boost-atomic",
+   "version": "1.90.0-13.fc45"
+  },
+  {
+   "name": "boost-charconv",
+   "version": "1.90.0-13.fc45"
+  },
+  {
+   "name": "boost-chrono",
+   "version": "1.90.0-13.fc45"
+  },
+  {
+   "name": "boost-cobalt",
+   "version": "1.90.0-13.fc45"
+  },
+  {
+   "name": "boost-container",
+   "version": "1.90.0-13.fc45"
+  },
+  {
+   "name": "boost-context",
+   "version": "1.90.0-13.fc45"
+  },
+  {
+   "name": "boost-contract",
+   "version": "1.90.0-13.fc45"
+  },
+  {
+   "name": "boost-coroutine",
+   "version": "1.90.0-13.fc45"
+  },
+  {
+   "name": "boost-date-time",
+   "version": "1.90.0-13.fc45"
+  },
+  {
+   "name": "boost-devel",
+   "version": "1.90.0-13.fc45"
+  },
+  {
+   "name": "boost-fiber",
+   "version": "1.90.0-13.fc45"
+  },
+  {
+   "name": "boost-filesystem",
+   "version": "1.90.0-13.fc45"
+  },
+  {
+   "name": "boost-graph",
+   "version": "1.90.0-13.fc45"
+  },
+  {
+   "name": "boost-iostreams",
+   "version": "1.90.0-13.fc45"
+  },
+  {
+   "name": "boost-json",
+   "version": "1.90.0-13.fc45"
+  },
+  {
+   "name": "boost-locale",
+   "version": "1.90.0-13.fc45"
+  },
+  {
+   "name": "boost-log",
+   "version": "1.90.0-13.fc45"
+  },
+  {
+   "name": "boost-math",
+   "version": "1.90.0-13.fc45"
+  },
+  {
+   "name": "boost-nowide",
+   "version": "1.90.0-13.fc45"
+  },
+  {
+   "name": "boost-numpy3",
+   "version": "1.90.0-13.fc45"
+  },
+  {
+   "name": "boost-process",
+   "version": "1.90.0-13.fc45"
+  },
+  {
+   "name": "boost-program-options",
+   "version": "1.90.0-13.fc45"
+  },
+  {
+   "name": "boost-python3",
+   "version": "1.90.0-13.fc45"
+  },
+  {
+   "name": "boost-random",
+   "version": "1.90.0-13.fc45"
+  },
+  {
+   "name": "boost-regex",
+   "version": "1.90.0-13.fc45"
+  },
+  {
+   "name": "boost-serialization",
+   "version": "1.90.0-13.fc45"
+  },
+  {
+   "name": "boost-stacktrace",
+   "version": "1.90.0-13.fc45"
+  },
+  {
+   "name": "boost-test",
+   "version": "1.90.0-13.fc45"
+  },
+  {
+   "name": "boost-thread",
+   "version": "1.90.0-13.fc45"
+  },
+  {
+   "name": "boost-timer",
+   "version": "1.90.0-13.fc45"
+  },
+  {
+   "name": "boost-type_erasure",
+   "version": "1.90.0-13.fc45"
+  },
+  {
+   "name": "boost-url",
+   "version": "1.90.0-13.fc45"
+  },
+  {
+   "name": "boost-wave",
+   "version": "1.90.0-13.fc45"
+  },
+  {
+   "name": "brotli",
+   "version": "1.2.1-1.fc45"
+  },
+  {
+   "name": "brotli-devel",
+   "version": "1.2.1-1.fc45"
+  },
+  {
+   "name": "bubblewrap",
+   "version": "0.13.1-1.fc45"
+  },
+  {
+   "name": "build-reproducibility-srpm-macros",
+   "version": "0.7.3-3.fc45"
+  },
+  {
+   "name": "byacc",
+   "version": "2.0.20260126-1.fc45"
+  },
+  {
+   "name": "bzip2-devel",
+   "version": "1.0.8-24.fc45"
+  },
+  {
+   "name": "cairo",
+   "version": "1.18.6-1.fc45"
+  },
+  {
+   "name": "cairo-gobject",
+   "version": "1.18.6-1.fc45"
+  },
+  {
+   "name": "capstone",
+   "version": "5.0.6-6.fc45"
+  },
+  {
+   "name": "ccache",
+   "version": "4.13.6-3.fc45"
+  },
+  {
+   "name": "clang-libs",
+   "version": "23.1.8-2.fc45"
+  },
+  {
+   "name": "clang-resource-filesystem",
+   "version": "23.1.8-2.fc45"
+  },
+  {
+   "name": "cmake",
+   "version": "4.3.0-7.fc45"
+  },
+  {
+   "name": "cmake-data",
+   "version": "4.3.0-7.fc45"
+  },
+  {
+   "name": "cmake-filesystem",
+   "version": "4.3.0-7.fc45"
+  },
+  {
+   "name": "cmake-srpm-macros",
+   "version": "4.3.0-7.fc45"
+  },
+  {
+   "name": "codec2",
+   "version": "1.2.0-10.fc45"
+  },
+  {
+   "name": "compiler-rt",
+   "version": "23.1.8-2.fc45"
+  },
+  {
+   "name": "cpp",
+   "version": "16.2.1-3.fc45"
+  },
+  {
+   "name": "cscope",
+   "version": "15.9-32.fc45"
+  },
+  {
+   "name": "ctags",
+   "version": "6.2.1-5.fc45"
+  },
+  {
+   "name": "cups-filesystem",
+   "version": "2.4.21-3.fc45"
+  },
+  {
+   "name": "cups-libs",
+   "version": "2.4.21-3.fc45"
+  },
+  {
+   "name": "cyrus-sasl",
+   "version": "2.1.28-37.fc45"
+  },
+  {
+   "name": "cyrus-sasl-devel",
+   "version": "2.1.28-37.fc45"
+  },
+  {
+   "name": "dbus-devel",
+   "version": "1.16.6-1.fc45"
+  },
+  {
+   "name": "diffstat",
+   "version": "1.69-2.fc45"
+  },
+  {
+   "name": "dnf-plugins-core",
+   "version": "4.10.1-11.fc45"
+  },
+  {
+   "name": "doxygen",
+   "version": "1.18.0-1.fc45"
+  },
+  {
+   "name": "dwz",
+   "version": "0.17-3.fc45"
+  },
+  {
+   "name": "dyninst",
+   "version": "13.0.0-11.fc45"
+  },
+  {
+   "name": "efi-srpm-macros",
+   "version": "6-9.fc45"
+  },
+  {
+   "name": "elfutils",
+   "version": "0.197-1.fc45"
+  },
+  {
+   "name": "elfutils-debuginfod-client-devel",
+   "version": "0.197-1.fc45"
+  },
+  {
+   "name": "elfutils-devel",
+   "version": "0.197-1.fc45"
+  },
+  {
+   "name": "elfutils-libelf-devel",
+   "version": "0.197-1.fc45"
+  },
+  {
+   "name": "erlang-srpm-macros",
+   "version": "0.4.2-1.fc45"
+  },
+  {
+   "name": "fdk-aac-free",
+   "version": "2.0.3-3.fc45"
+  },
+  {
+   "name": "filesystem-srpm-macros",
+   "version": "3.18-59.fc45"
+  },
+  {
+   "name": "flex",
+   "version": "2.6.4-25.fc45"
+  },
+  {
+   "name": "flexiblas",
+   "version": "3.6.0-1.fc45"
+  },
+  {
+   "name": "flexiblas-netlib",
+   "version": "3.6.0-1.fc45"
+  },
+  {
+   "name": "flexiblas-openblas-openmp",
+   "version": "3.6.0-1.fc45"
+  },
+  {
+   "name": "fonts-srpm-macros",
+   "version": "5.0.0-4.fc45"
+  },
+  {
+   "name": "forge-srpm-macros",
+   "version": "0.4.0-5.fc45"
+  },
+  {
+   "name": "fpc-srpm-macros",
+   "version": "1.3-17.fc45"
+  },
+  {
+   "name": "fribidi",
+   "version": "1.0.18-1.fc45"
+  },
+  {
+   "name": "gap-srpm-macros",
+   "version": "2-3.fc45"
+  },
+  {
+   "name": "gcc",
+   "version": "16.2.1-3.fc45"
+  },
+  {
+   "name": "gcc-c++",
+   "version": "16.2.1-3.fc45"
+  },
+  {
+   "name": "gcc-plugin-annobin",
+   "version": "16.2.1-3.fc45"
+  },
+  {
+   "name": "gdb",
+   "version": "18.1-1.fc45"
+  },
+  {
+   "name": "gdb-headless",
+   "version": "18.1-1.fc45"
+  },
+  {
+   "name": "gdk-pixbuf2",
+   "version": "2.44.8-3.fc45"
+  },
+  {
+   "name": "gettext",
+   "version": "1.0-6.fc45"
+  },
+  {
+   "name": "gettext-common-devel",
+   "version": "1.0-6.fc45"
+  },
+  {
+   "name": "gettext-devel",
+   "version": "1.0-6.fc45"
+  },
+  {
+   "name": "ghc-srpm-macros",
+   "version": "1.10-2.fc45"
+  },
+  {
+   "name": "git",
+   "version": "2.98.0-1.fc45"
+  },
+  {
+   "name": "git-core",
+   "version": "2.98.0-1.fc45"
+  },
+  {
+   "name": "git-core-doc",
+   "version": "2.98.0-1.fc45"
+  },
+  {
+   "name": "glib2-devel",
+   "version": "2.90.2-1.fc45"
+  },
+  {
+   "name": "glibc-devel",
+   "version": "2.44-3.fc45"
+  },
+  {
+   "name": "glycin-libs",
+   "version": "2.2.6-1.fc45"
+  },
+  {
+   "name": "glycin-loaders",
+   "version": "2.2.6-1.fc45"
+  },
+  {
+   "name": "gmp-c++",
+   "version": "6.3.0-6.fc45"
+  },
+  {
+   "name": "gmp-devel",
+   "version": "6.3.0-6.fc45"
+  },
+  {
+   "name": "gnat-srpm-macros",
+   "version": "7-3.fc45"
+  },
+  {
+   "name": "gnome-srpm-macros",
+   "version": "1.0-2.fc45"
+  },
+  {
+   "name": "go-srpm-macros",
+   "version": "3.8.0-3.fc45"
+  },
+  {
+   "name": "gobject-introspection",
+   "version": "1.86.0-11.fc45"
+  },
+  {
+   "name": "google-droid-sans-fonts",
+   "version": "20200215-25.fc45"
+  },
+  {
+   "name": "gpgmepp",
+   "version": "2.0.0-2.fc45"
+  },
+  {
+   "name": "gpgverify",
+   "version": "2.2-5.fc45"
+  },
+  {
+   "name": "gpm-libs",
+   "version": "1.20.7-54.fc45"
+  },
+  {
+   "name": "graphviz",
+   "version": "15.1.1-2.fc45"
+  },
+  {
+   "name": "graphviz-libs",
+   "version": "15.1.1-2.fc45"
+  },
+  {
+   "name": "gsm",
+   "version": "1.0.24-3.fc45"
+  },
+  {
+   "name": "gts",
+   "version": "0.7.6-53.20121130.fc45"
+  },
+  {
+   "name": "highway",
+   "version": "1.3.0-3.fc45"
+  },
+  {
+   "name": "icu-tzdata",
+   "version": "2026f-1.fc45"
+  },
+  {
+   "name": "ilbc",
+   "version": "3.0.4-21.fc45"
+  },
+  {
+   "name": "indent",
+   "version": "2.2.13-12.fc45"
+  },
+  {
+   "name": "java-srpm-macros",
+   "version": "1-9.fc45"
+  },
+  {
+   "name": "jbig2dec-libs",
+   "version": "0.20-9.fc45"
+  },
+  {
+   "name": "jbigkit-libs",
+   "version": "2.1-34.fc45"
+  },
+  {
+   "name": "js-doxygen",
+   "version": "1.18.0-1.fc45"
+  },
+  {
+   "name": "jsoncpp",
+   "version": "1.9.6-3.fc44"
+  },
+  {
+   "name": "kernel-devel",
+   "version": "7.3.11-300.fc45"
+  },
+  {
+   "name": "kernel-headers",
+   "version": "7.3.3-300.fc45"
+  },
+  {
+   "name": "kernel-srpm-macros",
+   "version": "1.0-30.fc45"
+  },
+  {
+   "name": "keyutils-libs-devel",
+   "version": "1.6.3-8.fc45"
+  },
+  {
+   "name": "krb5-devel",
+   "version": "1.22.3-1.fc45"
+  },
+  {
+   "name": "lame-libs",
+   "version": "4.1-2.fc45"
+  },
+  {
+   "name": "lasi",
+   "version": "1.1.3-19.fc45"
+  },
+  {
+   "name": "lcms2",
+   "version": "2.16-8.fc45"
+  },
+  {
+   "name": "libICE",
+   "version": "1.1.2-5.fc45"
+  },
+  {
+   "name": "libSM",
+   "version": "1.2.5-5.fc45"
+  },
+  {
+   "name": "libX11",
+   "version": "1.8.13-3.fc45"
+  },
+  {
+   "name": "libX11-common",
+   "version": "1.8.13-3.fc45"
+  },
+  {
+   "name": "libX11-xcb",
+   "version": "1.8.13-3.fc45"
+  },
+  {
+   "name": "libXau",
+   "version": "1.0.12-5.fc45"
+  },
+  {
+   "name": "libXext",
+   "version": "1.3.6-6.fc45"
+  },
+  {
+   "name": "libXfixes",
+   "version": "6.0.1-8.fc45"
+  },
+  {
+   "name": "libXft",
+   "version": "2.3.8-11.fc45"
+  },
+  {
+   "name": "libXrender",
+   "version": "0.9.12-5.fc45"
+  },
+  {
+   "name": "libXt",
+   "version": "1.3.1-5.fc45"
+  },
+  {
+   "name": "libXxf86vm",
+   "version": "1.1.6-5.fc45"
+  },
+  {
+   "name": "libacl-devel",
+   "version": "2.4.0-2.fc45"
+  },
+  {
+   "name": "libaom",
+   "version": "3.15.3-1.fc45"
+  },
+  {
+   "name": "libaribcaption",
+   "version": "1.1.1-5.fc45"
+  },
+  {
+   "name": "libasan",
+   "version": "16.2.1-3.fc45"
+  },
+  {
+   "name": "libatomic",
+   "version": "16.2.1-3.fc45"
+  },
+  {
+   "name": "libattr-devel",
+   "version": "2.6.0-2.fc45"
+  },
+  {
+   "name": "libavcodec-free",
+   "version": "9.0.3-1.fc45"
+  },
+  {
+   "name": "libavutil-free",
+   "version": "9.0.3-1.fc45"
+  },
+  {
+   "name": "libbabeltrace2",
+   "version": "2.1.2-10.fc45"
+  },
+  {
+   "name": "libblkid-devel",
+   "version": "2.42.4-1.fc45"
+  },
+  {
+   "name": "libcap-devel",
+   "version": "2.78-2.fc45"
+  },
+  {
+   "name": "libcom_err-devel",
+   "version": "1.47.4-2.fc45"
+  },
+  {
+   "name": "libcurl-devel",
+   "version": "8.21.0-13.fc45"
+  },
+  {
+   "name": "libdatrie",
+   "version": "0.2.14-3.fc45"
+  },
+  {
+   "name": "libdav1d",
+   "version": "1.5.5-1.fc45"
+  },
+  {
+   "name": "libdb",
+   "version": "5.3.28-68.fc45"
+  },
+  {
+   "name": "libdb-devel",
+   "version": "5.3.28-68.fc45"
+  },
+  {
+   "name": "libffi-devel",
+   "version": "3.5.2-3.fc45"
+  },
+  {
+   "name": "libgfortran",
+   "version": "16.2.1-3.fc45"
+  },
+  {
+   "name": "libglvnd",
+   "version": "1.7.0-10.fc45"
+  },
+  {
+   "name": "libglvnd-glx",
+   "version": "1.7.0-10.fc45"
+  },
+  {
+   "name": "libgs",
+   "version": "10.07.1-5.fc45"
+  },
+  {
+   "name": "libheif",
+   "version": "1.23.7-1.fc45"
+  },
+  {
+   "name": "libheif-ffmpeg",
+   "version": "1.23.7-1.fc45"
+  },
+  {
+   "name": "libicu-devel",
+   "version": "78.3-9.fc45"
+  },
+  {
+   "name": "libidn2-devel",
+   "version": "2.3.8-4.fc45"
+  },
+  {
+   "name": "libijs",
+   "version": "0.35-27.fc45"
+  },
+  {
+   "name": "libjpeg-turbo",
+   "version": "3.1.4.1-2.fc45"
+  },
+  {
+   "name": "libjxl",
+   "version": "0.11.2-3.fc45"
+  },
+  {
+   "name": "libkadm5",
+   "version": "1.22.3-1.fc45"
+  },
+  {
+   "name": "liblc3",
+   "version": "1.1.3-9.fc45"
+  },
+  {
+   "name": "liblerc",
+   "version": "4.3.1-1.fc45"
+  },
+  {
+   "name": "libmount-devel",
+   "version": "2.42.4-1.fc45"
+  },
+  {
+   "name": "libmpc",
+   "version": "1.4.1-2.fc45"
+  },
+  {
+   "name": "libnghttp2-devel",
+   "version": "1.69.0-6.fc45"
+  },
+  {
+   "name": "libnghttp3-devel",
+   "version": "1.19.0-1.fc45"
+  },
+  {
+   "name": "libogg",
+   "version": "1.3.6-4.fc45"
+  },
+  {
+   "name": "libogg-devel",
+   "version": "1.3.6-4.fc45"
+  },
+  {
+   "name": "libomp",
+   "version": "23.1.8-2.fc45"
+  },
+  {
+   "name": "libomp-devel",
+   "version": "23.1.8-2.fc45"
+  },
+  {
+   "name": "libopenjph",
+   "version": "0.31.0-1.fc45"
+  },
+  {
+   "name": "libpaper",
+   "version": "2.1.1-11.fc45"
+  },
+  {
+   "name": "libpfm",
+   "version": "4.14.1-2.fc45"
+  },
+  {
+   "name": "libpsl-devel",
+   "version": "0.23.1-1.fc45"
+  },
+  {
+   "name": "librsvg2",
+   "version": "2.63.4-1.fc45"
+  },
+  {
+   "name": "libselinux-devel",
+   "version": "3.11-5.fc45"
+  },
+  {
+   "name": "libsepol-devel",
+   "version": "3.11-2.fc45"
+  },
+  {
+   "name": "libserf",
+   "version": "1.3.10-15.fc45"
+  },
+  {
+   "name": "libssh-devel",
+   "version": "0.12.2-1.fc45"
+  },
+  {
+   "name": "libstdc++-devel",
+   "version": "16.2.1-3.fc45"
+  },
+  {
+   "name": "libswresample-free",
+   "version": "9.0.3-1.fc45"
+  },
+  {
+   "name": "libthai",
+   "version": "0.1.30-3.fc45"
+  },
+  {
+   "name": "libtheora",
+   "version": "1.1.1-42.fc45"
+  },
+  {
+   "name": "libtiff",
+   "version": "4.7.2-3.fc45"
+  },
+  {
+   "name": "libtool",
+   "version": "2.5.4-11.fc45"
+  },
+  {
+   "name": "libtraceevent",
+   "version": "1.8.4-6.fc45"
+  },
+  {
+   "name": "libubsan",
+   "version": "16.2.1-3.fc45"
+  },
+  {
+   "name": "libuser",
+   "version": "0.64-21.fc45"
+  },
+  {
+   "name": "libuser-devel",
+   "version": "0.64-21.fc45"
+  },
+  {
+   "name": "libva",
+   "version": "2.24.1-2.fc45"
+  },
+  {
+   "name": "libvdpau",
+   "version": "1.5-12.fc45"
+  },
+  {
+   "name": "libverto-devel",
+   "version": "0.3.2-13.fc45"
+  },
+  {
+   "name": "libvorbis",
+   "version": "1.3.7-21.fc45"
+  },
+  {
+   "name": "libvorbis-devel",
+   "version": "1.3.7-21.fc45"
+  },
+  {
+   "name": "libvpx",
+   "version": "1.17.0-1.fc45"
+  },
+  {
+   "name": "libwayland-client",
+   "version": "1.26.0-3.fc45"
+  },
+  {
+   "name": "libwebp",
+   "version": "1.6.0-4.fc45"
+  },
+  {
+   "name": "libxcb",
+   "version": "1.17.0-8.fc45"
+  },
+  {
+   "name": "libxcrypt-devel",
+   "version": "4.5.2-4.fc45"
+  },
+  {
+   "name": "libxml2-devel",
+   "version": "2.15.4-1.fc45"
+  },
+  {
+   "name": "libxshmfence",
+   "version": "1.3.2-9.fc45"
+  },
+  {
+   "name": "libzstd-devel",
+   "version": "1.6.0-1.fc45"
+  },
+  {
+   "name": "linkdupes",
+   "version": "0.7.3-3.fc45"
+  },
+  {
+   "name": "llvm-filesystem",
+   "version": "23.1.8-2.fc45"
+  },
+  {
+   "name": "llvm-libs",
+   "version": "23.1.8-2.fc45"
+  },
+  {
+   "name": "lm_sensors-libs",
+   "version": "3.6.0-25.fc45"
+  },
+  {
+   "name": "lockdev",
+   "version": "1.0.4-0.55.20111007git.fc45"
+  },
+  {
+   "name": "lockdev-devel",
+   "version": "1.0.4-0.55.20111007git.fc45"
+  },
+  {
+   "name": "lpcnetfreedv",
+   "version": "0.5-11.fc45"
+  },
+  {
+   "name": "ltrace",
+   "version": "0.8.1-3.fc45"
+  },
+  {
+   "name": "lua-srpm-macros",
+   "version": "1-18.fc45"
+  },
+  {
+   "name": "m4",
+   "version": "1.4.21-3.fc45"
+  },
+  {
+   "name": "make",
+   "version": "4.4.1-13.fc45"
+  },
+  {
+   "name": "mesa-dri-drivers",
+   "version": "26.3.2-2.fc45"
+  },
+  {
+   "name": "mesa-filesystem",
+   "version": "26.3.2-2.fc45"
+  },
+  {
+   "name": "mesa-libGL",
+   "version": "26.3.2-2.fc45"
+  },
+  {
+   "name": "mesa-libgbm",
+   "version": "26.3.2-2.fc45"
+  },
+  {
+   "name": "meson-srpm-macros",
+   "version": "1.12.1-3.fc45"
+  },
+  {
+   "name": "mpg123-libs",
+   "version": "1.33.6-3.fc45"
+  },
+  {
+   "name": "ncurses-c++-libs",
+   "version": "6.6-3.fc45"
+  },
+  {
+   "name": "ncurses-devel",
+   "version": "6.6-3.fc45"
+  },
+  {
+   "name": "netpbm",
+   "version": "11.14-3.fc45"
+  },
+  {
+   "name": "ngtcp2-crypto-ossl-devel",
+   "version": "1.22.1-3.fc45"
+  },
+  {
+   "name": "ngtcp2-devel",
+   "version": "1.22.1-3.fc45"
+  },
+  {
+   "name": "nspr",
+   "version": "4.41.0-2.fc45"
+  },
+  {
+   "name": "nss",
+   "version": "3.135.0-1.fc45"
+  },
+  {
+   "name": "nss-softokn",
+   "version": "3.135.0-1.fc45"
+  },
+  {
+   "name": "nss-softokn-freebl",
+   "version": "3.135.0-1.fc45"
+  },
+  {
+   "name": "nss-sysinit",
+   "version": "3.135.0-1.fc45"
+  },
+  {
+   "name": "nss-util",
+   "version": "3.135.0-1.fc45"
+  },
+  {
+   "name": "ocaml-srpm-macros",
+   "version": "11-4.fc45"
+  },
+  {
+   "name": "openapv-libs",
+   "version": "1.1.3.0-1.fc45"
+  },
+  {
+   "name": "openblas",
+   "version": "0.3.34-1.fc45"
+  },
+  {
+   "name": "openblas-openmp",
+   "version": "0.3.34-1.fc45"
+  },
+  {
+   "name": "openblas-srpm-macros",
+   "version": "2-22.fc45"
+  },
+  {
+   "name": "opencore-amr",
+   "version": "0.1.6-11.fc45"
+  },
+  {
+   "name": "opencsd",
+   "version": "1.8.2-1.fc45"
+  },
+  {
+   "name": "openh264",
+   "version": "2.6.0-3.fc45"
+  },
+  {
+   "name": "openjpeg",
+   "version": "2.5.4-5.fc45"
+  },
+  {
+   "name": "openldap-devel",
+   "version": "2.6.16-1.fc45"
+  },
+  {
+   "name": "openssl-devel",
+   "version": "4.0.3-1.fc45"
+  },
+  {
+   "name": "opus",
+   "version": "1.6-3.fc45"
+  },
+  {
+   "name": "package-notes-srpm-macros",
+   "version": "0.20-2.fc45"
+  },
+  {
+   "name": "pam-devel",
+   "version": "1.7.2-4.fc45"
+  },
+  {
+   "name": "pango",
+   "version": "1.58.3-1.fc45"
+  },
+  {
+   "name": "patch",
+   "version": "2.8.1-1.fc45"
+  },
+  {
+   "name": "patchutils",
+   "version": "0.4.5-2.fc45"
+  },
+  {
+   "name": "pciutils-devel",
+   "version": "3.15.0-2.fc45"
+  },
+  {
+   "name": "pcre2-devel",
+   "version": "10.49-1.fc45"
+  },
+  {
+   "name": "pcre2-utf16",
+   "version": "10.49-1.fc45"
+  },
+  {
+   "name": "pcre2-utf32",
+   "version": "10.49-1.fc45"
+  },
+  {
+   "name": "pcsc-lite-devel",
+   "version": "2.5.5-1.fc45"
+  },
+  {
+   "name": "perf",
+   "version": "7.3.11-300.fc45"
+  },
+  {
+   "name": "perl-AutoSplit",
+   "version": "5.74-527.fc45"
+  },
+  {
+   "name": "perl-B",
+   "version": "1.92-527.fc45"
+  },
+  {
+   "name": "perl-Benchmark",
+   "version": "1.27-527.fc45"
+  },
+  {
+   "name": "perl-CPAN-Meta",
+   "version": "2.150015-1.fc45"
+  },
+  {
+   "name": "perl-CPAN-Meta-Requirements",
+   "version": "2.145-4.fc45"
+  },
+  {
+   "name": "perl-CPAN-Meta-YAML",
+   "version": "0.022-1.fc45"
+  },
+  {
+   "name": "perl-Carp",
+   "version": "1.54-527.fc45"
+  },
+  {
+   "name": "perl-Class-Struct",
+   "version": "0.68-527.fc45"
+  },
+  {
+   "name": "perl-Data-Dumper",
+   "version": "2.192-528.fc45"
+  },
+  {
+   "name": "perl-Devel-PPPort",
+   "version": "3.73-527.fc45"
+  },
+  {
+   "name": "perl-Digest",
+   "version": "1.20-527.fc45"
+  },
+  {
+   "name": "perl-Digest-MD5",
+   "version": "2.59-527.fc45"
+  },
+  {
+   "name": "perl-DynaLoader",
+   "version": "1.57-527.fc45"
+  },
+  {
+   "name": "perl-Encode",
+   "version": "3.24-527.fc45"
+  },
+  {
+   "name": "perl-Errno",
+   "version": "1.39-527.fc45"
+  },
+  {
+   "name": "perl-Error",
+   "version": "0.17032-1.fc45"
+  },
+  {
+   "name": "perl-Exporter",
+   "version": "5.79-527.fc45"
+  },
+  {
+   "name": "perl-ExtUtils-Command",
+   "version": "7.78-527.fc45"
+  },
+  {
+   "name": "perl-ExtUtils-Constant",
+   "version": "0.25-527.fc45"
+  },
+  {
+   "name": "perl-ExtUtils-Install",
+   "version": "2.22-527.fc45"
+  },
+  {
+   "name": "perl-ExtUtils-MakeMaker",
+   "version": "7.78-527.fc45"
+  },
+  {
+   "name": "perl-ExtUtils-Manifest",
+   "version": "1.75-527.fc45"
+  },
+  {
+   "name": "perl-ExtUtils-ParseXS",
+   "version": "3.64-1.fc45"
+  },
+  {
+   "name": "perl-Fcntl",
+   "version": "1.20-527.fc45"
+  },
+  {
+   "name": "perl-File-Basename",
+   "version": "2.86-527.fc45"
+  },
+  {
+   "name": "perl-File-Compare",
+   "version": "1.100.800-527.fc45"
+  },
+  {
+   "name": "perl-File-Copy",
+   "version": "2.43-527.fc45"
+  },
+  {
+   "name": "perl-File-Find",
+   "version": "1.44-527.fc45"
+  },
+  {
+   "name": "perl-File-Path",
+   "version": "2.24-1.fc45"
+  },
+  {
+   "name": "perl-File-Temp",
+   "version": "0.231.200-527.fc45"
+  },
+  {
+   "name": "perl-File-stat",
+   "version": "1.15-527.fc45"
+  },
+  {
+   "name": "perl-FileHandle",
+   "version": "2.05-527.fc45"
+  },
+  {
+   "name": "perl-Getopt-Long",
+   "version": "2.58-527.fc45"
+  },
+  {
+   "name": "perl-Getopt-Std",
+   "version": "1.15-527.fc45"
+  },
+  {
+   "name": "perl-Git",
+   "version": "2.98.0-1.fc45"
+  },
+  {
+   "name": "perl-HTTP-Tiny",
+   "version": "0.096-528.fc45"
+  },
+  {
+   "name": "perl-Hash-Util",
+   "version": "0.32-527.fc45"
+  },
+  {
+   "name": "perl-Hash-Util-FieldHash",
+   "version": "1.27-527.fc45"
+  },
+  {
+   "name": "perl-IO",
+   "version": "1.56-527.fc45"
+  },
+  {
+   "name": "perl-IO-Socket-IP",
+   "version": "0.44-527.fc45"
+  },
+  {
+   "name": "perl-IO-Socket-SSL",
+   "version": "2.099-2.fc45"
+  },
+  {
+   "name": "perl-IPC-Open3",
+   "version": "1.24-527.fc45"
+  },
+  {
+   "name": "perl-JSON-PP",
+   "version": "4.19-1.fc45"
+  },
+  {
+   "name": "perl-MIME-Base32",
+   "version": "1.303-26.fc45"
+  },
+  {
+   "name": "perl-MIME-Base64",
+   "version": "3.16-527.fc45"
+  },
+  {
+   "name": "perl-Math-BigInt",
+   "version": "2.0050.03-527.fc45"
+  },
+  {
+   "name": "perl-Math-Complex",
+   "version": "1.63-527.fc45"
+  },
+  {
+   "name": "perl-NDBM_File",
+   "version": "1.18-527.fc45"
+  },
+  {
+   "name": "perl-Net-SSLeay",
+   "version": "2.00-1.fc45"
+  },
+  {
+   "name": "perl-POSIX",
+   "version": "2.26-527.fc45"
+  },
+  {
+   "name": "perl-PathTools",
+   "version": "3.95-527.fc45"
+  },
+  {
+   "name": "perl-Pod-Escapes",
+   "version": "1.07-527.fc45"
+  },
+  {
+   "name": "perl-Pod-Perldoc",
+   "version": "3.28.01-527.fc45"
+  },
+  {
+   "name": "perl-Pod-Simple",
+   "version": "3.48-527.fc45"
+  },
+  {
+   "name": "perl-Pod-Usage",
+   "version": "2.05-527.fc45"
+  },
+  {
+   "name": "perl-Scalar-List-Utils",
+   "version": "1.70-527.fc45"
+  },
+  {
+   "name": "perl-SelectSaver",
+   "version": "1.03-527.fc45"
+  },
+  {
+   "name": "perl-Socket",
+   "version": "2.043-1.fc45"
+  },
+  {
+   "name": "perl-Storable",
+   "version": "3.41-527.fc45"
+  },
+  {
+   "name": "perl-Symbol",
+   "version": "1.09-527.fc45"
+  },
+  {
+   "name": "perl-Term-ANSIColor",
+   "version": "5.01-527.fc45"
+  },
+  {
+   "name": "perl-Term-Cap",
+   "version": "1.18-527.fc45"
+  },
+  {
+   "name": "perl-TermReadKey",
+   "version": "2.38-29.fc45"
+  },
+  {
+   "name": "perl-Test-Harness",
+   "version": "3.52-528.fc45"
+  },
+  {
+   "name": "perl-Text-ParseWords",
+   "version": "3.31-527.fc45"
+  },
+  {
+   "name": "perl-Text-Tabs+Wrap",
+   "version": "2024.001-527.fc45"
+  },
+  {
+   "name": "perl-Thread-Queue",
+   "version": "3.14-527.fc45"
+  },
+  {
+   "name": "perl-Time-HiRes",
+   "version": "1.9780-527.fc45"
+  },
+  {
+   "name": "perl-Time-Local",
+   "version": "1.350-527.fc45"
+  },
+  {
+   "name": "perl-URI",
+   "version": "5.40-1.fc45"
+  },
+  {
+   "name": "perl-Unicode-Normalize",
+   "version": "1.32-527.fc45"
+  },
+  {
+   "name": "perl-base",
+   "version": "2.27-527.fc45"
+  },
+  {
+   "name": "perl-constant",
+   "version": "1.33-528.fc45"
+  },
+  {
+   "name": "perl-devel",
+   "version": "5.44.0-527.fc45"
+  },
+  {
+   "name": "perl-doc",
+   "version": "5.44.0-527.fc45"
+  },
+  {
+   "name": "perl-fields",
+   "version": "2.27-527.fc45"
+  },
+  {
+   "name": "perl-if",
+   "version": "0.61.000-527.fc45"
+  },
+  {
+   "name": "perl-interpreter",
+   "version": "5.44.0-527.fc45"
+  },
+  {
+   "name": "perl-lib",
+   "version": "0.65-527.fc45"
+  },
+  {
+   "name": "perl-libnet",
+   "version": "3.18-1.fc45"
+  },
+  {
+   "name": "perl-libs",
+   "version": "5.44.0-527.fc45"
+  },
+  {
+   "name": "perl-locale",
+   "version": "1.13-527.fc45"
+  },
+  {
+   "name": "perl-mro",
+   "version": "1.30-527.fc45"
+  },
+  {
+   "name": "perl-overload",
+   "version": "1.40-527.fc45"
+  },
+  {
+   "name": "perl-overloading",
+   "version": "0.03-527.fc45"
+  },
+  {
+   "name": "perl-parent",
+   "version": "0.244-527.fc45"
+  },
+  {
+   "name": "perl-podlators",
+   "version": "6.1.1-1.fc45"
+  },
+  {
+   "name": "perl-srpm-macros",
+   "version": "1-65.fc45"
+  },
+  {
+   "name": "perl-threads",
+   "version": "2.45-527.fc45"
+  },
+  {
+   "name": "perl-threads-shared",
+   "version": "1.73-527.fc45"
+  },
+  {
+   "name": "perl-vars",
+   "version": "1.05-527.fc45"
+  },
+  {
+   "name": "perl-version",
+   "version": "0.99.34-527.fc45"
+  },
+  {
+   "name": "poppler",
+   "version": "26.08.0-2.fc45"
+  },
+  {
+   "name": "poppler-data",
+   "version": "0.4.11-12.fc45"
+  },
+  {
+   "name": "poppler-glib",
+   "version": "26.08.0-2.fc45"
+  },
+  {
+   "name": "popt-devel",
+   "version": "1.19-11.fc45"
+  },
+  {
+   "name": "publicsuffix-list",
+   "version": "20261213-1.fc45"
+  },
+  {
+   "name": "pyproject-srpm-macros",
+   "version": "1.24.2-1.fc45"
+  },
+  {
+   "name": "python-srpm-macros",
+   "version": "3.15-3.fc45"
+  },
+  {
+   "name": "python3-devel",
+   "version": "3.15.3-1.fc45"
+  },
+  {
+   "name": "python3-dnf-plugins-core",
+   "version": "4.10.1-11.fc45"
+  },
+  {
+   "name": "python3-numpy",
+   "version": "2.5.5-1.fc45"
+  },
+  {
+   "name": "python3-numpy-f2py",
+   "version": "2.5.5-1.fc45"
+  },
+  {
+   "name": "python3-pip",
+   "version": "26.1.2-5.fc45"
+  },
+  {
+   "name": "python3-pyparsing",
+   "version": "3.1.2-18.fc45"
+  },
+  {
+   "name": "python3-systemd",
+   "version": "236-5.fc45"
+  },
+  {
+   "name": "qt5-srpm-macros",
+   "version": "5.15.18-3.fc45"
+  },
+  {
+   "name": "qt6-srpm-macros",
+   "version": "6.12.1-1.fc45"
+  },
+  {
+   "name": "rav1e-libs",
+   "version": "0.8.1-4.fc45"
+  },
+  {
+   "name": "readline-devel",
+   "version": "8.3-6.fc45"
+  },
+  {
+   "name": "redhat-rpm-config",
+   "version": "345-5.fc45"
+  },
+  {
+   "name": "rhash",
+   "version": "1.4.5-5.fc45"
+  },
+  {
+   "name": "rpm-devel",
+   "version": "6.1.0-1.fc45"
+  },
+  {
+   "name": "rust-srpm-macros",
+   "version": "28.5-2.fc45"
+  },
+  {
+   "name": "shared-mime-info",
+   "version": "2.5.1-3.fc45"
+  },
+  {
+   "name": "slang",
+   "version": "2.3.3-10.fc45"
+  },
+  {
+   "name": "slang-devel",
+   "version": "2.3.3-10.fc45"
+  },
+  {
+   "name": "source-highlight",
+   "version": "3.1.9-28.fc45"
+  },
+  {
+   "name": "soxr",
+   "version": "0.1.3-22.fc45"
+  },
+  {
+   "name": "spdlog",
+   "version": "1.17.0-3.fc45"
+  },
+  {
+   "name": "speex",
+   "version": "1.2.0-22.fc45"
+  },
+  {
+   "name": "spirv-tools-libs",
+   "version": "2026.4-1.fc45"
+  },
+  {
+   "name": "strace",
+   "version": "7.4-1.fc45"
+  },
+  {
+   "name": "subversion",
+   "version": "1.15.0-2.fc45"
+  },
+  {
+   "name": "subversion-libs",
+   "version": "1.15.0-2.fc45"
+  },
+  {
+   "name": "svt-av1-libs",
+   "version": "3.1.2-3.fc45"
+  },
+  {
+   "name": "sysprof-capture-devel",
+   "version": "51.0-1.fc45"
+  },
+  {
+   "name": "systemd-devel",
+   "version": "262.2-1.fc45"
+  },
+  {
+   "name": "systemtap",
+   "version": "5.6-2.fc45"
+  },
+  {
+   "name": "systemtap-client",
+   "version": "5.6-2.fc45"
+  },
+  {
+   "name": "systemtap-devel",
+   "version": "5.6-2.fc45"
+  },
+  {
+   "name": "systemtap-runtime",
+   "version": "5.6-2.fc45"
+  },
+  {
+   "name": "systemtap-sdt-devel",
+   "version": "5.6-2.fc45"
+  },
+  {
+   "name": "systemtap-sdt-dtrace",
+   "version": "5.6-2.fc45"
+  },
+  {
+   "name": "tbb",
+   "version": "2023.2.0-1.fc45"
+  },
+  {
+   "name": "tree-sitter-srpm-macros",
+   "version": "0.4.6-2.fc45"
+  },
+  {
+   "name": "twolame-libs",
+   "version": "0.4.0-10.fc45"
+  },
+  {
+   "name": "urw-base35-bookman-fonts",
+   "version": "20200910-29.fc45"
+  },
+  {
+   "name": "urw-base35-c059-fonts",
+   "version": "20200910-29.fc45"
+  },
+  {
+   "name": "urw-base35-d050000l-fonts",
+   "version": "20200910-29.fc45"
+  },
+  {
+   "name": "urw-base35-fonts",
+   "version": "20200910-29.fc45"
+  },
+  {
+   "name": "urw-base35-fonts-common",
+   "version": "20200910-29.fc45"
+  },
+  {
+   "name": "urw-base35-gothic-fonts",
+   "version": "20200910-29.fc45"
+  },
+  {
+   "name": "urw-base35-nimbus-mono-ps-fonts",
+   "version": "20200910-29.fc45"
+  },
+  {
+   "name": "urw-base35-nimbus-roman-fonts",
+   "version": "20200910-29.fc45"
+  },
+  {
+   "name": "urw-base35-nimbus-sans-fonts",
+   "version": "20200910-29.fc45"
+  },
+  {
+   "name": "urw-base35-p052-fonts",
+   "version": "20200910-29.fc45"
+  },
+  {
+   "name": "urw-base35-standard-symbols-ps-fonts",
+   "version": "20200910-29.fc45"
+  },
+  {
+   "name": "urw-base35-z003-fonts",
+   "version": "20200910-29.fc45"
+  },
+  {
+   "name": "utf8proc",
+   "version": "2.11.3-3.fc45"
+  },
+  {
+   "name": "valgrind",
+   "version": "3.28.1-1.fc45"
+  },
+  {
+   "name": "valgrind-docs",
+   "version": "3.28.1-1.fc45"
+  },
+  {
+   "name": "valgrind-gdb",
+   "version": "3.28.1-1.fc45"
+  },
+  {
+   "name": "valgrind-scripts",
+   "version": "3.28.1-1.fc45"
+  },
+  {
+   "name": "vim-filesystem",
+   "version": "9.2.1514-1.fc45"
+  },
+  {
+   "name": "vo-amrwbenc",
+   "version": "0.1.3-25.fc45"
+  },
+  {
+   "name": "web-assets-filesystem",
+   "version": "5-26.fc45"
+  },
+  {
+   "name": "xapian-core-libs",
+   "version": "1.4.31-2.fc45"
+  },
+  {
+   "name": "xevd-libs",
+   "version": "0.7.0-2.fc45"
+  },
+  {
+   "name": "xeve-libs",
+   "version": "0.7.0-2.fc45"
+  },
+  {
+   "name": "xvidcore",
+   "version": "1.3.7-20.fc45"
+  },
+  {
+   "name": "xz-devel",
+   "version": "5.8.3-2.fc45"
+  },
+  {
+   "name": "yama-ptrace-enable",
+   "version": "0.197-1.fc45"
+  },
+  {
+   "name": "zig-srpm-macros",
+   "version": "1-9.fc45"
+  },
+  {
+   "name": "zlib-ng",
+   "version": "2.3.3-6.fc45"
+  },
+  {
+   "name": "zlib-ng-compat-devel",
+   "version": "2.3.3-6.fc45"
+  },
+  {
+   "name": "zlib-ng-devel",
+   "version": "2.3.3-6.fc45"
+  },
+  {
+   "name": "zvbi",
+   "version": "0.2.46-1.fc45"
+  }
+ ],
+ "apt_commands": [
+  {
+   "command": "dnf -q makecache --refresh",
+   "n": 1,
+   "pass": 1,
+   "rc": 0
+  },
+  {
+   "command": "dnf group install -y standard",
+   "n": 2,
+   "pass": 1,
+   "rc": 0
+  },
+  {
+   "command": "dnf group install -y development-tools",
+   "n": 3,
+   "pass": 1,
+   "rc": 0
+  },
+  {
+   "command": "dnf group install -y development-libs",
+   "n": 4,
+   "pass": 1,
+   "rc": 0
+  },
+  {
+   "command": "dnf group install -y c-development",
+   "n": 5,
+   "pass": 1,
+   "rc": 0
+  },
+  {
+   "command": "dnf install -y git cmake python3-devel gdb strace",
+   "n": 6,
+   "pass": 1,
+   "rc": 0
+  },
+  {
+   "command": "dnf install -y man-db man-pages info bash-completion",
+   "n": 7,
+   "pass": 1,
+   "rc": 0
+  },
+  {
+   "command": "mandb --quiet",
+   "n": 8,
+   "pass": 1,
+   "rc": 0
+  },
+  {
+   "command": "dnf -q makecache --refresh",
+   "n": 9,
+   "pass": 2,
+   "rc": 1
+  },
+  {
+   "command": "dnf group install -y standard",
+   "n": 10,
+   "pass": 2,
+   "rc": 1
+  },
+  {
+   "command": "dnf group install -y development-tools",
+   "n": 11,
+   "pass": 2,
+   "rc": 1
+  },
+  {
+   "command": "dnf group install -y development-libs",
+   "n": 12,
+   "pass": 2,
+   "rc": 1
+  },
+  {
+   "command": "dnf group install -y c-development",
+   "n": 13,
+   "pass": 2,
+   "rc": 1
+  },
+  {
+   "command": "dnf install -y git cmake python3-devel gdb strace bat",
+   "n": 14,
+   "pass": 2,
+   "rc": 1
+  },
+  {
+   "command": "dnf install -y man-db man-pages info bash-completion",
+   "n": 15,
+   "pass": 2,
+   "rc": 1
+  },
+  {
+   "command": "mandb --quiet",
+   "n": 16,
+   "pass": 2,
+   "rc": 0
+  }
+ ],
+ "dev_frame_ref": "harvest/vm/devframes.json",
+ "dev_packages": {
+  "bash-completion": "2.18-1.fc45",
+  "binutils": "2.47-1.fc45",
+  "cmake": "4.3.0-7.fc45",
+  "gcc": "16.2.1-3.fc45",
+  "gcc-c++": "16.2.1-3.fc45",
+  "gdb": "18.1-1.fc45",
+  "git": "2.98.0-1.fc45",
+  "info": "7.3-3.fc45",
+  "make": "4.4.1-13.fc45",
+  "man-db": "2.13.1-4.fc45",
+  "man-pages": "6.13-6.fc45",
+  "man-pages-posix": "package man-pages-posix is not installed",
+  "pkgconf-pkg-config": "2.5.1-2.fc45",
+  "python3-devel": "3.15.3-1.fc45",
+  "strace": "7.4-1.fc45"
+ },
+ "doc_packages_absent": [],
+ "docs_pages_after": 18504,
+ "docs_pages_before": 6879,
+ "family": "fedora-45",
+ "finished": "2026-12-26T09:41:39Z",
+ "frame": {
+  "canonical": "fedora-45",
+  "docs_packages": "man-db man-pages info bash-completion",
+  "family": "fedora",
+  "frame": "development",
+  "image": "fedora:45",
+  "matched_with": "@standard @development-tools @development-libraries @c-development git cmake python3-devel gdb strace",
+  "notes": "Fedora 45 base image + dnf groups standard (baseline parity), Development Tools, Development Libraries and c-development (spec sect 12.3 measured that @Development Tools ships no compiler - @c-development is the one that does) + git + cmake + python3-devel + gdb + strace; tsflags=nodocs cleared so every package keeps its man pages/info/doc; base packages reinstalled to restore their docs. Fedora 45 has no man-pages-posix package (recorded absent).",
+  "owner_db": "rpm",
+  "prep_ref": "harvest/prep-dev-fedora.sh",
+  "round": "2-R61b",
+  "source": "vm",
+  "vm": "codex-fedora-45"
+ },
+ "packages_added_count": 453,
+ "packages_after": 1027,
+ "packages_before": 574,
+ "passed_twice": true,
+ "programs_after": 8598,
+ "programs_before": 6535,
+ "protocol": "32 \u00a74 (dev frame, 2-R61a/b)",
+ "recorded_at": "2026-12-26T09:47:58Z",
+ "round": "2-R61b",
+ "second_pass_note": "pass 1 installed the frame (453 packages added, 574 -> 1027) and its snapshot was captured. A FORCE_DEV=1 second pass was then run to add bat (container dev-prep artifact, see removals.json) but the guest had no network egress (dnf metalink download failed, all steps rc!=0, 0 packages added); the bat entry was reverted in devframes.json. before/after here are pass 1's true pre-dev baseline (predev/packages_before.tsv) and the post-pass-1 package DB (= pass 2's, nothing changed); the pre-dev docs/programs census is pass 1's.",
+ "ssh_after": {
+  "listen22": "2",
+  "sshd_processes": "4",
+  "state_after": "active",
+  "state_before": "active",
+  "unit": "sshd"
+ },
+ "started": "2026-12-26T09:41:07Z",
+ "vm": "codex-fedora-45"
+}

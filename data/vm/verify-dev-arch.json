@@ -1,0 +1,536 @@
+{
+ "blocking_failures": [],
+ "checks": [
+  {
+   "blocking": true,
+   "detail": "source=vm development=True programs=2077 docs_pages=20676 frame.kind=development",
+   "docs_pages": 20676,
+   "id": "non_empty",
+   "ok": true,
+   "programs": 2077
+  },
+  {
+   "blocking": true,
+   "detail": "VM dev 2077 vs container dev 1932 names: lost 0 (documented removals 0), new 145",
+   "documented_removals": [],
+   "id": "superset_programs",
+   "lost": [],
+   "lost_count": 0,
+   "new_count": 145,
+   "new_sample": [
+    "arp",
+    "btcflash",
+    "cdda2mp3",
+    "cdda2ogg",
+    "cdda2wav",
+    "cdrecord",
+    "cloud-id",
+    "cloud-init",
+    "cloud-init-per",
+    "cloud-localds",
+    "devdump",
+    "dhcpcd",
+    "disable-paste",
+    "display-buttons",
+    "display-coords",
+    "ec2metadata",
+    "edit",
+    "ex",
+    "findssl.sh",
+    "fusermount3",
+    "genisoimage",
+    "get-versions",
+    "gpm",
+    "gpm-root",
+    "growpart",
+    "hltest",
+    "icedax",
+    "idna",
+    "ifconfig",
+    "ipmaddr",
+    "iptunnel",
+    "isodebug",
+    "isodump",
+    "isoinfo",
+    "isovfy",
+    "jsondiff",
+    "jsonpatch",
+    "jsonpointer",
+    "jsonschema",
+    "libaio.so"
+   ],
+   "ok": true
+  },
+  {
+   "blocking": true,
+   "detail": "VM dev 20676 vs container dev 19944 pages: lost 0 (documented 7), new 739",
+   "documented_removals": [
+    {
+     "page": "man3/OPENSSL_VERSION_BUILD_METADATA.3ssl",
+     "reason": "case-collision alias on the case-insensitive macOS host: the VM's man tar carries both case spellings (openssl 4.1.1 / pam / glibc man pages ship the name as a .so alias); organize keeps one, the VM snapshot stores man3/OPENSSL_version_build_metadata.3ssl; the container snapshot kept the other case spelling"
+    },
+    {
+     "page": "man3/OPENSSL_version_minor.3ssl",
+     "reason": "case-collision alias on the case-insensitive macOS host: the VM's man tar carries both case spellings (openssl 4.1.1 / pam / glibc man pages ship the name as a .so alias); organize keeps one, the VM snapshot stores man3/OPENSSL_VERSION_MINOR.3ssl; the container snapshot kept the other case spelling"
+    },
+    {
+     "page": "man3/OPENSSL_version_patch.3ssl",
+     "reason": "case-collision alias on the case-insensitive macOS host: the VM's man tar carries both case spellings (openssl 4.1.1 / pam / glibc man pages ship the name as a .so alias); organize keeps one, the VM snapshot stores man3/OPENSSL_VERSION_PATCH.3ssl; the container snapshot kept the other case spelling"
+    },
+    {
+     "page": "man3/OSSL_trace_begin.3ssl",
+     "reason": "case-collision alias on the case-insensitive macOS host: the VM's man tar carries both case spellings (openssl 4.1.1 / pam / glibc man pages ship the name as a .so alias); organize keeps one, the VM snapshot stores man3/OSSL_TRACE_BEGIN.3ssl; the container snapshot kept the other case spelling"
+    },
+    {
+     "page": "man3/OSSL_trace_end.3ssl",
+     "reason": "case-collision alias on the case-insensitive macOS host: the VM's man tar carries both case spellings (openssl 4.1.1 / pam / glibc man pages ship the name as a .so alias); organize keeps one, the VM snapshot stores man3/OSSL_TRACE_END.3ssl; the container snapshot kept the other case spelling"
+    },
+    {
+     "page": "man3/_Exit.3",
+     "reason": "case-collision alias on the case-insensitive macOS host: the VM's man tar carries both case spellings (openssl 4.1.1 / pam / glibc man pages ship the name as a .so alias); organize keeps one, the VM snapshot stores man3/_exit.3; the container snapshot kept the other case spelling"
+    },
+    {
+     "page": "man8/PAM.8",
+     "reason": "case-collision alias on the case-insensitive macOS host: the VM's man tar carries both case spellings (openssl 4.1.1 / pam / glibc man pages ship the name as a .so alias); organize keeps one, the VM snapshot stores man8/pam.8; the container snapshot kept the other case spelling"
+    }
+   ],
+   "id": "superset_docs",
+   "lost": [],
+   "lost_count": 0,
+   "new_count": 739,
+   "ok": true
+  },
+  {
+   "blocking": true,
+   "detail": "matched_with == (7), docs_packages == (4), devframes.json ==; versions: 14 same, 0 changed, 0 missing, 0 new; absent parity True",
+   "docs_packages": {
+    "container": [
+     "man-db",
+     "man-pages",
+     "man-pages-posix",
+     "bash-completion"
+    ],
+    "equal": true,
+    "vm": [
+     "man-db",
+     "man-pages",
+     "man-pages-posix",
+     "bash-completion"
+    ]
+   },
+   "id": "frame_aligned",
+   "matched_with": {
+    "container": [
+     "base-devel",
+     "git",
+     "cmake",
+     "python",
+     "pkgconf",
+     "gdb",
+     "strace"
+    ],
+    "equal": true,
+    "vm": [
+     "base-devel",
+     "git",
+     "cmake",
+     "python",
+     "pkgconf",
+     "gdb",
+     "strace"
+    ]
+   },
+   "ok": true,
+   "versions_changed": {},
+   "versions_missing": [],
+   "versions_new": [],
+   "versions_same": 14
+  },
+  {
+   "added_packages_count": 37,
+   "blocking": true,
+   "detail": "dev frame added 37 packages (7 from devframes install list), 296 frame_installed programs, 9 doc-tooling programs, docs files 19419 -> 20676",
+   "doc_tooling": 9,
+   "docs_files": {
+    "after": 20676,
+    "as_shipped": 19419,
+    "as_shipped_all_man_files": 21572
+   },
+   "frame_installed": 296,
+   "id": "as_shipped_added",
+   "ok": true
+  },
+  {
+   "blocking": true,
+   "detail": "program dirs 2077, jsonl 2077, no meta 0, meta drift 0, missing man 0, zero man 0, help form mismatch 0",
+   "drift": [],
+   "help_mismatch": [],
+   "id": "structural",
+   "missing_man": [],
+   "no_meta": [],
+   "ok": true,
+   "zero_man": []
+  },
+  {
+   "blocking": false,
+   "container": {
+    "completion_files": 246,
+    "doc_dirs": 596,
+    "help_forms": 18920,
+    "with_completions": 203,
+    "with_help": 1892,
+    "with_man": 954
+   },
+   "container_subcommand_records": 1680,
+   "detail": "help 2035/1892 programs, completions 209/203, doc_dir 620/596, subcommand records 2312 (container 1680)",
+   "id": "help_completions_subcommands",
+   "ok": true,
+   "subcommand_records": 2312,
+   "vm": {
+    "completion_files": 254,
+    "doc_dirs": 620,
+    "help_forms": 20350,
+    "with_completions": 209,
+    "with_help": 2035,
+    "with_man": 1033
+   }
+  }
+ ],
+ "container_snapshot": "arch-arm64-2026-12-25",
+ "family": "arch",
+ "ok": true,
+ "protocol": "32 \u00a75 (adapted to the development landscape, 2-R61a/b)",
+ "recorded_at": "2026-12-26T09:48:29Z",
+ "round": "2-R61b",
+ "snapshot": "arch-arm64-2026-12-26",
+ "tables": {
+  "as_shipped_added": {
+   "added_packages": {
+    "autoconf": "2.73-1",
+    "automake": "1.20-1",
+    "base-devel": "1-2",
+    "bison": "3.8.2-8",
+    "boost-libs": "1.93.0-1",
+    "cmake": "4.5.2-1",
+    "cpio": "2.15-3",
+    "cppdap": "1.58.0-3",
+    "debugedit": "5.4-1",
+    "elfutils": "0.197-1",
+    "fakeroot": "2:1.37.2-1",
+    "flex": "2.7.20-1",
+    "gc": "8.2.12-2",
+    "gcc": "16.1.1+r12+g301eb08fa2c5-1",
+    "gdb": "18.1-5",
+    "gdb-common": "18.1-5",
+    "git": "2.98.0-1",
+    "guile": "3.0.12-1",
+    "hicolor-icon-theme": "0.18-1",
+    "jsoncpp": "1.9.8-1",
+    "libisl": "0.28-1",
+    "libmpc": "1.4.1-1",
+    "libtool": "2.6.0+r23+gb08cb0a0-1",
+    "libunwind": "1.8.3-1",
+    "libuv": "1.53.0-1",
+    "m4": "1.4.21-2",
+    "make": "4.4.1-3",
+    "patch": "2.8.1-1",
+    "perl-error": "0.17032-1",
+    "perl-mailtools": "2.22-3",
+    "perl-timedate": "2.40-1",
+    "pkgconf": "3.0.11-1",
+    "rhash": "1.4.6-1",
+    "source-highlight": "3.1.9-21",
+    "strace": "7.4-1",
+    "texinfo": "7.3-3",
+    "zlib-ng": "2.3.3-1"
+   },
+   "container_added_packages_note": "2-R48 recorded frame-installed counts by pre-prep census, not the package diff",
+   "container_doc_tooling": 9,
+   "container_docs_files": {
+    "after": 19944,
+    "as_shipped": 8056
+   },
+   "container_frame_installed": 407,
+   "doc_tooling_programs": 9,
+   "docs_files": {
+    "after": 20676,
+    "as_shipped": 19419,
+    "as_shipped_all_man_files": 21572
+   },
+   "frame_installed_programs": 296
+  },
+  "docs": {
+   "container": 19944,
+   "container_only": [],
+   "container_only_all": [],
+   "documented_removals": [
+    {
+     "page": "man3/OPENSSL_VERSION_BUILD_METADATA.3ssl",
+     "reason": "case-collision alias on the case-insensitive macOS host: the VM's man tar carries both case spellings (openssl 4.1.1 / pam / glibc man pages ship the name as a .so alias); organize keeps one, the VM snapshot stores man3/OPENSSL_version_build_metadata.3ssl; the container snapshot kept the other case spelling"
+    },
+    {
+     "page": "man3/OPENSSL_version_minor.3ssl",
+     "reason": "case-collision alias on the case-insensitive macOS host: the VM's man tar carries both case spellings (openssl 4.1.1 / pam / glibc man pages ship the name as a .so alias); organize keeps one, the VM snapshot stores man3/OPENSSL_VERSION_MINOR.3ssl; the container snapshot kept the other case spelling"
+    },
+    {
+     "page": "man3/OPENSSL_version_patch.3ssl",
+     "reason": "case-collision alias on the case-insensitive macOS host: the VM's man tar carries both case spellings (openssl 4.1.1 / pam / glibc man pages ship the name as a .so alias); organize keeps one, the VM snapshot stores man3/OPENSSL_VERSION_PATCH.3ssl; the container snapshot kept the other case spelling"
+    },
+    {
+     "page": "man3/OSSL_trace_begin.3ssl",
+     "reason": "case-collision alias on the case-insensitive macOS host: the VM's man tar carries both case spellings (openssl 4.1.1 / pam / glibc man pages ship the name as a .so alias); organize keeps one, the VM snapshot stores man3/OSSL_TRACE_BEGIN.3ssl; the container snapshot kept the other case spelling"
+    },
+    {
+     "page": "man3/OSSL_trace_end.3ssl",
+     "reason": "case-collision alias on the case-insensitive macOS host: the VM's man tar carries both case spellings (openssl 4.1.1 / pam / glibc man pages ship the name as a .so alias); organize keeps one, the VM snapshot stores man3/OSSL_TRACE_END.3ssl; the container snapshot kept the other case spelling"
+    },
+    {
+     "page": "man3/_Exit.3",
+     "reason": "case-collision alias on the case-insensitive macOS host: the VM's man tar carries both case spellings (openssl 4.1.1 / pam / glibc man pages ship the name as a .so alias); organize keeps one, the VM snapshot stores man3/_exit.3; the container snapshot kept the other case spelling"
+    },
+    {
+     "page": "man8/PAM.8",
+     "reason": "case-collision alias on the case-insensitive macOS host: the VM's man tar carries both case spellings (openssl 4.1.1 / pam / glibc man pages ship the name as a .so alias); organize keeps one, the VM snapshot stores man8/pam.8; the container snapshot kept the other case spelling"
+    }
+   ],
+   "sections": {
+    "man0": {
+     "container": 1,
+     "delta": 0,
+     "vm": 1
+    },
+    "man0p": {
+     "container": 82,
+     "delta": 0,
+     "vm": 82
+    },
+    "man1": {
+     "container": 1235,
+     "delta": 48,
+     "vm": 1283
+    },
+    "man1p": {
+     "container": 175,
+     "delta": 0,
+     "vm": 175
+    },
+    "man2": {
+     "container": 513,
+     "delta": 4,
+     "vm": 517
+    },
+    "man2const": {
+     "container": 362,
+     "delta": 0,
+     "vm": 362
+    },
+    "man2type": {
+     "container": 10,
+     "delta": 0,
+     "vm": 10
+    },
+    "man3": {
+     "container": 14680,
+     "delta": 619,
+     "vm": 15299
+    },
+    "man3attr": {
+     "container": 4,
+     "delta": 0,
+     "vm": 4
+    },
+    "man3const": {
+     "container": 18,
+     "delta": 0,
+     "vm": 18
+    },
+    "man3head": {
+     "container": 3,
+     "delta": 0,
+     "vm": 3
+    },
+    "man3p": {
+     "container": 882,
+     "delta": 0,
+     "vm": 882
+    },
+    "man3type": {
+     "container": 88,
+     "delta": 0,
+     "vm": 88
+    },
+    "man4": {
+     "container": 40,
+     "delta": 0,
+     "vm": 40
+    },
+    "man5": {
+     "container": 404,
+     "delta": 12,
+     "vm": 416
+    },
+    "man6": {
+     "container": 1,
+     "delta": 0,
+     "vm": 1
+    },
+    "man7": {
+     "container": 687,
+     "delta": 15,
+     "vm": 702
+    },
+    "man8": {
+     "container": 758,
+     "delta": 34,
+     "vm": 792
+    },
+    "man9": {
+     "container": 1,
+     "delta": 0,
+     "vm": 1
+    }
+   },
+   "vm": 20676,
+   "vm_only": 739
+  },
+  "frame": {
+   "devframes_json_equal": true,
+   "docs_files_container": {
+    "after": 19944,
+    "as_shipped": 8056
+   },
+   "docs_files_vm": {
+    "after": 20676,
+    "as_shipped": 19419,
+    "as_shipped_all_man_files": 21572
+   },
+   "docs_packages_container": [
+    "man-db",
+    "man-pages",
+    "man-pages-posix",
+    "bash-completion"
+   ],
+   "docs_packages_equal": true,
+   "docs_packages_vm": [
+    "man-db",
+    "man-pages",
+    "man-pages-posix",
+    "bash-completion"
+   ],
+   "matched_with_container": [
+    "base-devel",
+    "git",
+    "cmake",
+    "python",
+    "pkgconf",
+    "gdb",
+    "strace"
+   ],
+   "matched_with_equal": true,
+   "matched_with_vm": [
+    "base-devel",
+    "git",
+    "cmake",
+    "python",
+    "pkgconf",
+    "gdb",
+    "strace"
+   ],
+   "versions_changed": {},
+   "versions_missing": [],
+   "versions_new": [],
+   "versions_same": 14
+  },
+  "help_completions_subcommands": {
+   "container": {
+    "completion_files": 246,
+    "doc_dirs": 596,
+    "help_forms": 18920,
+    "with_completions": 203,
+    "with_help": 1892,
+    "with_man": 954
+   },
+   "container_subcommand_records": 1680,
+   "subcommand_records": 2312,
+   "vm": {
+    "completion_files": 254,
+    "doc_dirs": 620,
+    "help_forms": 20350,
+    "with_completions": 209,
+    "with_help": 2035,
+    "with_man": 1033
+   }
+  },
+  "programs": {
+   "container": 1932,
+   "container_only": 0,
+   "documented_removals": [],
+   "lost": [],
+   "vm": 2077,
+   "vm_only": 145,
+   "vm_only_sample": [
+    "arp",
+    "btcflash",
+    "cdda2mp3",
+    "cdda2ogg",
+    "cdda2wav",
+    "cdrecord",
+    "cloud-id",
+    "cloud-init",
+    "cloud-init-per",
+    "cloud-localds",
+    "devdump",
+    "dhcpcd",
+    "disable-paste",
+    "display-buttons",
+    "display-coords",
+    "ec2metadata",
+    "edit",
+    "ex",
+    "findssl.sh",
+    "fusermount3",
+    "genisoimage",
+    "get-versions",
+    "gpm",
+    "gpm-root",
+    "growpart",
+    "hltest",
+    "icedax",
+    "idna",
+    "ifconfig",
+    "ipmaddr",
+    "iptunnel",
+    "isodebug",
+    "isodump",
+    "isoinfo",
+    "isovfy",
+    "jsondiff",
+    "jsonpatch",
+    "jsonpointer",
+    "jsonschema",
+    "libaio.so",
+    "libaio.so.1",
+    "libaio.so.1.0.2",
+    "libatomic.so",
+    "libatomic.so.1",
+    "libatomic.so.1.2.0",
+    "libbsd.so.0",
+    "libbsd.so.0.12.2",
+    "libedit.so",
+    "libedit.so.0",
+    "libedit.so.0.0.78",
+    "libfuse3.so",
+    "libfuse3.so.3.18.3",
+    "libfuse3.so.4",
+    "libgfortran.so",
+    "libgfortran.so.5",
+    "libgfortran.so.5.0.0",
+    "libgpm.so",
+    "libgpm.so.2",
+    "libgpm.so.2.1.0",
+    "libmd.so"
+   ]
+  }
+ },
+ "vm": "codex-arch"
+}

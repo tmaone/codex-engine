@@ -1,0 +1,354 @@
+{
+ "added_packages": [
+  {
+   "name": "autoconf",
+   "version": "2.73-1.2"
+  },
+  {
+   "name": "automake",
+   "version": "1.20-1.1"
+  },
+  {
+   "name": "babeltrace",
+   "version": "1.5.11-1.1"
+  },
+  {
+   "name": "binutils",
+   "version": "2.47-4.1"
+  },
+  {
+   "name": "bison",
+   "version": "3.8.2-4.1"
+  },
+  {
+   "name": "cmake",
+   "version": "4.5.1-1.1"
+  },
+  {
+   "name": "cmake-full",
+   "version": "4.5.1-1.1"
+  },
+  {
+   "name": "cpp",
+   "version": "16-1.1"
+  },
+  {
+   "name": "cpp16",
+   "version": "16.2.1+git9901-1.1"
+  },
+  {
+   "name": "diffutils",
+   "version": "3.12-2.1"
+  },
+  {
+   "name": "flex",
+   "version": "2.7.20-1.1"
+  },
+  {
+   "name": "gcc",
+   "version": "16-1.1"
+  },
+  {
+   "name": "gcc16",
+   "version": "16.2.1+git9901-1.1"
+  },
+  {
+   "name": "gdb",
+   "version": "17.2-2.1"
+  },
+  {
+   "name": "gdbm-devel",
+   "version": "1.26-1.6"
+  },
+  {
+   "name": "gettext-tools",
+   "version": "1.0-5.1"
+  },
+  {
+   "name": "git",
+   "version": "2.98.0-1.1"
+  },
+  {
+   "name": "git-core",
+   "version": "2.98.0-1.1"
+  },
+  {
+   "name": "glibc-devel",
+   "version": "2.44-7.1"
+  },
+  {
+   "name": "glibc-gconv-modules-extra",
+   "version": "2.44-7.1"
+  },
+  {
+   "name": "libarchive13",
+   "version": "3.8.10-1.1"
+  },
+  {
+   "name": "libasan8",
+   "version": "16.2.1+git9901-1.1"
+  },
+  {
+   "name": "libatomic1",
+   "version": "16.2.1+git9901-1.1"
+  },
+  {
+   "name": "libctf-nobfd0",
+   "version": "2.47-4.1"
+  },
+  {
+   "name": "libctf0",
+   "version": "2.47-4.1"
+  },
+  {
+   "name": "libdebuginfod1",
+   "version": "0.196-2.1"
+  },
+  {
+   "name": "libfl-devel",
+   "version": "2.7.20-1.1"
+  },
+  {
+   "name": "libfl2",
+   "version": "2.7.20-1.1"
+  },
+  {
+   "name": "libgdbm_compat4",
+   "version": "1.26-1.6"
+  },
+  {
+   "name": "libgomp1",
+   "version": "16.2.1+git9901-1.1"
+  },
+  {
+   "name": "libhwasan0",
+   "version": "16.2.1+git9901-1.1"
+  },
+  {
+   "name": "libisl23",
+   "version": "0.27-1.8"
+  },
+  {
+   "name": "libitm1",
+   "version": "16.2.1+git9901-1.1"
+  },
+  {
+   "name": "libjsoncpp27",
+   "version": "1.9.8-3.1"
+  },
+  {
+   "name": "liblsan0",
+   "version": "16.2.1+git9901-1.1"
+  },
+  {
+   "name": "libltdl7",
+   "version": "2.6.2-1.2"
+  },
+  {
+   "name": "libmpc3",
+   "version": "1.4.1-1.3"
+  },
+  {
+   "name": "libncurses_c++6",
+   "version": "6.6.20261212-121.1"
+  },
+  {
+   "name": "librhash1",
+   "version": "1.4.7-1.1"
+  },
+  {
+   "name": "librpmbuild10",
+   "version": "4.20.1-12.2"
+  },
+  {
+   "name": "libsframe3",
+   "version": "2.47-4.1"
+  },
+  {
+   "name": "libsha1detectcoll1",
+   "version": "1.0.3-5.9"
+  },
+  {
+   "name": "libsource-highlight4",
+   "version": "3.1.9-5.23"
+  },
+  {
+   "name": "libtool",
+   "version": "2.6.2-1.2"
+  },
+  {
+   "name": "libtsan2",
+   "version": "16.2.1+git9901-1.1"
+  },
+  {
+   "name": "libubsan1",
+   "version": "16.2.1+git9901-1.1"
+  },
+  {
+   "name": "libuv1",
+   "version": "1.52.0-1.3"
+  },
+  {
+   "name": "libxcrypt-devel",
+   "version": "4.5.2-2.4"
+  },
+  {
+   "name": "libz-ng-compat1",
+   "version": "2.3.3-3.1"
+  },
+  {
+   "name": "linux-glibc-devel",
+   "version": "7.3-1.1"
+  },
+  {
+   "name": "m4",
+   "version": "1.4.21-2.1"
+  },
+  {
+   "name": "make",
+   "version": "4.4.1-3.10"
+  },
+  {
+   "name": "makeinfo",
+   "version": "7.3-1.5"
+  },
+  {
+   "name": "ncurses-devel",
+   "version": "6.6.20261212-121.1"
+  },
+  {
+   "name": "patch",
+   "version": "2.8.1-2.1"
+  },
+  {
+   "name": "patterns-base-basesystem",
+   "version": "20241218-37.1"
+  },
+  {
+   "name": "patterns-devel-base-devel_basis",
+   "version": "20170319-13.5"
+  },
+  {
+   "name": "perl",
+   "version": "5.44.0-1.2"
+  },
+  {
+   "name": "perl-Error",
+   "version": "0.170.320-1.1"
+  },
+  {
+   "name": "perl-Git",
+   "version": "2.98.0-1.1"
+  },
+  {
+   "name": "python313-rpm",
+   "version": "4.20.1-12.2"
+  },
+  {
+   "name": "strace",
+   "version": "7.3-1.1"
+  },
+  {
+   "name": "tack",
+   "version": "1.11.20251210-121.1"
+  },
+  {
+   "name": "zlib-ng-compat-devel",
+   "version": "2.3.3-3.1"
+  }
+ ],
+ "apt_commands": [
+  {
+   "command": "zypper -n --gpg-auto-import-keys refresh",
+   "n": 1,
+   "pass": 1,
+   "rc": 0
+  },
+  {
+   "command": "zypper -n install -y patterns-base-base patterns-base-enhanced_base patterns-devel-base-devel_basis git cmake gawk man man-pages man-pages-posix info bash-completion",
+   "n": 2,
+   "pass": 1,
+   "rc": 0
+  },
+  {
+   "command": "mandb --quiet",
+   "n": 3,
+   "pass": 1,
+   "rc": 0
+  },
+  {
+   "command": "zypper -n --gpg-auto-import-keys refresh",
+   "n": 4,
+   "pass": 2,
+   "rc": 0
+  },
+  {
+   "command": "zypper -n install -y patterns-base-base patterns-base-enhanced_base patterns-devel-base-devel_basis git cmake gawk gdb strace man man-pages man-pages-posix info bash-completion",
+   "n": 5,
+   "pass": 2,
+   "rc": 0
+  },
+  {
+   "command": "mandb --quiet",
+   "n": 6,
+   "pass": 2,
+   "rc": 0
+  }
+ ],
+ "dev_frame_ref": "harvest/vm/devframes.json",
+ "dev_packages": {
+  "bash-completion": "2.19.0-3.1",
+  "binutils": "2.47-4.1",
+  "cmake": "4.5.1-1.1",
+  "gcc": "16-1.1",
+  "gcc-c++": "package gcc-c++ is not installed",
+  "gdb": "17.2-2.1",
+  "git": "2.98.0-1.1",
+  "glibc-devel": "2.44-7.1",
+  "info": "7.3-1.5",
+  "make": "4.4.1-3.10",
+  "man": "2.13.3-1.1",
+  "man-pages": "6.21-1.1",
+  "man-pages-posix": "2017a-2.3",
+  "pkg-config": "package pkg-config is not installed",
+  "strace": "7.3-1.1"
+ },
+ "doc_packages_absent": [],
+ "docs_pages_after": 7488,
+ "docs_pages_before": 6280,
+ "family": "opensuse-tumbleweed",
+ "finished": "2026-12-26T09:31:55Z",
+ "frame": {
+  "canonical": "opensuse-tumbleweed",
+  "docs_packages": "man man-pages man-pages-posix info bash-completion",
+  "family": "opensuse",
+  "frame": "development",
+  "image": "opensuse/tumbleweed:latest",
+  "matched_with": "pattern:base pattern:enhanced_base pattern:devel_basis git cmake gawk",
+  "notes": "openSUSE Tumbleweed + base/enhanced_base (baseline frame) + devel_basis (gcc make binutils pkg-config glibc-devel) + git + cmake + gawk; rpm.install.excludedocs=no overridden and installed packages re-fetched so their docs land. man-pages-posix 2017a supplies man0p/1p/3p.",
+  "owner_db": "rpm",
+  "prep_ref": "harvest/prep-dev-opensuse.sh",
+  "round": "2-R61b",
+  "source": "vm",
+  "vm": "codex-opensuse-tumbleweed"
+ },
+ "packages_added_count": 64,
+ "packages_after": 447,
+ "packages_before": 383,
+ "passed_twice": true,
+ "programs_after": 2981,
+ "programs_before": 2564,
+ "protocol": "32 \u00a74 (dev frame, 2-R61a/b)",
+ "recorded_at": "2026-12-26T09:32:09Z",
+ "round": "2-R61b",
+ "second_pass_note": "pass 1 installed the frame without gdb + strace (devframes.json install list incomplete); the frame was corrected (gdb, strace added) and provision_dev.sh re-run with FORCE_DEV=1 (pass 2, idempotent: 7 packages added, all rc=0). before/after here are the true pre-dev baseline (predev/packages_before.tsv, captured by pass 1 before any install) and the final package DB; the pre-dev docs/programs census is pass 1's.",
+ "ssh_after": {
+  "listen22": "2",
+  "sshd_processes": "3",
+  "state_after": "active",
+  "state_before": "active",
+  "unit": "sshd"
+ },
+ "started": "2026-12-26T09:31:36Z",
+ "vm": "codex-opensuse-tumbleweed"
+}

@@ -1,19 +1,39 @@
 {
- "at": "2026-12-26T03:33:38Z",
+ "at": "2026-12-26T09:59:28Z",
  "disk_file_mib": {
-  "allocated_after": 1223,
-  "allocated_before": 1463,
+  "allocated_after": 1857,
+  "allocated_before": 2101,
   "apparent": 28672,
-  "reclaimed": 240
+  "reclaimed": 244
  },
  "family": "opensuse-tumbleweed",
- "fstrim_log": "data/vm/trim-opensuse-tumbleweed.fstrim.log",
+ "fstrim_log": "data/vm/trim-opensuse-tumbleweed.fstrim.txt",
  "instance_dir_mib": {
-  "after_fstrim_running": 1244,
-  "after_stop": 1244,
-  "before": 1483,
-  "reclaimed": 239
+  "after_fstrim_running": 1877,
+  "after_stop": 1878,
+  "before": 2122,
+  "reclaimed": 244
  },
+ "passes": [
+  {
+   "at": "2026-12-26T03:33:38Z",
+   "instance_dir_mib": {
+    "after_fstrim_running": 1244,
+    "after_stop": 1244,
+    "before": 1483,
+    "reclaimed": 239
+   }
+  },
+  {
+   "at": "2026-12-26T09:59:28Z",
+   "instance_dir_mib": {
+    "after_fstrim_running": 1877,
+    "after_stop": 1878,
+    "before": 2122,
+    "reclaimed": 244
+   }
+  }
+ ],
  "protocol": "32 \u00a76 (trim)",
  "round": "2-R52",
  "vm": "codex-opensuse-tumbleweed",

@@ -42,21 +42,41 @@
    "vm_state": "stopped (left present for iteration)"
   },
   "arch": {
-   "at": "2026-12-26T03:14:10Z",
+   "at": "2026-12-26T09:59:23Z",
    "disk_file_mib": {
-    "allocated_after": 3423,
-    "allocated_before": 4255,
+    "allocated_after": 4222,
+    "allocated_before": 4515,
     "apparent": 28672,
-    "reclaimed": 832
+    "reclaimed": 293
    },
    "family": "arch",
-   "fstrim_log": "data/vm/trim-archlinux.fstrim.log",
+   "fstrim_log": "data/vm/trim-arch.fstrim.txt",
    "instance_dir_mib": {
-    "after_fstrim_running": 3443,
-    "after_stop": 3444,
-    "before": 4276,
-    "reclaimed": 832
+    "after_fstrim_running": 4239,
+    "after_stop": 4243,
+    "before": 4535,
+    "reclaimed": 292
    },
+   "passes": [
+    {
+     "at": "2026-12-26T03:14:10Z",
+     "instance_dir_mib": {
+      "after_fstrim_running": 3443,
+      "after_stop": 3444,
+      "before": 4276,
+      "reclaimed": 832
+     }
+    },
+    {
+     "at": "2026-12-26T09:59:23Z",
+     "instance_dir_mib": {
+      "after_fstrim_running": 4239,
+      "after_stop": 4243,
+      "before": 4535,
+      "reclaimed": 292
+     }
+    }
+   ],
    "protocol": "32 \u00a76 (trim)",
    "round": "2-R52",
    "vm": "codex-arch",
@@ -104,20 +124,20 @@
    "vm_state": "stopped (left present for iteration)"
   },
   "fedora-45": {
-   "at": "2026-12-26T01:57:07Z",
+   "at": "2026-12-26T09:59:26Z",
    "disk_file_mib": {
-    "allocated_after": 1265,
-    "allocated_before": 1415,
+    "allocated_after": 2704,
+    "allocated_before": 2933,
     "apparent": 28672,
-    "reclaimed": 150
+    "reclaimed": 229
    },
    "family": "fedora-45",
    "fstrim_log": "data/vm/trim-fedora-45.fstrim.txt",
    "instance_dir_mib": {
-    "after_fstrim_running": 1282,
-    "after_stop": 1285,
-    "before": 1436,
-    "reclaimed": 151
+    "after_fstrim_running": 2724,
+    "after_stop": 2725,
+    "before": 2953,
+    "reclaimed": 228
    },
    "passes": [
     {
@@ -137,10 +157,19 @@
       "before": 1436,
       "reclaimed": 151
      }
+    },
+    {
+     "at": "2026-12-26T09:59:26Z",
+     "instance_dir_mib": {
+      "after_fstrim_running": 2724,
+      "after_stop": 2725,
+      "before": 2953,
+      "reclaimed": 228
+     }
     }
    ],
    "protocol": "32 \u00a76 (trim)",
-   "round": "2-R53",
+   "round": "2-R52",
    "vm": "codex-fedora-45",
    "vm_state": "stopped (left present for iteration)"
   },
@@ -187,21 +216,41 @@
    "vm_state": "stopped (left present for iteration)"
   },
   "opensuse-tumbleweed": {
-   "at": "2026-12-26T03:33:38Z",
+   "at": "2026-12-26T09:59:28Z",
    "disk_file_mib": {
-    "allocated_after": 1223,
-    "allocated_before": 1463,
+    "allocated_after": 1857,
+    "allocated_before": 2101,
     "apparent": 28672,
-    "reclaimed": 240
+    "reclaimed": 244
    },
    "family": "opensuse-tumbleweed",
-   "fstrim_log": "data/vm/trim-opensuse-tumbleweed.fstrim.log",
+   "fstrim_log": "data/vm/trim-opensuse-tumbleweed.fstrim.txt",
    "instance_dir_mib": {
-    "after_fstrim_running": 1244,
-    "after_stop": 1244,
-    "before": 1483,
-    "reclaimed": 239
+    "after_fstrim_running": 1877,
+    "after_stop": 1878,
+    "before": 2122,
+    "reclaimed": 244
    },
+   "passes": [
+    {
+     "at": "2026-12-26T03:33:38Z",
+     "instance_dir_mib": {
+      "after_fstrim_running": 1244,
+      "after_stop": 1244,
+      "before": 1483,
+      "reclaimed": 239
+     }
+    },
+    {
+     "at": "2026-12-26T09:59:28Z",
+     "instance_dir_mib": {
+      "after_fstrim_running": 1877,
+      "after_stop": 1878,
+      "before": 2122,
+      "reclaimed": 244
+     }
+    }
+   ],
    "protocol": "32 \u00a76 (trim)",
    "round": "2-R52",
    "vm": "codex-opensuse-tumbleweed",

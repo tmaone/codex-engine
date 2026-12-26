@@ -1,37 +1,44 @@
 {
- "round": "2-R61a (ubuntu-26.04 + debian-13 VM); other 6 = 2-R48 container",
+ "round": "2-R61b",
  "root": "data/development",
  "families": {
   "arch": {
-   "snapshot": "arch-arm64-2026-12-25",
+   "snapshot": "arch-arm64-2026-12-26",
    "family": "arch",
-   "source": "container",
-   "vm": null,
-   "added_packages_count": null,
-   "programs": 1932,
-   "frame_installed": 407,
+   "source": "vm",
+   "vm": {
+    "name": "codex-arch",
+    "vmType": "vz",
+    "arch": "aarch64",
+    "instance_dir": "~/.lima/codex-arch"
+   },
+   "added_packages_count": 37,
+   "programs": 2077,
+   "frame_installed": 296,
    "doc_tooling": 9,
-   "with_man": 954,
-   "man_files_attached": 1153,
-   "with_help_capture": 1892,
+   "with_man": 1033,
+   "man_files_attached": 1233,
+   "with_help_capture": 2035,
    "docs_files": {
-    "as_shipped": 8056,
-    "after": 19944
+    "as_shipped": 19419,
+    "after": 20676,
+    "as_shipped_all_man_files": 21572
    },
    "docs_by_section": {
     "0": 1,
     "0p": 82,
-    "1": 861,
+    "1": 909,
     "1m": 5,
     "1p": 175,
     "1perl": 257,
     "1ssl": 112,
-    "2": 513,
+    "2": 517,
     "2const": 362,
     "2type": 10,
-    "3": 6725,
+    "3": 7109,
     "3am": 12,
     "3attr": 4,
+    "3bsd": 235,
     "3const": 18,
     "3head": 3,
     "3p": 882,
@@ -43,36 +50,44 @@
     "3type": 88,
     "3x": 917,
     "4": 40,
-    "5": 401,
+    "5": 413,
     "5ssl": 3,
     "6": 1,
-    "7": 287,
+    "7": 302,
     "7ssl": 400,
-    "8": 758,
+    "8": 792,
     "9": 1
    },
    "docs_by_level": {
-    "development": 16644,
-    "program": 1411,
-    "system": 1889
+    "development": 17267,
+    "program": 1459,
+    "system": 1950
    },
    "subcommands": {
-    "candidates": 211,
-    "programs_with_command_list": 36,
-    "nodes_depth1": 379,
-    "nodes_depth2": 41,
-    "probes": 1680,
-    "help_like_depth1": 966,
-    "timeouts": 6,
-    "programs_with_sub_nodes": 36,
+    "candidates": 243,
+    "programs_with_command_list": 39,
+    "nodes_depth1": 410,
+    "nodes_depth2": 168,
+    "probes": 2312,
+    "help_like_depth1": 1082,
+    "timeouts": 10,
+    "programs_with_sub_nodes": 39,
     "top_programs": [
      [
       "git",
       832
      ],
      [
+      "netctl",
+      544
+     ],
+     [
       "udevadm",
       96
+     ],
+     [
+      "cloud-init",
+      72
      ],
      [
       "gio",
@@ -89,14 +104,6 @@
      [
       "machinectl",
       48
-     ],
-     [
-      "loginctl",
-      44
-     ],
-     [
-      "scalar",
-      44
      ]
     ]
    },
@@ -218,55 +225,69 @@
    }
   },
   "fedora": {
-   "snapshot": "fedora-45-arm64-2026-12-25",
+   "snapshot": "fedora-45-arm64-2026-12-26",
    "family": "fedora",
-   "source": "container",
-   "vm": null,
-   "added_packages_count": null,
-   "programs": 1669,
-   "frame_installed": 1010,
+   "source": "vm",
+   "vm": {
+    "name": "codex-fedora-45",
+    "vmType": "vz",
+    "arch": "aarch64",
+    "instance_dir": "~/.lima/codex-fedora-45"
+   },
+   "added_packages_count": 453,
+   "programs": 3157,
+   "frame_installed": 1028,
    "doc_tooling": 15,
-   "with_man": 958,
-   "man_files_attached": 1027,
-   "with_help_capture": 1629,
+   "with_man": 1619,
+   "man_files_attached": 1705,
+   "with_help_capture": 3098,
    "docs_files": {
-    "as_shipped": 0,
-    "after": 5275
+    "as_shipped": 6030,
+    "after": 17606,
+    "as_shipped_all_man_files": 6879
    },
    "docs_by_section": {
-    "1": 946,
+    "1": 1859,
     "1m": 5,
+    "1ossl": 110,
     "2": 502,
     "2const": 238,
     "2type": 1,
-    "3": 1726,
+    "3": 4162,
     "3am": 12,
+    "3brotli": 4,
     "3const": 18,
     "3head": 2,
-    "3pm": 218,
+    "3ossl": 6137,
+    "3pm": 352,
+    "3stap": 812,
     "3type": 87,
+    "3x": 917,
     "4": 43,
-    "5": 392,
+    "5": 493,
+    "5ossl": 2,
     "6": 1,
-    "7": 321,
-    "8": 762,
+    "7": 348,
+    "7ossl": 394,
+    "7stap": 15,
+    "8": 1091,
     "man": 1
    },
    "docs_by_level": {
-    "program": 952,
-    "development": 2804,
-    "system": 1518,
+    "program": 1975,
+    "development": 13244,
+    "system": 2386,
     "other": 1
    },
    "subcommands": {
-    "candidates": 300,
-    "programs_with_command_list": 35,
-    "nodes_depth1": 458,
-    "nodes_depth2": 78,
-    "probes": 2144,
-    "help_like_depth1": 1132,
-    "timeouts": 37,
-    "programs_with_sub_nodes": 35,
+    "candidates": 459,
+    "programs_with_command_list": 53,
+    "nodes_depth1": 614,
+    "nodes_depth2": 92,
+    "probes": 2824,
+    "help_like_depth1": 1615,
+    "timeouts": 25,
+    "programs_with_sub_nodes": 53,
     "top_programs": [
      [
       "git",
@@ -281,24 +302,24 @@
       272
      ],
      [
+      "lvm",
+      176
+     ],
+     [
+      "pdata_tools",
+      96
+     ],
+     [
       "udevadm",
       96
      ],
      [
+      "cloud-init",
+      72
+     ],
+     [
       "gio",
       68
-     ],
-     [
-      "homectl",
-      60
-     ],
-     [
-      "p11-kit",
-      56
-     ],
-     [
-      "loginctl",
-      44
      ]
     ]
    },
@@ -599,31 +620,37 @@
    }
   },
   "opensuse": {
-   "snapshot": "opensuse-tumbleweed-arm64-2026-12-25",
+   "snapshot": "opensuse-tumbleweed-arm64-2026-12-26",
    "family": "opensuse",
-   "source": "container",
-   "vm": null,
-   "added_packages_count": null,
-   "programs": 1115,
-   "frame_installed": 506,
+   "source": "vm",
+   "vm": {
+    "name": "codex-opensuse-tumbleweed",
+    "vmType": "vz",
+    "arch": "aarch64",
+    "instance_dir": "~/.lima/codex-opensuse-tumbleweed"
+   },
+   "added_packages_count": 64,
+   "programs": 1768,
+   "frame_installed": 261,
    "doc_tooling": 15,
-   "with_man": 586,
-   "man_files_attached": 701,
-   "with_help_capture": 1084,
+   "with_man": 954,
+   "man_files_attached": 1076,
+   "with_help_capture": 1719,
    "docs_files": {
-    "as_shipped": 0,
-    "after": 6477
+    "as_shipped": 6019,
+    "after": 7222,
+    "as_shipped_all_man_files": 6280
    },
    "docs_by_section": {
     "0": 1,
     "0p": 82,
-    "1": 567,
+    "1": 650,
     "13ssl": 112,
     "1p": 175,
-    "2": 515,
+    "2": 541,
     "2const": 364,
     "2type": 10,
-    "3": 1743,
+    "3": 1744,
     "3am": 12,
     "3attr": 4,
     "3const": 18,
@@ -634,33 +661,53 @@
     "3p": 882,
     "3pm": 3,
     "3type": 88,
-    "4": 40,
-    "5": 292,
+    "4": 41,
+    "5": 375,
     "53ssl": 2,
     "6": 1,
-    "7": 213,
+    "7": 235,
     "73ssl": 242,
-    "8": 212,
+    "8": 741,
     "9": 1
    },
    "docs_by_level": {
-    "development": 4621,
-    "program": 855,
-    "system": 1001
+    "development": 4648,
+    "program": 938,
+    "system": 1636
    },
    "subcommands": {
-    "candidates": 107,
-    "programs_with_command_list": 19,
-    "nodes_depth1": 262,
-    "nodes_depth2": 0,
-    "probes": 1048,
-    "help_like_depth1": 654,
-    "timeouts": 4,
-    "programs_with_sub_nodes": 19,
+    "candidates": 269,
+    "programs_with_command_list": 38,
+    "nodes_depth1": 422,
+    "nodes_depth2": 23,
+    "probes": 1780,
+    "help_like_depth1": 1166,
+    "timeouts": 13,
+    "programs_with_sub_nodes": 38,
     "top_programs": [
      [
       "git",
       668
+     ],
+     [
+      "lvm",
+      176
+     ],
+     [
+      "pdata_tools",
+      96
+     ],
+     [
+      "udevadm",
+      96
+     ],
+     [
+      "cloud-init",
+      72
+     ],
+     [
+      "gio",
+      68
      ],
      [
       "p11-kit",
@@ -669,26 +716,6 @@
      [
       "loginctl",
       44
-     ],
-     [
-      "gpg-wks-client",
-      40
-     ],
-     [
-      "scalar",
-      36
-     ],
-     [
-      "yzpper",
-      28
-     ],
-     [
-      "blkzone",
-      24
-     ],
-     [
-      "systemd-id128",
-      24
      ]
     ]
    },
@@ -818,16 +845,16 @@
   }
  },
  "totals": {
-  "programs": 9902,
-  "with_man": 6588,
-  "with_help_capture": 9640,
-  "dev_doc_files": 80581,
-  "subcommand_nodes": 295
+  "programs": 12188,
+  "with_man": 7696,
+  "with_help_capture": 11887,
+  "dev_doc_files": 94389,
+  "subcommand_nodes": 335
  },
  "docs_by_level_total": {
-  "development": 60223,
-  "program": 9190,
-  "system": 11167,
+  "development": 71313,
+  "program": 10344,
+  "system": 12731,
   "other": 1
  }
 }

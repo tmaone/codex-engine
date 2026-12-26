@@ -139,11 +139,145 @@ dpkg)
     apt_step quiet mandb --quiet
   fi
   ;;
+rpm)
+  # ---- Fedora (dnf5) / openSUSE Tumbleweed (zypper): the 2-R53/2-R56 branches of
+  # in_vm_provision.sh applied to the dev frame on top of the already-provisioned baseline
+  # (the baseline installed the baseline frame + doc packages and restored the as-shipped docs;
+  # this stage only ADDS the dev frame). No baseline reinstall here: on Fedora that reinstall is
+  # what rewrote the ESP grub stub and dropped /boot/initramfs-*.img (2-R53).
+  rpm -qa --qf '%{NAME}\t%{VERSION}-%{RELEASE}\t%{ARCH}\t%{VENDOR}\n' 2>/dev/null | LC_ALL=C sort >"$OUT/meta/packages_before.tsv"
+  awk -F"$TAB" '$1!="gpg-pubkey" && $1 !~ /^gpg-pubkey-/{print $1}' "$OUT/meta/packages_before.tsv" | LC_ALL=C sort -u >"$OUT/meta/base_packages.txt"
+  log "installed packages before dev frame: $(grep -c '' "$OUT/meta/base_packages.txt")"
+  if command -v zypper >/dev/null 2>&1; then
+    # openSUSE Tumbleweed: the vendor drop-in /usr/etc/zypp/zypp.conf.d/50-excludedocs.conf sets
+    # rpm.install.excludedocs = yes. The baseline provision overlaid
+    # /etc/zypp/zypp.conf.d/99-docs.conf (later file wins); re-assert it so every dev package
+    # keeps its man pages/info/doc on install.
+    mkdir -p /etc/zypp/zypp.conf.d
+    printf '[main]\nrpm.install.excludedocs = no\n' >/etc/zypp/zypp.conf.d/99-docs.conf
+    log "docs override: /etc/zypp/zypp.conf.d/99-docs.conf (rpm.install.excludedocs = no)"
+    apt_step show zypper -n --gpg-auto-import-keys refresh
+    # patterns carry their members as Recommends: install WITHOUT --no-recommends
+    apt_step quiet zypper -n install -y $(cat "$HARVEST_DIR/frame_packages.txt") $(cat "$HARVEST_DIR/doc_packages.txt")
+  else
+    # Fedora (dnf5): tsflags=nodocs was cleared by the baseline provision, which also restored
+    # the base packages' docs. Re-assert the cleared line (idempotent), refresh the metadata
+    # (group data included), install the frame GROUPS (`@name` entries land in tasks.txt), the
+    # plain frame packages and the doc packages.
+    if [ -n "${DOCS_EXCLUDE:-}" ] && [ -f "$DOCS_EXCLUDE" ] && grep -q '^tsflags=nodocs' "$DOCS_EXCLUDE"; then
+      sed -i 's/^tsflags=nodocs/#tsflags=nodocs (cleared by codex vm provision dev)/' "$DOCS_EXCLUDE"
+      log "cleared tsflags=nodocs in $DOCS_EXCLUDE"
+    fi
+    apt_step show dnf -q makecache --refresh
+    for g in $(cat "$HARVEST_DIR/tasks.txt" 2>/dev/null); do
+      apt_step quiet dnf group install -y "$g"
+    done
+    apt_step quiet dnf install -y $(cat "$HARVEST_DIR/frame_packages.txt")
+    apt_step quiet dnf install -y $(cat "$HARVEST_DIR/doc_packages.txt")
+    # @Development Tools ships no compiler on Fedora 45 (2-R48 / spec §12.3): if the group set
+    # left gcc out, install the compiler set harvest/prep-dev-fedora.sh installs explicitly.
+    if ! command -v gcc >/dev/null 2>&1; then
+      log "-- gcc absent after the groups: installing the compiler set explicitly (prep-dev-fedora.sh)"
+      apt_step quiet dnf install -y gcc gcc-c++ autoconf automake libtool flex bison
+    fi
+  fi
+  # shared rpm tail: package DB, descriptions, licences, resolved dev-frame versions, added set
+  rpm -qa --qf '%{NAME}\t%{VERSION}-%{RELEASE}\t%{ARCH}\t%{VENDOR}\n' 2>/dev/null | LC_ALL=C sort >"$OUT/meta/packages.tsv"
+  rpm -qa --qf '%{NAME}\t%{SUMMARY}\n' 2>/dev/null | LC_ALL=C sort >"$OUT/meta/descriptions.tsv"
+  rpm -qa --qf '%{NAME}\t%{LICENSE}\n' 2>/dev/null | LC_ALL=C sort >"$OUT/meta/licenses.tsv"
+  if command -v zypper >/dev/null 2>&1; then
+    { rpm --version | head -1; zypper --version; } >"$OUT/meta/pkgmgr" 2>&1 || true
+  else
+    rpm --version | head -1 >"$OUT/meta/pkgmgr" 2>&1 || true
+  fi
+  : >"$OUT/meta/dev_packages.tsv"
+  for p in $(cat "$HARVEST_DIR/version_packages.txt"); do
+    v=$(rpm -q --qf '%{VERSION}-%{RELEASE}' "$p" 2>/dev/null)
+    printf '%s\t%s\n' "$p" "${v:-absent}" >>"$OUT/meta/dev_packages.tsv"
+  done
+  awk -F"$TAB" '$1!="gpg-pubkey" && $1 !~ /^gpg-pubkey-/{print $1}' "$OUT/meta/packages.tsv" | LC_ALL=C sort -u >"$OUT/meta/packages_after_names.txt"
+  LC_ALL=C comm -13 "$OUT/meta/base_packages.txt" "$OUT/meta/packages_after_names.txt" >"$OUT/meta/added_packages.txt"
+  : >"$OUT/meta/added_packages.tsv"
+  while IFS= read -r p; do
+    [ -n "$p" ] || continue
+    v=$(rpm -q --qf '%{VERSION}-%{RELEASE}' "$p" 2>/dev/null)
+    printf '%s\t%s\n' "$p" "${v:-absent}" >>"$OUT/meta/added_packages.tsv"
+  done <"$OUT/meta/added_packages.txt"
+  log "packages after: $(grep -c '' "$OUT/meta/packages_after_names.txt") (added $(grep -c '' "$OUT/meta/added_packages.txt"))"
+  if command -v mandb >/dev/null 2>&1; then
+    apt_step quiet mandb --quiet
+  fi
+  ;;
+pacman)
+  # ---- Arch Linux ARM (rolling): the baseline provision already sysupgraded (-Syu) and
+  # installed the baseline doc packages (man-db man-pages bash-completion). Arch ships its own
+  # documentation (no doc-strip option, nothing to un-exclude, no base reinstall). The dev frame
+  # refreshes the sync database only (-Sy) and never -Su, so the VM stays on the baseline
+  # snapshot's package versions.
+  pacman --version | head -1 >"$OUT/meta/pkgmgr" 2>&1 || true
+  pacman -Q >"$OUT/meta/packages_before.tsv" 2>/dev/null || true
+  awk '{print $1}' "$OUT/meta/packages_before.tsv" | LC_ALL=C sort -u >"$OUT/meta/base_packages.txt"
+  log "installed packages before dev frame: $(grep -c '' "$OUT/meta/base_packages.txt")"
+  apt_step show pacman -Sy --noconfirm
+  apt_step quiet pacman -S --noconfirm --needed $(cat "$HARVEST_DIR/frame_packages.txt")
+  # doc packages one group at a time: man-pages-posix is not in the Arch Linux ARM repo and a
+  # single pacman call aborts the whole transaction when one target is missing (2-R48)
+  DOC_AVAIL=""; DOC_ABSENT=""
+  for p in $(cat "$HARVEST_DIR/doc_packages.txt"); do
+    if pacman -Si "$p" >/dev/null 2>&1; then DOC_AVAIL="$DOC_AVAIL $p"; else DOC_ABSENT="$DOC_ABSENT $p"; fi
+  done
+  [ -n "$DOC_ABSENT" ] && log "doc packages absent from the repo (recorded):$DOC_ABSENT"
+  echo "$DOC_ABSENT" | sed 's/^ *//; s/ /,/g' >"$OUT/meta/doc_packages_absent.txt"
+  [ -n "$DOC_AVAIL" ] && apt_step quiet pacman -S --noconfirm --needed $DOC_AVAIL
+  pacman -Q >"$OUT/meta/packages.tsv" 2>/dev/null || true
+  pacman -Qi >"$OUT/meta/pkg-info.txt" 2>/dev/null || true
+  awk -F' : ' '/^Name[ ]*:/{n=$2} /^Description[ ]*:/{printf "%s\t%s\n", n, $2}' \
+    "$OUT/meta/pkg-info.txt" | LC_ALL=C sort >"$OUT/meta/descriptions.tsv" 2>/dev/null || true
+  : >"$OUT/meta/dev_packages.tsv"
+  for p in $(cat "$HARVEST_DIR/version_packages.txt"); do
+    v=$(pacman -Q "$p" 2>/dev/null | awk '{print $2}')
+    printf '%s\t%s\n' "$p" "${v:-absent}" >>"$OUT/meta/dev_packages.tsv"
+  done
+  awk '{print $1}' "$OUT/meta/packages.tsv" | LC_ALL=C sort -u >"$OUT/meta/packages_after_names.txt"
+  LC_ALL=C comm -13 "$OUT/meta/base_packages.txt" "$OUT/meta/packages_after_names.txt" >"$OUT/meta/added_packages.txt"
+  : >"$OUT/meta/added_packages.tsv"
+  while IFS= read -r p; do
+    [ -n "$p" ] || continue
+    v=$(pacman -Q "$p" 2>/dev/null | awk '{print $2}')
+    printf '%s\t%s\n' "$p" "${v:-absent}" >>"$OUT/meta/added_packages.tsv"
+  done <"$OUT/meta/added_packages.txt"
+  log "packages after: $(grep -c '' "$OUT/meta/packages_after_names.txt") (added $(grep -c '' "$OUT/meta/added_packages.txt"))"
+  if command -v mandb >/dev/null 2>&1; then
+    apt_step quiet mandb --quiet
+  fi
+  ;;
 *)
   log "PROVISION-DEV-FAIL: owner '$OWNER' not implemented in in_vm_provision_dev.sh (planned family)"
   exit 3
   ;;
 esac
+
+# ---- ssh must still answer after the dev frame (2-R61a Debian incident: re-running a task
+# removed openssh-server). Record the unit/process/port state; restart the service if it is
+# down, so a dev provision can never leave the VM unreachable.
+_ssh=""
+for u in sshd ssh; do
+  if systemctl list-unit-files 2>/dev/null | grep -q "^$u\.service"; then _ssh=$u; break; fi
+done
+{
+  echo "unit=${_ssh:-none}"
+  if [ -n "$_ssh" ]; then
+    echo "state_before=$(systemctl is-active "$_ssh" 2>/dev/null)"
+    if [ "$(systemctl is-active "$_ssh" 2>/dev/null)" != active ]; then
+      echo "-- ssh not active after the dev frame: systemctl restart $_ssh"
+      systemctl restart "$_ssh" 2>&1 || true
+    fi
+    echo "state_after=$(systemctl is-active "$_ssh" 2>/dev/null)"
+  fi
+  echo "sshd_processes=$(pgrep -c -f 'sshd' 2>/dev/null || echo 0)"
+  echo "listen22=$( (ss -ltn 2>/dev/null || netstat -ltn 2>/dev/null) | grep -c ':22 ' || true)"
+} >"$OUT/meta/ssh_after.txt" 2>&1
+log "ssh after dev frame: $(tr '\n' ' ' <"$OUT/meta/ssh_after.txt")"
 
 vm_docs_counts "$OUT/meta/docs_after.tsv" >"$OUT/meta/docs_after_total.txt"
 vm_census "$OUT/programs_after.tsv"
