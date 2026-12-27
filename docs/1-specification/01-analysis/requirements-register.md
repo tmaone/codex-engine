@@ -890,3 +890,7 @@ R286–R295: load-time ambiguity scan + immutable built-in table (R286, R288); u
 | Q108 | Do doc pages need an evidence pack, or is the man-page block sufficient? | open — ablate the additional blocks | the holdout covers kinds, not pages |
 | Q109 | Is exit-status semantics curated (T5) or parsed from the docs store? | open — 1 of 24 manager pages states it, in prose | no EXIT STATUS section captured |
 | Q110 | Does the ultra → 4B corpus take only accepted rows or also failed ones? | open — accepted first, failed kept beside it | P7's first holdout evaluation |
+
+## 2-R78–2-R80 additions (v3.7.1 — measurement only; `../codex-engine-spec-v3.7.1.md` §34.14–§34.17, Annex V)
+
+No new ids. The three rounds measured — the development and engine capability censuses (2-R78), the runtime capability query (2-R79) and its gap fixes plus the paraphrase lexicon (2-R80) — and corrected three v3.7 claims (development and engine built, the ledger at 2,614,915 claims, the query index 194 records / 7,473 members); the errata list is Annex V §V.3.

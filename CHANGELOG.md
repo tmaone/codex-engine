@@ -18,6 +18,17 @@ iterations; the software version starts at M0.
   mean; exact queries < 3 ms; semantic 2–3.6 ms; 42 % of (operation, host) pairs unresolved —
   the short-only label vocabulary gap); `IR-V47`.
 
+## [3.7.1] — 2026-12-27 — 2-R78–2-R80 folded (capability census five domains + runtime capability query; patch edition on §34)
+
+- **`docs/1-specification/codex-engine-spec-v3.7.1.md`** — Edition 3.7.1, built from v3.7 (untouched):
+  - **§34.14** — the development landscape: 39 toolchain classes (2 reuse-programs, 4 reuse-89, 33 new), 151 pairs, 806 member tool×family cells over 124 inventory tools / 227 program names, 9 families; 2,067 candidates; lexical 543/1,080 = 50.3 %; residue 537 occurrences / 89 pairs + 510 no-verb phrases; 48 L0 cells in 13 classes; levels L1 599 / L2 207 / L0 48 / L3 0; limits (no Rust/Go/Node toolchain, linters reached by option, publish macOS-only).
+  - **§34.15** — the engine landscape: 10 verbs (9 planned + `append-claim`), **5 implemented / 4 partial / 1 planned**, 79 fields, profile levels slim 9 L1 + 1 L0 / standard 10 L1 / max 10 L1 (`spec-tier-design`).
+  - **§34.16** — the census summary across the five domains: 166 capabilities or verbs, 6,169 cells, 13,249 capability claims on 219 subjects.
+  - **§34.17** — the runtime capability query (`probes/runtime/capability.py`): `resolve` / `intent` / `how` / `levels` / `list`; 194 records, 7,473 members, 26 aliases; threshold 1.7 abstention; 76 cases — hit@1 **91.7 %**, hit@3 95.8 %, abstain 4.2 %, held-out paraphrases 76.0 %, `how` 90/91 (98.9 %), e2e 98.1 %; the 2-R80 overlays and the paraphrase lexicon (152,056 T7 `intent_example` claims → 2,121 phrasings / 153 capabilities); residue 6; the honest caveats (held-out no longer pristine, program-attributed lexicon noise).
+  - **Annex V** — the record: no new ids, the amendment table and the errata list (§V.3: the planned→built rows, the ledger 2,614,915 claims, the query index 194 / 7,473 not 195 / 7,361, the post-scrub program census figures).
+  - **§34.7 / §34.13 / §33.8 / chapter brief** — corrections: development and engine `planned` → `built`, the ledger total, the post-scrub program numbers; the v3.7 change table is replaced by the v3.7.1 one (the old one stays in v3.7).
+- `README.md`, `docs/README.md`, `docs/1-specification/README.md` — the edition pointer moves to v3.7.1; `requirements-register.md` gets a note that these rounds minted no ids.
+
 ## [3.7] — 2026-12-27 — rounds 23–24 folded (knowledge root, T7 adapters, lingual vendor, capability accounting, system landscape)
 
 - **`docs/1-specification/codex-engine-spec-v3.7.md`** — Edition 3.7, built from v3.6 (untouched):

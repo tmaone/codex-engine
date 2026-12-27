@@ -5,7 +5,7 @@ design conversation, its turn-by-turn analysis and requirements register, the ba
 the chapters cite, the inspiration material, the review rounds, and the specification editions
 themselves (at this folder's root, newest last in the table below).
 
-**The specification** is `codex-engine-spec-v3.7.md` (Edition 3.7). Earlier editions are kept for
+**The specification** is `codex-engine-spec-v3.7.1.md` (Edition 3.7.1). Earlier editions are kept for
 diffing. Subtasks sit in numbered folders in the order they feed the spec:
 
 | Folder | Holds | Feeds |
@@ -15,7 +15,7 @@ diffing. Subtasks sit in numbered folders in the order they feed the spec:
 | `02-research/` | **background research of the specification** — one file per research pass, the claim log `verification-log.md` (`V` rows), raw probes under `data/` | the chapters' citations and Annexes |
 | `03-inspiration/` | the Plan 9 / rio visual hint and notes | §15 aesthetic |
 | `04-review/` | per-round review material, lens audits, `neon-reviewer/` tooling, `out/` results | the next edition |
-| *(root)* | `codex-engine-spec-v0.1.md` … `codex-engine-spec-v3.7.md` | the specification itself |
+| *(root)* | `codex-engine-spec-v0.1.md` … `codex-engine-spec-v3.7.1.md` | the specification itself |
 
 This is the **specification's** research. The implementation-research pass (the `R-IMPL-1…14`
 questions the roadmap asks) is a separate, self-contained set at `docs/2-research/`.
@@ -90,7 +90,8 @@ questions the roadmap asks) is a separate, self-contained set at `docs/2-researc
 | `1-specification/codex-engine-spec-v2.6.md` | the previous iteration (Edition 2.6, round-15 model runtime, learning and soft memory tiers) | you want to diff against the prior edition |
 | `1-specification/codex-engine-spec-v3.0.md` | the previous iteration (Edition 3.0, implementation research folded) | you want to diff against the prior edition |
 | `1-specification/codex-engine-spec-v3.1.md` | the previous iteration (Edition 3.1, round 17 program surface: §32, Annex P) | you want to diff against an older review |
-| `1-specification/codex-engine-spec-v3.7.md` | **The specification, Edition 3.7, for review** — Edition 3.6 + rounds 23–24 (Annex U: §33 the knowledge root with the claim ledger and 17 T7 adapters, §34 capability accounting with levels L0–L3 and the 51-class system landscape, §32.12 the lingual vendor gate v1.2 and context plan, the VM snapshot pipeline, sub-command cards) | you are reviewing the design |
+| `1-specification/codex-engine-spec-v3.7.1.md` | **The specification, Edition 3.7.1, for review** — Edition 3.7 + 2-R78–2-R80 (Annex V: the development and engine capability censuses and the five-domain summary in §34.14–§34.16, the runtime capability query `probes/runtime/capability.py` with its 76-case eval and paraphrase lexicon in §34.17; errata list at §V.3) | you are reviewing the design |
+| `1-specification/codex-engine-spec-v3.7.md` | the previous iteration (Edition 3.7, rounds 23–24: §33 the knowledge root with the claim ledger and 17 T7 adapters, §34 capability accounting with levels L0–L3 and the 51-class system landscape, §32.12 the lingual vendor, the VM snapshot pipeline, sub-command cards) | you want to diff against the prior edition |
 | `1-specification/codex-engine-spec-v3.6.md` | the previous iteration (Edition 3.6, rounds 18–22: engine pin and knob profile, ladder closed, extraction pipeline 23, graph 24, both adapters closed no-go) | you want to diff against the prior edition |
 
 ## How to review
@@ -124,3 +125,7 @@ on request. It is the default, and it is why each round has an annex.
 
 `codex-engine-spec-v3.7.md` — Edition 3.7: §33 the knowledge root (subject × claim × source, six subject classes, tiers T1–T9, the predicate × tier authority matrix, the licence ledger, 17 T7 adapters with 797,940 claims, the documentation corpus, the ledger at 2,612,947 claims), §34 capability accounting and the system landscape (the capability record, levels L0–L3, the operation matrix, the program census at 60.0 %, the 51-class surface with 452 enumerators, the VM snapshot pipeline, sub-command cards, routines and artifacts), §32.12 the lingual vendor (gate v1.2, `ctxplan-v1`, the holdout suite, the produce numbers), §7.15 the stores, §25.9 unit text and the retrieval hooks; **Annex U** — D197–D215, R313–R342, NFR86–NFR93, Q103–Q110.
 
+
+## v3.7.1 — 2-R78–2-R80 (capability census five domains + runtime capability query)
+
+`codex-engine-spec-v3.7.1.md` — Edition 3.7.1 (patch, built from v3.7 untouched): §34.14 the development landscape's toolchain census (39 classes, 151 pairs, 806 member cells over 124 tools / 227 program names, lexical 543/1,080 = 50.3 %, residue 537 / 89 pairs, levels L1 599 / L2 207 / L0 48 / L3 0, 1,848 claims), §34.15 the engine landscape (10 verbs: 5 implemented / 4 partial / 1 planned, 79 fields, profile levels `spec-tier-design`, 120 claims), §34.16 the five-domain census summary (166 capabilities or verbs, 6,169 cells, 13,249 capability claims on 219 subjects), §34.17 the deterministic runtime capability query (`resolve` / `intent` / `how` / `levels` / `list` at `probes/runtime/capability.py`: 194 records, 7,473 members, 26 aliases; 76 cases, hit@1 91.7 %, hit@3 95.8 %, abstain 4.2 %, held-out paraphrases 76.0 %, `how` 90/91, e2e 98.1 %; the lexicon builder over 152,056 T7 `intent_example` claims → 2,121 phrasings / 153 capabilities; residue 6); **Annex V** — no new ids, the errata list (§V.3) and the amendments. A patch edition: nothing removed, no chapter renumbered.

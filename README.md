@@ -11,7 +11,7 @@ ranked set of annotated candidates when the name is unknown, and **mutate** a sp
 real file with a validated, reversible write — instead of searching, grepping, reading, guessing and
 writing back on every prompt, on every machine. Rust, single daemon per machine, small surface.
 
-> **Status: specification only — no Rust code yet; the harvest/eval harness is live.** The design is at **v3.7** (Edition 3.7: §33 the knowledge root, §34 capability accounting and the system landscape, Annexes T/U — the claim ledger (2,612,947 claims) with 17 T7 adapters, the lingual vendor gate v1.2 and context plan, the capability record with levels L0–L3, the 51-class system surface, the VM snapshot pipeline, sub-command cards) and open for review. The program-surface baseline dataset (9 families, aarch64) is harvested under `data/programs/`.
+> **Status: specification only — no Rust code yet; the harvest/eval harness is live.** The design is at **v3.7.1** (Edition 3.7.1: §33 the knowledge root, §34 capability accounting and the system landscape — Annexes T/U/V — the claim ledger (2,614,915 claims) with 17 T7 adapters, the lingual vendor gate v1.2 and context plan, the capability record with levels L0–L3, the 51-class system surface, the VM snapshot pipeline, sub-command cards, the five-domain capability census (the development and engine landscapes built) and the deterministic runtime capability query with its paraphrase lexicon: 194 records, hit@1 91.7 %) and open for review. The program-surface baseline dataset (9 families, aarch64) is harvested under `data/programs/`.
 > `codex-engine` is a working name: it is free on crates.io, `codex` is not (Q5).
 
 ## Repository layout
@@ -28,7 +28,7 @@ writing back on every prompt, on every machine. Rust, single daemon per machine,
 
 | Document | What it is |
 |---|---|
-| **[docs/1-specification/codex-engine-spec-v3.7.md](docs/1-specification/codex-engine-spec-v3.7.md)** | the specification, **Edition 3.7** — I Conception (§1–§5) · II Architecture (§6–§19) · III The system end to end (§20–§23) · IV Implementation and algorithms (§24–§34) · Annexes A–U. Read §1, §5, §20, then Annexes E, F, T and U |
+| **[docs/1-specification/codex-engine-spec-v3.7.1.md](docs/1-specification/codex-engine-spec-v3.7.1.md)** | the specification, **Edition 3.7.1** — I Conception (§1–§5) · II Architecture (§6–§19) · III The system end to end (§20–§23) · IV Implementation and algorithms (§24–§34) · Annexes A–V. Read §1, §5, §20, then Annexes E, F, T, U and V |
 | [docs/3-implementation/20-codex-engine-implementation-research.md](docs/3-implementation/20-codex-engine-implementation-research.md) | the implementation research roadmap (`codex-engine-implementation-research`) — from the spec into code, research agenda `R-IMPL-1…14`, intermediate rounds `20-11…` |
 | [docs/2-research/2-10-implementation-research-report.md](docs/2-research/2-10-implementation-research-report.md) | the consolidated implementation-research report — all 14 research items `R-IMPL-1…14`, cross-item synthesis, annexes |
 | [docs/1-specification/02-research/learning-and-model-runtime.md](docs/1-specification/02-research/learning-and-model-runtime.md) | round-15 research — local LLM runtimes, constrained decoding, asset stores, learning and deletion governance |
