@@ -191,3 +191,12 @@ These are the residue list for the next lexicon/cue pass; the scorer itself is o
 4. Bind the query to routines (protocol 29 §8): `capability has_routine` → the routine steps' per
    family binding table is the `how` of the routine; `resolve` → `route-task` (the planned engine
    verb) is the next consumer.
+
+---
+
+**Addendum (2-R80)** — §5's residue and store gaps are addressed in the query layer and a
+paraphrase lexicon is derived from the T7 `intent_example` claims: residue 9 → 6, held-out
+paraphrases 64.0 % → 76.0 % hit@1 (72 → 88 hit@3, 20 → 12 % abstain), all answerable 87.5 % →
+91.7 % hit@1, `how` 86/91 → 90/91, e2e 92.5 → 98.1 %. Report:
+`docs/2-research/2-R80-capability-lexicon.md`; lexicon `probes/runtime/capability_lexicon.json`
+(builder `capability_lexicon.py`).

@@ -368,3 +368,37 @@ curated `sha256sum` vs macOS `shasum`, duplicate ids across layers (`socket-list
 Files: `probes/runtime/{capability.py,capability_cases.py,capability_eval.py}`,
 `docs/2-research/data/program-surface/RUNTIME-capability-{results.jsonl,summary.json}`,
 `docs/2-research/2-R79-runtime-capability-query.md`.
+
+**Round 30 (2-R80) — gap fixes and a paraphrase lexicon.** The nine residue capabilities and the
+store gaps §13 named are fixed in the query layer (the census stores are untouched; every edit is a
+labelled overlay with its evidence):
+
+- **dedupe** — `net-socket-list → socket-list`, `extended-attrs → file-xattr` (26 aliases); the
+  records that exist in two layers (`socket-list`, `disk-free-space`, `block-device-list`,
+  `current-user`, `date-time`, `env-vars`) carry a `dedupe` note and are one record. 194 records.
+- **verb × object overlay** — 63 curated-only and system-candidate records had no verb/object
+  pair; each is named with an existing canonical verb and object (umbrellas `service-control`,
+  `kernel-parameter` stay unlabelled: they cover several ops).
+- **member overlay** — `print-file` gets the cat family (`cat/tac/more/less/head/tail`, canonical
+  `cat`) where the family snapshot ships the program (53 members); macOS curated `hash-sha256`
+  member corrected `sha256sum → shasum` (partial, `-a 256`); the curated 89 get an **alpine**
+  column derived from curated member names ∩ alpine snapshot names (59 capabilities, 23 without).
+- **system candidate forms** — each candidate's class is joined to the protocol 33 enumerator
+  census (`SYSTEM-enumerators.json`): forms per family, ranked enumerable/non-root/class tool/
+  single command/catalogue order; a family without an enumerator is marked `unknown` (26
+  candidate records, all with forms).
+- **paraphrase lexicon** — `probes/runtime/capability_lexicon.py` builds
+  `capability_lexicon.json` deterministically from the T7 `intent_example` claims (152,056 pairs:
+  nl2bash 102,495, tldr 24,071, unixman 14,709, cheat-sheets 8,743, navi-cheats 2,038): the
+  command's program/subcommand selects the capability (program index, subcommand token, curated
+  bridge canonical, else NL-document overlap), the NL phrasing is kept when ≥ 2 of its content
+  tokens name the capability, deduped and capped at 40 per capability → 153 capabilities, 2,121
+  phrasings. The query scores the lexicon as a second idf-weighted (cosine) document per
+  capability beside the definition.
+
+Eval (same 76 cases): hit@1 **91.7 %** / hit@3 **95.8 %** / abstain **4.2 %** (was 87.5 / 90.3 /
+6.9); paraphrase **76.0 %** hit@1 / **88.0 %** hit@3 / **12.0 %** abstain (was 64 / 72 / 20);
+authored NL 22/22, program 25/25, controls 4/4; `how` 90/91 = 98.9 %; e2e 98.1 %. Overlays alone
+(lexicon off) give 90.3 / 94.4 and paraphrase 72.0 / 84.0. Residue: `change-mode`, `compare-text`,
+`memory-usage`, `regex-search-text`, `socket-list`, `tail-lines`. Report:
+`docs/2-research/2-R80-capability-lexicon.md`.

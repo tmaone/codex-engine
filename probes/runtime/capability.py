@@ -25,8 +25,12 @@ Commands (all deterministic, JSON with --json):
 The lexical layer is a curated, traceable lexicon: verb-synonym table, object-noun table, cue
 phrases per capability (written from the census definitions and the curated names), the census
 definitions and the merged curated names as document tokens, a program/token index from the
-census members, and an idf-weighted definition overlap.  Below the score threshold the query
-abstains (it never guesses).
+census members, and an idf-weighted definition overlap.  2-R80 adds labelled overlays (dedupe
+record, verb x object for records that carry none, the print-file cat family, the macOS shasum
+member, the alpine column for the curated 89, system candidate forms from the protocol 33
+enumerator census) and the evidence-derived paraphrase lexicon (capability_lexicon.json, built by
+capability_lexicon.py from the T7 intent_example claims), scored as a second idf-weighted
+document per capability.  Below the score threshold the query abstains (it never guesses).
 """
 from __future__ import annotations
 
@@ -45,6 +49,7 @@ BASE = os.path.join(REPO, "docs", "2-research", "data", "program-surface")
 CURATED_BRIDGES = os.path.join(REPO, "probes", "capabilities", "curated_bridges.json")
 CARDS = os.path.join(REPO, "data", "cards")
 CARDS_DEV = os.path.join(REPO, "data", "cards-development")
+LEXICON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "capability_lexicon.json")
 
 FAMILIES = ["ubuntu", "debian", "fedora", "opensuse", "arch", "nixos", "gentoo", "alpine", "macos"]
 LANDSCAPES = ["packages", "system", "programs", "development", "engine", "curated"]
@@ -118,7 +123,7 @@ VERB_SYN = {
     "move": ["move", "rename", "mv"],
     "edit": ["edit", "modify", "substitute", "replace", "patch", "sed", "change"],
     "convert": ["convert", "transform", "transcode"],
-    "compare": ["compare", "diff"],
+    "compare": ["compare", "diff", "difference", "differences", "differ"],
     "count": ["count", "how many"],
     "sort": ["sort", "order", "shuffle", "randomise", "randomize"],
     "cut": ["cut", "split", "join", "fields", "columns"],
@@ -180,6 +185,16 @@ VERB_SYN = {
     "validate": ["validate"],
     "assemble-card": ["assemble a card"],
     "query-graph": ["query the graph"],
+    # ---- 2-R80: verbs the curated-only / candidate records needed (curated ids are not all
+    # verb-object; the overlay assigns the verb the curated name implies)
+    "change": ["change", "chmod", "chown", "chgrp", "alter"],
+    "encode": ["encode", "decode", "base64"],
+    "connect": ["connect", "ssh", "log in", "login"],
+    "open": ["open", "launch"],
+    "speak": ["speak", "say", "aloud"],
+    "store": ["store", "save", "keep secret"],
+    "sleep": ["sleep", "wait", "pause", "delay"],
+    "page": ["page", "pager"],
 }
 
 # canonical object -> surface forms
@@ -205,13 +220,13 @@ OBJ_SYN = {
     "file": ["file", "files", "document", "documents"],
     "file-tree": ["directory", "directories", "folder", "folders", "tree", "dir", "dirs", "filesystem tree"],
     "text": ["text", "line", "lines", "string", "strings", "pattern", "patterns", "regex",
-             "regular expression", "content"],
+             "regular expression", "content", "word", "words"],
     "archive": ["archive", "archives", "tarball", "tarballs", "tar", "zip"],
     "process": ["process", "processes", "pid", "program instance"],
     "device": ["device", "devices", "disk", "disks", "block device", "partition", "partitions", "filesystem"],
     "mount": ["mount", "mounts", "mounted filesystem", "fstab"],
     "user": ["user", "users", "account", "accounts", "group", "groups", "password"],
-    "commit": ["commit", "commits", "revision", "revisions", "log"],
+    "commit": ["commit", "commits", "revision", "revisions", "commit log"],
     "repo": ["repo", "repository", "git repository", "working tree"],
     "branch": ["branch", "branches"],
     "test": ["test", "tests", "test suite", "unit tests"],
@@ -232,6 +247,44 @@ OBJ_SYN = {
     "job": ["job", "jobs", "cron", "crontab", "timer", "timers", "schedule", "scheduled job"],
     "firewall": ["firewall", "rules", "nftables", "iptables", "pf"],
     "boot": ["boot", "bootloader", "boot entry", "boot entries", "grub"],
+    # ---- 2-R80 objects for the curated-only and candidate records (2-R79 §5 listed the gap)
+    "disk-space": ["disk space", "space", "free space", "available space", "storage", "capacity",
+                   "filesystem", "disk"],
+    "memory": ["memory", "ram", "swap", "memory usage", "free memory", "available memory"],
+    "permission": ["permission", "permissions", "mode", "file mode", "permission bits", "executable"],
+    "owner": ["owner", "ownership", "file owner", "chown"],
+    "group": ["group", "group ownership", "file group", "chgrp"],
+    "xattr": ["xattr", "xattrs", "extended attribute", "extended attributes", "file attributes"],
+    "env": ["environment", "environment variable", "environment variables", "env"],
+    "locale": ["locale", "timezone", "time zone", "language", "regional settings"],
+    "dns": ["dns", "resolver", "nameserver", "name server", "dns server"],
+    "rule": ["rule", "rules", "policy rules"],
+    "log": ["log", "logs", "syslog", "journald", "rsyslog"],
+    "host": ["host", "remote host", "server", "machine"],
+    "encoding": ["encoding", "base64", "character encoding", "encoded text"],
+    "lines": ["line", "lines", "first lines", "last lines"],
+    "output": ["output", "stdout", "standard output"],
+    "args": ["argument", "arguments", "args", "command line arguments", "xargs"],
+    "temp": ["temp", "temporary file", "temporary directory", "temp file", "tmp"],
+    "command": ["command", "program", "command path", "executable path"],
+    "info": ["info", "information", "version", "kernel version", "system information"],
+    "time": ["time", "duration", "elapsed time", "execution time", "timing"],
+    "path": ["path", "absolute path", "canonical path", "realpath"],
+    "pager": ["pager", "page", "long output"],
+    "clipboard": ["clipboard", "pasteboard", "system clipboard"],
+    "url": ["url", "uri", "web page", "link", "file or url"],
+    "code": ["code", "binary", "executable", "artifact"],
+    "plist": ["plist", "property list", "defaults", "settings store"],
+    "settings": ["settings", "preference", "preferences", "defaults", "plist"],
+    "speech": ["speech", "text to speech", "voice", "spoken text"],
+    "secret": ["secret", "secrets", "password", "keychain", "credential"],
+    "script": ["script", "scripting", "applescript", "automation", "application"],
+    "screen": ["screen", "screenshot", "screen capture", "display"],
+    "connectivity": ["connectivity", "ping", "icmp", "reachability", "icmp echo"],
+    "diagnostic": ["diagnostic", "diagnostics", "bundle", "support bundle", "diagnostic bundle"],
+    "link": ["link", "links", "symlink", "symlinks", "hard link", "symbolic link"],
+    "sleep": ["sleep", "idle", "awake", "suspend"],
+    "label": ["label", "labels", "mac label", "security label"],
 }
 
 # curated 89 ids that are subsumed by a census class (protocol 34 §1.1: one id, one meaning)
@@ -257,6 +310,137 @@ ALIAS_CURATED = {
     "capability:system-update": "capability:upgrade-all-packages",
     "capability:net-socket-list": "capability:socket-list",
     "capability:kernel-module-control": "capability:kernel-module-control",
+    # 2-R80: curated `extended-attrs` and the system candidate `file-xattr` are the same intent
+    # (get or set extended file attributes); the census candidate id is canonical.
+    "capability:extended-attrs": "capability:file-xattr",
+}
+
+# 2-R80 dedupe record: ids that are one intent in two layers (the record keeps a note; the alias
+# map above is the machine-readable form).  The 2-R79 report listed both as duplicates.
+DEDUPE_NOTES = {
+    "capability:socket-list": {
+        "canonical": "capability:socket-list",
+        "merged": ["capability:net-socket-list"],
+        "reason": "curated 89 id net-socket-list and system candidate socket-list are the same intent "
+                  "(list open network sockets); curated id aliased to the candidate id, one record",
+    },
+    "capability:file-xattr": {
+        "canonical": "capability:file-xattr",
+        "merged": ["capability:extended-attrs"],
+        "reason": "curated 89 id extended-attrs and system candidate file-xattr are the same intent "
+                  "(get or set extended file attributes); curated id aliased to the candidate id",
+    },
+    "capability:disk-free-space": {
+        "canonical": "capability:disk-free-space",
+        "merged": [],
+        "reason": "same id in the curated 89 and the system correspondence candidate (storage.mounts): "
+                  "merged into one record (curated layer + candidate details), no second id",
+    },
+    "capability:block-device-list": {"canonical": "capability:block-device-list", "merged": [],
+                                     "reason": "same id in the programs class, curated 89 and the system candidate: one record"},
+    "capability:current-user": {"canonical": "capability:current-user", "merged": [],
+                                "reason": "same id in the curated 89 and the system candidate: one record"},
+    "capability:date-time": {"canonical": "capability:date-time", "merged": [],
+                             "reason": "same id in the programs class, curated 89 and the system candidate: one record"},
+    "capability:env-vars": {"canonical": "capability:env-vars", "merged": [],
+                            "reason": "same id in the curated 89 and the system candidate: one record"},
+}
+
+# 2-R80 verb x object overlay: the curated-only and system-candidate records carry no verb/object
+# pair (2-R79 §5 "system candidates lack forms"; their scorer lost the verb + object points).  The
+# overlay names each one with an existing canonical verb + object (the curated name is not always
+# verb-object: disk-free-space, mount-list, socket-list are noun-noun or noun-verb).
+VERB_OBJECT = {
+    # system correspondence candidates
+    "capability:audit-rules": ("list", "rule"),
+    "capability:auth-config": ("get", "config"),
+    "capability:boot-config": ("get", "boot"),
+    "capability:current-user": ("get", "user"),
+    "capability:diagnostic-bundle": ("create", "diagnostic"),
+    "capability:directory-binding": ("manage", "user"),
+    "capability:disk-free-space": ("get", "disk-space"),
+    "capability:dns-config": ("get", "dns"),
+    "capability:env-vars": ("get", "env"),
+    "capability:file-xattr": ("get", "xattr"),
+    "capability:firewall-rules": ("list", "firewall"),
+    "capability:locale-config": ("get", "locale"),
+    "capability:log-config": ("get", "log"),
+    "capability:mac-policy": ("get", "policy"),
+    "capability:mount-list": ("list", "mount"),
+    "capability:network-config": ("get", "config"),
+    "capability:package-verify": ("verify", "package"),
+    "capability:privilege-rules": ("list", "rule"),
+    "capability:route-list": ("list", "route"),
+    "capability:schedule-list": ("list", "job"),
+    "capability:secure-boot-state": ("get", "boot"),
+    "capability:socket-list": ("list", "socket"),
+    "capability:sos": ("create", "diagnostic"),
+    "capability:volume-snapshot": ("create", "snapshot"),
+    # curated-only records
+    "capability:link-files": ("create", "link"),
+    "capability:change-mode": ("change", "permission"),
+    "capability:change-owner": ("change", "owner"),
+    "capability:change-group": ("change", "group"),
+    "capability:encode-base64": ("encode", "encoding"),
+    "capability:host-name": ("get", "host"),
+    "capability:disk-usage": ("get", "disk-space"),
+    "capability:memory-usage": ("get", "memory"),
+    "capability:net-icmp-ping": ("verify", "connectivity"),
+    "capability:remote-shell": ("connect", "host"),
+    "capability:text-translate": ("translate", "text"),
+    "capability:head-lines": ("get", "lines"),
+    "capability:tail-lines": ("get", "lines"),
+    "capability:tee-output": ("write", "output"),
+    "capability:run-args": ("run", "args"),
+    "capability:make-temp": ("create", "temp"),
+    "capability:locate-command": ("locate", "command"),
+    "capability:system-info": ("get", "info"),
+    "capability:sleep-wait": ("sleep", "sleep"),
+    "capability:time-command": ("measure", "time"),
+    "capability:resolve-path": ("resolve", "path"),
+    "capability:pager": ("page", "pager"),
+    "capability:man-page-view": ("get", "doc"),
+    "capability:clipboard-copy": ("copy", "clipboard"),
+    "capability:clipboard-paste": ("get", "clipboard"),
+    "capability:open-file-url": ("open", "url"),
+    "capability:shared-lib-deps": ("list", "dependency"),
+    "capability:code-sign": ("sign", "code"),
+    "capability:plist-edit": ("edit", "plist"),
+    "capability:os-version": ("get", "info"),
+    "capability:settings-store-write": ("set", "settings"),
+    "capability:text-to-speech": ("speak", "speech"),
+    "capability:keychain-secret-store": ("store", "secret"),
+    "capability:desktop-script-bridge": ("run", "script"),
+    "capability:spotlight-content-search": ("search", "text"),
+    "capability:mandatory-access-control-label": ("set", "label"),
+    "capability:prevent-sleep": ("hold", "sleep"),
+    "capability:code-sign-assessment": ("verify", "code"),
+    "capability:screen-capture": ("create", "screen"),
+}
+
+# 2-R80 member overlays (function → member names), applied on top of the built records:
+#   print-file: the programs census has no canonical member and its top member was `df`
+#     (9-family tie); the cat family is added as canonical members (cat/tac/more/less/head/tail)
+#     where the family snapshot ships the program (macOS has no tac).
+#   curated family fixes: the protocol 31 curated layer records sha256sum on macOS; the census
+#     and the curated bridge's own member list know shasum (and sha256) — the macOS member is
+#     corrected to shasum (partial equivalence, -a 256).
+MEMBER_OVERLAY = {
+    "capability:print-file": {
+        "canonical": "cat",
+        "members": ["cat", "more", "less", "head", "tail", "tac"],
+        "curated_id": "capability:print-file",
+        "name": "print file contents to standard output",
+        "source": "cat family (cat/tac/more/less/head/tail) named as the print-file canonical family",
+    },
+}
+CURATED_FAMILY_FIX = {
+    ("capability:hash-sha256", "macos"): {
+        "member": "shasum", "equivalence": "partial", "status": "by_equivalent",
+        "note": "2-R80: macOS member is shasum -a 256 (Perl wrapper, same '<hash>  <file>' output); "
+                "curated_bridges also lists sha256 (macOS wrapper). The 2026-12-26 curated column said "
+                "sha256sum on macOS; the census and the bridge member list say shasum.",
+    },
 }
 
 # cue phrases (normalised: lowercase, hyphens kept) -> capability id.  A phrase of two or more
@@ -533,10 +717,11 @@ def fam_rank(lvl):
 class CapabilityIndex:
     """In-memory deterministic index over the capability layer (protocol 34 stores)."""
 
-    def __init__(self, base=None, cards=None, cards_dev=None):
+    def __init__(self, base=None, cards=None, cards_dev=None, use_lexicon=True):
         self.base = base or BASE
         self.cards_dir = cards or CARDS
         self.cards_dev_dir = cards_dev or CARDS_DEV
+        self.use_lexicon = use_lexicon
         self._card_cache = {}
         self._snap = {}
         self.caps = {}
@@ -546,6 +731,8 @@ class CapabilityIndex:
         self.curated_names = {}
         self.curated_canonical = {}
         self.notes = []
+        self.cand_forms = {}
+        self.lexicon = None
         t0 = time.perf_counter()
         self._load_curated()
         self._build_packages()
@@ -555,6 +742,8 @@ class CapabilityIndex:
         self._build_engine()
         self._build_curated()
         self._discover_snapshots()
+        self._apply_overlays()
+        self._dedupe_notes()
         self.build_seconds = round(time.perf_counter() - t0, 3)
         self._build_lexicon()
 
@@ -607,11 +796,15 @@ class CapabilityIndex:
             for fam, st in status.items():
                 if fam not in FAMILIES:
                     continue
-                rec["members"].append({
-                    "landscape": "curated", "family": fam, "tool": st.get("member"),
-                    "status": st.get("status"), "equivalence": st.get("equivalence"),
-                    "frame": st.get("frame"), "curated_id": cid,
-                })
+                member = {"landscape": "curated", "family": fam, "tool": st.get("member"),
+                          "status": st.get("status"), "equivalence": st.get("equivalence"),
+                          "frame": st.get("frame"), "curated_id": cid}
+                fix = CURATED_FAMILY_FIX.get((cid, fam))
+                if fix:                                    # 2-R80 curated-layer correction
+                    member.update({"tool": fix["member"], "equivalence": fix["equivalence"],
+                                   "status": fix["status"], "note": fix["note"],
+                                   "corrected": True})
+                rec["members"].append(member)
             rec["details"].setdefault("curated", []).append({
                 "id": cid, "name": c.get("name"), "canonical": c.get("canonical"),
                 "note": c.get("note"), "aliased_to": target if target != cid else None,
@@ -639,6 +832,113 @@ class CapabilityIndex:
                     rec["level_census"] = self._census(lv)
                     rec["level_basis"] = ("derived from curated status (protocol 31: as_shipped/by_equivalent "
                                           "-> L1, gap/no_equivalent -> L0); no op-matrix level")
+
+    # ---- 2-R80 overlays: dedupe record, verb x object, member overlay, alpine curated column
+    def _family_programs(self, fam):
+        cache = getattr(self, "_fam_progs", None)
+        if cache is None:
+            cache = self._fam_progs = {}
+        if fam in cache:
+            return cache[fam]
+        d = self._snap.get(("cards", fam)) or self._snap.get(("cards-development", fam))
+        names = set()
+        if d and os.path.isdir(d):
+            names = {n for n in os.listdir(d) if not n.startswith("_") and os.path.isdir(os.path.join(d, n))}
+        cache[fam] = names
+        return names
+
+    def _apply_overlays(self):
+        self.overlay_notes = {"verb_object": 0, "member_overlay": 0, "alpine_curated": 0,
+                              "alpine_curated_without": 0, "curated_fix": 0}
+        # (a) verb x object for the records that carry none (curated-only + system candidates)
+        for cid, (verb, obj) in VERB_OBJECT.items():
+            rec = self.caps.get(cid)
+            if not rec or (rec.get("verb") and rec.get("object")):
+                continue
+            rec["verb"] = rec.get("verb") or verb
+            rec["object"] = rec.get("object") or obj
+            rec.setdefault("details", {}).setdefault("overlays", []).append({
+                "kind": "verb_object", "verb": verb, "object": obj,
+                "source": "2-R80 overlay: the curated name / candidate class axis names the pair"})
+            self.overlay_notes["verb_object"] += 1
+        # (b) member overlay: print-file <- cat family
+        for cid, spec in MEMBER_OVERLAY.items():
+            rec = self.caps.get(cid)
+            if not rec:
+                continue
+            cids = rec.setdefault("curated_ids", [])
+            if spec["curated_id"] not in cids:
+                cids.append(spec["curated_id"])
+            rec.setdefault("curated_canonical", {})[spec["curated_id"]] = spec["canonical"]
+            rec.setdefault("curated_names", {})[spec["curated_id"]] = spec["name"]
+            for fam in FAMILIES:
+                progs = self._family_programs(fam)
+                for name in spec["members"]:
+                    if name not in progs:
+                        continue
+                    rec["members"].append({
+                        "landscape": "curated", "family": fam, "tool": name,
+                        "status": "as_shipped" if name == spec["canonical"] else "by_equivalent",
+                        "equivalence": "full" if name == spec["canonical"] else "partial",
+                        "frame": "member-overlay", "curated_id": spec["curated_id"],
+                        "note": spec["source"],
+                    })
+                    self.program_index[name].add(cid)
+                    self.overlay_notes["member_overlay"] += 1
+            rec.setdefault("details", {}).setdefault("overlays", []).append({
+                "kind": "member_overlay", "canonical": spec["canonical"], "members": spec["members"],
+                "source": spec["source"],
+                "rule": "family gets the member when the family snapshot ships the program (cards dir)"})
+        # (c) alpine column for the curated 89: curated member names ∩ alpine snapshot names
+        for brid, c in self.bridges.items():
+            target = self.alias.get(brid, brid)
+            rec = self.caps.get(target)
+            if not rec:
+                continue
+            if any(m.get("landscape") == "curated" and m.get("family") == "alpine" for m in rec["members"]):
+                continue
+            eq_by_name = {}
+            for m in (c.get("members") or []):
+                if m.get("name"):
+                    eq_by_name.setdefault(m["name"], m.get("equivalence") or "partial")
+            names = []
+            if c.get("canonical"):
+                names.append(c["canonical"])
+                eq_by_name.setdefault(c["canonical"], "full")
+            names += [m.get("name") for m in (c.get("members") or []) if m.get("name")]
+            progs = self._family_programs("alpine")
+            hits = [n for n in dict.fromkeys(names) if n in progs]
+            if not hits:
+                self.overlay_notes["alpine_curated_without"] += 1
+                continue
+            tool = c["canonical"] if c.get("canonical") in hits else hits[0]
+            status = "as_shipped" if tool == c.get("canonical") else "by_equivalent"
+            rec["members"].append({
+                "landscape": "curated", "family": "alpine", "tool": tool, "status": status,
+                "equivalence": eq_by_name.get(tool, "full"), "frame": "alpine-derived",
+                "curated_id": brid,
+                "note": "alpine derived: curated member name present in the alpine snapshot (594 cards); "
+                        "no alpine column in CAP-gaps"})
+            self.overlay_notes["alpine_curated"] += 1
+            lv = rec.setdefault("levels", {})
+            if "alpine" not in lv:
+                lv["alpine"] = {"level": "L1", "status": status}
+                rec["level_census"] = self._census(lv)
+            rec.setdefault("details", {}).setdefault("overlays", []).append({
+                "kind": "alpine_curated", "tool": tool, "status": status, "curated_id": brid,
+                "source": "curated bridge member names ∩ alpine snapshot program names"})
+        self.overlay_notes["curated_fix"] = len(CURATED_FAMILY_FIX)
+
+    def _dedupe_notes(self):
+        for cid, note in DEDUPE_NOTES.items():
+            rec = self.caps.get(cid)
+            if not rec:
+                continue
+            rec["dedupe"] = note
+            have = {a["id"] for a in rec.get("aliases", [])}
+            for merged in note.get("merged", []):
+                if merged not in have:
+                    rec.setdefault("aliases", []).append({"id": merged, "reason": note["reason"]})
 
     # ---- packages (2-R73)
     def _build_packages(self):
@@ -813,15 +1113,22 @@ class CapabilityIndex:
                 rec = self.caps[cid]
                 if "system" not in rec["landscapes"]:
                     rec["landscapes"].append("system")
+                cls_ = classes.get((cand.get("classes") or [None])[0], {})
+                forms = self._candidate_forms(cls_.get("class"), _tool_names(cls_))
+                self.cand_forms[cid] = forms
                 rec.setdefault("details", {}).setdefault("system_candidate", []).append({
                     "design": cand.get("design"), "class": (cand.get("classes") or [None])[0],
-                    "status": cand.get("status")})
+                    "status": cand.get("status"), "forms": forms,
+                    "form_status": ("forms from SYSTEM-enumerators.json (protocol 33)"
+                                    if forms else "unknown (no enumerator for the class)")})
                 continue
             cls_ = classes.get((cand.get("classes") or [None])[0], {})
             rec = self._rec(cid)
             rec.update({"verb": None, "object": None, "domain": "system",
                         "definition": cls_.get("axis", ""), "status": "candidate:" + str(cand.get("design"))})
             rec["landscapes"].append("system")
+            forms = self._candidate_forms(cls_.get("class"), _tool_names(cls_))
+            self.cand_forms[cid] = forms
             rec["details"]["system_candidate"] = [{
                 "design": cand.get("design"), "status": cand.get("status"),
                 "class": cls_.get("class"), "group": cls_.get("group"), "axis": cls_.get("axis"),
@@ -829,6 +1136,9 @@ class CapabilityIndex:
                 "families_evidenced": cls_.get("families_evidenced"),
                 "level_by_group": cls_.get("level_by_group"), "tools": cls_.get("tools"),
                 "evidence": cls_.get("evidence"),
+                "forms": forms,
+                "form_status": ("forms from SYSTEM-enumerators.json (protocol 33)"
+                                if forms else "unknown (no enumerator for the class)"),
             }]
             for g, tools_ in (cls_.get("tools") or {}).items():
                 for t_ in tools_:
@@ -840,6 +1150,54 @@ class CapabilityIndex:
                                     "source": "CAPCENSUS-system.json"})
             rec["level_basis"] = ("candidate: design status of the correspondence class "
                                   "(designed/partial/unknown); no level claimed")
+
+    def _load_enumerators(self):
+        if getattr(self, "_enumerators", None) is not None:
+            return self._enumerators
+        p = os.path.join(self.base, "SYSTEM-enumerators.json")
+        en = []
+        if os.path.exists(p):
+            try:
+                en = json.load(open(p)).get("enumerators") or []
+            except Exception:
+                en = []
+        self._enumerators = en
+        return en
+
+    def _candidate_forms(self, cls_name, tools=None):
+        """Concrete forms per family for a system correspondence class, from the protocol 33
+        enumerator census (SYSTEM-enumerators.json: cmd + families + classes).  Ranked enumerable ->
+        attributable -> observable -> derived, non-root before root, a class-known tool first, a
+        single command before a compound one, then catalogue order."""
+        out = defaultdict(list)
+        if not cls_name:
+            return {}
+        toolset = set(tools or [])
+        for idx_, e in enumerate(self._load_enumerators()):
+            if e.get("primary_class") != cls_name and cls_name not in (e.get("classes") or []):
+                continue
+            cmd = e.get("cmd") or ""
+            if not cmd:
+                continue
+            head = None
+            for tok in cmd.split():
+                if not tok.startswith("-") and not re.match(r"^[A-Z_]+=", tok):
+                    head = os.path.basename(tok.rstrip(";"))
+                    break
+            for fam in e.get("families") or []:
+                if fam in FAMILIES:
+                    out[fam].append({"form": cmd, "enumerator": e.get("id"), "mode": e.get("mode"),
+                                     "root": bool(e.get("root")), "man": e.get("man"),
+                                     "package": e.get("package"), "order": idx_,
+                                     "parts": cmd.count(";") + 1, "head": head,
+                                     "tool": (head in toolset) if toolset else True,
+                                     "primary": e.get("primary_class") == cls_name})
+        rank = {"enumerable": 0, "attributable": 1, "observable": 2, "derived": 3, "absent": 4}
+        for fam, rows in out.items():
+            rows.sort(key=lambda r: (not r["primary"], rank.get(r.get("mode"), 5),
+                                     r.get("root", False), not r.get("tool"), r["parts"],
+                                     r["order"], r["form"]))
+        return {f: rows[:4] for f, rows in out.items()}
 
     # ---- programs (2-R75)
     def _build_programs(self):
@@ -1072,6 +1430,43 @@ class CapabilityIndex:
         for t, c in df.items():
             self.idf[t] = math.log(1.0 + n / (1.0 + c))
         self.idf_default = math.log(1.0 + n)
+        # ---- 2-R80 paraphrase lexicon: token evidence per capability derived from the T7
+        # intent_example claims (built by capability_lexicon.py).  A second idf-weighted document
+        # per capability, scored exactly like the definition overlap.
+        self.para_tokens, self.para_idf = {}, {}
+        self.para_idf_sum = {}
+        self.para_idf_default = self.idf_default
+        self.lexicon = None
+        self.lexicon_info = {"loaded": False}
+        if self.use_lexicon and os.path.exists(LEXICON):
+            try:
+                lx = json.load(open(LEXICON))
+            except Exception:
+                lx = None
+            if lx and lx.get("capabilities"):
+                self.lexicon = lx
+                pfc = Counter()
+                for cid, v in lx["capabilities"].items():
+                    if cid not in self.caps:
+                        continue
+                    toks = set((v.get("tokens") or {}).keys())
+                    if not toks:
+                        continue
+                    self.para_tokens[cid] = toks
+                    pfc.update(toks)
+                pn = max(1, len(self.para_tokens))
+                for t, c in pfc.items():
+                    self.para_idf[t] = math.log(1.0 + pn / (1.0 + c))
+                self.para_idf_default = math.log(1.0 + pn)
+                self.para_idf_sum = {cid: sum(self.para_idf.get(t, self.para_idf_default) for t in toks)
+                                     for cid, toks in self.para_tokens.items()}
+                self.lexicon_info = {
+                    "loaded": True, "file": "probes/runtime/capability_lexicon.json",
+                    "capabilities": len(self.para_tokens),
+                    "phrases": sum(v.get("n_phrases", 0) for v in lx["capabilities"].values()),
+                    "claims": (lx.get("counts") or {}).get("claims"),
+                    "round": lx.get("round"),
+                }
         # programme name matcher: sort keys longest first for greedy match
         self._prog_names = sorted([p for p in self.program_index if p], key=lambda x: (-len(x), x))
         self._prog_re = {}
@@ -1137,6 +1532,19 @@ class CapabilityIndex:
             inter = qt & self.docs[cid]
             if inter:
                 s += 1.2 * min(1.0, sum(self.idf.get(t, self.idf_default) for t in inter) / den)
+            para_hit = 0.0
+            if self.para_tokens:
+                pt = self.para_tokens.get(cid)
+                if pt:
+                    pinter = qt & pt
+                    if pinter:
+                        # cosine-like: idf mass of the intersection against both vectors, so a
+                        # capability with a broad paraphrase doc does not win on common words
+                        qsum = sum(self.para_idf.get(t, self.para_idf_default) for t in qt) or 1.0
+                        dsum = self.para_idf_sum.get(cid) or 1.0
+                        numer = sum(self.para_idf.get(t, self.para_idf_default) for t in pinter)
+                        para_hit = round(1.4 * min(1.0, numer / math.sqrt(qsum * dsum)), 3)
+                        s += para_hit
             cs = cue_score.get(cid, 0.0)
             if cs:
                 s += min(2.4, cs)
@@ -1163,6 +1571,7 @@ class CapabilityIndex:
                          "parts": {"verb": bool(verb and (verb in q_verbs or stem(verb) in qt)),
                                    "object": bool(obj and (obj in q_objs or stem(obj) in qt)),
                                    "overlap": round(len(inter) / max(1, len(qt)), 2) if qt else 0.0,
+                                   "paraphrase": para_hit,
                                    "cues": cue_hits.get(cid, []), "program": pb}})
         rows.sort(key=lambda r: (-r["score"], r["capability"]))
         return rows, {"verbs": sorted(q_verbs), "objects": sorted(q_objs), "programs": progs,
@@ -1336,6 +1745,14 @@ class CapabilityIndex:
                 for impl in self._how_knob(rec, hint):
                     for fam in impl["families"]:
                         per_family[fam].append(impl)
+            if rec.get("details", {}).get("system_candidate"):
+                sc = self._how_candidate(rec)
+                if sc:
+                    basis.append("system enumerators for the correspondence class "
+                                 "(2-R64 SYSTEM-enumerators.json, protocol 33)")
+                for impl in sc:
+                    for fam in impl["families"]:
+                        per_family[fam].append(impl)
         if "programs" in lands and (rec.get("details", {}).get("programs")):
             basis.append("programs census members (2-R75) + card options (schema v1.2)")
             for impl in self._how_census(rec, "programs", hint):
@@ -1352,8 +1769,11 @@ class CapabilityIndex:
                     "implemented_in": d.get("implemented_in"), "evidence": d.get("evidence"),
                     "profiles": rec.get("engine_profiles")}
             per_family["engine"].append(impl)
-        if "curated" in lands and not per_family:
-            basis.append("curated 89 per-family member records (protocol 31)")
+        if "curated" in lands:
+            # 2-R80: curated members are added even when the record also has matrix or census
+            # implementations; _impl_key ranks a matrix / canonical implementation first
+            if not any("curated 89" in b for b in basis):
+                basis.append("curated 89 per-family member records (protocol 31)")
             for impl in self._how_curated(rec):
                 per_family[impl["family"]].append(impl)
 
@@ -1385,15 +1805,25 @@ class CapabilityIndex:
         name = (impl.get("knob_family") or impl.get("tool") or "").lower()
         n_toks = set(stem(t) for t in name.replace("-", " ").split() if t)
         hint_match = 0 if (hint_toks and (n_toks & hint_toks)) else 1
-        if impl.get("landscape") == "system-service":
-            return (STATUS_RANK.get(status, 1), -(0), name)
-        if impl.get("landscape") in ("system-knob", "packages"):
+        land = impl.get("landscape")
+        cm = impl.get("canonical_match")
+        # 2-R80: the leading element is the implementation class so keys from different layers are
+        # comparable: matrix / canonical-curated 0, census canonical 1, census member 2, curated
+        # record 3, candidate-derived enumerator 4.
+        if land == "system-service":
+            return (0, STATUS_RANK.get(status, 1), name)
+        if land in ("system-knob", "packages"):
             order = KNOB_ORDER.get(impl.get("knob_family"), 9)
-            return (hint_match, STATUS_RANK.get(status, 1), -LEVEL_ORDER.get(impl.get("level") or "L0", -1),
-                    order, name)
-        if impl.get("landscape") in ("programs", "development", "curated"):
-            cm = impl.get("canonical_match")
-            return (0, 0 if cm == "curated" else (1 if cm else 2), hint_match, name)
+            return (0, hint_match, STATUS_RANK.get(status, 1),
+                    -LEVEL_ORDER.get(impl.get("level") or "L0", -1), order, name)
+        if land in ("programs", "development"):
+            return (0 if cm == "curated" else (1 if cm else 2), hint_match, name)
+        if land == "curated":
+            return (3, hint_match, name)
+        if land == "system-candidate":
+            mode = {"enumerable": 0, "attributable": 1, "observable": 2, "derived": 3}.get(impl.get("mode"), 4)
+            return (4, 0 if impl.get("form") else 1, mode, 1 if impl.get("root") else 0,
+                    impl.get("rank") or 0, hint_match, name)
         return (0, 0, name)
 
     # ---- how helpers
@@ -1429,6 +1859,34 @@ class CapabilityIndex:
                         "tool": c.get("tool"), "form": c.get("form"), "token": c.get("token"),
                         "kind": c.get("kind"), "status": c.get("status"), "confirm": c.get("confirm"),
                         "template": c.get("form"), "note": c.get("note")})
+        return out
+
+    def _how_candidate(self, rec):
+        """Per-family forms of a system correspondence candidate from the protocol 33 enumerator
+        census; families with no enumerator are marked unknown, not silently dropped."""
+        cid = rec["capability"]
+        forms = self.cand_forms.get(cid) or {}
+        det = (rec.get("details", {}).get("system_candidate") or [{}])[0]
+        fams = {m.get("family") for m in rec["members"]
+                if m.get("landscape") == "system-candidate" and m.get("family")}
+        for f in (det.get("families_evidenced") or []):
+            if f in FAMILIES:
+                fams.add(f)
+        out = []
+        for fam in sorted(fams, key=lambda f: FAMILIES.index(f) if f in FAMILIES else 99):
+            rows = forms.get(fam) or []
+            if not rows:
+                out.append({"landscape": "system-candidate", "families": [fam], "tool": None, "form": None,
+                            "template": None, "status": "unknown", "mode": None, "root": None,
+                            "note": "no enumerator for this family in SYSTEM-enumerators.json"})
+                continue
+            for i, r in enumerate(rows[:2]):
+                cmd = r["form"]
+                tool = os.path.basename(cmd.split()[0].rstrip(";")) if cmd.split() else None
+                out.append({"landscape": "system-candidate", "families": [fam], "tool": tool, "form": cmd,
+                            "template": cmd, "status": "candidate:" + str(det.get("design")),
+                            "mode": r.get("mode"), "root": r.get("root"), "rank": i,
+                            "enumerator": r.get("enumerator"), "man": r.get("man"), "note": None})
         return out
 
     def _how_knob(self, rec, hint):
@@ -1613,14 +2071,25 @@ class CapabilityIndex:
         for cid, rec in self.caps.items():
             for l in rec["landscapes"]:
                 by_land[l] += 1
-        return {"capabilities": len(self.caps), "by_landscape": dict(by_land),
-                "with_members": sum(1 for r in self.caps.values() if r["members"]),
-                "members_total": sum(len(r["members"]) for r in self.caps.values()),
-                "aliases": len(self.alias) + sum(len(r.get("aliases", [])) for r in self.caps.values()),
-                "build_seconds": getattr(self, "build_seconds", None)}
+        alias_ids = set(self.alias) | {a["id"] for r in self.caps.values() for a in r.get("aliases", [])}
+        out = {"capabilities": len(self.caps), "by_landscape": dict(by_land),
+               "with_members": sum(1 for r in self.caps.values() if r["members"]),
+               "members_total": sum(len(r["members"]) for r in self.caps.values()),
+               "aliases": len(alias_ids),
+               "aliases_in_map": len(self.alias),
+               "deduped": {cid: r["dedupe"]["merged"] or [cid] for cid, r in self.caps.items() if r.get("dedupe")},
+               "overlays": getattr(self, "overlay_notes", {}),
+               "lexicon": getattr(self, "lexicon_info", {"loaded": False}),
+               "build_seconds": getattr(self, "build_seconds", None)}
+        return out
 
 
 # --------------------------------------------------------------------------- helpers
+
+
+def _tool_names(cls_):
+    """Flat tool-name list of a system correspondence class (tools is {init-group: [names]})."""
+    return [t for ts in ((cls_ or {}).get("tools") or {}).values() for t in ts]
 
 
 def _compact_pkg_cell(c):

@@ -18,7 +18,9 @@ Design and numbers: `docs/2-research/2-R35-runtime-slot-fill.md`. Graph: protoco
 | `runtime_eval.py` | prompt + per-turn llguidance schema (H-grammar), engine run via `engine-matrix runtime`, scoring, ablations, `grammacheck` by-construction checks, summary |
 | `gap_analysis.py` | vocabulary-gap quantification (eval-set and graph level) + same-short-form short-label proposals |
 | `hooks.py` | H-tok token counts (`engine-matrix tokcount`), H-spec prompt-lookup headroom, hook summary |
-| `capability.py` | **capability query (2-R79)** — deterministic `resolve` / `intent` / `how` / `levels` / `list` / `eval` over the protocol 34 capability layer (CAPOP-managers, CAPCENSUS-{programs,system,dev,engine}, curated 89); no model, no embeddings |
+| `capability.py` | **capability query (2-R79)** — deterministic `resolve` / `intent` / `how` / `levels` / `list` / `eval` over the protocol 34 capability layer (CAPOP-managers, CAPCENSUS-{programs,system,dev,engine}, curated 89); no model, no embeddings. 2-R80 adds the overlays (dedupe record, verb×object for curated-only/candidate records, print-file cat family, macOS shasum, alpine curated column, candidate forms from SYSTEM-enumerators) and scores the paraphrase lexicon |
+| `capability_lexicon.py` | **capability paraphrase lexicon builder (2-R80)** — deterministic, no model: reads the T7 `intent_example` claims (nl2bash, tldr, cheat-sheets, navi-cheats, unixman), maps the command's program/subcommand to a capability id, keeps the NL phrasing when it names the capability → `capability_lexicon.json` |
+| `capability_lexicon.json` | the built lexicon (2-R80, 153 capabilities / 2,121 phrasings / 152,056 claims read); read by `capability.py` at index build |
 | `capability_cases.py` | the 76-case capability intent set (22 NL, 25 program-shaped, 25 held-out paraphrases, 4 abstain controls) with the expected id and per-family top implementation |
 | `capability_eval.py` | scores the capability query: hit@1/@3, abstain, how accuracy per family, e2e, latency → `RUNTIME-capability-{results.jsonl,summary.json}` |
 
@@ -57,6 +59,14 @@ python3 probes/runtime/capability.py resolve capability:install-package --json -
 python3 probes/runtime/capability.py how capability:install-package --family ubuntu
 python3 probes/runtime/capability.py levels capability:install-package
 python3 probes/runtime/capability.py eval --write
+```
+
+Capability paraphrase lexicon (2-R80, deterministic, no model; rebuild after the claims store changes):
+
+```sh
+python3 probes/runtime/capability_lexicon.py --write                 # -> capability_lexicon.json (~10 s)
+python3 probes/runtime/capability_lexicon.py --stats                 # per-capability sample phrasings
+python3 probes/runtime/capability.py eval --write                    # re-measure with the lexicon
 ```
 
 Runs write `docs/2-research/data/program-surface/RUNTIME-*.json(l)`; the generated requests, schemas

@@ -100,7 +100,7 @@ def run(write=False, cases=None):
     lat_sorted = sorted(lat)
     p90 = lat_sorted[min(len(lat_sorted) - 1, int(0.9 * len(lat_sorted)))] if lat_sorted else 0.0
     summary = {
-        "schema": "runtime-capability-eval/1", "round": "2-R79",
+        "schema": "runtime-capability-eval/1", "round": "2-R80",
         "index": idx.summary(),
         "index_build_ms": build_ms,
         "cases": {"total": len(rows), "answerable": len(ans), "controls": len(ctrl),
