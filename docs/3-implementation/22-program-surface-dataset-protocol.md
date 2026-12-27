@@ -76,6 +76,15 @@ desktop install would be a superset and is not the frame (documented limitation,
    sandbox pass (macOS seatbelt read-only / no-network) is the only place deny-listed names may be
    invoked, and its captures are kept apart (`help/` ids 11–20, `help_denied.json`;
    `R-PROG-SANDBOX-macos.md`, spec D163).
+   **Failed captures are not help text** (2-R76): a probe that dies from a core-dumping signal
+   (coreutils `timeout` prints `timeout: the monitored command dumped core` on stderr; the shell
+   adds `Segmentation fault` / `Aborted` / `Killed`) or that times out itself (rc 124) is recorded
+   as a failed capture: its `.out` and `.err` are stored empty and `<i>.failed` names the reason.
+   The test is the failure text and rc 124 only — a program may legitimately print usage to stderr
+   and exit 255 (iproute2), so rc ≥ 125 is not a failure. The same rule applies to the sub-command
+   probe (harvest/probe_subcommands.sh) and the macOS host probes (harvest/harvest_macos.py,
+   harvest/subcommands_macos.py). The harness message must never reach a downstream parser (2-R75
+   §6 finding 1: 4,381 card synopses were the message).
 5. **Orphan documentation** (docs not tied to one program) → `os/`: man index, info tree,
    `/usr/share/doc` entries without an owning binary, completions without a binary, package DB
    dumps, descriptions.

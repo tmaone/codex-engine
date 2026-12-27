@@ -64,7 +64,8 @@ From `programs/<name>/meta.json` and the man `.Dd`: `name`, `family`, `snapshot`
 each sentence backed by at least one source span. Source order: package Summary / whatis one-line
 / man NAME `.Nd` / first DESCRIPTION sentence / first help prose line. Deterministic; no model is
 needed where any of the measured channels hits (§4.3). Example: macOS `sort` — NAME line plus the
-first DESCRIPTION sentence.
+first DESCRIPTION sentence. A help capture that is a probe failure message is never a source
+(§4.2, 2-R76): the field stays empty `pending` when no clean channel hits.
 
 ### 2.3 `description` — 400–1000 words, the extractive floor
 
@@ -450,6 +451,19 @@ unattached `os/completions`), info, `/usr/share/doc` (`docdir`), whatis/`apropos
 description. Every file gets a sha256 and a doc id; content is aligned to the dataset file so every
 later span is a line/byte range in a frozen file. Failure: a missing or unreadable form is recorded
 as coverage absent, never a card failure.
+
+**Failed help captures (2-R76).** A help capture whose text is the probe harness's failure message
+(`timeout: the monitored command dumped core`, `Segmentation fault`, `Aborted`, `Killed`,
+`Illegal instruction`, `Floating point exception` — one to three lines) is a **failed capture, not
+help text**: `helptext.load_help`/`parse_help_text` skip it (or return an empty parse), so it never
+becomes synopsis, description prose, usage, option text or a sub-command `short`; a stderr capture
+from a timed-out probe (rc 124) is skipped the same way (rc ≥ 125 is not a criterion: usage printed
+to stderr with exit 255 is real help). The card then derives from the clean sources only (whatis /
+package summary / man NAME and DESCRIPTION); when none exists the help-derived fields stay empty
+`pending` and the card carries `build_stats.help_capture_failed` (count of failed forms) with a
+review note on `synopsis`, `description` and `usage`. Sub-command captures (`subhelp`) apply the
+same rule. A help page that merely mentions one of those words in prose is unaffected (the guard
+only rejects a short capture made of nothing else).
 
 ### 4.3 Stage 2 — deterministic parsers (free)
 

@@ -234,7 +234,8 @@ sub-command nodes; protocol 23 `subcommands[]` is already in place (2-R74).
 1. **4,381 card synopses are the capture-failure message** `timeout: the monitored command dumped
    core.` (and 1,491 are empty or "No help available") — the cards' `has_summary` for failed
    captures is the harness message, not the NAME line. These inflate the "no verb" universe; a
-   cards-store fix is a separate task.
+   cards-store fix is a separate task. **Fixed in 2-R76** (`2-R76-capture-failure-scrub.md`): the
+   four stores + ledger re-migrated, no-verb phrases 12,886 → 8,500, residue 6,746 → 6,745.
 2. **`loginctl`'s short is its generic tagline** ("Send control commands to or query the login
    manager.") on every sub-command node (180 phrases) — the sub-command capture returned the
    parent description.

@@ -1524,6 +1524,8 @@ def build_subcommands(card: dict, ctx: dict, name: str, snap_dir: str):
                 continue
             if len(text.strip()) < 20:
                 continue
+            if helptext.capture_failure(text):      # 2-R76: harness failure message is not help
+                continue
             sha = sha_of(ap)
             if sha in seen_sha:
                 continue

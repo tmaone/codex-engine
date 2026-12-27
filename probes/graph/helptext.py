@@ -20,6 +20,66 @@ import re
 
 HELP_FORMS = ["--help", "-h", "-help", "-?", "--usage", "-H", "help", "h", "?", "usage"]
 
+# 2-R76: a help probe that timed out or died from a signal is a capture FAILURE, not help text.
+# coreutils timeout(1) prints "timeout: the monitored command dumped core" on its stderr when the
+# child dies from a core-dumping signal (rc 132/134/139); the shell leaves "Segmentation fault",
+# "Aborted", "Killed", "Illegal instruction" or "Floating point exception".  The organiser keeps
+# .err next to .out, so without this guard the harness message is read as the program's help,
+# becomes its synopsis/description/usage (4,381 cards across both stores, 2-R75 §6 finding 1).
+# A failure capture is short (1–3 lines) and consists only of such a message: a real help page
+# that merely mentions "killed" in prose is far longer and is never rejected.
+FAILURE_LINE = re.compile(
+    r"^(?:timeout: the monitored command dumped core|Segmentation fault|Aborted|Killed"
+    r"|Illegal instruction|Floating point exception)\b"
+    r"|\bdumped core\b", re.I)
+
+
+def capture_failure(text: str) -> bool:
+    """True when a captured help text is a harness failure message, not help output (2-R76)."""
+    if not text:
+        return False
+    lines = [l.strip() for l in text.replace("\r\n", "\n").replace("\r", "\n").splitlines() if l.strip()]
+    if not lines or len(lines) > 3:
+        return False
+    return any(FAILURE_LINE.search(l) for l in lines)
+
+
+def failed_captures(prog_dir: str) -> list:
+    """The failed help captures of one program: [{n, form, rc, why, file}] (2-R76).
+
+    A capture counts as failed when its stdout/stderr text is the harness failure message, or when
+    the probe timed out (rc 124) without usable stdout.  rc >= 125 is NOT used as a criterion: a
+    program may legitimately exit 255 (iproute2 tools print usage and exit 255) — only the explicit
+    timeout code 124 and the failure text are unambiguous.
+    """
+    out = []
+    hdir = os.path.join(prog_dir, "help")
+    if not os.path.isdir(hdir):
+        return out
+    for n in range(1, len(HELP_FORMS) + 1):
+        texts = {}
+        for ext in ("out", "err"):
+            p = os.path.join(hdir, f"{n}.{ext}")
+            if os.path.isfile(p):
+                try:
+                    texts[ext] = open(p, "rb").read().decode("utf-8", "replace")
+                except Exception:
+                    texts[ext] = ""
+        if not texts:
+            continue
+        rc = _rc(prog_dir, n)
+        why = None
+        if any(capture_failure(t) for t in texts.values()):
+            why = "failure-text"
+        elif rc == 124 and len((texts.get("out") or "").strip()) < 20:
+            why = "timeout"
+        if why:
+            out.append({"n": n, "form": HELP_FORMS[n - 1], "rc": rc, "why": why,
+                        "file": f"programs/{os.path.basename(prog_dir)}/help/{n}.err"
+                                if "err" in texts else f"programs/{os.path.basename(prog_dir)}/help/{n}.out"})
+    return out
+
+
 OPT_LONG = re.compile(r"^(--[A-Za-z][-A-Za-z0-9_]*)(.*)$")
 OPT_SHORT = re.compile(r"^(-[A-Za-z0-9])(.*)$")
 ARG_TOKEN = re.compile(r"^(?:<[^>]+>|\[[^\]]+\]|[A-Z][A-Z0-9_|.<>\[\]-]*)$")
@@ -123,7 +183,13 @@ def _enum_from_desc(desc: str) -> list[str] | None:
 
 
 def parse_help_text(text: str) -> dict:
-    """Parse one help capture. Returns {options, usage, prose, tagline, n_option_lines}."""
+    """Parse one help capture. Returns {options, usage, prose, tagline, n_option_lines}.
+
+    A capture that is a harness failure message (2-R76) parses to an empty result with
+    `capture_failed: True` — never to prose/synopsis text."""
+    if capture_failure(text):
+        return {"options": [], "usage": [], "prose": [], "tagline": "", "n_option_lines": 0,
+                "noise": 0, "capture_failed": True}
     lines = text.splitlines()
     options = []
     usage = []
@@ -213,7 +279,12 @@ def parse_help_text(text: str) -> dict:
 
 
 def load_help(prog_dir: str) -> dict | None:
-    """Pick the best help capture of one program. Returns the parse plus argv/rc/path."""
+    """Pick the best help capture of one program. Returns the parse plus argv/rc/path.
+
+    2-R76: a capture that is a harness failure message (timeout/core-dump) is skipped — the
+    organiser keeps the probe's .err, and the message must never be read as the program's help
+    prose.  A stderr capture from a timed-out probe (rc 124) is skipped as well; rc >= 125 is not
+    used (programs legitimately exit 255 after printing usage)."""
     best = None
     for n in range(1, len(HELP_FORMS) + 1):
         for ext in ("out", "err"):
@@ -226,7 +297,12 @@ def load_help(prog_dir: str) -> dict | None:
                 continue
             if len(text.strip()) < 20:
                 continue
+            if capture_failure(text):
+                continue
+            rc = _rc(prog_dir, n)
             parsed = parse_help_text(text)
+            if rc == 124 and ext == "err":
+                continue
             score = (len(parsed["options"]), -parsed.get("noise", 0), 1 if parsed["usage"] else 0, len(text))
             rec = dict(parsed, argv=HELP_FORMS[n - 1], rc=_rc(prog_dir, n), path=p,
                        rel=f"programs/{os.path.basename(prog_dir)}/help/{n}.{ext}",
@@ -242,7 +318,8 @@ def _rc(prog_dir: str, n: int):
     p = os.path.join(prog_dir, "help", f"{n}.rc")
     if os.path.isfile(p):
         try:
-            return int(open(p).read().strip())
+            # the organiser writes "132 --help" (rc, then the probed form) — take the rc token
+            return int(open(p).read().strip().split()[0])
         except Exception:
             return None
     return None

@@ -33,6 +33,26 @@ SUB_FORMS = ['--help', '-h', 'help']          # index 1..3; 'help' -> argv [prog
 OUT_CAP = 256 * 1024
 TIMEOUT_S = 1.0
 WORKERS = 6
+
+# 2-R76: a probe that timed out or died from a signal is a capture FAILURE, not help text
+# (coreutils timeout prints "timeout: the monitored command dumped core"; the shell adds
+# "Segmentation fault" / "Aborted" / "Killed").  Stored empty + <i>.failed marker instead.
+CAPTURE_FAILURE_RE = re.compile(
+    rb'(?im)^\s*(?:timeout: the monitored command dumped core|Segmentation fault|Aborted|Killed'
+    rb'|Illegal instruction|Floating point exception)\b|\bdumped core\b')
+
+
+def capture_failed(rc, out_b, err_b):
+    """True when a help probe failed (timeout / signal death) or left only a harness message.
+
+    Only rc 124 (the probe's own timeout) and the failure TEXT are criteria: a program may
+    legitimately print usage to stderr and exit 255 (iproute2), so rc >= 125 is not a failure."""
+    if rc == 124:
+        return True
+    for b in (out_b or b'', err_b or b''):
+        if b and len(b.splitlines()) <= 3 and CAPTURE_FAILURE_RE.search(b):
+            return True
+    return False
 LOCALE = 'en_US.UTF-8'
 ENV_KEYS = ['PATH', 'LC_ALL', 'LANG', 'TMPDIR', 'MANPAGER']
 MANPAGER = 'cat'
@@ -184,8 +204,18 @@ def probe_argv_set(prober, progname, prog_path, subs, outdir, depth, exclude=Non
                 txt = out_b
                 if err_b:
                     txt = out_b + (b'\n' if out_b and not out_b.endswith(b'\n') else b'') + err_b
-                with open(os.path.join(d, f'{i}.txt'), 'wb') as fo:
-                    fo.write(txt)
+                # 2-R76: a failed capture (timeout / signal death / harness message) is stored as
+                # an empty capture with an <i>.failed marker — never as help text.
+                if capture_failed(rc, out_b, err_b):
+                    out_b = err_b = txt = b''
+                    for suffix in ('.out', '.err', '.txt'):
+                        with open(os.path.join(d, f'{i}{suffix}'), 'wb') as fo:
+                            fo.write(b'')
+                    with open(os.path.join(d, f'{i}.failed'), 'w') as fo:
+                        fo.write(f'capture-failed rc={rc} (signal/timeout or failure text; 2-R76)\n')
+                else:
+                    with open(os.path.join(d, f'{i}.txt'), 'wb') as fo:
+                        fo.write(txt)
                 with open(os.path.join(d, f'{i}.rc'), 'w') as fo:
                     fo.write(f'{rc} {form}\n')
                 forms_meta.append({

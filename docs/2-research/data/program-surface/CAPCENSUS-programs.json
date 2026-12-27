@@ -2,7 +2,7 @@
  "schema": "capcensus-programs/1",
  "round": "2-R75",
  "protocol": "34 (v0.1 §4-§5)",
- "generated_at": "2026-12-27T00:58:27Z",
+ "generated_at": "2026-12-27T02:50:59Z",
  "sources": {
   "ledger": "data/claims/claims.db",
   "predicates": [
@@ -32,7 +32,7 @@
  },
  "census": {
   "universe": {
-   "phrases": 29767,
+   "phrases": 25381,
    "subcommand_nodes_with_short": 4775,
    "subcommand_nodes": 8381,
    "subcommand_nodes_without_short": 3606,
@@ -41,7 +41,7 @@
    "program_names_distinct": 7088,
    "extracted_candidates": 16881,
    "distinct_verb_object_pairs": 471,
-   "no_verb_phrases": 12886,
+   "no_verb_phrases": 8500,
    "verb_lexicon": 35,
    "object_lexicon": 29
   },
@@ -54,19 +54,19 @@
   "covered": {
    "classes": 53,
    "classes_pct": 100.0,
-   "members_pairs": 5094,
-   "programs_distinct": 1792,
+   "members_pairs": 5095,
+   "programs_distinct": 1793,
    "programs_pct": 25.3,
    "families": 9,
-   "candidates_mapped": 10135,
+   "candidates_mapped": 10136,
    "candidates_pct": 60.0,
-   "phrase_pct": 34.0
+   "phrase_pct": 39.9
   },
   "residue": {
-   "candidate_occurrences": 6746,
+   "candidate_occurrences": 6745,
    "candidate_pct": 40.0,
    "distinct_pairs": 382,
-   "no_verb_phrases": 12886,
+   "no_verb_phrases": 8500,
    "top_pairs": [
     {
      "pair": "list:unspecified",
@@ -171,10 +171,6 @@
    ],
    "top_unparsed": [
     {
-     "phrase": "timeout: the monitored command dumped core.",
-     "count": 4381
-    },
-    {
      "phrase": "Send control commands to or query the login manager.",
      "count": 180
     },
@@ -217,6 +213,10 @@
     {
      "phrase": "Options.",
      "count": 43
+    },
+    {
+     "phrase": "Vi IMproved, a programmer's text editor. Vim is a text edito",
+     "count": 39
     }
    ]
   },
@@ -226,7 +226,7 @@
    "note": "L0 cell = the family's card set holds no program with that verb x object phrase; an evidence-negative, not a claim that no program does it"
   },
   "levels": {
-   "L1": 4020,
+   "L1": 4021,
    "L2": 1074,
    "L0_cells": 19,
    "L3": 0,
@@ -12736,7 +12736,7 @@
      "file"
     ]
    ],
-   "candidates": 534,
+   "candidates": 535,
    "members": [
     {
      "program": "busybox",
@@ -14544,6 +14544,16 @@
      "tokens": []
     },
     {
+     "program": "xcdiagnose",
+     "family": "macos",
+     "kinds": [
+      "summary"
+     ],
+     "level": "L1",
+     "sub_options": 0,
+     "tokens": []
+    },
+    {
      "program": "xcodeproj",
      "family": "macos",
      "kinds": [
@@ -15740,7 +15750,7 @@
      "tokens": []
     }
    ],
-   "n_members": 294,
+   "n_members": 295,
    "evidence_sample": [
     {
      "program": "busybox",
@@ -15953,7 +15963,7 @@
      "phrase": "Generate a core file of a running program. Generate core dumps of one or more running programs with process IDs pid1, pi"
     }
    ],
-   "n_programs": 127,
+   "n_programs": 128,
    "families": [
     "ubuntu",
     "debian",
@@ -15967,7 +15977,7 @@
    ],
    "kinds": {
     "subcommand": 20,
-    "summary": 276
+    "summary": 277
    },
    "by_family": {
     "ubuntu": {
@@ -16020,9 +16030,9 @@
     },
     "macos": {
      "level": "L2",
-     "members": 39,
+     "members": 40,
      "L2": 11,
-     "L1": 28
+     "L1": 29
     }
    }
   },
@@ -68540,10 +68550,10 @@
   }
  ],
  "residue": {
-  "candidate_occurrences": 6746,
+  "candidate_occurrences": 6745,
   "candidate_pct": 40.0,
   "distinct_pairs": 382,
-  "no_verb_phrases": 12886,
+  "no_verb_phrases": 8500,
   "top_pairs": [
    {
     "pair": "list:unspecified",
@@ -68648,10 +68658,6 @@
   ],
   "top_unparsed": [
    {
-    "phrase": "timeout: the monitored command dumped core.",
-    "count": 4381
-   },
-   {
     "phrase": "Send control commands to or query the login manager.",
     "count": 180
    },
@@ -68694,6 +68700,10 @@
    {
     "phrase": "Options.",
     "count": 43
+   },
+   {
+    "phrase": "Vi IMproved, a programmer's text editor. Vim is a text edito",
+    "count": 39
    }
   ]
  },
@@ -68823,5 +68833,5 @@
   ],
   "note": "a reuse-89 class keeps the CAP id verbatim; a new class is additive (protocol 34 §1.1 collision rule). Curated classes not reused here stay defined but carry no member in this census."
  },
- "seconds": 13.4
+ "seconds": 14.0
 }

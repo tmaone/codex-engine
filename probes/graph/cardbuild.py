@@ -284,6 +284,12 @@ def build_card(snap_dir: str, name: str, snapshot: str, family: str, syn: Syn, w
 
     # ---------------- help capture ----------------
     hlp = helptext.load_help(prog_dir)
+    # 2-R76: failed captures (timeout / signal death, harness message on stderr) are recorded on
+    # the card instead of being parsed as help; when no usable capture is left the card carries
+    # the flag help_capture_failed and its synopsis/description/usage stay empty (pending).
+    n_failed = len(helptext.failed_captures(prog_dir))
+    if n_failed:
+        stats["help_capture_failed"] = n_failed
     if hlp:
         stats["help_used"] = True
         help_rel = hlp["rel"]

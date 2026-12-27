@@ -1,0 +1,758 @@
+{
+ "schema": "capscrub-v1",
+ "round": "2-R76",
+ "date": "2026-12-27",
+ "protocol": "22 §4 item 4 (help capture), 23 §2.2/§4.2 (synopsis/description sources, failed captures)",
+ "pollution": {
+  "signature": "timeout: the monitored command dumped core",
+  "cause": "harvest/in_container.sh help sweep: `timeout -k 2 1 <prog> <form>` -> the child died from a core-dumping signal (SIGILL 132, SIGABRT 134, SIGSEGV 139, SIGXFSZ 153); coreutils timeout wrote 'timeout: the monitored command dumped core' to help/<n>.err, help/<n>.out stayed empty. probes/graph/helptext.load_help() accepted .err captures >= 20 chars, so the message was parsed as the program's help prose and became synopsis, description and usage (no man/whatis/pkgdesc existed for these programs: lib*.so, libexec helpers, binfmt wrappers).",
+  "before": {
+   "data/cards": {
+    "cards": 12877,
+    "polluted_cards": 1729,
+    "by_family": {
+     "arch": 637,
+     "fedora": 654,
+     "opensuse": 438
+    },
+    "strings_by_field": {
+     "description.value.sentences[].text": 1729,
+     "description.value.text": 1729,
+     "synopsis.value.sentences[].sources[].quote": 1729,
+     "synopsis.value.sentences[].text": 1729,
+     "synopsis.value.text": 1729,
+     "usage.value.text": 1729
+    },
+    "cards_by_field": {
+     "description.value.sentences[].text": 1729,
+     "description.value.text": 1729,
+     "synopsis.value.sentences[].sources[].quote": 1729,
+     "synopsis.value.sentences[].text": 1729,
+     "synopsis.value.text": 1729,
+     "usage.value.text": 1729
+    }
+   },
+   "data/cards-development": {
+    "cards": 13586,
+    "polluted_cards": 2652,
+    "by_family": {
+     "arch": 800,
+     "fedora": 1312,
+     "opensuse": 540
+    },
+    "strings_by_field": {
+     "description.value.sentences[].text": 2652,
+     "description.value.text": 2652,
+     "synopsis.value.sentences[].sources[].quote": 2652,
+     "synopsis.value.sentences[].text": 2652,
+     "synopsis.value.text": 2652,
+     "usage.value.text": 2652
+    },
+    "cards_by_field": {
+     "description.value.sentences[].text": 2652,
+     "description.value.text": 2652,
+     "synopsis.value.sentences[].sources[].quote": 2652,
+     "synopsis.value.sentences[].text": 2652,
+     "synopsis.value.text": 2652,
+     "usage.value.text": 2652
+    }
+   },
+   "total_polluted_cards": 4381,
+   "fields_per_card": [
+    "synopsis.value.text",
+    "synopsis.value.sentences[].text",
+    "synopsis.value.sentences[].sources[].quote",
+    "description.value.text",
+    "description.value.sentences[].text",
+    "usage.value.text"
+   ],
+   "other_fields_checked_clean": {
+    "options[]..description": 0,
+    "options[].label": 0,
+    "options[].forms[].form": 0,
+    "subcommands[].short": 0,
+    "subcommands[].description": 0,
+    "subcommands[].options[].description": 0,
+    "inputs/outputs/outcome": 0
+   },
+   "other_signatures_checked": {
+    "Segmentation fault (standalone capture)": 0,
+    "Aborted (standalone)": 0,
+    "Killed (standalone)": 0,
+    "timed out as whole help": 0,
+    "note": "'aborted'/'killed'/'timed out'/'core dumped' in ordinary prose (man pages: mcheck, wait, systemd-analyze, timeout) are legitimate and untouched"
+   },
+   "raw_capture_source": {
+    "data/programs": {
+     "arch-arm64-2026-12-26": {
+      "programs_with_failed_help": 649,
+      "files": 6430,
+      "by_stream": {
+       "err": 6430
+      },
+      "rc": {
+       "132": 6410,
+       "153": 13,
+       "139": 3,
+       "134": 4
+      }
+     },
+     "fedora-45-arm64-2026-12-26": {
+      "programs_with_failed_help": 665,
+      "files": 6575,
+      "by_stream": {
+       "err": 6575
+      },
+      "rc": {
+       "132": 6360,
+       "139": 181,
+       "153": 30,
+       "134": 4
+      }
+     },
+     "nixos-26.11-arm64-2026-12-26": {
+      "programs_with_failed_help": 7,
+      "files": 30,
+      "by_stream": {
+       "err": 30
+      },
+      "rc": {
+       "124": 1,
+       "153": 26,
+       "139": 3
+      }
+     },
+     "opensuse-tumbleweed-arm64-2026-12-26": {
+      "programs_with_failed_help": 447,
+      "files": 4438,
+      "by_stream": {
+       "err": 4438
+      },
+      "rc": {
+       "132": 4400,
+       "153": 37,
+       "134": 1
+      }
+     }
+    },
+    "data/development": {
+     "arch-arm64-2026-12-26": {
+      "programs_with_failed_help": 813,
+      "files": 8061,
+      "by_stream": {
+       "err": 8061
+      },
+      "rc": {
+       "132": 8040,
+       "153": 17,
+       "139": 3,
+       "134": 1
+      }
+     },
+     "fedora-45-arm64-2026-12-26": {
+      "programs_with_failed_help": 1327,
+      "files": 13169,
+      "by_stream": {
+       "err": 13169
+      },
+      "rc": {
+       "132": 12770,
+       "139": 353,
+       "153": 35,
+       "134": 10,
+       "124": 1
+      }
+     },
+     "nixos-26.11-arm64-2026-12-26": {
+      "programs_with_failed_help": 7,
+      "files": 31,
+      "by_stream": {
+       "err": 31
+      },
+      "rc": {
+       "153": 28,
+       "139": 3
+      }
+     },
+     "opensuse-tumbleweed-arm64-2026-12-26": {
+      "programs_with_failed_help": 550,
+      "files": 5468,
+      "by_stream": {
+       "err": 5468
+      },
+      "rc": {
+       "132": 5420,
+       "153": 47,
+       "134": 1
+      }
+     }
+    }
+   },
+   "docs_records": {
+    "data/docs": {
+     "records": 72742,
+     "records_with_signature": 0
+    },
+    "data/docs-development": {
+     "records": 102223,
+     "records_with_signature": 0
+    }
+   },
+   "ledger_claims": {
+    "cards": {
+     "claims": 5187,
+     "by_predicate": {
+      "has_summary": 1729,
+      "has_description": 1729,
+      "has_usage": 1729
+     }
+    },
+    "cards-development": {
+     "claims": 7956,
+     "by_predicate": {
+      "has_summary": 2652,
+      "has_description": 2652,
+      "has_usage": 2652
+     }
+    },
+    "subcommands": {
+     "claims": 0,
+     "by_predicate": {}
+    },
+    "docs": {
+     "claims": 0,
+     "by_predicate": {}
+    },
+    "docs-development": {
+     "claims": 0,
+     "by_predicate": {}
+    },
+    "capability-census": {
+     "claims": 0,
+     "by_predicate": {}
+    }
+   }
+  },
+  "capability_census_impact_before": {
+   "residue_no_verb_phrase": {
+    "phrase": "timeout: the monitored command dumped core.",
+    "count": 4381
+   }
+  }
+ },
+ "fix": {
+  "place": "parse level (single choke point) + builder flag; capture level for future harvests",
+  "parse_guard": {
+   "file": "probes/graph/helptext.py",
+   "functions": [
+    "capture_failure(text)",
+    "failed_captures(prog_dir)",
+    "parse_help_text() early return",
+    "load_help() skips failure captures and rc-124 stderr",
+    "_rc() parses 'N form' rc files"
+   ],
+   "signatures": [
+    "timeout: the monitored command dumped core",
+    "Segmentation fault",
+    "Aborted",
+    "Killed",
+    "Illegal instruction",
+    "Floating point exception"
+   ],
+   "rule": "a capture of 1–3 lines made only of such a message is a failed capture; rc 124 (probe timeout) stderr is skipped; rc >= 125 is NOT used (usage + exit 255 is real help)"
+  },
+  "builder": {
+   "file": "probes/graph/cardbuild.py + cards/build_cards.py",
+   "flag": "build_stats.help_capture_failed (count of failed forms, present only when > 0)",
+   "note": "review.note 'help capture failed (timeout/core-dump signature, 2-R76): ...' appended on synopsis, description, usage provenance when no usable help remains"
+  },
+  "subcommand_guard": "cards/cardlib.py build_subcommands: helptext.capture_failure(text) skips a failed subhelp capture",
+  "re_derivation_order": [
+   "whatis / package summary (cardbuild.Syn.lookup)",
+   "man NAME line + DESCRIPTION",
+   "clean help prose (other form)",
+   "else empty pending + flag"
+  ],
+  "re_derived": {
+   "data/cards": 34,
+   "data/cards-development": 17,
+   "sources": {
+    "data/cards": {
+     "('man',)": 22,
+     "('man', 'whatis')": 12
+    },
+    "data/cards-development": {
+     "('man',)": 17
+    }
+   },
+   "note": "51 cards (34 baseline, 17 development) whose junk stderr capture is gone now take a clean synopsis from man/whatis; the 4,381 target cards have no man/whatis/doc record and stay empty pending"
+  },
+  "empty_pending": {
+   "data/cards": 1751,
+   "data/cards-development": 2667
+  },
+  "rebuild": {
+   "data/cards": {
+    "cards": 12877,
+    "valid": 12877,
+    "invalid": 0
+   },
+   "data/cards-development": {
+    "cards": 13586,
+    "valid": 13586,
+    "invalid": 0
+   },
+   "aggregate_identical_to_2R74": true,
+   "note": "per-family options/env/config/subcommand/G8 counts of both builds equal the 2-R74 build lines: only the failed-capture cards changed"
+  }
+ },
+ "prevention": {
+  "harvest/in_container.sh": "help_loop: rc + failure-text test after each probe; failed capture -> .out/.err emptied, <i>.failed marker, rc kept",
+  "harvest/vm/in_vm_capture.sh": "no own capture loop — it runs harvest/in_container.sh (the guard applies to the VM sweep unchanged)",
+  "harvest/probe_subcommands.sh": "run_task: same guard for sub-command captures (<fid>.failed)",
+  "harvest/harvest_macos.py": "probe_program: capture_failed(rc, out_b, err_b) -> empty capture + <i>.failed",
+  "harvest/subcommands_macos.py": "probe_argv_set: same guard",
+  "no_reharvest": "VM snapshots were already captured; raw captures untouched (data/programs, data/development); the existing stores were repaired by rebuilding from the same raw data with the parse guard"
+ },
+ "after": {
+  "polluted_cards": {
+   "data/cards": 0,
+   "data/cards-development": 0
+  },
+  "signature_strings_remaining": {
+   "data/cards": {},
+   "data/cards-development": {}
+  },
+  "flagged_cards": {
+   "data/cards": 2165,
+   "data/cards-development": 3533,
+   "with_other_usable_help": {
+    "data/cards": 380,
+    "data/cards-development": 849
+   }
+  },
+  "empty_synopsis_total": {
+   "data/cards": 2494,
+   "data/cards-development": 3363
+  },
+  "cards_mentioning_core_dump_in_clean_man_text": 5
+ },
+ "ledger": {
+  "sources_reset_and_remigrated": [
+   "cards",
+   "cards-development",
+   "subcommands",
+   "capability-census"
+  ],
+  "migrate": {
+   "claims": 372507,
+   "added": 372507,
+   "duplicates": 0,
+   "bytes": 1219523338,
+   "seconds": 144.2
+  },
+  "migrate_dev": {
+   "claims": 467004,
+   "added": 467004,
+   "duplicates": 0,
+   "bytes": 1620263974,
+   "seconds": 226.4
+  },
+  "subcommands": {
+   "claims": 79288,
+   "added": 79288,
+   "duplicates": 0,
+   "bytes": 265487669,
+   "cards_with_subcommands": 716,
+   "subcommand_nodes": 8381,
+   "by_predicate": {
+    "has_field": 8381,
+    "has_option": 65371,
+    "has_summary": 4775,
+    "has_subcommand": 761
+   },
+   "seconds": 82.3
+  },
+  "idempotence": {
+   "subcommands_added": 0,
+   "cards_added": 0,
+   "cards_development_added": 0,
+   "duplicates": {
+    "subcommands": 79288,
+    "cards": 372507,
+    "cards_development": 467004
+   },
+   "seconds": 164.4
+  },
+  "validation_subcommands": {
+   "subcommand_claims": 79288,
+   "by_predicate": {
+    "has_field": 8381,
+    "has_option": 65371,
+    "has_summary": 4775,
+    "has_subcommand": 761
+   },
+   "subject_class": {
+    "program": 79288
+   },
+   "orphans": 0,
+   "errors": 0,
+   "error_samples": []
+  },
+  "parity_cards": {
+   "cards": 12877,
+   "claims": 372507,
+   "reconstructed_ok": 12877,
+   "mismatch": 0,
+   "counts_ok": true,
+   "counts": {
+    "cards": {
+     "store": 12877,
+     "card_meta_claims": 12877
+    },
+    "options": {
+     "store": 152036,
+     "has_option_claims": 152036
+    },
+    "positionals": {
+     "store": 5088,
+     "has_operand_claims": 5088
+    },
+    "env_vars": {
+     "store": 5121,
+     "has_env_claims": 5121
+    },
+    "config_files": {
+     "store": 3250,
+     "has_config_claims": 3250
+    },
+    "references": {
+     "store": 35609,
+     "see_also_claims": 35609
+    },
+    "subcommands": {
+     "store": 3356,
+     "has_subcommand_claims": 3356
+    }
+   },
+   "mismatch_samples": []
+  },
+  "parity_cards_dev": {
+   "cards": 13586,
+   "claims": 467004,
+   "reconstructed_ok": 13586,
+   "mismatch": 0,
+   "counts_ok": true,
+   "counts": {
+    "cards": {
+     "store": 13586,
+     "card_meta_claims": 13586
+    },
+    "options": {
+     "store": 236497,
+     "has_option_claims": 236497
+    },
+    "positionals": {
+     "store": 5085,
+     "has_operand_claims": 5085
+    },
+    "env_vars": {
+     "store": 5165,
+     "has_env_claims": 5165
+    },
+    "config_files": {
+     "store": 2693,
+     "has_config_claims": 2693
+    },
+    "references": {
+     "store": 34090,
+     "see_also_claims": 34090
+    },
+    "subcommands": {
+     "store": 5025,
+     "has_subcommand_claims": 5025
+    }
+   },
+   "mismatch_samples": []
+  },
+  "parity_subcommands": {
+   "source": "subcommands",
+   "claims": 79288,
+   "subjects": 5498,
+   "store_nodes": 8381,
+   "store_subjects": 5498,
+   "store_short": 4775,
+   "store_options": 65371,
+   "store_depth2": 761,
+   "store_nodes_with_options": 5113,
+   "mismatch": 0,
+   "samples": [],
+   "counts": {
+    "subjects": {
+     "store": 5498,
+     "subjects": 5498
+    },
+    "has_summary": {
+     "store": 4775,
+     "claims": 4775
+    },
+    "has_option": {
+     "store": 65371,
+     "claims": 65371
+    },
+    "has_subcommand_depth2": {
+     "store": 761,
+     "claims": 761
+    },
+    "has_field": {
+     "store": 8381,
+     "claims": 8381
+    }
+   },
+   "counts_ok": true
+  },
+  "polluted_claims_after": {
+   "cards": {
+    "claims": 0,
+    "by_predicate": {}
+   },
+   "cards-development": {
+    "claims": 0,
+    "by_predicate": {}
+   },
+   "subcommands": {
+    "claims": 0,
+    "by_predicate": {}
+   },
+   "docs": {
+    "claims": 0,
+    "by_predicate": {}
+   },
+   "docs-development": {
+    "claims": 0,
+    "by_predicate": {}
+   },
+   "capability-census": {
+    "claims": 0,
+    "by_predicate": {}
+   }
+  },
+  "capability_census_claims": {
+   "before": 0,
+   "after": 8516,
+   "note": "capability-census re-migrated after the census re-run (8,514 -> 8,516)"
+  },
+  "totals": {
+   "before": 2612945,
+   "after": 2612947,
+   "by_status": {
+    "active": 2549054,
+    "conflict": 4458,
+    "proposed": 59435
+   }
+  },
+  "whole_ledger_validation": {
+   "claims_validated": 2612947,
+   "files": 29,
+   "schema_errors": 0,
+   "errors": [],
+   "claim_id_recomputed_ok": 2612947,
+   "anchors": {
+    "unique_files": 214363,
+    "missing": 0,
+    "sha_checked": 214363,
+    "sha_ok": 214363,
+    "sha_bad": 0,
+    "line_checked": 9717,
+    "line_bad": 0,
+    "missing_files": [],
+    "sha_bad_files": []
+   },
+   "orphans": {
+    "option_claims": 57994,
+    "option_orphans": 0,
+    "samples": []
+   },
+   "bad_subject_classes": [],
+   "subjects": 347026,
+   "by_tier": {
+    "T7": 797940,
+    "T5": 18119,
+    "T1": 1762173,
+    "T4": 10992,
+    "T3": 18987,
+    "T2": 4736
+   },
+   "by_subject_class": {
+    "package": 245610,
+    "program": 1259528,
+    "capability": 11281,
+    "option": 57994,
+    "doc": 827612,
+    "knob": 164368,
+    "system": 11980,
+    "service": 18972,
+    "config": 15602
+   },
+   "licence": {
+    "AppStream DEP-11 catalog metadata (Debian/Ubuntu archive; per-package metadata licence)": 4284,
+    "Arch Linux ARM .files database (package file list and desc; facts)": 16311,
+    "MIT OR Apache-2.0 (project-curated T5, codex-engine repository)": 18119,
+    "MIT (carapace-sh/carapace-bin completion spec, generated Go completer)": 42268,
+    "corpus:per-page (T1 man/help/completions; licence of the shipped page, audit 2-R14)": 918799,
+    "CC0-1.0 (cheat/cheatsheets, cheat community cheatsheets)": 17816,
+    "Debian archive Contents index facts (file path → package; no copyright asserted)": 71970,
+    "corpus:per-page (T1 documentation page; licence of the shipped page, audit 2-R14)": 827612,
+    "MIT (withfig/autocomplete Fig spec, src/*.ts)": 20161,
+    "Homebrew API data (BSD-2-Clause); per-formula licence in claim value where present": 64421,
+    "GPL-2.0 (Linux kernel Kconfig symbol metadata: type, default, help text)": 68297,
+    "CC0-1.0 (denisidoro/cheats, navi community cheatsheets)": 4090,
+    "MIT (nixpkgs/nix-darwin/home-manager module option metadata)": 93532,
+    "MIT (NL2Bash dataset, TellinaTool/nl2bash data/bash; NL<->command pairs)": 205030,
+    "package-manifest (T4 vendor package DB; per-package licence in the record's `license`)": 10992,
+    "host-observation (T3 /etc tree; factual state, NOASSERTION)": 18874,
+    "host-observation (T2/T3 system surface probe; factual state, NOASSERTION)": 4849,
+    "GPL-2.0 (Linux kernel Documentation text via sysctl.guide data; repo Unlicense)": 2539,
+    "unit-file (T1 systemd/launchd unit shipped by the distribution; licence per package)": 15762,
+    "CC-BY-SA-4.0 (tldr-pages page text, attribution: tldr-pages contributors)": 59454,
+    "GPL-3.0 (Ubuntu command-not-found data; factual command→package rows)": 4007,
+    "Ubuntu archive Contents index facts (file path → package; no copyright asserted)": 87211,
+    "Debian 13 systemd hwdb.d + Linux kernel module metadata (per-module licence in value)": 7131,
+    "No licence stated (UnixMan Corpus, Richardson & Kuhn 2014; public research data, no LICENSE file)": 29418
+   },
+   "licence_missing": 0
+  }
+ },
+ "census_delta": {
+  "before": {
+   "phrases": 29767,
+   "extracted_candidates": 16881,
+   "distinct_pairs": 471,
+   "no_verb_phrases": 12886,
+   "classes": 53,
+   "members": 5094,
+   "programs_distinct": 1792,
+   "mapped": 10135,
+   "mapped_pct": 60.0,
+   "phrase_pct": 34.0,
+   "residue_occ": 6746,
+   "residue_pct": 40.0,
+   "residue_pairs": 382,
+   "levels": {
+    "L1": 4020,
+    "L2": 1074,
+    "L0_cells": 19,
+    "L3": 0
+   }
+  },
+  "after": {
+   "phrases": 25381,
+   "extracted_candidates": 16881,
+   "distinct_pairs": 471,
+   "no_verb_phrases": 8500,
+   "classes": 53,
+   "members": 5095,
+   "programs_distinct": 1793,
+   "mapped": 10136,
+   "mapped_pct": 60.0,
+   "phrase_pct": 39.9,
+   "residue_occ": 6745,
+   "residue_pct": 40.0,
+   "residue_pairs": 382,
+   "levels": {
+    "L1": 4021,
+    "L2": 1074,
+    "L0_cells": 19,
+    "L3": 0
+   }
+  },
+  "delta": {
+   "phrases": -4386,
+   "no_verb_phrases": -4386,
+   "mapped": 1,
+   "residue_occ": -1,
+   "members": 1,
+   "programs_distinct": 1,
+   "L1": 1,
+   "phrase_pct": 5.9
+  },
+  "new_member": "xcdiagnose (macos) -> capability:create-file (man-derived synopsis after the junk capture was dropped)",
+  "top_unparsed_before": [
+   {
+    "phrase": "timeout: the monitored command dumped core.",
+    "count": 4381
+   },
+   {
+    "phrase": "Send control commands to or query the login manager.",
+    "count": 180
+   },
+   {
+    "phrase": "Copyright (C) 2025 g10 Code GmbH",
+    "count": 122
+   }
+  ],
+  "top_unparsed_after": [
+   {
+    "phrase": "Send control commands to or query the login manager.",
+    "count": 180
+   },
+   {
+    "phrase": "Copyright (C) 2025 g10 Code GmbH",
+    "count": 122
+   },
+   {
+    "phrase": "Standard commands",
+    "count": 108
+   }
+  ],
+  "files": [
+   "CAPCENSUS-programs.json re-run",
+   "CAPCENSUS-report-2R75.json rewritten by migrate_capcensus",
+   "CAPCENSUS-system.json / CAPCENSUS-plan-2R75.json unchanged (system landscape and subject-name sets untouched)"
+  ]
+ },
+ "verification": {
+  "check_cards": {
+   "data/cards": {
+    "valid": 12877,
+    "invalid": 0
+   },
+   "data/cards-development": {
+    "valid": 13586,
+    "invalid": 0
+   }
+  },
+  "build_lines_identical_to_2R74": true,
+  "ledger_validate": {
+   "claims": 2612947,
+   "schema_errors": 0,
+   "errors": 0,
+   "anchors_sha_ok": 214363,
+   "anchors_bad": 0,
+   "missing": 0,
+   "option_orphans": 0
+  },
+  "tests": [
+   "helptext.capture_failure on the message/segv/clean samples",
+   "shell capture_failed: rc132/text/clean/segv",
+   "cardbuild.build_card on arch libevent-2.1.so.7 (empty pending, flagged) and tar (help intact)",
+   "load_help old-vs-new over ubuntu/macos/arch snapshots: only failed captures dropped"
+  ]
+ },
+ "files": [
+  "probes/graph/helptext.py",
+  "probes/graph/cardbuild.py",
+  "cards/build_cards.py",
+  "cards/cardlib.py",
+  "harvest/in_container.sh",
+  "harvest/probe_subcommands.sh",
+  "harvest/harvest_macos.py",
+  "harvest/subcommands_macos.py",
+  "docs/3-implementation/22-program-surface-dataset-protocol.md",
+  "docs/3-implementation/23-program-card-expression-protocol.md",
+  "docs/2-research/2-R76-capture-failure-scrub.md",
+  "docs/2-research/data/program-surface/CAPSCRUB-2R76.json",
+  "docs/2-research/data/program-surface/CAPSCRUB-2R76-check-cards.json",
+  "docs/2-research/data/program-surface/CAPSCRUB-2R76-check-development.json"
+ ]
+}

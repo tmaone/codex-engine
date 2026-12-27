@@ -166,6 +166,21 @@ HELP_PAR=${HELP_PAR:-1}
 # coreutils timeout supports it; busybox timeout (alpine) has no -k and keeps the plain form.
 TO="timeout 1"
 if timeout -k 1 1 true >/dev/null 2>&1; then TO="timeout -k 2 1"; fi
+# 2-R76: a help probe that timed out or died from a signal is a capture FAILURE, not help text.
+# coreutils timeout(1) prints "timeout: the monitored command dumped core" on stderr when the
+# child dies from a core-dumping signal (rc 128+N: 132 SIGILL, 134 SIGABRT, 139 SIGSEGV, 153
+# SIGXFSZ); the shell leaves "Segmentation fault" / "Aborted" / "Killed".  The organiser keeps
+# .err next to .out, so the card builder read that message as the program's synopsis/description/
+# usage (4,381 cards in both stores, 2-R75 §6 finding 1).  Such a capture is recorded as
+# failed/empty (<i>.out and <i>.err emptied, <i>.failed marker written) and never stored as help.
+# Only rc 124 (the probe's own timeout) and the failure TEXT are used as criteria: a program may
+# legitimately print usage to stderr and exit 255 (iproute2), so rc >= 125 is not a failure.
+CAPTURE_FAILURE_RE='^(timeout: the monitored command dumped core|Segmentation fault|Aborted|Killed|Illegal instruction|Floating point exception)'
+capture_failed() {
+  # $1 rc, $2 out file, $3 err file
+  [ "${1:-0}" -eq 124 ] && return 0
+  grep -Eq "$CAPTURE_FAILURE_RE|dumped core" "$2" "$3" 2>/dev/null
+}
 help_loop() {
   while IFS="$(printf '\t')" read -r nm path; do
     case " $DENY " in *" $nm "*) continue ;; esac
@@ -177,7 +192,13 @@ help_loop() {
       # timeout: coreutils timeout (fractional ok) / busybox timeout (integer)
       # cap each output at 256 KiB (ulimit -f is in 512-byte blocks) so a verbosity bomb cannot fill the disk
       ( ulimit -f 512; $TO "$path" "$form" </dev/null >"$hd/$i.out" 2>"$hd/$i.err" ) 2>/dev/null
-      echo "$? $form" >"$hd/$i.rc"
+      rc=$?
+      echo "$rc $form" >"$hd/$i.rc"
+      if capture_failed "$rc" "$hd/$i.out" "$hd/$i.err"; then
+        : >"$hd/$i.out"
+        : >"$hd/$i.err"
+        echo "capture-failed rc=$rc (signal/timeout or failure text; 2-R76)" >"$hd/$i.failed"
+      fi
     done <"$R/meta/forms.txt"
   done <"$1"
 }

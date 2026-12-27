@@ -317,6 +317,20 @@ def transform(card, st, ctx, syn, sn, name, index, conf):
     # ---- every provenance record carries the protocol version of this builder (v1.1)
     L.stamp_schema_version(card)
 
+    # ---- 2-R76: capture-failure flag. A card whose only help capture was a harness failure
+    # message keeps empty synopsis/description/usage (pending) and carries the flag
+    # build_stats.help_capture_failed plus this review note on the three help-derived fields.
+    if st.get("help_capture_failed") and not st.get("help_used"):
+        note = ("help capture failed (timeout/core-dump signature, 2-R76): no usable help text; "
+                "field left at its clean-source value only")
+        for fld in ("synopsis", "description", "usage"):
+            fp = (card.get(fld) or {}).get("provenance")
+            if not isinstance(fp, dict):
+                continue
+            fp["review"] = dict(fp.get("review") or {})
+            prev = fp["review"].get("note")
+            fp["review"]["note"] = (prev + "; " + note) if prev else note
+
     # ---- gates
     card["gates"] = L.compute_gates(card, ctx, name)
     card["build_stats"] = st

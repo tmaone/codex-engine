@@ -4,7 +4,7 @@
  "generated": "2026-12-27",
  "programs": {
   "universe": {
-   "phrases": 29767,
+   "phrases": 25381,
    "subcommand_nodes_with_short": 4775,
    "subcommand_nodes": 8381,
    "subcommand_nodes_without_short": 3606,
@@ -13,7 +13,7 @@
    "program_names_distinct": 7088,
    "extracted_candidates": 16881,
    "distinct_verb_object_pairs": 471,
-   "no_verb_phrases": 12886,
+   "no_verb_phrases": 8500,
    "verb_lexicon": 35,
    "object_lexicon": 29
   },
@@ -26,19 +26,19 @@
   "covered": {
    "classes": 53,
    "classes_pct": 100.0,
-   "members_pairs": 5094,
-   "programs_distinct": 1792,
+   "members_pairs": 5095,
+   "programs_distinct": 1793,
    "programs_pct": 25.3,
    "families": 9,
-   "candidates_mapped": 10135,
+   "candidates_mapped": 10136,
    "candidates_pct": 60.0,
-   "phrase_pct": 34.0
+   "phrase_pct": 39.9
   },
   "residue": {
-   "candidate_occurrences": 6746,
+   "candidate_occurrences": 6745,
    "candidate_pct": 40.0,
    "distinct_pairs": 382,
-   "no_verb_phrases": 12886,
+   "no_verb_phrases": 8500,
    "top_pairs": [
     {
      "pair": "list:unspecified",
@@ -143,10 +143,6 @@
    ],
    "top_unparsed": [
     {
-     "phrase": "timeout: the monitored command dumped core.",
-     "count": 4381
-    },
-    {
      "phrase": "Send control commands to or query the login manager.",
      "count": 180
     },
@@ -189,6 +185,10 @@
     {
      "phrase": "Options.",
      "count": 43
+    },
+    {
+     "phrase": "Vi IMproved, a programmer's text editor. Vim is a text edito",
+     "count": 39
     }
    ]
   },
@@ -198,7 +198,7 @@
    "note": "L0 cell = the family's card set holds no program with that verb x object phrase; an evidence-negative, not a claim that no program does it"
   },
   "levels": {
-   "L1": 4020,
+   "L1": 4021,
    "L2": 1074,
    "L0_cells": 19,
    "L3": 0,
@@ -402,29 +402,29 @@
   "source": "capability-census",
   "release": "2026-12-27",
   "tier": "T5",
-  "written": 0,
+  "written": 8516,
   "by_predicate": {
    "has_label": 67,
    "has_description": 67,
    "acts_on": 67,
-   "provides_op": 5146,
+   "provides_op": 5147,
    "via_subcommand": 653,
    "level_of": 510,
-   "equivalent_to": 1977,
+   "equivalent_to": 1978,
    "no_equivalent": 25,
    "has_field": 58,
    "configured_by": 26
   },
   "validation": {
-   "claims": 8514,
+   "claims": 8516,
    "by_predicate": {
     "has_label": 67,
     "has_description": 67,
     "acts_on": 67,
-    "provides_op": 5146,
+    "provides_op": 5147,
     "via_subcommand": 571,
     "level_of": 510,
-    "equivalent_to": 1977,
+    "equivalent_to": 1978,
     "no_equivalent": 25,
     "has_field": 58,
     "configured_by": 26

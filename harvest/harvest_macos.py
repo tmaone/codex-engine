@@ -41,6 +41,28 @@ FORMS = ['--help', '-h', '-help', '-?', '--usage', '-H', 'help', 'h', '?', 'usag
 
 OUT_CAP = 256 * 1024                                    # bytes per stream
 TIMEOUT_S = 1.0
+
+# 2-R76: a probe that timed out or died from a signal is a capture FAILURE, not help text.
+# coreutils timeout(1) prints "timeout: the monitored command dumped core" on stderr when the
+# child dies from a core-dumping signal; the shell adds "Segmentation fault" / "Aborted" /
+# "Killed".  The stored capture must not carry it (the card builder would read it as the
+# program's synopsis).  The capture is recorded empty with an <n>.failed marker instead.
+CAPTURE_FAILURE_RE = re.compile(
+    rb'(?im)^\s*(?:timeout: the monitored command dumped core|Segmentation fault|Aborted|Killed'
+    rb'|Illegal instruction|Floating point exception)\b|\bdumped core\b')
+
+
+def capture_failed(rc, out_b, err_b):
+    """True when a help probe failed (timeout / signal death) or left only a harness message.
+
+    Only rc 124 (the probe's own timeout) and the failure TEXT are criteria: a program may
+    legitimately print usage to stderr and exit 255 (iproute2), so rc >= 125 is not a failure."""
+    if rc == 124:
+        return True
+    for b in (out_b or b'', err_b or b''):
+        if b and len(b.splitlines()) <= 3 and CAPTURE_FAILURE_RE.search(b):
+            return True
+    return False
 WORKERS = 4
 LOCALE = 'en_US.UTF-8'
 LOCALE_FALLBACK = 'C'
@@ -474,6 +496,20 @@ def main():
                             open(dst, 'wb').write(b'')
                     except OSError:
                         open(dst, 'wb').write(b'')
+                # 2-R76: a failed capture (timeout / signal death / harness message) is stored
+                # as an empty capture with a <n>.failed marker — never as help text.
+                out_p2 = os.path.join(hd, f'{i}.out')
+                err_p2 = os.path.join(hd, f'{i}.err')
+                try:
+                    ob = open(out_p2, 'rb').read() if os.path.exists(out_p2) else b''
+                    eb = open(err_p2, 'rb').read() if os.path.exists(err_p2) else b''
+                except OSError:
+                    ob, eb = b'', b''
+                if capture_failed(rc, ob, eb):
+                    open(out_p2, 'wb').write(b'')
+                    open(err_p2, 'wb').write(b'')
+                    open(os.path.join(hd, f'{i}.failed'), 'w').write(
+                        f'capture-failed rc={rc} (signal/timeout or failure text; 2-R76)\n')
                 open(os.path.join(hd, f'{i}.rc'), 'w').write(f'{rc} {form}\n')
                 shutil.rmtree(wd, ignore_errors=True)
         finally:
