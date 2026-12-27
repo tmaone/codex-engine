@@ -1,0 +1,114 @@
+{
+  "schema": "decisions/1",
+  "round": "2-R82",
+  "task": "2-R82 — seed universe protocol (35) + owner decisions Q104/Q105/Q109 (+ Q110 leaning)",
+  "date": "2026-12-27",
+  "owner_decisions": [
+    {
+      "id": "Q104",
+      "question": "How does a query show the losing claims of a conflict?",
+      "status": "decided",
+      "decision": "The accepted claim is the current resolution — what the system delivers now (valid, applicable). Conflicts are not lost: kept for completeness as fallback. UI: ghosted in TUIs; not returned in REPL/agent answers unless explicitly asked (show all / bring everything), with a hint that conflicts/unsupported exist; the current applicable resolution is assumed. Conflicts that complement functionality in another system or family are considered for the system they represent.",
+      "vocabulary": {
+        "current": "accepted claim, valid, applicable — shown (assumed)",
+        "fallback": "conflicting claim kept for completeness — excluded; ghosted or on explicit request",
+        "complement": "claim of another system/family — shown in that system's view",
+        "unsupported": "present but not supported on this host — excluded, hinted",
+        "proposed": "candidate, not admitted — excluded, hinted",
+        "superseded": "replaced — excluded (history)",
+        "unresolved": "tie under the authority matrix — shown, flagged"
+      },
+      "surface": "--conflicts, --all, --conflict-group, --resolution current|fallback|complement, --system; resolution assigned at migration/validation, not at query time",
+      "where": "docs/3-implementation/28-knowledge-root-protocol.md §12 (also §4 claim schema, §5 conflict row, §11)",
+      "proposed_row": "D216"
+    },
+    {
+      "id": "Q105",
+      "question": "Is T7 text stored verbatim or as a pointer with a local cache?",
+      "status": "decided (reframed by the seed-universe requirement)",
+      "decision": "Pointer + cache is the rule; verbatim only where the licence permits and attribution travels; one source with no licence stated (unixman) = pointer only. Applies to every distribution surface; the licence ledger and attributions travel in the seed; a pack fails verification if a verbatim text claim has no permitting licence or an empty attribution. Pointer-only sources are not excluded from the seed — claims travel, text is fetched by the user.",
+      "where": "docs/3-implementation/28-knowledge-root-protocol.md §13; 35-seed-universe-protocol.md §9; 26 §17",
+      "proposed_rows": ["D217", "D218"]
+    },
+    {
+      "id": "Q109",
+      "question": "Is exit-status semantics curated (T5) or parsed from the docs store?",
+      "status": "decided",
+      "decision": "Both: curated (T5) and parsed from docs (T1, EXIT STATUS section) — part of the package-operation outcome contract. Exit status alone is insufficient: intermediate states and provenance are captured (package installed or not, repo state, partial fail) so the end of the operation is adequately captured and defined.",
+      "mechanism": "opoutcome/1 record: phases preflight → precondition → mutate → postcheck → verdict; verdict vocabulary applied|no-op|partial|failed|unknown; effect claimed only when the postcheck observes it; predicates outcome_contract, exit_semantics, op_outcome; routine step declares outcome: <contract>",
+      "where": "docs/3-implementation/34-capability-accounting-protocol.md §14 (also §9); 27 §9 (EXIT STATUS in the docs record); 31 §9 (outcome_contract field)",
+      "proposed_row": "D219"
+    }
+  ],
+  "leaning": [
+    {
+      "id": "Q110",
+      "question": "Does the ultra → 4B distillation corpus take only accepted rows or also rows the 4B fails?",
+      "status": "open — leaning recorded, not decided",
+      "leaning": "accepted-first (precision), failed rows kept as fallback for a recall pass; decide after P7's experiment",
+      "note": "pros/cons recorded in the report §5.2; not a decision row"
+    }
+  ],
+  "still_open": [
+    {"id": "Q103", "status": "open — owner explanation pending", "cross": "CR-003"},
+    {"id": "Q106", "status": "open — owner explanation pending"},
+    {"id": "Q107", "status": "open — partitioning study"},
+    {"id": "Q108", "status": "open — owner explanation pending", "cross": "CR-005"}
+  ],
+  "new_protocol": {
+    "path": "docs/3-implementation/35-seed-universe-protocol.md",
+    "version": "0.1",
+    "sections": ["1 definitions", "2 contents", "3 pack format/manifest/signature/cache", "4 optimisation targets", "5 hookability", "6 remote hosts M1-M3", "7 build + reproducibility", "8 compatibility/revisioning", "9 licence posture", "10 what is not in the seed", "11 open questions Q111-Q118", "12 what is built/next"],
+    "definitions": ["accounted universe", "seed", "seed pack", "family pack", "host pack", "superpack", "component/delta pack", "seed revision", "seed cache", "mechanics"],
+    "optimisation_targets": ["recall", "query", "index", "retrieval", "execution", "chains", "macros", "language/linguistic", "checks", "params", "envs"],
+    "compat": {"seed_schema": "0.1", "requires": ["claims-v1", "lingual-kinds-17", "capability-layer-v2", "outcome-v1", "routine-v1"], "rule": "major equal and requires ⊆ daemon features; additive minor; immutable revisions; delta packs; index seed/index.json"},
+    "built": false
+  },
+  "amendments": [
+    {"protocol": "28", "sections": ["header", "§4 claim schema (+resolution)", "§5 conflict row", "§11", "§12 conflict view (Q104)", "§13 text storage (Q105)", "§14 conclusion"]},
+    {"protocol": "34", "sections": ["header", "§9 exit_semantics", "§14 outcome contract (Q109)"]},
+    {"protocol": "27", "sections": ["header", "§4 record (+exit_status[])", "§9 EXIT STATUS section"]},
+    {"protocol": "31", "sections": ["header", "§9 outcome_contract field"]},
+    {"protocol": "26", "sections": ["§17 text storage and distribution (Q105)"]}
+  ],
+  "plan": {
+    "added": ["A11 seed builder", "A12 pack format/publish/fetch", "§2.1 seed universe workstream", "B8 seed format/compat studies S1-S4"],
+    "updated": ["§0 state of play (protocols 22-35, seed row)", "B1 Q-status", "§5 next actions"]
+  },
+  "cross": {
+    "added": ["CR-007", "R2B-001"],
+    "closed": [],
+    "note": "no CR closed by Q104/Q105/Q109; CR-003/CR-004/CR-005 stay open; CR-002 now has the per-step outcome contract (34 §14)"
+  },
+  "proposed_register_rows": {
+    "decisions": [
+      {"id": "D216", "text": "A conflict group has one current resolution — the accepted claim the system delivers; the rest are kept as fallback (or complement for another system/family); default views exclude them, TUIs ghost them, REPL/agent answers hint and show on explicit ask", "refs": "28 §12, 2-R82"},
+      {"id": "D217", "text": "T7 text is stored pointer + cache; verbatim only where the licence permits and attribution travels; a source with no licence stated is pointer only", "refs": "28 §13, 35 §9, 2-R82"},
+      {"id": "D218", "text": "The seed universe is distributed as compressed packs (family, host, superpack [all]) fetched from the repo release at install into a cache, build-time synthesised and reproducible on native macOS/Linux, schema/revision-versioned, licence-ledgered", "refs": "35 §1-§11, 2-R82"},
+      {"id": "D219", "text": "Exit-status semantics are curated and parsed from docs; the outcome contract adds intermediate states + provenance (phases, probes, verdict applied|no-op|partial|failed|unknown) and the effect is claimed only when the postcheck observes it", "refs": "34 §14, 27 §9, 2-R82"}
+    ],
+    "open_questions": [
+      {"id": "Q111", "text": "seed archive/chunking/compression and the size budget (family pack, superpack)"},
+      {"id": "Q112", "text": "seed signing: key custody and rotation"},
+      {"id": "Q113", "text": "superpack partition granularity: one pack or per family/landscape behind an index"},
+      {"id": "Q114", "text": "remote-host transport with no engine (M2) and which mechanics may run over it"},
+      {"id": "Q115", "text": "seed revision window and deprecation"},
+      {"id": "Q116", "text": "distribution channel: git release assets only or also OCI; offline install"},
+      {"id": "Q117", "text": "who supplies the model/token for a native build that needs the produce"},
+      {"id": "Q118", "text": "host pack embeds or references its family pack"}
+    ]
+  },
+  "counts_cited": {
+    "claims": 2614915,
+    "t7_sources": 17,
+    "t7_claims": 797940,
+    "cards": 26463,
+    "capability_records": 195,
+    "capability_members": 7361,
+    "knobs": 46429,
+    "system_classes": 51,
+    "enumerators": 452,
+    "lingual_kinds": 17,
+    "families": ["macos", "ubuntu", "fedora", "arch", "alpine", "debian", "gentoo", "opensuse", "nixos"]
+  }
+}

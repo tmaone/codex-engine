@@ -1,6 +1,7 @@
 # 34 — Capability Accounting Protocol (draft v0.1)
 
-Status: **draft v0.1 (round 25; built instances rounds 27–29 — see §11, §12, §13)**, owner-directed 2026-12-26. Companion to `25` (configuration
+Status: **draft v0.1 (round 25; built instances rounds 27–29 — see §11, §12, §13; amended 2-R82 —
+§14 outcome contract, Q109)**, owner-directed 2026-12-26. Companion to `25` (configuration
 state), `28` (claims), `29` (routines), `30` (artifacts), `31` (capability normalization), `33`
 (system-surface exhaustiveness). First built instance: the package-manager operation matrix
 (`2-R73`, `CAPOP-managers.json`, 20 operations × 10 manager families = 200 cells).
@@ -252,9 +253,10 @@ The packages instance gives the first bindings: `capability:install-package` →
 
 ## 9. Limits and open items
 
-- `exit_semantics` is curated (T5): the docs store captures no EXIT STATUS section for the
-  manager man pages (measured: 1 of 24 manager pages mentions exit status, in prose). Parsing
-  EXIT STATUS into the docs store is a task, not done here.
+- `exit_semantics` is curated (T5) **and parsed (T1)** — amended 2-R82 §14: the docs store gains
+  the `EXIT STATUS` section (protocol 27 §9), both sources are kept, the parsed one is current
+  where it exists; the outcome contract (§14.2) adds the intermediate states. Measured today: 1 of
+  24 manager pages mentions exit status, in prose — so curated carries the field.
 - Config **values** are not part of the capability record (protocol 25 observed plane owns them);
   the record holds the *surface* (keys/files/env) and the L3 fact.
 - The matrix is per manager **family** (10): helper tools (apt, apt-cache, apt-mark, dpkg,
@@ -402,3 +404,119 @@ authored NL 22/22, program 25/25, controls 4/4; `how` 90/91 = 98.9 %; e2e 98.1 %
 (lexicon off) give 90.3 / 94.4 and paraphrase 72.0 / 84.0. Residue: `change-mode`, `compare-text`,
 `memory-usage`, `regex-search-text`, `socket-list`, `tail-lines`. Report:
 `docs/2-research/2-R80-capability-lexicon.md`.
+
+---
+
+## 14. Amendment (2-R82) — the outcome contract: exit status + intermediate states (Q109)
+
+Owner decision, 2026-12-27: *exit-status semantics are **both** curated and parsed from the docs —
+they are part of the package-operation outcome contract. Exit status alone is insufficient: the
+intermediate states must be captured (provenance: what actually happened — package installed or
+not, repo state, partial failure) so the end of the operation is adequately captured and defined.*
+
+§9 left `exit_semantics` curated only (T5), because the docs store captured no EXIT STATUS
+section. This section replaces that limit with a two-source field and adds the outcome record.
+
+### 14.1 Exit semantics — two sources, one field
+
+The member-op cell carries `exit_semantics`:
+
+```
+exit_semantics: {
+  curated: {codes: [{code, meaning}], basis},                      T5, cell note (200/200 cells today)
+  parsed:  {codes: [{code, meaning}], doc: "doc:<family>:8:<tool>", section: "EXIT STATUS",
+            span: [line, line], method: "extracted"}               T1, the manager's own man page
+}
+```
+
+- **Both are kept.** The docs store gains an `exit_status[]` section per command page (protocol
+  27 §9): the `EXIT STATUS` block, span-anchored, parsed to `{code, meaning}` rows.
+- **Which is current** follows the authority matrix (28 §5: declared facts T1 > T5): `parsed`
+  where it exists and parses; `curated` elsewhere. A disagreement is a conflict group (28 §12) —
+  both kept, the current resolution delivered, the other a fallback.
+- **Today's state**: measured 1 of 24 manager pages states exit status, in prose; parsed is
+  therefore sparse and curated carries the field. The contract holds either way; the docs parse
+  is a protocol 27 task, not a blocking one.
+- Exit codes are also referenced from unit texts of kind `card.outcome` / `error_class` (26 §3)
+  through `semantics_ref` — one semantics claim, many views.
+
+### 14.2 The operation outcome record (`opoutcome/1`)
+
+An outcome is an **observation of an operation on a host**, not a documentation field. One record
+per execution or dry-run of a capability:
+
+```
+{ "outcome_id": "content-addressed over (capability, family, host, rendered, started_at, exit, intermediates)",
+  "capability": "capability:install-package", "family": "ubuntu", "host": "ctx:host:<id>",
+  "intent": "install curl", "rendered": "apt-get install -y curl",
+  "actor": "runtime | user | agent", "started_at": "…", "ended_at": "…",
+  "exit": {"code": 100, "meaning": "…", "semantics_ref": "<claim id>"},
+  "intermediates": [
+    {"step": 1, "phase": "preflight",   "probe": "command -v apt-get",            "exit": 0,
+     "state": {"present": true, "privilege": "root", "network": true}},
+    {"step": 2, "phase": "precondition","probe": "fuser /var/lib/dpkg/lock-frontend", "exit": 1,
+     "state": {"lock": false}},
+    {"step": 3, "phase": "mutate",      "cmd":   "apt-get install -y curl",        "exit": 100,
+     "state": {"stderr_tail": "…", "repo_state": "index",
+               "packages": {"curl": "not-installed"}}},
+    {"step": 4, "phase": "postcheck",   "probe": "dpkg-query -W curl",              "exit": 1,
+     "state": {"installed": false}}
+  ],
+  "final_state": {"installed": false, "package_state": "not-installed",
+                  "repo_state": "unchanged", "disk_delta": null,
+                  "partial": true, "partial_detail": "2 of 5 packages installed; …"},
+  "verdict": "partial | applied | no-op | failed | unknown",
+  "provenance": {"captured_by": "<probe/script>", "method": "observed", "tier": "T3",
+                 "host_snapshot": "<id>", "state_claims": ["claim:…"], "duration_ms": 1840} }
+```
+
+**Phases** (fixed order; each carries its own exit and observed state — the "intermediate states"
+the owner asked for): `preflight` (is the implementation present, reachable, privilege, network) →
+`precondition` (locks, config, disk, targets present) → `mutate` (one or more commands, each
+recorded) → `postcheck` (an independent observation of the effect) → `verdict`.
+
+**Verdict vocabulary**: `applied` (postcheck observed the target state), `no-op` (already in the
+state), `partial` (some effects observed; `partial_detail` enumerates what and what not), `failed`
+(no effect), `unknown` (could not observe the effect — never reported as success).
+
+### 14.3 Contract and predicates
+
+- A capability carries an `outcome_contract` claim: the phases it defines, **the probe for each
+  phase** (e.g. `install-package`: preflight `command -v <mgr>`; precondition lock files and repo
+  index; postcheck `dpkg-query -W <pkg>` / `rpm -q` / `pacman -Q` / `apk info -e` / `brew list`;
+  repo state: index mtime, lock files, list cache), the probes' expected values, and the exit
+  semantics (§14.1).
+- New predicates (origin `p34`, claimlib): `outcome_contract` (capability → the contract record);
+  `exit_semantics` (capability, qualifiers `manager`, `source`: one claim per source);
+  `op_outcome` (capability, qualifiers `family`, `host`: the record above).
+- **A routine step declares `outcome: <capability outcome contract>`** (protocol 29 §8 step): the
+  runtime records an `op_outcome` for every executed step, and **the effect is claimed only when
+  the postcheck observes it** — never inferred from exit 0. A `partial` verdict is a result, not
+  an error: the intermediate states say what happened; no rollback is claimed unless a rollback
+  capability's own outcome says so.
+
+### 14.4 Where the records come from
+
+1. **Curated** exit semantics and contracts: the 200-cell matrix (2-R73) is the T5 source.
+2. **Parsed** exit status: protocol 27 §9 (`EXIT STATUS` section of each manager/helper page).
+3. **Observed** outcomes: the observed-behaviour pass (plan A9) runs the operation in a VM —
+   `--dry-run` and the non-interactive forms where declared, one mutating run on a disposable VM
+   snapshot — and writes `opoutcome/1` records for a seeded probe set (install, remove, refresh
+   index, lock-contention, a deliberately failing install: a missing package, a stale index, a
+   held lock, a read-only FS — the four partial-failure cases).
+4. **Runtime**: every execution by a user or agent through the engine appends an `op_outcome`
+   (host-scoped, T3).
+
+### 14.5 What this changes elsewhere
+
+- **32/33**: the VM capture and the observed-behaviour pass record a before/after state pair and
+  the intermediate probes for the seeded operations; the snapshot is disposable and the record
+  names it.
+- **29**: a routine step's outcome is the contract of §14.2 (a step without a contract is
+  `outcome: unverified` and reports "effect not checked").
+- **28**: exit-semantics disagreements are ordinary conflict groups (§12); text storage unchanged.
+- **Limits**: intermediate capture is per declared contract — a capability with no probe set has
+  `outcome_contract: pending` and may report only its exit and verdict `unknown`; the `no-op` vs
+  `applied` distinction needs the postcheck probe (no probe → `unknown`, not `applied`).
+- **Q109 closed** by this section (§14.1–§14.4); open: the probe-set coverage (which capabilities
+  get a contract first) and the A9 VM run.

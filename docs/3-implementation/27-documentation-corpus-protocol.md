@@ -1,6 +1,6 @@
 # 27 — Documentation Corpus Protocol (draft v0.1)
 
-Status: **draft v0.1 (round 22)**, owner-directed 2026-12-25. Companion to protocol `22`
+Status: **draft v0.1 (round 22; amended 2-R82 §9)**, owner-directed 2026-12-25. Companion to protocol `22`
 (dataset scope), `23` (cards), `24` (graph), `25` (configuration state), `26` (lingual
 vendoring).
 Basis: `2-R28` (mandoc: 44,791 pages across the 8 families, 0 parse failures), `2-R41`
@@ -71,6 +71,7 @@ description   the DESCRIPTION body text (de-roffed, normalised)
 options[]     when the page is a command page (man 1/8): option records (same shape as card options,
               with provenance = the page)
 files[], environment[]   from FILES / ENVIRONMENT sections (same shapes as protocol 25)
+exit_status[]   from the EXIT STATUS section: {code, meaning} rows + the section span (amended 2-R82, §9)
 see_also[]    page refs (resolved to doc_ids when present in the corpus, else stubs)
 cross_links   doc → program card (by name/section), doc → config path, doc → env var, doc → knob
 lingual       asset ids per kind (protocol 26; floors/caps/gate apply)
@@ -125,3 +126,26 @@ documents gets an asset anchored to that page; the curated tier remains for the 
    floors.
 5. **Amend** protocol 22 (scope: documentation sections 2/3/4/7/8 included even without a card),
    protocol 24 (doc node), protocol 26 (subjects), and fold in the next spec edition (v3.7).
+
+---
+
+## 9. Amendment (2-R82) — the EXIT STATUS section (Q109)
+
+Owner decision, 2026-12-27 (protocol 34 §14): exit-status semantics are **curated and parsed**.
+The doc record of a command page (man 1/2/3/8) gains:
+
+```
+exit_status[]  [{code: 0, meaning: "success"}, {code: 1, meaning: "…"}, …]
+exit_status_span  [section start line, section end line]   (the anchor; method extracted)
+exit_status_basis  "table | prose | none"                    (measured: most pages have none)
+```
+
+Rule: the section is cut at the `EXIT STATUS` heading and parsed as a table or as `N` / `N:`
+rows; a prose mention (no rows) is recorded as `basis: prose` and a `card.outcome` lingual anchor,
+not as codes; a page with no EXIT STATUS section is recorded `basis: none` (a negative, not a
+gap). The `library:` convention (man-pages(7)) — "0 success, >0 failure; <0 negative errno" — is
+recorded as the conventional reading where the page states none.
+
+Consumers: the capability member-op cell `exit_semantics.parsed` (34 §14.1); `error_class` unit
+texts (26 §3); a disagreement with a curated (T5) semantics is a conflict group (28 §12).
+This is a parser addition to the docs pipeline; no schema break (the field is additive).

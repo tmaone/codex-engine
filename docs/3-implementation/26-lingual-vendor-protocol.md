@@ -619,3 +619,21 @@ text into atomic claims and score each against the anchor with a small NLI fact-
 check exists, G-L2 stays a *precision proxy*: a G-L2 failure is paraphrase evidence, not proof of
 invention, and the produce-side fixes for G-L2 are the ones §4b already names — a cleaner anchor
 block (R11) and an evidence pack (R9).
+
+---
+
+## 17. Amendment (2-R82) — text storage and distribution (Q105, protocol 35)
+
+The owner's Q105 rule (28 §13) applies to every text this protocol produces and to everything a
+distribution carries:
+
+- **T6 authored text** (the 17 kinds) is ours and travels verbatim, with its anchor, gate result
+  and producer; **T1 doc text** travels with its licence and attribution; **T7 text** used as an
+  anchor, an example or a description ships verbatim only where its licence row permits
+  redistribution (attribution travelling), and as a **pointer + cache** otherwise.
+- A lingual asset records `text_mode: verbatim | pointer` beside `text_sha256`; an asset whose
+  anchor text is pointer-only ships its own generated text (T6) and keeps the anchor as a `ref`.
+- **The seed pack** (protocol 35 §9) carries the licence ledger (`LICENCES.json`), the attribution
+  strings and this rule; a pack that would ship verbatim text without a permitting licence or an
+  attribution fails verification. No source is excluded from the seed for being pointer-only: the
+  claims and the T6 text travel, the T7 text is fetched by the user.

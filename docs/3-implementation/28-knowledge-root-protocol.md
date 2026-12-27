@@ -1,8 +1,9 @@
 # 28 — Knowledge Root and Claim Protocol (draft v0.1)
 
-Status: **draft v0.1 (round 22)**, owner-directed 2026-12-25 (the root structure for absorbing
-external content). Companion to protocols `22`–`27`. Highest-level document of the set: every
-other protocol describes views of what this one defines.
+Status: **draft v0.1 (round 22), amended 2-R82 (round 32)** — owner decisions Q104 (conflict view,
+§12), Q105 (text storage, §13), conclusion §14; owner-directed 2026-12-25 (the root structure for
+absorbing external content). Companion to protocols `22`–`27`, `35` (seed universe). Highest-level
+document of the set: every other protocol describes views of what this one defines.
 
 ## 1. The root: one subject, one claim, one source
 
@@ -65,6 +66,7 @@ source        tier + record
 method        verbatim | extracted | summarised | generated | observed | mapped | inferred
 confidence    0–1 (or high/medium/low with basis)
 status        active | superseded_by(claim) | conflict(group) | proposed
+resolution    current | fallback | complement      (group members only; §12, 2-R82)
 ```
 
 **Append-only.** A change is a new claim + status change on the old one; nothing is deleted.
@@ -92,7 +94,7 @@ external summary for `has_option`, but observation beats docs for "what is it se
 | state (current value, presence) | T3 observed-state > T2 enumerator > T4 manifest |
 | packaging | T4 manifest > T7 external |
 | our constructs | T6 authored > repo source (docstring/code) |
-| conflict | **all claims kept**; the view shows the highest-authority one and lists the rest as conflicts |
+| conflict | **all claims kept**; the group has one `current` resolution (what the system delivers) and the rest as `fallback`/`complement`; default views show `current` only (§12) |
 
 A claim never gets its tier changed; disagreement is expressed with `conflict(group)` and the
 view's resolver.
@@ -173,8 +175,110 @@ is the canonical record.
 
 ## 11. Open questions
 
-- `proposed` subject lifecycle (when an unmapped external record becomes a real subject).
-- Conflict resolution UI/query form: "show me the losing claims".
-- Whether T7 text is stored verbatim (licence) or as a pointer with a local cache.
-- Granularity of claim ids (content-addressed vs sequential with a source-local key).
-- How the ledger's size scales (claim count ≈ 94k options × ~4 predicates × tiers).
+- `proposed` subject lifecycle (when an unmapped external record becomes a real subject) — **open (Q103)**.
+- Conflict resolution UI/query form: "show me the losing claims" — **answered, §12 (Q104, 2-R82)**.
+- Whether T7 text is stored verbatim (licence) or as a pointer with a local cache — **answered, §13 (Q105, 2-R82)**.
+- Granularity of claim ids (content-addressed vs sequential with a source-local key) — **open (Q106)**.
+- How the ledger's size scales (claim count ≈ 94k options × ~4 predicates × tiers) — **open (Q107)**.
+
+---
+
+## 12. Amendment (2-R82) — the conflict view (Q104)
+
+Owner decision, 2026-12-27: *the accepted claim is the current resolution — what the system
+delivers now (valid, applicable). Conflicts are not lost: they are kept for completeness as
+fallback. UI: ghosted in TUIs; not returned in REPL/agent answers unless explicitly asked (e.g.
+"show all", "bring everything") — with a hint that conflicts/unsupported exist. The current
+applicable resolution is assumed. Conflicts that complement functionality in another system or
+family are considered for the system they represent.*
+
+### 12.1 Resolution classes (normative vocabulary)
+
+| Term | Meaning | Default view |
+|---|---|---|
+| **current** | the accepted claim of a group: valid, applicable, what the system delivers now | **shown** — assumed |
+| **fallback** | another member of the group, kept for completeness; not delivered | **excluded** — ghosted, or shown on explicit request |
+| **complement** | a claim that complements functionality in *another* system or family; considered in the view of the system it represents | shown in that system's view, not in this one |
+| **unsupported** | claim present, not supported by the evidence on this host/family | excluded, hinted |
+| **proposed** | candidate claim or subject, not admitted (Q103) | excluded, hinted |
+| **superseded** | replaced by a newer claim (`superseded_by`) | excluded (history) |
+| **unresolved** | a group whose members tie under the authority matrix (§5); no claim is `current` | shown, flagged as a conflict |
+
+A conflict group is the set of claims on the same (subject, predicate, scope-qualifiers) with
+status `conflict`. Each member carries `resolution ∈ {current, fallback, complement}` and
+`conflict_group: <group id>` (content-addressed over the member claim ids); the group carries
+`resolved_by: <claim id>` and `rule` (the authority row that decided). **The resolution is
+assigned at migration/validation time, not at query time** — the query only reads it. The first
+member in authority order is `current`; the rule is §5 (per-predicate tier matrix), never a global
+tier order. A tie sets `unresolved`.
+
+### 12.2 Classification rule for `complement`
+
+A losing claim is a **complement**, not a fallback, when its evidence is the *other* system's own
+source and its `family`/`system` qualifier differs from the current claim's: e.g. the macOS
+`launchctl` behaviour of `capability:service-restart` beside the `systemctl` resolution. It is not
+a loser — it is that system's answer and belongs to its view (`system:launchd`, `family:macos`).
+Everything else that lost is `fallback`. `complement` claims are still excluded from the default
+view of *this* system; the system's own view (the `--system` / family-qualified query) returns
+them as current for that system.
+
+### 12.3 Views
+
+- **Default views exclude fallback, unsupported, proposed and superseded claims.** The current
+  resolution is assumed and rendered alone; the claim's `resolution` field is not a user-facing
+  warning in the answer text.
+- **A non-singleton group leaves a hint, not content**: a REPL or agent answer that touched a
+  group with hidden members carries a suffix line (`1 conflicting claim — say "show all" to see
+  it`, or `unsupported on this host: 2`). `show all`, `bring everything`, `conflicts`,
+  `--all` are the explicit asks.
+- **Explicit forms**: `--conflicts` (the groups of a subject, each member with tier, resolution,
+  rule); `--all` (current + fallback + complement + unsupported); `--resolution
+  current|fallback|complement`; `--conflict-group <id>` (the full group); `--system <name>`
+  (complement view). Query surface: `claims/cli.py query` gains these flags; the view is the same
+  data, filtered.
+- **TUIs** render fallback claims **ghosted** — present in place, dimmed and marked not-current,
+  never the active value; a toggle (`a`) shows them. `complement` claims appear in the system
+  column they belong to.
+- **Agents** get the same rule through the query interface: the default answer is the current
+  resolution, with the hint field; the tool result carries `hidden: {conflicts: n, unsupported:
+  n}` so the agent can ask.
+
+### 12.4 Consequences
+
+- `status: conflict` stays the ledger's record of the group; `resolution` classifies the member.
+  No claim is deleted or re-tiered; authority (§5) is unchanged.
+- The default view is a *filter*, not a rewrite: `resolution` is stored per claim at migration and
+  re-derived when a new claim joins the group (the group id and `resolved_by` change; the old
+  claims are not rewritten in place).
+- **Q104 closed** by this section.
+
+---
+
+## 13. Amendment (2-R82) — text storage (Q105)
+
+Owner decision, 2026-12-27: *pointer + cache is the rule; verbatim only where the licence permits
+and attribution travels; one source with no licence stated = pointer only* (reframed by the seed
+universe — protocol 35 §9).
+
+- Every text claim carries `text_mode: verbatim | pointer`, `licence`, `attribution`, `anchor`.
+- **verbatim** only when the source's licence row permits redistribution (CC0, MIT, CC-BY-SA with
+  attribution, our own T6/T5 text, facts); the attribution string travels with the text into any
+  view, pack or rendering.
+- **pointer** otherwise: `value: ref` with path + line + sha256 (+ URL, date) as §6.1; the local
+  cache may hold the text after the user's own fetch (`data/sources/<sid>/…`), not redistributed.
+- A source with no licence stated (**unixman**) is pointer-only: claims stay, text does not ship.
+- The rule applies to every distribution surface, the seed pack included (protocol 35 §9): the
+  licence ledger (`LICENCES.json`) and the attribution strings travel in the seed, and a pack
+  fails verification if a verbatim text claim has no licence permitting it or an empty
+  attribution.
+- **Q105 closed** by this section; the seed-universe distribution is protocol `35`.
+
+---
+
+## 14. Conclusion (2-R82)
+
+The root holds one subject, one claim, one source; authority is per predicate; a disagreement is
+a group, and **the group has a current resolution that the system delivers, with the rest kept as
+fallback and surfaced only on request**. That closes Q104 and Q105 (with protocol 35 for
+distribution). Q103 (proposed-subject lifecycle), Q106 (claim-id granularity) and Q107 (scale)
+remain open; Q103 and Q106 wait on the owner's explanation, Q107 on a partitioning study.

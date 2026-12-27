@@ -1,6 +1,6 @@
 # 31 — Capability & Normalization Protocol (draft v0.1)
 
-Status: **draft v0.1 (round 23)**, owner-directed 2026-12-25. Companion to protocols `24`
+Status: **draft v0.1 (round 23; amended 2-R82 §9)**, owner-directed 2026-12-25. Companion to protocols `24`
 (graph), `28` (claims), `29` (routines). Implemented by the normalization pass after the
 landscapes.
 
@@ -97,3 +97,13 @@ After the landscapes (dev done; OS-services running; package-manager next — it
 package mapping the gap probe needs), **before** the claim-ledger migration and the long
 produces: capability matrix probe → normalized layer for gaps only → claims → resolver rule.
 Then folded into spec v3.7 with the other protocols.
+
+## 9. Amendment (2-R82) — the outcome contract on the capability record (Q109)
+
+The satisfaction rule (§3) is unchanged. A capability record (protocol 34 §1) gains the field
+**`outcome_contract`** — what an operation of this capability is expected to leave behind and how
+it is observed: phases (`preflight → precondition → mutate → postcheck`), the probe for each,
+the expected state, and the exit semantics (both sources: curated T5, parsed T1 — 34 §14). The
+`members[]` record keeps `{program, family, equivalence, note, evidence}` and points at the
+contract; `partial` equivalence now also names which side lacks which contract probe. A capability
+with no contract is `outcome_contract: pending` and its runs report `verdict: unknown`.
