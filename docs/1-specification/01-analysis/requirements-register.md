@@ -817,3 +817,76 @@ R286–R295: load-time ambiguity scan + immutable built-in table (R286, R288); u
 | Q100 | How does the runtime refuse? The 2B never uses the error branch | open — explicit `abstain`/`confidence` field plus a candidate-set score threshold | a refusal the model can decline to emit is not a refusal |
 | Q101 | Should the resolver refuse a low-confidence behaviour? | open — return it and let the caller decide (`score < 0.40` as caller policy) | a floor hides real options on thin documentation |
 | Q102 | Is there a third, cross-program behaviour vocabulary above `(name, label)` operations? | open — no third layer yet; cross-program semantic search only | a global verb namespace is a different contract |
+
+## Rounds 23–24 additions (v3.7 — knowledge root, lingual vendor, capability accounting, system landscape; `../codex-engine-spec-v3.7.md` §33, §34, Annex U)
+
+| Id | Statement | Status |
+|---|---|---|
+| D197 | The root is a ledger of claims — subject — predicate — value with a source line; cards, docs, graph, lingual text and state are views over it (append-only, content-addressed, idempotent) | agreed (v3.7) |
+| D198 | Six subject classes (program, system, package, doc, construct, context); `level` and `landscape` are attributes, never classes | agreed (v3.7) |
+| D199 | Nine source tiers T1–T9 and authority as a predicate × tier matrix, not a global order; conflicts keep every claim | agreed (v3.7) |
+| D200 | Admission rules and the licence ledger; licence gates shipping, never evaluation; no silent overwrite | agreed (v3.7) |
+| D201 | T7 external metadata enters as claims on existing subjects through one adapter → mapper → validator → ledger contract per source; never as card fields | agreed (v3.7) |
+| D202 | Every documentation page on a family is a doc subject (and lingual subject) with a level — program, system, development — whether or not a card owns it | agreed (v3.7) |
+| D203 | Configuration state is three planes (declared, observed, effective) over eight layers L0–L7; a deviation is a relation | agreed (v3.7) |
+| D204 | Lingual vendoring: every text the graph ships is produced and gated; span-anchored kinds use `ling-gate-v1.2` | agreed (v3.7) |
+| D205 | The extraction design is a context plan (`ctxplan-v1`: main + named additional blocks with role, feed, budget, rule) and a mappable-field inventory; auxiliaries assembled at dispatch | agreed (v3.7) |
+| D206 | No long produce before the design is verified on a stratified holdout (`LINGUAL-cases-v2`, 599 cases, 420 dev / 179 holdout) | agreed (v3.7) |
+| D207 | The produce model is 4B `card.description` with a sentence-boundary cut at the cap; ultra buys nothing on cards; option texts are not produced | agreed (v3.7) |
+| D208 | A capability is a function, not a name or a version; satisfaction as-shipped / by equivalent / gap → package / `no_equivalent`; normalization installs only where a gap exists | agreed (v3.7) |
+| D209 | A capability is a record with a level facet L0–L3 per family × host, tied to the state planes; its fields are claims | agreed (v3.7) |
+| D210 | The card schema gains the additive `subcommands[]` envelope (v1.2); `[]` + `pending` where none was captured | agreed (v3.7) |
+| D211 | The system landscape is the full acquisition surface — 51 classes in 20 groups, 452 enumerators, a mode per class per family; exhaustiveness proved by census, diff and negatives | agreed (v3.7) |
+| D212 | The data stores are named by landscape: `data/{programs,development,system,packages,container-extension}`; derived `data/{cards,cards-development,docs,docs-development}`; read as ledger views | agreed (v3.7) |
+| D213 | One native Lima VM per family replaces the container harvest; verify fails the build on any loss; containers retired after the cutover audit | agreed (v3.7) |
+| D214 | The distillation survey's findings are adopted as named hooks P1–P9; the rejections recorded; each measured before it is enabled | agreed (v3.7) |
+| D215 | A capture failure is recorded as a failure, never stored as text; a contaminated card is re-derived from a clean source or left empty pending | agreed (v3.7) |
+| R313 | The claim ledger is the root: `data/claims/<source_id>/<release>.jsonl` + a rebuildable SQLite index; `claim_id` = sha256(subject, predicate, value_hash, source_hash); `add`/`query`/`stats`/`validate` | new |
+| R314 | The claim record: subject, predicate, typed value, qualifiers, source, method, confidence, status (`active`/`superseded_by`/`conflict(group)`/`proposed`); append-only; a re-run adds 0 | new |
+| R315 | Six subject classes and the id grammar (`program:<family>:<name>`, `#<subcmd>`, `option:`, `env:`, `config:`, `knob:`, `package:`, `doc:`, `intent:`, `verb:`, `err:`, `edge:`, `node:`, `ctx:`); alias and equivalence are claims, ids never merged | new |
+| R316 | Nine source tiers T1–T9; each claim one tier, with `source_record`, `licence`, `retrieved_at`, `confidence` | new |
+| R317 | Authority is a predicate × tier matrix; conflicts keep every claim and the view resolves | new |
+| R318 | Admission: anchored pointer + licence; mapped never merged; `proposed` subjects for ambiguity; provenance closure view → claim → source | new |
+| R319 | The licence ledger `data/sources/LICENCES.json` per source (licence, claim licence, redistribution, attribution, claims, ledger sha256); licence gates shipping, never evaluation | new |
+| R320 | Ingestion contract adapter → mapper → validator → ledger → views; re-ingest by release; idempotent; `_unmapped.jsonl` kept | new |
+| R321 | T7 external metadata as claims on existing subjects, never card fields: 17 sources, 797,940 claims | new |
+| R322 | Every manual page and documentation file is a `doc` subject with a level and a section; 46,548 records (6,387 / 9,209 / 30,952); 40,248 unattached queued | new |
+| R323 | A capture failure is recorded as failed (`help_capture_failed`), never stored as a field string; re-derived from a clean source or empty pending | new |
+| R324 | A capability is a function, not a name or a version; four outcomes as-shipped / by equivalent / gap → package / `no_equivalent`; install only where a gap exists | new |
+| R325 | The capability record fields and predicates (`provides_op`, `via_subcommand`, `uses_option`, `configured_by`, `acts_on`, `requires_privilege`, `has_effect`, `level_of`, `equivalent_to`, `no_equivalent`, `requires`) | new |
+| R326 | The level facet L0 absent, L1 unlocked, L2 configurable, L3 configured — monotone, evidence-backed, per family × host, tied to the state planes | new |
+| R327 | Configuration state is three planes over eight layers L0–L7; precedence per knob family; a deviation is a relation | new |
+| R328 | Derivation per landscape: evidence → candidates → confirmation → options → config surface → level → equivalence → matrix + claims; prose confirms no subcommand | new |
+| R329 | A landscape is claimed only when its census closes (universe, designed, covered, residue, negatives, levels, field completeness) | new |
+| R330 | Package-manager operation matrix: 20 ops × 10 families = 200 cells (129 / 49 / 22 / 8), 2,288/2,800 field slots, 1,532 claims | new |
+| R331 | Program capability census: 53 classes, 16,881 candidates, 10,135 mapped (60.0 %), 5,094 member records, 1,792 programs, residue 6,746 / 382 pairs, 8,231 claims | new |
+| R332 | System action matrices: service 30 cells (22 / 3 / 4 / 1), knob 28 cells (25 / 1 / 2), 8 correspondence domains (30 candidates: 9 / 20 / 1), 283 claims; development and engine are plans | new |
+| R333 | The system surface: 51 classes in 20 groups, 452 enumerators (89 root-gated, 57 conditional), a discovery mode per class per family, cross-OS correspondence as claims | new |
+| R334 | Exhaustiveness proved: universe census, coverage diff, negative claims, mode declared — the probe fails otherwise; all nine families probed (357 records, 304 with capture, 1,416/1,967 pairs, 662 residue / 109 gaps, 844 negatives, 4,631 claims) | new |
+| R335 | The harvest is one native VM per family from a pinned cloud image (URL + sha256), no host mounts, captured booted, verify fails the build on any loss, trimmed, containers retired after the cutover audit | new |
+| R336 | Snapshots keep their layout across the container → VM move; `_snapshot.json` gains `source: vm`, `pin`, `capture_date` | new |
+| R337 | Card schema v1.2: `subcommands[]` envelope; 8,381 nodes on 716 cards, 65,371 options, 79,288 claims on 5,498 subjects; `[]` + `pending` where none was captured | new |
+| R338 | Lingual vendoring and the gate: v1.1 for spans, v1.2 where the anchor is < 200 words (short-anchor leniency, evidence vocabulary, P4 aspects, G-L6); knob assets declare `fields.layer`/`fields.volatility` | new |
+| R339 | The context plan per kind (`ctxplan-v1`): main block + named additional blocks with role, feed, source, budget, rule; assembled at dispatch; auxiliaries stay in the store | new |
+| R340 | The mappable-field inventory per subject class and the textual sectioning (segmentation, never a per-field prose template) | new |
+| R341 | The design is verified on the holdout before any long produce: 599 cases (420 dev / 179 holdout); plan adopted where it gains, main-only where it does not | new |
+| R342 | Produce model 4B `card.description` with the cut (30 % → 60 %); ultra card driver 106.4 s/card, 3,539 eligible ≈ 104.6 h, 9/10 pass; option texts not produced | new |
+| NFR86 | Ledger validation: 0 schema errors, `claim_id` recomputed, anchors sha-ok, 0 orphans, idempotent | new |
+| NFR87 | Ledger parity: every store record reconstructs from its claims, 0 mismatches | new |
+| NFR88 | Ledger scale: 2,612,947 claims, ≈ 5 GB JSONL + 1.72 GB index; queries through the index | new |
+| NFR89 | Produce cost: 106.4 s/card, 3,539 cards ≈ 104.6 h; design verified before any long produce | new |
+| NFR90 | Gate quality: support ≥ 0.80, 0 invented, literal support; the short-anchor rule only below 200 words | new |
+| NFR91 | Census closure: a landscape is claimed only when its census is printed by code from the store | new |
+| NFR92 | Surface proof: the probe fails the build if census, diff, negatives or mode is missing | new |
+| NFR93 | VM verify: non-empty, superset of the container, structural, spot re-read, root-only marked, leak check | new |
+
+### Open questions Q103–Q110
+
+| Q103 | What is the lifecycle of a `proposed` subject? | open — reviewed promotion claim, never automatic | 59,435 proposed claims need a rule |
+| Q104 | How does a query show the losing claims of a conflict? | open — a `conflicts` view | 4,458 conflict claims kept |
+| Q105 | Is T7 text stored verbatim or as a pointer with a local cache? | open — pointer + cache; verbatim where the licence allows | 17 licence rows, one source unstated |
+| Q106 | Claim-id granularity? | content-addressed sha256 — measured idempotent | — |
+| Q107 | How does the ledger scale at ≈ 94k options × ~4 predicates × tiers? | open — partition by source and tier | 3–5× the current size |
+| Q108 | Do doc pages need an evidence pack, or is the man-page block sufficient? | open — ablate the additional blocks | the holdout covers kinds, not pages |
+| Q109 | Is exit-status semantics curated (T5) or parsed from the docs store? | open — 1 of 24 manager pages states it, in prose | no EXIT STATUS section captured |
+| Q110 | Does the ultra → 4B corpus take only accepted rows or also failed ones? | open — accepted first, failed kept beside it | P7's first holdout evaluation |

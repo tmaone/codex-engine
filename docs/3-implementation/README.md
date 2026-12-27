@@ -41,11 +41,18 @@ consolidated report, §1.4).
 | `25-configuration-state-protocol.md` | configuration-state protocol (v0.1): declared / observed / effective planes, layers and precedence, system configuration landscape, evidence tiers T1–T6, capture pass |
 | `26-lingual-vendor-protocol.md` | lingual vendoring protocol (v0.1): asset record, 17 kinds with floors and caps, anchored-prompt family, gate G-L1…G-L7, releases, store layout `data/lingual/`, coverage queries, system-level subjects; companion to `2-R43` |
 | `27-documentation-corpus-protocol.md` | documentation corpus protocol (draft v0.1): levels program/system/development, sources and fetch-when-missing rule, the doc record, graph `doc` node + edges, coverage and the missing level, lingual treatment, execution plan; companion to `2-R28`/`2-R43` and amended into 22/24/26 |
+| `28-knowledge-root-protocol.md` | knowledge root (v0.1): subject × claim × source, six subject classes, tiers T1–T9, the predicate × tier authority matrix, admission rules, the licence ledger, the adapter contract |
+| `29-routine-protocol.md` | routine protocol (v0.1): named chain macros with a function contract, three authors, card-grounded steps, outputs as attributes + subgraph + grounded statement |
+| `30-artifact-protocol.md` | artifact protocol (v0.1): things an execution encountered, used or changed — path, dir, url, config, plugin, service, archive, repo, socket; credentials locator + hash only |
+| `31-capability-normalization-protocol.md` | capability & normalization (v0.1): a capability is a function, not a name or a version; as-shipped / by equivalent / gap → package / no equivalent |
+| `32-vm-snapshot-pipeline-protocol.md` | VM snapshot pipeline (v0.1): one native Lima VM per family, pinned cloud image + sha256, capture booted, verify fails on any loss, trim, container retirement |
+| `33-system-surface-exhaustiveness-protocol.md` | system surface (v0.1): the 51 classes in 20 groups, discovery modes, the exhaustiveness proof (census, diff, negatives, mode), cross-OS correspondence as claims |
+| `34-capability-accounting-protocol.md` | capability accounting (v0.1 + built instances): the capability record, the level facet L0–L3, per-landscape derivation, the census, the operation matrix, routine binding |
 | `2-10-implementation-research-report.md` | consolidated research report: roadmap items, one section per `2-R<n>`, annexes |
 | `../2-research/2-R<n>-<slug>.md` | per-item report: research question, elaboration, background, fan-out findings, try-outs and evaluation, observations, suggestions, conclusion, sources |
 | `../2-research/data/` | raw probes and provider output |
 | `../2-research/verification-log.md` | `IR-V` verdict rows |
 | `20-11-*.md` … | implementation rounds (created as they start) |
 
-The specification is `docs/1-specification/codex-engine-spec-v2.6.md`; field research is
+The specification is `docs/1-specification/codex-engine-spec-v3.7.md`; field research is
 `docs/1-specification/02-research/`; reviews are `docs/1-specification/04-review/`.

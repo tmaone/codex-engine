@@ -18,6 +18,41 @@ iterations; the software version starts at M0.
   mean; exact queries < 3 ms; semantic 2–3.6 ms; 42 % of (operation, host) pairs unresolved —
   the short-only label vocabulary gap); `IR-V47`.
 
+## [3.7] — 2026-12-27 — rounds 23–24 folded (knowledge root, T7 adapters, lingual vendor, capability accounting, system landscape)
+
+- **`docs/1-specification/codex-engine-spec-v3.7.md`** — Edition 3.7, built from v3.6 (untouched):
+  - **Annex U** — the round record and amendments: ids D197–D215, R313–R342, NFR86–NFR93,
+    Q103–Q110; the measured tables; errata in v3.6 corrected here.
+  - **§33** (new) — the knowledge root: subject × claim × source; six subject classes; nine source
+    tiers T1–T9; the claim record (`claim_id` content-addressed, append-only); the predicate × tier
+    authority matrix with conflicts kept; admission rules; the licence ledger (gates shipping,
+    never evaluation); the adapter → mapper → validator → ledger contract; what the ledger holds
+    (**2,612,947 claims**, 0 errors, parity 100 %); **17 T7 adapters, 797,940 claims**; the
+    documentation corpus (46,548 records); capture failure as a record (`2-R76`); the views.
+  - **§34** (new) — capability accounting and the system landscape: a capability is a function
+    (protocol 31), the capability record and its predicates (34), the level facet L0–L3 over the
+    three state planes (25), derivation and the census, the landscapes built (package-manager
+    operation matrix 200 cells 129/49/22/8 · program census 53 classes, 10,135/16,881 = 60.0 % ·
+    system action matrices 30 + 28 cells), the **51 classes / 452 enumerators** surface (33) and
+    the nine-family probe, the VM snapshot pipeline (32), sub-command cards (schema v1.2, 8,381
+    nodes / 65,371 options / 79,288 claims), routines (29) and artifacts (30).
+  - **§32.12** (new) — lingual vendoring: 17 kinds, gate v1 / v1.1 / **v1.2** (short-anchor
+    leniency, evidence vocabulary), the context plan `ctxplan-v1` (§4b), the mappable-field
+    inventory (§4c), textual sectioning with on-demand auxiliaries (§4d), `LINGUAL-cases-v2`
+    (599 cases, 420 dev / 179 holdout), the produce numbers (4B cards 60 % after the cut, knobs
+    51.7 %, config 55 %, env not ready; ultra 106.4 s/card, 3,539 cards ≈ 104.6 h).
+  - **§7.15** (new) — the stores and the ledger; the landscape naming
+    `data/{programs,development,system,packages,container-extension}` and
+    `data/{cards,cards-development,docs,docs-development}`.
+  - **§25.9** (new) — unit text C0/O2/D2/E0/K0, LIGHT bge-small / STANDARD Qwen3-Embedding-0.6B,
+    the adopted hooks P1–P9 (`2-R72`) and the rejections.
+  - **§10, §32.4, §32.6, §32.11** — the state planes; the `subcommands[]` envelope (schema v1.2);
+    the measured-by-rounds-23–24 headline.
+  - `### What changed in v3.7 (rounds 23–24)` after §1.11; D197–D215, R313–R342, NFR86–NFR93,
+    Q103–Q110 in Annexes B/C/E/F.
+- **`docs/1-specification/01-analysis/requirements-register.md`** — rounds 23–24 block: the same ids.
+- **`README.md`, `docs/README.md`, `docs/1-specification/README.md`** — point at v3.7.
+
 ## [3.6] — 2026-12-25 — rounds 18–22 folded (engine, knobs, ladder, extraction, graph, runtime, adapters)
 
 - **`docs/1-specification/codex-engine-spec-v3.6.md`** — Edition 3.6, built from v3.5 (untouched):

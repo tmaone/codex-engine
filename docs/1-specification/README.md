@@ -5,7 +5,7 @@ design conversation, its turn-by-turn analysis and requirements register, the ba
 the chapters cite, the inspiration material, the review rounds, and the specification editions
 themselves (at this folder's root, newest last in the table below).
 
-**The specification** is `codex-engine-spec-v3.6.md` (Edition 3.6). Earlier editions are kept for
+**The specification** is `codex-engine-spec-v3.7.md` (Edition 3.7). Earlier editions are kept for
 diffing. Subtasks sit in numbered folders in the order they feed the spec:
 
 | Folder | Holds | Feeds |
@@ -15,7 +15,7 @@ diffing. Subtasks sit in numbered folders in the order they feed the spec:
 | `02-research/` | **background research of the specification** — one file per research pass, the claim log `verification-log.md` (`V` rows), raw probes under `data/` | the chapters' citations and Annexes |
 | `03-inspiration/` | the Plan 9 / rio visual hint and notes | §15 aesthetic |
 | `04-review/` | per-round review material, lens audits, `neon-reviewer/` tooling, `out/` results | the next edition |
-| *(root)* | `codex-engine-spec-v0.1.md` … `codex-engine-spec-v3.6.md` | the specification itself |
+| *(root)* | `codex-engine-spec-v0.1.md` … `codex-engine-spec-v3.7.md` | the specification itself |
 
 This is the **specification's** research. The implementation-research pass (the `R-IMPL-1…14`
 questions the roadmap asks) is a separate, self-contained set at `docs/2-research/`.
@@ -90,7 +90,8 @@ questions the roadmap asks) is a separate, self-contained set at `docs/2-researc
 | `1-specification/codex-engine-spec-v2.6.md` | the previous iteration (Edition 2.6, round-15 model runtime, learning and soft memory tiers) | you want to diff against the prior edition |
 | `1-specification/codex-engine-spec-v3.0.md` | the previous iteration (Edition 3.0, implementation research folded) | you want to diff against the prior edition |
 | `1-specification/codex-engine-spec-v3.1.md` | the previous iteration (Edition 3.1, round 17 program surface: §32, Annex P) | you want to diff against an older review |
-| `1-specification/codex-engine-spec-v3.6.md` | **The specification, Edition 3.6, for review** — Edition 3.5 + rounds 18–22 (Annex T: engine pin and knob profile, ladder closed at 2B/4B with no light tier, extraction pipeline 23, graph 24, runtime grammar, both adapters closed no-go) | you are reviewing the design |
+| `1-specification/codex-engine-spec-v3.7.md` | **The specification, Edition 3.7, for review** — Edition 3.6 + rounds 23–24 (Annex U: §33 the knowledge root with the claim ledger and 17 T7 adapters, §34 capability accounting with levels L0–L3 and the 51-class system landscape, §32.12 the lingual vendor gate v1.2 and context plan, the VM snapshot pipeline, sub-command cards) | you are reviewing the design |
+| `1-specification/codex-engine-spec-v3.6.md` | the previous iteration (Edition 3.6, rounds 18–22: engine pin and knob profile, ladder closed, extraction pipeline 23, graph 24, both adapters closed no-go) | you want to diff against the prior edition |
 
 ## How to review
 
@@ -118,3 +119,8 @@ on request. It is the default, and it is why each round has an annex.
 ## v3.6 — rounds 18–22 (the program-surface fold)
 
 `codex-engine-spec-v3.6.md` — Edition 3.6: §30.5 the pinned engine pair (`llama-cpp-2 =0.1.161` + `llguidance 1.11.0`), §30.7 the measured runtime profile and the mandatory prefix/KV state reuse, §32.7–§32.9 the extraction pipeline (`docs/3-implementation/23`) and the program graph (`24`), §32.8 the eight host families with Alpine as a container extension (D187) and the ladder closed at 2B standard / 4B thorough with no light tier, and **Annex T** — R296–R312, D189–D196, NFR82–NFR85, Q100–Q102. Evidence: `docs/2-research/2-R25`…`2-R38`.
+
+## v3.7 — rounds 23–24 (the knowledge root and capability fold)
+
+`codex-engine-spec-v3.7.md` — Edition 3.7: §33 the knowledge root (subject × claim × source, six subject classes, tiers T1–T9, the predicate × tier authority matrix, the licence ledger, 17 T7 adapters with 797,940 claims, the documentation corpus, the ledger at 2,612,947 claims), §34 capability accounting and the system landscape (the capability record, levels L0–L3, the operation matrix, the program census at 60.0 %, the 51-class surface with 452 enumerators, the VM snapshot pipeline, sub-command cards, routines and artifacts), §32.12 the lingual vendor (gate v1.2, `ctxplan-v1`, the holdout suite, the produce numbers), §7.15 the stores, §25.9 unit text and the retrieval hooks; **Annex U** — D197–D215, R313–R342, NFR86–NFR93, Q103–Q110.
+
