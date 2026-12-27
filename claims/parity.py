@@ -121,7 +121,10 @@ def parity_cards(store: str) -> dict:
         out["store_env"] += len(card["env_vars"]["value"])
         out["store_config"] += len(card["config_files"]["value"])
         out["store_references"] += len(card["references"]["value"])
-        out["store_subcommands"] += len(card.get("subcommands") or [])
+        raw_sub = card.get("subcommands") or []
+        if isinstance(raw_sub, dict):
+            raw_sub = raw_sub.get("value") or []
+        out["store_subcommands"] += len(raw_sub)
         try:
             got = project_card(claims)
         except Exception as e:
@@ -484,9 +487,60 @@ def parity_labels() -> dict:
             "note": "each entry resolves to >=1 active claim per family where the option exists, else 1 proposed claim"}
 
 
+def parity_subcommands() -> dict:
+    """Loss parity of the sub-command subjects (2-R74): the `subcommands` source claims match the
+    cards' subcommands[] nodes: one subject per node, one has_summary per captured short, one
+    has_option per node option, one has_subcommand per depth-2 node, one has_field per node."""
+    rel = f"data/claims/subcommands/{RELEASE}.jsonl"
+    out = {"source": "subcommands", "claims": 0, "subjects": set(), "predicates": collections.Counter(),
+           "store_nodes": 0, "store_subjects": set(), "store_short": 0, "store_options": 0,
+           "store_depth2": 0, "store_nodes_with_options": 0, "mismatch": 0, "samples": []}
+    for c in L.read_ledger(rel):
+        out["claims"] += 1
+        out["predicates"][c["predicate"]] += 1
+        out["subjects"].add(c["subject"])
+    for store in ("cards", "cards-development"):
+        for sn in sorted(d for d in os.listdir(os.path.join(REPO, "data", store)) if not d.startswith("_")):
+            sroot = os.path.join(REPO, "data", store, sn)
+            for prog in os.listdir(sroot):
+                p = os.path.join(sroot, prog, "card.json")
+                if not os.path.isfile(p):
+                    continue
+                card = json.load(open(p, encoding="utf-8"))
+                sub = card.get("subcommands") or {}
+                nodes = sub.get("value") if isinstance(sub, dict) else sub
+                fam = card["program"]["value"]["family"]
+                for n in nodes or []:
+                    out["store_nodes"] += 1
+                    path = [n["parent"], n["name"]] if n.get("depth") == 2 and n.get("parent") else [n["name"]]
+                    out["store_subjects"].add(f"program:{fam}:{prog}#" + "/".join(path))
+                    if n.get("short"):
+                        out["store_short"] += 1
+                    if n.get("options"):
+                        out["store_nodes_with_options"] += 1
+                    out["store_options"] += len(n.get("options") or [])
+                    if n.get("depth") == 2:
+                        out["store_depth2"] += 1
+    out["store_subjects"] = len(out["store_subjects"])
+    out["subjects"] = len(out["subjects"])
+    out["predicates"] = dict(out["predicates"])
+    p = out["predicates"]
+    out["counts"] = {
+        # the same sub-command subject (family + program + path) exists in both stores (baseline and
+        # dev), each with its own anchored claims, so subjects < nodes
+        "subjects": {"store": out["store_subjects"], "subjects": out["subjects"]},
+        "has_summary": {"store": out["store_short"], "claims": p.get("has_summary", 0)},
+        "has_option": {"store": out["store_options"], "claims": p.get("has_option", 0)},
+        "has_subcommand_depth2": {"store": out["store_depth2"], "claims": p.get("has_subcommand", 0)},
+        "has_field": {"store": out["store_nodes"], "claims": p.get("has_field", 0)},
+    }
+    out["counts_ok"] = all(v["store"] == v[k] for v in out["counts"].values() for k in v if k != "store")
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--stores", default="cards,docs,system,packages,capabilities,labels,surface")
+    ap.add_argument("--stores", default="cards,docs,system,packages,capabilities,labels,surface,subcommands")
     ap.add_argument("--out")
     a = ap.parse_args()
     want = set(a.stores.split(","))
@@ -514,6 +568,9 @@ def main():
     if "surface" in want:
         rep["surface"] = parity_surface()
         print("surface", {k: v for k, v in rep["surface"].items() if k not in ("snapshots", "samples")})
+    if "subcommands" in want:
+        rep["subcommands"] = parity_subcommands()
+        print("subcommands", {k: v for k, v in rep["subcommands"].items() if k not in ("subjects", "predicates")})
     if a.out:
         with open(a.out, "w", encoding="utf-8") as fh:
             json.dump(rep, fh, indent=1, ensure_ascii=False)

@@ -30,13 +30,15 @@ SCHEMA_PATH = os.path.join(REPO, "schemas", "program-card.schema.json")
 REQUIRED_FIELDS = ["program", "synopsis", "description", "description_synth", "usage", "inputs",
                    "outputs", "options", "positionals", "outcome", "references", "coverage",
                    "disagreements"]
-OPTIONAL_FIELDS = ["undocumented_candidates", "config_files", "env_vars"]
+OPTIONAL_FIELDS = ["undocumented_candidates", "config_files", "env_vars", "subcommands"]
 # fields that appear in the merged card.json view
 MERGED_FIELDS = ["program", "synopsis", "description", "description_synth", "usage", "inputs",
                  "outputs", "options", "positionals", "outcome", "references", "coverage",
-                 "config_files", "env_vars"]
+                 "config_files", "env_vars", "subcommands"]
 # additive v1.1 fields (protocol 23 §2.14/§2.15, 2-R41): required from a v1.1 card onwards
 V11_FIELDS = ["config_files", "env_vars"]
+# additive v1.2 field (protocol 23 §2.16, 2-R74): required from a v1.2 card onwards
+V12_FIELDS = ["subcommands"]
 
 
 def check_card(cdir, validator, schema):
@@ -71,12 +73,18 @@ def check_card(cdir, validator, schema):
         for k in ("record_id", "value", "provenance", "versions", "depends_on"):
             if k not in rec:
                 errs.append(f"field {f} record missing {k}")
-    if card.get("schema_version") == "1.1":
+    if card.get("schema_version") in ("1.1", "1.2"):
         for f in V11_FIELDS:
             if f not in recs:
                 errs.append(f"v1.1 card missing additive field record: {f}")
             elif f not in card:
                 errs.append(f"v1.1 card.json missing additive field: {f}")
+    if card.get("schema_version") == "1.2":
+        for f in V12_FIELDS:
+            if f not in recs:
+                errs.append(f"v1.2 card missing additive field record: {f}")
+            elif f not in card:
+                errs.append(f"v1.2 card.json missing additive field: {f}")
     # record DAG: program is the root (depends only on "sources:*" records); every other record
     # lists the program record (record: "program", record_id: <sha256>) in its depends_on
     prog_id = (recs.get("program") or {}).get("record_id")
@@ -155,6 +163,9 @@ def main():
               "G8_span_contract": 0, "G8_description": 0, "G1_forms_in_doc": 0, "G2_dash": 0,
               "G3_labels": 0, "G4_kinds": 0, "G5_subcommands": 0, "G6_required_fields": 0,
               "G7_provenance": 0, "short_of_target": 0, "desc_words": 0, "prov_lines": 0,
+              "subcomm_cards": 0, "subcomm_nodes": 0, "subcomm_d1": 0, "subcomm_d2": 0,
+              "subcomm_with_help": 0, "subcomm_with_short": 0, "subcomm_with_options": 0,
+              "subcomm_options": 0, "subcomm_confirmed": 0, "subcomm_unconfirmed": 0,
               "G7_fail_reasons": collections.Counter(), "G1_rejected_candidates": 0,
               "desc_word_list": [], "fields": collections.Counter()}
         for name in sorted(os.listdir(sd)):
@@ -173,6 +184,18 @@ def main():
             card = json.load(open(os.path.join(cdir, "card.json"), encoding="utf-8"))
             st["options"] += len(card["options"]["value"])
             st["positionals"] += len(card["positionals"]["value"])
+            subs = (card.get("subcommands") or {}).get("value") or []
+            if subs:
+                st["subcomm_cards"] += 1
+                st["subcomm_nodes"] += len(subs)
+                st["subcomm_d1"] += sum(1 for s in subs if s.get("depth") == 1)
+                st["subcomm_d2"] += sum(1 for s in subs if s.get("depth") == 2)
+                st["subcomm_with_help"] += sum(1 for s in subs if s.get("has_help"))
+                st["subcomm_with_short"] += sum(1 for s in subs if s.get("short"))
+                st["subcomm_with_options"] += sum(1 for s in subs if s.get("options"))
+                st["subcomm_options"] += sum(len(s.get("options") or []) for s in subs)
+                st["subcomm_confirmed"] += sum(1 for s in subs if s.get("confirmed"))
+                st["subcomm_unconfirmed"] += sum(1 for s in subs if not s.get("confirmed"))
             g = card.get("gates", {})
             for k in ("G1_forms_in_doc", "G2_dash", "G3_labels", "G4_kinds", "G5_subcommands",
                       "G6_required_fields", "G7_provenance", "G8_span_contract", "G8_description"):
@@ -203,6 +226,11 @@ def main():
           f"{tot['G8_span_contract']:5d} {tot['G8_description']:6d} {tot['short_of_target']:5d} "
           f"{tot['prov_lines']:7d}")
     print("invalid:", tot["invalid"])
+    stot = {k: sum(st[k] for st in fams.values()) for k in
+            ("subcomm_cards", "subcomm_nodes", "subcomm_d1", "subcomm_d2", "subcomm_with_help",
+             "subcomm_with_short", "subcomm_with_options", "subcomm_options",
+             "subcomm_confirmed", "subcomm_unconfirmed")}
+    print("subcommands:", stot)
     allw = sorted(w for st in fams.values() for w in st["desc_word_list"])
     if allw:
         print(f"description words: median {allw[len(allw)//2]}, p90 {allw[int(0.9*(len(allw)-1))]}, "

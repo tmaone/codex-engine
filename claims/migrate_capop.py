@@ -94,7 +94,7 @@ def run(write: bool = True) -> dict:
             {"capability_id": subj, "op": op, "field": "definition"})
         add(subj, "acts_on", o["object"], "text", i0, "mapped", 0.9, {"capability_id": subj, "op": op})
         add(subj, "has_effect", {"state": o["effects"]["state"], "artifacts": o["effects"]["artifacts"],
-                                "basis": "derived: op semantics (curated T5)"}, "record", i0, "derived", 0.75,
+                                "basis": "derived: op semantics (curated T5)"}, "record", i0, "mapped", 0.75,
             {"capability_id": subj, "op": op}, L.LIC["curated"])
 
     for op, cs in cells_by_op.items():
@@ -137,7 +137,7 @@ def run(write: bool = True) -> dict:
             if c.get("preconditions"):
                 add(cap, "requires", {"manager": c["manager"], **{k: v for k, v in c["preconditions"].items() if k != "privilege"},
                                       "privilege": c["privilege"], "basis": "derived (present=host snapshot; network/config=op semantics)"},
-                    "record", i, "derived", 0.75, dict(q0, field="preconditions"))
+                    "record", i, "mapped", 0.75, dict(q0, field="preconditions"))
             for host, lv in c["level"].items():
                 add(cap, "level_of", {"manager": c["manager"], "host": host, "level": lv,
                                       "status": c["status"], "confirm": c["confirm"]}, "record", i, "mapped",

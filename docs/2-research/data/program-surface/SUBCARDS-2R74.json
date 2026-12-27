@@ -1,0 +1,1096 @@
+{
+ "schema": "subcards-v1",
+ "protocol": "23 §2.16 (ProgramCard schema v1.2)",
+ "built_at": "2026-12-27",
+ "stores": {
+  "cards": {
+   "total": {
+    "cards": 12877,
+    "valid": 12877,
+    "invalid": 0,
+    "options": 152036,
+    "subcomm_cards": 351,
+    "subcomm_nodes": 3356,
+    "subcomm_d1": 3053,
+    "subcomm_d2": 303,
+    "subcomm_with_help": 2804,
+    "subcomm_with_short": 1909,
+    "subcomm_with_options": 1935,
+    "subcomm_options": 22479,
+    "subcomm_confirmed": 3335,
+    "subcomm_unconfirmed": 21,
+    "G5_subcommands": 12872
+   },
+   "families": {
+    "alpine-3.24-arm64-2026-12-26": {
+     "cards": 594,
+     "valid": 594,
+     "invalid": 0,
+     "options": 2355,
+     "subcomm_cards": 10,
+     "subcomm_nodes": 311,
+     "subcomm_d1": 300,
+     "subcomm_d2": 11,
+     "subcomm_with_help": 302,
+     "subcomm_with_short": 269,
+     "subcomm_with_options": 210,
+     "subcomm_options": 1204,
+     "subcomm_confirmed": 311,
+     "subcomm_unconfirmed": 0,
+     "G5_subcommands": 594
+    },
+    "arch-arm64-2026-12-26": {
+     "cards": 1781,
+     "valid": 1781,
+     "invalid": 0,
+     "options": 18839,
+     "subcomm_cards": 35,
+     "subcomm_nodes": 349,
+     "subcomm_d1": 207,
+     "subcomm_d2": 142,
+     "subcomm_with_help": 201,
+     "subcomm_with_short": 120,
+     "subcomm_with_options": 179,
+     "subcomm_options": 3537,
+     "subcomm_confirmed": 331,
+     "subcomm_unconfirmed": 18,
+     "G5_subcommands": 1779
+    },
+    "debian-13-arm64-2026-12-26": {
+     "cards": 933,
+     "valid": 933,
+     "invalid": 0,
+     "options": 14828,
+     "subcomm_cards": 33,
+     "subcomm_nodes": 190,
+     "subcomm_d1": 182,
+     "subcomm_d2": 8,
+     "subcomm_with_help": 183,
+     "subcomm_with_short": 133,
+     "subcomm_with_options": 158,
+     "subcomm_options": 2122,
+     "subcomm_confirmed": 190,
+     "subcomm_unconfirmed": 0,
+     "G5_subcommands": 933
+    },
+    "fedora-45-arm64-2026-12-26": {
+     "cards": 2146,
+     "valid": 2146,
+     "invalid": 0,
+     "options": 21103,
+     "subcomm_cards": 39,
+     "subcomm_nodes": 439,
+     "subcomm_d1": 362,
+     "subcomm_d2": 77,
+     "subcomm_with_help": 430,
+     "subcomm_with_short": 186,
+     "subcomm_with_options": 286,
+     "subcomm_options": 4136,
+     "subcomm_confirmed": 438,
+     "subcomm_unconfirmed": 1,
+     "G5_subcommands": 2145
+    },
+    "gentoo-arm64-2026-12-26": {
+     "cards": 1525,
+     "valid": 1525,
+     "invalid": 0,
+     "options": 21457,
+     "subcomm_cards": 25,
+     "subcomm_nodes": 118,
+     "subcomm_d1": 118,
+     "subcomm_d2": 0,
+     "subcomm_with_help": 107,
+     "subcomm_with_short": 61,
+     "subcomm_with_options": 97,
+     "subcomm_options": 823,
+     "subcomm_confirmed": 118,
+     "subcomm_unconfirmed": 0,
+     "G5_subcommands": 1525
+    },
+    "macos-27.3-arm64-2026-12-23": {
+     "cards": 1566,
+     "valid": 1566,
+     "invalid": 0,
+     "options": 13916,
+     "subcomm_cards": 59,
+     "subcomm_nodes": 462,
+     "subcomm_d1": 454,
+     "subcomm_d2": 8,
+     "subcomm_with_help": 335,
+     "subcomm_with_short": 221,
+     "subcomm_with_options": 91,
+     "subcomm_options": 1256,
+     "subcomm_confirmed": 462,
+     "subcomm_unconfirmed": 0,
+     "G5_subcommands": 1566
+    },
+    "nixos-26.11-arm64-2026-12-26": {
+     "cards": 1048,
+     "valid": 1048,
+     "invalid": 0,
+     "options": 17854,
+     "subcomm_cards": 23,
+     "subcomm_nodes": 200,
+     "subcomm_d1": 185,
+     "subcomm_d2": 15,
+     "subcomm_with_help": 195,
+     "subcomm_with_short": 139,
+     "subcomm_with_options": 118,
+     "subcomm_options": 2849,
+     "subcomm_confirmed": 199,
+     "subcomm_unconfirmed": 1,
+     "G5_subcommands": 1047
+    },
+    "opensuse-tumbleweed-arm64-2026-12-26": {
+     "cards": 1507,
+     "valid": 1507,
+     "invalid": 0,
+     "options": 14262,
+     "subcomm_cards": 35,
+     "subcomm_nodes": 268,
+     "subcomm_d1": 245,
+     "subcomm_d2": 23,
+     "subcomm_with_help": 254,
+     "subcomm_with_short": 169,
+     "subcomm_with_options": 185,
+     "subcomm_options": 1484,
+     "subcomm_confirmed": 267,
+     "subcomm_unconfirmed": 1,
+     "G5_subcommands": 1506
+    },
+    "ubuntu-26.04-arm64-2026-12-26": {
+     "cards": 1777,
+     "valid": 1777,
+     "invalid": 0,
+     "options": 27422,
+     "subcomm_cards": 92,
+     "subcomm_nodes": 1019,
+     "subcomm_d1": 1000,
+     "subcomm_d2": 19,
+     "subcomm_with_help": 797,
+     "subcomm_with_short": 611,
+     "subcomm_with_options": 611,
+     "subcomm_options": 5068,
+     "subcomm_confirmed": 1019,
+     "subcomm_unconfirmed": 0,
+     "G5_subcommands": 1777
+    }
+   },
+   "options_total": 152036,
+   "positionals_total": 5088,
+   "invalid_samples": 0
+  },
+  "cards-development": {
+   "total": {
+    "cards": 13586,
+    "valid": 13586,
+    "invalid": 0,
+    "options": 236497,
+    "subcomm_cards": 365,
+    "subcomm_nodes": 5025,
+    "subcomm_d1": 4567,
+    "subcomm_d2": 458,
+    "subcomm_with_help": 4051,
+    "subcomm_with_short": 2866,
+    "subcomm_with_options": 3178,
+    "subcomm_options": 42892,
+    "subcomm_confirmed": 3928,
+    "subcomm_unconfirmed": 1097,
+    "G5_subcommands": 13571
+   },
+   "families": {
+    "alpine-3.24-arm64-2026-12-26": {
+     "cards": 742,
+     "valid": 742,
+     "invalid": 0,
+     "options": 7029,
+     "subcomm_cards": 11,
+     "subcomm_nodes": 476,
+     "subcomm_d1": 465,
+     "subcomm_d2": 11,
+     "subcomm_with_help": 310,
+     "subcomm_with_short": 271,
+     "subcomm_with_options": 210,
+     "subcomm_options": 1204,
+     "subcomm_confirmed": 340,
+     "subcomm_unconfirmed": 136,
+     "G5_subcommands": 741
+    },
+    "arch-arm64-2026-12-26": {
+     "cards": 2077,
+     "valid": 2077,
+     "invalid": 0,
+     "options": 27252,
+     "subcomm_cards": 39,
+     "subcomm_nodes": 578,
+     "subcomm_d1": 410,
+     "subcomm_d2": 168,
+     "subcomm_with_help": 398,
+     "subcomm_with_short": 284,
+     "subcomm_with_options": 338,
+     "subcomm_options": 6210,
+     "subcomm_confirmed": 431,
+     "subcomm_unconfirmed": 147,
+     "G5_subcommands": 2074
+    },
+    "debian-13-arm64-2026-12-26": {
+     "cards": 1074,
+     "valid": 1074,
+     "invalid": 0,
+     "options": 24459,
+     "subcomm_cards": 39,
+     "subcomm_nodes": 399,
+     "subcomm_d1": 391,
+     "subcomm_d2": 8,
+     "subcomm_with_help": 369,
+     "subcomm_with_short": 285,
+     "subcomm_with_options": 323,
+     "subcomm_options": 5453,
+     "subcomm_confirmed": 286,
+     "subcomm_unconfirmed": 113,
+     "G5_subcommands": 1073
+    },
+    "fedora-45-arm64-2026-12-26": {
+     "cards": 3157,
+     "valid": 3157,
+     "invalid": 0,
+     "options": 38096,
+     "subcomm_cards": 53,
+     "subcomm_nodes": 706,
+     "subcomm_d1": 614,
+     "subcomm_d2": 92,
+     "subcomm_with_help": 676,
+     "subcomm_with_short": 355,
+     "subcomm_with_options": 495,
+     "subcomm_options": 8510,
+     "subcomm_confirmed": 589,
+     "subcomm_unconfirmed": 117,
+     "G5_subcommands": 3155
+    },
+    "gentoo-arm64-2026-12-26": {
+     "cards": 1565,
+     "valid": 1565,
+     "invalid": 0,
+     "options": 22757,
+     "subcomm_cards": 28,
+     "subcomm_nodes": 327,
+     "subcomm_d1": 312,
+     "subcomm_d2": 15,
+     "subcomm_with_help": 286,
+     "subcomm_with_short": 212,
+     "subcomm_with_options": 246,
+     "subcomm_options": 3384,
+     "subcomm_confirmed": 201,
+     "subcomm_unconfirmed": 126,
+     "G5_subcommands": 1564
+    },
+    "macos-27.3-arm64-2026-12-25": {
+     "cards": 234,
+     "valid": 234,
+     "invalid": 0,
+     "options": 11555,
+     "subcomm_cards": 39,
+     "subcomm_nodes": 438,
+     "subcomm_d1": 386,
+     "subcomm_d2": 52,
+     "subcomm_with_help": 183,
+     "subcomm_with_short": 166,
+     "subcomm_with_options": 181,
+     "subcomm_options": 1263,
+     "subcomm_confirmed": 305,
+     "subcomm_unconfirmed": 133,
+     "G5_subcommands": 232
+    },
+    "nixos-26.11-arm64-2026-12-26": {
+     "cards": 1093,
+     "valid": 1093,
+     "invalid": 0,
+     "options": 24448,
+     "subcomm_cards": 23,
+     "subcomm_nodes": 370,
+     "subcomm_d1": 355,
+     "subcomm_d2": 15,
+     "subcomm_with_help": 347,
+     "subcomm_with_short": 144,
+     "subcomm_with_options": 208,
+     "subcomm_options": 3671,
+     "subcomm_confirmed": 276,
+     "subcomm_unconfirmed": 94,
+     "G5_subcommands": 1091
+    },
+    "opensuse-tumbleweed-arm64-2026-12-26": {
+     "cards": 1768,
+     "valid": 1768,
+     "invalid": 0,
+     "options": 28032,
+     "subcomm_cards": 38,
+     "subcomm_nodes": 445,
+     "subcomm_d1": 422,
+     "subcomm_d2": 23,
+     "subcomm_with_help": 425,
+     "subcomm_with_short": 312,
+     "subcomm_with_options": 324,
+     "subcomm_options": 3906,
+     "subcomm_confirmed": 330,
+     "subcomm_unconfirmed": 115,
+     "G5_subcommands": 1766
+    },
+    "ubuntu-26.04-arm64-2026-12-26": {
+     "cards": 1876,
+     "valid": 1876,
+     "invalid": 0,
+     "options": 52869,
+     "subcomm_cards": 95,
+     "subcomm_nodes": 1286,
+     "subcomm_d1": 1212,
+     "subcomm_d2": 74,
+     "subcomm_with_help": 1057,
+     "subcomm_with_short": 837,
+     "subcomm_with_options": 853,
+     "subcomm_options": 9291,
+     "subcomm_confirmed": 1170,
+     "subcomm_unconfirmed": 116,
+     "G5_subcommands": 1875
+    }
+   },
+   "options_total": 236497,
+   "positionals_total": 5085,
+   "invalid_samples": 0
+  }
+ },
+ "captures": {
+  "cards": {
+   "alpine-3.24-arm64-2026-12-26": {
+    "records": 1244,
+    "nodes": 311,
+    "depth1": 300,
+    "depth2": 11,
+    "rc0_text": 308,
+    "rc0_help_like": 292,
+    "programs_with_nodes": 10
+   },
+   "arch-arm64-2026-12-26": {
+    "records": 1396,
+    "nodes": 349,
+    "depth1": 207,
+    "depth2": 142,
+    "rc0_text": 202,
+    "rc0_help_like": 200,
+    "programs_with_nodes": 35
+   },
+   "debian-13-arm64-2026-12-26": {
+    "records": 760,
+    "nodes": 190,
+    "depth1": 182,
+    "depth2": 8,
+    "rc0_text": 185,
+    "rc0_help_like": 183,
+    "programs_with_nodes": 33
+   },
+   "fedora-45-arm64-2026-12-26": {
+    "records": 1756,
+    "nodes": 439,
+    "depth1": 362,
+    "depth2": 77,
+    "rc0_text": 431,
+    "rc0_help_like": 425,
+    "programs_with_nodes": 39
+   },
+   "gentoo-arm64-2026-12-26": {
+    "records": 472,
+    "nodes": 118,
+    "depth1": 118,
+    "depth2": 0,
+    "rc0_text": 108,
+    "rc0_help_like": 107,
+    "programs_with_nodes": 25
+   },
+   "macos-27.3-arm64-2026-12-23": {
+    "records": 1386,
+    "nodes": 462,
+    "depth1": 454,
+    "depth2": 8,
+    "rc0_text": 342,
+    "rc0_help_like": 176,
+    "programs_with_nodes": 59
+   },
+   "nixos-26.11-arm64-2026-12-26": {
+    "records": 800,
+    "nodes": 200,
+    "depth1": 185,
+    "depth2": 15,
+    "rc0_text": 195,
+    "rc0_help_like": 192,
+    "programs_with_nodes": 23
+   },
+   "opensuse-tumbleweed-arm64-2026-12-26": {
+    "records": 1072,
+    "nodes": 268,
+    "depth1": 245,
+    "depth2": 23,
+    "rc0_text": 255,
+    "rc0_help_like": 251,
+    "programs_with_nodes": 35
+   },
+   "ubuntu-26.04-arm64-2026-12-26": {
+    "records": 4076,
+    "nodes": 1019,
+    "depth1": 1000,
+    "depth2": 19,
+    "rc0_text": 805,
+    "rc0_help_like": 782,
+    "programs_with_nodes": 92
+   }
+  },
+  "cards-development": {
+   "alpine-3.24-arm64-2026-12-26": {
+    "records": 1904,
+    "nodes": 476,
+    "depth1": 465,
+    "depth2": 11,
+    "rc0_text": 323,
+    "rc0_help_like": 294,
+    "programs_with_nodes": 11
+   },
+   "arch-arm64-2026-12-26": {
+    "records": 2312,
+    "nodes": 578,
+    "depth1": 410,
+    "depth2": 168,
+    "rc0_text": 400,
+    "rc0_help_like": 381,
+    "programs_with_nodes": 39
+   },
+   "debian-13-arm64-2026-12-26": {
+    "records": 1596,
+    "nodes": 399,
+    "depth1": 391,
+    "depth2": 8,
+    "rc0_text": 372,
+    "rc0_help_like": 364,
+    "programs_with_nodes": 39
+   },
+   "fedora-45-arm64-2026-12-26": {
+    "records": 2824,
+    "nodes": 706,
+    "depth1": 614,
+    "depth2": 92,
+    "rc0_text": 677,
+    "rc0_help_like": 656,
+    "programs_with_nodes": 53
+   },
+   "gentoo-arm64-2026-12-26": {
+    "records": 1308,
+    "nodes": 327,
+    "depth1": 312,
+    "depth2": 15,
+    "rc0_text": 287,
+    "rc0_help_like": 271,
+    "programs_with_nodes": 28
+   },
+   "macos-27.3-arm64-2026-12-25": {
+    "records": 1314,
+    "nodes": 438,
+    "depth1": 386,
+    "depth2": 52,
+    "rc0_text": 185,
+    "rc0_help_like": 181,
+    "programs_with_nodes": 39
+   },
+   "nixos-26.11-arm64-2026-12-26": {
+    "records": 1480,
+    "nodes": 370,
+    "depth1": 355,
+    "depth2": 15,
+    "rc0_text": 348,
+    "rc0_help_like": 316,
+    "programs_with_nodes": 23
+   },
+   "opensuse-tumbleweed-arm64-2026-12-26": {
+    "records": 1780,
+    "nodes": 445,
+    "depth1": 422,
+    "depth2": 23,
+    "rc0_text": 426,
+    "rc0_help_like": 407,
+    "programs_with_nodes": 38
+   },
+   "ubuntu-26.04-arm64-2026-12-26": {
+    "records": 5144,
+    "nodes": 1286,
+    "depth1": 1212,
+    "depth2": 74,
+    "rc0_text": 1067,
+    "rc0_help_like": 1036,
+    "programs_with_nodes": 95
+   }
+  }
+ },
+ "ledger_validate": {
+  "claims_validated": 2604431,
+  "schema_errors": 0,
+  "claim_id_recomputed_ok": 2604431,
+  "orphans": {
+   "option_claims": 57994,
+   "option_orphans": 0,
+   "samples": []
+  },
+  "licence_missing": 0,
+  "by_tier": {
+   "T7": 797940,
+   "T5": 9603,
+   "T1": 1762173,
+   "T4": 10992,
+   "T3": 18987,
+   "T2": 4736
+  },
+  "by_subject_class": {
+   "package": 245610,
+   "program": 1259528,
+   "capability": 2765,
+   "option": 57994,
+   "doc": 827612,
+   "knob": 164368,
+   "system": 11980,
+   "service": 18972,
+   "config": 15602
+  },
+  "anchors": {
+   "unique_files": 214361,
+   "missing": 0,
+   "sha_checked": 214361,
+   "sha_ok": 214361,
+   "sha_bad": 0
+  }
+ },
+ "git_case": {
+  "cards": {
+   "families": {
+    "nixos-26.11-arm64-2026-12-26": {
+     "nodes": 8,
+     "d1": 8,
+     "d2": 0,
+     "options": 38,
+     "with_options": 5,
+     "with_short": 0,
+     "with_help": 7,
+     "confirmed": 8,
+     "unconfirmed": 0,
+     "man_rendered": 0,
+     "g5": true,
+     "sub_opts_max": 20,
+     "top_nodes": [
+      [
+       20,
+       "am"
+      ],
+      [
+       9,
+       "push"
+      ],
+      [
+       4,
+       "mv"
+      ]
+     ]
+    },
+    "ubuntu-26.04-arm64-2026-12-26": {
+     "nodes": 6,
+     "d1": 6,
+     "d2": 0,
+     "options": 86,
+     "with_options": 6,
+     "with_short": 6,
+     "with_help": 6,
+     "confirmed": 6,
+     "unconfirmed": 0,
+     "man_rendered": 6,
+     "g5": true,
+     "sub_opts_max": 32,
+     "top_nodes": [
+      [
+       32,
+       "am"
+      ],
+      [
+       26,
+       "push"
+      ],
+      [
+       11,
+       "show"
+      ]
+     ]
+    }
+   },
+   "total_nodes": 14,
+   "total_d1": 14,
+   "total_d2": 0,
+   "total_options": 124,
+   "total_with_short": 6,
+   "total_with_help": 13,
+   "total_confirmed": 14
+  },
+  "cards-development": {
+   "families": {
+    "alpine-3.24-arm64-2026-12-26": {
+     "nodes": 165,
+     "d1": 165,
+     "d2": 0,
+     "options": 0,
+     "with_options": 0,
+     "with_short": 2,
+     "with_help": 8,
+     "confirmed": 29,
+     "unconfirmed": 136,
+     "man_rendered": 0,
+     "g5": false,
+     "sub_opts_max": 0,
+     "top_nodes": [
+      [
+       0,
+       "write-tree"
+      ],
+      [
+       0,
+       "worktree"
+      ],
+      [
+       0,
+       "whatchanged"
+      ]
+     ]
+    },
+    "arch-arm64-2026-12-26": {
+     "nodes": 208,
+     "d1": 182,
+     "d2": 26,
+     "options": 2633,
+     "with_options": 153,
+     "with_short": 156,
+     "with_help": 180,
+     "confirmed": 79,
+     "unconfirmed": 129,
+     "man_rendered": 154,
+     "g5": false,
+     "sub_opts_max": 104,
+     "top_nodes": [
+      [
+       104,
+       "rev-list"
+      ],
+      [
+       104,
+       "diff-tree"
+      ],
+      [
+       96,
+       "format-patch"
+      ]
+     ]
+    },
+    "debian-13-arm64-2026-12-26": {
+     "nodes": 163,
+     "d1": 163,
+     "d2": 0,
+     "options": 2123,
+     "with_options": 129,
+     "with_short": 148,
+     "with_help": 150,
+     "confirmed": 50,
+     "unconfirmed": 113,
+     "man_rendered": 145,
+     "g5": false,
+     "sub_opts_max": 103,
+     "top_nodes": [
+      [
+       103,
+       "diff-tree"
+      ],
+      [
+       97,
+       "rev-list"
+      ],
+      [
+       89,
+       "format-patch"
+      ]
+     ]
+    },
+    "fedora-45-arm64-2026-12-26": {
+     "nodes": 184,
+     "d1": 169,
+     "d2": 15,
+     "options": 2441,
+     "with_options": 140,
+     "with_short": 146,
+     "with_help": 166,
+     "confirmed": 68,
+     "unconfirmed": 116,
+     "man_rendered": 143,
+     "g5": false,
+     "sub_opts_max": 104,
+     "top_nodes": [
+      [
+       104,
+       "rev-list"
+      ],
+      [
+       104,
+       "diff-tree"
+      ],
+      [
+       96,
+       "format-patch"
+      ]
+     ]
+    },
+    "gentoo-arm64-2026-12-26": {
+     "nodes": 194,
+     "d1": 179,
+     "d2": 15,
+     "options": 2559,
+     "with_options": 147,
+     "with_short": 151,
+     "with_help": 172,
+     "confirmed": 68,
+     "unconfirmed": 126,
+     "man_rendered": 149,
+     "g5": false,
+     "sub_opts_max": 104,
+     "top_nodes": [
+      [
+       104,
+       "diff-tree"
+      ],
+      [
+       103,
+       "rev-list"
+      ],
+      [
+       95,
+       "format-patch"
+      ]
+     ]
+    },
+    "macos-27.3-arm64-2026-12-25": {
+     "nodes": 172,
+     "d1": 172,
+     "d2": 0,
+     "options": 0,
+     "with_options": 0,
+     "with_short": 0,
+     "with_help": 0,
+     "confirmed": 43,
+     "unconfirmed": 129,
+     "man_rendered": 0,
+     "g5": false,
+     "sub_opts_max": 0,
+     "top_nodes": [
+      [
+       0,
+       "write-tree"
+      ],
+      [
+       0,
+       "worktree"
+      ],
+      [
+       0,
+       "whatchanged"
+      ]
+     ]
+    },
+    "nixos-26.11-arm64-2026-12-26": {
+     "nodes": 178,
+     "d1": 178,
+     "d2": 0,
+     "options": 860,
+     "with_options": 95,
+     "with_short": 5,
+     "with_help": 159,
+     "confirmed": 85,
+     "unconfirmed": 93,
+     "man_rendered": 0,
+     "g5": false,
+     "sub_opts_max": 66,
+     "top_nodes": [
+      [
+       66,
+       "range-diff"
+      ],
+      [
+       64,
+       "diff-pairs"
+      ],
+      [
+       64,
+       "diff"
+      ]
+     ]
+    },
+    "opensuse-tumbleweed-arm64-2026-12-26": {
+     "nodes": 167,
+     "d1": 167,
+     "d2": 0,
+     "options": 2420,
+     "with_options": 137,
+     "with_short": 143,
+     "with_help": 163,
+     "confirmed": 53,
+     "unconfirmed": 114,
+     "man_rendered": 141,
+     "g5": false,
+     "sub_opts_max": 105,
+     "top_nodes": [
+      [
+       105,
+       "diff-tree"
+      ],
+      [
+       104,
+       "rev-list"
+      ],
+      [
+       97,
+       "format-patch"
+      ]
+     ]
+    },
+    "ubuntu-26.04-arm64-2026-12-26": {
+     "nodes": 167,
+     "d1": 167,
+     "d2": 0,
+     "options": 2308,
+     "with_options": 132,
+     "with_short": 152,
+     "with_help": 154,
+     "confirmed": 51,
+     "unconfirmed": 116,
+     "man_rendered": 150,
+     "g5": false,
+     "sub_opts_max": 105,
+     "top_nodes": [
+      [
+       105,
+       "diff-tree"
+      ],
+      [
+       98,
+       "rev-list"
+      ],
+      [
+       95,
+       "format-patch"
+      ]
+     ]
+    }
+   },
+   "total_nodes": 1598,
+   "total_d1": 1542,
+   "total_d2": 56,
+   "total_options": 15344,
+   "total_with_short": 903,
+   "total_with_help": 1152,
+   "total_confirmed": 526
+  },
+  "commit_example": {
+   "snapshot": "ubuntu-26.04-arm64-2026-12-26 (dev)",
+   "fields": {
+    "name": "commit",
+    "short": "Record changes to the repository",
+    "depth": 1,
+    "parent": null,
+    "source": "subhelp",
+    "confirmed": true,
+    "has_help": true,
+    "confidence": "high"
+   },
+   "options": 41,
+   "first_options": [
+    {
+     "forms": [
+      "-a",
+      "--all"
+     ],
+     "label": "all",
+     "arity": "nullary",
+     "setting": "flag",
+     "value": null,
+     "description": "Automatically stage files that have been modified and deleted, but new files you have not told Git about are not affecte"
+    },
+    {
+     "forms": [
+      "-p",
+      "--patch"
+     ],
+     "label": "patch",
+     "arity": "nullary",
+     "setting": "flag",
+     "value": null,
+     "description": "Use the interactive patch selection interface to choose which changes to commit. See git-add(1) for details."
+    },
+    {
+     "forms": [
+      "-U",
+      "--unified"
+     ],
+     "label": "u",
+     "arity": "one",
+     "setting": "--arg V",
+     "value": "n",
+     "description": "Generate diffs with <n> lines of context. Defaults to diff.context or 3 if the config option is unset."
+    },
+    {
+     "forms": [
+      "--inter-hunk-context"
+     ],
+     "label": "inter-hunk-context",
+     "arity": "one",
+     "setting": "--arg=V",
+     "value": "n",
+     "description": "Show the context between diff hunks, up to the specified <number> of lines, thereby fusing hunks that are close to each "
+    }
+   ]
+  }
+ },
+ "ledger": {
+  "reset_deleted_claims": {
+   "cards": 369151,
+   "cards-development": 461979
+  },
+  "migrate_cards": {
+   "cards": {
+    "claims": 372507,
+    "added": 372507,
+    "duplicates": 0,
+    "bytes": 1221096957,
+    "seconds": 171.8
+   },
+   "cards-development": {
+    "claims": 467004,
+    "added": 467004,
+    "duplicates": 0,
+    "bytes": 1622679231,
+    "seconds": 211.7
+   }
+  },
+  "migrate_subcommands": {
+   "claims": 107335,
+   "added": 79288,
+   "duplicates": 0,
+   "bytes": 265487669,
+   "cards_with_subcommands": 716,
+   "subcommand_nodes": 8381,
+   "by_predicate": {
+    "has_field": 8381,
+    "has_option": 65371,
+    "has_summary": 4775,
+    "has_subcommand": 761
+   },
+   "seconds": 76.6
+  },
+  "idempotence": {
+   "subcommands_added": 0,
+   "cards_added": 0,
+   "cards_development_added": 0,
+   "duplicates": {
+    "subcommands": 79288,
+    "cards": 372507,
+    "cards_development": 467004
+   },
+   "seconds": 157.7
+  },
+  "validation_subcommands": {
+   "subcommand_claims": 79288,
+   "by_predicate": {
+    "has_field": 8381,
+    "has_option": 65371,
+    "has_summary": 4775,
+    "has_subcommand": 761
+   },
+   "subject_class": {
+    "program": 79288
+   },
+   "orphans": 0,
+   "errors": 0,
+   "error_samples": []
+  },
+  "parity_cards": {
+   "cards": {
+    "cards": 12877,
+    "claims": 372507,
+    "reconstructed_ok": 12877,
+    "mismatch": 0,
+    "counts_ok": true,
+    "mismatch_samples": []
+   },
+   "cards-development": {
+    "cards": 13586,
+    "claims": 467004,
+    "reconstructed_ok": 13586,
+    "mismatch": 0,
+    "counts_ok": true,
+    "mismatch_samples": []
+   }
+  },
+  "parity_subcommands": {
+   "source": "subcommands",
+   "claims": 79288,
+   "subjects": 5498,
+   "predicates": {
+    "has_field": 8381,
+    "has_option": 65371,
+    "has_summary": 4775,
+    "has_subcommand": 761
+   },
+   "store_nodes": 8381,
+   "store_short": 4775,
+   "store_options": 65371,
+   "store_depth2": 761,
+   "store_nodes_with_options": 5113,
+   "mismatch": 0,
+   "samples": [],
+   "counts": {
+    "subjects": {
+     "store": 8381,
+     "subjects": 5498
+    },
+    "has_summary": {
+     "store": 4775,
+     "claims": 4775
+    },
+    "has_option": {
+     "store": 65371,
+     "claims": 65371
+    },
+    "has_subcommand_depth2": {
+     "store": 761,
+     "claims": 761
+    },
+    "has_field": {
+     "store": 8381,
+     "claims": 8381
+    }
+   },
+   "counts_ok": false
+  }
+ },
+ "totals": {
+  "cards": 26463,
+  "valid": 26463,
+  "invalid": 0,
+  "options": 388533,
+  "subcomm_cards": 716,
+  "subcomm_nodes": 8381,
+  "subcomm_d1": 7620,
+  "subcomm_d2": 761,
+  "subcomm_with_help": 6855,
+  "subcomm_with_short": 4775,
+  "subcomm_with_options": 5113,
+  "subcomm_options": 65371,
+  "subcomm_confirmed": 7263,
+  "subcomm_unconfirmed": 1118,
+  "G5_subcommands": 26443
+ }
+}

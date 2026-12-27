@@ -23,6 +23,7 @@ if HERE not in sys.path:
     sys.path.insert(0, HERE)
 import claimlib as L  # noqa: E402
 import migrate_cards as MC  # noqa: E402
+import migrate_subcommands as MSUB  # noqa: E402
 import migrate_docs as MD  # noqa: E402
 import migrate_labels as ML  # noqa: E402
 import migrate_packages as MP  # noqa: E402
@@ -40,6 +41,7 @@ def migrate_all():
     for name, fn in [
         ("cards", lambda: MC.run("cards")),
         ("cards-development", lambda: MC.run("cards-development")),
+        ("subcommands", lambda: MSUB.run("all")),
         ("docs", lambda: MD.run("docs")),
         ("docs-development", lambda: MD.run("docs-development")),
         ("system", MS.run),
@@ -87,6 +89,8 @@ def main():
     if not a.no_parity:
         print("parity:", flush=True)
         rep = {}
+        rep["subcommands"] = PAR.parity_subcommands()
+        print("  ", "subcommands", rep["subcommands"]["subjects"], rep["subcommands"]["counts_ok"], flush=True)
         for s in ("cards", "cards-development"):
             rep[s] = PAR.parity_cards(s)
             print("  ", s, rep[s]["cards"], rep[s]["reconstructed_ok"], rep[s]["mismatch"], rep[s]["counts_ok"], flush=True)

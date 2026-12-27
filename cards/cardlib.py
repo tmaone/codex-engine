@@ -26,7 +26,7 @@ import roff
 
 DATE = "2026-12-25"
 BUILDER = "cards/build_cards.py"
-SCHEMA_VERSION = "1.1"
+SCHEMA_VERSION = "1.2"
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 CALIB_PATH = os.path.join(REPO, "docs", "2-research", "data", "program-surface", "CONF-calibration.json")
@@ -42,7 +42,7 @@ REQUIRED_FIELDS = ["program", "synopsis", "description", "description_synth", "u
                    "outputs", "options", "positionals", "outcome", "references", "coverage"]
 GATE_FIELDS = ["program", "synopsis", "description", "description_synth", "usage", "inputs", "outputs",
                "options", "positionals", "outcome", "references", "coverage", "disagreements",
-               "config_files", "env_vars"]
+               "config_files", "env_vars", "subcommands"]
 OPTIONAL_FIELDS_V11 = ["config_files", "env_vars"]
 
 PARSERS = {
@@ -62,6 +62,7 @@ PARSERS = {
     "undocumented_candidates": "strings-candidates-v1",
     "config_files": "op-surface-v1",
     "env_vars": "op-surface-v1",
+    "subcommands": "subcmd-card-v1",
 }
 MAPPINGS = {"label": labels.LABEL_MAP_VERSION, "short_label": labels.SHORT_LABEL_MAP_VERSION,
             "kind": labels.KIND_MAP_VERSION, "confidence": "conf-v1", "consensus": "consensus-annotation-v1"}
@@ -1256,6 +1257,386 @@ def build_operating_surface(card: dict, ctx: dict, name: str):
     return cfg_env, env_env
 
 
+# --------------------------------------------------------------------------- subcommands (2-R74, §2.16)
+# subcommands[] (protocol 23 §2.16, schema v1.2): one record per captured sub-command node from the
+# snapshot's subcommand pass (subcommands/subcommands.jsonl on VM snapshots; subcommands.jsonl at
+# the snapshot root on macOS) — the node's name, its one-line short, its own options in the §2.7
+# option shape, depth/parent, source and provenance.  Deterministic only: helptext for help
+# captures, a rendered-man OPTIONS reader for `git sub --help`-style man dumps, labels/kind from
+# the label map (labels.label_for / labels.kind_for).  Cards without a capture keep [].
+_MAN_TITLE = re.compile(r"^[A-Z][A-Z0-9_.+-]*\([0-9][A-Za-z0-9]*\)\s{2,}")
+_SUB_RECORDS: dict[str, dict] = {}
+
+
+def _subcommand_records(snap_dir: str) -> dict:
+    """name -> {path tuple -> [capture records]}, loaded once per snapshot."""
+    if snap_dir in _SUB_RECORDS:
+        return _SUB_RECORDS[snap_dir]
+    recs = []
+    for rel in (os.path.join("subcommands", "subcommands.jsonl"), "subcommands.jsonl"):
+        p = os.path.join(snap_dir, rel)
+        if os.path.isfile(p):
+            with open(p, "rb") as fh:
+                for line in fh:
+                    if not line.strip():
+                        continue
+                    try:
+                        r = json.loads(line)
+                    except Exception:
+                        continue
+                    if r.get("program") and r.get("path"):
+                        recs.append(r)
+            break
+    by_prog: dict[str, dict] = {}
+    for r in recs:
+        by_prog.setdefault(r["program"], {}).setdefault(tuple(r["path"]), []).append(r)
+    _SUB_RECORDS[snap_dir] = by_prog
+    return by_prog
+
+
+def _is_rendered_man(text: str) -> bool:
+    """A `man`-rendered capture (git sub --help prints the man page): title line with (1) in the head
+    or a NAME block plus a SYNOPSIS section."""
+    head = text.splitlines()[:8]
+    if any(_MAN_TITLE.match(l) for l in head):
+        return True
+    t = text[:8000]
+    return bool(re.search(r"(?m)^NAME\s*$", t) and re.search(r"(?m)^\s+\S.*\s+-\s+\S", t)
+                and re.search(r"(?m)^SYNOPSIS\s*$", t))
+
+
+def _man_short(text: str):
+    """The NAME line's description of a rendered man page ('git-commit - Record changes …')."""
+    lines = text.splitlines()
+    for i, l in enumerate(lines[:150]):
+        if l.strip().upper() == "NAME":
+            j = i + 1
+            while j < len(lines) and not lines[j].strip():
+                j += 1
+            if j < len(lines):
+                ln = lines[j].strip()
+                m = re.match(r"^(.+?)\s+[-\u2013\u2014]\s+(.+)$", ln)
+                s = (m.group(2) if m else ln).strip()
+                return s[:200] or None
+    return None
+
+
+def _parse_rendered_man_options(text: str) -> list[dict]:
+    """OPTIONS entries of a rendered man page: a header line starting with '-' at indent 3–12, its
+    description on the more-indented lines below, until the next header/heading/section."""
+    lines = text.splitlines()
+    sec = None
+    for i, l in enumerate(lines):
+        if l.strip() == "OPTIONS":
+            sec = i
+            break
+    if sec is None:
+        return []
+    out, i, n = [], sec + 1, len(lines)
+    while i < n:
+        l = lines[i]
+        s = l.strip()
+        if not s:
+            i += 1
+            continue
+        ind = len(l) - len(l.lstrip(" "))
+        if ind == 0 and not s.startswith("-"):
+            break                                  # the next man section
+        if s.startswith("-") and 3 <= ind <= 12:
+            parts = re.split(r"\s{2,}", s, maxsplit=1)
+            rec = helptext.parse_header(parts[0])
+            if not rec:
+                i += 1
+                continue
+            desc = [parts[1]] if len(parts) > 1 else []
+            j = i + 1
+            while j < n:
+                lj = lines[j]
+                sj = lj.strip()
+                if not sj:
+                    k = j + 1
+                    while k < n and not lines[k].strip():
+                        k += 1
+                    if k < n:
+                        indk = len(lines[k]) - len(lines[k].lstrip(" "))
+                        if indk > ind and not lines[k].strip().startswith("-"):
+                            j = k
+                            continue
+                    break
+                ind2 = len(lj) - len(lj.lstrip(" "))
+                if ind2 <= ind:
+                    break
+                desc.append(sj)
+                j += 1
+            rec["desc"] = re.sub(r"\s+", " ", " ".join(desc)).strip()[:600]
+            rec["line"] = i + 1
+            out.append(rec)
+            i = j if j > i else i + 1
+            continue
+        i += 1
+    return out
+
+
+def _usable_short(s: str) -> bool:
+    """A one-line description, not a usage fragment: starts like a sentence, no bracket placeholders,
+    not a usage/error line."""
+    s = (s or "").strip()
+    if len(s) < 8 or len(s) > 200:
+        return False
+    if not s[0].isupper():
+        return False
+    if any(c in s for c in "[]<>"):
+        return False
+    if re.match(r"(?i)^(usage|or:|error|options?|arguments?|commands?|subcommands?)\b", s):
+        return False
+    if s.endswith(":"):
+        return False
+    return True
+
+
+def _help_short(h: dict):
+    """One-line description from a parsed help capture: the tagline (unless it is a usage synopsis),
+    else the first prose line."""
+    tag = (h.get("tagline") or "").strip()
+    if tag and not (re.search(r"[<\[]", tag) and re.search(r"(?i)options|arguments|usage", tag)) \
+            and _usable_short(_strip_short_label(tag)):
+        return _strip_short_label(tag)[:200]
+    for p in h.get("prose") or []:
+        s = p.strip()
+        if re.search(r"^\S+\([0-9]\)", s):         # man title line
+            continue
+        if _usable_short(_strip_short_label(s)):
+            return _strip_short_label(s)[:200]
+    return None
+
+
+def _strip_short_label(s: str) -> str:
+    """Drop a leading all-caps section label the capture prints ('OVERVIEW: Performs …')."""
+    m = re.match(r"^[A-Z][A-Z ]{3,}:\s+(.+)$", s or "")
+    return m.group(1).strip() if m else s
+
+
+def _parse_sub_capture(text: str) -> dict:
+    """{short, options, how, n_lines} for one captured sub-command help text."""
+    text = text.replace("\r\n", "\n").replace("\r", "\n")
+    n_lines = len(text.splitlines())
+    if _is_rendered_man(text):
+        opts = _parse_rendered_man_options(text)
+        short = _man_short(text)
+        if not opts:
+            h = helptext.parse_help_text(text)
+            opts = h["options"]
+            short = short or _help_short(h)
+        return {"short": short, "options": opts, "how": "man-rendered", "n_lines": n_lines}
+    h = helptext.parse_help_text(text)
+    return {"short": _help_short(h), "options": h["options"], "how": "help", "n_lines": n_lines}
+
+
+def _sub_option_item(o: dict, prog: str, sub: str, rel: str, sha: str) -> dict | None:
+    """One sub-command option in the §2.7 option shape (same fields as the program's options[])."""
+    forms = []
+    for f in o.get("forms") or []:
+        fm = f.get("form")
+        if not fm or not fm.startswith("-"):
+            continue
+        forms.append({"form": fm, "style": f.get("style") or ("long" if fm.startswith("--") else "short"),
+                      "attachment": f.get("attachment") or "none"})
+    if not forms:
+        return None
+    arg = o.get("arg") or None
+    arity, setting, vname = "nullary", "flag", None
+    if arg:
+        optional = bool(arg.get("optional"))
+        arity = "optional" if optional else "one"
+        setting = "optional-arg" if optional else ("--arg=V" if arg.get("attachment") == "attached" else "--arg V")
+        vname = arg.get("value")
+    desc = (o.get("desc") or "").strip()[:600]
+    label, basis = labels.label_for(forms, program=prog)
+    line = max(1, int(o.get("line") or 1))
+    s = src("subhelp", rel, sha, line, line, quote=desc or None)
+    p = prov("parsed", [s], confidence="high" if desc else "medium")
+    attach_confidence(p, conf_detail(0.9 if desc else 0.6, "high" if desc else "medium", ["subhelp"], "rule-v1"))
+    item = {
+        "id": f"opt:{prog}:{sub}:{forms[0]['form']}",
+        "forms": forms, "label": label, "setting": setting, "arity": arity,
+        "description": desc, "provenance": p,
+        "field_provenance": {
+            "forms": prov("parsed", [s], confidence="high"),
+            "label": prov("deduced", [s], confidence="medium",
+                          note=f"{labels.LABEL_MAP_VERSION}; basis={basis}"),
+            "description": prov("extracted" if desc else "pending", [s],
+                                confidence="high" if desc else "low",
+                                review="auto-accepted" if desc else "pending"),
+        },
+        "label_basis": basis, "origin": "subhelp",
+    }
+    if arity != "nullary":
+        vn = re.sub(r"[^A-Za-z0-9_.-]+", "-", vname or label).strip("-") or "value"
+        kind = labels.kind_for(vn, label, None)
+        if kind not in VALUE_KINDS:
+            kind = "text"
+        item["value"] = {"name": vn, "description": desc, "kind": kind}
+        item["field_provenance"]["value"] = prov("deduced", [s], confidence="medium",
+                                                 note=f"{labels.KIND_MAP_VERSION}; kind from value name/label")
+    return item
+
+
+def build_subcommands(card: dict, ctx: dict, name: str, snap_dir: str):
+    """Attach subcommands[] (protocol 23 §2.16) from the snapshot's sub-command captures; update
+    coverage.subhelp with the node counts and return the envelope {value, provenance}."""
+    recs = _subcommand_records(snap_dir).get(name) or {}
+    doc_blob = ctx.get("doc_blob") or ""
+    if recs:
+        # G5 confirmation corpus: the program's doc blob plus every captured help form (the
+        # sub-command candidate list may have been extracted from a form other than the one
+        # load_help() picked as the card's best capture)
+        extra = []
+        hroot = os.path.join(snap_dir, "programs", name, "help")
+        if os.path.isdir(hroot):
+            for fn in sorted(os.listdir(hroot)):
+                if fn.endswith((".out", ".err", ".txt")):
+                    try:
+                        extra.append(open(os.path.join(hroot, fn), "rb").read().decode("utf-8", "replace"))
+                    except Exception:
+                        continue
+        if extra:
+            doc_blob = doc_blob + "\n" + "\n".join(extra)
+    meta_src = src("dataset-meta", ctx["meta_rel"], ctx["meta_sha"], 1, ctx["meta_lines"])
+    help_src = (src("help", ctx["help_rel"], ctx["help_sha"], 1, 1) if ctx.get("help_rel") else meta_src)
+    nodes, node_text = [], {}
+    for path in sorted(recs, key=lambda p: (len(p), p)):
+        used_labels = set()
+        rs = recs[path]
+        depth, sub = len(path), path[-1]
+        parent = path[-2] if depth == 2 else None
+        # candidate captures: rc 0, text file present and non-empty, de-duplicated by content hash
+        cands, seen_sha = [], set()
+        for r in sorted(rs, key=lambda x: (str(x.get("form_id")), x.get("form") or "")):
+            rel = r.get("text_file")
+            if not rel or r.get("rc") != 0:
+                continue
+            ap = os.path.join(snap_dir, rel)
+            if not os.path.isfile(ap):
+                continue
+            try:
+                text = open(ap, "rb").read().decode("utf-8", "replace")
+            except Exception:
+                continue
+            if len(text.strip()) < 20:
+                continue
+            sha = sha_of(ap)
+            if sha in seen_sha:
+                continue
+            seen_sha.add(sha)
+            cands.append((r, rel, sha, text))
+        best = None
+        for r, rel, sha, text in cands:
+            parsed = _parse_sub_capture(text)
+            score = (len(parsed["options"]), 1 if parsed["short"] else 0, -len(text))
+            if best is None or score > best[0]:
+                best = (score, r, rel, sha, text, parsed)
+        parent_blob = node_text.get(path[:-1], "") if depth == 2 else ""
+        confirm_blob = (parent_blob + "\n" + doc_blob) if parent_blob else doc_blob
+        confirmed = bool(re.search(r"(?<![\w-])%s(?![\w-])" % re.escape(sub), confirm_blob))
+        if best is not None:
+            _score, r, rel, sha, text, parsed = best
+            node_text[path] = text
+            options, seen = [], set()
+            for o in parsed["options"]:
+                it = _sub_option_item(o, name, sub, rel, sha)
+                if it is None:
+                    continue
+                key = it["forms"][0]["form"]
+                if key in seen:
+                    continue
+                seen.add(key)
+                it["label"] = labels.dedupe_label(it["label"], used_labels)
+                options.append(it)
+            short = parsed["short"]
+            bucket = "high" if (options and short) else ("medium" if (options or short) else "low")
+            subsrc = src("subhelp", rel, sha, 1, parsed["n_lines"])
+            p = prov("parsed", [subsrc], confidence=bucket,
+                     note=f"sub-command help capture ({parsed['how']}, form {r.get('form')}, rc 0); "
+                          f"{len(options)} options; short from the capture's "
+                          f"{'NAME line' if parsed['how'] == 'man-rendered' else 'tagline/prose'}")
+            attach_confidence(p, conf_detail({"high": 0.9, "medium": 0.6, "low": 0.3}[bucket], bucket,
+                                             ["subhelp"], "rule-v1"))
+            item = {
+                "name": sub, "short": short, "options": options, "depth": depth, "parent": parent,
+                "source": "subhelp", "confirmed": confirmed, "has_help": True,
+                "provenance": p, "confidence": bucket,
+                "field_provenance": {
+                    "name": prov("parsed", [subsrc], confidence="high",
+                                 note="sub-command word from the capture path"),
+                    "short": prov("extracted" if short else "pending", [subsrc] if short else [],
+                                  confidence="high" if short else "low",
+                                  review="auto-accepted" if short else "pending"),
+                    "options": prov("parsed" if options else "pending", [subsrc] if options else [],
+                                    confidence=bucket if options else "low",
+                                    review="auto-accepted" if options else "pending"),
+                },
+            }
+        else:
+            # captured node without an rc-0 help text: keep the node (name from the capture's
+            # candidate list), no short/options — never guessed
+            p = prov("deduced" if confirmed else "pending", [help_src] if confirmed else [],
+                     confidence="low", review="auto-accepted" if confirmed else "pending",
+                     note="captured sub-command node without rc-0 help text (residue): name only, "
+                          "no short/options" + ("; name confirmed in the parent capture" if confirmed else ""))
+            item = {
+                "name": sub, "short": None, "options": [], "depth": depth, "parent": parent,
+                "source": "subhelp", "confirmed": confirmed, "has_help": False,
+                "provenance": p, "confidence": "low",
+                "field_provenance": {
+                    "name": prov("deduced", [help_src] if confirmed else [], confidence="low",
+                                 review="auto-accepted" if confirmed else "pending"),
+                    "short": prov("pending", [], confidence="low", review="pending"),
+                    "options": prov("pending", [], confidence="low", review="pending"),
+                },
+            }
+        nodes.append(item)
+    st = ctx.setdefault("stats", {})
+    st["n_subcommands"] = len(nodes)
+    st["n_subcommands_d1"] = sum(1 for n in nodes if n["depth"] == 1)
+    st["n_subcommands_d2"] = sum(1 for n in nodes if n["depth"] == 2)
+    st["n_subcommands_with_help"] = sum(1 for n in nodes if n["has_help"])
+    st["n_subcommands_short"] = sum(1 for n in nodes if n["short"])
+    st["n_subcommands_confirmed"] = sum(1 for n in nodes if n["confirmed"])
+    st["n_subcommand_options"] = sum(len(n["options"]) for n in nodes)
+    st["n_subcommands_with_options"] = sum(1 for n in nodes if n["options"])
+    st["n_subcommands_man"] = sum(1 for n in nodes if n["has_help"] and "man-rendered" in
+                                  (n["provenance"]["review"].get("note") or ""))
+    subcov = card.get("coverage", {}).get("value", {}).get("subhelp")
+    if isinstance(subcov, dict):
+        subcov["present"] = bool(nodes)
+        subcov["count"] = len(nodes)
+        if nodes:
+            subcov["nodes"] = {"depth1": st["n_subcommands_d1"], "depth2": st["n_subcommands_d2"],
+                               "with_help": st["n_subcommands_with_help"],
+                               "with_short": st["n_subcommands_short"],
+                               "with_options": st["n_subcommands_with_options"],
+                               "options": st["n_subcommand_options"]}
+    if not nodes:
+        return {"value": [], "provenance": _blank_prov(
+            "no sub-command capture for this program in the snapshot (protocol 23 §2.16: empty list, never guessed)")}
+    srcs, seen = [], set()
+    for n in nodes:
+        for s in (n["provenance"].get("sources") or []):
+            k = (s.get("file"), s.get("sha256"))
+            if k not in seen and s.get("file"):
+                seen.add(k)
+                srcs.append(s)
+    buckets = [n["confidence"] for n in nodes]
+    bucket = "high" if "high" in buckets else ("medium" if "medium" in buckets else "low")
+    p = prov("parsed", srcs[:16] or [help_src], confidence=bucket,
+             note=f"sub-command cards from the snapshot's subcommand capture: {len(nodes)} nodes "
+                  f"({st['n_subcommands_d1']} depth-1, {st['n_subcommands_d2']} depth-2), "
+                  f"{st['n_subcommands_with_help']} with rc-0 help, {st['n_subcommand_options']} options")
+    attach_confidence(p, conf_detail({"high": 0.9, "medium": 0.6, "low": 0.3}[bucket], bucket,
+                                     ["subhelp"], "rule-v1"))
+    return {"value": nodes, "provenance": p}
+
+
 # --------------------------------------------------------------------------- consensus annotation
 def consensus_for(option: dict, name: str, family: str, index: dict, opt_class: str) -> dict:
     """2-R29 §8.1 same-class support annotation (never an adoption rule)."""
@@ -1422,7 +1803,7 @@ def compute_gates(card: dict, ctx: dict, name: str):
     g["G3_labels"] = all(re.match(r"^[a-z0-9]+(-[a-z0-9]+)*$", l) for l in labs) and len(labs) == len(set(labs))
     g["G4_kinds"] = all((o.get("value") or {}).get("kind", "text") in VALUE_KINDS for o in options) and \
         all(e["kind"] in EFFECT_KINDS for e in card["outcome"]["value"]["effects"])
-    g["G5_subcommands"] = True  # no subcommand names are emitted by the deterministic builder
+    g["G5_subcommands"] = all(s.get("confirmed") for s in (card.get("subcommands") or {}).get("value") or [])
     g["G6_required_fields"] = all(k in card for k in REQUIRED_FIELDS) and card.get("schema_version") == SCHEMA_VERSION
     ok7 = True
     reasons = []
@@ -1439,6 +1820,12 @@ def compute_gates(card: dict, ctx: dict, name: str):
                 if not ok:
                     ok7 = False
                     reasons.append(f"{f}.item:{why}")
+        if f == "subcommands":
+            for it in card[f]["value"]:
+                ok, why = check_prov(it["provenance"])
+                if not ok:
+                    ok7 = False
+                    reasons.append(f"subcommands.item:{why}")
     g["G7_provenance"] = ok7
     g["G7_reasons"] = reasons[:5]
     dv = card["description"]["value"]

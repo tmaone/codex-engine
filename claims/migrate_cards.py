@@ -19,7 +19,9 @@ The mapping keeps every field, so a card can be projected back from its claims w
   env_vars          has_env      (per item) env_vars.value[i]
   config_files      has_config   (per item) config_files.value[i]
   references        see_also     (per item) references.value[i]
-  subcommands       has_subcommand (per item, if present)
+  subcommands       has_subcommand (per item, vkey = the sub-command word; 2-R74) — the
+                    per-subcommand SUBJECTS program:<family>:<name>#<subcmd> are written by
+                    claims/migrate_subcommands.py from the same cards
   description_synth / inputs / outputs / coverage / disagreements  has_field (field=name)
 
 Source: T1 corpus (the cards are the parsed program surface), method extracted (card provenance
@@ -158,6 +160,12 @@ def emit_card(w: L.Writer, c: dict, rel: str, fsha: str, store: str, snapshot: s
             elif field == "references":
                 vtype = "ref"
                 q["ref"] = {"name": item.get("name"), "section": item.get("section")}
+            elif field == "subcommands":
+                q["name"] = item.get("name")
+                q["depth"] = item.get("depth")
+                if item.get("parent"):
+                    q["parent"] = item.get("parent")
+                vkey = item.get("name")
             w.add(subject, pred, item, vtype, ptr(f"{field}[{i}]"), method, conf, q, status, vkey=vkey)
             counts[pred] += 1
 

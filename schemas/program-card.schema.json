@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://codex-engine.local/schemas/program-card.schema.json",
-  "title": "ProgramCard v1.1",
-  "description": "Merged view of one program's ProgramCard (protocol 23, v1.1). Every field is a record envelope {value, provenance}; schema is additive: unknown keys are allowed everywhere, extensible sub-objects carry extensible: true. v1.1 adds the operational surface: config_files[] and env_vars[] (2-R41); it is additive over v1.0 (schema_version enum accepts 1.0 and 1.1).",
+  "title": "ProgramCard v1.2",
+  "description": "Merged view of one program's ProgramCard (protocol 23, v1.2). Every field is a record envelope {value, provenance}; schema is additive: unknown keys are allowed everywhere, extensible sub-objects carry extensible: true. v1.1 adds the operational surface: config_files[] and env_vars[] (2-R41). v1.2 (§2.16, 2-R74) adds subcommands[] as an envelope field: one record per captured sub-command node (name, short, options[], depth, parent?, source, provenance, confidence, field_provenance), cards without a capture keep subcommands: [] (never null, never guessed). Additive over v1.0/v1.1: schema_version enum accepts 1.0, 1.1 and 1.2.",
   "type": "object",
   "required": [
     "schema_version",
@@ -21,8 +21,8 @@
   ],
   "properties": {
     "schema_version": {
-      "enum": ["1.0", "1.1"],
-      "description": "1.0 = the twelve fields of protocol 23; 1.1 = additive: config_files[] and env_vars[] (2-R41). Both validate against this file (additive change, protocol 23 §3.1)."
+      "enum": ["1.0", "1.1", "1.2"],
+      "description": "1.0 = the twelve fields of protocol 23; 1.1 = additive: config_files[] and env_vars[] (2-R41); 1.2 = additive: subcommands[] (protocol 23 §2.16, 2-R74). All validate against this file (additive change, protocol 23 §3.1)."
     },
     "card_id": { "type": "string" },
     "program": { "$ref": "#/$defs/programField" },
@@ -49,21 +49,7 @@
       "description": "Binary strings cross-check (D167). Never a card option; confidence low.",
       "items": { "type": "object", "additionalProperties": true }
     },
-    "subcommands": {
-      "type": "array",
-      "description": "Optional additive field: subcommands discovered from docs, before they become child program nodes/cards. Same name-in-document gate applies.",
-      "items": {
-        "type": "object",
-        "required": ["name", "provenance"],
-        "properties": {
-          "name": { "type": "string" },
-          "label": { "type": "string" },
-          "description": { "type": "string" },
-          "provenance": { "$ref": "#/$defs/provenance" }
-        },
-        "additionalProperties": true
-      }
-    }
+    "subcommands": { "$ref": "#/$defs/subcommandsField" }
   },
   "additionalProperties": true,
   "$defs": {
@@ -101,7 +87,7 @@
         "sources": { "type": "array", "items": { "$ref": "#/$defs/source" } },
         "model": { "type": ["string", "null"] },
         "prompt_id": { "type": ["string", "null"] },
-        "schema_version": { "enum": ["1.0", "1.1"] },
+        "schema_version": { "enum": ["1.0", "1.1", "1.2"] },
         "confidence": { "enum": ["high", "medium", "low"] },
         "review": {
           "type": "object",
@@ -534,6 +520,41 @@
       "allOf": [
         { "$ref": "#/$defs/field" },
         { "properties": { "value": { "type": "array", "items": { "$ref": "#/$defs/envVar" } } } }
+      ]
+    },
+    "subcommand": {
+      "type": "object",
+      "description": "One captured sub-command node (protocol 23 §2.16, 2-R74): the sub-command word, its one-line description as captured, its scoped options in the §2.7 option shape, its depth and parent, and provenance. Extensible: aliases[], arguments[], confirmed, has_help and further keys are allowed.",
+      "required": ["name", "short", "options", "depth", "source", "provenance"],
+      "properties": {
+        "name": { "type": "string", "description": "The sub-command word as captured (\"commit\", \"install\", \"history\")." },
+        "short": { "type": ["string", "null"], "description": "One-line description exactly as the capture gives it (help tagline / NAME line); null when the capture has none." },
+        "options": {
+          "type": "array",
+          "description": "The sub-command's own options, same record shape as the program's options[] (§2.7), scoped to this node; global options stay top-level.",
+          "items": { "$ref": "#/$defs/option" }
+        },
+        "aliases": { "type": "array", "items": { "type": "string" } },
+        "arguments": { "type": "array", "items": { "type": "string" } },
+        "depth": { "enum": [1, 2], "description": "1 = tool sub, 2 = tool sub sub2." },
+        "parent": { "type": ["string", "null"], "description": "Parent sub-command name for depth 2; null at depth 1." },
+        "source": { "enum": ["subhelp", "completions"], "description": "subhelp = captured `tool sub --help` text (coverage.subhelp); completions = T7 completion-spec description." },
+        "confirmed": { "type": "boolean", "description": "G5 per node: the name occurs in the parent capture (tool --help / man) or docs synopsis." },
+        "has_help": { "type": "boolean", "description": "True when an rc-0 capture with text was available for the node." },
+        "provenance": { "$ref": "#/$defs/provenance" },
+        "confidence": { "enum": ["high", "medium", "low"] },
+        "field_provenance": {
+          "type": "object",
+          "description": "Per-subfield overrides (name, short, options) where the method differs.",
+          "additionalProperties": { "$ref": "#/$defs/provenance" }
+        }
+      },
+      "additionalProperties": true
+    },
+    "subcommandsField": {
+      "allOf": [
+        { "$ref": "#/$defs/field" },
+        { "properties": { "value": { "type": "array", "items": { "$ref": "#/$defs/subcommand" } } } }
       ]
     }
   }

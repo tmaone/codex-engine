@@ -262,6 +262,9 @@ def transform(card, st, ctx, syn, sn, name, index, conf):
     # ---- operational surface (protocol 23 §2.14/§2.15, 2-R41): config_files[] + env_vars[]
     card["config_files"], card["env_vars"] = L.build_operating_surface(card, ctx, name)
 
+    # ---- subcommands (protocol 23 §2.16, 2-R74): from the snapshot's subcommand captures
+    card["subcommands"] = L.build_subcommands(card, ctx, name, sn["dir"])
+
     # ---- options: confidence (2-R31) + consensus (2-R29) + provenance
     platform = "macos" if fs == "macos" else "linux"
     fam_n = len(index["present"].get(name) or [])
@@ -339,7 +342,8 @@ def write_card(card, sn, name, out_root, index, validators=None, schema=None):
                       "kind_map": labels.KIND_MAP_VERSION, "confidence": "conf-v1",
                       "consensus": "consensus-annotation-v1"}
     for field in ["synopsis", "description", "description_synth", "usage", "inputs", "outputs", "options",
-                  "positionals", "outcome", "references", "coverage", "config_files", "env_vars"]:
+                  "positionals", "outcome", "references", "coverage", "config_files", "env_vars",
+                  "subcommands"]:
         envl = card[field]
         recs[field] = L.make_field_record(field, snapshot, sn["family_key"], name, envl, rid0,
                                           versions_extra=versions_extra if field == "options" else None)
@@ -391,7 +395,8 @@ def write_card(card, sn, name, out_root, index, validators=None, schema=None):
     # merged view
     merged = {"schema_version": L.SCHEMA_VERSION, "card_id": card["card_id"]}
     for field in ["program", "synopsis", "description", "description_synth", "usage", "inputs", "outputs",
-                  "options", "positionals", "outcome", "references", "coverage", "config_files", "env_vars"]:
+                  "options", "positionals", "outcome", "references", "coverage", "config_files", "env_vars",
+                  "subcommands"]:
         merged[field] = card[field]
     merged["disagreements"] = card.get("disagreements", [])
     if card.get("undocumented_candidates"):
@@ -499,7 +504,11 @@ def main():
                "cards_inline_only_env": 0, "env_evidence": collections.Counter(),
                "cfg_kinds": collections.Counter(), "cfg_roles": collections.Counter(),
                "consensus_levels": collections.Counter(), "label_basis": collections.Counter(),
-               "origin": collections.Counter(), "build_ms": []}
+               "origin": collections.Counter(), "build_ms": [],
+               "subcomm_cards": 0, "subcomm_nodes": 0, "subcomm_d1": 0, "subcomm_d2": 0,
+               "subcomm_with_help": 0, "subcomm_with_short": 0, "subcomm_with_options": 0,
+               "subcomm_options": 0, "subcomm_confirmed": 0, "subcomm_unconfirmed": 0,
+               "subcomm_man": 0}
         for name in names:
             try:
                 card, st, ctx = cardbuild.build_card(sd, name, sn["snapshot"], sn["family_short"], syn, with_ctx=True)
@@ -578,10 +587,26 @@ def main():
             for x in cf:
                 fam["cfg_kinds"][x["kind"]] += 1
                 fam["cfg_roles"][x["role"]] += 1
+            subs = card["subcommands"]["value"]
+            if subs:
+                fam["subcomm_cards"] += 1
+                fam["subcomm_nodes"] += len(subs)
+                fam["subcomm_d1"] += sum(1 for s in subs if s["depth"] == 1)
+                fam["subcomm_d2"] += sum(1 for s in subs if s["depth"] == 2)
+                fam["subcomm_with_help"] += sum(1 for s in subs if s.get("has_help"))
+                fam["subcomm_with_short"] += sum(1 for s in subs if s.get("short"))
+                fam["subcomm_with_options"] += sum(1 for s in subs if s["options"])
+                fam["subcomm_options"] += sum(len(s["options"]) for s in subs)
+                fam["subcomm_confirmed"] += sum(1 for s in subs if s.get("confirmed"))
+                fam["subcomm_unconfirmed"] += sum(1 for s in subs if not s.get("confirmed"))
+                fam["subcomm_man"] += sum(1 for s in subs if "man-rendered" in
+                                          ((s.get("provenance") or {}).get("review", {}).get("note") or ""))
             fam["build_ms"].append(st.get("build_ms", 0))
             all_stats.append({"snapshot": sn["snapshot"], "family": sn["family_short"], "name": name,
                               "n_options": len(opts), "n_positionals": len(card["positionals"]["value"]),
                               "n_env_vars": len(ev), "n_config_files": len(cf),
+                              "n_subcommands": len(subs),
+                              "n_subcommand_options": sum(len(s["options"]) for s in subs),
                               "n_references": len(card["references"]["value"]),
                               "desc_words": len(dv["text"].split()), "available_words": dv.get("available_words", 0),
                               "target_words": dv.get("target_words"), "short_of_target": dv.get("short_of_target"),
@@ -611,13 +636,14 @@ def main():
         gate_agg[sn["snapshot"]] = fam
         print(f"{sn['snapshot']}: cards={fam['cards']} valid={fam['valid']} invalid={fam['invalid']} "
               f"err={fam['errors']} opts={fam['options']} env={fam['env_vars']} cfg={fam['config_files']} "
+              f"sub={fam['subcomm_nodes']} subopt={fam['subcomm_options']} "
               f"G8={fam['gates'].get('G8_description', 0)} "
               f"short={fam['description_short']} in {time.perf_counter()-t1:.1f}s")
 
     wall = round(time.perf_counter() - t0, 2)
     manifest = {
         "built_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-        "builder": "cards/build_cards.py", "builder_version": "1.0",
+        "builder": "cards/build_cards.py", "builder_version": "1.1",
         "protocol": "docs/3-implementation/23-program-card-expression-protocol.md",
         "schema": "schemas/program-card.schema.json",
         "snapshots": [s["snapshot"] for s in snaps],

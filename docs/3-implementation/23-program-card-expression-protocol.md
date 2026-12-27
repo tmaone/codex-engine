@@ -2,8 +2,9 @@
 
 | Field | Value |
 |---|---|
-| **Status** | working paper for the owner's confirmation; schema v1.1 and one worked example attached; no model run in this step (`NFR81`) |
+| **Status** | working paper for the owner's confirmation; schema v1.2 and one worked example attached; no model run in this step (`NFR81`) |
 | **v1.1 (additive)** | `config_files[]` (§2.14) and `env_vars[]` (§2.15): the operational surface — configuration files/directories the program reads or expects, and the environment variables it honours, each with a description. Deterministic only (2-R41); `schema_version` stays 1.x, unknown keys remain allowed everywhere |
+| **v1.2 (additive, 2-R74)** | `subcommands[]` (§2.16): one record per captured sub-command node — `name`, `short`, `options[]` in the §2.7 option shape, `depth`, `parent`, `source`, `provenance` — as an envelope field; cards without a capture keep `subcommands: []`. Schema 1.2 (1.0/1.1 cards still validate); `coverage.subhelp` carries the node counts; G5 is a per-node check |
 | **Feeds** | spec §32.3–§32.7 (sources, `ProgramSpec`, argument model, harvest steps), §32.8 (model ladder), Annex Q/R (D154, D159–D161, D165, D167, NFR79–NFR81), protocol `22` (dataset) |
 | **Basis** | `2-R25` (60-doc model eval), `2-R26` (150-doc eval, preamble ablation, grammar experiments), `2-R27` (2B characterisation), `2-R28` (source-yield census: completions 1,583 files / 1,422 programs / 23,613 names / 8,550 descs; mandoc 44,791 pages, 34 % of option tokens inside OPTIONS; whatis floor; strings precision) |
 | **Artifacts** | `schemas/program-card.schema.json` (JSON Schema 2020-12, v1); `schemas/examples/macos-27.3-sort.card.json` (worked example from the macOS snapshot); `harvest/build_card_example.py` (the deterministic builder used for that example) |
@@ -182,7 +183,7 @@ the only place a conflict is closed; there is no silent overwrite (§4.4).
                "sha256": "6b617e51…",
                "span": [77, 77], "span_unit": "line", "quote": "optional"}],
   "model": null, "prompt_id": null,
-  "schema_version": "1.0 | 1.1",
+  "schema_version": "1.0 | 1.1 | 1.2",
   "confidence": "high | medium | low",
   "review": {"status": "pending | auto-accepted | human-approved | human-rejected",
              "by": null, "at": null, "note": "optional"}
@@ -239,7 +240,7 @@ options.
 | `related_option` | optional: the `options[].label` of an option the description names by its form (`TMPDIR` ↔ `-T`), else `null`. A link, not a merge. |
 | `provenance`, `confidence` | the §2.13 record; `high` = parsed from a man ENVIRONMENT block (`.It Ev VAR` / `.TP` + `.B VAR`), `medium` = extracted from a help-capture ENVIRONMENT block, `low` = inferred from an inline mention (`$VAR`, `.Ev VAR` in prose, `NAME =` help line) that carries an environment-signal sentence. `field_provenance`: `name` parsed, `description` extracted/pending, `kind`/`default`/`values` inferred. |
 
-### 2.16 `subcommands[]` — sub-command cards (v1.2, additive — **PROPOSED 2-R73, not built; built in 2-R74**)
+### 2.16 `subcommands[]` — sub-command cards (v1.2, additive — proposed 2-R73, **built 2-R74**)
 
 A program whose capability is reached through a subcommand (`git commit`, `dnf5 history undo`,
 `apt-get install`, `brew tap`) exposes nothing of that capability in `options[]`, which holds
@@ -262,7 +263,7 @@ value = [{
 }]
 ```
 
-Rules (proposed):
+Rules:
 
 - **Additive**: `schema_version` stays 1.x; cards without a capture keep `subcommands: []`
   (never null, never guessed). Recognition gate `G5_subcommands` extends to a per-node check:
@@ -310,6 +311,31 @@ stated.)
 
 Estimated build: ~2,500–2,900 subcommand cards at depth 1 (union 2,137 program nodes + 2,052
 development nodes minus overlap, deduplicated by program+family), 200–300 at depth 2.
+
+**Built (2-R74).** `subcommands[]` is an envelope field on every card (schema v1.2):
+`cards/cardlib.py::build_subcommands` reads the snapshot's captures
+(`subcommands/subcommands.jsonl` on VM snapshots, `subcommands.jsonl` at the root on macOS), one
+record per captured node — **8,381 nodes on 716 cards** (baseline 3,356 = 3,053 depth-1 / 303
+depth-2 on 351 cards; development 5,025 = 4,567 / 458 on 365 cards; the 2-R73 development count
+4,587 omitted the 438 macOS dev nodes kept at the snapshot root), **65,371 options**. Per node:
+`name`, `short` (help tagline / first prose line, or the rendered man page's NAME line;
+`null` when absent), `options[]` (= `$defs/option`, scoped to the node, labels from
+`labels.label_for`), `depth`, `parent`, `source: "subhelp"`, `confirmed` (G5: the name occurs in
+the program's doc blob plus every captured help form, and for depth 2 in the parent node's
+capture), `has_help`, `confidence`, `provenance`, `field_provenance`. A rendered man capture
+(`git sub --help` prints the man page) is read by a new OPTIONS reader (header at indent 3–12
+starting with `-`, description on the more-indented lines; `git commit` → 41 options, `short`
+"Record changes to the repository"); help captures go through `helptext.parse_help_text`. Nodes
+without an rc-0 capture stay as residue (`has_help: false`, `short: null`, `options: []`).
+`coverage.subhelp` = `{present, count, nodes: {depth1, depth2, with_help, with_short,
+with_options, options}}`; `G5_subcommands` = all nodes confirmed (20 cards of 716 fail: git's
+`--list-cmds` plumbing names, `udevadm tpm2_id`, `netctl`, `ssu-cli`; those nodes keep
+`confirmed: false`). 6,855 nodes have help, 4,775 a `short`, 5,113 options; both stores validate
+(`cards/check_cards.py`: 26,463/26,463). The ledger keeps the program-level `has_subcommand`
+(`claims/migrate_cards.py`, one per node) and the §8 sub-command subjects
+`program:<family>:<name>#<subcmd>` (`claims/migrate_subcommands.py`: `has_summary`, `has_option`,
+`has_subcommand` for depth-2 children, `has_field` subcommand_record; 79,288 claims on 5,498
+subjects). Measured detail: `docs/2-research/2-R74-subcommand-cards.md`.
 
 ## 3. Storage: the card is a derivation DAG
 

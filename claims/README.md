@@ -116,6 +116,7 @@ pairs; the released commands are **tokenised** — `command_form: tokenized` on 
 | `claimlib.py` | ontology, subject-id grammar, `claim_id`, `Writer` (append + index), `Ledger` (query/stats) |
 | `cli.py` | `add` (append claims from JSONL, idempotent), `query` (subject/predicate/tier/source/status/vtype), `stats`, `validate` |
 | `migrate_cards.py` | cards + cards-development → program claims (also writes the option index for labels) |
+| `migrate_subcommands.py` | card `subcommands[]` → sub-command subjects `program:<family>:<name>#<subcmd>` (depth 2 `#<parent>/<child>`): `has_summary` (short), `has_option`, `has_subcommand` (depth-2 children), `has_field` (subcommand_record) — 2-R74 |
 | `migrate_docs.py` | docs + docs-development → doc claims |
 | `migrate_system.py` | services.jsonl + etc-tree.tsv → service / config claims |
 | `migrate_surface.py` | `data/system/*/surface/` → census (T2), raw files (T3), negatives absent (T2) |
