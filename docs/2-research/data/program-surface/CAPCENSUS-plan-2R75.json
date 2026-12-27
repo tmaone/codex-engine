@@ -1,0 +1,405 @@
+{
+ "schema": "capcensus-plan/1",
+ "round": "2-R75",
+ "protocol": "34 (v0.1 §4.1 development/engine rows)",
+ "generated_at": "2026-12-27T01:03:20Z",
+ "development": {
+  "verbs": 16,
+  "candidates": [
+   {
+    "verb": "compile",
+    "capability": "capability:compile-source-file",
+    "definition": "compile a source file to an object or executable",
+    "tools": [
+     "gcc",
+     "clang",
+     "javac",
+     "go build",
+     "cargo build",
+     "tsc"
+    ],
+    "tools_present_dev": [
+     "gcc",
+     "clang"
+    ],
+    "tools_present_baseline": [
+     "gcc",
+     "javac"
+    ],
+    "subcommand_nodes_dev": 0
+   },
+   {
+    "verb": "link",
+    "capability": "capability:link-object-files",
+    "definition": "link object files into a binary or library",
+    "tools": [
+     "ld",
+     "lld",
+     "ar",
+     "ranlib"
+    ],
+    "tools_present_dev": [
+     "ld",
+     "ar",
+     "ranlib"
+    ],
+    "tools_present_baseline": [
+     "ld",
+     "ar",
+     "ranlib"
+    ],
+    "subcommand_nodes_dev": 0
+   },
+   {
+    "verb": "archive-object",
+    "capability": "capability:archive-object-files",
+    "definition": "archive object files into a static library",
+    "tools": [
+     "ar",
+     "libtool"
+    ],
+    "tools_present_dev": [
+     "ar",
+     "libtool"
+    ],
+    "tools_present_baseline": [
+     "ar",
+     "libtool"
+    ],
+    "subcommand_nodes_dev": 0
+   },
+   {
+    "verb": "run-tests",
+    "capability": "capability:run-tests",
+    "definition": "run a project's test suite",
+    "tools": [
+     "ctest",
+     "pytest",
+     "cargo test",
+     "go test",
+     "npm test"
+    ],
+    "tools_present_dev": [
+     "ctest"
+    ],
+    "tools_present_baseline": [],
+    "subcommand_nodes_dev": 0
+   },
+   {
+    "verb": "lint",
+    "capability": "capability:lint-source",
+    "definition": "lint source code for defects and style",
+    "tools": [
+     "gcc -fanalyzer",
+     "clang-tidy",
+     "ruff",
+     "eslint",
+     "shellcheck"
+    ],
+    "tools_present_dev": [
+     "gcc -fanalyzer"
+    ],
+    "tools_present_baseline": [
+     "gcc -fanalyzer"
+    ],
+    "subcommand_nodes_dev": 0
+   },
+   {
+    "verb": "format",
+    "capability": "capability:format-source",
+    "definition": "format source code to a style",
+    "tools": [
+     "clang-format",
+     "gofmt",
+     "black",
+     "prettier",
+     "rustfmt"
+    ],
+    "tools_present_dev": [
+     "clang-format"
+    ],
+    "tools_present_baseline": [],
+    "subcommand_nodes_dev": 0
+   },
+   {
+    "verb": "debug",
+    "capability": "capability:debug-program",
+    "definition": "debug a program under a debugger",
+    "tools": [
+     "gdb",
+     "lldb"
+    ],
+    "tools_present_dev": [
+     "gdb",
+     "lldb"
+    ],
+    "tools_present_baseline": [],
+    "subcommand_nodes_dev": 0
+   },
+   {
+    "verb": "profile",
+    "capability": "capability:profile-program",
+    "definition": "profile a program's runtime behaviour",
+    "tools": [
+     "perf",
+     "valgrind",
+     "strace",
+     "ltrace"
+    ],
+    "tools_present_dev": [
+     "perf",
+     "valgrind",
+     "strace",
+     "ltrace"
+    ],
+    "tools_present_baseline": [
+     "perf",
+     "strace"
+    ],
+    "subcommand_nodes_dev": 0
+   },
+   {
+    "verb": "package",
+    "capability": "capability:package-build",
+    "definition": "build a distributable package or artifact",
+    "tools": [
+     "make",
+     "cmake",
+     "meson",
+     "cargo package",
+     "dpkg-buildpackage"
+    ],
+    "tools_present_dev": [
+     "make",
+     "cmake",
+     "meson",
+     "dpkg-buildpackage"
+    ],
+    "tools_present_baseline": [
+     "make",
+     "meson"
+    ],
+    "subcommand_nodes_dev": 0
+   },
+   {
+    "verb": "sign",
+    "capability": "capability:sign-artifact",
+    "definition": "sign a build artifact or release",
+    "tools": [
+     "gpg",
+     "codesign",
+     "cosign"
+    ],
+    "tools_present_dev": [
+     "gpg"
+    ],
+    "tools_present_baseline": [
+     "gpg",
+     "codesign"
+    ],
+    "subcommand_nodes_dev": 0
+   },
+   {
+    "verb": "vcs-commit",
+    "capability": "capability:version-control-commit",
+    "definition": "record changes to a version-control repository",
+    "tools": [
+     "git",
+     "hg",
+     "svn"
+    ],
+    "tools_present_dev": [
+     "git",
+     "svn"
+    ],
+    "tools_present_baseline": [
+     "git"
+    ],
+    "subcommand_nodes_dev": 1600
+   },
+   {
+    "verb": "vcs-diff",
+    "capability": "capability:version-control-diff",
+    "definition": "show changes between revisions or worktree",
+    "tools": [
+     "git diff",
+     "hg diff"
+    ],
+    "tools_present_dev": [
+     "git diff"
+    ],
+    "tools_present_baseline": [
+     "git diff"
+    ],
+    "subcommand_nodes_dev": 1598
+   },
+   {
+    "verb": "vcs-branch",
+    "capability": "capability:version-control-branch",
+    "definition": "create, list or switch branches",
+    "tools": [
+     "git branch",
+     "git switch"
+    ],
+    "tools_present_dev": [
+     "git branch",
+     "git switch"
+    ],
+    "tools_present_baseline": [
+     "git branch",
+     "git switch"
+    ],
+    "subcommand_nodes_dev": 3196
+   },
+   {
+    "verb": "vcs-merge",
+    "capability": "capability:version-control-merge",
+    "definition": "merge revisions or branches",
+    "tools": [
+     "git merge",
+     "git rebase",
+     "git cherry-pick"
+    ],
+    "tools_present_dev": [
+     "git merge",
+     "git rebase",
+     "git cherry-pick"
+    ],
+    "tools_present_baseline": [
+     "git merge",
+     "git rebase",
+     "git cherry-pick"
+    ],
+    "subcommand_nodes_dev": 4794
+   },
+   {
+    "verb": "vcs-push",
+    "capability": "capability:version-control-push",
+    "definition": "publish commits to a remote",
+    "tools": [
+     "git push"
+    ],
+    "tools_present_dev": [
+     "git push"
+    ],
+    "tools_present_baseline": [
+     "git push"
+    ],
+    "subcommand_nodes_dev": 1598
+   },
+   {
+    "verb": "vcs-fetch",
+    "capability": "capability:version-control-fetch",
+    "definition": "fetch revisions from a remote",
+    "tools": [
+     "git fetch",
+     "git pull"
+    ],
+    "tools_present_dev": [
+     "git fetch",
+     "git pull"
+    ],
+    "tools_present_baseline": [
+     "git fetch",
+     "git pull"
+    ],
+    "subcommand_nodes_dev": 3196
+   }
+  ],
+  "distinct_tools_touched": 39,
+  "distinct_subcommand_nodes_dev": 1600,
+  "universe_note": "cards-development 13,586 program records + 5,025 sub-command nodes; git 1,426 nodes",
+  "next": "builder: same extract() over data/cards-development + the dev subcommand nodes; confirm against dev docs; protocol 23 subcommands already built (2-R74)"
+ },
+ "engine": {
+  "verbs": 9,
+  "candidates": [
+   {
+    "verb": "query-graph",
+    "capability": "capability:query-graph",
+    "definition": "query the knowledge graph for nodes or edges",
+    "tools": [
+     "claims/cli.py query",
+     "graph query catalogue (protocol 24)"
+    ],
+    "status": "implemented"
+   },
+   {
+    "verb": "resolve-intent",
+    "capability": "capability:resolve-intent",
+    "definition": "resolve an intent to a routine / implementation",
+    "tools": [
+     "resolver rules (protocol 31 §7)"
+    ],
+    "status": "planned"
+   },
+   {
+    "verb": "route-task",
+    "capability": "capability:route-task",
+    "definition": "route a task to a model or family binding",
+    "tools": [
+     "model routing (2-R7x)"
+    ],
+    "status": "planned"
+   },
+   {
+    "verb": "explain-claim",
+    "capability": "capability:explain-claim",
+    "definition": "explain a claim with its evidence anchor",
+    "tools": [
+     "claims/cli.py query --with-value"
+    ],
+    "status": "planned"
+   },
+   {
+    "verb": "trace-chain",
+    "capability": "capability:trace-chain",
+    "definition": "trace a chain of claims or a routine's steps",
+    "tools": [
+     "protocol 24 chains"
+    ],
+    "status": "planned"
+   },
+   {
+    "verb": "diff-snapshots",
+    "capability": "capability:diff-snapshots",
+    "definition": "diff two snapshots or two store releases",
+    "tools": [
+     "SURFACE-diff",
+     "claim release diff"
+    ],
+    "status": "planned"
+   },
+   {
+    "verb": "assemble-card",
+    "capability": "capability:assemble-card",
+    "definition": "assemble a card, matrix or census artifact from stores",
+    "tools": [
+     "cards/build_cards.py",
+     "capability builders"
+    ],
+    "status": "planned"
+   },
+   {
+    "verb": "validate-ledger",
+    "capability": "capability:validate-ledger",
+    "definition": "validate the claim ledger's schema and anchors",
+    "tools": [
+     "claims/validate.py"
+    ],
+    "status": "planned"
+   },
+   {
+    "verb": "stats-ledger",
+    "capability": "capability:stats-ledger",
+    "definition": "report ledger counts by source, tier and class",
+    "tools": [
+     "claims/cli.py stats"
+    ],
+    "status": "implemented"
+   }
+  ],
+  "universe_note": "claims/cli.py verbs (add, query, stats, validate), 39 claimlib predicates, 16 subject classes, protocol 24 graph query catalogue, protocol 31 §7 resolver rules",
+  "next": "one small JSON + claims once the graph query layer is exposed"
+ }
+}

@@ -1,0 +1,440 @@
+{
+ "schema": "capcensus-report/1",
+ "round": "2-R75",
+ "generated": "2026-12-27",
+ "programs": {
+  "universe": {
+   "phrases": 29767,
+   "subcommand_nodes_with_short": 4775,
+   "subcommand_nodes": 8381,
+   "subcommand_nodes_without_short": 3606,
+   "program_synopses": 26463,
+   "program_family_subjects": 15160,
+   "program_names_distinct": 7088,
+   "extracted_candidates": 16881,
+   "distinct_verb_object_pairs": 471,
+   "no_verb_phrases": 12886,
+   "verb_lexicon": 35,
+   "object_lexicon": 29
+  },
+  "designed": {
+   "classes": 53,
+   "reuse_89": 26,
+   "new": 27,
+   "pairs_owned": 89
+  },
+  "covered": {
+   "classes": 53,
+   "classes_pct": 100.0,
+   "members_pairs": 5094,
+   "programs_distinct": 1792,
+   "programs_pct": 25.3,
+   "families": 9,
+   "candidates_mapped": 10135,
+   "candidates_pct": 60.0,
+   "phrase_pct": 34.0
+  },
+  "residue": {
+   "candidate_occurrences": 6746,
+   "candidate_pct": 40.0,
+   "distinct_pairs": 382,
+   "no_verb_phrases": 12886,
+   "top_pairs": [
+    {
+     "pair": "list:unspecified",
+     "count": 374
+    },
+    {
+     "pair": "check:file",
+     "count": 306
+    },
+    {
+     "pair": "create:unspecified",
+     "count": 233
+    },
+    {
+     "pair": "create:text",
+     "count": 188
+    },
+    {
+     "pair": "check:unspecified",
+     "count": 188
+    },
+    {
+     "pair": "start:unspecified",
+     "count": 174
+    },
+    {
+     "pair": "show-config:text",
+     "count": 154
+    },
+    {
+     "pair": "set:file",
+     "count": 150
+    },
+    {
+     "pair": "create:process",
+     "count": 120
+    },
+    {
+     "pair": "set:text",
+     "count": 108
+    },
+    {
+     "pair": "show-config:unspecified",
+     "count": 107
+    },
+    {
+     "pair": "upload:device",
+     "count": 105
+    },
+    {
+     "pair": "start:user",
+     "count": 101
+    },
+    {
+     "pair": "edit:process",
+     "count": 82
+    },
+    {
+     "pair": "start:file",
+     "count": 80
+    },
+    {
+     "pair": "edit:unspecified",
+     "count": 74
+    },
+    {
+     "pair": "start:text",
+     "count": 72
+    },
+    {
+     "pair": "edit:file-tree",
+     "count": 68
+    },
+    {
+     "pair": "remove:text",
+     "count": 67
+    },
+    {
+     "pair": "check:process",
+     "count": 64
+    },
+    {
+     "pair": "convert:unspecified",
+     "count": 63
+    },
+    {
+     "pair": "set:unspecified",
+     "count": 62
+    },
+    {
+     "pair": "check:text",
+     "count": 62
+    },
+    {
+     "pair": "remove:device",
+     "count": 60
+    },
+    {
+     "pair": "show-config:file-tree",
+     "count": 58
+    }
+   ],
+   "top_unparsed": [
+    {
+     "phrase": "timeout: the monitored command dumped core.",
+     "count": 4381
+    },
+    {
+     "phrase": "Send control commands to or query the login manager.",
+     "count": 180
+    },
+    {
+     "phrase": "Copyright (C) 2025 g10 Code GmbH",
+     "count": 122
+    },
+    {
+     "phrase": "Standard commands",
+     "count": 108
+    },
+    {
+     "phrase": "BusyBox v1.37.0 (2026-01-10 15:38:28 UTC) multi-call binary.",
+     "count": 94
+    },
+    {
+     "phrase": "Send control commands to the network name resolution manager",
+     "count": 90
+    },
+    {
+     "phrase": "BusyBox v1.37.0 (Ubuntu 1:1.37.0-7ubuntu1) multi-call binary",
+     "count": 82
+    },
+    {
+     "phrase": "Debug tool for filesystem driver.",
+     "count": 68
+    },
+    {
+     "phrase": "Unknown arguments found on commandline.",
+     "count": 64
+    },
+    {
+     "phrase": "Send control commands to or query the virtual machine and co",
+     "count": 48
+    },
+    {
+     "phrase": "Copyright (C) 2026 g10 Code GmbH",
+     "count": 48
+    },
+    {
+     "phrase": "Options.",
+     "count": 43
+    }
+   ]
+  },
+  "negatives": {
+   "cells": 19,
+   "classes_with_a_negative": 12,
+   "note": "L0 cell = the family's card set holds no program with that verb x object phrase; an evidence-negative, not a claim that no program does it"
+  },
+  "levels": {
+   "L1": 4020,
+   "L2": 1074,
+   "L0_cells": 19,
+   "L3": 0,
+   "note": "L3 not evaluated: no surface-state snapshot says a specific knob was set for these capabilities"
+  }
+ },
+ "system": {
+  "service_actions": {
+   "actions": 10,
+   "groups": 3,
+   "cells": 30,
+   "by_status": {
+    "present": 22,
+    "partial": 3,
+    "absent": 4,
+    "unconfirmed": 1
+   },
+   "by_group": {
+    "systemd": {
+     "present": 9,
+     "partial": 1
+    },
+    "launchd": {
+     "present": 6,
+     "partial": 2,
+     "absent": 2
+    },
+    "openrc": {
+     "present": 7,
+     "unconfirmed": 1,
+     "absent": 2
+    }
+   },
+   "cells_pct_present_or_partial": 83.3
+  },
+  "knob_ops": {
+   "ops": 4,
+   "families": 7,
+   "cells": 28,
+   "by_status": {
+    "present": 25,
+    "partial": 1,
+    "absent": 2
+   },
+   "by_family": {
+    "sysctl": {
+     "present": 3,
+     "partial": 1
+    },
+    "defaults": {
+     "present": 4
+    },
+    "proc-sys": {
+     "present": 3,
+     "absent": 1
+    },
+    "modprobe-param": {
+     "present": 4
+    },
+    "kconfig": {
+     "present": 3,
+     "absent": 1
+    },
+    "nix-option": {
+     "present": 4
+    },
+    "sysctl-d": {
+     "present": 4
+    }
+   },
+   "cells_pct_present_or_partial": 92.9,
+   "knob_store_subjects": {
+    "knob:kconfig:": 17579,
+    "knob:nix:": 27566,
+    "knob:sysctl:": 1284
+   }
+  },
+  "domains": {
+   "domains": 8,
+   "correspondence_classes": 23,
+   "candidates": 30,
+   "designed": 9,
+   "partial": 20,
+   "unknown": 1,
+   "by_domain": [
+    {
+     "domain": "identity",
+     "classes": 4,
+     "candidates": 5,
+     "designed": 2,
+     "partial": 3,
+     "unknown": 0
+    },
+    {
+     "domain": "storage",
+     "classes": 3,
+     "candidates": 5,
+     "designed": 2,
+     "partial": 3,
+     "unknown": 0
+    },
+    {
+     "domain": "network",
+     "classes": 4,
+     "candidates": 5,
+     "designed": 1,
+     "partial": 4,
+     "unknown": 0
+    },
+    {
+     "domain": "firewall",
+     "classes": 3,
+     "candidates": 4,
+     "designed": 0,
+     "partial": 3,
+     "unknown": 1
+    },
+    {
+     "domain": "scheduling",
+     "classes": 1,
+     "candidates": 1,
+     "designed": 0,
+     "partial": 1,
+     "unknown": 0
+    },
+    {
+     "domain": "logging",
+     "classes": 2,
+     "candidates": 3,
+     "designed": 0,
+     "partial": 3,
+     "unknown": 0
+    },
+    {
+     "domain": "time",
+     "classes": 2,
+     "candidates": 3,
+     "designed": 2,
+     "partial": 1,
+     "unknown": 0
+    },
+    {
+     "domain": "boot",
+     "classes": 4,
+     "candidates": 4,
+     "designed": 2,
+     "partial": 2,
+     "unknown": 0
+    }
+   ]
+  },
+  "levels": {
+   "service_L1": 25,
+   "service_L0": 4,
+   "knob_L2": 23,
+   "knob_L1": 3,
+   "knob_L0": 2,
+   "L3": 0,
+   "note": "L3 not evaluated: no surface-state record says a specific knob was configured for these cells"
+  },
+  "residue": {
+   "service_unconfirmed": 1,
+   "knob_unconfirmed": 0,
+   "candidate_unknown_classes": [
+    "firewall:policy.mac"
+   ],
+   "notes": [
+    "alpine docs store is partial (no rc-service / rc-update pages) — the openrc group's tokens are confirmed against the gentoo pages + the gentoo/alpine enumerators E-022..E-029",
+    "launchd reload / mask are absent by design of launchd (no such verb) — recorded as negatives",
+    "kconfig set is absent: compile-time surface, no runtime setter"
+   ]
+  }
+ },
+ "map89": {
+  "n_reused": 26,
+  "merged_into": [
+   {
+    "capability": "capability:convert-file",
+    "merge": "subsumes capability:convert-charset"
+   },
+   {
+    "capability": "capability:compress-data",
+    "merge": "subsumes capability:compress-xz, capability:compress-gzip, capability:compress-bzip2, capability:compress-zstd"
+   },
+   {
+    "capability": "capability:hash-file",
+    "merge": "subsumes capability:hash-sha256, capability:hash-md5"
+   },
+   {
+    "capability": "capability:download-url",
+    "merge": "subsumes capability:http-fetch"
+   },
+   {
+    "capability": "capability:manage-package",
+    "merge": "umbrella for the 2-R73 package operation matrix (capability:install-package …)"
+   }
+  ],
+  "curated_not_reused": 69
+ },
+ "claims": {
+  "source": "capability-census",
+  "release": "2026-12-27",
+  "tier": "T5",
+  "written": 0,
+  "by_predicate": {
+   "has_label": 67,
+   "has_description": 67,
+   "acts_on": 67,
+   "provides_op": 5146,
+   "via_subcommand": 653,
+   "level_of": 510,
+   "equivalent_to": 1977,
+   "no_equivalent": 25,
+   "has_field": 58,
+   "configured_by": 26
+  },
+  "validation": {
+   "claims": 8514,
+   "by_predicate": {
+    "has_label": 67,
+    "has_description": 67,
+    "acts_on": 67,
+    "provides_op": 5146,
+    "via_subcommand": 571,
+    "level_of": 510,
+    "equivalent_to": 1977,
+    "no_equivalent": 25,
+    "has_field": 58,
+    "configured_by": 26
+   },
+   "errors": 0,
+   "error_samples": []
+  }
+ },
+ "stores": {
+  "programs": "CAPCENSUS-programs.json",
+  "system": "CAPCENSUS-system.json"
+ }
+}

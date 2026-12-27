@@ -1,0 +1,3745 @@
+{
+ "schema": "capcensus-system/1",
+ "round": "2-R75",
+ "protocol": "34 (v0.1 §4)",
+ "generated_at": "2026-12-27T00:59:53Z",
+ "sources": {
+  "catalogue": "SYSTEM-catalogue.json",
+  "enumerators": "SYSTEM-enumerators.json",
+  "correspondence": "SYSTEM-correspondence.json",
+  "docs": "data/docs/<family>/<sec>/<name>.json",
+  "knob_stores": "data/claims/claims.db subjects cls=knob",
+  "candidate_source": "probes/capabilities/capcensus_src.py (T5)"
+ },
+ "service_actions": [
+  {
+   "action": "start",
+   "capability": "capability:service-start",
+   "definition": "start a managed service"
+  },
+  {
+   "action": "stop",
+   "capability": "capability:service-stop",
+   "definition": "stop a managed service"
+  },
+  {
+   "action": "restart",
+   "capability": "capability:service-restart",
+   "definition": "restart a managed service"
+  },
+  {
+   "action": "reload",
+   "capability": "capability:service-reload",
+   "definition": "reload a service's configuration without a restart"
+  },
+  {
+   "action": "enable",
+   "capability": "capability:service-enable",
+   "definition": "enable a service to start at boot"
+  },
+  {
+   "action": "disable",
+   "capability": "capability:service-disable",
+   "definition": "disable a service from starting at boot"
+  },
+  {
+   "action": "mask",
+   "capability": "capability:service-mask",
+   "definition": "mask a service so it cannot be started"
+  },
+  {
+   "action": "status",
+   "capability": "capability:service-status",
+   "definition": "show the state of a service"
+  },
+  {
+   "action": "list",
+   "capability": "capability:service-list",
+   "definition": "list the managed services and their state"
+  },
+  {
+   "action": "logs",
+   "capability": "capability:service-logs",
+   "definition": "read the log records of a service"
+  }
+ ],
+ "service_groups": {
+  "systemd": {
+   "families": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "opensuse",
+    "arch",
+    "nixos"
+   ],
+   "docs": [
+    "ubuntu/1/systemctl.json",
+    "ubuntu/1/systemd.json",
+    "ubuntu/5/systemd.service.json",
+    "ubuntu/1/journalctl.json",
+    "nixos/1/systemctl.json"
+   ]
+  },
+  "launchd": {
+   "families": [
+    "macos"
+   ],
+   "docs": [
+    "macos/1/launchctl.json",
+    "macos/5/launchd.plist.json",
+    "macos/1/log.json"
+   ]
+  },
+  "openrc": {
+   "families": [
+    "gentoo",
+    "alpine"
+   ],
+   "docs": [
+    "gentoo/8/rc-service.json",
+    "gentoo/8/rc-update.json",
+    "gentoo/8/openrc-run.json",
+    "gentoo/8/openrc.json"
+   ]
+  }
+ },
+ "service_cells": [
+  {
+   "action": "start",
+   "group": "systemd",
+   "families": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "opensuse",
+    "arch",
+    "nixos"
+   ],
+   "tool": "systemctl",
+   "form": "systemctl start <unit>",
+   "token": "start",
+   "kind": "subcommand",
+   "status": "present",
+   "confirm": "token-in-docs",
+   "note": "unit or .service name",
+   "evidence": [
+    "ubuntu/1/systemctl.json",
+    "ubuntu/1/systemd.json",
+    "ubuntu/5/systemd.service.json",
+    "ubuntu/1/journalctl.json",
+    "nixos/1/systemctl.json"
+   ]
+  },
+  {
+   "action": "stop",
+   "group": "systemd",
+   "families": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "opensuse",
+    "arch",
+    "nixos"
+   ],
+   "tool": "systemctl",
+   "form": "systemctl stop <unit>",
+   "token": "stop",
+   "kind": "subcommand",
+   "status": "present",
+   "confirm": "token-in-docs",
+   "note": null,
+   "evidence": [
+    "ubuntu/1/systemctl.json",
+    "ubuntu/1/systemd.json",
+    "ubuntu/5/systemd.service.json",
+    "ubuntu/1/journalctl.json",
+    "nixos/1/systemctl.json"
+   ]
+  },
+  {
+   "action": "restart",
+   "group": "systemd",
+   "families": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "opensuse",
+    "arch",
+    "nixos"
+   ],
+   "tool": "systemctl",
+   "form": "systemctl restart <unit>",
+   "token": "restart",
+   "kind": "subcommand",
+   "status": "present",
+   "confirm": "token-in-docs",
+   "note": null,
+   "evidence": [
+    "ubuntu/1/systemctl.json",
+    "ubuntu/1/systemd.json",
+    "ubuntu/5/systemd.service.json",
+    "ubuntu/1/journalctl.json",
+    "nixos/1/systemctl.json"
+   ]
+  },
+  {
+   "action": "reload",
+   "group": "systemd",
+   "families": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "opensuse",
+    "arch",
+    "nixos"
+   ],
+   "tool": "systemctl",
+   "form": "systemctl reload <unit>",
+   "token": "reload",
+   "kind": "subcommand",
+   "status": "partial",
+   "confirm": "token-in-docs",
+   "note": "only units with ExecReload",
+   "evidence": [
+    "ubuntu/1/systemctl.json",
+    "ubuntu/1/systemd.json",
+    "ubuntu/5/systemd.service.json",
+    "ubuntu/1/journalctl.json",
+    "nixos/1/systemctl.json"
+   ]
+  },
+  {
+   "action": "enable",
+   "group": "systemd",
+   "families": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "opensuse",
+    "arch",
+    "nixos"
+   ],
+   "tool": "systemctl",
+   "form": "systemctl enable <unit>",
+   "token": "enable",
+   "kind": "subcommand",
+   "status": "present",
+   "confirm": "token-in-docs",
+   "note": "creates the .wants link",
+   "evidence": [
+    "ubuntu/1/systemctl.json",
+    "ubuntu/1/systemd.json",
+    "ubuntu/5/systemd.service.json",
+    "ubuntu/1/journalctl.json",
+    "nixos/1/systemctl.json"
+   ]
+  },
+  {
+   "action": "disable",
+   "group": "systemd",
+   "families": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "opensuse",
+    "arch",
+    "nixos"
+   ],
+   "tool": "systemctl",
+   "form": "systemctl disable <unit>",
+   "token": "disable",
+   "kind": "subcommand",
+   "status": "present",
+   "confirm": "token-in-docs",
+   "note": null,
+   "evidence": [
+    "ubuntu/1/systemctl.json",
+    "ubuntu/1/systemd.json",
+    "ubuntu/5/systemd.service.json",
+    "ubuntu/1/journalctl.json",
+    "nixos/1/systemctl.json"
+   ]
+  },
+  {
+   "action": "mask",
+   "group": "systemd",
+   "families": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "opensuse",
+    "arch",
+    "nixos"
+   ],
+   "tool": "systemctl",
+   "form": "systemctl mask <unit>",
+   "token": "mask",
+   "kind": "subcommand",
+   "status": "present",
+   "confirm": "token-in-docs",
+   "note": "symlink to /dev/null",
+   "evidence": [
+    "ubuntu/1/systemctl.json",
+    "ubuntu/1/systemd.json",
+    "ubuntu/5/systemd.service.json",
+    "ubuntu/1/journalctl.json",
+    "nixos/1/systemctl.json"
+   ]
+  },
+  {
+   "action": "status",
+   "group": "systemd",
+   "families": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "opensuse",
+    "arch",
+    "nixos"
+   ],
+   "tool": "systemctl",
+   "form": "systemctl status <unit>",
+   "token": "status",
+   "kind": "subcommand",
+   "status": "present",
+   "confirm": "token-in-docs",
+   "note": null,
+   "evidence": [
+    "ubuntu/1/systemctl.json",
+    "ubuntu/1/systemd.json",
+    "ubuntu/5/systemd.service.json",
+    "ubuntu/1/journalctl.json",
+    "nixos/1/systemctl.json"
+   ]
+  },
+  {
+   "action": "list",
+   "group": "systemd",
+   "families": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "opensuse",
+    "arch",
+    "nixos"
+   ],
+   "tool": "systemctl",
+   "form": "systemctl list-units --all",
+   "token": "list-units",
+   "kind": "subcommand",
+   "status": "present",
+   "confirm": "token-in-docs",
+   "note": "enumerator E-002",
+   "evidence": [
+    "ubuntu/1/systemctl.json",
+    "ubuntu/1/systemd.json",
+    "ubuntu/5/systemd.service.json",
+    "ubuntu/1/journalctl.json",
+    "nixos/1/systemctl.json"
+   ]
+  },
+  {
+   "action": "logs",
+   "group": "systemd",
+   "families": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "opensuse",
+    "arch",
+    "nixos"
+   ],
+   "tool": "journalctl",
+   "form": "journalctl -u <unit>",
+   "token": "journalctl",
+   "kind": "subcommand",
+   "status": "present",
+   "confirm": "token-in-docs",
+   "note": "journal is the log store (E-002 family)",
+   "evidence": [
+    "ubuntu/1/systemctl.json",
+    "ubuntu/1/systemd.json",
+    "ubuntu/5/systemd.service.json",
+    "ubuntu/1/journalctl.json",
+    "nixos/1/systemctl.json"
+   ]
+  },
+  {
+   "action": "start",
+   "group": "launchd",
+   "families": [
+    "macos"
+   ],
+   "tool": "launchctl",
+   "form": "launchctl load -w <plist>",
+   "token": "load",
+   "kind": "subcommand",
+   "status": "present",
+   "confirm": "token-in-docs",
+   "note": "plist path in a launchd search dir",
+   "evidence": [
+    "macos/1/launchctl.json",
+    "macos/5/launchd.plist.json",
+    "macos/1/log.json"
+   ]
+  },
+  {
+   "action": "stop",
+   "group": "launchd",
+   "families": [
+    "macos"
+   ],
+   "tool": "launchctl",
+   "form": "launchctl unload <plist>",
+   "token": "unload",
+   "kind": "subcommand",
+   "status": "present",
+   "confirm": "token-in-docs",
+   "note": null,
+   "evidence": [
+    "macos/1/launchctl.json",
+    "macos/5/launchd.plist.json",
+    "macos/1/log.json"
+   ]
+  },
+  {
+   "action": "restart",
+   "group": "launchd",
+   "families": [
+    "macos"
+   ],
+   "tool": "launchctl",
+   "form": "launchctl unload <plist> && launchctl load -w <plist>",
+   "token": "load",
+   "kind": "subcommand",
+   "status": "partial",
+   "confirm": "token-in-docs",
+   "note": "no single restart verb in the captured page; stop+start composition (kickstart -k not evidenced)",
+   "evidence": [
+    "macos/1/launchctl.json",
+    "macos/5/launchd.plist.json",
+    "macos/1/log.json"
+   ]
+  },
+  {
+   "action": "reload",
+   "group": "launchd",
+   "families": [
+    "macos"
+   ],
+   "tool": "launchctl",
+   "form": null,
+   "token": null,
+   "kind": null,
+   "status": "absent",
+   "confirm": "reason: launchd has no reload verb; a changed plist is re-read by unload+load (that is restart)",
+   "note": "launchd has no reload verb; a changed plist is re-read by unload+load (that is restart)",
+   "evidence": [
+    "macos/1/launchctl.json",
+    "macos/5/launchd.plist.json",
+    "macos/1/log.json"
+   ]
+  },
+  {
+   "action": "enable",
+   "group": "launchd",
+   "families": [
+    "macos"
+   ],
+   "tool": "launchctl",
+   "form": "launchctl load -w <plist>",
+   "token": "load",
+   "kind": "subcommand",
+   "status": "present",
+   "confirm": "token-in-docs",
+   "note": "-w clears the disabled override",
+   "evidence": [
+    "macos/1/launchctl.json",
+    "macos/5/launchd.plist.json",
+    "macos/1/log.json"
+   ]
+  },
+  {
+   "action": "disable",
+   "group": "launchd",
+   "families": [
+    "macos"
+   ],
+   "tool": "launchctl",
+   "form": "launchctl unload -w <plist>",
+   "token": "unload",
+   "kind": "subcommand",
+   "status": "present",
+   "confirm": "token-in-docs",
+   "note": "-w writes the disabled override",
+   "evidence": [
+    "macos/1/launchctl.json",
+    "macos/5/launchd.plist.json",
+    "macos/1/log.json"
+   ]
+  },
+  {
+   "action": "mask",
+   "group": "launchd",
+   "families": [
+    "macos"
+   ],
+   "tool": "launchctl",
+   "form": null,
+   "token": null,
+   "kind": null,
+   "status": "absent",
+   "confirm": "reason: no mask verb; disabling by override is the equivalent (see capability:service-disable)",
+   "note": "no mask verb; disabling by override is the equivalent (see capability:service-disable)",
+   "evidence": [
+    "macos/1/launchctl.json",
+    "macos/5/launchd.plist.json",
+    "macos/1/log.json"
+   ]
+  },
+  {
+   "action": "status",
+   "group": "launchd",
+   "families": [
+    "macos"
+   ],
+   "tool": "launchctl",
+   "form": "launchctl print system/<label>",
+   "token": "print",
+   "kind": "subcommand",
+   "status": "present",
+   "confirm": "token-in-docs",
+   "note": "enumerator E-036",
+   "evidence": [
+    "macos/1/launchctl.json",
+    "macos/5/launchd.plist.json",
+    "macos/1/log.json"
+   ]
+  },
+  {
+   "action": "list",
+   "group": "launchd",
+   "families": [
+    "macos"
+   ],
+   "tool": "launchctl",
+   "form": "launchctl list",
+   "token": "list",
+   "kind": "subcommand",
+   "status": "present",
+   "confirm": "token-in-docs",
+   "note": "enumerator E-030",
+   "evidence": [
+    "macos/1/launchctl.json",
+    "macos/5/launchd.plist.json",
+    "macos/1/log.json"
+   ]
+  },
+  {
+   "action": "logs",
+   "group": "launchd",
+   "families": [
+    "macos"
+   ],
+   "tool": "log",
+   "form": "log show --predicate 'process == \"<label>\"'",
+   "token": "log",
+   "kind": "subcommand",
+   "status": "partial",
+   "confirm": "token-in-docs",
+   "note": "unified log, not a per-service journal; label → process mapping is curated",
+   "evidence": [
+    "macos/1/launchctl.json",
+    "macos/5/launchd.plist.json",
+    "macos/1/log.json"
+   ]
+  },
+  {
+   "action": "start",
+   "group": "openrc",
+   "families": [
+    "gentoo",
+    "alpine"
+   ],
+   "tool": "rc-service",
+   "form": "rc-service <svc> start",
+   "token": "start",
+   "kind": "subcommand",
+   "status": "present",
+   "confirm": "token-in-docs",
+   "note": "openrc-run command",
+   "evidence": [
+    "gentoo/8/rc-service.json",
+    "gentoo/8/rc-update.json",
+    "gentoo/8/openrc-run.json",
+    "gentoo/8/openrc.json"
+   ]
+  },
+  {
+   "action": "stop",
+   "group": "openrc",
+   "families": [
+    "gentoo",
+    "alpine"
+   ],
+   "tool": "rc-service",
+   "form": "rc-service <svc> stop",
+   "token": "stop",
+   "kind": "subcommand",
+   "status": "present",
+   "confirm": "token-in-docs",
+   "note": "openrc-run command",
+   "evidence": [
+    "gentoo/8/rc-service.json",
+    "gentoo/8/rc-update.json",
+    "gentoo/8/openrc-run.json",
+    "gentoo/8/openrc.json"
+   ]
+  },
+  {
+   "action": "restart",
+   "group": "openrc",
+   "families": [
+    "gentoo",
+    "alpine"
+   ],
+   "tool": "rc-service",
+   "form": "rc-service <svc> restart",
+   "token": "restart",
+   "kind": "subcommand",
+   "status": "present",
+   "confirm": "token-in-docs",
+   "note": "openrc-run command",
+   "evidence": [
+    "gentoo/8/rc-service.json",
+    "gentoo/8/rc-update.json",
+    "gentoo/8/openrc-run.json",
+    "gentoo/8/openrc.json"
+   ]
+  },
+  {
+   "action": "reload",
+   "group": "openrc",
+   "families": [
+    "gentoo",
+    "alpine"
+   ],
+   "tool": "rc-service",
+   "form": "rc-service <svc> reload",
+   "token": "reload",
+   "kind": "subcommand",
+   "status": "unconfirmed",
+   "confirm": null,
+   "note": "only services whose init script implements reload",
+   "evidence": [
+    "gentoo/8/rc-service.json",
+    "gentoo/8/rc-update.json",
+    "gentoo/8/openrc-run.json",
+    "gentoo/8/openrc.json"
+   ]
+  },
+  {
+   "action": "enable",
+   "group": "openrc",
+   "families": [
+    "gentoo",
+    "alpine"
+   ],
+   "tool": "rc-update",
+   "form": "rc-update add <svc> default",
+   "token": "add",
+   "kind": "subcommand",
+   "status": "present",
+   "confirm": "token-in-docs",
+   "note": "runlevel symlink in /etc/runlevels",
+   "evidence": [
+    "gentoo/8/rc-service.json",
+    "gentoo/8/rc-update.json",
+    "gentoo/8/openrc-run.json",
+    "gentoo/8/openrc.json"
+   ]
+  },
+  {
+   "action": "disable",
+   "group": "openrc",
+   "families": [
+    "gentoo",
+    "alpine"
+   ],
+   "tool": "rc-update",
+   "form": "rc-update delete <svc> default",
+   "token": "delete",
+   "kind": "subcommand",
+   "status": "present",
+   "confirm": "token-in-docs",
+   "note": null,
+   "evidence": [
+    "gentoo/8/rc-service.json",
+    "gentoo/8/rc-update.json",
+    "gentoo/8/openrc-run.json",
+    "gentoo/8/openrc.json"
+   ]
+  },
+  {
+   "action": "mask",
+   "group": "openrc",
+   "families": [
+    "gentoo",
+    "alpine"
+   ],
+   "tool": "rc-update",
+   "form": null,
+   "token": null,
+   "kind": null,
+   "status": "absent",
+   "confirm": "reason: OpenRC has no mask verb; disabling (rc-update delete) is the equivalent",
+   "note": "OpenRC has no mask verb; disabling (rc-update delete) is the equivalent",
+   "evidence": [
+    "gentoo/8/rc-service.json",
+    "gentoo/8/rc-update.json",
+    "gentoo/8/openrc-run.json",
+    "gentoo/8/openrc.json"
+   ]
+  },
+  {
+   "action": "status",
+   "group": "openrc",
+   "families": [
+    "gentoo",
+    "alpine"
+   ],
+   "tool": "rc-service",
+   "form": "rc-service <svc> status",
+   "token": "status",
+   "kind": "subcommand",
+   "status": "present",
+   "confirm": "token-in-docs",
+   "note": "enumerator E-027",
+   "evidence": [
+    "gentoo/8/rc-service.json",
+    "gentoo/8/rc-update.json",
+    "gentoo/8/openrc-run.json",
+    "gentoo/8/openrc.json"
+   ]
+  },
+  {
+   "action": "list",
+   "group": "openrc",
+   "families": [
+    "gentoo",
+    "alpine"
+   ],
+   "tool": "rc-update",
+   "form": "rc-update show -v",
+   "token": "show",
+   "kind": "subcommand",
+   "status": "present",
+   "confirm": "token-in-docs",
+   "note": "enumerator E-022",
+   "evidence": [
+    "gentoo/8/rc-service.json",
+    "gentoo/8/rc-update.json",
+    "gentoo/8/openrc-run.json",
+    "gentoo/8/openrc.json"
+   ]
+  },
+  {
+   "action": "logs",
+   "group": "openrc",
+   "families": [
+    "gentoo",
+    "alpine"
+   ],
+   "tool": "rc-service",
+   "form": null,
+   "token": null,
+   "kind": null,
+   "status": "absent",
+   "confirm": "reason: OpenRC has no per-service log query; logs go to the system logger",
+   "note": "OpenRC has no per-service log query; logs go to the system logger",
+   "evidence": [
+    "gentoo/8/rc-service.json",
+    "gentoo/8/rc-update.json",
+    "gentoo/8/openrc-run.json",
+    "gentoo/8/openrc.json"
+   ]
+  }
+ ],
+ "knob_ops": [
+  {
+   "op": "get",
+   "capability": "capability:knob-get",
+   "definition": "read the current value of a knob"
+  },
+  {
+   "op": "set",
+   "capability": "capability:knob-set",
+   "definition": "set the value of a knob at runtime"
+  },
+  {
+   "op": "persist",
+   "capability": "capability:knob-persist",
+   "definition": "make a knob value durable across reboots"
+  },
+  {
+   "op": "enumerate",
+   "capability": "capability:knob-list",
+   "definition": "enumerate the available knobs"
+  }
+ ],
+ "knob_families": {
+  "sysctl": {
+   "families": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "opensuse",
+    "arch",
+    "nixos",
+    "gentoo",
+    "alpine",
+    "macos"
+   ],
+   "docs": [
+    "ubuntu/8/sysctl.json",
+    "macos/8/sysctl.json"
+   ],
+   "l2": true,
+   "surface": {
+    "files": [
+     "/etc/sysctl.conf"
+    ],
+    "env": []
+   }
+  },
+  "defaults": {
+   "families": [
+    "macos"
+   ],
+   "docs": [
+    "macos/1/defaults.json"
+   ],
+   "l2": true,
+   "surface": {
+    "files": [
+     "~/Library/Preferences/<domain>.plist"
+    ],
+    "env": []
+   }
+  },
+  "proc-sys": {
+   "families": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "opensuse",
+    "arch",
+    "nixos",
+    "gentoo",
+    "alpine"
+   ],
+   "docs": [
+    "ubuntu/8/sysctl.json"
+   ],
+   "l2": false,
+   "surface": {
+    "files": [
+     "/proc/sys/<path>"
+    ],
+    "env": []
+   }
+  },
+  "modprobe-param": {
+   "families": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "opensuse",
+    "arch",
+    "nixos",
+    "gentoo"
+   ],
+   "docs": [
+    "ubuntu/8/modprobe.json",
+    "ubuntu/5/modprobe.d.json"
+   ],
+   "l2": true,
+   "surface": {
+    "files": [
+     "/etc/modprobe.d/*.conf",
+     "/sys/module/<mod>/parameters/*"
+    ],
+    "env": []
+   }
+  },
+  "kconfig": {
+   "families": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "opensuse",
+    "arch",
+    "nixos",
+    "gentoo",
+    "alpine"
+   ],
+   "docs": [],
+   "l2": true,
+   "surface": {
+    "files": [
+     "<build>/.config"
+    ],
+    "env": []
+   }
+  },
+  "nix-option": {
+   "families": [
+    "nixos"
+   ],
+   "docs": [
+    "nixos/5/configuration.nix.json",
+    "nixos/5/nix.conf.json"
+   ],
+   "l2": true,
+   "surface": {
+    "files": [
+     "/etc/nixos/configuration.nix"
+    ],
+    "env": []
+   }
+  },
+  "sysctl-d": {
+   "families": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "opensuse",
+    "arch",
+    "nixos",
+    "gentoo"
+   ],
+   "docs": [
+    "ubuntu/5/sysctl.d.json",
+    "arch/5/sysctl.d.json"
+   ],
+   "l2": true,
+   "surface": {
+    "files": [
+     "/etc/sysctl.d/*.conf"
+    ],
+    "env": []
+   }
+  }
+ },
+ "knob_cells": [
+  {
+   "op": "get",
+   "family": "sysctl",
+   "families": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "opensuse",
+    "arch",
+    "nixos",
+    "gentoo",
+    "alpine",
+    "macos"
+   ],
+   "tool": "sysctl",
+   "form": "sysctl <name>",
+   "token": "variable",
+   "kind": "subcommand",
+   "status": "present",
+   "level": "L2",
+   "confirm": "token-in-docs",
+   "note": "sysctl reads a variable by name",
+   "surface": {
+    "files": [
+     "/etc/sysctl.conf"
+    ],
+    "env": []
+   },
+   "evidence": [
+    "ubuntu/8/sysctl.json",
+    "macos/8/sysctl.json"
+   ]
+  },
+  {
+   "op": "set",
+   "family": "sysctl",
+   "families": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "opensuse",
+    "arch",
+    "nixos",
+    "gentoo",
+    "alpine",
+    "macos"
+   ],
+   "tool": "sysctl",
+   "form": "sysctl -w <name>=<value>",
+   "token": "-w",
+   "kind": "flag",
+   "status": "present",
+   "level": "L2",
+   "confirm": "token-in-docs",
+   "note": "root",
+   "surface": {
+    "files": [
+     "/etc/sysctl.conf"
+    ],
+    "env": []
+   },
+   "evidence": [
+    "ubuntu/8/sysctl.json",
+    "macos/8/sysctl.json"
+   ]
+  },
+  {
+   "op": "persist",
+   "family": "sysctl",
+   "families": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "opensuse",
+    "arch",
+    "nixos",
+    "gentoo",
+    "alpine",
+    "macos"
+   ],
+   "tool": "sysctl",
+   "form": "sysctl -p <file>",
+   "token": "-p",
+   "kind": "flag",
+   "status": "partial",
+   "level": "L2",
+   "confirm": "token-in-docs",
+   "note": "apply a file; persistence is the /etc/sysctl.conf or sysctl.d file itself",
+   "surface": {
+    "files": [
+     "/etc/sysctl.conf"
+    ],
+    "env": []
+   },
+   "evidence": [
+    "ubuntu/8/sysctl.json",
+    "macos/8/sysctl.json"
+   ]
+  },
+  {
+   "op": "enumerate",
+   "family": "sysctl",
+   "families": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "opensuse",
+    "arch",
+    "nixos",
+    "gentoo",
+    "alpine",
+    "macos"
+   ],
+   "tool": "sysctl",
+   "form": "sysctl -a",
+   "token": "--all",
+   "kind": "flag",
+   "status": "present",
+   "level": "L2",
+   "confirm": "token-in-docs",
+   "note": "enumerator E-047",
+   "surface": {
+    "files": [
+     "/etc/sysctl.conf"
+    ],
+    "env": []
+   },
+   "evidence": [
+    "ubuntu/8/sysctl.json",
+    "macos/8/sysctl.json"
+   ]
+  },
+  {
+   "op": "get",
+   "family": "defaults",
+   "families": [
+    "macos"
+   ],
+   "tool": "defaults",
+   "form": "defaults read <domain> [key]",
+   "token": "read",
+   "kind": "subcommand",
+   "status": "present",
+   "level": "L2",
+   "confirm": "token-in-docs",
+   "note": null,
+   "surface": {
+    "files": [
+     "~/Library/Preferences/<domain>.plist"
+    ],
+    "env": []
+   },
+   "evidence": [
+    "macos/1/defaults.json"
+   ]
+  },
+  {
+   "op": "set",
+   "family": "defaults",
+   "families": [
+    "macos"
+   ],
+   "tool": "defaults",
+   "form": "defaults write <domain> <key> <value>",
+   "token": "write",
+   "kind": "subcommand",
+   "status": "present",
+   "level": "L2",
+   "confirm": "token-in-docs",
+   "note": null,
+   "surface": {
+    "files": [
+     "~/Library/Preferences/<domain>.plist"
+    ],
+    "env": []
+   },
+   "evidence": [
+    "macos/1/defaults.json"
+   ]
+  },
+  {
+   "op": "persist",
+   "family": "defaults",
+   "families": [
+    "macos"
+   ],
+   "tool": "defaults",
+   "form": "defaults write <domain> <key> <value>",
+   "token": "write",
+   "kind": "subcommand",
+   "status": "present",
+   "level": "L2",
+   "confirm": "token-in-docs",
+   "note": "the write is the plist record; persistence is by construction",
+   "surface": {
+    "files": [
+     "~/Library/Preferences/<domain>.plist"
+    ],
+    "env": []
+   },
+   "evidence": [
+    "macos/1/defaults.json"
+   ]
+  },
+  {
+   "op": "enumerate",
+   "family": "defaults",
+   "families": [
+    "macos"
+   ],
+   "tool": "defaults",
+   "form": "defaults domains",
+   "token": "domains",
+   "kind": "subcommand",
+   "status": "present",
+   "level": "L2",
+   "confirm": "token-in-docs",
+   "note": "enumerator: macos.defaults class",
+   "surface": {
+    "files": [
+     "~/Library/Preferences/<domain>.plist"
+    ],
+    "env": []
+   },
+   "evidence": [
+    "macos/1/defaults.json"
+   ]
+  },
+  {
+   "op": "get",
+   "family": "proc-sys",
+   "families": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "opensuse",
+    "arch",
+    "nixos",
+    "gentoo",
+    "alpine"
+   ],
+   "tool": "cat",
+   "form": "cat /proc/sys/<path>",
+   "token": "/proc/sys",
+   "kind": "file",
+   "status": "present",
+   "level": "L1",
+   "confirm": "token-in-docs",
+   "note": "kernel interface; E-052",
+   "surface": {
+    "files": [
+     "/proc/sys/<path>"
+    ],
+    "env": []
+   },
+   "evidence": [
+    "ubuntu/8/sysctl.json"
+   ]
+  },
+  {
+   "op": "set",
+   "family": "proc-sys",
+   "families": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "opensuse",
+    "arch",
+    "nixos",
+    "gentoo",
+    "alpine"
+   ],
+   "tool": "sh",
+   "form": "echo <value> > /proc/sys/<path>",
+   "token": "/proc/sys",
+   "kind": "file",
+   "status": "present",
+   "level": "L1",
+   "confirm": "token-in-docs",
+   "note": "root; runtime only",
+   "surface": {
+    "files": [
+     "/proc/sys/<path>"
+    ],
+    "env": []
+   },
+   "evidence": [
+    "ubuntu/8/sysctl.json"
+   ]
+  },
+  {
+   "op": "persist",
+   "family": "proc-sys",
+   "families": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "opensuse",
+    "arch",
+    "nixos",
+    "gentoo",
+    "alpine"
+   ],
+   "tool": null,
+   "form": null,
+   "token": null,
+   "kind": null,
+   "status": "absent",
+   "level": "L0",
+   "confirm": "reason: /proc/sys writes are runtime-only; persistence is the sysctl.d / sysctl.conf file surface",
+   "note": "/proc/sys writes are runtime-only; persistence is the sysctl.d / sysctl.conf file surface",
+   "surface": {
+    "files": [
+     "/proc/sys/<path>"
+    ],
+    "env": []
+   },
+   "evidence": [
+    "ubuntu/8/sysctl.json"
+   ]
+  },
+  {
+   "op": "enumerate",
+   "family": "proc-sys",
+   "families": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "opensuse",
+    "arch",
+    "nixos",
+    "gentoo",
+    "alpine"
+   ],
+   "tool": "find",
+   "form": "find /proc/sys -type f",
+   "token": "/proc/sys",
+   "kind": "file",
+   "status": "present",
+   "level": "L1",
+   "confirm": "token-in-docs",
+   "note": "enumerator E-049",
+   "surface": {
+    "files": [
+     "/proc/sys/<path>"
+    ],
+    "env": []
+   },
+   "evidence": [
+    "ubuntu/8/sysctl.json"
+   ]
+  },
+  {
+   "op": "get",
+   "family": "modprobe-param",
+   "families": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "opensuse",
+    "arch",
+    "nixos",
+    "gentoo"
+   ],
+   "tool": "cat",
+   "form": "cat /sys/module/<mod>/parameters/<param>",
+   "token": "parameters",
+   "kind": "file",
+   "status": "present",
+   "level": "L2",
+   "confirm": "token-in-docs",
+   "note": "E-058",
+   "surface": {
+    "files": [
+     "/etc/modprobe.d/*.conf",
+     "/sys/module/<mod>/parameters/*"
+    ],
+    "env": []
+   },
+   "evidence": [
+    "ubuntu/8/modprobe.json",
+    "ubuntu/5/modprobe.d.json"
+   ]
+  },
+  {
+   "op": "set",
+   "family": "modprobe-param",
+   "families": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "opensuse",
+    "arch",
+    "nixos",
+    "gentoo"
+   ],
+   "tool": "modprobe",
+   "form": "modprobe <mod> <param>=<value>",
+   "token": "module parameters",
+   "kind": "subcommand",
+   "status": "present",
+   "level": "L2",
+   "confirm": "token-in-docs",
+   "note": "at load; /sys/module/<mod>/parameters/<p> is the runtime form (root)",
+   "surface": {
+    "files": [
+     "/etc/modprobe.d/*.conf",
+     "/sys/module/<mod>/parameters/*"
+    ],
+    "env": []
+   },
+   "evidence": [
+    "ubuntu/8/modprobe.json",
+    "ubuntu/5/modprobe.d.json"
+   ]
+  },
+  {
+   "op": "persist",
+   "family": "modprobe-param",
+   "families": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "opensuse",
+    "arch",
+    "nixos",
+    "gentoo"
+   ],
+   "tool": "modprobe",
+   "form": "options <mod> <param>=<value>   # /etc/modprobe.d/<name>.conf",
+   "token": "options",
+   "kind": "config",
+   "status": "present",
+   "level": "L2",
+   "confirm": "token-in-docs",
+   "note": "modprobe.d(5) options directive",
+   "surface": {
+    "files": [
+     "/etc/modprobe.d/*.conf",
+     "/sys/module/<mod>/parameters/*"
+    ],
+    "env": []
+   },
+   "evidence": [
+    "ubuntu/8/modprobe.json",
+    "ubuntu/5/modprobe.d.json"
+   ]
+  },
+  {
+   "op": "enumerate",
+   "family": "modprobe-param",
+   "families": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "opensuse",
+    "arch",
+    "nixos",
+    "gentoo"
+   ],
+   "tool": "systool",
+   "form": "cat /sys/module/*/parameters/*",
+   "token": "parameters",
+   "kind": "file",
+   "status": "present",
+   "level": "L2",
+   "confirm": "token-in-docs",
+   "note": "E-058",
+   "surface": {
+    "files": [
+     "/etc/modprobe.d/*.conf",
+     "/sys/module/<mod>/parameters/*"
+    ],
+    "env": []
+   },
+   "evidence": [
+    "ubuntu/8/modprobe.json",
+    "ubuntu/5/modprobe.d.json"
+   ]
+  },
+  {
+   "op": "get",
+   "family": "kconfig",
+   "families": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "opensuse",
+    "arch",
+    "nixos",
+    "gentoo",
+    "alpine"
+   ],
+   "tool": "kconfig-db",
+   "form": "read CONFIG_<SYM> from <build>/.config",
+   "token": "CONFIG_",
+   "kind": "config",
+   "status": "present",
+   "level": "L2",
+   "confirm": "token-in-docs",
+   "note": "knob store: 17,579 knob:kconfig subjects in the ledger",
+   "surface": {
+    "files": [
+     "<build>/.config"
+    ],
+    "env": []
+   },
+   "evidence": []
+  },
+  {
+   "op": "set",
+   "family": "kconfig",
+   "families": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "opensuse",
+    "arch",
+    "nixos",
+    "gentoo",
+    "alpine"
+   ],
+   "tool": null,
+   "form": null,
+   "token": null,
+   "kind": null,
+   "status": "absent",
+   "level": "L0",
+   "confirm": "knob-store",
+   "note": "compile-time only: the symbol is changed by editing .config (menuconfig) and rebuilding; no runtime setter",
+   "surface": {
+    "files": [
+     "<build>/.config"
+    ],
+    "env": []
+   },
+   "evidence": []
+  },
+  {
+   "op": "persist",
+   "family": "kconfig",
+   "families": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "opensuse",
+    "arch",
+    "nixos",
+    "gentoo",
+    "alpine"
+   ],
+   "tool": "kconfig-db",
+   "form": "CONFIG_<SYM>=y in <build>/.config",
+   "token": "CONFIG_",
+   "kind": "config",
+   "status": "present",
+   "level": "L2",
+   "confirm": "token-in-docs",
+   "note": "the .config file is the persisted declaration",
+   "surface": {
+    "files": [
+     "<build>/.config"
+    ],
+    "env": []
+   },
+   "evidence": []
+  },
+  {
+   "op": "enumerate",
+   "family": "kconfig",
+   "families": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "opensuse",
+    "arch",
+    "nixos",
+    "gentoo",
+    "alpine"
+   ],
+   "tool": "kconfig-db",
+   "form": "all symbols of the Kconfig database",
+   "token": "CONFIG_",
+   "kind": "config",
+   "status": "present",
+   "level": "L2",
+   "confirm": "token-in-docs",
+   "note": "knob store: 17,579 symbols",
+   "surface": {
+    "files": [
+     "<build>/.config"
+    ],
+    "env": []
+   },
+   "evidence": []
+  },
+  {
+   "op": "get",
+   "family": "nix-option",
+   "families": [
+    "nixos"
+   ],
+   "tool": "nixos-option",
+   "form": "nixos-option <option>",
+   "token": "option",
+   "kind": "subcommand",
+   "status": "present",
+   "level": "L2",
+   "confirm": "token-in-docs",
+   "note": "E-043; knob store 27,566 knob:nix subjects",
+   "surface": {
+    "files": [
+     "/etc/nixos/configuration.nix"
+    ],
+    "env": []
+   },
+   "evidence": [
+    "nixos/5/configuration.nix.json",
+    "nixos/5/nix.conf.json"
+   ]
+  },
+  {
+   "op": "set",
+   "family": "nix-option",
+   "families": [
+    "nixos"
+   ],
+   "tool": "nixos-rebuild",
+   "form": "edit configuration.nix; nixos-rebuild switch",
+   "token": "configuration.nix",
+   "kind": "config",
+   "status": "present",
+   "level": "L2",
+   "confirm": "token-in-docs",
+   "note": "declarative: set and persist are the same act",
+   "surface": {
+    "files": [
+     "/etc/nixos/configuration.nix"
+    ],
+    "env": []
+   },
+   "evidence": [
+    "nixos/5/configuration.nix.json",
+    "nixos/5/nix.conf.json"
+   ]
+  },
+  {
+   "op": "persist",
+   "family": "nix-option",
+   "families": [
+    "nixos"
+   ],
+   "tool": "nixos-rebuild",
+   "form": "configuration.nix attributes",
+   "token": "configuration.nix",
+   "kind": "config",
+   "status": "present",
+   "level": "L2",
+   "confirm": "token-in-docs",
+   "note": "declarative by construction",
+   "surface": {
+    "files": [
+     "/etc/nixos/configuration.nix"
+    ],
+    "env": []
+   },
+   "evidence": [
+    "nixos/5/configuration.nix.json",
+    "nixos/5/nix.conf.json"
+   ]
+  },
+  {
+   "op": "enumerate",
+   "family": "nix-option",
+   "families": [
+    "nixos"
+   ],
+   "tool": "nixos-option",
+   "form": "nixos-option -r <prefix>",
+   "token": "option",
+   "kind": "subcommand",
+   "status": "present",
+   "level": "L2",
+   "confirm": "token-in-docs",
+   "note": "E-043",
+   "surface": {
+    "files": [
+     "/etc/nixos/configuration.nix"
+    ],
+    "env": []
+   },
+   "evidence": [
+    "nixos/5/configuration.nix.json",
+    "nixos/5/nix.conf.json"
+   ]
+  },
+  {
+   "op": "get",
+   "family": "sysctl-d",
+   "families": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "opensuse",
+    "arch",
+    "nixos",
+    "gentoo"
+   ],
+   "tool": "sh",
+   "form": "read the key entry in /etc/sysctl.d/<n>.conf",
+   "token": "/etc/sysctl.d",
+   "kind": "file",
+   "status": "present",
+   "level": "L2",
+   "confirm": "token-in-docs",
+   "note": null,
+   "surface": {
+    "files": [
+     "/etc/sysctl.d/*.conf"
+    ],
+    "env": []
+   },
+   "evidence": [
+    "ubuntu/5/sysctl.d.json",
+    "arch/5/sysctl.d.json"
+   ]
+  },
+  {
+   "op": "set",
+   "family": "sysctl-d",
+   "families": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "opensuse",
+    "arch",
+    "nixos",
+    "gentoo"
+   ],
+   "tool": "sh",
+   "form": "edit /etc/sysctl.d/<n>.conf; sysctl --system",
+   "token": "sysctl.d",
+   "kind": "file",
+   "status": "present",
+   "level": "L2",
+   "confirm": "token-in-docs",
+   "note": "root",
+   "surface": {
+    "files": [
+     "/etc/sysctl.d/*.conf"
+    ],
+    "env": []
+   },
+   "evidence": [
+    "ubuntu/5/sysctl.d.json",
+    "arch/5/sysctl.d.json"
+   ]
+  },
+  {
+   "op": "persist",
+   "family": "sysctl-d",
+   "families": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "opensuse",
+    "arch",
+    "nixos",
+    "gentoo"
+   ],
+   "tool": "systemd-sysctl",
+   "form": "systemd-sysctl.service reads /etc/sysctl.d/*.conf at boot",
+   "token": "systemd-sysctl",
+   "kind": "config",
+   "status": "present",
+   "level": "L2",
+   "confirm": "token-in-docs",
+   "note": "sysctl.d(5)",
+   "surface": {
+    "files": [
+     "/etc/sysctl.d/*.conf"
+    ],
+    "env": []
+   },
+   "evidence": [
+    "ubuntu/5/sysctl.d.json",
+    "arch/5/sysctl.d.json"
+   ]
+  },
+  {
+   "op": "enumerate",
+   "family": "sysctl-d",
+   "families": [
+    "ubuntu",
+    "debian",
+    "fedora",
+    "opensuse",
+    "arch",
+    "nixos",
+    "gentoo"
+   ],
+   "tool": "sh",
+   "form": "ls /etc/sysctl.d/*.conf",
+   "token": "/etc/sysctl.d/*.conf",
+   "kind": "file",
+   "status": "present",
+   "level": "L2",
+   "confirm": "token-in-docs",
+   "note": null,
+   "surface": {
+    "files": [
+     "/etc/sysctl.d/*.conf"
+    ],
+    "env": []
+   },
+   "evidence": [
+    "ubuntu/5/sysctl.d.json",
+    "arch/5/sysctl.d.json"
+   ]
+  }
+ ],
+ "domains": [
+  {
+   "domain": "identity",
+   "classes": [
+    {
+     "class": "identity.accounts",
+     "group": "identity & auth",
+     "axis": "user account",
+     "status": "full",
+     "delta": "same concept (account record with uid/gid/shell/home). Deltas: NSS files vs OpenDirectory (plist-backed node), macOS accounts carry an AuthenticationAuthority and secure-token attribute, no login.defs",
+     "candidates": [
+      {
+       "capability": "capability:current-user",
+       "design": "designed"
+      },
+      {
+       "capability": "capability:user-list",
+       "design": "designed",
+       "alias_of": "capability:list-users"
+      }
+     ],
+     "enumerators": 12,
+     "enumerator_ids": [
+      "E-137",
+      "E-138",
+      "E-139",
+      "E-148",
+      "E-150",
+      "E-151",
+      "E-152",
+      "E-158"
+     ],
+     "families_evidenced": [
+      "alpine",
+      "arch",
+      "debian",
+      "fedora",
+      "gentoo",
+      "macos",
+      "nixos",
+      "opensuse",
+      "ubuntu"
+     ],
+     "level_by_group": {
+      "systemd": "L1",
+      "launchd": "L1",
+      "openrc": "L1"
+     },
+     "tools": {
+      "systemd": [
+       "useradd",
+       "usermod",
+       "userdel",
+       "groupadd",
+       "gpasswd",
+       "passwd",
+       "chpasswd",
+       "getent",
+       "id",
+       "loginctl"
+      ],
+      "launchd": [
+       "dscl",
+       "dseditgroup",
+       "sysadminctl",
+       "passwd",
+       "id"
+      ],
+      "openrc": [
+       "useradd",
+       "usermod",
+       "userdel",
+       "groupadd",
+       "passwd",
+       "getent",
+       "id"
+      ]
+     },
+     "evidence": "docs: ubuntu/5/passwd, ubuntu/5/shadow, nixos/5/passwd; macos/5/passwd, macos/5/master.passwd; man dscl(1)"
+    },
+    {
+     "class": "identity.authn",
+     "group": "identity & auth",
+     "axis": "authentication",
+     "status": "full",
+     "delta": "PAM and sudoers are literally shared (macOS ships both); the deltas are the authorization rights DB (macOS-only) and the lack of sssd",
+     "candidates": [
+      {
+       "capability": "capability:auth-config",
+       "design": "partial"
+      }
+     ],
+     "enumerators": 14,
+     "enumerator_ids": [
+      "E-141",
+      "E-143",
+      "E-144",
+      "E-145",
+      "E-146",
+      "E-147",
+      "E-149",
+      "E-153"
+     ],
+     "families_evidenced": [
+      "alpine",
+      "arch",
+      "debian",
+      "fedora",
+      "gentoo",
+      "macos",
+      "nixos",
+      "opensuse",
+      "ubuntu"
+     ],
+     "level_by_group": {
+      "systemd": "L1",
+      "launchd": "L1",
+      "openrc": "L1"
+     },
+     "tools": {
+      "systemd": [
+       "useradd",
+       "usermod",
+       "userdel",
+       "groupadd",
+       "gpasswd",
+       "passwd",
+       "chpasswd",
+       "getent",
+       "id",
+       "loginctl"
+      ],
+      "launchd": [
+       "dscl",
+       "dseditgroup",
+       "sysadminctl",
+       "passwd",
+       "id"
+      ],
+      "openrc": [
+       "useradd",
+       "usermod",
+       "userdel",
+       "groupadd",
+       "passwd",
+       "getent",
+       "id"
+      ]
+     },
+     "evidence": "docs: ubuntu/5/pam.d, nixos/5/pam.conf, macos/5/pam.conf, macos/5/sudoers, macos/5/sshd_config — same page names on both sides"
+    },
+    {
+     "class": "identity.directory",
+     "group": "identity & auth",
+     "axis": "directory service",
+     "status": "partial",
+     "delta": "both bind to LDAP/AD and both have a local source; macOS has one system directory service, Linux has pluggable NSS modules. Our VMs are unbound on both sides (negative)",
+     "candidates": [
+      {
+       "capability": "capability:directory-binding",
+       "design": "partial"
+      }
+     ],
+     "enumerators": 4,
+     "enumerator_ids": [
+      "E-140",
+      "E-147",
+      "E-157",
+      "E-210"
+     ],
+     "families_evidenced": [
+      "alpine",
+      "arch",
+      "debian",
+      "fedora",
+      "gentoo",
+      "macos",
+      "nixos",
+      "opensuse",
+      "ubuntu"
+     ],
+     "level_by_group": {
+      "systemd": "L1",
+      "launchd": "L1",
+      "openrc": "L1"
+     },
+     "tools": {
+      "systemd": [
+       "useradd",
+       "usermod",
+       "userdel",
+       "groupadd",
+       "gpasswd",
+       "passwd",
+       "chpasswd",
+       "getent",
+       "id",
+       "loginctl"
+      ],
+      "launchd": [
+       "dscl",
+       "dseditgroup",
+       "sysadminctl",
+       "passwd",
+       "id"
+      ],
+      "openrc": [
+       "useradd",
+       "usermod",
+       "userdel",
+       "groupadd",
+       "passwd",
+       "getent",
+       "id"
+      ]
+     },
+     "evidence": "docs: ubuntu/5/nsswitch.conf, nixos/5/nsswitch.conf; macos/5 has no nsswitch page but has ldap.conf, krb5.conf (present)"
+    },
+    {
+     "class": "identity.privilege",
+     "group": "identity & auth",
+     "axis": "privilege rules",
+     "status": "partial",
+     "delta": "polkit has no macOS equivalent (Authorization Services rights DB is the historical analogue); file capabilities are Linux-only; TCC is a separate consent model",
+     "candidates": [
+      {
+       "capability": "capability:privilege-rules",
+       "design": "partial"
+      }
+     ],
+     "enumerators": 5,
+     "enumerator_ids": [
+      "E-160",
+      "E-162",
+      "E-163",
+      "E-164",
+      "E-387"
+     ],
+     "families_evidenced": [
+      "alpine",
+      "arch",
+      "debian",
+      "fedora",
+      "gentoo",
+      "macos",
+      "nixos",
+      "opensuse",
+      "ubuntu"
+     ],
+     "level_by_group": {
+      "systemd": "L1",
+      "launchd": "L1",
+      "openrc": "L1"
+     },
+     "tools": {
+      "systemd": [
+       "useradd",
+       "usermod",
+       "userdel",
+       "groupadd",
+       "gpasswd",
+       "passwd",
+       "chpasswd",
+       "getent",
+       "id",
+       "loginctl"
+      ],
+      "launchd": [
+       "dscl",
+       "dseditgroup",
+       "sysadminctl",
+       "passwd",
+       "id"
+      ],
+      "openrc": [
+       "useradd",
+       "usermod",
+       "userdel",
+       "groupadd",
+       "passwd",
+       "getent",
+       "id"
+      ]
+     },
+     "evidence": "docs: ubuntu/5/polkitd.conf? (yes ubuntu/5/polkitd.conf present), macos/5? authorizationdb(8) — no page in corpus (negative)"
+    }
+   ],
+   "candidates": 5,
+   "designed": 2,
+   "partial": 3,
+   "unknown": 0
+  },
+  {
+   "domain": "storage",
+   "classes": [
+    {
+     "class": "storage.mounts",
+     "group": "storage & filesystems",
+     "axis": "mounted filesystem",
+     "status": "full",
+     "delta": "same concept, same tool name (`mount`); deltas: macOS has APFS volume groups (sealed system + data), mountinfo is replaced by getmntinfo(3)/mount output, dump(8)/fsck replaced by diskutil",
+     "candidates": [
+      {
+       "capability": "capability:disk-free-space",
+       "design": "designed"
+      },
+      {
+       "capability": "capability:mount-list",
+       "design": "partial"
+      }
+     ],
+     "enumerators": 7,
+     "enumerator_ids": [
+      "E-091",
+      "E-092",
+      "E-093",
+      "E-100",
+      "E-101",
+      "E-108",
+      "E-113"
+     ],
+     "families_evidenced": [
+      "alpine",
+      "arch",
+      "debian",
+      "fedora",
+      "gentoo",
+      "macos",
+      "nixos",
+      "opensuse",
+      "ubuntu"
+     ],
+     "level_by_group": {
+      "systemd": "L1",
+      "launchd": "L1",
+      "openrc": "L1"
+     },
+     "tools": {
+      "systemd": [
+       "mount",
+       "umount",
+       "findmnt",
+       "lsblk",
+       "blkid",
+       "df",
+       "swapon",
+       "xfs_repair",
+       "fsck"
+      ],
+      "launchd": [
+       "diskutil",
+       "mount",
+       "df",
+       "hdiutil"
+      ],
+      "openrc": [
+       "mount",
+       "umount",
+       "findmnt",
+       "lsblk",
+       "blkid",
+       "df",
+       "fsck"
+      ]
+     },
+     "evidence": "docs: ubuntu/5/fstab, macos/5/fstab, macos/5/auto_master; man mount(8) both sides"
+    },
+    {
+     "class": "storage.block",
+     "group": "storage & filesystems",
+     "axis": "block device / filesystem",
+     "status": "partial",
+     "delta": "both enumerate disks/partitions/filesystems; macOS has only APFS/HFS+/exFAT and a single container model, so LVM/LUKS/RAID have no counterpart (FileVault is container-level encryption)",
+     "candidates": [
+      {
+       "capability": "capability:block-device-list",
+       "design": "designed"
+      }
+     ],
+     "enumerators": 17,
+     "enumerator_ids": [
+      "E-068",
+      "E-088",
+      "E-094",
+      "E-095",
+      "E-096",
+      "E-097",
+      "E-098",
+      "E-099"
+     ],
+     "families_evidenced": [
+      "alpine",
+      "arch",
+      "debian",
+      "fedora",
+      "gentoo",
+      "macos",
+      "nixos",
+      "opensuse",
+      "ubuntu"
+     ],
+     "level_by_group": {
+      "systemd": "L1",
+      "launchd": "L1",
+      "openrc": "L1"
+     },
+     "tools": {
+      "systemd": [
+       "mount",
+       "umount",
+       "findmnt",
+       "lsblk",
+       "blkid",
+       "df",
+       "swapon",
+       "xfs_repair",
+       "fsck"
+      ],
+      "launchd": [
+       "diskutil",
+       "mount",
+       "df",
+       "hdiutil"
+      ],
+      "openrc": [
+       "mount",
+       "umount",
+       "findmnt",
+       "lsblk",
+       "blkid",
+       "df",
+       "fsck"
+      ]
+     },
+     "evidence": "docs: ubuntu/5/ext4, ubuntu/5/lvm.conf, ubuntu/5/crypttab; macos/5? (diskutil is section 8) — diskutil(8)"
+    },
+    {
+     "class": "storage.attributes",
+     "group": "storage & filesystems",
+     "axis": "file attributes / snapshot / encryption",
+     "status": "partial",
+     "delta": "xattr/ACL concept is shared (POSIX ACL on both; macOS adds NFSv4 + resource forks); snapshots and encryption are only enumerable on macOS (tmutil/fdesetup), on Linux they are tool-dependent",
+     "candidates": [
+      {
+       "capability": "capability:file-xattr",
+       "design": "partial"
+      },
+      {
+       "capability": "capability:volume-snapshot",
+       "design": "partial"
+      }
+     ],
+     "enumerators": 10,
+     "enumerator_ids": [
+      "E-106",
+      "E-107",
+      "E-110",
+      "E-111",
+      "E-112",
+      "E-115",
+      "E-116",
+      "E-190"
+     ],
+     "families_evidenced": [
+      "alpine",
+      "arch",
+      "debian",
+      "fedora",
+      "gentoo",
+      "macos",
+      "nixos",
+      "opensuse",
+      "ubuntu"
+     ],
+     "level_by_group": {
+      "systemd": "L1",
+      "launchd": "L1",
+      "openrc": "L1"
+     },
+     "tools": {
+      "systemd": [
+       "mount",
+       "umount",
+       "findmnt",
+       "lsblk",
+       "blkid",
+       "df",
+       "swapon",
+       "xfs_repair",
+       "fsck"
+      ],
+      "launchd": [
+       "diskutil",
+       "mount",
+       "df",
+       "hdiutil"
+      ],
+      "openrc": [
+       "mount",
+       "umount",
+       "findmnt",
+       "lsblk",
+       "blkid",
+       "df",
+       "fsck"
+      ]
+     },
+     "evidence": "docs: macos/5? tmutil(1)/fdesetup(8) in section 8; linux: getfacl(1)/xattr(1) not in the system-man corpus (negative)"
+    }
+   ],
+   "candidates": 5,
+   "designed": 2,
+   "partial": 3,
+   "unknown": 0
+  },
+  {
+   "domain": "network",
+   "classes": [
+    {
+     "class": "network.interfaces",
+     "group": "network",
+     "axis": "network interface",
+     "status": "partial",
+     "delta": "same concept; macOS calls the unit a 'network service' and stores it in SystemConfiguration, Linux has one config per tool. Names: en0 vs eth0/ens3",
+     "candidates": [
+      {
+       "capability": "capability:network-interface",
+       "design": "designed",
+       "alias_of": "capability:net-interface-config"
+      }
+     ],
+     "enumerators": 18,
+     "enumerator_ids": [
+      "E-204",
+      "E-207",
+      "E-212",
+      "E-213",
+      "E-214",
+      "E-215",
+      "E-216",
+      "E-217"
+     ],
+     "families_evidenced": [
+      "alpine",
+      "arch",
+      "debian",
+      "fedora",
+      "gentoo",
+      "macos",
+      "nixos",
+      "opensuse",
+      "ubuntu"
+     ],
+     "level_by_group": {
+      "systemd": "L1",
+      "launchd": "L1",
+      "openrc": "L1"
+     },
+     "tools": {
+      "systemd": [
+       "ip",
+       "ss",
+       "resolvectl",
+       "networkctl"
+      ],
+      "launchd": [
+       "ifconfig",
+       "netstat",
+       "route",
+       "scutil",
+       "networksetup"
+      ],
+      "openrc": [
+       "ip",
+       "ss"
+      ]
+     },
+     "evidence": "docs: ubuntu/5/netplan? (ubuntu/5/netplan present), macos/5 has no interfaces page; man ifconfig(8)/ip-link(8)"
+    },
+    {
+     "class": "network.addressing",
+     "group": "network",
+     "axis": "route / DNS resolver",
+     "status": "partial",
+     "delta": "route + resolver concepts match; macOS resolver semantics (per-domain, scoped, mDNSResponder) have no resolv.conf expression; Linux has policy routing and per-link resolved",
+     "candidates": [
+      {
+       "capability": "capability:route-list",
+       "design": "partial"
+      },
+      {
+       "capability": "capability:dns-config",
+       "design": "partial"
+      }
+     ],
+     "enumerators": 18,
+     "enumerator_ids": [
+      "E-140",
+      "E-149",
+      "E-205",
+      "E-206",
+      "E-209",
+      "E-210",
+      "E-211",
+      "E-217"
+     ],
+     "families_evidenced": [
+      "alpine",
+      "arch",
+      "debian",
+      "fedora",
+      "gentoo",
+      "macos",
+      "nixos",
+      "opensuse",
+      "ubuntu"
+     ],
+     "level_by_group": {
+      "systemd": "L1",
+      "launchd": "L1",
+      "openrc": "L1"
+     },
+     "tools": {
+      "systemd": [
+       "ip",
+       "ss",
+       "resolvectl",
+       "networkctl"
+      ],
+      "launchd": [
+       "ifconfig",
+       "netstat",
+       "route",
+       "scutil",
+       "networksetup"
+      ],
+      "openrc": [
+       "ip",
+       "ss"
+      ]
+     },
+     "evidence": "docs: ubuntu/5/hosts, nixos/5/resolv.conf, macos/5/resolver (present!), macos/5/hosts"
+    },
+    {
+     "class": "network.listeners",
+     "group": "network",
+     "axis": "listening socket",
+     "status": "full",
+     "delta": "same capability (lsof exists on both, netstat on both); Linux also has ss/proc files. Per-process socket attribution needs root on both",
+     "candidates": [
+      {
+       "capability": "capability:socket-list",
+       "design": "partial"
+      }
+     ],
+     "enumerators": 4,
+     "enumerator_ids": [
+      "E-208",
+      "E-233",
+      "E-436",
+      "E-437"
+     ],
+     "families_evidenced": [
+      "alpine",
+      "arch",
+      "debian",
+      "fedora",
+      "gentoo",
+      "macos",
+      "nixos",
+      "opensuse",
+      "ubuntu"
+     ],
+     "level_by_group": {
+      "systemd": "L1",
+      "launchd": "L1",
+      "openrc": "L1"
+     },
+     "tools": {
+      "systemd": [
+       "ip",
+       "ss",
+       "resolvectl",
+       "networkctl"
+      ],
+      "launchd": [
+       "ifconfig",
+       "netstat",
+       "route",
+       "scutil",
+       "networksetup"
+      ],
+      "openrc": [
+       "ip",
+       "ss"
+      ]
+     },
+     "evidence": "docs: ubuntu/5/proc_net? proc_net(5) present; macos/5/services, macos/5/protocols (port name registries both)"
+    },
+    {
+     "class": "network.config-sources",
+     "group": "network",
+     "axis": "network config source",
+     "status": "partial",
+     "delta": "both have a declarative source; Linux's is text files in /etc, macOS's is a binary plist behind SystemConfiguration. Only macOS has 'locations' (whole service-set profiles)",
+     "candidates": [
+      {
+       "capability": "capability:network-config",
+       "design": "partial"
+      }
+     ],
+     "enumerators": 11,
+     "enumerator_ids": [
+      "E-213",
+      "E-214",
+      "E-215",
+      "E-216",
+      "E-217",
+      "E-220",
+      "E-222",
+      "E-226"
+     ],
+     "families_evidenced": [
+      "alpine",
+      "arch",
+      "debian",
+      "fedora",
+      "gentoo",
+      "macos",
+      "nixos",
+      "opensuse",
+      "ubuntu"
+     ],
+     "level_by_group": {
+      "systemd": "L1",
+      "launchd": "L1",
+      "openrc": "L1"
+     },
+     "tools": {
+      "systemd": [
+       "ip",
+       "ss",
+       "resolvectl",
+       "networkctl"
+      ],
+      "launchd": [
+       "ifconfig",
+       "netstat",
+       "route",
+       "scutil",
+       "networksetup"
+      ],
+      "openrc": [
+       "ip",
+       "ss"
+      ]
+     },
+     "evidence": "docs: ubuntu/5/netplan, ubuntu/5/systemd.network, macos/5/networks(5)? (macos/5/networks present = /etc/networks); no SystemConfiguration man page in corpus (negative)"
+    }
+   ],
+   "candidates": 5,
+   "designed": 1,
+   "partial": 4,
+   "unknown": 0
+  },
+  {
+   "domain": "firewall",
+   "classes": [
+    {
+     "class": "policy.firewall",
+     "group": "policy & security",
+     "axis": "firewall",
+     "status": "partial",
+     "delta": "both have a packet filter with a rule language; macOS layers an app-level firewall on top, and pf is off by default. nft/pf rule grammars are not translatable — capability only, never option-level",
+     "candidates": [
+      {
+       "capability": "capability:firewall-rules",
+       "design": "partial"
+      }
+     ],
+     "enumerators": 10,
+     "enumerator_ids": [
+      "E-170",
+      "E-171",
+      "E-172",
+      "E-173",
+      "E-174",
+      "E-191",
+      "E-192",
+      "E-193"
+     ],
+     "families_evidenced": [
+      "alpine",
+      "arch",
+      "debian",
+      "fedora",
+      "gentoo",
+      "macos",
+      "nixos",
+      "opensuse",
+      "ubuntu"
+     ],
+     "level_by_group": {
+      "systemd": "L1",
+      "launchd": "L1",
+      "openrc": "L1"
+     },
+     "tools": {
+      "systemd": [
+       "nft",
+       "iptables",
+       "ufw",
+       "firewall-cmd",
+       "auditctl"
+      ],
+      "launchd": [
+       "pfctl",
+       "socketfilterfw"
+      ],
+      "openrc": [
+       "iptables",
+       "nft",
+       "auditctl"
+      ]
+     },
+     "evidence": "docs: ubuntu/5/libnftables-json, macos/5/pf.conf, macos/5/pf.os; man pfctl(8)"
+    },
+    {
+     "class": "policy.mac",
+     "group": "policy & security",
+     "axis": "mandatory access control",
+     "status": "unknown",
+     "delta": "no enumerable counterpart. The capability differs (label-based DAC enforcement vs entitlement/sandbox). macOS sandbox profiles are not enumerable — candidate only, do not claim equivalence",
+     "candidates": [
+      {
+       "capability": "capability:mac-policy",
+       "design": "unknown"
+      }
+     ],
+     "enumerators": 8,
+     "enumerator_ids": [
+      "E-129",
+      "E-165",
+      "E-166",
+      "E-167",
+      "E-168",
+      "E-169",
+      "E-178",
+      "E-201"
+     ],
+     "families_evidenced": [
+      "alpine",
+      "arch",
+      "debian",
+      "fedora",
+      "gentoo",
+      "macos",
+      "nixos",
+      "opensuse",
+      "ubuntu"
+     ],
+     "level_by_group": {
+      "systemd": "L1",
+      "launchd": "L1",
+      "openrc": "L1"
+     },
+     "tools": {
+      "systemd": [
+       "nft",
+       "iptables",
+       "ufw",
+       "firewall-cmd",
+       "auditctl"
+      ],
+      "launchd": [
+       "pfctl",
+       "socketfilterfw"
+      ],
+      "openrc": [
+       "iptables",
+       "nft",
+       "auditctl"
+      ]
+     },
+     "evidence": "docs: ubuntu/5/apparmor.d, ubuntu/5/semanage.conf, nixos/5? ; macos: sandbox-exec(1) only, no profile-store page (negative)"
+    },
+    {
+     "class": "policy.audit-integrity",
+     "group": "policy & security",
+     "axis": "audit & integrity",
+     "status": "partial",
+     "delta": "both have a kernel audit facility (auditd vs OpenBSM) with rule/class config; package verification exists on both (dpkg -V vs codesign/pkgutil) but macOS has no checksum DB",
+     "candidates": [
+      {
+       "capability": "capability:audit-rules",
+       "design": "partial"
+      },
+      {
+       "capability": "capability:package-verify",
+       "design": "partial"
+      }
+     ],
+     "enumerators": 13,
+     "enumerator_ids": [
+      "E-175",
+      "E-176",
+      "E-178",
+      "E-179",
+      "E-180",
+      "E-181",
+      "E-182",
+      "E-183"
+     ],
+     "families_evidenced": [
+      "alpine",
+      "arch",
+      "debian",
+      "fedora",
+      "gentoo",
+      "macos",
+      "nixos",
+      "opensuse",
+      "ubuntu"
+     ],
+     "level_by_group": {
+      "systemd": "L1",
+      "launchd": "L1",
+      "openrc": "L1"
+     },
+     "tools": {
+      "systemd": [
+       "nft",
+       "iptables",
+       "ufw",
+       "firewall-cmd",
+       "auditctl"
+      ],
+      "launchd": [
+       "pfctl",
+       "socketfilterfw"
+      ],
+      "openrc": [
+       "iptables",
+       "nft",
+       "auditctl"
+      ]
+     },
+     "evidence": "docs: ubuntu/5/auditd.conf? (ubuntu/5/libaudit.conf present), macos/5/audit_control, macos/5/audit_class, macos/5/audit_user (all present)"
+    }
+   ],
+   "candidates": 4,
+   "designed": 0,
+   "partial": 3,
+   "unknown": 1
+  },
+  {
+   "domain": "scheduling",
+   "classes": [
+    {
+     "class": "scheduling.jobs",
+     "group": "scheduling",
+     "axis": "scheduled job",
+     "status": "full",
+     "delta": "vixie cron is literally the same tool on both (macos/5/crontab present); the deltas: systemd timers vs launchd calendar keys, anacron vs periodic, launchd's WatchPaths (no Linux cron analogue)",
+     "candidates": [
+      {
+       "capability": "capability:schedule-list",
+       "design": "partial"
+      }
+     ],
+     "enumerators": 12,
+     "enumerator_ids": [
+      "E-040",
+      "E-251",
+      "E-252",
+      "E-253",
+      "E-255",
+      "E-256",
+      "E-257",
+      "E-258"
+     ],
+     "families_evidenced": [
+      "alpine",
+      "arch",
+      "debian",
+      "fedora",
+      "gentoo",
+      "macos",
+      "nixos",
+      "opensuse",
+      "ubuntu"
+     ],
+     "level_by_group": {
+      "systemd": "L1",
+      "launchd": "L1",
+      "openrc": "L1"
+     },
+     "tools": {
+      "systemd": [
+       "crontab",
+       "at",
+       "systemd-run",
+       "systemctl list-timers"
+      ],
+      "launchd": [
+       "crontab",
+       "at",
+       "launchctl",
+       "launchd.plist"
+      ],
+      "openrc": [
+       "crontab",
+       "at"
+      ]
+     },
+     "evidence": "docs: ubuntu/5/crontab, macos/5/crontab, ubuntu/5/systemd.timer, macos/5/launchd.plist, macos/5/periodic? (periodic is section 8)"
+    }
+   ],
+   "candidates": 1,
+   "designed": 0,
+   "partial": 1,
+   "unknown": 0
+  },
+  {
+   "domain": "logging",
+   "classes": [
+    {
+     "class": "logging.config",
+     "group": "logging & diagnostics",
+     "axis": "system log",
+     "status": "partial",
+     "delta": "both keep syslog-style text logs under /var/log and a rotation config (logrotate.conf vs newsyslog.conf); macOS binary unified log has no Linux counterpart, journald' binary log has no macOS counterpart",
+     "candidates": [
+      {
+       "capability": "capability:log-config",
+       "design": "partial"
+      }
+     ],
+     "enumerators": 9,
+     "enumerator_ids": [
+      "E-196",
+      "E-263",
+      "E-264",
+      "E-265",
+      "E-266",
+      "E-267",
+      "E-268",
+      "E-270"
+     ],
+     "families_evidenced": [
+      "alpine",
+      "arch",
+      "debian",
+      "fedora",
+      "gentoo",
+      "macos",
+      "nixos",
+      "opensuse",
+      "ubuntu"
+     ],
+     "level_by_group": {
+      "systemd": "L1",
+      "launchd": "L1",
+      "openrc": "L1"
+     },
+     "tools": {
+      "systemd": [
+       "journalctl",
+       "logger",
+       "systemctl",
+       "dmesg"
+      ],
+      "launchd": [
+       "log",
+       "logger",
+       "dmesg"
+      ],
+      "openrc": [
+       "logger",
+       "dmesg",
+       "rsyslogd"
+      ]
+     },
+     "evidence": "docs: ubuntu/5/journald.conf, ubuntu/5/logrotate.conf, ubuntu/5/rsyslog.conf; macos/5/newsyslog.conf, macos/5/syslog.conf, macos/5/asl.conf — all present"
+    },
+    {
+     "class": "diagnostics.capture",
+     "group": "logging & diagnostics",
+     "axis": "diagnostic bundle",
+     "status": "partial",
+     "delta": "both produce a support bundle (sosreport ~= sysdiagnose) and keep crash reports; macOS sysdiagnose is one command and much broader; Linux has per-distro tools",
+     "candidates": [
+      {
+       "capability": "capability:sos",
+       "design": "partial"
+      },
+      {
+       "capability": "capability:diagnostic-bundle",
+       "design": "partial"
+      }
+     ],
+     "enumerators": 7,
+     "enumerator_ids": [
+      "E-269",
+      "E-273",
+      "E-274",
+      "E-275",
+      "E-276",
+      "E-277",
+      "E-278"
+     ],
+     "families_evidenced": [
+      "alpine",
+      "arch",
+      "debian",
+      "fedora",
+      "gentoo",
+      "macos",
+      "nixos",
+      "opensuse",
+      "ubuntu"
+     ],
+     "level_by_group": {
+      "systemd": "L1",
+      "launchd": "L1",
+      "openrc": "L1"
+     },
+     "tools": {
+      "systemd": [
+       "journalctl",
+       "logger",
+       "systemctl",
+       "dmesg"
+      ],
+      "launchd": [
+       "log",
+       "logger",
+       "dmesg"
+      ],
+      "openrc": [
+       "logger",
+       "dmesg",
+       "rsyslogd"
+      ]
+     },
+     "evidence": "docs: ubuntu/5/sos.conf (present), macos: no sysdiagnose page in corpus (negative); man sysdiagnose(1)"
+    }
+   ],
+   "candidates": 3,
+   "designed": 0,
+   "partial": 3,
+   "unknown": 0
+  },
+  {
+   "domain": "time",
+   "classes": [
+    {
+     "class": "locale.time-input",
+     "group": "time, locale, input & environment",
+     "axis": "time / locale",
+     "status": "partial",
+     "delta": "same three axes (tz, clock sync, locale); the config stores differ (timedatectl/localectl vs defaults domains + systemsetup), keymaps differ (vconsole/kbd vs HIToolbox plists), NTP source is chrony/timesyncd vs timed(8)",
+     "candidates": [
+      {
+       "capability": "capability:date-time",
+       "design": "designed"
+      },
+      {
+       "capability": "capability:locale-config",
+       "design": "partial"
+      }
+     ],
+     "enumerators": 15,
+     "enumerator_ids": [
+      "E-279",
+      "E-280",
+      "E-281",
+      "E-282",
+      "E-283",
+      "E-284",
+      "E-286",
+      "E-287"
+     ],
+     "families_evidenced": [
+      "alpine",
+      "arch",
+      "debian",
+      "fedora",
+      "gentoo",
+      "macos",
+      "nixos",
+      "opensuse",
+      "ubuntu"
+     ],
+     "level_by_group": {
+      "systemd": "L1",
+      "launchd": "L1",
+      "openrc": "L1"
+     },
+     "tools": {
+      "systemd": [
+       "timedatectl",
+       "date",
+       "chronyd",
+       "localectl"
+      ],
+      "launchd": [
+       "date",
+       "systemsetup",
+       "launchd"
+      ],
+      "openrc": [
+       "date",
+       "chronyd",
+       "openrc"
+      ]
+     },
+     "evidence": "docs: ubuntu/5/localtime, ubuntu/5/locale.conf, ubuntu/5/vconsole.conf, macos/5/localtime? (macos/5/localtime present), macos/5/tzfile"
+    },
+    {
+     "class": "env.defaults",
+     "group": "time, locale, input & environment",
+     "axis": "environment defaults",
+     "status": "partial",
+     "delta": "login-time shell init exists on both (/etc/profile, /etc/profile.d on macOS too); systemd's manager env block and environment.d have no macOS analogue (launchd's manager env is usually empty — measured empty on host)",
+     "candidates": [
+      {
+       "capability": "capability:env-vars",
+       "design": "designed"
+      }
+     ],
+     "enumerators": 16,
+     "enumerator_ids": [
+      "E-007",
+      "E-008",
+      "E-010",
+      "E-037",
+      "E-139",
+      "E-148",
+      "E-294",
+      "E-295"
+     ],
+     "families_evidenced": [
+      "alpine",
+      "arch",
+      "debian",
+      "fedora",
+      "gentoo",
+      "macos",
+      "nixos",
+      "opensuse",
+      "ubuntu"
+     ],
+     "level_by_group": {
+      "systemd": "L1",
+      "launchd": "L1",
+      "openrc": "L1"
+     },
+     "tools": {
+      "systemd": [
+       "timedatectl",
+       "date",
+       "chronyd",
+       "localectl"
+      ],
+      "launchd": [
+       "date",
+       "systemsetup",
+       "launchd"
+      ],
+      "openrc": [
+       "date",
+       "chronyd",
+       "openrc"
+      ]
+     },
+     "evidence": "docs: ubuntu/5/environment, nixos/5/environment.d, macos/5/shells (present), macos/5/termcap; man path_helper(8)"
+    }
+   ],
+   "candidates": 3,
+   "designed": 2,
+   "partial": 1,
+   "unknown": 0
+  },
+  {
+   "domain": "boot",
+   "classes": [
+    {
+     "class": "boot.chain",
+     "group": "boot chain",
+     "axis": "boot",
+     "status": "partial",
+     "delta": "both have a boot volume + boot policy; Linux keeps kernel cmdline + initramfs as files, macOS stores boot policy in NVRAM and the Secure Enclave and has no initramfs",
+     "candidates": [
+      {
+       "capability": "capability:boot-config",
+       "design": "partial"
+      }
+     ],
+     "enumerators": 14,
+     "enumerator_ids": [
+      "E-059",
+      "E-117",
+      "E-118",
+      "E-119",
+      "E-120",
+      "E-121",
+      "E-122",
+      "E-123"
+     ],
+     "families_evidenced": [
+      "alpine",
+      "arch",
+      "debian",
+      "fedora",
+      "gentoo",
+      "macos",
+      "nixos",
+      "opensuse",
+      "ubuntu"
+     ],
+     "level_by_group": {
+      "systemd": "L1",
+      "launchd": "L1",
+      "openrc": "L1"
+     },
+     "tools": {
+      "systemd": [
+       "grub-mkconfig",
+       "efibootmgr",
+       "bootctl",
+       "dracut",
+       "mkinitcpio",
+       "systemctl"
+      ],
+      "launchd": [
+       "nvram",
+       "bless",
+       "csrutil",
+       "launchctl",
+       "kmutil"
+      ],
+      "openrc": [
+       "grub-mkconfig",
+       "efibootmgr",
+       "lsinitramfs"
+      ]
+     },
+     "evidence": "docs: ubuntu/5/initramfs.conf, ubuntu/5/dracut.conf, nixos/5/loader.conf; macos/5/com.apple.Boot.plist (present!), bless(8)"
+    },
+    {
+     "class": "boot.trust",
+     "group": "boot chain",
+     "axis": "secure boot / boot policy",
+     "status": "partial",
+     "delta": "both expose a trusted-boot state; Linux is UEFI/TPM-based (often absent on ARM64 VMs), macOS is Apple-Silicon-policy-based with no user-visible keys",
+     "candidates": [
+      {
+       "capability": "capability:secure-boot-state",
+       "design": "partial"
+      }
+     ],
+     "enumerators": 9,
+     "enumerator_ids": [
+      "E-118",
+      "E-127",
+      "E-128",
+      "E-129",
+      "E-130",
+      "E-131",
+      "E-132",
+      "E-197"
+     ],
+     "families_evidenced": [
+      "alpine",
+      "arch",
+      "debian",
+      "fedora",
+      "gentoo",
+      "macos",
+      "nixos",
+      "opensuse",
+      "ubuntu"
+     ],
+     "level_by_group": {
+      "systemd": "L1",
+      "launchd": "L1",
+      "openrc": "L1"
+     },
+     "tools": {
+      "systemd": [
+       "grub-mkconfig",
+       "efibootmgr",
+       "bootctl",
+       "dracut",
+       "mkinitcpio",
+       "systemctl"
+      ],
+      "launchd": [
+       "nvram",
+       "bless",
+       "csrutil",
+       "launchctl",
+       "kmutil"
+      ],
+      "openrc": [
+       "grub-mkconfig",
+       "efibootmgr",
+       "lsinitramfs"
+      ]
+     },
+     "evidence": "docs: ubuntu/5/systemd.pcrlock, macos/5? csrutil(8); measurement: csrutil status 'enabled' on host"
+    },
+    {
+     "class": "kernel.modules",
+     "group": "kernel",
+     "axis": "kernel module",
+     "status": "partial",
+     "delta": "both enumerate loaded + available kernel extensions and their parameters; macOS has no per-module parameter tree and no modprobe.d text config, and kext loading needs signed collections",
+     "candidates": [
+      {
+       "capability": "capability:kernel-module-list",
+       "design": "designed",
+       "alias_of": "capability:kernel-module-control"
+      }
+     ],
+     "enumerators": 11,
+     "enumerator_ids": [
+      "E-053",
+      "E-054",
+      "E-055",
+      "E-056",
+      "E-057",
+      "E-058",
+      "E-063",
+      "E-064"
+     ],
+     "families_evidenced": [
+      "alpine",
+      "arch",
+      "debian",
+      "fedora",
+      "gentoo",
+      "macos",
+      "nixos",
+      "opensuse",
+      "ubuntu"
+     ],
+     "level_by_group": {
+      "systemd": "L1",
+      "launchd": "L1",
+      "openrc": "L1"
+     },
+     "tools": {
+      "systemd": [
+       "grub-mkconfig",
+       "efibootmgr",
+       "bootctl",
+       "dracut",
+       "mkinitcpio",
+       "systemctl"
+      ],
+      "launchd": [
+       "nvram",
+       "bless",
+       "csrutil",
+       "launchctl",
+       "kmutil"
+      ],
+      "openrc": [
+       "grub-mkconfig",
+       "efibootmgr",
+       "lsinitramfs"
+      ]
+     },
+     "evidence": "docs: ubuntu/5/modprobe.d, ubuntu/5/modprobe(8)?, linux proc_modules(5); macOS: kmutil(8) (not in the corpus as a man page: negative)"
+    },
+    {
+     "class": "kernel.knobs",
+     "group": "kernel",
+     "axis": "knob",
+     "status": "partial",
+     "delta": "read/write semantics and the sysctl tool name match; the namespaces do not (no /proc/sys tree; hw./machdep. are macOS-only; net.* is BSD-shaped); many macOS behaviours that Linux exposes as knobs are CFPreferences keys",
+     "candidates": [
+      {
+       "capability": "capability:system-knob",
+       "design": "designed",
+       "alias_of": "capability:knob-get"
+      }
+     ],
+     "enumerators": 14,
+     "enumerator_ids": [
+      "E-047",
+      "E-048",
+      "E-049",
+      "E-050",
+      "E-051",
+      "E-052",
+      "E-062",
+      "E-175"
+     ],
+     "families_evidenced": [
+      "alpine",
+      "arch",
+      "debian",
+      "fedora",
+      "gentoo",
+      "macos",
+      "nixos",
+      "opensuse",
+      "ubuntu"
+     ],
+     "level_by_group": {
+      "systemd": "L1",
+      "launchd": "L1",
+      "openrc": "L1"
+     },
+     "tools": {
+      "systemd": [
+       "grub-mkconfig",
+       "efibootmgr",
+       "bootctl",
+       "dracut",
+       "mkinitcpio",
+       "systemctl"
+      ],
+      "launchd": [
+       "nvram",
+       "bless",
+       "csrutil",
+       "launchctl",
+       "kmutil"
+      ],
+      "openrc": [
+       "grub-mkconfig",
+       "efibootmgr",
+       "lsinitramfs"
+      ]
+     },
+     "evidence": "docs: ubuntu/5/sysctl.conf, nixos/5/sysctl.d, macos/5/sysctl.conf; macos/5/defaults? (defaults has no man section-5 page; defaults(1)); measurement: sysctl -a 1795 rows on macOS 27.3"
+    }
+   ],
+   "candidates": 4,
+   "designed": 2,
+   "partial": 2,
+   "unknown": 0
+  }
+ ],
+ "candidates": [
+  {
+   "capability": "capability:audit-rules",
+   "classes": [
+    "policy.audit-integrity"
+   ],
+   "design": "partial",
+   "status": "partial",
+   "alias_of": null
+  },
+  {
+   "capability": "capability:auth-config",
+   "classes": [
+    "identity.authn"
+   ],
+   "design": "partial",
+   "status": "full",
+   "alias_of": null
+  },
+  {
+   "capability": "capability:block-device-list",
+   "classes": [
+    "storage.block"
+   ],
+   "design": "designed",
+   "status": "partial",
+   "alias_of": null
+  },
+  {
+   "capability": "capability:boot-config",
+   "classes": [
+    "boot.chain"
+   ],
+   "design": "partial",
+   "status": "partial",
+   "alias_of": null
+  },
+  {
+   "capability": "capability:current-user",
+   "classes": [
+    "identity.accounts"
+   ],
+   "design": "designed",
+   "status": "full",
+   "alias_of": null
+  },
+  {
+   "capability": "capability:date-time",
+   "classes": [
+    "locale.time-input"
+   ],
+   "design": "designed",
+   "status": "partial",
+   "alias_of": null
+  },
+  {
+   "capability": "capability:diagnostic-bundle",
+   "classes": [
+    "diagnostics.capture"
+   ],
+   "design": "partial",
+   "status": "partial",
+   "alias_of": null
+  },
+  {
+   "capability": "capability:directory-binding",
+   "classes": [
+    "identity.directory"
+   ],
+   "design": "partial",
+   "status": "partial",
+   "alias_of": null
+  },
+  {
+   "capability": "capability:disk-free-space",
+   "classes": [
+    "storage.mounts"
+   ],
+   "design": "designed",
+   "status": "full",
+   "alias_of": null
+  },
+  {
+   "capability": "capability:dns-config",
+   "classes": [
+    "network.addressing"
+   ],
+   "design": "partial",
+   "status": "partial",
+   "alias_of": null
+  },
+  {
+   "capability": "capability:env-vars",
+   "classes": [
+    "env.defaults"
+   ],
+   "design": "designed",
+   "status": "partial",
+   "alias_of": null
+  },
+  {
+   "capability": "capability:file-xattr",
+   "classes": [
+    "storage.attributes"
+   ],
+   "design": "partial",
+   "status": "partial",
+   "alias_of": null
+  },
+  {
+   "capability": "capability:firewall-rules",
+   "classes": [
+    "policy.firewall"
+   ],
+   "design": "partial",
+   "status": "partial",
+   "alias_of": null
+  },
+  {
+   "capability": "capability:kernel-module-list",
+   "classes": [
+    "kernel.modules"
+   ],
+   "design": "designed",
+   "status": "partial",
+   "alias_of": "capability:kernel-module-control"
+  },
+  {
+   "capability": "capability:locale-config",
+   "classes": [
+    "locale.time-input"
+   ],
+   "design": "partial",
+   "status": "partial",
+   "alias_of": null
+  },
+  {
+   "capability": "capability:log-config",
+   "classes": [
+    "logging.config"
+   ],
+   "design": "partial",
+   "status": "partial",
+   "alias_of": null
+  },
+  {
+   "capability": "capability:mac-policy",
+   "classes": [
+    "policy.mac"
+   ],
+   "design": "unknown",
+   "status": "unknown",
+   "alias_of": null
+  },
+  {
+   "capability": "capability:mount-list",
+   "classes": [
+    "storage.mounts"
+   ],
+   "design": "partial",
+   "status": "full",
+   "alias_of": null
+  },
+  {
+   "capability": "capability:network-config",
+   "classes": [
+    "network.config-sources"
+   ],
+   "design": "partial",
+   "status": "partial",
+   "alias_of": null
+  },
+  {
+   "capability": "capability:network-interface",
+   "classes": [
+    "network.interfaces"
+   ],
+   "design": "designed",
+   "status": "partial",
+   "alias_of": "capability:net-interface-config"
+  },
+  {
+   "capability": "capability:package-verify",
+   "classes": [
+    "policy.audit-integrity"
+   ],
+   "design": "partial",
+   "status": "partial",
+   "alias_of": null
+  },
+  {
+   "capability": "capability:privilege-rules",
+   "classes": [
+    "identity.privilege"
+   ],
+   "design": "partial",
+   "status": "partial",
+   "alias_of": null
+  },
+  {
+   "capability": "capability:route-list",
+   "classes": [
+    "network.addressing"
+   ],
+   "design": "partial",
+   "status": "partial",
+   "alias_of": null
+  },
+  {
+   "capability": "capability:schedule-list",
+   "classes": [
+    "scheduling.jobs"
+   ],
+   "design": "partial",
+   "status": "full",
+   "alias_of": null
+  },
+  {
+   "capability": "capability:secure-boot-state",
+   "classes": [
+    "boot.trust"
+   ],
+   "design": "partial",
+   "status": "partial",
+   "alias_of": null
+  },
+  {
+   "capability": "capability:socket-list",
+   "classes": [
+    "network.listeners"
+   ],
+   "design": "partial",
+   "status": "full",
+   "alias_of": null
+  },
+  {
+   "capability": "capability:sos",
+   "classes": [
+    "diagnostics.capture"
+   ],
+   "design": "partial",
+   "status": "partial",
+   "alias_of": null
+  },
+  {
+   "capability": "capability:system-knob",
+   "classes": [
+    "kernel.knobs"
+   ],
+   "design": "designed",
+   "status": "partial",
+   "alias_of": "capability:knob-get"
+  },
+  {
+   "capability": "capability:user-list",
+   "classes": [
+    "identity.accounts"
+   ],
+   "design": "designed",
+   "status": "full",
+   "alias_of": "capability:list-users"
+  },
+  {
+   "capability": "capability:volume-snapshot",
+   "classes": [
+    "storage.attributes"
+   ],
+   "design": "partial",
+   "status": "partial",
+   "alias_of": null
+  }
+ ],
+ "census": {
+  "service_actions": {
+   "actions": 10,
+   "groups": 3,
+   "cells": 30,
+   "by_status": {
+    "present": 22,
+    "partial": 3,
+    "absent": 4,
+    "unconfirmed": 1
+   },
+   "by_group": {
+    "systemd": {
+     "present": 9,
+     "partial": 1
+    },
+    "launchd": {
+     "present": 6,
+     "partial": 2,
+     "absent": 2
+    },
+    "openrc": {
+     "present": 7,
+     "unconfirmed": 1,
+     "absent": 2
+    }
+   },
+   "cells_pct_present_or_partial": 83.3
+  },
+  "knob_ops": {
+   "ops": 4,
+   "families": 7,
+   "cells": 28,
+   "by_status": {
+    "present": 25,
+    "partial": 1,
+    "absent": 2
+   },
+   "by_family": {
+    "sysctl": {
+     "present": 3,
+     "partial": 1
+    },
+    "defaults": {
+     "present": 4
+    },
+    "proc-sys": {
+     "present": 3,
+     "absent": 1
+    },
+    "modprobe-param": {
+     "present": 4
+    },
+    "kconfig": {
+     "present": 3,
+     "absent": 1
+    },
+    "nix-option": {
+     "present": 4
+    },
+    "sysctl-d": {
+     "present": 4
+    }
+   },
+   "cells_pct_present_or_partial": 92.9,
+   "knob_store_subjects": {
+    "knob:kconfig:": 17579,
+    "knob:nix:": 27566,
+    "knob:sysctl:": 1284
+   }
+  },
+  "domains": {
+   "domains": 8,
+   "correspondence_classes": 23,
+   "candidates": 30,
+   "designed": 9,
+   "partial": 20,
+   "unknown": 1,
+   "by_domain": [
+    {
+     "domain": "identity",
+     "classes": 4,
+     "candidates": 5,
+     "designed": 2,
+     "partial": 3,
+     "unknown": 0
+    },
+    {
+     "domain": "storage",
+     "classes": 3,
+     "candidates": 5,
+     "designed": 2,
+     "partial": 3,
+     "unknown": 0
+    },
+    {
+     "domain": "network",
+     "classes": 4,
+     "candidates": 5,
+     "designed": 1,
+     "partial": 4,
+     "unknown": 0
+    },
+    {
+     "domain": "firewall",
+     "classes": 3,
+     "candidates": 4,
+     "designed": 0,
+     "partial": 3,
+     "unknown": 1
+    },
+    {
+     "domain": "scheduling",
+     "classes": 1,
+     "candidates": 1,
+     "designed": 0,
+     "partial": 1,
+     "unknown": 0
+    },
+    {
+     "domain": "logging",
+     "classes": 2,
+     "candidates": 3,
+     "designed": 0,
+     "partial": 3,
+     "unknown": 0
+    },
+    {
+     "domain": "time",
+     "classes": 2,
+     "candidates": 3,
+     "designed": 2,
+     "partial": 1,
+     "unknown": 0
+    },
+    {
+     "domain": "boot",
+     "classes": 4,
+     "candidates": 4,
+     "designed": 2,
+     "partial": 2,
+     "unknown": 0
+    }
+   ]
+  },
+  "levels": {
+   "service_L1": 25,
+   "service_L0": 4,
+   "knob_L2": 23,
+   "knob_L1": 3,
+   "knob_L0": 2,
+   "L3": 0,
+   "note": "L3 not evaluated: no surface-state record says a specific knob was configured for these cells"
+  },
+  "residue": {
+   "service_unconfirmed": 1,
+   "knob_unconfirmed": 0,
+   "candidate_unknown_classes": [
+    "firewall:policy.mac"
+   ],
+   "notes": [
+    "alpine docs store is partial (no rc-service / rc-update pages) — the openrc group's tokens are confirmed against the gentoo pages + the gentoo/alpine enumerators E-022..E-029",
+    "launchd reload / mask are absent by design of launchd (no such verb) — recorded as negatives",
+    "kconfig set is absent: compile-time surface, no runtime setter"
+   ]
+  }
+ },
+ "seconds": 0.2
+}

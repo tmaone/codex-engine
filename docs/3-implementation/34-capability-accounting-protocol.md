@@ -1,6 +1,6 @@
 # 34 — Capability Accounting Protocol (draft v0.1)
 
-Status: **draft v0.1 (round 25)**, owner-directed 2026-12-26. Companion to `25` (configuration
+Status: **draft v0.1 (round 25; built instances round 27 — see §11)**, owner-directed 2026-12-26. Companion to `25` (configuration
 state), `28` (claims), `29` (routines), `30` (artifacts), `31` (capability normalization), `33`
 (system-surface exhaustiveness). First built instance: the package-manager operation matrix
 (`2-R73`, `CAPOP-managers.json`, 20 operations × 10 manager families = 200 cells).
@@ -210,10 +210,10 @@ as done.
 | landscape | status (2-R73) | next |
 |---|---|---|
 | packages | **built**: 20 ops × 10 manager families = 200 cells, 1,532 claims | extend to the 61 manager tools individually (helpers as first-class rows) |
-| system | designed (protocol 33 classes; 51 classes, 448 enumerators); the verb×object set for services / knobs is the first domain to build | needs the unit-type/action + knob vocabularies extracted |
-| programs | designed (universe = program cards; candidates from synopsis verbs + option clusters) | builder on the cards + completion specs |
-| development | designed (dev landscape cards, git 1,426 sub-command nodes) | builder, subcommand-card schema first (protocol 23 amendment) |
-| engine | designed (engine CLI verbs) | small, after the graph query layer is exposed |
+| system | **built (2-R75)**: service action matrix 10 actions × 3 init families = 30 cells; knob operation matrix 4 ops × 7 knob families = 28 cells; 8 correspondence domains, 30 candidate capabilities | design the 20 partial domain candidates (§11) |
+| programs | **built (2-R75)**: 53 verb × object classes (26 reuse-89, 27 new), 5,094 member program@family records, 1,792 programs, residue 382 pairs | second pass on the top residue pairs; fix the 4,381 contaminated synopses |
+| development | **planned (2-R75)**: 16 dev verbs | builder on `data/cards-development` + dev sub-command nodes |
+| engine | **planned (2-R75)**: 9 engine verbs | small JSON + claims after the graph query layer |
 
 ---
 
@@ -275,3 +275,31 @@ The packages instance gives the first bindings: `capability:install-package` →
   (builder → `docs/2-research/data/program-surface/CAPOP-managers.json`),
   `claims/migrate_capop.py` (claims, `--reset`, `--check`);
 - predicate registration in `claims/claimlib.py` (origin `p34`).
+
+---
+
+## 11. Built instances after round 27 (2-R75: programs + system)
+
+Round 27 builds the census for two more landscapes with the §4 method; the record shapes above
+are unchanged (no new predicates, no subject-grammar change).
+
+- **programs** — `CAPCENSUS-programs.json` (schema `capcensus-programs/1`): universe = 29,767
+  phrases from the ledger (`has_subcommand` nodes 8,381, `has_summary` synopses 26,463; the
+  program surface `has_option`/`has_env`/`has_config` for the levels). Candidate = verb × object
+  read by a curated lexicon (35 verbs, 29 objects, `capcensus_src.py`); class table = 53 classes
+  (26 keep a CAP-89 id, 27 new, 5 merge notes), 89 pairs owned. 16,881 candidates, **10,135
+  mapped (60.0 %)**, 5,094 member program@family records over 1,792 programs, 9 families, levels
+  L1 4,020 / L2 1,074 / L0 19 cells (`no_equivalent`), L3 not evaluated. Residue 6,746
+  occurrences / 382 pairs. Claims: 8,231 in source `capability-census/2026-12-27` (T5).
+- **system** — `CAPCENSUS-system.json` (schema `capcensus-system/1`): service action matrix 10
+  actions × {systemd, launchd, openrc} = 30 cells (tokens confirmed in the captured man pages;
+  22 present / 3 partial / 4 absent / 1 unconfirmed); knob operation matrix get/set/persist/
+  enumerate × {sysctl, defaults, proc-sys, modprobe-param, kconfig, nix-option, sysctl.d} = 28
+  cells (25 / 1 / 2; levels L2 23, L1 3, L0 2); 8 domains from SYSTEM-correspondence (23 classes,
+  30 candidate capabilities: 9 designed, 20 partial, 1 unknown) with family counterparts,
+  enumerators and per-group levels. Claims: 283.
+- **development / engine** — plan only: `CAPCENSUS-plan-2R75.json` (16 dev verbs, 9 engine verbs),
+  no claims.
+- Files: `probes/capabilities/capcensus_{src,programs,system,plan}.py`,
+  `claims/migrate_capcensus.py` (source `capability-census`, release `2026-12-27`),
+  `docs/2-research/2-R75-capability-census.md`, `CAPCENSUS-report-2R75.json`.
