@@ -1,0 +1,75 @@
+{
+  "name": "capability-lingual",
+  "title": "Capability & linguistic layer — capability records + claims, capability lexicon, lingual release, system surface (protocol 35 §2 cap/lex/lingual/system)",
+  "scope": "all",
+  "family": null,
+  "host": null,
+  "revision": null,
+  "compat": {
+    "codex_engine": ">=3.7.1 <4.0.0",
+    "requires": ["claims-v1", "capability-layer-v2", "lingual-kinds-17", "outcome-v1", "routine-v1"],
+    "optional": ["embeddings-v0", "rerank-inputs-v0"],
+    "grammar_revision": null
+  },
+  "licence_expression": "per-part",
+  "layers": [
+    {"scope": "all", "revision": "stores as of 2026-12-27", "sha256": null}
+  ],
+  "surfaces": [
+    {
+      "name": "cap",
+      "description": "capability layer: curated bridges, census/ops builders, and the capability claim ledger lanes (capabilities, capability-census, capability-ops)",
+      "include": [
+        {"src": "probes/capabilities", "dst": "store/cap/probes"},
+        {"src": "data/claims/capabilities", "dst": "store/cap/claims/capabilities"},
+        {"src": "data/claims/capability-census", "dst": "store/cap/claims/capability-census"},
+        {"src": "data/claims/capability-ops", "dst": "store/cap/claims/capability-ops"}
+      ],
+      "index": [
+        "store/cap/claims/capabilities/2026-12-26.jsonl",
+        "store/cap/probes/curated_bridges.json"
+      ],
+      "covers": ["capability-layer-v2", "CAPOP", "CAPCENSUS"],
+      "expect": {"files_min": 18, "records_min": 13000}
+    },
+    {
+      "name": "lex",
+      "description": "capability lexicon (paraphrase phrasings, 2,121 entries) — the lexical-first intent index table",
+      "include": [
+        {"src": "probes/runtime/capability_lexicon.json", "dst": "store/lex/capability_lexicon.json"}
+      ],
+      "index": ["store/lex/capability_lexicon.json"],
+      "covers": ["lexicon"],
+      "expect": {"files_min": 1, "records_min": 0}
+    },
+    {
+      "name": "lingual",
+      "description": "lingual release 2026-12-26.3: accepted records (card.description), release/gate/manifest metadata, index and subject table",
+      "include": [
+        {"src": "data/lingual/releases/2026-12-26.3", "dst": "store/lingual/2026-12-26.3"},
+        {"src": "data/lingual/index.sqlite", "dst": "store/lingual/index.sqlite"},
+        {"src": "data/lingual/subjects.json", "dst": "store/lingual/subjects.json"}
+      ],
+      "index": ["store/lingual/index.sqlite", "store/lingual/2026-12-26.3/manifest.json"],
+      "covers": ["lingual-2026-12-26.3"],
+      "expect": {"files_min": 7, "records_min": 640}
+    },
+    {
+      "name": "system",
+      "description": "system surface: 9 family snapshots (51 classes, 452 enumerators), per-family manifests and enumerator output",
+      "include": [
+        {"src": "data/system", "dst": "store/surface/system", "exclude": ["*.DS_Store", "*_store.json"]}
+      ],
+      "index": [
+        "store/surface/system/ubuntu-26.04-arm64-2026-12-26/manifest.json",
+        "store/surface/system/macos-27.3-arm64-2026-12-25/manifest.json"
+      ],
+      "covers": ["system-51-classes"],
+      "expect": {"files_min": 27000, "records_min": 3000}
+    }
+  ],
+  "notes": [
+    "v0 prototype (2-R84): a real, small, self-contained pack to exercise the format end to end",
+    "system surface carries per-family snapshots; _vm_store.json (VM index) is left out (raw capture pointer)"
+  ]
+}

@@ -1,0 +1,728 @@
+{
+ "samples": {
+  "lingual": {
+   "name": "lingual",
+   "files": 7,
+   "payload_bytes": 13692174,
+   "modes": {
+    "-3": {
+     "level": 3,
+     "long": 0,
+     "archive_bytes": 2046164,
+     "tar_bytes": 13701120,
+     "seconds": 0.195,
+     "ratio": 6.696,
+     "bytes_per_s": 70408782
+    },
+    "-9": {
+     "level": 9,
+     "long": 0,
+     "archive_bytes": 1533661,
+     "tar_bytes": 13701120,
+     "seconds": 0.199,
+     "ratio": 8.934,
+     "bytes_per_s": 69003743
+    },
+    "-9L": {
+     "level": 9,
+     "long": 27,
+     "archive_bytes": 1498011,
+     "tar_bytes": 13701120,
+     "seconds": 0.212,
+     "ratio": 9.146,
+     "bytes_per_s": 64717625
+    },
+    "-19L": {
+     "level": 19,
+     "long": 27,
+     "archive_bytes": 1270421,
+     "tar_bytes": 13701120,
+     "seconds": 5.333,
+     "ratio": 10.785,
+     "bytes_per_s": 2569025
+    }
+   }
+  },
+  "cap": {
+   "name": "cap",
+   "files": 18,
+   "payload_bytes": 13064841,
+   "modes": {
+    "-3": {
+     "level": 3,
+     "long": 0,
+     "archive_bytes": 948475,
+     "tar_bytes": 13086720,
+     "seconds": 0.076,
+     "ratio": 13.798,
+     "bytes_per_s": 171215647
+    },
+    "-9": {
+     "level": 9,
+     "long": 0,
+     "archive_bytes": 877977,
+     "tar_bytes": 13086720,
+     "seconds": 0.115,
+     "ratio": 14.906,
+     "bytes_per_s": 113896494
+    },
+    "-9L": {
+     "level": 9,
+     "long": 27,
+     "archive_bytes": 937789,
+     "tar_bytes": 13086720,
+     "seconds": 0.152,
+     "ratio": 13.955,
+     "bytes_per_s": 85875961
+    },
+    "-19L": {
+     "level": 19,
+     "long": 27,
+     "archive_bytes": 761501,
+     "tar_bytes": 13086720,
+     "seconds": 5.742,
+     "ratio": 17.185,
+     "bytes_per_s": 2278955
+    }
+   }
+  },
+  "lex": {
+   "name": "lex",
+   "files": 1,
+   "payload_bytes": 566118,
+   "modes": {
+    "-3": {
+     "level": 3,
+     "long": 0,
+     "archive_bytes": 107684,
+     "tar_bytes": 573440,
+     "seconds": 0.053,
+     "ratio": 5.325,
+     "bytes_per_s": 10814130
+    },
+    "-9": {
+     "level": 9,
+     "long": 0,
+     "archive_bytes": 93913,
+     "tar_bytes": 573440,
+     "seconds": 0.019,
+     "ratio": 6.106,
+     "bytes_per_s": 30785537
+    },
+    "-9L": {
+     "level": 9,
+     "long": 27,
+     "archive_bytes": 95426,
+     "tar_bytes": 573440,
+     "seconds": 0.022,
+     "ratio": 6.009,
+     "bytes_per_s": 26256008
+    },
+    "-19L": {
+     "level": 19,
+     "long": 27,
+     "archive_bytes": 84161,
+     "tar_bytes": 573440,
+     "seconds": 0.283,
+     "ratio": 6.814,
+     "bytes_per_s": 2029704
+    }
+   }
+  },
+  "emb-npz": {
+   "name": "emb-npz",
+   "files": 1,
+   "payload_bytes": 62292805,
+   "modes": {
+    "-3": {
+     "level": 3,
+     "long": 0,
+     "archive_bytes": 62294899,
+     "tar_bytes": 62300160,
+     "seconds": 0.129,
+     "ratio": 1.0,
+     "bytes_per_s": 484286180
+    },
+    "-9": {
+     "level": 9,
+     "long": 0,
+     "archive_bytes": 62294899,
+     "tar_bytes": 62300160,
+     "seconds": 0.158,
+     "ratio": 1.0,
+     "bytes_per_s": 393314273
+    }
+   }
+  },
+  "docs-slice": {
+   "name": "docs-slice",
+   "files": 6835,
+   "payload_bytes": 41944506,
+   "modes": {
+    "-9L": {
+     "level": 9,
+     "long": 27,
+     "archive_bytes": 4149250,
+     "tar_bytes": 47165440,
+     "seconds": 1.382,
+     "ratio": 11.367,
+     "bytes_per_s": 34135531
+    }
+   }
+  },
+  "system": {
+   "name": "system",
+   "files": 27945,
+   "payload_bytes": 231863795,
+   "modes": {
+    "-3": {
+     "level": 3,
+     "long": 0,
+     "archive_bytes": 54641523,
+     "tar_bytes": 260976640,
+     "seconds": 6.043,
+     "ratio": 4.776,
+     "bytes_per_s": 43187202
+    },
+    "-9": {
+     "level": 9,
+     "long": 0,
+     "archive_bytes": 45659546,
+     "tar_bytes": 260976640,
+     "seconds": 6.929,
+     "ratio": 5.716,
+     "bytes_per_s": 37666472
+    },
+    "-9L": {
+     "level": 9,
+     "long": 27,
+     "archive_bytes": 25164930,
+     "tar_bytes": 260976640,
+     "seconds": 6.95,
+     "ratio": 10.371,
+     "bytes_per_s": 37552075
+    }
+   }
+  },
+  "claims-200k": {
+   "name": "claims-200k",
+   "files": 1,
+   "payload_bytes": 634585714,
+   "modes": {
+    "-3": {
+     "level": 3,
+     "long": 0,
+     "archive_bytes": 36843474,
+     "tar_bytes": 634593280,
+     "seconds": 0.939,
+     "ratio": 17.224,
+     "bytes_per_s": 676081081
+    },
+    "-9": {
+     "level": 9,
+     "long": 0,
+     "archive_bytes": 31818586,
+     "tar_bytes": 634593280,
+     "seconds": 3.943,
+     "ratio": 19.944,
+     "bytes_per_s": 160924717
+    },
+    "-9L": {
+     "level": 9,
+     "long": 27,
+     "archive_bytes": 31510234,
+     "tar_bytes": 634593280,
+     "seconds": 5.803,
+     "ratio": 20.139,
+     "bytes_per_s": 109362973
+    }
+   }
+  },
+  "cards-files-3000": {
+   "name": "cards-files-3000",
+   "files": 54061,
+   "payload_bytes": 478113662,
+   "modes": {
+    "-3": {
+     "level": 3,
+     "long": 0,
+     "archive_bytes": 16063786,
+     "tar_bytes": 520069120,
+     "seconds": 14.065,
+     "ratio": 32.375,
+     "bytes_per_s": 36976048
+    },
+    "-9L": {
+     "level": 9,
+     "long": 27,
+     "archive_bytes": 12378543,
+     "tar_bytes": 520069120,
+     "seconds": 13.814,
+     "ratio": 42.014,
+     "bytes_per_s": 37648135
+    }
+   }
+  },
+  "cards-jsonl-3000": {
+   "name": "cards-jsonl-3000",
+   "files": 1,
+   "payload_bytes": 448055503,
+   "modes": {
+    "-3": {
+     "level": 3,
+     "long": 0,
+     "archive_bytes": 14647641,
+     "tar_bytes": 448061440,
+     "seconds": 0.599,
+     "ratio": 30.589,
+     "bytes_per_s": 747977085
+    },
+    "-9": {
+     "level": 9,
+     "long": 0,
+     "archive_bytes": 11555828,
+     "tar_bytes": 448061440,
+     "seconds": 1.777,
+     "ratio": 38.774,
+     "bytes_per_s": 252107977
+    },
+    "-9L": {
+     "level": 9,
+     "long": 27,
+     "archive_bytes": 11197978,
+     "tar_bytes": 448061440,
+     "seconds": 2.009,
+     "ratio": 40.013,
+     "bytes_per_s": 223062060
+    }
+   }
+  },
+  "claims-db": {
+   "name": "claims-db",
+   "files": 1,
+   "payload_bytes": 1793986560,
+   "modes": {
+    "-3": {
+     "level": 3,
+     "long": 0,
+     "archive_bytes": 445252566,
+     "tar_bytes": 1793996800,
+     "seconds": 4.46,
+     "ratio": 4.029,
+     "bytes_per_s": 402252355
+    },
+    "-9L": {
+     "level": 9,
+     "long": 27,
+     "archive_bytes": 429427982,
+     "tar_bytes": 1793996800,
+     "seconds": 23.61,
+     "ratio": 4.178,
+     "bytes_per_s": 75985041
+    }
+   }
+  },
+  "graph-db": {
+   "name": "graph-db",
+   "files": 1,
+   "payload_bytes": 250503168,
+   "modes": {
+    "-3": {
+     "level": 3,
+     "long": 0,
+     "archive_bytes": 16580046,
+     "tar_bytes": 250511360,
+     "seconds": 0.309,
+     "ratio": 15.109,
+     "bytes_per_s": 811482712
+    },
+    "-9L": {
+     "level": 9,
+     "long": 27,
+     "archive_bytes": 13584104,
+     "tar_bytes": 250511360,
+     "seconds": 1.408,
+     "ratio": 18.442,
+     "bytes_per_s": 177956402
+    }
+   }
+  },
+  "graph-cards-full-slice": {
+   "name": "graph-cards-full-slice",
+   "files": 1,
+   "payload_bytes": 268435456,
+   "modes": {
+    "-3": {
+     "level": 3,
+     "long": 0,
+     "archive_bytes": 43141940,
+     "tar_bytes": 268441600,
+     "seconds": 0.724,
+     "ratio": 6.222,
+     "bytes_per_s": 370751650
+    },
+    "-9L": {
+     "level": 9,
+     "long": 27,
+     "archive_bytes": 37810188,
+     "tar_bytes": 268441600,
+     "seconds": 3.758,
+     "ratio": 7.1,
+     "bytes_per_s": 71438902
+    }
+   }
+  },
+  "graph-dev-slice": {
+   "name": "graph-dev-slice",
+   "files": 1,
+   "payload_bytes": 268435456,
+   "modes": {
+    "-3": {
+     "level": 3,
+     "long": 0,
+     "archive_bytes": 39323714,
+     "tar_bytes": 268441600,
+     "seconds": 0.664,
+     "ratio": 6.826,
+     "bytes_per_s": 404317388
+    },
+    "-9L": {
+     "level": 9,
+     "long": 27,
+     "archive_bytes": 35131923,
+     "tar_bytes": 268441600,
+     "seconds": 3.785,
+     "ratio": 7.641,
+     "bytes_per_s": 70923160
+    }
+   }
+  },
+  "claims-db-slice": {
+   "name": "claims-db-slice",
+   "files": 1,
+   "payload_bytes": 268435456,
+   "modes": {
+    "-3": {
+     "level": 3,
+     "long": 0,
+     "archive_bytes": 68890894,
+     "tar_bytes": 268441600,
+     "seconds": 0.882,
+     "ratio": 3.897,
+     "bytes_per_s": 304259338
+    },
+    "-9L": {
+     "level": 9,
+     "long": 27,
+     "archive_bytes": 66321002,
+     "tar_bytes": 268441600,
+     "seconds": 5.673,
+     "ratio": 4.048,
+     "bytes_per_s": 47318102
+    }
+   }
+  }
+ },
+ "du_kib": {
+  "data/cards": 2762649600,
+  "data/cards-development": 3470090240,
+  "data/claims": 7242522624,
+  "data/claims/claims.db": 1795182592,
+  "data/graph/cards-full.db": 3917832192,
+  "data/graph/dev.db": 4211085312,
+  "data/graph/graph.db": 251760640,
+  "data/graph/cards": 39825408,
+  "data/docs": 559960064,
+  "data/docs-development": 805646336,
+  "data/system": 317583360,
+  "data/emb/idx": 443744256,
+  "data/adapters": 174882816,
+  "data/adapt-rt": 655978496,
+  "data/lingual": 96251904,
+  "data/knobs": 108077056,
+  "data/packages": 71983104,
+  "data/claims/capabilities": 1482752,
+  "data/development": 8673468416,
+  "data/programs": 6795755520,
+  "data/sources": 737386496,
+  "data/vm": 6109876224,
+  "data/models": 39168716800
+ },
+ "estimate": {
+  "ratio_classes": {
+   "cards": 40.013,
+   "claims-jsonl": 20.139,
+   "sqlite-claims": 4.178,
+   "graph-full": 7.1,
+   "graph-dev": 7.641,
+   "graph-small": 18.442,
+   "docs": 11.367,
+   "system": 10.371,
+   "npz": 1.0,
+   "json-text": 13.955,
+   "lingual": 9.146,
+   "cap": 13.955
+  },
+  "rows": [
+   {
+    "store": "cards (baseline)",
+    "path": "data/cards",
+    "raw_gib": 2.573,
+    "ratio_class": "cards",
+    "ratio": 40.013,
+    "est_gib": 0.064,
+    "in_core": true,
+    "note": "store/cards/<family> sharded JSONL"
+   },
+   {
+    "store": "cards-development",
+    "path": "data/cards-development",
+    "raw_gib": 3.232,
+    "ratio_class": "cards",
+    "ratio": 40.013,
+    "est_gib": 0.081,
+    "in_core": true,
+    "note": "store/cards/<family> sharded JSONL"
+   },
+   {
+    "store": "claims ledger JSONL lanes",
+    "path": "data/claims",
+    "raw_gib": 5.073,
+    "ratio_class": "claims-jsonl",
+    "ratio": 20.139,
+    "est_gib": 0.252,
+    "in_core": true,
+    "note": "excl. claims.db (see next row)"
+   },
+   {
+    "store": "claims.db (SQLite index)",
+    "path": "data/claims/claims.db",
+    "raw_gib": 1.672,
+    "ratio_class": "sqlite-claims",
+    "ratio": 4.178,
+    "est_gib": 0.4,
+    "in_core": true,
+    "note": "shipped or rebuilt at extract"
+   },
+   {
+    "store": "graph/cards-full.db",
+    "path": "data/graph/cards-full.db",
+    "raw_gib": 3.649,
+    "ratio_class": "graph-full",
+    "ratio": 7.1,
+    "est_gib": 0.514,
+    "in_core": true,
+    "note": "SQLite, 256 MiB slice sample"
+   },
+   {
+    "store": "graph/dev.db",
+    "path": "data/graph/dev.db",
+    "raw_gib": 3.922,
+    "ratio_class": "graph-dev",
+    "ratio": 7.641,
+    "est_gib": 0.513,
+    "in_core": true,
+    "note": "SQLite, 256 MiB slice sample"
+   },
+   {
+    "store": "graph/graph.db",
+    "path": "data/graph/graph.db",
+    "raw_gib": 0.234,
+    "ratio_class": "graph-small",
+    "ratio": 18.442,
+    "est_gib": 0.013,
+    "in_core": true,
+    "note": "SQLite, measured whole"
+   },
+   {
+    "store": "graph json (cards graph)",
+    "path": "data/graph/cards",
+    "raw_gib": 0.037,
+    "ratio_class": "claims-jsonl",
+    "ratio": 20.139,
+    "est_gib": 0.002,
+    "in_core": true,
+    "note": "JSON graph lane"
+   },
+   {
+    "store": "docs corpus",
+    "path": "data/docs",
+    "raw_gib": 0.522,
+    "ratio_class": "docs",
+    "ratio": 11.367,
+    "est_gib": 0.046,
+    "in_core": true,
+    "note": "docs store"
+   },
+   {
+    "store": "docs-development",
+    "path": "data/docs-development",
+    "raw_gib": 0.75,
+    "ratio_class": "docs",
+    "ratio": 11.367,
+    "est_gib": 0.066,
+    "in_core": true,
+    "note": "docs store (dev)"
+   },
+   {
+    "store": "system surface",
+    "path": "data/system",
+    "raw_gib": 0.296,
+    "ratio_class": "system",
+    "ratio": 10.371,
+    "est_gib": 0.029,
+    "in_core": true,
+    "note": "measured directly"
+   },
+   {
+    "store": "embeddings idx (.npz vectors)",
+    "path": "data/emb/idx",
+    "raw_gib": 0.413,
+    "ratio_class": "npz",
+    "ratio": 1.0,
+    "est_gib": 0.413,
+    "in_core": true,
+    "note": "vectors; weights excluded"
+   },
+   {
+    "store": "adapters / mechanics",
+    "path": "data/adapters",
+    "raw_gib": 0.163,
+    "ratio_class": "json-text",
+    "ratio": 13.955,
+    "est_gib": 0.012,
+    "in_core": true,
+    "note": "scripts + templates"
+   },
+   {
+    "store": "adapt-rt",
+    "path": "data/adapt-rt",
+    "raw_gib": 0.611,
+    "ratio_class": "json-text",
+    "ratio": 13.955,
+    "est_gib": 0.044,
+    "in_core": true,
+    "note": "runtime adaptation records"
+   },
+   {
+    "store": "lingual",
+    "path": "data/lingual",
+    "raw_gib": 0.09,
+    "ratio_class": "lingual",
+    "ratio": 9.146,
+    "est_gib": 0.01,
+    "in_core": true,
+    "note": "accepted release only"
+   },
+   {
+    "store": "knobs",
+    "path": "data/knobs",
+    "raw_gib": 0.101,
+    "ratio_class": "json-text",
+    "ratio": 13.955,
+    "est_gib": 0.007,
+    "in_core": true,
+    "note": "raw 20M + bin 40M + state 42M"
+   },
+   {
+    "store": "packages",
+    "path": "data/packages",
+    "raw_gib": 0.067,
+    "ratio_class": "system",
+    "ratio": 10.371,
+    "est_gib": 0.006,
+    "in_core": true,
+    "note": "small text snapshots"
+   },
+   {
+    "store": "capability + lexicon",
+    "path": "data/claims/capabilities",
+    "raw_gib": 0.001,
+    "ratio_class": "cap",
+    "ratio": 13.955,
+    "est_gib": 0.0,
+    "in_core": true,
+    "note": "with census/ops lanes"
+   },
+   {
+    "store": "development (raw dev captures)",
+    "path": "data/development",
+    "raw_gib": 8.078,
+    "ratio_class": "claims-jsonl",
+    "ratio": 20.139,
+    "est_gib": 0.401,
+    "in_core": false,
+    "note": "raw-ish; extended scope only"
+   },
+   {
+    "store": "programs (raw captures)",
+    "path": "data/programs",
+    "raw_gib": 6.329,
+    "ratio_class": "excluded",
+    "ratio": null,
+    "est_gib": 0.0,
+    "in_core": false,
+    "note": "protocol 35 \u00a710: not in the seed"
+   },
+   {
+    "store": "sources (raw source snapshots)",
+    "path": "data/sources",
+    "raw_gib": 0.687,
+    "ratio_class": "excluded",
+    "ratio": null,
+    "est_gib": 0.0,
+    "in_core": false,
+    "note": "protocol 35 \u00a710: not in the seed"
+   },
+   {
+    "store": "vm (VM images/pins)",
+    "path": "data/vm",
+    "raw_gib": 5.69,
+    "ratio_class": "excluded",
+    "ratio": null,
+    "est_gib": 0.0,
+    "in_core": false,
+    "note": "protocol 35 \u00a710: not in the seed"
+   },
+   {
+    "store": "models (weights)",
+    "path": "data/models",
+    "raw_gib": 36.479,
+    "ratio_class": "excluded",
+    "ratio": null,
+    "est_gib": 0.0,
+    "in_core": false,
+    "note": "protocol 35 \u00a710: weights fetched separately"
+   }
+  ],
+  "core_est_gib": 2.47,
+  "core_plus_development_est_gib": 2.87,
+  "raw_core_gib": 23.41,
+  "sizes_gib": {
+   "data/cards": 2.573,
+   "data/cards-development": 3.232,
+   "data/claims": 5.073,
+   "data/claims/claims.db": 1.672,
+   "data/graph/cards-full.db": 3.649,
+   "data/graph/dev.db": 3.922,
+   "data/graph/graph.db": 0.234,
+   "data/graph/cards": 0.037,
+   "data/docs": 0.522,
+   "data/docs-development": 0.75,
+   "data/system": 0.296,
+   "data/emb/idx": 0.413,
+   "data/adapters": 0.163,
+   "data/adapt-rt": 0.611,
+   "data/lingual": 0.09,
+   "data/knobs": 0.101,
+   "data/packages": 0.067,
+   "data/claims/capabilities": 0.001,
+   "data/development": 8.078,
+   "data/programs": 6.329,
+   "data/sources": 0.687,
+   "data/vm": 5.69,
+   "data/models": 36.479
+  },
+  "basis": "est = raw bytes / median measured ratio of the store's class (-9 --long=27); samples, not the full stores; cards ratio from the sharded JSONL sample"
+ }
+}

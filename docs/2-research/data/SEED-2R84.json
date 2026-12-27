@@ -1,0 +1,859 @@
+{
+ "task": "2-R84 (Sprint A, A11 first slice) \u2014 seed pack v0 prototype",
+ "date": "2026-12-27",
+ "verdict": "pack format + manifest + reader stub built; capability-lingual pack (27,972 files, 259.3 MB payload) built, verified, read back at 27,728,525 bytes, sha256 d49422fe\u2026; compression measured on samples; full superpack estimated 2.4-2.6 GiB (23.4 GiB raw core).",
+ "protocol": "docs/3-implementation/35-seed-universe-protocol.md (v0.1, as amended 2-R83 \u00a79.1: T7 texts are build-time assets)",
+ "artifacts": {
+  "seeds/seed-manifest.schema.json": {
+   "bytes": 8139,
+   "sha256": "292f06407f80e24a7f60f8d7ffcc4aa5ccb8e78f4910ba06dac31d354726f5b2",
+   "what": "seed-manifest/0.1 JSON Schema (draft 2020-12): seed id, revision, compat range, packs[], surfaces[], inventory, chunks, counts, licence ledger ref, build/reproducibility fields, signature placeholder"
+  },
+  "seeds/build_seed.py": {
+   "bytes": 24475,
+   "sha256": "4aa4fd24d0df5da78e5a2489b1ee78e75e223379c72162be174b834d6726d253",
+   "what": "packer: selection JSON -> deterministic tar+zstd archive, sha256, manifest, sig placeholder, LICENCES.json + BUILD-RECEIPT.json in archive; --freeze-to pins inputs"
+  },
+  "seeds/seed.py": {
+   "bytes": 15187,
+   "sha256": "d0218fdc569927709294315ae05576c0794c76b38e2964de383ae652ffbe6bea",
+   "what": "reader/hook stub: open+verify sha, surfaces(), surface(name).paths()/index_paths(), read(), iter_jsonl(), read_claims(), extract(), compat_check(); CLI info/list/cat/extract/verify"
+  },
+  "seeds/check_seed.py": {
+   "bytes": 19528,
+   "sha256": "bb0aef669bac41fafd8ab595b5bcb41ade00367916e86c9d8f42cecc3af4941d",
+   "what": "validator: schema, archive sha, members vs inventory, tar determinism, surfaces/sha/counts, chunks, licence ledger, receipt, expected floors, --rebuild"
+  },
+  "seeds/measure_compression.py": {
+   "bytes": 16195,
+   "sha256": "d70967e8ae6af38a218a7fe720f545c8259428258193db405385c87554646aef",
+   "what": "sample compression harness + full-size estimate"
+  },
+  "seeds/selections/capability-lingual.json": {
+   "bytes": 3367,
+   "sha256": "1be0387e0d303ccfb4dda056df0e42f4dfa9e08fcdbd4149c28ed6d6282c2c97",
+   "what": "content selection: cap + lex + lingual + system"
+  }
+ },
+ "pack": {
+  "name": "capability-lingual",
+  "scope": "all",
+  "seed_schema": "0.1",
+  "revision": "2026-12-27.0",
+  "created": "2026-12-27T00:00:00Z",
+  "archive": "seeds/dist/seed-capability-lingual-2026-12-27.0.tar.zst",
+  "archive_bytes": 27728525,
+  "sha256": "d49422fe64b49c4e913f2d68af9898df0fe34313804a4cf756ccd18ff039daa6",
+  "manifest": "seeds/dist/seed-capability-lingual-2026-12-27.0.manifest.json",
+  "manifest_bytes": 10163218,
+  "manifest_sha256": "be5ebcb10fa43aa05a58d9ba95064ba581437bf132604e4cb73653e802570f3f",
+  "signature": {
+   "status": "placeholder",
+   "file": "seeds/dist/seed-capability-lingual-2026-12-27.0.manifest.sig",
+   "signed": false
+  },
+  "payload_bytes": 259279454,
+  "tar_bytes": 288460800,
+  "ratio": 10.403,
+  "files": 27972,
+  "chunks": 40,
+  "counts": {
+   "files": 27972,
+   "bytes": 259279454,
+   "jsonl_files": 14,
+   "jsonl_records": 17335,
+   "json_files": 4645,
+   "sqlite_files": 9,
+   "other_files": 23304
+  },
+  "surfaces": [
+   {
+    "name": "cap",
+    "files": 18,
+    "bytes": 13064841,
+    "sha256": "81bfdb10aa1ec6d50b1e633730121d154b673afac9772dcac836843a4a65de31",
+    "counts": {
+     "files": 18,
+     "bytes": 13064841,
+     "jsonl_files": 4,
+     "jsonl_records": 13473,
+     "json_files": 1,
+     "sqlite_files": 0,
+     "other_files": 13
+    },
+    "formats": [
+     "json",
+     "jsonl",
+     "other"
+    ],
+    "index_paths": [
+     "store/cap/claims/capabilities/2026-12-26.jsonl",
+     "store/cap/probes/curated_bridges.json"
+    ]
+   },
+   {
+    "name": "lex",
+    "files": 1,
+    "bytes": 566118,
+    "sha256": "5c07168eb85457cbc8382134a45fc28c585043a370381b6a4412b1ea2397c357",
+    "counts": {
+     "files": 1,
+     "bytes": 566118,
+     "jsonl_files": 0,
+     "jsonl_records": 0,
+     "json_files": 1,
+     "sqlite_files": 0,
+     "other_files": 0
+    },
+    "formats": [
+     "json"
+    ],
+    "index_paths": [
+     "store/lex/capability_lexicon.json"
+    ]
+   },
+   {
+    "name": "lingual",
+    "files": 7,
+    "bytes": 13779897,
+    "sha256": "838d5007d48dcd874cf9ea412a626a79cd34610f9c5f1e36ad7b5b988a6aecf7",
+    "counts": {
+     "files": 7,
+     "bytes": 13779897,
+     "jsonl_files": 1,
+     "jsonl_records": 652,
+     "json_files": 5,
+     "sqlite_files": 1,
+     "other_files": 0
+    },
+    "formats": [
+     "json",
+     "jsonl",
+     "sqlite"
+    ],
+    "index_paths": [
+     "store/lingual/index.sqlite",
+     "store/lingual/2026-12-26.3/manifest.json"
+    ]
+   },
+   {
+    "name": "system",
+    "files": 27946,
+    "bytes": 231868598,
+    "sha256": "a157aacc777161ef18e5a84b508f0a150027587877ee66fe7a40a6c406042f7c",
+    "counts": {
+     "files": 27946,
+     "bytes": 231868598,
+     "jsonl_files": 9,
+     "jsonl_records": 3210,
+     "json_files": 4638,
+     "sqlite_files": 8,
+     "other_files": 23291
+    },
+    "formats": [
+     "json",
+     "jsonl",
+     "other",
+     "sqlite"
+    ],
+    "index_paths": [
+     "store/surface/system/ubuntu-26.04-arm64-2026-12-26/manifest.json",
+     "store/surface/system/macos-27.3-arm64-2026-12-25/manifest.json"
+    ]
+   }
+  ],
+  "input_snapshot": "seeds/snapshots/capability-lingual-2026-12-27.0",
+  "builder_sha256": "4aa4fd24d0df5da78e5a2489b1ee78e75e223379c72162be174b834d6726d253",
+  "codex_engine_commit": "88a5e2143353a32354e40968317e2a885960ea74",
+  "codex_engine_dirty": true,
+  "compression": {
+   "codec": "zstd",
+   "args": "-q -c -9 -T1 --no-progress --long=27",
+   "tar": {
+    "format": "pax",
+    "mtime": 0,
+    "uid": 0,
+    "gid": 0,
+    "mode": "0644",
+    "sorted": true,
+    "uname": "",
+    "gname": ""
+   },
+   "chunking": "logical-files",
+   "chunk_target_bytes": 4194304
+  },
+  "compat": {
+   "codex_engine": ">=3.7.1 <4.0.0",
+   "requires": [
+    "claims-v1",
+    "capability-layer-v2",
+    "lingual-kinds-17",
+    "outcome-v1",
+    "routine-v1"
+   ],
+   "optional": [
+    "embeddings-v0",
+    "rerank-inputs-v0"
+   ],
+   "grammar_revision": null
+  },
+  "licence": {
+   "expression": "per-part",
+   "ledger": "LICENCES.json (data/sources/LICENCES.json)",
+   "ledger_sha256": "edca9112cc4290df0fa644040d0397dbb1007426fb70b37794e091775b73939c",
+   "sources_included": [
+    {
+     "source_id": "capabilities",
+     "ledger": "missing"
+    },
+    {
+     "source_id": "capability-census",
+     "ledger": "missing"
+    },
+    {
+     "source_id": "capability-ops",
+     "ledger": "missing"
+    }
+   ]
+  },
+  "levels": {
+   "-3 --long=27": {
+    "archive_bytes": 30214302,
+    "ratio": 9.543,
+    "compress_seconds": 5.8,
+    "note": "measured 20:49 on the same selection (lingual 644 records)"
+   },
+   "-9 --long=27": {
+    "archive_bytes": 27728525,
+    "ratio": 10.403,
+    "compress_seconds": 6.0
+   }
+  }
+ },
+ "verification": {
+  "check_seed": "193 pass, 0 fail, 4 warn (unsigned signature placeholder + 3 internal T5 lanes without ledger rows) \u2014 with --rebuild",
+  "rebuild": "same archive sha256 d49422fe\u2026 and identical manifest from seeds/snapshots/capability-lingual-2026-12-27.0",
+  "reader": {
+   "open_verify_seconds": 0.07,
+   "extract_all_seconds": 5.6,
+   "extract_members": 27974,
+   "extract_bytes": 259319681,
+   "readback": "claims iter_jsonl 13,473 records (cap); lingual 652 records; read(lex) 566,118 bytes; compat_check reports missing requires"
+  }
+ },
+ "samples": {
+  "lingual": {
+   "files": 7,
+   "payload_bytes": 13692174,
+   "modes": {
+    "-3": {
+     "archive_bytes": 2046164,
+     "tar_bytes": 13701120,
+     "ratio": 6.696,
+     "seconds": 0.195
+    },
+    "-9": {
+     "archive_bytes": 1533661,
+     "tar_bytes": 13701120,
+     "ratio": 8.934,
+     "seconds": 0.199
+    },
+    "-9L": {
+     "archive_bytes": 1498011,
+     "tar_bytes": 13701120,
+     "ratio": 9.146,
+     "seconds": 0.212
+    },
+    "-19L": {
+     "archive_bytes": 1270421,
+     "tar_bytes": 13701120,
+     "ratio": 10.785,
+     "seconds": 5.333
+    }
+   }
+  },
+  "cap": {
+   "files": 18,
+   "payload_bytes": 13064841,
+   "modes": {
+    "-3": {
+     "archive_bytes": 948475,
+     "tar_bytes": 13086720,
+     "ratio": 13.798,
+     "seconds": 0.076
+    },
+    "-9": {
+     "archive_bytes": 877977,
+     "tar_bytes": 13086720,
+     "ratio": 14.906,
+     "seconds": 0.115
+    },
+    "-9L": {
+     "archive_bytes": 937789,
+     "tar_bytes": 13086720,
+     "ratio": 13.955,
+     "seconds": 0.152
+    },
+    "-19L": {
+     "archive_bytes": 761501,
+     "tar_bytes": 13086720,
+     "ratio": 17.185,
+     "seconds": 5.742
+    }
+   }
+  },
+  "lex": {
+   "files": 1,
+   "payload_bytes": 566118,
+   "modes": {
+    "-3": {
+     "archive_bytes": 107684,
+     "tar_bytes": 573440,
+     "ratio": 5.325,
+     "seconds": 0.053
+    },
+    "-9": {
+     "archive_bytes": 93913,
+     "tar_bytes": 573440,
+     "ratio": 6.106,
+     "seconds": 0.019
+    },
+    "-9L": {
+     "archive_bytes": 95426,
+     "tar_bytes": 573440,
+     "ratio": 6.009,
+     "seconds": 0.022
+    },
+    "-19L": {
+     "archive_bytes": 84161,
+     "tar_bytes": 573440,
+     "ratio": 6.814,
+     "seconds": 0.283
+    }
+   }
+  },
+  "emb-npz": {
+   "files": 1,
+   "payload_bytes": 62292805,
+   "modes": {
+    "-3": {
+     "archive_bytes": 62294899,
+     "tar_bytes": 62300160,
+     "ratio": 1.0,
+     "seconds": 0.129
+    },
+    "-9": {
+     "archive_bytes": 62294899,
+     "tar_bytes": 62300160,
+     "ratio": 1.0,
+     "seconds": 0.158
+    }
+   }
+  },
+  "docs-slice": {
+   "files": 6835,
+   "payload_bytes": 41944506,
+   "modes": {
+    "-9L": {
+     "archive_bytes": 4149250,
+     "tar_bytes": 47165440,
+     "ratio": 11.367,
+     "seconds": 1.382
+    }
+   }
+  },
+  "system": {
+   "files": 27945,
+   "payload_bytes": 231863795,
+   "modes": {
+    "-3": {
+     "archive_bytes": 54641523,
+     "tar_bytes": 260976640,
+     "ratio": 4.776,
+     "seconds": 6.043
+    },
+    "-9": {
+     "archive_bytes": 45659546,
+     "tar_bytes": 260976640,
+     "ratio": 5.716,
+     "seconds": 6.929
+    },
+    "-9L": {
+     "archive_bytes": 25164930,
+     "tar_bytes": 260976640,
+     "ratio": 10.371,
+     "seconds": 6.95
+    }
+   }
+  },
+  "claims-200k": {
+   "files": 1,
+   "payload_bytes": 634585714,
+   "modes": {
+    "-3": {
+     "archive_bytes": 36843474,
+     "tar_bytes": 634593280,
+     "ratio": 17.224,
+     "seconds": 0.939
+    },
+    "-9": {
+     "archive_bytes": 31818586,
+     "tar_bytes": 634593280,
+     "ratio": 19.944,
+     "seconds": 3.943
+    },
+    "-9L": {
+     "archive_bytes": 31510234,
+     "tar_bytes": 634593280,
+     "ratio": 20.139,
+     "seconds": 5.803
+    }
+   }
+  },
+  "cards-files-3000": {
+   "files": 54061,
+   "payload_bytes": 478113662,
+   "modes": {
+    "-3": {
+     "archive_bytes": 16063786,
+     "tar_bytes": 520069120,
+     "ratio": 32.375,
+     "seconds": 14.065
+    },
+    "-9L": {
+     "archive_bytes": 12378543,
+     "tar_bytes": 520069120,
+     "ratio": 42.014,
+     "seconds": 13.814
+    }
+   }
+  },
+  "cards-jsonl-3000": {
+   "files": 1,
+   "payload_bytes": 448055503,
+   "modes": {
+    "-3": {
+     "archive_bytes": 14647641,
+     "tar_bytes": 448061440,
+     "ratio": 30.589,
+     "seconds": 0.599
+    },
+    "-9": {
+     "archive_bytes": 11555828,
+     "tar_bytes": 448061440,
+     "ratio": 38.774,
+     "seconds": 1.777
+    },
+    "-9L": {
+     "archive_bytes": 11197978,
+     "tar_bytes": 448061440,
+     "ratio": 40.013,
+     "seconds": 2.009
+    }
+   }
+  },
+  "claims-db": {
+   "files": 1,
+   "payload_bytes": 1793986560,
+   "modes": {
+    "-3": {
+     "archive_bytes": 445252566,
+     "tar_bytes": 1793996800,
+     "ratio": 4.029,
+     "seconds": 4.46
+    },
+    "-9L": {
+     "archive_bytes": 429427982,
+     "tar_bytes": 1793996800,
+     "ratio": 4.178,
+     "seconds": 23.61
+    }
+   }
+  },
+  "graph-db": {
+   "files": 1,
+   "payload_bytes": 250503168,
+   "modes": {
+    "-3": {
+     "archive_bytes": 16580046,
+     "tar_bytes": 250511360,
+     "ratio": 15.109,
+     "seconds": 0.309
+    },
+    "-9L": {
+     "archive_bytes": 13584104,
+     "tar_bytes": 250511360,
+     "ratio": 18.442,
+     "seconds": 1.408
+    }
+   }
+  },
+  "graph-cards-full-slice": {
+   "files": 1,
+   "payload_bytes": 268435456,
+   "modes": {
+    "-3": {
+     "archive_bytes": 43141940,
+     "tar_bytes": 268441600,
+     "ratio": 6.222,
+     "seconds": 0.724
+    },
+    "-9L": {
+     "archive_bytes": 37810188,
+     "tar_bytes": 268441600,
+     "ratio": 7.1,
+     "seconds": 3.758
+    }
+   }
+  },
+  "graph-dev-slice": {
+   "files": 1,
+   "payload_bytes": 268435456,
+   "modes": {
+    "-3": {
+     "archive_bytes": 39323714,
+     "tar_bytes": 268441600,
+     "ratio": 6.826,
+     "seconds": 0.664
+    },
+    "-9L": {
+     "archive_bytes": 35131923,
+     "tar_bytes": 268441600,
+     "ratio": 7.641,
+     "seconds": 3.785
+    }
+   }
+  },
+  "claims-db-slice": {
+   "files": 1,
+   "payload_bytes": 268435456,
+   "modes": {
+    "-3": {
+     "archive_bytes": 68890894,
+     "tar_bytes": 268441600,
+     "ratio": 3.897,
+     "seconds": 0.882
+    },
+    "-9L": {
+     "archive_bytes": 66321002,
+     "tar_bytes": 268441600,
+     "ratio": 4.048,
+     "seconds": 5.673
+    }
+   }
+  }
+ },
+ "ratios_at_-9L": {
+  "cards": 40.013,
+  "claims-jsonl": 20.139,
+  "sqlite-claims": 4.178,
+  "graph-full": 7.1,
+  "graph-dev": 7.641,
+  "graph-small": 18.442,
+  "docs": 11.367,
+  "system": 10.371,
+  "npz": 1.0,
+  "json-text": 13.955,
+  "lingual": 9.146,
+  "cap": 13.955
+ },
+ "estimate": {
+  "core_raw_gib": 23.41,
+  "core_est_gib": 2.47,
+  "core_plus_development_est_gib": 2.87,
+  "rows": [
+   {
+    "store": "cards (baseline)",
+    "path": "data/cards",
+    "raw_gib": 2.573,
+    "ratio_class": "cards",
+    "ratio": 40.013,
+    "est_gib": 0.064,
+    "in_core": true,
+    "note": "store/cards/<family> sharded JSONL"
+   },
+   {
+    "store": "cards-development",
+    "path": "data/cards-development",
+    "raw_gib": 3.232,
+    "ratio_class": "cards",
+    "ratio": 40.013,
+    "est_gib": 0.081,
+    "in_core": true,
+    "note": "store/cards/<family> sharded JSONL"
+   },
+   {
+    "store": "claims ledger JSONL lanes",
+    "path": "data/claims",
+    "raw_gib": 5.073,
+    "ratio_class": "claims-jsonl",
+    "ratio": 20.139,
+    "est_gib": 0.252,
+    "in_core": true,
+    "note": "excl. claims.db (see next row)"
+   },
+   {
+    "store": "claims.db (SQLite index)",
+    "path": "data/claims/claims.db",
+    "raw_gib": 1.672,
+    "ratio_class": "sqlite-claims",
+    "ratio": 4.178,
+    "est_gib": 0.4,
+    "in_core": true,
+    "note": "shipped or rebuilt at extract"
+   },
+   {
+    "store": "graph/cards-full.db",
+    "path": "data/graph/cards-full.db",
+    "raw_gib": 3.649,
+    "ratio_class": "graph-full",
+    "ratio": 7.1,
+    "est_gib": 0.514,
+    "in_core": true,
+    "note": "SQLite, 256 MiB slice sample"
+   },
+   {
+    "store": "graph/dev.db",
+    "path": "data/graph/dev.db",
+    "raw_gib": 3.922,
+    "ratio_class": "graph-dev",
+    "ratio": 7.641,
+    "est_gib": 0.513,
+    "in_core": true,
+    "note": "SQLite, 256 MiB slice sample"
+   },
+   {
+    "store": "graph/graph.db",
+    "path": "data/graph/graph.db",
+    "raw_gib": 0.234,
+    "ratio_class": "graph-small",
+    "ratio": 18.442,
+    "est_gib": 0.013,
+    "in_core": true,
+    "note": "SQLite, measured whole"
+   },
+   {
+    "store": "graph json (cards graph)",
+    "path": "data/graph/cards",
+    "raw_gib": 0.037,
+    "ratio_class": "claims-jsonl",
+    "ratio": 20.139,
+    "est_gib": 0.002,
+    "in_core": true,
+    "note": "JSON graph lane"
+   },
+   {
+    "store": "docs corpus",
+    "path": "data/docs",
+    "raw_gib": 0.522,
+    "ratio_class": "docs",
+    "ratio": 11.367,
+    "est_gib": 0.046,
+    "in_core": true,
+    "note": "docs store"
+   },
+   {
+    "store": "docs-development",
+    "path": "data/docs-development",
+    "raw_gib": 0.75,
+    "ratio_class": "docs",
+    "ratio": 11.367,
+    "est_gib": 0.066,
+    "in_core": true,
+    "note": "docs store (dev)"
+   },
+   {
+    "store": "system surface",
+    "path": "data/system",
+    "raw_gib": 0.296,
+    "ratio_class": "system",
+    "ratio": 10.371,
+    "est_gib": 0.029,
+    "in_core": true,
+    "note": "measured directly"
+   },
+   {
+    "store": "embeddings idx (.npz vectors)",
+    "path": "data/emb/idx",
+    "raw_gib": 0.413,
+    "ratio_class": "npz",
+    "ratio": 1.0,
+    "est_gib": 0.413,
+    "in_core": true,
+    "note": "vectors; weights excluded"
+   },
+   {
+    "store": "adapters / mechanics",
+    "path": "data/adapters",
+    "raw_gib": 0.163,
+    "ratio_class": "json-text",
+    "ratio": 13.955,
+    "est_gib": 0.012,
+    "in_core": true,
+    "note": "scripts + templates"
+   },
+   {
+    "store": "adapt-rt",
+    "path": "data/adapt-rt",
+    "raw_gib": 0.611,
+    "ratio_class": "json-text",
+    "ratio": 13.955,
+    "est_gib": 0.044,
+    "in_core": true,
+    "note": "runtime adaptation records"
+   },
+   {
+    "store": "lingual",
+    "path": "data/lingual",
+    "raw_gib": 0.09,
+    "ratio_class": "lingual",
+    "ratio": 9.146,
+    "est_gib": 0.01,
+    "in_core": true,
+    "note": "accepted release only"
+   },
+   {
+    "store": "knobs",
+    "path": "data/knobs",
+    "raw_gib": 0.101,
+    "ratio_class": "json-text",
+    "ratio": 13.955,
+    "est_gib": 0.007,
+    "in_core": true,
+    "note": "raw 20M + bin 40M + state 42M"
+   },
+   {
+    "store": "packages",
+    "path": "data/packages",
+    "raw_gib": 0.067,
+    "ratio_class": "system",
+    "ratio": 10.371,
+    "est_gib": 0.006,
+    "in_core": true,
+    "note": "small text snapshots"
+   },
+   {
+    "store": "capability + lexicon",
+    "path": "data/claims/capabilities",
+    "raw_gib": 0.001,
+    "ratio_class": "cap",
+    "ratio": 13.955,
+    "est_gib": 0.0,
+    "in_core": true,
+    "note": "with census/ops lanes"
+   },
+   {
+    "store": "development (raw dev captures)",
+    "path": "data/development",
+    "raw_gib": 8.078,
+    "ratio_class": "claims-jsonl",
+    "ratio": 20.139,
+    "est_gib": 0.401,
+    "in_core": false,
+    "note": "raw-ish; extended scope only"
+   },
+   {
+    "store": "programs (raw captures)",
+    "path": "data/programs",
+    "raw_gib": 6.329,
+    "ratio_class": "excluded",
+    "ratio": null,
+    "est_gib": 0.0,
+    "in_core": false,
+    "note": "protocol 35 \u00a710: not in the seed"
+   },
+   {
+    "store": "sources (raw source snapshots)",
+    "path": "data/sources",
+    "raw_gib": 0.687,
+    "ratio_class": "excluded",
+    "ratio": null,
+    "est_gib": 0.0,
+    "in_core": false,
+    "note": "protocol 35 \u00a710: not in the seed"
+   },
+   {
+    "store": "vm (VM images/pins)",
+    "path": "data/vm",
+    "raw_gib": 5.69,
+    "ratio_class": "excluded",
+    "ratio": null,
+    "est_gib": 0.0,
+    "in_core": false,
+    "note": "protocol 35 \u00a710: not in the seed"
+   },
+   {
+    "store": "models (weights)",
+    "path": "data/models",
+    "raw_gib": 36.479,
+    "ratio_class": "excluded",
+    "ratio": null,
+    "est_gib": 0.0,
+    "in_core": false,
+    "note": "protocol 35 \u00a710: weights fetched separately"
+   }
+  ],
+  "excluded": [
+   "models 36.48 GiB (weights)",
+   "programs 6.33 GiB (raw captures)",
+   "vm 5.69 GiB",
+   "sources 0.69 GiB",
+   "T7 verbatim text (2-R83 \u00a79.1)"
+  ],
+  "note": "est = raw/ratio per class at -9 --long=27; samples not full stores. Without embedding vectors (0.41 GiB incompressible) core \u2248 2.06 GiB; without shipped claims.db (0.40 GiB) \u2248 1.66 GiB (index rebuilt at extract)."
+ },
+ "timings": {
+  "build": "capability-lingual: 23.9 s wall with input freeze (5.7-6.6 s tar+zstd, rest hashing/counting/manifest); full core ~25 GB payload at ~40 MB/s zstd -9L single-thread \u2248 10-15 min (+ hashing) \u2192 10-20 min single-threaded; -T0 on 8 cores \u2248 4-6 min",
+  "extract": "27974 files / 259 MB in 3.8-5.6 s \u2192 ~50-68 MB/s, ~5-7k files/s \u2192 full ~25 GB \u2248 6-8 min (cards as JSONL keeps file count low; current 232k card dirs would add ~30-45 s of per-file cost)"
+ },
+ "findings": [
+  "zstd --long=27 is the decisive setting for the many-small-files stores: system surface 10.37x (-9L) vs 5.72x (-9) vs 4.78x (-3); claims JSONL 20.1x; cards JSONL 40.0x; -19L adds 13-30% on small surfaces for 25x the time (lingual 0.21 s \u2192 5.33 s)",
+  "claims: JSONL lane 20.1x (5.07 GiB \u2192 0.25 GiB) vs claims.db 4.18x (1.67 GiB \u2192 0.40 GiB) \u2192 ship JSONL, rebuild claims.db at extract (or a component pack); shipping the index costs +0.15 GiB",
+  "cards: sharded JSONL 40.0x on 448 MB (11.20 MB) vs JSON dirs 42.0x on 478 MB (12.38 MB) \u2014 compressed size equal, JSONL has 1 entry instead of 54,061 \u2192 JSONL preferred",
+  "tar overhead on many small files: system tar 261.0 MB for 231.9 MB payload (+12.5%); PAX headers",
+  "manifest 10.16 MB for 27,972 files is 37% of the archive size (27.73 MB) \u2192 B8/Q111 must compress or externalise the inventory for the superpack (~300k files \u2192 ~100 MB JSON)",
+  "embedding vectors (.npz) do not compress (1.00x): 0.41 GiB stay 0.41 GiB",
+  "graph SQLite DBs: cards-full.db 7.10x, dev.db 7.64x (256 MiB slices), graph.db 18.44x (whole) \u2192 graph 7.84 GiB \u2192 ~1.05 GiB",
+  "live lanes are not reproducible: the ultra produce appended data/lingual/releases/2026-12-26.3/records/card.description.jsonl during builds (644 \u2192 646 \u2192 652 lines); freezing inputs (--freeze-to / --source-root, build.source_root recorded) restores byte-identical rebuilds",
+  "the 4.3k broken symlinks in data/system are skipped at collect (build.skipped); symlinked dirs are not followed"
+ ],
+ "b8_decisions_to_settle": {
+  "Q111": "archive/chunking/level/size budget: measured default zstd -9 --long=27 PAX tar; superpack 2.4-2.6 GiB core (2.9 GiB with dev captures); file-granular logical chunks (40 in this pack, target 4 MB) suffice for append-only lanes, byte-range CDC needed only if SQLite DBs are shipped; manifest size needs a decision; level -19L is a component-pack option for small surfaces",
+  "Q112": "signature: placeholder file written; ed25519 detached over manifest bytes is sufficient shape; key custody/rotation open",
+  "Q113": "partition: schema packs[] supports several archives per seed; reader v0 assumes one pack \u2192 A12 must resolve several",
+  "Q114": "remote-host transport: untouched",
+  "Q115": "revision window: untouched",
+  "Q116": "channel: 27.7 MB pack fits release assets; 2.5 GiB superpack needs assets or OCI",
+  "Q117": "native build produce + token: untouched (pack reads accepted releases; no produce re-run)",
+  "Q118": "host pack = family + overlay: either embed or reference by digest (build.layers[] placeholder in manifest)"
+ },
+ "a11_next": [
+  "full builder over all protocol 35 \u00a72 stores (cards, claims, docs, graph, routines, mechanics, packages, params, envs) with surface layout store/<name>/...",
+  "claims: write per-(source, subject class) columnar/JSONL shards + rebuilt claims.db index at extract; cards: shard JSON dirs into per-family JSONL (232k files \u2192 9 files)",
+  "manifest: compress (gzip) or move inventory into the archive; counts vs census closure (protocol 34 \u00a75)",
+  "multi-pack + layers[] resolution (all \u2192 family \u2192 host \u2192 delta); delta packs over logical chunk ids",
+  "signing hook (ed25519 over manifest), seed/index.json + publish; A12 fetch/mount/verify CLI",
+  "ingest the pressure findings: pin release snapshot sha in release.json; refuse to build from a file whose sha differs from its release manifest"
+ ],
+ "files_created": [
+  "seeds/seed-manifest.schema.json",
+  "seeds/build_seed.py",
+  "seeds/seed.py",
+  "seeds/check_seed.py",
+  "seeds/measure_compression.py",
+  "seeds/selections/capability-lingual.json",
+  "seeds/README.md",
+  "seeds/measurements/compression-samples.json",
+  "docs/2-research/2-R84-seed-pack-v0.md",
+  "docs/2-research/data/SEED-2R84.json"
+ ],
+ "files_modified": [
+  ".gitignore (seeds/dist/, seeds/snapshots/)"
+ ],
+ "local_artifacts_gitignored": [
+  "seeds/dist/seed-capability-lingual-2026-12-27.0.tar.zst",
+  "seeds/dist/seed-capability-lingual-2026-12-27.0.manifest.json",
+  "seeds/dist/seed-capability-lingual-2026-12-27.0.manifest.sig",
+  "seeds/snapshots/capability-lingual-2026-12-27.0/ (329 MB pinned inputs)"
+ ]
+}
