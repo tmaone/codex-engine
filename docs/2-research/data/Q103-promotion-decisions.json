@@ -1,0 +1,2815 @@
+{
+ "round": "2-R86",
+ "generated_at": "2026-12-27T21:24:33+01:00",
+ "question": "Q103 promotion — adjudication of the ambiguous class (protocol 28 §15 P5.3)",
+ "authority": {
+  "owner": "2026-12-27: protocol 28 §15 approved; all batches authorised (P103-1 confident, P103-2 ambiguous adjudication, closure of rejected and orphan); a bounded LLM judgement on the ambiguous class is allowed",
+  "procedure": "protocol 28 §15.3 P1-P5; 2-R83 report §3.5 (batches)",
+  "inventory": "docs/2-research/data/Q103-promotion-inventory.json (2-R83)"
+ },
+ "adjudicator": {
+  "who": "Hermes subagent, 2-R86 (bounded LLM judgement, authorised by the owner)",
+  "mode": "deterministic evidence assembly + one reasoned decision per subject; no per-claim model call",
+  "items": 45,
+  "claims": 62,
+  "criteria": {
+   "node": "promote when the node is recorded in the same family's own card subcommands[] envelope (depth+parent match), or is a card node of the same programme in >= 2 other families; else keep proposed",
+   "name": "promote only when the claim's own text applies to the candidate's own text; a target whose own text contradicts the claim keeps the claim proposed"
+  }
+ },
+ "batches": {
+  "P103-1": {
+   "name": "confident",
+   "classes": [
+    "confident_name",
+    "confident_node"
+   ],
+   "pairs": 301,
+   "claims": 301,
+   "source": "Q103-promotion-inventory.json pairs[class in confident_name, confident_node]",
+   "approval": "owner 2026-12-27 (28 §15 approved, all batches authorised)",
+   "status": "approved"
+  },
+  "P103-2": {
+   "name": "ambiguous (adjudicated)",
+   "classes": [
+    "ambiguous",
+    "ambiguous_node"
+   ],
+   "items": 45,
+   "claims": 62,
+   "approved": {
+    "subjects": 43,
+    "claims": 60
+   },
+   "kept_proposed": {
+    "subjects": 2,
+    "claims": 2
+   },
+   "source": "decisions[] of this file",
+   "status": "adjudicated, approved items in the batch"
+  },
+  "P103-3": {
+   "name": "close — rejected (not applicable)",
+   "classes": [
+    "rejected_name"
+   ],
+   "subjects": 5,
+   "claims": 5,
+   "outcome": "closure: resolution proposed, promotion_state not_applicable; no claim written (2-R83 §3.5)",
+   "status": "closed"
+  },
+  "P103-4": {
+   "name": "close — orphan (no real subject)",
+   "classes": [
+    "orphan",
+    "orphan_node"
+   ],
+   "subjects": 12354,
+   "claims": 14134,
+   "outcome": "closure: resolution proposed, promotion_state no_real_subject; no claim written (2-R83 §3.5)",
+   "status": "closed"
+  },
+  "in_place": {
+   "name": "pending produce (not a promotion)",
+   "subjects": 15161,
+   "claims": 44933,
+   "outcome": "pending produce (A1/A8) — no promotion, no action",
+   "status": "no action"
+  }
+ },
+ "decisions": [
+  {
+   "placeholder": "program:tldr:git-diff",
+   "kind": "agnostic",
+   "batch": "P103-2",
+   "class": "ambiguous",
+   "target": "program:fedora:gitdiff",
+   "decision": "keep_proposed",
+   "basis": "target_contradicts",
+   "reason": "contradicted: program:fedora is patchutils' patchview (\"usage: patchview [OPTION]... [files ...]\"), the tldr page is `git diff`; the name fold `git-diff` -> `gitdiff` is false. Keep proposed (not applicable).",
+   "evidence": {
+    "kind": "name",
+    "name_tier": "separator",
+    "text_overlap": {
+     "shared": 2,
+     "containment": 0.333,
+     "jaccard": 0.111
+    },
+    "flag_overlap": 0,
+    "claim_text": [
+     "Show changes to tracked files."
+    ],
+    "target_text": [
+     "usage: patchview [OPTION]... [files ...] warning: Not a git repository.",
+     "warning: Not a git repository. Use --no-index to compare two paths outside a working tree.",
+     "warning: Not a git repository. Use --no-index to compare two paths outside a working tree."
+    ],
+    "target_contradicts": true
+   },
+   "claims": [
+    "sha256:cb9da1d1013279aeb3cfe5df265628e46211f992e6f25800d50e60b1fd8f8b65"
+   ],
+   "claims_n": 1
+  },
+  {
+   "placeholder": "program:tldr:ip-route",
+   "kind": "agnostic",
+   "batch": "P103-2",
+   "class": "ambiguous",
+   "target": "program:alpine:iproute",
+   "decision": "keep_proposed",
+   "basis": "target_contradicts",
+   "reason": "contradicted: program:alpine is BusyBox's multi-call `iproute` applet (list|flush|add|del|change|append|replace|test), the tldr page documents iproute2's `ip route` subcommand (`ip route show`); same topic, different programme and syntax. Keep proposed (not applicable).",
+   "evidence": {
+    "kind": "name",
+    "name_tier": "separator",
+    "text_overlap": {
+     "shared": 2,
+     "containment": 0.4,
+     "jaccard": 0.039
+    },
+    "flag_overlap": 0,
+    "claim_text": [
+     "IP Routing table management subcommand."
+    ],
+    "target_text": [
+     "BusyBox v1.37.0 (2026-01-10 15:38:28 UTC) multi-call binary. Usage: iproute list|flush|add|del|change|append|replace|test ROUTE iproute list|flush SELECTOR SELECTOR := [root PREFIX] [match PREFIX] [proto RTPROTO] PREFIX := default|ADDR[/MASK] iproute get ADDR [from ADDR iif IFACE] [oif IFACE] [tos TOS] iproute add|del|change|append|replace|test ROUTE ROUTE := NODE_SPEC [INFO_SPEC] NODE_SPEC := PRE",
+     "BusyBox v1.37.0 (2026-01-10 15:38:28 UTC) multi-call binary. Usage: iproute list|flush|add|del|change|append|replace|test ROUTE iproute list|flush SELECTOR SELECTOR := [root PREFIX] [match PREFIX] [proto RTPROTO] PREFIX := default|ADDR[/MASK] iproute get ADDR [from ADDR iif IFACE] [oif IFACE] [tos TOS] iproute add|del|change|append|replace|test ROUTE ROUTE := NODE_SPEC [INFO_SPEC] NODE_SPEC := PRE",
+     "iproute list|flush SELECTOR."
+    ],
+    "target_contradicts": true
+   },
+   "claims": [
+    "sha256:cf490ac2dabcc54aeef847166766364e657fae716cfd9dec913308d9845d8130"
+   ],
+   "claims_n": 1
+  },
+  {
+   "placeholder": "program:arch:netctl#wait-online/cancel",
+   "kind": "node",
+   "batch": "P103-2",
+   "class": "ambiguous_node",
+   "target": "program:arch:netctl#wait-online/cancel",
+   "decision": "promote",
+   "basis": "own_card",
+   "reason": "node in the programme's own card subcommands[] envelope (family arch, depth 2, parent wait-online, confirmed False): the card stores depth-2 nodes flat with a parent field and the inventory walk follows children[], so the node was missed; the node subject is the real node of the card",
+   "evidence": {
+    "kind": "node",
+    "program": "program:arch:netctl",
+    "node": "wait-online/cancel",
+    "node_name": "cancel",
+    "depth": 2,
+    "parent_node": "wait-online",
+    "parent_program_real": true,
+    "parent_node_subject": "program:arch:netctl#wait-online",
+    "parent_node_active_claims": 2,
+    "own_card": {
+     "card": "arch-arm64/arch-arm64-2026-12-26/netctl",
+     "hits": [
+      {
+       "index": 119,
+       "depth": 2,
+       "parent": "wait-online",
+       "confirmed": false,
+       "has_help": false,
+       "source": "subhelp"
+      }
+     ]
+    },
+    "own_card_hits": 1,
+    "cross_family_card_nodes": {},
+    "cross_family": [],
+    "claim_values": [
+     {
+      "name": "cancel",
+      "depth": 2,
+      "parent": "wait-online",
+      "source": "subhelp",
+      "confirmed": false,
+      "has_help": false
+     },
+     {
+      "name": "cancel",
+      "depth": 2,
+      "parent": "wait-online",
+      "source": "subhelp",
+      "confirmed": false,
+      "has_help": false
+     }
+    ]
+   },
+   "claims": [
+    "sha256:6a5f7b1462281b2a496405762eedf8c8e21354cde1f6167ce0667b93ab558703",
+    "sha256:cba164baa2457803c004c329f6607a64193a3dd02f3dddafdde1071f07a1efe1"
+   ],
+   "claims_n": 2
+  },
+  {
+   "placeholder": "program:arch:netctl#wait-online/daemon-reexec",
+   "kind": "node",
+   "batch": "P103-2",
+   "class": "ambiguous_node",
+   "target": "program:arch:netctl#wait-online/daemon-reexec",
+   "decision": "promote",
+   "basis": "own_card",
+   "reason": "node in the programme's own card subcommands[] envelope (family arch, depth 2, parent wait-online, confirmed False): the card stores depth-2 nodes flat with a parent field and the inventory walk follows children[], so the node was missed; the node subject is the real node of the card",
+   "evidence": {
+    "kind": "node",
+    "program": "program:arch:netctl",
+    "node": "wait-online/daemon-reexec",
+    "node_name": "daemon-reexec",
+    "depth": 2,
+    "parent_node": "wait-online",
+    "parent_program_real": true,
+    "parent_node_subject": "program:arch:netctl#wait-online",
+    "parent_node_active_claims": 2,
+    "own_card": {
+     "card": "arch-arm64/arch-arm64-2026-12-26/netctl",
+     "hits": [
+      {
+       "index": 120,
+       "depth": 2,
+       "parent": "wait-online",
+       "confirmed": false,
+       "has_help": false,
+       "source": "subhelp"
+      }
+     ]
+    },
+    "own_card_hits": 1,
+    "cross_family_card_nodes": {},
+    "cross_family": [],
+    "claim_values": [
+     {
+      "name": "daemon-reexec",
+      "depth": 2,
+      "parent": "wait-online",
+      "source": "subhelp",
+      "confirmed": false,
+      "has_help": false
+     },
+     {
+      "name": "daemon-reexec",
+      "depth": 2,
+      "parent": "wait-online",
+      "source": "subhelp",
+      "confirmed": false,
+      "has_help": false
+     }
+    ]
+   },
+   "claims": [
+    "sha256:200f3d2c27875c096c8b7fb69e4f7a1f199ce84397a276389650faa4aa3dd3d0",
+    "sha256:43782fe38b22406930c029bda29a75e1d9e06d34c852a80313cf0513fff11a3d"
+   ],
+   "claims_n": 2
+  },
+  {
+   "placeholder": "program:arch:netctl#wait-online/daemon-reload",
+   "kind": "node",
+   "batch": "P103-2",
+   "class": "ambiguous_node",
+   "target": "program:arch:netctl#wait-online/daemon-reload",
+   "decision": "promote",
+   "basis": "own_card",
+   "reason": "node in the programme's own card subcommands[] envelope (family arch, depth 2, parent wait-online, confirmed False): the card stores depth-2 nodes flat with a parent field and the inventory walk follows children[], so the node was missed; the node subject is the real node of the card",
+   "evidence": {
+    "kind": "node",
+    "program": "program:arch:netctl",
+    "node": "wait-online/daemon-reload",
+    "node_name": "daemon-reload",
+    "depth": 2,
+    "parent_node": "wait-online",
+    "parent_program_real": true,
+    "parent_node_subject": "program:arch:netctl#wait-online",
+    "parent_node_active_claims": 2,
+    "own_card": {
+     "card": "arch-arm64/arch-arm64-2026-12-26/netctl",
+     "hits": [
+      {
+       "index": 121,
+       "depth": 2,
+       "parent": "wait-online",
+       "confirmed": false,
+       "has_help": false,
+       "source": "subhelp"
+      }
+     ]
+    },
+    "own_card_hits": 1,
+    "cross_family_card_nodes": {},
+    "cross_family": [],
+    "claim_values": [
+     {
+      "name": "daemon-reload",
+      "depth": 2,
+      "parent": "wait-online",
+      "source": "subhelp",
+      "confirmed": false,
+      "has_help": false
+     },
+     {
+      "name": "daemon-reload",
+      "depth": 2,
+      "parent": "wait-online",
+      "source": "subhelp",
+      "confirmed": false,
+      "has_help": false
+     }
+    ]
+   },
+   "claims": [
+    "sha256:92ebf0e37406241c94bac3e5784766f5f370252634d9e0f34affbf800af03a52",
+    "sha256:ccffb4340de6e3024bd59f041ab35dc7010bb01adefbfe07a9f245a713818eee"
+   ],
+   "claims_n": 2
+  },
+  {
+   "placeholder": "program:arch:netctl#wait-online/emergency",
+   "kind": "node",
+   "batch": "P103-2",
+   "class": "ambiguous_node",
+   "target": "program:arch:netctl#wait-online/emergency",
+   "decision": "promote",
+   "basis": "own_card",
+   "reason": "node in the programme's own card subcommands[] envelope (family arch, depth 2, parent wait-online, confirmed False): the card stores depth-2 nodes flat with a parent field and the inventory walk follows children[], so the node was missed; the node subject is the real node of the card",
+   "evidence": {
+    "kind": "node",
+    "program": "program:arch:netctl",
+    "node": "wait-online/emergency",
+    "node_name": "emergency",
+    "depth": 2,
+    "parent_node": "wait-online",
+    "parent_program_real": true,
+    "parent_node_subject": "program:arch:netctl#wait-online",
+    "parent_node_active_claims": 2,
+    "own_card": {
+     "card": "arch-arm64/arch-arm64-2026-12-26/netctl",
+     "hits": [
+      {
+       "index": 122,
+       "depth": 2,
+       "parent": "wait-online",
+       "confirmed": false,
+       "has_help": false,
+       "source": "subhelp"
+      }
+     ]
+    },
+    "own_card_hits": 1,
+    "cross_family_card_nodes": {},
+    "cross_family": [],
+    "claim_values": [
+     {
+      "name": "emergency",
+      "depth": 2,
+      "parent": "wait-online",
+      "source": "subhelp",
+      "confirmed": false,
+      "has_help": false
+     },
+     {
+      "name": "emergency",
+      "depth": 2,
+      "parent": "wait-online",
+      "source": "subhelp",
+      "confirmed": false,
+      "has_help": false
+     }
+    ]
+   },
+   "claims": [
+    "sha256:02118bd7a091ae3ea9387867c3887d352b98da3aedecc137160b065dfdb849ac",
+    "sha256:529a6a8dda82c2acf4b7dbe2d3e036eed1ea6e41a2f7c6b1715a8e5c92dc7767"
+   ],
+   "claims_n": 2
+  },
+  {
+   "placeholder": "program:arch:netctl#wait-online/is-system-running",
+   "kind": "node",
+   "batch": "P103-2",
+   "class": "ambiguous_node",
+   "target": "program:arch:netctl#wait-online/is-system-running",
+   "decision": "promote",
+   "basis": "own_card",
+   "reason": "node in the programme's own card subcommands[] envelope (family arch, depth 2, parent wait-online, confirmed False): the card stores depth-2 nodes flat with a parent field and the inventory walk follows children[], so the node was missed; the node subject is the real node of the card",
+   "evidence": {
+    "kind": "node",
+    "program": "program:arch:netctl",
+    "node": "wait-online/is-system-running",
+    "node_name": "is-system-running",
+    "depth": 2,
+    "parent_node": "wait-online",
+    "parent_program_real": true,
+    "parent_node_subject": "program:arch:netctl#wait-online",
+    "parent_node_active_claims": 2,
+    "own_card": {
+     "card": "arch-arm64/arch-arm64-2026-12-26/netctl",
+     "hits": [
+      {
+       "index": 123,
+       "depth": 2,
+       "parent": "wait-online",
+       "confirmed": false,
+       "has_help": false,
+       "source": "subhelp"
+      }
+     ]
+    },
+    "own_card_hits": 1,
+    "cross_family_card_nodes": {},
+    "cross_family": [],
+    "claim_values": [
+     {
+      "name": "is-system-running",
+      "depth": 2,
+      "parent": "wait-online",
+      "source": "subhelp",
+      "confirmed": false,
+      "has_help": false
+     },
+     {
+      "name": "is-system-running",
+      "depth": 2,
+      "parent": "wait-online",
+      "source": "subhelp",
+      "confirmed": false,
+      "has_help": false
+     }
+    ]
+   },
+   "claims": [
+    "sha256:a7d650e9697c5b277c74f0261efe6aabc37b8f4a0af98aa3e5fda075ffe9543a",
+    "sha256:b7ce0e9ba7aaafa2a0aad832a35ac22da08f52f7bf8478cafced0d6b36b4ff14"
+   ],
+   "claims_n": 2
+  },
+  {
+   "placeholder": "program:arch:netctl#wait-online/kexec",
+   "kind": "node",
+   "batch": "P103-2",
+   "class": "ambiguous_node",
+   "target": "program:arch:netctl#wait-online/kexec",
+   "decision": "promote",
+   "basis": "own_card",
+   "reason": "node in the programme's own card subcommands[] envelope (family arch, depth 2, parent wait-online, confirmed False): the card stores depth-2 nodes flat with a parent field and the inventory walk follows children[], so the node was missed; the node subject is the real node of the card",
+   "evidence": {
+    "kind": "node",
+    "program": "program:arch:netctl",
+    "node": "wait-online/kexec",
+    "node_name": "kexec",
+    "depth": 2,
+    "parent_node": "wait-online",
+    "parent_program_real": true,
+    "parent_node_subject": "program:arch:netctl#wait-online",
+    "parent_node_active_claims": 2,
+    "own_card": {
+     "card": "arch-arm64/arch-arm64-2026-12-26/netctl",
+     "hits": [
+      {
+       "index": 124,
+       "depth": 2,
+       "parent": "wait-online",
+       "confirmed": false,
+       "has_help": false,
+       "source": "subhelp"
+      }
+     ]
+    },
+    "own_card_hits": 1,
+    "cross_family_card_nodes": {},
+    "cross_family": [],
+    "claim_values": [
+     {
+      "name": "kexec",
+      "depth": 2,
+      "parent": "wait-online",
+      "source": "subhelp",
+      "confirmed": false,
+      "has_help": false
+     },
+     {
+      "name": "kexec",
+      "depth": 2,
+      "parent": "wait-online",
+      "source": "subhelp",
+      "confirmed": false,
+      "has_help": false
+     }
+    ]
+   },
+   "claims": [
+    "sha256:5731a36a32872cacbe073dd6b7ad1a0ecc9f33c197f65f759b7eb611f2109747",
+    "sha256:85286430b19a38f95f1d63fa10e80205f027663c01ba20f750b5a571e460b4b7"
+   ],
+   "claims_n": 2
+  },
+  {
+   "placeholder": "program:arch:netctl#wait-online/list-jobs",
+   "kind": "node",
+   "batch": "P103-2",
+   "class": "ambiguous_node",
+   "target": "program:arch:netctl#wait-online/list-jobs",
+   "decision": "promote",
+   "basis": "own_card",
+   "reason": "node in the programme's own card subcommands[] envelope (family arch, depth 2, parent wait-online, confirmed False): the card stores depth-2 nodes flat with a parent field and the inventory walk follows children[], so the node was missed; the node subject is the real node of the card",
+   "evidence": {
+    "kind": "node",
+    "program": "program:arch:netctl",
+    "node": "wait-online/list-jobs",
+    "node_name": "list-jobs",
+    "depth": 2,
+    "parent_node": "wait-online",
+    "parent_program_real": true,
+    "parent_node_subject": "program:arch:netctl#wait-online",
+    "parent_node_active_claims": 2,
+    "own_card": {
+     "card": "arch-arm64/arch-arm64-2026-12-26/netctl",
+     "hits": [
+      {
+       "index": 125,
+       "depth": 2,
+       "parent": "wait-online",
+       "confirmed": false,
+       "has_help": false,
+       "source": "subhelp"
+      }
+     ]
+    },
+    "own_card_hits": 1,
+    "cross_family_card_nodes": {},
+    "cross_family": [],
+    "claim_values": [
+     {
+      "name": "list-jobs",
+      "depth": 2,
+      "parent": "wait-online",
+      "source": "subhelp",
+      "confirmed": false,
+      "has_help": false
+     },
+     {
+      "name": "list-jobs",
+      "depth": 2,
+      "parent": "wait-online",
+      "source": "subhelp",
+      "confirmed": false,
+      "has_help": false
+     }
+    ]
+   },
+   "claims": [
+    "sha256:7ec43e87babc62b431d4341dc059f73ba04881ee6788fce8232932c9655f9576",
+    "sha256:b071d70e8f808fbfc6807c8cd350e020d7cb937f26d776fb382d267d10131f9c"
+   ],
+   "claims_n": 2
+  },
+  {
+   "placeholder": "program:arch:netctl#wait-online/list-machines",
+   "kind": "node",
+   "batch": "P103-2",
+   "class": "ambiguous_node",
+   "target": "program:arch:netctl#wait-online/list-machines",
+   "decision": "promote",
+   "basis": "own_card",
+   "reason": "node in the programme's own card subcommands[] envelope (family arch, depth 2, parent wait-online, confirmed False): the card stores depth-2 nodes flat with a parent field and the inventory walk follows children[], so the node was missed; the node subject is the real node of the card",
+   "evidence": {
+    "kind": "node",
+    "program": "program:arch:netctl",
+    "node": "wait-online/list-machines",
+    "node_name": "list-machines",
+    "depth": 2,
+    "parent_node": "wait-online",
+    "parent_program_real": true,
+    "parent_node_subject": "program:arch:netctl#wait-online",
+    "parent_node_active_claims": 2,
+    "own_card": {
+     "card": "arch-arm64/arch-arm64-2026-12-26/netctl",
+     "hits": [
+      {
+       "index": 126,
+       "depth": 2,
+       "parent": "wait-online",
+       "confirmed": false,
+       "has_help": false,
+       "source": "subhelp"
+      }
+     ]
+    },
+    "own_card_hits": 1,
+    "cross_family_card_nodes": {},
+    "cross_family": [],
+    "claim_values": [
+     {
+      "name": "list-machines",
+      "depth": 2,
+      "parent": "wait-online",
+      "source": "subhelp",
+      "confirmed": false,
+      "has_help": false
+     },
+     {
+      "name": "list-machines",
+      "depth": 2,
+      "parent": "wait-online",
+      "source": "subhelp",
+      "confirmed": false,
+      "has_help": false
+     }
+    ]
+   },
+   "claims": [
+    "sha256:5f3ba2a3ea8d9153ac19149b8343ecf615d2e3bfafa442aa4169baa09b8a1bfb",
+    "sha256:633d4ea1cec57132c0b9f123f05ff2812147f97b8eaf94df6e22e26c54b9677d"
+   ],
+   "claims_n": 2
+  },
+  {
+   "placeholder": "program:arch:netctl#wait-online/list-unit-files",
+   "kind": "node",
+   "batch": "P103-2",
+   "class": "ambiguous_node",
+   "target": "program:arch:netctl#wait-online/list-unit-files",
+   "decision": "promote",
+   "basis": "own_card",
+   "reason": "node in the programme's own card subcommands[] envelope (family arch, depth 2, parent wait-online, confirmed False): the card stores depth-2 nodes flat with a parent field and the inventory walk follows children[], so the node was missed; the node subject is the real node of the card",
+   "evidence": {
+    "kind": "node",
+    "program": "program:arch:netctl",
+    "node": "wait-online/list-unit-files",
+    "node_name": "list-unit-files",
+    "depth": 2,
+    "parent_node": "wait-online",
+    "parent_program_real": true,
+    "parent_node_subject": "program:arch:netctl#wait-online",
+    "parent_node_active_claims": 2,
+    "own_card": {
+     "card": "arch-arm64/arch-arm64-2026-12-26/netctl",
+     "hits": [
+      {
+       "index": 127,
+       "depth": 2,
+       "parent": "wait-online",
+       "confirmed": false,
+       "has_help": false,
+       "source": "subhelp"
+      }
+     ]
+    },
+    "own_card_hits": 1,
+    "cross_family_card_nodes": {},
+    "cross_family": [],
+    "claim_values": [
+     {
+      "name": "list-unit-files",
+      "depth": 2,
+      "parent": "wait-online",
+      "source": "subhelp",
+      "confirmed": false,
+      "has_help": false
+     },
+     {
+      "name": "list-unit-files",
+      "depth": 2,
+      "parent": "wait-online",
+      "source": "subhelp",
+      "confirmed": false,
+      "has_help": false
+     }
+    ]
+   },
+   "claims": [
+    "sha256:3f723eba7292938b7f5213db05305f34744b3a34cc6e8ecfc7cf24f01ebcf084",
+    "sha256:ab162706c67458a20419eaad347f48afd44968cb8cc8191eff1740287bba4c97"
+   ],
+   "claims_n": 2
+  },
+  {
+   "placeholder": "program:arch:netctl#wait-online/log-level",
+   "kind": "node",
+   "batch": "P103-2",
+   "class": "ambiguous_node",
+   "target": "program:arch:netctl#wait-online/log-level",
+   "decision": "promote",
+   "basis": "own_card",
+   "reason": "node in the programme's own card subcommands[] envelope (family arch, depth 2, parent wait-online, confirmed False): the card stores depth-2 nodes flat with a parent field and the inventory walk follows children[], so the node was missed; the node subject is the real node of the card",
+   "evidence": {
+    "kind": "node",
+    "program": "program:arch:netctl",
+    "node": "wait-online/log-level",
+    "node_name": "log-level",
+    "depth": 2,
+    "parent_node": "wait-online",
+    "parent_program_real": true,
+    "parent_node_subject": "program:arch:netctl#wait-online",
+    "parent_node_active_claims": 2,
+    "own_card": {
+     "card": "arch-arm64/arch-arm64-2026-12-26/netctl",
+     "hits": [
+      {
+       "index": 128,
+       "depth": 2,
+       "parent": "wait-online",
+       "confirmed": false,
+       "has_help": false,
+       "source": "subhelp"
+      }
+     ]
+    },
+    "own_card_hits": 1,
+    "cross_family_card_nodes": {},
+    "cross_family": [],
+    "claim_values": [
+     {
+      "name": "log-level",
+      "depth": 2,
+      "parent": "wait-online",
+      "source": "subhelp",
+      "confirmed": false,
+      "has_help": false
+     },
+     {
+      "name": "log-level",
+      "depth": 2,
+      "parent": "wait-online",
+      "source": "subhelp",
+      "confirmed": false,
+      "has_help": false
+     }
+    ]
+   },
+   "claims": [
+    "sha256:34eb91a9a63d1c7bfaa725bbb8bfa581812df36c0835b631f779ba1a7e223db2",
+    "sha256:3e37d261f3e553ad0fc528382850fa2a424f5378b135f6e0edf84b09c6b8fcbd"
+   ],
+   "claims_n": 2
+  },
+  {
+   "placeholder": "program:arch:netctl#wait-online/log-target",
+   "kind": "node",
+   "batch": "P103-2",
+   "class": "ambiguous_node",
+   "target": "program:arch:netctl#wait-online/log-target",
+   "decision": "promote",
+   "basis": "own_card",
+   "reason": "node in the programme's own card subcommands[] envelope (family arch, depth 2, parent wait-online, confirmed False): the card stores depth-2 nodes flat with a parent field and the inventory walk follows children[], so the node was missed; the node subject is the real node of the card",
+   "evidence": {
+    "kind": "node",
+    "program": "program:arch:netctl",
+    "node": "wait-online/log-target",
+    "node_name": "log-target",
+    "depth": 2,
+    "parent_node": "wait-online",
+    "parent_program_real": true,
+    "parent_node_subject": "program:arch:netctl#wait-online",
+    "parent_node_active_claims": 2,
+    "own_card": {
+     "card": "arch-arm64/arch-arm64-2026-12-26/netctl",
+     "hits": [
+      {
+       "index": 129,
+       "depth": 2,
+       "parent": "wait-online",
+       "confirmed": false,
+       "has_help": false,
+       "source": "subhelp"
+      }
+     ]
+    },
+    "own_card_hits": 1,
+    "cross_family_card_nodes": {},
+    "cross_family": [],
+    "claim_values": [
+     {
+      "name": "log-target",
+      "depth": 2,
+      "parent": "wait-online",
+      "source": "subhelp",
+      "confirmed": false,
+      "has_help": false
+     },
+     {
+      "name": "log-target",
+      "depth": 2,
+      "parent": "wait-online",
+      "source": "subhelp",
+      "confirmed": false,
+      "has_help": false
+     }
+    ]
+   },
+   "claims": [
+    "sha256:2edb09e016dcc35c397d43f2003a2189d1f368513f5dffd0e09775bfc50460f2",
+    "sha256:b4803de517cd2a9086cfa6c7fc01f84c19aa447cc42c83e6cefa25fac90ab987"
+   ],
+   "claims_n": 2
+  },
+  {
+   "placeholder": "program:arch:netctl#wait-online/rescue",
+   "kind": "node",
+   "batch": "P103-2",
+   "class": "ambiguous_node",
+   "target": "program:arch:netctl#wait-online/rescue",
+   "decision": "promote",
+   "basis": "own_card",
+   "reason": "node in the programme's own card subcommands[] envelope (family arch, depth 2, parent wait-online, confirmed False): the card stores depth-2 nodes flat with a parent field and the inventory walk follows children[], so the node was missed; the node subject is the real node of the card",
+   "evidence": {
+    "kind": "node",
+    "program": "program:arch:netctl",
+    "node": "wait-online/rescue",
+    "node_name": "rescue",
+    "depth": 2,
+    "parent_node": "wait-online",
+    "parent_program_real": true,
+    "parent_node_subject": "program:arch:netctl#wait-online",
+    "parent_node_active_claims": 2,
+    "own_card": {
+     "card": "arch-arm64/arch-arm64-2026-12-26/netctl",
+     "hits": [
+      {
+       "index": 130,
+       "depth": 2,
+       "parent": "wait-online",
+       "confirmed": false,
+       "has_help": false,
+       "source": "subhelp"
+      }
+     ]
+    },
+    "own_card_hits": 1,
+    "cross_family_card_nodes": {},
+    "cross_family": [],
+    "claim_values": [
+     {
+      "name": "rescue",
+      "depth": 2,
+      "parent": "wait-online",
+      "source": "subhelp",
+      "confirmed": false,
+      "has_help": false
+     },
+     {
+      "name": "rescue",
+      "depth": 2,
+      "parent": "wait-online",
+      "source": "subhelp",
+      "confirmed": false,
+      "has_help": false
+     }
+    ]
+   },
+   "claims": [
+    "sha256:121307cc1fc004dc23e3c56deec8f193575b1ac8ce6cc4df87b8a691aa6a6902",
+    "sha256:bee9f7ecd971c539e97b97c9aba96aba97bcfcba7573a99b05d43db28c0db53a"
+   ],
+   "claims_n": 2
+  },
+  {
+   "placeholder": "program:arch:netctl#wait-online/service-watchdogs",
+   "kind": "node",
+   "batch": "P103-2",
+   "class": "ambiguous_node",
+   "target": "program:arch:netctl#wait-online/service-watchdogs",
+   "decision": "promote",
+   "basis": "own_card",
+   "reason": "node in the programme's own card subcommands[] envelope (family arch, depth 2, parent wait-online, confirmed False): the card stores depth-2 nodes flat with a parent field and the inventory walk follows children[], so the node was missed; the node subject is the real node of the card",
+   "evidence": {
+    "kind": "node",
+    "program": "program:arch:netctl",
+    "node": "wait-online/service-watchdogs",
+    "node_name": "service-watchdogs",
+    "depth": 2,
+    "parent_node": "wait-online",
+    "parent_program_real": true,
+    "parent_node_subject": "program:arch:netctl#wait-online",
+    "parent_node_active_claims": 2,
+    "own_card": {
+     "card": "arch-arm64/arch-arm64-2026-12-26/netctl",
+     "hits": [
+      {
+       "index": 131,
+       "depth": 2,
+       "parent": "wait-online",
+       "confirmed": false,
+       "has_help": false,
+       "source": "subhelp"
+      }
+     ]
+    },
+    "own_card_hits": 1,
+    "cross_family_card_nodes": {},
+    "cross_family": [],
+    "claim_values": [
+     {
+      "name": "service-watchdogs",
+      "depth": 2,
+      "parent": "wait-online",
+      "source": "subhelp",
+      "confirmed": false,
+      "has_help": false
+     },
+     {
+      "name": "service-watchdogs",
+      "depth": 2,
+      "parent": "wait-online",
+      "source": "subhelp",
+      "confirmed": false,
+      "has_help": false
+     }
+    ]
+   },
+   "claims": [
+    "sha256:4f990801dca4ca50bf2d7030bdb65552cbdf63f6e1245d6358e142a3c5e34ec7",
+    "sha256:aa53de38f8cbee24b1f87c9be8341811ed2f368270afc4f1e67b94ecdd7153c6"
+   ],
+   "claims_n": 2
+  },
+  {
+   "placeholder": "program:arch:netctl#wait-online/set-environment",
+   "kind": "node",
+   "batch": "P103-2",
+   "class": "ambiguous_node",
+   "target": "program:arch:netctl#wait-online/set-environment",
+   "decision": "promote",
+   "basis": "own_card",
+   "reason": "node in the programme's own card subcommands[] envelope (family arch, depth 2, parent wait-online, confirmed False): the card stores depth-2 nodes flat with a parent field and the inventory walk follows children[], so the node was missed; the node subject is the real node of the card",
+   "evidence": {
+    "kind": "node",
+    "program": "program:arch:netctl",
+    "node": "wait-online/set-environment",
+    "node_name": "set-environment",
+    "depth": 2,
+    "parent_node": "wait-online",
+    "parent_program_real": true,
+    "parent_node_subject": "program:arch:netctl#wait-online",
+    "parent_node_active_claims": 2,
+    "own_card": {
+     "card": "arch-arm64/arch-arm64-2026-12-26/netctl",
+     "hits": [
+      {
+       "index": 132,
+       "depth": 2,
+       "parent": "wait-online",
+       "confirmed": false,
+       "has_help": false,
+       "source": "subhelp"
+      }
+     ]
+    },
+    "own_card_hits": 1,
+    "cross_family_card_nodes": {},
+    "cross_family": [],
+    "claim_values": [
+     {
+      "name": "set-environment",
+      "depth": 2,
+      "parent": "wait-online",
+      "source": "subhelp",
+      "confirmed": false,
+      "has_help": false
+     },
+     {
+      "name": "set-environment",
+      "depth": 2,
+      "parent": "wait-online",
+      "source": "subhelp",
+      "confirmed": false,
+      "has_help": false
+     }
+    ]
+   },
+   "claims": [
+    "sha256:4a5e86b77bc85ffda79cf40ab2867c9005c304e7c23b9ef88e12a4476143629c",
+    "sha256:96c46386b8b4f0d8df27e2f488490e49ac407e6d3de340b1659646a2e7d99f2d"
+   ],
+   "claims_n": 2
+  },
+  {
+   "placeholder": "program:arch:netctl#wait-online/show-environment",
+   "kind": "node",
+   "batch": "P103-2",
+   "class": "ambiguous_node",
+   "target": "program:arch:netctl#wait-online/show-environment",
+   "decision": "promote",
+   "basis": "own_card",
+   "reason": "node in the programme's own card subcommands[] envelope (family arch, depth 2, parent wait-online, confirmed False): the card stores depth-2 nodes flat with a parent field and the inventory walk follows children[], so the node was missed; the node subject is the real node of the card",
+   "evidence": {
+    "kind": "node",
+    "program": "program:arch:netctl",
+    "node": "wait-online/show-environment",
+    "node_name": "show-environment",
+    "depth": 2,
+    "parent_node": "wait-online",
+    "parent_program_real": true,
+    "parent_node_subject": "program:arch:netctl#wait-online",
+    "parent_node_active_claims": 2,
+    "own_card": {
+     "card": "arch-arm64/arch-arm64-2026-12-26/netctl",
+     "hits": [
+      {
+       "index": 133,
+       "depth": 2,
+       "parent": "wait-online",
+       "confirmed": false,
+       "has_help": false,
+       "source": "subhelp"
+      }
+     ]
+    },
+    "own_card_hits": 1,
+    "cross_family_card_nodes": {},
+    "cross_family": [],
+    "claim_values": [
+     {
+      "name": "show-environment",
+      "depth": 2,
+      "parent": "wait-online",
+      "source": "subhelp",
+      "confirmed": false,
+      "has_help": false
+     },
+     {
+      "name": "show-environment",
+      "depth": 2,
+      "parent": "wait-online",
+      "source": "subhelp",
+      "confirmed": false,
+      "has_help": false
+     }
+    ]
+   },
+   "claims": [
+    "sha256:2c6b8a075a13be3bf1f763123f70a40df38ff64c7949c1a791775abda66474db",
+    "sha256:3d770ff854c64cae4dc1872b8f972f79aff860b454da68b90f866530a3ffc6e7"
+   ],
+   "claims_n": 2
+  },
+  {
+   "placeholder": "program:arch:netctl#wait-online/soft-reboot",
+   "kind": "node",
+   "batch": "P103-2",
+   "class": "ambiguous_node",
+   "target": "program:arch:netctl#wait-online/soft-reboot",
+   "decision": "promote",
+   "basis": "own_card",
+   "reason": "node in the programme's own card subcommands[] envelope (family arch, depth 2, parent wait-online, confirmed False): the card stores depth-2 nodes flat with a parent field and the inventory walk follows children[], so the node was missed; the node subject is the real node of the card",
+   "evidence": {
+    "kind": "node",
+    "program": "program:arch:netctl",
+    "node": "wait-online/soft-reboot",
+    "node_name": "soft-reboot",
+    "depth": 2,
+    "parent_node": "wait-online",
+    "parent_program_real": true,
+    "parent_node_subject": "program:arch:netctl#wait-online",
+    "parent_node_active_claims": 2,
+    "own_card": {
+     "card": "arch-arm64/arch-arm64-2026-12-26/netctl",
+     "hits": [
+      {
+       "index": 134,
+       "depth": 2,
+       "parent": "wait-online",
+       "confirmed": false,
+       "has_help": false,
+       "source": "subhelp"
+      }
+     ]
+    },
+    "own_card_hits": 1,
+    "cross_family_card_nodes": {},
+    "cross_family": [],
+    "claim_values": [
+     {
+      "name": "soft-reboot",
+      "depth": 2,
+      "parent": "wait-online",
+      "source": "subhelp",
+      "confirmed": false,
+      "has_help": false
+     },
+     {
+      "name": "soft-reboot",
+      "depth": 2,
+      "parent": "wait-online",
+      "source": "subhelp",
+      "confirmed": false,
+      "has_help": false
+     }
+    ]
+   },
+   "claims": [
+    "sha256:3091645444e909116785aa454766ec1d47244bd2a8ec71a58f8b6cf74ae1a80d",
+    "sha256:63873bfac0e60974ce7936f446447a598a03ab1e4db5b5b092dd13609f1cfa81"
+   ],
+   "claims_n": 2
+  },
+  {
+   "placeholder": "program:arch:netctl#wait-online/switch-root",
+   "kind": "node",
+   "batch": "P103-2",
+   "class": "ambiguous_node",
+   "target": "program:arch:netctl#wait-online/switch-root",
+   "decision": "promote",
+   "basis": "own_card",
+   "reason": "node in the programme's own card subcommands[] envelope (family arch, depth 2, parent wait-online, confirmed False): the card stores depth-2 nodes flat with a parent field and the inventory walk follows children[], so the node was missed; the node subject is the real node of the card",
+   "evidence": {
+    "kind": "node",
+    "program": "program:arch:netctl",
+    "node": "wait-online/switch-root",
+    "node_name": "switch-root",
+    "depth": 2,
+    "parent_node": "wait-online",
+    "parent_program_real": true,
+    "parent_node_subject": "program:arch:netctl#wait-online",
+    "parent_node_active_claims": 2,
+    "own_card": {
+     "card": "arch-arm64/arch-arm64-2026-12-26/netctl",
+     "hits": [
+      {
+       "index": 135,
+       "depth": 2,
+       "parent": "wait-online",
+       "confirmed": false,
+       "has_help": false,
+       "source": "subhelp"
+      }
+     ]
+    },
+    "own_card_hits": 1,
+    "cross_family_card_nodes": {},
+    "cross_family": [],
+    "claim_values": [
+     {
+      "name": "switch-root",
+      "depth": 2,
+      "parent": "wait-online",
+      "source": "subhelp",
+      "confirmed": false,
+      "has_help": false
+     },
+     {
+      "name": "switch-root",
+      "depth": 2,
+      "parent": "wait-online",
+      "source": "subhelp",
+      "confirmed": false,
+      "has_help": false
+     }
+    ]
+   },
+   "claims": [
+    "sha256:26deb92d499fd0e876f85486712d75c27cd95f6624a0f264bcdcd59deaa9ef0e",
+    "sha256:ca53ddbfda9ace785d369e05c174bfadc12c492bd272c77414b09e6f4dd07f1d"
+   ],
+   "claims_n": 2
+  },
+  {
+   "placeholder": "program:nixos:git#archimport",
+   "kind": "node",
+   "batch": "P103-2",
+   "class": "ambiguous_node",
+   "target": "program:nixos:git#archimport",
+   "decision": "promote",
+   "basis": "cross_family_card_nodes",
+   "reason": "node is a real node of the same programme in 3 other families (alpine, arch, gentoo, card nodes) and in the parent programme's own probe list; the nixos git card captured only a subset of nodes; promote to the node subject",
+   "evidence": {
+    "kind": "node",
+    "program": "program:nixos:git",
+    "node": "archimport",
+    "node_name": "archimport",
+    "depth": 1,
+    "parent_node": null,
+    "parent_program_real": true,
+    "parent_node_subject": null,
+    "parent_node_active_claims": null,
+    "own_card": {
+     "card": "nixos-26.11-arm64/nixos-26.11-arm64-2026-12-26/git",
+     "hits": []
+    },
+    "own_card_hits": 0,
+    "cross_family_card_nodes": {
+     "alpine": 1,
+     "arch": 1,
+     "gentoo": 1
+    },
+    "cross_family": [
+     "alpine",
+     "arch",
+     "gentoo"
+    ],
+    "claim_values": [
+     {
+      "name": "archimport",
+      "depth": 1,
+      "parent": null,
+      "source": "subhelp",
+      "confirmed": false,
+      "has_help": false
+     }
+    ]
+   },
+   "claims": [
+    "sha256:af3b3f7a2148671851edfa78cc642d4af1dc28b912e03794264b7256b294d25d"
+   ],
+   "claims_n": 1
+  },
+  {
+   "placeholder": "program:nixos:git#cvsimport",
+   "kind": "node",
+   "batch": "P103-2",
+   "class": "ambiguous_node",
+   "target": "program:nixos:git#cvsimport",
+   "decision": "promote",
+   "basis": "cross_family_card_nodes",
+   "reason": "node is a real node of the same programme in 2 other families (arch, gentoo, card nodes) and in the parent programme's own probe list; the nixos git card captured only a subset of nodes; promote to the node subject",
+   "evidence": {
+    "kind": "node",
+    "program": "program:nixos:git",
+    "node": "cvsimport",
+    "node_name": "cvsimport",
+    "depth": 1,
+    "parent_node": null,
+    "parent_program_real": true,
+    "parent_node_subject": null,
+    "parent_node_active_claims": null,
+    "own_card": {
+     "card": "nixos-26.11-arm64/nixos-26.11-arm64-2026-12-26/git",
+     "hits": []
+    },
+    "own_card_hits": 0,
+    "cross_family_card_nodes": {
+     "arch": 1,
+     "gentoo": 1
+    },
+    "cross_family": [
+     "arch",
+     "gentoo"
+    ],
+    "claim_values": [
+     {
+      "name": "cvsimport",
+      "depth": 1,
+      "parent": null,
+      "source": "subhelp",
+      "confirmed": false,
+      "has_help": false
+     }
+    ]
+   },
+   "claims": [
+    "sha256:d7ef9d5d05acbbc9251f5cb4e8c75f35fffb9b5c293fcc2aefac60b03ed8b421"
+   ],
+   "claims_n": 1
+  },
+  {
+   "placeholder": "program:nixos:git#cvsserver",
+   "kind": "node",
+   "batch": "P103-2",
+   "class": "ambiguous_node",
+   "target": "program:nixos:git#cvsserver",
+   "decision": "promote",
+   "basis": "cross_family_card_nodes",
+   "reason": "node is a real node of the same programme in 3 other families (arch, gentoo, macos, card nodes) and in the parent programme's own probe list; the nixos git card captured only a subset of nodes; promote to the node subject",
+   "evidence": {
+    "kind": "node",
+    "program": "program:nixos:git",
+    "node": "cvsserver",
+    "node_name": "cvsserver",
+    "depth": 1,
+    "parent_node": null,
+    "parent_program_real": true,
+    "parent_node_subject": null,
+    "parent_node_active_claims": null,
+    "own_card": {
+     "card": "nixos-26.11-arm64/nixos-26.11-arm64-2026-12-26/git",
+     "hits": []
+    },
+    "own_card_hits": 0,
+    "cross_family_card_nodes": {
+     "arch": 1,
+     "gentoo": 1,
+     "macos": 1
+    },
+    "cross_family": [
+     "arch",
+     "gentoo",
+     "macos"
+    ],
+    "claim_values": [
+     {
+      "name": "cvsserver",
+      "depth": 1,
+      "parent": null,
+      "source": "subhelp",
+      "confirmed": false,
+      "has_help": false
+     }
+    ]
+   },
+   "claims": [
+    "sha256:b1d933d2c0286ebc42d59e7544200f27e5e8a177b88f3efc160984601950a301"
+   ],
+   "claims_n": 1
+  },
+  {
+   "placeholder": "program:nixos:git#filter-branch",
+   "kind": "node",
+   "batch": "P103-2",
+   "class": "ambiguous_node",
+   "target": "program:nixos:git#filter-branch",
+   "decision": "promote",
+   "basis": "cross_family_card_nodes",
+   "reason": "node is a real node of the same programme in 8 other families (alpine, arch, debian, fedora, gentoo, macos, opensuse, ubuntu, card nodes) and in the parent programme's own probe list; the nixos git card captured only a subset of nodes; promote to the node subject",
+   "evidence": {
+    "kind": "node",
+    "program": "program:nixos:git",
+    "node": "filter-branch",
+    "node_name": "filter-branch",
+    "depth": 1,
+    "parent_node": null,
+    "parent_program_real": true,
+    "parent_node_subject": null,
+    "parent_node_active_claims": null,
+    "own_card": {
+     "card": "nixos-26.11-arm64/nixos-26.11-arm64-2026-12-26/git",
+     "hits": []
+    },
+    "own_card_hits": 0,
+    "cross_family_card_nodes": {
+     "alpine": 1,
+     "arch": 1,
+     "debian": 1,
+     "fedora": 1,
+     "gentoo": 1,
+     "macos": 1,
+     "opensuse": 1,
+     "ubuntu": 1
+    },
+    "cross_family": [
+     "alpine",
+     "arch",
+     "debian",
+     "fedora",
+     "gentoo",
+     "macos",
+     "opensuse",
+     "ubuntu"
+    ],
+    "claim_values": [
+     {
+      "name": "filter-branch",
+      "depth": 1,
+      "parent": null,
+      "source": "subhelp",
+      "confirmed": false,
+      "has_help": false
+     }
+    ]
+   },
+   "claims": [
+    "sha256:036215891a7300c2326f3edb35378caaf0c741c58325312224aa91b74083d7a6"
+   ],
+   "claims_n": 1
+  },
+  {
+   "placeholder": "program:nixos:git#gui--askpass",
+   "kind": "node",
+   "batch": "P103-2",
+   "class": "ambiguous_node",
+   "target": "program:nixos:git#gui--askpass",
+   "decision": "promote",
+   "basis": "cross_family_card_nodes",
+   "reason": "node is a real node of the same programme in 2 other families (arch, macos, card nodes) and in the parent programme's own probe list; the nixos git card captured only a subset of nodes; promote to the node subject",
+   "evidence": {
+    "kind": "node",
+    "program": "program:nixos:git",
+    "node": "gui--askpass",
+    "node_name": "gui--askpass",
+    "depth": 1,
+    "parent_node": null,
+    "parent_program_real": true,
+    "parent_node_subject": null,
+    "parent_node_active_claims": null,
+    "own_card": {
+     "card": "nixos-26.11-arm64/nixos-26.11-arm64-2026-12-26/git",
+     "hits": []
+    },
+    "own_card_hits": 0,
+    "cross_family_card_nodes": {
+     "arch": 1,
+     "macos": 1
+    },
+    "cross_family": [
+     "arch",
+     "macos"
+    ],
+    "claim_values": [
+     {
+      "name": "gui--askpass",
+      "depth": 1,
+      "parent": null,
+      "source": "subhelp",
+      "confirmed": false,
+      "has_help": false
+     }
+    ]
+   },
+   "claims": [
+    "sha256:dddd2695f374456e3b054c31390bf6c5ab068a6aadf513816d11ead05b50499e"
+   ],
+   "claims_n": 1
+  },
+  {
+   "placeholder": "program:nixos:git#gui--askyesno",
+   "kind": "node",
+   "batch": "P103-2",
+   "class": "ambiguous_node",
+   "target": "program:nixos:git#gui--askyesno",
+   "decision": "promote",
+   "basis": "cross_family_card_nodes",
+   "reason": "node is a real node of the same programme in 3 other families (alpine, arch, macos, card nodes) and in the parent programme's own probe list; the nixos git card captured only a subset of nodes; promote to the node subject",
+   "evidence": {
+    "kind": "node",
+    "program": "program:nixos:git",
+    "node": "gui--askyesno",
+    "node_name": "gui--askyesno",
+    "depth": 1,
+    "parent_node": null,
+    "parent_program_real": true,
+    "parent_node_subject": null,
+    "parent_node_active_claims": null,
+    "own_card": {
+     "card": "nixos-26.11-arm64/nixos-26.11-arm64-2026-12-26/git",
+     "hits": []
+    },
+    "own_card_hits": 0,
+    "cross_family_card_nodes": {
+     "alpine": 1,
+     "arch": 1,
+     "macos": 1
+    },
+    "cross_family": [
+     "alpine",
+     "arch",
+     "macos"
+    ],
+    "claim_values": [
+     {
+      "name": "gui--askyesno",
+      "depth": 1,
+      "parent": null,
+      "source": "subhelp",
+      "confirmed": false,
+      "has_help": false
+     }
+    ]
+   },
+   "claims": [
+    "sha256:9ac2dc162471d646570d804ec03dba456d28af09078caf01fb408bd74eb1e160"
+   ],
+   "claims_n": 1
+  },
+  {
+   "placeholder": "program:nixos:git#http-fetch",
+   "kind": "node",
+   "batch": "P103-2",
+   "class": "ambiguous_node",
+   "target": "program:nixos:git#http-fetch",
+   "decision": "promote",
+   "basis": "cross_family_card_nodes",
+   "reason": "node is a real node of the same programme in 8 other families (alpine, arch, debian, fedora, gentoo, macos, opensuse, ubuntu, card nodes) and in the parent programme's own probe list; the nixos git card captured only a subset of nodes; promote to the node subject",
+   "evidence": {
+    "kind": "node",
+    "program": "program:nixos:git",
+    "node": "http-fetch",
+    "node_name": "http-fetch",
+    "depth": 1,
+    "parent_node": null,
+    "parent_program_real": true,
+    "parent_node_subject": null,
+    "parent_node_active_claims": null,
+    "own_card": {
+     "card": "nixos-26.11-arm64/nixos-26.11-arm64-2026-12-26/git",
+     "hits": []
+    },
+    "own_card_hits": 0,
+    "cross_family_card_nodes": {
+     "alpine": 1,
+     "arch": 1,
+     "debian": 1,
+     "fedora": 1,
+     "gentoo": 1,
+     "macos": 1,
+     "opensuse": 1,
+     "ubuntu": 1
+    },
+    "cross_family": [
+     "alpine",
+     "arch",
+     "debian",
+     "fedora",
+     "gentoo",
+     "macos",
+     "opensuse",
+     "ubuntu"
+    ],
+    "claim_values": [
+     {
+      "name": "http-fetch",
+      "depth": 1,
+      "parent": null,
+      "source": "subhelp",
+      "confirmed": false,
+      "has_help": false
+     }
+    ]
+   },
+   "claims": [
+    "sha256:c427a30b6eee3f990390c20e6a971456670f26c6b9258d05e41bbbb1142ca140"
+   ],
+   "claims_n": 1
+  },
+  {
+   "placeholder": "program:nixos:git#http-push",
+   "kind": "node",
+   "batch": "P103-2",
+   "class": "ambiguous_node",
+   "target": "program:nixos:git#http-push",
+   "decision": "promote",
+   "basis": "cross_family_card_nodes",
+   "reason": "node is a real node of the same programme in 8 other families (alpine, arch, debian, fedora, gentoo, macos, opensuse, ubuntu, card nodes) and in the parent programme's own probe list; the nixos git card captured only a subset of nodes; promote to the node subject",
+   "evidence": {
+    "kind": "node",
+    "program": "program:nixos:git",
+    "node": "http-push",
+    "node_name": "http-push",
+    "depth": 1,
+    "parent_node": null,
+    "parent_program_real": true,
+    "parent_node_subject": null,
+    "parent_node_active_claims": null,
+    "own_card": {
+     "card": "nixos-26.11-arm64/nixos-26.11-arm64-2026-12-26/git",
+     "hits": []
+    },
+    "own_card_hits": 0,
+    "cross_family_card_nodes": {
+     "alpine": 1,
+     "arch": 1,
+     "debian": 1,
+     "fedora": 1,
+     "gentoo": 1,
+     "macos": 1,
+     "opensuse": 1,
+     "ubuntu": 1
+    },
+    "cross_family": [
+     "alpine",
+     "arch",
+     "debian",
+     "fedora",
+     "gentoo",
+     "macos",
+     "opensuse",
+     "ubuntu"
+    ],
+    "claim_values": [
+     {
+      "name": "http-push",
+      "depth": 1,
+      "parent": null,
+      "source": "subhelp",
+      "confirmed": false,
+      "has_help": false
+     }
+    ]
+   },
+   "claims": [
+    "sha256:bd093aa605ef00085b86f545374b578b9ffba59a8c3d75ba893cfa363b60b25b"
+   ],
+   "claims_n": 1
+  },
+  {
+   "placeholder": "program:nixos:git#remote-ftp",
+   "kind": "node",
+   "batch": "P103-2",
+   "class": "ambiguous_node",
+   "target": "program:nixos:git#remote-ftp",
+   "decision": "promote",
+   "basis": "cross_family_card_nodes",
+   "reason": "node is a real node of the same programme in 8 other families (alpine, arch, debian, fedora, gentoo, macos, opensuse, ubuntu, card nodes) and in the parent programme's own probe list; the nixos git card captured only a subset of nodes; promote to the node subject",
+   "evidence": {
+    "kind": "node",
+    "program": "program:nixos:git",
+    "node": "remote-ftp",
+    "node_name": "remote-ftp",
+    "depth": 1,
+    "parent_node": null,
+    "parent_program_real": true,
+    "parent_node_subject": null,
+    "parent_node_active_claims": null,
+    "own_card": {
+     "card": "nixos-26.11-arm64/nixos-26.11-arm64-2026-12-26/git",
+     "hits": []
+    },
+    "own_card_hits": 0,
+    "cross_family_card_nodes": {
+     "alpine": 1,
+     "arch": 1,
+     "debian": 1,
+     "fedora": 1,
+     "gentoo": 1,
+     "macos": 1,
+     "opensuse": 1,
+     "ubuntu": 1
+    },
+    "cross_family": [
+     "alpine",
+     "arch",
+     "debian",
+     "fedora",
+     "gentoo",
+     "macos",
+     "opensuse",
+     "ubuntu"
+    ],
+    "claim_values": [
+     {
+      "name": "remote-ftp",
+      "depth": 1,
+      "parent": null,
+      "source": "subhelp",
+      "confirmed": false,
+      "has_help": false
+     }
+    ]
+   },
+   "claims": [
+    "sha256:d0f4acb3521b3264180241b9458de3147ece399315b48ecb67d113a611f402bd"
+   ],
+   "claims_n": 1
+  },
+  {
+   "placeholder": "program:nixos:git#remote-ftps",
+   "kind": "node",
+   "batch": "P103-2",
+   "class": "ambiguous_node",
+   "target": "program:nixos:git#remote-ftps",
+   "decision": "promote",
+   "basis": "cross_family_card_nodes",
+   "reason": "node is a real node of the same programme in 8 other families (alpine, arch, debian, fedora, gentoo, macos, opensuse, ubuntu, card nodes) and in the parent programme's own probe list; the nixos git card captured only a subset of nodes; promote to the node subject",
+   "evidence": {
+    "kind": "node",
+    "program": "program:nixos:git",
+    "node": "remote-ftps",
+    "node_name": "remote-ftps",
+    "depth": 1,
+    "parent_node": null,
+    "parent_program_real": true,
+    "parent_node_subject": null,
+    "parent_node_active_claims": null,
+    "own_card": {
+     "card": "nixos-26.11-arm64/nixos-26.11-arm64-2026-12-26/git",
+     "hits": []
+    },
+    "own_card_hits": 0,
+    "cross_family_card_nodes": {
+     "alpine": 1,
+     "arch": 1,
+     "debian": 1,
+     "fedora": 1,
+     "gentoo": 1,
+     "macos": 1,
+     "opensuse": 1,
+     "ubuntu": 1
+    },
+    "cross_family": [
+     "alpine",
+     "arch",
+     "debian",
+     "fedora",
+     "gentoo",
+     "macos",
+     "opensuse",
+     "ubuntu"
+    ],
+    "claim_values": [
+     {
+      "name": "remote-ftps",
+      "depth": 1,
+      "parent": null,
+      "source": "subhelp",
+      "confirmed": false,
+      "has_help": false
+     }
+    ]
+   },
+   "claims": [
+    "sha256:bee1e1e0698bb3f61dc2d50e058456159ad89a1dd598b75a1e6088e53d52d24a"
+   ],
+   "claims_n": 1
+  },
+  {
+   "placeholder": "program:nixos:git#remote-http",
+   "kind": "node",
+   "batch": "P103-2",
+   "class": "ambiguous_node",
+   "target": "program:nixos:git#remote-http",
+   "decision": "promote",
+   "basis": "cross_family_card_nodes",
+   "reason": "node is a real node of the same programme in 8 other families (alpine, arch, debian, fedora, gentoo, macos, opensuse, ubuntu, card nodes) and in the parent programme's own probe list; the nixos git card captured only a subset of nodes; promote to the node subject",
+   "evidence": {
+    "kind": "node",
+    "program": "program:nixos:git",
+    "node": "remote-http",
+    "node_name": "remote-http",
+    "depth": 1,
+    "parent_node": null,
+    "parent_program_real": true,
+    "parent_node_subject": null,
+    "parent_node_active_claims": null,
+    "own_card": {
+     "card": "nixos-26.11-arm64/nixos-26.11-arm64-2026-12-26/git",
+     "hits": []
+    },
+    "own_card_hits": 0,
+    "cross_family_card_nodes": {
+     "alpine": 1,
+     "arch": 1,
+     "debian": 1,
+     "fedora": 1,
+     "gentoo": 1,
+     "macos": 1,
+     "opensuse": 1,
+     "ubuntu": 1
+    },
+    "cross_family": [
+     "alpine",
+     "arch",
+     "debian",
+     "fedora",
+     "gentoo",
+     "macos",
+     "opensuse",
+     "ubuntu"
+    ],
+    "claim_values": [
+     {
+      "name": "remote-http",
+      "depth": 1,
+      "parent": null,
+      "source": "subhelp",
+      "confirmed": false,
+      "has_help": false
+     }
+    ]
+   },
+   "claims": [
+    "sha256:4517c6297708c391a9d8ad323c94eba571172397d944422676e9c1f55c6760b6"
+   ],
+   "claims_n": 1
+  },
+  {
+   "placeholder": "program:nixos:git#remote-https",
+   "kind": "node",
+   "batch": "P103-2",
+   "class": "ambiguous_node",
+   "target": "program:nixos:git#remote-https",
+   "decision": "promote",
+   "basis": "cross_family_card_nodes",
+   "reason": "node is a real node of the same programme in 8 other families (alpine, arch, debian, fedora, gentoo, macos, opensuse, ubuntu, card nodes) and in the parent programme's own probe list; the nixos git card captured only a subset of nodes; promote to the node subject",
+   "evidence": {
+    "kind": "node",
+    "program": "program:nixos:git",
+    "node": "remote-https",
+    "node_name": "remote-https",
+    "depth": 1,
+    "parent_node": null,
+    "parent_program_real": true,
+    "parent_node_subject": null,
+    "parent_node_active_claims": null,
+    "own_card": {
+     "card": "nixos-26.11-arm64/nixos-26.11-arm64-2026-12-26/git",
+     "hits": []
+    },
+    "own_card_hits": 0,
+    "cross_family_card_nodes": {
+     "alpine": 1,
+     "arch": 1,
+     "debian": 1,
+     "fedora": 1,
+     "gentoo": 1,
+     "macos": 1,
+     "opensuse": 1,
+     "ubuntu": 1
+    },
+    "cross_family": [
+     "alpine",
+     "arch",
+     "debian",
+     "fedora",
+     "gentoo",
+     "macos",
+     "opensuse",
+     "ubuntu"
+    ],
+    "claim_values": [
+     {
+      "name": "remote-https",
+      "depth": 1,
+      "parent": null,
+      "source": "subhelp",
+      "confirmed": false,
+      "has_help": false
+     }
+    ]
+   },
+   "claims": [
+    "sha256:0dfd8f4cbe6758f561dc8108a4c13aec9659fef582ebcbb6ae25bfe505b04221"
+   ],
+   "claims_n": 1
+  },
+  {
+   "placeholder": "program:nixos:git#sh-i18n--envsubst",
+   "kind": "node",
+   "batch": "P103-2",
+   "class": "ambiguous_node",
+   "target": "program:nixos:git#sh-i18n--envsubst",
+   "decision": "promote",
+   "basis": "cross_family_card_nodes",
+   "reason": "node is a real node of the same programme in 8 other families (alpine, arch, debian, fedora, gentoo, macos, opensuse, ubuntu, card nodes) and in the parent programme's own probe list; the nixos git card captured only a subset of nodes; promote to the node subject",
+   "evidence": {
+    "kind": "node",
+    "program": "program:nixos:git",
+    "node": "sh-i18n--envsubst",
+    "node_name": "sh-i18n--envsubst",
+    "depth": 1,
+    "parent_node": null,
+    "parent_program_real": true,
+    "parent_node_subject": null,
+    "parent_node_active_claims": null,
+    "own_card": {
+     "card": "nixos-26.11-arm64/nixos-26.11-arm64-2026-12-26/git",
+     "hits": []
+    },
+    "own_card_hits": 0,
+    "cross_family_card_nodes": {
+     "alpine": 1,
+     "arch": 1,
+     "debian": 1,
+     "fedora": 1,
+     "gentoo": 1,
+     "macos": 1,
+     "opensuse": 1,
+     "ubuntu": 1
+    },
+    "cross_family": [
+     "alpine",
+     "arch",
+     "debian",
+     "fedora",
+     "gentoo",
+     "macos",
+     "opensuse",
+     "ubuntu"
+    ],
+    "claim_values": [
+     {
+      "name": "sh-i18n--envsubst",
+      "depth": 1,
+      "parent": null,
+      "source": "subhelp",
+      "confirmed": false,
+      "has_help": false
+     }
+    ]
+   },
+   "claims": [
+    "sha256:c0cd6eb514b41bf0419a9c684892e973d7174c55aae094759e76b1a5c8228310"
+   ],
+   "claims_n": 1
+  },
+  {
+   "placeholder": "program:ubuntu:git#checkout--worker",
+   "kind": "node",
+   "batch": "P103-2",
+   "class": "ambiguous_node",
+   "target": "program:ubuntu:git#checkout--worker",
+   "decision": "promote",
+   "basis": "cross_family_card_nodes",
+   "reason": "node is a real node of the same programme in 8 other families (alpine, arch, debian, fedora, gentoo, macos, nixos, opensuse, card nodes) and in the parent programme's own probe list; the ubuntu git card captured only a subset of nodes; promote to the node subject",
+   "evidence": {
+    "kind": "node",
+    "program": "program:ubuntu:git",
+    "node": "checkout--worker",
+    "node_name": "checkout--worker",
+    "depth": 1,
+    "parent_node": null,
+    "parent_program_real": true,
+    "parent_node_subject": null,
+    "parent_node_active_claims": null,
+    "own_card": {
+     "card": "ubuntu-26.04-arm64/ubuntu-26.04-arm64-2026-12-26/git",
+     "hits": []
+    },
+    "own_card_hits": 0,
+    "cross_family_card_nodes": {
+     "alpine": 1,
+     "arch": 1,
+     "debian": 1,
+     "fedora": 1,
+     "gentoo": 1,
+     "macos": 1,
+     "nixos": 1,
+     "opensuse": 1
+    },
+    "cross_family": [
+     "alpine",
+     "arch",
+     "debian",
+     "fedora",
+     "gentoo",
+     "macos",
+     "nixos",
+     "opensuse"
+    ],
+    "claim_values": [
+     {
+      "name": "checkout--worker",
+      "depth": 1,
+      "parent": null,
+      "source": "subhelp",
+      "confirmed": false,
+      "has_help": false
+     }
+    ]
+   },
+   "claims": [
+    "sha256:d70a111baecd534d8ff0d74750b1288fdefd3f4e31d772fddf2674fbbd5748cb"
+   ],
+   "claims_n": 1
+  },
+  {
+   "placeholder": "program:ubuntu:git#merge-ours",
+   "kind": "node",
+   "batch": "P103-2",
+   "class": "ambiguous_node",
+   "target": "program:ubuntu:git#merge-ours",
+   "decision": "promote",
+   "basis": "cross_family_card_nodes",
+   "reason": "node is a real node of the same programme in 8 other families (alpine, arch, debian, fedora, gentoo, macos, nixos, opensuse, card nodes) and in the parent programme's own probe list; the ubuntu git card captured only a subset of nodes; promote to the node subject",
+   "evidence": {
+    "kind": "node",
+    "program": "program:ubuntu:git",
+    "node": "merge-ours",
+    "node_name": "merge-ours",
+    "depth": 1,
+    "parent_node": null,
+    "parent_program_real": true,
+    "parent_node_subject": null,
+    "parent_node_active_claims": null,
+    "own_card": {
+     "card": "ubuntu-26.04-arm64/ubuntu-26.04-arm64-2026-12-26/git",
+     "hits": []
+    },
+    "own_card_hits": 0,
+    "cross_family_card_nodes": {
+     "alpine": 1,
+     "arch": 1,
+     "debian": 1,
+     "fedora": 1,
+     "gentoo": 1,
+     "macos": 1,
+     "nixos": 1,
+     "opensuse": 1
+    },
+    "cross_family": [
+     "alpine",
+     "arch",
+     "debian",
+     "fedora",
+     "gentoo",
+     "macos",
+     "nixos",
+     "opensuse"
+    ],
+    "claim_values": [
+     {
+      "name": "merge-ours",
+      "depth": 1,
+      "parent": null,
+      "source": "subhelp",
+      "confirmed": false,
+      "has_help": false
+     }
+    ]
+   },
+   "claims": [
+    "sha256:e929e4ef3c8ffd14771eb4f7f2640b856b415969e98b1ed2c057a23ed9f2b61d"
+   ],
+   "claims_n": 1
+  },
+  {
+   "placeholder": "program:ubuntu:git#merge-recursive",
+   "kind": "node",
+   "batch": "P103-2",
+   "class": "ambiguous_node",
+   "target": "program:ubuntu:git#merge-recursive",
+   "decision": "promote",
+   "basis": "cross_family_card_nodes",
+   "reason": "node is a real node of the same programme in 8 other families (alpine, arch, debian, fedora, gentoo, macos, nixos, opensuse, card nodes) and in the parent programme's own probe list; the ubuntu git card captured only a subset of nodes; promote to the node subject",
+   "evidence": {
+    "kind": "node",
+    "program": "program:ubuntu:git",
+    "node": "merge-recursive",
+    "node_name": "merge-recursive",
+    "depth": 1,
+    "parent_node": null,
+    "parent_program_real": true,
+    "parent_node_subject": null,
+    "parent_node_active_claims": null,
+    "own_card": {
+     "card": "ubuntu-26.04-arm64/ubuntu-26.04-arm64-2026-12-26/git",
+     "hits": []
+    },
+    "own_card_hits": 0,
+    "cross_family_card_nodes": {
+     "alpine": 1,
+     "arch": 1,
+     "debian": 1,
+     "fedora": 1,
+     "gentoo": 1,
+     "macos": 1,
+     "nixos": 1,
+     "opensuse": 1
+    },
+    "cross_family": [
+     "alpine",
+     "arch",
+     "debian",
+     "fedora",
+     "gentoo",
+     "macos",
+     "nixos",
+     "opensuse"
+    ],
+    "claim_values": [
+     {
+      "name": "merge-recursive",
+      "depth": 1,
+      "parent": null,
+      "source": "subhelp",
+      "confirmed": false,
+      "has_help": false
+     }
+    ]
+   },
+   "claims": [
+    "sha256:a9223ccf46d43edff68bcf0df67fff53fe4bbfc5049364aa3139eaf6ec0066ec"
+   ],
+   "claims_n": 1
+  },
+  {
+   "placeholder": "program:ubuntu:git#merge-recursive-ours",
+   "kind": "node",
+   "batch": "P103-2",
+   "class": "ambiguous_node",
+   "target": "program:ubuntu:git#merge-recursive-ours",
+   "decision": "promote",
+   "basis": "cross_family_card_nodes",
+   "reason": "node is a real node of the same programme in 8 other families (alpine, arch, debian, fedora, gentoo, macos, nixos, opensuse, card nodes) and in the parent programme's own probe list; the ubuntu git card captured only a subset of nodes; promote to the node subject",
+   "evidence": {
+    "kind": "node",
+    "program": "program:ubuntu:git",
+    "node": "merge-recursive-ours",
+    "node_name": "merge-recursive-ours",
+    "depth": 1,
+    "parent_node": null,
+    "parent_program_real": true,
+    "parent_node_subject": null,
+    "parent_node_active_claims": null,
+    "own_card": {
+     "card": "ubuntu-26.04-arm64/ubuntu-26.04-arm64-2026-12-26/git",
+     "hits": []
+    },
+    "own_card_hits": 0,
+    "cross_family_card_nodes": {
+     "alpine": 1,
+     "arch": 1,
+     "debian": 1,
+     "fedora": 1,
+     "gentoo": 1,
+     "macos": 1,
+     "nixos": 1,
+     "opensuse": 1
+    },
+    "cross_family": [
+     "alpine",
+     "arch",
+     "debian",
+     "fedora",
+     "gentoo",
+     "macos",
+     "nixos",
+     "opensuse"
+    ],
+    "claim_values": [
+     {
+      "name": "merge-recursive-ours",
+      "depth": 1,
+      "parent": null,
+      "source": "subhelp",
+      "confirmed": false,
+      "has_help": false
+     }
+    ]
+   },
+   "claims": [
+    "sha256:c93384a1d8c2ec7ed732a18b32097d7a28778190cae71d5fc73b0847e0736b1b"
+   ],
+   "claims_n": 1
+  },
+  {
+   "placeholder": "program:ubuntu:git#merge-recursive-theirs",
+   "kind": "node",
+   "batch": "P103-2",
+   "class": "ambiguous_node",
+   "target": "program:ubuntu:git#merge-recursive-theirs",
+   "decision": "promote",
+   "basis": "cross_family_card_nodes",
+   "reason": "node is a real node of the same programme in 8 other families (alpine, arch, debian, fedora, gentoo, macos, nixos, opensuse, card nodes) and in the parent programme's own probe list; the ubuntu git card captured only a subset of nodes; promote to the node subject",
+   "evidence": {
+    "kind": "node",
+    "program": "program:ubuntu:git",
+    "node": "merge-recursive-theirs",
+    "node_name": "merge-recursive-theirs",
+    "depth": 1,
+    "parent_node": null,
+    "parent_program_real": true,
+    "parent_node_subject": null,
+    "parent_node_active_claims": null,
+    "own_card": {
+     "card": "ubuntu-26.04-arm64/ubuntu-26.04-arm64-2026-12-26/git",
+     "hits": []
+    },
+    "own_card_hits": 0,
+    "cross_family_card_nodes": {
+     "alpine": 1,
+     "arch": 1,
+     "debian": 1,
+     "fedora": 1,
+     "gentoo": 1,
+     "macos": 1,
+     "nixos": 1,
+     "opensuse": 1
+    },
+    "cross_family": [
+     "alpine",
+     "arch",
+     "debian",
+     "fedora",
+     "gentoo",
+     "macos",
+     "nixos",
+     "opensuse"
+    ],
+    "claim_values": [
+     {
+      "name": "merge-recursive-theirs",
+      "depth": 1,
+      "parent": null,
+      "source": "subhelp",
+      "confirmed": false,
+      "has_help": false
+     }
+    ]
+   },
+   "claims": [
+    "sha256:1a7dfaed2395981b8f51818d0f7afdbf3087bbfb1c72ef1b1899e61c4d9ec959"
+   ],
+   "claims_n": 1
+  },
+  {
+   "placeholder": "program:ubuntu:git#merge-subtree",
+   "kind": "node",
+   "batch": "P103-2",
+   "class": "ambiguous_node",
+   "target": "program:ubuntu:git#merge-subtree",
+   "decision": "promote",
+   "basis": "cross_family_card_nodes",
+   "reason": "node is a real node of the same programme in 8 other families (alpine, arch, debian, fedora, gentoo, macos, nixos, opensuse, card nodes) and in the parent programme's own probe list; the ubuntu git card captured only a subset of nodes; promote to the node subject",
+   "evidence": {
+    "kind": "node",
+    "program": "program:ubuntu:git",
+    "node": "merge-subtree",
+    "node_name": "merge-subtree",
+    "depth": 1,
+    "parent_node": null,
+    "parent_program_real": true,
+    "parent_node_subject": null,
+    "parent_node_active_claims": null,
+    "own_card": {
+     "card": "ubuntu-26.04-arm64/ubuntu-26.04-arm64-2026-12-26/git",
+     "hits": []
+    },
+    "own_card_hits": 0,
+    "cross_family_card_nodes": {
+     "alpine": 1,
+     "arch": 1,
+     "debian": 1,
+     "fedora": 1,
+     "gentoo": 1,
+     "macos": 1,
+     "nixos": 1,
+     "opensuse": 1
+    },
+    "cross_family": [
+     "alpine",
+     "arch",
+     "debian",
+     "fedora",
+     "gentoo",
+     "macos",
+     "nixos",
+     "opensuse"
+    ],
+    "claim_values": [
+     {
+      "name": "merge-subtree",
+      "depth": 1,
+      "parent": null,
+      "source": "subhelp",
+      "confirmed": false,
+      "has_help": false
+     }
+    ]
+   },
+   "claims": [
+    "sha256:b457a5731810e27fad1c66cb35fe9da7ae18d9f49c719f5db6ccbdd0a397c64d"
+   ],
+   "claims_n": 1
+  },
+  {
+   "placeholder": "program:ubuntu:git#pickaxe",
+   "kind": "node",
+   "batch": "P103-2",
+   "class": "ambiguous_node",
+   "target": "program:ubuntu:git#pickaxe",
+   "decision": "promote",
+   "basis": "cross_family_card_nodes",
+   "reason": "node is a real node of the same programme in 8 other families (alpine, arch, debian, fedora, gentoo, macos, nixos, opensuse, card nodes) and in the parent programme's own probe list; the ubuntu git card captured only a subset of nodes; promote to the node subject",
+   "evidence": {
+    "kind": "node",
+    "program": "program:ubuntu:git",
+    "node": "pickaxe",
+    "node_name": "pickaxe",
+    "depth": 1,
+    "parent_node": null,
+    "parent_program_real": true,
+    "parent_node_subject": null,
+    "parent_node_active_claims": null,
+    "own_card": {
+     "card": "ubuntu-26.04-arm64/ubuntu-26.04-arm64-2026-12-26/git",
+     "hits": []
+    },
+    "own_card_hits": 0,
+    "cross_family_card_nodes": {
+     "alpine": 1,
+     "arch": 1,
+     "debian": 1,
+     "fedora": 1,
+     "gentoo": 1,
+     "macos": 1,
+     "nixos": 1,
+     "opensuse": 1
+    },
+    "cross_family": [
+     "alpine",
+     "arch",
+     "debian",
+     "fedora",
+     "gentoo",
+     "macos",
+     "nixos",
+     "opensuse"
+    ],
+    "claim_values": [
+     {
+      "name": "pickaxe",
+      "depth": 1,
+      "parent": null,
+      "source": "subhelp",
+      "confirmed": false,
+      "has_help": false
+     }
+    ]
+   },
+   "claims": [
+    "sha256:917ea81cb665c66174e53a889c33d51770f12eca3d4f4d004e7a4169bc9ceffe"
+   ],
+   "claims_n": 1
+  },
+  {
+   "placeholder": "program:ubuntu:git#remote-ftp",
+   "kind": "node",
+   "batch": "P103-2",
+   "class": "ambiguous_node",
+   "target": "program:ubuntu:git#remote-ftp",
+   "decision": "promote",
+   "basis": "cross_family_card_nodes",
+   "reason": "node is a real node of the same programme in 8 other families (alpine, arch, debian, fedora, gentoo, macos, nixos, opensuse, card nodes) and in the parent programme's own probe list; the ubuntu git card captured only a subset of nodes; promote to the node subject",
+   "evidence": {
+    "kind": "node",
+    "program": "program:ubuntu:git",
+    "node": "remote-ftp",
+    "node_name": "remote-ftp",
+    "depth": 1,
+    "parent_node": null,
+    "parent_program_real": true,
+    "parent_node_subject": null,
+    "parent_node_active_claims": null,
+    "own_card": {
+     "card": "ubuntu-26.04-arm64/ubuntu-26.04-arm64-2026-12-26/git",
+     "hits": []
+    },
+    "own_card_hits": 0,
+    "cross_family_card_nodes": {
+     "alpine": 1,
+     "arch": 1,
+     "debian": 1,
+     "fedora": 1,
+     "gentoo": 1,
+     "macos": 1,
+     "nixos": 1,
+     "opensuse": 1
+    },
+    "cross_family": [
+     "alpine",
+     "arch",
+     "debian",
+     "fedora",
+     "gentoo",
+     "macos",
+     "nixos",
+     "opensuse"
+    ],
+    "claim_values": [
+     {
+      "name": "remote-ftp",
+      "depth": 1,
+      "parent": null,
+      "source": "subhelp",
+      "confirmed": false,
+      "has_help": false
+     }
+    ]
+   },
+   "claims": [
+    "sha256:0c2de825eecc794912c66cd8a61fb2568aa5c29a037e16c23d200028d6f32d70"
+   ],
+   "claims_n": 1
+  },
+  {
+   "placeholder": "program:ubuntu:git#remote-ftps",
+   "kind": "node",
+   "batch": "P103-2",
+   "class": "ambiguous_node",
+   "target": "program:ubuntu:git#remote-ftps",
+   "decision": "promote",
+   "basis": "cross_family_card_nodes",
+   "reason": "node is a real node of the same programme in 8 other families (alpine, arch, debian, fedora, gentoo, macos, nixos, opensuse, card nodes) and in the parent programme's own probe list; the ubuntu git card captured only a subset of nodes; promote to the node subject",
+   "evidence": {
+    "kind": "node",
+    "program": "program:ubuntu:git",
+    "node": "remote-ftps",
+    "node_name": "remote-ftps",
+    "depth": 1,
+    "parent_node": null,
+    "parent_program_real": true,
+    "parent_node_subject": null,
+    "parent_node_active_claims": null,
+    "own_card": {
+     "card": "ubuntu-26.04-arm64/ubuntu-26.04-arm64-2026-12-26/git",
+     "hits": []
+    },
+    "own_card_hits": 0,
+    "cross_family_card_nodes": {
+     "alpine": 1,
+     "arch": 1,
+     "debian": 1,
+     "fedora": 1,
+     "gentoo": 1,
+     "macos": 1,
+     "nixos": 1,
+     "opensuse": 1
+    },
+    "cross_family": [
+     "alpine",
+     "arch",
+     "debian",
+     "fedora",
+     "gentoo",
+     "macos",
+     "nixos",
+     "opensuse"
+    ],
+    "claim_values": [
+     {
+      "name": "remote-ftps",
+      "depth": 1,
+      "parent": null,
+      "source": "subhelp",
+      "confirmed": false,
+      "has_help": false
+     }
+    ]
+   },
+   "claims": [
+    "sha256:a8a5921f8cb2c3e2b1775add78360602f7b65ed7dd311be3c28e1bebda345648"
+   ],
+   "claims_n": 1
+  },
+  {
+   "placeholder": "program:ubuntu:git#remote-http",
+   "kind": "node",
+   "batch": "P103-2",
+   "class": "ambiguous_node",
+   "target": "program:ubuntu:git#remote-http",
+   "decision": "promote",
+   "basis": "cross_family_card_nodes",
+   "reason": "node is a real node of the same programme in 8 other families (alpine, arch, debian, fedora, gentoo, macos, nixos, opensuse, card nodes) and in the parent programme's own probe list; the ubuntu git card captured only a subset of nodes; promote to the node subject",
+   "evidence": {
+    "kind": "node",
+    "program": "program:ubuntu:git",
+    "node": "remote-http",
+    "node_name": "remote-http",
+    "depth": 1,
+    "parent_node": null,
+    "parent_program_real": true,
+    "parent_node_subject": null,
+    "parent_node_active_claims": null,
+    "own_card": {
+     "card": "ubuntu-26.04-arm64/ubuntu-26.04-arm64-2026-12-26/git",
+     "hits": []
+    },
+    "own_card_hits": 0,
+    "cross_family_card_nodes": {
+     "alpine": 1,
+     "arch": 1,
+     "debian": 1,
+     "fedora": 1,
+     "gentoo": 1,
+     "macos": 1,
+     "nixos": 1,
+     "opensuse": 1
+    },
+    "cross_family": [
+     "alpine",
+     "arch",
+     "debian",
+     "fedora",
+     "gentoo",
+     "macos",
+     "nixos",
+     "opensuse"
+    ],
+    "claim_values": [
+     {
+      "name": "remote-http",
+      "depth": 1,
+      "parent": null,
+      "source": "subhelp",
+      "confirmed": false,
+      "has_help": false
+     }
+    ]
+   },
+   "claims": [
+    "sha256:b8747afeaa9b53b228da5689499fcf389952566d97c2f6529d9752ec37e2ce6e"
+   ],
+   "claims_n": 1
+  },
+  {
+   "placeholder": "program:ubuntu:git#remote-https",
+   "kind": "node",
+   "batch": "P103-2",
+   "class": "ambiguous_node",
+   "target": "program:ubuntu:git#remote-https",
+   "decision": "promote",
+   "basis": "cross_family_card_nodes",
+   "reason": "node is a real node of the same programme in 8 other families (alpine, arch, debian, fedora, gentoo, macos, nixos, opensuse, card nodes) and in the parent programme's own probe list; the ubuntu git card captured only a subset of nodes; promote to the node subject",
+   "evidence": {
+    "kind": "node",
+    "program": "program:ubuntu:git",
+    "node": "remote-https",
+    "node_name": "remote-https",
+    "depth": 1,
+    "parent_node": null,
+    "parent_program_real": true,
+    "parent_node_subject": null,
+    "parent_node_active_claims": null,
+    "own_card": {
+     "card": "ubuntu-26.04-arm64/ubuntu-26.04-arm64-2026-12-26/git",
+     "hits": []
+    },
+    "own_card_hits": 0,
+    "cross_family_card_nodes": {
+     "alpine": 1,
+     "arch": 1,
+     "debian": 1,
+     "fedora": 1,
+     "gentoo": 1,
+     "macos": 1,
+     "nixos": 1,
+     "opensuse": 1
+    },
+    "cross_family": [
+     "alpine",
+     "arch",
+     "debian",
+     "fedora",
+     "gentoo",
+     "macos",
+     "nixos",
+     "opensuse"
+    ],
+    "claim_values": [
+     {
+      "name": "remote-https",
+      "depth": 1,
+      "parent": null,
+      "source": "subhelp",
+      "confirmed": false,
+      "has_help": false
+     }
+    ]
+   },
+   "claims": [
+    "sha256:29b645f356bd1921c74cc0deac5b72880a8c309a99c720104164b326e840a719"
+   ],
+   "claims_n": 1
+  },
+  {
+   "placeholder": "program:ubuntu:git#submodule--helper",
+   "kind": "node",
+   "batch": "P103-2",
+   "class": "ambiguous_node",
+   "target": "program:ubuntu:git#submodule--helper",
+   "decision": "promote",
+   "basis": "cross_family_card_nodes",
+   "reason": "node is a real node of the same programme in 8 other families (alpine, arch, debian, fedora, gentoo, macos, nixos, opensuse, card nodes) and in the parent programme's own probe list; the ubuntu git card captured only a subset of nodes; promote to the node subject",
+   "evidence": {
+    "kind": "node",
+    "program": "program:ubuntu:git",
+    "node": "submodule--helper",
+    "node_name": "submodule--helper",
+    "depth": 1,
+    "parent_node": null,
+    "parent_program_real": true,
+    "parent_node_subject": null,
+    "parent_node_active_claims": null,
+    "own_card": {
+     "card": "ubuntu-26.04-arm64/ubuntu-26.04-arm64-2026-12-26/git",
+     "hits": []
+    },
+    "own_card_hits": 0,
+    "cross_family_card_nodes": {
+     "alpine": 1,
+     "arch": 1,
+     "debian": 1,
+     "fedora": 1,
+     "gentoo": 1,
+     "macos": 1,
+     "nixos": 1,
+     "opensuse": 1
+    },
+    "cross_family": [
+     "alpine",
+     "arch",
+     "debian",
+     "fedora",
+     "gentoo",
+     "macos",
+     "nixos",
+     "opensuse"
+    ],
+    "claim_values": [
+     {
+      "name": "submodule--helper",
+      "depth": 1,
+      "parent": null,
+      "source": "subhelp",
+      "confirmed": false,
+      "has_help": false
+     }
+    ]
+   },
+   "claims": [
+    "sha256:9598535766bf78650826c09f50cd0ebda555a7494ba8678693fcf993b7fe78ca"
+   ],
+   "claims_n": 1
+  },
+  {
+   "placeholder": "program:ubuntu:git#upload-archive--writer",
+   "kind": "node",
+   "batch": "P103-2",
+   "class": "ambiguous_node",
+   "target": "program:ubuntu:git#upload-archive--writer",
+   "decision": "promote",
+   "basis": "cross_family_card_nodes",
+   "reason": "node is a real node of the same programme in 8 other families (alpine, arch, debian, fedora, gentoo, macos, nixos, opensuse, card nodes) and in the parent programme's own probe list; the ubuntu git card captured only a subset of nodes; promote to the node subject",
+   "evidence": {
+    "kind": "node",
+    "program": "program:ubuntu:git",
+    "node": "upload-archive--writer",
+    "node_name": "upload-archive--writer",
+    "depth": 1,
+    "parent_node": null,
+    "parent_program_real": true,
+    "parent_node_subject": null,
+    "parent_node_active_claims": null,
+    "own_card": {
+     "card": "ubuntu-26.04-arm64/ubuntu-26.04-arm64-2026-12-26/git",
+     "hits": []
+    },
+    "own_card_hits": 0,
+    "cross_family_card_nodes": {
+     "alpine": 1,
+     "arch": 1,
+     "debian": 1,
+     "fedora": 1,
+     "gentoo": 1,
+     "macos": 1,
+     "nixos": 1,
+     "opensuse": 1
+    },
+    "cross_family": [
+     "alpine",
+     "arch",
+     "debian",
+     "fedora",
+     "gentoo",
+     "macos",
+     "nixos",
+     "opensuse"
+    ],
+    "claim_values": [
+     {
+      "name": "upload-archive--writer",
+      "depth": 1,
+      "parent": null,
+      "source": "subhelp",
+      "confirmed": false,
+      "has_help": false
+     }
+    ]
+   },
+   "claims": [
+    "sha256:a687660a95e8adf0d55d28f668e25745c8ab89e1ce725d053619a6233e972507"
+   ],
+   "claims_n": 1
+  }
+ ],
+ "rejected": [
+  {
+   "placeholder": "program:tldr:fd-format",
+   "candidates": [
+    {
+     "target": "program:fedora:fdformat",
+     "text_overlap": {
+      "shared": 1,
+      "containment": 0.333,
+      "jaccard": 0.013
+     },
+     "name_tier": "separator"
+    },
+    {
+     "target": "program:opensuse:fdformat",
+     "text_overlap": {
+      "shared": 1,
+      "containment": 0.333,
+      "jaccard": 0.013
+     },
+     "name_tier": "separator"
+    }
+   ],
+   "outcome": "not_applicable",
+   "claims": [
+    "sha256:b4c2fd6466ccb27a9a5cd433d475e4bed77eb23e3f4c07f4729a0f57e67c1c52"
+   ],
+   "claims_n": 1,
+   "claim_text": [
+    "Format filesearch results."
+   ]
+  },
+  {
+   "placeholder": "program:tldr:git-show",
+   "candidates": [
+    {
+     "target": "program:fedora:gitshow",
+     "text_overlap": {
+      "shared": 0,
+      "containment": 0.0,
+      "jaccard": 0.0
+     },
+     "name_tier": "separator"
+    }
+   ],
+   "outcome": "not_applicable",
+   "claims": [
+    "sha256:26056705a2d8be1a74b7eb8a5cc8ca01e5bc4c82e1080364ca0a510ef1accc32"
+   ],
+   "claims_n": 1,
+   "claim_text": [
+    "Show various types of Git objects (commits, tags, etc.)."
+   ]
+  },
+  {
+   "placeholder": "program:tldr:ip-link",
+   "candidates": [
+    {
+     "target": "program:alpine:iplink",
+     "text_overlap": {
+      "shared": 1,
+      "containment": 0.25,
+      "jaccard": 0.021
+     },
+     "name_tier": "separator"
+    }
+   ],
+   "outcome": "not_applicable",
+   "claims": [
+    "sha256:917f274f6f3ffae2a5ad474a026f752d3afc8e76f4fad92b59beca4fc2d6061d"
+   ],
+   "claims_n": 1,
+   "claim_text": [
+    "Manage network interfaces."
+   ]
+  },
+  {
+   "placeholder": "program:tldr:ip-rule",
+   "candidates": [
+    {
+     "target": "program:alpine:iprule",
+     "text_overlap": {
+      "shared": 0,
+      "containment": 0.0,
+      "jaccard": 0.0
+     },
+     "name_tier": "separator"
+    }
+   ],
+   "outcome": "not_applicable",
+   "claims": [
+    "sha256:bbe46a8864a517ac0a507ee4180f73f77ec455ab523d5b389ba3f8d0503513fb"
+   ],
+   "claims_n": 1,
+   "claim_text": [
+    "IP routing policy database management."
+   ]
+  },
+  {
+   "placeholder": "program:tldr:netserver",
+   "candidates": [
+    {
+     "target": "program:macos:net-server",
+     "text_overlap": {
+      "shared": 1,
+      "containment": 0.1,
+      "jaccard": 0.009
+     },
+     "name_tier": "separator"
+    }
+   ],
+   "outcome": "not_applicable",
+   "claims": [
+    "sha256:ae613eb718eb79551a116d7799fefa50c5cdaf7c0f14258312b33363d237de00"
+   ],
+   "claims_n": 1,
+   "claim_text": [
+    "Server-side command for `netperf`, the benchmarking application that measures network throughput."
+   ]
+  }
+ ],
+ "counts": {
+  "decisions": 45,
+  "by_decision_kind": {
+   "keep_proposed/agnostic": 2,
+   "promote/node": 43
+  },
+  "promote": {
+   "subjects": 43,
+   "claims": 60
+  },
+  "keep_proposed": {
+   "subjects": 2,
+   "claims": 2
+  },
+  "rejected": {
+   "subjects": 5,
+   "claims": 5
+  }
+ }
+}

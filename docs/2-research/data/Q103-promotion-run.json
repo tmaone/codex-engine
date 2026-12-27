@@ -1,0 +1,232 @@
+{
+ "round": "2-R86",
+ "generated_at": "2026-12-27T21:32:51+01:00",
+ "protocol": "28 §15 (Q103 promotion procedure, owner-approved 2026-12-27); R83 §3.5 batches",
+ "migrator": "claims/migrate_promotions.py",
+ "source": {
+  "id": "q103-promotions",
+  "release": "2026-12-27",
+  "file": "data/claims/q103-promotions/2026-12-27.jsonl",
+  "sha256": "703daffda54fe87835161561bda3bf9ec5ed5dfe64939fec0a83149f51d94165",
+  "bytes": 2024696,
+  "claims_in_file": 1066
+ },
+ "before": {
+  "claims": 2614915,
+  "subjects": 347069,
+  "by_status": {
+   "active": 2551022,
+   "conflict": 4458,
+   "proposed": 59435,
+   "superseded_by": 0
+  },
+  "by_tier": {
+   "T1": 1762173,
+   "T2": 4736,
+   "T3": 18987,
+   "T4": 10992,
+   "T5": 20087,
+   "T7": 797940
+  }
+ },
+ "after": {
+  "claims": 2615620,
+  "subjects": 347069,
+  "by_status": {
+   "active": 2551727,
+   "conflict": 4458,
+   "proposed": 59074,
+   "superseded_by": 361
+  },
+  "by_tier": {
+   "T1": 1762525,
+   "T2": 4736,
+   "T3": 18987,
+   "T4": 10992,
+   "T5": 20431,
+   "T7": 797949
+  }
+ },
+ "outcomes": {
+  "file": "docs/2-research/data/Q103-promotion-outcomes.json",
+  "totals": {
+   "promoted": 361,
+   "closure_not_applicable": 7,
+   "closure_no_real_subject": 14134,
+   "in_place_pending_produce": 44933,
+   "sum": 59435
+  }
+ },
+ "runs": [
+  {
+   "at": "2026-12-27T21:32:51+01:00",
+   "stats": {
+    "pairs": 344,
+    "reanchored": 361,
+    "tombstones": 361,
+    "promotion_claims": 344,
+    "already_superseded": 0,
+    "missing_placeholder_claims": 0
+   },
+   "source": {
+    "id": "q103-promotions",
+    "release": "2026-12-27",
+    "file": "data/claims/q103-promotions/2026-12-27.jsonl",
+    "sha256": "703daffda54fe87835161561bda3bf9ec5ed5dfe64939fec0a83149f51d94165",
+    "bytes": 2024696,
+    "claims_in_file": 1066
+   },
+   "claims": 2615620,
+   "subjects": 347069,
+   "proposed_remaining": 59074
+  },
+  {
+   "at": "2026-12-27T21:34:56+01:00",
+   "stats": {
+    "pairs": 344,
+    "reanchored": 0,
+    "tombstones": 0,
+    "promotion_claims": 0,
+    "already_superseded": 361,
+    "missing_placeholder_claims": 0
+   },
+   "source": {
+    "id": "q103-promotions",
+    "release": "2026-12-27",
+    "file": "data/claims/q103-promotions/2026-12-27.jsonl",
+    "sha256": "703daffda54fe87835161561bda3bf9ec5ed5dfe64939fec0a83149f51d94165",
+    "bytes": 2024696,
+    "claims_in_file": 1066
+   },
+   "claims": 2615620,
+   "subjects": 347069,
+   "proposed_remaining": 59074
+  },
+  {
+   "at": "2026-12-27T21:40:22+01:00",
+   "stats": {
+    "pairs": 344,
+    "reanchored": 0,
+    "tombstones": 0,
+    "promotion_claims": 0,
+    "already_superseded": 361,
+    "missing_placeholder_claims": 0
+   },
+   "source": {
+    "id": "q103-promotions",
+    "release": "2026-12-27",
+    "file": "data/claims/q103-promotions/2026-12-27.jsonl",
+    "sha256": "703daffda54fe87835161561bda3bf9ec5ed5dfe64939fec0a83149f51d94165",
+    "bytes": 2024696,
+    "claims_in_file": 1066
+   },
+   "claims": 2615620,
+   "subjects": 347069,
+   "proposed_remaining": 59074
+  },
+  {
+   "at": "2026-12-27T21:42:29+01:00",
+   "stats": {
+    "pairs": 344,
+    "reanchored": 0,
+    "tombstones": 0,
+    "promotion_claims": 0,
+    "already_superseded": 361,
+    "missing_placeholder_claims": 0
+   },
+   "source": {
+    "id": "q103-promotions",
+    "release": "2026-12-27",
+    "file": "data/claims/q103-promotions/2026-12-27.jsonl",
+    "sha256": "703daffda54fe87835161561bda3bf9ec5ed5dfe64939fec0a83149f51d94165",
+    "bytes": 2024696,
+    "claims_in_file": 1066
+   },
+   "claims": 2615620,
+   "subjects": 347069,
+   "proposed_remaining": 59074
+  }
+ ],
+ "idempotent": true,
+ "validation": {
+  "claims_validated": 2615981,
+  "files": 31,
+  "schema_errors": 0,
+  "errors": [],
+  "claim_id_recomputed_ok": 2615981,
+  "anchors": {
+   "unique_files": 214367,
+   "missing": 0,
+   "sha_checked": 214367,
+   "sha_ok": 214367,
+   "sha_bad": 0,
+   "line_checked": 9717,
+   "line_bad": 0,
+   "missing_files": [],
+   "sha_bad_files": []
+  },
+  "orphans": {
+   "option_claims": 57994,
+   "option_orphans": 0,
+   "samples": []
+  },
+  "subjects": 347069,
+  "licence_missing": 0,
+  "by_tier": {
+   "T7": 797958,
+   "T5": 20431,
+   "T1": 1762877,
+   "T4": 10992,
+   "T3": 18987,
+   "T2": 4736
+  }
+ },
+ "summary": {
+  "batches": {
+   "P103-1": {
+    "pairs": 301,
+    "claims": 301
+   },
+   "P103-2": {
+    "pairs": 43,
+    "claims": 60
+   }
+  },
+  "promotion_source_rows": {
+   "has_field": 352,
+   "has_summary": 9,
+   "promotes_to": 344,
+   "tombstone": 361
+  },
+  "proposed_residual": {
+   "claims": 59074,
+   "subjects": 27522
+  },
+  "outcomes": {
+   "promoted": 361,
+   "closure_not_applicable": 7,
+   "closure_no_real_subject": 14134,
+   "in_place_pending_produce": 44933,
+   "sum": 59435
+  },
+  "ledger_after": {
+   "claims": 2615620,
+   "subjects": 347069,
+   "by_status": {
+    "active": 2551727,
+    "conflict": 4458,
+    "proposed": 59074,
+    "superseded_by": 361
+   },
+   "by_tier": {
+    "T1": 1762525,
+    "T2": 4736,
+    "T3": 18987,
+    "T4": 10992,
+    "T5": 20431,
+    "T7": 797949
+   }
+  },
+  "note": "rows of the promotion ledger: promotes_to = promotion claims, has_* = re-anchored claims, tombstone = status-change rows (same claim_id as the placeholder claim; the index row keeps the claim's own source_id/release/tier)"
+ }
+}

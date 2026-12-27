@@ -60,6 +60,7 @@ Core ontology of protocol 28 §4.1 plus:
 | `has_licence` | 2-R66a | per-package licence string from an external API (Homebrew `license`) |
 | `has_homepage` | 2-R66a | package homepage URL from an external API |
 | `satisfies`, `gap`, `fills_gap`, `no_equivalent` | protocol 31 §2 | capability satisfaction per family |
+| `promotes_to` | 2-R86 (protocol 28 §15.4, Q103) | a placeholder subject's promotion record — value `{target, kind, class, batch, evidence, claims, claims_n}` (+ `adjudication` for the adjudicated ambiguous class); written by `migrate_promotions.py` |
 
 ## T7 external sources (2-R66a phase 0, 2-R66b phase 1, `adapters/`)
 
@@ -123,9 +124,42 @@ pairs; the released commands are **tokenised** — `command_form: tokenized` on 
 | `migrate_packages.py` | packages.jsonl + managers.json → package claims / manager-tool claims |
 | `migrate_capabilities.py` | CAP-gaps / CAP-classes / curated_bridges (+ matrix presence) → capability claims |
 | `migrate_labels.py` | `labels/short-label-map.json` → T5 `has_label` claims on option subjects |
+| `migrate_promotions.py` | **Q103 promotion batches** (protocol 28 §15, 2-R86): the approved batch list (`Q103-promotion-inventory.json` confident class = P103-1 + `Q103-promotion-decisions.json` adjudicated promotes = P103-2) → T5 `promotes_to` claims on the placeholder subjects, re-anchored claims under the real subjects (`method: mapped`, tier/licence/anchor kept, `promoted_from`), and tombstones (`status: superseded_by(<new id>)`, same claim_id, status-change row in the promotion ledger). Source `q103-promotions`, release `2026-12-27`; idempotent on claim_id; writes the outcome ledger `Q103-promotion-outcomes.json` and the run log `Q103-promotion-run.json` |
 | `parity.py` | loss parity: reconstruct every record from its claims; counts vs stores (`parity_surface` checks the surface census/file/negative claims against `SURFACE-*.json` + the raw files) |
 | `validate.py` | schema, claim_id recomputation, anchor resolution (existence + sha256 + line), orphans, licence |
 | `run_all.py` | migrate → re-ingest (idempotence) → parity → validate → `docs/2-research/data/claims/CLAIMS-*.json` |
+
+## Q103 promotion source (`q103-promotions/2026-12-27`, 2-R86)
+
+Protocol 28 §15. The only promotion ledger: `data/claims/q103-promotions/2026-12-27.jsonl`
+(1,066 rows, 2.0 MB, T5 curated for the batch's own statements). Three kinds of row:
+
+* **promotion claim** — `promotes_to` on the placeholder subject (344: P103-1 301 + P103-2 43),
+  anchored on the approved batch files (`docs/2-research/data/Q103-promotion-inventory.json`
+  pointer `/pairs/<i>`; `Q103-promotion-decisions.json` pointer `/decisions/<i>`), qualifiers
+  `batch`, `promotion_state: promoted`, `placeholder_resolution: superseded`.
+* **re-anchored claim** — 361 (301 + 60): subject = target, same predicate/value, tier unchanged
+  (T1 ×352 subcommand records, T7 ×9 tldr/carapace), `method: mapped`, licence/qualifiers kept +
+  `promoted_from`/`promotion_target`/`promotion_batch`, record = the placeholder's own anchor with
+  `promoted_from`/`promotion_batch` added (the claim's own content address).
+* **tombstone row** — 361: the placeholder claim's *same* claim_id with `status:
+  superseded_by(<re-anchored id>)` + qualifiers `superseded_by`/`promotion_batch`/`promoted_to`.
+  The index row of the claim (status + file/offset/length) points at this row; its `source_id`,
+  `release` and `tier` stay the claim's own (the claim keeps its provenance; the status record
+  lives in the promotion ledger). The placeholder's line in its source file is untouched — the
+  ledger stays append-only. A rebuild must apply the rows in release order (2026-12-27 last).
+
+Closures write no claim (2-R83 §3.5; the placeholder claims stay `proposed`): rejected 5 +
+adjudicated keep-proposed 2 (`not_applicable`), orphan 12,354 subjects / 14,134 claims
+(`no_real_subject`), in-place 44,933 (`pending produce`, A1/A8). The outcome of every one of the
+59,435 proposed claims is in `docs/2-research/data/Q103-promotion-outcomes.json`
+(`promoted_detail` maps each promoted claim to its re-anchored id, target and batch).
+
+```bash
+python3 claims/migrate_promotions.py --dry-run   # plan only
+python3 claims/migrate_promotions.py             # run (idempotent on claim_id: re-run adds 0)
+python3 claims/migrate_promotions.py --validate  # + claims/validate.py summary into the run log
+```
 
 ## Usage
 

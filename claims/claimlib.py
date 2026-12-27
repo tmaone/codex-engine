@@ -125,6 +125,9 @@ PREDICATES = {
     "has_licence": ("declared", ["text"], "ext"),
     "has_homepage": ("declared", ["text"], "ext"),
     "see_also": ("relation", ["list", "record", "ref"], "ext"),
+    # 2-R86 (protocol 28 §15.4, Q103): a placeholder subject's promotion claim — value
+    # {target, kind, class, batch, evidence, claims}; written by claims/migrate_promotions.py
+    "promotes_to": ("relation", ["record"], "ext"),
 }
 PREDICATE_ALIASES = {"sees_also": "sees_also"}  # canonical spelling kept; see_also is the 2-R63 alias
 

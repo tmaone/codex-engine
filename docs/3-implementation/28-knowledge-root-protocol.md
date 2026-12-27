@@ -288,14 +288,15 @@ remain open; Q103 and Q106 wait on the owner's explanation, Q107 on a partitioni
 
 ---
 
-## 15. Amendment (2-R83) — the promotion procedure (Q103; draft for approval)
+## 15. Amendment (2-R83) — the promotion procedure (Q103; approved 2026-12-27, first run 2-R86)
 
 Owner decision, 2026-12-27 (Q103): *the proposed subjects are existent placeholders; promotion is
 **never** automatic; the promotion rule is **applicability** — the claim applies to an existent
 real subject — and converging the 59,435 proposed claims; an automatic path is acceptable only
 where it does not burn tokens for every independent claim; semi-automated is allowed.* The owner
 asked for a plan to agree on; this section is the draft, with the measured inventory of 2-R83
-(`docs/2-research/data/Q103-promotion-inventory.json`). **Nothing is promoted; no ledger write.**
+(`docs/2-research/data/Q103-promotion-inventory.json`). **The 2-R83 round wrote nothing**; the
+owner approved this procedure and all batches on 2026-12-27 and the first run is 2-R86 (§15.12).
 
 ### 15.1 What the decision changes
 
@@ -472,3 +473,26 @@ the GPU lease frees** (PLAN A14, queued behind A1). No ledger change.
 
 Accepted rows first; **style-failed rows (G-L1/G-L2) kept as a separate hard set**;
 **invention-failed rows (G-L3/G-L5) excluded**. Recorded in protocol `26` §19; binds A6.
+
+### 15.12 First run (2-R86, owner-approved batches)
+
+- **Migrator** `claims/migrate_promotions.py`; source **`q103-promotions`**, release
+  **`2026-12-27`** (`data/claims/q103-promotions/2026-12-27.jsonl`, 1,066 rows).
+- **P103-1** confident (301 pairs / 301 claims) + **P103-2** ambiguous, adjudicated (43 of 45
+  subjects promoted, 60 claims; the 2 tldr name-joins kept proposed) = **344 pairs / 361 claims
+  promoted**.
+- Records as §15.4: 344 `promotes_to` claims (T5, anchored on
+  `docs/2-research/data/Q103-promotion-inventory.json` and `Q103-promotion-decisions.json`), 361
+  re-anchored claims (tier unchanged: T1 ×352, T7 ×9), 361 tombstones (`status:
+  superseded_by(<re-anchored id>)`, same claim_id, status-change row in the promotion ledger; the
+  placeholder's own line stays). The re-anchored claim's record is the placeholder's anchor plus
+  `promoted_from`/`promotion_batch` (its own content address; a node promotion has target ==
+  placeholder subject).
+- **Closures** (no claim written, §3.5 of 2-R83): rejected 5 + adjudicated keep-proposed 2
+  (`not_applicable`), orphan 12,354 subjects / 14,134 claims (`no_real_subject`), in-place 44,933
+  (`pending produce`). One outcome per proposed claim:
+  `docs/2-research/data/Q103-promotion-outcomes.json`; report
+  `docs/2-research/2-R86-q103-promotion-run.md`.
+- Ledger after: 2,615,620 claims (active 2,551,727, conflict 4,458, proposed 59,074, superseded_by
+  361), 347,069 subjects; `claims/validate.py` 0 errors; re-run adds 0. A future "real subject"
+  count excludes `promotes_to` (a promoted placeholder carries its promotion record).
