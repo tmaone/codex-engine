@@ -1,0 +1,365 @@
+{
+ "schema": "runtime-capability-eval/1",
+ "round": "2-R79",
+ "index": {
+  "capabilities": 195,
+  "by_landscape": {
+   "packages": 20,
+   "curated": 82,
+   "system": 40,
+   "programs": 53,
+   "development": 39,
+   "engine": 10
+  },
+  "with_members": 185,
+  "members_total": 7361,
+  "aliases": 45,
+  "build_seconds": 0.037
+ },
+ "index_build_ms": 116.4,
+ "cases": {
+  "total": 76,
+  "answerable": 72,
+  "controls": 4,
+  "by_kind": {
+   "abstain": 4,
+   "nl": 22,
+   "paraphrase": 25,
+   "program": 25
+  }
+ },
+ "hit1": 87.5,
+ "hit3": 90.3,
+ "abstain_rate": 6.9,
+ "by_kind": {
+  "nl": {
+   "n": 22,
+   "hit@1": 100.0,
+   "hit@3": 100.0,
+   "abstain": 0.0
+  },
+  "paraphrase": {
+   "n": 25,
+   "hit@1": 64.0,
+   "hit@3": 72.0,
+   "abstain": 20.0
+  },
+  "program": {
+   "n": 25,
+   "hit@1": 100.0,
+   "hit@3": 100.0,
+   "abstain": 0.0
+  }
+ },
+ "controls": {
+  "n": 4,
+  "correct_abstain": 4,
+  "correct_abstain_pct": 100.0,
+  "false_resolutions": []
+ },
+ "how": {
+  "checks": 91,
+  "ok": 86,
+  "accuracy_pct": 94.5,
+  "by_family": {
+   "alpine": {
+    "n": 8,
+    "ok": 8,
+    "pct": 100.0
+   },
+   "arch": {
+    "n": 5,
+    "ok": 5,
+    "pct": 100.0
+   },
+   "debian": {
+    "n": 1,
+    "ok": 1,
+    "pct": 100.0
+   },
+   "fedora": {
+    "n": 4,
+    "ok": 4,
+    "pct": 100.0
+   },
+   "gentoo": {
+    "n": 2,
+    "ok": 2,
+    "pct": 100.0
+   },
+   "macos": {
+    "n": 19,
+    "ok": 17,
+    "pct": 89.5
+   },
+   "nixos": {
+    "n": 2,
+    "ok": 2,
+    "pct": 100.0
+   },
+   "opensuse": {
+    "n": 1,
+    "ok": 1,
+    "pct": 100.0
+   },
+   "ubuntu": {
+    "n": 49,
+    "ok": 46,
+    "pct": 93.9
+   }
+  },
+  "failures": [
+   {
+    "id": "N19",
+    "query": "hash a file with sha256",
+    "family": "macos",
+    "expected": [
+     "shasum",
+     "sha256"
+    ],
+    "got": "sha256sum",
+    "ok": false,
+    "resolved_capability": "capability:hash-file"
+   },
+   {
+    "id": "N20",
+    "query": "show the contents of a file",
+    "family": "ubuntu",
+    "expected": [
+     "cat"
+    ],
+    "got": "df",
+    "ok": false,
+    "resolved_capability": "capability:print-file"
+   },
+   {
+    "id": "N20",
+    "query": "show the contents of a file",
+    "family": "macos",
+    "expected": [
+     "cat"
+    ],
+    "got": "df",
+    "ok": false,
+    "resolved_capability": "capability:print-file"
+   },
+   {
+    "id": "Q18",
+    "query": "reload the configuration of the web server",
+    "family": "ubuntu",
+    "expected": [
+     "systemctl"
+    ],
+    "got": null,
+    "ok": false,
+    "resolved_capability": null
+   },
+   {
+    "id": "Q22",
+    "query": "show the differences between two files",
+    "family": "ubuntu",
+    "expected": [
+     "diff"
+    ],
+    "got": "df",
+    "ok": false,
+    "resolved_capability": "capability:print-file"
+   }
+  ]
+ },
+ "e2e": {
+  "cases_with_how": 53,
+  "capability_hit_and_how_ok": 49,
+  "pct": 92.5
+ },
+ "latency_ms": {
+  "median": 1.986,
+  "p90": 3.776,
+  "max": 4.58,
+  "n": 76
+ },
+ "misses": [
+  {
+   "id": "Q03",
+   "kind": "paraphrase",
+   "query": "show me how much space is left on the disk",
+   "expected": "capability:disk-free-space",
+   "resolved": null,
+   "top3": [
+    "capability:service-status",
+    "capability:date-time",
+    "capability:inspect-object-file"
+   ],
+   "scores": [
+    1.172,
+    1.0,
+    1.0
+   ],
+   "abstained": true,
+   "reason": "below threshold 1.70 (best 1.17)"
+  },
+  {
+   "id": "Q04",
+   "kind": "paraphrase",
+   "query": "what is listening on port 8080",
+   "expected": "capability:socket-list",
+   "resolved": null,
+   "top3": [
+    "capability:socket-list",
+    "capability:print-file",
+    "capability:add-package-repository"
+   ],
+   "scores": [
+    0.364,
+    0.3,
+    0.0
+   ],
+   "abstained": true,
+   "reason": "below threshold 1.70 (best 0.36)"
+  },
+  {
+   "id": "Q05",
+   "kind": "paraphrase",
+   "query": "find the word TODO inside the source tree",
+   "expected": "capability:regex-search-text",
+   "resolved": "capability:find-files",
+   "top3": [
+    "capability:find-files",
+    "capability:search-file",
+    "capability:search-package"
+   ],
+   "scores": [
+    2.44,
+    1.3,
+    1.189
+   ],
+   "abstained": false,
+   "reason": null
+  },
+  {
+   "id": "Q07",
+   "kind": "paraphrase",
+   "query": "make the wrapper script executable",
+   "expected": "capability:change-mode",
+   "resolved": null,
+   "top3": [
+    "capability:make-directory",
+    "capability:link-binary",
+    "capability:create-device-node"
+   ],
+   "scores": [
+    1.267,
+    1.067,
+    1.0
+   ],
+   "abstained": true,
+   "reason": "below threshold 1.70 (best 1.27)"
+  },
+  {
+   "id": "Q14",
+   "kind": "paraphrase",
+   "query": "show the mounted filesystems",
+   "expected": "capability:mount-list",
+   "resolved": "capability:mount-filesystem",
+   "top3": [
+    "capability:mount-filesystem",
+    "capability:mount-list",
+    "capability:service-status"
+   ],
+   "scores": [
+    2.631,
+    2.431,
+    1.369
+   ],
+   "abstained": false,
+   "reason": null
+  },
+  {
+   "id": "Q15",
+   "kind": "paraphrase",
+   "query": "how much memory is free",
+   "expected": "capability:memory-usage",
+   "resolved": null,
+   "top3": [
+    "capability:memory-usage",
+    "capability:disk-free-space",
+    "capability:add-package-repository"
+   ],
+   "scores": [
+    0.681,
+    0.381,
+    0.0
+   ],
+   "abstained": true,
+   "reason": "below threshold 1.70 (best 0.68)"
+  },
+  {
+   "id": "Q18",
+   "kind": "paraphrase",
+   "query": "reload the configuration of the web server",
+   "expected": "capability:service-reload",
+   "resolved": null,
+   "top3": [
+    "capability:service-reload",
+    "capability:knob-get",
+    "capability:knob-list"
+   ],
+   "scores": [
+    1.516,
+    1.018,
+    1.018
+   ],
+   "abstained": true,
+   "reason": "below threshold 1.70 (best 1.52)"
+  },
+  {
+   "id": "Q22",
+   "kind": "paraphrase",
+   "query": "show the differences between two files",
+   "expected": "capability:compare-text",
+   "resolved": "capability:print-file",
+   "top3": [
+    "capability:print-file",
+    "capability:service-status",
+    "capability:convert-file"
+   ],
+   "scores": [
+    1.904,
+    1.21,
+    1.176
+   ],
+   "abstained": false,
+   "reason": null
+  },
+  {
+   "id": "Q24",
+   "kind": "paraphrase",
+   "query": "look at the end of a log file",
+   "expected": "capability:tail-lines",
+   "resolved": "capability:service-logs",
+   "top3": [
+    "capability:service-logs",
+    "capability:version-control-log",
+    "capability:tail-lines"
+   ],
+   "scores": [
+    2.192,
+    2.092,
+    1.6
+   ],
+   "abstained": false,
+   "reason": null
+  }
+ ],
+ "residue": [
+  "capability:change-mode",
+  "capability:compare-text",
+  "capability:disk-free-space",
+  "capability:memory-usage",
+  "capability:mount-list",
+  "capability:regex-search-text",
+  "capability:service-reload",
+  "capability:socket-list",
+  "capability:tail-lines"
+ ]
+}

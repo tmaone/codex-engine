@@ -1,6 +1,6 @@
 # 34 — Capability Accounting Protocol (draft v0.1)
 
-Status: **draft v0.1 (round 25; built instances rounds 27–28 — see §11, §12)**, owner-directed 2026-12-26. Companion to `25` (configuration
+Status: **draft v0.1 (round 25; built instances rounds 27–29 — see §11, §12, §13)**, owner-directed 2026-12-26. Companion to `25` (configuration
 state), `28` (claims), `29` (routines), `30` (artifacts), `31` (capability normalization), `33`
 (system-surface exhaustiveness). First built instance: the package-manager operation matrix
 (`2-R73`, `CAPOP-managers.json`, 20 operations × 10 manager families = 200 cells).
@@ -338,3 +338,33 @@ repository itself (probed CLIs, spec sections) rather than a card store.
 - Files: `probes/capabilities/capcensus_dev_src.py`, `capcensus_dev.py`, `capcensus_engine.py`;
   `claims/migrate_capcensus2.py` (source `capability-census`, release `2026-12-27b`);
   `docs/2-research/2-R78-capability-census-dev-engine.md`.
+
+---
+
+## 13. Runtime query (2-R79)
+
+Round 29 makes the capability layer queryable at the runtime, deterministically (no model):
+`probes/runtime/capability.py` (`resolve`, `intent`, `how`, `levels`, `list`, `eval`) indexes the
+five built landscapes plus the curated 89 in memory (37 ms): **195 records**, 7,361 member
+records, 25 id aliases. `resolve` answers an id (`capability:<verb>-<object>`, aliases listed), a
+`verb × object` pair, or free text (verb-synonym table 85 verbs, object-noun table 44 objects,
+idf-weighted definition overlap, 832 cue phrases over 157 capabilities, program index 2,041 names,
+threshold 1.7 → abstain). `how <capability> [--family F]` returns the concrete invocation template
+from the op matrices (`apt-get install --yes <pkg>`, `systemctl restart <unit>`, `sysctl -w
+<name>=<value>`, `rc-update add <svc> default` …) with key options, non-interactive / dry-run
+flags, privilege, status and level, else the capability's canonical member (`grep`, `tar`, `find`,
+`cc`, `make`) with sub-command token and card options (v1.2 `subcommands[]`), else the engine
+`implemented_in`. `levels` prints the level per family + census + basis; `list --landscape`
+prints a landscape.
+
+Eval (76 cases: 22 NL, 25 program-shaped, 25 held-out paraphrases, 4 abstain controls):
+hit@1 **87.5 %** / hit@3 **90.3 %** / abstain **6.9 %**; authored NL 22/22, program 25/25,
+paraphrase 64.0 % hit@1 (20 % abstain), controls 4/4; `how` 86/91 = 94.5 %; latency median
+1.5–2.0 ms. Residue: `change-mode`, `compare-text`, `disk-free-space`, `memory-usage`,
+`mount-list`, `regex-search-text`, `service-reload`, `socket-list`, `tail-lines`. Gaps exposed:
+`print-file` has no `cat` member (top `df`), the curated 89 is an 8-family baseline (no alpine),
+curated `sha256sum` vs macOS `shasum`, duplicate ids across layers (`socket-list` /
+`net-socket-list`, `disk-free-space`), system candidates without forms.
+Files: `probes/runtime/{capability.py,capability_cases.py,capability_eval.py}`,
+`docs/2-research/data/program-surface/RUNTIME-capability-{results.jsonl,summary.json}`,
+`docs/2-research/2-R79-runtime-capability-query.md`.

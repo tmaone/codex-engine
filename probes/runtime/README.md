@@ -18,6 +18,9 @@ Design and numbers: `docs/2-research/2-R35-runtime-slot-fill.md`. Graph: protoco
 | `runtime_eval.py` | prompt + per-turn llguidance schema (H-grammar), engine run via `engine-matrix runtime`, scoring, ablations, `grammacheck` by-construction checks, summary |
 | `gap_analysis.py` | vocabulary-gap quantification (eval-set and graph level) + same-short-form short-label proposals |
 | `hooks.py` | H-tok token counts (`engine-matrix tokcount`), H-spec prompt-lookup headroom, hook summary |
+| `capability.py` | **capability query (2-R79)** — deterministic `resolve` / `intent` / `how` / `levels` / `list` / `eval` over the protocol 34 capability layer (CAPOP-managers, CAPCENSUS-{programs,system,dev,engine}, curated 89); no model, no embeddings |
+| `capability_cases.py` | the 76-case capability intent set (22 NL, 25 program-shaped, 25 held-out paraphrases, 4 abstain controls) with the expected id and per-family top implementation |
+| `capability_eval.py` | scores the capability query: hit@1/@3, abstain, how accuracy per family, e2e, latency → `RUNTIME-capability-{results.jsonl,summary.json}` |
 
 Engine side: `probes/engine-matrix/src/runtime.rs` adds three subcommands to the existing probe
 crate (no new dependency):
@@ -43,6 +46,17 @@ python3 probes/runtime/runtime_eval.py summarize
 python3 probes/runtime/runtime_eval.py grammacheck
 python3 probes/runtime/gap_analysis.py
 python3 probes/runtime/hooks.py
+```
+
+Capability query (2-R79, no model):
+
+```sh
+python3 probes/runtime/capability.py list --landscape packages
+python3 probes/runtime/capability.py resolve "install a package"            # or: resolve install package
+python3 probes/runtime/capability.py resolve capability:install-package --json --family ubuntu
+python3 probes/runtime/capability.py how capability:install-package --family ubuntu
+python3 probes/runtime/capability.py levels capability:install-package
+python3 probes/runtime/capability.py eval --write
 ```
 
 Runs write `docs/2-research/data/program-surface/RUNTIME-*.json(l)`; the generated requests, schemas
