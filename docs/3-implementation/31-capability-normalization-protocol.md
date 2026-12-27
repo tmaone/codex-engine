@@ -1,6 +1,6 @@
 # 31 — Capability & Normalization Protocol (draft v0.1)
 
-Status: **draft v0.1 (round 23; amended 2-R82 §9)**, owner-directed 2026-12-25. Companion to protocols `24`
+Status: **draft v0.1 (round 23; amended 2-R82 §9; 2-R85 §10)**, owner-directed 2026-12-25. Companion to protocols `24`
 (graph), `28` (claims), `29` (routines). Implemented by the normalization pass after the
 landscapes.
 
@@ -107,3 +107,16 @@ the expected state, and the exit semantics (both sources: curated T5, parsed T1 
 `members[]` record keeps `{program, family, equivalence, note, evidence}` and points at the
 contract; `partial` equivalence now also names which side lacks which contract probe. A capability
 with no contract is `outcome_contract: pending` and its runs report `verdict: unknown`.
+
+---
+
+## 10. Amendment (2-R85) — how `equivalent_to` gets its full/partial and its delta (CR-006)
+
+The edge's value and the delta rule are fixed in protocol 34 §16: `equivalent_to` per capability ×
+family pair with `{equivalence, categories (EQD-1 flag-name, EQD-2 command-structure, EQD-3
+semantics, EQD-4 object-model, EQD-5 missing-capability, EQD-6 evidence-gap), delta, class}`,
+derived from the 51 class pairs of `SYSTEM-correspondence.json` plus the matrix cells and census
+members of both sides (R-EQ, 34 §16.1). At class level the correspondence stands at 7 full / 34
+partial / 10 unknown; derived at capability level it is 3 full / 38 partial / 10 unknown. §3's
+satisfaction rule is unchanged: `partial` is still satisfied as-shipped, and the delta is what the
+resolver reads when the intent needs the missing behaviour.

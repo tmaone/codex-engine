@@ -1,6 +1,7 @@
 # 25 — Configuration-State Protocol (draft v0.1)
 
-Status: **draft v0.1 (round 22)**, owner-reviewed in chat, not yet folded into the spec.
+Status: **draft v0.1 (round 22)**, owner-reviewed in chat, not yet folded into the spec; amended
+2-R85 (§8 "configured" = a deviation record, CR-001).
 Companion to protocol `23` (ProgramCard, §2.14/§2.15: `env_vars[]`, `config_files[]`) and
 protocol `24` (program graph: `config`, `envvar`, `reads_config`, `reads_env`).
 Basis: owner briefs of 2026-12-25 (configuration state; system configuration landscape) and
@@ -189,3 +190,36 @@ A "probe" run on this macOS host + one Ubuntu container is the next step (`2-R43
   T2 enumerators, the curated table grows (`/opt/homebrew` etc.); OS-services landscape → the
   `service` node type is its bridge.
 - **Non-goal**: the dataset does not store host secrets; restricted values are presence + hash.
+
+<!-- 2-R85 amendment -->
+
+---
+
+## 8. Amendment (2-R85) — "configured" is a deviation record (capability L3, CR-001)
+
+Protocol 34 §15 measures the capability level L3 from this protocol's planes. The predicate it
+uses is fixed here, on §2's default ↔ deviation lattice:
+
+**Configured(h, k)** ≔ on host `h` a deviation record `D` exists whose `knob` is `k`, whose
+`deviates_from` resolves to the default record of `k` (§2 layers L0–L3), and whose class is
+`added | changed | removed/unset | shadowed | drift` **attributable to a layer above the vendor
+default** (L3 site/admin, L4 user, L5 session, L7 context overlay). Presence of the vendor's own
+instance of a surface — the default file, the shipped plist, the vendor preset — is the declared
+surface **at its default**, not a deviation: that is capability level L2 (34 §3).
+
+`blocked` (perms, SIP, wrong layer) is recorded as a deviation class but is **not** "configured".
+`dynamic` and `volatile` values (§3.3) are never evidence of configuration: a sysctl value read
+after boot, a service's active state, a load average — none of these say a knob was set.
+
+| domain | default record | the deviation test |
+|---|---|---|
+| package manager config | the file its package ships (T4 manifest: owner + hash); the distribution's repo list | an unowned config file under the manager's prefix; an owned file whose hash ≠ the manifest; a key value ≠ documented/vendor default; a repo source not in the vendor list; a pin |
+| service enablement | systemd `PRESET` (T2); launchd shipped plist + disable-overrides database | state ∈ {enabled, disabled} ≠ preset; an admin-layer unit file (`/etc/systemd/system/…`); an override record; a plist in `/Library/Launch*` or `~/Library/LaunchAgents` |
+| system knobs | vendor-layer file value; documented default (T1); NixOS module default | an admin/user-layer knob file not shipped by a package; a value ≠ default; a `defaults` key in a user/admin domain; an option set ≠ its module default |
+| program / development config | vendor file (package-vendored) or documented default (T1) | an L4 user file present where the vendor ships none (`added`); an unowned `/etc` file; a value ≠ documented default read by a T2 enumerator; an env var at L5 |
+| engine config | the shipped engine defaults | a user config key set |
+
+Per-family exceptions (macOS `defaults` is T2-only, sysctl is three knob families, OpenRC has no
+enablement baseline, NixOS is declarative, kconfig is a build-host surface) and the `level_of`
+record that carries the result (`rule`, `l3`, `basis`, `deviations`) are in 34 §15.3–§15.5. A host
+state snapshot (protocol 25 §6) is the input of the pass; the family frames answer L0–L2.

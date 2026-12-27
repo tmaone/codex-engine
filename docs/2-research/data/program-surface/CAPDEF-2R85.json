@@ -1,0 +1,1636 @@
+{
+ "schema": "capdef-2R85/1",
+ "round": "2-R85",
+ "date": "2026-12-27",
+ "protocols": {
+  "L3": "34 §15 + 25 §8",
+  "routine_binding": "29 §10",
+  "equivalence": "34 §16 + 31 §10"
+ },
+ "l3": {
+  "rule": "L3 iff a protocol 25 deviation record exists on the host whose knob is in the capability's applicable surface and whose deviates_from resolves to a default record; presence of the default instance is L2",
+  "default_record_order": [
+   "D-a package manifest (T4)",
+   "D-b vendor declaration (T2: preset/plist+override db/module default)",
+   "D-c documented default (T1)",
+   "D-d fresh-image baseline (T3)"
+  ],
+  "legacy_capop": {
+   "cells": 200,
+   "by_level_first_host": {
+    "L3": 127,
+    "L0": 22,
+    "L1": 26,
+    "L2": 25
+   },
+   "rule": "v0.1-presence",
+   "note": "the 127 L3 cells are presence-based; under R-L3 they are L2 with l3: not_measured until T4 + re-evaluation"
+  },
+  "system_levels": {
+   "service_L1": 25,
+   "service_L0": 4,
+   "knob_L2": 23,
+   "knob_L1": 3,
+   "knob_L0": 2,
+   "L3": 0
+  },
+  "measured": {
+   "systemd_enablement": {
+    "ubuntu": {
+     "unit_files": 448,
+     "states": {
+      "static": 280,
+      "generated": 6,
+      "disabled": 38,
+      "enabled": 91,
+      "transient": 1,
+      "alias": 20,
+      "masked": 6,
+      "indirect": 3,
+      "enabled-runtime": 3
+     },
+     "state_ne_preset": {
+      "disabled_vs_preset_enabled": 30
+     },
+     "examples": {
+      "disabled_vs_preset_enabled": [
+       "chrony-wait.service",
+       "iscsid.service",
+       "nftables.service",
+       "rsync.service",
+       "ssh.service",
+       "systemd-confext.service",
+       "systemd-network-generator.service",
+       "systemd-networkd-wait-online@.service"
+      ]
+     }
+    },
+    "debian": {
+     "unit_files": 286,
+     "states": {
+      "static": 180,
+      "generated": 4,
+      "disabled": 30,
+      "transient": 1,
+      "enabled": 34,
+      "alias": 23,
+      "masked": 6,
+      "enabled-runtime": 5,
+      "indirect": 3
+     },
+     "state_ne_preset": {
+      "disabled_vs_preset_enabled": 21
+     },
+     "examples": {
+      "disabled_vs_preset_enabled": [
+       "run-lock.mount",
+       "ifupdown-wait-online.service",
+       "nftables.service",
+       "rsync.service",
+       "systemd-confext.service",
+       "systemd-networkd-wait-online@.service",
+       "systemd-pcrlock-file-system.service",
+       "systemd-pcrlock-firmware-code.service"
+      ]
+     }
+    },
+    "fedora": {
+     "unit_files": 499,
+     "states": {
+      "static": 281,
+      "generated": 8,
+      "disabled": 101,
+      "transient": 1,
+      "enabled": 64,
+      "alias": 27,
+      "indirect": 14,
+      "enabled-runtime": 3
+     },
+     "state_ne_preset": {
+      "disabled_vs_preset_enabled": 8,
+      "enabled_vs_preset_disabled": 3
+     },
+     "examples": {
+      "disabled_vs_preset_enabled": [
+       "lvm-devices-import.path",
+       "lvm-devices-import.service",
+       "systemd-tpm2-clear.service",
+       "systemd-report-sign-tpm2.socket",
+       "systemd-sysupdate-notify-bootctl.socket",
+       "systemd-sysupdate-notify-pcrlock.socket",
+       "systemd-sysupdate-notify-sysext.socket",
+       "remote-integritysetup.target"
+      ],
+      "enabled_vs_preset_disabled": [
+       "lima-guestagent.service",
+       "systemd-resolved-monitor.socket",
+       "systemd-resolved-varlink.socket"
+      ]
+     }
+    },
+    "opensuse": {
+     "unit_files": 347,
+     "states": {
+      "static": 228,
+      "generated": 2,
+      "disabled": 56,
+      "enabled": 39,
+      "transient": 1,
+      "alias": 11,
+      "masked-runtime": 3,
+      "indirect": 3,
+      "masked": 1,
+      "enabled-runtime": 3
+     },
+     "state_ne_preset": {
+      "enabled_vs_preset_disabled": 11
+     },
+     "examples": {
+      "enabled_vs_preset_disabled": [
+       "cloud-config.service",
+       "cloud-final.service",
+       "cloud-init-local.service",
+       "jeos-firstboot.service",
+       "lima-guestagent.service",
+       "NetworkManager-dispatcher.service",
+       "NetworkManager-wait-online.service",
+       "NetworkManager.service"
+      ]
+     }
+    },
+    "arch": {
+     "unit_files": 455,
+     "states": {
+      "static": 282,
+      "generated": 4,
+      "disabled": 106,
+      "transient": 1,
+      "alias": 20,
+      "enabled": 29,
+      "indirect": 11,
+      "enabled-runtime": 2
+     },
+     "state_ne_preset": {
+      "enabled_vs_preset_disabled": 15,
+      "disabled_vs_preset_enabled": 38
+     },
+     "examples": {
+      "enabled_vs_preset_disabled": [
+       "cloud-config.service",
+       "cloud-final.service",
+       "cloud-init-local.service",
+       "cloud-init-main.service",
+       "lima-guestagent.service",
+       "sshd.service",
+       "systemd-networkd-resolve-hook.socket",
+       "systemd-networkd-varlink-metrics.socket"
+      ],
+      "disabled_vs_preset_enabled": [
+       "systemd-boot-clear-sysfail.service",
+       "systemd-boot-update.service",
+       "systemd-confext.service",
+       "systemd-coredumpd.service",
+       "systemd-efivars-clear.service",
+       "systemd-homed-activate.service",
+       "systemd-homed.service",
+       "systemd-keyring-setup.service"
+      ]
+     }
+    },
+    "nixos": {
+     "unit_files": 235,
+     "states": {
+      "generated": 4,
+      "enabled": 84,
+      "linked": 127,
+      "transient": 1,
+      "alias": 15,
+      "masked": 1,
+      "enabled-runtime": 3
+     },
+     "state_ne_preset": {},
+     "examples": {}
+    }
+   },
+   "macos_overrides": {
+    "entries": 9,
+    "enabled": 6,
+    "disabled": 3,
+    "apple_domains": 6,
+    "third_party": [
+     "com.openssh.sshd",
+     "com.microsoft.office.licensingV3.helper",
+     "at.obdev.littlesnitch.daemon"
+    ],
+    "list": [
+     [
+      "com.apple.AEServer",
+      "enabled"
+     ],
+     [
+      "com.apple.screensharing",
+      "enabled"
+     ],
+     [
+      "com.apple.CSCSupportd",
+      "disabled"
+     ],
+     [
+      "com.apple.ftpd",
+      "disabled"
+     ],
+     [
+      "com.apple.mdmclient.daemon.runatboot",
+      "disabled"
+     ],
+     [
+      "com.openssh.sshd",
+      "enabled"
+     ],
+     [
+      "com.microsoft.office.licensingV3.helper",
+      "enabled"
+     ],
+     [
+      "com.apple.smbd",
+      "enabled"
+     ],
+     [
+      "at.obdev.littlesnitch.daemon",
+      "enabled"
+     ]
+    ],
+    "plist_locations": {
+     "/System/Library/LaunchDaemons": 425,
+     "/System/Library/LaunchAgents": 479,
+     "/Library/LaunchDaemons": 8,
+     "/Library/LaunchAgents": 4,
+     "/Users/": 7
+    },
+    "services": 923
+   },
+   "packages_config_entries": {
+    "ubuntu": {
+     "entries": 26,
+     "snapshot": "ubuntu-26.04-arm64-2026-12-26"
+    },
+    "debian": {
+     "entries": 22,
+     "snapshot": "debian-13-arm64-2026-12-26"
+    },
+    "fedora": {
+     "entries": 11,
+     "snapshot": "fedora-45-arm64-2026-12-26"
+    },
+    "opensuse": {
+     "entries": 12,
+     "snapshot": "opensuse-tumbleweed-arm64-2026-12-26"
+    },
+    "arch": {
+     "entries": 12,
+     "snapshot": "arch-arm64-2026-12-26"
+    },
+    "nixos": {
+     "entries": 2,
+     "snapshot": "nixos-26.11-arm64-2026-12-26"
+    },
+    "gentoo": {
+     "entries": 17,
+     "snapshot": "gentoo-arm64-2026-12-26"
+    },
+    "alpine": {
+     "entries": 5,
+     "snapshot": "alpine-3.24-arm64-2026-12-26"
+    },
+    "macos": {
+     "entries": 46,
+     "snapshot": "macos-27.3-arm64-2026-12-25"
+    }
+   }
+  }
+ },
+ "equivalence": {
+  "rule": "R-EQ (34 §16.1)",
+  "categories": {
+   "EQD-1": "flag-name",
+   "EQD-2": "command-structure",
+   "EQD-3": "semantics",
+   "EQD-4": "object-model",
+   "EQD-5": "missing-capability",
+   "EQD-6": "evidence-gap"
+  },
+  "counts_class": {
+   "full": 7,
+   "partial": 34,
+   "unknown": 10
+  },
+  "counts_derived": {
+   "partial": 38,
+   "unknown": 10,
+   "full": 3
+  },
+  "demotions": [
+   {
+    "pair": "init.services",
+    "why": "launchd restart partial (unload+load), reload/mask absent, logs partial; systemd reload partial; service.list resolves to capability:service-list (matrix) but the pair names a non-existent id",
+    "derived": "partial"
+   },
+   {
+    "pair": "storage.mounts",
+    "why": "mount-list is candidate-partial only (design partial); disk-free-space confirmed on both sides",
+    "derived": "partial"
+   },
+   {
+    "pair": "identity.authn",
+    "why": "auth-config is candidate-partial only",
+    "derived": "partial"
+   },
+   {
+    "pair": "scheduling.jobs",
+    "why": "schedule-list is candidate-partial only",
+    "derived": "partial"
+   }
+  ],
+  "full_pairs_derived": [
+   "identity.accounts",
+   "network.listeners",
+   "runtime.processes"
+  ],
+  "pairs": [
+   {
+    "i": 0,
+    "class": "init.services",
+    "axis": "service",
+    "class_status": "full",
+    "derived_status": "partial",
+    "categories": [
+     "EQD-2",
+     "EQD-3",
+     "EQD-5"
+    ],
+    "named_capabilities": [
+     "capability:service-control",
+     "capability:service.list"
+    ],
+    "derived_reason": "launchd restart partial (unload+load), reload/mask absent, logs partial; systemd reload partial; service.list resolves to capability:service-list (matrix) but the pair names a non-existent id",
+    "delta": "1:1 on the object 'managed service + enabled state'. Deltas: systemd has 11 object types (socket/timer/path/... have no launchd type, they are plist keys); launchd has per-domain scoping and no runlevels; OpenRC has runlevels not targets.",
+    "evidence": "docs: ubuntu/5/systemd.service, ubuntu/5/systemd.unit, nixos/5/systemd.unit, macos/5/launchd.plist; man systemctl(1), launchctl(1); protocol 33 §5"
+   },
+   {
+    "i": 1,
+    "class": "init.config-layers",
+    "axis": "service (override layers)",
+    "class_status": "partial",
+    "derived_status": "partial",
+    "categories": [
+     "EQD-3",
+     "EQD-4"
+    ],
+    "named_capabilities": null,
+    "derived_reason": "class partial kept (present on both sides with deltas)",
+    "delta": "both have an 'override/disable' record outside the object file, and both merge by precedence; systemd merges keys from many files, launchd does whole-file substitution and has no generator concept",
+    "evidence": "docs: ubuntu/5/systemd.unit (search path + drop-in), nixos/5/systemd.preset; launchctl(1) print-disabled; macOS lacks any '*.d' merging man page in the corpus (negative)"
+   },
+   {
+    "i": 2,
+    "class": "kernel.knobs",
+    "axis": "knob",
+    "class_status": "partial",
+    "derived_status": "partial",
+    "categories": [
+     "EQD-3",
+     "EQD-4"
+    ],
+    "named_capabilities": null,
+    "derived_reason": "class partial kept (present on both sides with deltas)",
+    "delta": "read/write semantics and the sysctl tool name match; the namespaces do not (no /proc/sys tree; hw./machdep. are macOS-only; net.* is BSD-shaped); many macOS behaviours that Linux exposes as knobs are CFPreferences keys",
+    "evidence": "docs: ubuntu/5/sysctl.conf, nixos/5/sysctl.d, macos/5/sysctl.conf; macos/5/defaults? (defaults has no man section-5 page; defaults(1)); measurement: sysctl -a 1795 rows on macOS 27.3"
+   },
+   {
+    "i": 3,
+    "class": "kernel.modules",
+    "axis": "kernel module",
+    "class_status": "partial",
+    "derived_status": "partial",
+    "categories": [
+     "EQD-4",
+     "EQD-5"
+    ],
+    "named_capabilities": null,
+    "derived_reason": "class partial kept (present on both sides with deltas)",
+    "delta": "both enumerate loaded + available kernel extensions and their parameters; macOS has no per-module parameter tree and no modprobe.d text config, and kext loading needs signed collections",
+    "evidence": "docs: ubuntu/5/modprobe.d, ubuntu/5/modprobe(8)?, linux proc_modules(5); macOS: kmutil(8) (not in the corpus as a man page: negative)"
+   },
+   {
+    "i": 4,
+    "class": "kernel.interfaces",
+    "axis": "kernel interface",
+    "class_status": "unknown",
+    "derived_status": "unknown",
+    "categories": [
+     "EQD-5",
+     "EQD-6"
+    ],
+    "named_capabilities": null,
+    "derived_reason": "class unknown kept (missing / unverified)",
+    "delta": "not a capability equivalence: the Linux surface is a filesystem of kernel objects. Candidate partial mapping: /proc + /sys ~= ioreg + sysctl; no claim of equivalence should be made without the probe",
+    "evidence": "docs: ubuntu/5/proc (and ~190 proc_*(5) pages), nixos/5/sysfs; macos corpus has no proc(5) page (negative)"
+   },
+   {
+    "i": 5,
+    "class": "devices.inventory",
+    "axis": "device inventory",
+    "class_status": "partial",
+    "derived_status": "partial",
+    "categories": [
+     "EQD-4",
+     "EQD-5"
+    ],
+    "named_capabilities": null,
+    "derived_reason": "class partial kept (present on both sides with deltas)",
+    "delta": "both answer 'what hardware is this', but macOS has one unified registry (IORegistry) with no sysfs-equivalent filesystem, and ARM Macs have no DMI/BIOS (device tree + AppleVirtualPlatform) → the Linux DMI path is absent",
+    "evidence": "docs: ubuntu/5/sysfs, ubuntu/5/proc_cpuinfo; macOS: system_profiler(1), ioreg(8); measured: ioreg -l -w0 32913 lines on host"
+   },
+   {
+    "i": 6,
+    "class": "devices.udev",
+    "axis": "device management rules",
+    "class_status": "unknown",
+    "derived_status": "unknown",
+    "categories": [
+     "EQD-5",
+     "EQD-6"
+    ],
+    "named_capabilities": null,
+    "derived_reason": "class unknown kept (missing / unverified)",
+    "delta": "no counterpart for the udev rule language; the nearest is devd.conf(5) for notifications and launchd for device-triggered jobs — this mapping is a research gap the probe cannot close",
+    "evidence": "docs: ubuntu/5/udev.conf/udev(7), alpine has no udev page (negative); macos: devd(8) present in the corpus as a daemon page, no rules-file page"
+   },
+   {
+    "i": 7,
+    "class": "devices.firmware",
+    "axis": "firmware",
+    "class_status": "partial",
+    "derived_status": "partial",
+    "categories": [
+     "EQD-4",
+     "EQD-5"
+    ],
+    "named_capabilities": null,
+    "derived_reason": "class partial kept (present on both sides with deltas)",
+    "delta": "both expose firmware version + variables; macOS NVRAM variables are the closest thing to EFI variables and there is no firmware-update service equivalent to fwupd",
+    "evidence": "docs: ubuntu/5/sysfs, macos/5/nvram? (nvram is section 8); measurement: nvram -p = 22 variables on host"
+   },
+   {
+    "i": 8,
+    "class": "storage.mounts",
+    "axis": "mounted filesystem",
+    "class_status": "full",
+    "derived_status": "partial",
+    "categories": [
+     "EQD-4",
+     "EQD-6"
+    ],
+    "named_capabilities": [
+     "capability:disk-free-space",
+     "capability:mount-list"
+    ],
+    "derived_reason": "mount-list is candidate-partial only (design partial); disk-free-space confirmed on both sides",
+    "delta": "same concept, same tool name (`mount`); deltas: macOS has APFS volume groups (sealed system + data), mountinfo is replaced by getmntinfo(3)/mount output, dump(8)/fsck replaced by diskutil",
+    "evidence": "docs: ubuntu/5/fstab, macos/5/fstab, macos/5/auto_master; man mount(8) both sides"
+   },
+   {
+    "i": 9,
+    "class": "storage.block",
+    "axis": "block device / filesystem",
+    "class_status": "partial",
+    "derived_status": "partial",
+    "categories": [
+     "EQD-4",
+     "EQD-5"
+    ],
+    "named_capabilities": null,
+    "derived_reason": "class partial kept (present on both sides with deltas)",
+    "delta": "both enumerate disks/partitions/filesystems; macOS has only APFS/HFS+/exFAT and a single container model, so LVM/LUKS/RAID have no counterpart (FileVault is container-level encryption)",
+    "evidence": "docs: ubuntu/5/ext4, ubuntu/5/lvm.conf, ubuntu/5/crypttab; macos/5? (diskutil is section 8) — diskutil(8)"
+   },
+   {
+    "i": 10,
+    "class": "storage.attributes",
+    "axis": "file attributes / snapshot / encryption",
+    "class_status": "partial",
+    "derived_status": "partial",
+    "categories": [
+     "EQD-4",
+     "EQD-5"
+    ],
+    "named_capabilities": null,
+    "derived_reason": "class partial kept (present on both sides with deltas)",
+    "delta": "xattr/ACL concept is shared (POSIX ACL on both; macOS adds NFSv4 + resource forks); snapshots and encryption are only enumerable on macOS (tmutil/fdesetup), on Linux they are tool-dependent",
+    "evidence": "docs: macos/5? tmutil(1)/fdesetup(8) in section 8; linux: getfacl(1)/xattr(1) not in the system-man corpus (negative)"
+   },
+   {
+    "i": 11,
+    "class": "boot.chain",
+    "axis": "boot",
+    "class_status": "partial",
+    "derived_status": "partial",
+    "categories": [
+     "EQD-4",
+     "EQD-5"
+    ],
+    "named_capabilities": null,
+    "derived_reason": "class partial kept (present on both sides with deltas)",
+    "delta": "both have a boot volume + boot policy; Linux keeps kernel cmdline + initramfs as files, macOS stores boot policy in NVRAM and the Secure Enclave and has no initramfs",
+    "evidence": "docs: ubuntu/5/initramfs.conf, ubuntu/5/dracut.conf, nixos/5/loader.conf; macos/5/com.apple.Boot.plist (present!), bless(8)"
+   },
+   {
+    "i": 12,
+    "class": "boot.trust",
+    "axis": "secure boot / boot policy",
+    "class_status": "partial",
+    "derived_status": "partial",
+    "categories": [
+     "EQD-4",
+     "EQD-6"
+    ],
+    "named_capabilities": null,
+    "derived_reason": "class partial kept (present on both sides with deltas)",
+    "delta": "both expose a trusted-boot state; Linux is UEFI/TPM-based (often absent on ARM64 VMs), macOS is Apple-Silicon-policy-based with no user-visible keys",
+    "evidence": "docs: ubuntu/5/systemd.pcrlock, macos/5? csrutil(8); measurement: csrutil status 'enabled' on host"
+   },
+   {
+    "i": 13,
+    "class": "identity.accounts",
+    "axis": "user account",
+    "class_status": "full",
+    "derived_status": "full",
+    "categories": [
+     "EQD-4"
+    ],
+    "named_capabilities": [
+     "capability:current-user",
+     "capability:user-list"
+    ],
+    "derived_reason": "both named capabilities confirmed on both sides (curated/system + programs census)",
+    "delta": "same concept (account record with uid/gid/shell/home). Deltas: NSS files vs OpenDirectory (plist-backed node), macOS accounts carry an AuthenticationAuthority and secure-token attribute, no login.defs",
+    "evidence": "docs: ubuntu/5/passwd, ubuntu/5/shadow, nixos/5/passwd; macos/5/passwd, macos/5/master.passwd; man dscl(1)"
+   },
+   {
+    "i": 14,
+    "class": "identity.authn",
+    "axis": "authentication",
+    "class_status": "full",
+    "derived_status": "partial",
+    "categories": [
+     "EQD-5",
+     "EQD-6"
+    ],
+    "named_capabilities": [
+     "capability:auth-config"
+    ],
+    "derived_reason": "auth-config is candidate-partial only",
+    "delta": "PAM and sudoers are literally shared (macOS ships both); the deltas are the authorization rights DB (macOS-only) and the lack of sssd",
+    "evidence": "docs: ubuntu/5/pam.d, nixos/5/pam.conf, macos/5/pam.conf, macos/5/sudoers, macos/5/sshd_config — same page names on both sides"
+   },
+   {
+    "i": 15,
+    "class": "identity.directory",
+    "axis": "directory service",
+    "class_status": "partial",
+    "derived_status": "partial",
+    "categories": [
+     "EQD-4",
+     "EQD-5"
+    ],
+    "named_capabilities": null,
+    "derived_reason": "class partial kept (present on both sides with deltas)",
+    "delta": "both bind to LDAP/AD and both have a local source; macOS has one system directory service, Linux has pluggable NSS modules. Our VMs are unbound on both sides (negative)",
+    "evidence": "docs: ubuntu/5/nsswitch.conf, nixos/5/nsswitch.conf; macos/5 has no nsswitch page but has ldap.conf, krb5.conf (present)"
+   },
+   {
+    "i": 16,
+    "class": "identity.privilege",
+    "axis": "privilege rules",
+    "class_status": "partial",
+    "derived_status": "partial",
+    "categories": [
+     "EQD-4",
+     "EQD-5"
+    ],
+    "named_capabilities": null,
+    "derived_reason": "class partial kept (present on both sides with deltas)",
+    "delta": "polkit has no macOS equivalent (Authorization Services rights DB is the historical analogue); file capabilities are Linux-only; TCC is a separate consent model",
+    "evidence": "docs: ubuntu/5/polkitd.conf? (yes ubuntu/5/polkitd.conf present), macos/5? authorizationdb(8) — no page in corpus (negative)"
+   },
+   {
+    "i": 17,
+    "class": "policy.mac",
+    "axis": "mandatory access control",
+    "class_status": "unknown",
+    "derived_status": "unknown",
+    "categories": [
+     "EQD-5",
+     "EQD-3",
+     "EQD-6"
+    ],
+    "named_capabilities": null,
+    "derived_reason": "class unknown kept (missing / unverified)",
+    "delta": "no enumerable counterpart. The capability differs (label-based DAC enforcement vs entitlement/sandbox). macOS sandbox profiles are not enumerable — candidate only, do not claim equivalence",
+    "evidence": "docs: ubuntu/5/apparmor.d, ubuntu/5/semanage.conf, nixos/5? ; macos: sandbox-exec(1) only, no profile-store page (negative)"
+   },
+   {
+    "i": 18,
+    "class": "policy.firewall",
+    "axis": "firewall",
+    "class_status": "partial",
+    "derived_status": "partial",
+    "categories": [
+     "EQD-1",
+     "EQD-3"
+    ],
+    "named_capabilities": null,
+    "derived_reason": "class partial kept (present on both sides with deltas)",
+    "delta": "both have a packet filter with a rule language; macOS layers an app-level firewall on top, and pf is off by default. nft/pf rule grammars are not translatable — capability only, never option-level",
+    "evidence": "docs: ubuntu/5/libnftables-json, macos/5/pf.conf, macos/5/pf.os; man pfctl(8)"
+   },
+   {
+    "i": 19,
+    "class": "policy.consent",
+    "axis": "consent / execution policy",
+    "class_status": "unknown",
+    "derived_status": "unknown",
+    "categories": [
+     "EQD-5"
+    ],
+    "named_capabilities": null,
+    "derived_reason": "class unknown kept (missing / unverified)",
+    "delta": "Linux has no counterpart for 'may this app access Documents/Contacts'. The macOS model is consent + notarization; the Linux model is distribution packages and MAC policy",
+    "evidence": "docs: macos/5 has /Library pages? no TCC page (negative); spctl(5)? spctl is section 8 in the corpus (macos/8/spctl present)"
+   },
+   {
+    "i": 20,
+    "class": "policy.audit-integrity",
+    "axis": "audit & integrity",
+    "class_status": "partial",
+    "derived_status": "partial",
+    "categories": [
+     "EQD-4",
+     "EQD-5"
+    ],
+    "named_capabilities": null,
+    "derived_reason": "class partial kept (present on both sides with deltas)",
+    "delta": "both have a kernel audit facility (auditd vs OpenBSM) with rule/class config; package verification exists on both (dpkg -V vs codesign/pkgutil) but macOS has no checksum DB",
+    "evidence": "docs: ubuntu/5/auditd.conf? (ubuntu/5/libaudit.conf present), macos/5/audit_control, macos/5/audit_class, macos/5/audit_user (all present)"
+   },
+   {
+    "i": 21,
+    "class": "network.interfaces",
+    "axis": "network interface",
+    "class_status": "partial",
+    "derived_status": "partial",
+    "categories": [
+     "EQD-1",
+     "EQD-4"
+    ],
+    "named_capabilities": null,
+    "derived_reason": "class partial kept (present on both sides with deltas)",
+    "delta": "same concept; macOS calls the unit a 'network service' and stores it in SystemConfiguration, Linux has one config per tool. Names: en0 vs eth0/ens3",
+    "evidence": "docs: ubuntu/5/netplan? (ubuntu/5/netplan present), macos/5 has no interfaces page; man ifconfig(8)/ip-link(8)"
+   },
+   {
+    "i": 22,
+    "class": "network.addressing",
+    "axis": "route / DNS resolver",
+    "class_status": "partial",
+    "derived_status": "partial",
+    "categories": [
+     "EQD-3",
+     "EQD-4"
+    ],
+    "named_capabilities": null,
+    "derived_reason": "class partial kept (present on both sides with deltas)",
+    "delta": "route + resolver concepts match; macOS resolver semantics (per-domain, scoped, mDNSResponder) have no resolv.conf expression; Linux has policy routing and per-link resolved",
+    "evidence": "docs: ubuntu/5/hosts, nixos/5/resolv.conf, macos/5/resolver (present!), macos/5/hosts"
+   },
+   {
+    "i": 23,
+    "class": "network.listeners",
+    "axis": "listening socket",
+    "class_status": "full",
+    "derived_status": "full",
+    "categories": [
+     "EQD-4"
+    ],
+    "named_capabilities": [
+     "capability:socket-list"
+    ],
+    "derived_reason": "socket-list curated on both sides (candidate layer partial, annotated)",
+    "delta": "same capability (lsof exists on both, netstat on both); Linux also has ss/proc files. Per-process socket attribution needs root on both",
+    "evidence": "docs: ubuntu/5/proc_net? proc_net(5) present; macos/5/services, macos/5/protocols (port name registries both)"
+   },
+   {
+    "i": 24,
+    "class": "network.config-sources",
+    "axis": "network config source",
+    "class_status": "partial",
+    "derived_status": "partial",
+    "categories": [
+     "EQD-4",
+     "EQD-5"
+    ],
+    "named_capabilities": null,
+    "derived_reason": "class partial kept (present on both sides with deltas)",
+    "delta": "both have a declarative source; Linux's is text files in /etc, macOS's is a binary plist behind SystemConfiguration. Only macOS has 'locations' (whole service-set profiles)",
+    "evidence": "docs: ubuntu/5/netplan, ubuntu/5/systemd.network, macos/5/networks(5)? (macos/5/networks present = /etc/networks); no SystemConfiguration man page in corpus (negative)"
+   },
+   {
+    "i": 25,
+    "class": "runtime.processes",
+    "axis": "process",
+    "class_status": "full",
+    "derived_status": "full",
+    "categories": [
+     "EQD-4"
+    ],
+    "named_capabilities": [
+     "capability:process-list"
+    ],
+    "derived_reason": "list-processes census + curated on both sides",
+    "delta": "same capability; Linux exposes far more per-process detail via /proc/<pid>. macOS has proc_pidinfo(3) + spindump, no procfs",
+    "evidence": "docs: ubuntu/1/ps, macos/1/ps; ubuntu/5/proc_pid* family; no macOS equivalent page"
+   },
+   {
+    "i": 26,
+    "class": "runtime.limits",
+    "axis": "resource limits",
+    "class_status": "partial",
+    "derived_status": "partial",
+    "categories": [
+     "EQD-3",
+     "EQD-5"
+    ],
+    "named_capabilities": null,
+    "derived_reason": "class partial kept (present on both sides with deltas)",
+    "delta": "ulimit is shared; cgroups/namespaces/seccomp have no macOS counterpart (macOS uses launchd job limits + jetsam). The strongest non-equivalence in the runtime group",
+    "evidence": "docs: ubuntu/5/limits.conf, nixos/5/systemd.resource-control; macos: launchd.plist(5) (present, has Soft/HardResourceLimits)"
+   },
+   {
+    "i": 27,
+    "class": "runtime.sessions",
+    "axis": "login session",
+    "class_status": "partial",
+    "derived_status": "partial",
+    "categories": [
+     "EQD-4",
+     "EQD-5"
+    ],
+    "named_capabilities": null,
+    "derived_reason": "class partial kept (present on both sides with deltas)",
+    "delta": "login records (utmp/wtmp) are shared; session/seat management is logind-only. macOS session scoping lives in launchd domains",
+    "evidence": "docs: ubuntu/5/utmp, macos/5/utmp, macos/5/wtmp (both corpora have them); loginctl(1) vs launchctl(1)"
+   },
+   {
+    "i": 28,
+    "class": "scheduling.jobs",
+    "axis": "scheduled job",
+    "class_status": "full",
+    "derived_status": "partial",
+    "categories": [
+     "EQD-3",
+     "EQD-4",
+     "EQD-6"
+    ],
+    "named_capabilities": [
+     "capability:schedule-list"
+    ],
+    "derived_reason": "schedule-list is candidate-partial only",
+    "delta": "vixie cron is literally the same tool on both (macos/5/crontab present); the deltas: systemd timers vs launchd calendar keys, anacron vs periodic, launchd's WatchPaths (no Linux cron analogue)",
+    "evidence": "docs: ubuntu/5/crontab, macos/5/crontab, ubuntu/5/systemd.timer, macos/5/launchd.plist, macos/5/periodic? (periodic is section 8)"
+   },
+   {
+    "i": 29,
+    "class": "logging.config",
+    "axis": "system log",
+    "class_status": "partial",
+    "derived_status": "partial",
+    "categories": [
+     "EQD-1",
+     "EQD-4"
+    ],
+    "named_capabilities": null,
+    "derived_reason": "class partial kept (present on both sides with deltas)",
+    "delta": "both keep syslog-style text logs under /var/log and a rotation config (logrotate.conf vs newsyslog.conf); macOS binary unified log has no Linux counterpart, journald' binary log has no macOS counterpart",
+    "evidence": "docs: ubuntu/5/journald.conf, ubuntu/5/logrotate.conf, ubuntu/5/rsyslog.conf; macos/5/newsyslog.conf, macos/5/syslog.conf, macos/5/asl.conf — all present"
+   },
+   {
+    "i": 30,
+    "class": "diagnostics.capture",
+    "axis": "diagnostic bundle",
+    "class_status": "partial",
+    "derived_status": "partial",
+    "categories": [
+     "EQD-3",
+     "EQD-5"
+    ],
+    "named_capabilities": null,
+    "derived_reason": "class partial kept (present on both sides with deltas)",
+    "delta": "both produce a support bundle (sosreport ~= sysdiagnose) and keep crash reports; macOS sysdiagnose is one command and much broader; Linux has per-distro tools",
+    "evidence": "docs: ubuntu/5/sos.conf (present), macos: no sysdiagnose page in corpus (negative); man sysdiagnose(1)"
+   },
+   {
+    "i": 31,
+    "class": "locale.time-input",
+    "axis": "time / locale",
+    "class_status": "partial",
+    "derived_status": "partial",
+    "categories": [
+     "EQD-1",
+     "EQD-4"
+    ],
+    "named_capabilities": null,
+    "derived_reason": "class partial kept (present on both sides with deltas)",
+    "delta": "same three axes (tz, clock sync, locale); the config stores differ (timedatectl/localectl vs defaults domains + systemsetup), keymaps differ (vconsole/kbd vs HIToolbox plists), NTP source is chrony/timesyncd vs timed(8)",
+    "evidence": "docs: ubuntu/5/localtime, ubuntu/5/locale.conf, ubuntu/5/vconsole.conf, macos/5/localtime? (macos/5/localtime present), macos/5/tzfile"
+   },
+   {
+    "i": 32,
+    "class": "env.defaults",
+    "axis": "environment defaults",
+    "class_status": "partial",
+    "derived_status": "partial",
+    "categories": [
+     "EQD-4",
+     "EQD-5"
+    ],
+    "named_capabilities": null,
+    "derived_reason": "class partial kept (present on both sides with deltas)",
+    "delta": "login-time shell init exists on both (/etc/profile, /etc/profile.d on macOS too); systemd's manager env block and environment.d have no macOS analogue (launchd's manager env is usually empty — measured empty on host)",
+    "evidence": "docs: ubuntu/5/environment, nixos/5/environment.d, macos/5/shells (present), macos/5/termcap; man path_helper(8)"
+   },
+   {
+    "i": 33,
+    "class": "registry.format",
+    "axis": "format registry",
+    "class_status": "partial",
+    "derived_status": "partial",
+    "categories": [
+     "EQD-4",
+     "EQD-5"
+    ],
+    "named_capabilities": null,
+    "derived_reason": "class partial kept (present on both sides with deltas)",
+    "delta": "the *table* files are shared (magic(5), mime.types(5), terminfo(5), services(5) exist on both); the *mechanisms* (alternatives, binfmt_misc, ldconfig, pkg-config) are Linux-only, and macOS's registry is Mach ports",
+    "evidence": "docs: ubuntu/5/magic, macos/5/magic, ubuntu/5/binfmt.d, ubuntu/5/elf; macos/5 has ldap.conf but no alternatives/binmt page (negative)"
+   },
+   {
+    "i": 34,
+    "class": "registry.declarative",
+    "axis": "declarative drop-in",
+    "class_status": "unknown",
+    "derived_status": "unknown",
+    "categories": [
+     "EQD-5"
+    ],
+    "named_capabilities": null,
+    "derived_reason": "class unknown kept (missing / unverified)",
+    "delta": "macOS's closest analogue is the configuration-profile mechanism (payloads that materialise preferences) — a partial, differently-scoped mapping. Do not claim equivalence",
+    "evidence": "docs: ubuntu/5/tmpfiles.d, ubuntu/5/sysusers.d, nixos/5/sysusers.d; macos/5 has no tmpfiles/sysusers page (negative)"
+   },
+   {
+    "i": 35,
+    "class": "registry.subsystems",
+    "axis": "subsystem config",
+    "class_status": "partial",
+    "derived_status": "partial",
+    "categories": [
+     "EQD-4",
+     "EQD-6"
+    ],
+    "named_capabilities": null,
+    "derived_reason": "class partial kept (present on both sides with deltas)",
+    "delta": "the same daemons are the universe on both (CUPS is literally the same project); presence differs per family, and NixOS declares them through services.* options rather than files",
+    "evidence": "docs: ubuntu/5/cupsd.conf? (ubuntu/5 has cups? check), macos/5/cupsd.conf, macos/5/printers.conf, macos/5/postconf? (postconf is 1/8); both corpora carry CUPS man pages"
+   },
+   {
+    "i": 36,
+    "class": "packages.installed",
+    "axis": "installed package",
+    "class_status": "partial",
+    "derived_status": "partial",
+    "categories": [
+     "EQD-3",
+     "EQD-4"
+    ],
+    "named_capabilities": null,
+    "derived_reason": "class partial kept (present on both sides with deltas)",
+    "delta": "the capability 'query installed packages' exists on both; the universes differ in kind: Linux has a package DB with file ownership, macOS has installer receipts (not a full image manifest) + app bundles",
+    "evidence": "docs: ubuntu/5/dpkg.cfg, nixos/5/nix.conf, macos/1/pkgutil (present); protocol 33 §5 notes the pair"
+   },
+   {
+    "i": 37,
+    "class": "packages.sources",
+    "axis": "package source",
+    "class_status": "partial",
+    "derived_status": "partial",
+    "categories": [
+     "EQD-5"
+    ],
+    "named_capabilities": null,
+    "derived_reason": "class partial kept (present on both sides with deltas)",
+    "delta": "macOS has no OS package repository to configure — the update channel is the repo. Mapping is therefore to update.channel rather than to sources",
+    "evidence": "docs: ubuntu/5/sources.list, nixos/5/nix.conf, macos/5/cups? no; macos/5? no sources.list page (negative)"
+   },
+   {
+    "i": 38,
+    "class": "image.generations",
+    "axis": "generation / immutable image",
+    "class_status": "unknown",
+    "derived_status": "unknown",
+    "categories": [
+     "EQD-3",
+     "EQD-6"
+    ],
+    "named_capabilities": null,
+    "derived_reason": "class unknown kept (missing / unverified)",
+    "delta": "NixOS generations and macOS sealed-volume snapshots answer 'previous system state' but with different semantics (declarative rebuild vs snapshot). Candidate partial; state it as a claim only after probe evidence",
+    "evidence": "docs: nixos/5/nix-profiles (present!), nixos/5/configuration.nix, macos/5? none (negative)"
+   },
+   {
+    "i": 39,
+    "class": "update.channel",
+    "axis": "OS update",
+    "class_status": "partial",
+    "derived_status": "partial",
+    "categories": [
+     "EQD-1",
+     "EQD-3"
+    ],
+    "named_capabilities": null,
+    "derived_reason": "class partial kept (present on both sides with deltas)",
+    "delta": "both answer 'what updates are pending / were installed'; macOS is the only family with a first-class history command, Linux answers from the package manager or the generation list",
+    "evidence": "docs: macos/1/softwareupdate (present), ubuntu/5/apt.conf? (ubuntu/5/apt.conf present)"
+   },
+   {
+    "i": 40,
+    "class": "cloud.provisioning",
+    "axis": "provisioning",
+    "class_status": "unknown",
+    "derived_status": "unknown",
+    "categories": [
+     "EQD-3",
+     "EQD-6"
+    ],
+    "named_capabilities": null,
+    "derived_reason": "class unknown kept (missing / unverified)",
+    "delta": "different model (first-boot provisioning of a cloud image vs ongoing device management). Only ubuntu in our fleet actually runs cloud-init",
+    "evidence": "docs: ubuntu/1/cloud-init? (cloud-init is section 1), macos: profiles(1) only"
+   },
+   {
+    "i": 41,
+    "class": "crypto.trust",
+    "axis": "trust store",
+    "class_status": "partial",
+    "derived_status": "partial",
+    "categories": [
+     "EQD-4",
+     "EQD-5"
+    ],
+    "named_capabilities": null,
+    "derived_reason": "class partial kept (present on both sides with deltas)",
+    "delta": "both have a system CA anchor set + per-user key stores; macOS keychain is an API-backed store with access control, Linux splits the function over files+keys, and macOS has no user-visible TPM",
+    "evidence": "docs: ubuntu/5? (update-ca-certificates is 8), macos/5/ssh_config, macos/5/moduli, macos/5/sshd_config; man security(1)"
+   },
+   {
+    "i": 42,
+    "class": "virt.containers",
+    "axis": "container",
+    "class_status": "partial",
+    "derived_status": "partial",
+    "categories": [
+     "EQD-3",
+     "EQD-4"
+    ],
+    "named_capabilities": null,
+    "derived_reason": "class partial kept (present on both sides with deltas)",
+    "delta": "same runtimes, different placement: on macOS they are a VM product, so the capability holds but the namespace universe does not include the host",
+    "evidence": "docs: none in either corpus (containers are a program-surface, not man-page, surface) — negative note"
+   },
+   {
+    "i": 43,
+    "class": "virt.machines",
+    "axis": "platform identity",
+    "class_status": "partial",
+    "derived_status": "partial",
+    "categories": [
+     "EQD-4"
+    ],
+    "named_capabilities": null,
+    "derived_reason": "class partial kept (present on both sides with deltas)",
+    "delta": "both answer 'am I a guest and of what'; Linux has several redundant paths (DMI, devicetree, cpuid), macOS one sysctl + profiler",
+    "evidence": "docs: ubuntu/5? none single page; man systemd-detect-virt(1), sysctl(8)"
+   },
+   {
+    "i": 44,
+    "class": "power.policy",
+    "axis": "power",
+    "class_status": "partial",
+    "derived_status": "partial",
+    "categories": [
+     "EQD-4",
+     "EQD-6"
+    ],
+    "named_capabilities": null,
+    "derived_reason": "class partial kept (present on both sides with deltas)",
+    "delta": "only macOS has a single enumerable power policy (pmset); Linux spreads it over sysfs + optional daemons (usually absent on a VM). Confidence low on the Linux side",
+    "evidence": "docs: macos/1/pmset (present); ubuntu/5? no power page (negative)"
+   },
+   {
+    "i": 45,
+    "class": "macos.defaults",
+    "axis": "preference domain",
+    "class_status": "unknown",
+    "derived_status": "unknown",
+    "categories": [
+     "EQD-5",
+     "EQD-4"
+    ],
+    "named_capabilities": null,
+    "derived_reason": "class unknown kept (missing / unverified)",
+    "delta": "a preference-domain model with an enumerable domain list has no Linux equivalent. Nearest: NixOS's declarative options tree is a *declared* analogue of the same idea (name→value per subsystem)",
+    "evidence": "docs: macos/5/plist? (plist is 5 on macOS: macos/5/plist present), macos/5/defaults? no; nixos/5/configuration.nix"
+   },
+   {
+    "i": 46,
+    "class": "macos.ioreg-profile",
+    "axis": "hardware registry",
+    "class_status": "partial",
+    "derived_status": "partial",
+    "categories": [
+     "EQD-4",
+     "EQD-5"
+    ],
+    "named_capabilities": null,
+    "derived_reason": "class partial kept (present on both sides with deltas)",
+    "delta": "both enumerate hardware; macOS fuses it into one registry tree with properties, Linux splits into sysfs/devices/*. ARM Linux has device tree instead of DMI → the two registries diverge most on ARM (our fleet)",
+    "evidence": "docs: ubuntu/5/sysfs, ubuntu/5/proc_cpuinfo; macos: ioreg(8), system_profiler(1) — neither has a man 5 page (negative)"
+   },
+   {
+    "i": 47,
+    "class": "macos.mdm",
+    "axis": "device management",
+    "class_status": "unknown",
+    "derived_status": "unknown",
+    "categories": [
+     "EQD-5"
+    ],
+    "named_capabilities": null,
+    "derived_reason": "class unknown kept (missing / unverified)",
+    "delta": "MDM is a remote-management channel with signed payloads, no Linux equivalent; some Linux fleets use Fleet UEM on top of osquery. Do not map to cloud-init",
+    "evidence": "docs: macos/1/profiles (present); no Linux page (negative)"
+   },
+   {
+    "i": 48,
+    "class": "macos.platform-tools",
+    "axis": "platform tool surface",
+    "class_status": "partial",
+    "derived_status": "partial",
+    "categories": [
+     "EQD-4",
+     "EQD-6"
+    ],
+    "named_capabilities": null,
+    "derived_reason": "class partial kept (present on both sides with deltas)",
+    "delta": "this class is a probe convenience: it groups macOS-only tools. In the correspondence map each tool is dispatched to its class (e.g. csrutil → boot.trust, fdesetup → storage.attributes)",
+    "evidence": "docs: macos/8 carries ~858 daemon pages incl. many of these tools; measured presence: 30+ tools on PATH, socketfilterfw at /usr/libexec/applicationfirewall/"
+   },
+   {
+    "i": 49,
+    "class": "policy.posture",
+    "axis": "derived posture",
+    "class_status": "unknown",
+    "derived_status": "unknown",
+    "categories": [
+     "EQD-6"
+    ],
+    "named_capabilities": null,
+    "derived_reason": "class unknown kept (missing / unverified)",
+    "delta": "a derived class: the 'equivalence' is the computation, not an enumerator. Both sides can produce a per-control table once the inputs exist",
+    "evidence": "docs: n/a (derived); protocol 33 §3-§4"
+   },
+   {
+    "i": 50,
+    "class": "behavior.dynamic",
+    "axis": "runtime behaviour",
+    "class_status": "partial",
+    "derived_status": "partial",
+    "categories": [
+     "EQD-3",
+     "EQD-6"
+    ],
+    "named_capabilities": null,
+    "derived_reason": "class partial kept (present on both sides with deltas)",
+    "delta": "both have syscall/file/exec tracing; macOS is the more restricted side (SIP gates dtrace, eslogger needs entitlement) and both are sampling, not enumeration — deferred per §4.4",
+    "evidence": "docs: macos/1/dtrace? (dtrace(1) in section 1 macos, dtruss(1m)); linux strace(1) not in the system-docs corpus (negative)"
+   }
+  ]
+ },
+ "routines": {
+  "record": "capbinding/1 (29 §10.1)",
+  "required_fields": [
+   "capability",
+   "family",
+   "level",
+   "argv+params",
+   "privilege",
+   "non_interactive",
+   "dry_run",
+   "prompt",
+   "preconditions",
+   "effects",
+   "verify",
+   "undo",
+   "evidence"
+  ],
+  "placeholder_types": [
+   "package-name",
+   "unit-name",
+   "service-name",
+   "knob-name",
+   "knob-value",
+   "domain",
+   "key",
+   "path",
+   "file",
+   "pattern",
+   "repo-url",
+   "id",
+   "name"
+  ],
+  "resolver": [
+   "capability (alias-resolved)",
+   "family (exact > group > *)",
+   "level (host level_of >= binding.level)",
+   "availability (preconditions)",
+   "rank (present > partial; T1/T5 > curated; canonical; hint)"
+  ],
+  "v0_1": "template from the op matrix (one argv + typed params); a routine is emitted when composition, captured undo or an outcome contract is needed",
+  "examples": {
+   "capability:install-package@ubuntu": {
+    "binding_id": "capability:install-package@ubuntu",
+    "capability": "capability:install-package",
+    "family": "ubuntu",
+    "level": "L1",
+    "argv": [
+     "apt-get",
+     "install",
+     "--yes",
+     "{pkg}"
+    ],
+    "template": "apt-get install --yes <pkg>",
+    "params": [
+     {
+      "name": "pkg",
+      "type": "package-name",
+      "required": true,
+      "source": "user",
+      "default": null,
+      "validate": "pkgname grammar [a-z0-9][a-z0-9+.-]+"
+     }
+    ],
+    "env": {
+     "DEBIAN_FRONTEND": "noninteractive"
+    },
+    "privilege": {
+     "needs": "root",
+     "via": "sudo -n"
+    },
+    "non_interactive": {
+     "form": "--yes",
+     "applies": "argument",
+     "sufficient": true
+    },
+    "dry_run": {
+     "form": "--simulate",
+     "applies": "argument",
+     "supported": true
+    },
+    "prompt": {
+     "when": "confirmation [Y/n]",
+     "text": "Do you want to continue?",
+     "answer": "--yes"
+    },
+    "preconditions": [
+     {
+      "kind": "present",
+      "probe": "command -v apt-get",
+      "expect": 0
+     },
+     {
+      "kind": "privilege",
+      "probe": "id -u (or sudo -n true)",
+      "expect": "root via sudo -n"
+     },
+     {
+      "kind": "network",
+      "probe": "repositories reachable",
+      "expect": 0
+     },
+     {
+      "kind": "config",
+      "probe": "test -r /etc/apt/sources.list",
+      "expect": 0
+     },
+     {
+      "kind": "not_installed",
+      "probe": "dpkg-query -W -f='${Status}' {pkg}",
+      "expect": "not installed"
+     }
+    ],
+    "effects": {
+     "state": [
+      "package DB gains the package; its files written to the filesystem"
+     ],
+     "artifacts": [
+      "installed files",
+      "package cache entry",
+      "transaction log entry"
+     ]
+    },
+    "verify": {
+     "phase": "postcheck",
+     "probe": "dpkg-query -W -f='${Status}' {pkg}",
+     "expect": "install ok installed",
+     "maps": [
+      {
+       "observed": "install ok installed",
+       "verdict": "applied"
+      },
+      {
+       "observed": "not installed",
+       "verdict": "no-op"
+      }
+     ]
+    },
+    "undo": {
+     "capability": "capability:remove-package",
+     "argv": [
+      "apt-get",
+      "remove",
+      "--yes",
+      "{pkg}"
+     ],
+     "when": "installed by this run"
+    },
+    "exit": {
+     "codes_ref": "cell apt:install exit_semantics",
+     "verdict_rule": "postcheck wins; exit 100 is failure or partial, read the opoutcome intermediates"
+    },
+    "evidence": {
+     "cell": "apt:install",
+     "tier": "T5",
+     "sources": [
+      "docs/2-research/data/program-surface/CAPOP-managers.json#apt:install"
+     ],
+     "family_deltas": {
+      "debian": "same (apt)",
+      "fedora": "dnf5 install --assumeyes / --assumeno",
+      "arch": "pacman -S --noconfirm / --print",
+      "macos": "brew install (no --yes; no dry-run; asks only for sudo if needed)"
+     }
+    }
+   },
+   "capability:service-restart@systemd": {
+    "binding_id": "capability:service-restart@systemd",
+    "capability": "capability:service-restart",
+    "family": "systemd",
+    "families": [
+     "ubuntu",
+     "debian",
+     "fedora",
+     "opensuse",
+     "arch",
+     "nixos"
+    ],
+    "level": "L1",
+    "argv": [
+     "systemctl",
+     "restart",
+     "{unit}"
+    ],
+    "template": "systemctl restart <unit>",
+    "params": [
+     {
+      "name": "unit",
+      "type": "unit-name",
+      "required": true,
+      "source": "user",
+      "validate": "unit name, .service appended when absent",
+      "default": null
+     }
+    ],
+    "privilege": {
+     "needs": "root",
+     "via": "sudo -n"
+    },
+    "non_interactive": {
+     "form": null,
+     "sufficient": true,
+     "reason": "systemctl does not prompt"
+    },
+    "dry_run": {
+     "supported": false,
+     "reason": "no dry-run in the captured help"
+    },
+    "prompt": false,
+    "preconditions": [
+     {
+      "kind": "present",
+      "probe": "command -v systemctl",
+      "expect": 0
+     },
+     {
+      "kind": "unit-exists",
+      "probe": "systemctl show -p LoadState {unit}",
+      "expect": "loaded"
+     },
+     {
+      "kind": "privilege",
+      "probe": "id -u",
+      "expect": "root"
+     }
+    ],
+    "capture": {
+     "before": [
+      "ActiveState",
+      "MainPID"
+     ],
+     "probe": "systemctl show -p ActiveState -p MainPID {unit}"
+    },
+    "effects": {
+     "state": [
+      "the unit's processes are stopped and started again; a new MainPID"
+     ],
+     "artifacts": []
+    },
+    "verify": {
+     "phase": "postcheck",
+     "probe": "systemctl is-active {unit} and MainPID changed vs the preflight capture",
+     "expect": "active + new MainPID",
+     "maps": [
+      {
+       "observed": "active + new pid",
+       "verdict": "applied"
+      },
+      {
+       "observed": "inactive",
+       "verdict": "failed"
+      }
+     ]
+    },
+    "undo": {
+     "capability": "capability:service-stop",
+     "argv": [
+      "systemctl",
+      "stop",
+      "{unit}"
+     ],
+     "when": "ActiveState was inactive before"
+    },
+    "exit": {
+     "codes_ref": "cell service/restart/systemd",
+     "verdict_rule": "postcheck is-active + MainPID"
+    },
+    "evidence": {
+     "cell": "service restart systemd",
+     "tier": "T5 over T1 (systemctl(1), systemd.service(5))",
+     "sources": [
+      "CAPCENSUS-system.json#service_cells[action=restart,group=systemd]"
+     ]
+    },
+    "family_deltas": {
+     "macos": "launchctl unload <plist> && launchctl load -w <plist> — status partial, two commands (EQD-2)",
+     "gentoo|alpine": "rc-service <svc> restart"
+    }
+   },
+   "capability:knob-set@sysctl": {
+    "binding_id": "capability:knob-set@sysctl",
+    "capability": "capability:knob-set",
+    "family": "sysctl",
+    "families": [
+     "ubuntu",
+     "debian",
+     "fedora",
+     "opensuse",
+     "arch",
+     "nixos",
+     "gentoo",
+     "alpine",
+     "macos"
+    ],
+    "level": "L2",
+    "argv": [
+     "sysctl",
+     "-w",
+     "{name}={value}"
+    ],
+    "template": "sysctl -w <name>=<value>",
+    "params": [
+     {
+      "name": "name",
+      "type": "knob-name",
+      "required": true,
+      "source": "user",
+      "validate": "OID in the sysctl namespace"
+     },
+     {
+      "name": "value",
+      "type": "knob-value",
+      "required": true,
+      "source": "user",
+      "validate": "int|string per the knob"
+     }
+    ],
+    "privilege": {
+     "needs": "root",
+     "via": "sudo -n"
+    },
+    "non_interactive": {
+     "form": null,
+     "sufficient": true,
+     "reason": "no prompt"
+    },
+    "dry_run": {
+     "supported": false,
+     "reason": "no dry-run; read the value first"
+    },
+    "prompt": false,
+    "preconditions": [
+     {
+      "kind": "present",
+      "probe": "command -v sysctl",
+      "expect": 0
+     },
+     {
+      "kind": "knob-exists",
+      "probe": "sysctl -n {name}",
+      "expect": "a value (also captured as previous)"
+     },
+     {
+      "kind": "privilege",
+      "probe": "id -u",
+      "expect": "root"
+     }
+    ],
+    "capture": {
+     "before": [
+      "previous = $(sysctl -n {name})"
+     ]
+    },
+    "effects": {
+     "state": [
+      "kernel runtime value of {name} set; NOT persisted across reboot"
+     ],
+     "artifacts": []
+    },
+    "verify": {
+     "phase": "postcheck",
+     "probe": "sysctl -n {name}",
+     "expect": "== value",
+     "maps": [
+      {
+       "observed": "value",
+       "verdict": "applied"
+      },
+      {
+       "observed": "previous",
+       "verdict": "failed"
+      }
+     ]
+    },
+    "undo": {
+     "capability": "capability:knob-set",
+     "argv": [
+      "sysctl",
+      "-w",
+      "{name}={previous}"
+     ],
+     "when": "always (runtime only)"
+    },
+    "exit": {
+     "codes_ref": "sysctl(8)",
+     "verdict_rule": "postcheck"
+    },
+    "evidence": {
+     "cell": "knob set sysctl",
+     "tier": "T5 over T1 (sysctl(8), sysctl.conf(5))",
+     "sources": [
+      "CAPCENSUS-system.json#knob_cells[op=set,family=sysctl]"
+     ]
+    },
+    "notes": [
+     "persistence is capability:knob-persist (a /etc/sysctl.d/<n>.conf file) — a different capability",
+     "macOS defaults write <domain> <key> -<type> <value> is a different knob family and a different binding"
+    ]
+   },
+   "capability:search-text@ubuntu": {
+    "binding_id": "capability:search-text@ubuntu",
+    "capability": "capability:search-text",
+    "family": "ubuntu",
+    "implementation": "grep (coreutils is the suite, not a family; programs census member)",
+    "level": "L1",
+    "argv": [
+     "grep",
+     "--recursive",
+     "--line-number",
+     "{pattern}",
+     "{path}"
+    ],
+    "template": "grep --recursive --line-number <pattern> <path>",
+    "params": [
+     {
+      "name": "pattern",
+      "type": "pattern",
+      "required": true,
+      "source": "user",
+      "validate": "BRE/ERE (grep default; -E for ERE)"
+     },
+     {
+      "name": "path",
+      "type": "path",
+      "required": false,
+      "source": "user",
+      "default": ".",
+      "validate": "existing path"
+     }
+    ],
+    "privilege": {
+     "needs": "user",
+     "via": "none"
+    },
+    "non_interactive": {
+     "form": null,
+     "sufficient": true,
+     "reason": "no prompt"
+    },
+    "dry_run": {
+     "supported": false,
+     "reason": "read-only capability"
+    },
+    "prompt": false,
+    "preconditions": [
+     {
+      "kind": "present",
+      "probe": "command -v grep",
+      "expect": 0
+     },
+     {
+      "kind": "path-exists",
+      "probe": "test -e {path}",
+      "expect": 0
+     }
+    ],
+    "effects": {
+     "state": [],
+     "artifacts": [
+      "stdout"
+     ]
+    },
+    "verify": {
+     "phase": "postcheck",
+     "probe": "the command's own exit",
+     "expect": "0 match",
+     "maps": [
+      {
+       "observed": "exit 0",
+       "verdict": "applied"
+      },
+      {
+       "observed": "exit 1",
+       "verdict": "no-op"
+      },
+      {
+       "observed": "exit 2",
+       "verdict": "failed"
+      }
+     ]
+    },
+    "undo": {
+     "undo": "none",
+     "reason": "read-only"
+    },
+    "exit": {
+     "codes_ref": "grep(1) EXIT STATUS",
+     "verdict_rule": "exit 1 is no-op, not failure"
+    },
+    "evidence": {
+     "cell": "programs census member grep",
+     "tier": "T1 (man grep) + census",
+     "sources": [
+      "CAPCENSUS-programs.json"
+     ]
+    }
+   }
+  }
+ }
+}

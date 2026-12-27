@@ -1,7 +1,8 @@
 # 34 — Capability Accounting Protocol (draft v0.1)
 
 Status: **draft v0.1 (round 25; built instances rounds 27–29 — see §11, §12, §13; amended 2-R82 —
-§14 outcome contract, Q109)**, owner-directed 2026-12-26. Companion to `25` (configuration
+§14 outcome contract, Q109; amended 2-R85 — §15 L3 configured-state semantics (CR-001), §16
+equivalence deltas (CR-006))**, owner-directed 2026-12-26. Companion to `25` (configuration
 state), `28` (claims), `29` (routines), `30` (artifacts), `31` (capability normalization), `33`
 (system-surface exhaustiveness). First built instance: the package-manager operation matrix
 (`2-R73`, `CAPOP-managers.json`, 20 operations × 10 manager families = 200 cells).
@@ -83,6 +84,10 @@ have no routine".
 ---
 
 ## 3. The level mechanism (L0–L3, tied to protocol 25 state)
+
+> **Amended 2-R85 (§15):** the L3 row below ("an observed configuration record exists for that
+> surface") is replaced by R-L3 — a protocol 25 **deviation** from the default record (§15.1); the
+> presence of the vendor's default instance is L2, not L3.
 
 The level is the honest answer to "how far up the configuration stack does this capability go on
 this family×host". It is **monotone** and **evidence-backed**: each step requires the plane below.
@@ -232,6 +237,10 @@ dnf5 68 …).
 ---
 
 ## 8. Routine binding (protocol 29)
+
+> **Amended 2-R85 (§15/§16):** the binding record's contract (`capbinding/1` — argv template,
+> params, preconditions, verify, undo) is fixed in `29` §10; the equivalence field's derivation
+> (categories, delta text) in §16 below.
 
 A capability is what a user can ask for; a routine is a chain that delivers it. Binding:
 
@@ -520,3 +529,267 @@ state), `partial` (some effects observed; `partial_detail` enumerates what and w
   `applied` distinction needs the postcheck probe (no probe → `unknown`, not `applied`).
 - **Q109 closed** by this section (§14.1–§14.4); open: the probe-set coverage (which capabilities
   get a contract first) and the A9 VM run.
+
+<!-- 2-R85 amendment -->
+
+---
+
+## 15. Amendment (2-R85) — L3 configured-state semantics (CR-001)
+
+§3 defined L3 as "on this host an observed configuration record exists for that surface (a config
+file of the family's surface present in the host snapshot, or a knob set)". The built packages
+matrix took *any* observed entry under the manager's config prefix as L3 (200 cells: L3 127 / L2 25
+/ L1 26 / L0 22, `2-R73`), and the system, programs and development censuses recorded "L3 0, not
+evaluated". Both readings are wrong in the same way: a vendor-shipped default file is present on
+every host of the family, so **presence cannot tell the configured from the shipped**. This section
+replaces the L3 rule; §3's L0–L2 rules, the §3 rules 1–6 and the monotonicity stand.
+
+### 15.1 The level model, restated
+
+| level | name | rule (measured, never asserted above what was measured) |
+|---|---|---|
+| **L0** | absent | no implementation of the capability on the family — a `no_equivalent` claim with its reason; recorded, never omitted |
+| **L1** | unlocked | an implementation is present and confirmed (`status: present\|partial`, `confirm ≠ unconfirmed`) and works with its defaults; no applicable declared surface, or the candidate is unconfirmed (L1-at-most) |
+| **L2** | configurable | ≥ 1 documented, **applicable** declared knob / env var / config file governs the capability (`configured_by` non-empty) — the *inventory*. The default (vendor) instance of that surface being present on the host is consistent with L2, **not** L3 |
+| **L3** | configured | on this host an observed record shows the capability's surface in a **non-default** state: a protocol 25 **deviation** (added / changed / removed / shadowed / blocked / drift) whose knob is in the capability's applicable surface |
+
+**L3 rule (R-L3).** L3 holds for `(capability c, family f, host h)` iff there is a protocol 25
+deviation record `D` on host `h` such that `D.knob` is in `c.configured_by` (keys ∪ files ∪ env,
+with the curated knob→op applicability of `2-R73`) for `f`, and `D.deviates_from` resolves to a
+default record. A surface instance equal to its default is L2. The earlier rule "entries > 0 →
+L3" is **withdrawn**.
+
+### 15.2 What "default" is, per domain (the default record)
+
+"Configured" is only meaningful against a recorded default. The default record is taken from the
+strongest source that exists for the domain, in this order:
+
+| # | default record | tier | what it is |
+|---|---|---|---|
+| D-a | **package manifest** | T4 | the file the package ships: owner + recorded hash (`dpkg -S`/`--verify`, `rpm -qf`/`-V`, `pacman -Qo`/`-Qkk`, `apk info -W`, brew receipt) — the vendor instance |
+| D-b | **vendor declaration** | T2 | the family's own record of what the default is: systemd `PRESET` column, launchd shipped plist + override db, NixOS module default (`nixos-option`) |
+| D-c | **documented default** | T1 | the man page / help / card default value of a knob |
+| D-d | **fresh-image baseline** | T3 | the value in the frame the host was built from, where D-a..D-c are silent — weakest, named as such |
+
+| domain | the knob (surface) | default record | deviation (`L3`) observed when | evidence source (held today) |
+|---|---|---|---|---|
+| **packages** | manager config keys, config files, env; repo sources; pins | D-a: file shipped by its package; the distro's repo list | a file under the manager conf prefix that no package owns (`added`); an owned file whose hash ≠ the manifest (`changed`); an effective key value ≠ documented/vendor default (`apt-config dump`, `dnf config-manager --dump`, `brew config`); a repo source not in the vendor list; a pin/preferences entry | T3 `data/packages/<snap>/config.json` (path, sha256), `repo.json`; **T4 ownership/verify capture not yet held** |
+| **system — services** | enablement, mask, drop-ins/overrides | D-b: systemd `PRESET`; launchd shipped plist + disable overrides db; OpenRC: the script's declared defaults (not held) | state ∈ {enabled, disabled} ≠ preset; a unit file at the admin layer (`/etc/systemd/system/…`) not shipped; masked unit; launchd plist in `/Library/Launch{Dae,Agent}s` or `~/Library/LaunchAgents`; an override record; a third-party daemon | `data/system/<snap>/enum/systemctl-list-unit-files.txt` (STATE vs PRESET), `services.jsonl`, `enum/launchctl-print-disabled-system.txt`, `units/`, `etc/` |
+| **system — knobs** | persistent knob files and domains: `/etc/sysctl.conf`, `sysctl.d/*.conf`, `modprobe.d/*.conf`, `defaults` domains, nvram, pmset | D-a/D-c/D-b: vendor file value, documented default, NixOS module default | an admin/user-layer file not shipped by a package; a key whose value ≠ documented default; a `defaults` key present in a user/admin domain override | `knobs/sysctl-a.txt`, `knobs/pmset-g.txt`, `enum/defaults-domains.txt`, `etc/` walk; kernel-build `.config` for kconfig |
+| **programs** | the card's `config_files[]` globs and `env_vars[]` | D-a/D-c: vendor file (`/etc/<prog>.conf`) or documented default | an L4 user file present (`~/.config/<prog>/…`, `~/.<prog>rc` — the vendor ships none, so presence is `added`); an unowned `/etc` file; a value ≠ documented default read by a T2 enumerator (`git config --list --show-origin`, `ssh -G`, `npm config list`); an env var set at L5 | T3 walk of the card globs; T2 enumerators; `$HOME` state (L4 is live, not in frames) |
+| **development** | per-toolchain config (`git`, `npm`, `cargo`, `go env`, `pip`) | D-a/D-c, same as programs | same as programs | same; frames lack Rust/Go/Node → not measured there |
+| **engine** | the engine's own config keys (model slots, retrieval thresholds, paths) | shipped defaults | a key set in the user's engine config | engine config file — the runtime is not built → `not_measured` |
+
+### 15.3 Per-family exceptions
+
+- **macOS `defaults`** — no file layout: binary plists behind cfprefsd → the **T2 enumerator only**
+  (`defaults read`, `defaults export`/`plutil -p`); the default record is D-c (documented) or the
+  vendor plist; a key present in an override domain is the deviation. `/System` writes are gated by
+  SIP → a refused change is the `blocked` class, not a deviation.
+- **sysctl is three knob families, not one** (protocol 34 §6 / `CAPCENSUS-system`):
+  `sysctl -w` is a runtime write, `sysctl.d` is the persistent layer, `/proc/sys` is the direct
+  write. A value differs at runtime without any persistent file (boot default, module load) → not
+  L3; the durable record is the file. `knob-persist` is its own capability.
+- **launchd vs systemd vs OpenRC enablement** — systemd has the `PRESET` column (the vendor
+  declaration, D-b), so `state ≠ preset` is mechanical; launchd has no preset record — its default
+  is the shipped plist plus the disable-overrides database (an override record or an admin plist is
+  the deviation); OpenRC has neither → enablement L3 is **`not_measurable`** on gentoo/alpine until
+  a baseline (the init script's declared runlevels) is captured.
+- **NixOS is declarative** — every unit and file is a generation of the declaration, so "default" is
+  the **module default** (D-b, `nixos-option`), not a vendor file; L3 = an option set to a
+  non-default value in the declarative source. An imperative change that a rebuild erases is
+  `drift`. The systemd preset column is `-` on nixos and is not used.
+- **kconfig** is a build-time surface: L3 only on a kernel-build host (a `.config` ≠ defconfig); on
+  an ordinary host it is `not_measurable`.
+- **frames are default-by-construction** — the 9 reference snapshots are fresh installs (plus the
+  harness's own guest agent), so a frame answers L0–L2 and shows only the harness's own deviations
+  (measured: `lima-guestagent.service` enabled-vs-preset-disabled on fedora and opensuse). **L3 is a
+  property of a real host state snapshot**, not of the family frame.
+
+### 15.4 The measurement pass (per host, no VM, no model)
+
+1. Take a host state snapshot (protocol 25 §6): T2 enumerator reads + T3 walk of the capability
+   surfaces + T4 ownership/verify where the domain has a package manager.
+2. Build the **deviation set** for the host: for every observed knob in a capability surface, diff
+   Observed against its default record (§15.2 and protocol 25 §8) → `{added, changed, removed,
+   shadowed, blocked, drift}` with `deviates_from`.
+3. For each capability with a configured surface: `L3` iff `deviation set ∩ applicable surface ≠ ∅`;
+   else `L2` if the surface exists (measured, no deviation), else `L1`/`L0` per §3.
+4. Emit `level_of` per `(capability, family, host)` (§15.5). The pass is read-only and cheap; it is
+   **not run host-by-host in this round** (`A` work, the L3 re-evaluation item).
+
+### 15.5 Recording — `level_of` and the L3 status
+
+`level_of` (origin `p34`) gains three fields; existing consumers read `level`, `status`, `confirm`
+unchanged:
+
+```
+level_of: {manager, host, level, status, confirm,
+           rule: "L3-deviation",                     # or "v0.1-presence" for the legacy cells (below)
+           l3: "observed | none | not_measured | not_measurable",
+           basis: {kind: "preset|manifest|doc-default|module-default|fresh-image",
+                   ref: "data/system/<snap>/enum/systemctl-list-unit-files.txt",
+                   snapshot: "<snap>", as_of: "<date>"},
+           deviations: {n: 3, added: 1, changed: 2, sample: ["…"]}}   # only when l3 = observed
+```
+
+- **`level` is the highest level *measured***. `l3: not_measured` with `level: L2` means "the
+  surface exists, the configured test has not been run" — never read as "not configured".
+- `l3: none` = tested against a baseline, no deviation → `level: L2`.
+- `l3: not_measurable` = the family has no baseline concept for this surface (§15.3).
+- `level_of` stays **per host** (§3 rule 4). The family-level number in a census is the level on the
+  reference host named in `basis.snapshot`; the census carries `l3_coverage = hosts with a state
+  snapshot / hosts`.
+- **Legacy cells are labelled, not rewritten in place**: the 127 L3 cells of `CAPOP-managers.json`
+  were computed by the presence rule. They stay in the store with `rule: "v0.1-presence"` and a
+  `level_note`; under R-L3 they are **L2 with `l3: not_measured`** until the T4 ownership capture
+  and the re-evaluation run. No new cell may be written at L3 without `l3: observed`, `basis` and
+  `deviations`.
+
+### 15.6 Measured today (evidence for the rule, not the evaluation)
+
+Run on the committed snapshots (`docs/2-research/data/program-surface/CAPDEF-2R85.json`):
+
+| family | unit files | state ≠ preset | what it is |
+|---|---|---|---|
+| ubuntu-26.04 | 448 | **30** (disabled vs preset enabled) | cloud-image defaults: `ssh.service`, `nftables.service`, `chrony-wait.service` … |
+| debian-13 | 286 | 21 | `rsync.service`, `nftables.service` … |
+| fedora-45 | 499 | 11 (8 + 3) | `lima-guestagent.service` enabled vs preset disabled (harness); `systemd-resolved-*` sockets |
+| opensuse-tw | 347 | 11 | `cloud-init*` services, `lima-guestagent.service`, NetworkManager |
+| arch | 455 | 53 (38 + 15) | — |
+| nixos-26.11 | 235 | 0 (preset `-` everywhere) | declarative: presets do not apply |
+
+macOS: 923 launchd services; vendor plists 425 (`/System/Library/LaunchDaemons`) + 479
+(`LaunchAgents`), **19 admin/third-party plists** (`/Library/LaunchDaemons` 8, `/Library/LaunchAgents`
+4, `/Users` 7) and **9 override records** in the disable database (Apple 6: 3 disabled, 3 enabled;
+third-party 3: `com.openssh.sshd`, two vendor daemons) → L3 candidates for enablement, while the
+vendor 904 are the default instance (L2). Packages observed config entries (ubuntu 26, debian 22,
+fedora 11, opensuse 12, arch 12, nixos 2, gentoo 17, alpine 5, macos 46) are surface instances —
+L2 evidence, not L3; T4 is absent so packages L3 is `not_measured` today.
+
+### 15.7 Open
+
+The L3 pass on a host (the macOS host's own state + one configured VM per family), the T4
+ownership/verify capture (`dpkg --verify`, `rpm -V`, `pacman -Qkk`, brew receipts), the OpenRC
+enablement baseline, and the re-evaluation of the 127 legacy L3 cells. None blocks a consumer:
+`l3` is explicit, and `level` never overstates.
+
+---
+
+## 16. Amendment (2-R85) — equivalence deltas (`equivalent_to`, CR-006)
+
+`SYSTEM-correspondence.json` holds **51 Linux↔macOS pairs** at the *class* level (7 full / 34
+partial / 10 unknown; curated T5 over corpus T1 evidence, protocol 33 §5), each with a `delta`
+prose. The capability layer needs the same statement per **capability × family pair** —
+`equivalent_to` (§2) — and the two are not the same thing: a class can correspond 1:1 while one
+capability in it is partial on one side (launchd has no single restart verb). This section fixes
+the derivation rule, the delta vocabulary, the storage, and the derived marking of the 51 pairs.
+
+### 16.1 The derivation rule (R-EQ)
+
+Inputs: the pair's class record (status, delta, evidence) + the capability's implementations on
+both sides (matrix cells, census members, curated 89) + the capability's design state (`designed |
+partial | unknown`).
+
+1. **No implementation on one side** (L0/no_equivalent, or the class is "Linux-only" / "no
+   counterpart") → `no_equivalent` on that family; the pair is `unknown` or `partial` at class level.
+2. **`full`** iff (a) the class status is `full`, (b) every capability the pair names resolves to a
+   record with a confirmed implementation on **both** sides in at least one layer (curated,
+   matrix, census — a candidate-only or `partial`-design capability does not count), and (c) no
+   `EQD-2`–`EQD-5` category applies to a named capability.
+3. **`partial`** otherwise, when both sides have some implementation: `equivalence: partial`, the
+   categories of §16.2, and the delta text (§16.4).
+4. **`unknown`** stays `unknown` — `EQD-6` (evidence gap) or `EQD-5` (missing) — and is **never**
+   promoted without a probe; `no claim of equivalence` is a result.
+5. **Delta text** = the class delta (kept verbatim, keyed by class id) **+** the capability's own
+   cell deltas: `status: partial`, `note`, unresolved options, a missing `non_interactive` or
+   `dry_run`, the option-level differences already in the cards. Class prose is annotated, not
+   rewritten.
+
+### 16.2 Delta categories (vocabulary; ids proposed, minted at the fold)
+
+| id | category | what it names | example |
+|---|---|---|---|
+| **EQD-1** | flag-name | same function, different option spelling / value syntax | `-y` / `--assumeyes` / `--noconfirm`; `--simulate` / `--dry-run` / `--assumeno`; `pfctl -e` |
+| **EQD-2** | command-structure | the invocation is composed differently (arity, subcommand, a chain) | `launchctl unload … && load -w …` for a restart; `rc-update add <svc> default`; `sysctl -w k=v` vs `defaults write d k v` |
+| **EQD-3** | semantics | the operation means something different, or its effect scope differs | unified log vs per-service journal; systemd timers vs launchd `StartCalendarInterval`; whole-file substitution vs drop-in merge |
+| **EQD-4** | object-model | the object is modelled differently: namespace, storage, types | OID tree vs preference domain; targets vs runlevels vs domains; NSS files vs OpenDirectory; pf ruleset file vs nft tables |
+| **EQD-5** | missing-capability | one side has no implementation of (part of) it | launchd has no `reload`/`mask` verb; Linux has no TCC consent, no MDM, no `defaults` domain model |
+| **EQD-6** | evidence-gap | equivalence cannot be asserted: candidate-only, unconfirmed, probe cannot close | policy.mac, registry.declarative, policy.posture |
+
+### 16.3 Worked examples
+
+**systemctl / launchctl / rc-service** (`init.services`, class full → capability partial):
+`systemctl restart ssh` → `launchctl unload <plist> && launchctl load -w <plist>` (EQD-2; launchd
+has no single restart verb, status partial) → `rc-service sshd restart` (present). Enable:
+`systemctl enable` / `launchctl enable` (override db) / `rc-update add sshd default` (EQD-2, EQD-4).
+`reload` and `mask` are **absent** on launchd (EQD-5); `logs` is unified log, not per-service
+(EQD-3). `systemctl` has 11 unit types against launchd's plist keys (EQD-4).
+
+**sysctl vs defaults** (`kernel.knobs`, partial; `macos.defaults`, unknown → EQD-5): `sysctl -w
+net.ipv4.ip_forward=1` vs `defaults write com.apple.dock autohide -bool true` — different structure
+(EQD-2: `k=v` vs domain key value with typed flags), different object model (EQD-4: a flat kernel
+OID tree vs preference domains), different persistence (EQD-3: `sysctl.d` file vs the plist write
+being the record). The namespaces do not map (no `/proc/sys` on macOS; `hw.`/`machdep.` macOS-only).
+
+**ip vs ifconfig** (network; partial): `ip link set eth0 up` / `ip addr add …` vs `ifconfig eth0
+up` / `ifconfig eth0 inet …` — different verb structure (EQD-2: object-then-action vs iface-then-
+action), ifconfig does link+address only (EQD-5 for routes: `ip route` vs `route -n`/netstat), the
+address is a prefix on an interface in Linux and an alias in BSD (EQD-4). `ip` has no macOS
+counterpart; macOS `ifconfig` remains the present implementation.
+
+**nft vs pf** (`policy.firewall`, partial): `nft add rule inet filter input tcp dport 22 accept`
+mutates one rule in a table in the kernel; `pf` loads a whole ruleset file (`pfctl -f /etc/pf.conf`,
+then `pfctl -e`) — structure (EQD-2) and object model (EQD-4: tables/chains vs ruleset file +
+anchors); the grammars are not translatable — **capability only, never option-level** (EQD-3).
+
+### 16.4 Storage — the claim and the record
+
+`equivalent_to` value, per `(capability, family-from → family-to)` or per `(program@family →
+program@family)`:
+
+```
+equivalent_to: {from, to, equivalence: "full|partial", categories: ["EQD-2","EQD-5"],
+                delta: "…", class: "<SYSTEM-correspondence class id>", pair_id: "<class@linux~macos>",
+                basis: {class_status: "full|partial|unknown", layer: "curated|matrix|census",
+                        design: "designed|partial|unknown", cells: ["apt:install", …]},
+                evidence: [...]}
+```
+
+- The capability record's `equivalents` field (per family) is the same value: `{equivalence,
+  categories, delta, class}`, one canonical implementation per capability (§4.2 step 6).
+- `no_equivalent` is the L0 case and carries `{manager|family, reason, scope, class}`.
+- Delta ids are **proposed** here (`EQD-n`) and minted at the fold; the store uses the names until
+  then, as `2-R82` did for `D`/`Q` ids.
+- No per-family subject ids (§1.1); no cross-family majority: the categories are curated (T5) over
+  the class delta and the cells, each with its evidence ref.
+
+### 16.5 The 51 pairs, marked
+
+| level | full | partial | unknown |
+|---|---|---|---|
+| class correspondence (as written) | 7 | 34 | 10 |
+| **derived at capability level (R-EQ)** | **3** | **38** | **10** |
+
+The four demotions (class `full`, capability `partial`) and why:
+
+| pair | why partial at capability level | categories |
+|---|---|---|
+| `init.services` | launchd `restart` partial (unload+load), `reload` and `mask` absent, `logs` partial; `systemd` `reload` partial | EQD-2, EQD-3, EQD-5 |
+| `storage.mounts` | `mount-list` is candidate-partial (design partial) on every family; `disk-free-space` confirmed on both | EQD-4, EQD-6 |
+| `identity.authn` | `auth-config` is candidate-partial only; no confirmed both-side implementation | EQD-5, EQD-6 |
+| `scheduling.jobs` | `schedule-list` is candidate-partial only | EQD-3, EQD-4, EQD-6 |
+
+Surviving `full` pairs: `identity.accounts` (`current-user` designed + `list-users` census, both
+sides), `network.listeners` (`socket-list` curated both sides), `runtime.processes`
+(`list-processes` census + curated). All other 38 partials carry the category set per pair in
+`CAPDEF-2R85.json` (`equivalence[].categories`); of the 10 unknown, 7 lead with EQD-5 (no
+counterpart: kernel.interfaces, devices.udev, policy.mac, policy.consent, registry.declarative,
+macos.defaults, macos.mdm) and 3 with a semantic or evidence gap (image.generations,
+cloud.provisioning, policy.posture; EQD-6 first on the last) — the per-pair list is the JSON.
+
+### 16.6 What this does not do
+
+Option-level equivalence stays in the cards (the capability states the function; the option delta
+rides on the cell). No equivalence is promoted by majority or by name. `unknown` pairs are only
+revisited by a probe (§5), which is `A` work.
