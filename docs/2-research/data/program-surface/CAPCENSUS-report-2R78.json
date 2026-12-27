@@ -1,0 +1,468 @@
+{
+ "schema": "capcensus-report/2",
+ "round": "2-R78",
+ "generated": "2026-12-27b",
+ "development": {
+  "universe": {
+   "inventory_tools": 124,
+   "inventory_tool_records": 639,
+   "inventory_phrases_synopses": 639,
+   "dev_subcommand_nodes": 5025,
+   "dev_subcommand_nodes_with_short": 2866,
+   "dev_subcommand_nodes_without_short": 2159,
+   "inventory_subcommand_nodes": 1831,
+   "inventory_subcommand_nodes_with_short": 951,
+   "dev_options": 236497,
+   "phrases_read": 1590,
+   "inventory_candidates": 619,
+   "lexical_candidates": 1080,
+   "candidates_total": 2067,
+   "candidate_kinds": {
+    "synopsis": 445,
+    "subcommand-token": 287,
+    "subcommand": 635,
+    "option": 81
+   },
+   "distinct_pairs": 160,
+   "no_verb_phrases": 510,
+   "verb_lexicon": 41,
+   "object_lexicon": 27,
+   "tool_roles": {
+    "compiler": 10,
+    "binutils": 25,
+    "assembler": 1,
+    "build": 7,
+    "preprocessor": 2,
+    "test": 4,
+    "coverage": 3,
+    "debugger": 7,
+    "vcs": 4,
+    "profiler": 4,
+    "linker": 3,
+    "doc": 4,
+    "dep-resolve": 2,
+    "tracer": 4,
+    "build-config": 6,
+    "i18n": 7,
+    "parser-gen": 4,
+    "packager": 5,
+    "signer": 4,
+    "link-helper": 3,
+    "lang-pkg": 8,
+    "index": 2,
+    "format": 2,
+    "publisher": 3
+   }
+  },
+  "designed": {
+   "classes": 39,
+   "reuse_programs": 2,
+   "reuse_89": 4,
+   "new": 33,
+   "pairs_owned": 151
+  },
+  "covered": {
+   "classes": 39,
+   "classes_pct": 100.0,
+   "uncovered_classes": [],
+   "members": 806,
+   "tools_distinct": 122,
+   "programs_distinct": 227,
+   "families": 9,
+   "lexical_candidates_mapped": 543,
+   "lexical_candidates_pct": 50.3,
+   "phrase_pct": 34.2
+  },
+  "residue": {
+   "lexical_candidate_occurrences": 537,
+   "lexical_candidate_pct": 49.7,
+   "distinct_pairs": 89,
+   "no_verb_phrases": 510,
+   "subcommand_nodes_without_short": 2159,
+   "top_pairs": [
+    {
+     "pair": "show:unspecified",
+     "count": 61
+    },
+    {
+     "pair": "generate:archive",
+     "count": 31
+    },
+    {
+     "pair": "create:unspecified",
+     "count": 18
+    },
+    {
+     "pair": "show:file",
+     "count": 17
+    },
+    {
+     "pair": "compile:project",
+     "count": 17
+    },
+    {
+     "pair": "profile:coverage",
+     "count": 15
+    },
+    {
+     "pair": "run:file",
+     "count": 13
+    },
+    {
+     "pair": "run:unspecified",
+     "count": 13
+    },
+    {
+     "pair": "create:file",
+     "count": 12
+    },
+    {
+     "pair": "search:commit",
+     "count": 12
+    },
+    {
+     "pair": "compare:working-tree",
+     "count": 12
+    },
+    {
+     "pair": "run:repo",
+     "count": 12
+    },
+    {
+     "pair": "show:repo",
+     "count": 12
+    },
+    {
+     "pair": "compare:unspecified",
+     "count": 11
+    },
+    {
+     "pair": "convert:source",
+     "count": 9
+    },
+    {
+     "pair": "convert:symbol",
+     "count": 8
+    },
+    {
+     "pair": "show:program",
+     "count": 8
+    },
+    {
+     "pair": "diff:message",
+     "count": 8
+    },
+    {
+     "pair": "check:unspecified",
+     "count": 8
+    },
+    {
+     "pair": "search:unspecified",
+     "count": 8
+    },
+    {
+     "pair": "maintain:branch",
+     "count": 8
+    },
+    {
+     "pair": "create:program",
+     "count": 7
+    },
+    {
+     "pair": "compile:dependency",
+     "count": 7
+    },
+    {
+     "pair": "remove:unspecified",
+     "count": 7
+    },
+    {
+     "pair": "archive:package",
+     "count": 6
+    }
+   ],
+   "top_unparsed": [
+    {
+     "phrase": "a wrapper around ar adding the --plugin option. gcc-ar is a ",
+     "count": 8
+    },
+    {
+     "phrase": "a wrapper around nm adding the --plugin option. gcc-nm is a ",
+     "count": 8
+    },
+    {
+     "phrase": "a wrapper around ranlib adding the --plugin option. gcc-ranl",
+     "count": 8
+    },
+    {
+     "phrase": "Offline tool to handle gcda counts.",
+     "count": 7
+    },
+    {
+     "phrase": "A tool for managing large Git repositories. Scalar is a repo",
+     "count": 7
+    },
+    {
+     "phrase": "Usage: c++ [options] file...",
+     "count": 6
+    },
+    {
+     "phrase": "Usage: cc [options] file...",
+     "count": 6
+    },
+    {
+     "phrase": "Apply a series of patches from a mailbox",
+     "count": 6
+    },
+    {
+     "phrase": "Apply a patch to files and/or to the index",
+     "count": 6
+    },
+    {
+     "phrase": "Collect information for user to file a bug report",
+     "count": 6
+    },
+    {
+     "phrase": "Provide contents or details of repository objects",
+     "count": 6
+    },
+    {
+     "phrase": "Ensures that a reference name is well formed",
+     "count": 6
+    }
+   ]
+  },
+  "negatives": {
+   "cells": 48,
+   "classes_with_a_negative": 13,
+   "classes_L0_everywhere": [],
+   "note": "L0 cell = no member of the dev tool inventory in that family's dev card store implements the class; an evidence-negative, not a claim that no tool does it"
+  },
+  "levels": {
+   "L1": 599,
+   "L2": 207,
+   "L0_cells": 48,
+   "L3": 0,
+   "note": "L3 not evaluated: no observed configuration record attributes a set value to a dev capability"
+  },
+  "cross_census_pair_collisions": [
+   {
+    "pair": "create:archive",
+    "dev_class": "capability:archive-object",
+    "programs_class": "capability:create-archive"
+   },
+   {
+    "pair": "sign:file",
+    "dev_class": "capability:sign-artifact",
+    "programs_class": "capability:sign-file"
+   },
+   {
+    "pair": "compare:file",
+    "dev_class": "capability:version-control-diff",
+    "programs_class": "capability:compare-text"
+   },
+   {
+    "pair": "merge:file",
+    "dev_class": "capability:version-control-merge",
+    "programs_class": "capability:sort-lines"
+   }
+  ]
+ },
+ "engine": {
+  "verbs": 10,
+  "plan_verbs": 9,
+  "unplanned_verbs": [
+   "capability:append-claim"
+  ],
+  "by_status": {
+   "implemented": 5,
+   "partial": 4,
+   "planned": 1
+  },
+  "by_status_pct": {
+   "implemented": 50.0,
+   "partial": 40.0,
+   "planned": 10.0
+  },
+  "levels_by_profile": {
+   "slim": {
+    "L1": 9,
+    "L0": 1
+   },
+   "standard": {
+    "L1": 10
+   },
+   "max": {
+    "L1": 10
+   }
+  },
+  "levels_note": "design-level reading of the runtime tiers (§26.8, Annex I.6, D134, R235, NFR65); the engine runtime is not built, so no level is a measured fact (confirm: spec-tier-design)",
+  "negatives": {
+   "cells": 1,
+   "list": [
+    {
+     "capability": "capability:route-task",
+     "profile": "slim",
+     "reason": "L0 at slim: the slim tier offers one embedder (+ an optional slim LLM) — there is no model choice to route; the tier becomes a real choice from standard up"
+    }
+   ]
+  },
+  "fields": {
+   "preconditions": 10,
+   "effects": 10,
+   "config_surface": 10,
+   "profile_levels": 30,
+   "evidence": 10,
+   "implemented_in": 9
+  },
+  "fields_of": {
+   "preconditions": 10,
+   "effects": 10,
+   "config_surface": 10,
+   "profile_levels": 30,
+   "evidence": 10,
+   "implemented_in": 10
+  },
+  "cli_verbs_probed": [
+   "add",
+   "query",
+   "stats",
+   "validate"
+  ],
+  "query_forms_probed": 11
+ },
+ "summary": [
+  {
+   "landscape": "packages",
+   "round": "2-R73",
+   "capabilities": 20,
+   "cells": 200,
+   "units": "20 ops x 10 manager families",
+   "present": 129,
+   "partial": 49,
+   "absent": 22,
+   "unconfirmed": 8,
+   "covered_pct": 89.0,
+   "residue": 8,
+   "levels": "L0-L3 per family (level_census_by_family)",
+   "coverage_basis": "cells present+partial / cells",
+   "claims_source": "capability-ops",
+   "claims": 1532
+  },
+  {
+   "landscape": "programs",
+   "round": "2-R75 (+2-R76 scrub)",
+   "capabilities": 53,
+   "cells": 5095,
+   "units": "53 verb x object classes; member program@family cells",
+   "present": 5095,
+   "partial": 0,
+   "absent": 19,
+   "unconfirmed": 0,
+   "covered_pct": 60.0,
+   "residue": 6745,
+   "levels": "L1 4021 / L2 1074 / L0 19 / L3 0",
+   "coverage_basis": "lexical candidates classified / candidates",
+   "claims_source": "capability-census/2026-12-27 (programs 8,231 + system 283 in 2-R75; release now 8,516 after the 2-R76 re-migration)",
+   "claims": 8516
+  },
+  {
+   "landscape": "system",
+   "round": "2-R75",
+   "capabilities": 44,
+   "cells": 58,
+   "units": "service 10x3 + knob 4x7 cells; 30 domain candidates (9 designed, 20 partial, 1 unknown)",
+   "present": 47,
+   "partial": 4,
+   "absent": 6,
+   "unconfirmed": 1,
+   "covered_pct": 87.9,
+   "residue": 1,
+   "levels": "service L1 30; knob L2 23 / L1 3 / L0 2; domains group-level",
+   "coverage_basis": "cells present+partial / cells (service + knob matrices)",
+   "claims_source": "capability-census/2026-12-27 (system 283 of the 8,516 release)",
+   "claims": null
+  },
+  {
+   "landscape": "development",
+   "round": "2-R78",
+   "capabilities": 39,
+   "cells": 806,
+   "units": "39 dev toolchain classes; member tool@family cells (124 inventory tools, 639 tool@family records)",
+   "present": 806,
+   "partial": 0,
+   "absent": 48,
+   "unconfirmed": 0,
+   "covered_pct": 50.3,
+   "residue": 537,
+   "levels": "L1 599 / L2 207 / L0 48 / L3 0",
+   "coverage_basis": "lexical candidates classified / lexical candidates",
+   "claims_source": "capability-census/2026-12-27b",
+   "claims": 1848
+  },
+  {
+   "landscape": "engine",
+   "round": "2-R78",
+   "capabilities": 10,
+   "cells": 79,
+   "units": "10 engine verbs x 6 field groups + 3 runtime profiles",
+   "present": 5,
+   "partial": 4,
+   "absent": 1,
+   "unconfirmed": 0,
+   "covered_pct": 90.0,
+   "residue": 0,
+   "levels": "slim L1 9 / L0 1; standard L1 10; max L1 10 (spec-tier-design)",
+   "coverage_basis": "verbs implemented+partial / verbs",
+   "claims_source": "capability-census/2026-12-27b",
+   "claims": 120
+  }
+ ],
+ "claims": {
+  "source": "capability-census",
+  "release": "2026-12-27b",
+  "tier": "T5",
+  "written": 0,
+  "by_predicate": {
+   "has_label": 49,
+   "has_description": 49,
+   "acts_on": 49,
+   "has_field": 49,
+   "provides_op": 815,
+   "level_of": 333,
+   "equivalent_to": 120,
+   "via_subcommand": 359,
+   "uses_option": 82,
+   "no_equivalent": 49,
+   "requires": 10,
+   "requires_privilege": 10,
+   "has_effect": 10,
+   "configured_by": 10
+  },
+  "validation": {
+   "claims": 1968,
+   "by_predicate": {
+    "has_label": 49,
+    "has_description": 49,
+    "acts_on": 49,
+    "has_field": 49,
+    "provides_op": 815,
+    "level_of": 333,
+    "equivalent_to": 120,
+    "via_subcommand": 333,
+    "uses_option": 82,
+    "no_equivalent": 49,
+    "requires": 10,
+    "requires_privilege": 10,
+    "has_effect": 10,
+    "configured_by": 10
+   },
+   "errors": 0,
+   "error_samples": []
+  }
+ },
+ "stores": {
+  "development": "CAPCENSUS-dev.json",
+  "engine": "CAPCENSUS-engine.json"
+ }
+}

@@ -1,0 +1,777 @@
+{
+ "schema": "capcensus-engine/1",
+ "round": "2-R78",
+ "protocol": "34 (v0.1 §4.1 engine row)",
+ "generated_at": "2026-12-27T03:48:05Z",
+ "sources": {
+  "spec": "docs/1-specification/codex-engine-spec-v3.7.md",
+  "spec_sections": [
+   "§6.3 (state locations, config.toml)",
+   "§26.8 (models, sized and timed)",
+   "Annex I.6 (runtime memory tiers)",
+   "§33 (knowledge root)",
+   "§34 (capability accounting)"
+  ],
+  "protocols": [
+   "24 (query catalogue)",
+   "28 (claim ledger)",
+   "31 §7 (resolver rule)",
+   "34"
+  ],
+  "probe": "probes/capabilities/capcensus_engine.py (subprocess + file existence + ledger counts)",
+  "builder": "probes/capabilities/capcensus_engine.py"
+ },
+ "census": {
+  "verbs": 10,
+  "plan_verbs": 9,
+  "unplanned_verbs": [
+   "capability:append-claim"
+  ],
+  "by_status": {
+   "implemented": 5,
+   "partial": 4,
+   "planned": 1
+  },
+  "by_status_pct": {
+   "implemented": 50.0,
+   "partial": 40.0,
+   "planned": 10.0
+  },
+  "levels_by_profile": {
+   "slim": {
+    "L1": 9,
+    "L0": 1
+   },
+   "standard": {
+    "L1": 10
+   },
+   "max": {
+    "L1": 10
+   }
+  },
+  "levels_note": "design-level reading of the runtime tiers (§26.8, Annex I.6, D134, R235, NFR65); the engine runtime is not built, so no level is a measured fact (confirm: spec-tier-design)",
+  "negatives": {
+   "cells": 1,
+   "list": [
+    {
+     "capability": "capability:route-task",
+     "profile": "slim",
+     "reason": "L0 at slim: the slim tier offers one embedder (+ an optional slim LLM) — there is no model choice to route; the tier becomes a real choice from standard up"
+    }
+   ]
+  },
+  "fields": {
+   "preconditions": 10,
+   "effects": 10,
+   "config_surface": 10,
+   "profile_levels": 30,
+   "evidence": 10,
+   "implemented_in": 9
+  },
+  "fields_of": {
+   "preconditions": 10,
+   "effects": 10,
+   "config_surface": 10,
+   "profile_levels": 30,
+   "evidence": 10,
+   "implemented_in": 10
+  },
+  "cli_verbs_probed": [
+   "add",
+   "query",
+   "stats",
+   "validate"
+  ],
+  "query_forms_probed": 11
+ },
+ "verbs": [
+  {
+   "capability": "capability:query-graph",
+   "verb": "query",
+   "object": "graph",
+   "plan_verb": "query-graph",
+   "definition": "query the knowledge graph or the claim ledger for nodes, edges, claims or option labels",
+   "status": "implemented",
+   "preconditions": {
+    "present": true,
+    "privilege": "user",
+    "network": false,
+    "config": false
+   },
+   "effects": {
+    "state": [],
+    "artifacts": [
+     "query result rows"
+    ],
+    "basis": "read-only"
+   },
+   "config": {
+    "keys": [],
+    "files": [],
+    "env": [],
+    "note": "the built tooling takes CLI arguments and reads data/claims/claims.db + data/graph/graph.db; the declared engine config.toml (§6.3) is not implemented"
+   },
+   "profiles": {
+    "slim": "L1",
+    "standard": "L1",
+    "max": "L1"
+   },
+   "evidence": [
+    "claims/cli.py query (--subject --predicate --source --tier --regex --with-value)",
+    "probes/graph/query.py: label, options, operations, resolve, caps, seealso, pattern, config, env, semantic, stats",
+    "protocol 24 (program graph query catalogue)",
+    "spec §33 (the knowledge root)"
+   ],
+   "implemented_in": [
+    "claims/cli.py",
+    "probes/graph/query.py"
+   ],
+   "claimable": {
+    "preconditions": {
+     "present": true,
+     "privilege": "user",
+     "network": false,
+     "config": false
+    },
+    "effects": {
+     "state": [],
+     "artifacts": [
+      "query result rows"
+     ],
+     "basis": "read-only"
+    },
+    "config": {
+     "keys": [],
+     "files": [],
+     "env": [],
+     "note": "the built tooling takes CLI arguments and reads data/claims/claims.db + data/graph/graph.db; the declared engine config.toml (§6.3) is not implemented"
+    }
+   }
+  },
+  {
+   "capability": "capability:resolve-intent",
+   "verb": "resolve",
+   "object": "intent",
+   "plan_verb": "resolve-intent",
+   "definition": "resolve an intent (or an option label on a host) to an implementation — a routine step or an argv fragment",
+   "status": "partial",
+   "preconditions": {
+    "present": true,
+    "privilege": "user",
+    "network": false,
+    "config": false
+   },
+   "effects": {
+    "state": [],
+    "artifacts": [
+     "argv fragment / resolution record"
+    ],
+    "basis": "read-only"
+   },
+   "config": {
+    "keys": [],
+    "files": [],
+    "env": [],
+    "note": "no declared key; host is an argument"
+   },
+   "profiles": {
+    "slim": "L1",
+    "standard": "L1",
+    "max": "L1"
+   },
+   "evidence": [
+    "probes/graph/query.py resolve <name> <label> [--value] [--hosts] (D170 resolver, per host)",
+    "protocol 31 §7 resolver rule (intent -> routine) — designed, not built"
+   ],
+   "implemented_in": [
+    "probes/graph/query.py"
+   ],
+   "note": "the option-level resolver is built; the intent -> routine resolver (protocol 31 §7) is designed only",
+   "claimable": {
+    "preconditions": {
+     "present": true,
+     "privilege": "user",
+     "network": false,
+     "config": false
+    },
+    "effects": {
+     "state": [],
+     "artifacts": [
+      "argv fragment / resolution record"
+     ],
+     "basis": "read-only"
+    },
+    "config": {
+     "keys": [],
+     "files": [],
+     "env": [],
+     "note": "no declared key; host is an argument"
+    }
+   }
+  },
+  {
+   "capability": "capability:route-task",
+   "verb": "route",
+   "object": "task",
+   "plan_verb": "route-task",
+   "definition": "route a request or task to a model tier / role and a family binding",
+   "status": "planned",
+   "preconditions": {
+    "present": false,
+    "privilege": "user",
+    "network": false,
+    "config": true
+   },
+   "effects": {
+    "state": [
+     "model role and tier chosen"
+    ],
+    "artifacts": [
+     "routing decision record"
+    ],
+    "basis": "designed: spec §26.8 tiers, D134"
+   },
+   "config": {
+    "keys": [
+     "[models.<role>]",
+     "tier"
+    ],
+    "files": [
+     "~/.config/codex/config.toml"
+    ],
+    "env": [],
+    "note": "spec §26.8: `[models.<role>]` in config.toml; Annex I.6: the tier is a configuration, not a statement about the machine"
+   },
+   "profiles": {
+    "slim": "L0",
+    "standard": "L1",
+    "max": "L1"
+   },
+   "evidence": [
+    "spec §26.8 (slim/standard/max tier table)",
+    "spec Annex I.6 (runtime memory tiers, D134, R235, NFR65)",
+    "no implementation in this repository (model routing lives outside the engine CLI)"
+   ],
+   "implemented_in": [],
+   "note": "L0 at slim: the slim tier offers one embedder (+ an optional slim LLM) — there is no model choice to route; the tier becomes a real choice from standard up",
+   "claimable": {
+    "preconditions": {
+     "present": false,
+     "privilege": "user",
+     "network": false,
+     "config": true
+    },
+    "effects": {
+     "state": [
+      "model role and tier chosen"
+     ],
+     "artifacts": [
+      "routing decision record"
+     ],
+     "basis": "designed: spec §26.8 tiers, D134"
+    },
+    "config": {
+     "keys": [
+      "[models.<role>]",
+      "tier"
+     ],
+     "files": [
+      "~/.config/codex/config.toml"
+     ],
+     "env": [],
+     "note": "spec §26.8: `[models.<role>]` in config.toml; Annex I.6: the tier is a configuration, not a statement about the machine"
+    }
+   }
+  },
+  {
+   "capability": "capability:explain-claim",
+   "verb": "explain",
+   "object": "claim",
+   "plan_verb": "explain-claim",
+   "definition": "explain a claim: its subject, predicate, value, source anchor and provenance",
+   "status": "partial",
+   "preconditions": {
+    "present": true,
+    "privilege": "user",
+    "network": false,
+    "config": false
+   },
+   "effects": {
+    "state": [],
+    "artifacts": [
+     "claim record with anchor"
+    ],
+    "basis": "read-only"
+   },
+   "config": {
+    "keys": [],
+    "files": [],
+    "env": [],
+    "note": "no declared key"
+   },
+   "profiles": {
+    "slim": "L1",
+    "standard": "L1",
+    "max": "L1"
+   },
+   "evidence": [
+    "claims/cli.py query --with-value (returns the value and the source anchor: file, sha256, pointer)",
+    "protocol 28 §8 (anchor, tier, method, confidence)"
+   ],
+   "implemented_in": [
+    "claims/cli.py"
+   ],
+   "note": "the data an explanation needs is returned by query --with-value; no dedicated explain verb or prose renderer",
+   "claimable": {
+    "preconditions": {
+     "present": true,
+     "privilege": "user",
+     "network": false,
+     "config": false
+    },
+    "effects": {
+     "state": [],
+     "artifacts": [
+      "claim record with anchor"
+     ],
+     "basis": "read-only"
+    },
+    "config": {
+     "keys": [],
+     "files": [],
+     "env": [],
+     "note": "no declared key"
+    }
+   }
+  },
+  {
+   "capability": "capability:trace-chain",
+   "verb": "trace",
+   "object": "chain",
+   "plan_verb": "trace-chain",
+   "definition": "trace a chain of evidence or provenance (which claims, edges or routines a result rests on)",
+   "status": "partial",
+   "preconditions": {
+    "present": true,
+    "privilege": "user",
+    "network": false,
+    "config": false
+   },
+   "effects": {
+    "state": [],
+    "artifacts": [
+     "chain / path rows"
+    ],
+    "basis": "read-only"
+   },
+   "config": {
+    "keys": [],
+    "files": [],
+    "env": [],
+    "note": "no declared key"
+   },
+   "profiles": {
+    "slim": "L1",
+    "standard": "L1",
+    "max": "L1"
+   },
+   "evidence": [
+    "probes/graph/query.py pattern --consumes/--provides (one-hop consumes->provides walk), seealso",
+    "protocol 24 chains — designed; claim records carry one anchor hop only"
+   ],
+   "implemented_in": [
+    "probes/graph/query.py"
+   ],
+   "note": "one-hop edge walks are built; a transitive chain/provenance tracer is not",
+   "claimable": {
+    "preconditions": {
+     "present": true,
+     "privilege": "user",
+     "network": false,
+     "config": false
+    },
+    "effects": {
+     "state": [],
+     "artifacts": [
+      "chain / path rows"
+     ],
+     "basis": "read-only"
+    },
+    "config": {
+     "keys": [],
+     "files": [],
+     "env": [],
+     "note": "no declared key"
+    }
+   }
+  },
+  {
+   "capability": "capability:diff-snapshots",
+   "verb": "diff",
+   "object": "snapshot",
+   "plan_verb": "diff-snapshots",
+   "definition": "diff two snapshots or two store releases (what was added, removed or changed)",
+   "status": "partial",
+   "preconditions": {
+    "present": true,
+    "privilege": "user",
+    "network": false,
+    "config": false
+   },
+   "effects": {
+    "state": [],
+    "artifacts": [
+     "diff rows"
+    ],
+    "basis": "read-only"
+   },
+   "config": {
+    "keys": [],
+    "files": [],
+    "env": [],
+    "note": "no declared key"
+   },
+   "profiles": {
+    "slim": "L1",
+    "standard": "L1",
+    "max": "L1"
+   },
+   "evidence": [
+    "probes/graph/validate_label_map.py battery_diff(before, after) — diffs a query battery over two stores",
+    "store releases are append-only JSONL (release 2026-12-27 vs 2026-12-27b) so a release diff is a set diff"
+   ],
+   "implemented_in": [
+    "probes/graph/validate_label_map.py"
+   ],
+   "note": "only the battery diff helper exists; no general snapshot diff verb",
+   "claimable": {
+    "preconditions": {
+     "present": true,
+     "privilege": "user",
+     "network": false,
+     "config": false
+    },
+    "effects": {
+     "state": [],
+     "artifacts": [
+      "diff rows"
+     ],
+     "basis": "read-only"
+    },
+    "config": {
+     "keys": [],
+     "files": [],
+     "env": [],
+     "note": "no declared key"
+    }
+   }
+  },
+  {
+   "capability": "capability:assemble-card",
+   "verb": "assemble",
+   "object": "card",
+   "plan_verb": "assemble-card",
+   "definition": "assemble a card, matrix or census artifact from the stores",
+   "status": "implemented",
+   "preconditions": {
+    "present": true,
+    "privilege": "user",
+    "network": false,
+    "config": false
+   },
+   "effects": {
+    "state": [
+     "artifact written"
+    ],
+    "artifacts": [
+     "data/cards*/<snap>/<name>/card.json",
+     "docs/2-research/data/program-surface/*.json"
+    ],
+    "basis": "built builders"
+   },
+   "config": {
+    "keys": [],
+    "files": [],
+    "env": [],
+    "note": "builders take paths as arguments / module constants"
+   },
+   "profiles": {
+    "slim": "L1",
+    "standard": "L1",
+    "max": "L1"
+   },
+   "evidence": [
+    "cards/build_cards.py (cards + subcommands[] envelope; 26,463 valid)",
+    "probes/capabilities/*.py (CAPOP, CAPCENSUS builders)",
+    "protocol 23 (card expression), protocol 34 §4 (census builder)"
+   ],
+   "implemented_in": [
+    "cards/build_cards.py",
+    "probes/capabilities/capcensus_dev.py",
+    "probes/capabilities/capcensus_programs.py",
+    "probes/capabilities/capcensus_system.py"
+   ],
+   "claimable": {
+    "preconditions": {
+     "present": true,
+     "privilege": "user",
+     "network": false,
+     "config": false
+    },
+    "effects": {
+     "state": [
+      "artifact written"
+     ],
+     "artifacts": [
+      "data/cards*/<snap>/<name>/card.json",
+      "docs/2-research/data/program-surface/*.json"
+     ],
+     "basis": "built builders"
+    },
+    "config": {
+     "keys": [],
+     "files": [],
+     "env": [],
+     "note": "builders take paths as arguments / module constants"
+    }
+   }
+  },
+  {
+   "capability": "capability:validate-ledger",
+   "verb": "validate",
+   "object": "ledger",
+   "plan_verb": "validate-ledger",
+   "definition": "validate the claim ledger: predicates, value types, subject grammar, claim_id recompute, anchors",
+   "status": "implemented",
+   "preconditions": {
+    "present": true,
+    "privilege": "user",
+    "network": false,
+    "config": false
+   },
+   "effects": {
+    "state": [],
+    "artifacts": [
+     "validation report"
+    ],
+    "basis": "read-only"
+   },
+   "config": {
+    "keys": [],
+    "files": [],
+    "env": [],
+    "note": "no declared key"
+   },
+   "profiles": {
+    "slim": "L1",
+    "standard": "L1",
+    "max": "L1"
+   },
+   "evidence": [
+    "claims/cli.py validate",
+    "claims/validate.py",
+    "claims/parity.py (store <-> ledger parity)",
+    "claims/run_all.py (migrate-all + validate)",
+    "protocol 28 §10"
+   ],
+   "implemented_in": [
+    "claims/cli.py",
+    "claims/validate.py",
+    "claims/parity.py",
+    "claims/run_all.py"
+   ],
+   "claimable": {
+    "preconditions": {
+     "present": true,
+     "privilege": "user",
+     "network": false,
+     "config": false
+    },
+    "effects": {
+     "state": [],
+     "artifacts": [
+      "validation report"
+     ],
+     "basis": "read-only"
+    },
+    "config": {
+     "keys": [],
+     "files": [],
+     "env": [],
+     "note": "no declared key"
+    }
+   }
+  },
+  {
+   "capability": "capability:stats-ledger",
+   "verb": "stats",
+   "object": "ledger",
+   "plan_verb": "stats-ledger",
+   "definition": "report ledger counts by source, release, tier and predicate",
+   "status": "implemented",
+   "preconditions": {
+    "present": true,
+    "privilege": "user",
+    "network": false,
+    "config": false
+   },
+   "effects": {
+    "state": [],
+    "artifacts": [
+     "counts"
+    ],
+    "basis": "read-only"
+   },
+   "config": {
+    "keys": [],
+    "files": [],
+    "env": [],
+    "note": "no declared key"
+   },
+   "profiles": {
+    "slim": "L1",
+    "standard": "L1",
+    "max": "L1"
+   },
+   "evidence": [
+    "claims/cli.py stats"
+   ],
+   "implemented_in": [
+    "claims/cli.py"
+   ],
+   "claimable": {
+    "preconditions": {
+     "present": true,
+     "privilege": "user",
+     "network": false,
+     "config": false
+    },
+    "effects": {
+     "state": [],
+     "artifacts": [
+      "counts"
+     ],
+     "basis": "read-only"
+    },
+    "config": {
+     "keys": [],
+     "files": [],
+     "env": [],
+     "note": "no declared key"
+    }
+   }
+  },
+  {
+   "capability": "capability:append-claim",
+   "verb": "append",
+   "object": "claim",
+   "plan_verb": null,
+   "definition": "append claims to the ledger idempotently (claim_id recompute, source/release writer)",
+   "status": "implemented",
+   "preconditions": {
+    "present": true,
+    "privilege": "user",
+    "network": false,
+    "config": false
+   },
+   "effects": {
+    "state": [
+     "claim rows in data/claims/claims.db"
+    ],
+    "artifacts": [
+     "data/claims/<source>/<release>.jsonl"
+    ],
+    "basis": "built writer"
+   },
+   "config": {
+    "keys": [],
+    "files": [],
+    "env": [],
+    "note": "source, release, tier, licence are CLI arguments"
+   },
+   "profiles": {
+    "slim": "L1",
+    "standard": "L1",
+    "max": "L1"
+   },
+   "evidence": [
+    "claims/cli.py add",
+    "claims/claimlib.py Writer (idempotent on claim_id)",
+    "protocol 28 (claim ledger)"
+   ],
+   "implemented_in": [
+    "claims/cli.py",
+    "claims/claimlib.py"
+   ],
+   "note": "not in the 2-R75 plan (9 verbs); found by this census — the engine CLI has 4 verbs (add, query, stats, validate)",
+   "claimable": {
+    "preconditions": {
+     "present": true,
+     "privilege": "user",
+     "network": false,
+     "config": false
+    },
+    "effects": {
+     "state": [
+      "claim rows in data/claims/claims.db"
+     ],
+     "artifacts": [
+      "data/claims/<source>/<release>.jsonl"
+     ],
+     "basis": "built writer"
+    },
+    "config": {
+     "keys": [],
+     "files": [],
+     "env": [],
+     "note": "source, release, tier, licence are CLI arguments"
+    }
+   }
+  }
+ ],
+ "probe": {
+  "cli_verbs": {
+   "claims/cli.py": [
+    "add",
+    "query",
+    "stats",
+    "validate"
+   ]
+  },
+  "query_forms": [
+   "caps",
+   "config",
+   "env",
+   "label",
+   "operations",
+   "options",
+   "pattern",
+   "resolve",
+   "seealso",
+   "semantic",
+   "stats"
+  ],
+  "files": {
+   "claims/cli.py": true,
+   "claims/claimlib.py": true,
+   "claims/validate.py": true,
+   "claims/parity.py": true,
+   "claims/run_all.py": true,
+   "cards/build_cards.py": true,
+   "probes/graph/query.py": true,
+   "probes/graph/validate_label_map.py": true,
+   "probes/capabilities/capcensus_programs.py": true,
+   "probes/capabilities/capcensus_system.py": true,
+   "probes/capabilities/capcensus_dev.py": true,
+   "data/claims/claims.db": true,
+   "docs/1-specification/codex-engine-spec-v3.7.md": true
+  },
+  "ledger": {
+   "claims_total": 2614915,
+   "sources": 29,
+   "capability_subjects": 219,
+   "capability_claims": 13249
+  }
+ },
+ "seconds": 10.3
+}

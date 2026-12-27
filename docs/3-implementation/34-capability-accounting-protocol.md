@@ -1,6 +1,6 @@
 # 34 — Capability Accounting Protocol (draft v0.1)
 
-Status: **draft v0.1 (round 25; built instances round 27 — see §11)**, owner-directed 2026-12-26. Companion to `25` (configuration
+Status: **draft v0.1 (round 25; built instances rounds 27–28 — see §11, §12)**, owner-directed 2026-12-26. Companion to `25` (configuration
 state), `28` (claims), `29` (routines), `30` (artifacts), `31` (capability normalization), `33`
 (system-surface exhaustiveness). First built instance: the package-manager operation matrix
 (`2-R73`, `CAPOP-managers.json`, 20 operations × 10 manager families = 200 cells).
@@ -212,8 +212,8 @@ as done.
 | packages | **built**: 20 ops × 10 manager families = 200 cells, 1,532 claims | extend to the 61 manager tools individually (helpers as first-class rows) |
 | system | **built (2-R75)**: service action matrix 10 actions × 3 init families = 30 cells; knob operation matrix 4 ops × 7 knob families = 28 cells; 8 correspondence domains, 30 candidate capabilities | design the 20 partial domain candidates (§11) |
 | programs | **built (2-R75)**: 53 verb × object classes (26 reuse-89, 27 new), 5,094 member program@family records, 1,792 programs, residue 382 pairs | second pass on the top residue pairs; fix the 4,381 contaminated synopses |
-| development | **planned (2-R75)**: 16 dev verbs | builder on `data/cards-development` + dev sub-command nodes |
-| engine | **planned (2-R75)**: 9 engine verbs | small JSON + claims after the graph query layer |
+| development | **built (2-R78)**: 39 toolchain classes (2 reuse-programs, 4 reuse-89, 33 new), 806 member tool@family cells, 124 inventory tools | second pass on the language frames (Rust, Go, Node are absent from the dev frames) and the lint/format gaps |
+| engine | **built (2-R78)**: 10 verbs (9 planned + `append-claim`), 5 implemented / 4 partial / 1 planned, level per runtime profile (slim / standard / max, spec-tier-design) | build `route-task` and the intent → routine resolver |
 
 ---
 
@@ -263,8 +263,10 @@ The packages instance gives the first bindings: `capability:install-package` →
 - Unconfirmed candidates (8 of 200) and unresolved option candidates (8) are residue (§5).
 - Level L2/L3 for a capability depends on a curated knob→op applicability table; that mapping is
   T5 and named per manager in the store.
-- The programs / development / system / engine landscapes have their domains defined here and
-  their census plan, no builder yet.
+- The engine census levels are design-level readings of the runtime tier composition (§26.8,
+  Annex I.6), not measured runtime facts — the engine runtime is not built; the development
+  census is lexical-first on a curated toolchain inventory and the dev frames hold no Rust / Go /
+  Node toolchain (§12).
 
 ---
 
@@ -303,3 +305,36 @@ are unchanged (no new predicates, no subject-grammar change).
 - Files: `probes/capabilities/capcensus_{src,programs,system,plan}.py`,
   `claims/migrate_capcensus.py` (source `capability-census`, release `2026-12-27`),
   `docs/2-research/2-R75-capability-census.md`, `CAPCENSUS-report-2R75.json`.
+
+---
+
+## 12. Built instances after round 28 (2-R78: development + engine)
+
+Round 28 completes the census over the five landscapes. Record shapes unchanged (no new
+predicates, no subject-grammar change); the engine landscape is the first whose evidence is the
+repository itself (probed CLIs, spec sections) rather than a card store.
+
+- **development** — `CAPCENSUS-dev.json` (schema `capcensus-dev/1`): universe = the curated dev
+  **toolchain inventory** (124 tools, roles, `DEV_TOOLS`; 639 tool@family records, 227 program
+  names with cross-toolchain aliases), their 1,831 sub-command nodes (951 with a short) and the
+  dev option records (81 option-action candidates); phrases read 1,590; candidates 2,067
+  (619 inventory + 1,080 lexical + 287 sub-command tokens + 81 options). **39 classes** (2
+  reuse-programs, 4 reuse-89, 33 new; 151 pairs; 41 verbs / 27 objects), **806 member tool@family
+  cells** over 122 tools and 9 families; **lexical candidates mapped 543/1,080 (50.3 %)**; residue
+  537 occurrences / 89 pairs; L0 48 cells in 13 classes; levels **L1 599 / L2 207 / L0 48 /
+  L3 0**. Four pair collisions with the programs table recorded
+  (`cross_census_pair_collisions`). Claims: 1,848.
+- **engine** — `CAPCENSUS-engine.json` (schema `capcensus-engine/1`): **10 verbs** = the 9 planned
+  (`query-graph`, `resolve-intent`, `route-task`, `explain-claim`, `trace-chain`,
+  `diff-snapshots`, `assemble-card`, `validate-ledger`, `stats-ledger`) + `append-claim`
+  (`claims/cli.py add`, not in the plan). Probed: `claims/cli.py` verbs `add|query|stats|validate`,
+  `probes/graph/query.py` 11 forms. Status **implemented 5 / partial 4 / planned 1**; fields
+  10/10 preconditions, effects, configuration surface, evidence; profile levels **slim 9 L1 +
+  1 L0, standard 10 L1, max 10 L1** (`spec-tier-design`; §26.8, Annex I.6). Claims: 120.
+- **summary** — `CAPCENSUS-report-2R78.json` `summary[]`: packages 20 ops / 200 cells (129-49-22,
+  8 unconfirmed); programs 53 classes / 5,095 cells (60.0 % candidates); system 44 (10 actions +
+  4 knob ops + 30 domain candidates) / 58 cells (87.9 %); development 39 / 806 (50.3 %);
+  engine 10 (90.0 %); 13,249 capability claims on 219 subjects.
+- Files: `probes/capabilities/capcensus_dev_src.py`, `capcensus_dev.py`, `capcensus_engine.py`;
+  `claims/migrate_capcensus2.py` (source `capability-census`, release `2026-12-27b`);
+  `docs/2-research/2-R78-capability-census-dev-engine.md`.
