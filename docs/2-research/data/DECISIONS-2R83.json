@@ -1,0 +1,46 @@
+{
+  "round": "2-R83",
+  "date": "2026-12-27",
+  "owner_decisions": [
+    {
+      "q": "Q103",
+      "decision": "Proposed subjects are EXISTENT placeholders; promotion is never automatic; the promotion rule is APPLICABILITY (the claim applies to an existent real subject) and converging the 59,435 proposed claims; an automatic path is acceptable only where it does not burn tokens for every independent claim; semi-automated is allowed. Owner asked for a plan to agree on.",
+      "written_at": ["28 §15 (draft for approval)"],
+      "proposed_row": "D220",
+      "state": "procedure drafted; batch awaits owner approval"
+    },
+    {
+      "q": "Q105",
+      "decision": "Understanding confirmed: we capture information from all ingested text; the texts are not needed for distribution — they are BUILD-TIME assets, fetched at the latest versions during the build and during a user's distributed build, cleaned, pointed to and cached for ingestion, reproducibly. The seed carries claims/pointers/hashes/attribution/licence ledger, not the verbatim texts.",
+      "written_at": ["35 §2", "35 §9.1", "35 §10", "28 §13 (unchanged rule)"],
+      "proposed_row": "extends D218",
+      "state": "closed"
+    },
+    {
+      "q": "Q106",
+      "decision": "Keep content-addressed ids; add a short display id (base32 prefix of the hash, collision-checked); document the 'hashed intermediaries' option (deterministic intermediate keys derived from the hash enabling local key batching / sharded ingest while staying content-addressed) — no change required now.",
+      "written_at": ["28 §15.9"],
+      "proposed_row": "D221",
+      "state": "closed"
+    },
+    {
+      "q": "Q108",
+      "decision": "AGREE — doc pages get an evidence pack and all it implies (context plan for the doc-page kind `doc.page`, prompt variant `P-doc-v1`, gate pass); ablation + full run when the GPU lease frees (A14, queued behind the lease).",
+      "written_at": ["26 §18", "28 §15.10", "PLAN A14"],
+      "proposed_row": "D222",
+      "state": "closed (definition); measurement queued"
+    },
+    {
+      "q": "Q110",
+      "decision": "AGREE — distillation corpus: accepted rows first; style-failed (G-L1/G-L2) rows kept as a separate hard set; invention-failed (G-L3/G-L5) excluded.",
+      "written_at": ["26 §19", "28 §15.11", "PLAN A6"],
+      "proposed_row": "D223",
+      "state": "closed"
+    }
+  ],
+  "q103_inventory": "docs/2-research/data/Q103-promotion-inventory.json",
+  "q103_script": "docs/2-research/data/R83-q103-inventory.py",
+  "ledger_writes": 0,
+  "open_questions": ["Q107"],
+  "cross": {"closed": ["CR-003", "CR-005"], "open": ["CR-001", "CR-002", "CR-004", "CR-006", "CR-007"], "new": ["R2B-002"]}
+}

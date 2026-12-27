@@ -1,9 +1,11 @@
 # 28 — Knowledge Root and Claim Protocol (draft v0.1)
 
 Status: **draft v0.1 (round 22), amended 2-R82 (round 32)** — owner decisions Q104 (conflict view,
-§12), Q105 (text storage, §13), conclusion §14; owner-directed 2026-12-25 (the root structure for
-absorbing external content). Companion to protocols `22`–`27`, `35` (seed universe). Highest-level
-document of the set: every other protocol describes views of what this one defines.
+§12), Q105 (text storage, §13), conclusion §14; **amended 2-R83 (round 33)** — Q103 promotion
+procedure §15 (draft for approval), Q106 claim ids §15.9, Q108 §15.10, Q110 §15.11;
+owner-directed 2026-12-25 (the root structure for absorbing external content). Companion to
+protocols `22`–`27`, `35` (seed universe). Highest-level document of the set: every other protocol
+describes views of what this one defines.
 
 ## 1. The root: one subject, one claim, one source
 
@@ -80,7 +82,8 @@ resolution    current | fallback | complement      (group members only; §12, 2-
 `documents` · `belongs_to_level` · `describes_format` · `describes_knob` · `describes_syscall` ·
 `has_description` · `has_summary` · `has_label` · `has_usage` · `has_outcome` · `has_example` ·
 `shipped_by_package` · `installed_at` · `owned_by_package` · `pkg_desc` · `pkg_caveats` ·
-`intent_example` · `seed_text`.
+`intent_example` · `seed_text` · `promotes_to` (proposed, §15.4 — a placeholder subject's
+promotion claim; added 2-R83).
 
 ## 5. Authority: a predicate × tier matrix, not a global order
 
@@ -175,10 +178,10 @@ is the canonical record.
 
 ## 11. Open questions
 
-- `proposed` subject lifecycle (when an unmapped external record becomes a real subject) — **open (Q103)**.
+- `proposed` subject lifecycle (when an unmapped external record becomes a real subject) — **answered, §15 (Q103, 2-R83; procedure draft for approval)**.
 - Conflict resolution UI/query form: "show me the losing claims" — **answered, §12 (Q104, 2-R82)**.
 - Whether T7 text is stored verbatim (licence) or as a pointer with a local cache — **answered, §13 (Q105, 2-R82)**.
-- Granularity of claim ids (content-addressed vs sequential with a source-local key) — **open (Q106)**.
+- Granularity of claim ids (content-addressed vs sequential with a source-local key) — **answered, §15.9 (Q106, 2-R83)**.
 - How the ledger's size scales (claim count ≈ 94k options × ~4 predicates × tiers) — **open (Q107)**.
 
 ---
@@ -282,3 +285,190 @@ a group, and **the group has a current resolution that the system delivers, with
 fallback and surfaced only on request**. That closes Q104 and Q105 (with protocol 35 for
 distribution). Q103 (proposed-subject lifecycle), Q106 (claim-id granularity) and Q107 (scale)
 remain open; Q103 and Q106 wait on the owner's explanation, Q107 on a partitioning study.
+
+---
+
+## 15. Amendment (2-R83) — the promotion procedure (Q103; draft for approval)
+
+Owner decision, 2026-12-27 (Q103): *the proposed subjects are existent placeholders; promotion is
+**never** automatic; the promotion rule is **applicability** — the claim applies to an existent
+real subject — and converging the 59,435 proposed claims; an automatic path is acceptable only
+where it does not burn tokens for every independent claim; semi-automated is allowed.* The owner
+asked for a plan to agree on; this section is the draft, with the measured inventory of 2-R83
+(`docs/2-research/data/Q103-promotion-inventory.json`). **Nothing is promoted; no ledger write.**
+
+### 15.1 What the decision changes
+
+- A `proposed` subject is an **existent placeholder**: it already holds its claims in the ledger
+  and stays there until a promotion is approved. It is not a candidate for deletion, and the
+  source's namespace (`program:tldr:…`, `program:debian:…`) is not a claim of identity.
+- **No automatic promotion.** A name match opens a candidate; only *applicability* (evidence that
+  the claim is about the same thing as the real subject) closes one, and only the owner's batch
+  approval turns it into a promotion.
+- **The 59,435 proposed claims are converged**: each one is resolved to one of four outcomes
+  (§15.3 P3), so that none is left unexplained.
+- **Token discipline**: the deterministic scored path costs 0 tokens per claim; a model is used,
+  if at all, only on the ambiguous remainder, batched and under a declared token budget (§15.7).
+
+### 15.2 Terms
+
+| Term | Meaning |
+|---|---|
+| **real subject** | a subject that carries ≥ 1 non-proposed claim (20,324 program subjects in the 2-R83 count; 15,161 base programs) |
+| **placeholder subject** | a subject that carries only `proposed` claims (12,705) |
+| **in-place proposed claim** | a proposed claim whose subject is already real: a **pending field** (produce), not a promotion case (44,933 claims / 15,161 subjects) |
+| **placeholder claim** | a proposed claim on a placeholder subject (14,502 claims) |
+| **applicability** | evidence, from the claim's own content, that it describes the same thing as a real subject |
+| **promotion** | re-anchoring a placeholder claim's content on the real subject it applies to, with lineage |
+
+**Name resemblance is a candidate generator, never a decision.** Two of sixteen name-join
+candidates in 2-R83 are evidence-thin and five are contradicted by the evidence (§15.6).
+
+### 15.3 The procedure — five steps
+
+**P1 — candidate generation (deterministic, 0 tokens).** Join a placeholder subject to real base
+program subjects by normalised name: `exact` = lowercase; `separator` = lowercase with `[-_.]`
+removed. Two family rules:
+
+- **family-scoped placeholders** (cards, subcommands, labels, the Contents sources: the family is
+  in the subject id and in the claim's `family` qualifier) join **within their own family only** —
+  a claim qualified `family: debian` never applies to a `fedora` program, whatever the name;
+- **family-agnostic namespaces** (`tldr`, `carapace`, `fig`, `cheat-sheets`, `nl2bash`,
+  `navi-cheats`) **expand over every family**: one candidate pair per (proposed → target), because
+  a tldr page describes the tool in each family that holds it;
+- **subcommand-node placeholders** (`program:<fam>:<prog>#<node>`) resolve against the parent
+  program's card node tree (`subcommands[]`, read-only), not against a name index.
+
+**P2 — no-token applicability scoring.** Three evidence tests, all read from the ledger/stores:
+
+| test | agree | contradict |
+|---|---|---|
+| **text** — content-token containment between the proposed claim's text and the real subject's card text (`has_summary` + `has_description` + `has_usage`) | ≥ 2 shared content tokens **and** containment ≥ 0.5 | both sides carry text and ≤ 1 shared token |
+| **option/subcommand overlap** — the proposed claim's own flags/subcommands vs the real subject's option labels | ≥ max(2, 50 % of the smaller set) | 0 shared with ≥ 3 labels on the candidate |
+| **package/owner** — an `owned_by_package` / package claim must name a package of the *same* family | same family | another family |
+
+No test available ⇒ **thin** (not a silent pass).
+
+**P3 — classification.**
+
+| class | rule | outcome |
+|---|---|---|
+| **confident** | name candidate + at least one `agree` and none `contradict`; node present in the parent card tree | may be promoted — owner approves the batch |
+| **ambiguous** | evidence thin, or several candidates not resolvable by family expansion, or node absent from the card tree | the only class eligible for LLM adjudication (§15.7) |
+| **rejected** | evidence contradicts (the name matched, the claim is about something else) | closed as *not applicable*; the placeholder keeps the claim |
+| **orphan** | no candidate in the applicable family | closed as *no real subject exists*; stays `proposed` in the source namespace |
+
+**P4 — batch acceptance (one promotion claim per (proposed → target) pair).**
+
+```
+placeholder claim  ──promotes_to──▶  real subject id
+   (kept; status superseded_by ⟶ re-anchored claim id; lineage promoted_to)
+re-anchored claim  subject <real subject>, same predicate/value, tier unchanged (T7 for the
+                   agnostic namespaces, T1 for the card/subcommand records), method: mapped,
+                   qualifiers: promoted_from <placeholder>, candidate_match kept, licence kept
+placeholder subject  tombstoned: resolution: superseded, never deleted (append-only, §4)
+```
+
+- A family-agnostic placeholder expands to one promotion claim per accepted family target; the
+  re-anchored claims are distinct claims (different subjects → different content-addressed ids).
+- The batch is a **claims migrator** with its own source (`promotion`, one release per batch),
+  idempotent on `claim_id`; it writes the promotion claims, the supersession, and the tombstone,
+  and runs `claims/validate.py` before commit.
+- The migrator never invents a value: the value, licence, anchor and `source_record` are copied
+  from the placeholder claim.
+
+**P5 — review policy.**
+
+1. **Never automatic.** The deterministic path produces a *proposal file* (the inventory JSON
+   plus the pair list), not a write.
+2. **The owner approves the batch** — the whole batch, or named classes, or a sample-and-hold of
+   one class; an approval names the batch id in the migrator run.
+3. **LLM adjudication is confined to the ambiguous class**: batched prompts (≤ 30 items per
+   prompt, 700 in / 60 out tokens each ⇒ ≈ 35–40 tokens per item), a declared ceiling, recorded
+   verdict + model + prompt id on the claim. A token budget of 100k covers ≈ 2,900 ambiguous
+   items; 2-R83 needs 45 items (≈ 1.5k tokens, 2 batches).
+4. **Rejected and orphan are decisions too** — they close the convergence for their claims,
+   recorded as `resolution: proposed` + `promotion_state: no_real_subject|not_applicable` (a
+   qualifier on the placeholder's promotion claim, not a status mutation of the claim itself).
+
+### 15.4 Records (proposed names — mint at the fold)
+
+- predicate **`promotes_to`** (added to §4.1 as proposed): on the placeholder subject; value
+  `{target: <subject id>, evidence: {name_tier, text{shared,containment}, flags, node}, class,
+  batch}`; `status: active` only after owner approval; `method: mapped`.
+- qualifier **`promoted_from`** on the re-anchored claim; qualifier **`promotion_state`** on the
+  placeholder's `promotes_to` claim for rejected/orphan closures.
+- **tombstone**: the placeholder's claims get `status: superseded_by(<re-anchored id>)`; the
+  placeholder subject's view `resolution: superseded` (§12.1). Subject row and claims stay.
+
+### 15.5 What it never does
+
+- Never promotes on a name alone; never promotes a family-scoped claim across families.
+- Never promotes without evidence; never overwrites a real claim (a promoted claim that conflicts
+  enters the conflict group of §12 with `resolution: fallback`).
+- Never calls a model per claim; never calls a model outside the ambiguous class.
+- Never deletes a placeholder subject or its claims.
+
+### 15.6 The numbers (2-R83 inventory; deterministic; ledger untouched)
+
+| Measure | Value |
+|---|---:|
+| proposed claims / subjects | **59,435 / 27,866** |
+| — in-place (subject real; pending field, not promotion) | 44,933 claims / 15,161 subjects (75.6 %) |
+| — placeholder claims (promotion universe) | 14,502 claims / 12,705 subjects (24.4 %) |
+| candidate pairs from the deterministic join | **352** (17 name-join pairs over 16 subjects + 335 node pairs) |
+| claims covered by candidate pairs | 368 |
+| **confident** | 301 subjects / 301 claims (9 name-join + 292 node) |
+| **ambiguous** | 45 subjects / 62 claims (2 name-join + 43 node) |
+| **rejected** (evidence contradicts) | 5 subjects / 5 claims |
+| **orphan** (no applicable real subject) | 12,354 subjects / 14,134 claims — of which 4,948 placeholders (Contents) have a same-name program in another family |
+| LLM adjudication needed | 45 items → 2 batches ≈ 1.5k tokens (§15.7) |
+| promotion-cleared by this procedure | 301 claims = **0.51 %** of the proposed set (2.08 % of the placeholders) |
+| convergence | 100 % of the 59,435 get an outcome: 44,933 by produce (in-place), 301 promoted, 62 pending adjudication, 5 rejected, 14,134 orphan |
+
+**Reading the numbers.** The name join is already exhausted by the mappers (`candidate_match` at
+ingest): 12,354 of 12,705 placeholders have no real subject of that name in the applicable family,
+and the agnostic namespaces' 7,422 placeholders are tools the snapshots do not hold (`docker`,
+`node`, `php`, `sshpass`, …) — orphans, not errors. 4,230 of the 8,983 distinct orphan names do
+exist as a doc or package subject: they are a **harvest queue**, not a promotion queue. The
+convergence value is therefore (i) 44,933 pending-field claims being closed by the produce that
+fills them, (ii) 301 re-anchored claims the T7 sources should have had, (iii) 5 rejections that
+stop a wrong merge, and (iv) a decided orphan set nobody has to re-derive.
+
+### 15.7 Batch discipline
+
+- The deterministic join is one pass over the ledger (`docs/2-research/data/R83-q103-inventory.py`,
+  ~3.5 min, CPU only, no network, no model).
+- The ambiguous class is reviewed by a model only if the owner asks for it; otherwise the owner
+  decides the 45 items directly (they are listed in the inventory JSON).
+- A later re-run is cheap to repeat: the join is deterministic on the ledger's content-addressed
+  claims, so a promotion batch is reproducible and diffable.
+
+### 15.8 Q103 in one sentence
+
+*A proposed subject is an existent placeholder; a claim moves to a real subject only when its
+content applies to that subject — evidence, not name — and only in an owner-approved batch.*
+
+### 15.9 Q106 — claim ids (decided, owner 2026-12-27)
+
+- **Content-addressed ids stay** (§4: sha256 over subject, predicate, value hash, source hash).
+- **A short display id is added**: base32 of a hash prefix (proposed: 8 characters / 40 bits),
+  collision-checked against the ledger index; a collision lengthens the prefix for one of the two
+  ids, it never edits an id. The display id is a view label: `claims/cli.py` shows it beside the
+  content address; nothing keys on it.
+- **Hashed intermediaries — documented option, no change now**: a deterministic intermediate key
+  derived from the hash (e.g. bucket = leading bits of the sha256 → shard/segment), which enables
+  local key batching and sharded ingest while remaining content-addressed (same claim → same key
+  → same bucket). It is a storage/ingest technique, not an identity change; protocol 35's
+  partitioning (§3) and the Q107 scale study (B-side) may adopt it. No requirement to build it.
+
+### 15.10 Q108 — doc pages (decided, owner 2026-12-27)
+
+Doc pages get an **evidence pack** and all it implies: a context plan for the doc-page kind, a
+prompt variant, and a gate pass — written in protocol `26` §18 (2-R83). **Ablation + full run when
+the GPU lease frees** (PLAN A14, queued behind A1). No ledger change.
+
+### 15.11 Q110 — the distillation corpus (decided, owner 2026-12-27)
+
+Accepted rows first; **style-failed rows (G-L1/G-L2) kept as a separate hard set**;
+**invention-failed rows (G-L3/G-L5) excluded**. Recorded in protocol `26` §19; binds A6.

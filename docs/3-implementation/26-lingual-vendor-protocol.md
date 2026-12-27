@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| **Status** | draft v0.1 (round 23), owner brief 2026-12-25: every part of the graph and all landscapes must be linguistically vendored, descriptions produced by the ultra tier (2-R42) and gated, with custom soft floors/caps per level. Companion to protocol `23` (ProgramCard), `24` (ProgramGraph), `25` (configuration state) — this is the normative text the study `2-R43` measures against |
+| **Status** | draft v0.1 (round 23), owner brief 2026-12-25: every part of the graph and all landscapes must be linguistically vendored, descriptions produced by the ultra tier (2-R42) and gated, with custom soft floors/caps per level. **Amended 2-R82 (§17 text storage, Q105) and 2-R83 (§18 doc-page kind + evidence pack, Q108; §19 distillation corpus rows, Q110).** Companion to protocol `23` (ProgramCard), `24` (ProgramGraph), `25` (configuration state) — this is the normative text the study `2-R43` measures against |
 | **Basis** | `2-R43` (floors, audit, system index, web evidence); `2-R30` §7–8 (length rule, support gate); `2-R40` §3.1 (G8); `2-R41` (env/config records, 560 env names, 764 config paths); `2-R42` (ultra tier: Qwen4-35B-A3B IQ2_S, support 0.844, 53/53); `2-R26` §5(a2) closed-world gate; `2-R35` (71-case runtime set) |
 | **Data** | `docs/2-research/data/program-surface/LINGUAL-floors.json` (the table, normative values), `LINGUAL-audit.json` (today's state), `LINGUAL-system.json` (system-level index), `LINGUAL-web.json` (evidence), `LINGUAL-cases.json` (test cases v1, 44 authored intents), `LINGUAL-cases-v2.json` (verification suite, 599 stratified record-derived cases), `LINGUAL-extraction-design.json` (2-R71 design + pilot) |
 | **Code** | `probes/lingual/{audit.py,system_index.py,floor_check.py,cases.py,cases_v2.py,context_pilot.py}`, `lingual/context.py` (context plans, §4b–§4d) |
@@ -637,3 +637,56 @@ distribution carries:
   strings and this rule; a pack that would ship verbatim text without a permitting licence or an
   attribution fails verification. No source is excluded from the seed for being pointer-only: the
   claims and the T6 text travel, the T7 text is fetched by the user.
+
+## 18. Amendment (2-R83) — the doc-page kind and its evidence pack (Q108; draft for approval)
+
+Owner decision, 2026-12-27 (Q108): **AGREE** — the doc pages get an **evidence pack** and all it
+implies: a context plan for the doc-page kind, a prompt variant, and a gate pass. **Ablation +
+full run when the GPU lease frees** (PLAN A14, queued behind A1). Recorded in 28 §15.10.
+
+- **Kind**: `doc.page` — the page-level summary gloss, the kind §4c lists as *needs a kind*
+  (protocol 26 §13 makes every doc page a lingual subject; 40,248 pages are unattached to a card).
+  Subject id `doc:<family>/<section>/<name>` (§13); the asset states in one gated paragraph what
+  the page is about and for whom. Proposed floors/caps (pending the ablation): min 20, target
+  clamp(avail, 30, 120) words, max 160 — the `card.synopsis` band scaled to a page.
+- **Context plan**: `ctxplan-v1/doc.page` (§4b), an evidence pack in the R9 sense (page-anchored,
+  so the `card.description` exemption applies, not the 450-token pack):
+  - main `name_desc` — NAME line + SYNOPSIS + first DESCRIPTION paragraph (≤ 1,400 chars);
+  - additional (fed, in plan order): `description_rest` 2,400; `synopsis` 400; `options_span`
+    2,000; `examples` 800; `environment` 400; `files` 400; `exit_status` 300; `diagnostics` 500;
+    `see_also`† pointers 400; `page_metadata`† metadata 200 (family, section, licence, sha256).
+  - inclusion rules: `if present` for every additional block; `name_desc` always; on-demand blocks
+    never fed. R7 cap: ≤ 9,500 chars fed; a change is `ctxplan-v2` + a new prompt id.
+- **Prompt variant**: `P-doc-v1` — the `P-desc-card-v3` shape (prefix-stable, §4b R10; block
+  labels; shape grammar 1–3 sentences) with the doc-page plan's blocks and the gloss aspects:
+  what the page documents; for whom (level); what it covers; the caveat(s) the page states.
+- **Gate pass**: `ling-gate-v1.1` (document-anchored kind: G-L1…G-L7 as in §5 with the v1.1
+  support scorer; G-L2/G-L3 scored against `evidence_text(plan)` per R5; no invented terms — the
+  closed-world check is the option forms / paths / env names / upper-case tokens of the plan).
+- **What it implies**: `lingual/context.py` gains `PLANS["doc.page"]`; `lingual/prompts/doc.page.md`
+  (`P-doc-v1`); `LINGUAL-floors.json` gains the row; the case suite gains page-anchored cases (the
+  holdout today covers the kinds, not page-anchored ones — Annex F Q108); the produce run is the
+  queue (doc pages: 46,548 corpus pages, 40,248 unattached).
+- **Ablation before the full run** (A14, 100 records): evidence pack (plan) vs the man-page block
+  alone, measured on G-L1…G-L7 pass rate and on the holdout cases; the full run starts only if
+  the pack does not lose to the block.
+- **Q108 closed** by this section (definition); the measurement is A14 and queued on the lease.
+
+## 19. Amendment (2-R83) — the distillation corpus rows (Q110, decided)
+
+Owner decision, 2026-12-27 (Q110): **AGREE** — distillation corpus: accepted rows first;
+**style-failed (G-L1/G-L2) rows kept as a separate hard set**; **invention-failed (G-L3/G-L5) rows
+excluded**. Recorded in 28 §15.11; binds A6 (P7 ultra → 4B).
+
+| Row class | Gate outcome | In the corpus |
+|---|---|---|
+| accepted | G-L1…G-L7 pass | **first** — the shipped corpus (precision) |
+| style-failed | G-L1 (length/shape), G-L2 (support by the anchor) | **kept beside it as a separate hard set** — never mixed into the accepted rows; a labelled stage, evaluated on its own (recall signal: the 4B fails these too) |
+| invention-failed | G-L3 (unsupported content tokens), G-L5 (§5 closed-world) | **excluded** — a student must not learn an invented term or a clipped fact |
+
+- The two sets are separate releases/partitions with a `stage` label (`accepted` / `hard`);
+  a training pass reads one stage at a time and reports each separately, so a precision change
+  cannot hide inside a recall gain.
+- G-L4/G-L6/G-L7 failures are neither style nor invention: they stay out of both sets until a
+  rule assigns them (recorded as an open detail, not a blocker).
+- **Q110 closed** by this section.

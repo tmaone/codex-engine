@@ -1,8 +1,9 @@
 # 35 — Seed Universe Protocol (draft v0.1)
 
-Status: **draft v0.1 (round 32, 2-R82)**, owner-directed 2026-12-27 (the seed-universe distribution —
-a new requirement that reframes Q105). Companion to `28` (claims), `34` (capability accounting),
-`26` (lingual), `29` (routines), `31` (capabilities), `32`/`33` (surfaces), `27` (docs).
+Status: **draft v0.1 (round 32, 2-R82), amended 2-R83 (round 33)** — Q105 as a build-time asset
+(§2, §9, §10); owner-directed 2026-12-27 (the seed-universe distribution — a new requirement that
+reframes Q105). Companion to `28` (claims), `34` (capability accounting), `26` (lingual), `29`
+(routines), `31` (capabilities), `32`/`33` (surfaces), `27` (docs).
 **Nothing is built yet** (§12 names the build).
 
 Owner brief (2026-12-27, summarised): *"we distribute the seed universe — in `[all]` — everything
@@ -52,7 +53,7 @@ silently overrides an earlier one: a disagreement is a conflict group and follow
 | **claims ledger** (28) | 2,614,915 claims, 4.92 GB JSONL + 1.72 GB SQLite; 17 T7 sources / 797,940 claims; statuses active, conflict, proposed, superseded | columnar shards per (source, subject class), dictionary-encoded, zstd; indexes (`claims.db`) rebuilt at extract or shipped | query, retrieval, checks |
 | **capability layer** (34, 31) | 195 records / 7,361 members; matrices (CAPOP 200 cells, CAPCENSUS programs/system/dev/engine), levels, `how` templates, forms, equivalence (curated 89) | `store/cap/` | execution, chains, query |
 | **lingual assets** (26) | accepted text of the 17 kinds, with anchor, metrics, gate result, release | `store/lingual/<release>/` | linguistics, retrieval |
-| **T7 text** | verbatim where the licence permits, pointer otherwise (28 §13, §9 here) | `store/text/` verbatim + `ref` claims | retrieval, linguistics |
+| **T7 text** | **not in the pack** — a build-time asset: claims, pointers, hashes, attribution, licence ledger travel; the texts are fetched at their latest versions during the build and during a user's distributed build, cleaned, pointed to and cached for ingestion (2-R83, §9) | `store/text/` pointers + hashes only; `LICENCES.json` | retrieval, linguistics |
 | **embeddings / indexes** | unit texts (C0/O2/D2/E0/K0), vectors, lexical-first intent index, capability lexicon (2,121 phrasings), idf tables, eval sets (76 capability cases; LINGUAL-cases-v2 599) | `index/` (binary vectors + tables) | index, retrieval, recall |
 | **lexicons / enums** | verb synonyms 85, object nouns 44, cue phrases 832, program index 2,041, id aliases 26, short-label-map, census verb×object tables; all enums (status, vtype, tier, method, level, kind, phase, verdict) | `store/lex/`, `store/enums.json` | query, linguistics, checks |
 | **graphs** (24) | program graph nodes/edges, system correspondence (8 domains), service relations, equivalence graph | `store/graph/` | query, chains |
@@ -270,6 +271,36 @@ Manifest identity: `{seed_schema: "0.1", revision: "2026-12-27.0", requires: ["c
   the pack, and that pointer text is no reason to leave a source out — the claims travel, the text
   is fetched.
 
+### 9.1 Amendment (2-R83) — the texts are build-time assets (Q105 confirmed)
+
+Owner decision, 2026-12-27 (Q105, understanding confirmed): *we capture information from all
+ingested text; the texts themselves are not needed for distribution — they are **build-time
+assets**: fetched at the latest versions during the build and during a user's distributed build,
+cleaned, pointed to and cached for ingestion, reproducibly.*
+
+| What travels in the pack | What does not |
+|---|---|
+| claims (all tiers, incl. T7) with `text_mode: pointer` | the verbatim T7 corpus texts |
+| pointers: path/URL + line + **sha256** + date | the source trees and caches (`data/sources/…`) |
+| attribution strings and the licence ledger `LICENCES.json` | model weights (§10) |
+| the text hashes that let a fetch be verified | — |
+
+- **Build-time asset**: a text is fetched when the build (ours, or a user's distributed build)
+  ingests it — at the source's **latest version** — then cleaned, pointed to, hashed and cached
+  for ingestion. The pointer (`locator` + `sha256`) is the reproducible handle: a rebuild fetches
+  the same locator, and a digest mismatch is reported, not silently accepted; `BUILD-RECEIPT.json`
+  records the locator/digest of every fetched text (protocol 35 §7).
+- **Consequence for the pack**: `store/text/` holds pointers + hashes and, only where the licence
+  permits and attribution travels (28 §13), our own authored (T6/T5) text. No third-party verbatim
+  text is required for distribution, and `seed verify` checks the pointer claims' hashes and the
+  licence rows instead of a shipped text.
+- **Consequence for a user's build**: the fetch mechanics for the universe of that host are
+  already a prerequisite (§7); the T7 fetches join them, per source and release, and are optional
+  for a query-only mount (the claims answer without the text; the text is for retrieval/lingual).
+- **Consequence for ingestion**: a re-ingest fetches, cleans and points again — the same adapter
+  contract (28 §7), the same anchors; nothing in the ledger changes shape.
+- **Q105 closed** by 28 §13 and this section.
+
 ---
 
 ## 10. What is not in the seed
@@ -278,11 +309,15 @@ Manifest identity: `{seed_schema: "0.1", revision: "2026-12-27.0", requires: ["c
   and fetched separately (HF token, licence); vectors travel, weights do not.
 - **Raw captures**: `data/programs`, VM disks and images, man source trees, source tarballs, logs,
   build intermediates, rejected or gate-failed lingual text, pending produce.
+- **The T7 corpus texts themselves** — build-time assets (§2, §9.1, 2-R83): the pack carries the
+  claims, the pointers, the hashes, the attribution and the licence ledger; the texts are fetched
+  at their latest versions during the build and during a user's distributed build.
 - **Credentials and private state**: keys, tokens, shadow hashes (protocol 32 stores them hash-only
   and marked — they stay out), host-private values, user identities, personal configs.
 - **Unaccounted data**: claims not validated, claims without an anchor or a licence row, anything
   the census does not account for. (Proposed-status claims and subjects are in the ledger and
-  therefore in the seed, flagged and out of the default views — Q103 open.)
+  therefore in the seed, flagged and out of the default views; the promotion procedure is 28 §15,
+  2-R83 — placeholders stay flagged until an owner-approved batch promotes them.)
 - Per-user session state, history and caches; indexes beyond the declared ones (rebuildable).
 
 ---
