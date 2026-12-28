@@ -138,7 +138,7 @@ sugar; possibly also in other places.
 `▷`). Glyph rendering: SR-03.
 **Still open.** redirect scope — last execution of the chain (shell) or the whole chain (Q4).
 
-**Status.** agreed except redirect scope; glyphs in SR-03; folded v3.8 → built.
+**Status.** agreed except redirect scope (Q4); glyphs in SR-03 (locked). Folds into v3.8.
 
 ---
 
@@ -204,4 +204,19 @@ unicode: every glyph has an ASCII spelling that is the same token (normalised by
    terminal is narrow/ambiguous-width); copy-from-TUI yields ASCII (or glyphs — the (e) decision);
    `codex glyphs` prints the table; `glyphs = off` gives pure ASCII.
 
-**Status.** proposed — awaiting the owner's confirm to lock; then folded v3.8 → built.
+**Owner's lock (2026-12-28).** "I agree and yes they [`==`, `=`] get glyphs to make all that logical
+components distinguishable … the default assumption [is] the mapped glyphs. These can be pasted into
+the REPL as glyphs or the typed counterparts regardless; internally they are translated to the
+semantics of what they mean so we don't care … an option to copy typed or copy as denoted depending
+on what the user sets … the default setting is also meant to keep users mildly attached to the REPL,
+to motivate them to use and learn the system."
+
+**Locked decisions.** (a) the mapping table is locked, including `==` → ≡ and `=` → ≔. (b) Default
+copy = **glyphs** (as denoted); a setting `copy = glyphs | typed` gives ASCII for pasting into an
+external editor; pasted glyphs or typed forms are both accepted and normalised. (c) `and`/`or`/`not`/
+`in` are the keyword aliases (∧ ∨ ¬ ∈). (d) REPL/TUI echo shows glyphs by default; `glyphs = off`
+falls back to ASCII. (e) Rationale recorded: the glyph default is deliberate — it is the REPL's
+face and keeps the user close to it; the typed copy is the escape hatch for external editors.
+
+**Status.** agreed and locked. Folds into v3.8 with SR-01 and SR-02 (redirect scope still open in
+SR-02).
