@@ -250,5 +250,22 @@ semantics shall be clarified somewhere here already to take them into account."
 | ```` r```…``` ```` | no | none | raw fenced multi-line |
 | `'…'` | — | — | **not a string**: the glob literal `'*.md'`, a Query (D-3, §8.2) — kept as is unless the owner wants fish-style single-quoted literal strings, in which case the glob form must move |
 
-**Status.** open — awaiting the owner's choice of operator option (A/B/C/D) and the string-family
-table.
+**Untangling — feature first (parent, 2026-12-28).** Owner: "let's untangle, but also unify and
+consider how all that fits in the current architecture and if and how many of those are already
+supported natively without language reconstruction … the string, multistring is the feature we may
+want to keep rather than the whole heredoc constructs … focus on features to be used … the input
+notation `<` in general, I kind of liked it, the prime construct … similar in how we output".
+
+*Native already (no language reconstruction)*: `|>` flow with value→stdin (§7.6: "the piped value
+becomes stdin: lines for a list, the serialised form for a map/table, raw bytes for bytes" — a Str
+is its UTF-8 bytes); typed argv (`bin.grep(pat)`, switch schemas §8.6); `exec` tool `stdin_path`
+(§17.2); L2 lists `< file` redirection (§8.7 table); output redirects (`>`, `>>`) per SR-02.
+
+*Needs accounting*: (1) **multiline string** — a string value may span lines (grammar §8.2 + REPL /
+CLI continuation like Python; closing fence ends it); (2) `<` as the **prime input construct**
+(file → stdin; `< path`, path-typed, §19.3 containment), uniform with `>`; (3) §7.6 one line: a Str
+value piped becomes its UTF-8 bytes; (4) no heredoc, no here-string operator (`<<`, `<<<` dropped):
+text input is `|>` from a string value; (5) string family: `"…"` interpolating, fenced ``` ``` ```
+multiline interpolating (dedent), `r`-prefix raw forms; `'…'` is the glob literal (D-3).
+
+**Status.** open — awaiting the owner's confirmation of the untangled proposal (below).
