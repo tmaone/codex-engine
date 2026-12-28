@@ -1,7 +1,12 @@
 # CN-01 — Learned semantic compositions (concept note, 2026-12-28)
 
-Status: concept note (not yet an SR, not yet a protocol). Owner's idea, elaborated; advises how to
-go about it. To be folded into §31 (learning) and §22 (journal) when agreed.
+Status: **folded in v3.8 (§31.13)** — research `2-R87-learned-compositions.md`; protocol 36 v0.1; folded 2026-12-28
+(`36-learned-compositions-protocol.md`). Two changes to this note from the research (F6, F1/F5):
+(1) the context signature is a **captured** feature, never an LLM-inferred condition (an inferred
+condition becomes a false constraint — RaMem); (2) **no learned allow** — approvals are corrupted by
+fatigue (88–92 % act without asking after 20 approvals), so learned guards are deny/confirm only and
+an allow is an explicit user grant (`codex learn pin`); no LC from untrusted text, no label from an
+approval. Concept note kept for the record; the protocol is the design of record.
 
 **Owner's words.** "bind the semantic linguistic compositions — textual, attributal, historical,
 observations — to act as a lever; the extracts to be accounted for and learned and preferred with

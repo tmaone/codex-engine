@@ -4,6 +4,18 @@ All notable changes to the specification and the repository are recorded here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions are *specification*
 iterations; the software version starts at M0.
 
+## [3.8] — 2026-12-28 — learned compositions (2-R87, protocol 36)
+
+- **`docs/2-research/2-R87-learned-compositions.md`** — 12 fan-out angles (exa/tavily/brave) + 5 primary pages:
+  context-keyed cues beat flat retrieval (STITCH +35.6 %), CBR consultation peaks at one case, experience learning
+  works by form (ExpeL/UCE), memory poisoning is the main risk (AgentPoison/MINJA/sleeper), approvals are not
+  labels (88–92 % after 20 approvals), stale-use needs its own metric (Memora FAMA), replay misleads.
+- **`docs/3-implementation/36-learned-compositions-protocol.md`** (v0.1) — the `comp` record, captured context
+  signature, seven dispositions (no learned allow), labels/witnesses, formation/lifecycle, consultation block k ≤ 3,
+  evaluation.
+- **`docs/1-specification/codex-engine-spec-v3.8.md`** — Edition 3.8: §31.13 Compositions; §22.2 `context_sig`/
+  `chosen_resolution`; §31.2 never-labels; §31.3 `comp` row. SR-01…SR-07 still pending for the next fold.
+
 ## [unreleased] — graph protocol + deterministic prototype (step F1)
 
 - **`docs/3-implementation/24-program-graph-protocol.md`** (v0.1) — ProgramGraph design: node types
