@@ -1,0 +1,19 @@
+{
+  "schema": "bg-tasks-v1",
+  "rule": "Every long-running background job of codex-engine is registered here and started with scripts/bg/bg.py (see scripts/bg/README.md; PLAN-two-sprints.md §4.7). Jobs > 30 min must checkpoint and be resumable; jobs > 12 h must restart cleanly from their checkpoint after any interruption (Hermes restart, reboot, crash).",
+  "tasks": {
+    "cards-full": {
+      "round": "2-R70 / A1",
+      "description": "Ultra card-description produce (3,539 eligible cards; ling-gate-v1.1; flat feed; extractive fallback)",
+      "cwd": ".",
+      "command": "while true; do python3 probes/lingual/produce_cards_full.py produce --release 2026-12-26.3 --checkpoint 25 >> data/lingual/cards-full/driver.log 2>&1; rc=$?; n=$(wc -l < data/lingual/releases/2026-12-26.3/records/card.description.jsonl); if [ \"$n\" -ge 3539 ]; then echo \"$(date '+%F %T') bg: complete ($n records)\"; break; fi; if [ $rc -eq 0 ]; then echo \"$(date '+%F %T') bg: driver exited 0 but records=$n < 3539; stopping\"; break; fi; echo \"$(date '+%F %T') bg: driver exited rc=$rc (records=$n); retrying in 60s\"; sleep 60; done",
+      "log": "data/lingual/cards-full/driver.log",
+      "state_path": "data/lingual/cards-full/state.json",
+      "records_path": "data/lingual/releases/2026-12-26.3/records/card.description.jsonl",
+      "total": 3539,
+      "resumable": true,
+      "needs": "GPU (iogpu.wired_limit_mb=13824) + port 8092 free",
+      "est": "~110 h total; ~86 h left at 933 records"
+    }
+  }
+}

@@ -143,6 +143,26 @@ diff → register ids minted → CHANGELOG/README/PROGRESS → `check_spec` clea
 every protocol change from the research sprint is either folded or marked rejected. A decision
 that never reached the bus does not exist; a claim not in the ledger is not a fact.
 
+### 4.7 Background tasks — a global rule (added 2026-12-28)
+
+Every long-running background job of the project is **registered, detached and resumable**, so an
+interruption (Hermes restart/update, reboot, crash, logout) never loses work:
+
+1. **Registered**: an entry in `scripts/bg/tasks.json` — round, description, command, log, state
+   path, records path, total, `resumable`, needs (GPU / port / store), ETA.
+2. **Detached**: started with `python3 scripts/bg/bg.py start <name>` (new session, own process
+   group; survives the parent's death). The command is a retry loop: re-run until the record
+   count reaches the total, then exit; on non-zero exit retry after 60 s.
+3. **Resumable (> 30 min)**: the job checkpoints and, on restart, skips what is already done
+   (record file + state file). Jobs longer than half a day MUST be resumable from their
+   checkpoint in one command; multi-hour jobs at minimum repeatable (same inputs → same outputs,
+   idempotent appends).
+4. **Status**: `bg.py status [name]` — alive, pid, done/total, last log line, ETA.
+   `bg.py ensure <name>` — start if dead and incomplete (used after any restart).
+5. **After every Hermes restart / reboot**: run `bg.py list` and `bg.py ensure <name>` for every
+   registered task; the GPU lease holder (`cards-full`) is the only GPU-heavy job.
+6. **Retire**: a finished task is marked complete in `tasks.json` (or removed) at the next fold.
+
 ## 5. Immediate next actions
 
 1. A1 continues (ultra run). No GPU tasks until it ends.
