@@ -439,5 +439,27 @@ apply); `env.NAME@chain` shows provenance; `ENV_IDENT` in a switch position of a
 an env card stays `E_NO_SUCH_SWITCH` (§8.12); environment variables are not a namespace for user
 data (`let HOME = …` shadows it — lexical scope wins, as today).
 
-**Status.** open — awaiting the owner's decision on point 3 (unset behaviour) and point 4 (bare
-assignment target), and confirmation of 1–2, 5–6.
+**Owner's answers (2026-12-28).** Unset: "unsetting unsets it" — an unset variable is unset
+(`E_ENV_UNSET`), an empty value is a *set* value that happens to be empty (not an error); "your
+call" on empty vs null → decided: empty string is set; null is not an env value. Scoping: "I kind of
+like the sane options and granularities and persistence somehow that fish introduced — either local
+or global (exported) or Universal (persisted) … not persisted literally [in a dedicated file], it
+should be stored together with all the other artifacts that are persisted … loaded from file on
+persistence … not persisted independently but together with what we are using and developing."
+
+**Scoping decided (fish-like, mapped onto §10 planes).**
+- **local** = lexical `let` / parameters / loop and match bindings — block scope, by value, not
+  exported.
+- **global (exported)** = the **`session` plane**: `FOO = "bar"` (bare ENV_IDENT assignment target)
+  writes `env.FOO@session`; lives for the session, dies with it, visible to children spawned after.
+- **universal (persisted)** = a new **`universal` plane**: `env.FOO@universal = "bar"`; stored in
+  the state store together with the other persisted artifacts (not a separate env file), loaded at
+  daemon/session start. Precedence (lowest first): system → user-login → user-shell → program →
+  daemon → agent|shell → **universal** → session → node. (A persisted value is a sticky session
+  value: below `session`, above everything external; explicit `@session`/node overlay win.)
+
+**Status.** agreed (locked) — SR-06: bare `ENV_IDENT` in expression position = `env.<NAME>` typed
+read; argument/bracket position unchanged (D-6 binding/projection); unset → `E_ENV_UNSET`; empty
+string is a value; lower/mixed-case via `env.<name>` path; `FOO = v` → session plane;
+`env.FOO@universal = v` → persisted plane in the state store; secret-shaped names return handles.
+Folds into v3.8 (§8.2/§8.12, §10 planes).
