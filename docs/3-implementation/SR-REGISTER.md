@@ -268,4 +268,18 @@ value piped becomes its UTF-8 bytes; (4) no heredoc, no here-string operator (`<
 text input is `|>` from a string value; (5) string family: `"…"` interpolating, fenced ``` ``` ```
 multiline interpolating (dedent), `r`-prefix raw forms; `'…'` is the glob literal (D-3).
 
-**Status.** open — awaiting the owner's confirmation of the untangled proposal (below).
+**Owner's agreement (2026-12-28).** "I agree with all that — it was the multiline fence that was
+missing in principle, and I do like all your previous message; this is the kind of simplicity I was
+looking for."
+
+**Locked.** (1) **Multiline string literal** — backtick fence ``` ``` ``` (Markdown shape; longer
+fence if content has backticks; common indent stripped; `{expr}` interpolation; `r```…``` ` raw).
+(2) **REPL/CLI continuation**: an open fence keeps reading (Python-like) until the closing fence;
+works in the REPL, scripts and `codex run`. (3) **String → stdin** is `|>` (native §7.6: a `Str`
+piped becomes its UTF-8 bytes — one line to add); `"…"` and fenced strings alike. (4) **`<` is the
+prime input construct**: `< path` file → stdin (path-typed, containment), mirroring `> `. (5) No
+heredoc, no here-string: `<<`, `<<<` dropped. (6) String family: `"…"` interpolating single line,
+fenced = multiline interpolating, `r`-prefix = raw, `'…'` = glob literal (D-3).
+
+**Status.** agreed (locked). Folds into v3.8 with SR-01, SR-02 (scope: consultation (iii) — per-step
+redirect + block for a group, awaiting the owner's nod), SR-03.
