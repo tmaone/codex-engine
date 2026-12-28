@@ -150,6 +150,11 @@ group. Proposal: adopt (iii) — the shell rule for steps, and a block with a re
 
 **Status.** folded in v3.9 (§8.2, §8.3: per-step redirect, block group; glyphs SR-03) — redirect scope folded as the consultation's proposal (iii), per-step + block group.
 
+**Note for later (owner, 2026-12-28).** Keep the per-step + block scope for now; if the system advances
+into more involved contexts across chains (redirects spanning chain steps, group/split streams, a
+chain-wide sink), the scope will be reconsidered — those cases will invoke different syntactic
+constructs. Revisit in a future language/operators SR.
+
 ---
 
 ## SR-03 — Typographic glyph layer (proposed table · awaiting lock) (2026-12-28)
