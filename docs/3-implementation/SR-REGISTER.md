@@ -224,5 +224,31 @@ its line; a fence longer than any backtick run inside is allowed (Markdown rule)
 stripped; interpolating `{expr}` by default (like `"…"` and like an unquoted shell heredoc), raw
 `r``` … ``` ` for literal (like the quoted delimiter); `<<<` adds the trailing newline per § (above).
 
-**Status.** open — awaiting the owner's confirmation of the backtick-fence string form, the arrow
-map (no `<<`), interpolating default + `r` raw, dedent and trailing-newline rules.
+**Owner's devil's-advocate question (2026-12-28).** "why not `<<`, then the `<<< ``` ``` notation
+appears slightly exaggerated — could we simplify with alternative options to consider? and also
+maybe somehow account for and accommodate the `'string'` `"string"` parts — all these syntactics and
+semantics shall be clarified somewhere here already to take them into account."
+
+**Text-input operator — options (parent, 2026-12-28).**
+
+| option | spelling | pro | con |
+|---|---|---|---|
+| **A** — no here-operator | `"text" \|> cmd`, ```` ```…``` \|> cmd ````, `< path` | zero new syntax; one flow operator (LP-1); strings are values; value→stdin already §7.6 | shell users looking for `<<<` don't find it |
+| **B** — `<<<` | `cmd <<< "text"`, `cmd <<< ```…``` ` | bash/zsh/ksh here-string exactly; reads "here, a string" | `<<<` + fence heavy; a second way to send text besides `\|>` |
+| **C** — `<<` | `cmd << "text"`, `cmd << ```…``` ` | two chars, free symbol | shell muscle memory: `<<` starts a heredoc, and `cmd << "text"` in bash means delimiter `text`; misleading |
+| D — named argument | `cmd(stdin = "text")` | no operator | verbose; `exec` already has `stdin_path` |
+
+`<<` is not recommended (C); A is the minimal recommendation; B is the familiar-token alternative.
+
+**String family to be settled with SR-04.**
+
+| form | interpolation | escapes | shape |
+|---|---|---|---|
+| `"…"` | yes `{expr}` (§8.2 fish-style) | `\n \t \\ \" \{ \}` | existing short string — single line (newline inside = error) |
+| `r"…"` | no | none | literal string |
+| ```` ```…``` ```` | yes | same as above | fenced multi-line (Markdown fence; longer fence if content has backticks; common indent stripped) |
+| ```` r```…``` ```` | no | none | raw fenced multi-line |
+| `'…'` | — | — | **not a string**: the glob literal `'*.md'`, a Query (D-3, §8.2) — kept as is unless the owner wants fish-style single-quoted literal strings, in which case the glob form must move |
+
+**Status.** open — awaiting the owner's choice of operator option (A/B/C/D) and the string-family
+table.
