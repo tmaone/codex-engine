@@ -186,4 +186,22 @@ Deliberately **not** glyphed (ambiguity with other token families): `/` (regex l
 (c) `and` / `or` / `not` keywords (listed in §7.11 math) — aliases, dropped in §8, or also glyphed;
 (d) echo-on-by-default in TUI; (e) what copy-from-TUI yields (ASCII or glyphs).
 
+**Input-method proposal (how the glyph is obtained from easy keys).** The user never has to type
+unicode: every glyph has an ASCII spelling that is the same token (normalised by the lexer).
+
+1. *Primary — ASCII aliases* (in the table): `->` or `|>` → ▷ (prefer `->`: no Shift), `=>` → ⇒,
+   `&&` → ∧, `||` → ∨, `&` → ⋏, `|` → ⋎, `!` → ¬, `!=` → ≠, `>=` → ≥, `<=` → ≤, `~=` → ≃, `!~` → ≄,
+   `..` → ‥, `in` → ∈, `==` → ≡, `=` → ≔.
+2. *Keyword aliases* for the expensive-to-type glyphs: `and` → ∧, `or` → ∨, `not` → ¬, `in` → ∈
+   (typing words instead of shift combinations).
+3. *REPL/TUI compose*: LaTeX-style names accepted in the interactive line editor, tab-completed and
+   normalised to ASCII: `\to` / `\triangleright`, `\land`, `\lor`, `\lnot`, `\ne`, `\ge`,
+   `\le`, `\simeq`, `\in`, `\cdots`; plus a glyph palette listing the table with insert.
+4. *System layer (suggestion only)*: macOS Unicode Hex Input (hold Option + hex), Character Viewer
+   (⌃⌘Space), Ukelele custom layout with the glyphs on the Option layer; editor/terminal ligatures
+   (Fira Code and friends already draw `->` `=>` `>=` `<=` `!=` as glyphs).
+5. *Guarantees*: display width treated as 1 (fallback to ASCII when a glyph is missing or the
+   terminal is narrow/ambiguous-width); copy-from-TUI yields ASCII (or glyphs — the (e) decision);
+   `codex glyphs` prints the table; `glyphs = off` gives pure ASCII.
+
 **Status.** proposed — awaiting the owner's confirm to lock; then folded v3.8 → built.
