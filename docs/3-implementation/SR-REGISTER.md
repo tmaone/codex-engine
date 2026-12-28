@@ -497,6 +497,12 @@ split on `:` (§10); `for x in expr` loops; ranges `1..10`.
 `PATH = ["/opt/bin"] + PATH` (session write; SR-06) · `env.PATH@chain` inspection ·
 `which("git")` / `exists(p)`.
 
-**Status.** open — awaiting the owner's confirmation and the verb names (the seed has `sort uniq
-take drop filter map group join split lines`; the gaps above are the proposal). Folds into v3.8
-§8.7 stdlib + §8.14.
+**Owner's answer (2026-12-28).** "ok agreed, these are conveniences."
+
+**Locked.** The list vocabulary above — `+` concat/prepend, append/remove_at/insert_at, `xs[a..b]`,
+first/last, reverse, flatten, zip, enumerate, any/all/find/count/index_of, sort/unique/group with
+`by =`, intersect/diff/union, fold/reduce, `each` (gated) — pure verbs returning new lists, typed
+(`List<Path>` stays `List<Path>`, `E_TYPE` on mixed elements, `E_SHAPE` on mismatch), composable in
+either order; string bridges `split`/`join`/`lines`.
+
+**Status.** agreed and locked. Folds into v3.8 (§8.7 stdlib + §8.14).
