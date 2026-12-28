@@ -126,8 +126,38 @@ are the new part and use the arrow notation.
   `!>>`, `:>>`; stated as statement-level (attached to executions).
 - Glyph symbolisation fleshed out after the remaining clarifications.
 
-**Still open.** (a) confirm `:>` / `:>>` for "both" (vs another glyph); (b) input `<` and
-here-forms in or out of scope; (c) Q4 scope — redirect of the last execution or the whole chain;
-(d) Q1 — `->` alias only (canonical `|>`; pretty `▷`) or a co-canonical spelling?
+**Owner's second response (2026-12-28).** "`:>` and `:>>` accepted, all this notation is uniform
+now. The `<` should be also solved in the same notation fashion — outputs and inputs shall be fixed
+using that notation. The redirect scope remains to be fleshed out." And on `->`: it is an explicit
+alias of the flow operator — "the triangle" — for completeness and explicitness; the user types the
+ASCII operators and the UI shows the unicode counterparts ("visually evaluated"): stylistic syntactic
+sugar; possibly also in other places.
 
-**Status.** partially agreed — awaiting (a)–(d); then agreed → folded v3.8 → built.
+**Agreed now.** Redirects complete on the arrow notation: `>` stdout · `!>` stderr · `:>` both ·
+`<` stdin; appends `>>` · `!>>` · `:>>`. `->` is an alias of `|>` (canonical ASCII `|>`, display
+`▷`). Glyph rendering: SR-03.
+**Still open.** redirect scope — last execution of the chain (shell) or the whole chain (Q4).
+
+**Status.** agreed except redirect scope; glyphs in SR-03; folded v3.8 → built.
+
+---
+
+## SR-03 — Typographic glyph layer (draft · open) (2026-12-28)
+
+**Owner's words.** "I would like the user to type the operators and these should be visually
+evaluated to the corresponding unicode counterparts so that enables stylistic syntactic sugar —
+and also perhaps other places where this can be applied as well."
+
+**Mechanism (proposal).** The canonical source text stays **ASCII** (source of truth for files,
+diffs, patches, hashing). A **glyph table** maps tokens to unicode for display only: REPL/TUI echo,
+pretty-printed help/docs, editor view; typing the unicode form is accepted and normalises back to
+ASCII; round-trip is lossless; strings/blocks/comments are never rewritten; a per-user `glyphs`
+setting (on in TUI, off in files by default).
+
+**Candidate glyph table (to decide).** `|>` / `->` → `▷` (U+25B7) · `=>` → `⇒` · `&&` → `∧` ·
+`||` → `∨` · `!` → `¬` · `!=` → `≠` · `>=` → `≥` · `<=` → `≤` · `..` → `…` · maybe `*`/`/` → `×`/`÷`.
+Redirects (`>`, `!>`, `:>`, `<`) keep ASCII (I/O arrows stay I/O).
+Open: which operators get glyphs; whether `&`/`|` (eager booleans) get a distinct glyph from
+`&&`/`||`; whether echo on by default; copy-from-TUI copies ASCII or glyph.
+
+**Status.** open — awaiting the owner's glyph choices and the on/off default.
