@@ -80,3 +80,34 @@ table, the operator typing section (`E_TYPE`), parser and evaluation tests.
 
 **Status.** agreed (Option A) — pending the SR-02 pipe-symbol reconciliation; to be folded into
 v3.8 and then built (parser + evaluator + tests).
+
+---
+
+## SR-02 — Piping and redirects (draft · open) (2026-12-28)
+
+**Owner's words.** "regarding the piping and redirects … I was thinking: `->` user entered,
+translates into `|>` (the unicode symbol) the right triangle; redirects normal [stdout] [`>`],
+the `~>` redirects error, and `:>` redirects both, so some scheme like this to capture the
+redirects, and then remains the piping … as we have already set it up with `|` but `|` is not
+boolean and will stay like this [boolean]. The piping on the other hand, in our framework and
+system could in fact since we are dealing with chains, which are inherently besides sequential or
+parallel command executions can be inherently piped as well and in fact could be expressed with the
+dot `a.x.b` notation or the `x.c.g()` notation …"
+
+**Proposal as stated.** (a) typed `->` canonicalises to the pipeline `|>` (display: the right
+triangle); (b) redirects: `>` stdout · `~>` stderr · `:>` both; (c) `|` stays the boolean (SR-01);
+(d) piping may ride on the language's existing chain/composition forms (postfix / dot).
+
+**Consultation points (see reply, 2026-12-28).** Landscape of pipes/redirects (sh family, fish,
+csh, PowerShell, Nushell, Elvish, expression languages); collisions: `&>` would clash with `&`
+(boolean), `2>` with numbers, `~` is the action prefix (§8.2 `~ident`), `|>` already defined
+(§8.3 `a |> f ≡ f(a)`), dot is structure not flow (§8.4); one flow operator recommendation;
+redirect binds at statement level.
+
+**Open questions.** Q1 is `->` an alias only or a second canonical spelling (LP-1: one face)?
+Q2 redirect set: `>` `~>` `:>` + append `>>` `~>>` `:>>` + input `<` — confirm; `~>` vs another
+stderr mark given `~ident` is the action prefix. Q3 does `|>` cover execution→execution chaining
+(executions yield cells) so no second pipe symbol exists? Q4 does a redirect apply to the last
+execution of the chain or the whole chain (shell: last; pipelines: per-command)?
+
+**Status.** open — awaiting the owner's decisions on Q1–Q4; then agreed → folded v3.8 → built.
