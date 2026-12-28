@@ -376,5 +376,14 @@ informative, not repetitive when there is no extra information.
 - **Running**: the prompt row already shows the live state glyph (SR-05 P1) in the left gutter; on
   Enter it becomes `›` and the result row shows `⧗` until done.
 
-**Status.** P1 chosen; the five-state table, the chain marks and the gutter layout proposed —
-awaiting the owner's confirmation; extra colour classes noted.
+**Owner's addition (2026-12-28).** "the right gutter can be configured to be partially switched off —
+for example, full, duration only, and off; default shall be full."
+
+**Locked settings.** `gutter.time = "full" | "duration" | "off"` (default **full**): full = time +
+duration (+ exit when non-zero, range when ≥ 60 s); duration = durations only; off = no right
+gutter (the left glyph column stays — meaning is never colour-only). Config key under the transcript
+/ echo settings of §21.15.
+
+**Status.** agreed and locked — P1, the five-state table, the chain marks, the two-gutter layout
+(left operations, right time with `full|duration|off`, default full), the extra colour classes and
+the `gutter.time` setting. Folds into v3.8 (§8 language + §21.8/§21.15 UI).
