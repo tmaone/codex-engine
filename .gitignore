@@ -37,3 +37,7 @@ scratch/
 # seed packs: built artifacts (reproducible from seeds/selections) and pinned input snapshots
 seeds/dist/
 seeds/snapshots/
+
+# background process for linguistic harvesting
+data/bg/
+
