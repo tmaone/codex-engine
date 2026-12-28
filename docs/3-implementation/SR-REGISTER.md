@@ -463,3 +463,40 @@ read; argument/bracket position unchanged (D-6 binding/projection); unset → `E
 string is a value; lower/mixed-case via `env.<name>` path; `FOO = v` → session plane;
 `env.FOO@universal = v` → persisted plane in the state store; secret-shaped names return handles.
 Folds into v3.8 (§8.2/§8.12, §10 planes).
+
+---
+
+## SR-07 — Array / list manipulation vocabulary for list-valued variables (draft · open) (2026-12-28)
+
+**Owner's words.** "in the case where vars are arrays (of paths for example) do we have adequate array
+manipulation methods, are such like these applied? Are we accounting for?"
+
+**What exists today.** `List<T>` and `Table`; §8.14 vector operations (scalar broadcast,
+equal-length pairwise, aggregates `sum mean min max count`, length mismatch `E_SHAPE`, no rank > 2);
+the seed stdlib (§8.7): `sort uniq take drop filter map len sum avg min max group join split lines`,
+`parse/render`, `glob match replace`, `which exists read`; indexing `xs[i]`; `in` membership;
+lambdas `f => …`; order-free postfix composition `xs.sort.top(10)` / `xs.filter(f => …)` /
+`xs.("fish").cpu` (§8.4); builder chains `.map(f)`/`.where(p)` (§8.13); `env.PATH` is a `List<Path>`
+split on `:` (§10); `for x in expr` loops; ranges `1..10`.
+
+**Gaps to propose** (make list ergonomics adequate for PATH-like variables):
+- construction/update (immutable, returning a new list): concat `+` (lists; also strings), append /
+  prepend, remove-at, insert-at, slice `xs[a..b]` and `xs.take(n)` / `xs.drop(n)`, `reverse`,
+  `flatten`, `zip`, `enumerate`, `first` / `last`.
+- queries: `any(p)`, `all(p)`, `find(p)`, `count(p)`, `index_of(v)`, `is_empty` (`len == 0` already),
+  `in` (exists).
+- ordering/dedupe by key: `sort(by = …)`, `unique(by = …)`, `group(by = …)`.
+- set operations: `intersect`, `diff`, `union`.
+- higher-order: `map`, `filter`, `fold`/`reduce`, `each` (for side-effecting loops, gated).
+- string bridges: `split(d)`, `join(d)`, `lines` (exists).
+- typing: `List<Path>` keeps its element type through the verbs; mixing element types is `E_TYPE`;
+  shape mismatch `E_SHAPE`; no nested broadcasting.
+
+**PATH-like examples to make the fold concrete.**
+`"/opt/bin" in PATH` · `PATH |> join(":")` · `env.PATH |> sort(by = …) |> unique` ·
+`PATH = ["/opt/bin"] + PATH` (session write; SR-06) · `env.PATH@chain` inspection ·
+`which("git")` / `exists(p)`.
+
+**Status.** open — awaiting the owner's confirmation and the verb names (the seed has `sort uniq
+take drop filter map group join split lines`; the gaps above are the proposal). Folds into v3.8
+§8.7 stdlib + §8.14.
