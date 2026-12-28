@@ -38,6 +38,12 @@ primary construct and comes next."
 
 (`I` and `II` read as `|` and `||`.)
 
+**Motivation (owner, 2026-12-28).** The `test` route — e.g. fish's `test -n … -a -z …` — is fully
+functional but does not read right: flag parameters and conditionals make the expression awkward in
+the eye and in its placement; `test` "solves the problem but not intuitively enough". The infix
+boolean operators are the primary construct: an expression should read like the thing it means,
+per LP-1.
+
 **Semantics — Option A agreed.** Doubles = shell-family short-circuit chains; singles =
 expression-language eager booleans. Truthiness per §8.3 (`null`, `false`, `0`, `""`, empty
 list/map are false). Results are Bool.
