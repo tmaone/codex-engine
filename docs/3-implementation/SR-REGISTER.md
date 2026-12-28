@@ -110,4 +110,24 @@ stderr mark given `~ident` is the action prefix. Q3 does `|>` cover execution→
 (executions yield cells) so no second pipe symbol exists? Q4 does a redirect apply to the last
 execution of the chain or the whole chain (shell: last; pipelines: per-command)?
 
-**Status.** open — awaiting the owner's decisions on Q1–Q4; then agreed → folded v3.8 → built.
+**Owner's response (2026-12-28).** "`!>` is accepted, I liked the notation, and the `>>` `!>>` appends
+is also intuitive … your reasoning and also mine I think align, we achieve the piping sort of
+already with the language itself partially; it is only the explicit redirects we may have not
+captured and so these may be utilised with the arrows notation … we will flesh out the glyph
+symbolization after the clarification." → `!>` for stderr, `>>` / `!>>` appends accepted; piping rides
+on the existing language (`|>` — values and executions — plus §8.4 postfix composition); redirects
+are the new part and use the arrow notation.
+
+**Agreed so far.**
+- Flow: `|>` is the single flow operator (value pipeline and execution→execution chaining, since
+  executions yield cells); typed `->` canonicalises to `|>` (alias); dot = structure (§8.4), not
+  flow. No second pipe symbol; `|` stays boolean (SR-01).
+- Redirects: `>` stdout, `!>` stderr, `:>` both (both proposed, `!>` accepted); append forms `>>`,
+  `!>>`, `:>>`; stated as statement-level (attached to executions).
+- Glyph symbolisation fleshed out after the remaining clarifications.
+
+**Still open.** (a) confirm `:>` / `:>>` for "both" (vs another glyph); (b) input `<` and
+here-forms in or out of scope; (c) Q4 scope — redirect of the last execution or the whole chain;
+(d) Q1 — `->` alias only (canonical `|>`; pretty `▷`) or a co-canonical spelling?
+
+**Status.** partially agreed — awaiting (a)–(d); then agreed → folded v3.8 → built.
