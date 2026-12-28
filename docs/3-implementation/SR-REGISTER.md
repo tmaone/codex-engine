@@ -206,5 +206,23 @@ they make sense to do so, and what implications may this introduce that we haven
 - **Grammar**: add `triple_string` / `raw_string` to §8.2 (`string := short | triple | raw`); the
   heredoc form `<<DELIM` is explicitly not in the grammar.
 
-**Status.** open — awaiting the owner's decision on the revised proposal (points 1–5 and the
-implications).
+**Owner's second revision (2026-12-28).** "the `"""` shall be backticks ``` ``` ``` to conform with
+markdown code sections! that is a good hint … the `<`, `<<`, `<<<` differentiation [is] one input,
+`<<` append, `<<<` herestring? `<<<` [with] ``` ``` ``` heredoc-like multi string — is this the
+idea?"
+
+**Clarification (parent, 2026-12-28).** Append belongs to outputs, not inputs: `>>` (stdout),
+`!>>` (stderr), `:>>` (both) are already agreed. In shells `<<` is the heredoc *start* (a marker,
+not append); with the closing delimiter gone there is no `<<`. The arrow map stays minimal:
+**input** `<` (file) and `<<<` (text: any string expression, inline or fenced); **output** `>`
+(file), `>>` (append), `!>`/`!>>` (stderr), `:>`/`:>>` (both). Fenced multi-line string:
+
+    cmd <<< ```\n{lines}\n```
+
+Fenced strings are the language's multi-line string literal (Markdown fence): closing fence alone on
+its line; a fence longer than any backtick run inside is allowed (Markdown rule); common indent
+stripped; interpolating `{expr}` by default (like `"…"` and like an unquoted shell heredoc), raw
+`r``` … ``` ` for literal (like the quoted delimiter); `<<<` adds the trailing newline per § (above).
+
+**Status.** open — awaiting the owner's confirmation of the backtick-fence string form, the arrow
+map (no `<<`), interpolating default + `r` raw, dedent and trailing-newline rules.
