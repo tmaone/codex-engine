@@ -347,5 +347,34 @@ comments, cell paths (exist vs unresolved), verbs (facet `@…`, action `~…`),
 slots/placeholders (ghost text already), the interpolation span `{expr}`, matching bracket depth,
 error-code token, and the "did you mean" hint.
 
-**Status.** open — awaiting the owner's choice of placement (P1/P2/P3), the state table, and the
-extra classes.
+**Owner's choice (2026-12-28).** P1 picked ("I'd pick P1 … P1 agree with you"). Symbol placement:
+not inline — **left border** = operation symbols (minimal, single-char column); **right border** =
+time-oriented (REPL input timestamp, the return with durations or only durations, time lineage);
+the **main workspace** = expressions entered and evaluated/executed. Elegant, minimalistic,
+informative, not repetitive when there is no extra information.
+
+**Layout proposal (parent, 2026-12-28) — refines §21.15's echo line into two gutters.**
+
+    ›  ls ▷ grep("x") ▷ wc(-l)                         · 12:04:31      <- input row: › + time
+    ✔  3                                                       0.42s      <- result row: glyph + duration
+
+- **Left gutter, one char** (+ space): `›` input row; on the result row the state glyph ✔ ⚠ ✖ / ⧗
+  running / ⊘ skipped; per-step marks of a chain each on their own row in the same column;
+  continuation lines of a multi-line input carry a dim `·`.
+- **Right gutter, right-aligned, dim**: the *submission time* on the input row (`· 12:04:31`);
+  the *duration* on the return row (`0.42s`); exit status only when non-zero (`· exit 1`); the end
+  clock only when the statement ran ≥ 60 s (`· 12:04:31 — 12:05:12 · 41s`). Omitted when zero-
+  valued, per §21.15.
+- **Main column**: the statement and its output; nothing else in it (no inline glyphs, no inline
+  times); the state wash/underline of P1 is the only inline colouring.
+- **Not repetitive**: a mark appears once per row and only when it carries information; an empty
+  gutter is blank space (no filler); per-step durations only when the chain has ≥ 2 steps.
+- **Widths**: left gutter fixed (2 cols incl. space); right gutter reserved 12–14 cols; collapse
+  order when narrow: right gutter (→ durations only → drop) → then left gutter stays (the state
+  must survive: meaning never colour-only).
+- **Copy** copies the main column only (the gutters are chrome).
+- **Running**: the prompt row already shows the live state glyph (SR-05 P1) in the left gutter; on
+  Enter it becomes `›` and the result row shows `⧗` until done.
+
+**Status.** P1 chosen; the five-state table, the chain marks and the gutter layout proposed —
+awaiting the owner's confirmation; extra colour classes noted.
