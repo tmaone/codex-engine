@@ -154,113 +154,57 @@ v3.8.
 
 ---
 
-## SR-04 — Heredocs and here-forms (draft · open) (2026-12-28)
+## SR-04 — Heredoc / string-input (draft · open; revised proposal) (2026-12-28)
 
-**Owner's words.** "I would [want] one uniform intuitive logic and constructs for solving the
-redirect scopes and also the heredoc'ing … here my stance is supportive, semi-compatible (wrt other
-shells) availability of the heredocing — this construct has been learned and perhaps expected
-somehow … the print construct in fish [is] very convenient and clear … but I have rarely used it
-because the heredocing had sticked from past and other shells and somehow I wouldn't like to
-introduce an entirely novel syntactic construct, but can also consider if it excells."
+**Owner's words (first).** "supportive, semi-compatible availability of the heredocing — this
+construct has been learned and perhaps expected … the print construct in fish [is] convenient but I
+have rarely used it."
 
-**Landscape.** POSIX sh/bash/zsh/ksh: `<<DELIM` (expansions active unless the delimiter is quoted),
-`<<-DELIM` (leading tabs stripped), `<<<` here-string (bash/zsh/ksh, not POSIX). fish: no heredoc —
-`printf`/`string collect` pipelines. PowerShell: here-strings `@" … "@` / `@' … '@`. Other
-languages: triple-quoted strings (Python/TOML), raw strings (Rust `r#"…"#`, C++ `R"(…)"`, Lua
-`[[…]]`), heredocs in Perl/Ruby/PHP.
+**Owner's words (revision, 2026-12-28).** "I don't like the closing delimiter — we should be
+compatible with the input notation and semantics we have defined; there should be possible inputting
+from string and from file, and also the luxurious conveniences of variable expansion if and where
+they make sense to do so, and what implications may this introduce that we haven't foreseen."
 
-**Own syntax context.** codex-lang strings interpolate with `{expr}` (§8.2, fish-style); a `.codex`
-string is multiline-capable? — not stated. Executions take stdin via CommandProxy / `stdin_path`
-(§7.3, §17.2); L2 lists `< file` redirection.
+**Revised proposal — no closing delimiter; input is a typed value or a file.**
 
-**Proposal (consultation).** Keep the learned POSIX forms, as sugar over a string value:
-`cmd <<EOF … EOF` (interpolating `{expr}`), `cmd <<'EOF' … EOF` (literal, like the shell's quoted
-delimiter), `cmd <<-EOF` (strip leading tabs), `cmd <<< "text"` (here-string). Uniform stdin set:
-`< file` · `<< … <<<` (text); the heredoc body is a value fed to stdin of the execution it follows.
-Optional in-language multiline literal `"""…"""` for a long string in an expression.
-Pitfalls to pin: closing delimiter alone on a line (tabs allowed under `<<-`); trailing newline
-included; `{` escaping inside interpolating bodies; heredoc attaches to the execution it follows
-(same scope rule as redirects); no heredoc expansion of `$VAR` (our interpolation is `{expr}`).
+1. *From file*: `cmd < path` (path-typed; §19.3 containment and read grants apply).
+2. *From string*: `cmd <<< expr` — here-string: the value is fed to stdin. A **string literal in the
+   language** is the body: `"..."` (single line, interpolating) or the new **triple-quoted
+   multiline string** `"""…"""` (interpolating, common-indent stripped); **raw** form `r"""…"""`
+   (no interpolation, no escapes). No `EOF` sentinel — the string's own delimiters close it (the
+   language's string notation, LP-1).
+3. *From the pipeline*: `text |> cmd` — the value becomes stdin per §7.6 ("lines for a list, the
+   serialised form for a map/table, raw bytes for bytes"); a string becomes its bytes.
+4. *Expansion*: the existing string interpolation `{expr}` (§8.2, fish-style) is the variable
+   expansion; literal braces escaped `\{` `\}` or use a raw string. No `$VAR`, no `$( )`, no
+   globbing or word splitting — commands are argv-only, no shell (§7.6 Safety).
+5. `<<` (POSIX heredoc) is **not** in the language; a pasted `<<EOF … EOF` is a syntax error.
+   `<<<` is the only here-form; `<` the only file redirect; `|>` the value flow.
 
-**Status.** open — awaiting the owner's decision on the proposal.
+**Implications to pin in the fold.**
+- **Trailing newline**: `<<<` appends exactly one newline if the text does not end with one (bash/ksh
+  here-string rule, so `wc -l` counts right); a string piped with `|>` is fed its exact bytes; a
+  `"""…"""` literal is exactly its content after dedent.
+- **Indentation**: `"""…"""` strips the common leading whitespace (the column of the closing `"""`
+  is the reference); `r"""…"""` keeps everything literally (no dedent) — shell `<<-` is the weak
+  form of this; no tab-only rule.
+- **Brace collisions**: JSON/code in an interpolating body needs `\{` `\}`; raw string is the easy
+  path for payloads.
+- **Delimiter inside content**: `"""` inside content is escaped `\"\"\"`; raw strings accept a run
+  of quotes (`r""""` etc.) if needed.
+- **Escapes**: in interpolating strings `\n \t \\ \" \{ \}`; in raw strings none (except the
+  closing delimiter).
+- **Expansion is typed**: `{expr}` evaluates to a value and is serialised by the string's Display
+  (string, number, bool, list → per §7.6); a value with no text form is `E_TYPE`.
+- **Safety**: interpolated data reaches stdin only, never argv (§7.6); a command that consumes
+  stdin as code (`sh <<< …`) is the caller's own choice and the exec grant stays on argv.
+- **Caps**: `exec.max_output` bounds captured stdout; add a matching input cap (e.g.
+  `exec.max_input`, default the same) and `E_BUDGET`/`E_LIMIT` when exceeded; UTF-8 for text,
+  `Bytes` may carry NUL.
+- **Shell porting gotcha**: `$VAR` and `$( )` are literal text — users write `{env.VAR}` and `|>`
+  instead; documented as an L2 difference.
+- **Grammar**: add `triple_string` / `raw_string` to §8.2 (`string := short | triple | raw`); the
+  heredoc form `<<DELIM` is explicitly not in the grammar.
 
----
-
-## SR-03 — Typographic glyph layer (proposed table · awaiting lock) (2026-12-28)
-
-**Owner's words.** "I would like the user to type the operators and these should be visually
-evaluated to the corresponding unicode counterparts so that enables stylistic syntactic sugar —
-and also perhaps other places where this can be applied as well." … "the typed should be easily
-transformed from trivial key combinations … I actually like the glyph notations, they are logical
-… let's do a full mapping of trivial keys, their typed function and the glyph representing the typed
-operations and we can agree on it and lock it."
-
-**Mechanism.** Canonical source text stays **ASCII** (files, diffs, patches, hashing). A **glyph
-table** maps tokens to unicode for display only: REPL/TUI echo, pretty-printed help/docs, editor
-view. Typing the unicode form is accepted and normalises to ASCII. Lossless round-trip; strings,
-blocks and comments are never rewritten; per-user `glyphs` setting (on in TUI, off in files).
-
-**Proposed mapping to lock** (typed → meaning → glyph):
-
-| typed | function | glyph | codepoint |
-|---|---|---|---|
-| `\|>` | pipeline / flow (values, executions) | ▷ | U+25B7 |
-| `->` | alias of `\|>` | ▷ | same flow glyph |
-| `=>` | lambda / match arm ("maps to") | ⇒ | U+21D2 |
-| `&&` | short-circuit AND (shell chain) | ∧ | U+2227 |
-| `\|\|` | short-circuit OR (shell chain) | ∨ | U+2228 |
-| `&` | eager boolean AND (both evaluated) | ⋏ | U+22CF |
-| `\|` | eager boolean OR (both evaluated) | ⋎ | U+22CE |
-| `!` | negation | ¬ | U+00AC |
-| `!=` | not equal | ≠ | U+2260 |
-| `>=` | greater-or-equal | ≥ | U+2265 |
-| `<=` | less-or-equal | ≤ | U+2264 |
-| `~=` | regex pattern match | ≃ | U+2243 |
-| `!~` | negated pattern match | ≄ | U+2244 |
-| `..` | range `1..10` | ‥ | U+2025 (two-dot leader) |
-| `in` | membership | ∈ | U+2208 |
-| `==` | equality | ≡ | U+2261 |
-| `=` | assignment (`let x = …`) | ≔ | U+2254 (optional) |
-
-Deliberately **not** glyphed (ambiguity with other token families): `/` (regex literal delimiters),
-`%` (Percent type `40%`, modulo), `*` (glob literal), `^`, `//`, `@`, `.` (path lookup), redirects
-`> !> :> <` (I/O arrows stay I/O).
-
-**Open decisions.** (a) confirm the table above; (b) whether `==` / `=` get glyphs or stay ASCII;
-(c) `and` / `or` / `not` keywords (listed in §7.11 math) — aliases, dropped in §8, or also glyphed;
-(d) echo-on-by-default in TUI; (e) what copy-from-TUI yields (ASCII or glyphs).
-
-**Input-method proposal (how the glyph is obtained from easy keys).** The user never has to type
-unicode: every glyph has an ASCII spelling that is the same token (normalised by the lexer).
-
-1. *Primary — ASCII aliases* (in the table): `->` or `|>` → ▷ (prefer `->`: no Shift), `=>` → ⇒,
-   `&&` → ∧, `||` → ∨, `&` → ⋏, `|` → ⋎, `!` → ¬, `!=` → ≠, `>=` → ≥, `<=` → ≤, `~=` → ≃, `!~` → ≄,
-   `..` → ‥, `in` → ∈, `==` → ≡, `=` → ≔.
-2. *Keyword aliases* for the expensive-to-type glyphs: `and` → ∧, `or` → ∨, `not` → ¬, `in` → ∈
-   (typing words instead of shift combinations).
-3. *REPL/TUI compose*: LaTeX-style names accepted in the interactive line editor, tab-completed and
-   normalised to ASCII: `\to` / `\triangleright`, `\land`, `\lor`, `\lnot`, `\ne`, `\ge`,
-   `\le`, `\simeq`, `\in`, `\cdots`; plus a glyph palette listing the table with insert.
-4. *System layer (suggestion only)*: macOS Unicode Hex Input (hold Option + hex), Character Viewer
-   (⌃⌘Space), Ukelele custom layout with the glyphs on the Option layer; editor/terminal ligatures
-   (Fira Code and friends already draw `->` `=>` `>=` `<=` `!=` as glyphs).
-5. *Guarantees*: display width treated as 1 (fallback to ASCII when a glyph is missing or the
-   terminal is narrow/ambiguous-width); copy-from-TUI yields ASCII (or glyphs — the (e) decision);
-   `codex glyphs` prints the table; `glyphs = off` gives pure ASCII.
-
-**Owner's lock (2026-12-28).** "I agree and yes they [`==`, `=`] get glyphs to make all that logical
-components distinguishable … the default assumption [is] the mapped glyphs. These can be pasted into
-the REPL as glyphs or the typed counterparts regardless; internally they are translated to the
-semantics of what they mean so we don't care … an option to copy typed or copy as denoted depending
-on what the user sets … the default setting is also meant to keep users mildly attached to the REPL,
-to motivate them to use and learn the system."
-
-**Locked decisions.** (a) the mapping table is locked, including `==` → ≡ and `=` → ≔. (b) Default
-copy = **glyphs** (as denoted); a setting `copy = glyphs | typed` gives ASCII for pasting into an
-external editor; pasted glyphs or typed forms are both accepted and normalised. (c) `and`/`or`/`not`/
-`in` are the keyword aliases (∧ ∨ ¬ ∈). (d) REPL/TUI echo shows glyphs by default; `glyphs = off`
-falls back to ASCII. (e) Rationale recorded: the glyph default is deliberate — it is the REPL's
-face and keeps the user close to it; the typed copy is the escape hatch for external editors.
-
-**Status.** agreed and locked. Folds into v3.8 with SR-01 and SR-02 (redirect scope still open in
-SR-02).
+**Status.** open — awaiting the owner's decision on the revised proposal (points 1–5 and the
+implications).
