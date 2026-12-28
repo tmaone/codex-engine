@@ -142,22 +142,48 @@ sugar; possibly also in other places.
 
 ---
 
-## SR-03 — Typographic glyph layer (draft · open) (2026-12-28)
+## SR-03 — Typographic glyph layer (proposed table · awaiting lock) (2026-12-28)
 
 **Owner's words.** "I would like the user to type the operators and these should be visually
 evaluated to the corresponding unicode counterparts so that enables stylistic syntactic sugar —
-and also perhaps other places where this can be applied as well."
+and also perhaps other places where this can be applied as well." … "the typed should be easily
+transformed from trivial key combinations … I actually like the glyph notations, they are logical
+… let's do a full mapping of trivial keys, their typed function and the glyph representing the typed
+operations and we can agree on it and lock it."
 
-**Mechanism (proposal).** The canonical source text stays **ASCII** (source of truth for files,
-diffs, patches, hashing). A **glyph table** maps tokens to unicode for display only: REPL/TUI echo,
-pretty-printed help/docs, editor view; typing the unicode form is accepted and normalises back to
-ASCII; round-trip is lossless; strings/blocks/comments are never rewritten; a per-user `glyphs`
-setting (on in TUI, off in files by default).
+**Mechanism.** Canonical source text stays **ASCII** (files, diffs, patches, hashing). A **glyph
+table** maps tokens to unicode for display only: REPL/TUI echo, pretty-printed help/docs, editor
+view. Typing the unicode form is accepted and normalises to ASCII. Lossless round-trip; strings,
+blocks and comments are never rewritten; per-user `glyphs` setting (on in TUI, off in files).
 
-**Candidate glyph table (to decide).** `|>` / `->` → `▷` (U+25B7) · `=>` → `⇒` · `&&` → `∧` ·
-`||` → `∨` · `!` → `¬` · `!=` → `≠` · `>=` → `≥` · `<=` → `≤` · `..` → `…` · maybe `*`/`/` → `×`/`÷`.
-Redirects (`>`, `!>`, `:>`, `<`) keep ASCII (I/O arrows stay I/O).
-Open: which operators get glyphs; whether `&`/`|` (eager booleans) get a distinct glyph from
-`&&`/`||`; whether echo on by default; copy-from-TUI copies ASCII or glyph.
+**Proposed mapping to lock** (typed → meaning → glyph):
 
-**Status.** open — awaiting the owner's glyph choices and the on/off default.
+| typed | function | glyph | codepoint |
+|---|---|---|---|
+| `\|>` | pipeline / flow (values, executions) | ▷ | U+25B7 |
+| `->` | alias of `\|>` | ▷ | same flow glyph |
+| `=>` | lambda / match arm ("maps to") | ⇒ | U+21D2 |
+| `&&` | short-circuit AND (shell chain) | ∧ | U+2227 |
+| `\|\|` | short-circuit OR (shell chain) | ∨ | U+2228 |
+| `&` | eager boolean AND (both evaluated) | ⋏ | U+22CF |
+| `\|` | eager boolean OR (both evaluated) | ⋎ | U+22CE |
+| `!` | negation | ¬ | U+00AC |
+| `!=` | not equal | ≠ | U+2260 |
+| `>=` | greater-or-equal | ≥ | U+2265 |
+| `<=` | less-or-equal | ≤ | U+2264 |
+| `~=` | regex pattern match | ≃ | U+2243 |
+| `!~` | negated pattern match | ≄ | U+2244 |
+| `..` | range `1..10` | ‥ | U+2025 (two-dot leader) |
+| `in` | membership | ∈ | U+2208 |
+| `==` | equality | ≡ | U+2261 |
+| `=` | assignment (`let x = …`) | ≔ | U+2254 (optional) |
+
+Deliberately **not** glyphed (ambiguity with other token families): `/` (regex literal delimiters),
+`%` (Percent type `40%`, modulo), `*` (glob literal), `^`, `//`, `@`, `.` (path lookup), redirects
+`> !> :> <` (I/O arrows stay I/O).
+
+**Open decisions.** (a) confirm the table above; (b) whether `==` / `=` get glyphs or stay ASCII;
+(c) `and` / `or` / `not` keywords (listed in §7.11 math) — aliases, dropped in §8, or also glyphed;
+(d) echo-on-by-default in TUI; (e) what copy-from-TUI yields (ASCII or glyphs).
+
+**Status.** proposed — awaiting the owner's confirm to lock; then folded v3.8 → built.
