@@ -283,3 +283,69 @@ fenced = multiline interpolating, `r`-prefix = raw, `'…'` = glob literal (D-3)
 
 **Status.** agreed (locked). Folds into v3.8 with SR-01, SR-02 (scope: consultation (iii) — per-step
 redirect + block for a group, awaiting the owner's nod), SR-03.
+
+---
+
+## SR-05 — Syntax highlighting and live validation colouring (draft · open) (2026-12-28)
+
+**Owner's words.** "syntax highlighting that will accompany the autocompletions … on the evaluation of
+the completed statement but also the written statement as it is entered — this should be mildly
+confirmed or mildly not confirmed … neither confirmed nor not confirmed shall not be permitted in
+the first place … pastel tone green for validity, pastel red-ish for invalidity … pastel white-ish
+to indicate that it is undefined but will be defined … pastel gray-ish … if defined that way may
+somehow fail in the intended aspect, be it scoped or posed differently to achieve the intention …
+the colours should be mild not harsh … another candidate set is the colour-tone of the theme to
+match … the colour-coded annotations shall be there for sure … contexts and aspects I may have
+missed that can be colour-coded as well, such as strings … the chains shall be colour-coded, pre-
+evaluation and post-evaluation, TUI and REPL, so we can see what went wrong … two kinds of wrong:
+a wrong command/execution/chain/macro return status, or wrong in the wiring of the chains — the
+status may have been zero but the intended outcome not reached … consistency so it does not look
+like a circus … the statement appended in the TUI/REPL scroll as syntax highlighted, and the
+responses after it also colour-annotated."
+
+**Existing ground in the spec.** §21.8 themes: semantic role tokens `ok warn err info muted accent`;
+`[ui.syntax]` tree-sitter scope → token; rule that **meaning is never carried by colour alone**
+(NFR21/W6); `NO_COLOR` → monochrome where glyph and weight carry meaning; contrast linter WCAG AA.
+§21 UI glyphs ok/warn/err/stale. §34 §14 `opoutcome/1` outcome contract (status + intermediates +
+postcondition) — the basis of "wrong wiring with status 0". Diagnostics: error codes (`E_TYPE`,
+`E_BUDGET`, …) with spans.
+
+**Two orthogonal layers (proposal).** (A) *token class* — what a token is: keyword, string, fenced
+string, number/size/duration, regex, glob literal, comment, cell path, verb, operator/glyph
+operator, facet `@…`, switch, slot placeholder, interpolation `{expr}`; from `[ui.syntax]` (stable
+per theme). (B) *statement state* — how the statement stands right now: valid / incomplete /
+undefined-yet / doubtful / invalid — derived from the theme roles as a **soft ladder**
+(`mix(role, bg, ~0.55)`): ok-green, err-red, info (bright neutral), warn (amber), muted (grey).
+Every state also carries a **gutter glyph** so colour is never the only carrier
+(✔ / … / ◌ / ⚠ / ✖).
+
+| state | role (soft) | glyph | meaning | example |
+|---|---|---|---|---|
+| valid | `ok` | ✔ | parses, resolves, type-checks: Enter will be accepted | `ls ▷ grep("x") ▷ wc(-l)` |
+| incomplete | `info` | … | a valid prefix, waiting for more (slot, operator, closing fence) | `ls ▷ ` · `grep(` |
+| undefined-yet | `info` bright | ◌ | name not yet defined but will be (forward ref, lazily derived cell) | `let a = b + 1` with `let b` later in the block |
+| doubtful | `warn` | ⚠ | defined and runnable, but goes against the intent (dead right side, verb that accepts another kind, scope/domain mismatch) | `0 && rm(x)` · `ls ▷ cpu()` |
+| invalid | `err` | ✖ | cannot be accepted as written (syntax, unknown name, type, arity) | `ls ▷ nosuchverb()` |
+
+**Colouring placements (options).**
+- **P1 — tint + mark** (recommended): token classes keep `[ui.syntax]`; state shows as a gutter glyph +
+  a soft background wash of the input line + the offending span underlined in the state colour.
+- **P2 — whole-line pastel**: the typed text takes the state colour (tokens muted to weight/style);
+  closest to the first idea; costs the token classes while typing.
+- **P3 — theme ladder only**: no extra colours — state = a tone of the theme role of the class
+  (keyword/verb spans get the state tone; everything else stays). Most consistent visually, least
+  legible state at a glance.
+
+**Chains pre/post evaluation.** Pre: the echo of the chain with syntax classes, each step its own
+span, live state per step. Post: per-step status marks — `✔` status 0, `✖` status ≠ 0, `⊘` skipped
+(short-circuit), `⧗` running — plus a second mark for the outcome contract: `⚠ outcome` when status 0
+but the postcondition/intermediate check (`opoutcome/1`) did not hold ("right status, wrong wiring").
+Diagnostics follow in the scroll with code + span + hint.
+
+**Proposed extra colour-coded classes (beyond the owner's list).** strings/numbers/regex/glob,
+comments, cell paths (exist vs unresolved), verbs (facet `@…`, action `~…`), glyph operators,
+slots/placeholders (ghost text already), the interpolation span `{expr}`, matching bracket depth,
+error-code token, and the "did you mean" hint.
+
+**Status.** open — awaiting the owner's choice of placement (P1/P2/P3), the state table, and the
+extra classes.
