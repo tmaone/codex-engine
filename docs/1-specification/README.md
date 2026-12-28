@@ -5,7 +5,7 @@ design conversation, its turn-by-turn analysis and requirements register, the ba
 the chapters cite, the inspiration material, the review rounds, and the specification editions
 themselves (at this folder's root, newest last in the table below).
 
-**The specification** is `codex-engine-spec-v3.8.md` (Edition 3.8). Earlier editions are kept for
+**The specification** is `codex-engine-spec-v3.9.md` (Edition 3.9). Earlier editions are kept for
 diffing. Subtasks sit in numbered folders in the order they feed the spec:
 
 | Folder | Holds | Feeds |
@@ -90,7 +90,8 @@ questions the roadmap asks) is a separate, self-contained set at `docs/2-researc
 | `1-specification/codex-engine-spec-v2.6.md` | the previous iteration (Edition 2.6, round-15 model runtime, learning and soft memory tiers) | you want to diff against the prior edition |
 | `1-specification/codex-engine-spec-v3.0.md` | the previous iteration (Edition 3.0, implementation research folded) | you want to diff against the prior edition |
 | `1-specification/codex-engine-spec-v3.1.md` | the previous iteration (Edition 3.1, round 17 program surface: §32, Annex P) | you want to diff against an older review |
-| `1-specification/codex-engine-spec-v3.8.md` | **The specification, Edition 3.8, for review** — Edition 3.7.1 + CN-01 / 2-R87 (learned compositions, protocol 36): §31.13 compositions — context-keyed, evidence-backed bindings (lexicon, pref, default, hint, filter, deny/confirm guard, workflow), captured context signature, no learned allow, consultation k ≤ 3; §22.2 fields | you want the current design |
+| `1-specification/codex-engine-spec-v3.9.md` | **The specification, Edition 3.9, for review** — Edition 3.8 + SR-01…SR-07 (language requests folded): boolean chains, flow/redirects, glyph layer, fenced multiline string, live validation colouring + transcript gutters, capitalised env literals + universal plane, list vocabulary | you want the current design |
+| `1-specification/codex-engine-spec-v3.8.md` | the previous iteration (Edition 3.8, learned compositions §31.13) — Edition 3.7.1 + CN-01 / 2-R87 (learned compositions, protocol 36): §31.13 compositions — context-keyed, evidence-backed bindings (lexicon, pref, default, hint, filter, deny/confirm guard, workflow), captured context signature, no learned allow, consultation k ≤ 3; §22.2 fields | you want the current design |
 | `1-specification/codex-engine-spec-v3.7.1.md` | the previous iteration (Edition 3.7.1, 2-R78–2-R80 capability censuses) — Edition 3.7 + 2-R78–2-R80 (Annex V: the development and engine capability censuses and the five-domain summary in §34.14–§34.16, the runtime capability query `probes/runtime/capability.py` with its 76-case eval and paraphrase lexicon in §34.17; errata list at §V.3) | you are reviewing the design |
 | `1-specification/codex-engine-spec-v3.7.md` | the previous iteration (Edition 3.7, rounds 23–24: §33 the knowledge root with the claim ledger and 17 T7 adapters, §34 capability accounting with levels L0–L3 and the 51-class system landscape, §32.12 the lingual vendor, the VM snapshot pipeline, sub-command cards) | you want to diff against the prior edition |
 | `1-specification/codex-engine-spec-v3.6.md` | the previous iteration (Edition 3.6, rounds 18–22: engine pin and knob profile, ladder closed, extraction pipeline 23, graph 24, both adapters closed no-go) | you want to diff against the prior edition |

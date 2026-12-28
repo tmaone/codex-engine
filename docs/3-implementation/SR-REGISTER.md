@@ -1,7 +1,7 @@
 # SR — specification requests register
 
 Owner-issued specification requests (SR) are **global project specifications**: each is recorded
-here, folded into the spec edition (next cut v3.8) and into the protocols it touches, and is
+here, folded into the spec edition (folded: v3.9) and into the protocols it touches, and is
 implicitly to be implemented. One entry per SR: id, date, owner's words (verbatim), formal reading,
 what it changes (spec § / protocol §), status (open · agreed · folded · built).
 
@@ -78,8 +78,7 @@ decide in SR-02).
 §8.7 shell compatibility levels (`&&`/`||` move to L1 as first-class operators), the precedence
 table, the operator typing section (`E_TYPE`), parser and evaluation tests.
 
-**Status.** agreed (Option A) — pending the SR-02 pipe-symbol reconciliation; to be folded into
-v3.8 and then built (parser + evaluator + tests).
+**Status.** folded in v3.9 (§8.2 grammar, §8.3 semantics, §8.7 levels); pending build (parser + evaluator + tests).
 
 ---
 
@@ -149,8 +148,87 @@ group. Proposal: adopt (iii) — the shell rule for steps, and a block with a re
 "whole group" form; a redirect on a mid-chain step diverts that step's stream and nothing passes on
 (the chain should end there); `:>` interleaves both streams into one file.
 
-**Status.** agreed except redirect scope (Q4, proposal above); glyphs in SR-03 (locked). Folds into
-v3.8.
+**Status.** folded in v3.9 (§8.2, §8.3: per-step redirect, block group; glyphs SR-03) — redirect scope folded as the consultation's proposal (iii), per-step + block group.
+
+---
+
+## SR-03 — Typographic glyph layer (proposed table · awaiting lock) (2026-12-28)
+
+**Owner's words.** "I would like the user to type the operators and these should be visually
+evaluated to the corresponding unicode counterparts so that enables stylistic syntactic sugar —
+and also perhaps other places where this can be applied as well." … "the typed should be easily
+transformed from trivial key combinations … I actually like the glyph notations, they are logical
+… let's do a full mapping of trivial keys, their typed function and the glyph representing the typed
+operations and we can agree on it and lock it."
+
+**Mechanism.** Canonical source text stays **ASCII** (files, diffs, patches, hashing). A **glyph
+table** maps tokens to unicode for display only: REPL/TUI echo, pretty-printed help/docs, editor
+view. Typing the unicode form is accepted and normalises to ASCII. Lossless round-trip; strings,
+blocks and comments are never rewritten; per-user `glyphs` setting (on in TUI, off in files).
+
+**Proposed mapping to lock** (typed → meaning → glyph):
+
+| typed | function | glyph | codepoint |
+|---|---|---|---|
+| `\|>` | pipeline / flow (values, executions) | ▷ | U+25B7 |
+| `->` | alias of `\|>` | ▷ | same flow glyph |
+| `=>` | lambda / match arm ("maps to") | ⇒ | U+21D2 |
+| `&&` | short-circuit AND (shell chain) | ∧ | U+2227 |
+| `\|\|` | short-circuit OR (shell chain) | ∨ | U+2228 |
+| `&` | eager boolean AND (both evaluated) | ⋏ | U+22CF |
+| `\|` | eager boolean OR (both evaluated) | ⋎ | U+22CE |
+| `!` | negation | ¬ | U+00AC |
+| `!=` | not equal | ≠ | U+2260 |
+| `>=` | greater-or-equal | ≥ | U+2265 |
+| `<=` | less-or-equal | ≤ | U+2264 |
+| `~=` | regex pattern match | ≃ | U+2243 |
+| `!~` | negated pattern match | ≄ | U+2244 |
+| `..` | range `1..10` | ‥ | U+2025 (two-dot leader) |
+| `in` | membership | ∈ | U+2208 |
+| `==` | equality | ≡ | U+2261 |
+| `=` | assignment (`let x = …`) | ≔ | U+2254 (optional) |
+
+Deliberately **not** glyphed (ambiguity with other token families): `/` (regex literal delimiters),
+`%` (Percent type `40%`, modulo), `*` (glob literal), `^`, `//`, `@`, `.` (path lookup), redirects
+`> !> :> <` (I/O arrows stay I/O).
+
+**Open decisions.** (a) confirm the table above; (b) whether `==` / `=` get glyphs or stay ASCII;
+(c) `and` / `or` / `not` keywords (listed in §7.11 math) — aliases, dropped in §8, or also glyphed;
+(d) echo-on-by-default in TUI; (e) what copy-from-TUI yields (ASCII or glyphs).
+
+**Input-method proposal (how the glyph is obtained from easy keys).** The user never has to type
+unicode: every glyph has an ASCII spelling that is the same token (normalised by the lexer).
+
+1. *Primary — ASCII aliases* (in the table): `->` or `|>` → ▷ (prefer `->`: no Shift), `=>` → ⇒,
+   `&&` → ∧, `||` → ∨, `&` → ⋏, `|` → ⋎, `!` → ¬, `!=` → ≠, `>=` → ≥, `<=` → ≤, `~=` → ≃, `!~` → ≄,
+   `..` → ‥, `in` → ∈, `==` → ≡, `=` → ≔.
+2. *Keyword aliases* for the expensive-to-type glyphs: `and` → ∧, `or` → ∨, `not` → ¬, `in` → ∈
+   (typing words instead of shift combinations).
+3. *REPL/TUI compose*: LaTeX-style names accepted in the interactive line editor, tab-completed and
+   normalised to ASCII: `\to` / `\triangleright`, `\land`, `\lor`, `\lnot`, `\ne`, `\ge`,
+   `\le`, `\simeq`, `\in`, `\cdots`; plus a glyph palette listing the table with insert.
+4. *System layer (suggestion only)*: macOS Unicode Hex Input (hold Option + hex), Character Viewer
+   (⌃⌘Space), Ukelele custom layout with the glyphs on the Option layer; editor/terminal ligatures
+   (Fira Code and friends already draw `->` `=>` `>=` `<=` `!=` as glyphs).
+5. *Guarantees*: display width treated as 1 (fallback to ASCII when a glyph is missing or the
+   terminal is narrow/ambiguous-width); copy-from-TUI yields ASCII (or glyphs — the (e) decision);
+   `codex glyphs` prints the table; `glyphs = off` gives pure ASCII.
+
+**Owner's lock (2026-12-28).** "I agree and yes they [`==`, `=`] get glyphs to make all that logical
+components distinguishable … the default assumption [is] the mapped glyphs. These can be pasted into
+the REPL as glyphs or the typed counterparts regardless; internally they are translated to the
+semantics of what they mean so we don't care … an option to copy typed or copy as denoted depending
+on what the user sets … the default setting is also meant to keep users mildly attached to the REPL,
+to motivate them to use and learn the system."
+
+**Locked decisions.** (a) the mapping table is locked, including `==` → ≡ and `=` → ≔. (b) Default
+copy = **glyphs** (as denoted); a setting `copy = glyphs | typed` gives ASCII for pasting into an
+external editor; pasted glyphs or typed forms are both accepted and normalised. (c) `and`/`or`/`not`/
+`in` are the keyword aliases (∧ ∨ ¬ ∈). (d) REPL/TUI echo shows glyphs by default; `glyphs = off`
+falls back to ASCII. (e) Rationale recorded: the glyph default is deliberate — it is the REPL's
+face and keeps the user close to it; the typed copy is the escape hatch for external editors.
+
+**Status.** folded in v3.9 (§8.2 glyph note; §21.8).
 
 ---
 
@@ -281,8 +359,7 @@ prime input construct**: `< path` file → stdin (path-typed, containment), mirr
 heredoc, no here-string: `<<`, `<<<` dropped. (6) String family: `"…"` interpolating single line,
 fenced = multiline interpolating, `r`-prefix = raw, `'…'` = glob literal (D-3).
 
-**Status.** agreed (locked). Folds into v3.8 with SR-01, SR-02 (scope: consultation (iii) — per-step
-redirect + block for a group, awaiting the owner's nod), SR-03.
+**Status.** folded in v3.9 (§8.2 fenced string; §8.3; §7.6 Str→stdin; REPL/CLI continuation in §8.2).
 
 ---
 
@@ -384,9 +461,7 @@ duration (+ exit when non-zero, range when ≥ 60 s); duration = durations only;
 gutter (the left glyph column stays — meaning is never colour-only). Config key under the transcript
 / echo settings of §21.15.
 
-**Status.** agreed and locked — P1, the five-state table, the chain marks, the two-gutter layout
-(left operations, right time with `full|duration|off`, default full), the extra colour classes and
-the `gutter.time` setting. Folds into v3.8 (§8 language + §21.8/§21.15 UI).
+**Status.** folded in v3.9 (§21.8 validation colours + P1; §21.15 two gutters + `gutter.time`).
 
 ---
 
@@ -458,11 +533,7 @@ persistence … not persisted independently but together with what we are using 
   daemon → agent|shell → **universal** → session → node. (A persisted value is a sticky session
   value: below `session`, above everything external; explicit `@session`/node overlay win.)
 
-**Status.** agreed (locked) — SR-06: bare `ENV_IDENT` in expression position = `env.<NAME>` typed
-read; argument/bracket position unchanged (D-6 binding/projection); unset → `E_ENV_UNSET`; empty
-string is a value; lower/mixed-case via `env.<name>` path; `FOO = v` → session plane;
-`env.FOO@universal = v` → persisted plane in the state store; secret-shaped names return handles.
-Folds into v3.8 (§8.2/§8.12, §10 planes).
+**Status.** folded in v3.9 (§8.2/§8.3; §10.1 universal plane; precedence).
 
 ---
 
@@ -505,7 +576,7 @@ first/last, reverse, flatten, zip, enumerate, any/all/find/count/index_of, sort/
 (`List<Path>` stays `List<Path>`, `E_TYPE` on mixed elements, `E_SHAPE` on mismatch), composable in
 either order; string bridges `split`/`join`/`lines`.
 
-**Status.** agreed and locked. Folds into v3.8 (§8.7 stdlib + §8.14).
+**Status.** folded in v3.9 (§8.7 list vocabulary; §8.14).
 
 ---
 

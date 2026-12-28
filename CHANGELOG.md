@@ -16,6 +16,16 @@ iterations; the software version starts at M0.
 - **`docs/1-specification/codex-engine-spec-v3.8.md`** — Edition 3.8: §31.13 Compositions; §22.2 `context_sig`/
   `chosen_resolution`; §31.2 never-labels; §31.3 `comp` row. SR-01…SR-07 still pending for the next fold.
 
+## [3.9] — 2026-12-28 — SR-01…SR-07 folded (language requests)
+
+- **`docs/1-specification/codex-engine-spec-v3.9.md`** — Edition 3.9 (built from v3.8): §8.2 grammar + §8.3 semantics for the boolean operators
+  (`&`/`|` eager; `&&`/`||` shell chains; precedence), the redirects (`>` `>>` `!>` `!>>` `:>` `:>>` `<`; per-step, block group) and the `->` alias;
+  the glyph layer (ASCII canonical, display glyphs, keyword/LaTeX aliases, `copy = glyphs|typed`, `glyphs = off`); the fenced multiline string
+  (``` ``` ```, dedent, interpolation, `r` raw) with REPL/CLI continuation, no heredoc/here-string; §7.6 a Str piped = its UTF-8 bytes;
+  §8.3 env reads (bare `ENV_IDENT` = `env.<NAME>`, `E_ENV_UNSET`, empty is a value, secret handles, `FOO = v` → session plane); §10.1 the
+  `universal` plane; §8.7/§8.14 the list vocabulary; §21.8 validation colours (five states, P1) and §21.15 the two-gutter transcript + `gutter.time`.
+- **`docs/3-implementation/SR-REGISTER.md`** — SR-01…SR-07 marked folded; SR-03 section restored.
+
 ## [unreleased] — graph protocol + deterministic prototype (step F1)
 
 - **`docs/3-implementation/24-program-graph-protocol.md`** (v0.1) — ProgramGraph design: node types
