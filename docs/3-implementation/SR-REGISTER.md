@@ -138,7 +138,51 @@ sugar; possibly also in other places.
 `▷`). Glyph rendering: SR-03.
 **Still open.** redirect scope — last execution of the chain (shell) or the whole chain (Q4).
 
-**Status.** agreed except redirect scope (Q4); glyphs in SR-03 (locked). Folds into v3.8.
+**Redirect scope — consultation (2026-12-28).** Shells: a redirection attaches to the simple command
+it follows (POSIX left-to-right; `a | b > f` redirects `b` only; compounds `{ …; } > f` / `( … ) > f`
+redirect the whole group; `exec > f` is shell-global). In codex-lang a chain has **one output** (the
+last step's value: intermediate outputs are the data passed on, not printed). Candidate scopes:
+(i) *per step* (shell rule; redirect follows the step it belongs to; final redirect = chain output);
+(ii) *chain scope by rule* (a final redirect always means the chain's visible output — same thing,
+given one output); (iii) *both explicitly*: per-step redirect + a group block `{ … } > f` for a whole
+group. Proposal: adopt (iii) — the shell rule for steps, and a block with a redirect as the uniform
+"whole group" form; a redirect on a mid-chain step diverts that step's stream and nothing passes on
+(the chain should end there); `:>` interleaves both streams into one file.
+
+**Status.** agreed except redirect scope (Q4, proposal above); glyphs in SR-03 (locked). Folds into
+v3.8.
+
+---
+
+## SR-04 — Heredocs and here-forms (draft · open) (2026-12-28)
+
+**Owner's words.** "I would [want] one uniform intuitive logic and constructs for solving the
+redirect scopes and also the heredoc'ing … here my stance is supportive, semi-compatible (wrt other
+shells) availability of the heredocing — this construct has been learned and perhaps expected
+somehow … the print construct in fish [is] very convenient and clear … but I have rarely used it
+because the heredocing had sticked from past and other shells and somehow I wouldn't like to
+introduce an entirely novel syntactic construct, but can also consider if it excells."
+
+**Landscape.** POSIX sh/bash/zsh/ksh: `<<DELIM` (expansions active unless the delimiter is quoted),
+`<<-DELIM` (leading tabs stripped), `<<<` here-string (bash/zsh/ksh, not POSIX). fish: no heredoc —
+`printf`/`string collect` pipelines. PowerShell: here-strings `@" … "@` / `@' … '@`. Other
+languages: triple-quoted strings (Python/TOML), raw strings (Rust `r#"…"#`, C++ `R"(…)"`, Lua
+`[[…]]`), heredocs in Perl/Ruby/PHP.
+
+**Own syntax context.** codex-lang strings interpolate with `{expr}` (§8.2, fish-style); a `.codex`
+string is multiline-capable? — not stated. Executions take stdin via CommandProxy / `stdin_path`
+(§7.3, §17.2); L2 lists `< file` redirection.
+
+**Proposal (consultation).** Keep the learned POSIX forms, as sugar over a string value:
+`cmd <<EOF … EOF` (interpolating `{expr}`), `cmd <<'EOF' … EOF` (literal, like the shell's quoted
+delimiter), `cmd <<-EOF` (strip leading tabs), `cmd <<< "text"` (here-string). Uniform stdin set:
+`< file` · `<< … <<<` (text); the heredoc body is a value fed to stdin of the execution it follows.
+Optional in-language multiline literal `"""…"""` for a long string in an expression.
+Pitfalls to pin: closing delimiter alone on a line (tabs allowed under `<<-`); trailing newline
+included; `{` escaping inside interpolating bodies; heredoc attaches to the execution it follows
+(same scope rule as redirects); no heredoc expansion of `$VAR` (our interpolation is `{expr}`).
+
+**Status.** open — awaiting the owner's decision on the proposal.
 
 ---
 
