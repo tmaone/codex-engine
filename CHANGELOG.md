@@ -37,6 +37,11 @@ iterations; the software version starts at M0.
 - **`docs/1-specification/codex-engine-spec-v3.11.md`** — Edition 3.11: §7.10 `ctx.loc` (graph dots / fs slashes), `ctx.prev`, `ctx.stack`; §8.10 the active domain of T4 = the root domain of the location and its contextual verbs; §21.4 the view pane as a tree with collapsed **shape hints** (`N kids · {grandchild sample}`), depth 2, keys; §21.7 `loc` segment; §21.13.2 glyph rows `▦` graph / `▸` fs (ascii `g`/`f`); §21.15 echo location prefix; §21.20 the cursor and the REPL multi-line prompt block.
 - **`docs/3-implementation/SR-REGISTER.md`** — SR-09 folded.
 
+## [3.12] — 2026-12-28 — the user layer: profiles, lineage, export/import (SR-10)
+
+- **`docs/3-implementation/38-user-layer-protocol.md`** (v0.1) — the profile object, kinds, lineage, what travels and what never, export/import plan through the write gate, settings, user domains.
+- **`docs/1-specification/codex-engine-spec-v3.12.md`** — Edition 3.12: new §36 (profiles; default everything, sessions/learned opt-in; `{secret: NAME}` references; deterministic export; import validate→plan→apply; nothing executes, triggers disabled; one active profile; `codex profile` verbs); §7.12 the `user` root with declarative resolvers; §6.3 profiles dir.
+
 ## [unreleased] — graph protocol + deterministic prototype (step F1)
 
 - **`docs/3-implementation/24-program-graph-protocol.md`** (v0.1) — ProgramGraph design: node types

@@ -745,7 +745,17 @@ kind/ref/at/by, derived_from, supersedes) + `codex profile diff|show|why|export|
 tag`. Precedence: platform layers → user layer (profile) → session (§7.8's `user` layer, unchanged).
 Decisions: name (profile), default content set, triggers travel disabled, opt-ins, stacking.
 
-**Status.** open — awaiting the owner's decisions; then protocol + fold (a new §36 chapter).
+**Owner's answers (2026-12-28).** (1) name **profile** agreed. (2) default = everything included;
+sessions opt-in (not suggested for git, doable), learned opt-in (host-bound; for an exact
+reproduction after a reformat); set once and remembered, explicit opt-out later. (3) triggers
+imported but disabled. (4) opt-in yes. (5) one active `default` profile always assumed unless
+another is named (`profile.active = "my-profile"`); import merges into the active profile unless an
+explicit profile is named. (6) user domains — owner asks for the most sensible accommodating
+solution (his assumption: a user sub-domain from our domain concept) → **the `user` root** with
+declarative `fs-tree` / `document` / `map` resolvers, no code. (7) no embedded git.
+
+**Status.** folded in v3.12 — new chapter §36 (profiles, lineage, export/import, the `user` root);
+§7.12 `user` root paragraph; §6.3 profiles dir. Protocol 38 v0.1.
 
 ---
 

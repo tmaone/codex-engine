@@ -51,6 +51,7 @@ consolidated report, §1.4).
 | `35-seed-universe-protocol.md` | seed universe: seed pack format, the family/host/`all`/superpack set, install-time fetch and verification |
 | `36-learned-compositions-protocol.md` | learned compositions (v0.1, folded in v3.8 as §31.13): the `comp` record, captured context signature, seven dispositions (no learned allow), labels/witnesses, lifecycle, consultation block k ≤ 3, evaluation |
 | `37-prompt-synthesis-protocol.md` | prompt synthesis (v0.1, folded in v3.10 as §35): PromptPlan record, ten blocks, precedence, six modes, budgets, contracts, security, versions, gate, ladder, user-visible |
+| `38-user-layer-protocol.md` | the user layer and profiles (v0.1, folded in v3.12 as §36): profile manifest, kinds, lineage, export/import through the write gate, secrets as references, `user` root domains |
 | `2-10-implementation-research-report.md` | consolidated research report: roadmap items, one section per `2-R<n>`, annexes |
 | `../2-research/2-R<n>-<slug>.md` | per-item report: research question, elaboration, background, fan-out findings, try-outs and evaluation, observations, suggestions, conclusion, sources |
 | `../2-research/data/` | raw probes and provider output |
