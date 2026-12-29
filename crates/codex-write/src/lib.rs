@@ -43,9 +43,11 @@
 
 mod commit;
 mod gate;
+mod history;
 mod meta;
 mod refusals;
 mod render;
+mod rollback;
 mod select;
 mod state;
 mod sys;
@@ -53,12 +55,17 @@ mod sys;
 pub(crate) use codex_formats::coded_payload;
 pub use codex_formats::{ByteRange, Op, Patch, Warning};
 pub use commit::{
-    CommitOptions, CommitOutcome, CommitRecord, commit_plan, lock_key, lock_path, sweep_stale_tmp,
+    CommitOptions, CommitOutcome, CommitRecord, CommitRequest, commit_plan, commit_request,
+    lock_key, lock_path, sweep_stale_tmp,
 };
 pub use gate::{PlanOptions, WritePlan, WriteTarget, plan_write};
+pub use history::{
+    CommitLogEntry, HistoryEntry, RING_DEPTH, commits_for, history, prev, ring_history,
+};
 pub use meta::FileMeta;
 pub use refusals::{RefusalRequest, Refusals, elevation_command};
 pub use render::render_plan;
+pub use rollback::{rollback_cell, rollback_file};
 pub use select::adapter_for;
 pub use state::StateDir;
 

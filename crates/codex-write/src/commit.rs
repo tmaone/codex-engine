@@ -120,18 +120,74 @@ pub struct CommitRecord {
     pub warnings: Vec<String>,
 }
 
+/// A request to commit bytes to a file: the shared shape of the §24.5 sequence.
+///
+/// A [`WritePlan`] converts into one (`From<&WritePlan>`); `rollback --file` builds one directly
+/// for its three-way-merged bytes, so both go through the same lock / CAS / temp / metadata /
+/// durability / snapshot / rename / verify / publish code.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct CommitRequest {
+    /// The file to replace (the canonical target).
+    pub file: PathBuf,
+    /// `blake3` of the bytes the request was made against (the CAS base).
+    pub base_hash: [u8; 32],
+    /// `blake3` of `new_bytes`.
+    pub result_hash: [u8; 32],
+    /// The exact bytes to write.
+    pub new_bytes: Vec<u8>,
+    /// The history op: `"set"`, `"append"`, `"remove"` or `"rollback"`.
+    pub op: &'static str,
+    /// The cell the write addresses, when there is one (`None` for a whole-file restore).
+    pub cell: Option<String>,
+    /// The identity the commit re-verifies `(st_dev, st_ino)` against, when known.
+    pub meta: Option<crate::FileMeta>,
+}
+
+impl CommitRequest {
+    /// Build a request from a plan with an explicit history op (a plan's own op is `"set"`-style;
+    /// rollback re-plans with `Op::Set` but records `"rollback"`).
+    pub fn from_plan(plan: &WritePlan, op: &'static str) -> Self {
+        Self {
+            file: plan.file.clone(),
+            base_hash: plan.patch.base_hash,
+            result_hash: plan.patch.result_hash,
+            new_bytes: plan.new_bytes.clone(),
+            op,
+            cell: Some(plan.cell.clone()),
+            meta: Some(plan.meta),
+        }
+    }
+}
+
+impl From<&WritePlan> for CommitRequest {
+    fn from(plan: &WritePlan) -> Self {
+        Self::from_plan(plan, op_name(plan.op))
+    }
+}
+
 /// Commit a plan: the §24.5 sequence, steps 1–9.
 pub fn commit_plan(plan: &WritePlan, opts: &CommitOptions) -> Result<CommitOutcome, CodexError> {
-    // INV1: an identical-bytes plan is a no-op (no lock, no write, no snapshot, same mtime).
-    if plan.new_bytes == plan.old_bytes {
+    commit_request(&CommitRequest::from(plan), opts)
+}
+
+/// Commit a [`CommitRequest`]: the §24.5 sequence, steps 1–9 — the same code path for a plan and
+/// for a three-way file restore (`op = "rollback"`, `cell = None`).
+pub fn commit_request(
+    req: &CommitRequest,
+    opts: &CommitOptions,
+) -> Result<CommitOutcome, CodexError> {
+    // INV1: a request whose result equals its base is a no-op (no lock, no write, no snapshot,
+    // same mtime). `result_hash` is the caller's declared result: the post-rename verification
+    // compares the bytes on disk with it, so a doctored hash surfaces as `overwritten_by_other`.
+    if req.result_hash == req.base_hash {
         return Ok(CommitOutcome::Unchanged);
     }
-    let parent_path = plan.file.parent().ok_or_else(|| {
+    let parent_path = req.file.parent().ok_or_else(|| {
         error(
             ErrorCode::UnsafePath,
             format!(
                 "the target `{}` has no parent directory",
-                plan.file.display()
+                req.file.display()
             ),
         )
     })?;
@@ -150,25 +206,22 @@ pub fn commit_plan(plan: &WritePlan, opts: &CommitOptions) -> Result<CommitOutco
             format!("cannot stat the parent directory: {err}"),
         )
     })?;
-    let basename = plan
+    let basename = req
         .file
         .file_name()
         .and_then(OsStr::to_str)
         .ok_or_else(|| {
             error(
                 ErrorCode::UnsafePath,
-                format!(
-                    "the target `{}` has no UTF-8 file name",
-                    plan.file.display()
-                ),
+                format!("the target `{}` has no UTF-8 file name", req.file.display()),
             )
         })?;
     let key = lock_key(dir_meta.dev(), dir_meta.ino(), basename);
     let lock_path = opts.state.locks().join(format!("{key}.lock"));
-    let lock = acquire_lock(&lock_path, opts.lock_wait_ms, &plan.file)?;
+    let lock = acquire_lock(&lock_path, opts.lock_wait_ms, &req.file)?;
     // Stale dead-PID temps are swept at commit start and again on every error path.
     sweep_stale_tmp(parent_path);
-    let result = commit_locked(plan, opts, &parent, parent_path, &key);
+    let result = commit_locked(req, opts, &parent, parent_path, &key);
     if result.is_err() {
         sweep_stale_tmp(parent_path);
     }
@@ -264,13 +317,13 @@ fn acquire_lock(lock_path: &Path, wait_ms: u64, file: &Path) -> Result<File, Cod
 
 /// Steps 2–9 with the lock held.
 fn commit_locked(
-    plan: &WritePlan,
+    req: &CommitRequest,
     opts: &CommitOptions,
     parent: &File,
     parent_path: &Path,
     key: &str,
 ) -> Result<CommitOutcome, CodexError> {
-    let leaf: OsString = plan
+    let leaf: OsString = req
         .file
         .file_name()
         .ok_or_else(|| error(ErrorCode::UnsafePath, "the target has no file name"))?
@@ -287,7 +340,7 @@ fn commit_locked(
             ErrorCode::UnsafePath,
             format!(
                 "the target `{}` is now a symlink: refused (the plan targeted a regular file)",
-                plan.file.display()
+                req.file.display()
             ),
             "re-plan; a symlink that appeared after the plan is never followed (W7)",
         ),
@@ -295,35 +348,36 @@ fn commit_locked(
             ErrorCode::Conflict,
             format!(
                 "the target `{}` vanished since the plan: nothing to compare-and-swap against",
-                plan.file.display()
+                req.file.display()
             ),
             "re-plan against the current content (§9.4: one re-plan allowed)",
         ),
         other => error(
             ErrorCode::UnsafePath,
-            format!("cannot open the target `{}`: {other}", plan.file.display()),
+            format!("cannot open the target `{}`: {other}", req.file.display()),
         ),
     })?;
     let mut old_file = File::from(old_fd);
     let old_meta = old_file.metadata().map_err(|err| {
         error(
             ErrorCode::UnsafePath,
-            format!("cannot stat the target `{}`: {err}", plan.file.display()),
+            format!("cannot stat the target `{}`: {err}", req.file.display()),
         )
     })?;
-    if (plan.meta.dev != 0 || plan.meta.ino != 0)
-        && (old_meta.dev() != plan.meta.dev || old_meta.ino() != plan.meta.ino)
+    if let Some(meta) = &req.meta
+        && (meta.dev != 0 || meta.ino != 0)
+        && (old_meta.dev() != meta.dev || old_meta.ino() != meta.ino)
     {
         return Err(error_hint(
             ErrorCode::Conflict,
             format!(
                 "conflict: the target `{}` was replaced by another inode since the plan (st_dev \
                  {}, st_ino {} vs planned {}, {})",
-                plan.file.display(),
+                req.file.display(),
                 old_meta.dev(),
                 old_meta.ino(),
-                plan.meta.dev,
-                plan.meta.ino
+                meta.dev,
+                meta.ino
             ),
             "re-plan against the current content (§9.4: one re-plan allowed)",
         ));
@@ -332,12 +386,12 @@ fn commit_locked(
     old_file.read_to_end(&mut disk).map_err(|err| {
         error(
             ErrorCode::UnsafePath,
-            format!("cannot read the target `{}`: {err}", plan.file.display()),
+            format!("cannot read the target `{}`: {err}", req.file.display()),
         )
     })?;
     let disk_hash = content_hash(&disk);
-    if disk_hash != plan.patch.base_hash {
-        let planned = bytes_hex(&plan.patch.base_hash);
+    if disk_hash != req.base_hash {
+        let planned = bytes_hex(&req.base_hash);
         let actual = bytes_hex(&disk_hash);
         return Err(error_hint(
             ErrorCode::Conflict,
@@ -381,7 +435,7 @@ fn commit_locked(
     // Steps 4–9; any error removes the temp (before the rename it still exists; after the rename
     // the name is gone, so the unlink is a harmless ENOENT).
     let outcome = commit_steps(
-        plan,
+        req,
         opts,
         parent,
         parent_path,
@@ -425,7 +479,7 @@ fn temp_create_error(parent: &Path, errno: rustix::io::Errno) -> CodexError {
 
 #[allow(clippy::too_many_arguments)]
 fn commit_steps(
-    plan: &WritePlan,
+    req: &CommitRequest,
     opts: &CommitOptions,
     parent: &File,
     parent_path: &Path,
@@ -439,14 +493,14 @@ fn commit_steps(
 ) -> Result<CommitOutcome, CodexError> {
     // Step 4: bytes first, then metadata.
     let mut writer = tmp_file;
-    writer.write_all(&plan.new_bytes).map_err(|err| {
+    writer.write_all(&req.new_bytes).map_err(|err| {
         error(
             ErrorCode::NotWritable,
             format!("cannot write the temporary file: {err}"),
         )
     })?;
     let mut warnings = Vec::new();
-    copy_metadata(old_file, old_meta, tmp_file, plan, &mut warnings)?;
+    copy_metadata(old_file, old_meta, tmp_file, &req.file, &mut warnings)?;
     // Step 5: durability of the temp file.
     sync_file_data(tmp_file).map_err(|err| {
         error(
@@ -456,29 +510,29 @@ fn commit_steps(
     })?;
     // Step 6: snapshots of the old and the new bytes.
     let snapshot_old = opts.state.store_snapshot(disk)?;
-    let snapshot_new = opts.state.store_snapshot(&plan.new_bytes)?;
+    let snapshot_new = opts.state.store_snapshot(&req.new_bytes)?;
     // Step 7: the atomic rename, then the parent directory's flush.
     rustix::fs::renameat(parent, tmp_name, parent, leaf).map_err(|errno| {
         error(
             ErrorCode::NotWritable,
             format!(
                 "cannot rename the temporary file onto `{}`: {errno}",
-                plan.file.display()
+                req.file.display()
             ),
         )
     })?;
     sync_parent_dir(parent);
     // Step 8: verify the leaf by re-reading it.
-    verify_leaf(parent, leaf, plan, &snapshot_old)?;
+    verify_leaf(parent, leaf, req, &snapshot_old)?;
     // Step 9: publish — epoch and history.
     let epoch = opts.state.read_epoch()? + 1;
-    let canonical_path = std::fs::canonicalize(&plan.file).unwrap_or_else(|_| plan.file.clone());
+    let canonical_path = std::fs::canonicalize(&req.file).unwrap_or_else(|_| req.file.clone());
     let history_line = history_json(
         epoch,
         &canonical_path,
-        &plan.old_bytes_hash,
-        &plan.new_bytes_hash,
-        op_name(plan.op),
+        &req.base_hash,
+        &req.result_hash,
+        req.op,
         &opts.agent,
         opts.ts,
         &snapshot_old,
@@ -488,12 +542,12 @@ fn commit_steps(
     opts.state.write_epoch(epoch)?;
     let _ = parent_path;
     Ok(CommitOutcome::Committed(CommitRecord {
-        file: plan.file.clone(),
+        file: req.file.clone(),
         canonical_path,
         epoch,
-        old_hash: plan.old_bytes_hash,
-        new_hash: plan.new_bytes_hash,
-        op: op_name(plan.op),
+        old_hash: req.base_hash,
+        new_hash: req.result_hash,
+        op: req.op,
         agent: opts.agent.clone(),
         ts: opts.ts,
         snapshot_old,
@@ -516,7 +570,7 @@ fn copy_metadata(
     old_file: &File,
     old_meta: &std::fs::Metadata,
     tmp_file: &File,
-    plan: &WritePlan,
+    file: &Path,
     warnings: &mut Vec<String>,
 ) -> Result<(), CodexError> {
     #[cfg(target_os = "macos")]
@@ -528,9 +582,9 @@ fn copy_metadata(
                 ErrorCode::Forbidden,
                 format!(
                     "`{}` has the immutable flag set (st_flags 0x{flags:x}): refused (E_FORBIDDEN)",
-                    plan.file.display()
+                    file.display()
                 ),
-                format!("clear it first: `chflags nouchg {}`", plan.file.display()),
+                format!("clear it first: `chflags nouchg {}`", file.display()),
             ));
         }
         crate::sys::copyfile_stat_acl(old_file.as_raw_fd(), tmp_file.as_raw_fd()).map_err(
@@ -672,7 +726,7 @@ fn sync_parent_dir(parent: &File) {
 fn verify_leaf(
     parent: &File,
     leaf: &OsStr,
-    plan: &WritePlan,
+    req: &CommitRequest,
     snapshot_old: &Path,
 ) -> Result<(), CodexError> {
     let fd = rustix::fs::openat(
@@ -687,7 +741,7 @@ fn verify_leaf(
             format!(
                 "overwritten_by_other: the committed file `{}` cannot be re-opened for \
                  verification: {errno}",
-                plan.file.display()
+                req.file.display()
             ),
             format!(
                 "the pre-commit bytes are in {}; they were never auto-restored",
@@ -702,7 +756,7 @@ fn verify_leaf(
             ErrorCode::Conflict,
             format!(
                 "overwritten_by_other: cannot re-read `{}` for verification: {err}",
-                plan.file.display()
+                req.file.display()
             ),
             format!(
                 "the pre-commit bytes are in {}; they were never auto-restored",
@@ -710,8 +764,8 @@ fn verify_leaf(
             ),
         )
     })?;
-    if content_hash(&after) != plan.patch.result_hash {
-        let expected = bytes_hex(&plan.patch.result_hash);
+    if content_hash(&after) != req.result_hash {
+        let expected = bytes_hex(&req.result_hash);
         let actual = bytes_hex(&content_hash(&after));
         return Err(error_hint(
             ErrorCode::Conflict,

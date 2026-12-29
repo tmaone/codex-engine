@@ -369,7 +369,7 @@ fn remap_type(err: CodexError) -> CodexError {
 }
 
 /// The cell's selector string (the adapter selector: keys and non-negative indices).
-fn selector_for(cell: &CellPath) -> Result<String, CodexError> {
+pub(crate) fn selector_for(cell: &CellPath) -> Result<String, CodexError> {
     let steps = path_steps(cell)?;
     let mut selector_steps = Vec::with_capacity(steps.len());
     for step in steps {

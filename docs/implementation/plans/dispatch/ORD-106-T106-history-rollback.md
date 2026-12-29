@@ -106,3 +106,92 @@ Env: host macOS arm64, cargo 1.101; ultra GPU job running (do not touch); Lima V
 `state.rs` (`StateDir`, snapshots, history jsonl, epoch), `sys.rs` (macOS wrappers).
 
 ## ACK
+
+Mode: **Principal Rust Architect** (Principal Data Scientist for the history/prev semantics). ACK delivered 2026-12-29 by the development session.
+
+- In scope: `crates/codex-write/**`, root `Cargo.toml` / `Cargo.lock`, this order file, one line in
+  `plans/NEXT-STEPS.md`.
+- Out of scope and untouched: `codex-formats`, `codex-proto`.
+- New dep (allowed list only): `diffy = "0.5"` (0.5.2) — pure-Rust diff3/merge; no hand-written
+  diff3.
+
+## RESULT
+
+Mode: **Principal Rust Architect** (Principal Data Scientist for history semantics). New modules
+`src/history.rs` (`HistoryEntry`, `CommitLogEntry`, `RING_DEPTH = 8`, `history`, `prev`,
+`ring_history`, `commits_for`), `src/rollback.rs` (`rollback_cell`, `rollback_file`, the diff3
+merge and W1–W7 re-validation); `commit.rs` factored to `CommitRequest { file, base_hash,
+result_hash, new_bytes, op, cell, meta }` + `commit_request` (`commit_plan` converts its plan and
+delegates). `tests/history.rs` 13 tests + 3 unit tests (hex, hunk bounds, diff3 clean) = **16 new,
+350 green** (334 prior unchanged); fmt/clippy clean; no new `unsafe`; docs only `Q01`.
+
+### Decisions (as requested)
+1. **History / `@prev` semantics + ring** — `commits_for(file)` reads the whole
+   `state/history/<key>.jsonl` newest first (no cap; corrupt line → `E_VALIDATION` with the line
+   number). `history(file, cell)` parses every entry's old and new snapshot with the file's adapter
+   (`adapter_for` on the extension, probe = newest snapshot or disk) and records the cell's value
+   via its selector (`None` when the cell is absent or the snapshot does not parse); **only entries
+   that touched the cell** (`prev != value`) are returned, newest first. `prev(file, cell, steps)`
+   = `history[steps-1].prev` (`steps` clamped to ≥ 1; no history → `Ok(None)`, never an error).
+   Ring: a process-wide `Mutex<HashMap<(canonical file, cell string), VecDeque<HistoryEntry>>>`
+   capped at 8 newest entries, refreshed by each `history` call; `ring_history(file, cell)` exposes
+   it (10 commits → `history` returns 10, `ring_history` returns the newest 8; tested).
+2. **Rollback codes** — `rollback_cell` with no touching commit / steps past the history / the
+   previous value is `None` (the cell did not exist before that epoch) → `E_NOT_FOUND`, hint "no
+   previous value for `<cell>` in `<file>`" + the touching-commit count (or "did not exist before
+   epoch N"). A re-application the gate refuses: `E_VALIDATION` passes through unchanged (type
+   strictness: the gate's "declared type" W2 refusal); `E_ANCHOR_GONE` / `E_NOT_FOUND` /
+   `E_TYPE` from the gate become `E_CONFLICT` ("rollback cannot re-apply the value … to the file's
+   current shape") with the original message and span; other gate errors (unreadable, format,
+   managed) pass through. The re-application is planned with `PlanOptions::new(file.parent())` —
+   the file's own directory is the root, so containment is trivially satisfied and the §24.8 table
+   still applies; it is committed as `CommitRequest::from_plan(&plan, "rollback")` (op recorded
+   `"rollback"`, cell recorded in the request but not in the history line, whose shape stays the
+   T105 one). A re-application identical to the current bytes → `CommitOutcome::Unchanged`.
+3. **Hash resolution** — input is trimmed and lowercased; must be 1–64 hex digits else
+   `E_VALIDATION`. A matching entry is one whose `old_hash` **or** `new_hash` equals (64-hex) /
+   starts with (shorter) the handle — either way the merge reverts that entry: `ancestor` =
+   `snapshot(new_hash)` (post-commit), `ours` = `snapshot(old_hash)` (pre-commit, the bytes we want
+   back), `theirs` = disk now. A full 64-hex takes the newest matching entry (an exact snapshot
+   identity; no ambiguity); a shorter prefix that matches more than one entry → `E_AMBIGUOUS` with
+   up to 5 candidates formatted `epoch N: old <16> new <16>`. No match / empty history / a
+   referenced snapshot missing → `E_NOT_FOUND`; the hint lists the file's history snapshots
+   (`snapshots in the history of <file>: epoch N: old <16> new <16>; …`; a file with no history
+   says so).
+4. **Merge crate / algorithm** — `diffy = "0.5"` (0.5.2, pure Rust, active) — `diffy::merge(ancestor,
+   ours, theirs)` returns either the merged string or the marker-annotated conflict text; a hunk
+   conflict is `E_CONFLICT` whose hint shows the first hunk: 2 context lines either side, the
+   `<<<<<<<`/`=======`/`>>>>>>>` markers, at most 2 lines of each side (rest summarized "… (ours
+   trimmed: 2 of N lines)"), ≤ 14 lines. No hand-written diff3. After a clean merge the bytes are
+   re-validated: W5 (UTF-8), W6 cap → `E_TOO_LARGE`, W4 (mixed LF/CRLF introduced) →
+   `E_VALIDATION`, W1 re-parse through the adapter — a parse failure is `E_VALIDATION` with the
+   adapter's span and message "structural corruption after the three-way merge"; other adapter
+   errors are wrapped likewise; other W1–W7 work (W2/W3/W7 metadata) was already checked at plan
+   time / by the commit path.
+5. **`CommitRequest` factoring** — `CommitRequest { file, base_hash, result_hash, new_bytes, op,
+   cell: Option<String>, meta: Option<FileMeta> }`; `commit_plan(plan, opts)` builds
+   `CommitRequest::from(plan)` and calls `commit_request(&req, opts)`; `rollback_file` builds a
+   request with `op = "rollback"`, `cell = None`, `meta` from the current file. INV1 lives in
+   `commit_request` (`result_hash == base_hash` → `Unchanged`). The `result_hash` consistency
+   check against `blake3(new_bytes)` was dropped so the T105 verify test (doctored result_hash →
+   `overwritten_by_other`) still exercises the post-rename verification path.
+6. **Nothing-to-revert outcome** — `theirs == ours` before the merge, or a merge whose result
+   equals `theirs` → `CommitOutcome::Unchanged` (nothing written, no snapshot, epoch unchanged, no
+   history line); the CLI (T107) prints "nothing to revert". No `E_CONFLICT` for this case.
+7. **Side effects** — not undone; stated in the module doc; CLI help is T107's.
+
+### Tests (16 new)
+History newest-first with snapshot values, `prev(1/2/3)` and `prev(4) → None`, untouched cell,
+`commits_for` epochs; ring cap (10 commits → 10 entries, ring 8); INV4 for fish/toml/json (byte
+goldens back to the original, `op = "rollback"`, epoch 2, old hash = set result, history pair
+swap); rollback twice walks back two values; no-history/created-cell/steps-past-history →
+`E_NOT_FOUND`; re-application over a third-party edit elsewhere in the file; re-application that
+no longer fits (cell turned into a string) → `E_VALIDATION` type-strict, file untouched; three-way
+restore keeps the third-party hunk and reverts ours (bytes pinned), reachable by `old_hash` and by
+`new_hash`, snapshots/history/epoch shape like a `set`, no temp; 16-hex prefix accepted, unknown →
+`E_NOT_FOUND` with the snapshot listing, fabricated two-entry prefix → `E_AMBIGUOUS` with 2
+candidates (epoch 51 present); same-line third-party edit → `E_CONFLICT` hint with both markers
+and both side lines ≤ 16 lines total, file untouched, lock released; structural corruption (clean
+text merge leaving a dangling comma in JSON) → `E_VALIDATION` with span; nothing-to-revert →
+`Unchanged`; rollback history line records `op = "rollback"`, epoch, hashes, snapshot paths, file
+re-parses (toml).
