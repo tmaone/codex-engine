@@ -692,8 +692,22 @@ aggregate, no full walk) — e.g. `› net.ports  6 ports · 2 hardware`; expand
 top-bar place cluster gains the graph location segment when set; per §21.13: glyphs only from the
 table, one annotation column, facets/claims/tier in the preview not in rows.
 
-**Status.** open — awaiting the owner's confirmation of the glyph pair, the collapsed-summary
-content, and the Enter/Space split.
+**Owner's answers (2026-12-28).** Glyph pair `▦`/`▸` liked; collapsed summary liked, but the summary
+should mention/summarise the n+1 sub-sub-domains (the grandchildren) so one can anticipate the
+branches; Enter/Space split reasonable; the combined prefix is too long for one REPL line — the REPL
+may render a two- or three-line prompt (the two locations stacked), leveraging the multi-line for
+autosuggestions, completions and inline highlighting; depth 2, the second level summarised.
+
+**Proposal (parent, 2026-12-28).** Collapsed row = `› name  N kids · {grandchild sample}` — count by
+kind plus up to 3 grandchild names in braces (dim); uniform children collapse to a pattern
+`6 × {hardware mac device}`; the sample is the first to elide on narrow widths, then the kind counts,
+the count stays. REPL prompt block: line 1 `▦ sys.devices` (only when a graph location is set), line
+2 `▸ ~/codex-engine ❯ <input>` (fs only → one line), continuation of a multi-line input keeps the
+location header sticky; a dim hint row beneath (completions/hints) when it has content; TUI keeps the
+top-bar segment + prompt pane. Default depth 2 = location's children as rows, each collapsed with its
+shape hint.
+
+**Status.** open — awaiting the final nod (summary format, prompt-block lines, depth 2).
 
 ---
 
