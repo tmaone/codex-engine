@@ -128,6 +128,16 @@ facets = ["@path", "@size", "@mtime"]   # optional
   whose trigger would run code needs explicit arming (`codex profile arm <routine>`), recorded.
 - Secrets are references, never values.
 
+## 8b. Revisioning (owner steering 2026-12-28)
+
+If the profile directory is a git repo (user-init), codex keeps it current: content-based pending
+(diff vs HEAD), commits at session close / considerable-change threshold (default 3 items or a
+structural change, after a 120 s quiet period) / explicit; never on start, never from routine runs;
+intent items only (runtime state, learned, sessions, artifacts live in `private/`, gitignored);
+annotated message (`profile(<name>): N changes` + per-kind summary + session/host/txn). Never inside
+an in-flight import or confirm. `profile.commit.on = session | threshold | manual | never`;
+`codex profile commit|status|log|tag|diff`.
+
 ## 9. Open points
 
 - Nested profiles (inheritance) — deferred; one active profile now.

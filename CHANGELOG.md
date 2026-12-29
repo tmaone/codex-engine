@@ -42,6 +42,11 @@ iterations; the software version starts at M0.
 - **`docs/3-implementation/38-user-layer-protocol.md`** (v0.1) — the profile object, kinds, lineage, what travels and what never, export/import plan through the write gate, settings, user domains.
 - **`docs/1-specification/codex-engine-spec-v3.12.md`** — Edition 3.12: new §36 (profiles; default everything, sessions/learned opt-in; `{secret: NAME}` references; deterministic export; import validate→plan→apply; nothing executes, triggers disabled; one active profile; `codex profile` verbs); §7.12 the `user` root with declarative resolvers; §6.3 profiles dir.
 
+## [3.13] — 2026-12-28 — profile revisioning: the commit policy (SR-10 steering)
+
+- **`docs/1-specification/codex-engine-spec-v3.13.md`** — Edition 3.13: §36.8 — revisioning when the profile dir is a git repo: intent-only content, content-based pending, commit on session close / considerable change (3 items or structural, after 120 s quiet) / explicit, never on start or from routines, annotated message, `private/` gitignored.
+- **`docs/3-implementation/38-user-layer-protocol.md`** §8b.
+
 ## [unreleased] — graph protocol + deterministic prototype (step F1)
 
 - **`docs/3-implementation/24-program-graph-protocol.md`** (v0.1) — ProgramGraph design: node types

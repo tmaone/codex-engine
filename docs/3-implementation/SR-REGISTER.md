@@ -754,8 +754,16 @@ explicit profile is named. (6) user domains — owner asks for the most sensible
 solution (his assumption: a user sub-domain from our domain concept) → **the `user` root** with
 declarative `fs-tree` / `document` / `map` resolvers, no code. (7) no embedded git.
 
-**Status.** folded in v3.12 — new chapter §36 (profiles, lineage, export/import, the `user` root);
-§7.12 `user` root paragraph; §6.3 profiles dir. Protocol 38 v0.1.
+**Owner's steering (2026-12-28).** For git: not embedded; if the user has initialised a repo in the
+profile folder, support revisioning — not on every change; commits annotated and made per batch,
+after considerable changes, or at session end; beware flip-flopping (runtime characteristics hooked
+in at REPL start/end, routine runs) — the profile is the pristine copy of the user's intentions,
+stable, not over-committing.
+
+**Status.** folded in v3.12 and v3.13 — §36 (profiles, lineage, export/import, `user` root); §36.8
+revisioning (content-based pending set; commit at session close / threshold / quiet period /
+explicit; never on start, never from routines; intent only; `private/` gitignored; annotated
+message). Protocol 38 v0.1 (§8b).
 
 ---
 
