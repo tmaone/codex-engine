@@ -1,6 +1,6 @@
 # Research — index of the dives (2-R1 … )
 
-The reports are copied here from the pre-reorg `docs/2-research/`. Each is a working record of a research round; the normative outcomes live in the spec and the records.
+The reports are copied here from the pre-reorg `docs/2-research/` (plus the new rounds). Each is a working record of a research round; the normative outcomes live in the spec and the records.
 
 | # | Report | Title |
 |---|---|---|
@@ -98,3 +98,4 @@ The reports are copied here from the pre-reorg `docs/2-research/`. Each is a wor
 | 87 | `2-R87-learned-compositions.md` | 2-R87 — Learned semantic compositions: memory, cues and what actually works (`R-CONCEPT-1`) |
 | 88 | `2-R88-prompt-synthesis.md` | 2-R88 — Prompt synthesis engine: what the evidence says about assembling prompts (`R-PROMPT-1`) |
 | 89 | `2-R89-seed-universe-study.md` | 2-R89 — Seed universe: format, signing, partition, transport, retention (Q111–Q118) |
+| 90 | `2-R90-atomic-claim-checker.md` | 2-R90 — Atomic-claim support checking (G-L8): local checker, thresholds, gate design (CR-004) |

@@ -52,17 +52,21 @@ if not src.exists():
     src = DOCS / '2-research'
 rd = DESIGN / 'research'
 rd.mkdir(parents=True, exist_ok=True)
+if src.exists():
+    for f in sorted(src.glob('*.md')):
+        if f.name.startswith('2-R') and not (rd / f.name).exists():
+            shutil.copy2(f, rd / f.name)
 rows = []
-for f in sorted(src.glob('*.md')):
-    if f.name.startswith('2-R'):
-        shutil.copy2(f, rd / f.name)
-        txt = f.read_text(errors='ignore')
-        m = re.search(r'^#\s*(.+)$', txt, re.M)
-        title = m.group(1).strip() if m else f.stem
-        num = re.match(r'2-R(\d+)', f.name)
-        rows.append((int(num.group(1)) if num else 0, f.name, title))
+for f in sorted(rd.glob('*.md')):
+    if f.name == 'INDEX.md':
+        continue
+    txt = f.read_text(errors='ignore')
+    m = re.search(r'^#\s*(.+)$', txt, re.M)
+    title = m.group(1).strip() if m else f.stem
+    num = re.match(r'2-R(\d+)', f.name)
+    rows.append((int(num.group(1)) if num else 0, f.name, title))
 rows.sort()
-idx = ['# Research — index of the dives (2-R1 … )\n', 'The reports are copied here from the pre-reorg `docs/2-research/`. Each is a working record of a research round; the normative outcomes live in the spec and the records.\n', '| # | Report | Title |', '|---|---|---|']
+idx = ['# Research — index of the dives (2-R1 … )\n', 'The reports are copied here from the pre-reorg `docs/2-research/` (plus the new rounds). Each is a working record of a research round; the normative outcomes live in the spec and the records.\n', '| # | Report | Title |', '|---|---|---|']
 for n, fn, title in rows:
     idx.append(f'| {n} | `{fn}` | {title[:110]} |')
 (rd / 'INDEX.md').write_text('\n'.join(idx) + '\n')

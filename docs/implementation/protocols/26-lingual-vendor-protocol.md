@@ -613,12 +613,7 @@ and a `capability` kind. Each is marked **needs auxiliary** above.
   the on-demand blocks are the runtime's to ask for. A card's `see_also` stays a pointer, not a
   sentence: it is what the runtime can fan out to, never what the description claims.
 
-**Candidate next gate check (not required now; 2-R72 P2).** `G-L8 atomic-claim support` — split the
-text into atomic claims and score each against the anchor with a small NLI fact-checker
-(MiniCheck-355M/110M; the best sub-1B checkers measure 65–69 % on LLM-AggreFact). Until such a
-check exists, G-L2 stays a *precision proxy*: a G-L2 failure is paraphrase evidence, not proof of
-invention, and the produce-side fixes for G-L2 are the ones §4b already names — a cleaner anchor
-block (R11) and an evidence pack (R9).
+**Gate check G-L8, atomic-claim support — designed (2-R90, CR-004).** Score each claim at sentence level with **MiniCheck** (Flan-T5-Large 770M; DeBERTa-v3-Large 435M as the fast encoder) against a 1–3 sentence evidence window (max over windows, min over claim sentences). Gate rule: `p ≥ τ_hi` supported · `p < τ_lo` unsupported · between = **uncertain** (quarantined, never counted accepted). τ chosen on a labelled calibration set at a recorded risk level (e.g. precision among accepted ≥ 97 % at maximum coverage), recorded in `gate:g-l8` with the model digest; re-validated on a frozen holdout. Placement: after the deterministic name validation and closed-world gate, before a row is counted accepted. The calibration measurement is a CPU task (2-R90 §5); until it runs, G-L2 stays a precision proxy as before.
 
 ---
 
