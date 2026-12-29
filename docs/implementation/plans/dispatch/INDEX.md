@@ -20,8 +20,8 @@ ledger only (no worker assignments — the development session executes). One ro
 | order | title | milestone | status | commit | kanban |
 |---|---|---|---|---|---|
 | [ORD-101](ORD-101-T101-formats-core-json.md) | T101 — `codex-formats` core + JSON adapter | M1 | **done — verified** (development) | `75e0652` | `t_8e69c0bf` ✓ |
-| [ORD-102](ORD-102-T102-toml-adapter.md) | T102 — TOML adapter (toml_edit) | M1 | **dispatched → development** | — | `t_fedadc33` |
-| ORD-103 | T103 — fish adapter + CST research gate | M1 | queued | — | `t_ca65bfc3` |
+| [ORD-102](ORD-102-T102-toml-adapter.md) | T102 — TOML adapter (toml_edit) | M1 | **done — verified** (development) | `1b785c4` | `t_fedadc33` ✓ |
+| [ORD-103](ORD-103-T103-fish-adapter.md) | T103 — fish adapter + CST research gate | M1 | **dispatched → development** | — | `t_ca65bfc3` |
 | ORD-104 | T104 — gate pipeline, W1–W7, refusals, dry-run | M1 | queued | — | `t_c6167db5` |
 | ORD-105 | T105 — committer §24.5 | M1 | queued | — | `t_5e9b54c5` |
 | ORD-106 | T106 — history, `@prev`, rollback | M1 | queued | — | `t_be7dad1f` |
