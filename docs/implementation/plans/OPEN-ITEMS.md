@@ -76,6 +76,7 @@ Everything else (CR-001/002/003/005/006) is closed (definition); R2B-001/R2B-002
 
 - **§7.2 `?` ambiguity** — segment-optional vs expression-optional cannot be distinguished in canonical text for `foo.bar?` (T5, ORD-005 RESULT note 1); needs a record/canonical rule when §8's grammar is tightened.
 - **R285 action set vs §7.2 prose** — `~refresh` appears in a §7.2 example but the closed action set is `{verify, on_fail, dry_run, undo}`; decide: illustrative example or missing action (T5 note 2).
+- **VM `codex-ubuntu-26.04` toolchain** — apt cargo is 1.93.1 and refuses the workspace's `rust-version = "1.101"`; the T6 bench installed rustup + 1.101 ad hoc into the VM's `~/.cargo` (the VM has no `/Users/mds` mount; the repo was tar-copied without `data/`, `target/`, `.git`). Provision rust 1.101 in the frame / document the rustup step in the S4–S5 side sprint (T6 notes 1–2).
 
 ## Side sprint (deferred)
 
