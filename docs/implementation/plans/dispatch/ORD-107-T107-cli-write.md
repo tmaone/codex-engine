@@ -110,3 +110,107 @@ Env: host macOS arm64, cargo 1.101; ultra GPU job running (do not touch); Lima V
 `rollback_cell`, `rollback_file`, `history`, `prev`, `StateDir`, `render_plan`, `FileMeta`.
 
 ## ACK
+
+Mode: **Principal Rust Architect** (Principal AI Developer for the CLI surface). ACK delivered 2026-12-29 by the development session; `## RESULT` below covers the decisions the order names.
+
+- In scope: `crates/codex-cli/**`, small public additions to `crates/codex-write` (listed below),
+  root `Cargo.toml` / `Cargo.lock`, this order file, one line in `plans/NEXT-STEPS.md`.
+- Out of scope and untouched: `codex-formats`, `codex-proto`.
+- No new dependency (blake3 already a dev-dependency of `codex-cli`). No new `unsafe`.
+
+## RESULT
+
+Mode: **Principal Rust Architect**. New: `crates/codex-cli/src/addr.rs` (address resolver, 5
+unit tests), `src/literal.rs` (the §7.2 value-literal parser, 2 unit tests), `src/write.rs` (the
+`set` / `rollback` verbs, output shapes, the one re-plan rule, 1 unit test), `tests/write.rs`
+(15 integration tests on the built binary, each with a temp HOME/XDG/CODEX_STATE_DIR),
+`tests/fixtures/config.fish`. `cli.rs` gains `Set` and `Rollback`; `main.rs` dispatches them.
+`codex-write` additions (the API gaps): `rollback_cell_intent` (`RollbackIntent { file, plan,
+value, epoch }`, `rollback_cell` uses it), `rollback_file_preview` (`RollbackPreview::Merged {
+file, disk_bytes, merged_bytes, base_hash, result_hash, merged }` | `NothingToRevert`),
+`Refusals` nix helpers exposed `pub(crate)`, and `plan_write` now refuses a `/nix/store`-shaped
+*requested* path (E_MANAGED) **before** canonicalize, so a non-existent `/nix/store/...` target
+is the refusal rather than E_NOT_FOUND. **373 tests green** (350 prior unchanged + 15 + 8 new
+CLI unit tests); fmt/clippy clean; docs only `Q01`.
+
+### Decisions (as requested)
+
+1. **Address grammar + `paths` alias** — resolved via `codex_proto::parse_path`, then by root:
+   - `config."<file>"<.path>`: segment 0 is the file (a quoted key; `~/…` and `$HOME/…` expand
+     against `$HOME`; other relative or `~user` paths are `E_PARSE`), the remaining segments are
+     the in-file cell (`root.<rest>`). Root = the file's parent directory.
+   - `shell.fish.config.<path>` → `$XDG_CONFIG_HOME/fish/config.fish` (else
+     `~/.config/fish/config.fish`), cell `root.<path>`; the first segment `paths` is rewritten to
+     `PATH` (the §24.1 example). `shell.fish.confd.<name>.<path>` → `conf.d/<name>.fish` (cell =
+     rest; `<name>` must be a plain file name). `shell.fish.functions.<name>` → the single
+     segment `root.<name>` on `functions/<name>.fish` (the fish adapter's function-block cell).
+     Root = the fish config directory for all views.
+   - Every other root/view/shape is `E_PARSE` with the hint "addresses:
+     `config.\"<file>\".<path>` … or a shell view: `shell.fish.config.<path>`,
+     `shell.fish.confd.<name>.<path>`, `shell.fish.functions.<name>`". A `config."<file>"` address
+     and its equivalent view produce the identical `WritePlan` (asserted byte-identical
+     `--dry-run --json`).
+2. **Value input rule** — §7.2 literals: double-quoted strings (escapes `\" \\ \/ \n \t \r \b \f
+   \uXXXX`), integers/floats (optional sign, exponent), `true`/`false`/`null`, `[...]` lists,
+   `{key: value}` maps (quoted or identifier keys, trailing commas allowed), nested to 64 levels.
+   A bare word is `E_PARSE` ("`word` is a bare word, not a value: quote a string (`\"word\"`)"),
+   trailing input is `E_PARSE`; the `--help` long text states "a bare word must be quoted".
+   `codex-proto` exposes `Literal` but no public standalone literal parse entry point, so
+   `literal.rs` mirrors the grammar and emits `DataValue` directly (recorded as the gap).
+3. **Re-plan implementation** — `codex set`: `plan_write` → dry-run or `commit_plan`; on
+   `E_CONFLICT` whose message does **not** start with `overwritten_by_other`, the loop re-reads
+   and re-plans once and retries the commit; a second conflict is surfaced. `overwritten_by_other`
+   (the post-rename verify failure) is never re-planned. A re-plan whose plan changes no bytes
+   yields `CommitOutcome::Unchanged` → the `unchanged` output. `E_ANCHOR_GONE` from the re-plan
+   surfaces as the error. Rule unit-tested in `write.rs::tests::replan_rule`; the CLI integration
+   tests cover the `E_CONFLICT` surfaces (`rollback --file` hunk conflict), a deterministic
+   external-edit race between two CLI processes cannot be forced, so the CAS-conflict retry path
+   is covered where it lives (`codex-write` commit tests + the rule test).
+4. **Text shapes** (pinned by tests) — set committed: `committed: <addr> on <file> (epoch N,
+   <old16> -> <new16>)` then `  warning: <Warning>` per plan warning (and metadata warnings);
+   no-op: `unchanged: <addr> on <file> — nothing to write`. Cell rollback committed:
+   `rollback: <addr> restored to <value> (epoch N, <old16> -> <new16>)` where `<value>` is the
+   string itself for a string and compact JSON otherwise; unchanged:
+   `unchanged: <addr> on <file> — nothing to write`. File rollback committed: `rollback: <file>
+   restored (epoch N, …)`; nothing to revert: `nothing to revert: <file>`. Dry-run (set): exactly
+   T104's `render_plan` output (header shows the in-file cell, e.g. `dry-run: set root.PATH on
+   …/config.fish (fish)`). Dry-run (rollback cell): first line `dry-run (rollback): <addr>`,
+   then the same `render_plan` output.
+5. **JSON shapes** (sorted keys, 2-space pretty, trailing newline) — set / rollback cell:
+   `{cell, epoch, file, new_hash, old_hash, op, status, warnings}` with `status` `committed` |
+   `unchanged` | `dry-run`; `cell` is the address string as given; on `unchanged` `epoch` and
+   both hashes are `null`; `warnings` is `[{kind, message}]` (`multi-writer` / `no-op` /
+   `warning` for plan warnings, `metadata` for metadata-copy warnings). Dry-run `--json` of set
+   and of a cell rollback reuses T104's `WritePlan::to_json()`. `rollback --file --json` adds
+   `file_restore: true` and `cell: null` to the same shape (committed/unchanged); its dry-run is
+   `{base_hash, file, file_restore: true, merged_bytes, old_bytes, result_hash, status:
+   "dry-run"}`. Dry-run text of `--file`: `dry-run (rollback --file): <file>` + `  merged: <old>
+   -> <new> bytes (<old16> -> <new16>)` + `  nothing written (dry-run)`.
+6. **Dry-run rollback rendering** — as above; nothing written, state untouched for `set --dry-run`
+   (the state dir is not even created; mtime pinned to a past stamp in tests). `rollback --dry-run`
+   needs the state (history) but only plans/previews.
+7. **Root choice** — shell view: the fish config directory; `config."<file>"`: the file's parent
+   directory. The §24.8 table still applies (`E_MANAGED` for a `/nix/store`-shaped target without
+   touching the disk, `E_UNSUPPORTED_FORMAT` for `.env`, …).
+8. **Side-effect sentence** — in the long help of both `set` and `rollback`: "rollback re-applies
+   the previous value; it does not undo side effects (a package install, a command run)" (tests
+   collapse clap's wrapping before matching).
+9. **Exit codes** — 0 committed/unchanged/dry-run; 1 errors (`CODE: message` + `  hint:` lines on
+   stderr, stdout empty); clap usage errors 2.
+10. **Agent/ts** — `CODEX_AGENT` env or `codex-cli`; `ts` = wall-clock ms.
+
+### Tests (15 integration + 8 unit)
+Fish `=`/`+=`/`-=` text goldens (epochs 1–3, hashes, warning line, every non-PATH line
+byte-identical); `--json` committed golden; `--dry-run` golden with past mtime, no state dir,
+then commit advancing mtime; unchanged (INV1) json + text; shell view vs `config."<file>"`
+byte-identical dry-run JSON and temp-XDG edits; `conf.d` and function-block views (function block
+value = the read-back block source without the trailing newline, W2); toml and json commits with
+comment/byte preservation and a type error; rollback cell `-n 2`, default `-n 1` json, steps past
+history → `E_NOT_FOUND`; rollback of nothing → `E_NOT_FOUND`; rollback dry-run golden (text +
+json plan), mtime unchanged, real rollback after; `rollback --file` third-party hunk kept, second
+run `nothing to revert` (text + json), dry-run text/json goldens, `--json` committed, conflict
+(stderr markers both sides, exit 1, file untouched), ambiguous 16-hex boundary prefix →
+`E_AMBIGUOUS` + candidates; error surface (`E_PARSE` bad address/value/op/`--file` spec, missing
+address, `E_UNSUPPORTED_FORMAT` `.env`, `E_MANAGED` `/nix/store` shape, `E_NOT_FOUND` missing
+file and missing cell, `E_VALIDATION` type strict, clap exit 2, stdout empty); `--help` sentence
+for both verbs.

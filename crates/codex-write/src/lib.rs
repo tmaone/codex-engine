@@ -65,7 +65,10 @@ pub use history::{
 pub use meta::FileMeta;
 pub use refusals::{RefusalRequest, Refusals, elevation_command};
 pub use render::render_plan;
-pub use rollback::{rollback_cell, rollback_file};
+pub use rollback::{
+    RollbackIntent, RollbackPreview, rollback_cell, rollback_cell_intent, rollback_file,
+    rollback_file_preview,
+};
 pub use select::adapter_for;
 pub use state::StateDir;
 

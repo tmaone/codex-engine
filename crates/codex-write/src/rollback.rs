@@ -38,7 +38,7 @@
 use std::path::{Path, PathBuf};
 
 use codex_formats::{Op, PARSE_CAP, content_hash};
-use codex_proto::{CodexError, ErrorCode, ErrorPayload};
+use codex_proto::{CodexError, DataValue, ErrorCode, ErrorPayload};
 
 use crate::commit::{CommitOptions, CommitOutcome, CommitRequest, commit_request};
 use crate::gate::{PlanOptions, WriteTarget, plan_write};
@@ -46,17 +46,56 @@ use crate::history::{commits_for, history};
 use crate::refusals::expand_and_check;
 use crate::{bytes_hex, coded_payload, error, error_hint};
 
-/// `rollback <cell> [steps]` — re-apply the value the cell had `steps` commits back (D20).
-///
-/// The re-application is planned by the full gate against the current file bytes and committed
-/// with the history op `"rollback"`. No history / no older value: `E_NOT_FOUND`. A value that no
-/// longer fits the current shape: `E_VALIDATION` (the gate's type-strict refusal) or
-/// `E_CONFLICT` (the cell is gone or its anchor vanished), file untouched.
-pub fn rollback_cell(
+/// The intent of a cell rollback: the gate's plan for re-applying the previous value, the value
+/// itself and the epoch it came from. `rollback_cell` commits this; the CLI's `--dry-run` renders
+/// the plan without committing.
+#[derive(Debug, Clone, PartialEq)]
+pub struct RollbackIntent {
+    /// The canonical file.
+    pub file: PathBuf,
+    /// The gate's plan (`Op::Set` of the previous value against the current bytes).
+    pub plan: crate::gate::WritePlan,
+    /// The previous value being re-applied.
+    pub value: DataValue,
+    /// The epoch of the commit the value is taken from.
+    pub epoch: u64,
+}
+
+/// The preview of a three-way file restore: the merged bytes (validated) or the fact that there
+/// is nothing to revert.
+#[derive(Debug, Clone, PartialEq)]
+pub enum RollbackPreview {
+    /// The merge produced new bytes ready to commit.
+    Merged {
+        /// The canonical file.
+        file: PathBuf,
+        /// Byte count on disk (`theirs`).
+        disk_bytes: u64,
+        /// Byte count of the merged result.
+        merged_bytes: u64,
+        /// `blake3` of the bytes on disk (the CAS base).
+        base_hash: [u8; 32],
+        /// `blake3` of the merged bytes.
+        result_hash: [u8; 32],
+        /// The merged bytes.
+        merged: Vec<u8>,
+    },
+    /// The file already equals the restore target (or the merge reconstructs disk): nothing to
+    /// revert.
+    NothingToRevert {
+        /// The canonical file.
+        file: PathBuf,
+    },
+}
+
+/// `rollback <cell> [steps]` — compute the re-application intent without committing (D20): the
+/// gate's plan for `Op::Set` of the previous value against the current bytes, the value and the
+/// epoch it came from. Errors are those of [`rollback_cell`] before the commit.
+pub fn rollback_cell_intent(
     target: &WriteTarget,
     steps: u32,
     opts: &CommitOptions,
-) -> Result<CommitOutcome, CodexError> {
+) -> Result<RollbackIntent, CodexError> {
     let home = std::env::var_os("HOME").map(PathBuf::from);
     let expanded = expand_and_check(&target.file, home.as_deref())?;
     let file = std::fs::canonicalize(&expanded).map_err(|err| {
@@ -114,7 +153,21 @@ pub fn rollback_cell(
         Ok(plan) => plan,
         Err(err) => return Err(reapply_error(err, &target.cell.to_string(), epoch)),
     };
-    let request = CommitRequest::from_plan(&plan, "rollback");
+    Ok(RollbackIntent {
+        file,
+        plan,
+        value: previous,
+        epoch,
+    })
+}
+
+pub fn rollback_cell(
+    target: &WriteTarget,
+    steps: u32,
+    opts: &CommitOptions,
+) -> Result<CommitOutcome, CodexError> {
+    let intent = rollback_cell_intent(target, steps, opts)?;
+    let request = CommitRequest::from_plan(&intent.plan, "rollback");
     commit_request(&request, opts)
 }
 
@@ -168,6 +221,40 @@ pub fn rollback_file(
     hash: &str,
     opts: &CommitOptions,
 ) -> Result<CommitOutcome, CodexError> {
+    match rollback_file_preview(file, hash, opts)? {
+        RollbackPreview::NothingToRevert { .. } => Ok(CommitOutcome::Unchanged),
+        RollbackPreview::Merged {
+            file,
+            base_hash,
+            result_hash,
+            merged,
+            ..
+        } => {
+            let meta = std::fs::metadata(&file)
+                .ok()
+                .map(|metadata| crate::FileMeta::from_metadata(&metadata));
+            let request = CommitRequest {
+                file,
+                base_hash,
+                result_hash,
+                new_bytes: merged,
+                op: "rollback",
+                cell: None,
+                meta,
+            };
+            commit_request(&request, opts)
+        }
+    }
+}
+
+/// The preview of `rollback --file <path>@<hash>`: the validated merged bytes (or that there is
+/// nothing to revert), without committing. `--dry-run` renders this; every error is the error
+/// [`rollback_file`] would return before the commit.
+pub fn rollback_file_preview(
+    file: &Path,
+    hash: &str,
+    opts: &CommitOptions,
+) -> Result<RollbackPreview, CodexError> {
     let home = std::env::var_os("HOME").map(PathBuf::from);
     let expanded = expand_and_check(file, home.as_deref())?;
     let file = std::fs::canonicalize(&expanded).map_err(|err| {
@@ -208,26 +295,21 @@ pub fn rollback_file(
         )
     })?;
     if theirs == ours {
-        return Ok(CommitOutcome::Unchanged);
+        return Ok(RollbackPreview::NothingToRevert { file });
     }
     let merged = merge_three(&ancestor, &ours, &theirs, &file)?;
     if merged.as_bytes() == theirs.as_slice() {
-        return Ok(CommitOutcome::Unchanged);
+        return Ok(RollbackPreview::NothingToRevert { file });
     }
     validate_merged(&file, &merged, &theirs)?;
-    let meta = std::fs::metadata(&file)
-        .ok()
-        .map(|metadata| crate::FileMeta::from_metadata(&metadata));
-    let request = CommitRequest {
-        file: file.clone(),
+    Ok(RollbackPreview::Merged {
+        disk_bytes: theirs.len() as u64,
+        merged_bytes: merged.len() as u64,
         base_hash: content_hash(&theirs),
         result_hash: content_hash(merged.as_bytes()),
-        new_bytes: merged.into_bytes(),
-        op: "rollback",
-        cell: None,
-        meta,
-    };
-    commit_request(&request, opts)
+        merged: merged.into_bytes(),
+        file,
+    })
 }
 
 /// Resolve `handle` against the file's history (newest first): an exact 64-hex takes the newest

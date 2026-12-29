@@ -2,12 +2,12 @@
 
 use clap::{Parser, Subcommand};
 
-/// `codex` — the Codex Engine command line (M0: `get`, `tree`).
+/// `codex` — the Codex Engine command line (M0: `get`, `tree`; M1: `set`, `rollback`).
 #[derive(Debug, Parser)]
 #[command(
     name = "codex",
     version,
-    about = "Codex Engine — the addressable machine graph (M0: get, tree)",
+    about = "Codex Engine — the addressable machine graph (get, tree, set, rollback)",
     long_about = None,
 )]
 pub(crate) struct Cli {
@@ -43,5 +43,78 @@ pub(crate) enum Command {
         /// Pretty-print the JSON tree (use with --json)
         #[arg(long)]
         pretty: bool,
+    },
+    /// Set a cell in a config file: `codex set <addr> (=|+=|-=) <value>`
+    ///
+    /// Addresses: `config."<file>".<path>` (e.g. `config."~/.config/fish/config.fish".PATH`,
+    /// `config."~/app.toml".daemon.workers`) or a shell view: `shell.fish.config.<path>` (the
+    /// first segment `paths` is the alias of `PATH`), `shell.fish.confd.<name>.<path>`,
+    /// `shell.fish.functions.<name>`. Values are §7.2 literals: `"text"` (strings must be
+    /// quoted), numbers, `true`/`false`/`null`, `[...]` lists, `{key: value}` maps.
+    ///
+    /// `rollback` re-applies the previous value; it does not undo side effects (a package
+    /// install, a command run).
+    #[command(
+        long_about = "Set a cell in a config file: codex set <addr> (=|+=|-=) <value>.\n\n\
+Addresses: config.\"<file>\".<path> or a shell view: shell.fish.config.<path> (paths is the \
+alias of PATH), shell.fish.confd.<name>.<path>, shell.fish.functions.<name>.\n\n\
+Values are §7.2 literals: \"text\" (a bare word must be quoted), numbers, true/false/null, \
+[..] lists, {key: value} maps.\n\n\
+rollback re-applies the previous value; it does not undo side effects (a package install, a \
+command run)."
+    )]
+    Set {
+        /// Write address: `config."<file>".<path>` or `shell.fish.…`
+        addr: String,
+        /// The operator: `=`, `+=` or `-=`
+        #[arg(allow_hyphen_values = true)]
+        op: String,
+        /// The value literal (`"text"`, 42, true, `[a, b]`, `{k: v}`)
+        #[arg(allow_hyphen_values = true)]
+        value: String,
+        /// Plan and print the dry-run (text or --json) without writing anything
+        #[arg(long)]
+        dry_run: bool,
+        /// Print one JSON object (sorted keys, pretty) instead of text
+        #[arg(long)]
+        json: bool,
+        /// Allow replacing a hard-linked target (`nlink > 1`)
+        #[arg(long)]
+        break_link: bool,
+    },
+    /// Roll a cell back to a previous value, or a file to a snapshot (`--file path@hash`)
+    ///
+    /// `codex rollback <addr> [-n N]` re-applies the value the cell had N commits back (default
+    /// 1). `codex rollback --file <path>@<hash>` is a three-way restore: edits made by anyone
+    /// else since that commit are kept, our change is reverted; a hunk conflict stops with
+    /// E_CONFLICT.
+    ///
+    /// rollback re-applies the previous value; it does not undo side effects (a package
+    /// install, a command run).
+    #[command(
+        long_about = "Roll a cell back to a previous value, or a file to a snapshot.\n\n\
+codex rollback <addr> [-n N] re-applies the previous value (D20: a re-application intent, \
+planned against the current file).\n\n\
+codex rollback --file <path>@<hash> is a three-way restore: the pre-commit snapshot comes back, \
+edits made by anyone else since that commit are kept, and a hunk conflict stops with \
+E_CONFLICT.\n\n\
+rollback re-applies the previous value; it does not undo side effects (a package install, a \
+command run)."
+    )]
+    Rollback {
+        /// Write address (`config."<file>".<path>` or `shell.fish.…`); omit with --file
+        addr: Option<String>,
+        /// Restore a whole file to a snapshot: `<path>@<hash>` (64-hex blake3, or a prefix)
+        #[arg(long, value_name = "PATH@HASH")]
+        file: Option<String>,
+        /// How many commits back the cell value comes from (default 1)
+        #[arg(short = 'n', long = "steps", default_value_t = 1)]
+        steps: u32,
+        /// Plan and print the rollback (text or --json) without writing anything
+        #[arg(long)]
+        dry_run: bool,
+        /// Print one JSON object (sorted keys, pretty) instead of text
+        #[arg(long)]
+        json: bool,
     },
 }

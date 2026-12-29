@@ -167,6 +167,11 @@ pub fn plan_write(
     // 1. resolve + containment + W7 + the §24.8 table.
     let home = std::env::var_os("HOME").map(PathBuf::from);
     let requested = expand_and_check(&target.file, home.as_deref())?;
+    // A `/nix/store` path is refused on its shape alone (it need not exist on this host): the
+    // table's first row, V33.
+    if let Some(store) = crate::refusals::nix_store_path(&requested) {
+        return Err(crate::refusals::nix_refusal(&requested, &store));
+    }
     let resolved = fs::canonicalize(&requested).map_err(|err| {
         if err.kind() == std::io::ErrorKind::NotFound {
             error(

@@ -49,18 +49,7 @@ impl Refusals {
         // 1. `/nix/store` — the resolved target or the path before the link (V33).
         if let Some(store) = nix_store_path(req.resolved).or_else(|| nix_store_path(req.requested))
         {
-            return Some(error_hint(
-                ErrorCode::Managed,
-                format!(
-                    "`{}` is managed by home-manager (a link into the Nix store, V33)",
-                    path.display()
-                ),
-                format!(
-                    "managed by home-manager: the value comes from {store}; edit the module, or \
-                     `set --detach` to break the link (next activation will move your file to \
-                     *.backup)"
-                ),
-            ));
+            return Some(nix_refusal(path, &store));
         }
         // 2. A macOS preferences domain is owned by cfprefsd (V34).
         if let Some(domain) = preferences_domain(path) {
@@ -208,7 +197,7 @@ pub fn elevation_command(file: &Path, cell: &CellPath, op: Op, value: &DataValue
 }
 
 /// Is `path` under `/nix/store`? Returns the store path (`/nix/store/<entry>`) when it is.
-fn nix_store_path(path: &Path) -> Option<String> {
+pub(crate) fn nix_store_path(path: &Path) -> Option<String> {
     let text = path.to_string_lossy();
     let rest = text.strip_prefix("/nix/store/")?;
     let first = rest.split('/').next().unwrap_or("");
@@ -217,6 +206,21 @@ fn nix_store_path(path: &Path) -> Option<String> {
     } else {
         Some(format!("/nix/store/{first}"))
     }
+}
+
+/// The `/nix/store` refusal (V33) for a store path (the hint names the store path).
+pub(crate) fn nix_refusal(path: &Path, store: &str) -> CodexError {
+    error_hint(
+        ErrorCode::Managed,
+        format!(
+            "`{}` is managed by home-manager (a link into the Nix store, V33)",
+            path.display()
+        ),
+        format!(
+            "managed by home-manager: the value comes from {store}; edit the module, or \
+             `set --detach` to break the link (next activation will move your file to *.backup)"
+        ),
+    )
 }
 
 /// The preferences domain of a `Library/Preferences/<domain>.plist` path.

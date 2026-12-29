@@ -18,10 +18,13 @@
 //!   `CODE: message` on stderr, optional `  at line:col`, `  hint: …`, `  candidates: …` lines,
 //!   exit 1. clap's own usage errors keep clap's exit code 2; `--help` / `--version` exit 0.
 
+mod addr;
 mod cli;
 mod get;
+mod literal;
 mod render;
 mod tree;
+mod write;
 
 use std::io::Write;
 use std::process::ExitCode;
@@ -46,6 +49,21 @@ fn main() -> ExitCode {
             let graph = codex_graph::Graph::host();
             tree::run(&graph, &cell, depth, json, pretty)
         }
+        Command::Set {
+            addr,
+            op,
+            value,
+            dry_run,
+            json,
+            break_link,
+        } => write::run_set(&addr, &op, &value, dry_run, json, break_link),
+        Command::Rollback {
+            addr,
+            file,
+            steps,
+            dry_run,
+            json,
+        } => write::run_rollback(addr.as_deref(), file.as_deref(), steps, dry_run, json),
     };
     match result {
         Ok(output) => {
