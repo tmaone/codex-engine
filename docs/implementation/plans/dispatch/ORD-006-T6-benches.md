@@ -1,6 +1,6 @@
 # ORD-006 — T6: benches — cold start ≤ 80 ms p95 on macOS + ubuntu-26.04 VM
 
-status: issued (pre-written for the automated chain) · milestone: M0 · refs: M0-DoR D6 + T6; Annex
+status: queued for the development session · milestone: M0 · refs: M0-DoR D6 + T6; Annex
 I.2 budget; exit criterion of M0
 
 ## Goal
@@ -22,8 +22,8 @@ Measure the two M0 commands cold and put the numbers in `benches/M0.md`.
 
 ## Acceptance
 `benches/M0.md` with real numbers + commands; VM stopped afterwards; append `## ACK` / `## RESULT`;
-commit + push branch.
+commit + push `main`.
 
-Worker: profile `default` (main model, reasoning xhigh), workspace `worktree` on your branch, persona per repo `AGENTS.md` (name your principal mode(s) first line).
+Executor: the **development** session (formerly implementation), working sequentially in the main checkout on branch `main`; persona per repo `AGENTS.md` (name your principal mode(s) first line); commit + push `main`. Kanban is the ledger only; the researcher verifies and folds.
 
-Env: host macOS arm64, cargo 1.101; ultra GPU job running (do not touch); Lima VMs stopped except when this order says otherwise; colima/dockhand running (do not touch); repo main includes this order.
+Env: host macOS arm64, cargo 1.101; ultra GPU job running (do not touch); Lima VMs stopped except when this order says otherwise; colima/dockhand running (do not touch); repo main includes T2 merged (`a6edc8e`) and this order.

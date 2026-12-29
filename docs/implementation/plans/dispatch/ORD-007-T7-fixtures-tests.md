@@ -1,6 +1,6 @@
 # ORD-007 — T7: fixtures + integration / golden tests (+ M0 exit checklist)
 
-status: issued (pre-written for the automated chain) · milestone: M0 · refs: M0-DoR D7 + T7 and §7
+status: queued for the development session · milestone: M0 · refs: M0-DoR D7 + T7 and §7
 (exit criteria); R1, R2, R3 (files only), R10, R14, R28
 
 ## Goal
@@ -19,8 +19,8 @@ line in `plans/NEXT-STEPS.md`.
 - No new production code unless a test exposes a genuine bug (record it).
 
 ## Acceptance
-fmt / clippy -D warnings / test workspace green; append `## ACK` / `## RESULT`; commit + push branch.
+fmt / clippy -D warnings / test workspace green; append `## ACK` / `## RESULT`; commit + push `main`.
 
-Worker: profile `default` (main model, reasoning xhigh), workspace `worktree` on your branch, persona per repo `AGENTS.md` (name your principal mode(s) first line).
+Executor: the **development** session (formerly implementation), working sequentially in the main checkout on branch `main`; persona per repo `AGENTS.md` (name your principal mode(s) first line); commit + push `main`. Kanban is the ledger only; the researcher verifies and folds.
 
-Env: host macOS arm64, cargo 1.101; ultra GPU job running (do not touch); Lima VMs stopped except when this order says otherwise; colima/dockhand running (do not touch); repo main includes this order.
+Env: host macOS arm64, cargo 1.101; ultra GPU job running (do not touch); Lima VMs stopped except when this order says otherwise; colima/dockhand running (do not touch); repo main includes T2 merged (`a6edc8e`) and this order.

@@ -1,6 +1,6 @@
 # ORD-003 — T3: `codex-graph` (env / fs / bin resolvers, mounts, epochs)
 
-status: issued (pre-written for the automated chain) · milestone: M0 · refs: M0-DoR D3 + T3; spec
+status: queued for the development session · milestone: M0 · refs: M0-DoR D3 + T3; spec
 §7.1, §7.2 (domains, subpaths), §7.4 (facets), §17.3; R1 (a domain with no provider exists — reports
 `absent`, never an error), R14 (skeletons only)
 
@@ -27,8 +27,8 @@ or absence), `Epoch` counter; resolvers for `env`, `fs`, `bin`.
 ## Acceptance
 `cargo fmt --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo test --workspace`
 green; no `unsafe`; no panics on bad input; deps only from M0-DoR §3. Append `## ACK` and `## RESULT`
-(commit sha, commands + outcomes, decisions, next step) to this file; commit + push your branch.
+(commit sha, commands + outcomes, decisions, next step) to this file; commit + push `main`.
 
-Worker: profile `default` (main model, reasoning xhigh), workspace `worktree` on your branch, persona per repo `AGENTS.md` (name your principal mode(s) first line).
+Executor: the **development** session (formerly implementation), working sequentially in the main checkout on branch `main`; persona per repo `AGENTS.md` (name your principal mode(s) first line); commit + push `main`. Kanban is the ledger only; the researcher verifies and folds.
 
-Env: host macOS arm64, cargo 1.101; ultra GPU job running (do not touch); Lima VMs stopped except when this order says otherwise; colima/dockhand running (do not touch); repo main includes this order.
+Env: host macOS arm64, cargo 1.101; ultra GPU job running (do not touch); Lima VMs stopped except when this order says otherwise; colima/dockhand running (do not touch); repo main includes T2 merged (`a6edc8e`) and this order.

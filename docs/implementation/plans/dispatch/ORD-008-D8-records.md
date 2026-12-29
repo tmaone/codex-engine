@@ -1,6 +1,6 @@
 # ORD-008 — D8: M0 results, notes and exit-criteria sign-off
 
-status: issued (pre-written for the automated chain) · milestone: M0 · refs: M0-DoR D8 + §5 risks + §7
+status: queued for the development session · milestone: M0 · refs: M0-DoR D8 + §5 risks + §7
 exit criteria
 
 ## Goal
@@ -21,6 +21,6 @@ Close M0 on paper: one results file with the evidence; the research session then
 ## Acceptance
 `M0-RESULTS.md` written; append `## ACK` / `## RESULT`; commit + push branch; task complete.
 
-Worker: profile `default` (main model, reasoning xhigh), workspace `worktree` on your branch, persona per repo `AGENTS.md` (name your principal mode(s) first line).
+Executor: the **development** session (formerly implementation), working sequentially in the main checkout on branch `main`; persona per repo `AGENTS.md` (name your principal mode(s) first line); commit + push `main`. Kanban is the ledger only; the researcher verifies and folds.
 
-Env: host macOS arm64, cargo 1.101; ultra GPU job running (do not touch); Lima VMs stopped except when this order says otherwise; colima/dockhand running (do not touch); repo main includes this order.
+Env: host macOS arm64, cargo 1.101; ultra GPU job running (do not touch); Lima VMs stopped except when this order says otherwise; colima/dockhand running (do not touch); repo main includes T2 merged (`a6edc8e`) and this order.

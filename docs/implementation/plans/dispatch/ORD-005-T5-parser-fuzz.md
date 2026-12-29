@@ -1,6 +1,6 @@
 # ORD-005 — T5: grammar parser subset + `cargo fuzz` target
 
-status: issued (pre-written for the automated chain) · milestone: M0 · refs: M0-DoR D5 + T5; spec
+status: queued for the development session · milestone: M0 · refs: M0-DoR D5 + T5; spec
 §7.2 (path + facet surface), §8 (the productions M0 needs); no evaluator
 
 ## Goal
@@ -23,8 +23,8 @@ as a proper parser (logos + winnow or a hand-written RD — pick one, say why), 
 
 ## Acceptance
 fmt / clippy -D warnings / test workspace green; fuzz target builds; 1 h fuzz clean; append
-`## ACK` / `## RESULT`; commit + push branch.
+`## ACK` / `## RESULT`; commit + push `main`.
 
-Worker: profile `default` (main model, reasoning xhigh), workspace `worktree` on your branch, persona per repo `AGENTS.md` (name your principal mode(s) first line).
+Executor: the **development** session (formerly implementation), working sequentially in the main checkout on branch `main`; persona per repo `AGENTS.md` (name your principal mode(s) first line); commit + push `main`. Kanban is the ledger only; the researcher verifies and folds.
 
-Env: host macOS arm64, cargo 1.101; ultra GPU job running (do not touch); Lima VMs stopped except when this order says otherwise; colima/dockhand running (do not touch); repo main includes this order.
+Env: host macOS arm64, cargo 1.101; ultra GPU job running (do not touch); Lima VMs stopped except when this order says otherwise; colima/dockhand running (do not touch); repo main includes T2 merged (`a6edc8e`) and this order.

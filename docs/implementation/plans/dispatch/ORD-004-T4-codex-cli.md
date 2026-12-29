@@ -1,6 +1,6 @@
 # ORD-004 — T4: `codex-cli` — `codex get` / `codex tree` (`--json`, `--depth`), stable errors
 
-status: issued (pre-written for the automated chain) · milestone: M0 · refs: M0-DoR D4 + T4; spec
+status: queued for the development session · milestone: M0 · refs: M0-DoR D4 + T4; spec
 §17.3 (envelope + error catalogue), §7.2, §7.4; R10
 
 ## Goal
@@ -21,8 +21,8 @@ The `codex` binary's M0 verbs: `get` and `tree`, wired over `codex-graph`/`codex
 
 ## Acceptance
 fmt / clippy -D warnings / test workspace green; `./target/debug/codex get env.PATH --json` and
-`codex tree fs.~ --depth 2` run on this host; append `## ACK` / `## RESULT`; commit + push branch.
+`codex tree fs.~ --depth 2` run on this host; append `## ACK` / `## RESULT`; commit + push `main`.
 
-Worker: profile `default` (main model, reasoning xhigh), workspace `worktree` on your branch, persona per repo `AGENTS.md` (name your principal mode(s) first line).
+Executor: the **development** session (formerly implementation), working sequentially in the main checkout on branch `main`; persona per repo `AGENTS.md` (name your principal mode(s) first line); commit + push `main`. Kanban is the ledger only; the researcher verifies and folds.
 
-Env: host macOS arm64, cargo 1.101; ultra GPU job running (do not touch); Lima VMs stopped except when this order says otherwise; colima/dockhand running (do not touch); repo main includes this order.
+Env: host macOS arm64, cargo 1.101; ultra GPU job running (do not touch); Lima VMs stopped except when this order says otherwise; colima/dockhand running (do not touch); repo main includes T2 merged (`a6edc8e`) and this order.
