@@ -19,12 +19,12 @@ ledger only (no worker assignments — the development session executes). One ro
 
 | order | title | milestone | status | commit | kanban |
 |---|---|---|---|---|---|
-| [ORD-101](ORD-101-T101-formats-core-json.md) | T101 — `codex-formats` core + JSON adapter | M1 | **dispatched → development** | — | — |
-| ORD-102 | T102 — TOML adapter (toml_edit) | M1 | queued | — | — |
-| ORD-103 | T103 — fish adapter + CST research gate | M1 | queued | — | — |
-| ORD-104 | T104 — gate pipeline, W1–W7, refusals, dry-run | M1 | queued | — | — |
-| ORD-105 | T105 — committer §24.5 | M1 | queued | — | — |
-| ORD-106 | T106 — history, `@prev`, rollback | M1 | queued | — | — |
-| ORD-107 | T107 — CLI `set` / `rollback` + goldens | M1 | queued | — | — |
-| ORD-108 | T108 — INV corpus + `tests/M1-EXIT.md` | M1 | queued | — | — |
-| ORD-109 | T109 — benches/M1 | M1 | queued | — | — |
+| [ORD-101](ORD-101-T101-formats-core-json.md) | T101 — `codex-formats` core + JSON adapter | M1 | **dispatched → development** | — | `t_8e69c0bf` |
+| ORD-102 | T102 — TOML adapter (toml_edit) | M1 | queued | — | `t_fedadc33` |
+| ORD-103 | T103 — fish adapter + CST research gate | M1 | queued | — | `t_ca65bfc3` |
+| ORD-104 | T104 — gate pipeline, W1–W7, refusals, dry-run | M1 | queued | — | `t_c6167db5` |
+| ORD-105 | T105 — committer §24.5 | M1 | queued | — | `t_5e9b54c5` |
+| ORD-106 | T106 — history, `@prev`, rollback | M1 | queued | — | `t_be7dad1f` |
+| ORD-107 | T107 — CLI `set` / `rollback` + goldens | M1 | queued | — | `t_5ce32df4` |
+| ORD-108 | T108 — INV corpus + `tests/M1-EXIT.md` | M1 | queued | — | `t_a80ba427` |
+| ORD-109 | T109 — benches/M1 | M1 | queued | — | `t_3453eb5e` |
