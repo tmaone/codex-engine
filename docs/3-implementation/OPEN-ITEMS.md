@@ -68,3 +68,6 @@ Everything else (CR-001/002/003/005/006) is closed (definition); R2B-001/R2B-002
 | G8 | Q95/Q98–Q102 | Annex F | the six open behaviour questions |
 | G9 | history/memory: `ctx.loc` combined states | §21.20 | already bounded; no open gap (checked) |
 | G10 | M0 fixtures | — | no fixture corpus/bench harness chosen yet (R6) |
+| G11 | D170 undefined (one ref, §34 table `resolve-intent`) | §34 | define the intended decision (2-R73/78) or renumber the ref |
+| G12 | R7 missing from Annex B (register: lazy loading of config corpora, T3, P0) | Annex B | restore the row |
+| G13 | Q1 used twice (question table line 369 + Annex F line 10850) | Annex F | renumber one (Annex F canonical) |
