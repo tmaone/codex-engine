@@ -767,6 +767,28 @@ message). Protocol 38 v0.1 (§8b).
 
 ---
 
+## SR-11 — Records-backed documentation architecture: searchable, retrievable, nothing lost (draft · open) (2026-12-28)
+
+**Owner's words (summary).** Everything said in the chats and in the specifications chat defines the
+project and was processed per bump, but from bump to bump things were accidentally missed,
+overpassed, or faded; the spec size and document lengths make cross-context, cross-document
+verification hard. Wanted: everything laid up, **searchable and retrievable according to what it
+denotes**, so the implementation can look up on demand, load if necessary, and never miss what is
+relevant/applicable; a reorganisation of the documentation folders, files, filenames and contents
+follows implicitly.
+
+**Proposal (parent, 2026-12-28).** `docs/3-implementation/DOCS-architecture-proposal.md`: a
+**record layer** (one typed record per truth: `req/dec/q/nfr/sr/pr/finding/open`, YAML front-matter
++ body, id-named files) + **chunked prose** (one file per spec section, stable § addresses) +
+**generated views** (Annex B/E/F, the single-file edition, `INDEX.md`, `index.jsonl`,
+`coverage.md`) + **`tools/docs/`** (`build.py`, `check.py`, `search.py`, `get.py`; `docs search`,
+`get §35.3`, `get D141`, `refs R22`, `check`); a transcript harvest to close the chat gap; migration
+M1–M6; old editions to `archive/`. Recommendation: option A (chunked prose + record layer for ids).
+
+**Status.** open — awaiting the owner's decision (option A/B/C, chunk size, tools in Python now).
+
+---
+
 ## Worked example (for the fold, from SR-06/SR-07) — exporting `HOMEBREW_*` env vars to a file
 
 Owner: "include as an example, it may be useful later on."
