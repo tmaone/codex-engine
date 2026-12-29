@@ -16,6 +16,9 @@ codex-proto = { path = "../codex-proto" }
 codex-formats = { path = "../codex-formats" }
 blake3 = "1.8"
 serde_json = "1"
+rustix = { version = "1.1", features = ["fs", "process"] }
+xattr = "1"
+unicode-normalization = "0.1"
 
 [dev-dependencies]
 tempfile = "3"

@@ -41,21 +41,37 @@
 //! `E_BUSY` (the lock) and `E_CONFLICT` (the re-plan against a changed file) belong to the commit
 //! (T105). The CLI wiring is T107.
 
+mod commit;
 mod gate;
 mod meta;
 mod refusals;
 mod render;
 mod select;
+mod state;
+mod sys;
 
 pub(crate) use codex_formats::coded_payload;
 pub use codex_formats::{ByteRange, Op, Patch, Warning};
+pub use commit::{
+    CommitOptions, CommitOutcome, CommitRecord, commit_plan, lock_key, lock_path, sweep_stale_tmp,
+};
 pub use gate::{PlanOptions, WritePlan, WriteTarget, plan_write};
 pub use meta::FileMeta;
 pub use refusals::{RefusalRequest, Refusals, elevation_command};
 pub use render::render_plan;
 pub use select::adapter_for;
+pub use state::StateDir;
 
 use codex_proto::{CodexError, ErrorCode, ErrorPayload};
+
+/// Lowercase hex of arbitrary bytes.
+pub(crate) fn bytes_hex(bytes: &[u8]) -> String {
+    let mut out = String::with_capacity(bytes.len() * 2);
+    for byte in bytes {
+        out.push_str(&format!("{byte:02x}"));
+    }
+    out
+}
 
 /// A coded error with no hint.
 pub(crate) fn error(code: ErrorCode, message: impl Into<String>) -> CodexError {

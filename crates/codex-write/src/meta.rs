@@ -21,10 +21,17 @@ pub struct FileMeta {
     /// The `@managed_by=brew` extended attribute (M1 never reads xattrs, so the real gate always
     /// passes `false`; the brew keg path prefixes are checked directly).
     pub managed_by_brew: bool,
+    /// Device id of the file (the commit re-verifies `(st_dev, st_ino)` against it; `0` when
+    /// built by hand with [`FileMeta::new`]).
+    pub dev: u64,
+    /// Inode number of the file (`0` when built by hand with [`FileMeta::new`]).
+    pub ino: u64,
+    /// Owning group id (`0` when built by hand with [`FileMeta::new`]).
+    pub gid: u32,
 }
 
 impl FileMeta {
-    /// Build metadata by hand (tests, pure classification).
+    /// Build metadata by hand (tests, pure classification); `dev`, `ino` and `gid` are `0`.
     pub const fn new(mode: u32, uid: u32, nlink: u64, is_regular: bool) -> Self {
         Self {
             mode,
@@ -32,6 +39,9 @@ impl FileMeta {
             nlink,
             is_regular,
             managed_by_brew: false,
+            dev: 0,
+            ino: 0,
+            gid: 0,
         }
     }
 
@@ -43,6 +53,9 @@ impl FileMeta {
             nlink: metadata.nlink(),
             is_regular: metadata.file_type().is_file(),
             managed_by_brew: false,
+            dev: metadata.dev(),
+            ino: metadata.ino(),
+            gid: metadata.gid(),
         }
     }
 

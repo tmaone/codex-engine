@@ -131,3 +131,79 @@ Env: host macOS arm64, cargo 1.101; ultra GPU job running (do not touch); Lima V
 render, `meta.rs` (`FileMeta`), `select.rs`.
 
 ## ACK
+
+Mode: **Principal Rust Architect** (with Principal Database Architect for the state/snapshot layout). ACK delivered 2026-12-29 by the development session.
+
+- In scope: `crates/codex-write/**`, root `Cargo.toml` / `Cargo.lock`, this order file, one line in
+  `plans/NEXT-STEPS.md`.
+- Out of scope and untouched: `codex-formats`, `codex-proto` (no helper had to become public).
+- New deps (allowed list only): `rustix = "1.1"` (features `fs`, `process` — flock/openat/fstat/
+  fchmod/fchown/renameat/unlinkat/fsync/fdatasync, `test_kill_process`), `xattr = "1"` (fd-based
+  `FileExt` list/get/set), `unicode-normalization = "0.1"` (NFC of the lock key basename).
+  `exacl` not used (macOS ACLs come from `fcopyfile`). `unsafe` only in `src/sys.rs` (macOS).
+
+## RESULT
+
+Mode: **Principal Rust Architect** (Principal Database Architect for state layout). Committer
+implemented: `src/state.rs` (`StateDir`), `src/commit.rs` (`CommitOptions`, `CommitOutcome`,
+`CommitRecord`, `commit_plan`, `lock_key`, `lock_path`, `sweep_stale_tmp`), `src/sys.rs` (the
+macOS wrappers), `FileMeta` gains `dev`/`ino`/`gid` (filled by `plan_write`; `FileMeta::new`
+keeps its 4-arg shape with 0s). `tests/commit.rs` 14 tests + 4 state unit tests = **18 new, 334
+green** (316 prior unchanged); fmt/clippy clean; docs only the known `Q01`.
+
+### Decisions (as requested)
+1. **Lock key bytes** — `key = blake3(dev_le_u64 ‖ ino_le_u64 ‖ nfc(basename))`, 64 hex; file
+   `state/run/locks/<key>.lock` (`O_RDWR|O_CREAT|O_NOFOLLOW|O_CLOEXEC`, 0600, never unlinked),
+   `flock(LOCK_EX|LOCK_NB)` retried every 5 ms up to `lock_wait_ms` (250 default), then `E_BUSY`
+   with hint `retry after <N> ms; the lockfile <path> stays on disk (never unlinked)`. `dev`/`ino`
+   are the parent directory's. NFC via `unicode-normalization` (precomposed and decomposed `é`
+   give the same key; tested).
+2. **Metadata approach + deps** — bytes are written first, then metadata:
+   - **macOS**: `st_flags` `UF_IMMUTABLE|SF_IMMUTABLE` (0x2|0x20000) → `E_FORBIDDEN` + hint
+     `chflags nouchg <path>`; `fcopyfile(old, tmp, NULL, COPYFILE_STAT|COPYFILE_ACL)` (owner, mode,
+     flags, ACL, times) via `src/sys.rs`; xattrs via `xattr::FileExt` skipping
+     `com.apple.provenance`, `com.apple.decmpfs`, `com.apple.macl`; then mtime reset to now.
+   - **Linux**: `fchown` (best effort, `EPERM` ignored, other errno warns) → `fchmod` (mode
+     `& 0o7777`) → xattrs fd-to-fd with `system.posix_acl_access` sorted last; `EOPNOTSUPP`
+     (errno 45/95) is a clean no-op, every other failure is a warning.
+   - **`unsafe`** — only `src/sys.rs`, macOS-gated, three tiny `#[allow(unsafe_code)]` wrappers
+     with `// SAFETY:` comments: `fcntl(fd, F_BARRIERFSYNC)`, `fcntl(fd, F_FULLFSYNC)` and
+     `fcopyfile(COPYFILE_STAT|COPYFILE_ACL)` (rustix exposes none of the three).
+3. **mtime choice** — the commit advances mtime: Linux the `write` sets now; macOS `COPYFILE_STAT`
+   would carry the old times over, so `File::set_times(set_modified(SystemTime::now()))` runs
+   after the copy (pinned: old mtime set to 2001-09-09, commit's mtime is within 60 s of now).
+   Mode, owner, flags, ACLs, xattrs are copied.
+4. **Snapshot storage** — `state/snapshots/<blake3 hex>`, raw bytes, 0600, written temp+rename
+   with the dir synced, idempotent when present; `StateDir::snapshot(hex) -> Option<Vec<u8>>`
+   rejects bad handles. `clonefile`/`FICLONE` and `.zst` deferred (config-sized files).
+5. **Epoch counter** — `state/epoch` (decimal text, 0600), read 0 when absent, new epoch = old+1
+   (first commit 1), atomic temp+rename (`write_epoch`), written after the history append. History
+   `<key>.jsonl`, one sorted-key JSON line `{agent, canonical_path, epoch, new_hash, old_hash, op,
+   snapshot_new, snapshot_old, ts}` (0600, append + `sync_all`).
+6. **`E_CONFLICT_POST_COMMIT`** — not a §17.3 code → `E_CONFLICT`, message starting
+   `overwritten_by_other: post-rename verification failed: expected blake3 <16>…, the file on
+   disk is <16>…`, hint names the old-bytes snapshot (`state/snapshots/<old_hash>`); never
+   auto-restored; nothing published (epoch unchanged).
+7. **Step-9 deferrals (not forgotten)** — `own_writes` registry, node invalidation, index delta,
+   audit line, change event: daemon-only, not needed by a single-process CLI in M1.
+8. **CAS errors** — symlink appearing after the plan (`O_NOFOLLOW` → ELOOP): `E_UNSAFE_PATH`;
+   vanished file: `E_CONFLICT` "vanished"; inode change: `E_CONFLICT`; hash mismatch:
+   `E_CONFLICT` with both 16-hex prefixes and the hint `re-plan against the current content (§9.4:
+   one re-plan allowed)`; no retry inside commit. INV1 (`new_bytes == old_bytes`) returns
+   `Unchanged` before taking the lock. Stale sweep (dead PID only, `test_kill_process` ESRCH;
+   current PID's temps never removed) runs at commit start and on every error path; every early
+   return after the temp exists unlinks it.
+
+### Tests (18 new)
+Fish/toml/json happy paths (bytes = `new_bytes`, mode 0644 preserved, snapshots old+new at
+0600, epoch 1→2, history 2 sorted-key lines with the full field set, no `.codex.*.tmp`);
+lockfile 0600 and survives; INV1 `Unchanged` (mtime, bytes, epoch, snapshots, history untouched);
+INV6 external edit (E_CONFLICT both hashes + hint, file is the third party's, lock released,
+re-plan commits at epoch 1 against the new base); vanished + symlink-appeared; lock held → E_BUSY
+hint `retry after 60 ms` within 55 ms–2 s, release → commit, lockfile persists; lock key
+stable/NFC-folded/distinct; INV5 two keys one file (B conflicts, re-plan B, both values parse);
+metadata (mode 0640, uid, user xattr, mtime advanced within 60 s); macOS ACL (`chmod +a`, skipped
+if unavailable); macOS immutable flag (`chflags uchg` → E_FORBIDDEN + `chflags nouchg`, no temp
+left, skipped if unavailable); stale sweep (dead PID removed, current PID kept, at commit start
+too); doctored `result_hash` → `overwritten_by_other:` + snapshot hint, bytes stay, epoch 0;
+state dir 0700 + snapshot/history/epoch/lock 0600.
