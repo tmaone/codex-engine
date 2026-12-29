@@ -646,6 +646,37 @@ when its availability can be estimated. Research to follow: deep fan-out.
 
 ---
 
+## SR-09 — Dual traversal: one location cursor, two notations (graph dots, fs slashes) (draft · open) (2026-12-28)
+
+**Owner's words (summary).** "dual-mode traversal on the REPL — one systemic, where we navigate root to
+sub-tree nodes using the dot notation (`sys.devices`; `ls` gives the nodes of the devices;
+`programs.something` enters the sub-domain or sub-graph) and then the corresponding operations,
+actions, verbs become available while in that particular sub-domain — filesystem navigation but for
+our whole platform. The other mode is the filesystemic one — slashes as in bash/fish — offering as
+many as possible of the luxuries (cd, ls, …). `ls` may be systemic-based or, more advanced, eza-based
+… navigation shall be fluent and effortless, simple when necessary, advanced if wanted … look and
+feel as close to the platform as possible, not deviating a lot from traditional shell navigation."
+
+**What the spec already has.** `ctx.cwd` (§7.10: `cd` changes it; resolution order alias → cwd +
+suffix → unique prefix; interactive prompt only; cwd is binding, history is suggestion);
+`ctx.aliases`, `ctx.history`; §8.10 **T4 prelude verb "plus the contextual verbs of the active
+domain (listed, not guessed)"** — the active domain is named but not defined; the 15 root domains
+(`sys env fs bin config shell pkg comp ctx fn jobs dev container net`); §21.1 the prompt pane and
+top-bar place cluster; §21.15 the two-gutter echo.
+
+**Consultation (parent, 2026-12-28) — proposal:** one cursor `ctx.loc` (a location is a cell path —
+including `fs."…"`), two notations (graph dots, fs slashes), `ctx.cwd` stays the fs directory,
+`ctx.prev` for `cd -`, `ctx.stack` for pushd/popd; prompt shows the location with a kind glyph;
+`ls` = the prelude `list` verb (alias) returning a typed Table, presenters table/long/tree/json
+(eza-style is a presenter, not a different meaning); contextual verbs = the prelude/domain verbs and
+capabilities applicable to `ctx.loc`, listed and marked `context`; `cd sys.devices`, `cd ..`, `cd -`,
+`cd /path`, `cd ~`, `cd fs."…"` all set the same cursor; `pwd` reads `ctx.cwd`. Interactive only
+(§7.10 round-14 rule) — scripts stay rooted. `ls --all` shows gated/conflict/ghosted (§Q104).
+
+**Status.** open — awaiting the owner's confirmation of the cursor model and the names.
+
+---
+
 ## Worked example (for the fold, from SR-06/SR-07) — exporting `HOMEBREW_*` env vars to a file
 
 Owner: "include as an example, it may be useful later on."
