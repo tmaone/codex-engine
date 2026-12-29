@@ -1,0 +1,15 @@
+[package]
+name = "codex-graph"
+description = "Codex Engine graph crate: resolvers, domains, mounts (§29.1)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+# codex-proto is added here in T3, when the resolvers consume it.

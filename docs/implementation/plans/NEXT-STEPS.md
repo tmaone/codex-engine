@@ -39,4 +39,6 @@ research it, and produce the definition of ready for M0.
 ## Done (2026-12-28)
 R1 audit (AUDIT-v3.13.md, revised), R2/R3 (OPEN-ITEMS + AUDIT + DEPENDENCIES), R5 library survey, CR-007 seed study (2-R89), M1–M7 docs reorg (REORG-REPORT.md). Next: owner decisions on the reorg findings (R247/R248, D170, Annex F statuses), then the research queue R4 (CR-004 etc.) and M0.
 
-R6 M0 Definition of Ready written (`M0-DoR.md`, 2026-12-29). Side sprint for the language-layer convergence (`SIDE-SPRINT-language-capture.md`, S1–S7) deferred to GPU/CPU headroom; VMs stopped. Next: M0 (workspace, proto, graph, cli).
+R6 M0 Definition of Ready written (`M0-DoR.md`, 2026-12-29). Side sprint for the language-layer convergence (`SIDE-SPRINT-language-capture.md`, S1–S7) deferred to GPU/CPU headroom; VMs stopped.
+
+M0 **T1** done (2026-12-29): Cargo workspace at repo root (`Cargo.toml`, resolver 3, edition 2024, workspace lints), `crates/codex-proto`, `crates/codex-graph`, `crates/codex-cli` (bin `codex`) stubs, `rustfmt.toml`, CI (`.github/workflows/ci.yml`: fmt, clippy `-D warnings`, test, build). Next: M0 T2 (`codex-proto`, D2).
