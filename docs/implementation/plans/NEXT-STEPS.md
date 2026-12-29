@@ -34,3 +34,7 @@ research it, and produce the definition of ready for M0.
 2. R5 in parallel with R4.
 3. R6 → M0 (first crate commits), CI + benches.
 4. Re-check `PLAN-two-sprints.md` §5 at each fold.
+
+
+## Done (2026-12-28)
+R1 audit (AUDIT-v3.13.md, revised), R2/R3 (OPEN-ITEMS + AUDIT + DEPENDENCIES), R5 library survey, CR-007 seed study (2-R89), M1–M7 docs reorg (REORG-REPORT.md). Next: owner decisions on the reorg findings (R247/R248, D170, Annex F statuses), then the research queue R4 (CR-004 etc.) and M0.
