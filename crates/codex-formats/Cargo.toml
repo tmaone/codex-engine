@@ -1,0 +1,17 @@
+[package]
+name = "codex-formats"
+description = "Codex Engine formats crate: the §7.3 Adapter trait and the format adapters (JSON first) (§29.1)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+codex-proto = { path = "../codex-proto" }
+blake3 = "1.8"
+serde_json = { version = "1", features = ["preserve_order"] }

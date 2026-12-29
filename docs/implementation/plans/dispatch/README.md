@@ -57,6 +57,12 @@ nothing to spawn. (The one worker run, T2, is archived — code merged, transcri
 - **Deep research**: when an order needs a fan-out search (library choice, protocol detail), the
   researcher runs it here (`donsetch_search` / `web_search_plus(mode="research")`) or writes the
   allowance into the order for development to run autonomously.
+- **Questions are answered, not left in chat.** A question from development (in its session or in
+  a `## ACK`) is answered in that order's `## Answer (researcher, date)` section, committed, and
+  delivered by resuming the development session with a pointer to it — in the same cycle, never
+  queued behind the next order. If the question is noticed mid-turn, the answer is written at once
+  and delivered as the next message the moment the turn ends. The researcher checks the
+  development session's output at every turn boundary for questions, not just the `## ACK`.
 - **Standing pre-approval (owner, 2026-12-29):** after T101 verifies, the researcher
   verifies → folds → dispatches down the roadmap without waiting for per-order confirmation
   (M1 chain ORD-101…109, then M1.5 → M2 → M2.5 → M3 → M4 → M5 → the v0.3–v0.6 rounds → M6 → M6.5 →

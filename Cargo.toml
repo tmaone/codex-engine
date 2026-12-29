@@ -4,6 +4,7 @@ members = [
     "crates/codex-proto",
     "crates/codex-graph",
     "crates/codex-cli",
+    "crates/codex-formats",
 ]
 
 [workspace.package]

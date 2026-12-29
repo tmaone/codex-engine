@@ -21,7 +21,7 @@ INV1–INV6 and INV10; `benches/M1.md` carries the numbers; a fish `PATH` edit p
   `replacement: String` exact bytes incl. indentation, `warnings`, `result_hash`), `Warning`
   (`MultiWriter`, …), `Caps { writable, comment_preserving, block_granular, needs_cst }`, error
   mapping onto `codex-proto` `CodexError` (`E_UNSUPPORTED_FORMAT`, `E_VALIDATION`, `E_ANCHOR_GONE`,
-  `E_PARSE`, `E_AMBIGUOUS`, `E_UNSUPPORTED_OP`, `E_TOO_LARGE`).
+  `E_PARSE`, `E_AMBIGUOUS`, `E_UNSUPPORTED`, `E_TOO_LARGE`).
 - **D2 JSON adapter (T101)** — `serde_json` with `preserve_order`; key anchors (dotted path of object
   keys / array index); `set` = replace member value, `+=` on array = append element, `-=` = remove
   element; missing-key creation rule defined once here; a JSONC file (comments) is refused
