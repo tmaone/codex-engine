@@ -1,0 +1,4425 @@
+{
+ "generated": "2026-12-28",
+ "source": "codex-engine-spec-v3.13.md",
+ "sections": [
+  {
+   "addr": "1.0",
+   "title": "1. The project: what it is, why, and the principles",
+   "file": "1.0-1-the-project-what-it-is.md",
+   "kind": "chapter",
+   "lines": 8,
+   "bytes": 517,
+   "sha256": "5986a3b49fd146d556e57444737d04d2fa2e55bf70bf6660f66ca1379e8a9ce7"
+  },
+  {
+   "addr": "1.1",
+   "title": "1.1 The project in one paragraph",
+   "file": "1.1-1-1-the-project-in-one.md",
+   "kind": "sub",
+   "lines": 14,
+   "bytes": 1009,
+   "sha256": "5853891926d3b092bfca9884a7834e18124062ef8f06ea760a216feccbedcdfd"
+  },
+  {
+   "addr": "1.2",
+   "title": "1.2 The problem",
+   "file": "1.2-1-2-the-problem.md",
+   "kind": "sub",
+   "lines": 17,
+   "bytes": 1269,
+   "sha256": "1261e98e3ac2da217a14c8a344270aafea8d29c6b93f9eae1b7cea7230335ade"
+  },
+  {
+   "addr": "1.3",
+   "title": "1.3 The idea",
+   "file": "1.3-1-3-the-idea.md",
+   "kind": "sub",
+   "lines": 20,
+   "bytes": 1423,
+   "sha256": "ea3fcf23949be162dea359c33a2e0c86c1889e8cc95b26437050a98c4abf250e"
+  },
+  {
+   "addr": "1.4",
+   "title": "1.4 What it does \u2014 the functionality map",
+   "file": "1.4-1-4-what-it-does-the.md",
+   "kind": "sub",
+   "lines": 19,
+   "bytes": 2317,
+   "sha256": "6923cc0b5038045f2c6c23ade31158f81549c764f0f571fce2c4d0f4fd83952a"
+  },
+  {
+   "addr": "1.5",
+   "title": "1.5 What it refuses to be",
+   "file": "1.5-1-5-what-it-refuses-to.md",
+   "kind": "sub",
+   "lines": 10,
+   "bytes": 705,
+   "sha256": "ddbafc309e432172e7b651239424096eedb836d0802e7d83381a9dbb32ae231b"
+  },
+  {
+   "addr": "1.6",
+   "title": "1.6 Design principles \u2014 the constitution",
+   "file": "1.6-1-6-design-principles-the-constitution.md",
+   "kind": "sub",
+   "lines": 24,
+   "bytes": 2939,
+   "sha256": "ccac1df9eeed049480b761eeca9c5f3a1e4af1bf3858cf5714779f39f692cf56"
+  },
+  {
+   "addr": "1.7",
+   "title": "1.7 Architecture at a glance",
+   "file": "1.7-1-7-architecture-at-a-glance.md",
+   "kind": "sub",
+   "lines": 29,
+   "bytes": 2536,
+   "sha256": "9ffbdc7135cdae12087ad027be7994902f634ee8c2bfe77955ecd289c7ac3c88"
+  },
+  {
+   "addr": "1.8",
+   "title": "1.8 Four walks through the system",
+   "file": "1.8-1-8-four-walks-through-the.md",
+   "kind": "sub",
+   "lines": 3,
+   "bytes": 39,
+   "sha256": "7b67e8c7a62ac2d2195589984222525c528c4b8203593d9627f3bbdc96a4b4b3"
+  },
+  {
+   "addr": "1.u9",
+   "title": "Walk A \u2014 a sentence, a move, a verification (the user's path)",
+   "file": "1.u9-walk-a-a-sentence-a-move.md",
+   "kind": "sub",
+   "lines": 25,
+   "bytes": 1980,
+   "sha256": "f49d44d6eac42d4ee2817b275672c1341e7f4a4acf70f285eb62c11e04caa852"
+  },
+  {
+   "addr": "1.u10",
+   "title": "Walk B \u2014 an agent, a capability that is missing, and a report (the agent's path)",
+   "file": "1.u10-walk-b-an-agent-a-capability.md",
+   "kind": "sub",
+   "lines": 19,
+   "bytes": 1316,
+   "sha256": "794baeda3d05134c18f9722b642a46e46cdceb57188d69d4cec44da5277f05ed"
+  },
+  {
+   "addr": "1.u11",
+   "title": "Walk C \u2014 a read that is a question about planes (no write)",
+   "file": "1.u11-walk-c-a-read-that-is.md",
+   "kind": "sub",
+   "lines": 10,
+   "bytes": 607,
+   "sha256": "285d9bcb6ec050898138b54a21b5daece4efc62d773635df1d9ff253f586fa97"
+  },
+  {
+   "addr": "1.u12",
+   "title": "Walk D \u2014 an update while a job runs (the machine's path)",
+   "file": "1.u12-walk-d-an-update-while-a.md",
+   "kind": "sub",
+   "lines": 9,
+   "bytes": 606,
+   "sha256": "cbdfd30ea55954360c9fa3ff3fb5d0d9d08d1f720e1374b50ce6f2edd6cad526"
+  },
+  {
+   "addr": "1.9",
+   "title": "1.9 How the parts fit",
+   "file": "1.9-1-9-how-the-parts-fit.md",
+   "kind": "sub",
+   "lines": 15,
+   "bytes": 1097,
+   "sha256": "5262887e8fe9fe03a4e3994ab7fa9e81eded796352ca7e5036f6432634826155"
+  },
+  {
+   "addr": "1.10",
+   "title": "1.10 Conventions and provenance",
+   "file": "1.10-1-10-conventions-and-provenance.md",
+   "kind": "sub",
+   "lines": 13,
+   "bytes": 965,
+   "sha256": "c0caa8a6b3036a7594d3390c889dc57b5b6b355d19353865e854f383d99e8455"
+  },
+  {
+   "addr": "1.11",
+   "title": "1.11 Status, review, and the research agenda",
+   "file": "1.11-1-11-status-review-and-the.md",
+   "kind": "sub",
+   "lines": 27,
+   "bytes": 2621,
+   "sha256": "e84a64e4f998a424517f23ae2b14e028ca5982592762749bd12cad1832b16462"
+  },
+  {
+   "addr": "1.u16",
+   "title": "What changed in v3.7.1 (patch edition, 2-R78\u20132-R80)",
+   "file": "1.u16-what-changed-in-v3-7-1.md",
+   "kind": "sub",
+   "lines": 22,
+   "bytes": 2963,
+   "sha256": "ad3ccd69dfd732acf7d81e53fbce93fe0c2fa742d1b3a54ddc96d4fc465a9743"
+  },
+  {
+   "addr": "1.12",
+   "title": "1.12 Inspirations and lineage",
+   "file": "1.12-1-12-inspirations-and-lineage.md",
+   "kind": "sub",
+   "lines": 22,
+   "bytes": 2344,
+   "sha256": "3946a6a4c9803a7eb73adbd91a40aa1c8a1edfc8f6bf2053cd32430275bb6f45"
+  },
+  {
+   "addr": "2.0",
+   "title": "2. Purpose",
+   "file": "2.0-2-purpose.md",
+   "kind": "chapter",
+   "lines": 17,
+   "bytes": 1421,
+   "sha256": "ca84c136a33b733d3bf87f3453b4d4b3f729860ca03ec88b69ca6d377c2c2328"
+  },
+  {
+   "addr": "2.u1",
+   "title": "Design principles",
+   "file": "2.u1-design-principles.md",
+   "kind": "sub",
+   "lines": 21,
+   "bytes": 1312,
+   "sha256": "055539fe48f4b0fb3b02d698e33fb73382840eff8ec57e60ff25bd5dd0b5fd00"
+  },
+  {
+   "addr": "3.0",
+   "title": "3. Goals and non-goals",
+   "file": "3.0-3-goals-and-non-goals.md",
+   "kind": "chapter",
+   "lines": 4,
+   "bytes": 540,
+   "sha256": "588161f8980df5ea25d3686c1b19b32d4cd4aa3b57b5aa2e64e0b7ca4ef5231b"
+  },
+  {
+   "addr": "3.u1",
+   "title": "Goals (each with the condition that says it is met)",
+   "file": "3.u1-goals-each-with-the-condition-that.md",
+   "kind": "sub",
+   "lines": 13,
+   "bytes": 1540,
+   "sha256": "0dcbcf027a4d93065f54f7042487742819224fd542a3cde5e2c79665174358e2"
+  },
+  {
+   "addr": "3.u2",
+   "title": "Non-goals",
+   "file": "3.u2-non-goals.md",
+   "kind": "sub",
+   "lines": 11,
+   "bytes": 2098,
+   "sha256": "a4f8b43a25529d519eccb4ef76819f1ba17d93747df1986d335acbb1747598e5"
+  },
+  {
+   "addr": "3.3",
+   "title": "3.3 Licensing: candidates are not filtered by licence (C49)",
+   "file": "3.3-3-3-licensing-candidates-are-not.md",
+   "kind": "sub",
+   "lines": 32,
+   "bytes": 2263,
+   "sha256": "77ec3691ee83ce939a73ecc9bf0524d8cff1ea9c227da5353f72a62c73291a2e"
+  },
+  {
+   "addr": "4.0",
+   "title": "4. Users and surfaces",
+   "file": "4.0-4-users-and-surfaces.md",
+   "kind": "chapter",
+   "lines": 9,
+   "bytes": 845,
+   "sha256": "be4df360bf875ceeb573ef4a9a1f47efd9d14b1fc20a4c6c1a156ec55ed23d42"
+  },
+  {
+   "addr": "4.1",
+   "title": "4.1 Surfaces",
+   "file": "4.1-4-1-surfaces.md",
+   "kind": "sub",
+   "lines": 15,
+   "bytes": 1390,
+   "sha256": "ce02631961badadac26fcb15e95fba356ceeee5443fdbb264a0c1bcc9cf7e1b2"
+  },
+  {
+   "addr": "4.2",
+   "title": "4.2 Where the work happens (C5)",
+   "file": "4.2-4-2-where-the-work-happens.md",
+   "kind": "sub",
+   "lines": 33,
+   "bytes": 2546,
+   "sha256": "f3f06596136111cbfe4c1a87a47e17400ab5ed91f1d5d676b58088cda7fc06ee"
+  },
+  {
+   "addr": "4.3",
+   "title": "4.3 Users, sessions, agents (C4)",
+   "file": "4.3-4-3-users-sessions-agents-c4.md",
+   "kind": "sub",
+   "lines": 14,
+   "bytes": 1048,
+   "sha256": "3cbbf288b623ed3209b9bb230cd5cd73ec37a2a1a99e10320da59af0547132ae"
+  },
+  {
+   "addr": "5.0",
+   "title": "5. The core ideas, one by one",
+   "file": "5.0-5-the-core-ideas-one-by.md",
+   "kind": "chapter",
+   "lines": 9,
+   "bytes": 897,
+   "sha256": "67be8ffe088bcf5ab449130d96421cfc5cb53d98c023f39c50500f1604b506fa"
+  },
+  {
+   "addr": "5.1",
+   "title": "5.1 The graph",
+   "file": "5.1-5-1-the-graph.md",
+   "kind": "sub",
+   "lines": 18,
+   "bytes": 1154,
+   "sha256": "096010b449957eaccc417701f63eb483d675bca6e348774a39c96a2d60a8a94a"
+  },
+  {
+   "addr": "5.2",
+   "title": "5.2 Acquisition",
+   "file": "5.2-5-2-acquisition.md",
+   "kind": "sub",
+   "lines": 16,
+   "bytes": 896,
+   "sha256": "f9edd5c4edfbf504f6e735d01d94bd5b8e32db0fb5b4a5aff4e3a2314023a432"
+  },
+  {
+   "addr": "5.3",
+   "title": "5.3 Grounding",
+   "file": "5.3-5-3-grounding.md",
+   "kind": "sub",
+   "lines": 17,
+   "bytes": 1048,
+   "sha256": "2831ca5ab2c0285e0d7359b4b9ebc4056513a119e8d8988b0866905771a28a2e"
+  },
+  {
+   "addr": "5.4",
+   "title": "5.4 Indexing",
+   "file": "5.4-5-4-indexing.md",
+   "kind": "sub",
+   "lines": 15,
+   "bytes": 888,
+   "sha256": "5bbb1238c91a653cf0023a8931ecf1f59f54a13e50d657edf9f7c6d5989a9f14"
+  },
+  {
+   "addr": "5.5",
+   "title": "5.5 Recall and the fusion of signals",
+   "file": "5.5-5-5-recall-and-the-fusion.md",
+   "kind": "sub",
+   "lines": 17,
+   "bytes": 1054,
+   "sha256": "775905befc235e66194fce76f7bbe1915dc4b1710441f479c6c9e3e8714f18e4"
+  },
+  {
+   "addr": "5.6",
+   "title": "5.6 Semantics",
+   "file": "5.6-5-6-semantics.md",
+   "kind": "sub",
+   "lines": 16,
+   "bytes": 902,
+   "sha256": "88650e5b40ab8de2a3536a625f582f0fdd7a02f212efa7c7a0eea4a3cfc163d9"
+  },
+  {
+   "addr": "5.7",
+   "title": "5.7 Linguistics",
+   "file": "5.7-5-7-linguistics.md",
+   "kind": "sub",
+   "lines": 17,
+   "bytes": 964,
+   "sha256": "9ac76adfdb08d20bda122eceedd60c114ebdece52b6cfd28296cea75c0489810"
+  },
+  {
+   "addr": "5.8",
+   "title": "5.8 The models",
+   "file": "5.8-5-8-the-models.md",
+   "kind": "sub",
+   "lines": 15,
+   "bytes": 855,
+   "sha256": "348faac2b7d9a3f93caa3fa91000b36af1459fe65893e618a86da8a92996f32e"
+  },
+  {
+   "addr": "5.9",
+   "title": "5.9 Intent, slots, and the chain",
+   "file": "5.9-5-9-intent-slots-and-the.md",
+   "kind": "sub",
+   "lines": 19,
+   "bytes": 1179,
+   "sha256": "65931a82e6786cec009d4d99928807fb4725ecbb9a6c4a60466cb85c23e6b200"
+  },
+  {
+   "addr": "5.10",
+   "title": "5.10 Contracts, transactions, sessions",
+   "file": "5.10-5-10-contracts-transactions-sessions.md",
+   "kind": "sub",
+   "lines": 16,
+   "bytes": 1006,
+   "sha256": "352d6375b751514b378f3cb3d0e3ccc86c3842a4704c1246e1f7e15dfa009a08"
+  },
+  {
+   "addr": "5.11",
+   "title": "5.11 What the combination enables",
+   "file": "5.11-5-11-what-the-combination-enables.md",
+   "kind": "sub",
+   "lines": 23,
+   "bytes": 1536,
+   "sha256": "f1d7e1faef979c80c2a0d28c6e6f6424bfbc624b1302d327f441986ada2ff502"
+  },
+  {
+   "addr": "6.0",
+   "title": "6. Architecture",
+   "file": "6.0-6-architecture.md",
+   "kind": "chapter",
+   "lines": 4,
+   "bytes": 495,
+   "sha256": "058ef9884f6abcad2675912126a33d4feb2da147374cfcc1fe6608ab4627544d"
+  },
+  {
+   "addr": "6.1",
+   "title": "6.1 Components",
+   "file": "6.1-6-1-components.md",
+   "kind": "sub",
+   "lines": 43,
+   "bytes": 2833,
+   "sha256": "0d6c8cb0cf8e421cd748b48ea5e97f39eca3ce44d3f693bbfa151f21f66e6c91"
+  },
+  {
+   "addr": "6.2",
+   "title": "6.2 Process model (C4 revision)",
+   "file": "6.2-6-2-process-model-c4-revision.md",
+   "kind": "sub",
+   "lines": 69,
+   "bytes": 5119,
+   "sha256": "2ae1eb1420776b1c5e4cb661097764b6ab23733a01fce37b2d8365e977080b68"
+  },
+  {
+   "addr": "6.3",
+   "title": "6.3 Where state lives",
+   "file": "6.3-6-3-where-state-lives.md",
+   "kind": "sub",
+   "lines": 14,
+   "bytes": 1049,
+   "sha256": "d800ecf4302abcdea8254ec426cabe52bb0c48ac2a40fabaac55af1a3168df56"
+  },
+  {
+   "addr": "6.4",
+   "title": "6.4 Read path",
+   "file": "6.4-6-4-read-path.md",
+   "kind": "sub",
+   "lines": 19,
+   "bytes": 1199,
+   "sha256": "a1d4bb4f95c18cc0d6e2fd28f601058466497b7b4b9fe069c19b3c8ecf145a9e"
+  },
+  {
+   "addr": "6.5",
+   "title": "6.5 Write path (summary; \u00a724 is the normative text)",
+   "file": "6.5-6-5-write-path-summary-24.md",
+   "kind": "sub",
+   "lines": 10,
+   "bytes": 443,
+   "sha256": "bd5fbff3cc9c530fca409c3fdfe27302bcae4b93e90eb88264533551aaa01c12"
+  },
+  {
+   "addr": "7.0",
+   "title": "7. Data model and addressing",
+   "file": "7.0-7-data-model-and-addressing.md",
+   "kind": "chapter",
+   "lines": 4,
+   "bytes": 656,
+   "sha256": "7b1204332720e48b4b4b7f27ac5fc7b02ba1dd43cea82bba8c37411b63ac0576"
+  },
+  {
+   "addr": "7.1",
+   "title": "7.1 Values and nodes",
+   "file": "7.1-7-1-values-and-nodes.md",
+   "kind": "sub",
+   "lines": 47,
+   "bytes": 2448,
+   "sha256": "ee5690c9afc7c9939964b548c518d37207735df7807bba58ccf347333268390c"
+  },
+  {
+   "addr": "7.2",
+   "title": "7.2 Grammar",
+   "file": "7.2-7-2-grammar.md",
+   "kind": "sub",
+   "lines": 56,
+   "bytes": 3291,
+   "sha256": "8bf528fe4e43f0a0f2e083d4a87ca43825fb3c8135059ba13b508d04ce4775c6"
+  },
+  {
+   "addr": "7.3",
+   "title": "7.3 Adapters and the format contract",
+   "file": "7.3-7-3-adapters-and-the-format.md",
+   "kind": "sub",
+   "lines": 40,
+   "bytes": 3130,
+   "sha256": "c194f351d85fb67fc75d0a483f314a27b45d5eff2398aca57869e3afdb2d6022"
+  },
+  {
+   "addr": "7.4",
+   "title": "7.4 Facets",
+   "file": "7.4-7-4-facets.md",
+   "kind": "sub",
+   "lines": 37,
+   "bytes": 2492,
+   "sha256": "aa7a0442447cb6dd826695e84b4afe47f7a5f80950823696e7fd06ef054cf683"
+  },
+  {
+   "addr": "7.5",
+   "title": "7.5 Domains",
+   "file": "7.5-7-5-domains.md",
+   "kind": "sub",
+   "lines": 32,
+   "bytes": 3168,
+   "sha256": "0a8bcfa2a66a1e30fef0a18e560606a03a31c1572fbe1a101d0522dd92b49c5e"
+  },
+  {
+   "addr": "7.6",
+   "title": "7.6 Routines, captured binaries, and the two-branch question (Q1)",
+   "file": "7.6-7-6-routines-captured-binaries-and.md",
+   "kind": "sub",
+   "lines": 47,
+   "bytes": 3236,
+   "sha256": "fd52d03fdb927299151c438661aa0610da9c839c4cdec44b446936c748e9492a"
+  },
+  {
+   "addr": "7.7",
+   "title": "7.7 Provider table (R26)",
+   "file": "7.7-7-7-provider-table-r26.md",
+   "kind": "sub",
+   "lines": 82,
+   "bytes": 4088,
+   "sha256": "ea05219ab1641d78db3d8f3bc42da3c790a017bb6987eb8779173bd551619a65"
+  },
+  {
+   "addr": "7.8",
+   "title": "7.8 Resolution layers and precedence (C6)",
+   "file": "7.8-7-8-resolution-layers-and-precedence.md",
+   "kind": "sub",
+   "lines": 86,
+   "bytes": 5958,
+   "sha256": "84622cea82e60d67a60aa75dd4d9ee576c12a5f9f48430dd76d337009b5f6e71"
+  },
+  {
+   "addr": "7.9",
+   "title": "7.9 Components: one thing, all its surfaces (C7)",
+   "file": "7.9-7-9-components-one-thing-all.md",
+   "kind": "sub",
+   "lines": 78,
+   "bytes": 4622,
+   "sha256": "63c3fe1a7d91eb01f67d24a7828f63f82e351373dafcb05bc47bd00579e56704"
+  },
+  {
+   "addr": "7.10",
+   "title": "7.10 Context: imports, cwd, history (C8)",
+   "file": "7.10-7-10-context-imports-cwd-history.md",
+   "kind": "sub",
+   "lines": 40,
+   "bytes": 3159,
+   "sha256": "1c00a3d012775d22900a28354a9db63158762f04433849961fb8ffc5f7856cec"
+  },
+  {
+   "addr": "7.11",
+   "title": "7.11 Values: units, math, regex (C11)",
+   "file": "7.11-7-11-values-units-math-regex.md",
+   "kind": "sub",
+   "lines": 24,
+   "bytes": 1659,
+   "sha256": "791bf081f1f7b827060abca93bd94eefea5935ae8718442c17abca257b264896"
+  },
+  {
+   "addr": "7.12",
+   "title": "7.12 Domain registry and extension (C13)",
+   "file": "7.12-7-12-domain-registry-and-extension.md",
+   "kind": "sub",
+   "lines": 37,
+   "bytes": 2441,
+   "sha256": "d467a574348e40f866e8ea70dced6d134b34fb062fd043d44bc5cfaa7d26a821"
+  },
+  {
+   "addr": "7.13",
+   "title": "7.13 The `sys` domain and `config.defaults`",
+   "file": "7.13-7-13-the-sys-domain-and.md",
+   "kind": "sub",
+   "lines": 68,
+   "bytes": 5973,
+   "sha256": "0fac241ecbf91148a6b6da5db35b88bc5783448cc86de2bef68a7b8d6c0e7edd"
+  },
+  {
+   "addr": "7.14",
+   "title": "7.14 The root taxonomy: `sys` is the root",
+   "file": "7.14-7-14-the-root-taxonomy-sys.md",
+   "kind": "sub",
+   "lines": 127,
+   "bytes": 10369,
+   "sha256": "096b513ed02e4527da6153ea0e22df4db3081a3ae4b3028fdcb6831bd3394c50"
+  },
+  {
+   "addr": "7.15",
+   "title": "7.15 The stores, the ledger, and how a view is read",
+   "file": "7.15-7-15-the-stores-the-ledger.md",
+   "kind": "sub",
+   "lines": 29,
+   "bytes": 2470,
+   "sha256": "2ee493621a8d37fe5f0f53ae80f167df789ecc930ee8c7f8be8ef8999291acf3"
+  },
+  {
+   "addr": "8.0",
+   "title": "8. Language",
+   "file": "8.0-8-language.md",
+   "kind": "chapter",
+   "lines": 11,
+   "bytes": 1152,
+   "sha256": "a460369ee0dddf10ab0aacf2f3f7e7cb91edc696b8a2219a855b6f4378b4e215"
+  },
+  {
+   "addr": "8.1",
+   "title": "8.1 What it is",
+   "file": "8.1-8-1-what-it-is.md",
+   "kind": "sub",
+   "lines": 13,
+   "bytes": 770,
+   "sha256": "76c84ae06b4ff71566c5515f23bf2e0cd64e01973415d55d1577c27eb85c61d4"
+  },
+  {
+   "addr": "8.2",
+   "title": "8.2 Grammar",
+   "file": "8.2-8-2-grammar.md",
+   "kind": "sub",
+   "lines": 67,
+   "bytes": 3952,
+   "sha256": "44ae422335fdaac4c29731b44280bd387448876f26cd55268b993f9d6346580d"
+  },
+  {
+   "addr": "8.3",
+   "title": "8.3 Semantics",
+   "file": "8.3-8-3-semantics.md",
+   "kind": "sub",
+   "lines": 39,
+   "bytes": 3316,
+   "sha256": "e706c9a28cad497c017170eca830901ebbc5cb1d976b5419cd855f2bd397f150"
+  },
+  {
+   "addr": "8.4",
+   "title": "8.4 Postfix application, and order-free composition (C9)",
+   "file": "8.4-8-4-postfix-application-and-order.md",
+   "kind": "sub",
+   "lines": 25,
+   "bytes": 1766,
+   "sha256": "9aee09d5a1c06479903b1aeb979b38d08c454d00350dd0b6aa50cecd0ee67361"
+  },
+  {
+   "addr": "8.5",
+   "title": "8.5 Functions as nodes",
+   "file": "8.5-8-5-functions-as-nodes.md",
+   "kind": "sub",
+   "lines": 22,
+   "bytes": 1091,
+   "sha256": "41b9b37eafe24428939f9fca8bb2a68771f06f15829ff0cdc81bf689a8886fe1"
+  },
+  {
+   "addr": "8.6",
+   "title": "8.6 Calls, typed arguments, and switch schemas (C10)",
+   "file": "8.6-8-6-calls-typed-arguments-and.md",
+   "kind": "sub",
+   "lines": 64,
+   "bytes": 3858,
+   "sha256": "068bf5f3ca5b82d659c9ed511e72ddc5b9101ff1ae291524e2be6ab4dc304f26"
+  },
+  {
+   "addr": "8.7",
+   "title": "8.7 Scripts, and shell compatibility levels",
+   "file": "8.7-8-7-scripts-and-shell-compatibility.md",
+   "kind": "sub",
+   "lines": 33,
+   "bytes": 2310,
+   "sha256": "915244c2eed157bf45b642fb9f8719de373dae104f99bf72fea7d855e69936f7"
+  },
+  {
+   "addr": "8.8",
+   "title": "8.8 What the language is not allowed to do",
+   "file": "8.8-8-8-what-the-language-is.md",
+   "kind": "sub",
+   "lines": 16,
+   "bytes": 953,
+   "sha256": "b811896433b92a43f98407b1589ab65ebfcd68d755abbd740e3dd99f627ad849"
+  },
+  {
+   "addr": "8.9",
+   "title": "8.9 Methods and multiple dispatch",
+   "file": "8.9-8-9-methods-and-multiple-dispatch.md",
+   "kind": "sub",
+   "lines": 75,
+   "bytes": 5848,
+   "sha256": "d93682a4f5554d79b193a7f52f7d674c542636e6e2d5a39d94a00e37e67604a7"
+  },
+  {
+   "addr": "8.10",
+   "title": "8.10 Namespace elevation and the prelude",
+   "file": "8.10-8-10-namespace-elevation-and-the.md",
+   "kind": "sub",
+   "lines": 35,
+   "bytes": 3893,
+   "sha256": "f1c0f6c7f0ead8500447455dafbe78ae0d2a6b9c0601340ee271906f889625cf"
+  },
+  {
+   "addr": "8.11",
+   "title": "8.11 Selectors and the canonical Query IR",
+   "file": "8.11-8-11-selectors-and-the-canonical.md",
+   "kind": "sub",
+   "lines": 57,
+   "bytes": 3991,
+   "sha256": "6e4a69a96b0f68000ae70f8b5e1cd590a243ba454d95828f5b128205c762ed13"
+  },
+  {
+   "addr": "8.12",
+   "title": "8.12 Environment overlays: scoped bindings on a node",
+   "file": "8.12-8-12-environment-overlays-scoped-bindings.md",
+   "kind": "sub",
+   "lines": 42,
+   "bytes": 3569,
+   "sha256": "c929aff81d9aa0c875c6487d737a1cbb74fbf84dbc06ed1aa46cf98331b4d1e2"
+  },
+  {
+   "addr": "8.13",
+   "title": "8.13 Graph-mounted functions and builders",
+   "file": "8.13-8-13-graph-mounted-functions-and.md",
+   "kind": "sub",
+   "lines": 54,
+   "bytes": 3472,
+   "sha256": "cba91b2c51aca98e2f6db6f17bf7f1457cdb166eedd9cf52de8a6d4389be3d99"
+  },
+  {
+   "addr": "8.14",
+   "title": "8.14 Values, units, vector operations \u2014 and the hard boundary",
+   "file": "8.14-8-14-values-units-vector-operations.md",
+   "kind": "sub",
+   "lines": 35,
+   "bytes": 2489,
+   "sha256": "f9d3a0e50f427365bfb23b3998e212a6675bc5884b7a5e716c175a77ea2c1f7b"
+  },
+  {
+   "addr": "9.0",
+   "title": "9. Subsystem: coherence",
+   "file": "9.0-9-subsystem-coherence.md",
+   "kind": "chapter",
+   "lines": 7,
+   "bytes": 715,
+   "sha256": "5cc0db7d0853748f47ad02daefc610c3e3c3ef3e5248edd3211bba0ea5d475f0"
+  },
+  {
+   "addr": "9.1",
+   "title": "9.1 The copies",
+   "file": "9.1-9-1-the-copies.md",
+   "kind": "sub",
+   "lines": 9,
+   "bytes": 684,
+   "sha256": "3d0627c82f05963e6d3b03a420a18c2ca9b217f709b722c1b3f729cf0a3fff33"
+  },
+  {
+   "addr": "9.2",
+   "title": "9.2 Epochs and the six rules",
+   "file": "9.2-9-2-epochs-and-the-six.md",
+   "kind": "sub",
+   "lines": 27,
+   "bytes": 1965,
+   "sha256": "a994f8a5072f2a9c9f0046ae7a130fa08e5f2b037d5f644a48d6cf657334f262"
+  },
+  {
+   "addr": "9.3",
+   "title": "9.3 Watchers",
+   "file": "9.3-9-3-watchers.md",
+   "kind": "sub",
+   "lines": 23,
+   "bytes": 1692,
+   "sha256": "7203093a37d12f670d232998ee1ece73dae7f260c2f7a93993be790221cb6f7e"
+  },
+  {
+   "addr": "9.4",
+   "title": "9.4 Conflict: every write is a compare-and-swap",
+   "file": "9.4-9-4-conflict-every-write-is.md",
+   "kind": "sub",
+   "lines": 13,
+   "bytes": 1171,
+   "sha256": "6fd6be8b84a3b0a27b6073494d35ea45bf9dfc39d8021da057e01f5584d71a13"
+  },
+  {
+   "addr": "9.5",
+   "title": "9.5 Index lag is visible",
+   "file": "9.5-9-5-index-lag-is-visible.md",
+   "kind": "sub",
+   "lines": 7,
+   "bytes": 358,
+   "sha256": "179f45c51ed7dfd2a2190869c0aac95655f6da925cd0b4372d6f5101706c732c"
+  },
+  {
+   "addr": "9.6",
+   "title": "9.6 Process-local things that are not files",
+   "file": "9.6-9-6-process-local-things-that.md",
+   "kind": "sub",
+   "lines": 14,
+   "bytes": 970,
+   "sha256": "775f85ac42665bed1597f2aed0489056bc58471ccd314c1a36dde25f8ed32dd1"
+  },
+  {
+   "addr": "9.7",
+   "title": "9.7 Residual risks (stated, not solved)",
+   "file": "9.7-9-7-residual-risks-stated-not.md",
+   "kind": "sub",
+   "lines": 10,
+   "bytes": 587,
+   "sha256": "06359d7b1731d94494a8993205d9b371b7a4247fab4a79a947486e532151586d"
+  },
+  {
+   "addr": "10.0",
+   "title": "10. Configuration planes",
+   "file": "10.0-10-configuration-planes.md",
+   "kind": "chapter",
+   "lines": 11,
+   "bytes": 1327,
+   "sha256": "389f1786374a6fdb8471f3906a209af4581b70d01554781404a3f1a45bb3f780"
+  },
+  {
+   "addr": "10.1",
+   "title": "10.1 Planes",
+   "file": "10.1-10-1-planes.md",
+   "kind": "sub",
+   "lines": 28,
+   "bytes": 2857,
+   "sha256": "8ecaa86869f9f8d72109b4737576d8f6a2a8c9abe5e7cccc5836119b367bd955"
+  },
+  {
+   "addr": "10.2",
+   "title": "10.2 The chain of one variable",
+   "file": "10.2-10-2-the-chain-of-one.md",
+   "kind": "sub",
+   "lines": 24,
+   "bytes": 1258,
+   "sha256": "56ce46f4bde74a8c6b00f2e9ed4773b4fde547aaa6908b41c6135825a1a09753"
+  },
+  {
+   "addr": "10.3",
+   "title": "10.3 Model: the environment as cells",
+   "file": "10.3-10-3-model-the-environment-as.md",
+   "kind": "sub",
+   "lines": 13,
+   "bytes": 830,
+   "sha256": "7fe9a9edc1f258efe766b9dd0f0c5db1d169647cea68b2d53846372e958c17ef"
+  },
+  {
+   "addr": "10.4",
+   "title": "10.4 Mechanisms, and what a write is allowed to do",
+   "file": "10.4-10-4-mechanisms-and-what-a.md",
+   "kind": "sub",
+   "lines": 35,
+   "bytes": 2922,
+   "sha256": "14ba6bf397518471d87ad889e712df18ace6826fbf528e580dee4b35549b1dcf"
+  },
+  {
+   "addr": "10.5",
+   "title": "10.5 Per-binary environment definitions",
+   "file": "10.5-10-5-per-binary-environment-definitions.md",
+   "kind": "sub",
+   "lines": 32,
+   "bytes": 2750,
+   "sha256": "206aea6f5b0a3b230e291e96468ac5d4b9f8dc7dd044ffbd6e90e5f984d761f5"
+  },
+  {
+   "addr": "10.6",
+   "title": "10.6 The plane view \u2014 the multi-context view",
+   "file": "10.6-10-6-the-plane-view-the.md",
+   "kind": "sub",
+   "lines": 71,
+   "bytes": 6148,
+   "sha256": "2b190b158fa9c9ecd2f57ff2725bb6b56797fdc658b80b794a50b6f4bf7cff1b"
+  },
+  {
+   "addr": "10.7",
+   "title": "10.7 Secrets in the environment",
+   "file": "10.7-10-7-secrets-in-the-environment.md",
+   "kind": "sub",
+   "lines": 24,
+   "bytes": 1599,
+   "sha256": "ee7eb764b25911c944f74d5a0ad0ae1506528024da770458c7ac04d096005015"
+  },
+  {
+   "addr": "10.8",
+   "title": "10.8 What the model is not",
+   "file": "10.8-10-8-what-the-model-is.md",
+   "kind": "sub",
+   "lines": 23,
+   "bytes": 1507,
+   "sha256": "3cc19fe2f49c0f3fcd44748fcf042a10351f4bcca40e2bb8f1150d6268d1c28b"
+  },
+  {
+   "addr": "11.0",
+   "title": "11. Toolchains and the grounding layer",
+   "file": "11.0-11-toolchains-and-the-grounding-layer.md",
+   "kind": "chapter",
+   "lines": 11,
+   "bytes": 1321,
+   "sha256": "a74729a99631af70b35ee6e6397938937d7d2e42deb06bb6daf4cb3241be9bc5"
+  },
+  {
+   "addr": "11.1",
+   "title": "11.1 What a toolchain is",
+   "file": "11.1-11-1-what-a-toolchain-is.md",
+   "kind": "sub",
+   "lines": 21,
+   "bytes": 1925,
+   "sha256": "d7154656d34a7bc0bbb05b880f811d3060a58ffdbf8047e2cd500c63fa3403f6"
+  },
+  {
+   "addr": "11.2",
+   "title": "11.2 The naming grammar",
+   "file": "11.2-11-2-the-naming-grammar.md",
+   "kind": "sub",
+   "lines": 50,
+   "bytes": 3300,
+   "sha256": "cd15edf8d3b617a32c7abd3afadc32b162771d1c893b0a67aae1f879a7069a94"
+  },
+  {
+   "addr": "11.3",
+   "title": "11.3 Capabilities, providers, and what the baseline guarantees",
+   "file": "11.3-11-3-capabilities-providers-and-what.md",
+   "kind": "sub",
+   "lines": 29,
+   "bytes": 2008,
+   "sha256": "1249a582be174aeab3e6f9e90b3e6f0384f1e6e64be9fd2dc567b6d440ec7c43"
+  },
+  {
+   "addr": "11.4",
+   "title": "11.4 The grounding layer",
+   "file": "11.4-11-4-the-grounding-layer.md",
+   "kind": "sub",
+   "lines": 55,
+   "bytes": 4134,
+   "sha256": "01424e943d5359b37a976414dea5b087367952632fe687027bba7811d3bb3a10"
+  },
+  {
+   "addr": "11.5",
+   "title": "11.5 The learning layer: how grounding accumulates",
+   "file": "11.5-11-5-the-learning-layer-how.md",
+   "kind": "sub",
+   "lines": 32,
+   "bytes": 2489,
+   "sha256": "28140b6eee0797e722aa6f12c5388202d6d49d54e66a12de09ea10430b8d8c34"
+  },
+  {
+   "addr": "11.6",
+   "title": "11.6 Artifacts: what we fetched, and cleaning it up",
+   "file": "11.6-11-6-artifacts-what-we-fetched.md",
+   "kind": "sub",
+   "lines": 9,
+   "bytes": 613,
+   "sha256": "d53fb0343ec63551ffb5fc5d304032a389ec03e7985d27c6fbc1c4d6e7fe0d18"
+  },
+  {
+   "addr": "11.7",
+   "title": "11.7 What is out of scope",
+   "file": "11.7-11-7-what-is-out-of.md",
+   "kind": "sub",
+   "lines": 11,
+   "bytes": 489,
+   "sha256": "068fdc849652af74fed463a367606182a18b56ba3abbe78e8617dfca0f1f23d0"
+  },
+  {
+   "addr": "12.0",
+   "title": "12. Domains, subdomains, and development",
+   "file": "12.0-12-domains-subdomains-and-development.md",
+   "kind": "chapter",
+   "lines": 11,
+   "bytes": 1552,
+   "sha256": "f9e6257f01c7478b05778f25ded5f2ba0246aab5ef33799afdcb61cbb39f603e"
+  },
+  {
+   "addr": "12.1",
+   "title": "12.1 The tree: domain, subdomain, toolset, extension",
+   "file": "12.1-12-1-the-tree-domain-subdomain.md",
+   "kind": "sub",
+   "lines": 18,
+   "bytes": 1207,
+   "sha256": "8c4436984fef674e5f26924d0299bc918d8415db9ec8addc0a23c14ef175c53b"
+  },
+  {
+   "addr": "12.2",
+   "title": "12.2 `dev` subdomains and their cells",
+   "file": "12.2-12-2-dev-subdomains-and-their.md",
+   "kind": "sub",
+   "lines": 16,
+   "bytes": 1747,
+   "sha256": "f088eead925139e16df893f1666b83e52bd79cada6c9d83f0aaedb255b5e6828"
+  },
+  {
+   "addr": "12.3",
+   "title": "12.3 Defaults, tiers, and the first-need install",
+   "file": "12.3-12-3-defaults-tiers-and-the.md",
+   "kind": "sub",
+   "lines": 42,
+   "bytes": 3629,
+   "sha256": "0f62e75e26e0d436f2f1402b06c6ed1639927451032211a0022ec06e95acf7ed"
+  },
+  {
+   "addr": "12.4",
+   "title": "12.4 Languages: `dev.lang.<id>`",
+   "file": "12.4-12-4-languages-dev-lang-id.md",
+   "kind": "sub",
+   "lines": 41,
+   "bytes": 3674,
+   "sha256": "a729bfe8060b4335ca350358129aad8f16332c45f8c1a4e9d006720db384c756"
+  },
+  {
+   "addr": "12.5",
+   "title": "12.5 Filetypes: `dev.files.<type>`, and the fs rule",
+   "file": "12.5-12-5-filetypes-dev-files-type.md",
+   "kind": "sub",
+   "lines": 36,
+   "bytes": 2541,
+   "sha256": "3f060810d67927c02039a4a6a8da7951e7fee5e80e33f1f8e8c3e0f2f44819e0"
+  },
+  {
+   "addr": "12.6",
+   "title": "12.6 Databases: a default set, not the named engine",
+   "file": "12.6-12-6-databases-a-default-set.md",
+   "kind": "sub",
+   "lines": 12,
+   "bytes": 943,
+   "sha256": "45ae71070b54f5885cad48d34998bd00718f6bf12a12ecc54a799b0a8d0915ea"
+  },
+  {
+   "addr": "12.7",
+   "title": "12.7 Containers: a root domain of their own",
+   "file": "12.7-12-7-containers-a-root-domain.md",
+   "kind": "sub",
+   "lines": 28,
+   "bytes": 1711,
+   "sha256": "f9048dfa3a0b289767fe3b5b6e36aee49d580b6a24708e401caf9ac5254b8f17"
+  },
+  {
+   "addr": "12.8",
+   "title": "12.8 Editors: the user's and the agent's are different tools",
+   "file": "12.8-12-8-editors-the-user-s.md",
+   "kind": "sub",
+   "lines": 12,
+   "bytes": 859,
+   "sha256": "3193256f3cc34e24cb7eca7ef391b3ba2fa594a8b9cdc00ba6de40a3f5b864f3"
+  },
+  {
+   "addr": "12.9",
+   "title": "12.9 Extensions and the five priority domains",
+   "file": "12.9-12-9-extensions-and-the-five.md",
+   "kind": "sub",
+   "lines": 31,
+   "bytes": 2512,
+   "sha256": "da463153a0ef8850117361fb675bb810260457e0ded81e69584fc733d64ef74e"
+  },
+  {
+   "addr": "12.10",
+   "title": "12.10 What this changes elsewhere",
+   "file": "12.10-12-10-what-this-changes-elsewhere.md",
+   "kind": "sub",
+   "lines": 14,
+   "bytes": 824,
+   "sha256": "69651dd0ce1f7646e44970b513b56bc9fa08bda3484af7b58ba6f4db00c5f6da"
+  },
+  {
+   "addr": "13.0",
+   "title": "13. Knowing what exists: the file-type universe and the package catalogues",
+   "file": "13.0-13-knowing-what-exists-the-file.md",
+   "kind": "chapter",
+   "lines": 20,
+   "bytes": 2087,
+   "sha256": "89546a52cc2fde9f27e65d2a853de92b378f0a45ef8ce442e3b0b66a4d132917"
+  },
+  {
+   "addr": "13.1",
+   "title": "13.1 Seeds at build, refresh at runtime",
+   "file": "13.1-13-1-seeds-at-build-refresh.md",
+   "kind": "sub",
+   "lines": 30,
+   "bytes": 2270,
+   "sha256": "76234412f9aca57703d9c4064554e9e806d29fd70fe320f72cf0bc5563b53b24"
+  },
+  {
+   "addr": "13.2",
+   "title": "13.2 The file-type universe: four sources, one record",
+   "file": "13.2-13-2-the-file-type-universe.md",
+   "kind": "sub",
+   "lines": 40,
+   "bytes": 3304,
+   "sha256": "fd50ae01d04c56095fc47e62e6b0cd1ee57aac1ecaff8481d658abd70a32d39c"
+  },
+  {
+   "addr": "13.3",
+   "title": "13.3 Recognition: content before name",
+   "file": "13.3-13-3-recognition-content-before-name.md",
+   "kind": "sub",
+   "lines": 18,
+   "bytes": 1359,
+   "sha256": "2816001393131bcdae77ba04b92d1b55f61fa6f20165f2b1f08bd764ca7e5056"
+  },
+  {
+   "addr": "13.4",
+   "title": "13.4 From type to semantics to tools",
+   "file": "13.4-13-4-from-type-to-semantics.md",
+   "kind": "sub",
+   "lines": 8,
+   "bytes": 494,
+   "sha256": "d6a0fff9b4bd0653476861d4059553e96cc00b079b59578181e0399c34ed16b8"
+  },
+  {
+   "addr": "13.5",
+   "title": "13.5 The package catalogues: what every manager already knows",
+   "file": "13.5-13-5-the-package-catalogues-what.md",
+   "kind": "sub",
+   "lines": 25,
+   "bytes": 2139,
+   "sha256": "f1edf95aa32b1536679358710f8a4a02c86922e8b7b04101cabfd735a370b876"
+  },
+  {
+   "addr": "13.6",
+   "title": "13.6 Popularity, and ranking candidates",
+   "file": "13.6-13-6-popularity-and-ranking-candidates.md",
+   "kind": "sub",
+   "lines": 16,
+   "bytes": 1288,
+   "sha256": "c686433d82941aead010251343e641210d353c2fdc326e547b5012f1add4a0ae"
+  },
+  {
+   "addr": "13.7",
+   "title": "13.7 Classification: annotate what the catalogue says",
+   "file": "13.7-13-7-classification-annotate-what-the.md",
+   "kind": "sub",
+   "lines": 10,
+   "bytes": 698,
+   "sha256": "7bc288a30a045f1c54b9d85d56c3a8435a0e2359dbcc29b3741bcb75baafd28f"
+  },
+  {
+   "addr": "13.8",
+   "title": "13.8 Nix as a declarative resource \u2014 and a capability we may offer",
+   "file": "13.8-13-8-nix-as-a-declarative.md",
+   "kind": "sub",
+   "lines": 93,
+   "bytes": 7912,
+   "sha256": "9ebfe67c7533313b2329a3ea2929d6d7fae93d565e78cc68c330d85edc3036c3"
+  },
+  {
+   "addr": "13.9",
+   "title": "13.9 Maintenance",
+   "file": "13.9-13-9-maintenance.md",
+   "kind": "sub",
+   "lines": 15,
+   "bytes": 1002,
+   "sha256": "17384c6d674d0fcbab1ded2cea609183514c400c8b868f7501c930845f57a427"
+  },
+  {
+   "addr": "14.0",
+   "title": "14. Top-down grounding: from a sentence to a chain",
+   "file": "14.0-14-top-down-grounding-from-a.md",
+   "kind": "chapter",
+   "lines": 10,
+   "bytes": 1398,
+   "sha256": "7212b30034801e92c64a02d63751b338e1c741cfebcbde84fb62d69dcaf120ca"
+  },
+  {
+   "addr": "14.1",
+   "title": "14.1 Two directions",
+   "file": "14.1-14-1-two-directions.md",
+   "kind": "sub",
+   "lines": 13,
+   "bytes": 782,
+   "sha256": "39cc18b84493deec021feee463cd09b0d85aaf561056dceb1402ad717cbddd85"
+  },
+  {
+   "addr": "14.2",
+   "title": "14.2 The skeleton, then the slots",
+   "file": "14.2-14-2-the-skeleton-then-the.md",
+   "kind": "sub",
+   "lines": 14,
+   "bytes": 661,
+   "sha256": "e3ecdcc898c3b7d9aa20a7146450273e5f99887c59eb5259c58d2f35ea524ca1"
+  },
+  {
+   "addr": "14.3",
+   "title": "14.3 Slot kinds",
+   "file": "14.3-14-3-slot-kinds.md",
+   "kind": "sub",
+   "lines": 34,
+   "bytes": 2409,
+   "sha256": "d01a54d9f8adf398fe927d8bc326d50e26cceb423b8a213b5ade79c9238297ad"
+  },
+  {
+   "addr": "14.4",
+   "title": "14.4 Constraints: specificity, exclusion, union",
+   "file": "14.4-14-4-constraints-specificity-exclusion-union.md",
+   "kind": "sub",
+   "lines": 33,
+   "bytes": 2560,
+   "sha256": "fbc445b465c5d59c392070fe00cf986f12101dda86fbaa3e9d229c209af7100c"
+  },
+  {
+   "addr": "14.5",
+   "title": "14.5 When it is not unique: the slot UI",
+   "file": "14.5-14-5-when-it-is-not.md",
+   "kind": "sub",
+   "lines": 31,
+   "bytes": 2400,
+   "sha256": "30a6ab6472decfcac1e1f67d8a9d6969fa0263663530a61dd52438ccc007d74d"
+  },
+  {
+   "addr": "14.6",
+   "title": "14.6 The candidate index",
+   "file": "14.6-14-6-the-candidate-index.md",
+   "kind": "sub",
+   "lines": 14,
+   "bytes": 1095,
+   "sha256": "5d94e304eb02055aebe7fe645f36e65f0149b52a95b0bdd4341736e422de3589"
+  },
+  {
+   "addr": "14.7",
+   "title": "14.7 `net` \u2014 a root domain (C63)",
+   "file": "14.7-14-7-net-a-root-domain.md",
+   "kind": "sub",
+   "lines": 44,
+   "bytes": 4067,
+   "sha256": "09b9a8b53cc0f7dc6622c49947b7c5a96ec03d9a535d63c4121ba28a5a600c99"
+  },
+  {
+   "addr": "14.8",
+   "title": "14.8 What top-down grounding never does",
+   "file": "14.8-14-8-what-top-down-grounding.md",
+   "kind": "sub",
+   "lines": 12,
+   "bytes": 501,
+   "sha256": "6c1b5545a0d6d28883dc8da08d9090018a33080c8b838b19ae03a6deb8fe146f"
+  },
+  {
+   "addr": "15.0",
+   "title": "15. Natural language: intent, plan, capabilities",
+   "file": "15.0-15-natural-language-intent-plan-capabilities.md",
+   "kind": "chapter",
+   "lines": 16,
+   "bytes": 1717,
+   "sha256": "dfacc9ad90351ea8ab0a53c402203edb726d1082e6a11a6d93ec8efd206e3611"
+  },
+  {
+   "addr": "15.1",
+   "title": "15.1 An intent is a first-class request",
+   "file": "15.1-15-1-an-intent-is-a.md",
+   "kind": "sub",
+   "lines": 19,
+   "bytes": 1423,
+   "sha256": "91054b16bf6a81b2890db7683c9e1deebaf8fbfd3eb99bb32cdcfae0fac98205"
+  },
+  {
+   "addr": "15.2",
+   "title": "15.2 The pipeline",
+   "file": "15.2-15-2-the-pipeline.md",
+   "kind": "sub",
+   "lines": 25,
+   "bytes": 1671,
+   "sha256": "2c088a31c8f82b5e822b3a6db229fce8ff0db4be5aed7c41d6cfade16752e72c"
+  },
+  {
+   "addr": "15.3",
+   "title": "15.3 Understanding, and grounding the nouns",
+   "file": "15.3-15-3-understanding-and-grounding-the.md",
+   "kind": "sub",
+   "lines": 42,
+   "bytes": 3426,
+   "sha256": "08fc8732b3e227848f812a9901b48ba4364c1e5b728d5d3b62dbc20d3062cb14"
+  },
+  {
+   "addr": "15.4",
+   "title": "15.4 Capabilities: resolve, ensure, learn",
+   "file": "15.4-15-4-capabilities-resolve-ensure-learn.md",
+   "kind": "sub",
+   "lines": 30,
+   "bytes": 2203,
+   "sha256": "689db3ede73cc33782ba5bea10ba2641b6a9d517060f4c703ae5e8c94820770c"
+  },
+  {
+   "addr": "15.5",
+   "title": "15.5 The plan: a typed, reversible transaction",
+   "file": "15.5-15-5-the-plan-a-typed.md",
+   "kind": "sub",
+   "lines": 70,
+   "bytes": 5110,
+   "sha256": "4e3b03c753e1849b02b6a27c8039a957df4ad6e037b3cb5fb8e638f8e00422f7"
+  },
+  {
+   "addr": "15.6",
+   "title": "15.6 Verification, and the report that goes back",
+   "file": "15.6-15-6-verification-and-the-report.md",
+   "kind": "sub",
+   "lines": 24,
+   "bytes": 1891,
+   "sha256": "cd9fa584c51a5ba604a123aba672636846a73d4902b0136d1bfba42c66407e4e"
+  },
+  {
+   "addr": "15.7",
+   "title": "15.7 Ambiguity, questions, and the cost of assuming",
+   "file": "15.7-15-7-ambiguity-questions-and-the.md",
+   "kind": "sub",
+   "lines": 21,
+   "bytes": 1426,
+   "sha256": "6261b1f5c2b8378ab8a9efe831a56063934f68fc8a278ff91eecf162e175032b"
+  },
+  {
+   "addr": "15.8",
+   "title": "15.8 The agent surface: structured, so the model does not have to explore",
+   "file": "15.8-15-8-the-agent-surface-structured.md",
+   "kind": "sub",
+   "lines": 31,
+   "bytes": 2457,
+   "sha256": "2ab04b35f1e79cdc13796dc1653d1509be61a6b38a366c2b58674219ac471d38"
+  },
+  {
+   "addr": "15.9",
+   "title": "15.9 Registered: one transaction, every record",
+   "file": "15.9-15-9-registered-one-transaction-every.md",
+   "kind": "sub",
+   "lines": 9,
+   "bytes": 588,
+   "sha256": "daaecd0e587b4461c8ba930537e8163bf0617d2d40c4a1873a14b33056387539"
+  },
+  {
+   "addr": "15.10",
+   "title": "15.10 Limits (kept deliberately)",
+   "file": "15.10-15-10-limits-kept-deliberately.md",
+   "kind": "sub",
+   "lines": 14,
+   "bytes": 773,
+   "sha256": "76fad2c614129b53dfcd0b6c78f408c85836ba596ad9d3ec99ebb51231b2a507"
+  },
+  {
+   "addr": "16.0",
+   "title": "16. The execution contract: frontend \u2192 daemon \u2192 result chain",
+   "file": "16.0-16-the-execution-contract-frontend-daemon.md",
+   "kind": "chapter",
+   "lines": 10,
+   "bytes": 1240,
+   "sha256": "1c2fbade937ec211150b348e670ea92cca87b4ccd83a2028e9b5ef3c46890bf9"
+  },
+  {
+   "addr": "16.1",
+   "title": "16.1 Who does what",
+   "file": "16.1-16-1-who-does-what.md",
+   "kind": "sub",
+   "lines": 16,
+   "bytes": 1092,
+   "sha256": "dcdb167083b8d5c7b435dbb135195fce7c8f3217787848aea4943526b5f089a7"
+  },
+  {
+   "addr": "16.2",
+   "title": "16.2 The envelope",
+   "file": "16.2-16-2-the-envelope.md",
+   "kind": "sub",
+   "lines": 40,
+   "bytes": 2946,
+   "sha256": "72fe34b3cc61ef49f4e552dbd7a4cbca8b8e8665092ff2b1df98242d9e508d69"
+  },
+  {
+   "addr": "16.3",
+   "title": "16.3 Nodes: what a contract can carry",
+   "file": "16.3-16-3-nodes-what-a-contract.md",
+   "kind": "sub",
+   "lines": 23,
+   "bytes": 1731,
+   "sha256": "f33b7a6b89f9bb7b2d57542d3c5a119dc886abeceab7a37244777c4f1810e843"
+  },
+  {
+   "addr": "16.4",
+   "title": "16.4 Composition rules",
+   "file": "16.4-16-4-composition-rules.md",
+   "kind": "sub",
+   "lines": 17,
+   "bytes": 1085,
+   "sha256": "262697009b1b17998ffaeee3cef869d98f8714d0fef72a399e74a8cb72b3dd66"
+  },
+  {
+   "addr": "16.5",
+   "title": "16.5 Modes, verbosity, and what a result must carry",
+   "file": "16.5-16-5-modes-verbosity-and-what.md",
+   "kind": "sub",
+   "lines": 9,
+   "bytes": 587,
+   "sha256": "d31b7d943acb76aabe03f8bc0310049588cd2cbbb56c4db50b12b19f0be0d8ee"
+  },
+  {
+   "addr": "16.6",
+   "title": "16.6 Arbitration: priority, conflicts, queueing",
+   "file": "16.6-16-6-arbitration-priority-conflicts-queueing.md",
+   "kind": "sub",
+   "lines": 36,
+   "bytes": 2640,
+   "sha256": "73bf1985eec64a89784be9766fab49d0f984335ab03739d17f4c3fd247640b0d"
+  },
+  {
+   "addr": "16.7",
+   "title": "16.7 From contract to jobs",
+   "file": "16.7-16-7-from-contract-to-jobs.md",
+   "kind": "sub",
+   "lines": 8,
+   "bytes": 496,
+   "sha256": "529b6e82df7726e7f2381bfb88ecb78d3b17641a1fab5d972b5392925846d7c0"
+  },
+  {
+   "addr": "16.8",
+   "title": "16.8 The result chain",
+   "file": "16.8-16-8-the-result-chain.md",
+   "kind": "sub",
+   "lines": 26,
+   "bytes": 1445,
+   "sha256": "5669bdcae7ecec460c0ef062a0797d97c3f13f8550dfb620b436c3bcdf46c4e5"
+  },
+  {
+   "addr": "16.9",
+   "title": "16.9 Errors are classified, not stringified",
+   "file": "16.9-16-9-errors-are-classified-not.md",
+   "kind": "sub",
+   "lines": 7,
+   "bytes": 415,
+   "sha256": "e0d231e94699817c06a2b890097de70f5fa7b7712a1432399bdc658c68b9110d"
+  },
+  {
+   "addr": "16.10",
+   "title": "16.10 What the prior art settled",
+   "file": "16.10-16-10-what-the-prior-art.md",
+   "kind": "sub",
+   "lines": 29,
+   "bytes": 2120,
+   "sha256": "0d915d93423ee1a150629f76440fe004bc6f4e2e59ede5446540e6545b3091d6"
+  },
+  {
+   "addr": "16.11",
+   "title": "16.11 Where this sits",
+   "file": "16.11-16-11-where-this-sits.md",
+   "kind": "sub",
+   "lines": 9,
+   "bytes": 470,
+   "sha256": "2840e6cea3c7f39001443b65d8309ff451a6025160d8283cdb527b641b74a488"
+  },
+  {
+   "addr": "16.12",
+   "title": "16.12 The intermediate response",
+   "file": "16.12-16-12-the-intermediate-response.md",
+   "kind": "sub",
+   "lines": 35,
+   "bytes": 2541,
+   "sha256": "7eb63245b04ca6969059d015ce20f95479d1c86e66e122ff6c4c982eb7ed6cb8"
+  },
+  {
+   "addr": "17.0",
+   "title": "17. Interfaces",
+   "file": "17.0-17-interfaces.md",
+   "kind": "chapter",
+   "lines": 4,
+   "bytes": 557,
+   "sha256": "cfe244689d5a66229ffeaad79895d7d4470423ec5c524ecab3377d441cb20d6f"
+  },
+  {
+   "addr": "17.1",
+   "title": "17.1 One schema, two front ends",
+   "file": "17.1-17-1-one-schema-two-front.md",
+   "kind": "sub",
+   "lines": 15,
+   "bytes": 1034,
+   "sha256": "e18d96adf03566b29ea89598735f84fa23e397bebe486d65cda0ded9b160af16"
+  },
+  {
+   "addr": "17.2",
+   "title": "17.2 MCP tool surface",
+   "file": "17.2-17-2-mcp-tool-surface.md",
+   "kind": "sub",
+   "lines": 42,
+   "bytes": 3342,
+   "sha256": "6616774cc7f97272d7af437dadadb20b7a3e4ca27f90676a17c37bdf0afc7b27"
+  },
+  {
+   "addr": "17.3",
+   "title": "17.3 Result envelope and error taxonomy",
+   "file": "17.3-17-3-result-envelope-and-error.md",
+   "kind": "sub",
+   "lines": 34,
+   "bytes": 2242,
+   "sha256": "6be7fd4b02e4586dcb0621b26ef695c77328c95513c74d457fac3a84b7b5ca5a"
+  },
+  {
+   "addr": "17.4",
+   "title": "17.4 Pagination",
+   "file": "17.4-17-4-pagination.md",
+   "kind": "sub",
+   "lines": 13,
+   "bytes": 745,
+   "sha256": "8b9f6d0fde77d23907614c02c1cf04ff39520c981740b46cbec449196660b916"
+  },
+  {
+   "addr": "17.5",
+   "title": "17.5 Resources and subscriptions",
+   "file": "17.5-17-5-resources-and-subscriptions.md",
+   "kind": "sub",
+   "lines": 11,
+   "bytes": 722,
+   "sha256": "de77fe75ae7f5c7dd052557aea0c80c4064153c790c10001f52a31f57291d393"
+  },
+  {
+   "addr": "17.6",
+   "title": "17.6 CLI",
+   "file": "17.6-17-6-cli.md",
+   "kind": "sub",
+   "lines": 12,
+   "bytes": 797,
+   "sha256": "01a931d6ac971c7bd63f317943c86c6fa12a8acbce13f9f1987c2f4523a5dda8"
+  },
+  {
+   "addr": "17.7",
+   "title": "17.7 TUI and REPL",
+   "file": "17.7-17-7-tui-and-repl.md",
+   "kind": "sub",
+   "lines": 20,
+   "bytes": 1321,
+   "sha256": "5158b6058704be8071ee42f25601f88ddf152dbd0b7bb986a12af878c2bf1e5b"
+  },
+  {
+   "addr": "18.0",
+   "title": "18. Service attachment, installation and updates",
+   "file": "18.0-18-service-attachment-installation-and-updates.md",
+   "kind": "chapter",
+   "lines": 10,
+   "bytes": 1313,
+   "sha256": "937b0f9edf4bfbaabcb4561fdd5763c8e337d607bd1bd413248675e8c31c900a"
+  },
+  {
+   "addr": "18.1",
+   "title": "18.1 What we attach to",
+   "file": "18.1-18-1-what-we-attach-to.md",
+   "kind": "sub",
+   "lines": 19,
+   "bytes": 1521,
+   "sha256": "c8600f85dcf5ba125a9d2d14668b73a244b0977dd07c89c82d3edba0006185ad"
+  },
+  {
+   "addr": "18.2",
+   "title": "18.2 The operations \u2014 one verb set, mapped per manager",
+   "file": "18.2-18-2-the-operations-one-verb.md",
+   "kind": "sub",
+   "lines": 25,
+   "bytes": 2153,
+   "sha256": "a8ea1cd3ff8cc008d7ddd6497480d7c2b3257788a39a5f11be617a685db1e76b"
+  },
+  {
+   "addr": "18.3",
+   "title": "18.3 Installation: default locations, and nothing outside them",
+   "file": "18.3-18-3-installation-default-locations-and.md",
+   "kind": "sub",
+   "lines": 33,
+   "bytes": 2510,
+   "sha256": "293568f6a552238d3bc2da46546a9d5cab4aa6b42a83c7d89b99c492820a4716"
+  },
+  {
+   "addr": "18.4",
+   "title": "18.4 Stability: the daemon is long-lived",
+   "file": "18.4-18-4-stability-the-daemon-is.md",
+   "kind": "sub",
+   "lines": 23,
+   "bytes": 1715,
+   "sha256": "ba13b3d648f0784548e7f27fe6a494230f53bab7538cdfff499b0991ad52f7bb"
+  },
+  {
+   "addr": "18.5",
+   "title": "18.5 Updates without interruption",
+   "file": "18.5-18-5-updates-without-interruption.md",
+   "kind": "sub",
+   "lines": 64,
+   "bytes": 5114,
+   "sha256": "0eae47da76d536f507d4a24781d745dbb4ea922dbc660cb9abb0d65e45a4111b"
+  },
+  {
+   "addr": "18.6",
+   "title": "18.6 Status and inspection",
+   "file": "18.6-18-6-status-and-inspection.md",
+   "kind": "sub",
+   "lines": 7,
+   "bytes": 333,
+   "sha256": "bb6e7cafd53cfbfcb213bafcfef872a7c1b03e26a62595d30f64db21d20e76e9"
+  },
+  {
+   "addr": "18.7",
+   "title": "18.7 When there is no service manager",
+   "file": "18.7-18-7-when-there-is-no.md",
+   "kind": "sub",
+   "lines": 9,
+   "bytes": 418,
+   "sha256": "899bf4e26765eae0e0c0849fcf0c13c96360f3d517c3dc93f7c117d0920151d5"
+  },
+  {
+   "addr": "19.0",
+   "title": "19. Security and privacy",
+   "file": "19.0-19-security-and-privacy.md",
+   "kind": "chapter",
+   "lines": 4,
+   "bytes": 674,
+   "sha256": "91cf8718d3c79fc4c20bfcd7f892ba05fec8f941fe6493368f345143dba2ce8c"
+  },
+  {
+   "addr": "19.1",
+   "title": "19.1 Trust boundary",
+   "file": "19.1-19-1-trust-boundary.md",
+   "kind": "sub",
+   "lines": 24,
+   "bytes": 2052,
+   "sha256": "aa8dadb318db84b8560bb6a8766f912a8486fb17633ce1fe8976677d3d598cf7"
+  },
+  {
+   "addr": "19.2",
+   "title": "19.2 Agent identity and grants",
+   "file": "19.2-19-2-agent-identity-and-grants.md",
+   "kind": "sub",
+   "lines": 33,
+   "bytes": 2021,
+   "sha256": "ba927a373357670057a704707b9cc83a900e2bda6f8d0f94b3f0c2af9e75c190"
+  },
+  {
+   "addr": "19.3",
+   "title": "19.3 Path containment",
+   "file": "19.3-19-3-path-containment.md",
+   "kind": "sub",
+   "lines": 25,
+   "bytes": 1684,
+   "sha256": "25a058f54bdf90dd71ef7b4f3c37600917db0d15500d602fc75a99aaad0e9f53"
+  },
+  {
+   "addr": "19.4",
+   "title": "19.4 Execution",
+   "file": "19.4-19-4-execution.md",
+   "kind": "sub",
+   "lines": 21,
+   "bytes": 1465,
+   "sha256": "014e7a49f6323dcd95e05d9e7ed5065253b9a40e23e2245df64d84fa1cb24e89"
+  },
+  {
+   "addr": "19.5",
+   "title": "19.5 Secrets",
+   "file": "19.5-19-5-secrets.md",
+   "kind": "sub",
+   "lines": 24,
+   "bytes": 1724,
+   "sha256": "51f33740dfac44235481e3f4928f443f0fa33a96c634fee82c2d172fb2e0772e"
+  },
+  {
+   "addr": "19.6",
+   "title": "19.6 Audit and reversibility",
+   "file": "19.6-19-6-audit-and-reversibility.md",
+   "kind": "sub",
+   "lines": 12,
+   "bytes": 735,
+   "sha256": "105df20ef9ac57ae0f2b2a88eaf9fd2453b3035399e442adbd744305fcd6f435"
+  },
+  {
+   "addr": "19.7",
+   "title": "19.7 Elevation",
+   "file": "19.7-19-7-elevation.md",
+   "kind": "sub",
+   "lines": 19,
+   "bytes": 1441,
+   "sha256": "fc245f303f61dd7de80114a60e30f623ccdbcfa3d0f6cdf8f3b06449278da615"
+  },
+  {
+   "addr": "19.8",
+   "title": "19.8 Out of scope",
+   "file": "19.8-19-8-out-of-scope.md",
+   "kind": "sub",
+   "lines": 5,
+   "bytes": 216,
+   "sha256": "a3a070087ae4c7ff48fb312103f97e50111beaf94d412ee8aff1471f5fa1ad87"
+  },
+  {
+   "addr": "19.9",
+   "title": "19.9 Multi-user sessions (C4)",
+   "file": "19.9-19-9-multi-user-sessions-c4.md",
+   "kind": "sub",
+   "lines": 26,
+   "bytes": 2028,
+   "sha256": "8e435cba24e60478b8921276569840b07ba008cfcd643e62e29257e5eb914bdf"
+  },
+  {
+   "addr": "19.10",
+   "title": "19.10 Hosted programs (C17)",
+   "file": "19.10-19-10-hosted-programs-c17.md",
+   "kind": "sub",
+   "lines": 33,
+   "bytes": 1855,
+   "sha256": "f972d5cdf34615cf85af872485d3a2e04ca3ccbea2d2877f0e5dab22e7b8f008"
+  },
+  {
+   "addr": "20.0",
+   "title": "20. The execution chain, end to end",
+   "file": "20.0-20-the-execution-chain-end-to.md",
+   "kind": "chapter",
+   "lines": 9,
+   "bytes": 868,
+   "sha256": "fdce3b40fc4dcbd3cf449187c9c01bab95ffe8241cd15d43cf7f1e90924483d2"
+  },
+  {
+   "addr": "20.1",
+   "title": "20.1 The twelve stages",
+   "file": "20.1-20-1-the-twelve-stages.md",
+   "kind": "sub",
+   "lines": 17,
+   "bytes": 2487,
+   "sha256": "ff1809f5bf5e86ea43d5f3536a8a81f7fdc6992a3e11cb841639028c73e16e1a"
+  },
+  {
+   "addr": "20.2",
+   "title": "20.2 The same walk, in words",
+   "file": "20.2-20-2-the-same-walk-in.md",
+   "kind": "sub",
+   "lines": 36,
+   "bytes": 2563,
+   "sha256": "54fc8c943d3f13d0c9dd9774456b03d2961a2e87f6f143139bfbe0f9be38097f"
+  },
+  {
+   "addr": "20.3",
+   "title": "20.3 What each component enables, assumes, provides",
+   "file": "20.3-20-3-what-each-component-enables.md",
+   "kind": "sub",
+   "lines": 19,
+   "bytes": 1610,
+   "sha256": "b32ec8a518e2786567e02e592bff56e8360d3a75ea96ce1e749df748bd2e3730"
+  },
+  {
+   "addr": "20.4",
+   "title": "20.4 The paths that do not succeed",
+   "file": "20.4-20-4-the-paths-that-do.md",
+   "kind": "sub",
+   "lines": 20,
+   "bytes": 1309,
+   "sha256": "774f23903e429bf7ec243b489006af55988b17940bacacba5b6f43c77c37073a"
+  },
+  {
+   "addr": "20.5",
+   "title": "20.5 What the integrated view shows",
+   "file": "20.5-20-5-what-the-integrated-view.md",
+   "kind": "sub",
+   "lines": 11,
+   "bytes": 805,
+   "sha256": "f78d565db5f3a3645331275827faea7e0ea03d80c18e7fdb42d8bf19d6246a8c"
+  },
+  {
+   "addr": "21.0",
+   "title": "21. The terminal workspace",
+   "file": "21.0-21-the-terminal-workspace.md",
+   "kind": "chapter",
+   "lines": 11,
+   "bytes": 1391,
+   "sha256": "49e38f59b07cd8cc9bd6f2b7a1c729ac767f7698f3e574c36ddc733de7b9ffac"
+  },
+  {
+   "addr": "21.1",
+   "title": "21.1 What the workspace is, and the commitments it keeps",
+   "file": "21.1-21-1-what-the-workspace-is.md",
+   "kind": "sub",
+   "lines": 34,
+   "bytes": 3531,
+   "sha256": "ad5dc66faea6974ed03e2ea5b55f4bed813302dc9acc5ce42ab4263a0be58098"
+  },
+  {
+   "addr": "21.2",
+   "title": "21.2 Geometry, layers, focus (D31)",
+   "file": "21.2-21-2-geometry-layers-focus-d31.md",
+   "kind": "sub",
+   "lines": 28,
+   "bytes": 2009,
+   "sha256": "723eece6ace27807e3f836e28d5c1e5c0c9cee23b6f180ddc7cad3424687f0a3"
+  },
+  {
+   "addr": "21.3",
+   "title": "21.3 Keys, focus and passthrough (C18, D33)",
+   "file": "21.3-21-3-keys-focus-and-passthrough.md",
+   "kind": "sub",
+   "lines": 68,
+   "bytes": 5145,
+   "sha256": "f79898e85c3015cbd5cfff6d6f4e3a3d255b830329c57cafd2ae6fa4731ebb01"
+  },
+  {
+   "addr": "21.4",
+   "title": "21.4 Panes are of four kinds",
+   "file": "21.4-21-4-panes-are-of-four.md",
+   "kind": "sub",
+   "lines": 33,
+   "bytes": 2223,
+   "sha256": "3fabcda8ab154ebf819cce2ec2ae80f49153c46c6d74a2fda8c0b47d94b7c9a6"
+  },
+  {
+   "addr": "21.5",
+   "title": "21.5 Hosting external TUIs (C17, D32)",
+   "file": "21.5-21-5-hosting-external-tuis-c17.md",
+   "kind": "sub",
+   "lines": 138,
+   "bytes": 9729,
+   "sha256": "e12d7ee7a1ab0c2df0a9e0bb004f74699a51b228ebf0ecc69c401a3a9cedfd74"
+  },
+  {
+   "addr": "21.6",
+   "title": "21.6 Contextual micro-panes (C19, D34)",
+   "file": "21.6-21-6-contextual-micro-panes-c19.md",
+   "kind": "sub",
+   "lines": 80,
+   "bytes": 5749,
+   "sha256": "8836f316af8b06ecc98b8c17ff40a4abb53f7781833134e3ada4493c90482cee"
+  },
+  {
+   "addr": "21.7",
+   "title": "21.7 The two bars (C20, C28, D35 revised)",
+   "file": "21.7-21-7-the-two-bars-c20.md",
+   "kind": "sub",
+   "lines": 118,
+   "bytes": 7915,
+   "sha256": "cf66e91fa89f5472e737f3e29838a11e269e0764adc85585ccf11c0c9dde4722"
+  },
+  {
+   "addr": "21.8",
+   "title": "21.8 Themes and colour (C22, C40, D38, D58)",
+   "file": "21.8-21-8-themes-and-colour-c22.md",
+   "kind": "sub",
+   "lines": 58,
+   "bytes": 3361,
+   "sha256": "e154be0bf33d6926a4aa2b0051bda6c305f1158fbe46fb2923b1d5a7fd5980c4"
+  },
+  {
+   "addr": "21.9",
+   "title": "21.9 The find modal: one query, four sections, narrowing, editing (C21, C27, D36\u2013D37)",
+   "file": "21.9-21-9-the-find-modal-one.md",
+   "kind": "sub",
+   "lines": 85,
+   "bytes": 6807,
+   "sha256": "b535c1fd05c47fb1fcdc1a1e84e71063abeaa7126c5a74d92581329315b0c428"
+  },
+  {
+   "addr": "21.10",
+   "title": "21.10 Physics: fluency, animation, idle (C22, R54, NFR17)",
+   "file": "21.10-21-10-physics-fluency-animation-idle.md",
+   "kind": "sub",
+   "lines": 26,
+   "bytes": 2165,
+   "sha256": "55384cd62e010c1702713afe504055e7963432d448ba6fe2a301f943a31b9de1"
+  },
+  {
+   "addr": "21.11",
+   "title": "21.11 Operations carry progress (C22, R53, D39)",
+   "file": "21.11-21-11-operations-carry-progress-c22.md",
+   "kind": "sub",
+   "lines": 41,
+   "bytes": 3259,
+   "sha256": "236b80630152257b31dad9240178a4cd5df51420fde2ba04712f03ac9be54f3f"
+  },
+  {
+   "addr": "21.12",
+   "title": "21.12 Discoverability, help, first run (C22)",
+   "file": "21.12-21-12-discoverability-help-first-run.md",
+   "kind": "sub",
+   "lines": 18,
+   "bytes": 1221,
+   "sha256": "5a1c9aa7f324fc5273cb92b87af636f5909baa20e5297e18134b35fd7a91c1b2"
+  },
+  {
+   "addr": "21.13",
+   "title": "21.13 Glyphs, borders, and the visual language (C30, C31, C37, C38, C41; D48 revised, D55)",
+   "file": "21.13-21-13-glyphs-borders-and-the.md",
+   "kind": "sub",
+   "lines": 139,
+   "bytes": 9608,
+   "sha256": "80d501164598b91466cd45d0a228cd7477e27668a8e5bf701d52c0a109756854"
+  },
+  {
+   "addr": "21.14",
+   "title": "21.14 Metric widgets: histograms that attach (C32, D49)",
+   "file": "21.14-21-14-metric-widgets-histograms-that.md",
+   "kind": "sub",
+   "lines": 77,
+   "bytes": 6273,
+   "sha256": "fc6633a56ddfaf1d65da2d7406ef3fbd0f63f8464e74702c9a8ed9295155da60"
+  },
+  {
+   "addr": "21.15",
+   "title": "21.15 The submission echo (C29, D50)",
+   "file": "21.15-21-15-the-submission-echo-c29.md",
+   "kind": "sub",
+   "lines": 46,
+   "bytes": 2635,
+   "sha256": "e8aead754fdf3ce91c35e15fe33c53cb84f474b6d976280aecf303d573636332"
+  },
+  {
+   "addr": "21.16",
+   "title": "21.16 Depth: front, back, and how the workspace shows it (C33, C34, D51\u2013D53)",
+   "file": "21.16-21-16-depth-front-back-and.md",
+   "kind": "sub",
+   "lines": 104,
+   "bytes": 6378,
+   "sha256": "78c744b8c9c9bb1eba5459fe4caa8d62a825b5e4c4089925c1c2806106e71ebc"
+  },
+  {
+   "addr": "21.17",
+   "title": "21.17 The pointer: keyboard first, mouse included (C36, D54)",
+   "file": "21.17-21-17-the-pointer-keyboard-first.md",
+   "kind": "sub",
+   "lines": 40,
+   "bytes": 2779,
+   "sha256": "32bc8ac665143a851223461b5779f872d76180d55e52a517748da2bedc937cde"
+  },
+  {
+   "addr": "21.18",
+   "title": "21.18 Fonts and themes: the curated sets (C39, C40, D56\u2013D58)",
+   "file": "21.18-21-18-fonts-and-themes-the.md",
+   "kind": "sub",
+   "lines": 120,
+   "bytes": 7841,
+   "sha256": "c619b8231cc6b8482c77b62688e7cdbb0f58ed10fec6c8d51d71ecfa9c4525e9"
+  },
+  {
+   "addr": "21.19",
+   "title": "21.19 Motion: transitions and ambient state",
+   "file": "21.19-21-19-motion-transitions-and-ambient.md",
+   "kind": "sub",
+   "lines": 47,
+   "bytes": 3442,
+   "sha256": "e876adc81b67457ce1237b419a66b8f1cec34b12d45cf9f6464ccad3b33c46a2"
+  },
+  {
+   "addr": "21.20",
+   "title": "21.20 The location cursor, the tree and the prompt block",
+   "file": "21.20-21-20-the-location-cursor-the.md",
+   "kind": "sub",
+   "lines": 37,
+   "bytes": 2122,
+   "sha256": "a6128842b74e85fb9a4e3a93b53322ffb9e730055c694ddc723685d806eb26bf"
+  },
+  {
+   "addr": "22.0",
+   "title": "22. Sessions: the journal",
+   "file": "22.0-22-sessions-the-journal.md",
+   "kind": "chapter",
+   "lines": 16,
+   "bytes": 1628,
+   "sha256": "58351f5a24bc7e59f451b25c7b68e89433441c945bc92d41de112fdf666fe279"
+  },
+  {
+   "addr": "22.1",
+   "title": "22.1 What a session is, and what is in one",
+   "file": "22.1-22-1-what-a-session-is.md",
+   "kind": "sub",
+   "lines": 18,
+   "bytes": 1393,
+   "sha256": "2ff2c0f34b0c5e6e9c443b8a436c64dabfa5fe9511ac4c3a19366c77c3483717"
+  },
+  {
+   "addr": "22.2",
+   "title": "22.2 The record",
+   "file": "22.2-22-2-the-record.md",
+   "kind": "sub",
+   "lines": 41,
+   "bytes": 3115,
+   "sha256": "9590cfbc0605650170559f93df283c3abb0847bc930b9906929e1a80ab801e49"
+  },
+  {
+   "addr": "22.3",
+   "title": "22.3 The file",
+   "file": "22.3-22-3-the-file.md",
+   "kind": "sub",
+   "lines": 51,
+   "bytes": 4426,
+   "sha256": "94b77dc820b4539b7faf171a08cf3d0d75e2a841413e7457793217de0dfa000a"
+  },
+  {
+   "addr": "22.4",
+   "title": "22.4 The preamble \u2014 the index card",
+   "file": "22.4-22-4-the-preamble-the-index.md",
+   "kind": "sub",
+   "lines": 39,
+   "bytes": 2518,
+   "sha256": "143700aa0282ed280d8bbc05095a90fd2c65af4532c05d3d5bbcec1991227d30"
+  },
+  {
+   "addr": "22.5",
+   "title": "22.5 Write path: memory, flush, crash",
+   "file": "22.5-22-5-write-path-memory-flush.md",
+   "kind": "sub",
+   "lines": 22,
+   "bytes": 1873,
+   "sha256": "19ce0293d9129312e8b75afc52650f4a083cac7fef38ec242c22ecd45977a254"
+  },
+  {
+   "addr": "22.6",
+   "title": "22.6 Redaction and capture levels",
+   "file": "22.6-22-6-redaction-and-capture-levels.md",
+   "kind": "sub",
+   "lines": 13,
+   "bytes": 865,
+   "sha256": "46f9df481828110896ad60127d2996fa096d637db021e6f1940db919d244f2e1"
+  },
+  {
+   "addr": "22.7",
+   "title": "22.7 Query: preamble first, load second",
+   "file": "22.7-22-7-query-preamble-first-load.md",
+   "kind": "sub",
+   "lines": 37,
+   "bytes": 2574,
+   "sha256": "817ce4a874179fa7ad42f90f439fbf7673e2a866c664d50a1b422fb72ff4751a"
+  },
+  {
+   "addr": "22.8",
+   "title": "22.8 What is deliberately not stored",
+   "file": "22.8-22-8-what-is-deliberately-not.md",
+   "kind": "sub",
+   "lines": 11,
+   "bytes": 742,
+   "sha256": "839c2382670b73fa46628fad73cb46ecdc49385acc3880c6570f5c14786d3aea"
+  },
+  {
+   "addr": "22.9",
+   "title": "22.9 Permissions, privacy, grants",
+   "file": "22.9-22-9-permissions-privacy-grants.md",
+   "kind": "sub",
+   "lines": 14,
+   "bytes": 861,
+   "sha256": "ae7d9849e56d9adcfccc3f405adace8e1086e7c543cbaf81952cfa722bb46053"
+  },
+  {
+   "addr": "22.10",
+   "title": "22.10 Relationship to the other records",
+   "file": "22.10-22-10-relationship-to-the-other.md",
+   "kind": "sub",
+   "lines": 12,
+   "bytes": 660,
+   "sha256": "fd1cf0aceb6a228f6a88c946e472ea73fc77bf25ca118269bbd737097d2f23c7"
+  },
+  {
+   "addr": "22.11",
+   "title": "22.11 Format stability and import",
+   "file": "22.11-22-11-format-stability-and-import.md",
+   "kind": "sub",
+   "lines": 13,
+   "bytes": 804,
+   "sha256": "c5633f7f13e90813f47c46c6f645871b0f5287aa21da2815becc221b3c8447e3"
+  },
+  {
+   "addr": "23.0",
+   "title": "23. The agent surface, end to end",
+   "file": "23.0-23-the-agent-surface-end-to.md",
+   "kind": "chapter",
+   "lines": 8,
+   "bytes": 751,
+   "sha256": "504f7ad0e7edf9078f67a2800cf48a927d170931d8177efa175a7f3c1ab18d59"
+  },
+  {
+   "addr": "23.1",
+   "title": "23.1 The turn",
+   "file": "23.1-23-1-the-turn.md",
+   "kind": "sub",
+   "lines": 24,
+   "bytes": 1685,
+   "sha256": "883c71ee24d4afb78caf46f0eb31d2a3c229a72bbd6270d328de6464f9a7982f"
+  },
+  {
+   "addr": "23.2",
+   "title": "23.2 What the agent is given, and what it is not",
+   "file": "23.2-23-2-what-the-agent-is.md",
+   "kind": "sub",
+   "lines": 10,
+   "bytes": 601,
+   "sha256": "7b679a847fa0cf59232c2c544f67958814370ec1de25e071acc51cfaa0ef2ea8"
+  },
+  {
+   "addr": "23.3",
+   "title": "23.3 Where the person's path differs",
+   "file": "23.3-23-3-where-the-person-s.md",
+   "kind": "sub",
+   "lines": 8,
+   "bytes": 521,
+   "sha256": "082d5854ea131761cfa15d27f6fd9fdae11ad6a2664e3593410d19aa631c40a8"
+  },
+  {
+   "addr": "23.4",
+   "title": "23.4 What this enables that was not obvious",
+   "file": "23.4-23-4-what-this-enables-that.md",
+   "kind": "sub",
+   "lines": 26,
+   "bytes": 1601,
+   "sha256": "d4950911d38408a5326bcdb81b4b75a1ace9c0ac498c4d2dffdeed44107a6878"
+  },
+  {
+   "addr": "24.0",
+   "title": "24. Subsystem: write path",
+   "file": "24.0-24-subsystem-write-path.md",
+   "kind": "chapter",
+   "lines": 8,
+   "bytes": 877,
+   "sha256": "db7f2c834da52ba7b100384ada0f4a4b79c20144bdc7d085c84f9d07082b1b8f"
+  },
+  {
+   "addr": "24.1",
+   "title": "24.1 Operations",
+   "file": "24.1-24-1-operations.md",
+   "kind": "sub",
+   "lines": 12,
+   "bytes": 937,
+   "sha256": "4cbd0ba43280518fd143f8dccb1961c068677ff287eec7af1da53adda30bbc42"
+  },
+  {
+   "addr": "24.2",
+   "title": "24.2 The gate",
+   "file": "24.2-24-2-the-gate.md",
+   "kind": "sub",
+   "lines": 25,
+   "bytes": 1585,
+   "sha256": "4febcd8addb60a3f55c25c3058bd011b012ac45bc8d029be91c009ddfdf396eb"
+  },
+  {
+   "addr": "24.3",
+   "title": "24.3 Plans are anchored, not positional",
+   "file": "24.3-24-3-plans-are-anchored-not.md",
+   "kind": "sub",
+   "lines": 31,
+   "bytes": 1694,
+   "sha256": "a482fed0fc054f3148a202fcd1a0573ea4cd6efd29fd6afd185d1671cf3e10cb"
+  },
+  {
+   "addr": "24.4",
+   "title": "24.4 Validation before any byte reaches disk",
+   "file": "24.4-24-4-validation-before-any-byte.md",
+   "kind": "sub",
+   "lines": 14,
+   "bytes": 1059,
+   "sha256": "6cc9868a1e8c626f9c43480c3a4f4b7b1348b5abfa22bf9fa2107319d108386a"
+  },
+  {
+   "addr": "24.5",
+   "title": "24.5 Commit: the exact sequence",
+   "file": "24.5-24-5-commit-the-exact-sequence.md",
+   "kind": "sub",
+   "lines": 39,
+   "bytes": 3100,
+   "sha256": "f2dadcb74d79987e38194228248289ec6d11a8e919866798de5f522df5bb27fb"
+  },
+  {
+   "addr": "24.6",
+   "title": "24.6 History and rollback",
+   "file": "24.6-24-6-history-and-rollback.md",
+   "kind": "sub",
+   "lines": 24,
+   "bytes": 1924,
+   "sha256": "c0feea49a2b29973044a804572f0a455e9e02873665c73cbe05372909c604f15"
+  },
+  {
+   "addr": "24.7",
+   "title": "24.7 Coalescing, ordering, and what the ack means",
+   "file": "24.7-24-7-coalescing-ordering-and-what.md",
+   "kind": "sub",
+   "lines": 14,
+   "bytes": 624,
+   "sha256": "1fbc3d6a0ca804471420e2fe74ba386bce271ee5c215cde6f47dc893b3621b79"
+  },
+  {
+   "addr": "24.8",
+   "title": "24.8 Refusals, and what the caller is told instead",
+   "file": "24.8-24-8-refusals-and-what-the.md",
+   "kind": "sub",
+   "lines": 19,
+   "bytes": 1906,
+   "sha256": "f7ac4cb34e4df5890dad0844861c6ffd1f16264d45bf19999e7c9ddd83ebc288"
+  },
+  {
+   "addr": "24.9",
+   "title": "24.9 \u00a724A File Write Gate and \u00a724B Resource/API Mutation Gate (round 14, C87-20)",
+   "file": "24.9-24-9-24a-file-write-gate.md",
+   "kind": "sub",
+   "lines": 15,
+   "bytes": 1081,
+   "sha256": "2b4c180451167e54d762202698afc5e9fdf22b24a0620a4e4dab0c5066ab0ae8"
+  },
+  {
+   "addr": "25.0",
+   "title": "25. Subsystem: discovery (recall)",
+   "file": "25.0-25-subsystem-discovery-recall.md",
+   "kind": "chapter",
+   "lines": 4,
+   "bytes": 625,
+   "sha256": "a1fe2cd4ce69e929b0e74879140c95b8bc56549092ebe3b655b96eca27b700c2"
+  },
+  {
+   "addr": "25.1",
+   "title": "25.1 What a card is",
+   "file": "25.1-25-1-what-a-card-is.md",
+   "kind": "sub",
+   "lines": 27,
+   "bytes": 1010,
+   "sha256": "a4f84edd5433977dfd30499c0096cbae1f655760ef73e3cfd3d38b19e1d9190a"
+  },
+  {
+   "addr": "25.2",
+   "title": "25.2 Retrieval stages",
+   "file": "25.2-25-2-retrieval-stages.md",
+   "kind": "sub",
+   "lines": 38,
+   "bytes": 2817,
+   "sha256": "90f30e2f43b5361c977f50ed83fd0486b449edaf9e78de8b9b200a2a1036c6ee"
+  },
+  {
+   "addr": "25.3",
+   "title": "25.3 Query shapes the router recognises",
+   "file": "25.3-25-3-query-shapes-the-router.md",
+   "kind": "sub",
+   "lines": 11,
+   "bytes": 584,
+   "sha256": "ba2bfbf8d570c42d16c4fe5fd41615745fdfc55e927369989bdd30b5bf4ceb97"
+  },
+  {
+   "addr": "25.4",
+   "title": "25.4 Index layout and versioning",
+   "file": "25.4-25-4-index-layout-and-versioning.md",
+   "kind": "sub",
+   "lines": 19,
+   "bytes": 1055,
+   "sha256": "fa28f5ea491574afebdf47bf6ef0ef220d197bf1841d52b4b21487b9d40b0315"
+  },
+  {
+   "addr": "25.5",
+   "title": "25.5 The vector store is ours (V21)",
+   "file": "25.5-25-5-the-vector-store-is.md",
+   "kind": "sub",
+   "lines": 24,
+   "bytes": 1771,
+   "sha256": "e441c4e76e1ec86b9ae22a1ab47ace488fe6ebb0130290ec6f1cfbc9c861be32"
+  },
+  {
+   "addr": "25.6",
+   "title": "25.6 Index maintenance and the embedding budget",
+   "file": "25.6-25-6-index-maintenance-and-the.md",
+   "kind": "sub",
+   "lines": 48,
+   "bytes": 3713,
+   "sha256": "f13ec7ee0d749ed23eb6e7f5c7e61750bd3eb3115cb8b3f68733f92f61d35561"
+  },
+  {
+   "addr": "25.7",
+   "title": "25.7 Package descriptions: an explicit, freshness-stamped acquisition (D9)",
+   "file": "25.7-25-7-package-descriptions-an-explicit.md",
+   "kind": "sub",
+   "lines": 17,
+   "bytes": 1337,
+   "sha256": "0636dfc4819e6065a7e639e8d75a1624129b0fc143e66b610566527bf3f43d58"
+  },
+  {
+   "addr": "25.8",
+   "title": "25.8 Evaluation, so \"no compromises\" (T6) is measurable",
+   "file": "25.8-25-8-evaluation-so-no-compromises.md",
+   "kind": "sub",
+   "lines": 10,
+   "bytes": 701,
+   "sha256": "5b5c54f234b2ee4000530057cd9782251c63903ea67db35866d20400df285374"
+  },
+  {
+   "addr": "25.9",
+   "title": "25.9 Unit text, the embedding tiers, and the adopted retrieval hooks",
+   "file": "25.9-25-9-unit-text-the-embedding.md",
+   "kind": "sub",
+   "lines": 44,
+   "bytes": 4393,
+   "sha256": "4fc96ed1c69ee97303d312835c2d3516e5e2e81ee8ae80a690d75b1d178b1044"
+  },
+  {
+   "addr": "26.0",
+   "title": "26. Semantics, fusion and the models",
+   "file": "26.0-26-semantics-fusion-and-the-models.md",
+   "kind": "chapter",
+   "lines": 11,
+   "bytes": 1249,
+   "sha256": "823eb119872934fef0971812095be5c21f5f8ee24bbfd4810852bde4573c8f2a"
+  },
+  {
+   "addr": "26.1",
+   "title": "26.1 The problem, stated precisely",
+   "file": "26.1-26-1-the-problem-stated-precisely.md",
+   "kind": "sub",
+   "lines": 12,
+   "bytes": 813,
+   "sha256": "3f1d9954f23105e5766786b67e3c2325eaf725e89a3e7aae72c15cd948b6094f"
+  },
+  {
+   "addr": "26.2",
+   "title": "26.2 Three signals, three failure modes",
+   "file": "26.2-26-2-three-signals-three-failure.md",
+   "kind": "sub",
+   "lines": 15,
+   "bytes": 870,
+   "sha256": "3c6e541138852aef35c5c4a5fd093a7c1cd4bf4687b57e2c40f5e8fab7508e42"
+  },
+  {
+   "addr": "26.3",
+   "title": "26.3 What gets embedded, and how it is cut",
+   "file": "26.3-26-3-what-gets-embedded-and.md",
+   "kind": "sub",
+   "lines": 10,
+   "bytes": 709,
+   "sha256": "ac49f86f0b20486cb292f959b3000a2c3aef6fdf333037489cb4867a4805a0d1"
+  },
+  {
+   "addr": "26.4",
+   "title": "26.4 Fusion: reciprocal ranks, then a rerank",
+   "file": "26.4-26-4-fusion-reciprocal-ranks-then.md",
+   "kind": "sub",
+   "lines": 26,
+   "bytes": 1777,
+   "sha256": "f759240986f081fa3e61acf24027c543cc2bf8bf99e033fc39cdeb92178606df"
+  },
+  {
+   "addr": "26.5",
+   "title": "26.5 Query understanding before retrieval",
+   "file": "26.5-26-5-query-understanding-before-retrieval.md",
+   "kind": "sub",
+   "lines": 19,
+   "bytes": 1145,
+   "sha256": "2389c7677068a4171954a7c66f2674584b40dc07074e42ec8cb7ef2f0188c7e3"
+  },
+  {
+   "addr": "26.6",
+   "title": "26.6 The index: one store, three kinds",
+   "file": "26.6-26-6-the-index-one-store.md",
+   "kind": "sub",
+   "lines": 17,
+   "bytes": 1243,
+   "sha256": "6facc6d5a15f03f7141c2bb8a90fba1c5c401b2220d4217515a3193910d7cff3"
+  },
+  {
+   "addr": "26.7",
+   "title": "26.7 What an embedding may never see",
+   "file": "26.7-26-7-what-an-embedding-may.md",
+   "kind": "sub",
+   "lines": 8,
+   "bytes": 481,
+   "sha256": "aea271bce0d6d7c520714553018ee3543224a81160fe5aee04f8117ccd6738b2"
+  },
+  {
+   "addr": "26.8",
+   "title": "26.8 The models, sized and timed",
+   "file": "26.8-26-8-the-models-sized-and.md",
+   "kind": "sub",
+   "lines": 41,
+   "bytes": 3595,
+   "sha256": "936bf2d5e3e08c8a055d034a52f2a7acb815a00fd94f4449a7c14e201803e118"
+  },
+  {
+   "addr": "26.9",
+   "title": "26.9 Building the semantic layer \u2014 the build-time pipeline",
+   "file": "26.9-26-9-building-the-semantic-layer.md",
+   "kind": "sub",
+   "lines": 16,
+   "bytes": 1098,
+   "sha256": "40144d52b7d1dc073d5b9bb2916b335e6c14077d7d97d1d83f7a069378f072e1"
+  },
+  {
+   "addr": "26.10",
+   "title": "26.10 Measuring it",
+   "file": "26.10-26-10-measuring-it.md",
+   "kind": "sub",
+   "lines": 8,
+   "bytes": 476,
+   "sha256": "ae7db97c99d869f6cd73814591dccf696354cc8c1eac64194efcf628c34dd853"
+  },
+  {
+   "addr": "26.11",
+   "title": "26.11 Where it fails, and what the design does about it",
+   "file": "26.11-26-11-where-it-fails-and.md",
+   "kind": "sub",
+   "lines": 11,
+   "bytes": 648,
+   "sha256": "1376d01c1e8eb04657c290cee6c79e92d4e2448c83cdf289a829bc79ea09cb42"
+  },
+  {
+   "addr": "26.12",
+   "title": "26.12 What the model is never asked to do",
+   "file": "26.12-26-12-what-the-model-is.md",
+   "kind": "sub",
+   "lines": 7,
+   "bytes": 402,
+   "sha256": "5623e70ed7b3380fb7ac9acbd258cdf5efe85a1746183e85ca9ac65df9e609d1"
+  },
+  {
+   "addr": "26.13",
+   "title": "26.13 Calibration, and matching capabilities before a step exists",
+   "file": "26.13-26-13-calibration-and-matching-capabilities.md",
+   "kind": "sub",
+   "lines": 12,
+   "bytes": 973,
+   "sha256": "04aac4cd3478e4fd23a65427533e750cc9778225bb1a390b2e8926cb8e13960a"
+  },
+  {
+   "addr": "27.0",
+   "title": "27. Chains: synthesis, resolution and execution",
+   "file": "27.0-27-chains-synthesis-resolution-and-execution.md",
+   "kind": "chapter",
+   "lines": 11,
+   "bytes": 1226,
+   "sha256": "1de9cb778f2bfbf7b6c62abfc137c9a86f09f802bf3e61d49ebfebf63f3d9e75"
+  },
+  {
+   "addr": "27.1",
+   "title": "27.1 The shape",
+   "file": "27.1-27-1-the-shape.md",
+   "kind": "sub",
+   "lines": 14,
+   "bytes": 745,
+   "sha256": "e592478eff0cbb11c2592d59ba9fbc8beec67d769cea1eac4e68377e63859fef"
+  },
+  {
+   "addr": "27.2",
+   "title": "27.2 The two directions meet in one structure",
+   "file": "27.2-27-2-the-two-directions-meet.md",
+   "kind": "sub",
+   "lines": 16,
+   "bytes": 1019,
+   "sha256": "05d030bef3ab594d4de683ee35606763534b9c51ad03f0144288457ef4a49a46"
+  },
+  {
+   "addr": "27.3",
+   "title": "27.3 Slots and their resolvers",
+   "file": "27.3-27-3-slots-and-their-resolvers.md",
+   "kind": "sub",
+   "lines": 22,
+   "bytes": 1670,
+   "sha256": "599cee55fb9f3b6f5bcec78a10bc15763c9fb6dfcc47e9d8ad5a3b92bfd29aa8"
+  },
+  {
+   "addr": "27.4",
+   "title": "27.4 Resolution: from candidates to a value",
+   "file": "27.4-27-4-resolution-from-candidates-to.md",
+   "kind": "sub",
+   "lines": 20,
+   "bytes": 1355,
+   "sha256": "3fcf69f2a02ec7e92cbffc1b4b85eb3bfd804ad5a62e7b1c2be921408c2f0108"
+  },
+  {
+   "addr": "27.5",
+   "title": "27.5 Synthesis: from slots to argv",
+   "file": "27.5-27-5-synthesis-from-slots-to.md",
+   "kind": "sub",
+   "lines": 30,
+   "bytes": 2072,
+   "sha256": "c088292a530d739b36770151a41784553495a8b9a10f2a546981c18faa2bc6c5"
+  },
+  {
+   "addr": "27.6",
+   "title": "27.6 Universal stages and the shape of a synthesized chain",
+   "file": "27.6-27-6-universal-stages-and-the.md",
+   "kind": "sub",
+   "lines": 22,
+   "bytes": 1177,
+   "sha256": "afdcfa292c6cb50aae504b4a5153c1c39cc71a8d17c8c456257258ae1f82743c"
+  },
+  {
+   "addr": "27.7",
+   "title": "27.7 Postconditions, and `uncertain`",
+   "file": "27.7-27-7-postconditions-and-uncertain.md",
+   "kind": "sub",
+   "lines": 9,
+   "bytes": 608,
+   "sha256": "92a7b1c2a4220eafb72c008301e032996b3f810f972ab05be5e0802f3a9baddc"
+  },
+  {
+   "addr": "27.8",
+   "title": "27.8 Dry-run, two forms",
+   "file": "27.8-27-8-dry-run-two-forms.md",
+   "kind": "sub",
+   "lines": 8,
+   "bytes": 480,
+   "sha256": "dbe15dbc8c66256656ba47633c8f3544bcf6e35bd5fd2ad8c8431476ae8a9f8f"
+  },
+  {
+   "addr": "27.9",
+   "title": "27.9 Cost, before running",
+   "file": "27.9-27-9-cost-before-running.md",
+   "kind": "sub",
+   "lines": 9,
+   "bytes": 546,
+   "sha256": "b71b4b487fb721b2f236fc059c37eebb5bdb46bdc56aa801f0bea5790b00a61e"
+  },
+  {
+   "addr": "27.10",
+   "title": "27.10 Saved chains, parameters, the cache",
+   "file": "27.10-27-10-saved-chains-parameters-the.md",
+   "kind": "sub",
+   "lines": 18,
+   "bytes": 1258,
+   "sha256": "c8ca38ad9a9c648ecfd9a04f2eac5e8ad70737c102bdb32fdb112183efafa801"
+  },
+  {
+   "addr": "27.11",
+   "title": "27.11 When the plan cannot be executed",
+   "file": "27.11-27-11-when-the-plan-cannot.md",
+   "kind": "sub",
+   "lines": 9,
+   "bytes": 529,
+   "sha256": "d9bd03fffc233d578c8899c8dd7a244d9e824de17fb1e455875476507cc5d6e9"
+  },
+  {
+   "addr": "27.12",
+   "title": "27.12 Composition: nesting, iteration, inception",
+   "file": "27.12-27-12-composition-nesting-iteration-inception.md",
+   "kind": "sub",
+   "lines": 8,
+   "bytes": 463,
+   "sha256": "2f4bbc76bbf1c43a516e37467a12eb37075bbdbdf30f1d8c01d6f191bb3cea30"
+  },
+  {
+   "addr": "27.13",
+   "title": "27.13 One worked chain, written out",
+   "file": "27.13-27-13-one-worked-chain-written.md",
+   "kind": "sub",
+   "lines": 16,
+   "bytes": 937,
+   "sha256": "36bf99b714ef80644b6e363d719a58fe3b4bc335bf35eea7759ea01946104146"
+  },
+  {
+   "addr": "27.14",
+   "title": "27.14 Open edges",
+   "file": "27.14-27-14-open-edges.md",
+   "kind": "sub",
+   "lines": 8,
+   "bytes": 461,
+   "sha256": "79c2d5e476aac61cdf76146031668d49736331d523433b12aa03801aa5aefa07"
+  },
+  {
+   "addr": "27.15",
+   "title": "27.15 What the round-13 prior art adds",
+   "file": "27.15-27-15-what-the-round-13.md",
+   "kind": "sub",
+   "lines": 50,
+   "bytes": 3688,
+   "sha256": "e14b6b5378920921b3be48b4478e3c32e60679f3a5ec08c1e61e5791b11cdbf6"
+  },
+  {
+   "addr": "28.0",
+   "title": "28. Scheduling, arbitration and jobs",
+   "file": "28.0-28-scheduling-arbitration-and-jobs.md",
+   "kind": "chapter",
+   "lines": 4,
+   "bytes": 526,
+   "sha256": "2fda67448ce5dc0182e30649e338fd5adf25f35afeb0b6e5ed2bb0930f1fd5ec"
+  },
+  {
+   "addr": "28.1",
+   "title": "28.1 Two queues, three classes",
+   "file": "28.1-28-1-two-queues-three-classes.md",
+   "kind": "sub",
+   "lines": 10,
+   "bytes": 654,
+   "sha256": "7644a018a898aa73560decacea567b309fc733eaab57382fce7109b4eba80a06"
+  },
+  {
+   "addr": "28.2",
+   "title": "28.2 Leases",
+   "file": "28.2-28-2-leases.md",
+   "kind": "sub",
+   "lines": 12,
+   "bytes": 869,
+   "sha256": "dc5f74f5c3cafb2a0569aada16482da0ecab27afe5ce2ca66029b2297c56a63d"
+  },
+  {
+   "addr": "28.3",
+   "title": "28.3 Job states, retries, cancellation",
+   "file": "28.3-28-3-job-states-retries-cancellation.md",
+   "kind": "sub",
+   "lines": 8,
+   "bytes": 484,
+   "sha256": "2e3045ab968ba8a3952e412e82eb9618373270848e78d50a8efb491e63ca6533"
+  },
+  {
+   "addr": "28.4",
+   "title": "28.4 Restart, adoption, deadlines",
+   "file": "28.4-28-4-restart-adoption-deadlines.md",
+   "kind": "sub",
+   "lines": 23,
+   "bytes": 1556,
+   "sha256": "4f66110b1e2c8dc52df945eced48c9bbb35af9479d8dd15d5f52c2f43ae8d512"
+  },
+  {
+   "addr": "29.0",
+   "title": "29. Implementation notes",
+   "file": "29.0-29-implementation-notes.md",
+   "kind": "chapter",
+   "lines": 7,
+   "bytes": 700,
+   "sha256": "1c81e114a5a621fcdabc2487b6817222661a3c6285591530824a50320db9e2d4"
+  },
+  {
+   "addr": "29.1",
+   "title": "29.1 Binaries and crates",
+   "file": "29.1-29-1-binaries-and-crates.md",
+   "kind": "sub",
+   "lines": 22,
+   "bytes": 1841,
+   "sha256": "5d4ee45fef3c6fcbbc1a71a9444f439af182981e79e7fe109a1cfeadab62a944"
+  },
+  {
+   "addr": "29.2",
+   "title": "29.2 State layout",
+   "file": "29.2-29-2-state-layout.md",
+   "kind": "sub",
+   "lines": 23,
+   "bytes": 1213,
+   "sha256": "80112529d9da7ae3fed9c2363646b5f84dc844c4c224306d45dd87bd06e32e90"
+  },
+  {
+   "addr": "29.3",
+   "title": "29.3 IPC",
+   "file": "29.3-29-3-ipc.md",
+   "kind": "sub",
+   "lines": 9,
+   "bytes": 525,
+   "sha256": "564b4908027887be282fe0fef980a823d3a398cf67d88ddb67e59bb4a6c86436"
+  },
+  {
+   "addr": "29.4",
+   "title": "29.4 Durability and executor topology",
+   "file": "29.4-29-4-durability-and-executor-topology.md",
+   "kind": "sub",
+   "lines": 22,
+   "bytes": 1641,
+   "sha256": "cc1edfbea6959c8c65378aa923648bd5e63d03cd040098d14035d829690be302"
+  },
+  {
+   "addr": "29.5",
+   "title": "29.5 Testing hooks",
+   "file": "29.5-29-5-testing-hooks.md",
+   "kind": "sub",
+   "lines": 9,
+   "bytes": 273,
+   "sha256": "d3d337cf4b4c75b858636627451edc29520387a989c475ef38a06a2ff310d162"
+  },
+  {
+   "addr": "30.0",
+   "title": "30. Models and assets: the runtime we own",
+   "file": "30.0-30-models-and-assets-the-runtime.md",
+   "kind": "chapter",
+   "lines": 4,
+   "bytes": 888,
+   "sha256": "255c9d13877aaceabe6075b24acb8b5ca5a27ab43861b001624f325ea2e75693"
+  },
+  {
+   "addr": "30.1",
+   "title": "30.1 Assets are inputs, not packages",
+   "file": "30.1-30-1-assets-are-inputs-not.md",
+   "kind": "sub",
+   "lines": 16,
+   "bytes": 1082,
+   "sha256": "a7c3f099f6ec25cede0c72c1262e3032190501dc4b28cbef3e1ad1644268d642"
+  },
+  {
+   "addr": "30.2",
+   "title": "30.2 The catalogue and the manifest",
+   "file": "30.2-30-2-the-catalogue-and-the.md",
+   "kind": "sub",
+   "lines": 52,
+   "bytes": 2086,
+   "sha256": "e593a0a40321e0f0895f8e283fd71e42ca06d354da5903e4e1157c008dd0d36a"
+  },
+  {
+   "addr": "30.3",
+   "title": "30.3 Store layout",
+   "file": "30.3-30-3-store-layout.md",
+   "kind": "sub",
+   "lines": 18,
+   "bytes": 993,
+   "sha256": "fe40559c8ef6e2d36c0483d8259c437b01bb8c7a26a1d90331477653dfcc77cc"
+  },
+  {
+   "addr": "30.4",
+   "title": "30.4 Acquisition and verification",
+   "file": "30.4-30-4-acquisition-and-verification.md",
+   "kind": "sub",
+   "lines": 17,
+   "bytes": 1286,
+   "sha256": "39abf47573eb2f2e3fc62a624c88768fecacad77781b3ea32375584fcbed3658"
+  },
+  {
+   "addr": "30.5",
+   "title": "30.5 Runtimes: what loads what",
+   "file": "30.5-30-5-runtimes-what-loads-what.md",
+   "kind": "sub",
+   "lines": 56,
+   "bytes": 4656,
+   "sha256": "06cd975ee50f23b3f95df27cb2a3a4675e07e17dd3332d2d3ea989c3b83132b3"
+  },
+  {
+   "addr": "30.6",
+   "title": "30.6 The memory governor and soft tiers",
+   "file": "30.6-30-6-the-memory-governor-and.md",
+   "kind": "sub",
+   "lines": 22,
+   "bytes": 1889,
+   "sha256": "3a2615965815865b432a06349a5b1fd9c5cc2219a4ecbfc7bb1bfd27ee5b0d89"
+  },
+  {
+   "addr": "30.7",
+   "title": "30.7 Parameterization: we own the knobs",
+   "file": "30.7-30-7-parameterization-we-own-the.md",
+   "kind": "sub",
+   "lines": 39,
+   "bytes": 3260,
+   "sha256": "ce1e9603849ba912817a7f66bf3db384ffdc4709bad463fc0954ba2e6b052c85"
+  },
+  {
+   "addr": "30.8",
+   "title": "30.8 Lifecycle verbs",
+   "file": "30.8-30-8-lifecycle-verbs.md",
+   "kind": "sub",
+   "lines": 10,
+   "bytes": 601,
+   "sha256": "61ea72bb4000a1cf6a8908ab41298aa083f2f550a39e737d4a9afd985e9821b9"
+  },
+  {
+   "addr": "30.9",
+   "title": "30.9 The local LLM's roles",
+   "file": "30.9-30-9-the-local-llm-s.md",
+   "kind": "sub",
+   "lines": 26,
+   "bytes": 1753,
+   "sha256": "6b1ee9a27ac6cbf9e2c9734ef1da77792681675a81a623ba9a361cdc1d5a1a5e"
+  },
+  {
+   "addr": "30.10",
+   "title": "30.10 Safety of model files and model outputs",
+   "file": "30.10-30-10-safety-of-model-files.md",
+   "kind": "sub",
+   "lines": 10,
+   "bytes": 689,
+   "sha256": "0d747816d1b4ed1e9114a1d9fcee4171911155d1a8a287b3cba69b6d6c1342da"
+  },
+  {
+   "addr": "30.11",
+   "title": "30.11 Rust blueprint",
+   "file": "30.11-30-11-rust-blueprint.md",
+   "kind": "sub",
+   "lines": 17,
+   "bytes": 983,
+   "sha256": "de249625e5f1b3f9d1b730b5ed68ef24a36cb484c3f5154a986d734cdaa871ea"
+  },
+  {
+   "addr": "30.12",
+   "title": "30.12 Non-goals",
+   "file": "30.12-30-12-non-goals.md",
+   "kind": "sub",
+   "lines": 9,
+   "bytes": 388,
+   "sha256": "71900cd2bfa03ef7acbddcb55b4b69f0326b44f2766db92dbfb81270c7c430ca"
+  },
+  {
+   "addr": "31.0",
+   "title": "31. Learning: how the system gets better with use",
+   "file": "31.0-31-learning-how-the-system-gets.md",
+   "kind": "chapter",
+   "lines": 4,
+   "bytes": 932,
+   "sha256": "7eda274d18b24087025f4ffa8e49ee70ab7f1d47d0b213ad7b8f4ae951d08eaa"
+  },
+  {
+   "addr": "31.1",
+   "title": "31.1 What learning is allowed to be",
+   "file": "31.1-31-1-what-learning-is-allowed.md",
+   "kind": "sub",
+   "lines": 14,
+   "bytes": 927,
+   "sha256": "93b16f59d76e185787c7eeed688e6adf2fb1184160802870e789e3188d1ace62"
+  },
+  {
+   "addr": "31.2",
+   "title": "31.2 Signals",
+   "file": "31.2-31-2-signals.md",
+   "kind": "sub",
+   "lines": 27,
+   "bytes": 1832,
+   "sha256": "0b89a1f3363741279b1d8e00bbd1f0b5466c0d33c4b35bffb8f02cbfac2429f1"
+  },
+  {
+   "addr": "31.3",
+   "title": "31.3 The four learned stores",
+   "file": "31.3-31-3-the-four-learned-stores.md",
+   "kind": "sub",
+   "lines": 31,
+   "bytes": 2246,
+   "sha256": "fe1618f7775b3ab840eece0a9d2f35be7c24f9e384e9d52e96f258225ff489b0"
+  },
+  {
+   "addr": "31.4",
+   "title": "31.4 Case-based and procedural learning",
+   "file": "31.4-31-4-case-based-and-procedural.md",
+   "kind": "sub",
+   "lines": 19,
+   "bytes": 1436,
+   "sha256": "4f42af74f3cc675ca80f537b3d00eae91d086c62f33b35356a3f05c235474ac0"
+  },
+  {
+   "addr": "31.5",
+   "title": "31.5 Learned ranking, selection and calibration",
+   "file": "31.5-31-5-learned-ranking-selection-and.md",
+   "kind": "sub",
+   "lines": 18,
+   "bytes": 1040,
+   "sha256": "9403a00bfc49c7cab461595047bbfcb6656671b4f62aa841fc49a9f7468a2bd2"
+  },
+  {
+   "addr": "31.6",
+   "title": "31.6 Parametric adaptation (LoRA) \u2014 optional, offline, opt-in",
+   "file": "31.6-31-6-parametric-adaptation-lora-optional.md",
+   "kind": "sub",
+   "lines": 13,
+   "bytes": 974,
+   "sha256": "c31d8293ec78881448074d0bc3f07c345ebceca08d2dd0494ed06a9a7fdeed95"
+  },
+  {
+   "addr": "31.7",
+   "title": "31.7 Where learning hooks into the architecture",
+   "file": "31.7-31-7-where-learning-hooks-into.md",
+   "kind": "sub",
+   "lines": 18,
+   "bytes": 1152,
+   "sha256": "6481a5629a2589e63db9a8df4f8841a4c4180e3d0b57e7e5140cbf22e689afcd"
+  },
+  {
+   "addr": "31.8",
+   "title": "31.8 Governance: consent, inspection, export, deletion",
+   "file": "31.8-31-8-governance-consent-inspection-export.md",
+   "kind": "sub",
+   "lines": 22,
+   "bytes": 1563,
+   "sha256": "8b477119af5fd7bfd004fb92f0290e206d3bded77ae48ef822ffe5d1c88397fd"
+  },
+  {
+   "addr": "31.9",
+   "title": "31.9 Poisoning, drift and evaluation gates",
+   "file": "31.9-31-9-poisoning-drift-and-evaluation.md",
+   "kind": "sub",
+   "lines": 19,
+   "bytes": 1420,
+   "sha256": "d55151833b893a1136cc8950ccfc8c9015eb7e4ca29a45be0fe323be5a63a65d"
+  },
+  {
+   "addr": "31.10",
+   "title": "31.10 Budgets and storage",
+   "file": "31.10-31-10-budgets-and-storage.md",
+   "kind": "sub",
+   "lines": 9,
+   "bytes": 516,
+   "sha256": "143ba6d4c74a58236f1f061c6d264c55ab7d015c4f803bb200882d58c54af0ff"
+  },
+  {
+   "addr": "31.11",
+   "title": "31.11 Rust blueprint",
+   "file": "31.11-31-11-rust-blueprint.md",
+   "kind": "sub",
+   "lines": 17,
+   "bytes": 1027,
+   "sha256": "a60d4341f16fcc68e012e648eb31cfd5241a35fdc6c9b0a140d983ed459c07b5"
+  },
+  {
+   "addr": "31.12",
+   "title": "31.12 Non-goals",
+   "file": "31.12-31-12-non-goals.md",
+   "kind": "sub",
+   "lines": 6,
+   "bytes": 281,
+   "sha256": "eafbbc1fabb8327f11b5803e4189dcefdc01845e07f4bd6a89d340fd3c8b74e1"
+  },
+  {
+   "addr": "31.13",
+   "title": "31.13 Compositions: learned, context-keyed bindings",
+   "file": "31.13-31-13-compositions-learned-context-keyed.md",
+   "kind": "sub",
+   "lines": 125,
+   "bytes": 9356,
+   "sha256": "84c99fcb4440d781bf60b188b8c15e20ede92817c0fd16640133f48a2d93e3ab"
+  },
+  {
+   "addr": "32.0",
+   "title": "32. The program surface: the host's programs and what we can know about them",
+   "file": "32.0-32-the-program-surface-the-host.md",
+   "kind": "chapter",
+   "lines": 4,
+   "bytes": 1360,
+   "sha256": "6042615803e771f5d6475a08c77e3c80307198795c1bf214b25e40b2e18bdff5"
+  },
+  {
+   "addr": "32.1",
+   "title": "32.1 The assumption: a host has a program surface, and we account for all of it",
+   "file": "32.1-32-1-the-assumption-a-host.md",
+   "kind": "sub",
+   "lines": 27,
+   "bytes": 1994,
+   "sha256": "ca1b36c64f39bfbc01323bc778dafba976498879b18b7c2765236f2f2d5fdba5"
+  },
+  {
+   "addr": "32.2",
+   "title": "32.2 Origin, version and date: where a program comes from",
+   "file": "32.2-32-2-origin-version-and-date.md",
+   "kind": "sub",
+   "lines": 24,
+   "bytes": 1599,
+   "sha256": "4901e178441d6a4ede664bc340ea4f7f108135864435122ef4e294d74d415d10"
+  },
+  {
+   "addr": "32.3",
+   "title": "32.3 Documentation: every form we can find, and the default assumption",
+   "file": "32.3-32-3-documentation-every-form-we.md",
+   "kind": "sub",
+   "lines": 37,
+   "bytes": 2765,
+   "sha256": "8227f9628af5ae3a9a4def3dbfc3b323f8fa578ad69764e44d09b86021316405"
+  },
+  {
+   "addr": "32.4",
+   "title": "32.4 The record: a `ProgramSpec` per program",
+   "file": "32.4-32-4-the-record-a-programspec.md",
+   "kind": "sub",
+   "lines": 23,
+   "bytes": 2139,
+   "sha256": "4dd3867998a5ae7d95cf5d505db17805fd104985f3c68f82b4ab536b2eff2469"
+  },
+  {
+   "addr": "32.5",
+   "title": "32.5 The argument model: arity and kind",
+   "file": "32.5-32-5-the-argument-model-arity.md",
+   "kind": "sub",
+   "lines": 17,
+   "bytes": 1075,
+   "sha256": "2021ebec81c5fd400024780f17ff9acae6726d19c5c57a0694ac0ba87948d99f"
+  },
+  {
+   "addr": "32.6",
+   "title": "32.6 Subcommands, and how deep the surface goes",
+   "file": "32.6-32-6-subcommands-and-how-deep.md",
+   "kind": "sub",
+   "lines": 23,
+   "bytes": 1666,
+   "sha256": "b98ee85c7447c3eff47ef71edb9b4b669c59c502e8ad82cb014ca86a0b2c1733"
+  },
+  {
+   "addr": "32.7",
+   "title": "32.7 Harvesting: enumerate \u2192 attribute \u2192 collect \u2192 parse \u2192 extract \u2192 consolidate",
+   "file": "32.7-32-7-harvesting-enumerate-attribute-collect.md",
+   "kind": "sub",
+   "lines": 31,
+   "bytes": 2261,
+   "sha256": "46ba9aefbc1c71688b8083ecd24a1a8990bb042119a42d924115d88d70b8b1ee"
+  },
+  {
+   "addr": "32.8",
+   "title": "32.8 Datasets, the model ladder, and what the dataset is for",
+   "file": "32.8-32-8-datasets-the-model-ladder.md",
+   "kind": "sub",
+   "lines": 55,
+   "bytes": 4527,
+   "sha256": "9eb0f9eab990d0b02af617e483e7be069292f18b211a1bf3007d0c1b9cfe5a99"
+  },
+  {
+   "addr": "32.9",
+   "title": "32.9 Safety: the documentation is untrusted input and the binary is untrusted code",
+   "file": "32.9-32-9-safety-the-documentation-is.md",
+   "kind": "sub",
+   "lines": 37,
+   "bytes": 3055,
+   "sha256": "c60795943f1868b5184fdff4b152b8b40b02c235e9e4d465b79a2de084448e33"
+  },
+  {
+   "addr": "32.10",
+   "title": "32.10 Rust blueprint",
+   "file": "32.10-32-10-rust-blueprint.md",
+   "kind": "sub",
+   "lines": 23,
+   "bytes": 1458,
+   "sha256": "4dd67829a5c904bb442d9803a9ab7ec1cc0a45f1b494418fdd9a0bae63e48f85"
+  },
+  {
+   "addr": "32.11",
+   "title": "32.11 Measured by the round-17 research (2026-12-23)",
+   "file": "32.11-32-11-measured-by-the-round.md",
+   "kind": "sub",
+   "lines": 58,
+   "bytes": 6658,
+   "sha256": "b2f89331e5fac2ff1b22ab704553176f50c9d2756d66a8e0a54cfe0e060c96f0"
+  },
+  {
+   "addr": "32.12",
+   "title": "32.12 Lingual vendoring: the text the graph ships (rounds 21\u201323)",
+   "file": "32.12-32-12-lingual-vendoring-the-text.md",
+   "kind": "sub",
+   "lines": 96,
+   "bytes": 8749,
+   "sha256": "e3b01346a047d9a113fd93298217c79b6e98ef6d164b8248e8aaf5a5ece2a1b8"
+  },
+  {
+   "addr": "33.0",
+   "title": "33. The knowledge root: subjects, claims and sources",
+   "file": "33.0-33-the-knowledge-root-subjects-claims.md",
+   "kind": "chapter",
+   "lines": 4,
+   "bytes": 1199,
+   "sha256": "cf6302a17f06cdf8a7aae2da714a6b1ce4ff8ae754a1510d2285182eb02df5ba"
+  },
+  {
+   "addr": "33.1",
+   "title": "33.1 The root: one subject, one claim, one source",
+   "file": "33.1-33-1-the-root-one-subject.md",
+   "kind": "sub",
+   "lines": 21,
+   "bytes": 1166,
+   "sha256": "870ae014468067ea245385a851a22e55ac4ca426e21bb9dd04d70ea31226bc9f"
+  },
+  {
+   "addr": "33.2",
+   "title": "33.2 Subject classes",
+   "file": "33.2-33-2-subject-classes.md",
+   "kind": "sub",
+   "lines": 24,
+   "bytes": 1966,
+   "sha256": "8bd6bbd0b7b664dc6c2240cc06e67dd794c49c5cd6c7bb3b368af18634deb7f1"
+  },
+  {
+   "addr": "33.3",
+   "title": "33.3 Source tiers",
+   "file": "33.3-33-3-source-tiers.md",
+   "kind": "sub",
+   "lines": 20,
+   "bytes": 1766,
+   "sha256": "c23e585f9d5186f10c8ca2e369689cf1511b2e69992ca102f907e1817616d859"
+  },
+  {
+   "addr": "33.4",
+   "title": "33.4 The claim record",
+   "file": "33.4-33-4-the-claim-record.md",
+   "kind": "sub",
+   "lines": 28,
+   "bytes": 1654,
+   "sha256": "b1befd01d9e6b3546f5028ae2560f4b4237031658bb05bb485423bc586e14c07"
+  },
+  {
+   "addr": "33.5",
+   "title": "33.5 Authority: a predicate \u00d7 tier matrix, not a global order",
+   "file": "33.5-33-5-authority-a-predicate-tier.md",
+   "kind": "sub",
+   "lines": 19,
+   "bytes": 1094,
+   "sha256": "978fd7b4787857bab5d812b7fb6d61fef5d53ad3b23b4a46c24f213ebe9775f0"
+  },
+  {
+   "addr": "33.6",
+   "title": "33.6 Admission rules and the licence ledger",
+   "file": "33.6-33-6-admission-rules-and-the.md",
+   "kind": "sub",
+   "lines": 18,
+   "bytes": 1301,
+   "sha256": "b5fd85bc3ad3faf69d39b418268384f23293255a2de22ba0173b618a5c3ece37"
+  },
+  {
+   "addr": "33.7",
+   "title": "33.7 The ingestion contract",
+   "file": "33.7-33-7-the-ingestion-contract.md",
+   "kind": "sub",
+   "lines": 16,
+   "bytes": 756,
+   "sha256": "756ec73ffec03b4a3ffa7b1d4dcfb98ab81bf0fce0ef2e30e3a8c095591cee00"
+  },
+  {
+   "addr": "33.8",
+   "title": "33.8 What the ledger holds (measured)",
+   "file": "33.8-33-8-what-the-ledger-holds.md",
+   "kind": "sub",
+   "lines": 20,
+   "bytes": 1443,
+   "sha256": "848d14b561b971426b8274d5eb48c3519294a56cfe4f17b785e6f1f8fea5d96e"
+  },
+  {
+   "addr": "33.9",
+   "title": "33.9 External metadata: the T7 adapters",
+   "file": "33.9-33-9-external-metadata-the-t7.md",
+   "kind": "sub",
+   "lines": 36,
+   "bytes": 3082,
+   "sha256": "caa312bae08b72df51c66a1713b1df8d381c32bce620f66bb6152e2a9655ad0e"
+  },
+  {
+   "addr": "33.10",
+   "title": "33.10 The documentation corpus",
+   "file": "33.10-33-10-the-documentation-corpus.md",
+   "kind": "sub",
+   "lines": 17,
+   "bytes": 1271,
+   "sha256": "dc9c46d55db2b363eba1b21e8ae0e100d708b8f67bfbc1a35edd25c101764766"
+  },
+  {
+   "addr": "33.11",
+   "title": "33.11 Capture failure is a record",
+   "file": "33.11-33-11-capture-failure-is-a.md",
+   "kind": "sub",
+   "lines": 10,
+   "bytes": 726,
+   "sha256": "e2dfb692b592e11c042bad1d451aefdb64661a99f5c4039c84767866010e2ee3"
+  },
+  {
+   "addr": "33.12",
+   "title": "33.12 Views: cards, docs, graph, lingual, state",
+   "file": "33.12-33-12-views-cards-docs-graph.md",
+   "kind": "sub",
+   "lines": 14,
+   "bytes": 851,
+   "sha256": "43ab138586f025beab5d6ff02e9c6790a052ca4bcd57e4941551aa1cc9ea59df"
+  },
+  {
+   "addr": "33.13",
+   "title": "33.13 Rust blueprint",
+   "file": "33.13-33-13-rust-blueprint.md",
+   "kind": "sub",
+   "lines": 21,
+   "bytes": 1134,
+   "sha256": "70bcbc19ef7b5e4f48ce5d8f3d62d6fc1b896699d2118e898fa1795babab5033"
+  },
+  {
+   "addr": "33.14",
+   "title": "33.14 Measured by rounds 23\u201324, and what remains open",
+   "file": "33.14-33-14-measured-by-rounds-23.md",
+   "kind": "sub",
+   "lines": 16,
+   "bytes": 1304,
+   "sha256": "bc74c7ff9d4851722224c6f747f7f2bd79648fc7a6e0f8f1e6aac42ff15ac7ae"
+  },
+  {
+   "addr": "34.0",
+   "title": "34. Capability accounting and the system landscape",
+   "file": "34.0-34-capability-accounting-and-the-system.md",
+   "kind": "chapter",
+   "lines": 5,
+   "bytes": 1467,
+   "sha256": "125c23504165e04cda6d5141a7079d84a9c5c84d51a146d54457c8eeead8b515"
+  },
+  {
+   "addr": "34.1",
+   "title": "34.1 A capability is a function, not a name or a version",
+   "file": "34.1-34-1-a-capability-is-a.md",
+   "kind": "sub",
+   "lines": 28,
+   "bytes": 1890,
+   "sha256": "1c8a93b6e6e107a05badbe0623b5089a326e008facc3e9901a557320bea2a88f"
+  },
+  {
+   "addr": "34.2",
+   "title": "34.2 The capability record",
+   "file": "34.2-34-2-the-capability-record.md",
+   "kind": "sub",
+   "lines": 37,
+   "bytes": 2838,
+   "sha256": "6fce9b582b87e3808348d6118ae9b358ed917f584b01f568c5331f4e37d19c48"
+  },
+  {
+   "addr": "34.3",
+   "title": "34.3 The level facet: L0\u2013L3, tied to the state planes",
+   "file": "34.3-34-3-the-level-facet-l0.md",
+   "kind": "sub",
+   "lines": 20,
+   "bytes": 1634,
+   "sha256": "3ee759ccd5d65c1fbb889d2ab0b8989c9e6cd95a26217b38c8b06494f1f89915"
+  },
+  {
+   "addr": "34.4",
+   "title": "34.4 Configuration state: declared, observed, effective",
+   "file": "34.4-34-4-configuration-state-declared-observed.md",
+   "kind": "sub",
+   "lines": 30,
+   "bytes": 2131,
+   "sha256": "e9eb4cec55b6ead58d1a7ba79b02501de91c5bd6905516488d5c96a0b6278d6d"
+  },
+  {
+   "addr": "34.5",
+   "title": "34.5 Derivation: evidence \u2192 candidates \u2192 confirmation \u2192 cell \u2192 level",
+   "file": "34.5-34-5-derivation-evidence-candidates-confirmation.md",
+   "kind": "sub",
+   "lines": 32,
+   "bytes": 2361,
+   "sha256": "0a923a5d85509484f38b4a0fd16bbafb6092b39d411846d7882a2a710106b2a8"
+  },
+  {
+   "addr": "34.6",
+   "title": "34.6 The exhaustiveness census",
+   "file": "34.6-34-6-the-exhaustiveness-census.md",
+   "kind": "sub",
+   "lines": 12,
+   "bytes": 892,
+   "sha256": "d9e6ab5bb4437e72fc332101e78ef1abb404ff399bbb7c8719d64532e5a6fe42"
+  },
+  {
+   "addr": "34.7",
+   "title": "34.7 The landscapes and what is built",
+   "file": "34.7-34-7-the-landscapes-and-what.md",
+   "kind": "sub",
+   "lines": 20,
+   "bytes": 2390,
+   "sha256": "881befc729597af9187fe7906a7f9be5c801ebfe6bdc64d5dd70824b21e63a23"
+  },
+  {
+   "addr": "34.8",
+   "title": "34.8 The system surface: 51 classes in 20 groups",
+   "file": "34.8-34-8-the-system-surface-51.md",
+   "kind": "sub",
+   "lines": 50,
+   "bytes": 4871,
+   "sha256": "9a7334e83dd8618a8165740ff2aaf0b4ad623b210cc68800e748375740f33f75"
+  },
+  {
+   "addr": "34.9",
+   "title": "34.9 Nine families and the VM snapshot pipeline",
+   "file": "34.9-34-9-nine-families-and-the.md",
+   "kind": "sub",
+   "lines": 30,
+   "bytes": 2328,
+   "sha256": "d7b254eed660beb275b5b33228022b72e392c0731b280089b0f2e49be9b0acc9"
+  },
+  {
+   "addr": "34.10",
+   "title": "34.10 Sub-command cards: the card schema v1.2",
+   "file": "34.10-34-10-sub-command-cards-the.md",
+   "kind": "sub",
+   "lines": 17,
+   "bytes": 1198,
+   "sha256": "1e2aa9a7453b62ab2525ee5f6a0df05c39cb8749c74210f7985c584afa7bcb67"
+  },
+  {
+   "addr": "34.11",
+   "title": "34.11 Routines and artifacts: the binding",
+   "file": "34.11-34-11-routines-and-artifacts-the.md",
+   "kind": "sub",
+   "lines": 30,
+   "bytes": 2348,
+   "sha256": "38908a50e2bd8c9aa02c6416ee86a3c3cae7cfd0a6a024e2b04a07d72bca09f0"
+  },
+  {
+   "addr": "34.12",
+   "title": "34.12 Rust blueprint",
+   "file": "34.12-34-12-rust-blueprint.md",
+   "kind": "sub",
+   "lines": 24,
+   "bytes": 1178,
+   "sha256": "a31235e2a56a6ac342d7a4531b1a3e219cf10002f28fe8d0702676f936b0c904"
+  },
+  {
+   "addr": "34.13",
+   "title": "34.13 Measured by rounds 23\u201324 and after (2-R78\u20132-R80)",
+   "file": "34.13-34-13-measured-by-rounds-23.md",
+   "kind": "sub",
+   "lines": 18,
+   "bytes": 2656,
+   "sha256": "c9efaa960e206b22a538b80be77ba58c3454d393213c3bc595a675f2bf30a75a"
+  },
+  {
+   "addr": "34.14",
+   "title": "34.14 The development landscape: the toolchain census (2-R78)",
+   "file": "34.14-34-14-the-development-landscape-the.md",
+   "kind": "sub",
+   "lines": 87,
+   "bytes": 6751,
+   "sha256": "4767f3d3ddf5540b2c2e488a8196eb43efd77e815053fd58942bdeb2f7bfb993"
+  },
+  {
+   "addr": "34.15",
+   "title": "34.15 The engine landscape: ten verbs (2-R78)",
+   "file": "34.15-34-15-the-engine-landscape-ten.md",
+   "kind": "sub",
+   "lines": 32,
+   "bytes": 3020,
+   "sha256": "fb2f7e88eeef90c098fe5b920699d12f272e95f511120adb443f0cd267ace93f"
+  },
+  {
+   "addr": "34.16",
+   "title": "34.16 The census summary across the five domains (2-R78)",
+   "file": "34.16-34-16-the-census-summary-across.md",
+   "kind": "sub",
+   "lines": 19,
+   "bytes": 1836,
+   "sha256": "805b75080629dde2d019fb7fde8067d9805e0087e388a6b1b6641729d0536db5"
+  },
+  {
+   "addr": "34.17",
+   "title": "34.17 The runtime capability query (2-R79\u20132-R80)",
+   "file": "34.17-34-17-the-runtime-capability-query.md",
+   "kind": "sub",
+   "lines": 158,
+   "bytes": 13424,
+   "sha256": "5e0086bef5bab0ac0386127f7848c5d00fb4786daacd73df763ad3f579171f2a"
+  },
+  {
+   "addr": "35.0",
+   "title": "35. Prompt synthesis",
+   "file": "35.0-35-prompt-synthesis.md",
+   "kind": "chapter",
+   "lines": 4,
+   "bytes": 774,
+   "sha256": "068b167eb8d89ee86a4c80e92ee52ebf6ec043ed44bc11270d045f4d7737f2a5"
+  },
+  {
+   "addr": "35.1",
+   "title": "35.1 The plan record",
+   "file": "35.1-35-1-the-plan-record.md",
+   "kind": "sub",
+   "lines": 9,
+   "bytes": 605,
+   "sha256": "47371d7d48e276a161ab02a242d660489db21c3bc3476416567ad9c540ad15a7"
+  },
+  {
+   "addr": "35.2",
+   "title": "35.2 Blocks, order and precedence",
+   "file": "35.2-35-2-blocks-order-and-precedence.md",
+   "kind": "sub",
+   "lines": 23,
+   "bytes": 1491,
+   "sha256": "ebc62c4d99cc851586b3ecc133a747ccbaeb89f5bef9d4050cbf305342d5f610"
+  },
+  {
+   "addr": "35.3",
+   "title": "35.3 Modes (closed registry) and the six to start",
+   "file": "35.3-35-3-modes-closed-registry-and.md",
+   "kind": "sub",
+   "lines": 15,
+   "bytes": 1078,
+   "sha256": "8019746e8bda206845103290b226a7c421534543697ee5428a1ffd9994b13180"
+  },
+  {
+   "addr": "35.4",
+   "title": "35.4 Sources and citations",
+   "file": "35.4-35-4-sources-and-citations.md",
+   "kind": "sub",
+   "lines": 11,
+   "bytes": 721,
+   "sha256": "17464b5693f62e557b642fe1cd4d0459eb5be5fd5241e84ef79cbd09a39c737a"
+  },
+  {
+   "addr": "35.5",
+   "title": "35.5 Budgets",
+   "file": "35.5-35-5-budgets.md",
+   "kind": "sub",
+   "lines": 10,
+   "bytes": 649,
+   "sha256": "5fab232b8e803908add154c8f8fcac4165a5747d27915ffb2b6afd3d79938252"
+  },
+  {
+   "addr": "35.6",
+   "title": "35.6 Output contracts and postconditions",
+   "file": "35.6-35-6-output-contracts-and-postconditions.md",
+   "kind": "sub",
+   "lines": 11,
+   "bytes": 732,
+   "sha256": "071e5cea3007b9890afc9545b0bc6404ca40609bda0d3b2f9426b5693ae3deb2"
+  },
+  {
+   "addr": "35.7",
+   "title": "35.7 Security, caching, versions",
+   "file": "35.7-35-7-security-caching-versions.md",
+   "kind": "sub",
+   "lines": 13,
+   "bytes": 914,
+   "sha256": "fe902570a70b22f302d65f3e7279a8aa7a08c98dc643a162c7366fda49e82959"
+  },
+  {
+   "addr": "35.8",
+   "title": "35.8 Evaluation gate (per mode)",
+   "file": "35.8-35-8-evaluation-gate-per-mode.md",
+   "kind": "sub",
+   "lines": 10,
+   "bytes": 653,
+   "sha256": "e9e1a933ecd6ea39455aef15fd070051bffa017e30b18078855bc64ad81d3e8a"
+  },
+  {
+   "addr": "35.9",
+   "title": "35.9 Ladder and reasoning effort",
+   "file": "35.9-35-9-ladder-and-reasoning-effort.md",
+   "kind": "sub",
+   "lines": 8,
+   "bytes": 490,
+   "sha256": "c551fee94d49a4eb25108ce473f2255fcfd44b570ccda208c68753ac4449cde9"
+  },
+  {
+   "addr": "35.10",
+   "title": "35.10 User-visible (v1) and interface",
+   "file": "35.10-35-10-user-visible-v1-and.md",
+   "kind": "sub",
+   "lines": 9,
+   "bytes": 584,
+   "sha256": "664f1a65f4e4931f647167cd97012bd06dc5c361ad4e26a4e75af424831f8a0a"
+  },
+  {
+   "addr": "35.11",
+   "title": "35.11 Open decisions",
+   "file": "35.11-35-11-open-decisions.md",
+   "kind": "sub",
+   "lines": 6,
+   "bytes": 244,
+   "sha256": "eda2e6251e512bcd337c776510849a35c42e114365961366d09a047c98f15fa4"
+  },
+  {
+   "addr": "36.0",
+   "title": "36. The user layer: profiles, lineage, export and import",
+   "file": "36.0-36-the-user-layer-profiles-lineage.md",
+   "kind": "chapter",
+   "lines": 4,
+   "bytes": 797,
+   "sha256": "86d454a8026d7ce4c01002a8ff9ce740de576ce6cbd50a0355d831bdb07b11b6"
+  },
+  {
+   "addr": "36.1",
+   "title": "36.1 The profile",
+   "file": "36.1-36-1-the-profile.md",
+   "kind": "sub",
+   "lines": 15,
+   "bytes": 930,
+   "sha256": "d9d0782f0b36caff69b57fa201d5433cb6c2489d4f37ce6db46d4a0d39579003"
+  },
+  {
+   "addr": "36.2",
+   "title": "36.2 What travels",
+   "file": "36.2-36-2-what-travels.md",
+   "kind": "sub",
+   "lines": 19,
+   "bytes": 1295,
+   "sha256": "a88c244df109a5537183c3c555ea8f466435f1bc72dce094bb316af690da3585"
+  },
+  {
+   "addr": "36.3",
+   "title": "36.3 Export",
+   "file": "36.3-36-3-export.md",
+   "kind": "sub",
+   "lines": 7,
+   "bytes": 412,
+   "sha256": "d6880b2d486249a0db5c84db96ec5ddc6489140ad2d2207b658fce5787e67957"
+  },
+  {
+   "addr": "36.4",
+   "title": "36.4 Import and migration",
+   "file": "36.4-36-4-import-and-migration.md",
+   "kind": "sub",
+   "lines": 19,
+   "bytes": 1398,
+   "sha256": "3a6757bd60ed6cc9487216d29a1b8cf488c108fe000e6059f90d08ad409cb7ec"
+  },
+  {
+   "addr": "36.5",
+   "title": "36.5 Profiles and precedence",
+   "file": "36.5-36-5-profiles-and-precedence.md",
+   "kind": "sub",
+   "lines": 8,
+   "bytes": 525,
+   "sha256": "ce8262ba1c7fa04bb43dd2d050c895320005e024b3404cebd604fc7e0e24fb1e"
+  },
+  {
+   "addr": "36.6",
+   "title": "36.6 User domains \u2014 the `user` root",
+   "file": "36.6-36-6-user-domains-the-user.md",
+   "kind": "sub",
+   "lines": 19,
+   "bytes": 964,
+   "sha256": "dd19698bbbb4ee38f145645799ed74c6fa5e10c871116ed529b8029af804fa2c"
+  },
+  {
+   "addr": "36.7",
+   "title": "36.7 Settings and security",
+   "file": "36.7-36-7-settings-and-security.md",
+   "kind": "sub",
+   "lines": 9,
+   "bytes": 590,
+   "sha256": "ed4706e8953026ed7e8830af5d270cffe7ad6868d332a0fa9a1926d55adaf192"
+  },
+  {
+   "addr": "36.8",
+   "title": "36.8 Revisioning the profile",
+   "file": "36.8-36-8-revisioning-the-profile.md",
+   "kind": "sub",
+   "lines": 53,
+   "bytes": 3123,
+   "sha256": "ac0a96fe84df6d8a8089c532d21195c26094885b36b85b8b40945be2d1265d4f"
+  },
+  {
+   "addr": "A",
+   "title": "Annex A \u2014 Definitions (glossary)",
+   "file": "A-annex-a-definitions-glossary.md",
+   "kind": "annex",
+   "lines": 54,
+   "bytes": 8533,
+   "sha256": "0b9ac3b4e2bb27b1663883b5f865a8152fc7651ba501234575dec8d97c8e54f6"
+  },
+  {
+   "addr": "B.0",
+   "title": "Annex B \u2014 Functional requirements",
+   "file": "B.0-annex-b-functional-requirements.md",
+   "kind": "annex",
+   "lines": 7,
+   "bytes": 637,
+   "sha256": "0e8972d97bec5da1f0ff7cfe90fa417a58e804a43235df3633ca7f2027fa878c"
+  },
+  {
+   "addr": "B.1",
+   "title": "Capture, tiers and endpoints",
+   "file": "B.1-capture-tiers-and-endpoints.md",
+   "kind": "sub",
+   "lines": 11,
+   "bytes": 1598,
+   "sha256": "c4cfd54a8bbef3b643e76d9993f6c588a3bb835c9b038347c072c7116a30f577"
+  },
+  {
+   "addr": "B.2",
+   "title": "Addressing, typing, evaluation",
+   "file": "B.2-addressing-typing-evaluation.md",
+   "kind": "sub",
+   "lines": 12,
+   "bytes": 1667,
+   "sha256": "a3d3638198d3a0d15098d2e2c164515b822246bf4bfd3ffb1d703a31f2f4eb5e"
+  },
+  {
+   "addr": "B.3",
+   "title": "Mutation and history",
+   "file": "B.3-mutation-and-history.md",
+   "kind": "sub",
+   "lines": 11,
+   "bytes": 1276,
+   "sha256": "2833e0b9bc281def21172afb520bc034d16f48ec40f43097c9d85951d5191f1a"
+  },
+  {
+   "addr": "B.4",
+   "title": "Discovery",
+   "file": "B.4-discovery.md",
+   "kind": "sub",
+   "lines": 10,
+   "bytes": 955,
+   "sha256": "bd6e662476e78ab6ca4f88d0441dfd3d95784832d97bfb53121e2c4f108f3705"
+  },
+  {
+   "addr": "B.5",
+   "title": "Presentation",
+   "file": "B.5-presentation.md",
+   "kind": "sub",
+   "lines": 11,
+   "bytes": 985,
+   "sha256": "06b9cb83e111cd9adeec0c6c5194b22188c7594faa7b47a6f8bc159f7a516d99"
+  },
+  {
+   "addr": "B.6",
+   "title": "Added in v0.2 (review round 1)",
+   "file": "B.6-added-in-v0-2-review-round.md",
+   "kind": "sub",
+   "lines": 302,
+   "bytes": 62407,
+   "sha256": "1db2e578e62210c2a87e909195e8bee3f67357aa8e15ca3951157a10d2250a38"
+  },
+  {
+   "addr": "C",
+   "title": "Annex C \u2014 Non-functional requirements",
+   "file": "C-annex-c-non-functional-requirements.md",
+   "kind": "annex",
+   "lines": 89,
+   "bytes": 15555,
+   "sha256": "5a6d6267a192014c3a4ab56ecf09fca5c65e8fa930681148a4900e0ff959bf1a"
+  },
+  {
+   "addr": "D",
+   "title": "Annex D \u2014 Milestones",
+   "file": "D-annex-d-milestones.md",
+   "kind": "annex",
+   "lines": 46,
+   "bytes": 9845,
+   "sha256": "452cbe38a9c9a98c0db88f9955507002366445d27e4858acc3faba2c2c0256ed"
+  },
+  {
+   "addr": "E.0",
+   "title": "Annex E \u2014 Decisions",
+   "file": "E.0-annex-e-decisions.md",
+   "kind": "annex",
+   "lines": 30,
+   "bytes": 7717,
+   "sha256": "0027a4d716c971d880dfda2ac10ac0b34867f45a9069a7ae20704b0628a5b8dc"
+  },
+  {
+   "addr": "E.1",
+   "title": "Added in v0.2 (review round 1)",
+   "file": "E.1-added-in-v0-2-review-round.md",
+   "kind": "sub",
+   "lines": 169,
+   "bytes": 43975,
+   "sha256": "a6485415521d7bbfeb242a887004d6425698f965068c5443cc8a57dd94681bf8"
+  },
+  {
+   "addr": "F",
+   "title": "Annex F \u2014 Open questions",
+   "file": "F-annex-f-open-questions.md",
+   "kind": "annex",
+   "lines": 121,
+   "bytes": 17974,
+   "sha256": "1a58dbc9e8b8b7843b65dd5a3a9dc26a897a5885e19427c2e72d672143ab576f"
+  },
+  {
+   "addr": "G.0",
+   "title": "Annex G \u2014 Traceability",
+   "file": "G.0-annex-g-traceability.md",
+   "kind": "annex",
+   "lines": 4,
+   "bytes": 503,
+   "sha256": "f6adbb4470fc1a53db1fc59f958e9f28fa8d81ef716223d7f8afc4c70df2ca41"
+  },
+  {
+   "addr": "G.1",
+   "title": "G.1 Requirement \u2192 section",
+   "file": "G.1-g-1-requirement-section.md",
+   "kind": "sub",
+   "lines": 123,
+   "bytes": 4195,
+   "sha256": "35436e3c9cd001d6255dc5eb4b0980fa2b799b94be8c564fce2a94ec500777e9"
+  },
+  {
+   "addr": "G.2",
+   "title": "G.2 Turn \u2192 what it contributed",
+   "file": "G.2-g-2-turn-what-it-contributed.md",
+   "kind": "sub",
+   "lines": 13,
+   "bytes": 632,
+   "sha256": "7a1dc26be3f8a92141a692997f2536681920249e013967ab3d2a3e2cbd5df715"
+  },
+  {
+   "addr": "G.3",
+   "title": "G.3 Sections with no requirement behind them (spec-originated)",
+   "file": "G.3-g-3-sections-with-no-requirement.md",
+   "kind": "sub",
+   "lines": 8,
+   "bytes": 503,
+   "sha256": "7da7ed3f5abbb2b51f4779b78f97c171856c2d0e09f84d63b1a7a336ffbefbaf"
+  },
+  {
+   "addr": "H",
+   "title": "Appendix H \u2014 Where verification changed the design",
+   "file": "H-appendix-h-where-verification-changed-the.md",
+   "kind": "annex",
+   "lines": 32,
+   "bytes": 2036,
+   "sha256": "bf1de7a4de10e70bf29c2c4ae93efd0a581cf14f37bb6b04f022073f67052a41"
+  },
+  {
+   "addr": "I.0",
+   "title": "Annex I \u2014 Performance budgets",
+   "file": "I.0-annex-i-performance-budgets.md",
+   "kind": "annex",
+   "lines": 4,
+   "bytes": 550,
+   "sha256": "7e9db47c35c085e48c02e2fd96f8b7d1984a97fdaaf5e443101158dbaf69081d"
+  },
+  {
+   "addr": "I.1",
+   "title": "I.1 What is eager, what is lazy, what is background",
+   "file": "I.1-i-1-what-is-eager-what.md",
+   "kind": "sub",
+   "lines": 12,
+   "bytes": 776,
+   "sha256": "c66516089bf3e683912db957078bc770d6a150955647ea004705c7fa9ca89a7c"
+  },
+  {
+   "addr": "I.2",
+   "title": "I.2 Targets by operation",
+   "file": "I.2-i-2-targets-by-operation.md",
+   "kind": "sub",
+   "lines": 23,
+   "bytes": 1372,
+   "sha256": "0a17cb1ffb4095b02fb022b18084c68688a9d5e1b805d6b9804dc6bf724fef61"
+  },
+  {
+   "addr": "I.3",
+   "title": "I.3 Footprint arithmetic",
+   "file": "I.3-i-3-footprint-arithmetic.md",
+   "kind": "sub",
+   "lines": 13,
+   "bytes": 541,
+   "sha256": "ca6b51360bf2aabcefe0bbab13442e4a23ad667ba3f8cb11279964b9b685c80b"
+  },
+  {
+   "addr": "I.4",
+   "title": "I.4 Supported configurations and the default target set (C2)",
+   "file": "I.4-i-4-supported-configurations-and-the.md",
+   "kind": "sub",
+   "lines": 30,
+   "bytes": 2019,
+   "sha256": "1ffe574c6ef87e46e43ddd3f7e5bbb6fbac65bd068123a1c49c8d83a7ddab35d"
+  },
+  {
+   "addr": "I.5",
+   "title": "I.5 Model tiers (C14) \u2014 **superseded by \u00a726.8 / \u00a730.6 / D125 / D134** (round 14\u201315)",
+   "file": "I.5-i-5-model-tiers-c14-superseded.md",
+   "kind": "sub",
+   "lines": 19,
+   "bytes": 1475,
+   "sha256": "341ef249d432ed9131d6bd8e6bfa9f662419c96e6ddc09accc0d157aa1976b23"
+  },
+  {
+   "addr": "I.6",
+   "title": "I.6 Runtime memory tiers (round 15, D134)",
+   "file": "I.6-i-6-runtime-memory-tiers-round.md",
+   "kind": "sub",
+   "lines": 19,
+   "bytes": 1392,
+   "sha256": "8fccc4c6b11455ebfdcaa69ad87dbb880296ec8af0dcbdacd931b30ffa6d76fc"
+  },
+  {
+   "addr": "J.0",
+   "title": "Annex J \u2014 Testing",
+   "file": "J.0-annex-j-testing.md",
+   "kind": "annex",
+   "lines": 8,
+   "bytes": 733,
+   "sha256": "feed8e8e033132cd7c2327708a770752d64310b826295083a1376838dc33ae7c"
+  },
+  {
+   "addr": "J.1",
+   "title": "J.1 Invariants",
+   "file": "J.1-j-1-invariants.md",
+   "kind": "sub",
+   "lines": 23,
+   "bytes": 2897,
+   "sha256": "bdfd2e969fb8d1eaa142b09ac7a3e80aee5c1fa69e9c2d1d2af993f1a7e80d37"
+  },
+  {
+   "addr": "J.2",
+   "title": "J.2 Fixture corpus",
+   "file": "J.2-j-2-fixture-corpus.md",
+   "kind": "sub",
+   "lines": 13,
+   "bytes": 824,
+   "sha256": "d04e6b2d7c6a40e339b6750a466f25cadb4f0ed4fea7606a392e161b8008fb4d"
+  },
+  {
+   "addr": "J.3",
+   "title": "J.3 Fuzzing and conformance",
+   "file": "J.3-j-3-fuzzing-and-conformance.md",
+   "kind": "sub",
+   "lines": 12,
+   "bytes": 717,
+   "sha256": "22e1d886cb4d0b349d5550984fac4f2a3a5d7884bd5d7f4e4e0c1255f4c0b7fe"
+  },
+  {
+   "addr": "K.0",
+   "title": "Annex K \u2014 Status and how to read this document",
+   "file": "K.0-annex-k-status-and-how-to.md",
+   "kind": "annex",
+   "lines": 45,
+   "bytes": 3482,
+   "sha256": "a8ab4a8de727ff9c668ccad42d50108ceaa805aa4ec32639708df16160a7a20d"
+  },
+  {
+   "addr": "K.1",
+   "title": "Companion documents",
+   "file": "K.1-companion-documents.md",
+   "kind": "sub",
+   "lines": 37,
+   "bytes": 4474,
+   "sha256": "f34f9cfadbde58d65d1fe8e8219e8a947f5a1ff0139fe323dfcc13a00a80ae8c"
+  },
+  {
+   "addr": "K.2",
+   "title": "What changed in v0.12 (review round 11)",
+   "file": "K.2-what-changed-in-v0-12-review.md",
+   "kind": "sub",
+   "lines": 21,
+   "bytes": 1891,
+   "sha256": "0a58f46948772570361f61027ec3f245aa53c015cd7f9bcf9349072b7936184a"
+  },
+  {
+   "addr": "K.3",
+   "title": "Annex G.4 \u2014 Where each v1.2 chapter went (Edition 2)",
+   "file": "K.3-annex-g-4-where-each-v1.md",
+   "kind": "sub",
+   "lines": 19,
+   "bytes": 690,
+   "sha256": "b343dd4c416db05d14ef1c3995a2fcbc499660aa1aa99b04bfc31b515a87d8b5"
+  },
+  {
+   "addr": "L.0",
+   "title": "Annex L \u2014 The `sys` taxonomy, leaf by leaf (round 13 research)",
+   "file": "L.0-annex-l-the-sys-taxonomy-leaf.md",
+   "kind": "annex",
+   "lines": 9,
+   "bytes": 607,
+   "sha256": "1c9ada9b993345f94f0e043a7307381cb6f8d79bed058087974e0725e3d2496b"
+  },
+  {
+   "addr": "L.1",
+   "title": "L.1 Prior art",
+   "file": "L.1-l-1-prior-art.md",
+   "kind": "sub",
+   "lines": 10,
+   "bytes": 2398,
+   "sha256": "9ca5085184493cab7d29bb9b850c3c28c7faada232a5c296435d53e143593c94"
+  },
+  {
+   "addr": "L.2",
+   "title": "L.2 Linux ground truth (measured in `debian:trixie`)",
+   "file": "L.2-l-2-linux-ground-truth-measured.md",
+   "kind": "sub",
+   "lines": 21,
+   "bytes": 1668,
+   "sha256": "335f2604d1b3ea56f000bea5dbfcb0042a5deebeb7293919cf2bc5549d795aed"
+  },
+  {
+   "addr": "L.3",
+   "title": "L.3 macOS ground truth (measured on host)",
+   "file": "L.3-l-3-macos-ground-truth-measured.md",
+   "kind": "sub",
+   "lines": 21,
+   "bytes": 1587,
+   "sha256": "a4d68055816b5aa0725dc3706362452ce6ca18077191fd5c1efc4bb7deb9d4d6"
+  },
+  {
+   "addr": "L.4",
+   "title": "L.4 The leaf list",
+   "file": "L.4-l-4-the-leaf-list.md",
+   "kind": "sub",
+   "lines": 66,
+   "bytes": 7584,
+   "sha256": "56146f95a9ad016feaf434cdacda981855c6002240e317002f333d3d5c859897"
+  },
+  {
+   "addr": "L.5",
+   "title": "L.5 Depth and naming",
+   "file": "L.5-l-5-depth-and-naming.md",
+   "kind": "sub",
+   "lines": 12,
+   "bytes": 826,
+   "sha256": "48688a2b4c173fbeeb254910802813f006c99017ed2fe33070515cd1ec388880"
+  },
+  {
+   "addr": "L.6",
+   "title": "L.6 Sources and JSON availability",
+   "file": "L.6-l-6-sources-and-json-availability.md",
+   "kind": "sub",
+   "lines": 18,
+   "bytes": 1469,
+   "sha256": "a60d5b7ee0d26f565ae8fd300b40ca535b447379c44946426dc2ff3e17ae3a55"
+  },
+  {
+   "addr": "L.7",
+   "title": "L.7 Static vs dynamic; crates",
+   "file": "L.7-l-7-static-vs-dynamic-crates.md",
+   "kind": "sub",
+   "lines": 20,
+   "bytes": 1537,
+   "sha256": "3362e15105f734184a56c7be30bce9503199ecc0fca6160ac732257e30f6a51b"
+  },
+  {
+   "addr": "L.8",
+   "title": "L.8 Rules for unification",
+   "file": "L.8-l-8-rules-for-unification.md",
+   "kind": "sub",
+   "lines": 24,
+   "bytes": 1479,
+   "sha256": "e9841013cdac2e3961fdf948f11f41c2daefeb3ea3bd40ebda61a68d427362a4"
+  },
+  {
+   "addr": "M.0",
+   "title": "Annex M \u2014 Round 14 review record (five-lens audit, v2.5)",
+   "file": "M.0-annex-m-round-14-review-record.md",
+   "kind": "annex",
+   "lines": 4,
+   "bytes": 879,
+   "sha256": "9af8940a4eba3c06a7f9071b2e193c34e9e06668d31d4d30fbf507efb36e4fce"
+  },
+  {
+   "addr": "M.1",
+   "title": "M.1 Method and disposition",
+   "file": "M.1-m-1-method-and-disposition.md",
+   "kind": "sub",
+   "lines": 10,
+   "bytes": 677,
+   "sha256": "cb6cc2e8d79e4041f186560fe408e3547906806e9e796a4823b1831443761327"
+  },
+  {
+   "addr": "M.2",
+   "title": "M.2 Executive cross-pass reflection (verbatim from Lens 5)",
+   "file": "M.2-m-2-executive-cross-pass-reflection.md",
+   "kind": "sub",
+   "lines": 13,
+   "bytes": 4774,
+   "sha256": "a55f0038b1329dc5c0cd79df88d26e1841f487309365d68aa14b299ec222957d"
+  },
+  {
+   "addr": "M.3",
+   "title": "M.3 Cross-reference & naming patch table (all rows applied)",
+   "file": "M.3-m-3-cross-reference-naming-patch.md",
+   "kind": "sub",
+   "lines": 73,
+   "bytes": 9156,
+   "sha256": "222721fbab2c94e9c66e77bb0e0e5fa9848416d1f95e7ca5961ad40203535e91"
+  },
+  {
+   "addr": "M.4",
+   "title": "M.4 Master decision menu (`C87-1`\u2013`C87-37`, Option A accepted for every row)",
+   "file": "M.4-m-4-master-decision-menu-c87.md",
+   "kind": "sub",
+   "lines": 4,
+   "bytes": 103,
+   "sha256": "91ecdf22db50f50a9e3a337aa0865498e11d82cd41cf49495cfbc5ae15b1ef54"
+  },
+  {
+   "addr": "M.5",
+   "title": "Tier 1 \u2014 Soundness, Security & OS Correctness (Must Fix Before Coding)",
+   "file": "M.5-tier-1-soundness-security-os-correctness.md",
+   "kind": "sub",
+   "lines": 23,
+   "bytes": 18712,
+   "sha256": "61fb6010f28be744b85ad4b9ea7775139c0c23569540cfe62a73c18a2272426c"
+  },
+  {
+   "addr": "M.6",
+   "title": "Tier 2 \u2014 Architectural Elevations & Sub-Element Refinements",
+   "file": "M.6-tier-2-architectural-elevations-sub-element.md",
+   "kind": "sub",
+   "lines": 17,
+   "bytes": 12399,
+   "sha256": "fd212d31cdcc2e09f373b1a321058d83ba8c5555d07965313e0ddee04c1128b2"
+  },
+  {
+   "addr": "M.7",
+   "title": "Tier 3 \u2014 Force-Multiplier Enablers & Cross-Chapter Unifications",
+   "file": "M.7-tier-3-force-multiplier-enablers-cross.md",
+   "kind": "sub",
+   "lines": 14,
+   "bytes": 7350,
+   "sha256": "22973c3c50f7c2665586c164fba740372d1f0ce34a693494fe4188b06f599e5b"
+  },
+  {
+   "addr": "M.8",
+   "title": "Tier 4 \u2014 Strategic Blind Spots & Horizon Hardening",
+   "file": "M.8-tier-4-strategic-blind-spots-horizon.md",
+   "kind": "sub",
+   "lines": 9,
+   "bytes": 4606,
+   "sha256": "28568adf472ec285d3f043623a0dccafbecf03e4f612a10e2cd11be1c64a8e7c"
+  },
+  {
+   "addr": "M.9",
+   "title": "M.5 Lens 1\u20134 finding index (all 62 findings)",
+   "file": "M.9-m-5-lens-1-4-finding.md",
+   "kind": "sub",
+   "lines": 73,
+   "bytes": 13458,
+   "sha256": "68ee112726a71206483bd8800fbb4b47a91d0af88904f727a20135e5a6e9cf1f"
+  },
+  {
+   "addr": "M.10",
+   "title": "M.6 Scheduled later, not omitted",
+   "file": "M.10-m-6-scheduled-later-not-omitted.md",
+   "kind": "sub",
+   "lines": 19,
+   "bytes": 1011,
+   "sha256": "894d5f2604ae6d6d65d7497e0dbaa87f3aeb124c6712702898f0f7f4e099f8bb"
+  },
+  {
+   "addr": "N.0",
+   "title": "Annex N \u2014 Round 15 directive record (model runtime, learning, soft memory tiers)",
+   "file": "N.0-annex-n-round-15-directive-record.md",
+   "kind": "annex",
+   "lines": 4,
+   "bytes": 727,
+   "sha256": "881b731f80d0f403485478df55cd4a6e5a48ee2dbe5173a33e26026516c3a140"
+  },
+  {
+   "addr": "N.1",
+   "title": "N.1 What was directed",
+   "file": "N.1-n-1-what-was-directed.md",
+   "kind": "sub",
+   "lines": 15,
+   "bytes": 1007,
+   "sha256": "b84ec4b937a487b127846670ee4f5f2a575291effb5b8751177b962a4436c29e"
+  },
+  {
+   "addr": "N.2",
+   "title": "N.2 What landed, by section",
+   "file": "N.2-n-2-what-landed-by-section.md",
+   "kind": "sub",
+   "lines": 15,
+   "bytes": 962,
+   "sha256": "fc95fbde2f7e0aab412db11c41861a9f9a2fbaac8cbc9ddcd1d108e03d009969"
+  },
+  {
+   "addr": "N.3",
+   "title": "N.3 Deferred, with reasons",
+   "file": "N.3-n-3-deferred-with-reasons.md",
+   "kind": "sub",
+   "lines": 11,
+   "bytes": 637,
+   "sha256": "67accf5eb7d1b800e28b0d775605f83eff37a85a754bef00b25234f67aa5fd6a"
+  },
+  {
+   "addr": "N.4",
+   "title": "N.4 Research record",
+   "file": "N.4-n-4-research-record.md",
+   "kind": "sub",
+   "lines": 10,
+   "bytes": 497,
+   "sha256": "61291e612239e98da226e479d4368abc27f3663a8a7e2d7c131186c94ec31e91"
+  },
+  {
+   "addr": "O.0",
+   "title": "Annex O \u2014 Implementation research: record and amendments (round 16)",
+   "file": "O.0-annex-o-implementation-research-record-and.md",
+   "kind": "annex",
+   "lines": 4,
+   "bytes": 875,
+   "sha256": "8559ac7314390d67a7a189c3d8b3957c06d211cc24ebf65696f93d9daeadf6fb"
+  },
+  {
+   "addr": "O.1",
+   "title": "O.1 Decision and requirement ids minted by this edition",
+   "file": "O.1-o-1-decision-and-requirement-ids.md",
+   "kind": "sub",
+   "lines": 21,
+   "bytes": 3504,
+   "sha256": "9c4471ab46f28ab1284fde25027a63e49246c5f92c8a34a74ab5113bdef9681e"
+  },
+  {
+   "addr": "O.2",
+   "title": "O.2 Body amendments applied in this edition",
+   "file": "O.2-o-2-body-amendments-applied-in.md",
+   "kind": "sub",
+   "lines": 13,
+   "bytes": 1053,
+   "sha256": "da38927e264bb48f1e5d5c620c8b76fe02f5e3557026195dd552b8728f386b73"
+  },
+  {
+   "addr": "O.3",
+   "title": "O.3 Measured tier numbers (R-IMPL-1, P3, P7)",
+   "file": "O.3-o-3-measured-tier-numbers-r.md",
+   "kind": "sub",
+   "lines": 6,
+   "bytes": 995,
+   "sha256": "56eba614ac6bedd7081cde8beae0c964b7df3e421ee61e24e7bfb04c94f1d3b0"
+  },
+  {
+   "addr": "O.4",
+   "title": "O.4 Constrained decoding: the NL frame, the tax, the gate (R-IMPL-2, R-IMPL-4, P1, P2, P8)",
+   "file": "O.4-o-4-constrained-decoding-the-nl.md",
+   "kind": "sub",
+   "lines": 9,
+   "bytes": 1729,
+   "sha256": "a68203fbe5e67aef73ee9cf0e1fc1e6024cb57668e9d45c9f250f4ea33f6e70f"
+  },
+  {
+   "addr": "O.5",
+   "title": "O.5 Engine, build and acceleration (R-IMPL-3, P1, P7)",
+   "file": "O.5-o-5-engine-build-and-acceleration.md",
+   "kind": "sub",
+   "lines": 6,
+   "bytes": 1142,
+   "sha256": "3232f04c4358578d32934a726cabb2da979042cfbfb50aa283f8017b1ba01147"
+  },
+  {
+   "addr": "O.6",
+   "title": "O.6 Retrieval, learning, deletion, corroboration (R-IMPL-5\u2026R-IMPL-8)",
+   "file": "O.6-o-6-retrieval-learning-deletion-corroboration.md",
+   "kind": "sub",
+   "lines": 7,
+   "bytes": 814,
+   "sha256": "2b2b618c3e2a70bbe376d90f2a61b3e0b318147ee5092cf9797dd655f39d2bcb"
+  },
+  {
+   "addr": "O.7",
+   "title": "O.7 Write gate and platform (R-IMPL-10, R-IMPL-11, P4, P5)",
+   "file": "O.7-o-7-write-gate-and-platform.md",
+   "kind": "sub",
+   "lines": 8,
+   "bytes": 1600,
+   "sha256": "994f1594646c277c17dca0d7aaf69e38e1bef1826244343f5a8c64d0606a2826"
+  },
+  {
+   "addr": "O.8",
+   "title": "O.8 Corpus, cards, licence (R-IMPL-12, R-IMPL-13, R-IMPL-14)",
+   "file": "O.8-o-8-corpus-cards-licence-r.md",
+   "kind": "sub",
+   "lines": 4,
+   "bytes": 505,
+   "sha256": "f4c941842517bbf5af0f22a65d13c47bf1798a8691d689497dc2001f3fd7f6ec"
+  },
+  {
+   "addr": "O.9",
+   "title": "O.9 LoRA on-device (R-IMPL-9, P6)",
+   "file": "O.9-o-9-lora-on-device-r.md",
+   "kind": "sub",
+   "lines": 4,
+   "bytes": 540,
+   "sha256": "a5d5d1e68cf65de8fe9e128fda54107cf7ea8b990e08ee12d2088f56580f9e21"
+  },
+  {
+   "addr": "O.10",
+   "title": "O.10 Errata in v2.6 corrected here",
+   "file": "O.10-o-10-errata-in-v2-6.md",
+   "kind": "sub",
+   "lines": 11,
+   "bytes": 1036,
+   "sha256": "4b385823824ae414f25a55791b165b61d289e16cd16cbf73d08e05df5fe00141"
+  },
+  {
+   "addr": "O.11",
+   "title": "O.11 What remains unmeasured",
+   "file": "O.11-o-11-what-remains-unmeasured.md",
+   "kind": "sub",
+   "lines": 6,
+   "bytes": 435,
+   "sha256": "301f65608662c7f292dd31021164ffac6f104ff20653cce5e07e27fd27daf9af"
+  },
+  {
+   "addr": "P.0",
+   "title": "Annex P \u2014 Round 17 directive record (the program surface)",
+   "file": "P.0-annex-p-round-17-directive-record.md",
+   "kind": "annex",
+   "lines": 11,
+   "bytes": 817,
+   "sha256": "9767fcc0d6155a76c22b3c0ce34f2a3779525aed35a45e93b3e6d94d304945ad"
+  },
+  {
+   "addr": "P.1",
+   "title": "P.1 What this edition adds",
+   "file": "P.1-p-1-what-this-edition-adds.md",
+   "kind": "sub",
+   "lines": 12,
+   "bytes": 725,
+   "sha256": "d7d9476a8a254db96a4f8d29369369c39ff129bd93ed641eafa7f8c5648710dd"
+  },
+  {
+   "addr": "P.2",
+   "title": "P.2 Decisions",
+   "file": "P.2-p-2-decisions.md",
+   "kind": "sub",
+   "lines": 11,
+   "bytes": 1676,
+   "sha256": "150c1afc6f5e46faffcff99b01987ecb839de781f28b06ba29064639ca5382cc"
+  },
+  {
+   "addr": "P.3",
+   "title": "P.3 Requirements",
+   "file": "P.3-p-3-requirements.md",
+   "kind": "sub",
+   "lines": 21,
+   "bytes": 2763,
+   "sha256": "f6359c9d4b63519a1b015cb71595ef830d17953a8463edb204467573813093cd"
+  },
+  {
+   "addr": "P.4",
+   "title": "P.4 The research record",
+   "file": "P.4-p-4-the-research-record.md",
+   "kind": "sub",
+   "lines": 8,
+   "bytes": 488,
+   "sha256": "07060c820268b9cd12fe43299e7d2f0dc4de2d105b170baf57f77a8756116a02"
+  },
+  {
+   "addr": "P.5",
+   "title": "P.5 What the reports changed in \u00a732 (2026-12-23)",
+   "file": "P.5-p-5-what-the-reports-changed.md",
+   "kind": "sub",
+   "lines": 11,
+   "bytes": 630,
+   "sha256": "1d2e8cd8deda067a5c89a6a930a5da50429fcbede4a241cd6054908fb3334855"
+  },
+  {
+   "addr": "Q",
+   "title": "Annex Q \u2014 Round 18: model floor, caps, and the no-exclusion rule",
+   "file": "Q-annex-q-round-18-model-floor.md",
+   "kind": "annex",
+   "lines": 35,
+   "bytes": 2435,
+   "sha256": "bccf77e4f1f841521f31b2d621418546a0c08b992313441547f90b8de6d1ffce"
+  },
+  {
+   "addr": "R",
+   "title": "Annex R \u2014 Round 19: the 150-program measurement",
+   "file": "R-annex-r-round-19-the-150.md",
+   "kind": "annex",
+   "lines": 89,
+   "bytes": 6000,
+   "sha256": "462fdd44ba9731170894d81ceaddee23a1935fc06eae71e06241d514ed8fea02"
+  },
+  {
+   "addr": "S.0",
+   "title": "Annex S \u2014 The language reference: grammar delta, aliases, worked examples (round 20)",
+   "file": "S.0-annex-s-the-language-reference-grammar.md",
+   "kind": "annex",
+   "lines": 6,
+   "bytes": 388,
+   "sha256": "11fb1c270474d8dce4a777058cbb73869fe5d8563b75f53bfad67be64739574a"
+  },
+  {
+   "addr": "S.1",
+   "title": "S.1 Grammar delta (\u00a78.2)",
+   "file": "S.1-s-1-grammar-delta-8-2.md",
+   "kind": "sub",
+   "lines": 29,
+   "bytes": 1408,
+   "sha256": "15f015d023e0b73ec683fbc685c07a9fef392512d85448337250f5d99aa478bb"
+  },
+  {
+   "addr": "S.2",
+   "title": "S.2 Alias constructors (D-1)",
+   "file": "S.2-s-2-alias-constructors-d-1.md",
+   "kind": "sub",
+   "lines": 15,
+   "bytes": 921,
+   "sha256": "6589c7decb349427e759f7a2f94ff84eecc562b32462a599d0d5819e9abde6c2"
+  },
+  {
+   "addr": "S.3",
+   "title": "S.3 The five worked examples",
+   "file": "S.3-s-3-the-five-worked-examples.md",
+   "kind": "sub",
+   "lines": 123,
+   "bytes": 6825,
+   "sha256": "5ebc5f3e981e60d61330c8d716246a0a23508078a2f0bf81c1928f14d51473bc"
+  },
+  {
+   "addr": "T.0",
+   "title": "Annex T \u2014 Rounds 18\u201322: engine, knobs, ladder, extraction, graph, runtime",
+   "file": "T.0-annex-t-rounds-18-22-engine.md",
+   "kind": "annex",
+   "lines": 10,
+   "bytes": 708,
+   "sha256": "eb517dff999f8779bb682b83c7d59bd5057f5e5db5b5940655d4751b4d38b5a1"
+  },
+  {
+   "addr": "T.1",
+   "title": "T.1 Ids minted here",
+   "file": "T.1-t-1-ids-minted-here.md",
+   "kind": "sub",
+   "lines": 18,
+   "bytes": 1700,
+   "sha256": "77d59ea15d2be89b2a3bf0a3f31adddc18990f4ede422db60783e8db181b3b21"
+  },
+  {
+   "addr": "T.2",
+   "title": "T.2 Amendments in this edition",
+   "file": "T.2-t-2-amendments-in-this-edition.md",
+   "kind": "sub",
+   "lines": 16,
+   "bytes": 1044,
+   "sha256": "ce2eed56d5870c203407dfdb86688982e170ef561e4b812b9bf63fc4d868af82"
+  },
+  {
+   "addr": "T.3",
+   "title": "T.3 The engine decision (`2-R33`)",
+   "file": "T.3-t-3-the-engine-decision-2.md",
+   "kind": "sub",
+   "lines": 28,
+   "bytes": 2356,
+   "sha256": "3d2433623924859c381799a8ae61f64bed5967d391249711b5ad84d924b61982"
+  },
+  {
+   "addr": "T.4",
+   "title": "T.4 Engine knobs (`2-R37`)",
+   "file": "T.4-t-4-engine-knobs-2-r37.md",
+   "kind": "sub",
+   "lines": 30,
+   "bytes": 2218,
+   "sha256": "a7176c457ed36678b041167d44c195f5bdf20e1bd523614de385340eacd7c1b7"
+  },
+  {
+   "addr": "T.5",
+   "title": "T.5 The model ladder is closed (`2-R36`)",
+   "file": "T.5-t-5-the-model-ladder-is.md",
+   "kind": "sub",
+   "lines": 32,
+   "bytes": 2054,
+   "sha256": "e8e898ec88a833a0e708c19d5aadfb3cf7572bb02faf119e51d1e412e4a6b62b"
+  },
+  {
+   "addr": "T.6",
+   "title": "T.6 The extraction pipeline (protocol `23`; `2-R25`\u2013`2-R31`)",
+   "file": "T.6-t-6-the-extraction-pipeline-protocol.md",
+   "kind": "sub",
+   "lines": 34,
+   "bytes": 3558,
+   "sha256": "c9f671debc3f7893a940e7679f76ade6c43f126ffe54b466ae2c57189be9ea0e"
+  },
+  {
+   "addr": "T.7",
+   "title": "T.7 The program graph (protocol `24`; `2-R34`)",
+   "file": "T.7-t-7-the-program-graph-protocol.md",
+   "kind": "sub",
+   "lines": 23,
+   "bytes": 1798,
+   "sha256": "b0d263de60c1196ccaf507ed203181cc18878d8c1403c964e92290ca43686f5d"
+  },
+  {
+   "addr": "T.8",
+   "title": "T.8 The runtime contract (`2-R35`)",
+   "file": "T.8-t-8-the-runtime-contract-2.md",
+   "kind": "sub",
+   "lines": 29,
+   "bytes": 1770,
+   "sha256": "3a312e30e81085c8ea9ceda9cb921cd0ef2215b9782ceee5e665295ce55490c5"
+  },
+  {
+   "addr": "T.9",
+   "title": "T.9 Adapters: both hooks closed (`2-R32`, `2-R38`)",
+   "file": "T.9-t-9-adapters-both-hooks-closed.md",
+   "kind": "sub",
+   "lines": 20,
+   "bytes": 1817,
+   "sha256": "ef4d656567f431b6820b3afe89ac45b854a82094b510b89272f22fd56e2f6596"
+  },
+  {
+   "addr": "T.10",
+   "title": "T.10 Deferred register status (protocol 23 \u00a76)",
+   "file": "T.10-t-10-deferred-register-status-protocol.md",
+   "kind": "sub",
+   "lines": 18,
+   "bytes": 1601,
+   "sha256": "5710755b12f0fd21f5038b19e5e389800dc245657d26b1b0f45348d445f724d2"
+  },
+  {
+   "addr": "T.11",
+   "title": "T.11 Errata in v3.5 corrected here",
+   "file": "T.11-t-11-errata-in-v3-5.md",
+   "kind": "sub",
+   "lines": 20,
+   "bytes": 1490,
+   "sha256": "12cbc611d7330f8cf9c3e09e84a3875cc7e8899f04810a8ca77d190d36c2a3af"
+  },
+  {
+   "addr": "U.0",
+   "title": "Annex U \u2014 Rounds 23\u201324: knowledge root, capability accounting, the system landscape",
+   "file": "U.0-annex-u-rounds-23-24-knowledge.md",
+   "kind": "annex",
+   "lines": 13,
+   "bytes": 1025,
+   "sha256": "7a0a6e8ac788a2f5e317ecf9eb73d46a5448cfaff33c649e40e4974eb050cf35"
+  },
+  {
+   "addr": "U.1",
+   "title": "U.1 Ids minted here",
+   "file": "U.1-u-1-ids-minted-here.md",
+   "kind": "sub",
+   "lines": 20,
+   "bytes": 2470,
+   "sha256": "4f20bc9bcad1f227278348c2d6accaca4002cf47aa6f32740a697bead2ccb309"
+  },
+  {
+   "addr": "U.2",
+   "title": "U.2 Amendments in this edition",
+   "file": "U.2-u-2-amendments-in-this-edition.md",
+   "kind": "sub",
+   "lines": 22,
+   "bytes": 1914,
+   "sha256": "2817c2a79c53e65b12b0bda2159128d51246545105021247f06ab708c9ee76f9"
+  },
+  {
+   "addr": "U.3",
+   "title": "U.3 The claim ledger and the T7 layer (measured)",
+   "file": "U.3-u-3-the-claim-ledger-and.md",
+   "kind": "sub",
+   "lines": 26,
+   "bytes": 2014,
+   "sha256": "9b5c9740eb7833de4e3104f56c5f96da9679effca97685e94431b2e34d351579"
+  },
+  {
+   "addr": "U.4",
+   "title": "U.4 The documentation corpus",
+   "file": "U.4-u-4-the-documentation-corpus.md",
+   "kind": "sub",
+   "lines": 9,
+   "bytes": 549,
+   "sha256": "23fa6bde8868a8dda41df5745c5c1536acf9beb94d82203e7eb77782a8c9f5c0"
+  },
+  {
+   "addr": "U.5",
+   "title": "U.5 Lingual gate, context plan, produce",
+   "file": "U.5-u-5-lingual-gate-context-plan.md",
+   "kind": "sub",
+   "lines": 22,
+   "bytes": 1581,
+   "sha256": "493928c193d9fce88e36dc9a3540d1e8f60e9a1f37fe4e4fd9bda225b03bfd33"
+  },
+  {
+   "addr": "U.6",
+   "title": "U.6 Capability accounting and the system landscape",
+   "file": "U.6-u-6-capability-accounting-and-the.md",
+   "kind": "sub",
+   "lines": 26,
+   "bytes": 2041,
+   "sha256": "743ba1b3f3cf94d209db58cc2a8abfe45e60052469c76b466addec69d9a422fe"
+  },
+  {
+   "addr": "U.7",
+   "title": "U.7 Rejected, deferred, or planned \u2014 with reasons",
+   "file": "U.7-u-7-rejected-deferred-or-planned.md",
+   "kind": "sub",
+   "lines": 16,
+   "bytes": 1179,
+   "sha256": "47da70e845c57498a778133e4f2fe6756289de06db5852c82b39454a8d8e34c8"
+  },
+  {
+   "addr": "U.8",
+   "title": "U.8 Errata in v3.6 corrected here",
+   "file": "U.8-u-8-errata-in-v3-6.md",
+   "kind": "sub",
+   "lines": 27,
+   "bytes": 2121,
+   "sha256": "07e675acdd3e4907644ebc1f4244d271dda66cc5986a3c00c220aa379ee69d41"
+  },
+  {
+   "addr": "U.9",
+   "title": "U.9 What remains unmeasured",
+   "file": "U.9-u-9-what-remains-unmeasured.md",
+   "kind": "sub",
+   "lines": 10,
+   "bytes": 450,
+   "sha256": "4e97b2d8535dad3273909d3e942bb033b02382f6dd87d3990af08237067ab140"
+  },
+  {
+   "addr": "V.0",
+   "title": "Annex V \u2014 Capability census and runtime query",
+   "file": "V.0-annex-v-capability-census-and-runtime.md",
+   "kind": "annex",
+   "lines": 12,
+   "bytes": 897,
+   "sha256": "2bbcc0ce2dd24c2f90b3e15c1470ad022fe1ed6e73d94036eeae660b9e6bfbf0"
+  },
+  {
+   "addr": "V.1",
+   "title": "V.1 Ids minted here",
+   "file": "V.1-v-1-ids-minted-here.md",
+   "kind": "sub",
+   "lines": 5,
+   "bytes": 168,
+   "sha256": "d7405f8e0bc9857edb5e3930706ba0a1507465194f06d0a3a72d6f8b65f258af"
+  },
+  {
+   "addr": "V.2",
+   "title": "V.2 Amendments in this edition",
+   "file": "V.2-v-2-amendments-in-this-edition.md",
+   "kind": "sub",
+   "lines": 17,
+   "bytes": 1706,
+   "sha256": "4a50160b6b8f86879c7c47944d82f7a66ae1aa1ab51adad9770925e6d1148dc2"
+  },
+  {
+   "addr": "V.3",
+   "title": "V.3 Errata in v3.7 corrected here",
+   "file": "V.3-v-3-errata-in-v3-7.md",
+   "kind": "sub",
+   "lines": 33,
+   "bytes": 2525,
+   "sha256": "8f928168fbc7e49e37608b4396ce2cd754b8148c066c84e27fde581a425f81b5"
+  },
+  {
+   "addr": "V.4",
+   "title": "V.4 What remains open",
+   "file": "V.4-v-4-what-remains-open.md",
+   "kind": "sub",
+   "lines": 13,
+   "bytes": 826,
+   "sha256": "cd5c04bf0ade8f7213cdee67f6aedffe37a49e72ba3c18a3fb8acda9b44bf04b"
+  }
+ ]
+}

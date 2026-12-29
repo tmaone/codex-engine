@@ -1,0 +1,1 @@
+Related deep dives: see `../research/INDEX.md` (all 2-R reports are copied to `docs/design/research/`). Pointers into the archive: `docs/archive/1-specification/02-research/`, `docs/archive/1-specification/01-analysis/`.

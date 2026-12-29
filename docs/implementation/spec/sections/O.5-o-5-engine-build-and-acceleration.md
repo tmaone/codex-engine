@@ -1,0 +1,5 @@
+### O.5 Engine, build and acceleration (R-IMPL-3, P1, P7)
+
+`llama-cpp-2 =0.1.161` (default features off, `common` + `metal`) builds static in 69 s: **10.23 MiB** binary, +34,800 B over the Homebrew link set, no dylib; it vendors **llama.cpp 0.6.0-dev**, while the Homebrew CLI measured here is 1.2.0 — the crate build is ~18 % slower per token and must be re-benchmarked on a crate bump. Cold load 0.8B `-c 4096`: **Metal 0.64–0.81 s**, CPU 1.37–1.45 s, first-ever run **10.04 s** (Metal pipeline compile, 9.0–10.0 s in P7). `ort =2.0.0-rc.15` registers the CoreML EP by default; `PreferCPU` must be explicit. The LLGuidance engine is available behind the crate's `llguidance` feature (1.7.5).
+
+Acceleration: Metal is 1.6–1.9× faster than CPU with a free GPU (16.5–19.3 vs 29–32 ms/token) and slower under contention (36–54 ms/token) — one GPU tenant; MLX is the fastest measured decoder (24–28 ms/token on a 4-bit MLX model, 844 MiB); PyTorch MPS gives no win; ORT has no MPS EP and its CoreML EP is 1.4–3× slower for embeddings, 28–56× for the reranker, and fails on two of four models. Training: MLX on the GPU.

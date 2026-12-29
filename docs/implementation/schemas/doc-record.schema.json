@@ -1,0 +1,80 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "codex-engine documentation record (doc-record/1)",
+ "type": "object",
+ "required": [
+  "id",
+  "type",
+  "title",
+  "status"
+ ],
+ "properties": {
+  "id": {
+   "type": "string",
+   "pattern": "^(R|D|Q|NFR)[0-9]+$|^SR-[0-9]+$"
+  },
+  "type": {
+   "enum": [
+    "req",
+    "dec",
+    "q",
+    "nfr",
+    "sr",
+    "pr",
+    "finding",
+    "open"
+   ]
+  },
+  "title": {
+   "type": "string"
+  },
+  "status": {
+   "enum": [
+    "open",
+    "agreed",
+    "folded",
+    "built",
+    "superseded",
+    "closed",
+    "reversed",
+    "explained"
+   ]
+  },
+  "since": {
+   "type": "string"
+  },
+  "defined_in": {
+   "type": "string"
+  },
+  "refs": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "priority": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "supersedes": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "superseded_by": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "tags": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  }
+ }
+}

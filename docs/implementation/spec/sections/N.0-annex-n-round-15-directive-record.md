@@ -1,0 +1,3 @@
+## Annex N — Round 15 directive record (model runtime, learning, soft memory tiers)
+
+> **In brief** — *Concept:* the owner's round-15 directive and how it landed: the memory tiers become soft runtime targets; models and assets become an engine-owned runtime (§30); learning becomes a core subsystem (§31) · *Basis:* the round-15 directive, `02-research/learning-and-model-runtime.md` (V300–V312), round-12 model research (V278–V285) · *Stance:* all of it accepted; no finding rejected; what needs a decision later is listed in `../20-implementation` · *Implementation:* D134–D140, R235–R248, NFR65–NFR69, §30–§31, Annex I.6 · *Edges:* the tiers are targets; the eval set for learning does not exist yet

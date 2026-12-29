@@ -1,0 +1,8 @@
+### O.4 Constrained decoding: the NL frame, the tax, the gate (R-IMPL-2, R-IMPL-4, P1, P2, P8)
+
+- **JSON-Schema → GBNF is lossy on six keywords**: number ranges, `pattern` + length, `patternProperties`, `uniqueItems`, `if`/`then`, and closed-by-default `additionalProperties`. The schema must be pre-linted for these before compilation; the engine validates semantically afterwards regardless.
+- **IntentFrame**: 52 rules, 3,721 B; Contract: 600 rules, 51,961 B; compile 2.3–8.1 ms.
+- **Tax** (P1): sampler **+4.5 / +2.3 / +5.3 ms/token** for 0.8B / 2B / 4B on Metal (+5.9 / +2.1 / +4.9 CPU), positive in 18/18 and 15/15 paired runs. `eval time` does not show it. This is a **sampler** cost proportional to grammar size and vocabulary.
+- **Gate economics** (P2, P8): at fixed caps 0.8B reaches 11.5 % (IntentFrame, cap 224) / 42.0 % (Contract, cap 320) valid ∧ non-empty, with 89 % / 58.5 % truncated and 0 invalid parses; the failure is `finish_reason = length` on `maxItems: 8` loops. With a **bounded** compact grammar (objects ≤2 × candidates ≤2 × `maxLength`, or the flat 8-slot frame) 0.8B reaches **200/200 valid ∧ non-empty, 0 truncated** at 1.3–1.7 s/prompt; compact whitespace alone gives 97.5 %; the unbounded Contract still truncates (7/15 at 1024). Exact match stays the semantic residual: 20 % (flat, 0.8B), 42 % (4B), 6.5 % (flat, 2B).
+- **Ladder** (R-IMPL-4): deterministic repair 60 %, field-scoped re-ask 85.5 %, blind re-ask 23.6 % — the blind re-ask is dropped.
+- **20-17 exit**: met at 0.8B **iff** the grammar bounds the worst-case document below `max_tokens`; the gate is restated as valid ∧ non-empty at a schema-derived cap with a bounded grammar, value accuracy reported separately.

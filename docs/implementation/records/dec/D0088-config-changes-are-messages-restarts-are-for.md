@@ -1,0 +1,13 @@
+---
+id: "D88"
+type: "dec"
+title: "Config changes are messages; restarts are for binary updates only; supervision: KeepAlive."
+status: "open"
+defined_in: "§E.1"
+status_cell: "pending"
+reason: "C53b"
+reversal: "If reload of a file is needed, watch it; notify-reload exists where wanted"
+refs: ["M.5"]
+---
+
+Config changes are messages; restarts are for binary updates only; supervision: KeepAlive.SuccessfulExit=false + ThrottleInterval≥10, Restart=on-failure + WatchdogSec
