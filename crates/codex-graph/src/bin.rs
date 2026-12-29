@@ -1,13 +1,16 @@
 //! The `bin` resolver — executables on `$PATH` by name (§7.5; R14: file list + stat, no
 //! `--help`, nothing executed).
 //!
-//! One index is built at construction: each `$PATH` directory in order (canonicalised and
-//! scanned once — dedupe by final directory path), its entries that `stat` (following
-//! symlinks) as an executable regular file. The first hit per name wins.
+//! One index per resolver, built lazily on first use: each `$PATH` directory in order
+//! (canonicalised and scanned once — dedupe by final directory path), its entries that `stat`
+//! (following symlinks) as an executable regular file. The first hit per name wins. Laziness
+//! matters for the cold-start budget (ORD-006): `codex get env.PATH` never touches `bin`, and
+//! scanning ~2,000 `$PATH` entries cost ~20 ms on macOS when it was done in `Graph::host()`.
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs::Metadata;
 use std::path::PathBuf;
+use std::sync::OnceLock;
 use std::time::UNIX_EPOCH;
 
 use codex_proto::{
@@ -23,15 +26,21 @@ const EXTRA_DIRS: [&str; 2] = ["/opt/homebrew/bin", "/usr/local/bin"];
 #[derive(Debug, Clone)]
 pub struct BinResolver {
     dirs: Vec<PathBuf>,
-    index: BTreeMap<String, PathBuf>,
+    index: OnceLock<BTreeMap<String, PathBuf>>,
 }
 
 impl BinResolver {
     /// Build the index from an explicit list of directories (fixtures and tests). No extra
-    /// directories are added.
+    /// directories are added. The scan happens on first use.
     pub fn new(dirs: Vec<PathBuf>) -> Self {
-        let (dirs, index) = scan(&dirs);
-        Self { dirs, index }
+        Self {
+            dirs: dedupe_dirs(&dirs),
+            index: OnceLock::new(),
+        }
+    }
+
+    fn index(&self) -> &BTreeMap<String, PathBuf> {
+        self.index.get_or_init(|| build_index(&self.dirs))
     }
 
     /// Build the index from the process `$PATH`, plus `/opt/homebrew/bin` and `/usr/local/bin`
@@ -66,21 +75,17 @@ impl BinResolver {
 
     /// The PATH entry of the command `name`, when it is indexed.
     pub fn lookup(&self, name: &str) -> Option<&PathBuf> {
-        self.index.get(name)
+        self.index().get(name)
     }
 
     /// Number of commands indexed.
     pub fn len(&self) -> usize {
-        self.index.len()
+        self.index().len()
     }
 
     /// Whether nothing is indexed.
     pub fn is_empty(&self) -> bool {
-        self.index.is_empty()
-    }
-
-    fn names(&self) -> impl Iterator<Item = &str> {
-        self.index.keys().map(String::as_str)
+        self.index().is_empty()
     }
 
     fn root_cell(&self, path: &CellPath) -> Cell {
@@ -178,7 +183,8 @@ impl Resolver for BinResolver {
                 candidates: Vec::new(),
             });
         }
-        match self.index.get(name) {
+        let index = self.index();
+        match index.get(name) {
             Some(entry) => Ok(self.bin_cell(path, name, entry)),
             None => {
                 if path.segments.last().is_some_and(|segment| segment.optional) {
@@ -189,7 +195,7 @@ impl Resolver for BinResolver {
                 } else {
                     Err(CodexError::NotFound {
                         path: path.to_string(),
-                        candidates: nearby(name, self.names()),
+                        candidates: nearby(name, index.keys().map(String::as_str)),
                     })
                 }
             }
@@ -200,11 +206,12 @@ impl Resolver for BinResolver {
         if !path.is_root() {
             return self.resolve(path).map(|_| Vec::new());
         }
-        let mut cells: Vec<Cell> = self
-            .names()
+        let index = self.index();
+        let mut cells: Vec<Cell> = index
+            .keys()
             .map(|name| {
                 let child = child_path(path, name);
-                match self.index.get(name) {
+                match index.get(name) {
                     Some(entry) => self.bin_cell(&child, name, entry),
                     None => Cell::new_absent(child),
                 }
@@ -225,7 +232,7 @@ impl Resolver for BinResolver {
                             Some(SegmentKind::Key(name)) => name.clone(),
                             _ => continue,
                         };
-                        let Some(entry) = self.index.get(&name) else {
+                        let Some(entry) = self.index().get(&name) else {
                             continue;
                         };
                         match hash_file(entry) {
@@ -266,9 +273,8 @@ impl Resolver for BinResolver {
     }
 }
 
-/// Scan `dirs` in order: canonical-dedupe the directories, then for each entry that stats as
-/// an executable regular file, keep the first hit per name.
-fn scan(dirs: &[PathBuf]) -> (Vec<PathBuf>, BTreeMap<String, PathBuf>) {
+/// Canonical-dedupe `dirs`, keeping PATH order.
+fn dedupe_dirs(dirs: &[PathBuf]) -> Vec<PathBuf> {
     let mut ordered: Vec<PathBuf> = Vec::new();
     let mut seen_dirs: BTreeSet<PathBuf> = BTreeSet::new();
     for dir in dirs {
@@ -276,8 +282,14 @@ fn scan(dirs: &[PathBuf]) -> (Vec<PathBuf>, BTreeMap<String, PathBuf>) {
             ordered.push(dir.clone());
         }
     }
+    ordered
+}
+
+/// Scan `dirs` in order: for each entry that stats as an executable regular file, keep the
+/// first hit per name.
+fn build_index(dirs: &[PathBuf]) -> BTreeMap<String, PathBuf> {
     let mut index: BTreeMap<String, PathBuf> = BTreeMap::new();
-    for dir in &ordered {
+    for dir in dirs {
         let Ok(read) = std::fs::read_dir(dir) else {
             continue;
         };
@@ -302,7 +314,7 @@ fn scan(dirs: &[PathBuf]) -> (Vec<PathBuf>, BTreeMap<String, PathBuf>) {
             index.insert(name.to_string(), entry_path);
         }
     }
-    (ordered, index)
+    index
 }
 
 fn canonical_or_self(path: &PathBuf) -> PathBuf {
