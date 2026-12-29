@@ -107,8 +107,10 @@ impl FromStr for CellKind {
 pub struct Cell {
     /// Where the cell is.
     pub path: CellPath,
-    /// What kind of node it is (`@kind`).
-    pub kind: CellKind,
+    /// What kind of node it is (`@kind`); `None` only for a node with no kind — an absent
+    /// domain (R1: no provider on this machine, `@status = "absent"`) or an optional segment
+    /// (§7.2 `?`) that matched nothing. Both carry the reason on the `@kind` facet.
+    pub kind: Option<CellKind>,
     /// The value (`@value`).
     pub value: DataValue,
     /// The computed facets, sparse.
@@ -120,8 +122,20 @@ impl Cell {
     pub fn new(path: CellPath, kind: CellKind, value: DataValue) -> Self {
         Self {
             path,
-            kind,
+            kind: Some(kind),
             value,
+            facets: FacetMap::new(),
+        }
+    }
+
+    /// A cell with no kind and a null value: the shape of an absent domain node (R1) and of an
+    /// optional segment that matched nothing (§7.2). No facets computed; the producer sets
+    /// `@desc`, `@status` and the null reason for `@kind`.
+    pub fn new_absent(path: CellPath) -> Self {
+        Self {
+            path,
+            kind: None,
+            value: DataValue::Null,
             facets: FacetMap::new(),
         }
     }
@@ -156,7 +170,13 @@ impl Cell {
 
     /// Record a facet as `null` because it does not apply to this cell's kind (R10).
     pub fn set_null_not_applicable(&mut self, facet: Facet) {
-        let reason = NullReason::not_applicable_to_facet(facet, self.kind);
+        let reason = match self.kind {
+            Some(kind) => NullReason::not_applicable_to_facet(facet, kind),
+            None => NullReason::new(format!(
+                "@{} does not apply: the cell has no kind",
+                facet.name()
+            )),
+        };
         self.set_null_facet(facet, reason);
     }
 
@@ -228,7 +248,7 @@ mod tests {
             DataValue::Str("/bin".into()),
         );
         assert_eq!(cell.path.to_string(), "env.PATH");
-        assert_eq!(cell.kind, CellKind::Env);
+        assert_eq!(cell.kind, Some(CellKind::Env));
         assert!(cell.facets.is_empty());
         assert_eq!(cell.type_label(), "Str");
 
@@ -344,6 +364,34 @@ mod tests {
         assert_eq!(cell.facet_value(Facet::Epoch), Some(&DataValue::Int(7)));
         cell.set_facet(Facet::Type, DataValue::Str("List[Path]".into()));
         assert_eq!(cell.type_label(), "List[Path]");
+    }
+
+    #[test]
+    fn absent_cell_has_no_kind_and_serialises_kind_null() {
+        let mut cell = Cell::new_absent(path("pkg"));
+        assert_eq!(cell.kind, None);
+        assert_eq!(cell.value, DataValue::Null);
+        cell.set_facet(Facet::Status, DataValue::Str("absent".into()));
+        cell.set_facet(Facet::Desc, DataValue::Str("absent: no provider".into()));
+        cell.set_null_facet(
+            Facet::Kind,
+            NullReason::new("absent: the domain has no provider on this machine"),
+        );
+        // The explicit @desc is kept; the null reason stays on the @kind entry.
+        assert_eq!(
+            cell.facet_value(Facet::Desc),
+            Some(&DataValue::Str("absent: no provider".into()))
+        );
+        assert_eq!(
+            cell.facets.null_why(Facet::Kind),
+            Some("absent: the domain has no provider on this machine")
+        );
+        let json = serde_json::to_value(&cell).expect("json");
+        assert_eq!(json["path"], "pkg");
+        assert_eq!(json["kind"], serde_json::json!(null));
+        assert_eq!(json["value"], serde_json::json!(null));
+        assert_eq!(json["facets"]["status"], "absent");
+        assert_eq!(json["facets"]["kind"], serde_json::json!(null));
     }
 
     #[test]

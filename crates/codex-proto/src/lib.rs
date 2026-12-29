@@ -21,6 +21,9 @@
 //!   Stream, Closure) is deferred to `codex-lang` (M1.5) — M0 has no evaluator.
 //! - `Cell` is the M0-DoR D2 record (path, kind, value, facets); §7.1's `Node` liveness fields
 //!   (`ValueSlot`, `NodeState`) land with the resolvers in T3.
+//! - `Cell.kind` is `Option<CellKind>`: `None` is the node with no kind — an absent domain
+//!   (R1: `@status = "absent"`, kind facet null with the reason) or an optional segment that
+//!   matched nothing (§7.2 `?`). Added in T3 (ORD-003), the first producer of both.
 //! - `Epoch` is the `u64` counter of M0-DoR D2 and §9.2 rule 1; the round-14 `{ t0, user }`
 //!   generational pair is the daemon's wrapper and is not part of M0.
 //! - The result envelope lives here (`envelope`), as §16.2 places `Contract<S>` in
