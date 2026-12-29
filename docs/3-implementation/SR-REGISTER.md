@@ -631,7 +631,18 @@ that can take inputs and produce the prompts structured … to interface with th
 user's language? (d) which modes in v1? (e) record the full prompt in the journal or a digest + section
 hashes? (f) budgets set by whom (config table per mode)?
 
-**Status.** open — awaiting the owner's answers to the open questions; research round to follow.
+**Owner's answers (2026-12-28).** (a) **user-visible in v1** — user-facing default usage and feature
+set, and also for agents interfacing with codex-engine. (b) one **base preamble + mode directive**.
+(c) prompt language **English**. (d) start with the **six modes**: extraction (P-*-v3), intent/slot
+resolution, capability selection & resolution, chain synthesis, summarisation, consultation — more
+modes as discovered. (e) record **digest + section hashes** by default; optional full interaction
+storage if the user opts in. (f) budgets — "I don't know, needs to find out" (research).
+Additionally: **the ultra model joins the ladder as an optional step** — when present/usable it can be
+utilised; the ladder stands at 0.8B light (provisional) / **2B standard** / **4B thorough** (the
+stable assumption) with reasoning levels **high / extra-high (max)** where available; ultra is used
+when its availability can be estimated. Research to follow: deep fan-out.
+
+**Status.** open — agreed scope; deep research round (2-R88) next, then protocol 37 + §35.
 
 ---
 
