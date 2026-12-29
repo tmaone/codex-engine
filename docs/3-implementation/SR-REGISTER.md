@@ -713,6 +713,42 @@ shape hint.
 
 ---
 
+## SR-10 — The user layer: lineage, export/import, migration, profiles (draft · open) (2026-12-28)
+
+**Owner's words (summary).** "the lineage of things and setups and configurations and functions
+definitions … modifications and customizations the user may have defined … spans across all the
+platform functionalities: env variables, configs, code-based configs and settings, package sets, their
+usage (e.g. `ls = eza`, `du = dua`), package families as an expansion to the default sets, custom
+functions, node functions, chain macros, chains, preferred/stored artifacts/locations and histories,
+routines (conditional on file/folder changes, timed/cron, cleanups), custom prompts and prompt
+instructions, a whole sub-graph or sub-root domain — anything built on top of our platform and
+framework, even the collection of his sessions for future lookups and lineage, system configuration
+settings … adequate and luxurious ways of currying them as he wishes: export/import, import in
+another host, migratable profiles, revisioning with git, safe to export/import, not interfering with
+the codex platform — exported described and defined adequately, so that on import they are safe and
+reflect exactly what was intended; transparent and defined."
+
+**Consultation (parent, 2026-12-28).** The object is the **user layer**: a `profile` = `profile.toml`
+manifest (schema `profile/1`, name, version, codex version range, requires, items with kind/id/digest/
+state/lineage) + `items/<kind>/…` in native formats, deterministic and git-native (plain files, sorted,
+LF; archive form optional); items: env (planes `program`/`universal`/managed shell block), config
+(`config.toml`, `providers.toml`, `agents/*.toml`), aliases/usages (`lang.aliases` user scope),
+functions (`~/.config/codex/fn/**`, node functions), routines/chains/macros (protocol 29; imported
+**disabled**), package sets/collections (installed only on explicit `--install`), locations/bookmarks/
+history (opt-in), prompts (§35 user templates), learned stores (§31; opt-in `--with-learned`),
+sessions (§22; opt-in), user domains (new, declarative only). Export redacts secrets to `{secret: NAME}`
+placeholders; import validates manifest+digests+schema, builds a per-item **plan** (add/change/
+unchanged/conflict/needs), applies through the write gate (snapshots, undo), never executes code, never
+writes outside the user's config/state roots, never touches the platform data/seed; conflicts are data
+(`--force`, `--into <profile>`); idempotent (export→import no-op). Lineage on every item (origin
+kind/ref/at/by, derived_from, supersedes) + `codex profile diff|show|why|export|import|plan|apply|list|
+tag`. Precedence: platform layers → user layer (profile) → session (§7.8's `user` layer, unchanged).
+Decisions: name (profile), default content set, triggers travel disabled, opt-ins, stacking.
+
+**Status.** open — awaiting the owner's decisions; then protocol + fold (a new §36 chapter).
+
+---
+
 ## Worked example (for the fold, from SR-06/SR-07) — exporting `HOMEBREW_*` env vars to a file
 
 Owner: "include as an example, it may be useful later on."
