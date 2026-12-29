@@ -1,0 +1,36 @@
+# Next steps — final revision, then implementation (2026-12-28)
+
+Owner: the standard set of specifications is complete (spec **v3.13**, 36 chapters; protocols 20–38;
+SR-01…SR-10 folded). Before implementation: a final revision pass to find what is under-defined,
+research it, and produce the definition of ready for M0.
+
+**Standing rules (owner, 2026-12-28).**
+- Under-defined / semi-defined item → a **standard deep research** first; if still thin → a **second-wave
+  deep fan-out** (multi-provider); then an educated decision, folded.
+- Before adopting a component: **search for the best existing library** (rich features, actively
+  developed; stale efforts only if unavoidable) — a library survey precedes the choice; no constraints
+  on the pick, but it must deliver the function.
+
+## Phase R — the final revision (no code yet)
+| # | Step | Deliverable | Effort |
+|---|---|---|---|
+| R1 | **Consistency audit** — run `check_spec` (4 pre-existing subsection flags 22.12, 23.7, 28.5, 9.13 to fix), id/ref cross-checks (R#, D#, Q#, NFR), anchor sanity | a clean `check_spec`; an audit note | 0.5 d |
+| R2 | **Open-items register** — pull every open decision from §31.13.8, §35.11, §36.9, protocol 38 §9, protocol status lines (25, 29–35 drafts), CROSS CRs, B-items (B1–B9) into one `OPEN-ITEMS.md` with owner + decision needed | `OPEN-ITEMS.md` | 0.5 d |
+| R3 | **Semantics gap list** — per chapter, what is named but not defined (`verbs`; `ls --style` presets; `user` resolver edge cases; profile import conflicts; prompt budgets; `ctx.loc` combined states; `routine` triggers disabled) | gap list = the research queue | 1 d |
+| R4 | **Research queue (stage 1 — deep, single provider-fusion)** per gap; **stage 2 — second-wave fan-out** (multi-provider, count 20) if thin | `2-R89…` reports | as needed |
+| R5 | **Library survey** — candidate crates/CLIs with fit, licence, activity (last release/commit), alternatives: ratatui + ecosystem, portable-pty, alacritty_terminal, nucleo, tantivy, tree-sitter, rusqlite, tokio, llguidance, llama-cpp-2 (pinned 0.1.161), ort, rmcp, etc. | `DEPENDENCIES.md` (dependency register) | 1 d |
+| R6 | **Definition of Ready for M0** — fixtures, benches, test corpus, exit criteria confirmed | DoR checklist | 0.5 d |
+
+## Phase I — implementation kickoff (Annex D order)
+- **M0 — addressable core**: `crates/` workspace (codex-proto, codex-graph, codex-cli; `env`/`fs`/`bin`
+  resolvers; `codex get`/`codex tree`; grammar parser fuzzed; ≤ 80 ms cold on macOS + Linux).
+- Then **M1 write path**, **M1.5 language core**, **M2 discovery** … per Annex D.
+- **In parallel (CPU, no GPU)**: A1 continues on the GPU lease (ultra cards); A8 no-GPU data-quality
+  items; A13/A15 (Q103 migrator, claim display id); A11 seed builder once stores are quiet; R1–R6.
+- **Not until A1 ends**: A2, A3, A4, A5, A7, A14 (GPU).
+
+## Order
+1. R1 → R2 → R3 (serial, cheap) → the gap list drives R4.
+2. R5 in parallel with R4.
+3. R6 → M0 (first crate commits), CI + benches.
+4. Re-check `PLAN-two-sprints.md` §5 at each fold.

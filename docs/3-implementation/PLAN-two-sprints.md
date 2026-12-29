@@ -143,6 +143,13 @@ diff → register ids minted → CHANGELOG/README/PROGRESS → `check_spec` clea
 every protocol change from the research sprint is either folded or marked rejected. A decision
 that never reached the bus does not exist; a claim not in the ledger is not a fact.
 
+**Standing rule — research before definitions (owner, 2026-12-28).** When a spec item is
+under-defined or semi-determined: a standard deep research first; if the evidence is thin, a
+second-wave deep fan-out (multi-provider, count 20); then an educated decision, folded. Before
+adopting a library/component, search for the best actively developed option and record the survey
+(`docs/3-implementation/DEPENDENCIES.md`). See `docs/3-implementation/NEXT-STEPS.md` (R1–R6, then
+M0).
+
 ### 4.7 Background tasks — a global rule (added 2026-12-28)
 
 Every long-running background job of the project is **registered, detached and resumable**, so an
