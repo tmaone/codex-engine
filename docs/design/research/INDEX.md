@@ -99,3 +99,4 @@ The reports are copied here from the pre-reorg `docs/2-research/` (plus the new 
 | 88 | `2-R88-prompt-synthesis.md` | 2-R88 — Prompt synthesis engine: what the evidence says about assembling prompts (`R-PROMPT-1`) |
 | 89 | `2-R89-seed-universe-study.md` | 2-R89 — Seed universe: format, signing, partition, transport, retention (Q111–Q118) |
 | 90 | `2-R90-atomic-claim-checker.md` | 2-R90 — Atomic-claim support checking (G-L8): local checker, thresholds, gate design (CR-004) |
+| 91 | `2-R91-ledger-scale-check.md` | 2-R91 — Ledger scale check (Q107 / B9): what the data weighs today |
