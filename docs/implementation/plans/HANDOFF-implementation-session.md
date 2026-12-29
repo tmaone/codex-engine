@@ -17,7 +17,7 @@ You are the **implementation-track session** for **codex-engine** — repo `/Use
 # 1. Verified facts & state (2026-12-29, HEAD 5d273f4)
 
 ## What codex-engine is
-A host / system / program **knowledge root**: claim ledger, capability layer, program cards, documentation corpus, lingual vendor layer, seed universe, and its own **language** (cells, facets, paths, ops). Spec is the consolidated edition of **v3.13 + SR-11** — 36 chapters + annexes, 491 section chunks (`docs/implementation/spec/edition.md`, ~1.1 M chars). Key chapters: §1 principles, §5 core ideas, §7 data model & addressing (§7.2 cell paths, §7.4 facets, §7.9 error codes), §8 language grammar, §12 development landscape, §21 interfaces, §29 engineering (29.1 crates, 29.2 state layout, 29.4 budgets), §33 knowledge root, Annex B requirements, Annex D milestones, Annex I budgets.
+A host / system / program **knowledge root**: claim ledger, capability layer, program cards, documentation corpus, lingual vendor layer, seed universe, and its own **language** (cells, facets, paths, ops). Spec is the consolidated edition of **v3.13 + SR-11** — 36 chapters + annexes, 491 section chunks (`docs/implementation/spec/edition.md`, ~1.1 M chars). Key chapters: §1 principles, §5 core ideas, §7 data model & addressing (§7.2 cell paths, §7.4 facets, §17.3 error codes), §8 language grammar, §12 development landscape, §21 interfaces, §29 engineering (29.1 crates, 29.2 state layout, 29.4 budgets), §33 knowledge root, Annex B requirements, Annex D milestones, Annex I budgets.
 
 ## Repo state
 - Records: **772** — req 342 · dec 215 · q 111 · nfr 93 · sr 11 (see `docs/implementation/index/INDEX.md`).
@@ -44,7 +44,7 @@ python3 tools/docs/check.py                       # coverage: undefined ids, dup
 Then read, in this order:
 1. `docs/implementation/plans/M0-DoR.md` (whole).
 2. `docs/implementation/AGENTS.md` (how docs/records work).
-3. Spec sections cited by M0-DoR: **§7.2 cell paths**, **§7.4 facets**, **§7.9 error codes**, the **§8 grammar** parts the parser subset needs, **§29.1** crates, **§29.2** state layout (reference), **Annex B** rows R1/R2/R3/R10/R14/R28, **Annex D** M0 row, **Annex I** budgets.
+3. Spec sections cited by M0-DoR: **§7.2 cell paths**, **§7.4 facets**, **§17.3 error codes**, the **§8 grammar** parts the parser subset needs, **§29.1** crates, **§29.2** state layout (reference), **Annex B** rows R1/R2/R3/R10/R14/R28, **Annex D** M0 row, **Annex I** budgets.
 4. `docs/implementation/plans/DEPENDENCIES.md` (library picks and why), `NEXT-STEPS.md`, `OPEN-ITEMS.md`.
 5. Domain background only when needed: `2-R92` (storage), `2-R93` (seed), `2-R95` (language layer).
 
@@ -65,7 +65,7 @@ M0-DoR §6, **T1: the Cargo workspace** (first crate commit).
 1. Read M0-DoR.md fully; skim §7.2, §7.4 and Annex B rows it cites; check `cargo --version` (expect 1.101).
 2. Create at repo root: `Cargo.toml` (workspace, resolver 3, members `crates/codex-proto`, `crates/codex-graph`, `crates/codex-cli`; workspace lints), `rustfmt.toml` if needed, `.gitignore` entries for `target/`; `cargo new --lib crates/codex-proto`, `cargo new --lib crates/codex-graph`, `cargo new --bin crates/codex-cli`. CI: add `.github/workflows/ci.yml` (fmt --check, clippy `-D warnings`, test, build) per M0-DoR D1.
 3. `cargo build` and `cargo test` green; commit "chore(m0): cargo workspace + ci" and push.
-4. Then **T2: `codex-proto`** (D2): `Value`, `Cell`, the §7.2 cell-path parser, the §7.4 facet set with null-with-reason (R10), `Epoch`, error codes (§7.9), facet request parsing — with unit tests. Then T3 `codex-graph` (env/fs/bin resolvers, mounts, domain-absent semantics R1), T4 `codex-cli` (`get`, `tree`, `--json`, `--depth`, stable error codes + exit 1), T5 grammar parser subset + `cargo fuzz` target, T6 benches on macOS + `codex-ubuntu-26.04` VM (cold ≤ 80 ms p95), T7 fixtures + golden tests, D8 records.
+4. Then **T2: `codex-proto`** (D2): `Value`, `Cell`, the §7.2 cell-path parser, the §7.4 facet set with null-with-reason (R10), `Epoch`, error codes (§17.3), facet request parsing — with unit tests. Then T3 `codex-graph` (env/fs/bin resolvers, mounts, domain-absent semantics R1), T4 `codex-cli` (`get`, `tree`, `--json`, `--depth`, stable error codes + exit 1), T5 grammar parser subset + `cargo fuzz` target, T6 benches on macOS + `codex-ubuntu-26.04` VM (cold ≤ 80 ms p95), T7 fixtures + golden tests, D8 records.
 
 After T1 is pushed, report what was built and the next atomic step in one short message and wait for the owner.
 
