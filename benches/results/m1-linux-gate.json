@@ -1,0 +1,7 @@
+{"adapter":"fish","bytes":619,"case":"fish-1.5k","iterations":500,"max_us":519.7,"min_us":383.0,"p50_us":388.6,"p95_us":442.1,"p99_us":472.6}
+{"adapter":"fish","bytes":88916,"case":"fish-100k","iterations":500,"max_us":224107.0,"min_us":166484.0,"p50_us":197218.9,"p95_us":216486.5,"p99_us":222452.0}
+{"adapter":"fish","bytes":938916,"case":"fish-1m","iterations":30,"max_us":2449570.4,"min_us":2061730.6,"p50_us":2245768.9,"p95_us":2361460.5,"p99_us":2432035.8}
+{"adapter":"toml","bytes":496,"case":"toml-0.5k","iterations":500,"max_us":349.3,"min_us":80.7,"p50_us":84.1,"p95_us":114.5,"p99_us":261.2}
+{"adapter":"toml","bytes":62813,"case":"toml-100k","iterations":500,"max_us":301246.1,"min_us":143561.2,"p50_us":154397.6,"p95_us":165193.6,"p99_us":182563.0}
+{"adapter":"json","bytes":306,"case":"json-0.3k","iterations":500,"max_us":53.6,"min_us":23.4,"p50_us":23.9,"p95_us":25.5,"p99_us":29.8}
+{"adapter":"json","bytes":82783,"case":"json-100k","iterations":500,"max_us":169935.7,"min_us":131225.3,"p50_us":143029.2,"p95_us":157213.2,"p99_us":161948.8}

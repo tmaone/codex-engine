@@ -1,8 +1,10 @@
 //! The parsed document: the value view plus the CST-lite shared by every adapter.
 
+use std::collections::HashMap;
 use std::path::PathBuf;
+use std::sync::{Arc, OnceLock};
 
-use codex_proto::{DataValue, ErrorCode, ErrorPayload};
+use codex_proto::{DataValue, ErrorCode, ErrorPayload, Map};
 
 use crate::anchor::SelectorStep;
 use crate::patch::ByteRange;
@@ -96,18 +98,56 @@ pub struct Cst {
     pub root: Node,
 }
 
+/// An indexed value view (fish): the value map is held as an insertion-ordered `HashMap` so a
+/// document with thousands of variables parses in linear time; `DataValue::Map` (a Vec in
+/// `codex-proto`, linear `insert`) is only materialised if `Document::value()` is called.
+#[derive(Debug, Clone, PartialEq)]
+pub(crate) struct IndexedMap {
+    pub(crate) map: HashMap<String, DataValue>,
+    pub(crate) order: Vec<String>,
+}
+
+impl IndexedMap {
+    /// Materialise the ordered `DataValue::Map`.
+    fn to_value(&self) -> DataValue {
+        let mut out = Map::with_capacity(self.order.len());
+        for name in &self.order {
+            if let Some(value) = self.map.get(name) {
+                out.insert(name.clone(), value.clone());
+            }
+        }
+        DataValue::Map(out)
+    }
+}
+
 /// A parsed document: the original bytes, the [`DataValue`] view and the CST-lite.
 ///
 /// `bytes()` is exactly what was parsed (including a leading BOM); `text()` is the UTF-8 view
 /// after the BOM. All byte ranges in the CST are absolute offsets into `bytes()`.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone)]
 pub struct Document {
     /// The file this document was parsed from; empty when parsed from bytes with no path.
     pub file: PathBuf,
     bytes: Vec<u8>,
     bom_len: usize,
-    value: DataValue,
+    /// The value view; built eagerly by json/toml, lazily (from `index`) for fish.
+    value: OnceLock<DataValue>,
+    /// Present for fish documents: single-key selectors resolve against the hash map.
+    index: Option<IndexedMap>,
+    /// Present for fish documents: the statement analysis of the parsed bytes, reused by plan,
+    /// validate and anchor resolution instead of re-running tree-sitter on the same text.
+    fish_analysis: Option<Arc<crate::fish::Analysis>>,
     cst: Cst,
+}
+
+impl PartialEq for Document {
+    fn eq(&self, other: &Self) -> bool {
+        self.file == other.file
+            && self.bytes == other.bytes
+            && self.bom_len == other.bom_len
+            && self.value() == other.value()
+            && self.cst == other.cst
+    }
 }
 
 impl Document {
@@ -119,13 +159,44 @@ impl Document {
         value: DataValue,
         cst: Cst,
     ) -> Self {
+        let cell = OnceLock::new();
+        let _ = cell.set(value);
         Self {
             file,
             bytes,
             bom_len,
-            value,
+            value: cell,
+            index: None,
+            fish_analysis: None,
             cst,
         }
+    }
+
+    /// Assemble a fish document whose top-level values live in a `HashMap` (the CST-lite is the
+    /// same). `value()` materialises the ordered `DataValue::Map` on demand; the statement
+    /// analysis from `parse` is kept for plan/validate/anchor resolution.
+    pub(crate) fn indexed(
+        file: PathBuf,
+        bytes: Vec<u8>,
+        bom_len: usize,
+        index: IndexedMap,
+        fish_analysis: Arc<crate::fish::Analysis>,
+        cst: Cst,
+    ) -> Self {
+        Self {
+            file,
+            bytes,
+            bom_len,
+            value: OnceLock::new(),
+            index: Some(index),
+            fish_analysis: Some(fish_analysis),
+            cst,
+        }
+    }
+
+    /// The fish statement analysis computed by `parse`, when this is a fish document.
+    pub(crate) fn fish_analysis(&self) -> Option<&Arc<crate::fish::Analysis>> {
+        self.fish_analysis.as_ref()
     }
 
     /// The exact bytes of the file (a leading BOM is included).
@@ -145,7 +216,10 @@ impl Document {
 
     /// The `DataValue` view of the document.
     pub fn value(&self) -> &DataValue {
-        &self.value
+        self.value.get_or_init(|| match &self.index {
+            Some(index) => index.to_value(),
+            None => DataValue::Map(Map::new()),
+        })
     }
 
     /// The CST-lite.
@@ -172,8 +246,30 @@ impl Document {
 
     /// The value at canonical selector steps.
     pub fn value_at_steps(&self, steps: &[SelectorStep]) -> Result<&DataValue> {
-        let mut current = &self.value;
+        // Fish documents hold their top-level values in a hash map (`index`); the first step is
+        // always a single key, so the ordered `DataValue::Map` need never be materialised.
+        if let Some(index) = &self.index
+            && let Some(SelectorStep::Key(key)) = steps.first()
+        {
+            return match index.map.get(key) {
+                Some(value) => Self::walk(value, &steps[1..], 1),
+                None => Err(error(
+                    ErrorCode::AnchorGone,
+                    format!("the key `{key}` is gone at step 1"),
+                )),
+            };
+        }
+        Self::walk(self.value(), steps, 0)
+    }
+
+    /// Walk `steps` from `current`; `offset` is the number of steps already consumed.
+    fn walk<'a>(
+        mut current: &'a DataValue,
+        steps: &[SelectorStep],
+        offset: usize,
+    ) -> Result<&'a DataValue> {
         for (index, step) in steps.iter().enumerate() {
+            let index = index + offset;
             match step {
                 SelectorStep::Key(key) => match current {
                     DataValue::Map(map) => match map.get(key) {

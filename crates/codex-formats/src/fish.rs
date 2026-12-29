@@ -119,19 +119,28 @@
 
 use std::path::PathBuf;
 
-use codex_proto::{CellPath, CodexError, DataValue, ErrorCode, ErrorPayload, Map, Span};
+use codex_proto::{CellPath, CodexError, DataValue, ErrorCode, ErrorPayload, Span};
 use tree_sitter::{Node as TsNode, Parser, Tree};
 
 use crate::adapter::Adapter;
 use crate::anchor::{Anchor, AnchorKind, PathStep, SelectorStep, parse_selector, path_steps};
 use crate::bytes::{content_hash, has_bom, span_at, splice, validation_with_span};
 use crate::caps::{Caps, Confidence};
-use crate::document::{Cst, Document, Node, NodeKind, validation};
+use crate::document::{Cst, Document, IndexedMap, Node, NodeKind, validation};
 use crate::op::Op;
 use crate::patch::{ByteRange, Patch, Warning};
 use crate::range::resolve_range;
 use crate::validate::validate_common;
 use crate::{Result, coded_payload, error, error_at};
+
+thread_local! {
+    /// Single-slot memo of the last fish parse, keyed by exact bytes: within one `plan_write`
+    /// the old bytes are parsed by the gate and again by `validate`, the new bytes by `validate`
+    /// and again by the gate; the second parse of identical bytes is a cache hit (measured:
+    /// 4 → 2 tree-sitter parses per plan, ORD-109).
+    static PARSE_CACHE: std::cell::RefCell<Option<(Vec<u8>, Document)>> =
+        const { std::cell::RefCell::new(None) };
+}
 
 /// The fish adapter's parse cap (W6): the shared 4 MB default.
 pub const FISH_PARSE_CAP: usize = crate::json::PARSE_CAP;
@@ -167,6 +176,33 @@ impl FishAdapter {
     }
 }
 
+impl FishAdapter {
+    /// The uncached fish parse: bytes to [`Document`] (see [`Adapter::parse`], which memoises the
+    /// last parse).
+    fn parse_uncached(&self, bytes: &[u8]) -> Result<Document> {
+        let (text, base) = self.text_of(bytes)?;
+        let analysis = std::sync::Arc::new(analyze(text)?);
+        if analysis.has_error && analysis.statements == 0 {
+            let tree = parse_tree(text)?;
+            let node = first_error(tree.root_node()).unwrap_or(tree.root_node());
+            let (line, col) = line_col_of(text, node.start_byte());
+            return Err(crate::parse_error(
+                format!("the file does not parse as fish (first error at line {line}, col {col})"),
+                span_at(text, base, node.start_byte(), node.end_byte()),
+            ));
+        }
+        let (index, cst) = value_view(text, &analysis)?;
+        Ok(Document::indexed(
+            PathBuf::new(),
+            bytes.to_vec(),
+            base,
+            index,
+            analysis,
+            Cst { root: cst },
+        ))
+    }
+}
+
 impl Adapter for FishAdapter {
     fn id(&self) -> &str {
         "fish"
@@ -188,25 +224,23 @@ impl Adapter for FishAdapter {
     }
 
     fn parse(&self, bytes: &[u8]) -> Result<Document> {
-        let (text, base) = self.text_of(bytes)?;
-        let analysis = analyze(text)?;
-        if analysis.has_error && analysis.statements == 0 {
-            let tree = parse_tree(text)?;
-            let node = first_error(tree.root_node()).unwrap_or(tree.root_node());
-            let (line, col) = line_col_of(text, node.start_byte());
-            return Err(crate::parse_error(
-                format!("the file does not parse as fish (first error at line {line}, col {col})"),
-                span_at(text, base, node.start_byte(), node.end_byte()),
-            ));
-        }
-        let (value, cst) = value_view(text, &analysis)?;
-        Ok(Document::new(
-            PathBuf::new(),
-            bytes.to_vec(),
-            base,
-            DataValue::Map(value),
-            Cst { root: cst },
-        ))
+        // Single-slot memo of the last fish parse (see `PARSE_CACHE`): within one `plan_write`
+        // the old bytes are parsed by the gate and again by `validate`, the new bytes by
+        // `validate` and again by the gate; the second parse of identical bytes is a cache hit
+        // instead of another tree-sitter pass (measured: 4 → 2 grammar parses per plan).
+        PARSE_CACHE.with(|cache| {
+            {
+                let borrowed = cache.borrow();
+                if let Some((cached_bytes, document)) = borrowed.as_ref()
+                    && cached_bytes.as_slice() == bytes
+                {
+                    return Ok(document.clone());
+                }
+            }
+            let document = self.parse_uncached(bytes)?;
+            *cache.borrow_mut() = Some((bytes.to_vec(), document.clone()));
+            Ok(document)
+        })
     }
 
     fn plan(&self, doc: &Document, target: &CellPath, op: Op, value: &DataValue) -> Result<Patch> {
@@ -233,7 +267,7 @@ impl Adapter for FishAdapter {
             }
         };
         let text = doc.text();
-        let analysis = analyze(text)?;
+        let analysis = analysis_of(doc)?;
         let outcome = match op {
             Op::Set | Op::Rollback => plan_set(text, doc.bytes(), &analysis, &name, value)?,
             Op::SetAppend | Op::SetRemove => {
@@ -403,7 +437,7 @@ impl FishAdapter {
                         value.type_name()
                     )));
                 };
-                let analysis = analyze(new_doc.text())?;
+                let analysis = analysis_of(new_doc)?;
                 let def = analysis
                     .abbrs
                     .iter()
@@ -522,7 +556,7 @@ struct AbbrDef {
 
 /// The statements of a fish file found at global scope (see the module docs).
 #[derive(Debug, Default)]
-struct Analysis {
+pub(crate) struct Analysis {
     sets: Vec<SetStmt>,
     paths: Vec<PathStmt>,
     funcs: Vec<FuncDef>,
@@ -548,6 +582,15 @@ fn parse_tree(text: &str) -> Result<Tree> {
             "the fish parser did not produce a tree",
         )
     })
+}
+
+/// The statement analysis of `doc`: the one `parse` already computed (kept on the document), or
+/// a fresh tree-sitter pass when the document carries none.
+fn analysis_of(doc: &Document) -> Result<std::sync::Arc<Analysis>> {
+    match doc.fish_analysis() {
+        Some(analysis) => Ok(std::sync::Arc::clone(analysis)),
+        None => Ok(std::sync::Arc::new(analyze(doc.text())?)),
+    }
 }
 
 fn analyze(text: &str) -> Result<Analysis> {
@@ -986,7 +1029,7 @@ enum CellKind {
     Abbr,
 }
 
-fn value_view(text: &str, analysis: &Analysis) -> Result<(Map, Node)> {
+fn value_view(text: &str, analysis: &Analysis) -> Result<(IndexedMap, Node)> {
     #[derive(Clone, Copy)]
     enum Entry {
         Set(usize),
@@ -994,27 +1037,45 @@ fn value_view(text: &str, analysis: &Analysis) -> Result<(Map, Node)> {
         Func(usize),
         Abbr(usize),
     }
+    // Hash lookups while the view is built: the previous code updated a `codex_proto::Map`
+    // (a Vec, linear `get`/`insert`) and scanned `cells` for every statement — quadratic in
+    // the number of statements on large fish files (measured: 89 KB ≈ 1.9 s per plan, ORD-109).
     let mut entries: Vec<(usize, Entry)> = Vec::new();
+    let mut last_set: std::collections::HashMap<&str, usize> = std::collections::HashMap::new();
+    let mut last_path: std::collections::HashMap<&str, usize> = std::collections::HashMap::new();
+    let mut func_span: std::collections::HashMap<&str, (usize, usize)> =
+        std::collections::HashMap::new();
+    let mut abbr_span: std::collections::HashMap<&str, (usize, usize)> =
+        std::collections::HashMap::new();
     for (i, stmt) in analysis.sets.iter().enumerate() {
         entries.push((stmt.start, Entry::Set(i)));
+        last_set.insert(stmt.name.as_str(), i);
     }
     for (i, stmt) in analysis.paths.iter().enumerate() {
         entries.push((stmt.start, Entry::Path(i)));
+        last_path.insert(stmt.var.as_str(), i);
     }
     for (i, def) in analysis.funcs.iter().enumerate() {
         entries.push((def.start, Entry::Func(i)));
+        func_span.insert(def.name.as_str(), (def.start, def.end));
     }
     for (i, def) in analysis.abbrs.iter().enumerate() {
         entries.push((def.start, Entry::Abbr(i)));
+        abbr_span.insert(def.name.as_str(), (def.start, def.end));
     }
     entries.sort_by_key(|(start, _)| *start);
 
-    let mut map = Map::new();
+    let mut values: std::collections::HashMap<String, DataValue> = std::collections::HashMap::new();
     let mut cells: Vec<(String, CellKind)> = Vec::new();
-    let note_cell = |cells: &mut Vec<(String, CellKind)>, name: &str, kind: CellKind| {
-        if let Some(existing) = cells.iter_mut().find(|(key, _)| key == name) {
-            existing.1 = kind;
+    let mut cell_index: std::collections::HashMap<String, usize> = std::collections::HashMap::new();
+    let note_cell = |cells: &mut Vec<(String, CellKind)>,
+                     cell_index: &mut std::collections::HashMap<String, usize>,
+                     name: &str,
+                     kind: CellKind| {
+        if let Some(&index) = cell_index.get(name) {
+            cells[index].1 = kind;
         } else {
+            cell_index.insert(name.to_string(), cells.len());
             cells.push((name.to_string(), kind));
         }
     };
@@ -1024,14 +1085,14 @@ fn value_view(text: &str, analysis: &Analysis) -> Result<(Map, Node)> {
             Entry::Set(index) => {
                 let stmt = &analysis.sets[index];
                 if stmt.flags.erase {
-                    map.remove(&stmt.name);
+                    values.remove(&stmt.name);
                     continue;
                 }
                 let Some(words) = stmt.values.as_ref() else {
-                    map.remove(&stmt.name);
+                    values.remove(&stmt.name);
                     continue;
                 };
-                let mut list = list_of(&map, &stmt.name);
+                let mut list = list_of(&values, &stmt.name);
                 let added: Vec<DataValue> = words
                     .iter()
                     .map(|word| DataValue::Str(word.text.clone()))
@@ -1045,16 +1106,16 @@ fn value_view(text: &str, analysis: &Analysis) -> Result<(Map, Node)> {
                 } else {
                     list = added;
                 }
-                map.insert(stmt.name.clone(), DataValue::List(list));
-                note_cell(&mut cells, &stmt.name, CellKind::Variable);
+                values.insert(stmt.name.clone(), DataValue::List(list));
+                note_cell(&mut cells, &mut cell_index, &stmt.name, CellKind::Variable);
             }
             Entry::Path(index) => {
                 let stmt = &analysis.paths[index];
                 let Some(args) = stmt.args.as_ref() else {
-                    map.remove(&stmt.var);
+                    values.remove(&stmt.var);
                     continue;
                 };
-                let mut list = list_of(&map, &stmt.var);
+                let mut list = list_of(&values, &stmt.var);
                 let added: Vec<DataValue> = args
                     .iter()
                     .map(|word| DataValue::Str(word.text.clone()))
@@ -1066,34 +1127,49 @@ fn value_view(text: &str, analysis: &Analysis) -> Result<(Map, Node)> {
                     prepended.extend(list);
                     list = prepended;
                 }
-                map.insert(stmt.var.clone(), DataValue::List(list));
-                note_cell(&mut cells, &stmt.var, CellKind::Variable);
+                values.insert(stmt.var.clone(), DataValue::List(list));
+                note_cell(&mut cells, &mut cell_index, &stmt.var, CellKind::Variable);
             }
             Entry::Func(index) => {
                 let def = &analysis.funcs[index];
                 let body = text.get(def.start..def.end).unwrap_or("").to_string();
-                map.insert(def.name.clone(), DataValue::Str(body));
-                note_cell(&mut cells, &def.name, CellKind::Function);
+                values.insert(def.name.clone(), DataValue::Str(body));
+                note_cell(&mut cells, &mut cell_index, &def.name, CellKind::Function);
             }
             Entry::Abbr(index) => {
                 let def = &analysis.abbrs[index];
                 if let Some(expansion) = def.expansion.clone() {
-                    map.insert(def.name.clone(), DataValue::Str(expansion));
-                    note_cell(&mut cells, &def.name, CellKind::Abbr);
+                    values.insert(def.name.clone(), DataValue::Str(expansion));
+                    note_cell(&mut cells, &mut cell_index, &def.name, CellKind::Abbr);
                 }
             }
         }
     }
 
+    // The value view is held as an indexed map (`IndexedMap`): the ordered `DataValue::Map`
+    // (a Vec in `codex-proto`, linear `insert`) is only materialised if `Document::value()` is
+    // called — never on the plan/validate path, which reads cells by selector.
+    let mut map: std::collections::HashMap<String, DataValue> =
+        std::collections::HashMap::with_capacity(cells.len());
+    let mut order: Vec<String> = Vec::with_capacity(cells.len());
     // CST-lite: the root object spans the file; one member per value-view cell, the member's
     // span the statement/block that produced it, the value node its shape (list of strings or
     // string).
     let mut children = Vec::new();
     for (name, kind) in &cells {
-        let Some(value) = map.get(name) else {
+        let Some(value) = values.get(name.as_str()) else {
             continue;
         };
-        let span = cell_span(analysis, name, *kind);
+        map.insert(name.clone(), value.clone());
+        order.push(name.clone());
+        let span = cell_span(
+            analysis,
+            *kind,
+            last_set.get(name.as_str()).copied(),
+            last_path.get(name.as_str()).copied(),
+            func_span.get(name.as_str()).copied(),
+            abbr_span.get(name.as_str()).copied(),
+        );
         let value_node = match value {
             DataValue::List(items) => {
                 let children = items
@@ -1125,30 +1201,48 @@ fn value_view(text: &str, analysis: &Analysis) -> Result<(Map, Node)> {
         name: None,
         children,
     };
-    Ok((map, root))
+    Ok((IndexedMap { map, order }, root))
 }
 
-fn list_of(map: &Map, name: &str) -> Vec<DataValue> {
+fn list_of(map: &std::collections::HashMap<String, DataValue>, name: &str) -> Vec<DataValue> {
     match map.get(name) {
         Some(DataValue::List(items)) => items.clone(),
         _ => Vec::new(),
     }
 }
 
-fn cell_span(analysis: &Analysis, name: &str, kind: CellKind) -> ByteRange {
+#[allow(clippy::too_many_arguments)]
+fn cell_span(
+    analysis: &Analysis,
+    kind: CellKind,
+    last_set: Option<usize>,
+    last_path: Option<usize>,
+    func_span: Option<(usize, usize)>,
+    abbr_span: Option<(usize, usize)>,
+) -> ByteRange {
     match kind {
         CellKind::Function => {
-            if let Some(def) = analysis.funcs.iter().rev().find(|def| def.name == name) {
-                return ByteRange::new(def.start, def.end);
+            if let Some((start, end)) = func_span {
+                return ByteRange::new(start, end);
             }
         }
         CellKind::Abbr => {
-            if let Some(def) = analysis.abbrs.iter().rev().find(|def| def.name == name) {
-                return ByteRange::new(def.start, def.end);
+            if let Some((start, end)) = abbr_span {
+                return ByteRange::new(start, end);
             }
         }
         CellKind::Variable => {
-            if let Some(stmt) = effective_writer(analysis, name) {
+            let set = last_set.map(|index| &analysis.sets[index]).map(Writer::Set);
+            let path = last_path
+                .map(|index| &analysis.paths[index])
+                .map(Writer::Path);
+            let writer = match (set, path) {
+                (Some(a), Some(b)) => Some(if a.start() >= b.start() { a } else { b }),
+                (Some(a), None) => Some(a),
+                (None, Some(b)) => Some(b),
+                (None, None) => None,
+            };
+            if let Some(stmt) = writer {
                 return match stmt {
                     Writer::Set(set) => {
                         let end = set
@@ -1942,7 +2036,7 @@ fn error_in_window(node: TsNode, base: usize, window: ByteRange) -> Option<TsNod
 
 /// The plan-time W2: the planned result reads back exactly.
 fn check_planned(new_doc: &Document, expect: &Expect, _anchor: &Anchor) -> Result<()> {
-    let analysis = analyze(new_doc.text())?;
+    let analysis = analysis_of(new_doc)?;
     match expect {
         Expect::Nothing => Ok(()),
         Expect::Var { name, values, path } => {
@@ -2115,13 +2209,13 @@ fn check_planned(new_doc: &Document, expect: &Expect, _anchor: &Anchor) -> Resul
 pub(crate) fn resolve_fish_range(doc: &Document, anchor: &Anchor) -> Result<ByteRange> {
     let bytes = doc.bytes();
     let base = if has_bom(bytes) { 3 } else { 0 };
-    let text = doc.text();
+    let _text = doc.text();
     let name = single_name(&anchor.selector)?;
     if anchor.kind == AnchorKind::FishAppendLine {
         let len = bytes.len();
         return Ok(ByteRange::new(len, len));
     }
-    let analysis = analyze(text)?;
+    let analysis = analysis_of(doc)?;
     let range = match anchor.kind {
         AnchorKind::FishSetValues => {
             let Some(Writer::Set(stmt)) = effective_writer(&analysis, &name) else {

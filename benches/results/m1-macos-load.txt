@@ -1,0 +1,4 @@
+2026-12-29T23:27:06Z
+Darwin server.monads.io 27.3.0 Darwin Kernel Version 27.3.0: Sat Nov 14 16:55:23 PST 2026; root:xnu-13432.61.2~6/RELEASE_ARM64_T8103 arm64
+ 0:27  up 3 days, 12:43, 3 users, load averages: 7.44 7.57 7.74
+cpus: 8
