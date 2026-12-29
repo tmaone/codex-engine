@@ -14,3 +14,17 @@ ledger only (no worker assignments — the development session executes). One ro
 | [ORD-006](ORD-006-T6-benches.md) | T6 — benches (macOS + ubuntu VM) | M0 | **done — verified** (development) | `b2b36fe` code · `cabbfd0` benches | `t_148d9890` ✓ |
 | [ORD-007](ORD-007-T7-fixtures-tests.md) | T7 — fixtures + golden tests | M0 | **done — verified** (development) | `5901284` code · `7f2881f` docs | `t_89867baa` ✓ |
 | [ORD-008](ORD-008-D8-records.md) | D8 — M0 records / exit criteria | M0 | **done — verified & signed off** (development + researcher fold) | `5aaba38` | `t_38a740cc` ✓ |
+
+## M1 — write path (M1-DoR, ORD-101…109)
+
+| order | title | milestone | status | commit | kanban |
+|---|---|---|---|---|---|
+| [ORD-101](ORD-101-T101-formats-core-json.md) | T101 — `codex-formats` core + JSON adapter | M1 | **dispatched → development** | — | — |
+| ORD-102 | T102 — TOML adapter (toml_edit) | M1 | queued | — | — |
+| ORD-103 | T103 — fish adapter + CST research gate | M1 | queued | — | — |
+| ORD-104 | T104 — gate pipeline, W1–W7, refusals, dry-run | M1 | queued | — | — |
+| ORD-105 | T105 — committer §24.5 | M1 | queued | — | — |
+| ORD-106 | T106 — history, `@prev`, rollback | M1 | queued | — | — |
+| ORD-107 | T107 — CLI `set` / `rollback` + goldens | M1 | queued | — | — |
+| ORD-108 | T108 — INV corpus + `tests/M1-EXIT.md` | M1 | queued | — | — |
+| ORD-109 | T109 — benches/M1 | M1 | queued | — | — |
