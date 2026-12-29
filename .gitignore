@@ -41,3 +41,5 @@ seeds/snapshots/
 # background process for linguistic harvesting
 data/bg/
 
+# kanban worktree workspaces
+.worktrees/
