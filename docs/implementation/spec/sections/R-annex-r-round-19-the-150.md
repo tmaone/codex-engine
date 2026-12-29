@@ -67,6 +67,12 @@ positive rate are measured before it contributes to coverage.
 the CPU).
 
 
+**D168 — atomic records, derived grouping.** `options[]` stays one record per documented spelling-group (`forms[]` with per-form attachment and literal values); a form such as `--sort=general-numeric` is a form of the `-g` option, not an option of its own. Equivalence between options is a derived edge (`equivalent_to`), recomputable without touching records.
+
+**D169 — per-snapshot card, class overlay.** The per-snapshot card is authoritative; the class overlay is derived, never stored over the card. A behaviour in class `gnu` is not evidence for class `bsd`; an operation may resolve on 2, 3 or 4 of the classes, and the missing ones are errors.
+
+**D170 — resolution is host-transparent.** A logical call names a behaviour (`resolve(name="sort", label="general-numeric-sort")`); the resolver binds it per installed host to that host's card and renders the host's spelling, attachment and value form; where the host lacks the behaviour the resolution is an explicit host-specific error, never a silent substitution. The canonical overlay is the vocabulary (behaviour id, label); the per-host card is the binding (§24 §5).
+
 **D171 — the ultra-light tier is reopened, conditionally** (owner, 2026-12-24, round 20). A
 1.2–1.7B model may be adopted as the `light` tier **only if it is on par with the 2B standard**
 on the 150-doc harness (recall, dash retention, invented after the gate, schema-valid) and no

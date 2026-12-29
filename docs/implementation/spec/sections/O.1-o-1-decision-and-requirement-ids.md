@@ -8,8 +8,8 @@
 | **D144** | D139 (offline LoRA) stays a research switch; its gate is narrowed to four items (retrieval/few-shot comparator on the same 200, counterfactual replay, 2B, a held-out template). The runtime round-trip is no longer a blocker (§31.6). |
 | **D145** | Write-gate durability is refused **by mount type**, never by errno; `FICLONE` is used only where the platform supports it (APFS, XFS, Btrfs), ext4 falls back; `RWF_ATOMIC` is not relied on (§24.5, §19.3). |
 | **D146** | Derived facts are admitted by an **origin-bound corroboration rule** (k = 2 of 3 independent principals, capped pool, `provisional` tier, taint) (§31.9). |
-| **R247** | The manifest records `licence.id`, `derived_from`, `licence_text_sha256`; release manifests are Ed25519-signed (minisign), per file `sha256`, with Cosign/SLSA provenance as the optional external form (§30.3). |
-| **R248** | `learn.ranker` is a research switch; the default is the calibrated fusion ranker; the bandit is off (R-IMPL-6). |
+| **R264** | The manifest records `licence.id`, `derived_from`, `licence_text_sha256`; release manifests are Ed25519-signed (minisign), per file `sha256`, with Cosign/SLSA provenance as the optional external form (§30.3). |
+| **R265** | `learn.ranker` is a research switch; the default is the calibrated fusion ranker; the bandit is off (R-IMPL-6). |
 | **R249** | Deletion: the six-primitive forget procedure plus `VACUUM` (and close) is the only proven zero-hit path; a receipt is written for each (§31.8). |
 | **R250** | NL path: repair ladder is deterministic repair → one **field-scoped** re-ask → deterministic fallback; `finish_reason = length` is a design error, never a parse error (§30.5). |
 | **R251** | Retrieval calibration: Platt below ~2,000 judged pairs, isotonic above; evaluation uses the 500-query set (160 fuzzy / 90 lexical / 250 semantic) and 4 × 40 frozen zero-flip sets (§25.8). |

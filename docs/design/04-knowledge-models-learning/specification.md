@@ -1774,8 +1774,8 @@ CASCADE, MemToolAgent, Forgetful but Faithful, auditable personal memory, Cortex
 | **D144** | D139 (offline LoRA) stays a research switch; its gate is narrowed to four items (retrieval/few-shot comparator on the same 200, counterfactual replay, 2B, a held-out template). The runtime round-trip is no longer a blocker (§31.6). |
 | **D145** | Write-gate durability is refused **by mount type**, never by errno; `FICLONE` is used only where the platform supports it (APFS, XFS, Btrfs), ext4 falls back; `RWF_ATOMIC` is not relied on (§24.5, §19.3). |
 | **D146** | Derived facts are admitted by an **origin-bound corroboration rule** (k = 2 of 3 independent principals, capped pool, `provisional` tier, taint) (§31.9). |
-| **R247** | The manifest records `licence.id`, `derived_from`, `licence_text_sha256`; release manifests are Ed25519-signed (minisign), per file `sha256`, with Cosign/SLSA provenance as the optional external form (§30.3). |
-| **R248** | `learn.ranker` is a research switch; the default is the calibrated fusion ranker; the bandit is off (R-IMPL-6). |
+| **R264** | The manifest records `licence.id`, `derived_from`, `licence_text_sha256`; release manifests are Ed25519-signed (minisign), per file `sha256`, with Cosign/SLSA provenance as the optional external form (§30.3). |
+| **R265** | `learn.ranker` is a research switch; the default is the calibrated fusion ranker; the bandit is off (R-IMPL-6). |
 | **R249** | Deletion: the six-primitive forget procedure plus `VACUUM` (and close) is the only proven zero-hit path; a receipt is written for each (§31.8). |
 | **R250** | NL path: repair ladder is deterministic repair → one **field-scoped** re-ask → deterministic fallback; `finish_reason = length` is a design error, never a parse error (§30.5). |
 | **R251** | Retrieval calibration: Platt below ~2,000 judged pairs, isotonic above; evaluation uses the 500-query set (160 fuzzy / 90 lexical / 250 semantic) and 4 × 40 frozen zero-flip sets (§25.8). |
@@ -2036,6 +2036,12 @@ positive rate are measured before it contributes to coverage.
 **NFR81.** Work is sequential: one deep dive at a time, no parallel heavy jobs (one GPU tenant, own
 the CPU).
 
+
+**D168 — atomic records, derived grouping.** `options[]` stays one record per documented spelling-group (`forms[]` with per-form attachment and literal values); a form such as `--sort=general-numeric` is a form of the `-g` option, not an option of its own. Equivalence between options is a derived edge (`equivalent_to`), recomputable without touching records.
+
+**D169 — per-snapshot card, class overlay.** The per-snapshot card is authoritative; the class overlay is derived, never stored over the card. A behaviour in class `gnu` is not evidence for class `bsd`; an operation may resolve on 2, 3 or 4 of the classes, and the missing ones are errors.
+
+**D170 — resolution is host-transparent.** A logical call names a behaviour (`resolve(name="sort", label="general-numeric-sort")`); the resolver binds it per installed host to that host's card and renders the host's spelling, attachment and value form; where the host lacks the behaviour the resolution is an explicit host-specific error, never a silent substitution. The canonical overlay is the vocabulary (behaviour id, label); the per-host card is the binding (§24 §5).
 
 **D171 — the ultra-light tier is reopened, conditionally** (owner, 2026-12-24, round 20). A
 1.2–1.7B model may be adopted as the `light` tier **only if it is on par with the 2B standard**

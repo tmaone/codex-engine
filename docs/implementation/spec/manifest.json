@@ -3554,8 +3554,8 @@
    "file": "F-annex-f-open-questions.md",
    "kind": "annex",
    "lines": 121,
-   "bytes": 17974,
-   "sha256": "1a58dbc9e8b8b7843b65dd5a3a9dc26a897a5885e19427c2e72d672143ab576f"
+   "bytes": 18385,
+   "sha256": "bc9557189d36125f25976a71ed9f6defcabeb73635f713d798fb63b68a6232e4"
   },
   {
    "addr": "G.0",
@@ -3978,7 +3978,7 @@
    "kind": "sub",
    "lines": 21,
    "bytes": 3504,
-   "sha256": "9c4471ab46f28ab1284fde25027a63e49246c5f92c8a34a74ab5113bdef9681e"
+   "sha256": "489a4f6a1221f1fe4530f89839ca639af1075cbe83f9a81588d975fa69a86306"
   },
   {
    "addr": "O.2",
@@ -4138,9 +4138,9 @@
    "title": "Annex R \u2014 Round 19: the 150-program measurement",
    "file": "R-annex-r-round-19-the-150.md",
    "kind": "annex",
-   "lines": 89,
-   "bytes": 6000,
-   "sha256": "462fdd44ba9731170894d81ceaddee23a1935fc06eae71e06241d514ed8fea02"
+   "lines": 95,
+   "bytes": 7136,
+   "sha256": "69e9f4d80f775273b04a01222877b21d90ded01ab6e0293605c66657b7369b1f"
   },
   {
    "addr": "S.0",

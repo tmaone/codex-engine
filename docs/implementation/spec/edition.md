@@ -10883,14 +10883,14 @@ close it.
 | Q100 | How does the runtime refuse? The 2B never uses the error branch (0/4 ambiguous, 16/17 unavailable answered with a call) | open — an explicit `abstain`/`confidence` field plus a candidate-set score threshold | a refusal that the model can decline to emit is not a refusal |
 | Q101 | Should the resolver refuse a low-confidence behaviour? | open — return it and let the caller decide (`score < 0.40` as caller policy) | a floor hides real options on thin documentation |
 | Q102 | Is there a third, cross-program behaviour vocabulary above the `(name, label)` operations? | open — no third layer yet; cross-program semantic search only | a global verb namespace is a different contract |
-| Q103 | What is the lifecycle of a `proposed` subject — when does an unmapped external record become a real subject? | open — a reviewed promotion claim, never automatic; the source's own namespace until then | 59,435 proposed claims already sit in the ledger and need a rule |
-| Q104 | How does a query show the losing claims of a conflict? | open — a `conflicts` view listing the group and each claim's tier | 4,458 conflict claims are kept; the query form is undecided |
-| Q105 | Is T7 text stored verbatim (licence permitting) or as a pointer with a local cache? | open — pointer + cache; verbatim only where the licence allows and attribution travels | 17 licence rows, one source with no licence stated |
-| Q106 | Claim-id granularity: content-addressed or sequential with a source-local key? | content-addressed (sha256 of subject, predicate, value_hash, source_hash) — measured idempotent | a sequential id would need a ledger-wide counter and break idempotence |
+| Q103 | What is the lifecycle of a `proposed` subject — when does an unmapped external record become a real subject? | closed — proposed subjects are existent placeholders; promotion is never automatic; the rule is applicability (the claim applies to an existent real subject), batch approval (§28 §15) | closed — owner (2-R83) |
+| Q104 | How does a query show the losing claims of a conflict? | closed — the accepted claim is the current resolution; conflicts are kept as fallback, ghosted in TUIs, shown on request (vocabulary current/fallback/complement/unsupported/proposed/superseded/unresolved; §28 §12) | closed — owner (2-R82) |
+| Q105 | Is T7 text stored verbatim (licence permitting) or as a pointer with a local cache? | closed — pointer + cache; verbatim only where the licence permits and attribution travels; unstated = pointer only; texts are build-time assets (§28 §13, §35 §10) | closed — owner (2-R82/2-R83) |
+| Q106 | Claim-id granularity: content-addressed or sequential with a source-local key? | closed — content-addressed ids stay (sha256 of subject, predicate, value_hash, source_hash), plus a short display id (base32 prefix of the hash, collision-checked); hashed intermediaries documented (§28 §15.9) | closed — owner (2-R83) |
 | Q107 | How does the ledger scale at ≈ 94k options × ~4 predicates × tiers? | open — 2.6M claims today at 5 GB JSONL / 1.72 GB index; partition by source and tier | the estimate is 3–5× the current size |
-| Q108 | Do doc pages need an evidence pack (context plan), or is the man-page block sufficient? | open — the block anchor is already in place; ablate the additional blocks on 100 records | the holdout suite covers the kinds, not the page-anchored ones |
-| Q109 | Is the exit-status semantics of a package manager curated (T5) or parsed from the docs store? | open — measured 1 of 24 manager pages states exit status, in prose | the docs store captures no EXIT STATUS section |
-| Q110 | Does the ultra → 4B distillation corpus take only accepted rows (precision) or also ultra rows the 4B fails (recall)? | open — accepted first; the failed rows kept beside it for a later recall pass | P7's first evaluation on the holdout |
+| Q108 | Do doc pages need an evidence pack (context plan), or is the man-page block sufficient? | closed — doc pages get an evidence pack (context plan `ctxplan-v1/doc.page`, prompt `P-doc-v1`; §26 §18); ablation queued on the GPU lease (A14) | closed — owner (2-R83) |
+| Q109 | Is the exit-status semantics of a package manager curated (T5) or parsed from the docs store? | closed — both: curated and parsed from the docs store, part of the package-operation outcome contract with intermediate states and provenance (§34 §14) | closed — owner (2-R82) |
+| Q110 | Does the ultra → 4B distillation corpus take only accepted rows (precision) or also ultra rows the 4B fails (recall)? | closed — accepted rows first (precision); failed rows kept beside it for a later recall pass (§28 §15.11; A6/P7) | closed — owner (2-R83) |
 | Q119 | How does a routine capture an arbitrary binary — recipe or generic proxy? | recipe per binary; a generic `CommandProxy` with a parsed `--help`; both, proxy first | user — a spike on 20 common binaries |
 
 ## Annex G — Traceability
@@ -11900,8 +11900,8 @@ CASCADE, MemToolAgent, Forgetful but Faithful, auditable personal memory, Cortex
 | **D144** | D139 (offline LoRA) stays a research switch; its gate is narrowed to four items (retrieval/few-shot comparator on the same 200, counterfactual replay, 2B, a held-out template). The runtime round-trip is no longer a blocker (§31.6). |
 | **D145** | Write-gate durability is refused **by mount type**, never by errno; `FICLONE` is used only where the platform supports it (APFS, XFS, Btrfs), ext4 falls back; `RWF_ATOMIC` is not relied on (§24.5, §19.3). |
 | **D146** | Derived facts are admitted by an **origin-bound corroboration rule** (k = 2 of 3 independent principals, capped pool, `provisional` tier, taint) (§31.9). |
-| **R247** | The manifest records `licence.id`, `derived_from`, `licence_text_sha256`; release manifests are Ed25519-signed (minisign), per file `sha256`, with Cosign/SLSA provenance as the optional external form (§30.3). |
-| **R248** | `learn.ranker` is a research switch; the default is the calibrated fusion ranker; the bandit is off (R-IMPL-6). |
+| **R264** | The manifest records `licence.id`, `derived_from`, `licence_text_sha256`; release manifests are Ed25519-signed (minisign), per file `sha256`, with Cosign/SLSA provenance as the optional external form (§30.3). |
+| **R265** | `learn.ranker` is a research switch; the default is the calibrated fusion ranker; the bandit is off (R-IMPL-6). |
 | **R249** | Deletion: the six-primitive forget procedure plus `VACUUM` (and close) is the only proven zero-hit path; a receipt is written for each (§31.8). |
 | **R250** | NL path: repair ladder is deterministic repair → one **field-scoped** re-ask → deterministic fallback; `finish_reason = length` is a design error, never a parse error (§30.5). |
 | **R251** | Retrieval calibration: Platt below ~2,000 judged pairs, isotonic above; evaluation uses the 500-query set (160 fuzzy / 90 lexical / 250 semantic) and 4 × 40 frozen zero-flip sets (§25.8). |
@@ -12162,6 +12162,12 @@ positive rate are measured before it contributes to coverage.
 **NFR81.** Work is sequential: one deep dive at a time, no parallel heavy jobs (one GPU tenant, own
 the CPU).
 
+
+**D168 — atomic records, derived grouping.** `options[]` stays one record per documented spelling-group (`forms[]` with per-form attachment and literal values); a form such as `--sort=general-numeric` is a form of the `-g` option, not an option of its own. Equivalence between options is a derived edge (`equivalent_to`), recomputable without touching records.
+
+**D169 — per-snapshot card, class overlay.** The per-snapshot card is authoritative; the class overlay is derived, never stored over the card. A behaviour in class `gnu` is not evidence for class `bsd`; an operation may resolve on 2, 3 or 4 of the classes, and the missing ones are errors.
+
+**D170 — resolution is host-transparent.** A logical call names a behaviour (`resolve(name="sort", label="general-numeric-sort")`); the resolver binds it per installed host to that host's card and renders the host's spelling, attachment and value form; where the host lacks the behaviour the resolution is an explicit host-specific error, never a silent substitution. The canonical overlay is the vocabulary (behaviour id, label); the per-host card is the binding (§24 §5).
 
 **D171 — the ultra-light tier is reopened, conditionally** (owner, 2026-12-24, round 20). A
 1.2–1.7B model may be adopted as the `light` tier **only if it is on par with the 2B standard**

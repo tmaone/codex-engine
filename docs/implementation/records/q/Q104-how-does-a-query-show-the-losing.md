@@ -2,11 +2,11 @@
 id: "Q104"
 type: "q"
 title: "How does a query show the losing claims of a conflict?"
-status: "open"
+status: "closed"
 defined_in: "§F"
-status_cell: "open — a `conflicts` view listing the group and each claim's tier"
-default: "open — a `conflicts` view listing the group and each claim's tier"
-decides: "4,458 conflict claims are kept; the query form is undecided"
+status_cell: "closed — the accepted claim is the current resolution; conflicts are kept as fallback, ghosted in TUIs, shown on request (vocabulary current/fallback/complement/unsupported/proposed/superseded/unresolved; §28 §12)"
+default: "closed — the accepted claim is the current resolution; conflicts are kept as fallback, ghosted in TUIs, shown on request (vocabulary current/fallback/complement/unsupported/proposed/superseded/unresolved; §28 §12)"
+decides: "closed — owner (2-R82)"
 refs: ["33.0", "33.14"]
 ---
 

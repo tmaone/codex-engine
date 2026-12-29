@@ -1,5 +1,5 @@
 ---
-id: "R247"
+id: "R264"
 type: "req"
 title: "The manifest records `licence.id`, `derived_from`, `licence_text_sha256`; release manifest"
 status: "folded"
