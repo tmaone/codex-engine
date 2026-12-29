@@ -1,0 +1,2 @@
+E_PARSE: expected a segment after `.`
+  at 1:10

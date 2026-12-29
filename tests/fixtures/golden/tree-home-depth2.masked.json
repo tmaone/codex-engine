@@ -1,0 +1,82 @@
+{
+  "cell": "fs.~",
+  "children": [
+    {
+      "cell": "fs.~.\".env\"",
+      "children": [],
+      "epoch": 0,
+      "kind": "file",
+      "mtime": "<mtime>",
+      "size": 35
+    },
+    {
+      "cell": "fs.~.\"a b.txt\"",
+      "children": [],
+      "epoch": 0,
+      "kind": "file",
+      "mtime": "<mtime>",
+      "size": 12
+    },
+    {
+      "cell": "fs.~.\"link-to-notes.txt\"",
+      "children": [],
+      "epoch": 0,
+      "kind": "file",
+      "mtime": "<mtime>",
+      "size": 9
+    },
+    {
+      "cell": "fs.~.\"notes.txt\"",
+      "children": [],
+      "epoch": 0,
+      "kind": "file",
+      "mtime": "<mtime>",
+      "size": 11
+    },
+    {
+      "cell": "fs.~.\"settings.toml\"",
+      "children": [],
+      "epoch": 0,
+      "kind": "file",
+      "mtime": "<mtime>",
+      "size": 37
+    },
+    {
+      "cell": "fs.~.docs",
+      "children": [
+        {
+          "cell": "fs.~.docs.\"readme.md\"",
+          "children": [],
+          "epoch": 0,
+          "kind": "file",
+          "mtime": "<mtime>",
+          "size": 15
+        },
+        {
+          "cell": "fs.~.docs.deep",
+          "children": [],
+          "epoch": 0,
+          "kind": "directory",
+          "mtime": "<mtime>",
+          "size": "<dir-size>"
+        }
+      ],
+      "epoch": 0,
+      "kind": "directory",
+      "mtime": "<mtime>",
+      "size": "<dir-size>"
+    },
+    {
+      "cell": "fs.~.docs-link",
+      "children": [],
+      "epoch": 0,
+      "kind": "file",
+      "mtime": "<mtime>",
+      "size": 4
+    }
+  ],
+  "epoch": 0,
+  "kind": "directory",
+  "mtime": "<mtime>",
+  "size": "<dir-size>"
+}

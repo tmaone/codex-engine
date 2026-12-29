@@ -1,0 +1,30 @@
+{
+  "cell": "env.PATH",
+  "epoch": 0,
+  "facets": {
+    "value": [
+      {
+        "$path": "/fixture/bin"
+      },
+      {
+        "$path": "/usr/bin"
+      },
+      {
+        "$path": "/bin"
+      }
+    ]
+  },
+  "kind": "env",
+  "type": "List[Path]",
+  "value": [
+    {
+      "$path": "/fixture/bin"
+    },
+    {
+      "$path": "/usr/bin"
+    },
+    {
+      "$path": "/bin"
+    }
+  ]
+}

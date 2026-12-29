@@ -1,0 +1,3 @@
+# The repo-root .gitignore ignores .env files (secrets hygiene). This fixture is a FAKE
+# .env-like file that the tests assert is never parsed (R3) — re-include just this one.
+!home/.env
