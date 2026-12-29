@@ -785,7 +785,16 @@ follows implicitly.
 `get §35.3`, `get D141`, `refs R22`, `check`); a transcript harvest to close the chat gap; migration
 M1–M6; old editions to `archive/`. Recommendation: option A (chunked prose + record layer for ids).
 
-**Status.** open — awaiting the owner's decision (option A/B/C, chunk size, tools in Python now).
+**Owner's answers (2026-12-28).** A. Governing concern: nothing said in the past weeks may be lost;
+latest clarifications/decisions/acceptances supersede — the pristine spec is the latest only (no going
+back). Records and ids, chunk sizes: parent's judgement. Python for `tools/docs`. The docs will later
+feed the `codex-docs` crate (introspection); the cleaned structure may be reused. Layout: `docs/design/`
+= human-oriented reading (4–5 spec areas + the researches that justify them, everything for a casual
+reader to understand the project); `docs/implementation/` = the record layer + index + lookup +
+tracking (redundant with design by design: the agent reads only this); `docs/archive/` = the current
+`docs/` kept in its entirety for trackability.
+
+**Status.** open — design accepted; the reorg proceeds (M1–M6 + design edition).
 
 ---
 

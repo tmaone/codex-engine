@@ -156,6 +156,35 @@ A typical working turn in the implementation: `docs search "profile commit polic
 | M5 | transcript harvest → SR records + coverage report | 0.5 d |
 | M6 | retire the old spec versions to `archive/` | 0.5 d |
 
+## 7b. The decided layout (owner, 2026-12-28)
+
+```
+docs/
+  README.md                  one screen: the three areas, how to read, how to query
+  design/                    HUMAN-ORIENTED reading set (casual reader understands the project)
+    00-overview.md           what codex-engine is, the philosophy, the map
+    01-foundations/          README.md tour + specification.md (reading edition) + research/
+    02-graph-and-data/       …
+    03-language-and-workspace/ …
+    04-knowledge-models-learning/ …   (incl. §31, §35, §36)
+    05-operations-and-engineering/ …  (security, NFRs, budgets, testing, milestones, runtime)
+    annexes/                 glossary, decision digest, traceability (reading editions)
+  implementation/            AGENT WORKING SET — the source of truth for id-level work
+    README.md                how to read/query; the rules
+    records/{req,dec,q,nfr,sr,pr,finding,open}/…
+    spec/chapters/… spec/annexes/… (generated)  spec/edition.md (generated)  spec/manifest.json
+    protocols/20..38.md      plans/ (PLAN, CROSS, OPEN-ITEMS, NEXT-STEPS, AUDIT, DEPENDENCIES)
+    index/{INDEX.md,index.jsonl,coverage.md}   schemas/doc-record.schema.json
+  archive/                   the pre-reorg docs/ verbatim (v0.1–v3.13, all rounds/protocols/research)
+tools/docs/{build.py,check.py,search.py,get.py}
+```
+
+Rules: the **normative truth** lives in `implementation/` (records + spec chunks); the `design/`
+reading text is **generated** from it (area mapping) plus hand-written tour essays that explain and
+point, never restate a rule; the pristine spec drops edition headers and `(vX, SR)` noise — provenance
+lives in the records (`since`, `source`, `supersedes`); superseded statements leave the current text
+and stay as superseded records. Drift between design and implementation is prevented by generation.
+
 ## 8. Options and a recommendation
 
 - **A (recommended)** — chunked prose + a record layer for ids (R/D/Q/NFR/SR/findings) + generated
