@@ -46,9 +46,9 @@ Everything else (CR-001/002/003/005/006) is closed (definition); R2B-001/R2B-002
 5. **B2 — 2-R72 follow-ups** (atomic-claim support check, contextual unit text ablation, synthetic
    query hallucination guard, abstention replication, 8 open questions) — experiments, after lease.
 6. **B4 — ingestion leftovers** (nix-index binary format, UnixMan licence, ~108k archive commands,
-   AppStream coverage, intent corpora).
-7. **B5 — deep-research follow-ups** (2-R72 lines A/B/C).
-8. **B6 — landscape gaps** (5 absent-mode classes, 48 residue, 19 negatives; dev toolchains).
+   AppStream coverage, intent corpora). **Desk round done: 2-R94 §1** (nix-index facts-only; UnixMan licence unstated→review; proposed subjects via 28 §15; AppStream 2,694 Debian components GUI-only; intent coverage measure first).
+7. **B5 — deep-research follow-ups** (2-R72 lines A/B/C). **Desk round done: 2-R94 §2** (4-aspect description rubric + RULERS-style judge calibration; knob-equivalence candidates; more sources = measure, not search).
+8. **B6 — landscape gaps** (5 absent-mode classes, 48 residue, 19 negatives; dev toolchains). **Needs VM probes: 2-R94 §3** (absent-mode = expected macOS-only; user toolchains landscape proposed).
 9. **R5 library survey (CPU)** — candidate libraries with licence, activity, fit; deliverable
    `DEPENDENCIES.md`: TUI (ratatui + ecosystem, nucleo), pty/emulator (portable-pty,
    alacritty_terminal), search (tantivy), parsing (tree-sitter, toml/serde), sqlite (rusqlite),

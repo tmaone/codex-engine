@@ -302,3 +302,42 @@ Rules (also in protocol 35 §13):
   package version's T1 over older; family T7 stays `alternate`.
 - **Cadence**: seed rebuilt at intervals; core system components assumed stable; a host ahead of
   the seed is functional through local rebuild until the next seed absorbs it.
+
+## 12. Measurements (2026-12-29, CPU)
+
+### 12.1 int8 vector quantisation (bge-small-en-v1.5, 384-d, 53,811 unit vectors, 1,437 queries)
+
+| metric | value |
+|---|---|
+| top-1 agreement fp32 vs int8 (per-vector scale) | **97.7 %** |
+| top-5 / top-10 / top-20 / top-50 agreement | 93.5 % / **96.1 %** / 97.6 % / 98.3 % |
+| top-10 agreement, one global scale | 95.6 % |
+| index size | fp32 **82.65 MB** → int8 **20.66 MB** |
+
+Verdict: option **B** (int8 in the platform pack's `index/`) costs ~4 % of top-10 agreement for a
+4× smaller index; record the per-vector scale in the manifest.
+
+### 12.2 DuckDB 2.0.1 vs SQLite 3 on the claims table (2,615,620 rows)
+
+Parquet export from `claims.db`: 170 MB in 11.9 s (10.5× smaller on disk than SQLite 1.79 GB).
+
+| query | SQLite | DuckDB 2.0.1 (8 threads) |
+|---|---|---|
+| count(*) | 1,299 ms | **3.3 ms** |
+| tier GROUP BY | 154 ms | **9.5 ms** |
+| predicate GROUP BY | 2,108 ms | **9.2 ms** |
+| conflict groups (subject,predicate HAVING count>1) | 4,010 ms | **95.4 ms** (42×) |
+| point lookup subject | **0.5 ms** | 18.0 ms |
+| subject + predicate | **0.4 ms** | 13.0 ms |
+| prefix range | **13.0 ms** | 15.3 ms |
+
+Confirms the split: SQLite for point/prefix/adjacency (hot path), DuckDB for every group-by/diff.
+
+### 12.3 Full ledger rebuild from all JSONL (31 files, ~5.4 GB)
+
+**214.7 s** end-to-end single core: parse + insert 2,615,620 rows in 182.0 s, six indexes 29.1 s;
+resulting db 1,495 MB (the 16-column schema used here; claims.db 1,794 MB carries extra aux).
+That is ~25 MB/s parse+insert — **not** the 45 s linear extrapolation from the small file (long
+values in docs/cards dominate). So: rebuilding at install costs ~3.5 min single-core (parallel
+by file ≈ 4–8× faster, unmeasured); **shipping the prebuilt deterministic `ledger.db` is the
+right default**, the rebuild is the fallback. 2-R94 §4 carries the summary.
