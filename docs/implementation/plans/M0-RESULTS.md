@@ -16,7 +16,7 @@ Crate state: `crates/codex-proto`, `crates/codex-graph`, `crates/codex-cli` (bin
 | 4 | both commands ≤ 80 ms p95 cold on macOS (this host) and ubuntu-26.04 VM (`benches/M0.md`) | **met** | macOS p95 **4.95 ms** (`get`) / **43.83 ms** (`tree`); Ubuntu 26.04 VM p95 **0.62 ms** / **2.63 ms** (budget 80 ms; `benches/results/{macos,linux}-*.json`, method in `benches/M0.md`) |
 | 5 | unknown domain / missing facet / parse error → stable error code, exit 1, no panic | **met** | `fixtures_golden::golden_errors_are_stable_stderr_exit_1` with goldens `error-{unknown-domain,no-facet,parse,not-found}.txt` (`E_UNKNOWN_DOMAIN`, `E_NO_FACET`+hint, `E_PARSE`+`at 1:10`, `E_NOT_FOUND`), exit 1, stdout empty; `tests/cli.rs::errors_are_stable_codes_on_stderr_exit_1`; never-panic: proptest `arbitrary_text_never_panics_…` + fuzz (10-min at T5, 1-hour at T7) |
 | 6 | `cargo clippy -- -D warnings`, `cargo fmt --check` clean | **met** | CI runs `fmt --check`, `clippy --workspace --all-targets -- -D warnings`, `test`, `build`; locally clean at T1–T8 |
-| 7 | README + benches + records written | **met except record folding** | `benches/M0.md` (T6) ✅; `tests/M0-EXIT.md` maps §7 + R1/R2/R3/R10/R14/R28 to tests ✅; workspace `README.md` and the record folding (D-records from §4 below, T5/T6/T7 notes) are the research session's step after this file — this is the one deliberately open item |
+| 7 | README + benches + records written | **met** | `benches/M0.md` (T6) ✅; `tests/M0-EXIT.md` maps §7 + R1/R2/R3/R10/R14/R28 to tests ✅; workspace `README.md` ✅; record folding done by the research session 2026-12-29: §4 → **D219–D225**, T5 notes → **Q120–Q121** (`records/dec`, `records/q`) |
 
 Requirement → test map: `tests/M0-EXIT.md` § "Requirements closed by M0 → evidence".
 
@@ -43,12 +43,13 @@ Requirement → test map: `tests/M0-EXIT.md` § "Requirements closed by M0 → e
 | D5 | grammar parser subset + fuzz | done | hand-written RD parser kept; proptest + regressions; `fuzz/` target `parse` with 22-seed corpus |
 | D6 | benches + cold-start harness | done | `benches/m0_bench.sh`, `pcts.py`, `M0.md`; hyperfine 2.0.0 host / 1.19.0 VM |
 | D7 | fixtures + tests | done | `tests/fixtures/home` + 12 goldens + 11 tests + `tests/M0-EXIT.md` |
-| D8 | results + records | **this file** | workspace README + ADR notes + record folding follow in the research session |
+| D8 | results + records | done | this file; records folded 2026-12-29: §4 → D219–D225, open notes → Q120–Q121 |
 
 ## 4. Decisions taken where the spec was silent (DoR §5) — record-ready
 
-Each paragraph is written to be folded as a record (status `agreed`, date 2026-12-29); ids are
-left to the research session. Rationale is in the same paragraph.
+Each paragraph is written to be folded as a record (status `agreed`, date 2026-12-29). Folded by
+the research session 2026-12-29 as **D219–D225**; the two open notes below as **Q120–Q121** (status
+`open`). Rationale is in the same paragraph.
 
 **M0-D1 · `get --json` envelope.** `codex get <cell> --json` prints one JSON object with sorted
 keys `cell`, `epoch`, `facets`, `kind`, `type`, `value`: `cell` is the cell path as written,

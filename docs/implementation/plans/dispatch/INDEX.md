@@ -13,4 +13,4 @@ ledger only (no worker assignments — the development session executes). One ro
 | [ORD-005](ORD-005-T5-parser-fuzz.md) | T5 — grammar parser + fuzz | M0 | **done — verified** (development) | `67562ef` code · `2e636f7` docs | `t_e7f3621c` ✓ |
 | [ORD-006](ORD-006-T6-benches.md) | T6 — benches (macOS + ubuntu VM) | M0 | **done — verified** (development) | `b2b36fe` code · `cabbfd0` benches | `t_148d9890` ✓ |
 | [ORD-007](ORD-007-T7-fixtures-tests.md) | T7 — fixtures + golden tests | M0 | **done — verified** (development) | `5901284` code · `7f2881f` docs | `t_89867baa` ✓ |
-| [ORD-008](ORD-008-D8-records.md) | D8 — M0 records / exit criteria | M0 | **dispatched → development** | — | `t_38a740cc` |
+| [ORD-008](ORD-008-D8-records.md) | D8 — M0 records / exit criteria | M0 | **done — verified & signed off** (development + researcher fold) | `5aaba38` | `t_38a740cc` ✓ |
