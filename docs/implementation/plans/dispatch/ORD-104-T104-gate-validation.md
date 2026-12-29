@@ -129,3 +129,120 @@ Env: host macOS arm64, cargo 1.101; ultra GPU job running (do not touch); Lima V
 `JsonAdapter`, the shared `validate`/`resolve` helpers and the CST-lite.
 
 ## ACK
+
+Mode: **Principal Rust Architect**. ACK delivered 2026-12-29 by the development session.
+
+- In scope: `crates/codex-write/**` (new workspace member), root `Cargo.toml` / `Cargo.lock`, this
+  order file, one line in `plans/NEXT-STEPS.md`.
+- Out of scope and untouched: `codex-formats` (read-only; no helper was missing),
+  `codex-proto`, other crates, `docs/spec`, records, `data/`.
+- New deps: `blake3 = "1.8"`, `serde_json = "1"` (the dry-run JSON; both already in the workspace
+  lock, `serde_json` already a dependency of `codex-formats`); dev-dep `tempfile = "3"`. No
+  `unsafe`.
+
+## RESULT
+
+Mode: **Principal Rust Architect**. New crate `codex-write` (`src/{lib,gate,meta,refusals,render,select}.rs`),
+`tests/gate.rs` (23 tests) plus 10 unit tests and `tests/fixtures/golden_config.fish` (a copy of
+the fish golden). **316 tests green** (283 prior unchanged + 33 new); fmt/clippy clean; no
+`unsafe`; `codex-proto` and `codex-formats` untouched.
+
+### Public API
+`WriteTarget { file, cell: CellPath, secret: bool }` (`new`, `with_secret`);
+`PlanOptions { root, break_link, allow_outside_state, allow_secret }` (`new(root)` + `with_*`);
+`plan_write(&WriteTarget, Op, &DataValue, &PlanOptions) -> Result<WritePlan, CodexError>`
+(read-only); `WritePlan { file, adapter, patch, old_bytes_hash, new_bytes, new_bytes_hash,
+warnings, meta, cell: String, op, old_bytes, range }` with `render()`/`to_json()`;
+`render_plan(&WritePlan) -> String`; `Refusals::classify(&RefusalRequest) -> Option<CodexError>`
+and `Refusals::dir_writable(&FileMeta)`; `elevation_command(...)`;
+`adapter_for(path, bytes)`; `FileMeta { mode, uid, nlink, is_regular, managed_by_brew }`.
+
+### Decisions (as requested)
+1. **What a "root" is in M1** — `PlanOptions::root` is the allowed tree for this target (e.g.
+   `~/.config/fish`); the requested path is expanded (`~`, `~/x`; no `~user`, no relative, no
+   `..`), the file is `fs::canonicalize`d (must exist: `E_NOT_FOUND`, M1 never creates files), and
+   the resolved path must lie inside the canonical root. `allow_outside_state` (the CLI's
+   `--allow-outside-state`) is the explicit escape hatch that skips that containment check while
+   the rest of the refusal table still applies. `allow_secret` (the TUI's `--reveal`) lets a
+   `@secret` target through. The gate's cell is the in-file cell (`root.NAME` for fish,
+   `root.a.b` for JSON/TOML); the graph-domain prefix (`shell.fish.config.paths`) is T107's.
+2. **Symlink-in-root rule** — the whole path is canonicalized first, so a symlink inside the root
+   is followed and the **resolved** file is the target (`plan.file` is the canonical path; the
+   alias is reported nowhere else). A symlink that resolves outside the root is `E_UNSAFE_PATH`
+   with the resolved target and the root in the message (V45) unless `allow_outside_state`;
+   `/nix/store` is checked on both the requested and the resolved path (V33).
+3. **`FileMeta` / classifier shape** — `FileMeta` is plain data (`mode & 0o7777`, `uid`, `nlink`,
+   `is_regular`, `managed_by_brew` for the `@managed_by=brew` xattr — M1 never reads xattrs so the
+   real gate passes `false`; the brew keg path prefixes are checked directly). `Refusals::classify`
+   is pure (no I/O) and takes `RefusalRequest { requested, resolved, meta, cell, op, value,
+   break_link }`; precedence = the table's order: `/nix/store` (E_MANAGED, hint names the
+   `/nix/store/<entry>` store path + `set --detach`) → macOS preferences (E_MANAGED, hint
+   `owned by cfprefsd; use \`defaults write <domain> <key> -<type> <value>\``) → SIP (E_FORBIDDEN)
+   → `/etc`, `/Library`, `/usr/local/etc` (E_NEEDS_ELEVATION) → Homebrew keg (E_MANAGED, hint
+   names `/opt/homebrew/etc/<formula>/<file>` + "replaced on upgrade") → T0 root-0444
+   (E_NOT_WRITABLE, hint "owner root (uid 0), mode 0444; run \`sudo codex-elevated …\`") → not
+   regular → `nlink > 1` (E_UNSAFE_PATH, hint `nlink=N; replacing breaks the link; pass
+   --break-link to proceed`). Directory writability is a separate real check:
+   `Refusals::dir_writable` = any write bit in the mode (M1 checks mode bits, not ACLs/euid);
+   `E_DIR_NOT_WRITABLE` when none. The adapter's `E_TYPE` is remapped to `E_VALIDATION` (the
+   "value fails the node's declared type" row). A pre-existing parse error is `E_PARSE` with the
+   adapter's span and the V56 hint ("refusing to edit a file that does not parse; quoting this
+   range would lose text") — wrapped as `Coded(E_PARSE)` because `ParseError` carries no hint
+   field. The gate's request-level W2 also refuses a type change of an existing (non-null)
+   cell: in M1 the cell's current value type is its "declared type" (no schema layer), so `"4"`
+   for an integer cell is `E_VALIDATION`.
+4. **`--break-link` semantics** — `break_link: false` (default) refuses `nlink > 1` with
+   `E_UNSAFE_PATH` and the hint above; `true` proceeds (the plan records `meta.nlink`) and the
+   commit (T105) is responsible for the replace-in-place that breaks the link.
+5. **Adapter choice** — registry over `FishAdapter/TomlAdapter/JsonAdapter` (static
+   `LazyLock`s): extension `.json`/`.toml`/`.fish` (case-insensitive) decides first; otherwise
+   `sniff` is run and only a **unique `Strong`** signature is accepted — a `Weak` hit never picks
+   an adapter, so `.env`, YAML, plist, CSV, INI and extension-less files are `E_UNSUPPORTED_FORMAT`
+   naming the format and its read-only status. `.txt` holding JSON is picked as JSON (Strong).
+6. **Hash display** — full 64-hex in the JSON (`base_hash`, `result_hash`); the text footer shows
+   the first 16 hex digits of each (the §17.3 display prefix) and the byte counts
+   `bytes <old> -> <new>`.
+7. **Dry-run format** (pinned by goldens for fish, toml, json):
+   ```
+   dry-run: set root.PATH on /abs/config.fish (fish)
+     anchor: fish_set_values at line 9, col 1
+     - set -gx PATH /usr/local/bin /usr/bin /bin
+     + set -gx PATH /usr/local/bin /opt/bin /bin
+     warnings:
+       - multi-writer: PATH is also written at line 8, col 1
+     base blake3: <16 hex>  result blake3: <16 hex>  bytes 619 -> 619
+     nothing written (dry-run)
+   ```
+   Header verb is `set`/`append`/`remove`/`rollback`; the anchor position is the line of the
+   anchored range and the column of the first non-whitespace byte on that line; the `-`/`+` lines
+   are the old line(s) overlapping the anchored range and the same line(s) with the replacement
+   spliced in; a zero-length no-op range renders `(no change)`; warnings are `multi-writer: <selector> is
+   also written at <line L, col C, …>` / `no-op: <reason>`.
+8. **JSON shape** (sorted keys, two-space pretty, trailing newline):
+   `{adapter, anchor: {kind, selector}, base_hash, cell, file, new_bytes, old_bytes, replacement,
+   result_hash, status: "dry-run", warnings: [{kind, message}]}`; `old_bytes`/`new_bytes` are
+   byte counts (integers), `replacement` the exact spliced string.
+9. **Request-level W2** — after the adapter's own W1–W6 and W2: parse `new`, read `cell` back by
+   selector; `Set`/`Rollback` must equal the requested value (`DataValue` equality is type-strict:
+   `Int(4) != Float(4.0) != Str("4")`); `SetAppend` requires the appended entries present (map
+   entries equal / element in a list); `SetRemove` requires the removed key/element absent; an
+   existing non-null cell must keep its type class (integer/float kept distinct); the result
+   length is checked against the 4 MB cap and `patch.result_hash == blake3(new)`,
+   `patch.base_hash == blake3(old)`.
+10. **Not here (T105)** — `E_BUSY` (lock) and `E_CONFLICT` (re-plan against a changed file);
+    `plan_write` writes nothing (asserted: bytes and mtime unchanged for both planned and refused
+    targets).
+
+### Tests (33)
+Fish golden (golden_config.fish in a temp root): byte-exact plan, warnings, full dry-run and JSON
+goldens, unchanged bytes/mtime; fish no-op dry-run and EOF creation lines; TOML and JSON golden
+plans with full text + JSON goldens; `.txt` JSON sniff; refusal rows pure: nix store (resolved and
+requested), preferences domain (`defaults write` for bool/string/array), SIP, elevation command
+lines (`=`, `+=`) for `/etc`, `/usr/local/etc`, `/Library`, brew keg + xattr, T0 root-0444
+(including user-0444 not matching), not-regular, hardlink hint + break-link, precedence; gate on
+temp files: missing file, `..`, relative, outside root + allow-outside-state, missing root,
+`@secret` + allow-secret, symlink-in-root followed, symlink escape + allow, real hardlink +
+break-link, unsupported formats (yaml/yml/plist/csv/.env/ini/no-ext), pre-existing parse errors
+(toml/json/fish) with span + V56 hint, request-W2 type strictness (json/toml/fish), over-cap file
+(cap + actual size in message and hint), unwritable directory, anchor-gone at commit-time
+resolution, refused/planned files never modified.
