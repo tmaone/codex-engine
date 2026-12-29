@@ -58,6 +58,9 @@ mod json;
 mod op;
 mod patch;
 mod range;
+mod resolve;
+mod toml;
+mod validate;
 
 pub use adapter::Adapter;
 pub use anchor::{
@@ -70,6 +73,7 @@ pub use json::{JSON_PARSE_CAP, JsonAdapter, PARSE_CAP};
 pub use op::Op;
 pub use patch::{ByteRange, Patch, Warning};
 pub use range::resolve_range;
+pub use toml::{TOML_PARSE_CAP, TomlAdapter};
 
 use codex_proto::{CodexError, ErrorCode, ErrorPayload, ParseError, Span};
 

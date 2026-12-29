@@ -23,6 +23,14 @@ pub enum AnchorKind {
     ArrayAppend,
     /// An element to be deleted: the range covers the element and its attached separator.
     ArrayElementRemove,
+    /// A new key/line inserted into an existing TOML table: the selector names the **table**
+    /// (empty for the document root) and the range is the insertion point for a new line —
+    /// after the table's last value line (or after its header line, or at the end of the
+    /// root's leading section).
+    TableInsert,
+    /// A new TOML `[table]` section appended at end of file: the selector names the target
+    /// path of the new table/member and the range is the end of the document.
+    TableAppend,
 }
 
 impl AnchorKind {
@@ -35,6 +43,8 @@ impl AnchorKind {
             AnchorKind::ArrayElement => "array_element",
             AnchorKind::ArrayAppend => "array_append",
             AnchorKind::ArrayElementRemove => "array_element_remove",
+            AnchorKind::TableInsert => "table_insert",
+            AnchorKind::TableAppend => "table_append",
         }
     }
 }

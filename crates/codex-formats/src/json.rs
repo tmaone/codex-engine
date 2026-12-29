@@ -91,13 +91,15 @@ use codex_proto::{CellPath, CodexError, DataValue, ErrorCode, Map, Span};
 use crate::adapter::Adapter;
 use crate::anchor::{Anchor, AnchorKind, SelectorStep, format_selector, path_steps};
 use crate::bytes::{
-    check_line_endings, content_hash, has_bom, span_at, splice, validation_with_span,
+    content_hash, has_bom, indent_before, span_at, splice, text_slice, validation_with_span,
 };
 use crate::caps::{Caps, Confidence};
 use crate::document::{Cst, Document, Node, NodeKind, not_found, validation};
 use crate::op::Op;
 use crate::patch::{ByteRange, Patch, Warning};
 use crate::range::resolve_range;
+use crate::resolve::{Resolved, resolve_target, with_index, with_key};
+use crate::validate::validate_common;
 use crate::{Result, error, error_at, parse_error};
 
 /// The default parse cap (W6): 4 MB.
@@ -240,7 +242,7 @@ impl Adapter for JsonAdapter {
                 Op::SetAppend | Op::SetRemove => Resolved::Root { node: doc.root() },
             }
         } else {
-            resolve_target(doc.root(), &steps, &target_text)?
+            resolve_target(doc.root(), &steps, &target_text, false)?
         };
         let value_text = serialize_value(value)?;
         let plan = match op {
@@ -279,82 +281,10 @@ impl Adapter for JsonAdapter {
     }
 
     fn validate(&self, old: &[u8], new: &[u8], patch: &Patch) -> Result<()> {
-        // W5: UTF-8 and the BOM must be preserved.
-        if has_bom(old) != has_bom(new) {
-            return Err(error(
-                ErrorCode::Encoding,
-                "W5 BOM: the leading byte-order mark must be preserved",
-            ));
-        }
-        for (label, bytes) in [("old", old), ("new", new)] {
-            let base = if has_bom(bytes) { 3 } else { 0 };
-            let body = bytes.get(base..).unwrap_or(&[]);
-            if std::str::from_utf8(body).is_err() {
-                return Err(error(
-                    ErrorCode::Encoding,
-                    format!(
-                        "W5 encoding: the `{label}` bytes are not valid UTF-8; the file is \
-                         refused, not transcoded"
-                    ),
-                ));
-            }
-        }
-        // W6: the cap.
-        if old.len() > self.parse_cap {
-            return Err(error(
-                ErrorCode::TooLarge,
-                format!(
-                    "W6 size: the input is {} bytes; the JSON parse cap is {} bytes",
-                    old.len(),
-                    self.parse_cap
-                ),
-            ));
-        }
-        if new.len() > self.parse_cap {
-            return Err(error(
-                ErrorCode::TooLarge,
-                format!(
-                    "W6 size: the result is {} bytes; the JSON parse cap is {} bytes",
-                    new.len(),
-                    self.parse_cap
-                ),
-            ));
-        }
-        // W1: both sides parse; a failure on the new side is a validation failure.
-        let old_doc = self.parse(old).map_err(|e| {
-            validation_with_span(
-                format!("W1: the old bytes do not parse: {}", e.to_payload().message),
-                e.to_payload().span,
-            )
-        })?;
-        let new_doc = match self.parse(new) {
-            Ok(doc) => doc,
-            Err(e) => {
-                return Err(validation_with_span(
-                    format!("W1 reparse: {}", e.to_payload().message),
-                    e.to_payload().span,
-                ));
-            }
-        };
-        // W3: every byte outside the anchored range is untouched.
-        let range = resolve_range(&old_doc, &patch.anchor)?;
-        let expected = splice(old, range, &patch.replacement)?;
-        if expected != new {
-            return Err(validation(
-                "W3 untouched region: the new bytes differ from old + the replacement at the \
-                 anchor (bytes outside the anchored range must not change)",
-            ));
-        }
-        // W4: line endings the replacement introduces match the line it lands on.
-        check_line_endings(old, range, &patch.replacement)?;
-        if content_hash(new) != patch.result_hash {
-            return Err(validation(
-                "the result hash does not match the new bytes (result_hash must be blake3 of the \
-                 result)",
-            ));
-        }
-        // W2: the anchored value in `new` equals the value the replacement carries, type-strict.
-        self.check_semantic(&new_doc, patch)
+        let parse = |bytes: &[u8]| self.parse(bytes);
+        validate_common(&parse, self.parse_cap, old, new, patch, false, |new_doc| {
+            self.check_semantic(new_doc, patch)
+        })
     }
 
     fn capabilities(&self) -> Caps {
@@ -538,178 +468,11 @@ impl JsonAdapter {
     }
 }
 
-/// The outcome of resolving a target path in the CST-lite.
-enum Resolved<'a> {
-    /// An existing object member: `prefix + Key(key)`, with value node `node`.
-    Member {
-        node: &'a Node,
-        prefix: Vec<SelectorStep>,
-        key: String,
-    },
-    /// An existing array element: `prefix + Index(index)`.
-    Element {
-        index: usize,
-        node: &'a Node,
-        prefix: Vec<SelectorStep>,
-    },
-    /// A key absent from the object at `parent` (`prefix` is the object's path).
-    MissingKey {
-        parent: &'a Node,
-        prefix: Vec<SelectorStep>,
-        key: String,
-    },
-    /// An index past the end of the array at `parent` (`prefix` is the array's path).
-    MissingIndex {
-        prefix: Vec<SelectorStep>,
-        index: i64,
-        len: usize,
-    },
-    /// The document root itself (only `+=` / `-=` on a root list or object reach it).
-    Root { node: &'a Node },
-}
-
 /// A planned change before hashing: anchor, replacement bytes and warnings.
 struct Plan {
     anchor: Anchor,
     replacement: String,
     warnings: Vec<Warning>,
-}
-
-fn with_key(prefix: &[SelectorStep], key: String) -> Vec<SelectorStep> {
-    let mut steps = prefix.to_vec();
-    steps.push(SelectorStep::Key(key));
-    steps
-}
-
-fn with_index(prefix: &[SelectorStep], index: usize) -> Vec<SelectorStep> {
-    let mut steps = prefix.to_vec();
-    steps.push(SelectorStep::Index(index));
-    steps
-}
-
-/// Walk `steps` from `root`, keeping the last member convention for duplicate keys.
-fn resolve_target<'a>(
-    root: &'a Node,
-    steps: &[crate::anchor::PathStep],
-    target_text: &str,
-) -> Result<Resolved<'a>> {
-    let mut current = root;
-    let mut prefix: Vec<SelectorStep> = Vec::new();
-    for (position, step) in steps.iter().enumerate() {
-        let last = position + 1 == steps.len();
-        match step {
-            crate::anchor::PathStep::Key(key) => {
-                if current.kind != NodeKind::Object {
-                    return Err(not_found(target_text, Vec::new()));
-                }
-                let found = current
-                    .children
-                    .iter()
-                    .rposition(|member| member.name.as_deref() == Some(key.as_str()));
-                match found {
-                    Some(index) => {
-                        let Some(member) = current.children.get(index) else {
-                            return Err(not_found(target_text, Vec::new()));
-                        };
-                        if last {
-                            let Some(value_node) = member.member_value() else {
-                                return Err(not_found(target_text, Vec::new()));
-                            };
-                            return Ok(Resolved::Member {
-                                node: value_node,
-                                prefix,
-                                key: key.clone(),
-                            });
-                        }
-                        let Some(value_node) = member.member_value() else {
-                            return Err(not_found(target_text, Vec::new()));
-                        };
-                        prefix.push(SelectorStep::Key(key.clone()));
-                        current = value_node;
-                    }
-                    None if last => {
-                        return Ok(Resolved::MissingKey {
-                            parent: current,
-                            prefix,
-                            key: key.clone(),
-                        });
-                    }
-                    None => return Err(not_found(target_text, sibling_candidates(current, key))),
-                }
-            }
-            crate::anchor::PathStep::Index(index) => {
-                if current.kind != NodeKind::Array {
-                    return Err(not_found(target_text, Vec::new()));
-                }
-                let len = current.children.len();
-                let resolved = if *index < 0 {
-                    len as i64 + *index
-                } else {
-                    *index
-                };
-                if resolved < 0 || resolved as usize >= len {
-                    return if last {
-                        Ok(Resolved::MissingIndex {
-                            prefix,
-                            index: resolved,
-                            len,
-                        })
-                    } else {
-                        Err(not_found(target_text, Vec::new()))
-                    };
-                }
-                let index = resolved as usize;
-                let Some(child) = current.children.get(index) else {
-                    return Err(not_found(target_text, Vec::new()));
-                };
-                if last {
-                    return Ok(Resolved::Element {
-                        index,
-                        node: child,
-                        prefix,
-                    });
-                }
-                prefix.push(SelectorStep::Index(index));
-                current = child;
-            }
-        }
-    }
-    Err(not_found(target_text, Vec::new()))
-}
-
-/// Nearest member names of an object for `E_NOT_FOUND` candidates (edit distance ≤ 2).
-fn sibling_candidates(object: &Node, key: &str) -> Vec<String> {
-    let mut candidates: Vec<String> = object
-        .children
-        .iter()
-        .filter_map(|member| member.name.as_deref())
-        .filter(|name| edit_distance(name, key) <= 2)
-        .map(str::to_string)
-        .collect();
-    candidates.sort();
-    candidates.dedup();
-    candidates.truncate(5);
-    candidates
-}
-
-/// Levenshtein distance on chars (the candidates heuristic of §17.3 `E_NOT_FOUND`).
-fn edit_distance(a: &str, b: &str) -> usize {
-    let a: Vec<char> = a.chars().collect();
-    let b: Vec<char> = b.chars().collect();
-    let mut previous: Vec<usize> = (0..=b.len()).collect();
-    let mut current = vec![0usize; b.len() + 1];
-    for (i, ca) in a.iter().enumerate() {
-        current[0] = i + 1;
-        for (j, cb) in b.iter().enumerate() {
-            let cost = usize::from(ca != cb);
-            let deletion = previous.get(j + 1).copied().unwrap_or(usize::MAX) + 1;
-            let insertion = current.get(j).copied().unwrap_or(usize::MAX) + 1;
-            let substitution = previous.get(j).copied().unwrap_or(usize::MAX) + cost;
-            current[j + 1] = deletion.min(insertion).min(substitution);
-        }
-        std::mem::swap(&mut previous, &mut current);
-    }
-    previous.get(b.len()).copied().unwrap_or(b.len())
 }
 
 fn plan_set(doc: &Document, resolved: &Resolved<'_>, value_text: String) -> Result<Plan> {
@@ -748,6 +511,9 @@ fn plan_set(doc: &Document, resolved: &Resolved<'_>, value_text: String) -> Resu
             &format!("index [{index}] (the list has {len} elements)"),
             Vec::new(),
         )),
+        Resolved::MissingChain { .. } => {
+            Err(error(ErrorCode::NotFound, "no such cell in this document"))
+        }
         Resolved::Root { .. } => Err(error(
             ErrorCode::Unsupported,
             "the document root is not a `set` target: whole-file writes are out of scope in v1",
@@ -783,6 +549,9 @@ fn plan_append(
             "+=",
         )),
         Resolved::Root { node } => plan_append_to_value(doc, node, &[], value, value_text),
+        Resolved::MissingChain { .. } => {
+            Err(error(ErrorCode::NotFound, "no such cell in this document"))
+        }
     }
 }
 
@@ -871,7 +640,7 @@ fn append_anchor(
             }],
         });
     }
-    let replacement = append_replacement(doc, array, &value_text)?;
+    let replacement = crate::range::append_array_replacement(doc, array, &value_text)?;
     Ok(Plan {
         anchor: Anchor::new(AnchorKind::ArrayAppend, selector),
         replacement,
@@ -910,6 +679,9 @@ fn plan_remove(doc: &Document, resolved: &Resolved<'_>, value: &DataValue) -> Re
             }],
         }),
         Resolved::Root { node } => plan_remove_from_value(doc, node, &[], value),
+        Resolved::MissingChain { .. } => {
+            Err(error(ErrorCode::NotFound, "no such cell in this document"))
+        }
     }
 }
 
@@ -1083,84 +855,6 @@ fn insert_entries_replacement(
         out.push_str(&format!("{comma}{}:{value_text}", json_string(key)?));
     }
     Ok(out)
-}
-
-/// The exact bytes of an appended element (the array half of the creation rule).
-fn append_replacement(doc: &Document, array: &Node, value_text: &str) -> Result<String> {
-    let bytes = doc.bytes();
-    let elements = &array.children;
-    if let Some(last) = elements.last() {
-        let tail = text_slice(bytes, ByteRange::new(last.span.end, array.span.end - 1))?;
-        if tail.contains('\n') {
-            let ending = if tail.contains("\r\n") { "\r\n" } else { "\n" };
-            let indent = indent_before(bytes, last.span.start);
-            return Ok(format!(",{ending}{indent}{value_text}"));
-        }
-        let comma_join = if elements.len() >= 2 {
-            match elements.get(elements.len() - 2) {
-                Some(previous) => {
-                    let sep =
-                        text_slice(bytes, ByteRange::new(previous.span.end, last.span.start))?;
-                    if sep.starts_with(',') {
-                        sep.to_string()
-                    } else {
-                        ",".to_string()
-                    }
-                }
-                None => ",".to_string(),
-            }
-        } else {
-            let before = text_slice(bytes, ByteRange::new(array.span.start + 1, last.span.start))?;
-            if before.contains(' ') || tail.contains(' ') {
-                ", ".to_string()
-            } else {
-                ",".to_string()
-            }
-        };
-        return Ok(format!("{comma_join}{value_text}"));
-    }
-    let inner = text_slice(
-        bytes,
-        ByteRange::new(array.span.start + 1, array.span.end - 1),
-    )?;
-    if inner.contains('\n') {
-        let ending = if inner.contains("\r\n") { "\r\n" } else { "\n" };
-        let elem_indent = format!("{}  ", indent_before(bytes, array.span.end - 1));
-        return Ok(format!("{ending}{elem_indent}{value_text}"));
-    }
-    Ok(value_text.to_string())
-}
-
-/// The indentation of the line `pos` falls on: the spaces/tabs between the previous line break
-/// and `pos`, or empty when the token is not at the start of a line's whitespace run.
-fn indent_before(bytes: &[u8], pos: usize) -> &str {
-    let mut start = pos;
-    while start > 0 && matches!(bytes.get(start - 1), Some(b' ' | b'\t')) {
-        start -= 1;
-    }
-    if start == 0 || bytes.get(start - 1) == Some(&b'\n') {
-        text_slice(bytes, ByteRange::new(start, pos)).unwrap_or("")
-    } else {
-        ""
-    }
-}
-
-/// A slice of the document bytes as `&str` (the document is UTF-8 by construction).
-fn text_slice(bytes: &[u8], range: ByteRange) -> Result<&str> {
-    let slice = range.slice(bytes).ok_or_else(|| {
-        validation(format!(
-            "byte range {}..{} is out of bounds for {} bytes",
-            range.start,
-            range.end,
-            bytes.len()
-        ))
-    })?;
-    std::str::from_utf8(slice).map_err(|_| {
-        validation(format!(
-            "bytes {}..{} are not UTF-8",
-            range.start, range.end
-        ))
-    })
 }
 
 /// The compact JSON serialisation of a value (the exact replacement bytes of `set`).
