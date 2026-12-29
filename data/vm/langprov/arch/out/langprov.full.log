@@ -1,0 +1,57 @@
+== lang provision start 2026-12-29T14:02:14Z owner=pacman
+$ pacman -Syy
+--- step 1
+:: Synchronizing package databases...
+ core downloading...
+ extra downloading...
+ alarm downloading...
+ aur downloading...
+rc=0
+$ pacman -S --needed --noconfirm base-devel rust go nodejs npm python shellcheck
+--- step 2
+warning: base-devel-1-2 is up to date -- skipping
+warning: rust-1:1.101.0-1 is up to date -- skipping
+warning: go-2:1.27.5-1 is up to date -- skipping
+warning: nodejs-26.15.1-1 is up to date -- skipping
+warning: npm-12.2.3-1 is up to date -- skipping
+warning: python-3.14.10-1 is up to date -- skipping
+error: target not found: shellcheck
+rc=1
+-- batch failed; installing one by one
+$ pacman -S --needed --noconfirm base-devel
+--- step 3
+warning: base-devel-1-2 is up to date -- skipping
+ there is nothing to do
+rc=0
+$ pacman -S --needed --noconfirm rust
+--- step 4
+warning: rust-1:1.101.0-1 is up to date -- skipping
+ there is nothing to do
+rc=0
+$ pacman -S --needed --noconfirm go
+--- step 5
+warning: go-2:1.27.5-1 is up to date -- skipping
+ there is nothing to do
+rc=0
+$ pacman -S --needed --noconfirm nodejs
+--- step 6
+warning: nodejs-26.15.1-1 is up to date -- skipping
+ there is nothing to do
+rc=0
+$ pacman -S --needed --noconfirm npm
+--- step 7
+warning: npm-12.2.3-1 is up to date -- skipping
+ there is nothing to do
+rc=0
+$ pacman -S --needed --noconfirm python
+--- step 8
+warning: python-3.14.10-1 is up to date -- skipping
+ there is nothing to do
+rc=0
+$ pacman -S --needed --noconfirm shellcheck
+--- step 9
+error: target not found: shellcheck
+rc=1
+-- absent (install failed): shellcheck
+-- ONLY_REQUIRED=1: optional language batch skipped
+== lang provision done: 15 present / 46 absent

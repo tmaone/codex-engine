@@ -1,0 +1,3 @@
+== lang provision start 2026-12-29T12:58:33Z owner=zypper
+-- ONLY_REQUIRED=1: optional language batch skipped
+== lang provision done: 16 present / 45 absent

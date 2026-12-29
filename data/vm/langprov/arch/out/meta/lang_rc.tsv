@@ -1,0 +1,9 @@
+1	rc=0	pacman -Syy
+2	rc=1	pacman -S --needed --noconfirm base-devel rust go nodejs npm python shellcheck
+3	rc=0	pacman -S --needed --noconfirm base-devel
+4	rc=0	pacman -S --needed --noconfirm rust
+5	rc=0	pacman -S --needed --noconfirm go
+6	rc=0	pacman -S --needed --noconfirm nodejs
+7	rc=0	pacman -S --needed --noconfirm npm
+8	rc=0	pacman -S --needed --noconfirm python
+9	rc=1	pacman -S --needed --noconfirm shellcheck

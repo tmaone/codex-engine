@@ -21,8 +21,12 @@ d = json.load(open(dl)); f = d["families"][fam]; langs = d["languages"]
 open(os.path.join(stage, "lang_required.txt"), "w").write("\n".join(f.get("required") or []) + "\n")
 open(os.path.join(stage, "lang_optional.txt"), "w").write("\n".join(f.get("optional") or []) + "\n")
 rows = []
+seen = set()
 for lid, info in langs.items():
     for t in info.get("tools", []) + info.get("managers", []):
+        if (lid, t) in seen:
+            continue
+        seen.add((lid, t))
         rows.append("%s\t%s" % (lid, t))
 open(os.path.join(stage, "lang_tools.txt"), "w").write("\n".join(rows) + "\n")
 open(os.path.join(stage, "cfg_lang.env"), "w").write(
@@ -41,7 +45,7 @@ if [ -f "$STAGE/out/meta/langprov_finished" ] && [ "${FORCE_LANG:-0}" != 1 ]; th
   echo "-- languages already provisioned (host record present; FORCE_LANG=1 to re-run)"
 else
   vm_sudo rm -rf "$VM_OUT.langprov"
-  vm_sudo env OUT="$VM_OUT.langprov" HARVEST_DIR="$VM_WORK" OWNER="$OWNER" sh "$VM_WORK/in_vm_provision_langs.sh" \
+  vm_sudo env OUT="$VM_OUT.langprov" HARVEST_DIR="$VM_WORK" OWNER="$OWNER" ONLY_REQUIRED="${ONLY_REQUIRED:-0}" sh "$VM_WORK/in_vm_provision_langs.sh" \
     2>&1 | tee "$STAGE/langprov.log" | tail -20
   rm -rf "$STAGE/out"
   mkdir -p "$STAGE/out/meta"
@@ -49,6 +53,10 @@ else
     vm_sudo cat "$VM_OUT.langprov/meta/dev_langs.tsv" >"$STAGE/out/meta/dev_langs.tsv"
   fi
   vm_sudo cat "$VM_OUT.langprov/meta/langprov_finished" >"$STAGE/out/meta/langprov_finished" 2>/dev/null || true
+  for f in lang_commands.tsv lang_rc.tsv; do
+    vm_sudo cat "$VM_OUT.langprov/meta/$f" >"$STAGE/out/meta/$f" 2>/dev/null || true
+  done
+  vm_sudo cat "$VM_OUT.langprov/langprov.log" >"$STAGE/out/langprov.full.log" 2>/dev/null || true
   vm_sudo rm -rf "$VM_OUT.langprov"
 fi
 echo "-- dev_langs.tsv: $(wc -l <"$STAGE/out/meta/dev_langs.tsv" 2>/dev/null || echo 0) rows ($(grep -c 'present$' "$STAGE/out/meta/dev_langs.tsv" 2>/dev/null || echo 0) present)"

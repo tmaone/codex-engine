@@ -1,0 +1,12 @@
+gcc
+gcc-c++
+make
+cmake
+ninja
+rust
+cargo
+go
+nodejs
+npm
+python3
+shellcheck

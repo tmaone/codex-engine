@@ -1,0 +1,7 @@
+base-devel
+rust
+go
+nodejs
+npm
+python
+shellcheck

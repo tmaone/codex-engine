@@ -1,0 +1,61 @@
+c	gcc	/usr/bin/gcc	gcc (Alpine 15.2.0) 15.2.0	present
+c	g++	/usr/bin/g++	g++ (Alpine 15.2.0) 15.2.0	present
+c	make	/usr/bin/make	GNU Make 4.4.1	present
+c	cmake	/usr/bin/cmake	cmake version 4.2.3	present
+c	ninja	-	-	absent
+cpp	g++	/usr/bin/g++	g++ (Alpine 15.2.0) 15.2.0	present
+rust	rustc	/usr/bin/rustc	rustc 1.96.1 (31fca3adb 2026-06-26) (Alpine Linux Rust 1.96.1-r0)	present
+rust	cargo	/usr/bin/cargo	cargo 1.96.1 (356927216 2026-06-26) (Alpine Linux Rust 1.96.1-r0)	present
+rust	rustup	-	-	absent
+python	python3	/usr/bin/python3	Python 3.14.10	present
+python	uv	-	-	absent
+python	pip	-	-	absent
+js	node	/usr/bin/node	v24.24.0	present
+js	pnpm	-	-	absent
+js	npm	/usr/bin/npm	11.12.1	present
+ts	node	/usr/bin/node	v24.24.0	present
+ts	pnpm	-	-	absent
+go	go	/usr/bin/go	go version go1.26.12 linux/arm64	present
+java	javac	-	-	absent
+java	java	-	-	absent
+java	maven	-	-	absent
+java	gradle	-	-	absent
+csharp	dotnet	-	-	absent
+csharp	nuget	-	-	absent
+ruby	ruby	-	-	absent
+ruby	bundler	-	-	absent
+ruby	gem	-	-	absent
+php	php	-	-	absent
+php	composer	-	-	absent
+swift	swiftc	-	-	absent
+swift	swift	-	-	absent
+kotlin	kotlinc	-	-	absent
+kotlin	gradle	-	-	absent
+dart	dart	-	-	absent
+dart	pub	-	-	absent
+shell	sh	/bin/sh	sh	present
+shell	bash	/bin/bash	/bin/ash: bad option '--version'	present
+shell	zsh	-	-	absent
+r	R	-	-	absent
+julia	julia	-	-	absent
+julia	Pkg	-	-	absent
+elixir	elixir	-	-	absent
+elixir	mix	-	-	absent
+elixir	hex	-	-	absent
+erlang	erl	-	-	absent
+haskell	ghc	-	-	absent
+haskell	cabal	-	-	absent
+lua	lua	-	-	absent
+lua	luarocks	-	-	absent
+zig	zig	-	-	absent
+perl	perl	-	-	absent
+perl	cpanm	-	-	absent
+scala	scala	-	-	absent
+scala	scalac	-	-	absent
+scala	coursier	-	-	absent
+clojure	clojure	-	-	absent
+clojure	deps	-	-	absent
+ocaml	ocaml	-	-	absent
+ocaml	opam	-	-	absent
+fortran	gfortran	-	-	absent
+solidity	solc	-	-	absent

@@ -1,0 +1,3 @@
+== lang provision start 2026-12-29T13:55:52Z owner=dpkg
+-- ONLY_REQUIRED=1: optional language batch skipped
+== lang provision done: 18 present / 46 absent

@@ -1,0 +1,12 @@
+build-base
+gcc
+g++
+make
+cmake
+rust
+cargo
+go
+nodejs
+npm
+python3
+shellcheck

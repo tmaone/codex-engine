@@ -1,0 +1,5 @@
+== lang provision start 2026-12-29T14:02:14Z owner=pacman
+-- batch failed; installing one by one
+-- absent (install failed): shellcheck
+-- ONLY_REQUIRED=1: optional language batch skipped
+== lang provision done: 15 present / 46 absent

@@ -1,0 +1,16 @@
+openjdk21
+ruby
+php83
+php83-composer
+R
+elixir
+erlang
+ghc
+cabal-install
+lua5.4
+perl
+gfortran
+shfmt
+maven
+gradle
+luarocks

@@ -1,0 +1,64 @@
+c	gcc	/usr/bin/gcc	gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0	present
+c	g++	/usr/bin/g++	g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0	present
+c	make	/usr/bin/make	GNU Make 4.4.1	present
+c	cmake	/usr/bin/cmake	cmake version 4.2.3	present
+c	ninja	-	-	absent
+cpp	g++	/usr/bin/g++	g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0	present
+rust	rustc	/usr/bin/rustc	rustc 1.93.1 (01f6ddf75 2026-02-11) (built from a source tarball)	present
+rust	cargo	/usr/bin/cargo	cargo 1.93.1 (083ac5135 2025-12-15) (built from a source tarball)	present
+rust	rustup	-	-	absent
+rust	cargo	/usr/bin/cargo	cargo 1.93.1 (083ac5135 2025-12-15) (built from a source tarball)	present
+python	python3	/usr/bin/python3	Python 3.14.4	present
+python	uv	-	-	absent
+python	pip	/usr/bin/pip	pip 25.1.1 from /usr/lib/python3/dist-packages/pip (python 3.14)	present
+js	node	/usr/bin/node	v22.22.1	present
+js	pnpm	-	-	absent
+js	npm	/usr/bin/npm	9.2.0	present
+ts	node	/usr/bin/node	v22.22.1	present
+ts	pnpm	-	-	absent
+go	go	/usr/bin/go	flag provided but not defined: -version	present
+go	go	/usr/bin/go	flag provided but not defined: -version	present
+java	javac	-	-	absent
+java	java	-	-	absent
+java	maven	-	-	absent
+java	gradle	-	-	absent
+csharp	dotnet	-	-	absent
+csharp	nuget	-	-	absent
+ruby	ruby	-	-	absent
+ruby	bundler	-	-	absent
+ruby	gem	-	-	absent
+php	php	-	-	absent
+php	composer	-	-	absent
+swift	swiftc	-	-	absent
+swift	swift	-	-	absent
+kotlin	kotlinc	-	-	absent
+kotlin	gradle	-	-	absent
+dart	dart	-	-	absent
+dart	pub	-	-	absent
+shell	sh	/usr/bin/sh	sh: 0: Illegal option --	present
+shell	bash	/usr/bin/bash	GNU bash, version 5.3.9(1)-release (aarch64-unknown-linux-gnu)	present
+shell	zsh	-	-	absent
+r	R	-	-	absent
+r	R	-	-	absent
+julia	julia	-	-	absent
+julia	Pkg	-	-	absent
+elixir	elixir	-	-	absent
+elixir	mix	-	-	absent
+elixir	hex	-	-	absent
+erlang	erl	-	-	absent
+haskell	ghc	-	-	absent
+haskell	cabal	-	-	absent
+lua	lua	-	-	absent
+lua	luarocks	-	-	absent
+zig	zig	-	-	absent
+perl	perl	/usr/bin/perl		present
+perl	cpanm	-	-	absent
+scala	scala	-	-	absent
+scala	scalac	-	-	absent
+scala	coursier	-	-	absent
+clojure	clojure	-	-	absent
+clojure	deps	-	-	absent
+ocaml	ocaml	-	-	absent
+ocaml	opam	-	-	absent
+fortran	gfortran	-	-	absent
+solidity	solc	-	-	absent

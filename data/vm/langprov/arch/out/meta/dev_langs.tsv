@@ -1,0 +1,61 @@
+c	gcc	/usr/bin/gcc	gcc (GCC) 16.1.1 20260430	present
+c	g++	/usr/bin/g++	g++ (GCC) 16.1.1 20260430	present
+c	make	/usr/bin/make	GNU Make 4.4.1	present
+c	cmake	/usr/bin/cmake	cmake version 4.5.2	present
+c	ninja	-	-	absent
+cpp	g++	/usr/bin/g++	g++ (GCC) 16.1.1 20260430	present
+rust	rustc	/usr/bin/rustc	rustc 1.101.0 (4fe83d837 2026-12-22) (Arch Linux rust 1:1.101.0-1)	present
+rust	cargo	/usr/bin/cargo	cargo 1.101.0 (6b5fa4792 2026-12-16) (Arch Linux rust 1:1.101.0-1)	present
+rust	rustup	-	-	absent
+python	python3	/usr/bin/python3	Python 3.14.10	present
+python	uv	-	-	absent
+python	pip	-	-	absent
+js	node	/usr/bin/node	v26.15.1	present
+js	pnpm	-	-	absent
+js	npm	/usr/bin/npm	12.2.3	present
+ts	node	/usr/bin/node	v26.15.1	present
+ts	pnpm	-	-	absent
+go	go	/usr/bin/go	go version go1.27.5-X:nodwarf5 linux/arm64	present
+java	javac	-	-	absent
+java	java	-	-	absent
+java	maven	-	-	absent
+java	gradle	-	-	absent
+csharp	dotnet	-	-	absent
+csharp	nuget	-	-	absent
+ruby	ruby	-	-	absent
+ruby	bundler	-	-	absent
+ruby	gem	-	-	absent
+php	php	-	-	absent
+php	composer	-	-	absent
+swift	swiftc	-	-	absent
+swift	swift	-	-	absent
+kotlin	kotlinc	-	-	absent
+kotlin	gradle	-	-	absent
+dart	dart	-	-	absent
+dart	pub	-	-	absent
+shell	sh	/usr/bin/sh	sh	present
+shell	bash	/usr/bin/bash	GNU bash, version 5.3.20(1)-release (aarch64-unknown-linux-gnu)	present
+shell	zsh	-	-	absent
+r	R	-	-	absent
+julia	julia	-	-	absent
+julia	Pkg	-	-	absent
+elixir	elixir	-	-	absent
+elixir	mix	-	-	absent
+elixir	hex	-	-	absent
+erlang	erl	-	-	absent
+haskell	ghc	-	-	absent
+haskell	cabal	-	-	absent
+lua	lua	-	-	absent
+lua	luarocks	-	-	absent
+zig	zig	-	-	absent
+perl	perl	/usr/bin/perl		present
+perl	cpanm	-	-	absent
+scala	scala	-	-	absent
+scala	scalac	-	-	absent
+scala	coursier	-	-	absent
+clojure	clojure	-	-	absent
+clojure	deps	-	-	absent
+ocaml	ocaml	-	-	absent
+ocaml	opam	-	-	absent
+fortran	gfortran	-	-	absent
+solidity	solc	-	-	absent
