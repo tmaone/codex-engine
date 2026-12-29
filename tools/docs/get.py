@@ -12,6 +12,12 @@ ap.add_argument('target')
 ap.add_argument('--path', action='store_true')
 a = ap.parse_args()
 t = a.target.lstrip('§').strip()
+m = re.match(r'^((?:R|D|Q|NFR))0+(\d+)$', t)
+if m:
+    t = m.group(1) + m.group(2)
+m = re.match(r'^SR-?0*(\d+)$', t)
+if m:
+    t = 'SR-%02d' % int(m.group(1))
 
 mf = json.loads((SPEC / 'manifest.json').read_text())
 secs = mf['sections']
