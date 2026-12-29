@@ -673,7 +673,27 @@ capabilities applicable to `ctx.loc`, listed and marked `context`; `cd sys.devic
 `cd /path`, `cd ~`, `cd fs."…"` all set the same cursor; `pwd` reads `ctx.cwd`. Interactive only
 (§7.10 round-14 rule) — scripts stay rooted. `ls --all` shows gated/conflict/ghosted (§Q104).
 
-**Status.** open — awaiting the owner's confirmation of the cursor model and the names.
+**Owner's follow-up (2026-12-28).** Likes the complements; unsure about aliasing for now; wants
+**trees rendered in the workspace**, **sub-tree nodes collapsing into elements that give a rough idea
+what lies inside the sub-tree**; graphs promoted in the workspace but not exaggeratedly — expected,
+adequate information, expandable if wanted; aesthetically in line with the workspace philosophy; the
+prompt prefix: the right arrow may be confused with redirects → **one glyph for graph, one for fs**,
+and the combined case reflected in the workspace adequately; cwd/fs already there, the graph was
+missing.
+
+**Proposal (parent, 2026-12-28).** Two glyphs added to §21.13.2: **graph location `▦`** (ascii `g`),
+**fs location `▸`** (ascii `f`); prompt `▦ sys.devices ❯` / `▸ ~/codex-engine ❯`; combined
+`▦ sys.devices · ▸ ~/codex-engine ❯` (active location first, the other dim); echo line of §21.15 uses
+the same prefix. View pane = tree of the location (header `▦ sys.devices · 6 children [live ●]`),
+rows: branch `├─ └─ │`, collapse `›`/`v`, kind glyph `●` dir/node `○` leaf, `◇` unmanaged, `◌` stale;
+collapsed row carries a one-line summary of the subtree (count + kind mix + 1–2 names, from a cached
+aggregate, no full walk) — e.g. `› net.ports  6 ports · 2 hardware`; expand `→`/`Space`, enter
+`Enter` (sets `ctx.loc`); flat `ls --style=table|long|tree|json` is the same listing as presenters;
+top-bar place cluster gains the graph location segment when set; per §21.13: glyphs only from the
+table, one annotation column, facets/claims/tier in the preview not in rows.
+
+**Status.** open — awaiting the owner's confirmation of the glyph pair, the collapsed-summary
+content, and the Enter/Space split.
 
 ---
 
