@@ -215,3 +215,90 @@ So the 250 MB per-scope budget (2-R89) holds for one family with room; the super
    (the rule D217 says rebuildable; the number "cold rebuild time" is not measured yet)
 5. Rolling distros: pin to a dated snapshot ("arch 2026-12-26") and refresh weekly, or treat as
    nearest-family?
+
+## 11. Addendum — owner input 2026-12-29 and the measurements it prompted
+
+### 11.1 Owner decisions
+
+1. **amd64**: after the first version implementation.
+2. **Two platform packs, not nine**: **darwin** (macOS) and **linux** (the union over the accounted
+   Linux families). Default at install = the host's platform (darwin kernel → darwin pack, linux
+   kernel → linux pack); the other platform on request (ssh/container management); superpack = both.
+   "Similar or alike utilities and kernels are expected in the linux family" — the Linux pack
+   presupposes any of the accounted families, with per-family variants inside.
+3. **Vectors**: open — options below.
+4. **Prebuilt deterministic ledger**: leaning yes if measured — pros and cons below.
+5. **Cadence and local rebuild**: we cannot track every Linux family release. Seed rebuilt at
+   intervals; a host ahead of the seed (after an OS upgrade) can run a **local rebuild** on its
+   own and stay functional; when a new seed arrives it is transparently absorbed; invalidation goes
+   through the same capture logic.
+
+### 11.2 Measurements (2026-12-29)
+
+**Cross-family overlap.** Linux card sets: 10,311 program instances across 8 families → **4,695
+distinct programs**; in all 8 families **234**; union ∩ macOS **368**; macOS alone 1,566. Card
+contents are family-specific (same program, different sha: `sort` ubuntu 148,393 vs fedora 133,295
+vs macOS 253,056 bytes) → the Linux pack is a **variant store** (canonical variant + per-family
+overrides), not a byte-dedupe: exact file dedupe across families is 0 % on docs (399.9 MB /
+72,757 files, all unique), docs-dev (583.1 MB / 102,243, all unique) and cards (2,159 MB unique).
+Keeping one canonical variant per program: cards 1,941.6 MB → **784.7 MB** (largest-variant) —
+a 2.5× saving over the 8-family sum. Linux derived payload estimate: 3,067 MB raw → **~210 MB
+compressed**; darwin ≈ 389 MB raw → **~40 MB compressed**. The 250 MB per-scope budget holds
+for the Linux pack.
+
+**Ledger rebuild cost** (measured): 59,454 claims (tldr) → **1.0 s** end-to-end (parse 0.47 s,
+insert 0.34 s, 6 indexes 0.19 s), 31 MB db; linear extrapolation to 2.6 M claims **≈ 45 s
+single-core** (10–15 s if partitioned). **Byte-identical rebuilds** confirmed (two builds → same
+sha256 with the same SQLite version and insertion order). zstd -19 ratio of the db: **6.5×**
+(31 MB → 4.8 MB).
+
+**Vectors**: `emb/idx` holds *candidate* model npz files (bge-small 62 MB, granite-97m 62 MB,
+jina-v5-nano 47 MB, qwen3 51 MB, gte-modernbert 39 MB, harrier-270m 32 MB, embeddinggemma 150 MB)
+plus per-model slice files; the chosen model's vector set is 30–60 MB, not 444 MB (that is all
+candidates together). `units.jsonl.gz` 24 MB; models 5.1 GB (never shipped).
+
+### 11.3 Vectors — the options (item 3)
+
+| option | cost | pros | cons |
+|---|---|---|---|
+| **A** ship chosen model's float32 npz (40–60 MB) | ~5 % of pack | instant; no model at install | larger; float32; one model pinned |
+| **B** ship **int8-quantised** vectors (~10–15 MB) | tiny | instant, deterministic, no model; quality loss ~1–2 % recall (measure) | needs a calibration pass; re-quantise per model change |
+| **C** rebuild at init from `units.jsonl.gz` + model fetch | 0 in pack | smallest pack; follows the model the user chose | model download (~100–300 MB), CPU compute minutes, needs network/GPU not required but slow first start |
+| **D** build at CI, ship both vectors and index | ~+15–25 MB | fastest start | pinned to one model until rebuild |
+
+**Suggestion**: **B** (int8 vectors of the chosen model in the platform pack's `index/`, with the
+model id + quantisation parameters recorded in the manifest) — it keeps the ≤ 80 ms cold start,
+needs no model at install, and stays tiny; keep **C** as the fallback for a user who wants a
+different embedding model. Decision still needs one measurement (recall after int8).
+
+### 11.4 Prebuilt ledger.db vs rebuild at install (item 4)
+
+| | ship prebuilt `ledger.db` | rebuild at install from JSONL |
+|---|---|---|
+| start | instant (index ready) | ~45 s single-core (10–15 s partitioned), once |
+| pack size | db compresses 6.5× (1.79 GB → ~275 MB for all; per platform smaller) + JSONL text (needed for values, ~11×) | only JSONL (~450 MB all families, ~10×) |
+| determinism | byte-identical across rebuilds (measured) with the same SQLite version | same — rebuild with the same version gives the same bytes |
+| risk | two representations to keep in sync; schema version bump = rebuild | sqlite version at install differs → different bytes but same queries (sha not comparable) |
+| fit to rule D217 | the db is a **cache**: verified against manifest sha, rebuildable | pure rebuildable |
+
+**Recommendation**: **ship prebuilt deterministic `ledger.db` in the platform pack as a verified
+cache** (sha in manifest; `seed verify` checks it; a mismatch → rebuild from JSONL), keep the JSONL
+record layer in the pack, and the rebuild path as first-class. On host, queries ATTACH the
+read-only base with the writable `overlay.db`.
+
+### 11.5 Local rebuild, absorption and invalidation (item 5)
+
+Rules (also in protocol 35 §13):
+
+- **`seed refresh`** — detect drift (package versions changed, unknown binaries, page version
+  differ) → run the same capture/produce logic on the host → write items to `overlay/` tagged
+  `host-local` with evidence (package version, command, argv, stdout hash, timestamp). The pack
+  is never modified. Queries: base `ledger.db` ATTACH `overlay.db` (UNION).
+- **Absorption** of a new pack revision: equal by hash → drop duplicate (keep provenance); now
+  covered by base → mark `absorbed`; disagree → keep host observation as newer evidence + record
+  a conflict group; base revisions current+previous kept; verify failure → rollback.
+- **Invalidation** goes through the same capture logic: recorded as `superseded` with evidence,
+  never deleted. Precedence: T2/T3 host observations over family T1 for observed state; newer
+  package version's T1 over older; family T7 stays `alternate`.
+- **Cadence**: seed rebuilt at intervals; core system components assumed stable; a host ahead of
+  the seed is functional through local rebuild until the next seed absorbs it.

@@ -22,25 +22,26 @@ reproducible here for every host's seed too.
 
 ---
 
-## 1. Definitions — one accounted universe, four pack scopes
+## 1. Definitions — one accounted universe, platform pack scopes (2-R93 amendment 2026-12-29)
 
 | Term | Definition |
 |---|---|
 | **accounted universe** | everything the system has accounted for: all landscapes (baseline, container, development, package-manager, OS-services), all hosts and families (macOS + the 8 Linux families), all programs, all development toolchains, all systems (51 classes), all packages, all capabilities, docs, claims, lingual assets, routines and mechanics. Nothing excluded (§2). |
 | **seed** | the packed, content-addressed, read-only form of the accounted universe for one scope: the material a daemon, user, agent or TUI reads at runtime **without a harvest, a produce or a model**. A derived view: every seed byte traces to a claim (or to a declared recipe) — the seed is never a new truth. |
 | **seed pack** | one distributable unit: `seed-<scope>-<revision>.tar.zst` + `manifest.json` + `manifest.sig` (§3). The unit of fetch, integrity, cache and mount. |
-| **family pack** | scope `family` — the universe of one family (distro/version/arch: `ubuntu-26.04-arm64`, `macos-27.3-arm64`). The base layer. |
-| **host pack** | scope `host` — a family pack + **host overlay**: this concrete host's kernel availabilities, knob/config deltas and observed state (T3). |
-| **superpack** | scope `all` (`[all]`) — everything accounted for: every family, host overlay, landscape, program, development toolchain, system, package; plus the cross-family layers (equivalents, capability layer, lexicons, routines, macros, mechanics). One fetch = the whole universe; a "linux superpack" is the superpack read for the Linux families. |
+| **platform pack** | scope `darwin` or `linux` (owner, 2026-12-29, 2-R93 §11). **`darwin`** = the macOS family's universe (macos-27.3-arm64 today, amd64 after v1). **`linux`** = the union over the accounted Linux families (8 today): every program/doc stored once as the **canonical variant** plus per-family override records where it differs (measured: 4,695 distinct programs across 10,311 family instances; one-variant-only 785 MB vs 1,942 MB raw cards). The host's platform pack is fetched by default; the other platform is fetched on request (ssh / containers / cross-platform management). A Linux pack is valid for any of the accounted Linux families; the host overlay selects its family variant. |
+| **host overlay** | scope `host` — this concrete host's layer over its platform pack: the installed set (selection), kernel availabilities, T2 readings, T3 observed state, probe runs, and any **local rebuild** items (tagged `host-local`). Read/write; the platform pack stays read-only. |
+| **superpack** | scope `all` — darwin + linux (+ the cross-family/platform layers: equivalents, capability layer, lexicons, routines, macros, mechanics). One download for a user who manages hosts of both platforms. |
 | **component / delta pack** | optional overlay: a lingual release, a new capability census, a batch of knob deltas; references its base by digest. |
 | **seed revision** | `seedrev` = `seed_schema` + `revision` + `requires` (feature set, §8). The compatibility unit. |
 | **seed cache** | the extracted, read-only directory `data/seed/<scope>/<revision>/`; regenerated from the pack, disposable, never the truth. |
 | **mechanics** | the scripts and command templates packed into the seed (adapters, harvesters, verification, execution forms) so the same thing can be done on another host. |
 
-**Scope lattice.** `family ⊂ host`; `family ⊂ all`; `all = union(families) + cross-family layers`.
-A scope resolves its layers in order — universe → family → host → delta — and a later layer never
-silently overrides an earlier one: a disagreement is a conflict group and follows the conflict rule
-(protocol 28 §12).
+**Scope lattice.** `platform ⊂ all`; `host overlay ⊂ host view`; `all = darwin + linux`.
+A scope resolves its layers in order — universe → platform pack → host overlay → delta — and a later
+layer never silently overrides an earlier one: a disagreement is a conflict group and follows the
+conflict rule (protocol 28 §12). Default at install: the host's platform (darwin kernel → `darwin`,
+linux kernel → `linux`); the other platform is requested explicitly.
 
 ---
 
@@ -81,7 +82,7 @@ seed-<scope>-<revision>.tar.zst
   store/                 cards docs claims cap lingual text graph routines surface packages params obs mechanics
 ```
 
-**Manifest** (schema `seed-manifest/0.1`): `seed_schema`, `scope` (`family|host|all|delta`),
+**Manifest** (schema `seed-manifest/0.1`): `seed_schema`, `scope` (`darwin|linux|host|all|delta`),
 `family`, `host`, `revision`, `built_at`, `builder` {version, commit}, `layers[]` {scope, revision,
 sha256}, `files[]` {path, sha256, bytes}, `chunks[]` {sha256, bytes, refs}, `counts` per store,
 `licence_expression` + `licence_summary` (text claims by licence and mode), `requires[]` (features,
@@ -347,3 +348,34 @@ Proposed, none written yet: `seed/build.py`, `seed/pack.py`, `seed/verify.py`, `
 and the lingual holdout answered from the seed equal the answers from the stores); a Linux native
 build reproducing a macOS-built family pack's digest. Workstream in the plan: Sprint A (builder,
 pack format, publishing: A11–A12), Sprint B (format/compat studies: B8; CR-007, R2B-001).
+
+
+## 13. Local rebuild and seed absorption (owner, 2026-12-29)
+
+The seed is a base, never a gate: a host must stay current after an OS upgrade even when no new
+seed revision has been published yet.
+
+**Local rebuild.** `codex-engine seed refresh` (or the daemon on drift) detects what the platform
+pack does not cover or no longer matches — package versions changed, new binaries on PATH, a page
+whose version differs — and runs the **same capture/produce logic** the seed builder uses, on the
+host: capture (`--help`, man, completions), build cards, extract claims, update the graph edges
+for the installed set. Items are written to the host overlay, tagged `host-local`, with evidence
+(package version, command, argv, stdout hash, timestamp). The read-only platform pack is never
+modified. Queries see `ledger.db` (base, read-only) ATTACHed with `overlay.db` (writable), unioned.
+
+**Absorption of a new seed revision.** When a new platform pack revision is mounted:
+1. items equal by content hash → drop the host-local duplicate, keep provenance;
+2. items now covered by the base → mark `absorbed` (host-local retired, base wins);
+3. items that disagree (base value ≠ host observation) → keep the host observation as the newer
+evidence in the overlay, record the conflict group (protocol 28 §12), never silently discard;
+4. base revisions: current + previous kept; a failed verify rolls back.
+
+**Invalidation.** A claim invalidated by host evidence enters the same capture logic as any other
+capture: it is recorded as `superseded` with evidence, not deleted. Precedence: T2/T3 host
+observations outrank family T1 for observed state; a newer package version's T1 outranks an older
+one; family T7 stays `alternate`.
+
+**Cadence.** We do not follow every Linux family release: packs are rebuilt at intervals (and on
+the first point release / rolling snapshot of a family); core system components are assumed stable
+(they enable, rarely invalidate); a host ahead of the pack runs local rebuild until the next seed
+absorbs it.
