@@ -26,6 +26,12 @@ iterations; the software version starts at M0.
   `universal` plane; §8.7/§8.14 the list vocabulary; §21.8 validation colours (five states, P1) and §21.15 the two-gutter transcript + `gutter.time`.
 - **`docs/3-implementation/SR-REGISTER.md`** — SR-01…SR-07 marked folded; SR-03 section restored.
 
+## [3.10] — 2026-12-28 — prompt synthesis (SR-08, 2-R88, protocol 37)
+
+- **`docs/2-research/2-R88-prompt-synthesis.md`** — 13 fan-out angles (~250 results) + 3 primary pages: instruction hierarchy is a hint not a guarantee; context is a budget (lost-in-the-middle, context rot); constrained decoding leaves semantic failure (constraint tax on sub-3B: valid 100 % but accuracy 19.7 → 11.0 %); spotlighting >50 % → <2 % but the gate is the boundary; format spread up to 76 pp on small models; reasoning effort high/xhigh, ultra optional; prompt optimisers break unscored contracts (citation validity −10.7…41.6 pp).
+- **`docs/3-implementation/37-prompt-synthesis-protocol.md`** (v0.1) — PromptPlan record, ten blocks, precedence, modes registry (six), sources + citation ids, budgets, contracts, security, versions, gate, ladder, user-visible, interface.
+- **`docs/1-specification/codex-engine-spec-v3.10.md`** — Edition 3.10: new §35 Prompt synthesis; §32.8 optional ultra rung with reasoning high/xhigh; §22.2 prompt plan record; §31.13.6 points to the §35 hints block.
+
 ## [unreleased] — graph protocol + deterministic prototype (step F1)
 
 - **`docs/3-implementation/24-program-graph-protocol.md`** (v0.1) — ProgramGraph design: node types

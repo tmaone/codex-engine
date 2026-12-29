@@ -50,6 +50,7 @@ consolidated report, §1.4).
 | `34-capability-accounting-protocol.md` | capability accounting (v0.1 + built instances): the capability record, the level facet L0–L3, per-landscape derivation, the census, the operation matrix, routine binding |
 | `35-seed-universe-protocol.md` | seed universe: seed pack format, the family/host/`all`/superpack set, install-time fetch and verification |
 | `36-learned-compositions-protocol.md` | learned compositions (v0.1, folded in v3.8 as §31.13): the `comp` record, captured context signature, seven dispositions (no learned allow), labels/witnesses, lifecycle, consultation block k ≤ 3, evaluation |
+| `37-prompt-synthesis-protocol.md` | prompt synthesis (v0.1, folded in v3.10 as §35): PromptPlan record, ten blocks, precedence, six modes, budgets, contracts, security, versions, gate, ladder, user-visible |
 | `2-10-implementation-research-report.md` | consolidated research report: roadmap items, one section per `2-R<n>`, annexes |
 | `../2-research/2-R<n>-<slug>.md` | per-item report: research question, elaboration, background, fan-out findings, try-outs and evaluation, observations, suggestions, conclusion, sources |
 | `../2-research/data/` | raw probes and provider output |

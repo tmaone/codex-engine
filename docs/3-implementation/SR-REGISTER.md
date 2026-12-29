@@ -642,7 +642,7 @@ utilised; the ladder stands at 0.8B light (provisional) / **2B standard** / **4B
 stable assumption) with reasoning levels **high / extra-high (max)** where available; ultra is used
 when its availability can be estimated. Research to follow: deep fan-out.
 
-**Status.** open — agreed scope; deep research round (2-R88) next, then protocol 37 + §35.
+**Status.** folded in v3.10 — §35 Prompt synthesis (six modes, ten blocks, budgets, contracts, gate); §32.8 ladder ultra optional + reasoning high/xhigh; §22.2 prompt record. Research `2-R88`, protocol 37 v0.1. Open decisions listed in §35.11 (budgets to measure, preamble v0, store_full default).
 
 ---
 
