@@ -585,6 +585,56 @@ either order; string bridges `split`/`join`/`lines`.
 
 ---
 
+## SR-08 — Prompt synthesis engine (draft · open; consultation given 2026-12-28)
+
+**Owner's words (summary, verbatim fragments).** "first class citizen, main feature and enabler … the
+mechanics and mechanisms for prompt synthesis … a mechanism that depending on different characteristics,
+functions, contexts, criteria in general, shall be able to synthesize prompts from all available sources —
+mainly graph-drawn but also learnings-drawn, grounded-drawn, acquiring-drawn and virtually everything
+drawn … including chains, chain synthesis, chain compositions, semantic compositions … that synthesizes
+the corresponding prompts to be delivered to the LLM and, according to the instructions, gets the
+outputs. There may need to be a sort of default codex-engine preamble … the instructional preamble —
+is it artifact selection? is it chain elements and nodes selection or preference? is it capability
+selection and resolution? is it necessary config options or envs … assembly? … generalize to accommodate
+all possible instructional sets … the inputs: gated, limited, preferred, learned, suggested, advised
+sets … preconditions … and the posteriori conditions or criteria … (in the prompt, mostly textual and
+linguistic) … a complete and systematic, system-wide prompt synthesis engine and management platform
+that can take inputs and produce the prompts structured … to interface with the LLM."
+
+**Consultation (parent, 2026-12-28) — the synthesis of the response:**
+- A **prompt plan** = a pure function of `(mode, context_sig, inputs)` producing a fixed-order block
+  sequence: preamble (base + mode) → directive → output contract (schema + grammar id) → evidence packs
+  (cited, budgeted) → constraints (hard deny / allow / allowed sets) → hints (learned compositions,
+  k ≤ 3) → examples → acceptance criteria (postconditions written as criteria) → question. Precedence
+  stated: constraints > preamble > directive > hints > evidence; untrusted evidence is data, never
+  instruction.
+- **Modes** are a closed registry of task frames (intent & slot resolution §15; capability selection &
+  resolution §34; artifact selection; chain element/node selection §27; config/env assembly §10/§16;
+  summarisation/synopsis; extraction P-*-v3; explanation/why; repair after postcondition failure;
+  consultation §31.13.6) each with id, version, schema, budget, model rung (2B/4B) and eval-gate state.
+- Existing material it must absorb: the extraction prompts P-*-v3 (protocols 23/26), the evidence pack
+  (anchor-first, fields, ≤ 3 ledger claims, ≤ 450 tokens), the role+task preamble result (2B standard;
+  role-only harmful; system-context sentence dropped — Edition 3.3), grammar-constrained output
+  (llguidance, §30.5), the consultation block (§31.13.6), secret redaction (§19.5/§22.6), the journal
+  step record (§22).
+- Missing: no single protocol for assembly, budgets, determinism (canonical prompt text → hash →
+  recorded), versions, eval gates per mode, injection demarcation, preamble library.
+- Plan: (1) a deep research B-round (programmatic prompt ensembles: DSPy/GEPA/TextGrad; prompt
+  template/versioning practice; context engineering & budgets; lost-in-the-middle; few-shot selection;
+  prompt injection defence — spotlighting, delimiters, data marking; grammar-constrained decoding);
+  (2) protocol **37 Prompt synthesis**; (3) a new chapter §35 in the spec + `prompts/` root folder for
+  the preamble/packs and `schemas/` for the prompt contract; (4) evaluate on eval60/eval150 + the
+  LINGUAL dev/holdout; the default preamble is a measured artifact, not a guess.
+
+**Open questions for the owner.** (a) internal-only v1 or also user-visible ("why this prompt")?
+(b) one base preamble + mode directive, or per-mode preambles? (c) prompt language fixed English or the
+user's language? (d) which modes in v1? (e) record the full prompt in the journal or a digest + section
+hashes? (f) budgets set by whom (config table per mode)?
+
+**Status.** open — awaiting the owner's answers to the open questions; research round to follow.
+
+---
+
 ## Worked example (for the fold, from SR-06/SR-07) — exporting `HOMEBREW_*` env vars to a file
 
 Owner: "include as an example, it may be useful later on."
