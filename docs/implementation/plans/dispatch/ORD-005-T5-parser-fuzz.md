@@ -1,0 +1,30 @@
+# ORD-005 — T5: grammar parser subset + `cargo fuzz` target
+
+status: issued (pre-written for the automated chain) · milestone: M0 · refs: M0-DoR D5 + T5; spec
+§7.2 (path + facet surface), §8 (the productions M0 needs); no evaluator
+
+## Goal
+Make the parser surface of M0 complete and fuzzed: the grammar subset `get`/`tree` need (cell paths,
+`~`, indices, `@facet` selectors, quoted strings, escapes, `(args)` slots parsed but not evaluated)
+as a proper parser (logos + winnow or a hand-written RD — pick one, say why), an AST, and fuzzing.
+
+## Scope (allowed paths)
+`crates/codex-proto/**` (parser module / AST), `fuzz/` (or `crates/codex-proto/fuzz/`), root
+`Cargo.toml`/`Cargo.lock`, this order file, one line in `plans/NEXT-STEPS.md`.
+
+## What to build
+- Full §7.2 productions + the §8 subset the CLI needs (string literals, escapes, numeric indices,
+  `~`, `@` facet selectors, `(args)`), with spans on every node and every error (`E_PARSE`).
+- Property tests (proptest): round-trip for valid inputs, never-panic on arbitrary bytes, errors
+  always carry a span inside the input.
+- `cargo fuzz` target (libFuzzer) + seed corpus committed; run **1 h without a panic** on this host
+  (CPU only; keep it modest while the ultra job runs) — record the command + result in RESULT.
+- No evaluator, no semantics beyond path/facet parsing.
+
+## Acceptance
+fmt / clippy -D warnings / test workspace green; fuzz target builds; 1 h fuzz clean; append
+`## ACK` / `## RESULT`; commit + push branch.
+
+Worker: profile `default` (main model, reasoning xhigh), workspace `worktree` on your branch, persona per repo `AGENTS.md` (name your principal mode(s) first line).
+
+Env: host macOS arm64, cargo 1.101; ultra GPU job running (do not touch); Lima VMs stopped except when this order says otherwise; colima/dockhand running (do not touch); repo main includes this order.

@@ -67,10 +67,14 @@ kanban carries the executable state:
 - one kanban task per order; the task body points to the ORD file and the acceptance criteria;
 - dependencies `link`ed as a chain (T2 → T3 → T4 → T5 → T6 → T7 → D8): a child stays `todo` until its
   parent completes, then auto-promotes to `ready` when the dispatcher ticks;
-- `assignee` = the profile a worker will be spawned as (`hermes -p <profile>`). **Tasks are created
-  unassigned** — the research session sets the assignee when it decides the executor
-  (implementation conversation via direct CLI dispatch, or a kanban worker profile);
-  workspace is `worktree` with branch `m0/tN-…` so a worker works on an isolated branch;
+- `assignee` = profile `default` (the main model at reasoning `xhigh`, `agent.reasoning_effort`), spawned
+  by the gateway dispatcher as a kanban worker with the repo `AGENTS.md` principal-persona block as
+  its default persona; workspace `worktree`, branch `m0/tN-…`;
+- **dependency graph (parallel tracks where independent)**: T2 → {T3 ∥ T5}; T3 → T4; T4 → T6;
+  {T4, T5} → T7; {T6, T7} → D8. Children stay `todo` until every parent completes, then the
+  dispatcher promotes them to `ready` and spawns the assigned worker automatically (60 s tick);
+- **orders ORD-002…ORD-008 are pre-written** so the chain runs unattended; the research session
+  reviews each RESULT and merges the work branch to `main` (workers never push `main`);
 - research session owns board hygiene: statuses, `comment` (ACK/RESULT), `request-review` /
   `request-changes` on review, `block`/`unblock` on questions, `complete`, `runs`/`log` for audit,
   `stats` each fold. `hermes kanban --board codex-engine <verb>` for everything; the default board
