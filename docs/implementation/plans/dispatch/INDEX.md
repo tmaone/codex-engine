@@ -25,6 +25,6 @@ ledger only (no worker assignments — the development session executes). One ro
 | [ORD-104](ORD-104-T104-gate-validation.md) | T104 — gate pipeline, W1–W7, refusals, dry-run | M1 | **done — verified** (development) | `3867829` | `t_c6167db5` ✓ |
 | [ORD-105](ORD-105-T105-committer.md) | T105 — committer §24.5 | M1 | **done — verified** (development) | `34bcd5c` | `t_5e9b54c5` ✓ |
 | [ORD-106](ORD-106-T106-history-rollback.md) | T106 — history, `@prev`, rollback | M1 | **done — verified** (development) | `03fdaa8` | `t_be7dad1f` ✓ |
-| [ORD-107](ORD-107-T107-cli-write.md) | T107 — CLI `set` / `rollback` + goldens | M1 | **dispatched → development** | — | `t_5ce32df4` |
-| ORD-108 | T108 — INV corpus + `tests/M1-EXIT.md` | M1 | queued | — | `t_a80ba427` |
+| [ORD-107](ORD-107-T107-cli-write.md) | T107 — CLI `set` / `rollback` + goldens | M1 | **done — verified** (development; smoke: PATH append rollback found failing → ORD-108 A) | `6a995fe` | `t_5ce32df4` ✓ |
+| [ORD-108](ORD-108-T108-rollback-fix-inv-corpus.md) | T108 — rollback inverse-op fix + INV corpus + `tests/M1-EXIT.md` | M1 | **dispatched → development** | — | `t_a80ba427` |
 | ORD-109 | T109 — benches/M1 | M1 | queued | — | `t_3453eb5e` |
