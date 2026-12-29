@@ -3068,6 +3068,12 @@ sourcekit-lsp Apache-2.0, kotlin-lsp Apache-2.0; **golangci-lint and shellcheck 
 (opam), `lua` (luarocks), `perl` (cpan). `dev.pkg.py.manager` answers from which of uv/pip/poetry
 is installed, with uv first; on a PEP 668 system python, `uv` is the answer rather than `pip`.
 
+The development landscape **accounts for every row above at build** (protocol 22 §15, 2-R94):
+the VM language frame installs the toolchain and the default manager per family and records
+`present · version` or `absent` for each language and tool; a language absent from a family is a
+fact, never an omission. Host discovery adds any of these toolchains found on the host outside the
+frame with the same row shape (`dev.lang.<id>.<tool>`).
+
 ### 12.5 Filetypes: `dev.files.<type>`, and the fs rule
 
 `fs` owns **bytes**: stat, list, move, copy, hash, read a bounded prefix. `dev.files.<type>` owns

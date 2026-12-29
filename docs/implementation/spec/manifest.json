@@ -961,9 +961,9 @@
    "title": "12.4 Languages: `dev.lang.<id>`",
    "file": "12.4-12-4-languages-dev-lang-id.md",
    "kind": "sub",
-   "lines": 41,
-   "bytes": 3674,
-   "sha256": "a729bfe8060b4335ca350358129aad8f16332c45f8c1a4e9d006720db384c756"
+   "lines": 47,
+   "bytes": 4115,
+   "sha256": "8b3ef3c6245854a88553c44af331ab66047f15028594731f3a7f21fcac49ce2f"
   },
   {
    "addr": "12.5",

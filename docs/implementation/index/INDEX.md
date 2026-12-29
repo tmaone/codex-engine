@@ -30,7 +30,7 @@ python3 tools/docs/build.py                     # rebuild edition + index + cove
 | 9 | 9. Subsystem: coherence | 8 | 2,028 |
 | 10 | 10. Configuration planes | 9 | 5,041 |
 | 11 | 11. Toolchains and the grounding layer | 8 | 4,045 |
-| 12 | 12. Domains, subdomains, and development | 11 | 5,258 |
+| 12 | 12. Domains, subdomains, and development | 11 | 5,368 |
 | 13 | 13. Knowing what exists: the file-type universe and the package catalogues | 10 | 5,587 |
 | 14 | 14. Top-down grounding: from a sentence to a chain | 9 | 3,928 |
 | 15 | 15. Natural language: intent, plan, capabilities | 11 | 5,614 |

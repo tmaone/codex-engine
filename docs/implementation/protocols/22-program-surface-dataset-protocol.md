@@ -237,3 +237,23 @@ superset of the first, harvested with the same harness (§4 steps) and the same 
 - **Harness fixes forced by this round**: `organize.py` now dereferences tar SYMLINK/LNKTYPE members
   inside the doc trees (the baseline lost 17,532 man pages to the old skip — a re-organize of the
   baseline snapshots is the follow-up); `subcommands_report.py` writes to `docs/2-research/data/`.
+
+## 15. Amendment — the language layer in the development landscape (2-R94/B6, owner 2026-12-29)
+
+Every language row of §12.4 — core, preferred and optional (`c` `cpp` `rust` `python` `js` `ts`
+`go` `java` `csharp` `ruby` `php` `swift` `kotlin` `dart` `shell` `r` `julia` `elixir` `erlang`
+`haskell` `lua` `zig` `perl` `scala` `clojure` `ocaml` `fortran` `solidity`) — and every
+package-manager family (`dev.pkg.<family>`) is **accounted for in the development landscape at
+build**, whether or not a host has it:
+
+- the VM **language frame** (`harvest/vm/devlangs.json`, `in_vm_provision_langs.sh`,
+  `provision_langs.sh`) installs the toolchain + default manager per family and records
+  `meta/dev_langs.tsv`: `language · tool · path · version · present|absent`;
+- **required** = core + preferred must verify; **optional** rows may be absent (recorded, never
+  omitted). A language the family has no package for is a fact (`absent`), not a census gap;
+- **host discovery** (seed overlay, protocol 35 §13) adds any of these toolchains found outside
+  the frame with the same row shape (language id, tool, path, version, present) — so a host that
+  installs Rust/Go/Node outside the frame is accounted for the same way;
+- the frame is installed on top of the 2-R48/2-R61 dev frame, after it, idempotent
+  (`meta/langprov_finished`; `FORCE_LANG=1` re-runs), every command logged (`lang_commands.tsv`,
+  `lang_rc.tsv`); the result is pulled to `data/vm/langprov/<canonical>/out/meta/dev_langs.tsv`.
