@@ -218,6 +218,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "codex-formats"
+version = "0.0.1"
+dependencies = [
+ "blake3",
+ "codex-proto",
+ "serde_json",
+]
+
+[[package]]
 name = "codex-graph"
 version = "0.0.1"
 dependencies = [

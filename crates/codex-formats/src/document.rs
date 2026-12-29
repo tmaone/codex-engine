@@ -2,7 +2,7 @@
 
 use std::path::PathBuf;
 
-use codex_proto::{DataValue, ErrorCode};
+use codex_proto::{DataValue, ErrorCode, ErrorPayload};
 
 use crate::anchor::SelectorStep;
 use crate::patch::ByteRange;
@@ -70,7 +70,13 @@ pub struct Node {
 impl Node {
     /// A leaf node without key or children.
     pub fn new(kind: NodeKind, span: ByteRange) -> Self {
-        Self { kind, span, key: None, name: None, children: Vec::new() }
+        Self {
+            kind,
+            span,
+            key: None,
+            name: None,
+            children: Vec::new(),
+        }
     }
 
     /// The value node of a member, if this node is a member.
@@ -113,7 +119,13 @@ impl Document {
         value: DataValue,
         cst: Cst,
     ) -> Self {
-        Self { file, bytes, bom_len, value, cst }
+        Self {
+            file,
+            bytes,
+            bom_len,
+            value,
+            cst,
+        }
     }
 
     /// The exact bytes of the file (a leading BOM is included).
@@ -169,10 +181,7 @@ impl Document {
                         None => {
                             return Err(error(
                                 ErrorCode::AnchorGone,
-                                format!(
-                                    "the key `{key}` is gone at step {}",
-                                    index + 1
-                                ),
+                                format!("the key `{key}` is gone at step {}", index + 1),
                             ));
                         }
                     },
@@ -219,11 +228,14 @@ impl Document {
 
 /// Convenience: an `E_NOT_FOUND` error with candidates.
 pub(crate) fn not_found(path: &str, candidates: Vec<String>) -> crate::Error {
-    let mut err = error(ErrorCode::NotFound, format!("no such cell `{path}` in this document"));
+    let mut payload = ErrorPayload::new(
+        ErrorCode::NotFound,
+        format!("no such cell `{path}` in this document"),
+    );
     if !candidates.is_empty() {
-        err = err.with_candidates(candidates);
+        payload = payload.with_candidates(candidates);
     }
-    err
+    crate::coded_payload(payload)
 }
 
 /// Convenience: an `E_ANCHOR_GONE` error.

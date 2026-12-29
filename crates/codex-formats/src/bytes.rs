@@ -85,14 +85,14 @@ pub(crate) fn line_ending_in_effect(old: &[u8], offset: usize) -> Option<LineEnd
         }
     };
     let from = offset.min(old.len());
-    if let Some(rel) = old.get(from..).and_then(|tail| tail.iter().position(|b| *b == b'\n')) {
+    if let Some(rel) = old
+        .get(from..)
+        .and_then(|tail| tail.iter().position(|b| *b == b'\n'))
+    {
         return Some(classify(from + rel));
     }
     let before = old.get(..from).unwrap_or(&[]);
-    before
-        .iter()
-        .rposition(|b| *b == b'\n')
-        .map(classify)
+    before.iter().rposition(|b| *b == b'\n').map(classify)
 }
 
 /// W4: any line ending the replacement introduces must equal the line ending in effect at the
@@ -155,25 +155,34 @@ mod tests {
     #[test]
     fn splice_inserts_replaces_and_validates_bounds() {
         let old = b"abcdef";
-        assert_eq!(splice(old, ByteRange::new(2, 2), "XY").unwrap(), b"abXYcdef");
+        assert_eq!(
+            splice(old, ByteRange::new(2, 2), "XY").unwrap(),
+            b"abXYcdef"
+        );
         assert_eq!(splice(old, ByteRange::new(1, 4), "Z").unwrap(), b"aZef");
         assert_eq!(splice(old, ByteRange::new(6, 6), "").unwrap(), old);
         let err = splice(old, ByteRange::new(4, 9), "").unwrap_err();
-        assert_eq!(err.code, ErrorCode::Validation);
+        assert_eq!(err.code(), ErrorCode::Validation);
         let err = splice(old, ByteRange::new(5, 4), "").unwrap_err();
-        assert_eq!(err.code, ErrorCode::Validation);
+        assert_eq!(err.code(), ErrorCode::Validation);
     }
 
     #[test]
     fn line_endings_classify_lf_and_crlf() {
         assert_eq!(endings_in("a\nb\n"), vec![LineEnding::Lf, LineEnding::Lf]);
-        assert_eq!(endings_in("a\r\nb\n"), vec![LineEnding::Crlf, LineEnding::Lf]);
+        assert_eq!(
+            endings_in("a\r\nb\n"),
+            vec![LineEnding::Crlf, LineEnding::Lf]
+        );
         assert!(endings_in("no breaks").is_empty());
     }
 
     #[test]
     fn line_ending_in_effect_prefers_the_line_at_the_offset() {
-        assert_eq!(line_ending_in_effect(b"a\r\nb\r\n", 1), Some(LineEnding::Crlf));
+        assert_eq!(
+            line_ending_in_effect(b"a\r\nb\r\n", 1),
+            Some(LineEnding::Crlf)
+        );
         assert_eq!(line_ending_in_effect(b"a\nb\r\n", 1), Some(LineEnding::Lf));
         assert_eq!(line_ending_in_effect(b"a\r\nb\n", 4), Some(LineEnding::Lf));
         assert_eq!(line_ending_in_effect(b"no breaks", 3), None);
@@ -183,10 +192,10 @@ mod tests {
     fn w4_refuses_a_foreign_or_new_ending() {
         assert!(check_line_endings(b"{\r\n}", ByteRange::new(1, 1), "\r\n").is_ok());
         let err = check_line_endings(b"{\r\n}", ByteRange::new(1, 1), "\n").unwrap_err();
-        assert_eq!(err.code, ErrorCode::Validation);
-        assert!(err.message.contains("W4"));
+        assert_eq!(err.code(), ErrorCode::Validation);
+        assert!(err.to_payload().message.contains("W4"));
         let err = check_line_endings(b"{}", ByteRange::new(1, 1), "\n").unwrap_err();
-        assert!(err.message.contains("W4"));
+        assert!(err.to_payload().message.contains("W4"));
         assert!(check_line_endings(b"{}", ByteRange::new(1, 1), " ").is_ok());
     }
 }

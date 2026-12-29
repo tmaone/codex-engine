@@ -1,16 +1,16 @@
 //! [`resolve_range`]: the anchor + the CST-lite give the byte range to splice (§24.3).
 
+use crate::Result;
 use crate::anchor::{Anchor, AnchorKind, SelectorStep, parse_selector};
 use crate::document::{Document, Node, NodeKind, anchor_gone};
 use crate::patch::ByteRange;
-use crate::Result;
 
 /// Resolve an anchor against `doc`, returning the absolute byte range its kind names.
 ///
 /// | kind | range |
 /// |---|---|
 /// | `object_member` | the member's value |
-/// | `object_insert` | zero-length point after the enclosing object's last member (or after `{`) |
+/// | `object_insert` | the object selector names: zero-length point after its last member (or after `{`) |
 /// | `object_member_remove` | the member plus its separator (and its line, when it is alone on one) |
 /// | `array_element` | the element |
 /// | `array_append` | zero-length point after the array's last element (or after `[`) |
@@ -25,29 +25,6 @@ pub fn resolve_range(doc: &Document, anchor: &Anchor) -> Result<ByteRange> {
     let root = doc.root();
     match anchor.kind {
         AnchorKind::ObjectMember => {
-            let member = walk(root, &steps).ok_or_else(|| gone(anchor))?;
-            if member.kind != NodeKind::Member {
-                return Err(anchor_gone(format!(
-                    "anchor {} `{}`: the selector does not name an object member",
-                    anchor.kind.as_str(),
-                    anchor.selector
-                )));
-            }
-            let value = member.member_value().ok_or_else(|| gone(anchor))?;
-            Ok(value.span)
-        }
-        AnchorKind::ArrayElement => {
-            let node = walk(root, &steps).ok_or_else(|| gone(anchor))?;
-            if node.kind == NodeKind::Member {
-                return Err(anchor_gone(format!(
-                    "anchor {} `{}`: the selector names a member, not an array element",
-                    anchor.kind.as_str(),
-                    anchor.selector
-                )));
-            }
-            Ok(node.span)
-        }
-        AnchorKind::ObjectInsert => {
             let (parent_steps, key) = split_last_key(anchor)?;
             let object = walk(root, &parent_steps).ok_or_else(|| gone(anchor))?;
             if object.kind != NodeKind::Object {
@@ -58,11 +35,34 @@ pub fn resolve_range(doc: &Document, anchor: &Anchor) -> Result<ByteRange> {
                     object.kind.as_str()
                 )));
             }
-            if find_member_index(object, &key).is_some() {
+            let index = find_member_index(object, &key).ok_or_else(|| gone(anchor))?;
+            let member = object.children.get(index).ok_or_else(|| gone(anchor))?;
+            let value = member.member_value().ok_or_else(|| gone(anchor))?;
+            Ok(value.span)
+        }
+        AnchorKind::ArrayElement => {
+            let (parent_steps, index) = split_last_index(anchor)?;
+            let array = walk(root, &parent_steps).ok_or_else(|| gone(anchor))?;
+            if array.kind != NodeKind::Array {
                 return Err(anchor_gone(format!(
-                    "anchor {} `{}`: the key `{key}` now exists (re-plan against the current file)",
+                    "anchor {} `{}`: the enclosing node is {}, not an array",
                     anchor.kind.as_str(),
-                    anchor.selector
+                    anchor.selector,
+                    array.kind.as_str()
+                )));
+            }
+            let element = array.children.get(index).ok_or_else(|| gone(anchor))?;
+            Ok(element.span)
+        }
+        AnchorKind::ObjectInsert => {
+            // The selector names the enclosing object; the range is its end (see the module docs).
+            let object = walk(root, &steps).ok_or_else(|| gone(anchor))?;
+            if object.kind != NodeKind::Object {
+                return Err(anchor_gone(format!(
+                    "anchor {} `{}`: the node is {}, not an object",
+                    anchor.kind.as_str(),
+                    anchor.selector,
+                    object.kind.as_str()
                 )));
             }
             Ok(insert_point(object))
@@ -109,10 +109,6 @@ pub fn resolve_range(doc: &Document, anchor: &Anchor) -> Result<ByteRange> {
             }
             Ok(deletion_range(doc, array, index))
         }
-        other => Err(anchor_gone(format!(
-            "anchor kind `{}` is not resolved by this adapter",
-            other.as_str()
-        ))),
     }
 }
 
@@ -149,9 +145,9 @@ fn split_last_index(anchor: &Anchor) -> Result<(Vec<SelectorStep>, usize)> {
     }
 }
 
-/// Walk CST-lite steps from a node. A key step descends into the **last** member with that name
-/// (JSON's duplicate-key rule: the last one wins in the value view); an index step into the
-/// child at `index`.
+/// Walk CST-lite steps from a node. A key step descends into the **value** of the last member
+/// with that name (JSON's duplicate-key rule: the last one wins in the value view); an index step
+/// into the child at `index`.
 fn walk<'a>(root: &'a Node, steps: &[SelectorStep]) -> Option<&'a Node> {
     let mut current = root;
     for step in steps {
@@ -161,7 +157,8 @@ fn walk<'a>(root: &'a Node, steps: &[SelectorStep]) -> Option<&'a Node> {
                     return None;
                 }
                 let index = find_member_index(current, key)?;
-                current.children.get(index)?
+                let member = current.children.get(index)?;
+                member.member_value()?
             }
             SelectorStep::Index(index) => {
                 if current.kind != NodeKind::Array {
@@ -211,12 +208,15 @@ fn deletion_range(doc: &Document, container: &Node, index: usize) -> ByteRange {
     if count == 1 {
         return lone_child_deletion_range(doc.bytes(), child.span);
     }
-    if index + 1 < count {
-        if let Some(next) = children.get(index + 1) {
-            return ByteRange::new(child.span.start, next.span.start);
-        }
+    if index + 1 < count
+        && let Some(next) = children.get(index + 1)
+    {
+        return ByteRange::new(child.span.start, next.span.start);
     }
-    match index.checked_sub(1).and_then(|previous| children.get(previous)) {
+    match index
+        .checked_sub(1)
+        .and_then(|previous| children.get(previous))
+    {
         Some(previous) => ByteRange::new(previous.span.end, child.span.end),
         None => child.span,
     }

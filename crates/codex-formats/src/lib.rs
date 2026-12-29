@@ -18,16 +18,12 @@
 //!
 //! # Errors
 //!
-//! Adapter functions return [`Error`], which is `codex_proto::ErrorPayload` — the §17.3 envelope
-//! payload (`code`, `message`, `path`, `span`, `hint`, `candidates`) every later stage converts
-//! into a response envelope. T101's order names `codex_proto::CodexError` as the error type, but
-//! that enum has six variants (`Parse`, `NotFound`, `Ambiguous`, `UnknownDomain`, `NotMounted`,
-//! `NoFacet`) and cannot carry `E_UNSUPPORTED_FORMAT`, `E_VALIDATION`, `E_ANCHOR_GONE`,
-//! `E_TOO_LARGE` or `E_ENCODING`, and `crates/codex-proto/**` is outside T101's allowed paths —
-//! so the adapter layer uses the payload type directly and records the decision in the order's
-//! `## RESULT`. `E_UNSUPPORTED_OP` does not exist in §17.3 or in `ErrorCode`: refusals of `+=` /
-//! `-=` on a target that is not a list or object carry `ErrorCode::Unsupported` (`E_UNSUPPORTED`)
-//! with a message naming the op and the target kind.
+//! Every fallible function returns [`Result`] = `Result<T, codex_proto::CodexError>`, the shared
+//! error type (§17.3 catalogue in [`codex_proto::ErrorCode`]). `E_PARSE` is [`CodexError::Parse`];
+//! every other §17.3 code is carried as its wire payload, `CodexError::Coded(ErrorPayload)`
+//! (ORD-101 `## Answer` item 3). There is no `E_UNSUPPORTED_OP`: when an op does not apply to the
+//! target, the code is [`codex_proto::ErrorCode::Unsupported`] (`E_UNSUPPORTED`) and the message
+//! names the op and the target kind.
 //!
 //! # The `validate` split (§24.4)
 //!
@@ -75,31 +71,40 @@ pub use op::Op;
 pub use patch::{ByteRange, Patch, Warning};
 pub use range::resolve_range;
 
-use codex_proto::{CodexError, ErrorCode, ErrorPayload, Span};
+use codex_proto::{CodexError, ErrorCode, ErrorPayload, ParseError, Span};
 
-/// The result type of the adapter layer.
+/// The result type of the adapter layer: the shared [`CodexError`].
 pub type Result<T> = std::result::Result<T, Error>;
 
-/// The adapter-layer error: the §17.3 payload shape (`code` + `message` + optional detail).
-pub type Error = ErrorPayload;
+/// The adapter error type: `codex_proto::CodexError` (no private error enum).
+pub type Error = CodexError;
 
-/// Build an error from a §17.3 code and a message.
-pub fn error(code: ErrorCode, message: impl Into<String>) -> Error {
-    ErrorPayload::new(code, message)
+/// A non-parse §17.3 error: `CodexError::Coded(ErrorPayload::new(code, message))`.
+pub fn coded(code: ErrorCode, message: impl Into<String>) -> Error {
+    CodexError::Coded(ErrorPayload::new(code, message))
 }
 
-/// Build an error that carries a byte span (and its line:col) in the input.
+/// A `Coded` error from an already-built payload.
+pub fn coded_payload(payload: ErrorPayload) -> Error {
+    CodexError::Coded(payload)
+}
+
+/// An `E_PARSE` error: the existing `CodexError::Parse(ParseError)`.
+pub fn parse_error(message: impl Into<String>, span: Span) -> Error {
+    CodexError::Parse(ParseError::new(message, span))
+}
+
+/// A non-parse §17.3 error that carries a byte span (and its `line:col`).
 pub fn error_at(code: ErrorCode, message: impl Into<String>, span: Span) -> Error {
-    ErrorPayload::new(code, message).with_span(span)
+    CodexError::Coded(ErrorPayload::new(code, message).with_span(span))
 }
 
-/// The error code of a payload (convenience for tests and the gate).
-pub fn error_code(err: &Error) -> ErrorCode {
-    err.code
+/// Build a non-parse §17.3 error from a code and a message (short form of [`coded`]).
+pub fn error(code: ErrorCode, message: impl Into<String>) -> Error {
+    coded(code, message)
 }
 
-impl From<CodexError> for Error {
-    fn from(err: CodexError) -> Self {
-        err.to_payload(None)
-    }
+/// The wire payload of any [`CodexError`] (for records and the response envelope).
+pub fn payload(err: &Error) -> ErrorPayload {
+    err.to_payload()
 }

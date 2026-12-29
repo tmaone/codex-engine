@@ -430,6 +430,17 @@ impl ErrorPayload {
     }
 }
 
+impl fmt::Display for ErrorPayload {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match &self.span {
+            Some(span) => write!(f, "{} at {}", self.message, span),
+            None => f.write_str(&self.message),
+        }
+    }
+}
+
+impl std::error::Error for ErrorPayload {}
+
 /// A parse failure: a message and the byte span (with `line:col`) where it was found. Always
 /// carries [`ErrorCode::Parse`].
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -525,6 +536,9 @@ pub enum CodexError {
         /// A suggestion, when one is close enough.
         hint: Option<String>,
     },
+    /// Any §17.3 code without its own variant above, carried as its wire payload.
+    #[error("{0}")]
+    Coded(ErrorPayload),
 }
 
 impl CodexError {
@@ -537,6 +551,7 @@ impl CodexError {
             CodexError::UnknownDomain { .. } => ErrorCode::UnknownDomain,
             CodexError::NotMounted { .. } => ErrorCode::NotMounted,
             CodexError::NoFacet { .. } => ErrorCode::NoFacet,
+            CodexError::Coded(payload) => payload.code,
         }
     }
 
@@ -581,6 +596,7 @@ impl CodexError {
                 }
                 p
             }
+            CodexError::Coded(payload) => payload.clone(),
         }
     }
 }
@@ -817,5 +833,42 @@ mod tests {
             }
             .is_retryable()
         );
+    }
+
+    #[test]
+    fn coded_carries_every_error_code_with_its_payload() {
+        for code in ErrorCode::ALL {
+            let payload = ErrorPayload::new(*code, "coded failure");
+            let err = CodexError::Coded(payload.clone());
+            assert_eq!(err.code(), *code, "{}", code.as_str());
+            assert_eq!(err.class(), code.class());
+            assert_eq!(err.is_retryable(), code.is_retryable());
+            assert_eq!(err.to_payload(), payload);
+            assert_eq!(err.to_string(), "coded failure");
+        }
+    }
+
+    #[test]
+    fn coded_payload_fields_round_trip_through_the_error() {
+        let payload = ErrorPayload::new(ErrorCode::Validation, "W3 untouched region")
+            .with_path("settings.json#daemon.workers")
+            .with_span(Span::new(10, 12, 2, 3))
+            .with_hint("re-plan against the current file")
+            .with_candidates(["daemon.worker", "daemon.work"]);
+        let err = CodexError::Coded(payload.clone());
+        assert_eq!(err.to_payload(), payload);
+        let back = err.to_payload();
+        assert_eq!(back.path.as_deref(), Some("settings.json#daemon.workers"));
+        assert_eq!(back.span, Some(Span::new(10, 12, 2, 3)));
+        assert_eq!(
+            back.hint.as_deref(),
+            Some("re-plan against the current file")
+        );
+        assert_eq!(
+            back.candidates,
+            vec!["daemon.worker".to_string(), "daemon.work".to_string()]
+        );
+        // Display mirrors ParseError ("message at line:col (bytes a..b)").
+        assert_eq!(err.to_string(), "W3 untouched region at 2:3 (bytes 10..12)");
     }
 }

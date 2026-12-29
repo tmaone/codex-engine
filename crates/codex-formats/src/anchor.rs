@@ -10,8 +10,9 @@ use crate::{Result, error};
 pub enum AnchorKind {
     /// An existing object member: the range is the member's **value** (replaced by `set`).
     ObjectMember,
-    /// A member to be created: the range is the insertion point at the end of the enclosing
-    /// object (after its last member, or just after `{` when it is empty).
+    /// New member(s) inserted at the end of an object: the selector names the **enclosing
+    /// object** (the replacement carries the keys and separators) and the range is the insertion
+    /// point after its last member (or just after `{` when it is empty).
     ObjectInsert,
     /// A member to be deleted: the range covers the member and its attached separator.
     ObjectMemberRemove,
@@ -61,7 +62,10 @@ pub struct Anchor {
 impl Anchor {
     /// Build an anchor from a kind and a selector.
     pub fn new(kind: AnchorKind, selector: impl Into<String>) -> Self {
-        Self { kind, selector: selector.into() }
+        Self {
+            kind,
+            selector: selector.into(),
+        }
     }
 }
 
@@ -96,19 +100,23 @@ pub fn path_steps(path: &CellPath) -> Result<Vec<PathStep>> {
         match &segment.kind {
             SegmentKind::Key(name) => steps.push(PathStep::Key(name.clone())),
             SegmentKind::Index(index) => steps.push(PathStep::Index(*index)),
-            other => {
-                return Err(error(
-                    ErrorCode::Unsupported,
-                    format!(
-                        "the target path `{path}` is not concrete: `{}` cannot be written (writes \
-                         need object keys and array indices)",
-                        other.as_str()
-                    ),
-                ));
-            }
+            SegmentKind::Wildcard => return Err(non_concrete(path, "wildcard `*`")),
+            SegmentKind::Range { .. } => return Err(non_concrete(path, "range `[lo..hi]`")),
+            SegmentKind::Home => return Err(non_concrete(path, "`~`")),
+            SegmentKind::Call => return Err(non_concrete(path, "call `.(args)`")),
         }
     }
     Ok(steps)
+}
+
+fn non_concrete(path: &CellPath, what: &str) -> crate::Error {
+    error(
+        ErrorCode::Unsupported,
+        format!(
+            "the target path `{path}` is not concrete: {what} cannot be written (writes need \
+             object keys and array indices)"
+        ),
+    )
 }
 
 /// Is this key safe to write bare in a selector (no quoting needed)?
@@ -172,9 +180,9 @@ pub fn parse_selector(selector: &str) -> Result<Vec<SelectorStep>> {
                 if digits.is_empty() || !digits.bytes().all(|b| b.is_ascii_digit()) {
                     return Err(selector_error(selector, "invalid array index in selector"));
                 }
-                let index: usize = digits
-                    .parse()
-                    .map_err(|_| selector_error(selector, "array index out of range in selector"))?;
+                let index: usize = digits.parse().map_err(|_| {
+                    selector_error(selector, "array index out of range in selector")
+                })?;
                 steps.push(SelectorStep::Index(index));
                 pos = close + 1;
             }
@@ -196,7 +204,10 @@ pub fn parse_selector(selector: &str) -> Result<Vec<SelectorStep>> {
                     }
                 }
                 if end >= bytes.len() || bytes[end] != b'"' {
-                    return Err(selector_error(selector, "unterminated quoted key in selector"));
+                    return Err(selector_error(
+                        selector,
+                        "unterminated quoted key in selector",
+                    ));
                 }
                 let key: String = serde_json::from_str(&selector[pos..=end])
                     .map_err(|_| selector_error(selector, "invalid quoted key in selector"))?;
@@ -264,7 +275,7 @@ mod tests {
     fn bad_selectors_are_anchor_gone() {
         for bad in ["a..b", "a[", "a[x]", "a[1", "\"open", "a."] {
             let err = parse_selector(bad).unwrap_err();
-            assert_eq!(err.code, ErrorCode::AnchorGone, "{bad}");
+            assert_eq!(err.code(), ErrorCode::AnchorGone, "{bad}");
         }
     }
 
