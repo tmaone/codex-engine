@@ -57,6 +57,15 @@ nothing to spawn. (The one worker run, T2, is archived — code merged, transcri
 - **Deep research**: when an order needs a fan-out search (library choice, protocol detail), the
   researcher runs it here (`donsetch_search` / `web_search_plus(mode="research")`) or writes the
   allowance into the order for development to run autonomously.
+- **Standing pre-approval (owner, 2026-12-29):** after T101 verifies, the researcher
+  verifies → folds → dispatches down the roadmap without waiting for per-order confirmation
+  (M1 chain ORD-101…109, then M1.5 → M2 → M2.5 → M3 → M4 → M5 → the v0.3–v0.6 rounds → M6 → M6.5 →
+  M6.7 → M7.0 → M7.5 → M8.0 → M8.5, each milestone's DoR written at its opening). It stops and asks
+  only on: a blocking question in an ACK, a failed verification needing a scope or spec change, a
+  spec contradiction (record needed), or anything touching `data/`, the GPU lease, or paths outside
+  the order. Ultra-derived text (`card.description`) joins later as a **data fold** — gate G-L1…G-L7
+  → lingual store → seed → blue-green reindex — run by the researcher in parallel once the driver
+  completes; milestones never wait on it (M2/M3 close on the fixture corpus §25.8).
 
 ## Files
 
