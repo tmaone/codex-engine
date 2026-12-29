@@ -57,3 +57,34 @@ The owner (human) is CC on every step and can override or pause anything at any 
 - `dispatch/ORD-NNN-<slug>.md` — one per order: status, scope, refs, acceptance, environment,
   ACK, RESULT.
 - `../M0-DoR.md`, `../NEXT-STEPS.md`, `../OPEN-ITEMS.md` — the plan the orders come from.
+
+## Kanban mirror (native Hermes kanban)
+
+The execution board is the Hermes kanban board **`codex-engine`** (native feature; the gateway
+dispatcher is already running on this host, 60 s tick). The repo order files stay the contract;
+kanban carries the executable state:
+
+- one kanban task per order; the task body points to the ORD file and the acceptance criteria;
+- dependencies `link`ed as a chain (T2 → T3 → T4 → T5 → T6 → T7 → D8): a child stays `todo` until its
+  parent completes, then auto-promotes to `ready` when the dispatcher ticks;
+- `assignee` = the profile a worker will be spawned as (`hermes -p <profile>`). **Tasks are created
+  unassigned** — the research session sets the assignee when it decides the executor
+  (implementation conversation via direct CLI dispatch, or a kanban worker profile);
+  workspace is `worktree` with branch `m0/tN-…` so a worker works on an isolated branch;
+- research session owns board hygiene: statuses, `comment` (ACK/RESULT), `request-review` /
+  `request-changes` on review, `block`/`unblock` on questions, `complete`, `runs`/`log` for audit,
+  `stats` each fold. `hermes kanban --board codex-engine <verb>` for everything; the default board
+  stays untouched.
+- the implementation session updates the ORD file (`ACK`/`RESULT` + commit); the research session
+  mirrors the outcome into the kanban task (comment + complete) and the repo ledger.
+
+Commands:
+
+```
+hermes kanban --board codex-engine list
+hermes kanban --board codex-engine show <id>
+hermes kanban --board codex-engine comment <id> "<text>"
+hermes kanban --board codex-engine assign <id> <profile>
+hermes kanban --board codex-engine dispatch --dry-run
+hermes kanban --board codex-engine stats
+```
