@@ -1,0 +1,11 @@
+---
+id: "D231"
+type: "dec"
+title: "M1 history and rollback: ring depth 8 in memory plus on-demand snapshots; rollback_cell by inverse delta (SetRemove/SetAppend/Set), something-to-revert Unchanged; rollback_file as diffy merge3 with E_CONFLICT hunk or E_VALIDATION reparse"
+status: "agreed"
+defined_in: "§24.6"
+reason: "M1-RESULTS.md (ORD-106, ORD-107 smoke, ORD-108)"
+refs: ["24.1", "24.5", "9.4"]
+---
+
+`@history` entries per cell `{epoch, old_hash, new_hash, op, agent, ts, value, prev}` are derived from `state/history/<key>.jsonl` + `state/snapshots/<hash>` parsed through the adapter (absent cell → `None`); newest first; in-memory ring depth 8, older read on demand; `prev(steps)`, no touch → `None`. **`rollback_cell` (D20 re-application, made exact)** does not blindly `Set(prev)`: target = `history[steps-1].prev`, current = the cell's value on disk now; a **pure list removal** → one `Op::SetRemove` per element, a **pure list addition** (append at the end, in order) → one `Op::SetAppend` per element, a **pure map key removal** → `SetRemove(Str(key))`, a **pure map key addition** → `SetAppend(Map{key: value})`, anything else → `Op::Set(target)`; delta only when `op` is `append`/`remove` at `steps = 1` (any entry at `steps > 1`); each op plans through the full gate against the then-current bytes and commits with `op = "rollback"` (a multi-element delta is several commits). Discovered by the T107 smoke: blindly `Set`ing the old effective `PATH` onto a `fish_add_path` line doubled the words and failed W2. **`rollback_file(file, hash)`**: hash (64/16-hex; ambiguous prefix → `E_AMBIGUOUS` + candidates) resolves to a history entry by `old_hash` or `new_hash`; `merge3(ancestor = post-commit snapshot, ours = pre-commit snapshot, theirs = disk_now)` via `diffy 0.5`; hunk conflict → `E_CONFLICT` with the hunk (≤ 14 lines, markers, trimmed sides), clean merge that fails the adapter's re-parse → `E_VALIDATION` with span (structural corruption, e.g. a dangling comma), W4/W5/W6 checked; the commit goes through the same lock/CAS/temp/metadata/durability/snapshot/rename/verify path. `disk_now == ours` or merge == theirs → `Unchanged` ("nothing to revert"). Side effects are not undone (CLI help states it).
