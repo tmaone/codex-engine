@@ -72,6 +72,11 @@ Everything else (CR-001/002/003/005/006) is closed (definition); R2B-001/R2B-002
 | G12 | R7 missing from Annex B (register: lazy loading of config corpora, T3, P0) | Annex B | restore the row |
 | G13 | Q1 used twice (question table line 369 + Annex F line 10850) | Annex F | renumber one (Annex F canonical) |
 
+## Carried from M0 implementation
+
+- **§7.2 `?` ambiguity** — segment-optional vs expression-optional cannot be distinguished in canonical text for `foo.bar?` (T5, ORD-005 RESULT note 1); needs a record/canonical rule when §8's grammar is tightened.
+- **R285 action set vs §7.2 prose** — `~refresh` appears in a §7.2 example but the closed action set is `{verify, on_fail, dry_run, undo}`; decide: illustrative example or missing action (T5 note 2).
+
 ## Side sprint (deferred)
 
 - **Language-layer convergence** — see `SIDE-SPRINT-language-capture.md` (S1–S7: darwin capture, gentoo/nixos, upstream-only languages, package gaps, dev recapture, seed rebuild). Pending GPU/CPU headroom; VMs stopped.
