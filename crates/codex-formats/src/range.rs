@@ -112,6 +112,11 @@ pub fn resolve_range(doc: &Document, anchor: &Anchor) -> Result<ByteRange> {
             Ok(deletion_range(doc, array, index))
         }
         AnchorKind::TableInsert => crate::toml::resolve_table_insert(doc, anchor),
+        AnchorKind::FishSetValues
+        | AnchorKind::FishPathArgs
+        | AnchorKind::FishFunctionBlock
+        | AnchorKind::FishAbbrBlock
+        | AnchorKind::FishAppendLine => crate::fish::resolve_fish_range(doc, anchor),
         AnchorKind::TableAppend => {
             let len = doc.bytes().len();
             Ok(ByteRange::new(len, len))

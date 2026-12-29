@@ -412,6 +412,11 @@ impl TomlAdapter {
                 }
                 Ok(())
             }
+            AnchorKind::FishSetValues
+            | AnchorKind::FishPathArgs
+            | AnchorKind::FishFunctionBlock
+            | AnchorKind::FishAbbrBlock
+            | AnchorKind::FishAppendLine => Ok(()),
         }
     }
 

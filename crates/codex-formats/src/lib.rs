@@ -54,6 +54,7 @@ mod anchor;
 mod bytes;
 mod caps;
 mod document;
+mod fish;
 mod json;
 mod op;
 mod patch;
@@ -69,6 +70,7 @@ pub use anchor::{
 pub use bytes::{content_hash, splice};
 pub use caps::{Caps, Confidence};
 pub use document::{Cst, Document, Node, NodeKind};
+pub use fish::{FISH_PARSE_CAP, FishAdapter};
 pub use json::{JSON_PARSE_CAP, JsonAdapter, PARSE_CAP};
 pub use op::Op;
 pub use patch::{ByteRange, Patch, Warning};

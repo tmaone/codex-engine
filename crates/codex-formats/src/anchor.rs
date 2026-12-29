@@ -31,6 +31,24 @@ pub enum AnchorKind {
     /// A new TOML `[table]` section appended at end of file: the selector names the target
     /// path of the new table/member and the range is the end of the document.
     TableAppend,
+    /// A fish `set` statement's value argv: the selector names the variable; the range runs
+    /// from the end of the variable name to the end of the last value word (zero-length at the
+    /// name's end when the statement has no values). The replacement is the whole new argv text
+    /// (a leading space included when values follow).
+    FishSetValues,
+    /// A fish `fish_add_path` line's path arguments: the selector names the variable it writes
+    /// (`PATH` by default, or the `-P`/`--path` name); the range spans the arguments, or sits
+    /// right after the last option when there are none.
+    FishPathArgs,
+    /// A fish `function NAME … end` block: the selector names the function; the range is the
+    /// whole block, header through `end`.
+    FishFunctionBlock,
+    /// A fish `abbr` declaration statement: the selector names the abbreviation; the range is
+    /// the whole statement.
+    FishAbbrBlock,
+    /// A fish line appended at end of file (creating a missing variable): the selector names
+    /// the variable; the range is a zero-length point at end of file.
+    FishAppendLine,
 }
 
 impl AnchorKind {
@@ -45,6 +63,11 @@ impl AnchorKind {
             AnchorKind::ArrayElementRemove => "array_element_remove",
             AnchorKind::TableInsert => "table_insert",
             AnchorKind::TableAppend => "table_append",
+            AnchorKind::FishSetValues => "fish_set_values",
+            AnchorKind::FishPathArgs => "fish_path_args",
+            AnchorKind::FishFunctionBlock => "fish_function_block",
+            AnchorKind::FishAbbrBlock => "fish_abbr_block",
+            AnchorKind::FishAppendLine => "fish_append_line",
         }
     }
 }
