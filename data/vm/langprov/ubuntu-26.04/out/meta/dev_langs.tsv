@@ -7,58 +7,82 @@ cpp	g++	/usr/bin/g++	g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0	present
 rust	rustc	/usr/bin/rustc	rustc 1.93.1 (01f6ddf75 2026-02-11) (built from a source tarball)	present
 rust	cargo	/usr/bin/cargo	cargo 1.93.1 (083ac5135 2025-12-15) (built from a source tarball)	present
 rust	rustup	-	-	absent
-rust	cargo	/usr/bin/cargo	cargo 1.93.1 (083ac5135 2025-12-15) (built from a source tarball)	present
 python	python3	/usr/bin/python3	Python 3.14.4	present
 python	uv	-	-	absent
 python	pip	/usr/bin/pip	pip 25.1.1 from /usr/lib/python3/dist-packages/pip (python 3.14)	present
 js	node	/usr/bin/node	v22.22.1	present
-js	pnpm	-	-	absent
+js	pnpm	/usr/local/bin/pnpm	12.31.0	present
 js	npm	/usr/bin/npm	9.2.0	present
 ts	node	/usr/bin/node	v22.22.1	present
-ts	pnpm	-	-	absent
-go	go	/usr/bin/go	flag provided but not defined: -version	present
-go	go	/usr/bin/go	flag provided but not defined: -version	present
-java	javac	-	-	absent
-java	java	-	-	absent
+ts	pnpm	/usr/local/bin/pnpm	12.31.0	present
+go	go	/usr/bin/go	go version go1.26.8 linux/arm64	present
+java	javac	/usr/bin/javac	javac 25.0.5.1	present
+java	java	/usr/bin/java	openjdk 25.0.5.1 2026-11-17	present
 java	maven	-	-	absent
-java	gradle	-	-	absent
+java	gradle	/usr/bin/gradle	openjdk version "25.0.5.1" 2026-11-17	present
 csharp	dotnet	-	-	absent
 csharp	nuget	-	-	absent
-ruby	ruby	-	-	absent
+ruby	ruby	/usr/bin/ruby	ruby 3.3.8 (2025-04-09 revision b200bad6cd) [aarch64-linux-gnu]	present
 ruby	bundler	-	-	absent
-ruby	gem	-	-	absent
-php	php	-	-	absent
-php	composer	-	-	absent
+ruby	gem	/usr/bin/gem	3.6.7	present
+php	php	/usr/bin/php	PHP 8.5.4 (cli) (built: Dec 17 2026 12:10:49) (NTS)	present
+php	composer	/usr/bin/composer	Composer plugins have been disabled for safety in this non-interactive session.	present
 swift	swiftc	-	-	absent
 swift	swift	-	-	absent
 kotlin	kotlinc	-	-	absent
-kotlin	gradle	-	-	absent
+kotlin	gradle	/usr/bin/gradle	openjdk version "25.0.5.1" 2026-11-17	present
 dart	dart	-	-	absent
 dart	pub	-	-	absent
-shell	sh	/usr/bin/sh	sh: 0: Illegal option --	present
+shell	sh	/usr/bin/sh	sh	present
 shell	bash	/usr/bin/bash	GNU bash, version 5.3.9(1)-release (aarch64-unknown-linux-gnu)	present
 shell	zsh	-	-	absent
-r	R	-	-	absent
-r	R	-	-	absent
+r	R	/usr/bin/R	R version 4.5.2 (2025-10-31) -- "[Not] Part in a Rumble"	present
 julia	julia	-	-	absent
 julia	Pkg	-	-	absent
-elixir	elixir	-	-	absent
-elixir	mix	-	-	absent
+elixir	elixir	/usr/bin/elixir	Erlang/OTP 27 [erts-15.2.7.4] [source] [64-bit] [smp:4:4] [ds:4:4:10] [async-threads:1] [jit]	present
+elixir	mix	/usr/bin/mix	Erlang/OTP 27 [erts-15.2.7.4] [source] [64-bit] [smp:4:4] [ds:4:4:10] [async-threads:1] [jit]	present
 elixir	hex	-	-	absent
-erlang	erl	-	-	absent
-haskell	ghc	-	-	absent
-haskell	cabal	-	-	absent
-lua	lua	-	-	absent
-lua	luarocks	-	-	absent
+erlang	erl	/usr/bin/erl	Erlang/OTP 27 [erts-15.2.7.4] [source] [64-bit] [smp:4:4] [ds:4:4:10] [async-threads:1] [jit]	present
+haskell	ghc	/usr/bin/ghc	The Glorious Glasgow Haskell Compilation System, version 9.10.3	present
+haskell	cabal	/usr/bin/cabal	cabal-install version 3.12.1.0	present
+lua	lua	/usr/bin/lua	usage: lua [options] [script [args]].	present
+lua	luarocks	/usr/bin/luarocks	/usr/bin/luarocks 3.8.0	present
 zig	zig	-	-	absent
 perl	perl	/usr/bin/perl		present
 perl	cpanm	-	-	absent
-scala	scala	-	-	absent
-scala	scalac	-	-	absent
+scala	scala	/usr/bin/scala	bad option: '--version'	present
+scala	scalac	/usr/bin/scalac	scalac error: bad option: '--version'	present
 scala	coursier	-	-	absent
-clojure	clojure	-	-	absent
+clojure	clojure	/usr/bin/clojure	Execution error (FileNotFoundException) at java.io.FileInputStream/open0 (FileInputStream.java:-2).	present
 clojure	deps	-	-	absent
-ocaml	ocaml	-	-	absent
+ocaml	ocaml	/usr/bin/ocaml	The OCaml toplevel, version 5.4.0	present
 ocaml	opam	-	-	absent
-fortran	gfortran	-	-	absent
+fortran	gfortran	/usr/bin/gfortran	GNU Fortran (Ubuntu 15.2.0-16ubuntu1) 15.2.0	present
 solidity	solc	-	-	absent
+extra	clangd	/usr/bin/clangd	Ubuntu clangd version 21.1.8 (6ubuntu1)	present
+extra	clang-format	/usr/bin/clang-format	Ubuntu clang-format version 21.1.8 (6ubuntu1)	present
+extra	clang-tidy	/usr/bin/clang-tidy	Ubuntu LLVM version 21.1.8	present
+extra	rustfmt	/usr/bin/rustfmt	rustfmt 1.8.0	present
+extra	rust-analyzer	-	-	absent
+extra	cargo-clippy	/usr/bin/cargo-clippy	clippy 0.1.93	present
+extra	golangci-lint	-	-	absent
+extra	gopls	-	-	absent
+extra	mypy	-	-	absent
+extra	ruff	-	-	absent
+extra	black	-	-	absent
+extra	shfmt	/usr/bin/shfmt	3.12.0	present
+extra	eslint	/usr/local/bin/eslint	v10.17.0	present
+extra	prettier	/usr/local/bin/prettier	3.10.3	present
+extra	tsc	/usr/local/bin/tsc	Version 7.1.2	present
+extra	pyright	/usr/local/bin/pyright	pyright 1.1.414	present
+extra	typescript-language-server	/usr/local/bin/typescript-language-server	6.1.0	present
+extra	pnpm	/usr/local/bin/pnpm	12.31.0	present
+extra	mvn	/usr/bin/mvn	[1mApache Maven 3.9.12[m	present
+extra	gradle	/usr/bin/gradle	openjdk version "25.0.5.1" 2026-11-17	present
+extra	bundle	-	-	absent
+extra	gem	/usr/bin/gem	3.6.7	present
+extra	ghc-pkg	/usr/bin/ghc-pkg	GHC package manager version 9.10.3	present
+extra	cabal	/usr/bin/cabal	cabal-install version 3.12.1.0	present
+extra	opam	-	-	absent
+extra	cpan	/usr/bin/cpan	/usr/bin/cpan version 1.64 calling Getopt::Std::getopts (version 1.14 [paranoid]),	present
+extra	luarocks	/usr/bin/luarocks	/usr/bin/luarocks 3.8.0	present

@@ -19,3 +19,10 @@ shfmt
 maven
 gradle
 luarocks
+clang
+rust-analyzer
+rustfmt
+gopls
+mypy
+ruff
+python-pytest

@@ -1,0 +1,143 @@
+== lang provision start 2026-12-29T15:06:08Z owner=apk
+$ apk update
+--- step 1
+v3.24.4-422-g95bf8a97423 [https://dl-cdn.alpinelinux.org/alpine/v3.24/main]
+v3.24.4-424-g6ba43891740 [https://dl-cdn.alpinelinux.org/alpine/v3.24/community]
+OK: 28665 distinct packages available
+rc=0
+$ apk add --no-cache build-base gcc g++ make cmake rust cargo go nodejs npm python3 shellcheck
+--- step 2
+OK: 3525.7 MiB in 350 packages
+rc=0
+$ apk add --no-cache openjdk21 ruby php83 php83-composer R elixir erlang ghc cabal-install lua5.4 perl gfortran shfmt maven gradle luarocks clang-extra-tools clang-format clang-tidy rust-analyzer rustfmt gopls mypy
+--- step 3
+ERROR: unable to select packages:
+  cabal-install (no such package):
+    required by: world[cabal-install]
+  clang-format (no such package):
+    required by: world[clang-format]
+  clang-tidy (no such package):
+    required by: world[clang-tidy]
+  mypy (no such package):
+    required by: world[mypy]
+  php83-composer (no such package):
+    required by: world[php83-composer]
+rc=5
+-- batch failed; installing one by one
+$ apk add --no-cache openjdk21
+--- step 4
+OK: 3525.7 MiB in 350 packages
+rc=0
+$ apk add --no-cache ruby
+--- step 5
+OK: 3525.7 MiB in 350 packages
+rc=0
+$ apk add --no-cache php83
+--- step 6
+OK: 3525.7 MiB in 350 packages
+rc=0
+$ apk add --no-cache php83-composer
+--- step 7
+ERROR: unable to select packages:
+  php83-composer (no such package):
+    required by: world[php83-composer]
+rc=1
+-- absent (install failed): php83-composer
+$ apk add --no-cache R
+--- step 8
+OK: 3525.7 MiB in 350 packages
+rc=0
+$ apk add --no-cache elixir
+--- step 9
+OK: 3525.7 MiB in 350 packages
+rc=0
+$ apk add --no-cache erlang
+--- step 10
+OK: 3525.7 MiB in 350 packages
+rc=0
+$ apk add --no-cache ghc
+--- step 11
+OK: 3525.7 MiB in 350 packages
+rc=0
+$ apk add --no-cache cabal-install
+--- step 12
+ERROR: unable to select packages:
+  cabal-install (no such package):
+    required by: world[cabal-install]
+rc=1
+-- absent (install failed): cabal-install
+$ apk add --no-cache lua5.4
+--- step 13
+OK: 3525.7 MiB in 350 packages
+rc=0
+$ apk add --no-cache perl
+--- step 14
+OK: 3525.7 MiB in 350 packages
+rc=0
+$ apk add --no-cache gfortran
+--- step 15
+OK: 3525.7 MiB in 350 packages
+rc=0
+$ apk add --no-cache shfmt
+--- step 16
+OK: 3525.7 MiB in 350 packages
+rc=0
+$ apk add --no-cache maven
+--- step 17
+OK: 3525.7 MiB in 350 packages
+rc=0
+$ apk add --no-cache gradle
+--- step 18
+OK: 3525.7 MiB in 350 packages
+rc=0
+$ apk add --no-cache luarocks
+--- step 19
+OK: 3525.7 MiB in 350 packages
+rc=0
+$ apk add --no-cache clang-extra-tools
+--- step 20
+OK: 3525.7 MiB in 350 packages
+rc=0
+$ apk add --no-cache clang-format
+--- step 21
+ERROR: unable to select packages:
+  clang-format (no such package):
+    required by: world[clang-format]
+rc=1
+-- absent (install failed): clang-format
+$ apk add --no-cache clang-tidy
+--- step 22
+ERROR: unable to select packages:
+  clang-tidy (no such package):
+    required by: world[clang-tidy]
+rc=1
+-- absent (install failed): clang-tidy
+$ apk add --no-cache rust-analyzer
+--- step 23
+OK: 3525.7 MiB in 350 packages
+rc=0
+$ apk add --no-cache rustfmt
+--- step 24
+OK: 3525.7 MiB in 350 packages
+rc=0
+$ apk add --no-cache gopls
+--- step 25
+OK: 3525.7 MiB in 350 packages
+rc=0
+$ apk add --no-cache mypy
+--- step 26
+ERROR: unable to select packages:
+  mypy (no such package):
+    required by: world[mypy]
+rc=1
+-- absent (install failed): mypy
+-- post: command -v npm >/dev/null 2>&1 && npm install -g pnpm typescript typescript-language-server pyright eslint prettier
+$ sh -c command -v npm >/dev/null 2>&1 && npm install -g pnpm typescript typescript-language-server pyright eslint prettier
+--- step 27
+
+changed 84 packages in 9s
+
+17 packages are looking for funding
+  run `npm fund` for details
+rc=0
+== lang provision done: 46 present / 42 absent

@@ -1,3 +1,13 @@
-== lang provision start 2026-12-29T12:58:33Z owner=zypper
--- ONLY_REQUIRED=1: optional language batch skipped
-== lang provision done: 16 present / 45 absent
+== lang provision start 2026-12-29T15:07:35Z owner=zypper
+-- batch failed; installing one by one
+-- absent (install failed): julia
+-- absent (install failed): lua5.4
+-- absent (install failed): dotnet-sdk-8.0
+-- absent (install failed): gradle
+-- absent (install failed): luarocks
+-- absent (install failed): clang-format
+-- absent (install failed): clang-tidy
+-- absent (install failed): rustfmt
+-- absent (install failed): rust-analyzer
+-- post: command -v npm >/dev/null 2>&1 && npm install -g pnpm typescript typescript-language-server pyright eslint prettier
+== lang provision done: 47 present / 41 absent

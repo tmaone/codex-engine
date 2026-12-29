@@ -1,0 +1,34 @@
+1	dnf makecache
+2	dnf install -y --setopt=tsflags=nodocs gcc gcc-c++ make cmake ninja-build rust cargo golang nodejs npm python3 shellcheck
+3	dnf install -y --setopt=tsflags=nodocs java-21-openjdk-devel ruby php-cli composer R julia elixir erlang ghc cabal-install lua zig perl ocaml clojure gcc-gfortran dotnet-sdk-8.0 shfmt maven gradle luarocks clang-tools-extra clang-tidy rustfmt rust-analyzer clippy golang-gopls mypy ruff python3-pytest
+4	dnf install -y --setopt=tsflags=nodocs java-21-openjdk-devel
+5	dnf install -y --setopt=tsflags=nodocs ruby
+6	dnf install -y --setopt=tsflags=nodocs php-cli
+7	dnf install -y --setopt=tsflags=nodocs composer
+8	dnf install -y --setopt=tsflags=nodocs R
+9	dnf install -y --setopt=tsflags=nodocs julia
+10	dnf install -y --setopt=tsflags=nodocs elixir
+11	dnf install -y --setopt=tsflags=nodocs erlang
+12	dnf install -y --setopt=tsflags=nodocs ghc
+13	dnf install -y --setopt=tsflags=nodocs cabal-install
+14	dnf install -y --setopt=tsflags=nodocs lua
+15	dnf install -y --setopt=tsflags=nodocs zig
+16	dnf install -y --setopt=tsflags=nodocs perl
+17	dnf install -y --setopt=tsflags=nodocs ocaml
+18	dnf install -y --setopt=tsflags=nodocs clojure
+19	dnf install -y --setopt=tsflags=nodocs gcc-gfortran
+20	dnf install -y --setopt=tsflags=nodocs dotnet-sdk-8.0
+21	dnf install -y --setopt=tsflags=nodocs shfmt
+22	dnf install -y --setopt=tsflags=nodocs maven
+23	dnf install -y --setopt=tsflags=nodocs gradle
+24	dnf install -y --setopt=tsflags=nodocs luarocks
+25	dnf install -y --setopt=tsflags=nodocs clang-tools-extra
+26	dnf install -y --setopt=tsflags=nodocs clang-tidy
+27	dnf install -y --setopt=tsflags=nodocs rustfmt
+28	dnf install -y --setopt=tsflags=nodocs rust-analyzer
+29	dnf install -y --setopt=tsflags=nodocs clippy
+30	dnf install -y --setopt=tsflags=nodocs golang-gopls
+31	dnf install -y --setopt=tsflags=nodocs mypy
+32	dnf install -y --setopt=tsflags=nodocs ruff
+33	dnf install -y --setopt=tsflags=nodocs python3-pytest
+34	sh -c command -v npm >/dev/null 2>&1 && npm install -g pnpm typescript typescript-language-server pyright eslint prettier

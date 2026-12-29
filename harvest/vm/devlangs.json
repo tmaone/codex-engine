@@ -1,46 +1,766 @@
 {
- "protocol": "22 §15 · 12.4 (language layer in the development landscape, 2-R94/B6; owner 2026-12-29)",
+ "protocol": "22 \u00a715 \u00b7 12.4 (language layer in the development landscape, 2-R94/B6; owner 2026-12-29)",
  "round": "2-R94",
- "note": "Every language row of spec §12.4 (core, preferred, optional) and every package-manager family is accounted for in the development landscape at build: the VM dev-language provisioner installs the toolchain + default manager from this table and records a dev_langs.tsv row per tool (present with version, or absent with the reason). A family that has no package for a language records it absent; it is never omitted. Host discovery (seed overlay) adds any of these toolchains found outside the frame with the same row shape. Install lists are the plan until the VM run records the resolved versions; `owners` matches harvest/vm/lima_yaml.py / vmlib.sh (dpkg, rpm, pacman, apk, zypper, portage, nix). Only core+preferred are required for the frame to verify; optional rows may be absent.",
+ "note": "Every language row of spec \u00a712.4 (core, preferred, optional) and every package-manager family is accounted for in the development landscape at build: the VM dev-language provisioner installs the toolchain + default manager from this table and records a dev_langs.tsv row per tool (present with version, or absent with the reason). A family that has no package for a language records it absent; it is never omitted. Host discovery (seed overlay) adds any of these toolchains found outside the frame with the same row shape. Install lists are the plan until the VM run records the resolved versions; `owners` matches harvest/vm/lima_yaml.py / vmlib.sh (dpkg, rpm, pacman, apk, zypper, portage, nix). Only core+preferred are required for the frame to verify; optional rows may be absent.",
  "languages": {
-  "c":       {"tier": "core",      "tools": ["gcc", "g++", "make", "cmake", "ninja"], "managers": [], "lsp": ["clangd"]},
-  "cpp":     {"tier": "core",      "tools": ["g++"], "managers": [], "lsp": ["clangd"]},
-  "rust":    {"tier": "preferred", "tools": ["rustc", "cargo"], "managers": ["rustup", "cargo"], "lsp": ["rust-analyzer"]},
-  "python":  {"tier": "core",      "tools": ["python3"], "managers": ["uv", "pip"], "lsp": ["pyright"]},
-  "js":      {"tier": "preferred", "tools": ["node"], "managers": ["pnpm", "npm"], "lsp": ["typescript-language-server"]},
-  "ts":      {"tier": "preferred", "tools": ["node"], "managers": ["pnpm"], "lsp": ["typescript-language-server"]},
-  "go":      {"tier": "preferred", "tools": ["go"], "managers": ["go"], "lsp": ["gopls"]},
-  "java":    {"tier": "optional",  "tools": ["javac", "java"], "managers": ["maven", "gradle"], "lsp": ["jdtls"]},
-  "csharp":  {"tier": "optional",  "tools": ["dotnet"], "managers": ["nuget"], "lsp": ["roslyn"]},
-  "ruby":    {"tier": "optional",  "tools": ["ruby"], "managers": ["bundler", "gem"], "lsp": ["ruby-lsp"]},
-  "php":     {"tier": "optional",  "tools": ["php"], "managers": ["composer"], "lsp": ["phpactor"]},
-  "swift":   {"tier": "optional",  "tools": ["swiftc"], "managers": ["swift"], "lsp": ["sourcekit-lsp"]},
-  "kotlin":  {"tier": "optional",  "tools": ["kotlinc"], "managers": ["gradle"], "lsp": ["kotlin-language-server"]},
-  "dart":    {"tier": "optional",  "tools": ["dart"], "managers": ["pub"], "lsp": ["dart"]},
-  "shell":   {"tier": "core",      "tools": ["sh", "bash", "zsh"], "managers": [], "lsp": ["bash-language-server"]},
-  "r":       {"tier": "optional",  "tools": ["R"], "managers": ["R"], "lsp": []},
-  "julia":   {"tier": "optional",  "tools": ["julia"], "managers": ["Pkg"], "lsp": []},
-  "elixir":  {"tier": "optional",  "tools": ["elixir"], "managers": ["mix", "hex"], "lsp": ["elixir-ls"]},
-  "erlang":  {"tier": "optional",  "tools": ["erl"], "managers": [], "lsp": []},
-  "haskell": {"tier": "optional",  "tools": ["ghc"], "managers": ["cabal"], "lsp": ["haskell-language-server"]},
-  "lua":     {"tier": "optional",  "tools": ["lua"], "managers": ["luarocks"], "lsp": ["lua-language-server"]},
-  "zig":     {"tier": "optional",  "tools": ["zig"], "managers": [], "lsp": ["zls"]},
-  "perl":    {"tier": "optional",  "tools": ["perl"], "managers": ["cpanm"], "lsp": []},
-  "scala":   {"tier": "optional",  "tools": ["scala", "scalac"], "managers": ["coursier"], "lsp": ["metals"]},
-  "clojure": {"tier": "optional",  "tools": ["clojure"], "managers": ["deps"], "lsp": ["clojure-lsp"]},
-  "ocaml":   {"tier": "optional",  "tools": ["ocaml"], "managers": ["opam"], "lsp": ["ocaml-lsp"]},
-  "fortran": {"tier": "optional",  "tools": ["gfortran"], "managers": [], "lsp": []},
-  "solidity":{"tier": "optional",  "tools": ["solc"], "managers": [], "lsp": ["solc"]}
+  "c": {
+   "tier": "core",
+   "tools": [
+    "gcc",
+    "g++",
+    "make",
+    "cmake",
+    "ninja"
+   ],
+   "managers": [],
+   "lsp": [
+    "clangd"
+   ]
+  },
+  "cpp": {
+   "tier": "core",
+   "tools": [
+    "g++"
+   ],
+   "managers": [],
+   "lsp": [
+    "clangd"
+   ]
+  },
+  "rust": {
+   "tier": "preferred",
+   "tools": [
+    "rustc",
+    "cargo"
+   ],
+   "managers": [
+    "rustup",
+    "cargo"
+   ],
+   "lsp": [
+    "rust-analyzer"
+   ]
+  },
+  "python": {
+   "tier": "core",
+   "tools": [
+    "python3"
+   ],
+   "managers": [
+    "uv",
+    "pip"
+   ],
+   "lsp": [
+    "pyright"
+   ]
+  },
+  "js": {
+   "tier": "preferred",
+   "tools": [
+    "node"
+   ],
+   "managers": [
+    "pnpm",
+    "npm"
+   ],
+   "lsp": [
+    "typescript-language-server"
+   ]
+  },
+  "ts": {
+   "tier": "preferred",
+   "tools": [
+    "node"
+   ],
+   "managers": [
+    "pnpm"
+   ],
+   "lsp": [
+    "typescript-language-server"
+   ]
+  },
+  "go": {
+   "tier": "preferred",
+   "tools": [
+    "go"
+   ],
+   "managers": [
+    "go"
+   ],
+   "lsp": [
+    "gopls"
+   ]
+  },
+  "java": {
+   "tier": "optional",
+   "tools": [
+    "javac",
+    "java"
+   ],
+   "managers": [
+    "maven",
+    "gradle"
+   ],
+   "lsp": [
+    "jdtls"
+   ]
+  },
+  "csharp": {
+   "tier": "optional",
+   "tools": [
+    "dotnet"
+   ],
+   "managers": [
+    "nuget"
+   ],
+   "lsp": [
+    "roslyn"
+   ]
+  },
+  "ruby": {
+   "tier": "optional",
+   "tools": [
+    "ruby"
+   ],
+   "managers": [
+    "bundler",
+    "gem"
+   ],
+   "lsp": [
+    "ruby-lsp"
+   ]
+  },
+  "php": {
+   "tier": "optional",
+   "tools": [
+    "php"
+   ],
+   "managers": [
+    "composer"
+   ],
+   "lsp": [
+    "phpactor"
+   ]
+  },
+  "swift": {
+   "tier": "optional",
+   "tools": [
+    "swiftc"
+   ],
+   "managers": [
+    "swift"
+   ],
+   "lsp": [
+    "sourcekit-lsp"
+   ]
+  },
+  "kotlin": {
+   "tier": "optional",
+   "tools": [
+    "kotlinc"
+   ],
+   "managers": [
+    "gradle"
+   ],
+   "lsp": [
+    "kotlin-language-server"
+   ]
+  },
+  "dart": {
+   "tier": "optional",
+   "tools": [
+    "dart"
+   ],
+   "managers": [
+    "pub"
+   ],
+   "lsp": [
+    "dart"
+   ]
+  },
+  "shell": {
+   "tier": "core",
+   "tools": [
+    "sh",
+    "bash",
+    "zsh"
+   ],
+   "managers": [],
+   "lsp": [
+    "bash-language-server"
+   ]
+  },
+  "r": {
+   "tier": "optional",
+   "tools": [
+    "R"
+   ],
+   "managers": [
+    "R"
+   ],
+   "lsp": []
+  },
+  "julia": {
+   "tier": "optional",
+   "tools": [
+    "julia"
+   ],
+   "managers": [
+    "Pkg"
+   ],
+   "lsp": []
+  },
+  "elixir": {
+   "tier": "optional",
+   "tools": [
+    "elixir"
+   ],
+   "managers": [
+    "mix",
+    "hex"
+   ],
+   "lsp": [
+    "elixir-ls"
+   ]
+  },
+  "erlang": {
+   "tier": "optional",
+   "tools": [
+    "erl"
+   ],
+   "managers": [],
+   "lsp": []
+  },
+  "haskell": {
+   "tier": "optional",
+   "tools": [
+    "ghc"
+   ],
+   "managers": [
+    "cabal"
+   ],
+   "lsp": [
+    "haskell-language-server"
+   ]
+  },
+  "lua": {
+   "tier": "optional",
+   "tools": [
+    "lua"
+   ],
+   "managers": [
+    "luarocks"
+   ],
+   "lsp": [
+    "lua-language-server"
+   ]
+  },
+  "zig": {
+   "tier": "optional",
+   "tools": [
+    "zig"
+   ],
+   "managers": [],
+   "lsp": [
+    "zls"
+   ]
+  },
+  "perl": {
+   "tier": "optional",
+   "tools": [
+    "perl"
+   ],
+   "managers": [
+    "cpanm"
+   ],
+   "lsp": []
+  },
+  "scala": {
+   "tier": "optional",
+   "tools": [
+    "scala",
+    "scalac"
+   ],
+   "managers": [
+    "coursier"
+   ],
+   "lsp": [
+    "metals"
+   ]
+  },
+  "clojure": {
+   "tier": "optional",
+   "tools": [
+    "clojure"
+   ],
+   "managers": [
+    "deps"
+   ],
+   "lsp": [
+    "clojure-lsp"
+   ]
+  },
+  "ocaml": {
+   "tier": "optional",
+   "tools": [
+    "ocaml"
+   ],
+   "managers": [
+    "opam"
+   ],
+   "lsp": [
+    "ocaml-lsp"
+   ]
+  },
+  "fortran": {
+   "tier": "optional",
+   "tools": [
+    "gfortran"
+   ],
+   "managers": [],
+   "lsp": []
+  },
+  "solidity": {
+   "tier": "optional",
+   "tools": [
+    "solc"
+   ],
+   "managers": [],
+   "lsp": [
+    "solc"
+   ]
+  }
  },
  "families": {
-  "ubuntu-26.04": {"owner": "dpkg", "required": ["build-essential", "rustc", "cargo", "golang-go", "nodejs", "npm", "python3", "python3-venv", "shellcheck"], "optional": ["default-jdk", "ruby", "php-cli", "composer", "r-base", "julia", "elixir", "erlang", "ghc", "cabal-install", "lua5.4", "perl", "ocaml", "clojure", "scala", "gfortran", "dotnet-sdk-8.0", "shellcheck", "shfmt", "maven", "gradle", "luarocks"]},
-  "debian-13":    {"owner": "dpkg", "required": ["build-essential", "rustc", "cargo", "golang-go", "nodejs", "npm", "python3", "python3-venv", "shellcheck"], "optional": ["default-jdk", "ruby", "php-cli", "composer", "r-base", "julia", "elixir", "erlang", "ghc", "cabal-install", "lua5.4", "perl", "ocaml", "clojure", "gfortran", "dotnet-sdk-8.0", "shfmt", "maven", "gradle", "luarocks"]},
-  "fedora-45":    {"owner": "rpm",  "required": ["gcc", "gcc-c++", "make", "cmake", "ninja-build", "rust", "cargo", "golang", "nodejs", "npm", "python3", "shellcheck"], "optional": ["java-21-openjdk-devel", "ruby", "php-cli", "composer", "R", "julia", "elixir", "erlang", "ghc", "cabal-install", "lua", "zig", "perl", "ocaml", "clojure", "gcc-gfortran", "dotnet-sdk-8.0", "shfmt", "maven", "gradle", "luarocks"]},
-  "arch":         {"owner": "pacman","required": ["base-devel", "rust", "go", "nodejs", "npm", "python", "shellcheck"], "optional": ["jdk-openjdk", "ruby", "php", "composer", "r", "julia", "elixir", "erlang", "ghc", "cabal-install", "lua", "zig", "perl", "ocaml", "clojure", "gcc-fortran", "dotnet-sdk", "shfmt", "maven", "gradle", "luarocks"]},
-  "alpine-3.24":  {"owner": "apk",  "required": ["build-base", "gcc", "g++", "make", "cmake", "rust", "cargo", "go", "nodejs", "npm", "python3", "shellcheck"], "optional": ["openjdk21", "ruby", "php83", "php83-composer", "R", "elixir", "erlang", "ghc", "cabal-install", "lua5.4", "perl", "gfortran", "shfmt", "maven", "gradle", "luarocks"]},
-  "opensuse-tumbleweed": {"owner": "zypper", "required": ["gcc", "gcc-c++", "make", "cmake", "ninja", "rust", "cargo", "go", "nodejs", "npm", "python3", "shellcheck"], "optional": ["java-21-openjdk-devel", "ruby", "php8", "php8-composer", "R-base", "julia", "elixir", "erlang", "ghc", "cabal-install", "lua5.4", "perl", "ocaml", "clojure", "gcc-fortran", "dotnet-sdk-8.0", "shfmt", "maven", "gradle", "luarocks"]},
-  "gentoo":       {"owner": "portage", "required": ["dev-lang/rust", "dev-lang/go", "dev-lang/nodejs", "dev-lang/python", "dev-util/cmake", "app-misc/shellcheck"], "optional": ["dev-java/openjdk", "dev-lang/ruby", "dev-php/php", "dev-php/composer", "dev-lang/R", "dev-lang/julia", "dev-lang/erlang", "dev-lang/elixir", "dev-lang/ghc", "dev-lang/lua", "dev-lang/zig", "dev-lang/perl", "dev-lang/ocaml", "dev-lang/clojure", "dev-lang/gfortran", "dev-dotnet/dotnet-sdk", "dev-vcs/git", "dev-build/maven", "dev-build/gradle", "dev-libs/luarocks"]},
-  "nixos-26.11":  {"owner": "nix",  "required": ["rustc", "cargo", "go", "nodejs", "python3", "shellcheck"], "optional": ["jdk", "ruby", "php", "composer", "R", "julia", "elixir", "erlang", "ghc", "cabal-install", "lua", "zig", "perl", "ocaml", "clojure", "dotnet-sdk", "gfortran", "shfmt", "maven", "gradle", "luarocks"]},
-  "macos-27.3":   {"owner": "brew", "required": ["rust", "go", "node", "pnpm", "python"], "optional": ["openjdk", "ruby", "php", "composer", "r", "julia", "elixir", "erlang", "ghc", "cabal-install", "lua", "zig", "perl", "ocaml", "clojure", "gfortran", "dotnet-sdk", "shellcheck", "shfmt", "maven", "gradle", "luarocks"]}
- }
+  "ubuntu-26.04": {
+   "owner": "dpkg",
+   "required": [
+    "build-essential",
+    "rustc",
+    "cargo",
+    "golang-go",
+    "nodejs",
+    "npm",
+    "python3",
+    "python3-venv",
+    "shellcheck"
+   ],
+   "optional": [
+    "default-jdk",
+    "ruby",
+    "php-cli",
+    "composer",
+    "r-base",
+    "julia",
+    "elixir",
+    "erlang",
+    "ghc",
+    "cabal-install",
+    "lua5.4",
+    "perl",
+    "ocaml",
+    "clojure",
+    "scala",
+    "gfortran",
+    "dotnet-sdk-8.0",
+    "shellcheck",
+    "shfmt",
+    "maven",
+    "gradle",
+    "luarocks",
+    "clangd",
+    "clang-format",
+    "clang-tidy",
+    "rustfmt",
+    "rust-analyzer",
+    "rust-clippy",
+    "golang-gopls",
+    "python3-mypy",
+    "ruff",
+    "python3-pytest"
+   ]
+  },
+  "debian-13": {
+   "owner": "dpkg",
+   "required": [
+    "build-essential",
+    "rustc",
+    "cargo",
+    "golang-go",
+    "nodejs",
+    "npm",
+    "python3",
+    "python3-venv",
+    "shellcheck"
+   ],
+   "optional": [
+    "default-jdk",
+    "ruby",
+    "php-cli",
+    "composer",
+    "r-base",
+    "julia",
+    "elixir",
+    "erlang",
+    "ghc",
+    "cabal-install",
+    "lua5.4",
+    "perl",
+    "ocaml",
+    "clojure",
+    "gfortran",
+    "dotnet-sdk-8.0",
+    "shfmt",
+    "maven",
+    "gradle",
+    "luarocks",
+    "clangd",
+    "clang-format",
+    "clang-tidy",
+    "rustfmt",
+    "rust-analyzer",
+    "rust-clippy",
+    "golang-gopls",
+    "mypy",
+    "ruff"
+   ]
+  },
+  "fedora-45": {
+   "owner": "rpm",
+   "required": [
+    "gcc",
+    "gcc-c++",
+    "make",
+    "cmake",
+    "ninja-build",
+    "rust",
+    "cargo",
+    "golang",
+    "nodejs",
+    "npm",
+    "python3",
+    "shellcheck"
+   ],
+   "optional": [
+    "java-21-openjdk-devel",
+    "ruby",
+    "php-cli",
+    "composer",
+    "R",
+    "julia",
+    "elixir",
+    "erlang",
+    "ghc",
+    "cabal-install",
+    "lua",
+    "zig",
+    "perl",
+    "ocaml",
+    "clojure",
+    "gcc-gfortran",
+    "dotnet-sdk-8.0",
+    "shfmt",
+    "maven",
+    "gradle",
+    "luarocks",
+    "clang-tools-extra",
+    "clang-tidy",
+    "rustfmt",
+    "rust-analyzer",
+    "clippy",
+    "golang-gopls",
+    "mypy",
+    "ruff",
+    "python3-pytest"
+   ]
+  },
+  "arch": {
+   "owner": "pacman",
+   "required": [
+    "base-devel",
+    "rust",
+    "go",
+    "nodejs",
+    "npm",
+    "python",
+    "shellcheck"
+   ],
+   "optional": [
+    "jdk-openjdk",
+    "ruby",
+    "php",
+    "composer",
+    "r",
+    "julia",
+    "elixir",
+    "erlang",
+    "ghc",
+    "cabal-install",
+    "lua",
+    "zig",
+    "perl",
+    "ocaml",
+    "clojure",
+    "gcc-fortran",
+    "dotnet-sdk",
+    "shfmt",
+    "maven",
+    "gradle",
+    "luarocks",
+    "clang",
+    "rust-analyzer",
+    "rustfmt",
+    "gopls",
+    "mypy",
+    "ruff",
+    "python-pytest"
+   ]
+  },
+  "alpine-3.24": {
+   "owner": "apk",
+   "required": [
+    "build-base",
+    "gcc",
+    "g++",
+    "make",
+    "cmake",
+    "rust",
+    "cargo",
+    "go",
+    "nodejs",
+    "npm",
+    "python3",
+    "shellcheck"
+   ],
+   "optional": [
+    "openjdk21",
+    "ruby",
+    "php83",
+    "php83-composer",
+    "R",
+    "elixir",
+    "erlang",
+    "ghc",
+    "cabal-install",
+    "lua5.4",
+    "perl",
+    "gfortran",
+    "shfmt",
+    "maven",
+    "gradle",
+    "luarocks",
+    "clang-extra-tools",
+    "clang-format",
+    "clang-tidy",
+    "rust-analyzer",
+    "rustfmt",
+    "gopls",
+    "mypy"
+   ]
+  },
+  "opensuse-tumbleweed": {
+   "owner": "zypper",
+   "required": [
+    "gcc",
+    "gcc-c++",
+    "make",
+    "cmake",
+    "ninja",
+    "rust",
+    "cargo",
+    "go",
+    "nodejs",
+    "npm",
+    "python3",
+    "shellcheck"
+   ],
+   "optional": [
+    "java-21-openjdk-devel",
+    "ruby",
+    "php8",
+    "php8-composer",
+    "R-base",
+    "julia",
+    "elixir",
+    "erlang",
+    "ghc",
+    "cabal-install",
+    "lua5.4",
+    "perl",
+    "ocaml",
+    "clojure",
+    "gcc-fortran",
+    "dotnet-sdk-8.0",
+    "shfmt",
+    "maven",
+    "gradle",
+    "luarocks",
+    "clang-tools",
+    "clang-format",
+    "clang-tidy",
+    "rustfmt",
+    "rust-analyzer",
+    "gopls",
+    "mypy",
+    "ruff"
+   ]
+  },
+  "gentoo": {
+   "owner": "portage",
+   "required": [
+    "dev-lang/rust",
+    "dev-lang/go",
+    "dev-lang/nodejs",
+    "dev-lang/python",
+    "dev-util/cmake",
+    "app-misc/shellcheck"
+   ],
+   "optional": [
+    "dev-java/openjdk",
+    "dev-lang/ruby",
+    "dev-php/php",
+    "dev-php/composer",
+    "dev-lang/R",
+    "dev-lang/julia",
+    "dev-lang/erlang",
+    "dev-lang/elixir",
+    "dev-lang/ghc",
+    "dev-lang/lua",
+    "dev-lang/zig",
+    "dev-lang/perl",
+    "dev-lang/ocaml",
+    "dev-lang/clojure",
+    "dev-lang/gfortran",
+    "dev-dotnet/dotnet-sdk",
+    "dev-vcs/git",
+    "dev-build/maven",
+    "dev-build/gradle",
+    "dev-libs/luarocks",
+    "dev-util/clangd",
+    "dev-util/clang-format",
+    "dev-util/clang-tidy",
+    "dev-util/rust-analyzer",
+    "dev-util/rustfmt",
+    "dev-libs/gopls",
+    "dev-python/mypy",
+    "dev-python/ruff"
+   ]
+  },
+  "nixos-26.11": {
+   "owner": "nix",
+   "required": [
+    "rustc",
+    "cargo",
+    "go",
+    "nodejs",
+    "python3",
+    "shellcheck"
+   ],
+   "optional": [
+    "jdk",
+    "ruby",
+    "php",
+    "composer",
+    "R",
+    "julia",
+    "elixir",
+    "erlang",
+    "ghc",
+    "cabal-install",
+    "lua",
+    "zig",
+    "perl",
+    "ocaml",
+    "clojure",
+    "dotnet-sdk",
+    "gfortran",
+    "shfmt",
+    "maven",
+    "gradle",
+    "luarocks",
+    "clangd",
+    "clang-format",
+    "clang-tidy",
+    "rust-analyzer",
+    "rustfmt",
+    "gopls",
+    "mypy",
+    "ruff"
+   ]
+  },
+  "macos-27.3": {
+   "owner": "brew",
+   "required": [
+    "rust",
+    "go",
+    "node",
+    "pnpm",
+    "python"
+   ],
+   "optional": [
+    "cabal-install",
+    "clang-format",
+    "clojure",
+    "composer",
+    "dotnet-sdk",
+    "elixir",
+    "erlang",
+    "gfortran",
+    "ghc",
+    "golangci-lint",
+    "gopls",
+    "gradle",
+    "julia",
+    "lua",
+    "luarocks",
+    "maven",
+    "mypy",
+    "ocaml",
+    "openjdk",
+    "perl",
+    "php",
+    "r",
+    "ruby",
+    "ruff",
+    "rust-analyzer",
+    "rustfmt",
+    "shellcheck",
+    "shfmt",
+    "zig"
+   ],
+   "clt": "xcode-select --install (clang/clangd/clang-format/make/git/python3/swift)"
+  }
+ },
+ "post": [
+  "command -v npm >/dev/null 2>&1 && npm install -g pnpm typescript typescript-language-server pyright eslint prettier"
+ ],
+ "extra_tools": [
+  "clangd",
+  "clang-format",
+  "clang-tidy",
+  "rustfmt",
+  "rust-analyzer",
+  "cargo-clippy",
+  "golangci-lint",
+  "gopls",
+  "mypy",
+  "ruff",
+  "black",
+  "shfmt",
+  "eslint",
+  "prettier",
+  "tsc",
+  "pyright",
+  "typescript-language-server",
+  "pnpm",
+  "mvn",
+  "gradle",
+  "bundle",
+  "gem",
+  "ghc-pkg",
+  "cabal",
+  "opam",
+  "cpan",
+  "luarocks"
+ ]
 }

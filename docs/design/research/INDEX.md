@@ -103,3 +103,4 @@ The reports are copied here from the pre-reorg `docs/2-research/` (plus the new 
 | 92 | `2-R92-storage-and-index-architecture.md` | 2-R92 — Storage and index architecture for the graph: survey, candidate mini-evaluations, recommendation |
 | 93 | `2-R93-seed-content.md` | 2-R93 — What the seed carries: pre-built, host-captured, shared; sizes and assumptions |
 | 94 | `2-R94-b4b5b6-desk.md` | 2-R94 — B4/B5/B6 desk round: ingestion leftovers, deep-research follow-ups, landscape gaps |
+| 95 | `2-R95-language-layer-capture.md` | 2-R95 — Language layer capture: results on six Linux families, peculiarities, normalized sets |

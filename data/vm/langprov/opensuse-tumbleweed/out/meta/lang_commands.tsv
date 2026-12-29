@@ -1,0 +1,32 @@
+1	zypper -n refresh
+2	zypper -n install gcc gcc-c++ make cmake ninja rust cargo go nodejs npm python3 shellcheck
+3	zypper -n install java-21-openjdk-devel ruby php8 php8-composer R-base julia elixir erlang ghc cabal-install lua5.4 perl ocaml clojure gcc-fortran dotnet-sdk-8.0 shfmt maven gradle luarocks clang-tools clang-format clang-tidy rustfmt rust-analyzer gopls mypy ruff
+4	zypper -n install java-21-openjdk-devel
+5	zypper -n install ruby
+6	zypper -n install php8
+7	zypper -n install php8-composer
+8	zypper -n install R-base
+9	zypper -n install julia
+10	zypper -n install elixir
+11	zypper -n install erlang
+12	zypper -n install ghc
+13	zypper -n install cabal-install
+14	zypper -n install lua5.4
+15	zypper -n install perl
+16	zypper -n install ocaml
+17	zypper -n install clojure
+18	zypper -n install gcc-fortran
+19	zypper -n install dotnet-sdk-8.0
+20	zypper -n install shfmt
+21	zypper -n install maven
+22	zypper -n install gradle
+23	zypper -n install luarocks
+24	zypper -n install clang-tools
+25	zypper -n install clang-format
+26	zypper -n install clang-tidy
+27	zypper -n install rustfmt
+28	zypper -n install rust-analyzer
+29	zypper -n install gopls
+30	zypper -n install mypy
+31	zypper -n install ruff
+32	sh -c command -v npm >/dev/null 2>&1 && npm install -g pnpm typescript typescript-language-server pyright eslint prettier

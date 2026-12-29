@@ -86,16 +86,24 @@ else
   log "-- ONLY_REQUIRED=1: optional language batch skipped"
 fi
 
+if [ -f "$HARVEST_DIR/lang_post.txt" ]; then
+  while IFS= read -r line; do
+    [ -n "$line" ] || continue
+    log "-- post: $line"
+    lang_step sh -c "$line" || true
+  done <"$HARVEST_DIR/lang_post.txt"
+fi
+
 : >"$OUT/meta/dev_langs.tsv"
 if [ -f "$HARVEST_DIR/lang_tools.txt" ]; then
   while IFS="$TAB" read -r lid tool; do
     [ -n "${tool:-}" ] || continue
-    p=$(command -v "$tool" 2>/dev/null || true)
+    p=$(command -v "$tool" </dev/null 2>/dev/null || true)
     if [ -n "$p" ]; then
       case "$tool" in
-        go) v=$(go version 2>&1 | head -1 | tr -d '\r' | cut -c1-140) ;;
+        go) v=$(go version </dev/null 2>&1 | head -1 | tr -d '\r' | cut -c1-140) ;;
         sh) v=sh ;;
-        *)  v=$("$tool" --version 2>&1 | head -1 | tr -d '\r' | cut -c1-140) ;;
+        *)  v=$("$tool" --version </dev/null 2>&1 | head -1 | tr -d '\r' | cut -c1-140) ;;
       esac
       printf '%s\t%s\t%s\t%s\tpresent\n' "$lid" "$tool" "$p" "$v" >>"$OUT/meta/dev_langs.tsv"
     else

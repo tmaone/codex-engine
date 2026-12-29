@@ -11,51 +11,78 @@ python	python3	/usr/bin/python3	Python 3.14.10	present
 python	uv	-	-	absent
 python	pip	-	-	absent
 js	node	/usr/bin/node	v26.15.1	present
-js	pnpm	-	-	absent
+js	pnpm	/usr/bin/pnpm	12.31.0	present
 js	npm	/usr/bin/npm	12.2.3	present
 ts	node	/usr/bin/node	v26.15.1	present
-ts	pnpm	-	-	absent
+ts	pnpm	/usr/bin/pnpm	12.31.0	present
 go	go	/usr/bin/go	go version go1.27.5-X:nodwarf5 linux/arm64	present
-java	javac	-	-	absent
-java	java	-	-	absent
+java	javac	/usr/bin/javac	javac 27.0.1.1	present
+java	java	/usr/bin/java	openjdk 27.0.1.1 2026-11-17	present
 java	maven	-	-	absent
-java	gradle	-	-	absent
+java	gradle	/usr/bin/gradle		present
 csharp	dotnet	-	-	absent
 csharp	nuget	-	-	absent
-ruby	ruby	-	-	absent
+ruby	ruby	/usr/bin/ruby	ruby 3.4.13 (2026-11-19 revision 48857d6f2e) +PRISM [aarch64-linux]	present
 ruby	bundler	-	-	absent
-ruby	gem	-	-	absent
-php	php	-	-	absent
-php	composer	-	-	absent
+ruby	gem	/usr/bin/gem	3.6.9	present
+php	php	/usr/bin/php	PHP 8.5.14 (cli) (built: Dec 18 2026 11:47:12) (NTS)	present
+php	composer	/usr/bin/composer	Composer plugins have been disabled for safety in this non-interactive session.	present
 swift	swiftc	-	-	absent
 swift	swift	-	-	absent
 kotlin	kotlinc	-	-	absent
-kotlin	gradle	-	-	absent
+kotlin	gradle	/usr/bin/gradle		present
 dart	dart	-	-	absent
 dart	pub	-	-	absent
 shell	sh	/usr/bin/sh	sh	present
 shell	bash	/usr/bin/bash	GNU bash, version 5.3.20(1)-release (aarch64-unknown-linux-gnu)	present
 shell	zsh	-	-	absent
-r	R	-	-	absent
+r	R	/usr/bin/R	R version 4.6.2 (2026-10-29) -- "Diversified Portfolio"	present
 julia	julia	-	-	absent
 julia	Pkg	-	-	absent
-elixir	elixir	-	-	absent
-elixir	mix	-	-	absent
+elixir	elixir	/usr/bin/elixir	Erlang/OTP 29 [erts-17.1.4] [source-c2df8dc800] [64-bit] [smp:4:4] [ds:4:4:10] [async-threads:1] [jit]	present
+elixir	mix	/usr/bin/mix	Erlang/OTP 29 [erts-17.1.4] [source-c2df8dc800] [64-bit] [smp:4:4] [ds:4:4:10] [async-threads:1] [jit]	present
 elixir	hex	-	-	absent
-erlang	erl	-	-	absent
+erlang	erl	/usr/bin/erl	Erlang/OTP 29 [erts-17.1.4] [source-c2df8dc800] [64-bit] [smp:4:4] [ds:4:4:10] [async-threads:1] [jit]	present
 haskell	ghc	-	-	absent
 haskell	cabal	-	-	absent
-lua	lua	-	-	absent
-lua	luarocks	-	-	absent
-zig	zig	-	-	absent
+lua	lua	/usr/bin/lua	lua: unrecognized option '--version'	present
+lua	luarocks	/usr/bin/luarocks	/usr/bin/luarocks 3.13.0	present
+zig	zig	/usr/bin/zig	info: Usage: zig [command] [options]	present
 perl	perl	/usr/bin/perl		present
 perl	cpanm	-	-	absent
 scala	scala	-	-	absent
 scala	scalac	-	-	absent
 scala	coursier	-	-	absent
-clojure	clojure	-	-	absent
+clojure	clojure	/usr/bin/clojure	Clojure CLI version 1.12.8.1691	present
 clojure	deps	-	-	absent
-ocaml	ocaml	-	-	absent
+ocaml	ocaml	/usr/bin/ocaml	The OCaml toplevel, version 5.5.2	present
 ocaml	opam	-	-	absent
-fortran	gfortran	-	-	absent
+fortran	gfortran	/usr/bin/gfortran	GNU Fortran (GCC) 16.1.1 20260430	present
 solidity	solc	-	-	absent
+extra	clangd	/usr/bin/clangd	clangd version 23.1.7	present
+extra	clang-format	/usr/bin/clang-format	clang-format version 23.1.7	present
+extra	clang-tidy	/usr/bin/clang-tidy	LLVM (http://llvm.org/):	present
+extra	rustfmt	/usr/bin/rustfmt	rustfmt 1.12.0	present
+extra	rust-analyzer	-	-	absent
+extra	cargo-clippy	/usr/bin/cargo-clippy	clippy 0.1.101	present
+extra	golangci-lint	-	-	absent
+extra	gopls	/usr/bin/gopls	gopls: unknown flag: --version	present
+extra	mypy	/usr/bin/mypy	mypy 2.4.1 (compiled: no)	present
+extra	ruff	/usr/bin/ruff	ruff 0.17.8	present
+extra	black	-	-	absent
+extra	shfmt	/usr/bin/shfmt	v3.15.0	present
+extra	eslint	/usr/bin/eslint	v10.17.0	present
+extra	prettier	/usr/bin/prettier	3.10.3	present
+extra	tsc	/usr/bin/tsc	Version 7.1.2	present
+extra	pyright	/usr/bin/pyright	pyright 1.1.414	present
+extra	typescript-language-server	/usr/bin/typescript-language-server	6.1.0	present
+extra	pnpm	/usr/bin/pnpm	12.31.0	present
+extra	mvn	/usr/bin/mvn	Apache Maven 3.10.3 (4234abdc589185140e07bdddc1df8641e20288df)	present
+extra	gradle	/usr/bin/gradle		present
+extra	bundle	-	-	absent
+extra	gem	/usr/bin/gem	3.6.9	present
+extra	ghc-pkg	-	-	absent
+extra	cabal	-	-	absent
+extra	opam	-	-	absent
+extra	cpan	-	-	absent
+extra	luarocks	/usr/bin/luarocks	/usr/bin/luarocks 3.13.0	present

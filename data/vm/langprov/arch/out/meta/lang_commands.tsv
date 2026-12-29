@@ -7,3 +7,33 @@
 7	pacman -S --needed --noconfirm npm
 8	pacman -S --needed --noconfirm python
 9	pacman -S --needed --noconfirm shellcheck
+10	pacman -S --needed --noconfirm jdk-openjdk ruby php composer r julia elixir erlang ghc cabal-install lua zig perl ocaml clojure gcc-fortran dotnet-sdk shfmt maven gradle luarocks clang rust-analyzer rustfmt gopls mypy ruff python-pytest
+11	pacman -S --needed --noconfirm jdk-openjdk
+12	pacman -S --needed --noconfirm ruby
+13	pacman -S --needed --noconfirm php
+14	pacman -S --needed --noconfirm composer
+15	pacman -S --needed --noconfirm r
+16	pacman -S --needed --noconfirm julia
+17	pacman -S --needed --noconfirm elixir
+18	pacman -S --needed --noconfirm erlang
+19	pacman -S --needed --noconfirm ghc
+20	pacman -S --needed --noconfirm cabal-install
+21	pacman -S --needed --noconfirm lua
+22	pacman -S --needed --noconfirm zig
+23	pacman -S --needed --noconfirm perl
+24	pacman -S --needed --noconfirm ocaml
+25	pacman -S --needed --noconfirm clojure
+26	pacman -S --needed --noconfirm gcc-fortran
+27	pacman -S --needed --noconfirm dotnet-sdk
+28	pacman -S --needed --noconfirm shfmt
+29	pacman -S --needed --noconfirm maven
+30	pacman -S --needed --noconfirm gradle
+31	pacman -S --needed --noconfirm luarocks
+32	pacman -S --needed --noconfirm clang
+33	pacman -S --needed --noconfirm rust-analyzer
+34	pacman -S --needed --noconfirm rustfmt
+35	pacman -S --needed --noconfirm gopls
+36	pacman -S --needed --noconfirm mypy
+37	pacman -S --needed --noconfirm ruff
+38	pacman -S --needed --noconfirm python-pytest
+39	sh -c command -v npm >/dev/null 2>&1 && npm install -g pnpm typescript typescript-language-server pyright eslint prettier

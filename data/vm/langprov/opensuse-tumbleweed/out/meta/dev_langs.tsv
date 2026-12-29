@@ -16,17 +16,17 @@ js	npm	/usr/bin/npm	11.21.3	present
 ts	node	/usr/bin/node	v26.15.1	present
 ts	pnpm	-	-	absent
 go	go	/usr/bin/go	go version go1.27.5 linux/arm64	present
-java	javac	-	-	absent
-java	java	-	-	absent
+java	javac	/usr/bin/javac	javac 21.0.13.1	present
+java	java	/usr/bin/java	openjdk 21.0.13.1 2026-11-17	present
 java	maven	-	-	absent
 java	gradle	-	-	absent
 csharp	dotnet	-	-	absent
 csharp	nuget	-	-	absent
-ruby	ruby	-	-	absent
-ruby	bundler	-	-	absent
-ruby	gem	-	-	absent
-php	php	-	-	absent
-php	composer	-	-	absent
+ruby	ruby	/usr/bin/ruby	ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [aarch64-linux-gnu]	present
+ruby	bundler	/usr/bin/bundler	4.0.20	present
+ruby	gem	/usr/bin/gem	4.0.20	present
+php	php	/usr/bin/php	PHP 8.5.14 (cli) (built: Dec 18 2026 19:11:41) (NTS)	present
+php	composer	/usr/bin/composer	PHP Deprecated:  Composer\Util\ErrorHandler::register(): Implicitly marking parameter $io as nullable is deprecated, the explicit nullable t	present
 swift	swiftc	-	-	absent
 swift	swift	-	-	absent
 kotlin	kotlinc	-	-	absent
@@ -36,15 +36,15 @@ dart	pub	-	-	absent
 shell	sh	/usr/bin/sh	sh	present
 shell	bash	/usr/bin/bash	GNU bash, version 5.3.20(1)-release (aarch64-suse-linux)	present
 shell	zsh	-	-	absent
-r	R	-	-	absent
+r	R	/usr/bin/R	R version 4.6.2 (2026-10-29) -- "Diversified Portfolio"	present
 julia	julia	-	-	absent
 julia	Pkg	-	-	absent
-elixir	elixir	-	-	absent
-elixir	mix	-	-	absent
+elixir	elixir	/usr/bin/elixir	Erlang/OTP 28 [erts-16.4.0.4] [source] [64-bit] [smp:4:4] [ds:4:4:10] [async-threads:1] [jit]	present
+elixir	mix	/usr/bin/mix	Erlang/OTP 28 [erts-16.4.0.4] [source] [64-bit] [smp:4:4] [ds:4:4:10] [async-threads:1] [jit]	present
 elixir	hex	-	-	absent
-erlang	erl	-	-	absent
-haskell	ghc	-	-	absent
-haskell	cabal	-	-	absent
+erlang	erl	/usr/bin/erl	Erlang/OTP 28 [erts-16.4.0.4] [source] [64-bit] [smp:4:4] [ds:4:4:10] [async-threads:1] [jit]	present
+haskell	ghc	/usr/bin/ghc	The Glorious Glasgow Haskell Compilation System, version 9.14.2	present
+haskell	cabal	/usr/bin/cabal	cabal-install version 3.18.2.0	present
 lua	lua	-	-	absent
 lua	luarocks	-	-	absent
 zig	zig	-	-	absent
@@ -53,9 +53,36 @@ perl	cpanm	-	-	absent
 scala	scala	-	-	absent
 scala	scalac	-	-	absent
 scala	coursier	-	-	absent
-clojure	clojure	-	-	absent
+clojure	clojure	/usr/bin/clojure	Exception in thread "main" java.lang.ClassCastException: class clojure.pprint.proxy$java.io.Writer$IDeref$PrettyFlush$4923d848 cannot be cas	present
 clojure	deps	-	-	absent
-ocaml	ocaml	-	-	absent
+ocaml	ocaml	/usr/bin/ocaml	The OCaml toplevel, version 5.5.2	present
 ocaml	opam	-	-	absent
-fortran	gfortran	-	-	absent
+fortran	gfortran	/usr/bin/gfortran	GNU Fortran (SUSE Linux) 16.2.1 20261106	present
 solidity	solc	-	-	absent
+extra	clangd	/usr/bin/clangd	clangd version 23.1.8	present
+extra	clang-format	/usr/bin/clang-format	clang-format version 23.1.8	present
+extra	clang-tidy	/usr/bin/clang-tidy	LLVM (http://llvm.org/):	present
+extra	rustfmt	/usr/bin/rustfmt	rustfmt 1.11.0	present
+extra	rust-analyzer	-	-	absent
+extra	cargo-clippy	/usr/bin/cargo-clippy	clippy 0.1.100	present
+extra	golangci-lint	-	-	absent
+extra	gopls	/usr/bin/gopls	gopls: unknown flag: --version	present
+extra	mypy	/usr/bin/mypy	mypy 2.4.0 (compiled: no)	present
+extra	ruff	/usr/bin/ruff	ruff 0.17.8	present
+extra	black	-	-	absent
+extra	shfmt	/usr/bin/shfmt	3.12.0	present
+extra	eslint	-	-	absent
+extra	prettier	-	-	absent
+extra	tsc	-	-	absent
+extra	pyright	-	-	absent
+extra	typescript-language-server	-	-	absent
+extra	pnpm	-	-	absent
+extra	mvn	/usr/bin/mvn	Apache Maven 3.10.2	present
+extra	gradle	-	-	absent
+extra	bundle	/usr/bin/bundle	4.0.20	present
+extra	gem	/usr/bin/gem	4.0.20	present
+extra	ghc-pkg	/usr/bin/ghc-pkg	GHC package manager version 9.14.2	present
+extra	cabal	/usr/bin/cabal	cabal-install version 3.18.2.0	present
+extra	opam	-	-	absent
+extra	cpan	/usr/bin/cpan	/usr/bin/cpan version 1.64 calling Getopt::Std::getopts (version 1.15 [paranoid]),	present
+extra	luarocks	-	-	absent

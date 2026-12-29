@@ -28,7 +28,12 @@ for lid, info in langs.items():
             continue
         seen.add((lid, t))
         rows.append("%s\t%s" % (lid, t))
+for t in d.get("extra_tools") or []:
+    if ("extra", t) not in seen:
+        seen.add(("extra", t))
+        rows.append("extra\t%s" % t)
 open(os.path.join(stage, "lang_tools.txt"), "w").write("\n".join(rows) + "\n")
+open(os.path.join(stage, "lang_post.txt"), "w").write("\n".join(d.get("post") or []) + "\n")
 open(os.path.join(stage, "cfg_lang.env"), "w").write(
     "FAM=%s\nOWNER=%s\nROUND=%s\n" % (fam, f.get("owner", "none"), os.environ.get("ROUND", "2-R94")))
 PY
@@ -37,7 +42,7 @@ OWNER=$(sed -n 's/^OWNER=//p' "$STAGE/cfg_lang.env")
 echo "== lang provision $FAM in $NAME owner=$OWNER (log: data/vm/langprov/$FAM/langprov.log)"
 vm_sh mkdir -p "$VM_WORK"
 vm_put "$V/in_vm_provision_langs.sh"
-for f in lang_required.txt lang_optional.txt lang_tools.txt cfg_lang.env; do
+for f in lang_required.txt lang_optional.txt lang_tools.txt lang_post.txt cfg_lang.env; do
   vm_put "$STAGE/$f"
 done
 REMOTE_DONE=$(vm_sudo sh -c "[ -f '$VM_OUT.langprov/meta/langprov_finished' ] && echo yes || echo no" 2>/dev/null || echo no)

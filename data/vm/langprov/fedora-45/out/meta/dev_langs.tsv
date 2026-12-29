@@ -16,17 +16,17 @@ js	npm	/usr/sbin/npm	10.9.9	present
 ts	node	/usr/sbin/node	v22.23.4	present
 ts	pnpm	-	-	absent
 go	go	/usr/sbin/go	go version go1.27.5-X:nodwarf5 linux/arm64	present
-java	javac	-	-	absent
-java	java	-	-	absent
+java	javac	/usr/sbin/javac	javac 25.0.5.1	present
+java	java	/usr/sbin/java	openjdk 25.0.5.1 2026-11-17	present
 java	maven	-	-	absent
 java	gradle	-	-	absent
 csharp	dotnet	-	-	absent
 csharp	nuget	-	-	absent
-ruby	ruby	-	-	absent
-ruby	bundler	-	-	absent
-ruby	gem	-	-	absent
-php	php	-	-	absent
-php	composer	-	-	absent
+ruby	ruby	/usr/sbin/ruby	ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [aarch64-linux]	present
+ruby	bundler	/usr/sbin/bundler	4.0.20	present
+ruby	gem	/usr/sbin/gem	4.0.25	present
+php	php	/usr/sbin/php	PHP 8.5.14 (cli) (built: Dec 15 2026 22:01:04) (NTS gcc aarch64)	present
+php	composer	/usr/sbin/composer	Composer plugins have been disabled for safety in this non-interactive session.	present
 swift	swiftc	-	-	absent
 swift	swift	-	-	absent
 kotlin	kotlinc	-	-	absent
@@ -36,26 +36,53 @@ dart	pub	-	-	absent
 shell	sh	/usr/sbin/sh	sh	present
 shell	bash	/usr/sbin/bash	GNU bash, version 5.3.15(1)-release (aarch64-redhat-linux-gnu)	present
 shell	zsh	-	-	absent
-r	R	-	-	absent
+r	R	/usr/sbin/R	R version 4.6.2 (2026-10-29) -- "Diversified Portfolio"	present
 julia	julia	-	-	absent
 julia	Pkg	-	-	absent
-elixir	elixir	-	-	absent
-elixir	mix	-	-	absent
+elixir	elixir	/usr/sbin/elixir	Erlang/OTP 27 [erts-15.2.7.16] [source] [64-bit] [smp:4:4] [ds:4:4:10] [async-threads:1] [jit]	present
+elixir	mix	/usr/sbin/mix	Erlang/OTP 27 [erts-15.2.7.16] [source] [64-bit] [smp:4:4] [ds:4:4:10] [async-threads:1] [jit]	present
 elixir	hex	-	-	absent
-erlang	erl	-	-	absent
-haskell	ghc	-	-	absent
-haskell	cabal	-	-	absent
-lua	lua	-	-	absent
-lua	luarocks	-	-	absent
-zig	zig	-	-	absent
+erlang	erl	/usr/sbin/erl	Erlang/OTP 27 [erts-15.2.7.16] [source] [64-bit] [smp:4:4] [ds:4:4:10] [async-threads:1] [jit]	present
+haskell	ghc	/usr/sbin/ghc	The Glorious Glasgow Haskell Compilation System, version 9.10.3	present
+haskell	cabal	/usr/sbin/cabal	cabal-install version 3.12.1.0	present
+lua	lua	/usr/sbin/lua	lua: unrecognized option '--version'	present
+lua	luarocks	/usr/sbin/luarocks	/usr/sbin/luarocks 3.13.0	present
+zig	zig	/usr/sbin/zig	info: Usage: zig [command] [options]	present
 perl	perl	/usr/sbin/perl		present
 perl	cpanm	-	-	absent
 scala	scala	-	-	absent
 scala	scalac	-	-	absent
 scala	coursier	-	-	absent
-clojure	clojure	-	-	absent
+clojure	clojure	/usr/sbin/clojure	Execution error (FileNotFoundException) at java.io.FileInputStream/open0 (FileInputStream.java:-2).	present
 clojure	deps	-	-	absent
-ocaml	ocaml	-	-	absent
+ocaml	ocaml	/usr/sbin/ocaml	The OCaml toplevel, version 5.5.2	present
 ocaml	opam	-	-	absent
-fortran	gfortran	-	-	absent
+fortran	gfortran	/usr/sbin/gfortran	GNU Fortran (GCC) 16.2.1 20261029 (Red Hat 16.2.1-3)	present
 solidity	solc	-	-	absent
+extra	clangd	/usr/sbin/clangd	clangd version 23.1.8 (Fedora 23.1.8-2.fc45)	present
+extra	clang-format	/usr/sbin/clang-format	clang-format version 23.1.8 (Fedora 23.1.8-2.fc45)	present
+extra	clang-tidy	/usr/sbin/clang-tidy	LLVM (http://llvm.org/):	present
+extra	rustfmt	/usr/sbin/rustfmt	rustfmt 1.11.0	present
+extra	rust-analyzer	/usr/sbin/rust-analyzer	rust-analyzer 1.100.1	present
+extra	cargo-clippy	/usr/sbin/cargo-clippy	clippy 0.1.100	present
+extra	golangci-lint	-	-	absent
+extra	gopls	-	-	absent
+extra	mypy	/usr/sbin/mypy	mypy 1.18.2 (compiled: no)	present
+extra	ruff	/usr/sbin/ruff	ruff 0.17.7	present
+extra	black	-	-	absent
+extra	shfmt	/usr/sbin/shfmt	(devel)	present
+extra	eslint	-	-	absent
+extra	prettier	-	-	absent
+extra	tsc	-	-	absent
+extra	pyright	-	-	absent
+extra	typescript-language-server	-	-	absent
+extra	pnpm	-	-	absent
+extra	mvn	/usr/sbin/mvn	Apache Maven 3.9.11 (Red Hat 3.9.11-16)	present
+extra	gradle	-	-	absent
+extra	bundle	/usr/sbin/bundle	4.0.20	present
+extra	gem	/usr/sbin/gem	4.0.25	present
+extra	ghc-pkg	/usr/sbin/ghc-pkg	GHC package manager version 9.10.3	present
+extra	cabal	/usr/sbin/cabal	cabal-install version 3.12.1.0	present
+extra	opam	-	-	absent
+extra	cpan	/usr/sbin/cpan	/usr/sbin/cpan version 1.64 calling Getopt::Std::getopts (version 1.15 [paranoid]),	present
+extra	luarocks	/usr/sbin/luarocks	/usr/sbin/luarocks 3.13.0	present

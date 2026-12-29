@@ -14,3 +14,10 @@ shfmt
 maven
 gradle
 luarocks
+clang-extra-tools
+clang-format
+clang-tidy
+rust-analyzer
+rustfmt
+gopls
+mypy

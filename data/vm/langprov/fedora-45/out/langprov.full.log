@@ -1,0 +1,325 @@
+== lang provision start 2026-12-29T14:58:05Z owner=rpm
+$ dnf makecache
+--- step 1
+Updating and loading repositories:
+Repositories loaded.
+Metadata cache created.
+rc=0
+$ dnf install -y --setopt=tsflags=nodocs gcc gcc-c++ make cmake ninja-build rust cargo golang nodejs npm python3 shellcheck
+--- step 2
+Updating and loading repositories:
+Repositories loaded.
+Package "gcc-16.2.1-3.fc45.aarch64" is already installed.
+Package "gcc-c++-16.2.1-3.fc45.aarch64" is already installed.
+Package "make-1:4.4.1-13.fc45.aarch64" is already installed.
+Package "cmake-4.3.0-7.fc45.aarch64" is already installed.
+Package "ninja-build-1.13.2-6.fc45.aarch64" is already installed.
+Package "rust-1.100.1-1.fc45.aarch64" is already installed.
+Package "cargo-1.100.1-1.fc45.aarch64" is already installed.
+Package "golang-1.27.5-2.fc45.aarch64" is already installed.
+Package "nodejs-1:22.23.4-5.fc45.aarch64" is already installed.
+Package "nodejs-npm-2:10.9.9-1.22.23.4.5.fc45.aarch64" is already installed.
+Package "nodejs22-npm-2:10.9.9-1.22.23.4.5.fc45.noarch" is already installed.
+Package "python3-3.15.3-1.fc45.aarch64" is already installed.
+Package "ShellCheck-0.11.0-5.fc45.aarch64" is already installed.
+
+Nothing to do.
+rc=0
+$ dnf install -y --setopt=tsflags=nodocs java-21-openjdk-devel ruby php-cli composer R julia elixir erlang ghc cabal-install lua zig perl ocaml clojure gcc-gfortran dotnet-sdk-8.0 shfmt maven gradle luarocks clang-tools-extra clang-tidy rustfmt rust-analyzer clippy golang-gopls mypy ruff python3-pytest
+--- step 3
+Updating and loading repositories:
+Repositories loaded.
+Failed to resolve the transaction:
+No match for argument: java-21-openjdk-devel
+Package "ruby-4.0.10-41.fc45.aarch64" is already installed.
+Package "php-cli-8.5.14-1.fc45.aarch64" is already installed.
+Package "composer-2.11.4-1.fc45.noarch" is already installed.
+Package "R-4.6.2-1.fc45.aarch64" is already installed.
+No match for argument: julia
+Package "elixir-1.20.5-1.fc45.aarch64" is already installed.
+Package "erlang-27.3.4.21-1.fc45.aarch64" is already installed.
+Package "ghc-9.10.3-157.fc45.aarch64" is already installed.
+Package "cabal-install-3.12.1.0-3.fc45.aarch64" is already installed.
+Package "lua-5.5.1-2.fc45.aarch64" is already installed.
+Package "zig-0.16.0-2.fc45.aarch64" is already installed.
+Package "perl-4:5.44.0-527.fc45.aarch64" is already installed.
+Package "ocaml-5.5.2-1.fc45.aarch64" is already installed.
+Package "clojure-1:1.12.4-4.fc45.noarch" is already installed.
+Package "gcc-gfortran-16.2.1-3.fc45.aarch64" is already installed.
+No match for argument: dotnet-sdk-8.0
+Package "shfmt-3.15.0-1.fc45.aarch64" is already installed.
+Package "maven-1:3.9.11-16.fc45.noarch" is already installed.
+No match for argument: gradle
+Package "luarocks-3.13.0-3.fc45.noarch" is already installed.
+Package "clang-tools-extra-23.1.8-2.fc45.aarch64" is already installed.
+Package "clang-tools-extra-23.1.8-2.fc45.aarch64" is already installed.
+Package "rustfmt-1.100.1-1.fc45.aarch64" is already installed.
+Package "rust-analyzer-1.100.1-1.fc45.aarch64" is already installed.
+Package "clippy-1.100.1-1.fc45.aarch64" is already installed.
+No match for argument: golang-gopls
+Package "python3-mypy-1.18.2-6.fc45.noarch" is already installed.
+Package "ruff-0.17.7-1.fc45.aarch64" is already installed.
+Package "python3-pytest-9.1.1-1.fc45.noarch" is already installed.
+You can try to add to command line:
+  --skip-unavailable to skip unavailable packages
+rc=1
+-- batch failed; installing one by one
+$ dnf install -y --setopt=tsflags=nodocs java-21-openjdk-devel
+--- step 4
+Updating and loading repositories:
+Repositories loaded.
+Failed to resolve the transaction:
+No match for argument: java-21-openjdk-devel
+You can try to add to command line:
+  --skip-unavailable to skip unavailable packages
+rc=1
+-- absent (install failed): java-21-openjdk-devel
+$ dnf install -y --setopt=tsflags=nodocs ruby
+--- step 5
+Updating and loading repositories:
+Repositories loaded.
+Package "ruby-4.0.10-41.fc45.aarch64" is already installed.
+
+Nothing to do.
+rc=0
+$ dnf install -y --setopt=tsflags=nodocs php-cli
+--- step 6
+Updating and loading repositories:
+Repositories loaded.
+Package "php-cli-8.5.14-1.fc45.aarch64" is already installed.
+
+Nothing to do.
+rc=0
+$ dnf install -y --setopt=tsflags=nodocs composer
+--- step 7
+Updating and loading repositories:
+Repositories loaded.
+Package "composer-2.11.4-1.fc45.noarch" is already installed.
+
+Nothing to do.
+rc=0
+$ dnf install -y --setopt=tsflags=nodocs R
+--- step 8
+Updating and loading repositories:
+Repositories loaded.
+Package "R-4.6.2-1.fc45.aarch64" is already installed.
+
+Nothing to do.
+rc=0
+$ dnf install -y --setopt=tsflags=nodocs julia
+--- step 9
+Updating and loading repositories:
+Repositories loaded.
+Failed to resolve the transaction:
+No match for argument: julia
+You can try to add to command line:
+  --skip-unavailable to skip unavailable packages
+rc=1
+-- absent (install failed): julia
+$ dnf install -y --setopt=tsflags=nodocs elixir
+--- step 10
+Updating and loading repositories:
+Repositories loaded.
+Package "elixir-1.20.5-1.fc45.aarch64" is already installed.
+
+Nothing to do.
+rc=0
+$ dnf install -y --setopt=tsflags=nodocs erlang
+--- step 11
+Updating and loading repositories:
+Repositories loaded.
+Package "erlang-27.3.4.21-1.fc45.aarch64" is already installed.
+
+Nothing to do.
+rc=0
+$ dnf install -y --setopt=tsflags=nodocs ghc
+--- step 12
+Updating and loading repositories:
+Repositories loaded.
+Package "ghc-9.10.3-157.fc45.aarch64" is already installed.
+
+Nothing to do.
+rc=0
+$ dnf install -y --setopt=tsflags=nodocs cabal-install
+--- step 13
+Updating and loading repositories:
+Repositories loaded.
+Package "cabal-install-3.12.1.0-3.fc45.aarch64" is already installed.
+
+Nothing to do.
+rc=0
+$ dnf install -y --setopt=tsflags=nodocs lua
+--- step 14
+Updating and loading repositories:
+Repositories loaded.
+Package "lua-5.5.1-2.fc45.aarch64" is already installed.
+
+Nothing to do.
+rc=0
+$ dnf install -y --setopt=tsflags=nodocs zig
+--- step 15
+Updating and loading repositories:
+Repositories loaded.
+Package "zig-0.16.0-2.fc45.aarch64" is already installed.
+
+Nothing to do.
+rc=0
+$ dnf install -y --setopt=tsflags=nodocs perl
+--- step 16
+Updating and loading repositories:
+Repositories loaded.
+Package "perl-4:5.44.0-527.fc45.aarch64" is already installed.
+
+Nothing to do.
+rc=0
+$ dnf install -y --setopt=tsflags=nodocs ocaml
+--- step 17
+Updating and loading repositories:
+Repositories loaded.
+Package "ocaml-5.5.2-1.fc45.aarch64" is already installed.
+
+Nothing to do.
+rc=0
+$ dnf install -y --setopt=tsflags=nodocs clojure
+--- step 18
+Updating and loading repositories:
+Repositories loaded.
+Package "clojure-1:1.12.4-4.fc45.noarch" is already installed.
+
+Nothing to do.
+rc=0
+$ dnf install -y --setopt=tsflags=nodocs gcc-gfortran
+--- step 19
+Updating and loading repositories:
+Repositories loaded.
+Package "gcc-gfortran-16.2.1-3.fc45.aarch64" is already installed.
+
+Nothing to do.
+rc=0
+$ dnf install -y --setopt=tsflags=nodocs dotnet-sdk-8.0
+--- step 20
+Updating and loading repositories:
+Repositories loaded.
+Failed to resolve the transaction:
+No match for argument: dotnet-sdk-8.0
+You can try to add to command line:
+  --skip-unavailable to skip unavailable packages
+rc=1
+-- absent (install failed): dotnet-sdk-8.0
+$ dnf install -y --setopt=tsflags=nodocs shfmt
+--- step 21
+Updating and loading repositories:
+Repositories loaded.
+Package "shfmt-3.15.0-1.fc45.aarch64" is already installed.
+
+Nothing to do.
+rc=0
+$ dnf install -y --setopt=tsflags=nodocs maven
+--- step 22
+Updating and loading repositories:
+Repositories loaded.
+Package "maven-1:3.9.11-16.fc45.noarch" is already installed.
+
+Nothing to do.
+rc=0
+$ dnf install -y --setopt=tsflags=nodocs gradle
+--- step 23
+Updating and loading repositories:
+Repositories loaded.
+Failed to resolve the transaction:
+No match for argument: gradle
+You can try to add to command line:
+  --skip-unavailable to skip unavailable packages
+rc=1
+-- absent (install failed): gradle
+$ dnf install -y --setopt=tsflags=nodocs luarocks
+--- step 24
+Updating and loading repositories:
+Repositories loaded.
+Package "luarocks-3.13.0-3.fc45.noarch" is already installed.
+
+Nothing to do.
+rc=0
+$ dnf install -y --setopt=tsflags=nodocs clang-tools-extra
+--- step 25
+Updating and loading repositories:
+Repositories loaded.
+Package "clang-tools-extra-23.1.8-2.fc45.aarch64" is already installed.
+
+Nothing to do.
+rc=0
+$ dnf install -y --setopt=tsflags=nodocs clang-tidy
+--- step 26
+Updating and loading repositories:
+Repositories loaded.
+Package "clang-tools-extra-23.1.8-2.fc45.aarch64" is already installed.
+
+Nothing to do.
+rc=0
+$ dnf install -y --setopt=tsflags=nodocs rustfmt
+--- step 27
+Updating and loading repositories:
+Repositories loaded.
+Package "rustfmt-1.100.1-1.fc45.aarch64" is already installed.
+
+Nothing to do.
+rc=0
+$ dnf install -y --setopt=tsflags=nodocs rust-analyzer
+--- step 28
+Updating and loading repositories:
+Repositories loaded.
+Package "rust-analyzer-1.100.1-1.fc45.aarch64" is already installed.
+
+Nothing to do.
+rc=0
+$ dnf install -y --setopt=tsflags=nodocs clippy
+--- step 29
+Updating and loading repositories:
+Repositories loaded.
+Package "clippy-1.100.1-1.fc45.aarch64" is already installed.
+
+Nothing to do.
+rc=0
+$ dnf install -y --setopt=tsflags=nodocs golang-gopls
+--- step 30
+Updating and loading repositories:
+Repositories loaded.
+Failed to resolve the transaction:
+No match for argument: golang-gopls
+You can try to add to command line:
+  --skip-unavailable to skip unavailable packages
+rc=1
+-- absent (install failed): golang-gopls
+$ dnf install -y --setopt=tsflags=nodocs mypy
+--- step 31
+Updating and loading repositories:
+Repositories loaded.
+Package "python3-mypy-1.18.2-6.fc45.noarch" is already installed.
+
+Nothing to do.
+rc=0
+$ dnf install -y --setopt=tsflags=nodocs ruff
+--- step 32
+Updating and loading repositories:
+Repositories loaded.
+Package "ruff-0.17.7-1.fc45.aarch64" is already installed.
+
+Nothing to do.
+rc=0
+$ dnf install -y --setopt=tsflags=nodocs python3-pytest
+--- step 33
+Updating and loading repositories:
+Repositories loaded.
+Package "python3-pytest-9.1.1-1.fc45.noarch" is already installed.
+
+Nothing to do.
+rc=0
+-- post: command -v npm >/dev/null 2>&1 && npm install -g pnpm typescript typescript-language-server pyright eslint prettier
+$ sh -c command -v npm >/dev/null 2>&1 && npm install -g pnpm typescript typescript-language-server pyright eslint prettier
+--- step 34
+npm error code UNABLE_TO_GET_ISSUER_CERT_LOCALLY
+npm error errno UNABLE_TO_GET_ISSUER_CERT_LOCALLY
+npm error request to https://registry.npmjs.org/eslint failed, reason: unable to get local issuer certificate
+npm error A complete log of this run can be found in: /root/.npm/_logs/2026-12-29T14_58_41_703Z-debug-0.log
+rc=1
+== lang provision done: 52 present / 36 absent

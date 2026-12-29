@@ -11,44 +11,44 @@ python	python3	/usr/bin/python3	Python 3.14.10	present
 python	uv	-	-	absent
 python	pip	-	-	absent
 js	node	/usr/bin/node	v24.24.0	present
-js	pnpm	-	-	absent
+js	pnpm	/usr/local/bin/pnpm	12.31.0	present
 js	npm	/usr/bin/npm	11.12.1	present
 ts	node	/usr/bin/node	v24.24.0	present
-ts	pnpm	-	-	absent
+ts	pnpm	/usr/local/bin/pnpm	12.31.0	present
 go	go	/usr/bin/go	go version go1.26.12 linux/arm64	present
-java	javac	-	-	absent
-java	java	-	-	absent
+java	javac	/usr/bin/javac	javac 21.0.13.1	present
+java	java	/usr/bin/java	openjdk 21.0.13.1 2026-11-17	present
 java	maven	-	-	absent
-java	gradle	-	-	absent
+java	gradle	/usr/bin/gradle		present
 csharp	dotnet	-	-	absent
 csharp	nuget	-	-	absent
-ruby	ruby	-	-	absent
+ruby	ruby	/usr/bin/ruby	ruby 3.4.13 (2026-11-19 revision 48857d6f2e) +PRISM [aarch64-linux-musl]	present
 ruby	bundler	-	-	absent
-ruby	gem	-	-	absent
+ruby	gem	/usr/bin/gem	3.6.9	present
 php	php	-	-	absent
 php	composer	-	-	absent
 swift	swiftc	-	-	absent
 swift	swift	-	-	absent
 kotlin	kotlinc	-	-	absent
-kotlin	gradle	-	-	absent
+kotlin	gradle	/usr/bin/gradle		present
 dart	dart	-	-	absent
 dart	pub	-	-	absent
 shell	sh	/bin/sh	sh	present
 shell	bash	/bin/bash	/bin/ash: bad option '--version'	present
 shell	zsh	-	-	absent
-r	R	-	-	absent
+r	R	/usr/bin/R	R version 4.6.0 (2026-04-24) -- "Because it was There"	present
 julia	julia	-	-	absent
 julia	Pkg	-	-	absent
-elixir	elixir	-	-	absent
-elixir	mix	-	-	absent
+elixir	elixir	/usr/bin/elixir	Erlang/OTP 27 [erts-15.2.7.15] [source] [64-bit] [smp:4:4] [ds:4:4:10] [async-threads:1] [jit]	present
+elixir	mix	/usr/bin/mix	Erlang/OTP 27 [erts-15.2.7.15] [source] [64-bit] [smp:4:4] [ds:4:4:10] [async-threads:1] [jit]	present
 elixir	hex	-	-	absent
-erlang	erl	-	-	absent
-haskell	ghc	-	-	absent
+erlang	erl	/usr/bin/erl	Erlang/OTP 27 [erts-15.2.7.15] [source] [64-bit] [smp:4:4] [ds:4:4:10] [async-threads:1] [jit]	present
+haskell	ghc	/usr/bin/ghc	The Glorious Glasgow Haskell Compilation System, version 9.10.3	present
 haskell	cabal	-	-	absent
 lua	lua	-	-	absent
 lua	luarocks	-	-	absent
 zig	zig	-	-	absent
-perl	perl	-	-	absent
+perl	perl	/usr/bin/perl		present
 perl	cpanm	-	-	absent
 scala	scala	-	-	absent
 scala	scalac	-	-	absent
@@ -57,5 +57,32 @@ clojure	clojure	-	-	absent
 clojure	deps	-	-	absent
 ocaml	ocaml	-	-	absent
 ocaml	opam	-	-	absent
-fortran	gfortran	-	-	absent
+fortran	gfortran	/usr/bin/gfortran	GNU Fortran (Alpine 15.2.0) 15.2.0	present
 solidity	solc	-	-	absent
+extra	clangd	/usr/bin/clangd	Alpine clangd version 22.1.3	present
+extra	clang-format	/usr/bin/clang-format	Alpine clang-format version 22.1.3	present
+extra	clang-tidy	/usr/bin/clang-tidy	LLVM (http://llvm.org/):	present
+extra	rustfmt	/usr/bin/rustfmt	rustfmt 1.9.0	present
+extra	rust-analyzer	/usr/bin/rust-analyzer	rust-analyzer 2026.06.08	present
+extra	cargo-clippy	-	-	absent
+extra	golangci-lint	-	-	absent
+extra	gopls	/usr/bin/gopls	flag provided but not defined: -version	present
+extra	mypy	-	-	absent
+extra	ruff	-	-	absent
+extra	black	-	-	absent
+extra	shfmt	/usr/bin/shfmt	(devel)	present
+extra	eslint	/usr/local/bin/eslint	v10.17.0	present
+extra	prettier	/usr/local/bin/prettier	3.10.3	present
+extra	tsc	/usr/local/bin/tsc	Version 7.1.2	present
+extra	pyright	/usr/local/bin/pyright	pyright 1.1.414	present
+extra	typescript-language-server	/usr/local/bin/typescript-language-server	6.1.0	present
+extra	pnpm	/usr/local/bin/pnpm	12.31.0	present
+extra	mvn	/usr/bin/mvn	Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)	present
+extra	gradle	/usr/bin/gradle		present
+extra	bundle	-	-	absent
+extra	gem	/usr/bin/gem	3.6.9	present
+extra	ghc-pkg	/usr/bin/ghc-pkg	GHC package manager version 9.10.3	present
+extra	cabal	-	-	absent
+extra	opam	-	-	absent
+extra	cpan	-	-	absent
+extra	luarocks	-	-	absent

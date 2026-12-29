@@ -18,3 +18,12 @@ shfmt
 maven
 gradle
 luarocks
+clangd
+clang-format
+clang-tidy
+rustfmt
+rust-analyzer
+rust-clippy
+golang-gopls
+mypy
+ruff

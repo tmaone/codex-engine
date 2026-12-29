@@ -1,4 +1,4 @@
-== lang provision start 2026-12-29T14:02:14Z owner=pacman
+== lang provision start 2026-12-29T15:05:37Z owner=pacman
 $ pacman -Syy
 --- step 1
 :: Synchronizing package databases...
@@ -53,5 +53,190 @@ $ pacman -S --needed --noconfirm shellcheck
 error: target not found: shellcheck
 rc=1
 -- absent (install failed): shellcheck
--- ONLY_REQUIRED=1: optional language batch skipped
-== lang provision done: 15 present / 46 absent
+$ pacman -S --needed --noconfirm jdk-openjdk ruby php composer r julia elixir erlang ghc cabal-install lua zig perl ocaml clojure gcc-fortran dotnet-sdk shfmt maven gradle luarocks clang rust-analyzer rustfmt gopls mypy ruff python-pytest
+--- step 10
+warning: jdk-openjdk-27.0.1.1.u4-1 is up to date -- skipping
+warning: ruby-3.4.13-1 is up to date -- skipping
+warning: php-8.5.14-1 is up to date -- skipping
+warning: composer-2.11.4-1 is up to date -- skipping
+warning: r-4.6.2-1 is up to date -- skipping
+error: target not found: julia
+warning: elixir-1.20.5-1 is up to date -- skipping
+warning: erlang-29.2.1-2 is up to date -- skipping
+error: target not found: ghc
+error: target not found: cabal-install
+warning: lua-5.5.1-1 is up to date -- skipping
+warning: zig-0.16.0-1 is up to date -- skipping
+warning: perl-5.44.0-1 is up to date -- skipping
+warning: ocaml-5.5.2-1 is up to date -- skipping
+warning: clojure-1.12.8.1691-1 is up to date -- skipping
+warning: gcc-fortran-16.1.1+r12+g301eb08fa2c5-1 is up to date -- skipping
+error: target not found: dotnet-sdk
+warning: shfmt-3.15.0-1 is up to date -- skipping
+warning: maven-3.10.3-1 is up to date -- skipping
+warning: gradle-9.9.3-1 is up to date -- skipping
+warning: luarocks-3.13.0-5 is up to date -- skipping
+warning: clang-23.1.7-4 is up to date -- skipping
+warning: rust-1:1.101.0-1 is up to date -- skipping
+warning: gopls-0.25.0-1 is up to date -- skipping
+warning: mypy-2.4.1-1 is up to date -- skipping
+warning: ruff-0.17.8-1 is up to date -- skipping
+warning: python-pytest-1:9.2.0-1 is up to date -- skipping
+rc=1
+-- batch failed; installing one by one
+$ pacman -S --needed --noconfirm jdk-openjdk
+--- step 11
+warning: jdk-openjdk-27.0.1.1.u4-1 is up to date -- skipping
+ there is nothing to do
+rc=0
+$ pacman -S --needed --noconfirm ruby
+--- step 12
+warning: ruby-3.4.13-1 is up to date -- skipping
+ there is nothing to do
+rc=0
+$ pacman -S --needed --noconfirm php
+--- step 13
+warning: php-8.5.14-1 is up to date -- skipping
+ there is nothing to do
+rc=0
+$ pacman -S --needed --noconfirm composer
+--- step 14
+warning: composer-2.11.4-1 is up to date -- skipping
+ there is nothing to do
+rc=0
+$ pacman -S --needed --noconfirm r
+--- step 15
+warning: r-4.6.2-1 is up to date -- skipping
+ there is nothing to do
+rc=0
+$ pacman -S --needed --noconfirm julia
+--- step 16
+error: target not found: julia
+rc=1
+-- absent (install failed): julia
+$ pacman -S --needed --noconfirm elixir
+--- step 17
+warning: elixir-1.20.5-1 is up to date -- skipping
+ there is nothing to do
+rc=0
+$ pacman -S --needed --noconfirm erlang
+--- step 18
+warning: erlang-29.2.1-2 is up to date -- skipping
+ there is nothing to do
+rc=0
+$ pacman -S --needed --noconfirm ghc
+--- step 19
+error: target not found: ghc
+rc=1
+-- absent (install failed): ghc
+$ pacman -S --needed --noconfirm cabal-install
+--- step 20
+error: target not found: cabal-install
+rc=1
+-- absent (install failed): cabal-install
+$ pacman -S --needed --noconfirm lua
+--- step 21
+warning: lua-5.5.1-1 is up to date -- skipping
+ there is nothing to do
+rc=0
+$ pacman -S --needed --noconfirm zig
+--- step 22
+warning: zig-0.16.0-1 is up to date -- skipping
+ there is nothing to do
+rc=0
+$ pacman -S --needed --noconfirm perl
+--- step 23
+warning: perl-5.44.0-1 is up to date -- skipping
+ there is nothing to do
+rc=0
+$ pacman -S --needed --noconfirm ocaml
+--- step 24
+warning: ocaml-5.5.2-1 is up to date -- skipping
+ there is nothing to do
+rc=0
+$ pacman -S --needed --noconfirm clojure
+--- step 25
+warning: clojure-1.12.8.1691-1 is up to date -- skipping
+ there is nothing to do
+rc=0
+$ pacman -S --needed --noconfirm gcc-fortran
+--- step 26
+warning: gcc-fortran-16.1.1+r12+g301eb08fa2c5-1 is up to date -- skipping
+ there is nothing to do
+rc=0
+$ pacman -S --needed --noconfirm dotnet-sdk
+--- step 27
+error: target not found: dotnet-sdk
+rc=1
+-- absent (install failed): dotnet-sdk
+$ pacman -S --needed --noconfirm shfmt
+--- step 28
+warning: shfmt-3.15.0-1 is up to date -- skipping
+ there is nothing to do
+rc=0
+$ pacman -S --needed --noconfirm maven
+--- step 29
+warning: maven-3.10.3-1 is up to date -- skipping
+ there is nothing to do
+rc=0
+$ pacman -S --needed --noconfirm gradle
+--- step 30
+warning: gradle-9.9.3-1 is up to date -- skipping
+ there is nothing to do
+rc=0
+$ pacman -S --needed --noconfirm luarocks
+--- step 31
+warning: luarocks-3.13.0-5 is up to date -- skipping
+ there is nothing to do
+rc=0
+$ pacman -S --needed --noconfirm clang
+--- step 32
+warning: clang-23.1.7-4 is up to date -- skipping
+ there is nothing to do
+rc=0
+$ pacman -S --needed --noconfirm rust-analyzer
+--- step 33
+resolving dependencies...
+looking for conflicting packages...
+:: rustup-1.29.4-1 and rust-1:1.101.0-1 are in conflict. Remove rust? [y/N] error: unresolvable package conflicts detected
+error: failed to prepare transaction (conflicting dependencies)
+
+:: rustup-1.29.4-1 and rust-1:1.101.0-1 are in conflict
+rc=1
+-- absent (install failed): rust-analyzer
+$ pacman -S --needed --noconfirm rustfmt
+--- step 34
+warning: rust-1:1.101.0-1 is up to date -- skipping
+ there is nothing to do
+rc=0
+$ pacman -S --needed --noconfirm gopls
+--- step 35
+warning: gopls-0.25.0-1 is up to date -- skipping
+ there is nothing to do
+rc=0
+$ pacman -S --needed --noconfirm mypy
+--- step 36
+warning: mypy-2.4.1-1 is up to date -- skipping
+ there is nothing to do
+rc=0
+$ pacman -S --needed --noconfirm ruff
+--- step 37
+warning: ruff-0.17.8-1 is up to date -- skipping
+ there is nothing to do
+rc=0
+$ pacman -S --needed --noconfirm python-pytest
+--- step 38
+warning: python-pytest-1:9.2.0-1 is up to date -- skipping
+ there is nothing to do
+rc=0
+-- post: command -v npm >/dev/null 2>&1 && npm install -g pnpm typescript typescript-language-server pyright eslint prettier
+$ sh -c command -v npm >/dev/null 2>&1 && npm install -g pnpm typescript typescript-language-server pyright eslint prettier
+--- step 39
+
+changed 84 packages in 8s
+npm warn install-scripts 1 package had install scripts blocked because they are not covered by allowScripts:
+npm warn install-scripts   pnpm@12.31.0 (preinstall: node install.js; postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install -g --allow-scripts=pnpm` to allow these scripts once, or `npm config set allow-scripts=pnpm --location=user` to allow them for all global installs.
+rc=0
+== lang provision done: 54 present / 34 absent

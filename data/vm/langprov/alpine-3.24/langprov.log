@@ -1,3 +1,9 @@
-== lang provision start 2026-12-29T13:58:14Z owner=apk
--- ONLY_REQUIRED=1: optional language batch skipped
-== lang provision done: 14 present / 47 absent
+== lang provision start 2026-12-29T15:06:08Z owner=apk
+-- batch failed; installing one by one
+-- absent (install failed): php83-composer
+-- absent (install failed): cabal-install
+-- absent (install failed): clang-format
+-- absent (install failed): clang-tidy
+-- absent (install failed): mypy
+-- post: command -v npm >/dev/null 2>&1 && npm install -g pnpm typescript typescript-language-server pyright eslint prettier
+== lang provision done: 46 present / 42 absent
