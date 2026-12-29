@@ -17,12 +17,13 @@ as a proper parser (logos + winnow or a hand-written RD — pick one, say why), 
   `~`, `@` facet selectors, `(args)`), with spans on every node and every error (`E_PARSE`).
 - Property tests (proptest): round-trip for valid inputs, never-panic on arbitrary bytes, errors
   always carry a span inside the input.
-- `cargo fuzz` target (libFuzzer) + seed corpus committed; run **1 h without a panic** on this host
-  (CPU only; keep it modest while the ultra job runs) — record the command + result in RESULT.
+- `cargo fuzz` target (libFuzzer) + seed corpus committed; run a **10-minute continuous fuzz** now
+  (`-max_total_time=600`, CPU only, modest while the ultra job runs) — record the command + result
+  in RESULT; the full **1-hour run** is the M0 exit check, executed at T7/D8.
 - No evaluator, no semantics beyond path/facet parsing.
 
 ## Acceptance
-fmt / clippy -D warnings / test workspace green; fuzz target builds; 1 h fuzz clean; append
+fmt / clippy -D warnings / test workspace green; fuzz target builds; 10-min fuzz clean (1 h at T7/D8); append
 `## ACK` / `## RESULT`; commit + push `main`.
 
 Executor: the **development** session (formerly implementation), working sequentially in the main checkout on branch `main`; persona per repo `AGENTS.md` (name your principal mode(s) first line); commit + push `main`. Kanban is the ledger only; the researcher verifies and folds.
