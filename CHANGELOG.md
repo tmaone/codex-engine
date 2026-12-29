@@ -32,6 +32,11 @@ iterations; the software version starts at M0.
 - **`docs/3-implementation/37-prompt-synthesis-protocol.md`** (v0.1) — PromptPlan record, ten blocks, precedence, modes registry (six), sources + citation ids, budgets, contracts, security, versions, gate, ladder, user-visible, interface.
 - **`docs/1-specification/codex-engine-spec-v3.10.md`** — Edition 3.10: new §35 Prompt synthesis; §32.8 optional ultra rung with reasoning high/xhigh; §22.2 prompt plan record; §31.13.6 points to the §35 hints block.
 
+## [3.11] — 2026-12-28 — navigation: one location cursor, graph and fs (SR-09)
+
+- **`docs/1-specification/codex-engine-spec-v3.11.md`** — Edition 3.11: §7.10 `ctx.loc` (graph dots / fs slashes), `ctx.prev`, `ctx.stack`; §8.10 the active domain of T4 = the root domain of the location and its contextual verbs; §21.4 the view pane as a tree with collapsed **shape hints** (`N kids · {grandchild sample}`), depth 2, keys; §21.7 `loc` segment; §21.13.2 glyph rows `▦` graph / `▸` fs (ascii `g`/`f`); §21.15 echo location prefix; §21.20 the cursor and the REPL multi-line prompt block.
+- **`docs/3-implementation/SR-REGISTER.md`** — SR-09 folded.
+
 ## [unreleased] — graph protocol + deterministic prototype (step F1)
 
 - **`docs/3-implementation/24-program-graph-protocol.md`** (v0.1) — ProgramGraph design: node types

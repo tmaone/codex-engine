@@ -707,7 +707,9 @@ location header sticky; a dim hint row beneath (completions/hints) when it has c
 top-bar segment + prompt pane. Default depth 2 = location's children as rows, each collapsed with its
 shape hint.
 
-**Status.** open — awaiting the final nod (summary format, prompt-block lines, depth 2).
+**Owner's nod (2026-12-28).** "Yes fold it, that's what I want."
+
+**Status.** folded in v3.11 — §7.10 `ctx.loc`/`ctx.prev`/`ctx.stack`; §8.10 active domain + contextual verbs; §21.4 view-pane tree with shape hints, depth 2; §21.7 `loc` segment; §21.13.2 glyphs `▦`/`▸`; §21.15 echo prefix; §21.20 location cursor + REPL prompt block.
 
 ---
 
