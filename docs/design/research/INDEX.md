@@ -101,3 +101,4 @@ The reports are copied here from the pre-reorg `docs/2-research/` (plus the new 
 | 90 | `2-R90-atomic-claim-checker.md` | 2-R90 — Atomic-claim support checking (G-L8): local checker, thresholds, gate design (CR-004) |
 | 91 | `2-R91-ledger-scale-check.md` | 2-R91 — Ledger scale check (Q107 / B9): what the data weighs today |
 | 92 | `2-R92-storage-and-index-architecture.md` | 2-R92 — Storage and index architecture for the graph: survey, candidate mini-evaluations, recommendation |
+| 93 | `2-R93-seed-content.md` | 2-R93 — What the seed carries: pre-built, host-captured, shared; sizes and assumptions |

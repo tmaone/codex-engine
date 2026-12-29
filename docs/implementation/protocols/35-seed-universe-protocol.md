@@ -87,12 +87,14 @@ sha256}, `files[]` {path, sha256, bytes}, `chunks[]` {sha256, bytes, refs}, `cou
 `licence_expression` + `licence_summary` (text claims by licence and mode), `requires[]` (features,
 §8), `sha256` of the archive.
 
-**Packing.** zstd (level calibrated in B8); optional xz for the archive. Content-defined chunking
-(mean 1–4 MB) so packs share chunks and a superpack stores each chunk once; per-store partitioning
-follows the ledger's own partitioning (`data/claims/<source>/<release>.jsonl`) so an append is a
-new chunk and an amendment is a **delta pack** listing changed chunks. The archive is written with
-sorted entries and fixed mtime/uid/gid/mode (§7). A dedupe table is in the manifest; on extract a
-missing chunk is an error, never a silent gap.
+**Packing.** q111 answered (2-R89): **one deterministic `tar.zst` per scope** — sorted entries,
+zeroed mtime/uid/gid, fixed modes, zstd level ≥ 19 (level calibrated in B8). **No content-defined
+chunking in v1** (casync/nix-casync are archived; the 10.4× compression already beats a chunked
+store); an optional TOC-in-skippable-frame is a later addition for big doc packs. Packs are per
+scope (`capability`, `lingual`, `docs`, `graph`; family packs per family); an amendment is a new
+revision = a new pack (current + previous kept), not a delta of chunks. The manifest lists
+`files[]` {path, sha256, bytes}; the optional `chunks[]`/dedupe table is deferred with CDC. On
+extract a missing file is an error, never a silent gap.
 
 **Fetch and cache.**
 
@@ -205,7 +207,7 @@ capture scripts are its template) — `--source host` reads the machine it runs 
 
 **Reproducibility rules.** Pinned inputs (source release + sha, model id + sha, prompt/recipe ids,
 seeds); deterministic ordering (sorted keys, stable JSON); archive written with fixed mtime, uid,
-gid, mode and sorted entries; content-addressed chunks; a `BUILD-RECEIPT.json` recording tools and
+gid, mode and sorted entries; one archive per scope (no CDC in v1, Q111); a `BUILD-RECEIPT.json` recording tools and
 versions, input digests, output digest, scope, date and builder commit. Two builds on the same
 inputs yield the same archive digest; a rebuild on another machine checks the receipt and reports
 the first differing path. **"Reproduce all hosts here"**: one command per family from the pinned
