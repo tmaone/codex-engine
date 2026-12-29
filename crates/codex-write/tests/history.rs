@@ -610,3 +610,260 @@ fn history_line_for_a_rollback_records_the_rollback_op_and_snapshots() {
         &DataValue::Int(8080)
     );
 }
+
+// ---------------------------------------------------------------------------
+// inverse-delta rollback (ORD-108 Part A)
+// ---------------------------------------------------------------------------
+
+fn map_of(pairs: &[(&str, DataValue)]) -> DataValue {
+    let mut map = codex_proto::Map::new();
+    for (key, value) in pairs {
+        map.insert(*key, value.clone());
+    }
+    DataValue::Map(map)
+}
+
+fn cell_value(path: &Path, cell_text: &str) -> DataValue {
+    let bytes = fs::read(path).unwrap();
+    let adapter = codex_write::adapter_for(path, &bytes).unwrap();
+    let doc = adapter.parse(&bytes).unwrap();
+    let selector = cell_text.strip_prefix("root.").unwrap();
+    doc.value_at_selector(selector).unwrap().clone()
+}
+
+fn apply(env: &Env, path: &Path, cell_text: &str, op: Op, value: &DataValue) -> CommitRecord {
+    let plan = plan_write(
+        &WriteTarget::new(path, cell(cell_text)),
+        op,
+        value,
+        &PlanOptions::new(&env.root),
+    )
+    .expect("plan");
+    committed(codex_write::commit_plan(&plan, &env.opts()).expect("commit"))
+}
+
+#[test]
+fn fish_add_path_append_rollback_is_byte_identical() {
+    // The T107 smoke: the effective writer is the `fish_add_path` line (append-only). Setting the
+    // old value with `Op::Set` would double the words (W2 refusal); the inverse delta removes
+    // exactly the appended path.
+    let env = Env::new();
+    let original = "# path only\nfish_add_path ~/.local/bin\n";
+    let path = env.write("config.fish", original);
+    let target = WriteTarget::new(&path, cell("root.PATH"));
+    let set = env.set(&path, "root.PATH", list(&["/opt/homebrew/bin"]));
+    let _ = set;
+    // Recreate the exact smoke: start over from the original, `+=` one path, rollback.
+    fs::write(&path, original).unwrap();
+    let env2 = Env::new();
+    let path2 = env2.write("config.fish", original);
+    let target2 = WriteTarget::new(&path2, cell("root.PATH"));
+    let record = apply(
+        &env2,
+        &path2,
+        "root.PATH",
+        Op::SetAppend,
+        &DataValue::Str("/opt/homebrew/bin".into()),
+    );
+    assert_eq!(record.op, "append");
+    assert_eq!(record.epoch, 1);
+    assert_eq!(
+        fs::read_to_string(&path2).unwrap(),
+        "# path only\nfish_add_path ~/.local/bin /opt/homebrew/bin\n"
+    );
+    let rolled = committed(rollback_cell(&target2, 1, &env2.opts()).expect("rollback"));
+    assert_eq!(rolled.op, "rollback");
+    assert_eq!(rolled.epoch, 2);
+    assert_eq!(fs::read_to_string(&path2).unwrap(), original, "byte golden");
+    let entries = history(&path2, &cell("root.PATH"), &env2.opts()).unwrap();
+    assert_eq!(entries[0].op, "rollback");
+    assert_eq!(entries[0].value, Some(list(&["~/.local/bin"])));
+    // The rollback commit's inverse op was a removal: the history's old value is the appended
+    // state and the new value is the original list.
+    assert_eq!(
+        entries[0].prev,
+        Some(list(&["~/.local/bin", "/opt/homebrew/bin"]))
+    );
+    let _ = target;
+}
+
+#[test]
+fn fish_remove_then_rollback_re_adds_byte_identically() {
+    let env = Env::new();
+    let path = env.write("config.fish", GOLDEN);
+    let target = WriteTarget::new(&path, cell("root.PATH"));
+    let record = apply(
+        &env,
+        &path,
+        "root.PATH",
+        Op::SetRemove,
+        &DataValue::Str("/bin".into()),
+    );
+    assert_eq!(record.op, "remove");
+    assert_eq!(
+        fs::read_to_string(&path).unwrap(),
+        GOLDEN.replace(
+            "set -gx PATH /usr/local/bin /usr/bin /bin",
+            "set -gx PATH /usr/local/bin /usr/bin"
+        )
+    );
+    let rolled = committed(rollback_cell(&target, 1, &env.opts()).expect("rollback"));
+    assert_eq!(rolled.op, "rollback");
+    assert_eq!(
+        fs::read_to_string(&path).unwrap(),
+        GOLDEN,
+        "re-added at the end"
+    );
+}
+
+#[test]
+fn json_list_remove_then_rollback_re_adds_the_value() {
+    let env = Env::new();
+    let path = env.write("app.json", "{\n  \"l\": [1, 2, 3]\n}\n");
+    let target = WriteTarget::new(&path, cell("root.l"));
+    apply(&env, &path, "root.l", Op::SetRemove, &DataValue::Int(3));
+    assert_eq!(
+        cell_value(&path, "root.l"),
+        DataValue::List(vec![DataValue::Int(1), DataValue::Int(2)])
+    );
+    let rolled = committed(rollback_cell(&target, 1, &env.opts()).expect("rollback"));
+    assert_eq!(rolled.op, "rollback");
+    assert_eq!(
+        cell_value(&path, "root.l"),
+        DataValue::List(vec![
+            DataValue::Int(1),
+            DataValue::Int(2),
+            DataValue::Int(3)
+        ])
+    );
+}
+
+#[test]
+fn map_key_add_and_remove_inverse_in_json_and_toml() {
+    // JSON: adding a key with `+=` is reverted by removing it.
+    let env = Env::new();
+    let path = env.write("app.json", "{\n  \"m\": {\n    \"a\": 1\n  }\n}\n");
+    let original = fs::read_to_string(&path).unwrap();
+    let target = WriteTarget::new(&path, cell("root.m"));
+    let record = apply(
+        &env,
+        &path,
+        "root.m",
+        Op::SetAppend,
+        &map_of(&[("b", DataValue::Int(2))]),
+    );
+    assert_eq!(record.op, "append");
+    let after_add = fs::read_to_string(&path).unwrap();
+    assert_eq!(
+        cell_value(&path, "root.m"),
+        map_of(&[("a", DataValue::Int(1)), ("b", DataValue::Int(2))])
+    );
+    let rolled = committed(rollback_cell(&target, 1, &env.opts()).expect("rollback"));
+    assert_eq!(rolled.op, "rollback");
+    assert_eq!(
+        fs::read_to_string(&path).unwrap(),
+        original,
+        "key removed, bytes golden"
+    );
+
+    // JSON: removing a key with `-=` is reverted by appending it back.
+    let env2 = Env::new();
+    let path2 = env2.write("app.json", after_add.as_str());
+    let target2 = WriteTarget::new(&path2, cell("root.m"));
+    let record = apply(
+        &env2,
+        &path2,
+        "root.m",
+        Op::SetRemove,
+        &DataValue::Str("b".into()),
+    );
+    assert_eq!(record.op, "remove");
+    assert_eq!(
+        cell_value(&path2, "root.m"),
+        map_of(&[("a", DataValue::Int(1))])
+    );
+    let rolled = committed(rollback_cell(&target2, 1, &env2.opts()).expect("rollback"));
+    assert_eq!(rolled.op, "rollback");
+    assert_eq!(
+        cell_value(&path2, "root.m"),
+        map_of(&[("a", DataValue::Int(1)), ("b", DataValue::Int(2))])
+    );
+
+    // TOML: the same two directions on a table.
+    let env3 = Env::new();
+    let path3 = env3.write("app.toml", "[m]\na = 1\n");
+    let original3 = fs::read_to_string(&path3).unwrap();
+    let target3 = WriteTarget::new(&path3, cell("root.m"));
+    apply(
+        &env3,
+        &path3,
+        "root.m",
+        Op::SetAppend,
+        &map_of(&[("b", DataValue::Int(2))]),
+    );
+    assert_eq!(
+        cell_value(&path3, "root.m"),
+        map_of(&[("a", DataValue::Int(1)), ("b", DataValue::Int(2))])
+    );
+    let rolled = committed(rollback_cell(&target3, 1, &env3.opts()).expect("rollback"));
+    assert_eq!(rolled.op, "rollback");
+    assert_eq!(
+        fs::read_to_string(&path3).unwrap(),
+        original3,
+        "toml key removed, bytes golden"
+    );
+}
+
+#[test]
+fn mixed_change_still_uses_set_of_the_previous_value() {
+    // steps > 1: target [1, 2], current [3, 4, 5, 6] — elements both removed and added, so the
+    // rule falls back to `Op::Set(target)`.
+    let env = Env::new();
+    let path = env.write("app.json", "{\n  \"l\": [1, 2]\n}\n");
+    let target = WriteTarget::new(&path, cell("root.l"));
+    env.set(
+        &path,
+        "root.l",
+        DataValue::List(vec![
+            DataValue::Int(3),
+            DataValue::Int(4),
+            DataValue::Int(5),
+        ]),
+    );
+    apply(&env, &path, "root.l", Op::SetAppend, &DataValue::Int(6));
+    let rolled = committed(rollback_cell(&target, 2, &env.opts()).expect("rollback"));
+    assert_eq!(rolled.op, "rollback");
+    assert_eq!(rolled.epoch, 3, "one Set commit");
+    assert_eq!(
+        cell_value(&path, "root.l"),
+        DataValue::List(vec![DataValue::Int(1), DataValue::Int(2)])
+    );
+}
+
+#[test]
+fn steps_two_uses_a_delta_inverse_with_one_commit_per_element() {
+    let env = Env::new();
+    let path = env.write("app.json", "{\n  \"l\": [1]\n}\n");
+    let target = WriteTarget::new(&path, cell("root.l"));
+    apply(&env, &path, "root.l", Op::SetAppend, &DataValue::Int(2));
+    apply(&env, &path, "root.l", Op::SetAppend, &DataValue::Int(3));
+    assert_eq!(
+        cell_value(&path, "root.l"),
+        DataValue::List(vec![
+            DataValue::Int(1),
+            DataValue::Int(2),
+            DataValue::Int(3)
+        ])
+    );
+    // -n 2 → the value before epoch 1 is [1]; current [1, 2, 3] → two SetRemove ops, two commits.
+    let rolled = committed(rollback_cell(&target, 2, &env.opts()).expect("rollback"));
+    assert_eq!(rolled.op, "rollback");
+    assert_eq!(rolled.epoch, 4);
+    assert_eq!(
+        cell_value(&path, "root.l"),
+        DataValue::List(vec![DataValue::Int(1)])
+    );
+    let entries = history(&path, &cell("root.l"), &env.opts()).unwrap();
+    assert_eq!(entries[0].op, "rollback");
+    assert_eq!(entries[1].op, "rollback");
+}

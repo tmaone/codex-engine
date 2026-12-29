@@ -828,3 +828,81 @@ fn help_states_rollback_does_not_undo_side_effects() {
         );
     }
 }
+
+// ---------------------------------------------------------------------------
+// ORD-108 Part A: the T107 smoke — rollback of a delta append / remove via inverse ops
+// ---------------------------------------------------------------------------
+
+#[test]
+fn smoke_fish_add_path_append_rollback_is_byte_identical() {
+    // The effective writer is the append-only `fish_add_path` line: `rollback` must undo the
+    // appended word with a removal, not re-apply the old list with `Op::Set`.
+    let env = Env::new();
+    let path = env.write(
+        &env.fish_config(),
+        "# path only\nfish_add_path ~/.local/bin\n",
+    );
+    let original = fs::read_to_string(&path).unwrap();
+    let out = env.run(&[
+        "set",
+        "shell.fish.config.paths",
+        "+=",
+        "\"/opt/homebrew/bin\"",
+    ]);
+    assert_eq!(out.status, Some(0), "{}", out.stderr);
+    assert_eq!(
+        fs::read_to_string(&path).unwrap(),
+        "# path only\nfish_add_path ~/.local/bin /opt/homebrew/bin\n"
+    );
+    let out = env.run(&["rollback", "shell.fish.config.paths"]);
+    assert_eq!(out.status, Some(0), "{}", out.stderr);
+    assert_eq!(
+        out.stdout,
+        format!(
+            "rollback: shell.fish.config.paths restored to [\"~/.local/bin\"] (epoch 2, {} -> {})\n",
+            short(&hex(
+                "# path only\nfish_add_path ~/.local/bin /opt/homebrew/bin\n".as_bytes()
+            )),
+            short(&hex(original.as_bytes())),
+        )
+    );
+    assert_eq!(fs::read_to_string(&path).unwrap(), original, "byte golden");
+
+    // `-=` then rollback re-adds the word.
+    let env2 = Env::new();
+    let path2 = env2.write(&env2.fish_config(), GOLDEN);
+    let out = env2.run(&["set", "shell.fish.config.paths", "-=", "\"/bin\""]);
+    assert_eq!(out.status, Some(0), "{}", out.stderr);
+    let removed = GOLDEN.replace(
+        "set -gx PATH /usr/local/bin /usr/bin /bin",
+        "set -gx PATH /usr/local/bin /usr/bin",
+    );
+    assert_eq!(fs::read_to_string(&path2).unwrap(), removed);
+    let out = env2.run(&["rollback", "shell.fish.config.paths", "--json"]);
+    assert_eq!(out.status, Some(0), "{}", out.stderr);
+    let json: serde_json::Value = serde_json::from_str(&out.stdout).unwrap();
+    assert_eq!(json["op"], "rollback");
+    assert_eq!(json["epoch"], 2);
+    assert_eq!(fs::read_to_string(&path2).unwrap(), GOLDEN);
+}
+
+#[test]
+fn delta_rollback_steps_two_commits_once_per_element() {
+    let env = Env::new();
+    let path = env.write(&env.home.join("app.json"), "{\n  \"l\": [1]\n}\n");
+    let addr = addr_for(&path, "l");
+    for value in ["2", "3"] {
+        let out = env.run(&["set", &addr, "+=", value]);
+        assert_eq!(out.status, Some(0), "{}", out.stderr);
+    }
+    assert_eq!(
+        fs::read_to_string(&path).unwrap(),
+        "{\n  \"l\": [1,2,3]\n}\n"
+    );
+    let out = env.run(&["rollback", &addr, "-n", "2"]);
+    assert_eq!(out.status, Some(0), "{}", out.stderr);
+    assert!(out.stdout.starts_with("rollback: "), "{}", out.stdout);
+    assert!(out.stdout.contains("restored to [1]"), "{}", out.stdout);
+    assert!(out.stdout.contains("(epoch 4,"), "{}", out.stdout);
+    assert_eq!(fs::read_to_string(&path).unwrap(), "{\n  \"l\": [1]\n}\n");
+}

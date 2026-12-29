@@ -1,0 +1,29 @@
+# codex fixture config.toml — comments, tables, dotted keys, arrays, inline tables, unicode
+title = "Codex — café"
+
+[daemon]
+# the port the daemon listens on
+port = 8080
+workers = 4
+host = "localhost"
+enabled = true
+
+[daemon.limits]
+max_open = 128
+tags = ["a", "b", "c"]
+matrix = [
+  [1, 2],
+  [3, 4],
+]
+
+[ui]
+theme = "dark" # inline comment
+window = { width = 80, height = 24 }
+greeting = "héllo wörld"
+
+[daemon.dotted]
+dotted.key = "kept"
+
+[servers]
+alpha = "10.0.0.1"
+beta = "10.0.0.2"

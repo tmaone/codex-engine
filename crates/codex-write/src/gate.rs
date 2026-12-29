@@ -272,13 +272,28 @@ pub fn plan_write(
     let selector = selector_for(&target.cell)?;
     let old_value = document.value_at_selector(&selector).ok().cloned();
     // 3. plan.
-    let patch = adapter
+    let mut patch = adapter
         .plan(&document, &target.cell, op, value)
         .map_err(remap_type)?;
-    // 4. validate: splice, adapter W1–W6 + its W2, the gate's request-level W2, W7 length, hash.
-    let range = resolve_range(&document, &patch.anchor)?;
-    let new_bytes = splice(&bytes, range, &patch.replacement)?;
-    adapter.validate(&bytes, &new_bytes, &patch)?;
+    // INV1 (§J.1): setting a cell to its current value changes no bytes — even when the adapter
+    // would render the same value with different quoting (e.g. fish `"…"` → `'…'`). The plan is
+    // the old bytes unchanged, with a `NoOp` warning; a commit of it is `Unchanged`.
+    let identical = op == Op::Set && old_value.as_ref() == Some(value);
+    let (range, new_bytes) = if identical {
+        patch.replacement.clear();
+        patch.result_hash = content_hash(&bytes);
+        patch.warnings.push(crate::Warning::NoOp {
+            reason: "the value equals the current value (§J.1 INV1): no bytes change".to_string(),
+        });
+        (ByteRange { start: 0, end: 0 }, bytes.clone())
+    } else {
+        // 4. validate: splice, adapter W1–W6 + its W2, the gate's request-level W2, W7 length,
+        // hash.
+        let range = resolve_range(&document, &patch.anchor)?;
+        let new_bytes = splice(&bytes, range, &patch.replacement)?;
+        adapter.validate(&bytes, &new_bytes, &patch)?;
+        (range, new_bytes)
+    };
     let new_doc = match adapter.parse(&new_bytes) {
         Ok(doc) => doc.with_file(resolved.clone()),
         Err(err) => {

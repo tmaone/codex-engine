@@ -88,14 +88,33 @@ pub enum RollbackPreview {
     },
 }
 
-/// `rollback <cell> [steps]` — compute the re-application intent without committing (D20): the
-/// gate's plan for `Op::Set` of the previous value against the current bytes, the value and the
-/// epoch it came from. Errors are those of [`rollback_cell`] before the commit.
-pub fn rollback_cell_intent(
+/// The resolved inverse plan of a cell rollback: the target value, the epoch it came from and the
+/// ordered inverse ops to apply (one or more `SetRemove`/`SetAppend`, or a single `Set`).
+struct CellRollbackPlan {
+    file: PathBuf,
+    target: DataValue,
+    ops: Vec<(Op, DataValue)>,
+    epoch: u64,
+}
+
+/// Compute the inverse ops for `rollback <cell> [steps]` (D20 made exact — re-application by
+/// inverse delta):
+///
+/// * target = the value `steps` touching commits back (`history[steps-1].prev`).
+/// * `current` = the cell's value in the file on disk now.
+/// * **delta-inverse**: when restoring `target` from `current` is a pure list removal
+///   (`current` minus elements → `target`), each removed element becomes `Op::SetRemove`; a pure
+///   list addition (appending elements to `current` → `target`, in order) becomes one
+///   `Op::SetAppend` per element; a pure map key removal/addition becomes `Op::SetRemove` of the
+///   key string / `Op::SetAppend` of the single-entry map. Applicable at `steps = 1` only when the
+///   entry's op is `"append"` or `"remove"` (a delta commit); at `steps > 1` for any entry.
+/// * **anything else** (mixed add + remove, a changed map value, reordering, a non-list/map
+///   value, an `op = "set"` commit at `steps = 1`) → the single old `Op::Set(target)`.
+fn cell_rollback_plan(
     target: &WriteTarget,
     steps: u32,
     opts: &CommitOptions,
-) -> Result<RollbackIntent, CodexError> {
+) -> Result<CellRollbackPlan, CodexError> {
     let home = std::env::var_os("HOME").map(PathBuf::from);
     let expanded = expand_and_check(&target.file, home.as_deref())?;
     let file = std::fs::canonicalize(&expanded).map_err(|err| {
@@ -139,36 +158,203 @@ pub fn rollback_cell_intent(
             "rollback re-applies a previous value; the cell was created by that commit",
         ));
     };
-    let root = file
+    let allow_delta = steps > 1 || entry.op == "append" || entry.op == "remove";
+    let current = current_cell_value(&file, &target.cell);
+    let ops = inverse_ops(current.as_ref(), &previous, allow_delta);
+    Ok(CellRollbackPlan {
+        file,
+        target: previous,
+        ops,
+        epoch,
+    })
+}
+
+/// The cell's value in the file as it is on disk now (None when unreadable, unparseable or absent).
+fn current_cell_value(file: &Path, cell: &codex_proto::CellPath) -> Option<DataValue> {
+    let bytes = std::fs::read(file).ok()?;
+    let adapter = crate::select::adapter_for(file, &bytes).ok()?;
+    let doc = adapter.parse(&bytes).ok()?;
+    let selector = crate::gate::selector_for(cell).ok()?;
+    doc.value_at_selector(&selector).ok().cloned()
+}
+
+/// The ordered inverse ops restoring `target` from `current` (see [`cell_rollback_plan`]).
+fn inverse_ops(
+    current: Option<&DataValue>,
+    target: &DataValue,
+    allow_delta: bool,
+) -> Vec<(Op, DataValue)> {
+    if allow_delta
+        && let Some(current) = current
+        && let Some(ops) = delta_ops(current, target)
+        && !ops.is_empty()
+    {
+        return ops;
+    }
+    vec![(Op::Set, target.clone())]
+}
+
+/// Pure delta from `current` to `target`: removals (`SetRemove`), or ordered additions
+/// (`SetAppend`), for lists and maps; `None` for anything else (mixed, reordered, type change,
+/// equal multiset with a different order, equal values).
+fn delta_ops(current: &DataValue, target: &DataValue) -> Option<Vec<(Op, DataValue)>> {
+    match (current, target) {
+        (DataValue::List(cur), DataValue::List(tgt)) => {
+            let mut tgt_left: Vec<DataValue> = tgt.clone();
+            let mut removed: Vec<DataValue> = Vec::new();
+            for item in cur {
+                if let Some(index) = tgt_left.iter().position(|candidate| candidate == item) {
+                    tgt_left.remove(index);
+                } else {
+                    removed.push(item.clone());
+                }
+            }
+            let added = tgt_left;
+            if removed.is_empty() && added.is_empty() {
+                // Same multiset: only identical when the order matches; `=` handles the rest.
+                return None;
+            }
+            if added.is_empty() {
+                // Removing `removed` from `cur` (first occurrence each) must yield `tgt`.
+                let mut sim = cur.clone();
+                for item in &removed {
+                    let index = sim.iter().position(|candidate| candidate == item)?;
+                    sim.remove(index);
+                }
+                if sim != *tgt {
+                    return None;
+                }
+                return Some(
+                    removed
+                        .into_iter()
+                        .map(|item| (Op::SetRemove, item))
+                        .collect(),
+                );
+            }
+            if removed.is_empty() {
+                // Appending only hits the end: `tgt` must be `cur` followed by `added`.
+                if tgt.len() != cur.len() + added.len() || &tgt[..cur.len()] != cur.as_slice() {
+                    return None;
+                }
+                return Some(
+                    added
+                        .into_iter()
+                        .map(|item| (Op::SetAppend, item))
+                        .collect(),
+                );
+            }
+            None
+        }
+        (DataValue::Map(cur), DataValue::Map(tgt)) => {
+            for (key, value) in cur.iter() {
+                if let Some(other) = tgt.get(key)
+                    && other != value
+                {
+                    return None;
+                }
+            }
+            let removed: Vec<&str> = cur.keys().filter(|key| !tgt.contains_key(key)).collect();
+            let added: Vec<(&str, &DataValue)> = tgt
+                .iter()
+                .filter(|(key, _)| !cur.contains_key(key))
+                .collect();
+            if removed.is_empty() && added.is_empty() {
+                return None;
+            }
+            if added.is_empty() {
+                return Some(
+                    removed
+                        .into_iter()
+                        .map(|key| (Op::SetRemove, DataValue::Str(key.to_string())))
+                        .collect(),
+                );
+            }
+            if removed.is_empty() {
+                return Some(
+                    added
+                        .into_iter()
+                        .map(|(key, value)| {
+                            let mut map = codex_proto::Map::new();
+                            map.insert(key.to_string(), value.clone());
+                            (Op::SetAppend, DataValue::Map(map))
+                        })
+                        .collect(),
+                );
+            }
+            None
+        }
+        _ => None,
+    }
+}
+
+/// `rollback <cell> [steps]` — compute the re-application intent without committing (D20): the
+/// gate's plan for the first inverse op against the current bytes, the target value and the epoch
+/// it came from. Errors are those of [`rollback_cell`] before the commit.
+pub fn rollback_cell_intent(
+    target: &WriteTarget,
+    steps: u32,
+    opts: &CommitOptions,
+) -> Result<RollbackIntent, CodexError> {
+    let plan = cell_rollback_plan(target, steps, opts)?;
+    let root = plan
+        .file
         .parent()
         .map(Path::to_path_buf)
         .unwrap_or_else(|| PathBuf::from("/"));
     let plan_opts = PlanOptions::new(root);
     let retarget = WriteTarget {
-        file: file.clone(),
+        file: plan.file.clone(),
         cell: target.cell.clone(),
         secret: target.secret,
     };
-    let plan = match plan_write(&retarget, Op::Set, &previous, &plan_opts) {
-        Ok(plan) => plan,
-        Err(err) => return Err(reapply_error(err, &target.cell.to_string(), epoch)),
+    let (op, value) = &plan.ops[0];
+    let gate_plan = match plan_write(&retarget, *op, value, &plan_opts) {
+        Ok(gate_plan) => gate_plan,
+        Err(err) => return Err(reapply_error(err, &target.cell.to_string(), plan.epoch)),
     };
     Ok(RollbackIntent {
-        file,
-        plan,
-        value: previous,
-        epoch,
+        file: plan.file,
+        plan: gate_plan,
+        value: plan.target,
+        epoch: plan.epoch,
     })
 }
 
+/// `rollback <cell> [steps]` — apply the inverse-delta plan(s) through the full gate and commit
+/// each with `op = "rollback"`. Returns `Committed` with the last commit when at least one op
+/// changed bytes, `Unchanged` when every op was a no-op.
 pub fn rollback_cell(
     target: &WriteTarget,
     steps: u32,
     opts: &CommitOptions,
 ) -> Result<CommitOutcome, CodexError> {
-    let intent = rollback_cell_intent(target, steps, opts)?;
-    let request = CommitRequest::from_plan(&intent.plan, "rollback");
-    commit_request(&request, opts)
+    let plan = cell_rollback_plan(target, steps, opts)?;
+    let root = plan
+        .file
+        .parent()
+        .map(Path::to_path_buf)
+        .unwrap_or_else(|| PathBuf::from("/"));
+    let plan_opts = PlanOptions::new(root);
+    let retarget = WriteTarget {
+        file: plan.file.clone(),
+        cell: target.cell.clone(),
+        secret: target.secret,
+    };
+    let mut last: Option<crate::CommitRecord> = None;
+    for (op, value) in &plan.ops {
+        let gate_plan = match plan_write(&retarget, *op, value, &plan_opts) {
+            Ok(gate_plan) => gate_plan,
+            Err(err) => return Err(reapply_error(err, &target.cell.to_string(), plan.epoch)),
+        };
+        let request = CommitRequest::from_plan(&gate_plan, "rollback");
+        if let CommitOutcome::Committed(record) = commit_request(&request, opts)? {
+            last = Some(record);
+        }
+    }
+    Ok(match last {
+        Some(record) => CommitOutcome::Committed(record),
+        None => CommitOutcome::Unchanged,
+    })
 }
 
 /// Map a gate refusal of the re-application: the value no longer fits the current shape is

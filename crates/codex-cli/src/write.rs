@@ -30,9 +30,9 @@ use std::time::{SystemTime, UNIX_EPOCH};
 
 use codex_proto::{CodexError, DataValue, ErrorCode, ErrorPayload};
 use codex_write::{
-    CommitOptions, CommitOutcome, CommitRecord, CommitRequest, Op, PlanOptions, StateDir, Warning,
-    WriteTarget, commit_plan, commit_request, plan_write, render_plan, rollback_cell_intent,
-    rollback_file, rollback_file_preview,
+    CommitOptions, CommitOutcome, CommitRecord, Op, PlanOptions, StateDir, Warning, WriteTarget,
+    commit_plan, plan_write, render_plan, rollback_cell, rollback_cell_intent, rollback_file,
+    rollback_file_preview,
 };
 use serde_json::Value;
 
@@ -313,10 +313,13 @@ fn rollback_cell_cmd(
             format!("dry-run (rollback): {addr}\n{}", render_plan(&intent.plan))
         });
     }
-    let request = CommitRequest::from_plan(&intent.plan, "rollback");
-    match commit_request(&request, &opts)? {
+    // The intent gives the target value and the dry-run/first-op plan; the real commit is
+    // `rollback_cell`, which applies the whole inverse-delta op sequence (each through the gate,
+    // each committed with `op = "rollback"`).
+    let warnings = intent.plan.warnings.clone();
+    match rollback_cell(&target, steps, &opts)? {
         CommitOutcome::Committed(record) => Ok(if json {
-            committed_json(Some(addr), &record, &intent.plan.warnings, false)
+            committed_json(Some(addr), &record, &warnings, false)
         } else {
             format!(
                 "rollback: {addr} restored to {} (epoch {}, {} -> {})\n{}",
@@ -324,7 +327,7 @@ fn rollback_cell_cmd(
                 record.epoch,
                 short_hex(&record.old_hash),
                 short_hex(&record.new_hash),
-                warning_lines(&intent.plan.warnings, &record.warnings)
+                warning_lines(&warnings, &record.warnings)
             )
         }),
         CommitOutcome::Unchanged => Ok(if json {

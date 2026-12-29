@@ -10,3 +10,6 @@
 *.gif binary
 *.pdf binary
 *.ico binary
+
+# The CRLF fixture must keep CRLF on checkout (tests/fixtures/write/ corpus).
+tests/fixtures/write/crlf.fish -text

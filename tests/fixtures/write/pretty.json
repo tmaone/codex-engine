@@ -1,0 +1,18 @@
+{
+  "name": "codex-fixture",
+  "unicode": "héllo wörld — 日本語",
+  "log": {
+    "level": "info",
+    "retain": 7,
+    "paths": ["/var/log", "/tmp"]
+  },
+  "daemon": {
+    "port": 8080,
+    "enabled": true,
+    "ratio": 0.75,
+    "flags": {
+      "verbose": false,
+      "color": "auto"
+    }
+  }
+}
