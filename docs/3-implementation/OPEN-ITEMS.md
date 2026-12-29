@@ -1,0 +1,70 @@
+# OPEN-ITEMS — the consolidated open register (R2 + R3), 2026-12-28
+
+Source: spec **v3.13**, protocols 20–38, CROSS, PLAN §§2–3, SR register, Annex F. One list to work
+from before implementation. Nothing here is a blocker to R1/R2/R3 work; the GPU-lease rule stands.
+
+## 1. Owner decisions pending (small; in-spec "open decisions")
+
+| # | Where | Decision | Default if undecided |
+|---|---|---|---|
+| O1 | §31.13.8 | name of the composition table (`comp`); k for the consultation block (3); TTLs per kind; whether `pref` deltas live only in the §31.5 bandit | as written (k=3, TTLs listed, bandit only) |
+| O2 | §35.11 | per-mode token budgets; `prompt.store_full` default; base preamble v0 text; whether `summary`/`consult` share a schema family; whether `extract` wraps `P-*-v3` verbatim | budgets by measurement; store_full false; wrap verbatim |
+| O3 | §36.7, 38 §9 | nested/inheriting profiles (deferred: one active); `document` write-back in v1 (read-only); cross-host `needs` auto-install (stays explicit `--install`) | as written |
+| O4 | SR-02 note | redirect scope for advanced cross-chain cases (future language SR) | per-step + block stands |
+| O5 | §7.12 | `lib` domain still reserved; `hist` facet | reserved |
+
+## 2. Open research questions (Annex F)
+
+Genuinely open: **Q95** (content sniffing eager vs lazy), **Q98** (load-time ambiguity: error or defer),
+**Q99** (`@clear` on pkg/job call needing PATH), **Q100** (how the runtime refuses / abstain branch),
+**Q101** (resolver refusing low-confidence behaviour), **Q102** (cross-program behaviour vocabulary),
+**Q107** (ledger scale).
+Decided but the Annex F table still says "open" (fold debt — F-A2): Q103, Q104, Q105, Q106, Q108,
+Q109, Q110 (2-R82/83/85/86).
+Seed questions **Q111–Q118** (protocol 35 §11): archive/chunking/compression + size budget; signing and
+key custody; partition granularity; remote-host transport; revision window; distribution channel;
+native build on a new host; embed vs reference the family pack.
+
+## 3. Cross-sprint open
+
+- **CR-004** — G-L8 atomic-claim support checker: choice + threshold (Q110's corpus decision did not
+  answer it).
+- **CR-007** — seed universe format/compat study (B8, Q111–Q118).
+
+Everything else (CR-001/002/003/005/006) is closed (definition); R2B-001/R2B-002 are drafts.
+
+## 4. Research queue (R4) — ordered, GPU-free first
+
+1. **Seed pack studies** (CR-007 / B8 / Q111–Q118) — desk research + measurements of compression formats
+   (zstd, chunking), signing, partition; feeds protocol 35 and the seed builder (A11).
+2. **Atomic-claim checker** (CR-004) — candidate checkers (MiniCheck-355M/110M, NLI), local
+   threshold measurement (CPU-light), gate design (G-L8).
+3. **Q107 ledger scale / B9 claim-id studies** — hashed intermediaries, sharded ingest, bucket
+   balance (measure on the ledger; CPU).
+4. **§35 prompt synthesis measurements** — per-mode budgets, preamble v0, format-spread robustness,
+   abstain and citation checks; method + fixtures now, the 2B/4B runs after the GPU lease.
+5. **B2 — 2-R72 follow-ups** (atomic-claim support check, contextual unit text ablation, synthetic
+   query hallucination guard, abstention replication, 8 open questions) — experiments, after lease.
+6. **B4 — ingestion leftovers** (nix-index binary format, UnixMan licence, ~108k archive commands,
+   AppStream coverage, intent corpora).
+7. **B5 — deep-research follow-ups** (2-R72 lines A/B/C).
+8. **B6 — landscape gaps** (5 absent-mode classes, 48 residue, 19 negatives; dev toolchains).
+9. **R5 library survey (CPU)** — candidate libraries with licence, activity, fit; deliverable
+   `DEPENDENCIES.md`: TUI (ratatui + ecosystem, nucleo), pty/emulator (portable-pty,
+   alacritty_terminal), search (tantivy), parsing (tree-sitter, toml/serde), sqlite (rusqlite),
+   async (tokio), grammar (llguidance), LLM (llama-cpp-2 0.1.161 pinned; ort), MCP (rmcp).
+
+## 5. Gap list (R3) — named but not yet defined
+
+| # | Item | Where | What is missing |
+|---|---|---|---|
+| G1 | `verbs` / `help` at a location (SR-09) | §8.10 | output shape (table? columns? grouping) not specified |
+| G2 | `ls --style=table|long|tree|json` (SR-09) | §21.20 | exact preset names, columns per style, `--json` schema |
+| G3 | `user` domain (SR-10) | §7.12, §36.6 | `fs-tree`/`document`/`map` edge cases (empty dirs, name clashes, symlinks, `@desc`, listing order) |
+| G4 | profile merge semantics per kind (SR-10) | §36.4 | "merge into the active profile" per item kind: key-wise for env/config/alises? whole-item? — to pin |
+| G5 | prompt synthesis modes (SR-08) | §35.3 | the six contracts (schemas) for `intent`, `capability`, `chain`, `summary`, `consult`; `extract` exists |
+| G6 | routine triggers (watch / cron) | protocol 29 | trigger syntax, transport of a disabled trigger in a profile, arming flow |
+| G7 | `lib` domain | §7.12 | reserved — decision O5 |
+| G8 | Q95/Q98–Q102 | Annex F | the six open behaviour questions |
+| G9 | history/memory: `ctx.loc` combined states | §21.20 | already bounded; no open gap (checked) |
+| G10 | M0 fixtures | — | no fixture corpus/bench harness chosen yet (R6) |
