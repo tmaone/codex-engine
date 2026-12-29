@@ -398,7 +398,15 @@ fn is_plain_name(s: &str) -> bool {
 struct Parser<'a> {
     src: &'a str,
     pos: usize,
+    /// Current nesting depth of recursive productions (list/map literals, argument lists, cell
+    /// paths inside values). Bounded by [`MAX_PARSE_DEPTH`] so arbitrary input cannot overflow
+    /// the stack (ORD-005).
+    depth: usize,
 }
+
+/// The deepest nesting of literals / argument lists the parser accepts. A deeper input is
+/// `E_PARSE` ("nesting too deep"), never a stack overflow.
+const MAX_PARSE_DEPTH: usize = 64;
 
 struct ParsedTail {
     facets: Vec<FacetSel>,
@@ -408,7 +416,11 @@ struct ParsedTail {
 
 impl<'a> Parser<'a> {
     fn new(src: &'a str) -> Self {
-        Self { src, pos: 0 }
+        Self {
+            src,
+            pos: 0,
+            depth: 0,
+        }
     }
 
     fn rest(&self) -> &'a str {
@@ -692,9 +704,18 @@ impl<'a> Parser<'a> {
         }
         let text = &self.src[start..self.pos];
         if is_float {
-            text.parse::<f64>()
-                .map(Literal::Float)
-                .map_err(|_| self.error_at(start, self.pos, format!("invalid float `{text}`")))
+            // `f64::from_str` accepts an out-of-range literal as ±inf; a float literal must be
+            // finite to have a canonical form (`{f:?}` writes `inf`/`NaN`, which is not a literal)
+            // — ORD-005 fuzz fix.
+            match text.parse::<f64>() {
+                Ok(value) if value.is_finite() => Ok(Literal::Float(value)),
+                Ok(_) => Err(self.error_at(
+                    start,
+                    self.pos,
+                    format!("float `{text}` is out of range for f64"),
+                )),
+                Err(_) => Err(self.error_at(start, self.pos, format!("invalid float `{text}`"))),
+            }
         } else {
             text.parse::<i64>().map(Literal::Int).map_err(|_| {
                 self.error_at(
@@ -780,6 +801,22 @@ impl<'a> Parser<'a> {
     }
 
     fn parse_literal(&mut self) -> Result<Literal, ParseError> {
+        self.depth += 1;
+        if self.depth > MAX_PARSE_DEPTH {
+            let at = self.pos;
+            self.depth -= 1;
+            return Err(self.error_at(
+                at,
+                at,
+                format!("nesting is deeper than {MAX_PARSE_DEPTH} levels"),
+            ));
+        }
+        let result = self.parse_literal_inner();
+        self.depth -= 1;
+        result
+    }
+
+    fn parse_literal_inner(&mut self) -> Result<Literal, ParseError> {
         self.skip_ws();
         let start = self.pos;
         match self.peek() {
@@ -935,19 +972,18 @@ fn parse_path_core(parser: &mut Parser) -> Result<CellPath, ParseError> {
     loop {
         parser.skip_ws();
         if parser.peek() == Some('[') {
-            // A bracket postfix directly after a segment: `ctx.history[0]`, `files[*]`.
+            // A bracket postfix directly after a segment: `ctx.history[0]`, `files[*]`. The
+            // canonical writer prints a bracket segment without the dot, so a `(args)` call and
+            // `?` follow the brackets exactly as they follow a dotted segment (`files[*](x)?`);
+            // the fuzz target (ORD-005) found the asymmetry when the postfix branch accepted
+            // neither.
             let seg_start = parser.pos;
             let kind = parse_brackets(parser)?;
-            parser.skip_ws();
-            let mut optional = false;
-            if parser.peek() == Some('?') {
-                parser.pos += 1;
-                optional = true;
-            }
+            let (call, optional) = parse_call_and_optional(parser)?;
             segments.push(Segment {
                 kind,
                 optional,
-                call: None,
+                call,
                 span: parser.span(seg_start, parser.pos),
             });
             continue;
@@ -986,22 +1022,7 @@ fn parse_path_core(parser: &mut Parser) -> Result<CellPath, ParseError> {
                 "expected a segment after `.`: an identifier, a quoted name, a numeric index, `*` or `~`",
             ));
         };
-        let call = if kind == SegmentKind::Call {
-            Some(parser.parse_args()?)
-        } else {
-            parser.skip_ws();
-            if parser.peek() == Some('(') {
-                Some(parser.parse_args()?)
-            } else {
-                None
-            }
-        };
-        parser.skip_ws();
-        let mut optional = false;
-        if parser.peek() == Some('?') {
-            parser.pos += 1;
-            optional = true;
-        }
+        let (call, optional) = parse_call_and_optional(parser)?;
         segments.push(Segment {
             kind,
             optional,
@@ -1010,6 +1031,25 @@ fn parse_path_core(parser: &mut Parser) -> Result<CellPath, ParseError> {
         });
     }
     Ok(CellPath { root, segments })
+}
+
+/// The tail of a segment after its kind: an optional `(args)` call slot, then an optional `?`.
+/// (`kind == SegmentKind::Call` carries its required `(args)` here too — `parse_args` demands
+/// the opening `(` at the cursor.)
+fn parse_call_and_optional(parser: &mut Parser) -> Result<(Option<CallArgs>, bool), ParseError> {
+    parser.skip_ws();
+    let call = if parser.peek() == Some('(') {
+        Some(parser.parse_args()?)
+    } else {
+        None
+    };
+    parser.skip_ws();
+    let mut optional = false;
+    if parser.peek() == Some('?') {
+        parser.pos += 1;
+        optional = true;
+    }
+    Ok((call, optional))
 }
 
 fn parse_brackets(parser: &mut Parser) -> Result<SegmentKind, ParseError> {

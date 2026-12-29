@@ -1,0 +1,22 @@
+[package]
+name = "codex-proto-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2024"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+codex-proto = { path = "../crates/codex-proto" }
+
+[[bin]]
+name = "parse"
+path = "fuzz_targets/parse.rs"
+test = false
+doc = false
+bench = false
+
+# Its own workspace: never part of the root workspace or CI.
+[workspace]

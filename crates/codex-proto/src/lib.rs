@@ -16,6 +16,42 @@
 //! | [`envelope`] | `Envelope` (`ok/data/epoch/warnings` · `ok: false/error`) | §17.3 |
 //! | [`span`] | byte `Span` with `line:col` | §17.3 |
 //!
+//! ## Parser, AST, and the M0 grammar subset (§7.2, §8.2; M0-DoR D5, ORD-005)
+//!
+//! **Choice: a hand-written recursive-descent parser** ([`path`]), not `logos` + `winnow`. The
+//! lexer is fused into the parser (`Parser::try_ident`, `parse_string`, `parse_number`, …): every
+//! token knows its byte offset, so every node and every error carries an exact [`Span`] with
+//! `line:col`, and the `E_PARSE` message can quote the offending character. The surface is
+//! context-sensitive where a separate lexer gets in the way — `~` is the home segment after `.`
+//! but an action after a segment, `-` is a sign in a number but part of an identifier, `@` is a
+//! facet only after a path — and M0 wants no new dependency for a few hundred lines of parser
+//! that the §8.2 glyph/alias layer and interpolation will keep extending. (The DoR allowed
+//! `logos` + `winnow` or hand-written; the existing parser already was the latter.)
+//!
+//! **AST** (all in [`path`], every node carrying its [`Span`]):
+//!
+//! | Type | Production (§7.2 / §8.2) |
+//! |---|---|
+//! | [`CellPath`] | `root` §7.2 `root := ident` resolved against the domain registry (§7.12) |
+//! | [`Segment`] / [`SegmentKind`] | `ident`, `string` (quoted), `[N]` index, `[*]` wildcard, `[lo..hi]` half-open range, `~` home, `.(args)` call slot; `optional` = trailing `?` |
+//! | [`CallArgs`] / [`FlagArg`] / [`Literal`] | `( args )`: `--ident[=value]` switches and positional values — numbers, strings (with `\" \\ \n \r \t \0 \u{…}` escapes), `true`/`false`/`null`, list `[…]`, map `{k: v}`, cell path |
+//! | [`CellExpr`] | `expr := cellpath { facet } [ "?" ]` plus `~action` postfixes |
+//! | [`FacetSel`] | `@ident` or `@"quoted:name"` (C87-21) |
+//! | [`Action`] / [`ActionKind`] | `~undo`, `~refresh`, … (closed set) with optional `(args)` |
+//! | [`FacetRequest`] | `env.PATH@source`, `@value`, `@type,@desc`, `env.PATH@type,@desc` (default `@value`) |
+//!
+//! **In the M0 subset** (parsed, never evaluated): cell paths with quoted keys and escapes,
+//! `~`, numeric indices and ranges, `[*]`, `?`, `@facet` selectors and batches (quoted facet
+//! names), `~action[(args)]` postfixes, `(args)` call slots, and literal arguments.
+//! **Out of the M0 subset** (M1.5 `codex-lang`, not parsed here): statements (`let`, `fn`,
+//! `if`, `for`, `while`, `match`, `set` mutation), pipelines `|>` and comparisons, `{…}` string
+//! interpolation, fenced/raw strings, glob literals `'…'`, the env-overlay bracket form
+//! `ENV_VAR[=expr]`, bare env reads, and the §8.2 glyph aliases.
+//!
+//! **Fuzzing** — `fuzz/` (cargo-fuzz, libFuzzer) runs `parse` over arbitrary UTF-8 bytes:
+//! no panic, and a successful parse's canonical text must re-parse to the same AST;
+//! `tests/parser_props.rs` carries the same properties as proptest cases.
+//!
 //! ## Minimal decisions (spec silent; recorded in ORD-002 `## RESULT`)
 //! - `DataValue` is the §7.1 C87-21 name for the wire value; `EvalValue` (Opaque, Routine,
 //!   Stream, Closure) is deferred to `codex-lang` (M1.5) — M0 has no evaluator.
