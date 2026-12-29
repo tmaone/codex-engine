@@ -322,21 +322,18 @@ cleaned, pointed to and cached for ingestion, reproducibly.*
 
 ---
 
-## 11. Open questions
+## 11. Open questions — answered (2-R89, 2026-12-28)
 
-- **Q111** — archive format, chunking and compression level; the size budget of a pack and of the
-  superpack (to be measured, B8).
-- **Q112** — signing: key custody and rotation; is a detached ed25519 signature over the manifest
-  enough for release assets?
-- **Q113** — partition granularity of the superpack: one pack, or one per landscape/family behind
-  an index (fetch cost vs simplicity).
-- **Q114** — the remote-host transport and which mechanics may run over it: the minimal sh-only
-  path; how a host overlay is captured with no engine on the host.
-- **Q115** — revision window: how many revisions per scope are kept and when the index drops one.
-- **Q116** — distribution channel: git release assets only, or also an OCI artifact; offline install.
-- **Q117** — a native build on a new host that needs the produce: who supplies the model and the
-  token (local llama.cpp, owner token).
-- **Q118** — whether a host pack embeds its family pack or references it by digest.
+- **Q111** — archive: **deterministic `tar.zst`** (sorted entries, zeroed mtime/uid/gid, fixed modes, pinned zstd version+level ≥ 19); one stream per pack; the manifest lists packs + digests; **size budget ≤ ~250 MB compressed per host scope**; no content-defined chunking in v1 (casava/nix-casync are archived; the 10.4× of seed v0 already beats a chunked store); optional TOC-in-skippable-frame later for big doc packs.
+- **Q112** — signing: detached **Ed25519 (minisign)** over the manifest bytes; SHA-256 per pack; **rollback floor** (highest verified revision per scope kept in state) + optional `expires`; key list signed by the previous key for rotation; key offline. A single signature is not TUF; floor + expiry cover rollback/freeze.
+- **Q113** — one manifest pack + packs per scope (`capability`, `lingual`, `docs`, `graph`), family split only if a scope exceeds the budget; each digest in the manifest.
+- **Q114** — transport: `ssh` + POSIX `sh` + `tar` (+ `uname`, `mktemp`) only; the engine binary goes first (`sh` stages it), then the engine verifies signature/digest and extracts; nothing else runs remotely.
+- **Q115** — retention: current + previous per scope (N = 2), drop older than 90 days; `revision` monotonic; the floor refuses a lower one.
+- **Q116** — GitHub Releases primary (assets + SHA256SUMS + `.minisig` + provenance); offline install = the same files; OCI via ORAS optional later.
+- **Q117** — consuming needs no model; produce needs a host-supplied model (llama.cpp); the pack records `model.ref` (digest), never the weights.
+- **Q118** — reference the family pack by digest in the host manifest (`requires`), never embed; the seed builder may bundle them in one download.
+
+Evidence: `docs/design/research/2-R89-seed-universe-study.md` (13 research angles; zstd determinism, TUF/rollback, minisign practice, ORAS/OCI, air-gap practice).
 
 ---
 
