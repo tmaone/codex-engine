@@ -181,4 +181,14 @@ DoR written 2026-12-30 (D1–D7, T142–T146). **Dispatch held**: needs the GPU 
 
 | order | title | milestone | status | commit | kanban |
 |---|---|---|---|---|---|
-| [ORD-155](ORD-155-T159-m5-machine-coverage.md) | T159 — zsh/bash/POSIX-sh adapters, shell load-order domain + endpoints, provider table (`providers.toml`), `pkg.nix` profile elements, `shell.default`/`pkg.default` on macOS + Debian (seed); TUI viewport (R24) deferred to the TUI family | M5 | **dispatched → development** | — | `t_b21e94d0` |
+| [ORD-155](ORD-155-T159-m5-machine-coverage.md) | T159 — zsh/bash/POSIX-sh adapters, shell load-order domain + endpoints, provider table (`providers.toml`), `pkg.nix` profile elements, `shell.default`/`pkg.default` on macOS + Debian (seed); TUI viewport (R24) deferred to the TUI family | M5 | **done — verified** (development) | `bc1a29f` | `t_b21e94d0` ✓ |
+
+**M5 closed 2026-12-30** — `M5-RESULTS.md` (D293); 980 tests; `tests/M5-EXIT.md`. Carried: adapters not `Adapter` impls, ENV surfaces read-only, dash via bash adapter, `@resolved` facet absent; TUI (R24) deferred.
+
+## M9.0 — The codex network (v0.13; SR-14, SR-15 — split into three orders)
+
+| order | title | milestone | status | commit | kanban |
+|---|---|---|---|---|---|
+| [ORD-156](ORD-156-T160-m90a-network-foundation.md) | T160 — M9.0-A foundation: Ed25519 identity, roster CRDT, pairing, DRISL + CID, op protocol, iroh transport, `node` domain + auto-mount, signed caps catalog, grants, audit | M9.0-A | **dispatched → development** | — | `{{KANBAN}}` |
+| T161 | M9.0-B — dispatch + namespace overlays + model serving (`MODEL_*`, `models.serve`), `codex-share` | M9.0-B | to be written | — | — |
+| T162 | M9.0-C — mounts (FUSE/FSKit), workspace sets (`codex home attach`), libp2p federation, full acceptance | M9.0-C | to be written | — | — |
