@@ -1,0 +1,5 @@
+[family]
+name = "net"
+kind = "net"
+requires = ["curl", "xh", "nmap", "mtr"]
+provides = ["capability.net.fetch", "capability.net.probe", "capability.net.scan"]

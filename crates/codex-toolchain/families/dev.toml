@@ -1,0 +1,5 @@
+[family]
+name = "dev"
+kind = "dev"
+requires = ["git", "just", "hyperfine"]
+provides = ["capability.vcs", "capability.run.task", "capability.benchmark.command"]

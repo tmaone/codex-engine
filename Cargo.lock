@@ -347,6 +347,7 @@ dependencies = [
  "codex-pkg",
  "codex-proto",
  "codex-slots",
+ "codex-toolchain",
  "codex-write",
  "dirs",
  "serde_json",
@@ -562,6 +563,18 @@ dependencies = [
  "serde",
  "serde_json",
  "tempfile",
+]
+
+[[package]]
+name = "codex-toolchain"
+version = "0.0.1"
+dependencies = [
+ "blake3",
+ "codex-graph",
+ "codex-proto",
+ "serde",
+ "serde_json",
+ "toml",
 ]
 
 [[package]]

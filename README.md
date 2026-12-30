@@ -146,6 +146,16 @@ cadences; ease-out everywhere): `full` uses all, `minimal` keeps only `tick` (sp
 
 `codex-pkg` ingests Homebrew (formula + cask v2 JSON), Nix meta, Debian `Packages`, Arch sync-db `desc` and Alpine `APKINDEX` into the normalised `pkg.<mgr>.catalog.<name>` record (`version`, `summary`, description/homepage/licence/deps/main_program/deprecated/popularity/categories/tags). Compact deterministic samples live under `seed/pkg/sources/` (provenance + `SEED.sha256`; `harvest/seed/build_pkg_seed.py --check` runs in CI) and are embedded for a fresh clone; `codex pkg refresh [--manager <mgr>] [--json]` reads host indexes (Homebrew is a manager command only inside refresh) atomically into `<cache>/pkg/<mgr>.json`; queries (`codex pkg catalog|count`, `pkg.<mgr>.catalog@count`, `pkg.<mgr>@refreshed`) read the store only — no network, no process spawn. A manager not present is reported with a reason; Nix refresh waits for T150's meta cache. Popularity is a sourced/dated field normalised within its manager ecosystem (`ln(1+value)/ln(1+max)`, Homebrew `analytics.install.90d` only when present); `codex pkg candidates <capability> [--manager <mgr>] [--limit N] [--json]` and `codex get 'capability.<cat>@candidates'` rank candidates with transparent weights (fit 0.45, popularity 0.20, maintenance 0.15, licence 0.10, size 0.10; missing weights redistributed) and evidence-based pros/cons; `codex pkg classify <text>|--record <mgr>:<name>` classifies against `crates/codex-pkg/vocabulary/capabilities.json` with evidence kept. The Nix meta sweep (`codex pkg sweep`) runs `nix search` on a single platform, writes `<cache>/nix/meta.json` ({schema_version, nixpkgs_rev, platform, generated_at, records[]} with `attr, pname, version, description` — meta fields missing from nix search), updates `@last_run`, and completes in <30s warm on this host (2.8s for 114k records); `codex pkg options` parses nixpkgs option JSON into `pkg.nix.option.*` records; `codex pkg counter-offer <name> [--manager <mgr>]` surfaces Nix attrs when a package exists in both a manager and Nix (declining leaves everything working). Offline text search (`codex pkg search "<text>" [--manager <mgr>] [--limit N] [--json]`) searches the store over name/summary/description/categories/tags with TF-based fit scoring, reuses the ranker, and names the source manager in every hit; `pkg.default` resolves to the host's default manager (brew on macOS, apt on Debian/Ubuntu, arch on Arch, alpine on Alpine, nix on NixOS).
 
+## Toolchains and grounding (M6.7, T157)
+
+- Named layers (system, package, baseline, TOML extension families) with the canonical id grammar
+  `platform[-arch][-distro]-pkgset[-ext[...]]`; `toolchain.<id>` cells carry `@layers`, `@pkg`,
+  `@tools`, `@capabilities`, `@ext`, `@lock`.
+- `codex toolchain use <id>` / `show` / `ext enable|disable|list` / `lock` / `gc` / `ground` /
+  `cards`: enabling `ext[data]` runs the ensure chain (nix/brew), grounds each tool from its man
+  page into a `tool.<bin>` card whose every field has provenance, confidence and the source span
+  it was sliced from; `gc` removes exactly what this program installed.
+
 ## Intent compiler (M6.5, T156)
 
 - `codex intent plan|run|verify|report|undo|list` compile a sentence to a grounded plan: the nouns

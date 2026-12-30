@@ -24,6 +24,7 @@ workspace = true
 clap = { version = "4.6", features = ["derive"] }
 codex-contract = { version = "0.0.1", path = "../codex-contract" }
 codex-intent = { version = "0.0.1", path = "../codex-intent" }
+codex-toolchain = { version = "0.0.1", path = "../codex-toolchain" }
 codex-cron = { version = "0.0.1", path = "../codex-cron" }
 codex-elevated = { version = "0.0.1", path = "../codex-elevated" }
 codex-graph = { version = "0.0.1", path = "../codex-graph" }

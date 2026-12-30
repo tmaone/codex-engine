@@ -220,3 +220,7 @@ M8.5 **closed** (2026-12-30): `docs/implementation/plans/M8.5-RESULTS.md` — 93
 - ORD-152 (T156): M6.5 — intent compiler: `codex-intent` (six fields, grounding, capabilities with the licence column and `ensure`, typed plan DAG, dry-run naming every enumerated set, execution through the M8.5 contract executor, verification against the Photos library count, `txn.<id>`, undo), CLI `intent plan|run|verify|report|undo|list`, MCP `intent.plan/run/verify/report` (bounded to 20 items).
 
 M6.5 **closed** (2026-12-30): `tests/M6.5-EXIT.md`; D-note in the order RESULT. Next: **M6.7** per the lease-window order.
+
+- ORD-153 (T157): M6.7 — toolchains and grounding: `codex-toolchain` (id grammar, named layers + TOML extension families, capability providers across layers, the man/--help grounding pipeline into `tool.<bin>` cards with per-field confidence + source spans, proposal slicing, card cache, artifacts + lock + gc), CLI `toolchain list|show|use|ext|lock|gc|ground|cards`, resolvers `toolchain` and `tool` mounted.
+
+M6.7 **closed** (2026-12-30): `tests/M6.7-EXIT.md`; D-note in the order RESULT.

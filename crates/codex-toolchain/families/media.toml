@@ -1,0 +1,5 @@
+[family]
+name = "media"
+kind = "media"
+requires = ["exiftool", "ffmpeg"]
+provides = ["capability.media.metadata", "capability.media.transcode"]

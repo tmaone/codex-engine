@@ -1,0 +1,5 @@
+[family]
+name = "data"
+kind = "data"
+requires = ["mlr", "csvkit", "duckdb", "xsv"]
+provides = ["capability.format.json", "capability.group.by", "capability.query.csv", "capability.query.parquet"]

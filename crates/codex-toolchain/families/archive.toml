@@ -1,0 +1,5 @@
+[family]
+name = "archive"
+kind = "archive"
+requires = ["7z", "zstd", "xz"]
+provides = ["capability.archive.compress", "capability.archive.extract"]

@@ -1,0 +1,24 @@
+[package]
+name = "codex-toolchain"
+description = "Codex Engine toolchains and grounding: named layers, id grammar, capabilities, tool cards with per-field confidence, artifacts and gc (M6.7; ORD-153)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+keywords.workspace = true
+categories.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+codex-proto = { version = "0.0.1", path = "../codex-proto" }
+codex-graph = { version = "0.0.1", path = "../codex-graph" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+blake3 = "1.8"

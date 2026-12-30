@@ -1,0 +1,5 @@
+[family]
+name = "sec"
+kind = "sec"
+requires = ["age", "sops", "gpg"]
+provides = ["capability.crypto.encrypt", "capability.secrets.manage"]

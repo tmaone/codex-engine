@@ -40,6 +40,7 @@ mod run;
 mod segment;
 mod service_cmd;
 mod slot_cmd;
+mod toolchain_cmd;
 mod tree;
 mod type_cmd;
 mod write;
@@ -66,6 +67,8 @@ fn host_graph() -> codex_graph::Graph {
     graph.mount(Box::new(codex_intent::IntentResolver::new(
         codex_intent::IntentStore::from_env(),
     )));
+    graph.mount(Box::new(codex_toolchain::ToolchainResolver::from_env()));
+    graph.mount(Box::new(codex_toolchain::ToolResolver::from_env()));
     graph
 }
 
@@ -169,6 +172,7 @@ fn main() -> ExitCode {
         Command::Slot { command } => slot_cmd::run_slot(command),
         Command::Plan { sentence, json } => slot_cmd::run_plan(&sentence, json),
         Command::Intent { command } => intent_cmd::run_intent(command),
+        Command::Toolchain { command } => toolchain_cmd::run_toolchain(command),
     };
     match result {
         Ok(output) => {

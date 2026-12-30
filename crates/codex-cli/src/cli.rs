@@ -101,6 +101,11 @@ pub(crate) enum Command {
         #[command(subcommand)]
         command: IntentCommand,
     },
+    /// Toolchains and grounding (§11): use, show, ext, lock, gc, ground, cards
+    Toolchain {
+        #[command(subcommand)]
+        command: ToolchainCommand,
+    },
     /// Change the session location (`ctx.loc`; fs paths also set `ctx.cwd`)
     Cd {
         /// Location: an fs path (`/…`, `~…`, `.`, `..`, an existing dir) or a graph cell path
@@ -764,6 +769,103 @@ pub(crate) enum ContractCommand {
     /// Show the contract queue and live leases
     Status {
         /// Print the queue and leases as JSON
+        #[arg(long)]
+        json: bool,
+    },
+}
+
+/// Subcommands of `codex toolchain` (§11.1–§11.6).
+#[derive(Debug, Subcommand)]
+pub(crate) enum ToolchainCommand {
+    /// List the current id, the host id and the recorded events
+    List {
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Show a toolchain: layers, packages, tools, capabilities, extensions, lock
+    Show {
+        /// The toolchain id (defaults to the current id, else the host id)
+        id: Option<String>,
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Make a toolchain id current (recorded as an event, never recomputed)
+    Use {
+        /// The toolchain id (`darwin-arm64-brew+nix`)
+        id: String,
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Extension families: list, enable, disable
+    Ext {
+        #[command(subcommand)]
+        command: ExtCommand,
+    },
+    /// Write the lock: the resolved versions for the current id
+    Lock {
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// List (and with --apply remove) exactly what this program installed
+    Gc {
+        /// Apply the plan
+        #[arg(long)]
+        apply: bool,
+        /// Request removal of one tool by name (repeatable)
+        #[arg(long = "remove")]
+        remove: Vec<String>,
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Ground one tool into a `tool.<bin>` card
+    Ground {
+        /// The binary name
+        bin: String,
+        /// Read the probe from `<bin>.version|help|man` files in this directory
+        #[arg(long)]
+        fixture_dir: Option<String>,
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// List the grounded tool cards
+    Cards {
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+}
+
+/// Subcommands of `codex toolchain ext`.
+#[derive(Debug, Subcommand)]
+pub(crate) enum ExtCommand {
+    /// List the extension families
+    List {
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Enable a family: run its ensure steps, ground the tools, record the new id
+    Enable {
+        /// The family name (`data`, `media`, …)
+        family: String,
+        /// Read the probe from fixture files in this directory
+        #[arg(long)]
+        fixture_dir: Option<String>,
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Disable a family (does not uninstall; gc is explicit)
+    Disable {
+        /// The family name
+        family: String,
+        /// Print as JSON
         #[arg(long)]
         json: bool,
     },
