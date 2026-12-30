@@ -216,3 +216,7 @@ M6 **closed** (2026-12-30): `docs/implementation/plans/M6-RESULTS.md` — 889 te
 - ORD-151 (T155): M8.5 — `codex-contract` (envelope states, node kinds, executor, result chain, lease arbitration), `codex-slots` (kinds, deny sets, ranking, `2/5` counter, `plan`), `codex-net` (`net.*` cells + parsers); CLI `contract run|check|dry-run|status`, `slot resolve`, `plan`.
 
 M8.5 **closed** (2026-12-30): `docs/implementation/plans/M8.5-RESULTS.md` — 932 tests; `tests/M8.5-EXIT.md`; D289. Next: **M6.5** (order to be written).
+
+- ORD-152 (T156): M6.5 — intent compiler: `codex-intent` (six fields, grounding, capabilities with the licence column and `ensure`, typed plan DAG, dry-run naming every enumerated set, execution through the M8.5 contract executor, verification against the Photos library count, `txn.<id>`, undo), CLI `intent plan|run|verify|report|undo|list`, MCP `intent.plan/run/verify/report` (bounded to 20 items).
+
+M6.5 **closed** (2026-12-30): `tests/M6.5-EXIT.md`; D-note in the order RESULT. Next: **M6.7** per the lease-window order.

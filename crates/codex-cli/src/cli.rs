@@ -96,6 +96,11 @@ pub(crate) enum Command {
         #[arg(long)]
         json: bool,
     },
+    /// Intent compiler (§15): plan, run, verify, report, undo
+    Intent {
+        #[command(subcommand)]
+        command: IntentCommand,
+    },
     /// Change the session location (`ctx.loc`; fs paths also set `ctx.cwd`)
     Cd {
         /// Location: an fs path (`/…`, `~…`, `.`, `..`, an existing dir) or a graph cell path
@@ -759,6 +764,57 @@ pub(crate) enum ContractCommand {
     /// Show the contract queue and live leases
     Status {
         /// Print the queue and leases as JSON
+        #[arg(long)]
+        json: bool,
+    },
+}
+
+/// Subcommands of `codex intent` (§15.1–§15.9).
+#[derive(Debug, Subcommand)]
+pub(crate) enum IntentCommand {
+    /// Compile a sentence to a plan and print its dry-run
+    Plan {
+        /// The sentence
+        text: String,
+        /// Print the record as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Run a sentence (plan first) or a stored intent id
+    Run {
+        /// The sentence or the intent id
+        target: String,
+        /// Print the record as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Re-evaluate the postconditions of an intent
+    Verify {
+        /// The intent id
+        id: String,
+        /// Print the record as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Print the report of an intent
+    Report {
+        /// The intent id
+        id: String,
+        /// Print the report as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Undo the executed steps of an intent (the reverse of the DAG)
+    Undo {
+        /// The intent id
+        id: String,
+        /// Print the record as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// List the stored intents
+    List {
+        /// Print the list as JSON
         #[arg(long)]
         json: bool,
     },

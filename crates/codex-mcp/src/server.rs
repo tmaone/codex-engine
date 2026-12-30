@@ -287,10 +287,13 @@ impl Server {
             .into_iter()
             .filter(|tool| {
                 let name = tool.name.as_ref();
-                if read_only && (name == "mutate" || name == "exec") {
+                if read_only && (name == "mutate" || name == "exec" || name == "intent.run") {
                     return false;
                 }
                 if name == "mutate" && !write_ok {
+                    return false;
+                }
+                if name == "intent.run" && !write_ok {
                     return false;
                 }
                 if name == "exec" && !exec_ok {
@@ -598,6 +601,14 @@ impl Server {
                 return Err(self.denied(identity, "write access is not granted"));
             }
         }
+        if name == "intent.run" {
+            if self.options.read_only {
+                return Err(self.read_only_error(identity, "intent.run"));
+            }
+            if !identity.write_granted() {
+                return Err(self.denied(identity, "write access is not granted"));
+            }
+        }
         if name == "exec" {
             let binary = arguments
                 .get("binary")
@@ -633,6 +644,10 @@ impl Server {
             "mutate" => self.call_mutate(args, identity),
             "exec" => self.call_exec(args, identity),
             "jobs" => self.call_jobs(args),
+            "intent.plan" => self.call_intent_plan(args),
+            "intent.run" => self.call_intent_run(args),
+            "intent.verify" => self.call_intent_verify(args),
+            "intent.report" => self.call_intent_report(args),
             other => Err(ToolError::unsupported(format!("unknown tool `{other}`"))),
         }
     }
@@ -1005,6 +1020,131 @@ impl Server {
         let structured = recall_structured(&cards, &result.route_used, result.total, &meta);
         let text = render_recall_text(&cards, &result.route_used, limit_capped);
         Ok(ToolResult::ok(structured, text))
+    }
+
+    // ---- intent surface (§15.8, R116): structured and bounded (<= 20 items per call) ----
+
+    fn call_intent_plan(&self, args: &Map<String, Value>) -> Result<ToolResult, ToolError> {
+        let text = args
+            .get("text")
+            .and_then(Value::as_str)
+            .ok_or_else(|| ToolError::validation("argument `text` must be a string"))?;
+        let engine = codex_intent::Engine::from_env();
+        let epoch = self.session.graph().epoch().get();
+        let record = engine
+            .plan(text, "agent:mcp", epoch)
+            .map_err(ToolError::from_codex)?;
+        let view = intent_view(&record);
+        let line = format!(
+            "plan {} for `{}`: {} steps, {} enumerated set(s), evidence {} item(s){}",
+            record.state.name(),
+            record.text,
+            view["steps"].as_array().map(|a| a.len()).unwrap_or(0),
+            view["enumerated"].as_array().map(|a| a.len()).unwrap_or(0),
+            view["evidence"]["items"]
+                .as_array()
+                .map(|a| a.len())
+                .unwrap_or(0),
+            if view["evidence"]["truncated"].as_bool().unwrap_or(false) {
+                " (truncated)"
+            } else {
+                ""
+            }
+        );
+        Ok(ToolResult::ok(view, line))
+    }
+
+    fn call_intent_run(&self, args: &Map<String, Value>) -> Result<ToolResult, ToolError> {
+        let id = args
+            .get("intent_id")
+            .and_then(Value::as_str)
+            .ok_or_else(|| ToolError::validation("argument `intent_id` must be a string"))?;
+        let confirm = args
+            .get("confirm")
+            .and_then(Value::as_bool)
+            .unwrap_or(false);
+        let engine = codex_intent::Engine::from_env();
+        if !confirm {
+            let record = engine.load(id).map_err(ToolError::from_codex)?;
+            let mut view = intent_view(&record);
+            view["needs_confirm"] = json!(true);
+            view["next"] = json!("call intent.run with {intent_id, confirm: true}");
+            return Ok(ToolResult::ok(
+                view,
+                format!("intent `{id}` needs confirmation before it runs"),
+            ));
+        }
+        let record = engine
+            .run(id, self.session.graph())
+            .map_err(ToolError::from_codex)?;
+        let verification = record.verification.clone();
+        let ok = record
+            .outcome
+            .as_ref()
+            .map(|outcome| outcome.ok)
+            .unwrap_or(false);
+        let summary = record
+            .outcome
+            .as_ref()
+            .map(|outcome| outcome.summary.clone())
+            .unwrap_or_default();
+        let value = json!({
+            "intent_id": record.id,
+            "state": record.state.name(),
+            "ok": ok,
+            "summary": summary,
+            "verification": verification,
+        });
+        Ok(ToolResult::ok(
+            value,
+            format!("intent `{id}` {}: {summary}", record.state.name()),
+        ))
+    }
+
+    fn call_intent_verify(&self, args: &Map<String, Value>) -> Result<ToolResult, ToolError> {
+        let id = args
+            .get("intent_id")
+            .and_then(Value::as_str)
+            .ok_or_else(|| ToolError::validation("argument `intent_id` must be a string"))?;
+        let engine = codex_intent::Engine::from_env();
+        let record = engine.verify(id).map_err(ToolError::from_codex)?;
+        let verification = record
+            .verification
+            .clone()
+            .unwrap_or(codex_intent::Verification {
+                checks: Vec::new(),
+                ok: false,
+            });
+        let value = json!({
+            "intent_id": record.id,
+            "ok": verification.ok,
+            "checks": verification.checks,
+        });
+        Ok(ToolResult::ok(
+            value,
+            format!(
+                "verification {}: {} check(s)",
+                if verification.ok { "passed" } else { "failed" },
+                verification.checks.len()
+            ),
+        ))
+    }
+
+    fn call_intent_report(&self, args: &Map<String, Value>) -> Result<ToolResult, ToolError> {
+        let id = args
+            .get("intent_id")
+            .and_then(Value::as_str)
+            .ok_or_else(|| ToolError::validation("argument `intent_id` must be a string"))?;
+        let engine = codex_intent::Engine::from_env();
+        let record = engine.load(id).map_err(ToolError::from_codex)?;
+        let value = json!({
+            "intent_id": record.id,
+            "state": record.state.name(),
+            "report": record.report_line(),
+            "txn": record.txn,
+        });
+        let line = record.report_line();
+        Ok(ToolResult::ok(value, line))
     }
 }
 
@@ -1477,4 +1617,96 @@ fn render_status_text(value: &Value) -> String {
         out.push_str(&format!("ttlMs={ttl} cacheScope={scope}\n"));
     }
     out
+}
+
+/// The bounded structured view of one intent (<= 20 evidence items per call).
+pub fn intent_view(record: &codex_intent::Record) -> Value {
+    let dry = record.dry_run.as_ref();
+    let steps: Vec<Value> = dry
+        .map(|dry| {
+            dry.steps
+                .iter()
+                .map(|step| {
+                    json!({
+                        "id": step.id,
+                        "op": step.op,
+                        "tool": step.tool,
+                        "argv": step.argv,
+                        "risk": step.risk.name(),
+                        "compensable": step.compensable,
+                        "undo": step.undo,
+                    })
+                })
+                .collect()
+        })
+        .unwrap_or_default();
+    let enumerated: Vec<Value> = dry
+        .map(|dry| {
+            dry.enumerated
+                .iter()
+                .map(|set| {
+                    json!({
+                        "selector": set.selector,
+                        "count": set.count,
+                        "bytes": set.bytes,
+                        "root": set.root,
+                        "provenance": set.provenance,
+                        "sample": set.sample,
+                    })
+                })
+                .collect()
+        })
+        .unwrap_or_default();
+    let capabilities: Vec<Value> = dry
+        .map(|dry| {
+            dry.capabilities
+                .iter()
+                .map(|capability| {
+                    json!({
+                        "capability": capability.capability,
+                        "state": capability.state,
+                        "candidates": capability.candidates.iter().map(|candidate| json!({
+                            "tool": candidate.tool,
+                            "licence": candidate.licence,
+                            "present": candidate.present,
+                        })).collect::<Vec<_>>(),
+                    })
+                })
+                .collect()
+        })
+        .unwrap_or_default();
+    let mut items: Vec<Value> = Vec::new();
+    let mut total = 0usize;
+    let mut truncated = false;
+    if let Some(dry) = dry {
+        for set in &dry.enumerated {
+            total += set.count;
+            for item in &set.items {
+                if items.len() < 20 {
+                    items.push(json!({
+                        "path": item.path,
+                        "size": item.size,
+                        "date": item.date,
+                        "signals": item.signals,
+                    }));
+                } else {
+                    truncated = true;
+                }
+            }
+        }
+    }
+    json!({
+        "intent_id": record.id,
+        "state": record.state.name(),
+        "confidence": record.confidence,
+        "text": record.text,
+        "goal": record.parsed.fields.goal.name(),
+        "destination": record.plan.as_ref().and_then(|plan| plan.destination.clone()),
+        "steps": steps,
+        "enumerated": enumerated,
+        "capabilities": capabilities,
+        "questions": record.parsed.questions,
+        "assumptions": record.parsed.assumptions,
+        "evidence": {"items": items, "total": total, "truncated": truncated},
+    })
 }

@@ -268,6 +268,96 @@ pub(crate) fn tool_definitions() -> Vec<Tool> {
             &["jobs"],
         ))
         .with_annotations(read_annotations("Background jobs")),
+        Tool::new(
+            "intent.plan",
+            "Compile a sentence to a typed plan: the enumerated evidence (bounded to 20 items), the steps, the capabilities with their licences and the questions. Never enumerates anything on the caller side.",
+            schema(json!({
+                "type": "object",
+                "properties": {
+                    "text": {"type": "string", "description": "The sentence"},
+                    "constraints": {"type": "object", "description": "Optional constraint overrides"},
+                    "dry_run": {"type": "boolean", "default": true}
+                },
+                "required": ["text"]
+            })),
+        )
+        .with_title("Plan an intent")
+        .with_raw_output_schema(object_schema(
+            props([
+                ("intent_id", json!({"type": "string"})),
+                ("state", json!({"type": "string"})),
+                ("steps", json!({"type": "array", "items": {"type": "object"}})),
+                ("enumerated", json!({"type": "array", "items": {"type": "object"}})),
+                ("capabilities", json!({"type": "array", "items": {"type": "object"}})),
+                ("evidence", json!({"type": "object"})),
+                ("questions", json!({"type": "array"})),
+            ]),
+            &["intent_id", "state", "steps", "enumerated", "capabilities", "evidence"],
+        ))
+        .with_annotations(read_annotations("Plan an intent")),
+        Tool::new(
+            "intent.run",
+            "Run a planned intent (needs write access): call without confirm to get the plan back, with confirm=true to execute through the contract executor and verify.",
+            schema(json!({
+                "type": "object",
+                "properties": {
+                    "intent_id": {"type": "string"},
+                    "confirm": {"type": "boolean", "default": false}
+                },
+                "required": ["intent_id"]
+            })),
+        )
+        .with_title("Run an intent")
+        .with_raw_output_schema(object_schema(
+            props([
+                ("intent_id", json!({"type": "string"})),
+                ("state", json!({"type": "string"})),
+                ("ok", json!({"type": "boolean"})),
+                ("summary", json!({"type": "string"})),
+                ("verification", json!({"type": "object"})),
+            ]),
+            &["intent_id", "state"],
+        ))
+        .with_annotations(write_annotations("Run an intent", false)),
+        Tool::new(
+            "intent.verify",
+            "Re-evaluate the postconditions of an intent against the host.",
+            schema(json!({
+                "type": "object",
+                "properties": {"intent_id": {"type": "string"}},
+                "required": ["intent_id"]
+            })),
+        )
+        .with_title("Verify an intent")
+        .with_raw_output_schema(object_schema(
+            props([
+                ("intent_id", json!({"type": "string"})),
+                ("ok", json!({"type": "boolean"})),
+                ("checks", json!({"type": "array", "items": {"type": "object"}})),
+            ]),
+            &["intent_id", "ok", "checks"],
+        ))
+        .with_annotations(read_annotations("Verify an intent")),
+        Tool::new(
+            "intent.report",
+            "Return the report of an intent: per-step outcomes, counts, verification and the transaction.",
+            schema(json!({
+                "type": "object",
+                "properties": {"intent_id": {"type": "string"}},
+                "required": ["intent_id"]
+            })),
+        )
+        .with_title("Report an intent")
+        .with_raw_output_schema(object_schema(
+            props([
+                ("intent_id", json!({"type": "string"})),
+                ("state", json!({"type": "string"})),
+                ("report", json!({"type": "string"})),
+                ("txn", json!({"type": "object"})),
+            ]),
+            &["intent_id", "state", "report"],
+        ))
+        .with_annotations(read_annotations("Report an intent")),
     ]
 }
 
@@ -281,13 +371,23 @@ mod tests {
     use super::*;
 
     #[test]
-    fn registry_has_seven_tools() {
+    fn registry_has_eleven_tools() {
         let tools = tool_definitions();
         let names: Vec<&str> = tools.iter().map(|tool| tool.name.as_ref()).collect();
         assert_eq!(
             names,
             vec![
-                "resolve", "children", "recall", "mutate", "exec", "status", "jobs"
+                "resolve",
+                "children",
+                "recall",
+                "mutate",
+                "exec",
+                "status",
+                "jobs",
+                "intent.plan",
+                "intent.run",
+                "intent.verify",
+                "intent.report"
             ]
         );
         assert!(tools.iter().all(|tool| tool.output_schema.is_some()));

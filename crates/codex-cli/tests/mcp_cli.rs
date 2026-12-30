@@ -556,7 +556,17 @@ fn tools_list_round_trips_over_stdio_and_exits_zero_on_eof() {
     assert_eq!(
         names,
         vec![
-            "resolve", "children", "recall", "mutate", "exec", "status", "jobs"
+            "resolve",
+            "children",
+            "recall",
+            "mutate",
+            "exec",
+            "status",
+            "jobs",
+            "intent.plan",
+            "intent.run",
+            "intent.verify",
+            "intent.report"
         ]
     );
     for tool in tools {

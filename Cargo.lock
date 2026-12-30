@@ -339,6 +339,7 @@ dependencies = [
  "codex-graph",
  "codex-ground",
  "codex-index",
+ "codex-intent",
  "codex-jobs",
  "codex-lang",
  "codex-mcp",
@@ -453,6 +454,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "codex-intent"
+version = "0.0.1"
+dependencies = [
+ "codex-contract",
+ "codex-graph",
+ "codex-proto",
+ "serde",
+ "serde_json",
+ "uuid",
+]
+
+[[package]]
 name = "codex-jobs"
 version = "0.0.1"
 dependencies = [
@@ -489,6 +502,7 @@ dependencies = [
  "codex-formats",
  "codex-graph",
  "codex-index",
+ "codex-intent",
  "codex-proto",
  "codex-write",
  "rmcp",

@@ -1,0 +1,162 @@
+//! `codex intent` handlers (§15; M6.5; ORD-152): plan, run, verify, report, undo, list.
+
+use codex_intent::{Engine, Record};
+use codex_proto::{CodexError, ErrorCode, ErrorPayload};
+use serde_json::{Value as JsonValue, json};
+
+fn validation(message: impl Into<String>) -> CodexError {
+    CodexError::Coded(ErrorPayload::new(ErrorCode::Validation, message))
+}
+
+fn actor() -> String {
+    format!(
+        "user:{}",
+        std::env::var("USER").unwrap_or_else(|_| "unknown".to_string())
+    )
+}
+
+fn record_json(record: &Record) -> Result<String, CodexError> {
+    serde_json::to_string_pretty(record)
+        .map_err(|error| validation(format!("cannot serialize the record: {error}")))
+}
+
+/// Run the `codex intent` subcommand.
+pub(crate) fn run_intent(cmd: crate::cli::IntentCommand) -> Result<String, CodexError> {
+    use crate::cli::IntentCommand;
+    let engine = Engine::from_env();
+    match cmd {
+        IntentCommand::Plan { text, json } => {
+            let graph = crate::host_graph();
+            let epoch = graph.epoch().get();
+            let record = engine.plan(&text, &actor(), epoch)?;
+            if json {
+                record_json(&record)
+            } else {
+                let dry = record.dry_run.clone().unwrap_or_else(|| {
+                    codex_intent::dry_run(&text, record.plan.as_ref().expect("plan"))
+                });
+                let mut out = format!(
+                    "intent {} state={} confidence={:.2}\n",
+                    record.id,
+                    record.state.name(),
+                    record.confidence
+                );
+                out.push_str(&dry.render());
+                Ok(out)
+            }
+        }
+        IntentCommand::Run { target, json } => {
+            let graph = crate::host_graph();
+            let id = if engine.load(&target).is_ok() {
+                target.clone()
+            } else {
+                let epoch = graph.epoch().get();
+                engine.plan(&target, &actor(), epoch)?.id
+            };
+            let record = engine.run(&id, &graph)?;
+            if json {
+                record_json(&record)
+            } else {
+                let mut out = record.report_line();
+                out.push('\n');
+                Ok(out)
+            }
+        }
+        IntentCommand::Verify { id, json } => {
+            let record = engine.verify(&id)?;
+            if json {
+                record_json(&record)
+            } else {
+                let mut out = format!("intent {} verification\n", record.id);
+                if let Some(verification) = &record.verification {
+                    for check in &verification.checks {
+                        out.push_str(&format!(
+                            "  {} {} ({})\n",
+                            if check.ok { "ok" } else { "failed" },
+                            check.check,
+                            check.detail
+                        ));
+                    }
+                    out.push_str(&format!(
+                        "verification: {}\n",
+                        if verification.ok { "passed" } else { "failed" }
+                    ));
+                }
+                Ok(out)
+            }
+        }
+        IntentCommand::Report { id, json } => {
+            let record = engine.load(&id)?;
+            if json {
+                let value = json!({
+                    "id": record.id,
+                    "state": record.state.name(),
+                    "report": record.report_line(),
+                    "verification": record.verification,
+                    "txn": record.txn,
+                });
+                serde_json::to_string_pretty(&value)
+                    .map_err(|error| validation(format!("cannot serialize the report: {error}")))
+            } else {
+                Ok(format!("{}\n", record.report_line()))
+            }
+        }
+        IntentCommand::Undo { id, json } => {
+            let graph = crate::host_graph();
+            let record = engine.undo(&id, &graph)?;
+            if json {
+                record_json(&record)
+            } else {
+                let mut out = format!("intent {} undo\n", record.id);
+                if let Some(report) = &record.undo {
+                    for step in &report.steps {
+                        out.push_str(&format!(
+                            "  {} {} {} ({})\n",
+                            if step.ok { "ok" } else { "failed" },
+                            step.id,
+                            step.argv.join(" "),
+                            step.detail
+                        ));
+                    }
+                    out.push_str(&format!(
+                        "undo: {}\n",
+                        if report.ok { "ok" } else { "incomplete" }
+                    ));
+                }
+                Ok(out)
+            }
+        }
+        IntentCommand::List { json } => {
+            let records = engine.store.list();
+            if json {
+                let items: Vec<JsonValue> = records
+                    .iter()
+                    .map(|record| {
+                        json!({
+                            "id": record.id,
+                            "state": record.state.name(),
+                            "text": record.text,
+                            "txn": record.txn.id,
+                        })
+                    })
+                    .collect();
+                serde_json::to_string_pretty(&json!({"intents": items}))
+                    .map_err(|error| validation(format!("cannot serialize: {error}")))
+            } else {
+                let mut out = String::new();
+                for record in records {
+                    out.push_str(&format!(
+                        "{} {} {}\n",
+                        record.id,
+                        record.state.name(),
+                        record.text
+                    ));
+                }
+                if out.is_empty() {
+                    out.push_str("no intents\n");
+                }
+                Ok(out)
+            }
+        }
+    }
+}

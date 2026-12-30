@@ -37,6 +37,6 @@ pub use protocol::run_stdio;
 pub use server::{
     CHILDREN_KINDS, CHILDREN_LIMIT_DEFAULT, CHILDREN_LIMIT_MAX, RECALL_LIMIT_DEFAULT,
     RECALL_LIMIT_MAX, RECALL_TTL_MS, RESOLVE_CHILDREN_CAP, RESOLVE_DEPTH_MAX, RESOLVE_FACETS,
-    Server, ServerOptions, ToolResult,
+    Server, ServerOptions, ToolResult, intent_view,
 };
 pub use session::Session;

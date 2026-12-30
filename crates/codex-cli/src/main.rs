@@ -29,6 +29,7 @@ mod elevated_cmd;
 mod fn_cmd;
 mod get;
 mod index_cmd;
+mod intent_cmd;
 mod job_cmd;
 mod literal;
 mod mcp_cmd;
@@ -62,6 +63,9 @@ fn host_graph() -> codex_graph::Graph {
         codex_jobs::JobStore::new(codex_jobs::config_home()),
     )));
     graph.mount(Box::new(codex_net::NetResolver::new()));
+    graph.mount(Box::new(codex_intent::IntentResolver::new(
+        codex_intent::IntentStore::from_env(),
+    )));
     graph
 }
 
@@ -164,6 +168,7 @@ fn main() -> ExitCode {
         Command::Contract { command } => contract_cmd::run_contract(command),
         Command::Slot { command } => slot_cmd::run_slot(command),
         Command::Plan { sentence, json } => slot_cmd::run_plan(&sentence, json),
+        Command::Intent { command } => intent_cmd::run_intent(command),
     };
     match result {
         Ok(output) => {

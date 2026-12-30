@@ -106,7 +106,7 @@ fn data_dir_fixture(home: &Path) -> PathBuf {
 }
 
 #[test]
-fn tools_list_has_seven_tools_with_annotations_and_schemas() {
+fn tools_list_has_eleven_tools_with_annotations_and_schemas() {
     let (_dir, home) = fish_fixture();
     let server = server_for(&home);
     let tools = server.tools();
@@ -114,7 +114,17 @@ fn tools_list_has_seven_tools_with_annotations_and_schemas() {
     assert_eq!(
         names,
         vec![
-            "resolve", "children", "recall", "mutate", "exec", "status", "jobs"
+            "resolve",
+            "children",
+            "recall",
+            "mutate",
+            "exec",
+            "status",
+            "jobs",
+            "intent.plan",
+            "intent.run",
+            "intent.verify",
+            "intent.report"
         ]
     );
     for tool in &tools {

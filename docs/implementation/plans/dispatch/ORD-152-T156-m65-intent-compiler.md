@@ -91,3 +91,92 @@ constraints (params), success (postcondition), report (shape).
 Executor: **development** session (sequential, `main`); persona per `AGENTS.md`.
 
 ## ACK
+
+## ACK
+
+T156 (M6.5, ORD-152) acknowledged — development session, sequential on `main`; persona: Principal
+Rust Architect + Principal AI Developer + Principal Data Scientist (grounding, ambiguity policy).
+
+- **Goal**: the intent compiler — NL sentence → six fields → enumeration as a query → capability
+  resolution with the licence column and an `ensure` step for a missing tool → typed plan DAG with
+  argv arrays, per-step undo and the engine's own dry-run diff → execution through the M8.5
+  contract executor → verification against the authority (Photos `Photos.sqlite` count) → report,
+  transaction `txn.<id>`, undo; plus the agent surface `intent.plan/run/verify/report` (≤ 20 items).
+- **In scope**: `crates/codex-intent/**` (new), `crates/codex-cli/src/intent_cmd.rs` + `cli.rs` +
+  `main.rs`, `crates/codex-cli/tests/*`, `crates/codex-mcp/src/{tools.rs, server.rs, lib.rs}`,
+  `tests/M6.5-EXIT.md`, `README.md`, this order, `plans/NEXT-STEPS.md`.
+- **Out of scope**: `crates/codex-lang/**` (not in the allowed paths — the §8 `intent.plan/run`
+  verbs are recorded as a carried item), `codex-proto` facets (intent facets live as value fields),
+  the TUI ghost/popup (D281), real Photos libraries or user files (fixtures only), any network,
+  any install (the `ensure` step is planned and simulated, never executed in tests).
+
+## RESULT
+
+T156 landed. `codex-intent` (3,158 lines across 8 modules), `codex-cli` intent surface
+(`intent_cmd.rs` 162 lines), MCP intent tools, 5 CLI acceptance tests + 1 MCP bounded-evidence test.
+
+### What landed
+
+- `crates/codex-intent/` (new workspace member):
+  - `model.rs` — six fields (`goal`, `objects`, `destination`, `constraints`, `success`, `report`
+    shape), the grounding dictionary parse (verbs → goal class; `photos`/`csv` → `ObjectType`,
+    `recent` 7 d / `today` / `this week`, `downloaded` = `~/Downloads`, `by day`, `by N chunks`,
+    `json format`, destination phrases → `~/Pictures/archive`, `~/Archive`, `~/Pictures`), the
+    ambiguity rule (ask on `my two folders`, dedupe disposition, empty target set; assume and print
+    the reversible defaults), postconditions, UTC `date_of`.
+  - `enumerate.rs` — metadata-only walk (depth 4, 5 000 entries), count / bytes / sample /
+    provenance signals (`downloads-dir`, `mtime-window`, `type-image|csv`), `ItemSet::summary`.
+  - `capability.rs` — registry (`move.files`: mv + rsync; `copy.files`: cp; `mkdir`; `format.json`:
+    jq + mlr; `group.by`; `import.photos`: photos-import fixture + osascript; `dedupe.files`:
+    fdupes + fclones) with `licence` as a column on every candidate, `PATH` probe, version probe,
+    `InstallSpec`, three-way state `present` / `ensure` / `cannot`.
+  - `plan.rs` — typed DAG (`Step` with argv array, `dry_run` preview, `undo`, `post`, `risk`,
+    `compensable`, `depends_on`, `idempotency_key`), plan builders for transfer / organize / import
+    / dedupe, `ensure_step` (`brew install jq`, preview `brew install -n jq`, `compensable: false`),
+    the jq CSV→JSON program, `dry_run()` + `DryRun::render` (names every enumerated set with count,
+    bytes, sample, provenance; engine diff), `compile_envelope` → M8.5 `Envelope` + `Anchored`
+    state (plan hash + graph epoch).
+  - `verify.rs` — `evaluate` for `CountDelta` / `Gone` / `JsonValid` / `PhotosLibraryCount`;
+    `photos_library_count` = `sqlite3 <db> "SELECT COUNT(*) FROM ZASSET;"`.
+  - `run.rs` — `execute` through `codex_contract::Executor` (the one execution path; transform
+    stdout → `out` file), step outcomes from the result chain, `undo` as the reverse DAG compiled
+    to a second anchored envelope, `Outcome` summary.
+  - `engine.rs` — `TxnState` (10 states + `can_transition`), `Txn` (`txn.<id>`, audit lines,
+    steps done, changed paths), `Record`, `IntentStore` (`CODEX_STATE_DIR` → `XDG_STATE_HOME/codex`
+    → `~/.local/state/codex`, `<id>.json`), `Engine::{plan, run, verify, undo, report}`.
+  - `cell.rs` — `IntentResolver` (`intent.<id>` + 10 field cells, `@desc` = text, `@status` = state).
+- `crates/codex-cli/src/intent_cmd.rs` + `cli.rs`/`main.rs`: `codex intent
+  plan|run|verify|report|undo|list`; `IntentResolver` mounted in `host_graph()`.
+- `crates/codex-mcp/src/{tools.rs, server.rs, lib.rs}`: `intent.plan` / `intent.run` / `intent.verify`
+  / `intent.report` (11 tools now); `intent.run` behind the write grant and hidden under
+  `--read-only`; `intent_view` (public) bounded to 20 evidence items with `truncated` + `total`.
+- Tests: `crates/codex-cli/tests/m65_cli.rs` (5 acceptance tests), `crates/codex-mcp/tests/intent.rs`
+  (bounded evidence); `crates/codex-mcp/tests/server.rs`, `crates/codex-cli/tests/{mcp_cli.rs,
+  m4_exit.rs}` tool-list assertions updated to 11.
+
+### Verification
+
+- Acceptance 1–5 pass (Table A of `tests/M6.5-EXIT.md`); `tests/M6.5-EXIT.md` written (Table A,
+  Table B R105–R118, smoke, known limits).
+- `cargo fmt --all -- --check` clean; `cargo clippy --workspace --all-targets -- -D warnings` clean;
+  `cargo test --workspace --no-fail-fast` → exit 0, **938 tests passed, 0 failed** (932 at M8.5 + 5 CLI
+  acceptance tests in `m65_cli.rs` + 1 MCP bounded-evidence test).
+
+### Errors fixed on the way
+
+- `LeaseKey`/`SlotValue` (M8.5) unaffected; here: `format!` move of `Option<String>` in the
+  transform description; `Spec` needed `Debug, Clone`; `Record`/`Outcome` dropped `Eq` (f64 /
+  `ResultChain`); `jq` cannot parse CSV → the transform uses a jq program (`-n -R -c …`) and `mlr`
+  is the second candidate; `library` path expansion for `~/…` destinations.
+
+### Limits / carried items
+
+- `codex-lang` verbs `intent.plan/run/verify` (§8) are **not** implemented: `crates/codex-lang` is
+  outside the allowed paths of this order. CLI + MCP cover the surface; registering the builtins is
+  the carried item.
+- `intent.<id>` facets live as value fields (`intent.<id>.goal`, …) plus `@desc`/`@status`; the
+  `Facet` enum has no intent variants and `codex-proto` is out of scope.
+- `format.json`: the jq program splits on `,` (quoted commas unhandled); `mlr` is the alternative
+  candidate. No on-demand runner execution (`nix run`/`uvx`/`npx`) — the ensure chain stops at the
+  package manager. The photos import test uses the `photos-import` fixture candidate; on a real host
+  `osascript` is chosen. Arbitration/leases (M8.5) are not wired into `intent.run`.

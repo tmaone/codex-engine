@@ -1,0 +1,24 @@
+[package]
+name = "codex-intent"
+description = "Codex Engine intent compiler: NL intent to a grounded typed plan, capabilities, dry-run, verification, txn (M6.5; ORD-152)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+keywords.workspace = true
+categories.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+codex-proto = { version = "0.0.1", path = "../codex-proto" }
+codex-graph = { version = "0.0.1", path = "../codex-graph" }
+codex-contract = { version = "0.0.1", path = "../codex-contract" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+uuid = { version = "1", features = ["v7"] }

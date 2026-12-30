@@ -363,7 +363,17 @@ fn m4_exit_session_resolve_recall_mutate_denials_resources_and_audit() {
     assert_eq!(
         names,
         vec![
-            "resolve", "children", "recall", "mutate", "exec", "status", "jobs"
+            "resolve",
+            "children",
+            "recall",
+            "mutate",
+            "exec",
+            "status",
+            "jobs",
+            "intent.plan",
+            "intent.run",
+            "intent.verify",
+            "intent.report"
         ]
     );
     for tool in tools {
@@ -376,12 +386,19 @@ fn m4_exit_session_resolve_recall_mutate_denials_resources_and_audit() {
             .get("annotations")
             .unwrap_or_else(|| panic!("annotations for {name}"));
         match name {
-            "resolve" | "children" | "recall" | "status" | "jobs" => {
+            "resolve" | "children" | "recall" | "status" | "jobs" | "intent.plan"
+            | "intent.verify" | "intent.report" => {
                 assert_eq!(annotations["readOnlyHint"], json!(true), "{name}");
                 assert_eq!(annotations["idempotentHint"], json!(true), "{name}");
                 assert_eq!(annotations["destructiveHint"], json!(false), "{name}");
             }
             "mutate" => {
+                assert_eq!(annotations["readOnlyHint"], json!(false));
+                assert_eq!(annotations["destructiveHint"], json!(true));
+                assert_eq!(annotations["idempotentHint"], json!(false));
+                assert_eq!(annotations["openWorldHint"], json!(false));
+            }
+            "intent.run" => {
                 assert_eq!(annotations["readOnlyHint"], json!(false));
                 assert_eq!(annotations["destructiveHint"], json!(true));
                 assert_eq!(annotations["idempotentHint"], json!(false));
