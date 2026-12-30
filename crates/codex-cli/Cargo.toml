@@ -27,6 +27,7 @@ codex-ground = { version = "0.0.1", path = "../codex-ground" }
 codex-index = { version = "0.0.1", path = "../codex-index" }
 codex-lang = { version = "0.0.1", path = "../codex-lang" }
 codex-mcp = { version = "0.0.1", path = "../codex-mcp" }
+codex-pkg = { version = "0.0.1", path = "../codex-pkg" }
 codex-proto = { version = "0.0.1", path = "../codex-proto" }
 codex-write = { version = "0.0.1", path = "../codex-write" }
 serde_json = "1"

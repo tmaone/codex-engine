@@ -1,0 +1,60 @@
+{
+  "built": "2026-12-30",
+  "managers": {
+    "alpine": {
+      "bytes": 59028,
+      "date": "2026-12-30",
+      "licence": "package metadata from the Alpine APKINDEX (individual licences apply)",
+      "path": "sources/alpine/APKINDEX",
+      "sample_count": 100,
+      "sha256": "43d7e79d6923c8291aaa7ba1a1ffe00330035403f5197dca720df2fa76e145f6",
+      "source": "Alpine v3.21 main x86_64 APKINDEX",
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.21/main/x86_64/APKINDEX.tar.gz",
+      "version": "v3.21 main x86_64 2026-12-30"
+    },
+    "arch": {
+      "bytes": 94385,
+      "date": "2026-12-30",
+      "licence": "package metadata from the Arch sync db (individual licences apply)",
+      "path": "sources/arch/desc",
+      "sample_count": 100,
+      "sha256": "426c6f4db31dd73f118d4b5d9d860f80fd99b094a3766722491218703301074f",
+      "source": "Arch core x86_64 sync db (desc records)",
+      "url": "https://geo.mirror.pkgbuild.com/core/os/x86_64/core.db",
+      "version": "core x86_64 2026-12-30"
+    },
+    "brew": {
+      "bytes": 538673,
+      "date": "2026-12-30",
+      "licence": "BSD-2-Clause (Homebrew data; individual package licences in the records)",
+      "path": "sources/brew.json",
+      "sample_count": 250,
+      "sha256": "0f12624257915c5e9e4e77727919de5e1fc1a265d2227768dabfeeaf19465b01",
+      "source": "Homebrew formula/cask JSON (brew info --json=v2)",
+      "url": "https://formulae.brew.sh/api/formula.json",
+      "version": "Homebrew 7.0.24"
+    },
+    "debian": {
+      "bytes": 75019,
+      "date": "2026-12-30",
+      "licence": "package metadata from the Debian archive index (individual licences apply)",
+      "path": "sources/debian/Packages",
+      "sample_count": 100,
+      "sha256": "d750ed6984d3df483f4f63b31c64e12f02a6e85ecd7df7c94f531bb49fb0876b",
+      "source": "Debian trixie main amd64 Packages",
+      "url": "https://deb.debian.org/debian/dists/trixie/main/binary-amd64/Packages.xz",
+      "version": "trixie main amd64 2026-12-30"
+    },
+    "nix": {
+      "bytes": 120110,
+      "date": "2026-12-30",
+      "licence": "MIT (nixpkgs; individual package licences in the license field)",
+      "path": "sources/nix.json",
+      "sample_count": 100,
+      "sha256": "3e246ddac0ab8295c0067ddca8171381ef388322f4b684b636c13efe0e9eb810",
+      "source": "nixpkgs meta map (nix eval legacyPackages.aarch64-darwin .meta)",
+      "url": "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst",
+      "version": "nixpkgs 27.05.20261230.c844c73"
+    }
+  }
+}

@@ -1,0 +1,1884 @@
+Package: 0ad
+Source: 0ad (0.27.0-2)
+Version: 0.27.0-2+b1
+Installed-Size: 54427
+Maintainer: Debian Games Team <pkg-games-devel@lists.alioth.debian.org>
+Architecture: amd64
+Depends: 0ad-data (>= 0.27.0), 0ad-data (<= 0.27.0-2), 0ad-data-common (>= 0.27.0), 0ad-data-common (<= 0.27.0-2), libboost-filesystem1.83.0 (>= 1.83.0), libc6 (>= 2.39), libcurl3t64-gnutls (>= 7.32.0), libenet7 (>= 1.3), libfmt10 (>= 10.1.1+ds1), libfreetype6 (>= 2.2.1), libgcc-s1 (>= 4.2), libgloox18 (>= 1.0.28), libicu76 (>= 76.1-1~), libminiupnpc18 (>= 2.2.8), libopenal1 (>= 1.14), libpng16-16t64 (>= 1.6.46), libsdl2-2.0-0 (>= 2.0.12), libsodium23 (>= 1.0.14), libstdc++6 (>= 14), libvorbisfile3 (>= 1.1.2), libwxbase3.2-1t64 (>= 3.2.6+dfsg), libwxgtk-gl3.2-1t64 (>= 3.2.6+dfsg), libwxgtk3.2-1t64 (>= 3.2.6+dfsg), libx11-6, libxml2 (>= 2.9.0), zlib1g (>= 1:1.2.0)
+Pre-Depends: dpkg (>= 1.15.6~)
+Description: Real-time strategy game of ancient warfare
+Homepage: https://play0ad.com/
+Description-md5: d943033bedada21853d2ae54a2578a7b
+Tag: game::strategy, interface::graphical, interface::x11, role::program,
+ uitoolkit::sdl, uitoolkit::wxwidgets, use::gameplaying,
+ x11::application
+Section: games
+Priority: optional
+Filename: pool/main/0/0ad/0ad_0.27.0-2+b1_amd64.deb
+Size: 15478892
+MD5sum: def4e9fbaca705a3ef4e16904cdd6dc5
+SHA256: 704dae7df79a35ed1bd3a0a8d5d1b9ce7a4ecdef74ddff72114d9523d63710eb
+
+Package: 0ad-data
+Version: 0.27.0-1
+Installed-Size: 3433612
+Maintainer: Debian Games Team <pkg-games-devel@lists.alioth.debian.org>
+Architecture: all
+Pre-Depends: dpkg (>= 1.15.6~)
+Suggests: 0ad
+Description: Real-time strategy game of ancient warfare (data files)
+Multi-Arch: foreign
+Homepage: https://play0ad.com/
+Description-md5: 26581e685027d5ae84824362a4ba59ee
+Tag: role::app-data
+Section: games
+Priority: optional
+Filename: pool/main/0/0ad-data/0ad-data_0.27.0-1_all.deb
+Size: 1389812248
+MD5sum: 8bc5ae2a785f8a88e4c6a1ecc1e0e245
+SHA256: 7a25d66175bdc75cbd6a90e98b71dcb0d76f7763c589bd71880503f1c6185e4c
+
+Package: 0ad-data-common
+Source: 0ad-data
+Version: 0.27.0-1
+Installed-Size: 2429
+Maintainer: Debian Games Team <pkg-games-devel@lists.alioth.debian.org>
+Architecture: all
+Replaces: 0ad-data (<< 0.0.12-1~)
+Depends: fonts-dejavu-core | ttf-dejavu-core, fonts-freefont-ttf | ttf-freefont, fonts-texgyre | tex-gyre
+Pre-Depends: dpkg (>= 1.15.6~)
+Suggests: 0ad
+Breaks: 0ad-data (<< 0.0.12-1~)
+Description: Real-time strategy game of ancient warfare (common data files)
+Multi-Arch: foreign
+Homepage: https://play0ad.com/
+Description-md5: 8d014b839c4c4e9b6f82c7512d7e3496
+Tag: game::strategy, role::app-data, role::program, use::gameplaying
+Section: games
+Priority: optional
+Filename: pool/main/0/0ad-data/0ad-data-common_0.27.0-1_all.deb
+Size: 779452
+MD5sum: ba44c5d8f88845662e2be65011d44b0b
+SHA256: 90f8919a2c976214c7fdc289c8ea9063e521e0bb46af3968e7ee9f2b5fb3fd26
+
+Package: 0install
+Source: zeroinstall-injector
+Version: 2.18-2.1
+Installed-Size: 4126
+Maintainer: Thomas Leonard <talex5@gmail.com>
+Architecture: amd64
+Replaces: 0install-core (<< 2.10-1)
+Depends: 0install-core (= 2.18-2.1), libc6 (>= 2.14), libcairo2 (>= 1.2.4), libgdk-pixbuf-2.0-0 (>= 2.22.0), libglib2.0-0t64 (>= 2.36.0), libgtk-3-0t64 (>= 3.11.5), libpango-1.0-0 (>= 1.14.0)
+Breaks: 0install-core (<< 2.10-1)
+Description: cross-distribution packaging system
+Homepage: http://0install.net/
+Description-md5: 516b2c2eefb9eca77712b715f5c0ef14
+Tag: uitoolkit::gtk
+Section: admin
+Priority: optional
+Filename: pool/main/z/zeroinstall-injector/0install_2.18-2.1_amd64.deb
+Size: 709508
+MD5sum: c3478f1b199f15cfa8128b2266da2dbe
+SHA256: b9bac2fb55d84d7be53065e58e63cb8c03c8ed4ad8ff57ffa99d142cd728b7fd
+
+Package: 0install-core
+Source: zeroinstall-injector
+Version: 2.18-2.1
+Installed-Size: 8243
+Maintainer: Thomas Leonard <talex5@gmail.com>
+Architecture: amd64
+Replaces: zeroinstall-injector (<< 2.3.3-2)
+Provides: zeroinstall-injector
+Depends: adduser, bzip2, ca-certificates, gnupg, xdg-utils, libc6 (>= 2.35), libcurl3t64-gnutls (>= 7.66.0), libev4t64 (>= 1:4.04)
+Recommends: lzma, packagekit, unzip
+Suggests: 0install, cabextract, rpm2cpio
+Breaks: zeroinstall-injector (<< 2.3.3-2)
+Description: cross-distribution packaging system (non-GUI parts)
+Homepage: http://0install.net/
+Description-md5: 42858e1bbd2e448dcccd6c029ba3b0af
+Section: admin
+Priority: optional
+Filename: pool/main/z/zeroinstall-injector/0install-core_2.18-2.1_amd64.deb
+Size: 1982672
+MD5sum: fc8256ccadcf8ef4283bdde7f14eae94
+SHA256: fbded84a8d359ba6f92d11b2d00e405f9e022ebeb78b993e1858bc0f07e44c6f
+
+Package: 0xffff
+Source: 0xffff (0.9-1)
+Version: 0.9-1+b1
+Installed-Size: 167
+Maintainer: Sebastian Reichel <sre@debian.org>
+Architecture: amd64
+Depends: libc6 (>= 2.34), libusb-0.1-4 (>= 2:0.1.12)
+Description: Open Free Fiasco Firmware Flasher
+Multi-Arch: foreign
+Homepage: https://github.com/pali/0xFFFF
+Description-md5: 183c49f6505eb3432d1b069800f1f5b6
+Tag: admin::hardware, hardware::usb, implemented-in::c,
+ interface::commandline, role::program, scope::utility, works-with::file
+Section: misc
+Priority: optional
+Filename: pool/main/0/0xffff/0xffff_0.9-1+b1_amd64.deb
+Size: 58660
+MD5sum: 71f299ac99fa5b7ef97f7254b5da5a30
+SHA256: 1a50bcb6b41e418b4b5447cb4b47e9f50e1f75176126cdff653260a53a58593c
+
+Package: 2048
+Version: 1.0.3-1
+Installed-Size: 45
+Maintainer: Debian Games Team <pkg-games-devel@lists.alioth.debian.org>
+Architecture: amd64
+Depends: libc6 (>= 2.34)
+Description: Slide and add puzzle game for text mode
+Homepage: https://github.com/mevdschee/2048.c
+Description-md5: 2d3a24661b5ec0391d6bd1aedf7c20b7
+Section: games
+Priority: optional
+Filename: pool/main/2/2048/2048_1.0.3-1_amd64.deb
+Size: 15556
+MD5sum: 6e9d9df0b49320db6427fecb608870ba
+SHA256: 72a1659aaa2171bd0bd47f0f7cda5ba82611f3597a7343299c52d3574ef56f9f
+
+Package: 2048-qt
+Source: 2048-qt (0.1.6-2)
+Version: 0.1.6-2+b4
+Installed-Size: 3817
+Maintainer: Alejandro Garrido Mota <alejandro@debian.org>
+Architecture: amd64
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.0), libqt5core5t64 (>= 5.15.1), libqt5qml5 (>= 5.1.0), libqt5widgets5t64 (>= 5.0.2), libstdc++6 (>= 5), qml-module-qtquick-controls, qml-module-qtquick-dialogs
+Description: mathematics based puzzle game
+Homepage: https://github.com/xiaoyong/2048-Qt
+Description-md5: 0f25c2ca95ceff4500fde9f651d74f2e
+Tag: game::puzzle, interface::graphical, interface::x11, role::program,
+ uitoolkit::qt, use::gameplaying, x11::application
+Section: games
+Priority: optional
+Filename: pool/main/2/2048-qt/2048-qt_0.1.6-2+b4_amd64.deb
+Size: 1392600
+MD5sum: a37f765a2e6eae40bc0d8b0675840cc8
+SHA256: 584e2b935bbad319e5b3af1adc4143532c2b93c1517783b8e5c94473285f21ac
+
+Package: 2ping
+Version: 4.5-1.2
+Installed-Size: 155
+Maintainer: Ryan Finnie <ryan@finnie.org>
+Architecture: all
+Depends: python3:any, python3-pkg-resources, lsb-base (>= 3.0-6)
+Recommends: python3-distro, python3-dnspython, python3-netifaces
+Suggests: python3-pycryptodome, python3-systemd
+Description: Ping utility to determine directional packet loss
+Homepage: https://www.finnie.org/software/2ping/
+Description-md5: 2543c220a763445976d1348c5b593743
+Tag: implemented-in::perl, interface::commandline, protocol::ip,
+ role::program, scope::utility, use::analysing, use::measuring,
+ works-with::network-traffic
+Section: net
+Priority: optional
+Filename: pool/main/2/2ping/2ping_4.5-1.2_all.deb
+Size: 33648
+MD5sum: 1d6a6db7e2a222fdb71d7edbfc24cf87
+SHA256: 2adf9f5e3237593e4a2343f9a87c28d6a45e7a9b82f005fce5459c88cbfa9e0b
+
+Package: 2vcard
+Version: 0.6-5
+Installed-Size: 52
+Maintainer: Debian QA Group <packages@qa.debian.org>
+Architecture: all
+Depends: perl:any
+Description: convert an addressbook to VCARD file format
+Multi-Arch: foreign
+Homepage: https://www.netmeister.org/apps/2vcard/
+Description-md5: 772b42c5a35b82967966265253189059
+Tag: implemented-in::perl, role::program, use::converting, works-with::pim
+Section: utils
+Priority: optional
+Filename: pool/main/2/2vcard/2vcard_0.6-5_all.deb
+Size: 13988
+MD5sum: 5eb79043274b18066accd0d97eba6a08
+SHA256: f9e82690d36aa5d11dc65bed505c2dae01a6ecc0a9c40dbd26e3a01f3c840b97
+
+Package: 3270-common
+Source: ibm-3270
+Version: 4.3ga10-5
+Installed-Size: 56
+Maintainer: Philipp Kern <pkern@debian.org>
+Architecture: amd64
+Depends: libc6 (>= 2.38), libtinfo6 (>= 6)
+Description: Common files for IBM 3270 emulators and pr3287
+Homepage: http://x3270.bgp.nu/
+Description-md5: a1fad8fe7f911b2c01164ff75d013e53
+Tag: admin::hardware, role::app-data
+Section: net
+Priority: optional
+Filename: pool/main/i/ibm-3270/3270-common_4.3ga10-5_amd64.deb
+Size: 16340
+MD5sum: a524ae5fed1647214538c8c476999372
+SHA256: 82a454cce20391ee51306d1722dcac2b2109df98ecbd13928047d3da1fa55f7a
+
+Package: 389-ds
+Source: 389-ds-base
+Version: 3.1.2+dfsg1-1+deb13u1
+Installed-Size: 43
+Maintainer: Debian FreeIPA Team <pkg-freeipa-devel@alioth-lists.debian.net>
+Architecture: all
+Depends: 389-ds-base, cockpit-389-ds
+Description: 389 Directory Server suite - metapackage
+Homepage: https://directory.fedoraproject.org
+Description-md5: 72b0f037b5c7bab3e3a681a127817467
+Tag: role::metapackage, security::authentication, system::server
+Section: net
+Priority: optional
+Filename: pool/main/3/389-ds-base/389-ds_3.1.2+dfsg1-1+deb13u1_all.deb
+Size: 14660
+MD5sum: d7ade21a94a5a3d98fcecd03ed0a7be4
+SHA256: 4c98a53f71ae2debba85f9582f00d422414334c641f3b807f6b68b0c08335dbf
+
+Package: 389-ds-base
+Version: 3.1.2+dfsg1-1+deb13u1
+Installed-Size: 11094
+Maintainer: Debian FreeIPA Team <pkg-freeipa-devel@alioth-lists.debian.net>
+Architecture: amd64
+Replaces: 389-ds-base-legacy-tools
+Depends: 389-ds-base-libs (= 3.1.2+dfsg1-1+deb13u1), adduser, acl, ldap-utils, libsasl2-modules-gssapi-mit, python3-lib389, python3-selinux, python3-semanage, python3-sepolicy, systemd, libc6 (>= 2.39), libcrypt1 (>= 1:4.1.0), libdb5.3t64, libgcc-s1 (>= 4.2), libicu76 (>= 76.1-1~), libldap2 (>= 2.6.2), liblmdb0 (>= 0.9.14), libnspr4 (>= 2:4.10.9), libnss3 (>= 2:3.15), libpam0g (>= 0.99.7.1), libsasl2-2 (>= 2.1.28+dfsg1), libsnmp40t64 (>= 5.9.4+dfsg), libssl3t64 (>= 3.0.0), libsystemd0, python3:any
+Pre-Depends: debconf (>= 0.5) | debconf-2.0
+Description: 389 Directory Server suite - server
+Homepage: https://directory.fedoraproject.org
+Description-md5: 9c56eb26e44476f95f66b09921fcbf22
+Section: net
+Priority: optional
+Filename: pool/main/3/389-ds-base/389-ds-base_3.1.2+dfsg1-1+deb13u1_amd64.deb
+Size: 2293664
+MD5sum: 947157285d112375b26dd6c5646b2f21
+SHA256: 3ac6952a0ae8c1d13c31796511e287a3932ac9298b64779f75c062bf9347148b
+
+Package: 389-ds-base-dev
+Source: 389-ds-base
+Version: 3.1.2+dfsg1-1+deb13u1
+Installed-Size: 409
+Maintainer: Debian FreeIPA Team <pkg-freeipa-devel@alioth-lists.debian.net>
+Architecture: amd64
+Depends: 389-ds-base-libs (= 3.1.2+dfsg1-1+deb13u1), libldap-dev, libnspr4-dev
+Description: 389 Directory Server suite - development files
+Multi-Arch: same
+Homepage: https://directory.fedoraproject.org
+Description-md5: 630be364e8b8b2a8f60ee17e872a2550
+Tag: devel::library, role::devel-lib
+Section: libdevel
+Priority: optional
+Filename: pool/main/3/389-ds-base/389-ds-base-dev_3.1.2+dfsg1-1+deb13u1_amd64.deb
+Size: 74848
+MD5sum: d56f4a2cd2d08009564f97a13a03e483
+SHA256: 7ecb97682894e4682dd88a222e006cf151794858d48bb34a7d1c9e99b88873dc
+
+Package: 389-ds-base-libs
+Source: 389-ds-base
+Version: 3.1.2+dfsg1-1+deb13u1
+Installed-Size: 3793
+Maintainer: Debian FreeIPA Team <pkg-freeipa-devel@alioth-lists.debian.net>
+Architecture: amd64
+Replaces: 389-ds-base (<< 1.3.6.7-5), 389-ds-base-dev (<< 1.3.6.7-4), libsvrcore0
+Depends: libc6 (>= 2.39), libcom-err2 (>= 1.43.9), libcrack2 (>= 2.8.12), libgcc-s1 (>= 4.2), libjson-c5 (>= 0.15), libkrb5-3 (>= 1.6.dfsg.2), libldap2 (>= 2.6.2), libnspr4 (>= 2:4.10.9), libnss3 (>= 2:3.66), libpcre2-8-0 (>= 10.22), libssl3t64 (>= 3.3.0), zlib1g (>= 1:1.1.4), libjemalloc2
+Breaks: 389-ds-base (<< 1.3.6.7-5), 389-ds-base-dev (<< 1.3.6.7-4), libsvrcore0
+Description: 389 Directory Server suite - libraries
+Multi-Arch: same
+Homepage: https://directory.fedoraproject.org
+Description-md5: d2ef365214ac1295f734f49594c9b579
+Tag: role::shared-lib
+Section: libs
+Priority: optional
+Filename: pool/main/3/389-ds-base/389-ds-base-libs_3.1.2+dfsg1-1+deb13u1_amd64.deb
+Size: 1141612
+MD5sum: ec011639d2a4069fafa19476af8b028c
+SHA256: 876236992772ee89f305bd7f30dadf57853382db15ca4784934ae44d4c402fe0
+
+Package: 3d-ascii-viewer
+Source: 3d-ascii-viewer-c
+Version: 1.4.0+git20240503+ds-2
+Installed-Size: 59
+Maintainer: Alex Myczko <tar@debian.org>
+Architecture: amd64
+Depends: libc6 (>= 2.34), libncurses6 (>= 6), libtinfo6 (>= 6)
+Suggests: meshlab
+Description: Viewer of 3D models in ASCII
+Homepage: https://github.com/autopawn/3d-ascii-viewer-c
+Description-md5: 19b32e67880102a2d807ae5d7c416cd2
+Section: graphics
+Priority: optional
+Filename: pool/main/3/3d-ascii-viewer-c/3d-ascii-viewer_1.4.0+git20240503+ds-2_amd64.deb
+Size: 20076
+MD5sum: e1750952030b511aee71063ac842a975
+SHA256: c47aeaa118b7458719e354859ea22f5ae4d0f030d8191aae1b831f37888a27af
+
+Package: 3dchess
+Version: 0.8.1-23
+Installed-Size: 115
+Maintainer: Debian Games Team <pkg-games-devel@lists.alioth.debian.org>
+Architecture: amd64
+Depends: libc6 (>= 2.34), libx11-6, libxpm4, libxt6t64, xaw3dg (>= 1.5+E-1)
+Description: Play chess across 3 boards!
+Homepage: https://www.ibiblio.org/pub/Linux/games/strategy/
+Description-md5: 12d01b96d7645ee302ebc29cde999e92
+Tag: game::board, game::board:chess, game::strategy, implemented-in::c,
+ interface::graphical, interface::x11, role::program, uitoolkit::xlib,
+ use::gameplaying, x11::application
+Section: games
+Priority: optional
+Filename: pool/main/3/3dchess/3dchess_0.8.1-23_amd64.deb
+Size: 37332
+MD5sum: bcb9c9ac1850119fc0863f05851344dd
+SHA256: fc6156a03e9273af04558ea8fae1c12addc246a7c54ef7c56ebdf1487bec7b9f
+
+Package: 3depict
+Source: 3depict (0.0.23-2)
+Version: 0.0.23-2+b4
+Installed-Size: 9192
+Maintainer: Debian Science Maintainers <debian-science-maintainers@lists.alioth.debian.org>
+Architecture: amd64
+Depends: libc6 (>= 2.38), libftgl2 (>= 2.4.0), libgcc-s1 (>= 3.0), libgl1, libglu1-mesa | libglu1, libgomp1 (>= 6), libgsl28 (>= 2.8+dfsg), libmgl8t64 (>= 8.0.1), libpng16-16t64 (>= 1.6.2), libqhull8.0 (>= 2020.1), libstdc++6 (>= 14), libwxbase3.2-1t64 (>= 3.2.5+dfsg), libwxgtk-gl3.2-1t64 (>= 3.2.5+dfsg), libwxgtk3.2-1t64 (>= 3.2.5+dfsg), libxml2 (>= 2.7.4)
+Description: visualisation and analysis for single valued point data
+Homepage: http://threedepict.sourceforge.net/index.html
+Description-md5: 246db3da16c5305f24976464271087a5
+Tag: interface::graphical, interface::x11, role::program,
+ uitoolkit::wxwidgets, use::analysing, x11::application
+Section: science
+Priority: optional
+Filename: pool/main/3/3depict/3depict_0.0.23-2+b4_amd64.deb
+Size: 5858020
+MD5sum: cc124b984bd5a97e6870078a4b19edd4
+SHA256: 17eede1b91c3b6f52a906bd8ee4816bb8b72325831ae864274f35fe55c3838d5
+
+Package: 4g8
+Version: 1.0-6
+Installed-Size: 47
+Maintainer: Debian QA Group <packages@qa.debian.org>
+Architecture: amd64
+Depends: libc6 (>= 2.34), libnet1 (>= 1.1.2.1), libpcap0.8t64 (>= 0.9.8)
+Description: Packet Capture and Interception for Switched Networks
+Description-md5: 08a3e421414ebaacb3294625688dc573
+Tag: admin::monitoring, implemented-in::c, protocol::udp, role::program,
+ use::analysing, works-with::network-traffic
+Section: net
+Priority: optional
+Filename: pool/main/4/4g8/4g8_1.0-6_amd64.deb
+Size: 13340
+MD5sum: 9699f8e26e1f66357ea47b99fa74f01a
+SHA256: 39e8834740f8ea651527314067758cf1b46f0ec8fe3ffc60a26bbca17db8a064
+
+Package: 4pane
+Source: 4pane (8.0-1)
+Version: 8.0-1+b5
+Installed-Size: 7222
+Maintainer: David Hart <david@4Pane.co.uk>
+Architecture: amd64
+Depends: libbz2-1.0, libc6 (>= 2.34), libcairo2 (>= 1.2.4), libgcc-s1 (>= 3.0), libglib2.0-0t64 (>= 2.16.0), libgtk-3-0t64 (>= 3.0.0), libstdc++6 (>= 13.1), libwxbase3.2-1t64 (>= 3.2.4+dfsg), libwxgtk3.2-1t64 (>= 3.2.1+dfsg-2)
+Description: four-pane detailed-list file manager
+Homepage: https://www.4Pane.co.uk
+Description-md5: 0cbfd20b52fcad0147c132cddb630702
+Tag: uitoolkit::gtk, uitoolkit::wxwidgets
+Section: x11
+Priority: optional
+Filename: pool/main/4/4pane/4pane_8.0-1+b5_amd64.deb
+Size: 1556052
+MD5sum: 2b91c450ad82155acebf3673368b70f3
+SHA256: 996acdc45b2ed50d6ab6b92be39d37b642d4cc0bbe821a2c67cfe85f9a786edb
+
+Package: 4ti2
+Source: 4ti2 (1.6.10+ds-1.1)
+Version: 1.6.10+ds-1.1+b2
+Installed-Size: 288
+Maintainer: Debian Math Team <team+math@tracker.debian.org>
+Architecture: amd64
+Depends: lib4ti2-0t64 (= 1.6.10+ds-1.1+b2), libc6 (>= 2.38), libgcc-s1 (>= 3.0), libstdc++6 (>= 13.1)
+Suggests: 4ti2-doc
+Description: mathematical tool suite for problems on linear spaces -- tools
+Homepage: https://4ti2.github.io/
+Description-md5: 492cca73dfb17534ab742175067b92b6
+Section: math
+Priority: optional
+Filename: pool/main/4/4ti2/4ti2_1.6.10+ds-1.1+b2_amd64.deb
+Size: 36940
+MD5sum: f6894f360e80ca8cb6ca92d49dfe8e3a
+SHA256: 33b949da8f8be24dcba051aa931f32771bc53e1e74e91ec202b91a3d3b5c396c
+
+Package: 4ti2-doc
+Source: 4ti2
+Version: 1.6.10+ds-1.1
+Installed-Size: 420
+Maintainer: Debian Math Team <team+math@tracker.debian.org>
+Architecture: all
+Suggests: lib4ti2-dev (= 1.6.10+ds-1.1), 4ti2 (= 1.6.10+ds-1.1), pdf-viewer
+Description: mathematical tool suite for problems on linear spaces -- user guide
+Multi-Arch: foreign
+Homepage: https://4ti2.github.io/
+Description-md5: 91b1a130272354c0655306a2fe0d9ca3
+Section: doc
+Priority: optional
+Filename: pool/main/4/4ti2/4ti2-doc_1.6.10+ds-1.1_all.deb
+Size: 358404
+MD5sum: 2649c8c6c923f3ecddaf82c8aa3dcf21
+SHA256: c043b15af808b1e6beff24ae59cd12bec83285b5fc86b8e31275c9bbf12fb987
+
+Package: 64tass
+Version: 1.59.3120-2
+Installed-Size: 1079
+Maintainer: Laszlo Boszormenyi (GCS) <gcs@debian.org>
+Architecture: amd64
+Depends: libc6 (>= 2.38)
+Description: cross (turbo) assembler targeting the MOS 65xx series of micro processors
+Homepage: http://tass64.sourceforge.net/
+Description-md5: 1ce7e76682d5e0d7bf8aaa4378da5ecb
+Section: otherosfs
+Priority: optional
+Filename: pool/main/6/64tass/64tass_1.59.3120-2_amd64.deb
+Size: 406692
+MD5sum: 4737d4bdef6842e98b5ca2e8f2dd0146
+SHA256: af0be7e83a31528f984f54974ca2dbf9c7eeea697fc331350fe2bc23689dbbe3
+
+Package: 6tunnel
+Version: 1:0.13-4
+Installed-Size: 49
+Maintainer: Debian QA Group <packages@qa.debian.org>
+Architecture: amd64
+Depends: libc6 (>= 2.34)
+Description: TCP proxy for non-IPv6 applications
+Homepage: https://toxygen.net/6tunnel
+Description-md5: 860002e3477a2706be336a14451bba8e
+Tag: interface::daemon, network::server, network::vpn, protocol::ipv6,
+ role::program, use::proxying
+Section: net
+Priority: optional
+Filename: pool/main/6/6tunnel/6tunnel_0.13-4_amd64.deb
+Size: 15560
+MD5sum: d5c01e0ed2a7ea44b5aa402500b7b0b6
+SHA256: f83aee10d94fd84a8500e1a43776c69d00600f5387daf0d5a37f78388b706a6f
+
+Package: 7kaa
+Version: 2.15.6+ds-2
+Installed-Size: 1870
+Maintainer: Debian Games Team <pkg-games-devel@lists.alioth.debian.org>
+Architecture: amd64
+Depends: 7kaa-data (= 2.15.6+ds-2), libc6 (>= 2.38), libcurl3t64-gnutls (>= 7.16.2), libenet7, libgcc-s1 (>= 3.0), libopenal1 (>= 1.14), libsdl2-2.0-0 (>= 2.24.0), libstdc++6 (>= 11), libuuid1 (>= 2.16)
+Suggests: 7kaa-music (>= 2.15)
+Description: Seven Kingdoms: Ancient Adversaries - real-time strategy game
+Homepage: https://www.7kfans.com/
+Description-md5: 61bfeb9afb0e624a82aa1f8b706f6b8c
+Tag: game::strategy, interface::graphical, interface::x11, role::program,
+ uitoolkit::sdl, use::gameplaying, x11::application
+Section: games
+Priority: optional
+Filename: pool/main/7/7kaa/7kaa_2.15.6+ds-2_amd64.deb
+Size: 763784
+MD5sum: 1695f9022c66dfcd6172ad0b01589849
+SHA256: 15df79165074aef6f5fb69ac150fb45ae47b53b5429f5f09ba1bddc96d3cdaf5
+
+Package: 7kaa-data
+Source: 7kaa
+Version: 2.15.6+ds-2
+Installed-Size: 117159
+Maintainer: Debian Games Team <pkg-games-devel@lists.alioth.debian.org>
+Architecture: all
+Recommends: 7kaa
+Description: Seven Kingdoms: Ancient Adversaries - game data
+Multi-Arch: foreign
+Homepage: https://www.7kfans.com/
+Description-md5: d2c38d2cd63cff84979e509f902ba6c8
+Tag: role::app-data
+Section: games
+Priority: optional
+Filename: pool/main/7/7kaa/7kaa-data_2.15.6+ds-2_all.deb
+Size: 43330328
+MD5sum: b0d2b2de0201079708e9816b4549cc17
+SHA256: aca16adfc93f063a49ed0d2de31fec7e0909ceb5da501ba602cdc23c03b17df3
+
+Package: 7zip
+Version: 25.01+dfsg-1~deb13u2
+Installed-Size: 7038
+Maintainer: YOKOTA Hiroshi <yokota.hgml@gmail.com>
+Architecture: amd64
+Replaces: p7zip (<< 16.02+transitional.1), p7zip-full (<< 16.02+transitional.1)
+Provides: p7zip, p7zip-full
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.0), libstdc++6 (>= 14)
+Suggests: 7zip-standalone, 7zip-rar
+Breaks: p7zip (<< 16.02+transitional.1), p7zip-full (<< 16.02+transitional.1)
+Description: 7-Zip file archiver with a high compression ratio
+Homepage: https://www.7-zip.org/
+Description-md5: 391063b95a84a6bdd7463a9ac8f12500
+Tag: implemented-in::c++, interface::commandline, role::program,
+ scope::utility, use::compressing, works-with-format::TODO,
+ works-with-format::chm, works-with-format::elf,
+ works-with-format::iso9660, works-with-format::swf,
+ works-with-format::tar, works-with-format::zip, works-with::archive
+Section: utils
+Priority: optional
+Filename: pool/main/7/7zip/7zip_25.01+dfsg-1~deb13u2_amd64.deb
+Size: 1573700
+MD5sum: 40cfd78a6af6b664542d91eaa88186eb
+SHA256: b2cb210bee3be6a10230b38b8645d71846d19364b157f44fd08e1a54cae1652f
+
+Package: 7zip-standalone
+Source: 7zip
+Version: 25.01+dfsg-1~deb13u2
+Installed-Size: 2715
+Maintainer: YOKOTA Hiroshi <yokota.hgml@gmail.com>
+Architecture: amd64
+Replaces: 7zip (<< 25.01+dfsg-1~)
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.0), libstdc++6 (>= 14)
+Suggests: 7zip (= 25.01+dfsg-1~deb13u2)
+Description: 7-Zip file archiver with a high compression ratio (standalone)
+Homepage: https://www.7-zip.org/
+Description-md5: c8212035d9236b1f9c2baaab0e0cd9d2
+Section: utils
+Priority: optional
+Filename: pool/main/7/7zip/7zip-standalone_25.01+dfsg-1~deb13u2_amd64.deb
+Size: 1004996
+MD5sum: bd35a9e0d37aed5fc4a09d808d9ee770
+SHA256: 7cd1563a6bf989c97aa8c12266cf892c1821eb737aeb9bba28d8e7f6613bd495
+
+Package: 81voltd
+Source: 81voltd (1.0.0-1)
+Version: 1.0.0-1+b1
+Installed-Size: 54
+Maintainer: DebianOnMobile Maintainers <debian-on-mobile-maintainers@alioth-lists.debian.net>
+Architecture: amd64
+Depends: libc6 (>= 2.34), libglib2.0-0t64 (>= 2.80.0), libmm-glib0 (>= 1.0.0), libqrtr1 (>= 0.3)
+Description: Service managing VoLTE calls on Qualcomm modem
+Homepage: https://gitlab.postmarketos.org/modem/81voltd
+Description-md5: dc1cf1866d8dda18448071e5fca54d56
+Section: comm
+Priority: optional
+Filename: pool/main/8/81voltd/81voltd_1.0.0-1+b1_amd64.deb
+Size: 11824
+MD5sum: 88a406d5fb48a6569880df2e37cc2eb0
+SHA256: 2438b5a421f677ec903a7b35b1a9b6866ac638eb2629cb096e22a356d5efda43
+
+Package: 9base
+Version: 1:6-14
+Installed-Size: 4753
+Maintainer: Debian QA Group <packages@qa.debian.org>
+Architecture: amd64
+Depends: libc6 (>= 2.34), debianutils (>= 5.3-1~)
+Description: Plan 9 userland tools
+Homepage: https://tools.suckless.org/9base/
+Description-md5: ba92532ca0abb19498113de24635b819
+Tag: admin::configuring, devel::code-generator, devel::interpreter,
+ implemented-in::c, interface::commandline, role::program,
+ scope::utility, works-with::file
+Section: utils
+Priority: optional
+Filename: pool/main/9/9base/9base_6-14_amd64.deb
+Size: 740444
+MD5sum: b0a327ab8ca79cd4d2cb348e986c6f5b
+SHA256: ca0a8e42baf2edf47d3136319081f2ba88182a71b2b878ec85c28c033a95ba9e
+
+Package: 9menu
+Version: 1.11-1
+Installed-Size: 43
+Maintainer: Daniel Echeverri <epsilon@debian.org>
+Architecture: amd64
+Depends: libc6 (>= 2.34), libx11-6
+Description: Creates X menus from the shell
+Homepage: https://github.com/arnoldrobbins/9menu
+Description-md5: 33212022c95de2da6fad4458526c39d8
+Tag: implemented-in::c, interface::graphical, interface::x11, role::program,
+ scope::utility, x11::application
+Section: x11
+Priority: optional
+Filename: pool/main/9/9menu/9menu_1.11-1_amd64.deb
+Size: 14020
+MD5sum: 273edc3b5b036aaaf125dc47412fabcd
+SHA256: 11551b272663c9d3059275962f931c20ae116d4bf133147350e24708b8724e84
+
+Package: 9mount
+Version: 1.3+hg20170412-2
+Installed-Size: 69
+Maintainer: Andrej Shadura <andrewsh@debian.org>
+Architecture: amd64
+Depends: libc6 (>= 2.34)
+Description: Plan 9 filesystem (v9fs) user mount utilities
+Homepage: http://sqweek.net/code/9mount/
+Description-md5: 4182335fbd3c0ecfabffdab292d174e0
+Tag: admin::filesystem, implemented-in::c, interface::commandline,
+ role::program, scope::utility
+Section: admin
+Priority: optional
+Filename: pool/main/9/9mount/9mount_1.3+hg20170412-2_amd64.deb
+Size: 11700
+MD5sum: 43e6bb56e13830849db2ccf75a2c4312
+SHA256: 99512c2b0e3a1a5a8a9aadb8c15faa89e9135f12434cff14a44cc32943e752e6
+
+Package: 9wm
+Version: 1.4.1-1
+Installed-Size: 67
+Maintainer: Jacob Adams <tookmund@gmail.com>
+Architecture: amd64
+Provides: x-window-manager
+Depends: libc6 (>= 2.15), libx11-6, libxext6
+Suggests: 9menu
+Description: X11 window manager inspired by Plan 9's rio
+Homepage: https://github.com/9wm/9wm
+Description-md5: 8688fd1950a581cab602da38d7022371
+Tag: interface::graphical, interface::x11, role::program, uitoolkit::xlib,
+ x11::window-manager
+Section: x11
+Priority: optional
+Filename: pool/main/9/9wm/9wm_1.4.1-1_amd64.deb
+Size: 26360
+MD5sum: c8db516603ae58a84297b32423e188ee
+SHA256: 12cdb72280c518d9af27f7c5be15bc277a139e25bb1d8bf808bbad91e586df88
+
+Package: a2boot
+Source: netatalk
+Version: 4.2.3~ds-1+deb13u2
+Installed-Size: 79
+Maintainer: Debian Netatalk team <pkg-netatalk-devel@lists.alioth.debian.org>
+Architecture: amd64
+Depends: atalkd, netatalk, netbase, libatalk (>= 4.2.3~ds), libc6 (>= 2.34)
+Pre-Depends: init-system-helpers (>= 1.54~)
+Description: AppleTalk Network Suite (Apple II NetBoot)
+Homepage: https://github.com/Netatalk/netatalk
+Description-md5: b1fce2791fcaa94a110d0d7dc0d3fbfd
+Section: net
+Priority: optional
+Filename: pool/main/n/netatalk/a2boot_4.2.3~ds-1+deb13u2_amd64.deb
+Size: 23068
+MD5sum: 7aca230d53d7b3080ca91463b4c5bdbf
+SHA256: da715bf61a09103dc4123d6b15fdf35b3138249223bdf0ff920137a4793e01e0
+
+Package: a2d
+Version: 2.0.5-2
+Installed-Size: 808
+Maintainer: Yogeswaran Umasankar <yogu@debian.org>
+Architecture: all
+Depends: python3-cryptography, python3-flask, python3-gunicorn, python3-psutil, python3-requests, python3-yaml, python3:any
+Pre-Depends: init-system-helpers (>= 1.56~)
+Suggests: certbot, nginx
+Description: APRS to DAPNET portal
+Homepage: https://github.com/NGC2023/a2d
+Description-md5: 8be720abdfdafdf681892df8b746dd23
+Section: hamradio
+Priority: optional
+Filename: pool/main/a/a2d/a2d_2.0.5-2_all.deb
+Size: 175540
+MD5sum: b05dc2a54e8d099c710e0efa8c07da07
+SHA256: b4d7807aa59da8e5986822f564a5a4d58c4173ecf8dc5790d44fda82de0356c3
+
+Package: a2d-doc
+Source: a2d
+Version: 2.0.5-2
+Installed-Size: 2810
+Maintainer: Yogeswaran Umasankar <yogu@debian.org>
+Architecture: all
+Description: Documentation for a2d
+Multi-Arch: foreign
+Homepage: https://github.com/NGC2023/a2d
+Description-md5: efcb0a69732f5733fa9d260a281c8185
+Section: doc
+Priority: optional
+Filename: pool/main/a/a2d/a2d-doc_2.0.5-2_all.deb
+Size: 484136
+MD5sum: 6c9bcf41762742aafe2a94a300e37cb0
+SHA256: d475be7d0ab53779cc89a58fc6ead88bf1769e7f6f934461f041434bedf58878
+
+Package: a2jmidid
+Version: 9-3.1
+Installed-Size: 122
+Maintainer: Debian Multimedia Maintainers <debian-multimedia@lists.debian.org>
+Architecture: amd64
+Depends: python3-dbus, python3:any, libasound2t64 (>= 1.0.16), libc6 (>= 2.34), libdbus-1-3 (>= 1.9.14), libjack-jackd2-0 (>= 1.9.10+20150825) | libjack-0.125
+Description: Daemon for exposing legacy ALSA MIDI in JACK MIDI systems
+Homepage: https://github.com/linuxaudio/a2jmidid/
+Description-md5: a182a4ee1593f675a64da0a57440bb9a
+Tag: implemented-in::c, role::program, sound::midi
+Section: sound
+Priority: optional
+Filename: pool/main/a/a2jmidid/a2jmidid_9-3.1_amd64.deb
+Size: 30232
+MD5sum: 3eccac200719bf2db20f0bf8f8959b08
+SHA256: 9d261cf3905989545e76312e2d0f28e619942e593db22bf2c2251ef31bd8c5d6
+
+Package: a2ps
+Source: a2ps (1:4.15.6-1)
+Version: 1:4.15.6-1+b1
+Installed-Size: 4085
+Maintainer: Debian QA Group <packages@qa.debian.org>
+Architecture: amd64
+Depends: file, psutils, libc6 (>= 2.38), libgc1 (>= 1:7.2d), libpaper2 (>= 2.2.5)
+Recommends: bzip2, lpr | rlpr | cups-client, wdiff
+Suggests: emacsen-common, ghostscript, graphicsmagick-imagemagick-compat | imagemagick, groff, gv, html2ps, t1-cyrillic, texlive-base-bin
+Description: GNU a2ps - 'Anything to PostScript' converter and pretty-printer
+Homepage: https://www.gnu.org/software/a2ps/
+Description-md5: 732bd45324c6fce1aa914b7b0167c68a
+Tag: devel::prettyprint, interface::commandline, role::program,
+ scope::utility, suite::gnu, use::converting, use::printing,
+ works-with-format::postscript, works-with::text
+Section: text
+Priority: optional
+Filename: pool/main/a/a2ps/a2ps_4.15.6-1+b1_amd64.deb
+Size: 658600
+MD5sum: 405ff8d34aa8ea3e400e948af790384b
+SHA256: f2dc92e41e458d7c66a4d51b80f9052a7e003baf3b0e3609daed2f6a118ce001
+
+Package: a56
+Version: 1.3+dfsg-12
+Installed-Size: 222
+Maintainer: Thorsten Alteholz <debian@alteholz.de>
+Architecture: amd64
+Depends: libc6 (>= 2.34)
+Description: Motorola DSP56001 assembler
+Homepage: http://www.zdomain.com/a56.html
+Description-md5: e2a5c0e79ee0be60f379e6e2377bc1b4
+Tag: devel::machinecode, implemented-in::c, role::program
+Section: devel
+Priority: optional
+Filename: pool/main/a/a56/a56_1.3+dfsg-12_amd64.deb
+Size: 34856
+MD5sum: fd0943535b0fa3a89060609c27a9420f
+SHA256: 7e56b81434fe8ae628a53c7bcf858d68bcf3aae94b17825b79b144c6b57eb6f0
+
+Package: a7xpg
+Version: 0.11.dfsg1-12
+Installed-Size: 1252
+Maintainer: Debian Games Team <pkg-games-devel@lists.alioth.debian.org>
+Architecture: amd64
+Depends: a7xpg-data (= 0.11.dfsg1-12), libc6 (>= 2.34), libgcc-s1 (>= 3.0), libgl1, libgphobos5 (>= 13), libsdl-mixer1.2 (>= 1.2.12), libsdl1.2debian (>= 1.2.15)
+Description: chase action game
+Homepage: https://www.asahi-net.or.jp/~cs8k-cyu/windows/a7xpg_e.html
+Description-md5: e38bd4430a3538c59e6acec068b6f645
+Tag: game::arcade, implemented-in::TODO, interface::3d, interface::graphical,
+ interface::x11, role::program, uitoolkit::sdl, use::gameplaying,
+ x11::application
+Section: games
+Priority: optional
+Filename: pool/main/a/a7xpg/a7xpg_0.11.dfsg1-12_amd64.deb
+Size: 63620
+MD5sum: becffc6cb99249bc908c000a0119d274
+SHA256: d81dad41b40c307bdedded8cfe9c5ad50c480f12fdea6ee57324694abc58b950
+
+Package: a7xpg-data
+Source: a7xpg
+Version: 0.11.dfsg1-12
+Installed-Size: 3537
+Maintainer: Debian Games Team <pkg-games-devel@lists.alioth.debian.org>
+Architecture: all
+Suggests: a7xpg
+Description: chase action game - game data
+Multi-Arch: foreign
+Homepage: https://www.asahi-net.or.jp/~cs8k-cyu/windows/a7xpg_e.html
+Description-md5: 1ab7e6e42cf00b0a9ea4f59b9fbe4717
+Tag: made-of::audio, role::app-data
+Section: games
+Priority: optional
+Filename: pool/main/a/a7xpg/a7xpg-data_0.11.dfsg1-12_all.deb
+Size: 3450544
+MD5sum: ace809590a2186270671c51d3ed0c362
+SHA256: f82ad303d06fa60201ec1e601d37a6b403187aa559ca3565f5a38641b96fbade
+
+Package: aa3d
+Version: 1.0-8.3
+Installed-Size: 34
+Maintainer: Uwe Hermann <uwe@debian.org>
+Architecture: amd64
+Depends: libc6 (>= 2.34)
+Description: ASCII art stereogram generator
+Homepage: http://aa-project.sourceforge.net/aa3d/
+Description-md5: 258e8b120f0545ac1a4843f1beb1ded5
+Tag: game::toys, interface::commandline, role::program, scope::utility,
+ use::viewing
+Section: graphics
+Priority: optional
+Filename: pool/main/a/aa3d/aa3d_1.0-8.3_amd64.deb
+Size: 8436
+MD5sum: 0f2c99575786ff09cd0dff5706a1eb07
+SHA256: b1798e008227cf53a43590ba12c5a8e468e1bb4450dbfd6bde4fbb18a788a9fd
+
+Package: aaphoto
+Source: aaphoto (0.45-1)
+Version: 0.45-1+b2
+Installed-Size: 117
+Maintainer: Denis Briand <debian@denis-briand.fr>
+Architecture: amd64
+Depends: libc6 (>= 2.34), libgomp1 (>= 4.9), libjpeg62-turbo (>= 1.3.1), libpng16-16t64 (>= 1.6.2)
+Description: Auto Adjust Photo, automatic color correction of photos
+Homepage: http://log69.com/aaphoto_en.html
+Description-md5: 18ea6fb428eb6d3251a8ec5e91ec82f4
+Tag: implemented-in::c, interface::commandline, role::program, use::editing,
+ works-with::image
+Section: graphics
+Priority: optional
+Filename: pool/main/a/aaphoto/aaphoto_0.45-1+b2_amd64.deb
+Size: 46300
+MD5sum: 2dc7d5ffb546f11509be1ead1cbd91d5
+SHA256: 7ba881ec2af88e3e4ece4343f93cab295d25126eb6af76650413e41f1deab5d9
+
+Package: aapt
+Source: android-platform-frameworks-base
+Version: 1:14~beta1-3
+Installed-Size: 127
+Maintainer: Android Tools Maintainers <android-tools-devel@lists.alioth.debian.org>
+Architecture: amd64
+Depends: android-libaapt, android-libandroidfw, android-libbase (>= 34.0.5), android-libutils (>= 34.0.5), libc6 (>= 2.38), libgcc-s1 (>= 3.0), libstdc++6 (>= 13.1)
+Description: Android Asset Packaging Tool
+Multi-Arch: foreign
+Homepage: https://android.googlesource.com/platform/frameworks/base
+Description-md5: 975bf7a86058538d7263494591e4f7d8
+Section: devel
+Priority: optional
+Filename: pool/main/a/android-platform-frameworks-base/aapt_14~beta1-3_amd64.deb
+Size: 39604
+MD5sum: 0482564b5e8ef3acb81a9c4624bc8a11
+SHA256: 4409ce23ce262cf9c77c103ba34e2b9264e37d47fd4bbf3e991b513023bbe973
+
+Package: aardvark-dns
+Version: 1.14.0-3
+Installed-Size: 2760
+Maintainer: Reinhard Tartler <siretart@tauware.de>
+Architecture: amd64
+Depends: netavark (>> 1.14), libc6 (>= 2.34), libgcc-s1 (>= 4.2)
+Enhances: podman
+Description: Container-focused DNS server
+Homepage: https://github.com/containers/aardvark-dns
+Description-md5: c28905e0e5bc117a59922a396c3d593b
+Section: net
+Priority: optional
+Filename: pool/main/a/aardvark-dns/aardvark-dns_1.14.0-3_amd64.deb
+Size: 849752
+MD5sum: 1a92b44597f25b731694ba4520ab0db1
+SHA256: a0d68dbd63ed3200e299bf4d032737f82e46b408905bacf7150abe357d0269e1
+
+Package: aasvg
+Version: 0.3.2-1
+Installed-Size: 103
+Maintainer: Daniel Kahn Gillmor <dkg@fifthhorseman.net>
+Architecture: all
+Depends: nodejs
+Enhances: ruby-kramdown-rfc2629, xml2rfc
+Description: Convert ASCII art diagrams into SVG
+Homepage: https://github.com/martinthomson/aasvg
+Description-md5: c1935738ff057877488ccd3bf89763b9
+Section: text
+Priority: optional
+Filename: pool/main/a/aasvg/aasvg_0.3.2-1_all.deb
+Size: 19972
+MD5sum: 7a3f486459276460a5f2fd089b012ec6
+SHA256: 26ab1755551fa321f02a509f0d737c7b3f5b43d028e3ddbd973d3779a7908c6c
+
+Package: abacas
+Version: 1.3.1-9
+Installed-Size: 109
+Maintainer: Debian Med Packaging Team <debian-med-packaging@lists.alioth.debian.org>
+Architecture: all
+Depends: mummer
+Recommends: primer3
+Suggests: abacas-examples
+Description: close gaps in genomic alignments from short reads
+Homepage: http://abacas.sourceforge.net/
+Description-md5: 2037379aa4a21c795f2b3f3ba85ac577
+Tag: field::biology, field::biology:bioinformatics, implemented-in::perl,
+ interface::commandline, interface::text-mode, role::program,
+ scope::utility
+Section: science
+Priority: optional
+Filename: pool/main/a/abacas/abacas_1.3.1-9_all.deb
+Size: 24640
+MD5sum: c54c1b320413880836acef1cb2403c4e
+SHA256: 2da6779d023ba5a2fe36d063533f3b5304dbba264eb18206d5f2f0885ec47513
+
+Package: abacas-examples
+Source: abacas
+Version: 1.3.1-9
+Installed-Size: 2249
+Maintainer: Debian Med Packaging Team <debian-med-packaging@lists.alioth.debian.org>
+Architecture: all
+Enhances: abacas
+Description: sample data for abacas to close gaps in genomic alignments
+Homepage: http://abacas.sourceforge.net/
+Description-md5: d2d38495056ea683950206d2264bb535
+Section: science
+Priority: optional
+Filename: pool/main/a/abacas/abacas-examples_1.3.1-9_all.deb
+Size: 2296304
+MD5sum: 09d180a161dc7ee243eb5400e34ff7bf
+SHA256: fabe7c76429e981bc8191980369a8bd7d6fb3f5bac367bdd1f82814ddba88776
+
+Package: abbtr
+Version: 1.0.4-1
+Installed-Size: 2455
+Maintainer: Manuel Guerra <ar.manuelguerra@gmail.com>
+Architecture: amd64
+Depends: libc6 (>= 2.34)
+Description: Abbreviator for long commands in the terminal
+Homepage: https://github.com/manuwarfare/abbtr
+Description-md5: 42f2283e0847c5ceda556a4c7c112e40
+Section: utils
+Priority: optional
+Filename: pool/main/a/abbtr/abbtr_1.0.4-1_amd64.deb
+Size: 828516
+MD5sum: d2c18ac2d628cdc1f0dc916e0fa023c0
+SHA256: 47ebb74afe4ee477f111f44d898f7110dcd613176f12d28843f9b8c9c5ea9f34
+
+Package: abcde
+Version: 2.9.3-1
+Installed-Size: 333
+Maintainer: Steve McIntyre <93sam@debian.org>
+Architecture: all
+Depends: cd-discid, wget, cdparanoia | icedax, vorbis-tools (>= 1.0beta4-1) | lame | flac | speex | musepack-tools | opus-tools, libmusicbrainz-discid-perl, libwebservice-musicbrainz-perl (>= 1.0.4-1.1), sensible-utils
+Recommends: vorbis-tools, libdigest-sha-perl, bsd-mailx, glyrc, imagemagick
+Suggests: eject, distmp3, id3 (>= 0.12), id3v2, eyed3 (<< 0.7~), normalize-audio, vorbisgain, mkcue, mp3gain, atomicparsley
+Description: A Better CD Encoder
+Homepage: https://abcde.einval.com/
+Description-md5: da35113f2508604b50014e0ccf6a31ac
+Tag: hardware::storage, hardware::storage:cd, interface::commandline,
+ role::program, scope::utility, use::converting, use::storing,
+ works-with-format::mp3, works-with-format::oggvorbis,
+ works-with-format::wav, works-with::audio
+Section: sound
+Priority: optional
+Filename: pool/main/a/abcde/abcde_2.9.3-1_all.deb
+Size: 148572
+MD5sum: bb90f4c4aed18633f6aa4ca8d681fa88
+SHA256: e89b6ad571196de93df6311570f10e5b325323b171f4ed26857859cd4be3c0df
+
+Package: abcl
+Version: 1.9.2-2
+Installed-Size: 13717
+Maintainer: Debian Common Lisp Team <debian-common-lisp@lists.debian.org>
+Architecture: all
+Depends: default-jre, libjna-java
+Description: Common Lisp implementation in the Java Virtual Machine
+Homepage: https://abcl.org/
+Description-md5: a169e3915e5283abf74e684386ac1bf4
+Section: lisp
+Priority: optional
+Filename: pool/main/a/abcl/abcl_1.9.2-2_all.deb
+Size: 11067784
+MD5sum: 32a717f17ea6a2c0e421b227792a705a
+SHA256: d5cd238c669336f02d7b4b3a0e71229415d858e828f0954ddf933da72ec20c15
+
+Package: abcm2ps
+Version: 8.14.17-2
+Installed-Size: 528
+Maintainer: Anselm Lingnau <lingnau@debian.org>
+Architecture: amd64
+Depends: libc6 (>= 2.34), libfreetype6 (>= 2.2.1), libglib2.0-0t64 (>= 2.12.0), libpango-1.0-0 (>= 1.22.0), libpangocairo-1.0-0 (>= 1.14.0), libpangoft2-1.0-0 (>= 1.14.0)
+Description: Translates ABC music description files to PostScript
+Homepage: http://moinejf.free.fr/
+Description-md5: aad21fc166f2817ea6a99eace80bde66
+Tag: field::arts, interface::commandline, role::program, scope::utility,
+ use::converting, works-with-format::postscript,
+ works-with::music-notation, works-with::text
+Section: text
+Priority: optional
+Filename: pool/main/a/abcm2ps/abcm2ps_8.14.17-2_amd64.deb
+Size: 222844
+MD5sum: 5e73412da48feaa936dff2e99a426556
+SHA256: 9fcfec2e205c0aff1efa8a90c4fc4bda6ab34d6ff74fa4e7fc6bf4ed4366b91d
+
+Package: abcmidi
+Version: 20250216+ds-1
+Installed-Size: 1014
+Maintainer: Debian Multimedia Maintainers <debian-multimedia@lists.debian.org>
+Architecture: amd64
+Replaces: abcmidi-yaps
+Depends: libc6 (>= 2.34)
+Suggests: abcm2ps, timidity | pmidi, postscript-viewer
+Conflicts: abcmidi-yaps
+Description: converter from ABC to MIDI format and back
+Homepage: https://ifdo.ca/~seymour/runabc/top.html
+Description-md5: 698e90e5569ad6cf07f3d57abc0b5f7a
+Tag: interface::commandline, role::program, scope::utility, sound::midi,
+ use::converting, use::playing, works-with::audio,
+ works-with::music-notation
+Section: sound
+Priority: optional
+Filename: pool/main/a/abcmidi/abcmidi_20250216+ds-1_amd64.deb
+Size: 471952
+MD5sum: a40228b50fb4509860af234506385cd9
+SHA256: 8799ef7eec310ebe9e2582ac4af6fe8b91c2f64068b6835ad299a25b23673c04
+
+Package: abe
+Version: 1.1+dfsg-5
+Installed-Size: 105
+Maintainer: Debian Games Team <pkg-games-devel@lists.alioth.debian.org>
+Architecture: amd64
+Depends: abe-data (= 1.1+dfsg-5), libc6 (>= 2.34), libsdl-mixer1.2 (>= 1.2.12), libsdl1.2debian (>= 1.2.15)
+Description: side-scrolling game named "Abe's Amazing Adventure"
+Homepage: https://abe.sourceforge.net/
+Description-md5: b4ec019e3f9096ddfecc52da6004b162
+Tag: game::arcade, implemented-in::c, interface::graphical, interface::x11,
+ role::program, uitoolkit::sdl, use::entertaining, use::gameplaying,
+ x11::application
+Section: games
+Priority: optional
+Filename: pool/main/a/abe/abe_1.1+dfsg-5_amd64.deb
+Size: 39724
+MD5sum: 6f7edfe7893d9651a2d6cebee16e878c
+SHA256: cd8221698e04d71dc705eb591292aba3b5dc5265870657daad91f652e89b9e24
+
+Package: abe-data
+Source: abe
+Version: 1.1+dfsg-5
+Installed-Size: 4055
+Maintainer: Debian Games Team <pkg-games-devel@lists.alioth.debian.org>
+Architecture: all
+Description: side-scrolling game named "Abe's Amazing Adventure" -- data
+Homepage: https://abe.sourceforge.net/
+Description-md5: 567c8a00faab670558b096d2b6229f5c
+Tag: game::arcade, role::app-data, use::gameplaying
+Section: games
+Priority: optional
+Filename: pool/main/a/abe/abe-data_1.1+dfsg-5_all.deb
+Size: 2868672
+MD5sum: f28c3a56f2754905ee1816129d13df0a
+SHA256: bca77e33245df7627bbcf6f3573573f57e165868a7f63ce550b74e032ac2d4f7
+
+Package: abgate
+Source: abgate (1.2.0-2)
+Version: 1.2.0-2+b1
+Installed-Size: 866
+Maintainer: Debian Multimedia Maintainers <debian-multimedia@lists.debian.org>
+Architecture: amd64
+Provides: lv2-plugin
+Depends: libc6 (>= 2.29), libgcc-s1 (>= 3.0), libqt5core5t64 (>= 5.15.1), libqt5gui5t64 (>= 5.14.1) | libqt5gui5-gles (>= 5.14.1), libqt5widgets5t64 (>= 5.0.2), libstdc++6 (>= 13.1)
+Description: LV2 noise gate plugin
+Homepage: https://abgate.sourceforge.net
+Description-md5: 8ed397bfde5cea8deeeec8e0c72aad99
+Tag: implemented-in::c++, interface::graphical, interface::x11, role::plugin,
+ role::program, uitoolkit::gtk, uitoolkit::qt, use::filtering,
+ works-with::audio, x11::application
+Section: sound
+Priority: optional
+Filename: pool/main/a/abgate/abgate_1.2.0-2+b1_amd64.deb
+Size: 586028
+MD5sum: 3eb4d95e2bd54a5bcf1e371ea8d45ddf
+SHA256: bcdf56bc98b422edf11a733a2f52fc6ad96755e83266eddd139535251bdc2fb4
+
+Package: abi-compliance-checker
+Version: 2.3-3
+Installed-Size: 1313
+Maintainer: Mathieu Malaterre <malat@debian.org>
+Architecture: all
+Depends: build-essential, perl:any
+Recommends: ctags
+Suggests: doc-base, icheck
+Description: tool to compare ABI compatibility of shared C/C++ library versions
+Homepage: https://lvc.github.io/abi-compliance-checker/
+Description-md5: 540b577fa010ac3ef038ebd7b829f7bd
+Tag: devel::testing-qa, implemented-in::perl, role::program, use::checking
+Section: devel
+Priority: optional
+Filename: pool/main/a/abi-compliance-checker/abi-compliance-checker_2.3-3_all.deb
+Size: 190268
+MD5sum: 3d679ce958606d465f43b870d077751b
+SHA256: 60989f8e14cdac296da91f28ce937312c144dc9b118fbaef8d590e0884057337
+
+Package: abi-dumper
+Version: 1.4-1
+Installed-Size: 195
+Maintainer: Mathieu Malaterre <malat@debian.org>
+Architecture: all
+Depends: elfutils, vtable-dumper, perl:any
+Recommends: abi-compliance-checker
+Description: tool to dump ABI of an ELF object containing DWARF debug info
+Homepage: https://github.com/lvc/abi-dumper
+Description-md5: e079a4183505a3a5176b367214e82b03
+Section: devel
+Priority: optional
+Filename: pool/main/a/abi-dumper/abi-dumper_1.4-1_all.deb
+Size: 34944
+MD5sum: 7968caa15182afcda1c73192d57b6dd4
+SHA256: 0c90e471b8e61b3d22ca4ddc11b37643321cbee499cefd030b9421f275c6e637
+
+Package: abi-monitor
+Version: 1.12-2.1
+Installed-Size: 102
+Maintainer: Peter Spiess-Knafl <dev@spiessknafl.at>
+Architecture: all
+Depends: build-essential, wget, curl, libdata-dump-perl, perl:any
+Suggests: cmake, autotools, meson
+Description: monitor ABI of shared libraries
+Homepage: https://github.com/lvc/abi-monitor
+Description-md5: 4daf4cfacc9cbc30e8feb93f3176e18c
+Section: devel
+Priority: optional
+Filename: pool/main/a/abi-monitor/abi-monitor_1.12-2.1_all.deb
+Size: 19928
+MD5sum: c3eb084044ad21d118c9898903a6bd74
+SHA256: 0f476c2eecd40911554eb5411ac6e94c8e89343a68645a53f84364daa8daca89
+
+Package: abi-tracker
+Version: 1.11-1.1
+Installed-Size: 173
+Maintainer: Peter Spiess-Knafl <dev@spiessknafl.at>
+Architecture: all
+Depends: abi-compliance-checker (>= 2.2), abi-dumper (>= 1.1), pkgdiff (>= 1.6.4), rfcdiff (>= 1.41), vtable-dumper (>= 1.1), elfutils, abi-monitor (>= 1.12), perl:any
+Description: visualize ABI changes of a C/C++ library
+Homepage: https://github.com/lvc/abi-tracker
+Description-md5: b3d54c45e5d805d0a1bd4b516d5110fc
+Section: devel
+Priority: optional
+Filename: pool/main/a/abi-tracker/abi-tracker_1.11-1.1_all.deb
+Size: 31620
+MD5sum: c34df471be547108b44a9d533eed4752
+SHA256: 20399122bd3e73b2ed685f3c16c0ec228ab7c62ed5d70cdfe9529909af1a452f
+
+Package: abicheck
+Version: 1.2-10
+Installed-Size: 110
+Maintainer: Phil Wyett <philip.wyett@kathenas.org>
+Architecture: all
+Depends: perl:any
+Description: binary compatibility checking tool
+Multi-Arch: foreign
+Homepage: https://sourceforge.net/projects/abicheck/
+Description-md5: a38281f070a37064c10336aabb05a83f
+Tag: devel::buildtools, devel::lang:c, devel::lang:perl, devel::library,
+ devel::testing-qa, implemented-in::c, implemented-in::perl,
+ interface::commandline, role::devel-lib, role::program, scope::utility,
+ use::checking
+Section: devel
+Priority: optional
+Filename: pool/main/a/abicheck/abicheck_1.2-10_all.deb
+Size: 33048
+MD5sum: 8e13f0886b12c304505ad83a3756331a
+SHA256: 3d31e70b858955bee7beeceb51689aa99379d7ed1d05e58a257692a369dc9db5
+
+Package: abigail-doc
+Source: libabigail
+Version: 2.6-2
+Installed-Size: 572
+Maintainer: Debian GCC Maintainers <debian-gcc@lists.debian.org>
+Architecture: all
+Replaces: libabigail-dev (<< 0.1~20150809)
+Description: ABI Generic Analysis and Instrumentation Library (documentation)
+Homepage: https://sourceware.org/libabigail/
+Description-md5: ad34a6af2ec1314521a675bda766c4a0
+Section: doc
+Priority: optional
+Filename: pool/main/liba/libabigail/abigail-doc_2.6-2_all.deb
+Size: 576444
+MD5sum: d0191b7381125e8e59f1379a23b78d6f
+SHA256: 379317f5b393435aaa4309d4e500f5f8d329ad257e32f1d1d79e652285e5b51f
+
+Package: abigail-tools
+Source: libabigail
+Version: 2.6-2
+Installed-Size: 948
+Maintainer: Debian GCC Maintainers <debian-gcc@lists.debian.org>
+Architecture: amd64
+Replaces: libabigail-tools
+Depends: libabigail5 (= 2.6-2), libc6 (>= 2.34), libgcc-s1 (>= 3.0), libstdc++6 (>= 13.1), python3-git, python3-libarchive-c
+Suggests: cpio, rpm2cpio, abigail-doc
+Description: ABI Generic Analysis and Instrumentation Library (tools)
+Multi-Arch: foreign
+Homepage: https://sourceware.org/libabigail/
+Description-md5: e6981e21cd3ee6bb6496739dae7c4e3b
+Section: devel
+Priority: optional
+Filename: pool/main/liba/libabigail/abigail-tools_2.6-2_amd64.deb
+Size: 629000
+MD5sum: 7f0063fc1157a82f9a47dd91417989a8
+SHA256: fd19090d908327ea475967da89d8ceb2cefcc78e8308e91d11eaea25822ba4a1
+
+Package: abisip-find
+Source: osmo-bsc
+Version: 1.13.0-2
+Installed-Size: 40
+Maintainer: Debian Mobcom Maintainers <Debian-mobcom-maintainers@lists.alioth.debian.org>
+Architecture: amd64
+Depends: libc6 (>= 2.34), libosmocore22 (>= 1.10.0), libosmogsm20 (>= 1.10.0), libtalloc2 (>= 2.0.4~git20101213)
+Conflicts: osmocom-ipaccess-utils
+Description: Command line utility to find ip.access compatible BTS
+Multi-Arch: foreign
+Homepage: https://osmocom.org/projects/osmobsc
+Description-md5: 35c85a7533e37c8494e4c2cc5ec403e6
+Section: net
+Priority: optional
+Filename: pool/main/o/osmo-bsc/abisip-find_1.13.0-2_amd64.deb
+Size: 9872
+MD5sum: 6f33cfcd611b8bc204ab038260879573
+SHA256: c670de00b6da5d49a2f2a681e117c5d11277cff3451419a77579c05960116835
+
+Package: abiword
+Version: 3.0.6~dfsg-1
+Installed-Size: 3574
+Maintainer: Jonas Smedegaard <dr@jones.dk>
+Architecture: amd64
+Depends: abiword-common (>= 3.0.6~dfsg-1), fonts-urw-base35 (>= 20200910-2~) | gsfonts, libabiword-3.0 (>= 3.0.6~dfsg), libc6 (>= 2.38), libgcc-s1 (>= 3.0), libgcrypt20 (>= 1.11.0), libglib2.0-0t64 (>= 2.12.0), libgoffice-0.10-10t64 (>= 0.10.2), libgsf-1-114 (>= 1.14.9), libjpeg62-turbo (>= 1.3.1), libots0 (>= 0.5.0), libpng16-16t64 (>= 1.6.2), librdf0t64 (>= 1.0.17), libreadline8t64 (>= 6.0), librevenge-0.0-0, libstdc++6 (>= 14), libtidy58 (>= 1:5.2.0), libwmf-0.2-7 (>= 0.2.12), libwmflite-0.2-7 (>= 0.2.12), libwpd-0.10-10, libwpg-0.3-3, libxml2 (>= 2.7.4), zlib1g (>= 1:1.1.4)
+Recommends: abiword-plugin-grammar, aspell-en | aspell-dictionary, fonts-liberation, poppler-utils
+Description: efficient, featureful word processor with collaboration
+Homepage: https://gitlab.gnome.org/World/AbiWord
+Description-md5: 30063e6f0ad54b0bc4811f0becf40355
+Tag: implemented-in::c++, interface::graphical, interface::x11,
+ role::program, scope::application, uitoolkit::gtk, use::editing,
+ use::text-formatting, works-with-format::html, works-with-format::tex,
+ works-with::text, x11::application
+Section: editors
+Priority: optional
+Filename: pool/main/a/abiword/abiword_3.0.6~dfsg-1_amd64.deb
+Size: 946980
+MD5sum: d2f2c3cbdc96aedbbb7aa9947c61546a
+SHA256: ee1a7508971aa5de9a8548866915a5f421e8ce9b1c31dc2fcf2ccaaba4900983
+
+Package: abiword-common
+Source: abiword
+Version: 3.0.6~dfsg-1
+Installed-Size: 11162
+Maintainer: Jonas Smedegaard <dr@jones.dk>
+Architecture: all
+Description: efficient, featureful word processor with collaboration -- common files
+Multi-Arch: foreign
+Homepage: https://gitlab.gnome.org/World/AbiWord
+Description-md5: 168081fc8391dc5eb8f29d63bb588273
+Tag: interface::graphical, interface::x11, role::app-data, role::program,
+ uitoolkit::gtk, use::editing, use::text-formatting,
+ works-with-format::html, works-with-format::tex, works-with::text,
+ x11::application
+Section: editors
+Priority: optional
+Filename: pool/main/a/abiword/abiword-common_3.0.6~dfsg-1_all.deb
+Size: 1658008
+MD5sum: 6615a18f16b32aacc871712b5ca135b6
+SHA256: 9068ef620d42f7d1863fd7c4760ea03b2019e6b7fa0386b0f6ac3bf25bc89d5f
+
+Package: abiword-plugin-grammar
+Source: abiword
+Version: 3.0.6~dfsg-1
+Installed-Size: 73
+Maintainer: Jonas Smedegaard <dr@jones.dk>
+Architecture: amd64
+Depends: abiword (= 3.0.6~dfsg-1), libabiword-3.0 (>= 3.0.6~dfsg), libc6 (>= 2.32), libgcc-s1 (>= 3.0), libglib2.0-0t64 (>= 2.12.0), liblink-grammar5t64 (>= 5.12.5~dfsg), libstdc++6 (>= 5.2)
+Enhances: abiword
+Description: grammar checking plugin for AbiWord
+Multi-Arch: same
+Homepage: https://gitlab.gnome.org/World/AbiWord
+Description-md5: 1501ee0849f0b04532649cc33398cac2
+Tag: implemented-in::c++, interface::graphical, interface::x11, role::plugin,
+ role::program, uitoolkit::gtk, use::checking, works-with::file,
+ works-with::text, x11::application
+Section: editors
+Priority: optional
+Filename: pool/main/a/abiword/abiword-plugin-grammar_3.0.6~dfsg-1_amd64.deb
+Size: 21416
+MD5sum: ab8b80ac160392369190271f0e8a2d24
+SHA256: 13beb7781f69968f1e3827f22cb2d6264d01c2c8b37984f16f01b64f3cb72cd4
+
+Package: ableton-link-dev
+Source: ableton-link
+Version: 3.1.2+dfsg-1
+Installed-Size: 476
+Maintainer: Debian Multimedia Maintainers <debian-multimedia@lists.debian.org>
+Architecture: all
+Depends: libasio-dev
+Description: synchronizes musical applications on multiple devices - development
+Multi-Arch: foreign
+Homepage: https://www.ableton.com/en/link/
+Description-md5: 44668d761ce8b5a618686561d8ec307d
+Section: sound
+Priority: optional
+Filename: pool/main/a/ableton-link/ableton-link-dev_3.1.2+dfsg-1_all.deb
+Size: 72252
+MD5sum: c99513d1826bd5187e64de444526d63c
+SHA256: 5caad568d97a2a2e2ed45d36e9398b8568d32dd75f644dbb3c901a7b4a82281b
+
+Package: ableton-link-utils
+Source: ableton-link
+Version: 3.1.2+dfsg-1
+Installed-Size: 270
+Maintainer: Debian Multimedia Maintainers <debian-multimedia@lists.debian.org>
+Architecture: amd64
+Depends: libc6 (>= 2.38), libgcc-s1 (>= 3.0), libjack-jackd2-0 (>= 1.9.10+20150825) | libjack-0.125, libstdc++6 (>= 13.1)
+Description: synchronizes musical applications on multiple devices - cmdline utils
+Homepage: https://www.ableton.com/en/link/
+Description-md5: 1a38e500479d5b377a73daed2d07c5d1
+Section: sound
+Priority: optional
+Filename: pool/main/a/ableton-link/ableton-link-utils_3.1.2+dfsg-1_amd64.deb
+Size: 95816
+MD5sum: f59552e8351237246a7721048c3ba803
+SHA256: ff1208ea7174292435949b7326a310340961c35361414686181c353643e8e83a
+
+Package: abntex
+Version: 0.9.beta2-2
+Installed-Size: 535
+Maintainer: Debian QA Group <packages@qa.debian.org>
+Architecture: all
+Depends: texlive-fonts-recommended, texlive-lang-portuguese, texlive-latex-recommended
+Description: LaTeX class for writing documents in ABNT standard
+Multi-Arch: foreign
+Homepage: https://sourceforge.net/projects/abntex/
+Description-md5: f24f06318565f68622fece1a9de7960d
+Tag: role::app-data, works-with-format::tex, works-with::text
+Section: tex
+Priority: optional
+Filename: pool/main/a/abntex/abntex_0.9.beta2-2_all.deb
+Size: 207556
+MD5sum: 32769a76e14019242911de0a2e2c7f1e
+SHA256: 805303093c06e3a48c2c1d41a173266cf6f13a0f94ce8711e02103bcdf52789f
+
+Package: abook
+Source: abook (0.6.1-3)
+Version: 0.6.1-3+b1
+Installed-Size: 279
+Maintainer: Rhonda D'Vine <rhonda@debian.org>
+Architecture: amd64
+Depends: libc6 (>= 2.34), libncursesw6 (>= 6), libreadline8t64 (>= 6.0), libtinfo6 (>= 6), debconf (>= 0.5) | debconf-2.0
+Enhances: mutt
+Description: text-based ncurses address book application
+Homepage: http://abook.sourceforge.net/
+Description-md5: b3df98dd5a16801ef603bb31eff45bf6
+Tag: implemented-in::c, interface::text-mode, role::program,
+ scope::application, uitoolkit::ncurses, use::organizing,
+ works-with::pim
+Section: mail
+Priority: optional
+Filename: pool/main/a/abook/abook_0.6.1-3+b1_amd64.deb
+Size: 85464
+MD5sum: 821098a046e88823dc90e12d17fa71ba
+SHA256: 65ff42ce3a6915e738bec1994f9231eb6e0cb0d3ae291f4476b7a3e6e22ad51c
+
+Package: abootimg
+Version: 0.6-2
+Installed-Size: 43
+Maintainer: Heiko Stuebner <mmind@debian.org>
+Architecture: amd64
+Depends: libblkid1 (>= 2.16), libc6 (>= 2.34)
+Description: Tool to read/write/update android boot images
+Homepage: https://github.com/ggrandou/abootimg
+Description-md5: 44be41a806690df16e9af0e9fe965a7a
+Tag: admin::boot, implemented-in::c, role::program, scope::utility
+Section: admin
+Priority: optional
+Filename: pool/main/a/abootimg/abootimg_0.6-2_amd64.deb
+Size: 14936
+MD5sum: 888eb2c560dc2f379e9c79653734f224
+SHA256: 8a49ddeff14dcc9cf509b83a6b943ae462b6506a3157c6dd29d72c7939662f10
+
+Package: abpoa
+Source: abpoa (1.5.3-1)
+Version: 1.5.3-1+b4
+Installed-Size: 1770
+Maintainer: Debian Med Packaging Team <debian-med-packaging@lists.alioth.debian.org>
+Architecture: amd64
+Depends: libc6 (>= 2.34), zlib1g (>= 1:1.1.4), graphviz
+Description: adaptive banded Partial Order Alignment
+Homepage: https://github.com/yangao07/abPOA
+Built-Using: simde (= 0.8.2-3)
+Description-md5: 70ec4025d1f287e148b1444fbf9ee5e2
+Section: science
+Priority: optional
+Filename: pool/main/a/abpoa/abpoa_1.5.3-1+b4_amd64.deb
+Size: 299032
+MD5sum: 5f4594a2ee6331232a4a9ade3b4265b7
+SHA256: cdeb6b264324dd3be071267dcf7a339277eaecf9f3491befce3f7c499f42e3c4
+
+Package: abr2gbr
+Version: 1:1.0.2-7
+Installed-Size: 29
+Maintainer: Debian QA Group <packages@qa.debian.org>
+Architecture: amd64
+Depends: libc6 (>= 2.34), libglib2.0-0t64 (>= 2.24.0)
+Description: Converts PhotoShop brushes to GIMP
+Homepage: https://www.sunnyspot.org/gimp/tools.html
+Description-md5: 19edd2d5c033d3a49c4fcf4b17cbdcf2
+Tag: implemented-in::c, interface::commandline, role::program,
+ scope::utility, use::converting
+Section: graphics
+Priority: optional
+Filename: pool/main/a/abr2gbr/abr2gbr_1.0.2-7_amd64.deb
+Size: 7288
+MD5sum: 8e4596776f24bc53ecf7d0ea2d80e209
+SHA256: 1f784b39fd9a81737033a5db679a3b90bfa839594ab3e15aac98759b7db6f963
+
+Package: abs-guide
+Version: 10-4
+Installed-Size: 4473
+Maintainer: Sandro Tosi <morph@debian.org>
+Architecture: all
+Recommends: lynx | www-browser
+Description: The Advanced Bash-Scripting Guide
+Multi-Arch: foreign
+Homepage: https://www.tldp.org/LDP/abs/html/
+Description-md5: c70e528b8b624e5738bdbd1b89e8b349
+Tag: devel::doc, devel::examples, made-of::html, role::documentation
+Section: doc
+Priority: optional
+Filename: pool/main/a/abs-guide/abs-guide_10-4_all.deb
+Size: 1072328
+MD5sum: 9e632eecf03c7a0a19d604b76d3c363a
+SHA256: 2432950da65e559b986f593c09a6d0dd6bc9f3bea83fa115774791066108ecd9
+
+Package: abw2epub
+Source: writerperfect
+Version: 0.9.6-3
+Installed-Size: 104
+Maintainer: Rene Engelhard <rene@debian.org>
+Architecture: amd64
+Depends: libabw-0.1-1, libc6 (>= 2.32), libepubgen-0.1-1, libgcc-s1 (>= 3.0), librevenge-0.0-0, libstdc++6 (>= 5.2)
+Description: AbiWord to EPUB format converter
+Description-md5: fcdfd330c29e5a8627763523a6ba2b1d
+Section: utils
+Priority: optional
+Filename: pool/main/w/writerperfect/abw2epub_0.9.6-3_amd64.deb
+Size: 56392
+MD5sum: e56893f704dff70924be13c17fe4c017
+SHA256: 9baef3e3f1c05afa8ab6558b8f3cf833031d602da3fe5ae8ad308f7c641114a1
+
+Package: abw2odt
+Source: writerperfect
+Version: 0.9.6-3
+Installed-Size: 109
+Maintainer: Rene Engelhard <rene@debian.org>
+Architecture: amd64
+Depends: libabw-0.1-1, libc6 (>= 2.32), libgcc-s1 (>= 3.0), libodfgen-0.1-1, librevenge-0.0-0, libstdc++6 (>= 5.2)
+Description: AbiWord to OpenDocument converter
+Description-md5: eb8748197979fbd3dcac57ef7fa2a19c
+Section: utils
+Priority: optional
+Filename: pool/main/w/writerperfect/abw2odt_0.9.6-3_amd64.deb
+Size: 56112
+MD5sum: 1fa7542ba72276542d6ad1f02e24644a
+SHA256: 14132cd487f0b6843708e960a933248ce0546802ea1f6c7fde703f009e84de47
+
+Package: abx
+Version: 0.1-0.1
+Installed-Size: 60
+Maintainer: Chow Loong Jin <hyperair@debian.org>
+Architecture: amd64
+Depends: libc6 (>= 2.34), libglib2.0-0t64 (>= 2.32.0), libgtk-3-0t64 (>= 3.9.12), libportaudio2 (>= 19+svn20101113), libsndfile1 (>= 1.0.20)
+Description: audio ABX testing software
+Homepage: https://phintsan.kapsi.fi/abx.html
+Description-md5: e969fd55e2a101d9afc1d6bb3f5df816
+Tag: uitoolkit::gtk
+Section: sound
+Priority: optional
+Filename: pool/main/a/abx/abx_0.1-0.1_amd64.deb
+Size: 20844
+MD5sum: 59400ce41e1a9a1ff08f21252642117a
+SHA256: 0b7c42db3c62768f3b13b82071f018571d17e732166653e0aaf5963d081f5934
+
+Package: abyss
+Source: abyss (2.3.10-1)
+Version: 2.3.10-1+b1
+Installed-Size: 10021
+Maintainer: Debian Med Packaging Team <debian-med-packaging@lists.alioth.debian.org>
+Architecture: amd64
+Depends: make, libc6 (>= 2.38), libgcc-s1 (>= 3.0), libgomp1 (>= 4.9), libopenmpi40 (>= 5.0.6), libsqlite3-0 (>= 3.5.9), libstdc++6 (>= 14), perl:any, bsdextrautils, openmpi-common, openmpi-bin
+Description: de novo, parallel, sequence assembler for short reads
+Homepage: https://github.com/bcgsc/abyss
+Description-md5: 7c736de2ab206e6ade42c9f95ff44b4a
+Tag: field::biology, implemented-in::c, interface::commandline, role::program
+Section: science
+Priority: optional
+Filename: pool/main/a/abyss/abyss_2.3.10-1+b1_amd64.deb
+Size: 3324444
+MD5sum: b80e5bb6baa42fb2b47046cf31d2f9b9
+SHA256: 11b8351069431facb5670ca135e462f2ab0ebe8618e805938782757b556ed898
+
+Package: accel-config
+Version: 4.1.8-1
+Installed-Size: 151
+Maintainer: Colin Ian King <colin.i.king@gmail.com>
+Architecture: amd64
+Depends: libaccel-config1 (>= 4.1.8), libc6 (>= 2.38), libjson-c5 (>= 0.15)
+Description: utility for configuring the DSA subsystem
+Homepage: https://github.com/intel/idxd-config
+Description-md5: 500ce17fea823aba5a2c41a80f2349e8
+Section: misc
+Priority: optional
+Filename: pool/main/a/accel-config/accel-config_4.1.8-1_amd64.deb
+Size: 54064
+MD5sum: 3dd2016f630d64034ff671c649c93538
+SHA256: a82b15ca8cb7ea9bc6dd7498a12062138a20f22e3b28c558cd7aa8baf1cca314
+
+Package: accel-config-test
+Source: accel-config
+Version: 4.1.8-1
+Installed-Size: 208
+Maintainer: Colin Ian King <colin.i.king@gmail.com>
+Architecture: amd64
+Depends: libaccel-config1 (>= 4.1.8), libc6 (>= 2.38), libssl3t64 (>= 3.0.0), zlib1g (>= 1:1.1.4)
+Description: utility to test the DSA subsystem
+Homepage: https://github.com/intel/idxd-config
+Description-md5: 391bbf352ef1a3177bf7dc644fe81963
+Section: misc
+Priority: optional
+Filename: pool/main/a/accel-config/accel-config-test_4.1.8-1_amd64.deb
+Size: 54292
+MD5sum: 419e5a05d074baff85492d76eab3d8a4
+SHA256: 96db6307568b83b73e85adba4502f94da3d561e799cab4148d8307e123556f68
+
+Package: accerciser
+Version: 3.46.2-3
+Installed-Size: 4830
+Maintainer: Debian Accessibility Team <pkg-a11y-devel@alioth-lists.debian.net>
+Architecture: all
+Depends: gir1.2-atk-1.0, gir1.2-gdkpixbuf-2.0, gir1.2-glib-2.0, gir1.2-gtk-3.0, gir1.2-pango-1.0, gir1.2-rsvg-2.0, gir1.2-wnck-3.0, ipython3, python3-cairo, python3-gi-cairo, python3-pyatspi, dconf-gsettings-backend | gsettings-backend, python3:any
+Description: interactive Python accessibility explorer for the GNOME desktop
+Multi-Arch: foreign
+Homepage: https://wiki.gnome.org/Apps/Accerciser
+Description-md5: 7806dc55e95ea2b46c6c1541f59644ce
+Tag: implemented-in::python, role::program
+Section: gnome
+Priority: optional
+Filename: pool/main/a/accerciser/accerciser_3.46.2-3_all.deb
+Size: 1672552
+MD5sum: 006f394e60a23ae59f14bca114ea551b
+SHA256: 29717dd0288131c041b5665f45be62f1d377dfe7d899e4edd7e77dac3b700b1f
+
+Package: accounts-qml-module-doc
+Source: accounts-qml-module
+Version: 0.7+git20231028.05e79eb-6
+Installed-Size: 144
+Maintainer: Debian UBports Team <team+ubports@tracker.debian.org>
+Architecture: all
+Description: Online Accounts QML - documentation
+Multi-Arch: foreign
+Homepage: https://gitlab.com/accounts-sso/accounts-qml-module
+Description-md5: b9eeae034d44338b69933568ce905272
+Section: doc
+Priority: optional
+Filename: pool/main/a/accounts-qml-module/accounts-qml-module-doc_0.7+git20231028.05e79eb-6_all.deb
+Size: 19464
+MD5sum: 680fb2d5bdf7ea4af7fa073179a132c5
+SHA256: 1bc140111f54c1e988190fedefe372262c55669629263af5bd6d9ae196c6a6ce
+
+Package: accountsservice
+Version: 23.13.9-7
+Installed-Size: 675
+Maintainer: Debian freedesktop.org maintainers <pkg-freedesktop-maintainers@lists.alioth.debian.org>
+Architecture: amd64
+Depends: default-dbus-system-bus | dbus-system-bus, libaccountsservice0 (= 23.13.9-7), libc6 (>= 2.34), libglib2.0-0t64 (>= 2.80.0), libpolkit-gobject-1-0 (>= 0.99)
+Recommends: default-logind | logind, polkitd
+Suggests: gnome-control-center
+Description: query and manipulate user account information
+Homepage: https://www.freedesktop.org/wiki/Software/AccountsService/
+Description-md5: 8aeed0a03c7cd494f0c4b8d977483d7e
+Tag: admin::configuring, admin::user-management, implemented-in::c,
+ interface::daemon, protocol::TODO, role::program
+Section: admin
+Priority: optional
+Filename: pool/main/a/accountsservice/accountsservice_23.13.9-7_amd64.deb
+Size: 90396
+MD5sum: 99ced12fd59701c4e206e4230f0be5fc
+SHA256: f63a8ee4a1c2b759637d0d0826da5feffd561a38627ef066b330db533761a221
+
+Package: accountwizard
+Source: kmail-account-wizard
+Version: 4:24.12.3-1+deb13u1
+Installed-Size: 817
+Maintainer: Debian Qt/KDE Maintainers <debian-qt-kde@lists.debian.org>
+Architecture: amd64
+Depends: qml6-module-org-kde-kirigami, qml6-module-org-kde-kirigamiaddons-components, qml6-module-org-kde-kirigamiaddons-formcard, qml6-module-qtquick, qml6-module-qtquick-controls, qml6-module-qtquick-layouts, qml6-module-qtquick-templates, libc6 (>= 2.34), libgcc-s1 (>= 3.0), libkf6configcore6 (>= 6.0.0), libkf6configwidgets6 (>= 6.3.0), libkf6coreaddons6 (>= 6.0.0), libkf6crash6 (>= 6.6.0~), libkf6dbusaddons6 (>= 6.6.0~), libkf6i18n6 (>= 6.6.0~), libkf6i18nqml6 (>= 6.8.0), libkf6iconthemes6 (>= 6.6.0~), libkpim6akonadicore6 (>= 4:24.12.3), libkpim6akonadicore6-24.12, libkpim6identitymanagementcore6 (>= 24.12.3), libkpim6identitymanagementcore6-24.12, libkpim6mailtransport6 (>= 24.12.3), libkpim6mailtransport6-24.12, libkpim6mime6 (>= 24.12.3), libkpim6mime6-24.12, libqt6core6t64 (>= 6.8.2), libqt6dbus6 (>= 6.7.0~), libqt6gui6 (>= 6.7.0~), libqt6network6 (>= 6.7.0~), libqt6qml6 (>= 6.7.0~), libqt6widgets6 (>= 6.7.0~), libqt6xml6 (>= 6.7.0~), libstdc++6 (>= 5)
+Description: wizard for KDE PIM applications account setup
+Homepage: https://invent.kde.org/pim/kmail-account-wizard
+Description-md5: 3054aee4289842adfd3e08c353313de1
+Tag: uitoolkit::qt
+Section: utils
+Priority: optional
+Filename: pool/main/k/kmail-account-wizard/accountwizard_24.12.3-1+deb13u1_amd64.deb
+Size: 159548
+MD5sum: 7b33fe802d013f818b4e88f0685c4e9b
+SHA256: 8f873ab39e832def10982e99892c9e0508073555cb67f56c2207007acbfac734
+
+Package: acct
+Version: 6.6.4-8
+Installed-Size: 346
+Maintainer: Debian Security Tools <team+pkg-security@tracker.debian.org>
+Architecture: amd64
+Depends: libc6 (>= 2.38), lsb-base
+Pre-Depends: init-system-helpers (>= 1.54~)
+Recommends: wtmpdb
+Description: GNU Accounting utilities for process and login accounting
+Homepage: https://www.gnu.org/software/acct/
+Description-md5: a8f7cb7549ff65cf52109256666a48dd
+Tag: admin::accounting, admin::user-management, interface::daemon,
+ role::program, suite::gnu, use::monitor, use::storing, use::viewing,
+ works-with::logfile, works-with::software:running
+Section: admin
+Priority: optional
+Filename: pool/main/a/acct/acct_6.6.4-8_amd64.deb
+Size: 102204
+MD5sum: 378f736c68fcbcb7a7a5ffc1e76ae2a6
+SHA256: ba85c12dacb2338444a4e7179f4866ecab412ad57063ccc9cf38ed69eaff48de
+
+Package: ace
+Source: golang-github-yosssi-ace (0.0.5-3.1)
+Version: 0.0.5-3.1+b23
+Installed-Size: 2498
+Maintainer: Debian Go Packaging Team <pkg-go-maintainers@lists.alioth.debian.org>
+Architecture: amd64
+Suggests: golang-github-yosssi-ace-dev
+Conflicts: libace-perl
+Description: HTML template engine for Go (command-line tool)
+Homepage: https://github.com/yosssi/ace
+Built-Using: golang-1.24 (= 1.24.4-1), golang-github-yosssi-gohtml (= 0.0~git20180130.97fbf36-2), golang-golang-x-net (= 1:0.27.0-2)
+Description-md5: fcbd00026ded79e6c62f3bec35612f8f
+Section: text
+Priority: optional
+Filename: pool/main/g/golang-github-yosssi-ace/ace_0.0.5-3.1+b23_amd64.deb
+Size: 856932
+MD5sum: 00ee621568b34abc9e6e386ef970e90f
+SHA256: 887e08e1981f0476607883d1ff2d9062a68a428b8ce690e6b62f672055cb15d5
+
+Package: ace-gperf
+Source: ace (8.0.2+dfsg-2)
+Version: 8.0.2+dfsg-2+b1
+Installed-Size: 143
+Maintainer: Debian ACE maintainers <team+ace@tracker.debian.org>
+Architecture: amd64
+Depends: libace-8.0.2 (>= 8.0.2+dfsg), libc6 (>= 2.38), libgcc-s1 (>= 3.0), libstdc++6 (>= 5)
+Description: ACE perfect hash function generator
+Homepage: https://www.dre.vanderbilt.edu/~schmidt/ACE.html
+Description-md5: d2820ae34bb525c6060ea2b7be2a7746
+Tag: role::program
+Section: devel
+Priority: optional
+Filename: pool/main/a/ace/ace-gperf_8.0.2+dfsg-2+b1_amd64.deb
+Size: 59804
+MD5sum: 764db734610aeda320382606138cebe7
+SHA256: 4fa05ea6352c311b3b46765a63e6b668af62f1d3044e12c965db4a7d79835918
+
+Package: ace-netsvcs
+Source: ace (8.0.2+dfsg-2)
+Version: 8.0.2+dfsg-2+b1
+Installed-Size: 94
+Maintainer: Debian ACE maintainers <team+ace@tracker.debian.org>
+Architecture: amd64
+Depends: libace-8.0.2 (>= 8.0.2+dfsg), libc6 (>= 2.34), libgcc-s1 (>= 3.0), libnetsvcs-8.0.2 (>= 8.0.2+dfsg), libstdc++6 (>= 5)
+Description: ACE network service implementations
+Homepage: https://www.dre.vanderbilt.edu/~schmidt/ACE.html
+Description-md5: a0f85c6269f694a60515cd03bb0a69c6
+Section: devel
+Priority: optional
+Filename: pool/main/a/ace/ace-netsvcs_8.0.2+dfsg-2+b1_amd64.deb
+Size: 24056
+MD5sum: f11ffe832a2d0f7b0aec2d375f9b64a4
+SHA256: 239fa2f38d2250104defaa264cdfeaed542187bd3ee970083b3f9febfb16e046
+
+Package: ace-of-penguins
+Version: 1.5~rc2-6
+Installed-Size: 718
+Maintainer: Debian Games Team <pkg-games-devel@lists.alioth.debian.org>
+Architecture: amd64
+Depends: libc6 (>= 2.34), libpng16-16t64 (>= 1.6.2), libx11-6
+Recommends: xfonts-100dpi
+Description: penguin-themed solitaire games
+Homepage: http://www.delorie.com/store/ace/
+Description-md5: d82a08d5d97db2f18fe09492f4031054
+Tag: game::board, game::card, game::puzzle, interface::graphical,
+ interface::x11, role::program, uitoolkit::xlib, use::gameplaying,
+ x11::application
+Section: games
+Priority: optional
+Filename: pool/main/a/ace-of-penguins/ace-of-penguins_1.5~rc2-6_amd64.deb
+Size: 206796
+MD5sum: 4a4413c3bf5b874f3272214de64e4686
+SHA256: 3b2ba5fb19d95d4cf174e3868c8ac620ee2dc9237f11ab2349df3e680737bcf1
+
+Package: acetoneiso
+Version: 2.4-6
+Installed-Size: 1721
+Maintainer: Sven Geuer <sge@debian.org>
+Architecture: amd64
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.0), libqt5core5t64 (>= 5.15.1), libqt5dbus5t64 (>= 5.14.1), libqt5gui5t64 (>= 5.11.0~rc1) | libqt5gui5-gles (>= 5.11.0~rc1), libqt5widgets5t64 (>= 5.14.1), libstdc++6 (>= 13.1)
+Recommends: cdrdao, cue2toc, fuseiso, genisoimage, gnupg, gpg-agent, growisofs, wodim, xorriso
+Suggests: 7zip, 7zip-rar, aria2, ciso, ffmpeg, mencoder, nautilus | konqueror | thunar | dolphin, unrar, yt-dlp
+Description: feature-rich application to mount and manage CD and DVD images
+Homepage: https://sourceforge.net/projects/acetoneiso/
+Description-md5: e08d195f1b4e97a80c19fd915b777b7f
+Tag: hardware::storage:cd, hardware::storage:dvd, implemented-in::c++,
+ interface::graphical, interface::x11, role::program,
+ scope::application, uitoolkit::qt, use::converting,
+ works-with-format::iso9660, x11::application
+Section: otherosfs
+Priority: optional
+Filename: pool/main/a/acetoneiso/acetoneiso_2.4-6_amd64.deb
+Size: 974580
+MD5sum: 8d6c2baf836db8e9adeb7e2b4072af89
+SHA256: 55067f83452175a27b23eff0b7c71fa9d19e4d11332917233130607289e3a1bd
+
+Package: acheck
+Version: 0.5.13
+Installed-Size: 122
+Maintainer: Paulo Henrique de Lima Santana (phls) <phls@debian.org>
+Architecture: all
+Depends: perl:any, acheck-rules, libconfig-general-perl, libterm-size-perl
+Recommends: libtext-aspell-perl, liblocale-gettext-perl
+Suggests: libterm-readline-gnu-perl | libterm-readline-perl-perl
+Description: Check common localisation mistakes
+Description-md5: a2145f860ebbe06fd97fdf6d0a8fb78a
+Tag: devel::i18n, implemented-in::perl, interface::commandline,
+ role::program, scope::utility, use::checking
+Section: text
+Priority: optional
+Filename: pool/main/a/acheck/acheck_0.5.13_all.deb
+Size: 34248
+MD5sum: 221fd770d7c513a8e45c3bd2f5beb405
+SHA256: d221b743473f0bbf4356a00a6f24ba2a95e39c4ff7dabbf2b000e4c7a097a0ef
+
+Package: acheck-rules
+Version: 0.3.6
+Installed-Size: 31
+Maintainer: Debian QA Group <packages@qa.debian.org>
+Architecture: all
+Recommends: acheck
+Description: Basic rules for acheck
+Multi-Arch: foreign
+Description-md5: 312e0176f18a51e42fb2de4e4eb3d6b3
+Tag: devel::i18n, interface::commandline, made-of::dictionary,
+ role::app-data, role::program, use::checking
+Section: text
+Priority: optional
+Filename: pool/main/a/acheck-rules/acheck-rules_0.3.6_all.deb
+Size: 10668
+MD5sum: 8f438c78dc99ce02bc1741e1489ba317
+SHA256: f92e5608bfe371855beea42cc6e6c4abe4d4a0a854c5cfb6ba398c9aa791ac87
+
+Package: achilles
+Version: 2-13
+Installed-Size: 100
+Maintainer: Debian QA Group <packages@qa.debian.org>
+Architecture: amd64
+Depends: libc6 (>= 2.38), libgcc-s1 (>= 3.0), libgl1, libglu1-mesa | libglu1, libpng16-16t64 (>= 1.6.2), libsdl1.2debian (>= 1.2.15), libstdc++6 (>= 13.1)
+Description: Artificial life and evolution simulator
+Homepage: http://achilles.sourceforge.net/
+Description-md5: f24de86dfab761c7d9e320c7d10cfa24
+Tag: field::biology, game::toys, interface::graphical, interface::x11,
+ role::program, uitoolkit::sdl, use::learning, use::simulating,
+ x11::application
+Section: science
+Priority: optional
+Filename: pool/main/a/achilles/achilles_2-13_amd64.deb
+Size: 32720
+MD5sum: edbe75c8d691c299089fd30abda2a566
+SHA256: 7d04bdb411086e4d4c95f6072ae57e2cc09373c24cf7a109e504c4b2f4ae22ff
+
+Package: ack
+Version: 3.8.1-1
+Installed-Size: 230
+Maintainer: Debian Perl Group <pkg-perl-maintainers@lists.alioth.debian.org>
+Architecture: all
+Replaces: ack-grep (<= 2.14-5~)
+Provides: ack-grep
+Depends: libfile-next-perl (>= 1.18), perl:any
+Breaks: ack-grep (<= 2.14-5~)
+Description: grep-like program specifically for large source trees
+Homepage: https://beyondgrep.com/
+Description-md5: e50a48f3af6e02593eb6155b28aaed6e
+Tag: implemented-in::perl, interface::commandline, role::program,
+ scope::utility, use::searching, works-with-format::plaintext,
+ works-with::software:source, works-with::text
+Section: utils
+Priority: optional
+Filename: pool/main/a/ack/ack_3.8.1-1_all.deb
+Size: 73900
+MD5sum: 4e9cbf29c26a5f0a1ba1198cb9d0d17e
+SHA256: aeafa2b66e51e1ff7fa5747a6e4e51198e506cf51b03fceb09908f76aee0da72
+
+Package: acl
+Source: acl (2.3.2-2)
+Version: 2.3.2-2+b1
+Installed-Size: 231
+Maintainer: Guillem Jover <guillem@debian.org>
+Architecture: amd64
+Depends: libacl1 (= 2.3.2-2+b1), libc6 (>= 2.38)
+Description: access control list - utilities
+Multi-Arch: foreign
+Homepage: https://savannah.nongnu.org/projects/acl/
+Description-md5: b83fc53f6059dbeb88f11752e70968e7
+Tag: admin::user-management, implemented-in::c, interface::commandline,
+ role::program, scope::utility, use::configuring, works-with::file
+Section: utils
+Priority: optional
+Filename: pool/main/a/acl/acl_2.3.2-2+b1_amd64.deb
+Size: 64412
+MD5sum: 749994ef354b6b48da46ea53e98461ed
+SHA256: fa89b05576c590211c8e8965761fc76b830e3eeb3dd100ac59c8440f11ea18fd
+
+Package: acl2
+Version: 8.6+dfsg-2
+Installed-Size: 561661
+Maintainer: Camm Maguire <camm@debian.org>
+Architecture: amd64
+Depends: libc6 (>= 2.38), libedit2 (>= 2.11-20080614-0), libgmp10 (>= 2:6.3.0+dfsg), libtirpc3t64 (>= 1.0.2), libx11-6
+Recommends: acl2-source, acl2-books
+Suggests: elpa-acl2
+Description: Computational Logic for Applicative Common Lisp: main binary
+Homepage: https://www.cs.utexas.edu/users/moore/acl2/
+Description-md5: 11f9e97229e3c77927e661525096d127
+Tag: devel::interpreter, devel::lang:lisp, field::mathematics,
+ implemented-in::lisp, interface::commandline, interface::text-mode,
+ role::program, scope::utility, uitoolkit::ncurses,
+ works-with::software:source
+Section: math
+Priority: optional
+Filename: pool/main/a/acl2/acl2_8.6+dfsg-2_amd64.deb
+Size: 36900528
+MD5sum: 8f706d392d10cc2b5a1e9b2153f05f7a
+SHA256: be4a70ed6f9b6d5e11b7e0ce61c7fe594884cb84b176413e25ea91be74a2a225
+
+Package: acl2-books
+Source: acl2
+Version: 8.6+dfsg-2
+Installed-Size: 3860992
+Maintainer: Camm Maguire <camm@debian.org>
+Architecture: amd64
+Replaces: acl2 (<= 2.7-9)
+Depends: acl2 (= 8.6+dfsg-2), acl2-books-certs (= 8.6+dfsg-2), acl2-books-source (= 8.6+dfsg-2)
+Breaks: acl2 (<= 2.7-9)
+Description: Computational Logic for Applicative Common Lisp: compiled libraries
+Homepage: https://www.cs.utexas.edu/users/moore/acl2/
+Description-md5: b254130a33041ec03320e5001226eff7
+Tag: devel::interpreter, devel::lang:lisp, devel::library,
+ field::mathematics, implemented-in::lisp, role::app-data,
+ role::program, works-with::software:source
+Section: math
+Priority: optional
+Filename: pool/main/a/acl2/acl2-books_8.6+dfsg-2_amd64.deb
+Size: 435743480
+MD5sum: acc3edc2a76369f87e89e8c45835ac6f
+SHA256: 50571413aebed25501d94dac71cec404bfed94ee06c69815cddf844f917d84bd
+
+Package: acl2-books-certs
+Source: acl2
+Version: 8.6+dfsg-2
+Installed-Size: 842487
+Maintainer: Camm Maguire <camm@debian.org>
+Architecture: all
+Replaces: acl2 (<= 2.7-9)
+Depends: acl2 (>= 8.6+dfsg-2), tex-common (>= 6.13)
+Breaks: acl2 (<= 2.7-9)
+Description: Computational Logic for Applicative Common Lisp: library certificates
+Homepage: https://www.cs.utexas.edu/users/moore/acl2/
+Description-md5: 6db199e882f251b453acf7d17c15ece3
+Tag: devel::interpreter, devel::lang:lisp, devel::library,
+ field::mathematics, implemented-in::lisp, interface::text-mode,
+ role::app-data, role::devel-lib, role::program, uitoolkit::ncurses,
+ works-with::software:source
+Section: math
+Priority: optional
+Filename: pool/main/a/acl2/acl2-books-certs_8.6+dfsg-2_all.deb
+Size: 221620564
+MD5sum: 5df62738bbaa5969da4978a0a2b48936
+SHA256: bc48519ceaab1c2eb4fb113903fd4c9e764b1d350a46e0aae92d4c23660b14ee
+
+Package: acl2-books-source
+Source: acl2
+Version: 8.6+dfsg-2
+Installed-Size: 249386
+Maintainer: Camm Maguire <camm@debian.org>
+Architecture: all
+Replaces: acl2 (<= 2.7-9)
+Depends: acl2 (>= 8.6+dfsg-2), tex-common (>= 6.13)
+Breaks: acl2 (<= 2.7-9)
+Description: Computational Logic for Applicative Common Lisp: library sources
+Homepage: https://www.cs.utexas.edu/users/moore/acl2/
+Description-md5: 08e659cca46334f8267d3b949c74e9c4
+Tag: devel::interpreter, devel::lang:lisp, implemented-in::lisp,
+ interface::text-mode, role::program, role::source, uitoolkit::ncurses
+Section: math
+Priority: optional
+Filename: pool/main/a/acl2/acl2-books-source_8.6+dfsg-2_all.deb
+Size: 27502672
+MD5sum: b03f4d8b37dfdddddc6584ac4e60bf23
+SHA256: c47faab72415c9048a817c0b65403b5831bcee77d884abda928f42b6f4c80f5c

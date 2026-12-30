@@ -1,0 +1,28 @@
+//! `codex-pkg` — package catalogues: the normalised record, manager ingests, the cache store,
+//! refresh job and the `pkg` domain (§13.1, §13.5, §13.9; M8.0-DoR D1/D5/D9; ORD-143).
+//!
+//! Five managers are ingested from their own index formats — Homebrew v2 JSON (formulae +
+//! casks), the Nix meta map, Debian `Packages`, Arch sync-db `desc`, Alpine `APKINDEX`.
+//! A compact deterministic slice of each is embedded from repo-root `seed/pkg/sources/`
+//! (built/checked by `harvest/seed/build_pkg_seed.py`) so a fresh clone has a working
+//! catalogue. `codex pkg refresh` reads the host (Homebrew command, host index files) and
+//! writes `<cache>/pkg/<manager>.json` atomically; queries read the store only — no process
+//! spawn, no network. A manager not present is reported, never an error.
+
+#![deny(missing_docs)]
+
+pub mod domain;
+pub mod ingest;
+pub mod record;
+pub mod refresh;
+pub mod seed;
+pub mod store;
+
+pub use domain::PkgResolver;
+pub use record::{CatalogueRecord, Manager, Popularity, normalised};
+pub use refresh::{
+    HostRunner, JobLock, ManagerFetch, ManagerRefresh, REFRESH_JOB, RefreshReport, RefreshRunner,
+    refresh, utc_now_iso8601,
+};
+pub use seed::{EMBEDDED_PROVENANCE_JSON, Seed};
+pub use store::{Catalogue, ManagerStore, SCHEMA_VERSION, Store, cache_root_from_env, sha256_hex};

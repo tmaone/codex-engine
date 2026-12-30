@@ -52,6 +52,12 @@ pub(crate) enum Command {
         #[arg(long)]
         json: bool,
     },
+    /// Package catalogues: catalog, count, refresh
+    Pkg {
+        /// The package catalogue subcommand
+        #[command(subcommand)]
+        command: PkgCommand,
+    },
     /// Change the session location (`ctx.loc`; fs paths also set `ctx.cwd`)
     Cd {
         /// Location: an fs path (`/…`, `~…`, `.`, `..`, an existing dir) or a graph cell path
@@ -447,6 +453,39 @@ pub(crate) enum SwitchesCommand {
     /// List the top list, the effective set and per-binary switch counts
     List {
         /// Print the index summary as JSON
+        #[arg(long)]
+        json: bool,
+    },
+}
+
+/// Subcommands of `codex pkg`.
+#[derive(Debug, Subcommand)]
+pub(crate) enum PkgCommand {
+    /// Show one catalogue record (`codex pkg catalog <mgr> <name> [--json]`)
+    Catalog {
+        /// Package manager: brew, nix, debian, arch or alpine
+        manager: String,
+        /// Package name as the manager reports it (lookup is case-folded)
+        name: String,
+        /// Print the record as JSON instead of the text summary
+        #[arg(long)]
+        json: bool,
+    },
+    /// Count records in a manager's catalogue
+    Count {
+        /// Package manager: brew, nix, debian, arch or alpine
+        manager: String,
+        /// Print `{manager,count,source,…}` as JSON instead of one text line
+        #[arg(long)]
+        json: bool,
+    },
+    /// Refresh one manager or all five from the host indexes (`brew`, nix sweep cache, apt,
+    /// pacman, apk); reads the host only here, never during queries
+    Refresh {
+        /// Refresh only this manager (default: all five)
+        #[arg(long)]
+        manager: Option<String>,
+        /// Print the refresh report as JSON instead of text
         #[arg(long)]
         json: bool,
     },

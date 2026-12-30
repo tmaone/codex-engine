@@ -28,6 +28,7 @@ mod get;
 mod index_cmd;
 mod literal;
 mod mcp_cmd;
+mod pkg_cmd;
 mod recall_cmd;
 mod render;
 mod run;
@@ -50,6 +51,7 @@ fn host_graph() -> codex_graph::Graph {
     let mut graph = codex_graph::Graph::host();
     graph.mount(Box::new(codex_ground::TypeResolver::new()));
     graph.mount(Box::new(codex_ground::SeedResolver::new()));
+    graph.mount(Box::new(codex_pkg::PkgResolver::new()));
     graph
 }
 
@@ -61,7 +63,7 @@ fn main() -> ExitCode {
                 type_cmd::run_seed_cell(seed_name, &cell, json, pretty)
             } else {
                 let graph = host_graph();
-                let cell = type_cmd::normalize_get_cell(&cell);
+                let cell = pkg_cmd::normalize_get_cell(&type_cmd::normalize_get_cell(&cell));
                 get::run(&graph, &cell, json, pretty)
             }
         }
@@ -75,6 +77,7 @@ fn main() -> ExitCode {
             tree::run(&graph, &cell, depth, json, pretty)
         }
         Command::Type { arg, json } => type_cmd::run(&arg, json),
+        Command::Pkg { command } => pkg_cmd::run(command),
         Command::Cd { loc } => ctx_cmd::run_cd(loc.as_deref()),
         Command::Pushd { loc } => ctx_cmd::run_pushd(&loc),
         Command::Popd => ctx_cmd::run_popd(),

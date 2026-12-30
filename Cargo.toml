@@ -11,6 +11,7 @@ members = [
     "crates/codex-index",
     "crates/codex-mcp",
     "crates/codex-ground",
+    "crates/codex-pkg",
 ]
 
 [workspace.package]

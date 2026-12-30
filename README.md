@@ -142,6 +142,10 @@ cadences; ease-out everywhere): `full` uses all, `minimal` keeps only `tick` (sp
 
 `codex type <ext|mime|path> [--json]`, `codex get 'type."x.ts"'` / `type.mime."<mime>"` / `type."<path>"`, and `seed@version|@built|@refreshed` expose the compiled `codex-ground` seed (`seed/types.json`, built from `seed/sources` by `harvest/seed/build_types.py`; `--check` is in CI).
 
+## Package catalogues (M8.0, T148)
+
+`codex-pkg` ingests Homebrew (formula + cask v2 JSON), Nix meta, Debian `Packages`, Arch sync-db `desc` and Alpine `APKINDEX` into the normalised `pkg.<mgr>.catalog.<name>` record (`version`, `summary`, description/homepage/licence/deps/main_program/deprecated/popularity/categories/tags). Compact deterministic samples live under `seed/pkg/sources/` (provenance + `SEED.sha256`; `harvest/seed/build_pkg_seed.py --check` runs in CI) and are embedded for a fresh clone; `codex pkg refresh [--manager <mgr>] [--json]` reads host indexes (Homebrew is a manager command only inside refresh) atomically into `<cache>/pkg/<mgr>.json`; queries (`codex pkg catalog|count`, `pkg.<mgr>.catalog@count`, `pkg.<mgr>@refreshed`) read the store only — no network, no process spawn. A manager not present is reported with a reason; Nix refresh waits for T150's meta cache.
+
 ## Sessions (M7.0, T140)
 
 `codex daemon` journals sessions as `<state>/journal/session-<id>.jsonl` (0600, fsync per record;
@@ -182,7 +186,8 @@ codex daemon check               # one-shot JSON: version, schema_epoch/epoch, s
 | [`codex-formats`](crates/codex-formats) | the §7.3 `Adapter` contract and the JSON, TOML and fish adapters |
 | [`codex-write`](crates/codex-write) | the write gate (§24.2), committer (§24.5), history and rollback (§24.6) |
 | [`codex-lang`](crates/codex-lang) | the language front end: lexer, parser, AST with spans, canonical writer |
-| [`codex-cli`](crates/codex-cli) | the `codex` binary (`get`, `tree`, `set`, `rollback`) |
+| [`codex-pkg`](crates/codex-pkg) | package catalogues: brew/nix/debian/arch/alpine ingests, cache store, refresh job (§13.5) |
+| [`codex-cli`](crates/codex-cli) | the `codex` binary (`get`, `tree`, `set`, `rollback`, `pkg`, …) |
 
 ## Repository layout
 
