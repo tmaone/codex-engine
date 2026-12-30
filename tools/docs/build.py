@@ -22,7 +22,7 @@ mf_path.write_text(json.dumps(mf, indent=1))
 # 1. regenerate 00-contents.md from the manifest
 lines = ['## Contents', '']
 PARTS = [(1, 5, 'Part I — Conception'), (6, 19, 'Part II — Architecture'),
-         (20, 23, 'Part III — The system end to end'), (24, 36, 'Part IV — Implementation and algorithms')]
+         (20, 23, 'Part III — The system end to end'), (24, 37, 'Part IV — Implementation and algorithms')]
 for lo, hi, label in PARTS:
     lines.append(f'**{label}**')
     lines.append('')

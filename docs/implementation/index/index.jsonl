@@ -1303,5 +1303,5 @@
 {"kind": "section", "addr": "V.3", "title": "V.3 Errata in v3.7 corrected here", "kind_": "sub", "file": "docs/implementation/spec/sections/V.3-v-3-errata-in-v3-7.md", "tokens": 626, "lines": 33, "records": ["NFR88", "R331"], "sha": "8f928168fbc7e49e37608b4396ce2cd754b8148c066c84e27fde581a425f81b5"}
 {"kind": "section", "addr": "V.4", "title": "V.4 What remains open", "kind_": "sub", "file": "docs/implementation/spec/sections/V.4-v-4-what-remains-open.md", "tokens": 204, "lines": 13, "records": ["Q25"], "sha": "cd5c04bf0ade8f7213cdee67f6aedffe37a49e72ba3c18a3fb8acda9b44bf04b"}
 {"kind": "section", "addr": "00", "title": "00-front.md", "file": "docs/implementation/spec/sections/00-front.md", "tokens": 73, "lines": 7, "records": []}
-{"kind": "section", "addr": "00", "title": "00-contents.md", "file": "docs/implementation/spec/sections/00-contents.md", "tokens": 670, "lines": 74, "records": []}
+{"kind": "section", "addr": "00", "title": "00-contents.md", "file": "docs/implementation/spec/sections/00-contents.md", "tokens": 693, "lines": 75, "records": []}
 {"kind": "section", "addr": "00", "title": "00-briefs.md", "file": "docs/implementation/spec/sections/00-briefs.md", "tokens": 283, "lines": 18, "records": []}

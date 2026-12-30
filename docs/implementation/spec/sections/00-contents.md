@@ -47,6 +47,7 @@
 - 34. Capability accounting and the system landscape
 - 35. Prompt synthesis
 - 36. The user layer: profiles, lineage, export and import
+- 37. The codex network: paired nodes, the `node` domain, shares (new in v3.14, from SR-14)
 
 **Annexes**
 
