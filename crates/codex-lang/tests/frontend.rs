@@ -298,9 +298,8 @@ fn statements_roundtrip() {
         "let s = /x/",
         "let l = [[1], [2, 3]]",
         "let m = { a: { b: 1 } }",
-        // Fuzz regressions (ORD-110): a pipeline as an assignment target (no extra parens), and
-        // a unary-minus argument that must not re-lex as a flag atom.
-        "PATH |> joi |> joio(\":\") = [\"/opt/bin\"] + PATH",
+        // Fuzz regressions (ORD-110/110b): a unary-minus argument that must not re-lex as a
+        // flag atom; a pipeline is not an assignment target (rejected in `fuzz_regressions`).
         "let x = bin.echo(- 1, - y)",
         "let z = f(--flag, -2)",
         "let s = xs[1 ‥+3]",

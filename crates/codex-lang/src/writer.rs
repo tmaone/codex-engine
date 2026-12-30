@@ -164,11 +164,23 @@ fn write_stmt_inline(stmt: &Stmt, level: usize, out: &mut String) {
             let mut text = String::new();
             write_expr(expr, 0, level, &mut text);
             // A trailing redirect after a multi-line (fenced) expression goes after parentheses
-            // so the fence's closing line stays the end of a line inside the group.
-            if !redirects.is_empty()
-                && text.contains('\n')
-                && !matches!(expr.kind, ExprKind::Block(_) | ExprKind::Map(_))
-            {
+            // so the fence's closing line stays the end of a line inside the group. A top-level
+            // `>`/`<` comparison must be parenthesised in an expression statement: outside the
+            // group the statement-level parser reads `>`/`<` as a redirect (fuzz crash 77705958).
+            let lambda_redirect = matches!(expr.kind, ExprKind::Lambda { .. })
+                && (text.contains(" > ") || text.contains(" < "));
+            let needs_group = lambda_redirect
+                || matches!(
+                    expr.kind,
+                    ExprKind::Binary {
+                        op: BinOp::Gt | BinOp::Lt,
+                        ..
+                    }
+                )
+                || (!redirects.is_empty()
+                    && text.contains('\n')
+                    && !matches!(expr.kind, ExprKind::Block(_) | ExprKind::Map(_)));
+            if needs_group {
                 out.push('(');
                 out.push_str(&text);
                 out.push(')');
@@ -186,28 +198,23 @@ fn write_stmt_inline(stmt: &Stmt, level: usize, out: &mut String) {
             out.push_str(verb);
             for arg in args {
                 out.push(' ');
+                let mut text = String::new();
+                write_arg(arg, level, &mut text);
                 // A command argument atom is a unary/postfix expression (or a prefix range); an
-                // argument whose top is a binary, lambda, started range or block only exists
-                // because it was parenthesised in the source, so keep the parentheses (they are
-                // not AST nodes). Unary-minus atoms are written `- x` (write_arg) so they cannot
-                // re-lex as a flag (fuzz crashes 5f0b15d3, 83f7d572).
-                let needs_parens = matches!(
-                    &arg.kind,
-                    ArgKind::Expr(expr)
-                        if matches!(
-                            expr.kind,
-                            ExprKind::Binary { .. }
-                                | ExprKind::Lambda { .. }
-                                | ExprKind::Block(_)
-                                | ExprKind::Range { start: Some(_), .. }
-                        )
-                );
-                if needs_parens && let ArgKind::Expr(expr) = &arg.kind {
+                // argument whose top is a binary, lambda, block or range only exists because it
+                // was parenthesised in the source (or is a prefix range whose bare `..` could
+                // swallow the next argument). A postfix action (`x~a`) cannot be written bare:
+                // in a command argument `~` starts an action of the command, so it keeps the
+                // parentheses it came from. Parentheses are not AST nodes
+                // (fuzz crashes 83f7d572, c2cb6a41, 4949340d).
+                let needs_parens =
+                    matches!(&arg.kind, ArgKind::Expr(expr) if cmd_arg_needs_parens(expr));
+                if needs_parens {
                     out.push('(');
-                    write_expr(expr, 0, level, out);
+                    out.push_str(&text);
                     out.push(')');
                 } else {
-                    write_arg(arg, level, out);
+                    out.push_str(&text);
                 }
             }
             for action in actions {
@@ -261,6 +268,23 @@ fn write_args(args: &[Arg], level: usize, out: &mut String) {
         write_arg(arg, level, out);
     }
     out.push(')');
+}
+
+/// Whether a command argument expression must stay parenthesised in canonical form: a top that
+/// only exists parenthesised in source (binary, lambda, block, range) or a postfix chain with a
+/// `~action` step (a bare `~` in a command argument starts a command action).
+fn cmd_arg_needs_parens(expr: &Expr) -> bool {
+    match &expr.kind {
+        ExprKind::Binary { .. }
+        | ExprKind::Lambda { .. }
+        | ExprKind::Block(_)
+        | ExprKind::Range { .. } => true,
+        ExprKind::Postfix { base, step } => {
+            matches!(step, Postfix::Action { .. }) || cmd_arg_needs_parens(base)
+        }
+        ExprKind::Unary { expr, .. } => cmd_arg_needs_parens(expr),
+        _ => false,
+    }
 }
 
 fn write_arg(arg: &Arg, level: usize, out: &mut String) {
@@ -422,7 +446,15 @@ fn write_expr_inner(expr: &Expr, level: usize, out: &mut String) {
             // operand of binding power below 5 (a comparison, a range with a start) is
             // parenthesised so the text cannot re-associate.
             if let Some(start) = start {
-                if matches!(start.kind, ExprKind::Range { start: None, .. }) {
+                // A left-associative range chain re-associates identically without parentheses
+                // (`a..b..c` is `(a..b)..c`), so a nested range with a closed right side (or a
+                // prefix range) is written bare; only an open-ended started range `(a..)..b`
+                // keeps its parentheses (the `....` token pair and precedence). This also keeps
+                // long range chains from adding syntax nesting depth (fuzz crash deb8c7c0).
+                if matches!(
+                    start.kind,
+                    ExprKind::Range { start: None, .. } | ExprKind::Range { end: Some(_), .. }
+                ) {
                     write_expr_inner(start, level, out);
                 } else {
                     write_expr(start, 5, level, out);

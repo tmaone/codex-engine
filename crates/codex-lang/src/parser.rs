@@ -277,9 +277,44 @@ impl<'a> Parser<'a> {
         })
     }
 
+    /// The left side of an assignment must be a cell path: a bare name (or `ENV_IDENT`) with
+    /// member/index/facet/overlay steps, never a call, literal, lambda, operator or range
+    /// (fuzz crash 8d1a593b: a lambda was accepted as an assignment target and the canonical
+    /// writer could not re-parse its `target = value`).
+    fn is_cellpath(expr: &Expr) -> bool {
+        match &expr.kind {
+            ExprKind::Ident(_) | ExprKind::EnvRead(_) => true,
+            ExprKind::Postfix { base, step } => {
+                Self::is_cellpath(base)
+                    && matches!(
+                        step,
+                        Postfix::Member { args: None, .. }
+                            | Postfix::Index(_)
+                            | Postfix::Overlay(_)
+                            | Postfix::Facet(_)
+                    )
+            }
+            _ => false,
+        }
+    }
+
+    fn check_assign_target(&self, target: &Expr) -> Result<(), CodexError> {
+        if Self::is_cellpath(target) {
+            Ok(())
+        } else {
+            Err(self.error(
+                "cannot assign to this expression".to_string(),
+                target.span.start,
+                target.span.end,
+                "the left side of an assignment must be a cell path (`name` or `name.path`)",
+            ))
+        }
+    }
+
     fn parse_set_stmt(&mut self, start: u32) -> Result<Stmt, CodexError> {
         self.bump();
         let target = self.parse_expr_plain()?;
+        self.check_assign_target(&target)?;
         let op = self.parse_assign_op()?;
         let value = self.parse_expr_plain()?;
         let end = value.span.end;
@@ -594,6 +629,7 @@ impl<'a> Parser<'a> {
             self.peek(),
             TokenKind::Eq | TokenKind::PlusEq | TokenKind::MinusEq
         ) {
+            self.check_assign_target(&lhs)?;
             let op = self.parse_assign_op()?;
             let value = self.parse_expr_plain()?;
             let end = value.span.end;
@@ -704,6 +740,21 @@ impl<'a> Parser<'a> {
         let mut args = Vec::new();
         let mut actions = Vec::new();
         loop {
+            // After a backtick-fenced string the closing fence ends its line. A single newline
+            // is a continuation of this command (next argument or action); a blank line or the
+            // end of input ends the statement. The canonical writer emits exactly that shape:
+            // fence newline, continuation on the next line, blank line between statements.
+            if self.after_fenced {
+                self.after_fenced = false;
+                if matches!(self.peek(), TokenKind::Newline) {
+                    let save = self.pos;
+                    self.bump();
+                    if matches!(self.peek(), TokenKind::Newline) {
+                        self.pos = save;
+                        break;
+                    }
+                }
+            }
             match self.peek() {
                 TokenKind::Newline | TokenKind::Semi | TokenKind::Eof | TokenKind::RBrace => break,
                 TokenKind::Tilde => {
@@ -1018,8 +1069,10 @@ impl<'a> Parser<'a> {
                     while matches!(self.peek(), TokenKind::Newline) {
                         self.bump();
                     }
-                    let continues =
-                        matches!(self.peek(), TokenKind::DotDot) || infix_op(self.peek()).is_some();
+                    let continues = !(self.redirect_ok
+                        && matches!(self.peek(), TokenKind::Gt | TokenKind::Lt))
+                        && (matches!(self.peek(), TokenKind::DotDot)
+                            || infix_op(self.peek()).is_some());
                     if !continues {
                         self.pos = save;
                     }
@@ -1133,6 +1186,18 @@ impl<'a> Parser<'a> {
     }
 
     #[inline(always)]
+    /// Whether the current token continues a postfix chain. In a command argument a `[…]`
+    /// index must be adjacent to the base (a spaced `[…]` is the next argument, e.g. a list),
+    /// and `~` is a command action unless `no_action_postfix` is cleared.
+    fn at_postfix_step(&self) -> bool {
+        let bracket = matches!(self.peek(), TokenKind::LBracket)
+            && (!self.cmd_arg_expr
+                || self.peek_token().start == self.tokens[self.pos.saturating_sub(1)].end);
+        matches!(self.peek(), TokenKind::Dot | TokenKind::At)
+            || bracket
+            || (matches!(self.peek(), TokenKind::Tilde) && !self.no_action_postfix)
+    }
+
     fn parse_postfix(&mut self) -> Result<Expr, CodexError> {
         let mut expr = self.parse_primary()?;
         let mut steps = 0usize;
@@ -1152,11 +1217,7 @@ impl<'a> Parser<'a> {
                     break;
                 }
             }
-            if !(matches!(
-                self.peek(),
-                TokenKind::Dot | TokenKind::At | TokenKind::LBracket
-            ) || (matches!(self.peek(), TokenKind::Tilde) && !self.no_action_postfix))
-            {
+            if !self.at_postfix_step() {
                 break;
             }
             self.after_fenced = false;
@@ -1207,17 +1268,27 @@ impl<'a> Parser<'a> {
                 if matches!(self.peek(), TokenKind::Str(_)) {
                     let token = self.bump();
                     let name = self.plain_string(&token, "a member name")?;
-                    self.finish_member(expr, name)
+                    self.finish_member(expr, name, token.end)
                 } else {
-                    self.bump();
-                    self.finish_member(expr, name)
+                    let token = self.bump();
+                    self.finish_member(expr, name, token.end)
                 }
             }
         }
     }
 
-    fn finish_member(&mut self, expr: Expr, name: String) -> Result<Expr, CodexError> {
-        let args = if matches!(self.peek(), TokenKind::LParen) {
+    fn finish_member(
+        &mut self,
+        expr: Expr,
+        name: String,
+        name_end: u32,
+    ) -> Result<Expr, CodexError> {
+        // A `.name(args)` call needs the `(` adjacent in a command argument so a following
+        // parenthesised argument is not swallowed as call arguments (`jzz.z (..)` stays two
+        // arguments; fuzz crash 9463026e). Elsewhere whitespace is not significant.
+        let args = if matches!(self.peek(), TokenKind::LParen)
+            && (!self.cmd_arg_expr || self.peek_token().start == name_end)
+        {
             Some(self.parse_call_args()?)
         } else {
             None
@@ -1546,7 +1617,13 @@ impl<'a> Parser<'a> {
     fn parse_range_prefix(&mut self) -> Result<Expr, CodexError> {
         let op = self.bump();
         self.enter()?;
-        let end = if self.starts_operand() {
+        // In a command argument a flag-like `-…` is the next argument, never the range end
+        // (fuzz crash 9463026e: `.. -BBjj` was re-read as a range to a negated name, breaking
+        // canonical idempotence).
+        let flag_ends = self.cmd_arg_expr
+            && matches!(self.peek(), TokenKind::Minus)
+            && self.flag_scan(self.pos).is_some();
+        let end = if !flag_ends && self.starts_operand() {
             Some(Box::new(self.parse_bp(5)?))
         } else {
             None
@@ -1615,8 +1692,15 @@ impl<'a> Parser<'a> {
                 ExprKind::Ident("in".to_string())
             }
             TokenKind::Ident(name) => {
+                let ident_end = self.peek_token().end;
                 self.bump();
-                if matches!(self.peek(), TokenKind::LParen) {
+                // In a command argument a spaced `(` after a bare name is the next argument
+                // (parenthesised expression), not a call: `cmd f (-x)` is two arguments. Calls
+                // stay adjacent (`cmd f(x)`), and the canonical writer always writes calls
+                // adjacent. Outside command arguments whitespace is not significant.
+                let call = matches!(self.peek(), TokenKind::LParen)
+                    && (!self.cmd_arg_expr || self.peek_token().start == ident_end);
+                if call {
                     let args = self.parse_call_args()?;
                     ExprKind::Call { name, args }
                 } else {
