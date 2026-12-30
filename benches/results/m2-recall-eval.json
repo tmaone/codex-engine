@@ -2,7 +2,7 @@
   "schema_version": 2,
   "chunker_version": 1,
   "tantivy_version": "0.27.0",
-  "generated_at": "2026-12-30T09:12:40Z",
+  "generated_at": "2026-12-30T09:15:21Z",
   "host": {
     "os": "macos",
     "arch": "aarch64",
@@ -27,7 +27,7 @@
       "domains": 1,
       "dict_len": 807
     },
-    "build_ms": 234.902166,
+    "build_ms": 253.123,
     "preview_cap_chars": 80
   },
   "queries": {
@@ -47,9 +47,9 @@
         "recall_at_5": 1.0,
         "recall_at_10": 1.0,
         "mrr": 1.0,
-        "mean_ms": 1.8301770600000002,
-        "p50_ms": 1.8094785,
-        "p95_ms": 3.8860455,
+        "mean_ms": 1.9074412500000002,
+        "p50_ms": 1.8523329999999998,
+        "p95_ms": 3.6128305999999997,
         "zero_results": 0,
         "route_used": {
           "fuzzy": 100,
@@ -61,9 +61,9 @@
         "recall_at_5": 1.0,
         "recall_at_10": 1.0,
         "mrr": 1.0,
-        "mean_ms": 1.2430754,
-        "p50_ms": 1.2347295,
-        "p95_ms": 1.6441521,
+        "mean_ms": 1.37738168,
+        "p50_ms": 1.2691665,
+        "p95_ms": 2.3551547999999998,
         "zero_results": 0,
         "route_used": {
           "fuzzy": 100
@@ -74,9 +74,9 @@
         "recall_at_5": 0.65,
         "recall_at_10": 0.65,
         "mrr": 0.65,
-        "mean_ms": 0.9362354100000008,
-        "p50_ms": 0.8829585,
-        "p95_ms": 1.24226905,
+        "mean_ms": 0.9918316799999995,
+        "p50_ms": 0.9064375,
+        "p95_ms": 1.3471190999999982,
         "zero_results": 35,
         "route_used": {
           "lexical": 100
@@ -89,9 +89,9 @@
         "recall_at_5": 0.9625,
         "recall_at_10": 0.975,
         "mrr": 0.9364583333333332,
-        "mean_ms": 1.9105525125000011,
-        "p50_ms": 1.830896,
-        "p95_ms": 3.9580103999999987,
+        "mean_ms": 2.0014306749999995,
+        "p50_ms": 1.9020000000000001,
+        "p95_ms": 4.1996461499999995,
         "zero_results": 0,
         "route_used": {
           "fuzzy": 37,
@@ -103,9 +103,9 @@
         "recall_at_5": 0.4125,
         "recall_at_10": 0.4125,
         "mrr": 0.4125,
-        "mean_ms": 1.0449197875000003,
-        "p50_ms": 0.9651665,
-        "p95_ms": 2.69495,
+        "mean_ms": 1.0593854375,
+        "p50_ms": 1.148167,
+        "p95_ms": 2.5596808999999987,
         "zero_results": 46,
         "route_used": {
           "fuzzy": 80
@@ -116,9 +116,9 @@
         "recall_at_5": 0.9625,
         "recall_at_10": 0.975,
         "mrr": 0.9364583333333332,
-        "mean_ms": 1.2842979374999994,
-        "p50_ms": 0.968521,
-        "p95_ms": 2.27805,
+        "mean_ms": 1.1632244624999997,
+        "p50_ms": 0.9655,
+        "p95_ms": 2.3007353999999993,
         "zero_results": 0,
         "route_used": {
           "lexical": 80
@@ -139,8 +139,8 @@
       "dictionary_bytes": 24900000,
       "prefilter_bytes": 70034896,
       "total_bytes": 94934896,
-      "build_ms": 214.745959,
-      "build_wall_ms": 214.74925,
+      "build_ms": 173.723375,
+      "build_wall_ms": 173.72608400000001,
       "postings": 7625004,
       "segments": 600000,
       "candidate_cap": 20000,
@@ -150,47 +150,47 @@
       {
         "query": "wrker_processes",
         "n": 20,
-        "mean_ms": 0.003720950000000002,
-        "p50_ms": 0.002375,
-        "p95_ms": 0.007502750000000013
+        "mean_ms": 0.002358350000000001,
+        "p50_ms": 0.0022915,
+        "p95_ms": 0.0026059500000000005
       },
       {
         "query": "backup",
         "n": 20,
-        "mean_ms": 0.3277624,
-        "p50_ms": 0.22177049999999998,
-        "p95_ms": 0.4868354500000005
+        "mean_ms": 0.19865824999999998,
+        "p50_ms": 0.1852085,
+        "p95_ms": 0.24896425
       },
       {
         "query": "config.\"corpus/app-3/project-0042",
         "n": 20,
-        "mean_ms": 0.020443799999999998,
-        "p50_ms": 0.020396,
-        "p95_ms": 0.02061425
+        "mean_ms": 0.06014784999999999,
+        "p50_ms": 0.0406875,
+        "p95_ms": 0.13757470000000002
       }
     ],
     "aggregate": {
       "n": 60,
-      "mean_ms": 0.11730905000000001,
-      "p50_ms": 0.020417,
-      "p95_ms": 0.4496795
+      "mean_ms": 0.08705481666666666,
+      "p50_ms": 0.0406875,
+      "p95_ms": 0.22335274999999996
     },
     "fallback_queries": [
       {
         "query": "ab",
         "n": 20,
-        "mean_ms": 24.043585550000003,
-        "p50_ms": 19.221417000000002,
-        "p95_ms": 42.93019135
+        "mean_ms": 19.969349949999998,
+        "p50_ms": 19.4599165,
+        "p95_ms": 23.267904150000003
       }
     ]
   },
   "lexical_latency": {
     "source": "forced lexical over the 80 lexical-subset queries (fixture corpus)",
     "n": 80,
-    "mean_ms": 1.2842979374999994,
-    "p50_ms": 0.968521,
-    "p95_ms": 2.27805
+    "mean_ms": 1.1632244624999997,
+    "p50_ms": 0.9655,
+    "p95_ms": 2.3007353999999993
   },
   "p8": {
     "armed": true,
@@ -245,25 +245,25 @@
     },
     {
       "name": "fuzzy.latency_p50_ms@300k",
-      "measured": 0.020417,
+      "measured": 0.0406875,
       "target": "≤ 5.0 ms",
       "passed": true
     },
     {
       "name": "fuzzy.latency_p95_ms@300k",
-      "measured": 0.4496795,
+      "measured": 0.22335274999999996,
       "target": "≤ 15.0 ms",
       "passed": true
     },
     {
       "name": "lexical.latency_p50_ms",
-      "measured": 0.968521,
+      "measured": 0.9655,
       "target": "≤ 15.0 ms",
       "passed": true
     },
     {
       "name": "lexical.latency_p95_ms",
-      "measured": 2.27805,
+      "measured": 2.3007353999999993,
       "target": "≤ 40.0 ms",
       "passed": true
     },
