@@ -466,9 +466,9 @@
    "title": "7.5 Domains",
    "file": "7.5-7-5-domains.md",
    "kind": "sub",
-   "lines": 56,
-   "bytes": 5030,
-   "sha256": "778920171971f3c32ba143868a73a389ed951c505641eedc2d583722c721f5a1"
+   "lines": 62,
+   "bytes": 5827,
+   "sha256": "f17ffdea20cdbed2a7c8c07bfe1e2c93eaee1c6e8b0bc21c2e4d72deb1e2ac0b"
   },
   {
    "addr": "7.6",
@@ -1573,9 +1573,9 @@
    "title": "19.2 Agent identity and grants",
    "file": "19.2-19-2-agent-identity-and-grants.md",
    "kind": "sub",
-   "lines": 33,
-   "bytes": 2021,
-   "sha256": "ba927a373357670057a704707b9cc83a900e2bda6f8d0f94b3f0c2af9e75c190"
+   "lines": 36,
+   "bytes": 2239,
+   "sha256": "67501d14187f3a6f9a6a38ebd11ccdead23b69a4d015585f8bc1d38a07bf2387"
   },
   {
    "addr": "19.3",
@@ -2554,9 +2554,9 @@
    "title": "29.1 Binaries and crates",
    "file": "29.1-29-1-binaries-and-crates.md",
    "kind": "sub",
-   "lines": 22,
-   "bytes": 1841,
-   "sha256": "5d4ee45fef3c6fcbbc1a71a9444f439af182981e79e7fe109a1cfeadab62a944"
+   "lines": 24,
+   "bytes": 1966,
+   "sha256": "5d312ac65135e821258e03b285776fbdfa341e33ee8c43ef833437ebfaae4a23"
   },
   {
    "addr": "29.2",
@@ -3439,6 +3439,87 @@
    "lines": 53,
    "bytes": 3123,
    "sha256": "ac0a96fe84df6d8a8089c532d21195c26094885b36b85b8b40945be2d1265d4f"
+  },
+  {
+   "addr": "37.0",
+   "title": "37. The codex network: paired nodes, the `node` domain, shares (new in v3.14, from SR-14)",
+   "file": "37.0-37-the-codex-network.md",
+   "kind": "chapter",
+   "lines": 14,
+   "bytes": 1782,
+   "sha256": "d30506d93c6379cdc266b1aeca2022dd998a1e1350077ef46230410f025204d6"
+  },
+  {
+   "addr": "37.1",
+   "title": "37.1 Nodes, identity, the roster and pairing",
+   "file": "37.1-37-1-nodes-identity-roster-pairing.md",
+   "kind": "sub",
+   "lines": 27,
+   "bytes": 2158,
+   "sha256": "ebac23b67955017712f9aefeb6fc8843ee9a9e703a30ba368dbdfb8d40830f5a"
+  },
+  {
+   "addr": "37.2",
+   "title": "37.2 Transport, the op protocol and federation",
+   "file": "37.2-37-2-transport-op-protocol-federation.md",
+   "kind": "sub",
+   "lines": 25,
+   "bytes": 1881,
+   "sha256": "836a610b585344a19a8e7d2f3126824e22814ddae5baedcc00b02a408a0d9b13"
+  },
+  {
+   "addr": "37.3",
+   "title": "37.3 The `node` domain and auto-mount",
+   "file": "37.3-37-3-node-domain-automount.md",
+   "kind": "sub",
+   "lines": 19,
+   "bytes": 1299,
+   "sha256": "1779041472387b3a36c243284f62c972bdfcfaad8e4182808c59f6b113ad284f"
+  },
+  {
+   "addr": "37.4",
+   "title": "37.4 Capabilities, grants and users",
+   "file": "37.4-37-4-capabilities-grants-users.md",
+   "kind": "sub",
+   "lines": 23,
+   "bytes": 1794,
+   "sha256": "feeb0b5ec97331196e707a8b6742b6e9876303ff923a15c19ffff946cb7f46e1"
+  },
+  {
+   "addr": "37.5",
+   "title": "37.5 Dispatch, namespace overlays and the model capability",
+   "file": "37.5-37-5-dispatch-namespace-overlays-model.md",
+   "kind": "sub",
+   "lines": 18,
+   "bytes": 1365,
+   "sha256": "8ff667848ff77eaf8ec440a7cc78d9bb02ecc3c4f50482c3a6c63ed8dc8dc5ae"
+  },
+  {
+   "addr": "37.6",
+   "title": "37.6 Shares \u2014 files across the network, without a second daemon",
+   "file": "37.6-37-6-shares.md",
+   "kind": "sub",
+   "lines": 33,
+   "bytes": 2306,
+   "sha256": "a7b31a64a7268a427015dd98c35b81a42a7def887a28600a2c6ab9910b174ab4"
+  },
+  {
+   "addr": "37.7",
+   "title": "37.7 Remote filesystem access",
+   "file": "37.7-37-7-remote-filesystem-mounts.md",
+   "kind": "sub",
+   "lines": 14,
+   "bytes": 1006,
+   "sha256": "250cfe8fa936932e3dc9dc433764ba91b46b80d7abae2475345e24df1e294dc0"
+  },
+  {
+   "addr": "37.8",
+   "title": "37.8 What the network is not, and open points",
+   "file": "37.8-37-8-what-the-network-is-not-open.md",
+   "kind": "sub",
+   "lines": 14,
+   "bytes": 842,
+   "sha256": "4b88e46578f0d92036113cd6dcd61da0214da40ab1e6df8b1aef61037c57abb9"
   },
   {
    "addr": "A",

@@ -1,6 +1,6 @@
 # Codex Engine — Specification
 
-*The pristine current specification (consolidated 2026-12-30 from v3.13, SR-11, SR-12 and SR-13). Provenance for every
+*The pristine current specification (consolidated 2026-12-30 from v3.13, SR-11, SR-12, SR-13 and SR-14). Provenance for every
 decision lives in the records (`docs/implementation/records/`) and the archival editions live in
 `docs/archive/1-specification/`.*
 
@@ -1140,6 +1140,7 @@ in `status`, not a facet.
 | `dev` | development: languages, builds, files, databases, data, web, editors (v0.10, §12) | per-subdomain resolvers; toolsets as data; `dev.files.<type>` views over `fs` | mixed | `dev.lang.rust.version`, `dev.db.sqlite."~/app.db".tables`, `dev.web.nginx.sites` |
 | `container` | containers as an execution environment (v0.10, §12.7) | runtime CLI (`docker ps`, `buildx`, compose) | 0/1 | `container.docker.ps`, `container.images.count` |
 | `net` | the machine's network state (v0.12, §14.7) | `ifconfig`/`ip -j`, `netstat -rn`, `scutil --dns`, `lsof -i`/`ss`, `scutil --proxy`; privileged reads declared | 0/1 | `net.interfaces`, `net.listeners`, `net.proxy.http`, `net.dns.servers` |
+| `node` | **other codex nodes in the network** (v3.14, SR-14, §37) | the network transport (iroh / libp2p): `node.<alias>.<domain>…`, canonical `node.<fingerprint>.<domain>…`, auto-mounted on join | remote | `node.titan.config."/etc/docker/daemon.json".log-driver`, `node.titan.caps`, `node.titan.share.<name>.files.<relpath>` |
 
 **Shells by default — a load-order domain (SR-12).** The default supported shells are **fish,
 zsh, bash, sh (POSIX)**; csh, ksh and tcsh are not default (a read-only grammar at most), dash
@@ -1157,6 +1158,12 @@ file through its adapter (V37 generalised).
 `defaults`). They are separate cells: a write to a persistent file changes no live env until a
 new shell starts.
 
+**Network nodes (SR-14, §37).** `node` is the root domain of the other codex nodes in the
+network: `node.<alias>.<domain>…` (alias = a local binding) and the canonical
+`node.<fingerprint>.<domain>…`. A node joined to a network is addressable immediately (auto-mount,
+no mount step) through the same verbs as a local address; the remote node's gate, epochs and
+audit apply. `net.*` stays this host's network state (§14.7) — `node.*` is other hosts.
+
 **Nix hosts (SR-13).** Nix is a first-class host family spanning both kernel families: NixOS,
 macOS with **nix-darwin**, **home-manager** on either, and nix-managed configurations where nix is
 only a package manager. The surfaces are the existing ones — `pkg.nix.*` (profile elements, store
@@ -1171,8 +1178,7 @@ structure in `config`. `shell.fish.config.functions.greet` is a *view* over
 keeps the raw layer honest (nothing is hidden by a parser) while the structured layer stays the one
 people and agents would rather write against.
 
-**Round-14 (C87-22) root registry.** `sys` is the conceptual machine root; the 15 registered root
-domains of §7.5 (`sys env fs bin config shell pkg comp ctx fn jobs dev container net`) are top-level
+**Round-14 (C87-22) root registry.** `sys` is the conceptual machine root; the 16 registered root domains of §7.5 (`sys env fs bin config shell pkg comp ctx fn jobs dev container net node`) are top-level
 aliases mounted at `/` beside it, and the engine meta-objects (`eng.*`, `session`, `type`, `tool`,
 `capability`, `toolchain`, `intent`, `txn`, `chain`) are engine space. No domain is duplicated under
 `sys.*`; `sys.net.hardware_ports` is hardware inventory only and listening sockets are
@@ -4683,6 +4689,9 @@ confirm = "outside_roots"      # never | outside_roots | always
   own `~/.config/codex/agents/`, so a token can only ever name an agent *of that user* (§19.9).
 - Defaults for an unknown agent: `write = false, exec = false, network = false`, roots = none
   (nothing readable outside `fn.*`). A first-time client gets a refusal naming the file to create.
+  **A network peer is an agent too** (§37.4): its requests carry a grant (capability, scope,
+  local user, expiry) and the same default-deny applies; `network = false` means the agent cannot
+  use the network either.
 - `write = true` grants writes **inside** the roots only; a write outside is `E_GRANT_DENIED`, and
   `confirm = "outside_roots"` is what turns a refusal into a confirmation request for a specific
   path instead.
@@ -7693,7 +7702,9 @@ vector segments, fusion), `codex-redact` (the single secret scrubber, §19.5), `
 (compiler, scheduler, leases), `codex-journal` (session journals, `state.db`), `codex-jobs`
 (job records, restart adoption), `codex-ipc` (frames, handles, subscriptions), `codex-daemon`
 (wiring, upgrade handoff, health), `codex-mcp`, `codex-tui`, `codex-cli`, `codex-models` (asset store, loaders, memory governor,
-§30) and `codex-learn` (learned stores, ranking, distillation, evals, §31). `codex-recipe` is
+§30) and `codex-learn` (learned stores, ranking, distillation, evals, §31), `codex-net` (network
+roster, pairing, transports, dispatch, §37) and `codex-share` (share manifests, blobs, modes,
+§37.6). `codex-recipe` is
 absorbed into `codex-ground` and `codex-core`/`codex-fs`/`codex-recall`/`codex-ipc`-style split
 names exist only where §6.1 lists them.
 
@@ -10067,6 +10078,193 @@ session: 01jg7k… step 12   host: macos arm64   txns: txn.<id>…
 
 The body is generated; `-m` adds a user line above it. `codex profile status` shows pending items;
 `codex profile log` shows the commits and their changes; `codex profile diff` the pending diff.
+
+## 37. The codex network: paired nodes, the `node` domain, shares (new in v3.14, from SR-14)
+
+> **In brief** — *Concept:* a **codex network** is a mesh of paired codex daemons (nodes) that exchange codex operations: each node keeps its own graph, exports a signed **capability catalog**, and mounts the other nodes' namespaces under the `node` root domain — automatically on join (`node.<alias>.<domain>…`, `node.<fingerprint>.<domain>…`). Membership is a signed roster replicated as a CRDT; a **coordinator** is a role, not a centre. Transport is **iroh** (primary) and **libp2p** (federation across NATs), behind one typed op protocol — not 9P on the wire, but 9P-like in effect: every resource is an addressable node, every operation is an address plus a verb. *Basis:* Plan 9's per-process namespaces, `cpu`, `srv`, `factotum` and `plumber` generalised; iroh 1.0, libp2p (AutoNAT/circuit relay v2/DCUtR), Syncthing's share semantics, iroh-blobs/iroh-docs, MLS, FSKit/FUSE-T. *Stance:* explicit capabilities, no ambient authority, no second daemon, no kext.
+
+A node is a host running the codex daemon. A network is a named set of nodes that trust each
+other's roster and grants. The network does not replace the local graph: it **extends the
+namespace** — a remote node's `config`, `pkg`, `proc`, `graph`, `fn` and `share` trees answer the
+same addresses under `node.<alias>.…`, through the same verbs (`get`, `tree`, `set`, `rollback`,
+`run`, `dispatch`), under the remote node's own write gate, its own epochs and its own audit.
+
+**What the network is not** (the scope guard, §37.8): not a VPN, not a cluster scheduler, not a
+POSIX-coherent distributed filesystem, not a public swarm (prioritised later), not model-weight
+distribution, not an identity provider.
+
+### 37.1 Nodes, identity, the roster and pairing
+
+- **Identity**: each node has an Ed25519 keypair (macOS Keychain / Linux kernel keyring, 0600 file
+  fallback). Node id = the public key fingerprint (base32, short form for display). A network id =
+  the founding node's key fingerprint + the network name.
+- **The roster is the network** (SR-14): a signed event log — `add(node, key, roles)`,
+  `remove(node, epoch)`, `role(node, …)`, `peer(network B, policy)` — replicated as a CRDT over
+  gossip (`iroh-gossip`) and healed by anti-entropy. Every member holds the whole roster; there
+  is no canonical copy only one node has.
+- **Roles**: `coordinator` (signs roster commits, issues tokens by default, may host a relay),
+  `relay`, `member`. Any node can hold any combination; multiple coordinators are allowed.
+- **Invite policy** (a roster setting): `closed` (only coordinators invite), `member` (any member
+  invites — the coordinator's absence is then harmless), `quorum(k)` (k members countersign).
+- **Conflict rule**: a `remove` wins against a concurrent `add`; re-adding a removed node needs a
+  fresh invite and a fresh key (`codex net reauth`). Role changes are last-writer by roster epoch,
+  ties by signing key. The roster epoch appears in every audit record.
+- **Joining modes** (all produce the same signed roster entry): **QR** (one-time high-entropy
+  token + pubkey + addresses + 5-minute TTL); **short code** (4–6 words, PAKE/SPAKE2, rate-limited
+  mailbox); **invite link** (`codex://join?…`); **auth key** (reusable/single-use, TTL, for
+  headless hosts); **introducer** (an existing member introduces a node — Syncthing's model);
+  **LAN auto-discovery** (mDNS finds a node offering to join; a human approves); **federation
+  peering** (§37.2).
+- **Trust is permanent** until `codex net revoke <node>` or `codex net leave`; `codex net reauth`
+  rotates keys; a revoked node's requests are refused at the roster epoch check.
+- **Coordinator absent**: the data plane is peer-to-peer, the roster is replicated, relays can be
+  any member; the network keeps working; when the coordinator returns it reconciles like any peer.
+
+### 37.2 Transport, the op protocol and federation
+
+**Two transports, one protocol** (SR-14). The op protocol is transport-agnostic; a session is
+bound to a capability token and carries a `HELLO(version, node id, catalog digest)`.
+
+| Backend | Stack | Use |
+|---|---|---|
+| **iroh** (primary) | QUIC/TLS 1.3, Ed25519 dial-by-key, stateless relay, mDNS + pkarr/DNS discovery | v1 default: LAN and WAN among paired hosts; ~9/10 direct connections |
+| **libp2p** | Noise/TLS, yamux or QUIC, AutoNAT, circuit relay v2, DCUtR hole punching, rendezvous | **federation** (network-to-network across NATs) and any host where libp2p fits |
+
+- **Operations** mirror the CLI verbs (a fid-like handle is the session capability): `CAPS`,
+  `ATTACH(prefix, capability) → handle`, `GET`, `TREE`, `STAT`, `PLAN`, `COMMIT`, `ROLLBACK`,
+  `EVAL`, `DISPATCH`, `RUN_EXTERNAL`, `SUBSCRIBE(prefix)`, `BLOB_GET/PUT(hash)`,
+  `JOB_START/STATUS/CANCEL`, `CANCEL`, `ERROR` (§17.3 envelope). Values are the `DataValue` JSON
+  forms; one connection is multiplexed; the protocol version is in `HELLO`.
+- **Federation (now, v1)**: two networks peer by exchanging a signed **peering record**
+  (`network id A ↔ B`, relay hints, exposed capabilities per direction, expiry) — the same
+  roster machinery records it (`peer(...)`). Nodes of the federated network are addressable as
+  `node.<alias>.<domain>…` (aliases are local bindings) under the peering's grants; a federation
+  carries **no shared write authority** unless a grant says so; federation joins are signed by a
+  member of each side and propagate through the roster.
+- **Relays**: stateless and ciphertext-only (the relay sees addresses and traffic volume, never
+  content); any member can host one; a self-hosted relay keeps the "no third party" promise.
+- **No Tailscale dependency**; an existing tailnet may serve as an optional substrate.
+
+### 37.3 The `node` domain and auto-mount
+
+A new root domain, `node` (§7.5), holds the remote nodes this host is joined to:
+
+- `node.<alias>.<domain>.<path>…` — the alias is a **local binding** (renameable, unique per
+  host); `node.<fingerprint>.<domain>.<path>…` is the canonical form and always valid. Examples:
+  `node.titan.config."/etc/docker/daemon.json".log-driver`, `node.titan.pkg.docker`,
+  `node.titan.graph.cards`, `node.titan.caps`, `node.titan.jobs.<id>`, `node.titan.llm`,
+  `node.titan.share.<name>.files.<relpath>`.
+- **Auto-mount**: a node that joins the network is immediately addressable — no mount step
+  ("set up once and live forever"). `codex net unmount <alias>` hides it locally (a local view
+  choice, not a membership change); `codex net alias <id> <name>` renames.
+- **Resolution order**: a `node.*` address resolves locally to the alias table, then over the
+  transport to the remote node's own graph; the remote gate, refusals, epochs and audit are the
+  remote's. Unknown alias → `E_NOT_FOUND`; known node offline → `E_UNAVAILABLE`; no grant for the
+  capability/path → `E_GRANT_DENIED`; confirmation required remotely → `E_NEEDS_CONFIRM` (async,
+  §37.4).
+- `net.*` stays the **host's** network state (§14.7) — `node.*` is the network's nodes.
+
+### 37.4 Capabilities, grants and users
+
+- **Catalog**: each node advertises a signed list of descriptors `{id, kind, scope, constraints,
+  state}`, derived from its own domain table (so new capabilities are advertised as they are
+  built). Kinds: **host** (docker/podman, systemd/launchd services, brew/apt/nix, argv-allowlisted
+  exec, fs roots, GPU), **codex** (graph read/write/query, recall, seed/cards, fn registry, jobs,
+  model inference, artifact/storage replica, builder), **network** (relay, storage replica,
+  coordinator). Interrogated with `codex net caps [peer] [--json]` / `node.<alias>.caps`.
+- **Grants** live like §19.2: `~/.config/codex/net/peers/<node>.toml` —
+  `grants = [{capability = "config.write", roots = [...], user = "agent", confirm =
+  "outside_roots", expires = …}]`. A request is evaluated as `(principal node, capability, scope,
+  local user)`. **Default deny**; the remote's own refusals and undo classes still apply.
+- **Users**: the remote chooses **which local account** executes (an `agent` account for agentic
+  workflows, the ordinary user's account for their home/config); the audit records both.
+- **Tokens**: session tokens minted from long-term grants (signed, scoped, short-lived);
+  attenuation (a narrower token handed to a sub-agent) is the later UCAN/biscuit-like step.
+  `network = false` in an agent grant (§19.2) means exactly that — symmetric with local grants.
+- **Approval and audit**: `E_NEEDS_CONFIRM` is a park-and-ask round trip to the remote human;
+  the remote writes the dispatch into its history/audit with the principal and the roster epoch,
+  the caller records the contract in its own graph (§16).
+- **Quotas**: per peer and per user (steps, bytes, GPU time) — the capability accounting of
+  Annex U made concrete.
+
+### 37.5 Dispatch, namespace overlays and the model capability
+
+- **`codex dispatch <peer> <script|expr>`** evaluates a codex program **on the remote node**
+  (its CPU, its namespace, its gate): the Linux daemon binds the operation to its local
+  addressable configuration (`pkg.docker`, `config."/etc/…"`, `proc.*`) and executes it, returning
+  the value, logs and artifacts. Failures come back as `EvalValue::Error` with the remote code.
+- **Composability**: a local script may reference `node.<alias>.*` addresses directly; the local
+  evaluator forwards those reads/writes/executions to the remote through the same `Host` seam
+  (`run_external`, `write_cell` — §8.7), so `set node.titan.…` is a remote gate write with the
+  caller as principal.
+- **Namespace overlays** (the Plan 9 `cpu` inversion, later refinement): a dispatch may carry the
+  caller's namespace — "run on titan's CPU with my `seed`/`fn` mounted read-only" — so code and
+  namespace compose per request.
+- **Model capability**: `node.<alias>.llm.infer(model = "ultra", prompt = …)` — whole-request
+  routing with streaming and quotas; the catalog advertises models, context and queue depth;
+  prompts cross the trust boundary and are visible to the remote node (stated in the grant);
+  weights never travel. Tensor-splitting across hosts (llama.cpp RPC / MLX ring) is not this.
+
+### 37.6 Shares — files across the network, without a second daemon
+
+A **share** is a graph object: a namespace keypair + a **manifest** document + a **policy**
+record, addressable like everything else:
+
+```
+share.<name>.mode       = "sync" | "upstream" | "downstream" | "read"
+share.<name>.visibility = "private" | "shared-with" | "common"
+share.<name>.members    = [node ids]            (shared-with)
+share.<name>.path       = "~/work/project"      (local root; never leaves the node)
+share.<name>.files.<relpath> = { hash: <blake3>, size, mtime, kind, blocks?: <hash of block list> }
+share.<name>.epoch, .history, .conflicts, .ignore[], .versioning
+```
+
+- **Modes** (Syncthing's proven set, adopted): `upstream` = publish local changes, never apply
+  remote changes (send-only; an explicit `override` verb); `downstream` = apply remote changes,
+  never publish local edits (receive-only); `sync` = two-way; `read` = view without a local copy.
+- **Visibility**: `private`, `shared-with` (named subset), `common` (all members). Cryptographically
+  it is capability distribution: the namespace **write key** goes to writing members; read-only
+  members get the namespace id; **confidential shares encrypt entry payloads with a per-share
+  key** (MLS later), so a node that only stores blobs sees nothing.
+- **Content**: blobs by BLAKE3 hash (the same content store as snapshots and artifacts), verified
+  streaming, resumable; manifests carry **block lists for chunk-level delta** (128 KiB blocks);
+  deletes are signed tombstones; **conflicts are never silent** — a conflicting file is kept as
+  `name.conflict-<node>-<epoch>` and recorded in `share.<name>.conflicts`; versioning
+  (staggered/trash) is a per-share policy; `introducer` shares reach introduced nodes.
+- **Addressing**: `node.<alias>.share.<name>.files.<relpath>` for reads from anywhere;
+  `codex net share create|attach|publish|subscribe|override`; `codex net send/receive` for one-off
+  transfers. Local paths are bindings; the same share may be mounted at different places per node.
+- **Structure, not one feature** (SR-14): the share record is the extension point — selective
+  sync patterns (`.ignore[]`), quotas, history policy and snapshot links are fields on the record,
+  not new mechanisms; further fields are added there.
+
+### 37.7 Remote filesystem access
+
+- **Primary**: the address layer — `node.<alias>.share.<name>.files.<relpath>`, `codex net
+  get/put`, blobs by hash. It needs no mount and works in every surface (CLI, language, MCP).
+- **Optional mount** (a convenience view over a share or a namespace, never the core): **no
+  kernel extension** (SR-14). Linux: `fuser`/fuse3. macOS: **FSKit** primary (macOS 26+,
+  userspace filesystems, no kext, no Recovery Mode) with **FUSE-T** as the fallback (kext-less
+  FUSE translating to a local NFSv4/SMB/FSKit server); macFUSE's kext path is not used.
+  Performance caveat recorded: FSKit volumes are slower than kext-backed FUSE (≈26× on a `find`
+  traversal in a 2026 benchmark); the address layer is the fast path.
+- **9P interop** (optional, read-only): the graph or a share exported over 9P for `v9fs` on
+  Linux or `plan9port`/`9pfuse` (which needs FUSE on macOS) — a courtesy to the lineage, not a
+  protocol dependency. The wire protocol is §37.2's, not 9P.
+
+### 37.8 What the network is not, and open points
+
+**Not in scope for v1**: a VPN (no L3 tunnelling or subnet router); a cluster scheduler (no
+placement/HA); a POSIX-coherent distributed filesystem (no mmap, no cross-host locks); a public
+DHT/swarm (prioritised after v1); model-weight distribution; an identity provider for the open
+internet.
+
+**Open points** (records when they land): **MLS** (RFC 9420) for group-encrypted shares and
+untrusted storage nodes; **attenuable tokens** (UCAN/biscuit-like) for delegation; **namespace
+overlays** in dispatch; **public swarm** priorities; per-file selective sync patterns beyond
+`.ignore[]`; a self-hosted relay default. The `codex-net` (roster, pairing, transports,
+dispatch) and `codex-share` (manifests, blobs, modes) crates carry the implementation (§29.1);
+`codex-net` is ordered after M2.
 
 ## Annex A — Definitions (glossary)
 

@@ -870,3 +870,27 @@ store (V33); changes route through nix tooling.
 paragraph; record `SR-13`; front line SR-13.
 
 ---
+
+## SR-14 — The codex network: paired nodes, the `node` domain, shares (2026-12-30)
+
+**Status:** agreed (owner: "i agree with the SR14 draft … fold the SR14", with: federation already
+now, libp2p transport backend, no second daemon, no kext — FSKit primary with FUSE-T fallback).
+
+**Ruling.** §37.0–37.8 (new chapter) + §7.5 `node` root domain and "Network nodes" note + §19.2
+peer-is-an-agent cross-reference + §29.1 crates `codex-net`, `codex-share`. Membership: signed
+roster CRDT, roles (`coordinator`/`relay`/`member`), invite policy `closed`/`member`/`quorum(k)`,
+remove-wins conflict rule, coordinator absence harmless. Transports: iroh (primary) and libp2p
+(federation now; AutoNAT/circuit relay v2/DCUtR), one typed op protocol (fid-like handles).
+Addressing: `node.<alias>.<domain>…` + canonical `node.<fingerprint>.<domain>…`, auto-mount on
+join; `net.*` stays the host's network state. Capability catalog, per-peer grants (§19.2 style),
+per-user execution, tokens, async `E_NEEDS_CONFIRM`, audit both sides, quotas. Dispatch
+(`codex dispatch <peer> <script|expr>`), namespace overlays later, model capability = whole-request
+routing + streaming. Shares: no second daemon — namespace + manifest + policy in the graph
+(`share.<name>.*`), blake3 blobs with chunk lists, Syncthing semantics (modes
+`sync`/`upstream`/`downstream`/`read`; visibility `private`/`shared-with`/`common`; conflict copies
+`name.conflict-<node>-<epoch>`; versioning; introducer; encrypted untrusted shares); extension
+fields on the record. Remote FS: address layer primary; optional mount fuse3 (Linux) / FSKit
+primary + FUSE-T fallback (macOS); no kext; 9P/v9fs read-only interop optional. Not in scope:
+VPN, HA cluster, POSIX coherence, public DHT/swarm (later), weight distribution. Record `SR-14`.
+
+---
