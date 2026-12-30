@@ -1,0 +1,1097 @@
+//! T112 evaluator: statements, control flow, closures, pipelines and the `EvalBudget`
+//! (INV11). Built on T111's value layer (`EvalValue` + `semantics`).
+//!
+//! Decisions (recorded in ORD-112 RESULT):
+//! * lexical environment — a persistent, immutable reference-counted chain (`Rc<Env>`); every
+//!   `let`/param/loop/match binding pushes one node; closures capture the chain by `Rc`;
+//!   closures capture by value/immutably as §8.3 requires. Recursion binds the closure's own
+//!   name in the call frame, so `fn f() { f() }` works without a reference cycle.
+//! * `let` yields `null`; a block's value is the value of its last statement — expression
+//!   statements yield their value, `if`/`match` yield the selected branch/arm value, and
+//!   `let`/`fn`/`for`/`while` yield `null`; an empty block yields `null`.
+//! * `for` iterates a `List` (elements) or a `Map` (keys, insertion order); anything else is
+//!   `E_TYPE`.
+//! * arity mismatch is `E_TYPE` with the signature in the message; defaults are evaluated at
+//!   call time in the callee scope, after earlier parameters are bound.
+//! * unresolved names are `E_NOT_FOUND`; a postfix `.name` is a Map lookup, and `.name(args)`
+//!   calls a closure stored under `name` in the Map. Any other method call is `E_TYPE` saying
+//!   that builtins arrive in T114 (no builtins are faked).
+//! * errors are values: a failing statement/expression yields `EvalValue::Error` and stops the
+//!   block/program; `evaluate_program` returns `ProgramOutcome { value, error }`.
+
+use std::cell::RefCell;
+use std::rc::Rc;
+
+use codex_proto::Span;
+
+use crate::ast::{
+    Arg, ArgKind, BinOp, Block, BlockOrExpr, ElseBranch, Expr, ExprKind, Literal, MapKey, MatchArm,
+    Param, PatternKind, Postfix, Program, Stmt, StmtKind, StrPart,
+};
+use crate::budget::{BudgetMeter, ENV_BINDING_BYTES, EvalBudget};
+use crate::semantics::{self, Scope};
+use crate::value::{EvalError, EvalErrorCode, EvalMap, EvalValue};
+
+/// A lexical environment frame: a mutable binding list plus an optional enclosing frame.
+/// Blocks/loops/arms push a child frame; `let` appends to the current frame; assignment
+/// updates the nearest existing binding in the chain. Closures capture a flattened snapshot of
+/// the visible bindings by value (so later assignments do not change a closure), which is the
+/// §8.3 "closures capture by value" rule without reference cycles.
+#[derive(Debug)]
+pub struct Env {
+    parent: Option<Rc<RefCell<Env>>>,
+    bindings: Vec<(String, EvalValue)>,
+}
+
+fn lookup(env: &Option<Rc<RefCell<Env>>>, name: &str) -> Option<EvalValue> {
+    let mut cursor = env.clone();
+    while let Some(frame) = cursor {
+        let (found, parent) = {
+            let borrowed = frame.borrow();
+            let found = borrowed
+                .bindings
+                .iter()
+                .rev()
+                .find(|(key, _)| key == name)
+                .map(|(_, value)| value.clone());
+            (found, borrowed.parent.clone())
+        };
+        if let Some(value) = found {
+            return Some(value);
+        }
+        cursor = parent;
+    }
+    None
+}
+
+fn flatten_bindings(env: &Option<Rc<RefCell<Env>>>) -> Vec<(String, EvalValue)> {
+    let mut out: Vec<(String, EvalValue)> = Vec::new();
+    let mut cursor = env.clone();
+    while let Some(frame) = cursor {
+        let (bindings, parent) = {
+            let borrowed = frame.borrow();
+            (borrowed.bindings.clone(), borrowed.parent.clone())
+        };
+        for (key, value) in bindings.into_iter().rev() {
+            if !out.iter().any(|(existing, _)| existing == &key) {
+                out.push((key, value));
+            }
+        }
+        cursor = parent;
+    }
+    out
+}
+
+fn assign_existing(env: &Option<Rc<RefCell<Env>>>, name: &str, value: &EvalValue) -> bool {
+    let mut cursor = env.clone();
+    while let Some(frame) = cursor {
+        let parent = {
+            let mut borrowed = frame.borrow_mut();
+            let mut found = false;
+            for (key, slot) in borrowed.bindings.iter_mut().rev() {
+                if key == name {
+                    *slot = value.clone();
+                    found = true;
+                    break;
+                }
+            }
+            if found {
+                return true;
+            }
+            borrowed.parent.clone()
+        };
+        cursor = parent;
+    }
+    false
+}
+
+/// The body of a closure: a `fn` body block or a lambda expression.
+#[derive(Debug, Clone)]
+pub enum ClosureBody {
+    /// `fn name(params) { … }`.
+    Block(Block),
+    /// `x => expr`.
+    Expr(Expr),
+}
+
+/// A closure or lambda value: parameters, body and captured lexical environment.
+#[derive(Debug)]
+pub struct ClosureValue {
+    /// The function name for a `fn` binding (`None` for a lambda).
+    pub name: Option<String>,
+    /// Parameters with optional defaults.
+    pub params: Vec<Param>,
+    /// Body block or expression.
+    pub body: ClosureBody,
+    /// Captured lexical environment: a flattened snapshot of visible bindings (by value).
+    pub captured: Rc<Vec<(String, EvalValue)>>,
+}
+
+/// The result of evaluating a whole program: the final value, or the uncaught error.
+#[derive(Debug, Clone, PartialEq)]
+pub struct ProgramOutcome {
+    /// The final value (`Null` when an uncaught error stopped the program).
+    pub value: EvalValue,
+    /// The uncaught error, when the program failed.
+    pub error: Option<EvalError>,
+}
+
+/// Evaluation context: the current lexical environment and the budget meter.
+#[derive(Debug)]
+pub struct Ctx {
+    env: Option<Rc<RefCell<Env>>>,
+    meter: BudgetMeter,
+}
+
+impl Ctx {
+    /// A fresh context with the default budget and a root environment.
+    pub fn new() -> Self {
+        Self::with_budget(EvalBudget::default())
+    }
+
+    /// A fresh context with an explicit budget.
+    pub fn with_budget(budget: EvalBudget) -> Self {
+        let root = Rc::new(RefCell::new(Env {
+            parent: None,
+            bindings: Vec::new(),
+        }));
+        Self {
+            env: Some(root),
+            meter: BudgetMeter::new(budget),
+        }
+    }
+
+    /// The budget meter (steps/depth/heap counters and limits).
+    pub fn meter(&self) -> &BudgetMeter {
+        &self.meter
+    }
+
+    /// Look up a name in the current lexical chain.
+    pub fn get(&self, name: &str) -> Option<EvalValue> {
+        lookup(&self.env, name)
+    }
+
+    /// Bind a name in the current scope (appends to the current frame).
+    pub fn bind(&mut self, name: &str, value: EvalValue) {
+        if let Some(frame) = &self.env {
+            frame.borrow_mut().bindings.push((name.to_string(), value));
+        }
+    }
+
+    /// Push a fresh child frame (block/arm/iteration scope); returns the previous frame.
+    fn push_child(&mut self) -> Option<Rc<RefCell<Env>>> {
+        let child = Rc::new(RefCell::new(Env {
+            parent: self.env.clone(),
+            bindings: Vec::new(),
+        }));
+        self.env.replace(child)
+    }
+
+    /// Assign to the nearest existing binding; returns false when no binding exists.
+    fn assign(&mut self, name: &str, value: &EvalValue) -> bool {
+        assign_existing(&self.env, name, value)
+    }
+
+    fn bind_charged(&mut self, name: &str, value: EvalValue, span: Span) -> Result<(), EvalValue> {
+        charge(self, ENV_BINDING_BYTES.saturating_add(name.len()), span)?;
+        self.bind(name, value);
+        Ok(())
+    }
+
+    fn step(&mut self, span: Span) -> Result<(), EvalValue> {
+        self.meter
+            .step()
+            .map_err(|error| EvalValue::Error(attach_span(error, span)))
+    }
+
+    fn charge(&mut self, bytes: usize, span: Span) -> Result<(), EvalValue> {
+        charge(self, bytes, span)
+    }
+}
+
+impl Default for Ctx {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+impl Scope for Ctx {
+    fn get(&self, name: &str) -> Option<EvalValue> {
+        lookup(&self.env, name)
+    }
+}
+
+fn charge(ctx: &mut Ctx, bytes: usize, span: Span) -> Result<(), EvalValue> {
+    ctx.meter
+        .charge_heap(bytes)
+        .map_err(|error| EvalValue::Error(attach_span(error, span)))
+}
+
+fn attach_span(mut error: EvalError, span: Span) -> EvalError {
+    if error.span.is_none() {
+        error.span = Some(span);
+    }
+    error
+}
+
+fn error(code: EvalErrorCode, message: impl Into<String>, span: Span) -> EvalValue {
+    EvalValue::Error(EvalError::new(code, message).with_span(span))
+}
+
+fn check_error(value: EvalValue) -> Result<EvalValue, EvalValue> {
+    match value {
+        EvalValue::Error(_) => Err(value),
+        value => Ok(value),
+    }
+}
+
+/// Estimate the heap footprint of a value (documented approximate accounting table).
+pub fn estimate_heap(value: &EvalValue) -> usize {
+    match value {
+        EvalValue::Null
+        | EvalValue::Bool(_)
+        | EvalValue::Int(_)
+        | EvalValue::Float(_)
+        | EvalValue::Size(_)
+        | EvalValue::Duration(_)
+        | EvalValue::Percent(_) => 16,
+        EvalValue::Str(text) => 24usize.saturating_add(text.len()),
+        EvalValue::Regex(regex) => 32usize
+            .saturating_add(regex.pattern.len())
+            .saturating_add(regex.flags.len()),
+        EvalValue::List(items) => items.iter().fold(24usize, |acc, item| {
+            acc.saturating_add(16).saturating_add(estimate_heap(item))
+        }),
+        EvalValue::Map(map) => map.iter().fold(24usize, |acc, (key, value)| {
+            acc.saturating_add(24)
+                .saturating_add(key.len())
+                .saturating_add(estimate_heap(value))
+        }),
+        EvalValue::CellPath(path) | EvalValue::Opaque(path) => 24usize.saturating_add(path.len()),
+        EvalValue::Closure(_) => 64,
+        EvalValue::Error(error) => 32usize.saturating_add(error.message.len()),
+    }
+}
+
+fn estimate_value_len(value: &EvalValue) -> usize {
+    estimate_heap(value)
+}
+
+/// Evaluate a whole program.
+pub fn evaluate_program(program: &Program, ctx: &mut Ctx) -> ProgramOutcome {
+    let mut last = EvalValue::Null;
+    for stmt in &program.stmts {
+        let value = eval_stmt(stmt, ctx);
+        match value {
+            EvalValue::Error(error) => {
+                return ProgramOutcome {
+                    value: EvalValue::Null,
+                    error: Some(error),
+                };
+            }
+            value => last = value,
+        }
+    }
+    match last {
+        EvalValue::Error(error) => ProgramOutcome {
+            value: EvalValue::Null,
+            error: Some(error),
+        },
+        value => ProgramOutcome { value, error: None },
+    }
+}
+
+/// Evaluate one expression in `ctx` (public for tests and for T112 callers).
+pub fn evaluate_expr_in(expr: &Expr, ctx: &mut Ctx) -> EvalValue {
+    eval_expr(expr, ctx).unwrap_or_else(|error| error)
+}
+
+fn eval_block(block: &Block, ctx: &mut Ctx) -> EvalValue {
+    let saved = ctx.env.clone();
+    let _ = ctx.push_child();
+    let mut last = EvalValue::Null;
+    for stmt in &block.stmts {
+        let value = eval_stmt(stmt, ctx);
+        if let EvalValue::Error(_) = value {
+            ctx.env = saved;
+            return value;
+        }
+        last = value;
+    }
+    ctx.env = saved;
+    last
+}
+
+fn eval_stmt(stmt: &Stmt, ctx: &mut Ctx) -> EvalValue {
+    if let Err(error) = ctx.step(stmt.span) {
+        return error;
+    }
+    match &stmt.kind {
+        StmtKind::Let { name, value } => {
+            let value = match eval_expr(value, ctx) {
+                Err(error) => return error,
+                Ok(value) => value,
+            };
+            if let Err(error) = ctx.bind_charged(name, value, stmt.span) {
+                return error;
+            }
+            EvalValue::Null
+        }
+        StmtKind::Fn {
+            export: _,
+            path,
+            params,
+            body,
+        } => {
+            let name = path.join(".");
+            let captured = flatten_bindings(&ctx.env);
+            let bytes = 64usize.saturating_add(params.len() * 24).saturating_add(
+                captured
+                    .iter()
+                    .map(|(key, value)| key.len().saturating_add(estimate_heap(value)))
+                    .sum::<usize>(),
+            );
+            if let Err(error) = ctx.charge(bytes, stmt.span) {
+                return error;
+            }
+            let closure = ClosureValue {
+                name: Some(name.clone()),
+                params: params.clone(),
+                body: ClosureBody::Block(body.clone()),
+                captured: Rc::new(captured),
+            };
+            let value = EvalValue::Closure(Rc::new(closure));
+            if let Err(error) = ctx.bind_charged(&name, value, stmt.span) {
+                return error;
+            }
+            EvalValue::Null
+        }
+        StmtKind::If {
+            cond,
+            then_block,
+            else_branch,
+        } => {
+            let cond = match eval_expr(cond, ctx) {
+                Err(error) => return error,
+                Ok(value) => value,
+            };
+            if semantics::is_truthy(&cond) {
+                eval_block(then_block, ctx)
+            } else {
+                match else_branch {
+                    Some(ElseBranch::Block(block)) => eval_block(block, ctx),
+                    Some(ElseBranch::If(inner)) => eval_stmt(inner, ctx),
+                    None => EvalValue::Null,
+                }
+            }
+        }
+        StmtKind::For { var, iter, body } => eval_for(var, iter, body, stmt.span, ctx),
+        StmtKind::While { cond, body } => eval_while(cond, body, stmt.span, ctx),
+        StmtKind::Match { scrutinee, arms } => eval_match(scrutinee, arms, stmt.span, ctx),
+        StmtKind::Assign {
+            set,
+            op,
+            target,
+            value,
+        } => {
+            if *set {
+                return error(
+                    EvalErrorCode::Validation,
+                    "`set` writes are not available in the evaluator (T116)",
+                    stmt.span,
+                );
+            }
+            if *op != crate::ast::AssignOp::Set {
+                return error(
+                    EvalErrorCode::Validation,
+                    "compound assignment (`+=`/`-=`) is not available in the evaluator (T116)",
+                    stmt.span,
+                );
+            }
+            let ExprKind::Ident(name) = &target.kind else {
+                return error(
+                    EvalErrorCode::Validation,
+                    "assignment target must be a local binding; cell writes are T116",
+                    stmt.span,
+                );
+            };
+            let value = match eval_expr(value, ctx) {
+                Err(error) => return error,
+                Ok(value) => value,
+            };
+            if let Err(error) = ctx.charge(ENV_BINDING_BYTES.saturating_add(name.len()), stmt.span)
+            {
+                return error;
+            }
+            if ctx.assign(name, &value) {
+                EvalValue::Null
+            } else {
+                error(
+                    EvalErrorCode::NotFound,
+                    format!("cannot assign to undefined binding `{name}`"),
+                    stmt.span,
+                )
+            }
+        }
+        StmtKind::Expr { expr, redirects } => {
+            if !redirects.is_empty() {
+                return error(
+                    EvalErrorCode::Validation,
+                    "redirects are not available in the evaluator (T114/T116)",
+                    stmt.span,
+                );
+            }
+            eval_expr(expr, ctx).unwrap_or_else(|error| error)
+        }
+        StmtKind::Cmd { .. } => error(
+            EvalErrorCode::Validation,
+            "command statements are not available in the evaluator (T114/T116)",
+            stmt.span,
+        ),
+    }
+}
+
+fn eval_for(var: &str, iter: &Expr, body: &Block, span: Span, ctx: &mut Ctx) -> EvalValue {
+    let iterable = match eval_expr(iter, ctx) {
+        Err(error) => return error,
+        Ok(value) => value,
+    };
+    if let Err(error) = ctx.charge(estimate_heap(&iterable), span) {
+        return error;
+    }
+    let items: Vec<EvalValue> = match &iterable {
+        EvalValue::List(items) => items.clone(),
+        EvalValue::Map(map) => map
+            .iter()
+            .map(|(key, _)| EvalValue::Str(key.to_string()))
+            .collect(),
+        other => {
+            return error(
+                EvalErrorCode::Type,
+                format!(
+                    "`for` expects a List or Map to iterate, got {}",
+                    other.type_name()
+                ),
+                span,
+            );
+        }
+    };
+    let saved = ctx.env.clone();
+    for item in items {
+        if let Err(error) = ctx.step(span) {
+            ctx.env = saved;
+            return error;
+        }
+        ctx.env = saved.clone();
+        let _ = ctx.push_child();
+        if let Err(error) = ctx.bind_charged(var, item, span) {
+            ctx.env = saved.clone();
+            return error;
+        }
+        let value = eval_block(body, ctx);
+        if let EvalValue::Error(_) = value {
+            ctx.env = saved;
+            return value;
+        }
+        ctx.env = saved.clone();
+    }
+    ctx.env = saved;
+    EvalValue::Null
+}
+
+fn eval_while(cond: &Expr, body: &Block, span: Span, ctx: &mut Ctx) -> EvalValue {
+    loop {
+        if let Err(error) = ctx.step(span) {
+            return error;
+        }
+        let cond = match eval_expr(cond, ctx) {
+            Err(error) => return error,
+            Ok(value) => value,
+        };
+        if !semantics::is_truthy(&cond) {
+            return EvalValue::Null;
+        }
+        let value = eval_block(body, ctx);
+        if let EvalValue::Error(_) = value {
+            return value;
+        }
+    }
+}
+
+fn eval_match(scrutinee: &Expr, arms: &[MatchArm], span: Span, ctx: &mut Ctx) -> EvalValue {
+    let subject = match eval_expr(scrutinee, ctx) {
+        Err(error) => return error,
+        Ok(value) => value,
+    };
+    for arm in arms {
+        let saved = ctx.env.clone();
+        let _ = ctx.push_child();
+        match pattern_matches(&arm.pattern.kind, &arm.pattern.span, &subject, ctx) {
+            Err(error) => {
+                ctx.env = saved;
+                return error;
+            }
+            Ok(None) => {
+                ctx.env = saved;
+                continue;
+            }
+            Ok(Some(())) => {
+                let value = match &arm.body {
+                    BlockOrExpr::Expr(expr) => eval_expr(expr, ctx).unwrap_or_else(|error| error),
+                    BlockOrExpr::Block(block) => eval_block(block, ctx),
+                };
+                ctx.env = saved;
+                return value;
+            }
+        }
+    }
+    error(
+        EvalErrorCode::Type,
+        format!("no match arm for {}", subject.type_name()),
+        span,
+    )
+}
+
+fn pattern_matches(
+    pattern: &PatternKind,
+    span: &Span,
+    subject: &EvalValue,
+    ctx: &mut Ctx,
+) -> Result<Option<()>, EvalValue> {
+    match pattern {
+        PatternKind::Literal(literal) => {
+            let value = check_error(semantics::eval_literal_value(literal, *span))?;
+            Ok(match semantics::eq_values(subject, &value) {
+                Ok(true) => Some(()),
+                Ok(false) | Err(_) => None,
+            })
+        }
+        PatternKind::Str(lit) => {
+            let value = eval_str(lit, *span, ctx)?;
+            Ok(match semantics::eq_values(subject, &value) {
+                Ok(true) => Some(()),
+                Ok(false) | Err(_) => None,
+            })
+        }
+        PatternKind::Bind(name) => {
+            if name != "_" {
+                ctx.charge(estimate_heap(subject), *span)?;
+                ctx.bind_charged(name, subject.clone(), *span)?;
+            }
+            Ok(Some(()))
+        }
+        PatternKind::WildcardIf(guard) => {
+            let guard = eval_expr(guard, ctx)?;
+            if semantics::is_truthy(&guard) {
+                Ok(Some(()))
+            } else {
+                Ok(None)
+            }
+        }
+    }
+}
+
+fn eval_expr(expr: &Expr, ctx: &mut Ctx) -> Result<EvalValue, EvalValue> {
+    match eval_expr_inner(expr, ctx) {
+        Ok(EvalValue::Error(error)) => Err(EvalValue::Error(error)),
+        other => other,
+    }
+}
+
+fn eval_expr_inner(expr: &Expr, ctx: &mut Ctx) -> Result<EvalValue, EvalValue> {
+    ctx.step(expr.span)?;
+    match &expr.kind {
+        ExprKind::Literal(literal) => {
+            if let Literal::Regex(pattern) = literal {
+                ctx.charge(pattern.len().saturating_add(64), expr.span)?;
+            } else if let Literal::Glob(raw) = literal {
+                ctx.charge(raw.len().saturating_add(24), expr.span)?;
+            }
+            check_error(semantics::eval_literal_value(literal, expr.span))
+        }
+        ExprKind::Str(lit) => eval_str(lit, expr.span, ctx),
+        ExprKind::List(items) => {
+            ctx.charge(items.len().saturating_mul(24), expr.span)?;
+            let mut out = Vec::with_capacity(items.len());
+            for item in items {
+                out.push(eval_expr(item, ctx)?);
+            }
+            Ok(EvalValue::List(out))
+        }
+        ExprKind::Map(entries) => {
+            ctx.charge(entries.len().saturating_mul(40), expr.span)?;
+            let mut out = EvalMap::new();
+            for entry in entries {
+                let value = eval_expr(&entry.value, ctx)?;
+                let key = match &entry.key {
+                    MapKey::Ident(key) | MapKey::Str(key) => key.clone(),
+                };
+                out.insert(key, value);
+            }
+            Ok(EvalValue::Map(out))
+        }
+        ExprKind::Ident(name) => lookup(&ctx.env, name).ok_or_else(|| {
+            error(
+                EvalErrorCode::NotFound,
+                format!("unbound identifier `{name}`"),
+                expr.span,
+            )
+        }),
+        ExprKind::EnvRead(name) => {
+            let qualified = format!("env.{name}");
+            lookup(&ctx.env, &qualified)
+                .or_else(|| lookup(&ctx.env, name))
+                .ok_or_else(|| {
+                    error(
+                        EvalErrorCode::NotFound,
+                        format!("unset environment variable `{name}`"),
+                        expr.span,
+                    )
+                })
+        }
+        ExprKind::Call { name, args } => call_named(name, None, args, expr.span, ctx),
+        ExprKind::Block(block) => Ok(eval_block(block, ctx)),
+        ExprKind::Lambda { params, body } => {
+            let captured = flatten_bindings(&ctx.env);
+            let bytes = 64usize.saturating_add(params.len() * 24).saturating_add(
+                captured
+                    .iter()
+                    .map(|(key, value)| key.len().saturating_add(estimate_heap(value)))
+                    .sum::<usize>(),
+            );
+            ctx.charge(bytes, expr.span)?;
+            Ok(EvalValue::Closure(Rc::new(ClosureValue {
+                name: None,
+                params: params.clone(),
+                body: ClosureBody::Expr((**body).clone()),
+                captured: Rc::new(captured),
+            })))
+        }
+        ExprKind::Unary { op, expr: inner } => {
+            let value = eval_expr(inner, ctx)?;
+            Ok(semantics::unary_value(*op, &value, expr.span))
+        }
+        ExprKind::Binary { op, lhs, rhs } => eval_binary(*op, lhs, rhs, expr.span, ctx),
+        ExprKind::Range { .. } => Err(error(
+            EvalErrorCode::Validation,
+            "ranges are not available in the evaluator (T112)",
+            expr.span,
+        )),
+        ExprKind::Postfix { base, step } => eval_postfix(base, step, expr.span, ctx),
+    }
+}
+
+fn eval_str(lit: &crate::ast::StrLit, span: Span, ctx: &mut Ctx) -> Result<EvalValue, EvalValue> {
+    let mut out = String::new();
+    for part in &lit.parts {
+        match part {
+            StrPart::Lit(text) => {
+                ctx.charge(text.len().saturating_add(24), span)?;
+                out.push_str(text);
+            }
+            StrPart::Expr(expr) => {
+                let value = eval_expr(expr, ctx)?;
+                let text = value.to_text();
+                ctx.charge(text.len().saturating_add(24), span)?;
+                out.push_str(&text);
+            }
+        }
+    }
+    Ok(EvalValue::Str(out))
+}
+
+fn eval_binary(
+    op: BinOp,
+    lhs: &Expr,
+    rhs: &Expr,
+    span: Span,
+    ctx: &mut Ctx,
+) -> Result<EvalValue, EvalValue> {
+    match op {
+        BinOp::AndAnd | BinOp::OrOr => {
+            let left = eval_expr(lhs, ctx)?;
+            match op {
+                BinOp::AndAnd => {
+                    if !semantics::is_truthy(&left) {
+                        return Ok(EvalValue::Bool(false));
+                    }
+                    let right = eval_expr(rhs, ctx)?;
+                    Ok(EvalValue::Bool(semantics::is_truthy(&right)))
+                }
+                BinOp::OrOr => {
+                    if semantics::is_truthy(&left) {
+                        return Ok(EvalValue::Bool(true));
+                    }
+                    let right = eval_expr(rhs, ctx)?;
+                    Ok(EvalValue::Bool(semantics::is_truthy(&right)))
+                }
+                _ => Ok(EvalValue::Null),
+            }
+        }
+        BinOp::And | BinOp::Or => {
+            let left = eval_expr(lhs, ctx)?;
+            let right = eval_expr(rhs, ctx)?;
+            let result = if op == BinOp::And {
+                semantics::is_truthy(&left) && semantics::is_truthy(&right)
+            } else {
+                semantics::is_truthy(&left) || semantics::is_truthy(&right)
+            };
+            Ok(EvalValue::Bool(result))
+        }
+        BinOp::Pipe => eval_pipe(lhs, rhs, span, ctx),
+        _ => {
+            let left = eval_expr(lhs, ctx)?;
+            let right = eval_expr(rhs, ctx)?;
+            charge_binary_result(op, &left, &right, span, ctx)?;
+            Ok(semantics::binary_values(op, &left, &right, span))
+        }
+    }
+}
+
+fn charge_binary_result(
+    op: BinOp,
+    left: &EvalValue,
+    right: &EvalValue,
+    span: Span,
+    ctx: &mut Ctx,
+) -> Result<(), EvalValue> {
+    if op == BinOp::Add {
+        match (left, right) {
+            (EvalValue::Str(a), EvalValue::Str(b)) => {
+                ctx.charge(a.len().saturating_add(b.len()).saturating_add(24), span)?;
+            }
+            (EvalValue::List(a), EvalValue::List(b)) => {
+                let bytes = a.iter().chain(b.iter()).fold(24usize, |acc, item| {
+                    acc.saturating_add(16)
+                        .saturating_add(estimate_value_len(item))
+                });
+                ctx.charge(bytes, span)?;
+            }
+            _ => {}
+        }
+    }
+    if matches!(
+        op,
+        BinOp::Lt | BinOp::Le | BinOp::Gt | BinOp::Ge | BinOp::Match | BinOp::NotMatch
+    ) {
+        if let EvalValue::List(items) = left {
+            ctx.charge(items.len().saturating_mul(24), span)?;
+        } else if let EvalValue::List(items) = right {
+            ctx.charge(items.len().saturating_mul(24), span)?;
+        }
+    }
+    // Other arithmetic over lists broadcasts/pairs and allocates a result list of that length.
+    if matches!(op, BinOp::Sub | BinOp::Mul | BinOp::Div | BinOp::Mod) {
+        let len = match (left, right) {
+            (EvalValue::List(a), EvalValue::List(b)) if a.len() != b.len() => 0,
+            (EvalValue::List(a), EvalValue::List(_)) => a.len(),
+            (EvalValue::List(a), _) => a.len(),
+            (_, EvalValue::List(b)) => b.len(),
+            _ => 0,
+        };
+        if len > 0 {
+            ctx.charge(len.saturating_mul(24), span)?;
+        }
+    }
+    Ok(())
+}
+
+fn eval_pipe(lhs: &Expr, rhs: &Expr, span: Span, ctx: &mut Ctx) -> Result<EvalValue, EvalValue> {
+    let left = eval_expr(lhs, ctx)?;
+    match &rhs.kind {
+        ExprKind::Ident(name) => {
+            let callee = lookup(&ctx.env, name).ok_or_else(|| {
+                error(
+                    EvalErrorCode::NotFound,
+                    format!("unbound identifier `{name}`"),
+                    rhs.span,
+                )
+            })?;
+            call_closure_value(&callee, vec![left], span, ctx)
+        }
+        ExprKind::Call { name, args } => call_named(name, Some(left), args, span, ctx),
+        _ => {
+            let value = eval_expr(rhs, ctx)?;
+            if matches!(value, EvalValue::Closure(_)) {
+                call_closure_value(&value, vec![left], span, ctx)
+            } else {
+                Err(error(
+                    EvalErrorCode::Type,
+                    format!(
+                        "`|>` expects a callable on the right, got {}",
+                        value.type_name()
+                    ),
+                    span,
+                ))
+            }
+        }
+    }
+}
+
+fn eval_args(args: &[Arg], ctx: &mut Ctx) -> Result<Vec<EvalValue>, EvalValue> {
+    let mut out = Vec::with_capacity(args.len());
+    for arg in args {
+        match &arg.kind {
+            ArgKind::Expr(expr) => out.push(eval_expr(expr, ctx)?),
+            ArgKind::Flag(flag) => {
+                ctx.charge(flag.len().saturating_add(24), arg.span)?;
+                out.push(EvalValue::Str(flag.clone()));
+            }
+        }
+    }
+    Ok(out)
+}
+
+fn call_named(
+    name: &str,
+    first: Option<EvalValue>,
+    args: &[Arg],
+    span: Span,
+    ctx: &mut Ctx,
+) -> Result<EvalValue, EvalValue> {
+    let callee = lookup(&ctx.env, name).ok_or_else(|| {
+        error(
+            EvalErrorCode::NotFound,
+            format!("unknown function `{name}`"),
+            span,
+        )
+    })?;
+    let EvalValue::Closure(closure) = &callee else {
+        return Err(error(
+            EvalErrorCode::Type,
+            format!("`{name}` is not callable (it is {})", callee.type_name()),
+            span,
+        ));
+    };
+    let total = args.len() + usize::from(first.is_some());
+    check_arity(closure, total, span)?;
+    let mut values = Vec::with_capacity(total);
+    if let Some(first) = first {
+        values.push(first);
+    }
+    values.extend(eval_args(args, ctx)?);
+    call_closure_value(&callee, values, span, ctx)
+}
+
+fn signature(closure: &ClosureValue) -> String {
+    let name = closure.name.as_deref().unwrap_or("lambda");
+    let params: Vec<String> = closure
+        .params
+        .iter()
+        .map(|param| {
+            if param.default.is_some() {
+                format!("{} = …", param.name)
+            } else {
+                param.name.clone()
+            }
+        })
+        .collect();
+    format!("{name}({})", params.join(", "))
+}
+
+fn check_arity(closure: &ClosureValue, count: usize, span: Span) -> Result<(), EvalValue> {
+    let required = closure
+        .params
+        .iter()
+        .filter(|param| param.default.is_none())
+        .count();
+    let maximum = closure.params.len();
+    if count < required || count > maximum {
+        return Err(error(
+            EvalErrorCode::Type,
+            format!(
+                "arity mismatch: {} expects {required}..={maximum} arguments, got {count}",
+                signature(closure)
+            ),
+            span,
+        ));
+    }
+    Ok(())
+}
+
+fn call_closure_value(
+    callee: &EvalValue,
+    args: Vec<EvalValue>,
+    span: Span,
+    ctx: &mut Ctx,
+) -> Result<EvalValue, EvalValue> {
+    let EvalValue::Closure(closure) = callee else {
+        return Err(error(
+            EvalErrorCode::Type,
+            format!("value of type {} is not callable", callee.type_name()),
+            span,
+        ));
+    };
+    check_arity(closure, args.len(), span)?;
+    ctx.meter
+        .enter_call()
+        .map_err(|error| EvalValue::Error(attach_span(error, span)))?;
+    let saved = ctx.env.clone();
+    let captured_bytes = closure.captured.iter().fold(0usize, |acc, (key, value)| {
+        acc.saturating_add(ENV_BINDING_BYTES)
+            .saturating_add(key.len())
+            .saturating_add(estimate_heap(value))
+    });
+    if let Err(error) = ctx.charge(captured_bytes, span) {
+        ctx.meter.leave_call();
+        return Err(error);
+    }
+    let captured_frame = Rc::new(RefCell::new(Env {
+        parent: None,
+        bindings: (*closure.captured).clone(),
+    }));
+    let call_frame = Rc::new(RefCell::new(Env {
+        parent: Some(captured_frame),
+        bindings: Vec::new(),
+    }));
+    ctx.env = Some(call_frame);
+    let result = (|| -> Result<EvalValue, EvalValue> {
+        if let Some(name) = &closure.name {
+            ctx.bind_charged(name, callee.clone(), span)?;
+        }
+        for (index, param) in closure.params.iter().enumerate() {
+            let value = if let Some(value) = args.get(index) {
+                value.clone()
+            } else {
+                match &param.default {
+                    Some(default) => eval_expr(default, ctx)?,
+                    None => {
+                        return Err(error(
+                            EvalErrorCode::Type,
+                            format!(
+                                "arity mismatch: {} is missing required argument `{}`",
+                                signature(closure),
+                                param.name
+                            ),
+                            span,
+                        ));
+                    }
+                }
+            };
+            ctx.bind_charged(&param.name, value, param.span)?;
+        }
+        match &closure.body {
+            ClosureBody::Expr(expr) => eval_expr(expr, ctx),
+            ClosureBody::Block(block) => Ok(eval_block(block, ctx)),
+        }
+    })();
+    ctx.env = saved;
+    ctx.meter.leave_call();
+    result
+}
+
+fn eval_postfix(
+    base: &Expr,
+    step: &Postfix,
+    span: Span,
+    ctx: &mut Ctx,
+) -> Result<EvalValue, EvalValue> {
+    let base_value = eval_expr(base, ctx)?;
+    match step {
+        Postfix::Member { name, args } => match base_value {
+            EvalValue::Map(map) => {
+                let Some(field) = map.get(name).cloned() else {
+                    return Err(error(
+                        EvalErrorCode::NotFound,
+                        format!("no field `{name}` in map"),
+                        span,
+                    ));
+                };
+                match args {
+                    None => Ok(field),
+                    Some(args) => {
+                        if let EvalValue::Closure(_) = &field {
+                            let values = eval_args(args, ctx)?;
+                            call_closure_value(&field, values, span, ctx)
+                        } else {
+                            Err(error(
+                                EvalErrorCode::Type,
+                                format!(
+                                    "field `{name}` is not callable (it is {}); builtins arrive in T114",
+                                    field.type_name()
+                                ),
+                                span,
+                            ))
+                        }
+                    }
+                }
+            }
+            other => Err(error(
+                EvalErrorCode::Type,
+                format!(
+                    "cannot call or read `.{}` on {}; builtins arrive in T114",
+                    name,
+                    other.type_name()
+                ),
+                span,
+            )),
+        },
+        Postfix::Apply(args) => {
+            let values = eval_args(args, ctx)?;
+            if let EvalValue::Closure(_) = &base_value {
+                call_closure_value(&base_value, values, span, ctx)
+            } else {
+                Err(error(
+                    EvalErrorCode::Type,
+                    format!(
+                        "`.(args)` expects a callable base, got {}; builtins arrive in T114",
+                        base_value.type_name()
+                    ),
+                    span,
+                ))
+            }
+        }
+        Postfix::Index(index_expr) => {
+            let index = eval_expr(index_expr, ctx)?;
+            match (&base_value, &index) {
+                (EvalValue::List(items), EvalValue::Int(index)) => {
+                    if *index < 0 || (*index as usize) >= items.len() {
+                        Err(error(
+                            EvalErrorCode::NotFound,
+                            format!(
+                                "list index {index} is out of range (length {})",
+                                items.len()
+                            ),
+                            span,
+                        ))
+                    } else {
+                        Ok(items[*index as usize].clone())
+                    }
+                }
+                (EvalValue::Map(map), EvalValue::Str(key)) => {
+                    map.get(key).cloned().ok_or_else(|| {
+                        error(
+                            EvalErrorCode::NotFound,
+                            format!("no key `{key}` in map"),
+                            span,
+                        )
+                    })
+                }
+                (base_value, index) => Err(error(
+                    EvalErrorCode::Type,
+                    format!(
+                        "cannot index {} with {}",
+                        base_value.type_name(),
+                        index.type_name()
+                    ),
+                    span,
+                )),
+            }
+        }
+        Postfix::Facet(_) => Err(error(
+            EvalErrorCode::Validation,
+            "facets are not available in the evaluator (T114/T116)",
+            span,
+        )),
+        Postfix::Action { .. } => Err(error(
+            EvalErrorCode::Validation,
+            "actions are not available in the evaluator (T114/T116)",
+            span,
+        )),
+        Postfix::Overlay(_) => Err(error(
+            EvalErrorCode::Validation,
+            "environment overlays are not available in the evaluator (T116)",
+            span,
+        )),
+    }
+}

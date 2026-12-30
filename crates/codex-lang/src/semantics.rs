@@ -48,7 +48,7 @@ impl Scope for EmptyScope {
 /// Evaluate an expression against `scope`; failures are [`EvalValue::Error`] values.
 pub fn evaluate_expr(expr: &Expr, scope: &dyn Scope) -> EvalValue {
     match &expr.kind {
-        ExprKind::Literal(literal) => eval_literal(literal, expr.span),
+        ExprKind::Literal(literal) => eval_literal_value(literal, expr.span),
         ExprKind::Str(lit) => eval_str(lit, scope, expr.span),
         ExprKind::List(items) => {
             let mut out = Vec::with_capacity(items.len());
@@ -151,6 +151,7 @@ impl PartialEq for EvalValue {
             (EvalValue::Regex(a), EvalValue::Regex(b)) => {
                 a.pattern == b.pattern && a.flags == b.flags
             }
+            (EvalValue::Closure(a), EvalValue::Closure(b)) => std::rc::Rc::ptr_eq(a, b),
             (EvalValue::Opaque(a), EvalValue::Opaque(b)) => a == b,
             (EvalValue::CellPath(a), EvalValue::CellPath(b)) => a == b,
             _ => matches!(eq_values(self, other), Ok(true)),
@@ -178,7 +179,9 @@ fn describe(value: &EvalValue) -> String {
     }
 }
 
-fn eval_literal(literal: &Literal, span: Span) -> EvalValue {
+/// Evaluate a literal to its value (errors for invalid units/patterns/overflow become error
+/// values with the literal's span; T112 shares this).
+pub(crate) fn eval_literal_value(literal: &Literal, span: Span) -> EvalValue {
     match literal {
         Literal::Number(raw) => {
             let cleaned = raw.replace('_', "");
@@ -251,8 +254,13 @@ fn eval_unary(op: UnaryOp, inner: &Expr, scope: &dyn Scope, span: Span) -> EvalV
     if let EvalValue::Error(error) = value {
         return EvalValue::Error(error);
     }
+    unary_value(op, &value, span)
+}
+
+/// Apply a unary operator to an already-evaluated operand (T112 shares this).
+pub(crate) fn unary_value(op: UnaryOp, value: &EvalValue, span: Span) -> EvalValue {
     match op {
-        UnaryOp::Not => EvalValue::Bool(!is_truthy(&value)),
+        UnaryOp::Not => EvalValue::Bool(!is_truthy(value)),
         UnaryOp::Neg => match value {
             EvalValue::Int(value) => match value.checked_neg() {
                 Some(result) => EvalValue::Int(result),
@@ -274,7 +282,7 @@ fn eval_unary(op: UnaryOp, inner: &Expr, scope: &dyn Scope, span: Span) -> EvalV
             }
             other => error(
                 EvalErrorCode::Type,
-                format!("cannot negate {}", describe(&other)),
+                format!("cannot negate {}", describe(other)),
                 span,
             ),
         },
@@ -337,33 +345,45 @@ fn eval_binary(op: BinOp, lhs: &Expr, rhs: &Expr, scope: &dyn Scope, span: Span)
             if let EvalValue::Error(error) = right {
                 return EvalValue::Error(error);
             }
-            match op {
-                BinOp::Eq | BinOp::Ne => match eq_values(&left, &right) {
-                    Ok(equal) => EvalValue::Bool(if op == BinOp::Eq { equal } else { !equal }),
-                    Err(error) => EvalValue::Error(attach_span(error, span)),
-                },
-                BinOp::Lt | BinOp::Le | BinOp::Gt | BinOp::Ge => {
-                    vector_binary(&left, &right, span, |l, r| compare_scalar(op, l, r))
-                }
-                BinOp::Match | BinOp::NotMatch => {
-                    let negate = op == BinOp::NotMatch;
-                    vector_binary(&left, &right, span, |l, r| match_scalar(l, r, negate))
-                }
-                BinOp::In => match in_values(&left, &right) {
-                    Ok(result) => EvalValue::Bool(result),
-                    Err(error) => EvalValue::Error(attach_span(error, span)),
-                },
-                BinOp::Add | BinOp::Sub | BinOp::Mul | BinOp::Div | BinOp::Mod => {
-                    arithmetic(op, &left, &right, span)
-                }
-                BinOp::Pipe => error(
-                    EvalErrorCode::Validation,
-                    "pipeline evaluation needs the evaluator (T112/T114)",
-                    span,
-                ),
-                BinOp::AndAnd | BinOp::OrOr | BinOp::And | BinOp::Or => unreachable!(),
-            }
+            binary_values(op, &left, &right, span)
         }
+    }
+}
+
+/// Apply a non-short-circuit binary operator to already-evaluated operands (T112 shares
+/// this: Eq/Ne, ordering, match, `in`, arithmetic; `&&`/`||` and pipelines are handled by
+/// the caller).
+pub(crate) fn binary_values(
+    op: BinOp,
+    left: &EvalValue,
+    right: &EvalValue,
+    span: Span,
+) -> EvalValue {
+    match op {
+        BinOp::Eq | BinOp::Ne => match eq_values(left, right) {
+            Ok(equal) => EvalValue::Bool(if op == BinOp::Eq { equal } else { !equal }),
+            Err(error) => EvalValue::Error(attach_span(error, span)),
+        },
+        BinOp::Lt | BinOp::Le | BinOp::Gt | BinOp::Ge => {
+            vector_binary(left, right, span, |l, r| compare_scalar(op, l, r))
+        }
+        BinOp::Match | BinOp::NotMatch => {
+            let negate = op == BinOp::NotMatch;
+            vector_binary(left, right, span, |l, r| match_scalar(l, r, negate))
+        }
+        BinOp::In => match in_values(left, right) {
+            Ok(result) => EvalValue::Bool(result),
+            Err(error) => EvalValue::Error(attach_span(error, span)),
+        },
+        BinOp::Add | BinOp::Sub | BinOp::Mul | BinOp::Div | BinOp::Mod => {
+            arithmetic(op, left, right, span)
+        }
+        BinOp::Pipe => error(
+            EvalErrorCode::Validation,
+            "pipeline evaluation needs the evaluator (T112/T114)",
+            span,
+        ),
+        BinOp::AndAnd | BinOp::OrOr | BinOp::And | BinOp::Or => unreachable!(),
     }
 }
 
@@ -486,6 +506,7 @@ pub fn eq_values(left: &EvalValue, right: &EvalValue) -> Result<bool, EvalError>
             Ok(true)
         }
         (EvalValue::Regex(_), EvalValue::Regex(_))
+        | (EvalValue::Closure(_), EvalValue::Closure(_))
         | (EvalValue::Error(_), EvalValue::Error(_))
         | (EvalValue::Opaque(_), EvalValue::Opaque(_))
         | (EvalValue::CellPath(_), EvalValue::CellPath(_)) => Err(EvalError::new(

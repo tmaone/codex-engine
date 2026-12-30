@@ -32,6 +32,8 @@
 //!   backtick run in the content.
 
 mod ast;
+mod budget;
+mod eval;
 mod parser;
 mod semantics;
 mod span;
@@ -42,6 +44,14 @@ mod writer;
 use codex_proto::{CodexError, ErrorCode, ErrorPayload};
 
 pub use ast::*;
+pub use budget::{
+    BudgetMeter, DEADLINE_CHECK_INTERVAL, DEFAULT_MAX_DEPTH, DEFAULT_MAX_HEAP_BYTES,
+    DEFAULT_MAX_STEPS, EvalBudget,
+};
+pub use eval::{
+    ClosureBody, ClosureValue, Ctx, Env, ProgramOutcome, estimate_heap, evaluate_expr_in,
+    evaluate_program,
+};
 pub use parser::MAX_DEPTH;
 pub use semantics::{EmptyScope, Scope, eq_values, evaluate_expr, is_truthy};
 pub use span::LineIndex;

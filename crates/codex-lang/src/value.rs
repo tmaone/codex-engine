@@ -15,13 +15,16 @@
 //! `CellPath` to `DataValue::Ref` when the stored path parses.
 
 use std::fmt;
+use std::rc::Rc;
 
 use codex_proto::{
     CodexError, DataValue, Duration as ProtoDuration, ErrorCode, ErrorPayload, Map,
     Percent as ProtoPercent, Regex as ProtoRegex, Size as ProtoSize, SizeBase, Span, parse_path,
 };
 
-/// The three error codes the value layer raises (§17.3 spellings).
+use crate::eval::ClosureValue;
+
+/// The error codes the value/eval layers raise (§17.3 spellings).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum EvalErrorCode {
     /// `E_TYPE` — wrong kind/type or cross-dimension operation.
@@ -30,15 +33,21 @@ pub enum EvalErrorCode {
     Shape,
     /// `E_VALIDATION` — invalid literal/pattern/value or division by zero.
     Validation,
+    /// `E_NOT_FOUND` — an unbound name/cell or missing member.
+    NotFound,
+    /// `E_BUDGET` — an `EvalBudget` limit (steps, depth, heap, deadline) was hit.
+    Budget,
 }
 
 impl EvalErrorCode {
-    /// The wire spelling (`E_TYPE`, `E_SHAPE`, `E_VALIDATION`).
+    /// The wire spelling (`E_TYPE`, `E_SHAPE`, `E_VALIDATION`, `E_NOT_FOUND`, `E_BUDGET`).
     pub const fn as_str(self) -> &'static str {
         match self {
             EvalErrorCode::Type => "E_TYPE",
             EvalErrorCode::Shape => "E_SHAPE",
             EvalErrorCode::Validation => "E_VALIDATION",
+            EvalErrorCode::NotFound => "E_NOT_FOUND",
+            EvalErrorCode::Budget => "E_BUDGET",
         }
     }
 
@@ -50,6 +59,8 @@ impl EvalErrorCode {
         match self {
             EvalErrorCode::Type => ErrorCode::Type,
             EvalErrorCode::Shape | EvalErrorCode::Validation => ErrorCode::Validation,
+            EvalErrorCode::NotFound => ErrorCode::NotFound,
+            EvalErrorCode::Budget => ErrorCode::Budget,
         }
     }
 }
@@ -440,6 +451,9 @@ pub enum EvalValue {
     Map(EvalMap),
     /// A cell path as written.
     CellPath(String),
+    /// A callable closure or lambda (captures its lexical environment by reference-counted
+    /// chain; T112).
+    Closure(Rc<ClosureValue>),
     /// An evaluation error carried as a value (§8.1/§8.8).
     Error(EvalError),
     /// An opaque tool value the language does not parse.
@@ -462,6 +476,7 @@ impl EvalValue {
             EvalValue::List(_) => "List",
             EvalValue::Map(_) => "Map",
             EvalValue::CellPath(_) => "CellPath",
+            EvalValue::Closure(_) => "Closure",
             EvalValue::Error(_) => "Error",
             EvalValue::Opaque(_) => "Opaque",
         }
@@ -546,6 +561,10 @@ impl EvalValue {
                     format!("cell path `{path}` cannot be stored as `$ref`: {err}"),
                 )),
             },
+            EvalValue::Closure(_) => Err(EvalError::new(
+                EvalErrorCode::Validation,
+                "a Closure has no DataValue representation",
+            )),
             EvalValue::Error(error) => Err(error.clone()),
             EvalValue::Opaque(text) => Err(EvalError::new(
                 EvalErrorCode::Validation,
@@ -654,6 +673,7 @@ impl fmt::Display for EvalValue {
                 f.write_str("}")
             }
             EvalValue::CellPath(path) => f.write_str(path),
+            EvalValue::Closure(_) => f.write_str("<closure>"),
             EvalValue::Error(error) => write!(f, "{error}"),
             EvalValue::Opaque(text) => f.write_str(text),
         }
