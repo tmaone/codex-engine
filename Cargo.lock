@@ -273,6 +273,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "codex-redact"
+version = "0.0.1"
+dependencies = [
+ "regex",
+]
+
+[[package]]
 name = "codex-write"
 version = "0.0.1"
 dependencies = [

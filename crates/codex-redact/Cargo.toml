@@ -1,0 +1,20 @@
+[package]
+name = "codex-redact"
+description = "Codex Engine secret scrubber: key/value/path classification and redaction (§19.5, §29.1)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme.workspace = true
+keywords.workspace = true
+categories.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+regex = "1"
