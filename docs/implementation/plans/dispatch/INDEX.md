@@ -89,8 +89,8 @@ Next: M2 discovery and the graph (Annex D M2); SR-13 nix reader lands there; cod
 
 | order | title | milestone | status | commit | kanban |
 |---|---|---|---|---|---|
-| ORD-133 | T133 — `@layers` facet + pair table + `shell.default@layers` | M2.5 | queued | — | `t_258186c3` |
-| ORD-134 | T134 — `comp.*` recipe records for fish (six surfaces) | M2.5 | queued | — | `t_44624146` |
+| [ORD-133](ORD-133-T133-layers-pair-table-shell.md) | T133 — `@layers` facet + pair table + `shell.default@layers` | M2.5 | **done — verified** (development) | `26f008c` | `t_258186c3` ✓ |
+| [ORD-134](ORD-134-T134-comp-recipes-fish.md) | T134 — `comp.*` recipe records for fish (surfaces, `@component`) | M2.5 | **dispatched → development** | — | `t_44624146` |
 | ORD-135 | T135 — `ctx.*` (cwd, aliases, history head) | M2.5 | queued | — | `t_06ccd0e7` |
 | ORD-136 | T136 — `@switches` derivation (top 30 binaries) + typed call refusal + exit doc | M2.5 | queued | — | `t_5fb686fa` |
 
