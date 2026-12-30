@@ -192,7 +192,7 @@ DoR written 2026-12-30 (D1–D7, T142–T146). **Dispatch held**: needs the GPU 
 | [ORD-156](ORD-156-T160-m90a-network-foundation.md) | T160 — M9.0-A foundation: Ed25519 identity, roster CRDT, pairing, DRISL + CID, op protocol, iroh transport, `node` domain + auto-mount, signed caps catalog, grants, audit | M9.0-A | **done — verified** (development) | `5d9712d` | `t_9daae1d1` ✓ |
 
 **M9.0-A closed 2026-12-30** — `M9.0-A-RESULTS.md` (D294); 991 tests; `tests/M9.0-A-EXIT.md`. Carried: iroh seam only (loopback TCP), 0600 key file (no Keychain/keyring), 10 of 34 ops served, `node.<alias>` caps+config only, `net remove`/`reauth` not exposed.
-| [ORD-157](ORD-157-T161-m90b-dispatch-model-shares.md) | T161 — M9.0-B: dispatch + namespace overlays + model serving (`MODEL_*`, `models.serve`), `codex-share` (manifests, blobs, BLAKE3 block delta, modes, conflicts, mirror) | M9.0-B | **dispatched → development** | — | `t_a0a33944` |
+| [ORD-157](ORD-157-T161-m90b-dispatch-model-shares.md) | T161 — M9.0-B: dispatch + namespace overlays + model serving (`MODEL_*`, `models.serve`), `codex-share` (manifests, blobs, BLAKE3 block delta, modes, conflicts, mirror) | M9.0-B | **done — verified** (development) | `c8f031f` | `t_a0a33944` ✓ |
 | [ORD-159](ORD-159-T163-m90c-iroh-home-mounts.md) | T163 — M9.0-C: real iroh transport, OS-keychain node keys, workspace sets + `codex home attach`, mounts (fuse3 / FSKit+FUSE-T), `net remove\|reauth\|leave` | M9.0-C | **queued** (seq 4) | — | — |
 | [ORD-160](ORD-160-T164-m90d-federation-acceptance.md) | T164 — M9.0-D: libp2p federation (peering records, AutoNAT/relay/DCUtR), the 8-row M9.0 acceptance battery, adversarial + fuzz sweep | M9.0-D | **queued** (seq 5) | — | — |
 
@@ -204,7 +204,7 @@ one is verified and signed off):
 
 | seq | order | task | milestone | status |
 |---|---|---|---|---|
-| 0 | [ORD-158](ORD-158-T162-ci-ubuntu-ensure-tests.md) | T162 — CI ubuntu leg: platform-aware ensure-chain tests (m65/m67/m75 CLI) | CI fix | **queued** (running next) |
+| 0 | [ORD-158](ORD-158-T162-ci-ubuntu-ensure-tests.md) | T162 — CI ubuntu leg: platform-aware ensure-chain tests (m65/m67/m75 CLI) | CI fix | **dispatched → development** |
 | 1 | [ORD-150](ORD-150-T154-config-palette-secrets-vault.md) | T154 — `codex config` palette + `.codex/.secrets` vault (+ keychain helper for ORD-159) | config/secrets | queued |
 | 2 | [ORD-159](ORD-159-T163-m90c-iroh-home-mounts.md) | T163 — M9.0-C: iroh, keychain keys, workspace sets / `home attach`, mounts | M9.0-C | queued |
 | 3 | [ORD-160](ORD-160-T164-m90d-federation-acceptance.md) | T164 — M9.0-D: libp2p federation, acceptance battery, adversarial/fuzz | M9.0-D | queued |
