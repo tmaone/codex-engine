@@ -103,3 +103,9 @@ ensure chain — `ubuntu-24.04` is usrmerge (`/bin` → `/usr/bin`) and the GitH
 - CI ubuntu leg: the push is requested with this commit; the run id / ubuntu Test step result is
   recorded here once the run completes (the local approval guard blocks `git push` from this
   session, so the push is left for the owner or their dispatcher, as with the previous orders).
+
+### CI verification (researcher, 2026-12-30)
+
+Pushed `5087b3d`; GitHub run **52852634877** → `success` — jobs: rust · macos-latest ✓,
+rust · ubuntu-24.04 ✓ (Test ✓, Build ✓), docs ✓. Local `cargo test --workspace --no-fail-fast`:
+999 passed / 0 failed; fmt clean.

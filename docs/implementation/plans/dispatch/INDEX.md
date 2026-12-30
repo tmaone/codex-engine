@@ -204,8 +204,8 @@ one is verified and signed off):
 
 | seq | order | task | milestone | status |
 |---|---|---|---|---|
-| 0 | [ORD-158](ORD-158-T162-ci-ubuntu-ensure-tests.md) | T162 — CI ubuntu leg: platform-aware ensure-chain tests (m65/m67/m75 CLI) | CI fix | **dispatched → development** | — | t_3bf1fd58 |
-| 1 | [ORD-150](ORD-150-T154-config-palette-secrets-vault.md) | T154 — `codex config` palette + `.codex/.secrets` vault (+ keychain helper for ORD-159) | config/secrets | queued |
+| 0 | [ORD-158](ORD-158-T162-ci-ubuntu-ensure-tests.md) | T162 — CI ubuntu leg: platform-aware ensure-chain tests (m65/m67/m75 CLI) | CI fix | **done — verified** `5087b3d`, CI run 52852634877 success | — | t_3bf1fd58 |
+| 1 | [ORD-150](ORD-150-T154-config-palette-secrets-vault.md) | T154 — `codex config` palette + `.codex/.secrets` vault (+ keychain helper for ORD-159) | config/secrets | **dispatched → development** |
 | 2 | [ORD-159](ORD-159-T163-m90c-iroh-home-mounts.md) | T163 — M9.0-C: iroh, keychain keys, workspace sets / `home attach`, mounts | M9.0-C | queued |
 | 3 | [ORD-160](ORD-160-T164-m90d-federation-acceptance.md) | T164 — M9.0-D: libp2p federation, acceptance battery, adversarial/fuzz | M9.0-D | queued |
 | 4 | [ORD-161](ORD-161-T165-sr13-nix-across-the-board.md) | T165 — SR-13: tree-sitter-nix reader, Nix host family, option parse | SR-13 | queued |
