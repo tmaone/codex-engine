@@ -5,8 +5,10 @@ use std::cell::RefCell;
 use std::rc::Rc;
 
 use codex_lang::{
-    Ctx, EvalError, EvalErrorCode, EvalValue, ExternalOutput, Host, evaluate_program, parse,
+    AssignOp, Ctx, EvalError, EvalErrorCode, EvalValue, ExternalOutput, Host, WriteOutcome,
+    evaluate_program, parse,
 };
+use codex_proto::DataValue;
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 struct Call {
@@ -179,4 +181,125 @@ fn missing_host_is_not_found_naming_the_binary() {
     let error = outcome.error.expect("no host should fail");
     assert_eq!(error.code, EvalErrorCode::NotFound);
     assert!(error.message.contains("echo"), "{}", error.message);
+}
+
+struct WriteHost {
+    calls: Rc<RefCell<Vec<(String, AssignOp, DataValue)>>>,
+}
+
+impl Host for WriteHost {
+    fn run_external(
+        &mut self,
+        bin: &str,
+        argv: &[String],
+        stdin: Option<&[u8]>,
+    ) -> Result<ExternalOutput, EvalError> {
+        let _ = (bin, argv, stdin);
+        Ok(ExternalOutput {
+            status: 0,
+            stdout: Vec::new(),
+            stderr: Vec::new(),
+        })
+    }
+
+    fn write_cell(
+        &mut self,
+        addr: &str,
+        op: AssignOp,
+        value: &DataValue,
+    ) -> Result<WriteOutcome, EvalError> {
+        self.calls
+            .borrow_mut()
+            .push((addr.to_string(), op, value.clone()));
+        Ok(WriteOutcome::Committed)
+    }
+}
+
+fn run_with_write_host(
+    source: &str,
+) -> (
+    EvalValue,
+    Option<EvalError>,
+    Vec<(String, AssignOp, DataValue)>,
+) {
+    let program = parse(source).expect("parse");
+    let calls = Rc::new(RefCell::new(Vec::new()));
+    let mut ctx = Ctx::new();
+    ctx.set_host(Box::new(WriteHost {
+        calls: Rc::clone(&calls),
+    }));
+    let outcome = evaluate_program(&program, &mut ctx);
+    let calls = calls.borrow().clone();
+    (outcome.value, outcome.error, calls)
+}
+
+#[test]
+fn set_statement_writes_cell_address_op_and_datavalue() {
+    let (value, error, calls) = run_with_write_host(
+        "set config.\"~/.config/fish/config.fish\".PATH += \"/opt/bin\"\n\"done\"\n",
+    );
+    assert!(error.is_none(), "{error:?}");
+    assert_eq!(value, EvalValue::Str("done".into()));
+    assert_eq!(calls.len(), 1);
+    assert_eq!(calls[0].0, "config.\"~/.config/fish/config.fish\".PATH");
+    assert_eq!(calls[0].1, AssignOp::Append);
+    assert_eq!(calls[0].2, DataValue::Str("/opt/bin".into()));
+
+    let (value, error, calls) =
+        run_with_write_host("set shell.fish.config.paths = [\"a\", \"b\"]\n");
+    assert!(error.is_none(), "{error:?}");
+    assert_eq!(value, EvalValue::Null, "set statement yields null");
+    assert_eq!(calls.len(), 1);
+    assert_eq!(calls[0].0, "shell.fish.config.paths");
+    assert_eq!(calls[0].1, AssignOp::Set);
+    assert_eq!(
+        calls[0].2,
+        DataValue::List(vec![DataValue::Str("a".into()), DataValue::Str("b".into())])
+    );
+
+    let (value, error, calls) = run_with_write_host("set shell.fish.confd.tools.parser = \"x\"\n");
+    assert!(error.is_none(), "{error:?}");
+    assert_eq!(value, EvalValue::Null);
+    assert_eq!(calls[0].1, AssignOp::Set);
+    assert_eq!(
+        calls.first().map(|call| call.0.as_str()),
+        Some("shell.fish.confd.tools.parser")
+    );
+}
+
+#[test]
+fn set_bare_identifier_and_failing_values_never_write() {
+    let (_, error, calls) = run_with_write_host("set x = 1\n");
+    let error = error.expect("bare set must fail");
+    assert_eq!(error.code, EvalErrorCode::Validation);
+    assert!(error.message.contains("local binding"), "{}", error.message);
+    assert!(calls.is_empty());
+
+    let (_, error, calls) = run_with_write_host("set config.\"~/r.json\".PATH = missing_name\n");
+    let error = error.expect("failing value expression must error before writing");
+    assert_eq!(error.code, EvalErrorCode::NotFound);
+    assert!(calls.is_empty());
+
+    let (_, error, calls) = run_with_write_host("set config.\"~/r.json\".PATH = x => x\n");
+    let error = error.expect("closure has no DataValue conversion");
+    assert_eq!(error.code, EvalErrorCode::Validation);
+    assert!(calls.is_empty());
+}
+
+#[test]
+fn set_without_write_host_uses_the_default_refusal() {
+    let program = parse("set config.\"~/r.json\".PATH = \"/x\"\n").expect("parse");
+    let calls = Rc::new(RefCell::new(Vec::new()));
+    let mut ctx = Ctx::new();
+    ctx.set_host(Box::new(FakeHost {
+        calls: Rc::clone(&calls),
+    }));
+    let outcome = evaluate_program(&program, &mut ctx);
+    let error = outcome.error.expect("default write hook refuses");
+    assert_eq!(error.code, EvalErrorCode::Validation);
+    assert!(
+        error.message.contains("writes are not available"),
+        "{}",
+        error.message
+    );
 }

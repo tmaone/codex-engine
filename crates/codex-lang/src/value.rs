@@ -51,6 +51,12 @@ pub enum EvalErrorCode {
     NeedsElevation,
     /// `E_NOT_WRITABLE` — a redirect target or its directory is not writable.
     NotWritable,
+    /// `E_PARSE` — a script-supplied address/plan parse failure (host write).
+    Parse,
+    /// `E_UNSUPPORTED` — the write adapter/gate does not support the requested write.
+    Unsupported,
+    /// `E_CONFLICT` — the write gate's CAS conflict (after the one re-plan).
+    Conflict,
 }
 
 impl EvalErrorCode {
@@ -71,6 +77,9 @@ impl EvalErrorCode {
             EvalErrorCode::Managed => "E_MANAGED",
             EvalErrorCode::NeedsElevation => "E_NEEDS_ELEVATION",
             EvalErrorCode::NotWritable => "E_NOT_WRITABLE",
+            EvalErrorCode::Parse => "E_PARSE",
+            EvalErrorCode::Unsupported => "E_UNSUPPORTED",
+            EvalErrorCode::Conflict => "E_CONFLICT",
         }
     }
 
@@ -91,6 +100,9 @@ impl EvalErrorCode {
             EvalErrorCode::Managed => ErrorCode::Managed,
             EvalErrorCode::NeedsElevation => ErrorCode::NeedsElevation,
             EvalErrorCode::NotWritable => ErrorCode::NotWritable,
+            EvalErrorCode::Parse => ErrorCode::Parse,
+            EvalErrorCode::Unsupported => ErrorCode::Unsupported,
+            EvalErrorCode::Conflict => ErrorCode::Conflict,
         }
     }
 
@@ -108,6 +120,9 @@ impl EvalErrorCode {
             ErrorCode::Managed => EvalErrorCode::Managed,
             ErrorCode::NeedsElevation => EvalErrorCode::NeedsElevation,
             ErrorCode::NotWritable => EvalErrorCode::NotWritable,
+            ErrorCode::Parse => EvalErrorCode::Parse,
+            ErrorCode::Unsupported => EvalErrorCode::Unsupported,
+            ErrorCode::Conflict => EvalErrorCode::Conflict,
             _ => EvalErrorCode::Validation,
         }
     }

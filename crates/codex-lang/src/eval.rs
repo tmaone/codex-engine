@@ -163,6 +163,7 @@ pub struct Ctx {
     exported: Vec<FnNode>,
     host: Option<Box<dyn Host>>,
     pending_redirects: Vec<PendingRedirect>,
+    source: Option<String>,
 }
 
 impl fmt::Debug for Ctx {
@@ -210,6 +211,7 @@ impl Ctx {
             exported: Vec::new(),
             host: None,
             pending_redirects: Vec::new(),
+            source: None,
         }
     }
 
@@ -295,6 +297,12 @@ impl Ctx {
     /// calls fail with `E_NOT_FOUND` naming the binary.
     pub fn set_host(&mut self, host: Box<dyn Host>) {
         self.host = Some(host);
+    }
+
+    /// Record the original script source so `set` statement targets can be passed to the
+    /// CLI's address parser as their exact source slice (T116); line/col spans are unaffected.
+    pub fn set_source(&mut self, source: &str) {
+        self.source = Some(source.to_string());
     }
 
     /// Bind the script arguments as `args` (`List<Str>`) at the current scope; used by
@@ -572,11 +580,31 @@ fn eval_stmt(stmt: &Stmt, ctx: &mut Ctx) -> EvalValue {
             value,
         } => {
             if *set {
-                return error(
-                    EvalErrorCode::Validation,
-                    "`set` writes are not available in the evaluator (T116)",
-                    stmt.span,
-                );
+                let value = match eval_expr(value, ctx) {
+                    Ok(value) => value,
+                    Err(error) => return error,
+                };
+                let data = match value.to_data_value() {
+                    Ok(data) => data,
+                    Err(failure) => {
+                        return error(failure.code, failure.message, stmt.span);
+                    }
+                };
+                let address = match cell_address_text(target, ctx) {
+                    Ok(address) => address,
+                    Err(failure) => return failure,
+                };
+                let Some(host) = ctx.host.as_mut() else {
+                    return error(
+                        EvalErrorCode::Validation,
+                        "writes are not available in this host",
+                        stmt.span,
+                    );
+                };
+                return match host.write_cell(&address, *op, &data) {
+                    Ok(_) => EvalValue::Null,
+                    Err(failure) => EvalValue::Error(attach_span(failure, stmt.span)),
+                };
             }
             if *op != crate::ast::AssignOp::Set {
                 return error(
@@ -689,6 +717,70 @@ fn eval_redirects(
         });
     }
     Ok(out)
+}
+
+fn cell_address_text(target: &Expr, ctx: &Ctx) -> Result<String, EvalValue> {
+    if let ExprKind::Ident(name) = &target.kind {
+        return Err(error(
+            EvalErrorCode::Validation,
+            format!("`set` requires a cell address, not the local binding `{name}`"),
+            target.span,
+        ));
+    }
+    if let Some(source) = &ctx.source {
+        let start = target.span.start as usize;
+        let end = target.span.end as usize;
+        if let Some(slice) = source.get(start..end)
+            && !slice.trim().is_empty()
+        {
+            return Ok(slice.to_string());
+        }
+    }
+    address_from_expr(target).ok_or_else(|| {
+        error(
+            EvalErrorCode::Validation,
+            "`set` requires a cell address (`config.\"<file>\".<path>` or a `shell.fish.*` view)",
+            target.span,
+        )
+    })
+}
+
+fn address_from_expr(target: &Expr) -> Option<String> {
+    match &target.kind {
+        ExprKind::Ident(name) => Some(name.clone()),
+        ExprKind::Postfix { base, step } => {
+            let Postfix::Member { name, args: None } = step else {
+                return None;
+            };
+            let mut text = address_from_expr(base)?;
+            text.push('.');
+            address_segment(name, &mut text);
+            Some(text)
+        }
+        _ => None,
+    }
+}
+
+fn address_segment(name: &str, out: &mut String) {
+    let plain = !name.is_empty()
+        && name
+            .chars()
+            .next()
+            .is_some_and(|c| c.is_alphabetic() || c == '_')
+        && name.chars().all(|c| c.is_alphanumeric() || c == '_');
+    if plain {
+        out.push_str(name);
+        return;
+    }
+    out.push('"');
+    for c in name.chars() {
+        match c {
+            '\\' => out.push_str("\\\\"),
+            '"' => out.push_str("\\\""),
+            other => out.push(other),
+        }
+    }
+    out.push('"');
 }
 
 fn eval_for(var: &str, iter: &Expr, body: &Block, span: Span, ctx: &mut Ctx) -> EvalValue {

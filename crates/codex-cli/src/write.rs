@@ -191,6 +191,67 @@ fn value_summary(value: &DataValue) -> String {
     }
 }
 
+/// The result of one `set` cell operation through the gate (T116: also used by `codex run`).
+pub(crate) enum SetOutcome {
+    /// A commit was recorded; `warnings` are the plan's warnings.
+    Committed {
+        /// The commit record.
+        record: CommitRecord,
+        /// The plan's warnings (rendered with the record's warnings by the CLI).
+        warnings: Vec<Warning>,
+    },
+    /// The plan was a no-op (`INV1`).
+    Unchanged {
+        /// The resolved file.
+        file: PathBuf,
+    },
+    /// `--dry-run`: the plan, not committed.
+    DryRun {
+        /// The planned write.
+        plan: codex_write::WritePlan,
+    },
+}
+
+/// Resolve one address, plan it through the write gate, commit it (one re-plan on the §9.4 CAS
+/// `E_CONFLICT`), or return the plan on `dry_run`. Shared by `codex set` and `codex run` `set`.
+pub(crate) fn set_cell(
+    addr: &str,
+    op: Op,
+    value: DataValue,
+    dry_run: bool,
+    break_link: bool,
+) -> Result<SetOutcome, CodexError> {
+    let env = AddressEnv::from_env();
+    let address = resolve(addr, &env)?;
+    let target = WriteTarget::new(&address.file, address.cell.clone());
+    let plan_opts = PlanOptions::new(&address.root).with_break_link(break_link);
+    let mut replanned = false;
+    loop {
+        let plan = plan_write(&target, op, &value, &plan_opts)?;
+        if dry_run {
+            return Ok(SetOutcome::DryRun { plan });
+        }
+        let opts = commit_options()?;
+        match commit_plan(&plan, &opts) {
+            Ok(CommitOutcome::Committed(record)) => {
+                return Ok(SetOutcome::Committed {
+                    record,
+                    warnings: plan.warnings.clone(),
+                });
+            }
+            Ok(CommitOutcome::Unchanged) => {
+                return Ok(SetOutcome::Unchanged {
+                    file: plan.file.clone(),
+                });
+            }
+            Err(err) if should_replan(&err, replanned) => {
+                replanned = true;
+            }
+            Err(err) => return Err(err),
+        }
+    }
+}
+
 /// Run `codex set <addr> (=|+=|-=) <value>`.
 pub(crate) fn run_set(
     addr: &str,
@@ -212,51 +273,32 @@ pub(crate) fn run_set(
         }
     };
     let value = parse_value(value_text)?;
-    let env = AddressEnv::from_env();
-    let address = resolve(addr, &env)?;
-    let target = WriteTarget::new(&address.file, address.cell.clone());
-    let plan_opts = PlanOptions::new(&address.root).with_break_link(break_link);
-    let mut replanned = false;
-    loop {
-        let plan = plan_write(&target, op, &value, &plan_opts)?;
-        if dry_run {
-            return Ok(if json {
-                plan.to_json()
-            } else {
-                render_plan(&plan)
-            });
-        }
-        let opts = commit_options()?;
-        match commit_plan(&plan, &opts) {
-            Ok(CommitOutcome::Committed(record)) => {
-                return Ok(if json {
-                    committed_json(Some(addr), &record, &plan.warnings, false)
-                } else {
-                    format!(
-                        "committed: {addr} on {} (epoch {}, {} -> {})\n{}",
-                        record.file.display(),
-                        record.epoch,
-                        short_hex(&record.old_hash),
-                        short_hex(&record.new_hash),
-                        warning_lines(&plan.warnings, &record.warnings)
-                    )
-                });
-            }
-            Ok(CommitOutcome::Unchanged) => {
-                return Ok(if json {
-                    unchanged_json(Some(addr), &plan.file, record_op(op), false)
-                } else {
-                    format!(
-                        "unchanged: {addr} on {} — nothing to write\n",
-                        plan.file.display()
-                    )
-                });
-            }
-            Err(err) if should_replan(&err, replanned) => {
-                replanned = true;
-            }
-            Err(err) => return Err(err),
-        }
+    match set_cell(addr, op, value, dry_run, break_link)? {
+        SetOutcome::DryRun { plan } => Ok(if json {
+            plan.to_json()
+        } else {
+            render_plan(&plan)
+        }),
+        SetOutcome::Committed { record, warnings } => Ok(if json {
+            committed_json(Some(addr), &record, &warnings, false)
+        } else {
+            format!(
+                "committed: {addr} on {} (epoch {}, {} -> {})\n{}",
+                record.file.display(),
+                record.epoch,
+                short_hex(&record.old_hash),
+                short_hex(&record.new_hash),
+                warning_lines(&warnings, &record.warnings)
+            )
+        }),
+        SetOutcome::Unchanged { file } => Ok(if json {
+            unchanged_json(Some(addr), &file, record_op(op), false)
+        } else {
+            format!(
+                "unchanged: {addr} on {} — nothing to write\n",
+                file.display()
+            )
+        }),
     }
 }
 

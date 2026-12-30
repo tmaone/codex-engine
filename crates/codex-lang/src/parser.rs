@@ -1386,20 +1386,23 @@ impl<'a> Parser<'a> {
                 })
             }
             _ => {
-                let Some(name) = self.peek_member_name() else {
-                    let (s, e) = self.cur_span();
-                    return Err(self.error(
-                        format!("expected a member name after `.`, found {}", self.describe_cur()),
-                        s,
-                        e,
-                        "postfix steps are `.name`, `.name(args)`, `.(args)`, `@facet`, `~action`, `[brackets]`",
-                    ));
-                };
                 if matches!(self.peek(), TokenKind::Str(_)) {
                     let token = self.bump();
                     let name = self.plain_string(&token, "a member name")?;
                     self.finish_member(expr, name, token.end)
                 } else {
+                    let Some(name) = self.peek_member_name() else {
+                        let (s, e) = self.cur_span();
+                        return Err(self.error(
+                            format!(
+                                "expected a member name after `.`, found {}",
+                                self.describe_cur()
+                            ),
+                            s,
+                            e,
+                            "postfix steps are `.name`, `.name(args)`, `.(args)`, `@facet`, `~action`, `[brackets]`",
+                        ));
+                    };
                     let token = self.bump();
                     self.finish_member(expr, name, token.end)
                 }

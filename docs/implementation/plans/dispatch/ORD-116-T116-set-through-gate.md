@@ -79,3 +79,97 @@ Env: host macOS arm64, cargo 1.101; repo `main` at `b8b550d` (T115) — 531 test
 `plan_write`/`commit_request`; CI runs ubuntu + macOS + docs on every push.
 
 ## ACK
+
+Accepted and implemented on branch `main` (development session, sequential). Persona: Principal
+Rust Architect (evaluator/host write boundary, CLI address/plan/commit refactor) + Principal Data
+Scientist (through-the-gate and refusal test tables).
+
+## RESULT
+
+Implemented T116: `set <addr> (=|+=|-=) expr` in `crates/codex-lang` (parser quoted address
+segments, `Host::write_cell`, evaluator statement, source-slice address extraction), the real host
+write hook in `crates/codex-cli/src/run.rs`, and the shared gate helper in
+`crates/codex-cli/src/write.rs`. No new dependency, no new `unsafe`, no grants/sandbox/job-shim
+(M4/M5), no writes outside the gate, no `each` (left unimplemented).
+
+### Decisions
+
+- **Address grammar accepted in scripts** is exactly the M1 CLI's: whatever the target's source
+  slice spells is passed verbatim to `write::resolve` (`config."<file>".<path>`,
+  `shell.fish.config.<path>`/`shell.fish.config.paths`, `shell.fish.confd.<name>.<path>`,
+  `shell.fish.functions.<name>`); roots/addresses the CLI parser rejects (e.g. `env.PATH`) are
+  rejected the same way (`E_PARSE`). A **quoted member segment** (`config."…"`) was missing from
+  the parser's postfix step; it is now accepted after `.` (plain string only), and `writer.rs`
+  already quotes non-identifier segments so `write_canonical` round-trips the address. The parser
+  change is limited to `.` followed by a `Str` token. With `Ctx::set_source` set (the CLI does this
+  for `codex run`), the target's exact source slice is used; pure/fake hosts without a source get
+  a structural fallback that produces the canonical address text with quoted non-plain segments.
+- **`set` on a bare identifier** (`set x = 1`) is refused before the host call with
+  `E_VALIDATION` "`set` requires a cell address, not the local binding `x`" (span at the target,
+  e.g. `1:5`), distinct from a plain local assignment `x = 1` which stays T112. Non-`Str` target
+  shapes are rejected the same way.
+- **Evaluation order and value**: the value expression is evaluated **before** address resolution
+  and host invocation; a failing value expression returns its own error and attempts no write.
+  The value is converted `EvalValue → DataValue` via T111's `to_data_value` (unit conversions are
+  T111's; closures and other non-data values are `E_VALIDATION` and attempt no write). A
+  successful `set` statement yields **`null`** (also under `--dry-run` and `Unchanged`), consistent
+  with local assignment; `codex run` prints the script's final value as usual.
+- **Operators**: `=` → `Op::Set` (whole-value set); `+=` → `Op::SetAppend`; `-=` → `Op::SetRemove`
+  — the same ops `codex set … =|+=|-=` builds. `break_link` is false for language writes (no
+  flag in `set` syntax).
+- **`Host::write_cell`**: `fn write_cell(&mut self, addr: &str, op: AssignOp, value: &DataValue)
+  -> Result<WriteOutcome, EvalError>`; `WriteOutcome::{Committed, Unchanged, DryRun}` is exported
+  from `codex-lang`. The default implementation returns `E_VALIDATION` "writes are not available
+  in this host"; with no host installed the evaluator returns the same message. Fake hosts only
+  implement what they need (the T115 fake host continues to compile unchanged). Host failures are
+  attached at the statement span (`1:1` for a one-line `set`).
+- **Gate integration / refactor**: `write.rs` now exposes `pub(crate) fn set_cell(addr, op,
+  value: DataValue, dry_run, break_link) -> Result<SetOutcome, CodexError>` and
+  `SetOutcome::{Committed { record, warnings }, Unchanged { file }, DryRun { plan }}`. It resolves
+  the address with `AddressEnv::from_env()`, builds `WriteTarget`/`PlanOptions` as before, calls
+  `plan_write`, then `commit_options()` (the CLI's `CODEX_STATE_DIR`/XDG state discovery) and
+  `commit_request`; a CAS `E_CONFLICT` before rename is re-planned **once** using the existing
+  `should_replan` rule (post-rename `overwritten_by_other`, a second conflict, and non-Conflict
+  errors surface). `run_set` now calls `set_cell` and formats the three outcomes exactly as
+  before; `codex set` / `codex rollback` output/behaviour is unchanged and their tests stay green.
+  `run.rs`'s `CliHost::write_cell` maps `AssignOp` → `Op`, calls `set_cell`, and maps any
+  `CodexError` to an `EvalError` via `EvalErrorCode::from_wire` with the payload's message (so
+  `E_NOT_FOUND`, `E_UNSUPPORTED`, `E_VALIDATION` W2, `E_CONFLICT`, `E_MANAGED`, … keep their
+  codes; the CLI renderer then prints `CODE: message` + span and exits 1). `E_PARSE`,
+  `E_UNSUPPORTED`, `E_CONFLICT` were added to `EvalErrorCode` with wire round-trips.
+- **`--dry-run`**: `CliHost` passes `dry_run = true` into `set_cell`; the gate plans (and validates
+  the address/refusals) but never builds commit options or commits. `CliHost::write_cell` pushes
+  `codex_write::render_plan(&plan)` lines (each line joins the existing plan output; the first
+  carries the `dry-run:` prefix, then cell/file/op/anchor/warnings and `nothing written
+  (dry-run)`) before the script's final value; the statement yields `null` and the script
+  continues as if it succeeded. `codex run --dry-run --json` still prints the plan lines followed
+  by the JSON final value (the plan itself is text in `run`); the `codex set --dry-run --json`
+  shape is unchanged (`WritePlan::to_json`, e.g. `{"dry_run":true,"file":…,"op":…,"cell":…,
+  "anchor":…,"warnings":[…]}`, still available through the existing `codex set` CLI). Nothing is
+  written and no epoch/state is created.
+- **Commit outcomes in scripts**: on `Committed` or `Unchanged` the script continues silently
+  (no `committed:` line is printed by `codex run`; the write is recorded in the state dir);
+  a refusal/error stops the script with `CODE: message` + `at line:col` on stderr, exit 1, file
+  unchanged. Note from the M1 gate (verified while testing): adding a missing key to an existing
+  JSON object is an **add** in the M1 adapter, not a refusal; refusal tests use `/nix/store`
+  (`E_MANAGED`) and a missing target file (`E_NOT_FOUND`, M1 never creates files). A state-dir
+  redirect refusal from T115 is unchanged.
+- **`each`**: left out (no implementation) — T116 is `set` only; `each` remains gated for a later
+  order.
+
+### Tests / gates
+
+`crates/codex-lang/tests/host.rs` (+3): fake write host records address/op/DataValue for
+`config."…".PATH +=`, `shell.fish.config.paths = [...]` (statement yields `null`), and
+`shell.fish.confd.tools.parser = "x"`; bare `set x = 1` refused with no host call; failing value
+expression and closure conversion never write; default write hook refuses. New
+`crates/codex-cli/tests/run_set_cli.rs` (4): fish append/remove/computed expression through the
+gate with comments intact and commit/epoch created; `codex rollback` of the script's address
+restores the original file; refusals (`/nix/store` `E_MANAGED`, missing file `E_NOT_FOUND`, bare
+`set x` `E_VALIDATION`, failing value) stop with `E_…:` + span, exit 1, file unchanged, no epoch;
+`--dry-run` prints the plan lines + final value, file unchanged, no commit. `should_replan` is
+exercised by the existing `write.rs` unit tests (CAS before rename re-plans once, second conflict
+and `overwritten_by_other` do not, non-Conflict codes do not); no race test was added. Workspace:
+**538 passed, 0 failed** (531 prior unchanged + 7 new); `cargo fmt --all -- --check` clean;
+`cargo clippy --workspace --all-targets -- -D warnings` clean; no new `unsafe`. Committed on
+`main`; push blocked by the unattended remote-write guard and reported to the user.

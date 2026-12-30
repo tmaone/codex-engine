@@ -2,7 +2,21 @@
 //! through the [`Host`] trait. The CLI implements it with `std::process::Command` (argv only,
 //! never a shell) and the write-gate refusals; tests use a fake host.
 
+use codex_proto::DataValue;
+
+use crate::ast::AssignOp;
 use crate::value::EvalError;
+
+/// What a completed `set` write did (T116). Every variant is `null` as the statement's value.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum WriteOutcome {
+    /// A commit was recorded.
+    Committed,
+    /// The plan was a no-op (`INV1`: nothing to write).
+    Unchanged,
+    /// `codex run --dry-run`: the plan was printed and nothing was written.
+    DryRun,
+}
 
 /// What an external command returned. `status` is the exit code (0 = success; a signal is
 /// mapped by the host to `128 + signal`).
@@ -47,6 +61,24 @@ pub trait Host {
         Err(EvalError::new(
             crate::value::EvalErrorCode::Validation,
             "redirects are not supported by this host",
+        ))
+    }
+
+    /// Apply a language `set <addr> (=|+=|-=) value` through the write gate (T116).
+    ///
+    /// The evaluator has already evaluated the value and converted it to a `DataValue`.
+    /// Defaults to `E_VALIDATION` so pure/fake hosts that only test external commands keep
+    /// compiling without implementing writes.
+    fn write_cell(
+        &mut self,
+        addr: &str,
+        op: AssignOp,
+        value: &DataValue,
+    ) -> Result<WriteOutcome, EvalError> {
+        let _ = (addr, op, value);
+        Err(EvalError::new(
+            crate::value::EvalErrorCode::Validation,
+            "writes are not available in this host",
         ))
     }
 }

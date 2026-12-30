@@ -21,10 +21,11 @@ use std::process::{Command, Stdio};
 use std::rc::Rc;
 
 use codex_lang::{
-    Ctx, EvalError, EvalErrorCode, EvalValue, ExternalOutput, Host, evaluate_program, parse,
+    AssignOp, Ctx, EvalError, EvalErrorCode, EvalValue, ExternalOutput, Host, WriteOutcome,
+    evaluate_program, parse,
 };
 use codex_proto::{CodexError, DataValue, ErrorCode, ErrorPayload};
-use codex_write::{FileMeta, Op, RefusalRequest, Refusals, StateDir};
+use codex_write::{FileMeta, Op, RefusalRequest, Refusals, StateDir, render_plan};
 use serde_json::Value as JsonValue;
 
 /// Stdout capture cap (bytes): 8 MiB → `E_TOO_LARGE` (T115 decision).
@@ -404,6 +405,38 @@ impl Host for CliHost {
             )
         })
     }
+
+    fn write_cell(
+        &mut self,
+        addr: &str,
+        op: AssignOp,
+        value: &DataValue,
+    ) -> Result<WriteOutcome, EvalError> {
+        let wire_op = match op {
+            AssignOp::Set => Op::Set,
+            AssignOp::Append => Op::SetAppend,
+            AssignOp::Remove => Op::SetRemove,
+        };
+        match crate::write::set_cell(addr, wire_op, value.clone(), self.dry_run, false) {
+            Ok(crate::write::SetOutcome::DryRun { plan }) => {
+                let rendered = render_plan(&plan);
+                let mut plans = self.plans.borrow_mut();
+                for line in rendered.trim_end_matches('\n').lines() {
+                    plans.push(line.to_string());
+                }
+                Ok(WriteOutcome::DryRun)
+            }
+            Ok(crate::write::SetOutcome::Committed { .. }) => Ok(WriteOutcome::Committed),
+            Ok(crate::write::SetOutcome::Unchanged { .. }) => Ok(WriteOutcome::Unchanged),
+            Err(failure) => {
+                let payload = failure.to_payload();
+                Err(EvalError::new(
+                    EvalErrorCode::from_wire(payload.code),
+                    payload.message,
+                ))
+            }
+        }
+    }
 }
 
 fn eval_error_to_codex(error: EvalError) -> CodexError {
@@ -515,6 +548,7 @@ pub(crate) fn run_script(
     let program = parse(&source)?;
     let plans: Plans = Rc::new(RefCell::new(Vec::new()));
     let mut ctx = Ctx::new();
+    ctx.set_source(&source);
     ctx.set_host(Box::new(CliHost::new(dry_run, Rc::clone(&plans))));
     if let Err(error) = ctx.set_script_args(args) {
         return Err(eval_error_to_codex(error));
