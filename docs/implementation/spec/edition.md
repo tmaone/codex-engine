@@ -8255,6 +8255,58 @@ A node may **serve** an enlisted model over the codex network (§37):
 - **Not a hosted API**: the only remote target is a codex network node; a third-party provider is
   out of scope (§30.12, Q125).
 
+### 30.18 The characterisation pipeline and the `models/` folder (SR-16)
+
+A model enters the roster only through a **pipeline**, and a user decides with the same kind of
+evidence on their own machine. Two halves of one design:
+
+**The repository pipeline (development landscape).** `eval/models/` holds the probes; every
+candidate — adopted, candidate or rejected — gets a **characterisation record** (JSON: model,
+variant, host, build, licence, sha256, metrics, gate results, failures, verdict, evidence):
+
+1. **verify** — source, licence, sha256 against the publisher's record, parameters, context,
+   architecture read from the file (`qwen4exp`, `qwen35`, …);
+2. **compat** — the pinned runtime loads it (`llama-cpp-2` / `ort`); grammar and JSON-schema
+   support; chat template and tokenizer; tool-call and structured-output probes;
+3. **speed** — gen and prompt tok/s, load time, RSS/VRAM at 4K/8K/16K, MoE/engram behaviour (SSD
+   hits), steady state;
+4. **quality** — the gate for every class claimed: the language extraction ladder (150 docs, P2
+   preamble, closed-world gate), the coding gate (`eval/coding/`, Q126), the embedding semantic
+   subset (§26.8), the rerank shortlist;
+5. **combo** — a **binding profile**, not a single model: resolution of the set, resident memory
+   against the tier, the parse/semantic latency and quality, and what degrades when one piece is
+   missing (`minimal`, `standard`, `full`, or a custom combination local + remote);
+6. **adopt** — characterisation record + roster entry + decision record; a failing candidate
+   stays `candidate` with the failing number (D260).
+
+The pipeline takes the **past findings as its starting rules** (the measured profile §30.7, the
+ladder §32.8, the free levers: P2 preamble, closed-world gate, fill flag) and keeps the failures:
+a rejected candidate is a record with a reason, not a deleted row (2-R36, 2-R42, 2-R32, 2-R38).
+
+**The engine side.** `codex models bench <id>[@<variant>] [--suite compat|speed|quality|combo]
+[--json]` runs the same probes on **this host** and writes a characterisation record to
+`state/models/bench/<id>.json`; `codex models bench --combo <profile|binding set>` benches a
+combination. The result complements `models.tuning.<id>` (the knobs, §30.16) with the numbers a
+user needs for an opinionated, grounded decision — what fits, what it costs in seconds and
+megabytes, what quality it gave on the class gates here, and what a combination does to all of
+it. A benchmark run is explicit, time-bounded and audited; it never silently changes a binding.
+
+**The `models/` folder (the human front).** At the repository root, `models/` is the
+front-facing record of the domain:
+
+- `models/models.md` — **the single page**: the SR in practice (classes, roster, hardware
+  assumptions and expected performance, suggested usage per task, the commands, the pipeline);
+- `models/findings.md` — what we searched, considered, measured and rejected (failures kept as
+  counter-examples), each pointing at its dossier;
+- `models/benchmarks.md` — the measured numbers and matrices (hosts, memory, speed, quality,
+  embeddings, adapters, constrained decoding, not-yet-measured list);
+- `models/README.md` — the pointer GitHub shows as the folder landing.
+
+The folder is **generated where possible** (roster, tuning, bench tables from the records and
+`codex models list --json`), authored where it must be (prose, advice), and **amended as findings
+land** — it is part of the deliverable of any model work, not a one-off document (D268). The
+claims in it are dated and carry their source: a dossier id, a bench run, or "vendor claim".
+
 ## 31. Learning: how the system gets better with use
 
 **In brief** — *Concept:* the platform learns from use — from the user and the agent — through four scoped, inspectable stores: preferences, cases, procedural recipes and calibrated statistics; the journal is the evidence, the stores are the distilled conclusions, and everything can be shown, exported, deleted or switched off · *Basis:* round-15 research (V308–V313), §22 journal, §26–§28; the owner's directive that machine learning is a core function, not an add-on · *Stance:* learn locally, learn explainably, learn reversibly; no hidden parameter change; no cloud model trained on the user's data · *Implementation:* `codex-learn` crate; stores in `state.db` + tantivy; distillation and evals on the idle CPU budget · *Edges:* poisoning, drift, deletion propagation, scope leakage; the eval set does not exist yet (a research task, §20-implementation).
@@ -11063,7 +11115,7 @@ is the real gate, the week is the estimate.
 | M1 | Write path | fish/JSON/TOML adapters, planner with anchors, committer (metadata copy, CAS), snapshots, `@prev`, rollback, `--dry-run` | INV1–INV6, INV10 pass on the fixture corpus; bench numbers in `benches/`; a fish `PATH` edit preserves every comment | 3 | R6, R8, R9, R12 (file side) |
 | M2 | Discovery (lexical + fuzzy) | tantivy schema + index, path dictionary + nucleo, `recall` CLI, redaction pass, card shape | 250-query set: lexical ≥ its gate, fuzzy ≥ its gate; planted secrets absent (P8) | 3 | R18 (names), R25 (two of three tiers), R27 |
 | M3 | Semantic tier | embedder runtime (jina v2 base code, lazy load/unload), 1-bit sidecar + int8 rescore, RRF, `E_INDEX_VERSION` gate, blue-green rebuild | hybrid beats BM25-only by the pre-stated margin on the semantic subset; hybrid p50 ≤ 90 ms warm; idle RSS ≤ 60 MB | 3 | R20, R25, R30 |
-| **M3.5** (v1.1) | The model domain (SR-16) | `models` root domain, adopted roster with variants and gates, enlist profiles, bindings (class/function/local/network targets), the host tuner (`models.tuning`, `--measure`), coding gate harness `eval/coding/` | `codex models list` shows adopted with measurements; `models.language.parse.default` = the 4B and `models.coding.default` = a node's served model resolve and run; binding embedding to none degrades the semantic tier and `models.coverage` says so; the tuner picks a 35B MoE profile on the 16 GB host and `models why` explains it; a dynamic-quant candidate passes its gates (2-R98) | 4 | R343–R350 |
+| **M3.5** (v1.1) | The model domain (SR-16) | `models` root domain, adopted roster with variants and gates, enlist profiles, bindings (class/function/local/network targets), the host tuner (`models.tuning`, `--measure`), coding gate harness `eval/coding/`, the characterisation pipeline (`eval/models/`, `codex models bench`, combo benches) and the `models/` folder (`models.md`, `findings.md`, `benchmarks.md`) | `codex models list` shows adopted with measurements; `codex models bench <id> --json` writes a characterisation record and `--combo minimal` reports a binding set; `models/models.md` is present and its roster tables match `codex models list --json`; `models.language.parse.default` = the 4B and `models.coding.default` = a node's served model resolve and run; binding embedding to none degrades the semantic tier and `models.coverage` says so; the tuner picks a 35B MoE profile on the 16 GB host and `models why` explains it; a dynamic-quant candidate passes its gates (2-R98) | 4 | R343–R353 |
 | M4 | Agent surface | `rmcp` stdio bridge, grants, audit, `dry_run`+confirm tokens, subscriptions, `status` | Hermes Agent can resolve, recall and mutate a fish path end-to-end with one call each; a write outside the grant is refused with `E_GRANT_DENIED` | 2 | R19, R21, G2 |
 | M5 | Machine coverage | zsh/bash adapters, `pkg` (brew/apt/nix) with metadata ingestion, shells + endpoints, provider table, TUI 3-pane | `shell.default`/`pkg.default` correct on this Mac and a Debian box; `pkg.search` answers with a named source; TUI usable for a real edit session | 4 | R13, R15, R16, R17, R22, R24, R26 |
 | M6 | Routines and polish | jobs as nodes, cron, reranker behind a flag, seed build, `codex-elevated` | a job fires, updates `@last_run`, and its result is in the audit log; seed builds reproducibly in CI | 3 | R23, R29 |

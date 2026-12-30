@@ -59,3 +59,17 @@ adopted without its measured gate (D260, D265).
 §30.12 non-goals, §29.1 `codex-models`, §37.2 op set, §37.4 `models.serve`, Annex D **M3.5**
 (v1.1) + M9.0 model serving, Ring 2/4 text, `M3.5-DoR.md` (outline), `M9-DoR.md` N12, SR-REGISTER,
 `2-R98` dossier, records R343–R350, D258–D265, Q125–Q126.
+
+**Addendum (owner steering, 2026-12-30).** "in the development landscape we shall also have the
+pipelines in place … to benchmark it to characterise it describe it and complement the adoption
+on the particular aspects that are necessary for users to have opinionated, educated, grounded,
+factual decisions on which models and model combinations they may want to use … document and
+summarise the findings we have drawn from the researches to be available in the `models/` folder,
+mainly oriented for front facing human consumption … upon entering the models folder on github
+there shall be a `models.md` (one single page) that describes the SR in practice (you can mock
+what we anticipate will be after the milestone) … assumptions about hardware characteristics and
+expected performances, suggested usages and task adequacies … amend and complement it and fine
+tune it as we have more."
+
+Folded as **§30.18**, **R351–R353**, **D266–D268**, M3.5-DoR tasks G/H, and the folder `models/`
+(`README.md`, `models.md`, `findings.md`, `benchmarks.md`).

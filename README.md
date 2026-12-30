@@ -119,6 +119,7 @@ reversible, with a one-shot `confirm_token` when the policy requires confirmatio
 | `crates/` | the Cargo workspace (M0 onward) |
 | `benches/` | measurement harnesses and results (M0 cold start, M1 write path) |
 | `harvest/` `eval/` `schemas/` | dataset harness, model measurement harness, data contracts |
+| `models/` | the model domain in practice — **start at [models/models.md](models/models.md)**: roster, fit, usage, findings, benchmarks (SR-16) |
 | `site/` | the GitHub Pages landing page (deployed by `.github/workflows/pages.yml`) |
 | `tools/` | doc tooling (`tools/docs/{search,get,check,build,build_design}.py`) |
 | `data/` | harvested data and cards — **git-ignored** |

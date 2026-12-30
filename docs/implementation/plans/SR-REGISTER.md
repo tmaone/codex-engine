@@ -932,3 +932,9 @@ test under the GPU lease, `2-R98`). Open: **Q125** (hosted API target — recomm
 **Q126** (coding gate set and threshold).
 
 ---
+
+**SR-16 addendum (2026-12-30, owner steering).** The characterisation pipeline (verify → compat →
+speed → quality → combo → adopt; characterisation record; failures kept) and the engine-side
+`codex models bench` / `--combo`; the `models/` folder at the repo root (`models.md` one page,
+`findings.md`, `benchmarks.md`, `README.md`) as the human front, amended as findings land.
+Folded §30.18, R351–R353, D266–D268.

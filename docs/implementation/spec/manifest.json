@@ -2757,6 +2757,15 @@
    "sha256": "c019c5fc82c9843f2e741ebaa3088bafdf88ccfe155476edf2442d600862bdfb"
   },
   {
+   "addr": "30.18",
+   "title": "30.18 The characterisation pipeline and the `models/` folder (SR-16)",
+   "file": "30.18-30-18-characterisation-pipeline-models-folder.md",
+   "kind": "sub",
+   "lines": 52,
+   "bytes": 3660,
+   "sha256": "438f9706372d6eab8e8605538468045a74b743cf40e2fedd942a33f418c74a58"
+  },
+  {
    "addr": "31.0",
    "title": "31. Learning: how the system gets better with use",
    "file": "31.0-31-learning-how-the-system-gets.md",
@@ -3662,8 +3671,8 @@
    "file": "D-annex-d-milestones.md",
    "kind": "annex",
    "lines": 53,
-   "bytes": 12267,
-   "sha256": "d1451ba201b7112fe85022d6d4b8ae3c069d646d07667252397c4a387c56a2a4"
+   "bytes": 12620,
+   "sha256": "a65da9693b4703d58ca8b677b551d517a5a81a08a1b04a572fca660ce224d14c"
   },
   {
    "addr": "E.0",
