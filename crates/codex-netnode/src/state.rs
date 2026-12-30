@@ -145,6 +145,12 @@ pub fn log_to_wire(log: &Log) -> Vec<Value> {
     log.to_values()
 }
 
+/// The client-side (`out`) audit log: inbound decisions live in `audit_path`, outbound ones
+/// here, so a daemon and a local CLI never interleave one hash chain.
+pub fn audit_out_path(state_dir: &Path) -> PathBuf {
+    net_dir(state_dir).join("audit-out.jsonl")
+}
+
 /// Load all aliases.
 pub fn load_aliases(state_dir: &Path) -> Result<Vec<Alias>> {
     let Some(value) = read_json(&net_dir(state_dir).join("aliases.json"))? else {

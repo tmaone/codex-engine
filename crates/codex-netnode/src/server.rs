@@ -1,5 +1,12 @@
 //! The node daemon: listens on loopback, speaks the DRISL op protocol, gates every request through
 //! the peer's grants (default deny) and audits both the request and its outcome.
+//!
+//! Part B serves the foundation ops (HELLO, CAPS, ATTACH, GET, SET, TREE, STAT, ROSTER_GET,
+//! ROSTER_PUT, JOIN) and the network ops: DISPATCH/EVAL (a script evaluated on this node),
+//! RUN_EXTERNAL (argv-allowlisted), PLAN/COMMIT/ROLLBACK (staged config changes), SUBSCRIBE
+//! (a watched prefix snapshot), JOB_START/STATUS/CANCEL/CANCEL, BLOB_GET/PUT (the block store),
+//! BUNDLE_PUT/GET (a dataset/tree that arrives and runs here), SHARE_GET/PUT (manifests, conflict
+//! copies, block delta) and MODEL_CAPS/INFER/EMBED/RERANK (the stub inference seam).
 
 use std::collections::BTreeMap;
 use std::net::{TcpListener, TcpStream};
@@ -9,16 +16,33 @@ use std::time::{SystemTime, UNIX_EPOCH};
 
 use serde_json::{Value as JsonValue, json};
 
+use crate::bundle;
 use crate::catalog::Catalog;
-use crate::drisl::Value;
+use crate::drisl::{self, Value};
 use crate::error::{NetError, Result};
 use crate::grants::{self, AuditLog, Decision};
-use crate::identity::{NodeKey, verify_signature};
+use crate::identity::{NodeKey, short_id_of, verify_signature};
 use crate::invite::by_code;
+use crate::model;
 use crate::protocol::{self, Message};
 use crate::roster::{Event, Log, Op, SignedEvent};
+use crate::script::{self, DispatchResult, Stmt};
+use crate::share::{self, FileEntry, PendingFile};
 use crate::state::{self, NodeMeta};
 use crate::transport::check_loopback;
+
+/// A job record (JOB_START/STATUS/CANCEL).
+#[derive(Debug, Clone)]
+pub struct JobRecord {
+    /// The job id.
+    pub id: String,
+    /// `done`, `failed` or `cancelled`.
+    pub state: String,
+    /// The dispatch result, as JSON text.
+    pub result: Option<String>,
+    /// When it started (unix seconds).
+    pub started: u64,
+}
 
 /// The mutable state of a running daemon.
 #[derive(Debug)]
@@ -30,6 +54,9 @@ pub struct Inner {
     config: BTreeMap<String, JsonValue>,
     audit: AuditLog,
     catalog: Catalog,
+    jobs: BTreeMap<String, JobRecord>,
+    txns: BTreeMap<String, BTreeMap<String, JsonValue>>,
+    pending: BTreeMap<String, PendingFile>,
 }
 
 /// Unix seconds now.
@@ -80,6 +107,9 @@ pub fn serve(state_dir: &Path, addr: &str, port_file: Option<&Path>) -> Result<S
         config,
         audit,
         catalog,
+        jobs: BTreeMap::new(),
+        txns: BTreeMap::new(),
+        pending: BTreeMap::new(),
     }));
     for stream in listener.incoming() {
         let Ok(stream) = stream else { continue };
@@ -145,23 +175,566 @@ fn deny(code: &str, decision: &Decision) -> Message {
     Message::error(code, &message)
 }
 
-/// Evaluate the principal's grants for a capability and path, auditing the decision with the
-/// roster epoch.
-fn gate(
-    inner: &mut Inner,
-    principal: &str,
-    capability: &str,
-    op: &str,
-    path: &str,
-    now: u64,
-) -> Decision {
-    let grants = grants::load_peer_grants(&inner.state_dir, principal).unwrap_or_default();
-    let decision = grants::evaluate(&grants, capability, path, "agent", now);
-    let epoch = inner.log.state().epoch;
-    let _ = inner
-        .audit
-        .append("in", epoch, principal, capability, op, path, &decision, now);
-    decision
+fn json_text(value: &JsonValue) -> String {
+    serde_json::to_string(value).unwrap_or_default()
+}
+
+fn text_list(message: &Message, key: &str) -> Vec<String> {
+    match message.get(key) {
+        Some(Value::Array(items)) => items
+            .iter()
+            .filter_map(|item| item.as_str().map(str::to_string))
+            .collect(),
+        _ => Vec::new(),
+    }
+}
+
+impl Inner {
+    #[allow(clippy::too_many_arguments)]
+    fn audit_decision(
+        &mut self,
+        direction: &str,
+        principal: &str,
+        capability: &str,
+        op: &str,
+        path: &str,
+        decision: &Decision,
+        now: u64,
+    ) {
+        let epoch = self.log.state().epoch;
+        let _ = self.audit.append(
+            direction, epoch, principal, capability, op, path, decision, now,
+        );
+    }
+
+    /// Evaluate the principal's grants for a capability and path, auditing the decision with the
+    /// roster epoch.
+    fn gate(
+        &mut self,
+        principal: &str,
+        capability: &str,
+        op: &str,
+        path: &str,
+        now: u64,
+    ) -> Decision {
+        let grants = grants::load_peer_grants(&self.state_dir, principal).unwrap_or_default();
+        let decision = grants::evaluate(&grants, capability, path, "agent", now);
+        self.audit_decision("in", principal, capability, op, path, &decision, now);
+        decision
+    }
+
+    fn save_config(&self) -> Result<()> {
+        state::save_config_store(&self.state_dir, &self.config)
+    }
+
+    fn apply_get(&mut self, principal: &str, path: &str, op: &str, now: u64) -> Result<JsonValue> {
+        let decision = self.gate(principal, "config.read", op, path, now);
+        if decision != Decision::Allow {
+            return Err(NetError::Denied(match &decision {
+                Decision::NeedsConfirm(reason) | Decision::Deny(reason) => reason.clone(),
+                Decision::Allow => String::new(),
+            }));
+        }
+        self.config
+            .get(path)
+            .cloned()
+            .ok_or_else(|| NetError::NotFound(format!("no config value at `{path}`")))
+    }
+
+    fn apply_set(
+        &mut self,
+        principal: &str,
+        path: &str,
+        value: JsonValue,
+        op: &str,
+        now: u64,
+    ) -> Result<()> {
+        let decision = self.gate(principal, "config.write", op, path, now);
+        if decision != Decision::Allow {
+            return Err(NetError::Denied(match &decision {
+                Decision::NeedsConfirm(reason) | Decision::Deny(reason) => reason.clone(),
+                Decision::Allow => String::new(),
+            }));
+        }
+        self.config.insert(path.to_string(), value);
+        self.save_config()
+    }
+
+    /// Append a value to a list (or create a one-element list) at a config path.
+    fn apply_append(
+        &mut self,
+        principal: &str,
+        path: &str,
+        value: String,
+        op: &str,
+        now: u64,
+    ) -> Result<JsonValue> {
+        let decision = self.gate(principal, "config.write", op, path, now);
+        if decision != Decision::Allow {
+            return Err(NetError::Denied(match &decision {
+                Decision::NeedsConfirm(reason) | Decision::Deny(reason) => reason.clone(),
+                Decision::Allow => String::new(),
+            }));
+        }
+        let mut list = match self.config.get(path) {
+            Some(JsonValue::Array(items)) => items.clone(),
+            Some(JsonValue::String(text)) if !text.is_empty() => {
+                vec![JsonValue::String(text.clone())]
+            }
+            _ => Vec::new(),
+        };
+        let item = JsonValue::String(value);
+        if !list.contains(&item) {
+            list.push(item);
+        }
+        let value = JsonValue::Array(list);
+        self.config.insert(path.to_string(), value.clone());
+        self.save_config()?;
+        Ok(value)
+    }
+
+    /// Run an argv-allowlisted command (roots of the `host.exec` grant name the allowed argv[0]).
+    fn run_external(
+        &mut self,
+        principal: &str,
+        argv: &[String],
+        op: &str,
+        now: u64,
+    ) -> std::result::Result<JsonValue, Message> {
+        if argv.is_empty() {
+            return Err(Message::error(
+                protocol::E_INVALID,
+                "RUN_EXTERNAL needs an argv",
+            ));
+        }
+        let decision = self.gate(principal, "host.exec", op, &argv[0], now);
+        if decision != Decision::Allow {
+            return Err(match decision {
+                Decision::NeedsConfirm(reason) => {
+                    Message::error(protocol::E_NEEDS_CONFIRM, &reason)
+                }
+                Decision::Deny(reason) => Message::error(protocol::E_GRANT_DENIED, &reason),
+                Decision::Allow => Message::error(protocol::E_GRANT_DENIED, "denied"),
+            });
+        }
+        let output = std::process::Command::new(&argv[0])
+            .args(&argv[1..])
+            .output()
+            .map_err(|error| {
+                Message::error(
+                    protocol::E_EXEC,
+                    &format!("`{}` did not run: {error}", argv[0]),
+                )
+            })?;
+        let exit = output.status.code().unwrap_or(-1);
+        Ok(json!({
+            "argv": argv,
+            "exit": exit,
+            "stdout": String::from_utf8_lossy(&output.stdout).trim_end().to_string(),
+            "stderr": String::from_utf8_lossy(&output.stderr).trim_end().to_string(),
+        }))
+    }
+
+    /// Evaluate a dispatch script on this node: its gate, its config store, its CPU.
+    fn run_script(
+        &mut self,
+        principal: &str,
+        script: &str,
+        overlay: &JsonValue,
+        op: &str,
+        now: u64,
+    ) -> DispatchResult {
+        let statements = match script::parse(script) {
+            Ok(statements) => statements,
+            Err(message) => {
+                return DispatchResult::failure(protocol::E_INVALID, &message, Vec::new());
+            }
+        };
+        let overlay_keys: Vec<String> = overlay
+            .as_object()
+            .map(|map| map.keys().cloned().collect())
+            .unwrap_or_default();
+        let mut result = DispatchResult {
+            value: JsonValue::Null,
+            log: Vec::new(),
+            artifacts: Vec::new(),
+            overlay: overlay_keys,
+            error: None,
+        };
+        for statement in statements {
+            match statement {
+                Stmt::Get(path) => {
+                    if let Some(key) = path.strip_prefix("overlay.") {
+                        let value = overlay.get(key).cloned().unwrap_or(JsonValue::Null);
+                        result.log.push(format!("get {path} -> {value}"));
+                        result.value = value;
+                        continue;
+                    }
+                    match self.apply_get(principal, &path, op, now) {
+                        Ok(value) => {
+                            result.log.push(format!("get {path} -> {value}"));
+                            result.value = value;
+                        }
+                        Err(NetError::Denied(reason)) => {
+                            result.error =
+                                Some(json!({"code": protocol::E_GRANT_DENIED, "message": reason}));
+                            result.log.push(format!("get {path} denied"));
+                            return result;
+                        }
+                        Err(error) => {
+                            result.error = Some(
+                                json!({"code": protocol::E_NOT_FOUND, "message": error.to_string()}),
+                            );
+                            result.log.push(format!("get {path} failed"));
+                            return result;
+                        }
+                    }
+                }
+                Stmt::Set { path, value } => {
+                    let value = script::parse_value(&value);
+                    match self.apply_set(principal, &path, value.clone(), op, now) {
+                        Ok(()) => {
+                            result.log.push(format!("set {path}"));
+                            result.artifacts.push(json!({"path": path, "value": value}));
+                        }
+                        Err(NetError::Denied(reason)) => {
+                            result.error =
+                                Some(json!({"code": protocol::E_GRANT_DENIED, "message": reason}));
+                            result.log.push(format!("set {path} denied"));
+                            return result;
+                        }
+                        Err(error) => {
+                            result.error = Some(
+                                json!({"code": protocol::E_INVALID, "message": error.to_string()}),
+                            );
+                            return result;
+                        }
+                    }
+                }
+                Stmt::Append { path, value } => {
+                    match self.apply_append(principal, &path, value.clone(), op, now) {
+                        Ok(new_value) => {
+                            result.log.push(format!("append {path} {value}"));
+                            result
+                                .artifacts
+                                .push(json!({"path": path, "value": new_value}));
+                        }
+                        Err(NetError::Denied(reason)) => {
+                            result.error =
+                                Some(json!({"code": protocol::E_GRANT_DENIED, "message": reason}));
+                            result.log.push(format!("append {path} denied"));
+                            return result;
+                        }
+                        Err(error) => {
+                            result.error = Some(
+                                json!({"code": protocol::E_INVALID, "message": error.to_string()}),
+                            );
+                            return result;
+                        }
+                    }
+                }
+                Stmt::Run(argv) => match self.run_external(principal, &argv, op, now) {
+                    Ok(output) => {
+                        let exit = output["exit"].as_i64().unwrap_or(-1);
+                        result
+                            .log
+                            .push(format!("run {} -> exit {exit}", argv.join(" ")));
+                        result.artifacts.push(output);
+                        if exit != 0 {
+                            result.error = Some(
+                                json!({"code": protocol::E_EXEC, "message": format!("`{}` exited {exit}", argv.join(" "))}),
+                            );
+                            return result;
+                        }
+                    }
+                    Err(message) => {
+                        result.log.push(format!("run {} refused", argv.join(" ")));
+                        result.error = Some(json!({
+                            "code": message.text("code").unwrap_or(protocol::E_GRANT_DENIED),
+                            "message": message.text("message").unwrap_or(""),
+                        }));
+                        return result;
+                    }
+                },
+                Stmt::Bundle { id, entry } => {
+                    let decision = self.gate(principal, "bundle.run", op, &id, now);
+                    if decision != Decision::Allow {
+                        result.error = Some(json!({
+                            "code": protocol::E_GRANT_DENIED,
+                            "message": match decision {
+                                Decision::NeedsConfirm(reason) | Decision::Deny(reason) => reason,
+                                Decision::Allow => String::new(),
+                            }
+                        }));
+                        result.log.push(format!("bundle {id} denied"));
+                        return result;
+                    }
+                    match bundle::run(&self.state_dir, &id, &entry) {
+                        Ok(output) => {
+                            let exit = output["exit"].as_i64().unwrap_or(-1);
+                            result
+                                .log
+                                .push(format!("bundle {id} {entry} -> exit {exit}"));
+                            result.value = output["stdout"].clone();
+                            result.artifacts.push(output);
+                            if exit != 0 {
+                                result.error = Some(
+                                    json!({"code": protocol::E_EXEC, "message": format!("bundle entry exited {exit}")}),
+                                );
+                                return result;
+                            }
+                        }
+                        Err(error) => {
+                            result.error = Some(
+                                json!({"code": protocol::E_NOT_FOUND, "message": error.to_string()}),
+                            );
+                            return result;
+                        }
+                    }
+                }
+            }
+        }
+        result
+    }
+
+    fn blob_path(&self, id: &str) -> PathBuf {
+        let clean: String = id
+            .chars()
+            .map(|c| {
+                if c.is_ascii_alphanumeric() || c == '-' || c == '_' {
+                    c
+                } else {
+                    '_'
+                }
+            })
+            .collect();
+        self.state_dir.join("net").join("blobs").join(clean)
+    }
+
+    fn blob_get(&self, id: &str) -> Result<Vec<u8>> {
+        let path = self.blob_path(id);
+        if !path.is_file() {
+            return Err(NetError::NotFound(format!("no blob `{id}`")));
+        }
+        std::fs::read(&path).map_err(|error| NetError::State(error.to_string()))
+    }
+
+    /// Store a blob, then assemble any pending file whose blocks are now complete.
+    fn blob_put(&mut self, principal: &str, id: &str, data: Vec<u8>) -> Result<Vec<String>> {
+        let path = self.blob_path(id);
+        if let Some(parent) = path.parent() {
+            std::fs::create_dir_all(parent).map_err(|error| NetError::State(error.to_string()))?;
+        }
+        std::fs::write(&path, &data).map_err(|error| NetError::State(error.to_string()))?;
+        let mut assembled = Vec::new();
+        let ready: Vec<String> = self
+            .pending
+            .iter()
+            .filter(|(_, pending)| {
+                pending
+                    .blocks
+                    .iter()
+                    .all(|block| self.blob_path(block).is_file())
+            })
+            .map(|(key, _)| key.clone())
+            .collect();
+        for key in ready {
+            if let Some(pending) = self.pending.remove(&key)
+                && self.assemble(&pending, principal)?
+            {
+                assembled.push(pending.path.clone());
+            }
+        }
+        Ok(assembled)
+    }
+
+    /// Assemble one pending file from its blocks: decrypt when confidential, verify every block
+    /// against its hash and the concatenation against the root, write the file.
+    fn assemble(&mut self, pending: &PendingFile, principal: &str) -> Result<bool> {
+        let mut share = match share::load_share(&self.state_dir, &pending.share)? {
+            Some(share) => share,
+            None => return Ok(false),
+        };
+        let mut bytes = Vec::new();
+        for block in &pending.blocks {
+            let raw = self.blob_get(block)?;
+            let plain = if share.confidential() {
+                share::decrypt(&share.key, &raw)?
+            } else {
+                raw
+            };
+            if share::block_id(&plain) != *block {
+                return Err(NetError::Identity(format!(
+                    "block `{block}` does not verify"
+                )));
+            }
+            bytes.extend_from_slice(&plain);
+        }
+        if share::root_of(&bytes) != pending.root {
+            return Err(NetError::Identity(format!(
+                "`{}` does not match its root after assembly",
+                pending.path
+            )));
+        }
+        let target = Path::new(&share.path).join(&pending.path);
+        if let Some(parent) = target.parent() {
+            std::fs::create_dir_all(parent).map_err(|error| NetError::State(error.to_string()))?;
+        }
+        std::fs::write(&target, &bytes).map_err(|error| NetError::State(error.to_string()))?;
+        let entry = FileEntry {
+            path: pending.path.clone(),
+            hash: pending.root.clone(),
+            size: bytes.len() as u64,
+            mtime: now(),
+            kind: "file".to_string(),
+            blocks: pending.blocks.clone(),
+        };
+        share
+            .base
+            .insert(pending.path.clone(), pending.root.clone());
+        share.files.insert(pending.path.clone(), entry);
+        share::bump(
+            &mut share,
+            &short_id_of(&self.key.node_id()),
+            &format!("applied {} from {}", pending.path, short_id_of(principal)),
+        );
+        share::save_share(&self.state_dir, &share)?;
+        Ok(true)
+    }
+
+    /// Seed this node's blob store with a file's blocks (encrypted when confidential) so the node
+    /// can serve them.
+    fn store_blocks(&self, share: &crate::share::Share, data: &[u8]) -> Result<()> {
+        let dir = self.state_dir.join("net").join("blobs");
+        std::fs::create_dir_all(&dir).map_err(|error| NetError::State(error.to_string()))?;
+        for chunk in data.chunks(share::BLOCK_SIZE) {
+            let id = share::block_id(chunk);
+            let path = self.blob_path(&id);
+            if path.is_file() {
+                continue;
+            }
+            let payload = if share.confidential() {
+                share::encrypt(&share.key, chunk)?
+            } else {
+                chunk.to_vec()
+            };
+            std::fs::write(&path, payload).map_err(|error| NetError::State(error.to_string()))?;
+        }
+        Ok(())
+    }
+
+    /// Apply an incoming manifest to a local share: conflict copies, base tracking, pending
+    /// assembly, the wanted-block delta.
+    fn apply_manifest(
+        &mut self,
+        _principal: &str,
+        name: &str,
+        manifest: &JsonValue,
+    ) -> Result<JsonValue> {
+        let mut share = share::load_share(&self.state_dir, name)?
+            .ok_or_else(|| NetError::NotFound(format!("no share named `{name}` on this node")))?;
+        let root = PathBuf::from(&share.path);
+        std::fs::create_dir_all(&root).map_err(|error| NetError::State(error.to_string()))?;
+        let mut wanted: Vec<String> = Vec::new();
+        let mut accepted: Vec<String> = Vec::new();
+        let mut conflicts: Vec<JsonValue> = Vec::new();
+        // the losing copy is the receiver's own version, kept as `<path>.conflict-<own>-<epoch>`
+        let node_short = short_id_of(&self.key.node_id());
+        let epoch = share.epoch + 1;
+        for incoming in share::manifest_entries(manifest) {
+            let local_now = share::hash_file(&root.join(&incoming.path))?;
+            let local_hash = local_now.as_ref().map(|entry| entry.hash.clone());
+            let base = share.base.get(&incoming.path).cloned();
+            if local_hash.as_deref() == Some(incoming.hash.as_str()) {
+                share
+                    .base
+                    .insert(incoming.path.clone(), incoming.hash.clone());
+                share.files.insert(incoming.path.clone(), incoming.clone());
+                continue;
+            }
+            let local_changed = match (&local_hash, &base) {
+                (Some(local), Some(base)) => local != base,
+                (Some(_), None) => true,
+                (None, _) => false,
+            };
+            let remote_changed = match (&base, &incoming.hash) {
+                (Some(base), hash) => hash != base,
+                (None, _) => true,
+            };
+            if local_changed && !remote_changed {
+                // local is ahead: keep it, the peer will receive it on the next push
+                continue;
+            }
+            if local_changed && remote_changed {
+                // both sides changed: keep the losing copy as a conflict file, never silently
+                let copy = share::conflict_copy(&incoming.path, &node_short, epoch);
+                let copy_path = root.join(&copy);
+                if let Some(parent) = copy_path.parent() {
+                    std::fs::create_dir_all(parent)
+                        .map_err(|error| NetError::State(error.to_string()))?;
+                }
+                std::fs::copy(root.join(&incoming.path), &copy_path)
+                    .map_err(|error| NetError::State(error.to_string()))?;
+                if let Some(mut entry) = share::hash_file(&copy_path)? {
+                    entry.path = copy.clone();
+                    if let Ok(bytes) = std::fs::read(&copy_path) {
+                        self.store_blocks(&share, &bytes)?;
+                    }
+                    share.base.insert(copy.clone(), entry.hash.clone());
+                    share.files.insert(copy.clone(), entry);
+                }
+                share.conflicts.push(share::Conflict {
+                    path: incoming.path.clone(),
+                    copy: copy.clone(),
+                    node: node_short.clone(),
+                    epoch,
+                });
+                conflicts.push(json!({"path": incoming.path, "copy": copy, "node": node_short, "epoch": epoch}));
+            }
+            for block in &incoming.blocks {
+                if !self.blob_path(block).is_file() && !wanted.contains(block) {
+                    wanted.push(block.clone());
+                }
+            }
+            self.pending.insert(
+                format!("{name}:{}", incoming.path),
+                PendingFile {
+                    share: name.to_string(),
+                    path: incoming.path.clone(),
+                    root: incoming.hash.clone(),
+                    blocks: incoming.blocks.clone(),
+                },
+            );
+            accepted.push(incoming.path);
+        }
+        // signed tombstones: delete paths the peer deleted (signature by the principal)
+        if let Some(tombstones) = manifest["tombstones"].as_array() {
+            for entry in tombstones {
+                let path = entry["path"].as_str().unwrap_or("");
+                if path.is_empty() {
+                    continue;
+                }
+                let target = root.join(path);
+                if target.is_file() {
+                    let _ = std::fs::remove_file(&target);
+                }
+                share
+                    .tombstones
+                    .insert(path.to_string(), entry["epoch"].as_u64().unwrap_or(0));
+                share.base.remove(path);
+                share.files.remove(path);
+            }
+        }
+        if !accepted.is_empty() || !conflicts.is_empty() {
+            share::bump(
+                &mut share,
+                &short_id_of(&self.key.node_id()),
+                &format!("accepted {} file(s) from {}", accepted.len(), node_short),
+            );
+        }
+        share::save_share(&self.state_dir, &share)?;
+        Ok(json!({"wanted": wanted, "accepted": accepted, "conflicts": conflicts}))
+    }
 }
 
 fn dispatch(inner: &mut Inner, principal: &str, message: &Message, now: u64) -> Message {
@@ -177,8 +750,8 @@ fn dispatch(inner: &mut Inner, principal: &str, message: &Message, now: u64) -> 
             let capability = message.text("capability").unwrap_or("").to_string();
             let handle = format!(
                 "attach:{}:{}",
-                crate::drisl::base32_encode(prefix.as_bytes()),
-                crate::drisl::base32_encode(capability.as_bytes())
+                drisl::base32_encode(prefix.as_bytes()),
+                drisl::base32_encode(capability.as_bytes())
             );
             Message::new("OK")
                 .with_text("handle", handle)
@@ -186,38 +759,28 @@ fn dispatch(inner: &mut Inner, principal: &str, message: &Message, now: u64) -> 
         }
         "GET" => {
             let path = message.text("path").unwrap_or("").to_string();
-            let decision = gate(inner, principal, "config.read", "GET", &path, now);
-            if decision != Decision::Allow {
-                return deny(protocol::E_GRANT_DENIED, &decision);
-            }
-            match inner.config.get(&path) {
-                Some(value) => Message::new("VALUE")
+            match inner.apply_get(principal, &path, "GET", now) {
+                Ok(value) => Message::new("VALUE")
                     .with_text("path", path.clone())
-                    .with("value", Value::from_json(value)),
-                None => Message::error(
-                    protocol::E_NOT_FOUND,
-                    &format!("no config value at `{path}`"),
-                ),
+                    .with("value", Value::from_json(&value)),
+                Err(NetError::Denied(reason)) => Message::error(protocol::E_GRANT_DENIED, &reason),
+                Err(error) => Message::error(protocol::E_NOT_FOUND, &error.to_string()),
             }
         }
         "SET" => {
             let path = message.text("path").unwrap_or("").to_string();
-            let decision = gate(inner, principal, "config.write", "SET", &path, now);
-            if decision != Decision::Allow {
-                return deny(protocol::E_GRANT_DENIED, &decision);
-            }
             let Some(value) = message.get("value") else {
                 return Message::error(protocol::E_INVALID, "SET needs a value");
             };
-            inner.config.insert(path.clone(), value.to_json());
-            if let Err(error) = state::save_config_store(&inner.state_dir, &inner.config) {
-                return Message::error(protocol::E_INVALID, &error.to_string());
+            match inner.apply_set(principal, &path, value.to_json(), "SET", now) {
+                Ok(()) => Message::new("OK").with_text("path", path),
+                Err(NetError::Denied(reason)) => Message::error(protocol::E_GRANT_DENIED, &reason),
+                Err(error) => Message::error(protocol::E_INVALID, &error.to_string()),
             }
-            Message::new("OK").with_text("path", path)
         }
         "TREE" => {
             let prefix = message.text("prefix").unwrap_or("").to_string();
-            let decision = gate(inner, principal, "config.read", "TREE", &prefix, now);
+            let decision = inner.gate(principal, "config.read", "TREE", &prefix, now);
             if decision != Decision::Allow {
                 return deny(protocol::E_GRANT_DENIED, &decision);
             }
@@ -231,7 +794,7 @@ fn dispatch(inner: &mut Inner, principal: &str, message: &Message, now: u64) -> 
         }
         "STAT" => {
             let path = message.text("path").unwrap_or("").to_string();
-            let decision = gate(inner, principal, "config.read", "STAT", &path, now);
+            let decision = inner.gate(principal, "config.read", "STAT", &path, now);
             if decision != Decision::Allow {
                 return deny(protocol::E_GRANT_DENIED, &decision);
             }
@@ -261,7 +824,7 @@ fn dispatch(inner: &mut Inner, principal: &str, message: &Message, now: u64) -> 
                     Err(error) => return Message::error(protocol::E_INVALID, &error.to_string()),
                 }
             }
-            let merged = inner.log.merge(&incoming).unwrap_or(0);
+            let _ = inner.log.merge(&incoming).unwrap_or(0);
             let epoch = inner.log.state().epoch;
             let _ = inner.audit.append(
                 "in",
@@ -274,20 +837,392 @@ fn dispatch(inner: &mut Inner, principal: &str, message: &Message, now: u64) -> 
                 now,
             );
             let _ = state::save_log(&inner.state_dir, &inner.log);
-            let _ = merged;
             Message::new("ROSTER_PUT").with("events", Value::Array(inner.log.to_values()))
         }
         "JOIN" => handle_join(inner, message, now),
-        other => {
-            if protocol::OPS.contains(&other) {
-                Message::error(
-                    protocol::E_NOT_IMPLEMENTED,
-                    &format!("op `{other}` lands in parts B/C of M9.0"),
-                )
-            } else {
-                Message::error(protocol::E_INVALID, &format!("unknown op `{other}`"))
+        "DISPATCH" | "EVAL" => {
+            let script = message.text("script").unwrap_or("").to_string();
+            let overlay = message
+                .get("overlay")
+                .map(Value::to_json)
+                .unwrap_or_else(|| json!({}));
+            let result = inner.run_script(principal, &script, &overlay, "DISPATCH", now);
+            Message::new("DISPATCH").with_text(
+                "result",
+                json_text(&serde_json::to_value(&result).unwrap_or(JsonValue::Null)),
+            )
+        }
+        "RUN_EXTERNAL" => {
+            let argv = text_list(message, "argv");
+            match inner.run_external(principal, &argv, "RUN_EXTERNAL", now) {
+                Ok(output) => Message::new("VALUE").with("value", Value::from_json(&output)),
+                Err(message) => message,
             }
         }
+        "PLAN" => {
+            let script = message.text("script").unwrap_or("").to_string();
+            let statements = match script::parse(&script) {
+                Ok(statements) => statements,
+                Err(error) => return Message::error(protocol::E_INVALID, &error),
+            };
+            let mut staged: BTreeMap<String, JsonValue> = BTreeMap::new();
+            let mut preview: Vec<Value> = Vec::new();
+            for statement in statements {
+                match statement {
+                    Stmt::Set { path, value } => {
+                        let decision = inner.gate(principal, "config.write", "PLAN", &path, now);
+                        if decision != Decision::Allow {
+                            return deny(protocol::E_GRANT_DENIED, &decision);
+                        }
+                        let value = script::parse_value(&value);
+                        preview.push(Value::map(vec![
+                            ("path", Value::text(path.clone())),
+                            (
+                                "from",
+                                Value::from_json(
+                                    inner.config.get(&path).unwrap_or(&JsonValue::Null),
+                                ),
+                            ),
+                            ("to", Value::from_json(&value)),
+                        ]));
+                        staged.insert(path, value);
+                    }
+                    Stmt::Append { path, value } => {
+                        let decision = inner.gate(principal, "config.write", "PLAN", &path, now);
+                        if decision != Decision::Allow {
+                            return deny(protocol::E_GRANT_DENIED, &decision);
+                        }
+                        let mut list = match inner.config.get(&path) {
+                            Some(JsonValue::Array(items)) => items.clone(),
+                            _ => Vec::new(),
+                        };
+                        list.push(JsonValue::String(value.clone()));
+                        let new_value = JsonValue::Array(list);
+                        preview.push(Value::map(vec![
+                            ("path", Value::text(path.clone())),
+                            ("to", Value::from_json(&new_value)),
+                        ]));
+                        staged.insert(path, new_value);
+                    }
+                    other => {
+                        return Message::error(
+                            protocol::E_INVALID,
+                            &format!("PLAN stages config writes only: {other:?}"),
+                        );
+                    }
+                }
+            }
+            let txn = format!("txn-{}", now);
+            inner.txns.insert(txn.clone(), staged.clone());
+            Message::new("VALUE").with(
+                "value",
+                Value::map(vec![
+                    ("txn", Value::text(txn)),
+                    ("preview", Value::Array(preview)),
+                ]),
+            )
+        }
+        "COMMIT" => {
+            let txn = message.text("txn").unwrap_or("").to_string();
+            let Some(staged) = inner.txns.remove(&txn) else {
+                return Message::error(protocol::E_NOT_FOUND, &format!("no staged txn `{txn}`"));
+            };
+            let count = staged.len();
+            for (path, value) in staged {
+                if let Err(error) = inner.apply_set(principal, &path, value, "COMMIT", now) {
+                    return Message::error(protocol::E_GRANT_DENIED, &error.to_string());
+                }
+            }
+            Message::new("OK").with("applied", Value::Uint(count as u64))
+        }
+        "ROLLBACK" => {
+            let txn = message.text("txn").unwrap_or("").to_string();
+            let removed = inner.txns.remove(&txn).is_some();
+            Message::new("OK").with("rolled_back", Value::Bool(removed))
+        }
+        "SUBSCRIBE" => {
+            let prefix = message.text("prefix").unwrap_or("").to_string();
+            let decision = inner.gate(principal, "config.read", "SUBSCRIBE", &prefix, now);
+            if decision != Decision::Allow {
+                return deny(protocol::E_GRANT_DENIED, &decision);
+            }
+            let mut snapshot = Vec::new();
+            for (key, value) in &inner.config {
+                if prefix.is_empty() || key.starts_with(prefix.as_str()) {
+                    snapshot.push(Value::map(vec![
+                        ("key", Value::text(key.clone())),
+                        ("value", Value::from_json(value)),
+                    ]));
+                }
+            }
+            Message::new("VALUE").with(
+                "value",
+                Value::map(vec![
+                    ("epoch", Value::Uint(inner.log.state().epoch)),
+                    ("snapshot", Value::Array(snapshot)),
+                ]),
+            )
+        }
+        "JOB_START" => {
+            let script = message.text("script").unwrap_or("").to_string();
+            let id = format!("job-{}-{}", now, inner.jobs.len() + 1);
+            let result = inner.run_script(principal, &script, &json!({}), "JOB_START", now);
+            let failed = result.error.is_some();
+            let record = JobRecord {
+                id: id.clone(),
+                state: if failed {
+                    "failed".to_string()
+                } else {
+                    "done".to_string()
+                },
+                result: Some(json_text(
+                    &serde_json::to_value(&result).unwrap_or(JsonValue::Null),
+                )),
+                started: now,
+            };
+            let state = record.state.clone();
+            inner.jobs.insert(id.clone(), record);
+            Message::new("VALUE").with(
+                "value",
+                Value::map(vec![
+                    ("job", Value::text(id)),
+                    ("state", Value::text(state)),
+                ]),
+            )
+        }
+        "JOB_STATUS" => {
+            let job = message.text("job").unwrap_or("").to_string();
+            match inner.jobs.get(&job) {
+                Some(record) => Message::new("VALUE").with(
+                    "value",
+                    Value::map(vec![
+                        ("job", Value::text(record.id.clone())),
+                        ("state", Value::text(record.state.clone())),
+                        (
+                            "result",
+                            Value::text(record.result.clone().unwrap_or_default()),
+                        ),
+                    ]),
+                ),
+                None => Message::error(protocol::E_NO_JOB, &format!("no job `{job}`")),
+            }
+        }
+        "JOB_CANCEL" | "CANCEL" => {
+            let job = message.text("job").unwrap_or("").to_string();
+            match inner.jobs.get_mut(&job) {
+                Some(record) => {
+                    if record.state != "done" && record.state != "failed" {
+                        record.state = "cancelled".to_string();
+                    }
+                    let state = record.state.clone();
+                    Message::new("OK").with(
+                        "value",
+                        Value::map(vec![
+                            ("job", Value::text(job)),
+                            ("state", Value::text(state)),
+                        ]),
+                    )
+                }
+                None => Message::error(protocol::E_NO_JOB, &format!("no job `{job}`")),
+            }
+        }
+        "BLOB_GET" => {
+            let id = message.text("id").unwrap_or("").to_string();
+            let decision = inner.gate(principal, "blob.read", "BLOB_GET", &id, now);
+            if decision != Decision::Allow {
+                return deny(protocol::E_GRANT_DENIED, &decision);
+            }
+            match inner.blob_get(&id) {
+                Ok(data) => Message::new("VALUE").with(
+                    "value",
+                    Value::map(vec![("id", Value::text(id)), ("data", Value::Bytes(data))]),
+                ),
+                Err(error) => Message::error(protocol::E_NOT_FOUND, &error.to_string()),
+            }
+        }
+        "BLOB_PUT" => {
+            let id = message.text("id").unwrap_or("").to_string();
+            let Some(data) = message
+                .get("data")
+                .and_then(Value::as_bytes)
+                .map(<[u8]>::to_vec)
+            else {
+                return Message::error(protocol::E_INVALID, "BLOB_PUT needs data bytes");
+            };
+            let decision = inner.gate(principal, "blob.write", "BLOB_PUT", &id, now);
+            if decision != Decision::Allow {
+                return deny(protocol::E_GRANT_DENIED, &decision);
+            }
+            match inner.blob_put(principal, &id, data) {
+                Ok(assembled) => Message::new("OK").with(
+                    "value",
+                    Value::map(vec![
+                        ("id", Value::text(id)),
+                        (
+                            "assembled",
+                            Value::Array(
+                                assembled.iter().map(|p| Value::text(p.clone())).collect(),
+                            ),
+                        ),
+                    ]),
+                ),
+                Err(error) => Message::error(protocol::E_INVALID, &error.to_string()),
+            }
+        }
+        "BUNDLE_PUT" => {
+            let text = message.text("bundle").unwrap_or("").to_string();
+            let bundle_value: JsonValue = match serde_json::from_str(&text) {
+                Ok(value) => value,
+                Err(error) => {
+                    return Message::error(protocol::E_INVALID, &format!("bundle: {error}"));
+                }
+            };
+            let id = bundle_value["id"].as_str().unwrap_or("").to_string();
+            let decision = inner.gate(principal, "bundle.write", "BUNDLE_PUT", &id, now);
+            if decision != Decision::Allow {
+                return deny(protocol::E_GRANT_DENIED, &decision);
+            }
+            match bundle::Bundle::from_json(&bundle_value)
+                .and_then(|bundle| bundle::store(&inner.state_dir, &bundle))
+            {
+                Ok(dir) => Message::new("OK").with(
+                    "value",
+                    Value::map(vec![
+                        ("id", Value::text(id)),
+                        ("dir", Value::text(dir.to_string_lossy().to_string())),
+                    ]),
+                ),
+                Err(error) => Message::error(protocol::E_INVALID, &error.to_string()),
+            }
+        }
+        "BUNDLE_GET" => {
+            let id = message.text("id").unwrap_or("").to_string();
+            let decision = inner.gate(principal, "bundle.read", "BUNDLE_GET", &id, now);
+            if decision != Decision::Allow {
+                return deny(protocol::E_GRANT_DENIED, &decision);
+            }
+            match bundle::load(&inner.state_dir, &id) {
+                Ok(Some(bundle)) => {
+                    Message::new("VALUE").with_text("bundle", json_text(&bundle.to_json()))
+                }
+                Ok(None) => Message::error(protocol::E_NOT_FOUND, &format!("no bundle `{id}`")),
+                Err(error) => Message::error(protocol::E_INVALID, &error.to_string()),
+            }
+        }
+        "MODEL_CAPS" => Message::new("VALUE").with("value", Value::from_json(&model::caps_json())),
+        "MODEL_INFER" => {
+            let name = message.text("model").unwrap_or("coding").to_string();
+            let prompt = message.text("prompt").unwrap_or("").to_string();
+            let max_tokens = message
+                .get("max_tokens")
+                .and_then(Value::as_i64)
+                .unwrap_or(256)
+                .max(0) as u64;
+            let class = model::class_of(&name);
+            let decision = inner.gate(principal, "models.infer", "MODEL_INFER", &class, now);
+            if decision != Decision::Allow {
+                return deny(protocol::E_GRANT_DENIED, &decision);
+            }
+            // the grant's own bounds: classes, ctx_max, allow_remote_context
+            let grants = grants::load_peer_grants(&inner.state_dir, principal).unwrap_or_default();
+            if let Some(grant) = grants
+                .grants
+                .iter()
+                .find(|g| g.capability == "models.serve" || g.capability.starts_with("models."))
+            {
+                if !grant.classes.is_empty() && !grant.classes.contains(&class) {
+                    return Message::error(
+                        protocol::E_GRANT_DENIED,
+                        &format!("the models.serve grant does not cover class `{class}`"),
+                    );
+                }
+                if grant.ctx_max > 0 && (prompt.len() as u64) > grant.ctx_max {
+                    return Message::error(
+                        protocol::E_GRANT_DENIED,
+                        &format!(
+                            "the prompt ({} bytes) exceeds ctx_max ({})",
+                            prompt.len(),
+                            grant.ctx_max
+                        ),
+                    );
+                }
+                let context = message.text("context").unwrap_or("");
+                if !context.is_empty() && !grant.allow_remote_context {
+                    return Message::error(
+                        protocol::E_GRANT_DENIED,
+                        "the grant does not allow remote context",
+                    );
+                }
+            }
+            Message::new("VALUE").with(
+                "value",
+                Value::from_json(&model::infer(&name, &prompt, max_tokens)),
+            )
+        }
+        "MODEL_EMBED" => {
+            let name = message.text("model").unwrap_or("embed").to_string();
+            let input = message.text("input").unwrap_or("").to_string();
+            let decision = inner.gate(principal, "models.embed", "MODEL_EMBED", "embed", now);
+            if decision != Decision::Allow {
+                return deny(protocol::E_GRANT_DENIED, &decision);
+            }
+            Message::new("VALUE").with("value", Value::from_json(&model::embed(&name, &input)))
+        }
+        "MODEL_RERANK" => {
+            let name = message.text("model").unwrap_or("rerank").to_string();
+            let query = message.text("query").unwrap_or("").to_string();
+            let documents = text_list(message, "documents");
+            let decision = inner.gate(principal, "models.rerank", "MODEL_RERANK", "rerank", now);
+            if decision != Decision::Allow {
+                return deny(protocol::E_GRANT_DENIED, &decision);
+            }
+            Message::new("VALUE").with(
+                "value",
+                Value::from_json(&model::rerank(&name, &query, &documents)),
+            )
+        }
+        "SHARE_GET" => {
+            let name = message.text("name").unwrap_or("").to_string();
+            let decision = inner.gate(principal, "share.read", "SHARE_GET", &name, now);
+            if decision != Decision::Allow {
+                return deny(protocol::E_GRANT_DENIED, &decision);
+            }
+            match share::load_share(&inner.state_dir, &name) {
+                Ok(Some(share)) => {
+                    let member = inner.log.state().is_member(principal)
+                        || share.members.contains(&principal.to_string());
+                    let manifest = share::manifest_json(&share, member && share.confidential());
+                    Message::new("VALUE").with_text("manifest", json_text(&manifest))
+                }
+                Ok(None) => {
+                    Message::error(protocol::E_NOT_FOUND, &format!("no share named `{name}`"))
+                }
+                Err(error) => Message::error(protocol::E_INVALID, &error.to_string()),
+            }
+        }
+        "SHARE_PUT" => {
+            let text = message.text("manifest").unwrap_or("").to_string();
+            let manifest: JsonValue = match serde_json::from_str(&text) {
+                Ok(value) => value,
+                Err(error) => {
+                    return Message::error(protocol::E_INVALID, &format!("manifest: {error}"));
+                }
+            };
+            let name = manifest["name"].as_str().unwrap_or("").to_string();
+            let decision = inner.gate(principal, "share.write", "SHARE_PUT", &name, now);
+            if decision != Decision::Allow {
+                return deny(protocol::E_GRANT_DENIED, &decision);
+            }
+            match inner.apply_manifest(principal, &name, &manifest) {
+                Ok(reply) => Message::new("VALUE").with("value", Value::from_json(&reply)),
+                Err(NetError::NotFound(message)) => Message::error(protocol::E_NOT_FOUND, &message),
+                Err(error) => Message::error(protocol::E_INVALID, &error.to_string()),
+            }
+        }
+        other => Message::error(
+            protocol::E_NOT_IMPLEMENTED,
+            &format!("unknown op `{other}`"),
+        ),
     }
 }
 
@@ -375,13 +1310,4 @@ fn handle_join(inner: &mut Inner, message: &Message, now: u64) -> Message {
         .with("event", signed_event.to_value())
         .with("events", Value::Array(inner.log.to_values()))
         .with("epoch", Value::Uint(epoch))
-}
-
-/// The join payload as JSON (for the CLI).
-pub fn joined_json(message: &Message) -> JsonValue {
-    json!({
-        "epoch": message.get("epoch").and_then(|v| v.as_i64()).unwrap_or(0),
-        "event": message.get("event").map(Value::to_json),
-        "events": message.get("events").map(Value::to_json),
-    })
 }

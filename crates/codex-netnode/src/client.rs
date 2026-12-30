@@ -180,3 +180,183 @@ impl NodeClient {
         ))
     }
 }
+
+impl NodeClient {
+    /// `DISPATCH`: evaluate a script on the peer; the reply's `result` is the JSON outcome.
+    pub fn dispatch(&mut self, script: &str, overlay: &Value) -> Result<Reply> {
+        Ok(Self::reply(
+            &self.call(
+                &Message::new("DISPATCH")
+                    .with_text("script", script)
+                    .with("overlay", overlay.clone()),
+            )?,
+        ))
+    }
+
+    /// `RUN_EXTERNAL`: an argv-allowlisted command on the peer.
+    pub fn run_external(&mut self, argv: &[String]) -> Result<Reply> {
+        let items: Vec<Value> = argv.iter().map(|arg| Value::text(arg.clone())).collect();
+        Ok(Self::reply(&self.call(
+            &Message::new("RUN_EXTERNAL").with("argv", Value::Array(items)),
+        )?))
+    }
+
+    /// `PLAN`: stage config writes on the peer.
+    pub fn plan(&mut self, script: &str) -> Result<Reply> {
+        Ok(Self::reply(
+            &self.call(&Message::new("PLAN").with_text("script", script))?,
+        ))
+    }
+
+    /// `COMMIT` a staged txn.
+    pub fn commit(&mut self, txn: &str) -> Result<Reply> {
+        Ok(Self::reply(
+            &self.call(&Message::new("COMMIT").with_text("txn", txn))?,
+        ))
+    }
+
+    /// `ROLLBACK` a staged txn.
+    pub fn rollback(&mut self, txn: &str) -> Result<Reply> {
+        Ok(Self::reply(
+            &self.call(&Message::new("ROLLBACK").with_text("txn", txn))?,
+        ))
+    }
+
+    /// `SUBSCRIBE`: a watched prefix snapshot (poll in part B).
+    pub fn subscribe(&mut self, prefix: &str) -> Result<Reply> {
+        Ok(Self::reply(&self.call(
+            &Message::new("SUBSCRIBE").with_text("prefix", prefix),
+        )?))
+    }
+
+    /// `JOB_START`.
+    pub fn job_start(&mut self, script: &str) -> Result<Reply> {
+        Ok(Self::reply(&self.call(
+            &Message::new("JOB_START").with_text("script", script),
+        )?))
+    }
+
+    /// `JOB_STATUS`.
+    pub fn job_status(&mut self, job: &str) -> Result<Reply> {
+        Ok(Self::reply(
+            &self.call(&Message::new("JOB_STATUS").with_text("job", job))?,
+        ))
+    }
+
+    /// `JOB_CANCEL`.
+    pub fn job_cancel(&mut self, job: &str) -> Result<Reply> {
+        Ok(Self::reply(
+            &self.call(&Message::new("JOB_CANCEL").with_text("job", job))?,
+        ))
+    }
+
+    /// `BLOB_PUT`.
+    pub fn blob_put(&mut self, id: &str, data: Vec<u8>) -> Result<Reply> {
+        Ok(Self::reply(
+            &self.call(
+                &Message::new("BLOB_PUT")
+                    .with_text("id", id)
+                    .with("data", Value::Bytes(data)),
+            )?,
+        ))
+    }
+
+    /// `BLOB_GET`.
+    pub fn blob_get(&mut self, id: &str) -> Result<Reply> {
+        Ok(Self::reply(
+            &self.call(&Message::new("BLOB_GET").with_text("id", id))?,
+        ))
+    }
+
+    /// `BUNDLE_PUT`.
+    pub fn bundle_put(&mut self, bundle: &serde_json::Value) -> Result<Reply> {
+        let text = serde_json::to_string(bundle).unwrap_or_default();
+        Ok(Self::reply(&self.call(
+            &Message::new("BUNDLE_PUT").with_text("bundle", text),
+        )?))
+    }
+
+    /// `BUNDLE_GET`.
+    pub fn bundle_get(&mut self, id: &str) -> Result<Reply> {
+        Ok(Self::reply(
+            &self.call(&Message::new("BUNDLE_GET").with_text("id", id))?,
+        ))
+    }
+
+    /// `MODEL_CAPS`.
+    pub fn model_caps(&mut self) -> Result<serde_json::Value> {
+        let reply = self.call(&Message::new("MODEL_CAPS"))?;
+        if reply.op == "ERROR" {
+            return Err(NetError::Protocol(format!(
+                "MODEL_CAPS refused: {}",
+                reply.text("message").unwrap_or("")
+            )));
+        }
+        Ok(reply
+            .get("value")
+            .map(Value::to_json)
+            .unwrap_or(serde_json::Value::Null))
+    }
+
+    /// `MODEL_INFER`.
+    pub fn model_infer(
+        &mut self,
+        model: &str,
+        prompt: &str,
+        max_tokens: u64,
+        context: &str,
+    ) -> Result<Reply> {
+        let mut message = Message::new("MODEL_INFER")
+            .with_text("model", model)
+            .with_text("prompt", prompt)
+            .with("max_tokens", Value::Uint(max_tokens));
+        if !context.is_empty() {
+            message = message.with_text("context", context);
+        }
+        Ok(Self::reply(&self.call(&message)?))
+    }
+
+    /// `MODEL_EMBED`.
+    pub fn model_embed(&mut self, model: &str, input: &str) -> Result<Reply> {
+        Ok(Self::reply(
+            &self.call(
+                &Message::new("MODEL_EMBED")
+                    .with_text("model", model)
+                    .with_text("input", input),
+            )?,
+        ))
+    }
+
+    /// `MODEL_RERANK`.
+    pub fn model_rerank(
+        &mut self,
+        model: &str,
+        query: &str,
+        documents: &[String],
+    ) -> Result<Reply> {
+        let items: Vec<Value> = documents.iter().map(|d| Value::text(d.clone())).collect();
+        Ok(Self::reply(
+            &self.call(
+                &Message::new("MODEL_RERANK")
+                    .with_text("model", model)
+                    .with_text("query", query)
+                    .with("documents", Value::Array(items)),
+            )?,
+        ))
+    }
+
+    /// `SHARE_GET`: the share's manifest (with the key when this node is a member).
+    pub fn share_get(&mut self, name: &str) -> Result<Reply> {
+        Ok(Self::reply(&self.call(
+            &Message::new("SHARE_GET").with_text("name", name),
+        )?))
+    }
+
+    /// `SHARE_PUT`: send a manifest; the reply carries the wanted blocks and any conflicts.
+    pub fn share_put(&mut self, manifest: &serde_json::Value) -> Result<Reply> {
+        let text = serde_json::to_string(manifest).unwrap_or_default();
+        Ok(Self::reply(&self.call(
+            &Message::new("SHARE_PUT").with_text("manifest", text),
+        )?))
+    }
+}

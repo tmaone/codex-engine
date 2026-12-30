@@ -41,6 +41,31 @@ pub struct Grant {
     /// Unix seconds after which the grant is dead (absent = no expiry).
     #[serde(default)]
     pub expires: Option<u64>,
+    /// `models.serve`: the model classes the peer may call (empty = any).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub classes: Vec<String>,
+    /// `models.serve`: how many requests may be in flight at once (0 = unlimited).
+    #[serde(default, skip_serializing_if = "is_zero_u32")]
+    pub max_concurrent: u32,
+    /// `models.serve`: the context bound in bytes of prompt (0 = unlimited).
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub ctx_max: u64,
+    /// `models.serve`: whether prompts may carry another node's context (staged content).
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub allow_remote_context: bool,
+}
+
+fn is_zero(value: &u64) -> bool {
+    *value == 0
+}
+
+#[allow(clippy::trivially_copy_pass_by_ref)]
+fn is_zero_u32(value: &u32) -> bool {
+    *value == 0
+}
+
+fn is_false(value: &bool) -> bool {
+    !*value
 }
 
 fn default_user() -> String {
@@ -79,6 +104,10 @@ impl Decision {
 
 fn capability_matches(grant: &str, capability: &str) -> bool {
     if grant == capability {
+        return true;
+    }
+    // `models.serve` covers every model op (`models.infer`, `models.embed`, `models.rerank`)
+    if grant == "models.serve" && capability.starts_with("models.") {
         return true;
     }
     if let Some(prefix) = grant.strip_suffix(".*") {

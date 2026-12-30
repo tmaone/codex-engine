@@ -184,6 +184,17 @@ fn main() -> ExitCode {
         Command::Toolchain { command } => toolchain_cmd::run_toolchain(command),
         Command::Provider { command } => provider_cmd::run_provider(command),
         Command::Net { command } => net_cmd::run_net(command),
+        Command::Dispatch {
+            peer,
+            script,
+            overlay,
+            json,
+        } => net_cmd::run_net(crate::cli::NetCommand::Dispatch {
+            peer,
+            script,
+            overlay,
+            json,
+        }),
         Command::Dev { command } => dev_cmd::run_dev(command),
         Command::Container { command } => dev_cmd::run_container(command),
     };

@@ -111,6 +111,19 @@ pub(crate) enum Command {
         #[command(subcommand)]
         command: NetCommand,
     },
+    /// Dispatch a script to a network node (`local` forwards `node.<alias>.*` through the backend)
+    Dispatch {
+        /// The peer alias (or node id, or `local`)
+        peer: String,
+        /// The script (statements: get / set / append / run / bundle)
+        script: String,
+        /// An overlay value `key=value` (read-only on the remote as `overlay.<key>`)
+        #[arg(long = "overlay")]
+        overlay: Vec<String>,
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
     /// The provider table (§7.7): operations mapped to modern utilities (routable, never replaced)
     Provider {
         #[command(subcommand)]
@@ -856,6 +869,21 @@ pub(crate) enum NetCommand {
         #[arg(long)]
         json: bool,
     },
+    /// Bind a remote peer's node id and address to a local alias
+    Peer {
+        /// The local alias
+        #[arg(long)]
+        alias: String,
+        /// The peer's node id
+        #[arg(long)]
+        node: String,
+        /// The peer's address (`127.0.0.1:port`)
+        #[arg(long)]
+        addr: String,
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
     /// Hide a remote alias locally (its grant and roster entry stay)
     Unmount {
         /// The alias
@@ -899,6 +927,18 @@ pub(crate) enum NetCommand {
         /// Unix seconds after which the grant is dead
         #[arg(long)]
         expires: Option<u64>,
+        /// models.serve: the model classes covered (repeatable; empty = any)
+        #[arg(long = "class")]
+        classes: Vec<String>,
+        /// models.serve: how many requests may be in flight at once (0 = unlimited)
+        #[arg(long)]
+        max_concurrent: Option<u32>,
+        /// models.serve: the prompt byte bound (0 = unlimited)
+        #[arg(long)]
+        ctx_max: Option<u64>,
+        /// models.serve: allow prompts carrying another node's context
+        #[arg(long)]
+        allow_remote_context: bool,
         /// Print as JSON
         #[arg(long)]
         json: bool,
@@ -944,6 +984,265 @@ pub(crate) enum NetCommand {
     },
     /// This node's identity, roster and aliases
     Status {
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Dispatch a script to a peer (`local` forwards `node.<alias>.*` through the backend)
+    Dispatch {
+        /// The peer alias (or `local`)
+        peer: String,
+        /// The script
+        script: String,
+        /// An overlay value `key=value`
+        #[arg(long = "overlay")]
+        overlay: Vec<String>,
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Model serving: caps, infer (a bound remote model answers over the network)
+    Model {
+        #[command(subcommand)]
+        command: NetModelCommand,
+    },
+    /// Shares: manifests, block delta, conflicts, mirrors, the per-share key
+    Share {
+        #[command(subcommand)]
+        command: NetShareCommand,
+    },
+    /// Bundles: a dataset/tree that reaches a remote and runs there
+    Bundle {
+        #[command(subcommand)]
+        command: NetBundleCommand,
+    },
+    /// Jobs: start, status, cancel on a peer
+    Job {
+        #[command(subcommand)]
+        command: NetJobCommand,
+    },
+}
+
+/// Subcommands of `codex net model`.
+#[derive(Debug, Subcommand)]
+pub(crate) enum NetModelCommand {
+    /// The model catalog (this node's, or a peer's)
+    Caps {
+        /// The peer alias
+        alias: Option<String>,
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Inference through a bound model (`models.<slot>.default = node.<alias>.models.<slot>`)
+    Infer {
+        /// The prompt
+        prompt: String,
+        /// The model slot/name (coding, general, …)
+        #[arg(long, default_value = "coding")]
+        slot: String,
+        /// A peer alias (overrides the binding)
+        #[arg(long)]
+        alias: Option<String>,
+        /// The output token bound
+        #[arg(long, default_value_t = 256)]
+        max_tokens: u64,
+        /// Opaque caller context (needs allow_remote_context)
+        #[arg(long)]
+        context: Option<String>,
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+}
+
+/// Subcommands of `codex net share`.
+#[derive(Debug, Subcommand)]
+pub(crate) enum NetShareCommand {
+    /// Create a share over a local directory
+    Create {
+        /// The share name
+        name: String,
+        /// The local root (never leaves the node)
+        #[arg(long)]
+        path: String,
+        /// sync, upstream, downstream or read
+        #[arg(long, default_value = "sync")]
+        mode: String,
+        /// private, shared-with or common
+        #[arg(long, default_value = "private")]
+        visibility: String,
+        /// A member node id (repeatable)
+        #[arg(long)]
+        member: Vec<String>,
+        /// A mirror node id (repeatable)
+        #[arg(long)]
+        mirror: Vec<String>,
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Add a member node id
+    AddMember {
+        /// The share name
+        name: String,
+        /// The member node id
+        node: String,
+    },
+    /// Add a mirror node id
+    AddMirror {
+        /// The share name
+        name: String,
+        /// The mirror node id
+        node: String,
+    },
+    /// List the local shares
+    List {
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// One share as a graph object (`share.<name>`)
+    Info {
+        /// The share name
+        name: String,
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Join a share from a peer (pull the manifest and blocks)
+    Join {
+        /// The share name
+        name: String,
+        /// The peer alias
+        #[arg(long)]
+        from: String,
+        /// The local root
+        #[arg(long)]
+        path: String,
+        /// Join as a mirror (holds the full manifest and all blobs)
+        #[arg(long)]
+        mirror: bool,
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Push local changes to a peer
+    Push {
+        /// The share name
+        name: String,
+        /// The peer alias
+        #[arg(long)]
+        to: String,
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Pull remote changes from a peer
+    Pull {
+        /// The share name
+        name: String,
+        /// The peer alias
+        #[arg(long)]
+        from: String,
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Send one file's encrypted blocks to a node that stores blobs only
+    Stash {
+        /// The share name
+        name: String,
+        /// The file relative to the share root
+        relpath: String,
+        /// The peer alias
+        #[arg(long)]
+        to: String,
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Fetch a raw blob from a peer (ciphertext for a confidential share)
+    FetchBlob {
+        /// The blob id
+        blob: String,
+        /// The share name whose key decrypts it
+        #[arg(long)]
+        share: String,
+        /// The peer alias
+        #[arg(long)]
+        from: String,
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+}
+
+/// Subcommands of `codex net bundle`.
+#[derive(Debug, Subcommand)]
+pub(crate) enum NetBundleCommand {
+    /// Send a directory as a bundle to a peer (and run its entry there)
+    Put {
+        /// The peer alias
+        #[arg(long)]
+        to: String,
+        /// The local directory
+        dir: String,
+        /// The entry script
+        #[arg(long, default_value = "run.sh")]
+        entry: String,
+        /// Run the entry on the remote after it arrives
+        #[arg(long)]
+        run: bool,
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Fetch a bundle from a peer
+    Get {
+        /// The peer alias
+        #[arg(long)]
+        from: String,
+        /// The bundle id
+        id: String,
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+}
+
+/// Subcommands of `codex net job`.
+#[derive(Debug, Subcommand)]
+pub(crate) enum NetJobCommand {
+    /// Start a dispatch script as a job on a peer
+    Start {
+        /// The peer alias
+        #[arg(long)]
+        peer: String,
+        /// The script
+        script: String,
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Poll a job
+    Status {
+        /// The peer alias
+        #[arg(long)]
+        peer: String,
+        /// The job id
+        job: String,
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Cancel a job
+    Cancel {
+        /// The peer alias
+        #[arg(long)]
+        peer: String,
+        /// The job id
+        job: String,
         /// Print as JSON
         #[arg(long)]
         json: bool,

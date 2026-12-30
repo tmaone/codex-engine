@@ -193,4 +193,33 @@ DoR written 2026-12-30 (D1–D7, T142–T146). **Dispatch held**: needs the GPU 
 
 **M9.0-A closed 2026-12-30** — `M9.0-A-RESULTS.md` (D294); 991 tests; `tests/M9.0-A-EXIT.md`. Carried: iroh seam only (loopback TCP), 0600 key file (no Keychain/keyring), 10 of 34 ops served, `node.<alias>` caps+config only, `net remove`/`reauth` not exposed.
 | [ORD-157](ORD-157-T161-m90b-dispatch-model-shares.md) | T161 — M9.0-B: dispatch + namespace overlays + model serving (`MODEL_*`, `models.serve`), `codex-share` (manifests, blobs, BLAKE3 block delta, modes, conflicts, mirror) | M9.0-B | **dispatched → development** | — | `t_a0a33944` |
-| T162 | M9.0-C — mounts (FUSE/FSKit), workspace sets (`codex home attach`), libp2p federation, full acceptance | M9.0-C | to be written | — | — |
+| [ORD-159](ORD-159-T163-m90c-iroh-home-mounts.md) | T163 — M9.0-C: real iroh transport, OS-keychain node keys, workspace sets + `codex home attach`, mounts (fuse3 / FSKit+FUSE-T), `net remove\|reauth\|leave` | M9.0-C | **queued** (seq 4) | — | — |
+| [ORD-160](ORD-160-T164-m90d-federation-acceptance.md) | T164 — M9.0-D: libp2p federation (peering records, AutoNAT/relay/DCUtR), the 8-row M9.0 acceptance battery, adversarial + fuzz sweep | M9.0-D | **queued** (seq 5) | — | — |
+
+## Overnight queue — owner-accepted sequence (2026-12-30/31)
+
+Owner: "accept with your recommendation and order, order all the orders in the sequence and make
+sure they finish. will check again in the morning." Sequence (each dispatched when the previous
+one is verified and signed off):
+
+| seq | order | task | milestone | status |
+|---|---|---|---|---|
+| 0 | [ORD-158](ORD-158-T162-ci-ubuntu-ensure-tests.md) | T162 — CI ubuntu leg: platform-aware ensure-chain tests (m65/m67/m75 CLI) | CI fix | **queued** (running next) |
+| 1 | [ORD-150](ORD-150-T154-config-palette-secrets-vault.md) | T154 — `codex config` palette + `.codex/.secrets` vault (+ keychain helper for ORD-159) | config/secrets | queued |
+| 2 | [ORD-159](ORD-159-T163-m90c-iroh-home-mounts.md) | T163 — M9.0-C: iroh, keychain keys, workspace sets / `home attach`, mounts | M9.0-C | queued |
+| 3 | [ORD-160](ORD-160-T164-m90d-federation-acceptance.md) | T164 — M9.0-D: libp2p federation, acceptance battery, adversarial/fuzz | M9.0-D | queued |
+| 4 | [ORD-161](ORD-161-T165-sr13-nix-across-the-board.md) | T165 — SR-13: tree-sitter-nix reader, Nix host family, option parse | SR-13 | queued |
+| 5 | [ORD-162](ORD-162-T166-m55-workspace.md) | T166 — M5.5: workspace (pane tree, PTY relay, micro-panes, bars, find, themes, ghost/popup) | M5.5 | queued |
+| 6 | [ORD-163](ORD-163-T167-m57-journal-bars-glyphs.md) | T167 — M5.7: journal, bars, glyphs, metrics | M5.7 | queued |
+| 7 | [ORD-164](ORD-164-T168-m55b-depth-pointer-fonts-themes.md) | T168 — M5.5b: depth, pointer, fonts, themes | M5.5b | queued |
+| 8 | [ORD-165](ORD-165-T169-m59-planes-themes.md) | T169 — M5.9: planes, env chains, glyph grammar, 25 themes, 3-pane, location cursor | M5.9 | queued |
+| 9 | [ORD-166](ORD-166-T170-convergence-a.md) | T170 — convergence A: Adapter impls, ENV writes, lang intent builtins, facets, on-demand runners, leases | convergence | queued |
+| 10 | [ORD-167](ORD-167-T171-convergence-b.md) | T171 — convergence B: ensure managers, man macros, licences, cache key, dev ensure, R178, R29, R23 | convergence | queued |
+| 11 | [ORD-168](ORD-168-T172-m3-t142-codex-models.md) | T172 — M3 pre-work T142: `codex-models` + `OrtEmbedder` (CPU-only) | M3 T142 | queued |
+| 12 | [ORD-169](ORD-169-T173-release-hardening.md) | T173 — release hardening: cold-start budgets, release build/packaging, fuzzers, docs, S1 darwin capture | release | queued |
+
+Decisions taken at ordering: TUI family starts now (D281 re-ratified for the family; `@desc`
+surfaces carry a fallback until M3); T142 allowed before the lease ends per `M3-DoR.md` §5 (the
+owner's acceptance of decisions 2–4); SR-13 implementation follows its existing spec fold
+(record status → folded in ORD-161). M3 proper (T143–T146) runs when `cards-full` completes and
+the GPU is free, alongside the tail of this queue.

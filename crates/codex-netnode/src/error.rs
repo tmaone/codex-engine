@@ -17,6 +17,10 @@ pub enum NetError {
     Transport(String),
     /// A grant refusal: capability, scope or expiry.
     Denied(String),
+    /// A missing object (path, share, bundle, job).
+    NotFound(String),
+    /// Invalid input.
+    Validation(String),
     /// A state file problem.
     State(String),
 }
@@ -30,6 +34,8 @@ impl fmt::Display for NetError {
             NetError::Protocol(message) => write!(f, "protocol: {message}"),
             NetError::Transport(message) => write!(f, "transport: {message}"),
             NetError::Denied(message) => write!(f, "grant denied: {message}"),
+            NetError::NotFound(message) => write!(f, "not found: {message}"),
+            NetError::Validation(message) => write!(f, "invalid: {message}"),
             NetError::State(message) => write!(f, "state: {message}"),
         }
     }

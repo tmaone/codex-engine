@@ -1,6 +1,6 @@
 # ORD-150 — T154: `codex config` command palette + `.codex/.secrets` encrypted vault
 
-status: queued (dispatch after M6 verified) · milestone: config/secrets (owner-ordered 2026-12-30) ·
+status: queued → **in the 2026-12-30 overnight sequence after ORD-158 (CI fix)** · milestone: config/secrets (owner-ordered 2026-12-30) ·
 refs: ORD-149 (research), `2-R99-secrets-vault-config-palette.md` (owner decisions §6: 12-word
 recovery, daemon-held DEK, age+SOPS export), spec §19 (security), §19.5 (single secret scrubber),
 §19.7 (`codex-elevated`), §28 (jobs), §30.13–§30.17 (model config), §17 (CLI); deliverable
@@ -19,8 +19,13 @@ lifetime and zeroized on stop; password prompt only for deliberate reveal/inspec
 entries: `HF_TOKEN`, `GITHUB_TOKEN`, injected into the runtime env of consumers; the schema is
 general (private keys, certs, network join tokens, lease/file-share access, etc.).
 
+**Keychain helper for the network (added 2026-12-30).** Expose the OS credential-store wrapper
+as a small public helper (e.g. `codex_secrets::keychain::{get,set,delete}`) so ORD-159 (M9.0-C
+network node keys) reuses it — one keychain abstraction, not two. macOS item naming stays
+`dev.codex.engine.*`.
+
 ## Scope (allowed paths)
-`crates/codex-secrets/**` (new crate: vault format, KDF, AEAD, BIP39, export/import),
+`crates/codex-secrets/**` (new crate: vault format, KDF, AEAD, BIP39, export/import, the public keychain helper),
 `crates/codex-cli/src/{secret_cmd.rs, config_cmd.rs, cli.rs, main.rs}` (+ daemon unlock hook in
 `daemon_cmd.rs`), `crates/codex-cli/tests/*`, `tests/CONFIG-SECRETS-EXIT.md` (new),
 `docs/implementation/spec/sections/*` (new §19.8 vault + §17.x config palette via the doc

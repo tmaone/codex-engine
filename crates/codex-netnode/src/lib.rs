@@ -14,6 +14,7 @@
 //! * [`backend`] — the `node` domain backend for `codex-graph`.
 
 pub mod backend;
+pub mod bundle;
 pub mod catalog;
 pub mod client;
 pub mod drisl;
@@ -21,9 +22,12 @@ pub mod error;
 pub mod grants;
 pub mod identity;
 pub mod invite;
+pub mod model;
 pub mod protocol;
 pub mod roster;
+pub mod script;
 pub mod server;
+pub mod share;
 pub mod state;
 pub mod transport;
 
@@ -37,6 +41,8 @@ pub use identity::{NodeKey, network_id, node_id_of, short_id_of, verify_signatur
 pub use invite::{Invite, SignedInvite};
 pub use protocol::Message;
 pub use roster::{Event, Log, Member, Op, RosterState, SignedEvent};
+pub use script::{DispatchResult, Stmt};
 pub use server::{now, serve};
+pub use share::{FileEntry, Share};
 pub use state::{Alias, NodeMeta};
 pub use transport::{IrohTransport, LoopbackTransport, Transport, check_loopback};

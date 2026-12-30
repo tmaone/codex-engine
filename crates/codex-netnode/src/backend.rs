@@ -114,7 +114,14 @@ impl RemoteBackend {
                 path: format!("node.{alias_name}"),
                 candidates: aliases.iter().map(|a| a.alias.clone()).collect(),
             })?;
-        let path = rest.join(".");
+        // `node.<alias>.config.<path>` and `net set <alias> <path>` address the same store key
+        let parts: &[String] =
+            if rest.first().map(String::as_str) == Some("config") && rest.len() > 1 {
+                &rest[1..]
+            } else {
+                rest
+            };
+        let path = parts.join(".");
         let mut client = self.connect(alias)?;
         let reply = client
             .set(&path, Value::from_json(value))
@@ -239,6 +246,24 @@ impl codex_graph::node::NodeBackend for RemoteBackend {
                         Err(reply_error(&path, &code, &message))
                     }
                 }
+            }
+            "models" => {
+                let caps = client
+                    .model_caps()
+                    .map_err(|error| coded(ErrorCode::Validation, error.to_string()))?;
+                self.audit_out(
+                    alias,
+                    "MODEL_CAPS",
+                    "models.serve",
+                    "models.caps",
+                    &Decision::Allow,
+                );
+                Ok(NodeAnswer {
+                    value: DataValue::from_json(caps).unwrap_or(DataValue::Null),
+                    type_label: "Map[models,stub,weights_travel]".to_string(),
+                    desc: format!("the model catalog of `{}`", alias.alias),
+                    source: format!("node:{}", alias.addr),
+                })
             }
             other => Err(coded(
                 ErrorCode::NotFound,

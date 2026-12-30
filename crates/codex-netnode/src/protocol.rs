@@ -54,6 +54,8 @@ pub const OPS: &[&str] = &[
     "MODEL_INFER",
     "MODEL_EMBED",
     "MODEL_RERANK",
+    "SHARE_GET",
+    "SHARE_PUT",
 ];
 
 /// The ops part A serves.
@@ -68,6 +70,27 @@ pub const IMPLEMENTED: &[&str] = &[
     "ROSTER_GET",
     "ROSTER_PUT",
     "JOIN",
+    "DISPATCH",
+    "EVAL",
+    "RUN_EXTERNAL",
+    "PLAN",
+    "COMMIT",
+    "ROLLBACK",
+    "SUBSCRIBE",
+    "BLOB_GET",
+    "BLOB_PUT",
+    "BUNDLE_PUT",
+    "BUNDLE_GET",
+    "JOB_START",
+    "JOB_STATUS",
+    "JOB_CANCEL",
+    "CANCEL",
+    "MODEL_CAPS",
+    "MODEL_INFER",
+    "MODEL_EMBED",
+    "MODEL_RERANK",
+    "SHARE_GET",
+    "SHARE_PUT",
 ];
 
 /// The error codes in the §17.3 envelope.
@@ -80,8 +103,14 @@ pub const E_GRANT_DENIED: &str = "E_GRANT_DENIED";
 pub const E_NEEDS_CONFIRM: &str = "E_NEEDS_CONFIRM";
 /// Malformed input.
 pub const E_INVALID: &str = "E_INVALID";
-/// A protocol op that part A does not implement.
+/// A protocol op that this build does not implement.
 pub const E_NOT_IMPLEMENTED: &str = "E_NOT_IMPLEMENTED";
+/// An external command failed or is not allowed.
+pub const E_EXEC: &str = "E_EXEC";
+/// No such job.
+pub const E_NO_JOB: &str = "E_NO_JOB";
+/// The job was cancelled.
+pub const E_CANCELLED: &str = "E_CANCELLED";
 
 /// One protocol message: an op name and its DRISL fields.
 #[derive(Debug, Clone, PartialEq, Eq)]
