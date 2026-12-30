@@ -110,6 +110,10 @@ Everything else (CR-001/002/003/005/006) is closed (definition); R2B-001/R2B-002
 - **`codex get fn.user.<name>`** and recall indexing beyond the registry nodes — still open from the M1.5 hand-off (`FnSource` indexes the `fn.user.*` nodes; the `get` surface is not a CLI verb).
 - **`FlagLookup` / `PackageIntent`** shapes fall through to lexical (flag seed M6, pkg M5).
 
+## Flake watch
+
+- **`codex-index` `tests/index.rs::planted_secret_is_not_searchable_or_stored`** — one unexplained failure in the first T130 verification run (2026-12-30), never reproduced in 8 subsequent runs (3 consecutive full `cargo test --workspace` + 5 targeted); the panic message was not captured. If it recurs, capture the message before anything is changed (do not "fix" it blind).
+
 ## Side sprint (deferred)
 
 - **Language-layer convergence** — see `SIDE-SPRINT-language-capture.md` (S1–S7: darwin capture, gentoo/nixos, upstream-only languages, package gaps, dev recapture, seed rebuild). Pending GPU/CPU headroom; VMs stopped.
