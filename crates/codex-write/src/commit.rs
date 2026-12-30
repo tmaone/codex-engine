@@ -14,7 +14,7 @@
 //! | 6 | store the old and new bytes content-addressed in `state/snapshots/<blake3 hex>` | — |
 //! | 7 | `renameat(parent, tmp, parent, leaf)`, then `fcntl(F_FULLFSYNC)` on the parent dir (macOS) / `fsync` (Linux) | — |
 //! | 8 | re-open the leaf `O_RDONLY\|O_NOFOLLOW`, hash; a mismatch is an external concurrent modification | `E_CONFLICT` with message `overwritten_by_other: …`, hint names `state/snapshots/<old_hash>`; never auto-restored |
-//! | 9 | publish: `state/epoch` += 1 (atomic temp+rename, first commit 1), append one JSON line to `state/history/<key>.jsonl` | — |
+//! | 9 | publish: append one JSON line to `state/history/<key>.jsonl`, then `state/epoch` += 1 (atomic temp+rename, first commit 1); each writer ensures its own directory (0700) right before use | `E_VALIDATION` / `E_DIR_NOT_WRITABLE` if the record write fails after the rename |
 //!
 //! Decisions:
 //!
@@ -48,7 +48,7 @@ use unicode_normalization::UnicodeNormalization;
 
 use crate::gate::WritePlan;
 
-use crate::state::StateDir;
+use crate::state::{StateDir, ensure_dir};
 use crate::{bytes_hex, error, error_hint};
 
 /// Options for [`commit_plan`].
@@ -267,6 +267,11 @@ pub fn lock_path(state: &StateDir, file: &Path) -> Result<PathBuf, CodexError> {
 /// Take the never-unlinked sidecar lock: `O_CREAT | O_NOFOLLOW`, `flock(LOCK_EX | LOCK_NB)`
 /// retried every 5 ms up to `wait_ms`, then `E_BUSY`.
 fn acquire_lock(lock_path: &Path, wait_ms: u64, file: &Path) -> Result<File, CodexError> {
+    // The lock directory is ensured (0700, real dir) immediately before the open: a concurrent
+    // creator or a missing directory never turns step 1 into a spurious failure.
+    if let Some(parent) = lock_path.parent() {
+        ensure_dir(parent)?;
+    }
     let fd = rustix::fs::openat(
         rustix::fs::CWD,
         lock_path,
@@ -526,7 +531,19 @@ fn commit_steps(
     sync_parent_dir(parent);
     // Step 8: verify the leaf by re-reading it.
     verify_leaf(parent, leaf, req, &snapshot_old)?;
-    // Step 9: publish — epoch and history.
+    // Step 9: publish — history line and epoch.
+    //
+    // Failure semantics: both record writes happen *after* the rename (step 7) and the
+    // verification read (step 8), so if either fails the file on disk is already the new
+    // content while the epoch/history record is missing. The caller sees `E_VALIDATION` (history
+    // open/write) or `E_DIR_NOT_WRITABLE` (epoch temp/rename) — never a false "unchanged". A
+    // retry of the same request is refused at step 2 with `E_CONFLICT` (hash mismatch), so no
+    // duplicate publish can happen. The state is self-repairable: both snapshots were stored at
+    // step 6, and the history line is a pure function of the outcome (epoch = `read_epoch() + 1`,
+    // canonical path, base/result hashes, op, agent, ts, snapshot hashes), so it can be
+    // re-appended after the fact without touching the leaf. Nothing is lost silently: the error
+    // names the stage and every writer re-ensures its own 0700 directory immediately before
+    // use, so the remaining failures are real I/O errors.
     let epoch = opts.state.read_epoch()? + 1;
     let canonical_path = std::fs::canonicalize(&req.file).unwrap_or_else(|_| req.file.clone());
     let history_line = history_json(

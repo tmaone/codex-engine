@@ -169,6 +169,7 @@ impl StateDir {
 
     /// Atomically replace the epoch counter (temp + rename), 0600.
     pub fn write_epoch(&self, epoch: u64) -> Result<(), CodexError> {
+        ensure_dir(&self.root)?;
         let path = self.epoch_path();
         let temp = self.root.join(format!(
             ".epoch.{}.{}.tmp",
@@ -180,19 +181,39 @@ impl StateDir {
     }
 
     /// Append one JSON line to `state/history/<key>.jsonl` (0600), syncing the file.
+    ///
+    /// The history directory is re-created (0700, real directory) immediately before the open,
+    /// and the open is retried once if the directory disappeared concurrently; a writer never
+    /// assumes an earlier `StateDir::at` left the directory in place.
     pub fn append_history(&self, key: &str, line: &str) -> Result<(), CodexError> {
-        let path = self.history().join(format!("{key}.jsonl"));
-        let mut file = OpenOptions::new()
-            .create(true)
-            .append(true)
-            .mode(0o600)
-            .open(&path)
-            .map_err(|err| {
-                error(
+        let dir = self.history();
+        ensure_dir(&dir)?;
+        let path = dir.join(format!("{key}.jsonl"));
+        let open = || {
+            OpenOptions::new()
+                .create(true)
+                .append(true)
+                .mode(0o600)
+                .open(&path)
+        };
+        let mut file = match open() {
+            Ok(file) => file,
+            Err(err) if err.kind() == std::io::ErrorKind::NotFound => {
+                ensure_dir(&dir)?;
+                open().map_err(|err| {
+                    error(
+                        ErrorCode::Validation,
+                        format!("cannot open the history file `{}`: {err}", path.display()),
+                    )
+                })?
+            }
+            Err(err) => {
+                return Err(error(
                     ErrorCode::Validation,
                     format!("cannot open the history file `{}`: {err}", path.display()),
-                )
-            })?;
+                ));
+            }
+        };
         writeln!(file, "{line}").map_err(|err| {
             error(
                 ErrorCode::Validation,
@@ -219,6 +240,7 @@ struct SnapshotBuffer<'a> {
 
 impl SnapshotBuffer<'_> {
     fn store(&self, path: &Path) -> Result<(), CodexError> {
+        ensure_dir(&self.state.snapshots())?;
         let temp = self.state.snapshots().join(format!(
             ".tmp.{}.{}.tmp",
             std::process::id(),
@@ -229,8 +251,12 @@ impl SnapshotBuffer<'_> {
 }
 
 /// Write `bytes` to `temp` (0600, create-new, sync), then rename onto `path` and sync the
-/// parent directory.
+/// parent directory. The parent directory is ensured (0700, real dir) immediately before the
+/// temp file is created, so no caller depends on an earlier `StateDir::at`.
 fn write_temp_and_rename(temp: &Path, path: &Path, bytes: &[u8]) -> Result<(), CodexError> {
+    if let Some(parent) = path.parent() {
+        ensure_dir(parent)?;
+    }
     let mut file = OpenOptions::new()
         .write(true)
         .create_new(true)
@@ -280,53 +306,93 @@ fn write_temp_and_rename(temp: &Path, path: &Path, bytes: &[u8]) -> Result<(), C
     Ok(())
 }
 
-/// Ensure `dir` exists with mode 0700 and is a real directory (never a symlink).
-fn ensure_dir(dir: &Path) -> Result<(), CodexError> {
-    match std::fs::symlink_metadata(dir) {
-        Ok(metadata) => {
-            if metadata.file_type().is_symlink() {
-                return Err(error_hint(
-                    ErrorCode::UnsafePath,
-                    format!(
-                        "the state directory `{}` is a symlink: refused (state roots are 0700 and \
-                         non-symlink)",
-                        dir.display()
-                    ),
-                    "remove the link and re-create the directory as a real 0700 directory",
-                ));
+/// Ensure `dir` exists with mode 0700 and is a real directory (never a symlink). Concurrent
+/// creators are tolerated on every step: `AlreadyExists` (or a lost intermediate directory) means
+/// re-stat and check the result rather than failing; a symlink or non-directory found by the
+/// re-stat is still refused.
+pub(crate) fn ensure_dir(dir: &Path) -> Result<(), CodexError> {
+    for _ in 0..16 {
+        match std::fs::symlink_metadata(dir) {
+            Ok(metadata) => return check_real_dir(dir, &metadata),
+            Err(err) if err.kind() == std::io::ErrorKind::NotFound => {
+                match DirBuilder::new().recursive(true).mode(0o700).create(dir) {
+                    Ok(()) => {
+                        // `recursive(true)` applies the mode to the leaf; make sure it is 0700
+                        // even when a permissive umask or a pre-existing intermediate directory
+                        // left something else.
+                        let _ =
+                            std::fs::set_permissions(dir, std::fs::Permissions::from_mode(0o700));
+                        match std::fs::symlink_metadata(dir) {
+                            Ok(metadata) => return check_real_dir(dir, &metadata),
+                            Err(err) if err.kind() == std::io::ErrorKind::NotFound => continue,
+                            Err(err) => {
+                                return Err(error(
+                                    ErrorCode::UnsafePath,
+                                    format!(
+                                        "cannot stat the state directory `{}`: {err}",
+                                        dir.display()
+                                    ),
+                                ));
+                            }
+                        }
+                    }
+                    Err(create_err)
+                        if matches!(
+                            create_err.kind(),
+                            std::io::ErrorKind::AlreadyExists | std::io::ErrorKind::NotFound
+                        ) =>
+                    {
+                        // Another process created it (or a parent vanished mid-create):
+                        // re-stat and validate what is there now.
+                        continue;
+                    }
+                    Err(create_err) => {
+                        return Err(error(
+                            ErrorCode::NotWritable,
+                            format!(
+                                "cannot create the state directory `{}`: {create_err}",
+                                dir.display()
+                            ),
+                        ));
+                    }
+                }
             }
-            if !metadata.file_type().is_dir() {
+            Err(err) => {
                 return Err(error(
                     ErrorCode::UnsafePath,
-                    format!("the state path `{}` is not a directory", dir.display()),
+                    format!("cannot stat the state directory `{}`: {err}", dir.display()),
                 ));
             }
-            Ok(())
         }
-        Err(err) if err.kind() == std::io::ErrorKind::NotFound => {
-            DirBuilder::new()
-                .recursive(true)
-                .mode(0o700)
-                .create(dir)
-                .map_err(|create_err| {
-                    error(
-                        ErrorCode::NotWritable,
-                        format!(
-                            "cannot create the state directory `{}`: {create_err}",
-                            dir.display()
-                        ),
-                    )
-                })?;
-            // `recursive(true)` applies the mode to the leaf; make sure it is 0700 even when a
-            // permissive umask or a pre-existing intermediate directory left something else.
-            let _ = std::fs::set_permissions(dir, std::fs::Permissions::from_mode(0o700));
-            Ok(())
-        }
-        Err(err) => Err(error(
-            ErrorCode::UnsafePath,
-            format!("cannot stat the state directory `{}`: {err}", dir.display()),
-        )),
     }
+    Err(error(
+        ErrorCode::UnsafePath,
+        format!(
+            "the state directory `{}` kept changing while being created",
+            dir.display()
+        ),
+    ))
+}
+
+fn check_real_dir(dir: &Path, metadata: &std::fs::Metadata) -> Result<(), CodexError> {
+    if metadata.file_type().is_symlink() {
+        return Err(error_hint(
+            ErrorCode::UnsafePath,
+            format!(
+                "the state directory `{}` is a symlink: refused (state roots are 0700 and \
+                 non-symlink)",
+                dir.display()
+            ),
+            "remove the link and re-create the directory as a real 0700 directory",
+        ));
+    }
+    if !metadata.file_type().is_dir() {
+        return Err(error(
+            ErrorCode::UnsafePath,
+            format!("the state path `{}` is not a directory", dir.display()),
+        ));
+    }
+    Ok(())
 }
 
 /// 16 hex digits of OS entropy (`/dev/urandom`) for temp names.
@@ -421,6 +487,37 @@ mod tests {
         state.append_history("abc", "{\"epoch\":2}").unwrap();
         let history = std::fs::read_to_string(state.history().join("abc.jsonl")).unwrap();
         assert_eq!(history, "{\"epoch\":1}\n{\"epoch\":2}\n");
+    }
+
+    #[test]
+    fn writers_recreate_removed_state_directories() {
+        let dir = tempfile::tempdir().unwrap();
+        let root = dir.path().join("state");
+        let state = StateDir::at(&root).unwrap();
+        // `StateDir::at` on an existing real directory is Ok and idempotent.
+        assert!(StateDir::at(&root).is_ok());
+
+        // Writers do not trust an earlier `StateDir::at`: each re-creates its own directory.
+        std::fs::remove_dir_all(state.history()).unwrap();
+        std::fs::remove_dir_all(state.snapshots()).unwrap();
+        let snapshot = state.store_snapshot(b"bytes after removal").unwrap();
+        assert!(snapshot.is_file());
+        state.write_epoch(3).unwrap();
+        assert_eq!(state.read_epoch().unwrap(), 3);
+        state.append_history("k", "{\"epoch\":3}").unwrap();
+
+        for sub in [state.history(), state.snapshots()] {
+            assert!(sub.is_dir(), "{}", sub.display());
+            let mode = std::fs::metadata(&sub).unwrap().permissions().mode() & 0o7777;
+            assert_eq!(mode, 0o700, "{}", sub.display());
+        }
+
+        // Even the whole root can vanish between calls: the next writer recreates the chain.
+        std::fs::remove_dir_all(&root).unwrap();
+        state.append_history("k2", "{\"epoch\":4}").unwrap();
+        assert!(state.history().join("k2.jsonl").is_file());
+        let root_mode = std::fs::metadata(&root).unwrap().permissions().mode() & 0o7777;
+        assert_eq!(root_mode, 0o700);
     }
 
     #[test]

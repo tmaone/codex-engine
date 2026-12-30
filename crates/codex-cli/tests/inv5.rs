@@ -6,7 +6,7 @@
 use std::fs;
 use std::os::unix::fs::PermissionsExt;
 use std::path::{Path, PathBuf};
-use std::process::{Child, Command, Output};
+use std::process::{Child, Command, Output, Stdio};
 use std::time::Duration;
 
 use tempfile::TempDir;
@@ -46,7 +46,12 @@ impl Env {
             .env("HOME", &self.home)
             .env("XDG_CONFIG_HOME", self.home.join(".config"))
             .env("CODEX_STATE_DIR", &self.state)
-            .env("CODEX_AGENT", "inv5");
+            .env("CODEX_AGENT", "inv5")
+            // Capture both streams: inherited stdio left `wait_with_output()` empty, hiding
+            // the child's reason and misclassifying a retriable E_BUSY as a failure (CI
+            // 52682324798, ORD-110d).
+            .stdout(Stdio::piped())
+            .stderr(Stdio::piped());
         cmd
     }
 }
@@ -75,21 +80,46 @@ fn inv5_two_processes_on_two_keys_both_land() {
                 ));
             }
         }
-        for (index, child) in children.into_iter().enumerate() {
-            let Some(child) = child else { continue };
-            let out = wait(child);
+        let mut outputs: Vec<Option<Output>> = Vec::new();
+        for child in children {
+            outputs.push(child.map(wait));
+        }
+        // A retry must be diagnosable from the CI log: print both children's streams whenever
+        // either child failed, before classifying the output.
+        if outputs.iter().flatten().any(|out| !out.status.success()) {
+            eprintln!("attempt {attempt}: child diagnostics (both children):");
+            for (index, out) in outputs.iter().enumerate() {
+                if let Some(out) = out {
+                    eprintln!(
+                        "  {} ({}): status={} stdout={:?} stderr={:?}",
+                        specs[index].0,
+                        specs[index].1,
+                        out.status,
+                        String::from_utf8_lossy(&out.stdout),
+                        String::from_utf8_lossy(&out.stderr)
+                    );
+                }
+            }
+        }
+        let mut retried = false;
+        for (index, output) in outputs.into_iter().enumerate() {
+            let Some(out) = output else { continue };
             if out.status.success() {
                 done[index] = true;
                 continue;
             }
             let stderr = String::from_utf8_lossy(&out.stderr).into_owned();
+            let stdout = String::from_utf8_lossy(&out.stdout).into_owned();
             let retriable = stderr.starts_with("E_CONFLICT: ") || stderr.starts_with("E_BUSY: ");
             assert!(
                 retriable,
-                "attempt {attempt}: unexpected failure for {}: {stderr}",
+                "attempt {attempt}: unexpected failure for {}: stderr={stderr:?} stdout={stdout:?}",
                 specs[index].0
             );
             assert!(attempt < 6, "retries exhausted for {}", specs[index].0);
+            retried = true;
+        }
+        if retried {
             // Let the other process release the lock before the retry.
             std::thread::sleep(Duration::from_millis(30));
         }
