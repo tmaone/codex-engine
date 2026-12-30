@@ -33,15 +33,22 @@
 
 mod ast;
 mod parser;
+mod semantics;
 mod span;
 mod token;
+mod value;
 mod writer;
 
 use codex_proto::{CodexError, ErrorCode, ErrorPayload};
 
 pub use ast::*;
 pub use parser::MAX_DEPTH;
+pub use semantics::{EmptyScope, Scope, eq_values, evaluate_expr, is_truthy};
 pub use span::LineIndex;
+pub use value::{
+    DurationUnit, DurationValue, EvalError, EvalErrorCode, EvalMap, EvalValue, RegexValue,
+    SizeUnit, SizeValue, parse_duration_literal, parse_percent_literal, parse_size_literal,
+};
 pub use writer::write_canonical;
 
 /// Maximum accepted source size in bytes: 4 MiB (the shared adapter parse cap).

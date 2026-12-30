@@ -18,6 +18,7 @@ workspace = true
 
 [dependencies]
 codex-proto = { version = "0.0.1", path = "../codex-proto" }
+regex = "1"
 
 [dev-dependencies]
 proptest = "1"
