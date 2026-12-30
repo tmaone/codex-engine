@@ -1,0 +1,21 @@
+#!/usr/bin/env codex-run
+# M1.5 exit script: list a directory, sort by size, filter with a regex, and append
+# the largest matching file's name to the fish PATH through the write gate.
+# L0/L1 only: `bin.ls` is argv-only (no shell); `set` uses the same address the CLI does.
+
+let dir = args[0]
+let entry = /^-.*?\s+(\d+)\s+\S+\s+\S+\s+(\d+)\s+\S+\s+\d+\s+\S+\s+(.+)$/
+let rows = bin.ls(-l, dir).lines()
+let parsed = rows |> map(line => line.match(entry)) |> filter(m => m)
+
+# one record per regular file; `parse.json` turns the size text into an Int
+let files = parsed |> map(m => { name: m[3], size: parse.json(m[2]) }) |> sort(by = f => f.size)
+
+# keep the log files (regex), then write the largest name through the gate
+let log_name = /\.log$/
+let logs = files |> filter(f => f.name.re_match(log_name))
+let largest = logs.last()
+set shell.fish.config.paths += largest.name
+
+# what `codex run` prints: the filtered names, smallest to largest
+logs |> map(f => f.name)

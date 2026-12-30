@@ -64,3 +64,76 @@ Env: host macOS arm64, cargo 1.101 (+ nightly for fuzz); repo `main` at `fc7fd3d
 tests green; `fuzz/` has `parse` and `parse_lang`; CI runs ubuntu + macOS + docs.
 
 ## ACK
+
+Accepted and implemented on branch `main` (development session, sequential). Persona: Principal
+Rust Architect (writer/parser fixes from fuzz artifacts, INV11 test harness) + Principal Data
+Scientist (fuzz attempts, statistics and honest gaps).
+
+## RESULT
+
+Implemented T117: `examples/m15-exit.codex`, `crates/codex-cli/tests/exit_script.rs`,
+`crates/codex-lang/tests/inv11.rs`, `tests/M1.5-EXIT.md`, three small parser/writer fixes found by
+fuzzing (`crates/codex-lang/src/{writer.rs,parser.rs}` + seeds 36–38 + 3 regression tests in
+`crates/codex-lang/tests/fuzz_regressions.rs`). No new dependency, no new `unsafe`, no behaviour
+change to existing commands (the parser Eof break turns a hang into `E_PARSE`; the writer changes
+only canonical output that failed the round-trip property).
+
+### Exit script (`examples/m15-exit.codex`, 21 lines incl. shebang/comments)
+
+- L0/L1 only, deterministic: `args[0]` is the directory; `bin.ls(-l, dir).lines()` are parsed by
+  one regex literal `^-.*?\s+(\d+)\s+\S+\s+\S+\s+(\d+)\s+\S+\s+\d+\s+\S+\s+(.+)$` into Map records
+  `{ name: m[3], size: parse.json(m[2]) }` (links, size, name; `parse.json` converts the size
+  text to Int); `sort(by = f => f.size)` ascending; regex filter `/\.log$/` with truthiness of
+  `re_match` (List non-empty → true, Null → false); `set shell.fish.config.paths += largest.name`
+  writes the largest matching name through the M1 write gate (the same address `codex set` uses);
+  final expression `logs |> map(f => f.name)` prints the filtered names smallest-to-largest.
+- `crates/codex-cli/tests/exit_script.rs::m15_exit_script_lists_sorts_filters_writes_and_rolls_back`:
+  temp HOME/XDG/state, six fixture files (10/30/60/100/5/200 B) + fish config with top/trailing
+  comments; asserts stdout `small.log\nspaced name.log\nlarge.log\nbiggest.log\n`, comments intact,
+  `set -gx PATH /usr/local/bin /usr/bin /bin biggest.log`, exit 0, `CODEX_STATE_DIR/epoch` and a
+  snapshot exist, and `codex rollback shell.fish.config.paths` restores the exact original file.
+  Green in 0.46 s.
+
+### INV11 corpus (`crates/codex-lang/tests/inv11.rs`, 9 tests, 0.04 s harness / 1.59 s wall)
+
+Depth (unbounded recursion, default depth 64), steps (`while true`, 10×10×10 loop bomb), list heap
+(`xs = xs + xs`, cap 4 096), string doubling (`s = s + s`, cap 4 096), map nesting (`m = {x: m}`,
+cap 4 096; accounted heap ≤ cap in each), tiny 20 ms deadline (generous loop), deep expression
+nesting (300 parens / 2 000-term `+` chain → `E_PARSE` "nesting too deep" with span, no panic;
+20 nested parens evaluates), reasonable exit-script logic under the default budget (steps < 100 000,
+heap < 32 MiB) and determinism (identical `ProgramOutcome` twice for every deterministic case;
+deadline compared by `E_BUDGET` code because wall-clock steps vary). Existing `eval.rs::inv11_*`
+tests stay green.
+
+### Fuzz (all attempts recorded; `-print_final_stats=1`)
+
+- **Attempt 1** `parse_lang -max_total_time=3600`: 42 s, 4 913 execs, 2 456 exec/s, cov 4 037,
+  ft 12 345, corpus 2 024/13 465 B, 0 new units, peak RSS 59 MB; crash `crash-c385f17e`
+  (`{ha9;{haaa}<0;a}` — a block containing `{haaa} < 0` was wrapped in `(...)` by `redirect_like`
+  and reparsed as a map). Fixed: `redirect_like` grouping excludes Block/Map (`block_like`),
+  seed-36, regression `block_containing_an_inner_redirect_is_not_grouped_into_a_map`.
+- **Attempt 2** `parse_lang -max_total_time=3558`: 73 s, 401 685 execs, 7 876 exec/s, cov 4 338,
+  ft 25 332, corpus 4 870/868 KB, 310 new units, peak RSS 418 MB; crash `crash-91c7d47d`
+  (`(ggg:V>w)=>g` — single-param lambda shorthand dropped its annotation). Fixed: shorthand
+  requires `annotation.is_none()`, seed-37, regression
+  `single_param_lambda_keeps_its_annotation_in_canonical_form`.
+- **Attempt 3** `parse_lang -max_total_time=3485`: 1 825 s, 1 030 808 execs, 571 exec/s, cov 4 407,
+  ft 25 557, corpus 4 905/861 KB, 788 new units, peak RSS 461 MB; timeout `timeout-a4786b2c`
+  (48 B unclosed param annotation whose annotation scan consumed ``=>PW`` and spun on Eof).
+  Fixed **after** attempt 3: `TokenKind::Eof => break` in the annotation loop, seed-38, regression
+  `unclosed_param_annotation_ends_at_eof_instead_of_looping` (asserts < 2 s). Attempts are capped
+  at three by the order, so no fourth `parse_lang` run was started; **no single clean 1-hour run
+  was achieved** (cumulative 1 940 s; all three artifacts fixed and pinned, reported honestly).
+- **`parse`** `-max_total_time=600`: **clean**, exit 0, 601 s, 8 808 091 runs, 14 655 exec/s,
+  cov 1 865, ft 9 688, corpus 2 328/164 KB, 14 964 new units, peak RSS 546 MB.
+- **Roundtrip proptest** `PROPTEST_CASES=4096 cargo test -p codex-lang --test roundtrip`: 4 passed
+  in 3.23 s (rerun after the writer fixes).
+
+### Docs / tests / gates
+
+`tests/M1.5-EXIT.md` maps the Annex D M1.5 row, DoR exit criteria 1–5, R31/R32/R34/R42, INV11,
+the fuzz table, T110–T118 status/SHAs, the decisions index, honest gaps and the verdict. Workspace:
+**551 passed, 0 failed** (538 prior unchanged + 9 `inv11` + 1 `exit_script` + 3 fuzz regressions);
+`cargo fmt --all -- --check` clean; `cargo clippy --workspace --all-targets -- -D warnings` clean;
+`python3 tools/docs/check.py` only the known `Q01` baseline. Committed on `main`; push blocked by
+the unattended remote-write guard and reported to the user.

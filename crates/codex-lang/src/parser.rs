@@ -1023,6 +1023,7 @@ impl<'a> Parser<'a> {
                             self.bump();
                         }
                         TokenKind::RParen | TokenKind::RBracket | TokenKind::RBrace => break,
+                        TokenKind::Eof => break,
                         _ => {
                             type_end = self.peek_token().end;
                             self.bump();

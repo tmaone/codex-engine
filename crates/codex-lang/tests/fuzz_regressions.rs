@@ -37,6 +37,9 @@ fn seed(name: &str) -> &'static [u8] {
         "33" => include_bytes!("seeds/parse_lang/seed-33-open-redirect-lambda"),
         "34" => include_bytes!("seeds/parse_lang/seed-34-deep-prefix-range"),
         "35" => include_bytes!("seeds/parse_lang/seed-35-nested-gt-statement"),
+        "36" => include_bytes!("seeds/parse_lang/seed-36-block-inner-redirect"),
+        "37" => include_bytes!("seeds/parse_lang/seed-37-lambda-annotation"),
+        "38" => include_bytes!("seeds/parse_lang/seed-38-timeout-param-annotation"),
         other => panic!("unknown seed {other}"),
     }
 }
@@ -253,6 +256,35 @@ fn lambda_is_not_an_assignment_target() {
     let err = parse_bytes(bytes).expect_err("lambda target must be refused");
     assert_eq!(err.code(), ErrorCode::Parse);
     assert!(err.to_payload().span.is_some());
+}
+
+#[test]
+fn block_containing_an_inner_redirect_is_not_grouped_into_a_map() {
+    // crash-c385f17e…: a block whose nested statement is `{haaa} < 0` must stay a statement-level
+    // block; wrapping it in `(...)` makes `({` read as a map literal and the canonical text fails
+    // to re-parse ("expected `:`, found a newline").
+    check(seed("36"));
+}
+
+#[test]
+fn single_param_lambda_keeps_its_annotation_in_canonical_form() {
+    // crash-91c7d47d…: the single-parameter shorthand `x => …` must not drop an annotation
+    // `(ggg: V>w) => g`; writing `ggg => g` reparses with annotation None.
+    check(seed("37"));
+}
+
+#[test]
+fn unclosed_param_annotation_ends_at_eof_instead_of_looping() {
+    // timeout-a4786b2c…: an unclosed `(` whose parameter annotation contains a `{…}` with a `)`
+    // inside it made `paren_followed_by_arrow` see `=>` after the balanced paren; the annotation
+    // scan then consumed `=>PW` and spun on Eof forever. It must return E_PARSE with a span.
+    let started = std::time::Instant::now();
+    check(seed("38"));
+    assert!(
+        started.elapsed() < std::time::Duration::from_secs(2),
+        "timed-out input took {:?}",
+        started.elapsed()
+    );
 }
 
 #[test]

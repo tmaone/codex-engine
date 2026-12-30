@@ -178,10 +178,12 @@ fn write_stmt_inline(stmt: &Stmt, level: usize, out: &mut String) {
             // statement level the parser reads `>`/`<` as a redirect, wherever the comparison
             // sits in the outer expression chain (fuzz crashes 77705958, 69225199, 391d817c).
             let redirect_like = text.contains(" > ") || text.contains(" < ");
-            let needs_group = redirect_like
-                || (!redirects.is_empty()
-                    && text.contains('\n')
-                    && !matches!(expr.kind, ExprKind::Block(_) | ExprKind::Map(_)));
+            // A block (or map) expression must not be wrapped in `(...)` for a redirect-like
+            // token inside it: at statement position `{` opens a block, while `({` parses as a
+            // map literal (fuzz crash c385f17e: a block containing `{haaa} < 0`).
+            let block_like = matches!(expr.kind, ExprKind::Block(_) | ExprKind::Map(_));
+            let needs_group = (redirect_like && !block_like)
+                || (!redirects.is_empty() && text.contains('\n') && !block_like);
             if needs_group {
                 out.push('(');
                 out.push_str(&text);
@@ -424,7 +426,11 @@ fn write_expr_inner(expr: &Expr, level: usize, out: &mut String) {
         }
         ExprKind::Block(block) => write_block(block, level, out),
         ExprKind::Lambda { params, body } => {
-            if params.len() == 1 && params[0].default.is_none() && !params[0].name.is_empty() {
+            if params.len() == 1
+                && params[0].default.is_none()
+                && params[0].annotation.is_none()
+                && !params[0].name.is_empty()
+            {
                 out.push_str(&params[0].name);
             } else {
                 out.push('(');
