@@ -368,6 +368,18 @@ fn error_spans_point_at_the_offence() {
 }
 
 #[test]
+fn call_arguments_are_full_expressions() {
+    // CI counterexample (run 52682152913): a call argument is a full expr (§8.2), so a pipeline
+    // whose head is unary negation parses, round-trips and is idempotent.
+    let ci = "set env.FOO = f(-true |> f(0))";
+    assert_canonical(ci, "set env.FOO = f(- true |> f(0))\n");
+    assert_roundtrip(ci);
+    assert_roundtrip("f(a, b |> g)");
+    assert_roundtrip("let y = f(x => x + 1)");
+    assert_roundtrip("f(a and b || c, x == y)");
+}
+
+#[test]
 fn depth_bound_is_64_and_never_overflows() {
     let ok = format!("let x = {}1{}", "(".repeat(60), ")".repeat(60));
     assert!(parse(&ok).is_ok(), "60 levels must parse");

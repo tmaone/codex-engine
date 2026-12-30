@@ -35,6 +35,8 @@ fn seed(name: &str) -> &'static [u8] {
         "31" => include_bytes!("seeds/parse_lang/seed-31-stmt-comparison-gt"),
         "32" => include_bytes!("seeds/parse_lang/seed-32-deep-range-chain"),
         "33" => include_bytes!("seeds/parse_lang/seed-33-open-redirect-lambda"),
+        "34" => include_bytes!("seeds/parse_lang/seed-34-deep-prefix-range"),
+        "35" => include_bytes!("seeds/parse_lang/seed-35-nested-gt-statement"),
         other => panic!("unknown seed {other}"),
     }
 }
@@ -149,6 +151,20 @@ fn fenced_string_command_continuation_roundtrips() {
     // crash-948f62ce…: a fenced string argument followed by a command action; the closing fence
     // ends its line and a single newline is a continuation inside the command statement.
     check(seed("20"));
+}
+
+#[test]
+fn nested_gt_comparison_statement_is_grouped() {
+    // crash-391d817c…: a `>` comparison nested inside an `&&` expression statement is grouped,
+    // so the statement-level parser does not cut it into a redirect.
+    check(seed("35"));
+}
+
+#[test]
+fn partial_range_chain_does_not_exceed_depth_bound_on_roundtrip() {
+    // crash-9f83dfc9…: prefix ranges are operands and take no parentheses in a binary chain,
+    // so a deep chain of `..` ranges with `+` stays within the 64-deep bound.
+    check(seed("34"));
 }
 
 #[test]

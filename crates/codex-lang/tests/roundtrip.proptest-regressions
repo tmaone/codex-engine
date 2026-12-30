@@ -6,3 +6,4 @@
 # everyone who runs the test benefits from these saved cases.
 cc e283d6f478b0617ce1750c6cd687a95880626abe406cb7067a4a637b45d105db # shrinks to src = "for a in ((0 == 50%) || b) {\n  format(\"v=(\"a {x} b\"..b)\")\n}"
 cc 40438fa35066b76a98e421b0a2d2e2016cc0ca3561c5cbfbeacf3d06eeff17be # shrinks to src = "match (0 == 42)@facet {\n  1 => { k: false, s: 3.5 }\n  n => env~act(1) |> f((x => x + x_1))\n  _ => null\n}"
+cc 0000000000000000000000000000000000000000000000000000000000000000 # shrinks to src = "set env.FOO = f(-true |> f(0))"

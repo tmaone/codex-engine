@@ -167,16 +167,11 @@ fn write_stmt_inline(stmt: &Stmt, level: usize, out: &mut String) {
             // so the fence's closing line stays the end of a line inside the group. A top-level
             // `>`/`<` comparison must be parenthesised in an expression statement: outside the
             // group the statement-level parser reads `>`/`<` as a redirect (fuzz crash 77705958).
-            let lambda_redirect = matches!(expr.kind, ExprKind::Lambda { .. })
-                && (text.contains(" > ") || text.contains(" < "));
-            let needs_group = lambda_redirect
-                || matches!(
-                    expr.kind,
-                    ExprKind::Binary {
-                        op: BinOp::Gt | BinOp::Lt,
-                        ..
-                    }
-                )
+            // Any `>`/`<` comparison in an expression statement must be inside the group: at
+            // statement level the parser reads `>`/`<` as a redirect, wherever the comparison
+            // sits in the outer expression chain (fuzz crashes 77705958, 69225199, 391d817c).
+            let redirect_like = text.contains(" > ") || text.contains(" < ");
+            let needs_group = redirect_like
                 || (!redirects.is_empty()
                     && text.contains('\n')
                     && !matches!(expr.kind, ExprKind::Block(_) | ExprKind::Map(_)));
@@ -348,6 +343,12 @@ fn write_literal(lit: &Literal, out: &mut String) {
 fn expr_precedence(expr: &Expr) -> u8 {
     match &expr.kind {
         ExprKind::Binary { op, .. } => op.precedence(),
+        // A prefix range (`..x`, `..`) is parsed by `parse_unary` like an operand: a following
+        // binary operator can never bind into it (the Pratt loop sees it at rhs binding power),
+        // so it needs no parentheses as an operand. Only a started range (`a..b`) has additive
+        // range precedence. Avoids redundant parentheses tripping the depth bound
+        // (fuzz crash 9f83dfc9; cf. deb8c7c0).
+        ExprKind::Range { start: None, .. } => 9,
         ExprKind::Range { .. } => 4,
         ExprKind::Unary { .. } => 8,
         ExprKind::Lambda { .. } => 0,

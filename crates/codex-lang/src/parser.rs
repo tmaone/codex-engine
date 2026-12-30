@@ -714,6 +714,15 @@ impl<'a> Parser<'a> {
             if tok.start != covered {
                 return None;
             }
+            // A flag is made of name-like lexemes only: `-la`, `--json`, `-n5`, `--opt=v`.
+            // Keywords and other token kinds mean the text is an expression (`-true` is unary
+            // negation of `true`, not a flag).
+            if !matches!(
+                tok.kind,
+                TokenKind::Minus | TokenKind::Ident(_) | TokenKind::Eq | TokenKind::Number(_)
+            ) {
+                return None;
+            }
             covered = tok.end;
             scan += 1;
             if covered > end as u32 {
@@ -1489,7 +1498,30 @@ impl<'a> Parser<'a> {
     }
 
     fn parse_arg_atom(&mut self, full: bool) -> Result<Arg, CodexError> {
-        if let Some(flag) = self.try_flag_atom()? {
+        // Command argument atoms: a leading flag is always an atom (the command grammar has
+        // separate arg atoms). Call arguments are full expressions (§8.2: `ident "(" args ")"`,
+        // args are exprs); a flag atom `-l`/`--json` is only taken when the whole argument is the
+        // flag, i.e. `,` or `)` (optionally after newlines) ends the list element. Otherwise
+        // `-true |> f(0)` or `-x |> g` is a full expression (CI counterexample
+        // `set env.FOO = f(-true |> f(0))`; T110c).
+        if full {
+            if let Some((_, next)) = self.flag_scan(self.pos) {
+                let mut look = next;
+                while matches!(
+                    self.tokens.get(look).map(|t| &t.kind),
+                    Some(TokenKind::Newline)
+                ) {
+                    look += 1;
+                }
+                if matches!(
+                    self.tokens.get(look).map(|t| &t.kind),
+                    Some(TokenKind::Comma | TokenKind::RParen)
+                ) && let Some(flag) = self.try_flag_atom()?
+                {
+                    return Ok(flag);
+                }
+            }
+        } else if let Some(flag) = self.try_flag_atom()? {
             return Ok(flag);
         }
         // Call arguments are full expressions; command argument atoms stop at the unary/postfix
