@@ -1,0 +1,714 @@
+//! The MCP tool server seam: tool registry access and the in-process `call(name, args)` API.
+
+use codex_proto::{Cell, CellKind, CodexError, DataValue, ErrorCode, Facet};
+use rmcp::model::Tool;
+use serde_json::{Map, Value, json};
+
+use crate::pagination::{CURSOR_VERSION, CursorPayload};
+use crate::session::Session;
+use crate::tools::tool_definitions;
+
+/// Accepted `resolve` facets in T126.
+pub const RESOLVE_FACETS: [&str; 7] = [
+    "@value",
+    "@type",
+    "@value_type",
+    "@meta",
+    "@origin",
+    "@prev",
+    "@history",
+];
+
+/// Accepted `children` kind filter vocabulary (raw cell-kind names are also accepted).
+pub const CHILDREN_KINDS: [&str; 9] = [
+    "dir",
+    "directory",
+    "file",
+    "cell",
+    "env",
+    "binary",
+    "configuration",
+    "block",
+    "routine",
+];
+
+/// Default `children` page size.
+pub const CHILDREN_LIMIT_DEFAULT: u64 = 200;
+
+/// Maximum `children` page size (larger requests are capped to this value).
+pub const CHILDREN_LIMIT_MAX: u64 = 1000;
+
+/// Maximum `resolve` expansion depth.
+pub const RESOLVE_DEPTH_MAX: u64 = 8;
+
+/// Maximum children expanded by a `resolve` depth walk at one level.
+pub const RESOLVE_CHILDREN_CAP: usize = 256;
+
+/// Bridge flags accepted by `codex mcp`; `read_only` and `agent` are recorded placeholders in
+/// T126 (they take effect with T128 grants).
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct ServerOptions {
+    /// `--read-only` (recorded flag in T126; enforcement arrives in T128).
+    pub read_only: bool,
+    /// `--agent <id>` (recorded placeholder in T126; grants arrive in T128).
+    pub agent: Option<String>,
+}
+
+/// The result of one tool call: structured content, the text mirror, and the error flag.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ToolResult {
+    /// Structured content: an object, or `{code, message, hint?}` when `is_error`.
+    pub structured: Value,
+    /// Compact human rendering of the same value (the text mirror).
+    pub text: String,
+    /// Whether the tool call failed (`isError: true`).
+    pub is_error: bool,
+}
+
+#[derive(Debug, Clone)]
+struct ToolError {
+    code: ErrorCode,
+    message: String,
+    hint: Option<String>,
+}
+
+impl ToolError {
+    fn validation(message: impl Into<String>) -> Self {
+        Self {
+            code: ErrorCode::Validation,
+            message: message.into(),
+            hint: None,
+        }
+    }
+
+    fn unsupported(message: impl Into<String>) -> Self {
+        Self {
+            code: ErrorCode::Unsupported,
+            message: message.into(),
+            hint: Some("not enabled in this milestone (T126)".to_string()),
+        }
+    }
+
+    fn stale_cursor() -> Self {
+        Self {
+            code: ErrorCode::StaleCursor,
+            message: "stale cursor: the directory changed since this page was issued".to_string(),
+            hint: Some("restart children without the cursor".to_string()),
+        }
+    }
+
+    fn from_codex(error: CodexError) -> Self {
+        let payload = error.to_payload();
+        let hint = payload.hint.clone().or_else(|| {
+            if payload.candidates.is_empty() {
+                None
+            } else {
+                Some(format!("candidates: {}", payload.candidates.join(", ")))
+            }
+        });
+        Self {
+            code: payload.code,
+            message: payload.message,
+            hint,
+        }
+    }
+
+    fn into_result(self) -> ToolResult {
+        let mut object = Map::new();
+        object.insert(
+            "code".to_string(),
+            Value::String(self.code.as_str().to_string()),
+        );
+        object.insert("message".to_string(), Value::String(self.message.clone()));
+        if let Some(hint) = &self.hint {
+            object.insert("hint".to_string(), Value::String(hint.clone()));
+        }
+        let mut text = format!("{}: {}", self.code.as_str(), self.message);
+        if let Some(hint) = &self.hint {
+            text.push_str(&format!("\nhint: {hint}"));
+        }
+        ToolResult {
+            structured: Value::Object(object),
+            text,
+            is_error: true,
+        }
+    }
+}
+
+impl ToolResult {
+    fn ok(structured: Value, text: String) -> Self {
+        Self {
+            structured,
+            text,
+            is_error: false,
+        }
+    }
+}
+
+/// The MCP bridge server. It holds a [`Session`] and the T126 CLI flags.
+#[derive(Debug)]
+pub struct Server {
+    session: Session,
+    options: ServerOptions,
+}
+
+impl Server {
+    /// Build a server over an existing session.
+    pub fn new(session: Session, options: ServerOptions) -> Self {
+        Self { session, options }
+    }
+
+    /// Build a server from the process environment (`codex mcp`).
+    pub fn from_env(read_only: bool, agent: Option<String>) -> Self {
+        Self::new(Session::from_env(), ServerOptions { read_only, agent })
+    }
+
+    /// The session owned by this server.
+    pub fn session(&self) -> &Session {
+        &self.session
+    }
+
+    /// The recorded `--read-only` flag.
+    pub fn read_only(&self) -> bool {
+        self.options.read_only
+    }
+
+    /// The recorded `--agent` value.
+    pub fn agent(&self) -> Option<&str> {
+        self.options.agent.as_deref()
+    }
+
+    /// The seven tool definitions with §17.2 annotations and output schemas.
+    pub fn tools(&self) -> Vec<Tool> {
+        tool_definitions()
+    }
+
+    /// Call one tool. This is the in-process seam used by unit tests and by the stdio handler.
+    pub fn call(&self, name: &str, arguments: &Value) -> ToolResult {
+        match self.call_inner(name, arguments) {
+            Ok(result) => result,
+            Err(error) => error.into_result(),
+        }
+    }
+
+    fn call_inner(&self, name: &str, arguments: &Value) -> Result<ToolResult, ToolError> {
+        if name == "status" && arguments.is_null() {
+            return self.call_status();
+        }
+        let args = arguments
+            .as_object()
+            .ok_or_else(|| ToolError::validation("arguments must be a JSON object"))?;
+        match name {
+            "resolve" => self.call_resolve(args),
+            "children" => self.call_children(args),
+            "status" => self.call_status(),
+            "recall" => Err(ToolError::unsupported("recall arrives in T127")),
+            "mutate" => Err(ToolError::unsupported("mutate arrives in T129")),
+            "exec" => Err(ToolError::unsupported("exec arrives in T130")),
+            "jobs" => Err(ToolError::unsupported("jobs arrives in T130")),
+            other => Err(ToolError::unsupported(format!("unknown tool `{other}`"))),
+        }
+    }
+
+    fn call_resolve(&self, args: &Map<String, Value>) -> Result<ToolResult, ToolError> {
+        let path_text = required_str(args, "path")?;
+        let facets = parse_facets(args)?;
+        let depth = optional_u64(args, "depth")?.unwrap_or(0);
+        if depth > RESOLVE_DEPTH_MAX {
+            return Err(ToolError::validation(format!(
+                "depth must be at most {RESOLVE_DEPTH_MAX}"
+            )));
+        }
+        let path = self
+            .session
+            .resolve_input_path(path_text)
+            .map_err(ToolError::from_codex)?;
+        let cell = self
+            .session
+            .graph()
+            .resolve(&path)
+            .map_err(ToolError::from_codex)?;
+        let value = self.cell_value(&cell, &facets, depth as u32)?;
+        let text = render_cell_text(&value);
+        Ok(ToolResult::ok(value, text))
+    }
+
+    fn cell_value(&self, cell: &Cell, facets: &[String], depth: u32) -> Result<Value, ToolError> {
+        let mut object = Map::new();
+        object.insert("cell".to_string(), Value::String(cell.path.to_string()));
+        object.insert(
+            "epoch".to_string(),
+            Value::from(self.session.graph().epoch().get()),
+        );
+        object.insert(
+            "kind".to_string(),
+            cell.kind
+                .map(|kind| Value::String(kind.as_str().to_string()))
+                .unwrap_or(Value::Null),
+        );
+        object.insert("type".to_string(), Value::String(cell.type_label()));
+        object.insert("value".to_string(), value_json(&cell.value));
+        let mut facets_object = Map::new();
+        for facet in facets {
+            facets_object.insert(
+                facet.trim_start_matches('@').to_string(),
+                facet_value(cell, facet),
+            );
+        }
+        object.insert("facets".to_string(), Value::Object(facets_object));
+        object.insert(
+            "ttlMs".to_string(),
+            Value::from(Session::ttl_ms_for_root(&cell.path.root)),
+        );
+        object.insert(
+            "cacheScope".to_string(),
+            Value::String(self.session.cache_scope_for_cell(cell).to_string()),
+        );
+        if depth > 0 {
+            let children = self
+                .session
+                .graph()
+                .children(&cell.path)
+                .map_err(ToolError::from_codex)?;
+            let truncated = children.len() > RESOLVE_CHILDREN_CAP;
+            let mut expanded = Vec::new();
+            for child in children.iter().take(RESOLVE_CHILDREN_CAP) {
+                expanded.push(self.cell_value(child, facets, depth - 1)?);
+            }
+            object.insert("children".to_string(), Value::Array(expanded));
+            if truncated {
+                object.insert("truncated".to_string(), Value::Bool(true));
+            }
+        }
+        Ok(Value::Object(object))
+    }
+
+    fn call_children(&self, args: &Map<String, Value>) -> Result<ToolResult, ToolError> {
+        let path_text = required_str(args, "path")?;
+        let kinds = parse_kinds(args)?;
+        let limit = optional_u64(args, "limit")?.unwrap_or(CHILDREN_LIMIT_DEFAULT);
+        if limit == 0 {
+            return Err(ToolError::validation("limit must be at least 1"));
+        }
+        let limit = limit.min(CHILDREN_LIMIT_MAX) as usize;
+        let path = self
+            .session
+            .resolve_input_path(path_text)
+            .map_err(ToolError::from_codex)?;
+        let cell = self
+            .session
+            .graph()
+            .resolve(&path)
+            .map_err(ToolError::from_codex)?;
+        let all_children = self
+            .session
+            .graph()
+            .children(&path)
+            .map_err(ToolError::from_codex)?;
+        let signature = self.session.directory_signature(&cell, &all_children);
+        let path_string = path.to_string();
+
+        let mut after: Option<String> = None;
+        if let Some(cursor_text) = optional_str(args, "cursor")? {
+            let cursor = CursorPayload::decode(cursor_text)
+                .ok_or_else(|| ToolError::validation("malformed cursor"))?;
+            if cursor.path != path_string {
+                return Err(ToolError::validation("cursor belongs to a different path"));
+            }
+            if cursor.dev != signature.dev
+                || cursor.ino != signature.ino
+                || cursor.mtime_ns != signature.mtime_ns
+                || cursor.listing_hash != signature.listing_hash
+            {
+                return Err(ToolError::stale_cursor());
+            }
+            after = Some(cursor.last_key);
+        }
+
+        let filtered: Vec<&Cell> = all_children
+            .iter()
+            .filter(|child| {
+                kinds.is_empty() || kinds.iter().any(|requested| matches_kind(child, requested))
+            })
+            .collect();
+        let total = filtered.len();
+        let mut remaining: Vec<&Cell> = filtered
+            .into_iter()
+            .filter(|child| {
+                after
+                    .as_ref()
+                    .is_none_or(|last| child.path.to_string().as_str() > last.as_str())
+            })
+            .collect();
+        let truncated = remaining.len() > limit;
+        remaining.truncate(limit);
+        let next_cursor = if truncated {
+            remaining.last().map(|last| {
+                CursorPayload {
+                    version: CURSOR_VERSION,
+                    path: path_string.clone(),
+                    last_key: last.path.to_string(),
+                    dev: signature.dev,
+                    ino: signature.ino,
+                    mtime_ns: signature.mtime_ns,
+                    listing_hash: signature.listing_hash.clone(),
+                }
+                .encode()
+            })
+        } else {
+            None
+        };
+        let items: Vec<Value> = remaining.iter().map(|child| item_json(child)).collect();
+        let mut object = Map::new();
+        object.insert("items".to_string(), Value::Array(items.clone()));
+        object.insert("truncated".to_string(), Value::Bool(truncated));
+        object.insert("total".to_string(), Value::from(total));
+        if let Some(cursor) = next_cursor {
+            object.insert("next_cursor".to_string(), Value::String(cursor));
+        }
+        object.insert("ttlMs".to_string(), Value::from(Session::LISTING_TTL_MS));
+        object.insert(
+            "cacheScope".to_string(),
+            Value::String(self.session.cache_scope_for_cell(&cell).to_string()),
+        );
+        let structured = Value::Object(object);
+        let text = render_children_text(&structured);
+        Ok(ToolResult::ok(structured, text))
+    }
+
+    fn call_status(&self) -> Result<ToolResult, ToolError> {
+        let structured = self.session.status_object();
+        let text = render_status_text(&structured);
+        Ok(ToolResult::ok(structured, text))
+    }
+}
+
+fn required_str<'a>(args: &'a Map<String, Value>, key: &str) -> Result<&'a str, ToolError> {
+    match args.get(key) {
+        Some(Value::String(text)) => Ok(text.as_str()),
+        Some(_) => Err(ToolError::validation(format!(
+            "argument `{key}` must be a string"
+        ))),
+        None => Err(ToolError::validation(format!(
+            "missing required argument `{key}`"
+        ))),
+    }
+}
+
+fn optional_str<'a>(args: &'a Map<String, Value>, key: &str) -> Result<Option<&'a str>, ToolError> {
+    match args.get(key) {
+        None | Some(Value::Null) => Ok(None),
+        Some(Value::String(text)) => Ok(Some(text.as_str())),
+        Some(_) => Err(ToolError::validation(format!(
+            "argument `{key}` must be a string"
+        ))),
+    }
+}
+
+fn optional_u64(args: &Map<String, Value>, key: &str) -> Result<Option<u64>, ToolError> {
+    match args.get(key) {
+        None | Some(Value::Null) => Ok(None),
+        Some(Value::Number(number)) => number.as_u64().map(Some).ok_or_else(|| {
+            ToolError::validation(format!("argument `{key}` must be a non-negative integer"))
+        }),
+        Some(_) => Err(ToolError::validation(format!(
+            "argument `{key}` must be a non-negative integer"
+        ))),
+    }
+}
+
+fn parse_facets(args: &Map<String, Value>) -> Result<Vec<String>, ToolError> {
+    let Some(value) = args.get("facets") else {
+        return Ok(vec!["@value".to_string()]);
+    };
+    if value.is_null() {
+        return Ok(vec!["@value".to_string()]);
+    }
+    let array = value
+        .as_array()
+        .ok_or_else(|| ToolError::validation("argument `facets` must be an array of strings"))?;
+    let mut facets = Vec::new();
+    for entry in array {
+        let Some(facet) = entry.as_str() else {
+            return Err(ToolError::validation(
+                "argument `facets` must be an array of strings",
+            ));
+        };
+        if !RESOLVE_FACETS.contains(&facet) {
+            return Err(ToolError::validation(format!(
+                "unsupported facet `{facet}`"
+            )));
+        }
+        facets.push(facet.to_string());
+    }
+    Ok(facets)
+}
+
+fn parse_kinds(args: &Map<String, Value>) -> Result<Vec<String>, ToolError> {
+    let Some(value) = args.get("kinds") else {
+        return Ok(Vec::new());
+    };
+    if value.is_null() {
+        return Ok(Vec::new());
+    }
+    let array = value
+        .as_array()
+        .ok_or_else(|| ToolError::validation("argument `kinds` must be an array of strings"))?;
+    let mut kinds = Vec::new();
+    for entry in array {
+        let Some(kind) = entry.as_str() else {
+            return Err(ToolError::validation(
+                "argument `kinds` must be an array of strings",
+            ));
+        };
+        if !CHILDREN_KINDS.contains(&kind) {
+            return Err(ToolError::validation(format!("unsupported kind `{kind}`")));
+        }
+        kinds.push(kind.to_string());
+    }
+    Ok(kinds)
+}
+
+fn value_json(value: &DataValue) -> Value {
+    serde_json::to_value(value).unwrap_or(Value::Null)
+}
+
+fn facet_value(cell: &Cell, facet: &str) -> Value {
+    match facet {
+        "@value" => value_json(&cell.value),
+        "@type" | "@value_type" => Value::String(cell.type_label()),
+        "@meta" => meta_object(cell),
+        "@origin" => cell
+            .facets
+            .value(Facet::DescOrigin)
+            .map(value_json)
+            .or_else(|| cell.facets.value(Facet::Source).map(value_json))
+            .unwrap_or(Value::Null),
+        "@prev" => cell
+            .facets
+            .value(Facet::Prev)
+            .map(value_json)
+            .unwrap_or(Value::Null),
+        "@history" => cell
+            .facets
+            .value(Facet::History)
+            .map(value_json)
+            .unwrap_or_else(|| Value::Array(Vec::new())),
+        _ => Value::Null,
+    }
+}
+
+fn meta_object(cell: &Cell) -> Value {
+    let entries: [(&str, Facet); 9] = [
+        ("kind", Facet::Kind),
+        ("epoch", Facet::Epoch),
+        ("source", Facet::Source),
+        ("tier", Facet::Tier),
+        ("hash", Facet::Hash),
+        ("desc", Facet::Desc),
+        ("desc_origin", Facet::DescOrigin),
+        ("ops", Facet::Ops),
+        ("secret", Facet::Secret),
+    ];
+    let mut object = Map::new();
+    for (name, facet) in entries {
+        if let Some(value) = cell.facets.value(facet) {
+            object.insert(name.to_string(), value_json(value));
+        }
+    }
+    Value::Object(object)
+}
+
+fn kind_vocab(cell: &Cell) -> &'static str {
+    match cell.kind {
+        Some(CellKind::Directory) => "dir",
+        Some(CellKind::File) => "file",
+        _ => "cell",
+    }
+}
+
+fn matches_kind(cell: &Cell, requested: &str) -> bool {
+    let raw = cell.kind.map(CellKind::as_str).unwrap_or("cell");
+    requested == raw || requested == kind_vocab(cell)
+}
+
+fn preview_value(value: &DataValue) -> String {
+    let rendered = match value {
+        DataValue::Str(text) => text.clone(),
+        DataValue::Path(path) => path.display().to_string(),
+        DataValue::Null => "null".to_string(),
+        DataValue::Bool(flag) => flag.to_string(),
+        DataValue::Int(number) => number.to_string(),
+        DataValue::Float(number) => number.to_string(),
+        DataValue::List(items) => format!(
+            "[{}]",
+            items
+                .iter()
+                .map(preview_value)
+                .collect::<Vec<String>>()
+                .join(", ")
+        ),
+        other => serde_json::to_string(&value_json(other)).unwrap_or_default(),
+    };
+    cap_text(&rendered, 80)
+}
+
+fn cap_text(text: &str, max_chars: usize) -> String {
+    if text.chars().count() <= max_chars {
+        return text.to_string();
+    }
+    let mut out: String = text.chars().take(max_chars - 1).collect();
+    out.push('…');
+    out
+}
+
+fn item_json(cell: &Cell) -> Value {
+    json!({
+        "cell": cell.path.to_string(),
+        "kind": kind_vocab(cell),
+        "type": cell.type_label(),
+        "value_preview": preview_value(&cell.value),
+    })
+}
+
+fn render_compact(value: &Value) -> String {
+    match value {
+        Value::String(text) => text.clone(),
+        Value::Null => "null".to_string(),
+        Value::Bool(flag) => flag.to_string(),
+        Value::Number(number) => number.to_string(),
+        Value::Array(items) => format!(
+            "[{}]",
+            items
+                .iter()
+                .map(render_compact)
+                .collect::<Vec<String>>()
+                .join(", ")
+        ),
+        Value::Object(_) => serde_json::to_string(value).unwrap_or_default(),
+    }
+}
+
+fn render_cell_text(value: &Value) -> String {
+    let mut out = String::new();
+    render_cell_into(&mut out, value, 0);
+    out
+}
+
+fn render_cell_into(out: &mut String, value: &Value, indent: usize) {
+    let pad = " ".repeat(indent);
+    let cell = value
+        .get("cell")
+        .and_then(Value::as_str)
+        .unwrap_or("<unknown>");
+    let kind = value.get("kind").and_then(Value::as_str).unwrap_or("none");
+    let kind_type = value
+        .get("type")
+        .and_then(Value::as_str)
+        .unwrap_or("Unknown");
+    out.push_str(&format!("{pad}{cell} ({kind}, {kind_type})\n"));
+    if let Some(cell_value) = value.get("value") {
+        out.push_str(&format!("{pad}  value: {}\n", render_compact(cell_value)));
+    }
+    if let Some(Value::Object(facets)) = value.get("facets") {
+        let rendered: Vec<String> = facets
+            .iter()
+            .map(|(name, facet)| format!("@{name}={}", render_compact(facet)))
+            .collect();
+        if !rendered.is_empty() {
+            out.push_str(&format!("{pad}  facets: {}\n", rendered.join(" ")));
+        }
+    }
+    if let (Some(ttl), Some(scope)) = (
+        value.get("ttlMs").and_then(Value::as_u64),
+        value.get("cacheScope").and_then(Value::as_str),
+    ) {
+        out.push_str(&format!("{pad}  ttlMs={ttl} cacheScope={scope}\n"));
+    }
+    if let Some(Value::Array(children)) = value.get("children") {
+        out.push_str(&format!("{pad}  children: {}\n", children.len()));
+        for child in children {
+            render_cell_into(out, child, indent + 4);
+        }
+    }
+    if value.get("truncated").and_then(Value::as_bool) == Some(true) {
+        out.push_str(&format!("{pad}  truncated: true\n"));
+    }
+}
+
+fn render_children_text(value: &Value) -> String {
+    let mut out = String::new();
+    if let Some(Value::Array(items)) = value.get("items") {
+        for item in items {
+            let cell = item
+                .get("cell")
+                .and_then(Value::as_str)
+                .unwrap_or("<unknown>");
+            let kind = item.get("kind").and_then(Value::as_str).unwrap_or("cell");
+            let preview = item
+                .get("value_preview")
+                .and_then(Value::as_str)
+                .unwrap_or("");
+            out.push_str(&format!("{cell} [{kind}] {preview}\n"));
+        }
+    }
+    let truncated = value
+        .get("truncated")
+        .and_then(Value::as_bool)
+        .unwrap_or(false);
+    let total = value.get("total").and_then(Value::as_u64).unwrap_or(0);
+    out.push_str(&format!(
+        "items={} total={total} truncated={truncated}",
+        value
+            .get("items")
+            .and_then(Value::as_array)
+            .map(Vec::len)
+            .unwrap_or(0)
+    ));
+    if let Some(cursor) = value.get("next_cursor").and_then(Value::as_str) {
+        out.push_str(&format!(" next_cursor={cursor}"));
+    }
+    if let (Some(ttl), Some(scope)) = (
+        value.get("ttlMs").and_then(Value::as_u64),
+        value.get("cacheScope").and_then(Value::as_str),
+    ) {
+        out.push_str(&format!(" ttlMs={ttl} cacheScope={scope}"));
+    }
+    out.push('\n');
+    out
+}
+
+fn render_status_text(value: &Value) -> String {
+    let epoch = value.get("epoch").and_then(Value::as_u64).unwrap_or(0);
+    let uptime = value.get("uptime_s").and_then(Value::as_u64).unwrap_or(0);
+    let mut out = format!("epoch={epoch} uptime_s={uptime} queue_depth=0\n");
+    if let Some(index) = value.get("index") {
+        let present = index
+            .get("present")
+            .and_then(Value::as_bool)
+            .unwrap_or(false);
+        let schema = index
+            .get("schema_version")
+            .map(render_compact)
+            .unwrap_or_else(|| "null".to_string());
+        let built_at = index
+            .get("built_at")
+            .map(render_compact)
+            .unwrap_or_else(|| "null".to_string());
+        let lag_s = index
+            .get("lag_s")
+            .map(render_compact)
+            .unwrap_or_else(|| "null".to_string());
+        out.push_str(&format!(
+            "index present={present} schema_version={schema} built_at={built_at} lag_s={lag_s}\n"
+        ));
+    }
+    out.push_str("semantic=null model=null\n");
+    if let (Some(ttl), Some(scope)) = (
+        value.get("ttlMs").and_then(Value::as_u64),
+        value.get("cacheScope").and_then(Value::as_str),
+    ) {
+        out.push_str(&format!("ttlMs={ttl} cacheScope={scope}\n"));
+    }
+    out
+}

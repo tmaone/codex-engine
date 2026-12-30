@@ -24,6 +24,7 @@ mod fn_cmd;
 mod get;
 mod index_cmd;
 mod literal;
+mod mcp_cmd;
 mod recall_cmd;
 mod render;
 mod run;
@@ -86,6 +87,7 @@ fn main() -> ExitCode {
             limit,
             route,
         } => recall_cmd::run(&query, json, limit, route),
+        Command::Mcp { read_only, agent } => mcp_cmd::run(read_only, agent),
     };
     match result {
         Ok(output) => {

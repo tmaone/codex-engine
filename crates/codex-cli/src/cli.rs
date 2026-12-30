@@ -159,6 +159,15 @@ command run)."
         #[arg(long, value_enum, default_value_t = RecallRouteArg::Auto)]
         route: RecallRouteArg,
     },
+    /// Run the stdio MCP bridge (MCP 2026-07-28; read-only resolve/children/status)
+    Mcp {
+        /// Recorded in T126; removes mutate/exec once grants arrive in T128
+        #[arg(long)]
+        read_only: bool,
+        /// Recorded agent id for future grants (T128); unused in T126
+        #[arg(long)]
+        agent: Option<String>,
+    },
 }
 
 /// The CLI route selector, including `semantic` so it can return the M2 `E_VALIDATION`.

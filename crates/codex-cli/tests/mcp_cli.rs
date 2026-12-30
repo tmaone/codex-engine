@@ -1,0 +1,273 @@
+//! T126 `codex mcp` end-to-end over stdio with a temporary HOME/XDG/CODEX_CACHE_DIR.
+
+use std::fs;
+use std::io::{BufRead, BufReader, Write};
+use std::path::PathBuf;
+use std::process::{Command, Stdio};
+
+use serde_json::{Value, json};
+use tempfile::TempDir;
+
+fn bin() -> &'static str {
+    env!("CARGO_BIN_EXE_codex")
+}
+
+struct Fixture {
+    _dir: TempDir,
+    home: PathBuf,
+    cache: PathBuf,
+    config_home: PathBuf,
+    bin_dir: PathBuf,
+    fish_config: PathBuf,
+}
+
+impl Fixture {
+    fn new() -> Self {
+        let dir = tempfile::tempdir().expect("tempdir");
+        let home = dir.path().join("home");
+        let cache = dir.path().join("cache");
+        let config_home = dir.path().join("codex-config");
+        let bin_dir = dir.path().join("bin");
+        let fish_dir = home.join(".config").join("fish");
+        fs::create_dir_all(&fish_dir).expect("fish dir");
+        fs::create_dir_all(&config_home).expect("config home");
+        fs::create_dir_all(&bin_dir).expect("bin dir");
+        let fish_config = fish_dir.join("config.fish");
+        fs::write(
+            &fish_config,
+            "set -gx EDITOR vim\nset -gx WORKER_PROCESSES 4\n",
+        )
+        .expect("write config.fish");
+        Self {
+            _dir: dir,
+            home,
+            cache,
+            config_home,
+            bin_dir,
+            fish_config,
+        }
+    }
+
+    fn command(&self, args: &[&str]) -> Command {
+        let mut command = Command::new(bin());
+        command
+            .args(args)
+            .env_clear()
+            .env("PATH", &self.bin_dir)
+            .env("HOME", &self.home)
+            .env("CODEX_CACHE_DIR", &self.cache)
+            .env("CODEX_CONFIG_HOME", &self.config_home);
+        command
+    }
+
+    fn cell(&self, key: &str) -> String {
+        format!("config.\"{}\".{key}", self.fish_config.display())
+    }
+}
+
+fn meta() -> Value {
+    json!({
+        "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+        "io.modelcontextprotocol/clientCapabilities": {}
+    })
+}
+
+fn request(id: u64, method: &str, mut params: Value) -> String {
+    if let Some(object) = params.as_object_mut() {
+        object.insert("_meta".to_string(), meta());
+    }
+    json!({"jsonrpc": "2.0", "id": id, "method": method, "params": params}).to_string()
+}
+
+fn run_lines(fixture: &Fixture, args: &[&str], lines: &[String]) -> std::process::Output {
+    let mut child = fixture
+        .command(args)
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .spawn()
+        .expect("spawn codex mcp");
+    {
+        let stdin = child.stdin.as_mut().expect("stdin");
+        for line in lines {
+            writeln!(stdin, "{line}").expect("write request");
+        }
+        stdin.flush().expect("flush");
+    }
+    drop(child.stdin.take());
+    child.wait_with_output().expect("wait codex mcp")
+}
+
+fn lines_of(output: &std::process::Output) -> Vec<Value> {
+    String::from_utf8_lossy(&output.stdout)
+        .lines()
+        .filter_map(|line| serde_json::from_str::<Value>(line).ok())
+        .collect()
+}
+
+#[test]
+fn tools_list_round_trips_over_stdio_and_exits_zero_on_eof() {
+    let fixture = Fixture::new();
+    let mut child = fixture
+        .command(&["mcp"])
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .spawn()
+        .expect("spawn codex mcp");
+    let line = request(1, "tools/list", json!({}));
+    {
+        let stdin = child.stdin.as_mut().expect("stdin");
+        writeln!(stdin, "{line}").expect("write request");
+        stdin.flush().expect("flush");
+    }
+    let stdout = child.stdout.take().expect("stdout");
+    let mut reader = BufReader::new(stdout);
+    let mut response_line = String::new();
+    reader.read_line(&mut response_line).expect("read response");
+    let response: Value = serde_json::from_str(&response_line).expect("json response");
+    assert_eq!(response["id"], json!(1));
+    let tools = response["result"]["tools"].as_array().expect("tools");
+    let names: Vec<&str> = tools
+        .iter()
+        .map(|tool| tool["name"].as_str().unwrap_or(""))
+        .collect();
+    assert_eq!(
+        names,
+        vec![
+            "resolve", "children", "recall", "mutate", "exec", "status", "jobs"
+        ]
+    );
+    for tool in tools {
+        assert!(
+            tool.get("outputSchema").is_some(),
+            "missing outputSchema for {tool}"
+        );
+        assert!(
+            tool.get("annotations").is_some(),
+            "missing annotations for {tool}"
+        );
+    }
+    drop(child.stdin.take());
+    let status = child.wait().expect("wait");
+    assert_eq!(status.code(), Some(0));
+    let mut rest = String::new();
+    reader.read_line(&mut rest).expect("read eof");
+    assert!(rest.is_empty(), "no extra stdout line: {rest:?}");
+}
+
+#[test]
+fn stdio_resolve_returns_structured_content_and_text_mirror() {
+    let fixture = Fixture::new();
+    let path = fixture.cell("EDITOR");
+    let lines = vec![
+        request(
+            2,
+            "tools/call",
+            json!({
+                "name": "resolve",
+                "arguments": {
+                    "path": path,
+                    "facets": ["@value", "@type", "@meta"]
+                }
+            }),
+        ),
+        request(3, "tools/call", json!({"name": "status", "arguments": {}})),
+    ];
+    let output = run_lines(
+        &fixture,
+        &["mcp", "--read-only", "--agent", "tester"],
+        &lines,
+    );
+    assert!(
+        output.status.success(),
+        "stderr: {}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    let responses = lines_of(&output);
+    assert_eq!(
+        responses.len(),
+        2,
+        "stdout: {:?}",
+        String::from_utf8_lossy(&output.stdout)
+    );
+    let resolve = responses
+        .iter()
+        .find(|response| response["id"] == json!(2))
+        .expect("resolve response");
+    assert_eq!(resolve["result"]["isError"], json!(false));
+    assert_eq!(
+        resolve["result"]["structuredContent"]["value"],
+        json!(["vim"])
+    );
+    assert_eq!(
+        resolve["result"]["structuredContent"]["facets"]["value"],
+        json!(["vim"])
+    );
+    assert_eq!(resolve["result"]["resultType"], json!("complete"));
+    let content = resolve["result"]["content"][0]["text"]
+        .as_str()
+        .expect("text mirror");
+    assert!(content.contains(&path), "text: {content}");
+    assert!(content.contains("vim"));
+    let status = responses
+        .iter()
+        .find(|response| response["id"] == json!(3))
+        .expect("status response");
+    assert_eq!(status["result"]["isError"], json!(false));
+    assert_eq!(
+        status["result"]["structuredContent"]["semantic"],
+        Value::Null
+    );
+    assert_eq!(
+        status["result"]["structuredContent"]["queue_depth"],
+        json!(0)
+    );
+}
+
+#[test]
+fn stdio_malformed_request_is_handled_without_panicking() {
+    let fixture = Fixture::new();
+    let output = run_lines(&fixture, &["mcp"], &["{not json".to_string()]);
+    assert!(
+        output.status.code() == Some(0) || output.status.code() == Some(1),
+        "unexpected status: {:?}, stderr: {}",
+        output.status,
+        String::from_utf8_lossy(&output.stderr)
+    );
+    assert!(
+        !String::from_utf8_lossy(&output.stderr).contains("panicked"),
+        "stderr: {}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+}
+
+#[test]
+fn stdio_unknown_tool_call_is_a_tool_error() {
+    let fixture = Fixture::new();
+    let output = run_lines(
+        &fixture,
+        &["mcp"],
+        &[request(
+            4,
+            "tools/call",
+            json!({"name": "recall", "arguments": {"intent": "editor"}}),
+        )],
+    );
+    assert!(
+        output.status.success(),
+        "stderr: {}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    let responses = lines_of(&output);
+    let response = responses.first().expect("response");
+    assert_eq!(response["result"]["isError"], json!(true));
+    assert_eq!(
+        response["result"]["structuredContent"]["code"],
+        json!("E_UNSUPPORTED")
+    );
+    assert_eq!(
+        response["result"]["structuredContent"]["message"],
+        json!("recall arrives in T127")
+    );
+}
