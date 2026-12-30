@@ -54,6 +54,12 @@ impl Fixture {
         format!("{}:{base}", self.bin_dir.to_string_lossy())
     }
 
+    /// A PATH with the fixture bin dir only: the host's own tools cannot leak in (on usrmerge
+    /// Linux `/bin` is `/usr/bin`, which ships sqlite3; on macOS it does not).
+    fn hermetic(&self) -> String {
+        self.bin_dir.to_string_lossy().to_string()
+    }
+
     fn run(&self, args: &[&str], path: &str, cwd: &PathBuf) -> Output {
         Command::new(bin())
             .args(args)
@@ -85,12 +91,12 @@ fn first_sql_query_installs_the_dev_db_default_set() {
     // a nix stub that "installs" each tool as a tiny script in the fixture bin dir
     fixture.script(
         "nix",
-        "#!/bin/sh\ndir=${0%/*}\ntool=\"\"\nfor a in \"$@\"; do case \"$a\" in nixpkgs#*) tool=\"${a#nixpkgs#}\";; esac; done\n[ -n \"$tool\" ] || exit 1\nprintf '#!/bin/sh\\necho 1\\n' > \"$dir/$tool\"\nchmod 755 \"$dir/$tool\"\nexit 0\n",
+        "#!/bin/sh\ndir=${0%/*}\ntool=\"\"\nfor a in \"$@\"; do case \"$a\" in nixpkgs#*) tool=\"${a#nixpkgs#}\";; esac; done\n[ -n \"$tool\" ] || exit 1\nprintf '#!/bin/sh\\necho 1\\n' > \"$dir/$tool\"\n/bin/chmod 755 \"$dir/$tool\"\nexit 0\n",
     );
-    // a toolchain id with the nix package layer, and a PATH without /usr/bin (sqlite3 absent)
+    // a toolchain id with the nix package layer, and a hermetic PATH (sqlite3 absent)
     let used = fixture.json(&["toolchain", "use", "darwin-arm64-brew+nix", "--json"]);
     assert_eq!(used["id"], "darwin-arm64-brew+nix");
-    let path = fixture.path_with("/bin");
+    let path = fixture.hermetic();
     // before the first query nothing is installed
     let before = fixture.run(&["dev", "db", "status", "--json"], &path, &fixture.work);
     assert!(before.status.success());
@@ -140,9 +146,23 @@ fn first_sql_query_installs_the_dev_db_default_set() {
     assert_eq!(outcome["result"], "1");
 
     // the state now records the install and the next query does not re-ensure
-    let after = fixture.json(&["dev", "db", "status", "--json"]);
+    let after: Value = serde_json::from_slice(
+        &fixture
+            .run(&["dev", "db", "status", "--json"], &path, &fixture.work)
+            .stdout,
+    )
+    .expect("json");
     assert_eq!(after["installed"], true);
-    let second = fixture.json(&["dev", "db", "query", "select 2", "--json"]);
+    let second: Value = serde_json::from_slice(
+        &fixture
+            .run(
+                &["dev", "db", "query", "select 2", "--json"],
+                &path,
+                &fixture.work,
+            )
+            .stdout,
+    )
+    .expect("json");
     assert_eq!(second["first_query"], false);
     assert_eq!(second["result"], "1");
 }

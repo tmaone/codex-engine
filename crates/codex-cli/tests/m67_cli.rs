@@ -203,7 +203,8 @@ fn ext_enable_data_installs_mlr_and_grounds_it_from_the_man_page() {
             |entry| entry["field"] == "options--dry-run" && entry["confidence"] == "documented"
         )
     );
-    assert_eq!(card["baseline"], "bsd");
+    // the baseline names the host userland: bsd on macOS/FreeBSD, gnu on Linux
+    assert_eq!(card["baseline"], codex_toolchain::host_baseline());
     // the card is in the cache and the tool is an artifact
     let cards = fixture.json(&["toolchain", "cards", "--json"]);
     let bins: Vec<&str> = cards

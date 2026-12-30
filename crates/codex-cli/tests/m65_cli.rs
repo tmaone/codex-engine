@@ -183,9 +183,11 @@ fn csv_intent_dry_run_names_every_enumerated_set() {
 fn missing_jq_becomes_an_ensure_step() {
     let fixture = Fixture::new();
     fixture.write("dump/one.csv", "a,b\n1,2\n");
-    // A brew stub on PATH, and a PATH without /usr/bin (so no jq, no python3).
+    // A brew stub on an otherwise empty PATH: no system directory is searched, so the tool the
+    // capability claims is really absent (on usrmerge Linux `/bin` is `/usr/bin`, which ships
+    // jq; on macOS it does not) and the manager the registry picks is the stub's.
     fixture.write_script("brew", "#!/bin/sh\necho \"brew $*\"\n");
-    let path = format!("{}:/bin", fixture.extra_bin.to_string_lossy());
+    let path = fixture.extra_bin.to_string_lossy().to_string();
     let output = fixture.codex_with_path(
         &[
             "intent",
