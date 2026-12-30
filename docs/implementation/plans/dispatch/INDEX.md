@@ -131,6 +131,6 @@ Next: M2 discovery and the graph (Annex D M2); SR-13 nix reader lands there; cod
 
 DoR written 2026-12-30 (D1–D7, T142–T146). **Dispatch held**: needs the GPU free (cards-full, 988 cards remaining at 2026-12-30) and the card-description text complete. Ordered after the lease-window milestones below.
 
-## Lease-window milestones after M8.0 (no GPU, no extraction text)
+## Lease-window milestones after M8.0 (owner-ratified order, 2026-12-30)
 
-Per the owner's order of 2026-12-30 the milestones that need neither the GPU lease nor the batch extraction text are scheduled next, in this order: **M6 → M8.5 → M6.5 → M6.7 → M7.5 → M5 → M5.5 → M5.5b → M5.7 → M5.9 → M9.0**; then, GPU free: **M3 → M3.5**. Rationale and per-milestone notes: `plans/NEXT-STEPS.md` § Lease-window schedule. DoRs are written when each milestone is ordered.
+**M6 → M8.5 → M6.5 → M6.7 → M7.5 → M5 → M9.0** (no GPU, no extraction text), then — the lease having progressed considerably — **M3 → M3.5**. The TUI family (M5.5–M5.9) and the TUI slices of M5/M8.5 are out of this window, scheduled after M3/M3.5. Rationale and per-milestone notes: `plans/NEXT-STEPS.md` § Lease-window schedule. DoRs are written when each milestone is ordered.

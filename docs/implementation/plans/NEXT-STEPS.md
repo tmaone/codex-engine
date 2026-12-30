@@ -159,14 +159,16 @@ M7.0 **sign-off** (2026-12-30): `docs/implementation/plans/M7.0-RESULTS.md` — 
 
 M3-DoR **written** (2026-12-30): `docs/implementation/plans/M3-DoR.md` — D1–D7, tasks T142–T146, the three Annex D gates. **Dispatch of T142 held until cards-full ends** (owner rule: order M3 when the GPU is free); cards-full alive, 988 cards remaining at write time. Owner ask (undelivered clarify, repeated in chat): carry on with M3-DoR only (default), or CPU-only T142 now with the gates deferred, or M8.0 in the wait.
 
-## Lease-window schedule (owner order, 2026-12-30)
+## Lease-window schedule (owner-ratified, 2026-12-30)
 
-Owner: "go for the m8, and also schedule afterwards the milestones that actually are not affected
-by gpu lease or the text that the extraction processes. if they need the maps of the text and in
-general they may be incomplete because we havent dealt with the batch extraction leave them for
-after the lease."
+Owner: "then after m8, schedule to follow, m6, m8.5, m6.5, m6.7, m7.5, m5, m9. until that time
+the gpu lease will have progressed considerably." (Earlier: "go for the m8, and also schedule
+afterwards the milestones that actually are not affected by gpu lease or the text that the
+extraction processes. if they need the maps of the text and in general they may be incomplete
+because we havent dealt with the batch extraction leave them for after the lease.")
 
-**M8.0 ordered now** (ORD-142…147, T147–T152). After it, while the GPU lease (cards-full) runs:
+**Order (fixed):** M8.0 (running, ORD-142…147) → **M6 → M8.5 → M6.5 → M6.7 → M7.5 → M5 → M9.0**
+→ then, the GPU lease having progressed considerably: **M3 → M3.5**.
 
 | # | milestone | GPU | extraction text | why here |
 |---|---|---|---|---|
@@ -175,19 +177,14 @@ after the lease."
 | 3 | **M6.5** Intent compiler — intent parser + grounding dictionary, capability registry + ensure, typed plan + dry-run + undo, verification, txn record | no | no | dictionary/grammar parser; any LLM-assisted path goes through the model registry and is flag-off until M3.5 |
 | 4 | **M6.7** Toolchains and grounding — toolchain grammar/id/lock, families, provider table, grounding pipeline, learning layer, artifact registry | no | no | spec says explicitly "no model needed to plan"; grounds from the captured man/help/completions corpus |
 | 5 | **M7.5** Dev domain — dev/container registered, subdomains, language/filetype/db defaults, lsp, extension families | no | no | spec says "no model needed"; builds on M6.7's extension families |
-| 6 | **M5** Machine coverage — zsh/bash adapters, `pkg` (brew/apt/nix) with metadata ingestion, shells + endpoints, provider table | no | no | closes the remaining M2.5 carry-overs; the TUI 3-pane row is delivered by the TUI family below |
-| 7 | **M5.5** Workspace — pane tree, host pane relay, micro-pane engine, two bars, find modal, theme tokens | no | partial* | TUI foundation |
-| 8 | **M5.5b** Depth, pointer, fonts, themes | no | partial* | TUI depth |
-| 9 | **M5.7** Journal, bars, glyphs, metrics | no | partial* | session replay, `@hist`, metric widgets |
-| 10 | **M5.9** Planes, glyph grammar, themes 25 | no | no | env planes, write mechanisms, 25 themes |
-| 11 | **M9.0** The codex network — codex-net, DRISL, federation, node domain, share, workspace sets, model serving, FSKit | no | no | Ring 4; model serving is protocol only until a model is served (M3.5) |
-| — | *after the lease* **M3** Semantic tier | **yes** | **yes** | gates need the GPU free; embeds the card descriptions |
-| — | *after the lease* **M3.5** Model domain (SR-16) | **yes** | **yes** | roster gates, coding gate, tuner, characterisation pipeline need the models/GPU |
+| 6 | **M5** Machine coverage — zsh/bash adapters, `pkg` (brew/apt/nix) with metadata ingestion, shells + endpoints, provider table | no | no | closes the remaining M2.5 carry-overs; its TUI 3-pane row is not built here (TUI family is out of this window) |
+| 7 | **M9.0** The codex network — codex-net, DRISL, federation, node domain, share, workspace sets, model serving, FSKit | no | no | Ring 4; model serving is protocol only until a model is served (M3.5) |
+| — | *after, lease progressed* **M3** Semantic tier | **yes** | **yes** | gates need the GPU free; embeds the card descriptions |
+| — | *after* **M3.5** Model domain (SR-16) | **yes** | **yes** | roster gates, coding gate, tuner, characterisation pipeline need the models/GPU |
 
-\* The TUI find modal / preview and the segment summaries read card `@desc` text: the cards exist
-(9,502, TF-IDF fallback for descriptions not yet extracted) so these surfaces are built and
-exercised against the existing cards; results fill in when the description feed completes, with
-no code change. No milestone in the list blocks on the descriptions.
+**Out of this window:** the TUI family (M5.5, M5.5b, M5.7, M5.9), the TUI slices of M5/M8.5
+(3-pane, ghost/popup) and every `@desc`-dependent surface — scheduled after M3/M3.5 (not yet
+ordered). M5's exit in this window covers the adapters, `pkg`, shells/endpoints and the provider
+table; the 3-pane criterion is moved with the TUI family (recorded in M5's DoR when written).
 
-Fresh do-overs: the owner's re-consideration is answered for M5 and M8.0 by this schedule (M8.0
-first, M5 sixth with its TUI pane folded into the TUI family).
+Fresh do-overs: the owner's re-consideration is answered for M5 and M8.0 by this schedule.
