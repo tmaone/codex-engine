@@ -13,6 +13,7 @@ use crate::agents::{Identity, resolve_identity};
 use crate::audit::append_call_full;
 use crate::mutate;
 use crate::pagination::{CURSOR_VERSION, CursorPayload};
+use crate::resources;
 use crate::session::Session;
 use crate::tools::tool_definitions;
 
@@ -192,16 +193,44 @@ pub struct Server {
     session: Session,
     options: ServerOptions,
     clock_unix: Option<i64>,
+    subscriptions: std::sync::Arc<resources::SubscriptionRegistry>,
+    subscription_ttl_ms: u64,
+    subscription_poll_ms: u64,
 }
 
 impl Server {
     /// Build a server over an existing session.
     pub fn new(session: Session, options: ServerOptions) -> Self {
+        let subscription_ttl_ms = env_u64(
+            "CODEX_MCP_SUBSCRIPTION_TTL_MS",
+            resources::SUBSCRIPTION_TTL_MS,
+        )
+        .max(1);
+        let subscription_poll_ms = env_u64(
+            "CODEX_MCP_SUBSCRIPTION_POLL_MS",
+            resources::SUBSCRIPTION_POLL_MS,
+        )
+        .clamp(10, 5_000);
         Self {
             session,
             options,
             clock_unix: None,
+            subscriptions: std::sync::Arc::new(resources::SubscriptionRegistry::default()),
+            subscription_ttl_ms,
+            subscription_poll_ms,
         }
+    }
+
+    /// Override the subscription stream TTL in milliseconds (default 30 000, §17.4).
+    pub fn with_subscription_ttl_ms(mut self, ttl_ms: u64) -> Self {
+        self.subscription_ttl_ms = ttl_ms.max(1);
+        self
+    }
+
+    /// Override the compare-on-poll interval in milliseconds (default 250).
+    pub fn with_subscription_poll_ms(mut self, poll_ms: u64) -> Self {
+        self.subscription_poll_ms = poll_ms.clamp(10, 5_000);
+        self
     }
 
     /// Fix the clock (Unix seconds) for deterministic confirm-token expiry tests.
@@ -269,6 +298,158 @@ impl Server {
                 true
             })
             .collect()
+    }
+
+    /// Read a `codex://node/...` resource as the identity resolved from `_meta` token.
+    ///
+    /// The result is the MCP read-result shape (`{contents, ttlMs, cacheScope}`) for direct
+    /// in-process use; the protocol handler uses the same audited path. Every attempt is audited
+    /// with `op = "resources/read"`.
+    pub fn read_resource_as(&self, uri: &str, token: Option<&str>) -> ToolResult {
+        let identity = match self.identity_for_token(token) {
+            Ok(identity) => identity,
+            Err(error) => return ToolError::from_codex(error).into_result(),
+        };
+        match self.read_resource_identity(uri, &identity) {
+            Ok(read) => resource_read_tool_result(&read),
+            Err(error) => error.into_result(),
+        }
+    }
+
+    pub(crate) fn read_resource_identity(
+        &self,
+        uri: &str,
+        identity: &Identity,
+    ) -> Result<resources::ResourceRead, ToolError> {
+        let start = Instant::now();
+        let audit_path = resources::parse_resource_uri(uri)
+            .ok()
+            .and_then(|parsed| parsed.decoded_path);
+        let result = (|| -> Result<resources::ResourceRead, ToolError> {
+            let parsed = resources::parse_resource_uri(uri)?;
+            match parsed.decoded_path {
+                None => {
+                    let body = resources::root_listing(identity);
+                    let text = serde_json::to_string(&body).map_err(|error| {
+                        ToolError::validation(format!("cannot serialize root listing: {error}"))
+                    })?;
+                    Ok(resources::ResourceRead {
+                        uri: uri.to_string(),
+                        text,
+                        ttl_ms: Session::LISTING_TTL_MS,
+                        cache_scope: "private".to_string(),
+                    })
+                }
+                Some(decoded) => {
+                    let path = self
+                        .session
+                        .resolve_input_path(&decoded)
+                        .map_err(ToolError::from_codex)?;
+                    self.ensure_read(identity, &path)?;
+                    let cell = self
+                        .session
+                        .graph()
+                        .resolve(&path)
+                        .map_err(ToolError::from_codex)?;
+                    let facet = parsed.facet.unwrap_or_else(|| "@value".to_string());
+                    let value = self.cell_value(&cell, &[facet], 0)?;
+                    let text = serde_json::to_string(&value).map_err(|error| {
+                        ToolError::validation(format!("cannot serialize node: {error}"))
+                    })?;
+                    let ttl_ms = value["ttlMs"].as_u64().unwrap_or(Session::LISTING_TTL_MS);
+                    let cache_scope = value["cacheScope"]
+                        .as_str()
+                        .unwrap_or("private")
+                        .to_string();
+                    Ok(resources::ResourceRead {
+                        uri: uri.to_string(),
+                        text,
+                        ttl_ms,
+                        cache_scope,
+                    })
+                }
+            }
+        })();
+        let (outcome, code) = match &result {
+            Ok(_) => ("ok", None),
+            Err(error) => ("error", Some(error.code.as_str().to_string())),
+        };
+        let duration_ms = u64::try_from(start.elapsed().as_millis()).unwrap_or(u64::MAX);
+        let _ = append_call_full(
+            &self.session.state_root(),
+            &identity.id,
+            "resources/read",
+            audit_path,
+            None,
+            None,
+            outcome,
+            code,
+            duration_ms,
+            Vec::new(),
+        );
+        result
+    }
+
+    pub(crate) fn stash_subscription_baselines(&self, uris: &[String]) {
+        let baselines: Vec<String> = uris
+            .iter()
+            .map(|uri| resources::baseline_for_uri(&self.session, uri))
+            .collect();
+        self.subscriptions.stash_pending(uris, baselines);
+    }
+
+    pub(crate) fn begin_subscription(
+        &self,
+        identity: &Identity,
+        uris: &[String],
+    ) -> Result<resources::ActiveSubscription, ToolError> {
+        if uris.is_empty() {
+            return Err(ToolError::validation(
+                "subscriptions/listen requires a non-empty `resourceSubscriptions` array",
+            ));
+        }
+        if uris.len() > resources::MAX_SUBSCRIPTION_HANDLES {
+            return Err(ToolError::validation(format!(
+                "subscription handle cap is {} per client; requested {}",
+                resources::MAX_SUBSCRIPTION_HANDLES,
+                uris.len()
+            )));
+        }
+        let cached = self.subscriptions.take_pending(uris);
+        let mut entries = Vec::with_capacity(uris.len());
+        for (index, uri) in uris.iter().enumerate() {
+            let parsed = resources::parse_resource_uri(uri)?;
+            match parsed.decoded_path {
+                None => entries.push(resources::SubscriptionEntry {
+                    uri: uri.clone(),
+                    path: None,
+                    signature: "root".to_string(),
+                }),
+                Some(decoded) => {
+                    let path = self
+                        .session
+                        .resolve_input_path(&decoded)
+                        .map_err(ToolError::from_codex)?;
+                    self.ensure_read(identity, &path)?;
+                    let signature = cached
+                        .as_ref()
+                        .and_then(|baselines| baselines.get(index).cloned())
+                        .unwrap_or_else(|| resources::signature_for_path(&self.session, &path));
+                    entries.push(resources::SubscriptionEntry {
+                        uri: uri.clone(),
+                        path: Some(path),
+                        signature,
+                    });
+                }
+            }
+        }
+        let guard = resources::acquire_handles(&self.subscriptions, entries.len())?;
+        Ok(resources::ActiveSubscription::new(
+            guard,
+            entries,
+            self.subscription_ttl_ms,
+            self.subscription_poll_ms,
+        ))
     }
 
     /// Resolve the request identity from an optional `_meta` token (`codex/agent_token`).
@@ -982,6 +1163,26 @@ fn optional_u64(args: &Map<String, Value>, key: &str) -> Result<Option<u64>, Too
             "argument `{key}` must be a non-negative integer"
         ))),
     }
+}
+
+fn env_u64(name: &str, default: u64) -> u64 {
+    std::env::var(name)
+        .ok()
+        .and_then(|value| value.trim().parse::<u64>().ok())
+        .unwrap_or(default)
+}
+
+fn resource_read_tool_result(read: &resources::ResourceRead) -> ToolResult {
+    let structured = json!({
+        "contents": [{
+            "uri": read.uri,
+            "mimeType": "application/json",
+            "text": read.text,
+        }],
+        "ttlMs": read.ttl_ms,
+        "cacheScope": read.cache_scope,
+    });
+    ToolResult::ok(structured, read.text.clone())
 }
 
 fn parse_facets(args: &Map<String, Value>) -> Result<Vec<String>, ToolError> {

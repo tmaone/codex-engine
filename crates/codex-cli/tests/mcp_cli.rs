@@ -3,7 +3,10 @@
 use std::fs;
 use std::io::{BufRead, BufReader, Write};
 use std::path::PathBuf;
-use std::process::{Command, Stdio};
+use std::process::{Child, ChildStdin, Command, Stdio};
+use std::sync::mpsc::{Receiver, Sender, channel};
+use std::thread::JoinHandle;
+use std::time::{Duration, Instant};
 
 use serde_json::{Value, json};
 use tempfile::TempDir;
@@ -177,6 +180,349 @@ fn lines_of(output: &std::process::Output) -> Vec<Value> {
         .lines()
         .filter_map(|line| serde_json::from_str::<Value>(line).ok())
         .collect()
+}
+
+fn percent_encode(text: &str) -> String {
+    let mut out = String::new();
+    for byte in text.as_bytes() {
+        if byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'.' | b'_' | b'~') {
+            out.push(*byte as char);
+        } else {
+            out.push_str(&format!("%{byte:02X}"));
+        }
+    }
+    out
+}
+
+fn resource_uri(cell_path: &str, facet: Option<&str>) -> String {
+    let mut uri = format!("codex://node/{}", percent_encode(cell_path));
+    if let Some(facet) = facet {
+        uri.push('@');
+        uri.push_str(facet);
+    }
+    uri
+}
+
+struct McpProcess {
+    child: Child,
+    stdin: ChildStdin,
+    lines: Receiver<String>,
+    _reader: JoinHandle<()>,
+}
+
+impl McpProcess {
+    fn spawn(mut command: Command) -> Self {
+        command
+            .stdin(Stdio::piped())
+            .stdout(Stdio::piped())
+            .stderr(Stdio::piped());
+        let mut child = command.spawn().expect("spawn codex mcp");
+        let stdin = child.stdin.take().expect("stdin");
+        let stdout = child.stdout.take().expect("stdout");
+        let (sender, lines): (Sender<String>, Receiver<String>) = channel();
+        let reader = std::thread::spawn(move || {
+            let reader = BufReader::new(stdout);
+            for line in reader.lines() {
+                match line {
+                    Ok(line) => {
+                        if sender.send(line).is_err() {
+                            break;
+                        }
+                    }
+                    Err(_) => break,
+                }
+            }
+        });
+        Self {
+            child,
+            stdin,
+            lines,
+            _reader: reader,
+        }
+    }
+
+    fn send(&mut self, line: &str) {
+        writeln!(self.stdin, "{line}").expect("write request");
+        self.stdin.flush().expect("flush");
+    }
+
+    fn next_line(&self, timeout: Duration) -> Option<Value> {
+        self.lines
+            .recv_timeout(timeout)
+            .ok()
+            .and_then(|line| serde_json::from_str::<Value>(&line).ok())
+    }
+
+    fn next_matching(
+        &self,
+        timeout: Duration,
+        predicate: impl Fn(&Value) -> bool,
+    ) -> Option<Value> {
+        let deadline = Instant::now() + timeout;
+        loop {
+            let remaining = deadline.checked_duration_since(Instant::now())?;
+            let line = self.next_line(remaining)?;
+            if predicate(&line) {
+                return Some(line);
+            }
+        }
+    }
+
+    fn expect_id(&self, id: u64, timeout: Duration) -> Value {
+        self.next_matching(timeout, |line| line["id"] == json!(id))
+            .unwrap_or_else(|| panic!("no response for id {id} within {timeout:?}"))
+    }
+
+    fn close(mut self) {
+        drop(self.stdin);
+        let status = self.child.wait().expect("wait codex mcp");
+        assert_eq!(status.code(), Some(0));
+    }
+}
+
+#[test]
+fn stdio_resources_list_templates_and_read() {
+    let fixture = Fixture::new();
+    let token = fixture.install_agent("hermes", &[&fixture.fish_dir], false, &[]);
+    let mut process = McpProcess::spawn(fixture.command(&["mcp"]));
+    process.send(&token_request(
+        10,
+        "resources/list",
+        json!({}),
+        Some(&token),
+        None,
+    ));
+    let list = process.expect_id(10, Duration::from_secs(5));
+    assert!(list.get("error").is_none(), "list error: {list}");
+    assert_eq!(list["result"]["ttlMs"], json!(5000));
+    assert_eq!(list["result"]["cacheScope"], json!("private"));
+    let resources = list["result"]["resources"].as_array().expect("resources");
+    assert!(
+        resources
+            .iter()
+            .any(|resource| resource["uri"] == json!("codex://node/"))
+    );
+    assert!(resources.iter().any(|resource| {
+        resource["uri"]
+            .as_str()
+            .is_some_and(|uri| uri.contains("codex://node/fn"))
+    }));
+
+    process.send(&token_request(
+        11,
+        "resources/templates/list",
+        json!({}),
+        Some(&token),
+        None,
+    ));
+    let templates = process.expect_id(11, Duration::from_secs(5));
+    assert!(
+        templates.get("error").is_none(),
+        "templates error: {templates}"
+    );
+    let template_items = templates["result"]["resourceTemplates"]
+        .as_array()
+        .expect("resourceTemplates");
+    assert!(
+        template_items
+            .iter()
+            .any(|template| template["uriTemplate"] == json!("codex://node/{path}"))
+    );
+
+    let path = fixture.cell("EDITOR");
+    let uri = resource_uri(&path, None);
+    process.send(&token_request(
+        12,
+        "resources/read",
+        json!({"uri": uri}),
+        Some(&token),
+        None,
+    ));
+    let read = process.expect_id(12, Duration::from_secs(5));
+    assert!(read.get("error").is_none(), "read error: {read}");
+    assert_eq!(read["result"]["ttlMs"], json!(1000));
+    assert_eq!(read["result"]["cacheScope"], json!("private"));
+    let contents = read["result"]["contents"].as_array().expect("contents");
+    assert_eq!(contents.len(), 1);
+    assert_eq!(contents[0]["uri"], json!(uri));
+    assert_eq!(contents[0]["mimeType"], json!("application/json"));
+    let body: Value =
+        serde_json::from_str(contents[0]["text"].as_str().expect("text")).expect("node JSON");
+    assert_eq!(body["cell"], json!(path));
+    assert_eq!(body["value"], json!(["vim"]));
+    assert_eq!(body["ttlMs"], json!(1000));
+    assert_eq!(body["cacheScope"], json!("private"));
+
+    let meta_uri = resource_uri(&path, Some("meta"));
+    process.send(&token_request(
+        13,
+        "resources/read",
+        json!({"uri": meta_uri}),
+        Some(&token),
+        None,
+    ));
+    let meta = process.expect_id(13, Duration::from_secs(5));
+    assert!(meta.get("error").is_none(), "meta error: {meta}");
+    let meta_body: Value = serde_json::from_str(
+        meta["result"]["contents"][0]["text"]
+            .as_str()
+            .expect("meta text"),
+    )
+    .expect("meta JSON");
+    assert!(
+        meta_body["facets"]["meta"]["source"]
+            .as_str()
+            .is_some_and(|source| source.contains("config.fish"))
+    );
+    process.close();
+
+    let verify = fixture
+        .command(&["audit", "--verify"])
+        .output()
+        .expect("audit verify");
+    assert!(verify.status.success());
+    assert_eq!(String::from_utf8_lossy(&verify.stdout).trim(), "ok");
+}
+
+#[test]
+fn stdio_subscription_change_noop_cancel_and_ttl() {
+    let fixture = Fixture::new();
+    let token = fixture.install_agent("hermes", &[&fixture.fish_dir], false, &[]);
+    let path = fixture.cell("EDITOR");
+    let uri = resource_uri(&path, None);
+    let mut command = fixture.command(&["mcp"]);
+    command
+        .env("CODEX_MCP_SUBSCRIPTION_POLL_MS", "50")
+        .env("CODEX_MCP_SUBSCRIPTION_TTL_MS", "5000");
+    let mut process = McpProcess::spawn(command);
+    process.send(&token_request(
+        20,
+        "subscriptions/listen",
+        json!({"notifications": {"resourceSubscriptions": [uri]}}),
+        Some(&token),
+        None,
+    ));
+    let ack = process
+        .next_matching(Duration::from_secs(5), |line| {
+            line["method"] == json!("notifications/subscriptions/acknowledged")
+        })
+        .expect("subscription acknowledgement");
+    assert_eq!(
+        ack["params"]["notifications"]["resourceSubscriptions"],
+        json!([uri])
+    );
+
+    fs::write(
+        &fixture.fish_config,
+        "set -gx EDITOR nvim\nset -gx WORKER_PROCESSES 4\n",
+    )
+    .expect("mutate fish config");
+    let update = process
+        .next_matching(Duration::from_secs(2), |line| {
+            line["method"] == json!("notifications/resources/updated")
+        })
+        .expect("resource update notification within 2s");
+    assert_eq!(update["params"]["uri"], json!(uri));
+
+    let same = "set -gx EDITOR nvim\nset -gx WORKER_PROCESSES 4\n";
+    fs::write(&fixture.fish_config, same).expect("no-op rewrite");
+    let unexpected = process.next_line(Duration::from_millis(600));
+    assert!(
+        unexpected
+            .as_ref()
+            .is_none_or(|line| { line["method"] != json!("notifications/resources/updated") }),
+        "unchanged rewrite must not notify: {unexpected:?}"
+    );
+
+    process.send(
+        &json!({
+            "jsonrpc": "2.0",
+            "method": "notifications/cancelled",
+            "params": {"requestId": 20}
+        })
+        .to_string(),
+    );
+    let after_cancel = process.next_line(Duration::from_millis(300));
+    assert!(
+        after_cancel
+            .as_ref()
+            .is_none_or(|line| { line["method"] != json!("notifications/resources/updated") }),
+        "cancelled subscription must not notify: {after_cancel:?}"
+    );
+    process.send(&token_request(
+        22,
+        "resources/list",
+        json!({}),
+        Some(&token),
+        None,
+    ));
+    let alive = process.expect_id(22, Duration::from_secs(2));
+    assert!(alive.get("error").is_none(), "after cancel: {alive}");
+    process.close();
+
+    let mut ttl_command = fixture.command(&["mcp"]);
+    ttl_command
+        .env("CODEX_MCP_SUBSCRIPTION_POLL_MS", "50")
+        .env("CODEX_MCP_SUBSCRIPTION_TTL_MS", "400");
+    let mut ttl_process = McpProcess::spawn(ttl_command);
+    ttl_process.send(&token_request(
+        21,
+        "subscriptions/listen",
+        json!({"notifications": {"resourceSubscriptions": [uri]}}),
+        Some(&token),
+        None,
+    ));
+    ttl_process
+        .next_matching(Duration::from_secs(5), |line| {
+            line["method"] == json!("notifications/subscriptions/acknowledged")
+        })
+        .expect("ttl ack");
+    let expired = ttl_process.expect_id(21, Duration::from_secs(2));
+    assert!(
+        expired.get("error").is_none(),
+        "ttl final result: {expired}"
+    );
+    ttl_process.close();
+}
+
+#[test]
+fn stdio_subscription_handle_cap_refuses_the_seventeenth() {
+    let fixture = Fixture::new();
+    let token = fixture.install_agent("hermes", &[&fixture.fish_dir], false, &[]);
+    let path = fixture.cell("EDITOR");
+    let uri = resource_uri(&path, None);
+    let mut command = fixture.command(&["mcp"]);
+    command
+        .env("CODEX_MCP_SUBSCRIPTION_POLL_MS", "50")
+        .env("CODEX_MCP_SUBSCRIPTION_TTL_MS", "5000");
+    let mut process = McpProcess::spawn(command);
+    for index in 0..17u64 {
+        process.send(&token_request(
+            100 + index,
+            "subscriptions/listen",
+            json!({"notifications": {"resourceSubscriptions": [uri]}}),
+            Some(&token),
+            None,
+        ));
+    }
+    let refused = process.next_matching(Duration::from_secs(5), |line| {
+        line["id"]
+            .as_u64()
+            .is_some_and(|id| (100..117).contains(&id))
+            && line["error"].is_object()
+    });
+    let refused = refused.expect("one subscription above the 16-handle cap must be refused");
+    assert!(
+        refused["error"]["message"]
+            .as_str()
+            .is_some_and(|message| message.contains("E_VALIDATION")),
+        "{refused}"
+    );
+    assert!(
+        refused["error"]["data"]["code"] == json!("E_VALIDATION"),
+        "{refused}"
+    );
+    process.close();
 }
 
 #[test]

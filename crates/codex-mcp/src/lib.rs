@@ -18,6 +18,7 @@ mod fn_resolver;
 mod mutate;
 mod pagination;
 mod protocol;
+mod resources;
 mod server;
 mod session;
 mod tools;
