@@ -44,6 +44,36 @@ pub(crate) enum Command {
         #[arg(long)]
         pretty: bool,
     },
+    /// Change the session location (`ctx.loc`; fs paths also set `ctx.cwd`)
+    Cd {
+        /// Location: an fs path (`/…`, `~…`, `.`, `..`, an existing dir) or a graph cell path
+        /// (`sys.devices`); `-` goes to `ctx.prev`; omit for `$HOME`
+        loc: Option<String>,
+    },
+    /// Push the current location onto `ctx.stack` and move to a new location
+    Pushd {
+        /// Location: fs path or graph cell path
+        loc: String,
+    },
+    /// Pop the top location from `ctx.stack` and move there
+    Popd,
+    /// Bind a session alias (and record an import) for a cell path
+    Import {
+        /// The cell path to bind
+        cell: String,
+        /// The literal `as` keyword when an alias follows
+        #[arg(value_name = "as")]
+        as_kw: Option<String>,
+        /// The alias name (dotted names are allowed)
+        #[arg(value_name = "alias")]
+        alias: Option<String>,
+    },
+    /// Print the session context (cwd, loc, prev, stack, aliases, imports, history)
+    Context {
+        /// Print one JSON object instead of the text summary
+        #[arg(long)]
+        json: bool,
+    },
     /// Set a cell in a config file: `codex set <addr> (=|+=|-=) <value>`
     ///
     /// Addresses: `config."<file>".<path>` (e.g. `config."~/.config/fish/config.fish".PATH`,

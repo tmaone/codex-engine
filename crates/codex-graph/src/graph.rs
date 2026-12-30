@@ -8,6 +8,7 @@ use codex_proto::{Cell, CellPath, CodexError, DataValue, Epoch, EpochClock, Face
 
 use crate::bin::BinResolver;
 use crate::comp::{CompResolver, MembershipIndex};
+use crate::ctx::{CtxResolver, SessionStore};
 use crate::env::EnvResolver;
 use crate::fs::FsResolver;
 use crate::host::Host;
@@ -38,9 +39,9 @@ pub const KNOWN_DOMAINS: [&str; 16] = [
     "user",
 ];
 
-/// The domains `Graph::host()` provides a resolver for (M0 plus the M2.5 `shell` and `comp`
-/// domains).
-pub const PROVIDED_DOMAINS: [&str; 5] = ["env", "fs", "bin", "shell", "comp"];
+/// The domains `Graph::host()` provides a resolver for (M0 plus the M2.5 `shell`, `comp` and
+/// `ctx` domains).
+pub const PROVIDED_DOMAINS: [&str; 6] = ["env", "fs", "bin", "shell", "comp", "ctx"];
 
 /// The graph: one [`Mount`] per registered domain and the [`EpochClock`] every cell is stamped
 /// with.
@@ -50,6 +51,7 @@ pub struct Graph {
     clock: EpochClock,
     membership: MembershipIndex,
     home: Option<PathBuf>,
+    ctx_store: Option<SessionStore>,
 }
 
 impl Default for Graph {
@@ -66,18 +68,20 @@ impl Graph {
             clock: EpochClock::new(),
             membership: MembershipIndex::default(),
             home: None,
+            ctx_store: None,
         }
     }
 
-    /// The graph of this machine: `env`, `fs`, `bin`, `shell` and `comp` resolved from the
-    /// process and the host; every other registered domain mounted absent (R1).
+    /// The graph of this machine: `env`, `fs`, `bin`, `shell`, `comp` and `ctx` resolved from
+    /// the process and the host; every other registered domain mounted absent (R1).
     pub fn host() -> Self {
         Self::with_host(Host::process())
     }
 
     /// The graph built from an injected [`Host`] snapshot (hermetic tests and a caller holding
     /// its own host facts): `env` (with PATH layers), `fs` over `host.home`, `bin` over
-    /// `host.env.PATH`, `shell` and `comp`; every other registered domain mounted absent (R1).
+    /// `host.env.PATH`, `shell`, `comp` and `ctx`; every other registered domain mounted absent
+    /// (R1).
     pub fn with_host(host: Host) -> Self {
         let mut graph = Self::new();
         let path_var = host.var("PATH").unwrap_or_default().to_string();
@@ -85,13 +89,16 @@ impl Graph {
         let env = EnvResolver::from_host(&host);
         let shell = ShellResolver::new(host.clone());
         let comp = CompResolver::from_host(&host);
+        let ctx = CtxResolver::from_host(&host);
         graph.membership = comp.membership().clone();
         graph.home = Some(home.clone());
+        graph.ctx_store = Some(ctx.store().clone());
         graph.mount(Box::new(env));
         graph.mount(Box::new(FsResolver::new(home)));
         graph.mount(Box::new(BinResolver::from_path_var(&path_var)));
         graph.mount(Box::new(shell));
         graph.mount(Box::new(comp));
+        graph.mount(Box::new(ctx));
         for domain in KNOWN_DOMAINS {
             if !PROVIDED_DOMAINS.contains(&domain) {
                 graph.mount_absent(domain);
@@ -104,6 +111,12 @@ impl Graph {
     /// `@component_src`; §7.9).
     pub fn component_membership(&self) -> &MembershipIndex {
         &self.membership
+    }
+
+    /// The session store used by `ctx` and the relative-resolution helper (§7.10); `None` on an
+    /// unmounted/empty graph.
+    pub fn ctx_store(&self) -> Option<&SessionStore> {
+        self.ctx_store.as_ref()
     }
 
     /// Mount a domain with a provider; the domain name is the resolver's own. Replaces any
@@ -312,7 +325,7 @@ mod tests {
     }
 
     #[test]
-    fn host_graph_mounts_sixteen_domains_five_with_providers() {
+    fn host_graph_mounts_sixteen_domains_six_with_providers() {
         let graph = Graph::host();
         let domains: Vec<&str> = graph.domains().collect();
         assert_eq!(domains.len(), KNOWN_DOMAINS.len());

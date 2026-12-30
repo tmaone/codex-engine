@@ -53,6 +53,7 @@
 
 pub mod bin;
 pub mod comp;
+pub mod ctx;
 pub mod env;
 pub mod fs;
 pub mod graph;
@@ -66,6 +67,11 @@ pub use bin::BinResolver;
 pub use comp::{
     CompResolver, ComponentSource, Membership, MembershipIndex, Recipe, Recipes, SurfaceKind,
     user_recipe_dir,
+};
+pub use ctx::{
+    CtxResolver, HISTORY_CAP, HistoryEntry, ResolutionMethod, ResolvedArgument, SessionState,
+    SessionStore, VIA_CD, VIA_GET, VIA_IMPORT, VIA_PUSHD, cd, import, popd, pushd,
+    resolve_get_argument,
 };
 pub use env::EnvResolver;
 pub use fs::FsResolver;

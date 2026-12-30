@@ -327,6 +327,7 @@ dependencies = [
  "blake3",
  "codex-formats",
  "codex-proto",
+ "codex-write",
  "serde",
  "serde_json",
  "tempfile",

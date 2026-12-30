@@ -2,7 +2,7 @@
 
 use std::collections::BTreeMap;
 
-use codex_graph::Graph;
+use codex_graph::{Graph, resolve_get_argument};
 use codex_proto::{
     Cell, CodexError, Facet, FacetEntry, FacetMap, ParseError, Span, parse_facet_request,
 };
@@ -17,7 +17,29 @@ pub(crate) fn run(
     json: bool,
     pretty: bool,
 ) -> Result<String, CodexError> {
-    let request = parse_facet_request(arg)?;
+    // Resolve the cell part first (§7.10 order: alias -> loc-relative -> unique prefix), then
+    // parse the rooted path plus the optional facet list through the normal request parser.
+    let (cell_part, facet_part) = split_cell_and_facets(arg);
+    let resolved = if cell_part.trim().is_empty() {
+        None
+    } else {
+        Some(resolve_get_argument(graph, cell_part)?)
+    };
+    let (translated_facets, count_alias) = match facet_part {
+        Some(part) => {
+            let (translated, alias) = translate_count_facet(part);
+            (Some(translated), alias)
+        }
+        None => (None, false),
+    };
+    let mut request_arg = resolved
+        .as_ref()
+        .map(|resolved| resolved.path.to_string())
+        .unwrap_or_default();
+    if let Some(part) = &translated_facets {
+        request_arg.push_str(part);
+    }
+    let request = parse_facet_request(&request_arg)?;
     let Some(path) = request.path else {
         return Err(CodexError::Parse(ParseError::new(
             "a cell path is required before a facet list (e.g. `env.PATH@type`)",
@@ -33,10 +55,62 @@ pub(crate) fn run(
     }
     let facets = graph.facets(&path, &wanted)?;
     if json {
-        Ok(json_object(graph, &cell, &wanted, &facets, pretty))
+        Ok(json_object(
+            graph,
+            &cell,
+            &wanted,
+            &facets,
+            pretty,
+            count_alias,
+        ))
     } else {
         Ok(text_output(&cell, &wanted, &facets))
     }
+}
+
+/// Split the argument at the first top-level `@` (outside a quoted key) into the cell part and
+/// the `@facet,…` selector part.
+fn split_cell_and_facets(arg: &str) -> (&str, Option<&str>) {
+    let mut in_quotes = false;
+    let mut escaped = false;
+    for (index, ch) in arg.char_indices() {
+        if in_quotes {
+            if escaped {
+                escaped = false;
+            } else if ch == '\\' {
+                escaped = true;
+            } else if ch == '"' {
+                in_quotes = false;
+            }
+            continue;
+        }
+        match ch {
+            '"' => in_quotes = true,
+            '@' => return (&arg[..index], Some(&arg[index..])),
+            _ => {}
+        }
+    }
+    (arg, None)
+}
+
+/// `@count` is not a member of the closed facet vocabulary; it maps to [`Facet::Children`] (the
+/// carrier the `ctx` resolver sets on `ctx.history`) and is printed back under the `count` key.
+fn translate_count_facet(part: &str) -> (String, bool) {
+    let body = part.strip_prefix('@').unwrap_or(part);
+    let mut count_alias = false;
+    let tokens: Vec<&str> = body
+        .split(',')
+        .map(|token| {
+            let trimmed = token.trim();
+            if trimmed == "count" {
+                count_alias = true;
+                "children"
+            } else {
+                trimmed
+            }
+        })
+        .collect();
+    (format!("@{}", tokens.join(",")), count_alias)
 }
 
 /// The `--json` object: sorted keys `cell · epoch · facets · kind · type · value`.
@@ -46,24 +120,30 @@ fn json_object(
     wanted: &[Facet],
     facets: &FacetMap,
     pretty: bool,
+    count_alias: bool,
 ) -> String {
     // `BTreeMap`, not `serde_json::Map`: the workspace enables `preserve_order` for §7.1's value
     // map, so a JSON object keeps insertion order — the sorted insert order is the sort.
     let mut facets_object: BTreeMap<String, Value> = BTreeMap::new();
     let mut null_reason: Option<String> = None;
     for facet in wanted {
+        let name = if count_alias && *facet == Facet::Children {
+            "count".to_string()
+        } else {
+            facet.name().to_string()
+        };
         match facets.get(*facet) {
             Some(FacetEntry::Value(value)) => {
-                facets_object.insert(facet.name().to_string(), value_json(value));
+                facets_object.insert(name, value_json(value));
             }
             Some(FacetEntry::Null(reason)) => {
-                facets_object.insert(facet.name().to_string(), Value::Null);
+                facets_object.insert(name, Value::Null);
                 if null_reason.is_none() {
                     null_reason = Some(reason.why.clone());
                 }
             }
             None => {
-                facets_object.insert(facet.name().to_string(), Value::Null);
+                facets_object.insert(name, Value::Null);
             }
         }
     }

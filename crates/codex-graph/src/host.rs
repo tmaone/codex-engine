@@ -104,6 +104,8 @@ pub struct Host {
     /// `/home/linuxbrew/.linuxbrew`, `/nix/var/nix/profiles/default`), else `None` (the comp
     /// builder skips `{prefix}` entries with a recorded reason).
     pub prefix: Option<PathBuf>,
+    /// The effective user id (`@by` on `ctx` entries, §7.10): `id -u` on the process host.
+    pub uid: String,
 }
 
 impl Host {
@@ -126,6 +128,7 @@ impl Host {
             package_paths: Vec::new(),
             fish_config: None,
             prefix: None,
+            uid: process_uid().to_string(),
         }
     }
 
@@ -189,6 +192,7 @@ impl Host {
             package_paths,
             fish_config,
             prefix,
+            uid: process_uid().to_string(),
         }
     }
 
@@ -266,10 +270,32 @@ impl Host {
         self
     }
 
+    /// Set the effective uid used for `@by` on `ctx` entries.
+    pub fn with_uid(mut self, uid: impl Into<String>) -> Self {
+        self.uid = uid.into();
+        self
+    }
+
     /// The value of one environment variable in the snapshot.
     pub fn var(&self, name: &str) -> Option<&str> {
         self.env.get(name).map(String::as_str)
     }
+}
+
+/// The process's effective uid (`id -u`), cached once; `"0"` when the probe fails.
+fn process_uid() -> &'static str {
+    static UID: std::sync::OnceLock<String> = std::sync::OnceLock::new();
+    UID.get_or_init(|| {
+        if let Ok(output) = std::process::Command::new("/usr/bin/id").arg("-u").output()
+            && output.status.success()
+        {
+            let text = String::from_utf8_lossy(&output.stdout).trim().to_string();
+            if !text.is_empty() {
+                return text;
+            }
+        }
+        std::env::var("UID").unwrap_or_else(|_| "0".to_string())
+    })
 }
 
 /// Detect the Homebrew/Nix prefix on the host; `None` when no brew/nix prefix is present.
