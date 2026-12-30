@@ -35,6 +35,7 @@ mod intent_cmd;
 mod job_cmd;
 mod literal;
 mod mcp_cmd;
+mod mount_cmd;
 mod net_cmd;
 mod pkg_cmd;
 mod provider_cmd;
@@ -188,6 +189,14 @@ fn main() -> ExitCode {
         Command::Toolchain { command } => toolchain_cmd::run_toolchain(command),
         Command::Provider { command } => provider_cmd::run_provider(command),
         Command::Net { command } => net_cmd::run_net(command),
+        Command::Mount {
+            target,
+            mountpoint,
+            list,
+            plan,
+            json,
+        } => mount_cmd::run_mount(target, mountpoint, list, plan, json),
+        Command::Unmount { target, json } => mount_cmd::run_unmount(&target, json),
         Command::Dispatch {
             peer,
             script,

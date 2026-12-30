@@ -752,6 +752,7 @@ dependencies = [
  "blake3",
  "codex-graph",
  "codex-proto",
+ "codex-secrets",
  "ed25519-dalek",
  "getrandom 0.2.17",
  "serde",

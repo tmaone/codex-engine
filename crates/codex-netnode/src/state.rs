@@ -10,7 +10,7 @@ use serde_json::{Value as JsonValue, json};
 
 use crate::drisl::{self, Value, base32_encode};
 use crate::error::{NetError, Result};
-use crate::identity::{NodeKey, base32_decode, key_path};
+use crate::identity::{NodeKey, base32_decode};
 use crate::invite::SignedInvite;
 use crate::roster::Log;
 
@@ -95,14 +95,7 @@ pub fn save_meta(state_dir: &Path, meta: &NodeMeta) -> Result<()> {
 
 /// Load the node key (creating the key file when `create` is true).
 pub fn load_key(state_dir: &Path, create: bool) -> Result<Option<NodeKey>> {
-    let path = key_path(state_dir);
-    if path.is_file() {
-        return NodeKey::load_or_create(&path).map(Some);
-    }
-    if create {
-        return NodeKey::load_or_create(&path).map(Some);
-    }
-    Ok(None)
+    Ok(crate::keystore::load_or_create(state_dir, create)?.map(|(key, _source)| key))
 }
 
 /// Load the roster log.

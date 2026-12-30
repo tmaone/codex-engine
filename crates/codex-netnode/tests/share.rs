@@ -70,6 +70,8 @@ fn conflict_copies_carry_the_node_and_epoch() {
     let share_object = Share {
         name: "proj".to_string(),
         kind: "files".to_string(),
+        paths: Vec::new(),
+        require_replicas: 0,
         mode: "sync".to_string(),
         visibility: "private".to_string(),
         members: vec!["node-a".to_string()],

@@ -22,6 +22,7 @@ pub mod error;
 pub mod grants;
 pub mod identity;
 pub mod invite;
+pub mod keystore;
 pub mod model;
 pub mod protocol;
 pub mod roster;

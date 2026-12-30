@@ -36,6 +36,7 @@ impl Node {
             .env("PATH", "/usr/bin:/bin")
             .env("HOME", &self.home)
             .env("CODEX_STATE_DIR", &self.state)
+            .env("CODEX_KEYCHAIN_FILE", self.state.join("keychain.json"))
             .env("USER", "tester")
             .current_dir(&self.home);
         command

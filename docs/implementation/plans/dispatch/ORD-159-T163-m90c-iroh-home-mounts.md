@@ -79,3 +79,50 @@ tests loopback / temp state; **no kext**.
 Executor: **development** session (sequential, `main`); persona per `AGENTS.md`.
 
 ## ACK
+
+T163 (ORD-159) acknowledged — development session, sequential on `main`; persona: Principal Rust
+Architect.
+
+- **Goal**: close the carried parts of M9.0 — iroh transport, keychain node keys, workspace
+  sets/`codex home attach`, mounts, roster verbs.
+- **Delivered**: keychain node keys · roster verbs + membership enforcement · workspace sets +
+  `home attach` · mount plan/driver surface.
+- **Not delivered**: **iroh transport** (see RESULT) — recorded as carried, no acceptance claimed.
+
+## RESULT
+
+**Delivered — 1011 tests pass** (`cargo fmt --check` clean, `clippy -D warnings` clean,
+`cargo test --workspace --no-fail-fast` exit 0). Details and the acceptance-row table live in
+`tests/M9.0-C-EXIT.md`; record `D297`.
+
+1. **iroh transport — NOT delivered.** `IrohTransport` is still the seam that reports "not
+   compiled into this build"; acceptance row 1 (a pair exchanging `CAPS`/`GET` over
+   `IrohTransport` with a ticket) is unmet. Reason: `Transport::dial` returns `Result<TcpStream>`
+   and `server.rs`/`client.rs` are synchronous `std::net`; a real iroh transport needs a
+   connection abstraction over QUIC bidi streams (async/tokio, the `iroh` crate) with an adapter
+   into the blocking protocol — a transport-layer refactor I did not attempt within this
+   session's budget. No iroh dependency was added, nothing pretends to be iroh.
+2. **Node keys in the OS credential store** — `crates/codex-netnode/src/keystore.rs` reuses
+   `codex_secrets::keychain` (`dev.codex.engine.net.<node>`, account `node-key`; pointer item
+   `dev.codex.engine.net.pointer` keyed by the state dir hash). 0600 `net/node.key` only as
+   fallback with a warning; `CODEX_NET_KEYSTORE=file` pins the file; `net status --json` reports
+   `keystore`. Tests use the `CODEX_KEYCHAIN_FILE` seam (the real macOS `security` path is
+   implemented, not exercised by tests).
+3. **Roster verbs** — `net remove <node>` (signed `Remove`), `net reauth <node>` (remove when a
+   member + fresh single-use invite), `net leave` (self-remove); `net join --fresh-key` installs a
+   fresh node key. The server gate now denies principals that are not roster members and
+   `refresh_log` merges the on-disk log before each request, so a CLI removal takes effect on the
+   next request. Events propagate across nodes by `net sync` as in part A.
+4. **Workspace sets + `codex home attach`** — `share.kind = "workspace"` with `paths` and
+   `require_replicas` (never `common`; ≥1 path; ≥1 replica; `validate_workspace`); manifest carries
+   both; `home attach <set> --from <alias> [--path …] [--json]` verifies every file's BLAKE3 root
+   against the manifest, restores under `$HOME`, saves the share, and records
+   `home/attach-<set>.json`; refuses non-workspace sets, `common` manifests, uncovered paths and
+   unmet replica counts.
+5. **Mounts** — `codex mount <alias>[:<prefix>] [<mountpoint>] [--plan] [--json]`,
+   `codex mount --list`, `codex unmount`; pure mount plan per platform (macOS FSKit primary →
+   FUSE-T fallback, Linux fuse3) unit-tested (argv + options), driver probe, live mount only when
+   a driver is present (none here — absent-driver error names the address layer, which still
+   works: `net get` verified). No kext; no live mount was executed.
+6. **Carried**: iroh transport; live mounts on a driver-equipped host; attach served from a mirror
+   node; roster propagation without `net sync`.

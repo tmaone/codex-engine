@@ -22,6 +22,7 @@ serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 toml = "0.8"
 blake3 = "1.8"
+codex-secrets = { version = "0.1.0", path = "../codex-secrets" }
 ed25519-dalek = "2"
 getrandom = "0.2"
 

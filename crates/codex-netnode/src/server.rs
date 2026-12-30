@@ -217,6 +217,11 @@ impl Inner {
         path: &str,
         now: u64,
     ) -> Decision {
+        if !self.log.state().is_member(principal) {
+            let decision = Decision::Deny(format!("`{principal}` is not a member of this network"));
+            self.audit_decision("in", principal, capability, op, path, &decision, now);
+            return decision;
+        }
         let grants = grants::load_peer_grants(&self.state_dir, principal).unwrap_or_default();
         let decision = grants::evaluate(&grants, capability, path, "agent", now);
         self.audit_decision("in", principal, capability, op, path, &decision, now);
@@ -737,7 +742,17 @@ impl Inner {
     }
 }
 
+/// Merge the on-disk roster log into the daemon's in-memory copy: roster changes made by the
+/// CLI (`net remove`, `net reauth`, `net leave`, `net sync`) in another process are seen by the
+/// next request, so a removed node is refused immediately.
+fn refresh_log(inner: &mut Inner) {
+    if let Ok(disk) = state::load_log(&inner.state_dir) {
+        let _ = inner.log.merge(&disk);
+    }
+}
+
 fn dispatch(inner: &mut Inner, principal: &str, message: &Message, now: u64) -> Message {
+    refresh_log(inner);
     match message.op.as_str() {
         "HELLO" => Message::new("HELLO")
             .with("version", Value::Uint(protocol::VERSION as u64))
@@ -1227,6 +1242,7 @@ fn dispatch(inner: &mut Inner, principal: &str, message: &Message, now: u64) -> 
 }
 
 fn handle_join(inner: &mut Inner, message: &Message, now: u64) -> Message {
+    refresh_log(inner);
     let code = message.text("code").unwrap_or("").to_string();
     let node = message.text("node").unwrap_or("").to_string();
     let signature = message

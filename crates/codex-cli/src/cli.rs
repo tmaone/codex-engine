@@ -111,6 +111,30 @@ pub(crate) enum Command {
         #[command(subcommand)]
         command: NetCommand,
     },
+    /// Mount a remote node's namespace as a filesystem (macOS FSKit / FUSE-T; Linux fuse3)
+    Mount {
+        /// <alias>[:<prefix>] (omit with --list)
+        target: Option<String>,
+        /// The mountpoint (default ~/codex-mounts/<alias>)
+        mountpoint: Option<String>,
+        /// List this host's mounts
+        #[arg(long)]
+        list: bool,
+        /// Print the mount plan instead of mounting
+        #[arg(long)]
+        plan: bool,
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Unmount a codex mount (by mountpoint or alias)
+    Unmount {
+        /// A mountpoint or alias
+        target: String,
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
     /// The configuration palette: sections, types, defaults, sources (§17)
     Config {
         #[command(subcommand)]
@@ -856,6 +880,9 @@ pub(crate) enum NetCommand {
         /// This node's display name
         #[arg(long)]
         name: Option<String>,
+        /// Generate a fresh node key before joining (required after a removal: reauth)
+        #[arg(long)]
+        fresh_key: bool,
         /// Print as JSON
         #[arg(long)]
         json: bool,
@@ -984,6 +1011,36 @@ pub(crate) enum NetCommand {
         #[arg(long)]
         json: bool,
     },
+    /// Remove a node from the roster (signed remove event; the node's requests are refused)
+    Remove {
+        /// The node id to remove
+        node: String,
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Re-authenticate a node: remove it (when still a member) and issue a fresh single-use invite
+    Reauth {
+        /// The node id
+        node: String,
+        /// Invite lifetime in seconds (0 = no expiry)
+        #[arg(long, default_value_t = 0)]
+        ttl: u64,
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Leave the network (self-remove, signed by this node's key)
+    Leave {
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// The network-resident home: attach a workspace set on a fresh host (§37.9)
+    Home {
+        #[command(subcommand)]
+        command: NetHomeCommand,
+    },
     /// Roster anti-entropy with a peer daemon (exchange events both ways)
     Sync {
         /// The peer daemon's address
@@ -1069,7 +1126,7 @@ pub(crate) enum NetModelCommand {
 /// Subcommands of `codex net share`.
 #[derive(Debug, Subcommand)]
 pub(crate) enum NetShareCommand {
-    /// Create a share over a local directory
+    /// Create a share over a local directory (`--kind workspace` makes it a workspace set)
     Create {
         /// The share name
         name: String,
@@ -1088,6 +1145,15 @@ pub(crate) enum NetShareCommand {
         /// A mirror node id (repeatable)
         #[arg(long)]
         mirror: Vec<String>,
+        /// `files` or `workspace` (a workspace set — the network-resident home)
+        #[arg(long, default_value = "files")]
+        kind: String,
+        /// A home path the workspace set covers (repeatable; workspace requires at least one)
+        #[arg(long = "home-path")]
+        home_path: Vec<String>,
+        /// Replicas required before a workspace set may be attached (workspace default 1)
+        #[arg(long)]
+        require_replicas: Option<u32>,
         /// Print as JSON
         #[arg(long)]
         json: bool,
@@ -1785,6 +1851,25 @@ pub(crate) enum SecretCommand {
         /// The input file
         file: std::path::PathBuf,
         /// Print JSON
+        #[arg(long)]
+        json: bool,
+    },
+}
+
+/// Subcommands of `codex net home`.
+#[derive(Debug, Subcommand)]
+pub(crate) enum NetHomeCommand {
+    /// Attach a workspace set: restore its paths under $HOME, every file hash-verified
+    Attach {
+        /// The workspace set (share) name
+        set: String,
+        /// The peer alias (or node id) to read the set from
+        #[arg(long)]
+        from: String,
+        /// Restrict to these home paths (repeatable; default: every path in the set)
+        #[arg(long = "path")]
+        path: Vec<String>,
+        /// Print as JSON
         #[arg(long)]
         json: bool,
     },

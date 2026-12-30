@@ -5,7 +5,7 @@ use codex_netnode::bundle::Bundle;
 use codex_netnode::catalog::Catalog;
 use codex_netnode::client::{NodeClient, Reply};
 use codex_netnode::grants::{AuditLog, Decision, Grant, load_peer_grants, save_peer_grants};
-use codex_netnode::identity::{network_id, short_id_of};
+use codex_netnode::identity::{NodeKey, network_id, short_id_of};
 use codex_netnode::invite::SignedInvite;
 use codex_netnode::model;
 use codex_netnode::roster::{Event, Log, Op, SignedEvent};
@@ -59,8 +59,8 @@ fn catalog_for(state_dir: &std::path::Path) -> Result<Catalog, CodexError> {
 /// Run `codex net …`.
 pub(crate) fn run_net(cmd: crate::cli::NetCommand) -> Result<String, CodexError> {
     use crate::cli::{
-        NetBundleCommand, NetCommand, NetConfigCommand, NetJobCommand, NetModelCommand,
-        NetShareCommand,
+        NetBundleCommand, NetCommand, NetConfigCommand, NetHomeCommand, NetJobCommand,
+        NetModelCommand, NetShareCommand,
     };
     let state_dir = state::default_state_dir();
     match cmd {
@@ -161,11 +161,29 @@ pub(crate) fn run_net(cmd: crate::cli::NetCommand) -> Result<String, CodexError>
             peer,
             alias,
             name,
+            fresh_key,
             json,
         } => {
-            let key = load_key(&state_dir, true)
-                .map_err(|error| validation(error.to_string()))?
-                .ok_or_else(|| validation("no node key"))?;
+            let key = if fresh_key {
+                // a removed node must re-join with a fresh key (reauth)
+                let fresh = NodeKey::generate().map_err(|error| validation(error.to_string()))?;
+                match codex_netnode::keystore::store(&state_dir, &fresh) {
+                    Ok(()) => {}
+                    Err(error) => {
+                        eprintln!(
+                            "warning: the OS credential store is unavailable ({error}); the fresh node key falls back to the 0600 file"
+                        );
+                        fresh
+                            .save(&codex_netnode::identity::key_path(&state_dir))
+                            .map_err(|error| validation(error.to_string()))?;
+                    }
+                }
+                fresh
+            } else {
+                load_key(&state_dir, true)
+                    .map_err(|error| validation(error.to_string()))?
+                    .ok_or_else(|| validation("no node key"))?
+            };
             let catalog = Catalog::build(
                 &key,
                 &state::load_meta(&state_dir)
@@ -448,6 +466,103 @@ pub(crate) fn run_net(cmd: crate::cli::NetCommand) -> Result<String, CodexError>
                 .map_err(|error| validation(error.to_string()))?;
             render(&answer.value.to_json(), json)
         }
+        NetCommand::Remove { node, json } => {
+            let (key, meta, mut log) = local_roster(&state_dir)?;
+            let state = log.state();
+            if !state.may_invite(&key.node_id()) {
+                return Err(validation(format!(
+                    "this node may not change the roster under the policy `{}`",
+                    state.invite_policy
+                )));
+            }
+            if !state.is_member(&node) {
+                return Err(validation(format!(
+                    "`{node}` is not a member of this network"
+                )));
+            }
+            let signed = append_op(&key, &meta, &mut log, Op::Remove { node: node.clone() })?;
+            save_log(&state_dir, &log).map_err(|error| validation(error.to_string()))?;
+            let after = log.state();
+            render(
+                &json!({
+                    "removed": node,
+                    "event": signed.cid,
+                    "epoch": after.epoch,
+                    "members": after.members.len(),
+                }),
+                json,
+            )
+        }
+        NetCommand::Reauth { node, ttl, json } => {
+            let (key, meta, mut log) = local_roster(&state_dir)?;
+            let state = log.state();
+            if !state.may_invite(&key.node_id()) {
+                return Err(validation(format!(
+                    "this node may not change the roster under the policy `{}`",
+                    state.invite_policy
+                )));
+            }
+            let removed = if state.is_member(&node) {
+                append_op(&key, &meta, &mut log, Op::Remove { node: node.clone() })?;
+                save_log(&state_dir, &log).map_err(|error| validation(error.to_string()))?;
+                true
+            } else {
+                false
+            };
+            let signed = SignedInvite::create(
+                &key,
+                &meta.network_id,
+                vec!["member".to_string()],
+                log.next_epoch(),
+                ttl,
+                now(),
+            )
+            .map_err(|error| validation(error.to_string()))?;
+            let mut invites =
+                load_invites(&state_dir).map_err(|error| validation(error.to_string()))?;
+            invites.push(signed.clone());
+            save_invites(&state_dir, &invites).map_err(|error| validation(error.to_string()))?;
+            let summary = signed.to_json();
+            render(
+                &json!({
+                    "node": node,
+                    "removed": removed,
+                    "invite": summary["code"],
+                    "invite_id": summary["id"],
+                    "expires_at": summary["expires_at"],
+                    "requires": "a fresh key: the node re-joins with `codex net join <code> --peer <addr> --fresh-key`",
+                }),
+                json,
+            )
+        }
+        NetCommand::Leave { json } => {
+            let (key, meta, mut log) = local_roster(&state_dir)?;
+            let node = key.node_id();
+            if !log.state().is_member(&node) {
+                return Err(validation("this node is not a member of the network"));
+            }
+            let signed = append_op(&key, &meta, &mut log, Op::Remove { node: node.clone() })?;
+            save_log(&state_dir, &log).map_err(|error| validation(error.to_string()))?;
+            let after = log.state();
+            render(
+                &json!({
+                    "left": meta.network_id,
+                    "node": node,
+                    "event": signed.cid,
+                    "epoch": after.epoch,
+                    "member": after.is_member(&node),
+                }),
+                json,
+            )
+        }
+        NetCommand::Home { command } => match command {
+            NetHomeCommand::Attach {
+                set,
+                from,
+                path,
+                json,
+            } => home_attach(&state_dir, &set, &from, &path, json),
+        },
         NetCommand::Sync { addr, json } => {
             let key = load_key(&state_dir, true)
                 .map_err(|error| validation(error.to_string()))?
@@ -492,6 +607,7 @@ pub(crate) fn run_net(cmd: crate::cli::NetCommand) -> Result<String, CodexError>
                 "invite_policy": state.invite_policy,
                 "roster": state.to_json(),
                 "aliases": aliases,
+                "keystore": codex_netnode::keystore::source(&state_dir).map(|source| source.name()),
             });
             render(&summary, json)
         }
@@ -638,26 +754,72 @@ pub(crate) fn run_net(cmd: crate::cli::NetCommand) -> Result<String, CodexError>
                 visibility,
                 member,
                 mirror,
+                kind,
+                home_path,
+                require_replicas,
                 json,
             } => {
+                if kind != "files" && kind != "workspace" {
+                    return Err(validation(format!(
+                        "unknown share kind `{kind}` (files, workspace)"
+                    )));
+                }
+                let workspace = kind == "workspace";
                 let root = std::path::PathBuf::from(&path);
                 std::fs::create_dir_all(&root).map_err(|error| validation(error.to_string()))?;
-                let files = share::scan(&root, &["*.tmp".to_string()])
-                    .map_err(|error| validation(error.to_string()))?;
+                let ignore = vec!["*.tmp".to_string()];
+                let mut scan =
+                    share::scan(&root, &ignore).map_err(|error| validation(error.to_string()))?;
+                if workspace {
+                    for item in &home_path {
+                        if item.starts_with('/')
+                            || item.split('/').any(|segment| {
+                                segment.is_empty() || segment == "." || segment == ".."
+                            })
+                        {
+                            return Err(validation(format!(
+                                "workspace path `{item}` must be a normalised path relative to the home root"
+                            )));
+                        }
+                    }
+                    scan.retain(|relative, _| {
+                        home_path.iter().any(|root_path| {
+                            relative == root_path || relative.starts_with(&format!("{root_path}/"))
+                        })
+                    });
+                }
                 let key = share::new_key().map_err(|error| validation(error.to_string()))?;
                 let share_object = Share {
                     name: name.clone(),
-                    kind: "files".to_string(),
+                    kind: kind.clone(),
+                    paths: if workspace {
+                        home_path.clone()
+                    } else {
+                        Vec::new()
+                    },
+                    require_replicas: if workspace {
+                        match require_replicas {
+                            Some(0) => {
+                                return Err(validation(
+                                    "a workspace set requires at least one replica (--require-replicas >= 1)",
+                                ));
+                            }
+                            Some(count) => count,
+                            None => 1,
+                        }
+                    } else {
+                        require_replicas.unwrap_or(0)
+                    },
                     mode,
                     visibility,
                     members: member,
                     mirrors: mirror,
                     path: root.to_string_lossy().to_string(),
-                    base: files
+                    base: scan
                         .iter()
                         .map(|(path, entry)| (path.clone(), entry.hash.clone()))
                         .collect(),
-                    files,
+                    files: scan,
                     epoch: 1,
                     history: vec![HistoryEntry {
                         epoch: 1,
@@ -666,11 +828,13 @@ pub(crate) fn run_net(cmd: crate::cli::NetCommand) -> Result<String, CodexError>
                         summary: "created".to_string(),
                     }],
                     conflicts: Vec::new(),
-                    ignore: vec!["*.tmp".to_string()],
+                    ignore,
                     versioning: "keep-conflicts".to_string(),
                     key,
                     tombstones: std::collections::BTreeMap::new(),
                 };
+                share::validate_workspace(&share_object)
+                    .map_err(|error| validation(error.to_string()))?;
                 share::save_share(&state_dir, &share_object)
                     .map_err(|error| validation(error.to_string()))?;
                 seed_local_blobs(&state_dir, &share_object, &root)?;
@@ -781,6 +945,8 @@ pub(crate) fn run_net(cmd: crate::cli::NetCommand) -> Result<String, CodexError>
                 let share_object = Share {
                     name: name.clone(),
                     kind: manifest["kind"].as_str().unwrap_or("files").to_string(),
+                    paths: strings("paths"),
+                    require_replicas: manifest["require_replicas"].as_u64().unwrap_or(0) as u32,
                     mode: manifest["mode"].as_str().unwrap_or("sync").to_string(),
                     visibility: manifest["visibility"]
                         .as_str()
@@ -1530,4 +1696,234 @@ fn node_short(state_dir: &std::path::Path) -> Result<String, CodexError> {
         .map_err(|error| validation(error.to_string()))?
         .ok_or_else(|| validation("no node key"))?;
     Ok(codex_netnode::short_id_of(&key.node_id()))
+}
+
+/// Load the local key, meta and roster log.
+fn local_roster(state_dir: &std::path::Path) -> Result<(NodeKey, NodeMeta, Log), CodexError> {
+    let key = load_key(state_dir, false)
+        .map_err(|error| validation(error.to_string()))?
+        .ok_or_else(|| validation("no node key: run `codex net init --name <network>` first"))?;
+    let meta = load_meta(state_dir)
+        .map_err(|error| validation(error.to_string()))?
+        .ok_or_else(|| validation("no node meta: run `codex net init --name <network>` first"))?;
+    let log = load_log(state_dir).map_err(|error| validation(error.to_string()))?;
+    Ok((key, meta, log))
+}
+
+/// Sign one roster op with the local key and insert it into the local log.
+fn append_op(
+    key: &NodeKey,
+    meta: &NodeMeta,
+    log: &mut Log,
+    op: Op,
+) -> Result<SignedEvent, CodexError> {
+    let event = Event {
+        network: meta.network_id.clone(),
+        epoch: log.next_epoch(),
+        author: key.node_id(),
+        seq: log.next_seq(&key.node_id()),
+        op,
+    };
+    let signed = SignedEvent::sign(key, event).map_err(|error| validation(error.to_string()))?;
+    log.insert(signed.clone())
+        .map_err(|error| validation(error.to_string()))?;
+    Ok(signed)
+}
+
+fn strings_of(value: &JsonValue, key: &str) -> Vec<String> {
+    value[key]
+        .as_array()
+        .map(|items| {
+            items
+                .iter()
+                .filter_map(|item| item.as_str().map(str::to_string))
+                .collect()
+        })
+        .unwrap_or_default()
+}
+
+/// `codex net home attach <set> --from <alias>` (§37.9): restore a workspace set under $HOME,
+/// verify each file's BLAKE3 root against the manifest, and record the result.
+fn home_attach(
+    state_dir: &std::path::Path,
+    set: &str,
+    from: &str,
+    only_paths: &[String],
+    json: bool,
+) -> Result<String, CodexError> {
+    let home = std::env::var_os("HOME")
+        .filter(|value| !value.is_empty())
+        .map(std::path::PathBuf::from)
+        .ok_or_else(|| validation("cannot locate HOME"))?;
+    let (mut client, alias) = connect_to(state_dir, from)?;
+    let message = reply_or_error(
+        client
+            .share_get(set)
+            .map_err(|error| validation(error.to_string()))?,
+        "share get",
+    )?;
+    let manifest: JsonValue = serde_json::from_str(message.text("manifest").unwrap_or("{}"))
+        .map_err(|error| validation(error.to_string()))?;
+    let kind = manifest["kind"].as_str().unwrap_or("files").to_string();
+    if kind != "workspace" {
+        return Err(validation(format!(
+            "`{set}` is a `{kind}` share, not a workspace set"
+        )));
+    }
+    if manifest["visibility"].as_str() == Some("common") {
+        return Err(validation(
+            "a workspace set is never public (the manifest says `common`)",
+        ));
+    }
+    let set_paths = strings_of(&manifest, "paths");
+    if set_paths.is_empty() {
+        return Err(validation(format!(
+            "workspace set `{set}` names no home paths"
+        )));
+    }
+    let wanted: Vec<String> = if only_paths.is_empty() {
+        set_paths.clone()
+    } else {
+        only_paths.to_vec()
+    };
+    for item in &wanted {
+        let covered = set_paths
+            .iter()
+            .any(|root| item == root || item.starts_with(&format!("{root}/")));
+        if !covered {
+            return Err(validation(format!(
+                "`{item}` is not covered by the workspace set (paths: {})",
+                set_paths.join(", ")
+            )));
+        }
+    }
+    let require_replicas = manifest["require_replicas"].as_u64().unwrap_or(0);
+    let mirrors = strings_of(&manifest, "mirrors");
+    if (mirrors.len() as u64) < require_replicas {
+        return Err(validation(format!(
+            "workspace set `{set}` requires {require_replicas} replica(s); the manifest lists {}",
+            mirrors.len()
+        )));
+    }
+    let key = manifest["key"].as_str().unwrap_or("").to_string();
+    let confidential = manifest["confidential"].as_bool().unwrap_or(false);
+    let entries = share::manifest_entries(&manifest);
+    let mut files = std::collections::BTreeMap::new();
+    let mut base = std::collections::BTreeMap::new();
+    let mut restored = 0usize;
+    let mut mismatches: Vec<JsonValue> = Vec::new();
+    let mut blocks = 0usize;
+    let mut bytes_total = 0usize;
+    for entry in &entries {
+        let selected = wanted
+            .iter()
+            .any(|root| entry.path == *root || entry.path.starts_with(&format!("{root}/")));
+        if !selected {
+            continue;
+        }
+        if entry.path.starts_with('/')
+            || entry
+                .path
+                .split('/')
+                .any(|segment| segment.is_empty() || segment == "..")
+        {
+            return Err(validation(format!(
+                "`{}` escapes the home root",
+                entry.path
+            )));
+        }
+        let mut bytes = Vec::new();
+        for block in &entry.blocks {
+            let plain = fetch_block(&mut client, block, &key, confidential)?;
+            bytes.extend_from_slice(&plain);
+            blocks += 1;
+        }
+        let actual = share::root_of(&bytes);
+        if actual != entry.hash {
+            mismatches.push(json!({
+                "path": entry.path,
+                "expected": entry.hash,
+                "actual": actual,
+            }));
+            continue;
+        }
+        let target = home.join(&entry.path);
+        if let Some(parent) = target.parent() {
+            std::fs::create_dir_all(parent).map_err(|error| validation(error.to_string()))?;
+        }
+        std::fs::write(&target, &bytes).map_err(|error| validation(error.to_string()))?;
+        restored += 1;
+        bytes_total += bytes.len();
+        base.insert(entry.path.clone(), entry.hash.clone());
+        files.insert(entry.path.clone(), entry.clone());
+    }
+    let share_object = Share {
+        name: set.to_string(),
+        kind: "workspace".to_string(),
+        paths: set_paths.clone(),
+        require_replicas: require_replicas as u32,
+        mode: manifest["mode"].as_str().unwrap_or("sync").to_string(),
+        visibility: manifest["visibility"]
+            .as_str()
+            .unwrap_or("private")
+            .to_string(),
+        members: strings_of(&manifest, "members"),
+        mirrors,
+        path: home.to_string_lossy().to_string(),
+        files,
+        epoch: manifest["epoch"].as_u64().unwrap_or(1),
+        history: Vec::new(),
+        conflicts: Vec::new(),
+        ignore: Vec::new(),
+        versioning: "keep-conflicts".to_string(),
+        key,
+        base,
+        tombstones: std::collections::BTreeMap::new(),
+    };
+    share::save_share(state_dir, &share_object).map_err(|error| validation(error.to_string()))?;
+    let record = json!({
+        "set": set,
+        "from": alias.alias,
+        "peer": alias.node,
+        "home": home.to_string_lossy().to_string(),
+        "paths": wanted,
+        "files": restored + mismatches.len(),
+        "restored": restored,
+        "verified": restored,
+        "mismatches": mismatches,
+        "blocks": blocks,
+        "bytes": bytes_total,
+        "epoch": share_object.epoch,
+        "require_replicas": require_replicas,
+        "mirrors": share_object.mirrors.len(),
+        "attached_at": now(),
+    });
+    let record_dir = state_dir.join("home");
+    std::fs::create_dir_all(&record_dir).map_err(|error| validation(error.to_string()))?;
+    let record_path = record_dir.join(format!("attach-{set}.json"));
+    std::fs::write(
+        &record_path,
+        serde_json::to_string_pretty(&record).unwrap_or_default(),
+    )
+    .map_err(|error| validation(error.to_string()))?;
+    audit_out(
+        state_dir,
+        &alias.node,
+        "share.read",
+        "SHARE_GET",
+        set,
+        &Decision::Allow,
+    );
+    if !mismatches.is_empty() {
+        return Err(validation(format!(
+            "{restored} file(s) restored, {} failed hash verification: {}",
+            mismatches.len(),
+            mismatches
+                .iter()
+                .filter_map(|item| item["path"].as_str())
+                .collect::<Vec<_>>()
+                .join(", ")
+        )));
+    }
+    render(&record, json)
 }

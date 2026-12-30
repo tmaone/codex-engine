@@ -78,8 +78,14 @@ pub struct HistoryEntry {
 pub struct Share {
     /// The share name.
     pub name: String,
-    /// `files` (part B: files and workspace trees).
+    /// `files` or `workspace` (part C: a workspace set — the network-resident home, §37.9).
     pub kind: String,
+    /// The workspace set's selected home roots (relative; `kind == "workspace"` only).
+    #[serde(default)]
+    pub paths: Vec<String>,
+    /// Replicas required before a workspace set may be attached (`>= 1` for workspace kinds).
+    #[serde(default)]
+    pub require_replicas: u32,
     /// `sync`, `upstream`, `downstream` or `read`.
     pub mode: String,
     /// `private`, `shared-with` or `common`.
@@ -145,6 +151,8 @@ impl Share {
         json!({
             "name": self.name,
             "kind": self.kind,
+            "paths": self.paths,
+            "require_replicas": self.require_replicas,
             "mode": self.mode,
             "visibility": self.visibility,
             "members": self.members,
@@ -351,6 +359,8 @@ pub fn manifest_json(share: &Share, include_key: bool) -> JsonValue {
     let mut value = json!({
         "name": share.name,
         "kind": share.kind,
+        "paths": share.paths,
+        "require_replicas": share.require_replicas,
         "mode": share.mode,
         "visibility": share.visibility,
         "members": share.members,
@@ -372,6 +382,41 @@ pub fn manifest_json(share: &Share, include_key: bool) -> JsonValue {
         value["key"] = json!(share.key);
     }
     value
+}
+
+/// A workspace set's rules (§37.9): a non-empty set of relative home paths, never public
+/// (`visibility != common`), and at least one required replica.
+pub fn validate_workspace(share: &Share) -> Result<()> {
+    if share.kind != "workspace" {
+        return Ok(());
+    }
+    if share.visibility == "common" {
+        return Err(NetError::Validation(
+            "a workspace set is never public (visibility `common` is refused)".to_string(),
+        ));
+    }
+    if share.paths.is_empty() {
+        return Err(NetError::Validation(
+            "a workspace set names at least one home path (--home-path)".to_string(),
+        ));
+    }
+    if share.require_replicas == 0 {
+        return Err(NetError::Validation(
+            "a workspace set requires at least one replica (`--require-replicas >= 1`)".to_string(),
+        ));
+    }
+    for path in &share.paths {
+        if path.starts_with('/')
+            || path
+                .split('/')
+                .any(|segment| segment.is_empty() || segment == "." || segment == "..")
+        {
+            return Err(NetError::Validation(format!(
+                "workspace path `{path}` must be a normalised path relative to the home root"
+            )));
+        }
+    }
+    Ok(())
 }
 
 /// Parse a manifest into entries and names.

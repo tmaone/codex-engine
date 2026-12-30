@@ -371,3 +371,20 @@ their licences in the course of research; no third-party code is included.*
   `CODEX_SECRET_PASSWORD` → locked), holds the DEK for its lifetime, serves `vault.get` over its
   socket (`--via-daemon`), and zeroizes on stop. `codex_secrets::keychain::{get,set,delete}` is the
   one credential-store helper (macOS `dev.codex.engine.*` items). `tests/CONFIG-SECRETS-EXIT.md`.
+
+## Keychain node keys, roster verbs, workspace sets, mounts (M9.0-C, T163)
+
+- Node keys live in the OS credential store (service `dev.codex.engine.net.<node>`, pointer item
+  per state dir) via `codex_secrets::keychain`; the 0600 file `net/node.key` is a fallback with a
+  warning (`CODEX_NET_KEYSTORE=file` pins it); `codex net status --json` reports `keystore`.
+- `codex net remove <node>` (signed remove; the daemon refuses non-members immediately),
+  `codex net reauth <node>` (fresh invite; the node rejoins with `codex net join … --fresh-key`),
+  `codex net leave`.
+- Workspace sets: `codex net share create <name> --path $HOME --kind workspace --home-path <rel>
+  … --require-replicas N` (never public; ≥1 path; ≥1 replica); `codex home attach <set> --from
+  <alias> [--path <rel>]` restores the paths under `$HOME`, verifies every file's BLAKE3 root
+  against the manifest, and records `home/attach-<set>.json`.
+- `codex mount <alias>[:<prefix>] [<mountpoint>] [--plan]` / `codex mount --list` / `codex unmount`
+  — mount plan per platform (macOS FSKit primary, FUSE-T fallback, Linux fuse3); with no driver
+  the command explains itself and the address layer (`node.<alias>.*`) still works.
+  `tests/M9.0-C-EXIT.md` (iroh transport carried).
