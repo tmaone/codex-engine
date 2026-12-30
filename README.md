@@ -76,6 +76,28 @@ codex recall <query> [--json] [--limit N] [--route auto|fuzzy|lexical]
 `recall` prints §25.1 cards (or the table); `--route semantic` is not enabled in M2 and
 returns `E_VALIDATION` (semantic/vector retrieval is M3).
 
+## Agent surface (M4)
+
+M4 adds the stdio MCP bridge as a subcommand of the same `codex` binary — no second binary:
+
+```bash
+codex agents init hermes       # creates ~/.config/codex/agents/hermes.toml + hermes.token
+codex agents list --json       # ids, roots, write, confirm; never the token
+codex mcp [--read-only] [--agent hermes]
+```
+
+Edit the generated `hermes.toml` for the grant (§19.2): `roots = ["~/.config/fish"]`,
+`write = true`, `exec = { allow = ["git"], max_output = "1MB", timeout_ms = 10000 }`,
+`network = false`, `confirm = "outside_roots"` (`never | outside_roots | always`). Every request
+carries the token in `_meta` as `codex/agent_token`; `clientInfo.name` is never identity. The
+bridge speaks MCP 2026-07-28 (no handshake/session) and exposes seven tools — `resolve`, `children`,
+`recall`, `mutate`, `exec`, `status`, `jobs` — plus `codex://node/<percent-encoded path>[@facet]`
+resources and `subscriptions/listen`. `--read-only` or `write = false` removes `mutate` and `exec`
+from `tools/list`. Every graph/fs call is written to the hash-chained `state/audit.jsonl`
+(`codex audit [--since|--path|--json|--verify]`); writes are block-level, comment-preserving and
+reversible, with a one-shot `confirm_token` when the policy requires confirmation. See
+[`tests/M4-EXIT.md`](tests/M4-EXIT.md) for the end-to-end harness and smoke block.
+
 ## Crates
 
 | Crate | What it is |

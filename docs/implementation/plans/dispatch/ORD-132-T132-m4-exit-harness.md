@@ -65,7 +65,69 @@ chosen, any bug found); commit + push `main`.
 
 Executor: the **development** session (sequential, `main`); persona per `AGENTS.md`.
 Env: host macOS arm64, cargo 1.101; repo `main` at `4e53f7a` (T131) — 700 tests green;
-`codex mcp` has all seven tools live (`jobs run` refuses), resources + subscriptions; CI runs
-ubuntu + macOS + docs.
+`codex mcp` has all seven tools live (`jobs run` refuses), resources + subscriptions; CI runs ubuntu + macOS + docs.
 
 ## ACK
+
+Mode: **Principal Rust Architect / Principal AI Developer**. Scope: `crates/codex-cli/tests/m4_exit.rs`, `tests/M4-EXIT.md`, `README.md` (agent-surface section), `plans/NEXT-STEPS.md`, this order file. No `codex-mcp/src` change. Client decision: raw JSON-RPC 2026-07-28 over the real `codex mcp` stdio process (not the rmcp client); tokens from runtime `agents init`; fixtures under a temp `HOME`/`CODEX_*` only.
+
+## RESULT
+
+- **Harness (`crates/codex-cli/tests/m4_exit.rs`)**: one scripted test
+  `m4_exit_session_resolve_recall_mutate_denials_resources_and_audit` — temp `HOME`,
+  `CODEX_CONFIG_HOME`, `CODEX_STATE_DIR`, `CODEX_CACHE_DIR`; fixture `config.fish` with comments,
+  `fish_add_path ~/.local/bin`, `set -gx EDITOR vim`, `set -gx WORKER_PROCESSES 4`, `set -gx PATH
+  /usr/local/bin /usr/bin /bin`; `hermes` agent config (`roots = [<temp fish dir>]`, `write = true`,
+  `exec = { allow = ["git"], max_output = "1MB", timeout_ms = 10000 }`, `network = false`, `confirm
+  = "outside_roots"`) plus a token group; `codex index rebuild --json` before spawning. It drives
+  one `codex mcp` process over raw JSON-RPC stdio: (1) `tools/list` → the seven tools in order
+  (`resolve, children, recall, mutate, exec, status, jobs`), each with `outputSchema` + annotations
+  (read-only tools `readOnlyHint=true`, `idempotentHint=true`, `destructiveHint=false`; `mutate`
+  destructive/not-idempotent/not-open-world; `exec` destructive/not-idempotent/`openWorldHint=true`);
+  (2) `resolve` `config."<fish config>".EDITOR` with `_meta` `codex/agent_token` → value `["vim"]`,
+  `facets.value`, `facets.meta.source`, `ttlMs: 1000`, `cacheScope: "private"`; (3) one `recall`
+  `path` → §25.1 card objects naming `config."<fish config>".PATH` (never a bare string; text mirror
+  carries `cell_path` and the cell path); (4) `resources/read` the `EDITOR` URI → `mimeType:
+  "application/json"`, JSON body `{cell, value:["vim"], ttlMs:1000, cacheScope:"private"}`, result
+  `ttlMs`/`cacheScope` too; (5) `mutate` `set` on the fish `PATH` cell appending `/opt/codex/bin`,
+  `dry_run: true` → plan, `committed: false`, no file write; commit on a new id → `committed: true`,
+  file comments + `fish_add_path` intact, `resolve` reads the new list; subscription on the `PATH`
+  URI receives `notifications/resources/updated` after the commit; (6) a `confirmer` agent
+  (`confirm = "always"`) exercises the **confirm-token one-shot round trip** on the same `PATH`
+  cell: dry-run issues `confirm_token` (`expires_in_s: 600`, no write), a different id with the
+  token commits, comments intact, resolve reads the new value; (7) `codex rollback <path cell>`
+  CLI restores `config.fish` **byte-for-byte** after both the hermes commit and the confirm-token
+  commit, and `resolve` reads the old value again; (8) outside roots: `hermes` without a token →
+  `E_NEEDS_CONFIRM`, `strict` (`confirm = "never"`, valid token) → hard `E_GRANT_DENIED`, outside
+  file bytes unchanged after both; (9) `exec git --version` → `status: 0`, stdout `git version …`,
+  `ttlMs: 0`, `cacheScope: "private"`; `exec rm` → `E_GRANT_DENIED`; (10) process closes with exit
+  0; `codex audit --verify` prints `ok`, and `state/audit.jsonl` carries `resolve`, `recall`,
+  `mutate`, `exec`, `resources/read`, the `hermes` `ok` mutate, and the `strict` `E_GRANT_DENIED`.
+- **Policy note (not a bug)**: under T129/§19.2, `confirm = "outside_roots"` allows an inside-root
+  write without a confirm token; the order's `hermes` config is kept exactly as specified, so its
+  `PATH` dry-run has no `confirm_token`. The confirm-token round trip is therefore asserted on the
+  same `PATH` cell with the extra `confirmer` (`confirm = "always"`) agent, and the hard denial with
+  `strict` (`confirm = "never"`); all three tokens are runtime-generated and share one graph/state.
+- **`tests/M4-EXIT.md`**: header (M4, ORD-126…132, 701 tests, host macOS arm64 27.3.1 / rustc
+  1.101.0, Annex D M4 row quoted verbatim); **Table A** criteria 1–3 with named tests/commands
+  (`m4_exit.rs` test, `mutate.rs`, `server.rs` recall tests, `recall.rs`/`recall_cli.rs`, `auth.rs`,
+  `resources.rs`, `mcp_cli.rs`, `exec.rs`, `audit_cli.rs`; docs/one-binary/no-unsafe evidence);
+  **Table B** R19, R21, G2 each with test names; **smoke block** (`agents init hermes`, edit TOML,
+  `index rebuild`, token in `_meta` `resources/read` over `codex mcp`, expected shapes, `audit
+  --verify` → `ok`, temp-HOME-only note); **known limits** (`jobs run` M6, semantic recall M3 /
+  `semantic: null`, no network peers M9.0, structured `E_NEEDS_CONFIRM` vs elicitation form as
+  recorded in T129, confirm-token state files persist until expiry/cleanup by expiry only, watcher =
+  compare-on-poll 250 ms T131, plus the T132 policy note). Every `.rs::test` evidence name and file
+  path in the document resolves (grep checked before commit).
+- **README**: added the short “Agent surface (M4)” section (agent init/list, TOML grant example,
+  token in `_meta`, seven tools, resources/subscriptions, `--read-only`, audit/confirm tokens,
+  link to `tests/M4-EXIT.md`). `NEXT-STEPS.md` T132 line added.
+- **Verification**: `cargo fmt --all -- --check` exit 0; `cargo clippy --workspace --all-targets --
+  -D warnings` exit 0; `cargo test --workspace` **701 passed / 0 failed** (700 prior + 1 new
+  harness); `python3 tools/docs/build.py` → `records 813 sections 501 edition 1145303 chars` with
+  generated views unchanged; `python3 tools/docs/check.py` exits 1 on the pre-existing `Q01`
+  baseline (`records: 813`, `ids referenced without record: Q01`, `duplicate record ids: none`, no
+  new IDs); one binary `codex` with `mcp` as a subcommand; no `unsafe`, no literal secret-shaped
+  strings, no `codex-mcp/src` files changed, no bug found.
+- **Commit**: `test(cli): add M4 exit harness and checklist (T132)`; push `origin main` remains
+  blocked by the unattended remote-write guard and is reported to the user.
