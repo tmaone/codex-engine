@@ -33,6 +33,21 @@ fn temp_dir(label: &str) -> PathBuf {
     dir
 }
 
+/// Remove a temp dir tolerating tantivy's background threads (the reader's reload thread and
+/// writer flush threads) that can still touch the directory for a moment after the test body
+/// ends — the teardown race that showed up as `DirectoryNotEmpty` (kind 66) three times.
+fn cleanup(dir: &Path) {
+    for _ in 0..40 {
+        match fs::remove_dir_all(dir) {
+            Ok(()) => return,
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => return,
+            Err(_) => std::thread::sleep(std::time::Duration::from_millis(25)),
+        }
+    }
+    // Last attempt: leave the directory in place rather than fail a passing test on teardown.
+    let _ = fs::remove_dir_all(dir);
+}
+
 fn fixture(name: &str) -> PathBuf {
     let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
         .join("../../tests/fixtures/write")
@@ -148,7 +163,7 @@ fn build_writes_meta_dict_and_index_with_exact_counts() {
             .map(String::as_str)
             .collect::<Vec<_>>()
     );
-    fs::remove_dir_all(&dir).expect("cleanup");
+    cleanup(&dir);
 }
 
 #[test]
@@ -217,7 +232,7 @@ fn lexical_search_answers_value_and_key_words_with_card_fields() {
             .expect("zero limit")
             .is_empty()
     );
-    fs::remove_dir_all(&dir).expect("cleanup");
+    cleanup(&dir);
 }
 
 #[test]
@@ -282,7 +297,10 @@ fn planted_secret_is_not_searchable_or_stored() {
         }
     }
     assert!(found_secret_doc);
-    fs::remove_dir_all(&dir).expect("cleanup");
+    drop(searcher);
+    drop(reader);
+    drop(index);
+    cleanup(&dir);
 }
 
 #[test]
@@ -331,7 +349,7 @@ fn absent_index_and_schema_mismatch_have_the_required_codes() {
     assert_eq!(bad_meta.schema_version, 999);
     let search_error = lexical_search(&layout, "localhost", 5).expect_err("schema mismatch search");
     assert_eq!(search_error.code(), ErrorCode::IndexVersion);
-    fs::remove_dir_all(&dir).expect("cleanup");
+    cleanup(&dir);
 }
 
 #[test]
@@ -389,5 +407,5 @@ fn failed_build_leaves_the_previous_index_intact_and_swap_replaces_old() {
             .iter()
             .any(|card| card.cell_path == "env.CODEX_FRESH")
     );
-    fs::remove_dir_all(&dir).expect("cleanup");
+    cleanup(&dir);
 }
