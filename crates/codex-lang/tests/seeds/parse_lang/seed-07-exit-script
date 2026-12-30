@@ -1,0 +1,14 @@
+#!/usr/bin/env codex-run
+# exit-script sketch: classify a directory by markdown count
+let target = args[0] |> default(".")
+let found = fs.glob(target) |> filter(f => f.ext == "md" && f.size < 4MiB) |> sort
+match found.len {
+  0 => {
+    bin.echo("no markdown files")!> err.log
+    1
+  }
+  n => {
+    found |> each(f => f.path) |> join("\n") |> bin.wc(-l) > count.txt
+    0
+  }
+}

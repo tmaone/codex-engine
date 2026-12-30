@@ -1,0 +1,17 @@
+export fn files.markdowns(dir = ".") {
+  let all = dir |> fs.glob('**/*.md') |> sort
+  if all.len == 0 {
+    null
+  } else {
+    for f in all {
+      match f.name {
+        "README.md" => f@desc
+        n => { let copy = n; copy }
+        _ if f.size > 4MiB => null
+        _ => null
+      }
+    }
+  }
+}
+while x < 10 { x += 1 }
+fn greet(greeting = "hi") { "{greeting}, {name}!" }

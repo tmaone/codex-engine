@@ -6,6 +6,7 @@ members = [
     "crates/codex-cli",
     "crates/codex-formats",
     "crates/codex-write",
+    "crates/codex-lang",
 ]
 
 [workspace.package]

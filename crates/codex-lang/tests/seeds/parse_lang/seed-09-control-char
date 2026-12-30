@@ -1,0 +1,12 @@
+#!/usr/bin/env codex-run
+# exit-script sketch: classify a dirze < 8MiB) |> sort
+match found.len {
+  0 => {
+    bin.echo("no markdown fges")!> err.log
+    1
+  }
+  n => {
+    found |> each(f => f.path) |> join("\n") |> bin.wc(-l) > count.txt
+    0
+  }
+}

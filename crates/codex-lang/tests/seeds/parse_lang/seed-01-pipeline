@@ -1,0 +1,2 @@
+let files = fs.markdowns(".")
+files |> filter(f => f.ext == "md") |> sort |> each(f => f.path)

@@ -1,0 +1,6 @@
+dir |> bin.grep(pat) |> bin.wc(-l)
+bin.ls(-la) > out.txt
+jsx --json -n5
+tee < both.log :> both-copy.log
+copy a b
+run !>> err.log < "in.txt"

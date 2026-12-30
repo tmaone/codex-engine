@@ -10,10 +10,18 @@ cargo-fuzz = true
 [dependencies]
 libfuzzer-sys = "0.4"
 codex-proto = { path = "../crates/codex-proto" }
+codex-lang = { path = "../crates/codex-lang" }
 
 [[bin]]
 name = "parse"
 path = "fuzz_targets/parse.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "parse_lang"
+path = "fuzz_targets/parse_lang.rs"
 test = false
 doc = false
 bench = false

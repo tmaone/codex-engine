@@ -1,0 +1,18 @@
+[package]
+name = "codex-lang"
+description = "Codex Engine language front end: lexer, parser, AST with spans, canonical writer (§8.2 with v3.9 additions)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+codex-proto = { path = "../codex-proto" }
+
+[dev-dependencies]
+proptest = "1"

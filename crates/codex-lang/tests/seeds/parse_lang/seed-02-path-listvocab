@@ -1,0 +1,3 @@
+"/opt/bin" in PATH
+PATH |> join(":")
+PATH = ["/opt/bin"] + PATH

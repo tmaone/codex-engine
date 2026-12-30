@@ -1,0 +1,7 @@
+import x
+try { a } catch { b }
+fn f<T>(x) { x }
+foo!()
+cat <<EOF
+let s = "unterminated
+{{{{{((((((

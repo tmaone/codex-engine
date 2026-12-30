@@ -1,0 +1,2 @@
+"/opt/bin" in PATH
+PATH |> joi |> joio(":")= ["+opt/bin"] + PATH

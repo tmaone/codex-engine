@@ -1,0 +1,15 @@
+let short = "a\nb\tc\\d\"e\{f\}"
+let raw = r"no\nescape {interp}"
+let fenced = ```
+  line one
+  line {two}
+    indented
+  ```
+let rawf = r```
+  as {is} \n
+  ```
+let r = /ab+c\/d/
+let g = '*.md'
+let n = 1_000 + 2.5e-3 * 4MiB - 50% + 1m30s
+let e = env[X = 1, Y] + FOO
+x@"desc"~set(1) |> env.FOO@universal
