@@ -34,7 +34,9 @@ use std::collections::BTreeMap;
 use std::ffi::{OsStr, OsString};
 use std::fs::File;
 use std::io::{Read, Write};
-use std::os::fd::{AsFd, AsRawFd};
+use std::os::fd::AsFd;
+#[cfg(target_os = "macos")]
+use std::os::fd::AsRawFd;
 use std::os::unix::fs::MetadataExt;
 use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant};
@@ -566,6 +568,7 @@ fn op_name(op: Op) -> &'static str {
 }
 
 /// Step 4, platform metadata copy.
+#[cfg_attr(not(target_os = "macos"), allow(unused_variables))]
 fn copy_metadata(
     old_file: &File,
     old_meta: &std::fs::Metadata,
@@ -630,6 +633,7 @@ fn copy_metadata(
 }
 
 /// The xattr names never copied on macOS (kernel-managed).
+#[cfg(target_os = "macos")]
 fn macos_skip() -> &'static [&'static str] {
     &[
         "com.apple.provenance",
@@ -638,6 +642,7 @@ fn macos_skip() -> &'static [&'static str] {
     ]
 }
 
+#[cfg(target_os = "macos")]
 fn macos() -> &'static [&'static str] {
     macos_skip()
 }

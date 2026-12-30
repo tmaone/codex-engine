@@ -14,8 +14,13 @@ version = "0.0.1"
 edition = "2024"
 rust-version = "1.101"
 license = "MIT OR Apache-2.0"
+authors = ["tmaone"]
 repository = "https://github.com/tmaone/codex-engine"
-publish = false
+homepage = "https://tmaone.github.io/codex-engine/"
+readme = "README.md"
+keywords = ["configuration", "cli", "mcp", "agent", "dotfiles"]
+categories = ["command-line-utilities", "config", "development-tools"]
+publish = ["crates.io"]
 
 [workspace.lints.rust]
 unsafe_code = "deny"

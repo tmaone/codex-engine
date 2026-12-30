@@ -1,5 +1,11 @@
 # Codex Engine
 
+[![ci](https://github.com/tmaone/codex-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/tmaone/codex-engine/actions/workflows/ci.yml)
+[![site](https://img.shields.io/badge/site-tmaone.github.io%2Fcodex--engine-5fd3c4)](https://tmaone.github.io/codex-engine/)
+[![license](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](#licence)
+[![rust](https://img.shields.io/badge/rust-1.101%2B-orange.svg)](https://www.rust-lang.org)
+[![status](https://img.shields.io/badge/status-pre--alpha-e8b16a)](#status)
+
 A local, per-machine runtime that turns a machine's live configuration surface — environment
 variables, `$PATH` binaries, configuration files of every common format, installed shells, package
 manager state, scheduled routines — into **one lazily materialised, typed, addressable graph**, and
@@ -11,44 +17,91 @@ ranked set of annotated candidates when the name is unknown, and **mutate** a sp
 real file with a validated, reversible write — instead of searching, grepping, reading, guessing and
 writing back on every prompt, on every machine. Rust, single daemon per machine, small surface.
 
-> **Status: implementation started (M0).** The specification is the consolidated **v3.13 + SR-11**
-> edition (`docs/implementation/spec/edition.md`, 36 chapters, 491 section chunks, 772 records).
-> M0 — "Addressable core" — has begun: Cargo workspace (`crates/codex-proto`, `crates/codex-graph`,
-> `crates/codex-cli`) + CI, defined by `docs/implementation/plans/M0-DoR.md`. The harvest/eval
-> harness is live; `data/` is git-ignored.
-> `codex-engine` is a working name: it is free on crates.io, `codex` is not (Q5).
+## Status
+
+**Pre-alpha — implementation in progress.** The specification is the consolidated **v3.13 + SR-12**
+edition (`docs/implementation/spec/edition.md`, 36 chapters, 491 section chunks, 791 records).
+
+| Milestone | What | State |
+|---|---|---|
+| M0 — Addressable core | `codex get`, `codex tree`; graph resolvers; cold-start budget met on macOS and Linux | **closed** |
+| M1 — Write path | `codex set` / `codex rollback`; gate, committer, snapshots, history; INV1–INV6, INV10; NFR3 met | **closed** |
+| M1.5 — Language core | `codex-lang` parser + evaluator, functions as nodes (`fn.user.*`), `codex run` L0–L1 | **in progress** |
+| M2 … M6 | discovery (`recall`), agent surface (MCP), machine coverage, routines | planned |
+
+`codex-engine` is a working name: it is free on crates.io, `codex` is not (Q5).
+
+## Quick start
+
+Rust 1.101+, macOS or Linux. There are no tagged releases yet — build from source:
+
+```bash
+git clone https://github.com/tmaone/codex-engine
+cd codex-engine
+cargo build --release -p codex-cli
+./target/release/codex --help
+```
+
+## What works today (M0 + M1)
+
+```bash
+# read the graph
+codex get env.PATH --json
+codex tree fs.~ --depth 2
+
+# write through the gate: plan (dry-run), then commit with snapshots + epoch history
+codex set 'shell.fish.config.paths' += '"/opt/homebrew/bin"' --dry-run
+codex set 'shell.fish.config.paths' += '"/opt/homebrew/bin"'
+codex rollback 'shell.fish.config.paths'
+
+# revert a whole file three-way around third-party edits
+codex rollback --file ~/.config/fish/config.fish@<snapshot-hash>
+```
+
+Addresses are `config."<file>"<.path>` (fish, TOML, JSON) or the `shell.fish.*` views
+(`shell.fish.config.<path>`, `shell.fish.confd.<name>.<path>`, `shell.fish.functions.<name>`).
+Errors are `CODE: message` on stderr (spec §17.3), exit 1.
+
+## Crates
+
+| Crate | What it is |
+|---|---|
+| [`codex-proto`](crates/codex-proto) | values, cells, facets, epochs, the §17.3 error catalogue |
+| [`codex-graph`](crates/codex-graph) | resolvers and domains: `env`, `fs`, `bin`, `config`, `shell`, `pkg`, … |
+| [`codex-formats`](crates/codex-formats) | the §7.3 `Adapter` contract and the JSON, TOML and fish adapters |
+| [`codex-write`](crates/codex-write) | the write gate (§24.2), committer (§24.5), history and rollback (§24.6) |
+| [`codex-lang`](crates/codex-lang) | the language front end: lexer, parser, AST with spans, canonical writer |
+| [`codex-cli`](crates/codex-cli) | the `codex` binary (`get`, `tree`, `set`, `rollback`) |
 
 ## Repository layout
 
 | Path | What it is |
 |---|---|
-| `docs/implementation/` | the **normative** source: spec (`spec/edition.md` + `spec/sections/`), records (`records/{req,dec,q,nfr,sr}`), protocols `20`–`39`, plans, index — query with `tools/docs/` |
-| `docs/design/` | generated for humans: six area tours (`00-overview` … `05-operations-and-engineering`), annexes, and `research/` (95 reports `2-R*`, `INDEX.md`) |
-| `docs/archive/` | frozen pre-reorg tree: older spec editions (v0.1 … v3.7.1), review rounds, source conversation — provenance only |
-| `crates/` | the Cargo workspace (M0 onward): `codex-proto`, `codex-graph`, `codex-cli` |
-| `harvest/` | the dataset acquisition harness (families, macOS sweep, subcommand pass, census, consensus) — see `harvest/README.md` |
-| `eval/` | the model measurement harness (60-doc, 150-doc, description, confidence) — see `eval/README.md` |
-| `schemas/` | the data contracts (`program-card.schema.json`, worked example) — see `schemas/README.md` |
-| `tools/` | doc tooling (`tools/docs/{search,get,check,build,build_design}.py`) — see `tools/docs/README.md` |
-| `data/` | harvested data and cards — **git-ignored** (see `data/README.md`) |
+| `docs/implementation/` | the **normative** source: spec (`spec/edition.md` + `spec/sections/`), records (`records/{req,dec,q,nfr,sr}`), protocols `20`–`39`, plans, dispatch orders, index |
+| `docs/design/` | generated for humans: six area tours, annexes, `research/` (95 reports `2-R1…2-R95`) |
+| `docs/archive/` | frozen pre-reorg tree: older spec editions (v0.1 … v3.7.1) — provenance only |
+| `crates/` | the Cargo workspace (M0 onward) |
+| `benches/` | measurement harnesses and results (M0 cold start, M1 write path) |
+| `harvest/` `eval/` `schemas/` | dataset harness, model measurement harness, data contracts |
+| `site/` | the GitHub Pages landing page (deployed by `.github/workflows/pages.yml`) |
+| `tools/` | doc tooling (`tools/docs/{search,get,check,build,build_design}.py`) |
+| `data/` | harvested data and cards — **git-ignored** |
 
-## Start here
+## Documentation
 
 | Document | What it is |
 |---|---|
+| **[Site](https://tmaone.github.io/codex-engine/)** | the one-page overview |
 | **[docs/implementation/index/INDEX.md](docs/implementation/index/INDEX.md)** | the one-screen index: chapters, section chunks, record counts; start every doc query here |
-| **[docs/implementation/spec/edition.md](docs/implementation/spec/edition.md)** | the specification, consolidated edition of **v3.13 + SR-11** — 36 chapters and annexes |
-| [docs/implementation/plans/M0-DoR.md](docs/implementation/plans/M0-DoR.md) | the M0 Definition of Ready — scope, crates, dependencies, exit criteria |
+| **[docs/implementation/spec/edition.md](docs/implementation/spec/edition.md)** | the specification, consolidated edition of **v3.13 + SR-12** — 36 chapters and annexes |
 | [docs/implementation/plans/NEXT-STEPS.md](docs/implementation/plans/NEXT-STEPS.md) | the ordered plan and current state |
-| [docs/implementation/plans/DEPENDENCIES.md](docs/implementation/plans/DEPENDENCIES.md) · [OPEN-ITEMS.md](docs/implementation/plans/OPEN-ITEMS.md) · [SIDE-SPRINT-language-capture.md](docs/implementation/plans/SIDE-SPRINT-language-capture.md) | library picks, open items, the deferred language-layer convergence |
-| [docs/implementation/protocols/](docs/implementation/protocols/) | protocols 20–39 (dataset, capability, seed, runtime…) |
-| [docs/design/research/INDEX.md](docs/design/research/INDEX.md) | 95 research reports `2-R1…2-R95` — incl. `2-R92` storage & index, `2-R93` seed content, `2-R95` language layer |
-| [docs/implementation/README.md](docs/implementation/README.md) · [docs/design/README.md](docs/design/README.md) | guided tours of the two document areas |
-| [docs/archive/](docs/archive/) | the pre-reorg tree, frozen (old editions, analysis rounds, source transcript) |
+| [docs/implementation/plans/DEPENDENCIES.md](docs/implementation/plans/DEPENDENCIES.md) · [OPEN-ITEMS.md](docs/implementation/plans/OPEN-ITEMS.md) | library picks and open items |
+| [docs/design/research/INDEX.md](docs/design/research/INDEX.md) | 95 research reports `2-R1…2-R95` |
+| [CHANGELOG.md](CHANGELOG.md) · [CONTRIBUTING.md](CONTRIBUTING.md) · [RELEASING.md](RELEASING.md) | milestone log, conventions, how releases work |
 
 ```bash
 python3 tools/docs/search.py "<terms>"      # ranked hits over records + spec chunks
-python3 tools/docs/get.py §7.2              # a section (or §7, R42, D141, SR-11)
+python3 tools/docs/get.py §7.2              # a section (or §7, R42, D141, SR-12)
 python3 tools/docs/get.py R1                # a requirement record
 python3 tools/docs/check.py                 # coverage: undefined ids, duplicates
 ```
@@ -65,7 +118,7 @@ Review comments are most useful **against an ID** (`R6: this should also cover e
 
 ## Roadmap
 
-Milestones are proposals; the exit criterion is the gate, not the week (spec §18).
+Milestones are proposals; the exit criterion is the gate, not the week (spec §18, Annex D).
 
 | M | Name | One line |
 |---|---|---|
@@ -77,38 +130,20 @@ Milestones are proposals; the exit criterion is the gate, not the week (spec §1
 | M3 | Semantic tier | lazy embedder, 1-bit sidecar, hybrid RRF, blue-green rebuild |
 | M4 | Agent surface | `rmcp` stdio bridge, grants, audit, confirm tokens |
 | M5 | Machine coverage | zsh/bash adapters, brew/apt/nix, shells, TUI 3-pane |
-| M5.5 | Workspace | pane tree, hosting (relay + handover), micro-panes, two bars, find modal, themes, job sheets |
-| M5.5b | Depth, pointer, fonts, themes | layer compositor + scrim, gradients, view strip, mouse, glyph tiers, font set, six themes + `theme = terminal` |
-| M5.9 | Planes, glyph grammar, themes 25 | plane model + view, env cells with chains, env discovery cards, 25-theme set |
-| M8.5 | Contract and top-down resolution | envelope, nodes, result chain, arbitration, slot resolver, TUI ghost/popup, net.* cells |
-| M8.0 | Knowledge seeds: type universe + catalogues | merged type record, recognition cell, catalogue ingest, popularity/ranking, classification, Nix sweep + option knowledge, Nix counter-offer |
-| M7.5 | Dev domain | dev/container domains, subdomain seeds, OS baselines, dev.lang toolchains, dev.files views, dev.db default set, LSP registry |
-| M7.0 | Service attachment and motion | `codex service` for launchd/systemd/OpenRC, update handoff, daemon segment, motion system |
-| M6.7 | Toolchains and grounding | toolchain grammar + lock, baseline + extensions, grounding pipeline, learning layer, artifact gc |
-| M6.5 | Intent compiler | intent parser + grounding, capability ensure, typed plan, dry-run/undo, verification, agent surface |
-| M5.7 | Journal and metrics | session steps, 8 KiB card, catalog, preamble query, find section 4, echo, glyph/border tokens, `@hist` rings, metric widgets |
 | M6 | Routines and polish | jobs as nodes, cron, reranker flag, seed, `codex-elevated` |
 
-## Repository layout
-
-```
-crates/                   Cargo workspace (M0 onward): codex-proto, codex-graph, codex-cli
-docs/
-  implementation/         normative: spec/ (edition.md, sections/), records/ (req, dec, q, nfr, sr),
-                          protocols/ (20–39), plans/, index/
-  design/                 generated for humans: 00-overview … 05-operations-and-engineering,
-                          annexes/, research/ (2-R1 … 2-R95 + INDEX.md)
-  archive/                frozen pre-reorg tree (old editions, analysis, source transcript)
-harvest/ eval/ schemas/   harnesses and data contracts
-tools/                    doc tooling (tools/docs/{search,get,check,build,build_design}.py)
-data/                     harvested data and cards — git-ignored
-```
+The remaining milestones (M5.5, M5.5b, M5.7, M5.9, M6.5, M6.7, M7.0, M7.5, M8.0, M8.5) are in
+spec Annex D; [CHANGELOG.md](CHANGELOG.md) records what closed and when.
 
 ## Contributing and commits
 
 Conventions — commit format, how a specification iteration is made, what never changes in place —
 are in [CONTRIBUTING.md](CONTRIBUTING.md). Changes to the design are versioned **files**, not edits
 to a released one; the latest edition supersedes, and prior editions live in `docs/archive/`.
+
+CI (`.github/workflows/ci.yml`) runs `fmt`, `clippy -D warnings`, `test` and `build` on
+**ubuntu-24.04 and macOS**, plus a docs job that rebuilds the generated views and fails when they
+are not committed as built.
 
 ## Licence
 
