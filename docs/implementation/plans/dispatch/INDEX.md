@@ -119,12 +119,12 @@ Next: M2 discovery and the graph (Annex D M2); SR-13 nix reader lands there; cod
 | order | title | milestone | status | commit | kanban |
 |---|---|---|---|---|---|
 | [ORD-142](ORD-142-T147-type-universe-seed.md) | T147 — `codex-ground`: seed build + merged type record, `type.*` cells, recognition, `seed@*` | M8.0 | **done — verified** (development) | `a4b3d05` | `t_a30d351f` ✓ |
-| ORD-143 | T148 — `codex-pkg`: catalogues + refresh (brew/nix/debian/arch/alpine), normalised records, offline store | M8.0 | queued | — | `t_9cdb8be6` |
+| [ORD-143](ORD-143-T148-pkg-catalogues-refresh.md) | T148 — `codex-pkg`: catalogues + refresh (brew/nix/debian/arch/alpine), normalised records, offline store | M8.0 | **dispatched → development** | — | `t_9cdb8be6` |
 | ORD-144 | T149 — popularity, ranking, pros/cons, classification, dupe-finder candidates | M8.0 | queued | — | `t_4b14b62d` |
 | ORD-145 | T150 — Nix meta sweep job (<30 s) + option knowledge + counter-offer | M8.0 | queued | — | `t_a97a5047` |
 | ORD-146 | T151 — `pkg.search` offline, `pkg.default` per host, docs | M8.0 | queued | — | `t_07c4ed45` |
 | ORD-147 | T152 — exit doc + benches + seed reproducibility | M8.0 | queued | — | `t_105d8abd` |
-| [ORD-148](ORD-148-ci-red-recall-grant-and-span-tests.md) | CI red fix — recall scope/agent-grant filter **before** the limit cut (macOS m4_exit), exact span assertions (ubuntu run_set_cli), CI `--no-fail-fast` | remediation | **dispatched → development** | — | `t_cac76281` |
+| [ORD-148](ORD-148-ci-red-recall-grant-and-span-tests.md) | CI red fix — recall scope/agent-grant filter **before** the limit cut (macOS m4_exit), exact span assertions (ubuntu run_set_cli), CI `--no-fail-fast` | remediation | **done — verified locally** (CI run queued) | `8c307aa` | `t_cac76281` ✓ |
 
 **M8.0 ordered 2026-12-30** (owner: "go for the m8") in the GPU-lease window — CPU-only, no card-description text. Schedule after it: see `plans/NEXT-STEPS.md` § Lease-window schedule.
 
