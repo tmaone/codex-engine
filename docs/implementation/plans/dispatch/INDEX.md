@@ -56,8 +56,8 @@ Next: M2 discovery and the graph (Annex D M2); SR-13 nix reader lands there; cod
 
 | order | title | milestone | status | commit | kanban |
 |---|---|---|---|---|---|
-| [ORD-119](ORD-119-T119-codex-redact.md) | T119 — `codex-redact`: SecretScrubber (P8 core) | M2 | **dispatched → development** | — | `t_eefaa2c7` |
-| ORD-120 | T120 — `codex-index`: Card, `paths.dict`, nucleo fuzzy matcher, query-shape detection | M2 | queued | — | `t_ffac6b22` |
+| [ORD-119](ORD-119-T119-codex-redact.md) | T119 — `codex-redact`: SecretScrubber (P8 core) | M2 | **done — verified** (development; push-protection amend) | `b887d25` | `t_eefaa2c7` ✓ |
+| [ORD-120](ORD-120-T120-codex-index-card-dict-fuzzy.md) | T120 — `codex-index` part 1: Card, `paths.dict`, nucleo fuzzy matcher, query-shape detection | M2 | **dispatched → development** | — | `t_ffac6b22` |
 | ORD-121 | T121 — NodeSource: env/bin/fs roots, config files via `codex-formats`, `fn.user.*` nodes | M2 | queued | — | `t_a084a6c8` |
 | ORD-122 | T122 — tantivy schema + index build + blue-green layout + `codex index rebuild|status` | M2 | queued | — | `t_0cdb09cd` |
 | ORD-123 | T123 — recall engine (fuzzy + lexical), dedupe/group, card assembly, `codex recall` CLI | M2 | queued | — | `t_1a16a225` |
