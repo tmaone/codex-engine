@@ -1,0 +1,98 @@
+# ORD-139 — T139: the upgrade handoff — prepare, drain, hand off, verify, commit/rollback, with a running job's output preserved
+
+status: queued for the development session · milestone: M7.0 · refs: M7.0-DoR D5; spec §18.5
+(updates without interruption: prepare with `codex daemon check`; drain — new write jobs get
+`RETRY` + `Retry-After: 1`, keep serving reads, wait for the ledger to empty up to the drain
+budget (default 60 s, configurable), at the budget checkpoint the running job, never cut a
+foreground job; hand off — flush the journal, replace the binary write-through-rename, the new
+daemon adopts live jobs by pid + txn id, output goes to journal files not a pipe; verify — 10 s
+to ready, 5 s to health, schema epoch not lower, failure rolls back to the previous generation;
+commit — two generations kept, rollback flips `current` back and replays the same journal);
+§18.2 (`upgrade` is a `codex service` verb); Annex D M7.0 exit: "an upgrade under a running job
+loses no output"; ORD-137 (service), ORD-138 (daemon run, socket, daemon.json)
+
+## Goal
+`codex service upgrade [--to <binary>] [--drain-timeout <s>] [--json] [--print]` performs the
+handoff of a live daemon to a new binary with the §18.5 steps, and a running job's output
+survives: no line lost, no duplicate, across either a clean drain (job finishes) or a checkpoint
+at the drain budget (the new generation resumes the job from the checkpointed seq). A failing new
+binary rolls back and the old daemon keeps serving. The minimal `work` job in this task is a
+**scaffolding seam** (M6 owns the real job ledger) — record it as such.
+
+## Scope (allowed paths)
+`crates/codex-cli/src/{daemon_cmd.rs, service_cmd.rs, cli.rs, main.rs}`, a `job.rs`/`journal.rs`
+module if split (record), `crates/codex-cli/tests/upgrade_cli.rs` (new), this order file, one
+line in `plans/NEXT-STEPS.md`, `README.md` (one paragraph). No `unsafe`; no `unwrap`/`expect` in
+library code; no network.
+
+## What to build
+
+- **A minimal job/journal seam** (to be superseded by M6): socket ops `{"op":"work","steps":K,
+  "step_ms":M}` → `{job_id, pid}`; the daemon runs the job writing K lines
+  `{"seq":n,"text":"…"}` (1..=K) to `<state>/journal/<job_id>.jsonl` (fsync per line or batched —
+  record), updating `queue_depth`/`workers` in `daemon.json`; `{"op":"work_status","job":id}` →
+  `{state: running|done|checkpointed|adopted, seq}`; `{"op":"job_output","job":id,"since":seq}` →
+  the lines after seq. Checkpointing a job = flush its journal and append a
+  `{"checkpoint":true,"seq":S}` record; the new generation resumes at S+1 (adopt by `job_id` +
+  the handoff record; a foreground job — the only kind here — is never cut, it is checkpointed
+  only at the drain budget).
+- **`codex daemon check`** (referenced by §18.5 prepare): a one-shot verb that opens the store,
+  reports the schema epoch and version as JSON, exits 0 (or an error that names what is wrong).
+  `upgrade` runs `<new binary> daemon check` first; a non-zero exit = `E_UPGRADE_CHECK`, nothing
+  touched.
+- **Handoff (`codex service upgrade`)**:
+  1. **Prepare**: `--to <binary>` (default: the current binary's neighbours? record: default =
+     the running binary unless `--to`), executable check, `daemon check`, record the previous
+     binary + generation in `<state>/upgrade.json` (`{generation, prev_binary, new_binary,
+     started_at, drain_timeout_s}`); binary replacement convention: write-through-rename (§18.5;
+     generations directory not required in M7.0 — record what is kept: the prev path + generation
+     counter; the manager's own package update path is respected).
+  2. **Drain**: the daemon enters draining: new `work` requests get `{"ok":false,
+     "code":"E_RETRY","retry_after_s":1}`; reads (`ping`, `status`, `work_status`,
+     `job_output`) keep answering; it waits for `workers == 0` up to `--drain-timeout` (default
+     60 s; tests use small values); at the budget it checkpoints the running job (flush +
+     checkpoint record, `state: "checkpointed"`) and **never** drops it.
+  3. **Hand off**: flush journal; write `<state>/handoff.json` (`{generation, from_pid,
+     to_binary, started_at, jobs: [{job_id, seq}], journal_flush_seq}`); release the lock; the
+     new binary is started under the same state dir/socket (`<to> daemon run --adopt`) — the
+     **supervisor path** (manager respawns: systemd/launchd) is what the exit criterion needs at
+     the socket level; record which path `service upgrade` takes (direct spawn is acceptable in
+     M7.0 when no manager is running; the manager path lives in the packaged flow). The new
+     daemon reads `handoff.json`, bumps the generation, adopts the checkpointed jobs, writes
+     `daemon.json`.
+  4. **Verify**: wait ≤ 10 s for the new daemon to answer `{"op":"status"}` (the socket is live),
+     then ≤ 5 s for `daemon check` health (schema epoch ≥ the old, version as reported); on
+     failure: kill the new process if alive, roll back — the previous binary is re-started (by
+     the same spawn path), `upgrade.json`/`daemon.json` record `rolled_back: true`, and
+     `service upgrade` exits non-zero with `E_UPGRADE_ROLLED_BACK` (record the code); the old
+     daemon keeps its job (resumed from its own checkpoint if it had been checkpointed).
+  5. **Commit**: `upgrade.json` `{generation: n+1, committed_at}`, `daemon.json` shows
+     `last_restart`, two generations kept (the record carries the previous binary path for the
+     next rollback); remove `handoff.json`; log the sequence.
+- **`--print`** shows the steps/commands and changes nothing; **`--json`** returns
+  `{ok, from_pid, to_pid, generation, drained: clean|checkpointed, adopted: [job ids],
+  rolled_back: bool, duration_ms}`.
+- **Tests** (`upgrade_cli.rs`, temp state/socket, spawned daemons): (a) clean drain: start
+  daemon, `work steps=3 step_ms=100`, `upgrade --to <same binary> --drain-timeout 5` → job done,
+  the 3 journal lines present exactly once, generation bumped, new pid in `daemon.json`, socket
+  answers, `--json` shape; (b) checkpoint at budget: `work steps=60 step_ms=50` (3 s),
+  `--drain-timeout 0` (or 1) → handoff `drained: "checkpointed"`, adopted by the new daemon,
+  `job_output` returns all 60 lines with `seq` 1..60, no gap, no duplicate; (c) rollback:
+  `--to` a temp executable that exits 1 on `daemon check` (or a binary that fails health —
+  use a tiny shell wrapper created in the test; no secret shapes) → the upgrade rolls back, the
+  job's output is complete, `rolled_back: true`, non-zero exit; (d) `--print` touches nothing;
+  (e) `handoff.json` cleaned after commit; (f) the lock/generation invariants across two
+  successive upgrades (generation = n+2).
+
+## Acceptance
+`cargo fmt --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo test --workspace`
+green (781 prior tests unchanged); no `unsafe`; no literal secret-shaped strings; `## ACK` /
+`## RESULT` (job/journal shapes, checkpoint format, upgrade.json/handoff.json fields, spawn path
+chosen, error codes, what is kept for rollback); commit + push `main`.
+
+Executor: the **development** session (sequential, `main`); persona per `AGENTS.md`.
+Env: host macOS arm64, cargo 1.101; repo `main` at `d25d963` (T138) — 781 tests green;
+`codex daemon run` has lock/daemon.json/socket(ping,status)/signals; `codex service` verbs exist;
+CI runs ubuntu + macOS + docs.
+
+## ACK
