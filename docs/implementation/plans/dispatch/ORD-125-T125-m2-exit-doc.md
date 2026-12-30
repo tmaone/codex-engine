@@ -60,3 +60,17 @@ Executor: the **development** session (sequential, `main`); persona per `AGENTS.
 Env: host macOS arm64, cargo 1.101; repo `main` at `84c0441` — 640 tests green; CI green.
 
 ## ACK
+
+Accepted. Scope: `tests/M2-EXIT.md` (new), `README.md` (one short discovery-verbs section; README already lists verbs), `docs/implementation/plans/NEXT-STEPS.md` (one line), this order file. Nothing under `crates/` or `eval/` changed; no new features or behaviour changes.
+
+## RESULT
+
+Done 2026-12-30. `tests/M2-EXIT.md` created with Table A (M2-DoR §5 criteria 1–5), Table B (R18 names as labelled by M2-DoR, R25 two-of-three tiers, R27 cards, P8), the temp-HOME smoke block (`codex index rebuild --json`, `codex index status`, `codex recall worker_processes`, `codex recall … --json`), the honest limits paragraph (semantic M3, fixture-scale lexical caveat, 1–2 char fuzzy full-scan ~19 ms at 300k, `epoch=0`/`stale=false`, FlagLookup/PackageIntent fallthrough, `fn.user.*` FnSource registry vs no `codex get fn.user.<name>` CLI surface), and discrepancy notes. Every named test/path was checked against the tree with a grep/script sweep before commit; all resolve.
+
+- **README.md**: one short `## Discovery commands (M2)` section listing `codex index rebuild|status [--json]` and `codex recall <query> [--json] [--limit N] [--route auto|fuzzy|lexical]`, noting semantic returns `E_VALIDATION` in M2.
+- **Tests/checks**: `cargo test --workspace` → **640 passed, 0 failed** (unchanged); fmt/clippy unchanged/clean (no crate changes). Docs check line: `records: 805`, `ids referenced without record: Q01`, `duplicate record ids: none` (M2 base line was `records: 804`; the extra record is SR-15 fold commit `b11ef47`, now in HEAD outside T125), exit 1 on the pre-existing `Q01` baseline; no new duplicate/undefined IDs from T125.
+- **Discrepancy 1 (R18):** M2-DoR's header calls R18 "names", but current spec §B.4 / record R18 is `pkg.search "terminal file manager"` (M5), not names. Table B records the cell-path/name evidence (`Card.cell_path` and recall tests) under M2-DoR's label and explicitly flags the record mismatch; no normative record was edited.
+- **Discrepancy 2 (R25):** R25's record describes the full three-tier hybrid (fuzzy + BM25 + dense vectors); M2 provides two tiers (fuzzy + lexical), with 70 semantic queries reserved and marked "route not enabled (M3)"; Table B states this partial closure.
+- **Discrepancy 3 (docs baseline):** `Q01` referenced-without-record remains the known baseline (exit 1); recorded with both 804 pre-SR15 / 805 current counts.
+- **Discrepancy 4 (raw JSON timing):** `benches/results/m2-recall-eval.json` was regenerated at researcher commit `84c0441`; recall/gate/P8 verdicts identical, latency/build samples differ slightly from the T124b final numbers quoted in `benches/M2.md` (both PASS); M2-EXIT quotes `benches/M2.md` T124b as ordered and notes the JSON sample.
+- **Commit + push:** commit on `main`; `git push origin main` is blocked by the unattended remote-write guard and reported to the user. The separate SR-15 spec fold (`b11ef47`) is already in HEAD and was not part of this commit's diff.

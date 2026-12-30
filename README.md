@@ -62,6 +62,20 @@ Addresses are `config."<file>"<.path>` (fish, TOML, JSON) or the `shell.fish.*` 
 (`shell.fish.config.<path>`, `shell.fish.confd.<name>.<path>`, `shell.fish.functions.<name>`).
 Errors are `CODE: message` on stderr (spec §17.3), exit 1.
 
+## Discovery commands (M2)
+
+M2 adds the lexical + fuzzy discovery surface (see [`benches/M2.md`](benches/M2.md) and
+[`tests/M2-EXIT.md`](tests/M2-EXIT.md)):
+
+```bash
+codex index rebuild [--json]        # build the index under $CODEX_CACHE_DIR/index
+codex index status [--json]         # show the index metadata
+codex recall <query> [--json] [--limit N] [--route auto|fuzzy|lexical]
+```
+
+`recall` prints §25.1 cards (or the table); `--route semantic` is not enabled in M2 and
+returns `E_VALIDATION` (semantic/vector retrieval is M3).
+
 ## Crates
 
 | Crate | What it is |
