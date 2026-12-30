@@ -75,8 +75,8 @@ Next: M2 discovery and the graph (Annex D M2); SR-13 nix reader lands there; cod
 |---|---|---|---|---|---|
 | [ORD-126](ORD-126-T126-codex-mcp-bridge.md) | T126 — `codex-mcp`: crate + `codex mcp` stdio (2026-07-28), `resolve`/`children`/`status`, pagination | M4 | **done — verified** (development) | `7e33b32` | `t_5b7d6db2` ✓ |
 | [ORD-127](ORD-127-T127-mcp-recall-tool.md) | T127 — MCP `recall` tool over `codex-index` | M4 | **done — verified** (development) | `2d73b43` | `t_ebd34356` ✓ |
-| [ORD-128](ORD-128-T128-agents-grants-audit.md) | T128 — agent identity + grants file, default deny, audit JSONL, `codex audit` | M4 | **dispatched → development** | — | `t_18253e5f` |
-| ORD-129 | T129 — MCP `mutate` through the gate: dry-run diff + one-shot `confirm_token` | M4 | queued | — | `t_43bb704e` |
+| [ORD-128](ORD-128-T128-agents-grants-audit.md) | T128 — agent identity + grants file, default deny, audit JSONL, `codex audit` | M4 | **done — verified** (development) | `87c7c44` | `t_18253e5f` ✓ |
+| [ORD-129](ORD-129-T129-mcp-mutate-confirm.md) | T129 — MCP `mutate` through the gate: dry-run diff + one-shot `confirm_token` | M4 | **dispatched → development** | — | `t_43bb704e` |
 | ORD-130 | T130 — MCP `exec` (allowlist, argv, caps) + `jobs list` + `status` fields | M4 | queued | — | `t_98f1cda5` |
 | ORD-131 | T131 — MCP resources + `subscriptions/listen`, `ttlMs`/`cacheScope` | M4 | queued | — | `t_94407402` |
 | ORD-132 | T132 — M4 end-to-end harness + `tests/M4-EXIT.md` | M4 | queued | — | `t_ff0a6fcb` |
