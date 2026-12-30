@@ -145,6 +145,7 @@ impl ConfigResolver {
             CellKind::Block
         };
         let mut cell = Cell::new(path.clone(), kind, value.clone());
+        let value_hash = crate::mutate::value_hash(&value);
         cell.set_facet(Facet::Value, value);
         cell.set_facet(Facet::Type, DataValue::Str(node.record.value_type.clone()));
         cell.set_facet(Facet::Kind, kind.to_value());
@@ -155,7 +156,7 @@ impl ConfigResolver {
         );
         cell.set_facet(Facet::Source, DataValue::Str(node.record.source.clone()));
         cell.set_facet(Facet::Tier, DataValue::Int(i64::from(node.record.tier)));
-        cell.set_facet(Facet::Hash, DataValue::Str(node.record.hash.clone()));
+        cell.set_facet(Facet::Hash, DataValue::Str(value_hash));
         cell.set_facet(
             Facet::Ops,
             DataValue::List(

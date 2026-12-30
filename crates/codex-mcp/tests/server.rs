@@ -343,7 +343,6 @@ fn unimplemented_tools_return_unsupported_with_wording() {
     let (_dir, home) = fish_fixture();
     let server = server_for(&home);
     for (name, wording) in [
-        ("mutate", "mutate arrives in T129"),
         ("exec", "exec arrives in T130"),
         ("jobs", "jobs arrives in T130"),
     ] {
@@ -352,6 +351,9 @@ fn unimplemented_tools_return_unsupported_with_wording() {
         assert_eq!(result.structured["code"], json!("E_UNSUPPORTED"));
         assert_eq!(result.structured["message"], json!(wording));
     }
+    let mutate_validation = server.call("mutate", &json!({}));
+    assert!(mutate_validation.is_error);
+    assert_eq!(mutate_validation.structured["code"], json!("E_VALIDATION"));
     let unknown = server.call("nope", &json!({}));
     assert!(unknown.is_error);
     assert_eq!(unknown.structured["code"], json!("E_UNSUPPORTED"));

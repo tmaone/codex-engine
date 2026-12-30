@@ -149,7 +149,7 @@ pub(crate) fn tool_definitions() -> Vec<Tool> {
         .with_annotations(read_annotations("Recall")),
         Tool::new(
             "mutate",
-            "Plan or apply a config mutation (arrives in T129; returns E_UNSUPPORTED in T126).",
+            "Plan or apply a config mutation through the write gate: dry_run returns the diff and, when confirmation is required, a one-shot confirm_token; expect_hash gives optimistic concurrency.",
             schema(json!({
                 "type": "object",
                 "properties": {
@@ -166,11 +166,31 @@ pub(crate) fn tool_definitions() -> Vec<Tool> {
         .with_title("Mutate a cell")
         .with_raw_output_schema(object_schema(
             props([
+                ("ok", json!({"type": "boolean"})),
                 ("path", json!({"type": "string"})),
+                ("op", json!({"type": "string"})),
+                ("base_hash", json!({"type": "string"})),
+                ("new_hash", json!({"type": "string"})),
+                ("patch_hash", json!({"type": "string"})),
+                ("plan", json!({"type": "array", "items": {"type": "string"}})),
+                ("confirm_token", json!({"type": "string"})),
+                ("expires_in_s", json!({"type": "integer"})),
+                ("committed", json!({"type": "boolean"})),
                 ("dry_run", json!({"type": "boolean"})),
-                ("result", json!({})),
+                ("needs_confirm", json!({"type": "boolean"})),
+                ("warnings", json!({"type": "array", "items": {"type": "string"}})),
+                ("ttlMs", json!({"type": "integer"})),
+                ("cacheScope", json!({"type": "string"})),
             ]),
-            &["path", "dry_run"],
+            &[
+                "ok",
+                "path",
+                "op",
+                "base_hash",
+                "committed",
+                "ttlMs",
+                "cacheScope",
+            ],
         ))
         .with_annotations(write_annotations("Mutate a cell", false)),
         Tool::new(

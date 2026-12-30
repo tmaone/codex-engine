@@ -227,7 +227,7 @@ pub fn append_record(
     Ok(record)
 }
 
-/// Build and append a record with the current timestamp.
+/// Build and append a record with the current timestamp and null base/new hashes.
 #[allow(clippy::too_many_arguments)]
 pub fn append_call(
     state_root: &Path,
@@ -239,13 +239,41 @@ pub fn append_call(
     duration_ms: u64,
     warnings: Vec<String>,
 ) -> Result<AuditRecord, CodexError> {
+    append_call_full(
+        state_root,
+        agent,
+        op,
+        path,
+        None,
+        None,
+        result,
+        code,
+        duration_ms,
+        warnings,
+    )
+}
+
+/// Build and append a record carrying base/new value hashes (for `mutate` and other writes).
+#[allow(clippy::too_many_arguments)]
+pub fn append_call_full(
+    state_root: &Path,
+    agent: &str,
+    op: &str,
+    path: Option<String>,
+    base_hash: Option<String>,
+    new_hash: Option<String>,
+    result: &str,
+    code: Option<String>,
+    duration_ms: u64,
+    warnings: Vec<String>,
+) -> Result<AuditRecord, CodexError> {
     let record = AuditRecord {
         ts: format_rfc3339_utc(SystemTime::now()),
         agent: agent.to_string(),
         op: op.to_string(),
         path,
-        base_hash: None,
-        new_hash: None,
+        base_hash,
+        new_hash,
         result: result.to_string(),
         code,
         duration_ms,

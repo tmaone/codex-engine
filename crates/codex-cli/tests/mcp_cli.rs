@@ -330,14 +330,13 @@ fn stdio_malformed_request_is_handled_without_panicking() {
 fn stdio_unsupported_tool_call_is_a_tool_error() {
     let fixture = Fixture::new();
     let token = fixture.install_agent("hermes", &[&fixture.fish_dir], true, &[]);
-    let path = fixture.cell("EDITOR");
     let output = run_lines(
         &fixture,
         &["mcp"],
         &[token_request(
             4,
             "tools/call",
-            json!({"name": "mutate", "arguments": {"path": path, "op": "set"}}),
+            json!({"name": "jobs", "arguments": {}}),
             Some(&token),
             None,
         )],
@@ -356,7 +355,7 @@ fn stdio_unsupported_tool_call_is_a_tool_error() {
     );
     assert_eq!(
         response["result"]["structuredContent"]["message"],
-        json!("mutate arrives in T129")
+        json!("jobs arrives in T130")
     );
 }
 
@@ -412,4 +411,91 @@ fn stdio_recall_round_trip_uses_temp_cache_dir() {
     assert!(text.contains("cell_path"));
     assert!(text.contains("result(s), route:"));
     assert!(text.contains("ttlMs 5000, scope private"));
+}
+
+#[test]
+fn stdio_mutate_dry_run_token_commit_and_audit_verify() {
+    let fixture = Fixture::new();
+    let token = fixture.install_agent("hermes", &[&fixture.fish_dir], true, &[]);
+    let path = fixture.cell("EDITOR");
+
+    let dry_output = run_lines(
+        &fixture,
+        &["mcp"],
+        &[token_request(
+            6,
+            "tools/call",
+            json!({"name": "mutate", "arguments": {
+                "path": path, "op": "set", "value": ["nvim"], "dry_run": true
+            }}),
+            Some(&token),
+            None,
+        )],
+    );
+    assert!(
+        dry_output.status.success(),
+        "stderr: {}",
+        String::from_utf8_lossy(&dry_output.stderr)
+    );
+    let dry_responses = lines_of(&dry_output);
+    let dry = dry_responses.first().expect("dry response");
+    assert_eq!(dry["result"]["isError"], json!(false));
+    let structured = &dry["result"]["structuredContent"];
+    assert_eq!(structured["dry_run"], json!(true));
+    assert_eq!(structured["needs_confirm"], json!(true));
+    assert_eq!(structured["committed"], json!(false));
+    assert!(
+        structured["plan"]
+            .as_array()
+            .is_some_and(|plan| !plan.is_empty())
+    );
+    let confirm_token = structured["confirm_token"]
+        .as_str()
+        .expect("confirm token")
+        .to_string();
+    assert_eq!(structured["expires_in_s"], json!(600));
+    assert_eq!(
+        fs::read_to_string(&fixture.fish_config).expect("read"),
+        "set -gx EDITOR vim\nset -gx WORKER_PROCESSES 4\n"
+    );
+
+    let commit_output = run_lines(
+        &fixture,
+        &["mcp"],
+        &[token_request(
+            7,
+            "tools/call",
+            json!({"name": "mutate", "arguments": {
+                "path": path, "op": "set", "value": ["nvim"], "confirm_token": confirm_token
+            }}),
+            Some(&token),
+            None,
+        )],
+    );
+    assert!(
+        commit_output.status.success(),
+        "stderr: {}",
+        String::from_utf8_lossy(&commit_output.stderr)
+    );
+    let commit_responses = lines_of(&commit_output);
+    let commit = commit_responses.first().expect("commit response");
+    assert_eq!(commit["result"]["isError"], json!(false));
+    let committed = &commit["result"]["structuredContent"];
+    assert_eq!(committed["committed"], json!(true));
+    assert!(committed["new_hash"].as_str().is_some());
+    assert_eq!(
+        fs::read_to_string(&fixture.fish_config).expect("read"),
+        "set -gx EDITOR nvim\nset -gx WORKER_PROCESSES 4\n"
+    );
+
+    let verify = fixture
+        .command(&["audit", "--verify"])
+        .output()
+        .expect("audit verify");
+    assert!(
+        verify.status.success(),
+        "stderr: {}",
+        String::from_utf8_lossy(&verify.stderr)
+    );
+    assert_eq!(String::from_utf8_lossy(&verify.stdout).trim(), "ok");
 }

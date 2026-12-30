@@ -177,7 +177,7 @@ fn write_false_hides_mutate_and_read_only_hides_mutate_and_exec() {
     );
     let mutate = reader_server.call_as(
         "mutate",
-        &json!({"path": fixture.cell("EDITOR"), "op": "set", "value": "\"vi\""}),
+        &json!({"path": fixture.cell("EDITOR"), "op": "set", "value": ["vi"]}),
         Some(&reader_token),
     );
     assert!(mutate.is_error);
@@ -211,10 +211,10 @@ fn write_false_hides_mutate_and_read_only_hides_mutate_and_exec() {
     );
     let unsupported = writer_server.call_as(
         "mutate",
-        &json!({"path": fixture.cell("EDITOR"), "op": "set", "value": "\"vi\""}),
+        &json!({"path": fixture.cell("EDITOR"), "op": "set", "value": ["vi"]}),
         Some(&writer_token),
     );
-    assert_eq!(code(&unsupported), "E_UNSUPPORTED");
+    assert_eq!(code(&unsupported), "E_NEEDS_CONFIRM");
     let exec_ok = writer_server.call_as(
         "exec",
         &json!({"binary": "git", "argv": []}),

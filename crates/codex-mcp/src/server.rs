@@ -10,7 +10,8 @@ use rmcp::model::Tool;
 use serde_json::{Map, Value, json};
 
 use crate::agents::{Identity, resolve_identity};
-use crate::audit::append_call;
+use crate::audit::append_call_full;
+use crate::mutate;
 use crate::pagination::{CURSOR_VERSION, CursorPayload};
 use crate::session::Session;
 use crate::tools::tool_definitions;
@@ -81,46 +82,53 @@ pub struct ToolResult {
 }
 
 #[derive(Debug, Clone)]
-struct ToolError {
-    code: ErrorCode,
-    message: String,
-    hint: Option<String>,
+pub(crate) struct ToolError {
+    pub(crate) code: ErrorCode,
+    pub(crate) message: String,
+    pub(crate) hint: Option<String>,
+    pub(crate) extra: Box<Map<String, Value>>,
 }
 
 impl ToolError {
-    fn validation(message: impl Into<String>) -> Self {
+    pub(crate) fn coded(code: ErrorCode, message: impl Into<String>, hint: Option<String>) -> Self {
         Self {
-            code: ErrorCode::Validation,
-            message: message.into(),
-            hint: None,
-        }
-    }
-
-    fn unsupported(message: impl Into<String>) -> Self {
-        Self {
-            code: ErrorCode::Unsupported,
-            message: message.into(),
-            hint: Some("not enabled in this milestone".to_string()),
-        }
-    }
-
-    fn grant_denied(message: impl Into<String>, hint: Option<String>) -> Self {
-        Self {
-            code: ErrorCode::GrantDenied,
+            code,
             message: message.into(),
             hint,
+            extra: Box::new(Map::new()),
         }
     }
 
-    fn stale_cursor() -> Self {
-        Self {
-            code: ErrorCode::StaleCursor,
-            message: "stale cursor: the directory changed since this page was issued".to_string(),
-            hint: Some("restart children without the cursor".to_string()),
-        }
+    pub(crate) fn validation(message: impl Into<String>) -> Self {
+        Self::coded(ErrorCode::Validation, message, None)
     }
 
-    fn from_codex(error: CodexError) -> Self {
+    pub(crate) fn unsupported(message: impl Into<String>) -> Self {
+        Self::coded(
+            ErrorCode::Unsupported,
+            message,
+            Some("not enabled in this milestone".to_string()),
+        )
+    }
+
+    pub(crate) fn grant_denied(message: impl Into<String>, hint: Option<String>) -> Self {
+        Self::coded(ErrorCode::GrantDenied, message, hint)
+    }
+
+    pub(crate) fn with_extra(mut self, key: impl Into<String>, value: Value) -> Self {
+        self.extra.insert(key.into(), value);
+        self
+    }
+
+    pub(crate) fn stale_cursor() -> Self {
+        Self::coded(
+            ErrorCode::StaleCursor,
+            "stale cursor: the directory changed since this page was issued",
+            Some("restart children without the cursor".to_string()),
+        )
+    }
+
+    pub(crate) fn from_codex(error: CodexError) -> Self {
         let payload = error.to_payload();
         let hint = payload.hint.clone().or_else(|| {
             if payload.candidates.is_empty() {
@@ -129,14 +137,10 @@ impl ToolError {
                 Some(format!("candidates: {}", payload.candidates.join(", ")))
             }
         });
-        Self {
-            code: payload.code,
-            message: payload.message,
-            hint,
-        }
+        Self::coded(payload.code, payload.message, hint)
     }
 
-    fn into_result(self) -> ToolResult {
+    pub(crate) fn into_result(self) -> ToolResult {
         let mut object = Map::new();
         object.insert(
             "code".to_string(),
@@ -146,9 +150,23 @@ impl ToolError {
         if let Some(hint) = &self.hint {
             object.insert("hint".to_string(), Value::String(hint.clone()));
         }
+        for (key, value) in self.extra.iter() {
+            if !matches!(key.as_str(), "code" | "message" | "hint") {
+                object.insert(key.clone(), value.clone());
+            }
+        }
         let mut text = format!("{}: {}", self.code.as_str(), self.message);
         if let Some(hint) = &self.hint {
             text.push_str(&format!("\nhint: {hint}"));
+        }
+        for (key, value) in self.extra.iter() {
+            if !matches!(key.as_str(), "code" | "message" | "hint") {
+                let rendered = match value {
+                    Value::String(s) => s.clone(),
+                    other => other.to_string(),
+                };
+                text.push_str(&format!("\n{key}: {rendered}"));
+            }
         }
         ToolResult {
             structured: Value::Object(object),
@@ -159,7 +177,7 @@ impl ToolError {
 }
 
 impl ToolResult {
-    fn ok(structured: Value, text: String) -> Self {
+    pub(crate) fn ok(structured: Value, text: String) -> Self {
         Self {
             structured,
             text,
@@ -173,12 +191,32 @@ impl ToolResult {
 pub struct Server {
     session: Session,
     options: ServerOptions,
+    clock_unix: Option<i64>,
 }
 
 impl Server {
     /// Build a server over an existing session.
     pub fn new(session: Session, options: ServerOptions) -> Self {
-        Self { session, options }
+        Self {
+            session,
+            options,
+            clock_unix: None,
+        }
+    }
+
+    /// Fix the clock (Unix seconds) for deterministic confirm-token expiry tests.
+    pub fn with_now_unix(mut self, now_unix: i64) -> Self {
+        self.clock_unix = Some(now_unix);
+        self
+    }
+
+    pub(crate) fn now_unix(&self) -> i64 {
+        self.clock_unix.unwrap_or_else(|| {
+            std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .map(|duration| i64::try_from(duration.as_secs()).unwrap_or(i64::MAX))
+                .unwrap_or(0)
+        })
     }
 
     /// Build a server from the process environment (`codex mcp`).
@@ -314,19 +352,50 @@ impl Server {
                     .and_then(Value::as_str)
                     .map(str::to_string),
             )
+        } else if result
+            .structured
+            .get("dry_run")
+            .and_then(Value::as_bool)
+            .unwrap_or(false)
+        {
+            ("dry_run", None)
         } else {
             ("ok", None)
         };
+        let base_hash = result
+            .structured
+            .get("base_hash")
+            .and_then(Value::as_str)
+            .map(str::to_string);
+        let new_hash = result
+            .structured
+            .get("new_hash")
+            .and_then(Value::as_str)
+            .map(str::to_string);
+        let warnings: Vec<String> = result
+            .structured
+            .get("warnings")
+            .and_then(Value::as_array)
+            .map(|items| {
+                items
+                    .iter()
+                    .filter_map(Value::as_str)
+                    .map(str::to_string)
+                    .collect()
+            })
+            .unwrap_or_default();
         let duration_ms = u64::try_from(start.elapsed().as_millis()).unwrap_or(u64::MAX);
-        let _ = append_call(
+        let _ = append_call_full(
             &self.session.state_root(),
             agent,
             name,
             path,
+            base_hash,
+            new_hash,
             outcome,
             code,
             duration_ms,
-            Vec::new(),
+            warnings,
         );
     }
 
@@ -355,12 +424,8 @@ impl Server {
                 return Err(self.denied(identity, "exec access is not granted"));
             }
         }
-        if (name == "mutate" || name == "exec") && identity.operator {
-            return Err(ToolError::unsupported(if name == "mutate" {
-                "mutate arrives in T129"
-            } else {
-                "exec arrives in T130"
-            }));
+        if name == "exec" && identity.operator {
+            return Err(ToolError::unsupported("exec arrives in T130"));
         }
         let args = arguments
             .as_object()
@@ -453,19 +518,7 @@ impl Server {
         args: &Map<String, Value>,
         identity: &Identity,
     ) -> Result<ToolResult, ToolError> {
-        let path_text = required_str(args, "path")?;
-        let path = self
-            .session
-            .resolve_input_path(path_text)
-            .map_err(ToolError::from_codex)?;
-        if !identity.operator && !identity.cell_path_allowed(&path.to_string(), self.session.home())
-        {
-            return Err(self.denied(
-                identity,
-                &format!("write access to `{path}` is not granted"),
-            ));
-        }
-        Err(ToolError::unsupported("mutate arrives in T129"))
+        mutate::execute(&self.session, identity, args, self.now_unix())
     }
 
     fn call_exec(

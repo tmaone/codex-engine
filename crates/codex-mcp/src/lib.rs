@@ -14,6 +14,7 @@ mod agents;
 pub mod audit;
 mod config;
 mod fn_resolver;
+mod mutate;
 mod pagination;
 mod protocol;
 mod server;
