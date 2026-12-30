@@ -1,6 +1,6 @@
 # M4 — Agent surface: Definition of Ready
 
-**Milestone:** M4 (Annex D, Ring 1 — closes v1.0) · **Weeks:** 2 · **Closes:** R19, R21, G2 · **Depends on:** M0, M1, M1.5, M2 (all closed) · **Spec:** §17.1–17.5 (MCP surface, envelope, pagination, resources/subscriptions), §19.2 (agent identity and grants), §19.6 (audit, hash chain), §24 (write gate), §25.1 (cards), §29.1 (one binary: `codex mcp`) · **Orders:** ORD-126 … ORD-132 (T126–T132)
+**Milestone:** M4 (Annex D, Ring 1 — closes the M0–M4 chain; M8.5 remains) · **Weeks:** 2 · **Closes:** R19, R21, G2 · **Depends on:** M0, M1, M1.5, M2 (all closed) · **Spec:** §17.1–17.5 (MCP surface, envelope, pagination, resources/subscriptions), §19.2 (agent identity and grants), §19.6 (audit, hash chain), §24 (write gate), §25.1 (cards), §29.1 (one binary: `codex mcp`) · **Orders:** ORD-126 … ORD-132 (T126–T132)
 
 ## 1. Outcome
 

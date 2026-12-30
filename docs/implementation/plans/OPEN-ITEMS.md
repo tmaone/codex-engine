@@ -114,6 +114,15 @@ Everything else (CR-001/002/003/005/006) is closed (definition); R2B-001/R2B-002
 
 - **`codex-index` `tests/index.rs::planted_secret_is_not_searchable_or_stored`** — one unexplained failure in the first T130 verification run (2026-12-30), never reproduced in 8 subsequent runs (3 consecutive full `cargo test --workspace` + 5 targeted); the panic message was not captured. **Second observation** (T131 verification, same day): one `cargo test --workspace` run printed 2 `FAILED` lines (one failed test + its `test result: FAILED`), test name not captured; 4 further full workspace runs and 15 targeted `codex-index --test index` runs were green. If it recurs, capture the message before anything is changed (do not "fix" it blind).
 
+## Carried from M4 (M4-RESULTS.md)
+
+- **`jobs run` / scheduler** — M6 (`jobs` tool lists only).
+- **Semantic recall** (`mode: "semantic"` refused; `status.semantic = null`) — M3.
+- **Elicitation form** — the structured `E_NEEDS_CONFIRM` payload is the recorded form; add protocol elicitation if a client needs it.
+- **Confirm-token files expire only** — a sweeper when the daemon exists (M7.0/M9.0).
+- **`E_EXEC_FAILED`** — MCP-level string code, not in `codex-proto` §17.3; register if it goes on the wire.
+- **Network peers as agents** (`network = false` parsed, unused) — M9.0.
+
 ## Side sprint (deferred)
 
 - **Language-layer convergence** — see `SIDE-SPRINT-language-capture.md` (S1–S7: darwin capture, gentoo/nixos, upstream-only languages, package gaps, dev recapture, seed rebuild). Pending GPU/CPU headroom; VMs stopped.

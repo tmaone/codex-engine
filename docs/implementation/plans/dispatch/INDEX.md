@@ -69,7 +69,7 @@ Next: M2 discovery and the graph (Annex D M2); SR-13 nix reader lands there; cod
 
 **M2 started 2026-12-30** — DoR `M2-DoR.md` (D1–D8 fixed; pre-stated gates: fuzzy recall@10 ≥ 0.95 / recall@5 ≥ 0.85 / MRR ≥ 0.65; lexical recall@10 ≥ 0.90 / recall@5 ≥ 0.80 / MRR ≥ 0.60; Annex I latency rows).
 
-## M4 — Agent surface (DoR: `M4-DoR.md`; closes Ring 1 / v1.0)
+## M4 — Agent surface (DoR: `M4-DoR.md`; closes the M0–M4 chain of Ring 1 — M8.5 remains)
 
 | order | title | milestone | status | commit | kanban |
 |---|---|---|---|---|---|
@@ -79,7 +79,9 @@ Next: M2 discovery and the graph (Annex D M2); SR-13 nix reader lands there; cod
 | [ORD-129](ORD-129-T129-mcp-mutate-confirm.md) | T129 — MCP `mutate` through the gate: dry-run diff + one-shot `confirm_token` | M4 | **done — verified** (development) | `3180818` | `t_43bb704e` ✓ |
 | [ORD-130](ORD-130-T130-mcp-exec-jobs-status.md) | T130 — MCP `exec` (allowlist, argv, caps) + `jobs list` + `status` fields | M4 | **done — verified** (development) | `4a10375` | `t_98f1cda5` ✓ |
 | [ORD-131](ORD-131-T131-mcp-resources-subscriptions.md) | T131 — MCP resources + `subscriptions/listen`, `ttlMs`/`cacheScope` | M4 | **done — verified** (development) | `4e53f7a` | `t_94407402` ✓ |
-| [ORD-132](ORD-132-T132-m4-exit-harness.md) | T132 — M4 end-to-end harness + `tests/M4-EXIT.md` | M4 | **dispatched → development** | — | `t_ff0a6fcb` |
+| [ORD-132](ORD-132-T132-m4-exit-harness.md) | T132 — M4 end-to-end harness + `tests/M4-EXIT.md` | M4 | **done — verified** (development) | `33eeacb` | `t_ff0a6fcb` ✓ |
+
+**M4 closed 2026-12-30** — research sign-off `M4-RESULTS.md`; records D251–D257 folded; 701 tests; exit checklist `tests/M4-EXIT.md`; harness `m4_exit.rs`. The M0–M4 chain of Ring 1 is complete; **M8.5 is the remaining Ring 1 milestone**. Next: M2.5 (ordered), then M7.0; M3 when the GPU is free.
 
 **M4 ordered 2026-12-30** — DoR `M4-DoR.md` (D1–D10). CPU-only; no GPU/card dependency.
 

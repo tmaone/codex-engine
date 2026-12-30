@@ -1,0 +1,11 @@
+---
+id: "D254"
+type: "dec"
+title: "M4 mutate through the write gate: base_hash = BLAKE3(canonical JSON of the cell value), patch_hash = BLAKE3({path,op,base_hash,new_hash,replacement,result_hash}); state-backed one-shot confirm token (<state>/confirm/<token>.json, ≤10 min); E_NEEDS_CONFIRM payload; expect_hash E_CONFLICT; rollback = previous state of last commit"
+status: "agreed"
+defined_in: "§17.2"
+reason: "M4-RESULTS.md (ORD-129)"
+refs: ["17.2", "19.2", "24", "24.5", "24.6"]
+---
+
+`codex-mcp::mutate` sits on the public `codex-write` API (`plan_write`, `commit_plan`, `rollback_cell`, `rollback_cell_intent`, `adapter_for`, `PlanOptions`), no CLI seam. `set` → `Op::Set`, `append` scalar → `SetAppend` (one item) / list → items in order, `remove` → `SetRemove`, `rollback` (no value) → `rollback_cell(target, 1)` restoring the previous state of the last commit for that cell; comments intact via the fish adapter; one re-plan on `E_CONFLICT`. `base_hash` = full 64-hex BLAKE3 of the canonical JSON of the cell's current `DataValue` (not the file hash); `patch_hash` = BLAKE3 of canonical JSON `{path, op, base_hash, new_hash, replacement, result_hash}`. `dry_run: true` returns the plan + hashes + (when confirm-required) a `confirm_token`, writes nothing. Token = state-backed `<state>/confirm/<token>.json` (0700/0600) `{version, id, agent_id, path, base_hash, patch_hash, created_at, expires_at}`, expiry ≤ 10 min, one-shot, consumed on commit; verified: agent, path, base still current (else `E_CONFLICT`), patch_hash equals the recomputed plan (a different value/op invalidates), not expired, unused; unknown token refused. Confirm-required without token → `E_NEEDS_CONFIRM` with structured form payload (`path, op, base_hash, patch_hash, expires_in_s`) + hint to `dry_run` first, nothing written. `expect_hash` mismatch → `E_CONFLICT` (both hashes named) no write. Grants: inside roots commits when `confirm=never`; `always` confirms inside too; `outside_roots` outside → needs-confirm; `never` outside → `E_GRANT_DENIED`. Audit records `base_hash`/`new_hash`, `result = dry_run|ok|error`, the token id.
