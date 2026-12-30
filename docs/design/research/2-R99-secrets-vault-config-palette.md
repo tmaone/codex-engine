@@ -174,11 +174,22 @@ codex config schema [section] [--json]        # prints JSON schema for section
 1. **Recovery mnemonic: 12 words** (128-bit entropy) — accepted as sufficient.
 2. **No secrets-only daemon.** The secrets vault is held **decrypted in memory by the codex
    daemon** (the M7.0 daemon, socket `<state>/run/daemon.sock`) — its lifetime is the daemon's
-   lifetime ("auto live and auto die"): unlocked when the daemon starts (password prompt at daemon
-   start, or an explicit unlock), zeroized when the daemon stops. Runtime consumers (HF_TOKEN,
-   GITHUB_TOKEN → env for `hf_hub`/`octocrab`/`reqwest`) are served automatically. The **user
-   password is required only for deliberate reveal/inspect** — `codex secret get|list --reveal|
-   export|import` prompt interactively (a conscious decision to inspect what is set or extract).
+   lifetime ("auto live and auto die"): unlocked when the daemon starts, zeroized when the daemon
+   stops. Runtime consumers (HF_TOKEN, GITHUB_TOKEN → env for `hf_hub`/`octocrab`/`reqwest`) are
+   served automatically. The **user password is required only for deliberate reveal/inspect** —
+   `codex secret get|list --reveal|export|import` prompt interactively (a conscious decision to
+   inspect what is set or extract).
+2a. **Auto-unlock path (owner-confirmed 2026-12-30):** the vault carries a third wrapped DEK —
+   `autounlock_wrapped_dek`, wrapped by a random 32-byte **auto-unlock key** kept in the **OS
+   credential store** (macOS login Keychain generic-password item `dev.codex.engine.vault` with
+   an ACL limited to the codex binary; Linux Secret Service via `keyring`). The daemon asks the
+   OS store at start (no prompt, no env, no plist — the launchd unit is a user LaunchAgent that
+   runs after login, so the login Keychain is unlocked by the login password). **Fallback chain:**
+   OS store → tty password prompt (`codex daemon start` / `codex secret unlock`) →
+   `CODEX_SECRET_PASSWORD` (ephemeral / CI only) → vault locked, clear error
+   ("run `codex secret unlock`"). `codex secret unlock [--remember]` / `codex secret forget`
+   manage the keychain item; `rotate-password` re-wraps only the password KEK. The plist /
+   env-var storage is rejected (0644 plist, `launchctl print` exposes env, backups copy it).
 3. **Export formats: both age and SOPS/YAML**, user picks with `--format age|sops|json`; SOPS+YAML
    is included because GitOps may start sooner than later (after the first release).
 4. Daemon TTL: not applicable — lifetime = daemon lifetime (no separate TTL knob).

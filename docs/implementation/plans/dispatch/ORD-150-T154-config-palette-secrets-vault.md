@@ -59,6 +59,7 @@ secret-shaped strings in tests/fixtures (assemble at runtime).
 - **Format (JSON, version 1)**:
   `{version, created_at, kdf:"argon2id", kdf_params:{m:65536,t:3,p:4,salt},
   password_wrapped_dek, recovery_wrapped_dek, recovery_salt,
+  autounlock_wrapped_dek (optional), 
   entries:{<name>:{ciphertext,nonce,created_at,updated_at,kind?,note?}}}`.
   - DEK: 32 random bytes (CSPRNG), generated at `init`.
   - **Argon2id** (`m=64 MiB, t=3, p=4`) → HKDF-SHA256 → **Password KEK** wraps the DEK
@@ -77,7 +78,9 @@ secret-shaped strings in tests/fixtures (assemble at runtime).
     unlocked daemon only with `--via-daemon`); prints value or JSON with metadata.
   - `codex secret list [--json]` — keys + metadata, values **redacted**; `--reveal` requires
     password; `--json` gives the machine shape.
-  - `codex secret rm <KEY>`, `codex secret recover`, `codex secret rotate-password`.
+  - `codex secret rm <KEY>`, `codex secret recover`, `codex secret rotate-password`,
+    `codex secret unlock [--remember]` (password prompt → unwrap DEK; `--remember` stores the
+    auto-unlock key in the OS credential store), `codex secret forget` (delete the keychain item).
   - `codex secret export --format age|sops|json --output <file>` and
     `codex secret import --format … <file>`:
     - `age`: age-encrypted (X25519 recipient derived from a passphrase or an age recipient key).
@@ -86,11 +89,26 @@ secret-shaped strings in tests/fixtures (assemble at runtime).
       if present; state which in the RESULT.
     - `json`: plaintext JSON (explicitly warned, for controlled migration only).
 - **Daemon-held DEK** (owner decision): no separate secrets daemon. The **codex daemon** loads the
-  vault at start (password prompt on the starting terminal, or `CODEX_SECRET_PASSWORD` in
-  non-interactive start), keeps the DEK in memory for its **lifetime** (mlock where available,
-  zeroize on stop/drop), and serves the runtime env injection: `HF_TOKEN`, `GITHUB_TOKEN` made
-  available to the subsystems that perform network calls (`hf_hub`, `octocrab`, `reqwest`
-  clients) without landing in `config.toml`, logs, or audit output. `codex daemon stop` zeroizes.
+  vault at start, keeps the DEK in memory for its **lifetime** (mlock where available, zeroize on
+  stop/drop), and serves the runtime env injection: `HF_TOKEN`, `GITHUB_TOKEN` made available to
+  the subsystems that perform network calls (`hf_hub`, `octocrab`, `reqwest` clients) without
+  landing in `config.toml`, logs, or audit output. `codex daemon stop` zeroizes.
+- **Auto-unlock (owner-confirmed 2026-12-30):** a third wrap, `autounlock_wrapped_dek` in the
+  vault header, keyed by a random 32-byte **auto-unlock key** stored in the **OS credential
+  store** — macOS login Keychain generic-password item `dev.codex.engine.vault` with an ACL
+  limited to the codex binary (created via `security add-generic-password -T <bin>`, read via
+  `security find-generic-password -w`); Linux Secret Service via the `keyring` crate. The launchd
+  unit is a user LaunchAgent (runs after login, login Keychain unlocked), so the daemon starts
+  unattended without prompt or env. **Fallback chain:** OS store → tty password prompt
+  (`codex daemon start`, `codex secret unlock`) → `CODEX_SECRET_PASSWORD` (ephemeral/CI only) →
+  vault locked with a clear error ("vault locked — run `codex secret unlock`"); secret-dependent
+  features fail cleanly, the daemon still runs. Never store the password or key in the plist or
+  any env file (0644 plist; `launchctl print` exposes env; backups copy it).
+  `codex secret unlock [--remember]` stores/refreshes the auto-unlock key; `codex secret forget`
+  deletes the keychain item; `rotate-password` re-wraps only the password KEK (auto-unlock and
+  recovery wraps untouched); a login-password change re-encrypts Keychain items automatically.
+  New machine / import: the auto-unlock key is created on `codex secret init` or on the first
+  `codex secret unlock --remember` after import.
 - **Reveal gate**: any human-facing extraction (`get`, `list --reveal`, `export`) prompts for the
   password (deliberate consent) unless invoked with `--via-daemon` while the daemon is unlocked.
 - **Scrubber**: the existing `codex-redact` scrubber stays the single redactor (§19.5); vault
@@ -103,8 +121,10 @@ secret-shaped strings in tests/fixtures (assemble at runtime).
 - KDF params recorded and re-read (no silent weakening on reopen).
 - Perms: reading a 0644 `.secrets` is refused; create fixes umask via explicit chmod.
 - `export`/`import` round-trips for `age` and `sops`; `json` documented as plaintext.
-- Daemon: unlock at start, env injection (`HF_TOKEN`/`GITHUB_TOKEN` present for consumers),
-  zeroize on stop; restart re-prompts.
+- Daemon: unlock at start via OS credential store, env injection (`HF_TOKEN`/`GITHUB_TOKEN`
+  present for consumers), zeroize on stop; fallback to tty prompt and to `CODEX_SECRET_PASSWORD`
+  when the store is unavailable; locked-vault error path; `unlock --remember` / `forget`
+  round-trip; rotate-password leaves the auto-unlock and recovery wraps intact.
 - Config: get/set/list/edit/defaults/reset/schema; defaults omitted vs `--all`; byte-identical
   repeated output; type/enum refusal; provenance source strings; round-trip through all sections.
 - No literal secret-shaped strings in fixtures (assemble at runtime).
