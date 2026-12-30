@@ -46,6 +46,8 @@ pub const FIELD_VALUE_TYPE: &str = "value_type";
 pub const FIELD_SOURCE: &str = "source";
 /// Field name: stored 16-hex card hash.
 pub const FIELD_HASH_SHORT: &str = "hash_short";
+/// Field name: exact cell-path lookup (raw tokenizer, one token per path; T123).
+pub const FIELD_CELL_PATH_EXACT: &str = "cell_path_exact";
 /// Field name: stored description origin.
 pub const FIELD_DESC_ORIGIN: &str = "desc_origin";
 /// Field name: stored ops as a JSON array string.
@@ -54,7 +56,10 @@ pub const FIELD_OPS: &str = "ops";
 pub const FIELD_SECRET: &str = "secret";
 
 /// The schema version written to `meta.json` and checked before every search.
-pub const SCHEMA_VERSION: u32 = 1;
+///
+/// Version 2 (T123) adds the raw `cell_path_exact` lookup field; an existing version-1 cache is
+/// refused with `E_INDEX_VERSION` and must be rebuilt (`codex index rebuild`).
+pub const SCHEMA_VERSION: u32 = 2;
 
 /// The M2 chunker version written to `meta.json` (no semantic chunking yet; version 1).
 pub const CHUNKER_VERSION: u32 = 1;
@@ -74,6 +79,7 @@ pub const FIELD_NAMES: &[&str] = &[
     FIELD_EPOCH,
     FIELD_HASH,
     FIELD_CELL_PATH,
+    FIELD_CELL_PATH_EXACT,
     FIELD_VALUE_PREVIEW,
     FIELD_VALUE_TYPE,
     FIELD_SOURCE,
@@ -112,6 +118,8 @@ pub struct SchemaFields {
     pub hash: Field,
     /// `cell_path` stored string.
     pub cell_path: Field,
+    /// `cell_path_exact` raw indexed string for exact-path lookup.
+    pub cell_path_exact: Field,
     /// `value_preview` stored string.
     pub value_preview: Field,
     /// `value_type` stored string.
@@ -150,6 +158,8 @@ pub fn build_schema() -> Schema {
 
     // Stored fields to assemble a card without reading the source.
     builder.add_text_field(FIELD_CELL_PATH, STORED);
+    // Exact path lookup: raw tokenizer keeps the whole cell path as one term.
+    builder.add_text_field(FIELD_CELL_PATH_EXACT, STRING);
     builder.add_text_field(FIELD_VALUE_PREVIEW, STORED);
     builder.add_text_field(FIELD_VALUE_TYPE, STORED);
     builder.add_text_field(FIELD_SOURCE, STORED);
@@ -178,6 +188,7 @@ pub fn fields_of(schema: &TantivySchema) -> Option<SchemaFields> {
         epoch: field(FIELD_EPOCH)?,
         hash: field(FIELD_HASH)?,
         cell_path: field(FIELD_CELL_PATH)?,
+        cell_path_exact: field(FIELD_CELL_PATH_EXACT)?,
         value_preview: field(FIELD_VALUE_PREVIEW)?,
         value_type: field(FIELD_VALUE_TYPE)?,
         source: field(FIELD_SOURCE)?,
@@ -196,6 +207,7 @@ pub fn fields_of(schema: &TantivySchema) -> Option<SchemaFields> {
         (FIELD_DESC, fields.desc),
         (FIELD_SOURCE_COMMENT, fields.source_comment),
         (FIELD_PACKAGE_DESC, fields.package_desc),
+        (FIELD_CELL_PATH_EXACT, fields.cell_path_exact),
     ] {
         let entry = schema.get_field_entry(field);
         match entry.field_type() {

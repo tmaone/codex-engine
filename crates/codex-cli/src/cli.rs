@@ -1,6 +1,6 @@
 //! The command-line surface of M0: `codex get` and `codex tree` (M0-DoR D4, ORD-004).
 
-use clap::{Parser, Subcommand};
+use clap::{Parser, Subcommand, ValueEnum};
 
 /// `codex` — the Codex Engine command line (M0: `get`, `tree`; M1: `set`, `rollback`).
 #[derive(Debug, Parser)]
@@ -144,6 +144,34 @@ command run)."
         #[command(subcommand)]
         command: IndexCommand,
     },
+    /// Search the discovery index (fuzzy + lexical; semantic is M3)
+    Recall {
+        /// The query text (cell path, name-ish word, typo or natural-language phrase)
+        #[arg(allow_hyphen_values = true)]
+        query: String,
+        /// Print the §25.1 cards array as JSON instead of the table
+        #[arg(long)]
+        json: bool,
+        /// Maximum number of cards to return
+        #[arg(long, default_value_t = 10)]
+        limit: usize,
+        /// Routing override: auto, fuzzy, lexical (semantic is not enabled in M2)
+        #[arg(long, value_enum, default_value_t = RecallRouteArg::Auto)]
+        route: RecallRouteArg,
+    },
+}
+
+/// The CLI route selector, including `semantic` so it can return the M2 `E_VALIDATION`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, ValueEnum)]
+pub(crate) enum RecallRouteArg {
+    /// Classify the query by shape and route automatically
+    Auto,
+    /// Dictionary/nucleo fuzzy only
+    Fuzzy,
+    /// Tantivy BM25 lexical only
+    Lexical,
+    /// Semantic route (not enabled until M3)
+    Semantic,
 }
 
 /// Subcommands of `codex index`.

@@ -14,11 +14,13 @@
 //! - [`IndexLayout`] / [`IndexMeta`] / [`IndexCounts`] — the cache layout and `meta.json`
 //!   (§25.4, M2-DoR D7);
 //! - [`build_index`] — the blue-green lexical index build (tantivy 0.27 schema in [`schema`]);
-//! - [`lexical_search`] — the minimal T122 lexical seam (query parser boosts + top-k cards).
+//! - [`lexical_search`] — the minimal T122 lexical seam (query parser boosts + top-k cards);
+//! - [`recall`] / [`RecallOptions`] / [`RecallResult`] / [`card_for_path`] — the T123 recall
+//!   router (literal path, fuzzy, lexical; merge; file collapse; hints) and `codex recall`.
 //!
-//! T123 adds the full recall router and CLI; the semantic tier, vectors, RRF and reranking are
-//! M3. Every index chunk passes through the `codex-redact` `SecretScrubber` before tokenisation
-//! (P8; T122/T124).
+//! The semantic tier, vectors, RRF and reranking are M3; the evaluation set is T124. Every index
+//! chunk passes through the `codex-redact` `SecretScrubber` before tokenisation (P8;
+//! T122/T124).
 
 #![deny(missing_docs)]
 
@@ -32,6 +34,7 @@ pub mod layout;
 pub mod lexical;
 pub mod node;
 pub mod query;
+pub mod recall;
 pub mod schema;
 pub mod simple;
 mod value_util;
@@ -55,6 +58,10 @@ pub use node::{
     cap_value_text, card_hash_prefix, hash_bytes,
 };
 pub use query::{QueryShape, classify, is_path_like};
+pub use recall::{
+    COLLAPSE_THRESHOLD, DEFAULT_LIMIT, DEFAULT_RECALL_LIMIT, RECALL_PREVIEW_MAX_CHARS,
+    RecallOptions, RecallResult, RecallRoute, RouteTaken, card_for_path, hint_for, recall,
+};
 pub use schema::{
     CHUNKER_VERSION, SCHEMA_VERSION, SchemaFields, build_schema, fields_of, schema_matches,
 };

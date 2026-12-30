@@ -24,6 +24,7 @@ mod fn_cmd;
 mod get;
 mod index_cmd;
 mod literal;
+mod recall_cmd;
 mod render;
 mod run;
 mod tree;
@@ -35,7 +36,6 @@ use std::process::ExitCode;
 use clap::Parser;
 
 use crate::cli::{Cli, Command, FnCommand, IndexCommand};
-
 fn main() -> ExitCode {
     let cli = Cli::parse();
     let result = match cli.command {
@@ -80,6 +80,12 @@ fn main() -> ExitCode {
             IndexCommand::Rebuild { json } => index_cmd::run_rebuild(json),
             IndexCommand::Status { json } => index_cmd::run_status(json),
         },
+        Command::Recall {
+            query,
+            json,
+            limit,
+            route,
+        } => recall_cmd::run(&query, json, limit, route),
     };
     match result {
         Ok(output) => {

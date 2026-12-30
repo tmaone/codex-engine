@@ -210,6 +210,7 @@ pub(crate) fn document_for(
     document.add_text(fields.hash, &hash);
 
     document.add_text(fields.cell_path, &cell_path);
+    document.add_text(fields.cell_path_exact, &cell_path);
     document.add_text(fields.value_preview, &value_preview);
     document.add_text(fields.value_type, &value_type);
     document.add_text(fields.source, &source);

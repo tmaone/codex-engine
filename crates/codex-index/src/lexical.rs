@@ -30,6 +30,15 @@ pub const BOOST_SOURCE_COMMENT: f32 = 0.25;
 /// Boost for a package-description match (empty in M2).
 pub const BOOST_PACKAGE_DESC: f32 = 0.25;
 
+/// A lexical-stage hit with its tantivy BM25 score (used by the T123 recall merge).
+#[derive(Debug, Clone, PartialEq)]
+pub(crate) struct LexicalHit {
+    /// The card assembled from the stored fields (T122 projection; rank 1-based).
+    pub card: Card,
+    /// The tantivy BM25F score.
+    pub score: f32,
+}
+
 /// Run a minimal lexical query against the index at `layout`.
 ///
 /// * absent index → `E_NOT_FOUND` with the `codex index rebuild` hint;
@@ -43,6 +52,18 @@ pub fn lexical_search(
     query: &str,
     limit: usize,
 ) -> Result<Vec<Card>, CodexError> {
+    Ok(lexical_search_scored(layout, query, limit)?
+        .into_iter()
+        .map(|hit| hit.card)
+        .collect())
+}
+
+/// The scored form of [`lexical_search`] used by the T123 recall engine.
+pub(crate) fn lexical_search_scored(
+    layout: &IndexLayout,
+    query: &str,
+    limit: usize,
+) -> Result<Vec<LexicalHit>, CodexError> {
     let _meta = layout.load_meta_checked()?;
     if query.trim().is_empty() || limit == 0 {
         return Ok(Vec::new());
@@ -95,8 +116,8 @@ pub fn lexical_search(
     let top = searcher
         .search(&parsed, &TopDocs::with_limit(limit).order_by_score())
         .map_err(|error| index_error(format!("lexical search failed: {error}")))?;
-    let mut cards = Vec::with_capacity(top.len());
-    for (index, (_score, address)) in top.into_iter().enumerate() {
+    let mut hits = Vec::with_capacity(top.len());
+    for (index, (score, address)) in top.into_iter().enumerate() {
         let document: TantivyDocument = searcher
             .doc(address)
             .map_err(|error| index_error(format!("cannot read a stored document: {error}")))?;
@@ -104,26 +125,29 @@ pub fn lexical_search(
         let ops: Vec<String> = serde_json::from_str(&ops_json).unwrap_or_default();
         let tier = stored_u64(&document, fields.tier).min(u64::from(u8::MAX)) as u8;
         let epoch = stored_u64(&document, fields.epoch);
-        cards.push(Card {
-            rank: (index + 1) as u32,
-            match_kind: MatchKind::Lexical,
-            cell_path: stored_text(&document, fields.cell_path),
-            tier,
-            kind: stored_text(&document, fields.kind),
-            value_preview: stored_text(&document, fields.value_preview),
-            value_type: stored_text(&document, fields.value_type),
-            source: stored_text(&document, fields.source),
-            hash: stored_text(&document, fields.hash_short),
-            desc: stored_text(&document, fields.desc),
-            desc_origin: stored_text(&document, fields.desc_origin),
-            ops,
-            hint: String::new(),
-            stale: false,
-            epoch,
-            more: None,
+        hits.push(LexicalHit {
+            score,
+            card: Card {
+                rank: (index + 1) as u32,
+                match_kind: MatchKind::Lexical,
+                cell_path: stored_text(&document, fields.cell_path),
+                tier,
+                kind: stored_text(&document, fields.kind),
+                value_preview: stored_text(&document, fields.value_preview),
+                value_type: stored_text(&document, fields.value_type),
+                source: stored_text(&document, fields.source),
+                hash: stored_text(&document, fields.hash_short),
+                desc: stored_text(&document, fields.desc),
+                desc_origin: stored_text(&document, fields.desc_origin),
+                ops,
+                hint: String::new(),
+                stale: false,
+                epoch,
+                more: None,
+            },
         });
     }
-    Ok(cards)
+    Ok(hits)
 }
 
 fn query_parser(index: &Index, fields: &SchemaFields) -> QueryParser {

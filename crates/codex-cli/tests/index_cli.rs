@@ -157,7 +157,7 @@ fn rebuild_json_then_status_json_round_trip() {
             "tantivy_version"
         ]
     );
-    assert_eq!(meta["schema_version"], 1);
+    assert_eq!(meta["schema_version"], 2);
     assert_eq!(meta["chunker_version"], 1);
     assert_eq!(meta["embed_model"], Value::Null);
     assert_eq!(meta["tantivy_version"], "0.27.0");
@@ -205,7 +205,7 @@ fn rebuild_and_status_text_surfaces() {
     );
     let out = stdout_of(&status);
     assert!(out.contains("built_at:"), "{out}");
-    assert!(out.contains("schema_version: 1"), "{out}");
+    assert!(out.contains("schema_version: 2"), "{out}");
     assert!(out.contains("chunker_version: 1"), "{out}");
     assert!(out.contains("tantivy_version: 0.27.0"), "{out}");
     assert!(out.contains("nodes: 10"), "{out}");
