@@ -30,13 +30,13 @@ This report synthesizes 2024-2026 industry practice across **five camps** (per T
 
 2. **Argon2id is the universal KDF choice** (RFC 9106): memory-hard, GPU/ASIC resistant. Parameters converging on `m=64 MiB, t=3, p=4` (Pass-CLI uses PBKDF2 600k but migrating; OnArgon uses `m=64 MiB, t=3, p=1`; Cryptex uses Argon2id with HKDF-SHA256). **Recommendation: Argon2id, `m=64 MiB, t=3, p=4`** (OWASP minimum `m=19 MiB, t=2, p=1`; we exceed).
 
-3. **BIP39 mnemonic for recovery** is the standard: 24 words = 256 bits entropy + 8-bit checksum = 264 bits = 24 words. Shown once at init, user backs up. Used by Dial, Cryptex, OnArgon, Pass-CLI (recovery KEK). **Recommendation: 24-word BIP39** (256-bit entropy).
+3. **BIP39 mnemonic for recovery** is the standard: 24 words = 256 bits entropy + 8-bit checksum = 264 bits = 24 words. Shown once at init, user backs up. Used by Dial, Cryptex, OnArgon, Pass-CLI (recovery KEK). **Decision: 12-word BIP39** (128-bit entropy, owner-chosen 2026-12-30).
 
 4. **XChaCha20-Poly1305 > AES-GCM for file vaults**: 192-bit nonce eliminates nonce-reuse risk (random nonces safe for ~2⁸⁰ messages vs 2³² for AES-GCM 96-bit). age, Cryptex, OnArgon, Dial, PASETO v4 all use XChaCha20-Poly1305. **Recommendation: XChaCha20-Poly1305** (AEAD, constant-time, no AES-NI needed, 192-bit nonce).
 
-5. **OS keyring (`keyring` crate) is for caching, not primary storage**: 54M+ downloads, wraps Keychain/DPAPI/Secret Service. Good for daemon-mode (hold DEK in memory, TTL), bad for primary vault (no backup, no migration, headless Linux fails). **Recommendation: optional daemon cache only**.
+5. **OS keyring (`keyring` crate) is for caching, not primary storage**: 54M+ downloads, wraps Keychain/DPAPI/Secret Service. Good for daemon-mode (hold DEK in memory, TTL), bad for primary vault (no backup, no migration, headless Linux fails). **Decision: held by the codex daemon (main daemon, lifetime = daemon lifetime); no separate secrets daemon.**
 
-6. **age + SOPS is the GitOps standard** but not a vault UX: age encrypts files (XChaCha20-Poly1305, X25519), SOPS encrypts values in YAML/JSON/ENV (keys stay readable). Great for GitOps, not for interactive `codex secret get/set`. **Recommendation: export/import via age/SOPS for backup/migration only**.
+6. **age + SOPS is the GitOps standard** but not a vault UX: age encrypts files (XChaCha20-Poly1305, X25519), SOPS encrypts values in YAML/JSON/ENV (keys stay readable). Great for GitOps, not for interactive `codex secret get/set`. **Decision: both `age` and SOPS/YAML export/import, `--format age|sops|json` (GitOps may start post first release).**
 
 7. **1Password/Bitwarden CLI are cloud-dependent**: 1Password has dual-secret (password + 128-bit Secret Key), end-to-end encryption, `op run` injection. Bitwarden uses PBKDF2 + AES-CBC. Both need cloud account. **Not suitable as primary** for a local-first tool; **age export/import** is the bridge.
 
@@ -75,7 +75,7 @@ This report synthesizes 2024-2026 industry practice across **five camps** (per T
 
 - **DEK**: 32 random bytes (XChaCha20-Poly1305 key), generated once at `codex secret init`.
 - **Password KEK**: `Argon2id(password, salt, m=64MiB, t=3, p=4, 32 bytes)` → `HKDF-SHA256(info="password-kek")` → AES-256-GCM wrap of DEK.
-- **Recovery KEK**: `Argon2id(BIP39_entropy, recovery_salt, m=64MiB, t=3, p=4)` → `HKDF-SHA256(info="recovery-kek")` → AES-256-GCM wrap of DEK.
+- **Recovery KEK**: `Argon2id(BIP39_entropy, recovery_salt, m=64MiB, t=3, p=4)` → `HKDF-SHA256(info="recovery-kek")` → AES-256-GCM wrap of DEK. **12-word BIP39** (128-bit entropy + 4-bit checksum), shown once at `init`.
 - **Entry encryption**: Each secret value encrypted independently with DEK via XChaCha20-Poly1305 (random 192-bit nonce per entry, stored with ciphertext).
 - **Backup**: `codex secret export --format age --output vault.age` → age-encrypted (X25519 + ChaCha20-Poly1305) portable file; import reverses.
 
@@ -89,8 +89,8 @@ codex secret list [--json]           # lists keys + metadata (values redacted un
 codex secret rm <key>                # removes entry
 codex secret export --format age|sops|json --output <file>
 codex secret import --format age|sops|json <file>
-codex secret daemon start [--ttl 10m]  # optional: holds DEK in memory
-codex secret daemon stop
+codex daemon start                    # unlocks the vault at daemon start (password prompt); DEK in daemon memory
+codex daemon stop                     # zeroizes the DEK with the daemon
 ```
 
 ### Integration
@@ -169,21 +169,21 @@ codex config schema [section] [--json]        # prints JSON schema for section
 
 ---
 
-## 6. Open questions for owner
+## 6. Owner decisions (2026-12-30)
 
-1. **Recovery mnemonic length**: 12 words (128-bit) vs 24 words (256-bit)? 24-word gives 256-bit entropy, matches BIP39 default for high-value vaults. **Recommend 24.**
-
-2. **Daemon mode default**: Enabled by default (TTL 10 min) or opt-in? **Recommend opt-in** (explicit `daemon start`), keep simple default.
-
-3. **Age export format**: age (X25519) or SOPS+age? **Recommend age** (simpler, single file, same crypto as vault DEK).
-
-4. **Daemon TTL**: 10 min default? Configurable? **Recommend 10 min default, configurable.**
-
-5. **HF_TOKEN/GITHUB_TOKEN as first secrets**: Any others to seed? **Recommend also `OPENAI_API_KEY`, `ANTHROPIC_API_KEY` as optional seeds.**
-
-6. **Config palette section grouping**: The section map above is a starting point; owner may want different groupings.
-
----
+1. **Recovery mnemonic: 12 words** (128-bit entropy) — accepted as sufficient.
+2. **No secrets-only daemon.** The secrets vault is held **decrypted in memory by the codex
+   daemon** (the M7.0 daemon, socket `<state>/run/daemon.sock`) — its lifetime is the daemon's
+   lifetime ("auto live and auto die"): unlocked when the daemon starts (password prompt at daemon
+   start, or an explicit unlock), zeroized when the daemon stops. Runtime consumers (HF_TOKEN,
+   GITHUB_TOKEN → env for `hf_hub`/`octocrab`/`reqwest`) are served automatically. The **user
+   password is required only for deliberate reveal/inspect** — `codex secret get|list --reveal|
+   export|import` prompt interactively (a conscious decision to inspect what is set or extract).
+3. **Export formats: both age and SOPS/YAML**, user picks with `--format age|sops|json`; SOPS+YAML
+   is included because GitOps may start sooner than later (after the first release).
+4. Daemon TTL: not applicable — lifetime = daemon lifetime (no separate TTL knob).
+5. **Seed secrets:** `HF_TOKEN`, `GITHUB_TOKEN` first. `OPENAI_API_KEY`/`ANTHROPIC_API_KEY` are
+   included only when the internet-provider integration is implemented (post first release).
 
 ## 7. Implementation sequence (after M6)
 
