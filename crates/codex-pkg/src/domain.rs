@@ -309,6 +309,117 @@ impl PkgResolver {
         )
     }
 
+    /// `pkg.search.<term>`: every catalogue is searched; each hit names the catalogue source it
+    /// came from (`source` is the catalogue's provenance label).
+    fn search_cell(&self, path: &CellPath, query: &str) -> Result<Cell, CodexError> {
+        let needle = query.trim().to_ascii_lowercase();
+        let mut hits: Vec<serde_json::Value> = Vec::new();
+        let mut sources: Vec<serde_json::Value> = Vec::new();
+        for manager in Manager::ALL {
+            let Ok(catalogue) = self.store.catalogue(manager) else {
+                continue;
+            };
+            sources.push(json!({
+                "manager": manager.as_str(),
+                "records": catalogue.records.len(),
+                "source": catalogue.source,
+            }));
+            for record in &catalogue.records {
+                let name = record.name.to_ascii_lowercase();
+                if needle.is_empty() || !name.contains(&needle) {
+                    continue;
+                }
+                let rank = if name == needle {
+                    0
+                } else if name.starts_with(&needle) {
+                    1
+                } else {
+                    2
+                };
+                hits.push(json!({
+                    "name": record.name,
+                    "version": record.version,
+                    "summary": record.summary,
+                    "manager": manager.as_str(),
+                    "source": catalogue.source,
+                    "rank": rank,
+                }));
+            }
+        }
+        hits.sort_by(|a, b| {
+            a["rank"]
+                .as_u64()
+                .cmp(&b["rank"].as_u64())
+                .then_with(|| a["name"].as_str().cmp(&b["name"].as_str()))
+        });
+        hits.truncate(20);
+        let value = json!({
+            "query": query,
+            "count": hits.len(),
+            "hits": hits,
+            "sources": sources,
+        });
+        cell_from_json(
+            path,
+            CellKind::Configuration,
+            value,
+            format!("catalogue search for `{query}`: hits name the catalogue source"),
+        )
+    }
+
+    /// `pkg.nix.profile`: the nix profile elements (`nix profile list`); absent for other
+    /// managers. The command is read-only; when `nix` is not on PATH the cell answers with
+    /// `available: false` and the reason rather than failing.
+    fn profile_cell(&self, path: &CellPath, manager: Manager) -> Result<Cell, CodexError> {
+        if manager != Manager::Nix {
+            return Ok(codex_graph::Mount::absent_cell(path));
+        }
+        let output = std::process::Command::new("nix")
+            .args(["profile", "list", "--json"])
+            .output();
+        let value = match output {
+            Ok(output) if output.status.success() => {
+                let text = String::from_utf8_lossy(&output.stdout).to_string();
+                match serde_json::from_str::<serde_json::Value>(&text) {
+                    Ok(parsed) => json!({
+                        "manager": "nix",
+                        "available": true,
+                        "source": "nix profile list --json",
+                        "elements": profile_elements(&parsed),
+                        "raw": parsed,
+                    }),
+                    Err(error) => json!({
+                        "manager": "nix",
+                        "available": true,
+                        "source": "nix profile list --json",
+                        "elements": [],
+                        "error": format!("not JSON: {error}"),
+                    }),
+                }
+            }
+            Ok(output) => json!({
+                "manager": "nix",
+                "available": false,
+                "source": "nix profile list --json",
+                "elements": [],
+                "error": String::from_utf8_lossy(&output.stderr).trim().to_string(),
+            }),
+            Err(error) => json!({
+                "manager": "nix",
+                "available": false,
+                "source": "nix profile list --json",
+                "elements": [],
+                "error": format!("`nix` did not run: {error}"),
+            }),
+        };
+        cell_from_json(
+            path,
+            CellKind::Configuration,
+            value,
+            "nix profile elements (first-class manager, R22)".to_string(),
+        )
+    }
+
     fn default_cell(&self, path: &CellPath, _manager: Manager) -> Result<Cell, CodexError> {
         let default_cell = DefaultManagerCell::from_store(&self.store);
         cell_from_json(
@@ -330,9 +441,19 @@ impl Resolver for PkgResolver {
         if keys.is_empty() {
             return self.root_cell(path);
         }
+        // Top-level `pkg.default` (R13: the host's default manager) and `pkg.search.<term>`
+        // (M5, acceptance 3: a search that names the catalogue source it answered from).
+        if keys[0] == "default" && keys.len() == 1 {
+            return self.default_cell(path, Manager::Brew);
+        }
+        if keys[0] == "search" {
+            let query = keys[1..].join(" ");
+            return self.search_cell(path, &query);
+        }
         let manager = parse_manager(path, &keys[0])?;
         match keys.as_slice() {
             [_] => self.manager_cell(path, manager),
+            [_, field] if field == "profile" => self.profile_cell(path, manager),
             [_, field] if field == "refreshed" => self.refreshed_cell(path, manager),
             [_, field] if field == "catalog" => self.catalog_cell(path, manager),
             [_, field, name] if field == "catalog" && name == "count" => {
@@ -426,4 +547,36 @@ impl Resolver for PkgResolver {
     fn facets(&self, path: &CellPath, _wanted: &[Facet]) -> Result<FacetMap, CodexError> {
         Ok(self.resolve(path)?.facets)
     }
+}
+
+/// The profile elements of a `nix profile list --json` answer: objects with `path`/`storePath`,
+/// `name` and `attrPath` when present.
+fn profile_elements(parsed: &serde_json::Value) -> Vec<serde_json::Value> {
+    let mut elements = Vec::new();
+    let entries: Vec<&serde_json::Value> = match parsed.get("elements") {
+        Some(serde_json::Value::Object(map)) => map.values().collect(),
+        Some(serde_json::Value::Array(items)) => items.iter().collect(),
+        _ => Vec::new(),
+    };
+    for entry in entries {
+        let name = entry["name"]
+            .as_str()
+            .or_else(|| entry["attrPath"].as_str())
+            .unwrap_or("")
+            .to_string();
+        let path = entry["storePath"]
+            .as_str()
+            .or_else(|| entry["path"].as_str())
+            .unwrap_or("")
+            .to_string();
+        elements.push(json!({
+            "name": name,
+            "attr_path": entry["attrPath"].clone(),
+            "store_path": path,
+            "original_url": entry["originalUrl"].clone(),
+            "active": entry["active"].clone(),
+        }));
+    }
+    elements.sort_by(|a, b| a["name"].as_str().cmp(&b["name"].as_str()));
+    elements
 }

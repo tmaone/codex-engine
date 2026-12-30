@@ -228,3 +228,7 @@ M6.7 **closed** (2026-12-30): `tests/M6.7-EXIT.md`; D-note in the order RESULT.
 - ORD-154 (T158): M7.5 — dev domain: `codex-dev` (subdomain toolsets as TOML data, `dev.lang.<id>` rows + PEP 668 + `dev.lsp`, `dev.files.<type>` views over `fs`, `dev.db` first-query ensure, `dev.edit` user/agent, ext → subdomain mapping, `container` root domain with the write gate), CLI `dev tree|lang|lsp|edit|db|files` and `container ps|images|version|limits|run`, `dev`/`container` resolvers mounted.
 
 M7.5 **closed** (2026-12-30): `tests/M7.5-EXIT.md`; D-note in the order RESULT.
+
+- ORD-155 (T159): M5 — machine coverage: shell rc engine (`codex-formats` `bash.rs`/`zsh.rs`: parse, byte-exact splice, resolve, validate; zsh/bash facades; load orders; ENV surfaces), `shell.installed`/`shell.endpoints`/`shell.config.*`, the provider table (`provider.rs` + `providers.toml`, `provider.<op>`, `codex provider list|which`), `pkg.default` + `pkg.search.<term>` with named sources, `pkg.nix.profile` elements, `CODEX_DEFAULT_MANAGER` override; 980 tests.
+
+M5 **closed** (2026-12-30): `tests/M5-EXIT.md`; carried item: zsh/bash adapters as `Adapter` trait impls once `document.rs` is in scope.

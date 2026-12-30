@@ -1,0 +1,98 @@
+# The provider table (§7.7, R26): operations → preferred tools → fallback → native.
+# Modern utilities are routable, never replaced: the table is data, and with none of the
+# preferred tools installed the fallback (a POSIX/BSD/GNU baseline command) answers.
+# A user table at $CODEX_CONFIG_HOME/providers.toml (or ~/.config/codex/providers.toml)
+# overrides entries per op.
+
+[ops.list]
+desc = "list a directory"
+prefer = ["eza", "lsd"]
+fallback = ["ls"]
+[ops.list.args]
+eza = ["--long", "--git", "--group-directories-first"]
+lsd = ["--long"]
+ls = ["-la"]
+
+[ops.view]
+desc = "view a file"
+prefer = ["bat", "batcat"]
+fallback = ["cat"]
+[ops.view.args]
+bat = ["--style", "plain", "--paging", "never"]
+cat = []
+
+[ops.find]
+desc = "find files by name or pattern"
+prefer = ["fd"]
+fallback = ["find"]
+[ops.find.args]
+fd = []
+find = ["."]
+
+[ops.du]
+desc = "disk usage of a directory"
+prefer = ["dust", "dua"]
+fallback = ["du"]
+[ops.du.args]
+dust = []
+dua = ["agg"]
+du = ["-sh"]
+
+[ops.df]
+desc = "filesystem usage"
+prefer = ["duf"]
+fallback = ["df"]
+[ops.df.args]
+duf = []
+df = ["-h"]
+
+[ops.ps]
+desc = "process list"
+prefer = ["procs", "btop"]
+fallback = ["ps"]
+[ops.ps.args]
+procs = []
+ps = ["aux"]
+
+[ops.ports]
+desc = "listening ports"
+prefer = ["lsof"]
+fallback = ["ss", "netstat"]
+[ops.ports.args]
+lsof = ["-nP", "-iTCP", "-sTCP:LISTEN"]
+ss = ["-lntp"]
+netstat = ["-an"]
+
+[ops.diff]
+desc = "show a diff"
+prefer = ["delta", "difftastic", "colordiff"]
+fallback = ["diff"]
+[ops.diff.args]
+delta = []
+diff = ["-u"]
+
+[ops."preview.md"]
+desc = "render markdown in the terminal"
+prefer = ["glow", "mdcat"]
+fallback = ["cat"]
+[ops."preview.md".args]
+glow = ["-s", "dark"]
+mdcat = []
+cat = []
+
+[ops.history]
+desc = "search shell history"
+prefer = ["atuin", "mcfly"]
+fallback = ["builtin:history"]
+[ops.history.args]
+atuin = ["search"]
+mcfly = ["search"]
+"builtin:history" = []
+
+[ops.jump]
+desc = "jump to a frequent directory"
+prefer = ["zoxide"]
+fallback = ["builtin:cd"]
+[ops.jump.args]
+zoxide = ["query", "--interactive"]
+"builtin:cd" = []

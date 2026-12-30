@@ -165,6 +165,18 @@ pub enum DefaultManager {
 impl DefaultManager {
     /// Detect the default manager for the current host.
     pub fn detect() -> Self {
+        // Explicit override (also the test seam for the Debian/Linux legs): CODEX_DEFAULT_MANAGER
+        // = brew | apt | arch | alpine | nix.
+        if let Ok(forced) = std::env::var("CODEX_DEFAULT_MANAGER") {
+            match forced.trim().to_ascii_lowercase().as_str() {
+                "brew" | "homebrew" => return DefaultManager::Brew,
+                "apt" | "debian" | "ubuntu" => return DefaultManager::Apt,
+                "arch" | "pacman" => return DefaultManager::Arch,
+                "alpine" | "apk" => return DefaultManager::Alpine,
+                "nix" | "nixos" => return DefaultManager::Nix,
+                _ => {}
+            }
+        }
         // Try to detect the OS from /etc/os-release or uname
         if let Ok(text) = std::fs::read_to_string("/etc/os-release") {
             let text = text.to_lowercase();

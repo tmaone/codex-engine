@@ -106,6 +106,11 @@ pub(crate) enum Command {
         #[command(subcommand)]
         command: ToolchainCommand,
     },
+    /// The provider table (§7.7): operations mapped to modern utilities (routable, never replaced)
+    Provider {
+        #[command(subcommand)]
+        command: ProviderCommand,
+    },
     /// The dev domain (§12): tree, lang, lsp, edit, db, files
     Dev {
         #[command(subcommand)]
@@ -779,6 +784,25 @@ pub(crate) enum ContractCommand {
     /// Show the contract queue and live leases
     Status {
         /// Print the queue and leases as JSON
+        #[arg(long)]
+        json: bool,
+    },
+}
+
+/// Subcommands of `codex provider` (§7.7, R26).
+#[derive(Debug, Subcommand)]
+pub(crate) enum ProviderCommand {
+    /// Every operation with the tool it resolves to on this PATH
+    List {
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// What one operation resolves to (preferred tool, fallback, or native) with its argv
+    Which {
+        /// The operation (`list`, `view`, `find`, `du`, `df`, `ps`, `ports`, `diff`, `preview.md`, `history`, `jump`)
+        op: String,
+        /// Print as JSON
         #[arg(long)]
         json: bool,
     },

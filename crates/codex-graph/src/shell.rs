@@ -18,7 +18,22 @@ use crate::host::{AccountShell, Host, query_account_shell};
 use crate::layers::{Layer, LayerEntry, apply_layers};
 use crate::resolver::{Resolver, child_path, nearby, not_computed_in_m0, optional_null};
 
-const CHILDREN: [&str; 3] = ["default", "os_default", "valid"];
+/// The default shell set (SR-12 §1): fish, zsh, bash and POSIX sh; `dash` is POSIX sh.
+pub(crate) fn default_shell_names() -> Vec<String> {
+    ["fish", "zsh", "bash", "sh", "dash"]
+        .iter()
+        .map(|name| (*name).to_string())
+        .collect()
+}
+
+const CHILDREN: [&str; 6] = [
+    "config",
+    "default",
+    "endpoints",
+    "installed",
+    "os_default",
+    "valid",
+];
 
 /// The `shell` domain resolver over a [`Host`].
 #[derive(Debug)]
@@ -190,6 +205,158 @@ impl ShellResolver {
         cell
     }
 
+    /// The default shell value without building a cell: `$SHELL`, else the account shell, else the
+    /// OS default.
+    fn resolved_default_shell(&self) -> String {
+        if let Some(shell) = self.host.var("SHELL")
+            && !shell.is_empty()
+        {
+            return shell.to_string();
+        }
+        if let AccountShell::Known { value, .. } = self.account_shell() {
+            return value;
+        }
+        self.host.os_default_shell.clone()
+    }
+
+    /// `shell.installed`: the default shell set (fish, zsh, bash, sh, dash) with whether each is
+    /// declared in `/etc/shells` and on PATH.
+    fn installed_cell(&self, path: &CellPath) -> Cell {
+        let path_var = self.host.var("PATH").unwrap_or_default();
+        let mut names: Vec<String> = crate::shell::default_shell_names();
+        for shell in &self.host.login_shells {
+            let name = std::path::Path::new(shell)
+                .file_name()
+                .and_then(|name| name.to_str())
+                .unwrap_or("")
+                .to_string();
+            if !name.is_empty() && !names.contains(&name) {
+                names.push(name);
+            }
+        }
+        let mut items: Vec<serde_json::Value> = Vec::new();
+        for name in names {
+            let declared = self.host.login_shells.iter().any(|shell| {
+                std::path::Path::new(shell)
+                    .file_name()
+                    .and_then(|f| f.to_str())
+                    == Some(name.as_str())
+            });
+            let on_path = path_var
+                .split(':')
+                .filter(|dir| !dir.is_empty())
+                .any(|dir| std::path::Path::new(dir).join(&name).is_file());
+            let posix = matches!(name.as_str(), "zsh" | "bash" | "sh" | "dash");
+            items.push(serde_json::json!({
+                "name": name,
+                "posix": posix,
+                "adapter": if name == "fish" { "fish" } else if name == "zsh" { "zsh" } else if posix { "bash" } else { "none" },
+                "declared": declared,
+                "on_path": on_path,
+                "present": declared || on_path,
+            }));
+        }
+        let json = serde_json::json!({"shells": items, "source": "/etc/shells + $PATH"});
+        let value = DataValue::from_json(json).unwrap_or(DataValue::Null);
+        let mut cell = Cell::new(path.clone(), CellKind::Configuration, value.clone());
+        cell.set_facet(Facet::Value, value);
+        cell.set_facet(Facet::Kind, CellKind::Configuration.to_value());
+        cell.set_facet(Facet::Type, DataValue::Str("List[shell]".to_string()));
+        cell.set_facet(
+            Facet::Desc,
+            DataValue::Str("the installed shells: the default set (fish, zsh, bash, sh, dash) and what /etc/shells declares".to_string()),
+        );
+        cell.set_facet(Facet::DescOrigin, DataValue::Str("generated".to_string()));
+        cell.set_facet(Facet::Tier, DataValue::Int(2));
+        cell
+    }
+
+    /// `shell.endpoints`: the entry points the shell domain exposes for a tool call.
+    fn endpoints_cell(&self, path: &CellPath) -> Cell {
+        let shell = self.resolved_default_shell();
+        let json = serde_json::json!({
+            "default": shell,
+            "endpoints": [
+                {"name": "login", "how": "the account login shell", "shell": shell, "source": "shell.default"},
+                {"name": "interactive", "how": "interactive shell inheriting SHELL and PATH", "argv": [shell.clone(), "-i"]},
+                {"name": "command", "how": "one-shot login command", "argv": [shell.clone(), "-lc", "<cmd>"]},
+                {"name": "env", "how": "environment inheritance", "inherits": ["SHELL", "PATH", "TERM", "LANG"], "surfaces": codex_formats::env_config_surfaces(self.host.home.to_str().unwrap_or(""))},
+            ],
+        });
+        let value = DataValue::from_json(json).unwrap_or(DataValue::Null);
+        let mut cell = Cell::new(path.clone(), CellKind::Configuration, value.clone());
+        cell.set_facet(Facet::Value, value);
+        cell.set_facet(Facet::Kind, CellKind::Configuration.to_value());
+        cell.set_facet(Facet::Type, DataValue::Str("List[endpoint]".to_string()));
+        cell.set_facet(
+            Facet::Desc,
+            DataValue::Str("the shell entry points: login, interactive, command, env".to_string()),
+        );
+        cell.set_facet(Facet::DescOrigin, DataValue::Str("generated".to_string()));
+        cell.set_facet(Facet::Tier, DataValue::Int(2));
+        cell
+    }
+
+    /// `shell.config`: the load order per dialect (`zsh`, `bash`) plus the ENV surfaces.
+    fn config_json(&self) -> serde_json::Value {
+        let home = self.host.home.to_str().unwrap_or("").to_string();
+        let files = |list: Vec<codex_formats::LoadFile>| -> Vec<serde_json::Value> {
+            list.into_iter()
+                .map(|file| {
+                    serde_json::json!({
+                        "path": file.path,
+                        "user": file.user,
+                        "login": file.login,
+                        "role": file.role,
+                    })
+                })
+                .collect()
+        };
+        serde_json::json!({
+            "zsh": files(codex_formats::zsh_load_order(&home)),
+            "bash": files(codex_formats::bash_load_order(&home)),
+            "env": codex_formats::env_config_surfaces(&home),
+        })
+    }
+
+    fn config_cell(&self, path: &CellPath) -> Cell {
+        let json = self.config_json();
+        let value = DataValue::from_json(json).unwrap_or(DataValue::Null);
+        let mut cell = Cell::new(path.clone(), CellKind::Configuration, value.clone());
+        cell.set_facet(Facet::Value, value);
+        cell.set_facet(Facet::Kind, CellKind::Configuration.to_value());
+        cell.set_facet(Facet::Type, DataValue::Str("Map[zsh,bash,env]".to_string()));
+        cell.set_facet(
+            Facet::Desc,
+            DataValue::Str(
+                "the shell config load order: zsh and bash rc files and the ENV surfaces"
+                    .to_string(),
+            ),
+        );
+        cell.set_facet(Facet::DescOrigin, DataValue::Str("generated".to_string()));
+        cell.set_facet(Facet::Tier, DataValue::Int(2));
+        cell
+    }
+
+    fn config_part_cell(&self, path: &CellPath, part: &str) -> Cell {
+        let json = self.config_json();
+        let Some(value) = json.get(part).cloned() else {
+            return Cell::new_absent(path.clone());
+        };
+        let data = DataValue::from_json(value).unwrap_or(DataValue::Null);
+        let mut cell = Cell::new(path.clone(), CellKind::Configuration, data.clone());
+        cell.set_facet(Facet::Value, data);
+        cell.set_facet(Facet::Kind, CellKind::Configuration.to_value());
+        cell.set_facet(Facet::Type, DataValue::Str("List[LoadFile]".to_string()));
+        cell.set_facet(
+            Facet::Desc,
+            DataValue::Str(format!("the shell.{part} load order")),
+        );
+        cell.set_facet(Facet::DescOrigin, DataValue::Str("generated".to_string()));
+        cell.set_facet(Facet::Tier, DataValue::Int(2));
+        cell
+    }
+
     fn child_name<'a>(&self, path: &'a CellPath) -> Result<&'a str, CodexError> {
         match path.segments.first() {
             Some(segment) => match &segment.kind {
@@ -218,6 +385,13 @@ impl Resolver for ShellResolver {
         }
         let name = self.child_name(path)?;
         if path.segments.len() > 1 {
+            if name == "config" && path.segments.len() == 2 {
+                let part = match &path.segments[1].kind {
+                    SegmentKind::Key(part) => part.clone(),
+                    _ => String::new(),
+                };
+                return Ok(self.config_part_cell(path, &part));
+            }
             if path.segments.iter().any(|segment| segment.optional) {
                 return Ok(optional_null(path, &format!("`{name}` has no children")));
             }
@@ -230,6 +404,9 @@ impl Resolver for ShellResolver {
             "default" => Ok(self.default_cell(path)),
             "os_default" => Ok(self.os_default_cell(path)),
             "valid" => Ok(self.valid_cell(path)),
+            "installed" => Ok(self.installed_cell(path)),
+            "endpoints" => Ok(self.endpoints_cell(path)),
+            "config" => Ok(self.config_cell(path)),
             _ => {
                 if path.segments.last().is_some_and(|segment| segment.optional) {
                     Ok(optional_null(path, &format!("no shell cell `{name}`")))

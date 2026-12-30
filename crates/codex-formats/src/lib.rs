@@ -51,6 +51,7 @@
 
 mod adapter;
 mod anchor;
+pub mod bash;
 mod bytes;
 mod caps;
 mod document;
@@ -62,10 +63,16 @@ mod range;
 mod resolve;
 mod toml;
 mod validate;
+pub mod zsh;
 
 pub use adapter::Adapter;
 pub use anchor::{
     Anchor, AnchorKind, PathStep, SelectorStep, format_selector, parse_selector, path_steps,
+};
+pub use bash::{
+    LoadFile, ShellAnchor, ShellDocument, ShellSplice, ShellStatement, StatementKind,
+    bash_load_order, plan_alias as bash_plan_alias, plan_remove as bash_plan_remove,
+    plan_set as bash_plan_set, resolve_range as bash_resolve_range, validate as bash_validate,
 };
 pub use bytes::{content_hash, splice};
 pub use caps::{Caps, Confidence};
@@ -76,6 +83,7 @@ pub use op::Op;
 pub use patch::{ByteRange, Patch, Warning};
 pub use range::resolve_range;
 pub use toml::{TOML_PARSE_CAP, TomlAdapter};
+pub use zsh::{BashAdapter, ZshAdapter, default_shells, env_config_surfaces, zsh_load_order};
 
 use codex_proto::{CodexError, ErrorCode, ErrorPayload, ParseError, Span};
 

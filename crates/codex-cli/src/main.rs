@@ -35,6 +35,7 @@ mod job_cmd;
 mod literal;
 mod mcp_cmd;
 mod pkg_cmd;
+mod provider_cmd;
 mod recall_cmd;
 mod render;
 mod run;
@@ -72,6 +73,7 @@ fn host_graph() -> codex_graph::Graph {
     graph.mount(Box::new(codex_toolchain::ToolResolver::from_env()));
     graph.mount(Box::new(codex_dev::DevResolver::from_env()));
     graph.mount(Box::new(codex_dev::ContainerResolver::from_env()));
+    graph.mount(Box::new(codex_graph::ProviderResolver::from_env()));
     graph
 }
 
@@ -176,6 +178,7 @@ fn main() -> ExitCode {
         Command::Plan { sentence, json } => slot_cmd::run_plan(&sentence, json),
         Command::Intent { command } => intent_cmd::run_intent(command),
         Command::Toolchain { command } => toolchain_cmd::run_toolchain(command),
+        Command::Provider { command } => provider_cmd::run_provider(command),
         Command::Dev { command } => dev_cmd::run_dev(command),
         Command::Container { command } => dev_cmd::run_container(command),
     };

@@ -351,7 +351,14 @@ fn shell_default_layers_are_hermetic_through_the_host_seam() {
         .collect();
     assert_eq!(
         children,
-        vec!["shell.default", "shell.os_default", "shell.valid"]
+        vec![
+            "shell.config",
+            "shell.default",
+            "shell.endpoints",
+            "shell.installed",
+            "shell.os_default",
+            "shell.valid"
+        ]
     );
 }
 
