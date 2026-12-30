@@ -221,6 +221,7 @@ dependencies = [
  "blake3",
  "clap",
  "codex-graph",
+ "codex-lang",
  "codex-proto",
  "codex-write",
  "serde_json",
@@ -255,6 +256,9 @@ dependencies = [
  "codex-proto",
  "proptest",
  "regex",
+ "serde",
+ "serde_json",
+ "tempfile",
 ]
 
 [[package]]

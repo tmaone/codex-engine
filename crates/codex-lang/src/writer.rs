@@ -76,7 +76,14 @@ fn write_stmt_inline(stmt: &Stmt, level: usize, out: &mut String) {
             path,
             params,
             body,
+            doc,
         } => {
+            if let Some(doc) = doc {
+                out.push_str("#: ");
+                out.push_str(doc);
+                out.push('\n');
+                indent(level, out);
+            }
             if *export {
                 out.push_str("export ");
             }
@@ -247,6 +254,10 @@ fn write_params(params: &[Param], level: usize, out: &mut String) {
             out.push_str(", ");
         }
         out.push_str(&param.name);
+        if let Some(annotation) = &param.annotation {
+            out.push_str(": ");
+            out.push_str(annotation);
+        }
         if let Some(default) = &param.default {
             out.push_str(" = ");
             write_expr(default, 0, level, out);

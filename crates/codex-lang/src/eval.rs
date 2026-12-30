@@ -20,6 +20,8 @@
 //!   block/program; `evaluate_program` returns `ProgramOutcome { value, error }`.
 
 use std::cell::RefCell;
+use std::collections::BTreeMap;
+use std::path::{Path, PathBuf};
 use std::rc::Rc;
 
 use codex_proto::Span;
@@ -29,6 +31,9 @@ use crate::ast::{
     Param, PatternKind, Postfix, Program, Stmt, StmtKind, StrPart,
 };
 use crate::budget::{BudgetMeter, ENV_BINDING_BYTES, EvalBudget};
+use crate::fn_store::{
+    FnDiagnostic, FnEntry, FnNode, FnRegistry, config_home_from_env, export_def, reserved_root,
+};
 use crate::semantics::{self, Scope};
 use crate::value::{EvalError, EvalErrorCode, EvalMap, EvalValue};
 
@@ -136,21 +141,37 @@ pub struct ProgramOutcome {
     pub error: Option<EvalError>,
 }
 
-/// Evaluation context: the current lexical environment and the budget meter.
+/// Evaluation context: the current lexical environment, the budget meter, the lazily loaded
+/// mounted-function registry (config home) and the session's own mounts/exports.
 #[derive(Debug)]
 pub struct Ctx {
     env: Option<Rc<RefCell<Env>>>,
     meter: BudgetMeter,
+    config_home: Option<PathBuf>,
+    registry: FnRegistry,
+    session_mounts: BTreeMap<String, EvalValue>,
+    exported: Vec<FnNode>,
 }
 
 impl Ctx {
-    /// A fresh context with the default budget and a root environment.
+    /// A fresh context with the default budget; the config home is resolved from the
+    /// environment (`CODEX_CONFIG_HOME` → `$XDG_CONFIG_HOME/codex` → `~/.config/codex`).
     pub fn new() -> Self {
         Self::with_budget(EvalBudget::default())
     }
 
-    /// A fresh context with an explicit budget.
+    /// A fresh context with an explicit budget and the environment's config home.
     pub fn with_budget(budget: EvalBudget) -> Self {
+        Self::with_budget_and_config(budget, config_home_from_env())
+    }
+
+    /// A fresh context with an explicit budget and config home; loads the registry from
+    /// `<config_home>/fn`.
+    pub fn with_budget_and_config(budget: EvalBudget, config_home: Option<PathBuf>) -> Self {
+        let registry = match &config_home {
+            Some(home) => FnRegistry::load(home),
+            None => FnRegistry::empty(Path::new("")),
+        };
         let root = Rc::new(RefCell::new(Env {
             parent: None,
             bindings: Vec::new(),
@@ -158,7 +179,58 @@ impl Ctx {
         Self {
             env: Some(root),
             meter: BudgetMeter::new(budget),
+            config_home,
+            registry,
+            session_mounts: BTreeMap::new(),
+            exported: Vec::new(),
         }
+    }
+
+    /// A fresh context with the default budget and an explicit config home (registry loaded).
+    pub fn with_config_home(config_home: impl Into<PathBuf>) -> Self {
+        Self::with_budget_and_config(EvalBudget::default(), Some(config_home.into()))
+    }
+
+    /// Switch the config home and reload the mounted-function registry.
+    pub fn set_config_home(&mut self, config_home: &Path) {
+        self.config_home = Some(config_home.to_path_buf());
+        self.registry = FnRegistry::load(config_home);
+    }
+
+    /// The config home in use, if any.
+    pub fn config_home(&self) -> Option<&Path> {
+        self.config_home.as_deref()
+    }
+
+    /// The loaded mounted-function registry.
+    pub fn registry(&self) -> &FnRegistry {
+        &self.registry
+    }
+
+    /// The registry's skipped-file diagnostics.
+    pub fn diagnostics(&self) -> &[FnDiagnostic] {
+        self.registry.diagnostics()
+    }
+
+    /// Node records produced by `export fn` statements evaluated in this context.
+    pub fn exported_nodes(&self) -> &[FnNode] {
+        &self.exported
+    }
+
+    /// Look up a mounted function in the session mounts first, then the loaded registry.
+    fn lookup_mounted(&self, path: &[String]) -> Option<EvalValue> {
+        let key = path.join(".");
+        if let Some(value) = self.session_mounts.get(&key) {
+            return Some(value.clone());
+        }
+        self.registry
+            .get(path)
+            .and_then(|entry| closure_from_entry(path, entry))
+    }
+
+    fn has_mounted(&self, path: &[String]) -> bool {
+        let key = path.join(".");
+        self.session_mounts.contains_key(&key) || self.registry.get(path).is_some()
     }
 
     /// The budget meter (steps/depth/heap counters and limits).
@@ -338,11 +410,43 @@ fn eval_stmt(stmt: &Stmt, ctx: &mut Ctx) -> EvalValue {
             EvalValue::Null
         }
         StmtKind::Fn {
-            export: _,
+            export,
             path,
             params,
             body,
+            doc: _,
         } => {
+            let is_mount = path.len() > 1;
+            if (*export || is_mount)
+                && let Some(root) = reserved_root(path)
+            {
+                return error(
+                    EvalErrorCode::Validation,
+                    format!(
+                        "cannot mount under the reserved built-in root `{root}`: `{}`",
+                        path.join(".")
+                    ),
+                    stmt.span,
+                );
+            }
+            if *export {
+                let Some(config_home) = ctx.config_home.clone() else {
+                    return error(
+                        EvalErrorCode::Validation,
+                        "`export fn` needs a config home (CODEX_CONFIG_HOME, XDG_CONFIG_HOME or HOME)",
+                        stmt.span,
+                    );
+                };
+                match export_def(&config_home, stmt) {
+                    Ok(node) => ctx.exported.push(node),
+                    Err(mut failure) => {
+                        if failure.span.is_none() {
+                            failure.span = Some(stmt.span);
+                        }
+                        return EvalValue::Error(failure);
+                    }
+                }
+            }
             let name = path.join(".");
             let captured = flatten_bindings(&ctx.env);
             let bytes = 64usize.saturating_add(params.len() * 24).saturating_add(
@@ -361,10 +465,17 @@ fn eval_stmt(stmt: &Stmt, ctx: &mut Ctx) -> EvalValue {
                 captured: Rc::new(captured),
             };
             let value = EvalValue::Closure(Rc::new(closure));
-            if let Err(error) = ctx.bind_charged(&name, value, stmt.span) {
-                return error;
+            // Every definition is a `fn.<path>` node; mounted (dotted) definitions do not bind
+            // a plain identifier. T3 session mounts are consulted before the loaded registry.
+            ctx.session_mounts.insert(name.clone(), value.clone());
+            if is_mount {
+                EvalValue::Null
+            } else {
+                if let Err(error) = ctx.bind_charged(&name, value, stmt.span) {
+                    return error;
+                }
+                EvalValue::Null
             }
-            EvalValue::Null
         }
         StmtKind::If {
             cond,
@@ -649,7 +760,7 @@ fn eval_expr_inner(expr: &Expr, ctx: &mut Ctx) -> Result<EvalValue, EvalValue> {
                     )
                 })
         }
-        ExprKind::Call { name, args } => call_named(name, None, args, expr.span, ctx),
+        ExprKind::Call { name, args } => call_by_name(name, None, args, expr.span, ctx),
         ExprKind::Block(block) => Ok(eval_block(block, ctx)),
         ExprKind::Lambda { params, body } => {
             let captured = flatten_bindings(&ctx.env);
@@ -799,18 +910,15 @@ fn charge_binary_result(
 fn eval_pipe(lhs: &Expr, rhs: &Expr, span: Span, ctx: &mut Ctx) -> Result<EvalValue, EvalValue> {
     let left = eval_expr(lhs, ctx)?;
     match &rhs.kind {
-        ExprKind::Ident(name) => {
-            let callee = lookup(&ctx.env, name).ok_or_else(|| {
-                error(
-                    EvalErrorCode::NotFound,
-                    format!("unbound identifier `{name}`"),
-                    rhs.span,
-                )
-            })?;
-            call_closure_value(&callee, vec![left], span, ctx)
-        }
-        ExprKind::Call { name, args } => call_named(name, Some(left), args, span, ctx),
+        ExprKind::Ident(name) => call_by_name(name, Some(left), &[], span, ctx),
+        ExprKind::Call { name, args } => call_by_name(name, Some(left), args, span, ctx),
         _ => {
+            if let Some(path) = path_chain(rhs)
+                && ctx.has_mounted(&path)
+            {
+                let label = path.join(".");
+                return call_mounted_named(&path, Some(left), &[], span, ctx, &label);
+            }
             let value = eval_expr(rhs, ctx)?;
             if matches!(value, EvalValue::Closure(_)) {
                 call_closure_value(&value, vec![left], span, ctx)
@@ -842,6 +950,49 @@ fn eval_args(args: &[Arg], ctx: &mut Ctx) -> Result<Vec<EvalValue>, EvalValue> {
     Ok(out)
 }
 
+fn closure_from_entry(path: &[String], entry: &FnEntry) -> Option<EvalValue> {
+    let StmtKind::Fn { params, body, .. } = &entry.stmt.kind else {
+        return None;
+    };
+    Some(EvalValue::Closure(Rc::new(ClosureValue {
+        name: Some(path.join(".")),
+        params: params.clone(),
+        body: ClosureBody::Block(body.clone()),
+        captured: Rc::new(Vec::new()),
+    })))
+}
+
+/// The dotted path of a call chain expression: `a` → `[a]`, `a.b` → `[a, b]` (member steps
+/// without arguments only; an explicit `fn.*` qualifier is a Call, not a chain).
+fn path_chain(expr: &Expr) -> Option<Vec<String>> {
+    match &expr.kind {
+        ExprKind::Ident(name) if !name.contains('.') => Some(vec![name.clone()]),
+        ExprKind::Postfix {
+            base,
+            step: Postfix::Member { name, args: None },
+        } => {
+            let mut path = path_chain(base)?;
+            path.push(name.clone());
+            Some(path)
+        }
+        _ => None,
+    }
+}
+
+fn call_by_name(
+    name: &str,
+    first: Option<EvalValue>,
+    args: &[Arg],
+    span: Span,
+    ctx: &mut Ctx,
+) -> Result<EvalValue, EvalValue> {
+    if let Some(rest) = name.strip_prefix("fn.") {
+        let path: Vec<String> = rest.split('.').map(str::to_string).collect();
+        return call_mounted_named(&path, first, args, span, ctx, name);
+    }
+    call_named(name, first, args, span, ctx)
+}
+
 fn call_named(
     name: &str,
     first: Option<EvalValue>,
@@ -849,13 +1000,17 @@ fn call_named(
     span: Span,
     ctx: &mut Ctx,
 ) -> Result<EvalValue, EvalValue> {
-    let callee = lookup(&ctx.env, name).ok_or_else(|| {
-        error(
+    let Some(callee) = lookup(&ctx.env, name) else {
+        let path = vec![name.to_string()];
+        if ctx.has_mounted(&path) {
+            return call_mounted_named(&path, first, args, span, ctx, name);
+        }
+        return Err(error(
             EvalErrorCode::NotFound,
             format!("unknown function `{name}`"),
             span,
-        )
-    })?;
+        ));
+    };
     let EvalValue::Closure(closure) = &callee else {
         return Err(error(
             EvalErrorCode::Type,
@@ -871,6 +1026,38 @@ fn call_named(
     }
     values.extend(eval_args(args, ctx)?);
     call_closure_value(&callee, values, span, ctx)
+}
+
+fn call_mounted_named(
+    path: &[String],
+    first: Option<EvalValue>,
+    args: &[Arg],
+    span: Span,
+    ctx: &mut Ctx,
+    label: &str,
+) -> Result<EvalValue, EvalValue> {
+    let Some(callee) = ctx.lookup_mounted(path) else {
+        return Err(error(
+            EvalErrorCode::NotFound,
+            format!("unknown function `{label}`"),
+            span,
+        ));
+    };
+    let EvalValue::Closure(closure) = &callee else {
+        return Err(error(
+            EvalErrorCode::Type,
+            format!("`{label}` is not callable (it is {})", callee.type_name()),
+            span,
+        ));
+    };
+    let total = args.len() + usize::from(first.is_some());
+    check_arity(closure, total, span)?;
+    let mut values = Vec::with_capacity(total);
+    if let Some(first) = first {
+        values.push(first);
+    }
+    values.extend(eval_args(args, ctx)?);
+    call_closure_mounted(&callee, values, span, ctx)
 }
 
 fn signature(closure: &ClosureValue) -> String {
@@ -915,6 +1102,28 @@ fn call_closure_value(
     span: Span,
     ctx: &mut Ctx,
 ) -> Result<EvalValue, EvalValue> {
+    call_closure(callee, args, span, ctx, false)
+}
+
+/// A mounted function has no ambient authority: its call frame's read parent is a fresh
+/// flattened snapshot of the caller's visible bindings (merged under the definition's captured
+/// bindings), so it can read caller values but assignments mutate only the snapshot copy.
+fn call_closure_mounted(
+    callee: &EvalValue,
+    args: Vec<EvalValue>,
+    span: Span,
+    ctx: &mut Ctx,
+) -> Result<EvalValue, EvalValue> {
+    call_closure(callee, args, span, ctx, true)
+}
+
+fn call_closure(
+    callee: &EvalValue,
+    args: Vec<EvalValue>,
+    span: Span,
+    ctx: &mut Ctx,
+    mounted: bool,
+) -> Result<EvalValue, EvalValue> {
     let EvalValue::Closure(closure) = callee else {
         return Err(error(
             EvalErrorCode::Type,
@@ -927,7 +1136,20 @@ fn call_closure_value(
         .enter_call()
         .map_err(|error| EvalValue::Error(attach_span(error, span)))?;
     let saved = ctx.env.clone();
-    let captured_bytes = closure.captured.iter().fold(0usize, |acc, (key, value)| {
+    let bindings: Vec<(String, EvalValue)> = if mounted {
+        let mut merged = (*closure.captured).clone();
+        for (key, value) in flatten_bindings(&ctx.env) {
+            if let Some((_, slot)) = merged.iter_mut().find(|(name, _)| name == &key) {
+                *slot = value;
+            } else {
+                merged.push((key, value));
+            }
+        }
+        merged
+    } else {
+        (*closure.captured).clone()
+    };
+    let captured_bytes = bindings.iter().fold(0usize, |acc, (key, value)| {
         acc.saturating_add(ENV_BINDING_BYTES)
             .saturating_add(key.len())
             .saturating_add(estimate_heap(value))
@@ -938,7 +1160,7 @@ fn call_closure_value(
     }
     let captured_frame = Rc::new(RefCell::new(Env {
         parent: None,
-        bindings: (*closure.captured).clone(),
+        bindings,
     }));
     let call_frame = Rc::new(RefCell::new(Env {
         parent: Some(captured_frame),
@@ -980,15 +1202,97 @@ fn call_closure_value(
     result
 }
 
+fn eval_member_call(
+    base: &Expr,
+    name: &str,
+    args: &[Arg],
+    span: Span,
+    ctx: &mut Ctx,
+) -> Result<EvalValue, EvalValue> {
+    let base_chain = path_chain(base);
+    match eval_expr(base, ctx) {
+        Ok(EvalValue::Map(map)) => {
+            if let Some(field) = map.get(name).cloned() {
+                if let EvalValue::Closure(_) = &field {
+                    let values = eval_args(args, ctx)?;
+                    call_closure_value(&field, values, span, ctx)
+                } else {
+                    Err(error(
+                        EvalErrorCode::Type,
+                        format!(
+                            "field `{name}` is not callable (it is {}); builtins arrive in T114",
+                            field.type_name()
+                        ),
+                        span,
+                    ))
+                }
+            } else if let Some(mut path) = base_chain {
+                path.push(name.to_string());
+                if ctx.has_mounted(&path) {
+                    let label = path.join(".");
+                    call_mounted_named(&path, None, args, span, ctx, &label)
+                } else {
+                    Err(error(
+                        EvalErrorCode::NotFound,
+                        format!("unknown function `{}`", path.join(".")),
+                        span,
+                    ))
+                }
+            } else {
+                Err(error(
+                    EvalErrorCode::NotFound,
+                    format!("no field `{name}` in map"),
+                    span,
+                ))
+            }
+        }
+        Ok(other) => Err(error(
+            EvalErrorCode::Type,
+            format!(
+                "cannot call or read `.{}` on {}; builtins arrive in T114",
+                name,
+                other.type_name()
+            ),
+            span,
+        )),
+        Err(value) => {
+            let not_found = matches!(
+                &value,
+                EvalValue::Error(err) if err.code == EvalErrorCode::NotFound
+            );
+            if not_found && let Some(mut path) = base_chain {
+                path.push(name.to_string());
+                if ctx.has_mounted(&path) {
+                    let label = path.join(".");
+                    return call_mounted_named(&path, None, args, span, ctx, &label);
+                }
+                return Err(error(
+                    EvalErrorCode::NotFound,
+                    format!("unknown function `{}`", path.join(".")),
+                    span,
+                ));
+            }
+            Err(value)
+        }
+    }
+}
+
 fn eval_postfix(
     base: &Expr,
     step: &Postfix,
     span: Span,
     ctx: &mut Ctx,
 ) -> Result<EvalValue, EvalValue> {
+    if let Postfix::Member {
+        name,
+        args: Some(args),
+    } = step
+    {
+        return eval_member_call(base, name, args, span, ctx);
+    }
     let base_value = eval_expr(base, ctx)?;
     match step {
-        Postfix::Member { name, args } => match base_value {
+        Postfix::Member { name, args: _ } => match base_value {
             EvalValue::Map(map) => {
                 let Some(field) = map.get(name).cloned() else {
                     return Err(error(
@@ -997,24 +1301,7 @@ fn eval_postfix(
                         span,
                     ));
                 };
-                match args {
-                    None => Ok(field),
-                    Some(args) => {
-                        if let EvalValue::Closure(_) = &field {
-                            let values = eval_args(args, ctx)?;
-                            call_closure_value(&field, values, span, ctx)
-                        } else {
-                            Err(error(
-                                EvalErrorCode::Type,
-                                format!(
-                                    "field `{name}` is not callable (it is {}); builtins arrive in T114",
-                                    field.type_name()
-                                ),
-                                span,
-                            ))
-                        }
-                    }
-                }
+                Ok(field)
             }
             other => Err(error(
                 EvalErrorCode::Type,

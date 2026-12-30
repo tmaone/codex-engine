@@ -210,7 +210,13 @@ impl<'a> Parser<'a> {
         match self.peek() {
             TokenKind::KwLet => self.parse_let_stmt(start),
             TokenKind::KwExport => self.parse_export_stmt(start),
-            TokenKind::KwFn => self.parse_fn(false, start),
+            TokenKind::KwFn => {
+                if matches!(self.peek_n(1), TokenKind::Dot) {
+                    self.parse_simple_stmt(start)
+                } else {
+                    self.parse_fn(false, start)
+                }
+            }
             TokenKind::KwIf => self.parse_if(start),
             TokenKind::KwFor => self.parse_for_stmt(start),
             TokenKind::KwWhile => self.parse_while_stmt(start),
@@ -372,7 +378,13 @@ impl<'a> Parser<'a> {
             "`fn`",
             "`[export] fn mount.path(params) { … }`",
         )?;
-        let mut path = vec![self.expect_ident("a function name after `fn`")?];
+        let first = if matches!(self.peek(), TokenKind::KwFn) {
+            self.bump();
+            "fn".to_string()
+        } else {
+            self.expect_ident("a function name after `fn`")?
+        };
+        let mut path = vec![first];
         while self.eat(&TokenKind::Dot) {
             path.push(self.expect_ident("a path segment after `.`")?);
         }
@@ -389,15 +401,73 @@ impl<'a> Parser<'a> {
         )?;
         let body = self.parse_block()?;
         let end = body.span.end;
+        let (line, _col) = self.li.line_col_in(self.src, start);
+        if path.first().is_some_and(|segment| segment == "fn") {
+            return Err(CodexError::Coded(
+                ErrorPayload::new(
+                    ErrorCode::Validation,
+                    format!(
+                        "a function cannot be mounted inside the registry namespace: `{}`",
+                        path.join(".")
+                    ),
+                )
+                .with_span(self.span(start, end))
+                .with_hint("mount onto a graph path (e.g. `fn files.markdowns(...)`); the definition lives under `fn.user.*`"),
+            ));
+        }
+        if nested_same_path(&body, &path) {
+            return Err(CodexError::Coded(
+                ErrorPayload::new(
+                    ErrorCode::Validation,
+                    format!(
+                        "a function cannot be defined inside itself: `{}`",
+                        path.join(".")
+                    ),
+                )
+                .with_span(self.span(start, end))
+                .with_hint("a mount path must not contain a definition of the same path"),
+            ));
+        }
+        let doc = self.doc_above(line);
         Ok(Stmt {
             kind: StmtKind::Fn {
                 export,
                 path,
                 params,
                 body,
+                doc,
             },
             span: self.span(start, end),
         })
+    }
+
+    /// Collect consecutive `#:` doc-comment lines directly above `line` (1-indexed) and join
+    /// them with spaces; ordinary `#` comments and blank lines stop the scan.
+    fn doc_above(&self, line: u32) -> Option<String> {
+        let lines: Vec<&str> = self.src.lines().collect();
+        let mut index = line.saturating_sub(1) as usize;
+        let mut parts: Vec<String> = Vec::new();
+        while index > 0 {
+            index -= 1;
+            let Some(raw) = lines.get(index) else {
+                break;
+            };
+            let trimmed = raw.trim_start();
+            if let Some(rest) = trimmed.strip_prefix("#:") {
+                let text = rest.trim();
+                if !text.is_empty() {
+                    parts.push(text.to_string());
+                }
+            } else {
+                break;
+            }
+        }
+        parts.reverse();
+        if parts.is_empty() {
+            None
+        } else {
+            Some(parts.join(" "))
+        }
     }
 
     fn parse_if(&mut self, start: u32) -> Result<Stmt, CodexError> {
@@ -930,6 +1000,55 @@ impl<'a> Parser<'a> {
             let token = self.peek_token().clone();
             let name = self.expect_ident("a parameter name")?;
             let mut end = token.end;
+            let annotation = if self.eat(&TokenKind::Colon) {
+                let type_start = self.peek_token().start;
+                let mut type_end = type_start;
+                let mut depth = 0usize;
+                loop {
+                    match self.peek() {
+                        TokenKind::Comma | TokenKind::RParen | TokenKind::Eq if depth == 0 => {
+                            break;
+                        }
+                        TokenKind::Newline => break,
+                        TokenKind::LParen | TokenKind::LBracket | TokenKind::LBrace => {
+                            depth += 1;
+                            type_end = self.peek_token().end;
+                            self.bump();
+                        }
+                        TokenKind::RParen | TokenKind::RBracket | TokenKind::RBrace
+                            if depth > 0 =>
+                        {
+                            depth -= 1;
+                            type_end = self.peek_token().end;
+                            self.bump();
+                        }
+                        TokenKind::RParen | TokenKind::RBracket | TokenKind::RBrace => break,
+                        _ => {
+                            type_end = self.peek_token().end;
+                            self.bump();
+                        }
+                    }
+                }
+                let text = self
+                    .src
+                    .get(type_start as usize..type_end as usize)
+                    .unwrap_or("")
+                    .trim()
+                    .to_string();
+                if text.is_empty() {
+                    let (s, e) = self.cur_span();
+                    return Err(self.error(
+                        "expected a type annotation after `:`".to_string(),
+                        s,
+                        e,
+                        "a parameter type is written `name: Type`, e.g. `dir: ExistingPath{dir}`",
+                    ));
+                }
+                end = type_end;
+                Some(text)
+            } else {
+                None
+            };
             let default = if self.eat(&TokenKind::Eq) {
                 let value = self.parse_expr_plain()?;
                 end = value.span.end;
@@ -939,6 +1058,7 @@ impl<'a> Parser<'a> {
             };
             params.push(Param {
                 name,
+                annotation,
                 default,
                 span: self.span(token.start, end),
             });
@@ -994,6 +1114,7 @@ impl<'a> Parser<'a> {
             self.bump(); // =>
             let param = Param {
                 name,
+                annotation: None,
                 default: None,
                 span: self.span(ident_token.start, ident_token.end),
             };
@@ -1718,6 +1839,29 @@ impl<'a> Parser<'a> {
                 self.bump();
                 ExprKind::EnvRead(name)
             }
+            TokenKind::KwFn if matches!(self.peek_n(1), TokenKind::Dot) => {
+                // Explicit registry qualifier: `fn.files.markdowns(x)` (T113).
+                self.bump(); // fn
+                let mut segments: Vec<String> = Vec::new();
+                while self.eat(&TokenKind::Dot) {
+                    segments.push(self.expect_ident("a function path segment after `.`")?);
+                }
+                if segments.is_empty() {
+                    return Err(self.error(
+                        "expected a function path after `fn.`".to_string(),
+                        start,
+                        self.peek_token().end,
+                        "the explicit spelling is `fn.files.markdowns(args)`",
+                    ));
+                }
+                let full = format!("fn.{}", segments.join("."));
+                if matches!(self.peek(), TokenKind::LParen) {
+                    let args = self.parse_call_args()?;
+                    ExprKind::Call { name: full, args }
+                } else {
+                    ExprKind::Ident(full)
+                }
+            }
             TokenKind::KwIn => {
                 // `in` used as a name where an operand is expected (e.g. a redirect target).
                 self.bump();
@@ -1949,4 +2093,40 @@ fn binary(op: BinOp, lhs: Expr, rhs: Expr, parser: &Parser<'_>) -> Expr {
         },
         span: parser.span(start, end),
     }
+}
+
+/// Whether a block directly or transitively defines a `fn` with exactly `target` as its path
+/// (a definition mounted inside itself is `E_VALIDATION`, §8.13).
+fn nested_same_path(block: &Block, target: &[String]) -> bool {
+    block.stmts.iter().any(|stmt| match &stmt.kind {
+        StmtKind::Fn { path, body, .. } => path == target || nested_same_path(body, target),
+        StmtKind::If {
+            then_block,
+            else_branch,
+            ..
+        } => {
+            nested_same_path(then_block, target)
+                || match else_branch {
+                    Some(ElseBranch::Block(block)) => nested_same_path(block, target),
+                    Some(ElseBranch::If(inner)) => {
+                        matches!(&inner.kind, StmtKind::Fn { path, .. } if path == target)
+                    }
+                    None => false,
+                }
+        }
+        StmtKind::For { body, .. } | StmtKind::While { body, .. } => nested_same_path(body, target),
+        StmtKind::Match { arms, .. } => arms.iter().any(|arm| match &arm.body {
+            BlockOrExpr::Block(block) => nested_same_path(block, target),
+            BlockOrExpr::Expr(_) => false,
+        }),
+        StmtKind::Expr {
+            expr:
+                Expr {
+                    kind: ExprKind::Block(block),
+                    ..
+                },
+            ..
+        } => nested_same_path(block, target),
+        _ => false,
+    })
 }

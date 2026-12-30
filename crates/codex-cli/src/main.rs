@@ -20,6 +20,7 @@
 
 mod addr;
 mod cli;
+mod fn_cmd;
 mod get;
 mod literal;
 mod render;
@@ -31,7 +32,7 @@ use std::process::ExitCode;
 
 use clap::Parser;
 
-use crate::cli::{Cli, Command};
+use crate::cli::{Cli, Command, FnCommand};
 
 fn main() -> ExitCode {
     let cli = Cli::parse();
@@ -64,6 +65,9 @@ fn main() -> ExitCode {
             dry_run,
             json,
         } => write::run_rollback(addr.as_deref(), file.as_deref(), steps, dry_run, json),
+        Command::Fn { command } => match command {
+            FnCommand::List { json } => fn_cmd::run_list(json),
+        },
     };
     match result {
         Ok(output) => {

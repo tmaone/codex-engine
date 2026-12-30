@@ -31,16 +31,19 @@ pub enum StmtKind {
         /// The bound expression.
         value: Expr,
     },
-    /// `[export] fn mount.path(params) block`.
+    /// `[export] fn mount.path(params) block`, with an optional doc comment (`#: …`)
+    /// directly above the definition.
     Fn {
         /// `export` was written.
         export: bool,
-        /// The dotted mount path (§8.5).
+        /// The dotted mount path (§8.5/§8.13); one element for a plain function.
         path: Vec<String>,
         /// The parameters.
         params: Vec<Param>,
         /// The body block.
         body: Block,
+        /// The `#:` doc comment lines directly above the `fn`, joined with spaces.
+        doc: Option<String>,
     },
     /// `if cond block [else if | else block]`.
     If {
@@ -120,6 +123,8 @@ pub enum ElseBranch {
 pub struct Param {
     /// The parameter name.
     pub name: String,
+    /// The type annotation source text (`Str`, `ExistingPath{dir}`, …), when written.
+    pub annotation: Option<String>,
     /// The default expression, when written.
     pub default: Option<Expr>,
     /// The parameter's span.

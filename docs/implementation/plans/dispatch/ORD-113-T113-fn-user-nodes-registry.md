@@ -74,3 +74,104 @@ Env: host macOS arm64, cargo 1.101; repo `main` at `9c8f960` (T112) — 484 test
 docs on every push.
 
 ## ACK
+
+Mode: **Principal Rust Architect** — mounted functions (`fn.user.*`), export/registry and `codex
+fn list`; scope `crates/codex-lang/**`, `crates/codex-cli` (`fn_cmd.rs`, `main/cli`, tests),
+order file, `NEXT-STEPS.md` (plus the necessary `Cargo.toml`/`Cargo.lock` wiring for the
+`codex-lang` → `codex-cli` dependency and `serde`/`serde_json` in `codex-lang`). Out of scope:
+builtins (T114), `set`/writes (T116), graph persistence (M2), `codex run`.
+
+## RESULT
+
+**Dotted names and annotations (decided).** `StmtKind::Fn::path` is already `Vec<String>`
+(`FnPath`-shaped); dotted definitions keep the full path and **never bind the first segment** as a
+plain identifier (`fn a.b` leaves `a` unbound; verified). Parameter type annotations are now
+parsed (`name: Type`, with balanced `{}`/`[]`/`()` type text, e.g. `ExistingPath{dir}`,
+`List[Str]`) and stored as `Param::annotation: Option<String>`; the canonical writer preserves
+`name: Type`, and unannotated parameters are `Any` in `@switches`. Doc comments use **`#: <text>`**
+on one or more consecutive lines directly above the `fn`; lines are joined with one space; an
+ordinary `#` comment or blank line ends the block; `StmtKind::Fn::doc` stores it and the writer
+re-emits `#: …` so canonical round-trips preserve it.
+
+**Self-mounting static error (decided).** `E_VALIDATION` (as a `CodexError::Coded` from `parse`,
+`ErrorCode::Validation`) for (a) a path whose first segment is the registry namespace `fn`
+(`fn fn.a()`) — mounted inside the registry itself, and (b) a nested `fn` definition in the body
+with exactly the enclosing definition's path (`fn a.b() { fn a.b() { … } }`) — a definition
+mounted inside itself. (Also refused at export/eval via the registry validation.)
+
+**Reserved roots (decided, `RESERVED_ROOTS`).** `fs, pkg, config, env, shell, proc, net, sys,
+graph, recall, fn, bin, capability, lang, ctx`. A mount or export whose first segment is one of
+these is refused with `E_VALIDATION` naming the root (and writes nothing); a loaded file with a
+reserved root is skipped with a diagnostic. `files` is deliberately **not** reserved (the spec's
+`files.markdowns` example).
+
+**Root resolution (decided).** `config_home_from_env()`: `CODEX_CONFIG_HOME` (non-empty), else
+`$XDG_CONFIG_HOME/codex`, else `$HOME/.config/codex`; `fn_root(config_home)` returns
+`<config_home>/fn`; a mount path `a.b.c` is `<config_home>/fn/a/b/c.codex`. `Ctx::new`/`Ctx::
+with_budget` resolve the config home from the environment and load the registry; `Ctx::
+with_config_home` / `with_budget_and_config` / `set_config_home` take an explicit root; the CLI
+uses `config_home_from_env()`.
+
+**Export (decided).** `export_def(config_home, stmt)` validates the path, writes the canonical
+writer form of **the definition with `export` omitted** (the file is the stored definition) with a
+leading `#: <desc>` line when a doc exists, via a same-directory temp file (`0600`, `create_new`)
++ `sync_all` + `rename`; parent directories are created recursively with mode `0700`. Re-export
+replaces the file atomically. The node's `@source` is the target file path and the **line/column
+of the `fn` keyword in the written canonical file** (with a doc comment that is `2:1`). Evaluating
+`export fn` writes the file and records the node in `Ctx::exported_nodes()`; evaluating a dotted
+`fn` without `export` registers a T3 session mount; plain `fn` keeps the T112 identifier binding
+and is also reachable explicitly as `fn.<name>`. No config home for an `export fn` is
+`E_VALIDATION`.
+
+**Node record (decided).** `FnNode` (serde `Serialize`/`Deserialize`, JSON keys):
+`id` = `fn.user.<dotted path>`; `@desc` = doc or `""`; `@switches` = array of
+`{name, type, default}` with `type` = annotation or `"Any"`, `default` = bool presence;
+`@source` = `<file>:<line>:<col>`; `@kind` = `"routine"`; `embedding` =
+`<name> — <desc> (params: <params>)` where params are `name: Type` joined by `, ` (`Any` when
+unannotated) or `none` when there are no parameters (e.g. `files.markdowns — List markdown files
+in a directory (params: dir: ExistingPath{dir})`). `FnNode::name()` strips the `fn.user.` prefix.
+
+**Registry and call resolution (decided).** `FnRegistry::load` scans `<config_home>/fn/**/*.codex`
+recursively in **sorted path order**, parses each, skips unreadable/unparsable files and
+reserved-root definitions with `FnDiagnostic { file, message }` (never a crash, never aborts);
+duplicate paths keep the **later file in sorted path order** (and later statement within a file);
+diagnostics are exposed via `FnRegistry::diagnostics()` / `Ctx::diagnostics()`. Call resolution
+implements §8.10 T2/T3: a call chain `a.b.c(...)` first evaluates the lexical base — a Map field
+closure (or T112 type error when a lexical value exists) **wins**; an unbound base then looks for
+mounted `fn.a.b.c` in session mounts (`fn` evaluated in the current program) then the loaded
+registry, else `E_NOT_FOUND` naming the full path (`files.markdowns.missing`). Bare `f(...)`
+likewise checks lexical binding first, then mounted `fn.f`; explicit `fn.files.markdowns(...)`
+(parsed as a `Call` with the full `fn.…` name) always addresses the registry (session first).
+Pipelines `a |> f` / `a |> files.markdowns` use the same resolution. Arity uses T112's `E_TYPE`
+with the signature (`files.markdowns(dir = …)`); budgets/depth apply like any call.
+A mounted call frame's read parent is a fresh flattened snapshot of the caller's visible bindings
+merged under the definition's captured bindings — reads see the caller, writes/`=` assignment
+mutate only the snapshot copy, so the caller's bindings are untouched (tested); loaded registry
+closures start with empty captured bindings and no ambient authority.
+
+**CLI `codex fn list [--json]` (decided, `fn_cmd.rs`).** Text: header + aligned columns
+`name  params  source  desc` (two-space separators, rows sorted by name; params show
+`name: Type` and ` = …` when a default is present). `--json`: one JSON array of `FnNode` records
+sorted by name. Empty registry (both modes): stdout `no mounted functions\n`, exit **0**. A
+skipped bad file: stderr line `warning: skipped <path>: <message>` and exit **0** with the valid
+files listed/JSON-encoded. Exit codes: **0** success including diagnostics, **1** only a
+missing/unresolvable config home (`E_VALIDATION: …` on stderr), **2** clap usage errors.
+
+**Tests.** `crates/codex-lang/tests/fn_mount.rs` (11 tests) covers export file/node fields
+(including exact id, `@desc`, `@switches`, `@source`, `@kind`, embedding, mode 0600/0700,
+canonical file text and reparse idempotence), reload in a fresh `Ctx` and call via
+`files.markdowns(x)`, explicit `fn.files.markdowns(x)`, pipeline, lexical shadowing, caller-read
+isolation, wrong arity `E_TYPE` with signature, mounted recursion depth `E_BUDGET`, re-export
+replacement, corrupt-file skip/diagnostic, every reserved root, self-mount `E_VALIDATION`,
+duplicate sorted order, session mounts, and typed-param/doc round-trip.
+`crates/codex-cli/tests/fn_cli.rs` (6 tests) drives the built binary with `CODEX_CONFIG_HOME`:
+table, JSON array/fields, empty note, bad-file stderr + exit 0, missing config home exit 1, clap
+usage exit 2.
+
+**Gates.** `cargo fmt --all -- --check` clean; `cargo clippy --workspace --all-targets -- -D
+warnings` clean; `cargo test --workspace` **501 passed, 0 failed** (484 prior unchanged + 11 + 6
+new); no `unsafe`; no `unwrap`/`expect` in library code. Dependencies: `serde`/`serde_json` added
+to `codex-lang` (already in the workspace lock via `codex-proto`; `tempfile` only as a dev-dep)
+and `codex-lang` added as a path dependency of `codex-cli`; `Cargo.lock` updated. `tools/docs/
+check.py` shows only the known `Q01`. Commit on `main`; `git push origin main` refused unattended
+— the researcher pushes.

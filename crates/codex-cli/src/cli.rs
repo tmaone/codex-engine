@@ -117,4 +117,20 @@ command run)."
         #[arg(long)]
         json: bool,
     },
+    /// List mounted functions (`fn.user.*`) exported under the config home
+    Fn {
+        #[command(subcommand)]
+        command: FnCommand,
+    },
+}
+
+/// Subcommands of `codex fn`.
+#[derive(Debug, Subcommand)]
+pub(crate) enum FnCommand {
+    /// List mounted functions from `<config_home>/fn/**/*.codex`
+    List {
+        /// Print the array of FnNode records as JSON instead of a table
+        #[arg(long)]
+        json: bool,
+    },
 }
