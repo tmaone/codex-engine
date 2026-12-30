@@ -157,4 +157,12 @@ DoR written 2026-12-30 (D1–D7, T142–T146). **Dispatch held**: needs the GPU 
 
 | order | title | milestone | status | commit | kanban |
 |---|---|---|---|---|---|
-| [ORD-152](ORD-152-T156-m65-intent-compiler.md) | T156 — intent parser + grounding dictionary, capability registry + ensure, typed plan + dry-run + undo, verification + report, `intent.plan/run` agent surface, `txn.<id>` record, licence policy | M6.5 | **dispatched → development** | — | `t_9bd9d5b9` |
+| [ORD-152](ORD-152-T156-m65-intent-compiler.md) | T156 — intent parser + grounding dictionary, capability registry + ensure, typed plan + dry-run + undo, verification + report, `intent.plan/run` agent surface, `txn.<id>` record, licence policy | M6.5 | **done — verified** (development) | `6d0f459` | `t_9bd9d5b9` ✓ |
+
+**M6.5 closed 2026-12-30** — `M6.5-RESULTS.md` (D290); 938 tests; `tests/M6.5-EXIT.md`. Carried: §8 `intent.*` builtins, facet variants, on-demand runners, leases in `intent.run`.
+
+## M6.7 — Toolchains and grounding (v0.8)
+
+| order | title | milestone | status | commit | kanban |
+|---|---|---|---|---|---|
+| [ORD-153](ORD-153-T157-m67-toolchains-grounding.md) | T157 — toolchain model + id + lock, baselines + extension families, capability providers, grounding pipeline (man/help/completions → tool card with per-field confidence), learning layer, artifact registry + gc | M6.7 | **dispatched → development** | — | `{{KANBAN}}` |
