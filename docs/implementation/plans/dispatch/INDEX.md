@@ -45,6 +45,7 @@ Next: M1.5 language core (`M1.5-DoR.md`, ORD-110 …).
 | [ORD-113](ORD-113-T113-fn-user-nodes-registry.md) | T113 — graph-mounted functions (`fn.user.*` nodes), `export fn`, registry, `codex fn list` | M1.5 | **done — verified** (development) | `7838026` | `t_d539482c` ✓ |
 | [ORD-114](ORD-114-T114-stdlib.md) | T114 — stdlib L0–L1 (list vocabulary, strings, regex, parse/render) | M1.5 | **done — verified** (development) | `ba14fa8` | `t_605363cd` ✓ |
 | [ORD-115](ORD-115-T115-codex-run.md) | T115 — `codex run` (L0–L1 execution, external calls, redirects, `--dry-run`) | M1.5 | **done — verified** (development) | `b8b550d` | `t_1bf86dd9` ✓ |
-| [ORD-116](ORD-116-T116-set-through-gate.md) | T116 — `set` from the language through the gate | M1.5 | **dispatched → development** | — | `t_521c5925` |
+| [ORD-116](ORD-116-T116-set-through-gate.md) | T116 — `set` from the language through the gate | M1.5 | **done — verified** (development) | `fc7fd3d` | `t_521c5925` ✓ |
+| [ORD-117](ORD-117-T117-exit-script-inv11-fuzz.md) | T117 — exit script, INV11 corpus, 1 h fuzz run, `tests/M1.5-EXIT.md` | M1.5 | **dispatched → development** | — | `t_cd07e49b` |
 | ORD-117 | T117 — exit script, INV11 corpus, fuzz, `tests/M1.5-EXIT.md` | M1.5 | queued | — | `t_cd07e49b` |
 | ORD-118 | T118 — benches/M1.5 | M1.5 | queued | — | `t_8616325a` |
