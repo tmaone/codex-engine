@@ -1,23 +1,14 @@
-//! `codex daemon` — the supervised foreground daemon (`daemon run`) and the pure daemon-segment
-//! renderer entry (`daemon segment`) (M7.0-DoR D4; §18.4, §18.6, §21.7.2, §21.19; ORD-138).
+//! `codex daemon` — supervision (`daemon run`), the upgrade scaffolding seam (`work` /
+//! `work_status` / `job_output`, `drain`, `handoff_exit`), `daemon check`, and the pure
+//! daemon-segment renderer (M7.0-DoR D4/D5; §18.4–§18.6, §21.7.2, §21.19; ORD-138, ORD-139).
 //!
-//! `daemon run` takes the single-instance lock `<state>/daemon.lock` (0600, plain pid), binds the
-//! Unix socket (0600), writes `<state>/daemon.json` (0600, atomic), appends to
-//! `<state>/logs/daemon.log` (0600) and serves a line-delimited JSON endpoint:
-//! `{"op":"ping"}` → `{"ok":true,"pid":N}`; `{"op":"status"}` → the daemon state object with
-//! `uptime_s` recomputed; anything else → `{"ok":false,"error":"E_NOT_FOUND"}`; a malformed JSON
-//! line → `{"ok":false,"error":"E_PARSE"}` and the loop stays alive. SIGTERM/SIGINT log the
-//! signal, remove the socket, rewrite `daemon.json` with `running:false`, release the lock and
-//! exit 0 (launchd `KeepAlive.SuccessfulExit=false` parks it); SIGHUP re-reads `config.toml`
-//! (recorded path/bytes), bumps `reloads`, rewrites `daemon.json` and logs. Idle is a 50 ms
-//! `recv_timeout` plus nonblocking `accept` (no busy-spin); nothing redraws while idle.
-//!
-//! Default socket: `CODEX_SOCKET`, else the §18.3 rule — Linux `$XDG_RUNTIME_DIR/codex/daemon.sock`
-//! (fallback `<state>/run/daemon.sock`, then `/tmp/codex-<uid>/daemon.sock` over `sun_path`);
-//! macOS `~/Library/Runtime/codex/daemon.sock` (never `$TMPDIR`, fallback over 103 bytes). The
-//! socket path is rejected with `E_UNSAFE_PATH` when it exceeds the `sun_path` limit.
-//! Log rotation is not in this task.
+//! The `work` journal seam is explicit scaffolding for T139's upgrade test: M6 replaces the real
+//! job ledger. A job writes lines `{"seq":n,"text":"…"}` to `<state>/journal/<job_id>.jsonl`
+//! (0600, fsync per line) with metadata in `<state>/journal/<job_id>.meta.json` (0600); a
+//! checkpoint flushes the journal and appends `{"checkpoint":true,"seq":S}`, and the new
+//! generation resumes at S+1. Job output is read from the journal, never a pipe.
 
+use std::collections::HashMap;
 use std::env;
 use std::fs::{self, File, OpenOptions};
 use std::io::{BufRead, BufReader, Write};
@@ -25,9 +16,10 @@ use std::os::unix::fs::{MetadataExt, OpenOptionsExt, PermissionsExt};
 use std::os::unix::net::{UnixListener, UnixStream};
 use std::path::{Path, PathBuf};
 use std::process::Command;
-use std::sync::mpsc;
-use std::thread;
-use std::time::{Duration, SystemTime, UNIX_EPOCH};
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::{Arc, Mutex, MutexGuard, mpsc};
+use std::thread::{self, JoinHandle};
+use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 use codex_proto::{CodexError, ErrorCode, ErrorPayload};
 use codex_write::StateDir;
@@ -76,11 +68,27 @@ fn current_uid(home: &Path) -> String {
     "501".to_string()
 }
 
+fn resolve_binary() -> String {
+    if let Ok(exe) = env::current_exe()
+        && !exe.as_os_str().is_empty()
+    {
+        return exe.display().to_string();
+    }
+    if let Some(arg0) = env::args_os().next()
+        && !arg0.is_empty()
+    {
+        return PathBuf::from(arg0).display().to_string();
+    }
+    "codex".to_string()
+}
+
 /// The daemon's own state document (`daemon.json` and the socket `status` reply).
 #[derive(Debug, Clone)]
 struct DaemonState {
     pid: u32,
     version: String,
+    binary: String,
+    generation: u64,
     started_at: String,
     started_epoch: u64,
     state_dir: PathBuf,
@@ -92,6 +100,7 @@ struct DaemonState {
     running: bool,
     reloads: u64,
     mode: &'static str,
+    rolled_back: bool,
 }
 
 impl DaemonState {
@@ -103,6 +112,8 @@ impl DaemonState {
         json!({
             "pid": self.pid,
             "version": self.version,
+            "binary": self.binary,
+            "generation": self.generation,
             "started_at": self.started_at,
             "uptime_s": self.uptime_s(),
             "state_dir": self.state_dir.display().to_string(),
@@ -114,6 +125,7 @@ impl DaemonState {
             "mode": self.mode,
             "running": self.running,
             "reloads": self.reloads,
+            "rolled_back": self.rolled_back,
         })
     }
 }
@@ -136,142 +148,78 @@ pub(crate) struct DaemonStatus {
 /// Entry point from `main` for `codex daemon`.
 pub(crate) fn run_command(command: DaemonCommand) -> Result<String, CodexError> {
     match command {
-        DaemonCommand::Run { socket, state_dir } => {
-            run_daemon(socket.as_deref(), state_dir.as_deref())
-        }
+        DaemonCommand::Run {
+            socket,
+            state_dir,
+            adopt,
+        } => run_daemon(socket.as_deref(), state_dir.as_deref(), adopt),
         DaemonCommand::Segment {
             json,
             cols,
             motion,
             state,
         } => run_segment(json, cols, motion, state.as_deref()),
+        DaemonCommand::Check { json: _ } => run_check(),
     }
 }
 
-/// The daemon run entry: foreground loop; returns `Ok("")` after a graceful SIGTERM/SIGINT.
-pub(crate) fn run_daemon(
-    socket_arg: Option<&str>,
-    state_dir_arg: Option<&str>,
-) -> Result<String, CodexError> {
-    let root = resolve_state_root(state_dir_arg)?;
-    let state = StateDir::at(&root)?;
-    let state_root = state.root().to_path_buf();
-    let socket_path = resolve_socket_path(socket_arg, &state_root)?;
-    validate_socket_len(&socket_path)?;
-    ensure_socket_parent(&socket_path)?;
-
-    let lock = DaemonLock::acquire(&state_root)?;
-    let mut log = DaemonLog::open(&state_root)?;
-
-    // Install the signal handlers before the state file or socket becomes visible, so a signal
-    // sent as soon as `daemon.json` appears is handled rather than killing the default action.
-    let mut signals = Signals::new([SIGTERM, SIGINT, SIGHUP])
-        .map_err(|error| validation(format!("cannot install signal handlers: {error}")))?;
-    let (signal_tx, signal_rx) = mpsc::channel();
-    let _signal_thread = thread::spawn(move || {
-        for signal in signals.forever() {
-            if signal_tx.send(signal).is_err() {
-                break;
-            }
-        }
-    });
-
-    prepare_socket(&socket_path)?;
-    let listener = UnixListener::bind(&socket_path).map_err(|error| {
-        validation(format!(
-            "cannot bind daemon socket `{}`: {error}",
-            socket_path.display()
-        ))
-    })?;
-    {
-        let _ = fs::set_permissions(&socket_path, fs::Permissions::from_mode(0o600));
-    }
-    listener.set_nonblocking(true).map_err(|error| {
-        validation(format!(
-            "cannot make the daemon socket nonblocking: {error}"
-        ))
-    })?;
-
-    let started_epoch = now_epoch();
-    let mut data = DaemonState {
-        pid: std::process::id(),
-        version: env!("CARGO_PKG_VERSION").to_string(),
-        started_at: rfc3339_utc(started_epoch),
-        started_epoch,
-        state_dir: state_root.clone(),
-        socket: socket_path.clone(),
-        epoch: state.read_epoch().unwrap_or(0),
-        workers: 0,
-        queue_depth: 0,
-        last_restart: None,
-        running: true,
-        reloads: 0,
-        mode: "foreground",
-    };
-    if let Err(error) = write_state_file(&state_root, &data) {
-        drop(listener);
-        let _ = fs::remove_file(&socket_path);
-        return Err(error);
-    }
-    log.write(
-        "start",
-        &format!(
-            "pid={} version={} socket={}",
-            data.pid,
-            data.version,
-            socket_path.display()
-        ),
-    );
-
-    loop {
-        loop {
-            match listener.accept() {
-                Ok((stream, _)) => handle_client(stream, &data),
-                Err(error) if error.kind() == std::io::ErrorKind::WouldBlock => break,
-                Err(error) if error.kind() == std::io::ErrorKind::Interrupted => continue,
-                Err(_) => break,
-            }
-        }
-        match signal_rx.recv_timeout(IDLE_WAIT) {
-            Ok(signal) if signal == SIGTERM || signal == SIGINT => {
-                let name = if signal == SIGTERM {
-                    "SIGTERM"
-                } else {
-                    "SIGINT"
-                };
-                log.write("signal", &format!("signal={name}"));
-                break;
-            }
-            Ok(signal) if signal == SIGHUP => {
-                let reloaded = reload_config();
-                data.reloads = data.reloads.saturating_add(1);
-                write_state_file(&state_root, &data)?;
-                log.write(
-                    "reload",
-                    &format!(
-                        "reloads={} config={} found={} bytes={}",
-                        data.reloads,
-                        reloaded.path.display(),
-                        reloaded.found,
-                        reloaded.bytes
+/// `codex daemon check`: a one-shot read-only store check reporting the schema epoch and version
+/// as JSON; exits 0 or errors naming what is wrong (ORD-139/§18.5 prepare and verify).
+fn run_check() -> Result<String, CodexError> {
+    let root = resolve_state_root(None)?;
+    let epoch = match fs::symlink_metadata(&root) {
+        Ok(metadata) => {
+            if metadata.file_type().is_symlink() {
+                return Err(coded(
+                    ErrorCode::UnsafePath,
+                    format!(
+                        "state directory `{}` is a symlink; refusing to open the store",
+                        root.display()
                     ),
-                );
+                ));
             }
-            Ok(_) => {}
-            Err(mpsc::RecvTimeoutError::Timeout) => {}
-            Err(mpsc::RecvTimeoutError::Disconnected) => break,
+            if !metadata.is_dir() {
+                return Err(validation(format!(
+                    "state path `{}` is not a directory",
+                    root.display()
+                )));
+            }
+            let epoch_path = root.join("epoch");
+            match fs::read_to_string(&epoch_path) {
+                Ok(text) => text.trim().parse::<u64>().map_err(|_| {
+                    validation(format!(
+                        "state epoch `{}` is not an unsigned integer",
+                        epoch_path.display()
+                    ))
+                })?,
+                Err(error) if error.kind() == std::io::ErrorKind::NotFound => 0,
+                Err(error) => {
+                    return Err(validation(format!(
+                        "cannot read state epoch `{}`: {error}",
+                        epoch_path.display()
+                    )));
+                }
+            }
         }
-    }
-
-    // Graceful shutdown: close the listener, clean the socket, mark the state stopped, log,
-    // then drop the lock guard (which removes `daemon.lock`). Exit status is 0 by design.
-    drop(listener);
-    let _ = fs::remove_file(&socket_path);
-    data.running = false;
-    let _ = write_state_file(&state_root, &data);
-    log.write("shutdown", &format!("pid={} status=0", data.pid));
-    drop(lock);
-    Ok(String::new())
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => 0,
+        Err(error) => {
+            return Err(validation(format!(
+                "cannot inspect state directory `{}`: {error}",
+                root.display()
+            )));
+        }
+    };
+    let value = json!({
+        "ok": true,
+        "version": env!("CARGO_PKG_VERSION"),
+        "schema_epoch": epoch,
+        "epoch": epoch,
+        "state_dir": root.display().to_string(),
+    });
+    let mut text = serde_json::to_string(&value)
+        .map_err(|error| validation(format!("cannot encode daemon check JSON: {error}")))?;
+    text.push('\n');
+    Ok(text)
 }
 
 fn resolve_state_root(arg: Option<&str>) -> Result<PathBuf, CodexError> {
@@ -443,7 +391,7 @@ fn pid_alive(pid: u32) -> bool {
         .unwrap_or(false)
 }
 
-fn kill_program() -> &'static str {
+pub(crate) fn kill_program() -> &'static str {
     for candidate in ["/bin/kill", "/usr/bin/kill"] {
         if Path::new(candidate).is_file() {
             return candidate;
@@ -543,10 +491,92 @@ impl DaemonLog {
     }
 
     fn write(&mut self, event: &str, detail: &str) {
-        let line = format!("{} {event} {detail}\n", rfc3339_utc(now_epoch()));
+        let line = format!("{} {event} {detail}\n", now_iso());
         let _ = self.file.write_all(line.as_bytes());
         let _ = self.file.flush();
     }
+}
+
+/// Append a timestamped line to `<state>/logs/daemon.log` from another command (service upgrade
+/// sequence logging). Creates the logs directory 0700 and the file 0600 on first use.
+pub(crate) fn append_log_line(
+    state_root: &Path,
+    event: &str,
+    detail: &str,
+) -> Result<(), CodexError> {
+    let mut log = DaemonLog::open(state_root)?;
+    log.write(event, detail);
+    Ok(())
+}
+
+pub(crate) fn now_iso() -> String {
+    rfc3339_utc(now_epoch())
+}
+
+pub(crate) fn write_json_atomic(path: &Path, value: &Value, mode: u32) -> Result<(), CodexError> {
+    if let Some(parent) = path.parent() {
+        fs::create_dir_all(parent).map_err(|error| {
+            validation(format!(
+                "cannot create directory `{}`: {error}",
+                parent.display()
+            ))
+        })?;
+    }
+    if let Ok(metadata) = fs::symlink_metadata(path)
+        && metadata.file_type().is_symlink()
+    {
+        return Err(coded(
+            ErrorCode::UnsafePath,
+            format!("`{}` is a symlink; refusing to write", path.display()),
+        ));
+    }
+    let mut text = serde_json::to_string_pretty(value)
+        .map_err(|error| validation(format!("cannot encode `{}`: {error}", path.display())))?;
+    text.push('\n');
+    let nanos = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map(|duration| duration.as_nanos())
+        .unwrap_or(0);
+    let temp = path.with_file_name(format!(
+        ".{}.{}.{nanos}.tmp",
+        path.file_name()
+            .and_then(|name| name.to_str())
+            .unwrap_or("json"),
+        std::process::id()
+    ));
+    let mut file = OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .mode(mode)
+        .open(&temp)
+        .map_err(|error| {
+            validation(format!(
+                "cannot create temp file `{}`: {error}",
+                temp.display()
+            ))
+        })?;
+    let result = (|| -> std::io::Result<()> {
+        file.write_all(text.as_bytes())?;
+        file.sync_all()?;
+        Ok(())
+    })();
+    drop(file);
+    if let Err(error) = result {
+        let _ = fs::remove_file(&temp);
+        return Err(validation(format!(
+            "cannot write `{}`: {error}",
+            path.display()
+        )));
+    }
+    if let Err(error) = fs::rename(&temp, path) {
+        let _ = fs::remove_file(&temp);
+        return Err(validation(format!(
+            "cannot install `{}`: {error}",
+            path.display()
+        )));
+    }
+    let _ = fs::set_permissions(path, fs::Permissions::from_mode(mode));
+    Ok(())
 }
 
 struct ReloadedConfig {
@@ -583,61 +613,710 @@ fn reload_config() -> ReloadedConfig {
 
 fn write_state_file(state_root: &Path, data: &DaemonState) -> Result<(), CodexError> {
     let path = state_root.join("daemon.json");
-    if let Ok(metadata) = fs::symlink_metadata(&path)
-        && metadata.file_type().is_symlink()
+    write_json_atomic(&path, &data.to_json(), 0o600)
+}
+
+// ---------------------------------------------------------------------------------------------
+// Jobs / journal seam (scaffolding superseded by M6's real job ledger)
+// ---------------------------------------------------------------------------------------------
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum JobState {
+    Running,
+    Done,
+    Checkpointed,
+    Adopted,
+}
+
+impl JobState {
+    fn name(self) -> &'static str {
+        match self {
+            JobState::Running => "running",
+            JobState::Done => "done",
+            JobState::Checkpointed => "checkpointed",
+            JobState::Adopted => "adopted",
+        }
+    }
+}
+
+#[derive(Debug)]
+struct JobEntry {
+    job_id: String,
+    steps: u64,
+    step_ms: u64,
+    state: JobState,
+    seq: u64,
+    journal_path: PathBuf,
+    meta_path: PathBuf,
+    stop: Arc<AtomicBool>,
+    handle: Option<JoinHandle<()>>,
+}
+
+#[derive(Debug, Clone)]
+struct JobMeta {
+    job_id: String,
+    steps: u64,
+    step_ms: u64,
+    state: JobState,
+    seq: u64,
+}
+
+impl JobMeta {
+    fn to_json(&self) -> Value {
+        json!({
+            "job_id": self.job_id,
+            "steps": self.steps,
+            "step_ms": self.step_ms,
+            "state": self.state.name(),
+            "seq": self.seq,
+        })
+    }
+}
+
+fn parse_job_state(text: &str) -> JobState {
+    match text {
+        "done" => JobState::Done,
+        "checkpointed" => JobState::Checkpointed,
+        "adopted" => JobState::Adopted,
+        _ => JobState::Running,
+    }
+}
+
+fn read_job_meta(path: &Path) -> Option<JobMeta> {
+    let text = fs::read_to_string(path).ok()?;
+    let value: Value = serde_json::from_str(&text).ok()?;
+    Some(JobMeta {
+        job_id: value.get("job_id")?.as_str()?.to_string(),
+        steps: value.get("steps")?.as_u64()?,
+        step_ms: value.get("step_ms").and_then(Value::as_u64).unwrap_or(0),
+        state: parse_job_state(
+            value
+                .get("state")
+                .and_then(Value::as_str)
+                .unwrap_or("running"),
+        ),
+        seq: value.get("seq").and_then(Value::as_u64).unwrap_or(0),
+    })
+}
+
+/// Read a job's metadata by id from `<state>/journal/<id>.meta.json` (clean-drain done jobs and
+/// checkpointed jobs remain queryable after their process is gone). Job ids are restricted to a
+/// filename-safe alphabet so a socket request cannot traverse out of the journal directory.
+fn read_job_meta_by_id(state_root: &Path, job_id: &str) -> Option<JobMeta> {
+    if job_id.is_empty()
+        || !job_id
+            .chars()
+            .all(|ch| ch.is_ascii_alphanumeric() || ch == '-' || ch == '_')
     {
-        return Err(coded(
-            ErrorCode::UnsafePath,
-            format!(
-                "daemon state file `{}` is a symlink; refusing to write",
+        return None;
+    }
+    read_job_meta(&journal_dir(state_root).join(format!("{job_id}.meta.json")))
+}
+
+fn write_job_meta(entry: &JobEntry) -> Result<(), CodexError> {
+    let meta = JobMeta {
+        job_id: entry.job_id.clone(),
+        steps: entry.steps,
+        step_ms: entry.step_ms,
+        state: entry.state,
+        seq: entry.seq,
+    };
+    write_json_atomic(&entry.meta_path, &meta.to_json(), 0o600)
+}
+
+#[derive(Debug, Clone)]
+struct HandoffJob {
+    job_id: String,
+    seq: u64,
+}
+
+#[derive(Debug, Clone)]
+struct Handoff {
+    generation: u64,
+    from_pid: Option<u32>,
+    to_binary: String,
+    started_at: String,
+    jobs: Vec<HandoffJob>,
+    journal_flush_seq: u64,
+    rolled_back: bool,
+}
+
+fn read_handoff(state_root: &Path) -> Result<Option<Handoff>, CodexError> {
+    let path = state_root.join("handoff.json");
+    let text = match fs::read_to_string(&path) {
+        Ok(text) => text,
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => return Ok(None),
+        Err(error) => {
+            return Err(validation(format!(
+                "cannot read handoff `{}`: {error}",
                 path.display()
-            ),
-        ));
-    }
-    let mut text = serde_json::to_string_pretty(&data.to_json())
-        .map_err(|error| validation(format!("cannot encode daemon state: {error}")))?;
-    text.push('\n');
-    let nanos = SystemTime::now()
-        .duration_since(UNIX_EPOCH)
-        .map(|duration| duration.as_nanos())
-        .unwrap_or(0);
-    let temp = state_root.join(format!(".daemon.json.{}.{nanos}.tmp", std::process::id()));
-    let mut file = OpenOptions::new()
-        .write(true)
-        .create_new(true)
-        .mode(0o600)
-        .open(&temp)
-        .map_err(|error| {
-            validation(format!(
-                "cannot create daemon state temp file `{}`: {error}",
-                temp.display()
-            ))
-        })?;
-    let result = (|| -> std::io::Result<()> {
-        file.write_all(text.as_bytes())?;
-        file.sync_all()?;
-        Ok(())
-    })();
-    drop(file);
-    if let Err(error) = result {
-        let _ = fs::remove_file(&temp);
-        return Err(validation(format!(
-            "cannot write daemon state `{}`: {error}",
+            )));
+        }
+    };
+    let value: Value = serde_json::from_str(&text).map_err(|error| {
+        validation(format!(
+            "handoff `{}` is not valid JSON: {error}",
             path.display()
-        )));
+        ))
+    })?;
+    let jobs = value
+        .get("jobs")
+        .and_then(Value::as_array)
+        .map(|items| {
+            items
+                .iter()
+                .filter_map(|item| {
+                    Some(HandoffJob {
+                        job_id: item.get("job_id")?.as_str()?.to_string(),
+                        seq: item.get("seq")?.as_u64()?,
+                    })
+                })
+                .collect()
+        })
+        .unwrap_or_default();
+    Ok(Some(Handoff {
+        generation: value.get("generation").and_then(Value::as_u64).unwrap_or(0),
+        from_pid: value
+            .get("from_pid")
+            .and_then(Value::as_u64)
+            .map(|pid| pid as u32),
+        to_binary: value
+            .get("to_binary")
+            .and_then(Value::as_str)
+            .unwrap_or_default()
+            .to_string(),
+        started_at: value
+            .get("started_at")
+            .and_then(Value::as_str)
+            .unwrap_or_default()
+            .to_string(),
+        jobs,
+        journal_flush_seq: value
+            .get("journal_flush_seq")
+            .and_then(Value::as_u64)
+            .unwrap_or(0),
+        rolled_back: value
+            .get("rolled_back")
+            .and_then(Value::as_bool)
+            .unwrap_or(false),
+    }))
+}
+
+struct DaemonCore {
+    state: DaemonState,
+    jobs: HashMap<String, JobEntry>,
+    draining: bool,
+    next_job: u64,
+}
+
+struct Shared {
+    core: Mutex<DaemonCore>,
+    state_root: PathBuf,
+    log: Mutex<DaemonLog>,
+    shutdown: AtomicBool,
+    shutdown_reason: Mutex<Option<String>>,
+}
+
+impl Shared {
+    fn core(&self) -> MutexGuard<'_, DaemonCore> {
+        self.core
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
     }
-    if let Err(error) = fs::rename(&temp, &path) {
-        let _ = fs::remove_file(&temp);
-        return Err(validation(format!(
-            "cannot install daemon state `{}`: {error}",
-            path.display()
-        )));
+
+    fn log_write(&self, event: &str, detail: &str) {
+        let mut log = self
+            .log
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        log.write(event, detail);
     }
-    let _ = fs::set_permissions(&path, fs::Permissions::from_mode(0o600));
+
+    fn request_shutdown(&self, reason: &str) {
+        let mut reason_guard = self
+            .shutdown_reason
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        if reason_guard.is_none() {
+            *reason_guard = Some(reason.to_string());
+        }
+        drop(reason_guard);
+        self.shutdown.store(true, Ordering::SeqCst);
+    }
+
+    fn shutdown_reason(&self) -> Option<String> {
+        self.shutdown_reason
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .clone()
+    }
+}
+
+fn refresh_counts(core: &mut DaemonCore) {
+    let mut workers = 0u64;
+    let mut queue_depth = 0u64;
+    for job in core.jobs.values() {
+        if matches!(job.state, JobState::Running | JobState::Adopted) {
+            workers += 1;
+        }
+        if job.state != JobState::Done {
+            queue_depth += 1;
+        }
+    }
+    core.state.workers = workers;
+    core.state.queue_depth = queue_depth;
+}
+
+fn persist_state(shared: &Shared, core: &DaemonCore) {
+    let _ = write_state_file(&shared.state_root, &core.state);
+}
+
+fn journal_dir(state_root: &Path) -> PathBuf {
+    state_root.join("journal")
+}
+
+fn prepare_journal_dir(state_root: &Path) -> Result<(), CodexError> {
+    let dir = journal_dir(state_root);
+    fs::create_dir_all(&dir).map_err(|error| {
+        validation(format!(
+            "cannot create journal directory `{}`: {error}",
+            dir.display()
+        ))
+    })?;
+    let _ = fs::set_permissions(&dir, fs::Permissions::from_mode(0o700));
     Ok(())
 }
 
-fn handle_client(stream: UnixStream, data: &DaemonState) {
+fn open_journal(path: &Path) -> std::io::Result<File> {
+    let file = OpenOptions::new()
+        .create(true)
+        .append(true)
+        .mode(0o600)
+        .open(path)?;
+    let _ = fs::set_permissions(path, fs::Permissions::from_mode(0o600));
+    Ok(file)
+}
+
+fn write_journal_line(file: &mut File, line: &str) -> std::io::Result<()> {
+    file.write_all(line.as_bytes())?;
+    file.flush()?;
+    // fsync per line: small K in the scaffolding seam keeps restart durable with no batching.
+    file.sync_data()
+}
+
+fn append_checkpoint_record(path: &Path, seq: u64) -> Result<(), CodexError> {
+    let mut file = open_journal(path).map_err(|error| {
+        validation(format!("cannot open journal `{}`: {error}", path.display()))
+    })?;
+    let line = format!("{}\n", json!({"checkpoint": true, "seq": seq}));
+    write_journal_line(&mut file, &line).map_err(|error| {
+        validation(format!(
+            "cannot append checkpoint to journal `{}`: {error}",
+            path.display()
+        ))
+    })?;
+    Ok(())
+}
+
+fn spawn_job_thread(shared: Arc<Shared>, job_id: String, start_seq: u64) {
+    let (journal_path, stop) = {
+        let core = shared.core();
+        let Some(job) = core.jobs.get(&job_id) else {
+            return;
+        };
+        (job.journal_path.clone(), job.stop.clone())
+    };
+    let thread_shared = shared.clone();
+    let thread_id = job_id.clone();
+    let handle = thread::spawn(move || {
+        let mut file = match open_journal(&journal_path) {
+            Ok(file) => file,
+            Err(_) => {
+                let mut core = thread_shared.core();
+                finish_job_locked(&mut core, &thread_id, 0);
+                refresh_counts(&mut core);
+                persist_state(&thread_shared, &core);
+                return;
+            }
+        };
+        let mut seq = start_seq;
+        loop {
+            if stop.load(Ordering::SeqCst) {
+                break;
+            }
+            let (steps, step_ms, current_state) = {
+                let core = thread_shared.core();
+                match core.jobs.get(&thread_id) {
+                    Some(job) => (job.steps, job.step_ms, job.state),
+                    None => break,
+                }
+            };
+            if !matches!(current_state, JobState::Running | JobState::Adopted) {
+                break;
+            }
+            if seq >= steps {
+                finish_job(&thread_shared, &thread_id, seq);
+                break;
+            }
+            let next = seq.saturating_add(1);
+            let line = format!("{}\n", json!({"seq": next, "text": format!("line {next}")}));
+            if write_journal_line(&mut file, &line).is_err() {
+                break;
+            }
+            seq = next;
+            {
+                let mut core = thread_shared.core();
+                if let Some(job) = core.jobs.get_mut(&thread_id) {
+                    job.seq = seq;
+                }
+                if seq >= steps {
+                    finish_job_locked(&mut core, &thread_id, seq);
+                    refresh_counts(&mut core);
+                    persist_state(&thread_shared, &core);
+                    break;
+                }
+            }
+            if step_ms > 0 {
+                thread::sleep(Duration::from_millis(step_ms));
+            }
+        }
+    });
+    let mut core = shared.core();
+    if let Some(job) = core.jobs.get_mut(&job_id) {
+        job.handle = Some(handle);
+    }
+}
+
+fn finish_job(shared: &Shared, job_id: &str, seq: u64) {
+    let mut core = shared.core();
+    finish_job_locked(&mut core, job_id, seq);
+    refresh_counts(&mut core);
+    persist_state(shared, &core);
+}
+
+fn finish_job_locked(core: &mut DaemonCore, job_id: &str, seq: u64) {
+    if let Some(job) = core.jobs.get_mut(job_id)
+        && matches!(job.state, JobState::Running | JobState::Adopted)
+    {
+        job.seq = seq;
+        job.state = JobState::Done;
+        let meta = JobMeta {
+            job_id: job.job_id.clone(),
+            steps: job.steps,
+            step_ms: job.step_ms,
+            state: job.state,
+            seq: job.seq,
+        };
+        let _ = write_json_atomic(&job.meta_path, &meta.to_json(), 0o600);
+    }
+}
+
+fn start_work(shared: &Arc<Shared>, steps: u64, step_ms: u64) -> Result<String, CodexError> {
+    prepare_journal_dir(&shared.state_root)?;
+    let job_id = {
+        let mut core = shared.core();
+        core.next_job = core.next_job.saturating_add(1);
+        format!("job-{}-{}", std::process::id(), core.next_job)
+    };
+    let journal_path = journal_dir(&shared.state_root).join(format!("{job_id}.jsonl"));
+    let meta_path = journal_dir(&shared.state_root).join(format!("{job_id}.meta.json"));
+    let stop = Arc::new(AtomicBool::new(false));
+    // Create the journal file up front so the response never points at a missing journal.
+    let _ = open_journal(&journal_path).map_err(|error| {
+        validation(format!(
+            "cannot create journal `{}`: {error}",
+            journal_path.display()
+        ))
+    })?;
+    let entry = JobEntry {
+        job_id: job_id.clone(),
+        steps,
+        step_ms,
+        state: JobState::Running,
+        seq: 0,
+        journal_path,
+        meta_path,
+        stop,
+        handle: None,
+    };
+    write_job_meta(&entry)?;
+    {
+        let mut core = shared.core();
+        core.jobs.insert(job_id.clone(), entry);
+        refresh_counts(&mut core);
+        persist_state(shared, &core);
+    }
+    spawn_job_thread(shared.clone(), job_id.clone(), 0);
+    Ok(job_id)
+}
+
+fn active_job_count(core: &DaemonCore) -> u64 {
+    core.jobs
+        .values()
+        .filter(|job| matches!(job.state, JobState::Running | JobState::Adopted))
+        .count() as u64
+}
+
+/// Stop running/adopted job threads and append a checkpoint record at each job's last seq.
+fn checkpoint_running_jobs(shared: &Shared) -> Vec<HandoffJob> {
+    let mut threads: Vec<JoinHandle<()>> = Vec::new();
+    {
+        let mut core = shared.core();
+        for job in core.jobs.values_mut() {
+            if matches!(job.state, JobState::Running | JobState::Adopted) {
+                job.stop.store(true, Ordering::SeqCst);
+                if let Some(handle) = job.handle.take() {
+                    threads.push(handle);
+                }
+            }
+        }
+    }
+    for handle in threads {
+        let _ = handle.join();
+    }
+    let mut adopted = Vec::new();
+    {
+        let mut core = shared.core();
+        let ids: Vec<String> = core
+            .jobs
+            .iter()
+            .filter(|(_, job)| matches!(job.state, JobState::Running | JobState::Adopted))
+            .map(|(id, _)| id.clone())
+            .collect();
+        for id in ids {
+            let Some(job) = core.jobs.get_mut(&id) else {
+                continue;
+            };
+            if append_checkpoint_record(&job.journal_path, job.seq).is_ok() {
+                job.state = JobState::Checkpointed;
+                let meta = JobMeta {
+                    job_id: job.job_id.clone(),
+                    steps: job.steps,
+                    step_ms: job.step_ms,
+                    state: job.state,
+                    seq: job.seq,
+                };
+                let _ = write_json_atomic(&job.meta_path, &meta.to_json(), 0o600);
+                adopted.push(HandoffJob {
+                    job_id: job.job_id.clone(),
+                    seq: job.seq,
+                });
+            }
+        }
+        refresh_counts(&mut core);
+        persist_state(shared, &core);
+    }
+    adopted
+}
+
+fn handle_drain(shared: &Arc<Shared>, timeout_s: u64) -> String {
+    {
+        let mut core = shared.core();
+        core.draining = true;
+    }
+    shared.log_write("drain", &format!("timeout_s={timeout_s}"));
+    let deadline = Instant::now() + Duration::from_secs(timeout_s);
+    loop {
+        let idle = {
+            let core = shared.core();
+            active_job_count(&core) == 0
+        };
+        if idle {
+            break;
+        }
+        if Instant::now() >= deadline {
+            let checkpointed = checkpoint_running_jobs(shared);
+            shared.log_write(
+                "checkpoint",
+                &format!(
+                    "jobs={}",
+                    checkpointed
+                        .iter()
+                        .map(|job| format!("{}:{}", job.job_id, job.seq))
+                        .collect::<Vec<_>>()
+                        .join(",")
+                ),
+            );
+            break;
+        }
+        thread::sleep(Duration::from_millis(10));
+    }
+    let core = shared.core();
+    let jobs: Vec<Value> = core
+        .jobs
+        .values()
+        .filter(|job| job.state == JobState::Checkpointed)
+        .map(|job| json!({"job_id": job.job_id, "seq": job.seq}))
+        .collect();
+    let journal_flush_seq = core.jobs.values().map(|job| job.seq).max().unwrap_or(0);
+    let drained = if jobs.is_empty() {
+        "clean"
+    } else {
+        "checkpointed"
+    };
+    json!({
+        "ok": true,
+        "drained": drained,
+        "jobs": jobs,
+        "journal_flush_seq": journal_flush_seq,
+        "from_pid": core.state.pid,
+        "generation": core.state.generation,
+    })
+    .to_string()
+}
+
+struct Reply {
+    text: String,
+    handoff_exit: bool,
+}
+
+fn respond(line: &str, shared: &Arc<Shared>) -> Reply {
+    let value: Value = match serde_json::from_str(line) {
+        Ok(value) => value,
+        Err(_) => {
+            return Reply {
+                text: json!({"ok": false, "error": "E_PARSE"}).to_string(),
+                handoff_exit: false,
+            };
+        }
+    };
+    let Some(object) = value.as_object() else {
+        return Reply {
+            text: json!({"ok": false, "error": "E_NOT_FOUND"}).to_string(),
+            handoff_exit: false,
+        };
+    };
+    let reply = match object.get("op").and_then(Value::as_str) {
+        Some("ping") => {
+            let core = shared.core();
+            json!({"ok": true, "pid": core.state.pid}).to_string()
+        }
+        Some("status") => {
+            let core = shared.core();
+            core.state.to_json().to_string()
+        }
+        Some("work") => {
+            let draining = {
+                let core = shared.core();
+                core.draining
+            };
+            if draining {
+                json!({"ok": false, "code": "E_RETRY", "retry_after_s": 1}).to_string()
+            } else {
+                let steps = object.get("steps").and_then(Value::as_u64).unwrap_or(0);
+                let step_ms = object.get("step_ms").and_then(Value::as_u64).unwrap_or(0);
+                match start_work(shared, steps, step_ms) {
+                    Ok(job_id) => {
+                        let pid = {
+                            let core = shared.core();
+                            core.state.pid
+                        };
+                        json!({"ok": true, "job_id": job_id, "pid": pid}).to_string()
+                    }
+                    Err(error) => {
+                        json!({"ok": false, "error": format!("{}", error.to_payload().code)})
+                            .to_string()
+                    }
+                }
+            }
+        }
+        Some("work_status") => {
+            let job_id = object.get("job").and_then(Value::as_str);
+            let core = shared.core();
+            if let Some(job) = job_id.and_then(|id| core.jobs.get(id)) {
+                json!({"state": job.state.name(), "seq": job.seq}).to_string()
+            } else if let Some(meta) =
+                job_id.and_then(|id| read_job_meta_by_id(&shared.state_root, id))
+            {
+                json!({"state": meta.state.name(), "seq": meta.seq}).to_string()
+            } else {
+                json!({"ok": false, "error": "E_NOT_FOUND"}).to_string()
+            }
+        }
+        Some("job_output") => {
+            let job_id = object.get("job").and_then(Value::as_str);
+            let since = object.get("since").and_then(Value::as_u64).unwrap_or(0);
+            let (entry_path, state, last_seq) = {
+                let core = shared.core();
+                match job_id.and_then(|id| core.jobs.get(id)) {
+                    Some(job) => (
+                        Some(job.journal_path.clone()),
+                        Some(job.state.name()),
+                        Some(job.seq),
+                    ),
+                    None => match job_id.and_then(|id| read_job_meta_by_id(&shared.state_root, id))
+                    {
+                        Some(meta) => (
+                            Some(
+                                journal_dir(&shared.state_root)
+                                    .join(format!("{}.jsonl", meta.job_id)),
+                            ),
+                            Some(meta.state.name()),
+                            Some(meta.seq),
+                        ),
+                        None => (None, None, None),
+                    },
+                }
+            };
+            match entry_path {
+                Some(path) => {
+                    let lines = read_job_lines(&path, since);
+                    json!({
+                        "ok": true,
+                        "job": job_id,
+                        "state": state,
+                        "seq": last_seq,
+                        "lines": lines,
+                    })
+                    .to_string()
+                }
+                None => json!({"ok": false, "error": "E_NOT_FOUND"}).to_string(),
+            }
+        }
+        Some("drain") => {
+            let timeout_s = object
+                .get("drain_timeout_s")
+                .and_then(Value::as_u64)
+                .unwrap_or(60);
+            handle_drain(shared, timeout_s)
+        }
+        Some("handoff_exit") => {
+            return Reply {
+                text: json!({"ok": true}).to_string(),
+                handoff_exit: true,
+            };
+        }
+        Some(_) | None => json!({"ok": false, "error": "E_NOT_FOUND"}).to_string(),
+    };
+    Reply {
+        text: reply,
+        handoff_exit: false,
+    }
+}
+
+fn read_job_lines(path: &Path, since: u64) -> Vec<Value> {
+    let Ok(text) = fs::read_to_string(path) else {
+        return Vec::new();
+    };
+    let mut lines = Vec::new();
+    for line in text.lines() {
+        let Ok(value) = serde_json::from_str::<Value>(line) else {
+            continue;
+        };
+        if value.get("checkpoint").and_then(Value::as_bool) == Some(true) {
+            continue;
+        }
+        let Some(seq) = value.get("seq").and_then(Value::as_u64) else {
+            continue;
+        };
+        if seq > since && value.get("text").is_some() {
+            lines.push(value);
+        }
+    }
+    lines
+}
+
+fn handle_client(stream: UnixStream, shared: Arc<Shared>) {
     let _ = stream.set_read_timeout(Some(CLIENT_TIMEOUT));
     let _ = stream.set_write_timeout(Some(CLIENT_TIMEOUT));
     let Ok(read_stream) = stream.try_clone() else {
@@ -657,11 +1336,18 @@ fn handle_client(stream: UnixStream, data: &DaemonState) {
                     let _ = writer.flush();
                     break;
                 }
-                let reply = respond(line.trim(), data);
-                if writer.write_all(format!("{}\n", reply).as_bytes()).is_err() {
+                let reply = respond(line.trim(), &shared);
+                if writer
+                    .write_all(format!("{}\n", reply.text).as_bytes())
+                    .is_err()
+                {
                     break;
                 }
                 let _ = writer.flush();
+                if reply.handoff_exit {
+                    shared.request_shutdown("handoff");
+                    break;
+                }
             }
             Err(error)
                 if error.kind() == std::io::ErrorKind::WouldBlock
@@ -675,20 +1361,273 @@ fn handle_client(stream: UnixStream, data: &DaemonState) {
     }
 }
 
-fn respond(line: &str, data: &DaemonState) -> String {
-    let value: Value = match serde_json::from_str(line) {
-        Ok(value) => value,
-        Err(_) => return json!({"ok": false, "error": "E_PARSE"}).to_string(),
-    };
-    let Some(object) = value.as_object() else {
-        return json!({"ok": false, "error": "E_NOT_FOUND"}).to_string();
-    };
-    match object.get("op").and_then(Value::as_str) {
-        Some("ping") => json!({"ok": true, "pid": data.pid}).to_string(),
-        Some("status") => data.to_json().to_string(),
-        Some(_) => json!({"ok": false, "error": "E_NOT_FOUND"}).to_string(),
-        None => json!({"ok": false, "error": "E_NOT_FOUND"}).to_string(),
+/// The daemon run entry: foreground loop; returns `Ok("")` after a graceful SIGTERM/SIGINT or a
+/// handoff exit.
+pub(crate) fn run_daemon(
+    socket_arg: Option<&str>,
+    state_dir_arg: Option<&str>,
+    adopt: bool,
+) -> Result<String, CodexError> {
+    let root = resolve_state_root(state_dir_arg)?;
+    let state = StateDir::at(&root)?;
+    let state_root = state.root().to_path_buf();
+    let socket_path = resolve_socket_path(socket_arg, &state_root)?;
+    validate_socket_len(&socket_path)?;
+    ensure_socket_parent(&socket_path)?;
+
+    let lock = DaemonLock::acquire(&state_root)?;
+    let log = DaemonLog::open(&state_root)?;
+
+    // Install the signal handlers before the state file or socket becomes visible, so a signal
+    // sent as soon as `daemon.json` appears is handled rather than killing the default action.
+    let mut signals = Signals::new([SIGTERM, SIGINT, SIGHUP])
+        .map_err(|error| validation(format!("cannot install signal handlers: {error}")))?;
+    let (signal_tx, signal_rx) = mpsc::channel();
+    let _signal_thread = thread::spawn(move || {
+        for signal in signals.forever() {
+            if signal_tx.send(signal).is_err() {
+                break;
+            }
+        }
+    });
+
+    prepare_socket(&socket_path)?;
+    let listener = UnixListener::bind(&socket_path).map_err(|error| {
+        validation(format!(
+            "cannot bind daemon socket `{}`: {error}",
+            socket_path.display()
+        ))
+    })?;
+    {
+        let _ = fs::set_permissions(&socket_path, fs::Permissions::from_mode(0o600));
     }
+    listener.set_nonblocking(true).map_err(|error| {
+        validation(format!(
+            "cannot make the daemon socket nonblocking: {error}"
+        ))
+    })?;
+
+    let handoff = if adopt {
+        let Some(handoff) = read_handoff(&state_root)? else {
+            drop(listener);
+            let _ = fs::remove_file(&socket_path);
+            return Err(validation(format!(
+                "cannot adopt: handoff `{}` is missing",
+                state_root.join("handoff.json").display()
+            )));
+        };
+        Some(handoff)
+    } else {
+        None
+    };
+
+    let started_epoch = now_epoch();
+    let generation = match &handoff {
+        Some(handoff) if handoff.rolled_back => handoff.generation,
+        Some(handoff) => handoff.generation.saturating_add(1),
+        None => 0,
+    };
+    let last_restart = handoff.as_ref().map(|_| rfc3339_utc(started_epoch));
+    let rolled_back = handoff.as_ref().is_some_and(|handoff| handoff.rolled_back);
+    let data = DaemonState {
+        pid: std::process::id(),
+        version: env!("CARGO_PKG_VERSION").to_string(),
+        binary: resolve_binary(),
+        generation,
+        started_at: rfc3339_utc(started_epoch),
+        started_epoch,
+        state_dir: state_root.clone(),
+        socket: socket_path.clone(),
+        epoch: state.read_epoch().unwrap_or(0),
+        workers: 0,
+        queue_depth: 0,
+        last_restart,
+        running: true,
+        reloads: 0,
+        mode: "foreground",
+        rolled_back,
+    };
+
+    let mut jobs = HashMap::new();
+    if let Some(handoff) = &handoff {
+        for job in &handoff.jobs {
+            let journal_path = journal_dir(&state_root).join(format!("{}.jsonl", job.job_id));
+            let meta_path = journal_dir(&state_root).join(format!("{}.meta.json", job.job_id));
+            let meta = read_job_meta(&meta_path).unwrap_or(JobMeta {
+                job_id: job.job_id.clone(),
+                steps: job.seq,
+                step_ms: 0,
+                state: JobState::Adopted,
+                seq: job.seq,
+            });
+            let state = if job.seq >= meta.steps {
+                JobState::Done
+            } else {
+                JobState::Adopted
+            };
+            let entry = JobEntry {
+                job_id: job.job_id.clone(),
+                steps: meta.steps,
+                step_ms: meta.step_ms,
+                state,
+                seq: job.seq,
+                journal_path,
+                meta_path,
+                stop: Arc::new(AtomicBool::new(false)),
+                handle: None,
+            };
+            let _ = write_job_meta(&entry);
+            jobs.insert(job.job_id.clone(), entry);
+        }
+    }
+
+    if let Err(error) = write_state_file(&state_root, &data) {
+        drop(listener);
+        let _ = fs::remove_file(&socket_path);
+        return Err(error);
+    }
+
+    let core = DaemonCore {
+        state: data,
+        jobs,
+        draining: false,
+        next_job: 0,
+    };
+    let shared = Arc::new(Shared {
+        core: Mutex::new(core),
+        state_root: state_root.clone(),
+        log: Mutex::new(log),
+        shutdown: AtomicBool::new(false),
+        shutdown_reason: Mutex::new(None),
+    });
+    {
+        let mut core = shared.core();
+        refresh_counts(&mut core);
+        persist_state(&shared, &core);
+        if let Some(handoff) = &handoff {
+            shared.log_write(
+                "adopt",
+                &format!(
+                    "from_pid={} to_binary={} generation={} started_at={} jobs={} journal_flush_seq={} rolled_back={}",
+                    handoff
+                        .from_pid
+                        .map(|pid| pid.to_string())
+                        .unwrap_or_else(|| "?".to_string()),
+                    handoff.to_binary,
+                    handoff.generation,
+                    handoff.started_at,
+                    handoff.jobs.len(),
+                    handoff.journal_flush_seq,
+                    handoff.rolled_back
+                ),
+            );
+        }
+    }
+    shared.log_write(
+        "start",
+        &format!(
+            "pid={} version={} socket={}",
+            std::process::id(),
+            env!("CARGO_PKG_VERSION"),
+            socket_path.display()
+        ),
+    );
+
+    // Start resume threads for adopted jobs after the state file and socket are live.
+    let resume_ids: Vec<(String, u64)> = {
+        let core = shared.core();
+        core.jobs
+            .iter()
+            .filter(|(_, job)| job.state == JobState::Adopted)
+            .map(|(id, job)| (id.clone(), job.seq))
+            .collect()
+    };
+    for (job_id, seq) in resume_ids {
+        spawn_job_thread(shared.clone(), job_id, seq);
+    }
+
+    loop {
+        loop {
+            match listener.accept() {
+                Ok((stream, _)) => {
+                    let shared = shared.clone();
+                    thread::spawn(move || handle_client(stream, shared));
+                }
+                Err(error) if error.kind() == std::io::ErrorKind::WouldBlock => break,
+                Err(error) if error.kind() == std::io::ErrorKind::Interrupted => continue,
+                Err(_) => break,
+            }
+        }
+        if shared.shutdown.load(Ordering::SeqCst) {
+            break;
+        }
+        match signal_rx.recv_timeout(IDLE_WAIT) {
+            Ok(signal) if signal == SIGTERM || signal == SIGINT => {
+                let name = if signal == SIGTERM {
+                    "SIGTERM"
+                } else {
+                    "SIGINT"
+                };
+                shared.log_write("signal", &format!("signal={name}"));
+                shared.request_shutdown("signal");
+                break;
+            }
+            Ok(signal) if signal == SIGHUP => {
+                let reloaded = reload_config();
+                {
+                    let mut core = shared.core();
+                    core.state.reloads = core.state.reloads.saturating_add(1);
+                    let reloads = core.state.reloads;
+                    persist_state(&shared, &core);
+                    shared.log_write(
+                        "reload",
+                        &format!(
+                            "reloads={} config={} found={} bytes={}",
+                            reloads,
+                            reloaded.path.display(),
+                            reloaded.found,
+                            reloaded.bytes
+                        ),
+                    );
+                }
+            }
+            Ok(_) => {}
+            Err(mpsc::RecvTimeoutError::Timeout) => {}
+            Err(mpsc::RecvTimeoutError::Disconnected) => break,
+        }
+    }
+
+    // Graceful shutdown: stop/join job threads, close the listener, clean the socket, mark the
+    // state stopped, log, then drop the lock guard (which removes `daemon.lock`). Exit status 0.
+    let handles: Vec<JoinHandle<()>> = {
+        let mut core = shared.core();
+        for job in core.jobs.values_mut() {
+            job.stop.store(true, Ordering::SeqCst);
+        }
+        core.jobs
+            .values_mut()
+            .filter_map(|job| job.handle.take())
+            .collect()
+    };
+    for handle in handles {
+        let _ = handle.join();
+    }
+    drop(listener);
+    let _ = fs::remove_file(&socket_path);
+    {
+        let mut core = shared.core();
+        core.state.running = false;
+        persist_state(&shared, &core);
+    }
+    let reason = shared
+        .shutdown_reason()
+        .unwrap_or_else(|| "signal".to_string());
+    if reason == "handoff" {
+        shared.log_write("handoff", "exit=0");
+    }
+    shared.log_write("shutdown", &format!("pid={} status=0", std::process::id()));
+    drop(lock);
+    Ok(String::new())
 }
 
 /// Query the socket `status` endpoint with short timeouts.
@@ -888,35 +1827,18 @@ mod tests {
     }
 
     #[test]
-    fn socket_reply_shapes_are_stable() {
-        let data = DaemonState {
-            pid: 7,
-            version: "0.0.1".to_string(),
-            started_at: "2026-12-30T00:00:00Z".to_string(),
-            started_epoch: now_epoch(),
-            state_dir: PathBuf::from("/tmp/state"),
-            socket: PathBuf::from("/tmp/daemon.sock"),
-            epoch: 0,
-            workers: 0,
-            queue_depth: 0,
-            last_restart: None,
-            running: true,
-            reloads: 0,
-            mode: "foreground",
+    fn job_meta_and_handoff_parse() {
+        let meta = JobMeta {
+            job_id: "job-1".to_string(),
+            steps: 3,
+            step_ms: 50,
+            state: JobState::Running,
+            seq: 1,
         };
-        let ping: Value = serde_json::from_str(&respond("{\"op\":\"ping\"}", &data)).expect("ping");
-        assert_eq!(ping["ok"], true);
-        assert_eq!(ping["pid"], 7);
-        let status: Value =
-            serde_json::from_str(&respond("{\"op\":\"status\"}", &data)).expect("status");
-        assert_eq!(status["pid"], 7);
-        assert!(status["uptime_s"].as_u64().is_some());
-        let missing: Value =
-            serde_json::from_str(&respond("{\"op\":\"nope\"}", &data)).expect("no");
-        assert_eq!(missing["ok"], false);
-        assert_eq!(missing["error"], "E_NOT_FOUND");
-        let parse: Value = serde_json::from_str(&respond("{not json", &data)).expect("parse");
-        assert_eq!(parse["ok"], false);
-        assert_eq!(parse["error"], "E_PARSE");
+        let parsed = meta.to_json();
+        assert_eq!(parsed["state"], "running");
+        assert_eq!(parse_job_state("checkpointed"), JobState::Checkpointed);
+        assert_eq!(parse_job_state("adopted"), JobState::Adopted);
+        assert_eq!(parse_job_state("weird"), JobState::Running);
     }
 }

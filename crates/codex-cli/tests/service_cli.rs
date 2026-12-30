@@ -467,11 +467,14 @@ fn status_shape_without_unit_and_managers() {
 }
 
 #[test]
-fn upgrade_is_not_yet_t139_and_system_scope_refuses() {
+fn upgrade_print_is_planned_and_system_scope_refuses() {
     let fixture = Fixture::new();
-    let upgrade = expect_fail(fixture.codex(&["service", "upgrade", "--print"]));
-    assert!(upgrade.contains("E_VALIDATION"), "{upgrade}");
-    assert!(upgrade.contains("not yet (T139)"), "{upgrade}");
+    let upgrade = expect_ok(fixture.codex(&["service", "upgrade", "--print"]));
+    assert!(upgrade.contains("upgrade plan"), "{upgrade}");
+    assert!(upgrade.contains("daemon check"), "{upgrade}");
+    assert!(upgrade.contains("daemon run --adopt"), "{upgrade}");
+    assert!(!fixture.state.join("upgrade.json").exists());
+    assert!(!fixture.state.join("handoff.json").exists());
 
     let launchd_system = expect_fail(fixture.codex(&[
         "service",

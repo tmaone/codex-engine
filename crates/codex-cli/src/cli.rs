@@ -246,6 +246,15 @@ pub(crate) enum DaemonCommand {
         /// State directory (default: CODEX_STATE_DIR / XDG / platform default)
         #[arg(long)]
         state_dir: Option<String>,
+        /// Adopt checkpointed jobs from `<state>/handoff.json` (new generation after upgrade)
+        #[arg(long)]
+        adopt: bool,
+    },
+    /// One-shot store check: print schema epoch and version JSON (prepare/verify)
+    Check {
+        /// Accepted for symmetry; `daemon check` always prints JSON
+        #[arg(long)]
+        json: bool,
     },
     /// Render the §21.7.2 daemon segment for this client
     Segment {
@@ -323,10 +332,16 @@ pub(crate) enum ServiceCommand {
         #[command(flatten)]
         options: ServiceOptions,
     },
-    /// Upgrade handoff (M7.0 T139; not yet implemented in T137)
+    /// Upgrade handoff (M7.0 T139): drain, adopt, verify, commit or roll back
     Upgrade {
         #[command(flatten)]
         options: ServiceOptions,
+        /// Binary to upgrade to (default: the running binary)
+        #[arg(long)]
+        to: Option<String>,
+        /// Drain budget in seconds before the running job is checkpointed (default 60)
+        #[arg(long, default_value_t = 60)]
+        drain_timeout: u64,
     },
 }
 

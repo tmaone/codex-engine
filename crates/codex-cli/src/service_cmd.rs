@@ -18,10 +18,12 @@
 
 use std::env;
 use std::fs::{self, OpenOptions};
-use std::io::Write;
+use std::io::{BufRead, BufReader, Write};
 use std::os::unix::fs::{MetadataExt, OpenOptionsExt, PermissionsExt};
+use std::os::unix::net::UnixStream;
 use std::path::{Path, PathBuf};
-use std::process::Command;
+use std::process::{Child, Command, Stdio};
+use std::time::{Duration, Instant};
 
 use codex_proto::{CodexError, ErrorCode, ErrorPayload};
 use codex_write::StateDir;
@@ -427,18 +429,16 @@ pub(crate) fn run_command(command: ServiceCommand) -> Result<String, CodexError>
         ServiceCommand::Unload { options } => (ServiceOp::Unload, options),
         ServiceCommand::Uninstall { options } => (ServiceOp::Uninstall, options),
         ServiceCommand::Restart { options } => (ServiceOp::Restart, options),
-        ServiceCommand::Upgrade { options } => (ServiceOp::Upgrade, options),
+        ServiceCommand::Upgrade {
+            options,
+            to,
+            drain_timeout,
+        } => return run_upgrade(&options, to.as_deref(), drain_timeout),
     };
     run(op, &options)
 }
 
 fn run(op: ServiceOp, options: &ServiceOptions) -> Result<String, CodexError> {
-    if op == ServiceOp::Upgrade {
-        return Err(coded(
-            ErrorCode::Validation,
-            "codex service upgrade: not yet (T139)",
-        ));
-    }
     let manager = resolve_manager(options.manager.map(manager_from_arg));
     let scope = if options.system {
         Scope::System
@@ -624,6 +624,9 @@ fn resolve_state_dir(scope: Scope, home: &Path) -> PathBuf {
 fn resolve_socket(scope: Scope, home: &Path, state_dir: &Path, uid: &str) -> PathBuf {
     if scope == Scope::System {
         return PathBuf::from("/run/codex/daemon.sock");
+    }
+    if let Some(socket) = env_nonempty("CODEX_SOCKET") {
+        return PathBuf::from(socket);
     }
     #[cfg(target_os = "macos")]
     {
@@ -1479,6 +1482,821 @@ fn parse_pid_line(text: &str) -> Option<u32> {
         }
     }
     None
+}
+
+// ---------------------------------------------------------------------------------------------
+// Upgrade handoff (M7.0 T139; §18.5): prepare -> drain -> hand off -> verify -> commit/rollback
+// ---------------------------------------------------------------------------------------------
+
+/// T139 `codex service upgrade` scaffolding notes:
+/// - prepare: target executable check, `<target> daemon check`, write `<state>/upgrade.json`
+/// - drain: socket `{"op":"drain","drain_timeout_s":N}`; clean finish or checkpoint running job
+/// - handoff: write `<state>/handoff.json`, old daemon exits via `handoff_exit`, spawn target
+///   `daemon run --adopt` directly (M7.0 direct spawn path; packaged manager-supervisor flow
+///   lives with the manager unit, recorded in ORD-139 result)
+/// - verify: socket status ≤10 s and `<target> daemon check` health ≤5 s; schema epoch not lower
+/// - commit: generation n+1, two generation records, remove handoff.json
+/// - failure after handoff: kill new process, mark rolled_back, respawn previous binary with
+///   `daemon run --adopt` (same journal, resumes from checkpoint), `E_UPGRADE_ROLLED_BACK`.
+
+#[derive(Debug, Clone)]
+struct UpgradeCheckInfo {
+    schema_epoch: Option<u64>,
+    version: Option<String>,
+}
+
+fn upgrade_check_error(message: impl Into<String>) -> CodexError {
+    coded(
+        ErrorCode::Validation,
+        format!("E_UPGRADE_CHECK: {}", message.into()),
+    )
+}
+
+fn upgrade_rolled_back_error(message: impl Into<String>) -> CodexError {
+    coded(
+        ErrorCode::Validation,
+        format!("E_UPGRADE_ROLLED_BACK: {}", message.into()),
+    )
+}
+
+fn upgrade_target(to: Option<&str>) -> PathBuf {
+    match to {
+        Some(to) if !to.is_empty() => PathBuf::from(to),
+        _ => PathBuf::from(resolve_binary()),
+    }
+}
+
+fn ensure_executable(path: &Path) -> Result<(), CodexError> {
+    let metadata = fs::metadata(path).map_err(|error| {
+        upgrade_check_error(format!(
+            "target binary `{}` is not accessible: {error}",
+            path.display()
+        ))
+    })?;
+    if !metadata.is_file() {
+        return Err(upgrade_check_error(format!(
+            "target binary `{}` is not a file",
+            path.display()
+        )));
+    }
+    if metadata.permissions().mode() & 0o111 == 0 {
+        return Err(upgrade_check_error(format!(
+            "target binary `{}` is not executable",
+            path.display()
+        )));
+    }
+    Ok(())
+}
+
+fn upgrade_request(socket: &Path, payload: &Value, timeout: Duration) -> Result<Value, CodexError> {
+    let mut stream = UnixStream::connect(socket).map_err(|error| {
+        validation(format!(
+            "cannot connect to daemon socket `{}`: {error}",
+            socket.display()
+        ))
+    })?;
+    let _ = stream.set_write_timeout(Some(Duration::from_secs(2)));
+    let _ = stream.set_read_timeout(Some(timeout));
+    let mut line = serde_json::to_string(payload)
+        .map_err(|error| validation(format!("cannot encode daemon request: {error}")))?;
+    line.push('\n');
+    stream
+        .write_all(line.as_bytes())
+        .map_err(|error| validation(format!("cannot write daemon request: {error}")))?;
+    let _ = stream.flush();
+    let mut reader = BufReader::new(stream);
+    let mut reply = String::new();
+    reader
+        .read_line(&mut reply)
+        .map_err(|error| validation(format!("cannot read daemon reply: {error}")))?;
+    if reply.trim().is_empty() {
+        return Err(validation("daemon closed the socket without a reply"));
+    }
+    serde_json::from_str(reply.trim())
+        .map_err(|error| validation(format!("daemon reply is not JSON: {error}")))
+}
+
+fn run_target_daemon_check(
+    binary: &Path,
+    ctx: &ServiceContext,
+) -> Result<UpgradeCheckInfo, CodexError> {
+    let output = Command::new(binary)
+        .arg("daemon")
+        .arg("check")
+        .env("CODEX_STATE_DIR", &ctx.state_dir)
+        .env("CODEX_SOCKET", &ctx.socket)
+        .stdin(Stdio::null())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .output()
+        .map_err(|error| {
+            upgrade_check_error(format!(
+                "cannot run `{}` daemon check: {error}",
+                binary.display()
+            ))
+        })?;
+    if !output.status.success() {
+        let stderr = String::from_utf8_lossy(&output.stderr);
+        return Err(upgrade_check_error(format!(
+            "`{}` daemon check exited with {}: {}",
+            binary.display(),
+            output
+                .status
+                .code()
+                .map(|code| code.to_string())
+                .unwrap_or_else(|| "signal".to_string()),
+            stderr.trim()
+        )));
+    }
+    let stdout = String::from_utf8_lossy(&output.stdout);
+    let value = serde_json::from_str::<Value>(stdout.trim()).ok();
+    let info = UpgradeCheckInfo {
+        schema_epoch: value
+            .as_ref()
+            .and_then(|value| value.get("schema_epoch").or_else(|| value.get("epoch")))
+            .and_then(Value::as_u64),
+        version: value
+            .as_ref()
+            .and_then(|value| value.get("version"))
+            .and_then(Value::as_str)
+            .map(str::to_string),
+    };
+    Ok(info)
+}
+
+fn read_json_optional(path: &Path) -> Option<Value> {
+    fs::read_to_string(path)
+        .ok()
+        .and_then(|text| serde_json::from_str::<Value>(&text).ok())
+}
+
+/// Pre-flight failure before prepare writes: nothing is touched, but `--json` still reports the
+/// complete result shape with `rolled_back: true` (the old daemon never left its job).
+fn emit_noop_upgrade_rollback(old_pid: u32, old_generation: u64, elapsed: Duration) {
+    let duration_ms = u64::try_from(elapsed.as_millis()).unwrap_or(u64::MAX);
+    let result = json!({
+        "ok": false,
+        "from_pid": old_pid,
+        "to_pid": Value::Null,
+        "generation": old_generation,
+        "drained": "clean",
+        "adopted": [],
+        "rolled_back": true,
+        "duration_ms": duration_ms,
+    });
+    let Ok(mut text) = serde_json::to_string(&result) else {
+        return;
+    };
+    text.push('\n');
+    let mut out = std::io::stdout().lock();
+    let _ = out.write_all(text.as_bytes());
+    let _ = out.flush();
+}
+
+fn upgrade_generations(
+    previous: Option<&Value>,
+    old_generation: u64,
+    old_binary: &Path,
+) -> Vec<Value> {
+    let mut generations: Vec<Value> = Vec::new();
+    if let Some(previous) = previous
+        && let Some(items) = previous.get("generations").and_then(Value::as_array)
+    {
+        for item in items {
+            if let (Some(generation), Some(binary)) = (
+                item.get("generation").and_then(Value::as_u64),
+                item.get("binary").and_then(Value::as_str),
+            ) {
+                generations.push(json!({"generation": generation, "binary": binary}));
+            }
+        }
+    }
+    if !generations
+        .iter()
+        .any(|item| item.get("generation").and_then(Value::as_u64) == Some(old_generation))
+    {
+        generations.push(json!({
+            "generation": old_generation,
+            "binary": old_binary.display().to_string(),
+        }));
+    }
+    generations.sort_by_key(|item| item.get("generation").and_then(Value::as_u64).unwrap_or(0));
+    if generations.len() > 2 {
+        let start = generations.len() - 2;
+        generations.drain(..start);
+    }
+    generations
+}
+
+fn upgrade_print(
+    ctx: &ServiceContext,
+    target: &Path,
+    drain_timeout: u64,
+    json_output: bool,
+) -> Result<String, CodexError> {
+    let upgrade_path = ctx.state_dir.join("upgrade.json");
+    let handoff_path = ctx.state_dir.join("handoff.json");
+    let steps = vec![
+        format!(
+            "prepare: check `{}` is executable and run `{} daemon check`",
+            target.display(),
+            target.display()
+        ),
+        format!("prepare: write `{}` (mode 0600, generation n)", upgrade_path.display()),
+        format!(
+            "drain: socket `{}` {{\"op\":\"drain\",\"drain_timeout_s\":{drain_timeout}}}",
+            ctx.socket.display()
+        ),
+        "drain: reject new work with E_RETRY, keep reads, checkpoint at budget".to_string(),
+        format!(
+            "handoff: write `{}` (jobs + journal_flush_seq) and send handoff_exit",
+            handoff_path.display()
+        ),
+        format!("handoff: spawn `{} daemon run --adopt`", target.display()),
+        "verify: socket status within 10 s; daemon check health within 5 s; schema epoch not lower"
+            .to_string(),
+        "commit: generation n+1, upgrade record, remove handoff.json".to_string(),
+        "rollback on verify failure: stop new daemon, respawn previous binary --adopt, mark rolled_back"
+            .to_string(),
+    ];
+    if json_output {
+        let value = json!({
+            "op": "upgrade",
+            "print": true,
+            "dry_run": true,
+            "to": target.display().to_string(),
+            "drain_timeout_s": drain_timeout,
+            "state_dir": ctx.state_dir.display().to_string(),
+            "socket": ctx.socket.display().to_string(),
+            "upgrade_path": upgrade_path.display().to_string(),
+            "handoff_path": handoff_path.display().to_string(),
+            "steps": steps,
+        });
+        let mut text = serde_json::to_string(&value)
+            .map_err(|error| validation(format!("cannot encode upgrade plan: {error}")))?;
+        text.push('\n');
+        Ok(text)
+    } else {
+        let mut text = String::new();
+        text.push_str("upgrade plan (--print; nothing executed):\n");
+        text.push_str(&format!("  to: {}\n", target.display()));
+        text.push_str(&format!(
+            "  drain_timeout_s: {drain_timeout}\n  state_dir: {}\n  socket: {}\n",
+            ctx.state_dir.display(),
+            ctx.socket.display()
+        ));
+        for (index, step) in steps.iter().enumerate() {
+            text.push_str(&format!("  {}. {step}\n", index + 1));
+        }
+        Ok(text)
+    }
+}
+
+fn spawn_upgrade_daemon(binary: &Path, ctx: &ServiceContext) -> Result<Child, CodexError> {
+    Command::new(binary)
+        .arg("daemon")
+        .arg("run")
+        .arg("--adopt")
+        .env("CODEX_STATE_DIR", &ctx.state_dir)
+        .env("CODEX_SOCKET", &ctx.socket)
+        .stdin(Stdio::null())
+        .stdout(Stdio::null())
+        .stderr(Stdio::null())
+        .spawn()
+        .map_err(|error| {
+            validation(format!(
+                "cannot spawn `{} daemon run --adopt`: {error}",
+                binary.display()
+            ))
+        })
+}
+
+fn wait_lock_and_socket_clear(ctx: &ServiceContext, timeout: Duration) -> bool {
+    let lock_path = ctx.state_dir.join("daemon.lock");
+    let deadline = Instant::now() + timeout;
+    loop {
+        if !lock_path.exists() && !ctx.socket.exists() {
+            return true;
+        }
+        if Instant::now() >= deadline {
+            return false;
+        }
+        std::thread::sleep(Duration::from_millis(20));
+    }
+}
+
+fn cleanup_killed_daemon(ctx: &ServiceContext, pid: Option<u32>) {
+    let lock_path = ctx.state_dir.join("daemon.lock");
+    let remove_lock = match (pid, fs::read_to_string(&lock_path).ok()) {
+        (Some(pid), Some(text)) => {
+            text.split_whitespace()
+                .next()
+                .and_then(|value| value.parse::<u32>().ok())
+                == Some(pid)
+        }
+        (None, _) => true,
+        (Some(_), None) => false,
+    };
+    if remove_lock {
+        let _ = fs::remove_file(&lock_path);
+    }
+    if ctx.socket.exists() {
+        let _ = fs::remove_file(&ctx.socket);
+    }
+}
+
+fn terminate_child(child: &mut Child, pid: u32) {
+    let already_exited = child.try_wait().ok().flatten().is_some();
+    if !already_exited {
+        let _ = Command::new(crate::daemon_cmd::kill_program())
+            .arg("-TERM")
+            .arg(pid.to_string())
+            .status();
+        let deadline = Instant::now() + Duration::from_secs(2);
+        loop {
+            if child.try_wait().ok().flatten().is_some() {
+                break;
+            }
+            if Instant::now() >= deadline {
+                let _ = child.kill();
+                let _ = child.wait();
+                break;
+            }
+            std::thread::sleep(Duration::from_millis(20));
+        }
+    }
+}
+
+fn verify_new_daemon(
+    child: &mut Child,
+    to_pid: u32,
+    ctx: &ServiceContext,
+    target: &Path,
+    old_epoch: u64,
+    old_version: Option<&str>,
+) -> Result<(), String> {
+    let ready_deadline = Instant::now() + Duration::from_secs(10);
+    let mut live = false;
+    loop {
+        if let Ok(Some(status)) = child.try_wait() {
+            return Err(format!("new daemon exited before ready ({status})"));
+        }
+        if let Ok(status) = upgrade_request(
+            &ctx.socket,
+            &json!({"op": "status"}),
+            Duration::from_millis(300),
+        ) && status.get("pid").and_then(Value::as_u64) == Some(u64::from(to_pid))
+        {
+            live = true;
+            break;
+        }
+        if Instant::now() >= ready_deadline {
+            break;
+        }
+        std::thread::sleep(Duration::from_millis(25));
+    }
+    if !live {
+        return Err("new daemon did not answer socket status within 10 s".to_string());
+    }
+    let health_deadline = Instant::now() + Duration::from_secs(5);
+    loop {
+        if let Ok(Some(status)) = child.try_wait() {
+            return Err(format!("new daemon exited during health check ({status})"));
+        }
+        match run_target_daemon_check(target, ctx) {
+            Ok(info) => {
+                if let Some(epoch) = info.schema_epoch
+                    && epoch < old_epoch
+                {
+                    return Err(format!(
+                        "new daemon schema epoch {epoch} is lower than {old_epoch}"
+                    ));
+                }
+                if let (Some(version), Some(old_version)) = (info.version.as_deref(), old_version)
+                    && !old_version.is_empty()
+                    && version.is_empty()
+                {
+                    return Err("new daemon check reported an empty version".to_string());
+                }
+                return Ok(());
+            }
+            Err(error) => {
+                if Instant::now() >= health_deadline {
+                    return Err(format!(
+                        "new daemon health check failed within 5 s: {}",
+                        error.to_payload().message
+                    ));
+                }
+            }
+        }
+        std::thread::sleep(Duration::from_millis(50));
+    }
+}
+
+fn wait_daemon_pid(
+    child: &mut Child,
+    pid: u32,
+    ctx: &ServiceContext,
+    timeout: Duration,
+) -> Result<(), String> {
+    let deadline = Instant::now() + timeout;
+    loop {
+        if let Ok(Some(status)) = child.try_wait() {
+            return Err(format!("daemon pid {pid} exited ({status})"));
+        }
+        if let Ok(status) = upgrade_request(
+            &ctx.socket,
+            &json!({"op": "status"}),
+            Duration::from_millis(300),
+        ) && status.get("pid").and_then(Value::as_u64) == Some(u64::from(pid))
+        {
+            return Ok(());
+        }
+        if Instant::now() >= deadline {
+            return Err(format!(
+                "daemon pid {pid} did not answer status within {} s",
+                timeout.as_secs()
+            ));
+        }
+        std::thread::sleep(Duration::from_millis(25));
+    }
+}
+
+#[allow(clippy::too_many_arguments)]
+fn rollback_upgrade(
+    ctx: &ServiceContext,
+    mut new_child: Option<Child>,
+    old_pid: u32,
+    old_binary: &Path,
+    old_generation: u64,
+    drained: &str,
+    adopted: &[String],
+    upgrade_path: &Path,
+    handoff_path: &Path,
+    started: Instant,
+    json_output: bool,
+    reason: &str,
+) -> Result<String, CodexError> {
+    let to_pid = new_child.as_ref().map(Child::id);
+    if let Some(child) = new_child.as_mut() {
+        terminate_child(child, child.id());
+    }
+    cleanup_killed_daemon(ctx, to_pid);
+    let _ = wait_lock_and_socket_clear(ctx, Duration::from_secs(2));
+
+    // The previous binary adopts the same handoff/journal; mark the handoff rolled_back so the
+    // respawned daemon keeps the generation and records `rolled_back: true` in daemon.json.
+    if fs::read_to_string(handoff_path).is_ok() {
+        let mut handoff = read_json_optional(handoff_path).unwrap_or_else(|| json!({}));
+        if let Some(object) = handoff.as_object_mut() {
+            object.insert("rolled_back".to_string(), Value::Bool(true));
+        }
+        let _ = crate::daemon_cmd::write_json_atomic(handoff_path, &handoff, 0o600);
+    }
+
+    let mut upgrade_value = read_json_optional(upgrade_path).unwrap_or_else(|| json!({}));
+    if let Some(object) = upgrade_value.as_object_mut() {
+        object.insert("rolled_back".to_string(), Value::Bool(true));
+        object.insert(
+            "rolled_back_at".to_string(),
+            Value::String(crate::daemon_cmd::now_iso()),
+        );
+        object.insert("generation".to_string(), json!(old_generation));
+        object.insert("committed_at".to_string(), Value::Null);
+    }
+    let _ = crate::daemon_cmd::write_json_atomic(upgrade_path, &upgrade_value, 0o600);
+
+    let mut previous_child = spawn_upgrade_daemon(old_binary, ctx).map_err(|error| {
+        upgrade_rolled_back_error(format!(
+            "upgrade failed ({reason}); rollback could not restart `{}`: {}",
+            old_binary.display(),
+            error.to_payload().message
+        ))
+    })?;
+    let previous_pid = previous_child.id();
+    if let Err(error) = wait_daemon_pid(
+        &mut previous_child,
+        previous_pid,
+        ctx,
+        Duration::from_secs(10),
+    ) {
+        terminate_child(&mut previous_child, previous_pid);
+        return Err(upgrade_rolled_back_error(format!(
+            "upgrade failed ({reason}); previous daemon restart failed: {error}; rolled_back=true"
+        )));
+    }
+    // Previous daemon adopted and is serving; the handoff has been consumed.
+    let _ = fs::remove_file(handoff_path);
+    let _ = crate::daemon_cmd::append_log_line(
+        &ctx.state_dir,
+        "upgrade_rollback",
+        &format!(
+            "from_pid={old_pid} previous_pid={previous_pid} generation={old_generation} reason={reason}"
+        ),
+    );
+    let duration_ms = u64::try_from(started.elapsed().as_millis()).unwrap_or(u64::MAX);
+    let result = json!({
+        "ok": false,
+        "from_pid": old_pid,
+        "to_pid": Value::Null,
+        "generation": old_generation,
+        "drained": drained,
+        "adopted": adopted,
+        "rolled_back": true,
+        "duration_ms": duration_ms,
+    });
+    if json_output {
+        let mut text = serde_json::to_string(&result)
+            .map_err(|error| validation(format!("cannot encode upgrade result: {error}")))?;
+        text.push('\n');
+        let mut out = std::io::stdout().lock();
+        let _ = out.write_all(text.as_bytes());
+        let _ = out.flush();
+    }
+    Err(upgrade_rolled_back_error(format!(
+        "upgrade failed ({reason}); rolled back to `{}` (pid {previous_pid}); rolled_back=true",
+        old_binary.display()
+    )))
+}
+
+fn run_upgrade(
+    options: &ServiceOptions,
+    to: Option<&str>,
+    drain_timeout: u64,
+) -> Result<String, CodexError> {
+    if options.system {
+        return Err(coded(
+            ErrorCode::GrantDenied,
+            "--system requires elevation (codex-elevated is M6); upgrade refused",
+        ));
+    }
+    let manager = resolve_manager(options.manager.map(manager_from_arg));
+    let ctx = ServiceContext::new(manager, Scope::User);
+    let target = upgrade_target(to);
+    if options.print {
+        return upgrade_print(&ctx, &target, drain_timeout, options.json);
+    }
+    ensure_executable(&target)?;
+    let started = Instant::now();
+
+    // Prepare reads before touching state: current daemon status and target `daemon check`.
+    let old_status = upgrade_request(
+        &ctx.socket,
+        &json!({"op": "status"}),
+        Duration::from_secs(3),
+    )
+    .map_err(|error| {
+        coded(
+            ErrorCode::Unavailable,
+            format!(
+                "upgrade needs a live daemon on `{}`: {}",
+                ctx.socket.display(),
+                error.to_payload().message
+            ),
+        )
+    })?;
+    let old_pid = old_status
+        .get("pid")
+        .and_then(Value::as_u64)
+        .and_then(|pid| u32::try_from(pid).ok())
+        .ok_or_else(|| upgrade_check_error("live daemon status has no pid"))?;
+    let old_generation = old_status
+        .get("generation")
+        .and_then(Value::as_u64)
+        .unwrap_or(0);
+    let old_epoch = old_status.get("epoch").and_then(Value::as_u64).unwrap_or(0);
+    let old_version = old_status
+        .get("version")
+        .and_then(Value::as_str)
+        .map(str::to_string);
+    let old_binary = old_status
+        .get("binary")
+        .and_then(Value::as_str)
+        .filter(|binary| !binary.is_empty())
+        .map(PathBuf::from)
+        .unwrap_or_else(|| PathBuf::from(resolve_binary()));
+
+    let check = match run_target_daemon_check(&target, &ctx) {
+        Ok(check) => check,
+        Err(error) => {
+            if options.json {
+                emit_noop_upgrade_rollback(old_pid, old_generation, started.elapsed());
+            }
+            return Err(error);
+        }
+    };
+    if let Some(new_epoch) = check.schema_epoch
+        && new_epoch < old_epoch
+    {
+        if options.json {
+            emit_noop_upgrade_rollback(old_pid, old_generation, started.elapsed());
+        }
+        return Err(upgrade_check_error(format!(
+            "target schema epoch {new_epoch} is lower than running daemon epoch {old_epoch}"
+        )));
+    }
+
+    // Prepare record: only now is anything written.
+    fs::create_dir_all(&ctx.state_dir).map_err(|error| {
+        validation(format!(
+            "cannot create state directory `{}`: {error}",
+            ctx.state_dir.display()
+        ))
+    })?;
+    let _ = fs::set_permissions(&ctx.state_dir, fs::Permissions::from_mode(0o700));
+    let upgrade_path = ctx.state_dir.join("upgrade.json");
+    let handoff_path = ctx.state_dir.join("handoff.json");
+    let previous_record = read_json_optional(&upgrade_path);
+    let generations_prepare =
+        upgrade_generations(previous_record.as_ref(), old_generation, &old_binary);
+    let started_at = crate::daemon_cmd::now_iso();
+    let prepare = json!({
+        "generation": old_generation,
+        "prev_binary": old_binary.display().to_string(),
+        "new_binary": target.display().to_string(),
+        "started_at": started_at,
+        "drain_timeout_s": drain_timeout,
+        "committed_at": Value::Null,
+        "rolled_back": false,
+        "generations": generations_prepare,
+    });
+    crate::daemon_cmd::write_json_atomic(&upgrade_path, &prepare, 0o600)?;
+    let _ = crate::daemon_cmd::append_log_line(
+        &ctx.state_dir,
+        "upgrade_prepare",
+        &format!(
+            "from_pid={old_pid} generation={old_generation} to={}",
+            target.display()
+        ),
+    );
+
+    // Drain: wait for clean completion or checkpoint at the drain budget.
+    let drain = upgrade_request(
+        &ctx.socket,
+        &json!({"op": "drain", "drain_timeout_s": drain_timeout}),
+        Duration::from_secs(drain_timeout.saturating_add(15)),
+    )?;
+    let drained = drain
+        .get("drained")
+        .and_then(Value::as_str)
+        .unwrap_or("clean")
+        .to_string();
+    let handoff_jobs = drain
+        .get("jobs")
+        .and_then(Value::as_array)
+        .cloned()
+        .unwrap_or_default();
+    let adopted_ids: Vec<String> = handoff_jobs
+        .iter()
+        .filter_map(|job| job.get("job_id").and_then(Value::as_str))
+        .map(str::to_string)
+        .collect();
+    let journal_flush_seq = drain
+        .get("journal_flush_seq")
+        .and_then(Value::as_u64)
+        .unwrap_or(0);
+    let _ = crate::daemon_cmd::append_log_line(
+        &ctx.state_dir,
+        "upgrade_drain",
+        &format!(
+            "result={drained} jobs={} journal_flush_seq={journal_flush_seq}",
+            adopted_ids.join(",")
+        ),
+    );
+
+    // Hand off: write handoff.json, ask the old daemon to exit, spawn the new binary --adopt.
+    let handoff = json!({
+        "generation": old_generation,
+        "from_pid": old_pid,
+        "to_binary": target.display().to_string(),
+        "started_at": crate::daemon_cmd::now_iso(),
+        "jobs": handoff_jobs,
+        "journal_flush_seq": journal_flush_seq,
+    });
+    crate::daemon_cmd::write_json_atomic(&handoff_path, &handoff, 0o600)?;
+    let _ = crate::daemon_cmd::append_log_line(
+        &ctx.state_dir,
+        "upgrade_handoff",
+        &format!(
+            "from_pid={old_pid} generation={old_generation} jobs={} to={}",
+            adopted_ids.join(","),
+            target.display()
+        ),
+    );
+    let _ = upgrade_request(
+        &ctx.socket,
+        &json!({"op": "handoff_exit"}),
+        Duration::from_secs(2),
+    );
+    if !wait_lock_and_socket_clear(&ctx, Duration::from_secs(5)) {
+        return Err(validation(format!(
+            "old daemon pid {old_pid} did not release the lock and socket within 5 s"
+        )));
+    }
+
+    let mut child = match spawn_upgrade_daemon(&target, &ctx) {
+        Ok(child) => child,
+        Err(error) => {
+            return rollback_upgrade(
+                &ctx,
+                None,
+                old_pid,
+                &old_binary,
+                old_generation,
+                &drained,
+                &adopted_ids,
+                &upgrade_path,
+                &handoff_path,
+                started,
+                options.json,
+                error.to_payload().message.as_str(),
+            );
+        }
+    };
+    let to_pid = child.id();
+    if let Err(reason) = verify_new_daemon(
+        &mut child,
+        to_pid,
+        &ctx,
+        &target,
+        old_epoch,
+        old_version.as_deref(),
+    ) {
+        return rollback_upgrade(
+            &ctx,
+            Some(child),
+            old_pid,
+            &old_binary,
+            old_generation,
+            &drained,
+            &adopted_ids,
+            &upgrade_path,
+            &handoff_path,
+            started,
+            options.json,
+            &reason,
+        );
+    }
+
+    // Commit: generation n+1, keep the two latest generation records, remove handoff.json.
+    let new_generation = old_generation.saturating_add(1);
+    let mut committed = prepare.clone();
+    if let Some(object) = committed.as_object_mut() {
+        object.insert("generation".to_string(), json!(new_generation));
+        object.insert(
+            "committed_at".to_string(),
+            Value::String(crate::daemon_cmd::now_iso()),
+        );
+        object.insert("rolled_back".to_string(), Value::Bool(false));
+        let mut generations = upgrade_generations(Some(&prepare), old_generation, &old_binary);
+        if !generations
+            .iter()
+            .any(|item| item.get("generation").and_then(Value::as_u64) == Some(new_generation))
+        {
+            generations.push(json!({
+                "generation": new_generation,
+                "binary": target.display().to_string(),
+            }));
+        }
+        generations.sort_by_key(|item| item.get("generation").and_then(Value::as_u64).unwrap_or(0));
+        if generations.len() > 2 {
+            let start = generations.len() - 2;
+            generations.drain(..start);
+        }
+        object.insert("generations".to_string(), Value::Array(generations));
+    }
+    crate::daemon_cmd::write_json_atomic(&upgrade_path, &committed, 0o600)?;
+    let _ = fs::remove_file(&handoff_path);
+    let _ = crate::daemon_cmd::append_log_line(
+        &ctx.state_dir,
+        "upgrade_commit",
+        &format!(
+            "from_pid={old_pid} to_pid={to_pid} generation={new_generation} drained={drained} adopted={}",
+            adopted_ids.join(",")
+        ),
+    );
+    let duration_ms = u64::try_from(started.elapsed().as_millis()).unwrap_or(u64::MAX);
+    let result = json!({
+        "ok": true,
+        "from_pid": old_pid,
+        "to_pid": to_pid,
+        "generation": new_generation,
+        "drained": drained,
+        "adopted": adopted_ids,
+        "rolled_back": false,
+        "duration_ms": duration_ms,
+    });
+    if options.json {
+        let mut text = serde_json::to_string(&result)
+            .map_err(|error| validation(format!("cannot encode upgrade result: {error}")))?;
+        text.push('\n');
+        Ok(text)
+    } else {
+        Ok(format!(
+            "upgraded pid {old_pid} -> {to_pid} generation={new_generation} drained={drained} adopted={} duration={duration_ms}ms\n",
+            adopted_ids.len()
+        ))
+    }
 }
 
 #[cfg(test)]

@@ -112,8 +112,8 @@ codex service install|load|start|status|stop|unload|uninstall|restart [--print] 
 codex service status --json      # installed, loaded, running, pid, unit, manager
 ```
 
-The unit runs `<codex> daemon run` (`codex daemon run` arrives in T138); `upgrade` reports
-`not yet (T139)`.
+The unit runs `<codex> daemon run`; `codex service upgrade` performs the T139 drain/handoff/verify
+handoff (below).
 
 ## Daemon (M7.0, T138)
 
@@ -133,6 +133,25 @@ codex daemon segment --json [--cols N] [--motion full|minimal|reduced] [--state 
 
 The segment renderer is pure (`segment.rs`): §21.7.2 seven priorities with exact glyphs/texts,
 width collapse at <100 cols and drop to the glyph at <70, and §21.19 full/minimal/reduced motion.
+
+## Upgrade handoff (M7.0, T139)
+
+`codex service upgrade [--to BIN] [--drain-timeout S] [--json] [--print]` hands a live daemon to a
+new binary without losing a running job's output: prepare checks the target executable and
+`codex daemon check`; drain rejects new `work` with `E_RETRY`/`retry_after_s: 1` while reads keep
+answering and waits for the job to finish or checkpoints it at the drain budget; handoff writes
+`<state>/handoff.json` and spawns `<to> daemon run --adopt` directly in M7.0 (the packaged manager
+supervisor path is separate); verify waits ≤10 s for socket status and ≤5 s for `daemon check`
+health (schema epoch not lower), then commits generation n+1 and removes `handoff.json`. A failing
+new binary rolls back to the previous binary, resumes the same journal from the checkpoint
+(`{"checkpoint":true,"seq":S}`, resuming at S+1), records `rolled_back: true` in
+`upgrade.json`/`daemon.json`, and exits non-zero with `E_UPGRADE_ROLLED_BACK`. The minimal
+`work`/journal seam in `daemon_cmd.rs` is explicit scaffolding until M6 owns the real job ledger.
+
+```bash
+codex service upgrade [--to PATH] [--drain-timeout 60] [--json] [--print]
+codex daemon check               # one-shot JSON: version, schema_epoch/epoch, state_dir
+```
 
 ## Crates
 

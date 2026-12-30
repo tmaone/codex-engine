@@ -141,6 +141,11 @@ fn main() -> ExitCode {
 fn render_cli_error(error: &codex_proto::CodexError) -> String {
     let rendered = render::render_error(error);
     let payload = error.to_payload();
+    for custom in ["E_UPGRADE_CHECK", "E_UPGRADE_ROLLED_BACK"] {
+        if let Some(rest) = payload.message.strip_prefix(&format!("{custom}: ")) {
+            return format!("{custom}: {rest}");
+        }
+    }
     let unbound_name = payload
         .message
         .strip_prefix("unbound identifier `")
