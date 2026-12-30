@@ -64,7 +64,7 @@ python3 tools/docs/build.py                     # rebuild edition + index + cove
 | A | Annex A — Definitions (glossary) | 2,116 |
 | B | Annex B — Functional requirements | 17,145 |
 | C | Annex C — Non-functional requirements | 3,827 |
-| D | Annex D — Milestones | 2,443 |
+| D | Annex D — Milestones | 2,711 |
 | E | Annex E — Decisions | 12,829 |
 | F | Annex F — Open questions | 4,564 |
 | G | Annex G — Traceability | 1,382 |

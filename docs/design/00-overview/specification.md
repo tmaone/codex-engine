@@ -5,7 +5,7 @@
 
 # Codex Engine — Specification
 
-*The pristine current specification (consolidated 2026-12-28 from v3.13 and SR-11). Provenance for every
+*The pristine current specification (consolidated 2026-12-30 from v3.13, SR-11, SR-12, SR-13 and SR-14). Provenance for every
 decision lives in the records (`docs/implementation/records/`) and the archival editions live in
 `docs/archive/1-specification/`.*
 
@@ -58,6 +58,7 @@ decision lives in the records (`docs/implementation/records/`) and the archival 
 - 34. Capability accounting and the system landscape
 - 35. Prompt synthesis
 - 36. The user layer: profiles, lineage, export and import
+- 37. The codex network: paired nodes, the `node` domain, shares (new in v3.14, from SR-14)
 
 **Annexes**
 

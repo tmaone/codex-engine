@@ -24,6 +24,7 @@ is the real gate, the week is the estimate.
 | **M7.5** (v0.10) | Dev domain | dev/container registered; subdomain seeds (default + optional); OS baselines; dev.lang toolchain rows; dev.files views; dev.db default set; dev.lsp; extension families; intent/capability routing through dev.* | a first SQL query installs the dev.db default set; `dev.files.md."README.md".headings` resolves; `container.docker.ps` lists containers; `ext[data]` enables dev.data + dev.db; no model needed | 5 | R148–R160 |
 | **M8.0** (v0.11) | Knowledge seeds: type universe + catalogues | merged type record from IANA/mime-db/linguist + host sources; recognition cell; catalogue ingest for brew/nix/debian/arch/alpine; popularity + ranking; classification; Nix sweep + option knowledge; Nix counter-offer | `type."x.ts"` reports two candidates; a dupe-finder query returns ranked candidates with pros/cons; Homebrew catalogue answers without network after refresh; nix meta sweep job finishes in < 30 s; declining Nix leaves everything working | 5 | R161–R171 |
 | **M8.5** (v0.12) | Contract and top-down resolution | envelope + nodes + result chain; arbitration with leases; slot resolver with constraints; TUI ghost/popup; net.* cells | a contract with nested conditional/iterate/parallel runs and returns the chain; a blocked contract shows holder and lease; an ambiguous slot shows 2/5 candidates and Enter never accepts ghost; `/usr/bin` never offered; `net.listeners` marked partial unprivileged | 5 | R172–R185 |
+| **M9.0** (v0.13) | The codex network | `codex-net` (roster-as-CRDT, pairing modes, iroh + libp2p transports, op protocol, federation), `node` domain + auto-mount, capability catalog, peers as agents (grants, tokens, approval, audit), dispatch, `codex-share` (manifests, blobs, modes), FUSE/FSKit mount | a macOS + Linux pair forms a network by short code with no coordinator required and keeps working when the coordinator is offline; `node.<alias>.config` read and write through the remote gate (audit both sides; refusal is `E_GRANT_DENIED`); a dispatch edits the remote fish PATH; a share syncs two nodes with a conflict copy and a masked secret; two federated networks exchange one capability over the libp2p backend | 6 | SR-14 (§37) |
 | **M1.5** (v0.2, review round 1) | Language core | `codex-lang` parser + evaluator, `let`/`fn`/`if`/`for`/`match`, functions as nodes, `fn.user.*`, `codex run`, L0–L1 | a 20-line script sorts a listing by size, filters with a regex, writes a value through the gate; `fn.user.*` visible to recall | 3 | R31, R32, R34, R42 |
 | **M2.5** (v0.2) | Layers, components, context, switches | `@layers` + pair table, `comp.*` recipes, `ctx.*` (cwd/aliases/history), `@switches` derivation for the top 30 binaries | `comp.fish` reports its six surfaces on this machine; `shell.default@layers` names zsh and fish; `bin.rg(..., glob=…)` refuses a wrong type before spawn | 4 | R33, R35, R36, R37 |
 
@@ -37,9 +38,13 @@ the first user of the system is a human exploring (not an agent editing), M4 can
 M1 can wait; the node model only needs `base_hash` from M0 regardless.
 
 
-**Round-14 (C87-17) — three concentric rings.** Milestones ship in three rings with strict IPC
+**Round-14 (C87-17) — concentric rings.** Milestones ship in rings with strict IPC
 seams: **Ring 1 (v1.0 Headless Kernel)** — graph, write gate, `codex-lang`, contracts/scheduler,
 journal, CLI/REPL, MCP (M0–M4, M1.5, M8.5); **Ring 2 (v1.1 Grounding & Intent)** — toolcards,
 `dev`/`container`/`net`, seeds/Nix, hybrid recall, NL→Contract; **Ring 3 (v1.2 Replaceable
 Workspace)** — TUI, PTY relay, micro-panes, themes/fonts/motion. No Ring 1/2 requirement depends on
-Ring 3. (Milestone table rows are ordered by ring in Annex D; the week totals are unchanged.)
+Ring 3. **Ring 4 (v1.3 The codex network, SR-14)** — M9.0: the `node` domain, `codex-net`,
+`codex-share`; it sits after the rings whose deliverables it consumes (write gate M1, language
+M1.5, recall M2, grants/audit M4, `pkg` M5, service attachment M7.0, `dev`/`container` M7.5,
+contract/envelope M8.5) and nothing before it depends on a network. (Milestone table rows are
+ordered by ring in Annex D; the week totals are unchanged.)

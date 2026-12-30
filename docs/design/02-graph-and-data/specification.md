@@ -130,12 +130,22 @@ earlier. Offsets are derived at commit time from a fresh parse, then verified ag
 `base_hash`. That is what lets a queued write survive another write to a different key of the same
 file (P5), and what turns a concurrent third-party edit into a *re-plan* rather than a clobber.
 
-Capability flags matter because they are honest about what we cannot do:
+**Two tiers (SR-12).** A *writable adapter* is the contract above — parse, plan against anchors,
+validate, capabilities — and stays selective because a grammar is cheap while a writer is not
+(anchor model, value view, quoting, creation rule, tolerant-parse decision). A *read-only
+structural reader* is a tree-sitter grammar with a span map and `Caps { writable: false }`
+(markdown, source/language files, data files, nix): it feeds `@source`, cards and M2 chunking and
+is extended per domain without touching the write contract. Capability flags matter because they are honest about what we cannot do:
 
 | Format | Read | Write | Comment-preserving | Block granular | Note |
 |---|---|---|---|---|---|
 | fish | tree-sitter-fish | yes | yes | yes (`set`, `function`, `abbr`) | community grammar, 3.6.0 (V38) |
 | zsh / bash | tree-sitter-zsh / -bash | yes, wave 2 | yes | partial | bash config is a *precedence list* (V37), not a file |
+| sh (POSIX) | tree-sitter-bash (POSIX subset) | yes, wave 2 | yes | partial | no rc of its own: `/etc/profile` + `~/.profile`, `$ENV`; dash counts as `sh`; csh/ksh/tcsh not default (SR-12) |
+| line-list env files | own (`/etc/paths`, `/etc/paths.d/*`) | yes | yes — line-preserving | line | persistent PATH lists; a write changes no live env (SR-12) |
+| environment.d | own (`KEY=VALUE`, `~/.config/environment.d/*.conf`) | yes | yes | key | systemd user environment; persistent, separate cells from `env.*` (§9.6) |
+| launchctl setenv | — | n/a — route to `launchctl` | n/a | — | macOS session env, a domain like `defaults` (D8) |
+| markdown / source / data readers | tree-sitter grammars (read-only tier) | **no** | n/a | — | `Caps { writable: false }`: spans for `@source`, cards, M2 chunking; not part of the write contract (SR-12) |
 | TOML | `toml_edit` | yes | yes | key/table | two known non-preservations: dotted-key order, missing trailing newline (V19) |
 | JSON | serde_json (order-preserving) | yes | n/a | key | a JSONC file with comments is refused, not "fixed" (V56) |
 | YAML | `serde-saphyr` / `saphyr` | read in wave 2; write refused in v1 | — | — | no format-preserving YAML writer of toml_edit's quality exists; a write would reformat the file. Refuse, don't rewrite (D19) |
@@ -147,7 +157,7 @@ Capability flags matter because they are honest about what we cannot do:
 | XML | own (or `roxmltree` for read, span map for write) | read; write refused | n/a | element | generic XML is not a config format we can edit safely; read only, with spans for `@source` |
 | dotenv | own | yes | yes | key | — |
 | registry (env) | — | n/a | n/a | — | `env.PATH` is a view of the process env of the *daemon*, see §9.6 |
-| nix expressions | tree-sitter-nix | **never** | — | — | source files are the user's; the store is immutable (V33) |
+| nix expressions | tree-sitter-nix 0.3.0 (ABI 15, MIT, SR-13) | **never** | — | — | read-only reader tier (`Caps { writable: false }`): flakes, home-manager, NixOS, nix-darwin sources for `@source`, cards, chunking; the store is immutable (V33); changes route through nix tooling |
 | unknown text | — | refused | — | — | `Opaque`, with `@desc` naming the magic bytes |
 
 ### 7.4 Facets
@@ -195,7 +205,7 @@ in `status`, not a facet.
 | `fs` | the filesystem | stat + directory listings, bounded | by path | `fs."~/.config".files[3].size` |
 | `bin` | executables | `$PATH` scan, plus `/opt/homebrew/bin`, `/usr/local/bin` | 0/1 | `bin.sort` (binary), `bin.sort@version`, `bin.<name>.spec.*` (v3.1, §32.4) |
 | `config` | parsed configuration | adapter dispatch by sniff | by ownership | `config."~/.config/fish/config.fish".functions.greet` |
-| `shell` | shells and their views | `/etc/shells` + `$SHELL` + rc order | 2 | `shell.default.config`, `shell.installed.zsh` |
+| `shell` | shells and their views | `/etc/shells` + `$SHELL` + rc order | 2 | `shell.default.config`, `shell.installed.zsh`, `shell.fish.config.paths` |
 | `pkg` | package managers | manager metadata | 1 | `pkg.brew.installed.eza`, `pkg.nix.profile.elements` |
 | `fn` | built-in routines | static table | — | `fn.take`, `fn.sort_text` |
 | `jobs` | scheduled routines | jobs db + scheduler | 2 | `jobs.refresh_indexes@next_run` |
@@ -204,6 +214,37 @@ in `status`, not a facet.
 | `dev` | development: languages, builds, files, databases, data, web, editors (v0.10, §12) | per-subdomain resolvers; toolsets as data; `dev.files.<type>` views over `fs` | mixed | `dev.lang.rust.version`, `dev.db.sqlite."~/app.db".tables`, `dev.web.nginx.sites` |
 | `container` | containers as an execution environment (v0.10, §12.7) | runtime CLI (`docker ps`, `buildx`, compose) | 0/1 | `container.docker.ps`, `container.images.count` |
 | `net` | the machine's network state (v0.12, §14.7) | `ifconfig`/`ip -j`, `netstat -rn`, `scutil --dns`, `lsof -i`/`ss`, `scutil --proxy`; privileged reads declared | 0/1 | `net.interfaces`, `net.listeners`, `net.proxy.http`, `net.dns.servers` |
+| `node` | **other codex nodes in the network** (v3.14, SR-14, §37) | the network transport (iroh / libp2p): `node.<alias>.<domain>…`, canonical `node.<fingerprint>.<domain>…`, auto-mounted on join | remote | `node.titan.config."/etc/docker/daemon.json".log-driver`, `node.titan.caps`, `node.titan.share.<name>.files.<relpath>` |
+
+**Shells by default — a load-order domain (SR-12).** The default supported shells are **fish,
+zsh, bash, sh (POSIX)**; csh, ksh and tcsh are not default (a read-only grammar at most), dash
+counts as `sh`. A shell is not a file: the `shell` domain models the **precedence** — bash
+`/etc/profile` → `~/.bash_profile`|`~/.bash_login`|`~/.profile` (login) vs `~/.bashrc`
+(interactive non-login, usually guarded) and `BASH_ENV`; zsh `$ZDOTDIR/.zshenv` → `.zprofile` →
+`.zshrc` → `.zlogin`; `sh` `/etc/profile` + `~/.profile` + `$ENV`; fish `conf.d/*.fish` →
+`config.fish` → `functions/*.fish` (XDG-aware). The effective value is computed from the order
+(conditional sourcing, `source` chains, `$ZDOTDIR`, `$XDG_CONFIG_HOME`), and a write splices one
+file through its adapter (V37 generalised).
+
+**Persistent environment surfaces (SR-12).** `env.*` is the view of the daemon's own process env
+(§9.6); persistent env lives in `dotenv` files, the line-list env files (`/etc/paths`,
+`/etc/paths.d/*`), `environment.d/*.conf` and, on macOS, `launchctl setenv` (a domain like
+`defaults`). They are separate cells: a write to a persistent file changes no live env until a
+new shell starts.
+
+**Network nodes (SR-14, §37).** `node` is the root domain of the other codex nodes in the
+network: `node.<alias>.<domain>…` (alias = a local binding) and the canonical
+`node.<fingerprint>.<domain>…`. A node joined to a network is addressable immediately (auto-mount,
+no mount step) through the same verbs as a local address; the remote node's gate, epochs and
+audit apply. `net.*` stays this host's network state (§14.7) — `node.*` is other hosts.
+
+**Nix hosts (SR-13).** Nix is a first-class host family spanning both kernel families: NixOS,
+macOS with **nix-darwin**, **home-manager** on either, and nix-managed configurations where nix is
+only a package manager. The surfaces are the existing ones — `pkg.nix.*` (profile elements, store
+paths, `pkg.nix.<attr>.meta/.outputs/.deps/.position`, §13.8), `bin` via nix profiles,
+`config."<file>.nix"` read-only views parsed by **tree-sitter-nix** (reader tier; `flake.lock` is
+JSON), and the §13.8 option knowledge (`pkg.nix.option.*`). No `.nix` file and nothing in
+`/nix/store` is ever written (V33); changes go through nix tooling.
 
 Note the deliberate split between `fs` and `config`: the same file is a byte stream in `fs` and a
 structure in `config`. `shell.fish.config.functions.greet` is a *view* over
@@ -211,8 +252,7 @@ structure in `config`. `shell.fish.config.functions.greet` is a *view* over
 keeps the raw layer honest (nothing is hidden by a parser) while the structured layer stays the one
 people and agents would rather write against.
 
-**Round-14 (C87-22) root registry.** `sys` is the conceptual machine root; the 15 registered root
-domains of §7.5 (`sys env fs bin config shell pkg comp ctx fn jobs dev container net`) are top-level
+**Round-14 (C87-22) root registry.** `sys` is the conceptual machine root; the 16 registered root domains of §7.5 (`sys env fs bin config shell pkg comp ctx fn jobs dev container net node`) are top-level
 aliases mounted at `/` beside it, and the engine meta-objects (`eng.*`, `session`, `type`, `tool`,
 `capability`, `toolchain`, `intent`, `txn`, `chain`) are engine space. No domain is duplicated under
 `sys.*`; `sys.net.hardware_ports` is hardware inventory only and listening sockets are
@@ -1842,6 +1882,14 @@ Repology project id where it exists (342,072 projects, 5.25 M package records �
 55 % of Debian's, 31 % of Fedora's and 45 % of Alpine's packages are mapped, so the join is a
 hint, not a key). Docker is not needed to read the other indexes: the static index files are
 published; containers are only useful for *probing* a family's live behaviour.
+
+**The parser step is `tree-sitter-nix` (SR-13).** Nix sources — `flake.nix`, `default.nix`,
+`home.nix`, `configuration.nix`, `darwin-configuration.nix`, modules — are read-only structural
+reads (`Caps { writable: false }`, §7.3): spans for `@source`, option/module bodies for the
+config knowledge above, cards and chunking. `flake.lock` is JSON. The adopted grammar is
+`tree-sitter-nix` 0.3.0 (nix-community, MIT, ABI 15, `tree-sitter-language ^0.1`, compatible
+with the workspace `tree-sitter 0.27`); the store stays immutable (V33) and no `.nix` file is
+written.
 
 ### 13.9 Maintenance
 

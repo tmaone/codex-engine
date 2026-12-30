@@ -50,6 +50,9 @@ confirm = "outside_roots"      # never | outside_roots | always
   own `~/.config/codex/agents/`, so a token can only ever name an agent *of that user* (§19.9).
 - Defaults for an unknown agent: `write = false, exec = false, network = false`, roots = none
   (nothing readable outside `fn.*`). A first-time client gets a refusal naming the file to create.
+  **A network peer is an agent too** (§37.4): its requests carry a grant (capability, scope,
+  local user, expiry) and the same default-deny applies; `network = false` means the agent cannot
+  use the network either.
 - `write = true` grants writes **inside** the roots only; a write outside is `E_GRANT_DENIED`, and
   `confirm = "outside_roots"` is what turns a refusal into a confirmation request for a specific
   path instead.
