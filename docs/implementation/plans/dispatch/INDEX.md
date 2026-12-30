@@ -173,4 +173,4 @@ DoR written 2026-12-30 (D1–D7, T142–T146). **Dispatch held**: needs the GPU 
 
 | order | title | milestone | status | commit | kanban |
 |---|---|---|---|---|---|
-| [ORD-154](ORD-154-T158-m75-dev-domain.md) | T158 — `dev` subdomains + toolset trees, OS baselines, `dev.lang` toolchain rows, `dev.files` views, `dev.db` default set, `dev.lsp`, `dev.edit` user/agent, `container` root domain, intent/capability routing through `dev.*` | M7.5 | **dispatched → development** | — | `{{KANBAN}}` |
+| [ORD-154](ORD-154-T158-m75-dev-domain.md) | T158 — `dev` subdomains + toolset trees, OS baselines, `dev.lang` toolchain rows, `dev.files` views, `dev.db` default set, `dev.lsp`, `dev.edit` user/agent, `container` root domain, intent/capability routing through `dev.*` | M7.5 | **dispatched → development** | — | `t_c4a91262` |
