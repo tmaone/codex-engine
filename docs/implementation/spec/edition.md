@@ -1,6 +1,6 @@
 # Codex Engine — Specification
 
-*The pristine current specification (consolidated 2026-12-28 from v3.13 and SR-11). Provenance for every
+*The pristine current specification (consolidated 2026-12-30 from v3.13, SR-11 and SR-12). Provenance for every
 decision lives in the records (`docs/implementation/records/`) and the archival editions live in
 `docs/archive/1-specification/`.*
 
@@ -1056,12 +1056,22 @@ earlier. Offsets are derived at commit time from a fresh parse, then verified ag
 `base_hash`. That is what lets a queued write survive another write to a different key of the same
 file (P5), and what turns a concurrent third-party edit into a *re-plan* rather than a clobber.
 
-Capability flags matter because they are honest about what we cannot do:
+**Two tiers (SR-12).** A *writable adapter* is the contract above — parse, plan against anchors,
+validate, capabilities — and stays selective because a grammar is cheap while a writer is not
+(anchor model, value view, quoting, creation rule, tolerant-parse decision). A *read-only
+structural reader* is a tree-sitter grammar with a span map and `Caps { writable: false }`
+(markdown, source/language files, data files, nix): it feeds `@source`, cards and M2 chunking and
+is extended per domain without touching the write contract. Capability flags matter because they are honest about what we cannot do:
 
 | Format | Read | Write | Comment-preserving | Block granular | Note |
 |---|---|---|---|---|---|
 | fish | tree-sitter-fish | yes | yes | yes (`set`, `function`, `abbr`) | community grammar, 3.6.0 (V38) |
 | zsh / bash | tree-sitter-zsh / -bash | yes, wave 2 | yes | partial | bash config is a *precedence list* (V37), not a file |
+| sh (POSIX) | tree-sitter-bash (POSIX subset) | yes, wave 2 | yes | partial | no rc of its own: `/etc/profile` + `~/.profile`, `$ENV`; dash counts as `sh`; csh/ksh/tcsh not default (SR-12) |
+| line-list env files | own (`/etc/paths`, `/etc/paths.d/*`) | yes | yes — line-preserving | line | persistent PATH lists; a write changes no live env (SR-12) |
+| environment.d | own (`KEY=VALUE`, `~/.config/environment.d/*.conf`) | yes | yes | key | systemd user environment; persistent, separate cells from `env.*` (§9.6) |
+| launchctl setenv | — | n/a — route to `launchctl` | n/a | — | macOS session env, a domain like `defaults` (D8) |
+| markdown / source / data readers | tree-sitter grammars (read-only tier) | **no** | n/a | — | `Caps { writable: false }`: spans for `@source`, cards, M2 chunking; not part of the write contract (SR-12) |
 | TOML | `toml_edit` | yes | yes | key/table | two known non-preservations: dotted-key order, missing trailing newline (V19) |
 | JSON | serde_json (order-preserving) | yes | n/a | key | a JSONC file with comments is refused, not "fixed" (V56) |
 | YAML | `serde-saphyr` / `saphyr` | read in wave 2; write refused in v1 | — | — | no format-preserving YAML writer of toml_edit's quality exists; a write would reformat the file. Refuse, don't rewrite (D19) |
@@ -1121,7 +1131,7 @@ in `status`, not a facet.
 | `fs` | the filesystem | stat + directory listings, bounded | by path | `fs."~/.config".files[3].size` |
 | `bin` | executables | `$PATH` scan, plus `/opt/homebrew/bin`, `/usr/local/bin` | 0/1 | `bin.sort` (binary), `bin.sort@version`, `bin.<name>.spec.*` (v3.1, §32.4) |
 | `config` | parsed configuration | adapter dispatch by sniff | by ownership | `config."~/.config/fish/config.fish".functions.greet` |
-| `shell` | shells and their views | `/etc/shells` + `$SHELL` + rc order | 2 | `shell.default.config`, `shell.installed.zsh` |
+| `shell` | shells and their views | `/etc/shells` + `$SHELL` + rc order | 2 | `shell.default.config`, `shell.installed.zsh`, `shell.fish.config.paths` |
 | `pkg` | package managers | manager metadata | 1 | `pkg.brew.installed.eza`, `pkg.nix.profile.elements` |
 | `fn` | built-in routines | static table | — | `fn.take`, `fn.sort_text` |
 | `jobs` | scheduled routines | jobs db + scheduler | 2 | `jobs.refresh_indexes@next_run` |
@@ -1130,6 +1140,22 @@ in `status`, not a facet.
 | `dev` | development: languages, builds, files, databases, data, web, editors (v0.10, §12) | per-subdomain resolvers; toolsets as data; `dev.files.<type>` views over `fs` | mixed | `dev.lang.rust.version`, `dev.db.sqlite."~/app.db".tables`, `dev.web.nginx.sites` |
 | `container` | containers as an execution environment (v0.10, §12.7) | runtime CLI (`docker ps`, `buildx`, compose) | 0/1 | `container.docker.ps`, `container.images.count` |
 | `net` | the machine's network state (v0.12, §14.7) | `ifconfig`/`ip -j`, `netstat -rn`, `scutil --dns`, `lsof -i`/`ss`, `scutil --proxy`; privileged reads declared | 0/1 | `net.interfaces`, `net.listeners`, `net.proxy.http`, `net.dns.servers` |
+
+**Shells by default — a load-order domain (SR-12).** The default supported shells are **fish,
+zsh, bash, sh (POSIX)**; csh, ksh and tcsh are not default (a read-only grammar at most), dash
+counts as `sh`. A shell is not a file: the `shell` domain models the **precedence** — bash
+`/etc/profile` → `~/.bash_profile`|`~/.bash_login`|`~/.profile` (login) vs `~/.bashrc`
+(interactive non-login, usually guarded) and `BASH_ENV`; zsh `$ZDOTDIR/.zshenv` → `.zprofile` →
+`.zshrc` → `.zlogin`; `sh` `/etc/profile` + `~/.profile` + `$ENV`; fish `conf.d/*.fish` →
+`config.fish` → `functions/*.fish` (XDG-aware). The effective value is computed from the order
+(conditional sourcing, `source` chains, `$ZDOTDIR`, `$XDG_CONFIG_HOME`), and a write splices one
+file through its adapter (V37 generalised).
+
+**Persistent environment surfaces (SR-12).** `env.*` is the view of the daemon's own process env
+(§9.6); persistent env lives in `dotenv` files, the line-list env files (`/etc/paths`,
+`/etc/paths.d/*`), `environment.d/*.conf` and, on macOS, `launchctl setenv` (a domain like
+`defaults`). They are separate cells: a write to a persistent file changes no live env until a
+new shell starts.
 
 Note the deliberate split between `fs` and `config`: the same file is a byte stream in `fs` and a
 structure in `config`. `shell.fish.config.functions.greet` is a *view* over

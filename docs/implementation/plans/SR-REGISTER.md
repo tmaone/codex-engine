@@ -818,4 +818,30 @@ tracking (redundant with design by design: the agent reads only this); `docs/arc
 
 ---
 
+## SR-12 — Shells by default (fish, zsh, bash, sh), shells as a load-order domain, ENV config surfaces, read-only tree-sitter readers (2026-12-30)
+
+**Status:** agreed
+
+**Owner's words (summary).** The tree-sitter adapter (fish) lets us parse, edit and write
+fish-correct files; other tree-sitter adapters may benefit us too. Default shells to support:
+bash, zsh, sh and fish; csh, dash, ksh, tcsh are outdated and of little interest. In the core
+cases we may need to account for **ENV config lists and files** — not made explicit so far. More
+broadly, files we can read and adapt to include tree-sitter readers for source/language files,
+data files, markdown, and so forth.
+
+**Ruling.** (1) Default shells fish, zsh, bash, sh (POSIX); csh/ksh/tcsh not default; dash = sh.
+(2) A shell is a **load-order domain**: bash login vs interactive files + `BASH_ENV`; zsh
+`.zshenv` → `.zprofile` → `.zshrc` → `.zlogin` under `$ZDOTDIR`; sh `/etc/profile` + `~/.profile`
++ `$ENV`; fish `conf.d` → `config.fish` → `functions`; the effective value comes from the order,
+a write splices one file. (3) **Two tiers**: writable adapters (§7.3 `Adapter`) stay selective;
+read-only tree-sitter readers (`Caps { writable: false }`) extend per domain for `@source`,
+cards and M2 chunking. (4) **ENV surfaces explicit**: `dotenv` already a row; add line-list env
+files (`/etc/paths`, `/etc/paths.d/*`), `environment.d/*.conf`, `launchctl setenv` (domain, like
+`defaults`); `env.*` stays the daemon's process env (§9.6), persistent files are separate cells.
+(5) Readers extend without per-format orders; writable adapters ordered by consumer value.
+
+**Fold.** §7.3 (two-tier paragraph + rows: `sh`, line-list env files, `environment.d`,
+`launchctl setenv`, markdown/source/data readers); §7.5 (`shell` row + "Shells by default" and
+"Persistent environment surfaces" notes); record `SR-12`.
+
 ---

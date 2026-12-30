@@ -448,9 +448,9 @@
    "title": "7.3 Adapters and the format contract",
    "file": "7.3-7-3-adapters-and-the-format.md",
    "kind": "sub",
-   "lines": 40,
-   "bytes": 3130,
-   "sha256": "c194f351d85fb67fc75d0a483f314a27b45d5eff2398aca57869e3afdb2d6022"
+   "lines": 50,
+   "bytes": 4514,
+   "sha256": "564babd1ee08716fb5adb336e1568231be7bfe55dabf6b3353a1b41323cbbe8b"
   },
   {
    "addr": "7.4",
@@ -466,9 +466,9 @@
    "title": "7.5 Domains",
    "file": "7.5-7-5-domains.md",
    "kind": "sub",
-   "lines": 32,
-   "bytes": 3168,
-   "sha256": "0a8bcfa2a66a1e30fef0a18e560606a03a31c1572fbe1a101d0522dd92b49c5e"
+   "lines": 48,
+   "bytes": 4391,
+   "sha256": "f63fb28889ea02b0403c9e9f749b6604b04bfc85650011ff23ff0ad8c6976532"
   },
   {
    "addr": "7.6",
