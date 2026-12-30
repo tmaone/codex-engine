@@ -1,6 +1,6 @@
 //! The command-line surface of M0: `codex get` and `codex tree` (M0-DoR D4, ORD-004).
 
-use clap::{Parser, Subcommand, ValueEnum};
+use clap::{Args, Parser, Subcommand, ValueEnum};
 
 /// `codex` — the Codex Engine command line (M0: `get`, `tree`; M1: `set`, `rollback`).
 #[derive(Debug, Parser)]
@@ -223,6 +223,96 @@ command run)."
         #[arg(long)]
         agent: Option<String>,
     },
+    /// Service attachment: shipped unit templates, install/control verbs and plans (§18)
+    Service {
+        #[command(subcommand)]
+        command: ServiceCommand,
+    },
+}
+
+/// The `codex service` operations (§18.2).
+#[derive(Debug, Subcommand)]
+pub(crate) enum ServiceCommand {
+    /// Print the shipped unit template for a manager (`--print` is accepted for symmetry)
+    Unit {
+        #[command(flatten)]
+        options: ServiceOptions,
+    },
+    /// Write the unit file (0600) and install/load it with the manager
+    Install {
+        #[command(flatten)]
+        options: ServiceOptions,
+    },
+    /// Load/enable the unit (re-installing it when the file differs)
+    Load {
+        #[command(flatten)]
+        options: ServiceOptions,
+    },
+    /// Start the installed unit
+    Start {
+        #[command(flatten)]
+        options: ServiceOptions,
+    },
+    /// Show installed, loaded, running, pid, unit and manager (status --json)
+    Status {
+        #[command(flatten)]
+        options: ServiceOptions,
+    },
+    /// Stop the running unit (a signal; the supervisor keeps it parked)
+    Stop {
+        #[command(flatten)]
+        options: ServiceOptions,
+    },
+    /// Unload/disable the unit without removing the unit file
+    Unload {
+        #[command(flatten)]
+        options: ServiceOptions,
+    },
+    /// Unload and remove the unit file we wrote
+    Uninstall {
+        #[command(flatten)]
+        options: ServiceOptions,
+    },
+    /// Restart the unit (`kickstart -k` / `systemctl restart`)
+    Restart {
+        #[command(flatten)]
+        options: ServiceOptions,
+    },
+    /// Upgrade handoff (M7.0 T139; not yet implemented in T137)
+    Upgrade {
+        #[command(flatten)]
+        options: ServiceOptions,
+    },
+}
+
+/// Shared options of every `codex service` verb.
+#[derive(Debug, Args)]
+pub(crate) struct ServiceOptions {
+    /// Print the exact commands and paths in order and execute nothing
+    #[arg(long)]
+    pub(crate) print: bool,
+    /// Print one JSON object instead of text (T137 status shape)
+    #[arg(long)]
+    pub(crate) json: bool,
+    /// Target the system scope (`/Library/LaunchDaemons`, `/etc/systemd/system`, `/etc/init.d`)
+    #[arg(long)]
+    pub(crate) system: bool,
+    /// Force a manager instead of detecting the host (`launchd`, `systemd`, `openrc`, `none`)
+    #[arg(long, value_enum)]
+    pub(crate) manager: Option<ServiceManagerArg>,
+}
+
+/// The manager selector accepted by `codex service --manager`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, ValueEnum)]
+pub(crate) enum ServiceManagerArg {
+    /// macOS launchd (LaunchAgent user scope / LaunchDaemon system scope)
+    Launchd,
+    /// Linux systemd (user instance or system unit)
+    Systemd,
+    /// Alpine/Gentoo OpenRC (system service; print-only in M7.0)
+    Openrc,
+    /// No service manager (foreground `codex daemon run` fallback)
+    None,
 }
 
 /// Subcommands of `codex agents`.

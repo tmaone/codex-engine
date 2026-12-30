@@ -1,0 +1,602 @@
+//! T137 service CLI tests (manager-free): shipped launchd/systemd/OpenRC templates, XML
+//! well-formedness of the plist, `--print` plans for every verb and both managers, the
+//! install --print no-write rule, status shape, upgrade T139 error, --system refusal, the
+//! live gate, and parsed manager status samples through fake `launchctl`/`systemctl` scripts.
+
+use std::fs;
+use std::os::unix::fs::PermissionsExt;
+use std::path::{Path, PathBuf};
+use std::process::{Command, Output};
+
+use serde_json::Value;
+use tempfile::TempDir;
+
+fn bin() -> &'static str {
+    env!("CARGO_BIN_EXE_codex")
+}
+
+struct Fixture {
+    _dir: TempDir,
+    home: PathBuf,
+    state: PathBuf,
+    config: PathBuf,
+    bindir: PathBuf,
+}
+
+impl Fixture {
+    fn new() -> Self {
+        let dir = tempfile::tempdir().expect("tempdir");
+        let home = dir.path().to_path_buf();
+        let state = home.join("state");
+        let config = home.join("config");
+        let bindir = home.join("bin");
+        for path in [&home, &state, &config, &bindir] {
+            fs::create_dir_all(path).expect("fixture dir");
+        }
+        Self {
+            _dir: dir,
+            home,
+            state,
+            config,
+            bindir,
+        }
+    }
+
+    fn codex(&self, args: &[&str]) -> Output {
+        self.codex_with_env(args, &[])
+    }
+
+    fn codex_with_env(&self, args: &[&str], extra: &[(&str, &str)]) -> Output {
+        let mut command = Command::new(bin());
+        command
+            .args(args)
+            .current_dir(&self.home)
+            .env_clear()
+            .env("PATH", "/bin:/usr/bin:/usr/sbin")
+            .env("HOME", &self.home)
+            .env("PWD", &self.home)
+            .env("XDG_CONFIG_HOME", &self.config)
+            .env("XDG_STATE_HOME", &self.state)
+            .env("CODEX_STATE_DIR", &self.state);
+        for (key, value) in extra {
+            command.env(key, value);
+        }
+        command.output().expect("run codex")
+    }
+
+    fn fake_manager(&self, name: &str, body: &str) -> String {
+        let path = self.bindir.join(name);
+        fs::write(&path, body).expect("fake manager");
+        fs::set_permissions(&path, fs::Permissions::from_mode(0o755)).expect("exec");
+        format!("{}:/bin:/usr/bin:/usr/sbin", self.bindir.display())
+    }
+
+    fn launchd_path(&self) -> PathBuf {
+        self.home
+            .join("Library/LaunchAgents/dev.codex.engine.agent.plist")
+    }
+
+    fn systemd_path(&self) -> PathBuf {
+        self.config.join("systemd/user/codex.service")
+    }
+}
+
+fn stdout_of(output: &Output) -> String {
+    String::from_utf8(output.stdout.clone()).expect("stdout")
+}
+
+fn stderr_of(output: &Output) -> String {
+    String::from_utf8(output.stderr.clone()).expect("stderr")
+}
+
+fn expect_ok(output: Output) -> String {
+    assert!(
+        output.status.success(),
+        "status {:?}, stderr: {}",
+        output.status.code(),
+        stderr_of(&output)
+    );
+    stdout_of(&output)
+}
+
+fn expect_fail(output: Output) -> String {
+    assert_eq!(
+        output.status.code(),
+        Some(1),
+        "stdout: {}",
+        stdout_of(&output)
+    );
+    stderr_of(&output)
+}
+
+fn json_of(text: &str) -> Value {
+    serde_json::from_str(text).expect("json")
+}
+
+fn plan(fixture: &Fixture, op: &str, manager: &str) -> Value {
+    let out = expect_ok(fixture.codex(&["service", op, "--print", "--json", "--manager", manager]));
+    json_of(&out)
+}
+
+fn commands(plan: &Value) -> Vec<String> {
+    plan["commands"]
+        .as_array()
+        .expect("commands array")
+        .iter()
+        .map(|value| value.as_str().expect("command string").to_string())
+        .collect()
+}
+
+fn steps(plan: &Value) -> &Vec<Value> {
+    plan["steps"].as_array().expect("steps array")
+}
+
+/// A strict tag-balance XML check for the plist template (no plist crate is a workspace dep):
+/// every non-self-closing tag is closed in order, processing instructions/doctype are skipped,
+/// and no placeholder marker remains.
+fn xml_well_formed(text: &str) -> bool {
+    if text.contains("{{") || text.contains("}}") {
+        return false;
+    }
+    let mut stack: Vec<String> = Vec::new();
+    let mut rest = text;
+    while let Some(open) = rest.find('<') {
+        let after = &rest[open + 1..];
+        let Some(close) = after.find('>') else {
+            return false;
+        };
+        let token = &after[..close];
+        rest = &after[close + 1..];
+        if token.starts_with('?') || token.starts_with('!') {
+            continue;
+        }
+        if let Some(name) = token.strip_prefix('/') {
+            if stack.pop().as_deref() != Some(name.trim()) {
+                return false;
+            }
+        } else if token.trim_end().ends_with('/') {
+            continue;
+        } else {
+            let name = token.split_whitespace().next().unwrap_or("").to_string();
+            if name.is_empty() {
+                return false;
+            }
+            stack.push(name);
+        }
+    }
+    stack.is_empty()
+}
+
+#[test]
+fn unit_launchd_is_a_well_formed_plist_with_required_keys() {
+    let fixture = Fixture::new();
+    let out = expect_ok(fixture.codex(&[
+        "service",
+        "unit",
+        "--print",
+        "--manager",
+        "launchd",
+        "--json",
+    ]));
+    let value = json_of(&out);
+    assert_eq!(value["manager"], "launchd");
+    assert_eq!(value["unit"], "dev.codex.engine.agent");
+    assert_eq!(value["path"], fixture.launchd_path().display().to_string());
+    let content = value["content"].as_str().expect("content");
+    assert_eq!(value["template"].as_str(), Some(content));
+    assert!(content.contains("<key>Label</key>"));
+    assert!(content.contains("<string>dev.codex.engine.agent</string>"));
+    assert!(content.contains("<key>ProgramArguments</key>"));
+    assert!(content.contains("<string>daemon</string>"));
+    assert!(content.contains("<string>run</string>"));
+    assert!(content.contains("<key>RunAtLoad</key>"));
+    assert!(content.contains("<true/>"));
+    assert!(content.contains("<key>KeepAlive</key>"));
+    assert!(content.contains("<key>SuccessfulExit</key>"));
+    assert!(content.contains("<false/>"));
+    assert!(content.contains("<key>StandardOutPath</key>"));
+    assert!(content.contains("logs/daemon.out"));
+    assert!(content.contains("<key>StandardErrorPath</key>"));
+    assert!(content.contains("logs/daemon.err"));
+    assert!(content.contains("<key>ProcessType</key>"));
+    assert!(content.contains("<string>Background</string>"));
+    assert!(content.contains("<key>CODEX_SOCKET</key>"));
+    assert!(
+        xml_well_formed(content),
+        "plist XML is not well formed:\n{content}"
+    );
+    let binary = value["binary"].as_str().expect("binary");
+    assert!(binary.ends_with("codex"), "binary path: {binary}");
+    assert!(
+        content.contains(&format!("<string>{binary}</string>")),
+        "binary path missing from plist"
+    );
+    // The socket path is under Library on macOS (never $TMPDIR), and under the runtime/state
+    // path on Linux.
+    let socket = value["socket"].as_str().expect("socket");
+    #[cfg(target_os = "macos")]
+    {
+        assert!(
+            socket.ends_with("/Library/Runtime/codex/daemon.sock"),
+            "{socket}"
+        );
+    }
+    #[cfg(not(target_os = "macos"))]
+    {
+        assert!(socket.ends_with("/codex/daemon.sock"), "{socket}");
+    }
+}
+
+#[test]
+fn unit_systemd_and_openrc_templates_have_required_keys() {
+    let fixture = Fixture::new();
+    let value = json_of(&expect_ok(fixture.codex(&[
+        "service",
+        "unit",
+        "--print",
+        "--manager",
+        "systemd",
+        "--json",
+    ])));
+    assert_eq!(value["manager"], "systemd");
+    assert_eq!(value["unit"], "codex.service");
+    assert_eq!(value["path"], fixture.systemd_path().display().to_string());
+    let content = value["content"].as_str().expect("content");
+    assert!(content.contains("[Unit]"));
+    assert!(content.contains("Description=Codex Engine daemon"));
+    assert!(content.contains("[Service]"));
+    assert!(content.contains("ExecStart="));
+    assert!(content.contains(" daemon run\n"));
+    assert!(content.contains("Restart=on-failure"));
+    assert!(content.contains("Environment=CODEX_STATE_DIR="));
+    assert!(content.contains("Environment=CODEX_SOCKET="));
+    assert!(content.contains("[Install]"));
+    assert!(content.contains("WantedBy=default.target"));
+    let binary = value["binary"].as_str().expect("binary");
+    assert!(content.contains(&format!("ExecStart={binary} daemon run")));
+
+    let openrc = expect_ok(fixture.codex(&[
+        "service",
+        "unit",
+        "--print",
+        "--manager",
+        "openrc",
+        "--json",
+    ]));
+    let openrc = json_of(&openrc);
+    assert_eq!(openrc["manager"], "openrc");
+    assert_eq!(openrc["path"], "/etc/init.d/codex");
+    let script = openrc["content"].as_str().expect("openrc script");
+    assert!(script.contains("#!/sbin/openrc-run"));
+    assert!(script.contains("command_args=\"daemon run\""));
+    assert!(script.contains("export CODEX_SOCKET="));
+    assert_eq!(openrc["conf_d_path"], "/etc/conf.d/codex");
+    assert!(openrc["conf_d_content"].as_str().is_some());
+}
+
+#[test]
+fn launchd_plans_are_exact_and_ordered() {
+    let fixture = Fixture::new();
+    let plist = fixture.launchd_path().display().to_string();
+
+    let install = plan(&fixture, "install", "launchd");
+    let cmds = commands(&install);
+    assert_eq!(cmds.len(), 1);
+    assert!(cmds[0].starts_with("launchctl bootstrap gui/"), "{cmds:?}");
+    assert!(cmds[0].ends_with(&plist), "{cmds:?}");
+    let write = &steps(&install)[0];
+    assert_eq!(write["action"], "write");
+    assert_eq!(write["path"], plist);
+    assert_eq!(write["mode"], "0600");
+    assert!(
+        !fixture.launchd_path().exists(),
+        "install --print wrote the plist"
+    );
+
+    let load = plan(&fixture, "load", "launchd");
+    assert!(
+        commands(&load)
+            .iter()
+            .any(|c| c.starts_with("launchctl bootstrap gui/"))
+    );
+    assert!(
+        load["steps"]
+            .as_array()
+            .is_some_and(|s| s.iter().any(|step| step["action"] == "write"))
+    );
+
+    let start = plan(&fixture, "start", "launchd");
+    assert_eq!(commands(&start).len(), 1);
+    assert!(commands(&start)[0].starts_with("launchctl kickstart gui/"));
+    assert!(!commands(&start)[0].contains(" -k "));
+
+    let stop = plan(&fixture, "stop", "launchd");
+    assert!(commands(&stop)[0].starts_with("launchctl kill SIGTERM gui/"));
+
+    let unload = plan(&fixture, "unload", "launchd");
+    assert!(commands(&unload)[0].starts_with("launchctl bootout gui/"));
+    assert!(!commands(&unload)[0].contains("launchctl unload"));
+
+    let restart = plan(&fixture, "restart", "launchd");
+    assert!(commands(&restart)[0].starts_with("launchctl kickstart -k gui/"));
+
+    let uninstall = plan(&fixture, "uninstall", "launchd");
+    assert!(commands(&uninstall)[0].starts_with("launchctl bootout gui/"));
+    assert!(
+        steps(&uninstall)
+            .iter()
+            .any(|step| { step["action"] == "remove" && step["path"] == plist })
+    );
+    assert!(!fixture.launchd_path().exists());
+
+    let status = plan(&fixture, "status", "launchd");
+    assert!(commands(&status)[0].starts_with("launchctl print gui/"));
+    assert!(steps(&status).iter().any(|step| step["action"] == "read"));
+}
+
+#[test]
+fn systemd_plans_are_exact_and_ordered() {
+    let fixture = Fixture::new();
+    let unit = fixture.systemd_path().display().to_string();
+
+    let install = plan(&fixture, "install", "systemd");
+    assert_eq!(
+        commands(&install),
+        vec![
+            "systemctl --user daemon-reload".to_string(),
+            "systemctl --user enable --now codex".to_string()
+        ]
+    );
+    assert_eq!(steps(&install)[0]["action"], "write");
+    assert_eq!(steps(&install)[0]["path"], unit);
+    assert_eq!(steps(&install)[0]["mode"], "0600");
+    assert!(!fixture.systemd_path().exists());
+
+    let load = plan(&fixture, "load", "systemd");
+    let load_cmds = commands(&load);
+    assert_eq!(
+        load_cmds,
+        vec![
+            "systemctl --user daemon-reload".to_string(),
+            "systemctl --user enable codex".to_string()
+        ]
+    );
+    assert!(steps(&load).iter().any(|step| step["action"] == "write"));
+
+    let unload = plan(&fixture, "unload", "systemd");
+    assert_eq!(
+        commands(&unload),
+        vec![
+            "systemctl --user disable codex".to_string(),
+            "systemctl --user daemon-reload".to_string()
+        ]
+    );
+
+    let start = plan(&fixture, "start", "systemd");
+    assert_eq!(
+        commands(&start),
+        vec!["systemctl --user start codex".to_string()]
+    );
+    let stop = plan(&fixture, "stop", "systemd");
+    assert_eq!(
+        commands(&stop),
+        vec!["systemctl --user stop codex".to_string()]
+    );
+    let restart = plan(&fixture, "restart", "systemd");
+    assert_eq!(
+        commands(&restart),
+        vec!["systemctl --user restart codex".to_string()]
+    );
+
+    let status = plan(&fixture, "status", "systemd");
+    assert!(
+        commands(&status)
+            .iter()
+            .any(|c| c == "systemctl --user status codex")
+    );
+    let show = commands(&status)
+        .into_iter()
+        .find(|c| c.starts_with("systemctl --user show -p "))
+        .expect("systemd show command");
+    assert!(show.contains("MainPID"));
+    assert!(show.ends_with(" codex"));
+
+    let uninstall = plan(&fixture, "uninstall", "systemd");
+    assert_eq!(
+        commands(&uninstall),
+        vec!["systemctl --user disable --now codex".to_string()]
+    );
+    assert!(
+        steps(&uninstall)
+            .iter()
+            .any(|step| { step["action"] == "remove" && step["path"] == unit })
+    );
+    assert!(!fixture.systemd_path().exists());
+}
+
+#[test]
+fn install_print_writes_nothing_for_both_managers() {
+    let fixture = Fixture::new();
+    let _ = plan(&fixture, "install", "launchd");
+    let _ = plan(&fixture, "install", "systemd");
+    assert!(!fixture.launchd_path().exists());
+    assert!(!fixture.systemd_path().exists());
+    assert!(!fixture.home.join("Library").exists());
+    assert!(!fixture.config.join("systemd").exists());
+
+    // Non-print install writes the one unit file 0600 and skips manager commands unless live.
+    let output = fixture.codex(&["service", "install", "--manager", "launchd"]);
+    let text = expect_ok(output);
+    let path = fixture.launchd_path();
+    assert!(path.is_file());
+    assert_eq!(
+        fs::metadata(&path).expect("unit meta").permissions().mode() & 0o777,
+        0o600
+    );
+    assert!(text.contains("note: skipped"), "{text}");
+    let content = fs::read_to_string(&path).expect("unit content");
+    assert!(content.contains("<key>Label</key>"));
+}
+
+#[test]
+fn status_shape_without_unit_and_managers() {
+    let fixture = Fixture::new();
+    for manager in ["launchd", "systemd", "openrc", "none"] {
+        let value = json_of(&expect_ok(fixture.codex(&[
+            "service",
+            "status",
+            "--json",
+            "--manager",
+            manager,
+        ])));
+        for key in ["installed", "loaded", "running", "pid", "unit", "manager"] {
+            assert!(
+                value.get(key).is_some(),
+                "{manager} missing key {key}: {value}"
+            );
+        }
+        assert_eq!(value["installed"], false, "{manager}");
+        assert_eq!(value["loaded"], false, "{manager}");
+        assert_eq!(value["running"], false, "{manager}");
+        assert!(value["pid"].is_null(), "{manager}");
+        assert_eq!(value["manager"], manager);
+    }
+    let text = expect_ok(fixture.codex(&["service", "status", "--json", "--manager", "launchd"]));
+    let value = json_of(&text);
+    assert_eq!(value["unit"], fixture.launchd_path().display().to_string());
+}
+
+#[test]
+fn upgrade_is_not_yet_t139_and_system_scope_refuses() {
+    let fixture = Fixture::new();
+    let upgrade = expect_fail(fixture.codex(&["service", "upgrade", "--print"]));
+    assert!(upgrade.contains("E_VALIDATION"), "{upgrade}");
+    assert!(upgrade.contains("not yet (T139)"), "{upgrade}");
+
+    let launchd_system = expect_fail(fixture.codex(&[
+        "service",
+        "install",
+        "--system",
+        "--print",
+        "--manager",
+        "launchd",
+    ]));
+    assert!(
+        launchd_system.contains("E_GRANT_DENIED"),
+        "{launchd_system}"
+    );
+    assert!(
+        launchd_system.contains("/Library/LaunchDaemons/dev.codex.engine.agent.plist"),
+        "{launchd_system}"
+    );
+    assert!(!fixture.home.join("Library").exists());
+
+    let systemd_system = expect_fail(fixture.codex(&[
+        "service",
+        "install",
+        "--system",
+        "--print",
+        "--manager",
+        "systemd",
+    ]));
+    assert!(
+        systemd_system.contains("E_GRANT_DENIED"),
+        "{systemd_system}"
+    );
+    assert!(
+        systemd_system.contains("/etc/systemd/system/codex.service"),
+        "{systemd_system}"
+    );
+
+    let openrc_system = expect_fail(fixture.codex(&[
+        "service",
+        "install",
+        "--system",
+        "--print",
+        "--manager",
+        "openrc",
+    ]));
+    assert!(openrc_system.contains("E_GRANT_DENIED"), "{openrc_system}");
+    assert!(
+        openrc_system.contains("/etc/init.d/codex"),
+        "{openrc_system}"
+    );
+}
+
+#[test]
+fn fake_manager_status_samples_parse_pid_and_loaded_under_live_gate() {
+    let fixture = Fixture::new();
+    let path = fixture.fake_manager(
+        "launchctl",
+        "#!/bin/sh\nprintf 'state = running\\npid = 4242\\n'\nexit 0\n",
+    );
+    fs::create_dir_all(fixture.launchd_path().parent().expect("parent")).expect("dir");
+    fs::write(fixture.launchd_path(), "plist").expect("unit");
+    let value = json_of(&expect_ok(fixture.codex_with_env(
+        &["service", "status", "--json", "--manager", "launchd"],
+        &[("PATH", &path), ("CODEX_SERVICE_LIVE", "1")],
+    )));
+    assert_eq!(value["installed"], true);
+    assert_eq!(value["loaded"], true);
+    assert_eq!(value["running"], true);
+    assert_eq!(value["pid"], 4242);
+
+    let path = fixture.fake_manager(
+        "systemctl",
+        "#!/bin/sh\nprintf 'LoadState=loaded\\nActiveState=active\\nSubState=running\\nMainPID=1234\\n'\nexit 0\n",
+    );
+    fs::create_dir_all(fixture.systemd_path().parent().expect("parent")).expect("dir");
+    fs::write(fixture.systemd_path(), "unit").expect("unit");
+    let value = json_of(&expect_ok(fixture.codex_with_env(
+        &["service", "status", "--json", "--manager", "systemd"],
+        &[("PATH", &path), ("CODEX_SERVICE_LIVE", "1")],
+    )));
+    assert_eq!(value["installed"], true);
+    assert_eq!(value["loaded"], true);
+    assert_eq!(value["running"], true);
+    assert_eq!(value["pid"], 1234);
+}
+
+#[test]
+fn plan_shows_the_same_commands_without_a_manager_process() {
+    let fixture = Fixture::new();
+    // A plan marker fake manager proves --print executes nothing even when live is enabled.
+    let path = fixture.fake_manager(
+        "launchctl",
+        "#!/bin/sh\necho spawned >> \"$MARKER\"\nexit 0\n",
+    );
+    let marker = fixture.home.join("marker");
+    let out = fixture.codex_with_env(
+        &["service", "install", "--print", "--manager", "launchd"],
+        &[
+            ("PATH", &path),
+            ("CODEX_SERVICE_LIVE", "1"),
+            ("MARKER", &marker.display().to_string()),
+        ],
+    );
+    let text = expect_ok(out);
+    assert!(text.contains("launchctl bootstrap gui/"), "{text}");
+    assert!(
+        !marker.exists(),
+        "--print must not execute manager commands"
+    );
+    assert!(!fixture.launchd_path().exists());
+}
+
+#[test]
+fn current_exe_resolution_is_used_in_templates() {
+    let fixture = Fixture::new();
+    let text = expect_ok(fixture.codex(&[
+        "service",
+        "unit",
+        "--print",
+        "--manager",
+        "systemd",
+        "--json",
+    ]));
+    let value = json_of(&text);
+    let binary = value["binary"].as_str().expect("binary");
+    assert!(!binary.is_empty());
+    assert!(Path::new(binary).is_absolute(), "{binary}");
+    assert!(binary.ends_with("codex"), "{binary}");
+}

@@ -30,6 +30,7 @@ mod mcp_cmd;
 mod recall_cmd;
 mod render;
 mod run;
+mod service_cmd;
 mod tree;
 mod write;
 
@@ -111,6 +112,7 @@ fn main() -> ExitCode {
             AgentsCommand::List { json } => audit_cmd::run_agents_list(json),
         },
         Command::Mcp { read_only, agent } => mcp_cmd::run(read_only, agent),
+        Command::Service { command } => service_cmd::run_command(command),
     };
     match result {
         Ok(output) => {

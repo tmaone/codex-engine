@@ -99,6 +99,22 @@ from `tools/list`. Every graph/fs call is written to the hash-chained `state/aud
 reversible, with a one-shot `confirm_token` when the policy requires confirmation. See
 [`tests/M4-EXIT.md`](tests/M4-EXIT.md) for the end-to-end harness and smoke block.
 
+## Service attachment (M7.0)
+
+`codex service` maps one verb set to launchd (macOS) or `systemctl --user` (Linux), with OpenRC
+print-only in M7.0. Every verb accepts `--print` (show the exact plan, execute nothing), `--json`,
+`--system` (refused with `E_GRANT_DENIED` until M6 elevation), and `--manager`; `install` writes
+the shipped unit 0600 and loads it (`CODEX_SERVICE_LIVE=1` gates live manager commands):
+
+```bash
+codex service unit --print --manager launchd|systemd|openrc
+codex service install|load|start|status|stop|unload|uninstall|restart [--print] [--json]
+codex service status --json      # installed, loaded, running, pid, unit, manager
+```
+
+The unit runs `<codex> daemon run` (`codex daemon run` arrives in T138); `upgrade` reports
+`not yet (T139)`.
+
 ## Crates
 
 | Crate | What it is |
