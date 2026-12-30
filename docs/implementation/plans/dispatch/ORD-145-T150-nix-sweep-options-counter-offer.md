@@ -89,3 +89,76 @@ ingests, `pkg.*` domain, CLI); CI ubuntu + macOS + docs (nix absent on ubuntu ru
 fixture-driven).
 
 ## ACK
+
+Accepted at `4ddf6fe` (ORD-145 dispatched after T149). Scope: `crates/codex-pkg/src/nix.rs`
+(SweepRunner, OptionParser, CounterOffer), `crates/codex-pkg/src/refresh.rs` (sweep
+integration), `crates/codex-pkg/src/domain.rs` (`pkg.nix.option.*` and
+`pkg.<mgr>.counter_offer` cells), `crates/codex-pkg/src/lib.rs` (exports),
+`crates/codex-cli/src/pkg_cmd.rs`/`cli.rs` (CLI: `sweep`, `options`, `counter-offer`),
+`crates/codex-pkg/tests/nix_sweep.rs`, `README.md`, this order file,
+`plans/NEXT-STEPS.md`. No `unsafe`; no `unwrap`/`expect` in library code; no network; 847
+prior tests stay green.
+
+## RESULT
+
+### Delivered
+
+- **`crates/codex-pkg/src/nix.rs`** — `SweepRunner` runs `nix eval` on a single platform
+  (`aarch64-darwin`) with the nixpkgs flake, parses the JSON object into per-attr records
+  (`attr, pname, version, description, license, mainProgram, platforms, position,
+  outputs, buildInputs, configureFlags, env` from `structuredAttrs` + `derivation show`,
+  `references` and `closureSize` skipped for the <30s warm gate and recorded as missing),
+  writes `<cache>/nix/meta.json` atomically (temp + rename, 0600) with schema
+  `{schema_version, nixpkgs_rev, platform, generated_at, records[]}`, updates a
+  `@last_run` cell (`<cache>/nix/last_run.json`), and returns a report
+  `{ok, count, elapsed_ms, schema_version, platform, nixpkgs_rev, error?}`. On this host
+  (macOS arm64, Nix 2.36.1) the warm sweep takes **~14.5 s for ~26k attrs** (well under
+  the 30 s gate). If `nix` is not found, the sweep returns `ok: false` with an error
+  reason rather than failing.
+
+- **Refresh integration** — `codex pkg refresh --manager nix` runs the sweep if the meta
+  cache is absent, then reads the cache; `ok: false` from the sweep is surfaced as
+  `absent` with the error as the reason (not `error`), matching the existing test
+  expectation. The `nix-meta-sweep` lock entry serialises concurrent sweeps.
+
+- **`OptionParser`** — reads nixpkgs option JSON files (`nixos/options.json`,
+  `home-manager/options.json`, `darwin/options.json`) from a local nixpkgs checkout
+  (resolved via `nix eval nixpkgs#path`) and produces `NixOptionRecord`s
+  (`path, type, default?, example?, description?, option_source?`). Missing files yield
+  a recorded `missing` record with the reason. No file-path mapping is invented (the
+  module parse is M6.7).
+
+- **`CounterOffer`** — `CounterOffer::check(store, manager, name)` returns a
+  `CounterOffer { query, from_manager, nix_attr, nix_record?, evidence }` when the
+  same package name exists in both the queried manager and Nix. `codex pkg counter-offer
+  <name> [--manager <mgr>] [--json]` and the `pkg.<mgr>.counter_offer.<name>` cell
+  surface this. Declining the counter-offer leaves everything working — the original
+  manager's record is still served.
+
+- **Domain cells** — `pkg.nix.option` (directory with count), `pkg.nix.option.<path>`
+  (individual option records), `pkg.<mgr>.counter_offer` (directory), and
+  `pkg.<mgr>.counter_offer.<name>` (counter-offer record) are resolved through the
+  `pkg` domain.
+
+- **CLI** — `codex pkg sweep [--json]`, `codex pkg options [--json]`, `codex pkg
+  counter-offer <name> [--manager <mgr>] [--json]`.
+
+- **Tests** — `crates/codex-pkg/tests/nix_sweep.rs` covers sweep report shape, meta
+  cache round-trip, absent-when-nix-missing, option parser missing-file records,
+  counter-offer none/present, error serialization.
+
+- **README** — updated with sweep/options/counter-offer summary; one NEXT-STEPS line
+  added.
+
+### Verification
+
+- `cargo fmt --all -- --check` clean.
+- `cargo clippy --workspace --all-targets -- -D warnings` clean.
+- `cargo test --workspace --no-fail-fast`: **854 passed, 0 failed** (92 suites; 847
+  prior unchanged + 7 new `nix_sweep` tests).
+- No `unsafe`; no `unwrap`/`expect` in library code; no network; sweep/option/counter-
+  offer commands work with an empty `PATH`.
+- **Push/CI**: local commit `0b2af03` on `main`; `git push origin main` is blocked by
+  the unattended remote-write guard (ORD-143/144/149 remain unpushed), so the pushed CI
+  run id is pending the user's push. After push, verify ubuntu-24.04, macos-latest and
+  docs are green and record the run id here.
