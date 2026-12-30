@@ -41,8 +41,8 @@ Next: M1.5 language core (`M1.5-DoR.md`, ORD-110 …).
 | [ORD-110c](ORD-110c-T110c-args-and-fuzz-confirm.md) | T110c — call args are full expressions (CI counterexample) + clean fuzz confirmation | M1.5 | **done — verified** (development) | `542d866` | `t_1ff23122` ✓ |
 | [ORD-110d](ORD-110d-T110d-inv5-flake-publish-race.md) | T110d — Linux INV5 flake: state-dir publish race + harness stderr capture | M1.5 | **done — verified** (development; 50/0 host, VM loop clean) | `cb87d10` | `t_b7ddbd71` ✓ |
 | [ORD-111](ORD-111-T111-eval-value-semantics.md) | T111 — `EvalValue` + value semantics (truthiness, equality, units, regex) | M1.5 | **done — verified** (development) | `d2b2b6a` | `t_32031c1c` ✓ |
-| [ORD-112](ORD-112-T112-control-flow-budget.md) | T112 — statements, closures, pipelines, `EvalBudget` (INV11) | M1.5 | **dispatched → development** | — | `t_5d952c24` |
-| ORD-113 | T113 — functions as nodes (`fn.user.*`), `export fn`, registry | M1.5 | queued | — | `t_d539482c` |
+| [ORD-112](ORD-112-T112-control-flow-budget.md) | T112 — statements, closures, pipelines, `EvalBudget` (INV11) | M1.5 | **done — verified** (development) | `9c8f960` | `t_5d952c24` ✓ |
+| [ORD-113](ORD-113-T113-fn-user-nodes-registry.md) | T113 — graph-mounted functions (`fn.user.*` nodes), `export fn`, registry, `codex fn list` | M1.5 | **dispatched → development** | — | `t_d539482c` |
 | ORD-114 | T114 — stdlib L0–L1 | M1.5 | queued | — | `t_605363cd` |
 | ORD-115 | T115 — `codex run` (L0–L1) | M1.5 | queued | — | `t_1bf86dd9` |
 | ORD-116 | T116 — `set` from the language through the gate | M1.5 | queued | — | `t_521c5925` |
