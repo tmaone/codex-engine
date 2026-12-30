@@ -479,6 +479,29 @@ pub(crate) enum PkgCommand {
         #[arg(long)]
         json: bool,
     },
+    /// Run the Nix meta sweep (`nix eval` → `<cache>/nix/meta.json`, updates `@last_run`)
+    Sweep {
+        /// Print the sweep report as JSON instead of text
+        #[arg(long)]
+        json: bool,
+    },
+    /// Parse Nix option JSON files into `pkg.nix.option.*` records
+    Options {
+        /// Print the option records as JSON instead of text
+        #[arg(long)]
+        json: bool,
+    },
+    /// Show Nix counter-offer for a package (if it exists in Nix)
+    CounterOffer {
+        /// Package name to check
+        name: String,
+        /// Manager the package was queried from
+        #[arg(long)]
+        manager: Option<String>,
+        /// Print as JSON instead of text
+        #[arg(long)]
+        json: bool,
+    },
     /// Refresh one manager or all five from the host indexes (`brew`, nix sweep cache, apt,
     /// pacman, apk); reads the host only here, never during queries
     Refresh {

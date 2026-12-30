@@ -15,6 +15,7 @@ pub mod capability;
 pub mod classify;
 pub mod domain;
 pub mod ingest;
+pub mod nix;
 pub mod popularity;
 pub mod rank;
 pub mod record;
@@ -28,6 +29,11 @@ pub use classify::{
     classify, classify_record, has_capability, vocabulary,
 };
 pub use domain::PkgResolver;
+pub use nix::{
+    CounterOffer, LastRun, META_SCHEMA_VERSION, NIX_SWEEP_JOB, NIX_SWEEP_TIMEOUT, NixMetaCache,
+    NixMetaRecord, NixOptionRecord, NixSweepReport, OptionParser, SWEEP_PLATFORM, SweepRunner,
+    meta_cache_path, options_cache_dir, update_last_run,
+};
 pub use popularity::{
     BREW_METRIC, BREW_SOURCE, BREW_WINDOW, NORMALISATION_FORMULA, normalised_score, provenance_date,
 };

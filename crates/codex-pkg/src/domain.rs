@@ -1,6 +1,7 @@
 //! The `pkg` domain resolver: `pkg.<mgr>.catalog.<name>`, `pkg.<mgr>.catalog.count`,
 //! `pkg.<mgr>.refreshed` (§13.5; ORD-143).
 
+use std::fs;
 use std::path::PathBuf;
 
 use codex_graph::Resolver;
@@ -10,11 +11,16 @@ use codex_proto::{
 };
 use serde_json::{Value, json};
 
+use crate::nix::{CounterOffer, NixOptionRecord, options_cache_dir};
 use crate::record::{CatalogueRecord, Manager};
 use crate::store::Store;
 
 fn validation(message: impl Into<String>) -> CodexError {
     CodexError::Coded(ErrorPayload::new(ErrorCode::Validation, message))
+}
+
+fn validation_err<E: std::fmt::Display>(error: E) -> CodexError {
+    validation(format!("{error}"))
 }
 
 fn cell_from_json(
@@ -204,6 +210,103 @@ impl PkgResolver {
             format!("catalogue record {} in {}", record.name, manager.as_str()),
         )
     }
+
+    fn option_root_cell(&self, path: &CellPath, manager: Manager) -> Result<Cell, CodexError> {
+        if manager != Manager::Nix {
+            return Ok(codex_graph::Mount::absent_cell(path));
+        }
+        let options_dir = options_cache_dir(self.store.cache_root());
+        let mut count = 0;
+        if options_dir.is_dir()
+            && let Ok(entries) = fs::read_dir(&options_dir)
+        {
+            count = entries.filter_map(Result::ok).count();
+        }
+        let value = json!({
+            "manager": "nix",
+            "count": count,
+            "source": "nixpkgs option JSON files",
+        });
+        cell_from_json(
+            path,
+            CellKind::Directory,
+            value,
+            "Nix option knowledge (pkg.nix.option.*)",
+        )
+    }
+
+    fn option_record_cell(
+        &self,
+        path: &CellPath,
+        manager: Manager,
+        name: &str,
+    ) -> Result<Cell, CodexError> {
+        if manager != Manager::Nix {
+            return Ok(codex_graph::Mount::absent_cell(path));
+        }
+        let options_dir = options_cache_dir(self.store.cache_root());
+        let file_path = options_dir.join(format!("{name}.json"));
+        if !file_path.is_file() {
+            return Err(CodexError::NotFound {
+                path: path.to_string(),
+                candidates: Vec::new(),
+            });
+        }
+        let text = fs::read_to_string(&file_path).map_err(validation_err)?;
+        let record: NixOptionRecord = serde_json::from_str(&text).map_err(validation_err)?;
+        cell_from_json(
+            path,
+            CellKind::Package,
+            serde_json::to_value(&record).map_err(validation_err)?,
+            format!("Nix option {name}"),
+        )
+    }
+
+    fn counter_offer_cell(
+        &self,
+        path: &CellPath,
+        manager: Manager,
+        name: &str,
+    ) -> Result<Cell, CodexError> {
+        let offer = CounterOffer::check(&self.store, manager, name)?;
+        match offer {
+            Some(offer) => cell_from_json(
+                path,
+                CellKind::Package,
+                serde_json::to_value(&offer).map_err(validation_err)?,
+                format!("Nix counter-offer for {name} from {}", manager.as_str()),
+            ),
+            None => Ok(codex_graph::Mount::absent_cell(path)),
+        }
+    }
+
+    fn counter_offer_root_cell(
+        &self,
+        path: &CellPath,
+        manager: Manager,
+    ) -> Result<Cell, CodexError> {
+        if manager != Manager::Nix {
+            return Ok(codex_graph::Mount::absent_cell(path));
+        }
+        let catalogue = self.store.catalogue(manager)?;
+        let mut count = 0;
+        for record in &catalogue.records {
+            if CounterOffer::check(&self.store, manager, &record.name)?.is_some() {
+                count += 1;
+            }
+        }
+        let value = json!({
+            "manager": manager.as_str(),
+            "count": count,
+            "source": "nix counter-offers",
+        });
+        cell_from_json(
+            path,
+            CellKind::Directory,
+            value,
+            format!("Nix counter-offers for {} packages", manager.as_str()),
+        )
+    }
 }
 
 impl Resolver for PkgResolver {
@@ -228,6 +331,15 @@ impl Resolver for PkgResolver {
                 let name = keys[2..].join(".");
                 self.record_cell(path, manager, &name)
             }
+            [_, field] if field == "option" => self.option_root_cell(path, manager),
+            [_, field, ..] if field == "option" => {
+                let name = keys[2..].join(".");
+                self.option_record_cell(path, manager, &name)
+            }
+            [_, field] if field == "counter_offer" => {
+                let name = keys[1..].join(".");
+                self.counter_offer_cell(path, manager, &name)
+            }
             // Other manager subtrees are not provided; keep the R1 absent-node contract that
             // existing `pkg.brew.installed.*` golden tests pin.
             _ => Ok(codex_graph::Mount::absent_cell(path)),
@@ -250,6 +362,12 @@ impl Resolver for PkgResolver {
             [_] => {
                 cells.push(self.catalog_cell(&child_path(path, "catalog"), manager)?);
                 cells.push(self.refreshed_cell(&child_path(path, "refreshed"), manager)?);
+                if manager == Manager::Nix {
+                    cells.push(self.option_root_cell(&child_path(path, "option"), manager)?);
+                    cells.push(
+                        self.counter_offer_root_cell(&child_path(path, "counter_offer"), manager)?,
+                    );
+                }
             }
             [_, field] if field == "catalog" => {
                 cells.push(self.count_cell(&child_path(path, "count"), manager)?);
@@ -257,6 +375,31 @@ impl Resolver for PkgResolver {
                 for record in &catalogue.records {
                     let child = child_path(path, &record.name);
                     cells.push(self.record_cell(&child, manager, &record.name)?);
+                }
+            }
+            [_, field] if field == "option" => {
+                if manager == Manager::Nix {
+                    let options_dir = options_cache_dir(self.store.cache_root());
+                    if options_dir.is_dir()
+                        && let Ok(entries) = fs::read_dir(&options_dir)
+                    {
+                        for entry in entries.filter_map(Result::ok) {
+                            if let Some(name) = entry.file_name().to_str()
+                                && name.ends_with(".json")
+                            {
+                                let opt_name = name.strip_suffix(".json").unwrap_or(name);
+                                let child = child_path(path, opt_name);
+                                cells.push(self.option_record_cell(&child, manager, opt_name)?);
+                            }
+                        }
+                    }
+                }
+            }
+            [_, field] if field == "counter_offer" => {
+                let catalogue = self.store.catalogue(manager)?;
+                for record in &catalogue.records {
+                    let child = child_path(path, &record.name);
+                    cells.push(self.counter_offer_cell(&child, manager, &record.name)?);
                 }
             }
             _ => {

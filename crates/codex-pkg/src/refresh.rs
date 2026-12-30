@@ -17,6 +17,7 @@ use flate2::read::GzDecoder;
 use serde::{Deserialize, Serialize};
 
 use crate::ingest;
+use crate::nix::{SweepRunner, update_last_run};
 use crate::record::{CatalogueRecord, Manager};
 use crate::store::{ManagerStore, SCHEMA_VERSION, Store};
 
@@ -223,25 +224,49 @@ impl HostRunner {
 
     fn fetch_nix(&self) -> Result<ManagerFetch, String> {
         let path = self.cache_root.join("nix").join("meta.json");
+        // If the meta cache doesn't exist, run the sweep first.
+        if !path.is_file() {
+            let runner = SweepRunner::new(&self.cache_root);
+            let report = runner
+                .run()
+                .map_err(|error| format!("nix meta sweep: {error}"))?;
+            if !report.ok {
+                // If nix is not available, treat as absent with reason.
+                let reason = report
+                    .error
+                    .unwrap_or_else(|| "nix sweep failed".to_string());
+                return Ok(ManagerFetch::Absent { reason });
+            }
+            // Update the @last_run cell.
+            let store = Store::at(&self.cache_root);
+            if let Err(error) = update_last_run(&store, &report) {
+                // Log but don't fail the refresh.
+                eprintln!("warning: failed to update @last_run: {error}");
+            }
+        }
+        // Now read the (possibly newly created) meta cache.
         match fs::read_to_string(&path) {
             Ok(text) => {
                 let records = ingest::nix::parse(&text).map_err(|error| {
                     format!("nix meta cache parse `{}`: {error}", path.display())
                 })?;
                 Ok(ManagerFetch::Records {
-                    source: format!("nix meta cache {}", path.display()),
+                    source: format!("nix meta cache {path}", path = path.display()),
                     records,
                 })
             }
             Err(error) if error.kind() == std::io::ErrorKind::NotFound => {
                 Ok(ManagerFetch::Absent {
                     reason: format!(
-                        "no nix meta cache at `{}`; run the Nix sweep and then run `codex pkg refresh` after the sweep",
-                        path.display()
+                        "no nix meta cache at `{path}`; run the Nix sweep and then run `codex pkg refresh` after the sweep",
+                        path = path.display()
                     ),
                 })
             }
-            Err(error) => Err(format!("nix meta cache read `{}`: {error}", path.display())),
+            Err(error) => Err(format!(
+                "nix meta cache read `{path}`: {error}",
+                path = path.display()
+            )),
         }
     }
 

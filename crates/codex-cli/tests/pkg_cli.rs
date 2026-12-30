@@ -126,7 +126,7 @@ fn refresh_json_reports_absent_nix_without_a_sweep_cache() {
         item["reason"]
             .as_str()
             .unwrap_or("")
-            .contains("no nix meta cache")
+            .contains("nix binary not available")
     );
     assert!(!fixture.cache.join("pkg/nix.json").exists());
     assert!(!fixture.cache.join("jobs/pkg-refresh.lock").exists());

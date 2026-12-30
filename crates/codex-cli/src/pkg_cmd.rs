@@ -1,7 +1,7 @@
-//! `codex pkg catalog|count|refresh [--json]` and the `pkg.*@count/@refreshed` get-cell
+//! `codex pkg catalog|count|refresh|sweep|options|counter-offer|candidates|classify [--json]` and the `pkg.*@count/@refreshed` get-cell
 //! normalization (§13.1, §13.5; M8.0-DoR D5; ORD-143).
 
-use codex_pkg::{HostRunner, Manager, Store, capability, classify, refresh};
+use codex_pkg::{HostRunner, Manager, Store, capability, classify, nix, refresh};
 use codex_proto::{CodexError, ErrorCode, ErrorPayload};
 use serde_json::json;
 
@@ -47,7 +47,7 @@ pub(crate) fn normalize_get_cell(cell: &str) -> String {
     cell.to_string()
 }
 
-/// Run `codex pkg <catalog|count|refresh>`.
+/// Run `codex pkg <catalog|count|refresh|sweep|options|counter-offer|candidates|classify>`.
 pub(crate) fn run(command: PkgCommand) -> Result<String, CodexError> {
     match command {
         PkgCommand::Catalog {
@@ -63,6 +63,13 @@ pub(crate) fn run(command: PkgCommand) -> Result<String, CodexError> {
             manager,
             json: json_output,
         } => run_refresh(manager.as_deref(), json_output),
+        PkgCommand::Sweep { json: json_output } => run_sweep(json_output),
+        PkgCommand::Options { json: json_output } => run_options(json_output),
+        PkgCommand::CounterOffer {
+            name,
+            manager,
+            json: json_output,
+        } => run_counter_offer(&name, manager.as_deref(), json_output),
         PkgCommand::Candidates {
             capability,
             manager,
@@ -170,6 +177,94 @@ fn run_refresh(manager_text: Option<&str>, json_output: bool) -> Result<String, 
         out.push('\n');
     }
     Ok(out)
+}
+
+fn run_sweep(json_output: bool) -> Result<String, CodexError> {
+    let store = Store::from_env()?;
+    let runner = nix::SweepRunner::new(store.cache_root());
+    let report = runner
+        .run()
+        .map_err(|error| validation(format!("nix sweep: {error}")))?;
+    if json_output {
+        let value = serde_json::to_value(&report)
+            .map_err(|error| validation(format!("cannot encode sweep report: {error}")))?;
+        return Ok(finish(&value, false));
+    }
+    let mut out = format!(
+        "sweep: {} count={} elapsed_ms={} platform={} nixpkgs_rev={}\n",
+        if report.ok { "ok" } else { "failed" },
+        report.count,
+        report.elapsed_ms,
+        report.platform,
+        report.nixpkgs_rev
+    );
+    if let Some(error) = report.error {
+        out.push_str(&format!("error: {error}\n"));
+    }
+    Ok(out)
+}
+
+fn run_options(json_output: bool) -> Result<String, CodexError> {
+    let parser = nix::OptionParser::new(None);
+    let records = parser
+        .parse()
+        .map_err(|error| validation(format!("parse options: {error}")))?;
+    if json_output {
+        let value = serde_json::to_value(&records)
+            .map_err(|error| validation(format!("cannot encode options: {error}")))?;
+        return Ok(finish(&value, false));
+    }
+    let mut out = format!("options: {} records\n", records.len());
+    for record in &records {
+        out.push_str(&format!("{}: type={}", record.path, record.option_type));
+        if let Some(desc) = &record.description {
+            out.push_str(&format!(" desc={}", desc));
+        }
+        if let Some(source) = &record.option_source {
+            out.push_str(&format!(" source={}", source));
+        }
+        out.push('\n');
+    }
+    Ok(out)
+}
+
+fn run_counter_offer(
+    name: &str,
+    manager_text: Option<&str>,
+    json_output: bool,
+) -> Result<String, CodexError> {
+    let manager = match manager_text {
+        Some(text) => parse_manager(text)?,
+        None => Manager::Brew,
+    };
+    let store = Store::from_env()?;
+    let offer = nix::CounterOffer::check(&store, manager, name)
+        .map_err(|error| validation(format!("counter-offer check: {error}")))?;
+    if json_output {
+        let value = match offer {
+            Some(offer) => serde_json::to_value(&offer),
+            None => serde_json::to_value(serde_json::Value::Null),
+        }
+        .map_err(|error| validation(format!("cannot encode counter-offer: {error}")))?;
+        return Ok(finish(&value, false));
+    }
+    match offer {
+        Some(offer) => {
+            let mut out = format!(
+                "counter-offer: {} (from {}) -> nix attr: {}\n",
+                offer.query, offer.from_manager, offer.nix_attr
+            );
+            out.push_str(&format!("evidence: {}\n", offer.evidence));
+            if let Some(record) = offer.nix_record {
+                out.push_str(&format!(
+                    "nix record: {} {} (deprecated: {})\n",
+                    record.name, record.version, record.deprecated
+                ));
+            }
+            Ok(out)
+        }
+        None => Ok("no counter-offer (package not in Nix or not found in manager)\n".to_string()),
+    }
 }
 
 fn run_candidates(
