@@ -78,3 +78,132 @@ green; `codex-index` has `card.rs`/`dict.rs`/`fuzzy.rs`/`query.rs`; `codex-forma
 fish/TOML/JSON adapters; `codex-lang` has `fn_store`; CI runs ubuntu + macOS + docs.
 
 ## ACK
+
+Accepted and implemented on branch `main` (development session, sequential). Persona: Principal
+Rust Architect (node record, adapter walk, atomic/deterministic output, no `unsafe`, no
+`unwrap`/`expect` in library code) + Principal AI Architect (secret classification, lexical text
+caps, generated descriptions and ops).
+
+## RESULT
+
+Added the T121 node sources to `crates/codex-index`: `node.rs`, `value_util.rs` (shared value
+helpers), `config_source.rs`, `fn_source.rs`, `simple.rs`, tests `tests/nodes.rs` (13 tests) and
+two node unit tests; `Cargo.toml` gained `codex-formats`, `codex-lang`, `codex-redact`, `blake3`
+(`Cargo.lock` updated). No `codex-cli` change; no `unsafe`; no `unwrap`/`expect` in library code;
+no literal secret-shaped strings in tests (the planted secret is assembled at runtime).
+
+### Node record (`node.rs`)
+
+`IndexNode` has exactly the ordered fields: `cell_path`, `tier`, `kind`, `value_preview`,
+`value_type`, `source`, `hash`, `desc`, `desc_origin`, `ops`, `secret`, `value_text` (derives
+`Debug, Clone, PartialEq, Eq, Serialize, Deserialize`). `NodeSource { fn nodes(&self) -> Vec<IndexNode> }`
+is implemented by `ConfigFileSource`, `FnSource`, `EnvSource`, `BinSource`, `FsRootSource`.
+
+**Caps and hash decisions:**
+- `VALUE_PREVIEW_MAX_CHARS = 120` Unicode scalar values; longer text is 119 chars + `…`.
+- `VALUE_TEXT_MAX_BYTES = 4096` bytes, truncated on a UTF-8 boundary, no marker.
+- `VALUE_TEXT_BIG_THRESHOLD = 65_536` bytes (64 KiB): a value whose canonical bytes exceed it has
+  `value_text = ""` (the M3 embedding threshold applied early; binary values likewise get `""`).
+- `secret` nodes: `value_preview = "••••••"` (`codex_redact::MASK`), `value_text = ""`.
+- **`hash` = full 64-char lowercase hex blake3** of the canonical value bytes: compact canonical
+  JSON of `DataValue::to_json()` with every object's keys sorted (formatting/indentation of the
+  source file never matters; the same TOML/JSON value hashes equal). The §25.1 card shows the
+  first 16 hex via `card_hash_prefix`; the index record carries the full fast-field value.
+- `hint` is not an `IndexNode` field (not in the order's record); T123's card builder owns it.
+
+### Config file source (`config_source.rs`)
+
+`ConfigFileSource::new(Vec<PathBuf>)` parses eagerly; `from_roots` (bounded walk: depth ≤ 8,
+≤ 4096 files, sorted, only `.fish`/`.toml`/`.json`) is also available. The format is chosen by
+extension + `codex-formats` `Adapter::sniff` with the extension hint; an unknown extension is
+skipped silently. A read/parse error is collected as `SourceDiagnostic { file, message }`
+(`diagnostics()`) and the file is skipped — never a crash.
+
+Cells: `config."<file path as supplied>".<dotted key>` (no canonicalisation or tilde rewriting).
+Leaf cells only: maps/tables are recursed; arrays/lists are leaf values (one cell for the list).
+Fish uses the adapter's global-scope value view with statement/block anchors:
+- variable assignment → `.NAME` (kind `block`);
+- function block → `.functions.<name>` (kind `block`, `value_type = "Str"`);
+- abbreviation → `.abbreviations.<name>` (kind `block`, `value_type = "Str"`).
+TOML/JSON leaf keys → kind `key` (nested dotted keys nested; `[daemon.dotted] dotted.key` is
+`daemon.dotted.dotted.key`).
+
+`source = "<file>:<line>:<col>"` anchored at the member/statement start (fish CST offsets are
+text-relative; JSON/TOML include the BOM base and are adjusted). `ops`: all three adapters are
+writable (no `Caps` accessor is exposed, so derived from the §7.3 capability table): `set`, then
+`append`/`remove` for lists only, then `rollback`; for fish function/abbr strings `set`/`rollback`.
+
+**Value types** are inferred recursively from the parsed value (`infer_value_type`): `Null`,
+`Bool`, `Int`, `Float`, `Str`, `Bytes`, `Path`, `Map`, `Table`, `Ref`, `Error`, `Size`,
+`Duration`, `Percent`, `Date`, `Regex`, `Range`; a `List` is `List<Path>` when all items are
+strings/paths and the key is path-like (`path`, `paths`, or ends with `path`/`_path`/`_paths`,
+case-insensitive), otherwise `List<T>` when all items share `T`, else `List<Any>` (empty path-like
+→ `List<Path>`, otherwise `List<Any>`); nested lists recompute (e.g. `List<List<Int>>`). Fish
+variables are adapter lists (`EDITOR` → `List<Str>`, `PATH` → `List<Path>`); function/abbr are
+`Str`.
+
+**Tier mapping** (`ownership_tier`): **0 system** = under `/etc`; **1 project** = a path inside a
+git worktree (an existing `.git` ancestor; relative paths resolved against cwd first);
+**2 user/other** = home/`~`, temporary and other paths. Config and `FsRootSource` use this
+mapping; env is 2; `bin` is 0; `fn.user.*` is 2 (the registry has no tier field; §8.13 resolves at
+tier 2/3).
+
+**Descriptions** (`desc_origin = "generated"` unless noted):
+- config TOML/JSON `config key <dotted>; <value_type>` (+ `; N items` for lists);
+- fish variable `<NAME> assignment; N entries` (singular `entry`), function `function <name>`,
+  abbreviation `abbreviation <name>`;
+- env `environment variable <KEY>` (+ `; N paths`/`; N entries`), bin `binary <name>` (+
+  `; version <v>` when known), fs `directory entry <name>; file; N bytes` / `; directory`;
+- fn `@desc` (`desc_origin = "authored"` when non-empty, else `generated`).
+
+**Secret rule (P8):** `is_secret_path(file)` denies the whole file (all cells secret); any cell
+path segment matching `is_secret_key` makes the cell secret; a value that after scrubbing is
+exactly `<REDACTED:secret>` (ignoring outer whitespace) is a secret value; otherwise the scrubbed
+text is used in place (an embedded secret is replaced with `<REDACTED:secret>` and the node stays
+indexable). This exact-after-scrub whole-value check is needed because T119's
+`looks_like_secret_value` is unanchored; recorded. The hash is computed over the actual canonical
+value bytes (a content address, never text); `preview`/`text` never contain a planted secret.
+Note: the existing TOML fixture's `dotted.key = "kept"` is a secret node because T119 treats the
+token `KEY` as a secret key name (`is_secret_key`), verified by test.
+
+**Fixture results:** fish `config.fish` → 7 cells (`EDITOR`, `LANG`, `GREETING`, `PATH`, `LESS`,
+`functions.codex-refresh`, `abbreviations.g`; PATH `[/usr/local/bin, /usr/bin, /bin]`, `11:1`);
+TOML `config.toml` → 15 leaf cells through `daemon.dotted.dotted.key`; JSON `pretty.json` → 10
+leaf cells; TOML/JSON `daemon.port = 8080` hashes equal. Tests cover planted key/whole/embedded
+secrets, `.docker/config.json` denylist file, corrupt file diagnostic, unknown extension skip,
+caps/big values, tier mapping and `from_roots`.
+
+### `fn.user.*` source (`fn_source.rs`)
+
+**Dependency decision:** direct `codex-index → codex-lang` for `FnRegistry::load`; no dependency
+cycle (`codex-lang` does not depend on `codex-index`) and no CLI trait plumbing needed for M2.
+`FnSource::new(config_home)` / `load` / `from_registry`; registry diagnostics mapped to
+`SourceDiagnostic`. Node: `cell_path = fn.user.<path>`, `tier = 2`, `kind = "routine"`,
+`value_preview = fn <name>(<param: Ty = ...>, …)` (defaults shown as ` = ...`; none → `fn name()`),
+`value_type = "Fn"`, `source = @source`, `desc = @desc`, `ops = ["call"]`, `secret = false`,
+`value_text` = the registry embedding (`name — desc (params: …)`), scrubbed and capped,
+`hash = blake3` of canonical `DataValue::Str(signature)` bytes. **Exact hint/ops:** ops is
+`["call"]`; `IndexNode` has no `hint` field, so T123 should derive the card hint from the routine
+name/signature (e.g. `files.markdowns(…)`) — recorded.
+
+### Simple sources (`simple.rs`)
+
+- `EnvSource::from_map(&[(String, String)])` (plus `from_current_env`): `env.<KEY>`, tier 2,
+  kind `env`, `ops = ["set"]`, `source = "env"`; path-like keys split on `:` (empty parts
+  dropped) → `List<Path>`, other keys `Str`; secret by `is_secret_key` or whole secret shape;
+  embedded secrets scrubbed; hash over canonical `DataValue` (Str or List).
+- `BinSource::new` / `from_names` (and `with_versions` / `from_versions`):
+  `bin.<name>`, tier 0, kind `binary`, `value_type = "Path"`, `value_preview` = version if known
+  else empty, `ops = []`, `source = "bin"`, `value_text` = name, hash over the name.
+- `FsRootSource::new(root)` / `from_root`: **demo scope — depth 1 only**, immediate children
+  sorted, capped at `FS_ROOT_MAX_ENTRIES = 200`; `fs."<full child path>"`; kind `file`/`directory`,
+  `value_type = File`/`Directory`, preview `"<name>; file; N B"` / `"<name>; directory"`,
+  `ops = []`, `source = "fs"`, tier by ownership, denylisted child names (e.g. `.netrc`) masked,
+  hash over `kind:size`; unreadable root → empty nodes.
+
+### Gates
+
+`cargo fmt --all -- --check` clean; `cargo clippy --workspace --all-targets -- -D warnings`
+clean; `cargo test --workspace` **605 passed, 0 failed** (590 prior unchanged + 15 new: 2 node
+unit + 13 node-source tests); `python3 tools/docs/check.py` only the known `Q01` baseline.
+Committed on `main`; push blocked by the unattended remote-write guard and reported to the user.

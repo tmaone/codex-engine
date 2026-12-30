@@ -253,7 +253,11 @@ dependencies = [
 name = "codex-index"
 version = "0.0.1"
 dependencies = [
+ "blake3",
+ "codex-formats",
+ "codex-lang",
  "codex-proto",
+ "codex-redact",
  "nucleo-matcher",
  "serde",
  "serde_json",
