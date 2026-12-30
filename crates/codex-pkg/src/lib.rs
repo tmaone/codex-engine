@@ -20,6 +20,7 @@ pub mod popularity;
 pub mod rank;
 pub mod record;
 pub mod refresh;
+pub mod search;
 pub mod seed;
 pub mod store;
 
@@ -44,6 +45,10 @@ pub use record::{CatalogueRecord, Manager, Popularity, normalised};
 pub use refresh::{
     HostRunner, JobLock, ManagerFetch, ManagerRefresh, REFRESH_JOB, RefreshReport, RefreshRunner,
     refresh, utc_now_iso8601,
+};
+pub use search::{
+    CATEGORY_TAG_WEIGHT, DefaultManager, DefaultManagerCell, NAME_EXACT_WEIGHT, SearchRequest,
+    SearchResponse, normalise_fit_scores, search, text_match_score, tokenise_query,
 };
 pub use seed::{EMBEDDED_PROVENANCE_JSON, Seed};
 pub use store::{Catalogue, ManagerStore, SCHEMA_VERSION, Store, cache_root_from_env, sha256_hex};

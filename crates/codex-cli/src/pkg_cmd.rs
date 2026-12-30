@@ -44,6 +44,9 @@ pub(crate) fn normalize_get_cell(cell: &str) -> String {
     {
         return format!("{prefix}.refreshed");
     }
+    if cell == "pkg.default" {
+        return "pkg.default".to_string();
+    }
     cell.to_string()
 }
 
@@ -81,6 +84,13 @@ pub(crate) fn run(command: PkgCommand) -> Result<String, CodexError> {
             record,
             json: json_output,
         } => run_classify(&text, &record, json_output),
+        PkgCommand::Search {
+            query,
+            manager,
+            limit,
+            json: json_output,
+        } => run_search(&query, manager.as_deref(), limit, json_output),
+        PkgCommand::Default { json: json_output } => run_default(json_output),
     }
 }
 
@@ -370,4 +380,68 @@ fn run_classify(
         out.push_str(&format!("{category}: {terms}\n"));
     }
     Ok(out)
+}
+
+fn run_search(
+    query: &str,
+    manager_text: Option<&str>,
+    limit: Option<usize>,
+    json_output: bool,
+) -> Result<String, CodexError> {
+    let manager = match manager_text {
+        Some(text) => Some(parse_manager(text)?),
+        None => None,
+    };
+    let store = Store::from_env()?;
+    let request = codex_pkg::SearchRequest {
+        query: query.to_string(),
+        manager,
+        limit,
+    };
+    let response = codex_pkg::search(&store, &request)?;
+    if json_output {
+        let value = serde_json::to_value(&response)
+            .map_err(|error| validation(format!("cannot encode search response: {error}")))?;
+        return Ok(finish(&value, false));
+    }
+    let default = codex_pkg::DefaultManager::detect();
+    let mut out = format!(
+        "searched: {} — default: {} ({})\n",
+        response.searched_managers.join(", "),
+        default.as_manager().as_str(),
+        default.label()
+    );
+    for (idx, candidate) in response.candidates.iter().enumerate() {
+        out.push_str(&format!(
+            "{}. {} ({}) {} score={:.6}\n",
+            idx + 1,
+            candidate.name,
+            candidate.manager,
+            candidate.version,
+            candidate.score
+        ));
+        out.push_str(&format!("   {}\n", candidate.explanation));
+    }
+    if response.total_hits > response.candidates.len() {
+        out.push_str(&format!(
+            "... {} more hit(s) (limit {})\n",
+            response.total_hits - response.candidates.len(),
+            request.limit()
+        ));
+    }
+    Ok(out)
+}
+
+fn run_default(json_output: bool) -> Result<String, CodexError> {
+    let store = Store::from_env()?;
+    let default_cell = codex_pkg::DefaultManagerCell::from_store(&store);
+    if json_output {
+        let value = serde_json::to_value(&default_cell)
+            .map_err(|error| validation(format!("cannot encode default: {error}")))?;
+        return Ok(finish(&value, false));
+    }
+    Ok(format!(
+        "default: {} ({}) available: {}\n",
+        default_cell.manager, default_cell.label, default_cell.available
+    ))
 }

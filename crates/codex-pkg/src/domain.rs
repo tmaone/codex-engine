@@ -13,6 +13,7 @@ use serde_json::{Value, json};
 
 use crate::nix::{CounterOffer, NixOptionRecord, options_cache_dir};
 use crate::record::{CatalogueRecord, Manager};
+use crate::search::DefaultManagerCell;
 use crate::store::Store;
 
 fn validation(message: impl Into<String>) -> CodexError {
@@ -307,6 +308,16 @@ impl PkgResolver {
             format!("Nix counter-offers for {} packages", manager.as_str()),
         )
     }
+
+    fn default_cell(&self, path: &CellPath, _manager: Manager) -> Result<Cell, CodexError> {
+        let default_cell = DefaultManagerCell::from_store(&self.store);
+        cell_from_json(
+            path,
+            CellKind::Configuration,
+            serde_json::to_value(&default_cell).map_err(validation_err)?,
+            "default package manager for this host".to_string(),
+        )
+    }
 }
 
 impl Resolver for PkgResolver {
@@ -340,6 +351,7 @@ impl Resolver for PkgResolver {
                 let name = keys[1..].join(".");
                 self.counter_offer_cell(path, manager, &name)
             }
+            [_, field] if field == "default" => self.default_cell(path, manager),
             // Other manager subtrees are not provided; keep the R1 absent-node contract that
             // existing `pkg.brew.installed.*` golden tests pin.
             _ => Ok(codex_graph::Mount::absent_cell(path)),
@@ -368,6 +380,7 @@ impl Resolver for PkgResolver {
                         self.counter_offer_root_cell(&child_path(path, "counter_offer"), manager)?,
                     );
                 }
+                cells.push(self.default_cell(&child_path(path, "default"), manager)?);
             }
             [_, field] if field == "catalog" => {
                 cells.push(self.count_cell(&child_path(path, "count"), manager)?);

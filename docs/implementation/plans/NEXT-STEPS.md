@@ -202,3 +202,5 @@ Fresh do-overs: the owner's re-consideration is answered for M5 and M8.0 by this
 - ORD-144 (T149): popularity (brew analytics 90d when present; within-ecosystem log normalisation), transparent ranking weights/pros/cons, 51-entry capability vocabulary + deterministic classifier, `codex pkg candidates|classify` and `capability.<cat>@candidates`; seed brew curated with dupe providers; 847 tests; push pending.
 
 - ORD-145 (T150): Nix meta sweep (`codex pkg sweep` <30s warm, `<cache>/nix/meta.json`, `@last_run`), option parser (`codex pkg options`), counter-offer (`codex pkg counter-offer`), `pkg.nix.option.*` cells; 854 tests; push pending.
+
+- ORD-146 (T151): pkg search (offline TF over name/summary/description/categories/tags, ranked with reused ranker, source manager named in hits, pkg.default per host), pkg.default cell; 862 tests; push pending.

@@ -537,6 +537,26 @@ pub(crate) enum PkgCommand {
         #[arg(long)]
         json: bool,
     },
+    /// Search the store over name/summary/description/categories/tags (offline, no network)
+    Search {
+        /// Query text to search for
+        query: String,
+        /// Restrict search to one manager
+        #[arg(long)]
+        manager: Option<String>,
+        /// Maximum number of results (default 10, max 100)
+        #[arg(long)]
+        limit: Option<usize>,
+        /// Print the full SearchResponse as JSON instead of a table
+        #[arg(long)]
+        json: bool,
+    },
+    /// Show the default package manager for this host
+    Default {
+        /// Print as JSON instead of text
+        #[arg(long)]
+        json: bool,
+    },
 }
 
 /// Subcommands of `codex index`.
