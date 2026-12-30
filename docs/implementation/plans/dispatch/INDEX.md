@@ -131,7 +131,7 @@ Next: M2 discovery and the graph (Annex D M2); SR-13 nix reader lands there; cod
 
 | order | title | milestone | status | commit | kanban |
 |---|---|---|---|---|---|
-| [ORD-148](ORD-148-T153-m6-routines-jobs-cron-elevated.md) | T153 — jobs as nodes + cron + seed build job + `codex-elevated` | M6 | **done — verified** (development) | `89d041b` | `t_7d3a1c9e` ✓ |
+| [ORD-148](ORD-148-T153-m6-routines-jobs-cron-elevated.md) | T153 — jobs as nodes + cron + seed build job + `codex-elevated` | M6 | **done — verified** (development) | `89d041b` | `t_434a1bfb` ✓ |
 | [ORD-149](ORD-149-codex-config-secrets-vault.md) | Codex config palette + `.codex/.secrets` vault (research → implementation) | M5/M6 | research done (`2-R99`); ORD-150 written | — | — |
 | [ORD-150](ORD-150-T154-config-palette-secrets-vault.md) | T154 — `codex config` palette + `.codex/.secrets` vault (12-word recovery, daemon-held DEK, OS-keychain auto-unlock + tty fallback, age+SOPS) | config/secrets | **queued** (after M6 verified) | — | — |
 
