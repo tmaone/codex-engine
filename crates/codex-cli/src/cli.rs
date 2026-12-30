@@ -106,6 +106,11 @@ pub(crate) enum Command {
         #[command(subcommand)]
         command: ToolchainCommand,
     },
+    /// The codex network (§37.1–§37.4): identity, invites, join, serve, aliases, caps, grants, audit
+    Net {
+        #[command(subcommand)]
+        command: NetCommand,
+    },
     /// The provider table (§7.7): operations mapped to modern utilities (routable, never replaced)
     Provider {
         #[command(subcommand)]
@@ -784,6 +789,191 @@ pub(crate) enum ContractCommand {
     /// Show the contract queue and live leases
     Status {
         /// Print the queue and leases as JSON
+        #[arg(long)]
+        json: bool,
+    },
+}
+
+/// Subcommands of `codex net` (M9.0-A; §37.1–§37.4).
+#[derive(Debug, Subcommand)]
+pub(crate) enum NetCommand {
+    /// Create this node's key and the network roster (this node is the founding coordinator)
+    Init {
+        /// The network name
+        name: String,
+        /// The node's display name
+        #[arg(long)]
+        node: Option<String>,
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Create a signed single-use invite and print its short code
+    Invite {
+        /// The roles the invite grants (comma-separated: member,relay,coordinator)
+        #[arg(long, default_value = "member")]
+        roles: String,
+        /// Seconds the invite stays live (0 = no expiry)
+        #[arg(long, default_value_t = 3600)]
+        ttl: u64,
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Join a network with a short code from a peer daemon
+    Join {
+        /// The short code (xxxx-xxxx-xxxx)
+        code: String,
+        /// The peer daemon's loopback address (127.0.0.1:port)
+        #[arg(long)]
+        peer: String,
+        /// The alias for the peer (defaults to the peer's short node id)
+        #[arg(long)]
+        alias: Option<String>,
+        /// This node's display name
+        #[arg(long)]
+        name: Option<String>,
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Run this node's daemon on a loopback address
+    Serve {
+        /// The loopback address to bind
+        #[arg(long, default_value = "127.0.0.1:0")]
+        addr: String,
+        /// Write the bound address to this file
+        #[arg(long)]
+        port_file: Option<std::path::PathBuf>,
+    },
+    /// Rename a remote alias (by node id or by alias)
+    Alias {
+        /// The node id or the current alias
+        node: String,
+        /// The new alias
+        name: String,
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Hide a remote alias locally (its grant and roster entry stay)
+    Unmount {
+        /// The alias
+        alias: String,
+    },
+    /// List the remote aliases
+    Remotes {
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// The signed capability catalog (this node's, or a peer's with an alias)
+    Caps {
+        /// The peer alias (defaults to this node)
+        peer: Option<String>,
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// This node's config store (the store the gate serves to peers)
+    Config {
+        #[command(subcommand)]
+        command: NetConfigCommand,
+    },
+    /// Grant a peer a capability (default deny: no file, no access)
+    Grant {
+        /// The peer's node id
+        node: String,
+        /// The capability (config.read, config.write, …)
+        #[arg(long)]
+        capability: String,
+        /// A root the capability is confined to (repeatable; empty = any path)
+        #[arg(long = "root")]
+        roots: Vec<String>,
+        /// The local user the grant binds to
+        #[arg(long, default_value = "agent")]
+        user: String,
+        /// The confirmation rule for paths outside the roots (outside_roots)
+        #[arg(long)]
+        confirm: Option<String>,
+        /// Unix seconds after which the grant is dead
+        #[arg(long)]
+        expires: Option<u64>,
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// The hash-chained audit log (both sides carry the roster epoch)
+    Audit {
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+        /// How many trailing records
+        #[arg(long, default_value_t = 20)]
+        tail: usize,
+    },
+    /// Write a value into a peer's config store through its gate
+    Set {
+        /// The peer alias
+        alias: String,
+        /// The config path (dotted)
+        path: String,
+        /// The value (JSON, else a string)
+        value: String,
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Read a value from a peer's config store through its gate
+    Get {
+        /// The peer alias
+        alias: String,
+        /// The config path (dotted)
+        path: String,
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Roster anti-entropy with a peer daemon (exchange events both ways)
+    Sync {
+        /// The peer daemon's address
+        addr: String,
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// This node's identity, roster and aliases
+    Status {
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+}
+
+/// Subcommands of `codex net config`.
+#[derive(Debug, Subcommand)]
+pub(crate) enum NetConfigCommand {
+    /// Set a config value
+    Set {
+        /// The dotted path
+        path: String,
+        /// The value (JSON, else a string)
+        value: String,
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Read a config value
+    Get {
+        /// The dotted path
+        path: String,
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// List the config store
+    List {
+        /// Print as JSON
         #[arg(long)]
         json: bool,
     },

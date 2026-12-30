@@ -1,0 +1,29 @@
+[package]
+name = "codex-netnode"
+description = "Codex network node: Ed25519 identity, roster CRDT, pairing, DRISL op protocol, node domain, capability catalog, grants and audit (§37.1–§37.4; M9.0-A; ORD-156)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+keywords.workspace = true
+categories.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+codex-proto = { version = "0.0.1", path = "../codex-proto" }
+codex-graph = { version = "0.0.1", path = "../codex-graph" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+blake3 = "1.8"
+ed25519-dalek = "2"
+getrandom = "0.2"
+
+[dev-dependencies]
+tempfile = "3"

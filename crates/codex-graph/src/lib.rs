@@ -60,6 +60,7 @@ pub mod graph;
 pub mod host;
 pub mod layers;
 pub mod mount;
+pub mod node;
 pub mod provider;
 pub mod resolver;
 mod shell;
@@ -84,6 +85,7 @@ pub use layers::{
     siblings_with, winning_entry, winning_layer,
 };
 pub use mount::Mount;
+pub use node::{NodeAnswer, NodeBackend, NodeResolver};
 pub use provider::{ProviderResolver, ProviderTable};
 pub use resolver::Resolver;
 pub use shell::ShellResolver;

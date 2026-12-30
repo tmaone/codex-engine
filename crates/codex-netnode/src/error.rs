@@ -1,0 +1,41 @@
+//! The crate's typed error.
+
+use std::fmt;
+
+/// A network-node error.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum NetError {
+    /// DRISL encoding/decoding refused the bytes.
+    Drisl(String),
+    /// Key material, signatures, seeds.
+    Identity(String),
+    /// A roster event, invite or log problem.
+    Roster(String),
+    /// A protocol frame or op problem.
+    Protocol(String),
+    /// A transport failure (dial, bind, read, write).
+    Transport(String),
+    /// A grant refusal: capability, scope or expiry.
+    Denied(String),
+    /// A state file problem.
+    State(String),
+}
+
+impl fmt::Display for NetError {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            NetError::Drisl(message) => write!(f, "DRISL: {message}"),
+            NetError::Identity(message) => write!(f, "identity: {message}"),
+            NetError::Roster(message) => write!(f, "roster: {message}"),
+            NetError::Protocol(message) => write!(f, "protocol: {message}"),
+            NetError::Transport(message) => write!(f, "transport: {message}"),
+            NetError::Denied(message) => write!(f, "grant denied: {message}"),
+            NetError::State(message) => write!(f, "state: {message}"),
+        }
+    }
+}
+
+impl std::error::Error for NetError {}
+
+/// The crate's result.
+pub type Result<T> = std::result::Result<T, NetError>;

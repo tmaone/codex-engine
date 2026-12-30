@@ -146,6 +146,19 @@ cadences; ease-out everywhere): `full` uses all, `minimal` keeps only `tick` (sp
 
 `codex-pkg` ingests Homebrew (formula + cask v2 JSON), Nix meta, Debian `Packages`, Arch sync-db `desc` and Alpine `APKINDEX` into the normalised `pkg.<mgr>.catalog.<name>` record (`version`, `summary`, description/homepage/licence/deps/main_program/deprecated/popularity/categories/tags). Compact deterministic samples live under `seed/pkg/sources/` (provenance + `SEED.sha256`; `harvest/seed/build_pkg_seed.py --check` runs in CI) and are embedded for a fresh clone; `codex pkg refresh [--manager <mgr>] [--json]` reads host indexes (Homebrew is a manager command only inside refresh) atomically into `<cache>/pkg/<mgr>.json`; queries (`codex pkg catalog|count`, `pkg.<mgr>.catalog@count`, `pkg.<mgr>@refreshed`) read the store only — no network, no process spawn. A manager not present is reported with a reason; Nix refresh waits for T150's meta cache. Popularity is a sourced/dated field normalised within its manager ecosystem (`ln(1+value)/ln(1+max)`, Homebrew `analytics.install.90d` only when present); `codex pkg candidates <capability> [--manager <mgr>] [--limit N] [--json]` and `codex get 'capability.<cat>@candidates'` rank candidates with transparent weights (fit 0.45, popularity 0.20, maintenance 0.15, licence 0.10, size 0.10; missing weights redistributed) and evidence-based pros/cons; `codex pkg classify <text>|--record <mgr>:<name>` classifies against `crates/codex-pkg/vocabulary/capabilities.json` with evidence kept. The Nix meta sweep (`codex pkg sweep`) runs `nix search` on a single platform, writes `<cache>/nix/meta.json` ({schema_version, nixpkgs_rev, platform, generated_at, records[]} with `attr, pname, version, description` — meta fields missing from nix search), updates `@last_run`, and completes in <30s warm on this host (2.8s for 114k records); `codex pkg options` parses nixpkgs option JSON into `pkg.nix.option.*` records; `codex pkg counter-offer <name> [--manager <mgr>]` surfaces Nix attrs when a package exists in both a manager and Nix (declining leaves everything working). Offline text search (`codex pkg search "<text>" [--manager <mgr>] [--limit N] [--json]`) searches the store over name/summary/description/categories/tags with TF-based fit scoring, reuses the ranker, and names the source manager in every hit; `pkg.default` resolves to the host's default manager (brew on macOS, apt on Debian/Ubuntu, arch on Arch, alpine on Alpine, nix on NixOS).
 
+## Codex network: foundation (M9.0-A, T160)
+
+- Ed25519 node keys, base32 node ids and `name:founder` network ids; the roster is a signed,
+  CID-addressed event log (a CRDT) — `add`/`remove`/`roles`/policy/peer — replicated by
+  anti-entropy (`net sync`), with remove-beats-add and fresh-invite/fresh-key re-add rules.
+- Pairing by short code (`codex net invite` → `xxxx-xxxx-xxxx`, `codex net join <code> --peer`),
+  a loopback daemon (`codex net serve`), `net alias|unmount|remotes`.
+- DRISL deterministic CBOR + codex CID, the DRISL-framed op protocol (HELLO, CAPS, ATTACH, GET,
+  SET, TREE, STAT, ROSTER_GET/PUT, JOIN; parts B/C ops answer `E_NOT_IMPLEMENTED`).
+- `node.<alias>.caps` and `node.<alias>.config.<path>` over the remote gate; signed capability
+  catalog (`codex net caps`); per-node grants `net/peers/<node>.toml` (default deny, roots, user,
+  confirm, expiry); hash-chained audit on both sides carrying the roster epoch.
+
 ## Shells, provider table and package managers (M5, T159)
 
 - Shell rc adapters for zsh and bash (`codex-formats::bash`/`zsh`): parse a fixture into statements

@@ -99,4 +99,102 @@ network; tests bind only loopback; two-daemon tests spawn local processes with t
 
 Executor: **development** session (sequential, `main`); persona per `AGENTS.md`.
 
-## ACK
+#
+
+### ACK
+
+T160 (M9.0-A, ORD-156) acknowledged — development session, sequential on `main`; persona: Principal
+Rust Architect + Principal AI Architect.
+
+- **Goal**: the network foundation — Ed25519 identity, the roster as a signed CRDT event log,
+  pairing by short code, the DRISL op protocol over the loopback transport (the `Transport` seam
+  is ready for iroh), the `node` domain with auto-mount, the signed capability catalog, per-node
+  grants (default deny) and the hash-chained audit on both sides.
+- **In scope**: the new crate `crates/codex-netnode/**`, the `node` domain seam in `codex-graph`,
+  `crates/codex-cli/src/{net_cmd.rs, cli.rs, main.rs}`, `crates/codex-cli/tests/*`,
+  `tests/M9.0-A-EXIT.md`, `README.md`, this order, `plans/NEXT-STEPS.md`.
+- **Out of scope**: the iroh transport crate (loopback TCP is the part-A transport; `IrohTransport`
+  reports not-compiled), dispatch/model/share ops (part B), mounts/federation (part C), any public
+  network, the TUI.
+
+## RESULT
+
+T160 landed. New crate `codex-netnode` (14 modules; `codex-graph` `node` domain seam; CLI `codex
+net …` with 16 verbs); 11 new tests (2 DRISL unit, 8 foundation, 1 three-daemon acceptance);
+workspace **991 passed, 0 failed** (980 at M5). fmt + clippy `-D warnings` clean.
+
+### What landed
+
+- `crates/codex-netnode/` (new workspace member; `ed25519-dalek`, `blake3`, `toml`, `getrandom`):
+  - `drisl.rs` — the deterministic CBOR profile (shortest ints, definite lengths, canonical map
+    order by encoded length then bytes, no floats/tags/indefinite; decode rejects non-canonical
+    input), `base32_encode`, `cid` = `codex:` + base32(blake3-256(DRISL bytes)).
+  - `identity.rs` — `NodeKey` (Ed25519), node id = base32(public), short id (8 chars),
+    `network_id(name, founder)`, `verify_signature`, `load_or_create`/`save` (0600 file).
+  - `roster.rs` — `Op::{Add, Remove, SetRoles, SetPolicy, Peer}`, `Event{network, epoch, author,
+    seq}`, `SignedEvent` (signature over DRISL bytes, CID-addressed, `verify`), `Log` (grow-only
+    CRDT: `insert`, `merge`, `missing_from`, `state`), fold by (epoch, author, cid): remove beats a
+    concurrent/earlier add; re-add needs a fresh invite and a fresh key; roles last-writer.
+  - `invite.rs` — signed single-use invites, short code (12 base32 chars from blake3(id)),
+    `is_live`, `by_code`, JSON round trip.
+  - `catalog.rs` — 21 descriptors (host/codex/network kinds), `Catalog::build/verify`, digest = CID
+    of the descriptor table, signature by the node key.
+  - `protocol.rs` — `Message{op, fields}` in DRISL, 34-op vocabulary, `IMPLEMENTED` (10 ops),
+    length-prefixed framing (≤ 8 MiB), `ERROR` with §17.3 codes.
+  - `transport.rs` — `Transport` trait, `LoopbackTransport` (TCP, `check_loopback`), `IrohTransport`
+    seam (dial reports not-compiled).
+  - `grants.rs` — `Grant{capability, roots, user, confirm, expires}`, `PeerGrants`, `evaluate`
+    (default deny; `config.*` wildcard; roots; `outside_roots` → `NeedsConfirm`; expiry), `AuditLog`
+    (hash-chained JSONL, roster epoch per record, `verify`).
+  - `state.rs` — `net/{node.key,node.json,roster.json (DRISL),aliases.json,invites.json,config.json,
+    peers/<node>.toml,audit.jsonl}` helpers and the alias table (auto-mount, rename, unmount).
+  - `server.rs` — the daemon: HELLO handshake, CAPS, ATTACH, GET/SET/TREE/STAT over the config store
+    gated by grants (`config.read`/`config.write`), ROSTER_GET/ROSTER_PUT (anti-entropy), JOIN
+    (verifies the invite, the inviter's policy, the join signature; emits a signed `add`; consumes
+    the invite), audits every decision with the roster epoch.
+  - `client.rs` — `NodeClient` (HELLO, caps, get/set/tree/stat/attach, roster_get/put, join) and
+    `Reply::{Value, Error}`.
+  - `backend.rs` — `RemoteBackend` (the `node` domain backend): alias table → dial → remote gate;
+    `node.<alias>.caps` (catalog, verified) and `node.<alias>.config[.<path>]`; outbound audit
+    records; `write_value` for `codex net set`.
+- `crates/codex-graph/src/node.rs` — `NodeAnswer`, `NodeBackend` trait, `NodeResolver`
+  (domain `node`, mounted in `host_graph()`).
+- `crates/codex-cli/src/net_cmd.rs` + `cli.rs`/`main.rs` — `codex net init|invite|join|serve|alias|
+  unmount|remotes|caps|config|grant|audit|set|get|sync|status`.
+- Tests — `drisl.rs` unit (2), `crates/codex-netnode/tests/foundation.rs` (8), `crates/codex-cli/
+  tests/m90a.rs` (1: Alice + Bob + Carol daemons on loopback).
+- `tests/M9.0-A-EXIT.md` (Table A acceptance 1–6, Table B §37/§17/§19 coverage, smoke, limits).
+
+### Verification
+
+- Acceptance 1–6 pass (Table A). `cargo fmt --all -- --check` clean; `cargo clippy --workspace
+  --all-targets -- -D warnings` clean; `cargo test --workspace --no-fail-fast` → exit 0, **991
+  passed, 0 failed** (980 at M5 + 11 new).
+
+### Errors fixed on the way
+
+- `Absent`/`CellKind` guesses, wrong `DataValue` variant names (renamed `DataValue::String` →
+  avoided), `mod node` private in `codex-graph` → `pub mod node;`; `body_value(key.node_id())`
+  borrow; `starts_with(prefix)` pattern; double mutable borrow in `rename_alias`; clippy
+  `too_many_arguments` (allowed on the audit `append`), `cloned_ref_to_slice_refs`
+  (`std::slice::from_ref`), `to_string_in_format_args`, useless `format!`.
+- DRISL unit test compared a decoded map (canonical order) to an insertion-ordered value → compare
+  re-encoded bytes instead.
+
+### Limits / carried items
+
+- **iroh transport**: `IrohTransport` is the seam only (dial reports not compiled); part A ships
+  loopback TCP with `check_loopback`. Wiring iroh (QUIC/TLS, dial-by-key, relay, discovery) is the
+  carried item.
+- **Key storage**: 0600 file under `<state>/net/node.key`; macOS Keychain / Linux kernel keyring
+  backends are not wired.
+- **Protocol subset**: HELLO CAPS ATTACH GET SET TREE STAT ROSTER_GET ROSTER_PUT JOIN are served;
+  PLAN COMMIT ROLLBACK EVAL DISPATCH RUN_EXTERNAL SUBSCRIBE BLOB_* BUNDLE_* JOB_* CANCEL MODEL_*
+  answer `E_NOT_IMPLEMENTED` (parts B/C).
+- **`node.<alias>`** serves `caps` and `config` only; dispatch, mounts, model serving are B/C.
+- **Credits**: invite file / QR-less text = the `net invite --json` payload; joining is `net join
+  <code> --peer <addr>` (no separate `net pair`); grants bind to local user `agent`; audit `out`
+  records are written by the client side on GET/TREE/SET/CAPS; `net remove`/`net reauth` verbs are
+  not exposed yet (the roster rules and the live JOIN check are in place).
+- **libp2p federation**, `codex-share`, model serving, remote filesystem mounts and workspace sets
+  are parts B (T161) and C (T162).
