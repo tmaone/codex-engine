@@ -36,7 +36,8 @@ Next: M1.5 language core (`M1.5-DoR.md`, ORD-110 …).
 
 | order | title | milestone | status | commit | kanban |
 |---|---|---|---|---|---|
-| [ORD-110](ORD-110-T110-lang-frontend.md) | T110 — `codex-lang` front end: lexer, parser, AST, canonical writer, fuzz | M1.5 | **dispatched → development** | — | `t_fb79d63d` |
+| [ORD-110](ORD-110-T110-lang-frontend.md) | T110 — `codex-lang` front end: lexer, parser, AST, canonical writer, fuzz | M1.5 | **dispatched → development** (fuzz found crashes; resumed to commit; rest → ORD-110b) | — | `t_fb79d63d` |
+| [ORD-110b](ORD-110b-T110b-parser-hardening.md) | T110b — parser hardening from the fuzz artifacts | M1.5 | queued | — | `t_12067044` |
 | ORD-111 | T111 — `EvalValue` and semantics | M1.5 | queued | — | `t_32031c1c` |
 | ORD-112 | T112 — control flow, closures, pipelines, `EvalBudget` (INV11) | M1.5 | queued | — | `t_5d952c24` |
 | ORD-113 | T113 — functions as nodes (`fn.user.*`), `export fn`, registry | M1.5 | queued | — | `t_d539482c` |
