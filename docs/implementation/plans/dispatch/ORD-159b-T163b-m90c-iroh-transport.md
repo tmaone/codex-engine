@@ -71,3 +71,54 @@ pub trait Transport: Debug + Send + Sync {
 Executor: **development** session (sequential, `main`); persona per `AGENTS.md`.
 
 ## ACK
+
+## ACK
+
+T163b acknowledged — development session, sequential on `main`, persona Principal Rust Architect.
+
+- **Goal**: make `IrohTransport` real so M9.0-C row 1 (two daemons exchange `CAPS`/`GET` over
+  iroh, ticket-based, dial-by-key) passes; loopback unchanged.
+- **Scope**: `crates/codex-netnode/**`, `crates/codex-cli/src/{cli.rs, net_cmd.rs}`, tests, docs.
+
+## RESULT
+
+**Row 1 is MET.** `cargo fmt --check` clean; `cargo clippy --workspace --all-targets -- -D warnings`
+clean; `cargo test --workspace --no-fail-fast` → 1012 passed with one **pre-existing** flake
+(`upgrade_cli::checkpoint_at_drain_budget_resumes_every_line_exactly_once`, which fails 4/4 at HEAD
+`aeaa9bd` without these changes — ORD-167 territory); with that test skipped: exit 0, **1011
+passed, 0 failed** (prior 1011 + `m90c_iroh`, minus the skipped flake).
+
+1. **Stream abstraction.** `transport.rs`: `Link: Read + Write + Send` (blanket impl),
+   `Connection` (a blocking `Read + Write` wrapper around `Box<dyn Link>`), `Transport::dial ->
+   Result<Connection>`, `Listener::accept -> Result<Connection>`. `LoopbackTransport` and
+   `LoopbackListener` wrap `TcpStream`/`TcpListener` unchanged; `server.rs` gained
+   `serve_with(listener: &dyn Listener)` and `serve_connection(&mut Connection)`; `client.rs`
+   holds a `Connection` and dials via `dial_with(addr, key)` (ticket → iroh, else loopback).
+   Protocol framing/op code untouched.
+2. **`IrohTransport`** (`crates/codex-netnode/src/iroh_transport.rs`) on **`iroh` 1.7.0** (plus
+   `tokio` 1.55.1: `rt-multi-thread`, `net`, `time`, `io-util`, `sync`) — the actively developed
+   crate, chosen per the order. It owns a 2-worker tokio runtime and one `Endpoint`; the endpoint
+   `SecretKey` is the node's Ed25519 seed and `bind` verifies `endpoint.id().as_bytes() ==
+   key.public()` (identity = node id, no second identity). ALPN `codex/1`. A std thread
+   `codex-iroh-accept` runs the accept loop; each inbound connection accepts bi streams and hands
+   a blocking `IrohLink` (Read: `RecvStream::read`, Write: `SendStream::write_all`, both driven by
+   `Runtime::block_on`; `finish` on drop) over a channel to the sync server thread. Dial:
+   `Endpoint::connect(addr, ALPN)` → `open_bi()`. The link holds an `Arc` to the runtime+endpoint
+   so it outlives a short-lived dialing transport (first run failed "connection lost" until then).
+   **No `unsafe`.**
+3. **Ticket + CLI.** Ticket = `iroh:` + JSON `{node: <base32 node id>, endpoint: {id, addrs}}`;
+   in local-only mode the advertised addrs are filtered to loopback. `net serve` gained
+   `--transport loopback|iroh` (default loopback) and `--no-relay`; `--transport iroh` writes the
+   ticket to `--port-file` and records `net/transport.json`. Clients dial any `iroh:…` address
+   automatically (`net join --peer iroh:…`, aliases store the ticket). `net status --json` reports
+   `transport: iroh|loopback` and `ticket`. Relay/discovery: production preset `N0`; local-only
+   preset `Minimal`, selected by `--no-relay` on serve and `CODEX_IROH_LOCAL=1` for clients.
+4. **Test** `crates/codex-cli/tests/m90c_iroh.rs` (one test, 2 stopped at the end): two separate
+   daemon processes, alice `net serve --transport iroh --no-relay`, bob `net join <code>
+   --peer <ticket>` — CAPS (digest, 21 descriptors) and GET (`config.greeting` → "hello") through
+   the gate over iroh; HELLO peer == alice's node id; `status.transport == "iroh"` on both; a
+   malformed ticket and a ticket whose endpoint id is altered both fail with typed `E_VALIDATION`
+   iroh errors (no panic). Loopback tests (`m90a`, `m90b`, `m90c`) unchanged and green.
+5. **Carried**: live mount with a driver; attach-from-mirror; the relayed/DS path (test is direct
+   loopback, no public relay); libp2p transport; the `upgrade_cli` flake; `iroh` adds a sizeable
+   dependency tree to `codex-netnode` (compile time).

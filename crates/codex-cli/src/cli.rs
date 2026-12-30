@@ -889,12 +889,18 @@ pub(crate) enum NetCommand {
     },
     /// Run this node's daemon on a loopback address
     Serve {
-        /// The loopback address to bind
+        /// The loopback address to bind (loopback transport only)
         #[arg(long, default_value = "127.0.0.1:0")]
         addr: String,
-        /// Write the bound address to this file
+        /// Write the bound address (or the iroh ticket) to this file
         #[arg(long)]
         port_file: Option<std::path::PathBuf>,
+        /// loopback (default) or iroh (QUIC/TLS, dial-by-key, ticket address)
+        #[arg(long, default_value = "loopback")]
+        transport: String,
+        /// iroh local-only mode: no relay, no discovery, direct 127.0.0.1 addresses only
+        #[arg(long)]
+        no_relay: bool,
     },
     /// Rename a remote alias (by node id or by alias)
     Alias {

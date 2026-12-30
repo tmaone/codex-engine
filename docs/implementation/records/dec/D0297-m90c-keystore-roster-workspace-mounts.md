@@ -24,3 +24,10 @@ ORD-159 delivered 2026-12-30 with one acceptance row unmet: 1011 tests; `tests/M
 - **Carried**: the iroh transport (`IrohTransport` is still the not-compiled seam; no iroh pair
   test), live mounts on a host with a driver (none installed here), attaching from a mirror node,
   and roster propagation without an explicit `net sync`.
+
+**Follow-up (ORD-159b, T163b — 2026-12-30): the iroh transport now exists.** `IrohTransport` is
+built on `iroh` 1.7.0: the endpoint key is the node's Ed25519 seed, so the endpoint id IS the node
+id (checked at bind); tickets are `iroh:` + JSON `{node, endpoint}`; `presets::Minimal` is the
+local-only mode (no relay/discovery, loopback), `N0` the production preset. `tests/m90c_iroh.rs`
+runs two daemons over iroh and exchanges `CAPS` + `GET`. The M9.0-C acceptance row 1 is met; live
+mounts with a driver, attach-from-mirror, the relayed path and libp2p remain carried.

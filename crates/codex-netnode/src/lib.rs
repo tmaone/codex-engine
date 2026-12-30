@@ -22,6 +22,7 @@ pub mod error;
 pub mod grants;
 pub mod identity;
 pub mod invite;
+pub mod iroh_transport;
 pub mod keystore;
 pub mod model;
 pub mod protocol;
@@ -40,10 +41,13 @@ pub use error::{NetError, Result};
 pub use grants::{AuditLog, Decision, Grant, PeerGrants, evaluate};
 pub use identity::{NodeKey, network_id, node_id_of, short_id_of, verify_signature};
 pub use invite::{Invite, SignedInvite};
+pub use iroh_transport::IrohTransport;
 pub use protocol::Message;
 pub use roster::{Event, Log, Member, Op, RosterState, SignedEvent};
 pub use script::{DispatchResult, Stmt};
-pub use server::{now, serve};
+pub use server::{now, serve, serve_iroh};
 pub use share::{FileEntry, Share};
 pub use state::{Alias, NodeMeta};
-pub use transport::{IrohTransport, LoopbackTransport, Transport, check_loopback};
+pub use transport::{
+    Connection, Listener, LoopbackListener, LoopbackTransport, Transport, check_loopback,
+};

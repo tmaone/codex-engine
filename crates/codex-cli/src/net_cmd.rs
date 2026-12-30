@@ -249,9 +249,27 @@ pub(crate) fn run_net(cmd: crate::cli::NetCommand) -> Result<String, CodexError>
                 }
             }
         }
-        NetCommand::Serve { addr, port_file } => {
-            codex_netnode::serve(&state_dir, &addr, port_file.as_deref())
-                .map_err(|error| validation(error.to_string()))?;
+        NetCommand::Serve {
+            addr,
+            port_file,
+            transport,
+            no_relay,
+        } => {
+            match transport.as_str() {
+                "iroh" => {
+                    codex_netnode::serve_iroh(&state_dir, port_file.as_deref(), no_relay)
+                        .map_err(|error| validation(error.to_string()))?;
+                }
+                "loopback" => {
+                    codex_netnode::serve(&state_dir, &addr, port_file.as_deref())
+                        .map_err(|error| validation(error.to_string()))?;
+                }
+                other => {
+                    return Err(validation(format!(
+                        "unknown transport `{other}` (loopback, iroh)"
+                    )));
+                }
+            }
             Ok(String::new())
         }
         NetCommand::Alias { node, name, json } => {
@@ -608,6 +626,9 @@ pub(crate) fn run_net(cmd: crate::cli::NetCommand) -> Result<String, CodexError>
                 "roster": state.to_json(),
                 "aliases": aliases,
                 "keystore": codex_netnode::keystore::source(&state_dir).map(|source| source.name()),
+                "transport": transport_name(&state_dir, &aliases),
+                "ticket": codex_netnode::state::load_transport(&state_dir)
+                    .and_then(|record| record["ticket"].as_str().map(str::to_string)),
             });
             render(&summary, json)
         }
@@ -1926,4 +1947,24 @@ fn home_attach(
         )));
     }
     render(&record, json)
+}
+
+/// The transport this node reports: `iroh` when it served over iroh or dials any ticket alias,
+/// else `loopback`.
+fn transport_name(
+    state_dir: &std::path::Path,
+    aliases: &[codex_netnode::state::Alias],
+) -> &'static str {
+    if let Some(record) = codex_netnode::state::load_transport(state_dir)
+        && record["transport"].as_str() == Some("iroh")
+    {
+        return "iroh";
+    }
+    if aliases
+        .iter()
+        .any(|alias| codex_netnode::iroh_transport::is_ticket(&alias.addr))
+    {
+        return "iroh";
+    }
+    "loopback"
 }

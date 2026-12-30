@@ -388,3 +388,10 @@ their licences in the course of research; no third-party code is included.*
   — mount plan per platform (macOS FSKit primary, FUSE-T fallback, Linux fuse3); with no driver
   the command explains itself and the address layer (`node.<alias>.*`) still works.
   `tests/M9.0-C-EXIT.md` (iroh transport carried).
+
+- **iroh transport (M9.0-C row 1, T163b)**: `codex net serve --transport iroh [--no-relay]` binds an
+  iroh 1.7.0 endpoint keyed by the node key (endpoint id = node id) and writes the ticket
+  (`iroh:{node, endpoint}`) to `--port-file`; `codex net join <code> --peer iroh:…` dials it;
+  `codex net status --json` reports `transport` + `ticket`. `CODEX_IROH_LOCAL=1` or `--no-relay`
+  selects local-only mode (no relay, no discovery, loopback addresses) for tests and offline
+  networks. The loopback transport is unchanged.

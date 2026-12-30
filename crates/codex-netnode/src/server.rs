@@ -8,8 +8,8 @@
 //! BUNDLE_PUT/GET (a dataset/tree that arrives and runs here), SHARE_GET/PUT (manifests, conflict
 //! copies, block delta) and MODEL_CAPS/INFER/EMBED/RERANK (the stub inference seam).
 
+use crate::transport::{Connection, Listener, LoopbackListener};
 use std::collections::BTreeMap;
-use std::net::{TcpListener, TcpStream};
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};
 use std::time::{SystemTime, UNIX_EPOCH};
@@ -23,13 +23,13 @@ use crate::error::{NetError, Result};
 use crate::grants::{self, AuditLog, Decision};
 use crate::identity::{NodeKey, short_id_of, verify_signature};
 use crate::invite::by_code;
+use crate::iroh_transport::IrohTransport;
 use crate::model;
 use crate::protocol::{self, Message};
 use crate::roster::{Event, Log, Op, SignedEvent};
 use crate::script::{self, DispatchResult, Stmt};
 use crate::share::{self, FileEntry, PendingFile};
 use crate::state::{self, NodeMeta};
-use crate::transport::check_loopback;
 
 /// A job record (JOB_START/STATUS/CANCEL).
 #[derive(Debug, Clone)]
@@ -67,10 +67,8 @@ pub fn now() -> u64 {
         .unwrap_or(0)
 }
 
-/// Serve until the process is stopped: bind `addr` (loopback only), optionally write the bound
-/// address to `port_file`, and handle each connection on its own thread.
-pub fn serve(state_dir: &Path, addr: &str, port_file: Option<&Path>) -> Result<String> {
-    check_loopback(addr)?;
+/// Load the identity a server needs (meta + node key).
+fn load_server_identity(state_dir: &Path) -> Result<(NodeMeta, NodeKey)> {
     let Some(meta) = state::load_meta(state_dir)? else {
         return Err(NetError::State(
             "no node meta: run `codex net init --name <network>` first".to_string(),
@@ -81,24 +79,61 @@ pub fn serve(state_dir: &Path, addr: &str, port_file: Option<&Path>) -> Result<S
             "no node key: run `codex net init --name <network>` first".to_string(),
         ));
     };
+    Ok((meta, key))
+}
+
+fn write_text_file(path: Option<&Path>, text: &str) -> Result<()> {
+    if let Some(path) = path {
+        if let Some(parent) = path.parent() {
+            let _ = std::fs::create_dir_all(parent);
+        }
+        std::fs::write(path, format!("{text}\n"))
+            .map_err(|error| NetError::State(error.to_string()))?;
+    }
+    Ok(())
+}
+
+/// Serve until the process is stopped over the loopback TCP transport: bind `addr` (loopback
+/// only), optionally write the bound address to `port_file`, and handle each connection on its
+/// own thread.
+pub fn serve(state_dir: &Path, addr: &str, port_file: Option<&Path>) -> Result<String> {
+    let (meta, key) = load_server_identity(state_dir)?;
+    let (listener, bound) = LoopbackListener::bind(addr)?;
+    write_text_file(port_file, &bound)?;
+    eprintln!("codex net serve listening on {bound}");
+    serve_with(state_dir, key, meta, &listener, bound)
+}
+
+/// Serve over the **iroh** transport (SR-14): bind the endpoint for the node key (the endpoint id
+/// IS the node id), write the ticket (`iroh:` + endpoint address) to `ticket_file`, record the
+/// transport in the state dir, and handle each inbound QUIC bi stream on its own thread.
+/// `local_only`: no relay, no discovery — direct 127.0.0.1 addresses only (tests, offline
+/// networks). With `local_only == false` the endpoint uses the production preset (relay + discovery).
+pub fn serve_iroh(
+    state_dir: &Path,
+    ticket_file: Option<&Path>,
+    local_only: bool,
+) -> Result<String> {
+    let (meta, key) = load_server_identity(state_dir)?;
+    let transport = IrohTransport::bind(&key, local_only)?;
+    let ticket = transport.ticket().to_string();
+    write_text_file(ticket_file, &ticket)?;
+    let _ = state::save_transport(state_dir, "iroh", Some(&ticket), local_only);
+    eprintln!("codex net iroh listening on {ticket}");
+    serve_with(state_dir, key, meta, &transport, ticket)
+}
+
+fn serve_with(
+    state_dir: &Path,
+    key: NodeKey,
+    meta: NodeMeta,
+    listener: &dyn Listener,
+    bound: String,
+) -> Result<String> {
     let log = state::load_log(state_dir)?;
     let config = state::load_config_store(state_dir)?;
     let audit = AuditLog::open(&state::audit_path(state_dir))?;
     let catalog = Catalog::build(&key, &meta.network_id);
-    let listener = TcpListener::bind(addr)
-        .map_err(|error| NetError::Transport(format!("bind {addr}: {error}")))?;
-    let bound = listener
-        .local_addr()
-        .map_err(|error| NetError::Transport(error.to_string()))?
-        .to_string();
-    if let Some(path) = port_file {
-        if let Some(parent) = path.parent() {
-            let _ = std::fs::create_dir_all(parent);
-        }
-        std::fs::write(path, format!("{bound}\n"))
-            .map_err(|error| NetError::State(error.to_string()))?;
-    }
-    eprintln!("codex net serve listening on {bound}");
     let inner = Arc::new(Mutex::new(Inner {
         state_dir: state_dir.to_path_buf(),
         key,
@@ -111,18 +146,19 @@ pub fn serve(state_dir: &Path, addr: &str, port_file: Option<&Path>) -> Result<S
         txns: BTreeMap::new(),
         pending: BTreeMap::new(),
     }));
-    for stream in listener.incoming() {
-        let Ok(stream) = stream else { continue };
+    loop {
+        let Ok(connection) = listener.accept() else {
+            return Ok(bound);
+        };
         let inner = Arc::clone(&inner);
         std::thread::spawn(move || {
-            let mut stream = stream;
-            let _ = serve_connection(&mut stream, &inner);
+            let mut connection = connection;
+            let _ = serve_connection(&mut connection, &inner);
         });
     }
-    Ok(bound)
 }
 
-fn serve_connection(stream: &mut TcpStream, inner: &Arc<Mutex<Inner>>) -> Result<()> {
+fn serve_connection(stream: &mut Connection, inner: &Arc<Mutex<Inner>>) -> Result<()> {
     let hello = protocol::read_frame(stream)?;
     if hello.op != "HELLO" {
         protocol::write_frame(

@@ -265,3 +265,31 @@ pub fn save_config_store(
 pub fn audit_path(state_dir: &Path) -> PathBuf {
     net_dir(state_dir).join("audit.jsonl")
 }
+
+/// Record which transport this node serves on (`loopback` or `iroh`, with the ticket when iroh).
+pub fn save_transport(
+    state_dir: &Path,
+    transport: &str,
+    ticket: Option<&str>,
+    local_only: bool,
+) -> Result<()> {
+    let path = net_dir(state_dir).join("transport.json");
+    std::fs::create_dir_all(net_dir(state_dir))
+        .map_err(|error| NetError::State(error.to_string()))?;
+    let value = serde_json::json!({
+        "transport": transport,
+        "ticket": ticket,
+        "local_only": local_only,
+    });
+    std::fs::write(
+        &path,
+        serde_json::to_string_pretty(&value).unwrap_or_default(),
+    )
+    .map_err(|error| NetError::State(error.to_string()))
+}
+
+/// The transport record of `state_dir`, when this node served at least once.
+pub fn load_transport(state_dir: &Path) -> Option<serde_json::Value> {
+    let text = std::fs::read_to_string(net_dir(state_dir).join("transport.json")).ok()?;
+    serde_json::from_str(&text).ok()
+}

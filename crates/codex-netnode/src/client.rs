@@ -1,13 +1,11 @@
 //! The op-protocol client: one framed DRISL connection to a peer's daemon.
 
-use std::net::TcpStream;
-
 use crate::catalog::Catalog;
 use crate::drisl::Value;
 use crate::error::{NetError, Result};
 use crate::identity::NodeKey;
 use crate::protocol::{self, Message};
-use crate::transport::{LoopbackTransport, Transport};
+use crate::transport::{Connection, dial_with};
 
 /// The reply to a request: a value or a §17.3 error envelope.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -26,7 +24,7 @@ pub enum Reply {
 /// A connected peer.
 #[derive(Debug)]
 pub struct NodeClient {
-    stream: TcpStream,
+    stream: Connection,
     /// The peer's node id (from its `HELLO`).
     pub peer: String,
     /// The peer's catalog digest (from its `HELLO`).
@@ -36,7 +34,7 @@ pub struct NodeClient {
 impl NodeClient {
     /// Dial `addr` and perform the `HELLO` exchange.
     pub fn connect(addr: &str, key: &NodeKey, catalog: &Catalog) -> Result<Self> {
-        let stream = LoopbackTransport.dial(addr)?;
+        let stream = dial_with(addr, key)?;
         let mut client = Self {
             stream,
             peer: String::new(),
