@@ -1,0 +1,47 @@
+# Kubernetes client contexts (TOML flavour for the recall corpus).
+current-context = "dev-cluster"
+
+[preferences]
+colors = true
+default-warning = false
+
+[clusters.dev]
+server = "https://dev.example.test:6443"
+certificate-authority = "~/.kube/ca.crt"
+insecure-skip-tls-verify = false
+
+[clusters.staging]
+server = "https://staging.example.test:6443"
+certificate-authority = "~/.kube/staging-ca.crt"
+insecure-skip-tls-verify = false
+
+[clusters.prod]
+server = "https://prod.example.test:6443"
+certificate-authority = "~/.kube/prod-ca.crt"
+insecure-skip-tls-verify = false
+
+[users.dev]
+client-certificate = "~/.kube/dev.crt"
+client-key = "~/.kube/dev.key"
+
+[users.staging]
+client-certificate = "~/.kube/staging.crt"
+client-key = "~/.kube/staging.key"
+
+[contexts.dev]
+cluster = "dev"
+user = "dev"
+namespace = "platform"
+default-namespace = "platform"
+
+[contexts.staging]
+cluster = "staging"
+user = "staging"
+namespace = "staging"
+default-namespace = "staging"
+
+[contexts.prod]
+cluster = "prod"
+user = "prod"
+namespace = "default"
+default-namespace = "default"

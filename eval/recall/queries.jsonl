@@ -1,0 +1,250 @@
+{"id": "F001", "subset": "fuzzy", "query": "wrker_processes", "expected": ["config.\"corpus/config/fish/config.fish\".WORKER_PROCESSES"], "note": "typo"}
+{"id": "F002", "subset": "fuzzy", "query": "codegn_units", "expected": ["config.\"corpus/cargo/config.toml\".profile.release.codegen-units"], "note": "typo"}
+{"id": "F003", "subset": "fuzzy", "query": "git-fecth-with-cli", "expected": ["config.\"corpus/cargo/config.toml\".net.git-fetch-with-cli"], "note": "typo"}
+{"id": "F004", "subset": "fuzzy", "query": "truncate_to_ropo", "expected": ["config.\"corpus/starship.toml\".directory.truncate_to_repo"], "note": "typo"}
+{"id": "F005", "subset": "fuzzy", "query": "only_attched", "expected": ["config.\"corpus/starship.toml\".git_branch.only_attached"], "note": "typo"}
+{"id": "F006", "subset": "fuzzy", "query": "disableForcePusching", "expected": ["config.\"corpus/lazygit/config.toml\".git.disableForcePushing"], "note": "typo"}
+{"id": "F007", "subset": "fuzzy", "query": "autoWrapCommitMesage", "expected": ["config.\"corpus/lazygit/config.toml\".git.commit.autoWrapCommitMessage"], "note": "typo"}
+{"id": "F008", "subset": "fuzzy", "query": "containerd-snapshoter", "expected": ["config.\"corpus/docker/daemon.json\".features.containerd-snapshotter"], "note": "typo"}
+{"id": "F009", "subset": "fuzzy", "query": "certficate-authority", "expected": ["config.\"corpus/kube/contexts.toml\".clusters.dev.certificate-authority", "config.\"corpus/kube/contexts.toml\".clusters.prod.certificate-authority", "config.\"corpus/kube/contexts.toml\".clusters.staging.certificate-authority"], "note": "typo"}
+{"id": "F010", "subset": "fuzzy", "query": "insecure-skip-tls-verfy", "expected": ["config.\"corpus/kube/contexts.toml\".clusters.dev.insecure-skip-tls-verify", "config.\"corpus/kube/contexts.toml\".clusters.prod.insecure-skip-tls-verify", "config.\"corpus/kube/contexts.toml\".clusters.staging.insecure-skip-tls-verify"], "note": "typo"}
+{"id": "F011", "subset": "fuzzy", "query": "curent-context", "expected": ["config.\"corpus/kube/contexts.toml\".current-context"], "note": "typo"}
+{"id": "F012", "subset": "fuzzy", "query": "sso_registration_scops", "expected": ["config.\"corpus/aws/config.toml\".sso-session.company.sso_registration_scopes"], "note": "typo"}
+{"id": "F013", "subset": "fuzzy", "query": "sorce_profile", "expected": ["config.\"corpus/aws/config.toml\".profile.dev.source_profile", "config.\"corpus/aws/config.toml\".profile.prod.source_profile", "config.\"corpus/aws/config.toml\".profile.staging.source_profile"], "note": "typo"}
+{"id": "F014", "subset": "fuzzy", "query": "defualt-address-pools", "expected": ["config.\"corpus/docker/daemon.json\".default-address-pools"], "note": "typo"}
+{"id": "F015", "subset": "fuzzy", "query": "dta-root", "expected": ["config.\"corpus/docker/daemon.json\".data-root"], "note": "typo"}
+{"id": "F016", "subset": "fuzzy", "query": "storge-driver", "expected": ["config.\"corpus/docker/daemon.json\".storage-driver"], "note": "typo"}
+{"id": "F017", "subset": "fuzzy", "query": "live-restroe", "expected": ["config.\"corpus/docker/daemon.json\".live-restore"], "note": "typo"}
+{"id": "F018", "subset": "fuzzy", "query": "engnie-strict", "expected": ["config.\"corpus/npm/npmrc.toml\".behavior.engine-strict"], "note": "typo"}
+{"id": "F019", "subset": "fuzzy", "query": "save-prefx", "expected": ["config.\"corpus/npm/npmrc.toml\".behavior.save-prefix"], "note": "typo"}
+{"id": "F020", "subset": "fuzzy", "query": "update-notifer", "expected": ["config.\"corpus/npm/npmrc.toml\".behavior.update-notifier"], "note": "typo"}
+{"id": "F021", "subset": "fuzzy", "query": "cleanp-period-days", "expected": ["config.\"corpus/homebrew/brew.toml\".commands.cleanup-period-days"], "note": "typo"}
+{"id": "F022", "subset": "fuzzy", "query": "auto-updte-interval", "expected": ["config.\"corpus/homebrew/brew.toml\".update.auto-update-interval"], "note": "typo"}
+{"id": "F023", "subset": "fuzzy", "query": "enable_scrol_bar", "expected": ["config.\"corpus/wezterm/wezterm.toml\".enable_scroll_bar"], "note": "typo"}
+{"id": "F024", "subset": "fuzzy", "query": "hide_tab_bar_if_only_one_tba", "expected": ["config.\"corpus/wezterm/wezterm.toml\".hide_tab_bar_if_only_one_tab"], "note": "typo"}
+{"id": "F025", "subset": "fuzzy", "query": "automaticly_reload_config", "expected": ["config.\"corpus/wezterm/wezterm.toml\".automatically_reload_config"], "note": "typo"}
+{"id": "F026", "subset": "fuzzy", "query": "window_backgound_opacity", "expected": ["config.\"corpus/wezterm/wezterm.toml\".window_background_opacity"], "note": "typo"}
+{"id": "F027", "subset": "fuzzy", "query": "modline", "expected": ["config.\"corpus/helix/config.toml\".modeline"], "note": "typo"}
+{"id": "F028", "subset": "fuzzy", "query": "map-syntx", "expected": ["config.\"corpus/bat/config.toml\".map-syntax"], "note": "typo"}
+{"id": "F029", "subset": "fuzzy", "query": "theme-drak", "expected": ["config.\"corpus/bat/config.toml\".theme-dark"], "note": "typo"}
+{"id": "F030", "subset": "fuzzy", "query": "line-endng", "expected": ["config.\"corpus/editorconfig/config.toml\".format.line-ending"], "note": "typo"}
+{"id": "F031", "subset": "fuzzy", "query": "imports-granularty", "expected": ["config.\"corpus/editorconfig/config.toml\".languages.rust.imports-granularity"], "note": "typo"}
+{"id": "F032", "subset": "fuzzy", "query": "array-auto-expan", "expected": ["config.\"corpus/editorconfig/config.toml\".languages.toml.array-auto-expand"], "note": "typo"}
+{"id": "F033", "subset": "fuzzy", "query": "quote-stlye", "expected": ["config.\"corpus/editorconfig/config.toml\".languages.python.quote-style"], "note": "typo"}
+{"id": "F034", "subset": "fuzzy", "query": "docstring-code-fomat", "expected": ["config.\"corpus/editorconfig/config.toml\".languages.python.docstring-code-format"], "note": "typo"}
+{"id": "F035", "subset": "fuzzy", "query": "enableSmartComit", "expected": ["config.\"corpus/vscode/settings.json\".\"git.enableSmartCommit\""], "note": "typo"}
+{"id": "F036", "subset": "fuzzy", "query": "config.\"corpus/cargo/config.toml\".net.git-fetch", "expected": ["config.\"corpus/cargo/config.toml\".net.git-fetch-with-cli"], "note": "path prefix restricted"}
+{"id": "F037", "subset": "fuzzy", "query": "config.\"corpus/cargo/config.toml\".term", "expected": ["config.\"corpus/cargo/config.toml\".term.color", "config.\"corpus/cargo/config.toml\".term.quiet", "config.\"corpus/cargo/config.toml\".term.verbose"], "note": "path prefix restricted"}
+{"id": "F038", "subset": "fuzzy", "query": "config.\"corpus/docker/daemon.json\".features", "expected": ["config.\"corpus/docker/daemon.json\".features.buildkit", "config.\"corpus/docker/daemon.json\".features.containerd-snapshotter"], "note": "path prefix restricted"}
+{"id": "F039", "subset": "fuzzy", "query": "config.\"corpus/docker/daemon.json\".log-opts", "expected": ["config.\"corpus/docker/daemon.json\".log-opts.compress", "config.\"corpus/docker/daemon.json\".log-opts.max-file", "config.\"corpus/docker/daemon.json\".log-opts.max-size"], "note": "path prefix restricted"}
+{"id": "F040", "subset": "fuzzy", "query": "config.\"corpus/docker/daemon.json\".default-ulimits", "expected": ["config.\"corpus/docker/daemon.json\".default-ulimits.nofile.hard", "config.\"corpus/docker/daemon.json\".default-ulimits.nofile.name", "config.\"corpus/docker/daemon.json\".default-ulimits.nofile.soft"], "note": "path prefix restricted"}
+{"id": "F041", "subset": "fuzzy", "query": "config.\"corpus/editorconfig/config.toml\".languages.json", "expected": ["config.\"corpus/editorconfig/config.toml\".languages.json.indent-size", "config.\"corpus/editorconfig/config.toml\".languages.json.trailing-commas"], "note": "path prefix restricted"}
+{"id": "F042", "subset": "fuzzy", "query": "config.\"corpus/editorconfig/config.toml\".languages.toml", "expected": ["config.\"corpus/editorconfig/config.toml\".languages.toml.array-auto-expand", "config.\"corpus/editorconfig/config.toml\".languages.toml.indent-size", "config.\"corpus/editorconfig/config.toml\".languages.toml.max-line-length"], "note": "path prefix restricted"}
+{"id": "F043", "subset": "fuzzy", "query": "config.\"corpus/kube/contexts.toml\".clusters.dev", "expected": ["config.\"corpus/kube/contexts.toml\".clusters.dev.certificate-authority", "config.\"corpus/kube/contexts.toml\".clusters.dev.insecure-skip-tls-verify", "config.\"corpus/kube/contexts.toml\".clusters.dev.server"], "note": "path prefix restricted"}
+{"id": "F044", "subset": "fuzzy", "query": "config.\"corpus/kube/contexts.toml\".clusters.staging", "expected": ["config.\"corpus/kube/contexts.toml\".clusters.staging.certificate-authority", "config.\"corpus/kube/contexts.toml\".clusters.staging.insecure-skip-tls-verify", "config.\"corpus/kube/contexts.toml\".clusters.staging.server"], "note": "path prefix restricted"}
+{"id": "F045", "subset": "fuzzy", "query": "config.\"corpus/aws/config.toml\".sso-session.company", "expected": ["config.\"corpus/aws/config.toml\".sso-session.company.sso_region", "config.\"corpus/aws/config.toml\".sso-session.company.sso_registration_scopes", "config.\"corpus/aws/config.toml\".sso-session.company.sso_start_url"], "note": "path prefix restricted"}
+{"id": "F046", "subset": "fuzzy", "query": "config.\"corpus/starship.toml\".kubernetes", "expected": ["config.\"corpus/starship.toml\".kubernetes.disabled", "config.\"corpus/starship.toml\".kubernetes.format", "config.\"corpus/starship.toml\".kubernetes.style"], "note": "path prefix restricted"}
+{"id": "F047", "subset": "fuzzy", "query": "config.\"corpus/starship.toml\".nodejs", "expected": ["config.\"corpus/starship.toml\".nodejs.disabled", "config.\"corpus/starship.toml\".nodejs.format", "config.\"corpus/starship.toml\".nodejs.style"], "note": "path prefix restricted"}
+{"id": "F048", "subset": "fuzzy", "query": "config.\"corpus/kitty/kitty.toml\".background", "expected": ["config.\"corpus/kitty/kitty.toml\".background.blur_radius", "config.\"corpus/kitty/kitty.toml\".background.opacity", "config.\"corpus/kitty/kitty.toml\".background.remote_blur"], "note": "path prefix restricted"}
+{"id": "F049", "subset": "fuzzy", "query": "config.\"corpus/kitty/kitty.toml\".selection", "expected": ["config.\"corpus/kitty/kitty.toml\".selection.background", "config.\"corpus/kitty/kitty.toml\".selection.foreground"], "note": "path prefix restricted"}
+{"id": "F050", "subset": "fuzzy", "query": "config.\"corpus/helix/config.toml\".indent-guides", "expected": ["config.\"corpus/helix/config.toml\".indent-guides.character", "config.\"corpus/helix/config.toml\".editor.indent-guides.render", "config.\"corpus/helix/config.toml\".indent-guides.render", "config.\"corpus/helix/config.toml\".indent-guides.skip-levels"], "note": "path prefix restricted"}
+{"id": "F051", "subset": "fuzzy", "query": "config.\"corpus/helix/config.toml\".editor.file-picker", "expected": ["config.\"corpus/helix/config.toml\".editor.file-picker.follow-symlinks", "config.\"corpus/helix/config.toml\".editor.file-picker.hidden"], "note": "path prefix restricted"}
+{"id": "F052", "subset": "fuzzy", "query": "config.\"corpus/helix/config.toml\".editor.cursor-shape", "expected": ["config.\"corpus/helix/config.toml\".editor.cursor-shape.insert", "config.\"corpus/helix/config.toml\".editor.cursor-shape.normal", "config.\"corpus/helix/config.toml\".editor.cursor-shape.select"], "note": "path prefix restricted"}
+{"id": "F053", "subset": "fuzzy", "query": "config.\"corpus/alacritty/alacritty.toml\".font.bold", "expected": ["config.\"corpus/alacritty/alacritty.toml\".font.bold.family", "config.\"corpus/alacritty/alacritty.toml\".font.bold.style"], "note": "path prefix restricted"}
+{"id": "F054", "subset": "fuzzy", "query": "config.\"corpus/alacritty/alacritty.toml\".window.padding", "expected": ["config.\"corpus/alacritty/alacritty.toml\".window.padding.x", "config.\"corpus/alacritty/alacritty.toml\".window.padding.y"], "note": "path prefix restricted"}
+{"id": "F055", "subset": "fuzzy", "query": "config.\"corpus/wezterm/wezterm.toml\".visual_bell", "expected": ["config.\"corpus/wezterm/wezterm.toml\".visual_bell.fade_in_duration_ms", "config.\"corpus/wezterm/wezterm.toml\".visual_bell.fade_out_duration_ms"], "note": "path prefix restricted"}
+{"id": "F056", "subset": "fuzzy", "query": "CONFIG.\"CORPUS/CARGO/CONFIG.TOML\".NET.RETRY", "expected": ["config.\"corpus/cargo/config.toml\".net.retry"], "note": "path-like wrong case"}
+{"id": "F057", "subset": "fuzzy", "query": "Config.\"Corpus/Editorconfig/config.toml\".Apply.Encoding", "expected": ["config.\"corpus/editorconfig/config.toml\".apply.encoding"], "note": "path-like wrong case"}
+{"id": "F058", "subset": "fuzzy", "query": "config.\"CORPUS/GIT/CONFIG.TOML\".Core.Fsync", "expected": ["config.\"corpus/git/config.toml\".core.fsync"], "note": "path-like wrong case"}
+{"id": "F059", "subset": "fuzzy", "query": "config.\"Corpus/Kube/contexts.toml\".Current-Context", "expected": ["config.\"corpus/kube/contexts.toml\".current-context"], "note": "path-like wrong case"}
+{"id": "F060", "subset": "fuzzy", "query": "config.\"corpus/DOCKER/daemon.json\".Storage-Driver", "expected": ["config.\"corpus/docker/daemon.json\".storage-driver"], "note": "path-like wrong case"}
+{"id": "F061", "subset": "fuzzy", "query": "CONFIG.\"corpus/AWS/config.toml\".Default.Region", "expected": ["config.\"corpus/aws/config.toml\".default.region"], "note": "path-like wrong case"}
+{"id": "F062", "subset": "fuzzy", "query": "config.\"corpus/NVIM/lazy-lock.json\".Telescope-Nvim", "expected": ["config.\"corpus/nvim/lazy-lock.json\".telescope-nvim"], "note": "path-like wrong case"}
+{"id": "F063", "subset": "fuzzy", "query": "config.\"corpus/NVIM/settings.json\".Search.Smartcase", "expected": ["config.\"corpus/nvim/settings.json\".search.smartcase"], "note": "path-like wrong case"}
+{"id": "F064", "subset": "fuzzy", "query": "config.\"corpus/VSCODE/settings.json\".\"editor.fontSize\"", "expected": ["config.\"corpus/vscode/settings.json\".\"editor.fontSize\""], "note": "path-like wrong case"}
+{"id": "F065", "subset": "fuzzy", "query": "config.\"corpus/ZED/settings.json\".Theme", "expected": ["config.\"corpus/zed/settings.json\".theme"], "note": "path-like wrong case"}
+{"id": "F066", "subset": "fuzzy", "query": "config.\"corpus/BAT/config.toml\".Theme-Light", "expected": ["config.\"corpus/bat/config.toml\".theme-light"], "note": "path-like wrong case"}
+{"id": "F067", "subset": "fuzzy", "query": "config.\"corpus/RIPGREP/config.toml\".Smart-Case", "expected": ["config.\"corpus/ripgrep/config.toml\".smart-case"], "note": "path-like wrong case"}
+{"id": "F068", "subset": "fuzzy", "query": "config.\"corpus/LAZYGIT/config.toml\".Gui.NerdFontsVersion", "expected": ["config.\"corpus/lazygit/config.toml\".gui.nerdFontsVersion"], "note": "path-like wrong case"}
+{"id": "F069", "subset": "fuzzy", "query": "config.\"corpus/MISE/config.toml\".Tools.Rust", "expected": ["config.\"corpus/mise/config.toml\".tools.rust"], "note": "path-like wrong case"}
+{"id": "F070", "subset": "fuzzy", "query": "config.\"corpus/NPM/npmrc.toml\".Registry.Maxsockets", "expected": ["config.\"corpus/npm/npmrc.toml\".registry.maxsockets"], "note": "path-like wrong case"}
+{"id": "F071", "subset": "fuzzy", "query": "config.\"corpus/HOMEBREW/brew.toml\".Install.Default", "expected": ["config.\"corpus/homebrew/brew.toml\".install.default"], "note": "path-like wrong case"}
+{"id": "F072", "subset": "fuzzy", "query": "config.\"corpus/PROMPT/palette.toml\".Prompt.Continuation", "expected": ["config.\"corpus/prompt/palette.toml\".prompt.continuation"], "note": "path-like wrong case"}
+{"id": "F073", "subset": "fuzzy", "query": "config.\"corpus/WEZTERM/wezterm.toml\".Max_Fps", "expected": ["config.\"corpus/wezterm/wezterm.toml\".max_fps"], "note": "path-like wrong case"}
+{"id": "F074", "subset": "fuzzy", "query": "config.\"corpus/KITTY/kitty.toml\".Font_Family", "expected": ["config.\"corpus/kitty/kitty.toml\".font_family"], "note": "path-like wrong case"}
+{"id": "F075", "subset": "fuzzy", "query": "config.\"corpus/ALACRITTY/alacritty.toml\".Window.Title", "expected": ["config.\"corpus/alacritty/alacritty.toml\".window.title"], "note": "path-like wrong case"}
+{"id": "F076", "subset": "fuzzy", "query": "backup", "expected": ["config.\"corpus/config/fish/config.fish\".functions.backup-notes"], "note": "mid-segment fragment"}
+{"id": "F077", "subset": "fuzzy", "query": "codex-refresh", "expected": ["config.\"corpus/config/fish/config.fish\".functions.codex-refresh"], "note": "mid-segment fragment"}
+{"id": "F078", "subset": "fuzzy", "query": "port-listener", "expected": ["config.\"corpus/config/fish/config.fish\".functions.port-listener"], "note": "mid-segment fragment"}
+{"id": "F079", "subset": "fuzzy", "query": "activate-venv", "expected": ["config.\"corpus/config/fish/conf.d/50-prompt.fish\".functions.activate-venv"], "note": "mid-segment fragment"}
+{"id": "F080", "subset": "fuzzy", "query": "gclean", "expected": ["config.\"corpus/config/fish/conf.d/40-aliases.fish\".functions.gclean"], "note": "mid-segment fragment"}
+{"id": "F081", "subset": "fuzzy", "query": "mkcd", "expected": ["config.\"corpus/config/fish/config.fish\".functions.mkcd"], "note": "mid-segment fragment"}
+{"id": "F082", "subset": "fuzzy", "query": "backup-notes", "expected": ["config.\"corpus/config/fish/config.fish\".functions.backup-notes"], "note": "mid-segment fragment"}
+{"id": "F083", "subset": "fuzzy", "query": "nofile", "expected": ["config.\"corpus/docker/daemon.json\".default-ulimits.nofile.hard", "config.\"corpus/docker/daemon.json\".default-ulimits.nofile.name", "config.\"corpus/docker/daemon.json\".default-ulimits.nofile.soft"], "note": "mid-segment fragment"}
+{"id": "F084", "subset": "fuzzy", "query": "codegen", "expected": ["config.\"corpus/cargo/config.toml\".profile.release.codegen-units"], "note": "mid-segment fragment"}
+{"id": "F085", "subset": "fuzzy", "query": "autocrlf", "expected": ["config.\"corpus/git/config.toml\".core.autocrlf"], "note": "mid-segment fragment"}
+{"id": "F086", "subset": "fuzzy", "query": "unstage", "expected": ["config.\"corpus/git/config.toml\".alias.unstage"], "note": "mid-segment fragment"}
+{"id": "F087", "subset": "fuzzy", "query": "rerere", "expected": ["config.\"corpus/git/config.toml\".rerere.enabled"], "note": "mid-segment fragment"}
+{"id": "F088", "subset": "fuzzy", "query": "telescope", "expected": ["config.\"corpus/nvim/lazy-lock.json\".telescope-nvim"], "note": "mid-segment fragment"}
+{"id": "F089", "subset": "fuzzy", "query": "plenary", "expected": ["config.\"corpus/nvim/lazy-lock.json\".plenary-nvim"], "note": "mid-segment fragment"}
+{"id": "F090", "subset": "fuzzy", "query": "treesitter", "expected": ["config.\"corpus/nvim/lazy-lock.json\".nvim-treesitter"], "note": "mid-segment fragment"}
+{"id": "F091", "subset": "fuzzy", "query": "lspconfig", "expected": ["config.\"corpus/nvim/lazy-lock.json\".nvim-lspconfig", "config.\"corpus/nvim/lazy-lock.json\".mason-lspconfig-nvim"], "note": "mid-segment fragment"}
+{"id": "F092", "subset": "fuzzy", "query": "gitsigns", "expected": ["config.\"corpus/nvim/lazy-lock.json\".gitsigns-nvim"], "note": "mid-segment fragment"}
+{"id": "F093", "subset": "fuzzy", "query": "bufferline", "expected": ["config.\"corpus/nvim/lazy-lock.json\".bufferline-nvim", "config.\"corpus/helix/config.toml\".bufferline"], "note": "mid-segment fragment"}
+{"id": "F094", "subset": "fuzzy", "query": "conform", "expected": ["config.\"corpus/nvim/lazy-lock.json\".conform-nvim"], "note": "mid-segment fragment"}
+{"id": "F095", "subset": "fuzzy", "query": "flash", "expected": ["config.\"corpus/nvim/lazy-lock.json\".flash-nvim"], "note": "mid-segment fragment"}
+{"id": "F096", "subset": "fuzzy", "query": "toggleterm", "expected": ["config.\"corpus/nvim/lazy-lock.json\".toggleterm-nvim"], "note": "mid-segment fragment"}
+{"id": "F097", "subset": "fuzzy", "query": "autostash", "expected": ["config.\"corpus/git/config.toml\".pull.autostash", "config.\"corpus/git/config.toml\".rebase.autostash"], "note": "mid-segment fragment"}
+{"id": "F098", "subset": "fuzzy", "query": "smartcase", "expected": ["config.\"corpus/nvim/settings.json\".search.smartcase"], "note": "mid-segment fragment"}
+{"id": "F099", "subset": "fuzzy", "query": "termguicolors", "expected": ["config.\"corpus/nvim/settings.json\".editor.termguicolors"], "note": "mid-segment fragment"}
+{"id": "F100", "subset": "fuzzy", "query": "maxsockets", "expected": ["config.\"corpus/npm/npmrc.toml\".registry.maxsockets"], "note": "mid-segment fragment"}
+{"id": "L001", "subset": "lexical", "query": "codegen-units", "expected": ["config.\"corpus/cargo/config.toml\".profile.release.codegen-units"], "note": "lexical overlap"}
+{"id": "L002", "subset": "lexical", "query": "git-fetch-with-cli", "expected": ["config.\"corpus/cargo/config.toml\".net.git-fetch-with-cli"], "note": "lexical overlap"}
+{"id": "L003", "subset": "lexical", "query": "dep-info-basedir", "expected": ["config.\"corpus/cargo/config.toml\".build.dep-info-basedir"], "note": "lexical overlap"}
+{"id": "L004", "subset": "lexical", "query": "crates-io protocol", "expected": ["config.\"corpus/cargo/config.toml\".registries.crates-io.protocol"], "note": "lexical overlap"}
+{"id": "L005", "subset": "lexical", "query": "vendored-sources directory", "expected": ["config.\"corpus/cargo/config.toml\".source.vendored-sources.directory"], "note": "lexical overlap"}
+{"id": "L006", "subset": "lexical", "query": "aarch64-apple-darwin linker", "expected": ["config.\"corpus/cargo/config.toml\".target.aarch64-apple-darwin.linker"], "note": "lexical overlap"}
+{"id": "L007", "subset": "lexical", "query": "profile release lto", "expected": ["config.\"corpus/cargo/config.toml\".profile.release.lto"], "note": "lexical overlap"}
+{"id": "L008", "subset": "lexical", "query": "profile release panic", "expected": ["config.\"corpus/cargo/config.toml\".profile.release.panic"], "note": "lexical overlap"}
+{"id": "L009", "subset": "lexical", "query": "cargo alias clippy", "expected": ["config.\"corpus/cargo/config.toml\".alias.cl"], "note": "lexical overlap"}
+{"id": "L010", "subset": "lexical", "query": "cargo alias fmt", "expected": ["config.\"corpus/cargo/config.toml\".alias.f"], "note": "lexical overlap"}
+{"id": "L011", "subset": "lexical", "query": "x86_64 rustflags lld", "expected": ["config.\"corpus/cargo/config.toml\".target.x86_64-unknown-linux-gnu.rustflags"], "note": "lexical overlap"}
+{"id": "L012", "subset": "lexical", "query": "indent-style space", "expected": ["config.\"corpus/editorconfig/config.toml\".format.indent-style"], "note": "lexical overlap"}
+{"id": "L013", "subset": "lexical", "query": "max-line-length 88", "expected": ["config.\"corpus/editorconfig/config.toml\".languages.python.max-line-length"], "note": "lexical overlap"}
+{"id": "L014", "subset": "lexical", "query": "docstring-code-format", "expected": ["config.\"corpus/editorconfig/config.toml\".languages.python.docstring-code-format"], "note": "lexical overlap"}
+{"id": "L015", "subset": "lexical", "query": "quote-style double", "expected": ["config.\"corpus/editorconfig/config.toml\".languages.python.quote-style"], "note": "lexical overlap"}
+{"id": "L016", "subset": "lexical", "query": "trailing-commas", "expected": ["config.\"corpus/editorconfig/config.toml\".languages.json.trailing-commas"], "note": "lexical overlap"}
+{"id": "L017", "subset": "lexical", "query": "array-auto-expand", "expected": ["config.\"corpus/editorconfig/config.toml\".languages.toml.array-auto-expand"], "note": "lexical overlap"}
+{"id": "L018", "subset": "lexical", "query": "markdown bullet", "expected": ["config.\"corpus/editorconfig/config.toml\".languages.markdown.bullet"], "note": "lexical overlap"}
+{"id": "L019", "subset": "lexical", "query": "end-of-line lf", "expected": ["config.\"corpus/editorconfig/config.toml\".apply.end-of-line"], "note": "lexical overlap"}
+{"id": "L020", "subset": "lexical", "query": "apply bom", "expected": ["config.\"corpus/editorconfig/config.toml\".apply.bom"], "note": "lexical overlap"}
+{"id": "L021", "subset": "lexical", "query": "core excludesfile", "expected": ["config.\"corpus/git/config.toml\".core.excludesfile"], "note": "lexical overlap"}
+{"id": "L022", "subset": "lexical", "query": "osxkeychain", "expected": ["config.\"corpus/git/config.toml\".credential.helper"], "note": "lexical overlap"}
+{"id": "L023", "subset": "lexical", "query": "zdiff3", "expected": ["config.\"corpus/git/config.toml\".merge.conflict-style"], "note": "lexical overlap"}
+{"id": "L024", "subset": "lexical", "query": "histogram", "expected": ["config.\"corpus/git/config.toml\".diff.algorithm"], "note": "lexical overlap"}
+{"id": "L025", "subset": "lexical", "query": "default-branch main", "expected": ["config.\"corpus/git/config.toml\".init.default-branch"], "note": "lexical overlap"}
+{"id": "L026", "subset": "lexical", "query": "auto-setup-remote", "expected": ["config.\"corpus/git/config.toml\".push.auto-setup-remote"], "note": "lexical overlap"}
+{"id": "L027", "subset": "lexical", "query": "gpgsign false", "expected": ["config.\"corpus/git/config.toml\".commit.gpgsign"], "note": "lexical overlap"}
+{"id": "L028", "subset": "lexical", "query": "fsync committed", "expected": ["config.\"corpus/git/config.toml\".core.fsync"], "note": "lexical overlap"}
+{"id": "L029", "subset": "lexical", "query": "committerdate", "expected": ["config.\"corpus/git/config.toml\".alias.br"], "note": "lexical overlap"}
+{"id": "L030", "subset": "lexical", "query": "min_time", "expected": ["config.\"corpus/starship.toml\".cmd_duration.min_time"], "note": "lexical overlap"}
+{"id": "L031", "subset": "lexical", "query": "truncation_symbol", "expected": ["config.\"corpus/starship.toml\".git_branch.truncation_symbol"], "note": "lexical overlap"}
+{"id": "L032", "subset": "lexical", "query": "fish_style_pwd_dir_length", "expected": ["config.\"corpus/starship.toml\".directory.fish_style_pwd_dir_length"], "note": "lexical overlap"}
+{"id": "L033", "subset": "lexical", "query": "error_symbol", "expected": ["config.\"corpus/starship.toml\".character.error_symbol"], "note": "lexical overlap"}
+{"id": "L034", "subset": "lexical", "query": "nodejs version", "expected": ["config.\"corpus/starship.toml\".nodejs.format"], "note": "lexical overlap"}
+{"id": "L035", "subset": "lexical", "query": "python symbol", "expected": ["config.\"corpus/starship.toml\".python.symbol"], "note": "lexical overlap"}
+{"id": "L036", "subset": "lexical", "query": "kubernetes namespace", "expected": ["config.\"corpus/starship.toml\".kubernetes.format"], "note": "lexical overlap"}
+{"id": "L037", "subset": "lexical", "query": "storage-driver overlay2", "expected": ["config.\"corpus/docker/daemon.json\".storage-driver"], "note": "lexical overlap"}
+{"id": "L038", "subset": "lexical", "query": "log-driver json-file", "expected": ["config.\"corpus/docker/daemon.json\".log-driver"], "note": "lexical overlap"}
+{"id": "L039", "subset": "lexical", "query": "max-size 100m", "expected": ["config.\"corpus/docker/daemon.json\".log-opts.max-size"], "note": "lexical overlap"}
+{"id": "L040", "subset": "lexical", "query": "buildkit", "expected": ["config.\"corpus/docker/daemon.json\".features.buildkit"], "note": "lexical overlap"}
+{"id": "L041", "subset": "lexical", "query": "insecure-registries", "expected": ["config.\"corpus/docker/daemon.json\".insecure-registries"], "note": "lexical overlap"}
+{"id": "L042", "subset": "lexical", "query": "registry-mirrors", "expected": ["config.\"corpus/docker/daemon.json\".registry-mirrors"], "note": "lexical overlap"}
+{"id": "L043", "subset": "lexical", "query": "nofile hard", "expected": ["config.\"corpus/docker/daemon.json\".default-ulimits.nofile.hard"], "note": "lexical overlap"}
+{"id": "L044", "subset": "lexical", "query": "current-context dev-cluster", "expected": ["config.\"corpus/kube/contexts.toml\".current-context"], "note": "lexical overlap"}
+{"id": "L045", "subset": "lexical", "query": "certificate-authority", "expected": ["config.\"corpus/kube/contexts.toml\".clusters.dev.certificate-authority", "config.\"corpus/kube/contexts.toml\".clusters.prod.certificate-authority", "config.\"corpus/kube/contexts.toml\".clusters.staging.certificate-authority"], "note": "lexical overlap"}
+{"id": "L046", "subset": "lexical", "query": "sso_start_url", "expected": ["config.\"corpus/aws/config.toml\".sso-session.company.sso_start_url"], "note": "lexical overlap"}
+{"id": "L047", "subset": "lexical", "query": "sso_registration_scopes", "expected": ["config.\"corpus/aws/config.toml\".sso-session.company.sso_registration_scopes"], "note": "lexical overlap"}
+{"id": "L048", "subset": "lexical", "query": "us-east-1", "expected": ["config.\"corpus/aws/config.toml\".profile.prod.region"], "note": "lexical overlap"}
+{"id": "L049", "subset": "lexical", "query": "source_profile default", "expected": ["config.\"corpus/aws/config.toml\".profile.dev.source_profile", "config.\"corpus/aws/config.toml\".profile.prod.source_profile", "config.\"corpus/aws/config.toml\".profile.staging.source_profile"], "note": "lexical overlap"}
+{"id": "L050", "subset": "lexical", "query": "save-exact", "expected": ["config.\"corpus/npm/npmrc.toml\".behavior.save-exact"], "note": "lexical overlap"}
+{"id": "L051", "subset": "lexical", "query": "engine-strict", "expected": ["config.\"corpus/npm/npmrc.toml\".behavior.engine-strict"], "note": "lexical overlap"}
+{"id": "L052", "subset": "lexical", "query": "fetch-timeout", "expected": ["config.\"corpus/npm/npmrc.toml\".registry.fetch-timeout"], "note": "lexical overlap"}
+{"id": "L053", "subset": "lexical", "query": "strict-ssl", "expected": ["config.\"corpus/npm/npmrc.toml\".registry.strict-ssl"], "note": "lexical overlap"}
+{"id": "L054", "subset": "lexical", "query": "init-module", "expected": ["config.\"corpus/npm/npmrc.toml\".paths.init-module"], "note": "lexical overlap"}
+{"id": "L055", "subset": "lexical", "query": "loglevel notice", "expected": ["config.\"corpus/npm/npmrc.toml\".behavior.loglevel"], "note": "lexical overlap"}
+{"id": "L056", "subset": "lexical", "query": "analytics enabled", "expected": ["config.\"corpus/homebrew/brew.toml\".analytics.enabled"], "note": "lexical overlap"}
+{"id": "L057", "subset": "lexical", "query": "cleanup-period-days", "expected": ["config.\"corpus/homebrew/brew.toml\".commands.cleanup-period-days"], "note": "lexical overlap"}
+{"id": "L058", "subset": "lexical", "query": "HOMEBREW_CACHE", "expected": ["config.\"corpus/homebrew/brew.toml\".env.HOMEBREW_CACHE"], "note": "lexical overlap"}
+{"id": "L059", "subset": "lexical", "query": "force-bottle", "expected": ["config.\"corpus/homebrew/brew.toml\".install.force-bottle"], "note": "lexical overlap"}
+{"id": "L060", "subset": "lexical", "query": "build-from-source", "expected": ["config.\"corpus/homebrew/brew.toml\".install.build-from-source"], "note": "lexical overlap"}
+{"id": "L061", "subset": "lexical", "query": "hlsearch", "expected": ["config.\"corpus/nvim/settings.json\".search.hlsearch"], "note": "lexical overlap"}
+{"id": "L062", "subset": "lexical", "query": "relativenumber", "expected": ["config.\"corpus/nvim/settings.json\".editor.relativenumber"], "note": "lexical overlap"}
+{"id": "L063", "subset": "lexical", "query": "virtual environment", "expected": ["config.\"corpus/config/fish/conf.d/50-prompt.fish\".functions.activate-venv"], "note": "lexical overlap"}
+{"id": "L064", "subset": "lexical", "query": "listening TCP port", "expected": ["config.\"corpus/config/fish/config.fish\".functions.port-listener"], "note": "lexical overlap"}
+{"id": "L065", "subset": "lexical", "query": "dated backup folder", "expected": ["config.\"corpus/config/fish/config.fish\".functions.backup-notes"], "note": "lexical overlap"}
+{"id": "L066", "subset": "lexical", "query": "refresh discovery cache", "expected": ["config.\"corpus/config/fish/config.fish\".functions.codex-refresh"], "note": "lexical overlap"}
+{"id": "L067", "subset": "lexical", "query": "merged git branches", "expected": ["config.\"corpus/config/fish/conf.d/40-aliases.fish\".functions.gclean"], "note": "lexical overlap"}
+{"id": "L068", "subset": "lexical", "query": "where does my PATH get set", "expected": ["config.\"corpus/config/fish/config.fish\".PATH"], "note": "lexical overlap"}
+{"id": "L069", "subset": "lexical", "query": "what is my shell greeting", "expected": ["config.\"corpus/config/fish/config.fish\".GREETING"], "note": "lexical overlap"}
+{"id": "L070", "subset": "lexical", "query": "worker processes", "expected": ["config.\"corpus/config/fish/config.fish\".WORKER_PROCESSES"], "note": "lexical overlap"}
+{"id": "L071", "subset": "lexical", "query": "fish_history", "expected": ["config.\"corpus/config/fish/conf.d/50-prompt.fish\".fish_history"], "note": "lexical overlap"}
+{"id": "L072", "subset": "lexical", "query": "BAT_THEME", "expected": ["config.\"corpus/config/fish/config.fish\".BAT_THEME"], "note": "lexical overlap"}
+{"id": "L073", "subset": "lexical", "query": "LC_ALL", "expected": ["config.\"corpus/config/fish/config.fish\".LC_ALL"], "note": "lexical overlap"}
+{"id": "L074", "subset": "lexical", "query": "npm cache path", "expected": ["config.\"corpus/npm/npmrc.toml\".paths.cache"], "note": "lexical overlap"}
+{"id": "L075", "subset": "lexical", "query": "mise rust tool", "expected": ["config.\"corpus/mise/config.toml\".tools.rust"], "note": "lexical overlap"}
+{"id": "L076", "subset": "lexical", "query": "lazygit border", "expected": ["config.\"corpus/lazygit/config.toml\".gui.border"], "note": "lexical overlap"}
+{"id": "L077", "subset": "lexical", "query": "helix cursor-shape", "expected": ["config.\"corpus/helix/config.toml\".editor.cursor-shape.normal"], "note": "lexical overlap"}
+{"id": "L078", "subset": "lexical", "query": "alacritty opacity", "expected": ["config.\"corpus/alacritty/alacritty.toml\".window.opacity"], "note": "lexical overlap"}
+{"id": "L079", "subset": "lexical", "query": "autosquash", "expected": ["config.\"corpus/git/config.toml\".rebase.autosquash"], "note": "lexical overlap"}
+{"id": "L080", "subset": "lexical", "query": "wezterm line_height", "expected": ["config.\"corpus/wezterm/wezterm.toml\".font.line_height"], "note": "lexical overlap"}
+{"id": "S001", "subset": "semantic", "query": "what do I use to edit text files", "expected": ["config.\"corpus/config/fish/config.fish\".EDITOR"], "note": "paraphrase; not evaluated in M2 (route not enabled)"}
+{"id": "S002", "subset": "semantic", "query": "refresh the discovery cache", "expected": ["config.\"corpus/config/fish/config.fish\".functions.codex-refresh"], "note": "paraphrase; not evaluated in M2 (route not enabled)"}
+{"id": "S003", "subset": "semantic", "query": "make a new folder and enter it", "expected": ["config.\"corpus/config/fish/config.fish\".functions.mkcd"], "note": "paraphrase; not evaluated in M2 (route not enabled)"}
+{"id": "S004", "subset": "semantic", "query": "show the short status of the current repository", "expected": ["config.\"corpus/config/fish/config.fish\".functions.gst"], "note": "paraphrase; not evaluated in M2 (route not enabled)"}
+{"id": "S005", "subset": "semantic", "query": "show which process is listening on a port", "expected": ["config.\"corpus/config/fish/config.fish\".functions.port-listener"], "note": "paraphrase; not evaluated in M2 (route not enabled)"}
+{"id": "S006", "subset": "semantic", "query": "archive notes into a dated compressed file", "expected": ["config.\"corpus/config/fish/config.fish\".functions.backup-notes"], "note": "paraphrase; not evaluated in M2 (route not enabled)"}
+{"id": "S007", "subset": "semantic", "query": "what terminal theme colors are configured", "expected": ["config.\"corpus/alacritty/alacritty.toml\".colors.primary.background"], "note": "paraphrase; not evaluated in M2 (route not enabled)"}
+{"id": "S008", "subset": "semantic", "query": "shortcut for clippy in cargo", "expected": ["config.\"corpus/cargo/config.toml\".alias.cl"], "note": "paraphrase; not evaluated in M2 (route not enabled)"}
+{"id": "S009", "subset": "semantic", "query": "enable link time optimization for release builds", "expected": ["config.\"corpus/cargo/config.toml\".profile.release.lto"], "note": "paraphrase; not evaluated in M2 (route not enabled)"}
+{"id": "S010", "subset": "semantic", "query": "name of the initial git branch", "expected": ["config.\"corpus/git/config.toml\".init.default-branch"], "note": "paraphrase; not evaluated in M2 (route not enabled)"}
+{"id": "S011", "subset": "semantic", "query": "cryptographically sign commits", "expected": ["config.\"corpus/git/config.toml\".commit.gpgsign"], "note": "paraphrase; not evaluated in M2 (route not enabled)"}
+{"id": "S012", "subset": "semantic", "query": "minimum duration before showing command timing", "expected": ["config.\"corpus/starship.toml\".cmd_duration.min_time"], "note": "paraphrase; not evaluated in M2 (route not enabled)"}
+{"id": "S013", "subset": "semantic", "query": "symbol shown when the prompt succeeds", "expected": ["config.\"corpus/starship.toml\".character.success_symbol"], "note": "paraphrase; not evaluated in M2 (route not enabled)"}
+{"id": "S014", "subset": "semantic", "query": "how many terminal lines are kept in scrollback", "expected": ["config.\"corpus/kitty/kitty.toml\".scrollback_lines"], "note": "paraphrase; not evaluated in M2 (route not enabled)"}
+{"id": "S015", "subset": "semantic", "query": "terminal background transparency", "expected": ["config.\"corpus/kitty/kitty.toml\".background.opacity"], "note": "paraphrase; not evaluated in M2 (route not enabled)"}
+{"id": "S016", "subset": "semantic", "query": "docker image storage backend", "expected": ["config.\"corpus/docker/daemon.json\".storage-driver"], "note": "paraphrase; not evaluated in M2 (route not enabled)"}
+{"id": "S017", "subset": "semantic", "query": "rotate container logs by size", "expected": ["config.\"corpus/docker/daemon.json\".log-opts.max-size"], "note": "paraphrase; not evaluated in M2 (route not enabled)"}
+{"id": "S018", "subset": "semantic", "query": "name of the active kubernetes context", "expected": ["config.\"corpus/kube/contexts.toml\".current-context"], "note": "paraphrase; not evaluated in M2 (route not enabled)"}
+{"id": "S019", "subset": "semantic", "query": "cloud region used by the production profile", "expected": ["config.\"corpus/aws/config.toml\".profile.prod.region"], "note": "paraphrase; not evaluated in M2 (route not enabled)"}
+{"id": "S020", "subset": "semantic", "query": "pin installed package versions without a range", "expected": ["config.\"corpus/npm/npmrc.toml\".behavior.save-exact"], "note": "paraphrase; not evaluated in M2 (route not enabled)"}
+{"id": "S021", "subset": "semantic", "query": "how often homebrew checks for updates", "expected": ["config.\"corpus/homebrew/brew.toml\".update.auto-update-interval"], "note": "paraphrase; not evaluated in M2 (route not enabled)"}
+{"id": "S022", "subset": "semantic", "query": "indentation width for python files", "expected": ["config.\"corpus/editorconfig/config.toml\".languages.python.indent-size"], "note": "paraphrase; not evaluated in M2 (route not enabled)"}
+{"id": "S023", "subset": "semantic", "query": "ensure files end with a newline when formatted", "expected": ["config.\"corpus/editorconfig/config.toml\".format.insert-final-newline"], "note": "paraphrase; not evaluated in M2 (route not enabled)"}
+{"id": "S024", "subset": "semantic", "query": "remove spaces at the ends of lines when formatting", "expected": ["config.\"corpus/editorconfig/config.toml\".format.trim-trailing-whitespace"], "note": "paraphrase; not evaluated in M2 (route not enabled)"}
+{"id": "S025", "subset": "semantic", "query": "wrap width for markdown files", "expected": ["config.\"corpus/editorconfig/config.toml\".languages.markdown.max-line-length"], "note": "paraphrase; not evaluated in M2 (route not enabled)"}
+{"id": "S026", "subset": "semantic", "query": "shortcut for checking repository status", "expected": ["config.\"corpus/config/fish/config.fish\".abbreviations.gs"], "note": "paraphrase; not evaluated in M2 (route not enabled)"}
+{"id": "S027", "subset": "semantic", "query": "variable holding the preferred editor", "expected": ["config.\"corpus/config/fish/config.fish\".VISUAL"], "note": "paraphrase; not evaluated in M2 (route not enabled)"}
+{"id": "S028", "subset": "semantic", "query": "text shown when a new shell starts", "expected": ["config.\"corpus/config/fish/config.fish\".GREETING"], "note": "paraphrase; not evaluated in M2 (route not enabled)"}
+{"id": "S029", "subset": "semantic", "query": "show relative line numbers in nvim", "expected": ["config.\"corpus/nvim/settings.json\".editor.relativenumber"], "note": "paraphrase; not evaluated in M2 (route not enabled)"}
+{"id": "S030", "subset": "semantic", "query": "highlight search matches in nvim", "expected": ["config.\"corpus/nvim/settings.json\".search.hlsearch"], "note": "paraphrase; not evaluated in M2 (route not enabled)"}
+{"id": "S031", "subset": "semantic", "query": "show hidden files in the helix file picker", "expected": ["config.\"corpus/helix/config.toml\".editor.file-picker.hidden"], "note": "paraphrase; not evaluated in M2 (route not enabled)"}
+{"id": "S032", "subset": "semantic", "query": "font size used by the code editor", "expected": ["config.\"corpus/vscode/settings.json\".\"editor.fontSize\""], "note": "paraphrase; not evaluated in M2 (route not enabled)"}
+{"id": "S033", "subset": "semantic", "query": "format code automatically when saving a file", "expected": ["config.\"corpus/vscode/settings.json\".\"editor.formatOnSave\""], "note": "paraphrase; not evaluated in M2 (route not enabled)"}
+{"id": "S034", "subset": "semantic", "query": "fetch git changes automatically in the editor", "expected": ["config.\"corpus/vscode/settings.json\".\"git.autofetch\""], "note": "paraphrase; not evaluated in M2 (route not enabled)"}
+{"id": "S035", "subset": "semantic", "query": "monospace font used by the integrated terminal", "expected": ["config.\"corpus/vscode/settings.json\".\"terminal.integrated.fontFamily\""], "note": "paraphrase; not evaluated in M2 (route not enabled)"}
+{"id": "S036", "subset": "semantic", "query": "save files automatically in zed", "expected": ["config.\"corpus/zed/settings.json\".autosave"], "note": "paraphrase; not evaluated in M2 (route not enabled)"}
+{"id": "S037", "subset": "semantic", "query": "light color theme for bat", "expected": ["config.\"corpus/bat/config.toml\".theme-light"], "note": "paraphrase; not evaluated in M2 (route not enabled)"}
+{"id": "S038", "subset": "semantic", "query": "show line numbers in bat", "expected": ["config.\"corpus/bat/config.toml\".file.show-line-numbers"], "note": "paraphrase; not evaluated in M2 (route not enabled)"}
+{"id": "S039", "subset": "semantic", "query": "search hidden files with ripgrep", "expected": ["config.\"corpus/ripgrep/config.toml\".hidden"], "note": "paraphrase; not evaluated in M2 (route not enabled)"}
+{"id": "S040", "subset": "semantic", "query": "maximum column width before truncation", "expected": ["config.\"corpus/ripgrep/config.toml\".max-columns"], "note": "paraphrase; not evaluated in M2 (route not enabled)"}
+{"id": "S041", "subset": "semantic", "query": "highlight active border in lazygit theme", "expected": ["config.\"corpus/lazygit/config.toml\".gui.theme.activeBorderColor"], "note": "paraphrase; not evaluated in M2 (route not enabled)"}
+{"id": "S042", "subset": "semantic", "query": "prefix used to mark work in progress commits", "expected": ["config.\"corpus/lazygit/config.toml\".git.skipHookPrefix"], "note": "paraphrase; not evaluated in M2 (route not enabled)"}
+{"id": "S043", "subset": "semantic", "query": "check for new terminal releases", "expected": ["config.\"corpus/wezterm/wezterm.toml\".check_for_updates"], "note": "paraphrase; not evaluated in M2 (route not enabled)"}
+{"id": "S044", "subset": "semantic", "query": "reload terminal configuration automatically", "expected": ["config.\"corpus/wezterm/wezterm.toml\".automatically_reload_config"], "note": "paraphrase; not evaluated in M2 (route not enabled)"}
+{"id": "S045", "subset": "semantic", "query": "make the terminal beep on errors", "expected": ["config.\"corpus/kitty/kitty.toml\".enable_audio_bell", "config.\"corpus/kitty/kitty.toml\".shell.enable_audio_bell"], "note": "paraphrase; not evaluated in M2 (route not enabled)"}
+{"id": "S046", "subset": "semantic", "query": "copy selected terminal text to clipboard", "expected": ["config.\"corpus/alacritty/alacritty.toml\".selection.save-to-clipboard"], "note": "paraphrase; not evaluated in M2 (route not enabled)"}
+{"id": "S047", "subset": "semantic", "query": "leave insert mode with j k in helix", "expected": ["config.\"corpus/helix/config.toml\".keys.insert.j.k"], "note": "paraphrase; not evaluated in M2 (route not enabled)"}
+{"id": "S048", "subset": "semantic", "query": "allow modern container image building in docker", "expected": ["config.\"corpus/docker/daemon.json\".features.buildkit"], "note": "paraphrase; not evaluated in M2 (route not enabled)"}
+{"id": "S049", "subset": "semantic", "query": "skip TLS verification for development kubernetes cluster", "expected": ["config.\"corpus/kube/contexts.toml\".clusters.dev.insecure-skip-tls-verify"], "note": "paraphrase; not evaluated in M2 (route not enabled)"}
+{"id": "S050", "subset": "semantic", "query": "directories searched for shell executables", "expected": ["config.\"corpus/config/fish/config.fish\".PATH"], "note": "paraphrase; not evaluated in M2 (route not enabled)"}
+{"id": "S051", "subset": "semantic", "query": "program used to page long shell output", "expected": ["config.\"corpus/config/fish/config.fish\".PAGER"], "note": "paraphrase; not evaluated in M2 (route not enabled)"}
+{"id": "S052", "subset": "semantic", "query": "icon shown before a git branch name", "expected": ["config.\"corpus/starship.toml\".git_branch.symbol"], "note": "paraphrase; not evaluated in M2 (route not enabled)"}
+{"id": "S053", "subset": "semantic", "query": "snake icon for the python prompt module", "expected": ["config.\"corpus/starship.toml\".python.symbol"], "note": "paraphrase; not evaluated in M2 (route not enabled)"}
+{"id": "S054", "subset": "semantic", "query": "rust edition used by the formatter", "expected": ["config.\"corpus/editorconfig/config.toml\".languages.rust.edition"], "note": "paraphrase; not evaluated in M2 (route not enabled)"}
+{"id": "S055", "subset": "semantic", "query": "format docstrings in python code", "expected": ["config.\"corpus/editorconfig/config.toml\".languages.python.docstring-code-format"], "note": "paraphrase; not evaluated in M2 (route not enabled)"}
+{"id": "S056", "subset": "semantic", "query": "run cargo without network access", "expected": ["config.\"corpus/cargo/config.toml\".net.offline"], "note": "paraphrase; not evaluated in M2 (route not enabled)"}
+{"id": "S057", "subset": "semantic", "query": "compile incrementally in cargo", "expected": ["config.\"corpus/cargo/config.toml\".build.incremental"], "note": "paraphrase; not evaluated in M2 (route not enabled)"}
+{"id": "S058", "subset": "semantic", "query": "directory where cargo puts build artifacts", "expected": ["config.\"corpus/cargo/config.toml\".build.target-dir"], "note": "paraphrase; not evaluated in M2 (route not enabled)"}
+{"id": "S059", "subset": "semantic", "query": "program used to page git output", "expected": ["config.\"corpus/git/config.toml\".core.pager"], "note": "paraphrase; not evaluated in M2 (route not enabled)"}
+{"id": "S060", "subset": "semantic", "query": "rebase local changes when pulling", "expected": ["config.\"corpus/git/config.toml\".pull.rebase"], "note": "paraphrase; not evaluated in M2 (route not enabled)"}
+{"id": "S061", "subset": "semantic", "query": "remove stale remote branches when fetching", "expected": ["config.\"corpus/git/config.toml\".fetch.prune"], "note": "paraphrase; not evaluated in M2 (route not enabled)"}
+{"id": "S062", "subset": "semantic", "query": "style of conflict markers during a merge", "expected": ["config.\"corpus/git/config.toml\".merge.conflict-style"], "note": "paraphrase; not evaluated in M2 (route not enabled)"}
+{"id": "S063", "subset": "semantic", "query": "number of retries for package downloads", "expected": ["config.\"corpus/npm/npmrc.toml\".registry.fetch-retries"], "note": "paraphrase; not evaluated in M2 (route not enabled)"}
+{"id": "S064", "subset": "semantic", "query": "HTTP proxy used for package downloads", "expected": ["config.\"corpus/npm/npmrc.toml\".registry.https-proxy"], "note": "paraphrase; not evaluated in M2 (route not enabled)"}
+{"id": "S065", "subset": "semantic", "query": "turn off homebrew usage analytics", "expected": ["config.\"corpus/homebrew/brew.toml\".analytics.enabled"], "note": "paraphrase; not evaluated in M2 (route not enabled)"}
+{"id": "S066", "subset": "semantic", "query": "editor homebrew opens for editing formulae", "expected": ["config.\"corpus/homebrew/brew.toml\".env.HOMEBREW_EDITOR"], "note": "paraphrase; not evaluated in M2 (route not enabled)"}
+{"id": "S067", "subset": "semantic", "query": "disable zed diagnostic telemetry", "expected": ["config.\"corpus/zed/settings.json\".telemetry.diagnostics"], "note": "paraphrase; not evaluated in M2 (route not enabled)"}
+{"id": "S068", "subset": "semantic", "query": "pager used inside lazygit", "expected": ["config.\"corpus/lazygit/config.toml\".git.paging.pager"], "note": "paraphrase; not evaluated in M2 (route not enabled)"}
+{"id": "S069", "subset": "semantic", "query": "time format shown in lazygit", "expected": ["config.\"corpus/lazygit/config.toml\".gui.timeFormat"], "note": "paraphrase; not evaluated in M2 (route not enabled)"}
+{"id": "S070", "subset": "semantic", "query": "font size for the terminal in kitty", "expected": ["config.\"corpus/kitty/kitty.toml\".font_size"], "note": "paraphrase; not evaluated in M2 (route not enabled)"}

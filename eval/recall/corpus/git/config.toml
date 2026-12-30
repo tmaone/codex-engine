@@ -1,0 +1,74 @@
+# Git configuration stored as TOML for the recall fixture corpus.
+[user]
+name = "Recall Fixture"
+email = "fixture@example.test"
+use-config-only = false
+
+[core]
+editor = "nvim"
+pager = "less -FRX"
+autocrlf = "input"
+excludesfile = "~/.config/git/ignore"
+fsync = "committed"
+whitespace = "trailing-space,space-before-tab"
+untracked-cache = true
+
+[init]
+default-branch = "main"
+
+[pull]
+rebase = true
+autostash = true
+ff = "only"
+
+[push]
+default = "current"
+auto-setup-remote = true
+follow-tags = true
+
+[fetch]
+prune = true
+prune-tags = true
+parallel = 8
+
+[merge]
+ff = "no-ff"
+conflict-style = "zdiff3"
+tool = "nvimdiff"
+
+[rebase]
+autosquash = true
+autostash = true
+update-refs = true
+
+[rerere]
+enabled = true
+
+[commit]
+verbose = true
+gpgsign = false
+cleanup = "strip"
+
+[alias]
+st = "status --short --branch"
+co = "checkout"
+br = "branch --sort=-committerdate"
+lg = "log --oneline --graph --decorate --all"
+last = "log -1 HEAD --stat"
+unstage = "reset HEAD --"
+amend = "commit --amend --no-edit"
+undo = "reset --soft HEAD~1"
+
+[credential]
+helper = "osxkeychain"
+use-httppath = true
+
+[diff]
+algorithm = "histogram"
+color-moved = "zebra"
+
+[status]
+show-untracked-files = "all"
+
+[maintenance]
+auto = false

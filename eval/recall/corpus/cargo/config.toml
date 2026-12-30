@@ -1,0 +1,56 @@
+# Cargo workspace defaults for the fixture corpus.
+[net]
+git-fetch-with-cli = true
+retry = 3
+offline = false
+
+[build]
+target-dir = "target"
+incremental = true
+jobs = 8
+dep-info-basedir = true
+
+[term]
+quiet = false
+color = "auto"
+verbose = false
+
+[target.aarch64-apple-darwin]
+linker = "clang"
+rustflags = ["-C", "target-cpu=native"]
+
+[target.x86_64-unknown-linux-gnu]
+linker = "clang"
+rustflags = ["-C", "link-arg=-fuse-ld=lld"]
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"
+opt-level = 3
+
+[profile.dev]
+opt-level = 0
+debug = true
+
+[alias]
+b = "build"
+t = "test"
+c = "check"
+r = "run"
+cl = "clippy --all-targets -- -D warnings"
+f = "fmt --all"
+
+[env]
+RUST_BACKTRACE = "1"
+CARGO_TERM_COLOR = "always"
+
+[registries.crates-io]
+protocol = "sparse"
+
+[source.crates-io]
+replace-with = "vendored-sources"
+
+[source.vendored-sources]
+directory = "vendor"

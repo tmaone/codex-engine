@@ -1,0 +1,47 @@
+# Starship-like palette settings for the recall fixture corpus.
+[palette]
+name = "catppuccin_mocha"
+foreground = "#cdd6f4"
+background = "#1e1e2e"
+surface = "#313244"
+overlay = "#585b70"
+accent = "#89b4fa"
+success = "#a6e3a1"
+warning = "#f9e2af"
+danger = "#f38ba8"
+
+[prompt]
+symbol = "❯"
+continuation = "…"
+padding = 1
+right_prompt = "$git_branch$cmd_duration"
+
+[git]
+show_branch = true
+show_status = true
+show_stash = true
+truncate_length = 24
+ahead_symbol = "⇡"
+behind_symbol = "⇣"
+modified_symbol = "!"
+staged_symbol = "+"
+untracked_symbol = "?"
+
+[rust]
+show_version = true
+show_target = false
+symbol = "🦀"
+style = "bold red"
+disabled = false
+
+[python]
+show_version = true
+show_virtualenv = true
+symbol = "🐍"
+style = "bold yellow"
+disabled = false
+
+[time]
+format = "%R"
+style = "bold yellow"
+show_utc = false

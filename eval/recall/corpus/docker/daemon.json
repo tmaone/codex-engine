@@ -1,0 +1,35 @@
+{
+  "debug": false,
+  "experimental": false,
+  "data-root": "/var/lib/docker",
+  "exec-root": "/run/docker",
+  "storage-driver": "overlay2",
+  "log-driver": "json-file",
+  "log-opts": {
+    "max-size": "100m",
+    "max-file": "3",
+    "compress": "true"
+  },
+  "registry-mirrors": [
+    "https://mirror.example.test"
+  ],
+  "insecure-registries": [
+    "registry.local.test:5000"
+  ],
+  "dns": [
+    "1.1.1.1",
+    "9.9.9.9"
+  ],
+  "default-address-pools": [
+    {"base": "172.31.0.0/16", "size": 24}
+  ],
+  "features": {
+    "buildkit": true,
+    "containerd-snapshotter": false
+  },
+  "live-restore": true,
+  "default-ulimits": {
+    "nofile": {"name": "nofile", "hard": 65535, "soft": 65535}
+  },
+  "metrics-addr": "127.0.0.1:9323"
+}

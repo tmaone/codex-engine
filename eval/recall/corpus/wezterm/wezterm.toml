@@ -1,0 +1,45 @@
+# WezTerm terminal configuration for the recall fixture corpus.
+front_end = "WebGpu"
+max_fps = 120
+animation_fps = 60
+check_for_updates = false
+automatically_reload_config = true
+hide_tab_bar_if_only_one_tab = true
+use_fancy_tab_bar = false
+window_decorations = "RESIZE"
+window_background_opacity = 0.96
+text_background_opacity = 0.92
+window_padding = { left = 12, right = 12, top = 10, bottom = 10 }
+default_cursor_style = "BlinkingBar"
+cursor_blink_rate = 500
+scrollback_lines = 10000
+enable_scroll_bar = false
+audible_bell = "Disabled"
+visual_bell = { fade_in_duration_ms = 75, fade_out_duration_ms = 75 }
+
+[font]
+size = 13.0
+line_height = 1.1
+locator = "JetBrainsMono Nerd Font"
+harfbuzz_features = ["calt=0", "clig=0"]
+
+[font_rules]
+italic = true
+intensity = "Normal"
+italic_style = "Italic"
+bold_style = "Bold"
+
+[colors]
+background = "#1e1e2e"
+foreground = "#cdd6f4"
+cursor_bg = "#f5e0dc"
+cursor_fg = "#1e1e2e"
+selection_fg = "#1e1e2e"
+selection_bg = "#f5e0dc"
+split = "#45475a"
+ansi = ["#45475a", "#f38ba8", "#a6e3a1", "#f9e2af", "#89b4fa", "#f5c2e7", "#94e2d5", "#bac2de"]
+
+[keys]
+leader = { key = "a", mods = "CTRL", timeout_milliseconds = 1000 }
+new_tab = { key = "t", mods = "SUPER" }
+close_tab = { key = "w", mods = "SUPER" }

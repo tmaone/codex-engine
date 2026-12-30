@@ -1,0 +1,39 @@
+{
+  "editor": {
+    "tabstop": 2,
+    "shiftwidth": 2,
+    "expandtab": true,
+    "number": true,
+    "relativenumber": true,
+    "signcolumn": "yes",
+    "wrap": false,
+    "scrolloff": 8,
+    "sidescrolloff": 8,
+    "cursorline": true,
+    "termguicolors": true,
+    "undofile": true,
+    "swapfile": false,
+    "updatetime": 250
+  },
+  "search": {
+    "ignorecase": true,
+    "smartcase": true,
+    "incsearch": true,
+    "hlsearch": true
+  },
+  "diagnostics": {
+    "virtual_text": true,
+    "underline": true,
+    "severity_sort": true,
+    "update_in_insert": false
+  },
+  "completion": {
+    "autocomplete": true,
+    "confirm": true,
+    "menu_height": 12
+  },
+  "session": {
+    "autosave": true,
+    "timeout_minutes": 15
+  }
+}

@@ -1,0 +1,65 @@
+# lazygit configuration for the recall fixture corpus (TOML flavour).
+confirmOnQuit = false
+quitOnTopLevelReturn = true
+disableStartupPopups = true
+
+[gui]
+language = "en"
+border = "single"
+showFileTree = true
+showRandomTip = false
+showBottomLine = true
+showCommandLog = true
+showIcons = true
+showFileIcons = true
+nerdFontsVersion = "3"
+skipNoStagedFiles = false
+timeFormat = "15:04"
+localBranchSortOrder = "recency"
+remoteBranchSortOrder = "recency"
+statusPanelView = "status"
+filterMode = "all"
+
+[gui.theme]
+activeBorderColor = ["#89b4fa", "bold"]
+inactiveBorderColor = ["#45475a"]
+optionsTextColor = ["#89b4fa"]
+selectedLineBgColor = ["#313244"]
+cherryPickedCommitBgColor = ["#45475a"]
+cherryPickedCommitFgColor = ["#89b4fa"]
+unstagedChangesColor = ["#f38ba8"]
+defaultFgColor = ["#cdd6f4"]
+
+[git]
+skipHookPrefix = "WIP"
+autoFetch = true
+autoRefresh = true
+fetchAll = true
+overrideGpg = false
+disableForcePushing = true
+parseEmoji = true
+
+[git.paging]
+colorArg = "always"
+pager = "less -FRX"
+useConfig = true
+
+[git.commit]
+signOff = false
+autoWrapCommitMessage = true
+autoWrapWidth = 72
+
+[git.merging]
+manualCommit = false
+
+[update]
+method = "never"
+days = 0
+
+[refresher]
+refreshInterval = 10
+fetchInterval = 60
+
+[notifications]
+timeout = 10
+statusError = 10

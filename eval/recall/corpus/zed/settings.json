@@ -1,0 +1,34 @@
+{
+  "theme": "Catppuccin Mocha",
+  "buffer_font_family": "JetBrains Mono",
+  "buffer_font_size": 14,
+  "buffer_font_weight": 400,
+  "buffer_line_height": "comfortable",
+  "buffer_scrollbar": "auto",
+  "show_whitespaces": "boundary",
+  "soft_wrap": "none",
+  "ensure_final_newline_on_save": true,
+  "remove_trailing_whitespace_on_save": true,
+  "tab_size": 2,
+  "hard_tabs": false,
+  "show_completions_on_input": true,
+  "ui_font_family": "Inter",
+  "ui_font_size": 14,
+  "terminal_font_family": "JetBrains Mono",
+  "terminal_font_size": 13,
+  "terminal_scrollback_lines": 10000,
+  "autosave": "on_focus_change",
+  "format_on_save": "on",
+  "formatter": "auto",
+  "diagnostics_inline_severity_filter": "warning",
+  "git": {
+    "enabled": true,
+    "git_gutter": "track_focus",
+    "inline_blame": "on_delay"
+  },
+  "telemetry": {
+    "diagnostics": false,
+    "metrics": false
+  },
+  "auto_update": false
+}

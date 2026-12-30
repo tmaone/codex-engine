@@ -86,3 +86,120 @@ Env: host macOS arm64, cargo 1.101; repo `main` at `fa1d06f` (T123) — 634 test
 `codex-index` has recall (schema v2), sources, build; CI runs ubuntu + macOS + docs.
 
 ## ACK
+
+Accepted. Scope: `eval/recall/**`, `crates/codex-index/examples/recall_eval.rs`,
+`crates/codex-index/tests/p8_index.rs`, `benches/M2.md`, `benches/results/m2-recall-eval.json`,
+this order file, one line in `plans/NEXT-STEPS.md`. No new dependency; no literal secret-shaped
+strings; existing 634 tests untouched (636 with the two new P8 tests).
+
+## RESULT
+
+Done 2026-12-30 on macOS arm64 (Apple M1, 8 CPUs, macOS 27.3.1, rustc 1.101.0, release;
+load average 6.05 7.86 8.98 during the final run). Commit + push status: see the commit message
+on `main`; `git push origin main` was again blocked by the unattended remote-write guard and is
+reported to the user.
+
+### Corpus (baseline × armed)
+
+- `eval/recall/corpus/` — **30 files (29 parsed, 1 skipped: `gh/config.yml`, no M2 YAML
+  adapter), 796 cells, 8 secret-shaped baseline cells, 1 domain, 796 dictionary paths**;
+  TOML 17, JSON 6, fish 6, YAML 1; index build **204.25 ms** in a separate baseline run.
+- Armed run (`run.sh` temp copy, `--plant-secrets`): **34 files (32 parsed, 2 skipped:
+  YAML + `.netrc`), 807 cells (15 secret nodes: 7 planted + 1 embedded + baseline), 807
+  dictionary paths**, index build **223.90 ms**; secret shapes planted at runtime from parts
+  (`sk-…`, `ghp_…`, `AKIA…`, PEM block, 40-hex), plus `.docker/config.json` (secret node) and
+  `.netrc` (denylisted); no literal secret-shaped string committed.
+- Corpus files are the 30 self-authored config fixtures under `eval/recall/corpus/` (fish
+  config + 5 `conf.d` files; git, cargo, docker, editorconfig, kube, aws, npm, homebrew,
+  starship, wezterm, kitty, alacritty, helix, bat, ripgrep, lazygit, zed, vscode, mise,
+  prompt, nvim lazy-lock/settings, gh YAML). Corpus trimmed to 796 cells (300–800 target).
+
+### Query set
+
+- `eval/recall/queries.jsonl` — **250 lines: 100 fuzzy (`F001`–`F100`), 80 lexical
+  (`L001`–`L080`), 70 semantic (`S001`–`S070`)**; deterministic order; JSON schema
+  `{id, subset, query, expected, note}`; every expected path validated against the built index
+  before measuring (missing path aborts the runner).
+- Fuzzy composition: 35 deletion/omission typos, 20 path-prefix restricted, 20 path-like
+  wrong case, 25 mid-segment fragments/name-ish. Lexical covers keys, values, desc words and
+  natural-language overlap. Semantic paraphrases are written down and **not evaluated in M2**
+  (route not enabled; row printed as `semantic: route not enabled (M3)`).
+
+### Gate table (M2-DoR D8; fixed before measuring, unchanged)
+
+| gate | measured | target | verdict |
+|---|---:|---:|---|
+| fuzzy recall@10 (forced fuzzy) | **0.9000** | ≥ 0.95 | **FAIL** |
+| fuzzy recall@5 (forced fuzzy) | 0.9000 | ≥ 0.85 | PASS |
+| fuzzy MRR (forced fuzzy) | 0.9000 | ≥ 0.65 | PASS |
+| lexical recall@10 (forced lexical) | 0.9750 | ≥ 0.90 | PASS |
+| lexical recall@5 (forced lexical) | 0.9625 | ≥ 0.80 | PASS |
+| lexical MRR (forced lexical) | 0.9365 | ≥ 0.60 | PASS |
+| fuzzy latency p50 @ 300k | **17.5851 ms** | ≤ 5 ms | **FAIL** |
+| fuzzy latency p95 @ 300k | **23.5287 ms** | ≤ 15 ms | **FAIL** |
+| lexical latency p50 | 0.9752 ms | ≤ 15 ms | PASS (fixture scale note) |
+| lexical latency p95 | 2.4400 ms | ≤ 40 ms | PASS (fixture scale note) |
+| P8 index and cards | 1.0000 (`ok=true`) | PASS | PASS |
+
+Fixture mode table (final): fuzzy auto/forced_fuzzy recall@5 0.9000, recall@10 0.9000,
+MRR 0.9000, mean 1.076 ms, p50 0.976 ms, p95 1.968 ms, zero 10; fuzzy forced_lexical 0.6500 /
+0.6500 / 0.6500, zero 35; lexical auto 0.9625 / 0.9750 / 0.9365, zero 0; lexical forced_fuzzy
+0.4000 / 0.4000 / 0.4000, zero 48; lexical forced_lexical 0.9625 / 0.9750 / 0.9365, mean
+1.250 ms, p50 0.975 ms, p95 2.440 ms, zero 0.
+
+### Latency numbers
+
+- 300k synthetic dictionary (`fuzzy_match`, 300 000 generated config-like cell paths, one warm-up
+  + 20 runs/query): `wrker_processes` mean 19.408 ms / p50 18.866 / p95 23.743;
+  `backup` mean 19.135 / p50 18.678 / p95 23.995; path-prefix
+  `config."corpus/app-3/project-0042` mean 0.020 / p50 0.019 / p95 0.021; aggregate 60 samples
+  mean 12.854 / p50 17.585 / p95 23.529 ms.
+- Lexical latency over the 80 lexical-subset queries on the 807-doc fixture: n=80, mean
+  1.250 ms, p50 0.975 ms, p95 2.440 ms; the fixture is too small for a meaningful lexical
+  scale claim — reported as fixture-only.
+- Index build: 223.90 ms armed (204.25 ms baseline).
+
+### Gate misses and reasons (not tuned away)
+
+1. **Fuzzy recall@10 0.9000 < 0.95** — 10/100 fuzzy queries missed: `F002 codegn_units`,
+   `F003 git-fecth-with-cli`, `F004 truncate_to_ropo`, `F006 disableForcePusching`,
+   `F014 defualt-address-pools`, `F017 live-restroe`, `F018 engnie-strict`, `F024
+   hide_tab_bar_if_only_one_tba`, `F029 theme-drak`, `F033 quote-stlye`. Seven are
+   adjacent-swap transpositions; F002 uses `_` where the cell path uses `-`; F004/F006 insert an
+   extra character before an out-of-order character. The T120 `fuzzy_match` uses nucleo's
+   **ordered-subsequence** matcher, not edit distance, so transpositions and separator
+   mismatches are unreachable by design. The query set and thresholds were left unchanged after
+   measurement; fix belongs in a T120/M3 follow-up (separator folding and/or
+   transposition-tolerant matching).
+2. **Fuzzy latency p50 17.5851 ms > 5 ms and p95 23.5287 ms > 15 ms at 300k paths** — the two
+   name-ish queries scan all 300k paths with nucleo (`O(paths)`, hits collected with path
+   allocations before truncate) at ~19 ms p50; the path-prefix query is fast (0.02 ms) through
+   the sorted prefix range. The aggregate is dominated by the full scans. Optimising
+   `crates/codex-index/src/fuzzy.rs` is T120 code and outside T124's allowed paths; recorded as
+   an open M2 gate miss, not hidden and not worked around by changing the synthetic queries.
+
+### P8 test and checks
+
+- `crates/codex-index/tests/p8_index.rs` — 2 tests green (`p8_secret_never_enters_index_dictionary_or_cards`,
+  `p8_denylisted_paths_and_config_source_secret_nodes`): programmatic secret node
+  (`secret=true`, `••••••`, empty `value_text`), secret key name searchable/value unsearchable,
+  embedded secret scrubbed to `<REDACTED:secret>` (no secret substring hit; `REDACTED` hit),
+  dictionary paths only, stored-doc JSON sweep, every indexed field tokenised per field
+  (incl. raw `cell_path_exact`) → 0 hits, `card_for_path`, `.netrc` denylist, `.docker/config.json`
+  secret node through `ConfigFileSource`.
+- Armed runner P8: `armed=true secrets_checked=5 secret_nodes=15 planted_secret_nodes=7
+  planted_embedded_nodes=1 stored_docs=807 raw_index_files_checked=24 ok=true`.
+- `cargo fmt --all -- --check` clean; `cargo clippy --workspace --all-targets -- -D warnings`
+  clean; `cargo test --workspace` **636 passed, 0 failed** (634 prior + 2 P8 tests);
+  `python3 tools/docs/check.py` only the known `Q01` baseline; no literal secret-shaped strings
+  in `eval/recall`, the example, P8 test or `benches/M2.md`; no `unsafe`, no `unwrap`/`expect`
+  in library code.
+- `eval/recall/run.sh` runs end to end on the host: copies corpus to a fresh temp dir
+  (`mktemp -d`, cleanup via `/usr/bin/trash` when available), plants secrets, builds release
+  `recall_eval`, prints tables/gates, writes `benches/results/m2-recall-eval.json`, and exits
+  non-zero (`overall: FAIL`) because of the two honest gate misses above.
+- `benches/M2.md` written with method, corpus/query counts, full gate table with PASS/FAIL,
+  per-route fixture and 300k latencies, build time, P8 statement, schema v2/tantivy 0.27.0,
+  semantic row marked not enabled (M3), host/load caveat, raw JSON pointer.
+- `docs/implementation/plans/NEXT-STEPS.md`: one T124 line appended; `tools/docs/build.py`
+  run after doc edits.

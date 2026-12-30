@@ -1,0 +1,258 @@
+{
+  "schema_version": 2,
+  "chunker_version": 1,
+  "tantivy_version": "0.27.0",
+  "generated_at": "2026-12-30T08:57:04Z",
+  "host": {
+    "os": "macos",
+    "arch": "aarch64",
+    "profile": "release"
+  },
+  "corpus": {
+    "files": 34,
+    "parsed_files": 32,
+    "skipped_files": 2,
+    "nodes": 807,
+    "secret_nodes": 15,
+    "domains": 1,
+    "dict_len": 807,
+    "by_extension": {
+      "fish": 7,
+      "json": 8,
+      "toml": 17
+    },
+    "index_stats": {
+      "nodes": 807,
+      "secret_nodes": 15,
+      "domains": 1,
+      "dict_len": 807
+    },
+    "build_ms": 223.901542,
+    "preview_cap_chars": 80
+  },
+  "queries": {
+    "total": 250,
+    "subset_counts": {
+      "fuzzy": 100,
+      "lexical": 80,
+      "semantic": 70
+    },
+    "semantic_status": "route not enabled (M3)",
+    "expected_paths_validated": true
+  },
+  "evaluation": {
+    "fuzzy": {
+      "auto": {
+        "n": 100,
+        "recall_at_5": 0.9,
+        "recall_at_10": 0.9,
+        "mrr": 0.9,
+        "mean_ms": 1.70961457,
+        "p50_ms": 1.5542295,
+        "p95_ms": 3.695858,
+        "zero_results": 10,
+        "route_used": {
+          "fuzzy": 100,
+          "lexical": 60
+        }
+      },
+      "forced_fuzzy": {
+        "n": 100,
+        "recall_at_5": 0.9,
+        "recall_at_10": 0.9,
+        "mrr": 0.9,
+        "mean_ms": 1.0756017199999997,
+        "p50_ms": 0.976083,
+        "p95_ms": 1.9676937499999996,
+        "zero_results": 10,
+        "route_used": {
+          "fuzzy": 100
+        }
+      },
+      "forced_lexical": {
+        "n": 100,
+        "recall_at_5": 0.65,
+        "recall_at_10": 0.65,
+        "mrr": 0.65,
+        "mean_ms": 1.02005087,
+        "p50_ms": 0.910042,
+        "p95_ms": 2.01500865,
+        "zero_results": 35,
+        "route_used": {
+          "lexical": 100
+        }
+      }
+    },
+    "lexical": {
+      "auto": {
+        "n": 80,
+        "recall_at_5": 0.9625,
+        "recall_at_10": 0.975,
+        "mrr": 0.9364583333333332,
+        "mean_ms": 1.6263025875000003,
+        "p50_ms": 1.567604,
+        "p95_ms": 3.004856249999999,
+        "zero_results": 0,
+        "route_used": {
+          "fuzzy": 37,
+          "lexical": 80
+        }
+      },
+      "forced_fuzzy": {
+        "n": 80,
+        "recall_at_5": 0.4,
+        "recall_at_10": 0.4,
+        "mrr": 0.4,
+        "mean_ms": 0.6803363750000001,
+        "p50_ms": 0.4739375,
+        "p95_ms": 1.7221889499999994,
+        "zero_results": 48,
+        "route_used": {
+          "fuzzy": 80
+        }
+      },
+      "forced_lexical": {
+        "n": 80,
+        "recall_at_5": 0.9625,
+        "recall_at_10": 0.975,
+        "mrr": 0.9364583333333332,
+        "mean_ms": 1.2498677500000004,
+        "p50_ms": 0.9752494999999999,
+        "p95_ms": 2.4400457999999996,
+        "zero_results": 0,
+        "route_used": {
+          "lexical": 80
+        }
+      }
+    }
+  },
+  "semantic": {
+    "not_enabled": true,
+    "status": "route not enabled (M3)",
+    "queries": 70
+  },
+  "synthetic_fuzzy": {
+    "paths": 300000,
+    "runs_per_query": 20,
+    "per_query": [
+      {
+        "query": "wrker_processes",
+        "n": 20,
+        "mean_ms": 19.40797495,
+        "p50_ms": 18.8662295,
+        "p95_ms": 23.7427473
+      },
+      {
+        "query": "backup",
+        "n": 20,
+        "mean_ms": 19.13518125,
+        "p50_ms": 18.678396,
+        "p95_ms": 23.994741349999998
+      },
+      {
+        "query": "config.\"corpus/app-3/project-0042",
+        "n": 20,
+        "mean_ms": 0.0203042,
+        "p50_ms": 0.0191045,
+        "p95_ms": 0.02085210000000002
+      }
+    ],
+    "aggregate": {
+      "n": 60,
+      "mean_ms": 12.854486800000007,
+      "p50_ms": 17.585083,
+      "p95_ms": 23.528699349999997
+    }
+  },
+  "lexical_latency": {
+    "source": "forced lexical over the 80 lexical-subset queries (fixture corpus)",
+    "n": 80,
+    "mean_ms": 1.2498677500000004,
+    "p50_ms": 0.9752494999999999,
+    "p95_ms": 2.4400457999999996
+  },
+  "p8": {
+    "armed": true,
+    "secrets_checked": 5,
+    "secret_nodes": 15,
+    "dictionary_paths_only": true,
+    "stored_documents_checked": 807,
+    "raw_index_files_checked": 24,
+    "planted_secret_nodes": 7,
+    "planted_embedded_nodes": 1,
+    "leaks": [],
+    "failed_checks": [],
+    "notes": [],
+    "ok": true
+  },
+  "gates": [
+    {
+      "name": "fuzzy.recall@10",
+      "measured": 0.9,
+      "target": "≥ 0.95",
+      "passed": false
+    },
+    {
+      "name": "fuzzy.recall@5",
+      "measured": 0.9,
+      "target": "≥ 0.85",
+      "passed": true
+    },
+    {
+      "name": "fuzzy.mrr",
+      "measured": 0.9,
+      "target": "≥ 0.65",
+      "passed": true
+    },
+    {
+      "name": "lexical.recall@10",
+      "measured": 0.975,
+      "target": "≥ 0.90",
+      "passed": true
+    },
+    {
+      "name": "lexical.recall@5",
+      "measured": 0.9625,
+      "target": "≥ 0.80",
+      "passed": true
+    },
+    {
+      "name": "lexical.mrr",
+      "measured": 0.9364583333333332,
+      "target": "≥ 0.60",
+      "passed": true
+    },
+    {
+      "name": "fuzzy.latency_p50_ms@300k",
+      "measured": 17.585083,
+      "target": "≤ 5.0 ms",
+      "passed": false
+    },
+    {
+      "name": "fuzzy.latency_p95_ms@300k",
+      "measured": 23.528699349999997,
+      "target": "≤ 15.0 ms",
+      "passed": false
+    },
+    {
+      "name": "lexical.latency_p50_ms",
+      "measured": 0.9752494999999999,
+      "target": "≤ 15.0 ms",
+      "passed": true
+    },
+    {
+      "name": "lexical.latency_p95_ms",
+      "measured": 2.4400457999999996,
+      "target": "≤ 40.0 ms",
+      "passed": true
+    },
+    {
+      "name": "p8.index_and_cards",
+      "measured": 1.0,
+      "target": "PASS (no planted secret in index/dictionary/cards)",
+      "passed": true
+    }
+  ],
+  "gates_passed": false,
+  "limit": 10
+}

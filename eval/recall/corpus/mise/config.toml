@@ -1,0 +1,38 @@
+# mise (runtime version manager) configuration for the recall fixture corpus.
+experimental = true
+not_found_auto_install = true
+auto_install = true
+quiet = false
+verbose = false
+jobs = 8
+raw = true
+yes = false
+asdf_compat = false
+color = true
+
+[settings]
+activate_aggressive = false
+auto_install_disable_tools = ["node"]
+disable_tools = ["ruby"]
+legacy_version_file = true
+not_found_auto_install = true
+status_show_env = true
+
+[tools]
+node = "22"
+python = "3.12"
+rust = "1.101"
+go = "1.23"
+jq = "1.7"
+
+[env]
+_.file = ".env"
+EDITOR = "nvim"
+PROJECT_ROOT = "."
+
+[tasks]
+build = "cargo build --workspace"
+test = "cargo test --workspace"
+lint = "cargo clippy --all-targets -- -D warnings"
+fmt = "cargo fmt --all"
+ci = ["lint", "test"]

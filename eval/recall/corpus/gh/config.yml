@@ -1,0 +1,16 @@
+# GitHub CLI configuration (YAML is not one of the M2 adapters; kept for corpus realism).
+version: "1"
+git_protocol: https
+editor: nvim
+prompt: enabled
+prefer_editor_prompt: enabled
+pager: less
+http_unix_socket: ""
+aliases:
+  co: pr checkout
+  pv: pr view --web
+  iss: issue list --assignee "@me"
+  rv: repo view --web
+spinner:
+  enabled: true
+  color: cyan

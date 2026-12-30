@@ -1,0 +1,28 @@
+# AWS CLI profiles for the recall fixture corpus.
+[default]
+region = "eu-central-1"
+output = "json"
+cli_pager = "less"
+
+[profile.dev]
+region = "eu-central-1"
+output = "json"
+cli_pager = "less"
+source_profile = "default"
+
+[profile.staging]
+region = "eu-west-1"
+output = "yaml"
+cli_pager = ""
+source_profile = "default"
+
+[profile.prod]
+region = "us-east-1"
+output = "json"
+cli_pager = "less"
+source_profile = "default"
+
+[sso-session.company]
+sso_start_url = "https://company.awsapps.example.test/start"
+sso_region = "eu-central-1"
+sso_registration_scopes = "sso:account:access"

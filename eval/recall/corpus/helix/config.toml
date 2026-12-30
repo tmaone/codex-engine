@@ -1,0 +1,55 @@
+# Helix editor configuration for the recall fixture corpus.
+theme = "catppuccin_mocha"
+modeline = true
+color-modes = true
+cursorline = true
+true-color = true
+auto-pairs = true
+auto-completion = true
+bufferline = "multiple"
+indent-guides.render = true
+indent-guides.character = "│"
+indent-guides.skip-levels = 1
+
+[editor]
+line-number = "relative"
+rulers = [80, 100, 120]
+scrolloff = 8
+mouse = true
+default-line-ending = "lf"
+insert-final-newline = true
+statusline.mode.normal = "NOR"
+statusline.mode.insert = "INS"
+statusline.left = ["mode", "spinner", "file-name"]
+statusline.right = ["position", "file-encoding", "file-type"]
+whitespace.render = "all"
+whitespace.characters.tab = "→"
+indent-guides.render = true
+
+[editor.cursor-shape]
+insert = "bar"
+normal = "block"
+select = "underline"
+
+[editor.lsp]
+display-inlay-hints = true
+display-signature-help = true
+
+[editor.soft-wrap]
+enable = false
+max-wrap = 20
+max-indent-retain = 40
+
+[editor.file-picker]
+hidden = false
+follow-symlinks = false
+
+[keys.normal]
+space.f = "file_picker"
+space.b = "buffer_picker"
+space.g = "global_search"
+C-s = ":w"
+C-q = ":q"
+
+[keys.insert]
+j.k = "normal_mode"

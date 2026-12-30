@@ -1,0 +1,43 @@
+# EditorConfig-style formatter defaults stored as TOML for the recall corpus.
+[format]
+line-ending = "lf"
+insert-final-newline = true
+trim-trailing-whitespace = true
+tab-width = 4
+indent-size = 2
+indent-style = "space"
+max-line-length = 100
+
+[apply]
+encoding = "utf8"
+bom = false
+end-of-line = "lf"
+trim-trailing-whitespace = true
+
+[languages.rust]
+indent-size = 4
+tab-width = 4
+max-line-length = 100
+edition = "2021"
+imports-granularity = "item"
+
+[languages.python]
+indent-size = 4
+max-line-length = 88
+quote-style = "double"
+docstring-code-format = true
+
+[languages.markdown]
+trim-trailing-whitespace = false
+max-line-length = 80
+wrap = "preserve"
+bullet = "-"
+
+[languages.toml]
+indent-size = 2
+max-line-length = 100
+array-auto-expand = true
+
+[languages.json]
+indent-size = 2
+trailing-commas = false

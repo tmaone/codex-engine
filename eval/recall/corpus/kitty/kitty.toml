@@ -1,0 +1,61 @@
+# kitty terminal configuration for the recall fixture corpus.
+font_family = "JetBrains Mono"
+bold_font = "auto"
+italic_font = "auto"
+bold_italic_font = "auto"
+font_size = 13
+cursor_shape = "beam"
+cursor_blink_interval = 0.5
+cursor_stop_blinking_after = 15
+scrollback_lines = 10000
+wheel_scroll_multiplier = 5
+scrollbar = "scrolled"
+mouse_hide_wait = 3
+enable_audio_bell = false
+window_alert_on_bell = false
+remember_window_size = true
+initial_window_width = 1200
+initial_window_height = 800
+confirm_os_window_close = 0
+
+[font_features]
+calt = 0
+
+[background]
+opacity = 0.96
+blur_radius = 12
+remote_blur = true
+
+[foreground]
+color = "#cdd6f4"
+
+[cursor]
+text_color = "#1e1e2e"
+cursor = "#f5e0dc"
+
+[selection]
+foreground = "#1e1e2e"
+background = "#f5e0dc"
+
+[colors]
+background = "#1e1e2e"
+foreground = "#cdd6f4"
+cursor = "#f5e0dc"
+selection_background = "#f5e0dc"
+selection_foreground = "#1e1e2e"
+url_color = "#89b4fa"
+active_border_color = "#89b4fa"
+inactive_border_color = "#45475a"
+color0 = "#45475a"
+color1 = "#f38ba8"
+color2 = "#a6e3a1"
+color3 = "#f9e2af"
+color4 = "#89b4fa"
+color5 = "#f5c2e7"
+
+[shell]
+enable_audio_bell = false
+
+[environment]
+EDITOR = "nvim"
+PAGER = "less"

@@ -1,0 +1,30 @@
+# bat (syntax-aware pager) theme and style settings.
+theme = "Catppuccin Mocha"
+style = "plain"
+pager = "less"
+paging = "auto"
+map-syntax = "*.toml:TOML"
+italic-text = "always"
+decorations = "never"
+color = "auto"
+wrap = "never"
+line-range = ":"
+theme-dark = "Catppuccin Mocha"
+theme-light = "Catppuccin Latte"
+tabs = 2
+
+[file]
+show-all = false
+show-nonprintable = false
+show-line-numbers = false
+show-file-header = false
+show-grid = false
+show-rule = false
+show-diff-context = true
+
+[term]
+width = "auto"
+width-auto = true
+
+[features]
+default = ["git", "syntax"]

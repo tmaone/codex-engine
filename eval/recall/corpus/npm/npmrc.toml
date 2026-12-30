@@ -1,0 +1,35 @@
+# npm client defaults stored as TOML for the recall corpus.
+[registry]
+registry = "https://registry.npmjs.org/"
+scope = "@fixture"
+strict-ssl = true
+fetch-retries = 3
+fetch-retry-mintimeout = 10000
+fetch-retry-maxtimeout = 60000
+fetch-timeout = 300000
+maxsockets = 15
+proxy = ""
+https-proxy = ""
+user-agent = "npm/10 fixture"
+
+[behavior]
+save-exact = true
+save-prefix = "~"
+engine-strict = true
+fund = false
+audit = true
+progress = true
+loglevel = "notice"
+update-notifier = true
+global-style = false
+
+[paths]
+prefix = "~/.local"
+cache = "~/.cache/npm"
+tmp = "/tmp/npm"
+init-module = "~/.npm-init.js"
+
+[workspaces]
+prefer-offline = true
+prefer-online = false
+omit = "optional"
