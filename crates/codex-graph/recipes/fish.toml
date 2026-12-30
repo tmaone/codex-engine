@@ -1,0 +1,14 @@
+# Shipped component recipe: fish (§7.9; M2.5-DoR D2/D6).
+# Recipe data, not code: paths are expanded by the comp builder ({prefix} = the brew/nix prefix
+# on this host; ~ = the user's home; ~/.config etc. honour XDG_CONFIG_HOME/XDG_CACHE_HOME/
+# XDG_DATA_HOME/XDG_STATE_HOME when absolute).
+
+[comp.fish]
+bins = ["fish"]
+config_dirs = ["~/.config/fish", "/etc/fish", "{prefix}/etc/fish"]
+functions = ["~/.config/fish/functions", "{prefix}/share/fish/functions"]
+completions = ["~/.config/fish/completions", "{prefix}/share/fish/completions"]
+cache = "~/.cache/fish"
+state = "~/.local/share/fish"
+env = ["FISH_CONFIG"]
+man = ["man1/fish.1"]

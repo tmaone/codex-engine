@@ -198,3 +198,136 @@ fn env_path_layers_json_has_the_host_layer_stack_and_sources() {
         "/bin\n/usr/bin\n"
     );
 }
+
+#[test]
+fn comp_fish_get_tree_and_membership_work_through_existing_verbs() {
+    use std::os::unix::fs::PermissionsExt;
+
+    let fixture = Fixture::new();
+    let functions = fixture.home.join(".config/fish/functions");
+    let completions = fixture.home.join(".config/fish/completions");
+    for dir in [
+        functions.clone(),
+        completions,
+        fixture.home.join(".cache/fish"),
+        fixture.home.join(".local/share/fish"),
+        fixture.home.join("bin"),
+    ] {
+        std::fs::create_dir_all(&dir).expect("fixture dir");
+    }
+    let greet = functions.join("greet.fish");
+    std::fs::write(&greet, "function greet\n    echo hi\nend\n").expect("function");
+    let fish_bin = fixture.home.join("bin/fish");
+    std::fs::write(&fish_bin, "#!/bin/sh\n").expect("bin");
+    let mut permissions = std::fs::metadata(&fish_bin).expect("meta").permissions();
+    permissions.set_mode(0o755);
+    std::fs::set_permissions(&fish_bin, permissions).expect("chmod");
+    let path = format!("{}:/bin:/usr/bin", fixture.home.join("bin").display());
+    let run = |args: &[&str]| -> Output {
+        Command::new(bin())
+            .args(args)
+            .env_clear()
+            .env("PATH", &path)
+            .env("HOME", &fixture.home)
+            .env("PWD", &fixture.home)
+            .output()
+            .expect("run codex")
+    };
+
+    let out = expect_ok(run(&["get", "comp.fish", "--json"]));
+    let parsed = json_of(&out);
+    assert_eq!(parsed["cell"], "comp.fish");
+    assert_eq!(parsed["kind"], "directory");
+    assert_eq!(
+        json_of(&expect_ok(run(&["get", "comp.fish@component", "--json",])))["facets"]["component"]
+            [0],
+        "comp.fish"
+    );
+    assert_eq!(
+        json_of(&expect_ok(run(&[
+            "get",
+            "comp.fish@component_src",
+            "--json",
+        ])))["facets"]["component_src"],
+        "recipe"
+    );
+    let summary = parsed["facets"]["value"]
+        .as_object()
+        .expect("comp.fish summary map");
+    for (surface, kind) in [
+        ("config", "config"),
+        ("functions", "functions"),
+        ("completions", "completions"),
+        ("cache", "cache"),
+        ("state", "state"),
+    ] {
+        assert_eq!(summary[surface]["surface_kind"], kind, "{surface}");
+        assert_eq!(summary[surface]["source"], "recipe", "{surface}");
+    }
+    assert_eq!(
+        expect_ok(run(&["get", "comp.fish.functions"])),
+        format!("{}\n", greet.display())
+    );
+    let member = json_of(&expect_ok(run(&[
+        "get",
+        "comp.fish.functions.greet",
+        "--json",
+    ])));
+    assert_eq!(member["value"]["$path"], greet.display().to_string());
+    assert_eq!(
+        json_of(&expect_ok(run(&[
+            "get",
+            "comp.fish.functions.greet@component",
+            "--json",
+        ])))["facets"]["component"][0],
+        "comp.fish"
+    );
+    assert_eq!(
+        json_of(&expect_ok(run(&[
+            "get",
+            "comp.fish.functions.greet@component_src",
+            "--json",
+        ])))["facets"]["component_src"],
+        "recipe"
+    );
+
+    let layers_json = json_of(&expect_ok(run(&[
+        "get",
+        "comp.fish.config@layers",
+        "--json",
+    ])));
+    let layers = layers_json["facets"]["layers"]
+        .as_array()
+        .expect("facets.layers array");
+    let user = layers
+        .iter()
+        .find(|entry| entry["layer"] == "user")
+        .expect("user config layer");
+    assert_eq!(
+        user["source"],
+        fixture.home.join(".config/fish").display().to_string()
+    );
+    assert_eq!(user["shadowed"], false);
+    assert_eq!(
+        json_of(&expect_ok(run(&[
+            "get",
+            "comp.fish.config@layer",
+            "--json",
+        ])))["facets"]["layer"],
+        "user"
+    );
+
+    let tree = expect_ok(run(&["tree", "comp.fish"]));
+    assert!(tree.contains("comp.fish"), "{tree}");
+    assert!(tree.contains("functions"), "{tree}");
+    assert!(tree.contains("config"), "{tree}");
+
+    let bin_component = json_of(&expect_ok(run(&["get", "bin.fish@component", "--json"])));
+    assert_eq!(bin_component["facets"]["component"][0], "comp.fish");
+    let bin_src = json_of(&expect_ok(run(&[
+        "get",
+        "bin.fish@component_src",
+        "--json",
+    ])));
+    assert_eq!(bin_src["facets"]["component_src"], "recipe");
+}

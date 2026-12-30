@@ -1,0 +1,8 @@
+# Shipped component recipe: eza (the second component; §7.9; M2.5-DoR D2/D6).
+# No config field is declared: if a convention root exists (~/.config/eza) it is found as
+# @component_src = "convention" (recorded in the T134 RESULT).
+
+[comp.eza]
+bins = ["eza"]
+cache = "~/.cache/eza"
+man = ["man1/eza.1"]

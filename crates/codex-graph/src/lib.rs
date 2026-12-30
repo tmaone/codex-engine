@@ -52,6 +52,7 @@
 #![deny(missing_docs)]
 
 pub mod bin;
+pub mod comp;
 pub mod env;
 pub mod fs;
 pub mod graph;
@@ -62,6 +63,10 @@ pub mod resolver;
 pub mod shell;
 
 pub use bin::BinResolver;
+pub use comp::{
+    CompResolver, ComponentSource, Membership, MembershipIndex, Recipe, Recipes, SurfaceKind,
+    user_recipe_dir,
+};
 pub use env::EnvResolver;
 pub use fs::FsResolver;
 pub use graph::{Graph, KNOWN_DOMAINS, PROVIDED_DOMAINS};

@@ -2,10 +2,12 @@
 //! epoch counter (§7.5, §7.12, §9.2 rule 1; R1, R14).
 
 use std::collections::BTreeMap;
+use std::path::PathBuf;
 
 use codex_proto::{Cell, CellPath, CodexError, DataValue, Epoch, EpochClock, Facet, FacetMap};
 
 use crate::bin::BinResolver;
+use crate::comp::{CompResolver, MembershipIndex};
 use crate::env::EnvResolver;
 use crate::fs::FsResolver;
 use crate::host::Host;
@@ -36,8 +38,9 @@ pub const KNOWN_DOMAINS: [&str; 16] = [
     "user",
 ];
 
-/// The domains `Graph::host()` provides a resolver for (M0 plus the M2.5 `shell` domain).
-pub const PROVIDED_DOMAINS: [&str; 4] = ["env", "fs", "bin", "shell"];
+/// The domains `Graph::host()` provides a resolver for (M0 plus the M2.5 `shell` and `comp`
+/// domains).
+pub const PROVIDED_DOMAINS: [&str; 5] = ["env", "fs", "bin", "shell", "comp"];
 
 /// The graph: one [`Mount`] per registered domain and the [`EpochClock`] every cell is stamped
 /// with.
@@ -45,6 +48,8 @@ pub const PROVIDED_DOMAINS: [&str; 4] = ["env", "fs", "bin", "shell"];
 pub struct Graph {
     mounts: BTreeMap<String, Mount>,
     clock: EpochClock,
+    membership: MembershipIndex,
+    home: Option<PathBuf>,
 }
 
 impl Default for Graph {
@@ -59,34 +64,46 @@ impl Graph {
         Self {
             mounts: BTreeMap::new(),
             clock: EpochClock::new(),
+            membership: MembershipIndex::default(),
+            home: None,
         }
     }
 
-    /// The graph of this machine: `env`, `fs`, `bin` and `shell` resolved from the process and
-    /// the host; every other registered domain mounted absent (R1).
+    /// The graph of this machine: `env`, `fs`, `bin`, `shell` and `comp` resolved from the
+    /// process and the host; every other registered domain mounted absent (R1).
     pub fn host() -> Self {
         Self::with_host(Host::process())
     }
 
     /// The graph built from an injected [`Host`] snapshot (hermetic tests and a caller holding
     /// its own host facts): `env` (with PATH layers), `fs` over `host.home`, `bin` over
-    /// `host.env.PATH`, and `shell`; every other registered domain mounted absent (R1).
+    /// `host.env.PATH`, `shell` and `comp`; every other registered domain mounted absent (R1).
     pub fn with_host(host: Host) -> Self {
         let mut graph = Self::new();
         let path_var = host.var("PATH").unwrap_or_default().to_string();
         let home = host.home.clone();
         let env = EnvResolver::from_host(&host);
-        let shell = ShellResolver::new(host);
+        let shell = ShellResolver::new(host.clone());
+        let comp = CompResolver::from_host(&host);
+        graph.membership = comp.membership().clone();
+        graph.home = Some(home.clone());
         graph.mount(Box::new(env));
         graph.mount(Box::new(FsResolver::new(home)));
         graph.mount(Box::new(BinResolver::from_path_var(&path_var)));
         graph.mount(Box::new(shell));
+        graph.mount(Box::new(comp));
         for domain in KNOWN_DOMAINS {
             if !PROVIDED_DOMAINS.contains(&domain) {
                 graph.mount_absent(domain);
             }
         }
         graph
+    }
+
+    /// The component membership index used to annotate member cells (`@component`,
+    /// `@component_src`; §7.9).
+    pub fn component_membership(&self) -> &MembershipIndex {
+        &self.membership
     }
 
     /// Mount a domain with a provider; the domain name is the resolver's own. Replaces any
@@ -140,6 +157,7 @@ impl Graph {
             None => absent_cell(path),
         };
         self.stamp(&mut cell);
+        self.annotate_cell(&mut cell);
         Ok(cell)
     }
 
@@ -163,6 +181,7 @@ impl Graph {
         let mut cells = resolver.children(path)?;
         for cell in &mut cells {
             self.stamp(cell);
+            self.annotate_cell(cell);
         }
         Ok(cells)
     }
@@ -178,8 +197,15 @@ impl Graph {
             Some(resolver) => resolver.facets(path, wanted)?,
             None => absent_cell(path).facets,
         };
+        let value = facets.value(Facet::Value).cloned();
+        self.membership
+            .apply_facets(path, value.as_ref(), &mut facets, self.home.as_deref());
         facets.set(Facet::Epoch, DataValue::Int(self.epoch_int()));
         Ok(facets)
+    }
+
+    fn annotate_cell(&self, cell: &mut Cell) {
+        self.membership.apply_cell(cell, self.home.as_deref());
     }
 
     fn epoch_int(&self) -> i64 {
@@ -286,7 +312,7 @@ mod tests {
     }
 
     #[test]
-    fn host_graph_mounts_sixteen_domains_four_with_providers() {
+    fn host_graph_mounts_sixteen_domains_five_with_providers() {
         let graph = Graph::host();
         let domains: Vec<&str> = graph.domains().collect();
         assert_eq!(domains.len(), KNOWN_DOMAINS.len());

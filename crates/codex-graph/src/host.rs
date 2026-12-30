@@ -99,6 +99,11 @@ pub struct Host {
     /// The user fish config path (`$XDG_CONFIG_HOME/fish/config.fish` or
     /// `$HOME/.config/fish/config.fish`); the resolver checks whether it exists.
     pub fish_config: Option<PathBuf>,
+    /// The package prefix recipes expand `{prefix}` against: the Homebrew/Nix prefix on this
+    /// host when present (`/opt/homebrew`, `/usr/local` with a brew Cellar,
+    /// `/home/linuxbrew/.linuxbrew`, `/nix/var/nix/profiles/default`), else `None` (the comp
+    /// builder skips `{prefix}` entries with a recorded reason).
+    pub prefix: Option<PathBuf>,
 }
 
 impl Host {
@@ -120,6 +125,7 @@ impl Host {
             admin_paths: Vec::new(),
             package_paths: Vec::new(),
             fish_config: None,
+            prefix: None,
         }
     }
 
@@ -169,6 +175,7 @@ impl Host {
         };
         let package_paths = detect_package_paths();
         let fish_config = Some(fish_config_path(&home, &env));
+        let prefix = detect_prefix();
         Self {
             platform,
             home,
@@ -181,6 +188,7 @@ impl Host {
             admin_paths,
             package_paths,
             fish_config,
+            prefix,
         }
     }
 
@@ -252,10 +260,32 @@ impl Host {
         self
     }
 
+    /// Set the package prefix used for `{prefix}` in component recipes.
+    pub fn with_prefix(mut self, prefix: impl Into<PathBuf>) -> Self {
+        self.prefix = Some(prefix.into());
+        self
+    }
+
     /// The value of one environment variable in the snapshot.
     pub fn var(&self, name: &str) -> Option<&str> {
         self.env.get(name).map(String::as_str)
     }
+}
+
+/// Detect the Homebrew/Nix prefix on the host; `None` when no brew/nix prefix is present.
+fn detect_prefix() -> Option<PathBuf> {
+    for candidate in ["/opt/homebrew", "/home/linuxbrew/.linuxbrew"] {
+        if Path::new(candidate).is_dir() {
+            return Some(PathBuf::from(candidate));
+        }
+    }
+    if Path::new("/usr/local/Cellar").is_dir() || Path::new("/usr/local/Homebrew").is_dir() {
+        return Some(PathBuf::from("/usr/local"));
+    }
+    if Path::new("/nix/var/nix/profiles/default").is_dir() {
+        return Some(PathBuf::from("/nix/var/nix/profiles/default"));
+    }
+    None
 }
 
 /// The fish config path for `home`/`env`, honouring an absolute `XDG_CONFIG_HOME`.
