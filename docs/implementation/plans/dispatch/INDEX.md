@@ -152,3 +152,9 @@ DoR written 2026-12-30 (D1–D7, T142–T146). **Dispatch held**: needs the GPU 
 ## Lease-window milestones after M8.0 (owner-ratified order, 2026-12-30)
 
 **M6 → M8.5 → M6.5 → M6.7 → M7.5 → M5 → M9.0** (no GPU, no extraction text), then — the lease having progressed considerably — **M3 → M3.5**. The TUI family (M5.5–M5.9) and the TUI slices of M5/M8.5 are out of this window, scheduled after M3/M3.5. Rationale and per-milestone notes: `plans/NEXT-STEPS.md` § Lease-window schedule. DoRs are written when each milestone is ordered.
+
+## M6.5 — Intent compiler (v0.7)
+
+| order | title | milestone | status | commit | kanban |
+|---|---|---|---|---|---|
+| [ORD-152](ORD-152-T156-m65-intent-compiler.md) | T156 — intent parser + grounding dictionary, capability registry + ensure, typed plan + dry-run + undo, verification + report, `intent.plan/run` agent surface, `txn.<id>` record, licence policy | M6.5 | **dispatched → development** | — | `t_9bd9d5b9` |
