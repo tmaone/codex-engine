@@ -33,7 +33,9 @@ impl EnvSource {
 
     /// Build from the current process environment (sorted by key).
     pub fn from_current_env() -> Self {
-        let entries: Vec<(String, String)> = std::env::vars().collect();
+        let entries: Vec<(String, String)> = std::env::vars()
+            .filter(|(key, _)| !codex_proto::is_runtime_env_key(key))
+            .collect();
         Self { entries }
     }
 }

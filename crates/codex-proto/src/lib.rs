@@ -71,6 +71,7 @@
 #![deny(missing_docs)]
 
 pub mod cell;
+pub mod env;
 pub mod envelope;
 pub mod epoch;
 pub mod error;
@@ -81,6 +82,7 @@ pub mod span;
 pub mod value;
 
 pub use cell::{Cell, CellKind};
+pub use env::is_runtime_env_key;
 pub use envelope::{Envelope, Failure, Success};
 pub use epoch::{Epoch, EpochClock};
 pub use error::{CodexError, ContractErrorClass, ErrorCode, ErrorPayload, NodeError, ParseError};

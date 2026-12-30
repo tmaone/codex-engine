@@ -236,6 +236,7 @@ fn collect_host_nodes() -> Vec<IndexNode> {
                 _ => None,
             },
         )
+        .filter(|(key, _)| !codex_proto::is_runtime_env_key(key))
         .collect();
     pairs.sort_by(|a, b| a.0.cmp(&b.0));
     pairs.truncate(HOST_ENV_MAX);

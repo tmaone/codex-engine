@@ -205,10 +205,22 @@ fn search_results_include_explanation() {
 }
 
 #[test]
-fn default_manager_detects_macos_as_brew() {
+fn default_manager_matches_the_platform() {
     let default = DefaultManager::detect();
-    // On this macOS host, should detect brew
-    assert_eq!(default, DefaultManager::Brew);
+    if cfg!(target_os = "macos") {
+        assert_eq!(default, DefaultManager::Brew);
+    } else if cfg!(target_os = "linux") {
+        assert!(
+            matches!(
+                default,
+                DefaultManager::Apt
+                    | DefaultManager::Arch
+                    | DefaultManager::Alpine
+                    | DefaultManager::Nix
+            ),
+            "linux default must be a linux manager, got {default:?}"
+        );
+    }
 }
 
 #[test]
@@ -216,8 +228,17 @@ fn default_manager_cell_shows_availability() {
     let dir = tempfile::tempdir().expect("tempdir");
     let store = Store::at(dir.path());
     let cell = DefaultManagerCell::from_store(&store);
-    assert_eq!(cell.manager, "brew");
-    assert!(cell.available); // seed has brew records
+    // The cell reports whatever the platform detects; availability follows the store's
+    // catalogues (the seed carries brew records, so the field is the manager's own state).
+    assert_eq!(
+        cell.manager,
+        DefaultManager::detect().as_manager().to_string()
+    );
+    assert!(!cell.label.is_empty());
+    let has_catalogue = store
+        .catalogue(DefaultManager::detect().as_manager())
+        .is_ok();
+    assert_eq!(cell.available, has_catalogue);
 }
 
 #[test]

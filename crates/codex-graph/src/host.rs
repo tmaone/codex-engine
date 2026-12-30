@@ -143,6 +143,7 @@ impl Host {
                     value.to_string_lossy().into_owned(),
                 )
             })
+            .filter(|(key, _)| !codex_proto::is_runtime_env_key(key))
             .collect();
         let home = env
             .get("HOME")
