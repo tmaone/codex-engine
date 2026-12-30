@@ -46,3 +46,58 @@ Env: host macOS arm64, cargo 1.101; repo `main` at `f9278f3` (T117) — 551 test
 ubuntu + macOS + docs.
 
 ## ACK
+
+Accepted and implemented on branch `main` (development session, sequential). Persona: Principal
+Rust Architect (release bench example, script hygiene) + Principal Data Scientist (N, warm-up,
+percentiles, load caveat, baseline honesty).
+
+## RESULT
+
+Implemented T118: `crates/codex-lang/examples/m15_bench.rs` (release in-process harness, no new
+dependency), `benches/m15_bench.sh`, `benches/m15_prep.sh`, `benches/M1.5.md`, and raw results
+`benches/results/m15-macos-{inproc.json,cli-tiny.json,cli-exit-write.json,meta.txt,time-exit.txt}`.
+`tests/M1.5-EXIT.md` T118 row updated, plus the state line/honest-gap/verdict references that
+still said "T118 pending" (otherwise contradictory); no other T117 evidence changed. No new crate
+dependency, no `unsafe`, no behaviour change to existing commands.
+
+### Numbers (macOS arm64 host, Apple M1, 8 CPUs, macOS 27.3.1, rustc 1.101.0, release)
+
+Host load average during the run: `8.45 7.67 7.48` (8 CPUs; other work on the host — p95/p99 are
+noisy and this is recorded as a limit). Raw numbers are in `benches/results/m15-macos-*.json`.
+
+- **In-process** (`m15_bench examples/m15-exit.codex --iterations 100`, 10 warm-up, fake host
+  returning the six-file `ls -l` listing and accepting `write_cell`; parse+evaluate includes the
+  parse in each timestamp): parse-only **57.83 µs p50** (p95 132.97, p99 147.14, max 165.42);
+  parse+evaluate **463.88 µs p50** (p95 524.71, p99 595.46, max 641.38).
+- **CLI spawn floor** (`codex run <one-line 1+1>`, hyperfine 30 runs / 5 warm-up, fresh process,
+  warm page cache): **2.82 ms p50** (p95 3.45, p99 3.53, min 2.61, max 3.55), median peak RSS
+  2.9 MiB. Parse+evaluate is ~0.5 ms of it; process start + clap + print dominates.
+- **Exit script end-to-end** (`codex run examples/m15-exit.codex <listing>`, same hyperfine
+  settings, `m15_prep.sh` restoring the fish config and deleting `$CODEX_STATE_DIR` before every
+  sample, **write included**): **65.06 ms p50** (p95 77.19, p99 82.73, min 53.36, max 84.03),
+  median peak RSS 5.7 MiB (`/usr/bin/time -l` one-sample peak 5 963 776 B).
+- **Optional**: evaluator step rate 800 009 steps in 20.28 ms = **39 454 419 steps/s**; release
+  `codex` binary **5 777 888 B** (5.51 MiB).
+- **`--dry-run` exit script not usable as a no-write row**: `codex run --dry-run
+  examples/m15-exit.codex <listing>` prints the `bin.ls` plan line then exits 1 with
+  `E_NOT_FOUND: last of an empty list` at `17:15` because T115's dry-run host returns an empty
+  placeholder for external calls. The CLI exit row therefore measures the real script with its
+  durable write included, not a dry-run variant; recorded in `benches/M1.5.md` and the T118 row.
+
+### Method / limits
+
+M1 pattern preserved: hyperfine `--runs 30 --warmup 5 --style basic`, linear-interpolation
+percentiles via `benches/pcts.py` and `benches/m1_summary.py`, machine/load facts in
+`m15-macos-meta.txt`, prepare resets fixture/state per sample, first run/page-cache discarded by
+warm-up, no cache drop. In-process harness is compile-time release with a fake host (no spawn, no
+filesystem writes); CLI rows include process spawn; exit row includes the `ls` child and the
+durable fish commit (~41 ms p50 in M1, the dominant cost). No spec budget exists for M1.5: this is
+a baseline for M2/M3, measured on the host only (no Linux VM started). `m15_bench.sh` records
+binary path/bytes/profile; release build commands are in `benches/M1.5.md`.
+
+### Gates
+
+`cargo fmt --all -- --check` clean; `cargo clippy --workspace --all-targets -- -D warnings` clean
+(includes the new example); `cargo test --workspace` **551 passed, 0 failed** (unchanged from
+T117); `python3 tools/docs/check.py` only the known `Q01` baseline. Committed on `main`; push
+blocked by the unattended remote-write guard and reported to the user.

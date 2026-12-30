@@ -1,0 +1,1 @@
+{"script":"/Users/mds/codex-engine/examples/m15-exit.codex","iterations":100,"warmup":10,"parse_us":{"min":23.08,"p50":57.83,"p95":132.97,"p99":147.14,"max":165.42},"parse_eval_us":{"min":415.67,"p50":463.88,"p95":524.71,"p99":595.46,"max":641.38},"step_rate":{"steps":800009,"elapsed_ms":20.28,"steps_per_sec":39454419.0}}
