@@ -106,7 +106,9 @@ Next: M2 discovery and the graph (Annex D M2); SR-13 nix reader lands there; cod
 | [ORD-138](ORD-138-T138-daemon-run-supervision-segment.md) | T138 — `codex daemon run` supervision, status fields, daemon-segment renderer | M7.0 | **done — verified** (development) | `d25d963` | `t_767f79bc` ✓ |
 | [ORD-139](ORD-139-T139-upgrade-handoff.md) | T139 — upgrade handoff (prepare/drain/hand off/verify/rollback) under a running job | M7.0 | **done — verified** (development) | `3e88116` | `t_8a1a6659` ✓ |
 | [ORD-140](ORD-140-T140-session-resume-motion-tokens.md) | T140 — session resume across restart (journal cursor) + motion tokens + reduced mode | M7.0 | **done — verified** (development) | `1341302` | `t_2d4c0b21` ✓ |
-| [ORD-141](ORD-141-T141-m7-exit-live-checks.md) | T141 — motion tokens aligned to §21.19, live launchd + systemd VM checks, `tests/M7-EXIT.md` | M7.0 | **dispatched → development** | — | `t_e5e84548` |
+| [ORD-141](ORD-141-T141-m7-exit-live-checks.md) | T141 — motion tokens aligned to §21.19, live launchd + systemd VM checks, `tests/M7-EXIT.md` | M7.0 | **done — verified** (development) | `1f146e2` | `t_e5e84548` ✓ |
+
+**M7.0 closed 2026-12-30** — research sign-off `M7.0-RESULTS.md` (D276–D280); 790 tests; `tests/M7-EXIT.md`; live checks real launchd (macOS host) + systemd 259 (`codex-ubuntu-26.04`). Next: M3 (GPU held by cards-full, 988 remaining); M3-DoR to write; M5/M8.0 re-consideration asked of the owner.
 
 **M7.0 ordered 2026-12-30** (after M2.5); DoR `M7.0-DoR.md` (D1–D8); CPU-only; Linux checks on Lima `codex-ubuntu-26.04`.
 

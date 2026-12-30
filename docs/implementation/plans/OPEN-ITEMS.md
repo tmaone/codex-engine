@@ -122,6 +122,16 @@ Everything else (CR-001/002/003/005/006) is closed (definition); R2B-001/R2B-002
 - **Switch tables** — top 30 binaries only; `rg`'s table is an authored seed help (no capture in the snapshot); a binary with no table keeps the untyped call path.
 - **`@help`** — first captured line only, not the full help body.
 
+## Carried from M7.0 (M7.0-RESULTS.md)
+
+- **M6 job ledger** replaces the `work`/session journal scaffolding seam (protocol stays).
+- **Supervisor-owned socket + SCM_RIGHTS handoff** (R137) — direct spawn today.
+- **`WatchdogSec` / `sd_notify`** (R135) absent.
+- **`--system` elevation** — `E_GRANT_DENIED` until M6.
+- **R139 self-update / package-manager shadowing** policy only; **`uninstall --purge`**; log rotation.
+- **R146/R147 TUI** — differential rendering, automatic reduced from `TERM=dumb`/`NO_COLOR`; `hold` token unused.
+- **OpenRC** print-only.
+
 ## Side sprint (deferred)
 
 - **Language-layer convergence** — see `SIDE-SPRINT-language-capture.md` (S1–S7: darwin capture, gentoo/nixos, upstream-only languages, package gaps, dev recapture, seed rebuild). Pending GPU/CPU headroom; VMs stopped.
