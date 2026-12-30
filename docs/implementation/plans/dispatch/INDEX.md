@@ -192,5 +192,5 @@ DoR written 2026-12-30 (D1–D7, T142–T146). **Dispatch held**: needs the GPU 
 | [ORD-156](ORD-156-T160-m90a-network-foundation.md) | T160 — M9.0-A foundation: Ed25519 identity, roster CRDT, pairing, DRISL + CID, op protocol, iroh transport, `node` domain + auto-mount, signed caps catalog, grants, audit | M9.0-A | **done — verified** (development) | `5d9712d` | `t_9daae1d1` ✓ |
 
 **M9.0-A closed 2026-12-30** — `M9.0-A-RESULTS.md` (D294); 991 tests; `tests/M9.0-A-EXIT.md`. Carried: iroh seam only (loopback TCP), 0600 key file (no Keychain/keyring), 10 of 34 ops served, `node.<alias>` caps+config only, `net remove`/`reauth` not exposed.
-| [ORD-157](ORD-157-T161-m90b-dispatch-model-shares.md) | T161 — M9.0-B: dispatch + namespace overlays + model serving (`MODEL_*`, `models.serve`), `codex-share` (manifests, blobs, BLAKE3 block delta, modes, conflicts, mirror) | M9.0-B | **dispatched → development** | — | `{{KANBAN2}}` |
+| [ORD-157](ORD-157-T161-m90b-dispatch-model-shares.md) | T161 — M9.0-B: dispatch + namespace overlays + model serving (`MODEL_*`, `models.serve`), `codex-share` (manifests, blobs, BLAKE3 block delta, modes, conflicts, mirror) | M9.0-B | **dispatched → development** | — | `t_a0a33944` |
 | T162 | M9.0-C — mounts (FUSE/FSKit), workspace sets (`codex home attach`), libp2p federation, full acceptance | M9.0-C | to be written | — | — |
