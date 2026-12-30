@@ -1,6 +1,6 @@
 # Codex Engine — Specification
 
-*The pristine current specification (consolidated 2026-12-30 from v3.13, SR-11 and SR-12). Provenance for every
+*The pristine current specification (consolidated 2026-12-30 from v3.13, SR-11, SR-12 and SR-13). Provenance for every
 decision lives in the records (`docs/implementation/records/`) and the archival editions live in
 `docs/archive/1-specification/`.*
 
@@ -1083,7 +1083,7 @@ is extended per domain without touching the write contract. Capability flags mat
 | XML | own (or `roxmltree` for read, span map for write) | read; write refused | n/a | element | generic XML is not a config format we can edit safely; read only, with spans for `@source` |
 | dotenv | own | yes | yes | key | — |
 | registry (env) | — | n/a | n/a | — | `env.PATH` is a view of the process env of the *daemon*, see §9.6 |
-| nix expressions | tree-sitter-nix | **never** | — | — | source files are the user's; the store is immutable (V33) |
+| nix expressions | tree-sitter-nix 0.3.0 (ABI 15, MIT, SR-13) | **never** | — | — | read-only reader tier (`Caps { writable: false }`): flakes, home-manager, NixOS, nix-darwin sources for `@source`, cards, chunking; the store is immutable (V33); changes route through nix tooling |
 | unknown text | — | refused | — | — | `Opaque`, with `@desc` naming the magic bytes |
 
 ### 7.4 Facets
@@ -1156,6 +1156,14 @@ file through its adapter (V37 generalised).
 `/etc/paths.d/*`), `environment.d/*.conf` and, on macOS, `launchctl setenv` (a domain like
 `defaults`). They are separate cells: a write to a persistent file changes no live env until a
 new shell starts.
+
+**Nix hosts (SR-13).** Nix is a first-class host family spanning both kernel families: NixOS,
+macOS with **nix-darwin**, **home-manager** on either, and nix-managed configurations where nix is
+only a package manager. The surfaces are the existing ones — `pkg.nix.*` (profile elements, store
+paths, `pkg.nix.<attr>.meta/.outputs/.deps/.position`, §13.8), `bin` via nix profiles,
+`config."<file>.nix"` read-only views parsed by **tree-sitter-nix** (reader tier; `flake.lock` is
+JSON), and the §13.8 option knowledge (`pkg.nix.option.*`). No `.nix` file and nothing in
+`/nix/store` is ever written (V33); changes go through nix tooling.
 
 Note the deliberate split between `fs` and `config`: the same file is a byte stream in `fs` and a
 structure in `config`. `shell.fish.config.functions.greet` is a *view* over
@@ -3492,6 +3500,14 @@ Repology project id where it exists (342,072 projects, 5.25 M package records �
 55 % of Debian's, 31 % of Fedora's and 45 % of Alpine's packages are mapped, so the join is a
 hint, not a key). Docker is not needed to read the other indexes: the static index files are
 published; containers are only useful for *probing* a family's live behaviour.
+
+**The parser step is `tree-sitter-nix` (SR-13).** Nix sources — `flake.nix`, `default.nix`,
+`home.nix`, `configuration.nix`, `darwin-configuration.nix`, modules — are read-only structural
+reads (`Caps { writable: false }`, §7.3): spans for `@source`, option/module bodies for the
+config knowledge above, cards and chunking. `flake.lock` is JSON. The adopted grammar is
+`tree-sitter-nix` 0.3.0 (nix-community, MIT, ABI 15, `tree-sitter-language ^0.1`, compatible
+with the workspace `tree-sitter 0.27`); the store stays immutable (V33) and no `.nix` file is
+written.
 
 ### 13.9 Maintenance
 

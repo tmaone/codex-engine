@@ -845,3 +845,28 @@ files (`/etc/paths`, `/etc/paths.d/*`), `environment.d/*.conf`, `launchctl seten
 "Persistent environment surfaces" notes); record `SR-12`.
 
 ---
+
+## SR-13 — Nix across the board: nix-managed hosts and configurations first-class; adopt tree-sitter-nix (2026-12-30)
+
+**Status:** agreed
+
+**Owner's words (summary).** We will interface with, capture and process **nix-based hosts** and
+nix-based package-managed configurations/setups (this host and the nix-based Linux counterparts);
+support Nix in general across the board; adopt the latest tree-sitter for Nix and fold the request
+into the necessary places.
+
+**Research.** `nix-community/tree-sitter-nix`: MIT, 247 stars, active (pushed 2026-12-25),
+crates.io `tree-sitter-nix` 0.3.0 (ABI 15), runtime dep `tree-sitter-language ^0.1` only —
+drops into the workspace's `tree-sitter 0.27` beside `tree-sitter-fish 3.6.0`; `flake.lock` is
+JSON.
+
+**Ruling.** (1) Nix is a first-class host family across both kernel families: NixOS, nix-darwin
+on macOS, home-manager, nix-managed configs. (2) Adopt `tree-sitter-nix` 0.3.0 as a read-only
+structural reader (`Caps { writable: false }`) for `.nix` sources: spans, `@source`, cards, M2
+chunking, the §13.8 option parse step. (3) Write policy unchanged: never write `.nix` or the
+store (V33); changes route through nix tooling.
+
+**Fold.** §7.3 nix row (grammar version, reader tier); §7.5 "Nix hosts" note; §13.8 parser-step
+paragraph; record `SR-13`; front line SR-13.
+
+---

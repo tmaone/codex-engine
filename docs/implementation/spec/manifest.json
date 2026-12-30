@@ -449,8 +449,8 @@
    "file": "7.3-7-3-adapters-and-the-format.md",
    "kind": "sub",
    "lines": 50,
-   "bytes": 4514,
-   "sha256": "564babd1ee08716fb5adb336e1568231be7bfe55dabf6b3353a1b41323cbbe8b"
+   "bytes": 4679,
+   "sha256": "b657d27f8297a5a5cf3b87510433bf422cb197a35a3326054c3938cde39a6547"
   },
   {
    "addr": "7.4",
@@ -466,9 +466,9 @@
    "title": "7.5 Domains",
    "file": "7.5-7-5-domains.md",
    "kind": "sub",
-   "lines": 48,
-   "bytes": 4391,
-   "sha256": "f63fb28889ea02b0403c9e9f749b6604b04bfc85650011ff23ff0ad8c6976532"
+   "lines": 56,
+   "bytes": 5030,
+   "sha256": "778920171971f3c32ba143868a73a389ed951c505641eedc2d583722c721f5a1"
   },
   {
    "addr": "7.6",
@@ -1096,9 +1096,9 @@
    "title": "13.8 Nix as a declarative resource \u2014 and a capability we may offer",
    "file": "13.8-13-8-nix-as-a-declarative.md",
    "kind": "sub",
-   "lines": 93,
-   "bytes": 7912,
-   "sha256": "9ebfe67c7533313b2329a3ea2929d6d7fae93d565e78cc68c330d85edc3036c3"
+   "lines": 101,
+   "bytes": 8483,
+   "sha256": "ef54287fef6b08fdf125c3c4c14d1515414c2ab7e0d9df2b49604db5ad3a8d99"
   },
   {
    "addr": "13.9",
