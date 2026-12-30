@@ -243,7 +243,7 @@ fn stdio_malformed_request_is_handled_without_panicking() {
 }
 
 #[test]
-fn stdio_unknown_tool_call_is_a_tool_error() {
+fn stdio_unsupported_tool_call_is_a_tool_error() {
     let fixture = Fixture::new();
     let output = run_lines(
         &fixture,
@@ -251,7 +251,7 @@ fn stdio_unknown_tool_call_is_a_tool_error() {
         &[request(
             4,
             "tools/call",
-            json!({"name": "recall", "arguments": {"intent": "editor"}}),
+            json!({"name": "mutate", "arguments": {"path": "env.EDITOR", "op": "set"}}),
         )],
     );
     assert!(
@@ -268,6 +268,60 @@ fn stdio_unknown_tool_call_is_a_tool_error() {
     );
     assert_eq!(
         response["result"]["structuredContent"]["message"],
-        json!("recall arrives in T127")
+        json!("mutate arrives in T129")
     );
+}
+
+#[test]
+fn stdio_recall_round_trip_uses_temp_cache_dir() {
+    let fixture = Fixture::new();
+    let built = fixture.command(&["index", "rebuild", "--json"]).output();
+    let built = built.expect("run codex index rebuild");
+    assert!(
+        built.status.success(),
+        "rebuild stderr: {}",
+        String::from_utf8_lossy(&built.stderr)
+    );
+    let output = run_lines(
+        &fixture,
+        &["mcp"],
+        &[request(
+            5,
+            "tools/call",
+            json!({
+                "name": "recall",
+                "arguments": {"intent": "EDITOR", "limit": 4}
+            }),
+        )],
+    );
+    assert!(
+        output.status.success(),
+        "stderr: {}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    let responses = lines_of(&output);
+    let response = responses.first().expect("recall response");
+    assert_eq!(response["id"], json!(5));
+    assert_eq!(response["result"]["isError"], json!(false));
+    let structured = &response["result"]["structuredContent"];
+    let cards = structured["cards"].as_array().expect("cards array");
+    assert!(!cards.is_empty(), "structured: {structured}");
+    assert_eq!(cards[0]["rank"], json!(1));
+    assert!(cards[0]["match"].as_str().is_some());
+    assert!(
+        cards[0]["cell_path"]
+            .as_str()
+            .is_some_and(|path| path.ends_with(".EDITOR"))
+    );
+    assert!(structured["route_used"].is_array());
+    assert!(structured["total"].as_u64().is_some_and(|total| total >= 1));
+    assert_eq!(structured["index"]["schema_version"], json!(2));
+    assert_eq!(structured["ttlMs"], json!(5000));
+    assert_eq!(structured["cacheScope"], json!("private"));
+    let text = response["result"]["content"][0]["text"]
+        .as_str()
+        .expect("text mirror");
+    assert!(text.contains("cell_path"));
+    assert!(text.contains("result(s), route:"));
+    assert!(text.contains("ttlMs 5000, scope private"));
 }

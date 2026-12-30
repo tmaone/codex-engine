@@ -1,5 +1,8 @@
 //! The MCP tool server seam: tool registry access and the in-process `call(name, args)` API.
 
+use codex_index::{
+    Card, IndexMeta, RecallOptions, RecallRoute, RouteTaken, recall as index_recall,
+};
 use codex_proto::{Cell, CellKind, CodexError, DataValue, ErrorCode, Facet};
 use rmcp::model::Tool;
 use serde_json::{Map, Value, json};
@@ -18,6 +21,15 @@ pub const RESOLVE_FACETS: [&str; 7] = [
     "@prev",
     "@history",
 ];
+
+/// Default `recall` limit when the caller omits `limit`.
+pub const RECALL_LIMIT_DEFAULT: u64 = 8;
+
+/// Maximum `recall` limit; larger values are clamped to this cap and noted in the text mirror.
+pub const RECALL_LIMIT_MAX: u64 = 50;
+
+/// `ttlMs` carried by `recall` results (§17.5: search results 5000).
+pub const RECALL_TTL_MS: u64 = 5000;
 
 /// Accepted `children` kind filter vocabulary (raw cell-kind names are also accepted).
 pub const CHILDREN_KINDS: [&str; 9] = [
@@ -201,8 +213,8 @@ impl Server {
         match name {
             "resolve" => self.call_resolve(args),
             "children" => self.call_children(args),
+            "recall" => self.call_recall(args),
             "status" => self.call_status(),
-            "recall" => Err(ToolError::unsupported("recall arrives in T127")),
             "mutate" => Err(ToolError::unsupported("mutate arrives in T129")),
             "exec" => Err(ToolError::unsupported("exec arrives in T130")),
             "jobs" => Err(ToolError::unsupported("jobs arrives in T130")),
@@ -381,6 +393,158 @@ impl Server {
         let text = render_status_text(&structured);
         Ok(ToolResult::ok(structured, text))
     }
+
+    fn call_recall(&self, args: &Map<String, Value>) -> Result<ToolResult, ToolError> {
+        let intent = required_str(args, "intent")?;
+        if intent.trim().is_empty() {
+            return Err(ToolError::validation("argument `intent` must not be empty"));
+        }
+        let scope = optional_str(args, "scope")?;
+        if scope.is_some_and(|value| value.is_empty()) {
+            return Err(ToolError::validation("argument `scope` must not be empty"));
+        }
+        let requested_limit = optional_u64(args, "limit")?.unwrap_or(RECALL_LIMIT_DEFAULT);
+        if requested_limit == 0 {
+            return Err(ToolError::validation("argument `limit` must be at least 1"));
+        }
+        let limit_capped = requested_limit > RECALL_LIMIT_MAX;
+        let limit = requested_limit.min(RECALL_LIMIT_MAX) as usize;
+        let mode = optional_str(args, "mode")?.unwrap_or("auto");
+        let route = match mode {
+            "auto" => RecallRoute::Auto,
+            "fuzzy" => RecallRoute::Fuzzy,
+            "lexical" => RecallRoute::Lexical,
+            "semantic" => {
+                return Err(ToolError::validation(
+                    "semantic route is not enabled until M3",
+                ));
+            }
+            other => {
+                return Err(ToolError::validation(format!("unsupported mode `{other}`")));
+            }
+        };
+        let layout = self.session.current_layout();
+        let meta = layout.load_meta_checked().map_err(ToolError::from_codex)?;
+        let result = index_recall(&layout, intent, RecallOptions { limit, route })
+            .map_err(ToolError::from_codex)?;
+        let mut cards = result.cards;
+        if let Some(scope) = scope {
+            cards.retain(|card| scope_matches(scope, &card.cell_path));
+            if cards.is_empty() {
+                let structured = recall_structured(&cards, &result.route_used, 0, &meta);
+                let text = render_recall_text(&cards, &result.route_used, limit_capped);
+                return Ok(ToolResult::ok(structured, text));
+            }
+            for (index, card) in cards.iter_mut().enumerate() {
+                card.rank = (index + 1) as u32;
+            }
+        }
+        let structured = recall_structured(&cards, &result.route_used, result.total, &meta);
+        let text = render_recall_text(&cards, &result.route_used, limit_capped);
+        Ok(ToolResult::ok(structured, text))
+    }
+}
+
+fn scope_matches(scope: &str, cell_path: &str) -> bool {
+    if !cell_path.starts_with(scope) {
+        return false;
+    }
+    if cell_path.len() == scope.len() {
+        return true;
+    }
+    if scope.ends_with('.') || scope.ends_with('"') {
+        return true;
+    }
+    matches!(
+        cell_path[scope.len()..].chars().next(),
+        Some('.') | Some('"')
+    )
+}
+
+fn recall_structured(
+    cards: &[Card],
+    route_used: &[RouteTaken],
+    total: usize,
+    meta: &IndexMeta,
+) -> Value {
+    let cards_json = serde_json::to_value(cards).unwrap_or_else(|_| Value::Array(Vec::new()));
+    let routes: Vec<Value> = route_used
+        .iter()
+        .map(|route| Value::String(route.as_str().to_string()))
+        .collect();
+    json!({
+        "cards": cards_json,
+        "route_used": routes,
+        "total": total,
+        "index": {
+            "schema_version": meta.schema_version,
+            "built_at": meta.built_at,
+        },
+        "ttlMs": RECALL_TTL_MS,
+        "cacheScope": "private",
+    })
+}
+
+fn render_recall_text(cards: &[Card], route_used: &[RouteTaken], limit_capped: bool) -> String {
+    let headers = ["#", "match", "cell_path", "value", "source"];
+    let rows: Vec<[String; 5]> = cards
+        .iter()
+        .map(|card| {
+            [
+                card.rank.to_string(),
+                card.match_kind.as_str().to_string(),
+                card.cell_path.clone(),
+                card.value_preview.clone(),
+                card.source.clone(),
+            ]
+        })
+        .collect();
+    let mut widths = [0usize; 5];
+    for (index, header) in headers.iter().enumerate() {
+        widths[index] = header.chars().count();
+    }
+    for row in &rows {
+        for (index, cell) in row.iter().enumerate() {
+            widths[index] = widths[index].max(cell.chars().count());
+        }
+    }
+    let mut out = String::new();
+    let mut push_row = |cells: [&str; 5]| {
+        let mut line = String::new();
+        for (index, cell) in cells.iter().enumerate() {
+            if index > 0 {
+                line.push_str("  ");
+            }
+            line.push_str(cell);
+            if index + 1 < 5 {
+                let pad = widths[index].saturating_sub(cell.chars().count());
+                line.extend(std::iter::repeat_n(' ', pad));
+            }
+        }
+        out.push_str(line.trim_end());
+        out.push('\n');
+    };
+    push_row(headers);
+    for row in &rows {
+        push_row([&row[0], &row[1], &row[2], &row[3], &row[4]]);
+    }
+    let route = if route_used.is_empty() {
+        "none".to_string()
+    } else {
+        route_used
+            .iter()
+            .map(|item| item.as_str())
+            .collect::<Vec<_>>()
+            .join(", ")
+    };
+    out.push_str(&format!(
+        "{} result(s), route: {route}, ttlMs {RECALL_TTL_MS}, scope private\n",
+        cards.len()
+    ));
+    if limit_capped {
+        out.push_str(&format!("note: limit clamped to {RECALL_LIMIT_MAX}\n"));
+    }
+    out
 }
 
 fn required_str<'a>(args: &'a Map<String, Value>, key: &str) -> Result<&'a str, ToolError> {

@@ -122,11 +122,11 @@ pub(crate) fn tool_definitions() -> Vec<Tool> {
         .with_annotations(read_annotations("List children")),
         Tool::new(
             "recall",
-            "Search the discovery index (arrives in T127; returns E_UNSUPPORTED in T126).",
+            "Search the discovery index over the cache index and return §25.1 cards (semantic is not enabled until M3).",
             schema(json!({
                 "type": "object",
                 "properties": {
-                    "intent": {"type": "string"},
+                    "intent": {"type": "string", "minLength": 1},
                     "scope": {"type": "string"},
                     "limit": {"type": "integer", "minimum": 1, "default": 8},
                     "mode": {"type": "string", "enum": ["auto", "fuzzy", "lexical", "semantic"], "default": "auto"}
@@ -137,11 +137,14 @@ pub(crate) fn tool_definitions() -> Vec<Tool> {
         .with_title("Recall")
         .with_raw_output_schema(object_schema(
             props([
-                ("cards", json!({"type": "array"})),
-                ("route", json!({"type": "string"})),
-                ("truncated", json!({"type": "boolean"})),
+                ("cards", json!({"type": "array", "items": {"type": "object"}})),
+                ("route_used", json!({"type": "array", "items": {"type": "string"}})),
+                ("total", json!({"type": "integer"})),
+                ("index", json!({"type": "object"})),
+                ("ttlMs", json!({"type": "integer"})),
+                ("cacheScope", json!({"type": "string", "enum": ["private", "public"]})),
             ]),
-            &["cards"],
+            &["cards", "route_used", "total", "index", "ttlMs", "cacheScope"],
         ))
         .with_annotations(read_annotations("Recall")),
         Tool::new(

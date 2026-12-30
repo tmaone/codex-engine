@@ -22,6 +22,7 @@ pub struct Session {
     home: PathBuf,
     fish_dir: PathBuf,
     layout: Option<IndexLayout>,
+    explicit_layout: bool,
     started: Instant,
 }
 
@@ -50,7 +51,7 @@ impl Session {
                 home.join(".cache").join("codex"),
             ))
         });
-        Self::build(home, fish_dir, layout, true)
+        Self::build(home, fish_dir, layout, true, false)
     }
 
     /// Open an isolated session rooted at `home` (used by in-process tests and embedders).
@@ -59,10 +60,16 @@ impl Session {
         let fish_dir = home.join(".config").join("fish");
         let cache_root = cache_root.unwrap_or_else(|| home.join(".cache").join("codex"));
         let layout = Some(IndexLayout::at_cache_root(cache_root));
-        Self::build(home, fish_dir, layout, true)
+        Self::build(home, fish_dir, layout, true, true)
     }
 
-    fn build(home: PathBuf, fish_dir: PathBuf, layout: Option<IndexLayout>, host: bool) -> Self {
+    fn build(
+        home: PathBuf,
+        fish_dir: PathBuf,
+        layout: Option<IndexLayout>,
+        host: bool,
+        explicit_layout: bool,
+    ) -> Self {
         let mut graph = if host { Graph::host() } else { Graph::new() };
         if host {
             graph.mount(Box::new(FsResolver::new(&home)));
@@ -73,6 +80,7 @@ impl Session {
             home,
             fish_dir,
             layout,
+            explicit_layout,
             started: Instant::now(),
         }
     }
@@ -236,28 +244,40 @@ impl Session {
         }
     }
 
+    /// Resolve the index layout per call: an explicit `for_home` cache root wins; otherwise
+    /// `CODEX_CACHE_DIR` / `XDG_CACHE_HOME` / `HOME` via `IndexLayout::from_env`, falling back
+    /// to the session layout and then the session home.
+    pub(crate) fn current_layout(&self) -> IndexLayout {
+        if self.explicit_layout
+            && let Some(layout) = self.layout.clone()
+        {
+            return layout;
+        }
+        IndexLayout::from_env()
+            .or_else(|| self.layout.clone())
+            .unwrap_or_else(|| IndexLayout::at_cache_root(self.home.join(".cache").join("codex")))
+    }
+
     /// The `status` tool result object.
     pub(crate) fn status_object(&self) -> Value {
-        let (present, schema_version, built_at, lag_s) = match &self.layout {
-            Some(layout) => match layout.read_meta() {
-                Ok(meta) => {
-                    let lag = parse_rfc3339_utc(&meta.built_at).map(|built| {
-                        let now = SystemTime::now()
-                            .duration_since(UNIX_EPOCH)
-                            .map(|duration| i64::try_from(duration.as_secs()).unwrap_or(i64::MAX))
-                            .unwrap_or(0);
-                        (now - built).max(0)
-                    });
-                    (
-                        true,
-                        Value::from(meta.schema_version),
-                        Value::String(meta.built_at),
-                        lag.map(Value::from).unwrap_or(Value::Null),
-                    )
-                }
-                Err(_) => (false, Value::Null, Value::Null, Value::Null),
-            },
-            None => (false, Value::Null, Value::Null, Value::Null),
+        let layout = self.current_layout();
+        let (present, schema_version, built_at, lag_s) = match layout.read_meta() {
+            Ok(meta) => {
+                let lag = parse_rfc3339_utc(&meta.built_at).map(|built| {
+                    let now = SystemTime::now()
+                        .duration_since(UNIX_EPOCH)
+                        .map(|duration| i64::try_from(duration.as_secs()).unwrap_or(i64::MAX))
+                        .unwrap_or(0);
+                    (now - built).max(0)
+                });
+                (
+                    true,
+                    Value::from(meta.schema_version),
+                    Value::String(meta.built_at),
+                    lag.map(Value::from).unwrap_or(Value::Null),
+                )
+            }
+            Err(_) => (false, Value::Null, Value::Null, Value::Null),
         };
         json!({
             "epoch": self.graph.epoch().get(),
