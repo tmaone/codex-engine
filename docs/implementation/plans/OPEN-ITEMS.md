@@ -132,6 +132,21 @@ Everything else (CR-001/002/003/005/006) is closed (definition); R2B-001/R2B-002
 - **R146/R147 TUI** — differential rendering, automatic reduced from `TERM=dumb`/`NO_COLOR`; `hold` token unused.
 - **OpenRC** print-only.
 
+## Carried from M8.0 (M8.0-RESULTS.md)
+
+- Debian/Arch/Alpine/Nix catalogues are seed-only on macOS (absent managers → recorded
+  reasons; queries return seed + reason).
+- Casks optional; brew analytics 0 in seed; the within-ecosystem normalisation formula
+  recorded.
+- Counter-offer evidence recorded; Nix has no popularity (score falls back to fit/maintenance).
+- Specialisation propagation is parent→child only; STOP_WORDS recorded.
+- Analytics absent on CI runner (fixture tests cover present/absent).
+- Nix sweep uses `nix search` (tradeoff: count 114k vs research 26k; sweep time 2.8 s vs
+  14.5 s warm; fields from `nix search` only, meta fields missing recorded).
+- M6 job ledger replaces the T139 scaffolding journal.
+- M8.5 contract resolution, M6.5 intent compiler, M6.7 toolchains, M7.5 dev domain, M5
+  (zsh/bash adapters, `pkg` without TUI pane), M9.0 network.
+
 ## Side sprint (deferred)
 
 - **Language-layer convergence** — see `SIDE-SPRINT-language-capture.md` (S1–S7: darwin capture, gentoo/nixos, upstream-only languages, package gaps, dev recapture, seed rebuild). Pending GPU/CPU headroom; VMs stopped.
