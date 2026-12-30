@@ -121,7 +121,8 @@ Next: M2 discovery and the graph (Annex D M2); SR-13 nix reader lands there; cod
 | [ORD-142](ORD-142-T147-type-universe-seed.md) | T147 — `codex-ground`: seed build + merged type record, `type.*` cells, recognition, `seed@*` | M8.0 | **done — verified** (development) | `a4b3d05` | `t_a30d351f` ✓ |
 | [ORD-143](ORD-143-T148-pkg-catalogues-refresh.md) | T148 — `codex-pkg`: catalogues + refresh (brew/nix/debian/arch/alpine), normalised records, offline store | M8.0 | **done — verified** (development) | `2def63f` | `t_9cdb8be6` ✓ |
 | [ORD-144](ORD-144-T149-popularity-ranking-classification.md) | T149 — popularity, ranking (fit/popularity/maintenance/licence/size), pros/cons, classification vocabulary, `capability.<cat>@candidates` | M8.0 | **done — verified** (development) | `8b3e0b5` | `t_4b14b62d` ✓ |
-| [ORD-145](ORD-145-T150-nix-sweep-options-counter-offer.md) | T150 — Nix meta sweep job (<30 s warm), option knowledge records, counter-offer | M8.0 | **dispatched → development** | — | `t_a97a5047` |
+| [ORD-145](ORD-145-T150-nix-sweep-options-counter-offer.md) | T150 — Nix meta sweep job (<30 s warm), option knowledge records, counter-offer | M8.0 | **done — verified** (development) | `0b2af03` | `t_a97a5047` ✓ |
+| [ORD-146](ORD-146-T151-pkg-search-default.md) | T151 — `pkg.search` offline over the store, `pkg.default` per host (brew on macOS, apt on Debian), docs | M8.0 | **dispatched → development** | — | `t_07c4ed45` |
 | ORD-145 | T150 — Nix meta sweep job (<30 s) + option knowledge + counter-offer | M8.0 | queued | — | `t_a97a5047` |
 | ORD-146 | T151 — `pkg.search` offline, `pkg.default` per host, docs | M8.0 | queued | — | `t_07c4ed45` |
 | ORD-147 | T152 — exit doc + benches + seed reproducibility | M8.0 | queued | — | `t_105d8abd` |
