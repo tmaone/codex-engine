@@ -113,3 +113,24 @@ Next: M2 discovery and the graph (Annex D M2); SR-13 nix reader lands there; cod
 **M7.0 ordered 2026-12-30** (after M2.5); DoR `M7.0-DoR.md` (D1–D8); CPU-only; Linux checks on Lima `codex-ubuntu-26.04`.
 
 **Deferred**: M3 (semantic tier) — order when the GPU is free (cards-full holds the M1 GPU); M5, M8.0 — re-consider after M4/M2.5/M7.0 (expected to cover the GPU lease window).
+
+## M8.0 — Knowledge seeds: type universe + catalogues (DoR: `M8.0-DoR.md`; v0.11)
+
+| order | title | milestone | status | commit | kanban |
+|---|---|---|---|---|---|
+| [ORD-142](ORD-142-T147-type-universe-seed.md) | T147 — `codex-ground`: seed build + merged type record, `type.*` cells, recognition, `seed@*` | M8.0 | **dispatched → development** | — | `t_a30d351f` |
+| ORD-143 | T148 — `codex-pkg`: catalogues + refresh (brew/nix/debian/arch/alpine), normalised records, offline store | M8.0 | queued | — | `t_9cdb8be6` |
+| ORD-144 | T149 — popularity, ranking, pros/cons, classification, dupe-finder candidates | M8.0 | queued | — | `t_4b14b62d` |
+| ORD-145 | T150 — Nix meta sweep job (<30 s) + option knowledge + counter-offer | M8.0 | queued | — | `t_a97a5047` |
+| ORD-146 | T151 — `pkg.search` offline, `pkg.default` per host, docs | M8.0 | queued | — | `t_07c4ed45` |
+| ORD-147 | T152 — exit doc + benches + seed reproducibility | M8.0 | queued | — | `t_105d8abd` |
+
+**M8.0 ordered 2026-12-30** (owner: "go for the m8") in the GPU-lease window — CPU-only, no card-description text. Schedule after it: see `plans/NEXT-STEPS.md` § Lease-window schedule.
+
+## M3 — Semantic tier (DoR: `M3-DoR.md`; v0.8)
+
+DoR written 2026-12-30 (D1–D7, T142–T146). **Dispatch held**: needs the GPU free (cards-full, 988 cards remaining at 2026-12-30) and the card-description text complete. Ordered after the lease-window milestones below.
+
+## Lease-window milestones after M8.0 (no GPU, no extraction text)
+
+Per the owner's order of 2026-12-30 the milestones that need neither the GPU lease nor the batch extraction text are scheduled next, in this order: **M6 → M8.5 → M6.5 → M6.7 → M7.5 → M5 → M5.5 → M5.5b → M5.7 → M5.9 → M9.0**; then, GPU free: **M3 → M3.5**. Rationale and per-milestone notes: `plans/NEXT-STEPS.md` § Lease-window schedule. DoRs are written when each milestone is ordered.
