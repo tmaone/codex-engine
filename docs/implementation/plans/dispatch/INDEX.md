@@ -173,4 +173,12 @@ DoR written 2026-12-30 (D1–D7, T142–T146). **Dispatch held**: needs the GPU 
 
 | order | title | milestone | status | commit | kanban |
 |---|---|---|---|---|---|
-| [ORD-154](ORD-154-T158-m75-dev-domain.md) | T158 — `dev` subdomains + toolset trees, OS baselines, `dev.lang` toolchain rows, `dev.files` views, `dev.db` default set, `dev.lsp`, `dev.edit` user/agent, `container` root domain, intent/capability routing through `dev.*` | M7.5 | **dispatched → development** | — | `t_c4a91262` |
+| [ORD-154](ORD-154-T158-m75-dev-domain.md) | T158 — `dev` subdomains + toolset trees, OS baselines, `dev.lang` toolchain rows, `dev.files` views, `dev.db` default set, `dev.lsp`, `dev.edit` user/agent, `container` root domain, intent/capability routing through `dev.*` | M7.5 | **done — verified** (development) | `8216f01` | `t_c4a91262` ✓ |
+
+**M7.5 closed 2026-12-30** — `M7.5-RESULTS.md` (D292); 966 tests; `tests/M7.5-EXIT.md`. Carried: ensure for dev.db only, OS baseline reported, container reads shell out, dev.files cwd views, lsp PATH probe.
+
+## M5 — Machine coverage
+
+| order | title | milestone | status | commit | kanban |
+|---|---|---|---|---|---|
+| [ORD-155](ORD-155-T159-m5-machine-coverage.md) | T159 — zsh/bash/POSIX-sh adapters, shell load-order domain + endpoints, provider table (`providers.toml`), `pkg.nix` profile elements, `shell.default`/`pkg.default` on macOS + Debian (seed); TUI viewport (R24) deferred to the TUI family | M5 | **dispatched → development** | — | `{{KANBAN}}` |
