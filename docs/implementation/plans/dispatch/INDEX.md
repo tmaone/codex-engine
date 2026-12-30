@@ -165,4 +165,4 @@ DoR written 2026-12-30 (D1–D7, T142–T146). **Dispatch held**: needs the GPU 
 
 | order | title | milestone | status | commit | kanban |
 |---|---|---|---|---|---|
-| [ORD-153](ORD-153-T157-m67-toolchains-grounding.md) | T157 — toolchain model + id + lock, baselines + extension families, capability providers, grounding pipeline (man/help/completions → tool card with per-field confidence), learning layer, artifact registry + gc | M6.7 | **dispatched → development** | — | `{{KANBAN}}` |
+| [ORD-153](ORD-153-T157-m67-toolchains-grounding.md) | T157 — toolchain model + id + lock, baselines + extension families, capability providers, grounding pipeline (man/help/completions → tool card with per-field confidence), learning layer, artifact registry + gc | M6.7 | **dispatched → development** | — | `t_5b5a7b59` |
