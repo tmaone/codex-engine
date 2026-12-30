@@ -22,6 +22,7 @@ mod addr;
 mod cli;
 mod fn_cmd;
 mod get;
+mod index_cmd;
 mod literal;
 mod render;
 mod run;
@@ -33,7 +34,7 @@ use std::process::ExitCode;
 
 use clap::Parser;
 
-use crate::cli::{Cli, Command, FnCommand};
+use crate::cli::{Cli, Command, FnCommand, IndexCommand};
 
 fn main() -> ExitCode {
     let cli = Cli::parse();
@@ -74,6 +75,10 @@ fn main() -> ExitCode {
         } => run::run_script(&script, &args, json, dry_run),
         Command::Fn { command } => match command {
             FnCommand::List { json } => fn_cmd::run_list(json),
+        },
+        Command::Index { command } => match command {
+            IndexCommand::Rebuild { json } => index_cmd::run_rebuild(json),
+            IndexCommand::Status { json } => index_cmd::run_status(json),
         },
     };
     match result {

@@ -139,6 +139,28 @@ command run)."
         #[command(subcommand)]
         command: FnCommand,
     },
+    /// Build or inspect the discovery index (`~/.cache/codex/index`)
+    Index {
+        #[command(subcommand)]
+        command: IndexCommand,
+    },
+}
+
+/// Subcommands of `codex index`.
+#[derive(Debug, Subcommand)]
+pub(crate) enum IndexCommand {
+    /// Rebuild the lexical index over host config/fn/env/bin nodes
+    Rebuild {
+        /// Print the index stats as JSON instead of the summary text
+        #[arg(long)]
+        json: bool,
+    },
+    /// Show the index metadata (`meta.json`)
+    Status {
+        /// Print the index metadata as JSON instead of text
+        #[arg(long)]
+        json: bool,
+    },
 }
 
 /// Subcommands of `codex fn`.

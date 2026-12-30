@@ -1,7 +1,6 @@
-//! `codex-index` — M2 discovery foundations and the T121 node sources.
+//! `codex-index` — M2 discovery: foundations, node sources, and the lexical index.
 //!
-//! This crate holds the pieces the rest of M2 stands on and **no tantivy and no semantic stage
-//! yet**:
+//! This crate holds the pieces the rest of M2 stands on:
 //! - [`Card`] / [`MatchKind`] — the §25.1 hit structure (serde JSON; `hint` is a string for a
 //!   human/model, never executed);
 //! - [`PathDictionary`] — `paths.dict`, a sorted `Vec<String>` with prefix search and atomic
@@ -11,24 +10,33 @@
 //! - [`IndexNode`] / [`NodeSource`] — the T121 enumerator record and sources:
 //!   [`ConfigFileSource`] (fish/TOML/JSON through `codex-formats`, scrubbed), [`FnSource`]
 //!   (`fn.user.*` from `codex-lang`'s registry), and the simple [`EnvSource`], [`BinSource`] and
-//!   shallow [`FsRootSource`].
+//!   shallow [`FsRootSource`];
+//! - [`IndexLayout`] / [`IndexMeta`] / [`IndexCounts`] — the cache layout and `meta.json`
+//!   (§25.4, M2-DoR D7);
+//! - [`build_index`] — the blue-green lexical index build (tantivy 0.27 schema in [`schema`]);
+//! - [`lexical_search`] — the minimal T122 lexical seam (query parser boosts + top-k cards).
 //!
-//! T122 adds the tantivy schema/index (lexical), T123 the recall engine and CLI; the semantic
-//! tier, vectors, RRF and reranking are M3. Every index chunk passes through the `codex-redact`
-//! `SecretScrubber` before tokenisation (P8; T122/T124).
+//! T123 adds the full recall router and CLI; the semantic tier, vectors, RRF and reranking are
+//! M3. Every index chunk passes through the `codex-redact` `SecretScrubber` before tokenisation
+//! (P8; T122/T124).
 
 #![deny(missing_docs)]
 
+pub mod build;
 pub mod card;
 pub mod config_source;
 pub mod dict;
 pub mod fn_source;
 pub mod fuzzy;
+pub mod layout;
+pub mod lexical;
 pub mod node;
 pub mod query;
+pub mod schema;
 pub mod simple;
 mod value_util;
 
+pub use build::{IndexStats, build_index};
 pub use card::{Card, MatchKind};
 pub use config_source::{
     ConfigFileSource, ROOT_WALK_MAX_DEPTH, ROOT_WALK_MAX_FILES, SourceDiagnostic,
@@ -36,10 +44,18 @@ pub use config_source::{
 pub use dict::{PathDictionary, UNSORTED_ERROR_CODE};
 pub use fn_source::{FnSource, fn_signature};
 pub use fuzzy::{FuzzyHit, fuzzy_match};
+pub use layout::{EmbedModel, IndexCounts, IndexLayout, IndexMeta, built_at_now, tantivy_version};
+pub use lexical::{
+    BOOST_DESC, BOOST_KEY, BOOST_PACKAGE_DESC, BOOST_PATH, BOOST_PATH_SEGMENTS,
+    BOOST_SOURCE_COMMENT, BOOST_VALUE_TEXT, lexical_search,
+};
 pub use node::{
     IndexNode, NodeSource, SECRET_PREVIEW, SOURCE_BIN, SOURCE_ENV, SOURCE_FS,
     VALUE_PREVIEW_MAX_CHARS, VALUE_TEXT_BIG_THRESHOLD, VALUE_TEXT_MAX_BYTES, cap_preview,
     cap_value_text, card_hash_prefix, hash_bytes,
 };
 pub use query::{QueryShape, classify, is_path_like};
+pub use schema::{
+    CHUNKER_VERSION, SCHEMA_VERSION, SchemaFields, build_schema, fields_of, schema_matches,
+};
 pub use simple::{BinSource, EnvSource, FS_ROOT_MAX_ENTRIES, FsRootSource};
