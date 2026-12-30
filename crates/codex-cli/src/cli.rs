@@ -117,6 +117,23 @@ command run)."
         #[arg(long)]
         json: bool,
     },
+    /// Run a Codex script: `codex run <script.codex> [args…]`
+    ///
+    /// Evaluates the script with the stdlib and mounted registry; `bin.<name>` runs an external
+    /// binary argv-only (never a shell); `--dry-run` prints the planned invocations instead.
+    Run {
+        /// The script path (`*.codex`)
+        script: String,
+        /// Script arguments, exposed to the script as `args` (`List<Str>`)
+        #[arg(trailing_var_arg = true, allow_hyphen_values = true)]
+        args: Vec<String>,
+        /// Print the final value as JSON instead of canonical text
+        #[arg(long)]
+        json: bool,
+        /// Plan external invocations without executing them (T115; `set` plans arrive T116)
+        #[arg(long)]
+        dry_run: bool,
+    },
     /// List mounted functions (`fn.user.*`) exported under the config home
     Fn {
         #[command(subcommand)]

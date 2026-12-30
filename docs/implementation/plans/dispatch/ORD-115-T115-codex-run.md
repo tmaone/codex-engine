@@ -85,3 +85,115 @@ has `get`, `tree`, `set`, `rollback`, `fn`; `codex-lang` has the evaluator, budg
 `stdlib` (incl. `exists`/`read`/`which`, `re_match`, `lines`, `split`); CI runs ubuntu + macOS + docs.
 
 ## ACK
+
+Accepted and implemented on branch `main` (development session, sequential). Persona: Principal
+Rust Architect (evaluator/host boundary, CLI, redirect refusals) + Principal Data Scientist
+(fake-host and end-to-end test tables).
+
+## RESULT
+
+Implemented T115: `codex run <script.codex> [args…]` in `crates/codex-cli/src/{run.rs,cli.rs,main.rs}`,
+the `Host` boundary in `crates/codex-lang/src/host.rs`, and external-call/cmd/stream/redirect
+evaluation in `crates/codex-lang/src/eval.rs`. No grants/sandbox/job-shim (owner's own script),
+no `set`/each (T116+), no new dependency, no new `unsafe`.
+
+### Decisions
+
+- **`args` binding**: a `List<Str>` bound as `args` in the root scope before evaluation; empty list
+  when no trailing arguments. Values are the exact argv strings after the script path; flags after
+  the script that are not `--json`/`--dry-run` are passed through to `args`.
+- **Shebang strip**: a leading `#!…` line is **blanked** (its newline is kept), not removed, so
+  parse/evaluation spans keep their original `line:col` numbers (`codex run` line 2 errors report
+  `2:1`). A shebang-only script becomes an empty program (`null`, exit 0).
+- **Print rules**: text output is newline-terminated except `Null` (prints nothing) and an empty
+  `Str` (prints nothing). A `Str` is printed verbatim; a newline is appended only when it does not
+  already end in `\n`. A non-empty `List<Str>` is printed as lines joined by `\n` plus a trailing
+  newline. Other values use `to_text()` plus a newline. `--json` prints one compact JSON value plus
+  newline: `Null/Bool/Int/Float/Str/List/Map` map naturally; `Size`/`Duration`/`Percent`/`Regex`/
+  `CellPath`/`Opaque`/`Closure`/`Error` become their text as a JSON string; non-finite floats are
+  strings; a successful run never has an error value. Errors stay `CODE: message` + optional
+  `  at line:col` on stderr, exit 1 (`E_BUDGET` the same); the CLI's existing renderer is reused.
+- **`Host` trait shape**: `run_external(&mut self, bin: &str, argv: &[String], stdin: Option<&[u8]>)
+  -> Result<ExternalOutput, EvalError>` where `ExternalOutput { status: i32, stdout: Vec<u8>,
+  stderr: Vec<u8> }`; `status` is the exit code (signal → `128 + signal`). Two defaulted redirect
+  methods (`read_redirect(path)`, `write_redirect(path, append, bytes)`) refuse with
+  `E_VALIDATION` unless a host implements them, so a fake host only needs `run_external`.
+  `Ctx::set_host(Box<dyn Host>)` installs the host; without one, `bin.*` is `E_NOT_FOUND` naming
+  the binary.
+- **External resolution/argv**: `bin.<name>(args)` and bare `bin.<name>` (zero argv) resolve to the
+  external binary `<name>` when the base identifier `bin` is not lexically bound; a Map field
+  still wins scope-first. `cmd_stmt` (`ls -l`, `printf … > file`) runs its verb as an external
+  binary with its argument atoms and returns the status Bool. Arguments are converted to one argv
+  entry each: `Str` as-is, `Int`/`Float`/`Size`/`Duration`/`CellPath` via text, flag atoms as
+  written, `List<Str>` as repeated argv entries; `Bool` and other shapes are refused `E_TYPE`.
+  Named arguments are refused `E_TYPE`; there is never shell quoting, splitting, glob expansion
+  or interpolation. `std::process::Command` is invoked with an argv vector only.
+- **L0 output / non-zero**: direct `bin.*` in value context returns stdout bytes decoded lossily as
+  UTF-8 `Str` (exactly the bytes, including a trailing newline; no trimming); stderr is ignored on
+  success. Non-zero exit is an error value with code **`E_VALIDATION`** (wire `ErrorCode::Validation`)
+  and message ``command `<bin>` exited with status N`` plus `; stderr: <tail>`; the tail keeps the
+  last 4096 characters after trimming trailing whitespace. Missing binaries are `E_NOT_FOUND`
+  naming the binary (host spawn `NotFound`).
+- **External caps**: stdout capture cap **8 MiB** (`STDOUT_CAP = 8 * 1024 * 1024`), enforced while
+  reading by the CLI host → `E_TOO_LARGE`; stderr cap **8 MiB**, keeping the tail for the error
+  message (not an error itself); stdin `<` file read uses the same 8 MiB cap → `E_TOO_LARGE`.
+  Lowered-limit unit test in `run.rs` (`CliHost::with_limits(false, 2, …)`) verifies
+  `E_TOO_LARGE` without running `yes`.
+- **Cmd statements and status chains**: `cmd_stmt` returns `Bool(status == 0)`, writes redirects,
+  returns `true`/`false` (stderr ignored). `bin.*` operands of `&&`/`||` and of `!`/`not` are
+  evaluated in **status context** (status 0 → `true`, non-zero → `false`, no non-zero error), so
+  `bin.false && bin.true` short-circuits to `false`, `bin.true || bin.false` short-circuits to
+  `true`, and `!bin.false` is `true`; an execution error still stops the chain. Standalone
+  `bin.false` remains the non-zero error above. Bare `cmd && cmd` with shell verbs is not grammar
+  (the parser's `cmd_stmt` is one verb; the chain test form is `bin.false`/`bin.true` expressions,
+  as in the order's test note).
+- **L1 line stream value**: a **`List<Str>`** (no new value variant). Left pipeline input: a `Str`
+  is fed verbatim; a `List<Str>` is fed as lines joined by `\n` with a trailing newline; anything
+  else is `E_TYPE`. An external call in a pipeline (`lines |> bin.grep(p) |> bin.wc(-l)`) takes the
+  left value on stdin and returns stdout split by lines (`str::lines()`, List<Str>); a non-zero
+  exit is the same `E_VALIDATION` error. List<Str> prints as lines joined by `\n` + newline, so
+  `wc -l`'s `       2\n` prints as that line (tests trim to compare the count).
+- **Redirects**: `<` reads the target into stdin (overrides a piped stdin when both are present);
+  `>` truncates and `>>` appends stdout to the target (created with mode 0600, existing mode kept).
+  Targets are evaluated as `Str` (a non-Str is `E_TYPE`), `~/` is expanded from `HOME` (`~` alone
+  and `~user` are refused `E_UNSAFE_PATH`), relative paths resolve against the process cwd, and
+  `..` components are refused `E_UNSAFE_PATH`. Stdout redirect consumes the captured stdout:
+  value context returns `""`, stream context returns `[]`, Cmd statement still returns status.
+  `!>`, `!>>`, `:>`, `:>>` are not implemented in T115 and return `E_VALIDATION` naming the
+  limitation. Redirects apply to the statement's external command; on a non-external expression
+  the leftover redirect is `E_VALIDATION`.
+- **Redirect containment**: the CLI host reuses `codex_write::Refusals::classify` with
+  `FileMeta` of the resolved target (or a synthetic 0600 regular meta for a new file) and
+  `Op::Set`, so `/nix/store` (`E_MANAGED`), macOS preferences domains, SIP-protected paths,
+  elevation-required system directories, Homebrew kegs, root-owned 0444 files, non-regular targets
+  and hard links are refused with the write gate's codes; in addition the codex state directory
+  (`StateDir::resolve`) is refused `E_FORBIDDEN`. Codes are mapped 1:1 into `EvalErrorCode`
+  (`E_TOO_LARGE`, `E_UNSAFE_PATH`, `E_FORBIDDEN`, `E_MANAGED`, `E_NEEDS_ELEVATION`,
+  `E_NOT_WRITABLE` added with wire mappings). The full gate-routed redirect (adapter/containment
+  roots and grants) stays T116's `set` work; this is the minimal refusal list recorded here.
+- **`--dry-run`**: the script is fully evaluated, but the CLI host prints each planned invocation
+  as `dry-run: bin.<name> argv=[…] cwd=<abs> stdin=<none|N bytes>` and each redirect plan as
+  `dry-run: stdin < <path>` / `dry-run: stdout >|>> <path>`; it executes nothing and writes
+  nothing (write containment is still checked before planning). External calls return a placeholder
+  `ExternalOutput { status: 0, stdout: [], stderr: [] }`, i.e. empty `Str` in value context, empty
+  `List` in stream context, `true` in status context, so the script finishes and prints its final
+  value as usual after the plan lines. T116 extends `--dry-run` to `set` plans.
+- **Budget**: external output charges the heap meter (`stdout` length and per-line chars);
+  `while true {}` hits `E_BUDGET` at 10M steps with a span and exits 1.
+- **Error code catalogue**: `E_ENCODING`, `E_TOO_LARGE`, `E_UNSAFE_PATH`, `E_FORBIDDEN`,
+  `E_MANAGED`, `E_NEEDS_ELEVATION`, `E_NOT_WRITABLE` added to `EvalErrorCode` with `as_str` /
+  `to_wire_code` / `from_wire`; `into_result` maps them to the matching `ErrorCode`.
+
+### Tests / gates
+
+`crates/codex-lang/tests/host.rs` (5 tests): fake host argv assembly without shell splitting or
+globbing, Bool argument refusal, L0 value/non-zero/status chains, L1 line-stream stdin/stdout
+and List<Str> result, missing host error. `crates/codex-cli/tests/run_cli.rs` (9 tests): value and
+`--json` printing, null, args binding + shebang line preservation, error code/message/span and
+`E_BUDGET`, `bin.echo`/`bin.printf` argv-only, L1 grep/wc pipeline, non-zero/stderr tail/missing
+binary/status chains/short-circuit side-effect check, `<`/`>`/`>>`/Cmd redirects and mode 0600,
+`/nix/store` refusal, `--dry-run` plan + no execution, stdlib through `codex run`. `run.rs` unit
+tests (2): lowered stdout cap → `E_TOO_LARGE`, shebang blanking. Workspace: **531 passed, 0
+failed** (515 prior unchanged + 16 new); `cargo fmt --all -- --check` clean;
+`cargo clippy --workspace --all-targets -- -D warnings` clean; no new `unsafe`. Committed on
+`main`; push blocked by the unattended remote-write guard and reported to the user.

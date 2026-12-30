@@ -39,11 +39,24 @@ pub enum EvalErrorCode {
     Budget,
     /// `E_ENCODING` — a read value is not valid UTF-8 (read-only host read).
     Encoding,
+    /// `E_TOO_LARGE` — an external capture or file read exceeded its cap.
+    TooLarge,
+    /// `E_UNSAFE_PATH` — a redirect path is relative/`..`/non-UTF-8 or escapes.
+    UnsafePath,
+    /// `E_FORBIDDEN` — a redirect is refused by policy (SIP, root-owned, device).
+    Forbidden,
+    /// `E_MANAGED` — a redirect targets a package-manager/system-managed path.
+    Managed,
+    /// `E_NEEDS_ELEVATION` — a redirect targets a system directory codex does not own.
+    NeedsElevation,
+    /// `E_NOT_WRITABLE` — a redirect target or its directory is not writable.
+    NotWritable,
 }
 
 impl EvalErrorCode {
     /// The wire spelling (`E_TYPE`, `E_SHAPE`, `E_VALIDATION`, `E_NOT_FOUND`, `E_BUDGET`,
-    /// `E_ENCODING`).
+    /// `E_ENCODING`, `E_TOO_LARGE`, `E_UNSAFE_PATH`, `E_FORBIDDEN`, `E_MANAGED`,
+    /// `E_NEEDS_ELEVATION`, `E_NOT_WRITABLE`).
     pub const fn as_str(self) -> &'static str {
         match self {
             EvalErrorCode::Type => "E_TYPE",
@@ -52,6 +65,12 @@ impl EvalErrorCode {
             EvalErrorCode::NotFound => "E_NOT_FOUND",
             EvalErrorCode::Budget => "E_BUDGET",
             EvalErrorCode::Encoding => "E_ENCODING",
+            EvalErrorCode::TooLarge => "E_TOO_LARGE",
+            EvalErrorCode::UnsafePath => "E_UNSAFE_PATH",
+            EvalErrorCode::Forbidden => "E_FORBIDDEN",
+            EvalErrorCode::Managed => "E_MANAGED",
+            EvalErrorCode::NeedsElevation => "E_NEEDS_ELEVATION",
+            EvalErrorCode::NotWritable => "E_NOT_WRITABLE",
         }
     }
 
@@ -66,6 +85,30 @@ impl EvalErrorCode {
             EvalErrorCode::NotFound => ErrorCode::NotFound,
             EvalErrorCode::Budget => ErrorCode::Budget,
             EvalErrorCode::Encoding => ErrorCode::Encoding,
+            EvalErrorCode::TooLarge => ErrorCode::TooLarge,
+            EvalErrorCode::UnsafePath => ErrorCode::UnsafePath,
+            EvalErrorCode::Forbidden => ErrorCode::Forbidden,
+            EvalErrorCode::Managed => ErrorCode::Managed,
+            EvalErrorCode::NeedsElevation => ErrorCode::NeedsElevation,
+            EvalErrorCode::NotWritable => ErrorCode::NotWritable,
+        }
+    }
+
+    /// Map a `codex_proto::ErrorCode` back to the evaluator's small code set.
+    pub const fn from_wire(code: ErrorCode) -> Self {
+        match code {
+            ErrorCode::NotFound => EvalErrorCode::NotFound,
+            ErrorCode::Type => EvalErrorCode::Type,
+            ErrorCode::Validation => EvalErrorCode::Validation,
+            ErrorCode::Budget => EvalErrorCode::Budget,
+            ErrorCode::Encoding => EvalErrorCode::Encoding,
+            ErrorCode::TooLarge => EvalErrorCode::TooLarge,
+            ErrorCode::UnsafePath => EvalErrorCode::UnsafePath,
+            ErrorCode::Forbidden => EvalErrorCode::Forbidden,
+            ErrorCode::Managed => EvalErrorCode::Managed,
+            ErrorCode::NeedsElevation => EvalErrorCode::NeedsElevation,
+            ErrorCode::NotWritable => EvalErrorCode::NotWritable,
+            _ => EvalErrorCode::Validation,
         }
     }
 }

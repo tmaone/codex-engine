@@ -35,6 +35,7 @@ mod ast;
 mod budget;
 mod eval;
 mod fn_store;
+mod host;
 mod parser;
 mod semantics;
 mod span;
@@ -58,6 +59,7 @@ pub use fn_store::{
     FnDiagnostic, FnEntry, FnNode, FnRegistry, FnSwitch, RESERVED_ROOTS, config_home_from_env,
     export_def, export_program, fn_file_path, fn_root, reserved_root,
 };
+pub use host::{ExternalOutput, Host};
 pub use parser::MAX_DEPTH;
 pub use semantics::{EmptyScope, Scope, eq_values, evaluate_expr, is_truthy};
 pub use span::LineIndex;

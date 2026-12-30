@@ -24,6 +24,7 @@ mod fn_cmd;
 mod get;
 mod literal;
 mod render;
+mod run;
 mod tree;
 mod write;
 
@@ -65,6 +66,12 @@ fn main() -> ExitCode {
             dry_run,
             json,
         } => write::run_rollback(addr.as_deref(), file.as_deref(), steps, dry_run, json),
+        Command::Run {
+            script,
+            args,
+            json,
+            dry_run,
+        } => run::run_script(&script, &args, json, dry_run),
         Command::Fn { command } => match command {
             FnCommand::List { json } => fn_cmd::run_list(json),
         },

@@ -21,6 +21,7 @@
 
 use std::cell::RefCell;
 use std::collections::BTreeMap;
+use std::fmt;
 use std::path::{Path, PathBuf};
 use std::rc::Rc;
 
@@ -28,12 +29,13 @@ use codex_proto::Span;
 
 use crate::ast::{
     Arg, ArgKind, BinOp, Block, BlockOrExpr, ElseBranch, Expr, ExprKind, Literal, MapKey, MatchArm,
-    Param, PatternKind, Postfix, Program, Stmt, StmtKind, StrPart,
+    Param, PatternKind, Postfix, Program, Redirect, RedirectKind, Stmt, StmtKind, StrPart,
 };
 use crate::budget::{BudgetMeter, ENV_BINDING_BYTES, EvalBudget};
 use crate::fn_store::{
     FnDiagnostic, FnEntry, FnNode, FnRegistry, config_home_from_env, export_def, reserved_root,
 };
+use crate::host::{ExternalOutput, Host};
 use crate::semantics::{self, Scope};
 use crate::value::{EvalError, EvalErrorCode, EvalMap, EvalValue};
 
@@ -141,9 +143,17 @@ pub struct ProgramOutcome {
     pub error: Option<EvalError>,
 }
 
+/// A redirect prepared for the next external call (`target` already evaluated to a Str).
+#[derive(Clone, Debug)]
+struct PendingRedirect {
+    kind: RedirectKind,
+    target: String,
+    span: Span,
+}
+
 /// Evaluation context: the current lexical environment, the budget meter, the lazily loaded
-/// mounted-function registry (config home) and the session's own mounts/exports.
-#[derive(Debug)]
+/// mounted-function registry (config home), the session's own mounts/exports, the optional
+/// host (external commands/redirects; T115) and the pending statement redirects.
 pub struct Ctx {
     env: Option<Rc<RefCell<Env>>>,
     meter: BudgetMeter,
@@ -151,6 +161,21 @@ pub struct Ctx {
     registry: FnRegistry,
     session_mounts: BTreeMap<String, EvalValue>,
     exported: Vec<FnNode>,
+    host: Option<Box<dyn Host>>,
+    pending_redirects: Vec<PendingRedirect>,
+}
+
+impl fmt::Debug for Ctx {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_struct("Ctx")
+            .field("meter", &self.meter)
+            .field("config_home", &self.config_home)
+            .field("registry", &self.registry)
+            .field("session_mounts", &self.session_mounts)
+            .field("exported", &self.exported)
+            .field("host", &self.host.is_some())
+            .finish()
+    }
 }
 
 impl Ctx {
@@ -183,6 +208,8 @@ impl Ctx {
             registry,
             session_mounts: BTreeMap::new(),
             exported: Vec::new(),
+            host: None,
+            pending_redirects: Vec::new(),
         }
     }
 
@@ -262,6 +289,35 @@ impl Ctx {
     /// Assign to the nearest existing binding; returns false when no binding exists.
     fn assign(&mut self, name: &str, value: &EvalValue) -> bool {
         assign_existing(&self.env, name, value)
+    }
+
+    /// Install a host for external commands and redirects (T115). Without a host, `bin.*`
+    /// calls fail with `E_NOT_FOUND` naming the binary.
+    pub fn set_host(&mut self, host: Box<dyn Host>) {
+        self.host = Some(host);
+    }
+
+    /// Bind the script arguments as `args` (`List<Str>`) at the current scope; used by
+    /// `codex run <script> [args…]`.
+    pub fn set_script_args(&mut self, args: &[String]) -> Result<(), EvalError> {
+        let value = EvalValue::List(args.iter().map(|arg| EvalValue::Str(arg.clone())).collect());
+        let bytes = args.iter().fold(24usize, |acc, arg| {
+            acc.saturating_add(arg.len()).saturating_add(32)
+        });
+        let span = Span::new(0, 0, 1, 1);
+        self.charge(bytes, span).map_err(|value| match value {
+            EvalValue::Error(error) => error,
+            _ => EvalError::new(EvalErrorCode::Validation, "cannot bind `args`"),
+        })?;
+        self.bind_charged("args", value, span)
+            .map_err(|value| match value {
+                EvalValue::Error(error) => error,
+                _ => EvalError::new(EvalErrorCode::Validation, "cannot bind `args`"),
+            })
+    }
+
+    fn take_redirects(&mut self) -> Vec<PendingRedirect> {
+        std::mem::take(&mut self.pending_redirects)
     }
 
     fn bind_charged(&mut self, name: &str, value: EvalValue, span: Span) -> Result<(), EvalValue> {
@@ -555,21 +611,84 @@ fn eval_stmt(stmt: &Stmt, ctx: &mut Ctx) -> EvalValue {
             }
         }
         StmtKind::Expr { expr, redirects } => {
-            if !redirects.is_empty() {
+            if redirects.is_empty() {
+                return eval_expr(expr, ctx).unwrap_or_else(|error| error);
+            }
+            let prepared = match eval_redirects(redirects, ctx) {
+                Ok(prepared) => prepared,
+                Err(error) => return error,
+            };
+            ctx.pending_redirects = prepared;
+            let value = eval_expr(expr, ctx);
+            let leftovers = ctx.take_redirects();
+            match value {
+                Err(error) => error,
+                Ok(value) if leftovers.is_empty() => value,
+                Ok(_) => error(
+                    EvalErrorCode::Validation,
+                    "redirects apply only to an external command (`bin.<name>` or a command statement)",
+                    stmt.span,
+                ),
+            }
+        }
+        StmtKind::Cmd {
+            verb,
+            args,
+            actions,
+            redirects,
+        } => {
+            if !actions.is_empty() {
                 return error(
                     EvalErrorCode::Validation,
-                    "redirects are not available in the evaluator (T114/T116)",
+                    "`~action` suffixes are not available in T115",
                     stmt.span,
                 );
             }
-            eval_expr(expr, ctx).unwrap_or_else(|error| error)
+            let prepared = match eval_redirects(redirects, ctx) {
+                Ok(prepared) => prepared,
+                Err(error) => return error,
+            };
+            let values = match eval_args(args, ctx) {
+                Ok(values) => values,
+                Err(error) => return error,
+            };
+            let argv = match argv_from_values(values, stmt.span) {
+                Ok(argv) => argv,
+                Err(error) => return error,
+            };
+            ctx.pending_redirects = prepared;
+            match run_external_command(verb, argv, None, stmt.span, ctx, ExternalMode::Status) {
+                Ok(value) => value,
+                Err(error) => error,
+            }
         }
-        StmtKind::Cmd { .. } => error(
-            EvalErrorCode::Validation,
-            "command statements are not available in the evaluator (T114/T116)",
-            stmt.span,
-        ),
     }
+}
+
+fn eval_redirects(
+    redirects: &[Redirect],
+    ctx: &mut Ctx,
+) -> Result<Vec<PendingRedirect>, EvalValue> {
+    let mut out = Vec::with_capacity(redirects.len());
+    for redirect in redirects {
+        let value = eval_expr(&redirect.target, ctx)?;
+        let EvalValue::Str(target) = value else {
+            return Err(error(
+                EvalErrorCode::Type,
+                format!(
+                    "redirect target must be a Str path, got {}",
+                    value.type_name()
+                ),
+                redirect.span,
+            ));
+        };
+        out.push(PendingRedirect {
+            kind: redirect.kind,
+            target,
+            span: redirect.span,
+        });
+    }
+    Ok(out)
 }
 
 fn eval_for(var: &str, iter: &Expr, body: &Block, span: Span, ctx: &mut Ctx) -> EvalValue {
@@ -789,6 +908,12 @@ fn eval_expr_inner(expr: &Expr, ctx: &mut Ctx) -> Result<EvalValue, EvalValue> {
             })))
         }
         ExprKind::Unary { op, expr: inner } => {
+            if *op == crate::ast::UnaryOp::Not
+                && let Some((bin, args)) = external_call_parts(inner)
+            {
+                let truth = eval_external_status(&bin, &args, expr.span, ctx)?;
+                return Ok(EvalValue::Bool(!truth));
+            }
             let value = eval_expr(inner, ctx)?;
             Ok(semantics::unary_value(*op, &value, expr.span))
         }
@@ -830,21 +955,21 @@ fn eval_binary(
 ) -> Result<EvalValue, EvalValue> {
     match op {
         BinOp::AndAnd | BinOp::OrOr => {
-            let left = eval_expr(lhs, ctx)?;
+            let left = eval_boolean_operand(lhs, ctx)?;
             match op {
                 BinOp::AndAnd => {
-                    if !semantics::is_truthy(&left) {
+                    if !left {
                         return Ok(EvalValue::Bool(false));
                     }
-                    let right = eval_expr(rhs, ctx)?;
-                    Ok(EvalValue::Bool(semantics::is_truthy(&right)))
+                    let right = eval_boolean_operand(rhs, ctx)?;
+                    Ok(EvalValue::Bool(right))
                 }
                 BinOp::OrOr => {
-                    if semantics::is_truthy(&left) {
+                    if left {
                         return Ok(EvalValue::Bool(true));
                     }
-                    let right = eval_expr(rhs, ctx)?;
-                    Ok(EvalValue::Bool(semantics::is_truthy(&right)))
+                    let right = eval_boolean_operand(rhs, ctx)?;
+                    Ok(EvalValue::Bool(right))
                 }
                 _ => Ok(EvalValue::Null),
             }
@@ -923,11 +1048,25 @@ fn eval_pipe(lhs: &Expr, rhs: &Expr, span: Span, ctx: &mut Ctx) -> Result<EvalVa
         ExprKind::Ident(name) => call_by_name(name, Some(left), &[], span, ctx),
         ExprKind::Call { name, args } => call_by_name(name, Some(left), args, span, ctx),
         _ => {
-            if let Some(path) = path_chain(rhs)
-                && ctx.has_mounted(&path)
-            {
-                let label = path.join(".");
-                return call_mounted_named(&path, Some(left), &[], span, ctx, &label);
+            if let Some((path, args)) = call_path_parts(rhs) {
+                if path.len() == 2 && path[0] == "bin" {
+                    let stdin = pipeline_stdin(&left, span)?;
+                    return eval_external_stream(&path[1], &args, Some(stdin), span, ctx);
+                }
+                if ctx.has_mounted(&path) {
+                    let label = path.join(".");
+                    return call_mounted_named(&path, Some(left), &args, span, ctx, &label);
+                }
+                let full = path.join(".");
+                if crate::stdlib::is_builtin(&full) {
+                    return call_builtin_named(&full, Some(left), &args, span, ctx);
+                }
+                if let Some(path) = path_chain(rhs)
+                    && ctx.has_mounted(&path)
+                {
+                    let label = path.join(".");
+                    return call_mounted_named(&path, Some(left), &[], span, ctx, &label);
+                }
             }
             let value = eval_expr(rhs, ctx)?;
             if matches!(value, EvalValue::Closure(_)) {
@@ -1334,6 +1473,16 @@ fn eval_member_call(
             );
             if not_found && let Some(mut path) = base_chain {
                 path.push(name.to_string());
+                if path.first().map(String::as_str) == Some("bin") && path.len() == 2 {
+                    return eval_external_command(
+                        &path[1],
+                        args,
+                        None,
+                        span,
+                        ctx,
+                        ExternalMode::Value,
+                    );
+                }
                 if ctx.has_mounted(&path) {
                     let label = path.join(".");
                     return call_mounted_named(&path, None, args, span, ctx, &label);
@@ -1420,20 +1569,16 @@ fn eval_postfix(
     {
         return eval_member_call(base, name, args, span, ctx);
     }
-    let base_value = eval_expr(base, ctx)?;
-    match step {
-        Postfix::Member { name, args: _ } => match base_value {
-            EvalValue::Map(map) => {
-                let Some(field) = map.get(name).cloned() else {
-                    return Err(error(
-                        EvalErrorCode::NotFound,
-                        format!("no field `{name}` in map"),
-                        span,
-                    ));
-                };
-                Ok(field)
-            }
-            other => Err(error(
+    if let Postfix::Member { name, args: None } = step {
+        return match eval_expr(base, ctx) {
+            Ok(EvalValue::Map(map)) => map.get(name).cloned().ok_or_else(|| {
+                error(
+                    EvalErrorCode::NotFound,
+                    format!("no field `{name}` in map"),
+                    span,
+                )
+            }),
+            Ok(other) => Err(error(
                 EvalErrorCode::Type,
                 format!(
                     "cannot call or read `.{}` on {}; builtins arrive in T114",
@@ -1442,7 +1587,30 @@ fn eval_postfix(
                 ),
                 span,
             )),
-        },
+            Err(value) => {
+                let not_found = matches!(
+                    &value,
+                    EvalValue::Error(err) if err.code == EvalErrorCode::NotFound
+                );
+                let bin_root = matches!(
+                    path_chain(base).as_deref(),
+                    Some([root]) if root == "bin"
+                );
+                if not_found && bin_root {
+                    eval_external_command(name, &[], None, span, ctx, ExternalMode::Value)
+                } else {
+                    Err(value)
+                }
+            }
+        };
+    }
+    let base_value = eval_expr(base, ctx)?;
+    match step {
+        Postfix::Member { .. } => Err(error(
+            EvalErrorCode::Validation,
+            "internal: member step was not handled",
+            span,
+        )),
         Postfix::Apply(args) => {
             let values = eval_args(args, ctx)?;
             if let EvalValue::Closure(_) = &base_value {
@@ -1513,5 +1681,320 @@ fn eval_postfix(
             "environment overlays are not available in the evaluator (T116)",
             span,
         )),
+    }
+}
+
+/// How an external command's result is presented to the script.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum ExternalMode {
+    /// L0 value context: stdout as a `Str`; non-zero is an error.
+    Value,
+    /// Cmd statement / boolean chain: status 0 → `true`, non-zero → `false`.
+    Status,
+    /// L1 pipeline stage: stdout as `List<Str>` lines; non-zero is an error.
+    Stream,
+}
+
+/// `bin.<name>` / `bin.<name>(args)` → `(name, args)`.
+fn external_call_parts(expr: &Expr) -> Option<(String, Vec<Arg>)> {
+    let ExprKind::Postfix { base, step } = &expr.kind else {
+        return None;
+    };
+    let Postfix::Member { name, args } = step else {
+        return None;
+    };
+    let path = path_chain(base)?;
+    if path.len() == 1 && path[0] == "bin" {
+        Some((name.clone(), args.clone().unwrap_or_default()))
+    } else {
+        None
+    }
+}
+
+/// A postfix call path `a.b.c(args)` → `([a,b,c], args)` (args empty when no parentheses).
+fn call_path_parts(expr: &Expr) -> Option<(Vec<String>, Vec<Arg>)> {
+    let ExprKind::Postfix { base, step } = &expr.kind else {
+        return None;
+    };
+    let Postfix::Member { name, args } = step else {
+        return None;
+    };
+    let mut path = path_chain(base)?;
+    path.push(name.clone());
+    Some((path, args.clone().unwrap_or_default()))
+}
+
+fn eval_boolean_operand(expr: &Expr, ctx: &mut Ctx) -> Result<bool, EvalValue> {
+    if let Some((bin, args)) = external_call_parts(expr) {
+        return eval_external_status(&bin, &args, expr.span, ctx);
+    }
+    let value = eval_expr(expr, ctx)?;
+    Ok(semantics::is_truthy(&value))
+}
+
+fn eval_external_status(
+    bin: &str,
+    args: &[Arg],
+    span: Span,
+    ctx: &mut Ctx,
+) -> Result<bool, EvalValue> {
+    let value = eval_external_command(bin, args, None, span, ctx, ExternalMode::Status)?;
+    match value {
+        EvalValue::Bool(flag) => Ok(flag),
+        _ => Ok(false),
+    }
+}
+
+fn eval_external_command(
+    bin: &str,
+    args: &[Arg],
+    stdin: Option<Vec<u8>>,
+    span: Span,
+    ctx: &mut Ctx,
+    mode: ExternalMode,
+) -> Result<EvalValue, EvalValue> {
+    let argv = eval_external_args(args, ctx)?;
+    run_external_command(bin, argv, stdin, span, ctx, mode)
+}
+
+fn eval_external_stream(
+    bin: &str,
+    args: &[Arg],
+    stdin: Option<Vec<u8>>,
+    span: Span,
+    ctx: &mut Ctx,
+) -> Result<EvalValue, EvalValue> {
+    eval_external_command(bin, args, stdin, span, ctx, ExternalMode::Stream)
+}
+
+fn eval_external_args(args: &[Arg], ctx: &mut Ctx) -> Result<Vec<String>, EvalValue> {
+    let mut out = Vec::new();
+    for arg in args {
+        match &arg.kind {
+            ArgKind::Expr(expr) => {
+                let value = eval_expr(expr, ctx)?;
+                append_argv_value(value, arg.span, &mut out)?;
+            }
+            ArgKind::Flag(flag) => {
+                ctx.charge(flag.len().saturating_add(24), arg.span)?;
+                out.push(flag.clone());
+            }
+            ArgKind::Named { name, .. } => {
+                return Err(error(
+                    EvalErrorCode::Type,
+                    format!("external commands do not accept named argument `{name}`"),
+                    arg.span,
+                ));
+            }
+        }
+    }
+    Ok(out)
+}
+
+fn argv_from_values(values: Vec<EvalValue>, span: Span) -> Result<Vec<String>, EvalValue> {
+    let mut out = Vec::new();
+    for value in values {
+        append_argv_value(value, span, &mut out)?;
+    }
+    Ok(out)
+}
+
+fn append_argv_value(value: EvalValue, span: Span, out: &mut Vec<String>) -> Result<(), EvalValue> {
+    match value {
+        EvalValue::Str(text) => out.push(text),
+        EvalValue::Int(number) => out.push(number.to_string()),
+        EvalValue::Float(number) => out.push(EvalValue::Float(number).to_text()),
+        EvalValue::Size(size) => out.push(size.to_string()),
+        EvalValue::Duration(duration) => out.push(duration.to_string()),
+        EvalValue::CellPath(path) => out.push(path),
+        EvalValue::List(items) => {
+            for item in items {
+                match item {
+                    EvalValue::Str(text) => out.push(text),
+                    other => {
+                        return Err(error(
+                            EvalErrorCode::Type,
+                            format!(
+                                "an external command List argument must contain only Str, got {}",
+                                other.type_name()
+                            ),
+                            span,
+                        ));
+                    }
+                }
+            }
+        }
+        other => {
+            return Err(error(
+                EvalErrorCode::Type,
+                format!(
+                    "an external command argument cannot be {} (argv entries are text; Bool is refused)",
+                    other.type_name()
+                ),
+                span,
+            ));
+        }
+    }
+    Ok(())
+}
+
+fn pipeline_stdin(value: &EvalValue, span: Span) -> Result<Vec<u8>, EvalValue> {
+    match value {
+        EvalValue::Str(text) => Ok(text.as_bytes().to_vec()),
+        EvalValue::List(items) => {
+            let mut text = String::new();
+            for item in items {
+                match item {
+                    EvalValue::Str(line) => {
+                        text.push_str(line);
+                        text.push('\n');
+                    }
+                    other => {
+                        return Err(error(
+                            EvalErrorCode::Type,
+                            format!(
+                                "pipeline stdin to an external command expects Str or List<Str>, got List containing {}",
+                                other.type_name()
+                            ),
+                            span,
+                        ));
+                    }
+                }
+            }
+            Ok(text.into_bytes())
+        }
+        other => Err(error(
+            EvalErrorCode::Type,
+            format!(
+                "pipeline stdin to an external command expects Str or List<Str>, got {}",
+                other.type_name()
+            ),
+            span,
+        )),
+    }
+}
+
+fn stderr_tail(bytes: &[u8]) -> String {
+    let text = String::from_utf8_lossy(bytes);
+    let trimmed = text.trim_end();
+    let chars: Vec<char> = trimmed.chars().collect();
+    if chars.len() <= 4096 {
+        trimmed.to_string()
+    } else {
+        chars[chars.len() - 4096..].iter().collect()
+    }
+}
+
+fn command_failure(bin: &str, status: i32, stderr: &[u8], span: Span) -> EvalValue {
+    let tail = stderr_tail(stderr);
+    let mut message = format!("command `{bin}` exited with status {status}");
+    if !tail.is_empty() {
+        message.push_str("; stderr: ");
+        message.push_str(&tail);
+    }
+    error(EvalErrorCode::Validation, message, span)
+}
+
+fn run_external_command(
+    bin: &str,
+    argv: Vec<String>,
+    stdin: Option<Vec<u8>>,
+    span: Span,
+    ctx: &mut Ctx,
+    mode: ExternalMode,
+) -> Result<EvalValue, EvalValue> {
+    let redirects = ctx.take_redirects();
+    let mut stdin_redirect: Option<(String, Span)> = None;
+    let mut stdout_redirect: Option<(bool, String, Span)> = None;
+    for redirect in redirects {
+        match redirect.kind {
+            RedirectKind::Stdin => {
+                stdin_redirect = Some((redirect.target, redirect.span));
+            }
+            RedirectKind::Stdout => {
+                stdout_redirect = Some((false, redirect.target, redirect.span));
+            }
+            RedirectKind::StdoutAppend => {
+                stdout_redirect = Some((true, redirect.target, redirect.span));
+            }
+            RedirectKind::Stderr
+            | RedirectKind::StderrAppend
+            | RedirectKind::Both
+            | RedirectKind::BothAppend => {
+                return Err(error(
+                    EvalErrorCode::Validation,
+                    "only `<`, `>` and `>>` redirects are implemented in T115",
+                    redirect.span,
+                ));
+            }
+        }
+    }
+    let mut stdin_bytes = stdin;
+    if let Some((path, redirect_span)) = stdin_redirect {
+        let Some(host) = ctx.host.as_mut() else {
+            return Err(error(
+                EvalErrorCode::NotFound,
+                format!("external binary `{bin}` is not available (no host configured)"),
+                span,
+            ));
+        };
+        let bytes = host
+            .read_redirect(&path)
+            .map_err(|failure| EvalValue::Error(attach_span(failure, redirect_span)))?;
+        stdin_bytes = Some(bytes);
+    }
+    let output: ExternalOutput = {
+        let Some(host) = ctx.host.as_mut() else {
+            return Err(error(
+                EvalErrorCode::NotFound,
+                format!("external binary `{bin}` is not available (no host configured)"),
+                span,
+            ));
+        };
+        host.run_external(bin, &argv, stdin_bytes.as_deref())
+            .map_err(|failure| EvalValue::Error(attach_span(failure, span)))?
+    };
+    let stdout_redirected = stdout_redirect.is_some();
+    if let Some((append, path, redirect_span)) = stdout_redirect {
+        let Some(host) = ctx.host.as_mut() else {
+            return Err(error(
+                EvalErrorCode::NotFound,
+                format!("external binary `{bin}` is not available (no host configured)"),
+                span,
+            ));
+        };
+        host.write_redirect(&path, append, &output.stdout)
+            .map_err(|failure| EvalValue::Error(attach_span(failure, redirect_span)))?;
+    }
+    ctx.charge(output.stdout.len().saturating_add(24), span)?;
+    match mode {
+        ExternalMode::Status => Ok(EvalValue::Bool(output.status == 0)),
+        ExternalMode::Value => {
+            if output.status != 0 {
+                return Err(command_failure(bin, output.status, &output.stderr, span));
+            }
+            if stdout_redirected {
+                Ok(EvalValue::Str(String::new()))
+            } else {
+                Ok(EvalValue::Str(
+                    String::from_utf8_lossy(&output.stdout).into_owned(),
+                ))
+            }
+        }
+        ExternalMode::Stream => {
+            if output.status != 0 {
+                return Err(command_failure(bin, output.status, &output.stderr, span));
+            }
+            if stdout_redirected {
+                return Ok(EvalValue::List(Vec::new()));
+            }
+            let text = String::from_utf8_lossy(&output.stdout);
+            let mut lines: Vec<EvalValue> = Vec::new();
+            for line in text.lines() {
+                ctx.charge(line.len().saturating_add(24), span)?;
+                lines.push(EvalValue::Str(line.to_string()));
+            }
+            Ok(EvalValue::List(lines))
+        }
     }
 }
