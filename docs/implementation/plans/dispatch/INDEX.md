@@ -31,3 +31,17 @@ ledger only (no worker assignments — the development session executes). One ro
 
 **M1 closed 2026-12-30** — research sign-off `M1-RESULTS.md`; records folded D226–D232, Q122–Q123; 388 tests (macOS + VM).
 Next: M1.5 language core (`M1.5-DoR.md`, ORD-110 …).
+
+## M1.5 — Language core (DoR: `M1.5-DoR.md`)
+
+| order | title | milestone | status | commit | kanban |
+|---|---|---|---|---|---|
+| [ORD-110](ORD-110-T110-lang-frontend.md) | T110 — `codex-lang` front end: lexer, parser, AST, canonical writer, fuzz | M1.5 | **dispatched → development** | — | `t_fb79d63d` |
+| ORD-111 | T111 — `EvalValue` and semantics | M1.5 | queued | — | `t_32031c1c` |
+| ORD-112 | T112 — control flow, closures, pipelines, `EvalBudget` (INV11) | M1.5 | queued | — | `t_5d952c24` |
+| ORD-113 | T113 — functions as nodes (`fn.user.*`), `export fn`, registry | M1.5 | queued | — | `t_d539482c` |
+| ORD-114 | T114 — stdlib L0–L1 | M1.5 | queued | — | `t_605363cd` |
+| ORD-115 | T115 — `codex run` (L0–L1) | M1.5 | queued | — | `t_1bf86dd9` |
+| ORD-116 | T116 — `set` from the language through the gate | M1.5 | queued | — | `t_521c5925` |
+| ORD-117 | T117 — exit script, INV11 corpus, fuzz, `tests/M1.5-EXIT.md` | M1.5 | queued | — | `t_cd07e49b` |
+| ORD-118 | T118 — benches/M1.5 | M1.5 | queued | — | `t_8616325a` |
