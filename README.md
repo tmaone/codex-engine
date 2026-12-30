@@ -138,6 +138,10 @@ Motion timing is a closed token table in `codex_proto::motion` (§21.19: `instan
 cadences; ease-out everywhere): `full` uses all, `minimal` keeps only `tick` (spinner), and
 `reduced` disables animation (`motion_active = false`, durations 0).
 
+## Type universe (M8.0, T147)
+
+`codex type <ext|mime|path> [--json]`, `codex get 'type."x.ts"'` / `type.mime."<mime>"` / `type."<path>"`, and `seed@version|@built|@refreshed` expose the compiled `codex-ground` seed (`seed/types.json`, built from `seed/sources` by `harvest/seed/build_types.py`; `--check` is in CI).
+
 ## Sessions (M7.0, T140)
 
 `codex daemon` journals sessions as `<state>/journal/session-<id>.jsonl` (0600, fsync per record;

@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-30",
+  "files": {
+    "application/vnd.iana.media-types.csv": {
+      "date": "2026-12-30",
+      "licence": "ICANN terms; no licence statement in the registry",
+      "sha256": "7901dbb4b4cafd5d33c6934e4ce6deced0068cb20ccb11eddc6a69a8d3e2d99d",
+      "source": "IANA media types registry (application, audio, font, image, message, model, multipart, text, video CSV exports)",
+      "url": "https://www.iana.org/assignments/media-types/",
+      "version": "registry fetched 2026-12-30"
+    },
+    "libmagic-digest.json": {
+      "date": "2026-12-30",
+      "licence": "BSD-2-clause-like (file/libmagic)",
+      "sha256": "dd1bffdec24f8e41701ba51ffdfdb805f7a7305f34394f0600550245697bcf25",
+      "source": "libmagic rule names + common magic signatures from the local file(1) database",
+      "url": "file:///usr/share/file/magic",
+      "version": "file-5.41"
+    },
+    "linguist-languages.yml": {
+      "date": "2026-12-30",
+      "licence": "MIT",
+      "sha256": "bd94f41e98cbba24ccd0aa4349fa785a908e0a00dafdca878b14ba3d14f2b0ef",
+      "source": "GitHub Linguist languages.yml",
+      "url": "https://raw.githubusercontent.com/github-linguist/linguist/main/lib/linguist/languages.yml",
+      "version": "main@2026-12-30"
+    },
+    "macos-uti.json": {
+      "date": "2026-12-30",
+      "licence": "system data (Apple)",
+      "sha256": "7434c08c9a7307b3212e09fddebca027702450794646055357313d986b8dbe0b",
+      "source": "macOS LaunchServices lsregister -dump compacted to {uti, extensions[], conforms_to[]}",
+      "url": "lsregister -dump",
+      "version": "macOS 27.3.1"
+    },
+    "mime-db.json": {
+      "date": "2026-12-30",
+      "licence": "MIT",
+      "sha256": "8ad84f51b7f6108bb3e17a396675a1c55c8089de8e38aeb49ff4224228624b9c",
+      "source": "mime-db (jshttp/mime-db)",
+      "url": "https://cdn.jsdelivr.net/npm/mime-db@1.54.0/db.json",
+      "version": "1.54.0"
+    },
+    "mime.types": {
+      "date": "2026-12-30",
+      "licence": "public domain (Apache httpd mime.types header)",
+      "sha256": "57265fdf030202387c23e44283d440cab368a031214566b538b4b27064ed23df",
+      "source": "system /etc/apache2/mime.types",
+      "url": "file:///etc/apache2/mime.types",
+      "version": "Darwin 27.3.0"
+    },
+    "shared-mime-info.xml": {
+      "date": "2026-12-30",
+      "licence": "GPL-2.0-or-later",
+      "sha256": "d8deef937f79334f99e3131740105fca4bb99db9ffbb43ab5068ff862f9e5431",
+      "source": "shared-mime-info freedesktop.org.xml.in",
+      "url": "https://gitlab.freedesktop.org/xdg/shared-mime-info/-/raw/2.4/data/freedesktop.org.xml.in",
+      "version": "2.4"
+    }
+  }
+}

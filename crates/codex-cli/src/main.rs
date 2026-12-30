@@ -34,6 +34,7 @@ mod run;
 mod segment;
 mod service_cmd;
 mod tree;
+mod type_cmd;
 mod write;
 
 use std::io::Write;
@@ -42,12 +43,27 @@ use std::process::ExitCode;
 use clap::Parser;
 
 use crate::cli::{AgentsCommand, Cli, Command, FnCommand, IndexCommand, SwitchesCommand};
+
+/// The host graph plus the compiled-seed domains (`type`, `seed`), mounted alongside the
+/// registered domains so `codex get 'type."x.ts"'` and `seed.version` use the existing get path.
+fn host_graph() -> codex_graph::Graph {
+    let mut graph = codex_graph::Graph::host();
+    graph.mount(Box::new(codex_ground::TypeResolver::new()));
+    graph.mount(Box::new(codex_ground::SeedResolver::new()));
+    graph
+}
+
 fn main() -> ExitCode {
     let cli = Cli::parse();
     let result = match cli.command {
         Command::Get { cell, json, pretty } => {
-            let graph = codex_graph::Graph::host();
-            get::run(&graph, &cell, json, pretty)
+            if let Some(seed_name) = type_cmd::seed_cell_arg(&cell) {
+                type_cmd::run_seed_cell(seed_name, &cell, json, pretty)
+            } else {
+                let graph = host_graph();
+                let cell = type_cmd::normalize_get_cell(&cell);
+                get::run(&graph, &cell, json, pretty)
+            }
         }
         Command::Tree {
             cell,
@@ -55,9 +71,10 @@ fn main() -> ExitCode {
             json,
             pretty,
         } => {
-            let graph = codex_graph::Graph::host();
+            let graph = host_graph();
             tree::run(&graph, &cell, depth, json, pretty)
         }
+        Command::Type { arg, json } => type_cmd::run(&arg, json),
         Command::Cd { loc } => ctx_cmd::run_cd(loc.as_deref()),
         Command::Pushd { loc } => ctx_cmd::run_pushd(&loc),
         Command::Popd => ctx_cmd::run_popd(),

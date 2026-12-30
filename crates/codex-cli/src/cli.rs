@@ -44,6 +44,14 @@ pub(crate) enum Command {
         #[arg(long)]
         pretty: bool,
     },
+    /// Look up a file type by extension, MIME type or path (`codex type x.ts`, `image/png`, `./photo.png`)
+    Type {
+        /// Extension (`x.ts`/`ts`), MIME (`image/png`) or path (`./photo.png`, `/tmp/x`)
+        arg: String,
+        /// Print the result as JSON (candidates array, merged record, or recognition object)
+        #[arg(long)]
+        json: bool,
+    },
     /// Change the session location (`ctx.loc`; fs paths also set `ctx.cwd`)
     Cd {
         /// Location: an fs path (`/…`, `~…`, `.`, `..`, an existing dir) or a graph cell path

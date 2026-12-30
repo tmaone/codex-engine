@@ -299,6 +299,7 @@ dependencies = [
  "blake3",
  "clap",
  "codex-graph",
+ "codex-ground",
  "codex-index",
  "codex-lang",
  "codex-mcp",
@@ -329,6 +330,17 @@ dependencies = [
  "codex-formats",
  "codex-proto",
  "codex-write",
+ "serde",
+ "serde_json",
+ "tempfile",
+]
+
+[[package]]
+name = "codex-ground"
+version = "0.0.1"
+dependencies = [
+ "codex-graph",
+ "codex-proto",
  "serde",
  "serde_json",
  "tempfile",

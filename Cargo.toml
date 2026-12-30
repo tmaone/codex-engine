@@ -10,6 +10,7 @@ members = [
     "crates/codex-redact",
     "crates/codex-index",
     "crates/codex-mcp",
+    "crates/codex-ground",
 ]
 
 [workspace.package]

@@ -190,3 +190,5 @@ table; the 3-pane criterion is moved with the TUI family (recorded in M5's DoR w
 Fresh do-overs: the owner's re-consideration is answered for M5 and M8.0 by this schedule.
 
 **CI red (2026-12-30, owner)**: the `ci` runs on 52784978455 and 52773738708 fail two tests — macOS `m4_exit` (recall for agent `hermes`: limit 8 taken before the agent-grant/scope filter, so on the GA runner no in-root card survives) and ubuntu `run_set_cli` (`contains("at 1:1")` passes only by substring accident when the column is 1:10x). ORD-148 written; runs **after ORD-142 (T147) and before ORD-143 (T148)**; also adds `--no-fail-fast` to the CI test step so all failures surface.
+
+- T147 (ORD-142): `codex-ground` type-universe seed (merged `type.*` records, recognition with probe seam, `seed@*`, `codex type`, deterministic `harvest/seed/build_types.py --check` in CI) — done; next ORD-148 CI fixes before ORD-143.

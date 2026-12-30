@@ -23,6 +23,7 @@ workspace = true
 [dependencies]
 clap = { version = "4.6", features = ["derive"] }
 codex-graph = { version = "0.0.1", path = "../codex-graph" }
+codex-ground = { version = "0.0.1", path = "../codex-ground" }
 codex-index = { version = "0.0.1", path = "../codex-index" }
 codex-lang = { version = "0.0.1", path = "../codex-lang" }
 codex-mcp = { version = "0.0.1", path = "../codex-mcp" }

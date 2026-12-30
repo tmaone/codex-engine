@@ -98,3 +98,97 @@ Env: host macOS arm64 (has `file`, `mdls`, `lsregister`), cargo 1.101; repo `mai
 codex-proto, codex-redact, codex-write; `harvest/` exists; CI ubuntu + macOS + docs.
 
 ## ACK
+
+Accepted at `1f146e2` (790 prior tests); T147 executes in the development session on `main`.
+Scope held to `crates/codex-ground/**`, `crates/codex-cli/src/{type_cmd.rs,cli.rs,main.rs}`,
+`crates/codex-ground/tests/{types,recognition}.rs`, `crates/codex-cli/tests/type_cli.rs`,
+`seed/**`, `harvest/seed/**`, `.github/workflows/ci.yml` (one seed check step), root
+`Cargo.toml`/`Cargo.lock` (new workspace member), `README.md` (one line), this order file and one
+line in `plans/NEXT-STEPS.md`. No `unsafe`; no `unwrap`/`expect` in library code; no network at
+build, test or run.
+
+## RESULT
+
+### Delivered
+
+- **New crate `codex-ground`** (`crates/codex-ground/`): `types.rs` (merged record model,
+  extension index lookup, `type` and `seed` resolvers), `recognition.rs` (`Probe` seam,
+  `HostProbe`, `FixtureProbe`, content-before-name recognition), `seed.rs` (embedded
+  `seed/types.json`, pure-Rust SHA-256 version, `built`/`refreshed`). Workspace members updated.
+- **Seed build** (`seed/sources/*`, `seed/provenance.json`, `seed/types.json`,
+  `harvest/seed/{fetch.py,build_types.py,README.md}`): deterministic stdlib Python;
+  `--check` recomputes bytes/sha and fails on drift; CI `rust` job runs
+  `python3 harvest/seed/build_types.py --check` on ubuntu + macOS. The test in
+  `crates/codex-ground/tests/types.rs` runs the committed check and a mutated temporary copy
+  (fails as required; skipped with a recorded reason only if `python3` is absent).
+- **Seed cells**: `codex get seed@version` (SHA-256
+  `3b3f7bfcb81f914cae537846893e8a7534ebe1d3f6fae79a2411dd8c79cfc360`, equal to
+  `sha256sum seed/types.json`), `seed@built` = `2026-12-30` (from `seed/provenance.json`,
+  never wall clock at query time), `seed@refreshed` = `null` (`--json` type `Null`; no
+  type-seed refresh in T147). `codex get seed.version|seed.built|seed.refreshed` also works
+  through the mounted `seed` resolver.
+- **Type cells and CLI**: `codex type x.ts --json` → exactly two candidates
+  (`text/typescript` / TypeScript / sources `["linguist"]`, confidence 0.95; `video/mp2t` /
+  sources `["mime-db","iana","mime.types"]`, confidence 0.85); `codex type image/png --json`
+  → merged record; `codex type <path> --json` → recognition; `codex get 'type."x.ts"' --json`,
+  `get 'type.mime."text/typescript"' --json` (and unquoted `type.mime.image/png` normalised),
+  and `get 'type."<path>"'` use the existing get path.
+- **Recognition**: order content magic → UTI/OS → filename/extension → unknown. `.png` with
+  JPEG magic returns `image/jpeg`, `by:"magic"`, `magic:"ffd8ff"`, `disagree:[{by:"extension",
+  mime:"image/png"}]`; UTI used when magic is silent; extension when both silent; unknown
+  stays `application/octet-stream`, `by:"unknown"`, with observed hex magic prefix. Gap rules:
+  `PAR1` → `application/vnd.apache.parquet`, `377f0682` → `application/x-sqlite-wal`,
+  filename `Dockerfile` → `text/x-dockerfile` (language `Dockerfile`; filename rule outranks
+  libmagic's generic `text/plain` answer, real content magic still wins). Host probes are
+  `file -b --mime-type`, `mdls -name kMDItemContentType -raw`, and `xdg-mime`/`gio` on Linux;
+  fixtures inject answers through `FixtureProbe`.
+- **Seeded sources** (`seed/provenance.json`, all dated 2026-12-30):
+
+  | file | version | sha256 |
+  |---|---|---|
+  | `application/vnd.iana.media-types.csv` | registry fetched 2026-12-30 | `7901dbb4b4cafd5d33c6934e4ce6deced0068cb20ccb11eddc6a69a8d3e2d99d` |
+  | `mime-db.json` | 1.54.0 | `8ad84f51b7f6108bb3e17a396675a1c55c8089de8e38aeb49ff4224228624b9c` |
+  | `linguist-languages.yml` | main@2026-12-30 | `bd94f41e98cbba24ccd0aa4349fa785a908e0a00dafdca878b14ba3d14f2b0ef` |
+  | `shared-mime-info.xml` | 2.4 | `d8deef937f79334f99e3131740105fca4bb99db9ffbb43ab5068ff862f9e5431` |
+  | `mime.types` | Darwin 27.3.0 (`/etc/apache2/mime.types`) | `57265fdf030202387c23e44283d440cab368a031214566b538b4b27064ed23df` |
+  | `macos-uti.json` | macOS 27.3.1 (compact derivative) | `7434c08c9a7307b3212e09fddebca027702450794646055357313d986b8dbe0b` |
+  | `libmagic-digest.json` | file-5.41 | `dd1bffdec24f8e41701ba51ffdfdb805f7a7305f34394f0600550245697bcf25` |
+
+  No nginx or separate Python mime table variant was present/captured;
+  `/etc/apache2/mime.types` supplies the system table. Raw `lsregister -dump` (24.5 MB) is not
+  committed; the compact derivative is.
+- **Sizes**: `seed/types.json` = **1,113,458 bytes** (budget ≤ 1.5 MB);
+  `seed/sources/` = **1,147,972 bytes** total (budget ≤ 6 MB).
+- **Extension index ordering rule**: linguist claims (confidence 0.95) before mime-db claims
+  (0.85) before mime.types claims (0.75); IANA adds provenance to registered MIMEs;
+  candidates are sorted by confidence descending, then MIME, then language; `.ts` has exactly
+  two (Linguist's XML/`.ts` Qt-translation claim is excluded from the index — recorded noise,
+  `EXCLUDED_EXTENSION_CLAIMS`). `.m4` has two Linguist claimants (M4, M4Sugar, both
+  `application/x-m4`); `.h` has C/C++/Objective-C (`text/x-c`, `text/x-c++`, `text/x-objc`).
+- **Chosen gap MIMEs**: Parquet `application/vnd.apache.parquet` (Apache/IANA-style vendor
+  name; magic `PAR1`); SQLite WAL `application/x-sqlite-wal` (private `x-` name, magic
+  `377f0682`, extension `db-wal`); Dockerfile `text/x-dockerfile` (private `x-` name,
+  language `Dockerfile`, filename-only). These are recorded in `seed/types.json` with source
+  `gap`.
+
+### Divergences recorded
+
+- `TypeRecord.extensions` uses `Arc<str>` rather than `Rc<str>`: `codex_graph::Resolver`
+  requires `Send + Sync`, and `Seed` is held in the static resolvers (`Rc` is neither). The
+  model field is otherwise `extensions[]` of strings; JSON shape is unchanged.
+- The stored `seed/types.json` omits empty/null optional record fields (`view`,
+  `capabilities`, `parent`, `language`, empty `globs`/`aliases`/`magic_rules`) to stay under
+  the 1.5 MB budget; the Rust `TypeRecord` model keeps all fields with serde defaults and CLI
+  record output emits them (`view:null`, `capabilities:[]`, etc.).
+- UTI fallback maps every UTI with an extension to the highest-ranked extension claimant, so
+  the merged record set includes 4,091 types (union + fallback) — recorded, not a test failure.
+
+### Verification
+
+- `cargo fmt --all -- --check` clean.
+- `cargo clippy --workspace --all-targets -- -D warnings` clean.
+- `cargo test --workspace`: **806 passed, 0 failed** (790 prior + 16 new: 5 `types`, 6
+  `recognition`, 4 `type_cli`, 1 SHA-256 unit); no `unsafe`; no literal secret-shaped strings.
+- `python3 harvest/seed/build_types.py --check` → sha256 `3b3f7bfc…`, 1,113,458 bytes, passes.
+- `python3 tools/docs/build.py` unchanged generated views (`records 857 sections 507 edition
+  1165329 chars`); `check.py` exits 1 only on the pre-existing `Q01` baseline.

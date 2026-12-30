@@ -25,6 +25,8 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
+      - name: Seed reproducibility check
+        run: python3 harvest/seed/build_types.py --check
       - uses: dtolnay/rust-toolchain@master
         with:
           toolchain: 1.101.0
