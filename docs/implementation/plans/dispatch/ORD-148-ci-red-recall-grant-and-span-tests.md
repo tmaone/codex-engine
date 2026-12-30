@@ -1,0 +1,86 @@
+# ORD-148 — CI red: fix the two platform-dependent test failures (recall grant filter before the limit; span assertions that pass by substring accident) and make CI surface every failure
+
+status: queued — **runs immediately after ORD-142 (T147) and before ORD-143 (T148)** per the
+owner's instruction ("some tests are failing in the ci … order developer a fix after his order
+and before the next") · milestone: remediation (counts to the test baseline of M8.0) · refs:
+CI runs 52784978455 (schedule push) and 52773738708 (M3-DoR push): both fail the same two tests
+on the two OSes; §30 / M4 T128 agent grants (default deny, in-root reads), M4 `recall` tool,
+§17.1 (error text `E_CODE: message` + `  at line:col`); T116 `run_set_cli.rs`; §18 nothing.
+Repo at `1f146e2` + the T147 commits (this order must not revert any of T147).
+
+## What CI says (verified from the logs, 2026-12-30)
+
+1. **`rust · macos-latest`, `crates/codex-cli/tests/m4_exit.rs:312`** —
+   `m4_exit_session_resolve_recall_mutate_denials_resources_and_audit` FAILED:
+   `tools/call recall {"intent":"path","limit":8}` as agent `hermes` (roots =
+   `<tmp>/home/.config/fish`) → `E_GRANT_DENIED: agent hermes: no recall result for path is
+   inside the agent roots`. `grep` shows: the ubuntu job's `m4_exit` passed (9 tests), so this
+   is host-dependent, not OS logic.
+2. **`rust · ubuntu-24.04`, `crates/codex-cli/tests/run_set_cli.rs:195`** —
+   `refusals_and_failing_values_stop_the_script_with_span` FAILED: the error is
+   `E_NOT_FOUND: unbound identifier \`missing_name\`\n  at 1:62`; line 195 asserts
+   `error.contains("at 1:1")`. Locally the same test passes because the fixture path is longer
+   and the column is `1:105` — **"at 1:1" is a substring of "at 1:105"** (verified: the dev
+   binary prints `at 1:105` for the same script with this host's temp path). The assertion is an
+   accidental pass, not a check.
+3. **Fail-fast hides the rest.** `cargo test --workspace` stops a job at the first failing test
+   target, so ubuntu stopped at `run_set_cli` and macOS stopped at `m4_exit` — unknown whether
+   other targets would fail (the 9-test `m4_exit` on ubuntu passed; the other macOS targets
+   after `m4_exit` never ran).
+
+## Root causes and the fixes (class, not just instance)
+
+- **A — recall applies the scope and the agent grant after the limit cut (implementation bug,
+  security semantics).** `Server::call_recall` calls `index_recall(..., limit)` and only then
+  retains cards by `scope` and by the identity's roots: an agent's `limit` is spent on cards it
+  may never see, so what it gets depends on what else is on the host (the GA macOS runner's
+  candidate mix differs from the dev Mac → the fixture's in-root PATH card falls out of the
+  top 8 → denial; locally it ranks 2 and passes). Fix: **scope and the allowed-predicate are
+  applied inside the recall candidate set before the limit cut** (e.g. `RecallOptions { scope?,
+  allowed: Option<&dyn Fn(&str) -> bool>, .. }`, or an over-fetch loop: request, filter, repeat
+  while allowed < limit and candidates remain, capped). The agent gets up to `limit` cards that
+  are inside its roots; `E_GRANT_DENIED … no recall result for \`intent\` is inside the agent
+  roots` is returned **only when the index has no allowed match at all** (not merely none in
+  the first `limit`). Operator identity unchanged. Ranking/tie-break stays deterministic
+  (`compare_candidates`). `m4_exit`'s recall call may additionally pass the agent's `scope`
+  (the tool supports it) so the test is host-independent either way; the regression test forces
+  the starvation case with a fixture (N ≥ limit cards outside roots ranking above an in-root
+  match).
+  **Regression test** (in `codex-mcp` tests or `m4_exit`): a fixture whose index has ≥ `limit`
+  cards outside the roots ranking above an in-root match → recall returns the in-root match;
+  a roots scope with zero matches anywhere → still the denial. Confirm `m4_exit` still passes.
+- **B — the span assertions pass by substring accident.** Fix `run_set_cli.rs:195` to compute
+  the exact expected column from the source:
+  `let col = failing_value.find("missing_name").unwrap() + 1;` and assert the error contains
+  `format!("  at 1:{col}")` (the two-space indent of the span line), not `"at 1:1"`. Audit
+  every `contains("at 1:1")` in the CLI tests (4 sites: `run_cli.rs:186`, `run_set_cli.rs:178`,
+  `:184`, `:195`): the statement-level ones (`1:1`) must assert the exact span line (e.g.
+  `lines().any(|l| l == "  at 1:1")`), never a substring that `1:10`–`1:19` / `1:100` also
+  satisfy. **Do not change the error spans**: the identifier span (`at 1:<col of the
+  identifier>`) is the correct behaviour for a failing value expression; the test was wrong.
+- **C — CI must show every failure in one run.** `.github/workflows/ci.yml`: `cargo test
+  --workspace --no-fail-fast` (both OSes) so a red run lists all failing targets. Keep the
+  matrix otherwise unchanged.
+
+## Scope (allowed paths)
+`crates/codex-mcp/src/{server.rs, tools.rs?}` and `crates/codex-index/src/recall.rs` (the
+allowed-predicate / over-fetch), `crates/codex-mcp/tests/*` (regression), `crates/codex-cli/
+tests/{run_set_cli.rs, run_cli.rs, m4_exit.rs}` (assertions; a scope-check line if needed),
+`.github/workflows/ci.yml` (one flag), this order file, `plans/NEXT-STEPS.md` (one line).
+No `unsafe`; no `unwrap`/`expect` in library code; no change to T147's files; do not weaken a
+test to make it pass (the grant semantics get stricter, the tests get exact).
+
+## Acceptance
+`cargo fmt --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo test --workspace
+--no-fail-fast` green locally (all prior tests intact; the new regression test counts); the
+pushed commit's CI run on `main` is **green on ubuntu-24.04, macos-latest and docs** — paste
+the run id/URL into `## RESULT` and wait for it before declaring done (if the run is still
+queued, `## RESULT` records the run id and the verification step re-checks it); `## ACK` /
+`## RESULT` (the implementation approach chosen, the sites fixed, the CI run).
+
+Executor: the **development** session (sequential, `main`); persona per `AGENTS.md`.
+Env: host macOS arm64 (reproduces the substring accident: `target/debug/codex run` with a
+temp-HOME fixture prints `  at 1:<col>` where col = 105 here), cargo 1.101; CI runs ubuntu +
+macOS + docs.
+
+## ACK

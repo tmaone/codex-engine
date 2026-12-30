@@ -124,6 +124,7 @@ Next: M2 discovery and the graph (Annex D M2); SR-13 nix reader lands there; cod
 | ORD-145 | T150 — Nix meta sweep job (<30 s) + option knowledge + counter-offer | M8.0 | queued | — | `t_a97a5047` |
 | ORD-146 | T151 — `pkg.search` offline, `pkg.default` per host, docs | M8.0 | queued | — | `t_07c4ed45` |
 | ORD-147 | T152 — exit doc + benches + seed reproducibility | M8.0 | queued | — | `t_105d8abd` |
+| [ORD-148](ORD-148-ci-red-recall-grant-and-span-tests.md) | CI red fix — recall scope/agent-grant filter **before** the limit cut (macOS m4_exit), exact span assertions (ubuntu run_set_cli), CI `--no-fail-fast` | remediation | **queued — next after ORD-142, before ORD-143** | — | ``t_cac76281`` |
 
 **M8.0 ordered 2026-12-30** (owner: "go for the m8") in the GPU-lease window — CPU-only, no card-description text. Schedule after it: see `plans/NEXT-STEPS.md` § Lease-window schedule.
 
