@@ -68,3 +68,42 @@ Next: M2 discovery and the graph (Annex D M2); SR-13 nix reader lands there; cod
 **M2 closed 2026-12-30** — research sign-off `M2-RESULTS.md`; records folded D243–D250; 640 tests; exit checklist `tests/M2-EXIT.md`; gates PASS after one recorded miss round (T124 → T124b); R25 partial (semantic M3), R18→R20 label corrected. Next: M3 semantic retrieval (§25.2 dense tier); M9.0 (network, SR-14/SR-15) in Annex D, not ordered.
 
 **M2 started 2026-12-30** — DoR `M2-DoR.md` (D1–D8 fixed; pre-stated gates: fuzzy recall@10 ≥ 0.95 / recall@5 ≥ 0.85 / MRR ≥ 0.65; lexical recall@10 ≥ 0.90 / recall@5 ≥ 0.80 / MRR ≥ 0.60; Annex I latency rows).
+
+## M4 — Agent surface (DoR: `M4-DoR.md`; closes Ring 1 / v1.0)
+
+| order | title | milestone | status | commit | kanban |
+|---|---|---|---|---|---|
+| [ORD-126](ORD-126-T126-codex-mcp-bridge.md) | T126 — `codex-mcp`: crate + `codex mcp` stdio (2026-07-28), `resolve`/`children`/`status`, pagination | M4 | **dispatched → development** | — | `t_5b7d6db2` |
+| ORD-127 | T127 — MCP `recall` tool over `codex-index` | M4 | queued | — | `t_ebd34356` |
+| ORD-128 | T128 — agent identity + grants file, default deny, audit JSONL, `codex audit` | M4 | queued | — | `t_18253e5f` |
+| ORD-129 | T129 — MCP `mutate` through the gate: dry-run diff + one-shot `confirm_token` | M4 | queued | — | `t_43bb704e` |
+| ORD-130 | T130 — MCP `exec` (allowlist, argv, caps) + `jobs list` + `status` fields | M4 | queued | — | `t_98f1cda5` |
+| ORD-131 | T131 — MCP resources + `subscriptions/listen`, `ttlMs`/`cacheScope` | M4 | queued | — | `t_94407402` |
+| ORD-132 | T132 — M4 end-to-end harness + `tests/M4-EXIT.md` | M4 | queued | — | `t_ff0a6fcb` |
+
+**M4 ordered 2026-12-30** — DoR `M4-DoR.md` (D1–D10). CPU-only; no GPU/card dependency.
+
+## M2.5 — Layers, components, context, switches (DoR: `M2.5-DoR.md`; v0.2)
+
+| order | title | milestone | status | commit | kanban |
+|---|---|---|---|---|---|
+| ORD-133 | T133 — `@layers` facet + pair table + `shell.default@layers` | M2.5 | queued | — | `t_258186c3` |
+| ORD-134 | T134 — `comp.*` recipe records for fish (six surfaces) | M2.5 | queued | — | `t_44624146` |
+| ORD-135 | T135 — `ctx.*` (cwd, aliases, history head) | M2.5 | queued | — | `t_06ccd0e7` |
+| ORD-136 | T136 — `@switches` derivation (top 30 binaries) + typed call refusal + exit doc | M2.5 | queued | — | `t_5fb686fa` |
+
+**M2.5 ordered 2026-12-30** (after M4); DoR `M2.5-DoR.md` (D1–D6); CPU-only, reads the captured `--help`/man corpus.
+
+## M7.0 — Service attachment and motion (DoR: `M7.0-DoR.md`; v0.9)
+
+| order | title | milestone | status | commit | kanban |
+|---|---|---|---|---|---|
+| ORD-137 | T137 — `codex service` verbs + unit templates + `--print` (launchd/systemd/OpenRC) | M7.0 | queued | — | `t_1caac0c8` |
+| ORD-138 | T138 — `codex daemon run` supervision, status fields, daemon segment | M7.0 | queued | — | `t_767f79bc` |
+| ORD-139 | T139 — upgrade handoff (drain/verify/swap/restart/rollback) under a running job | M7.0 | queued | — | `t_8a1a6659` |
+| ORD-140 | T140 — client resume across restart + motion tokens + reduced mode | M7.0 | queued | — | `t_2d4c0b21` |
+| ORD-141 | T141 — `tests/M7-EXIT.md` + macOS and systemd VM checks | M7.0 | queued | — | `t_e5e84548` |
+
+**M7.0 ordered 2026-12-30** (after M2.5); DoR `M7.0-DoR.md` (D1–D8); CPU-only; Linux checks on Lima `codex-ubuntu-26.04`.
+
+**Deferred**: M3 (semantic tier) — order when the GPU is free (cards-full holds the M1 GPU); M5, M8.0 — re-consider after M4/M2.5/M7.0 (expected to cover the GPU lease window).
