@@ -21,6 +21,7 @@ struct Fixture {
     state: PathBuf,
     config: PathBuf,
     bindir: PathBuf,
+    runtime: PathBuf,
 }
 
 impl Fixture {
@@ -30,7 +31,8 @@ impl Fixture {
         let state = home.join("state");
         let config = home.join("config");
         let bindir = home.join("bin");
-        for path in [&home, &state, &config, &bindir] {
+        let runtime = home.join("runtime");
+        for path in [&home, &state, &config, &bindir, &runtime] {
             fs::create_dir_all(path).expect("fixture dir");
         }
         Self {
@@ -39,6 +41,7 @@ impl Fixture {
             state,
             config,
             bindir,
+            runtime,
         }
     }
 
@@ -46,7 +49,7 @@ impl Fixture {
         self.codex_with_env(args, &[])
     }
 
-    fn codex_with_env(&self, args: &[&str], extra: &[(&str, &str)]) -> Output {
+    fn base_command(&self, args: &[&str]) -> Command {
         let mut command = Command::new(bin());
         command
             .args(args)
@@ -57,10 +60,23 @@ impl Fixture {
             .env("PWD", &self.home)
             .env("XDG_CONFIG_HOME", &self.config)
             .env("XDG_STATE_HOME", &self.state)
+            .env("XDG_RUNTIME_DIR", &self.runtime)
             .env("CODEX_STATE_DIR", &self.state);
+        command
+    }
+
+    fn codex_with_env(&self, args: &[&str], extra: &[(&str, &str)]) -> Output {
+        let mut command = self.base_command(args);
         for (key, value) in extra {
             command.env(key, value);
         }
+        command.output().expect("run codex")
+    }
+
+    #[cfg(not(target_os = "macos"))]
+    fn codex_without_runtime(&self, args: &[&str]) -> Output {
+        let mut command = self.base_command(args);
+        command.env_remove("XDG_RUNTIME_DIR");
         command.output().expect("run codex")
     }
 
@@ -223,8 +239,36 @@ fn unit_launchd_is_a_well_formed_plist_with_required_keys() {
     }
     #[cfg(not(target_os = "macos"))]
     {
-        assert!(socket.ends_with("/codex/daemon.sock"), "{socket}");
+        assert_eq!(
+            socket,
+            fixture
+                .runtime
+                .join("codex/daemon.sock")
+                .display()
+                .to_string(),
+            "Linux socket must be $XDG_RUNTIME_DIR/codex/daemon.sock"
+        );
     }
+}
+
+#[test]
+#[cfg(not(target_os = "macos"))]
+fn unit_socket_falls_back_when_xdg_runtime_dir_is_unset() {
+    let fixture = Fixture::new();
+    let value = json_of(&expect_ok(fixture.codex_without_runtime(&[
+        "service",
+        "unit",
+        "--print",
+        "--manager",
+        "launchd",
+        "--json",
+    ])));
+    let socket = value["socket"].as_str().expect("socket");
+    assert!(socket.ends_with("/daemon.sock"), "{socket}");
+    assert!(
+        !socket.ends_with("/codex/daemon.sock"),
+        "fallback must not use the XDG codex subdirectory: {socket}"
+    );
 }
 
 #[test]

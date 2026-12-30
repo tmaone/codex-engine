@@ -31,7 +31,7 @@ fn fixture_seed() -> Seed {
         {"id": "parquet-par1", "label": "Parquet", "magic": "PAR1", "encoding": "ascii", "offset": 0, "mime": "application/vnd.apache.parquet", "source": "gap"},
         {"id": "sqlite-wal-header", "label": "SQLite WAL", "magic": "377f0682", "encoding": "hex", "offset": 0, "mime": "application/x-sqlite-wal", "source": "gap"}
       ],
-      "uti_mimes": {"public.png": "image/png"}
+      "uti_mimes": {"public.png": "image/png", "public.plain-text": "text/plain"}
     }"#;
     Seed::from_json(fixture).expect("fixture seed")
 }
@@ -121,6 +121,50 @@ fn dockerfile_filename_rule_and_gap_magics_are_recognised() {
     assert_eq!(parquet_result.mime, "application/vnd.apache.parquet");
     assert_eq!(parquet_result.by, "magic");
     assert_eq!(parquet_result.magic.as_deref(), Some("PAR1"));
+}
+
+#[test]
+fn generic_magic_and_os_answers_yield_to_a_filename_rule() {
+    let seed = fixture_seed();
+    let temp = tempfile::tempdir().expect("tempdir");
+    let dockerfile = temp.path().join("Dockerfile");
+    fs::write(&dockerfile, b"FROM scratch\n").expect("write Dockerfile");
+
+    // Linux shape: xdg-mime/gio answers text/plain for the extensionless file; file(1)
+    // may also answer text/plain. The filename rule must still win.
+    let linux_probe = FixtureProbe::new()
+        .with_magic("text/plain")
+        .with_os_mime("text/plain");
+    let result = recognize(&seed, &dockerfile, &linux_probe);
+    assert_eq!(result.mime, "text/x-dockerfile");
+    assert_eq!(result.by, "filename");
+    assert_eq!(result.language.as_deref(), Some("Dockerfile"));
+    assert!(result.disagree.is_empty());
+
+    // macOS UTI shape: a generic UTI mapping to text/plain falls through too.
+    let uti_probe = FixtureProbe::new().with_uti("public.plain-text");
+    let result = recognize(&seed, &dockerfile, &uti_probe);
+    assert_eq!(result.mime, "text/x-dockerfile");
+    assert_eq!(result.by, "filename");
+
+    // Real content magic still beats the filename rule.
+    let png_bytes = [0x89, b'P', b'N', b'G', 0x0d, 0x0a, 0x1a, 0x0a];
+    fs::write(&dockerfile, png_bytes).expect("write png bytes");
+    let result = recognize(&seed, &dockerfile, &FixtureProbe::new());
+    assert_eq!(result.mime, "image/png");
+    assert_eq!(result.by, "magic");
+}
+
+#[test]
+fn generic_text_magic_still_answers_without_a_filename_rule() {
+    let seed = fixture_seed();
+    let temp = tempfile::tempdir().expect("tempdir");
+    let path = temp.path().join("blob.zzz");
+    fs::write(&path, b"plain words\n").expect("write file");
+    let probe = FixtureProbe::new().with_magic("text/plain");
+    let result = recognize(&seed, &path, &probe);
+    assert_eq!(result.mime, "text/plain");
+    assert_eq!(result.by, "magic");
 }
 
 #[test]

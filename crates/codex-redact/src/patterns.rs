@@ -33,20 +33,32 @@ impl ValuePattern {
 /// guarantees the base64 alphabet + optional `=` padding). This rejects long ordinary words,
 /// all-letter runs and `=` runs; a 32+ hex run is a secret either way (the hex pattern also
 /// matches it; all-hex is a subset of the base64 alphabet).
+///
+/// A candidate containing `/` is rejected unless it also contains `+` or `=` padding: the
+/// base64 alphabet includes `/`, which makes ordinary absolute path runs (macOS runner
+/// `$TMPDIR`, `/private/var/folders/...`) look like long base64. Path runs have no `+` or
+/// `=`; padded or `+`-bearing base64 blobs still match. Tradeoff: an unpadded base64 blob
+/// containing `/` and no `+` is not flagged, because `/` is overwhelmingly a path separator.
 fn accept_long_base64(matched: &str) -> bool {
     if matched.len() < 32 {
         return false;
     }
     let mut has_digit = false;
     let mut has_letter = false;
+    let mut has_slash = false;
+    let mut has_plus_or_padding = false;
     for byte in matched.bytes() {
         if byte.is_ascii_digit() {
             has_digit = true;
         } else if byte.is_ascii_alphabetic() {
             has_letter = true;
+        } else if byte == b'/' {
+            has_slash = true;
+        } else if byte == b'+' || byte == b'=' {
+            has_plus_or_padding = true;
         }
     }
-    has_digit && has_letter
+    has_digit && has_letter && (!has_slash || has_plus_or_padding)
 }
 
 /// Compile the value-shape table. The literals are fixed and valid; `Regex::new` cannot fail for

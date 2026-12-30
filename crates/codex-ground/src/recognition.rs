@@ -308,6 +308,16 @@ fn disagreement(seed: &Seed, path: &Path, mime: &str) -> Vec<Disagreement> {
     out
 }
 
+/// Generic answers that must yield to a more specific filename rule (Dockerfile) on every
+/// content leg (magic, UTI, Linux OS MIME).
+fn is_generic(mime: &str) -> bool {
+    matches!(mime, "text/plain" | "application/octet-stream")
+}
+
+fn generic_yields_to_filename(mime: &str, has_filename_rule: bool) -> bool {
+    has_filename_rule && is_generic(mime)
+}
+
 /// Recognize a file path using content before name and the supplied probe seam.
 pub fn recognize(seed: &Seed, path: &Path, probe: &dyn Probe) -> Recognition {
     let bytes = read_prefix(path);
@@ -332,41 +342,40 @@ pub fn recognize(seed: &Seed, path: &Path, probe: &dyn Probe) -> Recognition {
     if let Some(mime) = probe.magic(path)
         && !mime.is_empty()
         && mime != "application/octet-stream"
+        && !generic_yields_to_filename(&mime, filename_rule.is_some())
     {
-        // A filename-only rule (Dockerfile) is more specific than libmagic's generic
-        // `text/plain` answer for extensionless text files; real content magic still wins.
-        let generic_text = mime == "text/plain" && filename_rule.is_some();
-        if !generic_text {
-            let disagree = disagreement(seed, path, &mime);
-            return Recognition {
-                uti,
-                language: language_for(seed, &mime),
-                confidence: 0.9,
-                by: "magic".to_string(),
-                magic: Some(format!("file --mime-type: {mime}")),
-                disagree,
-                mime,
-            };
-        }
+        let disagree = disagreement(seed, path, &mime);
+        return Recognition {
+            uti,
+            language: language_for(seed, &mime),
+            confidence: 0.9,
+            by: "magic".to_string(),
+            magic: Some(format!("file --mime-type: {mime}")),
+            disagree,
+            mime,
+        };
     }
     if let Some(uti_value) = uti.as_deref()
         && let Some(mime) = seed.uti_mime(uti_value)
     {
         let mime = mime.to_string();
-        let disagree = disagreement(seed, path, &mime);
-        return Recognition {
-            uti,
-            language: language_for(seed, &mime),
-            confidence: 0.85,
-            by: "uti".to_string(),
-            magic: None,
-            disagree,
-            mime,
-        };
+        if !generic_yields_to_filename(&mime, filename_rule.is_some()) {
+            let disagree = disagreement(seed, path, &mime);
+            return Recognition {
+                uti,
+                language: language_for(seed, &mime),
+                confidence: 0.85,
+                by: "uti".to_string(),
+                magic: None,
+                disagree,
+                mime,
+            };
+        }
     }
     if let Some(mime) = probe.os_mime(path)
         && !mime.is_empty()
         && mime != "application/octet-stream"
+        && !generic_yields_to_filename(&mime, filename_rule.is_some())
     {
         let disagree = disagreement(seed, path, &mime);
         return Recognition {

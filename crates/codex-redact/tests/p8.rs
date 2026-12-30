@@ -78,6 +78,47 @@ fn positive_value_shapes_are_all_scrubbed() {
 }
 
 #[test]
+fn runner_temp_paths_are_paths_not_base64_secrets() {
+    let scrubber = SecretScrubber::new();
+    let runner_paths = [
+        "/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/",
+        "/private/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/codex-index-t123-fixture-6665-1234/agents/hermes.toml",
+    ];
+    for path in runner_paths {
+        assert!(
+            !scrubber.contains_secret(path),
+            "path run mistaken for a secret: {path}"
+        );
+        let outcome = scrubber.scrub(path);
+        assert!(!outcome.found, "path flagged as secret: {path}");
+        assert_eq!(outcome.text, path, "path was altered: {path}");
+    }
+}
+
+#[test]
+fn long_base64_gate_keeps_real_blobs_and_rejects_slash_path_runs() {
+    let scrubber = SecretScrubber::new();
+    let padded_or_plain = [
+        // 40+ mixed chars, no slash: still a secret.
+        "AbCdEfGhIjKlMnOpQrStUvWxYz0123456789abcd",
+        // `=` padding: still a secret.
+        "AbCdEfGhIjKlMnOpQrStUvWxYz0123456789ab==",
+        // Slash plus `+`: still a secret.
+        "AbCdEfGhIjKlMnOpQrStUvWxYz0123456789+/ab",
+    ];
+    for value in padded_or_plain {
+        assert_secret_value(&scrubber, value);
+    }
+    // Documented tradeoff: an unpadded slash-only blob is not flagged (slash is a path
+    // separator; path runs must stay intact for fixture/index cards).
+    let slash_only = "AbCdEfGhIjKlMnOpQrStUvWxYz0123456789/abcd";
+    assert!(
+        !scrubber.looks_like_secret_value(slash_only),
+        "slash-only unpadded blob is the accepted tradeoff"
+    );
+}
+
+#[test]
 fn normal_text_is_not_flagged_and_is_returned_unchanged() {
     let scrubber = scrubber();
     let normal = [

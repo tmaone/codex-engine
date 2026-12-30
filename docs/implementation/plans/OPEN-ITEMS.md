@@ -110,9 +110,9 @@ Everything else (CR-001/002/003/005/006) is closed (definition); R2B-001/R2B-002
 - **`codex get fn.user.<name>`** and recall indexing beyond the registry nodes — still open from the M1.5 hand-off (`FnSource` indexes the `fn.user.*` nodes; the `get` surface is not a CLI verb).
 - **`FlagLookup` / `PackageIntent`** shapes fall through to lexical (flag seed M6, pkg M5).
 
-## Flake watch — resolved
+## Flake watch — resolved (ORD-149 root cause)
 
-- **`codex-index` `tests/index.rs::planted_secret_is_not_searchable_or_stored`** — root cause found on the third sighting: the test's teardown called `fs::remove_dir_all` while tantivy's background reader/writer threads still touched the directory (`panicked … cleanup: Os { code: 66, DirectoryNotEmpty }` at index.rs:285). Fixed in the test: `cleanup(&dir)` retries on a non-empty directory (40 × 25 ms) and the secret test drops `searcher`/`reader`/`index` first. 25 consecutive targeted runs + a full workspace run green after the fix.
+- **`codex-index` `tests/index.rs::planted_secret_is_not_searchable_or_stored`** — the earlier cleanup retry (tantivy teardown `DirectoryNotEmpty`) was not the remaining cause. The residual "flake" was the secret scrubber's long-base64 shape `\b[A-Za-z0-9+/]{32,}={0,2}` accepting `/` in path runs: on the GitHub macOS runner `$TMPDIR=/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/` (no `_`, ≥32 chars, digits + letters) every fixture cell path was replaced with `<REDACTED:secret>`, while the dev Mac's `/var/folders/.../35fpsmnj09s92bfn_1rpjn1h0000gn/T/` broke the run below 32 at `_` and stayed green. Fixed in ORD-149: `accept_long_base64` rejects a candidate containing `/` unless it also contains `+` or `=` padding (path runs have neither; padded/`+`-bearing blobs still match). A runner-shaped `TMPDIR` reproduction failed 13 tests before and passed 276/0 after; closed — this is not a flake. Tradeoff (unpadded slash-only base64 blob not flagged; `/` is overwhelmingly a path) recorded for the M8.0 sign-off D.
 
 ## Carried from M2.5 (M2.5-RESULTS.md)
 

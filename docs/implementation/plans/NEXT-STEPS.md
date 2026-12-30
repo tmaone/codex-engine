@@ -196,3 +196,5 @@ Fresh do-overs: the owner's re-consideration is answered for M5 and M8.0 by this
 - ORD-148 (CI red): recall scope/agent grant now applied before the limit cut (`recall_filtered`, starvation regression); exact span-line assertions in run_cli/run_set_cli; CI `--no-fail-fast`; 808 tests; push waiting on remote-write guard.
 
 - ORD-143 (T148): `codex-pkg` catalogues (brew/nix/debian/arch/alpine), `pkg` cells, atomic store, refresh job + lock, deterministic `seed/pkg` (887 KB, `--check` in CI); 829 tests; live brew refresh 16,841 records; push pending.
+
+- ORD-149 (CI round 2): scrubber long-base64 rejects `/` path runs unless `+`/`=` (runner-shaped TMPDIR reproduction 13 failing -> 276 passed/0); generic text/UTI/OS yields to Dockerfile filename rule; service socket XDG/fallback tests; 833 tests; push pending.
