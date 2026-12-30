@@ -175,3 +175,156 @@ fn ties_are_stable_and_break_by_length_then_lexicographic() {
         assert_eq!(fuzzy_match(&dict, "ab", 10), baseline);
     }
 }
+
+fn corpus_typo_fixture() -> PathDictionary {
+    PathDictionary::from_paths([
+        // The ten T124 transposition/separator misses and their exact corpus cells.
+        "config.\"corpus/cargo/config.toml\".profile.release.codegen-units",
+        "config.\"corpus/cargo/config.toml\".net.git-fetch-with-cli",
+        "config.\"corpus/starship.toml\".directory.truncate_to_repo",
+        "config.\"corpus/lazygit/config.toml\".git.disableForcePushing",
+        "config.\"corpus/docker/daemon.json\".default-address-pools",
+        "config.\"corpus/docker/daemon.json\".live-restore",
+        "config.\"corpus/npm/npmrc.toml\".behavior.engine-strict",
+        "config.\"corpus/wezterm/wezterm.toml\".hide_tab_bar_if_only_one_tab",
+        "config.\"corpus/bat/config.toml\".theme-dark",
+        "config.\"corpus/editorconfig/config.toml\".languages.python.quote-style",
+        // Non-target corpus cells: wrong-domain and common-word distractions.
+        "config.\"corpus/git/config.toml\".core.editor",
+        "config.\"corpus/git/config.toml\".alias.br",
+        "config.\"corpus/npm/npmrc.toml\".behavior.save-exact",
+        "config.\"corpus/bat/config.toml\".theme-light",
+        "config.\"corpus/bat/config.toml\".file.show-line-numbers",
+        "config.\"corpus/cargo/config.toml\".alias.cl",
+        "config.\"corpus/starship.toml\".palette",
+        "config.\"corpus/kube/contexts.toml\".clusters.dev.server",
+        "config.\"corpus/aws/config.toml\".profile.prod.region",
+        "config.\"corpus/zed/settings.json\".buffer_font_size",
+    ])
+}
+
+#[test]
+fn corpus_typos_and_separator_mismatch_find_their_cells() {
+    let dict = corpus_typo_fixture();
+    let cases = [
+        (
+            "codegn_units",
+            "config.\"corpus/cargo/config.toml\".profile.release.codegen-units",
+        ),
+        (
+            "git-fecth-with-cli",
+            "config.\"corpus/cargo/config.toml\".net.git-fetch-with-cli",
+        ),
+        (
+            "truncate_to_ropo",
+            "config.\"corpus/starship.toml\".directory.truncate_to_repo",
+        ),
+        (
+            "disableForcePusching",
+            "config.\"corpus/lazygit/config.toml\".git.disableForcePushing",
+        ),
+        (
+            "defualt-address-pools",
+            "config.\"corpus/docker/daemon.json\".default-address-pools",
+        ),
+        (
+            "live-restroe",
+            "config.\"corpus/docker/daemon.json\".live-restore",
+        ),
+        (
+            "engnie-strict",
+            "config.\"corpus/npm/npmrc.toml\".behavior.engine-strict",
+        ),
+        (
+            "hide_tab_bar_if_only_one_tba",
+            "config.\"corpus/wezterm/wezterm.toml\".hide_tab_bar_if_only_one_tab",
+        ),
+        ("theme-drak", "config.\"corpus/bat/config.toml\".theme-dark"),
+        (
+            "quote-stlye",
+            "config.\"corpus/editorconfig/config.toml\".languages.python.quote-style",
+        ),
+    ];
+    for (query, target) in cases {
+        let hits = fuzzy_match(&dict, query, 10);
+        assert_eq!(
+            hits.first().map(|hit| hit.path.as_str()),
+            Some(target),
+            "query {query:?} did not rank {target:?} first: {hits:?}"
+        );
+        // Edit-band hits rank below real nucleo subsequence hits.
+        assert!(
+            hits[0].score <= 3,
+            "edit hit should be in the low band: {hits:?}"
+        );
+    }
+}
+
+#[test]
+fn edit_pass_keeps_non_matches_as_misses() {
+    let dict = corpus_typo_fixture();
+    for query in ["zzzzzzzzzz", "qwxjkv", "totally-unrelated"] {
+        let hits = fuzzy_match(&dict, query, 10);
+        assert!(
+            hits.is_empty(),
+            "random query {query:?} should not match: {hits:?}"
+        );
+    }
+    // A typo in one domain must not pull in a same-length wrong-domain path.
+    let hits = fuzzy_match(&dict, "theme-drak", 10);
+    assert!(hits.iter().all(|hit| {
+        !hit.path.contains("core.editor")
+            && !hit.path.contains("alias.br")
+            && !hit.path.contains("theme-light")
+    }));
+    let hits = fuzzy_match(&dict, "codegn_units", 10);
+    assert!(
+        hits.iter()
+            .all(|hit| !hit.path.contains("behavior.save-exact") && !hit.path.contains("alias.cl"))
+    );
+}
+
+#[test]
+fn common_words_do_not_drown_the_exact_segment_hit() {
+    let dict = corpus_typo_fixture();
+    let exact = fuzzy_match(&dict, "theme-dark", 10);
+    assert_eq!(
+        exact.first().map(|hit| hit.path.as_str()),
+        Some("config.\"corpus/bat/config.toml\".theme-dark"),
+        "exact segment hit drowned: {exact:?}"
+    );
+    let mut mrr = 0.0;
+    for query in ["theme-dark", "quote-style", "engine-strict"] {
+        let hits = fuzzy_match(&dict, query, 10);
+        if let Some(rank) = hits.iter().position(|hit| {
+            hit.path.ends_with(match query {
+                "theme-dark" => "theme-dark",
+                "quote-style" => "quote-style",
+                _ => "engine-strict",
+            })
+        }) {
+            mrr += 1.0 / (rank as f64 + 1.0);
+        }
+    }
+    assert!(mrr / 3.0 >= 0.65, "common-word MRR too low: {}", mrr / 3.0);
+    assert!(
+        exact[0].score > 3,
+        "exact segment should outrank the edit band"
+    );
+}
+
+#[test]
+fn prefilter_stats_cover_the_dictionary_and_cache() {
+    let dict = corpus_typo_fixture();
+    let first = dict.prepare_fuzzy();
+    let second = dict.prepare_fuzzy();
+    assert_eq!(first.paths, dict.len());
+    assert_eq!(first.candidate_cap, 20_000);
+    assert_eq!(first.min_query_chars, 3);
+    assert!(first.prefilter_bytes > 0);
+    assert!(first.total_bytes >= first.dictionary_bytes + first.prefilter_bytes);
+    assert_eq!(first.paths, second.paths);
+    assert_eq!(first.postings, second.postings);
+    assert_eq!(first.segments, second.segments);
+    assert_eq!(first.build_ms, second.build_ms);
+}

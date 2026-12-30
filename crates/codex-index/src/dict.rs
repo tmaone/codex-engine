@@ -9,9 +9,12 @@ use std::fs::{self, File, OpenOptions};
 use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU64, Ordering};
+use std::sync::{Arc, OnceLock};
 use std::time::{SystemTime, UNIX_EPOCH};
 
 use codex_proto::{CodexError, ErrorCode, ErrorPayload};
+
+use crate::fuzzy::{FuzzyIndex, FuzzyIndexStats, build_fuzzy_index};
 
 /// The error code returned by [`PathDictionary::read`] when the file is not strictly sorted
 /// (`E_VALIDATION`; duplicates and blank lines are refused for the same reason).
@@ -20,10 +23,23 @@ pub const UNSORTED_ERROR_CODE: ErrorCode = ErrorCode::Validation;
 static TEMP_COUNTER: AtomicU64 = AtomicU64::new(0);
 
 /// A sorted, deduplicated dictionary of all known cell paths.
-#[derive(Debug, Clone, Default, PartialEq, Eq)]
+///
+/// The optional fuzzy prefilter is built lazily on the first non-path-like `fuzzy_match` call
+/// (or by [`PathDictionary::prepare_fuzzy`]) and is shared by clones of the dictionary. Equality
+/// compares the sorted paths only; mutating the dictionary discards any built prefilter.
+#[derive(Debug, Clone, Default)]
 pub struct PathDictionary {
     paths: Vec<String>,
+    fuzzy: OnceLock<Arc<FuzzyIndex>>,
 }
+
+impl PartialEq for PathDictionary {
+    fn eq(&self, other: &Self) -> bool {
+        self.paths == other.paths
+    }
+}
+
+impl Eq for PathDictionary {}
 
 impl PathDictionary {
     /// Build from any path iterable: sort and dedupe (the only place sorting happens; `read`
@@ -39,7 +55,10 @@ impl PathDictionary {
             .collect();
         paths.sort();
         paths.dedup();
-        Self { paths }
+        Self {
+            paths,
+            fuzzy: OnceLock::new(),
+        }
     }
 
     /// Insert one path in sorted position; returns `true` when it was new.
@@ -51,6 +70,7 @@ impl PathDictionary {
             Ok(_) => false,
             Err(index) => {
                 self.paths.insert(index, path.to_string());
+                self.fuzzy = OnceLock::new();
                 true
             }
         }
@@ -64,10 +84,27 @@ impl PathDictionary {
         {
             Ok(index) => {
                 self.paths.remove(index);
+                self.fuzzy = OnceLock::new();
                 true
             }
             Err(_) => false,
         }
+    }
+
+    /// Build (or return the already-built) fuzzy prefilter and its statistics.
+    ///
+    /// The prefilter is a lazy sidecar derived from the sorted paths: lowercased/separator-
+    /// folded character masks, 64 compact character postings, and the last two non-quoted
+    /// segments per path grouped by normalized segment length for the bounded edit-distance pass.
+    pub fn prepare_fuzzy(&self) -> FuzzyIndexStats {
+        self.fuzzy_index().stats()
+    }
+
+    /// The lazily built fuzzy prefilter sidecar.
+    pub(crate) fn fuzzy_index(&self) -> &FuzzyIndex {
+        self.fuzzy
+            .get_or_init(|| Arc::new(build_fuzzy_index(&self.paths)))
+            .as_ref()
     }
 
     /// Number of paths.
@@ -89,13 +126,19 @@ impl PathDictionary {
 
     /// All paths starting with `prefix`, as a contiguous slice found by binary search.
     pub fn prefix(&self, prefix: &str) -> &[String] {
+        let (start, end) = self.prefix_range(prefix);
+        &self.paths[start..end]
+    }
+
+    /// The half-open index range of entries starting with `prefix` (sorted binary search).
+    pub(crate) fn prefix_range(&self, prefix: &str) -> (usize, usize) {
         let start = self.paths.partition_point(|path| path.as_str() < prefix);
         if start == self.paths.len() || !self.paths[start].starts_with(prefix) {
-            return &self.paths[start..start];
+            return (start, start);
         }
         let tail = &self.paths[start..];
         let count = tail.partition_point(|path| path.starts_with(prefix));
-        &self.paths[start..start + count]
+        (start, start + count)
     }
 
     /// The sorted paths as a slice.
@@ -221,7 +264,10 @@ impl PathDictionary {
             paths.push(line.to_string());
             previous = Some(line);
         }
-        Ok(Self { paths })
+        Ok(Self {
+            paths,
+            fuzzy: OnceLock::new(),
+        })
     }
 }
 

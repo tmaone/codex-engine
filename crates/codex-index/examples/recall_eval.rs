@@ -600,11 +600,27 @@ struct SyntheticAggregate {
 }
 
 #[derive(Debug, Clone, Serialize)]
+struct PrefilterReport {
+    paths: usize,
+    dictionary_bytes: usize,
+    prefilter_bytes: usize,
+    total_bytes: usize,
+    build_ms: f64,
+    build_wall_ms: f64,
+    postings: usize,
+    segments: usize,
+    candidate_cap: usize,
+    min_query_chars: usize,
+}
+
+#[derive(Debug, Clone, Serialize)]
 struct SyntheticReport {
     paths: usize,
     runs_per_query: usize,
+    prefilter: PrefilterReport,
     per_query: Vec<SyntheticQuery>,
     aggregate: SyntheticAggregate,
+    fallback_queries: Vec<SyntheticQuery>,
 }
 
 fn parse_queries(text: &str) -> Result<Vec<QuerySpec>, String> {
@@ -672,6 +688,21 @@ fn run_synthetic_fuzzy(paths: usize, runs: usize) -> Result<SyntheticReport, Str
         ));
     }
     let dictionary = PathDictionary::from_paths(generated);
+    let build_started = Instant::now();
+    let stats = dictionary.prepare_fuzzy();
+    let build_wall_ms = millis(build_started.elapsed());
+    let prefilter = PrefilterReport {
+        paths: stats.paths,
+        dictionary_bytes: stats.dictionary_bytes,
+        prefilter_bytes: stats.prefilter_bytes,
+        total_bytes: stats.total_bytes,
+        build_ms: stats.build_ms,
+        build_wall_ms,
+        postings: stats.postings,
+        segments: stats.segments,
+        candidate_cap: stats.candidate_cap,
+        min_query_chars: stats.min_query_chars,
+    };
     let queries = [
         "wrker_processes",
         "backup",
@@ -700,9 +731,31 @@ fn run_synthetic_fuzzy(paths: usize, runs: usize) -> Result<SyntheticReport, Str
             p95_ms: percentile(&latencies, 0.95),
         });
     }
+    // Short queries deliberately fall back to the full scan; time them separately and do not
+    // fold them into the Annex I prefilter aggregate.
+    let mut fallback_queries = Vec::new();
+    for query in ["ab"] {
+        let _ = fuzzy_match(&dictionary, query, 10);
+        let mut latencies = Vec::with_capacity(runs);
+        for _ in 0..runs {
+            let started = Instant::now();
+            let hits = fuzzy_match(&dictionary, query, 10);
+            let elapsed = millis(started.elapsed());
+            let _ = hits.len();
+            latencies.push(elapsed);
+        }
+        fallback_queries.push(SyntheticQuery {
+            query: query.to_string(),
+            n: latencies.len(),
+            mean_ms: mean(&latencies),
+            p50_ms: percentile(&latencies, 0.50),
+            p95_ms: percentile(&latencies, 0.95),
+        });
+    }
     Ok(SyntheticReport {
         paths: dictionary.len(),
         runs_per_query: runs,
+        prefilter,
         per_query,
         aggregate: SyntheticAggregate {
             n: all_latencies.len(),
@@ -710,6 +763,7 @@ fn run_synthetic_fuzzy(paths: usize, runs: usize) -> Result<SyntheticReport, Str
             p50_ms: percentile(&all_latencies, 0.50),
             p95_ms: percentile(&all_latencies, 0.95),
         },
+        fallback_queries,
     })
 }
 
@@ -1099,9 +1153,27 @@ fn print_table(
             synthetic.aggregate.p50_ms,
             synthetic.aggregate.p95_ms
         );
+        println!(
+            "  prefilter: build {:.3} ms (wall {:.3} ms), dict {:.1} MiB + prefilter {:.1} MiB = {:.1} MiB; postings {}, segments {}, cap {}, min_query_chars {}",
+            synthetic.prefilter.build_ms,
+            synthetic.prefilter.build_wall_ms,
+            synthetic.prefilter.dictionary_bytes as f64 / (1024.0 * 1024.0),
+            synthetic.prefilter.prefilter_bytes as f64 / (1024.0 * 1024.0),
+            synthetic.prefilter.total_bytes as f64 / (1024.0 * 1024.0),
+            synthetic.prefilter.postings,
+            synthetic.prefilter.segments,
+            synthetic.prefilter.candidate_cap,
+            synthetic.prefilter.min_query_chars
+        );
         for query in &synthetic.per_query {
             println!(
                 "  {:<40} mean {:.3} ms p50 {:.3} ms p95 {:.3} ms (n={})",
+                query.query, query.mean_ms, query.p50_ms, query.p95_ms, query.n
+            );
+        }
+        for query in &synthetic.fallback_queries {
+            println!(
+                "  fallback {:<31} mean {:.3} ms p50 {:.3} ms p95 {:.3} ms (n={}) [full scan, excluded from gate aggregate]",
                 query.query, query.mean_ms, query.p50_ms, query.p95_ms, query.n
             );
         }

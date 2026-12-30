@@ -2,7 +2,7 @@
   "schema_version": 2,
   "chunker_version": 1,
   "tantivy_version": "0.27.0",
-  "generated_at": "2026-12-30T08:57:04Z",
+  "generated_at": "2026-12-30T09:12:40Z",
   "host": {
     "os": "macos",
     "arch": "aarch64",
@@ -27,7 +27,7 @@
       "domains": 1,
       "dict_len": 807
     },
-    "build_ms": 223.901542,
+    "build_ms": 234.902166,
     "preview_cap_chars": 80
   },
   "queries": {
@@ -44,13 +44,13 @@
     "fuzzy": {
       "auto": {
         "n": 100,
-        "recall_at_5": 0.9,
-        "recall_at_10": 0.9,
-        "mrr": 0.9,
-        "mean_ms": 1.70961457,
-        "p50_ms": 1.5542295,
-        "p95_ms": 3.695858,
-        "zero_results": 10,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "mean_ms": 1.8301770600000002,
+        "p50_ms": 1.8094785,
+        "p95_ms": 3.8860455,
+        "zero_results": 0,
         "route_used": {
           "fuzzy": 100,
           "lexical": 60
@@ -58,13 +58,13 @@
       },
       "forced_fuzzy": {
         "n": 100,
-        "recall_at_5": 0.9,
-        "recall_at_10": 0.9,
-        "mrr": 0.9,
-        "mean_ms": 1.0756017199999997,
-        "p50_ms": 0.976083,
-        "p95_ms": 1.9676937499999996,
-        "zero_results": 10,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "mean_ms": 1.2430754,
+        "p50_ms": 1.2347295,
+        "p95_ms": 1.6441521,
+        "zero_results": 0,
         "route_used": {
           "fuzzy": 100
         }
@@ -74,9 +74,9 @@
         "recall_at_5": 0.65,
         "recall_at_10": 0.65,
         "mrr": 0.65,
-        "mean_ms": 1.02005087,
-        "p50_ms": 0.910042,
-        "p95_ms": 2.01500865,
+        "mean_ms": 0.9362354100000008,
+        "p50_ms": 0.8829585,
+        "p95_ms": 1.24226905,
         "zero_results": 35,
         "route_used": {
           "lexical": 100
@@ -89,9 +89,9 @@
         "recall_at_5": 0.9625,
         "recall_at_10": 0.975,
         "mrr": 0.9364583333333332,
-        "mean_ms": 1.6263025875000003,
-        "p50_ms": 1.567604,
-        "p95_ms": 3.004856249999999,
+        "mean_ms": 1.9105525125000011,
+        "p50_ms": 1.830896,
+        "p95_ms": 3.9580103999999987,
         "zero_results": 0,
         "route_used": {
           "fuzzy": 37,
@@ -100,13 +100,13 @@
       },
       "forced_fuzzy": {
         "n": 80,
-        "recall_at_5": 0.4,
-        "recall_at_10": 0.4,
-        "mrr": 0.4,
-        "mean_ms": 0.6803363750000001,
-        "p50_ms": 0.4739375,
-        "p95_ms": 1.7221889499999994,
-        "zero_results": 48,
+        "recall_at_5": 0.4125,
+        "recall_at_10": 0.4125,
+        "mrr": 0.4125,
+        "mean_ms": 1.0449197875000003,
+        "p50_ms": 0.9651665,
+        "p95_ms": 2.69495,
+        "zero_results": 46,
         "route_used": {
           "fuzzy": 80
         }
@@ -116,9 +116,9 @@
         "recall_at_5": 0.9625,
         "recall_at_10": 0.975,
         "mrr": 0.9364583333333332,
-        "mean_ms": 1.2498677500000004,
-        "p50_ms": 0.9752494999999999,
-        "p95_ms": 2.4400457999999996,
+        "mean_ms": 1.2842979374999994,
+        "p50_ms": 0.968521,
+        "p95_ms": 2.27805,
         "zero_results": 0,
         "route_used": {
           "lexical": 80
@@ -134,42 +134,63 @@
   "synthetic_fuzzy": {
     "paths": 300000,
     "runs_per_query": 20,
+    "prefilter": {
+      "paths": 300000,
+      "dictionary_bytes": 24900000,
+      "prefilter_bytes": 70034896,
+      "total_bytes": 94934896,
+      "build_ms": 214.745959,
+      "build_wall_ms": 214.74925,
+      "postings": 7625004,
+      "segments": 600000,
+      "candidate_cap": 20000,
+      "min_query_chars": 3
+    },
     "per_query": [
       {
         "query": "wrker_processes",
         "n": 20,
-        "mean_ms": 19.40797495,
-        "p50_ms": 18.8662295,
-        "p95_ms": 23.7427473
+        "mean_ms": 0.003720950000000002,
+        "p50_ms": 0.002375,
+        "p95_ms": 0.007502750000000013
       },
       {
         "query": "backup",
         "n": 20,
-        "mean_ms": 19.13518125,
-        "p50_ms": 18.678396,
-        "p95_ms": 23.994741349999998
+        "mean_ms": 0.3277624,
+        "p50_ms": 0.22177049999999998,
+        "p95_ms": 0.4868354500000005
       },
       {
         "query": "config.\"corpus/app-3/project-0042",
         "n": 20,
-        "mean_ms": 0.0203042,
-        "p50_ms": 0.0191045,
-        "p95_ms": 0.02085210000000002
+        "mean_ms": 0.020443799999999998,
+        "p50_ms": 0.020396,
+        "p95_ms": 0.02061425
       }
     ],
     "aggregate": {
       "n": 60,
-      "mean_ms": 12.854486800000007,
-      "p50_ms": 17.585083,
-      "p95_ms": 23.528699349999997
-    }
+      "mean_ms": 0.11730905000000001,
+      "p50_ms": 0.020417,
+      "p95_ms": 0.4496795
+    },
+    "fallback_queries": [
+      {
+        "query": "ab",
+        "n": 20,
+        "mean_ms": 24.043585550000003,
+        "p50_ms": 19.221417000000002,
+        "p95_ms": 42.93019135
+      }
+    ]
   },
   "lexical_latency": {
     "source": "forced lexical over the 80 lexical-subset queries (fixture corpus)",
     "n": 80,
-    "mean_ms": 1.2498677500000004,
-    "p50_ms": 0.9752494999999999,
-    "p95_ms": 2.4400457999999996
+    "mean_ms": 1.2842979374999994,
+    "p50_ms": 0.968521,
+    "p95_ms": 2.27805
   },
   "p8": {
     "armed": true,
@@ -188,19 +209,19 @@
   "gates": [
     {
       "name": "fuzzy.recall@10",
-      "measured": 0.9,
+      "measured": 1.0,
       "target": "≥ 0.95",
-      "passed": false
+      "passed": true
     },
     {
       "name": "fuzzy.recall@5",
-      "measured": 0.9,
+      "measured": 1.0,
       "target": "≥ 0.85",
       "passed": true
     },
     {
       "name": "fuzzy.mrr",
-      "measured": 0.9,
+      "measured": 1.0,
       "target": "≥ 0.65",
       "passed": true
     },
@@ -224,25 +245,25 @@
     },
     {
       "name": "fuzzy.latency_p50_ms@300k",
-      "measured": 17.585083,
+      "measured": 0.020417,
       "target": "≤ 5.0 ms",
-      "passed": false
+      "passed": true
     },
     {
       "name": "fuzzy.latency_p95_ms@300k",
-      "measured": 23.528699349999997,
+      "measured": 0.4496795,
       "target": "≤ 15.0 ms",
-      "passed": false
+      "passed": true
     },
     {
       "name": "lexical.latency_p50_ms",
-      "measured": 0.9752494999999999,
+      "measured": 0.968521,
       "target": "≤ 15.0 ms",
       "passed": true
     },
     {
       "name": "lexical.latency_p95_ms",
-      "measured": 2.4400457999999996,
+      "measured": 2.27805,
       "target": "≤ 40.0 ms",
       "passed": true
     },
@@ -253,6 +274,6 @@
       "passed": true
     }
   ],
-  "gates_passed": false,
+  "gates_passed": true,
   "limit": 10
 }
