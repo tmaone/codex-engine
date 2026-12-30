@@ -48,4 +48,3 @@ Next: M1.5 language core (`M1.5-DoR.md`, ORD-110 …).
 | [ORD-116](ORD-116-T116-set-through-gate.md) | T116 — `set` from the language through the gate | M1.5 | **done — verified** (development) | `fc7fd3d` | `t_521c5925` ✓ |
 | [ORD-117](ORD-117-T117-exit-script-inv11-fuzz.md) | T117 — exit script, INV11 corpus, 1 h fuzz run, `tests/M1.5-EXIT.md` | M1.5 | **done — verified** (development; fuzz gap honest) | `f9278f3` | `t_cd07e49b` ✓ |
 | [ORD-118](ORD-118-T118-benches.md) | T118 — M1.5 benches (exit-script parse+eval, `codex run` spawn floor) | M1.5 | **dispatched → development** | — | `t_8616325a` |
-| ORD-118 | T118 — benches/M1.5 | M1.5 | queued | — | `t_8616325a` |
