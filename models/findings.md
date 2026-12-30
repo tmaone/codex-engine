@@ -172,13 +172,17 @@ prose and the structured frames.
 | Jina v3/v4/v5 embedders & rerankers | — | non-commercial licences (2-R47) |
 | 4B/8B embedders locally | 120–226 h index build per 200k units | not runnable locally (2-R47) |
 | `sampler` / `dynamic-backends` build features | no-op / fails to build | pinned out (2-R37) |
-| a third-party hosted model API as a target | — | out of scope (Q125, recommended no) |
+| a third-party hosted model API as a target **before the first release** | — | D269: local + codex nodes until the first release; a few providers out of the box after it |
 
 ## 5. What is still open
 
-- **Q126** the coding-class gate: `eval/coding/` task set (generate / patch-edit / terminal
-  synthesis) and thresholds — proposal due with the candidate test plan.
+- **The coding gate** (Q126 → D270): `eval/coding/` is a **codex-proficiency** gate — the model is
+  scored on working inside codex (functions, capabilities, mappings, tool calls and typed
+  arguments, graph subsets, semantic alignments and correspondences, try-outs, chains routed
+  through codex to deliver) plus code/terminal quality against tests and safety invariants;
+  thresholds in `eval/coding/GATE.md`, first measure in M3.5 task E.
 - The **Unsloth Dynamic v3.5** candidate measurement (D265) after the GPU lease.
 - The embedding challenger measurement on our own six jobs (2-R47 part 2) and the rerank lift on
   top-50 pools.
 - **M3** semantic tier end-to-end once the GPU is free; **M3.5** the model domain itself.
+- **External providers** (D269): a post-first-release mandate — not designed further now.

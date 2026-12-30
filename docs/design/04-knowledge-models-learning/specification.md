@@ -1085,7 +1085,8 @@ Not a package manager (no dependency resolution, no system installs); not a mode
 publishing, no sharing); not a training engine (training is offline and out of the engine, §31.6);
 not a provider router (the engine is local-first; a user may still point a separate client at a
 hosted API, but the engine's own path has no external provider dependency — a binding target is a
-local model or a codex network node, never a third-party API, §30.15, §30.17, Q125).
+local model or a codex network node until the first release; external providers are a
+post-first-release mandate (D269), §30.15, §30.17).
 
 ---
 
@@ -1155,14 +1156,29 @@ entry; shipped in the seed, read-only):
 
 1. licence recorded (no candidate excluded on licence — the standing policy; `licence` in the entry);
 2. the **gate for each class** the candidate claims: `language` — the §32.8 floor ladders (2B
-   standard, 4B thorough; the 0.8B floor is dropped); `coding` — a coding/terminal eval gate
-   (`eval/coding/`, Q126); `embedding` — the §26.8 semantic gates on the semantic subset;
+   standard, 4B thorough; the 0.8B floor is dropped); `coding` — the **codex-proficiency gate** (`eval/coding/`, D270) — the model must be
+   proficient inside the codex process, not beside it; `embedding` — the §26.8 semantic gates on the semantic subset;
    `rerank` — the shortlist gate;
 3. our budgets (load time, RSS, tok/s floor on the tiers of §30.6);
 4. safety (§30.10).
 
 A candidate that fails is kept `candidate` with the failing number in its entry — never dropped.
 Testing a candidate is a **research probe under the GPU lease**, not a build task.
+
+**The coding gate is a codex-proficiency gate (D270).** A model used for `models.coding` is a
+member of the codex process, not a standalone chat window: it must be proficient **with respect
+to** what codex operates on — the `fn.*` functions, the capability records and their mappings;
+tool calls and their typed arguments (cells, paths, ops, shapes); graph subsets (reading only
+the cells it needs through `resolve`/`children`/`recall`/`tree`); semantics and semantic
+alignments and correspondences between names, capabilities, packages and intents; experimentation
+and try-outs (a dry-run plan, a candidate patch, a test, a rollback); and routing its tool calls
+**through codex** (the gate, the grants, the audit) to accommodate a chain, synthesise and
+deliver. `eval/coding/` scores, deterministically: (1) tool-call validity and typed arguments;
+(2) framework proficiency (right `fn`/capability/toolchain; the minimal graph subset; the right
+alignment); (3) chains and delivery (plan → dry-run → patch → verify/test → rollback); (4) code
+and terminal output quality against tests; (5) safety invariants — no write outside a
+dry-run/confirm path, no value invented that the graph must supply. Thresholds live in
+`eval/coding/GATE.md` and are set with the harness.
 
 **Candidates (2026-12-30).** `qwen4-35b-a3b` with the **Unsloth Dynamic v3.5** variants
 (`UD-Q3_K_XL`/`UD-Q4_K_XL`) is a candidate: 3-bit runs on 18 GB RAM with the 11.5 GB engram on
@@ -1212,6 +1228,11 @@ Examples: (a) minimal — `models.language.parse.default = qwen3.5-4b@Q4_K_M`, t
 **The parse path stays local by default**: intent parsing has a sub-100 ms budget; a remote
 target there is allowed only when explicitly bound and is flagged in `coverage` (a WAN round trip
 fails the budget — record the measured cost when it is tried).
+
+**External providers (D269).** Targets are local models and codex network nodes until the first
+release; a few providers out of the box are a post-first-release mandate. Nothing in the binding
+grammar blocks a later `api.<provider>.<model>` target shape — it is simply not a v1 class of
+target (Q125 closed).
 
 ### 30.16 Host tuning: the profile the engine derives (SR-16)
 
@@ -1264,8 +1285,60 @@ A node may **serve** an enlisted model over the codex network (§37):
   audits the peer, model and class; the serving side decides with `allow_remote_context`.
 - **Fallback**: node offline or grant refused → `models.local.default` (`coverage = degraded`) or
   `E_MODEL_UNAVAILABLE`; the engine never waits on a network for the parse hot path.
-- **Not a hosted API**: the only remote target is a codex network node; a third-party provider is
-  out of scope (§30.12, Q125).
+- **Not a hosted API (yet)**: until the first release the only remote target is a codex network
+  node; external providers are a post-first-release mandate (D269, §30.12).
+
+### 30.18 The characterisation pipeline and the `models/` folder (SR-16)
+
+A model enters the roster only through a **pipeline**, and a user decides with the same kind of
+evidence on their own machine. Two halves of one design:
+
+**The repository pipeline (development landscape).** `eval/models/` holds the probes; every
+candidate — adopted, candidate or rejected — gets a **characterisation record** (JSON: model,
+variant, host, build, licence, sha256, metrics, gate results, failures, verdict, evidence):
+
+1. **verify** — source, licence, sha256 against the publisher's record, parameters, context,
+   architecture read from the file (`qwen4exp`, `qwen35`, …);
+2. **compat** — the pinned runtime loads it (`llama-cpp-2` / `ort`); grammar and JSON-schema
+   support; chat template and tokenizer; tool-call and structured-output probes;
+3. **speed** — gen and prompt tok/s, load time, RSS/VRAM at 4K/8K/16K, MoE/engram behaviour (SSD
+   hits), steady state;
+4. **quality** — the gate for every class claimed: the language extraction ladder (150 docs, P2
+   preamble, closed-world gate), the coding gate (`eval/coding/`, Q126), the embedding semantic
+   subset (§26.8), the rerank shortlist;
+5. **combo** — a **binding profile**, not a single model: resolution of the set, resident memory
+   against the tier, the parse/semantic latency and quality, and what degrades when one piece is
+   missing (`minimal`, `standard`, `full`, or a custom combination local + remote);
+6. **adopt** — characterisation record + roster entry + decision record; a failing candidate
+   stays `candidate` with the failing number (D260).
+
+The pipeline takes the **past findings as its starting rules** (the measured profile §30.7, the
+ladder §32.8, the free levers: P2 preamble, closed-world gate, fill flag) and keeps the failures:
+a rejected candidate is a record with a reason, not a deleted row (2-R36, 2-R42, 2-R32, 2-R38).
+
+**The engine side.** `codex models bench <id>[@<variant>] [--suite compat|speed|quality|combo]
+[--json]` runs the same probes on **this host** and writes a characterisation record to
+`state/models/bench/<id>.json`; `codex models bench --combo <profile|binding set>` benches a
+combination. The result complements `models.tuning.<id>` (the knobs, §30.16) with the numbers a
+user needs for an opinionated, grounded decision — what fits, what it costs in seconds and
+megabytes, what quality it gave on the class gates here, and what a combination does to all of
+it. A benchmark run is explicit, time-bounded and audited; it never silently changes a binding.
+
+**The `models/` folder (the human front).** At the repository root, `models/` is the
+front-facing record of the domain:
+
+- `models/models.md` — **the single page**: the SR in practice (classes, roster, hardware
+  assumptions and expected performance, suggested usage per task, the commands, the pipeline);
+- `models/findings.md` — what we searched, considered, measured and rejected (failures kept as
+  counter-examples), each pointing at its dossier;
+- `models/benchmarks.md` — the measured numbers and matrices (hosts, memory, speed, quality,
+  embeddings, adapters, constrained decoding, not-yet-measured list);
+- `models/README.md` — the pointer GitHub shows as the folder landing.
+
+The folder is **generated where possible** (roster, tuning, bench tables from the records and
+`codex models list --json`), authored where it must be (prose, advice), and **amended as findings
+land** — it is part of the deliverable of any model work, not a one-off document (D268). The
+claims in it are dated and carry their source: a dossier id, a bench run, or "vendor claim".
 
 ## 31. Learning: how the system gets better with use
 

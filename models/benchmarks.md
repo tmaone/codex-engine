@@ -102,6 +102,9 @@ and jina-reranker-v3 → non-commercial** (out of the shortlist). Reranker measu
 - Unsloth Dynamic v3.5 UD3.5 variants on Qwen4-35B-A3B: UD-Q3_K_XL, UD-Q4_K_XL — tokens/s,
   RSS, SSD behaviour, extraction ladder, semantic subset, coding/terminal set (D265; after the GPU
   lease) on a 24 GB host.
-- The coding class gate `eval/coding/` — task set and thresholds (**Q126**).
+- The coding class gate `eval/coding/` — a **codex-proficiency** gate (Q126 → D270): tool-call
+  validity and typed arguments, framework proficiency (fn/capability/toolchain, minimal graph
+  subset, semantic alignments), chains and delivery, code/terminal quality against tests,
+  safety invariants; thresholds in `eval/coding/GATE.md` — first measure in M3.5 task E.
 - Embedding challenger measurement on our six jobs; rerank lift on top-50 pools (M3).
 - The model domain (`codex models bench`) numbers: tuner decisions on the reference host (M3.5).

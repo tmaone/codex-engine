@@ -2707,9 +2707,9 @@
    "title": "30.12 Non-goals",
    "file": "30.12-30-12-non-goals.md",
    "kind": "sub",
-   "lines": 10,
-   "bytes": 499,
-   "sha256": "6462e0a2fd62394c4c710580e62f1aa4ccb66e1b4d64768ac13dc83ed8e9330c"
+   "lines": 11,
+   "bytes": 552,
+   "sha256": "dd4e055fbd7cf675f5b036d9cbd5c5a705a1ccf3b57a7997ccffcbc3b5ccd97f"
   },
   {
    "addr": "30.13",
@@ -2725,18 +2725,18 @@
    "title": "30.14 The adopted roster, variants, and how a model is adopted (SR-16)",
    "file": "30.14-30-14-the-adopted-roster-variants.md",
    "kind": "sub",
-   "lines": 46,
-   "bytes": 2837,
-   "sha256": "467272269709aadbfc8da667d3cf2489b8589bdf65726e6906a16a3c86479272"
+   "lines": 61,
+   "bytes": 4192,
+   "sha256": "6389027a38a076ed26109fb9416f96f1e8928a788fbfd2ea8a4e76f4c88355a7"
   },
   {
    "addr": "30.15",
    "title": "30.15 Enlistment, profiles and bindings (SR-16)",
    "file": "30.15-30-15-enlistment-profiles-bindings.md",
    "kind": "sub",
-   "lines": 43,
-   "bytes": 2965,
-   "sha256": "74ebfdf2c7ad413f3218f3949aeae58108cc97972c8fe24d7bad97eae70d0935"
+   "lines": 47,
+   "bytes": 3276,
+   "sha256": "b11f2155fd2c24f43ac5d7a24ab6860cc983d6a3bf624dd59e9732a6d14a5a67"
   },
   {
    "addr": "30.16",
@@ -2753,8 +2753,8 @@
    "file": "30.17-30-17-models-over-the-network.md",
    "kind": "sub",
    "lines": 20,
-   "bytes": 1454,
-   "sha256": "c019c5fc82c9843f2e741ebaa3088bafdf88ccfe155476edf2442d600862bdfb"
+   "bytes": 1497,
+   "sha256": "590dee24faa1f86ac83a4de6af123100bb9146d11cbc39bc775cdff46c891c61"
   },
   {
    "addr": "30.18",

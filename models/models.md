@@ -26,7 +26,7 @@ switched silently, and everything degrades with a stated reason.
 | class | functions | asked to do |
 |---|---|---|
 | `models.language` | `parse`, `companion`, `classify` | understand and write natural language: typed intent frames, slot filling, summaries, explanations, the companion surface |
-| `models.coding` | `code`, `terminal` | write, edit and reason about code and terminal workflows; output is a contract/patch through the write gate, never run blind |
+| `models.coding` | `code`, `terminal` | write, edit and reason about code and terminal workflows **inside codex** — the coding model is a member of the codex process: proficient with the functions, capabilities and mappings, the tool calls and their typed arguments, graph subsets, semantic alignments and correspondences, try-outs and chains routed through codex; output is a contract/patch through the write gate, never run blind |
 | `models.embedding` | `embed.code`, `embed.text` | vectors for the semantic retrieval tier |
 | `models.rerank` | `shortlist` | reorder the shortlist before fusion |
 
@@ -78,7 +78,7 @@ LLM off → embedder only) and says so (`model.degraded { reason, tier, would_ne
 |---|---|---|
 | just work: recall, gates, edit config with no model fuss | `--profile minimal`: `language.parse = qwen3.5-2b@Q4_K_M` | 2B is the measured floor for the extraction task; 0.8B is not usable for option lists; semantic tier off, coverage says so |
 | natural language → typed intent, summaries | `standard`: 2B `parse`, 4B `companion`, embeddings on | 4B is the thorough rung; semantic recall via the embedder |
-| code and terminal workflows locally | `models.coding.default = qwen3.5-4b` (quality) or the 35B if you accept ~3× latency per call | 35B is an oracle-grade writer, not a fast worker |
+| code and terminal workflows locally | `models.coding.default = qwen3.5-4b` (quality) or the 35B if you accept ~3× latency per call | 35B is an oracle-grade writer, not a fast worker; the coding gate (D270) scores proficiency inside codex, not just text |
 | code and terminal workflows, bigger model elsewhere | `models.coding.default = node.titan.models.coding` | the node serves its model (SR-16 §30.17); the laptop can run 4B or nothing |
 | the 35B as a check on a hard sentence or a description | keep it as `ultra`, call it explicitly | on extraction it gave **no gain** over 4B (82.1 vs 83.0 recall at 2.9× the latency, 2-R42) — as an oracle on free text it is worth it |
 | embeddings | `bge-small int8` as control now; test a 2026 challenger (granite-97m, EmbeddingGemma-300m, Qwen3-0.6B, Harrier 270M) before switching | index build time on one M1 is the binding constraint, not MMTEB rank |
@@ -171,5 +171,12 @@ in ours.
 ## Where the truth lives
 
 Spec: §30.13–§30.18 (the domain in full), §30.6 tiers, §30.7 knobs, §32.8 ladder.
-Records: SR-16, R343–R353, D258–D268, Q125–Q126. Research: 2-R1, 2-R3, 2-R4, 2-R25, 2-R26, 2-R27,
+Records: SR-16, R343–R353, D258–D270, Q125–Q126 (both closed: D269 external APIs post-first-release; D270 the coding gate is a codex-proficiency gate). Research: 2-R1, 2-R3, 2-R4, 2-R25, 2-R26, 2-R27,
 2-R32, 2-R36, 2-R37, 2-R38, 2-R40, 2-R42, 2-R43, 2-R44, 2-R47, 2-R79, 2-R98.
+
+## External providers (post-first-release)
+
+External model APIs are **not a target before the first release**: everything runs on local models
+and codex network nodes (D269). A few providers out of the box are a post-first-release mandate;
+the binding grammar leaves room for it (`api.<provider>.<model>`), but nothing is promised until
+then.

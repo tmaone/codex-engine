@@ -73,3 +73,15 @@ tune it as we have more."
 
 Folded as **§30.18**, **R351–R353**, **D266–D268**, M3.5-DoR tasks G/H, and the folder `models/`
 (`README.md`, `models.md`, `findings.md`, `benchmarks.md`).
+
+**Owner answers (2026-12-30).** (1) External APIs: "in general we should also support external
+apis, but for this, my stance at the moment is we implement all with local and adoptions until we
+finalise the development sprint and release first version, not v1.0, the first release i mean.
+when we do that, we may actually support a few providers out of the box but that is a post first
+release mandate." → **D269**, Q125 closed. (2) Coding gate: "the one who actually wants a 35b
+coding model for coding tasks, he would be leveraging all our framework and system … when being
+part of the process the codex process the model shall be proficient wrt the functions,
+capabilities, mappings, toolcalls, arguments (and all that codex operates on) graph subsets,
+semantics and semantic alignments and correspondences, experimentations and tryouts routing the
+toolcalls through us to accommodate a chain and synthesize and deliver." → **D270**, Q126 closed.
+The owner agrees with the SR proposal and its expansions.

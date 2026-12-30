@@ -35,7 +35,9 @@ party claims are published, not measured by us — hence candidate status (D265)
 
 ## 3. Open
 
-- **Q125** Do bindings ever target a third-party hosted API? Recommended: no (only local models
-  and codex network nodes).
-- **Q126** the coding class gate: `eval/coding/` task set (generate / patch-edit / terminal
-  synthesis) + thresholds. Proposal to come with the candidate test plan.
+- **Q125 → D269** *(closed)*: external APIs are supported in principle but **post-first-release**;
+  until then local models and codex network nodes only.
+- **Q126 → D270** *(closed)*: the coding gate is a **codex-proficiency** gate — the model is scored
+  on working inside codex (functions, capabilities, mappings, tool calls and typed arguments,
+  graph subsets, semantic alignments and correspondences, try-outs, chains routed through codex
+  to deliver) plus code/terminal quality against tests and safety invariants.
