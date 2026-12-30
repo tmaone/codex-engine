@@ -1,19 +1,24 @@
 //! The `env` resolver — the process environment (§7.5, §9.6; R14 skeleton).
 //!
 //! Holds a snapshot of the process environment taken at construction (`from_process`) or
-//! injected (`from_vars` for fixtures). `env.PATH` is a `List[Path]` split with the platform
-//! separator (§7.5); every other variable is a `Str`. `/etc/shells` is read line-wise at
-//! construction (no parsing beyond trimming and `#` comments) and exposed through
-//! [`EnvResolver::login_shells`]. Nothing else is read.
+//! injected (`from_vars` for fixtures, `from_host` for the §7.8 PATH layer sources). `env.PATH`
+//! is a `List[Path]` split with the platform separator (§7.5); every other variable is a `Str`.
+//! `/etc/shells` comes from the host (line-wise, trimming and `#` comments) and is exposed
+//! through [`EnvResolver::login_shells`]; `from_host` also builds the PATH layer stack from the
+//! host seam (`/etc/paths`, `/etc/paths.d/*`, provider directories, the fish config, the daemon
+//! `PATH`).
 
 use std::collections::BTreeMap;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
+use codex_formats::{Adapter, FishAdapter};
 use codex_proto::{
     Cell, CellKind, CellPath, CodexError, DataValue, Epoch, Facet, FacetMap, NullReason,
     SegmentKind,
 };
 
+use crate::host::Host;
+use crate::layers::{Layer, LayerEntry, apply_layers};
 use crate::resolver::{Resolver, child_path, nearby, not_computed_in_m0, optional_null};
 
 /// The `env` domain resolver: a snapshot of the process environment.
@@ -22,27 +27,29 @@ pub struct EnvResolver {
     vars: BTreeMap<String, String>,
     login_shells: Vec<String>,
     captured_at: Epoch,
+    /// The PATH layer stack supplied by a [`Host`]; `None` for `from_vars` fixtures.
+    path_layers: Option<Vec<LayerEntry>>,
 }
 
 impl EnvResolver {
-    /// Snapshot the current process environment and read `/etc/shells` (R14 skeleton read).
+    /// Snapshot the host environment and its PATH layers (process [`Host`]).
     pub fn from_process() -> Self {
-        let vars = std::env::vars_os()
-            .map(|(key, value)| {
-                (
-                    key.to_string_lossy().into_owned(),
-                    value.to_string_lossy().into_owned(),
-                )
-            })
-            .collect();
+        Self::from_host(&Host::process())
+    }
+
+    /// Mount over a [`Host`] snapshot: variables, `/etc/shells`, and the PATH layer sources
+    /// (`/etc/paths`, `/etc/paths.d/*`, package providers, the fish config, the daemon PATH).
+    pub fn from_host(host: &Host) -> Self {
         Self {
-            vars,
-            login_shells: read_login_shells(Path::new("/etc/shells")),
+            vars: host.env.clone(),
+            login_shells: host.login_shells.clone(),
             captured_at: Epoch::ZERO,
+            path_layers: Some(host_path_layers(host)),
         }
     }
 
-    /// A resolver over an explicit variable map (fixtures and tests). No `/etc/shells` read.
+    /// A resolver over an explicit variable map (fixtures and tests). No `/etc/shells` read;
+    /// `env.PATH` carries a single `env` layer from the daemon.
     pub fn from_vars<I>(vars: I) -> Self
     where
         I: IntoIterator<Item = (String, String)>,
@@ -51,6 +58,7 @@ impl EnvResolver {
             vars: vars.into_iter().collect(),
             login_shells: Vec::new(),
             captured_at: Epoch::ZERO,
+            path_layers: None,
         }
     }
 
@@ -105,6 +113,7 @@ impl EnvResolver {
         } else {
             (DataValue::Str(raw.to_string()), "Str")
         };
+        let layers_value = value.clone();
         let mut cell = Cell::new(path.clone(), CellKind::Env, value.clone());
         cell.set_facet(Facet::Value, value);
         cell.set_facet(Facet::Kind, CellKind::Env.to_value());
@@ -124,6 +133,19 @@ impl EnvResolver {
             Facet::Hash,
             NullReason::not_computed("an environment variable has no file bytes"),
         );
+        if name == "PATH" {
+            let entries = self
+                .path_layers
+                .clone()
+                .unwrap_or_else(|| vec![LayerEntry::new(Layer::Env, "daemon", layers_value)]);
+            apply_layers(&mut cell, entries);
+            cell.set_facet(Facet::DescOrigin, DataValue::Str("derived".to_string()));
+        } else {
+            apply_layers(
+                &mut cell,
+                vec![LayerEntry::new(Layer::Env, "daemon", layers_value)],
+            );
+        }
         cell
     }
 
@@ -231,6 +253,123 @@ fn path_list(raw: &str) -> DataValue {
     DataValue::List(paths)
 }
 
+/// A list of directory strings as a `List[Path]` value.
+fn path_values(entries: &[String]) -> DataValue {
+    DataValue::List(
+        entries
+            .iter()
+            .map(|entry| DataValue::Path(PathBuf::from(entry)))
+            .collect(),
+    )
+}
+
+/// Expand a leading `~` (or `~/…`) against `home`.
+fn expand_user(path: &str, home: &Path) -> PathBuf {
+    if path == "~" {
+        return home.to_path_buf();
+    }
+    if let Some(rest) = path.strip_prefix("~/") {
+        return home.join(rest);
+    }
+    PathBuf::from(path)
+}
+
+/// Convert a fish parsed value item into `List[Path]`, expanding `~`.
+fn fish_item_paths(value: &DataValue, home: &Path) -> Vec<DataValue> {
+    match value {
+        DataValue::Path(path) => vec![DataValue::Path(path.clone())],
+        DataValue::Str(text) => {
+            if text.contains(std::path::MAIN_SEPARATOR) && !text.contains(':') {
+                vec![DataValue::Path(expand_user(text, home))]
+            } else {
+                std::env::split_paths(text)
+                    .filter(|entry| !entry.as_os_str().is_empty())
+                    .map(|entry| DataValue::Path(expand_user(&entry.to_string_lossy(), home)))
+                    .collect()
+            }
+        }
+        _ => Vec::new(),
+    }
+}
+
+/// The fish config's `PATH` value from the fish adapter (effective view: `fish_add_path` and
+/// `set -gx PATH` in file order), `~` expanded, plus `~/.local/bin` when it exists.
+fn fish_user_path_layer(host: &Host) -> Option<LayerEntry> {
+    let local_bin = host.home.join(".local/bin");
+    let local_bin_present = local_bin.is_dir();
+    let mut items: Vec<DataValue> = Vec::new();
+    let mut source = None;
+    if let Some(config) = &host.fish_config
+        && config.is_file()
+    {
+        source = Some(config.display().to_string());
+        if let Ok(bytes) = std::fs::read(config)
+            && let Ok(document) = FishAdapter::new().parse(&bytes)
+            && let DataValue::Map(map) = document.value()
+            && let Some(path_value) = map.get("PATH")
+        {
+            items = match path_value {
+                DataValue::List(entries) => entries
+                    .iter()
+                    .flat_map(|item| fish_item_paths(item, &host.home))
+                    .collect(),
+                other => fish_item_paths(other, &host.home),
+            };
+        }
+    }
+    if local_bin_present {
+        let local = DataValue::Path(local_bin.clone());
+        if !items.contains(&local) {
+            items.push(local);
+        }
+        if source.is_none() {
+            source = Some(local_bin.display().to_string());
+        }
+    }
+    source.map(|source| LayerEntry::new(Layer::User, source, DataValue::List(items)))
+}
+
+/// The PATH layer stack for a [`Host`]:
+///
+/// * `os_default` — `/etc/paths` (macOS) or the standard Linux default PATH;
+/// * `package` — provider directories that exist on the host (Homebrew, Nix, MacPorts);
+/// * `admin` — `/etc/paths.d/*` files on macOS (none on Linux);
+/// * `user` — the fish config's effective `PATH` view plus `~/.local/bin` when present;
+/// * `env` — the daemon's `PATH` (the merged `@value` owner's rule).
+fn host_path_layers(host: &Host) -> Vec<LayerEntry> {
+    let mut entries = Vec::new();
+    entries.push(LayerEntry::new(
+        Layer::OsDefault,
+        host.os_default_path.source.clone(),
+        path_values(&host.os_default_path.entries),
+    ));
+    for package in &host.package_paths {
+        if !package.entries.is_empty() {
+            entries.push(LayerEntry::new(
+                Layer::Package,
+                package.source.clone(),
+                path_values(&package.entries),
+            ));
+        }
+    }
+    for admin in &host.admin_paths {
+        if !admin.entries.is_empty() {
+            entries.push(LayerEntry::new(
+                Layer::Admin,
+                admin.source.clone(),
+                path_values(&admin.entries),
+            ));
+        }
+    }
+    if let Some(user) = fish_user_path_layer(host) {
+        entries.push(user);
+    }
+    if let Some(raw) = host.var("PATH") {
+        entries.push(LayerEntry::new(Layer::Env, "daemon", path_list(raw)));
+    }
+    entries
+}
+
 /// An epoch as the `@stale_after` integer.
 fn epoch_int(epoch: Epoch) -> i64 {
     i64::try_from(epoch.get()).unwrap_or(i64::MAX)
@@ -238,6 +377,7 @@ fn epoch_int(epoch: Epoch) -> i64 {
 
 /// Read `/etc/shells` line-wise: trim, skip blanks and `#` comments. R14 skeleton read — no
 /// parsing of any other file.
+#[cfg(test)]
 fn read_login_shells(path: &Path) -> Vec<String> {
     let Ok(text) = std::fs::read_to_string(path) else {
         return Vec::new();

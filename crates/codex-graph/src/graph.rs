@@ -8,13 +8,15 @@ use codex_proto::{Cell, CellPath, CodexError, DataValue, Epoch, EpochClock, Face
 use crate::bin::BinResolver;
 use crate::env::EnvResolver;
 use crate::fs::FsResolver;
+use crate::host::Host;
 use crate::mount::{Mount, absent_cell};
 use crate::resolver::Resolver;
+use crate::shell::ShellResolver;
 
 /// The root domains registered in the graph (§7.5 + C87-22 + §7.12 `lib` + SR-10 `user`).
 ///
-/// `Graph::host()` mounts every one of them: `env`, `fs`, `bin` with a provider here and the
-/// rest absent (R1: they exist and report `@status = "absent"`, never an error).
+/// `Graph::host()` mounts every one of them: `env`, `fs`, `bin`, `shell` with a provider here
+/// and the rest absent (R1: they exist and report `@status = "absent"`, never an error).
 pub const KNOWN_DOMAINS: [&str; 16] = [
     "sys",
     "env",
@@ -34,8 +36,8 @@ pub const KNOWN_DOMAINS: [&str; 16] = [
     "user",
 ];
 
-/// The domains M0 provides a resolver for.
-const PROVIDED_IN_M0: [&str; 3] = ["env", "fs", "bin"];
+/// The domains `Graph::host()` provides a resolver for (M0 plus the M2.5 `shell` domain).
+pub const PROVIDED_DOMAINS: [&str; 4] = ["env", "fs", "bin", "shell"];
 
 /// The graph: one [`Mount`] per registered domain and the [`EpochClock`] every cell is stamped
 /// with.
@@ -60,15 +62,27 @@ impl Graph {
         }
     }
 
-    /// The graph of this machine as M0 sees it: `env`, `fs`, `bin` resolved from the process
-    /// and the filesystem; every other registered domain mounted absent (R1).
+    /// The graph of this machine: `env`, `fs`, `bin` and `shell` resolved from the process and
+    /// the host; every other registered domain mounted absent (R1).
     pub fn host() -> Self {
+        Self::with_host(Host::process())
+    }
+
+    /// The graph built from an injected [`Host`] snapshot (hermetic tests and a caller holding
+    /// its own host facts): `env` (with PATH layers), `fs` over `host.home`, `bin` over
+    /// `host.env.PATH`, and `shell`; every other registered domain mounted absent (R1).
+    pub fn with_host(host: Host) -> Self {
         let mut graph = Self::new();
-        graph.mount(Box::new(EnvResolver::from_process()));
-        graph.mount(Box::new(FsResolver::from_env()));
-        graph.mount(Box::new(BinResolver::from_env()));
+        let path_var = host.var("PATH").unwrap_or_default().to_string();
+        let home = host.home.clone();
+        let env = EnvResolver::from_host(&host);
+        let shell = ShellResolver::new(host);
+        graph.mount(Box::new(env));
+        graph.mount(Box::new(FsResolver::new(home)));
+        graph.mount(Box::new(BinResolver::from_path_var(&path_var)));
+        graph.mount(Box::new(shell));
         for domain in KNOWN_DOMAINS {
-            if !PROVIDED_IN_M0.contains(&domain) {
+            if !PROVIDED_DOMAINS.contains(&domain) {
                 graph.mount_absent(domain);
             }
         }
@@ -272,18 +286,18 @@ mod tests {
     }
 
     #[test]
-    fn host_graph_mounts_sixteen_domains_three_with_providers() {
+    fn host_graph_mounts_sixteen_domains_four_with_providers() {
         let graph = Graph::host();
         let domains: Vec<&str> = graph.domains().collect();
         assert_eq!(domains.len(), KNOWN_DOMAINS.len());
         for domain in KNOWN_DOMAINS {
             let mount = graph.mount_of(domain).expect("registered");
-            if PROVIDED_IN_M0.contains(&domain) {
+            if PROVIDED_DOMAINS.contains(&domain) {
                 assert!(mount.is_provided(), "{domain}");
             } else {
                 assert!(mount.is_absent(), "{domain}");
             }
-            if !PROVIDED_IN_M0.contains(&domain) {
+            if !PROVIDED_DOMAINS.contains(&domain) {
                 let cell = graph.resolve(&path(domain)).expect("absent");
                 assert_eq!(
                     cell.facets.value(Facet::Status),

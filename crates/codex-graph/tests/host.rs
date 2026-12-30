@@ -1,7 +1,7 @@
 //! Host integration: the graph of this machine (`Graph::host()`) — `env.PATH`, `fs.~`, `bin`,
 //! absence and the epoch, against the real process, filesystem and `$PATH`.
 
-use codex_graph::{Graph, KNOWN_DOMAINS};
+use codex_graph::{Graph, KNOWN_DOMAINS, PROVIDED_DOMAINS};
 use codex_proto::{CellKind, DataValue, ErrorCode, Facet};
 
 #[test]
@@ -110,7 +110,7 @@ fn bin_finds_sh_on_the_host_path() {
 fn the_other_registered_domains_are_absent_and_the_unknown_one_is_an_error() {
     let graph = Graph::host();
     for domain in KNOWN_DOMAINS {
-        if ["env", "fs", "bin"].contains(&domain) {
+        if PROVIDED_DOMAINS.contains(&domain) {
             continue;
         }
         let cell = graph.resolve_str(domain).expect("absent domain exists");

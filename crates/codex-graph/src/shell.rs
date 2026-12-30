@@ -1,0 +1,277 @@
+//! The `shell` domain resolver — the §7.8 worked example: `shell.default`, `shell.os_default`
+//! and the `shell.valid` declaration set.
+//!
+//! Layers for `shell.default`: `os_default` (`/bin/zsh` on macOS, `/bin/bash` on Linux), the
+//! `declaration` entry `/etc/shells` (which constrains, never supplies), the `user` account shell
+//! (`dscl . -read /Users/<user> UserShell` on macOS, `getent passwd <user>` on Linux) and `env`
+//! (`$SHELL` when set). The winning layer follows §7.8 precedence, so `$SHELL` wins when set and
+//! the account shell wins when it is unset. All sources come from the [`Host`] seam.
+
+use std::path::PathBuf;
+use std::sync::OnceLock;
+
+use codex_proto::{
+    Cell, CellKind, CellPath, CodexError, DataValue, Facet, FacetMap, NullReason, SegmentKind,
+};
+
+use crate::host::{AccountShell, Host, query_account_shell};
+use crate::layers::{Layer, LayerEntry, apply_layers};
+use crate::resolver::{Resolver, child_path, nearby, not_computed_in_m0, optional_null};
+
+const CHILDREN: [&str; 3] = ["default", "os_default", "valid"];
+
+/// The `shell` domain resolver over a [`Host`].
+#[derive(Debug)]
+pub struct ShellResolver {
+    host: Host,
+    account_shell: OnceLock<AccountShell>,
+}
+
+impl ShellResolver {
+    /// Mount the resolver over an injected or process [`Host`].
+    pub fn new(host: Host) -> Self {
+        Self {
+            host,
+            account_shell: OnceLock::new(),
+        }
+    }
+
+    /// The account shell, querying `dscl`/`getent` once if the host asked for a live lookup.
+    fn account_shell(&self) -> AccountShell {
+        match &self.host.account_shell {
+            AccountShell::QueryHost => self
+                .account_shell
+                .get_or_init(|| query_account_shell(self.host.platform, &self.host.env))
+                .clone(),
+            other => other.clone(),
+        }
+    }
+
+    fn allowed_list(&self) -> DataValue {
+        DataValue::List(
+            self.host
+                .login_shells
+                .iter()
+                .map(|shell| DataValue::Path(PathBuf::from(shell)))
+                .collect(),
+        )
+    }
+
+    fn shell_default_entries(&self) -> Vec<LayerEntry> {
+        let mut entries = vec![LayerEntry::new(
+            Layer::OsDefault,
+            "OS default setting",
+            DataValue::Path(PathBuf::from(&self.host.os_default_shell)),
+        )];
+        entries.push(LayerEntry::new(
+            Layer::Declaration,
+            self.host.shells_source.clone(),
+            self.allowed_list(),
+        ));
+        if let AccountShell::Known { value, source } = self.account_shell() {
+            entries.push(LayerEntry::new(
+                Layer::User,
+                source,
+                DataValue::Path(PathBuf::from(value)),
+            ));
+        }
+        if let Some(shell) = self.host.var("SHELL").filter(|value| !value.is_empty()) {
+            entries.push(LayerEntry::new(
+                Layer::Env,
+                "$SHELL",
+                DataValue::Path(PathBuf::from(shell)),
+            ));
+        }
+        entries
+    }
+
+    fn root_cell(&self, path: &CellPath) -> Cell {
+        let mut cell = Cell::new(path.clone(), CellKind::Directory, DataValue::Null);
+        cell.set_facet(Facet::Value, DataValue::Null);
+        cell.set_facet(Facet::Kind, CellKind::Directory.to_value());
+        cell.set_facet(
+            Facet::Desc,
+            DataValue::Str("shells and shell configuration (host)".to_string()),
+        );
+        cell.set_facet(Facet::DescOrigin, DataValue::Str("generated".to_string()));
+        cell.set_facet(Facet::Source, DataValue::Str("host".to_string()));
+        cell.set_facet(Facet::Tier, DataValue::Int(2));
+        cell
+    }
+
+    fn os_default_cell(&self, path: &CellPath) -> Cell {
+        let value = DataValue::Path(PathBuf::from(&self.host.os_default_shell));
+        let entries = vec![LayerEntry::new(
+            Layer::OsDefault,
+            "OS default setting",
+            value.clone(),
+        )];
+        self.layered_shell_cell(
+            path,
+            value,
+            format!("the {} default login shell", self.host.platform.name()),
+            entries,
+        )
+    }
+
+    fn default_cell(&self, path: &CellPath) -> Cell {
+        let entries = self.shell_default_entries();
+        let ordered = crate::layers::layers_of(entries);
+        let winner = crate::layers::winning_entry(&ordered)
+            .map(|entry| entry.value.clone())
+            .unwrap_or(DataValue::Null);
+        let source = crate::layers::winning_entry(&ordered)
+            .map(|entry| entry.source.clone())
+            .unwrap_or_else(|| "OS default setting".to_string());
+        let mut cell = self.layered_shell_cell(
+            path,
+            winner,
+            "the account's default login shell".to_string(),
+            ordered,
+        );
+        cell.set_facet(Facet::Source, DataValue::Str(source));
+        cell.set_facet(Facet::Allowed, self.allowed_list());
+        cell
+    }
+
+    fn valid_cell(&self, path: &CellPath) -> Cell {
+        let allowed = self.allowed_list();
+        let entries = vec![LayerEntry::new(
+            Layer::Declaration,
+            self.host.shells_source.clone(),
+            allowed.clone(),
+        )];
+        let mut cell = Cell::new(path.clone(), CellKind::Configuration, allowed.clone());
+        cell.set_facet(Facet::Value, allowed.clone());
+        cell.set_facet(Facet::Kind, CellKind::Configuration.to_value());
+        cell.set_facet(Facet::Type, DataValue::Str("List[Path]".to_string()));
+        cell.set_facet(
+            Facet::Desc,
+            DataValue::Str(format!("the shells allowed by {}", self.host.shells_source)),
+        );
+        cell.set_facet(Facet::DescOrigin, DataValue::Str("generated".to_string()));
+        cell.set_facet(
+            Facet::Source,
+            DataValue::Str(self.host.shells_source.clone()),
+        );
+        cell.set_facet(Facet::Tier, DataValue::Int(2));
+        cell.set_facet(Facet::Allowed, allowed);
+        cell.set_null_facet(
+            Facet::Hash,
+            NullReason::not_computed("a declaration set has no file bytes"),
+        );
+        apply_layers(&mut cell, entries);
+        cell
+    }
+
+    fn layered_shell_cell(
+        &self,
+        path: &CellPath,
+        value: DataValue,
+        desc: String,
+        entries: Vec<LayerEntry>,
+    ) -> Cell {
+        let type_label = match &value {
+            DataValue::List(_) => "List[Path]",
+            _ => "Path",
+        };
+        let mut cell = Cell::new(path.clone(), CellKind::Shell, value.clone());
+        cell.set_facet(Facet::Value, value);
+        cell.set_facet(Facet::Kind, CellKind::Shell.to_value());
+        cell.set_facet(Facet::Type, DataValue::Str(type_label.to_string()));
+        cell.set_facet(Facet::Desc, DataValue::Str(desc));
+        cell.set_facet(Facet::DescOrigin, DataValue::Str("generated".to_string()));
+        cell.set_facet(Facet::Tier, DataValue::Int(2));
+        cell.set_null_facet(
+            Facet::Hash,
+            NullReason::not_computed("a composed shell value has no single file"),
+        );
+        apply_layers(&mut cell, entries);
+        cell
+    }
+
+    fn child_name<'a>(&self, path: &'a CellPath) -> Result<&'a str, CodexError> {
+        match path.segments.first() {
+            Some(segment) => match &segment.kind {
+                SegmentKind::Key(name) => Ok(name.as_str()),
+                _ => Err(CodexError::NotFound {
+                    path: path.to_string(),
+                    candidates: Vec::new(),
+                }),
+            },
+            None => Err(CodexError::NotFound {
+                path: path.to_string(),
+                candidates: Vec::new(),
+            }),
+        }
+    }
+}
+
+impl Resolver for ShellResolver {
+    fn domain(&self) -> &'static str {
+        "shell"
+    }
+
+    fn resolve(&self, path: &CellPath) -> Result<Cell, CodexError> {
+        if path.is_root() {
+            return Ok(self.root_cell(path));
+        }
+        let name = self.child_name(path)?;
+        if path.segments.len() > 1 {
+            if path.segments.iter().any(|segment| segment.optional) {
+                return Ok(optional_null(path, &format!("`{name}` has no children")));
+            }
+            return Err(CodexError::NotFound {
+                path: path.to_string(),
+                candidates: Vec::new(),
+            });
+        }
+        match name {
+            "default" => Ok(self.default_cell(path)),
+            "os_default" => Ok(self.os_default_cell(path)),
+            "valid" => Ok(self.valid_cell(path)),
+            _ => {
+                if path.segments.last().is_some_and(|segment| segment.optional) {
+                    Ok(optional_null(path, &format!("no shell cell `{name}`")))
+                } else {
+                    Err(CodexError::NotFound {
+                        path: path.to_string(),
+                        candidates: nearby(name, CHILDREN.into_iter()),
+                    })
+                }
+            }
+        }
+    }
+
+    fn children(&self, path: &CellPath) -> Result<Vec<Cell>, CodexError> {
+        if !path.is_root() {
+            return self.resolve(path).map(|_| Vec::new());
+        }
+        let mut cells: Vec<Cell> = CHILDREN
+            .iter()
+            .map(|name| {
+                let child = child_path(path, name);
+                self.resolve(&child)
+            })
+            .collect::<Result<Vec<_>, _>>()?;
+        cells.sort_by_key(|cell| cell.path.to_string());
+        Ok(cells)
+    }
+
+    fn facets(&self, path: &CellPath, wanted: &[Facet]) -> Result<FacetMap, CodexError> {
+        let mut cell = self.resolve(path)?;
+        for &facet in wanted {
+            if cell.facet_value(facet).is_some() || cell.facets.is_null(facet) {
+                continue;
+            }
+            let reason = match facet {
+                Facet::Size | Facet::Mtime | Facet::Ext => {
+                    NullReason::not_applicable_to_facet(facet, CellKind::Shell)
+                }
+                other => not_computed_in_m0(other, "shell"),
+            };
+            cell.set_null_facet(facet, reason);
+        }
+        Ok(cell.facets)
+    }
+}

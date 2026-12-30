@@ -3,7 +3,8 @@
 //! The resolution layer between `codex-proto` (the value/cell/path types) and the CLI: one
 //! [`Resolver`] per domain, a [`Mount`] per domain (provider or absence, R1), the [`Graph`]
 //! that routes a [`CellPath`](codex_proto::CellPath) to its domain resolver and stamps the
-//! epoch, and the three M0 resolvers — [`env`], [`fs`], [`bin`].
+//! epoch, the M0 resolvers — [`env`], [`fs`], [`bin`] — and the M2.5 [`shell`] domain with its
+//! §7.8 layer machinery ([`layers`] and the [`host`] seam).
 //!
 //! ## What the M0 resolvers do — and never do (R14)
 //!
@@ -20,15 +21,18 @@
 //!   `children` is empty. Never an error. A root that is not registered at all is
 //!   `E_UNKNOWN_DOMAIN`.
 //! - **`Graph::host()`** mounts the 16 registered domains of §7.5/§7.12/C87-22/SR-10: `env`,
-//!   `fs`, `bin` provided; `sys config shell pkg comp ctx fn jobs dev container net lib user`
-//!   absent.
+//!   `fs`, `bin`, `shell` provided; `sys config pkg comp ctx fn jobs dev container net lib user`
+//!   absent. [`Graph::with_host`] builds the same graph from an injected [`host::Host`] seam.
 //! - **Domain roots** are containers: kind `directory`, value null (`fs` root is the real `/`).
 //! - **`env.PATH`** is a `List[Path]` split with the platform separator (`std::env::split_paths`,
 //!   §7.5); every other variable is a `Str`. Env nodes carry `@source = "daemon"` (§9.6),
 //!   `@stale_after` = the epoch the snapshot was taken at, `@tier = 2` (§7.5). `/etc/shells` is
 //!   read line-wise at construction (R14 skeleton) and exposed as
-//!   [`env::EnvResolver::login_shells`]; no cell path is minted for it in M0 (`shell` domain owns
-//!   it, absent here).
+//!   [`env::EnvResolver::login_shells`]; the `shell` domain owns it as `shell.valid` and the
+//!   `declaration` layer of `shell.default` (M2.5). `env.PATH` additionally carries the §7.8
+//!   `@layers` stack (`os_default`, `package`, `admin`, `user` fish config, `env`) when built
+//!   from a [`host::Host`], and `@desc_origin = "derived"` because the daemon `PATH` is the
+//!   merged owner's rule.
 //! - **`fs`** resolves `~` (segment or quoted `~/…` prefix) to the home directory; kind and
 //!   stat facts come from `lstat` — symlinks are not followed: a symlink is kind `file` with
 //!   `@desc` naming its target, and a symlinked directory is not listed (`children` empty);
@@ -51,12 +55,21 @@ pub mod bin;
 pub mod env;
 pub mod fs;
 pub mod graph;
+pub mod host;
+pub mod layers;
 pub mod mount;
 pub mod resolver;
+pub mod shell;
 
 pub use bin::BinResolver;
 pub use env::EnvResolver;
 pub use fs::FsResolver;
-pub use graph::{Graph, KNOWN_DOMAINS};
+pub use graph::{Graph, KNOWN_DOMAINS, PROVIDED_DOMAINS};
+pub use host::{AccountShell, Host, PathSource, Platform};
+pub use layers::{
+    Layer, LayerEntry, LayerPair, PAIR_TABLE, PairEnv, apply_layers, layers_of, siblings,
+    siblings_with, winning_entry, winning_layer,
+};
 pub use mount::Mount;
 pub use resolver::Resolver;
+pub use shell::ShellResolver;

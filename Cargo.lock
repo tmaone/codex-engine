@@ -325,7 +325,10 @@ name = "codex-graph"
 version = "0.0.1"
 dependencies = [
  "blake3",
+ "codex-formats",
  "codex-proto",
+ "serde",
+ "serde_json",
  "tempfile",
 ]
 

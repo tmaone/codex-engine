@@ -82,3 +82,95 @@ Env: host macOS arm64, cargo 1.101; repo `main` at `33eeacb`? plus the M4 sign-o
 CI runs ubuntu + macOS + docs.
 
 ## ACK
+
+T133 `@layers` and the layer machinery delivered on `main` (2026-12-30):
+`crates/codex-graph/src/layers.rs` (closed `Layer` vocabulary with serde snake_case, precedence
+`os_default(0) < package(2) < admin(3) < user(4) < env(5)`, `Declaration` outside and never
+winning, `wins_over`, `LayerEntry`, `layers_of` ordered/shadowed, `PAIR_TABLE`, `siblings` /
+`siblings_with`, `PairEnv`), `host.rs` (`Host` seam + `Host::process`), `shell.rs`
+(`shell.default`, `shell.os_default`, `shell.valid`), `env.rs` PATH `@layers`, `graph.rs`
+(`Graph::with_host`, `PROVIDED_DOMAINS = env fs bin shell`), `crates/codex-graph/tests/layers.rs`,
+`crates/codex-cli/tests/get_cli.rs`, `Cargo.toml` (`codex-formats` + `serde` in `codex-graph`),
+`docs/implementation/plans/NEXT-STEPS.md` one line. No `get.rs` change needed; no `unsafe`; no
+literal secret-shaped strings. `cargo test --workspace` **712 passed / 0 failed** (701 prior +
+11 new: 3 unit + 6 graph integration + 2 CLI); fmt/clippy clean; docs build in sync, `check.py`
+exits 1 only on the pre-existing `Q01` baseline (`records 820`). Commit: `feat(graph): add §7.8
+layer machinery and shell/env @layers (T133)`.
+
+## RESULT
+
+**Host seam.** `codex_graph::host::Host` is the single injection point: public fields
+`platform` (`Platform::MacOs`/`Linux`), `home`, `env` map, `login_shells` + `shells_source`,
+`os_default_shell`, `account_shell` (`AccountShell::Known { value, source }`, `Absent`, or
+`QueryHost`), `os_default_path`, `admin_paths`, `package_paths`, `fish_config`; built with
+`Host::new(platform, home)` + `with_*` builders for hermetic tests, or `Host::process()` for the
+real machine. `Host::process()` snapshots env/HOME, `/etc/shells`, `/etc/paths` (macOS) or the
+Linux default list, `/etc/paths.d/*` (macOS), existing provider dirs, and the fish config path,
+but leaves the account-shell subprocess as `AccountShell::QueryHost`; `ShellResolver` resolves
+that once with `query_account_shell` (`/usr/bin/dscl . -read /Users/<user> UserShell` macOS;
+`/usr/bin/getent passwd <user>` Linux; user from `USER`/`LOGNAME` or `/usr/bin/id -un`), cached
+in a `OnceLock` so `codex get env.PATH` never spawns it. `Graph::with_host(host)` mounts
+`EnvResolver::from_host`, `FsResolver::new(home)`, `BinResolver::from_path_var(PATH)`,
+`ShellResolver::new(host)` and absent the remaining domains; `Graph::host()` is
+`with_host(Host::process())`.
+
+**Shell sources.** `shell.default` layers: `os_default` source `"OS default setting"`, value
+Path `/bin/zsh` (macOS) / `/bin/bash` (Linux); `declaration` source `/etc/shells` (the
+`shell.valid` allowed list as a declaration entry, `shadowed` always false, never supplies a
+winner); `user` source `dscl . -read /Users/<user> UserShell` (macOS) or `getent passwd <user>`
+(Linux) with the account shell; `env` source `"$SHELL"` when set. Winning rule is §7.8
+precedence: `$SHELL` set → `env` wins; `$SHELL` unset → `user` wins over `os_default`;
+`declaration` never wins over a supplying layer. `shell.os_default` has one `os_default` layer;
+`shell.valid` is the `/etc/shells` `List[Path]` with a lone `declaration` layer (and
+`@allowed`); `shell.default` also carries `@allowed`. Values are `DataValue::Path` /
+`List[Path]` (JSON `$path` tag).
+
+**env.PATH sources.** `os_default`: macOS source `/etc/paths` (lines read, comments/blanks
+skipped); Linux source `"Linux default PATH"` with the standard list
+`[/usr/local/sbin, /usr/local/bin, /usr/sbin, /usr/bin, /sbin, /bin]`. `package`: only provider
+directories that exist on the host — `/opt/homebrew/bin` (Homebrew macOS arm64),
+`/home/linuxbrew/.linuxbrew/bin` (Homebrew Linux), `/nix/var/nix/profiles/default/bin` (Nix
+default profile), `/opt/local/bin` (MacPorts) — each source `package provider <label>: <dir>`.
+`admin`: macOS `/etc/paths.d/*` files (one entry per non-empty file, source = file path); none
+on Linux. `user`: the fish config (`$XDG_CONFIG_HOME/fish/config.fish` when absolute, else
+`$HOME/.config/fish/config.fish`) parsed with `codex-formats::FishAdapter`; its effective `PATH`
+value view (`fish_add_path`/`set -gx PATH` in file order) is converted to `List[Path]` with `~`
+expanded, then `~/.local/bin` is appended when that directory exists; source = config path (or
+`~/.local/bin` when no config exists). `env`: the daemon `PATH`, source `daemon`. `@value` is
+the process `PATH` (the merged owner's rule), `@layer = "env"`, `@desc_origin = "derived"`.
+Layer order in `@layers` is table/preference order: `os_default`, `declaration` (when present),
+`package`, `admin`, `user`, `env`.
+
+**Pair table.** `PAIR_TABLE` is the eight §7.8 rows as data (`/etc`↔`~/.config`,
+`/usr/share`↔`~/.local/share`, `/usr/share/man`↔`~/.local/share/man`,
+`/Library/LaunchDaemons`↔`~/Library/LaunchAgents`, `/Library/Preferences`↔`~/Library/Preferences`,
+`/Library/Application Support`↔`~/Library/Application Support`, `/var/lib`↔`~/.local/state`,
+`/var/cache`↔`~/.cache`). `siblings(path)` (and hermetic `siblings_with(path, &PairEnv)`) returns
+the counterpart in either direction; `~` expands from `HOME`; the XDG user roots come from
+`XDG_CONFIG_HOME`, `XDG_DATA_HOME` (with the `man` suffix for the man row), `XDG_STATE_HOME` and
+`XDG_CACHE_HOME` only when absolute; the `/etc` row's admin side comes from
+`SYSTEM_CONFIG_DIRS` (falling back to `XDG_CONFIG_DIRS`, else `/etc`) — when set it replaces
+`/etc` as that row's admin base.
+
+**`@layers` JSON shape.** Facet keys remain the existing CLI bare names (not `@`-prefixed):
+`codex get 'shell.default@layers' --json` emits
+`{"cell":"shell.default","epoch":0,"facets":{"layers":[{"layer":"os_default","source":"OS default setting","value":{"$path":"/bin/zsh"},"shadowed":true},…]},"kind":"shell","type":"Path","value":{"$path":"/opt/homebrew/bin/fish"}}`.
+Each layer entry is `{layer, source, value, shadowed}` in that key order; `codex get
+'shell.default@layer' --json` → `{"cell":"shell.default","epoch":0,"facets":{"layer":"user"},…}`;
+`codex get 'env.PATH@layers' --json` otherwise has the same shape with `facets.layers`. Plain
+`codex get shell.default` prints the winning path.
+
+**Shadowed rule.** A `declaration` entry is always `shadowed: false`; every supplying entry
+except the winning entry is `shadowed: true` (for one entry per layer, all lower layers are
+true and the winner false). `layers_of` stable-sorts by `Layer::table_order` (`os_default`,
+`declaration`, `package`, `admin`, `user`, `env`), picks the last entry of the highest
+supplying layer; a declaration-only node (e.g. `shell.valid`) names `declaration` as its layer
+without ever beating a supplying layer.
+
+**Files/verification.** `crates/codex-graph/src/{layers,host,shell}.rs`, `env.rs`, `graph.rs`,
+`lib.rs`, `Cargo.toml`; `crates/codex-graph/tests/layers.rs` (vocabulary closed/serde, precedence
+and declaration, 8-row pair table with XDG/SYSTEM_CONFIG_DIRS, hermetic shell and env.PATH),
+`crates/codex-graph/tests/host.rs` (`PROVIDED_DOMAINS` update); `crates/codex-cli/tests/get_cli.rs`
+(2 CLI cases). `cargo fmt --check` + `cargo clippy --workspace --all-targets -- -D warnings`
+clean; `cargo test --workspace` **712 passed / 0 failed**; docs build `records 820` in sync;
+`check.py` only the pre-existing `Q01`; no `unsafe`, no secret literals; `get.rs` untouched.
