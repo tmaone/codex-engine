@@ -4,6 +4,7 @@ use std::time::Instant;
 
 use codex_index::{
     Card, IndexMeta, RecallOptions, RecallRoute, RouteTaken, recall as index_recall,
+    recall_filtered as index_recall_filtered,
 };
 use codex_proto::{Cell, CellKind, CodexError, DataValue, ErrorCode, Facet};
 use rmcp::model::Tool;
@@ -975,33 +976,30 @@ impl Server {
         };
         let layout = self.session.current_layout();
         let meta = layout.load_meta_checked().map_err(ToolError::from_codex)?;
-        let result = index_recall(&layout, intent, RecallOptions { limit, route })
-            .map_err(ToolError::from_codex)?;
-        let mut cards = result.cards;
-        let mut filtered = false;
-        if let Some(scope) = scope {
-            cards.retain(|card| scope_matches(scope, &card.cell_path));
-            filtered = true;
-            if cards.is_empty() {
-                let structured = recall_structured(&cards, &result.route_used, 0, &meta);
-                let text = render_recall_text(&cards, &result.route_used, limit_capped);
-                return Ok(ToolResult::ok(structured, text));
-            }
+        let home = self.session.home();
+        let allowed = |cell_path: &str| {
+            scope.is_none_or(|scope| scope_matches(scope, cell_path))
+                && (identity.operator || identity.cell_path_allowed(cell_path, home))
+        };
+        let filter_needed = scope.is_some() || !identity.operator;
+        let result = if filter_needed {
+            index_recall_filtered(&layout, intent, RecallOptions { limit, route }, &allowed)
+        } else {
+            index_recall(&layout, intent, RecallOptions { limit, route })
         }
-        if !identity.operator {
-            let before_grant = cards.len();
-            cards.retain(|card| identity.cell_path_allowed(&card.cell_path, self.session.home()));
-            if before_grant > 0 && cards.is_empty() {
+        .map_err(ToolError::from_codex)?;
+        let cards = result.cards;
+        if !identity.operator && cards.is_empty() {
+            // Deny only when the index has a matching card somewhere but none inside the
+            // agent roots (or the requested scope); a genuinely empty index stays an empty
+            // result. The probe uses the same intent/route with the unfiltered engine.
+            let unfiltered = index_recall(&layout, intent, RecallOptions { limit: 1, route })
+                .map_err(ToolError::from_codex)?;
+            if !unfiltered.cards.is_empty() {
                 return Err(self.denied(
                     identity,
                     &format!("no recall result for `{intent}` is inside the agent roots"),
                 ));
-            }
-            filtered = filtered || cards.len() != before_grant;
-        }
-        if filtered && !cards.is_empty() {
-            for (index, card) in cards.iter_mut().enumerate() {
-                card.rank = (index + 1) as u32;
             }
         }
         let structured = recall_structured(&cards, &result.route_used, result.total, &meta);

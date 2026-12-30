@@ -61,6 +61,7 @@ pub use query::{QueryShape, classify, is_path_like};
 pub use recall::{
     COLLAPSE_THRESHOLD, DEFAULT_LIMIT, DEFAULT_RECALL_LIMIT, RECALL_PREVIEW_MAX_CHARS,
     RecallOptions, RecallResult, RecallRoute, RouteTaken, card_for_path, hint_for, recall,
+    recall_filtered,
 };
 pub use schema::{
     CHUNKER_VERSION, SCHEMA_VERSION, SchemaFields, build_schema, fields_of, schema_matches,

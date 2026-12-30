@@ -175,28 +175,40 @@ fn refusals_and_failing_values_stop_the_script_with_span() {
     let nix = "set config.\"/nix/store/abc-config.fish\".PATH = [\"/opt/bin\"]\n";
     let error = expect_fail(fixture.run_script("nix.codex", nix, &[]));
     assert!(error.starts_with("E_MANAGED: "), "{error}");
-    assert!(error.contains("at 1:1"), "{error}");
+    assert_span_line(&error, "at 1:1");
 
     let missing_path = fixture.home.join("missing.fish");
     let missing = format!("set config.\"{}\".PATH = \"/x\"\n", missing_path.display());
     let error = expect_fail(fixture.run_script("missing.codex", &missing, &[]));
     assert!(error.starts_with("E_NOT_FOUND: "), "{error}");
-    assert!(error.contains("at 1:1"), "{error}");
+    assert_span_line(&error, "at 1:1");
     assert!(!missing_path.exists(), "M1 never creates files");
 
     let error = expect_fail(fixture.run_script("bare.codex", "set x = 1\n", &[]));
     assert!(error.starts_with("E_VALIDATION: "), "{error}");
     assert!(error.contains("local binding"), "{error}");
-    assert!(error.contains("at 1:5"), "{error}");
+    assert_span_line(&error, "at 1:5");
 
     let failing_value = format!("set {} = missing_name\n", fixture.fish_address());
     let error = expect_fail(fixture.run_script("value.codex", &failing_value, &[]));
     assert!(error.starts_with("E_NOT_FOUND: "), "{error}");
-    assert!(error.contains("at 1:1"), "{error}");
+    let col = failing_value
+        .find("missing_name")
+        .expect("missing_name in the failing script")
+        + 1;
+    assert_span_line(&error, &format!("at 1:{col}"));
     assert_eq!(fixture.fish_text(), ORIGINAL);
     assert!(
         !fixture.state_dir.join("epoch").exists(),
         "no write plan/commit for a failing value expression"
+    );
+}
+
+fn assert_span_line(error: &str, span: &str) {
+    let expected = format!("  {span}");
+    assert!(
+        error.lines().any(|line| line == expected),
+        "expected exact span line {expected:?} in:\n{error}"
     );
 }
 

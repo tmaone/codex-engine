@@ -196,17 +196,37 @@ pub(crate) fn build_fuzzy_index(paths: &[String]) -> FuzzyIndex {
 
 /// Fuzzy-match `query` over `dict`, returning at most `limit` hits, best first.
 pub fn fuzzy_match(dict: &PathDictionary, query: &str, limit: usize) -> Vec<FuzzyHit> {
+    fuzzy_match_impl(dict, query, limit, None)
+}
+
+/// Fuzzy-match with an allowed-path predicate applied **before** the `limit` truncation
+/// (used by MCP recall so scope and agent-root grants never starve the result set).
+pub(crate) fn fuzzy_match_filtered(
+    dict: &PathDictionary,
+    query: &str,
+    limit: usize,
+    allowed: &dyn Fn(&str) -> bool,
+) -> Vec<FuzzyHit> {
+    fuzzy_match_impl(dict, query, limit, Some(allowed))
+}
+
+fn fuzzy_match_impl(
+    dict: &PathDictionary,
+    query: &str,
+    limit: usize,
+    allowed: Option<&dyn Fn(&str) -> bool>,
+) -> Vec<FuzzyHit> {
     if limit == 0 || query.trim().is_empty() {
         return Vec::new();
     }
     let paths = dict.as_slice();
     if let Ok(index) = paths.binary_search_by(|probe| probe.as_str().cmp(query)) {
         return match paths.get(index) {
-            Some(path) => vec![FuzzyHit {
+            Some(path) if allowed.is_none_or(|allowed| allowed(path)) => vec![FuzzyHit {
                 path: path.clone(),
                 score: u32::MAX,
             }],
-            None => Vec::new(),
+            _ => Vec::new(),
         };
     }
 
@@ -325,6 +345,7 @@ pub fn fuzzy_match(dict: &PathDictionary, query: &str, limit: usize) -> Vec<Fuzz
 
     let mut hits: Vec<FuzzyHit> = scored
         .into_iter()
+        .filter(|(index, _)| allowed.is_none_or(|allowed| allowed(&paths[*index as usize])))
         .map(|(index, score)| FuzzyHit {
             path: paths[index as usize].clone(),
             score,

@@ -142,7 +142,7 @@ fn args_binding_and_shebang_stripping() {
         &[],
     ));
     assert!(error.contains("E_NOT_FOUND"), "{error}");
-    assert!(error.contains("at 2:1"), "{error}");
+    assert_span_line(&error, "at 2:1");
 }
 
 #[test]
@@ -150,10 +150,18 @@ fn errors_report_code_message_and_span_with_exit_one() {
     let fixture = Fixture::new();
     let error = expect_fail(fixture.run_script("err.codex", "let a = 1\nb\n", &[]));
     assert!(error.starts_with("E_NOT_FOUND: "), "{error}");
-    assert!(error.contains("at 2:1"), "{error}");
+    assert_span_line(&error, "at 2:1");
     let budget = expect_fail(fixture.run_script("loop.codex", "while true { }\n", &[]));
     assert!(budget.starts_with("E_BUDGET: "), "{budget}");
     assert!(budget.contains("at 1:"), "{budget}");
+}
+
+fn assert_span_line(error: &str, span: &str) {
+    let expected = format!("  {span}");
+    assert!(
+        error.lines().any(|line| line == expected),
+        "expected exact span line {expected:?} in:\n{error}"
+    );
 }
 
 #[test]
@@ -183,7 +191,7 @@ fn nonzero_exit_missing_binary_and_status_chains() {
         error.starts_with("E_VALIDATION: command `false` exited with status 1"),
         "{error}"
     );
-    assert!(error.contains("at 1:1"), "{error}");
+    assert_span_line(&error, "at 1:1");
 
     let stderr_tail = expect_fail(fixture.run_script(
         "stderr.codex",

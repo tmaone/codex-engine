@@ -415,9 +415,16 @@ fn m4_exit_session_resolve_recall_mutate_denials_resources_and_audit() {
     assert_eq!(resolved["ttlMs"], json!(1000));
     assert_eq!(resolved["cacheScope"], json!("private"));
 
-    // 3. recall `path`: cards naming the PATH cell, never a bare string.
-    let recalled_response =
-        client.call_tool(3, &hermes, "recall", json!({"intent": "path", "limit": 8}));
+    // 3. recall `path`: cards naming the PATH cell, never a bare string. The fish file scope
+    // is passed explicitly so the test is host-independent; the grant check still applies
+    // (and is exercised independently by the root-starvation regression).
+    let recall_scope = format!("config.\"{}\"", fixture.fish_config.display());
+    let recalled_response = client.call_tool(
+        3,
+        &hermes,
+        "recall",
+        json!({"intent": "path", "limit": 8, "scope": recall_scope}),
+    );
     let recalled = ok_structured(&recalled_response);
     let cards = recalled["cards"].as_array().expect("cards array");
     assert!(!cards.is_empty(), "recall cards: {recalled}");

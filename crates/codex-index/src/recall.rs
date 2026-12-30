@@ -38,9 +38,9 @@ use tantivy::{Index, IndexReader, TantivyDocument};
 
 use crate::card::{Card, MatchKind};
 use crate::dict::PathDictionary;
-use crate::fuzzy::fuzzy_match;
+use crate::fuzzy::{fuzzy_match, fuzzy_match_filtered};
 use crate::layout::IndexLayout;
-use crate::lexical::lexical_search_scored;
+use crate::lexical::{LexicalHit, lexical_search_scored};
 use crate::query::{QueryShape, classify};
 use crate::schema::domain_of;
 use crate::schema::{SCHEMA_VERSION, SchemaFields, fields_of};
@@ -153,7 +153,31 @@ pub fn recall<O: Into<RecallOptions>>(
     query: &str,
     options: O,
 ) -> Result<RecallResult, CodexError> {
-    let options = options.into();
+    recall_internal(layout, query, options.into(), None)
+}
+
+/// Recall filtered by an allowed-path predicate (MCP scope + agent roots).
+///
+/// The predicate is applied inside the fuzzy and lexical stages **before** their
+/// `limit` truncation and before merge/collapse, so an agent's `limit` is spent only on
+/// allowed cards and host-side ranking cannot starve an in-root match. `total` is the number
+/// of allowed merged candidates before collapse/limit. Ranking and tie-break are the same
+/// deterministic rules as [`recall`].
+pub fn recall_filtered<O: Into<RecallOptions>>(
+    layout: &IndexLayout,
+    query: &str,
+    options: O,
+    allowed: &dyn Fn(&str) -> bool,
+) -> Result<RecallResult, CodexError> {
+    recall_internal(layout, query, options.into(), Some(allowed))
+}
+
+fn recall_internal(
+    layout: &IndexLayout,
+    query: &str,
+    options: RecallOptions,
+    allowed: Option<&dyn Fn(&str) -> bool>,
+) -> Result<RecallResult, CodexError> {
     let _meta = layout.load_meta_checked()?;
     if query.trim().is_empty() {
         return Err(validation("empty query"));
@@ -178,52 +202,59 @@ pub fn recall<O: Into<RecallOptions>>(
     let candidates = match options.route {
         RecallRoute::Fuzzy => {
             route_used.push(RouteTaken::Fuzzy);
-            let mut candidates = fuzzy_candidates(layout, &dictionary, query, options.limit)?;
+            let mut candidates =
+                fuzzy_candidates(layout, &dictionary, query, options.limit, allowed)?;
             if candidates.is_empty() {
-                candidates = shell_candidates(layout, &dictionary, query, options.limit)?;
+                candidates = shell_candidates(layout, &dictionary, query, options.limit, allowed)?;
             }
             candidates
         }
         RecallRoute::Lexical => {
             route_used.push(RouteTaken::Lexical);
-            lexical_candidates(layout, query, options.limit)?
+            lexical_candidates(layout, query, options.limit, allowed)?
         }
         RecallRoute::Auto => {
             if let Some((alias, canonical)) = &shell_exact {
                 route_used.push(RouteTaken::Literal);
-                literal_candidates(layout, canonical, Some(alias))?
+                literal_candidates(layout, canonical, Some(alias), allowed)?
             } else {
                 match classify(query, &dictionary) {
                     QueryShape::LiteralPath => {
                         route_used.push(RouteTaken::Literal);
-                        literal_candidates(layout, query, None)?
+                        literal_candidates(layout, query, None, allowed)?
                     }
                     QueryShape::PathPrefix => {
                         route_used.push(RouteTaken::Fuzzy);
                         let mut candidates =
-                            fuzzy_candidates(layout, &dictionary, query, options.limit)?;
+                            fuzzy_candidates(layout, &dictionary, query, options.limit, allowed)?;
                         if candidates.is_empty() {
-                            candidates =
-                                shell_candidates(layout, &dictionary, query, options.limit)?;
+                            candidates = shell_candidates(
+                                layout,
+                                &dictionary,
+                                query,
+                                options.limit,
+                                allowed,
+                            )?;
                         }
                         candidates
                     }
                     QueryShape::NameIsh => {
                         route_used.push(RouteTaken::Lexical);
                         route_used.push(RouteTaken::Fuzzy);
-                        let lexical = lexical_candidates(layout, query, options.limit)?;
-                        let fuzzy = fuzzy_candidates(layout, &dictionary, query, options.limit)?;
+                        let lexical = lexical_candidates(layout, query, options.limit, allowed)?;
+                        let fuzzy =
+                            fuzzy_candidates(layout, &dictionary, query, options.limit, allowed)?;
                         merge_candidates(lexical.into_iter().chain(fuzzy).collect())
                     }
                     QueryShape::NaturalLanguage => {
                         route_used.push(RouteTaken::Lexical);
-                        lexical_candidates(layout, query, options.limit)?
+                        lexical_candidates(layout, query, options.limit, allowed)?
                     }
                     QueryShape::FlagLookup | QueryShape::PackageIntent => {
                         // FlagLookup is the M2 lexical fallback (the seed is M6);
                         // PackageIntent is never produced by classify in M2.
                         route_used.push(RouteTaken::Lexical);
-                        lexical_candidates(layout, query, options.limit)?
+                        lexical_candidates(layout, query, options.limit, allowed)?
                     }
                 }
             }
@@ -381,6 +412,7 @@ fn literal_candidates(
     layout: &IndexLayout,
     canonical_query: &str,
     display_alias: Option<&str>,
+    allowed: Option<&dyn Fn(&str) -> bool>,
 ) -> Result<Vec<Candidate>, CodexError> {
     let index = open_index(layout)?;
     let cards = cards_for_paths_with(&index, std::slice::from_ref(&canonical_query.to_string()))?;
@@ -388,6 +420,9 @@ fn literal_candidates(
     for mut card in cards.into_iter().flatten() {
         if let Some(alias) = display_alias {
             card.cell_path = alias.to_string();
+        }
+        if allowed.is_some_and(|allowed| !allowed(&card.cell_path)) {
+            continue;
         }
         candidates.push(Candidate::from_card(card, RouteTaken::Literal, 1, f64::MAX));
     }
@@ -492,6 +527,7 @@ fn shell_candidates(
     dictionary: &PathDictionary,
     query: &str,
     limit: usize,
+    allowed: Option<&dyn Fn(&str) -> bool>,
 ) -> Result<Vec<Candidate>, CodexError> {
     if !query.starts_with("shell.fish.") {
         return Ok(Vec::new());
@@ -506,7 +542,10 @@ fn shell_candidates(
         return Ok(Vec::new());
     }
     let alias_dict = PathDictionary::from_paths(alias_to_canonical.keys().cloned());
-    let hits = fuzzy_match(&alias_dict, query, limit);
+    let hits = match allowed {
+        Some(allowed) => fuzzy_match_filtered(&alias_dict, query, limit, allowed),
+        None => fuzzy_match(&alias_dict, query, limit),
+    };
     if hits.is_empty() {
         return Ok(Vec::new());
     }
@@ -540,16 +579,43 @@ fn lexical_candidates(
     layout: &IndexLayout,
     query: &str,
     limit: usize,
+    allowed: Option<&dyn Fn(&str) -> bool>,
 ) -> Result<Vec<Candidate>, CodexError> {
-    let hits = lexical_search_scored(layout, query, limit)?;
-    Ok(hits
-        .into_iter()
-        .enumerate()
-        .map(|(index, hit)| {
-            let rank = index + 1;
-            Candidate::from_card(hit.card, RouteTaken::Lexical, rank, f64::from(hit.score))
-        })
-        .collect())
+    if limit == 0 {
+        return Ok(Vec::new());
+    }
+    // Lexical top-k is computed by tantivy; with an allowed predicate, grow the fetch window
+    // until we have `limit` allowed hits or the search is exhausted. This keeps the predicate
+    // ahead of the limit cut without ever returning disallowed cards or spending the limit on
+    // them.
+    let mut fetch = limit;
+    loop {
+        let hits = lexical_search_scored(layout, query, fetch)?;
+        let exhausted = hits.len() < fetch;
+        let filtered: Vec<LexicalHit> = match allowed {
+            Some(allowed) => hits
+                .into_iter()
+                .filter(|hit| allowed(&hit.card.cell_path))
+                .collect(),
+            None => hits,
+        };
+        if filtered.len() >= limit || exhausted {
+            return Ok(filtered
+                .into_iter()
+                .take(limit)
+                .enumerate()
+                .map(|(index, hit)| {
+                    let rank = index + 1;
+                    Candidate::from_card(hit.card, RouteTaken::Lexical, rank, f64::from(hit.score))
+                })
+                .collect());
+        }
+        let next = fetch.saturating_mul(2);
+        if next <= fetch {
+            return Ok(Vec::new());
+        }
+        fetch = next;
+    }
 }
 
 fn fuzzy_candidates(
@@ -557,8 +623,12 @@ fn fuzzy_candidates(
     dictionary: &PathDictionary,
     query: &str,
     limit: usize,
+    allowed: Option<&dyn Fn(&str) -> bool>,
 ) -> Result<Vec<Candidate>, CodexError> {
-    let hits = fuzzy_match(dictionary, query, limit);
+    let hits = match allowed {
+        Some(allowed) => fuzzy_match_filtered(dictionary, query, limit, allowed),
+        None => fuzzy_match(dictionary, query, limit),
+    };
     if hits.is_empty() {
         return Ok(Vec::new());
     }

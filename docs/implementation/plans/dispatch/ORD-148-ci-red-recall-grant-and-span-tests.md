@@ -84,3 +84,59 @@ temp-HOME fixture prints `  at 1:<col>` where col = 105 here), cargo 1.101; CI r
 macOS + docs.
 
 ## ACK
+
+Accepted at `01592c4` (T147 `a4b3d05` is on top; no T147 files touched). Scope held to
+`crates/codex-index/src/{recall.rs,fuzzy.rs,lib.rs}`, `crates/codex-mcp/src/server.rs`,
+`crates/codex-mcp/tests/recall_grant.rs`, `crates/codex-cli/tests/{run_set_cli.rs,run_cli.rs,m4_exit.rs}`,
+`.github/workflows/ci.yml` (one flag), this order file and one line in `plans/NEXT-STEPS.md`.
+No `unsafe`; no `unwrap`/`expect` in library code; tests strengthened, never weakened.
+
+## RESULT
+
+### Implementation approach chosen
+
+- **`codex-index::recall_filtered`** (alongside unchanged `recall`): an `allowed: &dyn Fn(&str) -> bool`
+  predicate is applied inside the candidate stages **before** each stage's limit cut:
+  - fuzzy: `fuzzy_match_filtered` filters the scored map before ranking/truncation (including the
+    exact literal-dictionary branch);
+  - lexical: `lexical_candidates` grows the tantivy `TopDocs` fetch window (limit → 2× → … until
+    exhausted or `limit` allowed hits) and filters each fetch, so no disallowed card spends the
+    limit;
+  - literal and shell alias paths filter the final cell path; merge, collapse and deterministic
+    `compare_candidates` ranking are unchanged; `total` is the allowed merged count before
+    collapse/limit.
+- **MCP `Server::call_recall`**: combines the optional `scope` and (for non-operators) the
+  identity's `cell_path_allowed` into one allowed predicate and calls `recall_filtered` whenever
+  scope or agent filtering is needed; operator calls without scope still use the original
+  `recall` path unchanged. `E_GRANT_DENIED … no recall result for <intent> is inside the agent
+  roots` is returned only when the allowed result is empty **and** an unfiltered probe (limit 1,
+  same intent/route) finds a matching card somewhere; a genuinely unmatched intent returns an
+  empty result. A roots/scope filter with zero allowed matches anywhere still denies.
+- **Regression**: new `crates/codex-mcp/tests/recall_grant.rs` builds a fixture with 10
+  higher-ranking outside JSON cards and one in-root fish card; asserts the unfiltered limit-8
+  window excludes the in-root card (the starvation condition), the `hermes` agent recall returns
+  exactly the in-root card with rank 1 and allowed total, zero-root roots/scope combinations
+  return `E_GRANT_DENIED`, and an absent intent stays empty.
+- **Span assertions**: exact span-line checks replace substring checks:
+  - `crates/codex-cli/tests/run_set_cli.rs`: `at 1:1` for the nix managed refusal and missing
+    path, `at 1:5` for bare `set`, and `at 1:<find("missing_name")+1>` for the failing value
+    expression (also asserts the two-space span-line prefix);
+  - `crates/codex-cli/tests/run_cli.rs`: exact `at 2:1` for the shebang and unknown-name tests,
+    exact `at 1:1` for `bin.false`.
+- **`m4_exit.rs`**: the recall call passes the fixture fish file `scope` in addition to the agent
+  token (host-independent), and still exercises the grant filter.
+- **CI**: `cargo test --workspace --no-fail-fast` in `.github/workflows/ci.yml` so one red run
+  reports every failing target; matrix unchanged.
+
+### Verification
+
+- `cargo fmt --all -- --check` clean.
+- `cargo clippy --workspace --all-targets -- -D warnings` clean.
+- `cargo test --workspace --no-fail-fast`: **808 passed, 0 failed** (806 prior + 2 new
+  regression tests), including `m4_exit`, `run_set_cli`, `run_cli`, `recall_grant`, `server` and
+  `auth`.
+- **Pushed CI run id/URL: pending.** The local commit is created; `git push origin main` is
+  blocked by the unattended remote-write guard in this environment, so the pushed run has not
+  started and no run id/URL can be truthfully pasted yet. After the user pushes, verify the
+  `rust · ubuntu-24.04`, `rust · macos-latest` and `docs` jobs are green and record the run
+  id/URL here (the acceptance check must re-check it).
