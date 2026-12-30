@@ -133,6 +133,21 @@ codex daemon segment --json [--cols N] [--motion full|minimal|reduced] [--state 
 
 The segment renderer is pure (`segment.rs`): §21.7.2 seven priorities with exact glyphs/texts,
 width collapse at <100 cols and drop to the glyph at <70, and §21.19 full/minimal/reduced motion.
+Motion timing is a closed token table in `codex_proto::motion` (`motion.instant/fast/base/slow`,
+`rate.progress/spinner/wait`, `linear`/`ease-out`): `full` uses all, `minimal` keeps only
+`rate.spinner`, and `reduced` disables animation (`motion_active = false`, durations 0).
+
+## Sessions (M7.0, T140)
+
+`codex daemon` journals sessions as `<state>/journal/session-<id>.jsonl` (0600, fsync per record;
+records `{seq, ts, kind, text?}` with `seq` 1.. monotonic across restarts read from the file).
+Socket ops: `session.open` (reopen an existing id at its last seq), `session.append`
+(`step|output|note` → next seq), `session.resume` (replays records with `seq > since`, gap
+`N-S`, `E_VALIDATION` if `since` is beyond the last seq), and `session.list`
+(`[{id, seq, last_ts}]`). `codex daemon sessions [--json]` and
+`codex daemon journal <id> [--since N] [--json]` read the journal directly from disk and work
+with the daemon down; clients keep `since` and resume after a daemon restart with no lost or
+duplicated records.
 
 ## Upgrade handoff (M7.0, T139)
 

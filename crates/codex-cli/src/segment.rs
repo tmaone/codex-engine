@@ -20,6 +20,7 @@
 //! `minimal` keeps only the spinner-grade priority-5 glyph, `reduced` has `motion_active = false`
 //! everywhere and uses the static glyph.
 
+use codex_proto::motion::{MotionMode, effective_tokens, spinner_cadence_ms};
 use codex_proto::{CodexError, ErrorCode, ErrorPayload};
 use serde_json::{Map, Value, json};
 
@@ -73,6 +74,15 @@ impl SegmentMotion {
             _ => None,
         }
     }
+
+    /// Map the renderer mode onto the shared §21.19 motion-token mode.
+    pub(crate) fn token_mode(self) -> MotionMode {
+        match self {
+            SegmentMotion::Full => MotionMode::Full,
+            SegmentMotion::Minimal => MotionMode::Minimal,
+            SegmentMotion::Reduced => MotionMode::Reduced,
+        }
+    }
 }
 
 /// The typed segment input for this client.
@@ -90,6 +100,9 @@ pub(crate) struct SegmentOutput {
     pub glyph: &'static str,
     pub text: String,
     pub motion_active: bool,
+    /// Effective spinner cadence in ms from the §21.19 token table (`0` under reduced motion);
+    /// internal timing, not part of the four-key JSON snapshot.
+    pub cadence_ms: u64,
 }
 
 impl SegmentOutput {
@@ -163,14 +176,19 @@ pub(crate) fn render(input: &SegmentInput) -> SegmentOutput {
     } else {
         full_text
     };
+    let mode = input.motion.token_mode();
+    let tokens = effective_tokens(mode);
+    let spinner = tokens.iter().find(|token| token.name == "rate.spinner");
+    let progress = tokens.iter().find(|token| token.name == "rate.progress");
     let motion_active = if input.cols < 70 {
         false
     } else {
-        match input.motion {
-            SegmentMotion::Reduced => false,
-            SegmentMotion::Full => matches!(priority, 2..=5),
-            // `minimal` keeps only spinner-grade motion: the priority-5 glyph spinner.
-            SegmentMotion::Minimal => priority == 5,
+        match priority {
+            // Priority 5 (queued) animates with the spinner cadence; priorities 2–4 animate with
+            // the progress cadence; reduced mode clears every token's `active`/`ms`.
+            5 => spinner.is_some_and(|token| token.active && token.ms > 0),
+            2..=4 => progress.is_some_and(|token| token.active && token.ms > 0),
+            _ => false,
         }
     };
     SegmentOutput {
@@ -178,6 +196,7 @@ pub(crate) fn render(input: &SegmentInput) -> SegmentOutput {
         glyph,
         text,
         motion_active,
+        cadence_ms: spinner_cadence_ms(mode),
     }
 }
 

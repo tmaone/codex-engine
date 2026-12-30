@@ -74,3 +74,76 @@ daemon run/lock/daemon.json/socket; work jobs/journal; upgrade handoff with roll
 renderer with motion modes; CI runs ubuntu + macOS + docs.
 
 ## ACK
+
+Accepted T140 for the development session on `main` at `3e88116` (787 tests green, fmt/clippy
+clean). Scope: `daemon_cmd.rs`, `segment.rs`, `cli.rs`, new `crates/codex-proto/src/motion.rs` +
+`crates/codex-proto/src/lib.rs` (motion tokens live in `codex-proto`, recorded below), new
+`tests/resume_cli.rs`, `tests/segment.rs`, this order, `NEXT-STEPS.md` (one line), `README.md`
+(short). No `unsafe`; no network; sessions are recorded as M7.0 scaffolding storage that M6
+replaces; `--follow` is accepted one-shot in M7.0 (optional in the order).
+
+## RESULT
+
+**Session journal (scaffolding; M6 replaces storage, not protocol).** File
+`<state>/journal/session-<id>.jsonl` (0600, opened append, one JSON record per line, flushed and
+`sync_data` on every append — the record is the durability unit). Record shape:
+`{"seq":N,"ts":"<RFC3339 UTC>","kind":"step|output|note","text":"…"}` (`text` omitted only when
+the append request has none). `seq` starts at 1 per session and is monotonic **across restarts**:
+every socket op reads the session file and derives `last_seq` from its records; there is no
+daemon-memory cursor to lose, and a new daemon generation continues at `last_seq + 1`. Session
+ids are `[A-Za-z0-9_-]{1,128}`; auto-open ids are `sess-<pid>-<n>` (next free `n`).
+
+Socket ops (`session_lock` serializes file reads/appends inside a daemon):
+- `{"op":"session.open","id":?}` → `{"ok":true,"id":"sess-<pid>-<n>","seq":N}`. Without `id` a
+  new session file is created (`seq:0`); with an existing `id` it reopens at the file's last seq;
+  with an unknown explicit safe id it creates an empty session under that id. Unsafe id →
+  `E_VALIDATION`.
+- `{"op":"session.append","id":…,"kind":"step|output|note","text":…}` →
+  `{"ok":true,"seq":N+1}`. Requires an existing session (`E_NOT_FOUND` otherwise); invalid
+  kind/text → `E_VALIDATION`.
+- `{"op":"session.resume","id":…,"since":S}` →
+  `{"ok":true,"id":…,"since":S,"seq":N,"records":[{seq > S}…],"gap":N-S}`. `records` are the
+  exact journal records after `S` in file order (no loss, no duplicates); `since == N` returns
+  `records: []`, `gap: 0`; `since > N` → `{"ok":false,"code":"E_VALIDATION","error":
+  "E_VALIDATION","message":…}` (both `code` and `error` carry the code).
+- `{"op":"session.list"}` → a raw JSON array `[{"id":…,"seq":N,"last_ts":"…"|null},…]`
+  sorted by id (empty session `seq:0`, `last_ts:null`).
+
+**Reconnect / restart path.** The client owns `since`; the daemon keeps none of it. The test
+restarts the daemon with SIGTERM + respawn over the same state dir/socket (the same on-disk
+journal survives; the T139 upgrade path also leaves the journal directory untouched), then calls
+`session.resume(id, since=last_seq)`: `records: []` and unchanged seq when nothing was missed;
+append continues at N+1; a fresh client with `since=1` replays 2..5 without gaps/duplicates.
+Retry loop (ping/status → reconnect, ≤30 s) remains the client's business.
+
+**CLI client surface.** `codex daemon sessions [--json]` reads `session-*.jsonl` from the state
+journal directory directly and outputs the same `[{id,seq,last_ts}]` shape (text lines
+`<id> seq=N last_ts=…`). `codex daemon journal <id> [--since N] [--follow] [--json]` reads the
+session file directly without a daemon; `--json` prints one JSON array of records with `seq >
+since`, text prints one compact JSON record per line. `--follow` is accepted for the surface and
+reads current records once in M7.0 (optional in the order; no streaming loop).
+
+**Motion tokens.** Location: **`codex-proto` public module `codex_proto::motion`** (new
+`crates/codex-proto/src/motion.rs`, re-exported from `lib.rs`), so integration tests and later UI
+crates can consume one table. Closed values:
+`motion.instant` 0 ms (linear), `motion.fast` 120 ms (ease-out), `motion.base` 200 ms
+(ease-out), `motion.slow` 320 ms (ease-out); `rate.progress` 250 ms / 4 Hz (linear),
+`rate.spinner` 100 ms / 10 Hz (linear, spinner-grade), `rate.wait` 1000 ms / 1 Hz (linear);
+easings `EASINGS = [linear, ease-out]`. `effective_tokens(mode)` projects the table: `full` all
+active with table values; `minimal` only `rate.spinner` active (`100 ms`, `10 Hz`), all others
+inactive with `ms=0`, `hz=None`; `reduced` every token inactive with `ms=0`, `hz=None`.
+`spinner_cadence_ms(mode)` is 100 for full/minimal and 0 for reduced.
+`segment.rs` consumes the tokens: priorities 2–4 use `rate.progress`'s active/ms, priority 5 uses
+`rate.spinner`, reduced clears all activity; the renderer carries the token-derived cadence
+internally (`SegmentOutput.cadence_ms`, not serialized — JSON stays the four T138 keys:
+`priority`, `glyph`, `text`, `motion_active`). A reduced snapshot is deterministic/stable (all
+states repeat identically with `motion_active:false`, glyph/text unchanged).
+
+**Tests.** `tests/resume_cli.rs` adds one end-to-end test (open → append 3 → reopen seq 3 →
+session.list shape → SIGTERM + respawn → resume since 3 empty/seq 3 → reopen continues → append
+2 → seq 5 → fresh resume since 1 gives 2..5 → journal file 0600 with 5 records seq 1..5 →
+`since:6` is `E_VALIDATION` → daemon stopped → CLI `journal --since 2` text/JSON gives 3..5 →
+CLI `sessions --json` shape). `tests/segment.rs` adds token-table full/minimal/reduced snapshots
+and a stable reduced segment snapshot; all T138 segment snapshots still pass. Workspace: **790
+passed / 0 failed** (787 prior + 3 new), fmt/clippy clean, docs Q01 baseline. `git push origin
+main` is left for the user when the remote-write guard blocks it.

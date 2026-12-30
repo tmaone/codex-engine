@@ -3,6 +3,9 @@
 
 use std::process::Command;
 
+use codex_proto::motion::{
+    EASINGS, Easing, MOTION_TOKENS, MotionMode, effective_tokens, spinner_cadence_ms,
+};
 use serde_json::{Value, json};
 
 fn bin() -> &'static str {
@@ -197,4 +200,106 @@ fn plain_text_output_is_glyph_and_text() {
         String::from_utf8_lossy(&output.stdout).trim(),
         "◆ build ▸ ch 3 · 38% · 12s"
     );
+}
+
+#[test]
+fn motion_token_table_snapshots_full_minimal_reduced() {
+    assert_eq!(
+        EASINGS
+            .iter()
+            .map(|easing| easing.name())
+            .collect::<Vec<_>>(),
+        vec!["linear", "ease-out"]
+    );
+    assert_eq!(Easing::Linear.name(), "linear");
+    assert_eq!(Easing::EaseOut.name(), "ease-out");
+
+    let raw: Vec<(&str, u64, Option<u32>, Easing)> = MOTION_TOKENS
+        .iter()
+        .map(|token| (token.name, token.ms, token.hz, token.easing))
+        .collect();
+    assert_eq!(
+        raw,
+        vec![
+            ("motion.instant", 0, None, Easing::Linear),
+            ("motion.fast", 120, None, Easing::EaseOut),
+            ("motion.base", 200, None, Easing::EaseOut),
+            ("motion.slow", 320, None, Easing::EaseOut),
+            ("rate.progress", 250, Some(4), Easing::Linear),
+            ("rate.spinner", 100, Some(10), Easing::Linear),
+            ("rate.wait", 1000, Some(1), Easing::Linear),
+        ]
+    );
+
+    let full = effective_tokens(MotionMode::Full);
+    let full_view: Vec<(&str, u64, Option<u32>, bool)> = full
+        .iter()
+        .map(|token| (token.name, token.ms, token.hz, token.active))
+        .collect();
+    assert_eq!(
+        full_view,
+        vec![
+            ("motion.instant", 0, None, true),
+            ("motion.fast", 120, None, true),
+            ("motion.base", 200, None, true),
+            ("motion.slow", 320, None, true),
+            ("rate.progress", 250, Some(4), true),
+            ("rate.spinner", 100, Some(10), true),
+            ("rate.wait", 1000, Some(1), true),
+        ]
+    );
+
+    let minimal = effective_tokens(MotionMode::Minimal);
+    let active_minimal: Vec<&str> = minimal
+        .iter()
+        .filter(|token| token.active)
+        .map(|token| token.name)
+        .collect();
+    assert_eq!(active_minimal, vec!["rate.spinner"]);
+    assert!(
+        minimal
+            .iter()
+            .filter(|token| !token.active)
+            .all(|token| token.ms == 0 && token.hz.is_none())
+    );
+    assert_eq!(spinner_cadence_ms(MotionMode::Minimal), 100);
+
+    let reduced = effective_tokens(MotionMode::Reduced);
+    assert!(
+        reduced
+            .iter()
+            .all(|token| !token.active && token.ms == 0 && token.hz.is_none())
+    );
+    assert_eq!(spinner_cadence_ms(MotionMode::Reduced), 0);
+    assert_eq!(spinner_cadence_ms(MotionMode::Full), 100);
+    assert_eq!(MotionMode::parse("reduced"), Some(MotionMode::Reduced));
+    assert_eq!(
+        MotionMode::parse("minimal").map(MotionMode::name),
+        Some("minimal")
+    );
+}
+
+#[test]
+fn reduced_segment_snapshot_is_stable_and_static() {
+    let expected = json!({
+        "priority": 5,
+        "glyph": "⧗",
+        "text": "queued 2 · ~6s",
+        "motion_active": false,
+    });
+    let first = segment(&queued(false), &["--motion", "reduced", "--cols", "120"]);
+    let second = segment(&queued(false), &["--motion", "reduced", "--cols", "120"]);
+    assert_eq!(first, expected);
+    assert_eq!(second, expected);
+    for state in [foreground(), background(), acquiring(), queued(true)] {
+        let rendered = segment(&state, &["--motion", "reduced"]);
+        let repeated = segment(&state, &["--motion", "reduced"]);
+        assert_eq!(rendered, repeated, "reduced snapshot stable for {state}");
+        assert_eq!(rendered["motion_active"], false, "{state}");
+        assert_eq!(
+            rendered.as_object().expect("object").len(),
+            4,
+            "only the four segment keys"
+        );
+    }
 }

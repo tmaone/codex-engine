@@ -75,6 +75,7 @@ pub mod envelope;
 pub mod epoch;
 pub mod error;
 pub mod facet;
+pub mod motion;
 pub mod path;
 pub mod span;
 pub mod value;
@@ -84,6 +85,10 @@ pub use envelope::{Envelope, Failure, Success};
 pub use epoch::{Epoch, EpochClock};
 pub use error::{CodexError, ContractErrorClass, ErrorCode, ErrorPayload, NodeError, ParseError};
 pub use facet::{Facet, FacetEntry, FacetGroup, FacetMap, FacetSpec, NullReason};
+pub use motion::{
+    EASINGS, Easing, EffectiveToken, MOTION_TOKENS, MotionMode, MotionToken, effective_tokens,
+    spinner_cadence_ms,
+};
 pub use path::{
     Action, ActionKind, CallArgs, CellExpr, CellPath, FacetRequest, FacetSel, FlagArg, Literal,
     Segment, SegmentKind, parse_expr, parse_facet_request, parse_path,

@@ -160,6 +160,63 @@ pub(crate) fn run_command(command: DaemonCommand) -> Result<String, CodexError> 
             state,
         } => run_segment(json, cols, motion, state.as_deref()),
         DaemonCommand::Check { json: _ } => run_check(),
+        DaemonCommand::Sessions { json } => run_sessions(json),
+        DaemonCommand::Journal {
+            session,
+            since,
+            follow,
+            json,
+        } => run_journal(&session, since, follow, json),
+    }
+}
+
+/// `codex daemon sessions [--json]`: list journaled sessions directly from disk.
+fn run_sessions(json_output: bool) -> Result<String, CodexError> {
+    let root = resolve_state_root(None)?;
+    let sessions = list_sessions(&root)?;
+    if json_output {
+        let mut text = serde_json::to_string(&Value::Array(sessions))
+            .map_err(|error| validation(format!("cannot encode sessions JSON: {error}")))?;
+        text.push('\n');
+        Ok(text)
+    } else {
+        let mut text = String::new();
+        for session in sessions {
+            let id = session.get("id").and_then(Value::as_str).unwrap_or("");
+            let seq = session.get("seq").and_then(Value::as_u64).unwrap_or(0);
+            let last_ts = session
+                .get("last_ts")
+                .and_then(Value::as_str)
+                .unwrap_or("-");
+            text.push_str(&format!("{id} seq={seq} last_ts={last_ts}\n"));
+        }
+        Ok(text)
+    }
+}
+
+/// `codex daemon journal <session> [--since N] [--follow] [--json]`: read the session journal
+/// directly from disk (works with the daemon down).
+fn run_journal(
+    session: &str,
+    since: u64,
+    follow: bool,
+    json_output: bool,
+) -> Result<String, CodexError> {
+    let _ = follow;
+    let root = resolve_state_root(None)?;
+    let records = read_session_since(&root, session, since)?;
+    if json_output {
+        let mut text = serde_json::to_string(&Value::Array(records))
+            .map_err(|error| validation(format!("cannot encode journal JSON: {error}")))?;
+        text.push('\n');
+        Ok(text)
+    } else {
+        let mut text = String::new();
+        for record in records {
+            text.push_str(&record.to_string());
+            text.push('\n');
+        }
+        Ok(text)
     }
 }
 
@@ -815,6 +872,8 @@ struct Shared {
     log: Mutex<DaemonLog>,
     shutdown: AtomicBool,
     shutdown_reason: Mutex<Option<String>>,
+    /// Serializes session-file reads/appends so `seq` is monotonic per session file.
+    session_lock: Mutex<()>,
 }
 
 impl Shared {
@@ -1170,6 +1229,291 @@ struct Reply {
     handoff_exit: bool,
 }
 
+// ---------------------------------------------------------------------------------------------
+// Session journal stream (M7.0 scaffolding; M6 replaces storage, not protocol) — ORD-140
+// ---------------------------------------------------------------------------------------------
+
+const SESSION_KINDS: [&str; 3] = ["step", "output", "note"];
+
+fn valid_session_id(id: &str) -> bool {
+    !id.is_empty()
+        && id.len() <= 128
+        && id
+            .chars()
+            .all(|ch| ch.is_ascii_alphanumeric() || ch == '-' || ch == '_')
+}
+
+fn session_path(state_root: &Path, id: &str) -> Option<PathBuf> {
+    if !valid_session_id(id) {
+        return None;
+    }
+    Some(journal_dir(state_root).join(format!("session-{id}.jsonl")))
+}
+
+fn read_session_records(path: &Path) -> Vec<Value> {
+    let Ok(text) = fs::read_to_string(path) else {
+        return Vec::new();
+    };
+    text.lines()
+        .filter_map(|line| serde_json::from_str::<Value>(line).ok())
+        .filter(|value| value.get("seq").and_then(Value::as_u64).is_some())
+        .collect()
+}
+
+fn session_last(path: &Path) -> (u64, Option<String>) {
+    let mut last_seq = 0u64;
+    let mut last_ts = None;
+    for record in read_session_records(path) {
+        let Some(seq) = record.get("seq").and_then(Value::as_u64) else {
+            continue;
+        };
+        if seq >= last_seq {
+            last_seq = seq;
+            last_ts = record.get("ts").and_then(Value::as_str).map(str::to_string);
+        }
+    }
+    (last_seq, last_ts)
+}
+
+fn ensure_session_file(path: &Path) -> Result<(), CodexError> {
+    if let Some(parent) = path.parent() {
+        fs::create_dir_all(parent).map_err(|error| {
+            validation(format!(
+                "cannot create session journal directory `{}`: {error}",
+                parent.display()
+            ))
+        })?;
+        let _ = fs::set_permissions(parent, fs::Permissions::from_mode(0o700));
+    }
+    open_journal(path)
+        .map(|_| ())
+        .map_err(|error| validation(format!("cannot open `{}`: {error}", path.display())))
+}
+
+fn session_error(code: &str, message: &str) -> String {
+    json!({"ok": false, "code": code, "error": code, "message": message}).to_string()
+}
+
+fn session_open(shared: &Arc<Shared>, object: &serde_json::Map<String, Value>) -> String {
+    let requested = match object.get("id") {
+        None | Some(Value::Null) => None,
+        Some(Value::String(id)) => Some(id.clone()),
+        Some(_) => return session_error("E_VALIDATION", "`id` must be a string"),
+    };
+    if let Some(id) = &requested
+        && !valid_session_id(id)
+    {
+        return session_error("E_VALIDATION", "invalid session id");
+    }
+    let _guard = shared
+        .session_lock
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
+    let id = if let Some(id) = requested {
+        id
+    } else {
+        let pid = std::process::id();
+        let mut n = 1u64;
+        loop {
+            let candidate = format!("sess-{pid}-{n}");
+            let path = session_path(&shared.state_root, &candidate)
+                .unwrap_or_else(|| journal_dir(&shared.state_root).join("invalid"));
+            if !path.exists() {
+                break candidate;
+            }
+            n = n.saturating_add(1);
+        }
+    };
+    let Some(path) = session_path(&shared.state_root, &id) else {
+        return session_error("E_VALIDATION", "invalid session id");
+    };
+    if let Err(error) = ensure_session_file(&path) {
+        return session_error(
+            "E_VALIDATION",
+            &format!("cannot open session file: {}", error.to_payload().message),
+        );
+    }
+    let (seq, _) = session_last(&path);
+    json!({"ok": true, "id": id, "seq": seq}).to_string()
+}
+
+fn session_append(shared: &Arc<Shared>, object: &serde_json::Map<String, Value>) -> String {
+    let Some(id) = object.get("id").and_then(Value::as_str) else {
+        return session_error("E_VALIDATION", "`id` is required");
+    };
+    if !valid_session_id(id) {
+        return session_error("E_VALIDATION", "invalid session id");
+    }
+    let Some(kind) = object.get("kind").and_then(Value::as_str) else {
+        return session_error("E_VALIDATION", "`kind` is required");
+    };
+    if !SESSION_KINDS.contains(&kind) {
+        return session_error("E_VALIDATION", "`kind` must be step, output or note");
+    }
+    let text = match object.get("text") {
+        None | Some(Value::Null) => None,
+        Some(Value::String(text)) => Some(text.clone()),
+        Some(_) => return session_error("E_VALIDATION", "`text` must be a string"),
+    };
+    let Some(path) = session_path(&shared.state_root, id) else {
+        return session_error("E_VALIDATION", "invalid session id");
+    };
+    let _guard = shared
+        .session_lock
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
+    if !path.is_file() {
+        return session_error("E_NOT_FOUND", "session not found");
+    }
+    let (last_seq, _) = session_last(&path);
+    let seq = last_seq.saturating_add(1);
+    let mut record = serde_json::Map::new();
+    record.insert("seq".to_string(), json!(seq));
+    record.insert("ts".to_string(), Value::String(now_iso()));
+    record.insert("kind".to_string(), Value::String(kind.to_string()));
+    if let Some(text) = text {
+        record.insert("text".to_string(), Value::String(text));
+    }
+    let mut line = Value::Object(record).to_string();
+    line.push('\n');
+    let result = (|| -> std::io::Result<()> {
+        let mut file = open_journal(&path)?;
+        file.write_all(line.as_bytes())?;
+        file.flush()?;
+        // The session record is the durability unit: fsync every appended line.
+        file.sync_data()
+    })();
+    match result {
+        Ok(()) => json!({"ok": true, "seq": seq}).to_string(),
+        Err(error) => session_error(
+            "E_VALIDATION",
+            &format!("cannot append session record: {error}"),
+        ),
+    }
+}
+
+fn session_resume(shared: &Arc<Shared>, object: &serde_json::Map<String, Value>) -> String {
+    let Some(id) = object.get("id").and_then(Value::as_str) else {
+        return session_error("E_VALIDATION", "`id` is required");
+    };
+    if !valid_session_id(id) {
+        return session_error("E_VALIDATION", "invalid session id");
+    }
+    let since = match object.get("since") {
+        None => 0,
+        Some(value) => match value.as_u64() {
+            Some(since) => since,
+            None => return session_error("E_VALIDATION", "`since` must be an unsigned integer"),
+        },
+    };
+    let Some(path) = session_path(&shared.state_root, id) else {
+        return session_error("E_VALIDATION", "invalid session id");
+    };
+    let _guard = shared
+        .session_lock
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
+    if !path.is_file() {
+        return session_error("E_NOT_FOUND", "session not found");
+    }
+    let records = read_session_records(&path);
+    let last_seq = records
+        .iter()
+        .filter_map(|record| record.get("seq").and_then(Value::as_u64))
+        .max()
+        .unwrap_or(0);
+    if since > last_seq {
+        return session_error(
+            "E_VALIDATION",
+            &format!("since {since} is beyond last seq {last_seq}"),
+        );
+    }
+    let replay: Vec<Value> = records
+        .into_iter()
+        .filter(|record| {
+            record
+                .get("seq")
+                .and_then(Value::as_u64)
+                .is_some_and(|seq| seq > since)
+        })
+        .collect();
+    json!({
+        "ok": true,
+        "id": id,
+        "since": since,
+        "seq": last_seq,
+        "records": replay,
+        "gap": last_seq.saturating_sub(since),
+    })
+    .to_string()
+}
+
+/// List journaled sessions from disk (`session-<id>.jsonl`), sorted by id.
+pub(crate) fn list_sessions(state_root: &Path) -> Result<Vec<Value>, CodexError> {
+    let dir = journal_dir(state_root);
+    let entries = match fs::read_dir(&dir) {
+        Ok(entries) => entries,
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => return Ok(Vec::new()),
+        Err(error) => {
+            return Err(validation(format!(
+                "cannot read journal directory `{}`: {error}",
+                dir.display()
+            )));
+        }
+    };
+    let mut sessions = Vec::new();
+    for entry in entries.flatten() {
+        let file_name = entry.file_name();
+        let Some(name) = file_name.to_str() else {
+            continue;
+        };
+        let Some(rest) = name.strip_prefix("session-") else {
+            continue;
+        };
+        let Some(id) = rest.strip_suffix(".jsonl") else {
+            continue;
+        };
+        if !valid_session_id(id) {
+            continue;
+        }
+        let (seq, last_ts) = session_last(&entry.path());
+        sessions.push(json!({"id": id, "seq": seq, "last_ts": last_ts}));
+    }
+    sessions.sort_by(|left, right| {
+        left.get("id")
+            .and_then(Value::as_str)
+            .cmp(&right.get("id").and_then(Value::as_str))
+    });
+    Ok(sessions)
+}
+
+/// Read records after `since` directly from the on-disk session journal (CLI; daemon may be
+/// down). Unknown sessions are `E_NOT_FOUND`; unsafe ids are `E_VALIDATION`.
+pub(crate) fn read_session_since(
+    state_root: &Path,
+    id: &str,
+    since: u64,
+) -> Result<Vec<Value>, CodexError> {
+    let Some(path) = session_path(state_root, id) else {
+        return Err(validation("invalid session id"));
+    };
+    if !path.is_file() {
+        return Err(coded(
+            ErrorCode::NotFound,
+            format!("session `{id}` not found at `{}`", path.display()),
+        ));
+    }
+    Ok(read_session_records(&path)
+        .into_iter()
+        .filter(|record| {
+            record
+                .get("seq")
+                .and_then(Value::as_u64)
+                .is_some_and(|seq| seq > since)
+        })
+        .collect())
+}
+
 fn respond(line: &str, shared: &Arc<Shared>) -> Reply {
     let value: Value = match serde_json::from_str(line) {
         Ok(value) => value,
@@ -1285,6 +1629,22 @@ fn respond(line: &str, shared: &Arc<Shared>) -> Reply {
                 text: json!({"ok": true}).to_string(),
                 handoff_exit: true,
             };
+        }
+        Some("session.open") => session_open(shared, object),
+        Some("session.append") => session_append(shared, object),
+        Some("session.resume") => session_resume(shared, object),
+        Some("session.list") => {
+            let guard = shared
+                .session_lock
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner);
+            let result = list_sessions(&shared.state_root)
+                .map(Value::Array)
+                .unwrap_or_else(|error| {
+                    json!({"ok": false, "code": "E_VALIDATION", "error": format!("{}", error.to_payload().code)})
+                });
+            drop(guard);
+            result.to_string()
         }
         Some(_) | None => json!({"ok": false, "error": "E_NOT_FOUND"}).to_string(),
     };
@@ -1499,6 +1859,7 @@ pub(crate) fn run_daemon(
         log: Mutex::new(log),
         shutdown: AtomicBool::new(false),
         shutdown_reason: Mutex::new(None),
+        session_lock: Mutex::new(()),
     });
     {
         let mut core = shared.core();

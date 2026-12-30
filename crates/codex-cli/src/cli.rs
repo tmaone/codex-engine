@@ -271,6 +271,26 @@ pub(crate) enum DaemonCommand {
         #[arg(long)]
         state: Option<String>,
     },
+    /// List journaled sessions on disk (`session-<id>.jsonl`); works with the daemon down
+    Sessions {
+        /// Print one JSON array `[{id, seq, last_ts}]`
+        #[arg(long)]
+        json: bool,
+    },
+    /// Print a session journal's records after `--since` directly from disk (daemon may be down)
+    Journal {
+        /// Session id (`sess-...` or an explicit id)
+        session: String,
+        /// Print records with seq greater than this cursor
+        #[arg(long, default_value_t = 0)]
+        since: u64,
+        /// Accepted for the client surface; M7.0 reads the current records once
+        #[arg(long)]
+        follow: bool,
+        /// Print one JSON array of records
+        #[arg(long)]
+        json: bool,
+    },
 }
 
 /// §21.19 motion selector accepted by `codex daemon segment --motion`.
