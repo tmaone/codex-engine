@@ -104,8 +104,8 @@ Next: M2 discovery and the graph (Annex D M2); SR-13 nix reader lands there; cod
 |---|---|---|---|---|---|
 | [ORD-137](ORD-137-T137-service-verbs-templates.md) | T137 — `codex service` verbs + unit templates + `--print` (launchd/systemd/OpenRC) | M7.0 | **done — verified** (development) | `5da8486` | `t_1caac0c8` ✓ |
 | [ORD-138](ORD-138-T138-daemon-run-supervision-segment.md) | T138 — `codex daemon run` supervision, status fields, daemon-segment renderer | M7.0 | **done — verified** (development) | `d25d963` | `t_767f79bc` ✓ |
-| [ORD-139](ORD-139-T139-upgrade-handoff.md) | T139 — upgrade handoff (prepare/drain/hand off/verify/rollback) under a running job | M7.0 | **dispatched → development** | — | `t_8a1a6659` |
-| ORD-140 | T140 — client resume across restart + motion tokens + reduced mode | M7.0 | queued | — | `t_2d4c0b21` |
+| [ORD-139](ORD-139-T139-upgrade-handoff.md) | T139 — upgrade handoff (prepare/drain/hand off/verify/rollback) under a running job | M7.0 | **done — verified** (development) | `3e88116` | `t_8a1a6659` ✓ |
+| [ORD-140](ORD-140-T140-session-resume-motion-tokens.md) | T140 — session resume across restart (journal cursor) + motion tokens + reduced mode | M7.0 | **dispatched → development** | — | `t_2d4c0b21` |
 | ORD-141 | T141 — `tests/M7-EXIT.md` + macOS and systemd VM checks | M7.0 | queued | — | `t_e5e84548` |
 
 **M7.0 ordered 2026-12-30** (after M2.5); DoR `M7.0-DoR.md` (D1–D8); CPU-only; Linux checks on Lima `codex-ubuntu-26.04`.
