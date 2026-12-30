@@ -66,3 +66,99 @@ Env: host macOS arm64, cargo 1.101; repo `main` at `b887d25` (T119) — 561 test
 `codex-redact` exists; CI runs ubuntu + macOS + docs.
 
 ## ACK
+
+Accepted and implemented on branch `main` (development session, sequential). Persona: Principal
+Rust Architect (crate boundaries, serde card, sorted dictionary with atomic 0600 write, no
+`unsafe`, no `unwrap`/`expect` in library code) + Principal AI Architect (nucleo config, fuzzy
+tie-break/prefix routing and §25.3 query-shape table).
+
+## RESULT
+
+Added `crates/codex-index` (`lib.rs`, `card.rs`, `dict.rs`, `fuzzy.rs`, `query.rs` and
+`tests/{card,dict,fuzzy,query}.rs`), root workspace member, `Cargo.lock`. Dependencies:
+`nucleo-matcher = "0.3.1"` (lock resolves transitive `unicode-segmentation 1.14.0`),
+`serde`/`serde_json` (already used in the workspace) and `codex-proto` (for `CodexError`);
+`blake3` was not needed (no hashes computed in T120). No `unsafe`; no `unwrap`/`expect` in library
+code; no literal secret-shaped strings in tests.
+
+### Card (`card.rs`)
+
+`Card` is `Debug + Clone + PartialEq + Eq + Serialize + Deserialize` with exactly the §25.1
+fields in spec order: `rank: u32`, `match_kind: MatchKind` serialized as JSON `match` (the Rust
+field is `match_kind` because `match` is a keyword, matching the workspace's `ty` → `"type"`
+precedent), `cell_path`, `tier`, `kind`, `value_preview`, `value_type`, `source`, `hash`, `desc`,
+`desc_origin`, `ops`, `hint`, `stale`, `epoch`, and last `more: Option<usize>` with
+`#[serde(default, skip_serializing_if = "Option::is_none")]`. `MatchKind { Fuzzy, Lexical,
+Semantic, Hybrid }` is `#[serde(rename_all = "lowercase")]` plus `as_str()`. Documented that
+`hint` is a string for a human/model to read and is never executed (§19.3, §25.1). Golden test
+parses the §25.1 example, asserts every field and the absent-`more` JSON, and exercises
+`more: Some(4)`.
+
+### PathDictionary (`dict.rs`)
+
+Sorted, deduplicated `Vec<String>`. `from_paths` sorts/dedupes; `insert(&str) -> bool` and
+`remove(&str) -> bool` maintain order by binary search and dedupe; `len`, `is_empty`,
+`contains`, `as_slice`; `prefix(&str) -> &[String]` returns the contiguous range by binary search
+(`partition_point` lower bound + `starts_with` upper bound). `write(&Path)` writes newline-
+delimited sorted paths with a trailing newline (empty dictionary → empty file), to a sibling temp
+file created `create_new` mode `0600` (Unix), `sync_all`, atomic `rename` onto the target, best-
+effort parent directory sync; errors are coded (`E_NOT_WRITABLE` / `E_DIR_NOT_WRITABLE`), temp
+files are removed on failure. `read(&Path)` parses `str::lines()` and **validates strictly
+increasing order** (duplicates and blank lines refused): a not-strictly-sorted file returns
+`E_VALIDATION` (`UNSORTED_ERROR_CODE = ErrorCode::Validation`, message names the path and line)
+— never silently sorted; a missing file is `CodexError::NotFound`, other read errors
+`E_UNAVAILABLE`. Paths are sorted by Rust `String` order (bytewise Unicode scalar order).
+
+### Fuzzy (`fuzzy.rs`)
+
+`fuzzy_match(&PathDictionary, &str, limit) -> Vec<FuzzyHit { path: String, score: u32 }>`.
+`nucleo-matcher 0.3.1`, `Config::DEFAULT` with `ignore_case = true`, `normalize = true`,
+`prefer_prefix = false`; the needle is preprocessed with `chars::to_lower_case` +
+`chars::normalize` as nucleo requires (the haystack is normalized by the matcher). **Case
+decision:** matching is case-insensitive for every query (nucleo's `Config::DEFAULT`; no
+smart-case uppercase sensitivity — recorded choice).
+
+- **Empty-query rule:** `query.trim().is_empty()` (including `""` and whitespace-only) returns
+  `Vec::new()`; `limit == 0` also returns empty.
+- **Exact literal rule:** binary-search the dictionary first; an exact entry is returned alone
+  with `score = u32::MAX` (literal-path short-circuit; the caller resolves it via
+  `classify → LiteralPath`).
+- **Path-like prefix rule:** a query containing `.`, `/` or `[` first filters to
+  `dict.prefix(query)` (sorted prefix range); if that range is empty, a case-folded
+  prefix scan over the dictionary is the fallback (so `SHELL.FISH.CONFIG` finds
+  `shell.fish.config.*`). Only those entries are scored. Non-path queries score every path
+  (`O(paths)`, §25.2 claim).
+- **Tie-break:** score descending, then shorter path (Unicode scalar count) ascending, then
+  lexicographic path ascending; output is truncated to `limit`. Stable across calls (tested).
+- Nucleo default scoring; exact literal score sentinel above. Tests cover exact, prefix
+  filtering, case-insensitive prefix, mid-segment (`config`, `processes`), typo
+  (`wrker` → `worker_processes`), case (`WORKER`, mixed), unicode (`config.café` exact, `cafe`
+  normalized, `CAFÉ`), empty/whitespace, limit, and stable ties (`ab.cd`/`ab.ce`/`ab.cf`,
+  shorter-first `ab.ce` before `ab.ce.x`).
+
+### Query shapes (`query.rs`)
+
+`classify(query: &str, dict: &PathDictionary) -> QueryShape`; `is_path_like(query)` is true when
+the query contains `.`, `/` or `[`. Precedence and table:
+
+| query | shape | rule |
+|---|---|---|
+| `shell.fish.config.paths` (in dict) | `LiteralPath` | exact dictionary hit first — resolve, no search |
+| `shell.fish.config` | `PathPrefix` | not literal; contains `.`/`/`/`[` → fuzzy filtered by prefix |
+| `worker_processes` | `NameIsh` | one token, no spaces/markers → lexical + fuzzy |
+| `where does my PATH get set` | `NaturalLanguage` | whitespace (also empty/whitespace-only) → semantic + lexical (M2 lexical) |
+| `--cask` / `"--cask"` / `-prune` | `FlagLookup` | trimmed starts `--`; single `-` followed by `-` or ASCII letter (`-prune`); or a quoted string whose inner starts as a flag; M2 falls through to lexical (seed is M6) |
+| `terminal file manager` | **not produced in M2** | `QueryShape::PackageIntent` variant exists for §25.3 completeness; `classify` has **no package heuristic** and never returns it (package metadata/corpus and detection are M5) |
+
+Literal hit is checked before flags/path markers; flags before path-like; path-like before
+natural language; a single token with no markers is `NameIsh`. Flag table tests include quoted
+and double-dash forms, lone `-`, negative number `-1` (not a flag), quoted prose (not a flag).
+
+### Tests / gates
+
+29 new tests — `card` 3, `dict` 9 (incl. incremental insert/remove equality, prefix ranges,
+unicode, 0600 mode, atomic replacement, E_VALIDATION unsorted/duplicate/blank, missing =
+NotFound), `fuzzy` 10, `query` 7. `cargo fmt --all -- --check` clean; `cargo clippy --workspace
+--all-targets -- -D warnings` clean; `cargo test --workspace` **590 passed, 0 failed** (561 prior
+unchanged + 29 new); `python3 tools/docs/check.py` only the known `Q01` baseline. Committed on
+`main`; push blocked by the unattended remote-write guard and reported to the user.
