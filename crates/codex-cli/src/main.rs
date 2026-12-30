@@ -21,6 +21,7 @@
 mod addr;
 mod audit_cmd;
 mod cli;
+mod config_cmd;
 mod contract_cmd;
 mod cron_cmd;
 mod ctx_cmd;
@@ -40,6 +41,7 @@ mod provider_cmd;
 mod recall_cmd;
 mod render;
 mod run;
+mod secret_cmd;
 mod segment;
 mod service_cmd;
 mod slot_cmd;
@@ -173,6 +175,8 @@ fn main() -> ExitCode {
         Command::Mcp { read_only, agent } => mcp_cmd::run(read_only, agent),
         Command::Service { command } => service_cmd::run_command(command),
         Command::Daemon { command } => daemon_cmd::run_command(command),
+        Command::Config { command } => config_cmd::run_config(command),
+        Command::Secret { command } => secret_cmd::run_secret(command),
         Command::Job { command } => block_on(job_cmd::run_job(command)),
         Command::Cron { command } => block_on(cron_cmd::run_cron(command)),
         Command::Elevated { command } => block_on(elevated_cmd::run_elevated(command)),

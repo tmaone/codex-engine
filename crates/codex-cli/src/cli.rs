@@ -111,6 +111,16 @@ pub(crate) enum Command {
         #[command(subcommand)]
         command: NetCommand,
     },
+    /// The configuration palette: sections, types, defaults, sources (§17)
+    Config {
+        #[command(subcommand)]
+        command: ConfigCommand,
+    },
+    /// The `.codex/.secrets` encrypted vault
+    Secret {
+        #[command(subcommand)]
+        command: SecretCommand,
+    },
     /// Dispatch a script to a network node (`local` forwards `node.<alias>.*` through the backend)
     Dispatch {
         /// The peer alias (or node id, or `local`)
@@ -1609,6 +1619,172 @@ pub(crate) enum FnCommand {
     /// List mounted functions from `<config_home>/fn/**/*.codex`
     List {
         /// Print the array of FnNode records as JSON instead of a table
+        #[arg(long)]
+        json: bool,
+    },
+}
+
+/// Subcommands of `codex config` (the section palette).
+#[derive(Debug, Subcommand)]
+pub(crate) enum ConfigCommand {
+    /// Show effective values (defaults omitted unless --all; each value names its source)
+    Get {
+        /// section[.key] (or agents.<id>.<key>)
+        path: Option<String>,
+        /// Stable schema-tagged JSON
+        #[arg(long)]
+        json: bool,
+        /// Include defaults
+        #[arg(long)]
+        all: bool,
+    },
+    /// Validate and write one value into its owning file
+    Set {
+        /// section.key (or agents.<id>.<key>)
+        key: String,
+        /// The value (typed: string, int, true/false, enum member, JSON array)
+        value: String,
+        /// Print JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Flat list of effective values with their source
+    List {
+        /// Print JSON
+        #[arg(long)]
+        json: bool,
+        /// Include defaults
+        #[arg(long)]
+        all: bool,
+    },
+    /// Defaults with descriptions
+    Defaults {
+        /// One section
+        section: Option<String>,
+        /// Print JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Open the owning file of a section in $EDITOR
+    Edit {
+        /// One section
+        section: Option<String>,
+    },
+    /// Delete the override so the default applies
+    Reset {
+        /// section.key (or agents.<id>.<key>)
+        key: String,
+        /// Print JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// The JSON schema of a section (types, defaults, enums)
+    Schema {
+        /// One section
+        section: Option<String>,
+        /// Print JSON
+        #[arg(long)]
+        json: bool,
+    },
+}
+
+/// Subcommands of `codex secret` (the `.codex/.secrets` vault).
+#[derive(Debug, Subcommand)]
+pub(crate) enum SecretCommand {
+    /// Create the vault: password (twice) + the 12 recovery words, shown once
+    Init {
+        /// Print JSON (includes the recovery words)
+        #[arg(long)]
+        json: bool,
+    },
+    /// Store or replace a secret
+    Set {
+        /// The secret name ([A-Z0-9_]+)
+        key: String,
+        /// The value (prompted without echo when omitted)
+        value: Option<String>,
+        /// A kind tag (token, private-key, cert, join-token, lease, …)
+        #[arg(long)]
+        kind: Option<String>,
+        /// A one-line note
+        #[arg(long)]
+        note: Option<String>,
+        /// Print JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Reveal one secret (deliberate: asks for the password unless --via-daemon)
+    Get {
+        /// The secret name
+        key: String,
+        /// Print JSON with metadata
+        #[arg(long)]
+        json: bool,
+        /// Read from the unlocked daemon instead of asking for the password
+        #[arg(long)]
+        via_daemon: bool,
+    },
+    /// List names and metadata (values redacted; --reveal asks for the password)
+    List {
+        /// Print JSON
+        #[arg(long)]
+        json: bool,
+        /// Show the values
+        #[arg(long)]
+        reveal: bool,
+        /// Reveal through the unlocked daemon
+        #[arg(long)]
+        via_daemon: bool,
+    },
+    /// Delete a secret
+    Rm {
+        /// The secret name
+        key: String,
+    },
+    /// Reset the password with the 12 recovery words
+    Recover {
+        /// Print JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Re-wrap the DEK under a new password (recovery and auto-unlock wraps untouched)
+    RotatePassword {
+        /// Print JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Verify the password and optionally store the auto-unlock key in the credential store
+    Unlock {
+        /// Store the auto-unlock key so the daemon starts unlocked
+        #[arg(long)]
+        remember: bool,
+    },
+    /// Delete the auto-unlock key (credential-store item and vault wrap)
+    Forget {
+        /// Print JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Export the vault (age, sops, json)
+    Export {
+        /// age, sops or json (plaintext: warned)
+        #[arg(long)]
+        format: String,
+        /// The output file
+        #[arg(long)]
+        output: std::path::PathBuf,
+        /// Print JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Import an exported vault
+    Import {
+        /// age, sops or json
+        #[arg(long)]
+        format: String,
+        /// The input file
+        file: std::path::PathBuf,
+        /// Print JSON
         #[arg(long)]
         json: bool,
     },

@@ -143,6 +143,8 @@ pub(crate) struct DaemonStatus {
     pub queue_depth: Option<u64>,
     pub last_restart: Option<Value>,
     pub reloads: Option<u64>,
+    /// `{"state": "unlocked"|"locked", "entries": […]}` from the live socket
+    pub vault: Option<Value>,
 }
 
 /// Entry point from `main` for `codex daemon`.
@@ -866,8 +868,66 @@ struct DaemonCore {
     next_job: u64,
 }
 
+/// The daemon-held DEK: unlocked at start for the daemon's lifetime, zeroized on stop.
+struct VaultSlot {
+    unlocked: Option<codex_secrets::Unlocked>,
+    entries: Vec<String>,
+}
+
+fn vault_slot_init() -> VaultSlot {
+    let locked = VaultSlot {
+        unlocked: None,
+        entries: Vec::new(),
+    };
+    let path = codex_secrets::vault::default_path(&home_dir());
+    if !path.is_file() {
+        return locked;
+    }
+    let Ok(vault) = codex_secrets::Vault::open(&path) else {
+        return locked;
+    };
+    // fallback chain: OS credential store → tty prompt → CODEX_SECRET_PASSWORD → locked
+    let from_store = codex_secrets::keychain::get(
+        codex_secrets::keychain::VAULT_SERVICE,
+        codex_secrets::keychain::VAULT_ACCOUNT,
+    )
+    .ok()
+    .flatten()
+    .and_then(|text| codex_secrets::kdf::unb64(&text).ok())
+    .and_then(|bytes| <[u8; 32]>::try_from(bytes.as_slice()).ok())
+    .and_then(|key| vault.unlock_auto(&key).ok());
+    let unlocked = if let Some(unlocked) = from_store {
+        Some(unlocked)
+    } else if let Some(password) = crate::secret_cmd::prompt_password("Vault password: ") {
+        vault.unlock(&password).ok()
+    } else if let Some(password) = env_nonempty("CODEX_SECRET_PASSWORD") {
+        vault.unlock(&password).ok()
+    } else {
+        None
+    };
+    let entries = if unlocked.is_some() {
+        vault.list().into_iter().map(|meta| meta.name).collect()
+    } else {
+        Vec::new()
+    };
+    VaultSlot { unlocked, entries }
+}
+
+fn vault_status_json(shared: &Shared) -> Value {
+    let slot = shared
+        .vault
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
+    if slot.unlocked.is_some() {
+        json!({"state": "unlocked", "entries": slot.entries})
+    } else {
+        json!({"state": "locked"})
+    }
+}
+
 struct Shared {
     core: Mutex<DaemonCore>,
+    vault: Mutex<VaultSlot>,
     state_root: PathBuf,
     log: Mutex<DaemonLog>,
     shutdown: AtomicBool,
@@ -1536,8 +1596,60 @@ fn respond(line: &str, shared: &Arc<Shared>) -> Reply {
             json!({"ok": true, "pid": core.state.pid}).to_string()
         }
         Some("status") => {
-            let core = shared.core();
-            core.state.to_json().to_string()
+            let mut state = {
+                let core = shared.core();
+                core.state.to_json()
+            };
+            state["vault"] = vault_status_json(shared);
+            state.to_string()
+        }
+        Some("vault.status") => {
+            let mut value = vault_status_json(shared);
+            value["ok"] = json!(true);
+            value.to_string()
+        }
+        Some("vault.get") => {
+            let key = object
+                .get("key")
+                .and_then(Value::as_str)
+                .unwrap_or("")
+                .to_string();
+            let unlocked = shared
+                .vault
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner)
+                .unlocked
+                .clone();
+            match unlocked {
+                None => json!({
+                    "ok": false,
+                    "error": "E_VAULT_LOCKED",
+                    "message": "vault locked — run `codex secret unlock`"
+                })
+                .to_string(),
+                Some(unlocked) => {
+                    let path = codex_secrets::vault::default_path(&home_dir());
+                    match codex_secrets::Vault::open(&path) {
+                        Ok(vault) => match vault.get(&unlocked, &key) {
+                            Ok(value) => {
+                                json!({"ok": true, "key": key, "value": value}).to_string()
+                            }
+                            Err(error) => json!({
+                                "ok": false,
+                                "error": "E_NOT_FOUND",
+                                "message": error.to_string()
+                            })
+                            .to_string(),
+                        },
+                        Err(error) => json!({
+                            "ok": false,
+                            "error": "E_FORMAT",
+                            "message": error.to_string()
+                        })
+                        .to_string(),
+                    }
+                }
+            }
         }
         Some("work") => {
             let draining = {
@@ -1855,12 +1967,27 @@ pub(crate) fn run_daemon(
     };
     let shared = Arc::new(Shared {
         core: Mutex::new(core),
+        vault: Mutex::new(vault_slot_init()),
         state_root: state_root.clone(),
         log: Mutex::new(log),
         shutdown: AtomicBool::new(false),
         shutdown_reason: Mutex::new(None),
         session_lock: Mutex::new(()),
     });
+    {
+        let vault_state = if shared
+            .vault
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .unlocked
+            .is_some()
+        {
+            "state=unlocked"
+        } else {
+            "state=locked"
+        };
+        shared.log_write("vault", vault_state);
+    }
     {
         let mut core = shared.core();
         refresh_counts(&mut core);
@@ -2024,6 +2151,16 @@ pub(crate) fn run_daemon(
         let _ = handle.join();
     }
     drop(listener);
+    {
+        let mut slot = shared
+            .vault
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        if slot.unlocked.take().is_some() {
+            slot.entries.clear();
+            shared.log_write("vault", "state=zeroized");
+        }
+    }
     let _ = fs::remove_file(&socket_path);
     {
         let mut core = shared.core();
@@ -2039,6 +2176,22 @@ pub(crate) fn run_daemon(
     shared.log_write("shutdown", &format!("pid={} status=0", std::process::id()));
     drop(lock);
     Ok(String::new())
+}
+
+/// Send one JSON line to the running daemon's socket (resolved from `CODEX_SOCKET` / the state
+/// root) and return the parsed reply; `None` when the daemon is not running.
+pub(crate) fn socket_call(request: &str) -> Option<Value> {
+    let state_root = resolve_state_root(None).ok()?;
+    let path = resolve_socket_path(None, &state_root).ok()?;
+    let mut stream = UnixStream::connect(path).ok()?;
+    let _ = stream.set_read_timeout(Some(Duration::from_millis(500)));
+    let _ = stream.set_write_timeout(Some(Duration::from_millis(500)));
+    stream.write_all(request.as_bytes()).ok()?;
+    stream.write_all(b"\n").ok()?;
+    let mut reader = BufReader::new(stream);
+    let mut line = String::new();
+    reader.read_line(&mut line).ok()?;
+    serde_json::from_str(line.trim()).ok()
 }
 
 /// Query the socket `status` endpoint with short timeouts.
@@ -2108,6 +2261,9 @@ pub(crate) fn probe_daemon(state_dir: &Path, default_socket: &Path) -> DaemonSta
 }
 
 fn apply_daemon_value(info: &mut DaemonStatus, value: &Value, live: bool) {
+    if let Some(vault) = value.get("vault") {
+        info.vault = Some(vault.clone());
+    }
     if let Some(pid) = value
         .get("pid")
         .and_then(Value::as_u64)

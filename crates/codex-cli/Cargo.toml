@@ -27,6 +27,7 @@ codex-intent = { version = "0.0.1", path = "../codex-intent" }
 codex-toolchain = { version = "0.0.1", path = "../codex-toolchain" }
 codex-dev = { version = "0.0.1", path = "../codex-dev" }
 codex-netnode = { version = "0.0.1", path = "../codex-netnode" }
+codex-secrets = { version = "0.1.0", path = "../codex-secrets" }
 codex-cron = { version = "0.0.1", path = "../codex-cron" }
 codex-elevated = { version = "0.0.1", path = "../codex-elevated" }
 codex-graph = { version = "0.0.1", path = "../codex-graph" }

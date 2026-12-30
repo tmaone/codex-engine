@@ -357,3 +357,17 @@ at your option. Contributions are accepted under the same terms.
 
 *This repository contains documentation and harness code. It names third-party tools and cites
 their licences in the course of research; no third-party code is included.*
+
+## Config palette and secrets vault (ORD-150, T154)
+
+- `codex config get|set|list|defaults|edit|reset|schema` — a section palette over the config
+  stack: `agents, daemon, elevated, experimental, jobs, mcp, models, network, pkg, ui`; each value
+  is typed, carries its default, and shows its source (owning file, `CODEX_<SECTION>_<KEY>` env, or
+  default); defaults are omitted unless `--all`; `--json` documents are schema-tagged.
+- `codex secret init|set|get|list|rm|recover|rotate-password|unlock|forget|export|import` — the
+  `~/.codex/.secrets` vault (dir 0700, file 0600): Argon2id (m=64 MiB, t=3, p=4) → HKDF-SHA256 →
+  AES-256-GCM DEK wraps (password, BIP39 12-word recovery, auto-unlock key in the OS credential
+  store), entries sealed with XChaCha20-Poly1305. The codex daemon unlocks at start (store → tty →
+  `CODEX_SECRET_PASSWORD` → locked), holds the DEK for its lifetime, serves `vault.get` over its
+  socket (`--via-daemon`), and zeroizes on stop. `codex_secrets::keychain::{get,set,delete}` is the
+  one credential-store helper (macOS `dev.codex.engine.*` items). `tests/CONFIG-SECRETS-EXIT.md`.

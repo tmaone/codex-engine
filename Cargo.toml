@@ -8,6 +8,7 @@ members = [
     "crates/codex-write",
     "crates/codex-lang",
     "crates/codex-redact",
+    "crates/codex-secrets",
     "crates/codex-index",
     "crates/codex-mcp",
     "crates/codex-ground",

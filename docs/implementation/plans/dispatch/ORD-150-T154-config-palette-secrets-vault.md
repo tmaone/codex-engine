@@ -143,3 +143,60 @@ secret-shaped strings in tests/fixtures (assemble at runtime).
 Executor: **development** session (sequential, `main`); persona per `AGENTS.md`.
 
 ## ACK
+
+T154 (ORD-150) acknowledged — development session, sequential on `main`; persona: Principal Rust
+Architect (crate boundaries, typed errors, no `unsafe`, no `unwrap`/`expect` in library code,
+zeroize on drop).
+
+- **Goal**: the `codex config` section palette and the `.codex/.secrets` vault (new crate
+  `codex-secrets`, daemon-held DEK, keychain helper for the network).
+- **In scope**: `crates/codex-secrets/**`, `crates/codex-cli/src/{config_cmd,secret_cmd,cli,main,daemon_cmd,service_cmd}.rs`,
+  CLI tests, `tests/CONFIG-SECRETS-EXIT.md`, record `D296`, README/NEXT-STEPS/this order.
+- **Out of scope**: spec text (record instead, per the order's "or a record R/D").
+
+## RESULT
+
+Delivered; `tests/CONFIG-SECRETS-EXIT.md` carries the tables. Summary:
+
+- **A — `codex config`** (`config_cmd.rs`): registry of 10 sections (`agents, daemon, elevated,
+  experimental, jobs, mcp, models, network, pkg, ui`) with types, defaults, enums and one-line
+  descriptions; owning files `config.toml` tables, `elevated.toml`, `mcp.toml`, `agents/<id>.toml`;
+  verbs `get/set/list/defaults/edit/reset/schema`; resolution file → `CODEX_<SECTION>_<KEY>` env →
+  default; defaults omitted unless `--all` and printed as `# source: default (default)`, file values
+  `# source: <file>`, env overrides `# source: env:CODEX_…`; typed refusals (`E_TYPE` /
+  `E_VALIDATION`) before any write; comment-preserving line edits; `--json` documents carry schema
+  tags (`codex.config.v1`, `.list.v1`, `.defaults.v1`, `.schema.v1`, `.set.v1`, `.reset.v1`);
+  repeated runs byte-identical (asserted).
+- **B — `codex secret`** (new crate `crates/codex-secrets` + `secret_cmd.rs`): vault at
+  `~/.codex/.secrets` (dir 0700, file 0600, atomic; group/world-readable refused), JSON v1 with
+  `kdf:"argon2id"` `{m:65536,t:3,p:4,salt}`, `password_wrapped_dek`, `recovery_wrapped_dek` +
+  `recovery_salt` (BIP39 12-word), optional `autounlock_wrapped_dek`; AES-256-GCM wraps via
+  Argon2id → HKDF-SHA256; entries XChaCha20-Poly1305 (192-bit nonce, AAD = key); commands `init`,
+  `set` (validates `[A-Z0-9_]+`, optional `--kind`/`--note`), `get` (`--json`, `--via-daemon`),
+  `list` (redacted; `--reveal`, `--via-daemon`), `rm`, `recover`, `rotate-password`, `unlock
+  [--remember]`, `forget`, `export`/`import` (`age`, `sops`, `json`); reveal gate = password
+  (tty no-echo, else one stdin line; `CODEX_SECRET_PASSWORD` is the documented ephemeral/CI
+  fallback) unless `--via-daemon` with an unlocked daemon.
+- **Daemon** (`daemon_cmd.rs` + `service_cmd.rs`): enters `vault_slot_init()` at start with the
+  fallback chain OS credential store (keychain item `dev.codex.engine.vault/vault`) → tty →
+  `CODEX_SECRET_PASSWORD` → locked; DEK held in `Shared.vault` for the daemon lifetime and dropped
+  (zeroized) on shutdown (`vault state=zeroized` in the daemon log); socket ops `vault.status` and
+  `vault.get` (same-uid socket, 0600); `codex service status --json` reports `vault.state` and
+  entry names, never values. Env injection to consumers is spawn-time
+  (`codex_secrets::Unlocked::env_pairs()` / `apply_env(&mut Command)`); `std::env::set_var` is
+  unsafe in edition 2024 and is not used.
+- **Keychain helper**: `codex_secrets::keychain::{get,set,delete}` — macOS `security`
+  `add/find/delete-generic-password` with `-T <exe>` for the ACL; `CODEX_KEYCHAIN_FILE` is the
+  hermetic file-store seam used by tests; ready for ORD-159 network node keys.
+- **Docs**: record `D296` (agreed) via `tools/docs/build.py` + `check.py`; README + NEXT-STEPS
+  lines.
+
+### Verification
+
+- `cargo fmt --all -- --check` clean; `cargo clippy --workspace --all-targets -- -D warnings`
+  clean; `cargo test --workspace --no-fail-fast` → exit 0, **1007 passed, 0 failed** (999 prior +
+  5 `codex-secrets` vault tests + 3 `config_secrets` CLI acceptance tests).
+- Cut: `age` export is the `age` crate (scrypt recipient); SOPS is a pure-Rust v3-shaped writer
+  (upstream `sops` binary absent — interop unverified, stated); Linux Secret Service backend for
+  the keychain is carried; palette keys are the config surface and not yet all consumed by the
+  stack; REPL parity for `config` carried.

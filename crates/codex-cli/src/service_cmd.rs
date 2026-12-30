@@ -1336,6 +1336,7 @@ fn status_output(ctx: &ServiceContext, json_output: bool) -> Result<String, Code
         "queue_depth": daemon.queue_depth,
         "last_restart": daemon.last_restart,
         "reloads": daemon.reloads,
+        "vault": daemon.vault,
         "segment": segment,
     });
     let mut text = serde_json::to_string(&value)
