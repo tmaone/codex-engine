@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Codex Engine — one addressable graph of a machine's configuration</title>
+<meta name="description" content="Codex Engine is a local, per-machine runtime that turns a machine's live configuration surface into one typed, addressable graph — served to a terminal front end and to AI agents over MCP.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e1116'/%3E%3Cpath d='M9 10l7 6-7 6M17 22h7' stroke='%235fd3c4' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="./">codex<span>·</span>engine</a>
+    <nav>
+      <a href="#what">What it is</a>
+      <a href="#today">Works today</a>
+      <a href="#status">Status</a>
+      <a href="#docs">Docs</a>
+      <a class="gh" href="https://github.com/tmaone/codex-engine">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="hero">
+  <p class="eyebrow">pre-alpha · Rust · macOS &amp; Linux · single daemon per machine</p>
+  <h1>One typed, addressable graph<br>of a machine's live configuration.</h1>
+  <p class="lead">
+    Codex Engine turns the configuration surface of a machine — environment variables,
+    <code>$PATH</code> binaries, config files of every common format, shells, package-manager
+    state, scheduled routines — into <strong>one lazily materialised graph</strong>, and serves it
+    from a single state to two clients: a terminal front end and an MCP server for AI agents.
+  </p>
+  <p class="lead dim">
+    The bet: an agent that needs to change a shell path should <em>resolve</em> a named cell,
+    <em>recall</em> ranked candidates when the name is unknown, and <em>mutate</em> a specific block
+    of a real file with a validated, reversible write — not search, grep, read, guess and write
+    back on every prompt, on every machine.
+  </p>
+  <div class="cta">
+    <a class="btn primary" href="#today">See what works today</a>
+    <a class="btn" href="https://github.com/tmaone/codex-engine/blob/main/docs/implementation/spec/edition.md">Read the specification</a>
+  </div>
+</section>
+
+<section id="what">
+  <h2><span>01</span> What it is</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>Resolve</h3>
+      <p>Every fact is a cell: <code>env.PATH</code>, <code>config."~/.config/fish/config.fish".PATH</code>,
+      <code>bin.eza</code>, <code>shell.fish.config.paths</code>. Typed values, facets, provenance.</p>
+    </div>
+    <div class="card">
+      <h3>Mutate safely</h3>
+      <p>Block-anchored edits through a gate: format-preserving splices, validation, a sidecar lock,
+      compare-and-swap, durable rename, snapshots and history. Comments survive. Rollback restores.</p>
+    </div>
+    <div class="card">
+      <h3>One state, two clients</h3>
+      <p>The same daemon answers a terminal front end (CLI today, TUI/REPL next) and an MCP server for
+      agents — typed cells, not scraped text.</p>
+    </div>
+    <div class="card">
+      <h3>A language, not a config DSL</h3>
+      <p>A small expression language whose only ambient noun is the graph; functions are nodes
+      (<code>fn.user.*</code>), reachable by recall and by path.</p>
+    </div>
+  </div>
+</section>
+
+<section id="today">
+  <h2><span>02</span> Works today</h2>
+  <p class="dim">Milestones M0 (addressable core) and M1 (write path) are closed and signed off.
+  Build from source (Rust 1.101):</p>
+<pre><code>cargo build --release -p codex-cli
+./target/release/codex --help</code></pre>
+<pre><code><span class="c"># read the graph</span>
+codex get env.PATH --json
+codex tree fs.~ --depth 2
+
+<span class="c"># write through the gate (dry-run first, then commit)</span>
+codex set 'shell.fish.config.paths' += '"/opt/homebrew/bin"' --dry-run
+codex set 'shell.fish.config.paths' += '"/opt/homebrew/bin"'
+codex rollback 'shell.fish.config.paths'</code></pre>
+  <p class="dim">A write plans an anchor, validates the result, commits atomically with snapshots and
+  epoch history; <code>rollback</code> re-applies the previous value, and
+  <code>rollback --file path@hash</code> three-way-merges a restore around third-party edits.</p>
+</section>
+
+<section id="status">
+  <h2><span>03</span> Status</h2>
+  <table>
+    <thead><tr><th>Milestone</th><th>What</th><th>State</th></tr></thead>
+    <tbody>
+      <tr><td>M0</td><td>Addressable core — <code>codex get</code>, <code>codex tree</code>, graph resolvers</td><td class="ok">done</td></tr>
+      <tr><td>M1</td><td>Write path — gate, committer, snapshots, history, rollback, CLI <code>set</code>/<code>rollback</code></td><td class="ok">done</td></tr>
+      <tr><td>M1.5</td><td>Language core — <code>codex-lang</code> parser, evaluator, functions as nodes, <code>codex run</code></td><td class="wip">in progress</td></tr>
+      <tr><td>M2</td><td>Discovery — lexical + fuzzy <code>recall</code>, redaction</td><td class="todo">planned</td></tr>
+      <tr><td>M4</td><td>Agent surface — MCP server, grants, audit</td><td class="todo">planned</td></tr>
+      <tr><td>M5</td><td>Machine coverage — zsh/bash adapters, package managers, TUI</td><td class="todo">planned</td></tr>
+      <tr><td>M6</td><td>Routines, seed, polish</td><td class="todo">planned</td></tr>
+    </tbody>
+  </table>
+  <p class="dim small">The exit criterion is the gate, not the week. Full roadmap: <a href="https://github.com/tmaone/codex-engine/blob/main/README.md">README</a>.</p>
+</section>
+
+<section id="docs">
+  <h2><span>04</span> Documentation</h2>
+  <table>
+    <tbody>
+      <tr><td><a href="https://github.com/tmaone/codex-engine/blob/main/docs/implementation/spec/edition.md">Specification (single-file edition)</a></td><td class="dim">v3.13 + SR-12 · 36 chapters · 491 sections · 791 records</td></tr>
+      <tr><td><a href="https://github.com/tmaone/codex-engine/blob/main/docs/implementation/index/INDEX.md">Implementation index</a></td><td class="dim">one-screen index: chapters, records, counts</td></tr>
+      <tr><td><a href="https://github.com/tmaone/codex-engine/blob/main/docs/implementation/plans/NEXT-STEPS.md">Next steps</a></td><td class="dim">current plan and state</td></tr>
+      <tr><td><a href="https://github.com/tmaone/codex-engine/blob/main/docs/design/research/INDEX.md">Research reports</a></td><td class="dim">95 reports 2-R1 … 2-R95</td></tr>
+      <tr><td><a href="https://github.com/tmaone/codex-engine/blob/main/CONTRIBUTING.md">Contributing</a></td><td class="dim">commit format, spec iterations</td></tr>
+      <tr><td><a href="https://github.com/tmaone/codex-engine/blob/main/CHANGELOG.md">Changelog</a></td><td class="dim">every milestone and fold</td></tr>
+      <tr><td><a href="https://github.com/tmaone/codex-engine/releases">Releases</a></td><td class="dim">binaries for macOS and Linux (tags <code>v*</code>)</td></tr>
+    </tbody>
+  </table>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <p>Dual-licensed under <a href="https://github.com/tmaone/codex-engine/blob/main/LICENSE-APACHE">Apache-2.0</a>
+    or <a href="https://github.com/tmaone/codex-engine/blob/main/LICENSE-MIT">MIT</a>, at your option.</p>
+    <p class="dim">Codex Engine is a working name · <a href="https://github.com/tmaone/codex-engine">tmaone/codex-engine</a></p>
+  </div>
+</footer>
+
+</body>
+</html>

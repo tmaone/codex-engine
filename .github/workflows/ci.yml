@@ -17,8 +17,12 @@ env:
 
 jobs:
   rust:
-    name: fmt · clippy · test · build
-    runs-on: ubuntu-24.04
+    name: rust · ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-latest]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@master
@@ -26,7 +30,31 @@ jobs:
           toolchain: 1.101.0
           components: rustfmt, clippy
       - uses: Swatinem/rust-cache@v2
-      - run: cargo fmt --all -- --check
-      - run: cargo clippy --workspace --all-targets -- -D warnings
-      - run: cargo test --workspace
-      - run: cargo build --workspace
+      - name: Format
+        run: cargo fmt --all -- --check
+      - name: Clippy (warnings denied)
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: Test
+        run: cargo test --workspace
+      - name: Build
+        run: cargo build --workspace
+
+  docs:
+    name: docs · generated views in sync
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Rebuild generated views
+        run: python3 tools/docs/build.py
+      - name: Generated views must be committed as built
+        run: |
+          git diff --exit-code -- \
+            docs/implementation/spec/edition.md \
+            docs/implementation/spec/sections/00-contents.md \
+            docs/implementation/index
+      - name: Coverage check (informational — known false positive Q01)
+        continue-on-error: true
+        run: python3 tools/docs/check.py

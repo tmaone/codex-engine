@@ -1,0 +1,70 @@
+name: publish
+
+# crates.io publication — placeholder until the first manual publish exists.
+#
+# crates.io trusted publishing (OIDC, no long-lived token) is configured PER CRATE in the
+# crates.io settings: repository `tmaone/codex-engine`, workflow `publish.yml`. A crate must
+# exist on crates.io before its trusted publisher can be configured, so the first release of
+# each crate is done once by hand with an API token (`cargo publish -p <crate>`), then this
+# workflow takes over. See RELEASING.md.
+#
+# Manual only. `dry_run: true` (default) only packages/verifies the crates — it publishes
+# nothing and needs no token.
+
+on:
+  workflow_dispatch:
+    inputs:
+      crate:
+        description: "crate to publish (dependency order: proto, graph, formats, write, lang, cli)"
+        type: choice
+        default: all
+        options:
+          - all
+          - codex-proto
+          - codex-graph
+          - codex-formats
+          - codex-write
+          - codex-lang
+          - codex-cli
+      dry_run:
+        description: "dry run (package + verify only, no upload)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  id-token: write
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  publish:
+    name: publish · ${{ inputs.crate }} (dry_run=${{ inputs.dry_run }})
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.101.0
+      - name: Authenticate with crates.io (OIDC, trusted publishing)
+        if: ${{ !inputs.dry_run }}
+        id: auth
+        uses: rust-lang/crates-io-auth-action@v1
+      - name: Publish (dependency order)
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
+          CRATE: ${{ inputs.crate }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          order=(codex-proto codex-graph codex-formats codex-write codex-lang codex-cli)
+          flag=""
+          if [ "$DRY_RUN" = "true" ]; then flag="--dry-run"; fi
+          for c in "${order[@]}"; do
+            if [ "$CRATE" = "all" ] || [ "$CRATE" = "$c" ]; then
+              echo "::group::cargo publish $flag -p $c"
+              cargo publish $flag -p "$c"
+              echo "::endgroup::"
+            fi
+          done
