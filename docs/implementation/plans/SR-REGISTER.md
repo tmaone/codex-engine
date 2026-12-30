@@ -894,3 +894,18 @@ primary + FUSE-T fallback (macOS); no kext; 9P/v9fs read-only interop optional. 
 VPN, HA cluster, POSIX coherence, public DHT/swarm (later), weight distribution. Record `SR-14`.
 
 ---
+
+## SR-15 — Network payloads and the network-resident home (2026-12-30)
+
+**Status:** agreed (owner review of `2-R97`: adopt DRISL + payloads, adopt Merkle blocks, adopt
+the mirror role and the home-replication philosophy; decline DASL CID export, HTTP mirrors,
+indexers/swarm, settlement; attenuable capabilities = deep research first).
+
+**Ruling.** §37.2 (DRISL + codex CID BLAKE3; payloads values/blobs/bundles; explicit discovery),
+§37.4 (mirror/replica grants; attenuation = research), §37.6 (block lists 128 KiB, mirror role,
+`kind`/`mirrors`), §37.7 (workspace sets mount), §37.9 (new — the network-resident home), §37.8
+(out of scope incl. public swarm/DHT/indexer/HTTP mirror/DASL export/settlement; open points),
+Annex D M9.0 (work, criterion, 7 weeks), M9-DoR (N1–N11, D10–D15). Record `SR-15`; dossier `2-R97`
+verdict note.
+
+---

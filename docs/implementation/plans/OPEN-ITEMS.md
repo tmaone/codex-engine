@@ -90,6 +90,16 @@ Everything else (CR-001/002/003/005/006) is closed (definition); R2B-001/R2B-002
 - **`E_SHAPE` (Q124)** — §8.14/§8.7 name `E_SHAPE` but §17.3 has no such code; M1.5 keeps `EvalErrorCode::Shape` and maps to `ErrorCode::Validation` with an `E_SHAPE:` prefix at the proto boundary.
 - **M1.5 exit criteria partials** — criterion 2 (`codex get fn.user.*`) and criterion 3 (1 h fuzz clean) recorded in `M1.5-RESULTS.md` §2.
 
+## Network (SR-14, SR-15 — §37)
+
+- **Attenuable capability chains** (Meadowcap-inspired; item 5 of 2-R97): deep research before any adoption — encoding, subset rule over path areas, revocation, standard profile (own DRISL chain vs UCAN). Not a v1 mechanism.
+- **MLS** (RFC 9420) for group-encrypted shares and untrusted storage nodes.
+- **Namespace overlays** in dispatch (the Plan 9 `cpu` inversion).
+- **Content-defined chunking** for share blocks (fixed 128 KiB blocks now; extension field).
+- **Workspace-set policies**: quotas, retention history, per-set scheduling beyond `require_replicas`.
+- **Self-hosted relay default**; per-file selective sync patterns beyond `.ignore[]`.
+- **Declined (SR-15), recorded, not deferred**: DASL/IPFS CID export (no second hash), Blossom-style HTTP mirror, public swarm / DHT / delegated indexers, x402-style settlement hooks. Revisiting any needs a new SR.
+
 ## Side sprint (deferred)
 
 - **Language-layer convergence** — see `SIDE-SPRINT-language-capture.md` (S1–S7: darwin capture, gentoo/nixos, upstream-only languages, package gaps, dev recapture, seed rebuild). Pending GPU/CPU headroom; VMs stopped.

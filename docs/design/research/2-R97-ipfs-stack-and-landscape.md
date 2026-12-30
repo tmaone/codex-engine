@@ -130,3 +130,20 @@ snix.dev snix-flavoured cache + castore, nixos.org `cache.nixos.org` story; File
 USDFC pricing pages, cache256 Filecoin analysis; storacha Forge pricing; Walrus/Shelby/Storj/Sia
 comparison pages 2026; pinata x402 docs, tack (Taikoxyz), x402 whitepaper; iroh-rs / sparkles
 survey; HN thread 48542480.
+
+
+## 9. Verdicts (owner review, 2026-12-30) → SR-15
+
+| # | touch point | verdict |
+|---|---|---|
+| 1 | DASL-compatible CID export | declined — second hash breaks no-redundancy; no IPFS backend will talk to codex networks; DASL file-sharing standardisation unproven |
+| 2 | DRISL canonical encoding | **adopted** (+ payloads: values, blobs, bundles — datasets, trees, codex subtrees, functions, indexes, learnings, compositions, artifact lists) |
+| 3 | Merkle block structure | **adopted** |
+| 4 | Blossom-style HTTP mirror | declined — mirrors are network nodes (the mirror role) |
+| 5 | attenuable capability chains | deep research first |
+| 6 | IPNI-shaped delegated routing export | declined — federations explicit, precise, enumerable, accountable; no open discovery |
+| 7 | mirror / replica role | **adopted** (+ the network-resident home philosophy: §37.9) |
+| 8 | x402-style settlement hook | declined |
+| 9 | public swarm | declined with 6 — no swarm, DHT, indexer or delegated discovery; roster + signed peering records only |
+
+Folded as **SR-15** → §37.2, §37.4, §37.6, §37.7, §37.8, §37.9 (new), Annex D M9.0, M9-DoR.

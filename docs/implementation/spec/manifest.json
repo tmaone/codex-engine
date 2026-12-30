@@ -3442,12 +3442,12 @@
   },
   {
    "addr": "37.0",
-   "title": "37. The codex network: paired nodes, the `node` domain, shares (new in v3.14, from SR-14)",
+   "title": "37. The codex network: paired nodes, the `node` domain, shares, the network-resident home (new in v3.14, from SR-14 and SR-15)",
    "file": "37.0-37-the-codex-network.md",
    "kind": "chapter",
    "lines": 14,
-   "bytes": 1782,
-   "sha256": "d30506d93c6379cdc266b1aeca2022dd998a1e1350077ef46230410f025204d6"
+   "bytes": 1819,
+   "sha256": "e42007d77f2b6ca287693b9b406875738c448dcf3aab1b077bd07776968fc191"
   },
   {
    "addr": "37.1",
@@ -3463,9 +3463,9 @@
    "title": "37.2 Transport, the op protocol and federation",
    "file": "37.2-37-2-transport-op-protocol-federation.md",
    "kind": "sub",
-   "lines": 25,
-   "bytes": 1881,
-   "sha256": "836a610b585344a19a8e7d2f3126824e22814ddae5baedcc00b02a408a0d9b13"
+   "lines": 45,
+   "bytes": 3673,
+   "sha256": "3c0622d4adbaca805000fb70f830af26053cc3c99ea35625f99948bc965d92ac"
   },
   {
    "addr": "37.3",
@@ -3481,9 +3481,9 @@
    "title": "37.4 Capabilities, grants and users",
    "file": "37.4-37-4-capabilities-grants-users.md",
    "kind": "sub",
-   "lines": 23,
-   "bytes": 1794,
-   "sha256": "feeb0b5ec97331196e707a8b6742b6e9876303ff923a15c19ffff946cb7f46e1"
+   "lines": 27,
+   "bytes": 2097,
+   "sha256": "65130048304a9ffb345841e988d80645da4aa2d2aa82aba274889e5e1d392714"
   },
   {
    "addr": "37.5",
@@ -3499,27 +3499,36 @@
    "title": "37.6 Shares \u2014 files across the network, without a second daemon",
    "file": "37.6-37-6-shares.md",
    "kind": "sub",
-   "lines": 33,
-   "bytes": 2306,
-   "sha256": "a7b31a64a7268a427015dd98c35b81a42a7def887a28600a2c6ab9910b174ab4"
+   "lines": 45,
+   "bytes": 3289,
+   "sha256": "5d8d0e76eb0ae6a5f558747535e2ca86fb6f7c86c1d84ed164bbb78b84ca27b0"
   },
   {
    "addr": "37.7",
    "title": "37.7 Remote filesystem access",
    "file": "37.7-37-7-remote-filesystem-mounts.md",
    "kind": "sub",
-   "lines": 14,
-   "bytes": 1006,
-   "sha256": "250cfe8fa936932e3dc9dc433764ba91b46b80d7abae2475345e24df1e294dc0"
+   "lines": 18,
+   "bytes": 1295,
+   "sha256": "5e210ddbe8d4bc0111d6f9c3d9e5290624d1b73267571f378a014aeeb98f55e6"
   },
   {
    "addr": "37.8",
    "title": "37.8 What the network is not, and open points",
    "file": "37.8-37-8-what-the-network-is-not-open.md",
    "kind": "sub",
-   "lines": 14,
-   "bytes": 842,
-   "sha256": "4b88e46578f0d92036113cd6dcd61da0214da40ab1e6df8b1aef61037c57abb9"
+   "lines": 19,
+   "bytes": 1397,
+   "sha256": "4dbf6857c9536481647a53d4bf7076c04dc05d79576c4059cc211e1414d4bd44"
+  },
+  {
+   "addr": "37.9",
+   "title": "37.9 The network-resident home (SR-15)",
+   "file": "37.9-37-9-the-network-resident-home.md",
+   "kind": "sub",
+   "lines": 30,
+   "bytes": 2289,
+   "sha256": "fc12d0974d1b9c696fea0c99a40ce892abcecd0fe3b6325f97f166305449d38e"
   },
   {
    "addr": "A",
@@ -3608,8 +3617,8 @@
    "file": "D-annex-d-milestones.md",
    "kind": "annex",
    "lines": 51,
-   "bytes": 10918,
-   "sha256": "0f8902a9d1dd6ee469db057b39835c4bb5fe9df92919dc85da85330f35a834d7"
+   "bytes": 11357,
+   "sha256": "d55db42b4ab11cb41a848b211d1d1f21480896f27e5ec386f51a74ebb649c16e"
   },
   {
    "addr": "E.0",

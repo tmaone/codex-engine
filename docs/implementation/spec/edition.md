@@ -1,6 +1,6 @@
 # Codex Engine — Specification
 
-*The pristine current specification (consolidated 2026-12-30 from v3.13, SR-11, SR-12, SR-13 and SR-14). Provenance for every
+*The pristine current specification (consolidated 2026-12-30 from v3.13, SR-11, SR-12, SR-13, SR-14 and SR-15). Provenance for every
 decision lives in the records (`docs/implementation/records/`) and the archival editions live in
 `docs/archive/1-specification/`.*
 
@@ -53,7 +53,7 @@ decision lives in the records (`docs/implementation/records/`) and the archival 
 - 34. Capability accounting and the system landscape
 - 35. Prompt synthesis
 - 36. The user layer: profiles, lineage, export and import
-- 37. The codex network: paired nodes, the `node` domain, shares (new in v3.14, from SR-14)
+- 37. The codex network: paired nodes, the `node` domain, shares, the network-resident home (new in v3.14, from SR-14 and SR-15)
 
 **Annexes**
 
@@ -10080,7 +10080,7 @@ session: 01jg7k… step 12   host: macos arm64   txns: txn.<id>…
 The body is generated; `-m` adds a user line above it. `codex profile status` shows pending items;
 `codex profile log` shows the commits and their changes; `codex profile diff` the pending diff.
 
-## 37. The codex network: paired nodes, the `node` domain, shares (new in v3.14, from SR-14)
+## 37. The codex network: paired nodes, the `node` domain, shares, the network-resident home (new in v3.14, from SR-14 and SR-15)
 
 > **In brief** — *Concept:* a **codex network** is a mesh of paired codex daemons (nodes) that exchange codex operations: each node keeps its own graph, exports a signed **capability catalog**, and mounts the other nodes' namespaces under the `node` root domain — automatically on join (`node.<alias>.<domain>…`, `node.<fingerprint>.<domain>…`). Membership is a signed roster replicated as a CRDT; a **coordinator** is a role, not a centre. Transport is **iroh** (primary) and **libp2p** (federation across NATs), behind one typed op protocol — not 9P on the wire, but 9P-like in effect: every resource is an addressable node, every operation is an address plus a verb. *Basis:* Plan 9's per-process namespaces, `cpu`, `srv`, `factotum` and `plumber` generalised; iroh 1.0, libp2p (AutoNAT/circuit relay v2/DCUtR), Syncthing's share semantics, iroh-blobs/iroh-docs, MLS, FSKit/FUSE-T. *Stance:* explicit capabilities, no ambient authority, no second daemon, no kext.
 
@@ -10133,9 +10133,29 @@ bound to a capability token and carries a `HELLO(version, node id, catalog diges
 
 - **Operations** mirror the CLI verbs (a fid-like handle is the session capability): `CAPS`,
   `ATTACH(prefix, capability) → handle`, `GET`, `TREE`, `STAT`, `PLAN`, `COMMIT`, `ROLLBACK`,
-  `EVAL`, `DISPATCH`, `RUN_EXTERNAL`, `SUBSCRIBE(prefix)`, `BLOB_GET/PUT(hash)`,
-  `JOB_START/STATUS/CANCEL`, `CANCEL`, `ERROR` (§17.3 envelope). Values are the `DataValue` JSON
-  forms; one connection is multiplexed; the protocol version is in `HELLO`.
+  `EVAL`, `DISPATCH`, `RUN_EXTERNAL`, `SUBSCRIBE(prefix)`, `BLOB_GET/PUT(cid)`,
+  `BUNDLE_PUT/GET`, `JOB_START/STATUS/CANCEL`, `CANCEL`, `ERROR` (§17.3 envelope). One connection
+  is multiplexed; the protocol version is in `HELLO`.
+- **Encoding — DRISL and the codex CID (SR-15)**: every structured message, record, manifest and
+  signature covers **DRISL** bytes — the deterministic CBOR profile (definite lengths, shortest
+  integers, canonical map-key order, restricted floats, links as tag 42) — and the link form is a
+  **codex CID**: CIDv1, codec `raw` for bytes / `drisl` for structures, **BLAKE3-256 multihash**.
+  JSON is a text surface only (`--json`, MCP); it is never signed and never hashed. A codex CID is
+  internal — no SHA-256 duplicate, no DASL/IPFS export claim (2-R97 verdict, SR-15).
+- **Payloads — values, blobs, bundles (SR-15)**: the wire carries three data forms and nothing
+  else: a **value** (a `DataValue` or codex structure — a cell subtree, a chain, a function, an
+  index, a composition, an artifact list, a learning), a **blob** (arbitrary bytes by CID — a data
+  file, a dataset shard, a compiled artifact), and a **bundle** (a DRISL manifest of CID parts plus
+  a root value — a folder tree, a multi-file dataset, a package; bundles nest). `DISPATCH` and
+  `EVAL` accept bundles as inputs, so a host may hand a dataset, a tree, a codex subtree or a
+  function to one remote or to a set of remotes for parallel or batch work (processing,
+  conversion, serving, delivery); big bytes travel as blobs referenced by the manifest, never
+  inline in a value. `BUNDLE_PUT` then `DISPATCH` is the one way to move "anything" across the
+  network.
+- **Discovery is explicit (SR-15)**: there is no discovery service, no indexer and no public DHT.
+  A node addresses only the nodes in its network roster and in its explicitly recorded peering
+  records; the peer set is enumerable (`codex net peers`) and every record is accountable to a
+  signer. Federation is the only way another network becomes visible.
 - **Federation (now, v1)**: two networks peer by exchanging a signed **peering record**
   (`network id A ↔ B`, relay hints, exposed capabilities per direction, expiry) — the same
   roster machinery records it (`peer(...)`). Nodes of the federated network are addressable as
@@ -10177,10 +10197,14 @@ A new root domain, `node` (§7.5), holds the remote nodes this host is joined to
   `grants = [{capability = "config.write", roots = [...], user = "agent", confirm =
   "outside_roots", expires = …}]`. A request is evaluated as `(principal node, capability, scope,
   local user)`. **Default deny**; the remote's own refusals and undo classes still apply.
+- **Mirror and replica grants (SR-15)**: holding and serving another node's share or workspace
+  set is an ordinary grant — `share.mirror` / `home.replica` with the share name, a byte quota and
+  an expiry; a mirror holds no write capability (§37.6, §37.9).
 - **Users**: the remote chooses **which local account** executes (an `agent` account for agentic
   workflows, the ordinary user's account for their home/config); the audit records both.
 - **Tokens**: session tokens minted from long-term grants (signed, scoped, short-lived);
-  attenuation (a narrower token handed to a sub-agent) is the later UCAN/biscuit-like step.
+  attenuation (a narrower token handed to a sub-agent) is a recorded research item (SR-15 open
+  point, §37.8), not a v1 mechanism.
   `network = false` in an agent grant (§19.2) means exactly that — symmetric with local grants.
 - **Approval and audit**: `E_NEEDS_CONFIRM` is a park-and-ask round trip to the remote human;
   the remote writes the dispatch into its history/audit with the principal and the roster epoch,
@@ -10212,11 +10236,14 @@ A **share** is a graph object: a namespace keypair + a **manifest** document + a
 record, addressable like everything else:
 
 ```
+share.<name>.kind       = "files" | "workspace"        (SR-15; §37.9 for workspace)
 share.<name>.mode       = "sync" | "upstream" | "downstream" | "read"
 share.<name>.visibility = "private" | "shared-with" | "common"
 share.<name>.members    = [node ids]            (shared-with)
+share.<name>.mirrors    = [node ids]            (read-only replicas; SR-15)
 share.<name>.path       = "~/work/project"      (local root; never leaves the node)
-share.<name>.files.<relpath> = { hash: <blake3>, size, mtime, kind, blocks?: <hash of block list> }
+share.<name>.files.<relpath> = { hash: <blake3 root>, size, mtime, kind,
+                                 blocks: { size: 131072, hashes: [<blake3>…] } }
 share.<name>.epoch, .history, .conflicts, .ignore[], .versioning
 ```
 
@@ -10227,11 +10254,20 @@ share.<name>.epoch, .history, .conflicts, .ignore[], .versioning
   it is capability distribution: the namespace **write key** goes to writing members; read-only
   members get the namespace id; **confidential shares encrypt entry payloads with a per-share
   key** (MLS later), so a node that only stores blobs sees nothing.
-- **Content**: blobs by BLAKE3 hash (the same content store as snapshots and artifacts), verified
-  streaming, resumable; manifests carry **block lists for chunk-level delta** (128 KiB blocks);
-  deletes are signed tombstones; **conflicts are never silent** — a conflicting file is kept as
-  `name.conflict-<node>-<epoch>` and recorded in `share.<name>.conflicts`; versioning
-  (staggered/trash) is a per-share policy; `introducer` shares reach introduced nodes.
+- **Content — verified streaming and block delta (SR-15)**: file bytes are addressed by a BLAKE3
+  root; BLAKE3 is a Merkle tree, so any byte range verifies and resumes against that root (the
+  same verified streaming iroh-blobs uses). Manifests add a **block list** — fixed **128 KiB**
+  blocks with their BLAKE3 hashes (content-defined chunking is a recorded extension field) — so
+  a receiver asks only for the blocks it lacks and verifies each against the root (Snix-castore's
+  node-hint idea at file level). Deletes are signed tombstones; **conflicts are never silent** —
+  a conflicting file is kept as `name.conflict-<node>-<epoch>` and recorded in
+  `share.<name>.conflicts`; versioning (staggered/trash) is a per-share policy; `introducer`
+  shares reach introduced nodes.
+- **Mirror / replica role (SR-15)**: a member listed in `mirrors` holds the full manifest and all
+  blobs of the share, serves them to any member, and holds **no write capability** (the record is
+  the grant, `share.mirror`). A mirror is a **node in the network**, not an HTTP service (the
+  Blossom-style external mirror was considered and declined, 2-R97/SR-15); a mirror outside the
+  trust circle holds ciphertext only (per-share key).
 - **Addressing**: `node.<alias>.share.<name>.files.<relpath>` for reads from anywhere;
   `codex net share create|attach|publish|subscribe|override`; `codex net send/receive` for one-off
   transfers. Local paths are bindings; the same share may be mounted at different places per node.
@@ -10249,23 +10285,62 @@ share.<name>.epoch, .history, .conflicts, .ignore[], .versioning
   FUSE translating to a local NFSv4/SMB/FSKit server); macFUSE's kext path is not used.
   Performance caveat recorded: FSKit volumes are slower than kext-backed FUSE (≈26× on a `find`
   traversal in a 2026 benchmark); the address layer is the fast path.
+- **Workspace sets mount the same way (SR-15, §37.9)**: a host's declared home paths are the
+  mount of the set (`codex home attach`), so the same FSKit/FUSE-T view carries the
+  network-resident home; conflict copies and history come from the share machinery, not from the
+  filesystem.
 - **9P interop** (optional, read-only): the graph or a share exported over 9P for `v9fs` on
   Linux or `plan9port`/`9pfuse` (which needs FUSE on macOS) — a courtesy to the lineage, not a
   protocol dependency. The wire protocol is §37.2's, not 9P.
 
 ### 37.8 What the network is not, and open points
 
-**Not in scope for v1**: a VPN (no L3 tunnelling or subnet router); a cluster scheduler (no
-placement/HA); a POSIX-coherent distributed filesystem (no mmap, no cross-host locks); a public
-DHT/swarm (prioritised after v1); model-weight distribution; an identity provider for the open
-internet.
+**Not in scope** (SR-14, SR-15; declined, not deferred): a VPN (no L3 tunnelling or subnet
+router); a cluster scheduler (no placement/HA); a POSIX-coherent distributed filesystem (no mmap,
+no cross-host locks); **a public DHT/swarm and any delegated discovery service** — discovery is
+the roster and explicit peering records only (2-R97 verdict: federations are explicit, precise,
+enumerable and accountable; the open swarm paradigm does not serve us); **external HTTP blob
+mirrors** (Blossom-style) and **DASL/IPFS CID export** (no second hash, no external
+content-addressing tie); **payment/settlement hooks** (x402-style); model-weight distribution; an
+identity provider for the open internet.
 
-**Open points** (records when they land): **MLS** (RFC 9420) for group-encrypted shares and
-untrusted storage nodes; **attenuable tokens** (UCAN/biscuit-like) for delegation; **namespace
-overlays** in dispatch; **public swarm** priorities; per-file selective sync patterns beyond
-`.ignore[]`; a self-hosted relay default. The `codex-net` (roster, pairing, transports,
-dispatch) and `codex-share` (manifests, blobs, modes) crates carry the implementation (§29.1);
-`codex-net` is ordered after M2.
+**Open points** (records when they land): **attenuable capability chains** (Meadowcap-inspired —
+deep research before any adoption); **MLS** (RFC 9420) for group-encrypted shares and untrusted
+storage nodes; **namespace overlays** in dispatch; content-defined chunking for share blocks;
+per-file selective sync patterns beyond `.ignore[]`; a self-hosted relay default; workspace-set
+policies (quota, history, retention). The `codex-net` (roster, pairing, transports, dispatch,
+DRISL payloads) and `codex-share` (manifests, blobs, blocks, modes, mirror, workspace sets) crates
+carry the implementation (§29.1); `codex-net` is ordered after M2.
+
+### 37.9 The network-resident home (SR-15)
+
+*Philosophy.* Selected parts of a host's home — configs, workspaces, notes, projects — are
+**network-lived**: declared as a **workspace set**, they co-reside on the network (replicated to
+the owner's other nodes and to mirror nodes) and are present on every member device as a local
+path through the mount view (§37.7). Setting up the network is the backup: nothing is exported,
+copied or synced by hand; a device that dies, is lost or is replaced is recovered by joining the
+network and attaching the set.
+
+- **A workspace set is a share** (`share.<name>.kind = "workspace"`, §37.6): `paths` on each
+  member host (`~/.config`, `~/work/app`, `~/notes`), `mode` (default `sync`), `visibility`
+  (normally `shared-with` — the owner's own nodes; never `public`), `mirrors` (the replicas),
+  `versioning`, `ignore[]`, and `require_replicas` (default **1** for a workspace set: a set with
+  no live replica is a policy violation surfaced by `codex home status` / `codex net status`, not
+  silently accepted).
+- **Attach and auto-assume.** `codex home attach <set>` on a member device mounts the set's paths
+  (FSKit / FUSE-T on macOS, fuse3 on Linux; §37.7) and pulls content from the nearest replica
+  (Merkle block delta, §37.6); `codex home status` lists sets, paths, replicas, lag, conflicts.
+  On a member host a declared path **is** the set's mount: the `~/.config/fish/config.fish` a tool
+  reads is the set's file, and edits flow through the share (conflict copies as usual).
+- **Recovery is the same verb.** A dead laptop changes nothing: the replicas hold the set. A new
+  host joins the network (a pairing token, §37.1) and attaches the set — same paths, same content,
+  verified by BLAKE3, history per policy. No restore archive, no manual copy, no restore mode.
+- **Implicit backup is a property.** A set is backed up because it lives on ≥1 mirror; `codex home
+  attach` refuses to report a set as "safe" with zero replicas; a replica verifies content by
+  block hashes and holds no write capability.
+- **Not a workspace set**: `~/.ssh` keys, keychains, browser profiles and anything the user marks
+  `private` — a set is `shared-with` the owner's nodes by default and there is no public
+  visibility (§37.6, §37.8).
 
 ## Annex A — Definitions (glossary)
 
@@ -10800,7 +10875,7 @@ is the real gate, the week is the estimate.
 | **M7.5** (v0.10) | Dev domain | dev/container registered; subdomain seeds (default + optional); OS baselines; dev.lang toolchain rows; dev.files views; dev.db default set; dev.lsp; extension families; intent/capability routing through dev.* | a first SQL query installs the dev.db default set; `dev.files.md."README.md".headings` resolves; `container.docker.ps` lists containers; `ext[data]` enables dev.data + dev.db; no model needed | 5 | R148–R160 |
 | **M8.0** (v0.11) | Knowledge seeds: type universe + catalogues | merged type record from IANA/mime-db/linguist + host sources; recognition cell; catalogue ingest for brew/nix/debian/arch/alpine; popularity + ranking; classification; Nix sweep + option knowledge; Nix counter-offer | `type."x.ts"` reports two candidates; a dupe-finder query returns ranked candidates with pros/cons; Homebrew catalogue answers without network after refresh; nix meta sweep job finishes in < 30 s; declining Nix leaves everything working | 5 | R161–R171 |
 | **M8.5** (v0.12) | Contract and top-down resolution | envelope + nodes + result chain; arbitration with leases; slot resolver with constraints; TUI ghost/popup; net.* cells | a contract with nested conditional/iterate/parallel runs and returns the chain; a blocked contract shows holder and lease; an ambiguous slot shows 2/5 candidates and Enter never accepts ghost; `/usr/bin` never offered; `net.listeners` marked partial unprivileged | 5 | R172–R185 |
-| **M9.0** (v0.13) | The codex network | `codex-net` (roster-as-CRDT, pairing modes, iroh + libp2p transports, op protocol, federation), `node` domain + auto-mount, capability catalog, peers as agents (grants, tokens, approval, audit), dispatch, `codex-share` (manifests, blobs, modes), FUSE/FSKit mount | a macOS + Linux pair forms a network by short code with no coordinator required and keeps working when the coordinator is offline; `node.<alias>.config` read and write through the remote gate (audit both sides; refusal is `E_GRANT_DENIED`); a dispatch edits the remote fish PATH; a share syncs two nodes with a conflict copy and a masked secret; two federated networks exchange one capability over the libp2p backend | 6 | SR-14 (§37) |
+| **M9.0** (v0.13) | The codex network | `codex-net` (roster-as-CRDT, pairing modes, iroh + libp2p transports, **DRISL op protocol + payloads (values / blobs / bundles)**, federation), `node` domain + auto-mount, capability catalog, peers as agents (grants, tokens, approval, audit), dispatch, `codex-share` (manifests, blobs, **Merkle block delta**, modes, **mirror role**), **workspace sets — the network-resident home** (`codex home attach`), FUSE/FSKit mount | a macOS + Linux pair forms a network by short code with no coordinator required and keeps working when the coordinator is offline; `node.<alias>.config` read and write through the remote gate (audit both sides; refusal is `E_GRANT_DENIED`); a dispatch edits the remote fish PATH; a bundle (dataset/tree) reaches a remote and runs there; a share syncs two nodes with a conflict copy and a masked secret; a laptop's workspace set lives on a server mirror and a fresh host joins and `codex home attach` restores the same paths verified; two federated networks exchange one capability over the libp2p backend | 7 | SR-14, SR-15 (§37) |
 | **M1.5** (v0.2, review round 1) | Language core | `codex-lang` parser + evaluator, `let`/`fn`/`if`/`for`/`match`, functions as nodes, `fn.user.*`, `codex run`, L0–L1 | a 20-line script sorts a listing by size, filters with a regex, writes a value through the gate; `fn.user.*` visible to recall | 3 | R31, R32, R34, R42 |
 | **M2.5** (v0.2) | Layers, components, context, switches | `@layers` + pair table, `comp.*` recipes, `ctx.*` (cwd/aliases/history), `@switches` derivation for the top 30 binaries | `comp.fish` reports its six surfaces on this machine; `shell.default@layers` names zsh and fish; `bin.rg(..., glob=…)` refuses a wrong type before spawn | 4 | R33, R35, R36, R37 |
 
@@ -10819,8 +10894,8 @@ seams: **Ring 1 (v1.0 Headless Kernel)** — graph, write gate, `codex-lang`, co
 journal, CLI/REPL, MCP (M0–M4, M1.5, M8.5); **Ring 2 (v1.1 Grounding & Intent)** — toolcards,
 `dev`/`container`/`net`, seeds/Nix, hybrid recall, NL→Contract; **Ring 3 (v1.2 Replaceable
 Workspace)** — TUI, PTY relay, micro-panes, themes/fonts/motion. No Ring 1/2 requirement depends on
-Ring 3. **Ring 4 (v1.3 The codex network, SR-14)** — M9.0: the `node` domain, `codex-net`,
-`codex-share`; it sits after the rings whose deliverables it consumes (write gate M1, language
+Ring 3. **Ring 4 (v1.3 The codex network, SR-14/SR-15)** — M9.0: the `node` domain, `codex-net`
+(DRISL payloads), `codex-share` (mirror role, workspace sets — the network-resident home); it sits after the rings whose deliverables it consumes (write gate M1, language
 M1.5, recall M2, grants/audit M4, `pkg` M5, service attachment M7.0, `dev`/`container` M7.5,
 contract/envelope M8.5) and nothing before it depends on a network. (Milestone table rows are
 ordered by ring in Annex D; the week totals are unchanged.)
