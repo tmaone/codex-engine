@@ -112,7 +112,7 @@ Everything else (CR-001/002/003/005/006) is closed (definition); R2B-001/R2B-002
 
 ## Flake watch
 
-- **`codex-index` `tests/index.rs::planted_secret_is_not_searchable_or_stored`** — one unexplained failure in the first T130 verification run (2026-12-30), never reproduced in 8 subsequent runs (3 consecutive full `cargo test --workspace` + 5 targeted); the panic message was not captured. If it recurs, capture the message before anything is changed (do not "fix" it blind).
+- **`codex-index` `tests/index.rs::planted_secret_is_not_searchable_or_stored`** — one unexplained failure in the first T130 verification run (2026-12-30), never reproduced in 8 subsequent runs (3 consecutive full `cargo test --workspace` + 5 targeted); the panic message was not captured. **Second observation** (T131 verification, same day): one `cargo test --workspace` run printed 2 `FAILED` lines (one failed test + its `test result: FAILED`), test name not captured; 4 further full workspace runs and 15 targeted `codex-index --test index` runs were green. If it recurs, capture the message before anything is changed (do not "fix" it blind).
 
 ## Side sprint (deferred)
 
