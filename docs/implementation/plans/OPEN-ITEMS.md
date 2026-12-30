@@ -114,6 +114,14 @@ Everything else (CR-001/002/003/005/006) is closed (definition); R2B-001/R2B-002
 
 - **`codex-index` `tests/index.rs::planted_secret_is_not_searchable_or_stored`** — root cause found on the third sighting: the test's teardown called `fs::remove_dir_all` while tantivy's background reader/writer threads still touched the directory (`panicked … cleanup: Os { code: 66, DirectoryNotEmpty }` at index.rs:285). Fixed in the test: `cleanup(&dir)` retries on a non-empty directory (40 × 25 ms) and the secret test drops `searcher`/`reader`/`index` first. 25 consecutive targeted runs + a full workspace run green after the fix.
 
+## Carried from M2.5 (M2.5-RESULTS.md)
+
+- **zsh/bash shell adapters** — M5 (the shell domain is fish-only today).
+- **Layer vocabulary breadth** — the implementation adds `base_file`, `xdg_config`, `system_config`, `flag`, `computed`, `convention` beyond §7.8's six (D271); the six stay the normative minimum.
+- **`ctx.loc` prompt state / TUI prompt wiring** — M5.5+; `codex context` is the CLI view.
+- **Switch tables** — top 30 binaries only; `rg`'s table is an authored seed help (no capture in the snapshot); a binary with no table keeps the untyped call path.
+- **`@help`** — first captured line only, not the full help body.
+
 ## Side sprint (deferred)
 
 - **Language-layer convergence** — see `SIDE-SPRINT-language-capture.md` (S1–S7: darwin capture, gentoo/nixos, upstream-only languages, package gaps, dev recapture, seed rebuild). Pending GPU/CPU headroom; VMs stopped.

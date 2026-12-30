@@ -92,7 +92,9 @@ Next: M2 discovery and the graph (Annex D M2); SR-13 nix reader lands there; cod
 | [ORD-133](ORD-133-T133-layers-pair-table-shell.md) | T133 — `@layers` facet + pair table + `shell.default@layers` | M2.5 | **done — verified** (development) | `26f008c` | `t_258186c3` ✓ |
 | [ORD-134](ORD-134-T134-comp-recipes-fish.md) | T134 — `comp.*` recipe records for fish (surfaces, `@component`) | M2.5 | **done — verified** (development) | `ce50173` | `t_44624146` ✓ |
 | [ORD-135](ORD-135-T135-ctx-session-context.md) | T135 — `ctx.*`: cwd, loc, prev, stack, aliases/imports, history; relative resolution | M2.5 | **done — verified** (development) | `ec2abd6` | `t_06ccd0e7` ✓ |
-| [ORD-136](ORD-136-T136-switches-typed-refusal-exit.md) | T136 — `@switches` derivation (top 30 binaries) + typed call refusal + `tests/M2.5-EXIT.md` | M2.5 | **dispatched → development** | — | `t_5fb686fa` |
+| [ORD-136](ORD-136-T136-switches-typed-refusal-exit.md) | T136 — `@switches` derivation (top 30 binaries) + typed call refusal + `tests/M2.5-EXIT.md` | M2.5 | **done — verified** (development) | `a021436` | `t_5fb686fa` ✓ |
+
+**M2.5 closed 2026-12-30** — research sign-off `M2.5-RESULTS.md`; records D271–D275 folded; 757 tests; exit checklist `tests/M2.5-EXIT.md`; R33, R35, R36, R37 closed; the C6/C7/C8/C10 layer is in. Next: M7.0 (ordered; ORD-137…141); M3 waits for the GPU (cards-full ~1,030 remaining).
 
 **M2.5 ordered 2026-12-30** (after M4); DoR `M2.5-DoR.md` (D1–D6); CPU-only, reads the captured `--help`/man corpus.
 
