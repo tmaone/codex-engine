@@ -195,7 +195,7 @@ pub(crate) fn tool_definitions() -> Vec<Tool> {
         .with_annotations(write_annotations("Mutate a cell", false)),
         Tool::new(
             "exec",
-            "Run an argv-only external binary with a grant (arrives in T130; returns E_UNSUPPORTED in T126).",
+            "Run an argv-only allowlisted binary (never a shell); returns captured stdout, stderr tail, status and timing.",
             schema(json!({
                 "type": "object",
                 "properties": {
@@ -210,16 +210,30 @@ pub(crate) fn tool_definitions() -> Vec<Tool> {
         .with_title("Run a granted binary")
         .with_raw_output_schema(object_schema(
             props([
-                ("exit_code", json!({"type": ["integer", "null"]})),
+                ("status", json!({"type": ["integer", "null"]})),
                 ("stdout", json!({"type": "string"})),
-                ("stderr", json!({"type": "string"})),
+                ("stderr_tail", json!({"type": "string"})),
+                ("binary", json!({"type": "string"})),
+                ("argv", json!({"type": "array", "items": {"type": "string"}})),
+                ("duration_ms", json!({"type": "integer"})),
+                ("ttlMs", json!({"type": "integer"})),
+                ("cacheScope", json!({"type": "string"})),
             ]),
-            &["exit_code", "stdout", "stderr"],
+            &[
+                "status",
+                "stdout",
+                "stderr_tail",
+                "binary",
+                "argv",
+                "duration_ms",
+                "ttlMs",
+                "cacheScope",
+            ],
         ))
         .with_annotations(write_annotations("Run a granted binary", true)),
         Tool::new(
             "status",
-            "Return bridge status: epoch, uptime, index metadata, semantic/model placeholders and queue depth.",
+            "Return bridge status: graph epoch, uptime, index metadata, null semantic/model state and queue depth.",
             schema(json!({"type": "object", "properties": {}})),
         )
         .with_title("Bridge status")
@@ -239,7 +253,7 @@ pub(crate) fn tool_definitions() -> Vec<Tool> {
         .with_annotations(read_annotations("Bridge status")),
         Tool::new(
             "jobs",
-            "Inspect background jobs (arrives in T130; returns E_UNSUPPORTED in T126).",
+            "List job nodes (op=list) or request a job run (op=run; E_UNSUPPORTED until M6).",
             schema(json!({
                 "type": "object",
                 "properties": {

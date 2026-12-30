@@ -172,8 +172,8 @@ fn write_false_hides_mutate_and_read_only_hides_mutate_and_exec() {
         "{reader_tools:?}"
     );
     assert!(
-        reader_tools.contains(&"exec".to_string()),
-        "exec is granted independently of write: {reader_tools:?}"
+        !reader_tools.contains(&"exec".to_string()),
+        "write = false removes exec too: {reader_tools:?}"
     );
     let mutate = reader_server.call_as(
         "mutate",
@@ -184,10 +184,10 @@ fn write_false_hides_mutate_and_read_only_hides_mutate_and_exec() {
     assert_eq!(code(&mutate), "E_GRANT_DENIED");
     let reader_exec_ok = reader_server.call_as(
         "exec",
-        &json!({"binary": "git", "argv": []}),
+        &json!({"binary": "git", "argv": ["--version"]}),
         Some(&reader_token),
     );
-    assert_eq!(code(&reader_exec_ok), "E_UNSUPPORTED");
+    assert_eq!(code(&reader_exec_ok), "E_GRANT_DENIED");
     let reader_exec_denied = reader_server.call_as(
         "exec",
         &json!({"binary": "rm", "argv": []}),
@@ -217,10 +217,11 @@ fn write_false_hides_mutate_and_read_only_hides_mutate_and_exec() {
     assert_eq!(code(&unsupported), "E_NEEDS_CONFIRM");
     let exec_ok = writer_server.call_as(
         "exec",
-        &json!({"binary": "git", "argv": []}),
+        &json!({"binary": "git", "argv": ["--version"]}),
         Some(&writer_token),
     );
-    assert_eq!(code(&exec_ok), "E_UNSUPPORTED");
+    assert!(!exec_ok.is_error, "error: {}", exec_ok.text);
+    assert_eq!(exec_ok.structured["status"], json!(0));
     let exec_denied = writer_server.call_as(
         "exec",
         &json!({"binary": "rm", "argv": []}),

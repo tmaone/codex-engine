@@ -576,7 +576,7 @@ fn hex_nibble(byte: u8) -> Option<u8> {
     }
 }
 
-fn parse_byte_size(text: &str) -> Option<u64> {
+pub(crate) fn parse_byte_size(text: &str) -> Option<u64> {
     let trimmed = text.trim();
     let split = trimmed
         .find(|character: char| !character.is_ascii_digit())
@@ -584,7 +584,7 @@ fn parse_byte_size(text: &str) -> Option<u64> {
     let number: u64 = trimmed[..split].parse().ok()?;
     let unit = trimmed[split..].trim().to_ascii_uppercase();
     let multiplier = match unit.as_str() {
-        "" | "B" => 1,
+        "" | "B" | "BYTE" | "BYTES" => 1,
         "KB" | "K" => 1024,
         "MB" | "M" => 1024 * 1024,
         "GB" | "G" => 1024 * 1024 * 1024,

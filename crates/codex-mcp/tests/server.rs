@@ -342,15 +342,19 @@ fn status_shape_reports_index_metadata_and_placeholders() {
 fn unimplemented_tools_return_unsupported_with_wording() {
     let (_dir, home) = fish_fixture();
     let server = server_for(&home);
-    for (name, wording) in [
-        ("exec", "exec arrives in T130"),
-        ("jobs", "jobs arrives in T130"),
-    ] {
-        let result = server.call(name, &json!({}));
-        assert!(result.is_error, "{name}");
-        assert_eq!(result.structured["code"], json!("E_UNSUPPORTED"));
-        assert_eq!(result.structured["message"], json!(wording));
-    }
+    let exec_validation = server.call("exec", &json!({}));
+    assert!(exec_validation.is_error);
+    assert_eq!(exec_validation.structured["code"], json!("E_VALIDATION"));
+    let jobs_run = server.call("jobs", &json!({"op": "run"}));
+    assert!(jobs_run.is_error);
+    assert_eq!(jobs_run.structured["code"], json!("E_UNSUPPORTED"));
+    assert_eq!(
+        jobs_run.structured["message"],
+        json!("jobs run arrives in M6")
+    );
+    let jobs_list = server.call("jobs", &json!({}));
+    assert!(!jobs_list.is_error, "error: {}", jobs_list.text);
+    assert_eq!(jobs_list.structured["jobs"], json!([]));
     let mutate_validation = server.call("mutate", &json!({}));
     assert!(mutate_validation.is_error);
     assert_eq!(mutate_validation.structured["code"], json!("E_VALIDATION"));

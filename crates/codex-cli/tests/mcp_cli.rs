@@ -336,7 +336,7 @@ fn stdio_unsupported_tool_call_is_a_tool_error() {
         &[token_request(
             4,
             "tools/call",
-            json!({"name": "jobs", "arguments": {}}),
+            json!({"name": "jobs", "arguments": {"op": "run"}}),
             Some(&token),
             None,
         )],
@@ -355,7 +355,7 @@ fn stdio_unsupported_tool_call_is_a_tool_error() {
     );
     assert_eq!(
         response["result"]["structuredContent"]["message"],
-        json!("jobs arrives in T130")
+        json!("jobs run arrives in M6")
     );
 }
 
@@ -498,4 +498,54 @@ fn stdio_mutate_dry_run_token_commit_and_audit_verify() {
         String::from_utf8_lossy(&verify.stderr)
     );
     assert_eq!(String::from_utf8_lossy(&verify.stdout).trim(), "ok");
+}
+
+#[test]
+fn stdio_exec_runs_allowlisted_absolute_binary_and_audits() {
+    let fixture = Fixture::new();
+    let token = fixture.install_agent("hermes", &[&fixture.fish_dir], true, &["/bin/echo"]);
+    let output = run_lines(
+        &fixture,
+        &["mcp"],
+        &[token_request(
+            8,
+            "tools/call",
+            json!({"name": "exec", "arguments": {
+                "binary": "/bin/echo", "argv": ["hello", "world"]
+            }}),
+            Some(&token),
+            None,
+        )],
+    );
+    assert!(
+        output.status.success(),
+        "stderr: {}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    let responses = lines_of(&output);
+    let response = responses.first().expect("exec response");
+    assert_eq!(response["result"]["isError"], json!(false));
+    let structured = &response["result"]["structuredContent"];
+    assert_eq!(structured["status"], json!(0));
+    assert_eq!(structured["stdout"], json!("hello world\n"));
+    assert_eq!(structured["binary"], json!("/bin/echo"));
+    assert_eq!(structured["argv"], json!(["hello", "world"]));
+    assert_eq!(structured["ttlMs"], json!(0));
+    assert_eq!(structured["cacheScope"], json!("private"));
+    assert!(
+        response["result"]["content"][0]["text"]
+            .as_str()
+            .unwrap_or("")
+            .contains("hello world")
+    );
+
+    let verify = fixture
+        .command(&["audit", "--verify"])
+        .output()
+        .expect("audit verify");
+    assert!(
+        verify.status.success(),
+        "stderr: {}",
+        String::from_utf8_lossy(&verify.stderr)
+    );
 }

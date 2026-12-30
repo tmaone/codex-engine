@@ -252,7 +252,7 @@ impl Server {
     pub fn tools_for(&self, identity: &Identity) -> Vec<Tool> {
         let read_only = self.options.read_only;
         let write_ok = identity.write_granted();
-        let exec_ok = identity.exec_granted();
+        let exec_ok = write_ok && identity.exec_granted();
         tool_definitions()
             .into_iter()
             .filter(|tool| {
@@ -417,15 +417,28 @@ impl Server {
             }
         }
         if name == "exec" {
+            let binary = arguments
+                .get("binary")
+                .and_then(Value::as_str)
+                .unwrap_or("<missing>");
+            let file = identity.config_hint.display();
             if self.options.read_only {
                 return Err(self.read_only_error(identity, "exec"));
             }
-            if !identity.exec_granted() {
-                return Err(self.denied(identity, "exec access is not granted"));
+            if !identity.write_granted() {
+                return Err(self.denied(
+                    identity,
+                    &format!(
+                        "exec access is not granted (write = false) for binary `{binary}`; grant file `{file}`"
+                    ),
+                ));
             }
-        }
-        if name == "exec" && identity.operator {
-            return Err(ToolError::unsupported("exec arrives in T130"));
+            if !identity.exec_granted() {
+                return Err(self.denied(
+                    identity,
+                    &format!("binary `{binary}` is not in exec.allow in `{file}`"),
+                ));
+            }
         }
         let args = arguments
             .as_object()
@@ -437,7 +450,7 @@ impl Server {
             "status" => self.call_status(),
             "mutate" => self.call_mutate(args, identity),
             "exec" => self.call_exec(args, identity),
-            "jobs" => Err(ToolError::unsupported("jobs arrives in T130")),
+            "jobs" => self.call_jobs(args),
             other => Err(ToolError::unsupported(format!("unknown tool `{other}`"))),
         }
     }
@@ -526,11 +539,70 @@ impl Server {
         args: &Map<String, Value>,
         identity: &Identity,
     ) -> Result<ToolResult, ToolError> {
-        let binary = required_str(args, "binary")?;
-        if !identity.exec_allows(binary) {
-            return Err(self.denied(identity, &format!("binary `{binary}` is not in exec.allow")));
+        crate::exec::execute(&self.session, identity, args)
+    }
+
+    fn call_jobs(&self, args: &Map<String, Value>) -> Result<ToolResult, ToolError> {
+        let op = match args.get("op") {
+            None | Some(Value::Null) => "list",
+            Some(Value::String(text)) => text.as_str(),
+            Some(_) => return Err(ToolError::validation("argument `op` must be a string")),
+        };
+        match op {
+            "list" => {
+                if let Some(value) = args.get("name")
+                    && !value.is_null()
+                    && !value.is_string()
+                {
+                    return Err(ToolError::validation("argument `name` must be a string"));
+                }
+                let path = codex_proto::CellPath {
+                    root: "jobs".to_string(),
+                    segments: Vec::new(),
+                };
+                let children = match self.session.graph().children(&path) {
+                    Ok(children) => children,
+                    Err(error)
+                        if matches!(
+                            error.code(),
+                            ErrorCode::UnknownDomain | ErrorCode::NotMounted
+                        ) =>
+                    {
+                        Vec::new()
+                    }
+                    Err(error) => return Err(ToolError::from_codex(error)),
+                };
+                let jobs: Vec<Value> = children
+                    .iter()
+                    .map(|child| {
+                        let name = child
+                            .path
+                            .segments
+                            .last()
+                            .map(|segment| match &segment.kind {
+                                codex_proto::SegmentKind::Key(key) => key.clone(),
+                                _ => child.path.to_string(),
+                            })
+                            .unwrap_or_else(|| child.path.to_string());
+                        json!({
+                            "name": name,
+                            "schedule": Value::Null,
+                            "last_run": Value::Null,
+                        })
+                    })
+                    .collect();
+                let structured = json!({"jobs": jobs});
+                let mut text = format!("jobs: {}\n", children.len());
+                for child in &children {
+                    text.push_str(&format!("- {}\n", child.path));
+                }
+                Ok(ToolResult::ok(structured, text))
+            }
+            "run" => Err(ToolError::unsupported("jobs run arrives in M6")),
+            other => Err(ToolError::validation(format!(
+                "unknown jobs op `{other}`: expected list or run"
+            ))),
         }
-        Err(ToolError::unsupported("exec arrives in T130"))
     }
 
     fn cell_value(&self, cell: &Cell, facets: &[String], depth: u32) -> Result<Value, ToolError> {

@@ -13,6 +13,7 @@
 mod agents;
 pub mod audit;
 mod config;
+mod exec;
 mod fn_resolver;
 mod mutate;
 mod pagination;
