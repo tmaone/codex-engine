@@ -91,8 +91,8 @@ Next: M2 discovery and the graph (Annex D M2); SR-13 nix reader lands there; cod
 |---|---|---|---|---|---|
 | [ORD-133](ORD-133-T133-layers-pair-table-shell.md) | T133 — `@layers` facet + pair table + `shell.default@layers` | M2.5 | **done — verified** (development) | `26f008c` | `t_258186c3` ✓ |
 | [ORD-134](ORD-134-T134-comp-recipes-fish.md) | T134 — `comp.*` recipe records for fish (surfaces, `@component`) | M2.5 | **done — verified** (development) | `ce50173` | `t_44624146` ✓ |
-| [ORD-135](ORD-135-T135-ctx-session-context.md) | T135 — `ctx.*`: cwd, loc, prev, stack, aliases/imports, history; relative resolution | M2.5 | **dispatched → development** | — | `t_06ccd0e7` |
-| ORD-136 | T136 — `@switches` derivation (top 30 binaries) + typed call refusal + exit doc | M2.5 | queued | — | `t_5fb686fa` |
+| [ORD-135](ORD-135-T135-ctx-session-context.md) | T135 — `ctx.*`: cwd, loc, prev, stack, aliases/imports, history; relative resolution | M2.5 | **done — verified** (development) | `ec2abd6` | `t_06ccd0e7` ✓ |
+| [ORD-136](ORD-136-T136-switches-typed-refusal-exit.md) | T136 — `@switches` derivation (top 30 binaries) + typed call refusal + `tests/M2.5-EXIT.md` | M2.5 | **dispatched → development** | — | `t_5fb686fa` |
 
 **M2.5 ordered 2026-12-30** (after M4); DoR `M2.5-DoR.md` (D1–D6); CPU-only, reads the captured `--help`/man corpus.
 
