@@ -165,4 +165,12 @@ DoR written 2026-12-30 (D1–D7, T142–T146). **Dispatch held**: needs the GPU 
 
 | order | title | milestone | status | commit | kanban |
 |---|---|---|---|---|---|
-| [ORD-153](ORD-153-T157-m67-toolchains-grounding.md) | T157 — toolchain model + id + lock, baselines + extension families, capability providers, grounding pipeline (man/help/completions → tool card with per-field confidence), learning layer, artifact registry + gc | M6.7 | **dispatched → development** | — | `t_5b5a7b59` |
+| [ORD-153](ORD-153-T157-m67-toolchains-grounding.md) | T157 — toolchain model + id + lock, baselines + extension families, capability providers, grounding pipeline (man/help/completions → tool card with per-field confidence), learning layer, artifact registry + gc | M6.7 | **done — verified** (development) | `55b6f74` | `t_5b5a7b59` ✓ |
+
+**M6.7 closed 2026-12-30** — `M6.7-RESULTS.md` (D291); 952 tests; `tests/M6.7-EXIT.md`. Carried: `@providers` on `toolchain.<id>@capabilities`, nix/brew ensure only, man `.TP`/`.IP`, on-demand system probe, ext licences unknown.
+
+## M7.5 — Dev domain (v0.10)
+
+| order | title | milestone | status | commit | kanban |
+|---|---|---|---|---|---|
+| [ORD-154](ORD-154-T158-m75-dev-domain.md) | T158 — `dev` subdomains + toolset trees, OS baselines, `dev.lang` toolchain rows, `dev.files` views, `dev.db` default set, `dev.lsp`, `dev.edit` user/agent, `container` root domain, intent/capability routing through `dev.*` | M7.5 | **dispatched → development** | — | `{{KANBAN}}` |
