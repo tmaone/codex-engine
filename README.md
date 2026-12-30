@@ -71,6 +71,7 @@ M2 adds the lexical + fuzzy discovery surface (see [`benches/M2.md`](benches/M2.
 codex index rebuild [--json]        # build the index under $CODEX_CACHE_DIR/index
 codex index status [--json]         # show the index metadata
 codex recall <query> [--json] [--limit N] [--route auto|fuzzy|lexical]
+codex switches derive|list [--json]  # derive/list @switches tables (M2.5)
 ```
 
 `recall` prints §25.1 cards (or the table); `--route semantic` is not enabled in M2 and

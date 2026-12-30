@@ -10,7 +10,7 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs::Metadata;
 use std::path::PathBuf;
-use std::sync::OnceLock;
+use std::sync::{Arc, OnceLock};
 use std::time::UNIX_EPOCH;
 
 use codex_proto::{
@@ -18,15 +18,18 @@ use codex_proto::{
 };
 
 use crate::resolver::{Resolver, child_path, nearby, not_computed_in_m0, optional_null};
+use crate::switches::{BinSwitchTable, SwitchStore, switch_leaf_cell, switches_container_cell};
 
 /// The directories §7.5 adds to the `$PATH` scan beside the `$PATH` entries themselves.
 const EXTRA_DIRS: [&str; 2] = ["/opt/homebrew/bin", "/usr/local/bin"];
 
-/// The `bin` domain resolver: the `$PATH` executable index.
+/// The `bin` domain resolver: the `$PATH` executable index, plus the `@switches`/`@help`
+/// derivation hook when a [`SwitchStore`] is attached (T136).
 #[derive(Debug, Clone)]
 pub struct BinResolver {
     dirs: Vec<PathBuf>,
     index: OnceLock<BTreeMap<String, PathBuf>>,
+    switches: Option<Arc<SwitchStore>>,
 }
 
 impl BinResolver {
@@ -36,7 +39,22 @@ impl BinResolver {
         Self {
             dirs: dedupe_dirs(&dirs),
             index: OnceLock::new(),
+            switches: None,
         }
+    }
+
+    /// Attach the derived switch store (§8.6 `bin.<name>.switches`, `@switches`, `@help`).
+    pub fn with_switches(mut self, store: SwitchStore) -> Self {
+        self.switches = Some(Arc::new(store));
+        self
+    }
+
+    /// The derived switch table for `name`, when the store has one and the command is indexed.
+    pub fn switch_table(&self, name: &str) -> Option<BinSwitchTable> {
+        if !self.index().contains_key(name) {
+            return None;
+        }
+        self.switches.as_ref()?.table(name)
     }
 
     fn index(&self) -> &BTreeMap<String, PathBuf> {
@@ -175,6 +193,58 @@ impl Resolver for BinResolver {
             }
         };
         if path.segments.len() > 1 {
+            if let Some(SegmentKind::Key(sub)) = path.segments.get(1).map(|segment| &segment.kind)
+                && sub == "switches"
+            {
+                let index = self.index();
+                if !index.contains_key(name) {
+                    return Err(CodexError::NotFound {
+                        path: path.to_string(),
+                        candidates: nearby(name, index.keys().map(String::as_str)),
+                    });
+                }
+                let Some(table) = self.switch_table(name) else {
+                    if path.segments.last().is_some_and(|segment| segment.optional) {
+                        return Ok(optional_null(
+                            path,
+                            &format!("no derived switch table for `{name}`"),
+                        ));
+                    }
+                    return Err(CodexError::NotFound {
+                        path: path.to_string(),
+                        candidates: Vec::new(),
+                    });
+                };
+                match path.segments.len() {
+                    2 => return Ok(switches_container_cell(path, &table)),
+                    3 => {
+                        if let Some(segment) = path.segments.get(2)
+                            && let SegmentKind::Key(key) = &segment.kind
+                        {
+                            if let Some(record) = table.lookup(key) {
+                                return Ok(switch_leaf_cell(path, record));
+                            }
+                            let candidates: Vec<String> =
+                                table.switches.iter().map(|record| record.key()).collect();
+                            if segment.optional {
+                                return Ok(optional_null(
+                                    path,
+                                    &format!("no switch `{key}` in `{name}`"),
+                                ));
+                            }
+                            return Err(CodexError::NotFound {
+                                path: path.to_string(),
+                                candidates: nearby(key, candidates.iter().map(String::as_str)),
+                            });
+                        }
+                    }
+                    _ => {}
+                }
+                return Err(CodexError::NotFound {
+                    path: path.to_string(),
+                    candidates: Vec::new(),
+                });
+            }
             if path.segments.iter().any(|segment| segment.optional) {
                 return Ok(optional_null(path, &format!("`{name}` has no children")));
             }
@@ -204,6 +274,31 @@ impl Resolver for BinResolver {
 
     fn children(&self, path: &CellPath) -> Result<Vec<Cell>, CodexError> {
         if !path.is_root() {
+            if let Some(SegmentKind::Key(name)) = path.segments.first().map(|s| &s.kind)
+                && let Some(table) = self.switch_table(name)
+            {
+                if path.segments.len() == 1 {
+                    let child = child_path(path, "switches");
+                    return Ok(vec![switches_container_cell(&child, &table)]);
+                }
+                if path.segments.len() == 2
+                    && matches!(
+                        path.segments.get(1).map(|s| &s.kind),
+                        Some(SegmentKind::Key(sub)) if sub == "switches"
+                    )
+                {
+                    let mut cells: Vec<Cell> = table
+                        .switches
+                        .iter()
+                        .map(|record| {
+                            let child = child_path(path, &record.key());
+                            switch_leaf_cell(&child, record)
+                        })
+                        .collect();
+                    cells.sort_by_key(|cell| cell.path.to_string());
+                    return Ok(cells);
+                }
+            }
             return self.resolve(path).map(|_| Vec::new());
         }
         let index = self.index();
@@ -243,6 +338,37 @@ impl Resolver for BinResolver {
                             ),
                         }
                     }
+                }
+                Facet::Switches | Facet::SwitchesOrigin | Facet::SwitchesConf | Facet::Help
+                    if cell.kind == Some(CellKind::Binary) =>
+                {
+                    let name = match cell.path.segments.first().map(|segment| &segment.kind) {
+                        Some(SegmentKind::Key(name)) => name.clone(),
+                        _ => continue,
+                    };
+                    if let Some(table) = self.switch_table(&name) {
+                        match facet {
+                            Facet::Switches => {
+                                cell.set_facet(Facet::Switches, table.switches_value())
+                            }
+                            Facet::SwitchesOrigin => {
+                                cell.set_facet(Facet::SwitchesOrigin, DataValue::Str(table.origin));
+                            }
+                            Facet::SwitchesConf => cell
+                                .set_facet(Facet::SwitchesConf, DataValue::Str(table.confidence)),
+                            Facet::Help => cell.set_facet(Facet::Help, DataValue::Str(table.help)),
+                            _ => {}
+                        }
+                        continue;
+                    }
+                    let reason = if self.switches.is_none() {
+                        NullReason::unavailable("no switch store is attached to the bin resolver")
+                    } else {
+                        NullReason::unavailable(&format!(
+                            "no derived switch table for `{name}` (not in the top-30 list)"
+                        ))
+                    };
+                    cell.set_null_facet(facet, reason);
                 }
                 Facet::Value
                 | Facet::Kind

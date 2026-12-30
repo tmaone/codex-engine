@@ -21,12 +21,14 @@ use std::process::{Command, Stdio};
 use std::rc::Rc;
 
 use codex_lang::{
-    AssignOp, Ctx, EvalError, EvalErrorCode, EvalValue, ExternalOutput, Host, WriteOutcome,
-    evaluate_program, parse,
+    AssignOp, Ctx, EvalError, EvalErrorCode, EvalValue, ExternalOutput, Host, SwitchSpec,
+    SwitchTable, SwitchType, WriteOutcome, evaluate_program, parse,
 };
 use codex_proto::{CodexError, DataValue, ErrorCode, ErrorPayload};
 use codex_write::{FileMeta, Op, RefusalRequest, Refusals, StateDir, render_plan};
 use serde_json::Value as JsonValue;
+
+use codex_graph::{SwitchStore, SwitchValueType as GraphSwitchType};
 
 /// Stdout capture cap (bytes): 8 MiB → `E_TOO_LARGE` (T115 decision).
 pub(crate) const STDOUT_CAP: usize = 8 * 1024 * 1024;
@@ -40,6 +42,7 @@ struct CliHost {
     stdout_cap: usize,
     stderr_cap: usize,
     plans: Plans,
+    switch_store: Option<SwitchStore>,
 }
 
 impl CliHost {
@@ -49,6 +52,7 @@ impl CliHost {
             stdout_cap: STDOUT_CAP,
             stderr_cap: STDERR_CAP,
             plans,
+            switch_store: Some(SwitchStore::discover()),
         }
     }
 
@@ -59,11 +63,24 @@ impl CliHost {
             stdout_cap,
             stderr_cap,
             plans,
+            switch_store: None,
         }
     }
 
     fn plan(&self, line: String) {
         self.plans.borrow_mut().push(line);
+    }
+}
+
+fn convert_switch_type(value_type: GraphSwitchType) -> SwitchType {
+    match value_type {
+        GraphSwitchType::Bool => SwitchType::Bool,
+        GraphSwitchType::Int => SwitchType::Int,
+        GraphSwitchType::Path => SwitchType::Path,
+        GraphSwitchType::Glob => SwitchType::Glob,
+        GraphSwitchType::Regex => SwitchType::Regex,
+        GraphSwitchType::Enum { values } => SwitchType::Enum { values },
+        GraphSwitchType::Any => SwitchType::Any,
     }
 }
 
@@ -228,6 +245,26 @@ fn read_stderr_tail<R: Read>(mut reader: R, cap: usize) -> Vec<u8> {
 }
 
 impl Host for CliHost {
+    fn switch_table(&self, bin: &str) -> Option<SwitchTable> {
+        let table = self.switch_store.as_ref()?.table(bin)?;
+        Some(SwitchTable {
+            bin: table.bin,
+            switches: table
+                .switches
+                .into_iter()
+                .map(|record| SwitchSpec {
+                    long: record.long,
+                    short: record.short,
+                    takes_value: record.takes_value,
+                    value_type: convert_switch_type(record.value_type),
+                    metavar: record.metavar,
+                    help: record.help,
+                    negatable: record.negatable,
+                })
+                .collect(),
+        })
+    }
+
     fn run_external(
         &mut self,
         bin: &str,

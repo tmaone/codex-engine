@@ -62,6 +62,7 @@ pub mod layers;
 pub mod mount;
 pub mod resolver;
 pub mod shell;
+pub mod switches;
 
 pub use bin::BinResolver;
 pub use comp::{
@@ -84,3 +85,8 @@ pub use layers::{
 pub use mount::Mount;
 pub use resolver::Resolver;
 pub use shell::ShellResolver;
+pub use switches::{
+    BinSwitchTable, CACHE_ENV_NAME, CORPUS_ENV_NAMES, MACOS_SNAPSHOT, RG_SEED_HELP,
+    SWITCH_SCHEMA_VERSION, SwitchRecord, SwitchStore, SwitchValueType, SwitchesIndex, TOP_30,
+    infer_value_type, normalize_switch_name, parse_help_text, parse_man_text,
+};

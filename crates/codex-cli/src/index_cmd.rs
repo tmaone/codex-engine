@@ -109,6 +109,80 @@ pub(crate) fn run_status(json: bool) -> Result<String, CodexError> {
     ))
 }
 
+/// Run `codex switches derive [--limit N] [--json]` (T136; §8.6).
+pub(crate) fn run_switches_derive(limit: usize, json: bool) -> Result<String, CodexError> {
+    let store = codex_graph::SwitchStore::discover();
+    let index = store.derive_and_cache(Some(limit))?;
+    if json {
+        let mut out = serde_json::to_string(&index).map_err(|error| {
+            CodexError::Coded(ErrorPayload::new(
+                ErrorCode::Validation,
+                format!("cannot serialise the switches index: {error}"),
+            ))
+        })?;
+        out.push('\n');
+        return Ok(out);
+    }
+    let mut out = format!(
+        "derived {} of {} top binaries ({} effective) → {}\n",
+        index.bins.len(),
+        index.top.len(),
+        index.effective.len(),
+        store
+            .cache_path()
+            .map(|path| path.display().to_string())
+            .unwrap_or_else(|| "(no cache dir)".to_string())
+    );
+    if let Some(reason) = &index.reason {
+        out.push_str(&format!("reason: {reason}\n"));
+    }
+    out.push_str(&format!("effective: {}\n", index.effective.join(" ")));
+    if !index.missing.is_empty() {
+        out.push_str("skipped:\n");
+        for (name, why) in &index.missing {
+            out.push_str(&format!("  {name}: {why}\n"));
+        }
+    }
+    Ok(out)
+}
+
+/// Run `codex switches list [--json]`: the recorded top list and effective set.
+pub(crate) fn run_switches_list(json: bool) -> Result<String, CodexError> {
+    let store = codex_graph::SwitchStore::discover();
+    let index = store.load_or_derive()?;
+    if json {
+        let mut out = serde_json::to_string(&index).map_err(|error| {
+            CodexError::Coded(ErrorPayload::new(
+                ErrorCode::Validation,
+                format!("cannot serialise the switches index: {error}"),
+            ))
+        })?;
+        out.push('\n');
+        return Ok(out);
+    }
+    let mut out = format!(
+        "top ({}) = {}\neffective ({}) = {}\n",
+        index.top.len(),
+        index.top.join(" "),
+        index.effective.len(),
+        index.effective.join(" ")
+    );
+    for name in &index.effective {
+        if let Some(table) = index.table(name) {
+            out.push_str(&format!(
+                "  bin.{name}: {} switches ({} — {})\n",
+                table.switches.len(),
+                table.origin,
+                table.help
+            ));
+        }
+    }
+    if let Some(reason) = &index.reason {
+        out.push_str(&format!("reason: {reason}\n"));
+    }
+    Ok(out)
+}
+
 fn collect_host_nodes() -> Vec<IndexNode> {
     let mut nodes: Vec<IndexNode> = Vec::new();
 

@@ -35,7 +35,7 @@ use crate::budget::{BudgetMeter, ENV_BINDING_BYTES, EvalBudget};
 use crate::fn_store::{
     FnDiagnostic, FnEntry, FnNode, FnRegistry, config_home_from_env, export_def, reserved_root,
 };
-use crate::host::{ExternalOutput, Host};
+use crate::host::{ExternalOutput, Host, SwitchSpec, SwitchType};
 use crate::semantics::{self, Scope};
 use crate::value::{EvalError, EvalErrorCode, EvalMap, EvalValue};
 
@@ -1845,7 +1845,7 @@ fn eval_external_command(
     ctx: &mut Ctx,
     mode: ExternalMode,
 ) -> Result<EvalValue, EvalValue> {
-    let argv = eval_external_args(args, ctx)?;
+    let argv = eval_external_args(bin, args, ctx)?;
     run_external_command(bin, argv, stdin, span, ctx, mode)
 }
 
@@ -1859,8 +1859,9 @@ fn eval_external_stream(
     eval_external_command(bin, args, stdin, span, ctx, ExternalMode::Stream)
 }
 
-fn eval_external_args(args: &[Arg], ctx: &mut Ctx) -> Result<Vec<String>, EvalValue> {
+fn eval_external_args(bin: &str, args: &[Arg], ctx: &mut Ctx) -> Result<Vec<String>, EvalValue> {
     let mut out = Vec::new();
+    let mut named: Vec<(String, EvalValue, Span)> = Vec::new();
     for arg in args {
         match &arg.kind {
             ArgKind::Expr(expr) => {
@@ -1871,16 +1872,151 @@ fn eval_external_args(args: &[Arg], ctx: &mut Ctx) -> Result<Vec<String>, EvalVa
                 ctx.charge(flag.len().saturating_add(24), arg.span)?;
                 out.push(flag.clone());
             }
-            ArgKind::Named { name, .. } => {
-                return Err(error(
-                    EvalErrorCode::Type,
-                    format!("external commands do not accept named argument `{name}`"),
-                    arg.span,
-                ));
+            ArgKind::Named { name, value } => {
+                let evaluated = eval_expr(value, ctx)?;
+                named.push((name.clone(), evaluated, arg.span));
             }
         }
     }
+    if named.is_empty() {
+        return Ok(out);
+    }
+    let table = ctx.host.as_ref().and_then(|host| host.switch_table(bin));
+    let Some(table) = table else {
+        // Behaviour unchanged for a binary with no derived table: named arguments are refused
+        // with the pre-T136 E_TYPE, and nothing is spawned.
+        let (name, _, arg_span) = &named[0];
+        return Err(error(
+            EvalErrorCode::Type,
+            format!("external commands do not accept named argument `{name}`"),
+            *arg_span,
+        ));
+    };
+    for (name, value, arg_span) in named {
+        let Some(spec) = table.lookup(&name) else {
+            let spelling = name.trim_start_matches('-');
+            return Err(error(
+                EvalErrorCode::Validation,
+                format!("bin.`{bin}` has no switch `{name}` (unknown long switch `--{spelling}`)"),
+                arg_span,
+            ));
+        };
+        let pieces = validate_switch_argument(bin, spec, &value, arg_span)?;
+        out.extend(pieces);
+    }
     Ok(out)
+}
+
+fn validate_switch_argument(
+    bin: &str,
+    spec: &SwitchSpec,
+    value: &EvalValue,
+    span: Span,
+) -> Result<Vec<String>, EvalValue> {
+    let expected = spec.value_type.label();
+    let flag = long_flag(spec);
+    let type_error = |got: &str| {
+        error(
+            EvalErrorCode::Type,
+            format!(
+                "bin.`{bin}`: switch `{}` expects {expected}, got {got}",
+                spec.display_name()
+            ),
+            span,
+        )
+    };
+    match &spec.value_type {
+        SwitchType::Bool => {
+            let EvalValue::Bool(flag_value) = value else {
+                return Err(type_error(value.type_name()));
+            };
+            if spec.takes_value {
+                Ok(vec![format!("{flag}={flag_value}")])
+            } else if *flag_value {
+                Ok(vec![flag])
+            } else if spec.negatable {
+                let name = spec.display_name();
+                Ok(vec![format!("--no-{name}")])
+            } else {
+                Ok(Vec::new())
+            }
+        }
+        SwitchType::Int => match value {
+            EvalValue::Int(number) => Ok(value_argument(spec, &flag, &number.to_string())),
+            other => Err(type_error(other.type_name())),
+        },
+        SwitchType::Path => match value {
+            EvalValue::Str(text) => Ok(value_argument(spec, &flag, text)),
+            EvalValue::CellPath(path) => Ok(value_argument(spec, &flag, path)),
+            other => Err(type_error(other.type_name())),
+        },
+        SwitchType::Glob => match value {
+            EvalValue::Str(text) => Ok(value_argument(spec, &flag, text)),
+            EvalValue::CellPath(path) => Ok(value_argument(spec, &flag, path)),
+            EvalValue::Opaque(raw) => {
+                let text = raw.strip_prefix("glob:").unwrap_or(raw);
+                Ok(value_argument(spec, &flag, text))
+            }
+            other => Err(type_error(other.type_name())),
+        },
+        SwitchType::Regex => match value {
+            EvalValue::Str(text) => Ok(value_argument(spec, &flag, text)),
+            EvalValue::CellPath(path) => Ok(value_argument(spec, &flag, path)),
+            EvalValue::Regex(regex) => {
+                let text = if regex.flags.is_empty() {
+                    regex.pattern.clone()
+                } else {
+                    format!("(?{}){}", regex.flags, regex.pattern)
+                };
+                Ok(value_argument(spec, &flag, &text))
+            }
+            other => Err(type_error(other.type_name())),
+        },
+        SwitchType::Enum { values } => match value {
+            EvalValue::Str(text) if values.iter().any(|allowed| allowed == text) => {
+                Ok(value_argument(spec, &flag, text))
+            }
+            EvalValue::Str(text) => Err(error(
+                EvalErrorCode::Type,
+                format!(
+                    "bin.`{bin}`: switch `{}` expects {expected}, got `{text}`",
+                    spec.display_name()
+                ),
+                span,
+            )),
+            other => Err(type_error(other.type_name())),
+        },
+        SwitchType::Any => {
+            let text = switch_value_text(value);
+            Ok(value_argument(spec, &flag, &text))
+        }
+    }
+}
+
+fn value_argument(spec: &SwitchSpec, flag: &str, text: &str) -> Vec<String> {
+    if spec.takes_value {
+        vec![format!("{flag}={text}")]
+    } else {
+        vec![flag.to_string(), text.to_string()]
+    }
+}
+
+fn long_flag(spec: &SwitchSpec) -> String {
+    if spec.long.starts_with('-') {
+        spec.long.clone()
+    } else {
+        format!("--{}", spec.long)
+    }
+}
+
+fn switch_value_text(value: &EvalValue) -> String {
+    match value {
+        EvalValue::Str(text) => text.clone(),
+        EvalValue::CellPath(path) => path.clone(),
+        EvalValue::Opaque(raw) => raw.strip_prefix("glob:").unwrap_or(raw).to_string(),
+        EvalValue::Null => "null".to_string(),
+        other => other.to_text(),
+    }
 }
 
 fn argv_from_values(values: Vec<EvalValue>, span: Span) -> Result<Vec<String>, EvalValue> {

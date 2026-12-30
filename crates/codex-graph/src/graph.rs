@@ -15,6 +15,7 @@ use crate::host::Host;
 use crate::mount::{Mount, absent_cell};
 use crate::resolver::Resolver;
 use crate::shell::ShellResolver;
+use crate::switches::SwitchStore;
 
 /// The root domains registered in the graph (§7.5 + C87-22 + §7.12 `lib` + SR-10 `user`).
 ///
@@ -52,6 +53,7 @@ pub struct Graph {
     membership: MembershipIndex,
     home: Option<PathBuf>,
     ctx_store: Option<SessionStore>,
+    switch_store: Option<SwitchStore>,
 }
 
 impl Default for Graph {
@@ -69,6 +71,7 @@ impl Graph {
             membership: MembershipIndex::default(),
             home: None,
             ctx_store: None,
+            switch_store: None,
         }
     }
 
@@ -90,12 +93,16 @@ impl Graph {
         let shell = ShellResolver::new(host.clone());
         let comp = CompResolver::from_host(&host);
         let ctx = CtxResolver::from_host(&host);
+        let switches = SwitchStore::for_host(&host);
         graph.membership = comp.membership().clone();
         graph.home = Some(home.clone());
         graph.ctx_store = Some(ctx.store().clone());
+        graph.switch_store = Some(switches.clone());
         graph.mount(Box::new(env));
         graph.mount(Box::new(FsResolver::new(home)));
-        graph.mount(Box::new(BinResolver::from_path_var(&path_var)));
+        graph.mount(Box::new(
+            BinResolver::from_path_var(&path_var).with_switches(switches),
+        ));
         graph.mount(Box::new(shell));
         graph.mount(Box::new(comp));
         graph.mount(Box::new(ctx));
@@ -117,6 +124,11 @@ impl Graph {
     /// unmounted/empty graph.
     pub fn ctx_store(&self) -> Option<&SessionStore> {
         self.ctx_store.as_ref()
+    }
+
+    /// The derived switch store used by `bin.*` (§8.6); `None` on an empty graph.
+    pub fn switch_store(&self) -> Option<&SwitchStore> {
+        self.switch_store.as_ref()
     }
 
     /// Mount a domain with a provider; the domain name is the resolver's own. Replaces any

@@ -174,6 +174,11 @@ command run)."
         #[command(subcommand)]
         command: IndexCommand,
     },
+    /// Derive or list the `@switches` tables from the captured help/man corpus
+    Switches {
+        #[command(subcommand)]
+        command: SwitchesCommand,
+    },
     /// Search the discovery index (fuzzy + lexical; semantic is M3)
     Recall {
         /// The query text (cell path, name-ish word, typo or natural-language phrase)
@@ -247,6 +252,26 @@ pub(crate) enum RecallRouteArg {
     Lexical,
     /// Semantic route (not enabled until M3)
     Semantic,
+}
+
+/// Subcommands of `codex switches`.
+#[derive(Debug, Subcommand)]
+pub(crate) enum SwitchesCommand {
+    /// Derive the top-N switch tables from the captured corpus (cached in `<cache>/switches.json`)
+    Derive {
+        /// Maximum number of top-list binaries to derive
+        #[arg(long, default_value_t = 30)]
+        limit: usize,
+        /// Print the derived index as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// List the top list, the effective set and per-binary switch counts
+    List {
+        /// Print the index summary as JSON
+        #[arg(long)]
+        json: bool,
+    },
 }
 
 /// Subcommands of `codex index`.

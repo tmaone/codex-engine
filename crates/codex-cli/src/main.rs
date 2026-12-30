@@ -38,7 +38,7 @@ use std::process::ExitCode;
 
 use clap::Parser;
 
-use crate::cli::{AgentsCommand, Cli, Command, FnCommand, IndexCommand};
+use crate::cli::{AgentsCommand, Cli, Command, FnCommand, IndexCommand, SwitchesCommand};
 fn main() -> ExitCode {
     let cli = Cli::parse();
     let result = match cli.command {
@@ -89,6 +89,10 @@ fn main() -> ExitCode {
         Command::Index { command } => match command {
             IndexCommand::Rebuild { json } => index_cmd::run_rebuild(json),
             IndexCommand::Status { json } => index_cmd::run_status(json),
+        },
+        Command::Switches { command } => match command {
+            SwitchesCommand::Derive { limit, json } => index_cmd::run_switches_derive(limit, json),
+            SwitchesCommand::List { json } => index_cmd::run_switches_list(json),
         },
         Command::Recall {
             query,
