@@ -51,3 +51,17 @@ Next: M1.5 language core (`M1.5-DoR.md`, ORD-110 …).
 
 **M1.5 closed 2026-12-30** — research sign-off `M1.5-RESULTS.md`; records folded D233–D242 (Q124 open); 551 tests; two recorded partials (no clean 1 h `parse_lang` run; `codex get fn.user.<name>` → M2).
 Next: M2 discovery and the graph (Annex D M2); SR-13 nix reader lands there; codex-network SR-14 draft pending owner.
+
+## M2 — Discovery (lexical + fuzzy) (DoR: `M2-DoR.md`)
+
+| order | title | milestone | status | commit | kanban |
+|---|---|---|---|---|---|
+| [ORD-119](ORD-119-T119-codex-redact.md) | T119 — `codex-redact`: SecretScrubber (P8 core) | M2 | **dispatched → development** | — | `t_eefaa2c7` |
+| ORD-120 | T120 — `codex-index`: Card, `paths.dict`, nucleo fuzzy matcher, query-shape detection | M2 | queued | — | `t_ffac6b22` |
+| ORD-121 | T121 — NodeSource: env/bin/fs roots, config files via `codex-formats`, `fn.user.*` nodes | M2 | queued | — | `t_a084a6c8` |
+| ORD-122 | T122 — tantivy schema + index build + blue-green layout + `codex index rebuild|status` | M2 | queued | — | `t_0cdb09cd` |
+| ORD-123 | T123 — recall engine (fuzzy + lexical), dedupe/group, card assembly, `codex recall` CLI | M2 | queued | — | `t_1a16a225` |
+| ORD-124 | T124 — 250-query set + `eval/recall/` runner + gates + P8 index test + `benches/M2.md` | M2 | queued | — | `t_dc4b134f` |
+| ORD-125 | T125 — `tests/M2-EXIT.md`, exit checklist, docs | M2 | queued | — | `t_8ca86545` |
+
+**M2 started 2026-12-30** — DoR `M2-DoR.md` (D1–D8 fixed; pre-stated gates: fuzzy recall@10 ≥ 0.95 / recall@5 ≥ 0.85 / MRR ≥ 0.65; lexical recall@10 ≥ 0.90 / recall@5 ≥ 0.80 / MRR ≥ 0.60; Annex I latency rows).
