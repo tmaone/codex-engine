@@ -1,0 +1,22 @@
+[package]
+name = "codex-net"
+description = "Codex Engine net root domain: net.* cells with declared privilege and partial cells (§14.7; M8.5; ORD-151)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+keywords.workspace = true
+categories.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+codex-proto = { version = "0.0.1", path = "../codex-proto" }
+codex-graph = { version = "0.0.1", path = "../codex-graph" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

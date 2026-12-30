@@ -212,3 +212,7 @@ M8.0 **sign-off** (2026-12-30): `docs/implementation/plans/M8.0-RESULTS.md` — 
 - ORD-148 (T153): M6 — `codex-jobs` (`jobs.<name>` domain + facets, `jobs.toml`/`jobs.d`, restart adoption), `codex-cron` (5-field + macros, runs inside `codex daemon run`), `codex-elevated` (allowlist in `elevated.toml`), seed build job (`codex seed check|install`), `job.run` audit records; companion `is_runtime_env_key` (`__CF*` out of `env.*`) and platform-aware pkg tests.
 
 M6 **closed** (2026-12-30): `docs/implementation/plans/M6-RESULTS.md` — 889 tests; `tests/M6-EXIT.md`; `benches/M6.md`; D287–D288. Next: **M8.5** (ORD-151, T155 — contract and top-down resolution).
+
+- ORD-151 (T155): M8.5 — `codex-contract` (envelope states, node kinds, executor, result chain, lease arbitration), `codex-slots` (kinds, deny sets, ranking, `2/5` counter, `plan`), `codex-net` (`net.*` cells + parsers); CLI `contract run|check|dry-run|status`, `slot resolve`, `plan`.
+
+M8.5 **closed** (2026-12-30): `docs/implementation/plans/M8.5-RESULTS.md` — 932 tests; `tests/M8.5-EXIT.md`; D289. Next: **M6.5** (order to be written).

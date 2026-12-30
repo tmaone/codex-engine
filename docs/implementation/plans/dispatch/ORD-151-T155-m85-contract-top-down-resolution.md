@@ -124,3 +124,30 @@ Shared attributes on every node: `id`, `when`, `timeout`, `retries` (+`backoff`)
 Executor: **development** session (sequential, `main`); persona per `AGENTS.md`.
 
 ## ACK
+
+T155 acknowledged. Mode: Principal Rust Architect + Principal Database Architect. Scope: the
+three new crates (`codex-contract`, `codex-slots`, `codex-net`), the CLI surfaces
+(`contract_cmd`, `slot_cmd`, `cli.rs`, `main.rs`), tests, `tests/M8.5-EXIT.md`, `README.md`,
+this order, one line in `plans/NEXT-STEPS.md`. Out of scope: the TUI ghost/popup slice (D281),
+any network access, any write path beyond the contract executor's existing seams.
+
+## RESULT
+
+T155 landed (932 tests green, was 889; fmt + clippy clean; `tests/M8.5-EXIT.md`).
+
+- `codex-contract` (2,097 lines, 8 files): envelope (§16.2) + states (`Skeleton`/`Resolved`/
+  `Anchored`), node kinds (§16.3), executor + result chain (§16.8; `uncertain` when a
+  postcondition is not evaluable), lease arbitration (§16.6/§28.2; priority classes, TTL,
+  fencing token, `blocked_by` / `holder` / `lease_remaining` / `queue_position`, dedupe on
+  `idem_key`, stale re-validation, cancellation).
+- `codex-slots` (841 lines): slot kinds (§14.3), deny sets (`slot.deny.read`/`slot.deny.write`),
+  ranking `match × provenance × context × capability fit` with the `2/5` counter, never-silent
+  rules, `plan()` sentence → skeleton.
+- `codex-net` (997 lines): the `net` domain resolver + parsers (macOS `lsof`/`ifconfig`/
+  `netstat`/`scutil --dns`; Linux `ss`, `ip -j route` with text fallback, `/etc/resolv.conf`);
+  `net.port.listen` `@status = partial` unprivileged; root-only cells null with reason.
+- CLI: `codex contract run|check|dry-run|status`, `codex slot resolve`, `codex plan`;
+  `NetResolver` mounted in the host graph.
+- Serde fix: `LeaseKey` / `SlotValue` adjacently tagged (internally tagged newtype variants
+  cannot serialize).
+- Deferred per D281: TUI ghost/popup (R181 partial); carried: R178 (Nix installer/`writes[]`).

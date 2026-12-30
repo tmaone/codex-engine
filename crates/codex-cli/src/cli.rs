@@ -78,6 +78,24 @@ pub(crate) enum Command {
         #[command(subcommand)]
         command: SeedCommand,
     },
+    /// Execution contracts: run, check, dry-run an envelope; show queue and leases (§16)
+    Contract {
+        #[command(subcommand)]
+        command: ContractCommand,
+    },
+    /// Slot resolution: candidates with a counter and provenance, or unresolved with reasons
+    Slot {
+        #[command(subcommand)]
+        command: SlotCommand,
+    },
+    /// Plan a sentence into a chain skeleton with typed slots (§14.2)
+    Plan {
+        /// The sentence
+        sentence: String,
+        /// Print the result as JSON
+        #[arg(long)]
+        json: bool,
+    },
     /// Change the session location (`ctx.loc`; fs paths also set `ctx.cwd`)
     Cd {
         /// Location: an fs path (`/…`, `~…`, `.`, `..`, an existing dir) or a graph cell path
@@ -697,6 +715,77 @@ pub(crate) enum SeedCommand {
     /// Install the recurring `seed-build` job (`@daily`) into `<config_home>/jobs.toml`
     Install {
         /// Print the result as JSON
+        #[arg(long)]
+        json: bool,
+    },
+}
+
+/// Subcommands of `codex contract`.
+#[derive(Debug, Subcommand)]
+pub(crate) enum ContractCommand {
+    /// Run an envelope JSON (a file path, or `-` for stdin)
+    Run {
+        /// Envelope file (`-` reads stdin)
+        file: String,
+        /// Print the result chain as JSON
+        #[arg(long)]
+        json: bool,
+        /// Lease key to acquire before running (repeatable; `prefix:/tmp/x`, `package:brew:jq`, …)
+        #[arg(long = "lease")]
+        leases: Vec<String>,
+        /// Lease TTL in seconds
+        #[arg(long, default_value_t = 300)]
+        ttl: u64,
+        /// Keep the lease after the run (the contract is still holding it)
+        #[arg(long)]
+        hold: bool,
+    },
+    /// Validate an envelope only (`mode: check`)
+    Check {
+        /// Envelope file (`-` reads stdin)
+        file: String,
+        /// Print the result chain as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Plan and preview an envelope (`mode: dry-run`) — no writes
+    DryRun {
+        /// Envelope file (`-` reads stdin)
+        file: String,
+        /// Print the result chain as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Show the contract queue and live leases
+    Status {
+        /// Print the queue and leases as JSON
+        #[arg(long)]
+        json: bool,
+    },
+}
+
+/// Subcommands of `codex slot`.
+#[derive(Debug, Subcommand)]
+pub(crate) enum SlotCommand {
+    /// Resolve a slot: candidates with a counter and provenance, or unresolved with reasons
+    Resolve {
+        /// Slot kind (`path`, `path<dir>`, `number`, `tool`, …)
+        kind: String,
+        /// The query text
+        query: String,
+        /// The slot effect: `read` (default) or `write`
+        #[arg(long, default_value = "read")]
+        effect: String,
+        /// Build the candidate index from an fs directory listing
+        #[arg(long)]
+        dir: Option<String>,
+        /// Explicit candidates (`value` or `value>context`, comma-separated)
+        #[arg(long)]
+        index: Option<String>,
+        /// Provenance of the `--index` candidates: observed (default) or inferred
+        #[arg(long, default_value = "observed")]
+        provenance: String,
+        /// Print the resolution as JSON
         #[arg(long)]
         json: bool,
     },

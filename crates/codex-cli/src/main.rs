@@ -21,6 +21,7 @@
 mod addr;
 mod audit_cmd;
 mod cli;
+mod contract_cmd;
 mod cron_cmd;
 mod ctx_cmd;
 mod daemon_cmd;
@@ -37,6 +38,7 @@ mod render;
 mod run;
 mod segment;
 mod service_cmd;
+mod slot_cmd;
 mod tree;
 mod type_cmd;
 mod write;
@@ -59,6 +61,7 @@ fn host_graph() -> codex_graph::Graph {
     graph.mount(Box::new(codex_jobs::JobResolver::new(
         codex_jobs::JobStore::new(codex_jobs::config_home()),
     )));
+    graph.mount(Box::new(codex_net::NetResolver::new()));
     graph
 }
 
@@ -158,6 +161,9 @@ fn main() -> ExitCode {
         Command::Cron { command } => block_on(cron_cmd::run_cron(command)),
         Command::Elevated { command } => block_on(elevated_cmd::run_elevated(command)),
         Command::Seed { command } => block_on(job_cmd::run_seed(command)),
+        Command::Contract { command } => contract_cmd::run_contract(command),
+        Command::Slot { command } => slot_cmd::run_slot(command),
+        Command::Plan { sentence, json } => slot_cmd::run_plan(&sentence, json),
     };
     match result {
         Ok(output) => {

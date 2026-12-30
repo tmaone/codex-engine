@@ -141,7 +141,9 @@ Next: M2 discovery and the graph (Annex D M2); SR-13 nix reader lands there; cod
 
 | order | title | milestone | status | commit | kanban |
 |---|---|---|---|---|---|
-| [ORD-151](ORD-151-T155-m85-contract-top-down-resolution.md) | T155 — contract envelope/nodes/result chain, arbitration + leases, slot resolver, `net.*` cells (TUI slice deferred per D281) | M8.5 | **dispatched → development** | — | `t_9272f194` |
+| [ORD-151](ORD-151-T155-m85-contract-top-down-resolution.md) | T155 — contract envelope/nodes/result chain, arbitration + leases, slot resolver, `net.*` cells (TUI slice deferred per D281) | M8.5 | **done — verified** (development) | `—` | `t_9272f194` ✓ |
+
+**M8.5 closed 2026-12-30** — `M8.5-RESULTS.md` (D289); 932 tests; `tests/M8.5-EXIT.md`. Carried: TUI ghost/popup (D281), R178 Nix installer/writes[].
 
 ## M3 — Semantic tier (DoR: `M3-DoR.md`; v0.8)
 

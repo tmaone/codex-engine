@@ -333,6 +333,7 @@ version = "0.0.1"
 dependencies = [
  "blake3",
  "clap",
+ "codex-contract",
  "codex-cron",
  "codex-elevated",
  "codex-graph",
@@ -341,8 +342,10 @@ dependencies = [
  "codex-jobs",
  "codex-lang",
  "codex-mcp",
+ "codex-net",
  "codex-pkg",
  "codex-proto",
+ "codex-slots",
  "codex-write",
  "dirs",
  "serde_json",
@@ -350,6 +353,21 @@ dependencies = [
  "tempfile",
  "tokio",
  "toml",
+]
+
+[[package]]
+name = "codex-contract"
+version = "0.0.1"
+dependencies = [
+ "blake3",
+ "chrono",
+ "codex-graph",
+ "codex-lang",
+ "codex-proto",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "uuid",
 ]
 
 [[package]]
@@ -481,6 +499,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "codex-net"
+version = "0.0.1"
+dependencies = [
+ "codex-graph",
+ "codex-proto",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "codex-pkg"
 version = "0.0.1"
 dependencies = [
@@ -509,6 +537,17 @@ name = "codex-redact"
 version = "0.0.1"
 dependencies = [
  "regex",
+]
+
+[[package]]
+name = "codex-slots"
+version = "0.0.1"
+dependencies = [
+ "codex-graph",
+ "codex-proto",
+ "serde",
+ "serde_json",
+ "tempfile",
 ]
 
 [[package]]

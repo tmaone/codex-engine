@@ -1,0 +1,25 @@
+[package]
+name = "codex-slots"
+description = "Codex Engine top-down grounding: slot kinds, constraints, deny sets and candidate index (§14.2–§14.6, §27.3; M8.5; ORD-151)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+keywords.workspace = true
+categories.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+codex-proto = { version = "0.0.1", path = "../codex-proto" }
+codex-graph = { version = "0.0.1", path = "../codex-graph" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[dev-dependencies]
+tempfile = "3"

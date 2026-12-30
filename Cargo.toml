@@ -15,6 +15,9 @@ members = [
     "crates/codex-jobs",
     "crates/codex-cron",
     "crates/codex-elevated",
+    "crates/codex-contract",
+    "crates/codex-slots",
+    "crates/codex-net",
 ]
 
 [workspace.package]
