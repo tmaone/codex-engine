@@ -19,6 +19,7 @@
 //!   exit 1. clap's own usage errors keep clap's exit code 2; `--help` / `--version` exit 0.
 
 mod addr;
+mod audit_cmd;
 mod cli;
 mod fn_cmd;
 mod get;
@@ -36,7 +37,7 @@ use std::process::ExitCode;
 
 use clap::Parser;
 
-use crate::cli::{Cli, Command, FnCommand, IndexCommand};
+use crate::cli::{AgentsCommand, Cli, Command, FnCommand, IndexCommand};
 fn main() -> ExitCode {
     let cli = Cli::parse();
     let result = match cli.command {
@@ -87,6 +88,16 @@ fn main() -> ExitCode {
             limit,
             route,
         } => recall_cmd::run(&query, json, limit, route),
+        Command::Audit {
+            since,
+            path,
+            json,
+            verify,
+        } => audit_cmd::run_audit(since.as_deref(), path.as_deref(), json, verify),
+        Command::Agents { command } => match command {
+            AgentsCommand::Init { id } => audit_cmd::run_agents_init(&id),
+            AgentsCommand::List { json } => audit_cmd::run_agents_list(json),
+        },
         Command::Mcp { read_only, agent } => mcp_cmd::run(read_only, agent),
     };
     match result {

@@ -10,9 +10,12 @@ use codex_index::{IndexLayout, hash_bytes};
 use codex_proto::{
     Cell, CellPath, CodexError, DataValue, Facet, Segment, SegmentKind, Span, parse_path,
 };
+use codex_write::StateDir;
 use serde_json::{Value, json};
 
+use crate::agents::config_root_from_env;
 use crate::config::ConfigResolver;
+use crate::fn_resolver::FnResolver;
 
 /// The MCP session: a host graph with `fs`, `env`, `bin` and the config resolver mounted, plus
 /// the codex cache/index layout and the uptime clock.
@@ -21,6 +24,9 @@ pub struct Session {
     graph: Graph,
     home: PathBuf,
     fish_dir: PathBuf,
+    config_root: PathBuf,
+    state_root: PathBuf,
+    explicit_state: bool,
     layout: Option<IndexLayout>,
     explicit_layout: bool,
     started: Instant,
@@ -51,7 +57,20 @@ impl Session {
                 home.join(".cache").join("codex"),
             ))
         });
-        Self::build(home, fish_dir, layout, true, false)
+        let config_root =
+            config_root_from_env().unwrap_or_else(|| home.join(".config").join("codex"));
+        let state_root = StateDir::resolve(None, None, Some(&home))
+            .unwrap_or_else(|| home.join(".local").join("state").join("codex"));
+        Self::build(
+            home,
+            fish_dir,
+            layout,
+            true,
+            false,
+            config_root,
+            state_root,
+            false,
+        )
     }
 
     /// Open an isolated session rooted at `home` (used by in-process tests and embedders).
@@ -60,29 +79,71 @@ impl Session {
         let fish_dir = home.join(".config").join("fish");
         let cache_root = cache_root.unwrap_or_else(|| home.join(".cache").join("codex"));
         let layout = Some(IndexLayout::at_cache_root(cache_root));
-        Self::build(home, fish_dir, layout, true, true)
+        let config_root = home.join(".config").join("codex");
+        let state_root = StateDir::resolve(None, None, Some(&home))
+            .unwrap_or_else(|| home.join(".local").join("state").join("codex"));
+        Self::build(
+            home,
+            fish_dir,
+            layout,
+            true,
+            true,
+            config_root,
+            state_root,
+            true,
+        )
     }
 
+    #[allow(clippy::too_many_arguments)]
     fn build(
         home: PathBuf,
         fish_dir: PathBuf,
         layout: Option<IndexLayout>,
         host: bool,
         explicit_layout: bool,
+        config_root: PathBuf,
+        state_root: PathBuf,
+        explicit_state: bool,
     ) -> Self {
         let mut graph = if host { Graph::host() } else { Graph::new() };
         if host {
             graph.mount(Box::new(FsResolver::new(&home)));
         }
         graph.mount(Box::new(ConfigResolver::from_roots([&fish_dir])));
+        graph.mount(Box::new(FnResolver::new(&config_root)));
         Self {
             graph,
             home,
             fish_dir,
+            config_root,
+            state_root,
+            explicit_state,
             layout,
             explicit_layout,
             started: Instant::now(),
         }
+    }
+
+    /// The codex config root (`CODEX_CONFIG_HOME` / `$XDG_CONFIG_HOME/codex` / `~/.config/codex`).
+    pub fn config_root(&self) -> &Path {
+        &self.config_root
+    }
+
+    /// The state root resolved for this session (env override, else platform default under home).
+    pub fn state_root(&self) -> PathBuf {
+        if self.explicit_state {
+            return self.state_root.clone();
+        }
+        StateDir::resolve(
+            std::env::var_os("CODEX_STATE_DIR")
+                .as_deref()
+                .and_then(|value| value.to_str()),
+            std::env::var_os("XDG_STATE_HOME")
+                .as_deref()
+                .and_then(|value| value.to_str()),
+            Some(&self.home),
+        )
+        .unwrap_or_else(|| self.state_root.clone())
     }
 
     /// The mounted graph.

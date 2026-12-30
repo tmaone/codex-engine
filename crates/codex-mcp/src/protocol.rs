@@ -4,13 +4,14 @@ use std::borrow::Cow;
 
 use rmcp::model::{
     CallToolRequestParams, CallToolResponse, CallToolResult, ContentBlock, Implementation,
-    ListToolsResult, PaginatedRequestParams, ProtocolVersion, ServerCapabilities, ServerConfig,
-    Tool,
+    ListToolsResult, PaginatedRequestParams, ProtocolVersion, RequestMetaObject,
+    ServerCapabilities, ServerConfig, Tool,
 };
 use rmcp::service::{RequestContext, serve_directly};
 use rmcp::{ErrorData, RoleServer, ServerHandler};
 use serde_json::{Map, Value};
 
+use crate::agents::META_AGENT_TOKEN;
 use crate::server::{Server, ToolResult};
 
 #[derive(Debug)]
@@ -24,7 +25,7 @@ impl ServerHandler for McpHandler {
             .with_protocol_version(ProtocolVersion::V_2026_07_28)
             .with_server_info(Implementation::new("codex", env!("CARGO_PKG_VERSION")))
             .with_instructions(
-                "Codex Engine MCP bridge (2026-07-28). T126 enables resolve, children and status; recall, mutate, exec and jobs are listed and return E_UNSUPPORTED until their tasks.",
+                "Codex Engine MCP bridge (2026-07-28). T128 enforces agent grants from `_meta` token `codex/agent_token`; default deny, reads inside roots or fn.*, writes/exec per agent config and --read-only.",
             )
     }
 
@@ -35,9 +36,16 @@ impl ServerHandler for McpHandler {
     async fn list_tools(
         &self,
         _request: Option<PaginatedRequestParams>,
-        _context: RequestContext<RoleServer>,
+        context: RequestContext<RoleServer>,
     ) -> Result<ListToolsResult, ErrorData> {
-        Ok(ListToolsResult::with_all_items(self.server.tools()))
+        let token = request_token(Some(&context.meta));
+        let identity = self
+            .server
+            .identity_for_token(token.as_deref())
+            .map_err(|error| ErrorData::invalid_params(error.to_payload().message, None))?;
+        Ok(ListToolsResult::with_all_items(
+            self.server.tools_for(&identity),
+        ))
     }
 
     fn get_tool(&self, name: &str) -> Option<Tool> {
@@ -50,15 +58,26 @@ impl ServerHandler for McpHandler {
     async fn call_tool(
         &self,
         request: CallToolRequestParams,
-        _context: RequestContext<RoleServer>,
+        context: RequestContext<RoleServer>,
     ) -> Result<CallToolResponse, ErrorData> {
+        let token = request_token(Some(&context.meta));
         let arguments = request
             .arguments
             .map(Value::Object)
             .unwrap_or_else(|| Value::Object(Map::new()));
-        let result = self.server.call(&request.name, &arguments);
+        let result = self
+            .server
+            .call_as(&request.name, &arguments, token.as_deref());
         Ok(to_call_tool_result(result).into())
     }
+}
+
+/// Read the agent token only from the request `_meta` map (never `clientInfo.name`).
+fn request_token(meta: Option<&RequestMetaObject>) -> Option<String> {
+    meta.and_then(|meta| meta.0.0.get(META_AGENT_TOKEN))
+        .and_then(Value::as_str)
+        .filter(|token| !token.is_empty())
+        .map(str::to_string)
 }
 
 fn to_call_tool_result(result: ToolResult) -> CallToolResult {

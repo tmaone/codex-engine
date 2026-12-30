@@ -1,5 +1,7 @@
 //! The MCP tool server seam: tool registry access and the in-process `call(name, args)` API.
 
+use std::time::Instant;
+
 use codex_index::{
     Card, IndexMeta, RecallOptions, RecallRoute, RouteTaken, recall as index_recall,
 };
@@ -7,6 +9,8 @@ use codex_proto::{Cell, CellKind, CodexError, DataValue, ErrorCode, Facet};
 use rmcp::model::Tool;
 use serde_json::{Map, Value, json};
 
+use crate::agents::{Identity, resolve_identity};
+use crate::audit::append_call;
 use crate::pagination::{CURSOR_VERSION, CursorPayload};
 use crate::session::Session;
 use crate::tools::tool_definitions;
@@ -56,13 +60,12 @@ pub const RESOLVE_DEPTH_MAX: u64 = 8;
 /// Maximum children expanded by a `resolve` depth walk at one level.
 pub const RESOLVE_CHILDREN_CAP: usize = 256;
 
-/// Bridge flags accepted by `codex mcp`; `read_only` and `agent` are recorded placeholders in
-/// T126 (they take effect with T128 grants).
+/// Bridge flags accepted by `codex mcp`; both are enforced by the T128 grant layer.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct ServerOptions {
-    /// `--read-only` (recorded flag in T126; enforcement arrives in T128).
+    /// `--read-only` removes `mutate` and `exec` and refuses their calls.
     pub read_only: bool,
-    /// `--agent <id>` (recorded placeholder in T126; grants arrive in T128).
+    /// `--agent <id>` pins the expected agent identity.
     pub agent: Option<String>,
 }
 
@@ -97,7 +100,15 @@ impl ToolError {
         Self {
             code: ErrorCode::Unsupported,
             message: message.into(),
-            hint: Some("not enabled in this milestone (T126)".to_string()),
+            hint: Some("not enabled in this milestone".to_string()),
+        }
+    }
+
+    fn grant_denied(message: impl Into<String>, hint: Option<String>) -> Self {
+        Self {
+            code: ErrorCode::GrantDenied,
+            message: message.into(),
+            hint,
         }
     }
 
@@ -191,38 +202,229 @@ impl Server {
     }
 
     /// The seven tool definitions with §17.2 annotations and output schemas.
+    ///
+    /// This is the local/operator registry (kept as the full seven-tool surface). The MCP
+    /// protocol filters it per request identity with [`Server::tools_for`].
     pub fn tools(&self) -> Vec<Tool> {
         tool_definitions()
     }
 
-    /// Call one tool. This is the in-process seam used by unit tests and by the stdio handler.
+    /// Filter the tool registry for an identity: `write = false` removes `mutate` and `exec`,
+    /// `exec` is absent unless granted, and `--read-only` removes both regardless of config.
+    pub fn tools_for(&self, identity: &Identity) -> Vec<Tool> {
+        let read_only = self.options.read_only;
+        let write_ok = identity.write_granted();
+        let exec_ok = identity.exec_granted();
+        tool_definitions()
+            .into_iter()
+            .filter(|tool| {
+                let name = tool.name.as_ref();
+                if read_only && (name == "mutate" || name == "exec") {
+                    return false;
+                }
+                if name == "mutate" && !write_ok {
+                    return false;
+                }
+                if name == "exec" && !exec_ok {
+                    return false;
+                }
+                true
+            })
+            .collect()
+    }
+
+    /// Resolve the request identity from an optional `_meta` token (`codex/agent_token`).
+    pub fn identity_for_token(&self, token: Option<&str>) -> Result<Identity, CodexError> {
+        resolve_identity(
+            self.session.config_root(),
+            self.session.home(),
+            token,
+            self.options.agent.as_deref(),
+        )
+    }
+
+    /// Call one tool as the local operator seam (direct in-process use; not audited).
     pub fn call(&self, name: &str, arguments: &Value) -> ToolResult {
-        match self.call_inner(name, arguments) {
+        let identity = Identity::operator();
+        match self.call_inner_identity(name, arguments, &identity) {
             Ok(result) => result,
             Err(error) => error.into_result(),
         }
     }
 
-    fn call_inner(&self, name: &str, arguments: &Value) -> Result<ToolResult, ToolError> {
+    /// Call one tool as the identity resolved from an optional `_meta` token; one audit record
+    /// is appended for every graph/fs tool attempt (allowed or refused).
+    pub fn call_as(&self, name: &str, arguments: &Value, token: Option<&str>) -> ToolResult {
+        let start = Instant::now();
+        let identity = match self.identity_for_token(token) {
+            Ok(identity) => identity,
+            Err(error) => {
+                let result = ToolError::from_codex(error).into_result();
+                self.audit_attempt(name, arguments, "unknown", &result, start);
+                return result;
+            }
+        };
+        self.finish_call(name, arguments, &identity, start)
+    }
+
+    /// Call one tool as an explicit identity (audited).
+    pub fn call_with_identity(
+        &self,
+        name: &str,
+        arguments: &Value,
+        identity: &Identity,
+    ) -> ToolResult {
+        let start = Instant::now();
+        self.finish_call(name, arguments, identity, start)
+    }
+
+    fn finish_call(
+        &self,
+        name: &str,
+        arguments: &Value,
+        identity: &Identity,
+        start: Instant,
+    ) -> ToolResult {
+        let result = match self.call_inner_identity(name, arguments, identity) {
+            Ok(result) => result,
+            Err(error) => error.into_result(),
+        };
+        self.audit_attempt(name, arguments, &identity.id, &result, start);
+        result
+    }
+
+    fn audit_attempt(
+        &self,
+        name: &str,
+        arguments: &Value,
+        agent: &str,
+        result: &ToolResult,
+        start: Instant,
+    ) {
+        if !matches!(name, "resolve" | "children" | "recall" | "mutate" | "exec") {
+            return;
+        }
+        let path = audit_path(name, arguments);
+        let (outcome, code) = if result.is_error {
+            (
+                "error",
+                result
+                    .structured
+                    .get("code")
+                    .and_then(Value::as_str)
+                    .map(str::to_string),
+            )
+        } else {
+            ("ok", None)
+        };
+        let duration_ms = u64::try_from(start.elapsed().as_millis()).unwrap_or(u64::MAX);
+        let _ = append_call(
+            &self.session.state_root(),
+            agent,
+            name,
+            path,
+            outcome,
+            code,
+            duration_ms,
+            Vec::new(),
+        );
+    }
+
+    fn call_inner_identity(
+        &self,
+        name: &str,
+        arguments: &Value,
+        identity: &Identity,
+    ) -> Result<ToolResult, ToolError> {
         if name == "status" && arguments.is_null() {
             return self.call_status();
+        }
+        if name == "mutate" {
+            if self.options.read_only {
+                return Err(self.read_only_error(identity, "mutate"));
+            }
+            if !identity.write_granted() {
+                return Err(self.denied(identity, "write access is not granted"));
+            }
+        }
+        if name == "exec" {
+            if self.options.read_only {
+                return Err(self.read_only_error(identity, "exec"));
+            }
+            if !identity.exec_granted() {
+                return Err(self.denied(identity, "exec access is not granted"));
+            }
+        }
+        if (name == "mutate" || name == "exec") && identity.operator {
+            return Err(ToolError::unsupported(if name == "mutate" {
+                "mutate arrives in T129"
+            } else {
+                "exec arrives in T130"
+            }));
         }
         let args = arguments
             .as_object()
             .ok_or_else(|| ToolError::validation("arguments must be a JSON object"))?;
         match name {
-            "resolve" => self.call_resolve(args),
-            "children" => self.call_children(args),
-            "recall" => self.call_recall(args),
+            "resolve" => self.call_resolve(args, identity),
+            "children" => self.call_children(args, identity),
+            "recall" => self.call_recall(args, identity),
             "status" => self.call_status(),
-            "mutate" => Err(ToolError::unsupported("mutate arrives in T129")),
-            "exec" => Err(ToolError::unsupported("exec arrives in T130")),
+            "mutate" => self.call_mutate(args, identity),
+            "exec" => self.call_exec(args, identity),
             "jobs" => Err(ToolError::unsupported("jobs arrives in T130")),
             other => Err(ToolError::unsupported(format!("unknown tool `{other}`"))),
         }
     }
 
-    fn call_resolve(&self, args: &Map<String, Value>) -> Result<ToolResult, ToolError> {
+    fn read_only_error(&self, identity: &Identity, tool: &str) -> ToolError {
+        ToolError::grant_denied(
+            format!("read-only bridge: {tool} is disabled"),
+            self.grant_hint(identity),
+        )
+    }
+
+    fn grant_hint(&self, identity: &Identity) -> Option<String> {
+        if identity.config_hint.as_os_str().is_empty() {
+            return None;
+        }
+        let verb = if identity.is_unknown() {
+            "create"
+        } else {
+            "update"
+        };
+        Some(format!("{verb} {}", identity.config_hint.display()))
+    }
+
+    fn denied(&self, identity: &Identity, detail: &str) -> ToolError {
+        let hint = self.grant_hint(identity);
+        if identity.is_unknown() {
+            let path = identity.config_hint.display();
+            ToolError::grant_denied(format!("unknown agent: {detail}; create `{path}`"), hint)
+        } else {
+            ToolError::grant_denied(format!("agent `{}`: {detail}", identity.id), hint)
+        }
+    }
+
+    fn ensure_read(
+        &self,
+        identity: &Identity,
+        path: &codex_proto::CellPath,
+    ) -> Result<(), ToolError> {
+        if identity.operator || path.root == "fn" {
+            return Ok(());
+        }
+        if identity.cell_path_allowed(&path.to_string(), self.session.home()) {
+            return Ok(());
+        }
+        Err(self.denied(identity, &format!("read access to `{path}` is not granted")))
+    }
+
+    fn call_resolve(
+        &self,
+        args: &Map<String, Value>,
+        identity: &Identity,
+    ) -> Result<ToolResult, ToolError> {
         let path_text = required_str(args, "path")?;
         let facets = parse_facets(args)?;
         let depth = optional_u64(args, "depth")?.unwrap_or(0);
@@ -235,6 +437,7 @@ impl Server {
             .session
             .resolve_input_path(path_text)
             .map_err(ToolError::from_codex)?;
+        self.ensure_read(identity, &path)?;
         let cell = self
             .session
             .graph()
@@ -243,6 +446,38 @@ impl Server {
         let value = self.cell_value(&cell, &facets, depth as u32)?;
         let text = render_cell_text(&value);
         Ok(ToolResult::ok(value, text))
+    }
+
+    fn call_mutate(
+        &self,
+        args: &Map<String, Value>,
+        identity: &Identity,
+    ) -> Result<ToolResult, ToolError> {
+        let path_text = required_str(args, "path")?;
+        let path = self
+            .session
+            .resolve_input_path(path_text)
+            .map_err(ToolError::from_codex)?;
+        if !identity.operator && !identity.cell_path_allowed(&path.to_string(), self.session.home())
+        {
+            return Err(self.denied(
+                identity,
+                &format!("write access to `{path}` is not granted"),
+            ));
+        }
+        Err(ToolError::unsupported("mutate arrives in T129"))
+    }
+
+    fn call_exec(
+        &self,
+        args: &Map<String, Value>,
+        identity: &Identity,
+    ) -> Result<ToolResult, ToolError> {
+        let binary = required_str(args, "binary")?;
+        if !identity.exec_allows(binary) {
+            return Err(self.denied(identity, &format!("binary `{binary}` is not in exec.allow")));
+        }
+        Err(ToolError::unsupported("exec arrives in T130"))
     }
 
     fn cell_value(&self, cell: &Cell, facets: &[String], depth: u32) -> Result<Value, ToolError> {
@@ -295,7 +530,11 @@ impl Server {
         Ok(Value::Object(object))
     }
 
-    fn call_children(&self, args: &Map<String, Value>) -> Result<ToolResult, ToolError> {
+    fn call_children(
+        &self,
+        args: &Map<String, Value>,
+        identity: &Identity,
+    ) -> Result<ToolResult, ToolError> {
         let path_text = required_str(args, "path")?;
         let kinds = parse_kinds(args)?;
         let limit = optional_u64(args, "limit")?.unwrap_or(CHILDREN_LIMIT_DEFAULT);
@@ -307,6 +546,7 @@ impl Server {
             .session
             .resolve_input_path(path_text)
             .map_err(ToolError::from_codex)?;
+        self.ensure_read(identity, &path)?;
         let cell = self
             .session
             .graph()
@@ -394,7 +634,11 @@ impl Server {
         Ok(ToolResult::ok(structured, text))
     }
 
-    fn call_recall(&self, args: &Map<String, Value>) -> Result<ToolResult, ToolError> {
+    fn call_recall(
+        &self,
+        args: &Map<String, Value>,
+        identity: &Identity,
+    ) -> Result<ToolResult, ToolError> {
         let intent = required_str(args, "intent")?;
         if intent.trim().is_empty() {
             return Err(ToolError::validation("argument `intent` must not be empty"));
@@ -428,13 +672,28 @@ impl Server {
         let result = index_recall(&layout, intent, RecallOptions { limit, route })
             .map_err(ToolError::from_codex)?;
         let mut cards = result.cards;
+        let mut filtered = false;
         if let Some(scope) = scope {
             cards.retain(|card| scope_matches(scope, &card.cell_path));
+            filtered = true;
             if cards.is_empty() {
                 let structured = recall_structured(&cards, &result.route_used, 0, &meta);
                 let text = render_recall_text(&cards, &result.route_used, limit_capped);
                 return Ok(ToolResult::ok(structured, text));
             }
+        }
+        if !identity.operator {
+            let before_grant = cards.len();
+            cards.retain(|card| identity.cell_path_allowed(&card.cell_path, self.session.home()));
+            if before_grant > 0 && cards.is_empty() {
+                return Err(self.denied(
+                    identity,
+                    &format!("no recall result for `{intent}` is inside the agent roots"),
+                ));
+            }
+            filtered = filtered || cards.len() != before_grant;
+        }
+        if filtered && !cards.is_empty() {
             for (index, card) in cards.iter_mut().enumerate() {
                 card.rank = (index + 1) as u32;
             }
@@ -442,6 +701,25 @@ impl Server {
         let structured = recall_structured(&cards, &result.route_used, result.total, &meta);
         let text = render_recall_text(&cards, &result.route_used, limit_capped);
         Ok(ToolResult::ok(structured, text))
+    }
+}
+
+fn audit_path(name: &str, arguments: &Value) -> Option<String> {
+    let args = arguments.as_object()?;
+    match name {
+        "resolve" | "children" | "mutate" => {
+            args.get("path").and_then(Value::as_str).map(str::to_string)
+        }
+        "recall" => args
+            .get("scope")
+            .and_then(Value::as_str)
+            .or_else(|| args.get("intent").and_then(Value::as_str))
+            .map(str::to_string),
+        "exec" => args
+            .get("binary")
+            .and_then(Value::as_str)
+            .map(str::to_string),
+        _ => None,
     }
 }
 

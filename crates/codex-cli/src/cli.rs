@@ -159,14 +159,50 @@ command run)."
         #[arg(long, value_enum, default_value_t = RecallRouteArg::Auto)]
         route: RecallRouteArg,
     },
+    /// Audit log view and chain verification (§19.6)
+    Audit {
+        /// Only records at or after this RFC 3339 UTC timestamp or duration (15m, 1h, 2d)
+        #[arg(long)]
+        since: Option<String>,
+        /// Only records whose path starts with this prefix
+        #[arg(long)]
+        path: Option<String>,
+        /// Print the selected records as JSONL instead of a table
+        #[arg(long)]
+        json: bool,
+        /// Verify the BLAKE3 chain and report the first broken line
+        #[arg(long)]
+        verify: bool,
+    },
+    /// Manage agent configs and tokens (`~/.config/codex/agents/<id>.toml`)
+    Agents {
+        #[command(subcommand)]
+        command: AgentsCommand,
+    },
     /// Run the stdio MCP bridge (MCP 2026-07-28; read-only resolve/children/status)
     Mcp {
-        /// Recorded in T126; removes mutate/exec once grants arrive in T128
+        /// Remove mutate/exec from tools/list and refuse their calls
         #[arg(long)]
         read_only: bool,
-        /// Recorded agent id for future grants (T128); unused in T126
+        /// Pin the expected agent id; the request token must match this agent
         #[arg(long)]
         agent: Option<String>,
+    },
+}
+
+/// Subcommands of `codex agents`.
+#[derive(Debug, Subcommand)]
+pub(crate) enum AgentsCommand {
+    /// Create an agent TOML skeleton and 0600 token without overwriting an existing token
+    Init {
+        /// Agent id (also the config file stem)
+        id: String,
+    },
+    /// List agents (ids, roots, write, confirm; never the token)
+    List {
+        /// Print the array of agent summaries as JSON
+        #[arg(long)]
+        json: bool,
     },
 }
 

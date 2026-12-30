@@ -17,7 +17,9 @@ struct Fixture {
     home: PathBuf,
     cache: PathBuf,
     config_home: PathBuf,
+    state_dir: PathBuf,
     bin_dir: PathBuf,
+    fish_dir: PathBuf,
     fish_config: PathBuf,
 }
 
@@ -27,10 +29,12 @@ impl Fixture {
         let home = dir.path().join("home");
         let cache = dir.path().join("cache");
         let config_home = dir.path().join("codex-config");
+        let state_dir = dir.path().join("state");
         let bin_dir = dir.path().join("bin");
         let fish_dir = home.join(".config").join("fish");
         fs::create_dir_all(&fish_dir).expect("fish dir");
         fs::create_dir_all(&config_home).expect("config home");
+        fs::create_dir_all(&state_dir).expect("state dir");
         fs::create_dir_all(&bin_dir).expect("bin dir");
         let fish_config = fish_dir.join("config.fish");
         fs::write(
@@ -43,7 +47,9 @@ impl Fixture {
             home,
             cache,
             config_home,
+            state_dir,
             bin_dir,
+            fish_dir,
             fish_config,
         }
     }
@@ -56,12 +62,61 @@ impl Fixture {
             .env("PATH", &self.bin_dir)
             .env("HOME", &self.home)
             .env("CODEX_CACHE_DIR", &self.cache)
-            .env("CODEX_CONFIG_HOME", &self.config_home);
+            .env("CODEX_CONFIG_HOME", &self.config_home)
+            .env("CODEX_STATE_DIR", &self.state_dir);
         command
     }
 
     fn cell(&self, key: &str) -> String {
         format!("config.\"{}\".{key}", self.fish_config.display())
+    }
+
+    fn install_agent(
+        &self,
+        id: &str,
+        roots: &[&std::path::Path],
+        write: bool,
+        exec_allow: &[&str],
+    ) -> String {
+        let output = self
+            .command(&["agents", "init", id])
+            .output()
+            .expect("run codex agents init");
+        assert!(
+            output.status.success(),
+            "agents init stderr: {}",
+            String::from_utf8_lossy(&output.stderr)
+        );
+        let token_path = self.config_home.join("agents").join(format!("{id}.token"));
+        let token = fs::read_to_string(&token_path)
+            .expect("read token")
+            .trim()
+            .to_string();
+        let config_path = self.config_home.join("agents").join(format!("{id}.toml"));
+        let roots_toml: Vec<String> = roots
+            .iter()
+            .map(|root| {
+                format!(
+                    "\"{}\"",
+                    root.display()
+                        .to_string()
+                        .replace('\\', "\\\\")
+                        .replace('"', "\\\"")
+                )
+            })
+            .collect();
+        let allow_toml: Vec<String> = exec_allow
+            .iter()
+            .map(|name| format!("\"{name}\""))
+            .collect();
+        let body = format!(
+            "id = \"{id}\"\ntoken_file = \"{}\"\nroots = [{}]\nwrite = {write}\nexec = {{ allow = [{}], max_output = \"1MB\", timeout_ms = 10000 }}\nnetwork = false\nconfirm = \"always\"\n",
+            token_path.display().to_string().replace('\\', "\\\\"),
+            roots_toml.join(", "),
+            allow_toml.join(", "),
+        );
+        fs::write(&config_path, body).expect("write agent config");
+        token
     }
 }
 
@@ -72,9 +127,28 @@ fn meta() -> Value {
     })
 }
 
-fn request(id: u64, method: &str, mut params: Value) -> String {
+fn token_request(
+    id: u64,
+    method: &str,
+    mut params: Value,
+    token: Option<&str>,
+    spoof_name: Option<&str>,
+) -> String {
     if let Some(object) = params.as_object_mut() {
-        object.insert("_meta".to_string(), meta());
+        let mut meta_object = meta();
+        if let Some(token) = token {
+            meta_object
+                .as_object_mut()
+                .expect("meta object")
+                .insert("codex/agent_token".to_string(), json!(token));
+        }
+        if let Some(name) = spoof_name {
+            meta_object.as_object_mut().expect("meta object").insert(
+                "io.modelcontextprotocol/clientInfo".to_string(),
+                json!({"name": name, "version": "0"}),
+            );
+        }
+        object.insert("_meta".to_string(), meta_object);
     }
     json!({"jsonrpc": "2.0", "id": id, "method": method, "params": params}).to_string()
 }
@@ -108,6 +182,7 @@ fn lines_of(output: &std::process::Output) -> Vec<Value> {
 #[test]
 fn tools_list_round_trips_over_stdio_and_exits_zero_on_eof() {
     let fixture = Fixture::new();
+    let token = fixture.install_agent("hermes", &[&fixture.fish_dir], true, &["git"]);
     let mut child = fixture
         .command(&["mcp"])
         .stdin(Stdio::piped())
@@ -115,7 +190,7 @@ fn tools_list_round_trips_over_stdio_and_exits_zero_on_eof() {
         .stderr(Stdio::piped())
         .spawn()
         .expect("spawn codex mcp");
-    let line = request(1, "tools/list", json!({}));
+    let line = token_request(1, "tools/list", json!({}), Some(&token), None);
     {
         let stdin = child.stdin.as_mut().expect("stdin");
         writeln!(stdin, "{line}").expect("write request");
@@ -159,9 +234,10 @@ fn tools_list_round_trips_over_stdio_and_exits_zero_on_eof() {
 #[test]
 fn stdio_resolve_returns_structured_content_and_text_mirror() {
     let fixture = Fixture::new();
+    let token = fixture.install_agent("tester", &[&fixture.fish_dir], false, &[]);
     let path = fixture.cell("EDITOR");
     let lines = vec![
-        request(
+        token_request(
             2,
             "tools/call",
             json!({
@@ -171,8 +247,16 @@ fn stdio_resolve_returns_structured_content_and_text_mirror() {
                     "facets": ["@value", "@type", "@meta"]
                 }
             }),
+            Some(&token),
+            None,
         ),
-        request(3, "tools/call", json!({"name": "status", "arguments": {}})),
+        token_request(
+            3,
+            "tools/call",
+            json!({"name": "status", "arguments": {}}),
+            Some(&token),
+            None,
+        ),
     ];
     let output = run_lines(
         &fixture,
@@ -245,13 +329,17 @@ fn stdio_malformed_request_is_handled_without_panicking() {
 #[test]
 fn stdio_unsupported_tool_call_is_a_tool_error() {
     let fixture = Fixture::new();
+    let token = fixture.install_agent("hermes", &[&fixture.fish_dir], true, &[]);
+    let path = fixture.cell("EDITOR");
     let output = run_lines(
         &fixture,
         &["mcp"],
-        &[request(
+        &[token_request(
             4,
             "tools/call",
-            json!({"name": "mutate", "arguments": {"path": "env.EDITOR", "op": "set"}}),
+            json!({"name": "mutate", "arguments": {"path": path, "op": "set"}}),
+            Some(&token),
+            None,
         )],
     );
     assert!(
@@ -275,6 +363,7 @@ fn stdio_unsupported_tool_call_is_a_tool_error() {
 #[test]
 fn stdio_recall_round_trip_uses_temp_cache_dir() {
     let fixture = Fixture::new();
+    let token = fixture.install_agent("hermes", &[&fixture.fish_dir], false, &[]);
     let built = fixture.command(&["index", "rebuild", "--json"]).output();
     let built = built.expect("run codex index rebuild");
     assert!(
@@ -285,13 +374,12 @@ fn stdio_recall_round_trip_uses_temp_cache_dir() {
     let output = run_lines(
         &fixture,
         &["mcp"],
-        &[request(
+        &[token_request(
             5,
             "tools/call",
-            json!({
-                "name": "recall",
-                "arguments": {"intent": "EDITOR", "limit": 4}
-            }),
+            json!({"name": "recall", "arguments": {"intent": "EDITOR", "limit": 4}}),
+            Some(&token),
+            None,
         )],
     );
     assert!(
