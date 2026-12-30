@@ -16,9 +16,11 @@
 //! Width rule (recorded): `cols < 70` drops the segment text (`text = ""`, glyph kept for the
 //! bottom-bar rule and `motion_active = false`); `70 <= cols < 100` collapses to the glyph plus a
 //! percentage where the state has one (`38%`, `42%`), glyph only otherwise; `cols >= 100` shows
-//! the full text. Motion: `full` animates priorities 2–5 (progress/spinner per the table),
+//! the full text. Motion: `full` animates priorities 2–5 (progress/spinner per the §21.19 token
+//! table: `base` 200 ms for state change/progress, `tick` 100 ms for the spinner),
 //! `minimal` keeps only the spinner-grade priority-5 glyph, `reduced` has `motion_active = false`
-//! everywhere and uses the static glyph.
+//! everywhere, durations 0 and the static glyph. Snapshots are deterministic (virtual clock in
+//! tests; see `codex_proto::motion::virtual_time_ms`).
 
 use codex_proto::motion::{MotionMode, effective_tokens, spinner_cadence_ms};
 use codex_proto::{CodexError, ErrorCode, ErrorPayload};
@@ -100,9 +102,12 @@ pub(crate) struct SegmentOutput {
     pub glyph: &'static str,
     pub text: String,
     pub motion_active: bool,
-    /// Effective spinner cadence in ms from the §21.19 token table (`0` under reduced motion);
-    /// internal timing, not part of the four-key JSON snapshot.
+    /// Effective spinner cadence in ms from the §21.19 `tick` token (`100` full/minimal, `0`
+    /// reduced); internal timing, not part of the four-key JSON snapshot.
     pub cadence_ms: u64,
+    /// Effective state-change duration in ms (`base` = 200 full; `instant`/0 minimal/reduced);
+    /// internal timing, not serialized.
+    pub transition_ms: u64,
 }
 
 impl SegmentOutput {
@@ -178,18 +183,27 @@ pub(crate) fn render(input: &SegmentInput) -> SegmentOutput {
     };
     let mode = input.motion.token_mode();
     let tokens = effective_tokens(mode);
-    let spinner = tokens.iter().find(|token| token.name == "rate.spinner");
-    let progress = tokens.iter().find(|token| token.name == "rate.progress");
+    let tick = tokens.iter().find(|token| token.name == "tick");
+    let base = tokens.iter().find(|token| token.name == "base");
+    let instant = tokens.iter().find(|token| token.name == "instant");
     let motion_active = if input.cols < 70 {
         false
     } else {
         match priority {
-            // Priority 5 (queued) animates with the spinner cadence; priorities 2–4 animate with
-            // the progress cadence; reduced mode clears every token's `active`/`ms`.
-            5 => spinner.is_some_and(|token| token.active && token.ms > 0),
-            2..=4 => progress.is_some_and(|token| token.active && token.ms > 0),
+            // Priority 5 (queued) animates with the §21.19 `tick` spinner; priorities 2–4 use the
+            // `base` state-change duration; reduced mode clears every token's `active`/`ms`.
+            5 => tick.is_some_and(|token| token.active && token.ms > 0),
+            2..=4 => base.is_some_and(|token| token.active && token.ms > 0),
             _ => false,
         }
+    };
+    let transition_ms = if base.is_some_and(|token| token.active && token.ms > 0) {
+        base.map(|token| token.ms).unwrap_or(0)
+    } else {
+        instant
+            .filter(|token| token.active)
+            .map(|token| token.ms)
+            .unwrap_or(0)
     };
     SegmentOutput {
         priority,
@@ -197,6 +211,7 @@ pub(crate) fn render(input: &SegmentInput) -> SegmentOutput {
         text,
         motion_active,
         cadence_ms: spinner_cadence_ms(mode),
+        transition_ms,
     }
 }
 
@@ -464,6 +479,22 @@ mod tests {
         };
         assert!(render(&input(bg.clone(), 120, SegmentMotion::Full)).motion_active);
         assert!(!render(&input(bg, 120, SegmentMotion::Minimal)).motion_active);
+
+        let full = render(&input(fg_full(), 120, SegmentMotion::Full));
+        assert_eq!(full.cadence_ms, 100);
+        assert_eq!(full.transition_ms, 200);
+        let reduced = render(&input(fg_full(), 120, SegmentMotion::Reduced));
+        assert_eq!(reduced.cadence_ms, 0);
+        assert_eq!(reduced.transition_ms, 0);
+    }
+
+    fn fg_full() -> SegmentOwn {
+        SegmentOwn::Foreground {
+            label: "build".to_string(),
+            channel: "3".to_string(),
+            pct: 38,
+            elapsed: "12s".to_string(),
+        }
     }
 
     #[test]

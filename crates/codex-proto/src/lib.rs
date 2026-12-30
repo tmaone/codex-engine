@@ -86,8 +86,9 @@ pub use epoch::{Epoch, EpochClock};
 pub use error::{CodexError, ContractErrorClass, ErrorCode, ErrorPayload, NodeError, ParseError};
 pub use facet::{Facet, FacetEntry, FacetGroup, FacetMap, FacetSpec, NullReason};
 pub use motion::{
-    EASINGS, Easing, EffectiveToken, MOTION_TOKENS, MotionMode, MotionToken, effective_tokens,
-    spinner_cadence_ms,
+    EASINGS, Easing, EffectiveToken, MOTION_TOKENS, MotionMode, MotionToken, PERCENT_HZ, WAIT_HZ,
+    effective_tokens, percent_cadence_ms, spinner_cadence_ms, token, virtual_time_ms,
+    wait_cadence_ms,
 };
 pub use path::{
     Action, ActionKind, CallArgs, CellExpr, CellPath, FacetRequest, FacetSel, FlagArg, Literal,

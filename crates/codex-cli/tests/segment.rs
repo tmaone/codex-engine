@@ -4,7 +4,8 @@
 use std::process::Command;
 
 use codex_proto::motion::{
-    EASINGS, Easing, MOTION_TOKENS, MotionMode, effective_tokens, spinner_cadence_ms,
+    EASINGS, Easing, MOTION_TOKENS, MotionMode, effective_tokens, percent_cadence_ms,
+    spinner_cadence_ms, token, virtual_time_ms, wait_cadence_ms,
 };
 use serde_json::{Value, json};
 
@@ -209,9 +210,8 @@ fn motion_token_table_snapshots_full_minimal_reduced() {
             .iter()
             .map(|easing| easing.name())
             .collect::<Vec<_>>(),
-        vec!["linear", "ease-out"]
+        vec!["ease-out"]
     );
-    assert_eq!(Easing::Linear.name(), "linear");
     assert_eq!(Easing::EaseOut.name(), "ease-out");
 
     let raw: Vec<(&str, u64, Option<u32>, Easing)> = MOTION_TOKENS
@@ -221,15 +221,19 @@ fn motion_token_table_snapshots_full_minimal_reduced() {
     assert_eq!(
         raw,
         vec![
-            ("motion.instant", 0, None, Easing::Linear),
-            ("motion.fast", 120, None, Easing::EaseOut),
-            ("motion.base", 200, None, Easing::EaseOut),
-            ("motion.slow", 320, None, Easing::EaseOut),
-            ("rate.progress", 250, Some(4), Easing::Linear),
-            ("rate.spinner", 100, Some(10), Easing::Linear),
-            ("rate.wait", 1000, Some(1), Easing::Linear),
+            ("instant", 0, None, Easing::EaseOut),
+            ("fast", 80, None, Easing::EaseOut),
+            ("quick", 120, None, Easing::EaseOut),
+            ("base", 200, None, Easing::EaseOut),
+            ("slow", 300, None, Easing::EaseOut),
+            ("hold", 600, None, Easing::EaseOut),
+            ("tick", 100, Some(10), Easing::EaseOut),
         ]
     );
+    assert_eq!(token("quick").map(|token| token.ms), Some(120));
+    assert!(token("rate.progress").is_none());
+    assert_eq!(percent_cadence_ms(), 250);
+    assert_eq!(wait_cadence_ms(), 1000);
 
     let full = effective_tokens(MotionMode::Full);
     let full_view: Vec<(&str, u64, Option<u32>, bool)> = full
@@ -239,13 +243,13 @@ fn motion_token_table_snapshots_full_minimal_reduced() {
     assert_eq!(
         full_view,
         vec![
-            ("motion.instant", 0, None, true),
-            ("motion.fast", 120, None, true),
-            ("motion.base", 200, None, true),
-            ("motion.slow", 320, None, true),
-            ("rate.progress", 250, Some(4), true),
-            ("rate.spinner", 100, Some(10), true),
-            ("rate.wait", 1000, Some(1), true),
+            ("instant", 0, None, true),
+            ("fast", 80, None, true),
+            ("quick", 120, None, true),
+            ("base", 200, None, true),
+            ("slow", 300, None, true),
+            ("hold", 600, None, true),
+            ("tick", 100, Some(10), true),
         ]
     );
 
@@ -255,7 +259,7 @@ fn motion_token_table_snapshots_full_minimal_reduced() {
         .filter(|token| token.active)
         .map(|token| token.name)
         .collect();
-    assert_eq!(active_minimal, vec!["rate.spinner"]);
+    assert_eq!(active_minimal, vec!["tick"]);
     assert!(
         minimal
             .iter()
@@ -277,6 +281,9 @@ fn motion_token_table_snapshots_full_minimal_reduced() {
         MotionMode::parse("minimal").map(MotionMode::name),
         Some("minimal")
     );
+    assert_eq!(virtual_time_ms(3, MotionMode::Full), 300);
+    assert_eq!(virtual_time_ms(3, MotionMode::Minimal), 300);
+    assert_eq!(virtual_time_ms(3, MotionMode::Reduced), 0);
 }
 
 #[test]

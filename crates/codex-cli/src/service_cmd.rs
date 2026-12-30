@@ -628,6 +628,9 @@ fn resolve_socket(scope: Scope, home: &Path, state_dir: &Path, uid: &str) -> Pat
     if let Some(socket) = env_nonempty("CODEX_SOCKET") {
         return PathBuf::from(socket);
     }
+    // `home` is only read by the macOS Library path branch (Linux resolves the socket from
+    // XDG_RUNTIME_DIR/state); keep the parameter warning-free on Linux builds.
+    let _ = home;
     #[cfg(target_os = "macos")]
     {
         let _ = state_dir;

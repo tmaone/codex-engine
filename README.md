@@ -133,9 +133,10 @@ codex daemon segment --json [--cols N] [--motion full|minimal|reduced] [--state 
 
 The segment renderer is pure (`segment.rs`): §21.7.2 seven priorities with exact glyphs/texts,
 width collapse at <100 cols and drop to the glyph at <70, and §21.19 full/minimal/reduced motion.
-Motion timing is a closed token table in `codex_proto::motion` (`motion.instant/fast/base/slow`,
-`rate.progress/spinner/wait`, `linear`/`ease-out`): `full` uses all, `minimal` keeps only
-`rate.spinner`, and `reduced` disables animation (`motion_active = false`, durations 0).
+Motion timing is a closed token table in `codex_proto::motion` (§21.19: `instant 0`, `fast 80`,
+`quick 120`, `base 200`, `slow 300`, `hold 600`, `tick 100` ms; percent 4 Hz / wait 1 Hz derived
+cadences; ease-out everywhere): `full` uses all, `minimal` keeps only `tick` (spinner), and
+`reduced` disables animation (`motion_active = false`, durations 0).
 
 ## Sessions (M7.0, T140)
 
