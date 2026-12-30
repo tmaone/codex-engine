@@ -1269,16 +1269,44 @@ fn status_output(ctx: &ServiceContext, json_output: bool) -> Result<String, Code
             }
         }
     }
+    // §18.6: merge the manager state (T137) with the daemon's own state and live socket status.
+    let daemon = crate::daemon_cmd::probe_daemon(&ctx.state_dir, &ctx.socket);
+    let running = running || daemon.running;
+    let pid = daemon.pid.or(pid);
+    let segment = crate::segment::render(&crate::segment::SegmentInput {
+        own: crate::segment::SegmentOwn::Idle,
+        cols: 120,
+        motion: crate::segment::SegmentMotion::Full,
+    })
+    .display();
     if !json_output {
+        let optional = |value: Option<u64>| {
+            value
+                .map(|value| value.to_string())
+                .unwrap_or_else(|| "null".to_string())
+        };
         return Ok(format!(
-            "manager: {}\nunit: {}\ninstalled: {installed}\nloaded: {loaded}\nrunning: {running}\npid: {}\n",
+            "manager: {}\nunit: {}\ninstalled: {installed}\nloaded: {loaded}\nrunning: {running}\npid: {}\nlive: {}\nuptime_s: {}\nversion: {}\nsocket: {}\nworkers: {}\nqueue_depth: {}\nlast_restart: {}\nreloads: {}\nsegment: {}\n",
             ctx.manager.name(),
             ctx.unit_path
                 .as_ref()
                 .map(|path| path.display().to_string())
                 .unwrap_or_else(|| "none".to_string()),
             pid.map(|pid| pid.to_string())
-                .unwrap_or_else(|| "null".to_string())
+                .unwrap_or_else(|| "null".to_string()),
+            daemon.live,
+            optional(daemon.uptime_s),
+            daemon.version.as_deref().unwrap_or("null"),
+            daemon.socket,
+            optional(daemon.workers),
+            optional(daemon.queue_depth),
+            daemon
+                .last_restart
+                .as_ref()
+                .map(Value::to_string)
+                .unwrap_or_else(|| "null".to_string()),
+            optional(daemon.reloads),
+            segment
         ));
     }
     let unit = ctx
@@ -1294,6 +1322,15 @@ fn status_output(ctx: &ServiceContext, json_output: bool) -> Result<String, Code
         "pid": pid_json,
         "unit": unit,
         "manager": ctx.manager.name(),
+        "live": daemon.live,
+        "uptime_s": daemon.uptime_s,
+        "version": daemon.version,
+        "socket": daemon.socket,
+        "workers": daemon.workers,
+        "queue_depth": daemon.queue_depth,
+        "last_restart": daemon.last_restart,
+        "reloads": daemon.reloads,
+        "segment": segment,
     });
     let mut text = serde_json::to_string(&value)
         .map_err(|error| validation(format!("cannot render status JSON: {error}")))?;

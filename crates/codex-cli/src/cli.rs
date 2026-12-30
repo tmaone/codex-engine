@@ -228,6 +228,51 @@ command run)."
         #[command(subcommand)]
         command: ServiceCommand,
     },
+    /// Daemon: foreground `run` loop and the pure daemon-segment renderer (§18.4, §21.7.2)
+    Daemon {
+        #[command(subcommand)]
+        command: DaemonCommand,
+    },
+}
+
+/// The `codex daemon` subcommands.
+#[derive(Debug, Subcommand)]
+pub(crate) enum DaemonCommand {
+    /// Run the foreground supervised daemon loop (socket, state file, signals, log)
+    Run {
+        /// Unix socket path (default: CODEX_SOCKET else the §18.3 rule)
+        #[arg(long)]
+        socket: Option<String>,
+        /// State directory (default: CODEX_STATE_DIR / XDG / platform default)
+        #[arg(long)]
+        state_dir: Option<String>,
+    },
+    /// Render the §21.7.2 daemon segment for this client
+    Segment {
+        /// Print one JSON object `{priority, glyph, text, motion_active}`
+        #[arg(long)]
+        json: bool,
+        /// Available column width (collapses below 100 and drops below 70)
+        #[arg(long)]
+        cols: Option<u16>,
+        /// Motion mode: full | minimal | reduced (§21.19)
+        #[arg(long, value_enum)]
+        motion: Option<DaemonMotionArg>,
+        /// Explicit segment-input JSON (or a file containing it) for tests
+        #[arg(long)]
+        state: Option<String>,
+    },
+}
+
+/// §21.19 motion selector accepted by `codex daemon segment --motion`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, ValueEnum)]
+pub(crate) enum DaemonMotionArg {
+    /// Progress and spinner motion (default)
+    Full,
+    /// Keep only spinner-grade motion
+    Minimal,
+    /// No animation; static glyphs
+    Reduced,
 }
 
 /// The `codex service` operations (§18.2).

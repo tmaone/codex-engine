@@ -29,6 +29,7 @@ codex-mcp = { version = "0.0.1", path = "../codex-mcp" }
 codex-proto = { version = "0.0.1", path = "../codex-proto" }
 codex-write = { version = "0.0.1", path = "../codex-write" }
 serde_json = "1"
+signal-hook = "0.3"
 
 [dev-dependencies]
 blake3 = "1.8"

@@ -115,6 +115,25 @@ codex service status --json      # installed, loaded, running, pid, unit, manage
 The unit runs `<codex> daemon run` (`codex daemon run` arrives in T138); `upgrade` reports
 `not yet (T139)`.
 
+## Daemon (M7.0, T138)
+
+`codex daemon run` is the supervised foreground loop (`CODEX_STATE_DIR` / `--state-dir`, socket
+from `CODEX_SOCKET` / `--socket` else the §18.3 rule): single-instance lock
+`<state>/daemon.lock`, atomic `<state>/daemon.json`, `<state>/logs/daemon.log`, a line-delimited
+Unix socket (`{"op":"ping"}`, `{"op":"status"}`, unknown → `E_NOT_FOUND`, malformed → `E_PARSE`),
+and `signal-hook` SIGTERM/SIGINT (graceful, exit 0 — parks under launchd) / SIGHUP (reload
+`config.toml`, bump `reloads`). `CODEX_SERVICE_LIVE=1` gates T137 manager commands, not the
+daemon's own socket/state.
+
+```bash
+codex daemon run [--socket PATH] [--state-dir PATH]
+codex service status --json   # manager fields + live/pid/uptime_s/version/socket/workers/queue_depth/last_restart/reloads/segment
+codex daemon segment --json [--cols N] [--motion full|minimal|reduced] [--state JSON]
+```
+
+The segment renderer is pure (`segment.rs`): §21.7.2 seven priorities with exact glyphs/texts,
+width collapse at <100 cols and drop to the glyph at <70, and §21.19 full/minimal/reduced motion.
+
 ## Crates
 
 | Crate | What it is |

@@ -22,6 +22,7 @@ mod addr;
 mod audit_cmd;
 mod cli;
 mod ctx_cmd;
+mod daemon_cmd;
 mod fn_cmd;
 mod get;
 mod index_cmd;
@@ -30,6 +31,7 @@ mod mcp_cmd;
 mod recall_cmd;
 mod render;
 mod run;
+mod segment;
 mod service_cmd;
 mod tree;
 mod write;
@@ -113,6 +115,7 @@ fn main() -> ExitCode {
         },
         Command::Mcp { read_only, agent } => mcp_cmd::run(read_only, agent),
         Command::Service { command } => service_cmd::run_command(command),
+        Command::Daemon { command } => daemon_cmd::run_command(command),
     };
     match result {
         Ok(output) => {
