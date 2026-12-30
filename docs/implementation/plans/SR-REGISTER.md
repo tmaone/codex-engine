@@ -938,3 +938,7 @@ speed → quality → combo → adopt; characterisation record; failures kept) a
 `codex models bench` / `--combo`; the `models/` folder at the repo root (`models.md` one page,
 `findings.md`, `benchmarks.md`, `README.md`) as the human front, amended as findings land.
 Folded §30.18, R351–R353, D266–D268.
+
+**Annex D order (owner schedule, 2026-12-30) — D281.** M8.0 → M6 → M8.5 → M6.5 → M6.7 → M7.5
+→ M5 → M9.0 → M3 → M3.5 (TUI family after); M3 row embedder = bge-small int8 (2-R47); M5 TUI
+slice deferred with the TUI family.
