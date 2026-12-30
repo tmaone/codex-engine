@@ -821,6 +821,12 @@ load, not a file the user maintains:
 | `grammar.*` / `schema.*` | text | Contract schema | compiled, cached per hash |
 | `seed.vectors` | binary | seed embeddings | build artifact, not downloaded |
 
+**User-facing classes (SR-16, §30.13).** The roles above are the asset-level identifiers; the
+user-facing view is `models.<class>.<function>` — `language` (`parse` = `llm.parse`, `companion` =
+`llm.companion`, `classify`), `coding` (`code`, `terminal`), `embedding` (`embed.code`,
+`embed.text`), `rerank` (`shortlist` = `rerank.shortlist`). See §30.13–§30.17 for the roster,
+bindings and tuning.
+
 The manifest is a TOML/JSON document beside each snapshot:
 
 ```toml
@@ -1012,7 +1018,8 @@ still to be measured on a host that has an OpenMP runtime.
 ### 30.8 Lifecycle verbs
 
 `codex models status | ls | ensure <role> | verify <id> | update <role> | upgrade | gc | remove
-<id> | export <id> | import <archive>`. `gc` removes snapshots not referenced by `refs/` and not
+<id> | export <id> | import <archive>`, plus (SR-16, §30.15–§30.17) `codex models list | enlist <id>[@<variant>]
+[--profile minimal|standard|full] | unlist | bind | unbind | tune | why | serve`. `gc` removes snapshots not referenced by `refs/` and not
 pinned and older than the last N-1 per role; `remove` refuses a pinned or active asset; `export`
 writes a manifest + blobs archive (for an offline machine or a repo artifact); `import` verifies
 and registers. Scheduled housekeeping is a §28 `maintenance` job (monthly gc, daily size
@@ -1077,9 +1084,188 @@ pub struct ParamRegistry { presets: BTreeMap<Role, Params>, overrides: ConfigMap
 Not a package manager (no dependency resolution, no system installs); not a model hub (no
 publishing, no sharing); not a training engine (training is offline and out of the engine, §31.6);
 not a provider router (the engine is local-first; a user may still point a separate client at a
-hosted API, but the engine's own path has no external provider dependency).
+hosted API, but the engine's own path has no external provider dependency — a binding target is a
+local model or a codex network node, never a third-party API, §30.15, §30.17, Q125).
 
 ---
+
+### 30.13 The `models` root domain: classes, and the three faces of a model (SR-16)
+
+`models` is the 17th registered root domain (§7.5). A model is not a file and not a name: it is a
+classed, versioned **candidate** with a measured record, and the domain answers three questions
+about it:
+
+| face | node | what it is |
+|---|---|---|
+| **adopted** | `models.adopted.<id>` | the project's roster — what has been tested to work, may be enlisted, and is shipped read-only in the seed (§30.14) |
+| **enlisted** | `models.enlisted.<id>` | what **this host** has verified and enabled (§30.15) |
+| **bound** | `models.<class>.<function>.default`, `models.<class>.default`, `models.local.default`, `models.network.default`, `models.default` | which model serves which function here (§30.15) |
+
+Computed views: `models.host.*` (the facts the tuner reads, aliased from `sys.*`),
+`models.tuning.<id>` (§30.16), `models.coverage.<function>` (`ok | degraded | off`),
+`models.effective.<class>.<function>` (the resolution winner and its source).
+
+**Classes (closed in v1).** A class is *what a model is asked to do* — plain names, no model
+jargon; the amount of quality is a separate axis, the rung (`standard`/`thorough`/`ultra`, §32.8):
+
+| class | asked to do | functions (engine role, §30.2) |
+|---|---|---|
+| `models.language` | understand and write natural language: intent parsing, slot filling, summaries, explanations, companionship | `parse` (`llm.parse`), `companion` (`llm.companion`), `classify` (`classify.*`) |
+| `models.coding` | write, edit and reason about code and terminal workflows: code generation and edits, shell/terminal command synthesis, tool-call plans | `code` (generate/edit), `terminal` (command and workflow synthesis) — output is still a `Contract<Skeleton>` / patch through the gate, never executed blind |
+| `models.embedding` | vectors for the semantic tier | `embed.code`, `embed.text` |
+| `models.rerank` | shortlist reordering for fusion | `shortlist` (`rerank.shortlist`) |
+
+**Reserved** (named, not in v1): `models.vision` (images, screenshots), `models.audio`
+(transcription). Nothing else takes a class: a different prompt or thinking mode is a **profile**
+or a **rung**, never a second class.
+
+**Naming.** The canonical record is `models.adopted.<id>` (`classes = [...]`,
+`functions = [...]`, `roles = [...]`); convenience views `models.<class>.<id>` resolve to the
+adopted entry when it belongs to the class. A concrete target is `<id>@<variant>` (§30.14), a
+remote target is `node.<alias>.models…` (§30.17).
+
+### 30.14 The adopted roster, variants, and how a model is adopted (SR-16)
+
+`models.adopted.<id>` — `<id>` a slug `<family>-<params>` (`qwen3.5-4b`, `qwen4-35b-a3b`):
+
+```
+state        = "adopted" | "candidate" | "retired"
+family, params_total, params_active?, context, licence
+classes[]    = ["language", "coding", ...]         functions[] = ["parse", ...]   roles[] (§30.2)
+runtime      = "llama.cpp" | "ort"
+variants.<quant> = { scheme, format: "gguf", file_bytes, loads_bytes, min_ram_mb, min_vram_mb,
+                     offload: { engram: "ssd"|"ram", experts: "gpu"|"ram"|"cpu"|"ssd" },
+                     tokens_per_sec: { <host> -> n }, quality: { <gate> -> score },
+                     source, sha256 }
+gates.<class>  = { gate, result, dossier }        evidence = "2-R98", record = "D265"
+fit          = { ram_this_host_mb, rss_mb, ctx, note }
+```
+
+**Variants are first-class.** A model is adopted as a family with a variant set; `id@variant`
+names one concretely. A variant declares its **quantisation scheme** and where the tables that do
+not fit live — the dynamic-quant schemes (Unsloth Dynamic v3.5 on Qwen4-35B-A3B, 2026-12-28: per-
+tensor mixed quant with an agentic imatrix calibration; its published claim is near-BF16 recovery
+on Terminal Bench with 10–20 % less reasoning) and the MoE/engram offload (`engram` n-gram table
+read from SSD, experts on CPU with a GPU cache). A variant whose file is 19 GB but **loads** 6 GB
+is judged by `loads_bytes`, never by `file_bytes`; `min_ram_mb` is what the host must give to
+`loads_bytes`.
+
+**Adoption protocol** — `candidate` → measured → `adopted` (a decision record plus the catalogue
+entry; shipped in the seed, read-only):
+
+1. licence recorded (no candidate excluded on licence — the standing policy; `licence` in the entry);
+2. the **gate for each class** the candidate claims: `language` — the §32.8 floor ladders (2B
+   standard, 4B thorough; the 0.8B floor is dropped); `coding` — a coding/terminal eval gate
+   (`eval/coding/`, Q126); `embedding` — the §26.8 semantic gates on the semantic subset;
+   `rerank` — the shortlist gate;
+3. our budgets (load time, RSS, tok/s floor on the tiers of §30.6);
+4. safety (§30.10).
+
+A candidate that fails is kept `candidate` with the failing number in its entry — never dropped.
+Testing a candidate is a **research probe under the GPU lease**, not a build task.
+
+**Candidates (2026-12-30).** `qwen4-35b-a3b` with the **Unsloth Dynamic v3.5** variants
+(`UD-Q3_K_XL`/`UD-Q4_K_XL`) is a candidate: 3-bit runs on 18 GB RAM with the 11.5 GB engram on
+SSD; to be measured against the adopted 35B variant on the language extraction ladder, the
+semantic subset and the coding/terminal gate, with tok/s, RSS and SSD-hit behaviour recorded
+(`2-R98`). Nothing about it is adopted until the numbers exist.
+
+### 30.15 Enlistment, profiles and bindings (SR-16)
+
+`codex models list` shows the adopted roster with `enlisted`, `bound`, `state` and the host fit.
+`codex models enlist <id>[@<variant>]` ensures and verifies the asset (§30.4) and sets
+`models.enlisted.<id> = true`; `unlist` clears the mark (`gc`, §30.8, removes the bytes later).
+
+**Profiles** (`codex models enlist --profile <name>`) name a set of enlistments:
+
+| profile | brings | consequence |
+|---|---|---|
+| `minimal` | `language` — `parse` only, the standard floor, smallest variant | no embeddings: the semantic tier is off (`models.coverage.embedding = "off"`, `status.semantic = null`); recall stays lexical + fuzzy; gates, REPL and the write path are unaffected — the engine must stand with no model at all |
+| `standard` | `language` `parse` + `companion`; `embedding` (`embed.code`, `embed.text`) | semantic recall on; the hybrid gates (§25) |
+| `full` | `standard` + `coding` (`code`, `terminal`) + `rerank` + the thorough/ultra language rungs | code and terminal workflows, reranked fusion |
+
+**Bindings** (cells, writable through the gate; `models.effective.<class>.<function>` is the
+computed winner and `models.coverage.<function>` its state):
+
+| cell | meaning |
+|---|---|
+| `models.default` | the fallback for every otherwise-unbound function (`<id>@<variant>` or `none`) |
+| `models.local.default` | the model used for local work — the local fallback when a class is bound to a node |
+| `models.network.default` | the node service used when a target says `network` |
+| `models.<class>.default` | the class default |
+| `models.<class>.<function>.default` | the function binding |
+
+A **target** is `<id>@<variant>` (a local enlisted model), `node.<alias>.models.<class>[.<function>]`
+(a node's served model, §30.17), or `none`. Resolution: function → class → `models.local.default`
+→ `models.default`. A binding to a model that is not enlisted is **not** silently substituted:
+it resolves to `E_MODEL_NOT_ENLISTED` (hint: `codex models enlist …`). A remote target whose node
+is unavailable falls back to `models.local.default` when one is bound (`coverage = degraded`),
+else `E_MODEL_UNAVAILABLE`. `models.<class>.local_only = true` refuses network targets for that
+class.
+
+Examples: (a) minimal — `models.language.parse.default = qwen3.5-4b@Q4_K_M`, the rest `none`;
+(b) mixed — `models.local.default = qwen3.5-4b@Q4_K_M`, `models.coding.default = node.titan.models.coding`,
+`models.language.parse.default` unset (resolves to the local default);
+(c) full local — `models.language.companion.default = qwen4-35b-a3b@UD-Q4_K_XL` with
+`models.language.parse.default = qwen3.5-4b@Q4_K_M`, embedding and rerank local.
+
+**The parse path stays local by default**: intent parsing has a sub-100 ms budget; a remote
+target there is allowed only when explicitly bound and is flagged in `coverage` (a WAN round trip
+fails the budget — record the measured cost when it is tried).
+
+### 30.16 Host tuning: the profile the engine derives (SR-16)
+
+Every enlisted target gets a **derived tuning profile**, one per (model, variant, host):
+
+```
+models.tuning.<id>  (or models.tuning.<id>@<variant>) = {
+  variant, ctx, n_threads, n_batch, n_ubatch, n_gpu_layers,
+  n_cpu_moe?, moe_cache_mib?, moe_cache_host_mib?, moe_cache_cpu_share?,
+  engram: "ssd"|"ram", mmap, estimated_rss_mb,
+  source: "derived" | "measured" | "user", tuning_version }
+```
+
+The inputs are `models.host.*` (`sys` RAM total/available, cores, GPU/Metal, disk free) and the
+variant's `fit`/`loads_bytes`/offload record (§30.14). The rules start from the measured profile
+of §30.7 (`n_ctx` 8192 extraction / 4096 runtime, `n_threads` 4, `n_batch` 4096, flash auto) and
+the variant table: choose the **largest variant that fits** the host tier (§30.6) — the tuner
+computes the arithmetic and picks, it does not guess; for MoE variants it also decides the expert
+placement (`n_cpu_moe`, the GPU cache `moe_cache_mib`, the host cache) and whether the engram is
+read from SSD or held in RAM, and records the resulting `estimated_rss_mb` against the tier
+budget.
+
+- **Explainable**: `codex models why models.tuning.<id>` shows the inputs, the chosen profile
+  and the reason each knob took its value (the same shape as other `why` answers).
+- **Cached and versioned**: `state/models/tuning.json`; any change of the profile (new RAM
+  reading class, new variant, new rule) mints a `tuning_version` and is audited; a change of
+  profile never happens silently mid-session.
+- **Overridable**: `[models.tuning.<id>]` in `config.toml` wins and is marked `source = "user"`.
+- **Calibratable**: `codex models tune <id> [--measure]` prints the derived profile; `--measure`
+  benchmarks a small matrix (ctx × threads × expert placement) for the target and pins the
+  fastest profile that stays inside the budget as `source = "measured"` with its numbers.
+- The tuner never silently raises precision or moves a table back into RAM to make a number look
+  better; it respects the tier and the budget (a model that does not fit is `degraded` or not
+  enlisted — `models.status` says which and why).
+
+### 30.17 Models over the network: serving and binding a node's model (SR-16)
+
+A node may **serve** an enlisted model over the codex network (§37):
+
+- **Grant** `models.serve` (§37.4) with `{classes, max_concurrent, ctx_max, allow_remote_context}`;
+  `codex models serve <id>@<variant> [--class <class>]` exposes it on the op protocol (§37.2):
+  `MODEL_CAPS` (id, class, functions, ctx, quant, tokens/s), `MODEL_INFER` (class, function,
+  prompt/messages, schema/grammar, max tokens, stream → tokens / structured value), `MODEL_EMBED`,
+  `MODEL_RERANK` — DRISL values, gated by the peer's grant, audited on both sides
+  (`op = "model.infer"` …), quota from `max_concurrent`.
+- **Binding**: a remote target `node.<alias>.models.<class>[.<function>]` is bound like any local
+  target (§30.15) — the user's case: a headless server serves the 35B, the laptop enlists only the
+  4B and binds `models.coding.default = node.titan.models.coding`.
+- **Privacy**: with a remote target the prompt and context leave the host — the requesting side
+  audits the peer, model and class; the serving side decides with `allow_remote_context`.
+- **Fallback**: node offline or grant refused → `models.local.default` (`coverage = degraded`) or
+  `E_MODEL_UNAVAILABLE`; the engine never waits on a network for the parse hot path.
+- **Not a hosted API**: the only remote target is a codex network node; a third-party provider is
+  out of scope (§30.12, Q125).
 
 ## 31. Learning: how the system gets better with use
 

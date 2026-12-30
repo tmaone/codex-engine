@@ -914,3 +914,21 @@ verdict note.
 the pool is the networks/domains the user owns. Two or more networks (e.g. two domains the same
 user owns) federate, and the single-network facilities (mDNS/pkarr discovery, NAT traversal,
 relays, pairing) are assumed to extend across the federation; facilitation = open M9.0 work.
+
+## SR-16 — Models: classes, the adopted roster, bindings, tuning, network serving (2026-12-30)
+
+**Status:** agreed — folded §30.13–§30.17, R343–R350, D258–D265, Q125–Q126, Annex D M3.5 + M9.0
+model serving, `2-R98`.
+
+**Ruling.** Classes `models.language` / `models.coding` / `models.embedding` / `models.rerank`
+(closed v1; vision, audio reserved; quality = §32.8 rung). `models.adopted.<id>` roster (variants
+with quant scheme + engram/experts offload, gates, evidence); `models.enlisted.<id>` and profiles
+`minimal|standard|full`; bindings `models.<class>.<function>.default` → `models.<class>.default`
+→ `models.local.default` → `models.default`, targets `<id>@<variant>` or `node.<alias>.models…` or
+`none`; the host tuner `models.tuning.<id>` (derived, explainable, versioned, overridable,
+`--measure`); model serving over the network (`models.serve` grant, `MODEL_*` ops, audited,
+`allow_remote_context`, local fallback); Qwen4-35B-A3B Unsloth Dynamic v3.5 = candidate (D265;
+test under the GPU lease, `2-R98`). Open: **Q125** (hosted API target — recommended no),
+**Q126** (coding gate set and threshold).
+
+---

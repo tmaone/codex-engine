@@ -1,6 +1,6 @@
 # M9.0 — The codex network: Definition of Ready (outline; ordered when its dependencies land)
 
-**Milestone:** M9.0 (v0.13, Annex D, Ring 4) · **Weeks:** 7 (estimate) · **Closes:** SR-14, SR-15
+**Milestone:** M9.0 (v0.13, Annex D, Ring 4) · **Weeks:** 7.5 (estimate) · **Closes:** SR-14, SR-15
 (§37.0–37.9); the network rows of §37 · **Depends on:** M1 write gate, M1.5 language (`Host` seam),
 M2 recall, M4 grants/audit/tokens, M5 `pkg`, M7.0 service attachment, M7.5 `dev`/`container`, M8.5
 contract/envelope. **Records:** `SR-14`, `SR-15`; dossiers `2-R96`, `2-R97`.
@@ -58,6 +58,7 @@ settlement (declined). Crates: `codex-net`, `codex-share` (§29.1).
 | N8 | mirror role + **workspace sets**: `share.mirror` replica (hold + serve, no write), `codex net mirror attach/list`; `share.<name>.kind = "workspace"` (`paths`, `require_replicas`, `codex home attach|status|detach`), mount view over the set, recovery test (fresh host joins + attaches) |
 | N9 | federation: `codex net peer` (peering record CLI), capability exposure per direction, libp2p path end-to-end, two-network test (2 + 2 nodes) |
 | N10 | optional mounts: `fuser`/fuse3 on Linux; FSKit primary + FUSE-T fallback on macOS (no kext); read-only 9P export optional |
+| N12 | model serving (SR-16, §30.17): `models.serve` grant, `MODEL_CAPS/INFER/EMBED/RERANK` ops over the op protocol (streaming, schema/grammar), `codex models serve`, remote binding `node.<alias>.models.<class>` resolving through `models.effective`, both-sides audit, `allow_remote_context`, local fallback |
 | N11 | exit doc + benches: `tests/M9-EXIT.md` (the Annex D criterion rows), `benches/M9.md` (pair+join time, remote read/write RTT, DRISL encode/decode, dispatch + bundle latency, share sync throughput + block-delta ratio, replica hold/serve, home attach restore time, conflict copy) |
 
 ## 4. Exit criteria (Annex D M9.0, binary)
@@ -76,10 +77,11 @@ settlement (declined). Crates: `codex-net`, `codex-share` (§29.1).
 5. **The network-resident home**: a laptop's workspace set (fish/TOML configs + a workspace) lives
    on a server mirror (`require_replicas` satisfied); a fresh host joins and `codex home attach`
    restores the same paths, verified (BLAKE3); the mirror holds no write capability.
-6. Two federated networks exchange one capability over the **libp2p** backend (peering record
+6. A bound remote model (`models.coding.default = node.titan.models.coding`) answers `MODEL_INFER` over the network with audit on both sides; the laptop's local default takes over when the node is offline (`coverage = degraded`).
+7. Two federated networks exchange one capability over the **libp2p** backend (peering record
    signed on both sides; cross-network grant); the peer sets are enumerable (`codex net peers`).
-7. P8 across the wire: no secret value in any card/text/blob preview crossing the network.
-8. `cargo fmt --check`, `cargo clippy --workspace --all-targets -- -D warnings`,
+8. P8 across the wire: no secret value in any card/text/blob preview crossing the network.
+9. `cargo fmt --check`, `cargo clippy --workspace --all-targets -- -D warnings`,
    `cargo test --workspace` green; `tests/M9-EXIT.md`; no kext; no `unsafe` without justification;
    **no SHA-256 content hash, no DASL/IPFS CID export, no swarm/DHT/indexer** in the tree.
 

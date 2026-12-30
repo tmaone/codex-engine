@@ -466,9 +466,9 @@
    "title": "7.5 Domains",
    "file": "7.5-7-5-domains.md",
    "kind": "sub",
-   "lines": 62,
-   "bytes": 5827,
-   "sha256": "f17ffdea20cdbed2a7c8c07bfe1e2c93eaee1c6e8b0bc21c2e4d72deb1e2ac0b"
+   "lines": 63,
+   "bytes": 6208,
+   "sha256": "736a4e09ec486b868f37daae69507ff2b30ee63b06a5f1fb9177682c3a34c9ff"
   },
   {
    "addr": "7.6",
@@ -2555,8 +2555,8 @@
    "file": "29.1-29-1-binaries-and-crates.md",
    "kind": "sub",
    "lines": 24,
-   "bytes": 1966,
-   "sha256": "5d312ac65135e821258e03b285776fbdfa341e33ee8c43ef833437ebfaae4a23"
+   "bytes": 2023,
+   "sha256": "5631e0114ec6d00c028123734f83b11f307a3870a719404076399cb543f1f62a"
   },
   {
    "addr": "29.2",
@@ -2617,9 +2617,9 @@
    "title": "30.2 The catalogue and the manifest",
    "file": "30.2-30-2-the-catalogue-and-the.md",
    "kind": "sub",
-   "lines": 52,
-   "bytes": 2086,
-   "sha256": "e593a0a40321e0f0895f8e283fd71e42ca06d354da5903e4e1157c008dd0d36a"
+   "lines": 58,
+   "bytes": 2490,
+   "sha256": "dbaf75fa36d87e8e905a93a16589e68eaedcea739e4631df0a9a5cd4f9c84307"
   },
   {
    "addr": "30.3",
@@ -2671,9 +2671,9 @@
    "title": "30.8 Lifecycle verbs",
    "file": "30.8-30-8-lifecycle-verbs.md",
    "kind": "sub",
-   "lines": 10,
-   "bytes": 601,
-   "sha256": "61ea72bb4000a1cf6a8908ab41298aa083f2f550a39e737d4a9afd985e9821b9"
+   "lines": 11,
+   "bytes": 760,
+   "sha256": "a166e7530cf14ddf8b8394e0ccb01fa9ef03341d95d95fbef84a150199ebc8a2"
   },
   {
    "addr": "30.9",
@@ -2707,9 +2707,54 @@
    "title": "30.12 Non-goals",
    "file": "30.12-30-12-non-goals.md",
    "kind": "sub",
-   "lines": 9,
-   "bytes": 388,
-   "sha256": "71900cd2bfa03ef7acbddcb55b4b69f0326b44f2766db92dbfb81270c7c430ca"
+   "lines": 10,
+   "bytes": 499,
+   "sha256": "6462e0a2fd62394c4c710580e62f1aa4ccb66e1b4d64768ac13dc83ed8e9330c"
+  },
+  {
+   "addr": "30.13",
+   "title": "30.13 The `models` root domain: classes, and the three faces of a model (SR-16)",
+   "file": "30.13-30-13-the-models-root-domain.md",
+   "kind": "sub",
+   "lines": 35,
+   "bytes": 2555,
+   "sha256": "09802341dcd5d1f7b5e0b7c1698898baa9181a78b0c1bbe5f07998db49e0fe42"
+  },
+  {
+   "addr": "30.14",
+   "title": "30.14 The adopted roster, variants, and how a model is adopted (SR-16)",
+   "file": "30.14-30-14-the-adopted-roster-variants.md",
+   "kind": "sub",
+   "lines": 46,
+   "bytes": 2837,
+   "sha256": "467272269709aadbfc8da667d3cf2489b8589bdf65726e6906a16a3c86479272"
+  },
+  {
+   "addr": "30.15",
+   "title": "30.15 Enlistment, profiles and bindings (SR-16)",
+   "file": "30.15-30-15-enlistment-profiles-bindings.md",
+   "kind": "sub",
+   "lines": 43,
+   "bytes": 2965,
+   "sha256": "74ebfdf2c7ad413f3218f3949aeae58108cc97972c8fe24d7bad97eae70d0935"
+  },
+  {
+   "addr": "30.16",
+   "title": "30.16 Host tuning: the profile the engine derives (SR-16)",
+   "file": "30.16-30-16-host-tuning.md",
+   "kind": "sub",
+   "lines": 34,
+   "bytes": 2172,
+   "sha256": "45dc9a5c69d2854ea98edde8c8dd0e6f5183251e63d96e7eaea0c9c317c288dd"
+  },
+  {
+   "addr": "30.17",
+   "title": "30.17 Models over the network: serving and binding a node's model (SR-16)",
+   "file": "30.17-30-17-models-over-the-network.md",
+   "kind": "sub",
+   "lines": 20,
+   "bytes": 1454,
+   "sha256": "c019c5fc82c9843f2e741ebaa3088bafdf88ccfe155476edf2442d600862bdfb"
   },
   {
    "addr": "31.0",
@@ -3463,9 +3508,9 @@
    "title": "37.2 Transport, the op protocol and federation",
    "file": "37.2-37-2-transport-op-protocol-federation.md",
    "kind": "sub",
-   "lines": 51,
-   "bytes": 4239,
-   "sha256": "7908747dd08bce2a8b39d44b5ace33b307a110af4babed34f03deb7dcc5748ad"
+   "lines": 52,
+   "bytes": 4318,
+   "sha256": "51cc311e6d8db310d4c4348b55b16fc6cdab9ad4e63c469d0390ed20d91c4d2d"
   },
   {
    "addr": "37.3",
@@ -3481,9 +3526,9 @@
    "title": "37.4 Capabilities, grants and users",
    "file": "37.4-37-4-capabilities-grants-users.md",
    "kind": "sub",
-   "lines": 27,
-   "bytes": 2097,
-   "sha256": "65130048304a9ffb345841e988d80645da4aa2d2aa82aba274889e5e1d392714"
+   "lines": 31,
+   "bytes": 2428,
+   "sha256": "9ee1cca5a064aa96c7615ccb7cc3a9fc1138c93f46a4ebff4a11d3dac294a486"
   },
   {
    "addr": "37.5",
@@ -3616,9 +3661,9 @@
    "title": "Annex D \u2014 Milestones",
    "file": "D-annex-d-milestones.md",
    "kind": "annex",
-   "lines": 51,
-   "bytes": 11357,
-   "sha256": "d55db42b4ab11cb41a848b211d1d1f21480896f27e5ec386f51a74ebb649c16e"
+   "lines": 53,
+   "bytes": 12267,
+   "sha256": "d1451ba201b7112fe85022d6d4b8ae3c069d646d07667252397c4a387c56a2a4"
   },
   {
    "addr": "E.0",

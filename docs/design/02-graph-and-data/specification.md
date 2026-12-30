@@ -211,6 +211,7 @@ in `status`, not a facet.
 | `jobs` | scheduled routines | jobs db + scheduler | 2 | `jobs.refresh_indexes@next_run` |
 | `comp` | one component, all its surfaces (v0.2, C7) | facet `@component` + recipe + convention + package list, computed | mixed | `comp.fish.completions`, `comp.fish.config@layers` |
 | `ctx` | session context (v0.2, C8) | session state: cwd, aliases, history | 2 | `ctx.cwd`, `ctx.aliases.fish`, `ctx.history[0]` |
+| `models` | adopted models, what this host has, and what serves each function (v0.2, SR-16 §30.13–§30.17) | the §30 asset store + adopted roster + bindings: `models.adopted.<id>`, `models.enlisted.<id>`, `models.<class>.<function>.default`, `models.tuning.<id>` | 1 | `models.language.parse.default`, `models.coding.default`, `models.adopted.qwen4-35b-a3b.variants` |
 | `dev` | development: languages, builds, files, databases, data, web, editors (v0.10, §12) | per-subdomain resolvers; toolsets as data; `dev.files.<type>` views over `fs` | mixed | `dev.lang.rust.version`, `dev.db.sqlite."~/app.db".tables`, `dev.web.nginx.sites` |
 | `container` | containers as an execution environment (v0.10, §12.7) | runtime CLI (`docker ps`, `buildx`, compose) | 0/1 | `container.docker.ps`, `container.images.count` |
 | `net` | the machine's network state (v0.12, §14.7) | `ifconfig`/`ip -j`, `netstat -rn`, `scutil --dns`, `lsof -i`/`ss`, `scutil --proxy`; privileged reads declared | 0/1 | `net.interfaces`, `net.listeners`, `net.proxy.http`, `net.dns.servers` |
@@ -252,7 +253,7 @@ structure in `config`. `shell.fish.config.functions.greet` is a *view* over
 keeps the raw layer honest (nothing is hidden by a parser) while the structured layer stays the one
 people and agents would rather write against.
 
-**Round-14 (C87-22) root registry.** `sys` is the conceptual machine root; the 16 registered root domains of §7.5 (`sys env fs bin config shell pkg comp ctx fn jobs dev container net node`) are top-level
+**Round-14 (C87-22) root registry.** `sys` is the conceptual machine root; the 17 registered root domains of §7.5 (`sys env fs bin config shell pkg comp ctx fn jobs dev container net node models`) are top-level
 aliases mounted at `/` beside it, and the engine meta-objects (`eng.*`, `session`, `type`, `tool`,
 `capability`, `toolchain`, `intent`, `txn`, `chain`) are engine space. No domain is duplicated under
 `sys.*`; `sys.net.hardware_ports` is hardware inventory only and listening sockets are

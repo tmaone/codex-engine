@@ -1,6 +1,6 @@
 # Codex Engine — Specification
 
-*The pristine current specification (consolidated 2026-12-30 from v3.13, SR-11, SR-12, SR-13, SR-14 and SR-15). Provenance for every
+*The pristine current specification (consolidated 2026-12-30 from v3.13, SR-11, SR-12, SR-13, SR-14, SR-15 and SR-16). Provenance for every
 decision lives in the records (`docs/implementation/records/`) and the archival editions live in
 `docs/archive/1-specification/`.*
 
@@ -1138,6 +1138,7 @@ in `status`, not a facet.
 | `jobs` | scheduled routines | jobs db + scheduler | 2 | `jobs.refresh_indexes@next_run` |
 | `comp` | one component, all its surfaces (v0.2, C7) | facet `@component` + recipe + convention + package list, computed | mixed | `comp.fish.completions`, `comp.fish.config@layers` |
 | `ctx` | session context (v0.2, C8) | session state: cwd, aliases, history | 2 | `ctx.cwd`, `ctx.aliases.fish`, `ctx.history[0]` |
+| `models` | adopted models, what this host has, and what serves each function (v0.2, SR-16 §30.13–§30.17) | the §30 asset store + adopted roster + bindings: `models.adopted.<id>`, `models.enlisted.<id>`, `models.<class>.<function>.default`, `models.tuning.<id>` | 1 | `models.language.parse.default`, `models.coding.default`, `models.adopted.qwen4-35b-a3b.variants` |
 | `dev` | development: languages, builds, files, databases, data, web, editors (v0.10, §12) | per-subdomain resolvers; toolsets as data; `dev.files.<type>` views over `fs` | mixed | `dev.lang.rust.version`, `dev.db.sqlite."~/app.db".tables`, `dev.web.nginx.sites` |
 | `container` | containers as an execution environment (v0.10, §12.7) | runtime CLI (`docker ps`, `buildx`, compose) | 0/1 | `container.docker.ps`, `container.images.count` |
 | `net` | the machine's network state (v0.12, §14.7) | `ifconfig`/`ip -j`, `netstat -rn`, `scutil --dns`, `lsof -i`/`ss`, `scutil --proxy`; privileged reads declared | 0/1 | `net.interfaces`, `net.listeners`, `net.proxy.http`, `net.dns.servers` |
@@ -1179,7 +1180,7 @@ structure in `config`. `shell.fish.config.functions.greet` is a *view* over
 keeps the raw layer honest (nothing is hidden by a parser) while the structured layer stays the one
 people and agents would rather write against.
 
-**Round-14 (C87-22) root registry.** `sys` is the conceptual machine root; the 16 registered root domains of §7.5 (`sys env fs bin config shell pkg comp ctx fn jobs dev container net node`) are top-level
+**Round-14 (C87-22) root registry.** `sys` is the conceptual machine root; the 17 registered root domains of §7.5 (`sys env fs bin config shell pkg comp ctx fn jobs dev container net node models`) are top-level
 aliases mounted at `/` beside it, and the engine meta-objects (`eng.*`, `session`, `type`, `tool`,
 `capability`, `toolchain`, `intent`, `txn`, `chain`) are engine space. No domain is duplicated under
 `sys.*`; `sys.net.hardware_ports` is hardware inventory only and listening sockets are
@@ -7703,7 +7704,7 @@ vector segments, fusion), `codex-redact` (the single secret scrubber, §19.5), `
 (compiler, scheduler, leases), `codex-journal` (session journals, `state.db`), `codex-jobs`
 (job records, restart adoption), `codex-ipc` (frames, handles, subscriptions), `codex-daemon`
 (wiring, upgrade handoff, health), `codex-mcp`, `codex-tui`, `codex-cli`, `codex-models` (asset store, loaders, memory governor,
-§30) and `codex-learn` (learned stores, ranking, distillation, evals, §31), `codex-net` (network
+adopted roster, bindings, host tuner, §30; §30.13–§30.17) and `codex-learn` (learned stores, ranking, distillation, evals, §31), `codex-net` (network
 roster, pairing, transports, dispatch, §37) and `codex-share` (share manifests, blobs, modes,
 §37.6). `codex-recipe` is
 absorbed into `codex-ground` and `codex-core`/`codex-fs`/`codex-recall`/`codex-ipc`-style split
@@ -7807,6 +7808,12 @@ load, not a file the user maintains:
 | `adapter.*` | LoRA | user-trained adapter | offline, eval-gated (§31.6) |
 | `grammar.*` / `schema.*` | text | Contract schema | compiled, cached per hash |
 | `seed.vectors` | binary | seed embeddings | build artifact, not downloaded |
+
+**User-facing classes (SR-16, §30.13).** The roles above are the asset-level identifiers; the
+user-facing view is `models.<class>.<function>` — `language` (`parse` = `llm.parse`, `companion` =
+`llm.companion`, `classify`), `coding` (`code`, `terminal`), `embedding` (`embed.code`,
+`embed.text`), `rerank` (`shortlist` = `rerank.shortlist`). See §30.13–§30.17 for the roster,
+bindings and tuning.
 
 The manifest is a TOML/JSON document beside each snapshot:
 
@@ -7999,7 +8006,8 @@ still to be measured on a host that has an OpenMP runtime.
 ### 30.8 Lifecycle verbs
 
 `codex models status | ls | ensure <role> | verify <id> | update <role> | upgrade | gc | remove
-<id> | export <id> | import <archive>`. `gc` removes snapshots not referenced by `refs/` and not
+<id> | export <id> | import <archive>`, plus (SR-16, §30.15–§30.17) `codex models list | enlist <id>[@<variant>]
+[--profile minimal|standard|full] | unlist | bind | unbind | tune | why | serve`. `gc` removes snapshots not referenced by `refs/` and not
 pinned and older than the last N-1 per role; `remove` refuses a pinned or active asset; `export`
 writes a manifest + blobs archive (for an offline machine or a repo artifact); `import` verifies
 and registers. Scheduled housekeeping is a §28 `maintenance` job (monthly gc, daily size
@@ -8064,9 +8072,188 @@ pub struct ParamRegistry { presets: BTreeMap<Role, Params>, overrides: ConfigMap
 Not a package manager (no dependency resolution, no system installs); not a model hub (no
 publishing, no sharing); not a training engine (training is offline and out of the engine, §31.6);
 not a provider router (the engine is local-first; a user may still point a separate client at a
-hosted API, but the engine's own path has no external provider dependency).
+hosted API, but the engine's own path has no external provider dependency — a binding target is a
+local model or a codex network node, never a third-party API, §30.15, §30.17, Q125).
 
 ---
+
+### 30.13 The `models` root domain: classes, and the three faces of a model (SR-16)
+
+`models` is the 17th registered root domain (§7.5). A model is not a file and not a name: it is a
+classed, versioned **candidate** with a measured record, and the domain answers three questions
+about it:
+
+| face | node | what it is |
+|---|---|---|
+| **adopted** | `models.adopted.<id>` | the project's roster — what has been tested to work, may be enlisted, and is shipped read-only in the seed (§30.14) |
+| **enlisted** | `models.enlisted.<id>` | what **this host** has verified and enabled (§30.15) |
+| **bound** | `models.<class>.<function>.default`, `models.<class>.default`, `models.local.default`, `models.network.default`, `models.default` | which model serves which function here (§30.15) |
+
+Computed views: `models.host.*` (the facts the tuner reads, aliased from `sys.*`),
+`models.tuning.<id>` (§30.16), `models.coverage.<function>` (`ok | degraded | off`),
+`models.effective.<class>.<function>` (the resolution winner and its source).
+
+**Classes (closed in v1).** A class is *what a model is asked to do* — plain names, no model
+jargon; the amount of quality is a separate axis, the rung (`standard`/`thorough`/`ultra`, §32.8):
+
+| class | asked to do | functions (engine role, §30.2) |
+|---|---|---|
+| `models.language` | understand and write natural language: intent parsing, slot filling, summaries, explanations, companionship | `parse` (`llm.parse`), `companion` (`llm.companion`), `classify` (`classify.*`) |
+| `models.coding` | write, edit and reason about code and terminal workflows: code generation and edits, shell/terminal command synthesis, tool-call plans | `code` (generate/edit), `terminal` (command and workflow synthesis) — output is still a `Contract<Skeleton>` / patch through the gate, never executed blind |
+| `models.embedding` | vectors for the semantic tier | `embed.code`, `embed.text` |
+| `models.rerank` | shortlist reordering for fusion | `shortlist` (`rerank.shortlist`) |
+
+**Reserved** (named, not in v1): `models.vision` (images, screenshots), `models.audio`
+(transcription). Nothing else takes a class: a different prompt or thinking mode is a **profile**
+or a **rung**, never a second class.
+
+**Naming.** The canonical record is `models.adopted.<id>` (`classes = [...]`,
+`functions = [...]`, `roles = [...]`); convenience views `models.<class>.<id>` resolve to the
+adopted entry when it belongs to the class. A concrete target is `<id>@<variant>` (§30.14), a
+remote target is `node.<alias>.models…` (§30.17).
+
+### 30.14 The adopted roster, variants, and how a model is adopted (SR-16)
+
+`models.adopted.<id>` — `<id>` a slug `<family>-<params>` (`qwen3.5-4b`, `qwen4-35b-a3b`):
+
+```
+state        = "adopted" | "candidate" | "retired"
+family, params_total, params_active?, context, licence
+classes[]    = ["language", "coding", ...]         functions[] = ["parse", ...]   roles[] (§30.2)
+runtime      = "llama.cpp" | "ort"
+variants.<quant> = { scheme, format: "gguf", file_bytes, loads_bytes, min_ram_mb, min_vram_mb,
+                     offload: { engram: "ssd"|"ram", experts: "gpu"|"ram"|"cpu"|"ssd" },
+                     tokens_per_sec: { <host> -> n }, quality: { <gate> -> score },
+                     source, sha256 }
+gates.<class>  = { gate, result, dossier }        evidence = "2-R98", record = "D265"
+fit          = { ram_this_host_mb, rss_mb, ctx, note }
+```
+
+**Variants are first-class.** A model is adopted as a family with a variant set; `id@variant`
+names one concretely. A variant declares its **quantisation scheme** and where the tables that do
+not fit live — the dynamic-quant schemes (Unsloth Dynamic v3.5 on Qwen4-35B-A3B, 2026-12-28: per-
+tensor mixed quant with an agentic imatrix calibration; its published claim is near-BF16 recovery
+on Terminal Bench with 10–20 % less reasoning) and the MoE/engram offload (`engram` n-gram table
+read from SSD, experts on CPU with a GPU cache). A variant whose file is 19 GB but **loads** 6 GB
+is judged by `loads_bytes`, never by `file_bytes`; `min_ram_mb` is what the host must give to
+`loads_bytes`.
+
+**Adoption protocol** — `candidate` → measured → `adopted` (a decision record plus the catalogue
+entry; shipped in the seed, read-only):
+
+1. licence recorded (no candidate excluded on licence — the standing policy; `licence` in the entry);
+2. the **gate for each class** the candidate claims: `language` — the §32.8 floor ladders (2B
+   standard, 4B thorough; the 0.8B floor is dropped); `coding` — a coding/terminal eval gate
+   (`eval/coding/`, Q126); `embedding` — the §26.8 semantic gates on the semantic subset;
+   `rerank` — the shortlist gate;
+3. our budgets (load time, RSS, tok/s floor on the tiers of §30.6);
+4. safety (§30.10).
+
+A candidate that fails is kept `candidate` with the failing number in its entry — never dropped.
+Testing a candidate is a **research probe under the GPU lease**, not a build task.
+
+**Candidates (2026-12-30).** `qwen4-35b-a3b` with the **Unsloth Dynamic v3.5** variants
+(`UD-Q3_K_XL`/`UD-Q4_K_XL`) is a candidate: 3-bit runs on 18 GB RAM with the 11.5 GB engram on
+SSD; to be measured against the adopted 35B variant on the language extraction ladder, the
+semantic subset and the coding/terminal gate, with tok/s, RSS and SSD-hit behaviour recorded
+(`2-R98`). Nothing about it is adopted until the numbers exist.
+
+### 30.15 Enlistment, profiles and bindings (SR-16)
+
+`codex models list` shows the adopted roster with `enlisted`, `bound`, `state` and the host fit.
+`codex models enlist <id>[@<variant>]` ensures and verifies the asset (§30.4) and sets
+`models.enlisted.<id> = true`; `unlist` clears the mark (`gc`, §30.8, removes the bytes later).
+
+**Profiles** (`codex models enlist --profile <name>`) name a set of enlistments:
+
+| profile | brings | consequence |
+|---|---|---|
+| `minimal` | `language` — `parse` only, the standard floor, smallest variant | no embeddings: the semantic tier is off (`models.coverage.embedding = "off"`, `status.semantic = null`); recall stays lexical + fuzzy; gates, REPL and the write path are unaffected — the engine must stand with no model at all |
+| `standard` | `language` `parse` + `companion`; `embedding` (`embed.code`, `embed.text`) | semantic recall on; the hybrid gates (§25) |
+| `full` | `standard` + `coding` (`code`, `terminal`) + `rerank` + the thorough/ultra language rungs | code and terminal workflows, reranked fusion |
+
+**Bindings** (cells, writable through the gate; `models.effective.<class>.<function>` is the
+computed winner and `models.coverage.<function>` its state):
+
+| cell | meaning |
+|---|---|
+| `models.default` | the fallback for every otherwise-unbound function (`<id>@<variant>` or `none`) |
+| `models.local.default` | the model used for local work — the local fallback when a class is bound to a node |
+| `models.network.default` | the node service used when a target says `network` |
+| `models.<class>.default` | the class default |
+| `models.<class>.<function>.default` | the function binding |
+
+A **target** is `<id>@<variant>` (a local enlisted model), `node.<alias>.models.<class>[.<function>]`
+(a node's served model, §30.17), or `none`. Resolution: function → class → `models.local.default`
+→ `models.default`. A binding to a model that is not enlisted is **not** silently substituted:
+it resolves to `E_MODEL_NOT_ENLISTED` (hint: `codex models enlist …`). A remote target whose node
+is unavailable falls back to `models.local.default` when one is bound (`coverage = degraded`),
+else `E_MODEL_UNAVAILABLE`. `models.<class>.local_only = true` refuses network targets for that
+class.
+
+Examples: (a) minimal — `models.language.parse.default = qwen3.5-4b@Q4_K_M`, the rest `none`;
+(b) mixed — `models.local.default = qwen3.5-4b@Q4_K_M`, `models.coding.default = node.titan.models.coding`,
+`models.language.parse.default` unset (resolves to the local default);
+(c) full local — `models.language.companion.default = qwen4-35b-a3b@UD-Q4_K_XL` with
+`models.language.parse.default = qwen3.5-4b@Q4_K_M`, embedding and rerank local.
+
+**The parse path stays local by default**: intent parsing has a sub-100 ms budget; a remote
+target there is allowed only when explicitly bound and is flagged in `coverage` (a WAN round trip
+fails the budget — record the measured cost when it is tried).
+
+### 30.16 Host tuning: the profile the engine derives (SR-16)
+
+Every enlisted target gets a **derived tuning profile**, one per (model, variant, host):
+
+```
+models.tuning.<id>  (or models.tuning.<id>@<variant>) = {
+  variant, ctx, n_threads, n_batch, n_ubatch, n_gpu_layers,
+  n_cpu_moe?, moe_cache_mib?, moe_cache_host_mib?, moe_cache_cpu_share?,
+  engram: "ssd"|"ram", mmap, estimated_rss_mb,
+  source: "derived" | "measured" | "user", tuning_version }
+```
+
+The inputs are `models.host.*` (`sys` RAM total/available, cores, GPU/Metal, disk free) and the
+variant's `fit`/`loads_bytes`/offload record (§30.14). The rules start from the measured profile
+of §30.7 (`n_ctx` 8192 extraction / 4096 runtime, `n_threads` 4, `n_batch` 4096, flash auto) and
+the variant table: choose the **largest variant that fits** the host tier (§30.6) — the tuner
+computes the arithmetic and picks, it does not guess; for MoE variants it also decides the expert
+placement (`n_cpu_moe`, the GPU cache `moe_cache_mib`, the host cache) and whether the engram is
+read from SSD or held in RAM, and records the resulting `estimated_rss_mb` against the tier
+budget.
+
+- **Explainable**: `codex models why models.tuning.<id>` shows the inputs, the chosen profile
+  and the reason each knob took its value (the same shape as other `why` answers).
+- **Cached and versioned**: `state/models/tuning.json`; any change of the profile (new RAM
+  reading class, new variant, new rule) mints a `tuning_version` and is audited; a change of
+  profile never happens silently mid-session.
+- **Overridable**: `[models.tuning.<id>]` in `config.toml` wins and is marked `source = "user"`.
+- **Calibratable**: `codex models tune <id> [--measure]` prints the derived profile; `--measure`
+  benchmarks a small matrix (ctx × threads × expert placement) for the target and pins the
+  fastest profile that stays inside the budget as `source = "measured"` with its numbers.
+- The tuner never silently raises precision or moves a table back into RAM to make a number look
+  better; it respects the tier and the budget (a model that does not fit is `degraded` or not
+  enlisted — `models.status` says which and why).
+
+### 30.17 Models over the network: serving and binding a node's model (SR-16)
+
+A node may **serve** an enlisted model over the codex network (§37):
+
+- **Grant** `models.serve` (§37.4) with `{classes, max_concurrent, ctx_max, allow_remote_context}`;
+  `codex models serve <id>@<variant> [--class <class>]` exposes it on the op protocol (§37.2):
+  `MODEL_CAPS` (id, class, functions, ctx, quant, tokens/s), `MODEL_INFER` (class, function,
+  prompt/messages, schema/grammar, max tokens, stream → tokens / structured value), `MODEL_EMBED`,
+  `MODEL_RERANK` — DRISL values, gated by the peer's grant, audited on both sides
+  (`op = "model.infer"` …), quota from `max_concurrent`.
+- **Binding**: a remote target `node.<alias>.models.<class>[.<function>]` is bound like any local
+  target (§30.15) — the user's case: a headless server serves the 35B, the laptop enlists only the
+  4B and binds `models.coding.default = node.titan.models.coding`.
+- **Privacy**: with a remote target the prompt and context leave the host — the requesting side
+  audits the peer, model and class; the serving side decides with `allow_remote_context`.
+- **Fallback**: node offline or grant refused → `models.local.default` (`coverage = degraded`) or
+  `E_MODEL_UNAVAILABLE`; the engine never waits on a network for the parse hot path.
+- **Not a hosted API**: the only remote target is a codex network node; a third-party provider is
+  out of scope (§30.12, Q125).
 
 ## 31. Learning: how the system gets better with use
 
@@ -10134,7 +10321,8 @@ bound to a capability token and carries a `HELLO(version, node id, catalog diges
 - **Operations** mirror the CLI verbs (a fid-like handle is the session capability): `CAPS`,
   `ATTACH(prefix, capability) → handle`, `GET`, `TREE`, `STAT`, `PLAN`, `COMMIT`, `ROLLBACK`,
   `EVAL`, `DISPATCH`, `RUN_EXTERNAL`, `SUBSCRIBE(prefix)`, `BLOB_GET/PUT(cid)`,
-  `BUNDLE_PUT/GET`, `JOB_START/STATUS/CANCEL`, `CANCEL`, `ERROR` (§17.3 envelope). One connection
+  `BUNDLE_PUT/GET`, `JOB_START/STATUS/CANCEL`, `CANCEL`, `MODEL_CAPS`, `MODEL_INFER`, `MODEL_EMBED`,
+  `MODEL_RERANK` (§30.17, SR-16), `ERROR` (§17.3 envelope). One connection
   is multiplexed; the protocol version is in `HELLO`.
 - **Encoding — DRISL and the codex CID (SR-15)**: every structured message, record, manifest and
   signature covers **DRISL** bytes — the deterministic CBOR profile (definite lengths, shortest
@@ -10203,6 +10391,10 @@ A new root domain, `node` (§7.5), holds the remote nodes this host is joined to
   `grants = [{capability = "config.write", roots = [...], user = "agent", confirm =
   "outside_roots", expires = …}]`. A request is evaluated as `(principal node, capability, scope,
   local user)`. **Default deny**; the remote's own refusals and undo classes still apply.
+- **Model serving (SR-16, §30.17)**: `models.serve` with `{classes, max_concurrent, ctx_max,
+  allow_remote_context}` lets a peer call `MODEL_INFER`/`EMBED`/`RERANK` on the models this node
+  serves; a peer never gets the model files, only answers, and `allow_remote_context` decides
+  whether prompts may come from another host.
 - **Mirror and replica grants (SR-15)**: holding and serving another node's share or workspace
   set is an ordinary grant — `share.mirror` / `home.replica` with the share name, a byte quota and
   an expiry; a mirror holds no write capability (§37.6, §37.9).
@@ -10871,6 +11063,7 @@ is the real gate, the week is the estimate.
 | M1 | Write path | fish/JSON/TOML adapters, planner with anchors, committer (metadata copy, CAS), snapshots, `@prev`, rollback, `--dry-run` | INV1–INV6, INV10 pass on the fixture corpus; bench numbers in `benches/`; a fish `PATH` edit preserves every comment | 3 | R6, R8, R9, R12 (file side) |
 | M2 | Discovery (lexical + fuzzy) | tantivy schema + index, path dictionary + nucleo, `recall` CLI, redaction pass, card shape | 250-query set: lexical ≥ its gate, fuzzy ≥ its gate; planted secrets absent (P8) | 3 | R18 (names), R25 (two of three tiers), R27 |
 | M3 | Semantic tier | embedder runtime (jina v2 base code, lazy load/unload), 1-bit sidecar + int8 rescore, RRF, `E_INDEX_VERSION` gate, blue-green rebuild | hybrid beats BM25-only by the pre-stated margin on the semantic subset; hybrid p50 ≤ 90 ms warm; idle RSS ≤ 60 MB | 3 | R20, R25, R30 |
+| **M3.5** (v1.1) | The model domain (SR-16) | `models` root domain, adopted roster with variants and gates, enlist profiles, bindings (class/function/local/network targets), the host tuner (`models.tuning`, `--measure`), coding gate harness `eval/coding/` | `codex models list` shows adopted with measurements; `models.language.parse.default` = the 4B and `models.coding.default` = a node's served model resolve and run; binding embedding to none degrades the semantic tier and `models.coverage` says so; the tuner picks a 35B MoE profile on the 16 GB host and `models why` explains it; a dynamic-quant candidate passes its gates (2-R98) | 4 | R343–R350 |
 | M4 | Agent surface | `rmcp` stdio bridge, grants, audit, `dry_run`+confirm tokens, subscriptions, `status` | Hermes Agent can resolve, recall and mutate a fish path end-to-end with one call each; a write outside the grant is refused with `E_GRANT_DENIED` | 2 | R19, R21, G2 |
 | M5 | Machine coverage | zsh/bash adapters, `pkg` (brew/apt/nix) with metadata ingestion, shells + endpoints, provider table, TUI 3-pane | `shell.default`/`pkg.default` correct on this Mac and a Debian box; `pkg.search` answers with a named source; TUI usable for a real edit session | 4 | R13, R15, R16, R17, R22, R24, R26 |
 | M6 | Routines and polish | jobs as nodes, cron, reranker behind a flag, seed build, `codex-elevated` | a job fires, updates `@last_run`, and its result is in the audit log; seed builds reproducibly in CI | 3 | R23, R29 |
@@ -10884,7 +11077,7 @@ is the real gate, the week is the estimate.
 | **M7.5** (v0.10) | Dev domain | dev/container registered; subdomain seeds (default + optional); OS baselines; dev.lang toolchain rows; dev.files views; dev.db default set; dev.lsp; extension families; intent/capability routing through dev.* | a first SQL query installs the dev.db default set; `dev.files.md."README.md".headings` resolves; `container.docker.ps` lists containers; `ext[data]` enables dev.data + dev.db; no model needed | 5 | R148–R160 |
 | **M8.0** (v0.11) | Knowledge seeds: type universe + catalogues | merged type record from IANA/mime-db/linguist + host sources; recognition cell; catalogue ingest for brew/nix/debian/arch/alpine; popularity + ranking; classification; Nix sweep + option knowledge; Nix counter-offer | `type."x.ts"` reports two candidates; a dupe-finder query returns ranked candidates with pros/cons; Homebrew catalogue answers without network after refresh; nix meta sweep job finishes in < 30 s; declining Nix leaves everything working | 5 | R161–R171 |
 | **M8.5** (v0.12) | Contract and top-down resolution | envelope + nodes + result chain; arbitration with leases; slot resolver with constraints; TUI ghost/popup; net.* cells | a contract with nested conditional/iterate/parallel runs and returns the chain; a blocked contract shows holder and lease; an ambiguous slot shows 2/5 candidates and Enter never accepts ghost; `/usr/bin` never offered; `net.listeners` marked partial unprivileged | 5 | R172–R185 |
-| **M9.0** (v0.13) | The codex network | `codex-net` (roster-as-CRDT, pairing modes, iroh + libp2p transports, **DRISL op protocol + payloads (values / blobs / bundles)**, federation), `node` domain + auto-mount, capability catalog, peers as agents (grants, tokens, approval, audit), dispatch, `codex-share` (manifests, blobs, **Merkle block delta**, modes, **mirror role**), **workspace sets — the network-resident home** (`codex home attach`), FUSE/FSKit mount | a macOS + Linux pair forms a network by short code with no coordinator required and keeps working when the coordinator is offline; `node.<alias>.config` read and write through the remote gate (audit both sides; refusal is `E_GRANT_DENIED`); a dispatch edits the remote fish PATH; a bundle (dataset/tree) reaches a remote and runs there; a share syncs two nodes with a conflict copy and a masked secret; a laptop's workspace set lives on a server mirror and a fresh host joins and `codex home attach` restores the same paths verified; two federated networks exchange one capability over the libp2p backend | 7 | SR-14, SR-15 (§37) |
+| **M9.0** (v0.13) | The codex network | `codex-net` (roster-as-CRDT, pairing modes, iroh + libp2p transports, **DRISL op protocol + payloads (values / blobs / bundles)**, federation), `node` domain + auto-mount, capability catalog, peers as agents (grants, tokens, approval, audit), dispatch, `codex-share` (manifests, blobs, **Merkle block delta**, modes, **mirror role**), **workspace sets — the network-resident home** (`codex home attach`), **model serving** (`MODEL_*` ops, `models.serve` grant, §30.17), FUSE/FSKit mount | a macOS + Linux pair forms a network by short code with no coordinator required and keeps working when the coordinator is offline; `node.<alias>.config` read and write through the remote gate (audit both sides; refusal is `E_GRANT_DENIED`); a dispatch edits the remote fish PATH; a bundle (dataset/tree) reaches a remote and runs there; a share syncs two nodes with a conflict copy and a masked secret; a laptop's workspace set lives on a server mirror and a fresh host joins and `codex home attach` restores the same paths verified; a bound remote model (`models.coding.default = node.<alias>.models.coding`) answers a request over the network with audit on both sides; two federated networks exchange one capability over the libp2p backend | 7 | SR-14, SR-15 (§37) |
 | **M1.5** (v0.2, review round 1) | Language core | `codex-lang` parser + evaluator, `let`/`fn`/`if`/`for`/`match`, functions as nodes, `fn.user.*`, `codex run`, L0–L1 | a 20-line script sorts a listing by size, filters with a regex, writes a value through the gate; `fn.user.*` visible to recall | 3 | R31, R32, R34, R42 |
 | **M2.5** (v0.2) | Layers, components, context, switches | `@layers` + pair table, `comp.*` recipes, `ctx.*` (cwd/aliases/history), `@switches` derivation for the top 30 binaries | `comp.fish` reports its six surfaces on this machine; `shell.default@layers` names zsh and fish; `bin.rg(..., glob=…)` refuses a wrong type before spawn | 4 | R33, R35, R36, R37 |
 
@@ -10903,8 +11096,9 @@ seams: **Ring 1 (v1.0 Headless Kernel)** — graph, write gate, `codex-lang`, co
 journal, CLI/REPL, MCP (M0–M4, M1.5, M8.5); **Ring 2 (v1.1 Grounding & Intent)** — toolcards,
 `dev`/`container`/`net`, seeds/Nix, hybrid recall, NL→Contract; **Ring 3 (v1.2 Replaceable
 Workspace)** — TUI, PTY relay, micro-panes, themes/fonts/motion. No Ring 1/2 requirement depends on
-Ring 3. **Ring 4 (v1.3 The codex network, SR-14/SR-15)** — M9.0: the `node` domain, `codex-net`
-(DRISL payloads), `codex-share` (mirror role, workspace sets — the network-resident home); it sits after the rings whose deliverables it consumes (write gate M1, language
+Ring 3. **Ring 4 (v1.3 The codex network, SR-14/SR-15/SR-16)** — M9.0: the `node` domain, `codex-net`
+(DRISL payloads), `codex-share` (mirror role, workspace sets — the network-resident home), model
+serving over the network (§30.17); it sits after the rings whose deliverables it consumes (write gate M1, language
 M1.5, recall M2, grants/audit M4, `pkg` M5, service attachment M7.0, `dev`/`container` M7.5,
 contract/envelope M8.5) and nothing before it depends on a network. (Milestone table rows are
 ordered by ring in Annex D; the week totals are unchanged.)
