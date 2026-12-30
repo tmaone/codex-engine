@@ -10152,10 +10152,16 @@ bound to a capability token and carries a `HELLO(version, node id, catalog diges
   conversion, serving, delivery); big bytes travel as blobs referenced by the manifest, never
   inline in a value. `BUNDLE_PUT` then `DISPATCH` is the one way to move "anything" across the
   network.
-- **Discovery is explicit (SR-15)**: there is no discovery service, no indexer and no public DHT.
-  A node addresses only the nodes in its network roster and in its explicitly recorded peering
-  records; the peer set is enumerable (`codex net peers`) and every record is accountable to a
-  signer. Federation is the only way another network becomes visible.
+- **Discovery is explicit; no public register (SR-15)**: there is no public registry of networks —
+  no announcable register of all networks that exist — no indexer and no public DHT; the "swarm"
+  is only the pool of the networks and domains a user actually owns and manages. A node addresses
+  only the nodes in its network roster and in its explicitly recorded peering records; the peer
+  set is enumerable (`codex net peers`) and every record is accountable to a signer. Federation is
+  the only way another network becomes visible, and it is first-class: **two or more networks
+  (e.g. two domains the same user owns) join into one federation** and address each other's nodes
+  through the same `node.<alias>.<domain>…` surface, with the per-network facilities (mDNS/pkarr
+  discovery, relays, NAT traversal, pairing) assumed to extend across the federation; how that is
+  facilitated is open design work (M9.0).
 - **Federation (now, v1)**: two networks peer by exchanging a signed **peering record**
   (`network id A ↔ B`, relay hints, exposed capabilities per direction, expiry) — the same
   roster machinery records it (`peer(...)`). Nodes of the federated network are addressable as
@@ -10297,16 +10303,19 @@ share.<name>.epoch, .history, .conflicts, .ignore[], .versioning
 
 **Not in scope** (SR-14, SR-15; declined, not deferred): a VPN (no L3 tunnelling or subnet
 router); a cluster scheduler (no placement/HA); a POSIX-coherent distributed filesystem (no mmap,
-no cross-host locks); **a public DHT/swarm and any delegated discovery service** — discovery is
-the roster and explicit peering records only (2-R97 verdict: federations are explicit, precise,
-enumerable and accountable; the open swarm paradigm does not serve us); **external HTTP blob
+no cross-host locks); **a public registry of networks — an announcable global index — any public
+DHT, and any delegated discovery service for the open internet** (discovery is the roster and
+explicit peering records only; the federation of the user's own networks is in scope, §37.2;
+2-R97 verdict: federations are explicit, precise, enumerable and accountable); **external HTTP blob
 mirrors** (Blossom-style) and **DASL/IPFS CID export** (no second hash, no external
 content-addressing tie); **payment/settlement hooks** (x402-style); model-weight distribution; an
 identity provider for the open internet.
 
 **Open points** (records when they land): **attenuable capability chains** (Meadowcap-inspired —
 deep research before any adoption); **MLS** (RFC 9420) for group-encrypted shares and untrusted
-storage nodes; **namespace overlays** in dispatch; content-defined chunking for share blocks;
+storage nodes; **namespace overlays** in dispatch; **federation facilitation** (how the single-
+network facilities extend across a federation: peering negotiation, relay hints, cross-network
+mDNS/pkarr discovery); content-defined chunking for share blocks;
 per-file selective sync patterns beyond `.ignore[]`; a self-hosted relay default; workspace-set
 policies (quota, history, retention). The `codex-net` (roster, pairing, transports, dispatch,
 DRISL payloads) and `codex-share` (manifests, blobs, blocks, modes, mirror, workspace sets) crates

@@ -909,3 +909,8 @@ Annex D M9.0 (work, criterion, 7 weeks), M9-DoR (N1–N11, D10–D15). Record `S
 verdict note.
 
 ---
+
+**Clarification (owner, 2026-12-30).** "No swarm" = no public announcable register of networks;
+the pool is the networks/domains the user owns. Two or more networks (e.g. two domains the same
+user owns) federate, and the single-network facilities (mDNS/pkarr discovery, NAT traversal,
+relays, pairing) are assumed to extend across the federation; facilitation = open M9.0 work.

@@ -63,3 +63,13 @@ attenuation = research), §37.6 (block list, mirror role, `kind`/`mirrors` field
 sets mount), §37.9 (new), §37.8 (out of scope + open points), Annex D M9.0 (work, criterion,
 7 weeks), `M9-DoR.md` (tasks N1–N11, D10–D15), `SR-REGISTER`, front line, `2-R97` verdict note,
 `OPEN-ITEMS`.
+
+**Clarification (owner, 2026-12-30, after the fold).** "Swarm" meant only what a user owns and
+manages: there is **no public announcable register of networks**; the pool is the user's domains
+and networks. **Two or more networks can join and form a federation** — e.g. two codex networks
+the same user owns — and that shall be possible and is assumed facilitatable: the facilities and
+assumptions of a single network (mDNS auto-discovery, NAT traversal, relays, pairing, addressing)
+extend across the federation as a consequence; how exactly the federation is facilitated is open
+design work (M9.0). Folded into §37.2 ("Discovery is explicit; no public register") and §37.8
+(out of scope: a public registry/global index/any delegated discovery for the open internet;
+open point: federation facilitation).

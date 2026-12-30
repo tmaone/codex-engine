@@ -55,7 +55,7 @@ python3 tools/docs/build.py                     # rebuild edition + index + cove
 | 34 | 34. Capability accounting and the system landscape | 18 | 13,699 |
 | 35 | 35. Prompt synthesis | 12 | 2,213 |
 | 36 | 36. The user layer: profiles, lineage, export and import | 9 | 2,483 |
-| 37 | 37. The codex network: paired nodes, the `node` domain, shares, the network-resident home (new in v3.14, from SR-14 and SR-15) | 10 | 5,133 |
+| 37 | 37. The codex network: paired nodes, the `node` domain, shares, the network-resident home (new in v3.14, from SR-14 and SR-15) | 10 | 5,339 |
 
 ## Annexes
 

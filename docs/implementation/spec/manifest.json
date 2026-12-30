@@ -3463,9 +3463,9 @@
    "title": "37.2 Transport, the op protocol and federation",
    "file": "37.2-37-2-transport-op-protocol-federation.md",
    "kind": "sub",
-   "lines": 45,
-   "bytes": 3673,
-   "sha256": "3c0622d4adbaca805000fb70f830af26053cc3c99ea35625f99948bc965d92ac"
+   "lines": 51,
+   "bytes": 4239,
+   "sha256": "7908747dd08bce2a8b39d44b5ace33b307a110af4babed34f03deb7dcc5748ad"
   },
   {
    "addr": "37.3",
@@ -3517,9 +3517,9 @@
    "title": "37.8 What the network is not, and open points",
    "file": "37.8-37-8-what-the-network-is-not-open.md",
    "kind": "sub",
-   "lines": 19,
-   "bytes": 1397,
-   "sha256": "4dbf6857c9536481647a53d4bf7076c04dc05d79576c4059cc211e1414d4bd44"
+   "lines": 22,
+   "bytes": 1662,
+   "sha256": "d38253c862189f5566d9b6e22e6287ef8d3eb65640f942bdacde659de65042a1"
   },
   {
    "addr": "37.9",
