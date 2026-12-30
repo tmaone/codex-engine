@@ -63,6 +63,8 @@ Next: M2 discovery and the graph (Annex D M2); SR-13 nix reader lands there; cod
 | [ORD-123](ORD-123-T123-recall-engine-cli.md) | T123 — recall engine (fuzzy + lexical), dedupe/group, card assembly, `codex recall` CLI | M2 | **done — verified** (development) | `fa1d06f` | `t_1a16a225` ✓ |
 | [ORD-124](ORD-124-T124-recall-eval-p8.md) | T124 — 250-query set + `eval/recall/` runner + gates + P8 index test + `benches/M2.md` | M2 | **done — two gate misses recorded** (lexical PASS; fuzzy recall@10 0.90, 300k p50 17.6 ms) | `9318b7b` | `t_dc4b134f` ✓ |
 | [ORD-124b](ORD-124b-T124b-fuzzy-gates.md) | T124b — close the fuzzy gates: transposition-tolerant matching, separator folding, candidate prefilter at 300k paths | M2 | **done — verified** (gates PASS) | `3839ef6` | `t_51a08d52` ✓ |
-| [ORD-125](ORD-125-T125-m2-exit-doc.md) | T125 — `tests/M2-EXIT.md`, exit checklist, docs | M2 | **dispatched → development** | — | `t_8ca86545` |
+| [ORD-125](ORD-125-T125-m2-exit-doc.md) | T125 — `tests/M2-EXIT.md`, exit checklist, docs | M2 | **done — verified** (development) | `9cb5164` | `t_8ca86545` ✓ |
+
+**M2 closed 2026-12-30** — research sign-off `M2-RESULTS.md`; records folded D243–D250; 640 tests; exit checklist `tests/M2-EXIT.md`; gates PASS after one recorded miss round (T124 → T124b); R25 partial (semantic M3), R18→R20 label corrected. Next: M3 semantic retrieval (§25.2 dense tier); M9.0 (network, SR-14/SR-15) in Annex D, not ordered.
 
 **M2 started 2026-12-30** — DoR `M2-DoR.md` (D1–D8 fixed; pre-stated gates: fuzzy recall@10 ≥ 0.95 / recall@5 ≥ 0.85 / MRR ≥ 0.65; lexical recall@10 ≥ 0.90 / recall@5 ≥ 0.80 / MRR ≥ 0.60; Annex I latency rows).

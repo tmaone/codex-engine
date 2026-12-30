@@ -1,6 +1,6 @@
 # M2 — Discovery (lexical + fuzzy): Definition of Ready
 
-**Milestone:** M2 (Annex D) · **Weeks:** 3 · **Closes:** R18 (names), R25 (two of three tiers),
+**Milestone:** M2 (Annex D) · **Weeks:** 3 · **Closes:** R20 (descriptions indexed as text), R25 (two of three tiers — fuzzy + lexical; semantic M3),
 R27 (cards), P8 redaction for the index · **Depends on:** M1.5 sign-off `5e2ef29`; spec §25.1–25.4,
 §25.8, §19.5, §29.1–29.2, §J.2, Annex I (`recall` rows) · **Order chain:** ORD-119 … ORD-125
 (T119–T125) + D-fold.

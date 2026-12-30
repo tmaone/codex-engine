@@ -100,6 +100,16 @@ Everything else (CR-001/002/003/005/006) is closed (definition); R2B-001/R2B-002
 - **Self-hosted relay default**; per-file selective sync patterns beyond `.ignore[]`.
 - **Declined (SR-15), recorded, not deferred**: DASL/IPFS CID export (no second hash), Blossom-style HTTP mirror, public swarm / DHT / delegated indexers, x402-style settlement hooks. Revisiting any needs a new SR.
 
+## Carried from M2 implementation (M2-RESULTS.md)
+
+- **Semantic tier** — embeddings, vector store, RRF fusion, rerank (§25.2 dense stage) are M3; the 70 semantic queries are already in `eval/recall/queries.jsonl`.
+- **R18 `pkg.search`** — M5 (package catalogues; `package_desc` field exists, empty in M2).
+- **`epoch` / `stale`** — 0 / false on every indexed doc and card in M2; graph-epoch threading later.
+- **Short-query fuzzy fallback** — 1–2 char queries full-scan (~19 ms p50 at 300k, `min_query_chars = 3`); a small-query index is the follow-up.
+- **Lexical scale** — lexical p95 measured on the 807-doc fixture only; a larger corpus bench is open.
+- **`codex get fn.user.<name>`** and recall indexing beyond the registry nodes — still open from the M1.5 hand-off (`FnSource` indexes the `fn.user.*` nodes; the `get` surface is not a CLI verb).
+- **`FlagLookup` / `PackageIntent`** shapes fall through to lexical (flag seed M6, pkg M5).
+
 ## Side sprint (deferred)
 
 - **Language-layer convergence** — see `SIDE-SPRINT-language-capture.md` (S1–S7: darwin capture, gentoo/nixos, upstream-only languages, package gaps, dev recapture, seed rebuild). Pending GPU/CPU headroom; VMs stopped.
