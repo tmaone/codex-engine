@@ -189,6 +189,6 @@ DoR written 2026-12-30 (D1–D7, T142–T146). **Dispatch held**: needs the GPU 
 
 | order | title | milestone | status | commit | kanban |
 |---|---|---|---|---|---|
-| [ORD-156](ORD-156-T160-m90a-network-foundation.md) | T160 — M9.0-A foundation: Ed25519 identity, roster CRDT, pairing, DRISL + CID, op protocol, iroh transport, `node` domain + auto-mount, signed caps catalog, grants, audit | M9.0-A | **dispatched → development** | — | `{{KANBAN}}` |
+| [ORD-156](ORD-156-T160-m90a-network-foundation.md) | T160 — M9.0-A foundation: Ed25519 identity, roster CRDT, pairing, DRISL + CID, op protocol, iroh transport, `node` domain + auto-mount, signed caps catalog, grants, audit | M9.0-A | **dispatched → development** | — | `t_9daae1d1` |
 | T161 | M9.0-B — dispatch + namespace overlays + model serving (`MODEL_*`, `models.serve`), `codex-share` | M9.0-B | to be written | — | — |
 | T162 | M9.0-C — mounts (FUSE/FSKit), workspace sets (`codex home attach`), libp2p federation, full acceptance | M9.0-C | to be written | — | — |
