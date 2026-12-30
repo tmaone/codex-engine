@@ -195,10 +195,12 @@ impl PkgResolver {
                 candidates: catalogue.candidates(name, 5),
             });
         };
+        let mut record = record.clone();
+        let _ = crate::classify::apply_categories(&mut record);
         cell_from_json(
             path,
             CellKind::Package,
-            record_json(record)?,
+            record_json(&record)?,
             format!("catalogue record {} in {}", record.name, manager.as_str()),
         )
     }

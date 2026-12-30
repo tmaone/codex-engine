@@ -141,3 +141,68 @@ fn refresh_rejects_an_unknown_manager() {
     assert!(stderr.contains("E_VALIDATION"), "{stderr}");
     assert!(stderr.contains("unknown package manager"), "{stderr}");
 }
+
+#[test]
+fn candidates_and_capability_cell_answer_offline_on_the_seed() {
+    let fixture = Fixture::new();
+    let candidates = fixture.ok_json(&["pkg", "candidates", "dedupe.files", "--json"]);
+    let list = candidates.as_array().expect("candidate array");
+    let names: Vec<&str> = list
+        .iter()
+        .filter_map(|item| item["name"].as_str())
+        .collect();
+    for name in ["fclones", "fdupes", "jdupes", "rmlint"] {
+        assert!(names.contains(&name), "missing {name} in {names:?}");
+    }
+    for item in list {
+        assert!(item["score"].is_number());
+        assert!(item["weights_used"].is_object());
+        assert!(item["missing"].is_array());
+        assert!(item["pros"].is_array());
+        assert!(item["cons"].is_array());
+        assert!(
+            item["explanation"]
+                .as_str()
+                .is_some_and(|text| !text.is_empty())
+        );
+    }
+    let limited = fixture.ok_json(&[
+        "pkg",
+        "candidates",
+        "dedupe.files",
+        "--manager",
+        "brew",
+        "--limit",
+        "2",
+        "--json",
+    ]);
+    assert_eq!(limited.as_array().expect("array").len(), 2);
+
+    let cell = fixture.ok_json(&["get", "capability.dedupe.files@candidates", "--json"]);
+    let value = cell["facets"]["value"].as_array().expect("cell array");
+    assert!(
+        value
+            .iter()
+            .any(|item| item["name"] == "fclones" && item["pros"].is_array())
+    );
+
+    let classified =
+        fixture.ok_json(&["pkg", "classify", "delete", "duplicate", "files", "--json"]);
+    assert!(
+        classified["categories"]
+            .as_array()
+            .expect("categories")
+            .iter()
+            .any(|category| category == "dedupe.files")
+    );
+    assert!(classified["evidence"]["dedupe.files"].is_array());
+
+    let record = fixture.ok_json(&["pkg", "classify", "--record", "brew:fclones", "--json"]);
+    assert!(
+        record["categories"]
+            .as_array()
+            .expect("categories")
+            .iter()
+            .any(|category| category == "dedupe.files")
+    );
+}

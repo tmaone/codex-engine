@@ -1,7 +1,7 @@
 //! `codex pkg catalog|count|refresh [--json]` and the `pkg.*@count/@refreshed` get-cell
 //! normalization (§13.1, §13.5; M8.0-DoR D5; ORD-143).
 
-use codex_pkg::{HostRunner, Manager, Store, refresh};
+use codex_pkg::{HostRunner, Manager, Store, capability, classify, refresh};
 use codex_proto::{CodexError, ErrorCode, ErrorPayload};
 use serde_json::json;
 
@@ -20,9 +20,16 @@ fn parse_manager(text: &str) -> Result<Manager, CodexError> {
     })
 }
 
-/// Rewrite the CLI spellings `pkg.<mgr>.catalog@count` and `pkg.<mgr>@refreshed` into the
-/// resolver's key paths; other cells are unchanged.
+/// Rewrite the CLI spellings `pkg.<mgr>.catalog@count`, `pkg.<mgr>@refreshed` and
+/// `capability.<cat>@candidates` into the resolver's key paths; other cells are unchanged.
 pub(crate) fn normalize_get_cell(cell: &str) -> String {
+    if let Some(category) = cell
+        .strip_suffix("@candidates")
+        .and_then(|cell| cell.strip_prefix("capability."))
+        && !category.is_empty()
+    {
+        return format!("capability.{category}.candidates");
+    }
     if let Some(prefix) = cell.strip_suffix(".catalog@count")
         && prefix
             .strip_prefix("pkg.")
@@ -56,6 +63,17 @@ pub(crate) fn run(command: PkgCommand) -> Result<String, CodexError> {
             manager,
             json: json_output,
         } => run_refresh(manager.as_deref(), json_output),
+        PkgCommand::Candidates {
+            capability,
+            manager,
+            limit,
+            json: json_output,
+        } => run_candidates(&capability, manager.as_deref(), limit, json_output),
+        PkgCommand::Classify {
+            text,
+            record,
+            json: json_output,
+        } => run_classify(&text, &record, json_output),
     }
 }
 
@@ -69,8 +87,10 @@ fn run_catalog(manager_text: &str, name: &str, json_output: bool) -> Result<Stri
             candidates: catalogue.candidates(name, 5),
         });
     };
+    let mut record = record.clone();
+    let _ = classify::apply_categories(&mut record);
     if json_output {
-        let value = serde_json::to_value(record)
+        let value = serde_json::to_value(&record)
             .map_err(|error| validation(format!("cannot encode package record: {error}")))?;
         return Ok(finish(&value, false));
     }
@@ -89,6 +109,9 @@ fn run_catalog(manager_text: &str, name: &str, json_output: bool) -> Result<Stri
     }
     if record.deprecated {
         out.push_str("deprecated: true\n");
+    }
+    if !record.categories.is_empty() {
+        out.push_str(&format!("categories: {}\n", record.categories.join(", ")));
     }
     out.push_str(&format!("source: {}\n", catalogue.source));
     Ok(out)
@@ -145,6 +168,111 @@ fn run_refresh(manager_text: Option<&str>, json_output: bool) -> Result<String, 
             out.push_str(&format!(" reason={reason}"));
         }
         out.push('\n');
+    }
+    Ok(out)
+}
+
+fn run_candidates(
+    capability_id: &str,
+    manager_text: Option<&str>,
+    limit: Option<usize>,
+    json_output: bool,
+) -> Result<String, CodexError> {
+    let manager = match manager_text {
+        Some(text) => Some(parse_manager(text)?),
+        None => None,
+    };
+    let store = Store::from_env()?;
+    let list = capability::candidates(&store, capability_id, manager, limit)?;
+    if json_output {
+        let value = serde_json::to_value(&list)
+            .map_err(|error| validation(format!("cannot encode candidates: {error}")))?;
+        return Ok(finish(&value, false));
+    }
+    let mut out = format!(
+        "{}\n",
+        capability::candidates_heading(capability_id, manager)
+    );
+    for (index, candidate) in list.iter().enumerate() {
+        out.push_str(&format!(
+            "{}. {} ({}) {} score={:.6}\n",
+            index + 1,
+            candidate.name,
+            candidate.manager,
+            candidate.version,
+            candidate.score
+        ));
+        if !candidate.pros.is_empty() {
+            out.push_str(&format!("   pros: {}\n", candidate.pros.join("; ")));
+        }
+        if !candidate.cons.is_empty() {
+            out.push_str(&format!("   cons: {}\n", candidate.cons.join("; ")));
+        }
+        out.push_str(&format!("   {}\n", candidate.explanation));
+    }
+    Ok(out)
+}
+
+fn record_from_spec(spec: &[String]) -> Result<codex_pkg::CatalogueRecord, CodexError> {
+    let (manager_text, name) = match spec {
+        [one] => one
+            .split_once(':')
+            .ok_or_else(|| validation("--record expects <manager>:<name> or two arguments"))?,
+        [manager, name] => (manager.as_str(), name.as_str()),
+        _ => {
+            return Err(validation(
+                "--record expects <manager>:<name> or two arguments",
+            ));
+        }
+    };
+    let manager = parse_manager(manager_text)?;
+    let store = Store::from_env()?;
+    let catalogue = store.catalogue(manager)?;
+    catalogue
+        .find(name)
+        .cloned()
+        .ok_or_else(|| CodexError::NotFound {
+            path: format!("pkg.{}.catalog.{name}", manager.as_str()),
+            candidates: catalogue.candidates(name, 5),
+        })
+}
+
+fn run_classify(
+    words: &[String],
+    record_spec: &[String],
+    json_output: bool,
+) -> Result<String, CodexError> {
+    let classification = if !record_spec.is_empty() {
+        if !words.is_empty() {
+            return Err(validation(
+                "classify takes either text or --record, not both",
+            ));
+        }
+        let mut record = record_from_spec(record_spec)?;
+        classify::apply_categories(&mut record)
+    } else if !words.is_empty() {
+        classify::classify(&words.join(" "))
+    } else {
+        return Err(validation(
+            "classify needs text or --record <manager>:<name>",
+        ));
+    };
+    if json_output {
+        let value = serde_json::to_value(&classification)
+            .map_err(|error| validation(format!("cannot encode classification: {error}")))?;
+        return Ok(finish(&value, false));
+    }
+    if classification.categories.is_empty() {
+        return Ok("categories: (none)\n".to_string());
+    }
+    let mut out = String::new();
+    for category in &classification.categories {
+        let terms = classification
+            .evidence
+            .get(category)
+            .map(|terms| terms.join(", "))
+            .unwrap_or_default();
+        out.push_str(&format!("{category}: {terms}\n"));
     }
     Ok(out)
 }

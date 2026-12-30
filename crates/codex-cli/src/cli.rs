@@ -489,6 +489,31 @@ pub(crate) enum PkgCommand {
         #[arg(long)]
         json: bool,
     },
+    /// Rank catalogue candidates for an intent capability with pros/cons and explanation
+    Candidates {
+        /// Capability id from the recorded vocabulary (for example `dedupe.files`)
+        capability: String,
+        /// Restrict candidates to one manager
+        #[arg(long)]
+        manager: Option<String>,
+        /// Maximum number of candidates after ranking
+        #[arg(long)]
+        limit: Option<usize>,
+        /// Print the ranked candidates as JSON instead of text
+        #[arg(long)]
+        json: bool,
+    },
+    /// Classify text (or a catalogue record) into intent categories with evidence
+    Classify {
+        /// Text words to classify (joined with spaces)
+        text: Vec<String>,
+        /// Classify a catalogue record: `--record <manager>:<name>` (or manager name)
+        #[arg(long, num_args = 1..=2, value_name = "RECORD")]
+        record: Vec<String>,
+        /// Print categories + evidence as JSON instead of text
+        #[arg(long)]
+        json: bool,
+    },
 }
 
 /// Subcommands of `codex index`.

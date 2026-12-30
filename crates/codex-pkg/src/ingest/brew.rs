@@ -7,6 +7,7 @@ use codex_proto::{CodexError, ErrorCode, ErrorPayload};
 use serde_json::Value;
 
 use super::{dependency_list, strings_from};
+use crate::popularity;
 use crate::record::CatalogueRecord;
 
 fn validation(message: impl Into<String>) -> CodexError {
@@ -15,19 +16,24 @@ fn validation(message: impl Into<String>) -> CodexError {
 
 /// Parse Homebrew JSON (`formula`/`cask` objects or API arrays) into catalogue records.
 pub fn parse(text: &str) -> Result<Vec<CatalogueRecord>, CodexError> {
+    parse_with_date(text, &popularity::provenance_date())
+}
+
+/// Parse Homebrew JSON, attaching analytics popularity with an explicit date.
+pub fn parse_with_date(text: &str, date: &str) -> Result<Vec<CatalogueRecord>, CodexError> {
     let value: Value =
         serde_json::from_str(text).map_err(|error| validation(format!("brew JSON: {error}")))?;
     let mut records = Vec::new();
     match &value {
         Value::Array(items) => {
             for item in items {
-                records.push(parse_formula(item)?);
+                records.push(parse_formula(item, date)?);
             }
         }
         Value::Object(map) => {
             if let Some(formulae) = map.get("formulae").and_then(Value::as_array) {
                 for item in formulae {
-                    records.push(parse_formula(item)?);
+                    records.push(parse_formula(item, date)?);
                 }
             }
             if let Some(casks) = map.get("casks").and_then(Value::as_array) {
@@ -38,7 +44,7 @@ pub fn parse(text: &str) -> Result<Vec<CatalogueRecord>, CodexError> {
             if map.get("formulae").is_none() && map.get("casks").is_none() {
                 // A single formula/cask object is accepted for fixtures.
                 if map.contains_key("versions") || map.contains_key("dependencies") {
-                    records.push(parse_formula(&value)?);
+                    records.push(parse_formula(&value, date)?);
                 } else if map.contains_key("token") {
                     records.push(parse_cask(&value)?);
                 } else {
@@ -51,7 +57,7 @@ pub fn parse(text: &str) -> Result<Vec<CatalogueRecord>, CodexError> {
     Ok(records)
 }
 
-fn parse_formula(item: &Value) -> Result<CatalogueRecord, CodexError> {
+fn parse_formula(item: &Value, date: &str) -> Result<CatalogueRecord, CodexError> {
     let obj = item
         .as_object()
         .ok_or_else(|| validation("brew formula entry is not an object"))?;
@@ -97,6 +103,7 @@ fn parse_formula(item: &Value) -> Result<CatalogueRecord, CodexError> {
         tags.push("keg_only".to_string());
     }
     record.tags = tags;
+    record.popularity = popularity::brew_popularity(item, name, date);
     Ok(record)
 }
 

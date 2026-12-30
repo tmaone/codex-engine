@@ -1,0 +1,266 @@
+{
+  "version": 1,
+  "built": "2026-12-30",
+  "notes": "Deterministic capability vocabulary seeded from the spec capability/provider table (§11.3) and the intent-category examples (§13.7); keywords and regex patterns are matched case-insensitively with word boundaries over catalogue name/summary/description. Specialisations carry a parent id and inherit the parent category when matched.",
+  "capabilities": [
+    {
+      "id": "dedupe.files",
+      "description": "Find or remove duplicate files",
+      "keywords": ["duplicate", "duplicates", "dupe", "dupes", "dedupe", "deduplicate"],
+      "regex": ["\\b(?:duplicates?|dupes?|dedupe|deduplicate)\\b"]
+    },
+    {
+      "id": "compress.archive",
+      "description": "Create or extract archive/compressed files",
+      "keywords": ["archive", "compressor", "compress", "decompress", "extract", "tar", "gzip", "bzip2", "xz", "zstd", "7z", "zip"]
+    },
+    {
+      "id": "compress.archive.zip",
+      "parent": "compress.archive",
+      "description": "ZIP archive creation/extraction",
+      "keywords": ["zip", "unzip", "zip archive", "zipfile"]
+    },
+    {
+      "id": "compress.archive.tar",
+      "parent": "compress.archive",
+      "description": "Tar archive handling",
+      "keywords": ["tar", "tarball", "untar"]
+    },
+    {
+      "id": "compress.archive.gz",
+      "parent": "compress.archive",
+      "description": "Gzip archive handling",
+      "keywords": ["gzip", "gunzip", "gzip file", "compress gzip"]
+    },
+    {
+      "id": "format.json",
+      "description": "Parse, query or format JSON",
+      "keywords": ["json", "json formatter", "json parser", "json query", "json processor"]
+    },
+    {
+      "id": "format.yaml",
+      "description": "Parse, query or format YAML",
+      "keywords": ["yaml", "yml", "yaml parser", "yaml formatter"]
+    },
+    {
+      "id": "format.toml",
+      "description": "Parse, query or format TOML",
+      "keywords": ["toml", "toml parser", "toml formatter"]
+    },
+    {
+      "id": "format.xml",
+      "description": "Parse, query or format XML",
+      "keywords": ["xml", "xml parser", "xml formatter", "xslt"]
+    },
+    {
+      "id": "format.csv",
+      "description": "Process CSV/TSV tabular files",
+      "keywords": ["csv", "tsv", "csv parser", "csv toolkit"]
+    },
+    {
+      "id": "serve.http",
+      "description": "Serve files or applications over HTTP",
+      "keywords": ["http server", "web server", "static server", "serves files", "reverse proxy", "web log"]
+    },
+    {
+      "id": "network.fetch",
+      "description": "Fetch or download over the network",
+      "keywords": ["download", "fetcher", "http client", "web client", "curl", "wget"]
+    },
+    {
+      "id": "network.dns",
+      "description": "DNS lookup and diagnosis",
+      "keywords": ["dns", "dig", "nslookup", "resolver cache"]
+    },
+    {
+      "id": "lint.markdown",
+      "description": "Lint Markdown documents",
+      "keywords": ["markdown lint", "markdownlint", "lint markdown", "markdown style"]
+    },
+    {
+      "id": "lint.shell",
+      "description": "Lint shell scripts",
+      "keywords": ["shellcheck", "shell lint", "lint shell", "shell script checker"]
+    },
+    {
+      "id": "lint.code",
+      "description": "Lint source code",
+      "keywords": ["linter", "lint code", "code linter", "static analysis"]
+    },
+    {
+      "id": "format.code",
+      "description": "Format source code",
+      "keywords": ["code formatter", "format source", "formatter", "pretty printer"]
+    },
+    {
+      "id": "convert.image",
+      "description": "Convert or transform images",
+      "keywords": ["image conversion", "convert image", "image converter", "imagemagick", "magick", "resize image", "image resize"]
+    },
+    {
+      "id": "image.ocr",
+      "description": "Recognise text in images",
+      "keywords": ["ocr", "optical character recognition", "text recognition", "tesseract"]
+    },
+    {
+      "id": "video.convert",
+      "description": "Convert or transcode video",
+      "keywords": ["video converter", "video conversion", "transcode", "ffmpeg", "video encoder"]
+    },
+    {
+      "id": "audio.convert",
+      "description": "Convert or transcode audio",
+      "keywords": ["audio converter", "audio conversion", "audio encoder", "flac", "mp3"]
+    },
+    {
+      "id": "pdf.read",
+      "description": "Read or extract text from PDF",
+      "keywords": ["pdf reader", "pdf text", "pdf extract", "pdftotext", "pdf"]
+    },
+    {
+      "id": "pdf.convert",
+      "description": "Convert or manipulate PDF documents",
+      "keywords": ["pdf convert", "pdf creator", "pdf toolkit", "pdf merge", "pdfsplit"]
+    },
+    {
+      "id": "search.text",
+      "description": "Search text or files by pattern",
+      "keywords": ["search tool", "text search", "grep", "ripgrep", "pattern search", "find text"]
+    },
+    {
+      "id": "search.files",
+      "description": "Find files by name or attributes",
+      "keywords": ["file finder", "find files", "locate files", "file search"]
+    },
+    {
+      "id": "diff.files",
+      "description": "Compare files or directories",
+      "keywords": ["diff", "file comparison", "compare files", "directory diff"]
+    },
+    {
+      "id": "sync.files",
+      "description": "Synchronise files or directories",
+      "keywords": ["sync files", "file sync", "synchronise", "rsync", "mirror files"]
+    },
+    {
+      "id": "backup.files",
+      "description": "Back up files or systems",
+      "keywords": ["backup", "restic", "borg", "snapshot backup"]
+    },
+    {
+      "id": "hash.files",
+      "description": "Hash or checksum files",
+      "keywords": ["checksum", "hash file", "sha256", "md5", "blake3"]
+    },
+    {
+      "id": "encrypt.files",
+      "description": "Encrypt files or secrets",
+      "keywords": ["encrypt", "encryption", "cipher", "age encryption", "gpg"]
+    },
+    {
+      "id": "ssh.client",
+      "description": "SSH client or related tooling",
+      "keywords": ["ssh client", "openssh", "remote shell", "ssh"]
+    },
+    {
+      "id": "version.control.git",
+      "description": "Git version control",
+      "keywords": ["git", "version control", "git client", "git tool"]
+    },
+    {
+      "id": "build.compile",
+      "description": "Build or compile software",
+      "keywords": ["build tool", "compiler", "build system", "make", "cmake", "compile"]
+    },
+    {
+      "id": "test.run",
+      "description": "Run tests or test suites",
+      "keywords": ["test runner", "testing", "unit test", "test framework"]
+    },
+    {
+      "id": "package.install",
+      "description": "Install or manage packages",
+      "keywords": ["package manager", "install packages", "package installer", "package management"]
+    },
+    {
+      "id": "shell.fish",
+      "description": "Fish shell or Fish tooling",
+      "keywords": ["fish shell", "fish", "fish plugin"]
+    },
+    {
+      "id": "shell.bash",
+      "description": "Bash shell or Bash tooling",
+      "keywords": ["bash", "bash shell", "bash completion"]
+    },
+    {
+      "id": "shell.zsh",
+      "description": "Zsh shell or Zsh tooling",
+      "keywords": ["zsh", "zsh shell", "zsh plugin"]
+    },
+    {
+      "id": "editor.text",
+      "description": "Text editors",
+      "keywords": ["text editor", "editor", "vim", "neovim", "emacs"]
+    },
+    {
+      "id": "markdown.render",
+      "description": "Render Markdown to another format",
+      "keywords": ["markdown renderer", "render markdown", "markdown to html", "markdown"]
+    },
+    {
+      "id": "container.run",
+      "description": "Run or manage containers",
+      "keywords": ["container", "docker", "podman", "container runtime", "oci"]
+    },
+    {
+      "id": "database.query",
+      "description": "Query or manage databases",
+      "keywords": ["database", "sqlite", "postgres", "mysql", "sql client", "sql query"]
+    },
+    {
+      "id": "cron.schedule",
+      "description": "Schedule recurring jobs",
+      "keywords": ["cron", "scheduler", "scheduled job", "job scheduler"]
+    },
+    {
+      "id": "log.view",
+      "description": "View, search or tail logs",
+      "keywords": ["log viewer", "view logs", "log viewer", "tail logs", "log"]
+    },
+    {
+      "id": "disk.usage",
+      "description": "Inspect disk usage or filesystem space",
+      "keywords": ["disk usage", "du", "df", "filesystem usage", "disk space"]
+    },
+    {
+      "id": "process.list",
+      "description": "List or monitor processes",
+      "keywords": ["process viewer", "list processes", "htop", "top", "ps"]
+    },
+    {
+      "id": "process.kill",
+      "description": "Signal or kill processes",
+      "keywords": ["kill process", "killall", "signal process"]
+    },
+    {
+      "id": "monitor.system",
+      "description": "Monitor system resources",
+      "keywords": ["system monitor", "monitor system", "resource monitor", "metrics"]
+    },
+    {
+      "id": "convert.document",
+      "description": "Convert document formats",
+      "keywords": ["pandoc", "document converter", "docx", "odt", "epub"]
+    },
+    {
+      "id": "spell.check",
+      "description": "Check spelling",
+      "keywords": ["spell checker", "spellcheck", "spelling", "aspell", "hunspell"]
+    },
+    {
+      "id": "dataset.query",
+      "description": "Query datasets and tabular data",
+      "keywords": ["dataset", "dataframe", "parquet", "arrow", "data query"]
+    }
+  ]
+}

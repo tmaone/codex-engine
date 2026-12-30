@@ -11,14 +11,29 @@
 
 #![deny(missing_docs)]
 
+pub mod capability;
+pub mod classify;
 pub mod domain;
 pub mod ingest;
+pub mod popularity;
+pub mod rank;
 pub mod record;
 pub mod refresh;
 pub mod seed;
 pub mod store;
 
+pub use capability::{CapabilityResolver, candidates};
+pub use classify::{
+    Capability, Classification, VOCABULARY_JSON, Vocabulary, apply_categories, capability_ids,
+    classify, classify_record, has_capability, vocabulary,
+};
 pub use domain::PkgResolver;
+pub use popularity::{
+    BREW_METRIC, BREW_SOURCE, BREW_WINDOW, NORMALISATION_FORMULA, normalised_score, provenance_date,
+};
+pub use rank::{
+    DEFAULT_WEIGHTS, INPUT_NAMES, LicenceClass, RankedCandidate, rank_candidates, rank_record,
+};
 pub use record::{CatalogueRecord, Manager, Popularity, normalised};
 pub use refresh::{
     HostRunner, JobLock, ManagerFetch, ManagerRefresh, REFRESH_JOB, RefreshReport, RefreshRunner,

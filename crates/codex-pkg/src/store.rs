@@ -306,9 +306,13 @@ impl Store {
     /// Load the live store when present, else the embedded seed sample for the manager.
     pub fn catalogue(&self, manager: Manager) -> Result<Catalogue, CodexError> {
         if let Some(store) = self.read_manager(manager)? {
+            let mut records = store.records;
+            for record in &mut records {
+                let _ = crate::classify::apply_categories(record);
+            }
             return Ok(Catalogue {
                 manager,
-                records: store.records,
+                records,
                 source: store.source,
                 refreshed_at: store.refreshed_at,
                 reason: store.reason,
@@ -316,9 +320,13 @@ impl Store {
             });
         }
         let seed = Seed::embedded();
+        let mut records = seed.records(manager).to_vec();
+        for record in &mut records {
+            let _ = crate::classify::apply_categories(record);
+        }
         Ok(Catalogue {
             manager,
-            records: seed.records(manager).to_vec(),
+            records,
             source: seed.source(manager).to_string(),
             refreshed_at: None,
             reason: None,

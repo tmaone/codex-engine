@@ -411,6 +411,7 @@ dependencies = [
  "codex-graph",
  "codex-proto",
  "flate2",
+ "regex",
  "serde",
  "serde_json",
  "tempfile",

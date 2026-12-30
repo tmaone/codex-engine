@@ -52,6 +52,7 @@ fn host_graph() -> codex_graph::Graph {
     graph.mount(Box::new(codex_ground::TypeResolver::new()));
     graph.mount(Box::new(codex_ground::SeedResolver::new()));
     graph.mount(Box::new(codex_pkg::PkgResolver::new()));
+    graph.mount(Box::new(codex_pkg::CapabilityResolver::new()));
     graph
 }
 

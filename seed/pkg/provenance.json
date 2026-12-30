@@ -24,12 +24,13 @@
       "version": "core x86_64 2026-12-30"
     },
     "brew": {
-      "bytes": 538673,
+      "bytes": 540234,
+      "curation": "includes §11.3 dupe providers fclones, fdupes, jdupes, rmlint",
       "date": "2026-12-30",
       "licence": "BSD-2-Clause (Homebrew data; individual package licences in the records)",
       "path": "sources/brew.json",
       "sample_count": 250,
-      "sha256": "0f12624257915c5e9e4e77727919de5e1fc1a265d2227768dabfeeaf19465b01",
+      "sha256": "660dedb1b3fad9fcc3498ee0ecdbf6cff0104ee2a94d66b1e087970bf789e190",
       "source": "Homebrew formula/cask JSON (brew info --json=v2)",
       "url": "https://formulae.brew.sh/api/formula.json",
       "version": "Homebrew 7.0.24"
