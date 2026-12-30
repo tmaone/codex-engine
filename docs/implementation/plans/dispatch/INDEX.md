@@ -61,7 +61,8 @@ Next: M2 discovery and the graph (Annex D M2); SR-13 nix reader lands there; cod
 | [ORD-121](ORD-121-T121-nodesource.md) | T121 — NodeSource: env/bin/fs roots, config files via `codex-formats`, `fn.user.*` nodes | M2 | **done — verified** (development) | `d8e416b` | `t_a084a6c8` ✓ |
 | [ORD-122](ORD-122-T122-tantivy-index.md) | T122 — tantivy schema + index build + blue-green layout + `codex index rebuild|status` | M2 | **done — verified** (development) | `42ef45c` | `t_0cdb09cd` ✓ |
 | [ORD-123](ORD-123-T123-recall-engine-cli.md) | T123 — recall engine (fuzzy + lexical), dedupe/group, card assembly, `codex recall` CLI | M2 | **done — verified** (development) | `fa1d06f` | `t_1a16a225` ✓ |
-| [ORD-124](ORD-124-T124-recall-eval-p8.md) | T124 — 250-query set + `eval/recall/` runner + gates + P8 index test + `benches/M2.md` | M2 | **dispatched → development** | — | `t_dc4b134f` |
+| [ORD-124](ORD-124-T124-recall-eval-p8.md) | T124 — 250-query set + `eval/recall/` runner + gates + P8 index test + `benches/M2.md` | M2 | **done — two gate misses recorded** (lexical PASS; fuzzy recall@10 0.90, 300k p50 17.6 ms) | `9318b7b` | `t_dc4b134f` ✓ |
+| [ORD-124b](ORD-124b-T124b-fuzzy-gates.md) | T124b — close the fuzzy gates: transposition-tolerant matching, separator folding, candidate prefilter at 300k paths | M2 | **dispatched → development** | — | `t_51a08d52` |
 | ORD-125 | T125 — `tests/M2-EXIT.md`, exit checklist, docs | M2 | queued | — | `t_8ca86545` |
 
 **M2 started 2026-12-30** — DoR `M2-DoR.md` (D1–D8 fixed; pre-stated gates: fuzzy recall@10 ≥ 0.95 / recall@5 ≥ 0.85 / MRR ≥ 0.65; lexical recall@10 ≥ 0.90 / recall@5 ≥ 0.80 / MRR ≥ 0.60; Annex I latency rows).
