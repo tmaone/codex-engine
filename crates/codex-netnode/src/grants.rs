@@ -24,7 +24,7 @@ use crate::drisl::{self, Value};
 use crate::error::{NetError, Result};
 
 /// One grant.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Grant {
     /// The capability (`config.read`, `config.write`, `host.exec`, …; a trailing `.*` matches a
     /// family).

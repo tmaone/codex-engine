@@ -146,6 +146,22 @@ cadences; ease-out everywhere): `full` uses all, `minimal` keeps only `tick` (sp
 
 `codex-pkg` ingests Homebrew (formula + cask v2 JSON), Nix meta, Debian `Packages`, Arch sync-db `desc` and Alpine `APKINDEX` into the normalised `pkg.<mgr>.catalog.<name>` record (`version`, `summary`, description/homepage/licence/deps/main_program/deprecated/popularity/categories/tags). Compact deterministic samples live under `seed/pkg/sources/` (provenance + `SEED.sha256`; `harvest/seed/build_pkg_seed.py --check` runs in CI) and are embedded for a fresh clone; `codex pkg refresh [--manager <mgr>] [--json]` reads host indexes (Homebrew is a manager command only inside refresh) atomically into `<cache>/pkg/<mgr>.json`; queries (`codex pkg catalog|count`, `pkg.<mgr>.catalog@count`, `pkg.<mgr>@refreshed`) read the store only — no network, no process spawn. A manager not present is reported with a reason; Nix refresh waits for T150's meta cache. Popularity is a sourced/dated field normalised within its manager ecosystem (`ln(1+value)/ln(1+max)`, Homebrew `analytics.install.90d` only when present); `codex pkg candidates <capability> [--manager <mgr>] [--limit N] [--json]` and `codex get 'capability.<cat>@candidates'` rank candidates with transparent weights (fit 0.45, popularity 0.20, maintenance 0.15, licence 0.10, size 0.10; missing weights redistributed) and evidence-based pros/cons; `codex pkg classify <text>|--record <mgr>:<name>` classifies against `crates/codex-pkg/vocabulary/capabilities.json` with evidence kept. The Nix meta sweep (`codex pkg sweep`) runs `nix search` on a single platform, writes `<cache>/nix/meta.json` ({schema_version, nixpkgs_rev, platform, generated_at, records[]} with `attr, pname, version, description` — meta fields missing from nix search), updates `@last_run`, and completes in <30s warm on this host (2.8s for 114k records); `codex pkg options` parses nixpkgs option JSON into `pkg.nix.option.*` records; `codex pkg counter-offer <name> [--manager <mgr>]` surfaces Nix attrs when a package exists in both a manager and Nix (declining leaves everything working). Offline text search (`codex pkg search "<text>" [--manager <mgr>] [--limit N] [--json]`) searches the store over name/summary/description/categories/tags with TF-based fit scoring, reuses the ranker, and names the source manager in every hit; `pkg.default` resolves to the host's default manager (brew on macOS, apt on Debian/Ubuntu, arch on Arch, alpine on Alpine, nix on NixOS).
 
+## Codex network: dispatch, model serving, shares (M9.0-B, T161)
+
+- `codex dispatch <peer> <script>` evaluates a script on the remote node (`get`/`set`/`append`/`run`/
+  `bundle`, read-only `overlay.<key>`, `run` argv-allowlisted by `host.exec` roots); `codex dispatch
+  local` forwards `node.<alias>.*` writes through the remote gate.
+- Bundles (`codex net bundle put --to … --run`) reach a remote, are stored there and run their entry
+  with `sh` inside the bundle directory.
+- Model serving: `MODEL_CAPS/INFER/EMBED/RERANK`, `models.serve` grant (classes, ctx_max,
+  allow_remote_context), `codex net model caps|infer`; a socket binding
+  `models.<slot>.default = node.<alias>.models.<slot>` answers over the network with audit both sides.
+  The stub is deterministic and weights never travel.
+- `codex net share …`: shares as graph objects (mode `sync|upstream|downstream|read`, visibility
+  `private|shared-with|common`), 128 KiB BLAKE3 block lists with a BLAKE3 root, per-share key
+  (confidential = non-common; keyed-BLAKE3 keystream + tag), conflict copies
+  `<path>.conflict-<node>-<epoch>`, tombstones, mirrors, `stash` to a blob-only node, `join/push/pull`.
+
 ## Codex network: foundation (M9.0-A, T160)
 
 - Ed25519 node keys, base32 node ids and `name:founder` network ids; the roster is a signed,

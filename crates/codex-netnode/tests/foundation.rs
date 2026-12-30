@@ -304,6 +304,7 @@ fn grants_default_deny_and_evaluate_capability_roots_user_and_expiry() {
                 user: "agent".to_string(),
                 confirm: Some("outside_roots".to_string()),
                 expires: Some(2_000),
+                ..Grant::default()
             },
             Grant {
                 capability: "config.*".to_string(),
@@ -311,6 +312,7 @@ fn grants_default_deny_and_evaluate_capability_roots_user_and_expiry() {
                 user: "agent".to_string(),
                 confirm: None,
                 expires: None,
+                ..Grant::default()
             },
         ],
     };
