@@ -68,3 +68,25 @@ Env: host macOS arm64, cargo 1.101; repo `main` at `f101170` — 862 tests green
 CI ubuntu + macOS + docs.
 
 ## ACK
+
+## RESULT
+
+T153 landed (889 tests green; fmt + clippy clean; `tests/M6-EXIT.md`, `benches/M6.md`).
+
+- `codex-jobs` (928 lines): `Job`/`Schedule`/`JobRun`/`LastRun`/`NextRun`/`JobState`, `JobStore`
+  (`jobs.toml` + `jobs.d/*.toml`), `JobRunner`, restart adoption, `JobResolver` mounted as the
+  `jobs` domain (`@last_run` `@next_run` `@status` `@last_result` `@schedule`).
+- `codex-cron` (252 lines): cron parsing (5-field + `@hourly/@daily/@weekly/@monthly/@reboot` +
+  intervals), `CronScheduler` tick loop, `RunHook`, `load_scheduler_from_config`; started inside
+  `codex daemon run` (background thread) and stopped at shutdown.
+- `codex-elevated` (614 lines): `ElevatedOp`, `AllowlistEntry`, `ElevatedConfig`
+  (`elevated.toml`), `ElevatedServer`, CLI `list/check/exec/allow/deny/config`.
+- CLI: `codex job list|run|status|enable|disable`, `codex cron list|next|run`,
+  `codex elevated …`, `codex seed check|build [--check]|install`; jobs runs append
+  `job.run` records to the audit log (manual + scheduler); async arms run on a per-call
+  current-thread runtime (`block_on`) so `codex mcp` no longer nests runtimes.
+- Companion fix in the same verification round: `codex_proto::is_runtime_env_key` excludes the
+  macOS `__CF*` runtime env keys from `env.*` (they broke exact-env tests once chrono/CF ran);
+  `codex-pkg` tests made platform-aware instead of assuming macOS/Brew.
+- Carried: reranker behind a flag (M3/M3.5), R29 ephemeral nix-run offer (M6.5/M6.7), R23
+  verb-sequence body (language work).

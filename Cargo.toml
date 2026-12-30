@@ -12,6 +12,9 @@ members = [
     "crates/codex-mcp",
     "crates/codex-ground",
     "crates/codex-pkg",
+    "crates/codex-jobs",
+    "crates/codex-cron",
+    "crates/codex-elevated",
 ]
 
 [workspace.package]

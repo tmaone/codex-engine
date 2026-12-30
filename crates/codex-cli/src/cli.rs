@@ -58,6 +58,26 @@ pub(crate) enum Command {
         #[command(subcommand)]
         command: PkgCommand,
     },
+    /// Job management: list, run, enable/disable, status
+    Job {
+        #[command(subcommand)]
+        command: JobCommand,
+    },
+    /// Cron scheduler: list, next, run
+    Cron {
+        #[command(subcommand)]
+        command: CronCommand,
+    },
+    /// Elevated (sudo) operations: list, check, exec, allow, deny
+    Elevated {
+        #[command(subcommand)]
+        command: ElevatedCommand,
+    },
+    /// Seed build reproducibility: check the committed seeds reproduce
+    Seed {
+        #[command(subcommand)]
+        command: SeedCommand,
+    },
     /// Change the session location (`ctx.loc`; fs paths also set `ctx.cwd`)
     Cd {
         /// Location: an fs path (`/…`, `~…`, `.`, `..`, an existing dir) or a graph cell path
@@ -554,6 +574,129 @@ pub(crate) enum PkgCommand {
     /// Show the default package manager for this host
     Default {
         /// Print as JSON instead of text
+        #[arg(long)]
+        json: bool,
+    },
+}
+
+/// Subcommands of `codex job`.
+#[derive(Debug, Subcommand)]
+pub(crate) enum JobCommand {
+    /// List all jobs
+    List {
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Run a job immediately
+    Run {
+        /// Job name
+        name: String,
+        /// Run now (bypass schedule)
+        #[arg(long)]
+        now: bool,
+    },
+    /// Show job status (@last_run, @next_run)
+    Status {
+        /// Job name
+        name: String,
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Enable a job
+    Enable {
+        /// Job name
+        name: String,
+    },
+    /// Disable a job
+    Disable {
+        /// Job name
+        name: String,
+    },
+}
+
+/// Subcommands of `codex cron`.
+#[derive(Debug, Subcommand)]
+pub(crate) enum CronCommand {
+    /// List scheduled jobs with next run times
+    List {
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Show next run time for a job
+    Next {
+        /// Job name
+        name: String,
+    },
+    /// Run a job immediately
+    Run {
+        /// Job name
+        name: String,
+        /// Run now (bypass schedule)
+        #[arg(long)]
+        now: bool,
+    },
+}
+
+/// Subcommands of `codex elevated`.
+#[derive(Debug, Subcommand)]
+pub(crate) enum ElevatedCommand {
+    /// List allowlisted operations
+    List,
+    /// Check if an operation is allowed
+    Check {
+        /// Operation as JSON
+        #[arg(long)]
+        op: String,
+    },
+    /// Execute an allowlisted operation
+    Exec {
+        /// Operation as JSON
+        #[arg(long)]
+        op: String,
+    },
+    /// Add an operation to the allowlist
+    Allow {
+        /// Operation as JSON
+        #[arg(long)]
+        op: String,
+        /// Description
+        #[arg(long)]
+        description: String,
+    },
+    /// Remove an operation from the allowlist
+    Deny {
+        /// Operation as JSON
+        #[arg(long)]
+        op: String,
+    },
+    /// Show the current elevated config
+    Config,
+}
+
+/// Subcommands of `codex seed`.
+#[derive(Debug, Subcommand)]
+pub(crate) enum SeedCommand {
+    /// Check the committed seed files reproduce (`build_types.py --check`, `build_pkg_seed.py --check`)
+    Check {
+        /// Print the result as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Build the seed; `--check` verifies instead of rebuilding
+    Build {
+        /// Verify instead of rebuilding (`--check`)
+        #[arg(long)]
+        check: bool,
+        /// Print the result as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Install the recurring `seed-build` job (`@daily`) into `<config_home>/jobs.toml`
+    Install {
+        /// Print the result as JSON
         #[arg(long)]
         json: bool,
     },

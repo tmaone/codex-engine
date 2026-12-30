@@ -21,7 +21,7 @@ fn config_root() -> PathBuf {
     config_root_from_env().unwrap_or_else(|| home_dir().join(".config").join("codex"))
 }
 
-fn state_root() -> Result<PathBuf, CodexError> {
+pub(crate) fn state_root() -> Result<PathBuf, CodexError> {
     StateDir::resolve(
         std::env::var_os("CODEX_STATE_DIR")
             .as_deref()

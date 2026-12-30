@@ -1907,6 +1907,53 @@ pub(crate) fn run_daemon(
         spawn_job_thread(shared.clone(), job_id, seq);
     }
 
+    // The cron scheduler runs inside the daemon (not a separate process): a background thread
+    // with its own current-thread runtime; scheduler-driven runs go to the audit log.
+    let cron_stop = Arc::new(AtomicBool::new(false));
+    let cron_handle = {
+        let stop = cron_stop.clone();
+        thread::spawn(move || {
+            let Ok(rt) = tokio::runtime::Builder::new_current_thread()
+                .enable_all()
+                .build()
+            else {
+                return;
+            };
+            rt.block_on(async move {
+                let hook: codex_cron::RunHook = Arc::new(|name: &str, run: &codex_jobs::JobRun| {
+                    if let Ok(root) = crate::audit_cmd::state_root() {
+                        let (result, code) = if run.status == "success" {
+                            ("ok", None)
+                        } else {
+                            ("error", Some(run.status.clone()))
+                        };
+                        let _ = codex_mcp::append_call(
+                            &root,
+                            "cron",
+                            "job.run",
+                            Some(format!("job.{name}")),
+                            result,
+                            code,
+                            run.duration_ms,
+                            Vec::new(),
+                        );
+                    }
+                });
+                let scheduler = codex_cron::CronScheduler::new(codex_jobs::JobStore::new(
+                    codex_jobs::config_home(),
+                ))
+                .with_run_hook(hook);
+                if scheduler.start().await.is_err() {
+                    return;
+                }
+                while !stop.load(Ordering::SeqCst) {
+                    tokio::time::sleep(Duration::from_millis(250)).await;
+                }
+                scheduler.stop().await;
+            });
+        })
+    };
+
     loop {
         loop {
             match listener.accept() {
@@ -1958,8 +2005,11 @@ pub(crate) fn run_daemon(
         }
     }
 
-    // Graceful shutdown: stop/join job threads, close the listener, clean the socket, mark the
-    // state stopped, log, then drop the lock guard (which removes `daemon.lock`). Exit status 0.
+    // Graceful shutdown: stop/join job threads and the cron scheduler, close the listener, clean
+    // the socket, mark the state stopped, log, then drop the lock guard (which removes
+    // `daemon.lock`). Exit status 0.
+    cron_stop.store(true, Ordering::SeqCst);
+    let _ = cron_handle.join();
     let handles: Vec<JoinHandle<()>> = {
         let mut core = shared.core();
         for job in core.jobs.values_mut() {

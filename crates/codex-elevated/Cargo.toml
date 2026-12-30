@@ -1,0 +1,29 @@
+[package]
+name = "codex-elevated"
+description = "Codex Engine allowlisted sudo helper (§19.7; M6; ORD-148)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+keywords.workspace = true
+categories.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+codex-proto = { version = "0.0.1", path = "../codex-proto" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+tokio = { version = "1", features = ["rt-multi-thread", "process", "signal", "fs", "sync", "macros"] }
+clap = { version = "4", features = ["derive"] }
+dirs = "5"
+thiserror = "1"
+
+[dev-dependencies]
+tempfile = "3"

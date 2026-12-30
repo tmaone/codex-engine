@@ -21,11 +21,14 @@
 mod addr;
 mod audit_cmd;
 mod cli;
+mod cron_cmd;
 mod ctx_cmd;
 mod daemon_cmd;
+mod elevated_cmd;
 mod fn_cmd;
 mod get;
 mod index_cmd;
+mod job_cmd;
 mod literal;
 mod mcp_cmd;
 mod pkg_cmd;
@@ -53,7 +56,21 @@ fn host_graph() -> codex_graph::Graph {
     graph.mount(Box::new(codex_ground::SeedResolver::new()));
     graph.mount(Box::new(codex_pkg::PkgResolver::new()));
     graph.mount(Box::new(codex_pkg::CapabilityResolver::new()));
+    graph.mount(Box::new(codex_jobs::JobResolver::new(
+        codex_jobs::JobStore::new(codex_jobs::config_home()),
+    )));
     graph
+}
+
+/// Run a future on a small current-thread runtime. Only the async commands (job, cron,
+/// elevated, seed) use it — building a runtime around the whole dispatch panicked under
+/// `codex mcp` (nested runtime).
+fn block_on<F: std::future::Future>(future: F) -> F::Output {
+    tokio::runtime::Builder::new_current_thread()
+        .enable_all()
+        .build()
+        .unwrap()
+        .block_on(future)
 }
 
 fn main() -> ExitCode {
@@ -137,6 +154,10 @@ fn main() -> ExitCode {
         Command::Mcp { read_only, agent } => mcp_cmd::run(read_only, agent),
         Command::Service { command } => service_cmd::run_command(command),
         Command::Daemon { command } => daemon_cmd::run_command(command),
+        Command::Job { command } => block_on(job_cmd::run_job(command)),
+        Command::Cron { command } => block_on(cron_cmd::run_cron(command)),
+        Command::Elevated { command } => block_on(elevated_cmd::run_elevated(command)),
+        Command::Seed { command } => block_on(job_cmd::run_seed(command)),
     };
     match result {
         Ok(output) => {

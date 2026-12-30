@@ -208,3 +208,7 @@ Fresh do-overs: the owner's re-consideration is answered for M5 and M8.0 by this
 - ORD-147 (T152): M8.0 closing — tests/M8.0-EXIT.md (862 tests), benches/M8.0.md (brew 22.8s, nix sweep 2.8s, search 3ms warm, seed shas), seed reproducibility (--check PASS); push pending.
 
 M8.0 **sign-off** (2026-12-30): `docs/implementation/plans/M8.0-RESULTS.md` — 862 tests; `tests/M8.0-EXIT.md`; D282–D286 folded; live checks passed. Next: **M6** (routines and polish: jobs as nodes, cron, seed build, `codex-elevated`) — no GPU, no extraction text; then **M8.5** (contract and top-down resolution), **M6.5** (intent compiler), **M6.7** (toolchains and grounding), **M7.5** (dev domain), **M5** (zsh/bash adapters + `pkg` without TUI), **M9.0** (codex network Ring 4); then the GPU lease having progressed: **M3** (semantic tier) → **M3.5** (model domain, SR-16). The TUI family (M5.5–M5.9) and TUI slices of M5/M8.5 follow M3/M3.5.
+
+- ORD-148 (T153): M6 — `codex-jobs` (`jobs.<name>` domain + facets, `jobs.toml`/`jobs.d`, restart adoption), `codex-cron` (5-field + macros, runs inside `codex daemon run`), `codex-elevated` (allowlist in `elevated.toml`), seed build job (`codex seed check|install`), `job.run` audit records; companion `is_runtime_env_key` (`__CF*` out of `env.*`) and platform-aware pkg tests.
+
+M6 **closed** (2026-12-30): `docs/implementation/plans/M6-RESULTS.md` — 889 tests; `tests/M6-EXIT.md`; `benches/M6.md`; D287–D288. Next: **M8.5** (ORD-151, T155 — contract and top-down resolution).

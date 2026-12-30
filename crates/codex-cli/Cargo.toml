@@ -22,16 +22,22 @@ workspace = true
 
 [dependencies]
 clap = { version = "4.6", features = ["derive"] }
+codex-cron = { version = "0.0.1", path = "../codex-cron" }
+codex-elevated = { version = "0.0.1", path = "../codex-elevated" }
 codex-graph = { version = "0.0.1", path = "../codex-graph" }
 codex-ground = { version = "0.0.1", path = "../codex-ground" }
 codex-index = { version = "0.0.1", path = "../codex-index" }
+codex-jobs = { version = "0.0.1", path = "../codex-jobs" }
 codex-lang = { version = "0.0.1", path = "../codex-lang" }
 codex-mcp = { version = "0.0.1", path = "../codex-mcp" }
 codex-pkg = { version = "0.0.1", path = "../codex-pkg" }
 codex-proto = { version = "0.0.1", path = "../codex-proto" }
 codex-write = { version = "0.0.1", path = "../codex-write" }
+dirs = "5"
 serde_json = "1"
 signal-hook = "0.3"
+toml = "0.8"
+tokio = { version = "1", features = ["rt-multi-thread", "time", "process", "signal", "fs", "sync"] }
 
 [dev-dependencies]
 blake3 = "1.8"
