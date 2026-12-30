@@ -1625,6 +1625,20 @@ impl<'a> Parser<'a> {
         // flag, i.e. `,` or `)` (optionally after newlines) ends the list element. Otherwise
         // `-true |> f(0)` or `-x |> g` is a full expression (CI counterexample
         // `set env.FOO = f(-true |> f(0))`; T110c).
+        if full
+            && let TokenKind::Ident(name) = self.peek().clone()
+            && matches!(self.peek_n(1), TokenKind::Eq)
+        {
+            let start = self.peek_token().start;
+            self.bump();
+            self.bump();
+            let value = self.parse_expr_plain()?;
+            let end = value.span.end;
+            return Ok(Arg {
+                kind: ArgKind::Named { name, value },
+                span: self.span(start, end),
+            });
+        }
         if full {
             if let Some((_, next)) = self.flag_scan(self.pos) {
                 let mut look = next;

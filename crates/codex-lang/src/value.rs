@@ -37,10 +37,13 @@ pub enum EvalErrorCode {
     NotFound,
     /// `E_BUDGET` — an `EvalBudget` limit (steps, depth, heap, deadline) was hit.
     Budget,
+    /// `E_ENCODING` — a read value is not valid UTF-8 (read-only host read).
+    Encoding,
 }
 
 impl EvalErrorCode {
-    /// The wire spelling (`E_TYPE`, `E_SHAPE`, `E_VALIDATION`, `E_NOT_FOUND`, `E_BUDGET`).
+    /// The wire spelling (`E_TYPE`, `E_SHAPE`, `E_VALIDATION`, `E_NOT_FOUND`, `E_BUDGET`,
+    /// `E_ENCODING`).
     pub const fn as_str(self) -> &'static str {
         match self {
             EvalErrorCode::Type => "E_TYPE",
@@ -48,6 +51,7 @@ impl EvalErrorCode {
             EvalErrorCode::Validation => "E_VALIDATION",
             EvalErrorCode::NotFound => "E_NOT_FOUND",
             EvalErrorCode::Budget => "E_BUDGET",
+            EvalErrorCode::Encoding => "E_ENCODING",
         }
     }
 
@@ -61,6 +65,7 @@ impl EvalErrorCode {
             EvalErrorCode::Shape | EvalErrorCode::Validation => ErrorCode::Validation,
             EvalErrorCode::NotFound => ErrorCode::NotFound,
             EvalErrorCode::Budget => ErrorCode::Budget,
+            EvalErrorCode::Encoding => ErrorCode::Encoding,
         }
     }
 }

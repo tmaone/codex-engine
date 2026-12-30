@@ -412,13 +412,21 @@ pub struct Arg {
     pub span: Span,
 }
 
-/// Argument atoms: an expression or a flag-like atom (`-l`, `-la`, `--json`, `-n5`).
+/// Argument atoms: an expression, a flag-like atom (`-l`, `-la`, `--json`, `-n5`), or a named
+/// argument (`by = f`, `sep = ":"`) in a call argument list.
 #[derive(Clone, Debug, PartialEq)]
 pub enum ArgKind {
     /// An expression argument.
     Expr(Expr),
     /// A flag-like atom (accepted only in call / command argument position).
     Flag(String),
+    /// A named (keyword) argument `name = value`, accepted by builtins.
+    Named {
+        /// The parameter name.
+        name: String,
+        /// The argument value expression.
+        value: Expr,
+    },
 }
 
 /// A `~action` suffix of a command statement.

@@ -38,6 +38,7 @@ mod fn_store;
 mod parser;
 mod semantics;
 mod span;
+mod stdlib;
 mod token;
 mod value;
 mod writer;

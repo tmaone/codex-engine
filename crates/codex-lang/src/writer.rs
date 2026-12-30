@@ -313,6 +313,11 @@ fn write_arg(arg: &Arg, level: usize, out: &mut String) {
             }
         }
         ArgKind::Flag(text) => out.push_str(text),
+        ArgKind::Named { name, value } => {
+            out.push_str(name);
+            out.push_str(" = ");
+            write_expr(value, 0, level, out);
+        }
     }
 }
 

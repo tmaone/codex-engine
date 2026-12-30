@@ -279,6 +279,16 @@ impl Ctx {
     fn charge(&mut self, bytes: usize, span: Span) -> Result<(), EvalValue> {
         charge(self, bytes, span)
     }
+
+    /// Builtin allocation charge (same budget as the evaluator; T114).
+    pub(crate) fn builtin_charge(&mut self, bytes: usize, span: Span) -> Result<(), EvalValue> {
+        self.charge(bytes, span)
+    }
+
+    /// Builtin work step (same step budget as the evaluator; T114).
+    pub(crate) fn builtin_step(&mut self, span: Span) -> Result<(), EvalValue> {
+        self.step(span)
+    }
 }
 
 impl Default for Ctx {
@@ -945,9 +955,56 @@ fn eval_args(args: &[Arg], ctx: &mut Ctx) -> Result<Vec<EvalValue>, EvalValue> {
                 ctx.charge(flag.len().saturating_add(24), arg.span)?;
                 out.push(EvalValue::Str(flag.clone()));
             }
+            ArgKind::Named { name, .. } => {
+                return Err(error(
+                    EvalErrorCode::Type,
+                    format!(
+                        "named argument `{name}` is only accepted by builtins, not user functions"
+                    ),
+                    arg.span,
+                ));
+            }
         }
     }
     Ok(out)
+}
+
+/// Evaluated call arguments, keeping named (`name = value`) arguments for builtin binding.
+struct EvaluatedArgs {
+    positional: Vec<EvalValue>,
+    named: Vec<(String, EvalValue)>,
+}
+
+fn eval_args_full(args: &[Arg], ctx: &mut Ctx) -> Result<EvaluatedArgs, EvalValue> {
+    let mut positional = Vec::with_capacity(args.len());
+    let mut named = Vec::new();
+    for arg in args {
+        match &arg.kind {
+            ArgKind::Expr(expr) => positional.push(eval_expr(expr, ctx)?),
+            ArgKind::Flag(flag) => {
+                ctx.charge(flag.len().saturating_add(24), arg.span)?;
+                positional.push(EvalValue::Str(flag.clone()));
+            }
+            ArgKind::Named { name, value } => {
+                named.push((name.clone(), eval_expr(value, ctx)?));
+            }
+        }
+    }
+    Ok(EvaluatedArgs { positional, named })
+}
+
+fn call_builtin_named(
+    name: &str,
+    first: Option<EvalValue>,
+    args: &[Arg],
+    span: Span,
+    ctx: &mut Ctx,
+) -> Result<EvalValue, EvalValue> {
+    let mut evaluated = eval_args_full(args, ctx)?;
+    if let Some(first) = first {
+        evaluated.positional.insert(0, first);
+    }
+    crate::stdlib::call_builtin(name, evaluated.positional, evaluated.named, span, ctx)
 }
 
 fn closure_from_entry(path: &[String], entry: &FnEntry) -> Option<EvalValue> {
@@ -1004,6 +1061,9 @@ fn call_named(
         let path = vec![name.to_string()];
         if ctx.has_mounted(&path) {
             return call_mounted_named(&path, first, args, span, ctx, name);
+        }
+        if crate::stdlib::is_builtin(name) {
+            return call_builtin_named(name, first, args, span, ctx);
         }
         return Err(error(
             EvalErrorCode::NotFound,
@@ -1096,7 +1156,7 @@ fn check_arity(closure: &ClosureValue, count: usize, span: Span) -> Result<(), E
     Ok(())
 }
 
-fn call_closure_value(
+pub(crate) fn call_closure_value(
     callee: &EvalValue,
     args: Vec<EvalValue>,
     span: Span,
@@ -1211,50 +1271,62 @@ fn eval_member_call(
 ) -> Result<EvalValue, EvalValue> {
     let base_chain = path_chain(base);
     match eval_expr(base, ctx) {
-        Ok(EvalValue::Map(map)) => {
-            if let Some(field) = map.get(name).cloned() {
-                if let EvalValue::Closure(_) = &field {
-                    let values = eval_args(args, ctx)?;
-                    call_closure_value(&field, values, span, ctx)
-                } else {
-                    Err(error(
-                        EvalErrorCode::Type,
-                        format!(
-                            "field `{name}` is not callable (it is {}); builtins arrive in T114",
-                            field.type_name()
-                        ),
-                        span,
-                    ))
+        Ok(base_value) => {
+            if let EvalValue::Map(map) = &base_value {
+                if let Some(field) = map.get(name).cloned() {
+                    return if let EvalValue::Closure(_) = &field {
+                        let values = eval_args(args, ctx)?;
+                        call_closure_value(&field, values, span, ctx)
+                    } else {
+                        Err(error(
+                            EvalErrorCode::Type,
+                            format!(
+                                "field `{name}` is not callable (it is {}); builtins arrive in T114",
+                                field.type_name()
+                            ),
+                            span,
+                        ))
+                    };
                 }
-            } else if let Some(mut path) = base_chain {
-                path.push(name.to_string());
-                if ctx.has_mounted(&path) {
-                    let label = path.join(".");
-                    call_mounted_named(&path, None, args, span, ctx, &label)
-                } else {
-                    Err(error(
+                if let Some(mut path) = base_chain.clone() {
+                    path.push(name.to_string());
+                    if ctx.has_mounted(&path) {
+                        let label = path.join(".");
+                        return call_mounted_named(&path, None, args, span, ctx, &label);
+                    }
+                }
+                if crate::stdlib::is_builtin(name) {
+                    return call_builtin_named(name, Some(base_value), args, span, ctx);
+                }
+                if let Some(mut path) = base_chain {
+                    path.push(name.to_string());
+                    return Err(error(
                         EvalErrorCode::NotFound,
                         format!("unknown function `{}`", path.join(".")),
                         span,
-                    ))
+                    ));
                 }
-            } else {
-                Err(error(
+                return Err(error(
                     EvalErrorCode::NotFound,
                     format!("no field `{name}` in map"),
                     span,
-                ))
+                ));
             }
+            // A lexical value exists and is not a Map field: a builtin method `x.f(…)` is
+            // `f(x, …)`; otherwise the T112 type error stands.
+            if crate::stdlib::is_builtin(name) {
+                return call_builtin_named(name, Some(base_value), args, span, ctx);
+            }
+            Err(error(
+                EvalErrorCode::Type,
+                format!(
+                    "cannot call or read `.{}` on {}; builtins arrive in T114",
+                    name,
+                    base_value.type_name()
+                ),
+                span,
+            ))
         }
-        Ok(other) => Err(error(
-            EvalErrorCode::Type,
-            format!(
-                "cannot call or read `.{}` on {}; builtins arrive in T114",
-                name,
-                other.type_name()
-            ),
-            span,
-        )),
         Err(value) => {
             let not_found = matches!(
                 &value,
@@ -1266,15 +1338,73 @@ fn eval_member_call(
                     let label = path.join(".");
                     return call_mounted_named(&path, None, args, span, ctx, &label);
                 }
+                let full = path.join(".");
+                if crate::stdlib::is_builtin(&full) {
+                    return call_builtin_named(&full, None, args, span, ctx);
+                }
                 return Err(error(
                     EvalErrorCode::NotFound,
-                    format!("unknown function `{}`", path.join(".")),
+                    format!("unknown function `{full}`"),
                     span,
                 ));
             }
             Err(value)
         }
     }
+}
+
+fn eval_slice(
+    base: &EvalValue,
+    start: Option<&Expr>,
+    end: Option<&Expr>,
+    span: Span,
+    ctx: &mut Ctx,
+) -> Result<EvalValue, EvalValue> {
+    let EvalValue::List(items) = base else {
+        return Err(error(
+            EvalErrorCode::Type,
+            format!("slice `[a..b]` expects a List, got {}", base.type_name()),
+            span,
+        ));
+    };
+    let len = items.len();
+    let lower = match start {
+        Some(expr) => match eval_expr(expr, ctx)? {
+            EvalValue::Int(value) => value,
+            other => {
+                return Err(error(
+                    EvalErrorCode::Type,
+                    format!("slice start must be an Int, got {}", other.type_name()),
+                    span,
+                ));
+            }
+        },
+        None => 0,
+    };
+    let upper = match end {
+        Some(expr) => match eval_expr(expr, ctx)? {
+            EvalValue::Int(value) => value,
+            other => {
+                return Err(error(
+                    EvalErrorCode::Type,
+                    format!("slice end must be an Int, got {}", other.type_name()),
+                    span,
+                ));
+            }
+        },
+        None => len as i64,
+    };
+    if lower < 0 || upper < 0 || lower > upper || upper > len as i64 {
+        return Err(error(
+            EvalErrorCode::Shape,
+            format!("slice {lower}..{upper} is out of bounds for length {len} (E_SHAPE)"),
+            span,
+        ));
+    }
+    let lower = lower as usize;
+    let upper = upper as usize;
+    ctx.charge((upper - lower).saturating_mul(24).saturating_add(24), span)?;
+    Ok(EvalValue::List(items[lower..upper].to_vec()))
 }
 
 fn eval_postfix(
@@ -1329,6 +1459,9 @@ fn eval_postfix(
             }
         }
         Postfix::Index(index_expr) => {
+            if let ExprKind::Range { start, end } = &index_expr.kind {
+                return eval_slice(&base_value, start.as_deref(), end.as_deref(), span, ctx);
+            }
             let index = eval_expr(index_expr, ctx)?;
             match (&base_value, &index) {
                 (EvalValue::List(items), EvalValue::Int(index)) => {
