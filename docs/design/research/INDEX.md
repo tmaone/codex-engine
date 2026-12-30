@@ -105,3 +105,4 @@ The reports are copied here from the pre-reorg `docs/2-research/` (plus the new 
 | 94 | `2-R94-b4b5b6-desk.md` | 2-R94 — B4/B5/B6 desk round: ingestion leftovers, deep-research follow-ups, landscape gaps |
 | 95 | `2-R95-language-layer-capture.md` | 2-R95 — Language layer capture: results on six Linux families, peculiarities, normalized sets |
 | 96 | `2-R96-codex-network.md` | 2-R96 — The codex network: paired nodes, transports, shares and federation — the research behind SR-14 |
+| 97 | `2-R97-ipfs-stack-and-landscape.md` | 2-R97 — The IPFS stack and the modern p2p landscape vs the codex network: touch points, adoption, what to avoi |
