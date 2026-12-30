@@ -1,0 +1,226 @@
+# The dev.lang.<id> rows (§12.4): a fixed toolchain row per language — compiler, build,
+# package manager, lint, format, LSP (with provider and licence) and version manager.
+
+[lang.python]
+tier = "core"
+compiler = "python3"
+build = "python3 -m build"
+package_manager = "uv"
+lint = "ruff check"
+format = "ruff format"
+lsp = "pyright"
+lsp_provider = "third-party"
+lsp_licence = "MIT"
+version_manager = "uv"
+default = ["python3", "uv", "ruff"]
+optional = ["jupyter", "pyright"]
+
+[lang.typescript]
+tier = "preferred"
+compiler = "node"
+build = "tsc"
+package_manager = "pnpm"
+lint = "eslint"
+format = "prettier"
+lsp = "typescript-language-server"
+lsp_provider = "third-party"
+lsp_licence = "Apache-2.0"
+version_manager = "fnm"
+default = ["node", "pnpm", "typescript"]
+optional = ["typescript-language-server", "bun"]
+
+[lang.rust]
+tier = "preferred"
+compiler = "rustc"
+build = "cargo build"
+package_manager = "cargo"
+lint = "clippy"
+format = "rustfmt"
+lsp = "rust-analyzer"
+lsp_provider = "first-party"
+lsp_licence = "MIT OR Apache-2.0"
+version_manager = "rustup"
+default = ["rustc", "cargo", "rustfmt"]
+optional = ["rust-analyzer", "clippy"]
+
+[lang.go]
+tier = "preferred"
+compiler = "go"
+build = "go build"
+package_manager = "go"
+lint = "golangci-lint"
+format = "gofmt"
+lsp = "gopls"
+lsp_provider = "first-party"
+lsp_licence = "BSD-3-Clause"
+version_manager = "mise"
+default = ["go", "gofmt"]
+optional = ["gopls", "golangci-lint"]
+
+[lang.sql]
+tier = "preferred"
+compiler = "sqlite3"
+build = ""
+package_manager = "uv"
+lint = "sqlfluff"
+format = "sqlfluff format"
+lsp = "sqls"
+lsp_provider = "third-party"
+lsp_licence = "MIT"
+version_manager = "uv"
+default = ["sqlite3"]
+optional = ["duckdb", "psql"]
+
+[lang.java]
+tier = "optional"
+compiler = "javac"
+build = "gradle build"
+package_manager = "gradle"
+lint = "checkstyle"
+format = "google-java-format"
+lsp = "jdtls"
+lsp_provider = "third-party"
+lsp_licence = "EPL-2.0"
+version_manager = "sdkman"
+default = ["openjdk"]
+optional = ["gradle", "jdtls"]
+
+[lang.csharp]
+tier = "optional"
+compiler = "dotnet"
+build = "dotnet build"
+package_manager = "nuget"
+lint = "dotnet format"
+format = "dotnet format"
+lsp = "csharp-ls"
+lsp_provider = "third-party"
+lsp_licence = "MIT"
+version_manager = "mise"
+default = ["dotnet"]
+optional = ["csharp-ls"]
+
+[lang.ruby]
+tier = "optional"
+compiler = "ruby"
+build = "bundle install"
+package_manager = "bundler"
+lint = "rubocop"
+format = "rubocop -a"
+lsp = "solargraph"
+lsp_provider = "third-party"
+lsp_licence = "MIT"
+version_manager = "rbenv"
+default = ["ruby"]
+optional = ["solargraph", "rubocop"]
+
+[lang.php]
+tier = "optional"
+compiler = "php"
+build = "composer install"
+package_manager = "composer"
+lint = "phpcs"
+format = "php-cs-fixer"
+lsp = "intelephense"
+lsp_provider = "third-party"
+lsp_licence = "MIT"
+version_manager = "mise"
+default = ["php"]
+optional = ["composer", "intelephense"]
+
+[lang.swift]
+tier = "optional"
+compiler = "swiftc"
+build = "swift build"
+package_manager = "swiftpm"
+lint = "swiftlint"
+format = "swiftformat"
+lsp = "sourcekit-lsp"
+lsp_provider = "first-party"
+lsp_licence = "Apache-2.0"
+version_manager = "swiftly"
+default = ["swift"]
+optional = ["swiftlint", "swiftformat"]
+
+[lang.kotlin]
+tier = "optional"
+compiler = "kotlinc"
+build = "gradle build"
+package_manager = "gradle"
+lint = "ktlint"
+format = "ktfmt"
+lsp = "kotlin-language-server"
+lsp_provider = "third-party"
+lsp_licence = "Apache-2.0"
+version_manager = "sdkman"
+default = ["kotlin"]
+optional = ["kotlin-language-server"]
+
+[lang.dart]
+tier = "optional"
+compiler = "dart"
+build = "dart compile"
+package_manager = "pub"
+lint = "dart analyze"
+format = "dart format"
+lsp = "dart-analysis-server"
+lsp_provider = "first-party"
+lsp_licence = "BSD-3-Clause"
+version_manager = "mise"
+default = ["dart"]
+optional = ["flutter"]
+
+[lang.r]
+tier = "optional"
+compiler = "Rscript"
+build = "R CMD INSTALL"
+package_manager = "renv"
+lint = "lintr"
+format = "styler"
+lsp = "languageserver"
+lsp_provider = "third-party"
+lsp_licence = "MIT"
+version_manager = "rig"
+default = ["r"]
+optional = ["languageserver"]
+
+[lang.julia]
+tier = "optional"
+compiler = "julia"
+build = "julia --project -e 'using Pkg; Pkg.build()'"
+package_manager = "pkg"
+lint = "julia --project -e 'using Aqua'"
+format = "julia --project -e 'using JuliaFormatter'"
+lsp = "LanguageServer.jl"
+lsp_provider = "third-party"
+lsp_licence = "MIT"
+version_manager = "juliaup"
+default = ["julia"]
+optional = ["juliaup"]
+
+[lang.shell]
+tier = "core"
+compiler = "bash"
+build = ""
+package_manager = "apt"
+lint = "shellcheck"
+format = "shfmt"
+lsp = "bash-language-server"
+lsp_provider = "third-party"
+lsp_licence = "MIT"
+version_manager = "mise"
+default = ["bash", "shellcheck", "shfmt"]
+optional = ["zsh", "fish"]
+
+[lang.c]
+tier = "core"
+compiler = "cc"
+build = "make"
+package_manager = "pkgconf"
+lint = "cppcheck"
+format = "clang-format"
+lsp = "clangd"
+lsp_provider = "third-party"
+lsp_licence = "Apache-2.0 WITH LLVM-exception"
+version_manager = "mise"
+default = ["cc", "make", "pkgconf"]
+optional = ["clangd", "clang-format"]

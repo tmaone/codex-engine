@@ -335,6 +335,7 @@ dependencies = [
  "clap",
  "codex-contract",
  "codex-cron",
+ "codex-dev",
  "codex-elevated",
  "codex-graph",
  "codex-ground",
@@ -385,6 +386,19 @@ dependencies = [
  "serde_json",
  "tempfile",
  "tokio",
+ "toml",
+]
+
+[[package]]
+name = "codex-dev"
+version = "0.0.1"
+dependencies = [
+ "codex-graph",
+ "codex-proto",
+ "codex-toolchain",
+ "serde",
+ "serde_json",
+ "tempfile",
  "toml",
 ]
 

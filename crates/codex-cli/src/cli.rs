@@ -106,6 +106,16 @@ pub(crate) enum Command {
         #[command(subcommand)]
         command: ToolchainCommand,
     },
+    /// The dev domain (§12): tree, lang, lsp, edit, db, files
+    Dev {
+        #[command(subcommand)]
+        command: DevCommand,
+    },
+    /// The container root domain (§12.7): ps, images, version, limits
+    Container {
+        #[command(subcommand)]
+        command: ContainerCommand,
+    },
     /// Change the session location (`ctx.loc`; fs paths also set `ctx.cwd`)
     Cd {
         /// Location: an fs path (`/…`, `~…`, `.`, `..`, an existing dir) or a graph cell path
@@ -771,6 +781,120 @@ pub(crate) enum ContractCommand {
         /// Print the queue and leases as JSON
         #[arg(long)]
         json: bool,
+    },
+}
+
+/// Subcommands of `codex dev` (§12.1–§12.10).
+#[derive(Debug, Subcommand)]
+pub(crate) enum DevCommand {
+    /// The dev tree: subdomains, toolsets, enabled subdomains, languages, tiers
+    Tree {
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// The language rows (`dev.lang.<id>`)
+    Lang {
+        /// One language id (defaults to every row)
+        id: Option<String>,
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// The installed LSP servers per language (`dev.lsp`)
+    Lsp {
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// The editors vs the agent transforms (`dev.edit`)
+    Edit {
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// The `dev.db` default set and the first-query install
+    Db {
+        #[command(subcommand)]
+        command: DevDbCommand,
+    },
+    /// A `dev.files.<type>.<file>.<field>` view over the fs node
+    Files {
+        /// The filetype (`md`, `json`, `toml`, `csv`)
+        filetype: String,
+        /// The file
+        file: String,
+        /// The field (`headings`, `links`, `keys`, …)
+        field: String,
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+}
+
+/// Subcommands of `codex dev db`.
+#[derive(Debug, Subcommand)]
+pub(crate) enum DevDbCommand {
+    /// Whether the default set is installed and what it is
+    Status {
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Run one SQL query; the first query installs the whole default set
+    Query {
+        /// The SQL
+        sql: String,
+        /// Simulate the ensure (record the argv, run nothing)
+        #[arg(long)]
+        simulate: bool,
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+}
+
+/// Subcommands of `codex container` (§12.7).
+#[derive(Debug, Subcommand)]
+pub(crate) enum ContainerCommand {
+    /// List the containers (`container.<runtime>.ps`)
+    Ps {
+        /// The runtime (docker or podman; defaults to the host's)
+        runtime: Option<String>,
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// List the images
+    Images {
+        /// The runtime
+        runtime: Option<String>,
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// The runtime version
+    Version {
+        /// The runtime
+        runtime: Option<String>,
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// The recorded limits (a read; partial)
+    Limits {
+        /// The runtime
+        runtime: Option<String>,
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Run a container (a write: refused by the write gate without a grant)
+    Run {
+        /// The image
+        image: String,
+        /// The runtime
+        runtime: Option<String>,
     },
 }
 

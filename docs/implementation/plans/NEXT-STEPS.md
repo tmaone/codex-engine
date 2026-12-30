@@ -224,3 +224,7 @@ M6.5 **closed** (2026-12-30): `tests/M6.5-EXIT.md`; D-note in the order RESULT. 
 - ORD-153 (T157): M6.7 — toolchains and grounding: `codex-toolchain` (id grammar, named layers + TOML extension families, capability providers across layers, the man/--help grounding pipeline into `tool.<bin>` cards with per-field confidence + source spans, proposal slicing, card cache, artifacts + lock + gc), CLI `toolchain list|show|use|ext|lock|gc|ground|cards`, resolvers `toolchain` and `tool` mounted.
 
 M6.7 **closed** (2026-12-30): `tests/M6.7-EXIT.md`; D-note in the order RESULT.
+
+- ORD-154 (T158): M7.5 — dev domain: `codex-dev` (subdomain toolsets as TOML data, `dev.lang.<id>` rows + PEP 668 + `dev.lsp`, `dev.files.<type>` views over `fs`, `dev.db` first-query ensure, `dev.edit` user/agent, ext → subdomain mapping, `container` root domain with the write gate), CLI `dev tree|lang|lsp|edit|db|files` and `container ps|images|version|limits|run`, `dev`/`container` resolvers mounted.
+
+M7.5 **closed** (2026-12-30): `tests/M7.5-EXIT.md`; D-note in the order RESULT.

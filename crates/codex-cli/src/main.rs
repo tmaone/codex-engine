@@ -25,6 +25,7 @@ mod contract_cmd;
 mod cron_cmd;
 mod ctx_cmd;
 mod daemon_cmd;
+mod dev_cmd;
 mod elevated_cmd;
 mod fn_cmd;
 mod get;
@@ -69,6 +70,8 @@ fn host_graph() -> codex_graph::Graph {
     )));
     graph.mount(Box::new(codex_toolchain::ToolchainResolver::from_env()));
     graph.mount(Box::new(codex_toolchain::ToolResolver::from_env()));
+    graph.mount(Box::new(codex_dev::DevResolver::from_env()));
+    graph.mount(Box::new(codex_dev::ContainerResolver::from_env()));
     graph
 }
 
@@ -173,6 +176,8 @@ fn main() -> ExitCode {
         Command::Plan { sentence, json } => slot_cmd::run_plan(&sentence, json),
         Command::Intent { command } => intent_cmd::run_intent(command),
         Command::Toolchain { command } => toolchain_cmd::run_toolchain(command),
+        Command::Dev { command } => dev_cmd::run_dev(command),
+        Command::Container { command } => dev_cmd::run_container(command),
     };
     match result {
         Ok(output) => {

@@ -20,6 +20,7 @@ members = [
     "crates/codex-net",
     "crates/codex-intent",
     "crates/codex-toolchain",
+    "crates/codex-dev",
 ]
 
 [workspace.package]

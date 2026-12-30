@@ -1,0 +1,38 @@
+# The dev subdomain toolsets (§12.2): each has a default list and an optional list.
+# Defaults are small (CLI < 100 MB), permissively licensed and need no daemon or login (R157).
+
+[subdomain.build]
+default = ["cc", "make", "pkgconf", "gdb"]
+optional = ["cmake", "ninja"]
+
+[subdomain.db]
+default = ["sqlite3", "psql", "duckdb"]
+optional = ["mysql", "redis-cli"]
+
+[subdomain.web]
+default = ["node", "pnpm", "nginx", "prettier"]
+optional = ["caddy", "bun"]
+
+[subdomain.data]
+default = ["python3", "uv", "jupyter", "duckdb"]
+optional = ["mlr", "polars"]
+
+[subdomain.docs]
+default = ["pandoc", "tldr", "markdownlint", "lynx"]
+optional = ["mdbook", "asciidoctor"]
+
+[subdomain.shell]
+default = ["bash", "shellcheck", "shfmt", "zsh"]
+optional = ["fish", "starship"]
+
+[subdomain.lsp]
+default = ["pyright", "rust-analyzer", "typescript-language-server", "gopls"]
+optional = ["clangd", "lua-language-server"]
+
+[subdomain.edit]
+default = ["vim", "nano", "helix"]
+optional = ["neovim", "micro"]
+
+[subdomain.pkg]
+default = ["pkgconf", "git", "curl"]
+optional = ["just", "mise"]

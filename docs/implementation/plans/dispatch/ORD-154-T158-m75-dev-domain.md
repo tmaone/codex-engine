@@ -89,4 +89,85 @@ simulated or stubbed).
 
 Executor: **development** session (sequential, `main`); persona per `AGENTS.md`.
 
-## ACK
+T158 (M7.5, ORD-154) acknowledged — development session, sequential on `main`; persona: Principal
+Rust Architect + Principal AI Developer.
+
+- **Goal**: the `dev` root domain with its subdomains and TOML toolset trees, `dev.lang.<id>`
+  rows (with PEP 668 and LSP/licence), `dev.files.<type>` views over the `fs` node, `dev.db`
+  (first query installs the default set), `dev.lsp`, `dev.edit` (user vs agent), extension family
+  mapping, and `container` as its own root domain with the write gate.
+- **In scope**: `crates/codex-dev/**` (new), `crates/codex-cli/src/{dev_cmd.rs, cli.rs, main.rs}`,
+  `crates/codex-cli/tests/*`, `tests/M7.5-EXIT.md`, `README.md`, this order,
+  `plans/NEXT-STEPS.md`.
+- **Out of scope**: real package installs (ensure is stubbed with `nix`; `--simulate` records
+  argv), a real Docker daemon (the `docker` stub), any network, any model, rewriting the M6.7
+  toolchain family TOMLs.
+
+## RESULT
+
+T158 landed. `codex-dev` (1,473 src lines + 2 toolset TOMLs: 9 subdomains, 18 languages),
+CLI `codex dev …` + `codex container …`, 9 unit tests + 5 CLI acceptance tests; `dev` and
+`container` resolvers mounted in the host graph.
+
+### What landed
+
+- `crates/codex-dev/`:
+  - `model.rs` — `Toolset` (`default`/`optional`, `default_coverage`, `full_coverage`), `Tier`
+    (core/preferred/optional), `LangRow` (`row()` = compiler/build/package_manager/lint/format/
+    lsp/version_manager; `lsp_provider`, `lsp_licence`), `DevModel::builtin` over
+    `toolsets/subdomains.toml` + `toolsets/languages.toml`, `SUBDOMOMAIN_FAMILY` (data→{data,db},
+    net→web, dev→{shell,edit}, docs→docs, media→media), `enabled_subdomains`, `view_offered`,
+    `lsp_servers`, `edit_view`/`agent_transforms`, `os_dev_baseline` (darwin/debian/fedora/arch/
+    alpine/suse), `pep668_answer`, `tree_json`.
+  - `views.rs` — `dev.files.<type>`: md (headings outside fences, links, words, code_blocks,
+    frontmatter), json (keys, valid, size), toml (tables, valid, size), csv (columns, rows);
+    `VIEW_TYPES`, `view_fields`, `view(root, type, file, field)`; bounded lists (≤ 200); errors
+    name the fields.
+  - `db.rs` — `DbState`/`DbToolState`/`DbOutcome`, `dev_state_dir`, `load_state`/`save_state`,
+    `ensure_argv` (nix → `nix profile install nixpkgs#<tool>`, brew → `brew install <tool>`),
+    `ensure_default_set`, `query` (first query ensures and records state, then runs
+    `sqlite3 :memory: <sql>`), `db_view`.
+  - `container.rs` — `RUNTIMES` (docker, podman), `READ_FIELDS`, `WRITE_OPS`, `default_runtime`,
+    `version`, `ps` (tab-separated `{{.ID}}	{{.Image}}	{{.Status}}	{{.Names}}` parsed into
+    objects), `running`, `images`, `limits` (partial view), `compose`, `build`.
+  - `resolver.rs` — `DevResolver` (domain `dev`: tree, enabled, lang.<id>[.field|.pep668], lsp,
+    edit, db, files.<type>.<file>.<field>, subdomains) and `ContainerResolver` (domain
+    `container`: runtime, version, ps, images, running, limits, compose, build; write ops →
+    `GrantDenied`).
+- `crates/codex-cli`: `dev_cmd.rs` (316 lines: handlers for `dev` and `container`);
+  `cli.rs` (`DevCommand`, `DevDbCommand`, `ContainerCommand`); `main.rs` mounts both resolvers;
+  `Cargo.toml` adds `codex-dev`.
+- Tests: `crates/codex-dev/tests/dev.rs` (9: coverage rule, tiers, language rows, PEP 668,
+  markdown/json/csv views, ext mapping, edit view, OS baseline), `crates/codex-cli/tests/m75_cli.rs`
+  (5: first-query install, `dev.files.md."README.md".headings`, container ps + write gate,
+  ext[data] enables data+db, determinism/no-model).
+- `tests/M7.5-EXIT.md` (Table A acceptance, Table B R148–R160, smoke, limits).
+
+### Verification
+
+- Acceptance 1–5 pass (Table A); `tests/M7.5-EXIT.md` written.
+- `cargo fmt --all -- --check` clean; `cargo clippy --workspace --all-targets -- -D warnings` clean;
+  `cargo test --workspace --no-fail-fast` → exit 0, **966 tests passed, 0 failed** (952 at M6.7 +
+  9 `codex-dev` unit tests + 5 CLI acceptance tests in `m75_cli.rs`).
+
+### Errors fixed on the way
+
+- `SUBDOMOMAIN_FAMILY` pairs were written (subdomain, family) with the wrong order for `db`/`web`/
+  `shell`/`edit` — corrected to (subdomain, family) and asserted by the unit test.
+- borrow of `sub` while moving it in `DevResolver::children`; `Value::map` misuse in the lsp text
+  printer; `join(&Vec<Value>)` → `join(&JsonValue::Array(..))`; clippy single-match and redundant
+  closure.
+
+### Limits / carried items
+
+- The subdomain ensure chain is wired for `dev.db` only (the acceptance path); other subdomains
+  report their toolsets and the `ensure_argv` helper is shared.
+- `os_dev_baseline` is tabled and reported, not executed.
+- `container` reads shell out to `docker`/`podman` on PATH (stub in tests); `limits` is a static
+  partial view; `compose`/`build` are read-only command shapes; build/run are write-gated.
+- `dev.files` views resolve against the process cwd; `md.links` scans inline links only;
+  `csv.rows` counts non-empty lines.
+- `dev.lsp.installed` is a PATH probe (null for file-named servers such as `LanguageServer.jl`).
+- PEP 668 inspects the compiler prefix on PATH; no interpreter → `{"managed": false}`.
+- Coverage is over the declared population; the < 100 MB / permissive / no-daemon rule is curated
+  data, not measured.
