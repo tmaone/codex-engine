@@ -81,6 +81,15 @@ Everything else (CR-001/002/003/005/006) is closed (definition); R2B-001/R2B-002
 - **M1 gate time for large configs** — `benches/M1.md`: p50 for config sizes is 0.06–0.52 ms (budget 5 ms pass), but stress sizes > ~60 KB miss it (fish 89 KB 251 ms, 939 KB 2.0 s, toml 63 KB 187 ms, json 83 KB 179 ms; VM same shape): two tree-sitter passes per fish plan, no AST cache. §24.2 words the budget "for config files under 1 MB" — needs one-pass validation / cached parse or a wording decision (M1-RESULTS §2).
 - **`shell.fish.config.paths` vs `PATH`** — §24.1 examples use `paths`, the adapter's cell is `PATH`; M1 CLI aliases `paths` → `PATH`; decide the canonical view naming — tracked as **Q123**.
 
+## Carried from M1.5 implementation (M1.5-RESULTS.md)
+
+- **`parse_lang` clean 1-hour run not achieved** — 3 attempts (42 s, 73 s, 1 825 s; cumulative 1 940 s), each found one defect (block-wrapped redirect; lambda shorthand annotation; unclosed-annotation Eof loop), all fixed + seeded (seed-36…38) + regression-tested; coverage 4 407, corpus 4 905 units. Rerun in the M2 fuzz pass and at M2 close. `parse` 600 s clean (8.8 M runs).
+- **`codex get fn.user.<name>` and recall indexing of `fn.user.*`** — M2 hand-off (registry API, `export fn`, `codex fn list [--json]` exist in M1.5; the `get` view and the recall index are the M2 index work).
+- **`each` (gated list verb)** — unimplemented (T116/T117).
+- **`--dry-run` external placeholder** — dry-run external calls return an empty `List`/`true`, so a dry-run script that consumes `bin.*` output cannot complete (the exit-script `--dry-run` row is unusable, T118); consider a placeholder-value policy.
+- **`E_SHAPE` (Q124)** — §8.14/§8.7 name `E_SHAPE` but §17.3 has no such code; M1.5 keeps `EvalErrorCode::Shape` and maps to `ErrorCode::Validation` with an `E_SHAPE:` prefix at the proto boundary.
+- **M1.5 exit criteria partials** — criterion 2 (`codex get fn.user.*`) and criterion 3 (1 h fuzz clean) recorded in `M1.5-RESULTS.md` §2.
+
 ## Side sprint (deferred)
 
 - **Language-layer convergence** — see `SIDE-SPRINT-language-capture.md` (S1–S7: darwin capture, gentoo/nixos, upstream-only languages, package gaps, dev recapture, seed rebuild). Pending GPU/CPU headroom; VMs stopped.

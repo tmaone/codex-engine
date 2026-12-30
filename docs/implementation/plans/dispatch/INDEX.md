@@ -47,4 +47,7 @@ Next: M1.5 language core (`M1.5-DoR.md`, ORD-110 …).
 | [ORD-115](ORD-115-T115-codex-run.md) | T115 — `codex run` (L0–L1 execution, external calls, redirects, `--dry-run`) | M1.5 | **done — verified** (development) | `b8b550d` | `t_1bf86dd9` ✓ |
 | [ORD-116](ORD-116-T116-set-through-gate.md) | T116 — `set` from the language through the gate | M1.5 | **done — verified** (development) | `fc7fd3d` | `t_521c5925` ✓ |
 | [ORD-117](ORD-117-T117-exit-script-inv11-fuzz.md) | T117 — exit script, INV11 corpus, 1 h fuzz run, `tests/M1.5-EXIT.md` | M1.5 | **done — verified** (development; fuzz gap honest) | `f9278f3` | `t_cd07e49b` ✓ |
-| [ORD-118](ORD-118-T118-benches.md) | T118 — M1.5 benches (exit-script parse+eval, `codex run` spawn floor) | M1.5 | **dispatched → development** | — | `t_8616325a` |
+| [ORD-118](ORD-118-T118-benches.md) | T118 — M1.5 benches (exit-script parse+eval, `codex run` spawn floor) | M1.5 | **done — verified** (development) | `4a874b0` | `t_8616325a` ✓ |
+
+**M1.5 closed 2026-12-30** — research sign-off `M1.5-RESULTS.md`; records folded D233–D242 (Q124 open); 551 tests; two recorded partials (no clean 1 h `parse_lang` run; `codex get fn.user.<name>` → M2).
+Next: M2 discovery and the graph (Annex D M2); SR-13 nix reader lands there; codex-network SR-14 draft pending owner.
