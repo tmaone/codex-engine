@@ -96,10 +96,10 @@ The families, with where they are being closed:
 | release packaging: Homebrew tap, Linux packaging, Linux cold-start leg on a local host | open — release gate |
 | CLI help accent amber → lavender | **done** (2026-12-31, brand pass) |
 
-## 6b. The question ledger (open Q records)
+## 6b. The question ledger (Q records)
 
-106 Q records are `open` (86 `decides: user`, the rest the implementer/research); 12 are `closed`
-by a decision record (Q2/Q11/Q30 → D23/D55, Q103–Q110 → the owner's research answers 2-R82/2-R83,
+**As of 2026-12-31 all 118 Q records are closed** — the last 106 under the owner's delegation
+(researcher triage, records D317–D325, `Q-TRIAGE.md`); 12 were closed earlier by a decision record (Q2/Q11/Q30 → D23/D55, Q103–Q110 → the owner's research answers 2-R82/2-R83,
 Q125/Q126 → D269/D270). **None of them gates an order** — the implementation proceeds on the
 spec's stated default for each, and the Q stays as a tracking record until the owner answers.
 

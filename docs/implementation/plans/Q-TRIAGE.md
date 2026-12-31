@@ -1,5 +1,10 @@
 # Q-TRIAGE — the 106 open questions, with a recommendation each
 
+**Status (2026-12-31): decided.** Under the owner's delegation the researcher closed all 106
+questions on these recommendations — records D317–D325, the Q records are `closed`, and Annex F's
+'Decides' column points at the D records. Preference-based amendments can still be made: change
+the D record and the section.
+
 How to answer: per batch, in any form — `B3: accept all`, or `Q5 keep, Q8 off, Q10 no, …`. Each
 answer becomes a **decision record D** (`status: agreed`), the Q is closed pointing at it
 (`decides: "closed — D… (owner answer)"`), and the spec section is folded in the same change
