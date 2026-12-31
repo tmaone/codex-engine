@@ -1214,6 +1214,7 @@ dependencies = [
  "codex-formats",
  "codex-netnode",
  "codex-proto",
+ "serde_json",
 ]
 
 [[package]]

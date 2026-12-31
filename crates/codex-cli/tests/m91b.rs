@@ -780,11 +780,20 @@ fn models_serve_grant_schema_stream_quota_and_the_effective_binding() {
     assert_eq!(embedded["via"], "node", "{embedded}");
     assert_eq!(embedded["dim"], 8, "{embedded}");
     assert_eq!(embedded["stub"], true, "{embedded}");
-    // DRISL has no float type (D10): the vector's numbers cross as their JSON text, exactly
+    // a JSON float crosses DRISL as a restricted float (T192, D335): the vector arrives as
+    // numbers, not as their text
     assert_eq!(
         embedded["vector"].as_array().map(|items| items.len()),
         Some(8),
         "{embedded}"
+    );
+    assert!(
+        embedded["vector"]
+            .as_array()
+            .expect("vector")
+            .iter()
+            .all(serde_json::Value::is_number),
+        "the embed vector is JSON numbers: {embedded}"
     );
     let reranked = bob.json(&[
         "net",

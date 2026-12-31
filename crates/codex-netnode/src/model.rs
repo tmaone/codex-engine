@@ -292,9 +292,10 @@ fn synthesize(schema: &JsonValue, seed: &str) -> JsonValue {
         "string" => JsonValue::String(blake3::hash(seed.as_bytes()).to_hex()[..8].to_string()),
         "integer" => JsonValue::from(blake3::hash(seed.as_bytes()).as_bytes()[0] as u64),
         "number" => {
-            // an integer value is a valid JSON `number` and survives DRISL (which has no float
-            // type, D10): a constrained decode picks the lossless representation
-            JsonValue::from(u64::from(blake3::hash(seed.as_bytes()).as_bytes()[0]))
+            // a fractional number now crosses DRISL as a restricted float (T192, D335): the stub
+            // emits a half-exact float, so the value stays a JSON number on the client
+            let byte = blake3::hash(seed.as_bytes()).as_bytes()[0];
+            JsonValue::from(f64::from(byte % 128) + 0.5)
         }
         "boolean" => JsonValue::Bool(true),
         _ => JsonValue::Null,

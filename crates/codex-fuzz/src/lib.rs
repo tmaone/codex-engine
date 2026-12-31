@@ -120,6 +120,28 @@ impl Budget {
         }
     }
 
+    /// The CI budget with the recorded-run overrides: `CODEX_FUZZ_ITERATIONS` and
+    /// `CODEX_FUZZ_SECONDS` raise the caps for the run recorded in the exit doc (the CI job keeps
+    /// the default bounded run). Unset or unparsable values keep the CI defaults.
+    pub fn from_env(seed: u64) -> Self {
+        let mut budget = Self::ci(seed);
+        if let Some(value) = std::env::var("CODEX_FUZZ_ITERATIONS")
+            .ok()
+            .and_then(|text| text.parse::<usize>().ok())
+            && value > 0
+        {
+            budget.iterations = value;
+        }
+        if let Some(value) = std::env::var("CODEX_FUZZ_SECONDS")
+            .ok()
+            .and_then(|text| text.parse::<u64>().ok())
+            && value > 0
+        {
+            budget.seconds = value;
+        }
+        budget
+    }
+
     /// Whether the budget is spent (`cases_done` iterations or `elapsed` over the cap).
     pub fn spent(&self, cases_done: usize, started: std::time::Instant) -> bool {
         cases_done >= self.iterations || started.elapsed().as_secs() >= self.seconds

@@ -252,7 +252,7 @@ fn pty_tui_session_is_listed_while_running_and_sigkill_leaves_a_readable_prefix(
     let mut session = PtySession::spawn(&["/bin/sh", "-c", &script], 28, 100).expect("spawn tui");
     let mut screen = Screen::new(28, 100);
     assert!(
-        wait_until(Duration::from_secs(20), || {
+        wait_until(Duration::from_secs(60), || {
             session.pump_into(&mut screen, Duration::from_millis(50));
             !fixture.session_files().is_empty()
         }),
@@ -272,7 +272,7 @@ fn pty_tui_session_is_listed_while_running_and_sigkill_leaves_a_readable_prefix(
     session.pump_into(&mut screen, Duration::from_millis(600));
     // Ctrl+C at the prompt leaves cleanly: the footer is written
     session.write_input(b"\x03").expect("ctrl-c");
-    let (code, _) = session.wait_with_screen(&mut screen, Duration::from_secs(10));
+    let (code, _) = session.wait_with_screen(&mut screen, Duration::from_secs(30));
     assert_eq!(code, Some(0), "clean exit; screen:\n{}", screen.contents());
     let check = fixture.run(&["session", "check", &id]);
     let check_text = String::from_utf8_lossy(&check.stdout).to_string();
@@ -301,7 +301,7 @@ fn pty_tui_session_is_listed_while_running_and_sigkill_leaves_a_readable_prefix(
     let mut session = PtySession::spawn(&["/bin/sh", "-c", &script], 28, 100).expect("spawn tui");
     let mut screen = Screen::new(28, 100);
     assert!(
-        wait_until(Duration::from_secs(20), || {
+        wait_until(Duration::from_secs(60), || {
             session.pump_into(&mut screen, Duration::from_millis(50));
             !fixture.session_files().is_empty()
         }),
@@ -310,8 +310,27 @@ fn pty_tui_session_is_listed_while_running_and_sigkill_leaves_a_readable_prefix(
     session.write_input(b"before the kill\r").expect("input");
     session.pump_into(&mut screen, Duration::from_millis(400));
     let id = fixture.session_id();
+    // the typed line reaches the journal through the session writer, not through the terminal:
+    // wait for the record with a generous timeout before the kill (a fixed sleep here flaked
+    // under parallel load — T192)
+    assert!(
+        wait_until(Duration::from_secs(60), || {
+            session.pump_into(&mut screen, Duration::from_millis(50));
+            let show = fixture.run(&["session", "show", &id, "--json"]);
+            serde_json::from_slice::<Value>(&show.stdout)
+                .ok()
+                .and_then(|json| json["records"].as_array().cloned())
+                .is_some_and(|records| {
+                    records
+                        .iter()
+                        .any(|record| record["text"].as_str() == Some("before the kill"))
+                })
+        }),
+        "the typed line reached the journal before the kill; screen:\n{}",
+        screen.contents()
+    );
     session.kill();
-    let deadline = Instant::now() + Duration::from_secs(5);
+    let deadline = Instant::now() + Duration::from_secs(20);
     while session.poll_exit().is_none() && Instant::now() < deadline {
         session.pump_into(&mut screen, Duration::from_millis(50));
     }

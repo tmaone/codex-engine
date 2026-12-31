@@ -21,3 +21,4 @@ workspace = true
 codex-formats = { version = "0.1.0-rc.1", path = "../codex-formats" }
 codex-netnode = { version = "0.1.0-rc.1", path = "../codex-netnode" }
 codex-proto = { version = "0.1.0-rc.1", path = "../codex-proto" }
+serde_json = "1"

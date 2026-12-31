@@ -466,3 +466,18 @@ M5 **closed** (2026-12-30): `tests/M5-EXIT.md`; carried item: zsh/bash adapters 
   change; per-request fsync 8.8 ms rejected; append 512.8 → 113.2 µs at 500 records).
 - Records: D334; exit `tests/CONVERGENCE-F-EXIT.md`; results `CONVERGENCE-F-RESULTS.md`.
   Commit on `main`, not pushed (left to the researcher).
+
+## T192 hardening — fuzz the network parsers, DRISL floats, the pty flake (2026-12-31)
+
+- **Fuzz targets** — `crates/codex-fuzz/tests/network.rs`: DRISL decode (canonical re-encode
+  invariant), invite/ticket parse, share manifest parse, dispatch script parse; `Budget::from_env`
+  (`CODEX_FUZZ_ITERATIONS`/`CODEX_FUZZ_SECONDS`); recorded run 200 000 cases per target, no panic.
+- **Findings fixed in the parser** — negative ints below `i64::MIN` wrapped to a positive `Int`;
+  non-shortest integer arguments were accepted. Both refused now, regression tests in `drisl.rs`.
+- **DRISL restricted floats (D335)** — `RestrictedFloat` (finite; NaN/±Inf refused), shortest
+  binary16/32/64 encode, decoder refuses non-shortest widths and −0.0; golden vectors; JSON floats
+  stay numbers (`MODEL_EMBED` vectors, `number` schema synthesis).
+- **pty flake** — `tui_wiring_a.rs` SIGKILL leg polls `session show --json` for the record before
+  the kill; other waits raised to 60 s / 30 s / 20 s.
+- Records: D335; exit `tests/HARDENING-EXIT.md`; results `HARDENING-RESULTS.md`. Commit on `main`,
+  not pushed (left to the researcher).
