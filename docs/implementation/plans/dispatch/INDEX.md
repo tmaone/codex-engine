@@ -321,8 +321,8 @@ gated on the extraction and is dispatched when it completes.
 | 11 | [ORD-184](ORD-184-T188-m91-shares-mounts-model-serving.md) | T188 — M9.1 part B: workspace shares + mirrors + blocks, live mounts (`home attach`), model serving + quotas, M9 exit + benches | network | **done — verified** `a1a6c03`, 1263 tests, D0331 |
 | 12 | [ORD-185](ORD-185-T189-release-packaging.md) | T189 — release packaging: version + CHANGELOG, Homebrew formula, Linux bundle + systemd unit, install.sh, release-workflow dry-run | release | **done — verified** `c857ea2`, 1263 tests, D0332 |
 | 13 | [ORD-186](ORD-186-T190-m35-eval-harnesses.md) | T190 — M3.5 part 2a: the eval harnesses — `eval/coding/` (codex-proficiency gate, D270) + `eval/models/` characterisation pipeline + `models bench` (built; model runs wait) | M3.5 | **done — verified** `c5f4a4d`, 1271 tests, D0333 |
-| 14 | [ORD-187](ORD-187-T191-convergence-f-platform-seams.md) | T191 — convergence F: lease renewal heartbeat, `daemon upgrade --system`, `codex-elevated` install, SOPS interop, Linux Secret Service backend, audit fsync batching | convergence | **dispatched → development** |
-| 15 | [ORD-188](ORD-188-T192-hardening-fuzz-drisl-flake.md) | T192 — hardening: fuzz the network parsers (DRISL, tickets, share manifest, dispatch), the DRISL float decision, the pty flake | hardening | **queued** |
+| 14 | [ORD-187](ORD-187-T191-convergence-f-platform-seams.md) | T191 — convergence F: lease renewal heartbeat, `daemon upgrade --system`, `codex-elevated` install, SOPS interop, Linux Secret Service backend, audit fsync batching | convergence | **done — verified** `7cc8207`, 1278 tests, D0334 |
+| 15 | [ORD-188](ORD-188-T192-hardening-fuzz-drisl-flake.md) | T192 — hardening: fuzz the network parsers (DRISL, tickets, share manifest, dispatch), the DRISL float decision, the pty flake | hardening | **dispatched → development** |
 
 **Block closed (2026-12-31).** ORD-173…ORD-178 all verified. **After this block** (gated): M3 T145
 (evaluation + gates — needs the finished card descriptions and a GPU-free host) and T146 (M3

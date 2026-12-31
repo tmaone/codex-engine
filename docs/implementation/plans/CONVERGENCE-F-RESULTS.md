@@ -63,3 +63,10 @@
   `secret-service` path itself (a live bus) is not exercised on the macOS host — CI runners have
   no session bus, so the file fallback is what runs there.
 - Push of this commit is left to the researcher (development-session protocol).
+
+**Sign-off (2026-12-31).** Verified by the researcher after the continuation: fmt clean, clippy
+`-D warnings` clean, `cargo test --workspace --no-fail-fast` **1278 passed / 0 failed** (1271 + 7
+net), `tests/CONVERGENCE-F-EXIT.md` rows 1–7 PASS. Honest measurement kept as recorded: the
+remote-op RTT did not move (1.468 → 1.450 ms, within noise); the audit append cost dropped from
+O(records) 512.8 µs to O(1) 113.2 µs (`audit_append_cost.rs`). Commit `7cc8207`. Closed; next is
+ORD-188 (hardening — fuzz, DRISL floats, pty flake).
