@@ -34,6 +34,7 @@ mod eval_cmd;
 mod fn_cmd;
 mod fonts_cmd;
 mod get;
+mod help;
 mod index_cmd;
 mod intent_cmd;
 mod job_cmd;
@@ -166,26 +167,122 @@ fn is_known_command(name: &str) -> bool {
         .any(|sub| sub.get_name() == name || sub.get_all_aliases().any(|alias| alias == name))
 }
 
-fn main() -> ExitCode {
-    // T174 (ORD-170): the interactive family and path-as-command are resolved before clap parses
-    // subcommands, so a bare `codex` and `codex path/to/file[.codex] [args…]` reach them.
-    let raw: Vec<String> = std::env::args().skip(1).collect();
+/// What the pre-parse resolved: handled here (exit code), or the argv clap parses.
+enum Prep {
+    Done(ExitCode),
+    Cli(Vec<String>),
+}
+
+fn usage_line(message: &str) -> codex_proto::CodexError {
+    codex_proto::CodexError::Coded(codex_proto::ErrorPayload::new(
+        codex_proto::ErrorCode::Validation,
+        message.to_string(),
+    ))
+}
+
+/// The pre-parse (T174/T175): the designed help pages, the domain/surface paths and the T174
+/// path-as-command are resolved before clap parses subcommands; everything else goes to clap.
+fn prepare(raw: Vec<String>) -> Prep {
+    let (color, raw) = help::take_color_flag(raw);
+    let on = help::color_enabled(color);
     if raw.is_empty() {
-        return eval_cmd::bare_default();
+        return Prep::Done(eval_cmd::bare_default());
     }
-    {
-        let first = raw[0].as_str();
-        let looks_like_path = !first.starts_with('-')
-            && !first.is_empty()
-            && !is_known_command(first)
-            && std::path::Path::new(first).is_file();
-        if looks_like_path {
-            let rest: Vec<String> = raw[1..].to_vec();
-            let result = eval_cmd::run_path_command(first, &rest);
-            return finish(result);
+    let first = raw[0].as_str();
+    if first == "help" {
+        let outcome: Result<String, codex_proto::CodexError> = match raw.get(1).map(String::as_str)
+        {
+            None => Ok(help::render_root(on)),
+            Some("all") => Ok(help::render_all(on)),
+            Some(name) => {
+                if let Some(page) = help::render_domain_page(name, on) {
+                    Ok(page)
+                } else if let Some(surface) = help::surface(name) {
+                    help::render_surface_help(surface, on)
+                        .ok_or_else(|| usage_line(&format!("no help for `{name}`")))
+                } else {
+                    Err(usage_line(&format!(
+                        "unknown domain `{name}`; try `codex help all`"
+                    )))
+                }
+            }
+        };
+        return Prep::Done(finish(outcome));
+    }
+    if raw.len() == 1 && (first == "--help" || first == "-h") {
+        print!("{}", help::render_root(on));
+        return Prep::Done(ExitCode::SUCCESS);
+    }
+    if let Some(domain) = help::domain(first) {
+        let rest = &raw[1..];
+        let page = help::render_domain_page(domain.name, on).unwrap_or_default();
+        if rest.is_empty() {
+            // a domain with no verb: the domain page on stdout, exit 2 (usage)
+            print!("{page}");
+            return Prep::Done(ExitCode::from(2));
         }
+        if rest[0] == "--help" || rest[0] == "-h" {
+            print!("{page}");
+            return Prep::Done(ExitCode::SUCCESS);
+        }
+        let words: Vec<&str> = raw
+            .iter()
+            .map(String::as_str)
+            .take_while(|token| !token.starts_with('-'))
+            .collect();
+        if let Some((cmd, consumed)) = help::match_prefix(&words) {
+            let tail = &raw[consumed..];
+            if tail.first().is_some_and(|t| t == "--help" || t == "-h")
+                && let Some(text) = help::render_leaf(cmd, on)
+            {
+                print!("{text}");
+                return Prep::Done(ExitCode::SUCCESS);
+            }
+            let mut argv = vec!["codex".to_string()];
+            argv.extend(cmd.old.split(' ').map(str::to_string));
+            argv.extend(tail.iter().cloned());
+            return Prep::Cli(argv);
+        }
+        // an unknown verb under a known domain: the domain page on stderr, exit 2
+        eprint!("{page}");
+        eprintln!(
+            "codex: unknown verb `{}` for `{}` (see `codex help {}`)",
+            rest[0], domain.name, domain.name
+        );
+        return Prep::Done(ExitCode::from(2));
     }
-    let cli = Cli::parse();
+    if let Some(surface) = help::surface(first) {
+        let rest = &raw[1..];
+        if rest.first().is_some_and(|t| t == "--help" || t == "-h")
+            && let Some(text) = help::render_surface_help(surface, on)
+        {
+            print!("{text}");
+            return Prep::Done(ExitCode::SUCCESS);
+        }
+        let mut argv = vec!["codex".to_string(), surface.canonical.to_string()];
+        argv.extend(rest.iter().cloned());
+        return Prep::Cli(argv);
+    }
+    if !first.starts_with('-')
+        && !first.is_empty()
+        && !is_known_command(first)
+        && std::path::Path::new(first).is_file()
+    {
+        let rest = raw[1..].to_vec();
+        return Prep::Done(finish(eval_cmd::run_path_command(first, &rest)));
+    }
+    let mut argv = vec!["codex".to_string()];
+    argv.extend(raw);
+    Prep::Cli(argv)
+}
+
+fn main() -> ExitCode {
+    let raw: Vec<String> = std::env::args().skip(1).collect();
+    let argv = match prepare(raw) {
+        Prep::Done(code) => return code,
+        Prep::Cli(argv) => argv,
+    };
+    let cli = Cli::parse_from(argv);
     let result = match cli.command {
         Command::Eval {
             expr,

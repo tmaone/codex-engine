@@ -115,6 +115,10 @@ codex rollback 'shell.fish.config.paths'</code></pre>
   <p class="dim small">1,152 workspace tests · cold start (<code>codex get</code>) ≈ 59 ms median on macOS arm64 · contract
   hash <code>d4e556f5…</code> for bge-small-en-v1.5. Full roadmap: <a href="https://github.com/tmaone/codex-engine/blob/main/README.md">README</a>.</p>
   <h3>Surfaces</h3>
+  <p class="dim small"><code>codex help</code> prints the root page; every root entry is a domain
+  (<code>graph act machine config net daemon trust</code>) or a surface (<code>tui eval script
+  session mcp</code>, short <code>i e s j m</code>), and <code>codex help all</code> lists every
+  command. Bare <code>codex</code> opens the eval REPL.</p>
   <ul class="dim small">
     <li><b>Graph &amp; write gate</b> — <code>codex get</code>/<code>tree</code>/<code>set</code>/<code>rollback</code>: addressable cells, typed plans, atomic commits, snapshots and epoch history.</li>
     <li><b>Language</b> — <code>codex run</code>: a small typed language with <code>intent.*</code> builtins and functions as nodes.</li>

@@ -4424,29 +4424,66 @@ invisible.
 
 ### 17.6 CLI
 
-`codex get <path> [--facet f]… [--json]` · `codex tree <path> --depth n` ·
-`codex recall "<intent>" [--limit n] [--json]` · `codex set <path> (=|+=|-=) <value> [--dry-run]` ·
-`codex rollback <path> [-n k]` · `codex plan …` (alias for `--dry-run`) · `codex exec <bin> -- <argv…>` ·
-`codex pkg search|describe|installed` · `codex jobs list|run|logs` · `codex index rebuild|status` ·
-`codex audit [--since]` · `codex daemon [--detach]` · `codex mcp` (stdio bridge) · `codex tui` ·
-`codex eval <expr>`, `codex eval` (the eval REPL on a TTY; reads a program from stdin when it is
-not one), `codex eval -f <file> [args…]` · `codex script <file> [args…]` (`codex run <file>` stays
-as a hidden alias: a `.codex` file or any file with a `#!…` shebang runs with script semantics,
-`args` bound; a shebang'd executable runs via `#!/usr/bin/env codex`; an extensionless file without
-a shebang is evaluated as a program). A first positional that names a file and is not a known
-command runs it (path-as-command); an unknown argument that is not a file keeps the usage error
-(exit 2).
+Every root entry is a **domain** (what the system knows and does) or a **surface** (what you come
+here for); a flat top-level verb is not the shape of the CLI.
 
-Short aliases: `codex i` = `tui`, `codex e` = `eval`, `codex s` = `script`, `codex j` = `session`,
-`codex m` = `mcp`.
+Surfaces: `codex tui [loc]` (short `i`) · `codex eval [expr]` (short `e`; no argument on a TTY is
+the eval REPL, stdin not a TTY reads the program, `-f <file> [args…]` runs a script) · `codex
+script <file> [args…]` (short `s`) · `codex session <verb>` (short `j`) · `codex mcp` (short `m`).
+
+Domains and their verbs:
+
+- `codex graph` — READ `get tree plan type fn context index recall` · CHANGE `set rollback` ·
+  CURSOR `cd pushd popd import` · tooling (hidden from the standard help, listed by `help all`)
+  `seed switches embed`. `graph plan "<sentence>"` is the §14.2 skeleton; `graph set` and
+  `graph rollback` go through the write gate.
+- `codex act` — PLAN `plan slot list` (`act plan` is the §15 intent plan, `act slot resolve` the
+  §14.2 slot resolution) · ACT `run verify report undo` · ENVELOPES `contract run|check|dry-run|status`.
+- `codex machine` — `packages tools devenv containers providers` (the graph addresses stay
+  `pkg.*`, `toolchain.*`, `dev.*`, `container.*`, `provider.*`).
+- `codex config` — PALETTE `get set list defaults edit reset schema` · PLANES `env` · APPEARANCE
+  `theme list|check`, `fonts list|install`.
+- `codex net` — IDENTITY `init reauth leave status remotes alias` · JOIN & SERVE
+  `invite join serve peer` · GRANTS `set get remove config caps grant audit` · SHARES & WORK
+  `share bundle job model dispatch` · HOME `home sync` · MOUNTS `mount unmount`.
+- `codex daemon` — PRIMARY `install uninstall status run` · ADVANCED `start stop restart upgrade
+  unit load unload check segment sessions journal` · SCHEDULES `job list|run|status|enable|disable`,
+  `cron list|next|run`.
+- `codex trust` — `secret agents audit elevated`.
+
+The old top-level spellings stay callable as undocumented aliases (`codex get …` is
+`codex graph get …`, `codex pkg …` is `codex machine packages …`, `codex secret …` is
+`codex trust secret …`, `codex service <verb>` is `codex daemon <verb>`, `codex job …` is
+`codex daemon job …`, `codex run <file>` is `codex script <file>`); they do not appear in the
+standard help.
+
+Help pages: `codex help` and `codex --help` print the root page (USAGE, the SURFACES block, the
+DOMAINS block with each domain's verb column, the CONFIGURATION block and the `codex help
+<domain>` / `codex help all` lines). `codex help <domain>` and `codex <domain> --help` are
+identical: a tagline, USAGE, the captioned verb sections, EXAMPLES and a `Reference: §…` footer.
+`codex <domain>` with no verb prints the domain page on stdout and exits 2. `codex help all` is a
+flat, grep-able index of every command, hidden tooling included. A leaf (`codex graph get --help`)
+keeps clap's argument table, its usage line rewritten to the domain path, the registry one-liner
+and the Reference footer, plus a CONFIGURATION block when the leaf takes a shared option that maps
+to a config key or an environment variable. Every description is one sentence: verb-first,
+sentence case, no trailing period, no milestone tags, no order ids, no `§`.
+
+Colour: accent `#e8b16a` for domain names and short aliases, command names bold, captions,
+taglines, notes, config keys and environment names gray; nothing else. `NO_COLOR` (any value) or
+stdout not a TTY gives plain text with no ESC bytes; `--color auto|always|never` selects the mode.
+
+A first positional that names a file and is not a known command runs it (path-as-command: a
+`.codex` file or a `#!…` shebang is a script with `args` bound, a shebang'd executable runs via
+`#!/usr/bin/env codex`, an extensionless file without a shebang is evaluated as a program); an
+unknown argument that is not a file keeps the usage error (exit 2).
 
 Default mode: bare `codex` with no arguments resolves env `CODEX_CLI_MODE` > config `cli.mode` >
 `repl` (`repl | tui | help`); `repl` starts the eval REPL when stdin and stdout are a TTY and
 otherwise prints the root help on stdout, exit 0 (never blocks a pipe or CI); `tui` hands over to
 the workspace; `help` prints the root help. The REPL is a plain stdio loop (prompt `codex> `, the
 value printed — `null` prints nothing, an empty line is a no-op, an error prints its line and the
-loop continues, `:quit` or EOF exits 0), not a TUI. `--json` is accepted wherever a surface prints
-a value.
+loop continues, `:quit` or EOF exits 0), not a TUI. `--json` is accepted wherever a surface or a
+verb prints a value.
 
 Exit codes: `0` ok, `1` generic error, `2` usage, `3` not found, `4` refused (`E_NOT_WRITABLE`,
 `E_MANAGED`, `E_FORBIDDEN`, `E_GRANT_DENIED`), `5` conflict, `6` validation, `7` needs elevation,

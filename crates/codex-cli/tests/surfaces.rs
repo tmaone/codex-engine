@@ -249,8 +249,8 @@ fn script_s_e_f_and_run_bind_args_and_agree() {
     assert_eq!(out.trim(), "\"a:b\"");
     // `run` is hidden from the root help; `script` and `eval` are visible with their aliases
     let (_, _, help, _) = codex(home.path(), &path, &["--help"]);
-    assert!(help.contains("[alias: e]"), "{help}");
-    assert!(help.contains("[alias: s]"), "{help}");
+    assert!(help.contains("e, eval"), "{help}");
+    assert!(help.contains("s, script"), "{help}");
     let commands_line = help
         .lines()
         .find(|line| line.trim_start().starts_with("run "))
@@ -331,17 +331,17 @@ fn bare_codex_on_a_pipe_prints_the_root_help_and_the_env_overrides() {
     let (ok, code, out) = codex_mode(home.path(), &path, None, &[]);
     assert!(ok);
     assert_eq!(code, 0);
-    assert!(out.contains("Usage: codex <COMMAND>"), "{out}");
+    assert!(out.contains("codex <domain> <verb>"), "{out}");
     // env override: CODEX_CLI_MODE=help prints the root help
     let (ok, code, out) = codex_mode(home.path(), &path, Some("help"), &[]);
     assert!(ok);
     assert_eq!(code, 0);
-    assert!(out.contains("Usage: codex <COMMAND>"), "{out}");
+    assert!(out.contains("codex <domain> <verb>"), "{out}");
     // an unknown env value falls back to the default: on a pipe, the help
     let (ok, code, out) = codex_mode(home.path(), &path, Some("bogus"), &[]);
     assert!(ok);
     assert_eq!(code, 0);
-    assert!(out.contains("Usage: codex <COMMAND>"), "{out}");
+    assert!(out.contains("codex <domain> <verb>"), "{out}");
     // env beats the config file
     let (ok, _, _, err) = codex(home.path(), &path, &["config", "set", "cli.mode", "tui"]);
     assert!(ok, "{err}");
@@ -349,7 +349,7 @@ fn bare_codex_on_a_pipe_prints_the_root_help_and_the_env_overrides() {
     assert!(ok);
     assert_eq!(code, 0);
     assert!(
-        out.contains("Usage: codex <COMMAND>"),
+        out.contains("codex <domain> <verb>"),
         "env must beat config.toml: {out}"
     );
 }
@@ -376,19 +376,10 @@ fn short_aliases_resolve_to_their_surfaces() {
             "{alias} --help should name {surface}: {out}"
         );
     }
-    // visible in the root help
+    // visible in the root help (T175: the designed page lists the short name beside each surface)
     let (_, _, help, _) = codex(home.path(), &path, &["--help"]);
-    for alias in [
-        "[alias: i]",
-        "[alias: j]",
-        "[alias: m]",
-        "[alias: e]",
-        "[alias: s]",
-    ] {
-        assert!(
-            help.contains(alias),
-            "{alias} missing from root help: {help}"
-        );
+    for line in ["i, tui", "j, session", "m, mcp", "e, eval", "s, script"] {
+        assert!(help.contains(line), "{line} missing from root help: {help}");
     }
 }
 

@@ -7,8 +7,9 @@ use clap::{Args, Parser, Subcommand, ValueEnum};
 #[command(
     name = "codex",
     version,
-    about = "Codex Engine — the addressable machine graph (get, tree, set, rollback)",
+    about = "Codex Engine — the addressable machine graph",
     long_about = None,
+    disable_help_subcommand = true
 )]
 pub(crate) struct Cli {
     /// The verb to run.

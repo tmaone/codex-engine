@@ -218,4 +218,29 @@ Executor: **development** session (sequential, `main`); persona per `AGENTS.md`.
 
 ## ACK
 
+ACK — ORD-171 (T175) taken; scope as listed (codex-cli sources + new help.rs, tests,
+spec §17.6, site/README, record, exit doc, NEXT-STEPS).
+
 ## RESULT
+
+Delivered on `main`; `tests/CLI-HELP-EXIT.md`; record D309; spec §17.6 rewritten; README and site
+updated.
+
+- Registry `crates/codex-cli/src/help.rs` (198 commands, 5 surfaces, 7 domains) with the root
+  page, domain pages (`codex help <domain>` == `codex <domain> --help`), `codex help all` (203
+  lines, hidden tooling included) and leaf help (rewritten usage, registry about, Reference,
+  CONFIGURATION when a mapped shared option applies). `main::prepare` resolves the new paths before
+  clap; old top-level names stay clap commands and stay callable; `disable_help_subcommand`.
+- Aliases `i e s j m` kept visible; domains `graph act machine config net daemon trust` with the
+  owner-decided moves (`plan` → `graph plan`, intent → `act`, `pkg/toolchain/dev/container/provider`
+  → `machine packages/tools/devenv/containers/providers`, `mount/unmount/dispatch` → `net`,
+  `service` + `daemon` verbs → `daemon`, `job`/`cron` → `daemon job|cron`, `env/theme/fonts` →
+  `config`, `secret/agents/audit/elevated` → `trust`, `seed/switches/embed` hidden under `graph`).
+- Colour: accent `#e8b16a` (truecolor or 256), bold command names, gray captions/taglines/notes/
+  config keys/env names; `NO_COLOR`/non-TTY plain; `--color auto|always|never`.
+- Tests: `crates/codex-cli/tests/cli_help.rs` (8), `help.rs` unit tests (drift, screens, widths);
+  existing help snapshot in `cli.rs` and the bare-codex assertions in `surfaces.rs` updated.
+- Gaps recorded in the exit doc: §17.6 `codex exec <bin> -- <argv…>` and `plan` as a `--dry-run`
+  alias have no CLI counterpart; `jobs logs` does not exist (`daemon job status`).
+- `cargo fmt --all -- --check` clean; `cargo clippy --workspace --all-targets -- -D warnings` clean; `cargo test --workspace --no-fail-fast` **1177 passed, 0 failed** (prior 1166 + 8 `cli_help.rs` + 3 `help.rs` unit tests).
+- Commit on `main`; push blocked by the approval guard.

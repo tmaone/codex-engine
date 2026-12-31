@@ -12,7 +12,6 @@ use std::process::ExitCode;
 
 use codex_proto::{CodexError, ErrorCode, ErrorPayload};
 
-use crate::cli::Cli;
 use crate::run;
 
 /// The default-mode values accepted by `cli.mode` / `CODEX_CLI_MODE`.
@@ -40,10 +39,10 @@ pub(crate) fn current_cli_mode() -> &'static str {
     resolve_cli_mode(env_value.as_deref(), config_value.as_deref())
 }
 
-/// The root help text (clap's rendered help for `codex`).
+/// The root help: the designed root page (T175; the same page as `codex --help`).
 fn root_help() -> String {
-    use clap::CommandFactory;
-    Cli::command().render_help().to_string()
+    let on = crate::help::color_enabled(crate::help::ColorMode::Auto);
+    crate::help::render_root(on)
 }
 
 fn usage(message: impl Into<String>) -> CodexError {

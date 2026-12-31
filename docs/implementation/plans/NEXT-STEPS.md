@@ -269,3 +269,10 @@ M5 **closed** (2026-12-30): `tests/M5-EXIT.md`; carried item: zsh/bash adapters 
 - `codex eval`/`e` (expression, stdin, REPL, `-f`), `codex script`/`s`, hidden `run`, path-as-command,
   bare-`codex` default mode (`CODEX_CLI_MODE` > `cli.mode` > `repl`), `[cli] mode` palette section,
   aliases `i e s j m`. Exit: `tests/CLI-SURFACES-EXIT.md`; record D308; spec §17.6.
+
+## T175 CLI domains and help (2026-12-31)
+
+- Domains `graph act machine config net daemon trust` + surfaces `tui eval script session mcp`;
+  registry-driven help (`codex help`, `help <domain>`, `help all`, leaf footers), old top-level
+  names as hidden aliases, colour spec, 96-column screen. Exit: `tests/CLI-HELP-EXIT.md`; record
+  D309; spec §17.6 rewritten.

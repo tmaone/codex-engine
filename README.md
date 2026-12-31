@@ -42,6 +42,31 @@ cargo build --release -p codex-cli
 ./target/release/codex --help
 ```
 
+## CLI structure (T175, ORD-171)
+
+Every root entry is a **domain** or a **surface**. Run `codex help` for the root page, `codex help
+<domain>` for one domain in full and `codex help all` for every command (hidden tooling included).
+The help speaks the domain paths:
+
+| entry | what it is |
+|---|---|
+| `codex i` / `tui [loc]` | the terminal workspace: panes, bars, find |
+| `codex e` / `eval [expr]` | evaluate an expression; no argument opens the REPL (the default for bare `codex`) |
+| `codex s` / `script <file> [args…]` | run a `.codex` script — or `codex path/to/file[.codex]` directly |
+| `codex j` / `session <verb>` | the journal of what you did |
+| `codex m` / `mcp` | the stdio MCP bridge for agents |
+| `codex graph …` | the addressable machine graph: `get tree plan type fn context index recall set rollback cd pushd popd import` (+ hidden `seed switches embed`) |
+| `codex act …` | a sentence into a checked plan and its execution: `plan slot list run verify report undo contract` |
+| `codex machine …` | the host and its tools: `packages tools devenv containers providers` (the graph addresses stay `pkg.*` `toolchain.*` `dev.*` `container.*` `provider.*`) |
+| `codex config …` | the configuration palette: `get set list defaults edit reset schema env theme fonts` |
+| `codex net …` | the network: identity, peering, grants, shares, mounts |
+| `codex daemon …` | the background runtime: `install uninstall status run` (+ advanced verbs, `job`, `cron`) |
+| `codex trust …` | who may act, and what happened: `secret agents audit elevated` |
+
+The older flat spellings (`codex get …`, `codex pkg …`, `codex secret …`, `codex service …`,
+`codex job …`, `codex run …`) still work as undocumented aliases and are what the historical
+sections below use.
+
 ## What works today (M0 + M1)
 
 ```bash

@@ -536,9 +536,10 @@ fn version_and_help() {
     let version = expect_ok(fixture.codex(&["--version"]));
     assert_eq!(version, format!("codex {}\n", env!("CARGO_PKG_VERSION")));
     let help = expect_ok(fixture.codex(&["--help"]));
-    assert!(help.contains("Usage: codex"), "{help}");
-    assert!(help.contains("get"), "{help}");
-    assert!(help.contains("tree"), "{help}");
+    assert!(help.contains("USAGE"), "{help}");
+    assert!(help.contains("codex <domain> <verb>"), "{help}");
+    assert!(help.contains("graph"), "{help}");
+    assert!(help.contains("get tree"), "{help}");
     let get_help = expect_ok(fixture.codex(&["get", "--help"]));
     assert!(get_help.contains("--json"), "{get_help}");
     assert!(get_help.contains("--pretty"), "{get_help}");

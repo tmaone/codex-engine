@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>codex-engine — round 3: kept marks + the ring re-explored</title>
+<style>
+:root {
+  --ink:#0b0d10; --panel:#11151a; --line:#1f2730; --frame:#2b3745; --text:#d8dee6; --dim:#8b97a5;
+  --teal:#5fd3c4; --mint:#9ae6dc; --lav:#b3a6ff; --rose:#f2a7c3; --ok:#7fd88f;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin:0; background:var(--ink); color:var(--text); font:15px/1.6 var(--sans); -webkit-font-smoothing:antialiased; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 36px 28px 72px; }
+h1 { font: 600 26px/1.2 var(--mono); margin: 0 0 6px; color:#e9eef4; letter-spacing:-.01em; }
+.sub { color: var(--dim); margin: 0 0 26px; max-width: 920px; }
+h2 { font: 600 12.5px/1 var(--mono); letter-spacing:.09em; text-transform: uppercase; color: var(--dim); margin: 38px 0 14px; }
+code { font-family: var(--mono); font-size: .92em; }
+.grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; }
+.card { background: var(--panel); border:1px solid var(--line); border-radius: 12px; padding: 16px 16px 14px; }
+.ch { display:flex; align-items:center; gap:10px; margin-bottom: 10px; }
+.k { font: 700 12px/1 var(--mono); color:#06110f; background: var(--teal); border-radius: 5px; padding: 5px 7px; }
+.nm { font: 600 15px/1.2 var(--mono); color:#e9eef4; }
+.row { display:flex; align-items:flex-end; gap:10px; flex-wrap: wrap; }
+.slot { display:flex; align-items:center; justify-content:center; border-radius: 10px; }
+.slot.dark { background: #0b0d10; border:1px solid var(--line); padding: 8px; }
+.slot.light { background: #f3f5f8; border:1px solid #dde3ea; padding: 8px; }
+.slot.s16 { width: 40px; height: 40px; padding: 4px; }
+.slot.s28 { width: 48px; height: 48px; padding: 6px; }
+.slot.big { padding: 12px; }
+.what { margin: 12px 0 4px; color: var(--text); }
+.enc { margin: 0 0 8px; font: 12px/1.4 var(--mono); color: var(--teal); }
+.note { margin: 2px 0; color: var(--dim); font-size: 13.5px; }
+.note b { color: var(--ok); font-family: var(--mono); }
+.lock { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); }
+.lockup { display:inline-flex; align-items:center; gap: 10px; }
+.wm { font-family: var(--mono); letter-spacing: .02em; font-weight: 400; }
+.wm-k { font-weight: 700; }
+.wm-e { font-weight: 400; margin-left: .45em; }
+.pal { display:flex; flex-wrap: wrap; gap: 10px; }
+.sw { display:flex; align-items:center; gap:8px; background: var(--panel); border:1px solid var(--line); border-radius: 8px; padding: 6px 10px; }
+.sw i { width: 16px; height: 16px; border-radius: 4px; display:inline-block; border:1px solid rgba(255,255,255,.12); }
+.sw span { font: 600 12px/1 var(--mono); color:#e9eef4; }
+.sw code { color: var(--dim); }
+.favs { display:flex; gap: 18px; flex-wrap: wrap; }
+.fav { display:flex; align-items:center; gap: 8px; }
+.fb { width: 40px; height: 40px; display:flex; align-items:center; justify-content:center; border-radius: 8px; background:#0b0d10; border:1px solid var(--line); }
+.fb.lb { background:#f3f5f8; border-color:#dde3ea; }
+.fk { font: 700 12px/1 var(--mono); color: var(--dim); }
+.apps { display:flex; gap: 18px; flex-wrap: wrap; }
+.appicon { width: 128px; height: 128px; border-radius: 28px; background: linear-gradient(160deg, #121821 0%, #0b0d10 70%); border:1px solid #1c2530; display:flex; align-items:center; justify-content:center; box-shadow: 0 12px 30px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.04); }
+.og { width: 100%; max-width: 620px; aspect-ratio: 1200/630; background: radial-gradient(120% 90% at 18% 12%, #16212b 0%, #0b0d10 62%); border:1px solid var(--line); border-radius: 12px; display:flex; flex-direction:column; justify-content:center; padding: 40px 44px; gap: 10px; }
+.og .m { display:flex; align-items:center; gap: 16px; }
+.og .t { font: 600 34px/1.1 var(--mono); color:#e9eef4; letter-spacing:-.01em; }
+.og .d { font: 14px/1.5 var(--mono); color: var(--dim); max-width: 520px; }
+.og .e { font: 12px/1 var(--mono); color: var(--teal); letter-spacing: .08em; text-transform: uppercase; }
+</style></head>
+<body><div class="wrap">
+<h1>codex-engine — round 3: the kept marks, lavender, the ring re-explored</h1>
+<p class="sub">Kept: <b>C</b> (prompt diamond — the logo), <b>C2</b> (its favicon counterpart), <b>G1</b> (the embrace — the logo, alt), <b>G5</b> (its favicon variant). The accent is now <b>lavender #b3a6ff</b> (amber retired). The sys ring keeps its concept — a ring that implies the system, the network, its nodes — and is redrawn five ways (R1–R5); the centre dot from A1 returns in the ring family as the cell's node.</p>
+
+<h2>palette — teal + lavender (amber retired)</h2>
+<div class="pal"><div class="sw"><i style="background:#0b0d10"></i><span>ink</span><code>#0b0d10</code></div><div class="sw"><i style="background:#11151a"></i><span>panel</span><code>#11151a</code></div><div class="sw"><i style="background:#1f2730"></i><span>line</span><code>#1f2730</code></div><div class="sw"><i style="background:#d8dee6"></i><span>text</span><code>#d8dee6</code></div><div class="sw"><i style="background:#8b97a5"></i><span>dim</span><code>#8b97a5</code></div><div class="sw"><i style="background:#5fd3c4"></i><span>teal</span><code>#5fd3c4</code></div><div class="sw"><i style="background:#9ae6dc"></i><span>mint</span><code>#9ae6dc</code></div><div class="sw"><i style="background:#b3a6ff"></i><span>lav</span><code>#b3a6ff</code></div><div class="sw"><i style="background:#f2a7c3"></i><span>rose</span><code>#f2a7c3</code></div></div>
+
+<h2>kept marks</h2>
+<div class="grid"></div>
+<div class="grid">
+<div class="card">
+  <div class="ch"><span class="k">C</span><span class="nm">Prompt diamond — the logo</span></div>
+  <div class="row big">
+    <div class="slot dark"><svg xmlns="http://www.w3.org/2000/svg" width="112" height="112" viewBox="0 0 64 64"><path d="M32 11 L53 32 L32 53 L11 32 Z" fill="none" stroke="#5fd3c4" stroke-width="3.0" stroke-linejoin="round"/>
+<path d="M27.5 23 L36.5 32 L27.5 41" fill="none" stroke="#b3a6ff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="28.5" width="2.6" height="7" rx="0.6" fill="#b3a6ff" opacity="0.62"/></svg></div>
+    <div class="slot dark s28"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 64 64"><path d="M32 11 L53 32 L32 53 L11 32 Z" fill="none" stroke="#5fd3c4" stroke-width="3.0" stroke-linejoin="round"/>
+<path d="M27.5 23 L36.5 32 L27.5 41" fill="none" stroke="#b3a6ff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="28.5" width="2.6" height="7" rx="0.6" fill="#b3a6ff" opacity="0.62"/></svg></div>
+    <div class="slot dark s16"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 64 64"><path d="M32 11 L53 32 L32 53 L11 32 Z" fill="none" stroke="#5fd3c4" stroke-width="3.0" stroke-linejoin="round"/>
+<path d="M27.5 23 L36.5 32 L27.5 41" fill="none" stroke="#b3a6ff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="28.5" width="2.6" height="7" rx="0.6" fill="#b3a6ff" opacity="0.62"/></svg></div>
+    <div class="slot light"><svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><path d="M32 11 L53 32 L32 53 L11 32 Z" fill="none" stroke="#0e8f84" stroke-width="3.0" stroke-linejoin="round"/>
+<path d="M27.5 23 L36.5 32 L27.5 41" fill="none" stroke="#5a48c9" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="28.5" width="2.6" height="7" rx="0.6" fill="#5a48c9" opacity="0.62"/></svg></div>
+    <div class="slot light s28"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 64 64"><path d="M32 11 L53 32 L32 53 L11 32 Z" fill="none" stroke="#0e8f84" stroke-width="3.0" stroke-linejoin="round"/>
+<path d="M27.5 23 L36.5 32 L27.5 41" fill="none" stroke="#5a48c9" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="28.5" width="2.6" height="7" rx="0.6" fill="#5a48c9" opacity="0.62"/></svg></div>
+    <div class="slot light mono"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 64 64"><path d="M32 11 L53 32 L32 53 L11 32 Z" fill="none" stroke="#141a21" stroke-width="3.0" stroke-linejoin="round"/>
+<path d="M27.5 23 L36.5 32 L27.5 41" fill="none" stroke="#141a21" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="28.5" width="2.6" height="7" rx="0.6" fill="#141a21" opacity="0.62"/></svg></div>
+  </div>
+  <p class="what">kept. the rotated square holding › and the cursor block; the accent is now lavender instead of amber</p>
+  <p class="enc">encodes: rotated square · terminal prompt › · cursor · the input cell</p>
+  <p class="note"><b>+</b> the primary logo; legible at every size; lavender keeps it pastel and away from the amber/plex association</p>
+  <p class="note"><b>−</b> no graph, no wrap — those live in the favicon variants and the ring</p>
+  <div class="row lock"><span class="lockup"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 64 64"><path d="M32 11 L53 32 L32 53 L11 32 Z" fill="none" stroke="#5fd3c4" stroke-width="3.0" stroke-linejoin="round"/>
+<path d="M27.5 23 L36.5 32 L27.5 41" fill="none" stroke="#b3a6ff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="28.5" width="2.6" height="7" rx="0.6" fill="#b3a6ff" opacity="0.62"/></svg><span class="wm" style="font-size:21px;color:#e9eef4"><span class="wm-k">codex</span><span class="wm-e" style="color:#8b97a5">engine</span></span></span></div>
+</div>
+<div class="card">
+  <div class="ch"><span class="k">C2</span><span class="nm">Prompt cell in the frame — favicon</span></div>
+  <div class="row big">
+    <div class="slot dark"><svg xmlns="http://www.w3.org/2000/svg" width="112" height="112" viewBox="0 0 64 64"><rect x="4.5" y="4.5" width="55" height="55" rx="13" fill="none" stroke="#2b3745" stroke-width="1.6"/>
+<path d="M32 15 L49 32 L32 49 L15 32 Z" fill="none" stroke="#5fd3c4" stroke-width="3.0" stroke-linejoin="round"/>
+<path d="M28 25 L35 32 L28 39" fill="none" stroke="#b3a6ff" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="38" y="29" width="2.3" height="6.5" rx="0.6" fill="#b3a6ff" opacity="0.62"/></svg></div>
+    <div class="slot dark s28"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 64 64"><rect x="4.5" y="4.5" width="55" height="55" rx="13" fill="none" stroke="#2b3745" stroke-width="1.6"/>
+<path d="M32 15 L49 32 L32 49 L15 32 Z" fill="none" stroke="#5fd3c4" stroke-width="3.0" stroke-linejoin="round"/>
+<path d="M28 25 L35 32 L28 39" fill="none" stroke="#b3a6ff" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="38" y="29" width="2.3" height="6.5" rx="0.6" fill="#b3a6ff" opacity="0.62"/></svg></div>
+    <div class="slot dark s16"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 64 64"><rect x="4.5" y="4.5" width="55" height="55" rx="13" fill="none" stroke="#2b3745" stroke-width="1.6"/>
+<path d="M32 15 L49 32 L32 49 L15 32 Z" fill="none" stroke="#5fd3c4" stroke-width="3.0" stroke-linejoin="round"/>
+<path d="M28 25 L35 32 L28 39" fill="none" stroke="#b3a6ff" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="38" y="29" width="2.3" height="6.5" rx="0.6" fill="#b3a6ff" opacity="0.62"/></svg></div>
+    <div class="slot light"><svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><rect x="4.5" y="4.5" width="55" height="55" rx="13" fill="none" stroke="#c2ccd8" stroke-width="1.6"/>
+<path d="M32 15 L49 32 L32 49 L15 32 Z" fill="none" stroke="#0e8f84" stroke-width="3.0" stroke-linejoin="round"/>
+<path d="M28 25 L35 32 L28 39" fill="none" stroke="#5a48c9" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="38" y="29" width="2.3" height="6.5" rx="0.6" fill="#5a48c9" opacity="0.62"/></svg></div>
+    <div class="slot light s28"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 64 64"><rect x="4.5" y="4.5" width="55" height="55" rx="13" fill="none" stroke="#c2ccd8" stroke-width="1.6"/>
+<path d="M32 15 L49 32 L32 49 L15 32 Z" fill="none" stroke="#0e8f84" stroke-width="3.0" stroke-linejoin="round"/>
+<path d="M28 25 L35 32 L28 39" fill="none" stroke="#5a48c9" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="38" y="29" width="2.3" height="6.5" rx="0.6" fill="#5a48c9" opacity="0.62"/></svg></div>
+    <div class="slot light mono"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 64 64"><rect x="4.5" y="4.5" width="55" height="55" rx="13" fill="none" stroke="#141a21" stroke-width="1.6"/>
+<path d="M32 15 L49 32 L32 49 L15 32 Z" fill="none" stroke="#141a21" stroke-width="3.0" stroke-linejoin="round"/>
+<path d="M28 25 L35 32 L28 39" fill="none" stroke="#141a21" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="38" y="29" width="2.3" height="6.5" rx="0.6" fill="#141a21" opacity="0.62"/></svg></div>
+  </div>
+  <p class="what">kept as the favicon-oriented counterpart: C inside the hairline sys frame</p>
+  <p class="enc">encodes: rotated square · prompt › · cursor · systemic wrap (frame)</p>
+  <p class="note"><b>+</b> two shapes read at 16 px; the frame gives the favicon a tile</p>
+  <p class="note"><b>−</b> still no graph nodes</p>
+  <div class="row lock"><span class="lockup"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 64 64"><rect x="4.5" y="4.5" width="55" height="55" rx="13" fill="none" stroke="#2b3745" stroke-width="1.6"/>
+<path d="M32 15 L49 32 L32 49 L15 32 Z" fill="none" stroke="#5fd3c4" stroke-width="3.0" stroke-linejoin="round"/>
+<path d="M28 25 L35 32 L28 39" fill="none" stroke="#b3a6ff" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="38" y="29" width="2.3" height="6.5" rx="0.6" fill="#b3a6ff" opacity="0.62"/></svg><span class="wm" style="font-size:21px;color:#e9eef4"><span class="wm-k">codex</span><span class="wm-e" style="color:#8b97a5">engine</span></span></span></div>
+</div>
+<div class="card">
+  <div class="ch"><span class="k">G1</span><span class="nm">Embrace — the logo (alt)</span></div>
+  <div class="row big">
+    <div class="slot dark"><svg xmlns="http://www.w3.org/2000/svg" width="112" height="112" viewBox="0 0 64 64"><path d="M26 15 L43 32 L26 49 L9 32 Z" fill="none" stroke="#5fd3c4" stroke-width="3.0" stroke-linejoin="round"/>
+<path d="M41 16.5 L57 32 L41 47.5" fill="none" stroke="#b3a6ff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="slot dark s28"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 64 64"><path d="M26 15 L43 32 L26 49 L9 32 Z" fill="none" stroke="#5fd3c4" stroke-width="3.0" stroke-linejoin="round"/>
+<path d="M41 16.5 L57 32 L41 47.5" fill="none" stroke="#b3a6ff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="slot dark s16"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 64 64"><path d="M26 15 L43 32 L26 49 L9 32 Z" fill="none" stroke="#5fd3c4" stroke-width="3.0" stroke-linejoin="round"/>
+<path d="M41 16.5 L57 32 L41 47.5" fill="none" stroke="#b3a6ff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="slot light"><svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><path d="M26 15 L43 32 L26 49 L9 32 Z" fill="none" stroke="#0e8f84" stroke-width="3.0" stroke-linejoin="round"/>
+<path d="M41 16.5 L57 32 L41 47.5" fill="none" stroke="#5a48c9" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="slot light s28"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 64 64"><path d="M26 15 L43 32 L26 49 L9 32 Z" fill="none" stroke="#0e8f84" stroke-width="3.0" stroke-linejoin="round"/>
+<path d="M41 16.5 L57 32 L41 47.5" fill="none" stroke="#5a48c9" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="slot light mono"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 64 64"><path d="M26 15 L43 32 L26 49 L9 32 Z" fill="none" stroke="#141a21" stroke-width="3.0" stroke-linejoin="round"/>
+<path d="M41 16.5 L57 32 L41 47.5" fill="none" stroke="#141a21" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  </div>
+  <p class="what">kept: the diamond + the chevron hugging its right corner, lavender</p>
+  <p class="enc">encodes: rotated square · prompt chevron › · wrapping · graph + > execution</p>
+  <p class="note"><b>+</b> the owner's intention; reads as "the cell, then the execution"</p>
+  <p class="note"><b>−</b> no nodes, no frame</p>
+  <div class="row lock"><span class="lockup"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 64 64"><path d="M26 15 L43 32 L26 49 L9 32 Z" fill="none" stroke="#5fd3c4" stroke-width="3.0" stroke-linejoin="round"/>
+<path d="M41 16.5 L57 32 L41 47.5" fill="none" stroke="#b3a6ff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="wm" style="font-size:21px;color:#e9eef4"><span class="wm-k">codex</span><span class="wm-e" style="color:#8b97a5">engine</span></span></span></div>
+</div>
+<div class="card">
+  <div class="ch"><span class="k">G5</span><span class="nm">Embrace in the frame — favicon</span></div>
+  <div class="row big">
+    <div class="slot dark"><svg xmlns="http://www.w3.org/2000/svg" width="112" height="112" viewBox="0 0 64 64"><rect x="4.5" y="4.5" width="55" height="55" rx="13" fill="none" stroke="#2b3745" stroke-width="1.6"/>
+<path d="M26 17 L41 32 L26 47 L11 32 Z" fill="none" stroke="#5fd3c4" stroke-width="3.0" stroke-linejoin="round"/>
+<path d="M38 18.5 L52 32 L38 45.5" fill="none" stroke="#b3a6ff" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="slot dark s28"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 64 64"><rect x="4.5" y="4.5" width="55" height="55" rx="13" fill="none" stroke="#2b3745" stroke-width="1.6"/>
+<path d="M26 17 L41 32 L26 47 L11 32 Z" fill="none" stroke="#5fd3c4" stroke-width="3.0" stroke-linejoin="round"/>
+<path d="M38 18.5 L52 32 L38 45.5" fill="none" stroke="#b3a6ff" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="slot dark s16"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 64 64"><rect x="4.5" y="4.5" width="55" height="55" rx="13" fill="none" stroke="#2b3745" stroke-width="1.6"/>
+<path d="M26 17 L41 32 L26 47 L11 32 Z" fill="none" stroke="#5fd3c4" stroke-width="3.0" stroke-linejoin="round"/>
+<path d="M38 18.5 L52 32 L38 45.5" fill="none" stroke="#b3a6ff" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="slot light"><svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><rect x="4.5" y="4.5" width="55" height="55" rx="13" fill="none" stroke="#c2ccd8" stroke-width="1.6"/>
+<path d="M26 17 L41 32 L26 47 L11 32 Z" fill="none" stroke="#0e8f84" stroke-width="3.0" stroke-linejoin="round"/>
+<path d="M38 18.5 L52 32 L38 45.5" fill="none" stroke="#5a48c9" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="slot light s28"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 64 64"><rect x="4.5" y="4.5" width="55" height="55" rx="13" fill="none" stroke="#c2ccd8" stroke-width="1.6"/>
+<path d="M26 17 L41 32 L26 47 L11 32 Z" fill="none" stroke="#0e8f84" stroke-width="3.0" stroke-linejoin="round"/>
+<path d="M38 18.5 L52 32 L38 45.5" fill="none" stroke="#5a48c9" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="slot light mono"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 64 64"><rect x="4.5" y="4.5" width="55" height="55" rx="13" fill="none" stroke="#141a21" stroke-width="1.6"/>
+<path d="M26 17 L41 32 L26 47 L11 32 Z" fill="none" stroke="#141a21" stroke-width="3.0" stroke-linejoin="round"/>
+<path d="M38 18.5 L52 32 L38 45.5" fill="none" stroke="#141a21" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  </div>
+  <p class="what">kept as the favicon variant of G1: the embrace inside the hairline frame</p>
+  <p class="enc">encodes: rotated square · embrace chevron · systemic wrap (frame)</p>
+  <p class="note"><b>+</b> the badge silhouette; lavender chevron inside the frame</p>
+  <p class="note"><b>−</b> no nodes</p>
+  <div class="row lock"><span class="lockup"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 64 64"><rect x="4.5" y="4.5" width="55" height="55" rx="13" fill="none" stroke="#2b3745" stroke-width="1.6"/>
+<path d="M26 17 L41 32 L26 47 L11 32 Z" fill="none" stroke="#5fd3c4" stroke-width="3.0" stroke-linejoin="round"/>
+<path d="M38 18.5 L52 32 L38 45.5" fill="none" stroke="#b3a6ff" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="wm" style="font-size:21px;color:#e9eef4"><span class="wm-k">codex</span><span class="wm-e" style="color:#8b97a5">engine</span></span></span></div>
+</div></div>
+
+<h2>the sys ring, re-explored</h2>
+<div class="grid">
+<div class="card">
+  <div class="ch"><span class="k">R1</span><span class="nm">Ring — open orbit</span></div>
+  <div class="row big">
+    <div class="slot dark"><svg xmlns="http://www.w3.org/2000/svg" width="112" height="112" viewBox="0 0 64 64"><path d="M48.7 12.1 A26 26 0 1 0 48.7 51.9" fill="none" stroke="#2b3745" stroke-width="1.8"/>
+<path d="M32 18 L46 32 L32 46 L18 32 Z" fill="none" stroke="#5fd3c4" stroke-width="3.0" stroke-linejoin="round"/>
+<path d="M48 24 L56 32 L48 40" fill="none" stroke="#b3a6ff" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="32" cy="32" r="3.2" fill="#5fd3c4"/></svg></div>
+    <div class="slot dark s28"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 64 64"><path d="M48.7 12.1 A26 26 0 1 0 48.7 51.9" fill="none" stroke="#2b3745" stroke-width="1.8"/>
+<path d="M32 18 L46 32 L32 46 L18 32 Z" fill="none" stroke="#5fd3c4" stroke-width="3.0" stroke-linejoin="round"/>
+<path d="M48 24 L56 32 L48 40" fill="none" stroke="#b3a6ff" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="32" cy="32" r="3.2" fill="#5fd3c4"/></svg></div>
+    <div class="slot dark s16"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 64 64"><path d="M48.7 12.1 A26 26 0 1 0 48.7 51.9" fill="none" stroke="#2b3745" stroke-width="1.8"/>
+<path d="M32 18 L46 32 L32 46 L18 32 Z" fill="none" stroke="#5fd3c4" stroke-width="3.0" stroke-linejoin="round"/>
+<path d="M48 24 L56 32 L48 40" fill="none" stroke="#b3a6ff" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="32" cy="32" r="3.2" fill="#5fd3c4"/></svg></div>
+    <div class="slot light"><svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><path d="M48.7 12.1 A26 26 0 1 0 48.7 51.9" fill="none" stroke="#c2ccd8" stroke-width="1.8"/>
+<path d="M32 18 L46 32 L32 46 L18 32 Z" fill="none" stroke="#0e8f84" stroke-width="3.0" stroke-linejoin="round"/>
+<path d="M48 24 L56 32 L48 40" fill="none" stroke="#5a48c9" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="32" cy="32" r="3.2" fill="#0e8f84"/></svg></div>
+    <div class="slot light s28"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 64 64"><path d="M48.7 12.1 A26 26 0 1 0 48.7 51.9" fill="none" stroke="#c2ccd8" stroke-width="1.8"/>
+<path d="M32 18 L46 32 L32 46 L18 32 Z" fill="none" stroke="#0e8f84" stroke-width="3.0" stroke-linejoin="round"/>
+<path d="M48 24 L56 32 L48 40" fill="none" stroke="#5a48c9" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="32" cy="32" r="3.2" fill="#0e8f84"/></svg></div>
+    <div class="slot light mono"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 64 64"><path d="M48.7 12.1 A26 26 0 1 0 48.7 51.9" fill="none" stroke="#141a21" stroke-width="1.8"/>
+<path d="M32 18 L46 32 L32 46 L18 32 Z" fill="none" stroke="#141a21" stroke-width="3.0" stroke-linejoin="round"/>
+<path d="M48 24 L56 32 L48 40" fill="none" stroke="#141a21" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="32" cy="32" r="3.2" fill="#141a21"/></svg></div>
+  </div>
+  <p class="what">the ring opens at the right where the prompt goes: a 260° arc around the cell, the chevron in the gap, the centre dot as the cell's node</p>
+  <p class="enc">encodes: rotated square · centre dot (node) · system ring (open) · prompt ›</p>
+  <p class="note"><b>+</b> the ring is a boundary, not a cage — it opens toward the execution; the centre dot returns from A1</p>
+  <p class="note"><b>−</b> the gap makes the ring read as a "C" at first glance</p>
+  <div class="row lock"><span class="lockup"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 64 64"><path d="M48.7 12.1 A26 26 0 1 0 48.7 51.9" fill="none" stroke="#2b3745" stroke-width="1.8"/>
+<path d="M32 18 L46 32 L32 46 L18 32 Z" fill="none" stroke="#5fd3c4" stroke-width="3.0" stroke-linejoin="round"/>
+<path d="M48 24 L56 32 L48 40" fill="none" stroke="#b3a6ff" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="32" cy="32" r="3.2" fill="#5fd3c4"/></svg><span class="wm" style="font-size:21px;color:#e9eef4"><span class="wm-k">codex</span><span class="wm-e" style="color:#8b97a5">engine</span></span></span></div>
+</div>
+<div class="card">
+  <div class="ch"><span class="k">R2</span><span class="nm">Ring — node ring</span></div>
+  <div class="row big">
+    <div class="slot dark"><svg xmlns="http://www.w3.org/2000/svg" width="112" height="112" viewBox="0 0 64 64"><circle cx="57.0" cy="32.0" r="2.4" fill="#b3a6ff"/><circle cx="49.7" cy="14.3" r="2.4" fill="#b3a6ff"/><circle cx="32.0" cy="7.0" r="2.4" fill="#b3a6ff"/><circle cx="14.3" cy="14.3" r="2.4" fill="#b3a6ff"/><circle cx="7.0" cy="32.0" r="2.4" fill="#b3a6ff"/><circle cx="14.3" cy="49.7" r="2.4" fill="#b3a6ff"/><circle cx="32.0" cy="57.0" r="2.4" fill="#b3a6ff"/><circle cx="49.7" cy="49.7" r="2.4" fill="#b3a6ff"/>
+<path d="M32 18 L46 32 L32 46 L18 32 Z" fill="none" stroke="#5fd3c4" stroke-width="3.0" stroke-linejoin="round"/>
+<circle cx="32" cy="32" r="3.2" fill="#5fd3c4"/></svg></div>
+    <div class="slot dark s28"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 64 64"><circle cx="57.0" cy="32.0" r="2.4" fill="#b3a6ff"/><circle cx="49.7" cy="14.3" r="2.4" fill="#b3a6ff"/><circle cx="32.0" cy="7.0" r="2.4" fill="#b3a6ff"/><circle cx="14.3" cy="14.3" r="2.4" fill="#b3a6ff"/><circle cx="7.0" cy="32.0" r="2.4" fill="#b3a6ff"/><circle cx="14.3" cy="49.7" r="2.4" fill="#b3a6ff"/><circle cx="32.0" cy="57.0" r="2.4" fill="#b3a6ff"/><circle cx="49.7" cy="49.7" r="2.4" fill="#b3a6ff"/>
+<path d="M32 18 L46 32 L32 46 L18 32 Z" fill="none" stroke="#5fd3c4" stroke-width="3.0" stroke-linejoin="round"/>
+<circle cx="32" cy="32" r="3.2" fill="#5fd3c4"/></svg></div>
+    <div class="slot dark s16"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 64 64"><circle cx="57.0" cy="32.0" r="2.4" fill="#b3a6ff"/><circle cx="49.7" cy="14.3" r="2.4" fill="#b3a6ff"/><circle cx="32.0" cy="7.0" r="2.4" fill="#b3a6ff"/><circle cx="14.3" cy="14.3" r="2.4" fill="#b3a6ff"/><circle cx="7.0" cy="32.0" r="2.4" fill="#b3a6ff"/><circle cx="14.3" cy="49.7" r="2.4" fill="#b3a6ff"/><circle cx="32.0" cy="57.0" r="2.4" fill="#b3a6ff"/><circle cx="49.7" cy="49.7" r="2.4" fill="#b3a6ff"/>
+<path d="M32 18 L46 32 L32 46 L18 32 Z" fill="none" stroke="#5fd3c4" stroke-width="3.0" stroke-linejoin="round"/>
+<circle cx="32" cy="32" r="3.2" fill="#5fd3c4"/></svg></div>
+    <div class="slot light"><svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><circle cx="57.0" cy="32.0" r="2.4" fill="#5a48c9"/><circle cx="49.7" cy="14.3" r="2.4" fill="#5a48c9"/><circle cx="32.0" cy="7.0" r="2.4" fill="#5a48c9"/><circle cx="14.3" cy="14.3" r="2.4" fill="#5a48c9"/><circle cx="7.0" cy="32.0" r="2.4" fill="#5a48c9"/><circle cx="14.3" cy="49.7" r="2.4" fill="#5a48c9"/><circle cx="32.0" cy="57.0" r="2.4" fill="#5a48c9"/><circle cx="49.7" cy="49.7" r="2.4" fill="#5a48c9"/>
+<path d="M32 18 L46 32 L32 46 L18 32 Z" fill="none" stroke="#0e8f84" stroke-width="3.0" stroke-linejoin="round"/>
+<circle cx="32" cy="32" r="3.2" fill="#0e8f84"/></svg></div>
+    <div class="slot light s28"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 64 64"><circle cx="57.0" cy="32.0" r="2.4" fill="#5a48c9"/><circle cx="49.7" cy="14.3" r="2.4" fill="#5a48c9"/><circle cx="32.0" cy="7.0" r="2.4" fill="#5a48c9"/><circle cx="14.3" cy="14.3" r="2.4" fill="#5a48c9"/><circle cx="7.0" cy="32.0" r="2.4" fill="#5a48c9"/><circle cx="14.3" cy="49.7" r="2.4" fill="#5a48c9"/><circle cx="32.0" cy="57.0" r="2.4" fill="#5a48c9"/><circle cx="49.7" cy="49.7" r="2.4" fill="#5a48c9"/>
+<path d="M32 18 L46 32 L32 46 L18 32 Z" fill="none" stroke="#0e8f84" stroke-width="3.0" stroke-linejoin="round"/>
+<circle cx="32" cy="32" r="3.2" fill="#0e8f84"/></svg></div>
+    <div class="slot light mono"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 64 64"><circle cx="57.0" cy="32.0" r="2.4" fill="#141a21"/><circle cx="49.7" cy="14.3" r="2.4" fill="#141a21"/><circle cx="32.0" cy="7.0" r="2.4" fill="#141a21"/><circle cx="14.3" cy="14.3" r="2.4" fill="#141a21"/><circle cx="7.0" cy="32.0" r="2.4" fill="#141a21"/><circle cx="14.3" cy="49.7" r="2.4" fill="#141a21"/><circle cx="32.0" cy="57.0" r="2.4" fill="#141a21"/><circle cx="49.7" cy="49.7" r="2.4" fill="#141a21"/>
+<path d="M32 18 L46 32 L32 46 L18 32 Z" fill="none" stroke="#141a21" stroke-width="3.0" stroke-linejoin="round"/>
+<circle cx="32" cy="32" r="3.2" fill="#141a21"/></svg></div>
+  </div>
+  <p class="what">the ring is made of eight nodes (no line): the network wraps the cell; centre dot inside</p>
+  <p class="enc">encodes: rotated square · centre dot · network of nodes (ring) · systemic wrap</p>
+  <p class="note"><b>+</b> network + nodes literally form the ring — nothing else to misread</p>
+  <p class="note"><b>−</b> dots alone can read as a "loading" spinner at 16 px</p>
+  <div class="row lock"><span class="lockup"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 64 64"><circle cx="57.0" cy="32.0" r="2.4" fill="#b3a6ff"/><circle cx="49.7" cy="14.3" r="2.4" fill="#b3a6ff"/><circle cx="32.0" cy="7.0" r="2.4" fill="#b3a6ff"/><circle cx="14.3" cy="14.3" r="2.4" fill="#b3a6ff"/><circle cx="7.0" cy="32.0" r="2.4" fill="#b3a6ff"/><circle cx="14.3" cy="49.7" r="2.4" fill="#b3a6ff"/><circle cx="32.0" cy="57.0" r="2.4" fill="#b3a6ff"/><circle cx="49.7" cy="49.7" r="2.4" fill="#b3a6ff"/>
+<path d="M32 18 L46 32 L32 46 L18 32 Z" fill="none" stroke="#5fd3c4" stroke-width="3.0" stroke-linejoin="round"/>
+<circle cx="32" cy="32" r="3.2" fill="#5fd3c4"/></svg><span class="wm" style="font-size:21px;color:#e9eef4"><span class="wm-k">codex</span><span class="wm-e" style="color:#8b97a5">engine</span></span></span></div>
+</div>
+<div class="card">
+  <div class="ch"><span class="k">R3</span><span class="nm">Ring — hex mesh</span></div>
+  <div class="row big">
+    <div class="slot dark"><svg xmlns="http://www.w3.org/2000/svg" width="112" height="112" viewBox="0 0 64 64"><path d="M44.5 10.4 H19.5 L7 32 L19.5 53.6 H44.5" fill="none" stroke="#2b3745" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="44.5" cy="10.4" r="2.6" fill="#b3a6ff"/><circle cx="19.5" cy="10.4" r="2.6" fill="#b3a6ff"/>
+<circle cx="7" cy="32" r="2.6" fill="#b3a6ff"/><circle cx="19.5" cy="53.6" r="2.6" fill="#b3a6ff"/>
+<circle cx="44.5" cy="53.6" r="2.6" fill="#b3a6ff"/>
+<path d="M32 18 L46 32 L32 46 L18 32 Z" fill="none" stroke="#5fd3c4" stroke-width="3.0" stroke-linejoin="round"/>
+<path d="M50 26 L57 32 L50 38" fill="none" stroke="#b3a6ff" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="32" cy="32" r="3.2" fill="#5fd3c4"/></svg></div>
+    <div class="slot dark s28"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 64 64"><path d="M44.5 10.4 H19.5 L7 32 L19.5 53.6 H44.5" fill="none" stroke="#2b3745" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="44.5" cy="10.4" r="2.6" fill="#b3a6ff"/><circle cx="19.5" cy="10.4" r="2.6" fill="#b3a6ff"/>
+<circle cx="7" cy="32" r="2.6" fill="#b3a6ff"/><circle cx="19.5" cy="53.6" r="2.6" fill="#b3a6ff"/>
+<circle cx="44.5" cy="53.6" r="2.6" fill="#b3a6ff"/>
+<path d="M32 18 L46 32 L32 46 L18 32 Z" fill="none" stroke="#5fd3c4" stroke-width="3.0" stroke-linejoin="round"/>
+<path d="M50 26 L57 32 L50 38" fill="none" stroke="#b3a6ff" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="32" cy="32" r="3.2" fill="#5fd3c4"/></svg></div>
+    <div class="slot dark s16"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 64 64"><path d="M44.5 10.4 H19.5 L7 32 L19.5 53.6 H44.5" fill="none" stroke="#2b3745" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="44.5" cy="10.4" r="2.6" fill="#b3a6ff"/><circle cx="19.5" cy="10.4" r="2.6" fill="#b3a6ff"/>
+<circle cx="7" cy="32" r="2.6" fill="#b3a6ff"/><circle cx="19.5" cy="53.6" r="2.6" fill="#b3a6ff"/>
+<circle cx="44.5" cy="53.6" r="2.6" fill="#b3a6ff"/>
+<path d="M32 18 L46 32 L32 46 L18 32 Z" fill="none" stroke="#5fd3c4" stroke-width="3.0" stroke-linejoin="round"/>
+<path d="M50 26 L57 32 L50 38" fill="none" stroke="#b3a6ff" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="32" cy="32" r="3.2" fill="#5fd3c4"/></svg></div>
+    <div class="slot light"><svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><path d="M44.5 10.4 H19.5 L7 32 L19.5 53.6 H44.5" fill="none" stroke="#c2ccd8" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="44.5" cy="10.4" r="2.6" fill="#5a48c9"/><circle cx="19.5" cy="10.4" r="2.6" fill="#5a48c9"/>
+<circle cx="7" cy="32" r="2.6" fill="#5a48c9"/><circle cx="19.5" cy="53.6" r="2.6" fill="#5a48c9"/>
+<circle cx="44.5" cy="53.6" r="2.6" fill="#5a48c9"/>
+<path d="M32 18 L46 32 L32 46 L18 32 Z" fill="none" stroke="#0e8f84" stroke-width="3.0" stroke-linejoin="round"/>
+<path d="M50 26 L57 32 L50 38" fill="none" stroke="#5a48c9" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="32" cy="32" r="3.2" fill="#0e8f84"/></svg></div>
+    <div class="slot light s28"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 64 64"><path d="M44.5 10.4 H19.5 L7 32 L19.5 53.6 H44.5" fill="none" stroke="#c2ccd8" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="44.5" cy="10.4" r="2.6" fill="#5a48c9"/><circle cx="19.5" cy="10.4" r="2.6" fill="#5a48c9"/>
+<circle cx="7" cy="32" r="2.6" fill="#5a48c9"/><circle cx="19.5" cy="53.6" r="2.6" fill="#5a48c9"/>
+<circle cx="44.5" cy="53.6" r="2.6" fill="#5a48c9"/>
+<path d="M32 18 L46 32 L32 46 L18 32 Z" fill="none" stroke="#0e8f84" stroke-width="3.0" stroke-linejoin="round"/>
+<path d="M50 26 L57 32 L50 38" fill="none" stroke="#5a48c9" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="32" cy="32" r="3.2" fill="#0e8f84"/></svg></div>
+    <div class="slot light mono"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 64 64"><path d="M44.5 10.4 H19.5 L7 32 L19.5 53.6 H44.5" fill="none" stroke="#141a21" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="44.5" cy="10.4" r="2.6" fill="#141a21"/><circle cx="19.5" cy="10.4" r="2.6" fill="#141a21"/>
+<circle cx="7" cy="32" r="2.6" fill="#141a21"/><circle cx="19.5" cy="53.6" r="2.6" fill="#141a21"/>
+<circle cx="44.5" cy="53.6" r="2.6" fill="#141a21"/>
+<path d="M32 18 L46 32 L32 46 L18 32 Z" fill="none" stroke="#141a21" stroke-width="3.0" stroke-linejoin="round"/>
+<path d="M50 26 L57 32 L50 38" fill="none" stroke="#141a21" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="32" cy="32" r="3.2" fill="#141a21"/></svg></div>
+  </div>
+  <p class="what">a hexagon of five nodes and edges, open at the east for the chevron: a mesh ring around the cell</p>
+  <p class="enc">encodes: rotated square · centre dot · mesh (nodes + edges) · prompt › · systemic wrap</p>
+  <p class="note"><b>+</b> the most "graph network" of the set; the hexagon is a distinct silhouette</p>
+  <p class="note"><b>−</b> the busiest: five nodes + four edges + cell + chevron + dot — needs a simplified favicon cut</p>
+  <div class="row lock"><span class="lockup"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 64 64"><path d="M44.5 10.4 H19.5 L7 32 L19.5 53.6 H44.5" fill="none" stroke="#2b3745" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="44.5" cy="10.4" r="2.6" fill="#b3a6ff"/><circle cx="19.5" cy="10.4" r="2.6" fill="#b3a6ff"/>
+<circle cx="7" cy="32" r="2.6" fill="#b3a6ff"/><circle cx="19.5" cy="53.6" r="2.6" fill="#b3a6ff"/>
+<circle cx="44.5" cy="53.6" r="2.6" fill="#b3a6ff"/>
+<path d="M32 18 L46 32 L32 46 L18 32 Z" fill="none" stroke="#5fd3c4" stroke-width="3.0" stroke-linejoin="round"/>
+<path d="M50 26 L57 32 L50 38" fill="none" stroke="#b3a6ff" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="32" cy="32" r="3.2" fill="#5fd3c4"/></svg><span class="wm" style="font-size:21px;color:#e9eef4"><span class="wm-k">codex</span><span class="wm-e" style="color:#8b97a5">engine</span></span></span></div>
+</div>
+<div class="card">
+  <div class="ch"><span class="k">R4</span><span class="nm">Ring — open with nodes at the gap</span></div>
+  <div class="row big">
+    <div class="slot dark"><svg xmlns="http://www.w3.org/2000/svg" width="112" height="112" viewBox="0 0 64 64"><path d="M51.3 14.6 A26 26 0 1 0 51.3 49.4" fill="none" stroke="#2b3745" stroke-width="1.8"/>
+<circle cx="51.3" cy="14.6" r="2.6" fill="#b3a6ff"/><circle cx="51.3" cy="49.4" r="2.6" fill="#b3a6ff"/>
+<path d="M32 18 L46 32 L32 46 L18 32 Z" fill="none" stroke="#5fd3c4" stroke-width="3.0" stroke-linejoin="round"/>
+<path d="M49 25 L56 32 L49 39" fill="none" stroke="#b3a6ff" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="32" cy="32" r="3.2" fill="#5fd3c4"/></svg></div>
+    <div class="slot dark s28"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 64 64"><path d="M51.3 14.6 A26 26 0 1 0 51.3 49.4" fill="none" stroke="#2b3745" stroke-width="1.8"/>
+<circle cx="51.3" cy="14.6" r="2.6" fill="#b3a6ff"/><circle cx="51.3" cy="49.4" r="2.6" fill="#b3a6ff"/>
+<path d="M32 18 L46 32 L32 46 L18 32 Z" fill="none" stroke="#5fd3c4" stroke-width="3.0" stroke-linejoin="round"/>
+<path d="M49 25 L56 32 L49 39" fill="none" stroke="#b3a6ff" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="32" cy="32" r="3.2" fill="#5fd3c4"/></svg></div>
+    <div class="slot dark s16"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 64 64"><path d="M51.3 14.6 A26 26 0 1 0 51.3 49.4" fill="none" stroke="#2b3745" stroke-width="1.8"/>
+<circle cx="51.3" cy="14.6" r="2.6" fill="#b3a6ff"/><circle cx="51.3" cy="49.4" r="2.6" fill="#b3a6ff"/>
+<path d="M32 18 L46 32 L32 46 L18 32 Z" fill="none" stroke="#5fd3c4" stroke-width="3.0" stroke-linejoin="round"/>
+<path d="M49 25 L56 32 L49 39" fill="none" stroke="#b3a6ff" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="32" cy="32" r="3.2" fill="#5fd3c4"/></svg></div>
+    <div class="slot light"><svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><path d="M51.3 14.6 A26 26 0 1 0 51.3 49.4" fill="none" stroke="#c2ccd8" stroke-width="1.8"/>
+<circle cx="51.3" cy="14.6" r="2.6" fill="#5a48c9"/><circle cx="51.3" cy="49.4" r="2.6" fill="#5a48c9"/>
+<path d="M32 18 L46 32 L32 46 L18 32 Z" fill="none" stroke="#0e8f84" stroke-width="3.0" stroke-linejoin="round"/>
+<path d="M49 25 L56 32 L49 39" fill="none" stroke="#5a48c9" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="32" cy="32" r="3.2" fill="#0e8f84"/></svg></div>
+    <div class="slot light s28"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 64 64"><path d="M51.3 14.6 A26 26 0 1 0 51.3 49.4" fill="none" stroke="#c2ccd8" stroke-width="1.8"/>
+<circle cx="51.3" cy="14.6" r="2.6" fill="#5a48c9"/><circle cx="51.3" cy="49.4" r="2.6" fill="#5a48c9"/>
+<path d="M32 18 L46 32 L32 46 L18 32 Z" fill="none" stroke="#0e8f84" stroke-width="3.0" stroke-linejoin="round"/>
+<path d="M49 25 L56 32 L49 39" fill="none" stroke="#5a48c9" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="32" cy="32" r="3.2" fill="#0e8f84"/></svg></div>
+    <div class="slot light mono"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 64 64"><path d="M51.3 14.6 A26 26 0 1 0 51.3 49.4" fill="none" stroke="#141a21" stroke-width="1.8"/>
+<circle cx="51.3" cy="14.6" r="2.6" fill="#141a21"/><circle cx="51.3" cy="49.4" r="2.6" fill="#141a21"/>
+<path d="M32 18 L46 32 L32 46 L18 32 Z" fill="none" stroke="#141a21" stroke-width="3.0" stroke-linejoin="round"/>
+<path d="M49 25 L56 32 L49 39" fill="none" stroke="#141a21" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="32" cy="32" r="3.2" fill="#141a21"/></svg></div>
+  </div>
+  <p class="what">the ring open at the right with a node at each end of the gap, the chevron between them, the centre dot</p>
+  <p class="enc">encodes: rotated square · centre dot · ring · nodes at the boundary · prompt ›</p>
+  <p class="note"><b>+</b> the nodes mark the boundary where the execution leaves the system</p>
+  <p class="note"><b>−</b> close to D1 in layout — check it does not repeat the look you rejected</p>
+  <div class="row lock"><span class="lockup"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 64 64"><path d="M51.3 14.6 A26 26 0 1 0 51.3 49.4" fill="none" stroke="#2b3745" stroke-width="1.8"/>
+<circle cx="51.3" cy="14.6" r="2.6" fill="#b3a6ff"/><circle cx="51.3" cy="49.4" r="2.6" fill="#b3a6ff"/>
+<path d="M32 18 L46 32 L32 46 L18 32 Z" fill="none" stroke="#5fd3c4" stroke-width="3.0" stroke-linejoin="round"/>
+<path d="M49 25 L56 32 L49 39" fill="none" stroke="#b3a6ff" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="32" cy="32" r="3.2" fill="#5fd3c4"/></svg><span class="wm" style="font-size:21px;color:#e9eef4"><span class="wm-k">codex</span><span class="wm-e" style="color:#8b97a5">engine</span></span></span></div>
+</div>
+<div class="card">
+  <div class="ch"><span class="k">R5</span><span class="nm">Ring — the clean ring</span></div>
+  <div class="row big">
+    <div class="slot dark"><svg xmlns="http://www.w3.org/2000/svg" width="112" height="112" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="#2b3745" stroke-width="1.8"/>
+<circle cx="32" cy="6" r="2.6" fill="#b3a6ff"/><circle cx="58" cy="32" r="2.6" fill="#b3a6ff"/>
+<circle cx="32" cy="58" r="2.6" fill="#b3a6ff"/><circle cx="6" cy="32" r="2.6" fill="#b3a6ff"/>
+<path d="M32 18 L46 32 L32 46 L18 32 Z" fill="none" stroke="#5fd3c4" stroke-width="3.0" stroke-linejoin="round"/>
+<circle cx="32" cy="32" r="3.2" fill="#5fd3c4"/></svg></div>
+    <div class="slot dark s28"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="#2b3745" stroke-width="1.8"/>
+<circle cx="32" cy="6" r="2.6" fill="#b3a6ff"/><circle cx="58" cy="32" r="2.6" fill="#b3a6ff"/>
+<circle cx="32" cy="58" r="2.6" fill="#b3a6ff"/><circle cx="6" cy="32" r="2.6" fill="#b3a6ff"/>
+<path d="M32 18 L46 32 L32 46 L18 32 Z" fill="none" stroke="#5fd3c4" stroke-width="3.0" stroke-linejoin="round"/>
+<circle cx="32" cy="32" r="3.2" fill="#5fd3c4"/></svg></div>
+    <div class="slot dark s16"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="#2b3745" stroke-width="1.8"/>
+<circle cx="32" cy="6" r="2.6" fill="#b3a6ff"/><circle cx="58" cy="32" r="2.6" fill="#b3a6ff"/>
+<circle cx="32" cy="58" r="2.6" fill="#b3a6ff"/><circle cx="6" cy="32" r="2.6" fill="#b3a6ff"/>
+<path d="M32 18 L46 32 L32 46 L18 32 Z" fill="none" stroke="#5fd3c4" stroke-width="3.0" stroke-linejoin="round"/>
+<circle cx="32" cy="32" r="3.2" fill="#5fd3c4"/></svg></div>
+    <div class="slot light"><svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="#c2ccd8" stroke-width="1.8"/>
+<circle cx="32" cy="6" r="2.6" fill="#5a48c9"/><circle cx="58" cy="32" r="2.6" fill="#5a48c9"/>
+<circle cx="32" cy="58" r="2.6" fill="#5a48c9"/><circle cx="6" cy="32" r="2.6" fill="#5a48c9"/>
+<path d="M32 18 L46 32 L32 46 L18 32 Z" fill="none" stroke="#0e8f84" stroke-width="3.0" stroke-linejoin="round"/>
+<circle cx="32" cy="32" r="3.2" fill="#0e8f84"/></svg></div>
+    <div class="slot light s28"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="#c2ccd8" stroke-width="1.8"/>
+<circle cx="32" cy="6" r="2.6" fill="#5a48c9"/><circle cx="58" cy="32" r="2.6" fill="#5a48c9"/>
+<circle cx="32" cy="58" r="2.6" fill="#5a48c9"/><circle cx="6" cy="32" r="2.6" fill="#5a48c9"/>
+<path d="M32 18 L46 32 L32 46 L18 32 Z" fill="none" stroke="#0e8f84" stroke-width="3.0" stroke-linejoin="round"/>
+<circle cx="32" cy="32" r="3.2" fill="#0e8f84"/></svg></div>
+    <div class="slot light mono"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="#141a21" stroke-width="1.8"/>
+<circle cx="32" cy="6" r="2.6" fill="#141a21"/><circle cx="58" cy="32" r="2.6" fill="#141a21"/>
+<circle cx="32" cy="58" r="2.6" fill="#141a21"/><circle cx="6" cy="32" r="2.6" fill="#141a21"/>
+<path d="M32 18 L46 32 L32 46 L18 32 Z" fill="none" stroke="#141a21" stroke-width="3.0" stroke-linejoin="round"/>
+<circle cx="32" cy="32" r="3.2" fill="#141a21"/></svg></div>
+  </div>
+  <p class="what">the thin circle with four nodes on it (no connectors, no satellites), the diamond inside, the centre dot</p>
+  <p class="enc">encodes: rotated square · centre dot · ring · nodes on the boundary</p>
+  <p class="note"><b>+</b> the calmest ring: D1 with the connectors and clutter removed</p>
+  <p class="note"><b>−</b> still a closed ring: the prompt is absent</p>
+  <div class="row lock"><span class="lockup"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="#2b3745" stroke-width="1.8"/>
+<circle cx="32" cy="6" r="2.6" fill="#b3a6ff"/><circle cx="58" cy="32" r="2.6" fill="#b3a6ff"/>
+<circle cx="32" cy="58" r="2.6" fill="#b3a6ff"/><circle cx="6" cy="32" r="2.6" fill="#b3a6ff"/>
+<path d="M32 18 L46 32 L32 46 L18 32 Z" fill="none" stroke="#5fd3c4" stroke-width="3.0" stroke-linejoin="round"/>
+<circle cx="32" cy="32" r="3.2" fill="#5fd3c4"/></svg><span class="wm" style="font-size:21px;color:#e9eef4"><span class="wm-k">codex</span><span class="wm-e" style="color:#8b97a5">engine</span></span></span></div>
+</div></div>
+
+<h2>favicon cuts — 16 px / 32 px (dark · light)</h2>
+<div class="favs"><div class="fav"><div class="fb"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 64 64"><path d="M32 11 L53 32 L32 53 L11 32 Z" fill="none" stroke="#5fd3c4" stroke-width="4.050000000000001" stroke-linejoin="round"/>
+<path d="M27.5 23 L36.5 32 L27.5 41" fill="none" stroke="#b3a6ff" stroke-width="4.59" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="28.5" width="2.6" height="7" rx="0.6" fill="#b3a6ff" opacity="0.62"/></svg></div><div class="fb"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 64 64"><path d="M32 11 L53 32 L32 53 L11 32 Z" fill="none" stroke="#5fd3c4" stroke-width="4.050000000000001" stroke-linejoin="round"/>
+<path d="M27.5 23 L36.5 32 L27.5 41" fill="none" stroke="#b3a6ff" stroke-width="4.59" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="28.5" width="2.6" height="7" rx="0.6" fill="#b3a6ff" opacity="0.62"/></svg></div><div class="fb lb"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 64 64"><path d="M32 11 L53 32 L32 53 L11 32 Z" fill="none" stroke="#0e8f84" stroke-width="4.050000000000001" stroke-linejoin="round"/>
+<path d="M27.5 23 L36.5 32 L27.5 41" fill="none" stroke="#5a48c9" stroke-width="4.59" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="28.5" width="2.6" height="7" rx="0.6" fill="#5a48c9" opacity="0.62"/></svg></div><div class="fb lb"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 64 64"><path d="M32 11 L53 32 L32 53 L11 32 Z" fill="none" stroke="#0e8f84" stroke-width="4.050000000000001" stroke-linejoin="round"/>
+<path d="M27.5 23 L36.5 32 L27.5 41" fill="none" stroke="#5a48c9" stroke-width="4.59" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="28.5" width="2.6" height="7" rx="0.6" fill="#5a48c9" opacity="0.62"/></svg></div><span class="fk">C</span></div><div class="fav"><div class="fb"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 64 64"><rect x="4.5" y="4.5" width="55" height="55" rx="13" fill="none" stroke="#2b3745" stroke-width="2.16"/>
+<path d="M32 15 L49 32 L32 49 L15 32 Z" fill="none" stroke="#5fd3c4" stroke-width="4.050000000000001" stroke-linejoin="round"/>
+<path d="M28 25 L35 32 L28 39" fill="none" stroke="#b3a6ff" stroke-width="4.050000000000001" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="38" y="29" width="2.3" height="6.5" rx="0.6" fill="#b3a6ff" opacity="0.62"/></svg></div><div class="fb"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 64 64"><rect x="4.5" y="4.5" width="55" height="55" rx="13" fill="none" stroke="#2b3745" stroke-width="2.16"/>
+<path d="M32 15 L49 32 L32 49 L15 32 Z" fill="none" stroke="#5fd3c4" stroke-width="4.050000000000001" stroke-linejoin="round"/>
+<path d="M28 25 L35 32 L28 39" fill="none" stroke="#b3a6ff" stroke-width="4.050000000000001" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="38" y="29" width="2.3" height="6.5" rx="0.6" fill="#b3a6ff" opacity="0.62"/></svg></div><div class="fb lb"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 64 64"><rect x="4.5" y="4.5" width="55" height="55" rx="13" fill="none" stroke="#c2ccd8" stroke-width="2.16"/>
+<path d="M32 15 L49 32 L32 49 L15 32 Z" fill="none" stroke="#0e8f84" stroke-width="4.050000000000001" stroke-linejoin="round"/>
+<path d="M28 25 L35 32 L28 39" fill="none" stroke="#5a48c9" stroke-width="4.050000000000001" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="38" y="29" width="2.3" height="6.5" rx="0.6" fill="#5a48c9" opacity="0.62"/></svg></div><div class="fb lb"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 64 64"><rect x="4.5" y="4.5" width="55" height="55" rx="13" fill="none" stroke="#c2ccd8" stroke-width="2.16"/>
+<path d="M32 15 L49 32 L32 49 L15 32 Z" fill="none" stroke="#0e8f84" stroke-width="4.050000000000001" stroke-linejoin="round"/>
+<path d="M28 25 L35 32 L28 39" fill="none" stroke="#5a48c9" stroke-width="4.050000000000001" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="38" y="29" width="2.3" height="6.5" rx="0.6" fill="#5a48c9" opacity="0.62"/></svg></div><span class="fk">C2</span></div><div class="fav"><div class="fb"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 64 64"><path d="M26 15 L43 32 L26 49 L9 32 Z" fill="none" stroke="#5fd3c4" stroke-width="4.050000000000001" stroke-linejoin="round"/>
+<path d="M41 16.5 L57 32 L41 47.5" fill="none" stroke="#b3a6ff" stroke-width="4.32" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="fb"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 64 64"><path d="M26 15 L43 32 L26 49 L9 32 Z" fill="none" stroke="#5fd3c4" stroke-width="4.050000000000001" stroke-linejoin="round"/>
+<path d="M41 16.5 L57 32 L41 47.5" fill="none" stroke="#b3a6ff" stroke-width="4.32" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="fb lb"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 64 64"><path d="M26 15 L43 32 L26 49 L9 32 Z" fill="none" stroke="#0e8f84" stroke-width="4.050000000000001" stroke-linejoin="round"/>
+<path d="M41 16.5 L57 32 L41 47.5" fill="none" stroke="#5a48c9" stroke-width="4.32" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="fb lb"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 64 64"><path d="M26 15 L43 32 L26 49 L9 32 Z" fill="none" stroke="#0e8f84" stroke-width="4.050000000000001" stroke-linejoin="round"/>
+<path d="M41 16.5 L57 32 L41 47.5" fill="none" stroke="#5a48c9" stroke-width="4.32" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="fk">G1</span></div><div class="fav"><div class="fb"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 64 64"><rect x="4.5" y="4.5" width="55" height="55" rx="13" fill="none" stroke="#2b3745" stroke-width="2.16"/>
+<path d="M26 17 L41 32 L26 47 L11 32 Z" fill="none" stroke="#5fd3c4" stroke-width="4.050000000000001" stroke-linejoin="round"/>
+<path d="M38 18.5 L52 32 L38 45.5" fill="none" stroke="#b3a6ff" stroke-width="4.050000000000001" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="fb"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 64 64"><rect x="4.5" y="4.5" width="55" height="55" rx="13" fill="none" stroke="#2b3745" stroke-width="2.16"/>
+<path d="M26 17 L41 32 L26 47 L11 32 Z" fill="none" stroke="#5fd3c4" stroke-width="4.050000000000001" stroke-linejoin="round"/>
+<path d="M38 18.5 L52 32 L38 45.5" fill="none" stroke="#b3a6ff" stroke-width="4.050000000000001" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="fb lb"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 64 64"><rect x="4.5" y="4.5" width="55" height="55" rx="13" fill="none" stroke="#c2ccd8" stroke-width="2.16"/>
+<path d="M26 17 L41 32 L26 47 L11 32 Z" fill="none" stroke="#0e8f84" stroke-width="4.050000000000001" stroke-linejoin="round"/>
+<path d="M38 18.5 L52 32 L38 45.5" fill="none" stroke="#5a48c9" stroke-width="4.050000000000001" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="fb lb"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 64 64"><rect x="4.5" y="4.5" width="55" height="55" rx="13" fill="none" stroke="#c2ccd8" stroke-width="2.16"/>
+<path d="M26 17 L41 32 L26 47 L11 32 Z" fill="none" stroke="#0e8f84" stroke-width="4.050000000000001" stroke-linejoin="round"/>
+<path d="M38 18.5 L52 32 L38 45.5" fill="none" stroke="#5a48c9" stroke-width="4.050000000000001" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="fk">G5</span></div><div class="fav"><div class="fb"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 64 64"><path d="M48.7 12.1 A26 26 0 1 0 48.7 51.9" fill="none" stroke="#2b3745" stroke-width="2.43"/>
+<path d="M32 18 L46 32 L32 46 L18 32 Z" fill="none" stroke="#5fd3c4" stroke-width="4.050000000000001" stroke-linejoin="round"/>
+<path d="M48 24 L56 32 L48 40" fill="none" stroke="#b3a6ff" stroke-width="4.050000000000001" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="32" cy="32" r="3.2" fill="#5fd3c4"/></svg></div><div class="fb"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 64 64"><path d="M48.7 12.1 A26 26 0 1 0 48.7 51.9" fill="none" stroke="#2b3745" stroke-width="2.43"/>
+<path d="M32 18 L46 32 L32 46 L18 32 Z" fill="none" stroke="#5fd3c4" stroke-width="4.050000000000001" stroke-linejoin="round"/>
+<path d="M48 24 L56 32 L48 40" fill="none" stroke="#b3a6ff" stroke-width="4.050000000000001" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="32" cy="32" r="3.2" fill="#5fd3c4"/></svg></div><div class="fb lb"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 64 64"><path d="M48.7 12.1 A26 26 0 1 0 48.7 51.9" fill="none" stroke="#c2ccd8" stroke-width="2.43"/>
+<path d="M32 18 L46 32 L32 46 L18 32 Z" fill="none" stroke="#0e8f84" stroke-width="4.050000000000001" stroke-linejoin="round"/>
+<path d="M48 24 L56 32 L48 40" fill="none" stroke="#5a48c9" stroke-width="4.050000000000001" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="32" cy="32" r="3.2" fill="#0e8f84"/></svg></div><div class="fb lb"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 64 64"><path d="M48.7 12.1 A26 26 0 1 0 48.7 51.9" fill="none" stroke="#c2ccd8" stroke-width="2.43"/>
+<path d="M32 18 L46 32 L32 46 L18 32 Z" fill="none" stroke="#0e8f84" stroke-width="4.050000000000001" stroke-linejoin="round"/>
+<path d="M48 24 L56 32 L48 40" fill="none" stroke="#5a48c9" stroke-width="4.050000000000001" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="32" cy="32" r="3.2" fill="#0e8f84"/></svg></div><span class="fk">R1</span></div><div class="fav"><div class="fb"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 64 64"><circle cx="57.0" cy="32.0" r="2.4" fill="#b3a6ff"/><circle cx="49.7" cy="14.3" r="2.4" fill="#b3a6ff"/><circle cx="32.0" cy="7.0" r="2.4" fill="#b3a6ff"/><circle cx="14.3" cy="14.3" r="2.4" fill="#b3a6ff"/><circle cx="7.0" cy="32.0" r="2.4" fill="#b3a6ff"/><circle cx="14.3" cy="49.7" r="2.4" fill="#b3a6ff"/><circle cx="32.0" cy="57.0" r="2.4" fill="#b3a6ff"/><circle cx="49.7" cy="49.7" r="2.4" fill="#b3a6ff"/>
+<path d="M32 18 L46 32 L32 46 L18 32 Z" fill="none" stroke="#5fd3c4" stroke-width="4.050000000000001" stroke-linejoin="round"/>
+<circle cx="32" cy="32" r="3.2" fill="#5fd3c4"/></svg></div><div class="fb"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 64 64"><circle cx="57.0" cy="32.0" r="2.4" fill="#b3a6ff"/><circle cx="49.7" cy="14.3" r="2.4" fill="#b3a6ff"/><circle cx="32.0" cy="7.0" r="2.4" fill="#b3a6ff"/><circle cx="14.3" cy="14.3" r="2.4" fill="#b3a6ff"/><circle cx="7.0" cy="32.0" r="2.4" fill="#b3a6ff"/><circle cx="14.3" cy="49.7" r="2.4" fill="#b3a6ff"/><circle cx="32.0" cy="57.0" r="2.4" fill="#b3a6ff"/><circle cx="49.7" cy="49.7" r="2.4" fill="#b3a6ff"/>
+<path d="M32 18 L46 32 L32 46 L18 32 Z" fill="none" stroke="#5fd3c4" stroke-width="4.050000000000001" stroke-linejoin="round"/>
+<circle cx="32" cy="32" r="3.2" fill="#5fd3c4"/></svg></div><div class="fb lb"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 64 64"><circle cx="57.0" cy="32.0" r="2.4" fill="#5a48c9"/><circle cx="49.7" cy="14.3" r="2.4" fill="#5a48c9"/><circle cx="32.0" cy="7.0" r="2.4" fill="#5a48c9"/><circle cx="14.3" cy="14.3" r="2.4" fill="#5a48c9"/><circle cx="7.0" cy="32.0" r="2.4" fill="#5a48c9"/><circle cx="14.3" cy="49.7" r="2.4" fill="#5a48c9"/><circle cx="32.0" cy="57.0" r="2.4" fill="#5a48c9"/><circle cx="49.7" cy="49.7" r="2.4" fill="#5a48c9"/>
+<path d="M32 18 L46 32 L32 46 L18 32 Z" fill="none" stroke="#0e8f84" stroke-width="4.050000000000001" stroke-linejoin="round"/>
+<circle cx="32" cy="32" r="3.2" fill="#0e8f84"/></svg></div><div class="fb lb"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 64 64"><circle cx="57.0" cy="32.0" r="2.4" fill="#5a48c9"/><circle cx="49.7" cy="14.3" r="2.4" fill="#5a48c9"/><circle cx="32.0" cy="7.0" r="2.4" fill="#5a48c9"/><circle cx="14.3" cy="14.3" r="2.4" fill="#5a48c9"/><circle cx="7.0" cy="32.0" r="2.4" fill="#5a48c9"/><circle cx="14.3" cy="49.7" r="2.4" fill="#5a48c9"/><circle cx="32.0" cy="57.0" r="2.4" fill="#5a48c9"/><circle cx="49.7" cy="49.7" r="2.4" fill="#5a48c9"/>
+<path d="M32 18 L46 32 L32 46 L18 32 Z" fill="none" stroke="#0e8f84" stroke-width="4.050000000000001" stroke-linejoin="round"/>
+<circle cx="32" cy="32" r="3.2" fill="#0e8f84"/></svg></div><span class="fk">R2</span></div><div class="fav"><div class="fb"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 64 64"><path d="M44.5 10.4 H19.5 L7 32 L19.5 53.6 H44.5" fill="none" stroke="#2b3745" stroke-width="2.43" stroke-linejoin="round"/>
+<circle cx="44.5" cy="10.4" r="2.6" fill="#b3a6ff"/><circle cx="19.5" cy="10.4" r="2.6" fill="#b3a6ff"/>
+<circle cx="7" cy="32" r="2.6" fill="#b3a6ff"/><circle cx="19.5" cy="53.6" r="2.6" fill="#b3a6ff"/>
+<circle cx="44.5" cy="53.6" r="2.6" fill="#b3a6ff"/>
+<path d="M32 18 L46 32 L32 46 L18 32 Z" fill="none" stroke="#5fd3c4" stroke-width="4.050000000000001" stroke-linejoin="round"/>
+<path d="M50 26 L57 32 L50 38" fill="none" stroke="#b3a6ff" stroke-width="4.050000000000001" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="32" cy="32" r="3.2" fill="#5fd3c4"/></svg></div><div class="fb"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 64 64"><path d="M44.5 10.4 H19.5 L7 32 L19.5 53.6 H44.5" fill="none" stroke="#2b3745" stroke-width="2.43" stroke-linejoin="round"/>
+<circle cx="44.5" cy="10.4" r="2.6" fill="#b3a6ff"/><circle cx="19.5" cy="10.4" r="2.6" fill="#b3a6ff"/>
+<circle cx="7" cy="32" r="2.6" fill="#b3a6ff"/><circle cx="19.5" cy="53.6" r="2.6" fill="#b3a6ff"/>
+<circle cx="44.5" cy="53.6" r="2.6" fill="#b3a6ff"/>
+<path d="M32 18 L46 32 L32 46 L18 32 Z" fill="none" stroke="#5fd3c4" stroke-width="4.050000000000001" stroke-linejoin="round"/>
+<path d="M50 26 L57 32 L50 38" fill="none" stroke="#b3a6ff" stroke-width="4.050000000000001" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="32" cy="32" r="3.2" fill="#5fd3c4"/></svg></div><div class="fb lb"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 64 64"><path d="M44.5 10.4 H19.5 L7 32 L19.5 53.6 H44.5" fill="none" stroke="#c2ccd8" stroke-width="2.43" stroke-linejoin="round"/>
+<circle cx="44.5" cy="10.4" r="2.6" fill="#5a48c9"/><circle cx="19.5" cy="10.4" r="2.6" fill="#5a48c9"/>
+<circle cx="7" cy="32" r="2.6" fill="#5a48c9"/><circle cx="19.5" cy="53.6" r="2.6" fill="#5a48c9"/>
+<circle cx="44.5" cy="53.6" r="2.6" fill="#5a48c9"/>
+<path d="M32 18 L46 32 L32 46 L18 32 Z" fill="none" stroke="#0e8f84" stroke-width="4.050000000000001" stroke-linejoin="round"/>
+<path d="M50 26 L57 32 L50 38" fill="none" stroke="#5a48c9" stroke-width="4.050000000000001" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="32" cy="32" r="3.2" fill="#0e8f84"/></svg></div><div class="fb lb"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 64 64"><path d="M44.5 10.4 H19.5 L7 32 L19.5 53.6 H44.5" fill="none" stroke="#c2ccd8" stroke-width="2.43" stroke-linejoin="round"/>
+<circle cx="44.5" cy="10.4" r="2.6" fill="#5a48c9"/><circle cx="19.5" cy="10.4" r="2.6" fill="#5a48c9"/>
+<circle cx="7" cy="32" r="2.6" fill="#5a48c9"/><circle cx="19.5" cy="53.6" r="2.6" fill="#5a48c9"/>
+<circle cx="44.5" cy="53.6" r="2.6" fill="#5a48c9"/>
+<path d="M32 18 L46 32 L32 46 L18 32 Z" fill="none" stroke="#0e8f84" stroke-width="4.050000000000001" stroke-linejoin="round"/>
+<path d="M50 26 L57 32 L50 38" fill="none" stroke="#5a48c9" stroke-width="4.050000000000001" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="32" cy="32" r="3.2" fill="#0e8f84"/></svg></div><span class="fk">R3</span></div><div class="fav"><div class="fb"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 64 64"><path d="M51.3 14.6 A26 26 0 1 0 51.3 49.4" fill="none" stroke="#2b3745" stroke-width="2.43"/>
+<circle cx="51.3" cy="14.6" r="2.6" fill="#b3a6ff"/><circle cx="51.3" cy="49.4" r="2.6" fill="#b3a6ff"/>
+<path d="M32 18 L46 32 L32 46 L18 32 Z" fill="none" stroke="#5fd3c4" stroke-width="4.050000000000001" stroke-linejoin="round"/>
+<path d="M49 25 L56 32 L49 39" fill="none" stroke="#b3a6ff" stroke-width="4.050000000000001" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="32" cy="32" r="3.2" fill="#5fd3c4"/></svg></div><div class="fb"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 64 64"><path d="M51.3 14.6 A26 26 0 1 0 51.3 49.4" fill="none" stroke="#2b3745" stroke-width="2.43"/>
+<circle cx="51.3" cy="14.6" r="2.6" fill="#b3a6ff"/><circle cx="51.3" cy="49.4" r="2.6" fill="#b3a6ff"/>
+<path d="M32 18 L46 32 L32 46 L18 32 Z" fill="none" stroke="#5fd3c4" stroke-width="4.050000000000001" stroke-linejoin="round"/>
+<path d="M49 25 L56 32 L49 39" fill="none" stroke="#b3a6ff" stroke-width="4.050000000000001" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="32" cy="32" r="3.2" fill="#5fd3c4"/></svg></div><div class="fb lb"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 64 64"><path d="M51.3 14.6 A26 26 0 1 0 51.3 49.4" fill="none" stroke="#c2ccd8" stroke-width="2.43"/>
+<circle cx="51.3" cy="14.6" r="2.6" fill="#5a48c9"/><circle cx="51.3" cy="49.4" r="2.6" fill="#5a48c9"/>
+<path d="M32 18 L46 32 L32 46 L18 32 Z" fill="none" stroke="#0e8f84" stroke-width="4.050000000000001" stroke-linejoin="round"/>
+<path d="M49 25 L56 32 L49 39" fill="none" stroke="#5a48c9" stroke-width="4.050000000000001" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="32" cy="32" r="3.2" fill="#0e8f84"/></svg></div><div class="fb lb"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 64 64"><path d="M51.3 14.6 A26 26 0 1 0 51.3 49.4" fill="none" stroke="#c2ccd8" stroke-width="2.43"/>
+<circle cx="51.3" cy="14.6" r="2.6" fill="#5a48c9"/><circle cx="51.3" cy="49.4" r="2.6" fill="#5a48c9"/>
+<path d="M32 18 L46 32 L32 46 L18 32 Z" fill="none" stroke="#0e8f84" stroke-width="4.050000000000001" stroke-linejoin="round"/>
+<path d="M49 25 L56 32 L49 39" fill="none" stroke="#5a48c9" stroke-width="4.050000000000001" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="32" cy="32" r="3.2" fill="#0e8f84"/></svg></div><span class="fk">R4</span></div><div class="fav"><div class="fb"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="#2b3745" stroke-width="2.43"/>
+<circle cx="32" cy="6" r="2.6" fill="#b3a6ff"/><circle cx="58" cy="32" r="2.6" fill="#b3a6ff"/>
+<circle cx="32" cy="58" r="2.6" fill="#b3a6ff"/><circle cx="6" cy="32" r="2.6" fill="#b3a6ff"/>
+<path d="M32 18 L46 32 L32 46 L18 32 Z" fill="none" stroke="#5fd3c4" stroke-width="4.050000000000001" stroke-linejoin="round"/>
+<circle cx="32" cy="32" r="3.2" fill="#5fd3c4"/></svg></div><div class="fb"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="#2b3745" stroke-width="2.43"/>
+<circle cx="32" cy="6" r="2.6" fill="#b3a6ff"/><circle cx="58" cy="32" r="2.6" fill="#b3a6ff"/>
+<circle cx="32" cy="58" r="2.6" fill="#b3a6ff"/><circle cx="6" cy="32" r="2.6" fill="#b3a6ff"/>
+<path d="M32 18 L46 32 L32 46 L18 32 Z" fill="none" stroke="#5fd3c4" stroke-width="4.050000000000001" stroke-linejoin="round"/>
+<circle cx="32" cy="32" r="3.2" fill="#5fd3c4"/></svg></div><div class="fb lb"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="#c2ccd8" stroke-width="2.43"/>
+<circle cx="32" cy="6" r="2.6" fill="#5a48c9"/><circle cx="58" cy="32" r="2.6" fill="#5a48c9"/>
+<circle cx="32" cy="58" r="2.6" fill="#5a48c9"/><circle cx="6" cy="32" r="2.6" fill="#5a48c9"/>
+<path d="M32 18 L46 32 L32 46 L18 32 Z" fill="none" stroke="#0e8f84" stroke-width="4.050000000000001" stroke-linejoin="round"/>
+<circle cx="32" cy="32" r="3.2" fill="#0e8f84"/></svg></div><div class="fb lb"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="#c2ccd8" stroke-width="2.43"/>
+<circle cx="32" cy="6" r="2.6" fill="#5a48c9"/><circle cx="58" cy="32" r="2.6" fill="#5a48c9"/>
+<circle cx="32" cy="58" r="2.6" fill="#5a48c9"/><circle cx="6" cy="32" r="2.6" fill="#5a48c9"/>
+<path d="M32 18 L46 32 L32 46 L18 32 Z" fill="none" stroke="#0e8f84" stroke-width="4.050000000000001" stroke-linejoin="round"/>
+<circle cx="32" cy="32" r="3.2" fill="#0e8f84"/></svg></div><span class="fk">R5</span></div></div>
+
+<h2>app icon treatment (128 px, rounded ink tile)</h2>
+<div class="apps"><div class="appicon"><svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 64 64"><path d="M32 11 L53 32 L32 53 L11 32 Z" fill="none" stroke="#5fd3c4" stroke-width="3.0" stroke-linejoin="round"/>
+<path d="M27.5 23 L36.5 32 L27.5 41" fill="none" stroke="#b3a6ff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="28.5" width="2.6" height="7" rx="0.6" fill="#b3a6ff" opacity="0.62"/></svg></div><div class="appicon"><svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 64 64"><rect x="4.5" y="4.5" width="55" height="55" rx="13" fill="none" stroke="#2b3745" stroke-width="1.6"/>
+<path d="M32 15 L49 32 L32 49 L15 32 Z" fill="none" stroke="#5fd3c4" stroke-width="3.0" stroke-linejoin="round"/>
+<path d="M28 25 L35 32 L28 39" fill="none" stroke="#b3a6ff" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="38" y="29" width="2.3" height="6.5" rx="0.6" fill="#b3a6ff" opacity="0.62"/></svg></div><div class="appicon"><svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 64 64"><path d="M26 15 L43 32 L26 49 L9 32 Z" fill="none" stroke="#5fd3c4" stroke-width="3.0" stroke-linejoin="round"/>
+<path d="M41 16.5 L57 32 L41 47.5" fill="none" stroke="#b3a6ff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="appicon"><svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 64 64"><rect x="4.5" y="4.5" width="55" height="55" rx="13" fill="none" stroke="#2b3745" stroke-width="1.6"/>
+<path d="M26 17 L41 32 L26 47 L11 32 Z" fill="none" stroke="#5fd3c4" stroke-width="3.0" stroke-linejoin="round"/>
+<path d="M38 18.5 L52 32 L38 45.5" fill="none" stroke="#b3a6ff" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="appicon"><svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 64 64"><path d="M48.7 12.1 A26 26 0 1 0 48.7 51.9" fill="none" stroke="#2b3745" stroke-width="1.8"/>
+<path d="M32 18 L46 32 L32 46 L18 32 Z" fill="none" stroke="#5fd3c4" stroke-width="3.0" stroke-linejoin="round"/>
+<path d="M48 24 L56 32 L48 40" fill="none" stroke="#b3a6ff" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="32" cy="32" r="3.2" fill="#5fd3c4"/></svg></div><div class="appicon"><svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 64 64"><circle cx="57.0" cy="32.0" r="2.4" fill="#b3a6ff"/><circle cx="49.7" cy="14.3" r="2.4" fill="#b3a6ff"/><circle cx="32.0" cy="7.0" r="2.4" fill="#b3a6ff"/><circle cx="14.3" cy="14.3" r="2.4" fill="#b3a6ff"/><circle cx="7.0" cy="32.0" r="2.4" fill="#b3a6ff"/><circle cx="14.3" cy="49.7" r="2.4" fill="#b3a6ff"/><circle cx="32.0" cy="57.0" r="2.4" fill="#b3a6ff"/><circle cx="49.7" cy="49.7" r="2.4" fill="#b3a6ff"/>
+<path d="M32 18 L46 32 L32 46 L18 32 Z" fill="none" stroke="#5fd3c4" stroke-width="3.0" stroke-linejoin="round"/>
+<circle cx="32" cy="32" r="3.2" fill="#5fd3c4"/></svg></div><div class="appicon"><svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 64 64"><path d="M44.5 10.4 H19.5 L7 32 L19.5 53.6 H44.5" fill="none" stroke="#2b3745" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="44.5" cy="10.4" r="2.6" fill="#b3a6ff"/><circle cx="19.5" cy="10.4" r="2.6" fill="#b3a6ff"/>
+<circle cx="7" cy="32" r="2.6" fill="#b3a6ff"/><circle cx="19.5" cy="53.6" r="2.6" fill="#b3a6ff"/>
+<circle cx="44.5" cy="53.6" r="2.6" fill="#b3a6ff"/>
+<path d="M32 18 L46 32 L32 46 L18 32 Z" fill="none" stroke="#5fd3c4" stroke-width="3.0" stroke-linejoin="round"/>
+<path d="M50 26 L57 32 L50 38" fill="none" stroke="#b3a6ff" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="32" cy="32" r="3.2" fill="#5fd3c4"/></svg></div><div class="appicon"><svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 64 64"><path d="M51.3 14.6 A26 26 0 1 0 51.3 49.4" fill="none" stroke="#2b3745" stroke-width="1.8"/>
+<circle cx="51.3" cy="14.6" r="2.6" fill="#b3a6ff"/><circle cx="51.3" cy="49.4" r="2.6" fill="#b3a6ff"/>
+<path d="M32 18 L46 32 L32 46 L18 32 Z" fill="none" stroke="#5fd3c4" stroke-width="3.0" stroke-linejoin="round"/>
+<path d="M49 25 L56 32 L49 39" fill="none" stroke="#b3a6ff" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="32" cy="32" r="3.2" fill="#5fd3c4"/></svg></div><div class="appicon"><svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="#2b3745" stroke-width="1.8"/>
+<circle cx="32" cy="6" r="2.6" fill="#b3a6ff"/><circle cx="58" cy="32" r="2.6" fill="#b3a6ff"/>
+<circle cx="32" cy="58" r="2.6" fill="#b3a6ff"/><circle cx="6" cy="32" r="2.6" fill="#b3a6ff"/>
+<path d="M32 18 L46 32 L32 46 L18 32 Z" fill="none" stroke="#5fd3c4" stroke-width="3.0" stroke-linejoin="round"/>
+<circle cx="32" cy="32" r="3.2" fill="#5fd3c4"/></svg></div></div>
+
+<h2>OG card (1200×630) — shown with C</h2>
+<div class="og">
+  <div class="e">pre-alpha · Rust · macOS &amp; Linux</div>
+  <div class="m"><svg xmlns="http://www.w3.org/2000/svg" width="76" height="76" viewBox="0 0 64 64"><path d="M32 11 L53 32 L32 53 L11 32 Z" fill="none" stroke="#5fd3c4" stroke-width="3.0" stroke-linejoin="round"/>
+<path d="M27.5 23 L36.5 32 L27.5 41" fill="none" stroke="#b3a6ff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="28.5" width="2.6" height="7" rx="0.6" fill="#b3a6ff" opacity="0.62"/></svg><div class="t">codex engine</div></div>
+  <div class="d">One typed, addressable graph of a machine's live configuration — read, change, and act through one address space.</div>
+</div>
+</div></body></html>
