@@ -64,3 +64,9 @@
 - **Flaky PTY test (pre-existing):** `tui_wiring_a::pty_tui_session_is_listed_while_running_and_sigkill_leaves_a_readable_prefix`
   failed once under full-suite load (typed line not yet in the journal when the child is killed),
   then passed 3/3 in isolation; it belongs to the TUI wiring suite, not to packaging.
+
+**Sign-off (2026-12-31).** Verified by the researcher: fmt clean, clippy `-D warnings` clean,
+`cargo test --workspace --no-fail-fast` **1263 passed / 0 failed**, `codex --version` →
+`0.1.0-rc.1`, `packaging/homebrew/codex.rb` + `packaging/linux/codex-daemon.service` + the
+packaging tests present, exit doc rows 1–5 PASS (no tag pushed). Commit `c857ea2`. Closed; next is
+ORD-186 (M3.5 part 2a — the eval harnesses).
