@@ -96,7 +96,7 @@ impl DevResolver {
         }
         // T171: `dev.baseline` — the OS development baseline execution plan (report only)
         if keys[0] == "baseline" {
-            let platform = std::env::consts::OS;
+            let platform = db::baseline_platform();
             let id = ToolchainId::host(&self.path);
             return Ok(db::baseline_plan(platform, &self.path, &id));
         }

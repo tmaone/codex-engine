@@ -104,6 +104,7 @@ impl MountPlan {
             "mountpoint": self.mountpoint,
             "platform": self.platform,
             "driver": self.driver,
+            "candidates": candidates(&self.platform),
             "argv": self.argv,
             "options": self.options,
             "address_layer": format!("node.{}.{}", self.alias, if self.prefix.is_empty() { "*" } else { &self.prefix }),

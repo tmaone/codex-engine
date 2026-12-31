@@ -204,6 +204,45 @@ pub fn ensure_plan(
     }))
 }
 
+/// The OS development baseline token for this host: `macos`, or on Linux the distro family
+/// from `/etc/os-release` (`debian`, `fedora`, `arch`, `alpine`, `suse`); `linux` when unknown.
+pub fn baseline_platform() -> &'static str {
+    if cfg!(target_os = "macos") {
+        return "macos";
+    }
+    if cfg!(target_os = "linux") {
+        let text = std::fs::read_to_string("/etc/os-release").unwrap_or_default();
+        let mut id = String::new();
+        let mut like = String::new();
+        for line in text.lines() {
+            if let Some(value) = line.strip_prefix("ID=") {
+                id = value.trim_matches('"').to_lowercase();
+            } else if let Some(value) = line.strip_prefix("ID_LIKE=") {
+                like = value.trim_matches('"').to_lowercase();
+            }
+        }
+        let hay = format!("{id} {like}");
+        for (family, token) in [
+            ("debian", "debian"),
+            ("ubuntu", "debian"),
+            ("fedora", "fedora"),
+            ("rhel", "fedora"),
+            ("centos", "fedora"),
+            ("arch", "arch"),
+            ("manjaro", "arch"),
+            ("alpine", "alpine"),
+            ("suse", "suse"),
+            ("sles", "suse"),
+        ] {
+            if hay.split_whitespace().any(|word| word.contains(family)) {
+                return token;
+            }
+        }
+        return "linux";
+    }
+    "other"
+}
+
 /// The OS development baseline execution **plan** (report only, never executed): the argv for the
 /// platform's baseline set and whether the baseline is present, with elevation stated but not
 /// attempted.
@@ -213,6 +252,8 @@ pub fn baseline_plan(platform: &str, path: &str, id: &ToolchainId) -> serde_json
         "debian" => vec!["apt-get install -y build-essential pkg-config ca-certificates curl git"],
         "fedora" => vec!["dnf group install -y 'Development Tools'"],
         "arch" => vec!["pacman -S --needed base-devel git curl"],
+        "alpine" => vec!["apk add --no-cache build-base git curl"],
+        "suse" => vec!["zypper install -y -t pattern devel_basis"],
         _ => Vec::new(),
     };
     let needs_elevation = !matches!(platform, "macos");
