@@ -40,9 +40,54 @@ fn os_available() -> bool {
     std::env::var_os("CODEX_KEYCHAIN_FILE").is_none()
 }
 
-#[cfg(not(target_os = "macos"))]
+/// Linux: the Secret Service on the session bus (T191). `CODEX_KEYCHAIN_FILE` (tests) or no
+/// session bus / no Secret Service → the file seam (`os_available` false), never an error.
+#[cfg(target_os = "linux")]
+fn os_available() -> bool {
+    std::env::var_os("CODEX_KEYCHAIN_FILE").is_none() && linux::secret_service_reachable()
+}
+
+#[cfg(not(any(target_os = "macos", target_os = "linux")))]
 fn os_available() -> bool {
     false
+}
+
+/// The credential-store backend this build and host use (for status output and the tests):
+/// `macos-keychain`, `secret-service`, `file` (the fallback) or `none` (no OS store, no file).
+pub fn backend() -> &'static str {
+    if std::env::var_os("CODEX_KEYCHAIN_FILE").is_some() {
+        return "file";
+    }
+    #[cfg(target_os = "macos")]
+    {
+        "macos-keychain"
+    }
+    #[cfg(target_os = "linux")]
+    {
+        if linux::secret_service_reachable() {
+            "secret-service"
+        } else {
+            "file"
+        }
+    }
+    #[cfg(not(any(target_os = "macos", target_os = "linux")))]
+    {
+        "none"
+    }
+}
+
+/// Whether a credential-store error message names a locked store (macOS `security` /
+/// Secret Service wording). One rule for every backend, so the typed `E_KEYRING_LOCKED` is the
+/// same on both.
+fn locked_message(text: &str) -> bool {
+    let lower = text.to_ascii_lowercase();
+    lower.contains("user interaction is not allowed")
+        || lower.contains("keychain is locked")
+        || lower.contains("keychain locked")
+        || lower.contains("no storage access")
+        || lower.contains("collection is locked")
+        || lower.contains("locked")
+        || text.contains("-25308")
 }
 
 fn read_file_store() -> Result<serde_json::Map<String, serde_json::Value>> {
@@ -72,7 +117,7 @@ fn item_id(service: &str, account: &str) -> String {
 /// Read a secret from the OS credential store (`None` when absent).
 pub fn get(service: &str, account: &str) -> Result<Option<String>> {
     if os_available() {
-        return macos::get(service, account);
+        return native::get(service, account);
     }
     // the file seam can simulate a locked store (tests): a sibling `<path>.locked` marker
     if file_store_path().with_extension("locked").is_file() {
@@ -98,7 +143,7 @@ pub fn set(service: &str, account: &str, secret: &str) -> Result<()> {
         ));
     }
     if os_available() {
-        return macos::set(service, account, secret);
+        return native::set(service, account, secret);
     }
     let mut map = read_file_store()?;
     map.insert(item_id(service, account), serde_json::json!(secret));
@@ -108,7 +153,7 @@ pub fn set(service: &str, account: &str, secret: &str) -> Result<()> {
 /// Delete a secret from the OS credential store; returns whether an item existed.
 pub fn delete(service: &str, account: &str) -> Result<bool> {
     if os_available() {
-        return macos::delete(service, account);
+        return native::delete(service, account);
     }
     let mut map = read_file_store()?;
     let existed = map.remove(&item_id(service, account)).is_some();
@@ -116,17 +161,9 @@ pub fn delete(service: &str, account: &str) -> Result<bool> {
     Ok(existed)
 }
 
-/// Whether a `security` error message names a locked keychain (errSecInteractionNotAllowed
-/// -25308, or the keychain was locked mid-operation).
-#[cfg(target_os = "macos")]
-fn locked_message(stderr: &str) -> bool {
-    let lower = stderr.to_ascii_lowercase();
-    lower.contains("user interaction is not allowed")
-        || lower.contains("keychain is locked")
-        || lower.contains("keychain locked")
-        || stderr.contains("-25308")
-}
-
+/// Whether a credential-store error message names a locked store (macOS `security` /
+/// Secret Service wording). One rule for every backend, so the typed `E_KEYRING_LOCKED` is the
+/// same on both. The backend modules call it (`use super::*`).
 #[cfg(target_os = "macos")]
 mod macos {
     use super::*;
@@ -203,8 +240,74 @@ mod macos {
     }
 }
 
-#[cfg(not(target_os = "macos"))]
-mod macos {
+/// Linux: the Secret Service on the session bus through the `keyring` crate (zbus, no libdbus).
+/// A locked collection is the typed `SecretsError::KeychainLocked` (`E_KEYRING_LOCKED`); no
+/// session bus / no Secret Service is not an error here — `os_available` is false and the caller
+/// uses the file seam.
+#[cfg(target_os = "linux")]
+mod linux {
+    use super::*;
+
+    /// Whether a session bus (and so a Secret Service) is reachable: `DBUS_SESSION_BUS_ADDRESS`
+    /// or the per-user bus socket `$XDG_RUNTIME_DIR/bus`.
+    pub(super) fn secret_service_reachable() -> bool {
+        if std::env::var_os("DBUS_SESSION_BUS_ADDRESS").is_some_and(|value| !value.is_empty()) {
+            return true;
+        }
+        if let Some(dir) = std::env::var_os("XDG_RUNTIME_DIR").filter(|value| !value.is_empty()) {
+            return PathBuf::from(dir).join("bus").exists();
+        }
+        false
+    }
+
+    fn map_error(action: &str, error: keyring::Error) -> SecretsError {
+        let text = error.to_string();
+        let locked = matches!(error, keyring::Error::NoStorageAccess(_)) || locked_message(&text);
+        if locked {
+            SecretsError::KeychainLocked(format!("secret-service {action}: {text}"))
+        } else {
+            SecretsError::Keychain(format!("secret-service {action}: {text}"))
+        }
+    }
+
+    pub(super) fn get(service: &str, account: &str) -> Result<Option<String>> {
+        let entry =
+            keyring::Entry::new(service, account).map_err(|error| map_error("entry", error))?;
+        match entry.get_password() {
+            Ok(secret) => Ok(Some(secret)),
+            Err(keyring::Error::NoEntry) => Ok(None),
+            Err(error) => Err(map_error("get", error)),
+        }
+    }
+
+    pub(super) fn set(service: &str, account: &str, secret: &str) -> Result<()> {
+        let entry =
+            keyring::Entry::new(service, account).map_err(|error| map_error("entry", error))?;
+        entry
+            .set_password(secret)
+            .map_err(|error| map_error("set", error))
+    }
+
+    pub(super) fn delete(service: &str, account: &str) -> Result<bool> {
+        let entry =
+            keyring::Entry::new(service, account).map_err(|error| map_error("entry", error))?;
+        match entry.delete_credential() {
+            Ok(()) => Ok(true),
+            Err(keyring::Error::NoEntry) => Ok(false),
+            Err(error) => Err(map_error("delete", error)),
+        }
+    }
+}
+
+#[cfg(target_os = "linux")]
+use linux as native;
+#[cfg(target_os = "macos")]
+use macos as native;
+#[cfg(not(any(target_os = "macos", target_os = "linux")))]
+use unsupported as native;
+
+#[cfg(not(any(target_os = "macos", target_os = "linux")))]
+mod unsupported {
     use super::*;
 
     pub(super) fn get(_service: &str, _account: &str) -> Result<Option<String>> {
@@ -223,5 +326,34 @@ mod macos {
         Err(SecretsError::Keychain(
             "no OS credential store on this platform (set CODEX_KEYCHAIN_FILE)".to_string(),
         ))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn locked_message_recognises_every_backend_wording() {
+        // macOS `security`
+        assert!(locked_message("security: User interaction is not allowed."));
+        assert!(locked_message("errSecInteractionNotAllowed -25308"));
+        // Secret Service (zbus) on Linux
+        assert!(locked_message(
+            "no storage access: the collection is locked"
+        ));
+        assert!(locked_message("the keyring is locked"));
+        // not a lock
+        assert!(!locked_message("no such entry"));
+        assert!(!locked_message("failed to connect to the session bus"));
+    }
+
+    #[test]
+    fn backend_names_the_compiled_store() {
+        let name = backend();
+        assert!(
+            ["macos-keychain", "secret-service", "file", "none"].contains(&name),
+            "unexpected backend `{name}`"
+        );
     }
 }

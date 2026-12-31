@@ -1,11 +1,16 @@
 //! A pure-Rust SOPS v3-shaped YAML export.
 //!
 //! Layout: one `NAME: ENC[AES256_GCM,data:…,iv:…,tag:…,type:str]` line per secret, then the `sops:`
-//! block (`age` stanza carrying the data key wrapped with age under the passphrase, `lastmodified`,
-//! `mac`, `version: 3.8.1`). Values are AES-256-GCM under a random data key with AAD
+//! block (`age` stanza carrying the data key wrapped with age under the passphrase, `lastmodified`
+//! in RFC3339, `mac`, `version: 3.8.1`). Values are AES-256-GCM under a random data key with AAD
 //! `path:<name>`; the `mac` is AES-256-GCM over the empty message under the data key with the
-//! encrypted values as AAD. **Not verified against the upstream `sops` binary** (interop
-//! unverified; the layout round-trips with the matching `decrypt`).
+//! encrypted values as AAD.
+//!
+//! **Interop with the upstream `sops` binary is verified-as-absent** (T191, sops 3.13.3, see
+//! `tests/sops_interop.rs`): `sops --decrypt` of this document fails (the age stanza is not
+//! upstream's `recipient: age1…` + `enc: |` block, and upstream has no passphrase recipient), and
+//! this `decrypt` of a `sops --encrypt --age` document fails with `bad SOPS age stanza`. The
+//! layout round-trips with the matching `decrypt` only. D0334 records the gap and its fix.
 
 use std::collections::BTreeMap;
 
@@ -121,7 +126,8 @@ pub fn encrypt(passphrase: &str, entries: &BTreeMap<String, Vec<u8>>) -> Result<
     out.push_str("    age:\n");
     out.push_str(&format!("        - enc: {age_token}\n"));
     out.push_str("          recipient: scrypt\n");
-    out.push_str("    lastmodified: \"0\"\n");
+    // RFC3339 (upstream sops rejects anything else in `lastmodified`): the epoch, deterministic
+    out.push_str("    lastmodified: \"1970-01-01T00:00:00Z\"\n");
     out.push_str(&format!("    mac: {mac}\n"));
     out.push_str(&format!("    version: {VERSION}\n"));
     Ok(out)

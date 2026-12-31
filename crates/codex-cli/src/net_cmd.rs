@@ -1741,18 +1741,18 @@ fn audit_out(
     let epoch = load_log(state_dir)
         .map(|log| log.state().epoch)
         .unwrap_or(0);
-    if let Ok(mut audit) = AuditLog::open(&codex_netnode::state::audit_out_path(state_dir)) {
-        let _ = audit.append(
-            "out",
-            epoch,
-            principal,
-            capability,
-            op,
-            path,
-            decision,
-            now(),
-        );
-    }
+    // one append from the chain head alone: no full re-read and re-parse of the log per op (T191)
+    let _ = codex_netnode::grants::append_detached(
+        &codex_netnode::state::audit_out_path(state_dir),
+        "out",
+        epoch,
+        principal,
+        capability,
+        op,
+        path,
+        decision,
+        now(),
+    );
 }
 
 fn overlay_json(overlays: &[String]) -> JsonValue {

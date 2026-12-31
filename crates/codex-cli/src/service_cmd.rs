@@ -1804,6 +1804,8 @@ fn upgrade_print(
             "op": "upgrade",
             "print": true,
             "dry_run": true,
+            "scope": ctx.scope.name(),
+            "unit": ctx.unit_path.as_ref().map(|path| path.display().to_string()),
             "to": target.display().to_string(),
             "drain_timeout_s": drain_timeout,
             "state_dir": ctx.state_dir.display().to_string(),
@@ -2105,15 +2107,12 @@ fn run_upgrade(
     drain_timeout: u64,
 ) -> Result<String, CodexError> {
     // T176: `--system` (or `daemon.mode = system`) selects the scope; the unit runs as the
-    // installing user in either scope.
-    if resolve_scope(options.system) == Scope::System {
-        return Err(coded(
-            ErrorCode::Unsupported,
-            "upgrade handoff is user-scope only: the system-scope unit is re-installed by `codex daemon install --system`",
-        ));
-    }
+    // installing user in either scope, and the socket and state directory are the same — so the
+    // handoff is the same procedure in both scopes (T191): the system unit's ExecStart names the
+    // binary the handoff replaces, and its scope is reported in the result.
+    let scope = resolve_scope(options.system);
     let manager = resolve_manager(options.manager.map(manager_from_arg));
-    let ctx = ServiceContext::new(manager, Scope::User)?;
+    let ctx = ServiceContext::new(manager, scope)?;
     let target = upgrade_target(to);
     if options.print {
         return upgrade_print(&ctx, &target, drain_timeout, options.json);
@@ -2360,6 +2359,8 @@ fn run_upgrade(
     let duration_ms = u64::try_from(started.elapsed().as_millis()).unwrap_or(u64::MAX);
     let result = json!({
         "ok": true,
+        "scope": ctx.scope.name(),
+        "unit": ctx.unit_path.as_ref().map(|path| path.display().to_string()),
         "from_pid": old_pid,
         "to_pid": to_pid,
         "generation": new_generation,

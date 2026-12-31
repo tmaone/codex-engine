@@ -1732,6 +1732,16 @@ pub(crate) const CMDS: &[Cmd] = &[
         reference: "§18 service · §28 jobs",
     },
     Cmd {
+        path: "daemon lease",
+        old: "daemon lease",
+        args: "--key <k> [--ttl <s>] -- <cmd>",
+        about: "Hold arbiter leases for a run; renew until it ends",
+        caption: "ADVANCED",
+        hidden: false,
+        on_page: true,
+        reference: "§18.2 daemon",
+    },
+    Cmd {
         path: "daemon sessions",
         old: "daemon sessions",
         args: "",

@@ -171,6 +171,13 @@ pub(crate) fn run_command(command: DaemonCommand) -> Result<String, CodexError> 
             state,
         } => run_segment(json, cols, motion, state.as_deref()),
         DaemonCommand::Check { json: _ } => run_check(),
+        DaemonCommand::Lease {
+            keys,
+            ttl,
+            no_renew,
+            json,
+            command,
+        } => run_lease(&keys, ttl, !no_renew, json, &command),
         DaemonCommand::Sessions { json } => run_sessions(json),
         DaemonCommand::Journal {
             session,
@@ -178,6 +185,147 @@ pub(crate) fn run_command(command: DaemonCommand) -> Result<String, CodexError> 
             follow,
             json,
         } => run_journal(&session, since, follow, json),
+    }
+}
+
+/// `codex daemon lease --key <k> [--key <k>] [--ttl <s>] [--no-renew] [--json] -- <command…>`:
+/// hold daemon-arbiter leases for the length of a run (T191, convergence F — the renewal
+/// heartbeat the T180 arbiter carried).
+///
+/// The lease is acquired on the daemon socket (`lease.acquire`); a background thread renews it
+/// (`lease.renew`) every `ttl / 3` seconds while the command runs, so a run that outlives the TTL
+/// keeps its keys and a second caller stays blocked (`E_BUSY`, `blocked_by` naming the holder).
+/// The lease is released when the command exits. `--no-renew` is the control: nothing renews, the
+/// lease expires at its TTL, and the next caller past the TTL is granted it. No daemon → the
+/// typed validation error (the arbiter lives in the daemon; there is no local fallback here, a
+/// lease nobody else can see would not arbitrate).
+fn run_lease(
+    keys: &[String],
+    ttl: u64,
+    heartbeat: bool,
+    json_output: bool,
+    command: &[String],
+) -> Result<String, CodexError> {
+    let ttl = ttl.max(1);
+    let holder = format!("lease:{}", std::process::id());
+    let acquire = json!({
+        "op": "lease.acquire",
+        "keys": keys,
+        "holder": holder,
+        "ttl_secs": ttl,
+        "pid": std::process::id(),
+    });
+    let reply = socket_call(&acquire.to_string()).ok_or_else(|| {
+        validation(
+            "the daemon is not running: start it with `codex daemon run` (the lease arbiter is in the daemon)"
+                .to_string(),
+        )
+    })?;
+    if reply.get("ok").and_then(Value::as_bool) != Some(true) {
+        if let Some(blocked) = reply.get("blocked") {
+            let holder = blocked.get("holder").and_then(Value::as_str).unwrap_or("?");
+            let token = blocked.get("token").and_then(Value::as_u64).unwrap_or(0);
+            let keys = blocked
+                .get("keys")
+                .and_then(Value::as_array)
+                .map(|items| {
+                    items
+                        .iter()
+                        .filter_map(Value::as_str)
+                        .collect::<Vec<_>>()
+                        .join(", ")
+                })
+                .unwrap_or_default();
+            return Err(CodexError::Coded(ErrorPayload::new(
+                ErrorCode::Busy,
+                format!(
+                    "lease blocked_by `{holder}` (token {token}) holding {keys}; expires at {}",
+                    blocked
+                        .get("expires_at")
+                        .and_then(Value::as_u64)
+                        .unwrap_or(0)
+                ),
+            )));
+        }
+        return Err(validation(format!("lease.acquire refused: {reply}")));
+    }
+    let lease = reply.get("lease").cloned().unwrap_or(Value::Null);
+    let token = lease.get("token").and_then(Value::as_u64).unwrap_or(0);
+
+    // the heartbeat: renew every ttl/3 while the child runs, wake at once on stop
+    let stop = Arc::new(AtomicBool::new(false));
+    let renewals = Arc::new(std::sync::atomic::AtomicU64::new(0));
+    let (stop_tx, stop_rx) = mpsc::channel::<()>();
+    let beat = if heartbeat {
+        let stop = Arc::clone(&stop);
+        let renewals = Arc::clone(&renewals);
+        let interval = Duration::from_secs((ttl / 3).max(1));
+        Some(thread::spawn(move || {
+            while !stop.load(Ordering::SeqCst) {
+                if stop_rx.recv_timeout(interval).is_ok() {
+                    break;
+                }
+                if stop.load(Ordering::SeqCst) {
+                    break;
+                }
+                let call = json!({"op": "lease.renew", "token": token, "ttl_secs": ttl});
+                let renewed = socket_call(&call.to_string())
+                    .and_then(|reply| reply.get("ok").and_then(Value::as_bool))
+                    .unwrap_or(false);
+                if renewed {
+                    renewals.fetch_add(1, Ordering::SeqCst);
+                } else {
+                    // the lease is gone (expired or released elsewhere): nothing left to keep
+                    break;
+                }
+            }
+        }))
+    } else {
+        None
+    };
+
+    let status = Command::new(&command[0]).args(&command[1..]).status();
+    stop.store(true, Ordering::SeqCst);
+    let _ = stop_tx.send(());
+    if let Some(handle) = beat {
+        let _ = handle.join();
+    }
+    let _ = socket_call(&json!({"op": "lease.release", "token": token}).to_string());
+    let exit = match status {
+        Ok(status) => status.code().unwrap_or(-1),
+        Err(error) => {
+            return Err(validation(format!(
+                "lease: cannot run `{}`: {error}",
+                command[0]
+            )));
+        }
+    };
+    let result = json!({
+        "lease": lease,
+        "holder": holder,
+        "ttl_secs": ttl,
+        "heartbeat": heartbeat,
+        "renewals": renewals.load(Ordering::SeqCst),
+        "exit": exit,
+        "released": true,
+    });
+    if json_output {
+        let mut text = serde_json::to_string(&result)
+            .map_err(|error| validation(format!("cannot encode lease JSON: {error}")))?;
+        text.push('\n');
+        Ok(text)
+    } else {
+        Ok(format!(
+            "held token {token} on {} for {}s ({} renewal{}), command exit {exit}, released\n",
+            keys.join(", "),
+            ttl,
+            result["renewals"].as_u64().unwrap_or(0),
+            if result["renewals"].as_u64().unwrap_or(0) == 1 {
+                ""
+            } else {
+                "s"
+            }
+        ))
     }
 }
 

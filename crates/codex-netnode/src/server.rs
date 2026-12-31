@@ -156,7 +156,7 @@ fn serve_with(
 ) -> Result<String> {
     let log = state::load_log(state_dir)?;
     let config = state::load_config_store(state_dir)?;
-    let audit = AuditLog::open(&state::audit_path(state_dir))?;
+    let audit = AuditLog::open_buffered(&state::audit_path(state_dir))?;
     let catalog = Catalog::build(&key, &meta.network_id);
     let inner = Arc::new(Mutex::new(Inner {
         state_dir: state_dir.to_path_buf(),
@@ -215,12 +215,20 @@ fn serve_connection(stream: &mut Connection, inner: &Arc<Mutex<Inner>>) -> Resul
             Err(_) => return Ok(()),
         };
         let reply = if is_model_op(&message.op) {
-            model_request(inner, stream, &principal, &caller_network, &message)?
+            let reply = model_request(inner, stream, &principal, &caller_network, &message)?;
+            // one batched write + one fsync per request (T191)
+            if let Ok(mut guard) = inner.lock() {
+                let _ = guard.audit.group_commit();
+            }
+            reply
         } else {
             let mut guard = inner
                 .lock()
                 .map_err(|_| NetError::State("daemon lock poisoned".to_string()))?;
-            dispatch_call(&mut guard, &principal, &caller_network, &message, now())
+            let reply = dispatch_call(&mut guard, &principal, &caller_network, &message, now());
+            // the request's audit records are one write and one fsync, not one per append
+            let _ = guard.audit.group_commit();
+            reply
         };
         if reply.op.is_empty() {
             // the model path already wrote its reply (a stream finished with `VALUE`)

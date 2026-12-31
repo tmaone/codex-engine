@@ -441,3 +441,28 @@ M5 **closed** (2026-12-30): `tests/M5-EXIT.md`; carried item: zsh/bash adapters 
   `tests/M3.5-EVAL-EXIT.md`; record D333.
 - Pending part 2: the first real measure (gate on 4B/35B, speed/quality/weights-hash probes,
   `tune --measure`), the transcript runner (`run.py --model <id> --transcripts <file>`).
+
+## T191 convergence F — the platform seams (2026-12-31) — six seams closed, one gap recorded
+
+- **Lease heartbeat** — `codex daemon lease --key <k> [--ttl <s>] [--no-renew] -- <cmd>`
+  (holder `lease:<pid>`, renew every `ttl/3`, release at exit); test ttl 4 s, `sleep 8`: the
+  renewal moves `expires_at` and blocks the next caller; `--no-renew` control expires and is
+  granted. `daemon lease` help row.
+- **`service upgrade --system`** — T176 refusal lifted: same handoff, system-scope `ServiceContext`;
+  `scope` + `unit` in `--print` and the result; generation-1 handoff test.
+- **`codex elevated install|status|remove`** — helper `libexec/codex-elevated` 0755 + sudoers
+  0440 by `sudo -n install`; `CODEX_ELEVATED_ROOT` fixture seam; `--yes`; idempotent; `E_NOT_FOUND`
+  when absent; `crates/codex-elevated/src/main.rs`.
+- **SOPS interop — a recorded gap.** `sops` 3.13.3 installed; `lastmodified` → RFC3339 (sops
+  rejected `"0"`). Asserted in `tests/sops_interop.rs`: our `age` stanza is not upstream's
+  (recipient `scrypt`, `enc` an `ENC[...]` token not age armor; value AAD `path:<name>`; our
+  `mac`), and our `decrypt` rejects a `sops --encrypt --age` file. Fix: age x25519 recipient +
+  upstream stanza/mac/AAD — see `tests/CONVERGENCE-F-EXIT.md` row 4 and D334 item 4.
+- **Linux keyring** — `keyring` 3.6 zbus backend in `keychain.rs` (`linux` cfg), file seam
+  fallback, `E_KEYRING_LOCKED`; `cargo check --target x86_64-unknown-linux-gnu` clean;
+  `tests/keyring_linux.rs` for the CI Linux leg.
+- **Audit batching** — client append O(1) (`append_detached`), server buffered + 50 ms group-commit
+  fsync; `benches/M9.md` before/after: read 1.468 → 1.450 ms, write 1.504 → 1.501 ms (no measurable
+  change; per-request fsync 8.8 ms rejected; append 512.8 → 113.2 µs at 500 records).
+- Records: D334; exit `tests/CONVERGENCE-F-EXIT.md`; results `CONVERGENCE-F-RESULTS.md`.
+  Commit on `main`, not pushed (left to the researcher).

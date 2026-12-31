@@ -19,6 +19,15 @@ serde_json = "1"
 sha2 = "0.10"
 zeroize = { version = "1", features = ["derive"] }
 
+# T191 (convergence F): the Linux Secret Service backend behind the keyring seam (the file seam is
+# the fallback when no session bus / Secret Service answers). zbus-based, no libdbus system lib.
+[target.'cfg(target_os = "linux")'.dependencies]
+keyring = { version = "3.6", default-features = false, features = [
+    "async-secret-service",
+    "crypto-rust",
+    "async-io",
+] }
+
 [dev-dependencies]
 tempfile = "3"
 

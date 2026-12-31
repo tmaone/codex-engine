@@ -748,6 +748,24 @@ pub(crate) enum DaemonCommand {
         #[arg(long)]
         state: Option<String>,
     },
+    /// Hold daemon-arbiter leases for a run: acquire, renew while the command runs, release
+    Lease {
+        /// The lease keys (`write:<path>`, `prefix:<p>`, …), repeatable
+        #[arg(long = "key", required = true)]
+        keys: Vec<String>,
+        /// The lease TTL in seconds (the heartbeat renews every ttl/3)
+        #[arg(long, default_value_t = 120)]
+        ttl: u64,
+        /// Do not renew during the run: the lease expires at its TTL (the control case)
+        #[arg(long)]
+        no_renew: bool,
+        /// Print one JSON object with the lease, the renewals and the command's exit code
+        #[arg(long)]
+        json: bool,
+        /// The command to run while the lease is held
+        #[arg(last = true, required = true)]
+        command: Vec<String>,
+    },
     /// List journaled sessions on disk (`session-<id>.jsonl`); works with the daemon down
     Sessions {
         /// Print one JSON array `[{id, seq, last_ts}]`
@@ -1137,6 +1155,30 @@ pub(crate) enum ElevatedCommand {
     },
     /// Show the current elevated config
     Config,
+    /// Install the `codex-elevated` helper and its sudoers rule (consent: `--yes`)
+    Install {
+        /// Consent to writing the helper and the sudoers rule
+        #[arg(long)]
+        yes: bool,
+        /// Print one JSON object
+        #[arg(long)]
+        json: bool,
+    },
+    /// Report whether the helper and its rule are installed, with their modes
+    Status {
+        /// Print one JSON object
+        #[arg(long)]
+        json: bool,
+    },
+    /// Remove the helper and its sudoers rule (consent: `--yes`); absent → E_NOT_FOUND
+    Remove {
+        /// Consent to removing the helper and the sudoers rule
+        #[arg(long)]
+        yes: bool,
+        /// Print one JSON object
+        #[arg(long)]
+        json: bool,
+    },
 }
 
 /// Subcommands of `codex seed`.
