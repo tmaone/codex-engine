@@ -282,3 +282,27 @@ Owner design round (same day as the overnight queue closed): root = domains, no 
 | 1 | [ORD-171](ORD-171-T175-cli-domains-help.md) | T175 — the domains + the help: 7 domains, registry, renderer, descriptions, colour, CONFIGURATION | queued |
 | 2 | [ORD-172](ORD-172-T176-daemon-domain-unit-naming.md) | T176 — the daemon domain: unit naming, the simple four, `--system` with the installing user, `daemon.mode` | queued |
 
+## Post-172 block — owner-accepted (2026-12-31)
+
+Owner: "follow the recommended sequence … and since we are going to do the rewrite make them
+post-172 block … let everything fold into that arrangement from now on."
+
+**Standing convention from ORD-171 on:** CLI paths in orders, tests, help text and docs use the
+domain/surface arrangement (`codex graph …`, `codex act …`, `codex machine
+packages|tools|devenv|containers|providers …`, `codex config …`, `codex net …`, `codex daemon …`,
+`codex trust …`; surfaces `i/e/s/j/m`). Old spellings remain only as hidden compatibility
+aliases and must not appear in new text. Every order below carries the note.
+
+| seq | order | task | milestone | status |
+|---|---|---|---|---|
+| 0 | [ORD-173](ORD-173-T177-m3-t143-semantic-sidecar.md) | T177 — M3 T143: the semantic index sidecar (1-bit + int8, contract namespace, `E_INDEX_VERSION`, blue-green) | M3 | **queued** |
+| 1 | [ORD-174](ORD-174-T178-m3-t144-hybrid-recall-router.md) | T178 — M3 T144: hybrid recall + router (RRF k=60, classes, `--mode`, `degraded`) | M3 | **queued** |
+| 2 | [ORD-175](ORD-175-T179-convergence-c.md) | T179 — convergence C: adapter registry, on-demand runners executed, `@chain/@doc/@values`, `unset`, `@providers`, dash | convergence | **queued** |
+| 3 | [ORD-176](ORD-176-T180-daemon-arbiter-leases.md) | T180 — the daemon arbiter: cross-process leases on the daemon socket, fencing token, fallback | daemon | **queued** |
+| 4 | [ORD-177](ORD-177-T181-tui-wiring-a.md) | T181 — TUI wiring A: live sessions, journal recording, the session store, sampling loop | TUI | **queued** |
+| 5 | [ORD-178](ORD-178-T182-tui-wiring-b.md) | T182 — TUI wiring B: live lazygit, pointer, gradients, nerd-font tier, location cursor, real-terminal NFR | TUI | **queued** |
+
+**After this block** (gated): M3 T145 (evaluation + gates — needs the finished card descriptions
+and a GPU-free host) and T146 (M3 exit); then M3.5 (the model domain, `M3.5-DoR.md` A–H —
+GPU-free). Extraction at 2026-12-31: `cards-full` 2,939 / 3,539, ETA ~22 h.
+
