@@ -237,3 +237,9 @@ M5.9 (`8b53cb0`, D303, **TUI family complete**) · ORD-166 convergence A (`4bf8e
 ORD-167 convergence B (`eda9da8`, D305) · ORD-168 T142 codex-models (`5dee4a7`, D306) · ORD-169
 release hardening (`f75c9b0`, D307). Test suite 999 → **1157** passing (two pre-existing timing
 flakes fixed: `upgrade_cli` wait_until, `daemon_cli` fixture start). Cold start 292 → **58.7 ms**.
+
+**Post-queue CI (both legs green at `a192793`)**: after the release commit CI showed three
+ubuntu-only items hidden by cache — `codex-secrets` macOS-only `Command` import ungated
+(`35868d9`), `dev.baseline` empty on Linux (`std::env::consts::OS` matched no arm; now reads
+`/etc/os-release`, `a192793`), and `mount --plan --json` emitting `candidates` only in the
+no-driver shape (uniform now, `a192793`). Run 52904858627: macOS = ubuntu = docs = success.
