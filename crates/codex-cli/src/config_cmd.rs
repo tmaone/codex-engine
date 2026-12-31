@@ -330,7 +330,34 @@ const SECTIONS: &[SectionSpec] = &[
             },
         ],
     },
+    SectionSpec {
+        name: "cli",
+        file: "config.toml",
+        table: true,
+        keys: &[KeySpec {
+            key: "mode",
+            ty: Ty::Enum(&["repl", "tui", "help"]),
+            default: "\"repl\"",
+            desc: "the default when `codex` is run bare",
+        }],
+    },
 ];
+
+/// The effective string value of one palette key, resolved the same way `config get` resolves
+/// it: env override (`CODEX_<SECTION>_<KEY>`) → the config file → the default. Used by the
+/// default-mode resolver (`cli.mode` → `CODEX_CLI_MODE`).
+pub(crate) fn palette_string(section: &str, key: &str) -> Option<String> {
+    let spec = find_section(section).ok()?;
+    let key_spec = spec.keys.iter().find(|candidate| candidate.key == key)?;
+    let root = config_root().ok()?;
+    let resolved = resolve_key(&root, spec, None, key_spec);
+    let table: toml::Value = toml::from_str(&format!("v = {}", resolved.literal))
+        .unwrap_or(toml::Value::String(String::new()));
+    table
+        .get("v")
+        .and_then(|value| value.as_str())
+        .map(str::to_string)
+}
 
 fn config_root() -> Result<PathBuf, CodexError> {
     if let Some(root) = std::env::var_os("CODEX_CONFIG_HOME").filter(|value| !value.is_empty()) {

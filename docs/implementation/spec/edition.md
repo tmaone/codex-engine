@@ -4428,7 +4428,25 @@ invisible.
 `codex recall "<intent>" [--limit n] [--json]` · `codex set <path> (=|+=|-=) <value> [--dry-run]` ·
 `codex rollback <path> [-n k]` · `codex plan …` (alias for `--dry-run`) · `codex exec <bin> -- <argv…>` ·
 `codex pkg search|describe|installed` · `codex jobs list|run|logs` · `codex index rebuild|status` ·
-`codex audit [--since]` · `codex daemon [--detach]` · `codex mcp` (stdio bridge) · `codex tui`.
+`codex audit [--since]` · `codex daemon [--detach]` · `codex mcp` (stdio bridge) · `codex tui` ·
+`codex eval <expr>`, `codex eval` (the eval REPL on a TTY; reads a program from stdin when it is
+not one), `codex eval -f <file> [args…]` · `codex script <file> [args…]` (`codex run <file>` stays
+as a hidden alias: a `.codex` file or any file with a `#!…` shebang runs with script semantics,
+`args` bound; a shebang'd executable runs via `#!/usr/bin/env codex`; an extensionless file without
+a shebang is evaluated as a program). A first positional that names a file and is not a known
+command runs it (path-as-command); an unknown argument that is not a file keeps the usage error
+(exit 2).
+
+Short aliases: `codex i` = `tui`, `codex e` = `eval`, `codex s` = `script`, `codex j` = `session`,
+`codex m` = `mcp`.
+
+Default mode: bare `codex` with no arguments resolves env `CODEX_CLI_MODE` > config `cli.mode` >
+`repl` (`repl | tui | help`); `repl` starts the eval REPL when stdin and stdout are a TTY and
+otherwise prints the root help on stdout, exit 0 (never blocks a pipe or CI); `tui` hands over to
+the workspace; `help` prints the root help. The REPL is a plain stdio loop (prompt `codex> `, the
+value printed — `null` prints nothing, an empty line is a no-op, an error prints its line and the
+loop continues, `:quit` or EOF exits 0), not a TUI. `--json` is accepted wherever a surface prints
+a value.
 
 Exit codes: `0` ok, `1` generic error, `2` usage, `3` not found, `4` refused (`E_NOT_WRITABLE`,
 `E_MANAGED`, `E_FORBIDDEN`, `E_GRANT_DENIED`), `5` conflict, `6` validation, `7` needs elevation,

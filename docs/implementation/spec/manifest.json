@@ -1465,9 +1465,9 @@
    "title": "17.6 CLI",
    "file": "17.6-17-6-cli.md",
    "kind": "sub",
-   "lines": 12,
-   "bytes": 797,
-   "sha256": "01a931d6ac971c7bd63f317943c86c6fa12a8acbce13f9f1987c2f4523a5dda8"
+   "lines": 30,
+   "bytes": 2113,
+   "sha256": "f948e684130a01d9869fc5bb450483027da5a1733ebe9d86ab398796788d2c99"
   },
   {
    "addr": "17.7",

@@ -30,6 +30,7 @@ mod dev_cmd;
 mod elevated_cmd;
 mod embed_cmd;
 mod env_cmd;
+mod eval_cmd;
 mod fn_cmd;
 mod fonts_cmd;
 mod get;
@@ -156,9 +157,43 @@ fn block_on<F: std::future::Future>(future: F) -> F::Output {
         .block_on(future)
 }
 
+/// Whether `name` is a subcommand or alias clap knows (T174: path-as-command must not shadow
+/// a registered command, and an unknown non-file argument keeps clap's own error, exit 2).
+fn is_known_command(name: &str) -> bool {
+    use clap::CommandFactory;
+    Cli::command()
+        .get_subcommands()
+        .any(|sub| sub.get_name() == name || sub.get_all_aliases().any(|alias| alias == name))
+}
+
 fn main() -> ExitCode {
+    // T174 (ORD-170): the interactive family and path-as-command are resolved before clap parses
+    // subcommands, so a bare `codex` and `codex path/to/file[.codex] [args…]` reach them.
+    let raw: Vec<String> = std::env::args().skip(1).collect();
+    if raw.is_empty() {
+        return eval_cmd::bare_default();
+    }
+    {
+        let first = raw[0].as_str();
+        let looks_like_path = !first.starts_with('-')
+            && !first.is_empty()
+            && !is_known_command(first)
+            && std::path::Path::new(first).is_file();
+        if looks_like_path {
+            let rest: Vec<String> = raw[1..].to_vec();
+            let result = eval_cmd::run_path_command(first, &rest);
+            return finish(result);
+        }
+    }
     let cli = Cli::parse();
     let result = match cli.command {
+        Command::Eval {
+            expr,
+            file,
+            args,
+            json,
+        } => eval_cmd::run_eval(expr, file, args, json),
+        Command::Script { script, args, json } => eval_cmd::run_script_cmd(&script, &args, json),
         Command::Get { cell, json, pretty } => {
             if let Some(code) = env_cmd::maybe_get(&cell) {
                 return ExitCode::from(u8::try_from(code).unwrap_or(1));
@@ -331,6 +366,11 @@ fn main() -> ExitCode {
         Command::Dev { command } => dev_cmd::run_dev(command),
         Command::Container { command } => dev_cmd::run_container(command),
     };
+    finish(result)
+}
+
+/// Print a command's output on stdout (exit 0) or its rendered error on stderr (exit 1).
+fn finish(result: Result<String, codex_proto::CodexError>) -> ExitCode {
     match result {
         Ok(output) => {
             let mut stdout = std::io::stdout().lock();

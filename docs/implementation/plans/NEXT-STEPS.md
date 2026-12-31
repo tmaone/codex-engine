@@ -263,3 +263,9 @@ M5 **closed** (2026-12-30): `tests/M5-EXIT.md`; carried item: zsh/bash adapters 
 - Fuzzers: `crates/codex-fuzz` (5 seeded, 5 s-capped targets in `cargo test`).
 - Docs site refreshed (`site/index.html`); side-sprint S1 darwin capture done (53/88 present).
 - Exit: `tests/RELEASE-HARDENING-EXIT.md`; record D307.
+
+## T174 CLI surfaces (2026-12-31)
+
+- `codex eval`/`e` (expression, stdin, REPL, `-f`), `codex script`/`s`, hidden `run`, path-as-command,
+  bare-`codex` default mode (`CODEX_CLI_MODE` > `cli.mode` > `repl`), `[cli] mode` palette section,
+  aliases `i e s j m`. Exit: `tests/CLI-SURFACES-EXIT.md`; record D308; spec §17.6.

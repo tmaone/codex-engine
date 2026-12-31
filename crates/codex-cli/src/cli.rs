@@ -279,10 +279,41 @@ command run)."
         #[arg(long)]
         json: bool,
     },
-    /// Run a Codex script: `codex run <script.codex> [args…]`
+    /// Evaluate a codex-lang expression, read a program from stdin, run a script file, or start
+    /// the eval REPL: `codex e '1 + 1'`, `codex e`, `codex e -f file.codex [args…]`
+    #[command(visible_alias = "e")]
+    Eval {
+        /// One expression (or program) to evaluate; omit to read a program from stdin, or start
+        /// the eval REPL when stdin and stdout are a TTY
+        #[arg(allow_hyphen_values = true)]
+        expr: Option<String>,
+        /// Run a script file instead (`codex e -f file.codex [args…]`)
+        #[arg(short = 'f', long = "file", value_name = "FILE")]
+        file: Option<String>,
+        /// Script arguments (with `-f`), exposed to the script as `args`
+        #[arg(trailing_var_arg = true, allow_hyphen_values = true)]
+        args: Vec<String>,
+        /// Print every value as JSON instead of the CLI's text form
+        #[arg(long)]
+        json: bool,
+    },
+    /// Run a codex script file: `codex s file.codex [args…]` (same output contract as `codex run`)
+    #[command(visible_alias = "s")]
+    Script {
+        /// The script path (a `.codex` file, or any file with a `#!…` shebang)
+        script: String,
+        /// Script arguments, exposed to the script as `args` (`List<Str>`)
+        #[arg(trailing_var_arg = true, allow_hyphen_values = true)]
+        args: Vec<String>,
+        /// Print the final value as JSON instead of canonical text
+        #[arg(long)]
+        json: bool,
+    },
+    /// Run a Codex script: `codex run <script.codex> [args…]` (hidden alias of `script`)
     ///
     /// Evaluates the script with the stdlib and mounted registry; `bin.<name>` runs an external
     /// binary argv-only (never a shell); `--dry-run` prints the planned invocations instead.
+    #[command(hide = true)]
     Run {
         /// The script path (`*.codex`)
         script: String,
@@ -359,6 +390,7 @@ command run)."
         command: AgentsCommand,
     },
     /// Run the stdio MCP bridge (MCP 2026-07-28; read-only resolve/children/status)
+    #[command(visible_alias = "m")]
     Mcp {
         /// Remove mutate/exec from tools/list and refuse their calls
         #[arg(long)]
@@ -391,11 +423,13 @@ command run)."
     },
     /// The session journal (M5.7, §22): new, append, close, list, find, show, check, reindex,
     /// preamble, export
+    #[command(visible_alias = "j")]
     Session {
         #[command(subcommand)]
         command: SessionCommand,
     },
     /// The terminal workspace (M5.5, §21): pane tree, bars, micro-panes, find, themes
+    #[command(visible_alias = "i")]
     Tui {
         /// Print the micro-pane rule table and exit
         #[arg(long)]

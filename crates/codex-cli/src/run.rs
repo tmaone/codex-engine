@@ -662,7 +662,7 @@ pub(crate) fn run_verbs(verbs: &[String], json: bool, dry_run: bool) -> Result<S
 }
 
 /// Evaluate one codex-lang source string and return the stdout text (plans + final value).
-fn evaluate_source(
+pub(crate) fn evaluate_source(
     source: &str,
     args: &[String],
     json: bool,
@@ -673,6 +673,26 @@ fn evaluate_source(
     let mut ctx = Ctx::new();
     ctx.set_source(source);
     ctx.set_host(Box::new(CliHost::new(dry_run, Rc::clone(&plans))));
+    // T174: the language's env read — the bare ALL_CAPS literal (`HOME`, SR-06) resolves through
+    // the flat `env.<NAME>` binding, and `env.NAME` reads the same value through the `env` map.
+    // `PATH` is the list split on `:` (§10), everything else is a Str.
+    let mut env_map = codex_lang::EvalMap::new();
+    for (name, value) in std::env::vars() {
+        let typed = if name == "PATH" {
+            EvalValue::List(
+                value
+                    .split(':')
+                    .filter(|part| !part.is_empty())
+                    .map(|part| EvalValue::Str(part.to_string()))
+                    .collect(),
+            )
+        } else {
+            EvalValue::Str(value)
+        };
+        ctx.bind(&format!("env.{name}"), typed.clone());
+        env_map.insert(name, typed);
+    }
+    ctx.bind("env", EvalValue::Map(env_map));
     if let Err(error) = ctx.set_script_args(args) {
         return Err(eval_error_to_codex(error));
     }

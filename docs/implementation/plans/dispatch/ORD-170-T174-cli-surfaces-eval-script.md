@@ -75,4 +75,22 @@ Executor: **development** session (sequential, `main`); persona per `AGENTS.md`.
 
 ## ACK
 
+ACK — ORD-170 (T174) taken; scope as listed (codex-cli sources, config_cmd
+`cli` section, tests, spec §17.6, record, exit doc, NEXT-STEPS).
+
 ## RESULT
+
+Delivered on `main`; `tests/CLI-SURFACES-EXIT.md`; record D308; spec §17.6 updated.
+
+- `codex eval` / `e` (expression, stdin program when not a TTY, plain-stdio REPL on a TTY, `-f file
+  [args…]`), `codex script` / `s` (hidden `run` alias unchanged), path-as-command (file +
+  `.codex`/shebang = script, extensionless = evaluated program, unknown non-file = clap exit 2),
+  bare `codex` default mode (env `CODEX_CLI_MODE` > `cli.mode` > `repl`; non-TTY prints root help
+  exit 0), palette section `[cli] mode`, visible aliases `i e s j m`.
+- `evaluate_source` binds the process environment (`env.NAME`, `env` map, `PATH` as list).
+- New tests: `crates/codex-cli/tests/surfaces.rs` (8) + the `eval_cmd` mode unit test; the REPL test
+  drives a real pty via `script(1)` and is prompt-driven (no fixed sleeps).
+- `cargo fmt --all -- --check` clean; `cargo clippy --workspace --all-targets -- -D warnings`
+  clean; `cargo test --workspace --no-fail-fast` **1166 passed, 0 failed** (prior 1157 + 8
+  surfaces + 1 unit).
+- Commit on `main`; push blocked by the approval guard.
