@@ -22,6 +22,7 @@ use crate::cursor::{LocationCursor, abbreviate_home};
 use crate::jobs::sheet_lines;
 use crate::keys::{Code, Key, Mods};
 use crate::metrics::{MetricKind, Sampler, SysSampler};
+use crate::prompt::{Candidate, MAX_POPUP};
 use crate::pty::{PtySession, Screen};
 use crate::render_to_text;
 use crate::views::ViewId;
@@ -45,6 +46,8 @@ pub struct Live {
     host: Option<HostRun>,
     /// The last `:command` line recorded, for [`Live::post_command`].
     last_command_line: Option<String>,
+    /// The prompt text the last slot offer was computed for (recompute only on change).
+    last_slot_input: Option<String>,
 }
 
 /// The native pane the git pane runs in.
@@ -95,6 +98,7 @@ impl Live {
             last_error: None,
             host: None,
             last_command_line: None,
+            last_slot_input: None,
         };
         if let Some(root) = session_root {
             match SessionWriter::create(&root, SessionMeta::at(cwd)) {
@@ -173,6 +177,7 @@ impl Live {
             app.metrics.attach(kind);
         }
         self.refresh(app);
+        self.refresh_slots(app);
         app.dirty = true;
     }
 
@@ -358,6 +363,110 @@ impl Live {
             Ok(text) => self.record(Kind::Output, text.trim().to_string(), app),
             Err(error) => self.record(Kind::Error, error.clone(), app),
         }
+    }
+
+    /// Offer slot candidates for the prompt's current word (T184; §14.5): the command slot
+    /// reads the graph's `bin` children (`installed`), a path slot reads the directory's
+    /// children (`from cell`). One strong candidate becomes ghost text, two or more open the
+    /// popup (≤ 5 rows with the `n/5` counter); no candidates → no ghost and no popup.
+    pub fn refresh_slots(&mut self, app: &mut App) {
+        if self.host.is_some() {
+            return;
+        }
+        let input = app.prompt.input.clone();
+        if self.last_slot_input.as_deref() == Some(input.as_str()) {
+            return;
+        }
+        self.last_slot_input = Some(input.clone());
+        let candidates = self.slot_candidates(&input, app);
+        app.prompt.offer(candidates);
+        app.dirty = true;
+    }
+
+    fn slot_candidates(&self, input: &str, app: &App) -> Vec<Candidate> {
+        if input.trim().is_empty() || input.trim_start().starts_with(':') {
+            return Vec::new();
+        }
+        let (head, word) = match input.rsplit_once(' ') {
+            Some((head, word)) => (Some(format!("{head} ")), word),
+            None => (None, input),
+        };
+        if word.is_empty() {
+            return Vec::new();
+        }
+        if word.contains('/') {
+            return self.path_candidates(word, app);
+        }
+        if head.is_some() {
+            return Vec::new();
+        }
+        // the command slot: the graph's `bin` children with this prefix
+        let Some(graph) = &self.graph else {
+            return Vec::new();
+        };
+        let Ok(root) = "bin".parse::<CellPath>() else {
+            return Vec::new();
+        };
+        let Ok(children) = graph.children(&root) else {
+            return Vec::new();
+        };
+        let mut out: Vec<Candidate> = children
+            .iter()
+            .filter_map(|cell| {
+                let name = segment_name(&cell.path);
+                if name.starts_with(word) {
+                    Some(Candidate::new(
+                        &format!("{name} "),
+                        "command",
+                        "installed",
+                        &format!("bin.{name}"),
+                    ))
+                } else {
+                    None
+                }
+            })
+            .collect();
+        out.sort_by(|a, b| a.text.cmp(&b.text));
+        out.truncate(MAX_POPUP);
+        out
+    }
+
+    fn path_candidates(&self, word: &str, app: &App) -> Vec<Candidate> {
+        let (dir_part, name_prefix) = word.rsplit_once('/').unwrap_or(("", word));
+        let dir = if dir_part.is_empty() { "." } else { dir_part };
+        let base = if let Some(rest) = dir.strip_prefix("~/") {
+            app.home.join(rest)
+        } else if dir == "~" {
+            app.home.clone()
+        } else if dir.starts_with('/') {
+            PathBuf::from(dir)
+        } else {
+            PathBuf::from(&self.cwd).join(dir)
+        };
+        let Ok(entries) = std::fs::read_dir(&base) else {
+            return Vec::new();
+        };
+        let mut names: Vec<String> = entries
+            .flatten()
+            .filter_map(|entry| entry.file_name().into_string().ok())
+            .filter(|name| name.starts_with(name_prefix))
+            .collect();
+        names.sort();
+        names.truncate(MAX_POPUP);
+        let slot_dir = &word[..word.len() - name_prefix.len()];
+        names
+            .into_iter()
+            .map(|name| {
+                let full = base.join(&name);
+                let suffix = if full.is_dir() { "/" } else { "" };
+                Candidate::new(
+                    &format!("{slot_dir}{name}{suffix}"),
+                    "path",
+                    "from cell",
+                    &format!("fs.{}", full.display()),
+                )
+            })
+            .collect()
     }
 
     /// The git pane trigger (T182): run `lazygit` in the workspace's native pane through the PTY
@@ -580,9 +689,60 @@ pub fn parse_harness(script: &str) -> Vec<Step> {
 }
 
 fn harness_keys(text: &str) -> Vec<Key> {
+    let plain = Mods {
+        ctrl: false,
+        alt: false,
+        shift: false,
+    };
     let mut keys = Vec::new();
     let mut chars = text.chars();
     while let Some(ch) = chars.next() {
+        // named tokens in braces: `{down}`, `{up}`, `{tab}`, `{enter}`, `{esc}`, `{backtab}`,
+        // `{space}`, `{ctrl-space}`, `{ctrl-e}` (the slot-UI navigation keys)
+        if ch == '{' {
+            let mut name = String::new();
+            for next in chars.by_ref() {
+                if next == '}' {
+                    break;
+                }
+                name.push(next);
+            }
+            let key = match name.as_str() {
+                "down" => Key::with(Code::Down, plain),
+                "up" => Key::with(Code::Up, plain),
+                "tab" => Key::with(Code::Tab, plain),
+                "backtab" => Key::with(Code::BackTab, plain),
+                "enter" => Key::with(Code::Enter, plain),
+                "esc" => Key::with(Code::Esc, plain),
+                "space" => Key::with(Code::Char(' '), plain),
+                "ctrl-space" => Key::with(
+                    Code::Char(' '),
+                    Mods {
+                        ctrl: true,
+                        alt: false,
+                        shift: false,
+                    },
+                ),
+                "ctrl-e" => Key::with(
+                    Code::Char('e'),
+                    Mods {
+                        ctrl: true,
+                        alt: false,
+                        shift: false,
+                    },
+                ),
+                "right" => Key::with(Code::Right, plain),
+                "left" => Key::with(Code::Left, plain),
+                other => {
+                    for octet in other.chars() {
+                        keys.push(Key::with(Code::Char(octet), plain));
+                    }
+                    continue;
+                }
+            };
+            keys.push(key);
+            continue;
+        }
         let code = match ch {
             '\\' => match chars.next() {
                 Some('n') => Code::Enter,
@@ -640,6 +800,7 @@ pub fn run_harness(app: &mut App, live: &mut Live, script: &str) -> bool {
                     for (line, outcome) in events {
                         live.command(app, &line, &outcome);
                     }
+                    live.refresh_slots(app);
                     if quit {
                         break;
                     }
@@ -660,6 +821,7 @@ pub fn run_harness(app: &mut App, live: &mut Live, script: &str) -> bool {
                 }
                 live.post_command(app);
                 live.pump_host(app);
+                live.refresh_slots(app);
             }
             Step::Quit => {
                 quit = true;

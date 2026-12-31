@@ -64,6 +64,7 @@ pub(crate) fn run_eval(
     file: Option<String>,
     mut args: Vec<String>,
     mut json: bool,
+    grant: bool,
 ) -> Result<String, CodexError> {
     take_json_flag(&mut args, &mut json);
     if let Some(file) = file {
@@ -73,10 +74,10 @@ pub(crate) fn run_eval(
             all.push(first);
         }
         all.extend(args);
-        return run::run_script(&file, &all, json, false);
+        return run::run_script_grant(&file, &all, json, false, grant);
     }
     if let Some(expr) = expr {
-        return run::evaluate_source(&expr, &[], json, false);
+        return run::evaluate_source_grant(&expr, &[], json, false, grant);
     }
     if std::io::stdin().is_terminal() && std::io::stdout().is_terminal() {
         return Ok(repl_loop(json));
@@ -85,7 +86,7 @@ pub(crate) fn run_eval(
     let mut source = String::new();
     std::io::Read::read_to_string(&mut std::io::stdin(), &mut source)
         .map_err(|error| usage(format!("cannot read the program from stdin: {error}")))?;
-    run::evaluate_source(&source, &[], json, false)
+    run::evaluate_source_grant(&source, &[], json, false, grant)
 }
 
 /// The eval REPL: a plain stdio loop. Reads `stdin`, writes the prompt and values to `stdout`.

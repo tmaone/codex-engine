@@ -199,6 +199,17 @@ pub trait Host {
         false
     }
 
+    /// Read a graph cell through the host (T184): `Ok(Some(value))` is the cell's value,
+    /// `Ok(None)` a typed absence (no cell at that path), `Err` a refused read. Defaults to
+    /// `E_VALIDATION` so pure hosts keep compiling.
+    fn read_cell(&mut self, path: &str) -> Result<Option<DataValue>, EvalError> {
+        let _ = path;
+        Err(EvalError::new(
+            crate::value::EvalErrorCode::Validation,
+            "graph reads are not available in this host",
+        ))
+    }
+
     /// Call one of the §8 intent verbs (`plan`, `run`, `verify`) — T170. Defaults to
     /// `E_VALIDATION` so hosts without the intent engine refuse cleanly.
     fn intent_call(&mut self, call: &IntentCall) -> Result<IntentReply, EvalError> {

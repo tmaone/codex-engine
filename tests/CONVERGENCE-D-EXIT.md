@@ -1,0 +1,35 @@
+# Convergence D — exit (T184 / ORD-180)
+
+The language verbs, the eval graph read, the TUI slot UI, the public-address probe and the
+intent-cell facets.
+
+## What was built
+
+| # | Piece | Where |
+|---|---|---|
+| 1 | **Intent verbs + grant** — `codex eval`/`-f` host built without the write grant by default, `--grant` grants it; `intent.run` refused typed without it; `Engine::run_with(allow_runners = grant)` with it; plan registers the `intent.<id>` cell (T170 `IntentResolver`). | `crates/codex-cli/src/{run.rs, cli.rs, main.rs, eval_cmd.rs}` |
+| 2 | **`get(cell)` builtin** — `Host::read_cell`, `Ctx::read_cell`, stdlib `get(cell)`; `CliHost::read_cell` over the host graph; value / typed absence `null` / typed `E_*`. | `crates/codex-lang/src/{host.rs, eval.rs, stdlib.rs}`, `crates/codex-cli/src/run.rs` |
+| 3 | **TUI slot UI** — graph-backed candidates (`bin` children / directory children), `Live::refresh_slots`; ghost (Enter never accepts), popup ≤ 5 with `n/5` counter, kind/source/evidence line; keys `Up`/`Down`/`Tab`/`BackTab`/`Ctrl+Space`/`Esc`/`Right`/`Ctrl+E`; prompt-pane navigation precedence; `type_char` ghost fix; harness `{down}`/`{ctrl-space}`/`{ctrl-e}`… tokens. | `crates/codex-tui/src/{prompt.rs, app.rs, render.rs, live.rs, interactive.rs}` |
+| 4 | **`net.addr.public`** — opt-in probe (`net.public_probe = true`), cached TTL, provenance `@desc_origin`, failure reason, never an error; lives in `codex-net` (the `net` resolver's home) since `codex-graph` mounts `codex_net::NetResolver`. | `crates/codex-net/src/{public.rs, lib.rs}`, `crates/codex-net/tests/net.rs` |
+| 5 | **Intent facets** — re-verified from T170 (`Facet::Goal`/`Facet::Plan`, `IntentResolver`); `codex graph get intent."<id>"@goal --json`. | `crates/codex-proto/src/facet.rs`, `crates/codex-intent/src/cell.rs` |
+| 6 | **Docs** — results, D327, this doc, NEXT-STEPS, order ACK/RESULT. | `docs/implementation/…` |
+
+## Acceptance
+
+| # | Acceptance | Verdict | Evidence |
+|---|---|---|---|
+| 1 | `codex eval 'intent.plan("install ripgrep")'` (or the documented spelling) returns the plan cell id and registers `intent.<id>`; `intent.run(<id>)` without a grant is refused with the typed grant error, with the grant it executes through the gate; `intent.verify(<id>)` returns the report; a malformed sentence is a typed error value, not a panic. `codex eval 'get("env.PATH")'` returns the cell value; an absent cell is the typed absence, not a crash | **PASS** | `crates/codex-cli/tests/convergence_d.rs::intent_verbs_plan_register_a_cell_and_run_needs_the_grant`: `codex eval -f plan.codex --json` returns the record (`id` uuidv7, `state: planned`); `codex graph get intent."<id>"@goal --json` → `move`, `@status` → `planned`, `@plan` is an object; `codex eval 'intent.run("<id>")'` → `E_VALIDATION: intent.run needs the write grant…`, nothing moved; `codex eval --grant 'intent.run("<id>")' --json` → `state: verified`, the file moved; `intent.verify("<id>")` returns the record; `@status` → `verified`; `intent.plan(42)` / `intent.plan()` → `E_TYPE`; `intent.run("no-such")` → typed error. `…::the_get_builtin_reads_a_cell_through_the_host_graph`: `get("env.CODEX_PROBE_VALUE")` → `hello-cell` (text and `--json`), `get("env.CODEX_NO_SUCH_VAR_ZZ")` → `null`, `get("bin.zzget")` → the bin cell, `eval -f` shares it, `get(7)` → `E_TYPE`. |
+| 2 | TUI slot UI: one strong candidate → ghost shown and Enter does not accept it (Enter submits the typed text), Tab accepts; ≥ 2 candidates → popup opens (≤ 5 rows, `n/5` counter, kind/source/evidence), arrows move, Enter accepts, Esc steps back; `Ctrl+E` inserts the raw value; headless harness test pins both; a slot with no candidates shows no ghost and no popup | **PASS** | `crates/codex-cli/tests/convergence_d.rs::the_slot_ui_shows_a_ghost_enter_never_accepts_and_a_popup_that_navigates`: with one `zzqx` on PATH the harness screen shows `› zzqx` and no popup; `keys:zzq{enter}` writes the journal prompt record `zzq` (never `zzqx`) and the ghost is dropped; `keys:zzq{ctrl-e}` writes `zzq` raw; with `zzqa/zzqb/zzqc` the popup shows `zzqa` + `command · installed`, `1/3` counter and the `bin.zzqa` evidence line; `{down}{down}` → `▸ zzqc` + `3/3`, `{down}{up}` → `▸ zzqa` + `1/3`; `{down}{enter}` accepts `zzqb` (popup closes); `{tab}` cycles to `▸ zzqb` + `2/3`; `{esc}` closes the popup keeping `› zzq`; `{ctrl-space}` reopens `1/3`; `nosuchprefix` → no popup, no counter. |
+| 3 | `net.addr.public`: default off → `null` with a reason and no probe; opted in → the address is filled and marked cached; a probe failure is `null` + reason; TTL expiry re-probes | **PASS** | `crates/codex-cli/tests/convergence_d.rs::net_addr_public_is_opt_in_cached_with_a_ttl_and_never_an_error` against a loopback HTTP server: off → `value: null`, `@status: off`, `@desc` contains `opt-in probe off`, 0 connections; with `[net] public_probe = true` → `203.0.113.7`, `@status ok`, `@desc_origin probe`, hits 1; second read → `@desc_origin cached`, hits still 1; `CODEX_NET_PUBLIC_TTL_SECS=0` re-probes (`@desc_origin probe`, hits 2); a dead URL → exit 0, `value: null`, `@status probe-failed`, `@desc` contains `public probe failed`. `crates/codex-net/tests/net.rs::the_public_probe_is_opt_in_cached_with_a_ttl_and_failures_are_a_reason` + `…::the_public_cell_carries_the_probed_value_cached_provenance_and_the_failure_reason` pin the same at the resolver level. |
+| 4 | `codex graph get intent.<id>@goal --json` (and the other new facet names) resolve; the proto facet test (section-facet list) stays green | **PASS** | `intent_verbs_plan_register_a_cell_and_run_needs_the_grant` resolves `intent."<id>"@goal`, `@plan` and `@status` through `codex graph get … --json`; `crates/codex-proto` facet tests pass (the §7.4 + section-facet completeness assertion is unchanged and green in the workspace run). |
+| 5 | `cargo fmt --check`, `clippy --workspace --all-targets -- -D warnings`, `cargo test --workspace --no-fail-fast` green (prior suite unchanged); exit doc; record D0327; `## ACK` / `## RESULT`; commit + push `main` | **PASS** | `cargo fmt --all -- --check` clean; `cargo clippy --workspace --all-targets -- -D warnings` clean; `cargo test --workspace --no-fail-fast` **1240 passed, 0 failed** (prior 1234 + 4 `codex-cli/tests/convergence_d.rs` + 2 `codex-net/tests/net.rs`); one run hit a pre-existing timing flake in `config_secrets.rs::daemon_holds_the_dek…` that passes alone and in the re-run; this doc; D327; `## RESULT`; commit on `main` (push left to the researcher). |
+
+## Notes
+
+- `net.addr.public` is implemented in `crates/codex-net` (the `net` domain resolver's crate) —
+  the order's scope line named `codex-graph`, but `codex-graph` only mounts `codex_net::NetResolver`.
+- The probe is plain HTTP only (no TLS dependency in `codex-net`).
+- TUI slot candidates cover command and path slots; `@switches`-derived flag/value candidates are
+  not offered yet.
+- `Prompt::type_char` fix: a typed character matching the ghost's first character no longer
+  re-pushes the ghost into the input (it dropped the repeated space in `echo  hello`).

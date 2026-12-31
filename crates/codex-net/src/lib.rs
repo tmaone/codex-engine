@@ -16,6 +16,9 @@
 #![allow(clippy::module_name_repetitions)]
 
 pub mod parse;
+pub mod public;
+
+pub use public::{PublicAddr, PublicProbeConfig, probe_public};
 
 pub use parse::{
     DnsInfo, IfaceInfo, LinkStats, ListenEntry, RouteEntry, parse_ifconfig, parse_ip_route_json,
@@ -59,6 +62,8 @@ pub struct NetSnapshot {
     pub neigh: Vec<String>,
     /// Whether the process runs as root.
     pub root: bool,
+    /// The opt-in public-address probe state (`net.addr.public`, T184).
+    pub public: PublicAddr,
 }
 
 impl NetSnapshot {
@@ -132,6 +137,7 @@ impl NetSnapshot {
         }
 
         let listeners_partial = !root;
+        let public = probe_public(&PublicProbeConfig::from_env());
         Self {
             host,
             interfaces,
@@ -144,6 +150,7 @@ impl NetSnapshot {
             proxy,
             neigh,
             root,
+            public,
         }
     }
 }
@@ -494,15 +501,45 @@ fn build_cells(snapshot: &NetSnapshot) -> BTreeMap<String, Cell> {
             json!(local_addrs),
             "local addresses",
         );
+        // `net.addr.public` (T184): off by default (null with the reason, no probe); opted in →
+        // the probed address, cached with a TTL and marked in its provenance; a failed probe is
+        // null with the reason, never an error
+        let (public_value, public_desc, public_status, public_origin) = match &snapshot.public {
+            PublicAddr::Off => (
+                JsonValue::Null,
+                "opt-in probe off (set net.public_probe = true; no probe was made)".to_string(),
+                "off",
+                "generated",
+            ),
+            PublicAddr::Cached { addr, age_s } => (
+                json!(addr),
+                format!("public address (cached, age {age_s} s)"),
+                "ok",
+                "cached",
+            ),
+            PublicAddr::Probed { addr } => (
+                json!(addr),
+                "public address (probed now)".to_string(),
+                "ok",
+                "probe",
+            ),
+            PublicAddr::Failed(reason) => (
+                JsonValue::Null,
+                format!("public probe failed: {reason}"),
+                "probe-failed",
+                "probe",
+            ),
+        };
         insert_cell(
             &mut cells,
             "addr.public",
             CellKind::Configuration,
-            JsonValue::Null,
-            "opt-in probe not run (network disabled in this build)",
+            public_value,
+            &public_desc,
         );
         if let Some(cell) = cells.get_mut("addr.public") {
-            cell.set_facet(Facet::Status, DataValue::Str("deferred".to_string()));
+            cell.set_facet(Facet::Status, DataValue::Str(public_status.to_string()));
+            cell.set_facet(Facet::DescOrigin, DataValue::Str(public_origin.to_string()));
         }
         insert_cell(
             &mut cells,
@@ -515,8 +552,8 @@ fn build_cells(snapshot: &NetSnapshot) -> BTreeMap<String, Cell> {
             &mut cells,
             "probe",
             CellKind::Configuration,
-            json!({"enabled": false}),
-            "probe (opt-in, disabled)",
+            json!({"enabled": !matches!(snapshot.public, PublicAddr::Off)}),
+            "probe (opt-in: net.public_probe)",
         );
     }
     cells

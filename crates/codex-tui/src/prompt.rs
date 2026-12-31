@@ -99,6 +99,9 @@ impl Prompt {
         self.popup_open = false;
         self.ghost = None;
         self.ghost_drawn = false;
+        // the counter reflects only the current offer (a slot with no candidates has none)
+        self.slot_total = 0;
+        self.slot_index = 0;
         match self.candidates.len() {
             0 => {}
             1 => {
@@ -114,7 +117,27 @@ impl Prompt {
                 self.popup_open = true;
                 self.highlighted = Some(0);
                 self.popup_evidence = Some(self.candidates[0].evidence.clone());
+                // the counter is the highlighted position among the shown candidates (`1/5`)
+                self.slot_total = self.candidates.len().min(MAX_POPUP);
+                self.slot_index = 1;
             }
+        }
+    }
+
+    /// `Ctrl+Space`: reopen the popup for the current candidates (after `Esc` closed it).
+    pub fn reopen(&mut self) {
+        if self.candidates.is_empty() {
+            return;
+        }
+        if self.ghost.is_some() {
+            return;
+        }
+        if !self.popup_open {
+            self.popup_open = true;
+            self.highlighted = Some(0);
+            self.popup_evidence = Some(self.candidates[0].evidence.clone());
+            self.slot_total = self.candidates.len().min(MAX_POPUP);
+            self.slot_index = 1;
         }
     }
 
@@ -160,8 +183,11 @@ impl Prompt {
         self.input.push(ch);
         if let Some(ghost) = &self.ghost {
             if let Some(suffix) = ghost.strip_prefix(ch) {
+                // the typed character consumed the ghost's first character: keep the rest of
+                // the ghost, never push it into the typed input (R181: Enter takes only typed)
                 if suffix.is_empty() {
-                    self.accept_ghost();
+                    self.ghost = None;
+                    self.ghost_drawn = false;
                 } else {
                     self.ghost = Some(suffix.to_string());
                 }
@@ -203,6 +229,8 @@ impl Prompt {
         };
         self.highlighted = Some(next);
         self.popup_evidence = Some(self.candidates[next].evidence.clone());
+        self.slot_total = count;
+        self.slot_index = next + 1;
     }
 
     /// `Tab`: accept the ghost when it is the single strong candidate, else open/cycle the popup

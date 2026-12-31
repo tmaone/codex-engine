@@ -343,3 +343,14 @@ M5 **closed** (2026-12-30): `tests/M5-EXIT.md`; carried item: zsh/bash adapters 
   in `benches/TUI-NFR.md` (idle CPU 0.59–0.79 %, input median 0.09–0.12 ms, frame avg ≈3 ms at
   120×40; `codex tui --bench-frames N`). Exit `tests/TUI-WIRING-B-EXIT.md`; record D316.
 
+## T184 Convergence D (2026-12-31)
+
+- Language/workspace/net seams closed: `codex eval --grant` grants `intent.run` (default read-only
+  host; `Engine::run_with(allow_runners = grant)`); `get(cell)` graph-read builtin
+  (`Host::read_cell`) returning value / `null` typed absence; TUI slot UI wired to the graph
+  (`Live::refresh_slots`: `bin` command + path candidates; ghost with Enter-never, popup ≤5 with
+  `n/5` counter and evidence, `Up`/`Down`/`Tab`/`BackTab`/`Ctrl+Space`/`Esc`/`Right`/`Ctrl+E`);
+  `net.addr.public` opt-in probe in `codex-net` (`net.public_probe = true`, plain HTTP, cached
+  TTL 300 s, provenance `probe`/`cached`, failures null + reason); intent facets re-verified from
+  T170. Exit `tests/CONVERGENCE-D-EXIT.md`; record D327.
+

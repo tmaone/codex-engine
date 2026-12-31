@@ -388,6 +388,12 @@ const BUILTINS: &[BuiltinSpec] = &[
         required: 1,
         signature: "which(name)",
     },
+    BuiltinSpec {
+        name: "get",
+        params: &["cell"],
+        required: 1,
+        signature: "get(cell)",
+    },
 ];
 
 fn spec(name: &str) -> Option<&'static BuiltinSpec> {
@@ -1819,6 +1825,24 @@ pub(crate) fn call_builtin(
             let value = json_to_value(&parsed, span)?;
             charge(ctx, reply.json.len().saturating_add(64), span)?;
             Ok(value)
+        }
+        "get" => {
+            // the graph-read builtin (T184): read a cell through the host's graph — `get("env.PATH")`
+            // returns the value, an absent cell is the typed absence (`null`), never a crash
+            let path = take_str(&mut slots, 0, spec, span)?;
+            let value = match ctx.read_cell(&path) {
+                Ok(value) => value,
+                Err(mut failure) => {
+                    failure.span = Some(span);
+                    return Err(EvalValue::Error(failure));
+                }
+            };
+            charge(ctx, path.len().saturating_add(64), span)?;
+            let converted = match value {
+                Some(data) => json_to_value(&data.to_json(), span)?,
+                None => EvalValue::Null,
+            };
+            Ok(converted)
         }
         "parse.json" | "parse_json" => {
             let text = take_str(&mut slots, 0, spec, span)?;

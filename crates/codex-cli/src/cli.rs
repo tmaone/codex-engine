@@ -297,6 +297,10 @@ command run)."
         /// Print every value as JSON instead of the CLI's text form
         #[arg(long)]
         json: bool,
+        /// Grant writes: let `intent.run` execute through the write gate (without it the eval
+        /// host is read-only and `intent.run` is refused)
+        #[arg(long)]
+        grant: bool,
     },
     /// Run a codex script file: `codex s file.codex [args…]` (same output contract as `codex run`)
     #[command(visible_alias = "s")]

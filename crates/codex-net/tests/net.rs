@@ -2,9 +2,9 @@
 
 use codex_graph::Resolver;
 use codex_net::{
-    IfaceInfo, ListenEntry, NetResolver, NetSnapshot, parse_ifconfig, parse_ip_route_json,
-    parse_lsof_listeners, parse_netstat_ib, parse_netstat_routes, parse_resolv_conf,
-    parse_scutil_dns, parse_ss_listeners,
+    IfaceInfo, ListenEntry, NetResolver, NetSnapshot, PublicAddr, PublicProbeConfig,
+    parse_ifconfig, parse_ip_route_json, parse_lsof_listeners, parse_netstat_ib,
+    parse_netstat_routes, parse_resolv_conf, parse_scutil_dns, parse_ss_listeners, probe_public,
 };
 use codex_proto::Facet;
 
@@ -156,6 +156,7 @@ fn snapshot(partial: bool) -> NetSnapshot {
         proxy: Default::default(),
         neigh: Vec::new(),
         root: !partial,
+        public: PublicAddr::Off,
     }
 }
 
@@ -210,15 +211,23 @@ fn iface_and_tree_resolve_through_the_resolver() {
 }
 
 #[test]
-fn public_probe_is_deferred_and_root_only_cells_mark_unprivileged() {
+fn public_probe_is_off_by_default_and_root_only_cells_mark_unprivileged() {
     let resolver = NetResolver::from_snapshot(&snapshot(true));
     let public = resolver
         .resolve(&"net.addr.public".parse().expect("path"))
         .expect("resolve");
+    // off: null with the reason, no probe (T184)
     assert!(public.value.is_null());
     assert_eq!(
         public.facet_value(Facet::Status).and_then(|v| v.as_str()),
-        Some("deferred")
+        Some("off")
+    );
+    assert!(
+        public
+            .facet_value(Facet::Desc)
+            .and_then(|v| v.as_str())
+            .is_some_and(|desc| desc.contains("opt-in probe off")),
+        "the reason names the opt-in"
     );
     let firewall = resolver
         .resolve(&"net.firewall".parse().expect("path"))
@@ -226,5 +235,159 @@ fn public_probe_is_deferred_and_root_only_cells_mark_unprivileged() {
     assert_eq!(
         firewall.facet_value(Facet::Status).and_then(|v| v.as_str()),
         Some("unprivileged")
+    );
+}
+
+/// A tiny loopback HTTP server: answers every connection with `body` and counts the hits.
+fn spawn_probe_server(
+    body: &'static str,
+) -> (String, std::sync::Arc<std::sync::atomic::AtomicUsize>) {
+    use std::io::{Read, Write};
+    use std::sync::atomic::{AtomicUsize, Ordering};
+    let listener = std::net::TcpListener::bind("127.0.0.1:0").expect("bind loopback");
+    let addr = listener.local_addr().expect("addr");
+    let hits = std::sync::Arc::new(AtomicUsize::new(0));
+    let counter = std::sync::Arc::clone(&hits);
+    std::thread::spawn(move || {
+        for stream in listener.incoming() {
+            let Ok(mut stream) = stream else { break };
+            counter.fetch_add(1, Ordering::SeqCst);
+            let mut request = [0u8; 512];
+            let _ = stream.read(&mut request);
+            let response = format!("HTTP/1.0 200 OK\r\nContent-Type: text/plain\r\n\r\n{body}\n");
+            let _ = stream.write_all(response.as_bytes());
+            let _ = stream.flush();
+        }
+    });
+    (format!("http://{addr}/ip"), hits)
+}
+
+#[test]
+fn the_public_probe_is_opt_in_cached_with_a_ttl_and_failures_are_a_reason() {
+    use std::sync::atomic::Ordering;
+    let dir = std::env::temp_dir().join(format!(
+        "codex-net-probe-{}-{}",
+        std::process::id(),
+        std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map(|d| d.as_nanos())
+            .unwrap_or(0)
+    ));
+    std::fs::create_dir_all(&dir).expect("temp dir");
+    let cache = dir.join("net/public_addr.json");
+    let (url, hits) = spawn_probe_server("203.0.113.7");
+
+    // off: no probe at all
+    let off = PublicProbeConfig {
+        enabled: false,
+        url: url.clone(),
+        ttl_secs: 300,
+        cache_path: Some(cache.clone()),
+    };
+    assert_eq!(probe_public(&off), PublicAddr::Off);
+    assert_eq!(
+        hits.load(Ordering::SeqCst),
+        0,
+        "no probe was made while off"
+    );
+
+    // opted in: probed once, cached, served from the cache within the TTL
+    let on = PublicProbeConfig {
+        enabled: true,
+        url: url.clone(),
+        ttl_secs: 300,
+        cache_path: Some(cache.clone()),
+    };
+    let first = probe_public(&on);
+    assert_eq!(
+        first,
+        PublicAddr::Probed {
+            addr: "203.0.113.7".to_string()
+        }
+    );
+    assert_eq!(hits.load(Ordering::SeqCst), 1);
+    let second = probe_public(&on);
+    assert!(
+        matches!(&second, PublicAddr::Cached { addr, .. } if addr == "203.0.113.7"),
+        "the second read is cached: {second:?}"
+    );
+    assert_eq!(
+        hits.load(Ordering::SeqCst),
+        1,
+        "no second probe within the TTL"
+    );
+
+    // TTL expiry re-probes
+    let expired = PublicProbeConfig {
+        ttl_secs: 0,
+        ..on.clone()
+    };
+    let third = probe_public(&expired);
+    assert!(
+        matches!(third, PublicAddr::Probed { .. }),
+        "the expired entry re-probes: {third:?}"
+    );
+    assert_eq!(hits.load(Ordering::SeqCst), 2);
+
+    // a probe failure is a null plus the reason, never an error
+    let dead = PublicProbeConfig {
+        enabled: true,
+        url: "http://127.0.0.1:1/ip".to_string(),
+        ttl_secs: 0,
+        cache_path: Some(dir.join("net/never.json")),
+    };
+    match probe_public(&dead) {
+        PublicAddr::Failed(reason) => assert!(!reason.is_empty(), "the failure names its reason"),
+        other => panic!("expected a failure, got {other:?}"),
+    }
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn the_public_cell_carries_the_probed_value_cached_provenance_and_the_failure_reason() {
+    let mut snapshot = snapshot(true);
+    snapshot.public = PublicAddr::Probed {
+        addr: "203.0.113.7".to_string(),
+    };
+    let resolver = NetResolver::from_snapshot(&snapshot);
+    let cell = resolver
+        .resolve(&"net.addr.public".parse().expect("path"))
+        .expect("resolve");
+    assert_eq!(cell.value.as_str(), Some("203.0.113.7"));
+    assert_eq!(
+        cell.facet_value(Facet::DescOrigin).and_then(|v| v.as_str()),
+        Some("probe")
+    );
+    assert_eq!(
+        cell.facet_value(Facet::Status).and_then(|v| v.as_str()),
+        Some("ok")
+    );
+    snapshot.public = PublicAddr::Cached {
+        addr: "203.0.113.7".to_string(),
+        age_s: 12,
+    };
+    let resolver = NetResolver::from_snapshot(&snapshot);
+    let cell = resolver
+        .resolve(&"net.addr.public".parse().expect("path"))
+        .expect("resolve");
+    assert_eq!(
+        cell.facet_value(Facet::DescOrigin).and_then(|v| v.as_str()),
+        Some("cached"),
+        "a cached value is marked in its provenance"
+    );
+    snapshot.public = PublicAddr::Failed("connection refused".to_string());
+    let resolver = NetResolver::from_snapshot(&snapshot);
+    let cell = resolver
+        .resolve(&"net.addr.public".parse().expect("path"))
+        .expect("resolve");
+    assert!(cell.value.is_null());
+    assert_eq!(
+        cell.facet_value(Facet::Status).and_then(|v| v.as_str()),
+        Some("probe-failed")
+    );
+    assert!(
+        cell.facet_value(Facet::Desc)
+            .and_then(|v| v.as_str())
+            .is_some_and(|desc| desc.contains("connection refused"))
     );
 }

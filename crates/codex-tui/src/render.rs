@@ -352,6 +352,15 @@ impl App {
                     for row in self.prompt.popup_rows() {
                         lines.push(Line::from(Span::styled(row, style_muted)));
                     }
+                    if self.prompt.popup_open
+                        && let Some(evidence) = &self.prompt.popup_evidence
+                        && !evidence.is_empty()
+                    {
+                        lines.push(Line::from(Span::styled(
+                            format!("  {evidence}"),
+                            style_muted,
+                        )));
+                    }
                     lines
                 }
                 _ => self

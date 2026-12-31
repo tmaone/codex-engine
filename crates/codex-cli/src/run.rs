@@ -39,6 +39,7 @@ type Plans = Rc<RefCell<Vec<String>>>;
 
 struct CliHost {
     dry_run: bool,
+    grant: bool,
     stdout_cap: usize,
     stderr_cap: usize,
     plans: Plans,
@@ -46,9 +47,10 @@ struct CliHost {
 }
 
 impl CliHost {
-    fn new(dry_run: bool, plans: Plans) -> Self {
+    fn new(dry_run: bool, grant: bool, plans: Plans) -> Self {
         Self {
             dry_run,
+            grant,
             stdout_cap: STDOUT_CAP,
             stderr_cap: STDERR_CAP,
             plans,
@@ -60,6 +62,7 @@ impl CliHost {
     fn with_limits(dry_run: bool, stdout_cap: usize, stderr_cap: usize, plans: Plans) -> Self {
         Self {
             dry_run,
+            grant: !dry_run,
             stdout_cap,
             stderr_cap,
             plans,
@@ -487,9 +490,26 @@ impl Host for CliHost {
         }
     }
 
-    /// T170: the write grant — a dry-run host is read-only, so `intent.run` is refused.
+    /// T170/T184: the write grant — a dry-run host is read-only and an eval/run without
+    /// `--grant` has no grant either, so `intent.run` is refused with the typed grant error.
     fn write_grant(&self) -> bool {
-        !self.dry_run
+        self.grant && !self.dry_run
+    }
+
+    /// T184: the graph-read builtin `get(cell)` — read one cell through the host's graph.
+    /// An absent cell is `Ok(None)` (the typed absence); a decode failure is `E_VALIDATION`.
+    fn read_cell(&mut self, path: &str) -> Result<Option<DataValue>, EvalError> {
+        let graph = crate::host_graph();
+        match graph.resolve_str(path) {
+            Ok(cell) => Ok(Some(cell.value.clone())),
+            Err(error) => match error.to_payload().code {
+                ErrorCode::NotFound => Ok(None),
+                code => Err(EvalError::new(
+                    EvalErrorCode::from_wire(code),
+                    error.to_payload().message,
+                )),
+            },
+        }
     }
 
     /// T170: the §8 / §15 intent verbs from a program (`intent.plan`, `intent.run`,
@@ -514,7 +534,13 @@ impl Host for CliHost {
                     ));
                 }
                 let graph = crate::host_graph();
-                engine.run(&call.arg, &graph)
+                // the host's grant is the write grant for on-demand runner steps (T184): with
+                // `--grant` the run passes it on, without it the engine refuses typed
+                let options = codex_intent::RunOptions {
+                    allow_runners: self.grant && !self.dry_run,
+                    dry_run: self.dry_run,
+                };
+                engine.run_with(&call.arg, &graph, options)
             }
             "verify" => engine.verify(&call.arg),
             other => {
@@ -650,8 +676,19 @@ pub(crate) fn run_script(
     json: bool,
     dry_run: bool,
 ) -> Result<String, CodexError> {
+    run_script_grant(script, args, json, dry_run, false)
+}
+
+/// As [`run_script`], with the write grant (`--grant`).
+pub(crate) fn run_script_grant(
+    script: &str,
+    args: &[String],
+    json: bool,
+    dry_run: bool,
+    grant: bool,
+) -> Result<String, CodexError> {
     let source = read_script(script)?;
-    evaluate_source(&source, args, json, dry_run)
+    evaluate_source_grant(&source, args, json, dry_run, grant)
 }
 
 /// Run a verb-sequence job body (R23/T171): each verb is a codex-lang statement; the sequence is
@@ -668,11 +705,23 @@ pub(crate) fn evaluate_source(
     json: bool,
     dry_run: bool,
 ) -> Result<String, CodexError> {
+    evaluate_source_grant(source, args, json, dry_run, false)
+}
+
+/// As [`evaluate_source`], with the write grant: `grant` lets `intent.run` execute through the
+/// gate (the eval `--grant` flag, T184); without it the host is read-only for intent runs.
+pub(crate) fn evaluate_source_grant(
+    source: &str,
+    args: &[String],
+    json: bool,
+    dry_run: bool,
+    grant: bool,
+) -> Result<String, CodexError> {
     let program = parse(source)?;
     let plans: Plans = Rc::new(RefCell::new(Vec::new()));
     let mut ctx = Ctx::new();
     ctx.set_source(source);
-    ctx.set_host(Box::new(CliHost::new(dry_run, Rc::clone(&plans))));
+    ctx.set_host(Box::new(CliHost::new(dry_run, grant, Rc::clone(&plans))));
     // T174: the language's env read — the bare ALL_CAPS literal (`HOME`, SR-06) resolves through
     // the flat `env.<NAME>` binding, and `env.NAME` reads the same value through the `env` map.
     // `PATH` is the list split on `:` (§10), everything else is a Str.

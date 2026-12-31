@@ -114,6 +114,7 @@ fn run_inner(mut app: App, mut live: Option<Live>) -> Result<(), String> {
                         live.post_command(&mut app);
                         live.pump_host(&mut app);
                         live.refresh(&mut app);
+                        live.refresh_slots(&mut app);
                     }
                 }
                 Ok(Event::Resize(_, _)) => app.dirty = true,

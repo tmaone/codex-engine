@@ -296,7 +296,8 @@ fn main() -> ExitCode {
             file,
             args,
             json,
-        } => eval_cmd::run_eval(expr, file, args, json),
+            grant,
+        } => eval_cmd::run_eval(expr, file, args, json, grant),
         Command::Script { script, args, json } => eval_cmd::run_script_cmd(&script, &args, json),
         Command::Get { cell, json, pretty } => {
             // the pretty text chain stays on the env renderer; `--json` reads the graph's

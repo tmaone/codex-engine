@@ -688,6 +688,22 @@ impl App {
             return effects;
         }
         let host = self.host_focus();
+        // the slot UI owns its navigation keys while the prompt pane has focus (§14.5):
+        // Tab accepts the ghost or cycles the popup, arrows move the highlight, Esc steps back
+        // (never the global next-pane binding)
+        if !host
+            && self.workspace.focus_kind() == PaneKind::Prompt
+            && !key.mods.ctrl
+            && !key.mods.alt
+            && (matches!(key.code, Code::Tab | Code::BackTab | Code::Up | Code::Down)
+                || (key.code == Code::Esc
+                    && (self.prompt.popup_open || self.prompt.ghost.is_some())))
+        {
+            if let Some(effect) = self.handle_prompt_key(key) {
+                effects.push(effect);
+            }
+            return effects;
+        }
         // Ctrl+C at the prompt leaves the workspace cleanly (the journal footer is written on
         // quit); in a host pane it is the interrupt that always reaches the program (R47)
         if crate::keys::is_interrupt(key) && !host {
@@ -813,6 +829,23 @@ impl App {
             }
             Code::Tab => {
                 self.prompt.tab();
+                None
+            }
+            Code::BackTab => {
+                self.prompt.move_highlight(false);
+                None
+            }
+            Code::Up => {
+                self.prompt.move_highlight(false);
+                None
+            }
+            Code::Down => {
+                self.prompt.move_highlight(true);
+                None
+            }
+            Code::Char(' ') if key.mods.ctrl => {
+                // Ctrl+Space reopens the popup for the current candidates
+                self.prompt.reopen();
                 None
             }
             Code::Right => {

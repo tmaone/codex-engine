@@ -73,4 +73,42 @@ Executor: **development** session (sequential, `main`); persona per `AGENTS.md`.
 
 ## ACK
 
+ACK — ORD-180 (T184) taken: `crates/codex-lang/src/{host.rs, eval.rs, stdlib.rs}`;
+`crates/codex-cli/src/{run.rs, cli.rs, main.rs, eval_cmd.rs}`; `crates/codex-tui/src/{prompt.rs,
+app.rs, render.rs, live.rs, interactive.rs}`; `crates/codex-net/src/{public.rs, lib.rs}` +
+`crates/codex-net/tests/net.rs`; `crates/codex-cli/tests/convergence_d.rs`;
+`plans/CONVERGENCE-D-RESULTS.md`; record D327; `tests/CONVERGENCE-D-EXIT.md`; NEXT-STEPS.
+
 ## RESULT
+
+Delivered on `main`; `tests/CONVERGENCE-D-EXIT.md`; `docs/implementation/plans/CONVERGENCE-D-RESULTS.md`;
+record D327; NEXT-STEPS entry added.
+
+- **Intent verbs + grant** — `codex eval` (and `-f`/stdin) builds its host without the write
+  grant by default; `--grant` grants it. `intent.run` without the grant is the typed
+  `E_VALIDATION` grant error; with `--grant`, `Engine::run_with` gets `allow_runners: true` and
+  the plan executes through the gate (move executed + verified). `intent.plan` registers the
+  `intent.<id>` cell (T170 `IntentResolver`), facets `@goal`/`@plan`/`@status` resolve via
+  `codex graph get … --json`.
+- **`get(cell)`** — new stdlib builtin (`Host::read_cell`, `Ctx::read_cell`,
+  `CliHost::read_cell` over `Graph::resolve_str`): value, `null` typed absence, typed `E_*`;
+  shared by eval, `eval -f` and script.
+- **TUI slot UI** — graph-backed candidates (`Live::refresh_slots`: `bin` children `installed`,
+  directory children `from cell`, ≤ 5); ghost (Enter never accepts it — journal prompt record is
+  the typed text), popup with kind/source/evidence line and `n/5` counter; keys `Up`/`Down`/
+  `Tab`/`BackTab`/`Ctrl+Space`/`Esc`/`Right`/`Ctrl+E`; prompt-pane navigation keys take
+  precedence over next-pane; `Prompt::type_char` ghost-consumption fix and counter reset; harness
+  `{down}`/`{up}`/`{tab}`/`{enter}`/`{esc}`/`{ctrl-space}`/`{ctrl-e}` tokens.
+- **`net.addr.public`** — `codex-net/src/public.rs`: opt-in (`[net] public_probe = true` or
+  `CODEX_NET_PUBLIC_PROBE=1`), plain-HTTP probe to `CODEX_NET_PUBLIC_PROBE_URL`, cache
+  `<state>/net/public_addr.json` with TTL (default 300 s), provenance in `@desc_origin`
+  (`probe`/`cached`), failure null + reason (`@status probe-failed`), off → no socket; cell and
+  `net.probe` updated.
+- **Intent facets** — already from T170 (`Facet::Goal`/`Facet::Plan`); proto completeness test
+  green, no proto change needed; re-verified via the graph facet dispatch.
+- Tests: `crates/codex-cli/tests/convergence_d.rs` (4) and two new `crates/codex-net/tests/net.rs`
+  tests.
+- `cargo fmt --all -- --check` clean; `cargo clippy --workspace --all-targets -- -D warnings`
+  clean; `cargo test --workspace --no-fail-fast` **1240 passed, 0 failed**; docs built.
+- Carried: TUI flag/value slot candidates from `@switches`; TLS for the public probe.
+

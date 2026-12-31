@@ -193,6 +193,20 @@ impl Ctx {
             .map(|host| host.write_grant())
             .unwrap_or(false)
     }
+
+    /// Read a graph cell through the host (`get(cell)`, T184).
+    pub(crate) fn read_cell(
+        &mut self,
+        path: &str,
+    ) -> Result<Option<codex_proto::DataValue>, EvalError> {
+        match self.host.as_mut() {
+            Some(host) => host.read_cell(path),
+            None => Err(EvalError::new(
+                crate::value::EvalErrorCode::Validation,
+                "graph reads are not available in this host",
+            )),
+        }
+    }
 }
 
 impl fmt::Debug for Ctx {
