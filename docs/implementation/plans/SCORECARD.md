@@ -144,7 +144,7 @@ practice → close.
 | ORD-180 | convergence D: `codex-lang` intent verbs + graph-read builtin, slot UI (ghost/popup, Enter-never), `net.addr.public` probe, `intent.<id>` facets | **done** `783f0d4` |
 | ORD-181 | convergence E: `dev.files` root, `dev.lsp.installed`, `os_dev_baseline`, `pkg.search.<term>`, `@resolved` providers, env-card probing, `bin.<cmd>.env` cells | **done** `8c02dbf` |
 | ORD-182 | M3.5 part 1 — the model domain, CPU half (roster, profiles, bindings, tuner, folder) | **done** `1cc143c` |
-| ORD-183 | M9.1 part A — iroh relayed path + join across hosts, libp2p federation, roster gossip, node key, `node.<alias>` domains | **done** `5b7f6a2` |
+| ORD-183 | M9.1 part A — iroh relayed path + join across hosts, libp2p federation, roster gossip, node key, `node.<alias>` domains | **done** `fee0c40` |
 | ORD-184 | M9.1 part B — workspace shares + mirrors, live mounts, model serving + quotas, M9 exit + benches | running |
 | ORD-185 | release packaging — version + CHANGELOG, Homebrew formula, Linux bundle, install.sh, release dry-run | queued |
 | ORD-179 (T145) | M3 evaluation + the three measured gates | **gated** — extraction `cards-full` 3,049 / 3,539 (ETA ~16 h) + GPU lease free; order written |
