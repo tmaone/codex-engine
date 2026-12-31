@@ -28,7 +28,7 @@ local-first, one daemon per machine, no coordinator; deterministic where it can 
 |---|---|---|---|---|
 | 1 | Is the graph addressable, and cold within budget? | M0 | `codex graph get env.PATH --json`; cold start ≤ 80 ms (Annex I) | **met** — 58.7 ms median on macOS arm64, CI leg on Linux |
 | 2 | Is a change safe and reversible? | M1 | INV1–INV6, INV10; gate, snapshots, history, rollback | **met** |
-| 3 | Is it discoverable when the name is unknown? | M2, M3 | lexical + fuzzy gates (M2); hybrid vs BM25 margin, p50 ≤ 90 ms, idle RSS ≤ 60 MB (M3) | M2 **met**; M3 **partial** — sidecar ✓ (T143), hybrid running (T144), the three measured gates gated (T145) |
+| 3 | Is it discoverable when the name is unknown? | M2, M3 | lexical + fuzzy gates (M2); hybrid vs BM25 margin, p50 ≤ 90 ms, idle RSS ≤ 60 MB (M3) | M2 **met**; M3 **partial** — sidecar ✓ (T143), hybrid recall + router ✓ (T144), the three measured gates gated (T145) |
 | 4 | Can an agent drive it? | M4 | MCP stdio bridge, grants, audit, confirm tokens | **met** |
 | 5 | Does it cover the machine? | M5, M5.5–M5.9, M6, M6.5, M6.7, M7.0, M7.5, M8.0, M8.5 | shells, packages, toolchains, dev, containers, contracts | **met with carried items** (see §6) |
 | 6 | Does it run as a workspace? | M5.5, M5.5b, M5.7, M5.9 | TUI: panes, bars, journal, planes, glyphs, 25 themes | **built, live wiring queued** (ORD-177/178) |
@@ -51,8 +51,8 @@ M6.5, M6.7, M7.0, M7.5, M8.0, M8.5, M9.0 (A–D).
 **Open (2):**
 
 - **M3 — semantic tier:** T142 `codex-models` ✓ · T143 sidecar ✓ (ORD-173) · T144 hybrid recall +
-  router (ORD-174, running) · T145 evaluation + the three measured gates (gated on extraction
-  done and the GPU lease free) · T146 exit doc.
+  router ✓ (ORD-174) · T145 evaluation + the three measured gates (gated on extraction done and
+  the GPU lease free) · T146 exit doc.
 - **M3.5 — the model domain:** tasks A–H in `M3.5-DoR.md`; not ordered until M3 is in.
 
 The per-order status lives in `dispatch/INDEX.md`; the per-milestone acceptance evidence in
@@ -61,18 +61,18 @@ The per-order status lives in `dispatch/INDEX.md`; the per-milestone acceptance 
 ## 5. Measured numbers
 
 <!-- scorecard:begin -->
-*Refreshed by `python3 tools/docs/scorecard.py` on 2026-12-31 — HEAD `7ba44d0 fix(ci): release.yml was invalid YAML since T173 (a colon-space in a step name) — the release workflow failed at startup on every push; quote the name` (2026-12-31, tree dirty).*
+*Refreshed by `python3 tools/docs/scorecard.py` on 2026-12-31 — HEAD `06c0781 feat(index): hybrid recall — RRF k=60 over lexical+dense with provenance, the query-class router, graph recall --mode auto|lexical|hybrid|semantic, degraded: semantic on any dense failure (T144)` (2026-12-31, tree dirty).*
 
 | measure | value |
 |---|---|
 | specification | v3.14 — consolidated from v3.13, SR-11, SR-12, SR-13, SR-14, SR-15 and SR-16 |
 | chapters · section chunks | 37 · 507 |
-| records | 888 (dec 308, nfr 93, q 118, req 353, sr 16) |
+| records | 889 (dec 309, nfr 93, q 118, req 353, sr 16) |
 | open records | 97 decisions · 106 questions (tracked, mostly forward-looking) |
 | crates | 26 (codex-cli, codex-contract, codex-cron, codex-dev, codex-elevated, codex-formats, codex-fuzz, codex-graph, codex-ground, codex-index, codex-intent, codex-jobs, codex-journal, codex-lang, codex-mcp, codex-models, codex-net, codex-netnode, codex-pkg, codex-proto, codex-redact, codex-secrets, codex-slots, codex-toolchain, codex-tui, codex-write) |
 | Rust lines (crates/) | 174,606 |
 | test functions | 1212 `#[test]`/`#[tokio::test]` attributes, 0 ignored (last verified full run: see the newest RESULTS sign-off) |
-| orders | 88 delivered (RESULT present) · 4 open (175, 176, 177, 178) |
+| orders | 89 delivered (RESULT present) · 3 open (176, 177, 178) |
 | carried items | 51 bullets across 14 results docs (the deferred ledger) |
 <!-- scorecard:end -->
 
@@ -112,8 +112,9 @@ The families, with where they are being closed:
 
 | step | what | gate |
 |---|---|---|
-| ORD-174 | M3 T144 hybrid recall + router | running |
-| ORD-175 → ORD-178 | convergence C, daemon arbiter, TUI wiring A/B | queued, CPU-only |
+| ORD-174 | M3 T144 hybrid recall + router | **done** `06c0781` |
+| ORD-175 | convergence C | running |
+| ORD-176 → ORD-178 | daemon arbiter, TUI wiring A/B | queued, CPU-only |
 | T145, T146 | M3 evaluation + exit | extraction `cards-full` done (2,982 / 3,539 at 2026-12-31 09:12, ETA ~20 h) + GPU lease free |
 | M3.5 A–H | the model domain | after M3; model downloads |
 | convergence pass | the carried ledger → orders / non-goals / amendments | after M3.5 |

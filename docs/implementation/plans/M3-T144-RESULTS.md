@@ -33,3 +33,7 @@ paths) both lists overlap and fused `hybrid` rows appear. T143's `data/cards` si
 ids (`<family>/<snapshot>/<name>`), so against today's node index the dense rows do not resolve
 except where a card id is a cell path — a node-unit sidecar (units = indexed nodes) is the T145
 rebuild, recorded as the open gap.
+
+**Sign-off (2026-12-31).** Verified by the researcher: fmt clean, clippy `-D warnings` clean,
+`cargo test --workspace --no-fail-fast` **1212 passed / 0 failed** (1199 + 13 net), exit doc rows
+1–8 PASS. Commit `06c0781`. Closed; next is ORD-175 (convergence C).
