@@ -52,3 +52,32 @@ system edits in tests.
 Executor: **development** session (sequential, `main`); persona per `AGENTS.md`.
 
 ## ACK
+
+## RESULT
+
+Delivered on `main`; `tests/RELEASE-HARDENING-EXIT.md`; record D307.
+
+- **Cold start**: `codex get env.PATH` **58.7 ms median** / 60.8 ms p95 (was 292 ms) on macOS 27.3.1
+  arm64, release binary, 20 runs; `--version` 9.2 ms, `--help` 9.1 ms. The cost was
+  `NetResolver::new()` eagerly running `NetSnapshot::collect()` (289 ms of subprocess probes on
+  every CLI start); the resolver is now lazy (`OnceLock`, collected on the first `net.*` resolve).
+  `benches/startup_bench.py` + `benches/RELEASE.md`; `CODEX_STARTUP_TIMING=1` breakdown. Linux:
+  measured by the CI `gates` job on ubuntu-24.04 (no Linux VM reachable; VMs stay stopped).
+- **Release**: `release.yml` gains a `gates` job (fmt, clippy `-D warnings`, workspace tests,
+  release build, `codex --version` == Cargo.toml version, cold-start bench) that the draft-release
+  job `needs`; 4-target build matrix unchanged (tarball + sha256 + artifact upload). `install.sh`
+  added (latest or given tag, sha256 verified, installs to `~/.local/bin`). `codex --version` →
+  `codex 0.0.1`.
+- **Fuzzers**: `crates/codex-fuzz` — 5 seeded, 1,500-case, 5 s-capped targets (DRISL, protocol
+  message + framed stream, shell rc POSIX/zsh/bash/fish, json/toml/nix config adapters, path
+  parse): all pass, no panic payload found. No plist parser and no NMR decoder exist at this
+  commit (noted in the exit doc).
+- **Docs**: `site/index.html` status table + one-line surface list (intent, toolchain, dev,
+  network, TUI, models, routines, …) + install line; README status section.
+- **S1 darwin**: `brew)` owner branch added to `in_vm_provision_langs.sh`;
+  `harvest/vm/provision_langs_darwin.sh` ran the normalized list on this host: 53 present / 35
+  absent (88 rows) in `data/vm/langprov/darwin/out/meta/dev_langs.tsv` (git-ignored); side-sprint
+  S1 row marked done; VMs untouched.
+- `cargo fmt --all -- --check` clean; `cargo clippy --workspace --all-targets -- -D warnings`
+  clean; `cargo test --workspace --no-fail-fast` **1157 passed, 0 failed** (prior 1152 + 5 fuzz).
+- Commit on `main`; push blocked by the approval guard.

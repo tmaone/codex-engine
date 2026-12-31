@@ -25,6 +25,7 @@ pub use parse::{
 
 use std::collections::BTreeMap;
 use std::process::Command;
+use std::sync::OnceLock;
 
 use codex_graph::Resolver;
 use codex_proto::{
@@ -162,21 +163,42 @@ pub fn is_root() -> bool {
 }
 
 /// The `net` domain resolver: cells built from a snapshot.
-#[derive(Debug, Clone)]
+///
+/// The live snapshot spawns `hostname`, `ifconfig`, `netstat`, `scutil` (and more), ~290 ms on
+/// macOS (T173) — so `new()` does nothing and the snapshot is collected on the first `net.*`
+/// resolve (`cells()`), keeping a cold `codex get env.PATH` off the network probes.
+#[derive(Debug)]
 pub struct NetResolver {
-    cells: BTreeMap<String, Cell>,
+    cells: OnceLock<BTreeMap<String, Cell>>,
 }
 
 impl NetResolver {
-    /// Build the resolver from the live host.
+    /// Build the resolver without touching the host: the snapshot is collected lazily on the
+    /// first `net.*` resolve.
     pub fn new() -> Self {
-        Self::from_snapshot(&NetSnapshot::collect())
+        Self {
+            cells: OnceLock::new(),
+        }
     }
 
-    /// Build the resolver from a snapshot (hermetic tests).
+    /// Build the resolver from a snapshot (hermetic tests and eager callers).
     pub fn from_snapshot(snapshot: &NetSnapshot) -> Self {
-        let mut cells = BTreeMap::new();
+        let resolver = Self::new();
+        let _ = resolver.cells.set(build_cells(snapshot));
+        resolver
+    }
 
+    /// The cells, built from the live host lazily on first use.
+    fn cells(&self) -> &BTreeMap<String, Cell> {
+        self.cells
+            .get_or_init(|| build_cells(&NetSnapshot::collect()))
+    }
+}
+
+fn build_cells(snapshot: &NetSnapshot) -> BTreeMap<String, Cell> {
+    let snapshot = snapshot.clone();
+    let mut cells = BTreeMap::new();
+    {
         fn insert_cell(
             cells: &mut BTreeMap<String, Cell>,
             key: &str,
@@ -496,23 +518,25 @@ impl NetResolver {
             json!({"enabled": false}),
             "probe (opt-in, disabled)",
         );
-
-        Self { cells }
     }
+    cells
+}
 
-    fn keys(path: &CellPath) -> Option<Vec<String>> {
-        let mut keys = Vec::new();
-        for segment in &path.segments {
-            match &segment.kind {
-                SegmentKind::Key(name) => keys.push(name.clone()),
-                _ => return None,
-            }
+/// The key segments of a `net.*` path (`None` when a segment is an index/optional, not a key).
+fn keys(path: &CellPath) -> Option<Vec<String>> {
+    let mut keys = Vec::new();
+    for segment in &path.segments {
+        match &segment.kind {
+            SegmentKind::Key(name) => keys.push(name.clone()),
+            _ => return None,
         }
-        Some(keys)
     }
+    Some(keys)
+}
 
+impl NetResolver {
     fn lookup(&self, key: &str) -> Option<&Cell> {
-        self.cells.get(key)
+        self.cells().get(key)
     }
 
     fn rewrite(cell: &Cell, path: &CellPath) -> Cell {
@@ -534,7 +558,7 @@ impl Resolver for NetResolver {
     }
 
     fn resolve(&self, path: &CellPath) -> Result<Cell, CodexError> {
-        let Some(keys) = Self::keys(path) else {
+        let Some(keys) = keys(path) else {
             return Err(CodexError::Coded(ErrorPayload::new(
                 ErrorCode::Validation,
                 "net paths use key segments only",
@@ -545,7 +569,7 @@ impl Resolver for NetResolver {
                 path.clone(),
                 CellKind::Directory,
                 DataValue::from_json(json!(
-                    self.cells
+                    self.cells()
                         .keys()
                         .filter(|key| !key.contains('.'))
                         .collect::<Vec<_>>()
@@ -564,7 +588,7 @@ impl Resolver for NetResolver {
                     return Ok(Cell::new_absent(path.clone()));
                 }
                 let mut candidates: Vec<String> = self
-                    .cells
+                    .cells()
                     .keys()
                     .filter(|k| {
                         let prefix = format!("{key}.");
@@ -582,14 +606,14 @@ impl Resolver for NetResolver {
     }
 
     fn children(&self, path: &CellPath) -> Result<Vec<Cell>, CodexError> {
-        let keys = Self::keys(path).unwrap_or_default();
+        let keys = keys(path).unwrap_or_default();
         let prefix = if keys.is_empty() {
             String::new()
         } else {
             format!("{}.", keys.join("."))
         };
         let mut children = Vec::new();
-        for (key, cell) in &self.cells {
+        for (key, cell) in self.cells() {
             let Some(rest) = key.strip_prefix(&prefix) else {
                 continue;
             };

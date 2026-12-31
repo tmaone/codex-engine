@@ -1,0 +1,32 @@
+== lang provision start 2026-12-31T04:25:18Z owner=brew
+$ brew install rust go node pnpm python
+--- step 1
+Warning: rust 1.101.0_1 is already installed and up-to-date.
+To reinstall 1.101.0_1, run:
+  brew reinstall rust
+Warning: go 1.27.5 is already installed and up-to-date.
+To reinstall 1.27.5, run:
+  brew reinstall go
+Warning: node 26.15.1_3 is already installed and up-to-date.
+To reinstall 26.15.1_3, run:
+  brew reinstall node
+Warning: pnpm 12.31.0 is already installed and up-to-date.
+To reinstall 12.31.0, run:
+  brew reinstall pnpm
+Warning: python@3.15 3.15.3 is already installed and up-to-date.
+To reinstall 3.15.3, run:
+  brew reinstall python@3.15
+rc=0
+-- ONLY_REQUIRED=1: optional language batch skipped
+-- post: command -v npm >/dev/null 2>&1 && npm install -g pnpm typescript typescript-language-server pyright eslint prettier
+$ sh -c command -v npm >/dev/null 2>&1 && npm install -g pnpm typescript typescript-language-server pyright eslint prettier
+--- step 2
+npm error code EEXIST
+npm error path /opt/homebrew/bin/pn
+npm error EEXIST: file already exists
+npm error File exists: /opt/homebrew/bin/pn
+npm error Remove the existing file and try again, or run npm
+npm error with --force to overwrite files recklessly.
+npm error A complete log of this run can be found in: /Users/mds/.hermes/cache/npm/_logs/2026-12-31T04_25_19_943Z-debug-0.log
+rc=1
+== lang provision done: 53 present / 35 absent

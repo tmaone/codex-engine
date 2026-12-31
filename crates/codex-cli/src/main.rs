@@ -67,26 +67,81 @@ use crate::cli::{AgentsCommand, Cli, Command, FnCommand, IndexCommand, SwitchesC
 /// The host graph plus the compiled-seed domains (`type`, `seed`), mounted alongside the
 /// registered domains so `codex get 'type."x.ts"'` and `seed.version` use the existing get path.
 fn host_graph() -> codex_graph::Graph {
-    let mut graph = codex_graph::Graph::host();
-    graph.mount(Box::new(codex_ground::TypeResolver::new()));
-    graph.mount(Box::new(codex_ground::SeedResolver::new()));
-    graph.mount(Box::new(codex_pkg::PkgResolver::new()));
-    graph.mount(Box::new(codex_pkg::CapabilityResolver::new()));
-    graph.mount(Box::new(codex_jobs::JobResolver::new(
-        codex_jobs::JobStore::new(codex_jobs::config_home()),
-    )));
-    graph.mount(Box::new(codex_net::NetResolver::new()));
-    graph.mount(Box::new(codex_intent::IntentResolver::new(
-        codex_intent::IntentStore::from_env(),
-    )));
-    graph.mount(Box::new(codex_toolchain::ToolchainResolver::from_env()));
-    graph.mount(Box::new(codex_toolchain::ToolResolver::from_env()));
-    graph.mount(Box::new(codex_dev::DevResolver::from_env()));
-    graph.mount(Box::new(codex_dev::ContainerResolver::from_env()));
-    graph.mount(Box::new(codex_graph::ProviderResolver::from_env()));
-    graph.mount(Box::new(codex_graph::NodeResolver::new(Box::new(
-        codex_netnode::RemoteBackend::from_env(),
-    ))));
+    // T173: `CODEX_STARTUP_TIMING=1` prints where a cold `codex get` spends its time (stderr).
+    let timing = std::env::var_os("CODEX_STARTUP_TIMING").is_some();
+    macro_rules! timed {
+        ($label:expr, $body:expr) => {{
+            let started = std::time::Instant::now();
+            let value = $body;
+            if timing {
+                eprintln!(
+                    "startup: {:>28} {:>6.1} ms",
+                    $label,
+                    started.elapsed().as_secs_f64() * 1000.0
+                );
+            }
+            value
+        }};
+    }
+    let mut graph = timed!("Graph::host", codex_graph::Graph::host());
+    timed!(
+        "TypeResolver",
+        graph.mount(Box::new(codex_ground::TypeResolver::new()))
+    );
+    timed!(
+        "SeedResolver",
+        graph.mount(Box::new(codex_ground::SeedResolver::new()))
+    );
+    timed!(
+        "PkgResolver",
+        graph.mount(Box::new(codex_pkg::PkgResolver::new()))
+    );
+    timed!(
+        "CapabilityResolver",
+        graph.mount(Box::new(codex_pkg::CapabilityResolver::new()))
+    );
+    timed!(
+        "JobResolver",
+        graph.mount(Box::new(codex_jobs::JobResolver::new(
+            codex_jobs::JobStore::new(codex_jobs::config_home()),
+        )))
+    );
+    timed!(
+        "NetResolver",
+        graph.mount(Box::new(codex_net::NetResolver::new()))
+    );
+    timed!(
+        "IntentResolver",
+        graph.mount(Box::new(codex_intent::IntentResolver::new(
+            codex_intent::IntentStore::from_env(),
+        )))
+    );
+    timed!(
+        "ToolchainResolver",
+        graph.mount(Box::new(codex_toolchain::ToolchainResolver::from_env()))
+    );
+    timed!(
+        "ToolResolver",
+        graph.mount(Box::new(codex_toolchain::ToolResolver::from_env()))
+    );
+    timed!(
+        "DevResolver",
+        graph.mount(Box::new(codex_dev::DevResolver::from_env()))
+    );
+    timed!(
+        "ContainerResolver",
+        graph.mount(Box::new(codex_dev::ContainerResolver::from_env()))
+    );
+    timed!(
+        "ProviderResolver",
+        graph.mount(Box::new(codex_graph::ProviderResolver::from_env()))
+    );
+    timed!(
+        "NodeResolver",
+        graph.mount(Box::new(codex_graph::NodeResolver::new(Box::new(
+            codex_netnode::RemoteBackend::from_env(),
+        ))))
+    );
     graph
 }
 

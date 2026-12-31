@@ -75,7 +75,10 @@
   <h2><span>02</span> Works today</h2>
   <p class="dim">Milestones M0 (addressable core) and M1 (write path) are closed and signed off.
   Build from source (Rust 1.101):</p>
-<pre><code>cargo build --release -p codex-cli
+<pre><code><span class="c"># from a GitHub release (verifies the sha256, installs to ~/.local/bin)</span>
+sh install.sh
+<span class="c"># or build from source (Rust 1.101)</span>
+cargo build --release -p codex-cli
 ./target/release/codex --help</code></pre>
 <pre><code><span class="c"># read the graph</span>
 codex get env.PATH --json
@@ -96,15 +99,34 @@ codex rollback 'shell.fish.config.paths'</code></pre>
     <thead><tr><th>Milestone</th><th>What</th><th>State</th></tr></thead>
     <tbody>
       <tr><td>M0</td><td>Addressable core — <code>codex get</code>, <code>codex tree</code>, graph resolvers</td><td class="ok">done</td></tr>
-      <tr><td>M1</td><td>Write path — gate, committer, snapshots, history, rollback, CLI <code>set</code>/<code>rollback</code></td><td class="ok">done</td></tr>
-      <tr><td>M1.5</td><td>Language core — <code>codex-lang</code> parser, evaluator, functions as nodes, <code>codex run</code></td><td class="wip">in progress</td></tr>
-      <tr><td>M2</td><td>Discovery — lexical + fuzzy <code>recall</code>, redaction</td><td class="todo">planned</td></tr>
-      <tr><td>M4</td><td>Agent surface — MCP server, grants, audit</td><td class="todo">planned</td></tr>
-      <tr><td>M5</td><td>Machine coverage — zsh/bash adapters, package managers, TUI</td><td class="todo">planned</td></tr>
-      <tr><td>M6</td><td>Routines, seed, polish</td><td class="todo">planned</td></tr>
+      <tr><td>M1</td><td>Write path — gate, committer, snapshots, history, rollback, <code>set</code>/<code>rollback</code></td><td class="ok">done</td></tr>
+      <tr><td>M1.5</td><td>Language core — <code>codex-lang</code> parser, evaluator, functions as nodes, <code>codex run</code></td><td class="ok">done</td></tr>
+      <tr><td>M2 / M2.5</td><td>Discovery — lexical + fuzzy <code>recall</code>, redaction, index</td><td class="ok">done</td></tr>
+      <tr><td>M3</td><td>Semantic layer — <code>codex-models</code> (<code>OrtEmbedder</code> on bge-small-en-v1.5, contract hash, leases), sidecar/RRF/router wiring in progress</td><td class="wip">T142 done</td></tr>
+      <tr><td>M4</td><td>Agent surface — MCP server, grants, audit</td><td class="ok">done</td></tr>
+      <tr><td>M5 / M5.5 / M5.7 / M5.9</td><td>Machine coverage — zsh/bash/fish/env adapters, packages, TUI (workspace, journal, planes, 25 themes)</td><td class="ok">done</td></tr>
+      <tr><td>M6 / M6.5 / M6.7</td><td>Routines, jobs, cron, elevated, toolchain grounding, seeds, intent</td><td class="ok">done</td></tr>
+      <tr><td>M7 / M7.5</td><td>Domains — providers, dev (languages, subdomains, files views, containers)</td><td class="ok">done</td></tr>
+      <tr><td>M8.0 / M8.5</td><td>Network — identities, invites, grants, mesh (iroh/libp2p), remote nodes, nix/pkg readers</td><td class="ok">done</td></tr>
+      <tr><td>M9.0</td><td>TUI family, release hardening — cold-start budget, release workflow, fuzzers, docs</td><td class="ok">done</td></tr>
+      <tr><td>Convergence A / B</td><td>Adapters on one write path, ENV surfaces, intent builtins, runners, leases; ensure managers, man macros, licences, content-hash cache, verb jobs</td><td class="ok">done</td></tr>
     </tbody>
   </table>
-  <p class="dim small">The exit criterion is the gate, not the week. Full roadmap: <a href="https://github.com/tmaone/codex-engine/blob/main/README.md">README</a>.</p>
+  <p class="dim small">1,152 workspace tests · cold start (<code>codex get</code>) ≈ 59 ms median on macOS arm64 · contract
+  hash <code>d4e556f5…</code> for bge-small-en-v1.5. Full roadmap: <a href="https://github.com/tmaone/codex-engine/blob/main/README.md">README</a>.</p>
+  <h3>Surfaces</h3>
+  <ul class="dim small">
+    <li><b>Graph &amp; write gate</b> — <code>codex get</code>/<code>tree</code>/<code>set</code>/<code>rollback</code>: addressable cells, typed plans, atomic commits, snapshots and epoch history.</li>
+    <li><b>Language</b> — <code>codex run</code>: a small typed language with <code>intent.*</code> builtins and functions as nodes.</li>
+    <li><b>Intent</b> — <code>codex intent plan|run|verify</code>: natural-language plans compiled to typed steps, on-demand runners, write-set leases.</li>
+    <li><b>Toolchain</b> — <code>codex toolchain</code>: families, per-tool licences, grounding cards from <code>--help</code>/man, content-hash cache, system probe.</li>
+    <li><b>Dev</b> — <code>codex dev</code>: languages, subdomains with dry-run ensure plans, structural file views, containers.</li>
+    <li><b>Packages</b> — <code>codex pkg</code>: brew/nix catalogues, counter-offers, nix option knowledge (<code>writes[]</code>), installer offer.</li>
+    <li><b>Network</b> — <code>codex net</code> and node remote mounts: composed views, DRISL op protocol, invites and grants.</li>
+    <li><b>TUI</b> — <code>codex tui</code>: workspace, journal, planes view, glyph grammar, 25 themes.</li>
+    <li><b>Models</b> — <code>codex embed</code>: CPU-only ONNX embedder, contract as data (<code>contract_hash</code>), lazy load and idle unload.</li>
+    <li><b>Routines</b> — <code>codex job</code>/<code>cron</code>: jobs.toml (shell or verb-sequence bodies), audit log, vecord.</li>
+  </ul>
 </section>
 
 <section id="docs">

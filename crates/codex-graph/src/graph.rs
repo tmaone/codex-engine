@@ -79,7 +79,17 @@ impl Graph {
     /// The graph of this machine: `env`, `fs`, `bin`, `shell`, `comp` and `ctx` resolved from
     /// the process and the host; every other registered domain mounted absent (R1).
     pub fn host() -> Self {
-        Self::with_host(Host::process())
+        let timing = std::env::var_os("CODEX_STARTUP_TIMING").is_some();
+        let started = std::time::Instant::now();
+        let host = Host::process();
+        if timing {
+            eprintln!(
+                "startup: {:>28} {:>6.1} ms",
+                "Host::process",
+                started.elapsed().as_secs_f64() * 1000.0
+            );
+        }
+        Self::with_host(host)
     }
 
     /// The graph built from an injected [`Host`] snapshot (hermetic tests and a caller holding
@@ -87,20 +97,44 @@ impl Graph {
     /// `host.env.PATH`, `shell`, `comp` and `ctx`; every other registered domain mounted absent
     /// (R1).
     pub fn with_host(host: Host) -> Self {
+        // T173: `CODEX_STARTUP_TIMING=1` prints where the host graph spends its time (stderr).
+        let timing = std::env::var_os("CODEX_STARTUP_TIMING").is_some();
+        let row = |label: &str, started: std::time::Instant| {
+            if timing {
+                eprintln!(
+                    "startup: {:>28} {:>6.1} ms",
+                    label,
+                    started.elapsed().as_secs_f64() * 1000.0
+                );
+            }
+        };
         let mut graph = Self::new();
         let path_var = host.var("PATH").unwrap_or_default().to_string();
         let home = host.home.clone();
+        let started = std::time::Instant::now();
         let env = EnvResolver::from_host(&host);
+        row("EnvResolver", started);
+        let started = std::time::Instant::now();
         let shell = ShellResolver::new(host.clone());
+        row("ShellResolver", started);
+        let started = std::time::Instant::now();
         let comp = CompResolver::from_host(&host);
+        row("CompResolver", started);
+        let started = std::time::Instant::now();
         let ctx = CtxResolver::from_host(&host);
+        row("CtxResolver", started);
+        let started = std::time::Instant::now();
         let switches = SwitchStore::for_host(&host);
+        row("SwitchStore", started);
+        let started = std::time::Instant::now();
         graph.membership = comp.membership().clone();
+        row("membership clone", started);
         graph.home = Some(home.clone());
         graph.ctx_store = Some(ctx.store().clone());
         graph.switch_store = Some(switches.clone());
         graph.mount(Box::new(env));
         graph.mount(Box::new(FsResolver::new(home.clone())));
+        let started = std::time::Instant::now();
         graph.mount(Box::new(
             BinResolver::from_path_var(&path_var)
                 .with_profile_bins(crate::nix::profile_bins_for(
@@ -109,18 +143,24 @@ impl Graph {
                 ))
                 .with_switches(switches),
         ));
+        row("BinResolver", started);
         graph.mount(Box::new(shell));
         graph.mount(Box::new(comp));
         graph.mount(Box::new(ctx));
-        graph.mount(Box::new(crate::nix::SysResolver::from_probe(
-            &crate::nix::NixProbe::from_host(&host),
-        )));
+        let started = std::time::Instant::now();
+        let probe = crate::nix::NixProbe::from_host(&host);
+        row("NixProbe", started);
+        graph.mount(Box::new(crate::nix::SysResolver::from_probe(&probe)));
+        let started = std::time::Instant::now();
         graph.mount(Box::new(crate::nix::ConfigViewResolver::new()));
+        row("ConfigViewResolver", started);
+        let started = std::time::Instant::now();
         for domain in KNOWN_DOMAINS {
             if !PROVIDED_DOMAINS.contains(&domain) {
                 graph.mount_absent(domain);
             }
         }
+        row("mount_absent loop", started);
         graph
     }
 

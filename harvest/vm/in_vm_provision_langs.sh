@@ -54,6 +54,9 @@ pm() {  # pm <pkg...> — install with the family's package manager; returns its
       lang_step emerge -q --noreplace "$@" ;;
     nix)
       lang_step nix-env -iA "$@" ;;
+    brew)
+      # darwin (S1): Homebrew; never auto-update or clean up inside the capture
+      HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1 lang_step brew install "$@" ;;
     *)
       log "-- unknown owner '$OWNER': language packages skipped"
       return 1 ;;

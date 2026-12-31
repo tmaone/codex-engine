@@ -624,3 +624,31 @@ codex tui --planes FILE [--cards DIR]   # opens on the planes view
   tests.
 - Probe: `codex embed [--json] [--tiny] <text>…` (contract hash, dims, state, elapsed ms, norm and
   head per vector; a degraded embed prints `degraded: semantic off — <reason>` and exits 0).
+
+## Status — release hardening (T173, ORD-169)
+
+- **Milestones delivered**: M0 · M1 · M1.5 · M2 · M2.5 · M3 T142 (`codex-models`: CPU-only
+  `OrtEmbedder` on bge-small-en-v1.5, contract hash `d4e556f5…`, lazy load, 5-minute idle unload)
+  · M4 · M5 (M5.5 · M5.7 · M5.9: TUI workspace, journal, planes, 25 themes) · M6 (M6.5 · M6.7)
+  · M7 / M7.5 (providers, dev) · M8.0 / M8.5 (network, pkg/nix) · M9.0 · Convergence A and B.
+  **1,152 workspace tests**; records up to D306.
+- **Cold start (Annex I ≤ 80 ms for `codex get`)**: **58.7 ms median** `codex get env.PATH` on
+  macOS arm64 (was 292 ms — the eager `NetResolver` snapshot spawned `ifconfig`/`netstat`/`scutil`
+  on every CLI start; it is lazy now); `--version` / `--help` 9 ms. Numbers and method:
+  `benches/RELEASE.md`; the bench is `benches/startup_bench.py`; `CODEX_STARTUP_TIMING=1` prints
+  a per-resolver breakdown on stderr. Linux is measured by the `gates` job in
+  `.github/workflows/release.yml` (ubuntu-24.04 runner).
+- **Release build + packaging**: `cargo build --release -p codex-cli`; the `release` workflow on
+  tag `v*` (gates → 4 targets → tarballs + sha256 → draft GitHub Release); `install.sh` downloads,
+  verifies the sha256 and installs to `~/.local/bin`; `codex --version` reads the version from
+  `Cargo.toml`.
+- **Fuzzers**: `crates/codex-fuzz` — seeded, bounded (1,500 cases), time-capped (5 s) targets that
+  run in `cargo test` for DRISL decode, op-protocol message decode + framed stream, shell rc
+  parse (POSIX/zsh/bash/fish), config adapters (json/toml/nix) and path parse; every payload
+  returns a value or a typed error — no panic found.
+- **Docs site**: `site/index.html` status table and the surface list (graph/write gate, language,
+  intent, toolchain, dev, packages, network, TUI, models, routines).
+- **Side-sprint S1 (darwin capture)**: the `brew` owner branch added to
+  `harvest/vm/in_vm_provision_langs.sh`; `harvest/vm/provision_langs_darwin.sh` ran the normalized
+  list on this macOS host (Homebrew/CLT): 53 present / 35 absent in
+  `data/vm/langprov/darwin/out/meta/dev_langs.tsv` (git-ignored).

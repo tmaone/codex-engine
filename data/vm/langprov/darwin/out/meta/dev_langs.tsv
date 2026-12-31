@@ -1,0 +1,88 @@
+c	gcc	/usr/bin/gcc	Apple clang version 21.0.0 (clang-2100.5.3.3)	present
+c	g++	/usr/bin/g++	Apple clang version 21.0.0 (clang-2100.5.3.3)	present
+c	make	/usr/bin/make	GNU Make 3.81	present
+c	cmake	/opt/homebrew/bin/cmake	cmake version 4.5.2	present
+c	ninja	-	-	absent
+cpp	g++	/usr/bin/g++	Apple clang version 21.0.0 (clang-2100.5.3.3)	present
+rust	rustc	/opt/homebrew/bin/rustc	rustc 1.101.0 (4fe83d837 2026-12-22) (Homebrew)	present
+rust	cargo	/opt/homebrew/bin/cargo	cargo 1.101.0 (6b5fa4792 2026-12-16) (Homebrew)	present
+rust	rustup	/opt/homebrew/bin/rustup	rustup 1.29.4 (2026-12-15)	present
+python	python3	/opt/homebrew/bin/python3	Python 3.15.3	present
+python	uv	/opt/homebrew/bin/uv	uv 0.14.0 (Homebrew 2026-12-17 aarch64-apple-darwin)	present
+python	pip	/Users/mds/.hermes/tools/python-3.14.9+20261021-darwin-arm64/bin/pip	pip 26.2.2 from /Users/mds/.hermes/tools/python-3.14.9+20261021-darwin-arm64/lib/python3.14/site-packages/pip (python 3.14)	present
+js	node	/opt/homebrew/bin/node	v26.15.1	present
+js	pnpm	/opt/homebrew/bin/pnpm	12.31.0	present
+js	npm	/opt/homebrew/bin/npm	11.21.3	present
+ts	node	/opt/homebrew/bin/node	v26.15.1	present
+ts	pnpm	/opt/homebrew/bin/pnpm	12.31.0	present
+go	go	/opt/homebrew/bin/go	go version go1.27.5 darwin/arm64	present
+java	javac	/usr/bin/javac	The operation couldn’t be completed. Unable to locate a Java Runtime.	present
+java	java	/usr/bin/java	The operation couldn’t be completed. Unable to locate a Java Runtime.	present
+java	maven	-	-	absent
+java	gradle	-	-	absent
+csharp	dotnet	-	-	absent
+csharp	nuget	-	-	absent
+ruby	ruby	/usr/bin/ruby	ruby 2.6.10p210 (2022-04-12 revision 67958) [universal.arm64e-darwin26]	present
+ruby	bundler	/usr/bin/bundler	Bundler version 1.17.2	present
+ruby	gem	/usr/bin/gem	3.0.3.1	present
+php	php	-	-	absent
+php	composer	-	-	absent
+swift	swiftc	/usr/bin/swiftc	swift-driver version: 1.168.6 Apple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3)	present
+swift	swift	/usr/bin/swift	swift-driver version: 1.168.6 Apple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3)	present
+kotlin	kotlinc	/opt/homebrew/bin/kotlinc	error: invalid argument: --version	present
+kotlin	gradle	-	-	absent
+dart	dart	/opt/homebrew/bin/dart	Dart SDK version: 3.14.5 (stable) (Tue Dec 22 00:00:35 2026 -0800) on "macos_arm64"	present
+dart	pub	-	-	absent
+shell	sh	/bin/sh	sh	present
+shell	bash	/opt/homebrew/bin/bash	GNU bash, version 5.3.20(1)-release (aarch64-apple-darwin27.0.0)	present
+shell	zsh	/bin/zsh	zsh 5.9 (arm64-apple-darwin26.0)	present
+r	R	-	-	absent
+julia	julia	/opt/homebrew/bin/julia	julia version 1.13.5	present
+julia	Pkg	-	-	absent
+elixir	elixir	/opt/homebrew/bin/elixir	Erlang/OTP 29 [erts-17.1.4] [source] [64-bit] [smp:8:8] [ds:8:8:10] [async-threads:1] [jit] [dtrace]	present
+elixir	mix	/opt/homebrew/bin/mix	Erlang/OTP 29 [erts-17.1.4] [source] [64-bit] [smp:8:8] [ds:8:8:10] [async-threads:1] [jit] [dtrace]	present
+elixir	hex	-	-	absent
+erlang	erl	/opt/homebrew/bin/erl	Erlang/OTP 29 [erts-17.1.4] [source] [64-bit] [smp:8:8] [ds:8:8:10] [async-threads:1] [jit] [dtrace]	present
+haskell	ghc	/opt/homebrew/bin/ghc	The Glorious Glasgow Haskell Compilation System, version 9.14.2	present
+haskell	cabal	-	-	absent
+lua	lua	/opt/homebrew/bin/lua	lua: unrecognized option '--version'	present
+lua	luarocks	/opt/homebrew/bin/luarocks	/opt/homebrew/bin/luarocks 3.13.0	present
+zig	zig	/opt/homebrew/bin/zig	info: Usage: zig [command] [options]	present
+perl	perl	/usr/bin/perl		present
+perl	cpanm	-	-	absent
+scala	scala	-	-	absent
+scala	scalac	-	-	absent
+scala	coursier	-	-	absent
+clojure	clojure	/opt/homebrew/bin/clojure	Clojure CLI version 1.12.8.1691	present
+clojure	deps	-	-	absent
+ocaml	ocaml	/opt/homebrew/bin/ocaml	The OCaml toplevel, version 5.5.2	present
+ocaml	opam	-	-	absent
+fortran	gfortran	/opt/homebrew/bin/gfortran	GNU Fortran (Homebrew GCC 16.2.0) 16.2.0	present
+solidity	solc	-	-	absent
+extra	clangd	/usr/bin/clangd	Apple clangd version 21.0.0 (clang-2100.5.3.3)	present
+extra	clang-format	-	-	absent
+extra	clang-tidy	-	-	absent
+extra	rustfmt	/opt/homebrew/bin/rustfmt	rustfmt 1.12.0	present
+extra	rust-analyzer	/opt/homebrew/opt/rustup/bin/rust-analyzer	info: `rust-analyzer` is unavailable for the active toolchain	present
+extra	cargo-clippy	/opt/homebrew/bin/cargo-clippy	clippy 0.1.101	present
+extra	golangci-lint	-	-	absent
+extra	gopls	-	-	absent
+extra	mypy	-	-	absent
+extra	ruff	-	-	absent
+extra	black	-	-	absent
+extra	shfmt	-	-	absent
+extra	eslint	/Users/mds/.hermes/hermes-agent/node_modules/.bin/eslint	v10.16.0	present
+extra	prettier	-	-	absent
+extra	tsc	/Users/mds/.hermes/hermes-agent/node_modules/.bin/tsc	Version 6.0.3	present
+extra	pyright	-	-	absent
+extra	typescript-language-server	-	-	absent
+extra	pnpm	/opt/homebrew/bin/pnpm	12.31.0	present
+extra	mvn	-	-	absent
+extra	gradle	-	-	absent
+extra	bundle	/usr/bin/bundle	Bundler version 1.17.2	present
+extra	gem	/usr/bin/gem	3.0.3.1	present
+extra	ghc-pkg	/opt/homebrew/bin/ghc-pkg	GHC package manager version 9.14.2	present
+extra	cabal	-	-	absent
+extra	opam	-	-	absent
+extra	cpan	/usr/bin/cpan	/usr/bin/cpan version 1.64 calling Getopt::Std::getopts (version 1.13 [paranoid]),	present
+extra	luarocks	/opt/homebrew/bin/luarocks	/opt/homebrew/bin/luarocks 3.13.0	present

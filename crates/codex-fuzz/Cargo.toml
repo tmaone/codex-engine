@@ -1,0 +1,23 @@
+[package]
+name = "codex-fuzz"
+description = "Bounded, seeded, time-capped fuzz targets for the codex-engine parsers and decoders (T173; ORD-169). The targets run inside `cargo test`: every payload must produce a typed error, never a panic."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+keywords.workspace = true
+categories.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+
+[dev-dependencies]
+codex-formats = { version = "0.0.1", path = "../codex-formats" }
+codex-netnode = { version = "0.0.1", path = "../codex-netnode" }
+codex-proto = { version = "0.0.1", path = "../codex-proto" }

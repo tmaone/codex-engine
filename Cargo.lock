@@ -997,6 +997,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "codex-fuzz"
+version = "0.0.1"
+dependencies = [
+ "codex-formats",
+ "codex-netnode",
+ "codex-proto",
+]
+
+[[package]]
 name = "codex-graph"
 version = "0.0.1"
 dependencies = [
