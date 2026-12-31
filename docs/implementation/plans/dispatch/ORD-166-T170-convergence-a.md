@@ -72,7 +72,7 @@ T170 landed; `tests/CONVERGENCE-A-EXIT.md`; record **D0304**.
   `capability.rs` on-demand runner layer (`InstallSpec::is_on_demand`, `ON_DEMAND_RUNNERS`,
   `on_demand_install`, `Capability.chain: Vec<ChainLink { link, available, detail }>` =
   present → on-demand → package-manager → cannot, `why()` names the runner); `plan.rs` ensure
-  step `ensure \`tool\` on demand via <runner> (<pkg>)`; `lease.rs` (`LeaseInfo`, `LeaseBlock`,
+  step `ensure <tool> on demand via <runner> (<pkg>)`; `lease.rs` (`LeaseInfo`, `LeaseBlock`,
   `LEASE_TTL_SECS = 120`, `plan_lease_keys`, `acquire_plan_lease`, `release_lease`,
   `live_leases`, monotonic fencing token, expired leases pruned); `Engine::run` acquires/releases
   the lease, records `lease`, and on collision saves `blocked_by` + `lease` and returns `E_BUSY`;
