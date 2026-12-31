@@ -180,9 +180,23 @@ prose and the structured frames.
   scored on working inside codex (functions, capabilities, mappings, tool calls and typed
   arguments, graph subsets, semantic alignments and correspondences, try-outs, chains routed
   through codex to deliver) plus code/terminal quality against tests and safety invariants;
-  thresholds in `eval/coding/GATE.md`, first measure in M3.5 task E.
+  thresholds in `eval/coding/GATE.md`. **The harness is built (T190, 2026-12-31)** and runs in CI
+  against the scripted stub; the first measure of a real model is M3.5 part 2 (GPU lease).
 - The **Unsloth Dynamic v3.5** candidate measurement (D265) after the GPU lease.
 - The embedding challenger measurement on our own six jobs (2-R47 part 2) and the rerank lift on
   top-50 pools.
 - **M3** semantic tier end-to-end once the GPU is free; **M3.5** the model domain itself.
 - **External providers** (D269): a post-first-release mandate — not designed further now.
+
+## 6. The harnesses, built (2026-12-31, T190 / M3.5 part 2a)
+
+The pipeline is now machinery with a known, asserted stub score; every measured row is part 2.
+
+| harness | where | what it does today | status |
+|---|---|---|---|
+| coding gate (D270) | `eval/coding/{GATE.md,tasks.jsonl,scorer.py,stub.py,run.py}` | 8 committed tasks, 5 dimensions, frozen thresholds; scripted `stub` → 1.00 all dims / gate pass, `stub-bad` → 0.75/0.75/0.75/0.50/0.50 overall 0.65 / gate fail (`eval/coding/tests/test_scorer.py`, 14 tests) | **built**; first real measure = part 2 |
+| characterisation pipeline (task G) | `codex models bench` (`crates/codex-models/src/bench.rs`), `eval/models/{README.md,characterisation.schema.json}` | five suites (`verify`, `compat`, `speed`, `quality`, `combo`), record to `state/models/bench/<id>.json`, `bench` audit line, `--combo minimal|standard|full` binding set; `stub` runs every probe to a fixed answer, a real model without weights is typed `E_MODEL_UNAVAILABLE` | **built**; real numbers = part 2 |
+
+The stub's `skip` rows are the record of what part 2 still has to measure: weights hash, loader,
+load time, tok/s, RSS, and the two quality gates.
+

@@ -2172,6 +2172,16 @@ pub(crate) const CMDS: &[Cmd] = &[
         reference: "§30.16 host tuning",
     },
     Cmd {
+        path: "models bench",
+        old: "models bench",
+        args: "<id> [--suite <s>] [--combo <c>]",
+        about: "Characterise a model across the five probe suites",
+        caption: "MODELS",
+        hidden: false,
+        on_page: true,
+        reference: "§30.16 host tuning",
+    },
+    Cmd {
         path: "models serve",
         old: "models serve",
         args: "<id>@<variant> [--class <class>]",
@@ -2441,7 +2451,7 @@ pub(crate) const DOMAINS: &[Domain] = &[
     Domain {
         name: "models",
         tagline: "the model domain: roster, enlistment, bindings, tuner, serving",
-        verbs: "list enlist unlist bind unbind status tune why serve",
+        verbs: "list enlist unlist bind unbind status tune why bench serve",
         reference: "§30.13–§30.17 models",
         examples: &[
             "codex models list",
@@ -2449,6 +2459,7 @@ pub(crate) const DOMAINS: &[Domain] = &[
             "codex models bind language.parse.default qwen3.5-4b@Q4_K_M --yes",
             "codex models tune qwen4-35b-a3b",
             "codex models why qwen4-35b-a3b",
+            "codex models bench stub --suite verify",
             "codex models serve qwen3.5-4b@Q4_K_M --class coding",
         ],
         config: &[],

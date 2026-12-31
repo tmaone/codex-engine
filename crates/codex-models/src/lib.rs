@@ -17,6 +17,7 @@
 
 #![allow(clippy::module_name_repetitions)]
 
+pub mod bench;
 pub mod contract;
 pub mod dir;
 pub mod domain;

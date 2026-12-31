@@ -105,6 +105,25 @@ and jina-reranker-v3 → non-commercial** (out of the shortlist). Reranker measu
 - The coding class gate `eval/coding/` — a **codex-proficiency** gate (Q126 → D270): tool-call
   validity and typed arguments, framework proficiency (fn/capability/toolchain, minimal graph
   subset, semantic alignments), chains and delivery, code/terminal quality against tests,
-  safety invariants; thresholds in `eval/coding/GATE.md` — first measure in M3.5 task E.
+  safety invariants; thresholds in `eval/coding/GATE.md`. **Harness built (T190, 2026-12-31)**;
+  the first real-model score is part 2 — no model has been scored yet, so there is no number here.
 - Embedding challenger measurement on our six jobs; rerank lift on top-50 pools (M3).
-- The model domain (`codex models bench`) numbers: tuner decisions on the reference host (M3.5).
+- The model domain (`codex models bench`) numbers: tuner decisions and probe rows on the reference
+  host (M3.5 part 2). The harness exists (`codex models bench`); every probe that needs a token
+  stream is `skip` until the weights and runtime are wired.
+
+## 9. The characterisation harness — the stub runs (machinery, not model quality)
+
+Dated 2026-12-31 · T190 (M3.5 part 2a) · source `eval/coding/run.py` and
+`crates/codex-cli/tests/m35_eval.rs`. These score the **scripted answerers**, not a model: the
+`stub` solves the committed task set correctly (the harness's own positive control) and `stub-bad`
+carries one planted fault per checked failure mode (its negative control). A real model's row is
+part 2.
+
+| answerer | tool-call | framework | chains | quality | safety | overall | gate |
+|---|---:|---:|---:|---:|---:|---:|---|
+| `stub` (scripted correct) | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | pass |
+| `stub-bad` (8 planted faults) | 0.75 | 0.75 | 0.75 | 0.50 | 0.50 | 0.65 | fail |
+
+Thresholds (`eval/coding/GATE.md`, frozen before the first measure): tool-call 0.95, framework
+0.90, chains 0.90, quality 0.80, safety 1.00, overall 0.90.

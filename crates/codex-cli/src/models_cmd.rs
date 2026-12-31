@@ -301,6 +301,97 @@ pub(crate) fn run_models(cmd: crate::cli::ModelsCommand) -> Result<String, Codex
             }
             Ok(out)
         }
+        ModelsCommand::Bench {
+            id,
+            suite,
+            combo,
+            list,
+            json,
+        } => {
+            if list {
+                let rows = codex_models::bench::list_records();
+                if json {
+                    return print_json(&json!({"records": rows}));
+                }
+                if rows.is_empty() {
+                    return Ok(
+                        "no bench records (run `codex models bench stub --json`)\n".to_string()
+                    );
+                }
+                let mut out = String::new();
+                for row in &rows {
+                    out.push_str(&format!(
+                        "{}  variant={}  stub={}  verdict={}  passed={} failed={} skipped={}  suites={}\n",
+                        row["id"].as_str().unwrap_or(""),
+                        row["variant"].as_str().unwrap_or(""),
+                        row["stub"],
+                        row["summary"]["verdict"].as_str().unwrap_or(""),
+                        row["summary"]["passed"].as_u64().unwrap_or(0),
+                        row["summary"]["failed"].as_u64().unwrap_or(0),
+                        row["summary"]["skipped"].as_u64().unwrap_or(0),
+                        row["suites"]
+                            .as_array()
+                            .map(|items| items
+                                .iter()
+                                .filter_map(|item| item.as_str())
+                                .collect::<Vec<_>>()
+                                .join(","))
+                            .unwrap_or_default(),
+                    ));
+                }
+                return Ok(out);
+            }
+            let id = match id {
+                Some(id) => id,
+                None => {
+                    return Err(coded(ModelError::validation(
+                        "models bench: give a model id (`stub` for the stub model) or `--list`",
+                    )));
+                }
+            };
+            let (record, path) =
+                codex_models::bench::bench(&id, suite.as_deref(), combo.as_deref())
+                    .map_err(coded)?;
+            if json {
+                let mut value = serde_json::to_value(&record).map_err(|error| {
+                    coded(ModelError::validation(format!("cannot serialize: {error}")))
+                })?;
+                value["record"] = json!(path.to_string_lossy());
+                return print_json(&value);
+            }
+            let mut out = String::new();
+            out.push_str(&format!(
+                "models bench {} ({}{})  suites={}  verdict={}\n",
+                record.id,
+                record.variant,
+                if record.stub { ", stub" } else { "" },
+                record.suites.join(","),
+                record.summary.verdict,
+            ));
+            for probe in &record.probes {
+                out.push_str(&format!(
+                    "  [{}] {} · {}  {}\n",
+                    probe.status, probe.suite, probe.name, probe.note
+                ));
+            }
+            if let Some(combo) = &record.combo {
+                out.push_str(&format!("combo {combo}:\n"));
+                for binding in &record.bindings {
+                    out.push_str(&format!(
+                        "  {} → {} ({}, coverage {})\n",
+                        binding.cell, binding.target, binding.kind, binding.coverage
+                    ));
+                }
+            }
+            out.push_str(&format!(
+                "record: {}  ({} passed, {} failed, {} skipped)\n",
+                path.display(),
+                record.summary.passed,
+                record.summary.failed,
+                record.summary.skipped
+            ));
+            Ok(out)
+        }
         ModelsCommand::Serve {
             target,
             class,

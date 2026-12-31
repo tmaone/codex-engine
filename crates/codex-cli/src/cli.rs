@@ -2008,6 +2008,24 @@ pub(crate) enum ModelsCommand {
         #[arg(long)]
         json: bool,
     },
+    /// Characterise a model: the `bench` probe suites (verify, compat, speed, quality, combo) →
+    /// `state/models/bench/<id>.json` + a `bench` audit line; `stub` runs the pipeline with no weights
+    Bench {
+        /// The model id (`stub` for the deterministic stub model); omitted with --list
+        id: Option<String>,
+        /// One suite: verify, compat, speed, quality, combo (default: all five)
+        #[arg(long)]
+        suite: Option<String>,
+        /// The binding combo to report: minimal, standard, full
+        #[arg(long)]
+        combo: Option<String>,
+        /// List the characterisation records already written instead of running a bench
+        #[arg(long)]
+        list: bool,
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
     /// Serve a model on the op protocol (§30.17): `codex models serve <id>@<variant> [--class <c>]`
     /// records the served target and runs this node's daemon so peers with a `models.serve` grant
     /// can call `MODEL_CAPS`/`MODEL_INFER`/`MODEL_EMBED`/`MODEL_RERANK`

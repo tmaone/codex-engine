@@ -425,3 +425,19 @@ M5 **closed** (2026-12-30): `tests/M5-EXIT.md`; carried item: zsh/bash adapters 
   are placeholders until `pin-sha256.sh`; the tarball does not carry the unit (release.yml out of
   scope — install.sh fetches it); `site/` out of scope; Linux numbers from CI on the tag.
 - Next: the researcher pushes `v0.1.0-rc.1`, pins the tap, publishes the draft release.
+
+## T190 M3.5 part 2a — the eval harnesses (2026-12-31)
+
+- `eval/coding/` — the codex-proficiency gate (D270): `GATE.md` thresholds frozen before any
+  measure, 8 committed tasks, deterministic scorer over the five dimensions (tool calls/typed
+  args, framework, chains, code+terminal quality against tests, safety), scripted `stub` (1.00,
+  pass) and `stub-bad` (0.75/0.75/0.75/0.50/0.50, fail) answerers, `run.py`, 14 scorer tests.
+- `eval/models/` — the characterisation pipeline docs + `characterisation.schema.json`;
+  `codex models bench <id> [--suite|--combo|--list] [--json]` (`crates/codex-models/src/bench.rs`)
+  writes `state/models/bench/<id>.json` + a `bench` audit line, combos minimal/standard/full; a
+  real model with no weights is `E_MODEL_UNAVAILABLE`.
+- Folder: `models/findings.md` §6, `models/benchmarks.md` §9 (dated stub rows), `models.md`
+  harness links + true CLI examples; `tests/M3.5-EXIT.md` rows 5–6 updated; exit
+  `tests/M3.5-EVAL-EXIT.md`; record D333.
+- Pending part 2: the first real measure (gate on 4B/35B, speed/quality/weights-hash probes,
+  `tune --measure`), the transcript runner (`run.py --model <id> --transcripts <file>`).

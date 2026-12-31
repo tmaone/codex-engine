@@ -36,7 +36,7 @@ DOMAINS                                 what the system knows and does
              the background runtime: the daemon, its jobs, cron, sessions, journal
   trust      secret agents audit elevated
              who may act, and what happened
-  models     list enlist unlist bind unbind status tune why serve
+  models     list enlist unlist bind unbind status tune why bench serve
              the model domain: roster, enlistment, bindings, tuner, serving
 
 CONFIGURATION                           set here, or in the config / the environment

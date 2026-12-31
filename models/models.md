@@ -108,8 +108,10 @@ codex models why models.tuning.qwen4-35b-a3b
 codex models tune qwen4-35b-a3b --measure   # benchmark a small matrix and pin the fastest in budget
 
 # characterise a model or a combination on THIS host (the pipeline, engine side)
-codex models bench qwen3.5-4b@Q4_K_M --suite compat,speed,quality --json
-codex models bench --combo minimal --json
+codex models bench qwen3.5-4b --suite verify --json       # one suite: verify|compat|speed|quality|combo
+codex models bench qwen3.5-4b --combo minimal --json      # the binding set a combo names
+codex models bench stub --json                            # the pipeline's own test path (no weights)
+codex models bench --list --json                          # the records written so far
 
 # serve a model to your other nodes (M9.0)
 codex models serve qwen4-35b-a3b@UD-Q4_K_XL --class coding --grant peers:work
@@ -142,9 +144,12 @@ Nothing enters the roster on a vendor's benchmark. A candidate goes through
 6. **adopt** — a characterisation record (JSON) + a roster entry + a decision record; a failing
    candidate stays `candidate` **with the failing number**.
 
-Scripts live in `eval/models/`; the human-facing outcome is this folder. The engine runs the
-same probes on your host (`codex models bench`), so the decision is grounded in your machine, not
-in ours.
+The harnesses are committed: the probe set and the record schema in `eval/models/` (`README.md`;
+`characterisation.schema.json`; the probe definitions in `crates/codex-models/src/bench.rs`) and
+the codex-proficiency gate in `eval/coding/` (`GATE.md` with the frozen thresholds,
+`tasks.jsonl`, `scorer.py`, `run.py`). The human-facing outcome is this folder. The engine runs
+the same probes on your host (`codex models bench`), so the decision is grounded in your machine,
+not in ours.
 
 ## What we already know (the short version of findings.md)
 

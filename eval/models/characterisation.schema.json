@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tmaone.github.io/codex-engine/eval/models/characterisation.schema.json",
+  "title": "codex-model-bench/1 — a model characterisation record",
+  "description": "One characterisation of one model by `codex models bench <id>`: the probe results per suite, the host they were taken on, the combo's binding set and the verdict. Written to state/models/bench/<id>.json; probes that could not be measured carry status `skip` with the reason and never a number.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["schema", "id", "variant", "stub", "suites", "combo", "bindings", "host", "at", "probes", "summary", "note"],
+  "properties": {
+    "schema": {"const": "codex-model-bench/1"},
+    "id": {"type": "string", "description": "the model id (`stub` for the deterministic stub model)"},
+    "variant": {"type": "string", "description": "the enlistment's variant, or `stub`"},
+    "stub": {"type": "boolean", "description": "true for the stub model: no weights, no inference"},
+    "suites": {
+      "type": "array",
+      "items": {"enum": ["verify", "compat", "speed", "quality", "combo"]},
+      "description": "the suites that were run, in record order"
+    },
+    "combo": {"type": ["string", "null"], "enum": ["minimal", "standard", "full", null]},
+    "bindings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["cell", "target", "kind", "served_locally", "coverage"],
+        "properties": {
+          "cell": {"type": "string", "description": "the binding cell, e.g. models.language.parse.default"},
+          "target": {"type": "string", "description": "the bound target (`none` when unbound)"},
+          "kind": {"type": "string", "description": "the effective kind: local, remote, none"},
+          "served_locally": {"type": "boolean"},
+          "coverage": {"type": "string", "description": "the effective coverage: full, degraded, off"}
+        }
+      }
+    },
+    "host": {
+      "type": "object",
+      "required": ["ram_total_mb", "cores", "gpu", "unified", "gpu_mem_mb", "disk_free_mb", "source"],
+      "description": "the host facts the tuner uses (domain::host_facts)"
+    },
+    "at": {"type": "integer", "description": "unix seconds"},
+    "probes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["suite", "name", "status", "value", "note"],
+        "properties": {
+          "suite": {"enum": ["verify", "compat", "speed", "quality", "combo"]},
+          "name": {"type": "string"},
+          "status": {"enum": ["pass", "fail", "skip"]},
+          "value": {"description": "the measured or fixed value; null when skipped"},
+          "note": {"type": "string", "description": "the reason for a skip, or what the value means"}
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": ["passed", "failed", "skipped", "verdict"],
+      "properties": {
+        "passed": {"type": "integer", "minimum": 0},
+        "failed": {"type": "integer", "minimum": 0},
+        "skipped": {"type": "integer", "minimum": 0},
+        "verdict": {
+          "enum": ["characterised", "stub", "pending", "failed"],
+          "description": "characterised = every probe ran; stub = the stub model; pending = weights/inference not on this host; failed = a probe failed"
+        }
+      }
+    },
+    "note": {"type": "string"}
+  }
+}

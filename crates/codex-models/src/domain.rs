@@ -231,6 +231,11 @@ fn models_dir() -> PathBuf {
     state_dir().join("models")
 }
 
+/// The bench directory (`state/models/bench`) — the characterisation records (M3.5 task G).
+pub fn bench_dir() -> PathBuf {
+    models_dir().join("bench")
+}
+
 /// One enlistment (this host): the variant and the profile that brought it.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Enlisted {
@@ -259,7 +264,7 @@ fn write_json<T: Serialize>(path: &PathBuf, value: &T) -> Result<(), ModelError>
         .map_err(|error| ModelError::validation(format!("cannot write state: {error}")))
 }
 
-fn audit(action: &str, detail: JsonValue) {
+pub(crate) fn audit(action: &str, detail: JsonValue) {
     let dir = models_dir();
     let _ = std::fs::create_dir_all(&dir);
     let line = json!({"at": now_secs(), "action": action, "detail": detail}).to_string();
@@ -273,7 +278,7 @@ fn audit(action: &str, detail: JsonValue) {
     }
 }
 
-fn now_secs() -> u64 {
+pub(crate) fn now_secs() -> u64 {
     std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
         .map(|d| d.as_secs())
