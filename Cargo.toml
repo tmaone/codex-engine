@@ -25,6 +25,7 @@ members = [
     "crates/codex-toolchain",
     "crates/codex-dev",
     "crates/codex-netnode",
+    "crates/codex-models",
 ]
 
 [workspace.package]

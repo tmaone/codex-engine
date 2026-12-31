@@ -326,6 +326,18 @@ command run)."
         #[arg(long, value_enum, default_value_t = RecallRouteArg::Auto)]
         route: RecallRouteArg,
     },
+    /// Embed text with the model runtime (`codex-models`; CPU only) — a T142 probe
+    Embed {
+        /// The texts to embed
+        #[arg(required = true, allow_hyphen_values = true)]
+        texts: Vec<String>,
+        /// Print the result as JSON (contract, dims, norms, vector heads)
+        #[arg(long)]
+        json: bool,
+        /// Use the hermetic hash embedder (`TinyEmbedder`) instead of the ONNX model
+        #[arg(long)]
+        tiny: bool,
+    },
     /// Audit log view and chain verification (§19.6)
     Audit {
         /// Only records at or after this RFC 3339 UTC timestamp or duration (15m, 1h, 2d)

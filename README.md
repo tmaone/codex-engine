@@ -603,3 +603,24 @@ codex tui --planes FILE [--cards DIR]   # opens on the planes view
 - **Verb-sequence jobs** — `jobs.toml` entries may carry `verbs = ["…"]` instead of a shell `command`:
   `codex job run <name>` evaluates the sequence through the codex-lang resolver `codex run` uses, records
   the run, and audits it.
+
+## Models (T142): `codex-models`, the embedder contract, `OrtEmbedder` on bge-small-en-v1.5 (CPU only)
+
+- `codex_models::ModelRuntime`: `embed(batch) -> Vec<Vec<f32>>` (L2-normalised), `contract()`,
+  `contract_hash()`, `state()` (`loaded`, `last_used_unix`, `loads`, `unloads`, `idle_unloads`),
+  `tick(now)` (idle unload after 300 s), `unload()`, `degradation()`, `available()`.
+- `EmbedderContract` (data): `{model_id, file_sha256, dims 384, pooling "cls", normalise true,
+  max_length 256 (≤ 512 hard max), truncation "tail", batch 32, query_prefix "", doc_prefix "",
+  quant "int8"}`; `canonical_json()` → `contract_hash()` = blake3 hex; any field change mints a new
+  namespace. Padded length = multiple of 8 (fixed padding class), clamped to `max_length`.
+- `OrtEmbedder`: `ort = "=2.0.0-rc.15"` exact, CPU execution provider, `intra_op` threads from
+  `OrtConfig` (default 4), no custom ops, BERT WordPiece tokenizer from `tokenizer.json`, CLS
+  pooling; lazy load on first embed; missing model / sha256 mismatch / missing tokenizer → recorded
+  degradation (`semantic off`, `embed` → `Err(Unavailable)`), never a startup error.
+- Model dir: `CODEX_MODEL_DIR` → `<config_home>/models` → `~/.cache/codex/models`, model at
+  `<root>/bge-small-en-v1.5/{model.onnx,tokenizer.json}` (a root holding `model.onnx` directly is
+  accepted); `file_sha256` verified when present.
+- `TinyEmbedder`: deterministic blake3 hash vectors (its own `tiny-hash-384` contract) for hermetic
+  tests.
+- Probe: `codex embed [--json] [--tiny] <text>…` (contract hash, dims, state, elapsed ms, norm and
+  head per vector; a degraded embed prints `degraded: semantic off — <reason>` and exits 0).

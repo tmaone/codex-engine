@@ -35,6 +35,7 @@ codex-graph = { version = "0.0.1", path = "../codex-graph" }
 codex-ground = { version = "0.0.1", path = "../codex-ground" }
 codex-index = { version = "0.0.1", path = "../codex-index" }
 codex-jobs = { version = "0.0.1", path = "../codex-jobs" }
+codex-models = { version = "0.0.1", path = "../codex-models" }
 codex-lang = { version = "0.0.1", path = "../codex-lang" }
 codex-mcp = { version = "0.0.1", path = "../codex-mcp" }
 codex-pkg = { version = "0.0.1", path = "../codex-pkg" }

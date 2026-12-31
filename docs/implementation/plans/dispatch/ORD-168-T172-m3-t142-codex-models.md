@@ -58,3 +58,27 @@ commit it; tests hermetic via `TinyEmbedder`.
 Executor: **development** session (sequential, `main`); persona per `AGENTS.md`.
 
 ## ACK
+
+## RESULT
+
+Delivered on `main`; `tests/M3-T142-EXIT.md`; record D306.
+
+- `codex-models` crate (workspace member): `ModelRuntime` trait; `EmbedderContract` as data with
+  blake3 `contract_hash` of its canonical JSON (any field change mints a new namespace);
+  `OrtEmbedder` on `ort = "=2.0.0-rc.15"` exact (CPU EP, `intra_op` threads from `OrtConfig`,
+  no custom ops, BERT WordPiece tokenizer, CLS pooling, L2 normalise, fixed padding class 8,
+  max_length 256 ≤ 512); lazy load on the first embed; idle unload after 300 s with `loads`/
+  `unloads`/`idle_unloads`/`last_used_unix` in `RuntimeState`; model-dir resolution
+  `CODEX_MODEL_DIR` → `<config_home>/models` → `~/.cache/codex/models` with sha256 verification
+  and a recorded degradation (semantic off, `ModelError::Unavailable`) when missing/mismatched —
+  never a startup error; `TinyEmbedder` for hermetic tests; `codex embed [--json] [--tiny]` probe.
+- Model downloaded to `~/.cache/codex/models/bge-small-en-v1.5/` (git-ignored, outside the repo):
+  `model.onnx` sha256 `828e1496d7fabb79cfa4dcd84fa38625c0d3d21da474a00f08db0f559940cf35`, tokenizer
+  sha256 `d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66`. The real `OrtEmbedder`
+  tests ran on it: dims 384, norm 1.0, cold first embed 1887 ms (incl. session load), warm batch
+  of 3 = 84 ms, same-text and batch-vs-single max diff 0.0; timing gates remain T145's.
+- Tests added: 18 (codex-models unit 8, `tests/t142.rs` 6, doctest 1; `codex-cli/tests/m3_t142.rs`
+  3).
+- `cargo fmt --all -- --check` clean; `cargo clippy --workspace --all-targets -- -D warnings`
+  clean; `cargo test --workspace --no-fail-fast` **1152 passed, 0 failed** (prior 1134 + 18).
+- Commit on `main`; push blocked by the approval guard.

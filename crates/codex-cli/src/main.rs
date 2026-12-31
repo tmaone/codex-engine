@@ -28,6 +28,7 @@ mod ctx_cmd;
 mod daemon_cmd;
 mod dev_cmd;
 mod elevated_cmd;
+mod embed_cmd;
 mod env_cmd;
 mod fn_cmd;
 mod fonts_cmd;
@@ -203,6 +204,7 @@ fn main() -> ExitCode {
             dry_run,
             json,
         } => write::run_rollback(addr.as_deref(), file.as_deref(), steps, dry_run, json),
+        Command::Embed { texts, json, tiny } => embed_cmd::run(&texts, json, tiny),
         Command::Run {
             script,
             args,
