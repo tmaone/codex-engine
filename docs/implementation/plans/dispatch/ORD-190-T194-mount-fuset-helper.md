@@ -10,6 +10,13 @@ closes the live-mount gap; it does not change the address layer or the driver pr
 
 ## Goal
 
+0. **Shape it transport-neutral from day one (2-R100 §13):** the filesystem operations live in a
+   new **`crates/codex-vfs`** — a `Volume` trait (`getattr`, `lookup`, `readdir`, `read`, `write`,
+   `create`, `unlink`, `mkdir`, `rmdir`, `rename`, `truncate`, `statfs`, optional `xattr`) and a
+   `ShareSource` that serves a share over the netnode client through the grant gate and audit —
+   **no FUSE types in it**. `codex-mount-fuse` is then a *thin adapter*: libfuse-t callbacks →
+   `Volume` calls. The later FSKit module / NFS adapter / daemon (ORD-191) reuse the same core;
+   nothing in this order is FUSE-T-specific except the adapter itself.
 1. **`crates/codex-mount-fuse`** — the helper binary `mount_cmd.rs` already plans: takes
    `--driver fuse-t --alias <a> --node <id> --addr <addr> --prefix <p> --mountpoint <m>`, mounts
    through FUSE-T's libfuse ABI (`libfuse-t`), and serves the share over the existing netnode
@@ -37,7 +44,7 @@ closes the live-mount gap; it does not change the address layer or the driver pr
 
 ## Scope (allowed paths)
 
-`crates/codex-mount-fuse/**` (new), `crates/codex-cli/src/{mount_cmd.rs, home_cmd.rs, cli.rs, …}`,
+`crates/codex-vfs/**` (new — the transport-neutral core), `crates/codex-mount-fuse/**` (new — the thin libfuse-t adapter), `crates/codex-cli/src/{mount_cmd.rs, home_cmd.rs, cli.rs, …}`,
 `crates/codex-cli/tests/**`, `Cargo.toml` (workspace member), `docs/implementation/plans/MOUNT-FUSET-RESULTS.md`,
 record `D0337`, `tests/MOUNT-EXIT.md`, `docs/implementation/plans/NEXT-STEPS.md`,
 `docs/design/research/2-R100-macos-filesystem-transports.md` (§10 note only).

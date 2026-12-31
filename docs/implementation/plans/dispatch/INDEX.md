@@ -325,6 +325,8 @@ gated on the extraction and is dispatched when it completes.
 | 15 | [ORD-188](ORD-188-T192-hardening-fuzz-drisl-flake.md) | T192 — hardening: fuzz the network parsers (DRISL, tickets, share manifest, dispatch), the DRISL float decision, the pty flake | hardening | **done — verified** `9bbe4da`, 1286 tests, D0335 |
 | 16 | [ORD-189](ORD-189-T193-m35-transcript-runner.md) | T193 — M3.5 part 2b prep: the transcript runner (`codex models run`), the runner→transcript→scorer→score-record pipeline, the task set grown to ≥16 | M3.5 | **done — verified** `0c6bab0`, 1295 tests, D0336 |
 | 17 | [ORD-190](ORD-190-T194-mount-fuset-helper.md) | T194 — the FUSE-T mount helper (`codex-mount-fuse`), the live mount on this host, `home attach` mounted; Phase 1 of 2-R100 | M9.1 | **queued** |
+| 18 | [ORD-191](ORD-191-T195-mountd-rpc-conformance.md) | T195 — `codex-mountd` (the mount daemon + local RPC), the capability model, the conformance suite, the `home` source; the FUSE helper becomes a thin RPC client | M9.1 | **queued** |
+| 19 | [ORD-192](ORD-192-T196-mount-sources-graph-control-fs.md) | T196 — the mountable sources: `graph` (the control filesystem, writes through `codex set`), `sessions`, `seed`, `models`, `claims`; `MountSpec` in the graph | M9.1 | **queued** |
 
 **Block closed (2026-12-31).** ORD-173…ORD-178 all verified. **After this block** (gated): M3 T145
 (evaluation + gates — needs the finished card descriptions and a GPU-free host) and T146 (M3

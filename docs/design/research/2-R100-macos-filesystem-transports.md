@@ -391,3 +391,73 @@ network-URL path on 26.6, toggle bugs) argue against making it the *only* driver
   entitlement, sandboxing); git-lazy-mount macOS 26 FSKit toggle report; Mountit macOS 26.6
   network-URL note.
 - File Provider: Apple WWDC21 session 10182 *Sync files to the cloud with FileProvider on macOS*.
+
+---
+
+## 13. Addendum (owner review, 2026-12-31) — the transport-neutral mount architecture
+
+The owner's steer: **avoid FUSE-T as the long-term foundation** (it reads as an ad-hoc solution),
+prefer the native path, and **never let a transport swap reduce functionality**; fewer rewrites.
+The answer is to make the *filesystem* one implementation and the *transports* thin, swappable
+adapters.
+
+### 13.1 Layers
+
+| Layer | Crate / binary | Owns | Knows about transports? |
+|---|---|---|---|
+| **VFS core** | `crates/codex-vfs` — `Volume` trait, `MountSpec`, sources | the semantics: path ↔ cell, permissions, write → gate + audit, conflict copies, history, statfs | no |
+| **Sources** (the "what" is mounted) | in `codex-vfs`: `share`, `home`, `graph`, `sessions`, `seed`, `models`, `claims` | a directory view over a cell namespace — every source is the same shape: `domain/<name>@facet` ⇄ path | no |
+| **Mount daemon** | `codex-mountd` (or the codex daemon's mount role) | the volume set, the per-volume RPC endpoint, lifetime (mount on attach, unmount on detach) | no |
+| **Adapters** (the "how") | `codex-mount-fuse` (FUSE-T; fuse3 on Linux), `codex-mount-fskit` (Swift appex), optional `codex-mount-nfs` | protocol translation only: FUSE callbacks / FSVolume ops → `Volume` calls (over local RPC once the daemon exists) | yes, and only this |
+| **Capability + conformance** | `crates/codex-vfs/tests/conformance.rs` | each adapter declares what the transport carries (xattr, symlinks, locks, notifications, case); the **same** conformance suite runs against every adapter | — |
+
+The rule that keeps the feature set stable across transports: a capability the transport cannot
+carry is a **typed `E_UNSUPPORTED` at that adapter**, never a silent difference in the core; the
+address layer (`node.<alias>.*`) is always the complete path.
+
+### 13.2 Why this makes the unlocks attainable
+
+- **`/Volumes/codex-graph`** (the control filesystem) is one `MountSpec` with source `graph`:
+  `…/domain/<d>/<name>@<facet>` files; a write to a value file is `codex set` through the gate
+  and audit (like `/proc/sys`); a refused write is `EACCES`/`EINVAL`. Same core, every adapter.
+- **Snapshots** (`.codex-snap/<epoch>/…`) are a source over the content-addressed share history.
+- **Sessions / claims / seed / models** are read-only sources — one small module each.
+- **FSKit later** is an adapter, not a rewrite: the Swift appex implements `FSUnaryFileSystem` +
+  `FSVolume` ops and forwards to the same `Volume` calls (FSKitBridge pattern: length-delimited
+  protobuf over a local socket).
+
+### 13.3 Signing and the paid account (the real prerequisite)
+
+`com.apple.developer.fskit.fsmodule` is a **restricted entitlement**: macOS honours it only from
+a provisioning profile issued to a **paid** Apple Developer Program team ($99/yr) — a locally
+generated, self-signed certificate has no Team ID, so no profile can be issued for it; ad-hoc or
+self-signed builds compile and pass `codesign --verify` but `fskitd` refuses to load the module
+(open_ext4 SIGNING.md; Apple forum thread 817501; Apple's supported-capabilities table lists
+FSKit Module for Apple Developer Program and Developer ID, not free accounts). Disabling SIP can
+force it on a dev machine — not a product path. *Development* signing inside a paid team is
+enough locally (automatic signing issues the profile; no request to Apple needed).
+
+The same account also gives **Developer ID + notarization** — which the release pipeline needs
+anyway: today the release tarball is unsigned and `install.sh` does not clear the quarantine
+attribute, so a downloaded `codex` hits Gatekeeper. One $99/yr account therefore buys both the
+FSKit entitlement and notarized macOS releases.
+
+### 13.4 Elevation
+
+`codex-elevated` (T191) is the escape hatch for the few privileged filesystem operations —
+mounting at a system path under `/Volumes`, mount-root ownership, `diskutil`, `chflags`, loading
+the app extension (`pluginkit`). It is **not** needed for the normal path: FUSE-T mounts as the
+user, FSKit's `FSClient.mountSingleVolume` runs in the sandbox, `mount -F -t` from Terminal runs
+as the user. It cannot grant TCC: Full Disk Access is user-granted in System Settings (and root
+does not bypass TCC) — relevant only when codex *serves* local protected folders, never when it
+mounts a remote share.
+
+### 13.5 Roadmap
+
+| order | T | what | needs |
+|---|---|---|---|
+| ORD-190 | T194 | `codex-vfs` (Volume trait + share source) + the thin `codex-mount-fuse` adapter on FUSE-T; the live mount test on this host | FUSE-T installed (yes) |
+| ORD-191 | T195 | `codex-mountd` + local RPC (the daemon owns the volume set), the capability model + the conformance suite, `home` and `share` sources; the FUSE helper becomes a thin RPC client | — |
+| ORD-192 | T196 | the read-only sources (`graph`, `sessions`, `seed`, `models`, `claims`) + `MountSpec` in config/graph + the control-FS write path (`graph` volume, writes → `codex set`) | — |
+| ORD-193 | T197 | the **FSKit module** (`codex-mount-fskit`): Swift appex + RPC to the daemon, `FSShortName codex`, `FSGenericURLResource` scheme `codex`; signing + notarization in the release workflow | paid Apple Developer Program account |
+
