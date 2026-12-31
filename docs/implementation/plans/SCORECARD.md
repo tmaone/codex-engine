@@ -61,7 +61,7 @@ The per-order status lives in `dispatch/INDEX.md`; the per-milestone acceptance 
 ## 5. Measured numbers
 
 <!-- scorecard:begin -->
-*Refreshed by `python3 tools/docs/scorecard.py` on 2026-12-31 — HEAD `a1a6c03 feat(net): M9.1 B — XChaCha20-Poly1305 shares, ciphertext-only mirror role, block-delta push+pull; codex home attach|status|detach (typed mount gap); model serving (stream, E_GRAMMAR gate, E_QUOTA max_requests, models.effective binding, local fallback); docs(sign-off) T188 (1263 tests, D0331); M9 exit; ORD-184 closed` (2026-12-31, tree dirty).*
+*Refreshed by `python3 tools/docs/scorecard.py` on 2026-12-31 — HEAD `f070383 docs(dispatch): queue ORD-186 (M3.5 part 2a eval harnesses), ORD-187 (convergence F platform seams), ORD-188 (hardening: fuzz, DRISL floats, pty flake) after ORD-185` (2026-12-31, tree dirty).*
 
 | measure | value |
 |---|---|
@@ -72,7 +72,7 @@ The per-order status lives in `dispatch/INDEX.md`; the per-milestone acceptance 
 | crates | 26 (codex-cli, codex-contract, codex-cron, codex-dev, codex-elevated, codex-formats, codex-fuzz, codex-graph, codex-ground, codex-index, codex-intent, codex-jobs, codex-journal, codex-lang, codex-mcp, codex-models, codex-net, codex-netnode, codex-pkg, codex-proto, codex-redact, codex-secrets, codex-slots, codex-toolchain, codex-tui, codex-write) |
 | Rust lines (crates/) | 190,362 |
 | test functions | 1264 `#[test]`/`#[tokio::test]` attributes, 2 ignored (last verified full run: see the newest RESULTS sign-off) |
-| orders | 98 delivered (RESULT present) · 1 open (179) |
+| orders | 98 delivered (RESULT present) · 4 open (179, 186, 187, 188) |
 | carried items | 59 bullets across 16 results docs (the deferred ledger) |
 <!-- scorecard:end -->
 
@@ -89,12 +89,15 @@ The families, with where they are being closed:
 | zsh/bash/env adapters through the gate registry, on-demand runners executed, `@chain/@doc/@values`, `unset`, `@providers`, dash | **done** — ORD-175 `46a05f5` |
 | cross-process leases (the daemon arbiter) | **done** — ORD-176 `f3b2de1` |
 | TUI live wiring: graph-backed sessions, journal recording, session store, sampling loop (ORD-177 **done** `2595026`); lazygit, pointer, gradients, nerd-font tier, location cursor, real-terminal NFR (ORD-178 **done** `26fee1d`) | **done** |
-| semantic tier: hybrid recall, evaluation, exit | **ORD-174 / T145 / T146** |
-| man `.TP`/`.IP` macros, apt/dnf/pacman actually invoked, completions parsed | open — order after M3.5 |
-| Linux Secret Service keyring, SOPS export interop, `daemon upgrade --system` | open — order after M3.5 |
+| semantic tier: hybrid recall (ORD-174 **done** `06c0781`), evaluation + exit | **ORD-179 (T145) / T146** — gated on the extraction |
+| man `.TP`/`.IP` macros, per-manager ensure argv (apt/dnf/pacman), completions probed | **done** — convergence B (T171, D305) |
+| Linux Secret Service keyring, SOPS export interop, `daemon upgrade --system`, `codex-elevated` install, lease renewal heartbeat, audit fsync RTT | **ORD-187** (convergence F) — queued |
 | `intent.*` builtins in `codex-lang`, ghost/popup in the TUI, `net.addr.public`, `intent.<id>` facets | **done** — ORD-180 `783f0d4` |
 | `dev.files` root, `dev.lsp.installed`, `os_dev_baseline`, `pkg.search.<term>`, `@resolved` providers, env-card probing, `bin.<cmd>.env` cells | **done** — ORD-181 `8c02dbf` |
-| release packaging: Homebrew tap, Linux packaging, Linux cold-start leg on a local host | open — release gate |
+| release packaging: version + CHANGELOG, Homebrew formula, Linux bundle + systemd unit, install.sh, release dry-run | **ORD-185** — running |
+| M3.5 part 2a: the eval harnesses (`eval/coding/` D270 gate, `eval/models/` characterisation pipeline, `models bench`) | **ORD-186** — queued (CPU; model runs wait for part 2) |
+| hardening: fuzz the network parsers (DRISL, tickets, share manifest, dispatch), the DRISL float decision, the pty flake | **ORD-188** — queued |
+| M3.5 part 2b (measured): coding-gate run, characterisation bench, tuner `--measure`, real `MODEL_INFER` | gated on the models/GPU after T145 |
 | CLI help accent amber → lavender | **done** (2026-12-31, brand pass) |
 
 ## 6b. The question ledger (Q records)
@@ -147,6 +150,9 @@ practice → close.
 | ORD-183 | M9.1 part A — iroh relayed path + join across hosts, libp2p federation, roster gossip, node key, `node.<alias>` domains | **done** `fee0c40` |
 | ORD-184 | M9.1 part B — workspace shares + mirrors, live mounts, model serving + quotas, M9 exit + benches | **done** `a1a6c03` |
 | ORD-185 | release packaging — version + CHANGELOG, Homebrew formula, Linux bundle, install.sh, release dry-run | running |
+| ORD-186 | M3.5 part 2a — the eval harnesses (`eval/coding/` D270 gate, `eval/models/` pipeline, `models bench`) | queued (accepted) |
+| ORD-187 | convergence F — lease renewal heartbeat, `daemon upgrade --system`, `codex-elevated` install, SOPS interop, Linux Secret Service, audit fsync batching | queued (accepted) |
+| ORD-188 | hardening — fuzz the network parsers, the DRISL float decision, the pty flake | queued (accepted) |
 | ORD-179 (T145) | M3 evaluation + the three measured gates | **gated** — extraction `cards-full` 3,141 / 3,539 (398 left) + GPU lease free; order written |
 | T146 | M3 exit doc | after T145 |
 | M3.5 part 2 | the coding gate run, characterisation bench, tuner `--measure` | after T145 + models/GPU |
