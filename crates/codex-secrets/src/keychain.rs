@@ -74,6 +74,12 @@ pub fn get(service: &str, account: &str) -> Result<Option<String>> {
     if os_available() {
         return macos::get(service, account);
     }
+    // the file seam can simulate a locked store (tests): a sibling `<path>.locked` marker
+    if file_store_path().with_extension("locked").is_file() {
+        return Err(SecretsError::KeychainLocked(
+            "the credential store is locked (`.locked` marker)".to_string(),
+        ));
+    }
     Ok(read_file_store()?
         .get(&item_id(service, account))
         .and_then(|value| value.as_str().map(str::to_string)))
@@ -81,6 +87,11 @@ pub fn get(service: &str, account: &str) -> Result<Option<String>> {
 
 /// Store (or replace) a secret in the OS credential store.
 pub fn set(service: &str, account: &str, secret: &str) -> Result<()> {
+    if !os_available() && file_store_path().with_extension("locked").is_file() {
+        return Err(SecretsError::KeychainLocked(
+            "the credential store is locked (`.locked` marker)".to_string(),
+        ));
+    }
     if secret.is_empty() || !secret.bytes().all(secret_char_ok) {
         return Err(SecretsError::Keychain(
             "the secret must be printable ASCII without whitespace".to_string(),
@@ -105,6 +116,17 @@ pub fn delete(service: &str, account: &str) -> Result<bool> {
     Ok(existed)
 }
 
+/// Whether a `security` error message names a locked keychain (errSecInteractionNotAllowed
+/// -25308, or the keychain was locked mid-operation).
+#[cfg(target_os = "macos")]
+fn locked_message(stderr: &str) -> bool {
+    let lower = stderr.to_ascii_lowercase();
+    lower.contains("user interaction is not allowed")
+        || lower.contains("keychain is locked")
+        || lower.contains("keychain locked")
+        || stderr.contains("-25308")
+}
+
 #[cfg(target_os = "macos")]
 mod macos {
     use super::*;
@@ -123,6 +145,12 @@ mod macos {
         let stderr = String::from_utf8_lossy(&output.stderr);
         if stderr.contains("could not be found") || output.status.code() == Some(44) {
             return Ok(None);
+        }
+        if locked_message(&stderr) {
+            return Err(SecretsError::KeychainLocked(format!(
+                "security: {}",
+                stderr.trim()
+            )));
         }
         Err(SecretsError::Keychain(format!(
             "security: {}",
@@ -152,9 +180,16 @@ mod macos {
         if output.status.success() {
             Ok(())
         } else {
+            let stderr = String::from_utf8_lossy(&output.stderr);
+            if locked_message(&stderr) {
+                return Err(SecretsError::KeychainLocked(format!(
+                    "security add-generic-password: {}",
+                    stderr.trim()
+                )));
+            }
             Err(SecretsError::Keychain(format!(
                 "security add-generic-password: {}",
-                String::from_utf8_lossy(&output.stderr).trim()
+                stderr.trim()
             )))
         }
     }

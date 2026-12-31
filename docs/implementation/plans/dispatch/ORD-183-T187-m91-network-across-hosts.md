@@ -68,4 +68,21 @@ Executor: **development** session (sequential, `main`); persona per `AGENTS.md`.
 
 ## ACK
 
+ACK — ORD-183 (T187) taken: `crates/codex-netnode/**`, `crates/codex-secrets/**`,
+`crates/codex-cli/tests/**`; `plans/M9.1-A-RESULTS.md`; record D330; `tests/M9.1-A-EXIT.md`.
+
 ## RESULT
+
+Partial, recorded honestly (D330; `tests/M9.1-A-EXIT.md`; `docs/implementation/plans/M9.1-A-RESULTS.md`).
+
+- **Landed:** libp2p swarm composed with identify, AutoNAT v2 client, circuit relay v2 client,
+  DCUtR and rendezvous; non-local multiaddrs accepted; LAN bind with loopback-preferred ticket
+  (`tests/traversal.rs`). Node key in the credential store: one-step recorded migration from the
+  0600 file (`net/node.key.migrated.json`), typed `E_KEYRING_LOCKED`, file fallback
+  (`tests/m91a.rs`, 2 tests). `net remove`/`reauth` verified (m90c).
+- **Carried:** (1) iroh relayed path exercised offline; (2) two-network N9 peering; (3) roster
+  anti-entropy without `net sync`; (6) remote `node.<alias>.graph.get/tree` with
+  `E_GRANT_DENIED`.
+- `cargo fmt --all -- --check` clean; clippy workspace `-D warnings` clean; tests **1253 passed,
+  0 failed** (1250 + 3).
+

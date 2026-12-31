@@ -124,15 +124,21 @@ pub fn serve_iroh(
     serve_with(state_dir, key, meta, &transport, ticket)
 }
 
-/// Serve over the **libp2p** transport (SR-14 federation path): TCP + Noise + yamux on a
-/// loopback address, the `/codex/1` stream protocol; the ticket (`libp2p:<multiaddr>`) is written
-/// to `ticket_file`. Direct addresses only in this build (no relay/DCUtR/rendezvous).
+/// Serve over the **libp2p** transport (SR-14 federation path): TCP + Noise + yamux, the
+/// `/codex/1` stream protocol, with the traversal components enabled (identify, AutoNAT v2,
+/// circuit relay v2 client, DCUtR, rendezvous — T187). The ticket (`libp2p:<multiaddr>`) is
+/// written to `ticket_file`. The listener binds loopback and, unless `CODEX_LIBP2P_LOCAL=1`,
+/// the non-loopback `0.0.0.0` address too (the LAN path).
 pub fn serve_libp2p(state_dir: &Path, ticket_file: Option<&Path>) -> Result<String> {
     let (meta, key) = load_server_identity(state_dir)?;
-    let transport = Libp2pTransport::bind(&key, true)?;
+    let local_only = matches!(
+        std::env::var("CODEX_LIBP2P_LOCAL").as_deref(),
+        Ok("1") | Ok("true")
+    );
+    let transport = Libp2pTransport::bind(&key, local_only)?;
     let ticket = transport.ticket().to_string();
     write_text_file(ticket_file, &ticket)?;
-    let _ = state::save_transport(state_dir, "libp2p", Some(&ticket), true);
+    let _ = state::save_transport(state_dir, "libp2p", Some(&ticket), local_only);
     eprintln!("codex net libp2p listening on {ticket}");
     serve_with(state_dir, key, meta, &transport, ticket)
 }

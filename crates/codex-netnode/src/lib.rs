@@ -24,6 +24,7 @@ pub mod identity;
 pub mod invite;
 pub mod iroh_transport;
 pub mod keystore;
+mod libp2p_behaviour;
 pub mod libp2p_transport;
 pub mod model;
 pub mod protocol;

@@ -23,6 +23,9 @@ pub enum SecretsError {
     NotFound(String),
     /// The OS credential store failed.
     Keychain(String),
+    /// The OS credential store is locked (the user is not present to unlock it): the caller
+    /// falls back to the file or reports E_KEYRING_LOCKED — never a crash (T187).
+    KeychainLocked(String),
     /// Export / import failure.
     Export(String),
 }
@@ -39,6 +42,9 @@ impl fmt::Display for SecretsError {
             SecretsError::BadName(name) => write!(f, "invalid secret name `{name}` ([A-Z0-9_]+)"),
             SecretsError::NotFound(name) => write!(f, "no secret named `{name}`"),
             SecretsError::Keychain(message) => write!(f, "keychain: {message}"),
+            SecretsError::KeychainLocked(message) => {
+                write!(f, "keychain locked: {message}")
+            }
             SecretsError::Export(message) => write!(f, "export: {message}"),
         }
     }

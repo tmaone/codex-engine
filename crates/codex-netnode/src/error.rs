@@ -23,6 +23,9 @@ pub enum NetError {
     Validation(String),
     /// A state file problem.
     State(String),
+    /// The OS credential store is locked: typed, never a crash (the file fallback answers
+    /// when a key is already there; the caller may retry with CODEX_NET_KEYSTORE=file).
+    KeyringLocked(String),
 }
 
 impl fmt::Display for NetError {
@@ -37,6 +40,7 @@ impl fmt::Display for NetError {
             NetError::NotFound(message) => write!(f, "not found: {message}"),
             NetError::Validation(message) => write!(f, "invalid: {message}"),
             NetError::State(message) => write!(f, "state: {message}"),
+            NetError::KeyringLocked(message) => write!(f, "E_KEYRING_LOCKED: {message}"),
         }
     }
 }

@@ -27,7 +27,7 @@ ed25519-dalek = "2"
 getrandom = "0.2"
 iroh = "1.7.0"
 tokio = { version = "1.55.1", features = ["rt-multi-thread", "rt", "time", "macros", "io-util", "sync", "net"] }
-libp2p = { version = "0.57.1", default-features = false, features = ["tokio", "tcp", "noise", "yamux", "macros", "identify"] }
+libp2p = { version = "0.57.1", default-features = false, features = ["tokio", "tcp", "noise", "yamux", "macros", "identify", "autonat", "relay", "dcutr", "rendezvous", "ping"] }
 libp2p-stream = "0.5.0-alpha"
 
 [dev-dependencies]

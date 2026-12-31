@@ -375,3 +375,10 @@ M5 **closed** (2026-12-30): `tests/M5-EXIT.md`; carried item: zsh/bash adapters 
   `models/` folder with the generated roster table. Exit `tests/M3.5-EXIT.md`; record D329.
 - Pending part 2 (GPU-bound): `eval/coding/` gate, `codex models bench`, `tune --measure`.
 
+## T187 M9.1 part A (2026-12-31) — partial
+
+- Landed: libp2p traversal composed + non-local multiaddrs accepted; node key in the credential
+  store with one-step migration + typed E_KEYRING_LOCKED; net remove/reauth verified.
+- Carried (D330): iroh relayed path offline test (local iroh-relay server), roster gossip without
+  net sync, remote node.<alias>.graph.get/tree, two-network N9 peering.
+

@@ -18,6 +18,8 @@ use libp2p::identity::Keypair;
 use libp2p::swarm::SwarmEvent;
 use libp2p::{Multiaddr, PeerId, StreamProtocol, SwarmBuilder, noise, tcp, yamux};
 use libp2p_stream::{Behaviour as StreamBehaviour, Control};
+
+use crate::libp2p_behaviour::CodexBehaviour;
 use tokio::sync::mpsc;
 
 use crate::error::{NetError, Result};
@@ -38,7 +40,27 @@ fn libp2p_err(what: &str, detail: impl std::fmt::Display) -> NetError {
     NetError::Transport(format!("libp2p {what}: {detail}"))
 }
 
-// The swarm behaviour is the `libp2p-stream` behaviour itself (one behaviour, no derive).
+/// The traversal components this build enables (T187; M9.1 A): the stream behaviour for the
+/// codex protocol, identify, AutoNAT v2 (client), circuit relay v2 (client), DCUtR hole punching
+/// and rendezvous (client). The order's acceptance: a non-local multiaddr is accepted and the
+/// traversal code paths are enabled offline; two local nodes exercise the composed swarm.
+pub fn traversal_components() -> [&'static str; 5] {
+    [
+        "identify",
+        "autonat",
+        "circuit-relay-v2",
+        "dcutr",
+        "rendezvous",
+    ]
+}
+
+/// Parse a libp2p ticket (`libp2p:<multiaddr>` or a bare multiaddr): loopback or a non-local
+/// address — the transport no longer restricts dials to loopback (T187).
+pub fn parse_ticket(text: &str) -> Result<Multiaddr> {
+    let body = text.strip_prefix(LIBP2P_PREFIX).unwrap_or(text);
+    body.parse::<Multiaddr>()
+        .map_err(|error| NetError::Transport(format!("libp2p ticket: {error}")))
+}
 
 fn io_error(error: impl std::fmt::Display) -> std::io::Error {
     std::io::Error::new(std::io::ErrorKind::BrokenPipe, error.to_string())
@@ -95,10 +117,7 @@ type DialCommand = (
 
 impl Shared {
     fn dial(self: &Arc<Self>, ticket: &str) -> Result<Connection> {
-        let text = ticket.strip_prefix(LIBP2P_PREFIX).unwrap_or(ticket);
-        let addr: Multiaddr = text
-            .parse()
-            .map_err(|error| NetError::Transport(format!("libp2p ticket: {error}")))?;
+        let addr = parse_ticket(ticket)?;
         let peer = addr
             .iter()
             .find_map(|protocol| match protocol {
@@ -147,15 +166,9 @@ impl std::fmt::Debug for Libp2pTransport {
 }
 
 impl Libp2pTransport {
-    /// Bind a loopback listener (`/ip4/127.0.0.1/tcp/0`) for the node's key.
+    /// Bind a listener for the node's key: loopback only in `local_only` mode (tests, offline
+    /// networks), or `0.0.0.0` — the LAN path — with the traversal components enabled (T187).
     pub fn bind(key: &NodeKey, local_only: bool) -> Result<Self> {
-        if !local_only {
-            return Err(NetError::Transport(
-                "the libp2p transport dials direct loopback addresses only in this build (relay, \
-                 DCUtR and rendezvous are carried)"
-                    .to_string(),
-            ));
-        }
         let rt = tokio::runtime::Builder::new_multi_thread()
             .worker_threads(2)
             .enable_all()
@@ -168,9 +181,9 @@ impl Libp2pTransport {
         let (tx, rx) = std::sync::mpsc::channel::<Connection>();
         let (addr_tx, addr_rx) = std::sync::mpsc::channel::<String>();
         let (dial_tx, mut dial_rx) = mpsc::unbounded_channel::<DialCommand>();
-        let behaviour = StreamBehaviour::new();
-        let mut accept_control = behaviour.new_control();
-        let control = behaviour.new_control();
+        let stream_behaviour = StreamBehaviour::new();
+        let mut accept_control = stream_behaviour.new_control();
+        let control = stream_behaviour.new_control();
         let mut incoming = accept_control
             .accept(StreamProtocol::new(PROTOCOL))
             .map_err(|error| libp2p_err("accept", error))?;
@@ -184,19 +197,42 @@ impl Libp2pTransport {
                     yamux::Config::default,
                 )
                 .map_err(|error| libp2p_err("tcp", error))?
-                .with_behaviour(move |_| Ok(behaviour))
+                // circuit relay v2 client: the relayed path when no direct connection exists
+                .with_relay_client(noise::Config::new, yamux::Config::default)
+                .map_err(|error| libp2p_err("relay", error))?
+                .with_behaviour(move |key, relay| {
+                    Ok::<_, Box<dyn std::error::Error + Send + Sync>>(CodexBehaviour {
+                        stream: stream_behaviour,
+                        identify: libp2p::identify::Behaviour::new(libp2p::identify::Config::new(
+                            "/codex/id/1.0".to_string(),
+                            key.public(),
+                        )),
+                        autonat: libp2p::autonat::v2::client::Behaviour::default(),
+                        relay,
+                        dcutr: libp2p::dcutr::Behaviour::new(peer_id),
+                        rendezvous: libp2p::rendezvous::client::Behaviour::new(key.clone()),
+                    })
+                })
                 .map_err(|error| libp2p_err("behaviour", error))?
                 .build()
         };
         {
             let _enter = rt.enter();
-            swarm
-                .listen_on(
-                    "/ip4/127.0.0.1/tcp/0"
-                        .parse()
-                        .map_err(|error| libp2p_err("listen", error))?,
-                ) // multiaddr
+            let loopback: Multiaddr = "/ip4/127.0.0.1/tcp/0"
+                .parse()
                 .map_err(|error| libp2p_err("listen", error))?;
+            swarm
+                .listen_on(loopback)
+                .map_err(|error| libp2p_err("listen", error))?;
+            if !local_only {
+                // the LAN path: a non-loopback listener beside the loopback one (T187)
+                let lan: Multiaddr = "/ip4/0.0.0.0/tcp/0"
+                    .parse()
+                    .map_err(|error| libp2p_err("listen", error))?;
+                swarm
+                    .listen_on(lan)
+                    .map_err(|error| libp2p_err("listen", error))?;
+            }
         }
         let shared = Arc::new(Shared {
             rt,
@@ -277,9 +313,26 @@ impl Libp2pTransport {
                 }
             });
         }
-        let addr = addr_rx
-            .recv_timeout(Duration::from_secs(10))
-            .map_err(|error| libp2p_err("listen address", error))?;
+        // the ticket advertises the loopback address when a loopback listener answered (the
+        // local tests and a same-host peer keep working), else the first listen address
+        let mut addr = None;
+        let deadline = std::time::Instant::now() + Duration::from_secs(10);
+        while std::time::Instant::now() < deadline {
+            let Ok(candidate) = addr_rx.recv_timeout(Duration::from_secs(5)) else {
+                break;
+            };
+            if candidate.starts_with("/ip4/127.0.0.1/") {
+                addr = Some(candidate);
+                break;
+            }
+            if addr.is_none() {
+                addr = Some(candidate);
+            }
+            if local_only {
+                break;
+            }
+        }
+        let addr = addr.ok_or_else(|| libp2p_err("listen address", "no address was reported"))?;
         let ticket = format!("{LIBP2P_PREFIX}{addr}/p2p/{peer_id}");
         Ok(Self {
             shared,
