@@ -76,10 +76,16 @@ impl Fixture {
             child: Some(child),
             socket: self.socket.clone(),
         };
-        wait_until(Duration::from_secs(5), || {
-            self.state.join("daemon.json").is_file() && self.socket.exists()
-        });
-        wait_until(Duration::from_secs(2), || ping(&self.socket).is_some());
+        assert!(
+            wait_until(Duration::from_secs(30), || {
+                self.state.join("daemon.json").is_file() && self.socket.exists()
+            }),
+            "daemon did not write state/socket within 30s"
+        );
+        assert!(
+            wait_until(Duration::from_secs(30), || ping(&self.socket).is_some()),
+            "daemon did not answer ping within 30s"
+        );
         guard
     }
 
@@ -124,14 +130,15 @@ impl Drop for DaemonGuard {
     }
 }
 
-fn wait_until(timeout: Duration, mut check: impl FnMut() -> bool) {
+fn wait_until(timeout: Duration, mut check: impl FnMut() -> bool) -> bool {
     let deadline = Instant::now() + timeout;
     while Instant::now() < deadline {
         if check() {
-            return;
+            return true;
         }
         thread::sleep(Duration::from_millis(20));
     }
+    check()
 }
 
 fn request(socket: &PathBuf, line: &str) -> Option<Value> {

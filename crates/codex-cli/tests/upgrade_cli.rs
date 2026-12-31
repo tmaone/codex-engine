@@ -72,10 +72,16 @@ impl Fixture {
             .stderr(Stdio::null())
             .spawn()
             .expect("spawn daemon");
-        wait_until(Duration::from_secs(5), || {
-            self.state.join("daemon.json").is_file() && self.socket.exists()
-        });
-        wait_until(Duration::from_secs(2), || ping(&self.socket).is_some());
+        assert!(
+            wait_until(Duration::from_secs(30), || {
+                self.state.join("daemon.json").is_file() && self.socket.exists()
+            }),
+            "daemon did not write state/socket within 30s"
+        );
+        assert!(
+            wait_until(Duration::from_secs(30), || ping(&self.socket).is_some()),
+            "daemon did not answer ping within 30s"
+        );
         child
     }
 
