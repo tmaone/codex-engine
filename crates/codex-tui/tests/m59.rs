@@ -283,6 +283,7 @@ fn editing_a_program_plane_value_stages_and_saves_through_the_gate() {
         file: outside_config.clone(),
         cell: "root.env.TMPDIR".to_string(),
         value: "/tmp/codex/x".to_string(),
+        before: None,
     };
     let refusal = save_staged(dir.path(), std::slice::from_ref(&staged), false, "test")
         .expect_err("outside-root refusal");

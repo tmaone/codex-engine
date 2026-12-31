@@ -242,6 +242,79 @@ impl TerminalKind {
     }
 }
 
+/// The nerd glyph tier's font requirement (§21.13.2, §21.18.1–§21.18.3): the tier needs a Nerd
+/// Font — metadata and offer only, no payload ships in-repo; installing is an external fetch with
+/// consent.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct NerdTierOffer {
+    /// The glyph tier that needs the face (`nerd`).
+    pub tier: &'static str,
+    /// The symbols face the tier is confirmed with.
+    pub face: &'static str,
+    /// The face's licence (`OFL 1.1`).
+    pub licence: &'static str,
+    /// The upstream release page the external fetch would read.
+    pub release_source: &'static str,
+    /// The chosen family (its own Nerd release joins the tier when `family_has_nerd_release`).
+    pub family: String,
+    /// Whether the chosen family has an upstream Nerd release.
+    pub family_has_nerd_release: bool,
+    /// Whether a font payload is bundled in this build (always false: nothing ships in-repo).
+    pub bundled_payload: bool,
+    /// Whether the install is an external fetch (true).
+    pub external_fetch: bool,
+    /// Nothing is fetched without explicit consent.
+    pub consent_required: bool,
+}
+
+impl NerdTierOffer {
+    /// The offer as printed lines.
+    pub fn lines(&self) -> Vec<String> {
+        let mut lines = vec![
+            format!(
+                "nerd tier: glyph tier `{}` needs a Nerd Font ({}, {})",
+                self.tier, self.face, self.licence
+            ),
+            format!(
+                "family: {} (nerd release: {})",
+                self.family, self.family_has_nerd_release
+            ),
+            format!(
+                "source: {} (external fetch with consent)",
+                self.release_source
+            ),
+            format!(
+                "payload bundled in this build: {} — the install is an external fetch, never a copy from the repo",
+                self.bundled_payload
+            ),
+        ];
+        if self.consent_required {
+            lines.push("consent: required before any fetch (re-run with --yes)".to_string());
+        }
+        lines
+    }
+}
+
+/// The nerd tier offer for a family: metadata only, no payload and no network access.
+pub fn nerd_tier_offer(family: &str) -> NerdTierOffer {
+    let has_release = font_set()
+        .iter()
+        .find(|face| face.family == family)
+        .map(|face| face.nerd_release)
+        .unwrap_or(true);
+    NerdTierOffer {
+        tier: "nerd",
+        face: SYMBOLS_FACE.family,
+        licence: SYMBOLS_FACE.licence,
+        release_source: "https://github.com/ryanoasis/nerd-fonts/releases",
+        family: family.to_string(),
+        family_has_nerd_release: has_release,
+        bundled_payload: false,
+        external_fetch: true,
+        consent_required: true,
+    }
+}
+
 /// What `fonts install` offers: the faces it would copy, where, and the config block it would
 /// write — consent is required before anything happens (Q36).
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -256,6 +329,8 @@ pub struct InstallPlan {
     pub marker_block: Option<String>,
     /// Nothing happens without explicit consent.
     pub consent_required: bool,
+    /// The nerd tier offer, when the install targets the `nerd` glyph tier.
+    pub nerd_tier: Option<NerdTierOffer>,
 }
 
 impl InstallPlan {
@@ -277,6 +352,9 @@ impl InstallPlan {
         if let Some(block) = &self.marker_block {
             lines.push("---".to_string());
             lines.push(block.clone());
+        }
+        if let Some(offer) = &self.nerd_tier {
+            lines.extend(offer.lines());
         }
         lines
     }
@@ -321,7 +399,24 @@ pub fn install_plan(
         config_path,
         marker_block,
         consent_required: true,
+        nerd_tier: None,
     }
+}
+
+/// Build the install plan for a family and terminal, with the nerd tier offer appended when
+/// `nerd_tier` is requested (metadata + offer; the install stays an external fetch with consent).
+pub fn install_plan_with_tier(
+    family: &str,
+    terminal: Option<TerminalKind>,
+    home: &Path,
+    macos: bool,
+    nerd_tier: bool,
+) -> InstallPlan {
+    let mut plan = install_plan(family, terminal, home, macos);
+    if nerd_tier {
+        plan.nerd_tier = Some(nerd_tier_offer(family));
+    }
+    plan
 }
 
 /// What an install did.

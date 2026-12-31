@@ -50,4 +50,42 @@ Executor: **development** session (sequential, `main`); persona per `AGENTS.md`.
 
 ## ACK
 
+ACK — ORD-178 (T182) taken: `crates/codex-tui/src/{live.rs, interactive.rs, app.rs, render.rs,
+depth.rs, cursor.rs, find.rs, planview.rs, fonts.rs, lib.rs}`; `crates/codex-cli/src/{tui_cmd.rs,
+fonts_cmd.rs, cli.rs, main.rs, eval_cmd.rs, env_cmd.rs}`; tests `crates/codex-tui/tests/tui_wiring_b.rs`
+(4) and `crates/codex-cli/tests/tui_wiring_b.rs` (4); `benches/TUI-NFR.md`;
+`plans/TUI-WIRING-B-RESULTS.md`; record D316; `tests/TUI-WIRING-B-EXIT.md`; NEXT-STEPS.
+
 ## RESULT
+
+Delivered on `main`; `tests/TUI-WIRING-B-EXIT.md`; `docs/implementation/plans/TUI-WIRING-B-RESULTS.md`;
+record D316; `benches/TUI-NFR.md`; NEXT-STEPS entry added.
+
+- **Live lazygit run** — `Live::git_pane` (`:git` / `:lazygit`): lazygit on PATH is spawned in the
+  native pane through the PTY relay (`PtySession` + `Screen`); the interactive loop and the
+  harness relay keys and pump output; an exit records its code; absent → `lazygit not found on
+  PATH — install lazygit to open the git pane`, no panic.
+- **Pointer completeness** — wheel scrolls the view body (3 lines a notch, per-view offset), the
+  find cursor and the jobs selection; per-row modal hits focus the clicked row
+  (`find.active`/`find.cursor`, `sheet_selected`).
+- **Gradients** — top bar row, modal header row (find, jobs, glyphs) and focused pane title tab
+  painted from the §21.16.4 gradients (background only, depth-aware; flat pairs and 16-colour
+  paint nothing). **Nerd tier** — `fonts::nerd_tier_offer` metadata; `config fonts install
+  --nerd-tier` offers it; `--yes` without a bundled payload reports the external fetch (exit 1) —
+  blocker recorded in D316: no payload ships in-repo.
+- **Location cursor** — `dir` abbreviated fs path, `loc` from `LocationCursor::loc_segment` (graph
+  `▦`, fs `▸`, ASCII `g:`/`f:`); the prompt draws the cursor prefix line when wired; snapshot and
+  unwired default unchanged.
+- **Measurements** — `benches/TUI-NFR.md`: Apple M1, macOS 27.3.1, rustc 1.101.0, commit
+  `786d465`, 2026-12-31; idle CPU 0.59–0.79 % (10.14 s PTY windows), input latency median
+  0.09–0.12 ms / p95 0.18–0.21 ms (24 samples), frame budget avg 2.37–3.16 ms / p95 4.60–5.85 ms
+  / max ≤ 11.22 ms (budget 16.7 ms). New `codex tui --bench-frames N`.
+- **Planes unset** — Ctrl+U marks `(unset)`; staging runs `Op::SetRemove` through the write gate
+  with the variable's `before` word; `StagedPlaneEdit.before`; fish cell `root.<VAR>`.
+- Tests: `crates/codex-tui/tests/tui_wiring_b.rs` (4) and `crates/codex-cli/tests/tui_wiring_b.rs`
+  (4); `tui_wiring.rs` loc assertion updated; `m59.rs` gains `before: None`.
+- `cargo fmt --all -- --check` clean; `cargo clippy --workspace --all-targets -- -D warnings`
+  clean; `cargo test --workspace --no-fail-fast` **1234 passed, 0 failed**; docs built.
+- Carried: an actual external nerd-font fetch with consent/licence gate; fish `-=` keeps the empty
+  declaration (`set -x PAGER`).
+

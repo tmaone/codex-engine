@@ -65,6 +65,20 @@ fn run_inner(mut app: App, mut live: Option<Live>) -> Result<(), String> {
             match event::read() {
                 Ok(Event::Key(key_event)) => {
                     let key = map_key(key_event);
+                    // a host program in the pane takes the keys (the workspace's quit chord and
+                    // the interrupt still belong to the workspace)
+                    if let Some(live) = live.as_mut()
+                        && live.host_active()
+                        && !crate::keys::is_interrupt(key)
+                        && !(key.mods.ctrl && key.mods.shift)
+                    {
+                        let bytes = crate::live::key_bytes(key);
+                        if !bytes.is_empty() {
+                            live.host_input(&bytes);
+                            live.pump_host(&mut app);
+                        }
+                        continue;
+                    }
                     let effects = app.handle_key(key, Instant::now());
                     for effect in effects {
                         match effect {
@@ -97,6 +111,8 @@ fn run_inner(mut app: App, mut live: Option<Live>) -> Result<(), String> {
                         for (line, outcome) in events {
                             live.command(&mut app, &line, &outcome);
                         }
+                        live.post_command(&mut app);
+                        live.pump_host(&mut app);
                         live.refresh(&mut app);
                     }
                 }
@@ -109,6 +125,7 @@ fn run_inner(mut app: App, mut live: Option<Live>) -> Result<(), String> {
             app.micro.tick(now);
             if let Some(live) = live.as_mut() {
                 live.tick(&mut app, now);
+                live.pump_host(&mut app);
             }
         }
     };

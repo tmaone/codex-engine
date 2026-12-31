@@ -350,6 +350,7 @@ fn main() -> ExitCode {
             planes,
             cards,
             harness,
+            bench_frames,
         } => {
             return ExitCode::from(
                 u8::try_from(tui_cmd::run(tui_cmd::TuiOptions {
@@ -367,6 +368,7 @@ fn main() -> ExitCode {
                     planes,
                     cards,
                     harness,
+                    bench_frames,
                 }))
                 .unwrap_or(1),
             );

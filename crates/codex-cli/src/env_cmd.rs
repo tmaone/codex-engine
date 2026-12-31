@@ -354,6 +354,7 @@ fn run_set(
         file: file.to_path_buf(),
         cell: format!("root.env.{name}"),
         value: value.to_string(),
+        before: None,
     };
     println!(
         "offer: set env.{name} on the {plane} plane in {} through the write gate",

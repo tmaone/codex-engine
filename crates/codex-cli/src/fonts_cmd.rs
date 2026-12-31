@@ -3,7 +3,7 @@
 //! fonts directory.
 
 use codex_tui::fonts::{
-    FontInstaller, StubInstaller, TerminalKind, family_count, font_set, install_plan,
+    FontInstaller, StubInstaller, TerminalKind, family_count, font_set, install_plan_with_tier,
 };
 
 use crate::cli::FontsCommand;
@@ -50,6 +50,7 @@ pub(crate) fn run(command: &FontsCommand) -> i32 {
             terminal,
             yes,
             stub_root,
+            nerd_tier,
         } => {
             let family = family
                 .clone()
@@ -66,11 +67,12 @@ pub(crate) fn run(command: &FontsCommand) -> i32 {
                 }
             };
             let home = std::env::var("HOME").unwrap_or_else(|_| ".".to_string());
-            let plan = install_plan(
+            let plan = install_plan_with_tier(
                 &family,
                 kind,
                 std::path::Path::new(&home),
                 cfg!(target_os = "macos"),
+                *nerd_tier,
             );
             for line in plan.lines() {
                 println!("{line}");
@@ -82,9 +84,16 @@ pub(crate) fn run(command: &FontsCommand) -> i32 {
             // --yes with a stub root installs through the stub installer (tests, dry runs);
             // without font payloads bundled in this build there is nothing real to copy
             let Some(stub_root) = stub_root else {
-                eprintln!(
-                    "codex fonts: no font payload is bundled in this build — nothing was installed (use --stub-root for a dry run)"
-                );
+                if let Some(offer) = &plan.nerd_tier {
+                    eprintln!(
+                        "codex fonts: the nerd tier install is an external fetch from {} — no font payload is bundled in this build, so nothing was fetched or installed (consent never covers an implicit fetch; use --stub-root for a dry run)",
+                        offer.release_source
+                    );
+                } else {
+                    eprintln!(
+                        "codex fonts: no font payload is bundled in this build — nothing was installed (use --stub-root for a dry run)"
+                    );
+                }
                 return 1;
             };
             let installer = StubInstaller::new(stub_root);

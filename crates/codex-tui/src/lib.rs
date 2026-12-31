@@ -40,10 +40,14 @@ pub mod views;
 
 pub use app::{App, Effect, Motion};
 pub use bars::{BarsView, SegmentDef, WidthClass, compose, default_segments};
+pub use cursor::Notation as CursorNotation;
 pub use cursor::{LocationCursor, Notation};
 pub use depth::{Depth, Float, Gradient, GradientDir, JOB_ALPHA, Layer, scrim_colors};
 pub use find::{FindItem, FindModal, Section, StagedEdit};
-pub use fonts::{FontFamily, FontInstaller, InstallPlan, StubInstaller, TerminalKind, font_set};
+pub use fonts::{
+    FontFamily, FontInstaller, InstallPlan, NerdTierOffer, StubInstaller, TerminalKind, font_set,
+    install_plan_with_tier, nerd_tier_offer,
+};
 pub use glyph_tier::{GlyphTest, GlyphTier, Noun, ProbeRow, probe_table};
 pub use glyphs::{BorderFamily, BorderToken, GlyphProfile};
 pub use hist::HistRing;

@@ -175,8 +175,11 @@ pub struct StagedPlaneEdit {
     pub file: PathBuf,
     /// The gate cell inside the file (`root.env.TMPDIR`).
     pub cell: String,
-    /// The value to write.
+    /// The value to write (`(unset)` stages the gate's remove op).
     pub value: String,
+    /// The value before the edit: the removed word for an unset (the shell adapters remove the
+    /// value's own word), `None` when unknown.
+    pub before: Option<String>,
 }
 
 /// What a key did in the plane view.
@@ -815,14 +818,29 @@ impl PlanView {
                 self.edit = None;
                 PlanAction::Cancel
             }
+            Code::Char('u') if ctrl => {
+                edit.after = "(unset)".to_string();
+                PlanAction::Message(format!(
+                    "unset staged for env.{}@{} — Enter stages the remove, Ctrl+S saves",
+                    edit.var, edit.plane
+                ))
+            }
             Code::Enter => {
                 let edit = self.edit.take().expect("edit modal is open");
+                // the gate cell is the file's own vocabulary: a fish file addresses variables as
+                // `root.NAME`; the other planes keep the `root.env.NAME` cell (T182)
+                let cell = if edit.file.extension().is_some_and(|ext| ext == "fish") {
+                    format!("root.{}", edit.var)
+                } else {
+                    format!("root.env.{}", edit.var)
+                };
                 let staged = StagedPlaneEdit {
                     var: edit.var.clone(),
                     plane: edit.plane.clone(),
                     file: edit.file.clone(),
-                    cell: format!("root.env.{}", edit.var),
+                    cell,
                     value: edit.after.clone(),
+                    before: Some(edit.before.clone()),
                 };
                 self.staged.push(staged.clone());
                 self.message = Some(format!(
@@ -879,14 +897,26 @@ pub fn save_staged(
         let cell = codex_proto::parse_path(&edit.cell).map_err(|error| format!("{error:?}"))?;
         let target = codex_write::WriteTarget::new(edit.file.clone(), cell);
         let options = codex_write::PlanOptions::new(root).with_allow_outside_state(allow_outside);
-        let plan = codex_write::plan_write(
-            &target,
-            codex_write::Op::Set,
-            &DataValue::Str(edit.value.clone()),
-            &options,
-        )
-        .map_err(|error| describe(&error))?;
-        let request = codex_write::CommitRequest::from_plan(&plan, "set");
+        // `(unset)` stages the gate's remove op (T179 `Op::SetRemove`), not an empty string
+        let unset = edit.value == "(unset)";
+        let (op, value, verb) = if unset {
+            // the gate's remove op takes one string word: the shell adapters remove that word
+            // (the variable's current value), so the unset carries the `before` value
+            (
+                codex_write::Op::SetRemove,
+                DataValue::Str(edit.before.clone().unwrap_or_default()),
+                "unset",
+            )
+        } else {
+            (
+                codex_write::Op::Set,
+                DataValue::Str(edit.value.clone()),
+                "set",
+            )
+        };
+        let plan = codex_write::plan_write(&target, op, &value, &options)
+            .map_err(|error| describe(&error))?;
+        let request = codex_write::CommitRequest::from_plan(&plan, verb);
         let state =
             codex_write::StateDir::at(root.join(".codex-state")).map_err(|e| describe(&e))?;
         let commit_options = codex_write::CommitOptions::new(state, who, 0);

@@ -243,6 +243,9 @@ pub struct Gradient {
 /// The ΔE threshold below which a stop pair renders flat (§21.16.4).
 pub const GRADIENT_MIN_DELTA_E: f64 = 8.0;
 
+/// The focused-tab ramp cap (§21.16.4 `focus.ring` `max = 30`).
+const GRADIENT_FOCUS_MAX_CELLS: u16 = 30;
+
 /// The maximum ramp length (cells) a gradient may span (§21.16.4 `max = 40`).
 pub const GRADIENT_MAX_CELLS: u16 = 40;
 
@@ -263,6 +266,28 @@ impl Gradient {
         let from = theme.hex(crate::theme::Role::Panel).unwrap_or("#000000");
         let to = theme.hex(crate::theme::Role::Bg).unwrap_or("#000000");
         Self::new(from, to, GradientDir::Horizontal, GRADIENT_MAX_CELLS)
+    }
+
+    /// The modal header row's gradient (§21.16.4): `surface.panel` → `bg`.
+    pub fn modal_header(theme: &Theme) -> Self {
+        let from = theme.hex(crate::theme::Role::Panel).unwrap_or("#000000");
+        let to = theme.hex(crate::theme::Role::Bg).unwrap_or("#000000");
+        Self::new(from, to, GradientDir::Horizontal, GRADIENT_MAX_CELLS)
+    }
+
+    /// The focused pane's title tab gradient (§21.16.4 `focus.ring`): `accent` →
+    /// `accent` blended 15 % toward `bg`, at most 30 cells.
+    pub fn focus_tab(theme: &Theme) -> Self {
+        use crate::theme::Role;
+        let accent = theme.hex(Role::Accent).unwrap_or("#b3a6ff").to_string();
+        let bg = theme.hex(Role::Bg).unwrap_or("#000000").to_string();
+        let to = blend_hex(&accent, &bg, 0.15).unwrap_or_else(|| accent.clone());
+        Self::new(
+            &accent,
+            &to,
+            GradientDir::Horizontal,
+            GRADIENT_FOCUS_MAX_CELLS,
+        )
     }
 
     /// Whether the ramp is invisible and therefore renders flat (ΔE < 8, by rule).

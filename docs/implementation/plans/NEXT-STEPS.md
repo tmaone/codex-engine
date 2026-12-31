@@ -332,3 +332,14 @@ M5 **closed** (2026-12-30): `tests/M5-EXIT.md`; carried item: zsh/bash adapters 
   TUI-WIRING-A-RESULTS.md. `codex j session <verb>` resolves like `codex j <verb>`.
   Carried: lazygit handover, real-terminal NFR measurements.
 
+## T182 TUI wiring B (2026-12-31)
+
+- Workspace finished: `:git` runs lazygit in the native pane through the PTY relay (absent →
+  message); wheel scroll and modal click focus (`modal:find:<section>:<row>`, `modal:jobs:<row>`);
+  gradients at the three §21.16.4 chrome spots (depth-aware, flat pairs paint nothing); nerd tier
+  offered by `config fonts install --nerd-tier` (external fetch with consent, no payload — blocker
+  recorded); location cursor in prompt and bars (both notations); plane edit `Ctrl+U` unset →
+  gate `Op::SetRemove` with the `before` word, fish cells `root.<VAR>`. Real-terminal NFR numbers
+  in `benches/TUI-NFR.md` (idle CPU 0.59–0.79 %, input median 0.09–0.12 ms, frame avg ≈3 ms at
+  120×40; `codex tui --bench-frames N`). Exit `tests/TUI-WIRING-B-EXIT.md`; record D316.
+

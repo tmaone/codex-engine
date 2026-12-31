@@ -479,6 +479,10 @@ command run)."
         /// cmd:<line>` (prints the final frame; journals into the session root)
         #[arg(long, value_name = "SCRIPT")]
         harness: Option<String>,
+        /// Measure the frame budget: render N frames of the wired workspace (size from
+        /// --snapshot WxH, default 120x40) and print avg/p95/max ms
+        #[arg(long, value_name = "N")]
+        bench_frames: Option<u32>,
     },
 }
 
@@ -595,6 +599,10 @@ pub(crate) enum FontsCommand {
         /// Install through the stub installer into this directory (tests/dry runs only)
         #[arg(long)]
         stub_root: Option<std::path::PathBuf>,
+        /// Offer the nerd glyph tier's font requirement (metadata + offer; external fetch with
+        /// consent, no payload bundled)
+        #[arg(long)]
+        nerd_tier: bool,
     },
 }
 

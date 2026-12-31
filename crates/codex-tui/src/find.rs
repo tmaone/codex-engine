@@ -42,6 +42,24 @@ impl Section {
             Section::Sessions => "sessions",
         }
     }
+
+    /// The section's click id (`executables`, `configs`, `paths-files`, `sessions`).
+    pub const fn id(self) -> &'static str {
+        match self {
+            Section::Executables => "executables",
+            Section::Configs => "configs",
+            Section::PathsFiles => "paths-files",
+            Section::Sessions => "sessions",
+        }
+    }
+
+    /// Parse a click id back to a section.
+    pub fn from_id(id: &str) -> Option<Section> {
+        Section::ALL
+            .iter()
+            .copied()
+            .find(|section| section.id() == id)
+    }
 }
 
 /// One item the modal can find.

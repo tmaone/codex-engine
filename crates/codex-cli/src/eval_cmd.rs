@@ -191,6 +191,7 @@ fn tui_default() -> ExitCode {
         planes: None,
         cards: None,
         harness: None,
+        bench_frames: None,
     });
     ExitCode::from(u8::try_from(code).unwrap_or(1))
 }

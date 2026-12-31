@@ -74,9 +74,17 @@ fn live_metrics_sample_at_their_cadences_without_input_and_idle_wakes_stay_one_p
         app.values.get("dir").map(String::as_str),
         Some(cwd.as_str())
     );
+    // the location cursor's loc segment carries the fs notation glyph (T182)
+    let loc_expected = format!("▸ {cwd}");
     assert_eq!(
         app.values.get("loc").map(String::as_str),
-        Some(cwd.as_str())
+        Some(loc_expected.as_str())
+    );
+    assert!(!app.cursor.has_both());
+    assert!(
+        app.cursor
+            .loc_segment(app.glyph_profile(), &app.home)
+            .starts_with('▸')
     );
     let clock = app.values.get("clock").cloned().unwrap_or_default();
     assert_eq!(clock.len(), 5, "HH:MM clock: {clock:?}");

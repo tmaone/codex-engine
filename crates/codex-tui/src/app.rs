@@ -133,6 +133,15 @@ pub struct App {
     /// Every `:command` that ran, in order, with its outcome (the live loop records them into
     /// the journal — T181).
     pub command_events: Vec<(String, Result<String, String>)>,
+    /// The location cursor (§21.20): the graph location and the fs working directory, drawn in
+    /// the prompt and the bars (T182).
+    pub cursor: crate::cursor::LocationCursor,
+    /// The home directory for the cursor's `~` abbreviation.
+    pub home: std::path::PathBuf,
+    /// The scroll offset of each view body (each view keeps its own state, §21.16.5).
+    pub view_scroll: BTreeMap<ViewId, usize>,
+    /// The focused row of the jobs sheet (pointer focus).
+    pub sheet_selected: Option<usize>,
 }
 
 impl Default for App {
@@ -192,6 +201,12 @@ impl App {
             now: Instant::now(),
             last_command: None,
             command_events: Vec::new(),
+            cursor: crate::cursor::LocationCursor::default(),
+            home: std::env::var("HOME")
+                .map(std::path::PathBuf::from)
+                .unwrap_or_else(|_| std::path::PathBuf::from(".")),
+            view_scroll: BTreeMap::new(),
+            sheet_selected: None,
         }
     }
 
@@ -309,6 +324,9 @@ impl App {
             self.strip.set_active(ViewId::Work);
             self.dirty = true;
             Ok("view: work".to_string())
+        } else if trimmed == ":git" || trimmed == ":lazygit" {
+            // the git pane trigger: the live loop runs lazygit in the pane through the PTY relay
+            Ok("git pane: lazygit".to_string())
         } else {
             Err(format!("unknown command: {trimmed}"))
         };
@@ -461,7 +479,40 @@ impl App {
                     self.dispatch_click(&id, now, &mut effects);
                 }
             }
-            MouseKind::WheelUp | MouseKind::WheelDown => {}
+            MouseKind::WheelUp | MouseKind::WheelDown => {
+                let down = matches!(event.kind, MouseKind::WheelDown);
+                if self.sheet_open {
+                    let count = self.jobs.len();
+                    if count > 0 {
+                        let current = self.sheet_selected.unwrap_or(0);
+                        let next = if down {
+                            (current + 1).min(count - 1)
+                        } else {
+                            current.saturating_sub(1)
+                        };
+                        self.sheet_selected = Some(next);
+                    }
+                } else if self.find.open {
+                    let counts: Vec<(crate::find::Section, usize)> = self
+                        .find
+                        .rows(&self.find_items)
+                        .into_iter()
+                        .map(|(section, rows)| (section, rows.len()))
+                        .collect();
+                    self.find.move_cursor(down, &counts);
+                } else if self.strip.active != ViewId::Work {
+                    // the wheel scrolls the view body (3 lines a notch, clamped to the body)
+                    let view = self.strip.active;
+                    let total = self.view_bodies.get(&view).map(Vec::len).unwrap_or(0);
+                    let current = self.view_scroll.get(&view).copied().unwrap_or(0);
+                    let next = if down {
+                        (current + 3).min(total.saturating_sub(1))
+                    } else {
+                        current.saturating_sub(3)
+                    };
+                    self.view_scroll.insert(view, next);
+                }
+            }
         }
         effects
     }
@@ -471,6 +522,26 @@ impl App {
         // action when the modal dismisses on outside clicks (§21.17 "Raising")
         let modal_open = self.find.open || self.sheet_open || self.glyph_test.is_some();
         if modal_open {
+            // a click inside the modal focuses the clicked row/field (T182 pointer completeness)
+            if let Some(rest) = id.strip_prefix("modal:find:") {
+                if let Some((section, index)) = rest.split_once(':') {
+                    if let Some(section) = crate::find::Section::from_id(section) {
+                        self.find.active = section;
+                    }
+                    if let Ok(index) = index.parse::<usize>() {
+                        self.find.cursor = index;
+                    }
+                    self.dirty = true;
+                }
+                return;
+            }
+            if let Some(rest) = id.strip_prefix("modal:jobs:") {
+                if let Ok(index) = rest.parse::<usize>() {
+                    self.sheet_selected = Some(index);
+                    self.dirty = true;
+                }
+                return;
+            }
             if id.starts_with("modal:") {
                 return;
             }

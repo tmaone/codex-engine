@@ -81,6 +81,15 @@ impl LocationCursor {
         }
     }
 
+    /// The prompt's location prefix: `None` when the cursor is empty (an unwired workspace), so
+    /// the default prompt stays the bare input line.
+    pub fn prompt_prefix(&self, profile: GlyphProfile, home: &Path) -> Option<String> {
+        if self.graph.is_none() && self.fs.is_none() {
+            return None;
+        }
+        Some(self.prefix(profile, home))
+    }
+
     /// The plain-REPL tree block: where you are, with a child count when known. A graph location
     /// names the graph address; an fs-only cursor names the directory.
     pub fn tree_block(

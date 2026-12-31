@@ -28,6 +28,7 @@ pub(crate) struct TuiOptions {
     pub planes: Option<std::path::PathBuf>,
     pub cards: Option<std::path::PathBuf>,
     pub harness: Option<String>,
+    pub bench_frames: Option<u32>,
 }
 
 /// Run `codex tui`.
@@ -47,6 +48,7 @@ pub(crate) fn run(options: TuiOptions) -> i32 {
         planes,
         cards,
         harness,
+        bench_frames,
     } = options;
     if triggers {
         for rule in &BUILTINS {
@@ -105,6 +107,14 @@ pub(crate) fn run(options: TuiOptions) -> i32 {
             }
         }
         return i32::from(failed);
+    }
+    if let Some(frames) = bench_frames {
+        return run_frame_bench(
+            frames,
+            snapshot.as_deref(),
+            theme.as_deref(),
+            preset.as_deref(),
+        );
     }
     if let Some(script) = harness {
         return run_harness_mode(
@@ -378,4 +388,45 @@ impl codex_tui::metrics::Sampler for SnapshotSampler {
     fn name(&self) -> &'static str {
         "snapshot"
     }
+}
+
+/// `codex tui --bench-frames N [--snapshot WxH]`: measure the frame budget of the wired
+/// workspace — render N frames and report avg/p95/max milliseconds (the §21 NFR frame budget).
+fn run_frame_bench(
+    frames: u32,
+    size: Option<&str>,
+    theme: Option<&str>,
+    preset: Option<&str>,
+) -> i32 {
+    let (width, height) = size.and_then(parse_size).unwrap_or((120, 40));
+    let mut app = build_app(theme, preset);
+    let mut live = codex_tui::Live::start(
+        std::env::current_dir()
+            .map(|path| path.display().to_string())
+            .unwrap_or_else(|_| "/".to_string()),
+        None,
+        Some(codex_graph::Graph::host()),
+    );
+    live.wire(&mut app);
+    let frames = frames.max(1);
+    let mut timings = Vec::with_capacity(frames as usize);
+    for _ in 0..frames {
+        let start = std::time::Instant::now();
+        match codex_tui::render_to_text(&mut app, width, height) {
+            Ok(_) => timings.push(start.elapsed().as_secs_f64() * 1000.0),
+            Err(error) => {
+                eprintln!("codex tui: {error}");
+                return 1;
+            }
+        }
+    }
+    timings.sort_by(|a, b| a.partial_cmp(b).unwrap_or(std::cmp::Ordering::Equal));
+    let avg = timings.iter().sum::<f64>() / timings.len() as f64;
+    let p95 = timings[(timings.len() * 95 / 100).min(timings.len() - 1)];
+    let max = timings[timings.len() - 1];
+    println!(
+        "frame budget: {frames} frames at {width}x{height} — avg {avg:.2} ms, p95 {p95:.2} ms, max {max:.2} ms (budget 16.7 ms)"
+    );
+    live.close("ok");
+    0
 }

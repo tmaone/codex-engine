@@ -10,7 +10,7 @@ use ratatui::text::{Line, Span};
 use ratatui::widgets::{Block, Borders, Clear, Paragraph};
 
 use crate::app::App;
-use crate::depth::{Layer, scrim_colors};
+use crate::depth::{Gradient, Layer, scrim_colors};
 use crate::find::Section;
 use crate::glyphs::{BorderToken, GlyphProfile, fold_ascii};
 use crate::jobs::sheet_lines;
@@ -63,6 +63,11 @@ impl App {
             }
             self.hits.push(strip_rect, Layer::Bars, 0, "bar:top");
             top_rows = 1;
+            // the top bar carries the §21.16.4 bar gradient (background only)
+            let bar_gradient = Gradient::bar(&self.theme);
+            let depth = self.depth;
+            let buf = frame.buffer_mut();
+            paint_gradient_row(buf, area.x, area.y, area.width, &bar_gradient, depth);
         }
         let bottom_rows = 1u16.min(area.height);
         let bottom_rect = Rect::new(
@@ -215,19 +220,38 @@ impl App {
             let inner = block.inner(rect);
             frame.render_widget(Clear, rect);
             frame.render_widget(block, rect);
-            let lines: Vec<Line> = sheet_lines(&self.jobs)
-                .into_iter()
-                .map(|line| {
+            let rows = sheet_lines(&self.jobs);
+            let lines: Vec<Line> = rows
+                .iter()
+                .enumerate()
+                .map(|(index, line)| {
                     let line = if profile == GlyphProfile::Ascii {
-                        fold_ascii(&line)
+                        fold_ascii(line)
                     } else {
-                        line
+                        line.clone()
                     };
-                    Line::from(Span::styled(line, style_text))
+                    let style = if self.sheet_selected == Some(index) {
+                        style_accent
+                    } else {
+                        style_text
+                    };
+                    Line::from(Span::styled(line, style))
                 })
                 .collect();
             frame.render_widget(Paragraph::new(lines), inner);
             self.hits.push(rect, Layer::Modal, 0, "modal:jobs");
+            for index in 0..rows.len().min(usize::from(inner.height)) {
+                self.hits.push(
+                    Rect::new(inner.x, inner.y + index as u16, inner.width, 1),
+                    Layer::Modal,
+                    1,
+                    format!("modal:jobs:{index}"),
+                );
+            }
+            let gradient = Gradient::modal_header(&self.theme);
+            let depth = self.depth;
+            let buf = frame.buffer_mut();
+            paint_gradient_row(buf, rect.x, rect.y, rect.width, &gradient, depth);
         }
         if let Some(test) = &self.glyph_test {
             let width = 60.min(area.width.saturating_sub(2)).max(24);
@@ -262,6 +286,10 @@ impl App {
             lines.push(Line::from(Span::styled(test.question(), style_muted)));
             frame.render_widget(Paragraph::new(lines), inner);
             self.hits.push(rect, Layer::Modal, 0, "modal:glyphs");
+            let gradient = Gradient::modal_header(&self.theme);
+            let depth = self.depth;
+            let buf = frame.buffer_mut();
+            paint_gradient_row(buf, rect.x, rect.y, rect.width, &gradient, depth);
         }
     }
 
@@ -301,7 +329,7 @@ impl App {
                 .border_set(border_set)
                 .border_style(border)
                 .title(Span::styled(
-                    header,
+                    header.clone(),
                     if focused { style_accent } else { style_muted },
                 ));
             let inner = block.inner(rect);
@@ -309,6 +337,9 @@ impl App {
             let lines: Vec<Line> = match kind {
                 PaneKind::Prompt => {
                     let mut lines = Vec::new();
+                    if let Some(prefix) = self.cursor.prompt_prefix(profile, &self.home) {
+                        lines.push(Line::from(Span::styled(prefix, style_accent)));
+                    }
                     if let Some(counter) = self.prompt.counter() {
                         lines.push(Line::from(Span::styled(counter, style_muted)));
                     }
@@ -336,6 +367,14 @@ impl App {
                     .unwrap_or_default(),
             };
             frame.render_widget(Paragraph::new(lines), inner);
+            if focused {
+                // the focused pane's title tab carries the focus gradient (§21.16.4)
+                let tab_width = (header.chars().count() as u16).min(rect.width);
+                let gradient = Gradient::focus_tab(&self.theme);
+                let depth = self.depth;
+                let buf = frame.buffer_mut();
+                paint_gradient_row(buf, rect.x, rect.y, tab_width, &gradient, depth);
+            }
             if id == self.workspace.focus() && self.locked {
                 let lock_rect = Rect::new(inner.x, inner.y, inner.width.min(6), 1);
                 frame.render_widget(Paragraph::new("LOCK").style(style_warn), lock_rect);
@@ -368,8 +407,10 @@ impl App {
         } else {
             self.view_bodies.get(&view).cloned().unwrap_or_default()
         };
+        let offset = self.view_scroll.get(&view).copied().unwrap_or(0);
         let lines: Vec<Line> = body
             .iter()
+            .skip(offset)
             .take(usize::from(inner.height))
             .map(|line| {
                 let line = if profile == GlyphProfile::Ascii {
@@ -543,7 +584,7 @@ impl App {
     }
 
     fn draw_find(
-        &self,
+        &mut self,
         frame: &mut Frame,
         area: Rect,
         style_text: Style,
@@ -571,6 +612,7 @@ impl App {
             Section::Sessions,
         ];
         let col_width = inner.width / 4;
+        self.hits.push(rect, Layer::Modal, 0, "modal:find");
         for (index, section) in sections.iter().enumerate() {
             let x = inner.x + col_width * index as u16;
             let cell = Rect::new(
@@ -612,6 +654,13 @@ impl App {
                             style_text
                         },
                     )));
+                    // the row's click region: a click focuses the clicked item in its section
+                    self.hits.push(
+                        Rect::new(cell.x, cell.y + 1 + row_index as u16, cell.width, 1),
+                        Layer::Modal,
+                        1,
+                        format!("modal:find:{}:{row_index}", section.id()),
+                    );
                 }
             }
             frame.render_widget(Paragraph::new(lines), cell);
@@ -636,6 +685,39 @@ impl App {
                 1,
             ),
         );
+        // the modal's header row carries the §21.16.4 modal-header gradient
+        let gradient = Gradient::modal_header(&self.theme);
+        let depth = self.depth;
+        let buf = frame.buffer_mut();
+        paint_gradient_row(buf, rect.x, rect.y, rect.width, &gradient, depth);
+    }
+}
+
+/// Paint a surface gradient (§21.16.4) across one row: the background only, never the glyphs or
+/// the foregrounds. A flat pair (ΔE < 8) or a degraded depth paints nothing.
+fn paint_gradient_row(
+    buf: &mut Buffer,
+    x: u16,
+    y: u16,
+    width: u16,
+    gradient: &Gradient,
+    depth: ColorDepth,
+) {
+    if !gradient.computed_at(depth) || width == 0 {
+        return;
+    }
+    let area = buf.area;
+    for index in 0..usize::from(width) {
+        let cx = x + index as u16;
+        if cx >= area.x + area.width || y >= area.y + area.height || y < area.y {
+            break;
+        }
+        let Some(color) = gradient.cell(index, usize::from(width), depth) else {
+            continue;
+        };
+        if let Some(cell) = buf.cell_mut(ratatui::layout::Position::new(cx, y)) {
+            cell.bg = color;
+        }
     }
 }
 

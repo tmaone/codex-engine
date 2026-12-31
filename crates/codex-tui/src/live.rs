@@ -18,9 +18,11 @@ use codex_journal::writer::{SessionMeta, SessionWriter};
 use codex_proto::{CellPath, DataValue, Facet};
 
 use crate::app::{App, Effect};
+use crate::cursor::{LocationCursor, abbreviate_home};
 use crate::jobs::sheet_lines;
 use crate::keys::{Code, Key, Mods};
 use crate::metrics::{MetricKind, Sampler, SysSampler};
+use crate::pty::{PtySession, Screen};
 use crate::render_to_text;
 use crate::views::ViewId;
 
@@ -38,6 +40,23 @@ pub struct Live {
     virtual_clock: Option<u64>,
     /// The last error seen while recording or closing the journal.
     pub last_error: Option<String>,
+    /// A host program running in the workspace's native pane through the PTY relay (`:git`
+    /// starts `lazygit`; T182).
+    host: Option<HostRun>,
+    /// The last `:command` line recorded, for [`Live::post_command`].
+    last_command_line: Option<String>,
+}
+
+/// The native pane the git pane runs in.
+const HOST_PANE: u32 = 1;
+
+/// A host program running in a pane: its PTY session and the emulated screen.
+struct HostRun {
+    program: String,
+    session: PtySession,
+    screen: Screen,
+    rows: u16,
+    cols: u16,
 }
 
 impl std::fmt::Debug for Live {
@@ -48,6 +67,10 @@ impl std::fmt::Debug for Live {
             .field("session", &self.writer.as_ref().map(SessionWriter::id))
             .field("recent", &self.recent.len())
             .field("last_error", &self.last_error)
+            .field(
+                "host",
+                &self.host.as_ref().map(|host| host.program.as_str()),
+            )
             .finish()
     }
 }
@@ -70,6 +93,8 @@ impl Live {
             recent: Vec::new(),
             virtual_clock: None,
             last_error: None,
+            host: None,
+            last_command_line: None,
         };
         if let Some(root) = session_root {
             match SessionWriter::create(&root, SessionMeta::at(cwd)) {
@@ -130,8 +155,13 @@ impl Live {
     /// Wire the initial state: bar values, the graph pane body, the views, the three metric
     /// widgets.
     pub fn wire(&mut self, app: &mut App) {
-        app.set_value("dir", self.cwd.clone());
-        app.set_value("loc", self.cwd.clone());
+        // the location cursor (§21.20): the fs notation in the bars and the prompt prefix
+        let profile = app.glyph_profile();
+        let home = app.home.clone();
+        let cursor = LocationCursor::at(self.cwd.clone());
+        app.cursor = cursor.clone();
+        app.set_value("dir", abbreviate_home(Path::new(&self.cwd), &home));
+        app.set_value("loc", cursor.loc_segment(profile, &home));
         app.set_value("clock", clock_text(self.now_ms()));
         app.set_value("state", self.state_text(app));
         app.set_value("fg", self.foreground_text(app));
@@ -322,10 +352,106 @@ impl Live {
 
     /// A `:command` ran: record the `eval` and its `output` (or `error`).
     pub fn command(&mut self, app: &mut App, line: &str, outcome: &Result<String, String>) {
+        self.last_command_line = Some(line.to_string());
         self.record(Kind::Eval, line.to_string(), app);
         match outcome {
             Ok(text) => self.record(Kind::Output, text.trim().to_string(), app),
             Err(error) => self.record(Kind::Error, error.clone(), app),
+        }
+    }
+
+    /// The git pane trigger (T182): run `lazygit` in the workspace's native pane through the PTY
+    /// relay when it is on PATH; absent → a recorded message, never a panic.
+    pub fn git_pane(&mut self, app: &mut App) -> bool {
+        if self.host.is_some() {
+            self.recent
+                .push("lazygit is already running in the pane".to_string());
+            self.refresh(app);
+            return true;
+        }
+        let Some(program) = which_on_path("lazygit") else {
+            self.recent.push(
+                "lazygit not found on PATH — install lazygit to open the git pane".to_string(),
+            );
+            self.refresh(app);
+            return false;
+        };
+        let cols = app.area.width.saturating_sub(2).clamp(40, 160);
+        let rows = app.area.height.saturating_sub(6).clamp(8, 60);
+        match PtySession::spawn(&[program.to_string_lossy().as_ref()], rows, cols) {
+            Ok(session) => {
+                self.host = Some(HostRun {
+                    program: "lazygit".to_string(),
+                    session,
+                    screen: Screen::new(rows, cols),
+                    rows,
+                    cols,
+                });
+                self.recent.push("git pane: lazygit running".to_string());
+                self.pump_host(app);
+                true
+            }
+            Err(error) => {
+                self.recent
+                    .push(format!("git pane: cannot spawn lazygit: {error}"));
+                self.refresh(app);
+                false
+            }
+        }
+    }
+
+    /// Whether a host program is running in the pane.
+    pub fn host_active(&self) -> bool {
+        self.host.is_some()
+    }
+
+    /// The host pane size (rows, cols).
+    pub fn host_size(&self) -> Option<(u16, u16)> {
+        self.host.as_ref().map(|host| (host.rows, host.cols))
+    }
+
+    /// Forward input bytes to the running host program.
+    pub fn host_input(&mut self, bytes: &[u8]) {
+        if let Some(host) = self.host.as_mut() {
+            let _ = host.session.write_input(bytes);
+        }
+    }
+
+    /// Pump the host program's output into its screen and the native pane's body. An exited
+    /// program records its code once; the pane keeps its last screen.
+    pub fn pump_host(&mut self, app: &mut App) {
+        let Some(host) = self.host.as_mut() else {
+            return;
+        };
+        let (bytes, _) = host
+            .session
+            .pump_into(&mut host.screen, Duration::from_millis(10));
+        let exited = host.session.poll_exit();
+        let contents = host.screen.contents();
+        let program = host.program.clone();
+        let mut body: Vec<String> = contents
+            .lines()
+            .map(|line| line.trim_end().to_string())
+            .collect();
+        if bytes > 0 {
+            app.dirty = true;
+        }
+        if let Some(code) = exited {
+            body.push(format!("{program} exited (code {code})"));
+            self.host = None;
+            app.dirty = true;
+        }
+        app.pane_bodies.insert(HOST_PANE, body);
+    }
+
+    /// After a `:command` ran: `:git` / `:lazygit` starts the git pane.
+    pub fn post_command(&mut self, app: &mut App) {
+        if matches!(
+            self.last_command_line.as_deref(),
+            Some(":git") | Some(":lazygit")
+        ) {
+            self.last_command_line = None;
+            self.git_pane(app);
         }
     }
 
@@ -372,6 +498,37 @@ fn data_value_int(value: &DataValue) -> Option<i64> {
     match value {
         DataValue::Int(number) => Some(*number),
         _ => None,
+    }
+}
+
+/// Look a program up on `$PATH`: the first executable file of that name.
+pub fn which_on_path(program: &str) -> Option<PathBuf> {
+    let path = std::env::var_os("PATH")?;
+    for dir in std::env::split_paths(&path) {
+        let candidate = dir.join(program);
+        if candidate.is_file() {
+            return Some(candidate);
+        }
+    }
+    None
+}
+
+/// The bytes a key sends to a host program (the VT input encoding).
+pub fn key_bytes(key: Key) -> Vec<u8> {
+    match key.code {
+        Code::Char(ch) => {
+            let mut buf = [0u8; 4];
+            ch.encode_utf8(&mut buf).as_bytes().to_vec()
+        }
+        Code::Enter => b"\r".to_vec(),
+        Code::Tab => b"\t".to_vec(),
+        Code::Backspace => b"\x7f".to_vec(),
+        Code::Esc => b"\x1b".to_vec(),
+        Code::Up => b"\x1b[A".to_vec(),
+        Code::Down => b"\x1b[B".to_vec(),
+        Code::Right => b"\x1b[C".to_vec(),
+        Code::Left => b"\x1b[D".to_vec(),
+        Code::BackTab => b"\x1b[Z".to_vec(),
     }
 }
 
@@ -458,6 +615,15 @@ pub fn run_harness(app: &mut App, live: &mut Live, script: &str) -> bool {
     for step in parse_harness(script) {
         match step {
             Step::Keys(text) => {
+                if live.host_active() {
+                    let mut bytes = Vec::new();
+                    for key in harness_keys(&text) {
+                        bytes.extend(key_bytes(key));
+                    }
+                    live.host_input(&bytes);
+                    live.pump_host(app);
+                    continue;
+                }
                 for key in harness_keys(&text) {
                     let effects = app.handle_key(key, Instant::now());
                     for effect in effects {
@@ -483,6 +649,7 @@ pub fn run_harness(app: &mut App, live: &mut Live, script: &str) -> bool {
                 let next = live.clock_ms().unwrap_or_else(codex_journal::time::now_ms) + ms;
                 live.set_clock(next);
                 live.tick(app, Instant::now());
+                live.pump_host(app);
             }
             Step::Command(line) => {
                 let command = format!(":{}", line.trim_start_matches(':'));
@@ -491,6 +658,8 @@ pub fn run_harness(app: &mut App, live: &mut Live, script: &str) -> bool {
                 for (line, outcome) in events {
                     live.command(app, &line, &outcome);
                 }
+                live.post_command(app);
+                live.pump_host(app);
             }
             Step::Quit => {
                 quit = true;
