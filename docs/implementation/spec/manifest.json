@@ -439,9 +439,9 @@
    "title": "7.2 Grammar",
    "file": "7.2-7-2-grammar.md",
    "kind": "sub",
-   "lines": 56,
-   "bytes": 3291,
-   "sha256": "8bf528fe4e43f0a0f2e083d4a87ca43825fb3c8135059ba13b508d04ce4775c6"
+   "lines": 60,
+   "bytes": 3651,
+   "sha256": "3f24da1c2d7c073ae08a2ccddfe6d199cfd71f1d80b61149f1f6dd21a42f620d"
   },
   {
    "addr": "7.3",
@@ -1439,8 +1439,8 @@
    "file": "17.3-17-3-result-envelope-and-error.md",
    "kind": "sub",
    "lines": 34,
-   "bytes": 2242,
-   "sha256": "6be7fd4b02e4586dcb0621b26ef695c77328c95513c74d457fac3a84b7b5ca5a"
+   "bytes": 2253,
+   "sha256": "b8423b5aeb2930c0335fd08d993d8a75c851c79b6cede9253c7c9acb19b09a47"
   },
   {
    "addr": "17.4",
@@ -2060,8 +2060,8 @@
    "file": "24.1-24-1-operations.md",
    "kind": "sub",
    "lines": 12,
-   "bytes": 937,
-   "sha256": "4cbd0ba43280518fd143f8dccb1961c068677ff287eec7af1da53adda30bbc42"
+   "bytes": 933,
+   "sha256": "ea4462ccbd4fd0d288cd53720eba2728af4323ec000c12e28dbb11b5a3a0d983"
   },
   {
    "addr": "24.2",
@@ -2096,8 +2096,8 @@
    "file": "24.5-24-5-commit-the-exact-sequence.md",
    "kind": "sub",
    "lines": 39,
-   "bytes": 3100,
-   "sha256": "f2dadcb74d79987e38194228248289ec6d11a8e919866798de5f522df5bb27fb"
+   "bytes": 3090,
+   "sha256": "aa17d81bbcb46ed06c87e91653610880d43321df7431fdb8b7777e9a9557eca7"
   },
   {
    "addr": "24.6",

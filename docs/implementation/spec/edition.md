@@ -1,6 +1,6 @@
 # Codex Engine — Specification
 
-*The pristine current specification (consolidated 2026-12-30 from v3.13, SR-11, SR-12, SR-13, SR-14, SR-15 and SR-16). Provenance for every
+*The pristine current specification (consolidated 2026-12-31 from v3.14, SR-11–SR-16 and the Q triage D317–D325 — the §7.2, §17.3, §24.1 and §24.5 repairs). Provenance for every
 decision lives in the records (`docs/implementation/records/`) and the archival editions live in
 `docs/archive/1-specification/`.*
 
@@ -1020,6 +1020,10 @@ Rules that are part of the contract:
 - **`?` marks an optional segment** (`shell.default.config?`), borrowed from Nushell's
   `PathMember::optional` (V50): a missing child yields null, not an error. Errors are the default;
   null is opt-in.
+- **`?` binds to the last segment of a bare path** (Q120, D325): in `foo.bar?` the `?` is the
+  segment's, not the expression's; an expression-level `?` (null for a missing cell rather than an
+  error) is written only after a facet or an action, or with the path in parentheses —
+  `foo.bar@value?`, `(foo.bar)?` — and the canonical writer keeps that rule.
 - **Fan-out is ordered**, byte-lexicographic by path, and `[lo..hi]` is half-open. Determinism is a
   requirement (NFR12), so nothing depends on hash or directory-iteration order.
 - **Pipelines pass the left value as the first argument** of the right command. `folder.logs.files |>
@@ -1031,7 +1035,7 @@ Rules that are part of the contract:
 **Round-14 (C87-21) grammar decisions.** §7.2 and §8.2 are one authoritative EBNF: `root` is an open
 identifier resolved at bind time against the domain registry (§7.12, §7.10); a segment ends with an
 optional `?`; `@` introduces a facet (`@"agent:claude"` is quoted when it contains `:`); `~` names
-an action (`txn.<id>~undo`, `bin.rg.env~refresh`, `~=` / `!~`); `.(args)` is a shorthand for a
+an action (`txn.<id>~undo`, `bin.rg.env~verify`, `~=` / `!~`); `.(args)` is a shorthand for a
 call on a value; `_` is a placeholder lambda desugaring to `|_| …`; `assign` accepts `set` as well
 as bare `=`. Binary `-` must be whitespace-delimited; a hyphenated identifier is a single name.
 At the prompt `?` is disambiguated: `? <text>` enters NL intent (§15.1), bare `?` + Enter (or F1 /
@@ -4392,7 +4396,7 @@ returned *inside* the result with `isError: true` so the model can correct itsel
 | `E_STALE_CURSOR` | epoch moved past the cursor | the client restarts the listing |
 
 **Round-14 (C87-19, C87-34, C87-37).** §17.3 is the consolidated `ErrorCode` enum: it adds
-`E_TYPE`, `E_REGEX_UNSUPPORTED`, `E_ARG_TYPE`, `E_NO_SUCH_SWITCH`, `E_NOT_ALLOWED`, `E_BUDGET`,
+`E_TYPE`, `E_SHAPE`, `E_REGEX_UNSUPPORTED`, `E_ARG_TYPE`, `E_NO_SUCH_SWITCH`, `E_NOT_ALLOWED`, `E_BUDGET`,
 `E_ANCHOR_GONE`, `E_ENCODING`, `E_UNSUPPORTED`, `E_TOO_MANY`, `E_BUSY`, `E_UNAVAILABLE`,
 `E_TCC_DENIED`, `E_UNSAFE_PATH`, `E_DIR_NOT_WRITABLE`, `E_KEYRING_LOCKED`, `E_GRANT_DENIED`; removes
 the phantom `E_LOCKED`/`E_GRANT`; every code maps to one `ContractErrorClass` and carries
@@ -6787,10 +6791,10 @@ or refuses with a reason.
 
 | Op | Meaning | Example | Refusals specific to it |
 |---|---|---|---|
-| `set path = value` | replace the value at the cell | `set shell.fish.config.paths = [...]` | value fails the node's declared type |
-| `set path += value` | append to a list value (or add a key to a map) | `set shell.fish.config.paths += "/opt/homebrew/bin"` | value not a list/map; key already present (map: use `=`); duplicate element (warning, no write) |
-| `set path -= value` | remove from a list / delete a key | `set shell.fish.config.paths -= "/usr/local/bin"` | element absent (warning, no write) |
-| `rollback path` | re-apply the previous value (`-n` steps) | `rollback shell.fish.config.paths` | no history; file changed since (conflict) |
+| `set path = value` | replace the value at the cell | `set shell.fish.config.PATH = [...]` | value fails the node's declared type |
+| `set path += value` | append to a list value (or add a key to a map) | `set shell.fish.config.PATH += "/opt/homebrew/bin"` | value not a list/map; key already present (map: use `=`); duplicate element (warning, no write) |
+| `set path -= value` | remove from a list / delete a key | `set shell.fish.config.PATH -= "/usr/local/bin"` | element absent (warning, no write) |
+| `rollback path` | re-apply the previous value (`-n` steps) | `rollback shell.fish.config.PATH` | no history; file changed since (conflict) |
 
 Not in v1: creating a new file (`fs.x = …` → `E_NOT_WRITABLE` with hint: `codex new`), renaming,
 chmod/chown (hint: `bin.chmod` through `exec`), writing to binary plists, deleting files.
@@ -6896,8 +6900,8 @@ withdrawn.)*
 7. **`renameat(parent_fd, tmp, parent_fd, leaf)`**, then `F_FULLFSYNC` on the parent directory
    (macOS) / `fsync` (Linux).
 8. **Verify**: re-read, hash, compare to `result_hash`. A post-rename mismatch is an **external
-   concurrent modification**: emit `overwritten_by_other` + `E_CONFLICT_POST_COMMIT` with the
-   snapshot handle — never auto-restore over the third party's file (the old auto-clobber is
+   concurrent modification**: emit `overwritten_by_other` + `E_CONFLICT` (with the
+   snapshot handle) — never auto-restore over the third party's file (the old auto-clobber is
    withdrawn).
 9. **Publish**: record `{epoch, old_hash, new_hash, agent, ts, op}`; `epoch += 1`; insert
    `(canonical_path, new_hash, expires_at = now + 2 s)` into `own_writes` **before step 7** (the

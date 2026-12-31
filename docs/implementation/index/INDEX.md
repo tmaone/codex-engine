@@ -25,7 +25,7 @@ python3 tools/docs/build.py                     # rebuild edition + index + cove
 | 4 | 4. Users and surfaces | 4 | 1,451 |
 | 5 | 5. The core ideas, one by one | 12 | 3,066 |
 | 6 | 6. Architecture | 6 | 2,718 |
-| 7 | 7. Data model and addressing | 16 | 15,792 |
+| 7 | 7. Data model and addressing | 16 | 15,881 |
 | 8 | 8. Language | 15 | 10,515 |
 | 9 | 9. Subsystem: coherence | 8 | 2,028 |
 | 10 | 10. Configuration planes | 9 | 5,041 |
@@ -35,14 +35,14 @@ python3 tools/docs/build.py                     # rebuild edition + index + cove
 | 14 | 14. Top-down grounding: from a sentence to a chain | 9 | 3,928 |
 | 15 | 15. Natural language: intent, plan, capabilities | 11 | 5,614 |
 | 16 | 16. The execution contract: frontend → daemon → result chain | 13 | 4,608 |
-| 17 | 17. Interfaces | 8 | 3,649 |
+| 17 | 17. Interfaces | 8 | 3,652 |
 | 18 | 18. Service attachment, installation and updates | 8 | 4,252 |
 | 19 | 19. Security and privacy | 11 | 4,009 |
 | 20 | 20. The execution chain, end to end | 6 | 2,393 |
 | 21 | 21. The terminal workspace | 21 | 22,924 |
 | 22 | 22. Sessions: the journal | 12 | 5,189 |
 | 23 | 23. The agent surface, end to end | 5 | 1,280 |
-| 24 | 24. Subsystem: write path | 10 | 3,664 |
+| 24 | 24. Subsystem: write path | 10 | 3,661 |
 | 25 | 25. Subsystem: discovery (recall) | 10 | 4,449 |
 | 26 | 26. Semantics, fusion and the models | 14 | 3,829 |
 | 27 | 27. Chains: synthesis, resolution and execution | 16 | 4,517 |
