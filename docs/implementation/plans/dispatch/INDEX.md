@@ -278,8 +278,8 @@ Owner design round (same day as the overnight queue closed): root = domains, no 
 
 | seq | order | task | status |
 |---|---|---|---|
-| 0 | [ORD-170](ORD-170-T174-cli-surfaces-eval-script.md) | T174 — the surfaces: `eval` + REPL, `script`, path-as-command, the default mode, the shorts | **dispatched → development** |
-| 1 | [ORD-171](ORD-171-T175-cli-domains-help.md) | T175 — the domains + the help: 7 domains, registry, renderer, descriptions, colour, CONFIGURATION | queued |
+| 0 | [ORD-170](ORD-170-T174-cli-surfaces-eval-script.md) | T174 — the surfaces: `eval` + REPL, `script`, path-as-command, the default mode, the shorts | **done — verified** `1ae9d2f`, 1166 tests, D0308 |
+| 1 | [ORD-171](ORD-171-T175-cli-domains-help.md) | T175 — the domains + the help: 7 domains, registry, renderer, descriptions, colour, CONFIGURATION | **dispatched → development** |
 | 2 | [ORD-172](ORD-172-T176-daemon-domain-unit-naming.md) | T176 — the daemon domain: unit naming, the simple four, `--system` with the installing user, `daemon.mode` | queued |
 
 ## Post-172 block — owner-accepted (2026-12-31)
