@@ -300,9 +300,10 @@ aliases and must not appear in new text. Every order below carries the note.
 | 2 | [ORD-175](ORD-175-T179-convergence-c.md) | T179 — convergence C: adapter registry, on-demand runners executed, `@chain/@doc/@values`, `unset`, `@providers`, dash | convergence | **done — verified** `46a05f5`, 1218 tests, D0313 |
 | 3 | [ORD-176](ORD-176-T180-daemon-arbiter-leases.md) | T180 — the daemon arbiter: cross-process leases on the daemon socket, fencing token, fallback | daemon | **done — verified** `f3b2de1`, 1221 tests, D0314 |
 | 4 | [ORD-177](ORD-177-T181-tui-wiring-a.md) | T181 — TUI wiring A: live sessions, journal recording, the session store, sampling loop | TUI | **done — verified** `2595026`, 1226 tests, D0315 |
-| 5 | [ORD-178](ORD-178-T182-tui-wiring-b.md) | T182 — TUI wiring B: live lazygit, pointer, gradients, nerd-font tier, location cursor, real-terminal NFR | TUI | **dispatched → development** |
+| 5 | [ORD-178](ORD-178-T182-tui-wiring-b.md) | T182 — TUI wiring B: live lazygit, pointer, gradients, nerd-font tier, location cursor, real-terminal NFR | TUI | **done — verified** `26fee1d`, 1234 tests, D0316 |
 
-**After this block** (gated): M3 T145 (evaluation + gates — needs the finished card descriptions
-and a GPU-free host) and T146 (M3 exit); then M3.5 (the model domain, `M3.5-DoR.md` A–H —
-GPU-free). Extraction at 2026-12-31: `cards-full` 2,939 / 3,539, ETA ~22 h.
+**Block closed (2026-12-31).** ORD-173…ORD-178 all verified. **After this block** (gated): M3 T145
+(evaluation + gates — needs the finished card descriptions and a GPU-free host) and T146 (M3
+exit); then M3.5 (the model domain, `M3.5-DoR.md` A–H — GPU-free). Extraction at 2026-12-31:
+`cards-full` 3,042 / 3,539, 497 left, ETA ~17 h.
 

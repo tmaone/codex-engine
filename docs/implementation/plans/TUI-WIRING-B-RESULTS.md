@@ -51,3 +51,8 @@ declaration (`set -x PAGER`); dropping the statement is the adapter's own decisi
 view's. The nerd-tier install is offered and refused cleanly without a bundled payload — a real
 external fetch (with consent and licence check) stays out of this order. Intermediate frames in
 the bench are in-process renders (debug build), not a screen-recorder trace.
+
+**Sign-off (2026-12-31).** Verified by the researcher: fmt clean, clippy `-D warnings` clean,
+`cargo test --workspace --no-fail-fast` **1234 passed / 0 failed** (1226 + 8 net), exit doc rows
+1–7 PASS, `benches/TUI-NFR.md` present with host/commit/date. Commit `26fee1d`. Closed — the
+post-172 block is complete.

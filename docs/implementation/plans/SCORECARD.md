@@ -61,17 +61,17 @@ The per-order status lives in `dispatch/INDEX.md`; the per-milestone acceptance 
 ## 5. Measured numbers
 
 <!-- scorecard:begin -->
-*Refreshed by `python3 tools/docs/scorecard.py` on 2026-12-31 — HEAD `2595026 feat(tui): live workspace wiring — journal recording from the interactive loop (footer on quit, readable SIGKILL prefix), running sessions in the catalog merge, derived session store with full-text find and reindex, session."<id>" cells with §22.1 facets, live metric sampling loop, wired interactive default and the --harness driver (T181)` (2026-12-31, tree dirty).*
+*Refreshed by `python3 tools/docs/scorecard.py` on 2026-12-31 — HEAD `26fee1d feat(tui): workspace finished — lazygit in the pane via the PTY relay, wheel scroll and modal click focus, gradients at the three chrome spots, nerd tier offer (external fetch, no payload), location cursor in prompt and bars, real-terminal NFR numbers, plane unset through the gate's remove op (T182)` (2026-12-31, tree dirty).*
 
 | measure | value |
 |---|---|
 | specification | v3.14 — consolidated from v3.13, SR-11, SR-12, SR-13, SR-14, SR-15 and SR-16 |
 | chapters · section chunks | 37 · 507 |
-| records | 901 (dec 321, nfr 93, q 118, req 353, sr 16) |
+| records | 902 (dec 322, nfr 93, q 118, req 353, sr 16) |
 | open records | 97 decisions · ? questions (tracked, mostly forward-looking) |
 | crates | 26 (codex-cli, codex-contract, codex-cron, codex-dev, codex-elevated, codex-formats, codex-fuzz, codex-graph, codex-ground, codex-index, codex-intent, codex-jobs, codex-journal, codex-lang, codex-mcp, codex-models, codex-net, codex-netnode, codex-pkg, codex-proto, codex-redact, codex-secrets, codex-slots, codex-toolchain, codex-tui, codex-write) |
-| Rust lines (crates/) | 178,810 |
-| test functions | 1226 `#[test]`/`#[tokio::test]` attributes, 0 ignored (last verified full run: see the newest RESULTS sign-off) |
+| Rust lines (crates/) | 179,983 |
+| test functions | 1234 `#[test]`/`#[tokio::test]` attributes, 0 ignored (last verified full run: see the newest RESULTS sign-off) |
 | orders | 92 delivered (RESULT present) · 0 open (none) |
 | carried items | 51 bullets across 14 results docs (the deferred ledger) |
 <!-- scorecard:end -->
@@ -88,7 +88,7 @@ The families, with where they are being closed:
 |---|---|
 | zsh/bash/env adapters through the gate registry, on-demand runners executed, `@chain/@doc/@values`, `unset`, `@providers`, dash | **done** — ORD-175 `46a05f5` |
 | cross-process leases (the daemon arbiter) | **done** — ORD-176 `f3b2de1` |
-| TUI live wiring: graph-backed sessions, journal recording, session store, sampling loop (ORD-177 **done** `2595026`); lazygit, pointer, gradients, nerd-font tier, location cursor, real-terminal NFR (**ORD-178**) | **ORD-178** |
+| TUI live wiring: graph-backed sessions, journal recording, session store, sampling loop (ORD-177 **done** `2595026`); lazygit, pointer, gradients, nerd-font tier, location cursor, real-terminal NFR (ORD-178 **done** `26fee1d`) | **done** |
 | semantic tier: hybrid recall, evaluation, exit | **ORD-174 / T145 / T146** |
 | man `.TP`/`.IP` macros, apt/dnf/pacman actually invoked, completions parsed | open — order after M3.5 |
 | Linux Secret Service keyring, SOPS export interop, `daemon upgrade --system` | open — order after M3.5 |
@@ -139,8 +139,8 @@ practice → close.
 | ORD-175 | convergence C | **done** `46a05f5` |
 | ORD-176 | the daemon arbiter (leases, fencing token) | **done** `f3b2de1` |
 | ORD-177 | TUI wiring A (live sessions, journal recording, session store, sampling loop) | **done** `2595026` |
-| ORD-178 | TUI wiring B (lazygit, pointer, gradients, nerd-font tier, location cursor, NFR) | running |
-| T145, T146 | M3 evaluation + exit | extraction `cards-full` done (2,982 / 3,539 at 2026-12-31 09:12, ETA ~20 h) + GPU lease free |
+| ORD-178 | TUI wiring B (lazygit, pointer, gradients, nerd-font tier, location cursor, NFR) | **done** `26fee1d` — post-172 block closed |
+| T145, T146 | M3 evaluation + exit | extraction `cards-full` done (3,042 / 3,539 at 2026-12-31, ETA ~17 h) + GPU lease free |
 | M3.5 A–H | the model domain | after M3; model downloads |
 | convergence pass | the carried ledger → orders / non-goals / amendments | after M3.5 |
 | release gates | packaging (Homebrew tap, Linux), both-OS cold-start legs | before the first tagged release |
