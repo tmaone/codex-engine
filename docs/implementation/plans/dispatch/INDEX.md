@@ -315,6 +315,7 @@ they do not touch M3 or M3.5.
 |---|---|---|---|---|
 | 7 | [ORD-180](ORD-180-T184-convergence-d.md) | T184 — convergence D: `codex-lang` intent verbs + graph-read builtin, the slot UI (ghost/popup, Enter-never), `net.addr.public` opt-in probe, `intent.<id>` facets | convergence | **dispatched → development** |
 | 8 | [ORD-181](ORD-181-T185-convergence-e.md) | T185 — convergence E: `dev.files` against the graph root, `dev.lsp.installed`, `os_dev_baseline` plan/execute, `pkg.search.<term>`, `@resolved` providers, env card probing, `bin.<cmd>.env` cells | convergence | **queued** |
+| 9 | [ORD-182](ORD-182-T186-m35-part1-model-domain-cpu.md) | T186 — M3.5 part 1 (CPU half): `models` root, roster, enlist profiles, bindings + errors, the tuner + `why`, the `models/` folder | M3.5 | **queued** |
 
 **Block closed (2026-12-31).** ORD-173…ORD-178 all verified. **After this block** (gated): M3 T145
 (evaluation + gates — needs the finished card descriptions and a GPU-free host) and T146 (M3
