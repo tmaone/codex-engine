@@ -6,7 +6,7 @@
 //! footers. `main.rs` translates a registry path to the flat clap command (`Cmd::old`) that runs
 //! it; old top-level names stay callable because they are clap commands themselves.
 //!
-//! Colour: accent `#e8b16a` (truecolor, nearest 256 `215` without `COLORTERM`) for domain names
+//! Colour: accent `#b3a6ff` (truecolor, nearest 256 `147` without `COLORTERM`) for domain names
 //! and short aliases; command names bold + `#e9eef4`; captions, taglines, notes, config keys and
 //! env names gray `#8b97a5`; nothing else coloured. `NO_COLOR` (any value) or stdout not a TTY
 //! means plain text with no ESC bytes at all.
@@ -2273,8 +2273,8 @@ const ROOT_CONFIG: &[(&str, &str, &str)] = &[
 ];
 
 // The colour palette.
-const ACCENT_TRUECOLOR: &str = "\x1b[38;2;232;177;106m";
-const ACCENT_256: &str = "\x1b[38;5;215m";
+const ACCENT_TRUECOLOR: &str = "\x1b[38;2;179;166;255m";
+const ACCENT_256: &str = "\x1b[38;5;147m";
 const TEXT_COLOR: &str = "\x1b[38;2;233;238;244m";
 const GRAY: &str = "\x1b[38;2;139;151;165m";
 const BOLD: &str = "\x1b[1m";

@@ -295,8 +295,8 @@ aliases and must not appear in new text. Every order below carries the note.
 
 | seq | order | task | milestone | status |
 |---|---|---|---|---|
-| 0 | [ORD-173](ORD-173-T177-m3-t143-semantic-sidecar.md) | T177 — M3 T143: the semantic index sidecar (1-bit + int8, contract namespace, `E_INDEX_VERSION`, blue-green) | M3 | **dispatched → development** |
-| 1 | [ORD-174](ORD-174-T178-m3-t144-hybrid-recall-router.md) | T178 — M3 T144: hybrid recall + router (RRF k=60, classes, `--mode`, `degraded`) | M3 | **queued** |
+| 0 | [ORD-173](ORD-173-T177-m3-t143-semantic-sidecar.md) | T177 — M3 T143: the semantic index sidecar (1-bit + int8, contract namespace, `E_INDEX_VERSION`, blue-green) | M3 | **done — verified** `119e957`, 1199 tests, D0311 |
+| 1 | [ORD-174](ORD-174-T178-m3-t144-hybrid-recall-router.md) | T178 — M3 T144: hybrid recall + router (RRF k=60, classes, `--mode`, `degraded`) | M3 | **dispatched → development** |
 | 2 | [ORD-175](ORD-175-T179-convergence-c.md) | T179 — convergence C: adapter registry, on-demand runners executed, `@chain/@doc/@values`, `unset`, `@providers`, dash | convergence | **queued** |
 | 3 | [ORD-176](ORD-176-T180-daemon-arbiter-leases.md) | T180 — the daemon arbiter: cross-process leases on the daemon socket, fencing token, fallback | daemon | **queued** |
 | 4 | [ORD-177](ORD-177-T181-tui-wiring-a.md) | T181 — TUI wiring A: live sessions, journal recording, the session store, sampling loop | TUI | **queued** |

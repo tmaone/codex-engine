@@ -429,9 +429,9 @@ fn colour_is_opt_in_off_for_no_color_and_plain_on_a_pipe() {
     // --color always: the accent SGR (256) and bold on the root page
     let (code, out) = codex_env(home.path(), &["--color", "always", "--help"], &[]);
     assert_eq!(code, 0);
-    assert!(out.contains("\x1b[38;5;215m"), "no accent SGR: {out:?}");
+    assert!(out.contains("\x1b[38;5;147m"), "no accent SGR: {out:?}");
     assert!(out.contains("\x1b[1m"), "no bold SGR");
-    // truecolor terminal: the accent is the exact #e8b16a
+    // truecolor terminal: the accent is the exact #b3a6ff (brand lavender)
     let (code, out) = codex_env(
         home.path(),
         &["--color=always", "--help"],
@@ -439,7 +439,7 @@ fn colour_is_opt_in_off_for_no_color_and_plain_on_a_pipe() {
     );
     assert_eq!(code, 0);
     assert!(
-        out.contains("\x1b[38;2;232;177;106m"),
+        out.contains("\x1b[38;2;179;166;255m"),
         "no truecolor accent"
     );
     // NO_COLOR wins over --color always? No: the flag is explicit; NO_COLOR applies to auto only

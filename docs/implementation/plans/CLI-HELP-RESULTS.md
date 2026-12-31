@@ -35,8 +35,8 @@ alias assertions against the designed root page).
 - `jobs logs` does not exist (`daemon job status` is the path).
 
 ## Carried
-- `codex help` colour accent is still amber `#e8b16a` — the brand pass may move the CLI accent to
-  the chosen brand palette once the logo/palette is settled (sideline; not an order).
+- (done 2026-12-31, brand pass) the CLI help accent moved from amber `#e8b16a` to the brand
+  lavender `#b3a6ff` (truecolor `38;2;179;166;255`, 256 fallback `147`) — `help.rs` + `cli_help.rs`.
 
 ## Next
 ORD-172 (T176): the daemon domain — unit naming, the simple four, `--system` with the installing

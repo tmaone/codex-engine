@@ -31,3 +31,7 @@ from `$CODEX_MODEL_DIR` / `~/.cache/codex/models` and a missing file is a record
 `$CODEX_SEMANTIC_UNITS_DIR` (default `data/`): cards — C0 `name — first sentence of synopsis`;
 programs — the `programs.jsonl` record fields. RRF/hybrid routing, the eval harness and the
 latency/RSS gates are T144/T145.
+
+**Sign-off (2026-12-31).** Verified by the researcher: fmt clean, clippy `-D warnings` clean,
+`cargo test --workspace --no-fail-fast` **1199 passed / 0 failed** (1183 + 16 net), exit doc rows
+1–8 PASS. Commit `119e957`. Closed; next is ORD-174 (T144 — hybrid recall + router).
