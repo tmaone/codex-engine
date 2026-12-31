@@ -454,7 +454,7 @@ impl Host for CliHost {
             AssignOp::Append => Op::SetAppend,
             AssignOp::Remove => Op::SetRemove,
         };
-        match crate::write::set_cell(addr, wire_op, value.clone(), self.dry_run, false) {
+        match crate::write::set_cell(addr, wire_op, value.clone(), self.dry_run, false, false) {
             Ok(crate::write::SetOutcome::DryRun { plan }) => {
                 let rendered = render_plan(&plan);
                 let mut plans = self.plans.borrow_mut();
@@ -465,6 +465,75 @@ impl Host for CliHost {
             }
             Ok(crate::write::SetOutcome::Committed { .. }) => Ok(WriteOutcome::Committed),
             Ok(crate::write::SetOutcome::Unchanged { .. }) => Ok(WriteOutcome::Unchanged),
+            Ok(crate::write::SetOutcome::Adapter { plan, committed }) => {
+                if committed {
+                    Ok(WriteOutcome::Committed)
+                } else {
+                    let rendered = codex_formats::render_adapter_plan(&plan);
+                    let mut plans = self.plans.borrow_mut();
+                    for line in rendered.trim_end_matches('\n').lines() {
+                        plans.push(line.to_string());
+                    }
+                    Ok(WriteOutcome::DryRun)
+                }
+            }
+            Err(failure) => {
+                let payload = failure.to_payload();
+                Err(EvalError::new(
+                    EvalErrorCode::from_wire(payload.code),
+                    payload.message,
+                ))
+            }
+        }
+    }
+
+    /// T170: the write grant — a dry-run host is read-only, so `intent.run` is refused.
+    fn write_grant(&self) -> bool {
+        !self.dry_run
+    }
+
+    /// T170: the §8 / §15 intent verbs from a program (`intent.plan`, `intent.run`,
+    /// `intent.verify`). `run` executes through the contract executor (the same path the CLI
+    /// `codex intent run` takes) and is refused without the write grant.
+    fn intent_call(
+        &mut self,
+        call: &codex_lang::IntentCall,
+    ) -> Result<codex_lang::IntentReply, EvalError> {
+        let engine = codex_intent::Engine::from_env();
+        let record = match call.verb.as_str() {
+            "plan" => {
+                let graph = crate::host_graph();
+                let epoch = graph.epoch().get();
+                engine.plan(&call.arg, "lang", epoch)
+            }
+            "run" => {
+                if !self.write_grant() {
+                    return Err(EvalError::new(
+                        EvalErrorCode::Validation,
+                        "intent.run needs the write grant: this host is read-only",
+                    ));
+                }
+                let graph = crate::host_graph();
+                engine.run(&call.arg, &graph)
+            }
+            "verify" => engine.verify(&call.arg),
+            other => {
+                return Err(EvalError::new(
+                    EvalErrorCode::Validation,
+                    format!("unknown intent verb `intent.{other}` (expected plan, run or verify)"),
+                ));
+            }
+        };
+        match record {
+            Ok(record) => {
+                let json = serde_json::to_string(&record).map_err(|error| {
+                    EvalError::new(
+                        EvalErrorCode::Validation,
+                        format!("cannot serialize the intent record: {error}"),
+                    )
+                })?;
+                Ok(codex_lang::IntentReply { ok: true, json })
+            }
             Err(failure) => {
                 let payload = failure.to_payload();
                 Err(EvalError::new(

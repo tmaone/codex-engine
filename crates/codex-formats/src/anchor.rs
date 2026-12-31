@@ -49,6 +49,24 @@ pub enum AnchorKind {
     /// A fish line appended at end of file (creating a missing variable): the selector names
     /// the variable; the range is a zero-length point at end of file.
     FishAppendLine,
+    /// A zsh/bash `NAME=value` statement's value range: the selector names the variable; the
+    /// range is the value text (or the whole statement when it has no value).
+    ShellStatement,
+    /// A zsh/bash statement to be deleted: the selector names the variable; the range is the
+    /// whole statement.
+    ShellStatementRemove,
+    /// A shell line appended at end of file: the selector names the variable; the range is a
+    /// zero-length point at end of file.
+    ShellAppendLine,
+    /// An env surface (`environment`, `environment.d/*.conf`) entry's value range: the selector
+    /// names the variable; the range runs from after `=` to the end of the line.
+    EnvValue,
+    /// An env surface line appended at end of file: the selector names the variable; the range
+    /// is a zero-length point at end of file.
+    EnvAppendLine,
+    /// A whole env surface line to delete (the entry and its trailing newline): the selector
+    /// names the variable.
+    EnvLine,
 }
 
 impl AnchorKind {
@@ -68,6 +86,12 @@ impl AnchorKind {
             AnchorKind::FishFunctionBlock => "fish_function_block",
             AnchorKind::FishAbbrBlock => "fish_abbr_block",
             AnchorKind::FishAppendLine => "fish_append_line",
+            AnchorKind::ShellStatement => "shell_statement",
+            AnchorKind::ShellStatementRemove => "shell_statement_remove",
+            AnchorKind::ShellAppendLine => "shell_append_line",
+            AnchorKind::EnvValue => "env_value",
+            AnchorKind::EnvAppendLine => "env_append_line",
+            AnchorKind::EnvLine => "env_line",
         }
     }
 }

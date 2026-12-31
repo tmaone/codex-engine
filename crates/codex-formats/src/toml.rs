@@ -308,6 +308,15 @@ impl TomlAdapter {
     fn check_semantic(&self, new_doc: &Document, patch: &Patch) -> Result<()> {
         let anchor = &patch.anchor;
         match anchor.kind {
+            AnchorKind::ShellStatement
+            | AnchorKind::ShellStatementRemove
+            | AnchorKind::ShellAppendLine
+            | AnchorKind::EnvValue
+            | AnchorKind::EnvAppendLine
+            | AnchorKind::EnvLine => Err(validation(format!(
+                "W2: `{}` is not a TOML anchor",
+                anchor.kind.as_str()
+            ))),
             AnchorKind::ObjectMemberRemove | AnchorKind::ArrayElementRemove => {
                 if !patch.replacement.is_empty() {
                     return Err(validation(format!(

@@ -62,6 +62,7 @@ mod op;
 mod patch;
 mod range;
 mod resolve;
+pub mod shell_adapter;
 mod toml;
 mod validate;
 pub mod zsh;
@@ -84,6 +85,10 @@ pub use nix::{NIX_PARSE_CAP, NixAdapter, NixOption, NixStructure};
 pub use op::Op;
 pub use patch::{ByteRange, Patch, Warning};
 pub use range::resolve_range;
+pub use shell_adapter::{
+    AdapterPlan, EnvAdapter, adapter_for_path, commit_adapter_write, is_env_surface,
+    plan_adapter_write, render_adapter_plan,
+};
 pub use toml::{TOML_PARSE_CAP, TomlAdapter};
 pub use zsh::{BashAdapter, ZshAdapter, default_shells, env_config_surfaces, zsh_load_order};
 

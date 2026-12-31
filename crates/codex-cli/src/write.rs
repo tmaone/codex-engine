@@ -36,6 +36,7 @@ use codex_write::{
 };
 use serde_json::Value;
 
+use crate::addr::Address;
 use crate::addr::{AddressEnv, resolve};
 use crate::literal::parse_value;
 
@@ -210,6 +211,72 @@ pub(crate) enum SetOutcome {
         /// The planned write.
         plan: codex_write::WritePlan,
     },
+    /// A write through the shared `Adapter` path (zsh / bash rc files and the ENV surfaces, T170).
+    Adapter {
+        /// The planned write.
+        plan: codex_formats::AdapterPlan,
+        /// Whether the plan was committed.
+        committed: bool,
+    },
+}
+
+/// The root the ENV configuration surfaces are written against: the codex config home, so a
+/// real `/etc/environment` (or any temp fixture elsewhere) is outside it and needs the explicit
+/// outside-roots consent (`--allow-outside-state`).
+fn env_surface_root() -> PathBuf {
+    if let Some(dirs) = std::env::var_os("CODEX_CONFIG_HOME").filter(|value| !value.is_empty()) {
+        return PathBuf::from(dirs);
+    }
+    if let Some(home) = std::env::var_os("HOME") {
+        return PathBuf::from(home).join(".config/codex");
+    }
+    PathBuf::from(".")
+}
+
+/// Plan + (unless dry-run) commit one write through the shared `Adapter` write path
+/// (`codex_formats::plan_adapter_write` → `commit_adapter_write`): the zsh / bash rc adapters
+/// and the ENV surfaces. `None` when the file is not one of those (the gate handles it).
+fn adapter_set_cell(
+    address: &Address,
+    op: Op,
+    value: &DataValue,
+    dry_run: bool,
+    allow_outside: bool,
+) -> Option<Result<SetOutcome, CodexError>> {
+    let adapter = codex_formats::adapter_for_path(&address.file)?;
+    let root = if codex_formats::is_env_surface(&address.file) {
+        env_surface_root()
+    } else {
+        address.root.clone()
+    };
+    let bytes = match std::fs::read(&address.file) {
+        Ok(bytes) => bytes,
+        Err(failure) => {
+            return Some(Err(CodexError::Coded(codex_proto::ErrorPayload::new(
+                codex_proto::ErrorCode::NotFound,
+                format!("{}: {failure}", address.file.display()),
+            ))));
+        }
+    };
+    let cell = address.cell.clone();
+    let plan =
+        match codex_formats::plan_adapter_write(adapter, &address.file, &bytes, &cell, op, value) {
+            Ok(plan) => plan,
+            Err(error) => return Some(Err(error)),
+        };
+    if dry_run {
+        return Some(Ok(SetOutcome::Adapter {
+            plan,
+            committed: false,
+        }));
+    }
+    match codex_formats::commit_adapter_write(&root, &plan, allow_outside) {
+        Ok(_) => Some(Ok(SetOutcome::Adapter {
+            plan,
+            committed: true,
+        })),
+        Err(error) => Some(Err(error)),
+    }
 }
 
 /// Resolve one address, plan it through the write gate, commit it (one re-plan on the §9.4 CAS
@@ -220,11 +287,19 @@ pub(crate) fn set_cell(
     value: DataValue,
     dry_run: bool,
     break_link: bool,
+    allow_outside: bool,
 ) -> Result<SetOutcome, CodexError> {
     let env = AddressEnv::from_env();
     let address = resolve(addr, &env)?;
+    // the zsh / bash rc adapters and the ENV surfaces go through the shared `Adapter` write path
+    // (the same trait the fish adapter implements); the gate handles everything else
+    if let Some(outcome) = adapter_set_cell(&address, op, &value, dry_run, allow_outside) {
+        return outcome;
+    }
     let target = WriteTarget::new(&address.file, address.cell.clone());
-    let plan_opts = PlanOptions::new(&address.root).with_break_link(break_link);
+    let plan_opts = PlanOptions::new(&address.root)
+        .with_break_link(break_link)
+        .with_allow_outside_state(allow_outside);
     let mut replanned = false;
     loop {
         let plan = plan_write(&target, op, &value, &plan_opts)?;
@@ -260,6 +335,7 @@ pub(crate) fn run_set(
     dry_run: bool,
     json: bool,
     break_link: bool,
+    allow_outside: bool,
 ) -> Result<String, CodexError> {
     let op = match op_text {
         "=" => Op::Set,
@@ -273,7 +349,7 @@ pub(crate) fn run_set(
         }
     };
     let value = parse_value(value_text)?;
-    match set_cell(addr, op, value, dry_run, break_link)? {
+    match set_cell(addr, op, value, dry_run, break_link, allow_outside)? {
         SetOutcome::DryRun { plan } => Ok(if json {
             plan.to_json()
         } else {
@@ -299,6 +375,46 @@ pub(crate) fn run_set(
                 file.display()
             )
         }),
+        SetOutcome::Adapter { plan, committed } => {
+            if !committed {
+                Ok(if json {
+                    serde_json::json!({
+                        "dry_run": true,
+                        "adapter": plan.adapter,
+                        "file": plan.file.display().to_string(),
+                        "cell": plan.cell,
+                        "replacement": plan.patch.replacement,
+                        "anchor": plan.patch.anchor.kind.as_str(),
+                        "selector": plan.patch.anchor.selector,
+                    })
+                    .to_string()
+                } else {
+                    codex_formats::render_adapter_plan(&plan)
+                })
+            } else {
+                Ok(if json {
+                    serde_json::json!({
+                        "committed": true,
+                        "adapter": plan.adapter,
+                        "file": plan.file.display().to_string(),
+                        "cell": plan.cell,
+                        "old_hash": short_hex(&plan.base_hash),
+                        "new_hash": short_hex(&plan.new_hash),
+                    })
+                    .to_string()
+                } else {
+                    format!(
+                        "committed: {addr} on {} (adapter {}, anchor {} `{}`, {} -> {})\n",
+                        plan.file.display(),
+                        plan.adapter,
+                        plan.patch.anchor.kind.as_str(),
+                        plan.patch.anchor.selector,
+                        short_hex(&plan.base_hash),
+                        short_hex(&plan.new_hash),
+                    )
+                })
+            }
+        }
     }
 }
 

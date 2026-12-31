@@ -166,6 +166,35 @@ pub struct Ctx {
     source: Option<String>,
 }
 
+impl Ctx {
+    /// Call one of the §8 intent verbs through the host (T170).
+    pub(crate) fn intent_call(
+        &mut self,
+        verb: &str,
+        arg: &str,
+    ) -> Result<crate::host::IntentReply, EvalError> {
+        let call = crate::host::IntentCall {
+            verb: verb.to_string(),
+            arg: arg.to_string(),
+        };
+        match self.host.as_mut() {
+            Some(host) => host.intent_call(&call),
+            None => Err(EvalError::new(
+                EvalErrorCode::Validation,
+                "intent verbs are not available in this host",
+            )),
+        }
+    }
+
+    /// Whether the host grants writes (`intent.run` needs the write grant, T170).
+    pub(crate) fn write_granted(&self) -> bool {
+        self.host
+            .as_ref()
+            .map(|host| host.write_grant())
+            .unwrap_or(false)
+    }
+}
+
 impl fmt::Debug for Ctx {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.debug_struct("Ctx")

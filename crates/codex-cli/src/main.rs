@@ -186,7 +186,16 @@ fn main() -> ExitCode {
             dry_run,
             json,
             break_link,
-        } => write::run_set(&addr, &op, &value, dry_run, json, break_link),
+            allow_outside_state,
+        } => write::run_set(
+            &addr,
+            &op,
+            &value,
+            dry_run,
+            json,
+            break_link,
+            allow_outside_state,
+        ),
         Command::Rollback {
             addr,
             file,

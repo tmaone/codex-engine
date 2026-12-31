@@ -93,6 +93,24 @@ fn normalize_switch_name(name: &str) -> String {
     name.trim().trim_start_matches('-').replace('_', "-")
 }
 
+/// A call to one of the §8 / §15 intent verbs (`intent.plan`, `intent.run`, `intent.verify`).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct IntentCall {
+    /// The verb (`plan`, `run`, `verify`).
+    pub verb: String,
+    /// Its argument: the sentence (`plan`) or the intent id (`run`, `verify`).
+    pub arg: String,
+}
+
+/// The reply of an intent verb: the JSON text of the intent record (the plan / run cell).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct IntentReply {
+    /// Whether the verb succeeded.
+    pub ok: bool,
+    /// The JSON text (the record: `id`, `state`, `plan`, `outcome`, …).
+    pub json: String,
+}
+
 /// What a completed `set` write did (T116). Every variant is `null` as the statement's value.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum WriteOutcome {
@@ -172,6 +190,22 @@ pub trait Host {
         Err(EvalError::new(
             crate::value::EvalErrorCode::Validation,
             "writes are not available in this host",
+        ))
+    }
+
+    /// Whether the host grants writes (`T170`: `intent.run` runs behind the write grant — a
+    /// read-only host refuses it). Default: no grant.
+    fn write_grant(&self) -> bool {
+        false
+    }
+
+    /// Call one of the §8 intent verbs (`plan`, `run`, `verify`) — T170. Defaults to
+    /// `E_VALIDATION` so hosts without the intent engine refuse cleanly.
+    fn intent_call(&mut self, call: &IntentCall) -> Result<IntentReply, EvalError> {
+        let _ = call;
+        Err(EvalError::new(
+            crate::value::EvalErrorCode::Validation,
+            "intent verbs are not available in this host",
         ))
     }
 }

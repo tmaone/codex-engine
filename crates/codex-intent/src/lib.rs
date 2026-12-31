@@ -15,6 +15,7 @@ pub mod capability;
 pub mod cell;
 pub mod engine;
 pub mod enumerate;
+pub mod lease;
 pub mod model;
 pub mod plan;
 pub mod run;
@@ -23,9 +24,12 @@ pub mod verify;
 pub use capability::{
     Candidate, Capability, CapabilityState, InstallSpec, Registry, probe_in_path,
 };
-pub use cell::{FIELDS, IntentResolver, field_value};
+pub use cell::{FIELDS, IntentResolver, facet_for_field, field_value};
 pub use engine::{Engine, IntentStore, Record, Txn, TxnState};
 pub use enumerate::{EnumeratedItem, ItemSet, enumerate, now_unix};
+pub use lease::{
+    LEASE_TTL_SECS, LeaseBlock, LeaseInfo, acquire_plan_lease, plan_lease_keys, release_lease,
+};
 pub use model::{
     Constraints, Fields, Goal, ObjectType, ObjectsQuery, Parsed, Postcondition, Question, parse,
 };

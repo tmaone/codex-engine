@@ -41,12 +41,74 @@ pub struct Candidate {
 /// An install path for an absent candidate.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct InstallSpec {
-    /// `brew`, `nix`, `apt`, `uv`, `npx`.
+    /// `brew`, `nix`, `apt`, `uv`, `npx`, or an on-demand runner (`nix run`, `uvx`, `npx`).
     pub manager: String,
     /// The package name.
     pub package: String,
-    /// The argv that installs it (an array, never a shell string).
+    /// The argv that installs it — for an on-demand runner, the runner argv that runs the tool
+    /// without installing it (an array, never a shell string).
     pub argv: Vec<String>,
+}
+
+impl InstallSpec {
+    /// Whether this spec is an on-demand runner step (§15.4: `nix run`, `uvx`, `npx`) rather
+    /// than a package-manager install.
+    pub fn is_on_demand(&self) -> bool {
+        self.manager == "nix run" || self.manager == "uvx" || self.manager == "npx"
+    }
+}
+
+/// The on-demand runner layer of the ensure chain (§15.4), in resolution order: the link between
+/// "present" and "package manager".
+pub const ON_DEMAND_RUNNERS: [&str; 3] = ["nix run", "uvx", "npx"];
+
+/// The runner argv that runs `package` on demand through `runner` (the bin to probe, the argv).
+fn runner_spec(runner: &str, package: &str) -> Option<(&'static str, Vec<String>)> {
+    match runner {
+        "nix run" => Some((
+            "nix",
+            vec![
+                "nix".to_string(),
+                "run".to_string(),
+                format!("nixpkgs#{package}"),
+                "-c".to_string(),
+            ],
+        )),
+        "uvx" => Some(("uvx", vec!["uvx".to_string(), package.to_string()])),
+        "npx" => Some((
+            "npx",
+            vec!["npx".to_string(), "--yes".to_string(), package.to_string()],
+        )),
+        _ => None,
+    }
+}
+
+/// The on-demand install spec for `package` when a runner is on `PATH` (first of
+/// [`ON_DEMAND_RUNNERS`] whose binary is present), else `None`.
+pub fn on_demand_install(package: &str, path: &str) -> Option<InstallSpec> {
+    for runner in ON_DEMAND_RUNNERS {
+        let (binary, argv) = runner_spec(runner, package)?;
+        if probe_in_path(binary, path).is_some() {
+            return Some(InstallSpec {
+                manager: runner.to_string(),
+                package: package.to_string(),
+                argv,
+            });
+        }
+    }
+    None
+}
+
+/// One link of the ensure chain recorded on a capability (§15.4): its order, whether it is
+/// available on this host, and the detail (the runner or manager name, or why not).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ChainLink {
+    /// The link: `present`, `on-demand`, `package-manager`, `cannot`.
+    pub link: String,
+    /// Whether this link can provide the tool on this host.
+    pub available: bool,
+    /// What the link is here (`rg on PATH`, `nix run`, `brew`, `nothing on this host`).
+    pub detail: String,
 }
 
 /// The resolved state of a capability on this host.
@@ -70,6 +132,10 @@ pub struct Capability {
     pub candidates: Vec<Candidate>,
     /// The resolved state.
     pub state: CapabilityState,
+    /// The ensure chain in resolution order (§15.4): present → on-demand → package-manager →
+    /// cannot, each with whether it is available on this host.
+    #[serde(default)]
+    pub chain: Vec<ChainLink>,
 }
 
 impl Capability {
@@ -84,15 +150,23 @@ impl Capability {
             Some(candidate) if candidate.present => {
                 format!("chose `{}` because it is present on PATH", candidate.tool)
             }
-            Some(candidate) => format!(
-                "`{}` is absent; it becomes an `ensure` step through {}",
-                candidate.tool,
-                candidate
-                    .install
-                    .as_ref()
-                    .map(|i| i.manager.clone())
-                    .unwrap_or_else(|| "no manager".to_string())
-            ),
+            Some(candidate) => {
+                let install = candidate.install.as_ref();
+                match install {
+                    Some(spec) if spec.is_on_demand() => format!(
+                        "`{}` is absent; it becomes an on-demand `ensure` step through {} ({})",
+                        candidate.tool, spec.manager, spec.package
+                    ),
+                    Some(spec) => format!(
+                        "`{}` is absent; it becomes an `ensure` step through {}",
+                        candidate.tool, spec.manager
+                    ),
+                    None => format!(
+                        "`{}` is absent and has no install path on this host",
+                        candidate.tool
+                    ),
+                }
+            }
             None => format!("no implementation for `{}` on this host", self.capability),
         }
     }
@@ -308,11 +382,20 @@ impl Registry {
             let version = found
                 .as_ref()
                 .and_then(|path| tool_version(path, spec.version_args));
-            let install = spec.install.map(|(manager, package, argv)| InstallSpec {
+            let mut install = spec.install.map(|(manager, package, argv)| InstallSpec {
                 manager: manager.to_string(),
                 package: package.to_string(),
                 argv: argv.iter().map(|a| (*a).to_string()).collect(),
             });
+            // the on-demand layer sits between "present" and the package manager (§15.4): when a
+            // runner (`nix run`, `uvx`, `npx`) is on PATH and the tool is absent, the runner is
+            // the install path, and the plan's ensure step names it
+            if found.is_none()
+                && let Some(spec) = install.as_ref()
+                && let Some(runner) = on_demand_install(&spec.package, &self.path)
+            {
+                install = Some(runner);
+            }
             candidates.push(Candidate {
                 tool: spec.tool.to_string(),
                 licence: spec.licence.to_string(),
@@ -340,7 +423,8 @@ impl Registry {
             Some(candidate) if candidate.present => CapabilityState::Present,
             Some(candidate) => {
                 let manager_ok = candidate.install.as_ref().is_some_and(|install| {
-                    self.install_manager.as_deref() == Some(install.manager.as_str())
+                    install.is_on_demand()
+                        || self.install_manager.as_deref() == Some(install.manager.as_str())
                 });
                 if manager_ok {
                     CapabilityState::Ensure
@@ -350,10 +434,96 @@ impl Registry {
             }
             None => CapabilityState::Cannot,
         };
+        // the ensure chain, in order, with what is available on this host
+        let mut chain: Vec<ChainLink> = Vec::new();
+        if let Some(candidate) = chosen_index.map(|i| &candidates[i]) {
+            chain.push(ChainLink {
+                link: "present".to_string(),
+                available: candidate.present,
+                detail: if candidate.present {
+                    format!("{} on PATH", candidate.tool)
+                } else {
+                    format!("{} is not on PATH", candidate.tool)
+                },
+            });
+            let runner = candidate
+                .install
+                .as_ref()
+                .filter(|install| install.is_on_demand());
+            let package = candidate
+                .install
+                .as_ref()
+                .map(|install| install.package.clone())
+                .or_else(|| Some(candidate.tool.clone()))
+                .unwrap_or_default();
+            chain.push(ChainLink {
+                link: "on-demand".to_string(),
+                available: runner.is_some(),
+                detail: match runner {
+                    Some(install) => format!("{} ({package})", install.manager),
+                    None => format!(
+                        "no on-demand runner on PATH ({})",
+                        ON_DEMAND_RUNNERS.join(", ")
+                    ),
+                },
+            });
+            let pm = candidate
+                .install
+                .as_ref()
+                .filter(|install| !install.is_on_demand());
+            let pm_ok = pm.is_some_and(|install| {
+                self.install_manager.as_deref() == Some(install.manager.as_str())
+            });
+            chain.push(ChainLink {
+                link: "package-manager".to_string(),
+                available: pm_ok,
+                detail: match pm {
+                    Some(install) => {
+                        if pm_ok {
+                            format!("{} install {package}", install.manager)
+                        } else {
+                            format!("{} is not available for {package}", install.manager)
+                        }
+                    }
+                    None => "no package manager install path".to_string(),
+                },
+            });
+            chain.push(ChainLink {
+                link: "cannot".to_string(),
+                available: state == CapabilityState::Cannot,
+                detail: if state == CapabilityState::Cannot {
+                    format!("nothing on this host can provide {}", candidate.tool)
+                } else {
+                    "not reached".to_string()
+                },
+            });
+        } else {
+            chain.push(ChainLink {
+                link: "present".to_string(),
+                available: false,
+                detail: "no candidate in the registry".to_string(),
+            });
+            chain.push(ChainLink {
+                link: "on-demand".to_string(),
+                available: false,
+                detail: "no candidate".to_string(),
+            });
+            chain.push(ChainLink {
+                link: "package-manager".to_string(),
+                available: false,
+                detail: "no candidate".to_string(),
+            });
+            chain.push(ChainLink {
+                link: "cannot".to_string(),
+                available: true,
+                detail: format!("no implementation for `{capability}` on this host"),
+            });
+        }
         Capability {
             capability: capability.to_string(),
             candidates,
             state,
+            chain,
         }
     }
 }

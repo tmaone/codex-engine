@@ -488,6 +488,41 @@ same way), `mono`; `codex theme list|check`, and `:theme <name>` live.
 
 Headless flags: `codex tui --snapshot WxH [--view NAME] [--glyph-tier nerd|unicode|ascii]
 
+## Convergence A: shell/env adapters, intent builtins, runners, leases (T170)
+
+**Shell rc adapters** (`codex-formats/src/shell_adapter.rs`): `ZshAdapter` and `BashAdapter`
+implement the §7.3 `Adapter` trait (parse → plan → resolve → splice → validate W1/W3), with anchor
+kinds `shell_statement`, `shell_statement_remove`, `shell_append_line`; the shared write path is
+`codex_formats::plan_adapter_write` → `commit_adapter_write` (root containment, `--allow-outside-state`
+consent, CAS on the base hash, atomic rename preserving mode). `codex set shell.zsh.config.PATH`
+(or `shell.config.zsh.…`), `shell.bash.config.PATH` and `config."~/.zshrc".PATH` write through it;
+`codex set … --dry-run` renders the adapter, anchor and hashes.
+
+**ENV configuration surfaces** (`EnvAdapter`): `/etc/environment` and `environment.d/*.conf`
+(`NAME=VALUE`, `#` comments, double-quoted escapes), anchors `env_value`, `env_append_line`,
+`env_line`; writes are refused (`E_UNSAFE_PATH`) unless the caller consents with
+`--allow-outside-state`.
+
+**`codex-lang` intent builtins** (`codex-lang/src/{host.rs, stdlib.rs}`, `codex-cli/src/run.rs`):
+`intent.plan(s)` → the plan cell (JSON map: `id`, `state`, `plan`, …), `intent.verify(id)`, and
+`intent.run(id)` behind the host's write grant (`--dry-run` is read-only and refuses it).
+
+**Intent facets** (`codex-proto` `Facet::{Text, Actors, Goal, Objects, Constraints, Success,
+Plan, State, Report, Confidence}`; `codex-intent/src/cell.rs`): `intent."<id>"@goal` resolves
+through the facet; the value-field path `intent."<id>".goal` is unchanged.
+
+**On-demand runners** (§15.4, `codex-intent/src/capability.rs`, `plan.rs`): the ensure chain is
+`present → on-demand → package-manager → cannot` and is recorded on `Capability.chain`. When the
+tool is absent and a runner is on PATH (`nix run`, `uvx`, `npx`, in that order) the install spec is
+the runner (`nix run nixpkgs#<pkg> -c`, `uvx <pkg>`, `npx --yes <pkg>`) and the plan's ensure step
+reads `ensure \`rsync\` on demand via nix run (rsync)`.
+
+**Intent leases** (§28.2, `codex-intent/src/lease.rs`): `plan_lease_keys` compiles the write set
+(`write:<destination>`, plus `dst`/`out`/`dir` args) into an arbiter lease with a TTL
+(`LEASE_TTL_SECS = 120`) and a monotonic fencing token. `intent.run` acquires the lease before
+executing and releases it after; a colliding intent fails with `E_BUSY` naming the holder, and the
+record keeps `blocked_by` and `lease`.
+
 ## Planes, env chains, glyph grammar, 25 themes (M5.9, T169)
 
 **Planes** (`codex-graph/src/planes.rs`): a `PlaneSet` models the ordered planes of §10.1 —

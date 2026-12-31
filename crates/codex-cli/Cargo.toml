@@ -30,6 +30,7 @@ codex-netnode = { version = "0.0.1", path = "../codex-netnode" }
 codex-secrets = { version = "0.1.0", path = "../codex-secrets" }
 codex-cron = { version = "0.0.1", path = "../codex-cron" }
 codex-elevated = { version = "0.0.1", path = "../codex-elevated" }
+codex-formats = { version = "0.0.1", path = "../codex-formats" }
 codex-graph = { version = "0.0.1", path = "../codex-graph" }
 codex-ground = { version = "0.0.1", path = "../codex-ground" }
 codex-index = { version = "0.0.1", path = "../codex-index" }

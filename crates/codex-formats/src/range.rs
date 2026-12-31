@@ -121,6 +121,12 @@ pub fn resolve_range(doc: &Document, anchor: &Anchor) -> Result<ByteRange> {
             let len = doc.bytes().len();
             Ok(ByteRange::new(len, len))
         }
+        AnchorKind::ShellStatement
+        | AnchorKind::ShellStatementRemove
+        | AnchorKind::ShellAppendLine => crate::shell_adapter::resolve_shell_range(doc, anchor),
+        AnchorKind::EnvValue | AnchorKind::EnvAppendLine | AnchorKind::EnvLine => {
+            crate::shell_adapter::resolve_env_range(doc, anchor)
+        }
     }
 }
 

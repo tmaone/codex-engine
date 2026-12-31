@@ -299,6 +299,24 @@ const BUILTINS: &[BuiltinSpec] = &[
         signature: "match(s, re)",
     },
     BuiltinSpec {
+        name: "intent.plan",
+        params: &["s"],
+        required: 1,
+        signature: "intent.plan(s)",
+    },
+    BuiltinSpec {
+        name: "intent.run",
+        params: &["id"],
+        required: 1,
+        signature: "intent.run(id)",
+    },
+    BuiltinSpec {
+        name: "intent.verify",
+        params: &["id"],
+        required: 1,
+        signature: "intent.verify(id)",
+    },
+    BuiltinSpec {
         name: "parse.json",
         params: &["s"],
         required: 1,
@@ -1771,6 +1789,36 @@ pub(crate) fn call_builtin(
                 }
             };
             Ok(EvalValue::Bool(found))
+        }
+        "intent.plan" | "intent.run" | "intent.verify" => {
+            // the §8 intent verbs: plan a sentence, run or verify an intent (T170). `intent.run`
+            // executes through the contract executor, so it needs the host's write grant
+            let arg = take_str(&mut slots, 0, spec, span)?;
+            let verb = name.strip_prefix("intent.").unwrap_or(name);
+            if verb == "run" && !ctx.write_granted() {
+                return Err(error(
+                    EvalErrorCode::Validation,
+                    "intent.run needs the write grant: this host is read-only",
+                    span,
+                ));
+            }
+            let reply = match ctx.intent_call(verb, &arg) {
+                Ok(reply) => reply,
+                Err(mut failure) => {
+                    failure.span = Some(span);
+                    return Err(EvalValue::Error(failure));
+                }
+            };
+            let parsed: serde_json::Value = serde_json::from_str(&reply.json).map_err(|err| {
+                error(
+                    EvalErrorCode::Validation,
+                    format!("intent.{verb} returned invalid JSON: {err}"),
+                    span,
+                )
+            })?;
+            let value = json_to_value(&parsed, span)?;
+            charge(ctx, reply.json.len().saturating_add(64), span)?;
+            Ok(value)
         }
         "parse.json" | "parse_json" => {
             let text = take_str(&mut slots, 0, spec, span)?;

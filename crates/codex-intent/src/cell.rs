@@ -25,6 +25,23 @@ pub const FIELDS: &[&str] = &[
     "confidence",
 ];
 
+/// The §15.1 facet for an intent field name (T170: `intent.<id>@goal` and friends).
+pub fn facet_for_field(field: &str) -> Option<Facet> {
+    Some(match field {
+        "text" => Facet::Text,
+        "actors" => Facet::Actors,
+        "goal" => Facet::Goal,
+        "objects" => Facet::Objects,
+        "constraints" => Facet::Constraints,
+        "success" => Facet::Success,
+        "plan" => Facet::Plan,
+        "state" => Facet::State,
+        "report" => Facet::Report,
+        "confidence" => Facet::Confidence,
+        _ => return None,
+    })
+}
+
 /// The `intent` root-domain resolver over an `IntentStore`.
 #[derive(Debug, Clone)]
 pub struct IntentResolver {
@@ -121,13 +138,28 @@ impl Resolver for IntentResolver {
                 Facet::Status,
                 DataValue::Str(record.state.name().to_string()),
             );
+            // the §15.1 facets: `intent.<id>@goal`, `@plan`, `@state`, … (the same values as the
+            // field cells)
+            for field in FIELDS {
+                if let (Some(facet), Some(value)) =
+                    (facet_for_field(field), field_value(&record, field))
+                    && let Ok(data) = DataValue::from_json(value)
+                {
+                    cell.set_facet(facet, data);
+                }
+            }
             return Ok(cell);
         }
         let field = keys[1].as_str();
         match field_value(&record, field) {
             Some(value) => {
-                let mut cell = Self::text_cell(path, value, CellKind::Configuration);
+                let mut cell = Self::text_cell(path, value.clone(), CellKind::Configuration);
                 cell.set_facet(Facet::Desc, DataValue::Str(format!("intent.{id} {field}")));
+                if let Some(facet) = facet_for_field(field)
+                    && let Ok(data) = DataValue::from_json(value)
+                {
+                    cell.set_facet(facet, data);
+                }
                 Ok(cell)
             }
             None => Err(CodexError::Coded(ErrorPayload::new(

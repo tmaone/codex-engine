@@ -187,12 +187,64 @@ fn resolve_shell(trimmed: &str, path: &CellPath, env: &AddressEnv) -> Result<Add
         ))
     })?;
     let names: Vec<Option<String>> = path.segments.iter().map(key_of).collect();
-    let Some(Some(program)) = names.first() else {
+    let Some(Some(first)) = names.first() else {
         return Err(parse_error(format!("`{trimmed}`: expected `shell.fish.…`")));
     };
+    // zsh / bash rc views (T170): `shell.zsh.config.<path>`, `shell.bash.config.<path>`, and the
+    // `shell.config.zsh.<path>` spelling the order uses — one cell, one adapter (zsh / bash)
+    let (program, view_offset) = if first == "config" {
+        match names.get(1).cloned().flatten() {
+            Some(shell) if shell == "zsh" || shell == "bash" => (shell, 1usize),
+            _ => {
+                return Err(parse_error(format!(
+                    "`{trimmed}`: expected `shell.config.zsh.<path>` or `shell.config.bash.<path>`"
+                )));
+            }
+        }
+    } else {
+        (first.clone(), 0usize)
+    };
+    if program == "zsh" || program == "bash" {
+        let home = env.home.clone().ok_or_else(|| {
+            parse_error(format!(
+                "`{trimmed}`: cannot locate the home directory (HOME is unset)"
+            ))
+        })?;
+        let view_at = 1 + view_offset;
+        let Some(Some(view)) = names.get(view_at) else {
+            return Err(parse_error(format!(
+                "`{trimmed}`: missing shell view (`config`)"
+            )));
+        };
+        if view != "config" {
+            return Err(parse_error(format!(
+                "`{trimmed}`: the `{program}` view has only `config` (its rc file)"
+            )));
+        }
+        let rest_start = view_at + 1;
+        let rest = &path.segments[rest_start..];
+        if rest.is_empty() {
+            return Err(parse_error(format!(
+                "`{trimmed}`: `shell.{program}.config.<path>` needs a cell path"
+            )));
+        }
+        let file = if program == "zsh" {
+            home.join(".zshrc")
+        } else {
+            home.join(".bashrc")
+        };
+        return Ok(Address {
+            file,
+            cell: CellPath {
+                root: "root".to_string(),
+                segments: rest.to_vec(),
+            },
+            root: home,
+        });
+    }
     if program != "fish" {
         return Err(parse_error(format!(
-            "`{trimmed}`: only the `fish` shell view exists in M1"
+            "`{trimmed}`: unknown shell `{program}` (expected `fish`, `zsh` or `bash`)"
         )));
     }
     let Some(Some(view)) = names.get(1) else {
@@ -379,8 +431,13 @@ mod tests {
             "shell.fish.confd.name",
             "shell.fish.functions",
             "shell.fish.functions.a.b",
-            "shell.zsh.config.x",
             "shell.fish.other.x",
+            // T170: `shell.zsh.config.x` / `shell.bash.config.x` are valid now; other zsh views
+            // and shells are not
+            "shell.zsh.confd.x",
+            "shell.zsh",
+            "shell.bash.other.x",
+            "shell.config.fish.x",
         ] {
             let err = resolve(bad, &e).expect_err(bad);
             assert_eq!(err.code(), ErrorCode::Parse, "{bad}");

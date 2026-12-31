@@ -140,6 +140,26 @@ pub enum Facet {
     Libs,
     /// `@support` — a node on an untested platform (§I.4).
     Support,
+    /// `@text` — the intent's sentence as typed (M5.9, §15.1).
+    Text,
+    /// `@actors` — who asked for the intent (§15.1).
+    Actors,
+    /// `@goal` — the parsed goal of an intent (§15.1).
+    Goal,
+    /// `@objects` — the parsed objects of an intent (§15.1).
+    Objects,
+    /// `@constraints` — the parsed constraints of an intent (§15.1).
+    Constraints,
+    /// `@success` — the parsed postconditions of an intent (§15.1).
+    Success,
+    /// `@plan` — the compiled plan of an intent (§15.1).
+    Plan,
+    /// `@state` — the transaction state of an intent (§15.1).
+    State,
+    /// `@report` — the report line of an intent (§15.1).
+    Report,
+    /// `@confidence` — the parse confidence of an intent (§15.1).
+    Confidence,
 }
 
 /// Which §7.4 paragraph a facet comes from — for documentation and the completeness tests.
@@ -225,6 +245,16 @@ impl Facet {
         Facet::Help,
         Facet::Libs,
         Facet::Support,
+        Facet::Text,
+        Facet::Actors,
+        Facet::Goal,
+        Facet::Objects,
+        Facet::Constraints,
+        Facet::Success,
+        Facet::Plan,
+        Facet::State,
+        Facet::Report,
+        Facet::Confidence,
     ];
 
     /// The static description of this facet.
@@ -595,6 +625,76 @@ impl Facet {
                 section: "§I.4",
                 meaning: "a node on an untested platform",
             },
+            F::Text => FacetSpec {
+                name: "text",
+                ty: "string",
+                group: FacetGroup::Section,
+                section: "§15.1",
+                meaning: "an intent's sentence as typed (§15.1)",
+            },
+            F::Actors => FacetSpec {
+                name: "actors",
+                ty: "list",
+                group: FacetGroup::Section,
+                section: "§15.1",
+                meaning: "who asked for the intent (§15.1)",
+            },
+            F::Goal => FacetSpec {
+                name: "goal",
+                ty: "enum",
+                group: FacetGroup::Section,
+                section: "§15.1",
+                meaning: "the parsed goal of an intent (§15.1)",
+            },
+            F::Objects => FacetSpec {
+                name: "objects",
+                ty: "map",
+                group: FacetGroup::Section,
+                section: "§15.1",
+                meaning: "the parsed objects of an intent (§15.1)",
+            },
+            F::Constraints => FacetSpec {
+                name: "constraints",
+                ty: "map",
+                group: FacetGroup::Section,
+                section: "§15.1",
+                meaning: "the parsed constraints of an intent (§15.1)",
+            },
+            F::Success => FacetSpec {
+                name: "success",
+                ty: "list",
+                group: FacetGroup::Section,
+                section: "§15.1",
+                meaning: "the postconditions of an intent (§15.1)",
+            },
+            F::Plan => FacetSpec {
+                name: "plan",
+                ty: "map",
+                group: FacetGroup::Section,
+                section: "§15.1",
+                meaning: "the compiled plan of an intent (§15.1)",
+            },
+            F::State => FacetSpec {
+                name: "state",
+                ty: "enum",
+                group: FacetGroup::Section,
+                section: "§15.1",
+                meaning: "the transaction state of an intent (§15.1)",
+            },
+            F::Report => FacetSpec {
+                name: "report",
+                ty: "string",
+                group: FacetGroup::Section,
+                section: "§15.1",
+                meaning: "the report line of an intent (§15.1)",
+            },
+            F::Confidence => FacetSpec {
+                name: "confidence",
+                ty: "float",
+                group: FacetGroup::Section,
+                section: "§15.1",
+                meaning: "the parse confidence of an intent (§15.1)",
+            },
         }
     }
 
@@ -937,6 +1037,16 @@ mod tests {
         "help",
         "libs",
         "support",
+        "text",
+        "actors",
+        "goal",
+        "objects",
+        "constraints",
+        "success",
+        "plan",
+        "state",
+        "report",
+        "confidence",
     ];
 
     #[test]

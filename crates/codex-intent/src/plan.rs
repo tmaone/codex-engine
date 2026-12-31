@@ -332,6 +332,27 @@ fn ensure_step(plan: &mut Plan, capability: &Capability, prefix: &str) -> Option
     }
     let candidate = capability.chosen()?;
     let install = candidate.install.as_ref()?;
+    if install.is_on_demand() {
+        // the on-demand runner layer (§15.4): the step runs the tool through `nix run` / `uvx` /
+        // `npx` without installing it — the runner is named in the description and is the tool
+        let mut step = base_step(
+            plan,
+            prefix,
+            StepOp::Ensure,
+            &install.manager,
+            install.argv.clone(),
+            format!(
+                "ensure `{}` on demand via {} ({})",
+                candidate.tool, install.manager, install.package
+            ),
+        );
+        step.risk = Risk::Reversible;
+        step.compensable = true;
+        step.undo = None;
+        let id = step.id.clone();
+        push_step(plan, step);
+        return Some(id);
+    }
     let mut step = base_step(
         plan,
         prefix,

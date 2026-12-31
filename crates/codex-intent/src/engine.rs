@@ -154,6 +154,12 @@ pub struct Record {
     pub txn: Txn,
     /// Created (unix seconds).
     pub created: u64,
+    /// The lease the last run held or was refused (`T170`, §28.2).
+    #[serde(default)]
+    pub lease: Option<crate::lease::LeaseInfo>,
+    /// The holder that blocked the last run when a lease collided (`T170`).
+    #[serde(default)]
+    pub blocked_by: Option<String>,
 }
 
 impl Record {
@@ -346,6 +352,8 @@ impl Engine {
             undo: None,
             txn,
             created: now,
+            lease: None,
+            blocked_by: None,
         };
         self.store.save(&record)?;
         Ok(record)
@@ -376,7 +384,35 @@ impl Engine {
         if plan.steps.is_empty() {
             return Err(validation(format!("intent `{id}` has no steps")));
         }
+        // the plan's write set compiled into an arbiter lease (§28.2): a second intent touching
+        // the same paths is blocked by the holder and serializes behind the TTL
+        let holder = plan.id.clone();
+        let lease = match crate::lease::acquire_plan_lease(
+            &plan,
+            &holder,
+            crate::lease::LEASE_TTL_SECS,
+        ) {
+            Ok(lease) => lease,
+            Err(block) => {
+                record.lease = Some(block.lease.as_ref().clone());
+                record.blocked_by = Some(block.holder.clone());
+                self.store.save(&record)?;
+                return Err(CodexError::Coded(ErrorPayload::new(
+                    ErrorCode::Busy,
+                    format!(
+                        "intent `{id}` is blocked_by `{}` holding the lease on {} (token {}, expires at {})",
+                        block.holder,
+                        block.keys.join(", "),
+                        block.token,
+                        block.expires_at
+                    ),
+                )));
+            }
+        };
+        record.lease = Some(lease.clone());
+        record.blocked_by = None;
         let outcome = execute(graph, &plan);
+        crate::lease::release_lease(lease.token);
         record.txn.steps_done = outcome
             .steps
             .iter()

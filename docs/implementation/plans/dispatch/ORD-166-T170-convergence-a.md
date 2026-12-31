@@ -52,3 +52,44 @@ secret-shaped strings; temp fixtures only; never edit real rc files or `/etc/env
 Executor: **development** session (sequential, `main`); persona per `AGENTS.md`.
 
 ## ACK
+
+ORD-166 (T170) acknowledged — development session, sequential, `main`.
+
+## RESULT
+T170 landed; `tests/CONVERGENCE-A-EXIT.md`; record **D0304**.
+
+- `codex-formats/src/shell_adapter.rs` (+ `anchor.rs`, `range.rs`, `toml.rs`): `impl Adapter for
+  ZshAdapter` / `BashAdapter` (shared parse/plan/validate over the shell document; anchors
+  `shell_statement`, `shell_statement_remove`, `shell_append_line`), `EnvAdapter` for
+  `/etc/environment` + `environment.d/*.conf` (anchors `env_value`, `env_append_line`, `env_line`,
+  `parse_env_entries`, `env_encode`/`env_decode`), `adapter_for_path`, `is_env_surface`; the shared
+  Adapter write path `plan_adapter_write` → `AdapterPlan` → `commit_adapter_write(root, plan,
+  allow_outside)` (canonical-root containment → `E_UNSAFE_PATH`; base-hash CAS → `E_CONFLICT`;
+  atomic temp + rename; mode preserved), `render_adapter_plan`.
+- `codex-proto`: 10 intent facets (`text, actors, goal, objects, constraints, success, plan,
+  state, report, confidence`, §15.1) in the enum, `ALL` and `spec()`.
+- `codex-intent`: `cell.rs` sets the facets on the intent cell and field cells (`facet_for_field`);
+  `capability.rs` on-demand runner layer (`InstallSpec::is_on_demand`, `ON_DEMAND_RUNNERS`,
+  `on_demand_install`, `Capability.chain: Vec<ChainLink { link, available, detail }>` =
+  present → on-demand → package-manager → cannot, `why()` names the runner); `plan.rs` ensure
+  step `ensure \`tool\` on demand via <runner> (<pkg>)`; `lease.rs` (`LeaseInfo`, `LeaseBlock`,
+  `LEASE_TTL_SECS = 120`, `plan_lease_keys`, `acquire_plan_lease`, `release_lease`,
+  `live_leases`, monotonic fencing token, expired leases pruned); `Engine::run` acquires/releases
+  the lease, records `lease`, and on collision saves `blocked_by` + `lease` and returns `E_BUSY`;
+  `Record { lease, blocked_by }`.
+- `codex-lang`: `Host::{write_grant, intent_call}`, `IntentCall`, `IntentReply`, `Ctx::{intent_call,
+  write_granted}`, builtins `intent.plan(s)`, `intent.run(id)`, `intent.verify(id)` (JSON value;
+  `intent.run` refused without the write grant); CliHost implements both.
+- `codex-cli`: `addr.rs` zsh/bash views (`shell.zsh.config.*`, `shell.bash.config.*`,
+  `shell.config.zsh.*`), `write.rs` adapter path + `SetOutcome::Adapter`, `codex set
+  --allow-outside-state`, ENV root = codex config home, `Cargo.toml` direct `codex-formats` dep.
+- Tests: `crates/codex-intent/tests/convergence_a.rs` (5), `crates/codex-lang/tests/
+  intent_builtins.rs` (3), `crates/codex-cli/tests/convergence_a.rs` (5); workspace **1119
+  passed, 0 failed** (1106 + 13); fmt + clippy `-D warnings` clean.
+- Deviations: `codex-write` (outside the allowed paths) still registers json/toml/fish only, so
+  zsh/bash/env writes go through the shared `codex_formats` Adapter write path rather than the
+  gate's registry (no `.codex-state` history entry for them; fish unchanged); the lease table is
+  process-wide, not cross-process; `crates/codex-cli/Cargo.toml` gained the direct `codex-formats`
+  dependency; intent ids are uuidv7 so cells are spelled `intent."<id>"`.
+- Carried: registering the three adapters in `codex_write::select::all()`; cross-process leases
+  (the daemon arbiter); executing on-demand runners beyond planning.

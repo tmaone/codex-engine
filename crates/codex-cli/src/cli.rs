@@ -240,6 +240,9 @@ command run)."
         /// Allow replacing a hard-linked target (`nlink > 1`)
         #[arg(long)]
         break_link: bool,
+        /// Consent to a write outside the roots (`/etc/environment`, `environment.d/*.conf`)
+        #[arg(long)]
+        allow_outside_state: bool,
     },
     /// Roll a cell back to a previous value, or a file to a snapshot (`--file path@hash`)
     ///
