@@ -33,7 +33,8 @@ pub use domain::PkgResolver;
 pub use nix::{
     CounterOffer, LastRun, META_SCHEMA_VERSION, NIX_SWEEP_JOB, NIX_SWEEP_TIMEOUT, NixMetaCache,
     NixMetaRecord, NixOptionRecord, NixSweepReport, OptionParser, SWEEP_PLATFORM, SweepRunner,
-    meta_cache_path, options_cache_dir, update_last_run,
+    ingest_option_records, meta_cache_path, options_cache_dir, parse_option_module,
+    parse_option_modules, update_last_run,
 };
 pub use popularity::{
     BREW_METRIC, BREW_SOURCE, BREW_WINDOW, NORMALISATION_FORMULA, normalised_score, provenance_date,

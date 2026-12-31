@@ -13,7 +13,8 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 use codex_formats::{
-    Adapter, Confidence, Document, FishAdapter, JsonAdapter, Node, NodeKind, TomlAdapter,
+    Adapter, Confidence, Document, FishAdapter, JsonAdapter, NixAdapter, Node, NodeKind,
+    TomlAdapter,
 };
 use codex_proto::DataValue;
 use codex_redact::{REDACTED, SecretScrubber};
@@ -142,6 +143,8 @@ pub(crate) enum Format {
     Toml,
     /// JSON (`*.json`).
     Json,
+    /// Nix (`*.nix`) — the read-only structural reader (SR-13).
+    Nix,
 }
 
 impl Format {
@@ -151,6 +154,7 @@ impl Format {
             Format::Fish => "fish",
             Format::Toml => "toml",
             Format::Json => "json",
+            Format::Nix => "nix",
         }
     }
 }
@@ -197,7 +201,7 @@ fn extension_of(path: &Path) -> Option<String> {
 fn is_config_extension(path: &Path) -> bool {
     matches!(
         extension_of(path).as_deref(),
-        Some("fish" | "toml" | "json")
+        Some("fish" | "toml" | "json" | "nix")
     )
 }
 
@@ -206,6 +210,7 @@ fn preferred_adapter(path: &Path) -> Option<Format> {
         Some("fish") => Some(Format::Fish),
         Some("toml") => Some(Format::Toml),
         Some("json") => Some(Format::Json),
+        Some("nix") => Some(Format::Nix),
         _ => None,
     }
 }
@@ -221,10 +226,12 @@ fn choose_adapter(path: &Path, bytes: &[u8]) -> Option<Format> {
     let fish = FishAdapter::new();
     let toml = TomlAdapter::new();
     let json = JsonAdapter::new();
-    let candidates: [(Format, Confidence); 3] = [
+    let nix = NixAdapter::new();
+    let candidates: [(Format, Confidence); 4] = [
         (Format::Fish, fish.sniff(bytes, Some(&hint))),
         (Format::Toml, toml.sniff(bytes, Some(&hint))),
         (Format::Json, json.sniff(bytes, Some(&hint))),
+        (Format::Nix, nix.sniff(bytes, Some(&hint))),
     ];
     let mut chosen = preferred;
     let mut best = Confidence::No;
@@ -244,6 +251,7 @@ fn parse_with(format: Format, bytes: &[u8]) -> codex_formats::Result<Document> {
         Format::Fish => FishAdapter::new().parse(bytes),
         Format::Toml => TomlAdapter::new().parse(bytes),
         Format::Json => JsonAdapter::new().parse(bytes),
+        Format::Nix => NixAdapter::new().parse(bytes),
     }
 }
 

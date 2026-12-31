@@ -17,6 +17,7 @@ publish.workspace = true
 workspace = true
 
 [dependencies]
+codex-formats = { version = "0.0.1", path = "../codex-formats" }
 codex-graph = { version = "0.0.1", path = "../codex-graph" }
 codex-proto = { version = "0.0.1", path = "../codex-proto" }
 flate2 = "1.1.11"

@@ -922,6 +922,7 @@ dependencies = [
  "toml_edit 0.25.22+spec-1.1.0",
  "tree-sitter",
  "tree-sitter-fish",
+ "tree-sitter-nix",
 ]
 
 [[package]]
@@ -1058,6 +1059,7 @@ name = "codex-pkg"
 version = "0.0.1"
 dependencies = [
  "chrono",
+ "codex-formats",
  "codex-graph",
  "codex-proto",
  "flate2",
@@ -6644,6 +6646,16 @@ name = "tree-sitter-language"
 version = "0.1.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d0af592be68c579aa78a16846bd19422978c3c52e438523d45ff5d1bff1f9d4a"
+
+[[package]]
+name = "tree-sitter-nix"
+version = "0.3.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4952a9733f3a98f6683a0ccd1035d84ab7a52f7e84eeed58548d86765ad92de3"
+dependencies = [
+ "cc",
+ "tree-sitter-language",
+]
 
 [[package]]
 name = "try-lock"

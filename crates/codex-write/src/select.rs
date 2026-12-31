@@ -34,6 +34,7 @@ pub fn adapter_for(path: &Path, bytes: &[u8]) -> Result<&'static dyn Adapter, Co
         Some("json") => return Ok(&*JSON),
         Some("toml") => return Ok(&*TOML),
         Some("fish") => return Ok(&*FISH),
+        Some("nix") => return Err(unsupported(path, extension.as_deref())),
         _ => {}
     }
     let mut strong: Vec<&'static dyn Adapter> = Vec::new();

@@ -67,7 +67,11 @@ pub(crate) fn run(command: PkgCommand) -> Result<String, CodexError> {
             json: json_output,
         } => run_refresh(manager.as_deref(), json_output),
         PkgCommand::Sweep { json: json_output } => run_sweep(json_output),
-        PkgCommand::Options { json: json_output } => run_options(json_output),
+        PkgCommand::Options {
+            module,
+            ingest,
+            json: json_output,
+        } => run_options(&module, ingest, json_output),
         PkgCommand::CounterOffer {
             name,
             manager,
@@ -214,17 +218,36 @@ fn run_sweep(json_output: bool) -> Result<String, CodexError> {
     Ok(out)
 }
 
-fn run_options(json_output: bool) -> Result<String, CodexError> {
-    let parser = nix::OptionParser::new(None);
-    let records = parser
-        .parse()
-        .map_err(|error| validation(format!("parse options: {error}")))?;
+fn run_options(
+    modules: &[std::path::PathBuf],
+    ingest: bool,
+    json_output: bool,
+) -> Result<String, CodexError> {
+    let records = if modules.is_empty() {
+        let parser = nix::OptionParser::new(None);
+        parser
+            .parse()
+            .map_err(|error| validation(format!("parse options: {error}")))?
+    } else {
+        codex_pkg::parse_option_modules(modules)
+            .map_err(|error| validation(format!("parse option modules: {error}")))?
+    };
+    let mut ingested: Option<usize> = None;
+    if ingest {
+        let store = Store::from_env()?;
+        let written = codex_pkg::ingest_option_records(store.cache_root(), &records)
+            .map_err(|error| validation(format!("ingest options: {error}")))?;
+        ingested = Some(written);
+    }
     if json_output {
         let value = serde_json::to_value(&records)
             .map_err(|error| validation(format!("cannot encode options: {error}")))?;
         return Ok(finish(&value, false));
     }
-    let mut out = format!("options: {} records\n", records.len());
+    let mut out = match ingested {
+        Some(written) => format!("options: {} records ({written} ingested)\n", records.len()),
+        None => format!("options: {} records\n", records.len()),
+    };
     for record in &records {
         out.push_str(&format!("{}: type={}", record.path, record.option_type));
         if let Some(desc) = &record.description {

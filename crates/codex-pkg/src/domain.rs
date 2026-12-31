@@ -263,6 +263,41 @@ impl PkgResolver {
         )
     }
 
+    /// One field of an option record (`pkg.nix.option.<path>.<field>`), or `None` when the
+    /// record or the field is absent.
+    fn option_field_cell(
+        &self,
+        path: &CellPath,
+        manager: Manager,
+        name: &str,
+        field: &str,
+    ) -> Result<Option<Cell>, CodexError> {
+        if manager != Manager::Nix {
+            return Ok(None);
+        }
+        let options_dir = options_cache_dir(self.store.cache_root());
+        let file_path = options_dir.join(format!("{name}.json"));
+        if !file_path.is_file() {
+            return Ok(None);
+        }
+        let text = fs::read_to_string(&file_path).map_err(validation_err)?;
+        let value: serde_json::Value = serde_json::from_str(&text).map_err(validation_err)?;
+        let key = if field == "source" {
+            "option_source"
+        } else {
+            field
+        };
+        match value.get(key) {
+            Some(field_value) if !field_value.is_null() => Ok(Some(cell_from_json(
+                path,
+                CellKind::Package,
+                field_value.clone(),
+                format!("Nix option {name}.{field}"),
+            )?)),
+            _ => Ok(None),
+        }
+    }
+
     fn counter_offer_cell(
         &self,
         path: &CellPath,
@@ -465,8 +500,26 @@ impl Resolver for PkgResolver {
             }
             [_, field] if field == "option" => self.option_root_cell(path, manager),
             [_, field, ..] if field == "option" => {
-                let name = keys[2..].join(".");
-                self.option_record_cell(path, manager, &name)
+                let rest: Vec<String> = keys[2..].to_vec();
+                let whole = rest.join(".");
+                if let Ok(cell) = self.option_record_cell(path, manager, &whole) {
+                    return Ok(cell);
+                }
+                // `pkg.nix.option.<path>.<field>` (SR-13, §13.8): the last segment selects one
+                // field of the record for the `name` before it (`type`, `default`, `example`,
+                // `source`, `description`).
+                const OPTION_FIELDS: [&str; 5] =
+                    ["type", "default", "example", "source", "description"];
+                if rest.len() >= 2
+                    && let Some(last) = rest.last()
+                    && OPTION_FIELDS.contains(&last.as_str())
+                {
+                    let name = rest[..rest.len() - 1].join(".");
+                    if let Some(cell) = self.option_field_cell(path, manager, &name, last)? {
+                        return Ok(cell);
+                    }
+                }
+                self.option_record_cell(path, manager, &whole)
             }
             [_, field] if field == "counter_offer" => {
                 let name = keys[1..].join(".");

@@ -409,3 +409,16 @@ their licences in the course of research; no third-party code is included.*
   only — relay, DCUtR, AutoNAT and rendezvous are carried.
 - `tests/M9.0-EXIT.md`: the Annex D M9.0 acceptance battery, the adversarial/fuzz sweep and what
   is carried. Record D298.
+
+## Nix hosts (SR-13, T165)
+
+- `config."<file>.nix".<path>` reads `.nix` sources through the read-only `tree-sitter-nix` 0.3.0
+  reader (`codex-formats::NixAdapter`, `writable: false`): `services.nginx.enable`,
+  `programs.git.userName`, nested attribute paths, lists; a write into a `.nix` file is refused
+  (`E_UNSUPPORTED_FORMAT`, never modified).
+- `codex get sys.nix.family` (plus `sys.nix.{nixos,nix_darwin,home_manager,package_manager,
+  evidence,profile_bins}`) reports the Nix host family: `nixos`, `nix-darwin`, `home-manager`,
+  `package-manager` or `none`; `bin` also scans the nix profile bin directories.
+- `codex pkg options --module <file.nix> --ingest` parses `options.<path> = lib.mkOption { … }`
+  modules into `pkg.nix.option.<path>.{type,default,example,source,description}` (the §13.8 parse
+  step, no nixpkgs options.json needed). `tests/SR13-EXIT.md`; record D299.

@@ -60,6 +60,7 @@ pub mod graph;
 pub mod host;
 pub mod layers;
 pub mod mount;
+pub mod nix;
 pub mod node;
 pub mod provider;
 pub mod resolver;
@@ -85,6 +86,9 @@ pub use layers::{
     siblings_with, winning_entry, winning_layer,
 };
 pub use mount::Mount;
+pub use nix::{
+    ConfigViewResolver, NIX_PROFILE_BINS, NixHost, NixProbe, SysResolver, profile_bins_for,
+};
 pub use node::{NodeAnswer, NodeBackend, NodeResolver};
 pub use provider::{ProviderResolver, ProviderTable};
 pub use resolver::Resolver;

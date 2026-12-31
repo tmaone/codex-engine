@@ -600,8 +600,15 @@ pub(crate) enum PkgCommand {
         #[arg(long)]
         json: bool,
     },
-    /// Parse Nix option JSON files into `pkg.nix.option.*` records
+    /// Parse Nix option JSON files (or `.nix` option modules) into `pkg.nix.option.*` records
     Options {
+        /// Parse these `.nix` option modules instead of the nixpkgs options JSON (repeatable)
+        #[arg(long = "module", value_name = "FILE")]
+        module: Vec<std::path::PathBuf>,
+        /// Write the parsed records into `<cache>/nix/options/<path>.json` so
+        /// `pkg.nix.option.<path>.<field>` resolves
+        #[arg(long)]
+        ingest: bool,
         /// Print the option records as JSON instead of text
         #[arg(long)]
         json: bool,

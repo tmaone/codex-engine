@@ -2,7 +2,7 @@
 id: "SR-13"
 type: "sr"
 title: "Nix across the board: nix-managed hosts (NixOS, nix-darwin, home-manager) and nix-managed configuration as a first-class concern; adopt tree-sitter-nix (2026-12-30)"
-status: "agreed"
+status: "folded"
 ---
 
 **Owner's words (summary).** We will be interfacing with — and capturing, and processing —
@@ -42,3 +42,12 @@ is §13.8's resource (already specified); nix-format tooling exists in the ecosy
 
 **Not in scope of this fold**: any write adapter for nix, a nix-language evaluator in
 `codex-lang`, or installing nix (D83 unchanged).
+
+## Implementation (ORD-161, T165, 2026-12-30)
+
+Folded rulings 1–4 are implemented in code; record **D299**, acceptance `tests/SR13-EXIT.md`:
+`crates/codex-formats/src/nix.rs` (`NixAdapter`, `tree-sitter-nix` 0.3.0, `Caps { writable: false }`,
+tolerant-outer: 11/13 fixture files clean), `crates/codex-graph/src/nix.rs` (`ConfigViewResolver`,
+`sys.nix.*` host family, `bin` profile directories), `crates/codex-index/src/config_source.rs`
+(`Format::Nix`), `crates/codex-pkg/src/nix.rs` + `domain.rs` (`pkg.nix.option.<path>.<field>`,
+`codex pkg options --module <file> --ingest`). No `.nix` write adapter and no evaluator, as ruled.

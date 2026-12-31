@@ -42,7 +42,8 @@ pub const KNOWN_DOMAINS: [&str; 16] = [
 
 /// The domains `Graph::host()` provides a resolver for (M0 plus the M2.5 `shell`, `comp` and
 /// `ctx` domains).
-pub const PROVIDED_DOMAINS: [&str; 6] = ["env", "fs", "bin", "shell", "comp", "ctx"];
+pub const PROVIDED_DOMAINS: [&str; 8] =
+    ["env", "fs", "bin", "shell", "comp", "ctx", "sys", "config"];
 
 /// The graph: one [`Mount`] per registered domain and the [`EpochClock`] every cell is stamped
 /// with.
@@ -99,13 +100,22 @@ impl Graph {
         graph.ctx_store = Some(ctx.store().clone());
         graph.switch_store = Some(switches.clone());
         graph.mount(Box::new(env));
-        graph.mount(Box::new(FsResolver::new(home)));
+        graph.mount(Box::new(FsResolver::new(home.clone())));
         graph.mount(Box::new(
-            BinResolver::from_path_var(&path_var).with_switches(switches),
+            BinResolver::from_path_var(&path_var)
+                .with_profile_bins(crate::nix::profile_bins_for(
+                    std::path::Path::new("/"),
+                    &home,
+                ))
+                .with_switches(switches),
         ));
         graph.mount(Box::new(shell));
         graph.mount(Box::new(comp));
         graph.mount(Box::new(ctx));
+        graph.mount(Box::new(crate::nix::SysResolver::from_probe(
+            &crate::nix::NixProbe::from_host(&host),
+        )));
+        graph.mount(Box::new(crate::nix::ConfigViewResolver::new()));
         for domain in KNOWN_DOMAINS {
             if !PROVIDED_DOMAINS.contains(&domain) {
                 graph.mount_absent(domain);

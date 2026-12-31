@@ -559,6 +559,71 @@ pub struct OptionParser {
     nixpkgs_root: Option<PathBuf>,
 }
 
+/// The §13.8 option parse step: parse one Nix module's `options.<path> = mkOption { … }`
+/// declarations into option records, with the source as `<file>:<line>`. No nixpkgs
+/// `options.json` is needed — the module's own `mkOption` blocks are the source.
+pub fn parse_option_module(
+    source: &Path,
+    bytes: &[u8],
+) -> Result<Vec<NixOptionRecord>, CodexError> {
+    let structure = codex_formats::nix::analyze(bytes)
+        .map_err(|error| validation(format!("parse {}: {error}", source.display())))?;
+    let line_count = |offset: usize| -> usize {
+        let end = offset.min(bytes.len());
+        1 + bytes[..end].iter().filter(|byte| **byte == b'\n').count()
+    };
+    let records = structure
+        .options
+        .into_iter()
+        .map(|option| NixOptionRecord {
+            path: option.path,
+            option_type: option.option_type,
+            default: option.default.map(Value::String),
+            example: option.example.map(Value::String),
+            description: option.description,
+            option_source: Some(format!(
+                "{}:{}",
+                source.display(),
+                line_count(option.span.start)
+            )),
+        })
+        .collect::<Vec<_>>();
+    Ok(records)
+}
+
+/// Parse several option modules into records, sorted by option path.
+pub fn parse_option_modules(paths: &[PathBuf]) -> Result<Vec<NixOptionRecord>, CodexError> {
+    let mut records = Vec::new();
+    for path in paths {
+        let bytes = std::fs::read(path)
+            .map_err(|error| validation(format!("read {}: {error}", path.display())))?;
+        records.extend(parse_option_module(path, &bytes)?);
+    }
+    records.sort_by(|a, b| a.path.cmp(&b.path));
+    Ok(records)
+}
+
+/// Write option records into `<cache_root>/nix/options/<path>.json` so
+/// `pkg.nix.option.<path>.<field>` resolves (returns the number of files written).
+pub fn ingest_option_records(
+    cache_root: &Path,
+    records: &[NixOptionRecord],
+) -> Result<usize, CodexError> {
+    let dir = options_cache_dir(cache_root);
+    std::fs::create_dir_all(&dir)
+        .map_err(|error| validation(format!("create {}: {error}", dir.display())))?;
+    let mut written = 0usize;
+    for record in records {
+        let file = dir.join(format!("{}.json", record.path));
+        let text = serde_json::to_string_pretty(record)
+            .map_err(|error| validation(format!("encode {}: {error}", record.path)))?;
+        std::fs::write(&file, text)
+            .map_err(|error| validation(format!("write {}: {error}", file.display())))?;
+        written += 1;
+    }
+    Ok(written)
+}
+
 impl OptionParser {
     /// Create a new option parser. If `nixpkgs_root` is None, tries to find it via `nix eval`.
     pub fn new(nixpkgs_root: Option<PathBuf>) -> Self {

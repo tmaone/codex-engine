@@ -65,7 +65,30 @@ impl BinResolver {
     /// when they are not already listed (§7.5).
     pub fn from_env() -> Self {
         let raw = std::env::var("PATH").unwrap_or_default();
-        Self::from_path_var(&raw)
+        let home = std::env::var_os("HOME").map(PathBuf::from);
+        let resolver = Self::from_path_var(&raw);
+        match home {
+            Some(home) => resolver.with_profile_bins(crate::nix::profile_bins_for(
+                std::path::Path::new("/"),
+                &home,
+            )),
+            None => resolver,
+        }
+    }
+
+    /// Append nix profile bin directories (SR-13, §7.3 `bin` via nix profiles) after the PATH
+    /// and standard directories, skipping duplicates (canonicalised compare).
+    pub fn with_profile_bins(mut self, bins: Vec<PathBuf>) -> Self {
+        for bin in bins {
+            if !self
+                .dirs
+                .iter()
+                .any(|dir| canonical_or_self(dir) == canonical_or_self(&bin))
+            {
+                self.dirs.push(bin);
+            }
+        }
+        self
     }
 
     /// Build the index from a `$PATH` string (platform separator), plus the two standard
