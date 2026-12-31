@@ -50,3 +50,8 @@ children plus the echo lines; lazygit handover and real-terminal NFR measurement
 carried from M5.5. The clock segment is UTC `HH:MM` (from `codex_journal::time`). A session cell
 is addressed as `session."<id>"` (the ULID starts with a digit, so the path grammar needs the
 quoted form; `session` alone lists the children).
+
+**Sign-off (2026-12-31).** Verified by the researcher: fmt clean, clippy `-D warnings` clean,
+`cargo test --workspace --no-fail-fast` **1226 passed / 0 failed** (1221 + 5 net), exit doc rows
+1–7 PASS (incl. row 5: the interactive default now shows real graph-pane cells and live
+`dir`/`loc`/`clock`/`state` bars). Commit `2595026`. Closed; next is ORD-178 (TUI wiring B).

@@ -299,8 +299,8 @@ aliases and must not appear in new text. Every order below carries the note.
 | 1 | [ORD-174](ORD-174-T178-m3-t144-hybrid-recall-router.md) | T178 — M3 T144: hybrid recall + router (RRF k=60, classes, `--mode`, `degraded`) | M3 | **done — verified** `06c0781`, 1212 tests, D0312 |
 | 2 | [ORD-175](ORD-175-T179-convergence-c.md) | T179 — convergence C: adapter registry, on-demand runners executed, `@chain/@doc/@values`, `unset`, `@providers`, dash | convergence | **done — verified** `46a05f5`, 1218 tests, D0313 |
 | 3 | [ORD-176](ORD-176-T180-daemon-arbiter-leases.md) | T180 — the daemon arbiter: cross-process leases on the daemon socket, fencing token, fallback | daemon | **done — verified** `f3b2de1`, 1221 tests, D0314 |
-| 4 | [ORD-177](ORD-177-T181-tui-wiring-a.md) | T181 — TUI wiring A: live sessions, journal recording, the session store, sampling loop | TUI | **dispatched → development** |
-| 5 | [ORD-178](ORD-178-T182-tui-wiring-b.md) | T182 — TUI wiring B: live lazygit, pointer, gradients, nerd-font tier, location cursor, real-terminal NFR | TUI | **queued** |
+| 4 | [ORD-177](ORD-177-T181-tui-wiring-a.md) | T181 — TUI wiring A: live sessions, journal recording, the session store, sampling loop | TUI | **done — verified** `2595026`, 1226 tests, D0315 |
+| 5 | [ORD-178](ORD-178-T182-tui-wiring-b.md) | T182 — TUI wiring B: live lazygit, pointer, gradients, nerd-font tier, location cursor, real-terminal NFR | TUI | **dispatched → development** |
 
 **After this block** (gated): M3 T145 (evaluation + gates — needs the finished card descriptions
 and a GPU-free host) and T146 (M3 exit); then M3.5 (the model domain, `M3.5-DoR.md` A–H —
