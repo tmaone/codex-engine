@@ -1,12 +1,13 @@
 # codex-engine — documentation
 
-Three areas, one source of truth.
+Four areas, one source of truth.
 
 | area | for | what |
 |---|---|---|
 | **`design/`** | a human reader | the reading edition: overview, five spec areas, annexes, the research dives. Generated text + short tours. |
 | **`implementation/`** | the agent and the implementation | the source of truth: the spec in section chunks, the records (R/D/Q/NFR/SR), protocols, plans, the index. |
 | **`archive/`** | provenance | the pre-reorg tree (specs v0.1–v3.13, protocols, all research, analyses) — frozen, read-only history. |
+| **`assets/`** | the brand | the mark (the symbol), the lockups, favicons, the OG card and the usage rules — [`assets/README.md`](assets/README.md) |
 
 ## How to query (from the repo root)
 
@@ -23,3 +24,6 @@ python3 tools/docs/build_design.py                         # rebuild design/ fro
 recipe for agents. `docs/design/README.md` is the reader's entry point.
 
 The previous layout is preserved verbatim under `docs/archive/` (git tag `pre-reorg`).
+
+Brand assets live in `docs/assets/` — the symbol, the lockups, the favicons, the OG card and the
+usage rules (`assets/README.md`); regenerate them with `python3 docs/assets/make_assets.py`.

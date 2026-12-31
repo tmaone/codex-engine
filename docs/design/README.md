@@ -17,3 +17,6 @@ Each area has a `README.md` (a short tour), a `specification.md` (the reading te
 
 The normative source is `docs/implementation/`; this folder is generated from it and only the
 `README.md` tours are hand-written. Pre-reorg material is in `docs/archive/`.
+
+The mark and the brand assets live in `docs/assets/` — the symbol, the lockups, the favicons and
+the OG card, with the usage rules in `docs/assets/README.md`.

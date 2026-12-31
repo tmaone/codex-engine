@@ -1,10 +1,17 @@
-# Codex Engine
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/lockup.svg">
+    <img src="docs/assets/lockup-light.svg" alt="codex engine" width="320">
+  </picture>
+</p>
 
 [![ci](https://github.com/tmaone/codex-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/tmaone/codex-engine/actions/workflows/ci.yml)
 [![site](https://img.shields.io/badge/site-tmaone.github.io%2Fcodex--engine-5fd3c4)](https://tmaone.github.io/codex-engine/)
 [![license](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](#licence)
 [![rust](https://img.shields.io/badge/rust-1.101%2B-orange.svg)](https://www.rust-lang.org)
-[![status](https://img.shields.io/badge/status-pre--alpha-e8b16a)](#status)
+[![status](https://img.shields.io/badge/status-pre--alpha-b3a6ff)](#status)
+
+# Codex Engine
 
 A local, per-machine runtime that turns a machine's live configuration surface — environment
 variables, `$PATH` binaries, configuration files of every common format, installed shells, package
@@ -19,8 +26,9 @@ writing back on every prompt, on every machine. Rust, single daemon per machine,
 
 ## Status
 
-**Pre-alpha — implementation in progress.** The specification is the consolidated **v3.13 + SR-12**
-edition (`docs/implementation/spec/edition.md`, 36 chapters, 491 section chunks, 791 records).
+**Pre-alpha — implementation in progress.** The specification is the consolidated **v3.14**
+edition — v3.13 folded with SR-11 … SR-16 (`docs/implementation/spec/edition.md`, 37 chapters,
+507 section chunks, 886 records).
 
 | Milestone | What | State |
 |---|---|---|
@@ -317,7 +325,7 @@ codex daemon check               # one-shot JSON: version, schema_epoch/epoch, s
 |---|---|
 | **[Site](https://tmaone.github.io/codex-engine/)** | the one-page overview |
 | **[docs/implementation/index/INDEX.md](docs/implementation/index/INDEX.md)** | the one-screen index: chapters, section chunks, record counts; start every doc query here |
-| **[docs/implementation/spec/edition.md](docs/implementation/spec/edition.md)** | the specification, consolidated edition of **v3.13 + SR-12** — 36 chapters and annexes |
+| **[docs/implementation/spec/edition.md](docs/implementation/spec/edition.md)** | the specification, consolidated edition of **v3.14** (v3.13 + SR-11 … SR-16) — 37 chapters and annexes |
 | [docs/implementation/plans/NEXT-STEPS.md](docs/implementation/plans/NEXT-STEPS.md) | the ordered plan and current state |
 | [docs/implementation/plans/DEPENDENCIES.md](docs/implementation/plans/DEPENDENCIES.md) · [OPEN-ITEMS.md](docs/implementation/plans/OPEN-ITEMS.md) | library picks and open items |
 | [docs/design/research/INDEX.md](docs/design/research/INDEX.md) | 95 research reports `2-R1…2-R95` |
@@ -329,6 +337,17 @@ python3 tools/docs/get.py §7.2              # a section (or §7, R42, D141, SR-
 python3 tools/docs/get.py R1                # a requirement record
 python3 tools/docs/check.py                 # coverage: undefined ids, duplicates
 ```
+
+## Brand
+
+The mark is **the symbol**: a rotated square (the cell) holding the prompt `›` with a subtle
+cursor block to its right — the graph cell you type into. Palette: teal `#5fd3c4` (the cell),
+lavender `#b3a6ff` (the prompt, the cursor, the nodes), ink `#0b0d10`. Every asset lives in
+**[docs/assets/](docs/assets/)** with the usage rules in
+[docs/assets/README.md](docs/assets/README.md): `symbol.svg` (dark/light/mono), `lockup.svg`
+(horizontal lockup), `favicon.svg` / `favicon.ico` / `favicon-16|32|48.png`,
+`apple-touch-icon.png`, `icon-192|512.png`, `og.png` (1200×630) — regenerate them all with
+`python3 docs/assets/make_assets.py`.
 
 ## How the specification is written
 

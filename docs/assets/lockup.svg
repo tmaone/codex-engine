@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="64" viewBox="0 0 300 64" role="img" aria-label="codex engine">
+<g><path d="M32 11 L53 32 L32 53 L11 32 Z" fill="none" stroke="#5fd3c4" stroke-width="3.00" stroke-linejoin="round"/>
+<path d="M27.5 23 L36.5 32 L27.5 41" fill="none" stroke="#b3a6ff" stroke-width="3.40" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="28.5" width="2.6" height="7" rx="1.2" fill="#b3a6ff" opacity="0.55"/></g>
+<text x="76" y="41" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="30" fill="#e9eef4" letter-spacing="0.5"><tspan font-weight="700">codex</tspan><tspan dx="10" fill="#8b97a5">engine</tspan></text>
+</svg>

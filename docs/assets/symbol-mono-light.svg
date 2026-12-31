@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="codex engine">
+<path d="M32 11 L53 32 L32 53 L11 32 Z" fill="none" stroke="#141a21" stroke-width="3.00" stroke-linejoin="round"/>
+<path d="M27.5 23 L36.5 32 L27.5 41" fill="none" stroke="#141a21" stroke-width="3.40" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="28.5" width="2.6" height="7" rx="1.2" fill="#141a21" opacity="0.55"/>
+</svg>
