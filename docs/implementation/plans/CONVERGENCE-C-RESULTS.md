@@ -52,3 +52,8 @@ codex-proto facet vocabulary" and "unset via the write gate not wired"; M6.7's "
 **Not in this order (still carried).** The env discovery cards' man / `--help` / runtime probing;
 `@doc`/`@values` on `bin.<cmd>.env` cells in the graph (the card store is reached through
 `codex env`; the graph `env` resolver only reads the curated seed); the lease table is process-wide.
+
+**Sign-off (2026-12-31).** Verified by the researcher after the dev's second pass (the first hit
+the 150-turn budget): fmt clean, clippy `-D warnings` clean, `cargo test --workspace --no-fail-fast`
+**1218 passed / 0 failed** (1212 + 6 net), exit doc rows 1–8 PASS. Commit `46a05f5`. Closed; next is
+ORD-176 (T180 — the daemon arbiter leases).
