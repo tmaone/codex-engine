@@ -47,6 +47,15 @@ accent is the one place still on amber — carried for a later pass.
 The site (`site/`) carries copies of `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`,
 `og.png`, `symbol.svg` because GitHub Pages deploys `site/` alone; `make_assets.py` writes them.
 
+## The OG card
+
+<img src="og.png" alt="the codex-engine link-preview card: the symbol, the wordmark, the tagline" width="480">
+
+`og.png` (1200×630) is the link-preview card — the site's `og:image` and `twitter:image`
+(live at <https://tmaone.github.io/codex-engine/og.png>), so every link to the site or the repo
+in a chat, issue or social post shows the symbol and the tagline. It is not displayed on the
+page itself; this is the preview.
+
 ## Usage rules
 
 - **Clear space**: keep at least 25 % of the mark's width free on every side (≈ 11 units in the
