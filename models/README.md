@@ -12,3 +12,5 @@ for what, and the commands.
 
 This folder is the human front of the `models` domain: amend and re-tune it as findings land
 (SR-16; D268).
+
+`roster_table.py` regenerates the generated roster table in `models.md` from `codex models list --json` (M3.5 part 1).

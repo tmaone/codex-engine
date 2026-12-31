@@ -21,6 +21,7 @@ codex-proto = { version = "0.0.1", path = "../codex-proto" }
 codex-formats = { version = "0.0.1", path = "../codex-formats" }
 codex-write = { version = "0.0.1", path = "../codex-write" }
 codex-journal = { version = "0.0.1", path = "../codex-journal" }
+codex-models = { version = "0.0.1", path = "../codex-models" }
 blake3 = "1.8"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"

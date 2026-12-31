@@ -19,6 +19,7 @@
 
 pub mod contract;
 pub mod dir;
+pub mod domain;
 pub mod ort_embedder;
 pub mod runtime;
 pub mod tiny;

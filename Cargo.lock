@@ -1012,6 +1012,7 @@ dependencies = [
  "blake3",
  "codex-formats",
  "codex-journal",
+ "codex-models",
  "codex-proto",
  "codex-write",
  "serde",

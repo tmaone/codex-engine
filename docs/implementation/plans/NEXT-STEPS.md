@@ -365,3 +365,13 @@ M5 **closed** (2026-12-30): `tests/M5-EXIT.md`; carried item: zsh/bash adapters 
   `--help` probe cached with a BLAKE3 content hash; `bin.<cmd>.env[.<NAME>]` serves the card.
   Exit `tests/CONVERGENCE-E-EXIT.md`; record D328.
 
+## T186 M3.5 part 1 (2026-12-31)
+
+- The `models` root domain CPU half: roster seed (4 adopted + the D265 candidate) +
+  `codex-graph::ModelsResolver`; `codex models list|enlist|unlist|bind|unbind|status|tune|why`;
+  profiles minimal/standard/full; the five binding cells, `models.effective`, `models.coverage`,
+  `E_MODEL_NOT_ENLISTED`/`E_MODEL_UNAVAILABLE`, node targets (not served locally); the tuner
+  (85 % RAM budget, §30.7 knobs, MoE placement, engram, version + audit, overrides, why);
+  `models/` folder with the generated roster table. Exit `tests/M3.5-EXIT.md`; record D329.
+- Pending part 2 (GPU-bound): `eval/coding/` gate, `codex models bench`, `tune --measure`.
+

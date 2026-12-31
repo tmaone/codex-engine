@@ -174,6 +174,12 @@ pub(crate) enum Command {
         #[command(subcommand)]
         command: ContainerCommand,
     },
+    /// The models root domain (§30.13–§30.16): the roster, enlistment, bindings, coverage,
+    /// the tuner and its explanation
+    Models {
+        #[command(subcommand)]
+        command: ModelsCommand,
+    },
     /// Change the session location (`ctx.loc`; fs paths also set `ctx.cwd`)
     Cd {
         /// Location: an fs path (`/…`, `~…`, `.`, `..`, an existing dir) or a graph cell path
@@ -1855,6 +1861,95 @@ pub(crate) enum DevDbCommand {
         /// Simulate the ensure (record the argv, run nothing)
         #[arg(long)]
         simulate: bool,
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+}
+
+/// `codex models …` — the models root domain (T186; §30.13–§30.16).
+#[derive(Debug, Subcommand)]
+pub(crate) enum ModelsCommand {
+    /// The adopted roster with class, variant, gates, host fit and enlistment
+    List {
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Enlist a model under a profile (minimal | standard | full) — needs --yes
+    Enlist {
+        /// The model id (`qwen3.5-4b`)
+        id: String,
+        /// The variant (defaults to the roster's default variant)
+        #[arg(long)]
+        variant: Option<String>,
+        /// The enlist profile: minimal | standard | full
+        #[arg(long, default_value = "standard")]
+        profile: String,
+        /// The write grant (consent): without it the command refuses
+        #[arg(long)]
+        yes: bool,
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Remove an enlistment and every binding that targets it — needs --yes
+    Unlist {
+        /// The model id
+        id: String,
+        /// The write grant (consent)
+        #[arg(long)]
+        yes: bool,
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Bind a binding cell: default, local.default, network.default, <class>.default,
+    /// <class>.<function>.default — needs --yes
+    Bind {
+        /// The binding cell (e.g. language.parse.default)
+        cell: String,
+        /// The target: <id>@<variant>, node.<alias>.models…, or none
+        target: String,
+        /// The write grant (consent)
+        #[arg(long)]
+        yes: bool,
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Unbind a binding cell — needs --yes
+    Unbind {
+        /// The binding cell
+        cell: String,
+        /// The write grant (consent)
+        #[arg(long)]
+        yes: bool,
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Enlisted models, bindings, effective resolutions and coverage
+    Status {
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Derive the tuning profile of a model and write it with its version + audit
+    Tune {
+        /// The model id
+        id: String,
+        /// Benchmark a matrix and pin a measured profile (M3.5 part 2 — GPU-bound)
+        #[arg(long)]
+        measure: bool,
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Explain each knob of the derived tuning profile (rule → value → reason)
+    Why {
+        /// The model id
+        id: String,
         /// Print as JSON
         #[arg(long)]
         json: bool,

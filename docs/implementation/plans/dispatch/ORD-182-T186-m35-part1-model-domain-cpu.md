@@ -74,4 +74,37 @@ Executor: **development** session (sequential, `main`); persona per `AGENTS.md`.
 
 ## ACK
 
+ACK — ORD-182 (T186) taken: `crates/codex-models/src/{domain.rs, lib.rs}` +
+`crates/codex-models/data/roster.json`; `crates/codex-graph/src/{models.rs, lib.rs, graph.rs}` +
+`Cargo.toml`; `crates/codex-cli/src/{models_cmd.rs, cli.rs, main.rs, help.rs}`;
+`crates/codex-cli/tests/{m35_models.rs, cli_help.rs}`; `models/**`;
+`plans/M3.5-A-D-RESULTS.md`; record D329; `tests/M3.5-EXIT.md`; NEXT-STEPS.
+
 ## RESULT
+
+Delivered on `main`; `tests/M3.5-EXIT.md`; `docs/implementation/plans/M3.5-A-D-RESULTS.md`;
+record D329; NEXT-STEPS entry added.
+
+- **A** — roster `2026-12-31.1`: qwen3.5-2b, qwen3.5-4b, embeddinggemma-2, jina-code adopted;
+  qwen4-35b-a3b candidate (pending gates); `models` mounted as a root (ModelsResolver) with
+  `models.adopted.<id>`, `models.enlisted.<id>`, `models.host.*`, `models.tuning.<id>`;
+  `codex models list [--json]`.
+- **B** — profiles minimal|standard|full; `enlist <id> [--profile …] --yes` / `unlist` through
+  the write grant with audit; `models.coverage` ok|degraded|off with what degrades.
+- **C** — five binding cells, target parser, resolution function → class → local.default →
+  default, `models.effective`, `E_MODEL_NOT_ENLISTED` / `E_MODEL_UNAVAILABLE`, node targets
+  reported not served locally (coverage degraded, no error), `bind|unbind|status`.
+- **D** — `models.host.*` (probe or CODEX_MODELS_HOST_* override), §30.7 knobs + MoE placement +
+  engram, `codex models tune <id>` (state + version + audit, unchanged detection), `[models.tuning.
+  <id>]` overrides (source user), `codex models why <id>` (rule → value → reason); `--measure`
+  refused as part 2.
+- **F/H** — `models/README.md`, `models.md` (generated roster table, checked by test),
+  `findings.md`, `benchmarks.md`, `roster_table.py`; `tests/M3.5-EXIT.md` with the pending rows
+  marked.
+- Tests: `crates/codex-cli/tests/m35_models.rs` (5); `KNOWN_DOMAINS` 18; help registry + root
+  page fixture updated for the `models` domain.
+- `cargo fmt --all -- --check` clean; `cargo clippy --workspace --all-targets -- -D warnings`
+  clean; `cargo test --workspace --no-fail-fast` **1250 passed, 0 failed**.
+- Carried: M3.5 part 2 (`eval/coding/`, `codex models bench`, `tune --measure`); node serving
+  (M9.0); `E_MODEL_*` codes ride in the message until the proto ErrorCode enum grows them.
+

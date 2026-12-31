@@ -60,6 +60,7 @@ pub mod fs;
 pub mod graph;
 pub mod host;
 pub mod layers;
+pub mod models;
 pub mod mount;
 pub mod nix;
 pub mod node;
@@ -88,6 +89,7 @@ pub use layers::{
     Layer, LayerEntry, LayerPair, PAIR_TABLE, PairEnv, apply_layers, layers_of, siblings,
     siblings_with, winning_entry, winning_layer,
 };
+pub use models::ModelsResolver;
 pub use mount::Mount;
 pub use nix::{
     ConfigViewResolver, NIX_PROFILE_BINS, NixHost, NixProbe, SysResolver, profile_bins_for,

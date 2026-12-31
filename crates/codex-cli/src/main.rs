@@ -40,6 +40,7 @@ mod intent_cmd;
 mod job_cmd;
 mod literal;
 mod mcp_cmd;
+mod models_cmd;
 mod mount_cmd;
 mod net_cmd;
 mod pkg_cmd;
@@ -137,6 +138,10 @@ fn host_graph() -> codex_graph::Graph {
     timed!(
         "ProviderResolver",
         graph.mount(Box::new(codex_graph::ProviderResolver::from_env()))
+    );
+    timed!(
+        "ModelsResolver",
+        graph.mount(Box::new(codex_graph::ModelsResolver::new()))
     );
     timed!(
         "NodeResolver",
@@ -487,6 +492,7 @@ fn main() -> ExitCode {
         }),
         Command::Dev { command } => dev_cmd::run_dev(command),
         Command::Container { command } => dev_cmd::run_container(command),
+        Command::Models { command } => models_cmd::run_models(command),
     };
     finish(result)
 }

@@ -180,3 +180,19 @@ External model APIs are **not a target before the first release**: everything ru
 and codex network nodes (D269). A few providers out of the box are a post-first-release mandate;
 the binding grammar leaves room for it (`api.<provider>.<model>`), but nothing is promised until
 then.
+
+## The generated roster (from `codex models list --json`)
+
+<!-- generated from `codex models list --json` (roster 2026-12-31.1); source: SR-16; D258-D263, D265; §30.14; dossier 2-R98 -->
+
+Regenerate with `python3 models/roster_table.py` (after a seed change); checked against the command by `crates/codex-cli/tests/m35_models.rs`.
+
+| id | state | class | variants | gates | host fit (MB) | licence | evidence |
+|---|---|---|---|---|---|---|---|
+| `qwen3.5-2b` | adopted | language | Q4_K_M | language: pass | 2200 | Apache-2.0 | 2-R98 |
+| `qwen3.5-4b` | adopted | language | Q4_K_M, Q8_0 | language: pass | 3400 | Apache-2.0 | 2-R98 |
+| `qwen4-35b-a3b` | candidate | language, coding | UD-Q3_K_XL, UD-Q4_K_XL | coding: pending (M3.5 part 2); language: pending (2-R98, GPU lease) | 12288 | Apache-2.0 | 2-R98 |
+| `embeddinggemma-2` | adopted | embedding | Q8_0 | embedding: pass | 900 | Gemma Terms of Use | §26.8 |
+| `jina-code` | adopted | embedding | Q8_0 | embedding: pass | 400 | Apache-2.0 | D11 |
+
+The host-fit column is §30.6 tier arithmetic (the variant's `min_ram_mb`); no measured tok/s or quality number is claimed here (M3.5 part 2). The tuner rules are §30.16: `codex models tune <id>` derives the profile, `codex models why <id>` prints each knob's rule → value → reason.

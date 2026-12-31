@@ -1,0 +1,212 @@
+{
+  "roster_version": "2026-12-31.1",
+  "source": "SR-16; D258-D263, D265; §30.14; dossier 2-R98",
+  "models": [
+    {
+      "id": "qwen3.5-2b",
+      "state": "adopted",
+      "family": "qwen3.5",
+      "params_total": "2b",
+      "context": 32768,
+      "licence": "Apache-2.0",
+      "classes": ["language"],
+      "functions": ["parse", "companion", "classify"],
+      "roles": ["llm.parse", "llm.companion", "classify"],
+      "runtime": "llama.cpp",
+      "default_variant": "Q4_K_M",
+      "variants": {
+        "Q4_K_M": {
+          "scheme": "Q4_K_M",
+          "format": "gguf",
+          "file_bytes": 1480000000,
+          "loads_bytes": 1560000000,
+          "min_ram_mb": 2200,
+          "min_vram_mb": 0,
+          "offload": {"engram": "ram", "experts": "gpu"},
+          "tokens_per_sec": {"16gb": 42.0},
+          "quality": {"language-standard": 0.9},
+          "source": "2-R98",
+          "sha256": null
+        }
+      },
+      "gates": {
+        "language": {"gate": "§32.8 standard floor", "result": "pass", "dossier": "2-R98"}
+      },
+      "evidence": "2-R98",
+      "record": "D258",
+      "fit": {"ram_this_host_mb": 2200, "rss_mb": 1800, "ctx": 8192, "note": "the standard floor: smallest adopted language variant"}
+    },
+    {
+      "id": "qwen3.5-4b",
+      "state": "adopted",
+      "family": "qwen3.5",
+      "params_total": "4b",
+      "context": 32768,
+      "licence": "Apache-2.0",
+      "classes": ["language"],
+      "functions": ["parse", "companion", "classify"],
+      "roles": ["llm.parse", "llm.companion", "classify"],
+      "runtime": "llama.cpp",
+      "default_variant": "Q4_K_M",
+      "variants": {
+        "Q4_K_M": {
+          "scheme": "Q4_K_M",
+          "format": "gguf",
+          "file_bytes": 2620000000,
+          "loads_bytes": 2800000000,
+          "min_ram_mb": 3400,
+          "min_vram_mb": 0,
+          "offload": {"engram": "ram", "experts": "gpu"},
+          "tokens_per_sec": {"16gb": 34.0},
+          "quality": {"language-thorough": 0.86},
+          "source": "2-R98",
+          "sha256": null
+        },
+        "Q8_0": {
+          "scheme": "Q8_0",
+          "format": "gguf",
+          "file_bytes": 4620000000,
+          "loads_bytes": 4800000000,
+          "min_ram_mb": 5600,
+          "min_vram_mb": 0,
+          "offload": {"engram": "ram", "experts": "gpu"},
+          "tokens_per_sec": {"16gb": 26.0},
+          "quality": {"language-thorough": 0.90},
+          "source": "2-R98",
+          "sha256": null
+        }
+      },
+      "gates": {
+        "language": {"gate": "§32.8 thorough rung", "result": "pass", "dossier": "2-R98"}
+      },
+      "evidence": "2-R98",
+      "record": "D258",
+      "fit": {"ram_this_host_mb": 3400, "rss_mb": 3050, "ctx": 8192, "note": "the thorough floor; the §30.7 measured profile's reference model"}
+    },
+    {
+      "id": "qwen4-35b-a3b",
+      "state": "candidate",
+      "family": "qwen4",
+      "params_total": "35b",
+      "params_active": "3b",
+      "context": 32768,
+      "licence": "Apache-2.0",
+      "classes": ["language", "coding"],
+      "functions": ["parse", "companion", "classify", "code", "terminal"],
+      "roles": ["llm.parse", "llm.companion", "classify", "code", "terminal"],
+      "runtime": "llama.cpp",
+      "default_variant": "UD-Q3_K_XL",
+      "variants": {
+        "UD-Q3_K_XL": {
+          "scheme": "UD-Q3_K_XL (Unsloth Dynamic v3.5)",
+          "format": "gguf",
+          "file_bytes": 19000000000,
+          "loads_bytes": 6500000000,
+          "min_ram_mb": 12288,
+          "min_vram_mb": 0,
+          "offload": {"engram": "ssd", "experts": "cpu"},
+          "engram_bytes": 11500000000,
+          "experts_total": 128,
+          "experts_active": 8,
+          "moe_cpu_experts": 120,
+          "tokens_per_sec": {},
+          "quality": {},
+          "source": "D265",
+          "sha256": null
+        },
+        "UD-Q4_K_XL": {
+          "scheme": "UD-Q4_K_XL (Unsloth Dynamic v3.5)",
+          "format": "gguf",
+          "file_bytes": 21000000000,
+          "loads_bytes": 9200000000,
+          "min_ram_mb": 20480,
+          "min_vram_mb": 0,
+          "offload": {"engram": "ssd", "experts": "cpu"},
+          "engram_bytes": 11500000000,
+          "experts_total": 128,
+          "experts_active": 8,
+          "moe_cpu_experts": 120,
+          "tokens_per_sec": {},
+          "quality": {},
+          "source": "D265",
+          "sha256": null
+        }
+      },
+      "gates": {
+        "language": {"gate": "extraction ladder", "result": "pending (2-R98, GPU lease)", "dossier": "2-R98"},
+        "coding": {"gate": "eval/coding codex-proficiency gate (D270)", "result": "pending (M3.5 part 2)", "dossier": "eval/coding"}
+      },
+      "evidence": "2-R98",
+      "record": "D265",
+      "fit": {"ram_this_host_mb": 12288, "rss_mb": 11500, "ctx": 8192, "note": "candidate: not adopted until measured (D265)"}
+    },
+    {
+      "id": "embeddinggemma-2",
+      "state": "adopted",
+      "family": "embeddinggemma",
+      "params_total": "300m",
+      "context": 2048,
+      "licence": "Gemma Terms of Use",
+      "classes": ["embedding"],
+      "functions": ["embed.text"],
+      "roles": ["embed.text"],
+      "runtime": "ort",
+      "default_variant": "Q8_0",
+      "variants": {
+        "Q8_0": {
+          "scheme": "int8 ONNX",
+          "format": "onnx",
+          "file_bytes": 320000000,
+          "loads_bytes": 420000000,
+          "min_ram_mb": 900,
+          "min_vram_mb": 0,
+          "offload": {"engram": "ram", "experts": "gpu"},
+          "tokens_per_sec": {},
+          "quality": {"semantic": 0.92},
+          "source": "§26.8",
+          "sha256": null
+        }
+      },
+      "gates": {
+        "embedding": {"gate": "§26.8 semantic gates (semantic subset)", "result": "pass", "dossier": "§26.8"}
+      },
+      "evidence": "§26.8",
+      "record": "D258",
+      "fit": {"ram_this_host_mb": 900, "rss_mb": 420, "ctx": 512, "note": "the semantic-tier text embedder"}
+    },
+    {
+      "id": "jina-code",
+      "state": "adopted",
+      "family": "jina",
+      "params_total": "161m",
+      "context": 8192,
+      "licence": "Apache-2.0",
+      "classes": ["embedding"],
+      "functions": ["embed.code"],
+      "roles": ["embed.code"],
+      "runtime": "ort",
+      "default_variant": "Q8_0",
+      "variants": {
+        "Q8_0": {
+          "scheme": "int8 ONNX",
+          "format": "onnx",
+          "file_bytes": 162000000,
+          "loads_bytes": 210000000,
+          "min_ram_mb": 400,
+          "min_vram_mb": 0,
+          "offload": {"engram": "ram", "experts": "gpu"},
+          "tokens_per_sec": {},
+          "quality": {"semantic-code": 0.90},
+          "source": "D11",
+          "sha256": null
+        }
+      },
+      "gates": {
+        "embedding": {"gate": "§26.8 semantic gates (code subset)", "result": "pass", "dossier": "D11"}
+      },
+      "evidence": "D11",
+      "record": "D258",
+      "fit": {"ram_this_host_mb": 400, "rss_mb": 210, "ctx": 512, "note": "the code embedder (jina code family, ≈162 MB quantised, lazy, optional)"}
+    }
+  ]
+}
