@@ -113,7 +113,8 @@ implemented (e.g. D13 "1-bit + int8 rescore" is what T143 built). Record-keeping
 blocker.
 
 Disposition rule (the convergence pass): (a) default confirmed → close with a D; (b) owner answer
-needed → a short question sheet with a one-line recommendation each; (c) spec-text repair →
+needed → the question sheet `Q-TRIAGE.md` (all 106 open Qs, one recommendation each, in
+9 batches); (c) spec-text repair →
 amend the section (Q120–Q124: `E_CONFLICT_POST_COMMIT`, `E_SHAPE` in the §17.3 table,
 `shell.fish.config.paths` vs `PATH`, the `?` grammar, R285's action set); (d) already decided in
 practice → close.
