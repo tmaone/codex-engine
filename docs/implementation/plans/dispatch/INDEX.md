@@ -211,8 +211,8 @@ one is verified and signed off):
 | 2 | [ORD-159](ORD-159-T163-m90c-iroh-home-mounts.md) | T163 — M9.0-C: keychain keys, roster verbs, workspace sets / `home attach`, mounts (iroh row unmet → 2b) | M9.0-C | **done (partial) — verified** `4c1cb45`, 1011 tests, D297 |
 | 2b | [ORD-159b](ORD-159b-T163b-m90c-iroh-transport.md) | T163b — iroh transport: stream abstraction + `IrohTransport` (dial-by-key, ticket, ALPN) | M9.0-C | **done — verified** `33085cf` (iroh 1.7.0); M9.0-C complete |
 | 3 | [ORD-160](ORD-160-T164-m90d-federation-acceptance.md) | T164 — M9.0-D: libp2p federation, acceptance battery, adversarial/fuzz | M9.0-D | **done — verified** `c7e0ce6`, 1021 tests, D298 — **M9.0 complete** |
-| 4 | [ORD-161](ORD-161-T165-sr13-nix-across-the-board.md) | T165 — SR-13: tree-sitter-nix reader, Nix host family, option parse | SR-13 | **dispatched → development** |
-| 5 | [ORD-162](ORD-162-T166-m55-workspace.md) | T166 — M5.5: workspace (pane tree, PTY relay, micro-panes, bars, find, themes, ghost/popup) | M5.5 | queued |
+| 4 | [ORD-161](ORD-161-T165-sr13-nix-across-the-board.md) | T165 — SR-13: tree-sitter-nix reader, Nix host family, option parse | SR-13 | **done — verified** `2ea702f`, 1040 tests, D299 |
+| 5 | [ORD-162](ORD-162-T166-m55-workspace.md) | T166 — M5.5: workspace (pane tree, PTY relay, micro-panes, bars, find, themes, ghost/popup) | M5.5 | **dispatched → development** |
 | 6 | [ORD-163](ORD-163-T167-m57-journal-bars-glyphs.md) | T167 — M5.7: journal, bars, glyphs, metrics | M5.7 | queued |
 | 7 | [ORD-164](ORD-164-T168-m55b-depth-pointer-fonts-themes.md) | T168 — M5.5b: depth, pointer, fonts, themes | M5.5b | queued |
 | 8 | [ORD-165](ORD-165-T169-m59-planes-themes.md) | T169 — M5.9: planes, env chains, glyph grammar, 25 themes, 3-pane, location cursor | M5.9 | queued |

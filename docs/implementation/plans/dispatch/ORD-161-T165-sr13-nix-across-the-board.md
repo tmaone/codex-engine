@@ -64,3 +64,28 @@ no `unwrap`/`expect` in library code; no literal secret-shaped strings; tests wi
 Executor: **development** session (sequential, `main`); persona per `AGENTS.md`.
 
 ## ACK
+development (T165)
+
+## RESULT
+T165 landed, commit `2ea702f` (committed by the session at the iteration-budget edge; RESULT
+written by the researcher from the session summary + `tests/SR13-EXIT.md`).
+
+- `codex-formats/src/nix.rs` — `NixAdapter` over `tree-sitter-nix` 0.3.0 (ABI 15): value view +
+  CST-lite spans + `Caps { writable: false }`; `plan`/`validate` refuse. Tolerant-outer parse
+  (T103 rule): 13-file fixture → 11 clean, 2 with error nodes, 0 refused.
+- `codex-graph/src/nix.rs` — `ConfigViewResolver` (domain `config`): `config."<file>.nix".<path>`
+  on demand; `.nix` writes refused by `codex-write`; `NixProbe`/`SysResolver` (domain `sys`):
+  `sys.nix.{family,nixos,nix_darwin,home_manager,package_manager,evidence,profile_bins}` with
+  hermetic NixOS / nix-darwin / home-manager flake fixtures; `BinResolver::with_profile_bins`.
+- `codex-pkg/src/nix.rs` — `parse_option_module(s)` / `ingest_option_records`,
+  `codex pkg options --module <file> --ingest`, `pkg.nix.option.<path>.{type,default,example,source,description}`.
+- `codex-index/src/config_source.rs` — `Format::Nix` for M2 chunking/`@source`/cards.
+- Tests: `codex-formats/tests/nix.rs` (8), `codex-graph/tests/nix.rs` (7),
+  `codex-cli/tests/sr13_nix.rs` (4 acceptance); workspace **1040 passed, 0 failed** (1021 + 19);
+  fmt + clippy `-D warnings` clean.
+- Docs: `tests/SR13-EXIT.md`, record **D0299**, SR-13 status → folded with implementation note.
+
+Carried: no `.nix` write adapter and no nix evaluator (SR-13 ruling 3, V33); option type
+normalisation is heuristic and defaults/examples stay source text; the host probe reads
+absolute paths under a root (family `package-manager` on this macOS host); `sys` and `config`
+are now provided domains; reader not wired beyond the config index tier.
