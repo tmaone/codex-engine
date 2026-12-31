@@ -170,8 +170,9 @@ fn first_sql_query_installs_the_dev_db_default_set() {
 #[test]
 fn dev_files_md_headings_resolve_as_a_cell() {
     let fixture = Fixture::new();
+    // T185: dev.files resolves against the graph root (the home directory), not the cwd
     std::fs::write(
-        fixture.work.join("README.md"),
+        fixture.home.join("README.md"),
         "# Title\n\ntext\n\n## Section A\n\n```\n# fenced\n```\n\n### Deep\n",
     )
     .expect("readme");

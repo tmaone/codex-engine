@@ -268,6 +268,95 @@ impl Resolver for BinResolver {
                     candidates: Vec::new(),
                 });
             }
+            // T185: `bin.<cmd>.env` (the card's declared variables) and
+            // `bin.<cmd>.env.<NAME>` (one variable with @doc/@values from the card)
+            if let Some(SegmentKind::Key(sub)) = path.segments.get(1).map(|s| &s.kind)
+                && sub == "env"
+            {
+                let store = crate::env_card::CardStore::seed();
+                let Some(card) = store.get(name) else {
+                    let mut candidates: Vec<String> = store
+                        .cards
+                        .keys()
+                        .filter(|b| b.starts_with(name))
+                        .cloned()
+                        .collect();
+                    candidates.sort();
+                    candidates.truncate(8);
+                    return Err(CodexError::NotFound {
+                        path: path.to_string(),
+                        candidates,
+                    });
+                };
+                if path.segments.len() == 2 {
+                    let names: Vec<serde_json::Value> = card
+                        .vars
+                        .iter()
+                        .map(|var| serde_json::json!(var.name))
+                        .collect();
+                    let value = serde_json::json!({
+                        "binary": name,
+                        "vars": names,
+                        "source": "card",
+                    });
+                    let mut cell = Cell::with_basic_facets(
+                        path.clone(),
+                        CellKind::Configuration,
+                        DataValue::from_json(value).unwrap_or(DataValue::Null),
+                    );
+                    cell.set_facet(
+                        Facet::Desc,
+                        DataValue::Str(format!("the card's environment variables for `{name}`")),
+                    );
+                    cell.set_facet(Facet::DescOrigin, DataValue::Str("card".to_string()));
+                    return Ok(cell);
+                }
+                let var = match path.segments.get(2).map(|s| &s.kind) {
+                    Some(SegmentKind::Key(var)) => var.clone(),
+                    _ => {
+                        return Err(CodexError::NotFound {
+                            path: path.to_string(),
+                            candidates: Vec::new(),
+                        });
+                    }
+                };
+                let Some(doc) = card.get(&var) else {
+                    return Err(CodexError::NotFound {
+                        path: path.to_string(),
+                        candidates: card.vars.iter().map(|v| v.name.clone()).collect(),
+                    });
+                };
+                let value = serde_json::json!({
+                    "binary": name,
+                    "name": doc.name,
+                    "type": doc.ty,
+                    "default": doc.default,
+                    "tier": doc.tier.name(),
+                    "sources": doc.sources,
+                    "secret": doc.secret,
+                });
+                let mut cell = Cell::with_basic_facets(
+                    path.clone(),
+                    CellKind::Configuration,
+                    DataValue::from_json(value).unwrap_or(DataValue::Null),
+                );
+                cell.set_facet(Facet::Desc, DataValue::Str(doc.doc.clone()));
+                cell.set_facet(Facet::DescOrigin, DataValue::Str("card".to_string()));
+                cell.set_facet(Facet::Doc, DataValue::Str(doc.doc.clone()));
+                if doc.values.is_empty() {
+                    cell.set_null_facet(
+                        Facet::Values,
+                        NullReason::new(format!("the card declares no values for `{}`", doc.name)),
+                    );
+                } else {
+                    cell.set_facet(
+                        Facet::Values,
+                        DataValue::List(doc.values.iter().cloned().map(DataValue::Str).collect()),
+                    );
+                }
+                return Ok(cell);
+            }
+
             if path.segments.iter().any(|segment| segment.optional) {
                 return Ok(optional_null(path, &format!("`{name}` has no children")));
             }

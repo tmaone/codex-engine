@@ -70,4 +70,37 @@ Executor: **development** session (sequential, `main`); persona per `AGENTS.md`.
 
 ## ACK
 
+ACK — ORD-181 (T185) taken: `crates/codex-dev/src/{resolver.rs, views.rs}`;
+`crates/codex-graph/src/{env_card.rs, env.rs, bin.rs}`; `crates/codex-pkg/src/domain.rs`;
+`crates/codex-toolchain/src/model.rs`; `crates/codex-cli/src/{cli.rs, dev_cmd.rs}`;
+`crates/codex-cli/tests/{convergence_e.rs, m75_cli.rs}`; `plans/CONVERGENCE-E-RESULTS.md`; record
+D328; `tests/CONVERGENCE-E-EXIT.md`; NEXT-STEPS.
+
 ## RESULT
+
+Delivered on `main`; `tests/CONVERGENCE-E-EXIT.md`; `docs/implementation/plans/CONVERGENCE-E-RESULTS.md`;
+record D328; NEXT-STEPS entry added.
+
+- **dev.files** — views resolve against the graph root (home), absolute paths unchanged, a
+  missing path is typed `E_NOT_FOUND` naming the root; new `dev.files."<path>"[.<field>]` (type by
+  extension) and `dev.files.types.<mime>`; `dev files` CLI uses the same root; M7.5 fixture moved
+  to the fixture home.
+- **dev.lsp.installed** — rows with the resolved path or null + reason (`not on PATH`,
+  `file-named server`).
+- **devenv baseline** — `codex machine devenv baseline --plan [--json]` lists {manager, argv,
+  elevation, present}; report-only by decision D328 (`--yes` refused `E_VALIDATION`).
+- **pkg.search** — the manager's own read-only search (brew / nix / apt-cache / dnf / pacman, first
+  on PATH) rows beside the catalogue hits, cached under `<state>/pkg/search-<mgr>-<term>.json`
+  (TTL `CODEX_PKG_SEARCH_TTL_SECS`, default 300 s; the cache answers after the manager leaves
+  PATH); typed `E_NOT_FOUND` when no manager and no catalogue hit.
+- **providers** — `resolved` + `reason` in `@capabilities`.
+- **env probe** — deterministic `--help` doc/values probe cached by BLAKE3 content hash; curated
+  card first; unprobeable = null + reason.
+- **bin env cards** — `bin.<cmd>.env` and `bin.<cmd>.env.<NAME>` with `@doc`/`@values`.
+- Tests: `crates/codex-cli/tests/convergence_e.rs` (5).
+- `cargo fmt --all -- --check` clean; `cargo clippy --workspace --all-targets -- -D warnings`
+  clean; workspace **1245** counted (1240 + 5), the only failure the `tui_wiring_a` PTY timing
+  flake (passes alone / on re-run); docs built.
+- Carried: `--help` program heuristic is prefix-before-`_` else name; `pkg.search` asks the first
+  manager on PATH.
+

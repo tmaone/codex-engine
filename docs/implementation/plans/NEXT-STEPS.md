@@ -354,3 +354,14 @@ M5 **closed** (2026-12-30): `tests/M5-EXIT.md`; carried item: zsh/bash adapters 
   TTL 300 s, provenance `probe`/`cached`, failures null + reason); intent facets re-verified from
   T170. Exit `tests/CONVERGENCE-D-EXIT.md`; record D327.
 
+## T185 Convergence E (2026-12-31)
+
+- Dev/package seams closed: `dev.files` resolves against the graph root (home) with path forms
+  `dev.files."<path>"[.<field>]` and `dev.files.types.<mime>`; `dev.lsp.installed` rows with
+  resolved path/reason; `codex machine devenv baseline --plan` rows (report-only by decision D328,
+  `--yes` refused); `pkg.search.<term>` adds the manager CLI search rows cached with a TTL and a
+  typed `E_NOT_FOUND` when no manager is on PATH and the catalogue has no hit; providers carry
+  `resolved`/`reason` in `@capabilities`; `env.<NAME>@doc/@values` fall back to the deterministic
+  `--help` probe cached with a BLAKE3 content hash; `bin.<cmd>.env[.<NAME>]` serves the card.
+  Exit `tests/CONVERGENCE-E-EXIT.md`; record D328.
+

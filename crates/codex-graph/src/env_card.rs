@@ -576,3 +576,179 @@ impl CardStore {
 fn masked() -> String {
     "••••••".to_string()
 }
+
+/// The state directory (`CODEX_STATE_DIR`, `$XDG_STATE_HOME/codex`, `~/.local/state/codex`).
+pub fn state_dir() -> std::path::PathBuf {
+    if let Ok(dir) = std::env::var("CODEX_STATE_DIR")
+        && !dir.is_empty()
+    {
+        return std::path::PathBuf::from(dir);
+    }
+    if let Ok(dir) = std::env::var("XDG_STATE_HOME")
+        && !dir.is_empty()
+    {
+        return std::path::PathBuf::from(dir).join("codex");
+    }
+    let home = std::env::var("HOME").unwrap_or_else(|_| ".".to_string());
+    std::path::PathBuf::from(home).join(".local/state/codex")
+}
+
+fn which_on(program: &str, path_var: &str) -> Option<std::path::PathBuf> {
+    for dir in path_var.split(':').filter(|dir| !dir.is_empty()) {
+        let candidate = std::path::Path::new(dir).join(program);
+        if candidate.is_file() {
+            return Some(candidate);
+        }
+    }
+    None
+}
+
+/// Scan `--help` text for a line naming `name`: the doc line and any admitted values
+/// (`one of: a, b` or `(a|b|c)`), when present.
+fn scan_help(text: &str, name: &str) -> Option<(String, Vec<String>)> {
+    for line in text.lines() {
+        let Some(index) = line.find(name) else {
+            continue;
+        };
+        // word-ish boundary: the name must not be glued to another capital/word char before it
+        if index > 0
+            && line[..index]
+                .chars()
+                .last()
+                .is_some_and(|ch| ch.is_ascii_alphanumeric() || ch == '_')
+        {
+            continue;
+        }
+        let after = line[index + name.len()..]
+            .trim_start_matches([' ', '=', '-', ':', '\t'])
+            .trim();
+        let after = after.trim_start_matches(['=', '-', ':']).trim();
+        if after.is_empty() {
+            continue;
+        }
+        let doc: String = after.chars().take(240).collect();
+        let lower = doc.to_ascii_lowercase();
+        let mut values = Vec::new();
+        if let Some(pos) = lower.find("one of") {
+            let tail = &doc[pos + "one of".len()..];
+            let tail = tail.trim_start_matches([':', ' ', '=']);
+            let list = tail.split(['.', ';', '\n']).next().unwrap_or(tail);
+            for item in list.split(',') {
+                let item = item
+                    .trim()
+                    .trim_matches(|c| c == '`' || c == '"' || c == '\'');
+                if !item.is_empty() && item.len() <= 24 && item.split_whitespace().count() == 1 {
+                    values.push(item.to_string());
+                }
+            }
+        } else if let Some(open) = doc.find('(')
+            && let Some(close) = doc[open..].find(')')
+        {
+            let inner = &doc[open + 1..open + close];
+            if inner.contains('|') {
+                for item in inner.split('|') {
+                    let item = item.trim();
+                    if !item.is_empty() {
+                        values.push(item.to_string());
+                    }
+                }
+            }
+        }
+        return Some((doc, values));
+    }
+    None
+}
+
+/// The deterministic `--help` probe for an environment variable without a curated card (T185):
+/// guess the program (`GIT_DIR` → `git`, else the lowercase name), run `<program> --help`, find
+/// the line naming the variable and its admitted values, and cache the answer under
+/// `<state>/cards/env-<name>.json` keyed by the BLAKE3 hash of the help text (a changed help
+/// text re-probes). Never a model call; an unprobeable name is an error carrying the reason.
+pub fn probe_doc(name: &str, path_var: &str) -> Result<EnvVarDoc, String> {
+    let mut programs: Vec<String> = Vec::new();
+    if let Some((prefix, _)) = name.split_once('_') {
+        let program = prefix.to_ascii_lowercase();
+        if !program.is_empty() {
+            programs.push(program);
+        }
+    }
+    programs.push(name.to_ascii_lowercase());
+    let cache_path = state_dir()
+        .join("cards")
+        .join(format!("env-{}.json", name.to_ascii_lowercase()));
+    let mut tried: Vec<String> = Vec::new();
+    for program in programs {
+        let Some(bin) = which_on(&program, path_var) else {
+            tried.push(format!("`{program}` is not on PATH"));
+            continue;
+        };
+        let output = match std::process::Command::new(&bin).arg("--help").output() {
+            Ok(output) => output,
+            Err(error) => {
+                tried.push(format!("`{program} --help` did not run: {error}"));
+                continue;
+            }
+        };
+        let mut text = String::from_utf8_lossy(&output.stdout).to_string();
+        text.push_str(&String::from_utf8_lossy(&output.stderr));
+        let hash = blake3::hash(text.as_bytes()).to_hex().to_string();
+        if let Ok(cached) = std::fs::read_to_string(&cache_path)
+            && let Ok(value) = serde_json::from_str::<serde_json::Value>(&cached)
+            && value["hash"].as_str() == Some(hash.as_str())
+            && let Some(doc) = value["doc"].as_str()
+        {
+            let values = value["values"]
+                .as_array()
+                .map(|items| {
+                    items
+                        .iter()
+                        .filter_map(|item| item.as_str().map(str::to_string))
+                        .collect()
+                })
+                .unwrap_or_default();
+            return Ok(EnvVarDoc {
+                name: name.to_string(),
+                doc: doc.to_string(),
+                default: None,
+                ty: "Str".to_string(),
+                values,
+                secret: false,
+                tier: Tier::Documented,
+                sources: vec![format!(
+                    "probe: {program} --help (cached, hash {})",
+                    &hash[..12.min(hash.len())]
+                )],
+            });
+        }
+        if let Some((doc, values)) = scan_help(&text, name) {
+            if let Some(parent) = cache_path.parent() {
+                let _ = std::fs::create_dir_all(parent);
+            }
+            let cached = serde_json::json!({
+                "hash": hash,
+                "program": program,
+                "doc": doc,
+                "values": values,
+            });
+            let _ = std::fs::write(&cache_path, cached.to_string());
+            return Ok(EnvVarDoc {
+                name: name.to_string(),
+                doc,
+                default: None,
+                ty: "Str".to_string(),
+                values,
+                secret: false,
+                tier: Tier::Documented,
+                sources: vec![format!(
+                    "probe: {program} --help (hash {})",
+                    &hash[..12.min(hash.len())]
+                )],
+            });
+        }
+        tried.push(format!("`{program} --help` does not mention `{name}`"));
+    }
+    Err(format!(
+        "no discovery card declares `{name}`; the --help probe found nothing ({})",
+        tried.join("; ")
+    ))
+}

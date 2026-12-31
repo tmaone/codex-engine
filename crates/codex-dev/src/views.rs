@@ -2,7 +2,7 @@
 //! bytes; a view owns only derived structure (headings, links, keys, columns) and is offered only
 //! when its toolset is enabled. Lists are bounded (≤ 200 entries).
 
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 use serde_json::{Value as JsonValue, json};
 
@@ -22,9 +22,55 @@ pub fn view_fields(filetype: &str) -> Vec<&'static str> {
     }
 }
 
+/// The view type a file path names by its extension (`md`, `json`, `toml`, `csv`).
+pub fn infer_type(file: &str) -> Option<&'static str> {
+    let lower = file.to_ascii_lowercase();
+    if lower.ends_with(".md") || lower.ends_with(".markdown") {
+        Some("md")
+    } else if lower.ends_with(".json") {
+        Some("json")
+    } else if lower.ends_with(".toml") {
+        Some("toml")
+    } else if lower.ends_with(".csv") {
+        Some("csv")
+    } else {
+        None
+    }
+}
+
+/// The MIME type of a view type (`dev.files.types.<mime>`).
+pub fn mime_of(filetype: &str) -> &'static str {
+    match filetype {
+        "md" => "text/markdown",
+        "json" => "application/json",
+        "toml" => "application/toml",
+        "csv" => "text/csv",
+        _ => "application/octet-stream",
+    }
+}
+
+/// The view type for a MIME type (`dev.files.types.<mime>`).
+pub fn type_of_mime(mime: &str) -> Option<&'static str> {
+    VIEW_TYPES
+        .iter()
+        .copied()
+        .find(|filetype| mime_of(filetype) == mime)
+}
+
+/// The path a view reads: an absolute path as given, a relative path against the graph root
+/// (never the process cwd — T185: a view does not change meaning with the caller's cwd).
+pub fn resolve_path(root: &Path, file: &str) -> PathBuf {
+    let path = Path::new(file);
+    if path.is_absolute() {
+        path.to_path_buf()
+    } else {
+        root.join(path)
+    }
+}
+
 /// Resolve `dev.files.<type>.<file>.<field>` against `root`.
 pub fn view(root: &Path, filetype: &str, file: &str, field: &str) -> Result<JsonValue, String> {
-    let path = root.join(file);
+    let path = resolve_path(root, file);
     let text = std::fs::read_to_string(&path)
         .map_err(|error| format!("cannot read {}: {error}", path.display()))?;
     match filetype {

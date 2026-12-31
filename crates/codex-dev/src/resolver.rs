@@ -69,10 +69,16 @@ impl DevResolver {
             .and_then(|text| ToolchainId::parse(&text).ok())
             .map(|id| id.ext)
             .unwrap_or_default();
+        // T185: the graph's location root is the home directory, not the process cwd — a
+        // `dev.files` view resolves a relative path against it, so the caller's cwd is irrelevant
+        let root = std::env::var_os("HOME")
+            .map(PathBuf::from)
+            .filter(|home| !home.as_os_str().is_empty())
+            .unwrap_or_else(|| std::env::current_dir().unwrap_or_else(|_| PathBuf::from(".")));
         Self::new(
             DevModel::builtin(),
             &std::env::var("PATH").unwrap_or_default(),
-            std::env::current_dir().unwrap_or_else(|_| PathBuf::from(".")),
+            root,
             ext,
         )
     }
@@ -167,7 +173,54 @@ impl DevResolver {
                     ],
                 ))
             }
-            "lsp" => Ok(json!({"servers": self.model.lsp_servers(&self.path)})),
+            "lsp" => {
+                if keys.len() == 1 {
+                    return Ok(json!({"servers": self.model.lsp_servers(&self.path)}));
+                }
+                if keys[1] == "installed" {
+                    // T185: the language server resolved through the declared server id AND
+                    // PATH: the resolved path, or null with the reason
+                    let rows: Vec<JsonValue> = self
+                        .model
+                        .languages()
+                        .into_iter()
+                        .filter(|(_, row)| !row.lsp.is_empty())
+                        .map(|(lang, row)| {
+                            let file_named = row.lsp.contains('.') || row.lsp.contains(' ');
+                            let resolved = if file_named {
+                                None
+                            } else {
+                                codex_toolchain::probe_on_path(&row.lsp, &self.path)
+                                    .map(|path| path.display().to_string())
+                            };
+                            let reason = if file_named {
+                                Some(format!(
+                                    "`{}` is a file-named server, not a binary on PATH",
+                                    row.lsp
+                                ))
+                            } else if resolved.is_none() {
+                                Some(format!("`{}` is not on PATH", row.lsp))
+                            } else {
+                                None
+                            };
+                            json!({
+                                "lang": lang,
+                                "server": row.lsp,
+                                "declared": row.lsp,
+                                "provider": row.lsp_provider,
+                                "licence": row.lsp_licence,
+                                "resolved": resolved,
+                                "reason": reason,
+                            })
+                        })
+                        .collect();
+                    return Ok(json!({"servers": rows}));
+                }
+                Err(not_found(
+                    path,
+                    vec!["servers".to_string(), "installed".to_string()],
+                ))
+            }
             "edit" => {
                 let view = self.model.edit_view();
                 if keys.len() == 1 {
@@ -201,13 +254,83 @@ impl DevResolver {
                         "rule": "fs owns bytes; dev.files.<type> owns structure and is offered only when its toolset is enabled",
                     }));
                 }
-                let filetype = keys[1].as_str();
-                if !views::VIEW_TYPES.contains(&filetype) {
-                    return Err(not_found(
-                        path,
-                        views::VIEW_TYPES.iter().map(|t| (*t).to_string()).collect(),
-                    ));
+                // T185: `dev.files.types.<mime>` lists the view type for a MIME type
+                if keys[1] == "types" {
+                    let types: Vec<JsonValue> = views::VIEW_TYPES
+                        .iter()
+                        .map(|filetype| {
+                            json!({
+                                "type": filetype,
+                                "mime": views::mime_of(filetype),
+                                "fields": views::view_fields(filetype),
+                            })
+                        })
+                        .collect();
+                    if keys.len() == 2 {
+                        return Ok(json!({"types": types}));
+                    }
+                    return match views::type_of_mime(&keys[2]) {
+                        Some(filetype) => Ok(json!({
+                            "type": filetype,
+                            "mime": keys[2],
+                            "fields": views::view_fields(filetype),
+                        })),
+                        None => Err(not_found(
+                            path,
+                            views::VIEW_TYPES
+                                .iter()
+                                .map(|t| views::mime_of(t).to_string())
+                                .collect(),
+                        )),
+                    };
                 }
+                // T185: `dev.files."<path>"[.<field>]` — the type comes from the extension and
+                // the path is resolved against the graph root (absolute unchanged; a missing
+                // path is the typed absence)
+                if !views::VIEW_TYPES.contains(&keys[1].as_str()) {
+                    let file = keys[1].as_str();
+                    let Some(filetype) = views::infer_type(file) else {
+                        return Err(CodexError::Coded(ErrorPayload::new(
+                            ErrorCode::NotFound,
+                            format!(
+                                "no view for `{file}`: its extension names none of {} (or use dev.files.<type>.<file>.<field>)",
+                                views::VIEW_TYPES.join(", ")
+                            ),
+                        )));
+                    };
+                    let offered = self.model.view_offered(filetype, &self.ext);
+                    if !offered {
+                        return Err(CodexError::Coded(ErrorPayload::new(
+                            ErrorCode::NotFound,
+                            format!(
+                                "dev.files.{filetype} is not offered: enable its toolset first"
+                            ),
+                        )));
+                    }
+                    if keys.len() == 2 {
+                        let mut values = serde_json::Map::new();
+                        for field in views::view_fields(filetype) {
+                            if let Ok(value) = views::view(&self.root, filetype, file, field) {
+                                values.insert(field.to_string(), value);
+                            }
+                        }
+                        if values.is_empty() {
+                            return Err(CodexError::Coded(ErrorPayload::new(
+                                ErrorCode::NotFound,
+                                format!(
+                                    "cannot read {} relative to the graph root {}",
+                                    file,
+                                    self.root.display()
+                                ),
+                            )));
+                        }
+                        return Ok(json!({"file": file, "type": filetype, "values": values}));
+                    }
+                    return views::view(&self.root, filetype, file, &keys[2]).map_err(|message| {
+                        CodexError::Coded(ErrorPayload::new(ErrorCode::NotFound, message))
+                    });
+                }
+                let filetype = keys[1].as_str();
                 let offered = self.model.view_offered(filetype, &self.ext);
                 if keys.len() == 2 {
                     return Ok(json!({

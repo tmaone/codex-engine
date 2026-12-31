@@ -281,6 +281,12 @@ pub struct Provider {
     pub available: bool,
     /// The confidence of the mapping (`documented` from the curated table).
     pub confidence: String,
+    /// T185 `@resolved`: the provider's tool resolved on this host's PATH, or null.
+    #[serde(default)]
+    pub resolved: Option<String>,
+    /// Why `resolved` is null (never set when `resolved` is a path).
+    #[serde(default)]
+    pub reason: Option<String>,
 }
 
 /// The toolchain: the ordered layers, resolved against one PATH snapshot.
@@ -353,6 +359,20 @@ impl Toolchain {
         on_path(tool, &self.path)
     }
 
+    /// T185 `@resolved`: the provider's tool resolved on this host's PATH — the path, or null
+    /// with the reason (`not on PATH`, or the tool is a package-manager alias, not a binary).
+    pub fn resolution(&self, tool: &str) -> (Option<String>, Option<String>) {
+        if let Some(path) = crate::probe_on_path(tool, &self.path) {
+            return (Some(path.display().to_string()), None);
+        }
+        let reason = if tool.contains(':') || tool.contains(' ') || tool.contains('=') {
+            format!("`{tool}` is a package-manager spelling, not a binary on PATH")
+        } else {
+            format!("`{tool}` is not on PATH")
+        };
+        (None, Some(reason))
+    }
+
     /// Every provider across the layers, in layer order.
     pub fn providers(&self) -> Vec<Provider> {
         let mut providers = Vec::new();
@@ -363,6 +383,7 @@ impl Toolchain {
                     if let Some(pkg) = Pkg::parse(tool)
                         && pkg != Pkg::Sys
                     {
+                        let (resolved, reason) = self.resolution(tool);
                         for capability in ["pkg.install", "pkg.simulate"] {
                             providers.push(Provider {
                                 capability: capability.to_string(),
@@ -372,12 +393,15 @@ impl Toolchain {
                                 toolchain: self.id_text.clone(),
                                 available: self.available(tool),
                                 confidence: "documented".to_string(),
+                                resolved: resolved.clone(),
+                                reason: reason.clone(),
                             });
                         }
                     }
                     continue;
                 }
                 if let Some(capability) = capability_of(tool) {
+                    let (resolved, reason) = self.resolution(tool);
                     providers.push(Provider {
                         capability: capability.to_string(),
                         tool: tool.clone(),
@@ -386,6 +410,8 @@ impl Toolchain {
                         toolchain: self.id_text.clone(),
                         available: self.available(tool),
                         confidence: "documented".to_string(),
+                        resolved,
+                        reason,
                     });
                 }
             }
@@ -458,6 +484,9 @@ impl Toolchain {
                         "layer": p.layer,
                         "available": p.available,
                         "confidence": p.confidence,
+                        // T185: the resolution recorded on the provider (path or null + reason)
+                        "resolved": p.resolved,
+                        "reason": p.reason,
                     })).collect::<Vec<_>>(),
                     "available": providers.iter().any(|p| p.available),
                 })

@@ -24,6 +24,221 @@ fn validation_err<E: std::fmt::Display>(error: E) -> CodexError {
     validation(format!("{error}"))
 }
 
+/// The manager's own search (T185): the first of `brew`, `nix`, `apt-cache`, `dnf`, `pacman` on
+/// PATH, its read-only search argv, the parsed rows (cached under
+/// `<state>/pkg/search-<term>.json`, TTL `CODEX_PKG_SEARCH_TTL_SECS`, default 300 s), the source
+/// description, and — when no manager ran — the reason. Never fails: the reason rides along.
+fn manager_search(term: &str) -> (Vec<serde_json::Value>, Option<String>, Option<String>) {
+    if term.is_empty() {
+        return (Vec::new(), None, None);
+    }
+    let path = std::env::var("PATH").unwrap_or_default();
+    let managers: [(&str, Vec<&str>); 5] = [
+        ("brew", vec!["search", term]),
+        ("nix", vec!["search", "nixpkgs", term]),
+        ("apt-cache", vec!["search", term]),
+        ("dnf", vec!["search", term]),
+        ("pacman", vec!["-Ss", term]),
+    ];
+    let sanitized: String = term
+        .chars()
+        .map(|ch| {
+            if ch.is_ascii_alphanumeric() || ch == '-' || ch == '.' || ch == '_' {
+                ch
+            } else {
+                '_'
+            }
+        })
+        .take(48)
+        .collect();
+    let state = state_dir();
+    let ttl: u64 = std::env::var("CODEX_PKG_SEARCH_TTL_SECS")
+        .ok()
+        .and_then(|v| v.trim().parse().ok())
+        .unwrap_or(300);
+    let now = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| d.as_secs())
+        .unwrap_or(0);
+    // a fresh cache entry answers even when the manager has since left PATH (T185: cached)
+    for (bin, args) in &managers {
+        let cache_path = state
+            .join("pkg")
+            .join(format!("search-{bin}-{sanitized}.json"));
+        if let Ok(text) = std::fs::read_to_string(&cache_path)
+            && let Ok(cached) = serde_json::from_str::<serde_json::Value>(&text)
+            && let Some(fetched) = cached["fetched_at"].as_u64()
+            && now.saturating_sub(fetched) < ttl
+            && let Some(rows) = cached["rows"].as_array()
+        {
+            let source = format!("{bin} {}", args.join(" "));
+            return (
+                rows.iter()
+                    .map(|row| {
+                        let mut row = row.clone();
+                        if let Some(obj) = row.as_object_mut() {
+                            obj.insert("cached".to_string(), json!(true));
+                        }
+                        row
+                    })
+                    .collect(),
+                Some(source),
+                None,
+            );
+        }
+    }
+    let found = managers.iter().find_map(|(bin, args)| {
+        let path_var = &path;
+        path_var
+            .split(':')
+            .filter(|dir| !dir.is_empty())
+            .map(|dir| std::path::Path::new(dir).join(bin))
+            .find(|candidate| candidate.is_file())
+            .map(|bin_path| (*bin, args.clone(), bin_path))
+    });
+    let Some((bin, args, bin_path)) = found else {
+        return (
+            Vec::new(),
+            None,
+            Some(
+                "no package manager on PATH (tried brew, nix, apt-cache, dnf, pacman)".to_string(),
+            ),
+        );
+    };
+    let cache_path = state
+        .join("pkg")
+        .join(format!("search-{bin}-{sanitized}.json"));
+    let output = std::process::Command::new(&bin_path).args(&args).output();
+    let source = format!("{bin} {}", args.join(" "));
+    let rows: Vec<serde_json::Value> = match output {
+        Ok(output) if output.status.success() => {
+            let text = String::from_utf8_lossy(&output.stdout).to_string();
+            parse_manager_rows(bin, &text, term, &source)
+        }
+        Ok(output) => {
+            return (
+                Vec::new(),
+                Some(source),
+                Some(format!(
+                    "`{bin} {}` exited {}: {}",
+                    args.join(" "),
+                    output.status.code().unwrap_or(-1),
+                    String::from_utf8_lossy(&output.stderr).trim()
+                )),
+            );
+        }
+        Err(error) => {
+            return (
+                Vec::new(),
+                Some(source),
+                Some(format!("`{bin}` did not run: {error}")),
+            );
+        }
+    };
+    if let Some(parent) = cache_path.parent() {
+        let _ = std::fs::create_dir_all(parent);
+    }
+    let _ = std::fs::write(
+        &cache_path,
+        json!({"fetched_at": now, "term": term, "manager": bin, "source": source, "rows": rows})
+            .to_string(),
+    );
+    let mut rows = rows;
+    for row in &mut rows {
+        if let Some(obj) = row.as_object_mut() {
+            obj.insert("cached".to_string(), json!(false));
+        }
+    }
+    (rows, Some(source), None)
+}
+
+/// Parse one manager's search output into rows: `brew` prints bare names (one per line);
+/// `apt-cache`/`dnf` print `name - summary`; `pacman -Ss` prints `repo/name version` then the
+/// indented description; `nix search` prints `* nixpkgs#name (version)`.
+fn parse_manager_rows(bin: &str, text: &str, term: &str, source: &str) -> Vec<serde_json::Value> {
+    let mut rows = Vec::new();
+    let mut pending_pacman: Option<(String, Option<String>)> = None;
+    for line in text.lines() {
+        let trimmed = line.trim();
+        if trimmed.is_empty() || trimmed.starts_with("==>") || trimmed.starts_with("Warning") {
+            continue;
+        }
+        match bin {
+            "brew" => {
+                if let Some(name) = trimmed.split_whitespace().next()
+                    && name.to_ascii_lowercase().contains(term)
+                {
+                    rows.push(json!({"name": name, "manager": "brew", "source": source}));
+                }
+            }
+            "pacman" => {
+                if line.starts_with(char::is_whitespace) {
+                    if let Some((name, _)) = pending_pacman.take() {
+                        rows.push(json!({"name": name, "summary": trimmed, "manager": "pacman", "source": source}));
+                    }
+                } else if let Some(rest) = trimmed.split_whitespace().next() {
+                    // `repo/name version`
+                    let name = rest.rsplit('/').next().unwrap_or(rest);
+                    pending_pacman = Some((name.to_string(), None));
+                }
+            }
+            "nix" => {
+                let stripped = trimmed.trim_start_matches(['*', ' ']);
+                if let Some(hash_pos) = stripped.find('#') {
+                    let name = stripped[hash_pos + 1..]
+                        .split(|c: char| c.is_whitespace() || c == '(')
+                        .next()
+                        .unwrap_or("");
+                    if !name.is_empty() && name.to_ascii_lowercase().contains(term) {
+                        rows.push(json!({"name": name, "manager": "nix", "source": source}));
+                    }
+                }
+            }
+            _ => {
+                // apt-cache / dnf: `name - summary` (dnf may prefix `name.arch`)
+                if let Some((name, summary)) = trimmed.split_once(" : ").or_else(|| {
+                    if trimmed.contains(" - ") {
+                        let mut parts = trimmed.splitn(2, " - ");
+                        Some((parts.next().unwrap_or(""), parts.next().unwrap_or("")))
+                    } else {
+                        None
+                    }
+                }) {
+                    let name = name.split('.').next().unwrap_or(name).trim();
+                    if !name.is_empty() && name.to_ascii_lowercase().contains(term) {
+                        rows.push(json!({
+                            "name": name,
+                            "summary": summary.trim(),
+                            "manager": bin,
+                            "source": source,
+                        }));
+                    }
+                }
+            }
+        }
+    }
+    if let Some((name, _)) = pending_pacman.take() {
+        rows.push(json!({"name": name, "manager": "pacman", "source": source}));
+    }
+    rows.truncate(20);
+    rows
+}
+
+fn state_dir() -> std::path::PathBuf {
+    if let Ok(dir) = std::env::var("CODEX_STATE_DIR")
+        && !dir.is_empty()
+    {
+        return std::path::PathBuf::from(dir);
+    }
+    if let Ok(dir) = std::env::var("XDG_STATE_HOME")
+        && !dir.is_empty()
+    {
+        return std::path::PathBuf::from(dir).join("codex");
+    }
+    let home = std::env::var("HOME").unwrap_or_else(|_| ".".to_string());
+    std::path::PathBuf::from(home).join(".local/state/codex")
+}
+
 fn cell_from_json(
     path: &CellPath,
     kind: CellKind,
@@ -388,17 +603,37 @@ impl PkgResolver {
                 .then_with(|| a["name"].as_str().cmp(&b["name"].as_str()))
         });
         hits.truncate(20);
+        // T185: the manager's own search behind the read-only path (`brew search <term>`,
+        // `nix search nixpkgs <term>`, `apt-cache search`, `dnf search`, `pacman -Ss`), cached
+        // under `<state>/pkg/search-<term>.json` for a short TTL; typed failure when no manager
+        // is on PATH and the catalogue has no hit either
+        let (manager_rows, manager_source, manager_error) = manager_search(&needle);
+        let mut all = hits;
+        all.extend(manager_rows.iter().cloned());
+        if all.is_empty() && manager_error.is_some() {
+            return Err(CodexError::Coded(ErrorPayload::new(
+                ErrorCode::NotFound,
+                format!(
+                    "pkg.search.`{query}`: no hit in the catalogue and {}",
+                    manager_error.clone().unwrap_or_default()
+                ),
+            )));
+        }
         let value = json!({
             "query": query,
-            "count": hits.len(),
-            "hits": hits,
+            "count": all.len(),
+            "hits": all,
             "sources": sources,
+            "manager": manager_source,
+            "manager_error": manager_error,
         });
         cell_from_json(
             path,
             CellKind::Configuration,
             value,
-            format!("catalogue search for `{query}`: hits name the catalogue source"),
+            format!(
+                "search for `{query}`: catalogue hits plus the manager's own search (read-only, cached)"
+            ),
         )
     }
 

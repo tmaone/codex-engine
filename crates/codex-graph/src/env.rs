@@ -235,14 +235,21 @@ impl Resolver for EnvResolver {
                 continue;
             }
             if let Some(ref name) = var {
-                let doc = var_doc(name);
+                // T185: a curated card first; without one, the deterministic `--help` probe
+                // (cached with the content hash). An unprobeable name stays null with the reason.
+                let doc: Result<crate::env_card::EnvVarDoc, String> = match var_doc(name) {
+                    Some(doc) => Ok(doc),
+                    None => {
+                        crate::env_card::probe_doc(name, &std::env::var("PATH").unwrap_or_default())
+                    }
+                };
                 let value = match facet {
                     Facet::Chain => serde_json::to_value(self.chain_rows(name))
                         .ok()
                         .and_then(|json| DataValue::from_json(json).ok()),
-                    Facet::Doc => doc.map(|doc| DataValue::Str(doc.doc)),
-                    Facet::Values => doc.map(|doc| {
-                        DataValue::List(doc.values.into_iter().map(DataValue::Str).collect())
+                    Facet::Doc => doc.as_ref().ok().map(|doc| DataValue::Str(doc.doc.clone())),
+                    Facet::Values => doc.as_ref().ok().map(|doc| {
+                        DataValue::List(doc.values.iter().cloned().map(DataValue::Str).collect())
                     }),
                     _ => None,
                 };
@@ -251,13 +258,14 @@ impl Resolver for EnvResolver {
                     continue;
                 }
                 if matches!(facet, Facet::Doc | Facet::Values) {
-                    cell.set_null_facet(
-                        facet,
-                        NullReason::new(format!(
-                            "no discovery card documents `{name}` (@{} comes from a card, §10.5)",
+                    let reason = match &doc {
+                        Err(reason) => reason.clone(),
+                        Ok(_) => format!(
+                            "no discovery card documents `{name}` (@{} comes from a card or the --help probe, §10.5)",
                             facet.name()
-                        )),
-                    );
+                        ),
+                    };
+                    cell.set_null_facet(facet, NullReason::new(reason));
                     continue;
                 }
             }

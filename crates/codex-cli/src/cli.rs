@@ -1795,6 +1795,19 @@ pub(crate) enum DevCommand {
         #[arg(long)]
         json: bool,
     },
+    /// The OS development baseline (report-only by decision D328): `--plan` shows the rows
+    /// (manager, argv, elevation); nothing is ever executed from here
+    Baseline {
+        /// Show the baseline rows (manager, argv, elevation) — the plan
+        #[arg(long)]
+        plan: bool,
+        /// Refused: the baseline is report-only by decision D328 (never executed)
+        #[arg(long)]
+        yes: bool,
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
     /// The installed LSP servers per language (`dev.lsp`)
     Lsp {
         /// Print as JSON

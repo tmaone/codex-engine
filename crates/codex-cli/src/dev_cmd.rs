@@ -26,6 +26,39 @@ fn current_id() -> ToolchainId {
         .unwrap_or_else(|| ToolchainId::host(&path_var()))
 }
 
+/// The baseline plan as rows: the manager (the argv's first word), the argv, the elevation, and
+/// whether the platform's baseline binary is present.
+fn baseline_rows(platform: &str, path: &str, plan: &JsonValue) -> Vec<JsonValue> {
+    let elevation_short = if plan["elevation"]
+        .as_str()
+        .is_some_and(|text| text.starts_with("sudo"))
+    {
+        "sudo"
+    } else {
+        "prompt"
+    };
+    let mut rows = Vec::new();
+    for entry in plan["baseline"].as_array().into_iter().flatten() {
+        let Some(command) = entry.as_str() else {
+            continue;
+        };
+        let words: Vec<&str> = command.split_whitespace().collect();
+        let manager = words.first().copied().unwrap_or("");
+        let binary = match manager {
+            "xcode-select" => "cc",
+            other => other,
+        };
+        rows.push(json!({
+            "manager": manager,
+            "argv": words,
+            "elevation": elevation_short,
+            "present": probe_on_path(binary, path).is_some(),
+            "platform": platform,
+        }));
+    }
+    rows
+}
+
 /// Run `codex dev …`.
 pub(crate) fn run_dev(cmd: crate::cli::DevCommand) -> Result<String, CodexError> {
     use crate::cli::{DevCommand, DevDbCommand};
@@ -129,6 +162,53 @@ pub(crate) fn run_dev(cmd: crate::cli::DevCommand) -> Result<String, CodexError>
                 }
             }
         },
+        DevCommand::Baseline { plan, yes, json } => {
+            // T185: `codex machine devenv baseline --plan` — the rows (manager, argv, elevation).
+            // Report-only by decision D328: `--yes` is refused, nothing runs from here.
+            if yes {
+                return Err(validation(
+                    "the OS dev baseline is report-only by decision D328: `--yes` is refused; \
+                     use `--plan` for the rows, and `codex machine devenv … ensure` for packages",
+                ));
+            }
+            let _ = plan;
+            let value = db::baseline_plan(std::env::consts::OS, &path, &id);
+            let platform = value["platform"].as_str().unwrap_or("other");
+            let rows = baseline_rows(platform, &path, &value);
+            if json {
+                return json_string(&json!({
+                    "platform": platform,
+                    "rows": rows,
+                    "elevation": value["elevation"],
+                    "dry_run": true,
+                    "decided": "D328: report-only, never executed from this command",
+                }));
+            }
+            let mut out = String::new();
+            out.push_str(&format!(
+                "devenv baseline ({platform}) — plan only (D328 report-only)\n"
+            ));
+            out.push_str(&format!(
+                "elevation: {}\n",
+                value["elevation"].as_str().unwrap_or("")
+            ));
+            for row in &rows {
+                out.push_str(&format!(
+                    "  {:<6}  {:<8}  {}\n",
+                    row["manager"].as_str().unwrap_or(""),
+                    row["elevation"].as_str().unwrap_or(""),
+                    row["argv"]
+                        .as_array()
+                        .map(|items| items
+                            .iter()
+                            .filter_map(|item| item.as_str())
+                            .collect::<Vec<_>>()
+                            .join(" "))
+                        .unwrap_or_default()
+                ));
+            }
+            Ok(out)
+        }
         DevCommand::Lsp { json } => {
             let servers = model.lsp_servers(&path);
             if json {
@@ -227,7 +307,13 @@ pub(crate) fn run_dev(cmd: crate::cli::DevCommand) -> Result<String, CodexError>
             field,
             json,
         } => {
-            let root = std::env::current_dir().unwrap_or_else(|_| std::path::PathBuf::from("."));
+            // T185: the view resolves against the graph root (the home directory), not the cwd
+            let root = std::env::var_os("HOME")
+                .map(std::path::PathBuf::from)
+                .filter(|home| !home.as_os_str().is_empty())
+                .unwrap_or_else(|| {
+                    std::env::current_dir().unwrap_or_else(|_| std::path::PathBuf::from("."))
+                });
             let value = views::view(&root, &filetype, &file, &field).map_err(validation)?;
             if json {
                 json_string(&value)
