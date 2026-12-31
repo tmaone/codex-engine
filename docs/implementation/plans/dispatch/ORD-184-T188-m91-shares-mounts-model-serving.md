@@ -66,4 +66,15 @@ Executor: **development** session (sequential, `main`); persona per `AGENTS.md`.
 
 ## ACK
 
+ACK — ORD-184 (T188, M9.1 part B) taken, not yet started: this pass confirmed the ORD-183
+continuation closed on `main` (fee0c40, 1257 tests, clippy clean) and reached its context budget
+before any ORD-184 code was written. Planned scope: `crates/codex-netnode/**` (shares: workspace
+kind, mirror role, 128 KiB block lists + block-delta sync, per-share keyed-BLAKE3 encryption
+revisit), `crates/codex-models/**` (serving: `models.serve` grant, MODEL_* ops with streaming and
+the grammar gate, remote bindings), `crates/codex-cli/src/{net_cmd.rs, models_cmd.rs, help.rs}`,
+`crates/codex-cli/tests/**`, `benches/M9.md`, `plans/M9.1-B-RESULTS.md`, record D0331,
+`tests/M9-EXIT.md`, `plans/NEXT-STEPS.md`.
+
 ## RESULT
+
+(no work yet — see ACK)
