@@ -16,7 +16,10 @@ pub mod resolver;
 pub mod views;
 
 pub use container::{READ_FIELDS, RUNTIMES, WRITE_OPS};
-pub use db::{DbOutcome, DbState, DbToolState, ensure_default_set, query};
+pub use db::{
+    DbOutcome, DbState, DbToolState, EnsureRow, baseline_plan, ensure_default_set, ensure_plan,
+    query,
+};
 pub use model::{
     DevModel, LangRow, SUBDOMOMAIN_FAMILY, Tier, Toolset, agent_transforms, os_dev_baseline,
     pep668_answer, platform_name, tree_json,

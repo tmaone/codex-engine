@@ -56,6 +56,12 @@ impl InstallSpec {
     pub fn is_on_demand(&self) -> bool {
         self.manager == "nix run" || self.manager == "uvx" || self.manager == "npx"
     }
+
+    /// Whether this spec is the ephemeral `nix run` offer of R29: the tool runs from the Nix
+    /// store without being installed, is marked `@ephemeral`, and is never cached as installed.
+    pub fn is_ephemeral(&self) -> bool {
+        self.manager == "nix run"
+    }
 }
 
 /// The on-demand runner layer of the ensure chain (§15.4), in resolution order: the link between
@@ -154,8 +160,15 @@ impl Capability {
                 let install = candidate.install.as_ref();
                 match install {
                     Some(spec) if spec.is_on_demand() => format!(
-                        "`{}` is absent; it becomes an on-demand `ensure` step through {} ({})",
-                        candidate.tool, spec.manager, spec.package
+                        "`{}` is absent; it becomes an on-demand `ensure` step through {} ({}){}",
+                        candidate.tool,
+                        spec.manager,
+                        spec.package,
+                        if spec.is_ephemeral() {
+                            "; ephemeral — never cached as installed"
+                        } else {
+                            ""
+                        }
                     ),
                     Some(spec) => format!(
                         "`{}` is absent; it becomes an `ensure` step through {}",
@@ -328,7 +341,7 @@ impl Registry {
         Self {
             path: std::env::var("PATH").unwrap_or_default(),
             install_manager: first_present(
-                &["brew", "nix", "apt-get"],
+                &["brew", "nix", "apt-get", "dnf", "pacman"],
                 &std::env::var("PATH").unwrap_or_default(),
             ),
             extra: Vec::new(),

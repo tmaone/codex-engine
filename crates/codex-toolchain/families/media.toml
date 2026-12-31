@@ -3,3 +3,8 @@ name = "media"
 kind = "media"
 requires = ["exiftool", "ffmpeg"]
 provides = ["capability.media.metadata", "capability.media.transcode"]
+licence = "mixed"
+
+[licences]
+"exiftool" = "Artistic-1.0-Perl OR GPL-1.0-or-later"
+"ffmpeg" = "LGPL-2.1-or-later"

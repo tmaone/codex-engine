@@ -3,3 +3,8 @@ name = "ai"
 kind = "ai"
 requires = ["ollama", "llm"]
 provides = ["capability.ai.chat", "capability.ai.embed"]
+licence = "mixed"
+
+[licences]
+"ollama" = "MIT"
+"llm" = "Apache-2.0"

@@ -551,6 +551,165 @@ pub struct NixOptionRecord {
     /// Source module file path from nixpkgs.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub option_source: Option<String>,
+    /// What the option writes when set (`writes[]`, §13.8, R178): empty when the metadata
+    /// carries none.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub writes: Vec<NixWrite>,
+}
+
+/// One `writes[]` entry of a Nix option: the kind of write and where it lands.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct NixWrite {
+    /// `file` | `directory` | `plist` | `command` | `other` (whatever the metadata says).
+    pub kind: String,
+    /// The target the write lands on (a path, a launchd label, …).
+    pub target: String,
+    /// An optional value written there.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub value: Option<String>,
+}
+
+/// Read a `writes[]` array from option metadata JSON: strings are file targets, objects carry
+/// `kind`/`target`/`value`.
+pub fn parse_writes(value: &Value) -> Vec<NixWrite> {
+    let Some(items) = value.as_array() else {
+        return Vec::new();
+    };
+    items
+        .iter()
+        .filter_map(|item| match item {
+            Value::String(target) => Some(NixWrite {
+                kind: "file".to_string(),
+                target: target.clone(),
+                value: None,
+            }),
+            Value::Object(map) => {
+                let kind = map
+                    .get("kind")
+                    .and_then(Value::as_str)
+                    .unwrap_or("file")
+                    .to_string();
+                let target = map
+                    .get("target")
+                    .or_else(|| map.get("path"))
+                    .and_then(Value::as_str)
+                    .unwrap_or_default()
+                    .to_string();
+                if target.is_empty() {
+                    return None;
+                }
+                let value = map.get("value").and_then(Value::as_str).map(str::to_string);
+                Some(NixWrite {
+                    kind,
+                    target,
+                    value,
+                })
+            }
+            _ => None,
+        })
+        .collect()
+}
+
+/// Parse a nixpkgs-style `options.json` document (path → `{type, default, example, description,
+/// declarations, writes[]}`) into option records, `writes[]` included as option metadata (R178).
+pub fn parse_option_json(bytes: &[u8], source: &str) -> Result<Vec<NixOptionRecord>, CodexError> {
+    let document: Value = serde_json::from_slice(bytes)
+        .map_err(|error| validation(format!("parse {source}: {error}")))?;
+    let Some(map) = document.as_object() else {
+        return Err(validation(format!("{source}: not an options object")));
+    };
+    let mut records: Vec<NixOptionRecord> = map
+        .iter()
+        .map(|(path, value)| {
+            let option_type = value
+                .get("type")
+                .and_then(Value::as_str)
+                .unwrap_or("unknown")
+                .to_string();
+            let description = value
+                .get("description")
+                .and_then(Value::as_str)
+                .map(str::to_string);
+            let option_source = value
+                .get("declarations")
+                .and_then(Value::as_array)
+                .and_then(|d| d.first())
+                .and_then(Value::as_str)
+                .map(str::to_string);
+            NixOptionRecord {
+                path: path.clone(),
+                option_type,
+                default: value.get("default").cloned(),
+                example: value.get("example").cloned(),
+                description,
+                option_source,
+                writes: value.get("writes").map(parse_writes).unwrap_or_default(),
+            }
+        })
+        .collect();
+    records.sort_by(|a, b| a.path.cmp(&b.path));
+    Ok(records)
+}
+
+/// The Nix installer status and offer (R178, §13.8): is nix present, was it installed by the
+/// receipted `nix-installer` (a `/nix/receipt.json` exists), and when it is absent the offer —
+/// the receipted installer preferred (it has an undo), the scripted curl path named as the
+/// alternative. Nothing is executed here: an install is a gated write.
+pub fn installer_status(path_var: &str) -> Value {
+    let probe = |tool: &str| -> Option<String> {
+        path_var
+            .split(':')
+            .filter(|dir| !dir.is_empty())
+            .map(|dir| Path::new(dir).join(tool))
+            .find(|candidate| candidate.is_file())
+            .map(|candidate| candidate.to_string_lossy().to_string())
+    };
+    let nix = probe("nix");
+    let installer = probe("nix-installer");
+    let receipt = Path::new("/nix/receipt.json").is_file();
+    let platform = if cfg!(target_os = "macos") {
+        "macos"
+    } else {
+        "linux"
+    };
+    let state = match (&nix, receipt) {
+        (Some(_), true) => "installed (receipted nix-installer)",
+        (Some(_), false) => "installed (no receipt: scripted or distro package)",
+        (None, _) => "absent",
+    };
+    let offer_argv = {
+        let bin = installer
+            .clone()
+            .unwrap_or_else(|| "nix-installer".to_string());
+        let kind = if platform == "macos" {
+            "darwin"
+        } else {
+            "linux"
+        };
+        vec![bin, "install".to_string(), kind.to_string()]
+    };
+    let offer = if nix.is_some() {
+        Value::Null
+    } else {
+        serde_json::json!({
+            "preferred": "nix-installer",
+            "available": installer.is_some(),
+            "argv": offer_argv,
+            "scripted": "curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | sh -s -- install",
+            "undo": {"receipted": "nix-installer uninstall (reads /nix/receipt.json)", "scripted": "none: the scripted install leaves no receipt — removal is manual"},
+            "gate": "installing needs consent and the write grant; nothing runs from this cell",
+        })
+    };
+    serde_json::json!({
+        "nix_present": nix.is_some(),
+        "nix": nix,
+        "nix_installer": installer,
+        "receipt": receipt,
+        "receipt_path": "/nix/receipt.json",
+        "platform": platform,
+        "state": state,
+        "offer": offer,
+    })
 }
 
 /// Option parser: reads nixpkgs option JSON files from a local checkout.
@@ -586,6 +745,7 @@ pub fn parse_option_module(
                 source.display(),
                 line_count(option.span.start)
             )),
+            writes: Vec::new(),
         })
         .collect::<Vec<_>>();
     Ok(records)
@@ -686,6 +846,7 @@ impl OptionParser {
             if !path.is_file() {
                 // Record the absence as a special record with the reason.
                 records.push(NixOptionRecord {
+                    writes: Vec::new(),
                     path: "missing".to_string(),
                     option_type: "missing".to_string(),
                     default: None,
@@ -742,6 +903,7 @@ impl OptionParser {
                 .filter(|s| !s.is_empty())
                 .or_else(|| Some(path.display().to_string()));
             records.push(NixOptionRecord {
+                writes: Vec::new(),
                 path: option_path.clone(),
                 option_type,
                 default,

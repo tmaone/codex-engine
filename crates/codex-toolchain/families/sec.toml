@@ -3,3 +3,9 @@ name = "sec"
 kind = "sec"
 requires = ["age", "sops", "gpg"]
 provides = ["capability.crypto.encrypt", "capability.secrets.manage"]
+licence = "mixed"
+
+[licences]
+"age" = "BSD-3-Clause"
+"sops" = "MPL-2.0"
+"gpg" = "GPL-3.0-or-later"

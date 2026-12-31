@@ -150,6 +150,32 @@ pub struct Family {
     pub requires: Vec<String>,
     /// The capabilities the family provides (`capability.<verb>.<object>`).
     pub provides: Vec<String>,
+    /// The family's licence (`mixed` when its tools differ; `unknown` when not recorded).
+    #[serde(default)]
+    pub licence: String,
+    /// Per-tool licences; a tool with no entry is `unknown`, stated explicitly.
+    #[serde(default)]
+    pub licences: BTreeMap<String, String>,
+}
+
+impl Family {
+    /// The licence of one of the family's tools (`unknown` when not recorded — explicit, never
+    /// blank).
+    pub fn licence_of(&self, tool: &str) -> &str {
+        match self.licences.get(tool) {
+            Some(licence) if !licence.is_empty() => licence.as_str(),
+            _ => "unknown",
+        }
+    }
+
+    /// The family licence (`unknown` when not recorded).
+    pub fn family_licence(&self) -> &str {
+        if self.licence.is_empty() {
+            "unknown"
+        } else {
+            self.licence.as_str()
+        }
+    }
 }
 
 /// The loaded extension families.
@@ -220,11 +246,22 @@ impl Families {
 #[derive(Debug, Deserialize)]
 struct FamilyFile {
     family: Family,
+    /// The optional `[licences]` table (`tool = "licence"`).
+    #[serde(default)]
+    licences: Option<BTreeMap<String, String>>,
 }
 
 fn parse_family(text: &str) -> Result<Family, String> {
     let file: FamilyFile = toml::from_str(text).map_err(|error| error.to_string())?;
-    Ok(file.family)
+    let mut family = file.family;
+    // the optional `[licences]` table rides beside `[family]`; its keys merge into the family's
+    // per-tool map (the file's `[family]` licences win on a clash)
+    if let Some(extra) = file.licences {
+        for (tool, licence) in extra {
+            family.licences.entry(tool).or_insert(licence);
+        }
+    }
+    Ok(family)
 }
 
 /// One capability provider: the tool that does it, the layer it comes from, whether it is here.

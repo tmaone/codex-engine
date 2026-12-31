@@ -128,13 +128,59 @@ pub fn images(runtime: &str) -> Result<JsonValue, String> {
 /// `container.<runtime>.limits`: the recorded limits (daemon facts; a read of what the runtime
 /// reports, never a mutation).
 pub fn limits(runtime: &str) -> JsonValue {
-    json!({
-        "runtime": runtime,
-        "status": "partial",
-        "note": "limits are read from the daemon; unprivileged reads of the daemon's resource limits are not attempted here",
-        "write_gate": "container.run/stop/rm/pull/up/down need the write grant",
-        "rootless": runtime == "podman" || runtime == "docker",
+    // ask the runtime for its own report (`<runtime> info --format '{{json .}}'`), then fold the
+    // reported fields; a runtime that is absent or silent stays `partial`
+    let path = std::env::var("PATH").unwrap_or_default();
+    let reported = if crate::db::on_path(runtime, &path) {
+        std::process::Command::new(runtime)
+            .args(["info", "--format", "{{json .}}"])
+            .output()
+            .ok()
+            .filter(|out| out.status.success())
+            .and_then(|out| limits_from_info(runtime, &String::from_utf8_lossy(&out.stdout)))
+    } else {
+        None
+    };
+    reported.unwrap_or_else(|| {
+        json!({
+            "runtime": runtime,
+            "status": "partial",
+            "note": "the runtime did not report its limits; unprivileged reads of the daemon's resource limits are not attempted here",
+            "write_gate": "container.run/stop/rm/pull/up/down need the write grant",
+            "rootless": runtime == "podman" || runtime == "docker",
+        })
     })
+}
+
+/// Fold a runtime's `info --format '{{json .}}'` report into a limits cell: `NCPU` and `MemTotal`
+/// (bytes) where reported, rootless from `SecurityOptions`/the runtime's default. `None` when
+/// the report carries neither field.
+pub fn limits_from_info(runtime: &str, report: &str) -> Option<JsonValue> {
+    let value: JsonValue = serde_json::from_str(report.trim()).ok()?;
+    let cpus = value.get("NCPU").and_then(JsonValue::as_u64);
+    let memory = value.get("MemTotal").and_then(JsonValue::as_u64);
+    if cpus.is_none() && memory.is_none() {
+        return None;
+    }
+    let security = value
+        .get("SecurityOptions")
+        .and_then(JsonValue::as_array)
+        .map(|items| {
+            items
+                .iter()
+                .filter_map(JsonValue::as_str)
+                .any(|item| item.contains("rootless"))
+        })
+        .unwrap_or(false);
+    Some(json!({
+        "runtime": runtime,
+        "status": "reported",
+        "cpus": cpus,
+        "memory_bytes": memory,
+        "rootless": security || runtime == "podman",
+        "reported_by": format!("{runtime} info --format '{{{{json .}}}}'"),
+        "write_gate": "container.run/stop/rm/pull/up/down need the write grant",
+    }))
 }
 
 /// `container.<runtime>.compose`: whether a compose file is usable in `root`.

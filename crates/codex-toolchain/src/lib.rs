@@ -16,9 +16,10 @@ pub mod model;
 pub mod resolver;
 
 pub use ground::{
-    CardStore, Confidence, Field, OptionField, Probe, Proposal, SourceRef, ToolCard, available_on,
-    content_hash, extract, ground, ground_cached, host_baseline, probe_from_dir, probe_live,
-    probe_on_path, sections, slice_proposal,
+    CardStore, Confidence, Field, OptionField, Probe, Proposal, SYSTEM_PROBE_TOOLS, SourceRef,
+    SystemProbe, ToolCard, available_on, content_hash, extract, ground, ground_cached,
+    host_baseline, probe_from_dir, probe_live, probe_on_path, probe_system, sections,
+    slice_proposal,
 };
 pub use id::{Arch, Distro, Pkg, Platform, ToolchainId};
 pub use model::{

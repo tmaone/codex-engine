@@ -3,3 +3,9 @@ name = "archive"
 kind = "archive"
 requires = ["7z", "zstd", "xz"]
 provides = ["capability.archive.compress", "capability.archive.extract"]
+licence = "mixed"
+
+[licences]
+"7z" = "LGPL-2.1-or-later"
+"zstd" = "BSD-3-Clause"
+"xz" = "0BSD"

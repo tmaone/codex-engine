@@ -33,8 +33,13 @@ pub enum Schedule {
 pub struct Job {
     /// Unique job name.
     pub name: String,
-    /// Command to execute (shell command string).
+    /// Command to execute (shell command string). Empty when the job body is a `verbs` sequence.
+    #[serde(default)]
     pub command: String,
+    /// Verb-sequence job body (R23/T171): codex-lang statements run in order through the same
+    /// resolver `codex run` uses; the last value is the result. Empty for a shell-command job.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub verbs: Vec<String>,
     /// Schedule (cron or interval).
     pub schedule: Schedule,
     /// Environment variables.
@@ -103,6 +108,7 @@ impl Job {
         Self {
             name,
             command,
+            verbs: Vec::new(),
             schedule,
             env: BTreeMap::new(),
             working_dir: None,
@@ -467,33 +473,120 @@ impl JobRunner {
             }
         };
 
-        {
-            let mut state = self.store.load_state()?;
-            state.last_runs.insert(
-                name.to_string(),
-                LastRun {
-                    job_name: name.to_string(),
-                    run: run.clone(),
-                },
-            );
-            if let Some(next) = next_run_time(&job.schedule, run.finished_at) {
-                state.next_runs.insert(
-                    name.to_string(),
-                    NextRun {
-                        next_run: next,
-                        schedule: match &job.schedule {
-                            Schedule::Cron { expression } => expression.clone(),
-                            Schedule::Interval { interval } => interval.clone(),
-                        },
-                    },
-                );
-            }
-            state.running.retain(|n| n != name);
-            self.store.save_state(&state)?;
-        }
-
+        self.record_run(&job, run.clone())?;
         Ok(run)
     }
+
+    /// Record a finished run for a job: `@last_run`, the next run time from its schedule, and the
+    /// `running` marker cleared. Used by shell runs and by verb-sequence jobs alike.
+    pub fn record_run(&self, job: &Job, run: JobRun) -> Result<(), JobsError> {
+        let name = job.name.as_str();
+        let mut state = self.store.load_state()?;
+        state.last_runs.insert(
+            name.to_string(),
+            LastRun {
+                job_name: name.to_string(),
+                run: run.clone(),
+            },
+        );
+        if let Some(next) = next_run_time(&job.schedule, run.finished_at) {
+            state.next_runs.insert(
+                name.to_string(),
+                NextRun {
+                    next_run: next,
+                    schedule: match &job.schedule {
+                        Schedule::Cron { expression } => expression.clone(),
+                        Schedule::Interval { interval } => interval.clone(),
+                    },
+                },
+            );
+        }
+        state.running.retain(|n| n != name);
+        self.store.save_state(&state)?;
+        Ok(())
+    }
+
+    /// Record the result of a verb-sequence job (R23/T171): the timestamp, status and truncated
+    /// output of one run through the codex-lang resolver, stored like any other run.
+    pub fn record_verb_result(
+        &self,
+        name: &str,
+        outcome: Result<String, String>,
+    ) -> Result<JobRun, JobsError> {
+        let job = self
+            .store
+            .get_job(name)?
+            .ok_or_else(|| JobsError::NotFound(name.to_string()))?;
+        if !job.enabled {
+            return Err(JobsError::Validation(format!("job '{name}' is disabled")));
+        }
+        let started = Utc::now();
+        let (status, stdout_tail, stderr_tail, exit_code) = match outcome {
+            Ok(text) => (
+                "success".to_string(),
+                truncate_tail(&text, job.max_output),
+                String::new(),
+                Some(0),
+            ),
+            Err(message) => (
+                "failed".to_string(),
+                String::new(),
+                truncate_tail(&message, job.max_output),
+                Some(1),
+            ),
+        };
+        let finished = Utc::now();
+        let run = JobRun {
+            started_at: started,
+            finished_at: finished,
+            exit_code,
+            stdout_tail,
+            stderr_tail,
+            duration_ms: (finished - started).num_milliseconds().max(0) as u64,
+            status,
+        };
+        self.record_run(&job, run.clone())?;
+        Ok(run)
+    }
+}
+
+/// Record a first-start system probe as a `system-probe` job run (T171): a zero-duration success
+/// run whose stdout is the probe JSON, stored as the job's `@last_run` and returned for the audit
+/// log. Cheap by construction — the probe only looks at PATH, no tool is spawned.
+pub fn record_probe_run(name: &str, probe_json: String) -> Result<JobRun, JobsError> {
+    let now = Utc::now();
+    let run = JobRun {
+        started_at: now,
+        finished_at: now,
+        exit_code: Some(0),
+        stdout_tail: truncate_tail(&probe_json, 65536),
+        stderr_tail: String::new(),
+        duration_ms: 0,
+        status: "success".to_string(),
+    };
+    let store = JobStore::new(config_home());
+    let mut state = store.load_state()?;
+    state.last_runs.insert(
+        name.to_string(),
+        LastRun {
+            job_name: name.to_string(),
+            run: run.clone(),
+        },
+    );
+    store.save_state(&state)?;
+    Ok(run)
+}
+
+/// Keep the tail of `text` within `cap` bytes, on a char boundary.
+fn truncate_tail(text: &str, cap: usize) -> String {
+    if text.len() <= cap {
+        return text.to_string();
+    }
+    let mut start = text.len() - cap;
+    while !text.is_char_boundary(start) {
+        start += 1;
+    }
+    text[start..].to_string()
 }
 
 /// Compute the next run time for a schedule from a base time.
@@ -694,6 +787,7 @@ fn job_cell(path: &CellPath, job: &Job) -> Result<Cell, CodexError> {
     let value = serde_json::json!({
         "name": job.name,
         "command": job.command,
+        "verbs": job.verbs,
         "schedule": job.schedule,
         "env": job.env,
         "working_dir": job.working_dir,
@@ -742,6 +836,7 @@ fn job_field_names() -> Vec<String> {
     [
         "name",
         "command",
+        "verbs",
         "schedule",
         "env",
         "working_dir",

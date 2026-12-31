@@ -508,8 +508,14 @@ impl Resolver for PkgResolver {
                 // `pkg.nix.option.<path>.<field>` (SR-13, §13.8): the last segment selects one
                 // field of the record for the `name` before it (`type`, `default`, `example`,
                 // `source`, `description`).
-                const OPTION_FIELDS: [&str; 5] =
-                    ["type", "default", "example", "source", "description"];
+                const OPTION_FIELDS: [&str; 6] = [
+                    "type",
+                    "default",
+                    "example",
+                    "source",
+                    "description",
+                    "writes",
+                ];
                 if rest.len() >= 2
                     && let Some(last) = rest.last()
                     && OPTION_FIELDS.contains(&last.as_str())
@@ -520,6 +526,20 @@ impl Resolver for PkgResolver {
                     }
                 }
                 self.option_record_cell(path, manager, &whole)
+            }
+            // R178: the Nix installer status and offer (`pkg.nix.installer`)
+            [_, field] if field == "installer" => {
+                if manager != Manager::Nix {
+                    return Ok(codex_graph::Mount::absent_cell(path));
+                }
+                let status =
+                    crate::nix::installer_status(&std::env::var("PATH").unwrap_or_default());
+                Ok(cell_from_json(
+                    path,
+                    CellKind::Package,
+                    status,
+                    "Nix installer status",
+                )?)
             }
             [_, field] if field == "counter_offer" => {
                 let name = keys[1..].join(".");

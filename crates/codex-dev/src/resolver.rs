@@ -94,6 +94,18 @@ impl DevResolver {
         if keys.is_empty() || keys[0] == "tree" {
             return Ok(tree_json(&self.model, &self.ext));
         }
+        // T171: `dev.baseline` — the OS development baseline execution plan (report only)
+        if keys[0] == "baseline" {
+            let platform = std::env::consts::OS;
+            let id = ToolchainId::host(&self.path);
+            return Ok(db::baseline_plan(platform, &self.path, &id));
+        }
+        // T171: `dev.<subdomain>.ensure` — the dry-run ensure plan of the whole default toolset
+        if keys.len() == 2 && keys[1] == "ensure" && self.model.subdomain(&keys[0]).is_some() {
+            let id = ToolchainId::host(&self.path);
+            return db::ensure_plan(&self.model, &keys[0], &id, &self.path, true)
+                .ok_or_else(|| not_found(path, vec!["ensure".to_string()]));
+        }
         match keys[0].as_str() {
             "enabled" => Ok(json!(self.model.enabled_subdomains(&self.ext))),
             "lang" => {

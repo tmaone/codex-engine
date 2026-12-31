@@ -3,3 +3,9 @@ name = "dev"
 kind = "dev"
 requires = ["git", "just", "hyperfine"]
 provides = ["capability.vcs", "capability.run.task", "capability.benchmark.command"]
+licence = "mixed"
+
+[licences]
+"git" = "GPL-2.0-only"
+"just" = "CC0-1.0"
+"hyperfine" = "Apache-2.0"

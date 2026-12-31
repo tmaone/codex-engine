@@ -44,6 +44,35 @@ async fn run_job_list(store: &JobStore, json: bool) -> Result<String, CodexError
 
 async fn run_job_run(store: &JobStore, name: &str, _now: bool) -> Result<String, CodexError> {
     let runner = JobRunner::new(store.clone());
+    // R23/T171: a job defined by a `verbs` sequence runs through the codex-lang resolver
+    // (`codex run`'s path), not a shell; a shell-command job runs as before
+    if let Some(job) = store.get_job(name)?
+        && !job.verbs.is_empty()
+    {
+        let outcome = crate::run::run_verbs(&job.verbs, false, false).map_err(|e| format!("{e}"));
+        let run = runner.record_verb_result(name, outcome).map_err(|e| {
+            CodexError::Coded(codex_proto::ErrorPayload::new(
+                codex_proto::ErrorCode::Validation,
+                format!("job '{name}': {e}"),
+            ))
+        })?;
+        record_job_audit("job", name, &run);
+        let mut output = String::new();
+        output.push_str(&format!(
+            "Job '{}' completed: {} ({} verb(s))\n",
+            name,
+            run.status,
+            job.verbs.len()
+        ));
+        output.push_str(&format!("  duration: {}ms\n", run.duration_ms));
+        if !run.stdout_tail.is_empty() {
+            output.push_str(&format!("  stdout: {}\n", run.stdout_tail));
+        }
+        if !run.stderr_tail.is_empty() {
+            output.push_str(&format!("  stderr: {}\n", run.stderr_tail));
+        }
+        return Ok(output);
+    }
     let run = runner.run_and_record(name).await?;
     record_job_audit("job", name, &run);
     let mut output = String::new();

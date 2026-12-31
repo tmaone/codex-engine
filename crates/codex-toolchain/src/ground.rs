@@ -430,6 +430,101 @@ fn with_document(mut source: Option<SourceRef>, document: &str) -> Option<Source
 type ParsedOption = (Option<String>, Option<String>, Option<String>, String);
 
 /// Parse one option line (`-c, --csv   description`, `  -n, --lines N  description`).
+/// Strip a leading roff font/size macro (`.B`, `.BR`, `.BI`, `.RB`, `.RI`, `.I`, `.IR`, `.SM`,
+/// `.SB`) and the quotes a tag line may carry.
+fn strip_fonts(line: &str) -> String {
+    let mut text = line.trim_start();
+    for macro_name in [".BR", ".BI", ".RB", ".RI", ".IR", ".B", ".I", ".SM", ".SB"] {
+        if let Some(rest) = text.strip_prefix(macro_name)
+            && rest.starts_with([' ', '\t'])
+        {
+            text = rest.trim_start();
+            break;
+        }
+    }
+    text.trim().trim_matches('"').to_string()
+}
+
+/// One option display parsed from a man `.TP`/`.IP` paragraph: `(name, short, arg, description,
+/// tag_offset_in_body)`.
+type ManOption = (
+    Option<String>,
+    Option<String>,
+    Option<String>,
+    String,
+    usize,
+);
+
+/// Parse option displays out of man `OPTIONS` `.TP` / `.IP` paragraphs: the tag line (after its
+/// font macro) is an option, the following lines the description, up to the next macro paragraph.
+/// Returns `(name, short, arg, description, tag_offset_in_body)` per item.
+fn parse_man_options(body: &str) -> Vec<ManOption> {
+    let mut out = Vec::new();
+    let lines: Vec<&str> = body.lines().collect();
+    let mut i = 0usize;
+    let mut offset = 0usize;
+    while i < lines.len() {
+        let line = lines[i];
+        let trimmed = line.trim_start();
+        let macro_line = trimmed.starts_with(".TP") || trimmed.starts_with(".IP");
+        if !macro_line {
+            offset += line.len() + 1;
+            i += 1;
+            continue;
+        }
+        let is_ip = trimmed.starts_with(".IP");
+        let rest_of_line = trimmed[3..].trim().to_string();
+        offset += line.len() + 1;
+        i += 1;
+        let mut tag_parts: Vec<String> = Vec::new();
+        let mut tag_offset = offset;
+        if is_ip && !rest_of_line.is_empty() {
+            // `.IP "\-\-foo" 4` — the tag is on the macro line itself
+            tag_parts.push(strip_fonts(&rest_of_line));
+            tag_offset = offset.saturating_sub(line.len() + 1);
+        } else if i < lines.len() {
+            let tag_line = lines[i];
+            let cleaned = strip_fonts(tag_line);
+            if !cleaned.is_empty() {
+                tag_parts.push(cleaned);
+            }
+            tag_offset = offset;
+            offset += tag_line.len() + 1;
+            i += 1;
+        }
+        let mut description: Vec<String> = Vec::new();
+        while i < lines.len() {
+            let t = lines[i].trim_start();
+            if t.starts_with(".TP")
+                || t.starts_with(".IP")
+                || t.starts_with(".SH")
+                || t.starts_with(".SS")
+            {
+                break;
+            }
+            let cleaned = strip_fonts(t);
+            if !cleaned.trim().is_empty() {
+                description.push(cleaned.trim().to_string());
+            }
+            offset += lines[i].len() + 1;
+            i += 1;
+        }
+        let tag = tag_parts.join(" ");
+        if let Some((name, short, arg, inline)) = parse_option_line(&tag) {
+            let body_text = description.join(" ");
+            let description = if inline.is_empty() {
+                body_text
+            } else if body_text.is_empty() {
+                inline
+            } else {
+                format!("{inline} {body_text}")
+            };
+            out.push((name, short, arg, description, tag_offset));
+        }
+    }
+    out
+}
+
 fn parse_option_line(line: &str) -> Option<ParsedOption> {
     let trimmed = line.trim_start();
     if !trimmed.starts_with('-') {
@@ -555,6 +650,30 @@ pub fn extract(probe: &Probe, baseline: &str) -> ToolCard {
             line_offset += len;
         }
         let _ = line_offset;
+    }
+    // man `.TP`/`.IP` paragraphs: the item tag line names the option, the following lines the
+    // description (T171: the common man macros, not only bare option lines)
+    if let Some(section) = find_section(&sections, &["OPTIONS"]) {
+        for (name, short, arg, description, tag_offset) in parse_man_options(&section.body) {
+            let canonical = name.clone().or_else(|| short.clone()).unwrap_or_default();
+            if canonical.is_empty() || options.iter().any(|o| o.name == canonical) {
+                continue;
+            }
+            let source = Some(SourceRef {
+                document: String::new(),
+                start: section.offset + tag_offset,
+                end: section.offset + tag_offset + canonical.len(),
+            });
+            let source = with_document(source, &man_doc);
+            options.push(OptionField {
+                name: canonical,
+                short,
+                arg,
+                description,
+                confidence: Confidence::Documented,
+                source,
+            });
+        }
     }
     if !probe.help.is_empty() {
         for line in probe.help.lines() {
@@ -797,6 +916,17 @@ impl CardStore {
         cards
     }
 
+    /// Whether a stored card is still valid by its content hash: the reloaded card's
+    /// `content_hash` equals `hash` and it names the same path (`T171`: the invalidated key is
+    /// `content_hash` when present — a changed help/man fixture changes the hash even when the
+    /// binary's mtime is unchanged).
+    pub fn is_fresh_by_hash(&self, bin: &str, path: &str, hash: &str) -> bool {
+        match self.load(bin) {
+            Some(card) => card.content_hash == hash && card.path == path,
+            None => false,
+        }
+    }
+
     /// Whether a stored card is still valid: the binary's mtime matches the card's.
     pub fn is_fresh(&self, bin: &str, path: &Path) -> bool {
         let Some(card) = self.load(bin) else {
@@ -832,6 +962,12 @@ pub fn ground(bin: &str, path: &str, fixture_dir: Option<&Path>, baseline: &str)
 }
 
 /// Ground and cache: reuse a fresh card, else probe, extract and save.
+///
+/// With a fixture directory the freshness check is the content hash of the fixture probe (path,
+/// binary mtime, version, help, man — cheap, no process spawn): a changed `help`/`man` file
+/// re-grounds even when the binary's mtime is unchanged, and an unchanged one serves the cache.
+/// A live probe (no fixture) keeps the mtime+path check, since hashing would need the spawn the
+/// cache exists to avoid.
 pub fn ground_cached(
     cards: &CardStore,
     bin: &str,
@@ -839,14 +975,65 @@ pub fn ground_cached(
     fixture_dir: Option<&Path>,
     baseline: &str,
 ) -> ToolCard {
+    if let Some(dir) = fixture_dir {
+        let probe = probe_from_dir(dir, bin, path);
+        let hash = content_hash(&probe);
+        if cards.is_fresh_by_hash(bin, path, &hash)
+            && let Some(card) = cards.load(bin)
+        {
+            return card;
+        }
+        let card = extract(&probe, baseline);
+        let _ = cards.save(&card);
+        return card;
+    }
     if cards.is_fresh(bin, Path::new(path))
         && let Some(card) = cards.load(bin)
     {
         return card;
     }
-    let card = ground(bin, path, fixture_dir, baseline);
+    let card = ground(bin, path, None, baseline);
     let _ = cards.save(&card);
     card
+}
+
+/// The tools the first-start system probe looks for (PATH only — no spawn, no elevation, cheap).
+pub const SYSTEM_PROBE_TOOLS: [&str; 16] = [
+    "git", "curl", "rg", "jq", "brew", "nix", "python3", "node", "cargo", "docker", "podman",
+    "tmux", "fish", "zsh", "bash", "less",
+];
+
+/// The first-start system probe result (`T171`): which well-known tools are on PATH.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct SystemProbe {
+    /// The PATH snapshot the probe read.
+    pub path: String,
+    /// The tools found (sorted).
+    pub found: Vec<String>,
+    /// The tools not found (sorted).
+    pub missing: Vec<String>,
+    /// `found.len()`.
+    pub count: usize,
+}
+
+/// Probe the system with PATH only: which of [`SYSTEM_PROBE_TOOLS`] resolve (no tool is run).
+pub fn probe_system(path_var: &str) -> SystemProbe {
+    let mut found = Vec::new();
+    let mut missing = Vec::new();
+    for tool in SYSTEM_PROBE_TOOLS {
+        if probe_on_path(tool, path_var).is_some() {
+            found.push(tool.to_string());
+        } else {
+            missing.push(tool.to_string());
+        }
+    }
+    let count = found.len();
+    SystemProbe {
+        path: path_var.to_string(),
+        found,
+        missing,
+        count,
+    }
 }
 
 /// Whether a tool resolves on the PATH snapshot.

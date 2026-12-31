@@ -1850,6 +1850,10 @@ pub(crate) fn run_daemon(
     let lock = DaemonLock::acquire(&state_root)?;
     let log = DaemonLog::open(&state_root)?;
 
+    // T171: the optional first-start system probe — PATH tools only, once per state root, recorded
+    // as the `system-probe` job run (and in the audit log). A failure here never stops the daemon.
+    first_start_probe(&state_root);
+
     // Install the signal handlers before the state file or socket becomes visible, so a signal
     // sent as soon as `daemon.json` appears is handled rather than killing the default action.
     let mut signals = Signals::new([SIGTERM, SIGINT, SIGHUP])
@@ -2381,6 +2385,25 @@ fn civil_from_days(days_since_epoch: i64) -> (i64, u32, u32) {
     let month = mp + if mp < 10 { 3 } else { -9 };
     year += i64::from(month <= 2);
     (year, month as u32, day as u32)
+}
+
+/// The optional first-start system probe (T171): on a state root that has never been probed, list
+/// the well-known tools found on PATH, record it as the `system-probe` job run and write the
+/// marker. Never spawns a tool and never fails the daemon.
+fn first_start_probe(state_root: &std::path::Path) {
+    let marker = state_root.join("first-start-probe.json");
+    if marker.exists() {
+        return;
+    }
+    let path = std::env::var("PATH").unwrap_or_default();
+    let probe = codex_toolchain::probe_system(&path);
+    let Ok(json) = serde_json::to_string(&probe) else {
+        return;
+    };
+    let _ = std::fs::write(&marker, &json);
+    if let Ok(run) = codex_jobs::record_probe_run("system-probe", json) {
+        crate::job_cmd::record_job_audit("daemon", "system-probe", &run);
+    }
 }
 
 #[cfg(test)]

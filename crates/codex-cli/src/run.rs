@@ -651,10 +651,27 @@ pub(crate) fn run_script(
     dry_run: bool,
 ) -> Result<String, CodexError> {
     let source = read_script(script)?;
-    let program = parse(&source)?;
+    evaluate_source(&source, args, json, dry_run)
+}
+
+/// Run a verb-sequence job body (R23/T171): each verb is a codex-lang statement; the sequence is
+/// one program evaluated through the same resolver `codex run` uses, the last value the result.
+pub(crate) fn run_verbs(verbs: &[String], json: bool, dry_run: bool) -> Result<String, CodexError> {
+    let source = strip_shebang(&verbs.join("\n"));
+    evaluate_source(&source, &[], json, dry_run)
+}
+
+/// Evaluate one codex-lang source string and return the stdout text (plans + final value).
+fn evaluate_source(
+    source: &str,
+    args: &[String],
+    json: bool,
+    dry_run: bool,
+) -> Result<String, CodexError> {
+    let program = parse(source)?;
     let plans: Plans = Rc::new(RefCell::new(Vec::new()));
     let mut ctx = Ctx::new();
-    ctx.set_source(&source);
+    ctx.set_source(source);
     ctx.set_host(Box::new(CliHost::new(dry_run, Rc::clone(&plans))));
     if let Err(error) = ctx.set_script_args(args) {
         return Err(eval_error_to_codex(error));

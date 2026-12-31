@@ -3,3 +3,9 @@ name = "docs"
 kind = "docs"
 requires = ["pandoc", "pdftotext", "tldr"]
 provides = ["capability.doc.convert", "capability.doc.text", "capability.explain.tool"]
+licence = "mixed"
+
+[licences]
+"pandoc" = "GPL-2.0-or-later"
+"pdftotext" = "GPL-3.0-or-later"
+"tldr" = "MIT"

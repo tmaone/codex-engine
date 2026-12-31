@@ -51,3 +51,18 @@ install packages or touch `/etc`.
 Executor: **development** session (sequential, `main`); persona per `AGENTS.md`.
 
 ## ACK
+
+## RESULT
+
+Delivered on `main`; `tests/CONVERGENCE-B-EXIT.md`; record D0305.
+
+- Items 1–9 above shipped (see the exit doc's table): per-manager ensure argv/preview/undo for brew, nix,
+  apt, dnf, pacman; man `.TP`/`.IP` option extraction; family + per-tool licences with `unknown` explicit;
+  content-hash card cache key; first-start PATH-only probe recorded as a `system-probe` job run;
+  `dev.<subdomain>.ensure` dry-run plans for every subdomain, `dev.baseline` report, container `limits`
+  from the runtime's own report; `pkg.nix.installer` offer and `writes[]` option metadata (R178);
+  ephemeral `nix run` offer (R29); `jobs.toml` verb-sequence bodies through the codex-lang resolver (R23).
+- Tests added: 15 (`crates/codex-{intent,toolchain,dev,pkg,cli}/tests/convergence_b.rs`).
+- Workbook: `cargo fmt --all -- --check` clean; `cargo clippy --workspace --all-targets -- -D warnings`
+  clean; `cargo test --workspace --no-fail-fast` **1134 passed, 0 failed** (prior 1119 + 15 new).
+- Commit on `main`; push blocked by the approval guard.

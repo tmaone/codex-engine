@@ -576,3 +576,30 @@ codex tui --planes FILE [--cards DIR]   # opens on the planes view
 ```
 
 [--glyphs-test] [--theme NAME] [--ascii] [--widgets cpu,mem,disk]`.
+
+## Convergence B: ensure managers, man macros, licences, content-hash cache, dev ensure plans, Nix installer, verb jobs (T171)
+
+- **Ensure chain per manager** — `codex_intent::manager_install(manager, package)` renders the install
+  argv, dry-run preview and uninstall argv for `brew` (`install -n`), `nix` (`nix-env --dry-run -iA
+  nixpkgs.<pkg>`), `apt`/`apt-get` (`install -s`), `dnf` (`install --assumeno`) and `pacman` (`-S --print`);
+  the ensure step uses it and keeps the spec argv for an unmodelled manager. Manager detection probes
+  `brew`, `nix`, `apt-get`, `dnf`, `pacman`. The ephemeral `nix run` offer is `InstallSpec::is_ephemeral()`
+  and its plan step records "never cached as installed" (R29).
+- **Man `.TP`/`.IP` options** — grounding reads option paragraphs from the man macros (tag line after its
+  font macro, description lines up to the next macro), deduped with the `--help` scan.
+- **Extension licences** — every family TOML carries `licence` (`mixed`) and a `[licences]` table;
+  `Family::licence_of(tool)` returns `unknown` explicitly when not recorded.
+- **Content-hash cache key** — `CardStore::is_fresh_by_hash`; a fixture probe reuses the card only when
+  the probe's `content_hash` and path match, so a changed help/man file re-grounds with the same mtime.
+- **First-start system probe** — `codex_toolchain::probe_system` (PATH only); the daemon records a
+  `system-probe` job run once per state root (marker `first-start-probe.json`) and audits it.
+- **dev ensure plans** — `codex get dev.<subdomain>.ensure` is a dry-run plan naming the manager and the
+  argv for each missing default tool of the subdomain; `codex get dev.baseline` is the OS baseline plan
+  (report only, elevation stated). Container `limits` are `reported` when `<runtime> info --format
+  '{{json .}}'` answers with `NCPU`/`MemTotal`, else `partial`.
+- **Nix installer / `writes[]`** — `codex get pkg.nix.installer` reports `nix_present`, the
+  `/nix/receipt.json` receipt and the offer (receipted `nix-installer` first, scripted curl path named,
+  gated); option records carry `writes[]` (`NixWrite { kind, target, value }`) from `options.json`.
+- **Verb-sequence jobs** — `jobs.toml` entries may carry `verbs = ["…"]` instead of a shell `command`:
+  `codex job run <name>` evaluates the sequence through the codex-lang resolver `codex run` uses, records
+  the run, and audits it.

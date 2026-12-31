@@ -3,3 +3,10 @@ name = "data"
 kind = "data"
 requires = ["mlr", "csvkit", "duckdb", "xsv"]
 provides = ["capability.format.json", "capability.group.by", "capability.query.csv", "capability.query.parquet"]
+licence = "mixed"
+
+[licences]
+"mlr" = "BSD-2-Clause"
+"csvkit" = "Apache-2.0"
+"duckdb" = "MIT"
+"xsv" = "MIT"

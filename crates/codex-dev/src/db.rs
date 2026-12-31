@@ -126,6 +126,111 @@ pub fn ensure_argv(id: &ToolchainId, tool: &str, path: &str) -> Option<(String, 
     None
 }
 
+/// One tool's ensure row of a subdomain ensure plan (T171).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct EnsureRow {
+    /// The tool name.
+    pub tool: String,
+    /// Whether it is already on PATH.
+    pub present: bool,
+    /// The manager that would install it (`brew`/`nix`), when one is usable and the tool is
+    /// missing.
+    pub manager: Option<String>,
+    /// The install argv (no manager prefix).
+    pub argv: Vec<String>,
+    /// Always true when `simulate`: the plan is a dry-run and nothing is executed.
+    pub dry_run: bool,
+}
+
+/// The ensure plan of one dev subdomain: the default toolset probed on PATH and, for each absent
+/// tool, the ensure argv through the first usable manager of `id`. `None` when the subdomain is
+/// unknown. Dry-run only — nothing is installed here.
+pub fn ensure_plan(
+    model: &DevModel,
+    subdomain: &str,
+    id: &ToolchainId,
+    path: &str,
+    simulate: bool,
+) -> Option<serde_json::Value> {
+    let toolset = model.subdomain(subdomain)?;
+    let tools: Vec<String> = if toolset.default.is_empty() {
+        toolset.optional.clone()
+    } else {
+        toolset.default.clone()
+    };
+    let mut rows = Vec::new();
+    let mut missing = Vec::new();
+    let mut manager: Option<String> = None;
+    for tool in tools {
+        let present = on_path(&tool, path);
+        let resolved = if present {
+            None
+        } else {
+            ensure_argv(id, &tool, path)
+        };
+        if !present {
+            missing.push(tool.clone());
+        }
+        if manager.is_none()
+            && let Some((name, _)) = &resolved
+        {
+            manager = Some(name.clone());
+        }
+        let (tool_name, argv) = match resolved {
+            Some((name, argv)) => (Some(name), argv),
+            None => (None, Vec::new()),
+        };
+        rows.push(EnsureRow {
+            tool,
+            present,
+            manager: tool_name,
+            argv,
+            dry_run: simulate,
+        });
+    }
+    Some(serde_json::json!({
+        "subdomain": subdomain,
+        "manager": manager,
+        "tools": rows,
+        "missing": missing,
+        "simulate": simulate,
+        "note": if missing.is_empty() {
+            "every default tool is on PATH; nothing to ensure".to_string()
+        } else if manager.is_none() {
+            "no usable manager for the missing tools on this PATH (need nix or brew)".to_string()
+        } else {
+            format!("dry-run: {} tool(s) missing; the ensure argv is recorded, nothing runs", missing.len())
+        },
+    }))
+}
+
+/// The OS development baseline execution **plan** (report only, never executed): the argv for the
+/// platform's baseline set and whether the baseline is present, with elevation stated but not
+/// attempted.
+pub fn baseline_plan(platform: &str, path: &str, id: &ToolchainId) -> serde_json::Value {
+    let baseline = match platform {
+        "macos" => vec!["xcode-select --install"],
+        "debian" => vec!["apt-get install -y build-essential pkg-config ca-certificates curl git"],
+        "fedora" => vec!["dnf group install -y 'Development Tools'"],
+        "arch" => vec!["pacman -S --needed base-devel git curl"],
+        _ => Vec::new(),
+    };
+    let needs_elevation = !matches!(platform, "macos");
+    serde_json::json!({
+        "platform": platform,
+        "baseline": baseline,
+        "elevation": if needs_elevation { "sudo is required on this platform; reported only, never executed" } else { "no elevation (Xcode command line tools prompt)" },
+        "present": {
+            "cc": on_path("cc", path) || on_path("clang", path) || on_path("gcc", path),
+            "make": on_path("make", path),
+            "git": on_path("git", path),
+            "curl": on_path("curl", path),
+        },
+        "dry_run": true,
+        "toolchain": format!("{:?}:{:?}", id.platform, id.arch),
+    })
+}
+
 /// Ensure the whole default set of `dev.db` (simulated when `simulate` is true: the argv is
 /// recorded, nothing runs).
 pub fn ensure_default_set(

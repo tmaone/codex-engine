@@ -3,3 +3,10 @@ name = "net"
 kind = "net"
 requires = ["curl", "xh", "nmap", "mtr"]
 provides = ["capability.net.fetch", "capability.net.probe", "capability.net.scan"]
+licence = "mixed"
+
+[licences]
+"curl" = "curl"
+"xh" = "MIT"
+"nmap" = "NPSL-0.92"
+"mtr" = "GPL-2.0-only"

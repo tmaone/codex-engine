@@ -324,6 +324,83 @@ fn base_step(
 /// Quoted commas are out of scope; `mlr --icsv --ojson` is the candidate when jq is absent.
 pub const CSV_TO_JSON_JQ: &str = "[inputs | split(\",\")] as $rows | $rows[0] as $h | $rows[1:] | map(select(length > 0) | . as $r | [range(0; ($h | length)) as $i | {key: $h[$i], value: ($r[$i] // \"\")}] | from_entries)";
 
+/// One modelled package manager's install shape (T171): the tool to run, its argv, the dry-run
+/// preview argv and the uninstall argv.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ManagerInstall {
+    /// The command to run (`brew`, `nix-env`, `apt-get`, `dnf`, `pacman`).
+    pub tool: &'static str,
+    /// The install argv (no manager prefix — `tool` is the binary).
+    pub argv: Vec<String>,
+    /// The manager's own dry-run preview argv, when it has one.
+    pub preview: Option<Vec<String>>,
+    /// The uninstall argv.
+    pub undo: Option<Vec<String>>,
+}
+
+/// The install argv, preview and uninstall argv for one modelled manager (`brew`, `nix` →
+/// `nix-env`, `apt`/`apt-get`, `dnf`, `pacman`); `None` for any other manager (its spec argv is
+/// used as written). Nothing here installs anything — the plan is a dry-run shape.
+pub fn manager_install(manager: &str, package: &str) -> Option<ManagerInstall> {
+    let strings = |parts: &[&str]| parts.iter().map(|p| (*p).to_string()).collect::<Vec<_>>();
+    match manager {
+        "brew" => Some(ManagerInstall {
+            tool: "brew",
+            argv: vec!["install".to_string(), package.to_string()],
+            preview: Some(vec![
+                "install".to_string(),
+                "-n".to_string(),
+                package.to_string(),
+            ]),
+            undo: Some(vec!["uninstall".to_string(), package.to_string()]),
+        }),
+        "nix" => Some(ManagerInstall {
+            tool: "nix-env",
+            argv: vec!["-iA".to_string(), format!("nixpkgs.{package}")],
+            preview: Some(vec![
+                "--dry-run".to_string(),
+                "-iA".to_string(),
+                format!("nixpkgs.{package}"),
+            ]),
+            undo: Some(vec!["-e".to_string(), package.to_string()]),
+        }),
+        "apt" | "apt-get" => Some(ManagerInstall {
+            tool: "apt-get",
+            argv: vec!["install".to_string(), package.to_string()],
+            preview: Some(vec![
+                "install".to_string(),
+                "-s".to_string(),
+                package.to_string(),
+            ]),
+            undo: Some(vec!["remove".to_string(), package.to_string()]),
+        }),
+        "dnf" => Some(ManagerInstall {
+            tool: "dnf",
+            argv: vec!["install".to_string(), package.to_string()],
+            preview: Some(vec![
+                "install".to_string(),
+                "--assumeno".to_string(),
+                package.to_string(),
+            ]),
+            undo: Some(vec!["remove".to_string(), package.to_string()]),
+        }),
+        "pacman" => Some(ManagerInstall {
+            tool: "pacman",
+            argv: vec!["-S".to_string(), package.to_string()],
+            preview: Some(vec![
+                "-S".to_string(),
+                "--print".to_string(),
+                package.to_string(),
+            ]),
+            undo: Some(vec!["-R".to_string(), package.to_string()]),
+        }),
+        _ => {
+            let _ = strings;
+            None
+        }
+    }
+}
+
 /// The ensure step for an absent capability, plus the capability list entry.
 fn ensure_step(plan: &mut Plan, capability: &Capability, prefix: &str) -> Option<String> {
     plan.capabilities.push(capability.clone());
@@ -351,30 +428,51 @@ fn ensure_step(plan: &mut Plan, capability: &Capability, prefix: &str) -> Option
         step.undo = None;
         let id = step.id.clone();
         push_step(plan, step);
+        // R29: the ephemeral `nix run` offer is never cached as installed
+        if install.is_ephemeral() {
+            plan.assumptions.push(format!(
+                "ephemeral: `{}` via nix run nixpkgs#{} — never cached as installed",
+                candidate.tool, install.package
+            ));
+        }
         return Some(id);
     }
+    // the modelled managers render their own argv, preview and uninstall (T171); an unmodelled
+    // manager keeps the spec's argv as written
+    let modelled = manager_install(&install.manager, &install.package);
+    let tool = modelled
+        .as_ref()
+        .map(|m| m.tool.to_string())
+        .unwrap_or_else(|| install.manager.clone());
+    let argv = modelled
+        .as_ref()
+        .map(|m| m.argv.clone())
+        .unwrap_or_else(|| install.argv.clone());
     let mut step = base_step(
         plan,
         prefix,
         StepOp::Ensure,
-        &install.manager,
-        install.argv.clone(),
+        &tool,
+        argv,
         format!(
             "ensure `{}` via {} install {}",
             candidate.tool, install.manager, install.package
         ),
     );
-    // Simulated in the dry-run before acting: `brew install -n <pkg>`.
-    if install.manager == "brew" {
-        let mut preview = vec!["install".to_string(), "-n".to_string()];
-        preview.push(install.package.clone());
+    // simulated in the dry-run before acting: `brew install -n <pkg>`, `apt-get install -s <pkg>`,
+    // `dnf install --assumeno <pkg>`, `pacman -S --print <pkg>`, `nix-env --dry-run -iA …`
+    if let Some(preview) = modelled.as_ref().and_then(|m| m.preview.clone()) {
         step.dry_run = Some(preview);
     }
     step.risk = Risk::Reversible;
     step.compensable = false;
+    let undo_argv = modelled
+        .as_ref()
+        .and_then(|m| m.undo.clone())
+        .unwrap_or_else(|| vec!["uninstall".to_string(), install.package.clone()]);
     step.undo = Some(UndoOp {
-        tool: install.manager.clone(),
-        argv: vec!["uninstall".to_string(), install.package.clone()],
+        tool,
+        argv: undo_argv,
         description: format!("uninstall `{}`", install.package),
     });
     let id = step.id.clone();
