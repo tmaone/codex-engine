@@ -6,14 +6,19 @@ use std::time::{Duration, Instant};
 use ratatui::layout::Rect;
 
 use crate::bars::{BarsView, SegmentDef, compose, default_segments};
+use crate::depth::{Depth, JOB_ALPHA, Layer};
 use crate::find::{FindItem, FindModal};
+use crate::glyph_tier::{GlyphTest, GlyphTier};
+use crate::glyphs::GlyphProfile;
 use crate::jobs::JobRow;
 use crate::keys::{Action, Code, Key, Keymap, Mods, Preset, Resolution};
 use crate::layout::{Direction, PaneKind, SplitDir, Workspace};
 use crate::metrics::MetricSet;
 use crate::micro::Engine;
+use crate::mouse::{ClickTracker, HitList, MouseEvent, MouseKind, MouseMode};
 use crate::prompt::Prompt;
-use crate::theme::{ColorDepth, Theme, Themes};
+use crate::theme::{ColorDepth, Glyphs, Theme, Themes};
+use crate::views::{ViewId, ViewStrip};
 
 /// The motion setting (§21.10: `full` | `reduced` | `none`).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -99,6 +104,30 @@ pub struct App {
     pub find_stage_root: std::path::PathBuf,
     /// The metric widget dock (§21.14): cpu, mem, disk io — sampled only while open.
     pub metrics: MetricSet,
+    /// The glyph tier (nerd → unicode → ascii; §21.13.2).
+    pub glyph_tier: GlyphTier,
+    /// The `:glyphs test` state while the table is on screen (§21.18.2).
+    pub glyph_test: Option<GlyphTest>,
+    /// The layers' floats and their z-order (§21.16.1).
+    pub depth_state: Depth,
+    /// The hit list built during the last render (§21.17).
+    pub hits: HitList,
+    /// The click-on-release tracker (§21.17).
+    pub clicks: ClickTracker,
+    /// The mouse reporting mode (`auto` default).
+    pub mouse: MouseMode,
+    /// The view strip (§21.16.5).
+    pub strip: ViewStrip,
+    /// Bodies of the non-`work` views (sessions, jobs, metrics, planes).
+    pub view_bodies: BTreeMap<ViewId, Vec<String>>,
+    /// When the foreground job holding the prompt started (its scrim appears after 100 ms).
+    pub job_started: Option<Instant>,
+    /// The `depth.job_alpha` override (default 0.35).
+    pub job_alpha_setting: Option<f32>,
+    /// The current time (updated by keys, mouse and `tick`).
+    pub now: Instant,
+    /// The outcome of the last `run_command` (for tests and the CLI).
+    pub last_command: Option<String>,
 }
 
 impl Default for App {
@@ -135,6 +164,249 @@ impl App {
             last_bars: None,
             find_stage_root: std::path::PathBuf::from("."),
             metrics: MetricSet::new(),
+            glyph_tier: GlyphTier::Unicode,
+            glyph_test: None,
+            depth_state: Depth::new(),
+            hits: HitList::new(),
+            clicks: ClickTracker::new(),
+            mouse: MouseMode::Auto,
+            strip: ViewStrip::new(),
+            view_bodies: BTreeMap::new(),
+            job_started: None,
+            job_alpha_setting: None,
+            now: Instant::now(),
+            last_command: None,
+        }
+    }
+
+    /// The render profile: the ASCII tier when the tier or the theme says so, else Unicode.
+    pub fn glyph_profile(&self) -> GlyphProfile {
+        if self.theme.ascii_glyphs {
+            GlyphProfile::Ascii
+        } else {
+            self.glyph_tier.profile()
+        }
+    }
+
+    /// Switch the glyph tier (the theme's ASCII flag follows the tier).
+    pub fn set_glyph_tier(&mut self, tier: GlyphTier) {
+        self.glyph_tier = tier;
+        let mut theme = self.theme.clone();
+        match tier {
+            GlyphTier::Ascii => {
+                theme = theme.with_ascii_glyphs();
+            }
+            GlyphTier::Nerd | GlyphTier::Unicode => {
+                theme.ascii_glyphs = false;
+                theme.glyphs = Glyphs::UNICODE;
+            }
+        }
+        self.theme = theme;
+        self.dirty = true;
+    }
+
+    /// A foreground job took the prompt at `now` (§21.16.3).
+    pub fn job_started(&mut self, now: Instant) {
+        self.job_started = Some(now);
+        self.now = now;
+        self.dirty = true;
+    }
+
+    /// The foreground job finished: the grid returns to full strength at once.
+    pub fn job_finished(&mut self) {
+        self.job_started = None;
+        self.dirty = true;
+    }
+
+    /// `depth.job_alpha` (default 0.35).
+    pub fn job_alpha(&self) -> f32 {
+        self.job_alpha_setting.unwrap_or(JOB_ALPHA)
+    }
+
+    /// Whether the foreground-job scrim is active at `now`: the job must hold the prompt and the
+    /// wait must have outlasted 100 ms so a quick command does not flash (§21.16.3).
+    pub fn job_scrim_active(&self, now: Instant) -> bool {
+        self.job_started.is_some_and(|started| {
+            now.saturating_duration_since(started)
+                >= Duration::from_millis(crate::depth::JOB_SCRIM_DELAY_MS)
+        })
+    }
+
+    /// Advance the clock (the interactive loop calls this each tick).
+    pub fn tick(&mut self, now: Instant) {
+        self.now = now;
+    }
+
+    /// Run a `:command` line from the prompt or a palette (`:glyphs test`, `:glyphs <tier>`,
+    /// `:glyphs icons|boxes`, `:theme <name>`, `:view <name>`, `:work`).
+    pub fn run_command(&mut self, line: &str) -> Result<String, String> {
+        let trimmed = line.trim();
+        let outcome: Result<String, String> = if trimmed == ":glyphs test" {
+            let test = GlyphTest::start(self.glyph_tier);
+            let proposed = test.proposed;
+            self.glyph_test = Some(test);
+            self.set_glyph_tier(proposed);
+            Ok(format!("glyphs test: proposed {}", proposed.name()))
+        } else if let Some(rest) = trimmed.strip_prefix(":glyphs ") {
+            let rest = rest.trim();
+            match rest {
+                "icons" => match self.glyph_test_answer(true) {
+                    Some(tier) => Ok(format!("glyphs: {}", tier.name())),
+                    None => Err("no glyphs test is running".to_string()),
+                },
+                "boxes" => match self.glyph_test_answer(false) {
+                    Some(tier) => Ok(format!("glyphs: {}", tier.name())),
+                    None => Err("no glyphs test is running".to_string()),
+                },
+                other => match GlyphTier::parse(other) {
+                    Some(tier) => {
+                        self.glyph_test = None;
+                        self.set_glyph_tier(tier);
+                        Ok(format!("glyphs: {}", tier.name()))
+                    }
+                    None => Err(format!("unknown glyph tier: {other}")),
+                },
+            }
+        } else if let Some(rest) = trimmed.strip_prefix(":theme ") {
+            let name = rest.trim();
+            match Theme::builtin(name) {
+                Some(mut theme) => {
+                    if self.glyph_tier == GlyphTier::Ascii {
+                        theme = theme.with_ascii_glyphs();
+                    }
+                    self.theme = theme;
+                    self.dirty = true;
+                    Ok(format!("theme: {name}"))
+                }
+                None => Err(format!("unknown theme: {name}")),
+            }
+        } else if let Some(rest) = trimmed.strip_prefix(":view ") {
+            match ViewId::parse(rest) {
+                Some(view) => {
+                    self.strip.set_active(view);
+                    self.dirty = true;
+                    Ok(format!("view: {}", view.name()))
+                }
+                None => Err(format!("unknown view: {}", rest.trim())),
+            }
+        } else if trimmed == ":work" {
+            self.strip.set_active(ViewId::Work);
+            self.dirty = true;
+            Ok("view: work".to_string())
+        } else {
+            Err(format!("unknown command: {trimmed}"))
+        };
+        match &outcome {
+            Ok(line) => self.last_command = Some(line.clone()),
+            Err(error) => self.last_command = Some(error.clone()),
+        }
+        self.dirty = true;
+        outcome
+    }
+
+    /// Answer the `:glyphs test` question (icons seen or boxes seen): picks the tier, closes the
+    /// table and returns the chosen tier (§21.18.2 "the user's answer is final").
+    pub fn glyph_test_answer(&mut self, icons: bool) -> Option<GlyphTier> {
+        let test = self.glyph_test.as_mut()?;
+        let chosen = test.answer(icons);
+        self.glyph_test = None;
+        self.set_glyph_tier(chosen);
+        self.last_command = Some(format!("glyphs: {}", chosen.name()));
+        Some(chosen)
+    }
+
+    /// Cancel the glyphs test, restoring the previous tier.
+    pub fn glyph_test_cancel(&mut self) {
+        if let Some(test) = self.glyph_test.take() {
+            self.set_glyph_tier(test.previous);
+        }
+    }
+
+    /// Add a floating job pane in the `dock` layer.
+    pub fn add_job_float(
+        &mut self,
+        id: impl Into<String>,
+        title: impl Into<String>,
+        body: Vec<String>,
+    ) {
+        self.depth_state.add_float(id, title, Layer::Dock, body);
+        self.dirty = true;
+    }
+
+    /// Switch the active view.
+    pub fn switch_view(&mut self, view: ViewId) {
+        self.strip.set_active(view);
+        self.dirty = true;
+    }
+
+    /// Handle one pointer event: press/drag/release tracking, the hit list, the click-on-release
+    /// rule and the raise/dismiss policy of §21.17.
+    pub fn handle_mouse(&mut self, event: MouseEvent, now: Instant) -> Vec<Effect> {
+        self.now = now;
+        self.dirty = true;
+        let mut effects = Vec::new();
+        match event.kind {
+            MouseKind::Down => {
+                let hit = self
+                    .hits
+                    .hit_test(event.x, event.y)
+                    .map(|hit| hit.id.clone());
+                self.clicks.press(event.x, event.y, hit);
+            }
+            MouseKind::Drag => self.clicks.drag(event.x, event.y),
+            MouseKind::Up => {
+                let hit = self
+                    .hits
+                    .hit_test(event.x, event.y)
+                    .map(|hit| hit.id.clone());
+                if let Some(id) = self.clicks.release(hit) {
+                    self.dispatch_click(&id, now, &mut effects);
+                }
+            }
+            MouseKind::WheelUp | MouseKind::WheelDown => {}
+        }
+        effects
+    }
+
+    fn dispatch_click(&mut self, id: &str, now: Instant, _effects: &mut Vec<Effect>) {
+        // a modal: a click inside it is the modal's own; a click outside it is the backdrop
+        // action when the modal dismisses on outside clicks (§21.17 "Raising")
+        let modal_open = self.find.open || self.sheet_open || self.glyph_test.is_some();
+        if modal_open {
+            if id.starts_with("modal:") {
+                return;
+            }
+            if self.glyph_test.is_some() {
+                self.glyph_test_cancel();
+                return;
+            }
+            if self.find.open {
+                // find dismisses on an outside click: one Escape (pop the dot, else close)
+                self.find.escape();
+                return;
+            }
+            if self.sheet_open {
+                self.sheet_open = false;
+                return;
+            }
+            return;
+        }
+        // a dimmed grid swallows clicks while the foreground job scrim is up (§21.16.3)
+        if self.job_scrim_active(now) && (id.starts_with("pane:") || id.starts_with("pane-area:")) {
+            return;
+        }
+        if let Some(rest) = id.strip_prefix("float:") {
+            self.depth_state.raise(rest);
+        } else if let Some(rest) = id.strip_prefix("pane:") {
+            if let Ok(pane) = rest.parse::<u32>() {
+                self.workspace.set_focus(pane);
+            }
+        } else if let Some(rest) = id.strip_prefix("view:") {
+            if let Ok(digit) = rest.parse::<u8>() {
+                self.strip.select_digit(digit);
+            } else if let Some(view) = ViewId::parse(rest) {
+                self.strip.set_active(view);
+            }
         }
     }
 
@@ -210,8 +482,23 @@ impl App {
     /// Handle one key. Returns the effects it produced.
     pub fn handle_key(&mut self, key: Key, now: Instant) -> Vec<Effect> {
         self.last_input = now;
+        self.now = now;
         self.dirty = true;
         let mut effects = Vec::new();
+        // the glyphs test takes the keyboard while its table is on screen
+        if self.glyph_test.is_some() {
+            match key.code {
+                Code::Char('i') | Code::Enter => {
+                    self.glyph_test_answer(true);
+                }
+                Code::Char('a') => {
+                    self.glyph_test_answer(false);
+                }
+                Code::Esc => self.glyph_test_cancel(),
+                _ => {}
+            }
+            return effects;
+        }
         // the find modal takes the keyboard while it is open
         if self.find.open {
             self.handle_find_key(key);
@@ -268,6 +555,15 @@ impl App {
                         }
                     }
                 }
+                Action::ViewDigit(digit) => {
+                    self.strip.select_digit(digit);
+                }
+                Action::ViewNext => {
+                    self.strip.next_view();
+                }
+                Action::ViewPrev => {
+                    self.strip.prev_view();
+                }
                 Action::QuoteNext
                 | Action::RecallPalette
                 | Action::CommandPalette
@@ -308,6 +604,17 @@ impl App {
             .collect()
     }
 
+    /// A submitted prompt line: `:commands` run in the workspace, anything else becomes an
+    /// `Effect::Submit` for the caller (the session writer).
+    fn submit_line(&mut self, line: String) -> Option<Effect> {
+        if line.trim_start().starts_with(':') {
+            let _ = self.run_command(&line);
+            None
+        } else {
+            Some(Effect::Submit(line))
+        }
+    }
+
     fn handle_prompt_key(&mut self, key: Key) -> Option<Effect> {
         match key.code {
             Code::Char(ch) if !key.mods.ctrl && !key.mods.alt => {
@@ -315,7 +622,7 @@ impl App {
                 None
             }
             Code::Char('e') if key.mods.ctrl => match self.prompt.raw() {
-                crate::prompt::PromptOutcome::Submit(line) => Some(Effect::Submit(line)),
+                crate::prompt::PromptOutcome::Submit(line) => self.submit_line(line),
                 _ => None,
             },
             Code::Backspace => {
@@ -331,7 +638,7 @@ impl App {
                 None
             }
             Code::Enter => match self.prompt.enter() {
-                crate::prompt::PromptOutcome::Submit(line) => Some(Effect::Submit(line)),
+                crate::prompt::PromptOutcome::Submit(line) => self.submit_line(line),
                 _ => None,
             },
             Code::Esc => {

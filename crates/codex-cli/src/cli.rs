@@ -362,6 +362,16 @@ command run)."
         #[command(subcommand)]
         command: DaemonCommand,
     },
+    /// The theme set and the WCAG check (M5.5b, §21.8, §21.18.3)
+    Theme {
+        #[command(subcommand)]
+        command: ThemeCommand,
+    },
+    /// The curated font set and `fonts install` (M5.5b, §21.18.1)
+    Fonts {
+        #[command(subcommand)]
+        command: FontsCommand,
+    },
     /// The session journal (M5.7, §22): new, append, close, list, find, show, check, reindex,
     /// preamble, export
     Session {
@@ -394,6 +404,55 @@ command run)."
         /// Render with the ASCII glyph/border profile
         #[arg(long)]
         ascii: bool,
+        /// Start on this view: work (default), sessions, jobs, metrics, planes
+        #[arg(long)]
+        view: Option<String>,
+        /// The glyph tier: nerd, unicode (default), ascii
+        #[arg(long)]
+        glyph_tier: Option<String>,
+        /// Run `:glyphs test` before the snapshot (switches the tier and shows the table)
+        #[arg(long)]
+        glyphs_test: bool,
+    },
+}
+
+/// The `codex theme` subcommands (M5.5b).
+#[derive(Debug, Subcommand)]
+pub(crate) enum ThemeCommand {
+    /// List the built-in themes (the six curated, terminal and mono)
+    List {
+        #[arg(long)]
+        json: bool,
+    },
+    /// Run the WCAG AA/3:1 lint over every theme (or one named theme)
+    Check {
+        #[arg(long)]
+        name: Option<String>,
+    },
+}
+
+/// The `codex fonts` subcommands (M5.5b).
+#[derive(Debug, Subcommand)]
+pub(crate) enum FontsCommand {
+    /// List the curated families with licences
+    List {
+        #[arg(long)]
+        json: bool,
+    },
+    /// Offer the font install (nothing is copied without --yes)
+    Install {
+        /// The family to install (default: JetBrains Mono)
+        #[arg(long)]
+        family: Option<String>,
+        /// The terminal to write a marker block for: kitty, ghostty, wezterm, foot, iterm2
+        #[arg(long)]
+        terminal: Option<String>,
+        /// Consent: proceed with the install
+        #[arg(long)]
+        yes: bool,
+        /// Install through the stub installer into this directory (tests/dry runs only)
+        #[arg(long)]
+        stub_root: Option<std::path::PathBuf>,
     },
 }
 

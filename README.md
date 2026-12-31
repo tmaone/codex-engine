@@ -454,3 +454,37 @@ sparkline, block fallback, hairline gauge) and three metric widgets (`metrics.rs
 disk io — sampled only while a widget is open: cpu/mem at 1 Hz, disk io at 5 s; measured ~1 µs per
 cpu sample, ~1.1 ms/s for the full set), the find modal's fourth section (sessions) and the
 session echo view (`session.rs`), plus the ASCII profile folding every screen (`--ascii`).
+
+## Depth, pointer, fonts and themes (M5.5b, T168)
+
+The layer compositor (§21.16): six layers (`bars` › `notify` › `modal` › `popup` › `dock` ›
+`grid`) with a tonal scrim blended toward the theme background (`modal` α 0.55, `popup`/`dock`
+α 0.35) applied cell-by-cell by the render pass — the two bars are never covered or dimmed.
+Floating panes (`dock`) are z-ordered; a click raises one within its layer. A foreground job
+holding the prompt dims the grid at `depth.job_alpha` (default 0.35) after a 100 ms wait, never
+the bars, the prompt/echo pane, hosted panes or the job's own float. Surface gradients
+(`gradient.rs` in `depth.rs`) take `{from, to, dir, max}` chrome tokens, render flat when ΔE < 8,
+and degrade truecolor → 256 → flat at 16 colours.
+
+The view strip (`views.rs`): `work`, `sessions`, `jobs`, `metrics`, `planes` on the top bar's left
+cluster, the active tab marked by fill, bold and a glyph; `Alt+1…9`, `Ctrl+Shift+Tab` /
+`Ctrl+Shift+BackTab`, `:work` / `:view <name>`, or a click switch.
+
+The pointer (`mouse.rs`): reporting exactly `?1000h ?1002h ?1006h` (never `?1003h`), SGR
+decoding, a hit list built during render (`Hit { rect, layer, z, id }`), click-on-release in the
+same region (a drag after one cell is not a click), a click on the scrim outside a modal is its
+backdrop action, and every action has a key equivalent.
+
+Glyph tiers (`glyph_tier.rs`): `nerd` → `unicode` → `ascii`; `:glyphs test` renders the table,
+switches the tier, asks "do you see icons or boxes?" and runs the `ESC[c ESC[6n` width probe
+(150 ms) — the answer is final (`i` / `a` / `Esc` cancel). Fonts (`fonts.rs`): 15 families + the
+Symbols Nerd Font Mono face with licences and candidates; `codex fonts install` offers, and
+copies nothing without `--yes`.
+
+Themes: the six curated built-ins (`catppuccin-mocha`, `gruvbox-dark`, `nord`,
+`tokyo-night-night`, `rose-pine`, `solarized-dark`, palettes from the theme bench, roles derived
+and clamped to WCAG AA), `terminal` (derived from the terminal's OSC 10/11/4 palette, clamped the
+same way), `mono`; `codex theme list|check`, and `:theme <name>` live.
+
+Headless flags: `codex tui --snapshot WxH [--view NAME] [--glyph-tier nerd|unicode|ascii]
+[--glyphs-test] [--theme NAME] [--ascii] [--widgets cpu,mem,disk]`.

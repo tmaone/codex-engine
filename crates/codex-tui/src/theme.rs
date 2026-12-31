@@ -194,17 +194,24 @@ impl Theme {
         self
     }
 
-    /// A built-in theme by name. `terminal` uses the terminal's own colours; `mono` is the
-    /// monochrome theme (`NO_COLOR`); `catppuccin-mocha` and `gruvbox-dark` are ports with
-    /// attribution (§21.8).
+    /// A built-in theme by name: the six curated built-ins (`catppuccin-mocha`, `gruvbox-dark`,
+    /// `nord`, `tokyo-night-night`, `rose-pine`, `solarized-dark` — each a port with attribution),
+    /// `terminal` (the terminal's own colours when no palette was read) and `mono` (`NO_COLOR`).
     pub fn builtin(name: &str) -> Option<Self> {
         match name {
             "catppuccin-mocha" => Some(Themes::catppuccin_mocha()),
             "gruvbox-dark" => Some(Themes::gruvbox_dark()),
             "terminal" => Some(Themes::terminal()),
             "mono" => Some(Themes::mono()),
-            _ => None,
+            other => Themes::curated(other),
         }
+    }
+
+    /// Whether the theme passes every role to the terminal untouched (`terminal` without a read
+    /// palette, and `mono`).
+    pub fn is_passthrough(&self) -> bool {
+        self.name == "mono"
+            || (self.name == "terminal" && self.colors.values().all(|value| value.is_none()))
     }
 
     /// The hex colour of a role, when the theme sets a real colour.
@@ -214,10 +221,7 @@ impl Theme {
 
     /// The ratatui colour for a role at a depth (§21.8 degrade).
     pub fn color(&self, role: Role, depth: ColorDepth) -> Color {
-        if depth == ColorDepth::Mono || self.name == "mono" {
-            return Color::Reset;
-        }
-        if self.name == "terminal" {
+        if depth == ColorDepth::Mono || self.is_passthrough() {
             return Color::Reset;
         }
         match depth {
@@ -250,7 +254,7 @@ impl Theme {
     /// The theme linter (§21.8): every body role against `bg` and `panel` at WCAG AA (4.5),
     /// borders at 3.0. Returns the findings (empty = pass).
     pub fn lint(&self) -> Vec<String> {
-        if self.name == "terminal" || self.name == "mono" {
+        if self.is_passthrough() {
             return Vec::new();
         }
         let mut out = Vec::new();
@@ -368,6 +372,42 @@ impl Themes {
                 (Role::Cursor, 15),
             ],
         )
+    }
+
+    /// The curated palette themes added in M5.5b (nord, tokyo-night-night, rose-pine,
+    /// solarized-dark), derived from the bench palettes.
+    fn curated(id: &str) -> Option<Theme> {
+        let data = crate::themes_data::CURATED
+            .iter()
+            .find(|entry| entry.id == id)?;
+        Some(crate::palette::theme_from_palette(
+            data.id,
+            data.attribution,
+            data.bg,
+            data.fg,
+            &data.ansi,
+        ))
+    }
+
+    /// The six curated built-in ids, in the order the theme picker lists them.
+    pub const CURATED_IDS: [&'static str; 6] = [
+        "catppuccin-mocha",
+        "gruvbox-dark",
+        "nord",
+        "tokyo-night-night",
+        "rose-pine",
+        "solarized-dark",
+    ];
+
+    /// Every built-in theme: the six curated ports, then `terminal` and `mono`.
+    pub fn all() -> Vec<Theme> {
+        let mut themes: Vec<Theme> = Self::CURATED_IDS
+            .iter()
+            .filter_map(|id| Theme::builtin(id))
+            .collect();
+        themes.push(Self::terminal());
+        themes.push(Self::mono());
+        themes
     }
 
     /// `terminal`: the terminal's own palette (every role resets).

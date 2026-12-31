@@ -1,25 +1,29 @@
-//! Drawing the workspace onto a ratatui `Frame` (§21.1–§21.9): bars, the pane grid with borders
-//! and focus glyph, micro-pane dock, and the overlays (find modal, jobs sheet, prompt).
+//! Drawing the workspace onto a ratatui `Frame` (§21.1–§21.9, §21.16–§21.18): bars with the view
+//! strip, the pane grid, the dock (micro panes, metric widgets, floating panes), the scrim
+//! compositor pass, and the overlays (find modal, jobs sheet, glyphs test, prompt).
 
 use ratatui::Frame;
+use ratatui::buffer::Buffer;
 use ratatui::layout::Rect;
 use ratatui::style::{Modifier, Style};
 use ratatui::text::{Line, Span};
 use ratatui::widgets::{Block, Borders, Clear, Paragraph};
 
 use crate::app::App;
+use crate::depth::{Layer, scrim_colors};
 use crate::find::Section;
 use crate::glyphs::{BorderToken, GlyphProfile, fold_ascii};
 use crate::jobs::sheet_lines;
 use crate::layout::{PaneId, PaneKind};
-use crate::theme::Role;
+use crate::theme::{ColorDepth, Role};
+use crate::views::ViewId;
 
 impl App {
     /// Paint one frame.
     pub fn draw(&mut self, frame: &mut Frame) {
         self.area = frame.area();
         let area = frame.area();
-        let profile = GlyphProfile::from_ascii(self.theme.ascii_glyphs);
+        let profile = self.glyph_profile();
         let bars = self.bars_view();
         let style_text = Style::default().fg(self.theme.color(Role::Text, self.depth));
         let style_muted = Style::default().fg(self.theme.color(Role::Muted, self.depth));
@@ -27,14 +31,37 @@ impl App {
         let style_border = Style::default().fg(self.theme.color(Role::Border, self.depth));
         let style_focus = Style::default().fg(self.theme.color(Role::BorderFocus, self.depth));
         let style_warn = Style::default().fg(self.theme.color(Role::Warn, self.depth));
+        self.hits.clear();
 
-        // the bars
+        // the two bars (they are never covered and never scrimmed: C34)
         let mut top_rows = 0u16;
-        if let Some(top) = &bars.top
-            && area.height >= 12
-        {
-            let rect = Rect::new(area.x, area.y, area.width, 1);
-            frame.render_widget(Paragraph::new(top.as_str()).style(style_muted), rect);
+        if area.height >= 12 {
+            let strip_rect = Rect::new(area.x, area.y, area.width, 1);
+            let strip = self.strip.strip_text(profile);
+            let strip_width = strip.chars().count() as u16;
+            let spans = self.strip_spans_style(profile, style_text, style_muted);
+            frame.render_widget(Paragraph::new(Line::from(spans)), strip_rect);
+            // the rest of the top bar follows the strip
+            if let Some(top) = &bars.top
+                && area.width > strip_width + 1
+            {
+                let rest = Rect::new(
+                    area.x + strip_width + 1,
+                    area.y,
+                    area.width - strip_width - 1,
+                    1,
+                );
+                frame.render_widget(Paragraph::new(top.as_str()).style(style_muted), rest);
+            }
+            for (digit, start, width) in self.strip.tab_spans(profile) {
+                self.hits.push(
+                    Rect::new(area.x + start, area.y, width, 1),
+                    Layer::Bars,
+                    0,
+                    format!("view:{digit}"),
+                );
+            }
+            self.hits.push(strip_rect, Layer::Bars, 0, "bar:top");
             top_rows = 1;
         }
         let bottom_rows = 1u16.min(area.height);
@@ -48,6 +75,7 @@ impl App {
             Paragraph::new(bars.bottom.as_str()).style(style_text),
             bottom_rect,
         );
+        self.hits.push(bottom_rect, Layer::Bars, 0, "bar:bottom");
         let grid = Rect::new(
             area.x,
             area.y + top_rows,
@@ -55,7 +83,197 @@ impl App {
             area.height.saturating_sub(top_rows + bottom_rows),
         );
 
-        // the pane grid
+        // the active view: `work` is the pane grid; the other views draw their own body
+        if self.strip.active == ViewId::Work {
+            self.draw_grid(
+                frame,
+                grid,
+                profile,
+                style_text,
+                style_muted,
+                style_accent,
+                style_border,
+                style_focus,
+                style_warn,
+            );
+        } else {
+            self.draw_view_body(frame, grid, profile, style_text, style_border);
+        }
+
+        // self-contained dock widgets (micro panes, metric widgets); they sit in the `dock` layer
+        self.draw_micro_dock(frame, grid, profile, style_border, style_muted);
+        self.draw_metric_dock(frame, grid, profile, style_border, style_muted);
+
+        // the depth compositor pass: job scrim, dock scrim, then the floats, then a modal scrim
+        let theme_bg = self.theme.hex(Role::Bg).unwrap_or("#000000").to_string();
+        let buf = frame.buffer_mut();
+        let exclude: Vec<Rect> = self.unscrimmed_pane_rects(grid);
+        if self.job_scrim_active(self.now) {
+            scrim_region(
+                buf,
+                grid,
+                &theme_bg,
+                self.job_alpha(),
+                self.depth,
+                &exclude,
+                &self.theme,
+            );
+        }
+        let dock_floats = self
+            .depth_state
+            .floats
+            .iter()
+            .any(|float| float.layer == Layer::Dock);
+        if dock_floats {
+            let bars_hidden = Vec::new();
+            scrim_region(
+                buf,
+                grid,
+                &theme_bg,
+                Layer::Dock.scrim_alpha().unwrap_or(0.35),
+                self.depth,
+                &bars_hidden,
+                &self.theme,
+            );
+        }
+        // the dock floats, lowest z first
+        for (id, rect) in self.depth_state.layout_layer(Layer::Dock, grid) {
+            let (title, body, layer, z) =
+                match self.depth_state.floats.iter().find(|float| float.id == id) {
+                    Some(float) => (
+                        float.title.clone(),
+                        float.body.clone(),
+                        float.layer,
+                        float.z,
+                    ),
+                    None => continue,
+                };
+            let title = if profile == GlyphProfile::Ascii {
+                fold_ascii(&title)
+            } else {
+                title
+            };
+            let block = Block::default()
+                .borders(Borders::ALL)
+                .border_set(BorderToken::Notify.set(profile))
+                .border_style(style_border)
+                .title(Span::styled(format!(" {title} "), style_accent));
+            let inner = block.inner(rect);
+            frame.render_widget(Clear, rect);
+            frame.render_widget(block, rect);
+            let lines: Vec<String> = body
+                .iter()
+                .take(usize::from(inner.height))
+                .map(|line| {
+                    if profile == GlyphProfile::Ascii {
+                        fold_ascii(line)
+                    } else {
+                        line.clone()
+                    }
+                })
+                .collect();
+            frame.render_widget(Paragraph::new(lines.join("\n")), inner);
+            self.hits.push(rect, layer, z, format!("float:{id}"));
+        }
+
+        // a modal layer scrims everything below at 0.55, then paints itself
+        let modal_open = self.find.open || self.sheet_open || self.glyph_test.is_some();
+        if modal_open {
+            let none: Vec<Rect> = Vec::new();
+            let buf = frame.buffer_mut();
+            scrim_region(
+                buf,
+                grid,
+                &theme_bg,
+                Layer::Modal.scrim_alpha().unwrap_or(0.55),
+                self.depth,
+                &none,
+                &self.theme,
+            );
+        }
+        if self.find.open {
+            self.draw_find(
+                frame,
+                area,
+                style_text,
+                style_muted,
+                style_accent,
+                style_border,
+            );
+        }
+        if self.sheet_open {
+            let width = area.width.saturating_sub(8).clamp(20, 100);
+            let height = (self.jobs.len() as u16 + 3)
+                .max(5)
+                .min(area.height.saturating_sub(2));
+            let rect = centered(area, width, height);
+            let block = Block::default()
+                .borders(Borders::ALL)
+                .border_set(BorderToken::Modal.set(profile))
+                .border_style(style_focus)
+                .title(" jobs ");
+            let inner = block.inner(rect);
+            frame.render_widget(Clear, rect);
+            frame.render_widget(block, rect);
+            let lines: Vec<Line> = sheet_lines(&self.jobs)
+                .into_iter()
+                .map(|line| {
+                    let line = if profile == GlyphProfile::Ascii {
+                        fold_ascii(&line)
+                    } else {
+                        line
+                    };
+                    Line::from(Span::styled(line, style_text))
+                })
+                .collect();
+            frame.render_widget(Paragraph::new(lines), inner);
+            self.hits.push(rect, Layer::Modal, 0, "modal:jobs");
+        }
+        if let Some(test) = &self.glyph_test {
+            let width = 60.min(area.width.saturating_sub(2)).max(24);
+            let height = (test.rows.len() as u16 + 5).min(area.height.saturating_sub(2));
+            let rect = centered(area, width, height);
+            let block = Block::default()
+                .borders(Borders::ALL)
+                .border_set(BorderToken::Modal.set(profile))
+                .border_style(style_focus)
+                .title(format!(" glyphs test · {} ", test.proposed.name()));
+            let inner = block.inner(rect);
+            frame.render_widget(Clear, rect);
+            frame.render_widget(block, rect);
+            let mut lines: Vec<Line> = Vec::new();
+            for row in test
+                .rows
+                .iter()
+                .take(usize::from(inner.height).saturating_sub(2))
+            {
+                lines.push(Line::from(Span::styled(
+                    format!(
+                        "{:<10} {}    (ascii: {})",
+                        row.meaning, row.glyph, row.ascii
+                    ),
+                    style_text,
+                )));
+            }
+            lines.push(Line::from(Span::styled(test.question(), style_muted)));
+            frame.render_widget(Paragraph::new(lines), inner);
+            self.hits.push(rect, Layer::Modal, 0, "modal:glyphs");
+        }
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn draw_grid(
+        &mut self,
+        frame: &mut Frame,
+        grid: Rect,
+        profile: GlyphProfile,
+        style_text: Style,
+        style_muted: Style,
+        style_accent: Style,
+        style_border: Style,
+        style_focus: Style,
+        style_warn: Style,
+    ) {
         for (id, rect) in self.workspace.rects(grid) {
             let focused = id == self.workspace.focus();
             let pane = self.workspace.pane(id);
@@ -90,14 +308,12 @@ impl App {
                     if let Some(counter) = self.prompt.counter() {
                         lines.push(Line::from(Span::styled(counter, style_muted)));
                     }
-                    let typed_len = self.prompt.input.chars().count();
                     let ghost: String = self.prompt.ghost.clone().unwrap_or_default();
                     let typed: String = self.prompt.input.clone();
                     lines.push(Line::from(vec![
                         Span::styled(format!("{} {typed}", profile.input()), style_text),
                         Span::styled(ghost, style_muted.add_modifier(Modifier::DIM)),
                     ]));
-                    let _ = typed_len;
                     for row in self.prompt.popup_rows() {
                         lines.push(Line::from(Span::styled(row, style_muted)));
                     }
@@ -110,7 +326,7 @@ impl App {
                         body.iter()
                             .take(usize::from(inner.height))
                             .cloned()
-                            .map(|line| Line::from(Span::raw(line)))
+                            .map(|line| Line::from(Span::styled(line, style_text)))
                             .collect()
                     })
                     .unwrap_or_default(),
@@ -120,9 +336,54 @@ impl App {
                 let lock_rect = Rect::new(inner.x, inner.y, inner.width.min(6), 1);
                 frame.render_widget(Paragraph::new("LOCK").style(style_warn), lock_rect);
             }
+            self.hits.push(rect, Layer::Grid, 0, format!("pane:{id}"));
+            self.hits
+                .push(rect, Layer::Grid, 1, format!("pane-area:{id}"));
         }
+    }
 
-        // the micro-pane dock (bottom-right of the grid, at most three)
+    fn draw_view_body(
+        &mut self,
+        frame: &mut Frame,
+        grid: Rect,
+        profile: GlyphProfile,
+        style_text: Style,
+        style_border: Style,
+    ) {
+        let view = self.strip.active;
+        let block = Block::default()
+            .borders(Borders::ALL)
+            .border_set(BorderToken::Widget.set(profile))
+            .border_style(style_border)
+            .title(format!(" {view} ", view = view.name()));
+        let inner = block.inner(grid);
+        frame.render_widget(block, grid);
+        let body = self.view_bodies.get(&view).cloned().unwrap_or_default();
+        let lines: Vec<Line> = body
+            .iter()
+            .take(usize::from(inner.height))
+            .map(|line| {
+                let line = if profile == GlyphProfile::Ascii {
+                    fold_ascii(line)
+                } else {
+                    line.clone()
+                };
+                Line::from(Span::styled(line, style_text))
+            })
+            .collect();
+        frame.render_widget(Paragraph::new(lines), inner);
+        self.hits
+            .push(grid, Layer::Grid, 0, format!("view:{}", view.name()));
+    }
+
+    fn draw_micro_dock(
+        &mut self,
+        frame: &mut Frame,
+        grid: Rect,
+        profile: GlyphProfile,
+        style_border: Style,
+        style_muted: Style,
+    ) {
         let mut dock_bottom = grid.y + grid.height;
         for pane in self.micro.panes.iter().rev().take(3) {
             let width = (grid.width * 2 / 5).max(24).min(grid.width);
@@ -164,88 +425,112 @@ impl App {
             frame.render_widget(Paragraph::new(body_text.as_str()), inner);
             dock_bottom = rect.y;
         }
+    }
 
-        // the metric widget dock (§21.14): right edge, 20 columns, or a full-width strip when
-        // the grid is narrow (<= 100 cols)
-        if !self.metrics.widgets.is_empty() {
-            let ascii = self.theme.ascii_glyphs;
-            let dock_width = if grid.width <= 100 {
-                grid.width
-            } else {
-                20.min(grid.width)
-            };
-            let mut dock_bottom = grid.y + grid.height;
-            for widget in self.metrics.widgets.iter().rev() {
-                let body = widget.lines(usize::from(dock_width), profile);
-                let height = (body.len() as u16 + 2).min(dock_bottom.saturating_sub(grid.y));
-                if height < 3 {
-                    break;
-                }
-                let rect = Rect::new(
-                    grid.x + grid.width - dock_width,
-                    dock_bottom - height,
-                    dock_width,
-                    height,
-                );
-                let block = Block::default()
-                    .borders(Borders::ALL)
-                    .border_set(BorderToken::Notify.set(profile))
-                    .border_style(style_border)
-                    .title(Span::styled(widget.header_for(profile), style_muted));
-                let inner = block.inner(rect);
-                frame.render_widget(Clear, rect);
-                frame.render_widget(block, rect);
-                let lines: Vec<Line> = body
-                    .iter()
-                    .take(usize::from(inner.height))
-                    .map(|line| Line::from(Span::styled(line.clone(), style_muted)))
-                    .collect();
-                frame.render_widget(Paragraph::new(lines), inner);
-                let _ = ascii;
-                dock_bottom = rect.y;
+    fn draw_metric_dock(
+        &mut self,
+        frame: &mut Frame,
+        grid: Rect,
+        profile: GlyphProfile,
+        style_border: Style,
+        style_muted: Style,
+    ) {
+        if self.metrics.widgets.is_empty() {
+            return;
+        }
+        let dock_width = if grid.width <= 100 {
+            grid.width
+        } else {
+            20.min(grid.width)
+        };
+        let mut dock_bottom = grid.y + grid.height;
+        for widget in self.metrics.widgets.iter().rev() {
+            let body = widget.lines(usize::from(dock_width), profile);
+            let height = (body.len() as u16 + 2).min(dock_bottom.saturating_sub(grid.y));
+            if height < 3 {
+                break;
             }
-        }
-
-        // overlays
-        if self.find.open {
-            self.draw_find(
-                frame,
-                area,
-                style_text,
-                style_muted,
-                style_accent,
-                style_border,
+            let rect = Rect::new(
+                grid.x + grid.width - dock_width,
+                dock_bottom - height,
+                dock_width,
+                height,
             );
-        }
-        if self.sheet_open {
-            let width = area.width.saturating_sub(8).clamp(20, 100);
-            let height = (self.jobs.len() as u16 + 3)
-                .max(5)
-                .min(area.height.saturating_sub(2));
-            let rect = centered(area, width, height);
             let block = Block::default()
                 .borders(Borders::ALL)
-                .border_set(BorderToken::Modal.set(profile))
-                .border_style(style_focus)
-                .title(" jobs ");
+                .border_set(BorderToken::Notify.set(profile))
+                .border_style(style_border)
+                .title(Span::styled(widget.header_for(profile), style_muted));
             let inner = block.inner(rect);
             frame.render_widget(Clear, rect);
             frame.render_widget(block, rect);
-            let lines: Vec<Line> = sheet_lines(&self.jobs)
-                .into_iter()
-                .map(|line| {
-                    let line = if GlyphProfile::from_ascii(self.theme.ascii_glyphs)
-                        == GlyphProfile::Ascii
-                    {
-                        fold_ascii(&line)
-                    } else {
-                        line
-                    };
-                    Line::from(Span::styled(line, style_text))
-                })
+            let lines: Vec<Line> = body
+                .iter()
+                .take(usize::from(inner.height))
+                .map(|line| Line::from(Span::styled(line.clone(), style_muted)))
                 .collect();
             frame.render_widget(Paragraph::new(lines), inner);
+            dock_bottom = rect.y;
         }
+    }
+
+    /// The pane rects a job scrim never dims: the prompt/echo pane and hosted panes (§21.16.3).
+    fn unscrimmed_pane_rects(&self, grid: Rect) -> Vec<Rect> {
+        let mut out = Vec::new();
+        for (id, rect) in self.workspace.rects(grid) {
+            if let Some(pane) = self.workspace.pane(id)
+                && matches!(pane.kind, PaneKind::Prompt | PaneKind::Host)
+            {
+                out.push(rect);
+            }
+        }
+        out
+    }
+
+    /// The style spans of the tab strip: fill, weight and a glyph mark the active tab, never
+    /// colour alone (§21.16.5).
+    fn strip_spans_style(
+        &self,
+        profile: GlyphProfile,
+        style_text: Style,
+        style_muted: Style,
+    ) -> Vec<Span<'static>> {
+        let inactive = match self.depth {
+            ColorDepth::TrueColor | ColorDepth::Ansi256 => {
+                let bg = self.theme.hex(Role::Bg).unwrap_or("#000000");
+                let hex = self.theme.hex(Role::Text).unwrap_or("#ffffff");
+                match crate::palette::blend_hex(hex, bg, 0.5).and_then(|out| {
+                    let (r, g, b) = crate::theme::hex_to_rgb(&out)?;
+                    Some((r, g, b))
+                }) {
+                    Some((r, g, b)) if self.depth == ColorDepth::TrueColor => {
+                        Style::default().fg(ratatui::style::Color::Rgb(r, g, b))
+                    }
+                    _ => style_text,
+                }
+            }
+            _ => style_text,
+        };
+        let active_style = Style::default()
+            .fg(self.theme.color(Role::Text, self.depth))
+            .bg(self.theme.color(Role::Selection, self.depth))
+            .add_modifier(Modifier::BOLD);
+        let mut spans: Vec<Span<'static>> = Vec::new();
+        for (index, tab) in self.strip.tabs(profile).iter().enumerate() {
+            if index > 0 {
+                spans.push(Span::styled("   ", style_muted));
+            }
+            let text = if tab.active {
+                format!("{} {} {}", tab.glyph, tab.digit, tab.label)
+            } else {
+                format!("{} {}", tab.digit, tab.label)
+            };
+            spans.push(Span::styled(
+                text,
+                if tab.active { active_style } else { inactive },
+            ));
+        }
+        spans
     }
 
     fn draw_find(
@@ -257,12 +542,13 @@ impl App {
         style_accent: Style,
         style_border: Style,
     ) {
+        let profile = self.glyph_profile();
         let width = (area.width * 4 / 5).max(40).min(area.width);
         let height = (area.height * 4 / 5).max(10).min(area.height);
         let rect = centered(area, width, height);
         let block = Block::default()
             .borders(Borders::ALL)
-            .border_set(BorderToken::Modal.set(GlyphProfile::from_ascii(self.theme.ascii_glyphs)))
+            .border_set(BorderToken::Modal.set(profile))
             .border_style(style_border)
             .title(" find ");
         let inner = block.inner(rect);
@@ -278,7 +564,7 @@ impl App {
         let col_width = inner.width / 4;
         for (index, section) in sections.iter().enumerate() {
             let x = inner.x + col_width * index as u16;
-            let rect = Rect::new(
+            let cell = Rect::new(
                 x,
                 inner.y + 2,
                 col_width.saturating_sub(1),
@@ -296,17 +582,15 @@ impl App {
             if let Some((_, section_rows)) = rows.iter().find(|(s, _)| s == section) {
                 for (row_index, row) in section_rows
                     .iter()
-                    .take(usize::from(rect.height).saturating_sub(1))
+                    .take(usize::from(cell.height).saturating_sub(1))
                     .enumerate()
                 {
                     let marker = if *section == self.find.active && row_index == self.find.cursor {
-                        GlyphProfile::from_ascii(self.theme.ascii_glyphs).select()
+                        profile.select()
                     } else {
                         " "
                     };
-                    let row_text = if GlyphProfile::from_ascii(self.theme.ascii_glyphs)
-                        == GlyphProfile::Ascii
-                    {
+                    let row_text = if profile == GlyphProfile::Ascii {
                         fold_ascii(&format!("{marker} {} {}", row.title, row.detail))
                     } else {
                         format!("{marker} {} {}", row.title, row.detail)
@@ -321,16 +605,15 @@ impl App {
                     )));
                 }
             }
-            frame.render_widget(Paragraph::new(lines), rect);
+            frame.render_widget(Paragraph::new(lines), cell);
         }
-        // the query line, the dot prefix and the footer
         let query_line = format!("> {}   {}", self.find.query, self.find.prefix());
         frame.render_widget(
             Paragraph::new(query_line).style(style_text),
             Rect::new(inner.x, inner.y, inner.width, 1),
         );
         let footer = self.find.footer();
-        let footer = if GlyphProfile::from_ascii(self.theme.ascii_glyphs) == GlyphProfile::Ascii {
+        let footer = if profile == GlyphProfile::Ascii {
             fold_ascii(&footer)
         } else {
             footer
@@ -344,6 +627,55 @@ impl App {
                 1,
             ),
         );
+    }
+}
+
+/// Blend every cell of `rect` toward `theme_bg` by `alpha`, skipping `exclude`. In 16-colour and
+/// monochrome depth the scrim is the theme-declared dim set instead of arithmetic on the user's
+/// palette slots (§21.16.2).
+fn scrim_region(
+    buf: &mut Buffer,
+    rect: Rect,
+    theme_bg: &str,
+    alpha: f32,
+    depth: ColorDepth,
+    exclude: &[Rect],
+    theme: &crate::theme::Theme,
+) {
+    let area = buf.area;
+    for y in rect.y..rect.y + rect.height {
+        for x in rect.x..rect.x + rect.width {
+            if exclude.iter().any(|hole| {
+                x >= hole.x && y >= hole.y && x < hole.x + hole.width && y < hole.y + hole.height
+            }) {
+                continue;
+            }
+            if x >= area.x + area.width || y >= area.y + area.height {
+                continue;
+            }
+            let Some(cell) = buf.cell_mut(ratatui::layout::Position::new(x, y)) else {
+                continue;
+            };
+            match depth {
+                ColorDepth::TrueColor | ColorDepth::Ansi256 => {
+                    let (fg, bg) = scrim_colors(cell.fg, cell.bg, theme_bg, alpha, depth);
+                    cell.fg = fg;
+                    cell.bg = bg;
+                }
+                ColorDepth::Ansi16 | ColorDepth::Mono => {
+                    // the dim set: body text drops to `muted`, borders to `bg`; no palette arithmetic
+                    let text = theme.color(Role::Text, depth);
+                    let muted = theme.color(Role::Muted, depth);
+                    let border = theme.color(Role::Border, depth);
+                    let bg = theme.color(Role::Bg, depth);
+                    if cell.fg == text {
+                        cell.fg = muted;
+                    } else if cell.fg == border {
+                        cell.fg = bg;
+                    }
+                }
+            }
+        }
     }
 }
 

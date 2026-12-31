@@ -68,6 +68,12 @@ pub enum Action {
     Quit,
     SplitHorizontal,
     SplitVertical,
+    /// `Alt+1…9`: switch to the view tab printed with that digit (§21.16.5).
+    ViewDigit(u8),
+    /// `Ctrl+Shift+Tab`: next view.
+    ViewNext,
+    /// `Ctrl+Shift+BackTab`: previous view.
+    ViewPrev,
 }
 
 /// What a key resolves to.
@@ -294,6 +300,15 @@ fn is_key(key: Key, code: Code, mods: Mods) -> bool {
 /// The reserved global set of the default (`codex`) map (§21.3 table).
 fn global_action(key: Key) -> Option<Action> {
     let mods = key.mods;
+    // `Alt+1…9` selects a view tab (§21.16.5)
+    if let Code::Char(ch) = key.code
+        && mods.alt
+        && !mods.ctrl
+        && !mods.shift
+        && ch.is_ascii_digit()
+    {
+        return Some(Action::ViewDigit(ch as u8 - b'0'));
+    }
     match (key.code, mods.ctrl, mods.alt, mods.shift) {
         (Code::Char('g'), true, false, false) => Some(Action::LockToggle),
         (Code::Char('f'), true, false, false) => Some(Action::Find),
@@ -325,6 +340,8 @@ fn global_action(key: Key) -> Option<Action> {
         (Code::Down, true, false, true) => Some(Action::ResizeDir(Direction::Down)),
         (Code::Esc, false, false, false) => Some(Action::CloseOrPrompt),
         (Code::Char('?'), false, false, false) => Some(Action::Help),
+        (Code::Tab, true, false, true) => Some(Action::ViewNext),
+        (Code::BackTab, true, false, true) => Some(Action::ViewPrev),
         _ => None,
     }
 }

@@ -29,6 +29,7 @@ mod daemon_cmd;
 mod dev_cmd;
 mod elevated_cmd;
 mod fn_cmd;
+mod fonts_cmd;
 mod get;
 mod index_cmd;
 mod intent_cmd;
@@ -47,6 +48,7 @@ mod segment;
 mod service_cmd;
 mod session_cmd;
 mod slot_cmd;
+mod theme_cmd;
 mod toolchain_cmd;
 mod tree;
 mod tui_cmd;
@@ -120,6 +122,12 @@ fn main() -> ExitCode {
         }
         Command::Type { arg, json } => type_cmd::run(&arg, json),
         Command::Pkg { command } => pkg_cmd::run(command),
+        Command::Theme { command } => {
+            return ExitCode::from(u8::try_from(theme_cmd::run(&command)).unwrap_or(1));
+        }
+        Command::Fonts { command } => {
+            return ExitCode::from(u8::try_from(fonts_cmd::run(&command)).unwrap_or(1));
+        }
         Command::Session { command } => {
             return ExitCode::from(u8::try_from(session_cmd::run(&command)).unwrap_or(1));
         }
@@ -132,11 +140,24 @@ fn main() -> ExitCode {
             preset,
             widgets,
             ascii,
+            view,
+            glyph_tier,
+            glyphs_test,
         } => {
             return ExitCode::from(
-                u8::try_from(tui_cmd::run(
-                    triggers, keys, theme_lint, snapshot, theme, preset, widgets, ascii,
-                ))
+                u8::try_from(tui_cmd::run(tui_cmd::TuiOptions {
+                    triggers,
+                    keys,
+                    theme_lint,
+                    snapshot,
+                    theme,
+                    preset,
+                    widgets,
+                    ascii,
+                    view,
+                    glyph_tier,
+                    glyphs_test,
+                }))
                 .unwrap_or(1),
             );
         }

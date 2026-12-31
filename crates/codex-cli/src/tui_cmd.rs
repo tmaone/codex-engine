@@ -11,18 +11,37 @@ use codex_tui::micro::{BUILTINS, CARRIED_RULES};
 use codex_tui::render_to_text;
 use codex_tui::theme::ColorDepth;
 
+/// The `codex tui` options (headless modes and the interactive defaults).
+#[derive(Debug, Default)]
+pub(crate) struct TuiOptions {
+    pub triggers: bool,
+    pub keys: bool,
+    pub theme_lint: bool,
+    pub snapshot: Option<String>,
+    pub theme: Option<String>,
+    pub preset: Option<String>,
+    pub widgets: Option<String>,
+    pub ascii: bool,
+    pub view: Option<String>,
+    pub glyph_tier: Option<String>,
+    pub glyphs_test: bool,
+}
+
 /// Run `codex tui`.
-#[allow(clippy::too_many_arguments)]
-pub(crate) fn run(
-    triggers: bool,
-    keys: bool,
-    theme_lint: bool,
-    snapshot: Option<String>,
-    theme: Option<String>,
-    preset: Option<String>,
-    widgets: Option<String>,
-    ascii: bool,
-) -> i32 {
+pub(crate) fn run(options: TuiOptions) -> i32 {
+    let TuiOptions {
+        triggers,
+        keys,
+        theme_lint,
+        snapshot,
+        theme,
+        preset,
+        widgets,
+        ascii,
+        view,
+        glyph_tier,
+        glyphs_test,
+    } = options;
     if triggers {
         for rule in &BUILTINS {
             println!(
@@ -64,17 +83,18 @@ pub(crate) fn run(
     }
     if theme_lint {
         let mut failed = false;
-        for name in ["catppuccin-mocha", "gruvbox-dark"] {
-            let Some(theme) = codex_tui::Theme::builtin(name) else {
+        for theme in codex_tui::theme::Themes::all() {
+            if theme.is_passthrough() {
+                println!("{}: passthrough", theme.name);
                 continue;
-            };
+            }
             let findings = theme.lint();
             if findings.is_empty() {
-                println!("{name}: AA ok");
+                println!("{}: AA ok", theme.name);
             } else {
                 failed = true;
                 for finding in findings {
-                    println!("{name}: {finding}");
+                    println!("{}: {finding}", theme.name);
                 }
             }
         }
@@ -85,12 +105,36 @@ pub(crate) fn run(
         let mut app = build_app(theme.as_deref(), preset.as_deref());
         if ascii {
             app.theme = app.theme.with_ascii_glyphs();
-            app.set_value("state", "* idle");
-        } else {
-            app.set_value("state", "● idle");
         }
         app.set_value("dir", "/Users/mds/codex-engine");
         app.set_value("clock", "--:--");
+        if let Some(tier) = glyph_tier.as_deref() {
+            match codex_tui::glyph_tier::GlyphTier::parse(tier) {
+                Some(tier) => app.set_glyph_tier(tier),
+                None => {
+                    eprintln!("codex tui: unknown glyph tier `{tier}` (nerd, unicode, ascii)");
+                    return 2;
+                }
+            }
+        }
+        if let Some(view_name) = view.as_deref() {
+            match codex_tui::views::ViewId::parse(view_name) {
+                Some(view) => app.switch_view(view),
+                None => {
+                    eprintln!(
+                        "codex tui: unknown view `{view_name}` (work, sessions, jobs, metrics, planes)"
+                    );
+                    return 2;
+                }
+            }
+        }
+        if glyphs_test && let Err(error) = app.run_command(":glyphs test") {
+            eprintln!("codex tui: {error}");
+            return 1;
+        }
+        // the state value uses the focus glyph of the tier actually in effect
+        let idle = app.glyph_profile().focus();
+        app.set_value("state", format!("{idle} idle"));
         if let Some(list) = widgets.as_deref() {
             for name in list
                 .split(',')

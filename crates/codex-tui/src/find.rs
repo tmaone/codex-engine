@@ -181,6 +181,19 @@ impl FindModal {
                 }
                 let score = if needle.is_empty() {
                     0
+                } else if section == Section::Sessions {
+                    // sessions are a text search over the card haystack (every term must be a
+                    // substring, §22.7) — never a fuzzy match across a random session id
+                    let hay = item.haystack.to_lowercase();
+                    let terms: Vec<&str> = hay_terms(&self.query);
+                    if terms.is_empty() || !terms.iter().all(|term| hay.contains(term)) {
+                        continue;
+                    }
+                    if item.title.to_lowercase().contains(&needle) {
+                        1_000
+                    } else {
+                        500
+                    }
                 } else {
                     let mut hay: Vec<char> = Vec::new();
                     let mut ndl: Vec<char> = Vec::new();
@@ -350,4 +363,9 @@ impl Row {
     pub fn drop_text(&self) -> String {
         self.dot.clone()
     }
+}
+
+/// The whitespace-separated query terms, lower-cased (the session-section text search).
+fn hay_terms(query: &str) -> Vec<&str> {
+    query.split_whitespace().collect()
 }

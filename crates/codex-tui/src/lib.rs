@@ -11,7 +11,10 @@
 
 pub mod app;
 pub mod bars;
+pub mod depth;
 pub mod find;
+pub mod fonts;
+pub mod glyph_tier;
 pub mod glyphs;
 pub mod hist;
 pub mod interactive;
@@ -20,15 +23,22 @@ pub mod keys;
 pub mod layout;
 pub mod metrics;
 pub mod micro;
+pub mod mouse;
+pub mod palette;
 pub mod prompt;
 pub mod pty;
 pub mod render;
 pub mod session;
 pub mod theme;
+pub mod themes_data;
+pub mod views;
 
 pub use app::{App, Effect, Motion};
 pub use bars::{BarsView, SegmentDef, WidthClass, compose, default_segments};
+pub use depth::{Depth, Float, Gradient, GradientDir, JOB_ALPHA, Layer, scrim_colors};
 pub use find::{FindItem, FindModal, Section, StagedEdit};
+pub use fonts::{FontFamily, FontInstaller, InstallPlan, StubInstaller, TerminalKind, font_set};
+pub use glyph_tier::{GlyphTest, GlyphTier, Noun, ProbeRow, probe_table};
 pub use glyphs::{BorderFamily, BorderToken, GlyphProfile};
 pub use hist::HistRing;
 pub use jobs::{JobRow, job_rows, sheet_lines};
@@ -36,9 +46,13 @@ pub use keys::{Action, Code, Key, Keymap, Mods, Preset, Resolution};
 pub use layout::{Direction, Node, Pane, PaneId, PaneKind, SplitDir, Tabs, Workspace};
 pub use metrics::{MetricKind, MetricSet, MetricView, MetricWidget, Sample, Sampler, SysSampler};
 pub use micro::{BUILTINS, CARRIED_RULES, Engine, Facts, MicroPane, Trigger};
+pub use mouse::{
+    ClickTracker, Hit, HitList, MOUSE_DISABLE, MOUSE_ENABLE, MouseEvent, MouseKind, MouseMode,
+};
 pub use prompt::{Candidate, Prompt, PromptOutcome};
 pub use pty::{PtySession, Screen, handover_reason};
 pub use theme::{ColorDepth, Glyphs, Role, Theme, Themes};
+pub use views::{Tab, ViewId, ViewStrip};
 
 /// Render an [`App`] to a `TestBackend` of `width`×`height` and return the screen text as lines
 /// (trailing spaces trimmed). Used by the acceptance tests and `codex tui --snapshot`.
