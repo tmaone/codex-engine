@@ -60,3 +60,7 @@ unattended command must not trigger; the rows give the operator the argv instead
 `_`, else the variable name); a name whose program is unrelated stays unprobeable with a reason.
 `pkg.search` manager rows come from the first manager on PATH (not every manager). The
 `tui_wiring_a` PTY test flaked under full-suite load and passes alone and on re-run.
+
+**Sign-off (2026-12-31).** Verified by the researcher: fmt clean, clippy `-D warnings` clean,
+`cargo test --workspace --no-fail-fast` **1245 passed / 0 failed** (1240 + 5 net), exit doc rows
+1–6 PASS. Commit `8c02dbf`. Closed; next is ORD-182 (M3.5 part 1 — the model domain, CPU half).

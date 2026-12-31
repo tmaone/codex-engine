@@ -61,18 +61,18 @@ The per-order status lives in `dispatch/INDEX.md`; the per-milestone acceptance 
 ## 5. Measured numbers
 
 <!-- scorecard:begin -->
-*Refreshed by `python3 tools/docs/scorecard.py` on 2026-12-31 — HEAD `783f0d4 feat(convergence-d): eval --grant gates intent.run through the write gate, get(cell) graph-read builtin, graph-backed TUI slot UI (ghost Enter-never, popup with counter/evidence, navigation keys), opt-in net.addr.public probe cached with provenance (T184)` (2026-12-31, tree dirty).*
+*Refreshed by `python3 tools/docs/scorecard.py` on 2026-12-31 — HEAD `8c02dbf feat(convergence-e): dev.files against the graph root (+path forms, types view), dev.lsp.installed rows, devenv baseline --plan (report-only D328), pkg.search manager rows cached, providers @resolved, env --help doc probe, bin.<cmd>.env cards (T185)` (2026-12-31, tree dirty).*
 
 | measure | value |
 |---|---|
 | specification | v3.14 — consolidated from v3.14, SR-11–SR-16 and the Q triage D317–D325 — the §7.2, §17.3, §24.1 and §24.5 repairs |
 | chapters · section chunks | 37 · 507 |
-| records | 903 (dec 323, nfr 93, q 118, req 353, sr 16) |
+| records | 904 (dec 324, nfr 93, q 118, req 353, sr 16) |
 | open records | 97 decisions · ? questions (tracked, mostly forward-looking) |
 | crates | 26 (codex-cli, codex-contract, codex-cron, codex-dev, codex-elevated, codex-formats, codex-fuzz, codex-graph, codex-ground, codex-index, codex-intent, codex-jobs, codex-journal, codex-lang, codex-mcp, codex-models, codex-net, codex-netnode, codex-pkg, codex-proto, codex-redact, codex-secrets, codex-slots, codex-toolchain, codex-tui, codex-write) |
-| Rust lines (crates/) | 181,364 |
-| test functions | 1240 `#[test]`/`#[tokio::test]` attributes, 0 ignored (last verified full run: see the newest RESULTS sign-off) |
-| orders | 94 delivered (RESULT present) · 5 open (179, 182, 183, 184, 185) |
+| Rust lines (crates/) | 182,590 |
+| test functions | 1245 `#[test]`/`#[tokio::test]` attributes, 0 ignored (last verified full run: see the newest RESULTS sign-off) |
+| orders | 95 delivered (RESULT present) · 4 open (179, 183, 184, 185) |
 | carried items | 51 bullets across 14 results docs (the deferred ledger) |
 <!-- scorecard:end -->
 
@@ -93,7 +93,7 @@ The families, with where they are being closed:
 | man `.TP`/`.IP` macros, apt/dnf/pacman actually invoked, completions parsed | open — order after M3.5 |
 | Linux Secret Service keyring, SOPS export interop, `daemon upgrade --system` | open — order after M3.5 |
 | `intent.*` builtins in `codex-lang`, ghost/popup in the TUI, `net.addr.public`, `intent.<id>` facets | **done** — ORD-180 `783f0d4` |
-| `dev.files` root, `dev.lsp.installed`, `os_dev_baseline`, `pkg.search.<term>`, `@resolved` providers, env-card probing, `bin.<cmd>.env` cells | **ORD-181** (convergence E) |
+| `dev.files` root, `dev.lsp.installed`, `os_dev_baseline`, `pkg.search.<term>`, `@resolved` providers, env-card probing, `bin.<cmd>.env` cells | **done** — ORD-181 `8c02dbf` |
 | release packaging: Homebrew tap, Linux packaging, Linux cold-start leg on a local host | open — release gate |
 | CLI help accent amber → lavender | **done** (2026-12-31, brand pass) |
 
@@ -142,8 +142,8 @@ practice → close.
 | ORD-177 | TUI wiring A (live sessions, journal recording, session store, sampling loop) | **done** `2595026` |
 | ORD-178 | TUI wiring B (lazygit, pointer, gradients, nerd-font tier, location cursor, NFR) | **done** `26fee1d` — post-172 block closed |
 | ORD-180 | convergence D: `codex-lang` intent verbs + graph-read builtin, slot UI (ghost/popup, Enter-never), `net.addr.public` probe, `intent.<id>` facets | **done** `783f0d4` |
-| ORD-181 | convergence E: `dev.files` root, `dev.lsp.installed`, `os_dev_baseline`, `pkg.search.<term>`, `@resolved` providers, env-card probing, `bin.<cmd>.env` cells | running |
-| ORD-182 | M3.5 part 1 — the model domain, CPU half (roster, profiles, bindings, tuner, folder) | queued |
+| ORD-181 | convergence E: `dev.files` root, `dev.lsp.installed`, `os_dev_baseline`, `pkg.search.<term>`, `@resolved` providers, env-card probing, `bin.<cmd>.env` cells | **done** `8c02dbf` |
+| ORD-182 | M3.5 part 1 — the model domain, CPU half (roster, profiles, bindings, tuner, folder) | running |
 | ORD-183 | M9.1 part A — iroh relayed path + join across hosts, libp2p federation, roster gossip, node key, `node.<alias>` domains | queued |
 | ORD-184 | M9.1 part B — workspace shares + mirrors, live mounts, model serving + quotas, M9 exit + benches | queued |
 | ORD-185 | release packaging — version + CHANGELOG, Homebrew formula, Linux bundle, install.sh, release dry-run | queued |
