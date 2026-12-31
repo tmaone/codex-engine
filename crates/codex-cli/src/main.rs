@@ -506,7 +506,15 @@ fn main() -> ExitCode {
         }),
         Command::Dev { command } => dev_cmd::run_dev(command),
         Command::Container { command } => dev_cmd::run_container(command),
-        Command::Models { command } => models_cmd::run_models(command),
+        Command::Models { command } => {
+            let (result, code) = models_cmd::run_models_with_code(command);
+            if code == 0 {
+                result
+            } else {
+                let _ = finish(result);
+                return ExitCode::from(code);
+            }
+        }
     };
     finish(result)
 }

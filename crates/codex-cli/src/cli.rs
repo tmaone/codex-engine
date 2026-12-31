@@ -2068,6 +2068,31 @@ pub(crate) enum ModelsCommand {
         #[arg(long)]
         json: bool,
     },
+    /// Run a coding-gate task into a transcript (M3.5 part 2b): `codex models run stub --task T01`
+    Run {
+        /// The model id (`stub` / `stub-bad` in this build; anything else is E_MODEL_UNAVAILABLE)
+        id: String,
+        /// The task id from eval/coding/tasks.jsonl
+        #[arg(long)]
+        task: String,
+        /// Write the transcript JSONL to this file (else print it)
+        #[arg(long)]
+        transcript: Option<std::path::PathBuf>,
+        /// Print the outcome as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Score a model's coding-gate transcripts: the score record and the gate verdict
+    Gate {
+        /// The model id (`stub` / `stub-bad`, or a real id with --transcripts)
+        id: String,
+        /// Transcripts JSONL from a runner (required for a real model; the stub is generated)
+        #[arg(long)]
+        transcripts: Option<std::path::PathBuf>,
+        /// Print the score record as JSON
+        #[arg(long)]
+        json: bool,
+    },
     /// Serve a model on the op protocol (§30.17): `codex models serve <id>@<variant> [--class <c>]`
     /// records the served target and runs this node's daemon so peers with a `models.serve` grant
     /// can call `MODEL_CAPS`/`MODEL_INFER`/`MODEL_EMBED`/`MODEL_RERANK`

@@ -481,3 +481,19 @@ M5 **closed** (2026-12-30): `tests/M5-EXIT.md`; carried item: zsh/bash adapters 
   the kill; other waits raised to 60 s / 30 s / 20 s.
 - Records: D335; exit `tests/HARDENING-EXIT.md`; results `HARDENING-RESULTS.md`. Commit on `main`,
   not pushed (left to the researcher).
+
+## T193 M3.5 part 2b prep — the transcript runner, the pipeline, the grown task set (2026-12-31)
+
+- **Runner** — `codex models run <id> --task <t> [--transcript <file>] [--json]`
+  (`crates/codex-models/src/gate.rs`): composes the prompt (task, graph subset, allowed paths,
+  tool vocabulary), answers through the stub (`stub` / `stub-bad`), writes transcript JSONL;
+  a real model id → `E_MODEL_UNAVAILABLE`.
+- **Pipeline** — `codex models gate <id> [--transcripts <file>] [--json]`: runner → transcript →
+  `eval/coding/run.py` (Python scorer = oracle) → thresholds checked against `GATE.md` →
+  `state/eval/coding/<id>.json` + `state/eval/audit.jsonl`; exit 1 on gate fail.
+- **Task set 8 → 16** — facets (`@providers`, `@capabilities`), alignment, rollback chains,
+  confirm (`--yes`), path escape, two `from_graph` values; `patch` / `fault` in the task (one source
+  of truth for stub.py and the Rust runner); stub 1.00, stub-bad 0.6875 fail.
+- Records: D336; exit `tests/M3.5-EVAL-EXIT.md` § Part 2b prep; results
+  `M3.5-EVAL-RESULTS.md` § Part 2b prep. Commit on `main`, not pushed.
+- Carried: the first real measure (4B/35B weights, GPU lease); no generation path in the runner.

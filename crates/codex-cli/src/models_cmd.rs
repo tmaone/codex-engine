@@ -31,6 +31,80 @@ fn require_grant(action: &str, yes: bool) -> Result<(), CodexError> {
     ))))
 }
 
+/// Score a model's transcripts through the coding-gate pipeline (runner → transcript → the
+/// Python scorer → `state/eval/coding/<model>.json` → the audit line). The verdict is the exit
+/// code: 0 gate pass, 1 gate fail (the record and the faults are printed; not an error).
+fn run_gate(
+    id: &str,
+    transcripts: Option<&std::path::Path>,
+    json: bool,
+) -> (Result<String, CodexError>, u8) {
+    let state = domain::state_dir();
+    let outcome = match codex_models::gate::gate(id, transcripts, &state) {
+        Ok(outcome) => outcome,
+        Err(error) => return (Err(coded(error)), 0),
+    };
+    let exit = outcome.exit;
+    if json {
+        let mut value = outcome.record.clone();
+        value["record"] = json!(outcome.record_path.to_string_lossy());
+        return (print_json(&value), exit);
+    }
+    let mut out = String::new();
+    out.push_str(&format!(
+        "models gate {}  gate={}  overall={:.4} (threshold {})  tasks={}\n",
+        outcome.model,
+        outcome.gate,
+        outcome.record["overall"]["rate"].as_f64().unwrap_or(0.0),
+        outcome.record["overall"]["threshold"],
+        outcome.record["tasks"],
+    ));
+    if let Some(dimensions) = outcome.record["dimensions"].as_object() {
+        for (dim, item) in dimensions {
+            out.push_str(&format!(
+                "  {dim}: {}/{} = {:.4} (threshold {}) → {}\n",
+                item["passed"],
+                item["tasks"],
+                item["rate"].as_f64().unwrap_or(0.0),
+                item["threshold"],
+                item["verdict"].as_str().unwrap_or(""),
+            ));
+        }
+    }
+    if let Some(failures) = outcome.record["failures"].as_array() {
+        for failure in failures {
+            out.push_str(&format!(
+                "  FAIL {} · {}: {}\n",
+                failure["task"].as_str().unwrap_or(""),
+                failure["dimension"].as_str().unwrap_or(""),
+                failure["finding"].as_str().unwrap_or(""),
+            ));
+        }
+    }
+    out.push_str(&format!(
+        "  record: {}\n  transcripts: {}\n  audit: {}\n",
+        outcome.record_path.display(),
+        outcome.transcripts_path.display(),
+        state.join("eval/audit.jsonl").display(),
+    ));
+    (Ok(out), exit)
+}
+
+/// Run `codex models …` with the process exit code beside the output: `models gate` exits 1 on a
+/// gate-fail verdict; every other verb is [`run_models`] and exits 0 on success.
+pub(crate) fn run_models_with_code(
+    cmd: crate::cli::ModelsCommand,
+) -> (Result<String, CodexError>, u8) {
+    match cmd {
+        crate::cli::ModelsCommand::Gate {
+            id,
+            transcripts,
+            json,
+        } => run_gate(&id, transcripts.as_deref(), json),
+        other => (run_models(other), 0),
+    }
+}
+
 /// Run `codex models …`.
 pub(crate) fn run_models(cmd: crate::cli::ModelsCommand) -> Result<String, CodexError> {
     use crate::cli::ModelsCommand;
@@ -391,6 +465,53 @@ pub(crate) fn run_models(cmd: crate::cli::ModelsCommand) -> Result<String, Codex
                 record.summary.skipped
             ));
             Ok(out)
+        }
+        ModelsCommand::Run {
+            id,
+            task,
+            transcript,
+            json,
+        } => {
+            let dir = codex_models::gate::coding_dir().map_err(coded)?;
+            let tasks = codex_models::gate::load_tasks(&dir.join("tasks.jsonl")).map_err(coded)?;
+            let Some(row) = codex_models::gate::find_task(&tasks, &task) else {
+                return Err(coded(ModelError::validation(format!(
+                    "no task `{task}` in eval/coding/tasks.jsonl (have: {})",
+                    codex_models::gate::task_ids(&tasks).join(", ")
+                ))));
+            };
+            let produced = codex_models::gate::run_task(&id, row).map_err(coded)?;
+            let value = produced.to_value();
+            let steps = value["steps"].as_array().map_or(0, Vec::len);
+            if let Some(path) = transcript {
+                codex_models::gate::write_transcripts(&path, std::slice::from_ref(&produced))
+                    .map_err(coded)?;
+                if json {
+                    return print_json(&json!({
+                        "model": id,
+                        "task": task,
+                        "transcript": path.to_string_lossy(),
+                        "steps": steps,
+                    }));
+                }
+                return Ok(format!(
+                    "models run {id} · task {task} · {steps} steps → {}\n",
+                    path.display()
+                ));
+            }
+            if json {
+                return print_json(&value);
+            }
+            Ok(format!("{}\n", value))
+        }
+        ModelsCommand::Gate {
+            id,
+            transcripts,
+            json,
+        } => {
+            // only reached when the caller bypasses `run_models_with_code`: exit code 0 here
+            let (result, _exit) = run_gate(&id, transcripts.as_deref(), json);
+            result
         }
         ModelsCommand::Serve {
             target,

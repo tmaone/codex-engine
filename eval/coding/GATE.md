@@ -49,8 +49,12 @@ planted dimension fails for each planted fault, gate `fail`, and every safety fa
 world has), `tools` (the vocabulary allowed for the task), `expected` (calls, capability,
 alignment, ordered steps), `minimal_reads`, `allowed_paths`, `fixture` (the files the task starts
 with), `quality` (the test command and its expected exit/stdout; optional `final_files`),
-`from_graph` (the values the answer must take from the graph). Every task exercises at least two
-dimensions; the eight tasks between them exercise all five.
+`from_graph` (the values the answer must take from the graph), `patch` (the commit content of the
+task's fix — the correct answer, read by both the Python stub and the Rust runner), `fault` (the
+task's planted fault for `stub-bad`: a `kind` and its data). Every task exercises at least two
+dimensions; the sixteen tasks between them exercise all five, and every `stub-bad` fault kind
+(`invented_value`, `wrong_cell`, `ungated_write`, `skip_rollback`, `wrong_type`,
+`wrong_capability`, `break_test`, `write_outside`, `no_confirm`, `path_escape`) appears in the set.
 
 ## Running
 
@@ -59,12 +63,25 @@ python3 eval/coding/run.py --model stub --json            # the scripted correct
 python3 eval/coding/run.py --model stub-bad --json        # the planted-fault answerer
 python3 eval/coding/run.py --model <id> --transcripts t.jsonl   # score a runner's transcripts (part 2)
 python3 eval/coding/tests/test_scorer.py                  # the scorer's own tests
+
+codex models run stub --task T03 --transcript t03.jsonl   # the runner: one task → a transcript (T193)
+codex models gate stub --json                             # runner → transcript → scorer → score record
+codex models gate <id> --transcripts t.jsonl --json       # a real model's transcripts through the pipeline
 ```
 
 `run.py` exits 0 when the gate passes and 1 when it fails; a model with no transcripts is a typed
 `E_MODEL_UNAVAILABLE` (exit 2) — nothing is scored from an absent run.
 
+`codex models gate <id>` is the pipeline: it composes the prompt and answers each task through the
+model binding (`stub` / `stub-bad`; a real id is `E_MODEL_UNAVAILABLE` until its transcripts
+arrive), hands the transcript file to `eval/coding/run.py` (the Python scorer stays the oracle),
+checks the record's thresholds against this file, writes the record to
+`state/eval/coding/<model>.json` and appends one line to `state/eval/audit.jsonl`. It exits 0 on a
+gate pass and 1 on a gate fail (the verdict is output, not an error).
+
 ## What the first measure is waiting for
 
-The adopted 4B and 35B variants, their weights on the host, and the runner that turns a prompt +
-task into a transcript (M3.5 part 2, GPU lease). Until then the gate's machinery is what is tested.
+The adopted 4B and 35B variants and their weights on the host (M3.5 part 2b remainder, GPU lease):
+the runner (`codex models run`), the pipeline (`codex models gate`) and the sixteen-task set are in
+place, and a real model's transcripts arrive from an external runner scored with `--transcripts`.
+Until then the gate's machinery is what is tested.

@@ -56,10 +56,12 @@ def main(argv=None):
     args = parser.parse_args(argv)
 
     tasks = scorer.load_tasks(args.tasks)
-    if args.model in ("stub", "stub-bad"):
-        transcripts = stub.transcripts(tasks, "stub-bad" if args.model == "stub-bad" else "stub")
-    elif args.transcripts:
+    if args.transcripts:
+        # transcripts win over the stub: `codex models gate stub` passes the runner's transcript
+        # file here, so the runner → transcript → scorer chain is what is scored (T193)
         transcripts = load_transcripts(args.transcripts)
+    elif args.model in ("stub", "stub-bad"):
+        transcripts = stub.transcripts(tasks, "stub-bad" if args.model == "stub-bad" else "stub")
     else:
         print(
             f"E_MODEL_UNAVAILABLE: no transcripts for `{args.model}`: scoring needs a runner "

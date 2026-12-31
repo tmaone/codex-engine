@@ -21,6 +21,7 @@ pub mod bench;
 pub mod contract;
 pub mod dir;
 pub mod domain;
+pub mod gate;
 pub mod ort_embedder;
 pub mod runtime;
 pub mod tiny;

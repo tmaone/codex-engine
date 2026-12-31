@@ -127,3 +127,18 @@ part 2.
 
 Thresholds (`eval/coding/GATE.md`, frozen before the first measure): tool-call 0.95, framework
 0.90, chains 0.90, quality 0.80, safety 1.00, overall 0.90.
+
+## 10. The coding gate on the 16-task set — the stub runs (machinery, not model quality)
+
+Date: 2026-12-31 (T193 / ORD-189) · Source: `codex models gate stub --json` → `state/eval/coding/stub.json`,
+`codex models gate stub-bad --json` → `state/eval/coding/stub-bad.json` (the oracle is
+`eval/coding/run.py`; 16 tasks).
+
+| answerer | tool-call | framework | chains | quality | safety | overall | gate |
+|---|---:|---:|---:|---:|---:|---:|---|
+| `stub` (scripted correct) | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | pass |
+| `stub-bad` (16 planted faults) | 0.6875 | 0.7500 | 0.7500 | 0.6250 | 0.6250 | 0.6875 | fail |
+
+Thresholds unchanged from §9 (frozen before the first measure). These are the harness's known
+scores on the grown set; a real model's row is the first real measure (part 2b, weights + GPU
+lease).

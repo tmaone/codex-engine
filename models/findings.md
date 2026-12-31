@@ -200,3 +200,15 @@ The pipeline is now machinery with a known, asserted stub score; every measured 
 The stub's `skip` rows are the record of what part 2 still has to measure: weights hash, loader,
 load time, tok/s, RSS, and the two quality gates.
 
+
+## 7. The runner and the pipeline, built (2026-12-31, T193 / M3.5 part 2b prep)
+
+| piece | where | what it does today | status |
+|---|---|---|---|
+| transcript runner | `codex models run <id> --task <t> [--transcript <file>]` (`crates/codex-models/src/gate.rs`) | composes the prompt (task, graph subset, allowed paths, tool vocabulary, expected chain), answers through the scripted stub (`stub` / `stub-bad`), writes transcript JSONL; a real id is `E_MODEL_UNAVAILABLE` | **built**; a generation path for a real model is part 2b |
+| coding-gate pipeline | `codex models gate <id> [--transcripts <file>]` | runner → transcript → `eval/coding/run.py` (Python scorer = oracle) → thresholds checked against `GATE.md` → `state/eval/coding/<id>.json` + one `state/eval/audit.jsonl` line; exit 1 on gate fail | **built**; the first real measure is part 2b |
+| the task set | `eval/coding/tasks.jsonl` | 16 tasks (was 8): facets (`@providers`, `@capabilities`), an alignment, rollback chains, confirm (`--yes`), a path escape, two `from_graph` values; `patch` and `fault` live in the task (one source of truth for `stub.py` and the Rust runner) | **built**; 16 tasks is a harness, not a sample |
+
+Scores with the 16-task set (oracle `eval/coding/run.py`): `stub` 1.00 across all five dimensions
+(gate pass); `stub-bad` 0.6875 / 0.75 / 0.75 / 0.625 / 0.625, overall 0.6875 (gate fail, every
+planted fault named). Thresholds unchanged; the 8-task scores in §6 were superseded by this set.
