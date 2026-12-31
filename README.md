@@ -422,3 +422,17 @@ their licences in the course of research; no third-party code is included.*
 - `codex pkg options --module <file.nix> --ingest` parses `options.<path> = lib.mkOption { … }`
   modules into `pkg.nix.option.<path>.{type,default,example,source,description}` (the §13.8 parse
   step, no nixpkgs options.json needed). `tests/SR13-EXIT.md`; record D299.
+
+## Terminal workspace (M5.5, T166)
+
+`codex tui` opens the workspace (§21): a pane tree with splits/zoom/tabs and a `codex`/`tmux`/
+`zellij` key map, host panes relayed through `portable-pty` and rendered by a `vt100` emulator
+(handover when the emulator cannot represent the output), data-driven micro-panes with five
+built-in triggers (`ports.new_listener`, `proc.exit`, `search.progress`, `git.state`,
+`diff.pending`), the two bars from the segment registry, the find modal (executables, configs,
+paths & files, sessions; nucleo ranking; dot narrowing; inline edits committed through the write
+gate), the prompt with ghost text and a popup where Enter never accepts the ghost, the jobs
+sheet, and themes with an AA contrast lint.
+
+Headless modes for tests and CI: `codex tui --triggers`, `--keys`, `--theme-lint`,
+`--snapshot 120x30 [--theme NAME] [--preset NAME]`.

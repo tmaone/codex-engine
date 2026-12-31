@@ -69,3 +69,30 @@ real interactive TTY or the user's shell config.
 Executor: **development** session (sequential, `main`); persona per `AGENTS.md`.
 
 ## ACK
+
+## ACK
+ORD-162 (T166) acknowledged — development session, sequential, `main`.
+
+## RESULT
+T166 landed, commit recorded in `git log` (the session committed `feat(tui): M5.5 terminal
+workspace`); `tests/M5.5-EXIT.md`; record **D0300**.
+
+- New crate `codex-tui` (`ratatui 0.30`, `crossterm 0.29`, `portable-pty 0.9`, `vt100 0.18`,
+  `nucleo-matcher 0.3.1`): `layout` (split tree, 20×4 min, adjacency focus, zoom, tabs),
+  `keys` (codex/tmux/zellij presets, lock, Ctrl+\ quote, host-pane passthrough), `bars`
+  (segment registry §21.7 + width classes), `micro` (data-driven engine; five built-in rules
+  wired: ports.new_listener, proc.exit, search.progress, git.state, diff.pending; seven
+  carried), `find` (four sections per §21.9, nucleo, dots, inline edit through the write gate),
+  `prompt` (ghost/popup, ambiguity counter, Enter never accepts a ghost), `theme` (13 roles,
+  glyph tiers, catppuccin-mocha + gruvbox-dark + terminal + mono, depth degradation, WCAG
+  lint), `jobs` (rows + sheet from the job store), `pty` (relay + handover detection),
+  `app`/`render`/`interactive` (state, TestBackend drawing, deadline loop).
+- CLI: `codex tui [--triggers] [--keys] [--theme-lint] [--snapshot WxH] [--theme] [--preset]`.
+- Tests: `codex-tui/tests/workspace.rs` (12), `codex-tui/tests/pty.rs` (5),
+  `codex-cli/tests/m55_tui.rs` (5); workspace **1062 passed, 0 failed** (1040 + 22);
+  fmt + clippy `-D warnings` clean.
+- Deviations: find modal is four sections (§21.9 v0.3) not three; five of §21.6's twelve
+  micro-pane rules wired; four palette chrome/error tokens lifted to pass the AA/3:1 lint.
+- Carried: live graph loaders for find sections and bar segments; PTY wired into the App's
+  interactive pass-through; lazygit not installed on this host (test program used); NFR17–NFR20
+  p95 measurements; frizbee alternative.

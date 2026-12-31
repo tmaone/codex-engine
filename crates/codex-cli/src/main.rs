@@ -48,6 +48,7 @@ mod service_cmd;
 mod slot_cmd;
 mod toolchain_cmd;
 mod tree;
+mod tui_cmd;
 mod type_cmd;
 mod write;
 
@@ -118,6 +119,21 @@ fn main() -> ExitCode {
         }
         Command::Type { arg, json } => type_cmd::run(&arg, json),
         Command::Pkg { command } => pkg_cmd::run(command),
+        Command::Tui {
+            triggers,
+            keys,
+            theme_lint,
+            snapshot,
+            theme,
+            preset,
+        } => {
+            return ExitCode::from(
+                u8::try_from(tui_cmd::run(
+                    triggers, keys, theme_lint, snapshot, theme, preset,
+                ))
+                .unwrap_or(1),
+            );
+        }
         Command::Cd { loc } => ctx_cmd::run_cd(loc.as_deref()),
         Command::Pushd { loc } => ctx_cmd::run_pushd(&loc),
         Command::Popd => ctx_cmd::run_popd(),

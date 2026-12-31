@@ -362,6 +362,27 @@ command run)."
         #[command(subcommand)]
         command: DaemonCommand,
     },
+    /// The terminal workspace (M5.5, §21): pane tree, bars, micro-panes, find, themes
+    Tui {
+        /// Print the micro-pane rule table and exit
+        #[arg(long)]
+        triggers: bool,
+        /// Print the keymap and segment tables and exit
+        #[arg(long)]
+        keys: bool,
+        /// Check the built-in themes against the WCAG AA/3:1 lint and exit
+        #[arg(long)]
+        theme_lint: bool,
+        /// Draw one frame headlessly at WxH (a TestBackend) and print it
+        #[arg(long, value_name = "WxH")]
+        snapshot: Option<String>,
+        /// Theme name: catppuccin-mocha (default), gruvbox-dark, terminal, mono
+        #[arg(long)]
+        theme: Option<String>,
+        /// Keymap preset: codex (default), tmux, zellij
+        #[arg(long)]
+        preset: Option<String>,
+    },
 }
 
 /// The `codex daemon` subcommands.
