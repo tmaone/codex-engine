@@ -52,7 +52,7 @@ jobs:
           got=$(./target/release/codex --version | awk '{print $NF}')
           echo "Cargo.toml=$want binary=$got"
           test "$want" = "$got"
-      - name: Cold-start budget (Annex I: <= 80 ms for `codex get`)
+      - name: "Cold-start budget (Annex I: <= 80 ms for `codex get`)"
         run: python3 benches/startup_bench.py --bin target/release/codex --runs 20 --label linux-x86_64-ci
 
   build:
