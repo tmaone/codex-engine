@@ -34,6 +34,21 @@ longer run (context or turn budget exhausted) the next sprint takes over.
    git_repo_root="/Users/mds/codex-engine", replace_git_meta=True)` with
    `open_persistence(profile_scope(home=get_hermes_home()))` from the hermes venv python.
 
+## Housekeeping between orders (the target directory)
+
+`target/` is pure build output and grows without bound: every rebuild of a unit gets a new hash
+directory under `target/debug/build/<crate>/<hash>/out` (old ones are never removed) and
+`target/debug/incremental` keeps incremental caches — 102 GiB on 2026-12-31 (76 GiB in `build/`,
+40 GiB in `incremental/`) with only 15 GiB free on the data volume.
+
+After each order returns and its sign-off commit is pushed, **before the next dispatch**:
+
+    python3 tools/prune_target.py            # report (target total, biggest subdirs)
+    python3 tools/prune_target.py --clean    # cargo clean; the next order rebuilds from scratch
+
+or, to keep the deps warm, `python3 tools/prune_target.py --stale` (drops only the incremental
+caches). Never prune while a build is in flight (an order running in the dev session).
+
 ## Bootstrap prompt (new sprint)
 
 ```
