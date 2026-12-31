@@ -37,12 +37,12 @@ fn glyph_and_border_tokens_follow_the_three_tier_table() {
     assert_eq!(ascii.focus(), "*");
     assert_eq!(unicode.select(), "▸");
     assert_eq!(ascii.select(), ">");
-    assert_eq!(unicode.state_ok(), "✔");
+    assert_eq!(unicode.state_ok(), "✓");
     assert_eq!(ascii.state_warn(), "!");
-    assert_eq!(unicode.state_err(), "✖");
+    assert_eq!(unicode.state_err(), "✕");
     assert_eq!(ascii.state_err(), "x");
-    assert_eq!(unicode.state_running(), "⧗");
-    assert_eq!(unicode.state_skipped(), "⊘");
+    assert_eq!(unicode.state_running(), "●");
+    assert_eq!(unicode.state_skipped(), "◇");
     assert_eq!(ascii.state_skipped(), "o");
     // braille spinner has ten frames; the ascii tier has four and is pure ASCII
     assert_eq!(unicode.spinner(0), "⠋");

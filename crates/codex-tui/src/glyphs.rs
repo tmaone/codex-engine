@@ -58,36 +58,44 @@ impl GlyphProfile {
     /// The state glyphs: ok, warn, err, running, evaluating, skipped, attention.
     pub fn state_ok(self) -> &'static str {
         match self {
-            GlyphProfile::Unicode => "✔",
-            GlyphProfile::Ascii => "v",
+            GlyphProfile::Unicode => "✓",
+            GlyphProfile::Ascii => "+",
         }
     }
 
     pub fn state_warn(self) -> &'static str {
         match self {
-            GlyphProfile::Unicode => "⚠",
+            GlyphProfile::Unicode => "!",
             GlyphProfile::Ascii => "!",
         }
     }
 
     pub fn state_err(self) -> &'static str {
         match self {
-            GlyphProfile::Unicode => "✖",
+            GlyphProfile::Unicode => "✕",
             GlyphProfile::Ascii => "x",
         }
     }
 
     pub fn state_running(self) -> &'static str {
         match self {
-            GlyphProfile::Unicode => "⧗",
-            GlyphProfile::Ascii => ":",
+            GlyphProfile::Unicode => "●",
+            GlyphProfile::Ascii => ">",
         }
     }
 
     pub fn state_skipped(self) -> &'static str {
         match self {
-            GlyphProfile::Unicode => "⊘",
+            GlyphProfile::Unicode => "◇",
             GlyphProfile::Ascii => "o",
+        }
+    }
+
+    /// The evaluating mark (§21.13.2: `evaluating ⠿` / blocks `◌` / ascii `@`).
+    pub fn state_evaluating(self) -> &'static str {
+        match self {
+            GlyphProfile::Unicode => "⠿",
+            GlyphProfile::Ascii => "@",
         }
     }
 

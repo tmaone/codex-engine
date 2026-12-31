@@ -652,9 +652,9 @@ fn theme_terminal_matches_a_kitty_and_an_iterm2_session() {
 
 #[test]
 fn wcag_check_passes_for_every_builtin_and_the_six_curated_are_present() {
-    assert_eq!(Themes::CURATED_IDS.len(), 6, "six curated built-ins");
+    assert_eq!(Themes::CURATED_IDS.len(), 25, "25 curated built-ins");
     let all = Themes::all();
-    assert_eq!(all.len(), 8, "six curated + terminal + mono");
+    assert_eq!(all.len(), 27, "25 curated + terminal + mono");
     let names: Vec<&str> = all.iter().map(|theme| theme.name.as_str()).collect();
     for id in Themes::CURATED_IDS {
         assert!(names.contains(&id), "missing {id}");

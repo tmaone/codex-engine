@@ -120,6 +120,8 @@ pub struct App {
     pub strip: ViewStrip,
     /// Bodies of the non-`work` views (sessions, jobs, metrics, planes).
     pub view_bodies: BTreeMap<ViewId, Vec<String>>,
+    /// The plane view state (§10.6, M5.9): sidebar, tree, chain, edit modal.
+    pub plan: crate::planview::PlanView,
     /// When the foreground job holding the prompt started (its scrim appears after 100 ms).
     pub job_started: Option<Instant>,
     /// The `depth.job_alpha` override (default 0.35).
@@ -172,6 +174,16 @@ impl App {
             mouse: MouseMode::Auto,
             strip: ViewStrip::new(),
             view_bodies: BTreeMap::new(),
+            plan: crate::planview::PlanView::from_process_env(
+                codex_graph::env_card::CardStore::seed(),
+                std::env::var("CODEX_CONFIG_HOME")
+                    .map(std::path::PathBuf::from)
+                    .unwrap_or_else(|_| std::path::PathBuf::from(".")),
+                std::env::var("CODEX_CONFIG_HOME")
+                    .map(std::path::PathBuf::from)
+                    .unwrap_or_else(|_| std::path::PathBuf::from("."))
+                    .join("config.toml"),
+            ),
             job_started: None,
             job_alpha_setting: None,
             now: Instant::now(),
@@ -306,6 +318,86 @@ impl App {
 
     /// Answer the `:glyphs test` question (icons seen or boxes seen): picks the tier, closes the
     /// table and returns the chosen tier (§21.18.2 "the user's answer is final").
+    /// Route one key to the plane view; returns whether the key was consumed. `Ctrl+S` commits
+    /// the staged plane edits through the write gate (§10.6) — the refusal is shown in the modal
+    /// and `Ctrl+Y` consents to an outside-root write.
+    pub fn handle_plan_key(&mut self, key: Key) -> bool {
+        let action = self.plan.handle_key(&key);
+        match action {
+            crate::planview::PlanAction::None => true,
+            crate::planview::PlanAction::Stage(staged) => {
+                self.plan.message = self
+                    .plan
+                    .message
+                    .clone()
+                    .or_else(|| Some(format!("staged env.{}@{}", staged.var, staged.plane)));
+                true
+            }
+            crate::planview::PlanAction::Cancel => {
+                self.plan.staged.clear();
+                self.plan.message = Some("cancelled: staged edits dropped".to_string());
+                true
+            }
+            crate::planview::PlanAction::Message(text) => {
+                self.plan.message = Some(text);
+                true
+            }
+            crate::planview::PlanAction::Save => {
+                self.save_plan_edits();
+                true
+            }
+        }
+    }
+
+    /// Commit the staged plane edits through the write gate. A refusal is kept in the edit modal
+    /// (nothing is silently dropped: the user sees the gate's error and can consent).
+    pub fn save_plan_edits(&mut self) {
+        if self.plan.staged.is_empty() {
+            self.plan.message = Some("nothing staged".to_string());
+            return;
+        }
+        let allow_outside = self
+            .plan
+            .edit
+            .as_ref()
+            .map(|edit| edit.consent)
+            .unwrap_or(false);
+        let root = self.plan.root.clone();
+        match crate::planview::save_staged(&root, &self.plan.staged, allow_outside, "tui") {
+            Ok(files) => {
+                let names: Vec<String> = files
+                    .iter()
+                    .map(|file| file.display().to_string())
+                    .collect();
+                // the plane now holds the values the gate committed
+                let edits = std::mem::take(&mut self.plan.staged);
+                for edit in &edits {
+                    self.plan.set.add(
+                        &edit.plane,
+                        &edit.var,
+                        Some(&edit.value),
+                        &format!("{} (env.{})", edit.file.display(), edit.var),
+                    );
+                }
+                self.plan.edit = None;
+                self.plan.reload();
+                self.plan.message = Some(format!("saved through the gate: {}", names.join(", ")));
+            }
+            Err(refusal) => {
+                if let Some(edit) = self.plan.edit.as_mut() {
+                    edit.refusal = Some(refusal.clone());
+                }
+                self.plan.message = Some(format!("refused: {refusal}"));
+            }
+        }
+    }
+
+    /// Replace the plane view (the CLI builds it from a `--planes` fixture or the process env).
+    pub fn set_plan(&mut self, plan: crate::planview::PlanView) {
+        self.plan = plan;
+        self.dirty = true;
+    }
+
     pub fn glyph_test_answer(&mut self, icons: bool) -> Option<GlyphTier> {
         let test = self.glyph_test.as_mut()?;
         let chosen = test.answer(icons);
@@ -509,6 +601,13 @@ impl App {
             if matches!(key.code, Code::Esc) || is_jobs_sheet(key) {
                 self.sheet_open = false;
             }
+            return effects;
+        }
+        // the plane view (M5.9): plain keys and its two chords go to it while the tab is active
+        if self.strip.active == ViewId::Planes
+            && crate::planview::is_plan_key(&key)
+            && self.handle_plan_key(key)
+        {
             return effects;
         }
         let host = self.host_focus();

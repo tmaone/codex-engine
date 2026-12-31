@@ -487,4 +487,57 @@ and clamped to WCAG AA), `terminal` (derived from the terminal's OSC 10/11/4 pal
 same way), `mono`; `codex theme list|check`, and `:theme <name>` live.
 
 Headless flags: `codex tui --snapshot WxH [--view NAME] [--glyph-tier nerd|unicode|ascii]
+
+## Planes, env chains, glyph grammar, 25 themes (M5.9, T169)
+
+**Planes** (`codex-graph/src/planes.rs`): a `PlaneSet` models the ordered planes of §10.1 —
+`system`, `user-login`, `user-shell`, `program`, `daemon`, `agent:<id>` | `shell`, `universal`,
+`session` — and `chain(var)` folds them into the chain rows of §10.2 (`● inherited`, `+ added`,
+`~ amended`, `✕ unset`; `←` when a higher plane replaces the value). The `user-login` launchd dict
+and `user-shell` are separate rows. `codex env env.TMPDIR@chain` (also `codex get env.TMPDIR@chain`,
+`codex env TMPDIR --chain --plane user-login`, `--fixture FILE`) prints the chain; `codex env`
+prints the effective map with secrets masked.
+
+**Plane view** (`codex-tui/src/planview.rs`, `viewport.rs`): the three-pane viewport (sidebar of
+planes and definitions, grouped variable tree, detail); groups per §10.6 (path & temp, identity,
+locale, XDG, SSH/agent, proxy/network, package managers, toolchains, editor & pager, terminal,
+secrets, other); each variable row carries its mark, state and `← from <plane>`; an agent plane is
+one sidebar row; `bin:<cmd>` rows under `definitions` show the discovery card. `Enter` opens the
+edit modal (`before` / `after` columns), `Enter` stages the edit, `Ctrl+S` commits through the M1
+write gate (`plan_write` → `commit_request`); a target outside the root is refused with the gate's
+error and `Ctrl+Y` records consent. `d` opens the chain (`env.X@chain`), `Space` folds a group.
+
+**Discovery cards** (`codex-graph/src/env_card.rs`): 12 curated binaries (rg, git, ssh, cargo, brew,
+fish, less, tmux, man, curl, codex, edit) with doc, type, default, tier and sources; four tiers
+`documented › verified › observed › inferred`, merged by best tier and unioned sources; JSON cards
+load from a directory (`--cards DIR`, `bin.<cmd>.env[.VAR]` cells with `@desc`/`@type`/`@source`/
+`@tier`/`@secret`). `codex env bin.rg.env` and `codex env bin.rg.env.RIPGREP_CONFIG_PATH` print the
+card and an entry with its tier.
+
+**Glyph grammar** (`codex-tui/src/grammar.rs`): the single meaning table (§21.13.2) with `unicode` /
+`blocks` / `ascii` columns, the safety bans (§21.13.1: emoji presentation, ZWJ/VS16, keycaps, PUA,
+enclosed alphanumerics, roman numerals, text-default-to-emoji), `audit()` (every tier clean, every
+glyph one codepoint), and `:glyphs test` recording CPR widths — a sample that advances two cells is
+missing and names its fallback (Menlo's missing braille → `blocks`). State marks follow §21.13.2:
+`✓ ! ✕ ● ◇`.
+
+**Themes**: the 25 curated ids of §21.18.3 (R91, D59) — vesper, kanagawa-wave, flexoki-light,
+flexoki-dark, synthwave-84, rose-pine, everforest-dark, catppuccin-mocha, synthwave-everything,
+gruvbox-dark, rose-pine-moon, rose-pine-dawn, oxocarbon, tron-legacy, gruvbox-light,
+catppuccin-latte, cyberpunk, nord, kanagawa-lotus, neon, tokyo-night-night, tokyo-night-day,
+everforest-light, solarized-dark, one-dark — palettes from the theme bench (`tron-legacy` from the
+fetched fan palette, CC BY-NC-SA credited), roles derived and WCAG-clamped with a derived muted;
+`codex theme check` passes for all 25.
+
+**Location cursor** (`codex-tui/src/cursor.rs`): two notations (§21.20; SR-09) — graph dots
+(`sys.devices`, `▦`) and fs slashes (`~/codex-engine`, `▸`) — with the prompt prefix (`▸ ~/x ❯`,
+`▦ sys.devices ❯`, `▦ sys.devices · ▸ ~/x ❯`, ASCII `f`/`g`), the REPL tree block, `parse_notation`,
+`resolve_location`, `is_graph_address`.
+
+```
+codex env [EXPR] [--chain] [--plane P] [--planes] [--fixture FILE] [--cards DIR] [--ascii]
+codex env set NAME=VALUE --file config.toml --root DIR [--plane program] [--yes] [--allow-outside] [--dry-run]
+codex tui --planes FILE [--cards DIR]   # opens on the planes view
+```
+
 [--glyphs-test] [--theme NAME] [--ascii] [--widgets cpu,mem,disk]`.

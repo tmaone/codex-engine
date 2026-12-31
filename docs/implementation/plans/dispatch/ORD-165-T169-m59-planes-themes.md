@@ -48,3 +48,48 @@ no literal secret-shaped strings; temp state only; writes go through the M1 gate
 Executor: **development** session (sequential, `main`); persona per `AGENTS.md`.
 
 ## ACK
+
+ORD-165 (T169) acknowledged — development session, sequential, `main`.
+
+## RESULT
+T169 landed; `tests/M5.9-EXIT.md`; record **D0303**; **TUI family complete** (M5.5, M5.5b, M5.7,
+M5.9).
+
+- `codex-graph`: `planes.rs` (`Plane`, `PlaneEntry`, `ChainState { Inherited, Added, Amended,
+  Unset }`, `ChainRow { …, mark, is_superseded, line }`, `PlaneSet { add, chain, effective_value,
+  effective_map, inherited_from, plane_var_count }` — the §10.2 chain with the `system` base row,
+  `user-login` and `user-shell` as separate rows, lower-setter superseded → `←`); `env_card.rs`
+  (`Tier` documented › verified › observed › inferred, `EnvVarDoc`, `EnvCard::add` merge,
+  `CardStore { seed (12 binaries), load_dir, lines, cell }`, cell builders for `bin.<cmd>.env`
+  and `bin.<cmd>.env.<VAR>`).
+- `codex-tui`: `planview.rs` (`PlanView`: sidebar planes + definitions, grouped tree, state marks
+  and `← from`, secrets masked, chain block, edit modal with `before`/`after`, `Enter` stages,
+  `Ctrl+S` saves through `save_staged` → `codex_write::plan_write`/`commit_request` on
+  `root.env.<VAR>`, refusal shown + `Ctrl+Y` consent, read-only planes refuse); `viewport.rs`
+  (3-pane rects: sidebar 26 cols, list, detail; collapse below 80 cols); `grammar.rs` (§21.13.2
+  table with unicode/blocks/ascii, ~48 safety-ban ranges, `audit`, `one_codepoint`,
+  `MissingGlyph` + `PROBE_SAMPLES` + `missing_from_widths`); `glyph_tier.rs`
+  (`GlyphTest::record_width(s)`, `missing`, `braille_missing`, `missing_lines`); `glyphs.rs` state
+  marks aligned to §21.13.2 (`✓ ! ✕ ● ◇`, `state_evaluating ⠿/@`); `themes_data.rs` regenerated —
+  23 bench palettes + `tron-legacy` (fetched fan palette, CC BY-NC-SA credited) + the two
+  hand-tuned themes; `theme.rs` `CURATED_IDS` = the §21.18.3 list of 25, `all()` = 27;
+  `cursor.rs` (§21.20 location cursor: graph-dot `▦` / fs-slash `▸` notations, prefixes, tree
+  block, `parse_notation`, `resolve_location`, `is_graph_address`); `render.rs` (planes view body,
+  glyph-test missing lines); `app.rs` (`handle_plan_key`, `save_plan_edits`, `set_plan`).
+- `codex-cli`: `env_cmd.rs` (`codex env [EXPR] [--chain] [--plane] [--planes] [--fixture] [--cards]
+  [--ascii]`; `codex env set NAME=VALUE --file --root [--plane] [--yes] [--dry-run]
+  [--allow-outside]`; `codex get env.X@chain` / `env.X@<plane>` routed before the facet parser);
+  `cli.rs`/`main.rs` wiring; `tui_cmd.rs` `--planes FILE [--cards DIR]`.
+- Tests: `crates/codex-tui/tests/m59.rs` (7), `crates/codex-cli/tests/m59.rs` (4); workspace
+  **1106 passed, 0 failed** (1095 + 11); fmt + clippy `-D warnings` clean; the m57 state-mark
+  assertions updated to the §21.13.2 table and the m55b curated-count assertions to 25/27.
+- Deviations: `@chain`/`@doc`/`@values` are not in the codex-proto facet vocabulary (out of this
+  order's scope) — the chain notation is served by `codex env` and the `codex get env.X@chain`
+  route instead; cards are a curated seed + JSON dir (no `man`/`--help`/runtime probing); card
+  doc/values ride in `@desc`; the plane view and its edit modal are drawn inside the view body;
+  unset through the gate is not wired; the location cursor is library + tests (not yet in the
+  prompt/bars); `user-login`/`daemon` rows come from fixtures, not live capture.
+- Carried: proto facets `@chain`/`@doc`/`@values`; the card discovery pipeline; unset via the
+  gate; live plane capture; `agent:<id>` env files from disk; cursor wiring into the prompt/bars;
+  click-driven pane focus in the planes view; push blocked by the approval guard (owner pushes
+  `main`).

@@ -238,6 +238,9 @@ pub struct GlyphTest {
     pub rows: Vec<ProbeRow>,
     /// The measured sample width when a CPR probe ran (1 or 2).
     pub measured_width: Option<u16>,
+    /// The samples the probe found missing (a width other than one cell — e.g. Menlo's missing
+    /// braille).
+    pub missing: Vec<crate::grammar::MissingGlyph>,
     /// The user's answer: `Some(true)` icons seen, `Some(false)` boxes seen.
     pub answer: Option<bool>,
 }
@@ -251,8 +254,40 @@ impl GlyphTest {
             proposed,
             rows: probe_table(proposed),
             measured_width: None,
+            missing: Vec::new(),
             answer: None,
         }
+    }
+
+    /// Record one CPR width measurement (the advance in cells the probe read for a sample): a
+    /// width other than one cell means the glyph is missing from the primary font and drawn from
+    /// a fallback (Menlo has no braille — the probe reads two cells).
+    pub fn record_width(&mut self, sample: &'static str, width: u16) {
+        self.measured_width = Some(width);
+        let mut missing = crate::grammar::missing_from_widths(&[(sample, width)]);
+        self.missing.append(&mut missing);
+    }
+
+    /// Record the whole probe run: `(sample, measured width)` pairs.
+    pub fn record_widths(&mut self, widths: &[(&'static str, u16)]) {
+        for (sample, width) in widths {
+            self.record_width(sample, *width);
+        }
+    }
+
+    /// Whether the braille samples are missing (the sparkline and spinner fall back to blocks).
+    pub fn braille_missing(&self) -> bool {
+        self.missing
+            .iter()
+            .any(|missing| missing.sample == "braille" && missing.fallback == "blocks")
+    }
+
+    /// The lines describing the missing samples.
+    pub fn missing_lines(&self) -> Vec<String> {
+        self.missing
+            .iter()
+            .map(crate::grammar::missing_line)
+            .collect()
     }
 
     /// The question line (§21.18.2).

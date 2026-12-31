@@ -25,6 +25,8 @@ pub(crate) struct TuiOptions {
     pub view: Option<String>,
     pub glyph_tier: Option<String>,
     pub glyphs_test: bool,
+    pub planes: Option<std::path::PathBuf>,
+    pub cards: Option<std::path::PathBuf>,
 }
 
 /// Run `codex tui`.
@@ -41,6 +43,8 @@ pub(crate) fn run(options: TuiOptions) -> i32 {
         view,
         glyph_tier,
         glyphs_test,
+        planes,
+        cards,
     } = options;
     if triggers {
         for rule in &BUILTINS {
@@ -115,6 +119,40 @@ pub(crate) fn run(options: TuiOptions) -> i32 {
                     eprintln!("codex tui: unknown glyph tier `{tier}` (nerd, unicode, ascii)");
                     return 2;
                 }
+            }
+        }
+        if let Some(fixture) = planes.as_deref() {
+            let text = match std::fs::read_to_string(fixture) {
+                Ok(text) => text,
+                Err(error) => {
+                    eprintln!("codex tui: {}: {error}", fixture.display());
+                    return 1;
+                }
+            };
+            let set: codex_graph::planes::PlaneSet = match serde_json::from_str(&text) {
+                Ok(set) => set,
+                Err(error) => {
+                    eprintln!("codex tui: {}: {error}", fixture.display());
+                    return 1;
+                }
+            };
+            let mut store = codex_graph::env_card::CardStore::seed();
+            if let Some(dir) = cards.as_deref()
+                && let Err(error) = store.load_dir(dir)
+            {
+                eprintln!("codex tui: {error}");
+                return 1;
+            }
+            let root_dir = fixture
+                .parent()
+                .map(std::path::Path::to_path_buf)
+                .unwrap_or_else(|| std::path::PathBuf::from("."));
+            let config = root_dir.join("config.toml");
+            let mut plan = codex_tui::planview::PlanView::new(set, store, root_dir, config);
+            plan.ascii = ascii;
+            app.set_plan(plan);
+            if view.is_none() {
+                app.switch_view(codex_tui::views::ViewId::Planes);
             }
         }
         if let Some(view_name) = view.as_deref() {

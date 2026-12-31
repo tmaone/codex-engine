@@ -28,6 +28,7 @@ mod ctx_cmd;
 mod daemon_cmd;
 mod dev_cmd;
 mod elevated_cmd;
+mod env_cmd;
 mod fn_cmd;
 mod fonts_cmd;
 mod get;
@@ -103,6 +104,9 @@ fn main() -> ExitCode {
     let cli = Cli::parse();
     let result = match cli.command {
         Command::Get { cell, json, pretty } => {
+            if let Some(code) = env_cmd::maybe_get(&cell) {
+                return ExitCode::from(u8::try_from(code).unwrap_or(1));
+            }
             if let Some(seed_name) = type_cmd::seed_cell_arg(&cell) {
                 type_cmd::run_seed_cell(seed_name, &cell, json, pretty)
             } else {
@@ -122,6 +126,9 @@ fn main() -> ExitCode {
         }
         Command::Type { arg, json } => type_cmd::run(&arg, json),
         Command::Pkg { command } => pkg_cmd::run(command),
+        Command::Env(args) => {
+            return ExitCode::from(u8::try_from(env_cmd::run(&args)).unwrap_or(1));
+        }
         Command::Theme { command } => {
             return ExitCode::from(u8::try_from(theme_cmd::run(&command)).unwrap_or(1));
         }
@@ -143,6 +150,8 @@ fn main() -> ExitCode {
             view,
             glyph_tier,
             glyphs_test,
+            planes,
+            cards,
         } => {
             return ExitCode::from(
                 u8::try_from(tui_cmd::run(tui_cmd::TuiOptions {
@@ -157,6 +166,8 @@ fn main() -> ExitCode {
                     view,
                     glyph_tier,
                     glyphs_test,
+                    planes,
+                    cards,
                 }))
                 .unwrap_or(1),
             );

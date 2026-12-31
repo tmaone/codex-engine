@@ -231,7 +231,8 @@ impl App {
         }
         if let Some(test) = &self.glyph_test {
             let width = 60.min(area.width.saturating_sub(2)).max(24);
-            let height = (test.rows.len() as u16 + 5).min(area.height.saturating_sub(2));
+            let height = (test.rows.len() as u16 + 5 + test.missing.len() as u16)
+                .min(area.height.saturating_sub(2));
             let rect = centered(area, width, height);
             let block = Block::default()
                 .borders(Borders::ALL)
@@ -254,6 +255,9 @@ impl App {
                     ),
                     style_text,
                 )));
+            }
+            for line in test.missing_lines() {
+                lines.push(Line::from(Span::styled(format!("  {line}"), style_warn)));
             }
             lines.push(Line::from(Span::styled(test.question(), style_muted)));
             frame.render_widget(Paragraph::new(lines), inner);
@@ -358,7 +362,12 @@ impl App {
             .title(format!(" {view} ", view = view.name()));
         let inner = block.inner(grid);
         frame.render_widget(block, grid);
-        let body = self.view_bodies.get(&view).cloned().unwrap_or_default();
+        let body = if view == ViewId::Planes {
+            let width = usize::from(inner.width);
+            self.plan.view_lines(width)
+        } else {
+            self.view_bodies.get(&view).cloned().unwrap_or_default()
+        };
         let lines: Vec<Line> = body
             .iter()
             .take(usize::from(inner.height))

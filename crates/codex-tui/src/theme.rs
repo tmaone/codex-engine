@@ -194,8 +194,8 @@ impl Theme {
         self
     }
 
-    /// A built-in theme by name: the six curated built-ins (`catppuccin-mocha`, `gruvbox-dark`,
-    /// `nord`, `tokyo-night-night`, `rose-pine`, `solarized-dark` — each a port with attribution),
+    /// A built-in theme by name: the 25 curated built-ins (`vesper`, `kanagawa-wave`, `nord`,
+    /// `tokyo-night-night`, `tron-legacy`, … — each a port with attribution),
     /// `terminal` (the terminal's own colours when no palette was read) and `mono` (`NO_COLOR`).
     pub fn builtin(name: &str) -> Option<Self> {
         match name {
@@ -374,8 +374,8 @@ impl Themes {
         )
     }
 
-    /// The curated palette themes added in M5.5b (nord, tokyo-night-night, rose-pine,
-    /// solarized-dark), derived from the bench palettes.
+    /// The bench-derived curated palettes (the 25-theme set minus the two hand-tuned themes),
+    /// role-derived and WCAG-clamped by `theme_from_palette`.
     fn curated(id: &str) -> Option<Theme> {
         let data = crate::themes_data::CURATED
             .iter()
@@ -389,17 +389,36 @@ impl Themes {
         ))
     }
 
-    /// The six curated built-in ids, in the order the theme picker lists them.
-    pub const CURATED_IDS: [&'static str; 6] = [
-        "catppuccin-mocha",
-        "gruvbox-dark",
-        "nord",
-        "tokyo-night-night",
+    /// The 25 curated built-in ids (§21.18.3; R91, D59), in the order the table lists them.
+    pub const CURATED_IDS: [&'static str; 25] = [
+        "vesper",
+        "kanagawa-wave",
+        "flexoki-light",
+        "flexoki-dark",
+        "synthwave-84",
         "rose-pine",
+        "everforest-dark",
+        "catppuccin-mocha",
+        "synthwave-everything",
+        "gruvbox-dark",
+        "rose-pine-moon",
+        "rose-pine-dawn",
+        "oxocarbon",
+        "tron-legacy",
+        "gruvbox-light",
+        "catppuccin-latte",
+        "cyberpunk",
+        "nord",
+        "kanagawa-lotus",
+        "neon",
+        "tokyo-night-night",
+        "tokyo-night-day",
+        "everforest-light",
         "solarized-dark",
+        "one-dark",
     ];
 
-    /// Every built-in theme: the six curated ports, then `terminal` and `mono`.
+    /// Every built-in theme: the 25 curated palettes, then `terminal` and `mono`.
     pub fn all() -> Vec<Theme> {
         let mut themes: Vec<Theme> = Self::CURATED_IDS
             .iter()

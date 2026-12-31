@@ -362,6 +362,8 @@ command run)."
         #[command(subcommand)]
         command: DaemonCommand,
     },
+    /// Configuration planes, env chains and discovery cards (M5.9, §10)
+    Env(EnvArgs),
     /// The theme set and the WCAG check (M5.5b, §21.8, §21.18.3)
     Theme {
         #[command(subcommand)]
@@ -413,6 +415,68 @@ command run)."
         /// Run `:glyphs test` before the snapshot (switches the tier and shows the table)
         #[arg(long)]
         glyphs_test: bool,
+        /// Load a plane set fixture (JSON) for the planes view
+        #[arg(long)]
+        planes: Option<std::path::PathBuf>,
+        /// Discovery cards directory (JSON cards) for the planes view
+        #[arg(long)]
+        cards: Option<std::path::PathBuf>,
+    },
+}
+
+/// `codex env …` (M5.9, §10): the plane chain, env cells, discovery cards, the write-gate set.
+#[derive(Debug, Args)]
+pub(crate) struct EnvArgs {
+    #[command(subcommand)]
+    pub(crate) command: Option<EnvCommand>,
+    /// `env.NAME`, `env.NAME@chain`, `env.NAME@<plane>`, `bin.<cmd>.env[.VAR]`, or a bare NAME
+    /// with `--chain`
+    pub(crate) expr: Option<String>,
+    /// Print the precedence chain for NAME
+    #[arg(long)]
+    pub(crate) chain: bool,
+    /// Only the row of this plane (`user-login`, `user-shell`, `program`, `daemon`, …)
+    #[arg(long)]
+    pub(crate) plane: Option<String>,
+    /// List the planes of the set
+    #[arg(long)]
+    pub(crate) planes: bool,
+    /// Load a plane set fixture (JSON) instead of the process environment
+    #[arg(long)]
+    pub(crate) fixture: Option<std::path::PathBuf>,
+    /// Discovery card directory (JSON cards), added to the curated seed
+    #[arg(long)]
+    pub(crate) cards: Option<std::path::PathBuf>,
+    /// ASCII marks in the chain output
+    #[arg(long)]
+    pub(crate) ascii: bool,
+}
+
+/// The `codex env` subcommands (M5.9).
+#[derive(Debug, Subcommand)]
+pub(crate) enum EnvCommand {
+    /// Stage (and with --yes, save) NAME=VALUE on a plane through the write gate
+    Set {
+        /// `NAME=VALUE`
+        assignment: String,
+        /// The plane to edit (`program` by default)
+        #[arg(long, default_value = "program")]
+        plane: String,
+        /// The config.toml to edit
+        #[arg(long)]
+        file: std::path::PathBuf,
+        /// The write-gate root (must contain the file unless --allow-outside)
+        #[arg(long)]
+        root: std::path::PathBuf,
+        /// Print the offer only
+        #[arg(long)]
+        dry_run: bool,
+        /// Consent: commit through the write gate
+        #[arg(long)]
+        yes: bool,
+        /// Consent to a target outside the root (`--allow-outside-state`)
+        #[arg(long)]
+        allow_outside: bool,
     },
 }
 

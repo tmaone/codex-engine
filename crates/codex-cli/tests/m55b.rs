@@ -18,7 +18,7 @@ fn run(args: &[&str]) -> (bool, String, String) {
 }
 
 #[test]
-fn theme_list_has_the_six_curated_and_theme_check_passes_wcag() {
+fn theme_list_has_the_25_curated_and_theme_check_passes_wcag() {
     let (ok, out, err) = run(&["theme", "list"]);
     assert!(ok, "theme list: {err}");
     for id in [
@@ -35,12 +35,12 @@ fn theme_list_has_the_six_curated_and_theme_check_passes_wcag() {
     }
     assert_eq!(
         out.lines().filter(|line| line.contains("curated")).count(),
-        6
+        25
     );
     let (ok, json, _) = run(&["theme", "list", "--json"]);
     assert!(ok);
     let rows: serde_json::Value = serde_json::from_str(&json).expect("json");
-    assert_eq!(rows.as_array().map(|rows| rows.len()), Some(8));
+    assert_eq!(rows.as_array().map(|rows| rows.len()), Some(27));
     // the WCAG check passes for every built-in
     let (ok, out, err) = run(&["theme", "check"]);
     assert!(ok, "theme check failed:\n{out}\n{err}");

@@ -11,11 +11,13 @@
 
 pub mod app;
 pub mod bars;
+pub mod cursor;
 pub mod depth;
 pub mod find;
 pub mod fonts;
 pub mod glyph_tier;
 pub mod glyphs;
+pub mod grammar;
 pub mod hist;
 pub mod interactive;
 pub mod jobs;
@@ -25,16 +27,19 @@ pub mod metrics;
 pub mod micro;
 pub mod mouse;
 pub mod palette;
+pub mod planview;
 pub mod prompt;
 pub mod pty;
 pub mod render;
 pub mod session;
 pub mod theme;
 pub mod themes_data;
+pub mod viewport;
 pub mod views;
 
 pub use app::{App, Effect, Motion};
 pub use bars::{BarsView, SegmentDef, WidthClass, compose, default_segments};
+pub use cursor::{LocationCursor, Notation};
 pub use depth::{Depth, Float, Gradient, GradientDir, JOB_ALPHA, Layer, scrim_colors};
 pub use find::{FindItem, FindModal, Section, StagedEdit};
 pub use fonts::{FontFamily, FontInstaller, InstallPlan, StubInstaller, TerminalKind, font_set};
@@ -49,9 +54,11 @@ pub use micro::{BUILTINS, CARRIED_RULES, Engine, Facts, MicroPane, Trigger};
 pub use mouse::{
     ClickTracker, Hit, HitList, MOUSE_DISABLE, MOUSE_ENABLE, MouseEvent, MouseKind, MouseMode,
 };
+pub use planview::{PlanAction, PlanView, StagedPlaneEdit};
 pub use prompt::{Candidate, Prompt, PromptOutcome};
 pub use pty::{PtySession, Screen, handover_reason};
 pub use theme::{ColorDepth, Glyphs, Role, Theme, Themes};
+pub use viewport::Viewport;
 pub use views::{Tab, ViewId, ViewStrip};
 
 /// Render an [`App`] to a `TestBackend` of `width`×`height` and return the screen text as lines
