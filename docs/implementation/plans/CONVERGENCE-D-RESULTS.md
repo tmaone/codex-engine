@@ -65,3 +65,7 @@ read-only for intent runs (other writes through `set` keep their own path). The 
 resolver covers command and path slots; flag/value candidates from `@switches` stay a later
 step. The `config_secrets.rs` daemon test flaked once under full-suite load and passed alone and
 on the re-run.
+
+**Sign-off (2026-12-31).** Verified by the researcher: fmt clean, clippy `-D warnings` clean,
+`cargo test --workspace --no-fail-fast` **1240 passed / 0 failed** (1234 + 6 net), exit doc rows
+1–6 PASS. Commit `783f0d4`. Closed; next is ORD-181 (convergence E).

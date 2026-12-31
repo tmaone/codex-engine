@@ -314,8 +314,8 @@ gated on the extraction and is dispatched when it completes.
 
 | seq | order | task | milestone | status |
 |---|---|---|---|---|
-| 7 | [ORD-180](ORD-180-T184-convergence-d.md) | T184 — convergence D: `codex-lang` intent verbs + graph-read builtin, the slot UI (ghost/popup, Enter-never), `net.addr.public` opt-in probe, `intent.<id>` facets | convergence | **dispatched → development** |
-| 8 | [ORD-181](ORD-181-T185-convergence-e.md) | T185 — convergence E: `dev.files` against the graph root, `dev.lsp.installed`, `os_dev_baseline` plan/execute, `pkg.search.<term>`, `@resolved` providers, env card probing, `bin.<cmd>.env` cells | convergence | **queued** |
+| 7 | [ORD-180](ORD-180-T184-convergence-d.md) | T184 — convergence D: `codex-lang` intent verbs + graph-read builtin, the slot UI (ghost/popup, Enter-never), `net.addr.public` opt-in probe, `intent.<id>` facets | convergence | **done — verified** `783f0d4`, 1240 tests, D0327 |
+| 8 | [ORD-181](ORD-181-T185-convergence-e.md) | T185 — convergence E: `dev.files` against the graph root, `dev.lsp.installed`, `os_dev_baseline` plan/execute, `pkg.search.<term>`, `@resolved` providers, env card probing, `bin.<cmd>.env` cells | convergence | **dispatched → development** |
 | 9 | [ORD-182](ORD-182-T186-m35-part1-model-domain-cpu.md) | T186 — M3.5 part 1 (CPU half): `models` root, roster, enlist profiles, bindings + errors, the tuner + `why`, the `models/` folder | M3.5 | **queued** |
 | 10 | [ORD-183](ORD-183-T187-m91-network-across-hosts.md) | T187 — M9.1 part A: iroh relayed path + join across hosts, libp2p federation (AutoNAT/relay v2/DCUtR), roster gossip, `net remove|reauth`, node key in the keychain, `node.<alias>` domains | network | **queued** |
 | 11 | [ORD-184](ORD-184-T188-m91-shares-mounts-model-serving.md) | T188 — M9.1 part B: workspace shares + mirrors + blocks, live mounts (`home attach`), model serving + quotas, M9 exit + benches | network | **queued** |
