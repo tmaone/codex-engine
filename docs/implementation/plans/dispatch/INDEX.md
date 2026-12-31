@@ -324,6 +324,7 @@ gated on the extraction and is dispatched when it completes.
 | 14 | [ORD-187](ORD-187-T191-convergence-f-platform-seams.md) | T191 — convergence F: lease renewal heartbeat, `daemon upgrade --system`, `codex-elevated` install, SOPS interop, Linux Secret Service backend, audit fsync batching | convergence | **done — verified** `7cc8207`, 1278 tests, D0334 |
 | 15 | [ORD-188](ORD-188-T192-hardening-fuzz-drisl-flake.md) | T192 — hardening: fuzz the network parsers (DRISL, tickets, share manifest, dispatch), the DRISL float decision, the pty flake | hardening | **done — verified** `9bbe4da`, 1286 tests, D0335 |
 | 16 | [ORD-189](ORD-189-T193-m35-transcript-runner.md) | T193 — M3.5 part 2b prep: the transcript runner (`codex models run`), the runner→transcript→scorer→score-record pipeline, the task set grown to ≥16 | M3.5 | **done — verified** `0c6bab0`, 1295 tests, D0336 |
+| 17 | [ORD-190](ORD-190-T194-mount-fuset-helper.md) | T194 — the FUSE-T mount helper (`codex-mount-fuse`), the live mount on this host, `home attach` mounted; Phase 1 of 2-R100 | M9.1 | **queued** |
 
 **Block closed (2026-12-31).** ORD-173…ORD-178 all verified. **After this block** (gated): M3 T145
 (evaluation + gates — needs the finished card descriptions and a GPU-free host) and T146 (M3

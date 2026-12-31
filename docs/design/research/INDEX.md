@@ -107,3 +107,5 @@ The reports are copied here from the pre-reorg `docs/2-research/` (plus the new 
 | 96 | `2-R96-codex-network.md` | 2-R96 — The codex network: paired nodes, transports, shares and federation — the research behind SR-14 |
 | 97 | `2-R97-ipfs-stack-and-landscape.md` | 2-R97 — The IPFS stack and the modern p2p landscape vs the codex network: touch points, adoption, what to avoi |
 | 98 | `2-R98-model-classes-dynamic-quants.md` | 2-R98 — Model classes, dynamic quants and MoE/engram offload: the evidence behind SR-16 |
+| 99 | `2-R99-secrets-vault-config-palette.md` | 2-R99 — Secrets vault & config command palette: research for codex |
+| 100 | `2-R100-macos-filesystem-transports.md` | 2-R100 — User-space filesystem transports on macOS for the codex mount: FSKit, FUSE-T, macFUSE, NFS, File Provider |
