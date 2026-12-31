@@ -145,6 +145,8 @@ pub(crate) struct DaemonStatus {
     pub reloads: Option<u64>,
     /// `{"state": "unlocked"|"locked", "entries": […]}` from the live socket
     pub vault: Option<Value>,
+    /// The live leases the daemon arbiter holds (`T180`): keys, holder, pid, age — no secret.
+    pub leases: Vec<Value>,
 }
 
 /// Entry point from `main` for `codex daemon`.
@@ -941,6 +943,92 @@ struct Shared {
     shutdown_reason: Mutex<Option<String>>,
     /// Serializes session-file reads/appends so `seq` is monotonic per session file.
     session_lock: Mutex<()>,
+    /// The cross-process lease arbiter (T180): leases + the monotonic fencing token, persisted
+    /// to `leases.json` under the state root so restarts never reuse a token.
+    arbiter: Mutex<ArbiterSlot>,
+}
+
+/// The daemon's lease table and the host label stamped on every lease it grants.
+struct ArbiterSlot {
+    table: codex_intent::LeaseTable,
+    host: String,
+}
+
+const LEASES_FILE: &str = "leases.json";
+
+fn arbiter_host() -> String {
+    if let Ok(output) = std::process::Command::new("hostname").output()
+        && output.status.success()
+    {
+        let name = String::from_utf8_lossy(&output.stdout).trim().to_string();
+        if !name.is_empty() {
+            return name;
+        }
+    }
+    env_nonempty("HOSTNAME")
+        .or_else(|| env_nonempty("HOST"))
+        .unwrap_or_else(|| "localhost".to_string())
+}
+
+/// Load the arbiter table from `leases.json` (missing/corrupt → empty), prune expired leases and
+/// keep the fencing token ahead of every token on disk, so a restart never reuses one.
+fn arbiter_load(state_root: &Path) -> ArbiterSlot {
+    let now = now_epoch();
+    let mut table = fs::read_to_string(state_root.join(LEASES_FILE))
+        .ok()
+        .and_then(|text| serde_json::from_str::<codex_intent::LeaseTable>(&text).ok())
+        .unwrap_or_default();
+    table.leases.retain(|lease| lease.is_live(now));
+    let highest = table
+        .leases
+        .iter()
+        .map(|lease| lease.token)
+        .max()
+        .unwrap_or(0);
+    if table.next_token <= highest {
+        table.next_token = highest + 1;
+    }
+    ArbiterSlot {
+        table,
+        host: arbiter_host(),
+    }
+}
+
+/// Persist the arbiter table (atomic replace: temp file then rename).
+fn arbiter_persist(state_root: &Path, table: &codex_intent::LeaseTable) {
+    let Ok(text) = serde_json::to_string_pretty(table) else {
+        return;
+    };
+    let path = state_root.join(LEASES_FILE);
+    let temp = state_root.join(format!(".{LEASES_FILE}.tmp"));
+    if fs::write(&temp, text).is_ok() {
+        let _ = fs::rename(&temp, &path);
+    }
+}
+
+/// The live leases as JSON (the `lease.list` / `status` payload).
+fn arbiter_live_json(shared: &Shared) -> Vec<Value> {
+    let now = now_epoch();
+    let mut slot = shared
+        .arbiter
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
+    let live = slot.table.live(now);
+    live.iter()
+        .map(|lease| {
+            json!({
+                "token": lease.token,
+                "holder": lease.holder,
+                "keys": lease.keys,
+                "ttl_secs": lease.ttl_secs,
+                "acquired_at": lease.acquired_at,
+                "expires_at": lease.expires_at,
+                "age_s": now.saturating_sub(lease.acquired_at),
+                "pid": lease.pid,
+                "host": lease.host,
+            })
+        })
+        .collect()
 }
 
 impl Shared {
@@ -1608,8 +1696,127 @@ fn respond(line: &str, shared: &Arc<Shared>) -> Reply {
                 core.state.to_json()
             };
             state["vault"] = vault_status_json(shared);
+            state["leases"] = json!(arbiter_live_json(shared));
             state.to_string()
         }
+        Some("lease.acquire") => {
+            let keys: Vec<String> = object
+                .get("keys")
+                .and_then(Value::as_array)
+                .map(|items| {
+                    items
+                        .iter()
+                        .filter_map(Value::as_str)
+                        .map(str::to_string)
+                        .collect()
+                })
+                .unwrap_or_default();
+            let holder = object
+                .get("holder")
+                .and_then(Value::as_str)
+                .unwrap_or("")
+                .to_string();
+            if keys.is_empty() || holder.is_empty() {
+                json!({"ok": false, "error": "E_VALIDATION"}).to_string()
+            } else {
+                let ttl = object
+                    .get("ttl_secs")
+                    .and_then(Value::as_u64)
+                    .unwrap_or(codex_intent::LEASE_TTL_SECS)
+                    .max(1);
+                let pid = object
+                    .get("pid")
+                    .and_then(Value::as_u64)
+                    .map(|pid| pid as u32);
+                let now = now_epoch();
+                {
+                    let mut slot = shared
+                        .arbiter
+                        .lock()
+                        .unwrap_or_else(std::sync::PoisonError::into_inner);
+                    let host = slot.host.clone();
+                    match slot
+                        .table
+                        .acquire(&keys, &holder, ttl, pid, Some(host), now)
+                    {
+                        Ok(lease) => {
+                            arbiter_persist(&shared.state_root, &slot.table);
+                            shared.log_write(
+                                "lease",
+                                &format!(
+                                    "acquire token={} holder={} pid={} ttl={} keys={}",
+                                    lease.token,
+                                    lease.holder,
+                                    lease
+                                        .pid
+                                        .map(|pid| pid.to_string())
+                                        .unwrap_or_else(|| "-".to_string()),
+                                    lease.ttl_secs,
+                                    lease.keys.join(",")
+                                ),
+                            );
+                            json!({"ok": true, "lease": lease}).to_string()
+                        }
+                        Err(block) => {
+                            shared.log_write(
+                                "lease",
+                                &format!(
+                                    "blocked holder={} token={} keys={}",
+                                    block.holder,
+                                    block.token,
+                                    block.keys.join(",")
+                                ),
+                            );
+                            json!({"ok": false, "error": "E_BUSY", "blocked": block}).to_string()
+                        }
+                    }
+                }
+            }
+        }
+        Some("lease.renew") => {
+            let token = object.get("token").and_then(Value::as_u64).unwrap_or(0);
+            let ttl = object
+                .get("ttl_secs")
+                .and_then(Value::as_u64)
+                .map(|ttl| ttl.max(1));
+            let now = now_epoch();
+            let renewed = {
+                let mut slot = shared
+                    .arbiter
+                    .lock()
+                    .unwrap_or_else(std::sync::PoisonError::into_inner);
+                let renewed = slot.table.renew(token, ttl, now);
+                if renewed {
+                    arbiter_persist(&shared.state_root, &slot.table);
+                }
+                renewed
+            };
+            if renewed {
+                shared.log_write("lease", &format!("renew token={token}"));
+                json!({"ok": true, "token": token}).to_string()
+            } else {
+                json!({"ok": false, "error": "E_NOT_FOUND", "token": token}).to_string()
+            }
+        }
+        Some("lease.release") => {
+            let token = object.get("token").and_then(Value::as_u64).unwrap_or(0);
+            let released = {
+                let mut slot = shared
+                    .arbiter
+                    .lock()
+                    .unwrap_or_else(std::sync::PoisonError::into_inner);
+                let released = slot.table.release(token).is_some();
+                if released {
+                    arbiter_persist(&shared.state_root, &slot.table);
+                }
+                released
+            };
+            if released {
+                shared.log_write("lease", &format!("release token={token}"));
+            }
+            json!({"ok": true, "token": token, "released": released}).to_string()
+        }
+        Some("lease.list") => json!({"ok": true, "leases": arbiter_live_json(shared)}).to_string(),
         Some("vault.status") => {
             let mut value = vault_status_json(shared);
             value["ok"] = json!(true);
@@ -2013,6 +2220,8 @@ pub(crate) fn run_daemon(
         draining: false,
         next_job: 0,
     };
+    let arbiter = arbiter_load(&state_root);
+    arbiter_persist(&state_root, &arbiter.table);
     let shared = Arc::new(Shared {
         core: Mutex::new(core),
         vault: Mutex::new(vault_slot_init()),
@@ -2021,6 +2230,7 @@ pub(crate) fn run_daemon(
         shutdown: AtomicBool::new(false),
         shutdown_reason: Mutex::new(None),
         session_lock: Mutex::new(()),
+        arbiter: Mutex::new(arbiter),
     });
     {
         let vault_state = if shared
@@ -2311,6 +2521,9 @@ pub(crate) fn probe_daemon(state_dir: &Path, default_socket: &Path) -> DaemonSta
 fn apply_daemon_value(info: &mut DaemonStatus, value: &Value, live: bool) {
     if let Some(vault) = value.get("vault") {
         info.vault = Some(vault.clone());
+    }
+    if let Some(leases) = value.get("leases").and_then(Value::as_array) {
+        info.leases = leases.clone();
     }
     if let Some(pid) = value
         .get("pid")

@@ -28,7 +28,10 @@ pub use cell::{FIELDS, IntentResolver, facet_for_field, field_value};
 pub use engine::{Engine, IntentStore, Record, Txn, TxnState};
 pub use enumerate::{EnumeratedItem, ItemSet, enumerate, now_unix};
 pub use lease::{
-    LEASE_TTL_SECS, LeaseBlock, LeaseInfo, acquire_plan_lease, plan_lease_keys, release_lease,
+    LEASE_TTL_SECS, LeaseBlock, LeaseBlock as LeaseConflictBlock, LeaseGrant, LeaseInfo,
+    LeaseSource, LeaseTable, acquire_plan_lease, acquire_plan_lease_arbitrated,
+    arbiter_socket_path, live_leases, plan_lease_keys, release_lease, release_lease_grant,
+    renew_lease_grant,
 };
 pub use model::{
     Constraints, Fields, Goal, ObjectType, ObjectsQuery, Parsed, Postcondition, Question, parse,

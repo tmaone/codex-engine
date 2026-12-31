@@ -1366,7 +1366,7 @@ fn status_output(ctx: &ServiceContext, json_output: bool) -> Result<String, Code
                 .unwrap_or_else(|| "null".to_string())
         };
         return Ok(format!(
-            "manager: {}\nunit: {}\ninstalled: {installed}\nloaded: {loaded}\nrunning: {running}\npid: {}\nlive: {}\nuptime_s: {}\nversion: {}\nsocket: {}\nworkers: {}\nqueue_depth: {}\nlast_restart: {}\nreloads: {}\nsegment: {}\n",
+            "manager: {}\nunit: {}\ninstalled: {installed}\nloaded: {loaded}\nrunning: {running}\npid: {}\nlive: {}\nuptime_s: {}\nversion: {}\nsocket: {}\nworkers: {}\nqueue_depth: {}\nlast_restart: {}\nreloads: {}\nleases: {}\nsegment: {}\n",
             ctx.manager.name(),
             ctx.unit_path
                 .as_ref()
@@ -1386,6 +1386,7 @@ fn status_output(ctx: &ServiceContext, json_output: bool) -> Result<String, Code
                 .map(Value::to_string)
                 .unwrap_or_else(|| "null".to_string()),
             optional(daemon.reloads),
+            daemon.leases.len(),
             segment
         ));
     }
@@ -1411,6 +1412,7 @@ fn status_output(ctx: &ServiceContext, json_output: bool) -> Result<String, Code
         "last_restart": daemon.last_restart,
         "reloads": daemon.reloads,
         "vault": daemon.vault,
+        "leases": daemon.leases,
         "segment": segment,
     });
     let mut text = serde_json::to_string(&value)

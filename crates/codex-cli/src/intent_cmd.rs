@@ -155,6 +155,8 @@ pub(crate) fn run_intent(cmd: crate::cli::IntentCommand) -> Result<String, Codex
                     "report": record.report_line(),
                     "verification": record.verification,
                     "txn": record.txn,
+                    "lease": record.lease_source.map(|source| source.name()),
+                    "blocked_by": record.blocked_by,
                 });
                 serde_json::to_string_pretty(&value)
                     .map_err(|error| validation(format!("cannot serialize the report: {error}")))

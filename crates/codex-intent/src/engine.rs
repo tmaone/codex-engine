@@ -160,6 +160,20 @@ pub struct Record {
     /// The holder that blocked the last run when a lease collided (`T170`).
     #[serde(default)]
     pub blocked_by: Option<String>,
+    /// Where the last run's lease was granted: the daemon arbiter (`daemon`) or the
+    /// process-local fallback (`local`) — T180, §28.2.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub lease_source: Option<crate::lease::LeaseSource>,
+}
+
+/// The `blocked_by` label: the holder id alone for a process-local lease, and the holder plus
+/// `(pid N, host)` when the daemon arbiter named the holder's process (T180).
+fn blocked_by_label(block: &crate::lease::LeaseBlock) -> String {
+    match (block.pid, block.host.as_deref()) {
+        (Some(pid), Some(host)) => format!("{} (pid {pid}, {host})", block.holder),
+        (Some(pid), None) => format!("{} (pid {pid})", block.holder),
+        (None, _) => block.holder.clone(),
+    }
 }
 
 impl Record {
@@ -354,6 +368,7 @@ impl Engine {
             created: now,
             lease: None,
             blocked_by: None,
+            lease_source: None,
         };
         self.store.save(&record)?;
         Ok(record)
@@ -399,21 +414,23 @@ impl Engine {
         // the plan's write set compiled into an arbiter lease (§28.2): a second intent touching
         // the same paths is blocked by the holder and serializes behind the TTL
         let holder = plan.id.clone();
-        let lease = match crate::lease::acquire_plan_lease(
+        // the daemon arbiter when it answers (cross-process), the process-local table otherwise
+        let grant = match crate::lease::acquire_plan_lease_arbitrated(
             &plan,
             &holder,
             crate::lease::LEASE_TTL_SECS,
         ) {
-            Ok(lease) => lease,
+            Ok(grant) => grant,
             Err(block) => {
                 record.lease = Some(block.lease.as_ref().clone());
-                record.blocked_by = Some(block.holder.clone());
+                record.lease_source = None;
+                record.blocked_by = Some(blocked_by_label(&block));
                 self.store.save(&record)?;
                 return Err(CodexError::Coded(ErrorPayload::new(
                     ErrorCode::Busy,
                     format!(
                         "intent `{id}` is blocked_by `{}` holding the lease on {} (token {}, expires at {})",
-                        block.holder,
+                        blocked_by_label(&block),
                         block.keys.join(", "),
                         block.token,
                         block.expires_at
@@ -423,20 +440,24 @@ impl Engine {
         };
         if options.dry_run {
             // a dry-run leaves the record planned and returns the planned outcome
-            crate::lease::release_lease(lease.token);
+            crate::lease::release_lease_grant(&grant);
+            record.lease = Some(grant.lease.clone());
+            record.lease_source = Some(grant.source);
+            record.blocked_by = None;
             record.outcome = Some(execute_with(graph, &plan, options)?);
             return Ok(record);
         }
-        record.lease = Some(lease.clone());
+        record.lease = Some(grant.lease.clone());
+        record.lease_source = Some(grant.source);
         record.blocked_by = None;
         let outcome = match execute_with(graph, &plan, options) {
             Ok(outcome) => outcome,
             Err(error) => {
-                crate::lease::release_lease(lease.token);
+                crate::lease::release_lease_grant(&grant);
                 return Err(error);
             }
         };
-        crate::lease::release_lease(lease.token);
+        crate::lease::release_lease_grant(&grant);
         record.txn.steps_done = outcome
             .steps
             .iter()

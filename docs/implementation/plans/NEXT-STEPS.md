@@ -311,3 +311,12 @@ M5 **closed** (2026-12-30): `tests/M5-EXIT.md`; carried item: zsh/bash adapters 
   the bash adapter (`shell.installed.<name>`). Exit `tests/CONVERGENCE-C-EXIT.md`; record D313;
   CONVERGENCE-C-RESULTS.md. Remains carried: env card man/`--help`/runtime probing.
 
+## T180 daemon arbiter (2026-12-31)
+
+- Cross-process leases: the lease table lives in the daemon (`leases.json`, persisted monotonic
+  fencing token) behind the socket ops `lease.acquire` / `lease.renew` / `lease.release` /
+  `lease.list`; `Engine::run` consults the arbiter (`E_BUSY` + `blocked_by` naming holder and
+  pid/host; unreachable → process-local fallback recorded `lease_source: "local"`);
+  `codex daemon status --json` lists live leases. Exit `tests/DAEMON-ARBITER-EXIT.md`; record
+  D314; DAEMON-ARBITER-RESULTS.md. Carried: a renewal heartbeat for runs longer than the TTL.
+
