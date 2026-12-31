@@ -1,19 +1,38 @@
 //! The interactive loop (§21.10): raw mode, the alternate screen, crossterm events read with
 //! the idle deadline, and a repaint only when something displayed changed.
+//!
+//! The live loop ([`run_live`]) runs the same loop with the workspace wired to the graph, the
+//! journal and the metric sampler (`T181`): submitted lines are recorded, the clock ticks at
+//! most once a second, and the open metric widgets sample at their cadences.
 
 use std::io::Write;
 use std::time::{Duration, Instant};
 
 use crate::app::{App, Effect};
 use crate::keys::{Code, Key, Mods};
+use crate::live::Live;
 use crate::render_to_text;
 
 /// The interactive loop: raw mode, the alternate screen, events read with the idle deadline
 /// (§21.10: poll with a timeout; a repaint only when something displayed changed).
-pub fn run(mut app: App) -> Result<(), String> {
+pub fn run(app: App) -> Result<(), String> {
+    run_inner(app, None)
+}
+
+/// The live loop: as [`run`], with the graph, journal and metric wiring of [`Live`]. The
+/// journal is closed (footer written) when the loop returns — on quit, on Ctrl+C at the prompt,
+/// and on an error.
+pub fn run_live(app: App, live: Live) -> Result<(), String> {
+    run_inner(app, Some(live))
+}
+
+fn run_inner(mut app: App, mut live: Option<Live>) -> Result<(), String> {
     use crossterm::event::{self, Event};
     use crossterm::terminal::{disable_raw_mode, enable_raw_mode};
 
+    if let Some(live) = live.as_mut() {
+        live.wire(&mut app);
+    }
     enable_raw_mode().map_err(|error| format!("raw mode failed: {error}"))?;
     let mut stdout = std::io::stdout();
     let _ = stdout.write_all(b"\x1b[?1049h\x1b[?25l");
@@ -46,7 +65,8 @@ pub fn run(mut app: App) -> Result<(), String> {
             match event::read() {
                 Ok(Event::Key(key_event)) => {
                     let key = map_key(key_event);
-                    for effect in app.handle_key(key, Instant::now()) {
+                    let effects = app.handle_key(key, Instant::now());
+                    for effect in effects {
                         match effect {
                             Effect::Quit => break 'outer Ok(()),
                             Effect::PassThrough(bytes) => {
@@ -66,10 +86,18 @@ pub fn run(mut app: App) -> Result<(), String> {
                                 let _ = stdout.write_all(b"\x1b[?1049h\x1b[?25l");
                                 app.dirty = true;
                             }
-                            Effect::Submit(line) => {
-                                app.prompt.set_input(line);
-                            }
+                            Effect::Submit(line) => match live.as_mut() {
+                                Some(live) => live.submit(&mut app, &line),
+                                None => app.prompt.set_input(line),
+                            },
                         }
+                    }
+                    let events = std::mem::take(&mut app.command_events);
+                    if let Some(live) = live.as_mut() {
+                        for (line, outcome) in events {
+                            live.command(&mut app, &line, &outcome);
+                        }
+                        live.refresh(&mut app);
                     }
                 }
                 Ok(Event::Resize(_, _)) => app.dirty = true,
@@ -79,11 +107,18 @@ pub fn run(mut app: App) -> Result<(), String> {
         if now.duration_since(last_tick) >= Duration::from_secs(1) {
             last_tick = now;
             app.micro.tick(now);
+            if let Some(live) = live.as_mut() {
+                live.tick(&mut app, now);
+            }
         }
     };
     let _ = stdout.write_all(b"\x1b[?25h\x1b[?1049l");
     let _ = stdout.flush();
     let _ = disable_raw_mode();
+    if let Some(live) = live {
+        let outcome = if result.is_ok() { "ok" } else { "error" };
+        live.close(outcome);
+    }
     result
 }
 

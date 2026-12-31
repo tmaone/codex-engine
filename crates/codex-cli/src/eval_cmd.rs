@@ -190,6 +190,7 @@ fn tui_default() -> ExitCode {
         glyphs_test: false,
         planes: None,
         cards: None,
+        harness: None,
     });
     ExitCode::from(u8::try_from(code).unwrap_or(1))
 }

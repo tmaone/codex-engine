@@ -21,7 +21,7 @@ use crate::switches::SwitchStore;
 ///
 /// `Graph::host()` mounts every one of them: `env`, `fs`, `bin`, `shell` with a provider here
 /// and the rest absent (R1: they exist and report `@status = "absent"`, never an error).
-pub const KNOWN_DOMAINS: [&str; 16] = [
+pub const KNOWN_DOMAINS: [&str; 17] = [
     "sys",
     "env",
     "fs",
@@ -38,12 +38,14 @@ pub const KNOWN_DOMAINS: [&str; 16] = [
     "net",
     "lib",
     "user",
+    "session",
 ];
 
 /// The domains `Graph::host()` provides a resolver for (M0 plus the M2.5 `shell`, `comp` and
 /// `ctx` domains).
-pub const PROVIDED_DOMAINS: [&str; 8] =
-    ["env", "fs", "bin", "shell", "comp", "ctx", "sys", "config"];
+pub const PROVIDED_DOMAINS: [&str; 9] = [
+    "env", "fs", "bin", "shell", "comp", "ctx", "sys", "config", "session",
+];
 
 /// The graph: one [`Mount`] per registered domain and the [`EpochClock`] every cell is stamped
 /// with.
@@ -147,6 +149,7 @@ impl Graph {
         graph.mount(Box::new(shell));
         graph.mount(Box::new(comp));
         graph.mount(Box::new(ctx));
+        graph.mount(Box::new(crate::session::SessionResolver::from_env()));
         let started = std::time::Instant::now();
         let probe = crate::nix::NixProbe::from_host(&host);
         row("NixProbe", started);

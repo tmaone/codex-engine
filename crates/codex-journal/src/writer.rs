@@ -200,6 +200,16 @@ impl SessionWriter {
         &self.id
     }
 
+    /// The card as last written (the open card; rewritten at close).
+    pub fn card(&self) -> &Card {
+        &self.card
+    }
+
+    /// The records appended so far.
+    pub fn records(&self) -> &[Record] {
+        &self.records
+    }
+
     /// The session file path.
     pub fn path(&self) -> &Path {
         &self.path

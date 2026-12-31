@@ -27,6 +27,7 @@ pub(crate) struct TuiOptions {
     pub glyphs_test: bool,
     pub planes: Option<std::path::PathBuf>,
     pub cards: Option<std::path::PathBuf>,
+    pub harness: Option<String>,
 }
 
 /// Run `codex tui`.
@@ -45,6 +46,7 @@ pub(crate) fn run(options: TuiOptions) -> i32 {
         glyphs_test,
         planes,
         cards,
+        harness,
     } = options;
     if triggers {
         for rule in &BUILTINS {
@@ -103,6 +105,16 @@ pub(crate) fn run(options: TuiOptions) -> i32 {
             }
         }
         return i32::from(failed);
+    }
+    if let Some(script) = harness {
+        return run_harness_mode(
+            &script,
+            snapshot.as_deref(),
+            theme.as_deref(),
+            preset.as_deref(),
+            ascii,
+            view.as_deref(),
+        );
     }
     if let Some(size) = snapshot {
         let (width, height) = parse_size(&size).unwrap_or((100, 30));
@@ -208,13 +220,97 @@ pub(crate) fn run(options: TuiOptions) -> i32 {
             }
         }
     } else {
-        let app = build_app(theme.as_deref(), preset.as_deref());
-        match codex_tui::interactive::run(app) {
+        // the live workspace: the bars, the graph pane, the views and the journal are wired
+        let mut app = build_app(theme.as_deref(), preset.as_deref());
+        if let Some(view_name) = view.as_deref() {
+            match codex_tui::views::ViewId::parse(view_name) {
+                Some(view) => app.switch_view(view),
+                None => {
+                    eprintln!(
+                        "codex tui: unknown view `{view_name}` (work, sessions, jobs, metrics, planes)"
+                    );
+                    return 2;
+                }
+            }
+        }
+        let live = live_bindings();
+        match codex_tui::interactive::run_live(app, live) {
             Ok(()) => 0,
             Err(error) => {
                 eprintln!("codex tui: {error}");
                 1
             }
+        }
+    }
+}
+
+/// The live bindings for the workspace: the cwd, the session root and the host graph.
+fn live_bindings() -> codex_tui::Live {
+    let cwd = std::env::current_dir()
+        .map(|path| path.display().to_string())
+        .unwrap_or_else(|_| "/".to_string());
+    codex_tui::Live::start(cwd, Some(session_root()), Some(codex_graph::Graph::host()))
+}
+
+/// The session root: `CODEX_SESSION_DIR`, `$CODEX_STATE_DIR/sessions`,
+/// `~/.local/state/codex/sessions` (§22.3).
+fn session_root() -> std::path::PathBuf {
+    if let Ok(dir) = std::env::var("CODEX_SESSION_DIR")
+        && !dir.is_empty()
+    {
+        return std::path::PathBuf::from(dir);
+    }
+    if let Ok(state) = std::env::var("CODEX_STATE_DIR")
+        && !state.is_empty()
+    {
+        return std::path::PathBuf::from(state).join("sessions");
+    }
+    let home = std::env::var("HOME").unwrap_or_else(|_| ".".to_string());
+    std::path::PathBuf::from(home).join(".local/state/codex/sessions")
+}
+
+/// `codex tui --harness <script> [--snapshot WxH]`: the documented headless harness — the live
+/// workspace state machine driven by a script (`keys:<text>; tick:<ms>; cmd:<line>; quit`),
+/// journaling into the session root, printing the final frame.
+fn run_harness_mode(
+    script: &str,
+    size: Option<&str>,
+    theme: Option<&str>,
+    preset: Option<&str>,
+    ascii: bool,
+    view: Option<&str>,
+) -> i32 {
+    let (width, height) = size.and_then(parse_size).unwrap_or((90, 24));
+    let mut app = build_app(theme, preset);
+    if ascii {
+        app.theme = app.theme.with_ascii_glyphs();
+    }
+    if let Some(view_name) = view {
+        match codex_tui::views::ViewId::parse(view_name) {
+            Some(view) => app.switch_view(view),
+            None => {
+                eprintln!(
+                    "codex tui: unknown view `{view_name}` (work, sessions, jobs, metrics, planes)"
+                );
+                return 2;
+            }
+        }
+    }
+    let mut live = live_bindings();
+    live.wire(&mut app);
+    let _ = codex_tui::live::run_harness(&mut app, &mut live, script);
+    match codex_tui::live::harness_screen(&mut app, width, height) {
+        Ok(lines) => {
+            for line in lines {
+                println!("{line}");
+            }
+            live.close("ok");
+            0
+        }
+        Err(error) => {
+            live.close("error");
+            eprintln!("codex tui: {error}");
+            1
         }
     }
 }

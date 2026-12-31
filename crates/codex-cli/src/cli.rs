@@ -475,6 +475,10 @@ command run)."
         /// Discovery cards directory (JSON cards) for the planes view
         #[arg(long)]
         cards: Option<std::path::PathBuf>,
+        /// Run the documented headless harness on the live workspace: `keys:<text>; tick:<ms>;
+        /// cmd:<line>` (prints the final frame; journals into the session root)
+        #[arg(long, value_name = "SCRIPT")]
+        harness: Option<String>,
     },
 }
 

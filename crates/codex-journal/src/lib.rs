@@ -12,6 +12,7 @@ pub mod echo;
 pub mod file;
 pub mod preamble;
 pub mod record;
+pub mod store;
 pub mod time;
 pub mod writer;
 
@@ -24,4 +25,5 @@ pub use echo::{EchoGlyphs, EchoInput, EchoMode, GutterTime, RenderedEcho, render
 pub use file::{Footer, SessionFile, read_session};
 pub use preamble::{Preamble, preamble, preamble_lines};
 pub use record::{Kind, Record};
+pub use store::{StoreRecord, StoreSession};
 pub use writer::{SessionMeta, SessionWriter};

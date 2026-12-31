@@ -170,6 +170,24 @@ pub enum Facet {
     Capabilities,
     /// `@providers` — the providers of a capability or of a toolchain's capabilities (§11.3).
     Providers,
+    /// `@started` — when a session opened (`session.<id>`, §22.1).
+    Started,
+    /// `@ended` — when a session closed (`session.<id>`, §22.1).
+    Ended,
+    /// `@cwd` — the session's working directory (`session.<id>`, §22.1).
+    Cwd,
+    /// `@project` — the session's project root (`session.<id>`, §22.1).
+    Project,
+    /// `@steps` — the number of steps in the session (`session.<id>`, §22.1).
+    Steps,
+    /// `@tags` — the session's tags (`session.<id>`, §22.1).
+    Tags,
+    /// `@topics` — the session's topics (`session.<id>`, §22.1).
+    Topics,
+    /// `@outcome` — the session's outcome when closed (`session.<id>`, §22.1).
+    Outcome,
+    /// `@path` — where the session's journal file lives (`session.<id>`, §22.1, §22.7).
+    Path,
 }
 
 /// Which §7.4 paragraph a facet comes from — for documentation and the completeness tests.
@@ -270,6 +288,15 @@ impl Facet {
         Facet::Values,
         Facet::Capabilities,
         Facet::Providers,
+        Facet::Started,
+        Facet::Ended,
+        Facet::Cwd,
+        Facet::Project,
+        Facet::Steps,
+        Facet::Tags,
+        Facet::Topics,
+        Facet::Outcome,
+        Facet::Path,
     ];
 
     /// The static description of this facet.
@@ -745,6 +772,69 @@ impl Facet {
                 section: "§11.3",
                 meaning: "the providers of a capability, or of every capability of a toolchain (R123)",
             },
+            F::Started => FacetSpec {
+                name: "started",
+                ty: "string",
+                group: FacetGroup::Section,
+                section: "§22.1",
+                meaning: "when the session opened (RFC 3339)",
+            },
+            F::Ended => FacetSpec {
+                name: "ended",
+                ty: "string",
+                group: FacetGroup::Section,
+                section: "§22.1",
+                meaning: "when the session closed (RFC 3339; null while open)",
+            },
+            F::Cwd => FacetSpec {
+                name: "cwd",
+                ty: "string",
+                group: FacetGroup::Section,
+                section: "§22.1",
+                meaning: "the session's working directory at open",
+            },
+            F::Project => FacetSpec {
+                name: "project",
+                ty: "string",
+                group: FacetGroup::Section,
+                section: "§22.1",
+                meaning: "the project root the session belongs to (null when none)",
+            },
+            F::Steps => FacetSpec {
+                name: "steps",
+                ty: "int",
+                group: FacetGroup::Section,
+                section: "§22.1",
+                meaning: "the number of steps recorded in the session",
+            },
+            F::Tags => FacetSpec {
+                name: "tags",
+                ty: "list",
+                group: FacetGroup::Section,
+                section: "§22.1",
+                meaning: "the session's tags",
+            },
+            F::Topics => FacetSpec {
+                name: "topics",
+                ty: "list",
+                group: FacetGroup::Section,
+                section: "§22.1",
+                meaning: "the session's topics",
+            },
+            F::Outcome => FacetSpec {
+                name: "outcome",
+                ty: "string",
+                group: FacetGroup::Section,
+                section: "§22.1",
+                meaning: "the session's outcome once closed (null while open)",
+            },
+            F::Path => FacetSpec {
+                name: "path",
+                ty: "string",
+                group: FacetGroup::Section,
+                section: "§22.1, §22.7",
+                meaning: "the session's journal file path",
+            },
         }
     }
 
@@ -1102,7 +1192,22 @@ mod tests {
     /// The section facets later than §7.4, each documented in its own section rather than a
     /// §7.4 row: the env chain/doc/values facets (§10.2–§10.3, §10.5) and the toolchain
     /// capabilities/providers facets (§11.1, §11.3).
-    const SECTION_FACETS: &[&str] = &["chain", "doc", "values", "capabilities", "providers"];
+    const SECTION_FACETS: &[&str] = &[
+        "chain",
+        "doc",
+        "values",
+        "capabilities",
+        "providers",
+        "started",
+        "ended",
+        "cwd",
+        "project",
+        "steps",
+        "tags",
+        "topics",
+        "outcome",
+        "path",
+    ];
 
     #[test]
     fn facet_set_is_complete_against_7_4() {

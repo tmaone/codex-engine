@@ -130,6 +130,9 @@ pub struct App {
     pub now: Instant,
     /// The outcome of the last `run_command` (for tests and the CLI).
     pub last_command: Option<String>,
+    /// Every `:command` that ran, in order, with its outcome (the live loop records them into
+    /// the journal — T181).
+    pub command_events: Vec<(String, Result<String, String>)>,
 }
 
 impl Default for App {
@@ -188,6 +191,7 @@ impl App {
             job_alpha_setting: None,
             now: Instant::now(),
             last_command: None,
+            command_events: Vec::new(),
         }
     }
 
@@ -312,6 +316,8 @@ impl App {
             Ok(line) => self.last_command = Some(line.clone()),
             Err(error) => self.last_command = Some(error.clone()),
         }
+        self.command_events
+            .push((trimmed.to_string(), outcome.clone()));
         self.dirty = true;
         outcome
     }
@@ -611,6 +617,12 @@ impl App {
             return effects;
         }
         let host = self.host_focus();
+        // Ctrl+C at the prompt leaves the workspace cleanly (the journal footer is written on
+        // quit); in a host pane it is the interrupt that always reaches the program (R47)
+        if crate::keys::is_interrupt(key) && !host {
+            effects.push(Effect::Quit);
+            return effects;
+        }
         match self.keymap.resolve(key, host, self.locked) {
             Resolution::PassThrough => {
                 if host {

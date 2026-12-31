@@ -116,8 +116,14 @@ pub fn list(session_root: &Path) -> Vec<CardLite> {
             }
         }
     }
-    if cards.is_empty() {
-        cards = scan_cards(session_root);
+    // merge the card slots of sessions not yet in the catalog (a running session has its card
+    // from the moment it opens; the catalog line lands at close, §22.7)
+    let mut seen: std::collections::BTreeSet<String> =
+        cards.iter().map(|card| card.id.clone()).collect();
+    for card in scan_cards(session_root) {
+        if seen.insert(card.id.clone()) {
+            cards.push(card);
+        }
     }
     cards.sort_by(|a, b| b.created.cmp(&a.created).then_with(|| a.id.cmp(&b.id)));
     cards

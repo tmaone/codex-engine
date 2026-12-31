@@ -61,4 +61,45 @@ Executor: **development** session (sequential, `main`); persona per `AGENTS.md`.
 
 ## ACK
 
+ACK — ORD-177 (T181) taken: `crates/codex-journal/src/store.rs` (derived store, full-text find,
+rebuild) + `catalog.rs` open-session merge + `writer.rs` accessors; `crates/codex-graph/src/session.rs`
+(`session."<id>"` cells) + domains + `codex-proto` §22.1 section facets; `crates/codex-tui/src/live.rs`
+(live wiring, harness) + `interactive.rs` `run_live` + `app.rs` (`command_events`, Ctrl+C);
+`crates/codex-cli/src/{tui_cmd.rs, session_cmd.rs, cli.rs, main.rs, eval_cmd.rs}`; tests
+`crates/codex-tui/tests/tui_wiring.rs` and `crates/codex-cli/tests/tui_wiring_a.rs`;
+`plans/TUI-WIRING-A-RESULTS.md`; record D315; `tests/TUI-WIRING-A-EXIT.md`; NEXT-STEPS.
+
 ## RESULT
+
+Delivered on `main`; `tests/TUI-WIRING-A-EXIT.md`; `docs/implementation/plans/TUI-WIRING-A-RESULTS.md`;
+record D315; NEXT-STEPS entry added.
+
+- **Session store** — `codex_journal::store`: `<session-root>/store/<id>.json` (card + record
+  texts + footer flag), `rebuild` (catalog + store via `session reindex`), `find` (full text over
+  card fields and record texts; journal fallback), `write_from_writer` per record. `catalog::list`
+  merges the card slots of sessions not yet closed — a running session is listed while it runs.
+  `session find` reads the store; `close`/`append` update it.
+- **Session cells** — `SessionResolver` (`session` domain, 9th provided of 17 known) answers
+  `session."<id>"` with `@started`, `@ended`, `@cwd`, `@project`, `@steps`, `@tags`, `@topics`,
+  `@outcome`, `@path`, `@size`, `@status`; nine §22.1 section facets added to `codex-proto`'s
+  closed vocabulary (`SECTION_FACETS` in the proto test). `codex j session <verb>` resolves like
+  `codex j <verb>`.
+- **Live loop** — `codex_tui::live::Live` opens a `SessionWriter`; prompt submits are `prompt`
+  records, `:commands` are `eval` + `output`/`error`; close writes the card, the footer, the
+  catalog line and the store document; Ctrl+C at the prompt quits cleanly (a host pane still gets
+  Ctrl+C). `interactive::run_live` runs the terminal loop with `Live`.
+- **Sampling loop** — cpu, mem and disk io widgets attached in `wire`, sampled in `tick` at their
+  own intervals (1 s / 1 s / 5 s); idle deadline stays 1 s.
+- **Wired default** — `codex tui` interactive runs `run_live` with cwd, session root and
+  `Graph::host()`: graph pane body from the graph's `fs` children (plus echo lines and the
+  session id), bars `dir`/`loc`/`clock`/`state`/`fg`/`tree`, views from the live store;
+  `--snapshot` keeps its deterministic values. Documented harness `codex tui --harness "<script>"`
+  (`keys:<text>; tick:<ms>; cmd:<line>; quit`).
+- Tests: `crates/codex-cli/tests/tui_wiring_a.rs` (3: harness journal/store/cells/reindex/views;
+  PTY session listed while running, footer on Ctrl+C exit, SIGKILL readable prefix; interactive
+  default wiring vs deterministic snapshot) and `crates/codex-tui/tests/tui_wiring.rs` (2: live
+  metric cadences + idle 1 s wake; harness records prompt/eval/output into journal and store).
+- `cargo fmt --all -- --check` clean; `cargo clippy --workspace --all-targets -- -D warnings`
+  clean; `cargo test --workspace --no-fail-fast` **1226 passed, 0 failed**; docs built.
+- Carried: lazygit handover, real-terminal NFR measurements.
+

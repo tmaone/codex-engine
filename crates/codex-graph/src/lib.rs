@@ -66,6 +66,7 @@ pub mod node;
 pub mod planes;
 pub mod provider;
 pub mod resolver;
+pub mod session;
 mod shell;
 pub mod switches;
 
@@ -94,6 +95,7 @@ pub use nix::{
 pub use node::{NodeAnswer, NodeBackend, NodeResolver};
 pub use provider::{ProviderResolver, ProviderTable};
 pub use resolver::Resolver;
+pub use session::SessionResolver;
 pub use shell::ShellResolver;
 pub use switches::{
     BinSwitchTable, CACHE_ENV_NAME, CORPUS_ENV_NAMES, MACOS_SNAPSHOT, RG_SEED_HELP,

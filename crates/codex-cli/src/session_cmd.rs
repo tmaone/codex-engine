@@ -66,7 +66,9 @@ pub(crate) fn run(command: &SessionCommand) -> i32 {
             };
             match SessionWriter::reopen(Path::new(&lite.path)).and_then(|mut writer| {
                 let record = writer.append(kind, "user", text.clone())?;
-                Ok(record.seq)
+                let seq = record.seq;
+                let _ = codex_journal::store::write_from_writer(&root, &writer);
+                Ok(seq)
             }) {
                 Ok(seq) => {
                     println!("seq={seq}");
@@ -84,6 +86,9 @@ pub(crate) fn run(command: &SessionCommand) -> i32 {
             match SessionWriter::reopen(&path).and_then(|writer| writer.close(outcome)) {
                 Ok(card) => {
                     if let Err(error) = catalog::append_card_lite(&root, &card, &path) {
+                        return fail(&error);
+                    }
+                    if let Err(error) = codex_journal::store::write_from_path(&root, &path) {
                         return fail(&error);
                     }
                     println!("closed {} · {}", card.id, card.summary_short);
@@ -112,7 +117,8 @@ pub(crate) fn run(command: &SessionCommand) -> i32 {
         }
         SessionCommand::Find { query, json, root } => {
             let root = session_root(root.clone());
-            let cards = catalog::find(&root, query);
+            // full text over the derived store (records + card fields); falls back to the journals
+            let cards = codex_journal::store::find(&root, query);
             if *json {
                 for card in &cards {
                     if let Ok(line) = serde_json::to_string(card) {
@@ -216,10 +222,15 @@ pub(crate) fn run(command: &SessionCommand) -> i32 {
         SessionCommand::Reindex { root } => {
             let root = session_root(root.clone());
             match catalog::reindex(&root) {
-                Ok(count) => {
-                    println!("catalog rebuilt: {count} sessions");
-                    0
-                }
+                Ok(count) => match codex_journal::store::rebuild(&root) {
+                    Ok(stored) => {
+                        println!(
+                            "catalog rebuilt: {count} sessions · store rebuilt: {stored} documents"
+                        );
+                        0
+                    }
+                    Err(error) => fail(&error),
+                },
                 Err(error) => fail(&error),
             }
         }

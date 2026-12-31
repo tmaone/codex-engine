@@ -320,3 +320,15 @@ M5 **closed** (2026-12-30): `tests/M5-EXIT.md`; carried item: zsh/bash adapters 
   `codex daemon status --json` lists live leases. Exit `tests/DAEMON-ARBITER-EXIT.md`; record
   D314; DAEMON-ARBITER-RESULTS.md. Carried: a renewal heartbeat for runs longer than the TTL.
 
+## T181 TUI wiring A (2026-12-31)
+
+- The workspace wired to the graph: live session recording from the interactive loop (prompt /
+  eval / output records, footer on quit, readable prefix on SIGKILL), running sessions listed via
+  the catalog merge, derived session store (`store/<id>.json`, full-text `session find`,
+  `session reindex` rebuilds), `session."<id>"` cells in `codex-graph` (nine §22.1 facets),
+  live metric sampling loop (cpu/mem 1 s, disk io 5 s; idle wake 1 s), wired interactive default
+  (graph pane body, live bars, prompt input, live views) and the documented harness
+  `codex tui --harness "<script>"`. Exit `tests/TUI-WIRING-A-EXIT.md`; record D315;
+  TUI-WIRING-A-RESULTS.md. `codex j session <verb>` resolves like `codex j <verb>`.
+  Carried: lazygit handover, real-terminal NFR measurements.
+

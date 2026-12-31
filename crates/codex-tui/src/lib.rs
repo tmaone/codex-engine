@@ -23,6 +23,7 @@ pub mod interactive;
 pub mod jobs;
 pub mod keys;
 pub mod layout;
+pub mod live;
 pub mod metrics;
 pub mod micro;
 pub mod mouse;
@@ -49,6 +50,7 @@ pub use hist::HistRing;
 pub use jobs::{JobRow, job_rows, sheet_lines};
 pub use keys::{Action, Code, Key, Keymap, Mods, Preset, Resolution};
 pub use layout::{Direction, Node, Pane, PaneId, PaneKind, SplitDir, Tabs, Workspace};
+pub use live::Live;
 pub use metrics::{MetricKind, MetricSet, MetricView, MetricWidget, Sample, Sampler, SysSampler};
 pub use micro::{BUILTINS, CARRIED_RULES, Engine, Facts, MicroPane, Trigger};
 pub use mouse::{

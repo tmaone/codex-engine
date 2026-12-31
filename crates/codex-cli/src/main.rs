@@ -260,7 +260,14 @@ fn prepare(raw: Vec<String>) -> Prep {
             return Prep::Done(ExitCode::SUCCESS);
         }
         let mut argv = vec!["codex".to_string(), surface.canonical.to_string()];
-        argv.extend(rest.iter().cloned());
+        // `codex j session find …` — the surface followed by its own canonical name resolves to
+        // the same verb (`codex j find …`)
+        let start = if rest.len() > 1 && rest[0] == surface.canonical {
+            1
+        } else {
+            0
+        };
+        argv.extend(rest[start..].iter().cloned());
         return Prep::Cli(argv);
     }
     if !first.starts_with('-')
@@ -342,6 +349,7 @@ fn main() -> ExitCode {
             glyphs_test,
             planes,
             cards,
+            harness,
         } => {
             return ExitCode::from(
                 u8::try_from(tui_cmd::run(tui_cmd::TuiOptions {
@@ -358,6 +366,7 @@ fn main() -> ExitCode {
                     glyphs_test,
                     planes,
                     cards,
+                    harness,
                 }))
                 .unwrap_or(1),
             );
