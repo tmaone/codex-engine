@@ -96,6 +96,28 @@ The families, with where they are being closed:
 | release packaging: Homebrew tap, Linux packaging, Linux cold-start leg on a local host | open — release gate |
 | CLI help accent amber → lavender | **done** (2026-12-31, brand pass) |
 
+## 6b. The question ledger (open Q records)
+
+106 Q records are `open` (86 `decides: user`, the rest the implementer/research); 12 are `closed`
+by a decision record (Q2/Q11/Q30 → D23/D55, Q103–Q110 → the owner's research answers 2-R82/2-R83,
+Q125/Q126 → D269/D270). **None of them gates an order** — the implementation proceeds on the
+spec's stated default for each, and the Q stays as a tracking record until the owner answers.
+
+How an answer lands: the owner's word becomes a **decision record D** (`status: agreed`), the Q is
+closed pointing at it (`decides: "closed — D270 (owner answer)"`), and the spec section is folded
+in the same change. Where no answer has come, the shipped default stands and can be flipped later
+without rework.
+
+The 97 `open` D records are design-round decisions never flipped to `agreed`; most are already
+implemented (e.g. D13 "1-bit + int8 rescore" is what T143 built). Record-keeping lag, not a
+blocker.
+
+Disposition rule (the convergence pass): (a) default confirmed → close with a D; (b) owner answer
+needed → a short question sheet with a one-line recommendation each; (c) spec-text repair →
+amend the section (Q120–Q124: `E_CONFLICT_POST_COMMIT`, `E_SHAPE` in the §17.3 table,
+`shell.fish.config.paths` vs `PATH`, the `?` grammar, R285's action set); (d) already decided in
+practice → close.
+
 ## 7. What "done" means
 
 1. **Per order:** fmt + clippy + the full workspace suite green; exit doc with PASS rows; a record;
