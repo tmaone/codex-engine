@@ -32,6 +32,7 @@ pub mod config_source;
 pub mod dict;
 pub mod fn_source;
 pub mod fuzzy;
+pub mod hybrid;
 pub mod layout;
 pub mod lexical;
 pub mod node;
@@ -50,6 +51,11 @@ pub use config_source::{
 pub use dict::{PathDictionary, UNSORTED_ERROR_CODE};
 pub use fn_source::{FnSource, fn_signature};
 pub use fuzzy::{FuzzyHit, fuzzy_match};
+pub use hybrid::{
+    ChosenMode, FETCH_MAX, FETCH_MIN, FETCH_PER_LIMIT, FusedId, HybridCard, HybridResult,
+    Provenance, RRF_K, RecallMode, WEIGHT_DENSE, WEIGHT_FUZZY, WEIGHT_LEXICAL, decide, fetch_depth,
+    hybrid_recall, path_dictionary, route, rrf_fuse, shape_name,
+};
 pub use layout::{EmbedModel, IndexCounts, IndexLayout, IndexMeta, built_at_now, tantivy_version};
 pub use lexical::{
     BOOST_DESC, BOOST_KEY, BOOST_PACKAGE_DESC, BOOST_PATH, BOOST_PATH_SEGMENTS,

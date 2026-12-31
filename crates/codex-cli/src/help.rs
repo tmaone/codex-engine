@@ -144,8 +144,8 @@ pub(crate) const CMDS: &[Cmd] = &[
     Cmd {
         path: "graph recall",
         old: "recall",
-        args: "<query> [--limit n]",
-        about: "Search the discovery index — fuzzy and lexical",
+        args: "<query> [--mode …]",
+        about: "Search the discovery index — lexical, hybrid or dense",
         caption: "READ",
         hidden: false,
         on_page: true,

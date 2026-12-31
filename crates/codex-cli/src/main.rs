@@ -424,7 +424,8 @@ fn main() -> ExitCode {
             json,
             limit,
             route,
-        } => recall_cmd::run(&query, json, limit, route),
+            mode,
+        } => recall_cmd::run(&query, json, limit, route, mode),
         Command::Audit {
             since,
             path,

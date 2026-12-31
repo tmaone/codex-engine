@@ -397,7 +397,7 @@ fn cap_recall_preview(text: &str) -> String {
     out
 }
 
-fn load_dictionary(layout: &IndexLayout) -> Result<PathDictionary, CodexError> {
+pub(crate) fn load_dictionary(layout: &IndexLayout) -> Result<PathDictionary, CodexError> {
     let path = layout.dict_path();
     PathDictionary::read(&path).map_err(|error| {
         if error.code() == ErrorCode::NotFound {

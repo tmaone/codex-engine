@@ -292,3 +292,11 @@ M5 **closed** (2026-12-30): `tests/M5-EXIT.md`; carried item: zsh/bash adapters 
   Exit `tests/M3-T143-EXIT.md`; record D311; M3-T143-RESULTS.md. Next: T144 (RRF/hybrid router),
   T145 (rebuild over the full corpus + eval/latency gates).
 
+## T144 hybrid recall and the router (2026-12-31)
+
+- `codex_index::hybrid`: RRF k=60 fusion (lexical 1.0, dense 0.8) with provenance; router class
+  table (natural_language/package_intent → hybrid, path/name/flag → lexical); `--mode auto|lexical|
+  hybrid|semantic`; `degraded: semantic` recorded on any dense failure; `graph recall` JSON object
+  with `--mode`, legacy array without. Exit `tests/M3-T144-EXIT.md`; record D312;
+  M3-T144-RESULTS.md. T145: node-unit sidecar + eval/latency gates.
+

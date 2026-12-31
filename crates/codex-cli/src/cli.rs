@@ -357,6 +357,10 @@ command run)."
         /// Routing override: auto, fuzzy, lexical (semantic is not enabled in M2)
         #[arg(long, value_enum, default_value_t = RecallRouteArg::Auto)]
         route: RecallRouteArg,
+        /// Search mode: auto (the router), lexical (BM25 only), hybrid (lexical + dense RRF),
+        /// semantic (dense only). Without it the legacy route above applies
+        #[arg(long, value_enum)]
+        mode: Option<RecallModeArg>,
     },
     /// Embed text with the model runtime (`codex-models`; CPU only) — a T142 probe
     Embed {
@@ -847,6 +851,19 @@ pub(crate) enum RecallRouteArg {
     /// Tantivy BM25 lexical only
     Lexical,
     /// Semantic route (not enabled until M3)
+    Semantic,
+}
+
+/// The `--mode` search mode (`auto`, `lexical`, `hybrid`, `semantic`).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, ValueEnum)]
+pub(crate) enum RecallModeArg {
+    /// Let the router pick from the query class
+    Auto,
+    /// Tantivy BM25 lexical only — exactly the lexical order
+    Lexical,
+    /// Lexical + dense lists fused by Reciprocal Rank Fusion (k = 60)
+    Hybrid,
+    /// The semantic sidecar's dense order only
     Semantic,
 }
 
