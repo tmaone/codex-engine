@@ -61,19 +61,19 @@ The per-order status lives in `dispatch/INDEX.md`; the per-milestone acceptance 
 ## 5. Measured numbers
 
 <!-- scorecard:begin -->
-*Refreshed by `python3 tools/docs/scorecard.py` on 2026-12-31 — HEAD `29fe8bc feat(net): M9.1 A part — libp2p traversal composed (identify/AutoNAT/relay v2/DCUtR/rendezvous), non-local multiaddrs accepted; node key in the credential store with one-step migration and typed E_KEYRING_LOCKED; iroh relay, gossip, remote graph carried (T187)` (2026-12-31, tree dirty).*
+*Refreshed by `python3 tools/docs/scorecard.py` on 2026-12-31 — HEAD `a1a6c03 feat(net): M9.1 B — XChaCha20-Poly1305 shares, ciphertext-only mirror role, block-delta push+pull; codex home attach|status|detach (typed mount gap); model serving (stream, E_GRAMMAR gate, E_QUOTA max_requests, models.effective binding, local fallback); docs(sign-off) T188 (1263 tests, D0331); M9 exit; ORD-184 closed` (2026-12-31, tree dirty).*
 
 | measure | value |
 |---|---|
 | specification | v3.14 — consolidated from v3.14, SR-11–SR-16 and the Q triage D317–D325 — the §7.2, §17.3, §24.1 and §24.5 repairs |
 | chapters · section chunks | 37 · 507 |
-| records | 906 (dec 326, nfr 93, q 118, req 353, sr 16) |
+| records | 907 (dec 327, nfr 93, q 118, req 353, sr 16) |
 | open records | 97 decisions · ? questions (tracked, mostly forward-looking) |
 | crates | 26 (codex-cli, codex-contract, codex-cron, codex-dev, codex-elevated, codex-formats, codex-fuzz, codex-graph, codex-ground, codex-index, codex-intent, codex-jobs, codex-journal, codex-lang, codex-mcp, codex-models, codex-net, codex-netnode, codex-pkg, codex-proto, codex-redact, codex-secrets, codex-slots, codex-toolchain, codex-tui, codex-write) |
-| Rust lines (crates/) | 186,931 |
-| test functions | 1257 `#[test]`/`#[tokio::test]` attributes, 0 ignored (last verified full run: see the newest RESULTS sign-off) |
-| orders | 97 delivered (RESULT present) · 2 open (179, 185) |
-| carried items | 54 bullets across 15 results docs (the deferred ledger) |
+| Rust lines (crates/) | 190,362 |
+| test functions | 1264 `#[test]`/`#[tokio::test]` attributes, 2 ignored (last verified full run: see the newest RESULTS sign-off) |
+| orders | 98 delivered (RESULT present) · 1 open (179) |
+| carried items | 59 bullets across 16 results docs (the deferred ledger) |
 <!-- scorecard:end -->
 
 ## 6. The carried ledger — the gap between "milestone closed" and "spec implemented"
@@ -145,9 +145,9 @@ practice → close.
 | ORD-181 | convergence E: `dev.files` root, `dev.lsp.installed`, `os_dev_baseline`, `pkg.search.<term>`, `@resolved` providers, env-card probing, `bin.<cmd>.env` cells | **done** `8c02dbf` |
 | ORD-182 | M3.5 part 1 — the model domain, CPU half (roster, profiles, bindings, tuner, folder) | **done** `1cc143c` |
 | ORD-183 | M9.1 part A — iroh relayed path + join across hosts, libp2p federation, roster gossip, node key, `node.<alias>` domains | **done** `fee0c40` |
-| ORD-184 | M9.1 part B — workspace shares + mirrors, live mounts, model serving + quotas, M9 exit + benches | running |
-| ORD-185 | release packaging — version + CHANGELOG, Homebrew formula, Linux bundle, install.sh, release dry-run | queued |
-| ORD-179 (T145) | M3 evaluation + the three measured gates | **gated** — extraction `cards-full` 3,049 / 3,539 (ETA ~16 h) + GPU lease free; order written |
+| ORD-184 | M9.1 part B — workspace shares + mirrors, live mounts, model serving + quotas, M9 exit + benches | **done** `a1a6c03` |
+| ORD-185 | release packaging — version + CHANGELOG, Homebrew formula, Linux bundle, install.sh, release dry-run | running |
+| ORD-179 (T145) | M3 evaluation + the three measured gates | **gated** — extraction `cards-full` 3,141 / 3,539 (398 left) + GPU lease free; order written |
 | T146 | M3 exit doc | after T145 |
 | M3.5 part 2 | the coding gate run, characterisation bench, tuner `--measure` | after T145 + models/GPU |
 | release tag | the first tagged release (`v0.1.0-rc.1`) via the release workflow | after ORD-185 |

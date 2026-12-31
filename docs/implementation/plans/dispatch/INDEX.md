@@ -318,8 +318,8 @@ gated on the extraction and is dispatched when it completes.
 | 8 | [ORD-181](ORD-181-T185-convergence-e.md) | T185 — convergence E: `dev.files` against the graph root, `dev.lsp.installed`, `os_dev_baseline` plan/execute, `pkg.search.<term>`, `@resolved` providers, env card probing, `bin.<cmd>.env` cells | convergence | **done — verified** `8c02dbf`, 1245 tests, D0328 |
 | 9 | [ORD-182](ORD-182-T186-m35-part1-model-domain-cpu.md) | T186 — M3.5 part 1 (CPU half): `models` root, roster, enlist profiles, bindings + errors, the tuner + `why`, the `models/` folder | M3.5 | **done — verified** `1cc143c`, 1250 tests, D0329 |
 | 10 | [ORD-183](ORD-183-T187-m91-network-across-hosts.md) | T187 — M9.1 part A: iroh relayed path + join across hosts, libp2p federation (AutoNAT/relay v2/DCUtR), roster gossip, `net remove|reauth`, node key in the keychain, `node.<alias>` domains | network | **done — verified** `fee0c40`, 1257 tests, D0330 |
-| 11 | [ORD-184](ORD-184-T188-m91-shares-mounts-model-serving.md) | T188 — M9.1 part B: workspace shares + mirrors + blocks, live mounts (`home attach`), model serving + quotas, M9 exit + benches | network | **dispatched → development** |
-| 12 | [ORD-185](ORD-185-T189-release-packaging.md) | T189 — release packaging: version + CHANGELOG, Homebrew formula, Linux bundle + systemd unit, install.sh, release-workflow dry-run | release | **queued** |
+| 11 | [ORD-184](ORD-184-T188-m91-shares-mounts-model-serving.md) | T188 — M9.1 part B: workspace shares + mirrors + blocks, live mounts (`home attach`), model serving + quotas, M9 exit + benches | network | **done — verified** `a1a6c03`, 1263 tests, D0331 |
+| 12 | [ORD-185](ORD-185-T189-release-packaging.md) | T189 — release packaging: version + CHANGELOG, Homebrew formula, Linux bundle + systemd unit, install.sh, release-workflow dry-run | release | **dispatched → development** |
 
 **Block closed (2026-12-31).** ORD-173…ORD-178 all verified. **After this block** (gated): M3 T145
 (evaluation + gates — needs the finished card descriptions and a GPU-free host) and T146 (M3
