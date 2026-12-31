@@ -409,3 +409,19 @@ M5 **closed** (2026-12-30): `tests/M5-EXIT.md`; carried item: zsh/bash adapters 
 - Carried: DRISL float-text gap (embedding vectors cross as text; schema synth emits integers),
   inference still the stub (embed is the real path), live mount needs a driver host, audit fsync
   dominates remote RTT.
+
+## T189 release packaging (2026-12-31) — release candidate 0.1.0-rc.1
+
+- Version `0.1.0-rc.1` across the workspace (every crate inherits; `codex-secrets` moved off its
+  own `0.1.0`); `codex --version` agrees; CHANGELOG entry; README Install section (Homebrew tap
+  `tmaone/homebrew-codex`, `install.sh`, source) + status badge; `docs/README.md` Releases.
+- Packaging: `packaging/homebrew/codex.rb` (+ `pin-sha256.sh` for the digests),
+  `packaging/linux/codex-daemon.service` (systemd user unit), repo-root `install.sh` both legs
+  (sha256 required, Linux unit placement, `CODEX_RELEASE_BASE`/`CODEX_SOURCE_BASE`/`CODEX_TARGET`),
+  `packaging/tests/{install_local,audit_formula}.sh` (4 install legs + 7 formula/unit checks),
+  `packaging/README.md`. Cold start re-measured 51.3 ms median; record D332; exit doc
+  `tests/RELEASE-PACKAGING-EXIT.md`.
+- Carried: `brew audit --strict` runs only once the tap + published asset exist; formula digests
+  are placeholders until `pin-sha256.sh`; the tarball does not carry the unit (release.yml out of
+  scope — install.sh fetches it); `site/` out of scope; Linux numbers from CI on the tag.
+- Next: the researcher pushes `v0.1.0-rc.1`, pins the tap, publishes the draft release.

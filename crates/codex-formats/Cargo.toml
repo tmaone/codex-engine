@@ -17,7 +17,7 @@ publish.workspace = true
 workspace = true
 
 [dependencies]
-codex-proto = { version = "0.0.1", path = "../codex-proto" }
+codex-proto = { version = "0.1.0-rc.1", path = "../codex-proto" }
 blake3 = "1.8"
 serde_json = { version = "1", features = ["preserve_order"] }
 toml_edit = "0.25"

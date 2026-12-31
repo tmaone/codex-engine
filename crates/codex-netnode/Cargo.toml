@@ -16,15 +16,15 @@ publish.workspace = true
 workspace = true
 
 [dependencies]
-codex-proto = { version = "0.0.1", path = "../codex-proto" }
-codex-graph = { version = "0.0.1", path = "../codex-graph" }
+codex-proto = { version = "0.1.0-rc.1", path = "../codex-proto" }
+codex-graph = { version = "0.1.0-rc.1", path = "../codex-graph" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 toml = "0.8"
 blake3 = "1.8"
 chacha20poly1305 = "0.10"
-codex-models = { version = "0.0.1", path = "../codex-models" }
-codex-secrets = { version = "0.1.0", path = "../codex-secrets" }
+codex-models = { version = "0.1.0-rc.1", path = "../codex-models" }
+codex-secrets = { version = "0.1.0-rc.1", path = "../codex-secrets" }
 ed25519-dalek = "2"
 getrandom = "0.2"
 iroh = "1.7.0"

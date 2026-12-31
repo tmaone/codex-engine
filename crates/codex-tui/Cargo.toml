@@ -16,12 +16,12 @@ publish.workspace = true
 workspace = true
 
 [dependencies]
-codex-proto = { version = "0.0.1", path = "../codex-proto" }
-codex-graph = { version = "0.0.1", path = "../codex-graph" }
-codex-jobs = { version = "0.0.1", path = "../codex-jobs" }
-codex-journal = { version = "0.0.1", path = "../codex-journal" }
-codex-redact = { version = "0.0.1", path = "../codex-redact" }
-codex-write = { version = "0.0.1", path = "../codex-write" }
+codex-proto = { version = "0.1.0-rc.1", path = "../codex-proto" }
+codex-graph = { version = "0.1.0-rc.1", path = "../codex-graph" }
+codex-jobs = { version = "0.1.0-rc.1", path = "../codex-jobs" }
+codex-journal = { version = "0.1.0-rc.1", path = "../codex-journal" }
+codex-redact = { version = "0.1.0-rc.1", path = "../codex-redact" }
+codex-write = { version = "0.1.0-rc.1", path = "../codex-write" }
 ratatui = "0.30"
 crossterm = "0.29"
 nucleo-matcher = "0.3.1"

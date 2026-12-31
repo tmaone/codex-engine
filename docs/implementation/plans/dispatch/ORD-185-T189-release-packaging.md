@@ -55,4 +55,46 @@ Executor: **development** session (sequential, `main`); persona per `AGENTS.md`.
 
 ## ACK
 
+ACK — ORD-185 (T189) taken: one version `0.1.0-rc.1` across the workspace (CHANGELOG entry,
+README/docs status), `packaging/homebrew/codex.rb` + `pin-sha256.sh` (tap `tmaone/homebrew-codex`),
+`packaging/linux/codex-daemon.service` + the Linux leg of `install.sh`, `release.yml` validated and
+documented (not edited — out of scope), README Install section, `benches/RELEASE.md` re-measured.
+No tag is pushed.
+
 ## RESULT
+
+RESULT — ORD-185 (T189) closed; release candidate **`0.1.0-rc.1`**; record D332; exit
+`tests/RELEASE-PACKAGING-EXIT.md` (5/5 rows PASS, row 2 with the recorded `brew audit` limit);
+results `docs/implementation/plans/RELEASE-PACKAGING-RESULTS.md`.
+
+- **Version.** `0.1.0-rc.1` in `Cargo.toml` `[workspace.package]`, inherited by every crate (the
+  `codex-secrets` crate had its own `0.1.0` — now `version.workspace = true`), path-dependency
+  versions and `Cargo.lock` follow; `codex --version` → `codex 0.1.0-rc.1`; `CHANGELOG.md`
+  `[0.1.0-rc.1] — 2026-12-31`; README badge/status line + Install section; `docs/README.md`
+  Releases pointer. `site/` carries no version string and is out of scope (unchanged).
+- **Homebrew.** `packaging/homebrew/codex.rb` (tap `tmaone/homebrew-codex`, `Formula/codex.rb`):
+  prebuilt macOS arm64/Intel tarball URLs `codex-v#{version}-<target>.tar.gz`, `license any_of:
+  ["MIT", "Apache-2.0"]`, `test do` asserts `codex --version`. `ruby -c` OK, `brew style` clean
+  (with `# typed: strict` + frozen-string literal), `audit_formula.sh` 7/7 (structure, pin round
+  trip, `test do` simulation, unit checks). `brew audit --strict --formula <path>` is disabled on
+  this brew ("Use brew audit [name ...]"), which needs the tap + a published asset — recorded.
+  Digests are the all-zero placeholder until `packaging/homebrew/pin-sha256.sh <dist>` pins the
+  release `.sha256` files.
+- **Linux bundle + `install.sh`.** Bundle = `codex-v0.1.0-rc.1-<target>/{codex,README.md,
+  LICENSE-MIT,LICENSE-APACHE}` + the `.sha256` asset; the systemd **user** unit
+  (`packaging/linux/codex-daemon.service`, ORD-172 name) is placed by `install.sh` (from the
+  tarball if present, else from `packaging/linux/` at the tag) because `release.yml` is out of
+  scope. `install.sh` reviewed for both legs: sha256 required (missing → refusal), install to
+  `${CODEX_INSTALL_DIR:-$HOME/.local/bin}`, Linux unit + `systemctl --user` line, and
+  `CODEX_RELEASE_BASE`/`CODEX_SOURCE_BASE`/`CODEX_TARGET`/`CODEX_NO_UNIT`. `install_local.sh` 4/4:
+  host target, Linux x86_64 via fake `uname`, unit-from-tarball, tampered digest refused.
+- **Release workflow.** Unchanged (out of scope); loads as YAML — `gates` (9 steps: fmt, clippy,
+  tests, release build, `--version` == Cargo.toml, cold-start bench on ubuntu-24.04), `build`
+  (4 targets, tarball + sha256), `release` (draft release, `needs [gates, build]`, tag-guarded).
+  The `v0.1.0-rc.1` tag path is written out in the exit doc. No tag created or pushed.
+- **Checks.** `shellcheck` clean on the four shell files; `cargo fmt --check`, `cargo clippy
+  --workspace --all-targets -- -D warnings`, `cargo test --workspace --no-fail-fast` (1263 passed,
+  0 failed, 1 ignored), `python3 tools/docs/build.py` clean.
+- **Not pushed.** Committed on `main`; the push is left to the researcher (development-session
+  protocol), although this order's acceptance line says `commit + push main` — flagged here so the
+  researcher can push and then tag `v0.1.0-rc.1`.

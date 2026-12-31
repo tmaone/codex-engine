@@ -2,7 +2,38 @@
 
 All notable changes to the specification and the repository are recorded here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions are *specification*
-iterations; the software version starts at M0.
+iterations; the software version starts at M0 and the first tagged release is `0.1.0-rc.1`.
+
+## [0.1.0-rc.1] — 2026-12-31 — first release candidate (T189, ORD-185)
+
+The first tagged release of the `codex` CLI. Milestones closed: M0, M1, M1.5, M2, M3.5 part 1,
+M4, M5, M6, M7, M8, M9 (1,263 workspace tests; records to D332).
+
+### Added
+
+- **Install surface** — `install.sh` (POSIX sh): macOS arm64/x86_64 and Linux x86_64/aarch64; downloads
+  `codex-<tag>-<target>.tar.gz` and its `.sha256`, verifies the digest, installs to
+  `${CODEX_INSTALL_DIR:-$HOME/.local/bin}`, and on Linux places the systemd **user** unit
+  `codex-daemon.service` (`packaging/linux/codex-daemon.service`) in
+  `${XDG_CONFIG_HOME:-$HOME/.config}/systemd/user/`; `CODEX_RELEASE_BASE`/`CODEX_SOURCE_BASE` install
+  from a local directory or mirror, `CODEX_TARGET` forces a target, `CODEX_NO_UNIT=1` skips the unit.
+- **Homebrew** — `packaging/homebrew/codex.rb` (tap `tmaone/homebrew-codex`): installs the prebuilt
+  macOS tarball (arm or Intel), `sha256` pinned from the release build by
+  `packaging/homebrew/pin-sha256.sh`, `test do` asserts `codex --version`.
+- **Packaging tests** — `packaging/tests/install_local.sh` (four legs: host target, Linux via fake
+  `uname`, unit-from-tarball, tampered digest refused) and `packaging/tests/audit_formula.sh`
+  (`ruby -c`, `brew style`, structure, pin round trip, `test do` simulation, unit checks).
+- **`packaging/README.md`** — the release assets, the tap, the unit and the checklist.
+
+### Changed
+
+- **Version `0.1.0-rc.1`** — root `Cargo.toml` `[workspace.package]`; every crate inherits it
+  (`codex-secrets` moved from its own `0.1.0` to `version.workspace = true`); path-dependency
+  versions follow; `codex --version` prints `codex 0.1.0-rc.1`.
+- **README** — an Install section (Homebrew, `install.sh`, from source), the status badge and the
+  status line name the release candidate; `docs/README.md` carries a release pointer.
+- **`benches/RELEASE.md`** — cold start re-measured on the release-candidate binary: `codex get
+  env.PATH` median 51.3 ms (was 58.7 ms; Annex I ≤ 80 ms, PASS), `--version` 12.0 ms.
 
 ## [3.8] — 2026-12-28 — learned compositions (2-R87, protocol 36)
 

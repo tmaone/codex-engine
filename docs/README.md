@@ -28,5 +28,12 @@ recipe for agents. `docs/design/README.md` is the reader's entry point.
 
 The previous layout is preserved verbatim under `docs/archive/` (git tag `pre-reorg`).
 
+## Releases
+
+The software version is `0.1.0-rc.1` (root `Cargo.toml`, `codex --version`). Releases are tagged
+`vX.Y.Z` and published by `.github/workflows/release.yml` with tarballs + `.sha256`; the Homebrew
+formula and the Linux unit live in `packaging/` (`packaging/README.md`). The process is in
+`RELEASING.md` and the history in `CHANGELOG.md`.
+
 Brand assets live in `docs/assets/` — the symbol, the lockups, the favicons, the OG card and the
 usage rules (`assets/README.md`); regenerate them with `python3 docs/assets/make_assets.py`.

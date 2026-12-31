@@ -9,7 +9,7 @@
 [![site](https://img.shields.io/badge/site-tmaone.github.io%2Fcodex--engine-5fd3c4)](https://tmaone.github.io/codex-engine/)
 [![license](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](#licence)
 [![rust](https://img.shields.io/badge/rust-1.101%2B-orange.svg)](https://www.rust-lang.org)
-[![status](https://img.shields.io/badge/status-pre--alpha-b3a6ff)](#status)
+[![status](https://img.shields.io/badge/status-0.1.0--rc.1-b3a6ff)](#status)
 
 # Codex Engine
 
@@ -26,9 +26,9 @@ writing back on every prompt, on every machine. Rust, single daemon per machine,
 
 ## Status
 
-**Pre-alpha — implementation in progress.** The specification is the consolidated **v3.14**
-edition — v3.13 folded with SR-11 … SR-16 (`docs/implementation/spec/edition.md`, 37 chapters,
-507 section chunks, 886 records).
+**Release candidate `0.1.0-rc.1`** — pre-alpha behaviour, first tagged release. The specification
+is the consolidated **v3.14** edition — v3.13 folded with SR-11 … SR-16
+(`docs/implementation/spec/edition.md`, 37 chapters, 507 section chunks, 886 records).
 
 | Milestone | What | State |
 |---|---|---|
@@ -39,11 +39,45 @@ edition — v3.13 folded with SR-11 … SR-16 (`docs/implementation/spec/edition
 
 `codex-engine` is a working name: it is free on crates.io, `codex` is not (Q5).
 
-## Quick start
+## Status — release candidate (T189, ORD-185)
 
-Rust 1.101+, macOS or Linux. There are no tagged releases yet — build from source:
+- **Version `0.1.0-rc.1`** across the workspace (`Cargo.toml` `[workspace.package] version`,
+  inherited by every crate; `codex --version` prints `codex 0.1.0-rc.1`).
+- **Install** — Homebrew tap, `install.sh`, or source; see [Install](#install).
+- **Packaging** — `packaging/` (Homebrew formula, the systemd user unit, `install.sh` tests);
+  the `release` workflow on a `v*` tag runs the gates, builds 4 targets, and opens a draft release
+  with tarballs and `.sha256` digests. `packaging/README.md` is the operator's guide and
+  `RELEASING.md` the checklist.
 
-```bash
+## Install
+
+macOS arm64/x86_64, Linux x86_64/aarch64. The first tagged release is the
+`v0.1.0-rc.1` candidate; the release workflow publishes the tarballs and digests.
+
+**Homebrew (macOS)** — tap `tmaone/homebrew-codex`:
+
+```sh
+brew tap tmaone/codex
+brew install codex
+# or without tapping:
+brew install tmaone/codex/codex
+```
+
+**`install.sh` (macOS and Linux)** — downloads the tarball for your target, verifies its sha256,
+installs `codex` to `${CODEX_INSTALL_DIR:-$HOME/.local/bin}`, and on Linux places the systemd
+**user** unit `codex-daemon.service` in `~/.config/systemd/user/`:
+
+```sh
+sh install.sh v0.1.0-rc.1        # or: sh install.sh (latest)
+systemctl --user daemon-reload && systemctl --user enable --now codex-daemon.service   # Linux
+```
+
+`CODEX_RELEASE_BASE=file:///path/to/dist` installs from a local directory (offline/mirror) and
+`CODEX_NO_UNIT=1` skips the unit. Details: `packaging/README.md`.
+
+**From source** — Rust 1.101+, macOS or Linux:
+
+```sh
 git clone https://github.com/tmaone/codex-engine
 cd codex-engine
 cargo build --release -p codex-cli

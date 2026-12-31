@@ -5,19 +5,24 @@ Measured by `python3 benches/startup_bench.py --runs 20` on the release binary
 fresh process per run, `TERM=dumb LC_ALL=C` (see the script for the exact environment).
 
 **macOS host** (the development machine): Darwin 27.3.0, arm64 (Apple M1, 16 GB), macOS 27.3.1.
-**Commit**: the T173 commit (`git log -1 --format=%h`) on `main` (T173).
+**Commit**: the T189 release-candidate commit (`0.1.0-rc.1`) on `main`, label `m9-rc`
+(re-measured for the release candidate: T189, ORD-185 — numbers moved down from the T173 run).
 
 | command | median | p95 | min | max |
 |---|---:|---:|---:|---:|
-| `codex get fs.cwd` | 58.6 ms | 63.0 ms | 55.0 ms | 64.4 ms |
-| `codex get fs` | 57.9 ms | 70.9 ms | 54.3 ms | 73.2 ms |
-| `codex get env.PATH` | 58.7 ms | 60.8 ms | 54.9 ms | 61.4 ms |
-| `codex get env.PATH --json` | 59.3 ms | 67.2 ms | 54.8 ms | 78.7 ms |
-| `codex --version` | 9.2 ms | 9.5 ms | 8.8 ms | 9.8 ms |
-| `codex --help` | 9.1 ms | 9.6 ms | 8.7 ms | 9.6 ms |
+| `codex get fs.cwd` | 50.6 ms | 53.5 ms | 46.3 ms | 54.7 ms |
+| `codex get fs` | 50.4 ms | 54.6 ms | 46.2 ms | 58.2 ms |
+| `codex get env.PATH` | 51.3 ms | 53.7 ms | 45.5 ms | 57.2 ms |
+| `codex get env.PATH --json` | 54.2 ms | 62.0 ms | 48.4 ms | 62.1 ms |
+| `codex --version` | 12.0 ms | 16.2 ms | 10.1 ms | 16.7 ms |
+| `codex --help` | 9.8 ms | 15.8 ms | 8.7 ms | 16.3 ms |
+
+Budget: worst single-cell `codex get` median **51.3 ms** (≤ 80 ms — **PASS**). The T173 run of the
+same bench on the same host measured 58.7 ms for `codex get env.PATH` (and 292 ms before the lazy
+`NetResolver`); the 7 ms improvement is from the later milestones' resolver work, not a bench change.
 
 `codex get 'fs.cwd'` as named in the order is not a cell in this build (the `fs` domain root is
-`fs`, the environment is `env.<NAME>`); it errors with `E_NOT_FOUND` in ~59 ms. The single-cell
+`fs`, the environment is `env.<NAME>`); it errors with `E_NOT_FOUND` in ~51 ms. The single-cell
 reads closest to it are `codex get fs` and `codex get env.PATH`.
 
 ## What the budget required (before → after)

@@ -17,12 +17,12 @@ publish.workspace = true
 workspace = true
 
 [dependencies]
-codex-formats = { version = "0.0.1", path = "../codex-formats" }
-codex-graph = { version = "0.0.1", path = "../codex-graph" }
-codex-index = { version = "0.0.1", path = "../codex-index" }
-codex-proto = { version = "0.0.1", path = "../codex-proto" }
-codex-intent = { version = "0.0.1", path = "../codex-intent" }
-codex-write = { version = "0.0.1", path = "../codex-write" }
+codex-formats = { version = "0.1.0-rc.1", path = "../codex-formats" }
+codex-graph = { version = "0.1.0-rc.1", path = "../codex-graph" }
+codex-index = { version = "0.1.0-rc.1", path = "../codex-index" }
+codex-proto = { version = "0.1.0-rc.1", path = "../codex-proto" }
+codex-intent = { version = "0.1.0-rc.1", path = "../codex-intent" }
+codex-write = { version = "0.1.0-rc.1", path = "../codex-write" }
 blake3 = "1.8"
 rmcp = { version = "3.17.1", default-features = false, features = ["base64", "macros", "server", "transport-io"] }
 serde = { version = "1", features = ["derive"] }

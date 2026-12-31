@@ -18,6 +18,6 @@ workspace = true
 [dependencies]
 
 [dev-dependencies]
-codex-formats = { version = "0.0.1", path = "../codex-formats" }
-codex-netnode = { version = "0.0.1", path = "../codex-netnode" }
-codex-proto = { version = "0.0.1", path = "../codex-proto" }
+codex-formats = { version = "0.1.0-rc.1", path = "../codex-formats" }
+codex-netnode = { version = "0.1.0-rc.1", path = "../codex-netnode" }
+codex-proto = { version = "0.1.0-rc.1", path = "../codex-proto" }

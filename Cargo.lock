@@ -955,7 +955,7 @@ dependencies = [
 
 [[package]]
 name = "codex-cli"
-version = "0.0.1"
+version = "0.1.0-rc.1"
 dependencies = [
  "blake3",
  "clap",
@@ -993,7 +993,7 @@ dependencies = [
 
 [[package]]
 name = "codex-contract"
-version = "0.0.1"
+version = "0.1.0-rc.1"
 dependencies = [
  "blake3",
  "chrono",
@@ -1008,7 +1008,7 @@ dependencies = [
 
 [[package]]
 name = "codex-cron"
-version = "0.0.1"
+version = "0.1.0-rc.1"
 dependencies = [
  "chrono",
  "codex-jobs",
@@ -1024,7 +1024,7 @@ dependencies = [
 
 [[package]]
 name = "codex-dev"
-version = "0.0.1"
+version = "0.1.0-rc.1"
 dependencies = [
  "codex-graph",
  "codex-proto",
@@ -1037,7 +1037,7 @@ dependencies = [
 
 [[package]]
 name = "codex-elevated"
-version = "0.0.1"
+version = "0.1.0-rc.1"
 dependencies = [
  "clap",
  "codex-proto",
@@ -1052,7 +1052,7 @@ dependencies = [
 
 [[package]]
 name = "codex-formats"
-version = "0.0.1"
+version = "0.1.0-rc.1"
 dependencies = [
  "blake3",
  "codex-proto",
@@ -1065,7 +1065,7 @@ dependencies = [
 
 [[package]]
 name = "codex-fuzz"
-version = "0.0.1"
+version = "0.1.0-rc.1"
 dependencies = [
  "codex-formats",
  "codex-netnode",
@@ -1074,7 +1074,7 @@ dependencies = [
 
 [[package]]
 name = "codex-graph"
-version = "0.0.1"
+version = "0.1.0-rc.1"
 dependencies = [
  "blake3",
  "codex-formats",
@@ -1090,7 +1090,7 @@ dependencies = [
 
 [[package]]
 name = "codex-ground"
-version = "0.0.1"
+version = "0.1.0-rc.1"
 dependencies = [
  "codex-graph",
  "codex-proto",
@@ -1101,7 +1101,7 @@ dependencies = [
 
 [[package]]
 name = "codex-index"
-version = "0.0.1"
+version = "0.1.0-rc.1"
 dependencies = [
  "blake3",
  "codex-formats",
@@ -1118,7 +1118,7 @@ dependencies = [
 
 [[package]]
 name = "codex-intent"
-version = "0.0.1"
+version = "0.1.0-rc.1"
 dependencies = [
  "codex-contract",
  "codex-graph",
@@ -1130,7 +1130,7 @@ dependencies = [
 
 [[package]]
 name = "codex-jobs"
-version = "0.0.1"
+version = "0.1.0-rc.1"
 dependencies = [
  "chrono",
  "codex-graph",
@@ -1146,7 +1146,7 @@ dependencies = [
 
 [[package]]
 name = "codex-journal"
-version = "0.0.1"
+version = "0.1.0-rc.1"
 dependencies = [
  "blake3",
  "codex-redact",
@@ -1157,7 +1157,7 @@ dependencies = [
 
 [[package]]
 name = "codex-lang"
-version = "0.0.1"
+version = "0.1.0-rc.1"
 dependencies = [
  "codex-proto",
  "proptest",
@@ -1170,7 +1170,7 @@ dependencies = [
 
 [[package]]
 name = "codex-mcp"
-version = "0.0.1"
+version = "0.1.0-rc.1"
 dependencies = [
  "blake3",
  "codex-formats",
@@ -1188,7 +1188,7 @@ dependencies = [
 
 [[package]]
 name = "codex-models"
-version = "0.0.1"
+version = "0.1.0-rc.1"
 dependencies = [
  "blake3",
  "ort",
@@ -1200,7 +1200,7 @@ dependencies = [
 
 [[package]]
 name = "codex-net"
-version = "0.0.1"
+version = "0.1.0-rc.1"
 dependencies = [
  "codex-graph",
  "codex-proto",
@@ -1210,7 +1210,7 @@ dependencies = [
 
 [[package]]
 name = "codex-netnode"
-version = "0.0.1"
+version = "0.1.0-rc.1"
 dependencies = [
  "blake3",
  "chacha20poly1305 0.10.1",
@@ -1233,7 +1233,7 @@ dependencies = [
 
 [[package]]
 name = "codex-pkg"
-version = "0.0.1"
+version = "0.1.0-rc.1"
 dependencies = [
  "chrono",
  "codex-formats",
@@ -1248,7 +1248,7 @@ dependencies = [
 
 [[package]]
 name = "codex-proto"
-version = "0.0.1"
+version = "0.1.0-rc.1"
 dependencies = [
  "proptest",
  "serde",
@@ -1258,14 +1258,14 @@ dependencies = [
 
 [[package]]
 name = "codex-redact"
-version = "0.0.1"
+version = "0.1.0-rc.1"
 dependencies = [
  "regex",
 ]
 
 [[package]]
 name = "codex-secrets"
-version = "0.1.0"
+version = "0.1.0-rc.1"
 dependencies = [
  "aes-gcm 0.10.3",
  "age",
@@ -1284,7 +1284,7 @@ dependencies = [
 
 [[package]]
 name = "codex-slots"
-version = "0.0.1"
+version = "0.1.0-rc.1"
 dependencies = [
  "codex-graph",
  "codex-proto",
@@ -1295,7 +1295,7 @@ dependencies = [
 
 [[package]]
 name = "codex-toolchain"
-version = "0.0.1"
+version = "0.1.0-rc.1"
 dependencies = [
  "blake3",
  "codex-graph",
@@ -1307,7 +1307,7 @@ dependencies = [
 
 [[package]]
 name = "codex-tui"
-version = "0.0.1"
+version = "0.1.0-rc.1"
 dependencies = [
  "codex-graph",
  "codex-jobs",
@@ -1328,7 +1328,7 @@ dependencies = [
 
 [[package]]
 name = "codex-write"
-version = "0.0.1"
+version = "0.1.0-rc.1"
 dependencies = [
  "blake3",
  "codex-formats",

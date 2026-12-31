@@ -1,0 +1,17 @@
+[Unit]
+Description=Codex Engine daemon
+Documentation=https://github.com/tmaone/codex-engine
+After=network.target
+
+[Service]
+Type=simple
+# the default install prefix (`install.sh` → ~/.local/bin, Homebrew → its prefix); adjust if you
+# moved the binary. The unit's own name comes from `codex daemon unit --print --manager systemd`.
+ExecStart=%h/.local/bin/codex daemon run
+Restart=on-failure
+RestartSec=2
+Environment=CODEX_STATE_DIR=%h/.local/state/codex
+Environment=CODEX_SOCKET=%t/codex/daemon.sock
+
+[Install]
+WantedBy=default.target
