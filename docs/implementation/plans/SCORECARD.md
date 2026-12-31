@@ -140,7 +140,8 @@ practice → close.
 | ORD-176 | the daemon arbiter (leases, fencing token) | **done** `f3b2de1` |
 | ORD-177 | TUI wiring A (live sessions, journal recording, session store, sampling loop) | **done** `2595026` |
 | ORD-178 | TUI wiring B (lazygit, pointer, gradients, nerd-font tier, location cursor, NFR) | **done** `26fee1d` — post-172 block closed |
-| T145, T146 | M3 evaluation + exit | extraction `cards-full` done (3,042 / 3,539 at 2026-12-31, ETA ~17 h) + GPU lease free |
+| ORD-179 (T145) | M3 evaluation + the three measured gates | **gated** — extraction `cards-full` 3,042 / 3,539 (ETA ~17 h) + GPU lease free; order written |
+| T146 | M3 exit doc | after T145 |
 | M3.5 A–H | the model domain | after M3; model downloads |
 | convergence pass | the carried ledger → orders / non-goals / amendments | after M3.5 |
 | release gates | packaging (Homebrew tap, Linux), both-OS cold-start legs | before the first tagged release |

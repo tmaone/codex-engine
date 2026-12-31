@@ -302,6 +302,12 @@ aliases and must not appear in new text. Every order below carries the note.
 | 4 | [ORD-177](ORD-177-T181-tui-wiring-a.md) | T181 — TUI wiring A: live sessions, journal recording, the session store, sampling loop | TUI | **done — verified** `2595026`, 1226 tests, D0315 |
 | 5 | [ORD-178](ORD-178-T182-tui-wiring-b.md) | T182 — TUI wiring B: live lazygit, pointer, gradients, nerd-font tier, location cursor, real-terminal NFR | TUI | **done — verified** `26fee1d`, 1234 tests, D0316 |
 
+**Gated queue (after the block).** Written, awaiting their gate:
+
+| seq | order | task | milestone | status |
+|---|---|---|---|---|
+| 6 | [ORD-179](ORD-179-T183-m3-t145-semantic-eval.md) | T183 — M3 T145: evaluation and the gates (`eval/semantic/` + GATE.md, BM25 vs hybrid, p50 warm, idle RSS, `benches/M3.md`) | M3 | **gated — awaiting `cards-full` done + GPU free** |
+
 **Block closed (2026-12-31).** ORD-173…ORD-178 all verified. **After this block** (gated): M3 T145
 (evaluation + gates — needs the finished card descriptions and a GPU-free host) and T146 (M3
 exit); then M3.5 (the model domain, `M3.5-DoR.md` A–H — GPU-free). Extraction at 2026-12-31:
