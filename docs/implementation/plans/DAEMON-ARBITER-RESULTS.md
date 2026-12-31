@@ -46,3 +46,7 @@ its own table (the documented behaviour); the daemon is the single serialization
 it runs. `lease.release` on an expired token answers `released: false`, `ok: true`. No lease
 renewal heartbeat is driven by the executor yet (a long run relies on the 120 s TTL;
 `renew_lease_grant` is the seam).
+
+**Sign-off (2026-12-31).** Verified by the researcher: fmt clean, clippy `-D warnings` clean,
+`cargo test --workspace --no-fail-fast` **1221 passed / 0 failed** (1218 + 3 net), exit doc rows
+1–6 PASS. Commit `f3b2de1`. Closed; next is ORD-177 (TUI wiring A).

@@ -61,18 +61,18 @@ The per-order status lives in `dispatch/INDEX.md`; the per-milestone acceptance 
 ## 5. Measured numbers
 
 <!-- scorecard:begin -->
-*Refreshed by `python3 tools/docs/scorecard.py` on 2026-12-31 — HEAD `46a05f5 feat(convergence-C): gate adapter registry (zsh/bash/env with history + rollback), on-demand runners executed by act run behind the write grant, @chain/@doc/@values/@capabilities/@providers section facets, config env unset through the gate, dash through the bash adapter (T179)` (2026-12-31, tree dirty).*
+*Refreshed by `python3 tools/docs/scorecard.py` on 2026-12-31 — HEAD `f3b2de1 feat(daemon): cross-process lease arbiter on the daemon socket — acquire/renew/release/list, persisted monotonic fencing token, E_BUSY blocked_by pid/host, local fallback recorded lease: local, daemon status --json leases (T180)` (2026-12-31, tree dirty).*
 
 | measure | value |
 |---|---|
 | specification | v3.14 — consolidated from v3.13, SR-11, SR-12, SR-13, SR-14, SR-15 and SR-16 |
 | chapters · section chunks | 37 · 507 |
-| records | 899 (dec 319, nfr 93, q 118, req 353, sr 16) |
+| records | 900 (dec 320, nfr 93, q 118, req 353, sr 16) |
 | open records | 97 decisions · ? questions (tracked, mostly forward-looking) |
 | crates | 26 (codex-cli, codex-contract, codex-cron, codex-dev, codex-elevated, codex-formats, codex-fuzz, codex-graph, codex-ground, codex-index, codex-intent, codex-jobs, codex-journal, codex-lang, codex-mcp, codex-models, codex-net, codex-netnode, codex-pkg, codex-proto, codex-redact, codex-secrets, codex-slots, codex-toolchain, codex-tui, codex-write) |
-| Rust lines (crates/) | 176,062 |
-| test functions | 1218 `#[test]`/`#[tokio::test]` attributes, 0 ignored (last verified full run: see the newest RESULTS sign-off) |
-| orders | 90 delivered (RESULT present) · 2 open (177, 178) |
+| Rust lines (crates/) | 176,991 |
+| test functions | 1221 `#[test]`/`#[tokio::test]` attributes, 0 ignored (last verified full run: see the newest RESULTS sign-off) |
+| orders | 91 delivered (RESULT present) · 1 open (178) |
 | carried items | 51 bullets across 14 results docs (the deferred ledger) |
 <!-- scorecard:end -->
 
@@ -87,7 +87,7 @@ The families, with where they are being closed:
 | family | disposition |
 |---|---|
 | zsh/bash/env adapters through the gate registry, on-demand runners executed, `@chain/@doc/@values`, `unset`, `@providers`, dash | **done** — ORD-175 `46a05f5` |
-| cross-process leases (the daemon arbiter) | **ORD-176** |
+| cross-process leases (the daemon arbiter) | **done** — ORD-176 `f3b2de1` |
 | TUI live wiring: graph-backed sessions, journal recording, session store, sampling loop, lazygit, pointer, gradients, nerd-font tier, location cursor, real-terminal NFR | **ORD-177 / ORD-178** |
 | semantic tier: hybrid recall, evaluation, exit | **ORD-174 / T145 / T146** |
 | man `.TP`/`.IP` macros, apt/dnf/pacman actually invoked, completions parsed | open — order after M3.5 |
@@ -137,8 +137,9 @@ practice → close.
 |---|---|---|
 | ORD-174 | M3 T144 hybrid recall + router | **done** `06c0781` |
 | ORD-175 | convergence C | **done** `46a05f5` |
-| ORD-176 | the daemon arbiter (leases, fencing token) | running |
-| ORD-177 → ORD-178 | TUI wiring A/B | queued, CPU-only |
+| ORD-176 | the daemon arbiter (leases, fencing token) | **done** `f3b2de1` |
+| ORD-177 | TUI wiring A (live sessions, journal recording, session store, sampling loop) | running |
+| ORD-178 | TUI wiring B | queued, CPU-only |
 | T145, T146 | M3 evaluation + exit | extraction `cards-full` done (2,982 / 3,539 at 2026-12-31 09:12, ETA ~20 h) + GPU lease free |
 | M3.5 A–H | the model domain | after M3; model downloads |
 | convergence pass | the carried ledger → orders / non-goals / amendments | after M3.5 |
