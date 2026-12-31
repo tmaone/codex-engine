@@ -215,8 +215,8 @@ one is verified and signed off):
 | 5 | [ORD-162](ORD-162-T166-m55-workspace.md) | T166 — M5.5: workspace (pane tree, PTY relay, micro-panes, bars, find, themes, ghost/popup) | M5.5 | **done — verified** `2a9fe47`, 1062 tests, D300 |
 | 6 | [ORD-163](ORD-163-T167-m57-journal-bars-glyphs.md) | T167 — M5.7: journal, bars, glyphs, metrics | M5.7 | **done — verified** `5b291a6`, 1082 tests, D301 |
 | 7 | [ORD-164](ORD-164-T168-m55b-depth-pointer-fonts-themes.md) | T168 — M5.5b: depth, pointer, fonts, themes | M5.5b | **done — verified** `12796f5`, 1095 tests, D302 |
-| 8 | [ORD-165](ORD-165-T169-m59-planes-themes.md) | T169 — M5.9: planes, env chains, glyph grammar, 25 themes, 3-pane, location cursor | M5.9 | **dispatched → development** |
-| 9 | [ORD-166](ORD-166-T170-convergence-a.md) | T170 — convergence A: Adapter impls, ENV writes, lang intent builtins, facets, on-demand runners, leases | convergence | queued |
+| 8 | [ORD-165](ORD-165-T169-m59-planes-themes.md) | T169 — M5.9: planes, env chains, glyph grammar, 25 themes, 3-pane, location cursor | M5.9 | **done — verified** `8b53cb0`, 1106 tests, D303 — **TUI family complete** |
+| 9 | [ORD-166](ORD-166-T170-convergence-a.md) | T170 — convergence A: Adapter impls, ENV writes, lang intent builtins, facets, on-demand runners, leases | convergence | **dispatched → development** |
 | 10 | [ORD-167](ORD-167-T171-convergence-b.md) | T171 — convergence B: ensure managers, man macros, licences, cache key, dev ensure, R178, R29, R23 | convergence | queued |
 | 11 | [ORD-168](ORD-168-T172-m3-t142-codex-models.md) | T172 — M3 pre-work T142: `codex-models` + `OrtEmbedder` (CPU-only) | M3 T142 | queued |
 | 12 | [ORD-169](ORD-169-T173-release-hardening.md) | T173 — release hardening: cold-start budgets, release build/packaging, fuzzers, docs, S1 darwin capture | release | queued |
