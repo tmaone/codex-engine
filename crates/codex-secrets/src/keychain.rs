@@ -10,6 +10,7 @@
 //! Service via the keyring crate is the carried item).
 
 use std::path::PathBuf;
+#[cfg(target_os = "macos")]
 use std::process::Command;
 
 use crate::error::{Result, SecretsError};
