@@ -89,3 +89,11 @@ tui_wiring_a` green repeatedly, and the full workspace suite twice (exit doc).
 - The iroh ticket parse (`iroh_transport::parse_ticket`) is private; the fuzz target covers the
   libp2p ticket parser and the ticket predicates, and DRISL/JSON invite parses.
 - Push of this commit is left to the researcher (development-session protocol).
+
+**Sign-off (2026-12-31).** Verified by the researcher: fmt clean, clippy `-D warnings` clean,
+`cargo test --workspace --no-fail-fast` **1286 passed / 0 failed / 2 ignored** (1278 + 8 net; the
+dev ran it twice, the pty test stable), `tests/HARDENING-EXIT.md` rows 1–4 PASS. Four fuzz targets
+in `crates/codex-fuzz/tests/network.rs` (DRISL decode, invite/ticket parse, share manifest parse,
+dispatch script parse; one finding fixed with a regression test); the DRISL restricted float
+implemented (finite binary64, shortest width, NaN/Inf/negative-zero refused, golden vectors);
+the pty flake made deterministic. Commit `9bbe4da`. Closed; next is ORD-189 (M3.5 part 2b prep).

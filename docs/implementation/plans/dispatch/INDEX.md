@@ -322,8 +322,8 @@ gated on the extraction and is dispatched when it completes.
 | 12 | [ORD-185](ORD-185-T189-release-packaging.md) | T189 — release packaging: version + CHANGELOG, Homebrew formula, Linux bundle + systemd unit, install.sh, release-workflow dry-run | release | **done — verified** `c857ea2`, 1263 tests, D0332 |
 | 13 | [ORD-186](ORD-186-T190-m35-eval-harnesses.md) | T190 — M3.5 part 2a: the eval harnesses — `eval/coding/` (codex-proficiency gate, D270) + `eval/models/` characterisation pipeline + `models bench` (built; model runs wait) | M3.5 | **done — verified** `c5f4a4d`, 1271 tests, D0333 |
 | 14 | [ORD-187](ORD-187-T191-convergence-f-platform-seams.md) | T191 — convergence F: lease renewal heartbeat, `daemon upgrade --system`, `codex-elevated` install, SOPS interop, Linux Secret Service backend, audit fsync batching | convergence | **done — verified** `7cc8207`, 1278 tests, D0334 |
-| 15 | [ORD-188](ORD-188-T192-hardening-fuzz-drisl-flake.md) | T192 — hardening: fuzz the network parsers (DRISL, tickets, share manifest, dispatch), the DRISL float decision, the pty flake | hardening | **dispatched → development** |
-| 16 | [ORD-189](ORD-189-T193-m35-transcript-runner.md) | T193 — M3.5 part 2b prep: the transcript runner (`codex models run`), the runner→transcript→scorer→score-record pipeline, the task set grown to ≥16 | M3.5 | **queued** |
+| 15 | [ORD-188](ORD-188-T192-hardening-fuzz-drisl-flake.md) | T192 — hardening: fuzz the network parsers (DRISL, tickets, share manifest, dispatch), the DRISL float decision, the pty flake | hardening | **done — verified** `9bbe4da`, 1286 tests, D0335 |
+| 16 | [ORD-189](ORD-189-T193-m35-transcript-runner.md) | T193 — M3.5 part 2b prep: the transcript runner (`codex models run`), the runner→transcript→scorer→score-record pipeline, the task set grown to ≥16 | M3.5 | **dispatched → development** |
 
 **Block closed (2026-12-31).** ORD-173…ORD-178 all verified. **After this block** (gated): M3 T145
 (evaluation + gates — needs the finished card descriptions and a GPU-free host) and T146 (M3
