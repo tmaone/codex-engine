@@ -143,7 +143,10 @@ pub fn is_iroh_ticket(addr: &str) -> bool {
 /// [`IrohTransport`] bound with the node's key (the endpoint id is the node id); anything else
 /// uses the loopback TCP transport.
 pub fn dial_with(addr: &str, key: &crate::identity::NodeKey) -> Result<Connection> {
-    if crate::iroh_transport::is_ticket(addr) {
+    if crate::libp2p_transport::is_ticket(addr) {
+        let transport = crate::libp2p_transport::Libp2pTransport::bind(key, true)?;
+        transport.dial(addr)
+    } else if crate::iroh_transport::is_ticket(addr) {
         let transport = IrohTransport::bind(key, crate::iroh_transport::local_mode_from_env())?;
         transport.dial(addr)
     } else {

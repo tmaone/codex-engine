@@ -203,7 +203,11 @@ fn encode_into(value: &Value, out: &mut Vec<u8>) {
 
 /// Decode DRISL bytes, rejecting what the profile forbids.
 pub fn decode(bytes: &[u8]) -> Result<Value> {
-    let mut reader = Reader { bytes, at: 0 };
+    let mut reader = Reader {
+        bytes,
+        at: 0,
+        depth: 0,
+    };
     let value = reader.value()?;
     if reader.at != bytes.len() {
         return Err(NetError::Drisl(format!(
@@ -218,7 +222,11 @@ pub fn decode(bytes: &[u8]) -> Result<Value> {
 struct Reader<'a> {
     bytes: &'a [u8],
     at: usize,
+    depth: usize,
 }
+
+/// The deepest nesting the decoder accepts; deeper input is refused (not a stack overflow).
+pub const MAX_DEPTH: usize = 128;
 
 impl Reader<'_> {
     fn byte(&mut self) -> Result<u8> {
@@ -264,6 +272,18 @@ impl Reader<'_> {
     }
 
     fn value(&mut self) -> Result<Value> {
+        self.depth += 1;
+        if self.depth > MAX_DEPTH {
+            return Err(NetError::Drisl(format!(
+                "nesting deeper than {MAX_DEPTH} is not in the profile"
+            )));
+        }
+        let value = self.value_inner();
+        self.depth -= 1;
+        value
+    }
+
+    fn value_inner(&mut self) -> Result<Value> {
         let head = self.byte()?;
         let major = head >> 5;
         let info = head & 0x1f;

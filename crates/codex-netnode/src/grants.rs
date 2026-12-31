@@ -102,7 +102,8 @@ impl Decision {
     }
 }
 
-fn capability_matches(grant: &str, capability: &str) -> bool {
+/// Whether a capability pattern covers a capability (`models.serve`, `share.*`).
+pub fn capability_matches(grant: &str, capability: &str) -> bool {
     if grant == capability {
         return true;
     }
@@ -185,6 +186,9 @@ pub struct AuditRecord {
     pub path: String,
     /// `allow`, `needs_confirm`, `deny`.
     pub decision: String,
+    /// The federation peering record CID when the request crossed a peering (empty otherwise).
+    #[serde(default)]
+    pub peering: String,
     /// The previous record's hash (empty for the first).
     pub prev: String,
     /// blake3 (hex, 32 chars) over prev + DRISL(record without hash).
@@ -202,6 +206,7 @@ fn record_hash(record: &AuditRecord) -> String {
         ("op", Value::text(record.op.clone())),
         ("path", Value::text(record.path.clone())),
         ("decision", Value::text(record.decision.clone())),
+        ("peering", Value::text(record.peering.clone())),
         ("prev", Value::text(record.prev.clone())),
     ]);
     let mut input = record.prev.as_bytes().to_vec();
@@ -252,6 +257,44 @@ impl AuditLog {
         decision: &Decision,
         now: u64,
     ) -> Result<()> {
+        self.append_record(
+            direction, epoch, principal, capability, op, path, decision, "", now,
+        )
+    }
+
+    /// Append a record that crossed a federation peering: the peering record id is committed to
+    /// the hash chain beside the roster epoch.
+    #[allow(clippy::too_many_arguments)]
+    pub fn append_peering(
+        &mut self,
+        direction: &str,
+        epoch: u64,
+        principal: &str,
+        capability: &str,
+        op: &str,
+        path: &str,
+        decision: &Decision,
+        peering: &str,
+        now: u64,
+    ) -> Result<()> {
+        self.append_record(
+            direction, epoch, principal, capability, op, path, decision, peering, now,
+        )
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn append_record(
+        &mut self,
+        direction: &str,
+        epoch: u64,
+        principal: &str,
+        capability: &str,
+        op: &str,
+        path: &str,
+        decision: &Decision,
+        peering: &str,
+        now: u64,
+    ) -> Result<()> {
         let seq = self.records.len() as u64 + 1;
         let prev = self
             .records
@@ -268,6 +311,7 @@ impl AuditLog {
             op: op.to_string(),
             path: path.to_string(),
             decision: decision.label().to_string(),
+            peering: peering.to_string(),
             prev,
             hash: String::new(),
         };

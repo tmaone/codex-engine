@@ -1,5 +1,6 @@
 //! `codex net …` — the codex network foundation (M9.0-A; ORD-156; §37.1–§37.4).
 
+use crate::cli::NetPeerCommand;
 use codex_netnode::backend::RemoteBackend;
 use codex_netnode::bundle::Bundle;
 use codex_netnode::catalog::Catalog;
@@ -260,13 +261,17 @@ pub(crate) fn run_net(cmd: crate::cli::NetCommand) -> Result<String, CodexError>
                     codex_netnode::serve_iroh(&state_dir, port_file.as_deref(), no_relay)
                         .map_err(|error| validation(error.to_string()))?;
                 }
+                "libp2p" => {
+                    codex_netnode::serve_libp2p(&state_dir, port_file.as_deref())
+                        .map_err(|error| validation(error.to_string()))?;
+                }
                 "loopback" => {
                     codex_netnode::serve(&state_dir, &addr, port_file.as_deref())
                         .map_err(|error| validation(error.to_string()))?;
                 }
                 other => {
                     return Err(validation(format!(
-                        "unknown transport `{other}` (loopback, iroh)"
+                        "unknown transport `{other}` (loopback, iroh, libp2p)"
                     )));
                 }
             }
@@ -288,19 +293,145 @@ pub(crate) fn run_net(cmd: crate::cli::NetCommand) -> Result<String, CodexError>
                 }),
             }
         }
-        NetCommand::Peer {
-            alias,
-            node,
-            addr,
-            json,
-        } => {
-            upsert_alias(&state_dir, &alias, &node, &addr)
-                .map_err(|error| validation(error.to_string()))?;
-            render(
-                &json!({"alias": alias, "node": node, "addr": addr, "mounted": true}),
-                json,
-            )
-        }
+        NetCommand::Peer { command } => match command {
+            NetPeerCommand::Add {
+                network,
+                node,
+                grant,
+                ask,
+                json: print_json,
+            } => {
+                let (key, meta, mut log) = local_roster(&state_dir)?;
+                let state = log.state();
+                if !state.has_role(&key.node_id(), "coordinator") {
+                    return Err(validation("only a coordinator may sign a peering record"));
+                }
+                if network.is_empty() || node.is_empty() {
+                    return Err(validation(
+                        "a peering record needs <network-id> and <node-id>",
+                    ));
+                }
+                let signed = append_op(
+                    &key,
+                    &meta,
+                    &mut log,
+                    Op::Peering {
+                        network: network.clone(),
+                        node: node.clone(),
+                        expose: grant.clone(),
+                        ask: ask.clone(),
+                    },
+                )?;
+                save_log(&state_dir, &log).map_err(|error| validation(error.to_string()))?;
+                render(
+                    &json!({
+                        "network": network,
+                        "node": node,
+                        "expose": grant,
+                        "ask": ask,
+                        "record": signed.cid,
+                        "epoch": log.state().epoch,
+                    }),
+                    print_json,
+                )
+            }
+            NetPeerCommand::List { json: print_json } => {
+                let (_key, _meta, log) = local_roster(&state_dir)?;
+                let state = log.state();
+                let peerings: Vec<JsonValue> = state
+                    .peerings
+                    .values()
+                    .map(|peering| {
+                        json!({
+                            "network": peering.network,
+                            "node": peering.node,
+                            "expose": peering.expose,
+                            "ask": peering.ask,
+                            "record": peering.record,
+                            "epoch": peering.epoch,
+                        })
+                    })
+                    .collect();
+                if print_json {
+                    render(&json!({"peerings": peerings, "epoch": state.epoch}), true)
+                } else if peerings.is_empty() {
+                    Ok("no peering records\n".to_string())
+                } else {
+                    let mut out = String::new();
+                    for peering in &peerings {
+                        out.push_str(&format!(
+                            "{}  node={}  expose={}  ask={}  record={}  epoch={}\n",
+                            peering["network"].as_str().unwrap_or(""),
+                            peering["node"].as_str().unwrap_or(""),
+                            peering["expose"]
+                                .as_array()
+                                .map(|items| items
+                                    .iter()
+                                    .filter_map(JsonValue::as_str)
+                                    .collect::<Vec<_>>()
+                                    .join(","))
+                                .unwrap_or_default(),
+                            peering["ask"]
+                                .as_array()
+                                .map(|items| items
+                                    .iter()
+                                    .filter_map(JsonValue::as_str)
+                                    .collect::<Vec<_>>()
+                                    .join(","))
+                                .unwrap_or_default(),
+                            peering["record"].as_str().unwrap_or(""),
+                            peering["epoch"].as_u64().unwrap_or(0),
+                        ));
+                    }
+                    Ok(out)
+                }
+            }
+            NetPeerCommand::Revoke {
+                network,
+                json: print_json,
+            } => {
+                let (key, meta, mut log) = local_roster(&state_dir)?;
+                let state = log.state();
+                if !state.has_role(&key.node_id(), "coordinator") {
+                    return Err(validation("only a coordinator may revoke a peering record"));
+                }
+                if !state.peerings.contains_key(&network) {
+                    return Err(validation(format!(
+                        "no peering record with network `{network}`"
+                    )));
+                }
+                let signed = append_op(
+                    &key,
+                    &meta,
+                    &mut log,
+                    Op::PeeringRevoke {
+                        network: network.clone(),
+                    },
+                )?;
+                save_log(&state_dir, &log).map_err(|error| validation(error.to_string()))?;
+                render(
+                    &json!({
+                        "revoked": network,
+                        "record": signed.cid,
+                        "epoch": log.state().epoch,
+                    }),
+                    print_json,
+                )
+            }
+            NetPeerCommand::Bind {
+                alias,
+                node,
+                addr,
+                json: print_json,
+            } => {
+                upsert_alias(&state_dir, &alias, &node, &addr)
+                    .map_err(|error| validation(error.to_string()))?;
+                render(
+                    &json!({"alias": alias, "node": node, "addr": addr, "mounted": true}),
+                    print_json,
+                )
+            }
+        },
         NetCommand::Unmount { alias } => {
             let changed =
                 unmount_alias(&state_dir, &alias).map_err(|error| validation(error.to_string()))?;
@@ -1955,16 +2086,24 @@ fn transport_name(
     state_dir: &std::path::Path,
     aliases: &[codex_netnode::state::Alias],
 ) -> &'static str {
-    if let Some(record) = codex_netnode::state::load_transport(state_dir)
-        && record["transport"].as_str() == Some("iroh")
-    {
-        return "iroh";
+    if let Some(record) = codex_netnode::state::load_transport(state_dir) {
+        match record["transport"].as_str() {
+            Some("iroh") => return "iroh",
+            Some("libp2p") => return "libp2p",
+            _ => {}
+        }
     }
     if aliases
         .iter()
         .any(|alias| codex_netnode::iroh_transport::is_ticket(&alias.addr))
     {
         return "iroh";
+    }
+    if aliases
+        .iter()
+        .any(|alias| codex_netnode::libp2p_transport::is_ticket(&alias.addr))
+    {
+        return "libp2p";
     }
     "loopback"
 }

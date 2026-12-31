@@ -912,20 +912,11 @@ pub(crate) enum NetCommand {
         #[arg(long)]
         json: bool,
     },
-    /// Bind a remote peer's node id and address to a local alias
+    /// Federation peering records (`add`, `list`, `revoke`) and peer aliases (`bind`)
     Peer {
-        /// The local alias
-        #[arg(long)]
-        alias: String,
-        /// The peer's node id
-        #[arg(long)]
-        node: String,
-        /// The peer's address (`127.0.0.1:port`)
-        #[arg(long)]
-        addr: String,
-        /// Print as JSON
-        #[arg(long)]
-        json: bool,
+        /// The peer subcommand
+        #[command(subcommand)]
+        command: NetPeerCommand,
     },
     /// Hide a remote alias locally (its grant and roster entry stay)
     Unmount {
@@ -1123,6 +1114,57 @@ pub(crate) enum NetModelCommand {
         /// Opaque caller context (needs allow_remote_context)
         #[arg(long)]
         context: Option<String>,
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+}
+
+/// Subcommands of `codex net peer`.
+#[derive(Debug, Subcommand)]
+pub(crate) enum NetPeerCommand {
+    /// Sign a peering record: `--grant` exposes capabilities of this network to <network-id>,
+    /// `--ask` names the capabilities this network may ask of it
+    Add {
+        /// The other network's id
+        network: String,
+        /// The other network's coordinating node id
+        node: String,
+        /// A capability of this network exposed to that network (repeatable)
+        #[arg(long = "grant")]
+        grant: Vec<String>,
+        /// A capability of that network this network may ask for (repeatable)
+        #[arg(long = "ask")]
+        ask: Vec<String>,
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// List the peering records
+    List {
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Revoke a peering record
+    Revoke {
+        /// The other network's id
+        network: String,
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Bind a remote peer's node id and address to a local alias (a plain remote, not federated)
+    Bind {
+        /// The local alias
+        #[arg(long)]
+        alias: String,
+        /// The peer's node id
+        #[arg(long)]
+        node: String,
+        /// The peer's address (`127.0.0.1:port` or an iroh ticket)
+        #[arg(long)]
+        addr: String,
         /// Print as JSON
         #[arg(long)]
         json: bool,

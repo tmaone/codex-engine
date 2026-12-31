@@ -395,3 +395,17 @@ their licences in the course of research; no third-party code is included.*
   `codex net status --json` reports `transport` + `ticket`. `CODEX_IROH_LOCAL=1` or `--no-relay`
   selects local-only mode (no relay, no discovery, loopback addresses) for tests and offline
   networks. The loopback transport is unchanged.
+
+## Federation, the M9.0 acceptance battery, adversarial sweep (M9.0-D, T164)
+
+- `codex net peer add <network-id> <node-id> --grant <capability>… [--ask <capability>…]` signs a
+  peering record (roster event, CID-addressed): `--grant` exposes capabilities of this network to
+  that network, `--ask` names the capabilities this network may ask of it. `net peer list`,
+  `net peer revoke <network-id>`; `net peer bind --alias --node --addr` is the plain alias binding.
+- Every foreign request is refused unless the peering exposes the capability (`E_GRANT_DENIED`)
+  and is audited on both sides with the peering record id and the roster epoch.
+- `codex net serve --transport libp2p` runs the libp2p federation path (TCP + Noise + yamux,
+  `/codex/1`, ticket `libp2p:/ip4/127.0.0.1/tcp/<port>/p2p/<peer id>`); direct loopback peering
+  only — relay, DCUtR, AutoNAT and rendezvous are carried.
+- `tests/M9.0-EXIT.md`: the Annex D M9.0 acceptance battery, the adversarial/fuzz sweep and what
+  is carried. Record D298.

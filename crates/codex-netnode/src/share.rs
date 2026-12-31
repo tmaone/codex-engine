@@ -421,7 +421,7 @@ pub fn validate_workspace(share: &Share) -> Result<()> {
 
 /// Parse a manifest into entries and names.
 pub fn manifest_entries(manifest: &JsonValue) -> Vec<FileEntry> {
-    manifest["files"]
+    let mut entries: Vec<FileEntry> = manifest["files"]
         .as_array()
         .map(|items| {
             items
@@ -444,7 +444,10 @@ pub fn manifest_entries(manifest: &JsonValue) -> Vec<FileEntry> {
                 })
                 .collect()
         })
-        .unwrap_or_default()
+        .unwrap_or_default();
+    // an entry without a path is malformed: drop it rather than carry an empty path
+    entries.retain(|entry| !entry.path.is_empty());
+    entries
 }
 
 /// A file waiting for its blocks to arrive (server-side assembly).

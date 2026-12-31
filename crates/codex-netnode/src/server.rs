@@ -24,6 +24,7 @@ use crate::grants::{self, AuditLog, Decision};
 use crate::identity::{NodeKey, short_id_of, verify_signature};
 use crate::invite::by_code;
 use crate::iroh_transport::IrohTransport;
+use crate::libp2p_transport::Libp2pTransport;
 use crate::model;
 use crate::protocol::{self, Message};
 use crate::roster::{Event, Log, Op, SignedEvent};
@@ -123,6 +124,19 @@ pub fn serve_iroh(
     serve_with(state_dir, key, meta, &transport, ticket)
 }
 
+/// Serve over the **libp2p** transport (SR-14 federation path): TCP + Noise + yamux on a
+/// loopback address, the `/codex/1` stream protocol; the ticket (`libp2p:<multiaddr>`) is written
+/// to `ticket_file`. Direct addresses only in this build (no relay/DCUtR/rendezvous).
+pub fn serve_libp2p(state_dir: &Path, ticket_file: Option<&Path>) -> Result<String> {
+    let (meta, key) = load_server_identity(state_dir)?;
+    let transport = Libp2pTransport::bind(&key, true)?;
+    let ticket = transport.ticket().to_string();
+    write_text_file(ticket_file, &ticket)?;
+    let _ = state::save_transport(state_dir, "libp2p", Some(&ticket), true);
+    eprintln!("codex net libp2p listening on {ticket}");
+    serve_with(state_dir, key, meta, &transport, ticket)
+}
+
 fn serve_with(
     state_dir: &Path,
     key: NodeKey,
@@ -168,6 +182,7 @@ fn serve_connection(stream: &mut Connection, inner: &Arc<Mutex<Inner>>) -> Resul
         return Ok(());
     }
     let principal = hello.text("node").unwrap_or("").to_string();
+    let caller_network = hello.text("network").unwrap_or("").to_string();
     let reply = {
         let guard = inner
             .lock()
@@ -189,7 +204,7 @@ fn serve_connection(stream: &mut Connection, inner: &Arc<Mutex<Inner>>) -> Resul
             let mut guard = inner
                 .lock()
                 .map_err(|_| NetError::State("daemon lock poisoned".to_string()))?;
-            dispatch(&mut guard, &principal, &message, now())
+            dispatch_call(&mut guard, &principal, &caller_network, &message, now())
         };
         protocol::write_frame(stream, &reply)?;
         if reply.op == "ERROR" && reply.text("code") == Some(protocol::E_INVALID) {
@@ -784,6 +799,171 @@ impl Inner {
 fn refresh_log(inner: &mut Inner) {
     if let Ok(disk) = state::load_log(&inner.state_dir) {
         let _ = inner.log.merge(&disk);
+    }
+}
+
+/// Dispatch a message from a caller, federating when the caller claims a foreign network: a node
+/// that is not a member of this network may only reach capabilities a signed peering record
+/// exposes (SR-14, §37.2). Every foreign request is audited with the peering record id and the
+/// roster epoch.
+fn dispatch_call(
+    inner: &mut Inner,
+    principal: &str,
+    caller_network: &str,
+    message: &Message,
+    now: u64,
+) -> Message {
+    refresh_log(inner);
+    let own = inner.meta.network_id.clone();
+    if caller_network.is_empty() || caller_network == own || inner.log.state().is_member(principal)
+    {
+        return dispatch(inner, principal, message, now);
+    }
+    federated(inner, principal, caller_network, message, now)
+}
+
+/// The capability an op asks for.
+fn op_capability(op: &str) -> Option<&'static str> {
+    match op {
+        "HELLO" | "CAPS" => Some("network.catalog"),
+        "GET" | "TREE" | "STAT" => Some("config.read"),
+        "SET" => Some("config.write"),
+        "BLOB_GET" | "BLOB_PUT" => Some("blob.read"),
+        "SHARE_GET" | "SHARE_PUT" => Some("share.read"),
+        _ => None,
+    }
+}
+
+fn federated(
+    inner: &mut Inner,
+    principal: &str,
+    caller_network: &str,
+    message: &Message,
+    now: u64,
+) -> Message {
+    let op = message.op.clone();
+    let path = message.text("path").unwrap_or("").to_string();
+    let state = inner.log.state();
+    let epoch = state.epoch;
+    let Some(peering) = state.peerings.get(caller_network).cloned() else {
+        let decision = Decision::Deny(format!(
+            "no peering with network `{caller_network}`: `{op}` is refused"
+        ));
+        let capability = op_capability(&op).unwrap_or("peering");
+        let _ = inner.audit.append(
+            "in", epoch, principal, capability, &op, &path, &decision, now,
+        );
+        return Message::error(
+            protocol::E_GRANT_DENIED,
+            &format!("no peering with network `{caller_network}`"),
+        );
+    };
+    let Some(capability) = op_capability(&op) else {
+        let decision = Decision::Deny(format!(
+            "op `{op}` is not reachable across a peering with `{caller_network}`"
+        ));
+        let _ = inner.audit.append_peering(
+            "in",
+            epoch,
+            principal,
+            "peering",
+            &op,
+            &path,
+            &decision,
+            &peering.record,
+            now,
+        );
+        return Message::error(
+            protocol::E_GRANT_DENIED,
+            &format!("op `{op}` is not reachable across a peering with `{caller_network}`"),
+        );
+    };
+    if !peering
+        .expose
+        .iter()
+        .any(|grant| grants::capability_matches(grant, capability))
+    {
+        let decision = Decision::Deny(format!(
+            "capability `{capability}` is not exposed to network `{caller_network}` by peering {}",
+            peering.record
+        ));
+        let _ = inner.audit.append_peering(
+            "in",
+            epoch,
+            principal,
+            capability,
+            &op,
+            &path,
+            &decision,
+            &peering.record,
+            now,
+        );
+        return Message::error(protocol::E_GRANT_DENIED, &decision_message(&decision));
+    }
+    let reply = match op.as_str() {
+        "HELLO" => Message::new("HELLO")
+            .with("version", Value::Uint(protocol::VERSION as u64))
+            .with_text("node", inner.key.node_id())
+            .with_text("network", inner.meta.network_id.clone())
+            .with("epoch", Value::Uint(epoch))
+            .with_text("catalog", inner.catalog.digest.clone()),
+        "CAPS" => Message::new("CAPS").with("catalog", inner.catalog.to_value()),
+        "GET" => match inner.config.get(&path).cloned() {
+            Some(value) => Message::new("VALUE")
+                .with_text("path", path.clone())
+                .with("value", Value::from_json(&value)),
+            None => Message::error(
+                protocol::E_NOT_FOUND,
+                &format!("no config value at `{path}`"),
+            ),
+        },
+        "SET" => {
+            let value = message
+                .get("value")
+                .map(Value::to_json)
+                .unwrap_or(JsonValue::Null);
+            inner.config.insert(path.clone(), value.clone());
+            match inner.save_config() {
+                Ok(()) => Message::new("VALUE")
+                    .with_text("path", path.clone())
+                    .with("value", Value::from_json(&value)),
+                Err(error) => Message::error(protocol::E_INVALID, &error.to_string()),
+            }
+        }
+        "TREE" => {
+            let keys: Vec<Value> = inner
+                .config
+                .keys()
+                .map(|key| Value::text(key.clone()))
+                .collect();
+            Message::new("VALUE").with("keys", Value::Array(keys))
+        }
+        "STAT" => Message::new("VALUE")
+            .with_text("path", path.clone())
+            .with("present", Value::Bool(inner.config.contains_key(&path))),
+        other => Message::error(
+            protocol::E_NOT_IMPLEMENTED,
+            &format!("`{other}` is not served across a peering in this build"),
+        ),
+    };
+    let _ = inner.audit.append_peering(
+        "in",
+        epoch,
+        principal,
+        capability,
+        &op,
+        &path,
+        &Decision::Allow,
+        &peering.record,
+        now,
+    );
+    reply
+}
+
+fn decision_message(decision: &Decision) -> String {
+    match decision {
+        Decision::Deny(reason) | Decision::NeedsConfirm(reason) => reason.clone(),
+        Decision::Allow => String::new(),
     }
 }
 

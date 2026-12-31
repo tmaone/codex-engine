@@ -166,6 +166,7 @@ fn dispatch_models_and_shares_work_across_the_network() {
     bob.json(&[
         "net",
         "peer",
+        "bind",
         "--alias",
         "carol",
         "--node",
@@ -177,6 +178,7 @@ fn dispatch_models_and_shares_work_across_the_network() {
     bob.json(&[
         "net",
         "peer",
+        "bind",
         "--alias",
         "cnode",
         "--node",
@@ -186,11 +188,12 @@ fn dispatch_models_and_shares_work_across_the_network() {
         "--json",
     ]);
     alice.json(&[
-        "net", "peer", "--alias", "bob", "--node", &bob_id, "--addr", &addr_b, "--json",
+        "net", "peer", "bind", "--alias", "bob", "--node", &bob_id, "--addr", &addr_b, "--json",
     ]);
     alice.json(&[
         "net",
         "peer",
+        "bind",
         "--alias",
         "carol",
         "--node",
@@ -202,6 +205,7 @@ fn dispatch_models_and_shares_work_across_the_network() {
     alice.json(&[
         "net",
         "peer",
+        "bind",
         "--alias",
         "cnode",
         "--node",

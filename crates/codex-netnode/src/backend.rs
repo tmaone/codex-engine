@@ -73,29 +73,104 @@ impl RemoteBackend {
         })
     }
 
-    /// Append an outbound audit record (the client side).
-    fn audit_out(
+    /// Federation (SR-14): when the peer belongs to another network, the local roster's peering
+    /// record for it must list `capability` in `ask`; returns the peering record id (empty for an
+    /// own-network peer). A missing peering or an unlisted capability is denied before the op is
+    /// sent and audited, with the peering record id when one exists.
+    fn federation_ask(
+        &self,
+        alias: &Alias,
+        client: &NodeClient,
+        capability: &str,
+        op: &str,
+        path: &str,
+    ) -> Result<String, CodexError> {
+        let own = state::load_meta(&self.state_dir)
+            .ok()
+            .flatten()
+            .map(|meta| meta.network_id)
+            .unwrap_or_default();
+        if client.peer_network.is_empty() || client.peer_network == own {
+            return Ok(String::new());
+        }
+        let log = state::load_log(&self.state_dir)
+            .map_err(|error| coded(ErrorCode::Unavailable, error.to_string()))?;
+        let roster = log.state();
+        let Some(peering) = roster.peerings.get(&client.peer_network) else {
+            let reason = format!(
+                "no peering with network `{}`: `{op}` is refused",
+                client.peer_network
+            );
+            self.audit_out_p(
+                alias,
+                op,
+                capability,
+                path,
+                &Decision::Deny(reason.clone()),
+                "",
+            );
+            return Err(coded(ErrorCode::GrantDenied, reason));
+        };
+        if !peering
+            .ask
+            .iter()
+            .any(|grant| crate::grants::capability_matches(grant, capability))
+        {
+            let reason = format!(
+                "capability `{capability}` is not granted to this network by peering {} with `{}`",
+                peering.record, client.peer_network
+            );
+            self.audit_out_p(
+                alias,
+                op,
+                capability,
+                path,
+                &Decision::Deny(reason.clone()),
+                &peering.record,
+            );
+            return Err(coded(ErrorCode::GrantDenied, reason));
+        }
+        Ok(peering.record.clone())
+    }
+
+    /// Append an outbound audit record that crossed a federation peering.
+    fn audit_out_p(
         &self,
         alias: &Alias,
         op: &str,
         capability: &str,
         path: &str,
         decision: &Decision,
+        peering: &str,
     ) {
         let epoch = state::load_log(&self.state_dir)
             .map(|log| log.state().epoch)
             .unwrap_or(0);
         if let Ok(mut audit) = AuditLog::open(&state::audit_path(&self.state_dir)) {
-            let _ = audit.append(
-                "out",
-                epoch,
-                &alias.node,
-                capability,
-                op,
-                path,
-                decision,
-                now(),
-            );
+            if peering.is_empty() {
+                let _ = audit.append(
+                    "out",
+                    epoch,
+                    &alias.node,
+                    capability,
+                    op,
+                    path,
+                    decision,
+                    now(),
+                );
+            } else {
+                let _ = audit.append_peering(
+                    "out",
+                    epoch,
+                    &alias.node,
+                    capability,
+                    op,
+                    path,
+                    decision,
+                    peering,
+                    now(),
+                );
+            }
         }
     }
 
@@ -123,12 +198,20 @@ impl RemoteBackend {
             };
         let path = parts.join(".");
         let mut client = self.connect(alias)?;
+        let peering = self.federation_ask(alias, &client, "config.write", "SET", &path)?;
         let reply = client
             .set(&path, Value::from_json(value))
             .map_err(|error| coded(ErrorCode::Unavailable, error.to_string()))?;
         match reply {
             Reply::Value(message) => {
-                self.audit_out(alias, "SET", "config.write", &path, &Decision::Allow);
+                self.audit_out_p(
+                    alias,
+                    "SET",
+                    "config.write",
+                    &path,
+                    &Decision::Allow,
+                    &peering,
+                );
                 Ok(message
                     .get("value")
                     .map(Value::to_json)
@@ -140,7 +223,7 @@ impl RemoteBackend {
                 } else {
                     Decision::Deny(message.clone())
                 };
-                self.audit_out(alias, "SET", "config.write", &path, &decision);
+                self.audit_out_p(alias, "SET", "config.write", &path, &decision, &peering);
                 Err(reply_error(&path, &code, &message))
             }
         }
@@ -175,10 +258,19 @@ impl codex_graph::node::NodeBackend for RemoteBackend {
         let domain = rest[0].as_str();
         match domain {
             "caps" => {
+                let peering =
+                    self.federation_ask(alias, &client, "network.catalog", "CAPS", "caps")?;
                 let catalog: Catalog = client
                     .caps()
                     .map_err(|error| coded(ErrorCode::Validation, error.to_string()))?;
-                self.audit_out(alias, "CAPS", "network.catalog", "caps", &Decision::Allow);
+                self.audit_out_p(
+                    alias,
+                    "CAPS",
+                    "network.catalog",
+                    "caps",
+                    &Decision::Allow,
+                    &peering,
+                );
                 let mut value = catalog.to_json();
                 value["verified"] = json!(true);
                 Ok(NodeAnswer {
@@ -190,12 +282,20 @@ impl codex_graph::node::NodeBackend for RemoteBackend {
             }
             "config" => {
                 if rest.len() == 1 {
+                    let peering = self.federation_ask(alias, &client, "config.read", "TREE", "")?;
                     let reply = client
                         .tree("")
                         .map_err(|error| coded(ErrorCode::Unavailable, error.to_string()))?;
                     return match reply {
                         Reply::Value(message) => {
-                            self.audit_out(alias, "TREE", "config.read", "", &Decision::Allow);
+                            self.audit_out_p(
+                                alias,
+                                "TREE",
+                                "config.read",
+                                "",
+                                &Decision::Allow,
+                                &peering,
+                            );
                             Ok(NodeAnswer {
                                 value: DataValue::from_json(
                                     message.get("keys").map(Value::to_json).unwrap_or(json!([])),
@@ -207,24 +307,33 @@ impl codex_graph::node::NodeBackend for RemoteBackend {
                             })
                         }
                         Reply::Error { code, message } => {
-                            self.audit_out(
+                            self.audit_out_p(
                                 alias,
                                 "TREE",
                                 "config.read",
                                 "",
                                 &Decision::Deny(message.clone()),
+                                &peering,
                             );
                             Err(reply_error("config", &code, &message))
                         }
                     };
                 }
                 let path = rest[1..].join(".");
+                let peering = self.federation_ask(alias, &client, "config.read", "GET", &path)?;
                 let reply = client
                     .get(&path)
                     .map_err(|error| coded(ErrorCode::Unavailable, error.to_string()))?;
                 match reply {
                     Reply::Value(message) => {
-                        self.audit_out(alias, "GET", "config.read", &path, &Decision::Allow);
+                        self.audit_out_p(
+                            alias,
+                            "GET",
+                            "config.read",
+                            &path,
+                            &Decision::Allow,
+                            &peering,
+                        );
                         let value = message
                             .get("value")
                             .map(Value::to_json)
@@ -242,21 +351,29 @@ impl codex_graph::node::NodeBackend for RemoteBackend {
                         } else {
                             Decision::Deny(message.clone())
                         };
-                        self.audit_out(alias, "GET", "config.read", &path, &decision);
+                        self.audit_out_p(alias, "GET", "config.read", &path, &decision, &peering);
                         Err(reply_error(&path, &code, &message))
                     }
                 }
             }
             "models" => {
+                let peering = self.federation_ask(
+                    alias,
+                    &client,
+                    "models.serve",
+                    "MODEL_CAPS",
+                    "models.caps",
+                )?;
                 let caps = client
                     .model_caps()
                     .map_err(|error| coded(ErrorCode::Validation, error.to_string()))?;
-                self.audit_out(
+                self.audit_out_p(
                     alias,
                     "MODEL_CAPS",
                     "models.serve",
                     "models.caps",
                     &Decision::Allow,
+                    &peering,
                 );
                 Ok(NodeAnswer {
                     value: DataValue::from_json(caps).unwrap_or(DataValue::Null),

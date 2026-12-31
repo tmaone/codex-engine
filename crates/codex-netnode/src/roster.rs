@@ -55,6 +55,23 @@ pub enum Op {
         /// The policy (`closed`, `member`).
         policy: String,
     },
+    /// A federation peering (§37.2): a signed record exposing capabilities of this network to
+    /// another network and naming the capabilities this network may ask of it.
+    Peering {
+        /// The other network's id.
+        network: String,
+        /// The peer network's coordinating node id.
+        node: String,
+        /// Capabilities of this network that nodes of `network` may ask for.
+        expose: Vec<String>,
+        /// Capabilities of `network` that this network's nodes may ask for.
+        ask: Vec<String>,
+    },
+    /// Revoke a peering with a network.
+    PeeringRevoke {
+        /// The other network's id.
+        network: String,
+    },
 }
 
 impl Op {
@@ -66,6 +83,8 @@ impl Op {
             Op::SetRoles { .. } => "set_roles",
             Op::SetPolicy { .. } => "set_policy",
             Op::Peer { .. } => "peer",
+            Op::Peering { .. } => "peering",
+            Op::PeeringRevoke { .. } => "peering_revoke",
         }
     }
 
@@ -105,6 +124,28 @@ impl Op {
                 ("kind", Value::text("peer")),
                 ("network", Value::text(network.clone())),
                 ("policy", Value::text(policy.clone())),
+            ]),
+            Op::Peering {
+                network,
+                node,
+                expose,
+                ask,
+            } => Value::map(vec![
+                ("kind", Value::text("peering")),
+                ("network", Value::text(network.clone())),
+                ("node", Value::text(node.clone())),
+                (
+                    "expose",
+                    Value::Array(expose.iter().map(|c| Value::text(c.clone())).collect()),
+                ),
+                (
+                    "ask",
+                    Value::Array(ask.iter().map(|c| Value::text(c.clone())).collect()),
+                ),
+            ]),
+            Op::PeeringRevoke { network } => Value::map(vec![
+                ("kind", Value::text("peering_revoke")),
+                ("network", Value::text(network.clone())),
             ]),
         }
     }
@@ -165,6 +206,27 @@ impl Op {
                     .get("policy")
                     .and_then(Value::as_str)
                     .unwrap_or("closed")
+                    .to_string(),
+            },
+            "peering" => Op::Peering {
+                network: value
+                    .get("network")
+                    .and_then(Value::as_str)
+                    .unwrap_or("")
+                    .to_string(),
+                node: value
+                    .get("node")
+                    .and_then(Value::as_str)
+                    .unwrap_or("")
+                    .to_string(),
+                expose: roles("expose"),
+                ask: roles("ask"),
+            },
+            "peering_revoke" => Op::PeeringRevoke {
+                network: value
+                    .get("network")
+                    .and_then(Value::as_str)
+                    .unwrap_or("")
                     .to_string(),
             },
             other => return Err(NetError::Roster(format!("unknown roster op `{other}`"))),
@@ -348,6 +410,19 @@ impl Log {
         if self.events.contains_key(&signed.cid) {
             return Ok(false);
         }
+        // equivocation: an author signing two different events at the same sequence number is
+        // refused (a rollback attempt, or a forked roster)
+        for existing in self.events.values() {
+            if existing.event.author == signed.event.author
+                && existing.event.seq == signed.event.seq
+                && existing.cid != signed.cid
+            {
+                return Err(NetError::Roster(format!(
+                    "roster equivocation: `{}` signed two events at seq {}",
+                    signed.event.author, signed.event.seq
+                )));
+            }
+        }
         self.events.insert(signed.cid.clone(), signed);
         Ok(true)
     }
@@ -452,6 +527,25 @@ impl Member {
     }
 }
 
+/// A folded federation peering record: which capabilities this network exposes to `network`
+/// (`expose`), which it may ask of `network` (`ask`), and the CID of the signed record that
+/// established it.
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct Peering {
+    /// The peer network id.
+    pub network: String,
+    /// The peer network's coordinating node id.
+    pub node: String,
+    /// Capabilities of this network that nodes of the peer network may ask for.
+    pub expose: Vec<String>,
+    /// Capabilities of the peer network that this network's nodes may ask for.
+    pub ask: Vec<String>,
+    /// The CID of the signed peering record that set this peering.
+    pub record: String,
+    /// The epoch of that record.
+    pub epoch: u64,
+}
+
 /// The folded roster.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct RosterState {
@@ -469,6 +563,8 @@ pub struct RosterState {
     pub quorum: u64,
     /// Peer networks: network id → policy.
     pub peers: BTreeMap<String, String>,
+    /// Federation peering records: peer network id → peering.
+    pub peerings: BTreeMap<String, Peering>,
     /// Invite cids already consumed.
     pub used_invites: BTreeSet<String>,
 }
@@ -521,6 +617,14 @@ impl RosterState {
                 "node": node, "epoch": epoch, "key": key, "author": author,
             })).collect::<Vec<_>>(),
             "peers": self.peers,
+            "peerings": self.peerings.values().map(|peering| json!({
+                "network": peering.network,
+                "node": peering.node,
+                "expose": peering.expose,
+                "ask": peering.ask,
+                "record": peering.record,
+                "epoch": peering.epoch,
+            })).collect::<Vec<_>>(),
         })
     }
 }
@@ -595,6 +699,29 @@ fn fold<'a>(events: impl Iterator<Item = &'a SignedEvent>) -> RosterState {
             }
             Op::Peer { network, policy } => {
                 state.peers.insert(network.clone(), policy.clone());
+            }
+            Op::Peering {
+                network,
+                node,
+                expose,
+                ask,
+            } => {
+                // the last record in fold order wins: an older epoch, or the same epoch from a
+                // later author/cid order, overwrites; a revoke after it removes the peering
+                state.peerings.insert(
+                    network.clone(),
+                    Peering {
+                        network: network.clone(),
+                        node: node.clone(),
+                        expose: expose.clone(),
+                        ask: ask.clone(),
+                        record: signed.cid.clone(),
+                        epoch: event.epoch,
+                    },
+                );
+            }
+            Op::PeeringRevoke { network } => {
+                state.peerings.remove(network);
             }
         }
     }

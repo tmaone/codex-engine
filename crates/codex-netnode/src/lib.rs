@@ -24,6 +24,7 @@ pub mod identity;
 pub mod invite;
 pub mod iroh_transport;
 pub mod keystore;
+pub mod libp2p_transport;
 pub mod model;
 pub mod protocol;
 pub mod roster;
@@ -45,7 +46,7 @@ pub use iroh_transport::IrohTransport;
 pub use protocol::Message;
 pub use roster::{Event, Log, Member, Op, RosterState, SignedEvent};
 pub use script::{DispatchResult, Stmt};
-pub use server::{now, serve, serve_iroh};
+pub use server::{now, serve, serve_iroh, serve_libp2p};
 pub use share::{FileEntry, Share};
 pub use state::{Alias, NodeMeta};
 pub use transport::{

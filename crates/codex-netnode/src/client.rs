@@ -29,6 +29,8 @@ pub struct NodeClient {
     pub peer: String,
     /// The peer's catalog digest (from its `HELLO`).
     pub peer_catalog: String,
+    /// The peer's network id (from its `HELLO`); differs from our own for a federated peer.
+    pub peer_network: String,
 }
 
 impl NodeClient {
@@ -39,10 +41,12 @@ impl NodeClient {
             stream,
             peer: String::new(),
             peer_catalog: String::new(),
+            peer_network: String::new(),
         };
         let hello = Message::new("HELLO")
             .with("version", Value::Uint(protocol::VERSION as u64))
             .with_text("node", key.node_id())
+            .with_text("network", catalog.network.clone())
             .with_text("catalog", catalog.digest.clone());
         let reply = client.call(&hello)?;
         if reply.op == "ERROR" {
@@ -59,6 +63,7 @@ impl NodeClient {
         }
         client.peer = reply.text("node").unwrap_or("").to_string();
         client.peer_catalog = reply.text("catalog").unwrap_or("").to_string();
+        client.peer_network = reply.text("network").unwrap_or("").to_string();
         Ok(client)
     }
 
