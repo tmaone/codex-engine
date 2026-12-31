@@ -10,6 +10,7 @@ use crate::find::{FindItem, FindModal};
 use crate::jobs::JobRow;
 use crate::keys::{Action, Code, Key, Keymap, Mods, Preset, Resolution};
 use crate::layout::{Direction, PaneKind, SplitDir, Workspace};
+use crate::metrics::MetricSet;
 use crate::micro::Engine;
 use crate::prompt::Prompt;
 use crate::theme::{ColorDepth, Theme, Themes};
@@ -96,6 +97,8 @@ pub struct App {
     pub last_bars: Option<String>,
     /// The write-gate root for `Ctrl+S` commits of staged find edits.
     pub find_stage_root: std::path::PathBuf,
+    /// The metric widget dock (§21.14): cpu, mem, disk io — sampled only while open.
+    pub metrics: MetricSet,
 }
 
 impl Default for App {
@@ -131,6 +134,7 @@ impl App {
             pane_bodies: BTreeMap::new(),
             last_bars: None,
             find_stage_root: std::path::PathBuf::from("."),
+            metrics: MetricSet::new(),
         }
     }
 

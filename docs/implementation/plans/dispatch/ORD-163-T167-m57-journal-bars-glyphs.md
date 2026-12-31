@@ -41,3 +41,34 @@ no literal secret-shaped strings; temp state only.
 Executor: **development** session (sequential, `main`); persona per `AGENTS.md`.
 
 ## ACK
+
+ORD-163 (T167) acknowledged — development session, sequential, `main`.
+
+## RESULT
+T167 landed; `tests/M5.7-EXIT.md`; record **D0301**.
+
+- New crate `codex-journal`: `card` (8 KiB fixed slot rewritten in place, truncation rule,
+  `Card::replay`), `record` (closed kind vocabulary + `Kind::parse`), `file` (tolerant reader:
+  torn tail, corrupt line, unknown kind, seq gap, footer digest verify, `incomplete`),
+  `writer` (create/append/append_record/close/reopen, 0600/0700, fsync at create/close),
+  `catalog` (`catalog.jsonl`: list/get/find/reindex), `preamble` (bounded, deterministic),
+  `echo` (gutters, glyphs, collapse, redaction via `codex_redact::SecretScrubber`), `time`,
+  `bin/journal-fixture` (the SIGKILL child).
+- `codex-tui`: `glyphs` (Unicode/ASCII tiers, border families, token table), `hist` (`HistRing`
+  120 samples, braille sparkline, blocks fallback, hairline gauge), `metrics` (cpu, mem, disk io
+  widgets; per-kind `Want`; per-widget intervals; `SysSampler` over sysinfo 0.40.5), `session`
+  (find 4th section items, session pane lines, card-only read); render draws border tokens,
+  profile markers and the metric dock.
+- CLI: `codex session new|append|close|list|find|show|check|reindex|preamble|export`;
+  `codex tui --widgets cpu,mem,disk --ascii`.
+- Tests: `codex-journal/tests/journal.rs` (8), `codex-tui/tests/m57.rs` (8),
+  `codex-cli/tests/m57_session.rs` (4); workspace **1082 passed, 0 failed** (1062 + 20);
+  fmt + clippy `-D warnings` clean.
+- Measured: cpu widget 0.8–1.0 µs per sample (0.0001 % of one core at 1 Hz); the three-widget
+  set averages 1.1–1.5 ms/s (0.11–0.15 %) — disk io sampled every 5 s (sysinfo disk refresh costs
+  55–130 ms full / 6–12 ms io-only on this host).
+- Deviations: prompt marker is the §21.13 input token `›` (one M5.5 assertion updated); disk io
+  at 5 s not 1 Hz (measured reason above); card truncation steps conditional on still being over.
+- Carried: live TUI recording into the journal; sqlite derived store / `rg` full text /
+  `session.<id>` cells; TUI interactive sampling loop; push blocked by the approval guard (owner
+  pushes `main`).

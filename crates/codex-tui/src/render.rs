@@ -9,6 +9,7 @@ use ratatui::widgets::{Block, Borders, Clear, Paragraph};
 
 use crate::app::App;
 use crate::find::Section;
+use crate::glyphs::{BorderToken, GlyphProfile, fold_ascii};
 use crate::jobs::sheet_lines;
 use crate::layout::{PaneId, PaneKind};
 use crate::theme::Role;
@@ -18,6 +19,7 @@ impl App {
     pub fn draw(&mut self, frame: &mut Frame) {
         self.area = frame.area();
         let area = frame.area();
+        let profile = GlyphProfile::from_ascii(self.theme.ascii_glyphs);
         let bars = self.bars_view();
         let style_text = Style::default().fg(self.theme.color(Role::Text, self.depth));
         let style_muted = Style::default().fg(self.theme.color(Role::Muted, self.depth));
@@ -61,18 +63,20 @@ impl App {
             let title = pane
                 .map(|pane| pane.tabs.active_title().to_string())
                 .unwrap_or_default();
-            let marker = if focused {
-                self.theme.glyphs.focus
-            } else {
-                " "
-            };
+            let marker = if focused { profile.focus() } else { " " };
             let mut border = if focused { style_focus } else { style_border };
             if self.workspace.flash == Some(id) {
                 border = style_warn;
             }
             let header = format!("{marker} {title} ");
+            let border_set = if focused {
+                BorderToken::Focus.set(profile)
+            } else {
+                BorderToken::Widget.set(profile)
+            };
             let block = Block::default()
                 .borders(Borders::ALL)
+                .border_set(border_set)
                 .border_style(border)
                 .title(Span::styled(
                     header,
@@ -90,7 +94,7 @@ impl App {
                     let ghost: String = self.prompt.ghost.clone().unwrap_or_default();
                     let typed: String = self.prompt.input.clone();
                     lines.push(Line::from(vec![
-                        Span::styled(format!("> {typed}"), style_text),
+                        Span::styled(format!("{} {typed}", profile.input()), style_text),
                         Span::styled(ghost, style_muted.add_modifier(Modifier::DIM)),
                     ]));
                     let _ = typed_len;
@@ -139,15 +143,67 @@ impl App {
             } else {
                 pane.title.clone()
             };
+            let title = if profile == GlyphProfile::Ascii {
+                fold_ascii(&title)
+            } else {
+                title
+            };
+            let body_text = if profile == GlyphProfile::Ascii {
+                fold_ascii(&pane.body)
+            } else {
+                pane.body.clone()
+            };
             let block = Block::default()
                 .borders(Borders::ALL)
+                .border_set(BorderToken::Notify.set(profile))
                 .border_style(style_border)
                 .title(Span::styled(title, style_muted));
             let inner = block.inner(rect);
             frame.render_widget(Clear, rect);
             frame.render_widget(block, rect);
-            frame.render_widget(Paragraph::new(pane.body.as_str()), inner);
+            frame.render_widget(Paragraph::new(body_text.as_str()), inner);
             dock_bottom = rect.y;
+        }
+
+        // the metric widget dock (§21.14): right edge, 20 columns, or a full-width strip when
+        // the grid is narrow (<= 100 cols)
+        if !self.metrics.widgets.is_empty() {
+            let ascii = self.theme.ascii_glyphs;
+            let dock_width = if grid.width <= 100 {
+                grid.width
+            } else {
+                20.min(grid.width)
+            };
+            let mut dock_bottom = grid.y + grid.height;
+            for widget in self.metrics.widgets.iter().rev() {
+                let body = widget.lines(usize::from(dock_width), profile);
+                let height = (body.len() as u16 + 2).min(dock_bottom.saturating_sub(grid.y));
+                if height < 3 {
+                    break;
+                }
+                let rect = Rect::new(
+                    grid.x + grid.width - dock_width,
+                    dock_bottom - height,
+                    dock_width,
+                    height,
+                );
+                let block = Block::default()
+                    .borders(Borders::ALL)
+                    .border_set(BorderToken::Notify.set(profile))
+                    .border_style(style_border)
+                    .title(Span::styled(widget.header_for(profile), style_muted));
+                let inner = block.inner(rect);
+                frame.render_widget(Clear, rect);
+                frame.render_widget(block, rect);
+                let lines: Vec<Line> = body
+                    .iter()
+                    .take(usize::from(inner.height))
+                    .map(|line| Line::from(Span::styled(line.clone(), style_muted)))
+                    .collect();
+                frame.render_widget(Paragraph::new(lines), inner);
+                let _ = ascii;
+                dock_bottom = rect.y;
+            }
         }
 
         // overlays
@@ -169,6 +225,7 @@ impl App {
             let rect = centered(area, width, height);
             let block = Block::default()
                 .borders(Borders::ALL)
+                .border_set(BorderToken::Modal.set(profile))
                 .border_style(style_focus)
                 .title(" jobs ");
             let inner = block.inner(rect);
@@ -176,7 +233,16 @@ impl App {
             frame.render_widget(block, rect);
             let lines: Vec<Line> = sheet_lines(&self.jobs)
                 .into_iter()
-                .map(|line| Line::from(Span::styled(line, style_text)))
+                .map(|line| {
+                    let line = if GlyphProfile::from_ascii(self.theme.ascii_glyphs)
+                        == GlyphProfile::Ascii
+                    {
+                        fold_ascii(&line)
+                    } else {
+                        line
+                    };
+                    Line::from(Span::styled(line, style_text))
+                })
                 .collect();
             frame.render_widget(Paragraph::new(lines), inner);
         }
@@ -196,6 +262,7 @@ impl App {
         let rect = centered(area, width, height);
         let block = Block::default()
             .borders(Borders::ALL)
+            .border_set(BorderToken::Modal.set(GlyphProfile::from_ascii(self.theme.ascii_glyphs)))
             .border_style(style_border)
             .title(" find ");
         let inner = block.inner(rect);
@@ -233,12 +300,19 @@ impl App {
                     .enumerate()
                 {
                     let marker = if *section == self.find.active && row_index == self.find.cursor {
-                        "▸"
+                        GlyphProfile::from_ascii(self.theme.ascii_glyphs).select()
                     } else {
                         " "
                     };
+                    let row_text = if GlyphProfile::from_ascii(self.theme.ascii_glyphs)
+                        == GlyphProfile::Ascii
+                    {
+                        fold_ascii(&format!("{marker} {} {}", row.title, row.detail))
+                    } else {
+                        format!("{marker} {} {}", row.title, row.detail)
+                    };
                     lines.push(Line::from(Span::styled(
-                        format!("{marker} {} {}", row.title, row.detail),
+                        row_text,
                         if *section == self.find.active && row_index == self.find.cursor {
                             style_accent
                         } else {
@@ -256,6 +330,11 @@ impl App {
             Rect::new(inner.x, inner.y, inner.width, 1),
         );
         let footer = self.find.footer();
+        let footer = if GlyphProfile::from_ascii(self.theme.ascii_glyphs) == GlyphProfile::Ascii {
+            fold_ascii(&footer)
+        } else {
+            footer
+        };
         frame.render_widget(
             Paragraph::new(footer).style(style_muted),
             Rect::new(

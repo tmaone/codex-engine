@@ -435,4 +435,22 @@ gate), the prompt with ghost text and a popup where Enter never accepts the ghos
 sheet, and themes with an AA contrast lint.
 
 Headless modes for tests and CI: `codex tui --triggers`, `--keys`, `--theme-lint`,
-`--snapshot 120x30 [--theme NAME] [--preset NAME]`.
+`--snapshot 120x30 [--theme NAME] [--preset NAME] [--widgets cpu,mem,disk] [--ascii]`.
+
+## Session journal and metrics (M5.7, T167)
+
+`codex session` drives the journal (§22): `new` (one file per session under the session root —
+`--root`, `$CODEX_SESSION_DIR`, `$CODEX_STATE_DIR/sessions`, else `~/.local/state/codex/sessions`),
+`append <id> <kind> [text]`, `close`, `list`, `find <query>`, `show <id> [--card|--json|--ascii]`,
+`check <id>`, `reindex`, `preamble [--cwd] [--verb]`, `export <id> <out>`. Each file starts with a
+fixed 8 KiB card slot (header, outline, entities, counts, summary, footer reference) rewritten in
+place, followed by append-only JSONL records with a BLAKE3 `prev_hash` chain and a close footer
+`{end, records, digest}`; a missing footer or a torn last line still reads as a prefix. The card
+is replayed alone for a 200-step session.
+
+The TUI side: glyph and border tokens (§21.13, `glyphs.rs` — Unicode and ASCII tiers, border
+families and the token table), `@hist` rings (`hist.rs`: 120 samples of a `u8` percent, braille
+sparkline, block fallback, hairline gauge) and three metric widgets (`metrics.rs`: cpu, mem,
+disk io — sampled only while a widget is open: cpu/mem at 1 Hz, disk io at 5 s; measured ~1 µs per
+cpu sample, ~1.1 ms/s for the full set), the find modal's fourth section (sessions) and the
+session echo view (`session.rs`), plus the ASCII profile folding every screen (`--ascii`).

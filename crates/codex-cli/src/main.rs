@@ -45,6 +45,7 @@ mod run;
 mod secret_cmd;
 mod segment;
 mod service_cmd;
+mod session_cmd;
 mod slot_cmd;
 mod toolchain_cmd;
 mod tree;
@@ -119,6 +120,9 @@ fn main() -> ExitCode {
         }
         Command::Type { arg, json } => type_cmd::run(&arg, json),
         Command::Pkg { command } => pkg_cmd::run(command),
+        Command::Session { command } => {
+            return ExitCode::from(u8::try_from(session_cmd::run(&command)).unwrap_or(1));
+        }
         Command::Tui {
             triggers,
             keys,
@@ -126,10 +130,12 @@ fn main() -> ExitCode {
             snapshot,
             theme,
             preset,
+            widgets,
+            ascii,
         } => {
             return ExitCode::from(
                 u8::try_from(tui_cmd::run(
-                    triggers, keys, theme_lint, snapshot, theme, preset,
+                    triggers, keys, theme_lint, snapshot, theme, preset, widgets, ascii,
                 ))
                 .unwrap_or(1),
             );

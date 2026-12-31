@@ -362,6 +362,12 @@ command run)."
         #[command(subcommand)]
         command: DaemonCommand,
     },
+    /// The session journal (M5.7, §22): new, append, close, list, find, show, check, reindex,
+    /// preamble, export
+    Session {
+        #[command(subcommand)]
+        command: SessionCommand,
+    },
     /// The terminal workspace (M5.5, §21): pane tree, bars, micro-panes, find, themes
     Tui {
         /// Print the micro-pane rule table and exit
@@ -382,6 +388,100 @@ command run)."
         /// Keymap preset: codex (default), tmux, zellij
         #[arg(long)]
         preset: Option<String>,
+        /// Widgets to dock in a snapshot: comma-separated (cpu, mem, disk)
+        #[arg(long)]
+        widgets: Option<String>,
+        /// Render with the ASCII glyph/border profile
+        #[arg(long)]
+        ascii: bool,
+    },
+}
+
+/// The `codex session` subcommands (M5.7, §22).
+#[derive(Debug, Subcommand)]
+pub(crate) enum SessionCommand {
+    /// Open a new session file under the session root (prints id= and path=)
+    New {
+        /// The cwd recorded in the card (default: the current directory)
+        #[arg(long)]
+        cwd: Option<String>,
+        /// The session root (default: $CODEX_SESSION_DIR, $CODEX_STATE_DIR/sessions, ~/.local/state/codex/sessions)
+        #[arg(long)]
+        root: Option<std::path::PathBuf>,
+    },
+    /// Append a step to a session: `codex session append <id> <kind> [text]`
+    Append {
+        /// Session id (or a unique prefix)
+        id: String,
+        /// Record kind: prompt, eval, output, call, result, plan, refuse, confirm, commit, undo, exec, host_start, host_exit, note, annotate, error
+        kind: String,
+        /// The step's text
+        text: Option<String>,
+        #[arg(long)]
+        root: Option<std::path::PathBuf>,
+    },
+    /// Close a session: rewrite the card and write the footer
+    Close {
+        id: String,
+        /// ok, error, refused, incomplete
+        #[arg(long, default_value = "ok")]
+        outcome: String,
+        #[arg(long)]
+        root: Option<std::path::PathBuf>,
+    },
+    /// List sessions from the catalog (newest first)
+    List {
+        #[arg(long)]
+        json: bool,
+        #[arg(long)]
+        root: Option<std::path::PathBuf>,
+    },
+    /// Find sessions by text over the cards (every term must match)
+    Find {
+        query: String,
+        #[arg(long)]
+        json: bool,
+        #[arg(long)]
+        root: Option<std::path::PathBuf>,
+    },
+    /// Show a session: echo blocks, the card (--card), or JSON
+    Show {
+        id: String,
+        #[arg(long)]
+        json: bool,
+        #[arg(long)]
+        card: bool,
+        #[arg(long)]
+        ascii: bool,
+        #[arg(long)]
+        root: Option<std::path::PathBuf>,
+    },
+    /// Check a session's integrity: footer, digest, corrupt lines, torn tail, seq gaps
+    Check {
+        id: String,
+        #[arg(long)]
+        root: Option<std::path::PathBuf>,
+    },
+    /// Rebuild catalog.jsonl from the session files
+    Reindex {
+        #[arg(long)]
+        root: Option<std::path::PathBuf>,
+    },
+    /// The preamble query: recent sessions relevant to the cwd and a verb
+    Preamble {
+        #[arg(long)]
+        cwd: Option<String>,
+        #[arg(long)]
+        verb: Option<String>,
+        #[arg(long)]
+        root: Option<std::path::PathBuf>,
+    },
+    /// Export a session re-scrubbed by the single scrubber
+    Export {
+        id: String,
+        out: std::path::PathBuf,
+        #[arg(long)]
+        root: Option<std::path::PathBuf>,
     },
 }
 

@@ -830,7 +830,10 @@ fn headless_render_draws_bars_panes_dock_find_sheet_and_lock() {
     assert!(text.contains("codex-engine"), "top bar project/dir");
     assert!(text.contains("host"), "host pane header");
     assert!(text.contains("$ git status"), "host pane body");
-    assert!(text.contains("> ripgrep"), "prompt with ghost");
+    assert!(
+        text.contains("› ripgrep"),
+        "prompt with ghost and the §21.13 input marker"
+    );
     assert!(text.contains("ports"), "micro pane dock");
     assert!(text.contains(":3000"));
     // the focus glyph is the theme's glyph, not colour alone

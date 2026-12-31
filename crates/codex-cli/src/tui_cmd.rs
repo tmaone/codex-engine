@@ -12,6 +12,7 @@ use codex_tui::render_to_text;
 use codex_tui::theme::ColorDepth;
 
 /// Run `codex tui`.
+#[allow(clippy::too_many_arguments)]
 pub(crate) fn run(
     triggers: bool,
     keys: bool,
@@ -19,6 +20,8 @@ pub(crate) fn run(
     snapshot: Option<String>,
     theme: Option<String>,
     preset: Option<String>,
+    widgets: Option<String>,
+    ascii: bool,
 ) -> i32 {
     if triggers {
         for rule in &BUILTINS {
@@ -80,9 +83,36 @@ pub(crate) fn run(
     if let Some(size) = snapshot {
         let (width, height) = parse_size(&size).unwrap_or((100, 30));
         let mut app = build_app(theme.as_deref(), preset.as_deref());
-        app.set_value("state", "● idle");
+        if ascii {
+            app.theme = app.theme.with_ascii_glyphs();
+            app.set_value("state", "* idle");
+        } else {
+            app.set_value("state", "● idle");
+        }
         app.set_value("dir", "/Users/mds/codex-engine");
         app.set_value("clock", "--:--");
+        if let Some(list) = widgets.as_deref() {
+            for name in list
+                .split(',')
+                .map(str::trim)
+                .filter(|name| !name.is_empty())
+            {
+                match codex_tui::metrics::MetricKind::parse(name) {
+                    Some(kind) => {
+                        app.metrics.attach(kind);
+                    }
+                    None => {
+                        eprintln!("codex tui: unknown widget `{name}` (cpu, mem, disk)");
+                        return 2;
+                    }
+                }
+            }
+            // a deterministic scripted sample set for the snapshot (no platform dependence)
+            let mut sampler = SnapshotSampler::new();
+            for step in 0..4u64 {
+                app.metrics.sample(&mut sampler, step * 1000);
+            }
+        }
         match render_to_text(&mut app, width, height) {
             Ok(lines) => {
                 for line in lines {
@@ -132,4 +162,42 @@ fn build_app(theme: Option<&str>, preset: Option<&str>) -> App {
             .unwrap_or(false),
     );
     app
+}
+
+/// A deterministic sampler for headless snapshots: a fixed rising series so the widget and its
+/// sparkline render the same on every run.
+struct SnapshotSampler {
+    step: usize,
+}
+
+impl SnapshotSampler {
+    fn new() -> Self {
+        Self { step: 0 }
+    }
+}
+
+impl codex_tui::metrics::Sampler for SnapshotSampler {
+    fn sample(&mut self, want: codex_tui::metrics::Want) -> codex_tui::metrics::Sample {
+        let value = [10.0f32, 18.0, 26.0, 34.0, 30.0, 22.0, 15.0, 12.0];
+        let current = value[self.step % value.len()];
+        self.step += 1;
+        let mut sample = codex_tui::metrics::Sample::default();
+        if want.cpu {
+            sample.cpu_total = Some(current);
+            sample.cpu_cores = vec![current, 100.0 - current];
+        }
+        if want.mem {
+            sample.mem_used = Some(8 * 1024 * 1024 * 1024);
+            sample.mem_total = Some(16 * 1024 * 1024 * 1024);
+        }
+        if want.disk {
+            sample.disk_read = Some(4 * 1024 * 1024);
+            sample.disk_written = Some(1024 * 1024);
+        }
+        sample
+    }
+
+    fn name(&self) -> &'static str {
+        "snapshot"
+    }
 }
