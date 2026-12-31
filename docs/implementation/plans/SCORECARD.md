@@ -92,7 +92,8 @@ The families, with where they are being closed:
 | semantic tier: hybrid recall, evaluation, exit | **ORD-174 / T145 / T146** |
 | man `.TP`/`.IP` macros, apt/dnf/pacman actually invoked, completions parsed | open — order after M3.5 |
 | Linux Secret Service keyring, SOPS export interop, `daemon upgrade --system` | open — order after M3.5 |
-| `intent.*` builtins in `codex-lang`, env-discovery probing, ghost/popup in the TUI, `net.addr.public` | open — order after M3.5 |
+| `intent.*` builtins in `codex-lang`, ghost/popup in the TUI, `net.addr.public`, `intent.<id>` facets | **ORD-180** (convergence D) |
+| `dev.files` root, `dev.lsp.installed`, `os_dev_baseline`, `pkg.search.<term>`, `@resolved` providers, env-card probing, `bin.<cmd>.env` cells | **ORD-181** (convergence E) |
 | release packaging: Homebrew tap, Linux packaging, Linux cold-start leg on a local host | open — release gate |
 | CLI help accent amber → lavender | **done** (2026-12-31, brand pass) |
 

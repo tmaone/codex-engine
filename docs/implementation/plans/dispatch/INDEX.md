@@ -308,6 +308,14 @@ aliases and must not appear in new text. Every order below carries the note.
 |---|---|---|---|---|
 | 6 | [ORD-179](ORD-179-T183-m3-t145-semantic-eval.md) | T183 — M3 T145: evaluation and the gates (`eval/semantic/` + GATE.md, BM25 vs hybrid, p50 warm, idle RSS, `benches/M3.md`) | M3 | **gated — awaiting `cards-full` done + GPU free** |
 
+**Convergence D/E block (2026-12-31).** CPU-only carried-seam orders while `cards-full` finishes;
+they do not touch M3 or M3.5.
+
+| seq | order | task | milestone | status |
+|---|---|---|---|---|
+| 7 | [ORD-180](ORD-180-T184-convergence-d.md) | T184 — convergence D: `codex-lang` intent verbs + graph-read builtin, the slot UI (ghost/popup, Enter-never), `net.addr.public` opt-in probe, `intent.<id>` facets | convergence | **dispatched → development** |
+| 8 | [ORD-181](ORD-181-T185-convergence-e.md) | T185 — convergence E: `dev.files` against the graph root, `dev.lsp.installed`, `os_dev_baseline` plan/execute, `pkg.search.<term>`, `@resolved` providers, env card probing, `bin.<cmd>.env` cells | convergence | **queued** |
+
 **Block closed (2026-12-31).** ORD-173…ORD-178 all verified. **After this block** (gated): M3 T145
 (evaluation + gates — needs the finished card descriptions and a GPU-free host) and T146 (M3
 exit); then M3.5 (the model domain, `M3.5-DoR.md` A–H — GPU-free). Extraction at 2026-12-31:
