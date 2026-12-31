@@ -218,8 +218,8 @@ one is verified and signed off):
 | 8 | [ORD-165](ORD-165-T169-m59-planes-themes.md) | T169 — M5.9: planes, env chains, glyph grammar, 25 themes, 3-pane, location cursor | M5.9 | **done — verified** `8b53cb0`, 1106 tests, D303 — **TUI family complete** |
 | 9 | [ORD-166](ORD-166-T170-convergence-a.md) | T170 — convergence A: Adapter impls, ENV writes, lang intent builtins, facets, on-demand runners, leases | convergence | **done — verified** `4bf8e59`, 1119 tests, D304 |
 | 10 | [ORD-167](ORD-167-T171-convergence-b.md) | T171 — convergence B: ensure managers, man macros, licences, cache key, dev ensure, R178, R29, R23 | convergence | **done — verified** `eda9da8`, 1134 tests, D305 |
-| 11 | [ORD-168](ORD-168-T172-m3-t142-codex-models.md) | T172 — M3 pre-work T142: `codex-models` + `OrtEmbedder` (CPU-only) | M3 T142 | **dispatched → development** |
-| 12 | [ORD-169](ORD-169-T173-release-hardening.md) | T173 — release hardening: cold-start budgets, release build/packaging, fuzzers, docs, S1 darwin capture | release | queued |
+| 11 | [ORD-168](ORD-168-T172-m3-t142-codex-models.md) | T172 — M3 pre-work T142: `codex-models` + `OrtEmbedder` (CPU-only) | M3 T142 | **done — verified** `5dee4a7`, 1152 tests, D306 |
+| 12 | [ORD-169](ORD-169-T173-release-hardening.md) | T173 — release hardening: cold-start budgets, release build/packaging, fuzzers, docs, S1 darwin capture | release | **dispatched → development** |
 
 Decisions taken at ordering: TUI family starts now (D281 re-ratified for the family; `@desc`
 surfaces carry a fallback until M3); T142 allowed before the lease ends per `M3-DoR.md` §5 (the
