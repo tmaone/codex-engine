@@ -60,8 +60,8 @@ fn catalog_for(state_dir: &std::path::Path) -> Result<Catalog, CodexError> {
 /// Run `codex net …`.
 pub(crate) fn run_net(cmd: crate::cli::NetCommand) -> Result<String, CodexError> {
     use crate::cli::{
-        NetBundleCommand, NetCommand, NetConfigCommand, NetHomeCommand, NetJobCommand,
-        NetModelCommand, NetShareCommand,
+        MirrorCommand, NetBundleCommand, NetCommand, NetConfigCommand, NetHomeCommand,
+        NetJobCommand, NetModelCommand, NetShareCommand,
     };
     let state_dir = state::default_state_dir();
     match cmd {
@@ -547,6 +547,8 @@ pub(crate) fn run_net(cmd: crate::cli::NetCommand) -> Result<String, CodexError>
             classes,
             max_concurrent,
             ctx_max,
+            max_requests,
+            window_secs,
             allow_remote_context,
             json,
         } => {
@@ -561,6 +563,8 @@ pub(crate) fn run_net(cmd: crate::cli::NetCommand) -> Result<String, CodexError>
                 classes,
                 max_concurrent: max_concurrent.unwrap_or(0),
                 ctx_max: ctx_max.unwrap_or(0),
+                max_requests: max_requests.unwrap_or(0),
+                window_secs: window_secs.unwrap_or(0),
                 allow_remote_context,
             });
             let path = save_peer_grants(&state_dir, &node, &grants)
@@ -847,58 +851,92 @@ pub(crate) fn run_net(cmd: crate::cli::NetCommand) -> Result<String, CodexError>
                 alias,
                 max_tokens,
                 context,
+                schema,
+                stream,
                 json,
-            } => {
-                let alias_name = match alias {
-                    Some(name) => name,
-                    None => {
-                        let store = state::load_config_store(&state_dir)
-                            .map_err(|error| validation(error.to_string()))?;
-                        let binding = store
-                            .get(&format!("models.{slot}.default"))
-                            .and_then(|value| value.as_str().map(str::to_string))
-                            .ok_or_else(|| {
-                                validation(format!("no local binding models.{slot}.default"))
-                            })?;
-                        binding
-                            .strip_prefix("node.")
-                            .and_then(|rest| rest.split('.').next())
-                            .map(str::to_string)
-                            .ok_or_else(|| {
-                                validation(format!(
-                                    "binding `{binding}` is not node.<alias>.<rest>"
-                                ))
-                            })?
+            } => model_infer_cmd(
+                &state_dir,
+                &slot,
+                &prompt,
+                alias.as_deref(),
+                max_tokens,
+                context.as_deref(),
+                schema.as_deref(),
+                stream,
+                json,
+            ),
+            NetModelCommand::Embed {
+                input,
+                slot,
+                alias,
+                json,
+            } => model_embed_cmd(&state_dir, &slot, &input, alias.as_deref(), json),
+            NetModelCommand::Rerank {
+                query,
+                doc,
+                slot,
+                alias,
+                json,
+            } => model_rerank_cmd(&state_dir, &slot, &query, &doc, alias.as_deref(), json),
+        },
+        NetCommand::Mirror { command } => match command {
+            MirrorCommand::Attach {
+                name,
+                from,
+                path,
+                json,
+            } => run_net(NetCommand::Share {
+                command: NetShareCommand::Join {
+                    name,
+                    from,
+                    path,
+                    mirror: true,
+                    json,
+                },
+            }),
+            MirrorCommand::List { json } => {
+                let mut mirrors: Vec<JsonValue> = Vec::new();
+                for name in
+                    share::list_shares(&state_dir).map_err(|error| validation(error.to_string()))?
+                {
+                    if let Some(share_object) = share::load_share(&state_dir, &name)
+                        .map_err(|error| validation(error.to_string()))?
+                        && share_object.mirror
+                    {
+                        mirrors.push(json!({
+                            "name": share_object.name,
+                            "path": share_object.path,
+                            "role": share_object.role(),
+                            "files": share_object.files.len(),
+                            "mirrors": share_object.mirrors,
+                            "epoch": share_object.epoch,
+                        }));
                     }
-                };
-                let context_text = context.unwrap_or_default();
-                let (mut client, target) = connect_to(&state_dir, &alias_name)?;
-                let reply = client
-                    .model_infer(&slot, &prompt, max_tokens, &context_text)
-                    .map_err(|error| validation(error.to_string()))?;
-                match reply {
-                    Reply::Value(message) => {
-                        audit_out(
-                            &state_dir,
-                            &target.node,
-                            "models.infer",
-                            "MODEL_INFER",
-                            &slot,
-                            &Decision::Allow,
-                        );
-                        render(&reply_value(&message), json)
+                }
+                if json {
+                    render(&json!({"mirrors": mirrors}), true)
+                } else if mirrors.is_empty() {
+                    Ok("no mirrors held on this node\n".to_string())
+                } else {
+                    let mut out = String::new();
+                    for row in &mirrors {
+                        out.push_str(&format!(
+                            "{}  role={}  files={}  mirror_of={}  path={}\n",
+                            row["name"].as_str().unwrap_or(""),
+                            row["role"].as_str().unwrap_or(""),
+                            row["files"].as_u64().unwrap_or(0),
+                            row["mirrors"]
+                                .as_array()
+                                .map(|items| items
+                                    .iter()
+                                    .filter_map(|item| item.as_str())
+                                    .collect::<Vec<_>>()
+                                    .join(","))
+                                .unwrap_or_default(),
+                            row["path"].as_str().unwrap_or(""),
+                        ));
                     }
-                    Reply::Error { code, message } => {
-                        audit_out(
-                            &state_dir,
-                            &target.node,
-                            "models.infer",
-                            "MODEL_INFER",
-                            &slot,
-                            &Decision::Deny(message.clone()),
-                        );
-                        Err(validation(format!("{code}: {message}")))
-                    }
+                    Ok(out)
                 }
             }
         },
@@ -988,6 +1026,7 @@ pub(crate) fn run_net(cmd: crate::cli::NetCommand) -> Result<String, CodexError>
                     versioning: "keep-conflicts".to_string(),
                     key,
                     tombstones: std::collections::BTreeMap::new(),
+                    mirror: false,
                 };
                 share::validate_workspace(&share_object)
                     .map_err(|error| validation(error.to_string()))?;
@@ -1063,7 +1102,47 @@ pub(crate) fn run_net(cmd: crate::cli::NetCommand) -> Result<String, CodexError>
                 let mut base = std::collections::BTreeMap::new();
                 let mut blocks = 0usize;
                 let mut bytes_total = 0usize;
+                if mirror && !key.is_empty() {
+                    // a mirror holds ciphertext only (§37.6, D13): the owner withholds the key;
+                    // a peer handing one out is refused rather than trusted with plaintext here
+                    return Err(validation(format!(
+                        "`{name}` handed a per-share key to a mirror: a mirror holds ciphertext only (refuse and check the grant on `{from}`)"
+                    )));
+                }
                 for entry in &entries {
+                    if mirror {
+                        // hold + serve: fetch the sealed blocks into this node's blob store, never
+                        // decrypt them; the replica directory stays empty of plaintext
+                        let blob_dir = state_dir.join("net").join("blobs");
+                        std::fs::create_dir_all(&blob_dir)
+                            .map_err(|error| validation(error.to_string()))?;
+                        for block in &entry.blocks {
+                            let sealed = fetch_block_raw(&mut client, block)?;
+                            if confidential && sealed.len() < 40 {
+                                return Err(validation(format!(
+                                    "block `{block}` is not a sealed block ({} bytes)",
+                                    sealed.len()
+                                )));
+                            }
+                            let clean: String = block
+                                .chars()
+                                .map(|c| {
+                                    if c.is_ascii_alphanumeric() || c == '-' || c == '_' {
+                                        c
+                                    } else {
+                                        '_'
+                                    }
+                                })
+                                .collect();
+                            std::fs::write(blob_dir.join(&clean), &sealed)
+                                .map_err(|error| validation(error.to_string()))?;
+                            blocks += 1;
+                            bytes_total += sealed.len();
+                        }
+                        base.insert(entry.path.clone(), entry.hash.clone());
+                        files.insert(entry.path.clone(), entry.clone());
+                        continue;
+                    }
                     let mut bytes = Vec::new();
                     for block in &entry.blocks {
                         let plain = fetch_block(&mut client, block, &key, confidential)?;
@@ -1110,6 +1189,7 @@ pub(crate) fn run_net(cmd: crate::cli::NetCommand) -> Result<String, CodexError>
                         .to_string(),
                     members: strings("members"),
                     mirrors: strings("mirrors"),
+                    mirror,
                     path: root.to_string_lossy().to_string(),
                     files,
                     epoch: manifest["epoch"].as_u64().unwrap_or(1),
@@ -1123,6 +1203,11 @@ pub(crate) fn run_net(cmd: crate::cli::NetCommand) -> Result<String, CodexError>
                 };
                 share::save_share(&state_dir, &share_object)
                     .map_err(|error| validation(error.to_string()))?;
+                // keep this node's own blob store seeded so it can serve the blocks it holds and
+                // a later push/pull asks only for what changed (block delta)
+                if !share_object.mirror {
+                    seed_local_blobs(&state_dir, &share_object, &root)?;
+                }
                 audit_out(
                     &state_dir,
                     &alias.node,
@@ -1138,7 +1223,10 @@ pub(crate) fn run_net(cmd: crate::cli::NetCommand) -> Result<String, CodexError>
                         "files": entries.len(),
                         "blocks": blocks,
                         "bytes": bytes_total,
-                        "mirror": mirror,
+                        "mirror": share_object.mirror,
+                        "role": share_object.role(),
+                        "ciphertext_only": share_object.mirror,
+                        "key_received": !share_object.key.is_empty(),
                         "epoch": share_object.epoch,
                         "confidential": confidential,
                     }),
@@ -1148,6 +1236,11 @@ pub(crate) fn run_net(cmd: crate::cli::NetCommand) -> Result<String, CodexError>
             NetShareCommand::Push { name, to, json } => {
                 let mut share_object = load_share_or_err(&state_dir, &name)?;
                 if !share_object.can_publish() {
+                    if share_object.mirror {
+                        return Err(validation(format!(
+                            "`{name}` is held as a mirror (read-only replica, §37.6): a mirror holds and serves the manifest and the blocks and originates no write"
+                        )));
+                    }
                     return Err(validation(format!(
                         "mode `{}` does not publish local changes (upstream or sync does)",
                         share_object.mode
@@ -1185,7 +1278,9 @@ pub(crate) fn run_net(cmd: crate::cli::NetCommand) -> Result<String, CodexError>
                     })
                     .unwrap_or_default();
                 let mut sent = 0usize;
-                for block in &wanted {
+                // a wanted block id is sent once (a file of identical blocks names the same id
+                // many times; the receiver stores by id, so repeats are pure waste)
+                'blocks: for block in &wanted {
                     for entry in scanned.values() {
                         if !entry.blocks.iter().any(|candidate| candidate == block) {
                             continue;
@@ -1207,6 +1302,7 @@ pub(crate) fn run_net(cmd: crate::cli::NetCommand) -> Result<String, CodexError>
                                     "blob put",
                                 )?;
                                 sent += 1;
+                                continue 'blocks;
                             }
                         }
                     }
@@ -1287,6 +1383,7 @@ pub(crate) fn run_net(cmd: crate::cli::NetCommand) -> Result<String, CodexError>
                 let mut applied = Vec::new();
                 let mut conflicts: Vec<JsonValue> = Vec::new();
                 let mut blocks = 0usize;
+                let mut reused = 0usize;
                 for incoming in share::manifest_entries(&manifest) {
                     let local_now = share::hash_file(&root.join(&incoming.path))
                         .map_err(|error| validation(error.to_string()))?;
@@ -1339,10 +1436,24 @@ pub(crate) fn run_net(cmd: crate::cli::NetCommand) -> Result<String, CodexError>
                     }
                     let mut bytes = Vec::new();
                     for block in &incoming.blocks {
+                        // a block this node already holds is not fetched again (block delta)
                         let plain =
-                            fetch_block(&mut client, block, &share_object.key, confidential)?;
+                            match local_block(&state_dir, block, &share_object.key, confidential) {
+                                Some(plain) => {
+                                    reused += 1;
+                                    plain
+                                }
+                                None => {
+                                    blocks += 1;
+                                    fetch_block(
+                                        &mut client,
+                                        block,
+                                        &share_object.key,
+                                        confidential,
+                                    )?
+                                }
+                            };
                         bytes.extend_from_slice(&plain);
-                        blocks += 1;
                     }
                     if share::root_of(&bytes) != incoming.hash {
                         return Err(validation(format!(
@@ -1390,6 +1501,7 @@ pub(crate) fn run_net(cmd: crate::cli::NetCommand) -> Result<String, CodexError>
                         "applied": applied,
                         "conflicts": conflicts,
                         "blocks": blocks,
+                        "reused_blocks": reused,
                         "epoch": share_object.epoch,
                     }),
                     json,
@@ -1775,6 +1887,50 @@ fn fetch_block(
     Ok(plain)
 }
 
+/// A block this node already holds in its own blob store (ciphertext when confidential),
+/// decrypted and verified against the block id. `None` when it is not held (fetch it).
+fn local_block(
+    state_dir: &std::path::Path,
+    block: &str,
+    key: &str,
+    confidential: bool,
+) -> Option<Vec<u8>> {
+    let clean: String = block
+        .chars()
+        .map(|c| {
+            if c.is_ascii_alphanumeric() || c == '-' || c == '_' {
+                c
+            } else {
+                '_'
+            }
+        })
+        .collect();
+    let path = state_dir.join("net").join("blobs").join(clean);
+    let raw = std::fs::read(path).ok()?;
+    let plain = if confidential {
+        share::decrypt(key, &raw).ok()?
+    } else {
+        raw
+    };
+    (share::block_id(&plain) == block).then_some(plain)
+}
+
+/// `BLOB_GET` without decrypting: the raw stored bytes (a mirror holds ciphertext only).
+fn fetch_block_raw(client: &mut NodeClient, block: &str) -> Result<Vec<u8>, CodexError> {
+    let message = reply_or_error(
+        client
+            .blob_get(block)
+            .map_err(|error| validation(error.to_string()))?,
+        "blob",
+    )?;
+    Ok(message
+        .get("value")
+        .and_then(|value| value.get("data"))
+        .and_then(|data| data.as_bytes())
+        .unwrap_or(&[])
+        .to_vec())
+}
+
 /// Send a file's blocks to a peer (encrypted when confidential); returns the blob ids sent.
 fn send_blocks(
     client: &mut NodeClient,
@@ -1840,6 +1996,308 @@ fn seed_local_blobs(
         }
     }
     Ok(())
+}
+
+/// The class function `models.effective` resolves a `--slot` under.
+fn function_for_slot(slot: &str) -> &'static str {
+    match slot {
+        "coding" => "code",
+        "language" => "parse",
+        "embedding" | "embed" => "embed.code",
+        "rerank" => "shortlist",
+        _ => "infer",
+    }
+}
+
+/// The alias a `node.<alias>.models…` target names.
+fn alias_of_target(target: &str) -> Option<String> {
+    target
+        .strip_prefix("node.")
+        .and_then(|rest| rest.split('.').next())
+        .filter(|alias| !alias.is_empty())
+        .map(str::to_string)
+}
+
+/// The local answer when no remote node serves the call: the deterministic stub, labelled.
+fn local_model_answer(
+    slot: &str,
+    prompt: &str,
+    max_tokens: u64,
+    schema: Option<&str>,
+) -> JsonValue {
+    match schema.and_then(|text| serde_json::from_str::<JsonValue>(text).ok()) {
+        Some(schema) => match model::infer_structured(slot, prompt, max_tokens, &schema) {
+            Ok(answer) => answer,
+            Err(reason) => json!({"error": "E_GRAMMAR", "message": reason}),
+        },
+        None => model::infer(slot, prompt, max_tokens),
+    }
+}
+
+/// `codex net model infer`: resolve the slot through `models.effective` (§30.15/§30.17), call the
+/// bound node's `MODEL_INFER` (schema gate, streaming), and fall back to the local default with
+/// `coverage = degraded` when the node is unreachable (never on an explicit `--alias`).
+#[allow(clippy::too_many_arguments)]
+fn model_infer_cmd(
+    state_dir: &std::path::Path,
+    slot: &str,
+    prompt: &str,
+    alias: Option<&str>,
+    max_tokens: u64,
+    context: Option<&str>,
+    schema: Option<&str>,
+    stream: bool,
+    json: bool,
+) -> Result<String, CodexError> {
+    let effective = codex_models::domain::effective(slot, function_for_slot(slot));
+    let resolution = json!({
+        "cell": effective.source_cell,
+        "target": effective.target,
+        "kind": effective.kind,
+        "served_locally": effective.served_locally,
+        "coverage": effective.coverage,
+        "note": effective.note,
+        "error": effective.error,
+    });
+    let alias_name = alias
+        .map(str::to_string)
+        .or_else(|| alias_of_target(&effective.target));
+    let Some(alias_name) = alias_name else {
+        return match effective.kind.as_str() {
+            "local" => {
+                let answer = local_model_answer(slot, prompt, max_tokens, schema);
+                render(
+                    &json!({
+                        "via": "local",
+                        "slot": slot,
+                        "resolution": resolution,
+                        "value": answer,
+                    }),
+                    json,
+                )
+            }
+            _ => Err(validation(format!(
+                "no model binding resolves class `{slot}`: models.effective is `{}` ({}) — bind one with `codex models bind {slot}.default node.<alias>.models.{slot}`",
+                effective.target, effective.note
+            ))),
+        };
+    };
+    let context_text = context.unwrap_or_default();
+    let (mut client, target) = match connect_to(state_dir, &alias_name) {
+        Ok(pair) => pair,
+        Err(error) if alias.is_none() => {
+            return local_fallback(
+                state_dir,
+                slot,
+                prompt,
+                max_tokens,
+                schema,
+                json,
+                &resolution,
+                &error.to_string(),
+            );
+        }
+        Err(error) => return Err(error),
+    };
+    let reply = client
+        .model_infer_with(slot, prompt, max_tokens, context_text, schema, stream)
+        .map_err(|error| validation(error.to_string()))?;
+    match reply {
+        Reply::Value(message) => {
+            audit_out(
+                state_dir,
+                &target.node,
+                "models.infer",
+                "model.infer",
+                slot,
+                &Decision::Allow,
+            );
+            let mut value = reply_value(&message);
+            if let Some(object) = value.as_object_mut() {
+                object.insert("via".to_string(), json!("node"));
+                object.insert("alias".to_string(), json!(target.alias));
+                object.insert("resolution".to_string(), resolution);
+            }
+            render(&value, json)
+        }
+        Reply::Error { code, message } => {
+            audit_out(
+                state_dir,
+                &target.node,
+                "models.infer",
+                "model.infer",
+                slot,
+                &Decision::Deny(message.clone()),
+            );
+            let reason = format!("{code}: {message}");
+            if alias.is_none() && (code == "E_UNAVAILABLE" || code == "E_TIMEOUT") {
+                return local_fallback(
+                    state_dir,
+                    slot,
+                    prompt,
+                    max_tokens,
+                    schema,
+                    json,
+                    &resolution,
+                    &reason,
+                );
+            }
+            Err(validation(reason))
+        }
+    }
+}
+
+/// The local fallback of §30.17: the node is unreachable → the local default answers and the
+/// coverage is reported `degraded` (the engine never waits on a network for the parse hot path).
+#[allow(clippy::too_many_arguments)]
+fn local_fallback(
+    state_dir: &std::path::Path,
+    slot: &str,
+    prompt: &str,
+    max_tokens: u64,
+    schema: Option<&str>,
+    json: bool,
+    resolution: &JsonValue,
+    reason: &str,
+) -> Result<String, CodexError> {
+    let store =
+        state::load_config_store(state_dir).map_err(|error| validation(error.to_string()))?;
+    let local_cell = ["models.local.default", "models.default"]
+        .iter()
+        .find(|cell| store.contains_key(**cell))
+        .map(|cell| (*cell).to_string());
+    let answer = local_model_answer(slot, prompt, max_tokens, schema);
+    render(
+        &json!({
+            "via": "local",
+            "fallback": true,
+            "reason": reason,
+            "slot": slot,
+            "local_cell": local_cell,
+            "coverage": "degraded",
+            "resolution": resolution,
+            "value": answer,
+        }),
+        json,
+    )
+}
+
+/// `codex net model embed`: `MODEL_EMBED` on the bound node (the real embedder there when
+/// installed, the stub otherwise), resolved through `models.effective`.
+fn model_embed_cmd(
+    state_dir: &std::path::Path,
+    slot: &str,
+    input: &str,
+    alias: Option<&str>,
+    json: bool,
+) -> Result<String, CodexError> {
+    let effective = codex_models::domain::effective(slot, function_for_slot(slot));
+    let alias_name = alias
+        .map(str::to_string)
+        .or_else(|| alias_of_target(&effective.target));
+    let Some(alias_name) = alias_name else {
+        return render(
+            &json!({
+                "via": "local",
+                "slot": slot,
+                "target": effective.target,
+                "value": model::embed_best(slot, input),
+            }),
+            json,
+        );
+    };
+    let (mut client, target) = connect_to(state_dir, &alias_name)?;
+    let reply = client
+        .model_embed(slot, input)
+        .map_err(|error| validation(error.to_string()))?;
+    match reply {
+        Reply::Value(message) => {
+            audit_out(
+                state_dir,
+                &target.node,
+                "models.embed",
+                "model.embed",
+                slot,
+                &Decision::Allow,
+            );
+            let mut value = reply_value(&message);
+            if let Some(object) = value.as_object_mut() {
+                object.insert("via".to_string(), json!("node"));
+                object.insert("alias".to_string(), json!(target.alias));
+            }
+            render(&value, json)
+        }
+        Reply::Error { code, message } => {
+            audit_out(
+                state_dir,
+                &target.node,
+                "models.embed",
+                "model.embed",
+                slot,
+                &Decision::Deny(message.clone()),
+            );
+            Err(validation(format!("{code}: {message}")))
+        }
+    }
+}
+
+/// `codex net model rerank`: `MODEL_RERANK` on the bound node.
+fn model_rerank_cmd(
+    state_dir: &std::path::Path,
+    slot: &str,
+    query: &str,
+    documents: &[String],
+    alias: Option<&str>,
+    json: bool,
+) -> Result<String, CodexError> {
+    let effective = codex_models::domain::effective(slot, function_for_slot(slot));
+    let alias_name = alias
+        .map(str::to_string)
+        .or_else(|| alias_of_target(&effective.target));
+    let Some(alias_name) = alias_name else {
+        return render(
+            &json!({
+                "via": "local",
+                "slot": slot,
+                "target": effective.target,
+                "value": model::rerank(slot, query, documents),
+            }),
+            json,
+        );
+    };
+    let (mut client, target) = connect_to(state_dir, &alias_name)?;
+    let reply = client
+        .model_rerank(slot, query, documents)
+        .map_err(|error| validation(error.to_string()))?;
+    match reply {
+        Reply::Value(message) => {
+            audit_out(
+                state_dir,
+                &target.node,
+                "models.rerank",
+                "model.rerank",
+                slot,
+                &Decision::Allow,
+            );
+            let mut value = reply_value(&message);
+            if let Some(object) = value.as_object_mut() {
+                object.insert("via".to_string(), json!("node"));
+                object.insert("alias".to_string(), json!(target.alias));
+            }
+            render(&value, json)
+        }
+        Reply::Error { code, message } => {
+            audit_out(
+                state_dir,
+                &target.node,
+                "models.rerank",
+                "model.rerank",
+                slot,
+                &Decision::Deny(message.clone()),
+            );
+            Err(validation(format!("{code}: {message}")))
+        }
+    }
 }
 
 fn load_share_or_err(state_dir: &std::path::Path, name: &str) -> Result<Share, CodexError> {
@@ -1908,6 +2366,20 @@ fn home_attach(
     only_paths: &[String],
     json: bool,
 ) -> Result<String, CodexError> {
+    let record = restore_workspace_set(state_dir, set, from, only_paths)?;
+    render(&record, json)
+}
+
+/// Restore a workspace set under `$HOME` from a peer (or a mirror), verify every file's BLAKE3
+/// root against the manifest, save the local share object and the attachment record
+/// (`home/attach-<set>.json`), and return the record. Refuses a set with fewer mirrors than
+/// `require_replicas` and never accepts a path outside the home root.
+pub(crate) fn restore_workspace_set(
+    state_dir: &std::path::Path,
+    set: &str,
+    from: &str,
+    only_paths: &[String],
+) -> Result<JsonValue, CodexError> {
     let home = std::env::var_os("HOME")
         .filter(|value| !value.is_empty())
         .map(std::path::PathBuf::from)
@@ -1962,8 +2434,22 @@ fn home_attach(
             mirrors.len()
         )));
     }
-    let key = manifest["key"].as_str().unwrap_or("").to_string();
+    let key = match manifest["key"].as_str() {
+        Some(key) if !key.is_empty() => key.to_string(),
+        // a mirror never hands out the per-share key (§37.6, D13): a node that already holds the
+        // key from an earlier attach (or as a member) decrypts the mirror's ciphertext with it
+        _ => share::load_share(state_dir, set)
+            .ok()
+            .flatten()
+            .map(|share_object| share_object.key)
+            .unwrap_or_default(),
+    };
     let confidential = manifest["confidential"].as_bool().unwrap_or(false);
+    if confidential && key.is_empty() {
+        return Err(validation(format!(
+            "workspace set `{set}` is confidential and `{from}` handed out no key (a mirror never does): attach from the owner first, or from a member holding the key"
+        )));
+    }
     let entries = share::manifest_entries(&manifest);
     let mut files = std::collections::BTreeMap::new();
     let mut base = std::collections::BTreeMap::new();
@@ -2036,6 +2522,7 @@ fn home_attach(
         key,
         base,
         tombstones: std::collections::BTreeMap::new(),
+        mirror: false,
     };
     share::save_share(state_dir, &share_object).map_err(|error| validation(error.to_string()))?;
     let record = json!({
@@ -2082,7 +2569,7 @@ fn home_attach(
                 .join(", ")
         )));
     }
-    render(&record, json)
+    Ok(record)
 }
 
 /// The transport this node reports: `iroh` when it served over iroh or dials any ticket alias,

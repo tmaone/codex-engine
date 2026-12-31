@@ -35,6 +35,7 @@ mod fn_cmd;
 mod fonts_cmd;
 mod get;
 mod help;
+mod home_cmd;
 mod index_cmd;
 mod intent_cmd;
 mod job_cmd;
@@ -471,6 +472,19 @@ fn main() -> ExitCode {
         Command::Toolchain { command } => toolchain_cmd::run_toolchain(command),
         Command::Provider { command } => provider_cmd::run_provider(command),
         Command::Net { command } => net_cmd::run_net(command),
+        Command::Home { command } => match command {
+            crate::cli::HomeCommand::Attach {
+                set,
+                from,
+                path,
+                no_mount,
+                json,
+            } => home_cmd::run_attach(&set, &from, &path, no_mount, json),
+            crate::cli::HomeCommand::Status { set, json } => {
+                home_cmd::run_status(set.as_deref(), json)
+            }
+            crate::cli::HomeCommand::Detach { set, json } => home_cmd::run_detach(&set, json),
+        },
         Command::Mount {
             target,
             mountpoint,

@@ -356,10 +356,8 @@ fn dispatch_models_and_shares_work_across_the_network() {
     );
 
     // ---- 4. a bound remote model answers over the network, audited both sides ----
-    let caps = bob.json(&["net", "model", "caps", "a", "--json"]);
-    assert_eq!(caps["stub"], true);
-    assert_eq!(caps["weights_travel"], false);
-    assert_eq!(caps["models"].as_array().map(|m| m.len()), Some(4));
+    let caps_denied = bob.failed(&["net", "model", "caps", "a", "--json"]);
+    assert!(caps_denied.contains("E_GRANT_DENIED"), "{caps_denied}");
     let model_denied = bob.failed(&[
         "net", "model", "infer", "--slot", "coding", "--alias", "a", "hi", "--json",
     ]);
@@ -376,12 +374,17 @@ fn dispatch_models_and_shares_work_across_the_network() {
         "4096",
         "--json",
     ]);
+    let caps = bob.json(&["net", "model", "caps", "a", "--json"]);
+    assert_eq!(caps["stub"], true);
+    assert_eq!(caps["weights_travel"], false);
+    assert_eq!(caps["models"].as_array().map(|m| m.len()), Some(4));
+    // the binding lives in the models domain: `models.coding.default = node.a.models.coding`
     bob.json(&[
-        "net",
-        "config",
-        "set",
-        "models.coding.default",
+        "models",
+        "bind",
+        "coding.default",
         "node.a.models.coding",
+        "--yes",
         "--json",
     ]);
     let answer = bob.json(&[
@@ -395,6 +398,9 @@ fn dispatch_models_and_shares_work_across_the_network() {
     ]);
     assert_eq!(answer["stub"], true, "{answer}");
     assert_eq!(answer["model"], "coding");
+    assert_eq!(answer["via"], "node", "{answer}");
+    assert_eq!(answer["resolution"]["kind"], "node", "{answer}");
+    assert_eq!(answer["resolution"]["cell"], "coding.default", "{answer}");
     assert!(
         answer["text"]
             .as_str()
@@ -413,7 +419,7 @@ fn dispatch_models_and_shares_work_across_the_network() {
             .expect("records")
             .iter()
             .any(|r| r["direction"] == "in"
-                && r["op"] == "MODEL_INFER"
+                && r["op"] == "model.infer"
                 && r["capability"] == "models.infer")
     );
     let audit_b_models = bob.json(&["net", "audit", "--json"]);
@@ -423,7 +429,7 @@ fn dispatch_models_and_shares_work_across_the_network() {
             .expect("records")
             .iter()
             .any(|r| r["direction"] == "out"
-                && r["op"] == "MODEL_INFER"
+                && r["op"] == "model.infer"
                 && r["decision"] == "allow")
     );
 
@@ -561,7 +567,9 @@ fn dispatch_models_and_shares_work_across_the_network() {
         "the blob-only node must see ciphertext only"
     );
     assert!(!String::from_utf8_lossy(&stored).contains("TOKEN"));
-    assert!(stored.len() > plain.len() + 48);
+    // XChaCha20-Poly1305: nonce(24) ‖ ciphertext ‖ tag(16) — 40 bytes of framing over the plaintext
+    assert!(stored.len() >= plain.len() + 40);
+    assert!(stored.len() < plain.len() + 64);
     // the blob-only node is not a share member: alice refuses its manifest request
     let cnode_join = cnode.failed(&[
         "net",
@@ -631,6 +639,9 @@ fn dispatch_models_and_shares_work_across_the_network() {
         "--json",
     ]);
     assert_eq!(mirror_join["mirror"], true);
+    assert_eq!(mirror_join["role"], "mirror");
+    assert_eq!(mirror_join["ciphertext_only"], true, "{mirror_join}");
+    assert_eq!(mirror_join["key_received"], false, "{mirror_join}");
     assert_eq!(
         mirror_join["files"], 3,
         "notes.txt, secret.env and the conflict copy"
@@ -641,11 +652,23 @@ fn dispatch_models_and_shares_work_across_the_network() {
         carol_info["files"].as_array().map(|f| f.len()),
         a_info["files"].as_array().map(|f| f.len())
     );
-    assert_eq!(
-        read(&carol_share, "secret.env"),
-        "TOKEN=alpha-secret-value\n"
+    // a mirror holds ciphertext only: no plaintext at the replica and no per-share key
+    assert!(
+        carol_info["key"].is_null(),
+        "the graph object never carries the key"
     );
-    assert_eq!(read(&carol_share, &copy), "v2 from alice\n");
+    assert_eq!(carol_info["role"], "mirror");
+    assert!(
+        !carol_share.join("secret.env").is_file(),
+        "the mirror keeps no plaintext tree"
+    );
+    let carol_on_disk =
+        std::fs::read_to_string(carol.state.join("net").join("shares").join("proj.json"))
+            .expect("carol share object");
+    assert!(
+        !carol_on_disk.contains("TOKEN="),
+        "the mirror's share object holds no plaintext"
+    );
     // alice pushes to the mirror (the mirror already has everything: nothing wanted, no conflicts)
     let mirror_push = alice.json(&["net", "share", "push", "proj", "--to", "carol", "--json"]);
     assert_eq!(
@@ -666,7 +689,6 @@ fn dispatch_models_and_shares_work_across_the_network() {
             .unwrap_or(false),
         "{rotated_push}"
     );
-    assert_eq!(read(&carol_share, "secret.env"), "TOKEN=beta-rotated\n");
     let from_mirror = bob.json(&["net", "share", "pull", "proj", "--from", "carol", "--json"]);
     assert!(
         from_mirror["applied"]

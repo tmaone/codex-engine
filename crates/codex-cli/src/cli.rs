@@ -107,7 +107,12 @@ pub(crate) enum Command {
         #[command(subcommand)]
         command: ToolchainCommand,
     },
-    /// The codex network (§37.1–§37.4): identity, invites, join, serve, aliases, caps, grants, audit
+    /// The network-resident home (§37.9): attach, status, detach a workspace set
+    Home {
+        #[command(subcommand)]
+        command: HomeCommand,
+    },
+    /// The network (§37.1–§37.4): identity, invites, join, serve, aliases, caps, grants, audit
     Net {
         #[command(subcommand)]
         command: NetCommand,
@@ -1333,6 +1338,12 @@ pub(crate) enum NetCommand {
         /// models.serve: the prompt byte bound (0 = unlimited)
         #[arg(long)]
         ctx_max: Option<u64>,
+        /// models.serve: how many requests may run in the quota window (0 = unlimited)
+        #[arg(long)]
+        max_requests: Option<u32>,
+        /// models.serve: the quota window in seconds for --max-requests (0 = 3600)
+        #[arg(long)]
+        window_secs: Option<u64>,
         /// models.serve: allow prompts carrying another node's context
         #[arg(long)]
         allow_remote_context: bool,
@@ -1396,10 +1407,16 @@ pub(crate) enum NetCommand {
         #[arg(long)]
         json: bool,
     },
-    /// The network-resident home: attach a workspace set on a fresh host (§37.9)
+    /// The network-resident home: `attach`, `status`, `detach` a workspace set (§37.9)
+    #[command(hide = true)]
     Home {
         #[command(subcommand)]
         command: NetHomeCommand,
+    },
+    /// The mirror role (§37.6): `attach` a share as a read-only replica, `list` the mirrors held
+    Mirror {
+        #[command(subcommand)]
+        command: MirrorCommand,
     },
     /// Roster anti-entropy with a peer daemon (exchange events both ways)
     Sync {
@@ -1477,6 +1494,43 @@ pub(crate) enum NetModelCommand {
         /// Opaque caller context (needs allow_remote_context)
         #[arg(long)]
         context: Option<String>,
+        /// A JSON-schema gate: the answer must conform or the op fails `E_GRAMMAR`
+        #[arg(long)]
+        schema: Option<String>,
+        /// Stream the answer as `STREAM` frames before the final value
+        #[arg(long)]
+        stream: bool,
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Embedding through a bound model (`MODEL_EMBED`: the real embedder when installed, else the stub)
+    Embed {
+        /// The input text
+        input: String,
+        /// The model slot/name
+        #[arg(long, default_value = "embed")]
+        slot: String,
+        /// A peer alias (overrides the binding)
+        #[arg(long)]
+        alias: Option<String>,
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Reranking through a bound model (`MODEL_RERANK`)
+    Rerank {
+        /// The query
+        query: String,
+        /// A document to score (repeatable)
+        #[arg(long = "doc")]
+        doc: Vec<String>,
+        /// The model slot/name
+        #[arg(long, default_value = "rerank")]
+        slot: String,
+        /// A peer alias (overrides the binding)
+        #[arg(long)]
+        alias: Option<String>,
         /// Print as JSON
         #[arg(long)]
         json: bool,
@@ -1954,6 +2008,34 @@ pub(crate) enum ModelsCommand {
         #[arg(long)]
         json: bool,
     },
+    /// Serve a model on the op protocol (§30.17): `codex models serve <id>@<variant> [--class <c>]`
+    /// records the served target and runs this node's daemon so peers with a `models.serve` grant
+    /// can call `MODEL_CAPS`/`MODEL_INFER`/`MODEL_EMBED`/`MODEL_RERANK`
+    Serve {
+        /// The model target `<id>@<variant>` (or `<id>` for the roster's default variant)
+        target: String,
+        /// The class the served model answers for (`coding`, `general`, `embed`, `rerank`)
+        #[arg(long)]
+        class: Option<String>,
+        /// The loopback address to bind (loopback transport only)
+        #[arg(long, default_value = "127.0.0.1:0")]
+        addr: String,
+        /// Write the bound address (or the iroh ticket) to this file
+        #[arg(long)]
+        port_file: Option<std::path::PathBuf>,
+        /// loopback (default) or iroh
+        #[arg(long, default_value = "loopback")]
+        transport: String,
+        /// iroh local-only mode: no relay, no discovery
+        #[arg(long)]
+        no_relay: bool,
+        /// Print the serving record and exit without running the daemon
+        #[arg(long)]
+        dry_run: bool,
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
 }
 
 /// Subcommands of `codex container` (§12.7).
@@ -2405,7 +2487,7 @@ pub(crate) enum SecretCommand {
     },
 }
 
-/// Subcommands of `codex net home`.
+/// Subcommands of `codex net home` (the old spelling of `codex home`).
 #[derive(Debug, Subcommand)]
 pub(crate) enum NetHomeCommand {
     /// Attach a workspace set: restore its paths under $HOME, every file hash-verified
@@ -2418,6 +2500,71 @@ pub(crate) enum NetHomeCommand {
         /// Restrict to these home paths (repeatable; default: every path in the set)
         #[arg(long = "path")]
         path: Vec<String>,
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+}
+
+/// Subcommands of `codex home` — the network-resident home (§37.9): the workspace-set mount view.
+#[derive(Debug, Subcommand)]
+pub(crate) enum HomeCommand {
+    /// Attach a workspace set: restore its paths under $HOME (BLAKE3-verified), then mount the
+    /// set through this host's driver (FSKit → FUSE-T on macOS, fuse3 on Linux)
+    Attach {
+        /// The workspace set (share) name
+        set: String,
+        /// The peer alias (or node id) to read the set from
+        #[arg(long)]
+        from: String,
+        /// Restrict to these home paths (repeatable; default: every path in the set)
+        #[arg(long = "path")]
+        path: Vec<String>,
+        /// Skip the mount view (restore and record only)
+        #[arg(long)]
+        no_mount: bool,
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Every attached set: paths, mount state, replicas (a set with fewer replicas than
+    /// `require_replicas` is a policy violation, reported not hidden)
+    Status {
+        /// One set (omit for every attached set)
+        set: Option<String>,
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Detach a set: unmount it and drop the attachment record (the restored files stay)
+    Detach {
+        /// The workspace set (share) name
+        set: String,
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+}
+
+/// Subcommands of `codex net mirror`.
+#[derive(Debug, Subcommand)]
+pub(crate) enum MirrorCommand {
+    /// Attach a share as a mirror: hold the manifest and every block, serve them read-only
+    Attach {
+        /// The share name
+        name: String,
+        /// The peer alias to read the share from
+        #[arg(long)]
+        from: String,
+        /// The local root the replica is materialised in
+        #[arg(long)]
+        path: String,
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// The shares this node holds as a mirror
+    List {
         /// Print as JSON
         #[arg(long)]
         json: bool,

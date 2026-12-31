@@ -1417,7 +1417,7 @@ pub(crate) const CMDS: &[Cmd] = &[
         args: "",
         about: "Attach a workspace set: restore its paths, hash-verified",
         caption: "HOME",
-        hidden: false,
+        hidden: true,
         on_page: false,
         reference: "§37 network",
     },
@@ -2171,6 +2171,106 @@ pub(crate) const CMDS: &[Cmd] = &[
         on_page: true,
         reference: "§30.16 host tuning",
     },
+    Cmd {
+        path: "models serve",
+        old: "models serve",
+        args: "<id>@<variant> [--class <class>]",
+        about: "Serve a model under a peer's models.serve grant",
+        caption: "MODELS",
+        hidden: false,
+        on_page: true,
+        reference: "§30.17 models over the network",
+    },
+    Cmd {
+        path: "home",
+        old: "home",
+        args: "<verb>",
+        about: "The network-resident home: attach, status, detach a workspace set",
+        caption: "HOME",
+        hidden: false,
+        on_page: false,
+        reference: "§37.9 the network-resident home",
+    },
+    Cmd {
+        path: "home attach",
+        old: "home attach",
+        args: "<set> --from <alias> [--no-mount]",
+        about: "Attach a workspace set: restore and mount the view",
+        caption: "HOME",
+        hidden: false,
+        on_page: true,
+        reference: "§37.9 the network-resident home",
+    },
+    Cmd {
+        path: "home status",
+        old: "home status",
+        args: "[<set>] [--json]",
+        about: "Attached sets: mount state, replicas, conflicts, policy verdict",
+        caption: "HOME",
+        hidden: false,
+        on_page: true,
+        reference: "§37.9 the network-resident home",
+    },
+    Cmd {
+        path: "home detach",
+        old: "home detach",
+        args: "<set> [--json]",
+        about: "Detach a set: unmount the view and drop the attachment",
+        caption: "HOME",
+        hidden: false,
+        on_page: true,
+        reference: "§37.9 the network-resident home",
+    },
+    Cmd {
+        path: "net mirror",
+        old: "net mirror",
+        args: "<attach | list>",
+        about: "The mirror role: hold and serve a share read-only",
+        caption: "SHARES & WORK",
+        hidden: false,
+        on_page: true,
+        reference: "§37.6 shares and the mirror role",
+    },
+    Cmd {
+        path: "net mirror attach",
+        old: "net mirror attach",
+        args: "<name> --from <alias> --path <dir>",
+        about: "Attach a share as a mirror: the manifest and every block, served read-only",
+        caption: "MIRROR",
+        hidden: false,
+        on_page: false,
+        reference: "§37.6 shares and the mirror role",
+    },
+    Cmd {
+        path: "net mirror list",
+        old: "net mirror list",
+        args: "[--json]",
+        about: "The shares this node holds as a mirror",
+        caption: "MIRROR",
+        hidden: false,
+        on_page: false,
+        reference: "§37.6 shares and the mirror role",
+    },
+    Cmd {
+        path: "net model embed",
+        old: "net model embed",
+        args: "<input> [--slot …] [--alias …]",
+        about: "Embedding through a bound model (real embedder, else the stub)",
+        caption: "MODEL",
+        hidden: false,
+        on_page: false,
+        reference: "§30.17 models over the network",
+    },
+    Cmd {
+        path: "net model rerank",
+        old: "net model rerank",
+        args: "<query> --doc … [--slot …]",
+        about: "Reranking through a bound model",
+        caption: "MODEL",
+        hidden: false,
+        on_page: false,
+        reference: "§30.17 models over the network",
+    },
 ];
 
 /// Extra flat clap paths that run the same command as a registry entry (`net unmount` exists both
@@ -2270,12 +2370,24 @@ pub(crate) const DOMAINS: &[Domain] = &[
     Domain {
         name: "net",
         tagline: "the network: nodes, peering, grants, shares, mounts",
-        verbs: "init invite join serve alias peer remotes caps grant audit config set get remove reauth leave home sync status dispatch model share bundle job mount unmount",
+        verbs: "init invite join serve alias peer remotes caps grant audit config set get remove reauth leave sync status dispatch model mirror share bundle job mount unmount",
         reference: "§37 network",
         examples: &[
             "codex net status",
             "codex net invite",
             "codex net share list",
+        ],
+        config: &[],
+    },
+    Domain {
+        name: "home",
+        tagline: "the network-resident home: workspace sets, the mount view, replicas",
+        verbs: "attach status detach",
+        reference: "§37.9 the network-resident home",
+        examples: &[
+            "codex home attach work --from titan",
+            "codex home status",
+            "codex home detach work",
         ],
         config: &[],
     },
@@ -2328,15 +2440,16 @@ pub(crate) const DOMAINS: &[Domain] = &[
     },
     Domain {
         name: "models",
-        tagline: "the model domain: roster, enlistment, bindings, tuner",
-        verbs: "list enlist unlist bind unbind status tune why",
-        reference: "§30.13–§30.16 models",
+        tagline: "the model domain: roster, enlistment, bindings, tuner, serving",
+        verbs: "list enlist unlist bind unbind status tune why serve",
+        reference: "§30.13–§30.17 models",
         examples: &[
             "codex models list",
             "codex models enlist qwen3.5-4b --profile standard --yes",
             "codex models bind language.parse.default qwen3.5-4b@Q4_K_M --yes",
             "codex models tune qwen4-35b-a3b",
             "codex models why qwen4-35b-a3b",
+            "codex models serve qwen3.5-4b@Q4_K_M --class coding",
         ],
         config: &[],
     },
@@ -2866,6 +2979,16 @@ mod tests {
 
     #[test]
     fn registry_and_clap_tree_agree() {
+        // clap's derived `Cli::command()` builds a deep tree: a test thread's 2 MiB stack is not
+        // enough for it in an unoptimised build, so the agreement walk runs on a large stack
+        let worker = std::thread::Builder::new()
+            .stack_size(64 * 1024 * 1024)
+            .spawn(registry_and_clap_tree_agree_body)
+            .expect("spawn the agreement walk");
+        worker.join().expect("the agreement walk panicked");
+    }
+
+    fn registry_and_clap_tree_agree_body() {
         let mut paths = Vec::new();
         clap_paths(&Cli::command(), "", &mut paths);
         // every clap command path is a registry entry or a prefix of entries

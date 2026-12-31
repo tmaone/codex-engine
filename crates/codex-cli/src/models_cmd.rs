@@ -301,5 +301,109 @@ pub(crate) fn run_models(cmd: crate::cli::ModelsCommand) -> Result<String, Codex
             }
             Ok(out)
         }
+        ModelsCommand::Serve {
+            target,
+            class,
+            addr,
+            port_file,
+            transport,
+            no_relay,
+            dry_run,
+            json,
+        } => {
+            let (id, variant) = match target.split_once('@') {
+                Some((id, variant)) => (id.to_string(), Some(variant.to_string())),
+                None => (target.clone(), None),
+            };
+            let Some(entry) = domain::model(&id) else {
+                return Err(coded(ModelError::unavailable(format!(
+                    "no adopted model `{id}` in the roster"
+                ))));
+            };
+            if entry.state != "adopted" {
+                return Err(coded(ModelError::unavailable(format!(
+                    "`{id}` is `{}`, not adopted: it cannot be served",
+                    entry.state
+                ))));
+            }
+            let variant = variant.unwrap_or_else(|| entry.default_variant.clone());
+            if !entry.variants.contains_key(&variant) {
+                return Err(coded(ModelError::validation(format!(
+                    "no variant `{variant}` for `{id}` (variants: {})",
+                    entry
+                        .variants
+                        .keys()
+                        .cloned()
+                        .collect::<Vec<_>>()
+                        .join(", ")
+                ))));
+            }
+            let class = class.unwrap_or_else(|| {
+                entry
+                    .classes
+                    .first()
+                    .cloned()
+                    .unwrap_or_else(|| "general".to_string())
+            });
+            let functions: Vec<&str> = match class.as_str() {
+                "embed" => vec!["embed"],
+                "rerank" => vec!["rerank"],
+                _ => vec!["infer"],
+            };
+            let enlisted = domain::enlisted().contains_key(&id);
+            let record = json!({
+                "id": id,
+                "variant": variant,
+                "class": class,
+                "functions": functions,
+                "enlisted": enlisted,
+                "stub": true,
+                "weights_travel": false,
+                "at": codex_netnode::now(),
+            });
+            let state_dir = codex_netnode::state::default_state_dir();
+            codex_netnode::model::save_serving(&state_dir, &record).map_err(|reason| {
+                coded(ModelError::validation(format!(
+                    "cannot record the serving target: {reason}"
+                )))
+            })?;
+            if dry_run {
+                if json {
+                    return print_json(&record);
+                }
+                return Ok(format!(
+                    "serving {id}@{variant} as class {class} (functions {}{}) — recorded, daemon not started (--dry-run)\n",
+                    record["functions"]
+                        .as_array()
+                        .map(|items| items
+                            .iter()
+                            .filter_map(|item| item.as_str())
+                            .collect::<Vec<_>>()
+                            .join(","))
+                        .unwrap_or_default(),
+                    if enlisted {
+                        ""
+                    } else {
+                        "; not enlisted on this host"
+                    }
+                ));
+            }
+            match transport.as_str() {
+                "iroh" => {
+                    codex_netnode::serve_iroh(&state_dir, port_file.as_deref(), no_relay)
+                        .map_err(|error| coded(ModelError::validation(error.to_string())))?;
+                }
+                "loopback" => {
+                    codex_netnode::serve(&state_dir, &addr, port_file.as_deref())
+                        .map_err(|error| coded(ModelError::validation(error.to_string())))?;
+                }
+                other => {
+                    return Err(coded(ModelError::validation(format!(
+                        "unknown transport `{other}` (loopback, iroh)"
+                    ))));
+                }
+            }
+            Ok(String::new())
+        }
     }
 }

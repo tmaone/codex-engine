@@ -77,4 +77,41 @@ the grammar gate, remote bindings), `crates/codex-cli/src/{net_cmd.rs, models_cm
 
 ## RESULT
 
-(no work yet — see ACK)
+RESULT — ORD-184 (T188, M9.1 part B) closed; M9 complete; record D331; exit `tests/M9-EXIT.md`
+(nine Annex D rows PASS, Linux row CI-only in `ci.yml` job `rust · ubuntu-24.04`); bench
+`benches/M9.md`; results `docs/implementation/plans/M9.1-B-RESULTS.md`.
+
+- **Shares.** Block sealing is now **XChaCha20-Poly1305** (`chacha20poly1305` 0.10,
+  `nonce(24) ‖ ciphertext ‖ tag(16)`) under the per-share key — the revisit D295 asked for; a
+  share re-seals from the owning tree (blocks are content-addressed from plaintext). The mirror
+  role is **ciphertext-only**: `SHARE_GET` withholds the key from a node in `share.mirrors`,
+  `net mirror attach` stores sealed blocks and never assembles, a mirror originates no write
+  (local `can_publish` false, server `SHARE_PUT` refused `E_GRANT_DENIED`), `share.mirror` covers
+  `share.read`/`blob.read`. `codex net mirror attach|list` added; `share.mirror` was added to the
+  grant capability matcher. Block delta on both directions: push sends each wanted block **once**
+  (a repeated-block file no longer resends), `join` seeds the local blob store, `pull` reuses held
+  blocks (`reused_blocks`). Workspace kind (`paths`, `require_replicas`) verified end to end.
+- **Home.** New root domain `codex home attach|status|detach` (`home_cmd.rs`); `net home attach`
+  is a hidden alias. Attach restores (BLAKE3-verified) then mounts through FSKit → FUSE-T → fuse3
+  or records `E_MOUNT_NO_DRIVER` with the candidates and the address layer that still works;
+  status reports mount state, live driver probe, replicas/`require_replicas`, `policy
+  ok|violation`, conflicts, epoch; detach unmounts and drops the attachment (files stay).
+- **Model serving.** `codex models serve <id>@<variant> [--class] [--addr] [--port-file]
+  [--transport] [--dry-run]`; model ops authorize under the daemon lock (gate → grant bounds →
+  quota), run unlocked, and release — so `max_concurrent` is real and streaming writes `STREAM`
+  frames then one `VALUE`; schema/grammar gate `E_GRAMMAR`; quota `E_QUOTA` with new grant fields
+  `max_requests`/`window_secs`; `MODEL_CAPS` gated on `models.serve` and reports the serving
+  declaration + queue depth; `MODEL_EMBED` uses `OrtEmbedder` when installed, the stub otherwise;
+  audit op names conform to §30.17 (`model.infer|embed|rerank|caps`). `net model infer|embed|rerank`
+  resolve the slot through `models.effective` and fall back locally (`coverage degraded`) when the
+  node is unreachable.
+- **Tests:** `crates/codex-cli/tests/m91b.rs` (3 acceptance tests), `m9_bench.rs` (`#[ignore]`),
+  5 `codex-netnode` unit tests; `m90b.rs` updated for the new audit op name, the gated caps, the
+  models-domain binding and the ciphertext-only mirror. `cargo fmt --all -- --check`, `cargo
+  clippy --workspace --all-targets -- -D warnings`, `cargo test --workspace --no-fail-fast` green
+  (see `tests/M9-EXIT.md` §3); `python3 tools/docs/build.py` clean.
+- **Carried:** DRISL has no float type — an embedding vector of `f64` crosses as text and the
+  schema synth emits integers for `number`; model inference is the stub (embed is the real path);
+  a live mount needs a driver host; remote RTT is dominated by the per-op audit fsync; the Linux
+  VM row stays CI-only.
+- Committed on `main` (push left to the researcher).

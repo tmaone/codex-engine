@@ -354,7 +354,8 @@ impl NodeClient {
         let reply = self.call(&Message::new("MODEL_CAPS"))?;
         if reply.op == "ERROR" {
             return Err(NetError::Protocol(format!(
-                "MODEL_CAPS refused: {}",
+                "{}: MODEL_CAPS refused: {}",
+                reply.text("code").unwrap_or(protocol::E_INVALID),
                 reply.text("message").unwrap_or("")
             )));
         }
@@ -372,6 +373,20 @@ impl NodeClient {
         max_tokens: u64,
         context: &str,
     ) -> Result<Reply> {
+        self.model_infer_with(model, prompt, max_tokens, context, None, false)
+    }
+
+    /// `MODEL_INFER` with the §30.17 options: a JSON-schema gate (`schema`) and token streaming
+    /// (`stream` → `STREAM` frames, then a final `VALUE` whose `text` is the concatenation).
+    pub fn model_infer_with(
+        &mut self,
+        model: &str,
+        prompt: &str,
+        max_tokens: u64,
+        context: &str,
+        schema: Option<&str>,
+        stream: bool,
+    ) -> Result<Reply> {
         let mut message = Message::new("MODEL_INFER")
             .with_text("model", model)
             .with_text("prompt", prompt)
@@ -379,7 +394,31 @@ impl NodeClient {
         if !context.is_empty() {
             message = message.with_text("context", context);
         }
-        Ok(Self::reply(&self.call(&message)?))
+        if let Some(schema) = schema {
+            message = message.with_text("schema", schema);
+        }
+        if stream {
+            message = message.with("stream", Value::Bool(true));
+        }
+        protocol::write_frame(&mut self.stream, &message)?;
+        if !stream {
+            return Ok(Self::reply(&protocol::read_frame(&mut self.stream)?));
+        }
+        let mut pieces = String::new();
+        loop {
+            let frame = protocol::read_frame(&mut self.stream)?;
+            match frame.op.as_str() {
+                "STREAM" => pieces.push_str(frame.text("piece").unwrap_or("")),
+                "ERROR" => return Ok(Self::reply(&frame)),
+                _ => {
+                    let mut message = frame;
+                    message
+                        .fields
+                        .push(("text".to_string(), Value::text(pieces.clone())));
+                    return Ok(Reply::Value(message));
+                }
+            }
+        }
     }
 
     /// `MODEL_EMBED`.

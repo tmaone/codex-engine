@@ -58,6 +58,10 @@ pub struct Inner {
     jobs: BTreeMap<String, JobRecord>,
     txns: BTreeMap<String, BTreeMap<String, JsonValue>>,
     pending: BTreeMap<String, PendingFile>,
+    /// The serving quota book (§30.17): in-flight and windowed request counts per (principal, class).
+    quota: model::QuotaBook,
+    /// The `codex models serve` declaration this node carries (`models/serve.json`), if any.
+    serving: Option<JsonValue>,
 }
 
 /// Unix seconds now.
@@ -165,6 +169,8 @@ fn serve_with(
         jobs: BTreeMap::new(),
         txns: BTreeMap::new(),
         pending: BTreeMap::new(),
+        quota: model::QuotaBook::default(),
+        serving: model::load_serving(state_dir),
     }));
     loop {
         let Ok(connection) = listener.accept() else {
@@ -208,17 +214,335 @@ fn serve_connection(stream: &mut Connection, inner: &Arc<Mutex<Inner>>) -> Resul
             Ok(message) => message,
             Err(_) => return Ok(()),
         };
-        let reply = {
+        let reply = if is_model_op(&message.op) {
+            model_request(inner, stream, &principal, &caller_network, &message)?
+        } else {
             let mut guard = inner
                 .lock()
                 .map_err(|_| NetError::State("daemon lock poisoned".to_string()))?;
             dispatch_call(&mut guard, &principal, &caller_network, &message, now())
         };
+        if reply.op.is_empty() {
+            // the model path already wrote its reply (a stream finished with `VALUE`)
+            continue;
+        }
         protocol::write_frame(stream, &reply)?;
         if reply.op == "ERROR" && reply.text("code") == Some(protocol::E_INVALID) {
             return Ok(());
         }
     }
+}
+
+/// Whether an op belongs to the model serving surface (§30.17).
+fn is_model_op(op: &str) -> bool {
+    matches!(
+        op,
+        "MODEL_CAPS" | "MODEL_INFER" | "MODEL_EMBED" | "MODEL_RERANK"
+    )
+}
+
+/// A prepared model request: what runs **after** the daemon lock is released, so concurrent
+/// requests overlap and the quota's `max_concurrent` is a real in-flight bound (T188).
+enum ModelJob {
+    Caps {
+        serving: Option<JsonValue>,
+        queue: std::collections::BTreeMap<String, u32>,
+    },
+    Infer {
+        name: String,
+        prompt: String,
+        max_tokens: u64,
+        schema: Option<JsonValue>,
+        stream: bool,
+    },
+    Embed {
+        name: String,
+        input: String,
+    },
+    Rerank {
+        name: String,
+        query: String,
+        documents: Vec<String>,
+    },
+}
+
+fn audit_op_of(op: &str) -> &'static str {
+    match op {
+        "MODEL_CAPS" => "model.caps",
+        "MODEL_INFER" => "model.infer",
+        "MODEL_EMBED" => "model.embed",
+        _ => "model.rerank",
+    }
+}
+
+/// Authorize a model op under the lock: the gate (default deny, audited), the grant's bounds
+/// (`classes`, `ctx_max`, `allow_remote_context`) and the quota reservation (`max_concurrent`,
+/// `max_requests`/`window_secs`). Returns the prepared job and the reservation ticket.
+fn model_authorize(
+    inner: &mut Inner,
+    principal: &str,
+    message: &Message,
+    now: u64,
+) -> std::result::Result<(ModelJob, Option<model::Ticket>), Message> {
+    let op = message.op.as_str();
+    let audit_op = audit_op_of(op);
+    let name = match op {
+        "MODEL_INFER" => message.text("model").unwrap_or("coding").to_string(),
+        "MODEL_EMBED" => message.text("model").unwrap_or("embed").to_string(),
+        "MODEL_RERANK" => message.text("model").unwrap_or("rerank").to_string(),
+        _ => "coding".to_string(),
+    };
+    let class = match op {
+        "MODEL_CAPS" => "caps".to_string(),
+        "MODEL_EMBED" => "embed".to_string(),
+        "MODEL_RERANK" => "rerank".to_string(),
+        _ => model::class_of(&name),
+    };
+    let capability = match op {
+        "MODEL_CAPS" => "models.caps",
+        "MODEL_INFER" => "models.infer",
+        "MODEL_EMBED" => "models.embed",
+        _ => "models.rerank",
+    };
+    let decision = inner.gate(principal, capability, audit_op, &class, now);
+    if decision != Decision::Allow {
+        return Err(deny(protocol::E_GRANT_DENIED, &decision));
+    }
+    let grant = grants::load_peer_grants(&inner.state_dir, principal)
+        .unwrap_or_default()
+        .grants
+        .into_iter()
+        .find(|g| g.capability == "models.serve" || g.capability.starts_with("models."));
+    if let Some(grant) = &grant {
+        if op != "MODEL_CAPS" && !grant.classes.is_empty() && !grant.classes.contains(&class) {
+            return Err(Message::error(
+                protocol::E_GRANT_DENIED,
+                &format!("the models.serve grant does not cover class `{class}`"),
+            ));
+        }
+        let sized = match op {
+            "MODEL_INFER" => message.text("prompt").unwrap_or("").len() as u64,
+            "MODEL_EMBED" => message.text("input").unwrap_or("").len() as u64,
+            _ => 0,
+        };
+        if grant.ctx_max > 0 && sized > grant.ctx_max {
+            return Err(Message::error(
+                protocol::E_GRANT_DENIED,
+                &format!(
+                    "the request ({sized} bytes) exceeds ctx_max ({})",
+                    grant.ctx_max
+                ),
+            ));
+        }
+        if op == "MODEL_INFER" {
+            let context = message.text("context").unwrap_or("");
+            if !context.is_empty() && !grant.allow_remote_context {
+                return Err(Message::error(
+                    protocol::E_GRANT_DENIED,
+                    "the grant does not allow remote context",
+                ));
+            }
+        }
+    }
+    let quota_class = class.clone();
+    let ticket = match &grant {
+        Some(grant) if op != "MODEL_CAPS" => {
+            match inner.quota.reserve(
+                principal,
+                &quota_class,
+                grant.max_concurrent,
+                grant.max_requests,
+                if grant.window_secs == 0 {
+                    3600
+                } else {
+                    grant.window_secs
+                },
+                now,
+            ) {
+                Ok(ticket) => Some(ticket),
+                Err(reason) => {
+                    inner.audit_decision(
+                        "in",
+                        principal,
+                        capability,
+                        audit_op,
+                        &quota_class,
+                        &Decision::Deny(reason.clone()),
+                        now,
+                    );
+                    return Err(Message::error(protocol::E_QUOTA, &reason));
+                }
+            }
+        }
+        _ => None,
+    };
+    let job = match op {
+        "MODEL_CAPS" => {
+            let mut queue = std::collections::BTreeMap::new();
+            for info in model::models() {
+                queue.insert(
+                    info.class.clone(),
+                    model::queue_depth(&inner.quota, &info.class),
+                );
+            }
+            ModelJob::Caps {
+                serving: inner.serving.clone(),
+                queue,
+            }
+        }
+        "MODEL_INFER" => {
+            let max_tokens = message
+                .get("max_tokens")
+                .and_then(Value::as_i64)
+                .unwrap_or(256)
+                .max(0) as u64;
+            let schema = message
+                .text("schema")
+                .filter(|text| !text.trim().is_empty())
+                .and_then(|text| serde_json::from_str::<JsonValue>(text).ok());
+            ModelJob::Infer {
+                name,
+                prompt: message.text("prompt").unwrap_or("").to_string(),
+                max_tokens,
+                schema,
+                stream: matches!(message.get("stream"), Some(Value::Bool(true))),
+            }
+        }
+        "MODEL_EMBED" => ModelJob::Embed {
+            name,
+            input: message.text("input").unwrap_or("").to_string(),
+        },
+        _ => ModelJob::Rerank {
+            name,
+            query: message.text("query").unwrap_or("").to_string(),
+            documents: text_list(message, "documents"),
+        },
+    };
+    Ok((job, ticket))
+}
+
+/// Run a prepared model job (no lock held) and return the reply message.
+fn model_execute(job: ModelJob) -> Message {
+    match job {
+        ModelJob::Caps { serving, queue } => Message::new("VALUE").with(
+            "value",
+            Value::from_json(&model::caps_with(serving.as_ref(), &queue)),
+        ),
+        ModelJob::Infer {
+            name,
+            prompt,
+            max_tokens,
+            schema: Some(schema),
+            stream,
+        } => match model::infer_structured(&name, &prompt, max_tokens, &schema) {
+            Ok(answer) => {
+                let mut message = Message::new("VALUE").with("value", Value::from_json(&answer));
+                if stream {
+                    message = message.with("streamed", Value::Bool(false));
+                }
+                message
+            }
+            Err(reason) => Message::error(protocol::E_GRAMMAR, &reason),
+        },
+        ModelJob::Infer {
+            name,
+            prompt,
+            max_tokens,
+            schema: None,
+            stream: _,
+        } => Message::new("VALUE").with(
+            "value",
+            Value::from_json(&model::infer(&name, &prompt, max_tokens)),
+        ),
+        ModelJob::Embed { name, input } => {
+            Message::new("VALUE").with("value", Value::from_json(&model::embed_best(&name, &input)))
+        }
+        ModelJob::Rerank {
+            name,
+            query,
+            documents,
+        } => Message::new("VALUE").with(
+            "value",
+            Value::from_json(&model::rerank(&name, &query, &documents)),
+        ),
+    }
+}
+
+/// Serve a model op: authorize under the lock, release the lock, run the model (streaming the
+/// `STREAM` frames when asked), release the quota reservation. Writes the reply itself and returns
+/// an empty-op message when it streamed.
+fn model_request(
+    inner: &Arc<Mutex<Inner>>,
+    stream: &mut Connection,
+    principal: &str,
+    caller_network: &str,
+    message: &Message,
+) -> Result<Message> {
+    let now_value = now();
+    let (job, ticket) = {
+        let mut guard = inner
+            .lock()
+            .map_err(|_| NetError::State("daemon lock poisoned".to_string()))?;
+        refresh_log(&mut guard);
+        let own = guard.meta.network_id.clone();
+        let federated_caller = !(caller_network.is_empty()
+            || caller_network == own
+            || guard.log.state().is_member(principal));
+        if federated_caller {
+            // across a peering the request stays on the locked dispatch path (peering exposure,
+            // peering id in the audit chain); no streaming, no quota unlock
+            return Ok(dispatch_call(
+                &mut guard,
+                principal,
+                caller_network,
+                message,
+                now_value,
+            ));
+        }
+        match model_authorize(&mut guard, principal, message, now_value) {
+            Ok(pair) => pair,
+            Err(refusal) => return Ok(refusal),
+        }
+    };
+    if let ModelJob::Infer {
+        name,
+        prompt,
+        max_tokens,
+        schema: None,
+        stream: true,
+    } = &job
+    {
+        // streaming: `STREAM` frames first, then the final `VALUE` carrying the whole answer
+        let pieces = model::infer_stream(name, prompt, *max_tokens);
+        for piece in &pieces {
+            protocol::write_frame(
+                stream,
+                &Message::new("STREAM")
+                    .with_text("piece", piece.clone())
+                    .with_text("model", name.clone()),
+            )?;
+        }
+        let mut answer = model::infer(name, prompt, *max_tokens);
+        answer["streamed"] = JsonValue::Bool(true);
+        answer["pieces"] = JsonValue::from(pieces.len() as u64);
+        let reply = Message::new("VALUE").with("value", Value::from_json(&answer));
+        protocol::write_frame(stream, &reply)?;
+        if let Some(ticket) = ticket.as_ref() {
+            let mut guard = inner
+                .lock()
+                .map_err(|_| NetError::State("daemon lock poisoned".to_string()))?;
+            guard.quota.release(ticket);
+        }
+        return Ok(Message::empty());
+    }
+    let reply = model_execute(job);
+    if let Some(ticket) = ticket {
+        let mut guard = inner
+            .lock()
+            .map_err(|_| NetError::State("daemon lock poisoned".to_string()))?;
+        guard.quota.release(&ticket);
+    }
+    Ok(reply)
 }
 
 fn deny(code: &str, decision: &Decision) -> Message {
@@ -619,6 +943,10 @@ impl Inner {
             Some(share) => share,
             None => return Ok(false),
         };
+        if share.mirror {
+            // a mirror holds ciphertext only: nothing is decrypted or assembled locally (§37.6)
+            return Ok(false);
+        }
         let mut bytes = Vec::new();
         for block in &pending.blocks {
             let raw = self.blob_get(block)?;
@@ -760,15 +1088,20 @@ impl Inner {
                     wanted.push(block.clone());
                 }
             }
-            self.pending.insert(
-                format!("{name}:{}", incoming.path),
-                PendingFile {
-                    share: name.to_string(),
-                    path: incoming.path.clone(),
-                    root: incoming.hash.clone(),
-                    blocks: incoming.blocks.clone(),
-                },
-            );
+            if !share.mirror {
+                self.pending.insert(
+                    format!("{name}:{}", incoming.path),
+                    PendingFile {
+                        share: name.to_string(),
+                        path: incoming.path.clone(),
+                        root: incoming.hash.clone(),
+                        blocks: incoming.blocks.clone(),
+                    },
+                );
+            } else {
+                // a mirror never assembles plaintext: its manifest follows the accepted entry
+                share.files.insert(incoming.path.clone(), incoming.clone());
+            }
             accepted.push(incoming.path);
         }
         // signed tombstones: delete paths the peer deleted (signature by the principal)
@@ -919,8 +1252,14 @@ fn op_capability(op: &str) -> Option<&'static str> {
         "HELLO" | "CAPS" => Some("network.catalog"),
         "GET" | "TREE" | "STAT" => Some("config.read"),
         "SET" => Some("config.write"),
-        "BLOB_GET" | "BLOB_PUT" => Some("blob.read"),
-        "SHARE_GET" | "SHARE_PUT" => Some("share.read"),
+        "BLOB_GET" => Some("blob.read"),
+        "BLOB_PUT" => Some("blob.write"),
+        "SHARE_GET" => Some("share.read"),
+        "SHARE_PUT" => Some("share.write"),
+        "MODEL_CAPS" => Some("models.caps"),
+        "MODEL_INFER" => Some("models.infer"),
+        "MODEL_EMBED" => Some("models.embed"),
+        "MODEL_RERANK" => Some("models.rerank"),
         _ => None,
     }
 }
@@ -1085,6 +1424,19 @@ fn decision_message(decision: &Decision) -> String {
 
 fn dispatch(inner: &mut Inner, principal: &str, message: &Message, now: u64) -> Message {
     refresh_log(inner);
+    if is_model_op(&message.op) {
+        // the locked path (a federated caller): authorize, run, release — one implementation
+        return match model_authorize(inner, principal, message, now) {
+            Ok((job, ticket)) => {
+                let reply = model_execute(job);
+                if let Some(ticket) = ticket {
+                    inner.quota.release(&ticket);
+                }
+                reply
+            }
+            Err(refusal) => refusal,
+        };
+    }
     match message.op.as_str() {
         "HELLO" => Message::new("HELLO")
             .with("version", Value::Uint(protocol::VERSION as u64))
@@ -1477,78 +1829,10 @@ fn dispatch(inner: &mut Inner, principal: &str, message: &Message, now: u64) -> 
                 Err(error) => Message::error(protocol::E_INVALID, &error.to_string()),
             }
         }
-        "MODEL_CAPS" => Message::new("VALUE").with("value", Value::from_json(&model::caps_json())),
-        "MODEL_INFER" => {
-            let name = message.text("model").unwrap_or("coding").to_string();
-            let prompt = message.text("prompt").unwrap_or("").to_string();
-            let max_tokens = message
-                .get("max_tokens")
-                .and_then(Value::as_i64)
-                .unwrap_or(256)
-                .max(0) as u64;
-            let class = model::class_of(&name);
-            let decision = inner.gate(principal, "models.infer", "MODEL_INFER", &class, now);
-            if decision != Decision::Allow {
-                return deny(protocol::E_GRANT_DENIED, &decision);
-            }
-            // the grant's own bounds: classes, ctx_max, allow_remote_context
-            let grants = grants::load_peer_grants(&inner.state_dir, principal).unwrap_or_default();
-            if let Some(grant) = grants
-                .grants
-                .iter()
-                .find(|g| g.capability == "models.serve" || g.capability.starts_with("models."))
-            {
-                if !grant.classes.is_empty() && !grant.classes.contains(&class) {
-                    return Message::error(
-                        protocol::E_GRANT_DENIED,
-                        &format!("the models.serve grant does not cover class `{class}`"),
-                    );
-                }
-                if grant.ctx_max > 0 && (prompt.len() as u64) > grant.ctx_max {
-                    return Message::error(
-                        protocol::E_GRANT_DENIED,
-                        &format!(
-                            "the prompt ({} bytes) exceeds ctx_max ({})",
-                            prompt.len(),
-                            grant.ctx_max
-                        ),
-                    );
-                }
-                let context = message.text("context").unwrap_or("");
-                if !context.is_empty() && !grant.allow_remote_context {
-                    return Message::error(
-                        protocol::E_GRANT_DENIED,
-                        "the grant does not allow remote context",
-                    );
-                }
-            }
-            Message::new("VALUE").with(
-                "value",
-                Value::from_json(&model::infer(&name, &prompt, max_tokens)),
-            )
-        }
-        "MODEL_EMBED" => {
-            let name = message.text("model").unwrap_or("embed").to_string();
-            let input = message.text("input").unwrap_or("").to_string();
-            let decision = inner.gate(principal, "models.embed", "MODEL_EMBED", "embed", now);
-            if decision != Decision::Allow {
-                return deny(protocol::E_GRANT_DENIED, &decision);
-            }
-            Message::new("VALUE").with("value", Value::from_json(&model::embed(&name, &input)))
-        }
-        "MODEL_RERANK" => {
-            let name = message.text("model").unwrap_or("rerank").to_string();
-            let query = message.text("query").unwrap_or("").to_string();
-            let documents = text_list(message, "documents");
-            let decision = inner.gate(principal, "models.rerank", "MODEL_RERANK", "rerank", now);
-            if decision != Decision::Allow {
-                return deny(protocol::E_GRANT_DENIED, &decision);
-            }
-            Message::new("VALUE").with(
-                "value",
-                Value::from_json(&model::rerank(&name, &query, &documents)),
-            )
-        }
+        "MODEL_CAPS" | "MODEL_INFER" | "MODEL_EMBED" | "MODEL_RERANK" => Message::error(
+            protocol::E_INVALID,
+            "a model op reached the generic dispatch path",
+        ),
         "SHARE_GET" => {
             let name = message.text("name").unwrap_or("").to_string();
             let decision = inner.gate(principal, "share.read", "SHARE_GET", &name, now);
@@ -1559,7 +1843,10 @@ fn dispatch(inner: &mut Inner, principal: &str, message: &Message, now: u64) -> 
                 Ok(Some(share)) => {
                     let member = inner.log.state().is_member(principal)
                         || share.members.contains(&principal.to_string());
-                    let manifest = share::manifest_json(&share, member && share.confidential());
+                    // a mirror (§37.6, D13) holds ciphertext only: it never receives the key
+                    let mirror = share.mirrors.iter().any(|node| node == principal);
+                    let include_key = member && share.confidential() && !mirror;
+                    let manifest = share::manifest_json(&share, include_key);
                     Message::new("VALUE").with_text("manifest", json_text(&manifest))
                 }
                 Ok(None) => {
@@ -1580,6 +1867,25 @@ fn dispatch(inner: &mut Inner, principal: &str, message: &Message, now: u64) -> 
             let decision = inner.gate(principal, "share.write", "SHARE_PUT", &name, now);
             if decision != Decision::Allow {
                 return deny(protocol::E_GRANT_DENIED, &decision);
+            }
+            // the mirror role is read-only (D13): a node listed as a mirror of the share
+            // originates no write into it, whatever its grants say
+            if let Ok(Some(existing)) = share::load_share(&inner.state_dir, &name)
+                && existing.mirrors.iter().any(|node| node == principal)
+            {
+                let reason = format!(
+                    "`{principal}` is a mirror of `{name}`: a mirror is read-only and originates no write"
+                );
+                inner.audit_decision(
+                    "in",
+                    principal,
+                    "share.write",
+                    "SHARE_PUT",
+                    &name,
+                    &Decision::Deny(reason.clone()),
+                    now,
+                );
+                return Message::error(protocol::E_GRANT_DENIED, &reason);
             }
             match inner.apply_manifest(principal, &name, &manifest) {
                 Ok(reply) => Message::new("VALUE").with("value", Value::from_json(&reply)),

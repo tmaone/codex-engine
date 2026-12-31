@@ -50,6 +50,12 @@ pub struct Grant {
     /// `models.serve`: the context bound in bytes of prompt (0 = unlimited).
     #[serde(default, skip_serializing_if = "is_zero")]
     pub ctx_max: u64,
+    /// `models.serve`: how many requests may run in the grant's window (0 = unlimited).
+    #[serde(default, skip_serializing_if = "is_zero_u32")]
+    pub max_requests: u32,
+    /// `models.serve`: the quota window in seconds for `max_requests` (0 = the 3600 s default).
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub window_secs: u64,
     /// `models.serve`: whether prompts may carry another node's context (staged content).
     #[serde(default, skip_serializing_if = "is_false")]
     pub allow_remote_context: bool,
@@ -102,13 +108,19 @@ impl Decision {
     }
 }
 
-/// Whether a capability pattern covers a capability (`models.serve`, `share.*`).
+/// Whether a capability pattern covers a capability (`models.serve`, `share.*`, `share.mirror`).
 pub fn capability_matches(grant: &str, capability: &str) -> bool {
     if grant == capability {
         return true;
     }
     // `models.serve` covers every model op (`models.infer`, `models.embed`, `models.rerank`)
     if grant == "models.serve" && capability.starts_with("models.") {
+        return true;
+    }
+    // `share.mirror` (D13) is the read-only replica capability: the manifest and the blocks, never
+    // a write into the share
+    if grant == "share.mirror" && matches!(capability, "share.read" | "blob.read" | "share.mirror")
+    {
         return true;
     }
     if let Some(prefix) = grant.strip_suffix(".*") {

@@ -391,3 +391,21 @@ M5 **closed** (2026-12-30): `tests/M5-EXIT.md`; carried item: zsh/bash adapters 
 - Carried onward: the full host resolvers (machine/models/dev) are not mounted server-side for
   `node.<alias>.graph.*` (the base host graph `env`/`fs`/`bin` is).
 
+
+## T188 M9.1 part B (2026-12-31) — M9 complete
+
+- Shares: XChaCha20-Poly1305 per-block sealing replacing the keyed-BLAKE3 construction;
+  ciphertext-only mirror role (`codex net mirror attach|list`, key withheld from a mirror,
+  mirror `SHARE_PUT` refused, `share.mirror` = read-only capability); block-delta push (each
+  wanted block once) and pull (`reused_blocks`), join seeds the blob store.
+- Home: `codex home attach|status|detach` — restore + mount view (FSKit → FUSE-T → fuse3, typed
+  `E_MOUNT_NO_DRIVER` gap), status with replicas/policy/conflicts, detach keeps files.
+- Model serving: `codex models serve <id>@<variant> [--class]`; streaming (`STREAM` + `VALUE`),
+  schema/grammar gate (`E_GRAMMAR`), quota (`max_concurrent`, `max_requests`/`window_secs`,
+  `E_QUOTA`), `net model infer|embed|rerank` through `models.effective`, local fallback
+  (`coverage degraded`), audit op names conformed to §30.17 (`model.infer` …).
+- Exit `tests/M9-EXIT.md` (Annex D nine rows; Linux row CI-only, `ci.yml` `rust · ubuntu-24.04`);
+  bench `benches/M9.md`; record D331; results `M9.1-B-RESULTS.md`.
+- Carried: DRISL float-text gap (embedding vectors cross as text; schema synth emits integers),
+  inference still the stub (embed is the real path), live mount needs a driver host, audit fsync
+  dominates remote RTT.

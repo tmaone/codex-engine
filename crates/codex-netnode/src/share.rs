@@ -12,9 +12,14 @@
 //! `name.conflict-<node>-<epoch>` and recorded in `.conflicts`.
 //!
 //! Confidential shares (`visibility = private | shared-with`) encrypt block payloads with the
-//! per-share key (keyed-BLAKE3 keystream + keyed-BLAKE3 tag — an audited construction, not a
-//! standard AEAD; see the exit notes), so a blob-only node stores ciphertext it cannot read. The
-//! key goes only to members (capability distribution); read-only members receive the namespace id.
+//! per-share key under **XChaCha20-Poly1305** (the canonical AEAD for a random 192-bit nonce:
+//! `nonce(24) ‖ ciphertext ‖ tag(16)`, T188 replaced the keyed-BLAKE3 keystream + tag of M9.0-B),
+//! so a blob-only node (a mirror, a relay) stores ciphertext it cannot read. The key goes only to
+//! members (capability distribution); a mirror holds ciphertext and the manifest, never the key.
+//!
+//! A share may be held as a **mirror** (`Share::mirror`, §37.6/D13): the node holds the manifest
+//! and every block and serves them read-only; it originates no write (`Share::can_publish` is
+//! false, `Share::role` is `"mirror"`).
 
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
@@ -96,6 +101,10 @@ pub struct Share {
     /// The mirror node ids (members holding the full manifest and all blobs).
     #[serde(default)]
     pub mirrors: Vec<String>,
+    /// Whether **this node** holds the share as a read-only mirror (§37.6/D13, T188): it keeps the
+    /// manifest and every block and serves them, and originates no change.
+    #[serde(default)]
+    pub mirror: bool,
     /// The local root — never sent over the wire.
     pub path: String,
     /// The known entries.
@@ -136,14 +145,25 @@ impl Share {
         self.visibility != "common"
     }
 
-    /// Whether the share accepts local changes to publish (`sync` or `upstream`).
+    /// Whether the share accepts local changes to publish (`sync` or `upstream`); a mirror never
+    /// publishes — it holds and serves only (§37.6, D13).
     pub fn can_publish(&self) -> bool {
-        self.mode == "sync" || self.mode == "upstream"
+        !self.mirror && (self.mode == "sync" || self.mode == "upstream")
     }
 
-    /// Whether the share applies remote changes into the local tree (`sync` or `downstream`).
+    /// Whether the share applies remote changes into the local tree (`sync` or `downstream`); a
+    /// mirror does not pull either — replication arrives as a push into it.
     pub fn can_apply(&self) -> bool {
-        self.mode == "sync" || self.mode == "downstream"
+        !self.mirror && (self.mode == "sync" || self.mode == "downstream")
+    }
+
+    /// The role this node plays for the share: `mirror` (read-only replica, §37.6) or by mode.
+    pub fn role(&self) -> &str {
+        if self.mirror {
+            "mirror"
+        } else {
+            self.mode.as_str()
+        }
     }
 
     /// The graph-object JSON shape (`share.<name>`).
@@ -157,6 +177,8 @@ impl Share {
             "visibility": self.visibility,
             "members": self.members,
             "mirrors": self.mirrors,
+            "mirror": self.mirror,
+            "role": self.role(),
             "path": self.path,
             "files": self.files.values().map(|entry| json!({
                 "path": entry.path,
@@ -292,65 +314,42 @@ fn key_bytes(key: &str) -> Result<[u8; 32]> {
         .map_err(|_| NetError::Identity("share key is not 32 bytes".to_string()))
 }
 
-/// The keystream block for a nonce and counter (keyed BLAKE3).
-fn keystream_block(key: &[u8; 32], nonce: &[u8; 16], counter: u32) -> [u8; 32] {
-    let mut hasher = blake3::Hasher::new_keyed(key);
-    hasher.update(nonce);
-    hasher.update(&counter.to_le_bytes());
-    *hasher.finalize().as_bytes()
-}
-
-fn xor_stream(key: &[u8; 32], nonce: &[u8; 16], data: &[u8]) -> Vec<u8> {
-    let mut out = Vec::with_capacity(data.len());
-    let mut counter = 0u32;
-    for chunk in data.chunks(32) {
-        let block = keystream_block(key, nonce, counter);
-        for (index, byte) in chunk.iter().enumerate() {
-            out.push(byte ^ block[index]);
-        }
-        counter = counter.wrapping_add(1);
-    }
-    out
-}
-
-fn tag_of(key: &[u8; 32], nonce: &[u8; 16], ciphertext: &[u8]) -> [u8; 32] {
-    let mut hasher = blake3::Hasher::new_keyed(key);
-    hasher.update(nonce);
-    hasher.update(ciphertext);
-    *hasher.finalize().as_bytes()
-}
-
-/// Encrypt a block payload: `nonce(16) ‖ tag(32) ‖ ciphertext`.
+/// Encrypt a block payload under the per-share key: `nonce(24) ‖ ciphertext ‖ tag(16)` —
+/// XChaCha20-Poly1305 (RFC 8439 construction with the 192-bit nonce extension, RustCrypto).
 pub fn encrypt(key: &str, plaintext: &[u8]) -> Result<Vec<u8>> {
+    use chacha20poly1305::aead::{Aead, KeyInit};
+    use chacha20poly1305::{XChaCha20Poly1305, XNonce};
     let key = key_bytes(key)?;
-    let mut nonce = [0u8; 16];
+    let cipher = XChaCha20Poly1305::new_from_slice(&key)
+        .map_err(|_| NetError::Identity("share key is not 32 bytes".to_string()))?;
+    let mut nonce = [0u8; 24];
     getrandom::getrandom(&mut nonce).map_err(|error| NetError::Identity(error.to_string()))?;
-    let ciphertext = xor_stream(&key, &nonce, plaintext);
-    let tag = tag_of(&key, &nonce, &ciphertext);
-    let mut out = Vec::with_capacity(16 + 32 + ciphertext.len());
+    let sealed = cipher
+        .encrypt(XNonce::from_slice(&nonce), plaintext)
+        .map_err(|_| NetError::Identity("the block could not be sealed".to_string()))?;
+    let mut out = Vec::with_capacity(24 + sealed.len());
     out.extend_from_slice(&nonce);
-    out.extend_from_slice(&tag);
-    out.extend_from_slice(&ciphertext);
+    out.extend_from_slice(&sealed);
     Ok(out)
 }
 
-/// Decrypt a block payload (`nonce ‖ tag ‖ ciphertext`).
+/// Decrypt a block payload (`nonce(24) ‖ ciphertext ‖ tag(16)`); a wrong key or a tampered block
+/// fails authentication.
 pub fn decrypt(key: &str, data: &[u8]) -> Result<Vec<u8>> {
-    if data.len() < 48 {
+    use chacha20poly1305::aead::{Aead, KeyInit};
+    use chacha20poly1305::{XChaCha20Poly1305, XNonce};
+    if data.len() < 24 + 16 {
         return Err(NetError::Drisl("encrypted block is too short".to_string()));
     }
     let key = key_bytes(key)?;
-    let mut nonce = [0u8; 16];
-    nonce.copy_from_slice(&data[..16]);
-    let tag = &data[16..48];
-    let ciphertext = &data[48..];
-    let expected = tag_of(&key, &nonce, ciphertext);
-    if expected.as_slice() != tag {
-        return Err(NetError::Identity(
-            "the share key does not authenticate this block".to_string(),
-        ));
-    }
-    Ok(xor_stream(&key, &nonce, ciphertext))
+    let cipher = XChaCha20Poly1305::new_from_slice(&key)
+        .map_err(|_| NetError::Identity("share key is not 32 bytes".to_string()))?;
+    let (nonce, sealed) = data.split_at(24);
+    cipher
+        .decrypt(XNonce::from_slice(nonce), sealed)
+        .map_err(|_| {
+            NetError::Identity("the share key does not authenticate this block".to_string())
+        })
 }
 
 /// The manifest sent over the wire: no local `path`, optional `key` for members, the block list

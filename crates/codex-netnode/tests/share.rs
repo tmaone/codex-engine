@@ -76,6 +76,7 @@ fn conflict_copies_carry_the_node_and_epoch() {
         visibility: "private".to_string(),
         members: vec!["node-a".to_string()],
         mirrors: vec![],
+        mirror: false,
         path: "/local/only/path".to_string(),
         files: BTreeMap::new(),
         epoch: 3,

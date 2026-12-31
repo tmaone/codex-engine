@@ -28,14 +28,16 @@ DOMAINS                                 what the system knows and does
   config     get set list defaults edit reset schema env theme fonts
              the configuration palette
   net        init invite join serve alias peer remotes caps grant audit config set get remove
-             reauth leave home sync status dispatch model share bundle job mount unmount
+             reauth leave sync status dispatch model mirror share bundle job mount unmount
              the network: nodes, peering, grants, shares, mounts
+  home       attach status detach
+             the network-resident home: workspace sets, the mount view, replicas
   daemon     install uninstall status run                   (advanced: codex help daemon)
              the background runtime: the daemon, its jobs, cron, sessions, journal
   trust      secret agents audit elevated
              who may act, and what happened
-  models     list enlist unlist bind unbind status tune why
-             the model domain: roster, enlistment, bindings, tuner
+  models     list enlist unlist bind unbind status tune why serve
+             the model domain: roster, enlistment, bindings, tuner, serving
 
 CONFIGURATION                           set here, or in the config / the environment
   CODEX_CLI_MODE    repl | tui | help   the default for a bare `codex` (config: cli.mode)

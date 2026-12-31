@@ -54,6 +54,7 @@ pub const OPS: &[&str] = &[
     "MODEL_INFER",
     "MODEL_EMBED",
     "MODEL_RERANK",
+    "STREAM",
     "SHARE_GET",
     "SHARE_PUT",
 ];
@@ -89,6 +90,7 @@ pub const IMPLEMENTED: &[&str] = &[
     "MODEL_INFER",
     "MODEL_EMBED",
     "MODEL_RERANK",
+    "STREAM",
     "SHARE_GET",
     "SHARE_PUT",
 ];
@@ -113,6 +115,11 @@ pub const E_EXEC: &str = "E_EXEC";
 pub const E_NO_JOB: &str = "E_NO_JOB";
 /// The job was cancelled.
 pub const E_CANCELLED: &str = "E_CANCELLED";
+/// A model-serving quota is spent: over `max_concurrent` in flight or over `max_requests` in the
+/// grant's window (§30.17, T188).
+pub const E_QUOTA: &str = "E_QUOTA";
+/// A model output does not satisfy the request's schema/grammar gate (§30.17, T188).
+pub const E_GRAMMAR: &str = "E_GRAMMAR";
 
 /// One protocol message: an op name and its DRISL fields.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -128,6 +135,15 @@ impl Message {
     pub fn new(op: &str) -> Self {
         Self {
             op: op.to_string(),
+            fields: Vec::new(),
+        }
+    }
+
+    /// The empty message: the sentinel a streaming reply returns once it has written its own
+    /// frames (`op == ""`), telling the connection loop the reply is already on the wire.
+    pub fn empty() -> Self {
+        Self {
+            op: String::new(),
             fields: Vec::new(),
         }
     }

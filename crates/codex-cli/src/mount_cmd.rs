@@ -73,6 +73,17 @@ fn probe_host(driver: &str) -> bool {
     }
 }
 
+/// The driver installed on **this** host, in preference order (`fskit` → `fuse-t` on macOS,
+/// `fuse3` on Linux), or `None` — the recorded capability gap.
+pub(crate) fn host_driver() -> Option<&'static str> {
+    driver_for(platform(), &probe_host)
+}
+
+/// The default mountpoint of a named view under `~/codex-mounts/<name>`.
+pub(crate) fn default_mountpoint(name: &str) -> String {
+    mount_root().join(name).to_string_lossy().to_string()
+}
+
 fn which(name: &str) -> Option<PathBuf> {
     let path = std::env::var_os("PATH")?;
     std::env::split_paths(&path)
@@ -95,7 +106,7 @@ pub(crate) struct MountPlan {
 }
 
 impl MountPlan {
-    fn to_json(&self) -> JsonValue {
+    pub(crate) fn to_json(&self) -> JsonValue {
         json!({
             "alias": self.alias,
             "node": self.node,
