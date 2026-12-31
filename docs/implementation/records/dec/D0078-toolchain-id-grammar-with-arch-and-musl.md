@@ -2,9 +2,9 @@
 id: "D78"
 type: "dec"
 title: "Toolchain id grammar with arch and musl: `platform[-arch][-distro]-pkgset[-ext[...]]`; doc"
-status: "open"
+status: "agreed"
 defined_in: "§E.1"
-status_cell: "pending"
+status_cell: "agreed (design round)"
 reason: "C51; measured: brew prefix, nix system, rustup triple"
 reversal: "If arch should be implicit, the lock can carry it — but the id stays explicit for cache safety"
 refs: []

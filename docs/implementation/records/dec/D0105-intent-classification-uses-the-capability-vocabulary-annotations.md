@@ -2,9 +2,9 @@
 id: "D105"
 type: "dec"
 title: "Intent classification uses the capability vocabulary; annotations from catalogue text with"
-status: "open"
+status: "agreed"
 defined_in: "§E.1"
-status_cell: "pending"
+status_cell: "agreed (design round)"
 reason: "C59c"
 reversal: "None foreseen"
 refs: []

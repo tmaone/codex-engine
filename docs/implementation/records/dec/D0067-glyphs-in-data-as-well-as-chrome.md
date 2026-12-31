@@ -2,9 +2,9 @@
 id: "D67"
 type: "dec"
 title: "Glyphs in data as well as chrome, from one grammar; one codepoint each, no emoji-presentat"
-status: "open"
+status: "agreed"
 defined_in: "§E.1"
-status_cell: "pending"
+status_cell: "agreed (design round)"
 reason: "C43"
 reversal: "If a terminal renders differently, `:glyphs test` picks the tier"
 refs: []

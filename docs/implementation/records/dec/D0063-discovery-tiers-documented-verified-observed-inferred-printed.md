@@ -2,9 +2,9 @@
 id: "D63"
 type: "dec"
 title: "Discovery tiers `documented` › `verified` › `observed` › `inferred`, printed on every entr"
-status: "open"
+status: "agreed"
 defined_in: "§E.1"
-status_cell: "pending"
+status_cell: "agreed (design round)"
 reason: "C47: \"some sort of discovery… smart and resourceful\""
 reversal: "If runtime observation is too sparse, the curated seed is the floor"
 refs: ["10.5"]

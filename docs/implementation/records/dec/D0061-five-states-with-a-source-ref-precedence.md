@@ -2,9 +2,9 @@
 id: "D61"
 type: "dec"
 title: "Five states with a source ref; precedence `system → user-login → user-shell → program → da"
-status: "open"
+status: "agreed"
 defined_in: "§E.1"
-status_cell: "pending"
+status_cell: "agreed (design round)"
 reason: "C44: \"inherits or amends, complements, alters, supersedes\""
 reversal: "None foreseen"
 refs: []

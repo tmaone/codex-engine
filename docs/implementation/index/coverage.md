@@ -16,9 +16,8 @@ D7, D22, D26, D42, D43, D44, D45, D46, D47, D52, D57, D61, D62, D65, D66, D67, D
 
 ## Status counts
 
-- dec / agreed: 231
+- dec / agreed: 328
 - dec / explained: 1
-- dec / open: 97
 - dec / reversed: 1
 - dec / superseded: 2
 - nfr / agreed: 93

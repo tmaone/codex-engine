@@ -2,9 +2,9 @@
 id: "D70"
 type: "dec"
 title: "Nouns are selectors answered by the graph before any command is composed; enumeration is s"
-status: "open"
+status: "agreed"
 defined_in: "§E.1"
-status_cell: "pending"
+status_cell: "agreed (design round)"
 reason: "C50b, C50g"
 reversal: "If enumeration is too slow for big trees, cap and ask"
 refs: []

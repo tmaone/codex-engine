@@ -2,9 +2,9 @@
 id: "D111"
 type: "dec"
 title: "Modes `dry-run`/`check`/`apply`, verbosity `silent`/`report`/`verbose`, `wait` return/stre"
-status: "open"
+status: "agreed"
 defined_in: "§E.1"
-status_cell: "pending"
+status_cell: "agreed (design round)"
 reason: "C61d"
 reversal: "None foreseen"
 refs: []

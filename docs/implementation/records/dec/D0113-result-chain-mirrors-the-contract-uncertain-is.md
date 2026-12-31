@@ -2,9 +2,9 @@
 id: "D113"
 type: "dec"
 title: "Result chain mirrors the contract; `uncertain` is its own state; evidence capped; error cl"
-status: "open"
+status: "agreed"
 defined_in: "§E.1"
-status_cell: "pending"
+status_cell: "agreed (design round)"
 reason: "C61c"
 reversal: "None foreseen"
 refs: ["K.2"]

@@ -2,9 +2,9 @@
 id: "D117"
 type: "dec"
 title: "`net` is a root domain with declared privilege and partial cells; public addr is opt-in an"
-status: "open"
+status: "agreed"
 defined_in: "§E.1"
-status_cell: "pending"
+status_cell: "agreed (design round)"
 reason: "C64"
 reversal: "None foreseen"
 refs: ["K.2", "M.3", "M.6"]

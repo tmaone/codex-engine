@@ -2,9 +2,9 @@
 id: "D106"
 type: "dec"
 title: "Popularity is a sourced, dated, ecosystem-normalised field; ranking weights 0.45/0.20/0.15"
-status: "open"
+status: "agreed"
 defined_in: "§E.1"
-status_cell: "pending"
+status_cell: "agreed (design round)"
 reason: "C59c"
 reversal: "Weights are tunable per capability class"
 refs: ["F"]

@@ -2,9 +2,9 @@
 id: "D58"
 type: "dec"
 title: "Theme curation: six families (nine variants) as defaults, `theme = terminal` derived from "
-status: "open"
+status: "agreed"
 defined_in: "§E.1"
-status_cell: "pending"
+status_cell: "agreed (design round)"
 reason: "C40: cover 60–70%, additions always possible"
 reversal: "If a measured survey shows a gap, swap a family; the importer set does not change"
 refs: ["21.18", "21.8"]

@@ -2,9 +2,9 @@
 id: "D37"
 type: "dec"
 title: "Inline value editing is schema-driven (type, enum, tags, docs above the value), staged as "
-status: "open"
+status: "agreed"
 defined_in: "§E.1"
-status_cell: "pending"
+status_cell: "agreed (design round)"
 reason: "C21: \"on the fly from the modal to the inline modification … backend available to the agent\""
 reversal: "If a value has no schema, the free-text editor is shown with a warning, never a guessed type"
 refs: ["21.9"]

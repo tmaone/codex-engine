@@ -2,9 +2,9 @@
 id: "D103"
 type: "dec"
 title: "One type record per MIME (`type.<mime>`), provenance per field, joins language/view/tools/"
-status: "open"
+status: "agreed"
 defined_in: "§E.1"
-status_cell: "pending"
+status_cell: "agreed (design round)"
 reason: "C58"
 reversal: "None foreseen"
 refs: []

@@ -2,9 +2,9 @@
 id: "D75"
 type: "dec"
 title: "Agent surface `intent.plan/run/verify/report`, bounded evidence, grants decide, MCP annota"
-status: "open"
+status: "agreed"
 defined_in: "§E.1"
-status_cell: "pending"
+status_cell: "agreed (design round)"
 reason: "C50e"
 reversal: "If agents need the full item list, paging only"
 refs: []

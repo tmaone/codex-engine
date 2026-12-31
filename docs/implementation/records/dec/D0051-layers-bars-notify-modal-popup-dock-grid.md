@@ -2,9 +2,9 @@
 id: "D51"
 type: "dec"
 title: "Layers `bars` › `notify` › `modal` › `popup` › `dock` › `grid`; scrim α 0.55 (modal), 0.35"
-status: "open"
+status: "agreed"
 defined_in: "§E.1"
-status_cell: "pending"
+status_cell: "agreed (design round)"
 reason: "C33, C34"
 reversal: "If a single alpha is wanted, 0.35 everywhere"
 refs: ["21.16"]

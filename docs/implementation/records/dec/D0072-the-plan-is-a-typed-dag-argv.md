@@ -2,9 +2,9 @@
 id: "D72"
 type: "dec"
 title: "The plan is a typed DAG; argv array; predicates; anchor + CAS revalidation; idempotency ke"
-status: "open"
+status: "agreed"
 defined_in: "§E.1"
-status_cell: "pending"
+status_cell: "agreed (design round)"
 reason: "C50d"
 reversal: "If a tool has no argv form, a declared `shell:true` step with engine escaping"
 refs: []

@@ -2,9 +2,9 @@
 id: "D33"
 type: "dec"
 title: "Default key map has no prefix key — `Alt+hjkl` focus by direction, `Tab` next pane in nati"
-status: "open"
+status: "agreed"
 defined_in: "§E.1"
-status_cell: "pending"
+status_cell: "agreed (design round)"
 reason: "C18: tmux's prefix is the barrier; a map must be learnable with no setup, and never eat a keystroke the program expects. The research (cli annex §A.2) says a no-prefix map alone is not deliverable everywhere"
 reversal: "If the probe is wrong often enough to annoy, make the preset the default and the Alt map the opt-in"
 refs: ["21.3"]

@@ -2,9 +2,9 @@
 id: "D79"
 type: "dec"
 title: "Baseline = the curated floor (the §7.7 modern-CLI catalogue); everything above is extensio"
-status: "open"
+status: "agreed"
 defined_in: "§E.1"
-status_cell: "pending"
+status_cell: "agreed (design round)"
 reason: "C51b"
 reversal: "If a tool moves baseline↔extension, that is a versioned decision"
 refs: []

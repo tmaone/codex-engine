@@ -2,9 +2,9 @@
 id: "D39"
 type: "dec"
 title: "Progress is the job model (§7.6 `jobs.*`) with a presentation layer: bar row, inspect shee"
-status: "open"
+status: "agreed"
 defined_in: "§E.1"
-status_cell: "pending"
+status_cell: "agreed (design round)"
 reason: "C22: progress for \"virtually anything\", including our own copies and scans"
 reversal: "None foreseen"
 refs: ["21.11"]

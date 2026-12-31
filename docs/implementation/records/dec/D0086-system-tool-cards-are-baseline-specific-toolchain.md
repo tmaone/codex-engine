@@ -2,9 +2,9 @@
 id: "D86"
 type: "dec"
 title: "System tool cards are baseline-specific; toolchain switches are events; the per-uid toolch"
-status: "open"
+status: "agreed"
 defined_in: "§E.1"
-status_cell: "pending"
+status_cell: "agreed (design round)"
 reason: "C51"
 reversal: "None foreseen"
 refs: []

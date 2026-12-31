@@ -2,9 +2,9 @@
 id: "D91"
 type: "dec"
 title: "Never shadow the package manager; self-update only for self-installed generations; `--prin"
-status: "open"
+status: "agreed"
 defined_in: "§E.1"
-status_cell: "pending"
+status_cell: "agreed (design round)"
 reason: "C53d"
 reversal: "None foreseen"
 refs: []

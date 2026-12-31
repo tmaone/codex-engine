@@ -2,9 +2,9 @@
 id: "D29"
 type: "dec"
 title: "Provider defaults are taken from the C15 survey: `fd`, `rg --json`, `eza`, `gdu -o`, `duf "
-status: "open"
+status: "agreed"
 defined_in: "§E.1"
-status_cell: "pending"
+status_cell: "agreed (design round)"
 reason: "Survey: schema-native tools are the only ones safe to wrap as facts; but display-only tools are the ones users love, and round 2 rejected demoting them (§21)"
 reversal: "If a tool adopted as a default loses its schema mode, or a better schema-native alternative appears"
 refs: ["7.7", "G.1"]

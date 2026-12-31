@@ -2,9 +2,9 @@
 id: "D101"
 type: "dec"
 title: "Seeds embedded at build (types, schema, our rules), refreshed from the local OS at runtime"
-status: "open"
+status: "agreed"
 defined_in: "§E.1"
-status_cell: "pending"
+status_cell: "agreed (design round)"
 reason: "C58"
 reversal: "If a host lacks them, the seed + mime-db still types by extension"
 refs: []

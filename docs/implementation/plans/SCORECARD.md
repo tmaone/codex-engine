@@ -112,9 +112,11 @@ closed pointing at it (`decides: "closed — D270 (owner answer)"`), and the spe
 in the same change. Where no answer has come, the shipped default stands and can be flipped later
 without rework.
 
-The 97 `open` D records are design-round decisions never flipped to `agreed`; most are already
-implemented (e.g. D13 "1-bit + int8 rescore" is what T143 built). Record-keeping lag, not a
-blocker.
+**The 97 `open` D records (D9–D117, the design round) were dispositioned on 2026-12-31** — the
+design record the spec v3.14 consolidation was built from: flipped to `status: agreed`
+(`status_cell: "agreed (design round)"`), no content changed. Where a later decision changed a
+detail the later record governs (D21's `codexd` name → T176's `dev.codex.engine.daemon`). The
+ledger now reads 328 agreed, 0 open, 2 superseded, 1 reversed, 1 explained.
 
 Disposition rule (the convergence pass): (a) default confirmed → close with a D; (b) owner answer
 needed → the question sheet `Q-TRIAGE.md` (all 106 open Qs, one recommendation each, in

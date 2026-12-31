@@ -2,9 +2,9 @@
 id: "D88"
 type: "dec"
 title: "Config changes are messages; restarts are for binary updates only; supervision: KeepAlive."
-status: "open"
+status: "agreed"
 defined_in: "§E.1"
-status_cell: "pending"
+status_cell: "agreed (design round)"
 reason: "C53b"
 reversal: "If reload of a file is needed, watch it; notify-reload exists where wanted"
 refs: ["M.5"]
