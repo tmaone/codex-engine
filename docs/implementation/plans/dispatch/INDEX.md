@@ -243,3 +243,42 @@ ubuntu-only items hidden by cache — `codex-secrets` macOS-only `Command` impor
 (`35868d9`), `dev.baseline` empty on Linux (`std::env::consts::OS` matched no arm; now reads
 `/etc/os-release`, `a192793`), and `mount --plan --json` emitting `candidates` only in the
 no-driver shape (uniform now, `a192793`). Run 52904858627: macOS = ubuntu = docs = success.
+
+## CLI & help restructure — owner-accepted (2026-12-31)
+
+Owner design round (same day as the overnight queue closed): root = domains, no shortcuts.
+
+**Owner decisions (agreed):**
+- **Surfaces** first, each with a short: `i` tui · `e` eval · `s` script · `j` session · `m` mcp.
+  Bare `codex` on a TTY loads the **eval REPL** (not the workspace); `codex tui`/`i` loads the
+  workspace explicitly. Default overridable: config `cli.mode` (`repl|tui|help`), env
+  `CODEX_CLI_MODE` (palette convention); non-TTY bare `codex` prints root help, exit 0.
+- **Script mode first-class**: `codex path/to/file.codex [args…]`, `codex path/to/file [args…]`
+  (extensionless; shebang stripped, or with no shebang fed into the eval loop), `codex script`/
+  `s <file>`, `codex e -f <file>`, `codex run` kept as alias; `#!/usr/bin/env codex` works.
+- **Domains** (7, pure domain — no root shortcut verbs; old names kept as hidden aliases):
+  `graph` (get tree set rollback **plan** type fn context recall index cd pushd popd import;
+  hidden tooling `seed switches embed`) · `act` (flattened: plan run verify report undo list slot
+  contract — was `intent`/`slot`/`contract`) · `machine` (children **packages tools devenv
+  containers providers**, was pkg/toolchain/dev/container/provider; graph addresses unchanged) ·
+  `config` (palette + env/theme/fonts) · `net` (all verbs + mount/unmount/dispatch) · `daemon`
+  (PRIMARY install uninstall status run; ADVANCED start stop restart upgrade unit load unload
+  check segment sessions journal; SCHEDULES job/cron) · `trust` (secret agents audit elevated).
+- **Help**: root Option A (name + verb column, tagline under; CONFIGURATION block at the end);
+  `codex help` standard · `codex help <domain>` · `codex help all` (expanded: tooling + advanced);
+  leaf `--help` keeps clap + `Reference:` footer; descriptions one sentence, no §/milestone refs.
+- **Colour**: accented site `--accent` `#e8b16a` for names, near-white `#e9eef4` bold for
+  commands, gray `#8b97a5` for captions/taglines/notes; NO_COLOR + non-TTY plain.
+- **CONFIGURATION** block per page: shared flags/config keys/env that apply there, once.
+- **Daemon unit naming**: launchd `dev.codex.engine.daemon` (LaunchAgent user / LaunchDaemon
+  system — same label), systemd `codex-daemon.service`, OpenRC `codex-daemon`. System scope runs
+  the daemon **as the installing user** (`UserName`/`GroupName` in the plist, `User=` in the
+  unit) — no root:wheel artifacts in the user's home; elevation only for writing the unit and
+  bootstrap; `daemon.mode = user|system` (`CODEX_DAEMON_MODE`).
+
+| seq | order | task | status |
+|---|---|---|---|
+| 0 | [ORD-170](ORD-170-T174-cli-surfaces-eval-script.md) | T174 — the surfaces: `eval` + REPL, `script`, path-as-command, the default mode, the shorts | **dispatched → development** |
+| 1 | [ORD-171](ORD-171-T175-cli-domains-help.md) | T175 — the domains + the help: 7 domains, registry, renderer, descriptions, colour, CONFIGURATION | queued |
+| 2 | [ORD-172](ORD-172-T176-daemon-domain-unit-naming.md) | T176 — the daemon domain: unit naming, the simple four, `--system` with the installing user, `daemon.mode` | queued |
+
