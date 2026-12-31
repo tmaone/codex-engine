@@ -1037,12 +1037,14 @@ dependencies = [
  "blake3",
  "codex-formats",
  "codex-lang",
+ "codex-models",
  "codex-proto",
  "codex-redact",
  "nucleo-matcher",
  "serde",
  "serde_json",
  "tantivy",
+ "tempfile",
 ]
 
 [[package]]

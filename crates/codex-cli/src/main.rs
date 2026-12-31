@@ -404,6 +404,16 @@ fn main() -> ExitCode {
         Command::Index { command } => match command {
             IndexCommand::Rebuild { json } => index_cmd::run_rebuild(json),
             IndexCommand::Status { json } => index_cmd::run_status(json),
+            IndexCommand::SemanticBuild {
+                units,
+                json,
+                tiny,
+                limit,
+            } => index_cmd::run_semantic_build(&units, json, tiny, limit),
+            IndexCommand::SemanticStatus { json, tiny } => {
+                index_cmd::run_semantic_status(json, tiny)
+            }
+            IndexCommand::SemanticRollback { json } => index_cmd::run_semantic_rollback(json),
         },
         Command::Switches { command } => match command {
             SwitchesCommand::Derive { limit, json } => index_cmd::run_switches_derive(limit, json),

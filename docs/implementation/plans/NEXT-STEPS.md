@@ -284,3 +284,11 @@ M5 **closed** (2026-12-30): `tests/M5-EXIT.md`; carried item: zsh/bash adapters 
   elevation only for the unit write and the system manager call); `daemon.mode` user|system.
   Exit `tests/DAEMON-DOMAIN-EXIT.md`; record D310; spec §18.2 rewritten.
 
+## T143 the semantic index sidecar (2026-12-31)
+
+- `codex_index::semantic`: vectors.bin (48 sign bytes + 384 int8 per unit) + vectors.meta.json
+  under `semantic/<contract_hash>`; Hamming → int8 rescore; E_INDEX_VERSION gate; shadow flip via
+  `refs/semantic` + rollback; `codex graph index semantic-build|semantic-status|semantic-rollback`.
+  Exit `tests/M3-T143-EXIT.md`; record D311; M3-T143-RESULTS.md. Next: T144 (RRF/hybrid router),
+  T145 (rebuild over the full corpus + eval/latency gates).
+

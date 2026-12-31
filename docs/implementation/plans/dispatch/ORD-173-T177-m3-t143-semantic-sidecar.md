@@ -68,4 +68,40 @@ Executor: **development** session (sequential, `main`); persona per `AGENTS.md`.
 
 ## ACK
 
+ACK — ORD-173 (T143) taken: `codex_index::semantic` (format, scan, namespace, gate, build, units)
+under `crates/codex-index/**`, `codex-cli` `index_cmd.rs`/`cli.rs`/`main.rs` + registry entries,
+new `crates/codex-cli/tests/m3_t143.rs`, `crates/codex-index/tests/semantic.rs`,
+`plans/M3-T143-RESULTS.md`, record D311, `tests/M3-T143-EXIT.md`, NEXT-STEPS.
+
 ## RESULT
+
+Delivered on `main`; `tests/M3-T143-EXIT.md`; `docs/implementation/plans/M3-T143-RESULTS.md`;
+record D311; NEXT-STEPS entry added.
+
+- `crates/codex-index/src/semantic/{mod.rs,format.rs,scan.rs,namespace.rs,gate.rs,build.rs,units.rs}`:
+  `vectors.bin` (20-byte header `CDXSEM01`, format 1, dims, count; per unit 48 sign bytes + 384
+  int8 bytes = 432) + `vectors.meta.json` under `<index>/semantic/<contract_hash>/`; Hamming top-N
+  (`N = min(8·k, 1024, count)`) on the sign sidecar rescored by int8 dot product, `brute_force`
+  reference; `E_INDEX_VERSION` gate (contract hash, index `schema_version`, `format_version`,
+  consistency, missing vectors) naming both ids and `codex graph index semantic-build`;
+  `semantic_query` answering `Degraded{reason}` for an absent embedder; blue-green
+  `.shadow-<hash>` → self-check on an 8-unit slice → `refs/semantic` flip (old `<hash>` moved to
+  `<hash>@<epoch>`, N-1 kept) + `refs/semantic.prev` rollback; streaming build in contract batches.
+- Units: `CODEX_SEMANTIC_UNITS_DIR` (default `data/`); cards C0 (`name — first sentence of
+  synopsis`), programs (`programs.jsonl` fields), `all` both; sorted/deduped/`--limit`.
+- CLI: `codex graph index semantic-build [--units cards|programs|all] [--json] [--tiny] [--limit N]`,
+  `semantic-status [--json] [--tiny]`, `semantic-rollback [--json]`; registry entries added under
+  `graph index` (SEMANTIC caption); `codex graph embed` untouched.
+- Tests: `crates/codex-index/tests/semantic.rs` (8) — 1000-unit build byte-identical twice,
+  contract namespace change, scan vs brute force with N bound, gate refusals, shadow flip +
+  rollback, degraded runtime, units loader, header round trip; `crates/codex-cli/tests/m3_t143.rs`
+  (5) — JSON objects, unit selection/limit, CLI rollback, degraded build with lexical intact,
+  real `OrtEmbedder` build (ran: 5 cards, bge-small-en-v1.5, 3731 ms incl. cold load).
+- Measured (this host, debug binary, real cards + bge-small-en-v1.5): 40 units 3097 ms; 160 units
+  4610 ms → warm ≈ 13 ms/unit — `M3-T143-RESULTS.md`.
+- `cargo fmt --all -- --check` clean; `cargo clippy --workspace --all-targets -- -D warnings`
+  clean; `cargo test --workspace --no-fail-fast` **1199 passed, 0 failed**.
+- Gaps recorded: programs units lack a synopsis (record fields used); vectors.bin read whole (mmap
+  + RSS budget is T145); §25.4's `vec/…` sketch not amended (D311 records the as-built layout).
+- Commit on `main`; push blocked by the approval guard.
+

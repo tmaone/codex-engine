@@ -2029,6 +2029,36 @@ pub(crate) enum IndexCommand {
         #[arg(long)]
         json: bool,
     },
+    /// Build the dense semantic sidecar (vectors.bin + vectors.meta.json) under a contract namespace
+    SemanticBuild {
+        /// The unit corpus: cards, programs or all
+        #[arg(long, default_value = "all")]
+        units: String,
+        /// Print one JSON object instead of the summary
+        #[arg(long)]
+        json: bool,
+        /// Use the hermetic hash embedder (TinyEmbedder) instead of the ONNX model
+        #[arg(long)]
+        tiny: bool,
+        /// Encode at most N units (after the canonical sort)
+        #[arg(long)]
+        limit: Option<usize>,
+    },
+    /// Show the active semantic namespace: contract, counts, gate status, previous
+    SemanticStatus {
+        /// Print the status as JSON instead of text
+        #[arg(long)]
+        json: bool,
+        /// Compare the contract with the hermetic hash embedder instead of the ONNX model
+        #[arg(long)]
+        tiny: bool,
+    },
+    /// Point refs/semantic back at the previous semantic namespace (N-1 is kept)
+    SemanticRollback {
+        /// Print the outcome as JSON instead of text
+        #[arg(long)]
+        json: bool,
+    },
 }
 
 /// Subcommands of `codex fn`.

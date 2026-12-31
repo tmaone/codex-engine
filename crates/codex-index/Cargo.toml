@@ -20,9 +20,13 @@ workspace = true
 blake3 = "1"
 codex-formats = { version = "0.0.1", path = "../codex-formats" }
 codex-lang = { version = "0.0.1", path = "../codex-lang" }
+codex-models = { version = "0.0.1", path = "../codex-models" }
 codex-proto = { version = "0.0.1", path = "../codex-proto" }
 codex-redact = { version = "0.0.1", path = "../codex-redact" }
 nucleo-matcher = "0.3.1"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 tantivy = "0.27"
+
+[dev-dependencies]
+tempfile = "3"

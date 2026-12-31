@@ -18,7 +18,9 @@
 //! - [`recall`] / [`RecallOptions`] / [`RecallResult`] / [`card_for_path`] — the T123 recall
 //!   router (literal path, fuzzy, lexical; merge; file collapse; hints) and `codex recall`.
 //!
-//! The semantic tier, vectors, RRF and reranking are M3; the evaluation set is T124. Every index
+//! The semantic tier's dense sidecar lives in [`semantic`] (T143: vectors.bin 1-bit sign sidecar +
+//! int8 codes, namespaced by contract hash, the `E_INDEX_VERSION` gate, blue-green flip/rollback);
+//! RRF fusion and the reranker are T144/T145; the evaluation set is T124. Every index
 //! chunk passes through the `codex-redact` `SecretScrubber` before tokenisation (P8;
 //! T122/T124).
 
@@ -36,6 +38,7 @@ pub mod node;
 pub mod query;
 pub mod recall;
 pub mod schema;
+pub mod semantic;
 pub mod simple;
 mod value_util;
 

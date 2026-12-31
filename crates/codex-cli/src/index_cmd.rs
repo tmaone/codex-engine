@@ -12,11 +12,15 @@ use std::fs;
 use std::io::Write;
 use std::path::{Path, PathBuf};
 
+use codex_index::semantic::{
+    UnitKind, build_semantic, load_units, open_active, previous_name, rollback, units_root,
+};
 use codex_index::{
     BinSource, ConfigFileSource, EnvSource, FnSource, IndexLayout, IndexNode, NodeSource,
     SourceDiagnostic, build_index,
 };
 use codex_lang::config_home_from_env;
+use codex_models::{ModelRuntime, OrtEmbedder, TinyEmbedder};
 use codex_proto::{CodexError, ErrorCode, ErrorPayload};
 
 /// Maximum number of fish config files (config.fish + conf.d files) collected.
@@ -106,6 +110,233 @@ pub(crate) fn run_status(json: bool) -> Result<String, CodexError> {
         meta.counts.secret_nodes,
         meta.counts.domains,
         dict_len
+    ))
+}
+
+/// The runtime for a semantic command: the hermetic hash embedder with `--tiny`, else the ONNX
+/// embedder resolved from the model directory (a missing or unverified file is a recorded
+/// degradation, never an error).
+fn semantic_runtime(tiny: bool) -> Box<dyn ModelRuntime> {
+    if tiny {
+        Box::new(TinyEmbedder::new())
+    } else {
+        Box::new(OrtEmbedder::from_env())
+    }
+}
+
+/// Run `codex graph index semantic-build [--units cards|programs|all] [--json] [--tiny] [--limit N]`
+/// (T143; M3-DoR D3, D5). A degraded embedder prints the recorded reason and builds nothing.
+pub(crate) fn run_semantic_build(
+    units: &str,
+    json: bool,
+    tiny: bool,
+    limit: Option<usize>,
+) -> Result<String, CodexError> {
+    let kind = UnitKind::parse(units).ok_or_else(|| {
+        CodexError::Coded(ErrorPayload::new(
+            ErrorCode::Validation,
+            format!("--units must be cards, programs or all (got `{units}`)"),
+        ))
+    })?;
+    let layout = IndexLayout::require_from_env()?;
+    let root = units_root();
+    let loaded = load_units(&root, kind, limit)?;
+    let runtime = semantic_runtime(tiny);
+    let stats = build_semantic(&layout, &loaded, kind.as_str(), runtime.as_ref())?;
+    if json {
+        let mut out = serde_json::to_string(&stats).map_err(|error| {
+            CodexError::Coded(ErrorPayload::new(
+                ErrorCode::Validation,
+                format!("cannot serialise the semantic build stats: {error}"),
+            ))
+        })?;
+        out.push('\n');
+        return Ok(out);
+    }
+    let mut out = String::new();
+    if let Some(reason) = &stats.degraded {
+        out.push_str(&format!(
+            "degraded: semantic off — {reason}\nnothing built (the lexical index and the active namespace are untouched)\n"
+        ));
+        return Ok(out);
+    }
+    out.push_str(&format!(
+        "units: {} ({}) · {:.3} ms/unit · {} ms total\n",
+        stats.units, stats.unit_kind, stats.ms_per_unit, stats.total_ms
+    ));
+    out.push_str(&format!(
+        "namespace: {} · contract: {}\n",
+        stats.namespace, stats.contract_hash
+    ));
+    out.push_str(&format!(
+        "eval: self-recall@1 {} · previous: {} · vectors {} bytes\n",
+        stats.eval_self_recall_at_1,
+        stats.previous.as_deref().unwrap_or("none"),
+        stats.bytes
+    ));
+    out.push_str(&format!(
+        "→ {}\n",
+        codex_index::semantic::namespace_dir(&layout, &stats.namespace).display()
+    ));
+    Ok(out)
+}
+
+/// Run `codex graph index semantic-status [--json] [--tiny]` (T143): the active namespace, its
+/// descriptor, the previous one and whether the gate would pass for the current embedder.
+pub(crate) fn run_semantic_status(json: bool, tiny: bool) -> Result<String, CodexError> {
+    let layout = IndexLayout::require_from_env()?;
+    let active = open_active(&layout)?;
+    let previous = previous_name(&layout);
+    let runtime = semantic_runtime(tiny);
+    let degrade = runtime.degradation().map(|degrade| degrade.reason);
+    let query_hash = if degrade.is_none() {
+        Some(runtime.contract_hash())
+    } else {
+        None
+    };
+    let payload = match &active {
+        None => serde_json::json!({
+            "status": "none",
+            "active": null,
+            "previous": previous,
+            "namespace": null,
+            "contract_hash": null,
+            "count": 0,
+            "query_contract_hash": query_hash,
+            "contract_matches": null,
+            "schema_matches": null,
+            "degraded": degrade,
+        }),
+        Some(namespace) => {
+            let meta = &namespace.meta;
+            let vectors = namespace.dir.join(codex_index::semantic::VECTORS_FILE_NAME);
+            let bytes = fs::metadata(&vectors).map(|entry| entry.len()).unwrap_or(0);
+            serde_json::json!({
+                "status": "ready",
+                "active": namespace.name,
+                "namespace": namespace.name,
+                "path": namespace.dir.display().to_string(),
+                "previous": previous,
+                "contract_hash": meta.contract_hash,
+                "contract": meta.contract,
+                "schema_version": meta.schema_version,
+                "format_version": meta.format_version,
+                "unit_kind": meta.unit_kind,
+                "count": meta.count,
+                "channel_dims": {
+                    "dims": meta.dims,
+                    "sign_bytes": meta.sign_bytes,
+                    "int8_bytes": meta.int8_bytes,
+                },
+                "epoch": meta.epoch,
+                "built_at": meta.built_at,
+                "build_ms": meta.build_ms,
+                "ms_per_unit": meta.ms_per_unit,
+                "source_digest": meta.source_digest,
+                "eval_self_recall_at_1": meta.eval_self_recall_at_1,
+                "bytes": bytes,
+                "query_contract_hash": query_hash,
+                "contract_matches": query_hash.as_deref().map(|hash| hash == meta.contract_hash),
+                "schema_matches": meta.schema_version == codex_index::SCHEMA_VERSION,
+                "degraded": degrade,
+            })
+        }
+    };
+    if json {
+        let mut out = serde_json::to_string(&payload).map_err(|error| {
+            CodexError::Coded(ErrorPayload::new(
+                ErrorCode::Validation,
+                format!("cannot serialise the semantic status: {error}"),
+            ))
+        })?;
+        out.push('\n');
+        return Ok(out);
+    }
+    let mut out = String::new();
+    match &active {
+        None => {
+            out.push_str("semantic: none (no active namespace)\n");
+            out.push_str("build: codex graph index semantic-build\n");
+        }
+        Some(namespace) => {
+            let meta = &namespace.meta;
+            out.push_str(&format!(
+                "namespace: {} · contract: {}\n",
+                namespace.name, meta.contract_hash
+            ));
+            out.push_str(&format!(
+                "units: {} ({}) · dims {} · sign {} B + int8 {} B · schema_version {} · format {}\n",
+                meta.count,
+                meta.unit_kind,
+                meta.dims,
+                meta.sign_bytes,
+                meta.int8_bytes,
+                meta.schema_version,
+                meta.format_version
+            ));
+            out.push_str(&format!(
+                "built_at: {} · epoch {} · {} ms ({:.3} ms/unit) · self-recall@1 {}\n",
+                meta.built_at,
+                meta.epoch,
+                meta.build_ms,
+                meta.ms_per_unit,
+                meta.eval_self_recall_at_1
+            ));
+            out.push_str(&format!("source_digest: {}\n", meta.source_digest));
+            out.push_str(&format!(
+                "previous: {}\n",
+                previous.as_deref().unwrap_or("none")
+            ));
+            match &query_hash {
+                Some(hash)
+                    if hash == &meta.contract_hash
+                        && meta.schema_version == codex_index::SCHEMA_VERSION =>
+                {
+                    out.push_str("gate: ready (contract and schema match this embedder)\n");
+                }
+                Some(hash) => {
+                    out.push_str(&format!(
+                        "gate: mismatch — query contract {hash} vs namespace {} (schema {} vs {}) → rebuild with codex graph index semantic-build\n",
+                        meta.contract_hash, meta.schema_version, codex_index::SCHEMA_VERSION
+                    ));
+                }
+                None => {
+                    out.push_str(&format!(
+                        "gate: embedder degraded — {}\n",
+                        degrade.as_deref().unwrap_or("unavailable")
+                    ));
+                }
+            }
+        }
+    }
+    Ok(out)
+}
+
+/// Run `codex graph index semantic-rollback [--json]` (T143): swap `refs/semantic` back to the
+/// previous namespace.
+pub(crate) fn run_semantic_rollback(json: bool) -> Result<String, CodexError> {
+    let layout = IndexLayout::require_from_env()?;
+    let outcome = rollback(&layout)?;
+    if json {
+        let payload = serde_json::json!({
+            "from": outcome.from,
+            "to": outcome.to,
+            "path": outcome.path.display().to_string(),
+        });
+        let mut out = serde_json::to_string(&payload).map_err(|error| {
+            CodexError::Coded(ErrorPayload::new(
+                ErrorCode::Validation,
+                format!("cannot serialise the semantic rollback outcome: {error}"),
+            ))
+        })?;
+        out.push('\n');
+        return Ok(out);
+    }
+    Ok(format!(
+        "semantic namespace rolled back: {} → {}\nactive: {} (refs/semantic)\n",
+        outcome.from,
+        outcome.to,
+        outcome.path.display()
     ))
 }
 
