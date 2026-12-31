@@ -105,6 +105,12 @@ const SECTIONS: &[SectionSpec] = &[
         table: true,
         keys: &[
             KeySpec {
+                key: "mode",
+                ty: Ty::Enum(&["user", "system"]),
+                default: "\"user\"",
+                desc: "which service scope `codex daemon` targets (user or system)",
+            },
+            KeySpec {
                 key: "autostart",
                 ty: Ty::Bool,
                 default: "false",

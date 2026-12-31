@@ -1,6 +1,7 @@
 //! T137 service CLI tests (manager-free): shipped launchd/systemd/OpenRC templates, XML
 //! well-formedness of the plist, `--print` plans for every verb and both managers, the
-//! install --print no-write rule, status shape, upgrade T139 error, --system refusal, the
+//! install --print no-write rule, status shape, upgrade T139 error, the system scope (unit as
+//! the installing user, elevated steps, daemon.mode precedence), the
 //! live gate, and parsed manager status samples through fake `launchctl`/`systemctl` scripts.
 
 use std::fs;
@@ -89,11 +90,11 @@ impl Fixture {
 
     fn launchd_path(&self) -> PathBuf {
         self.home
-            .join("Library/LaunchAgents/dev.codex.engine.agent.plist")
+            .join("Library/LaunchAgents/dev.codex.engine.daemon.plist")
     }
 
     fn systemd_path(&self) -> PathBuf {
-        self.config.join("systemd/user/codex.service")
+        self.config.join("systemd/user/codex-daemon.service")
     }
 }
 
@@ -196,12 +197,12 @@ fn unit_launchd_is_a_well_formed_plist_with_required_keys() {
     ]));
     let value = json_of(&out);
     assert_eq!(value["manager"], "launchd");
-    assert_eq!(value["unit"], "dev.codex.engine.agent");
+    assert_eq!(value["unit"], "dev.codex.engine.daemon");
     assert_eq!(value["path"], fixture.launchd_path().display().to_string());
     let content = value["content"].as_str().expect("content");
     assert_eq!(value["template"].as_str(), Some(content));
     assert!(content.contains("<key>Label</key>"));
-    assert!(content.contains("<string>dev.codex.engine.agent</string>"));
+    assert!(content.contains("<string>dev.codex.engine.daemon</string>"));
     assert!(content.contains("<key>ProgramArguments</key>"));
     assert!(content.contains("<string>daemon</string>"));
     assert!(content.contains("<string>run</string>"));
@@ -283,7 +284,7 @@ fn unit_systemd_and_openrc_templates_have_required_keys() {
         "--json",
     ])));
     assert_eq!(value["manager"], "systemd");
-    assert_eq!(value["unit"], "codex.service");
+    assert_eq!(value["unit"], "codex-daemon.service");
     assert_eq!(value["path"], fixture.systemd_path().display().to_string());
     let content = value["content"].as_str().expect("content");
     assert!(content.contains("[Unit]"));
@@ -309,12 +310,12 @@ fn unit_systemd_and_openrc_templates_have_required_keys() {
     ]));
     let openrc = json_of(&openrc);
     assert_eq!(openrc["manager"], "openrc");
-    assert_eq!(openrc["path"], "/etc/init.d/codex");
+    assert_eq!(openrc["path"], "/etc/init.d/codex-daemon");
     let script = openrc["content"].as_str().expect("openrc script");
     assert!(script.contains("#!/sbin/openrc-run"));
     assert!(script.contains("command_args=\"daemon run\""));
     assert!(script.contains("export CODEX_SOCKET="));
-    assert_eq!(openrc["conf_d_path"], "/etc/conf.d/codex");
+    assert_eq!(openrc["conf_d_path"], "/etc/conf.d/codex-daemon");
     assert!(openrc["conf_d_content"].as_str().is_some());
 }
 
@@ -388,7 +389,7 @@ fn systemd_plans_are_exact_and_ordered() {
         commands(&install),
         vec![
             "systemctl --user daemon-reload".to_string(),
-            "systemctl --user enable --now codex".to_string()
+            "systemctl --user enable --now codex-daemon.service".to_string()
         ]
     );
     assert_eq!(steps(&install)[0]["action"], "write");
@@ -402,7 +403,7 @@ fn systemd_plans_are_exact_and_ordered() {
         load_cmds,
         vec![
             "systemctl --user daemon-reload".to_string(),
-            "systemctl --user enable codex".to_string()
+            "systemctl --user enable codex-daemon.service".to_string()
         ]
     );
     assert!(steps(&load).iter().any(|step| step["action"] == "write"));
@@ -411,7 +412,7 @@ fn systemd_plans_are_exact_and_ordered() {
     assert_eq!(
         commands(&unload),
         vec![
-            "systemctl --user disable codex".to_string(),
+            "systemctl --user disable codex-daemon.service".to_string(),
             "systemctl --user daemon-reload".to_string()
         ]
     );
@@ -419,36 +420,36 @@ fn systemd_plans_are_exact_and_ordered() {
     let start = plan(&fixture, "start", "systemd");
     assert_eq!(
         commands(&start),
-        vec!["systemctl --user start codex".to_string()]
+        vec!["systemctl --user start codex-daemon.service".to_string()]
     );
     let stop = plan(&fixture, "stop", "systemd");
     assert_eq!(
         commands(&stop),
-        vec!["systemctl --user stop codex".to_string()]
+        vec!["systemctl --user stop codex-daemon.service".to_string()]
     );
     let restart = plan(&fixture, "restart", "systemd");
     assert_eq!(
         commands(&restart),
-        vec!["systemctl --user restart codex".to_string()]
+        vec!["systemctl --user restart codex-daemon.service".to_string()]
     );
 
     let status = plan(&fixture, "status", "systemd");
     assert!(
         commands(&status)
             .iter()
-            .any(|c| c == "systemctl --user status codex")
+            .any(|c| c == "systemctl --user status codex-daemon.service")
     );
     let show = commands(&status)
         .into_iter()
         .find(|c| c.starts_with("systemctl --user show -p "))
         .expect("systemd show command");
     assert!(show.contains("MainPID"));
-    assert!(show.ends_with(" codex"));
+    assert!(show.ends_with(" codex-daemon.service"));
 
     let uninstall = plan(&fixture, "uninstall", "systemd");
     assert_eq!(
         commands(&uninstall),
-        vec!["systemctl --user disable --now codex".to_string()]
+        vec!["systemctl --user disable --now codex-daemon.service".to_string()]
     );
     assert!(
         steps(&uninstall)
@@ -511,7 +512,7 @@ fn status_shape_without_unit_and_managers() {
 }
 
 #[test]
-fn upgrade_print_is_planned_and_system_scope_refuses() {
+fn upgrade_print_is_planned() {
     let fixture = Fixture::new();
     let upgrade = expect_ok(fixture.codex(&["service", "upgrade", "--print"]));
     assert!(upgrade.contains("upgrade plan"), "{upgrade}");
@@ -519,55 +520,225 @@ fn upgrade_print_is_planned_and_system_scope_refuses() {
     assert!(upgrade.contains("daemon run --adopt"), "{upgrade}");
     assert!(!fixture.state.join("upgrade.json").exists());
     assert!(!fixture.state.join("handoff.json").exists());
+}
 
-    let launchd_system = expect_fail(fixture.codex(&[
-        "service",
+#[test]
+fn system_scope_plans_mark_the_launchd_elevated_steps_and_name_the_unit() {
+    let fixture = Fixture::new();
+    let out = expect_ok(fixture.codex(&[
+        "daemon",
         "install",
         "--system",
         "--print",
         "--manager",
         "launchd",
     ]));
+    // the plan carries the new label and path, in the system scope, printing only
     assert!(
-        launchd_system.contains("E_GRANT_DENIED"),
-        "{launchd_system}"
+        out.contains("install (launchd, system, --print; nothing executed)"),
+        "{out}"
     );
     assert!(
-        launchd_system.contains("/Library/LaunchDaemons/dev.codex.engine.agent.plist"),
-        "{launchd_system}"
+        out.contains("unit: /Library/LaunchDaemons/dev.codex.engine.daemon.plist"),
+        "{out}"
     );
+    // exactly the two elevated steps: the plist write and `launchctl bootstrap system`
+    let elevated: Vec<&str> = out
+        .lines()
+        .filter(|line| line.contains("elevated"))
+        .collect();
+    assert_eq!(elevated.len(), 2, "{out}");
+    assert!(
+        elevated[0]
+            .contains("elevated write  /Library/LaunchDaemons/dev.codex.engine.daemon.plist"),
+        "{out}"
+    );
+    assert!(
+        elevated[1].contains("elevated run    launchctl bootstrap system /Library/LaunchDaemons/dev.codex.engine.daemon.plist"),
+        "{out}"
+    );
+    // nothing else is elevated; the user's home is untouched
+    for line in out
+        .lines()
+        .filter(|line| line.contains("  run ") || line.contains("  write "))
+    {
+        assert!(
+            line.contains("elevated"),
+            "un-elevated step in the system plan: {line}"
+        );
+    }
     assert!(!fixture.home.join("Library").exists());
+    // no old unit names anywhere in the plan
+    for old in ["dev.codex.engine.agent", "codex.service"] {
+        assert!(!out.contains(old), "{old} in {out}");
+    }
+}
 
-    let systemd_system = expect_fail(fixture.codex(&[
-        "service",
-        "install",
-        "--system",
+#[test]
+fn system_scope_plist_and_systemd_unit_run_as_the_installing_user() {
+    let fixture = Fixture::new();
+    // the installing user is this test process's user (or SUDO_USER when set)
+    let user = std::env::var("SUDO_USER")
+        .ok()
+        .filter(|value| !value.is_empty() && value != "root")
+        .or_else(|| std::env::var("USER").ok())
+        .expect("a user name to test with");
+    assert_ne!(user, "root");
+
+    // launchd: the LaunchDaemon template (unit --print --system) carries UserName/GroupName
+    let plist = expect_ok(fixture.codex(&[
+        "daemon",
+        "unit",
         "--print",
+        "--system",
+        "--manager",
+        "launchd",
+    ]));
+    assert!(plist.contains("<key>Label</key>"), "{plist}");
+    assert!(
+        plist.contains("<string>dev.codex.engine.daemon</string>"),
+        "{plist}"
+    );
+    assert!(plist.contains("<key>UserName</key>"), "{plist}");
+    assert!(
+        plist.contains(&format!("<string>{user}</string>")),
+        "{plist}"
+    );
+    assert!(plist.contains("<key>GroupName</key>"), "{plist}");
+    assert!(plist.contains("<key>RunAtLoad</key>"), "{plist}");
+    assert!(plist.contains("<key>KeepAlive</key>"), "{plist}");
+    assert!(plist.contains("<key>EnvironmentVariables</key>"), "{plist}");
+    assert!(plist.contains("<key>CODEX_STATE_DIR</key>"), "{plist}");
+    assert!(plist.contains("<key>CODEX_SOCKET</key>"), "{plist}");
+    // it runs as that user, not root
+    let between = plist
+        .split("<key>UserName</key>")
+        .nth(1)
+        .expect("UserName block");
+    let name = between
+        .split("<string>")
+        .nth(1)
+        .and_then(|rest| rest.split("</string>").next())
+        .unwrap_or("");
+    assert_eq!(
+        name,
+        user.as_str(),
+        "the LaunchDaemon must run as the installing user: {plist}"
+    );
+    // the user-scope LaunchAgent carries no UserName
+    let agent = expect_ok(fixture.codex(&["daemon", "unit", "--print", "--manager", "launchd"]));
+    assert!(!agent.contains("<key>UserName</key>"), "{agent}");
+
+    // systemd: the system unit carries User=/Group=
+    let unit = expect_ok(fixture.codex(&[
+        "daemon",
+        "unit",
+        "--print",
+        "--system",
         "--manager",
         "systemd",
     ]));
-    assert!(
-        systemd_system.contains("E_GRANT_DENIED"),
-        "{systemd_system}"
-    );
-    assert!(
-        systemd_system.contains("/etc/systemd/system/codex.service"),
-        "{systemd_system}"
-    );
+    assert!(unit.contains(&format!("User={user}")), "{unit}");
+    assert!(unit.contains("Group="), "{unit}");
+    let user_unit =
+        expect_ok(fixture.codex(&["daemon", "unit", "--print", "--manager", "systemd"]));
+    assert!(!user_unit.contains("User="), "{user_unit}");
 
-    let openrc_system = expect_fail(fixture.codex(&[
-        "service",
+    // the system scope's state dir and socket stay the user's own (never /var/lib or /Library)
+    assert!(
+        plist.contains(&format!("{}", fixture.state.display())),
+        "the state dir is the user's own: {plist}"
+    );
+    assert!(!plist.contains("/Library/Application Support"), "{plist}");
+    assert!(!unit.contains("/var/lib"), "{unit}");
+    assert!(!unit.contains("/run/codex"), "{unit}");
+    let socket_line = plist
+        .lines()
+        .find(|line| line.contains("daemon.sock"))
+        .unwrap_or("");
+    assert!(!socket_line.contains("/run/"), "{plist}");
+    // and the plan itself never names a root-owned state location
+    let plan = expect_ok(fixture.codex(&[
+        "daemon",
         "install",
         "--system",
         "--print",
         "--manager",
-        "openrc",
+        "launchd",
     ]));
-    assert!(openrc_system.contains("E_GRANT_DENIED"), "{openrc_system}");
+    assert!(!plan.contains("/Library/Application Support"), "{plan}");
+    assert!(!plan.contains("/var/lib/codex"), "{plan}");
+}
+
+#[test]
+fn scope_precedence_flag_beats_env_beats_config_beats_user() {
+    let fixture = Fixture::new();
+    // config daemon.mode = system selects the system scope without any flag
+    expect_ok(fixture.codex(&["config", "set", "daemon.mode", "system"]));
+    let from_config =
+        expect_ok(fixture.codex(&["daemon", "install", "--print", "--manager", "launchd"]));
     assert!(
-        openrc_system.contains("/etc/init.d/codex"),
-        "{openrc_system}"
+        from_config.contains("(launchd, system, --print; nothing executed)"),
+        "{from_config}"
     );
+    assert!(
+        from_config.contains("/Library/LaunchDaemons/"),
+        "{from_config}"
+    );
+
+    // env CODEX_DAEMON_MODE=user beats the config
+    let from_env = stdout_of(&fixture.codex_with_env(
+        &["daemon", "install", "--print", "--manager", "launchd"],
+        &[("CODEX_DAEMON_MODE", "user")],
+    ));
+    assert!(
+        from_env.contains("(launchd, user, --print; nothing executed)"),
+        "{from_env}"
+    );
+    assert!(from_env.contains("Library/LaunchAgents/"), "{from_env}");
+
+    // the --system flag beats both
+    expect_ok(fixture.codex(&["config", "set", "daemon.mode", "user"]));
+    let from_flag = stdout_of(&fixture.codex_with_env(
+        &[
+            "daemon",
+            "install",
+            "--system",
+            "--print",
+            "--manager",
+            "launchd",
+        ],
+        &[("CODEX_DAEMON_MODE", "user")],
+    ));
+    assert!(
+        from_flag.contains("(launchd, system, --print; nothing executed)"),
+        "{from_flag}"
+    );
+    // and the config key is in the palette with the documented values
+    let listed = expect_ok(fixture.codex(&["config", "list", "--all"]));
+    assert!(listed.contains("daemon.mode = \"user\""), "{listed}");
+}
+
+#[test]
+fn daemon_alias_paths_reach_the_same_plans() {
+    let fixture = Fixture::new();
+    // `codex service install --print` (old alias) and `codex daemon install --print` agree
+    let via_service =
+        expect_ok(fixture.codex(&["service", "install", "--print", "--manager", "launchd"]));
+    let via_daemon =
+        expect_ok(fixture.codex(&["daemon", "install", "--print", "--manager", "launchd"]));
+    assert_eq!(via_service, via_daemon);
+    assert!(
+        via_daemon.contains("dev.codex.engine.daemon.plist"),
+        "{via_daemon}"
+    );
+    // job / cron under the daemon domain and at the top level agree
+    let job_top = expect_ok(fixture.codex(&["job", "list", "--json"]));
+    let job_domain = expect_ok(fixture.codex(&["daemon", "job", "list", "--json"]));
+    assert_eq!(job_top, job_domain);
+    let cron_top = expect_ok(fixture.codex(&["cron", "list", "--json"]));
+    let cron_domain = expect_ok(fixture.codex(&["daemon", "cron", "list", "--json"]));
+    assert_eq!(cron_top, cron_domain);
 }
 
 #[test]
@@ -646,4 +817,59 @@ fn current_exe_resolution_is_used_in_templates() {
     assert!(!binary.is_empty());
     assert!(Path::new(binary).is_absolute(), "{binary}");
     assert!(binary.ends_with("codex"), "{binary}");
+}
+
+#[test]
+fn daemon_domain_page_lists_the_four_primary_verbs_first() {
+    let fixture = Fixture::new();
+    let page = expect_ok(fixture.codex(&["help", "daemon"]));
+    let primary = page.find("PRIMARY").expect("PRIMARY caption");
+    let advanced = page.find("ADVANCED").expect("ADVANCED caption");
+    let schedules = page.find("SCHEDULES").expect("SCHEDULES caption");
+    assert!(primary < advanced && advanced < schedules, "{page}");
+    // the four everyday verbs come first, in order, each before the ADVANCED block
+    let head = &page[primary..advanced];
+    let mut at = 0usize;
+    for verb in ["install", "uninstall", "status", "run"] {
+        let found = head[at..]
+            .find(verb)
+            .unwrap_or_else(|| panic!("{verb} missing: {page}"));
+        at += found + verb.len();
+    }
+    // the ADVANCED block names the long verbs, the CONFIGURATION block lists daemon.mode
+    for verb in [
+        "start", "stop", "restart", "upgrade", "unit", "load", "unload", "check", "segment",
+        "sessions", "journal",
+    ] {
+        assert!(
+            page[advanced..schedules].contains(verb),
+            "{verb} missing: {page}"
+        );
+    }
+    assert!(page.contains("CONFIGURATION"), "{page}");
+    assert!(page.contains("daemon.mode"), "{page}");
+    assert!(page.contains("daemon.autostart"), "{page}");
+    assert!(page.contains("--system"), "{page}");
+    // and it is the same through the flag spelling
+    let via_flag = expect_ok(fixture.codex(&["daemon", "--help"]));
+    assert_eq!(via_flag, page);
+}
+
+#[test]
+fn a_root_install_without_a_sudo_user_is_refused() {
+    let fixture = Fixture::new();
+    let out = expect_fail(fixture.codex_with_env(
+        &[
+            "daemon",
+            "install",
+            "--print",
+            "--system",
+            "--manager",
+            "launchd",
+        ],
+        &[("SUDO_USER", "root")],
+    ));
+    assert!(out.contains("E_VALIDATION"), "{out}");
+    assert!(out.contains("installing user"), "{out}");
+    assert!(out.contains("not root"), "{out}");
 }

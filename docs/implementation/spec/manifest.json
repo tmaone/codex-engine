@@ -1501,9 +1501,9 @@
    "title": "18.2 The operations \u2014 one verb set, mapped per manager",
    "file": "18.2-18-2-the-operations-one-verb.md",
    "kind": "sub",
-   "lines": 25,
-   "bytes": 2153,
-   "sha256": "a8ea1cd3ff8cc008d7ddd6497480d7c2b3257788a39a5f11be617a685db1e76b"
+   "lines": 49,
+   "bytes": 4179,
+   "sha256": "e5fbd891fb3441323e3d5594aa3787fb83f070b1f79cde8068c279d8f360634b"
   },
   {
    "addr": "18.3",
@@ -1520,8 +1520,8 @@
    "file": "18.4-18-4-stability-the-daemon-is.md",
    "kind": "sub",
    "lines": 23,
-   "bytes": 1715,
-   "sha256": "ba13b3d648f0784548e7f27fe6a494230f53bab7538cdfff499b0991ad52f7bb"
+   "bytes": 1716,
+   "sha256": "ab16069c2615bc9e0b40d9077d40ceb6ac6ac4ebbd7ed826ae3d5ee2f42a66cb"
   },
   {
    "addr": "18.5",

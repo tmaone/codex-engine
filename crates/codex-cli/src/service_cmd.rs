@@ -9,7 +9,7 @@
 //! `CODEX_SERVICE_LIVE=1`, so CI exercises plans and parsers without touching a real manager.
 //!
 //! The unit templates are inline constants in this module (one shipped source of truth):
-//! `dev.codex.engine.agent.plist`, `codex.service`, `/etc/init.d/codex` (+ `/etc/conf.d/codex`).
+//! `dev.codex.engine.daemon.plist`, `codex-daemon.service`, `/etc/init.d/codex-daemon` (+ `/etc/conf.d/codex-daemon`).
 //! The binary path is `current_exe()`, falling back to argv[0] then `codex`. State lives under
 //! `CODEX_STATE_DIR` / `$XDG_STATE_HOME/codex` / the platform default; the runtime socket is
 //! `$XDG_RUNTIME_DIR/codex/daemon.sock` on Linux and `~/Library/Runtime/codex/daemon.sock` on
@@ -32,10 +32,10 @@ use serde_json::{Map, Value, json};
 use crate::cli::{ServiceCommand, ServiceManagerArg, ServiceOptions};
 
 /// Unit label / filename stems and paths (§18.2, §18.3).
-const LAUNCHD_LABEL: &str = "dev.codex.engine.agent";
-const SYSTEMD_UNIT: &str = "codex.service";
-const SYSTEMD_NAME: &str = "codex";
-const OPENRC_NAME: &str = "codex";
+const LAUNCHD_LABEL: &str = "dev.codex.engine.daemon";
+const SYSTEMD_UNIT: &str = "codex-daemon.service";
+const SYSTEMD_NAME: &str = "codex-daemon.service";
+const OPENRC_NAME: &str = "codex-daemon";
 const LIVE_ENV: &str = "CODEX_SERVICE_LIVE";
 
 /// The launchd plist template, shipped by the binary (valid XML plist; placeholders are
@@ -45,8 +45,8 @@ const LAUNCHD_PLIST: &str = r#"<?xml version="1.0" encoding="UTF-8"?>
 <plist version="1.0">
 <dict>
     <key>Label</key>
-    <string>dev.codex.engine.agent</string>
-    <key>ProgramArguments</key>
+    <string>dev.codex.engine.daemon</string>
+{{USER_LINES}}    <key>ProgramArguments</key>
     <array>
         <string>{{BIN}}</string>
         <string>daemon</string>
@@ -83,7 +83,7 @@ After=network.target
 
 [Service]
 Type=simple
-ExecStart={{BIN}} daemon run
+{{USER_LINES}}ExecStart={{BIN}} daemon run
 Restart=on-failure
 RestartSec=2
 Environment=CODEX_STATE_DIR={{STATE_DIR}}
@@ -95,13 +95,14 @@ WantedBy=default.target
 
 /// The OpenRC init script template (print-only in M7.0; system service).
 const OPENRC_SCRIPT: &str = r#"#!/sbin/openrc-run
-# Codex Engine daemon (OpenRC), shipped by `codex service unit --print --manager openrc`
-name="codex"
+# Codex Engine daemon (OpenRC), shipped by `codex daemon unit --print --manager openrc`
+name="codex-daemon"
+{{USER_LINES}}
 description="Codex Engine daemon"
 command="{{BIN}}"
 command_args="daemon run"
 command_background="yes"
-pidfile="/run/codex.pid"
+pidfile="/run/codex-daemon.pid"
 output_log="{{STATE_DIR}}/logs/daemon.out"
 error_log="{{STATE_DIR}}/logs/daemon.err"
 export CODEX_STATE_DIR="{{STATE_DIR}}"
@@ -113,7 +114,7 @@ depend() {
 }
 "#;
 
-/// The OpenRC `/etc/conf.d/codex` companion file (print-only in M7.0).
+/// The OpenRC `/etc/conf.d/codex-daemon` companion file (print-only in M7.0).
 const OPENRC_CONF: &str = r#"# Codex Engine daemon configuration (OpenRC)
 CODEX_STATE_DIR="{{STATE_DIR}}"
 CODEX_SOCKET="{{SOCKET}}"
@@ -190,18 +191,25 @@ struct ServiceContext {
     socket: PathBuf,
     unit_name: String,
     unit_path: Option<PathBuf>,
+    /// The installing user and primary group (system scope only: the unit runs as that user).
+    user: String,
+    group: String,
 }
 
 impl ServiceContext {
-    fn new(manager: ManagerKind, scope: Scope) -> Self {
+    fn new(manager: ManagerKind, scope: Scope) -> Result<Self, CodexError> {
         let home = home_dir();
         let binary = resolve_binary();
         let uid = current_uid(&home);
-        let state_dir = resolve_state_dir(scope, &home);
-        let socket = resolve_socket(scope, &home, &state_dir, &uid);
+        let state_dir = resolve_state_dir(&home);
+        let socket = resolve_socket(&home, &state_dir, &uid);
         let unit_name = unit_name_for(manager).to_string();
         let unit_path = unit_path_for(manager, scope, &home);
-        Self {
+        let (user, group) = match scope {
+            Scope::System => installing_identity(&home)?,
+            Scope::User => (String::new(), String::new()),
+        };
+        Ok(Self {
             manager,
             scope,
             binary,
@@ -210,6 +218,26 @@ impl ServiceContext {
             socket,
             unit_name,
             unit_path,
+            user,
+            group,
+        })
+    }
+
+    /// The manager-specific lines that make a system-scope unit run as the installing user
+    /// (empty in the user scope: the LaunchAgent / user unit already runs as the user).
+    fn user_lines(&self) -> String {
+        if self.scope != Scope::System {
+            return String::new();
+        }
+        match self.manager {
+            ManagerKind::Launchd => format!(
+                "    <key>UserName</key>\n    <string>{}</string>\n    <key>GroupName</key>\n    <string>{}</string>\n",
+                xml_escape(&self.user),
+                xml_escape(&self.group)
+            ),
+            ManagerKind::Systemd => format!("User={}\nGroup={}\n", self.user, self.group),
+            ManagerKind::Openrc => format!("command_user=\"{}:{}\"\n", self.user, self.group),
+            ManagerKind::None => String::new(),
         }
     }
 
@@ -251,6 +279,8 @@ struct PlanStep {
     mode: Option<u32>,
     command: Option<CommandSpec>,
     content: Option<String>,
+    /// System scope: this step goes through the elevated path (consent, grant, audit).
+    elevated: bool,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -269,6 +299,7 @@ impl PlanStep {
             mode: Some(mode),
             command: None,
             content: Some(content),
+            elevated: false,
         }
     }
 
@@ -279,6 +310,7 @@ impl PlanStep {
             mode: None,
             command: None,
             content: None,
+            elevated: false,
         }
     }
 
@@ -289,6 +321,7 @@ impl PlanStep {
             mode: None,
             command: None,
             content: None,
+            elevated: false,
         }
     }
 
@@ -299,6 +332,7 @@ impl PlanStep {
             mode: None,
             command: Some(CommandSpec::new(program, args)),
             content: None,
+            elevated: false,
         }
     }
 
@@ -324,6 +358,9 @@ impl PlanStep {
         }
         if let Some(mode) = self.mode {
             map.insert("mode".to_string(), Value::String(format!("{mode:04o}")));
+        }
+        if self.elevated {
+            map.insert("elevated".to_string(), Value::Bool(true));
         }
         if let Some(command) = &self.command {
             map.insert("command".to_string(), Value::String(command.display()));
@@ -438,14 +475,34 @@ pub(crate) fn run_command(command: ServiceCommand) -> Result<String, CodexError>
     run(op, &options)
 }
 
+/// Scope precedence: `--system` flag > env `CODEX_DAEMON_MODE` > config `daemon.mode` > `user`.
+fn scope_from(flag: bool, env_value: Option<&str>, config_value: Option<&str>) -> Scope {
+    if flag {
+        return Scope::System;
+    }
+    let pick = |value: &str| -> Option<Scope> {
+        match value.trim() {
+            "system" => Some(Scope::System),
+            "user" => Some(Scope::User),
+            _ => None,
+        }
+    };
+    env_value
+        .and_then(pick)
+        .or_else(|| config_value.and_then(pick))
+        .unwrap_or(Scope::User)
+}
+
+fn resolve_scope(flag: bool) -> Scope {
+    let env_value = env_nonempty("CODEX_DAEMON_MODE");
+    let config_value = crate::config_cmd::palette_string("daemon", "mode");
+    scope_from(flag, env_value.as_deref(), config_value.as_deref())
+}
+
 fn run(op: ServiceOp, options: &ServiceOptions) -> Result<String, CodexError> {
     let manager = resolve_manager(options.manager.map(manager_from_arg));
-    let scope = if options.system {
-        Scope::System
-    } else {
-        Scope::User
-    };
-    let ctx = ServiceContext::new(manager, scope);
+    let scope = resolve_scope(options.system);
+    let ctx = ServiceContext::new(manager, scope)?;
 
     if op == ServiceOp::Unit {
         return render_unit_output(&ctx, options.json);
@@ -455,18 +512,16 @@ fn run(op: ServiceOp, options: &ServiceOptions) -> Result<String, CodexError> {
         .unit_path
         .as_ref()
         .and_then(|path| fs::read_to_string(path).ok());
-    let steps = manager_for(manager).plan(op, &ctx, current.as_deref())?;
-
-    // D3: system scope is print-only + refused until M6 elevation; status remains read-only.
-    if scope == Scope::System && op != ServiceOp::Status {
-        let plan = render_plan_text(op, &ctx, &steps, true);
-        return Err(coded(
-            ErrorCode::GrantDenied,
-            format!(
-                "--system requires elevation (codex-elevated is M6); system paths: {}; plan not executed:\n{plan}",
-                system_paths_note(manager)
-            ),
-        ));
+    let mut steps = manager_for(manager).plan(op, &ctx, current.as_deref())?;
+    // T176: in the system scope every step that writes a system path or calls a manager is
+    // elevated; reads (`status`) stay plain. The plan marks them.
+    if scope == Scope::System {
+        for step in &mut steps {
+            let is_read = step.action == StepAction::Read || is_read_command(step);
+            if !is_read {
+                step.elevated = true;
+            }
+        }
     }
 
     if options.print {
@@ -490,7 +545,7 @@ fn run(op: ServiceOp, options: &ServiceOptions) -> Result<String, CodexError> {
     if manager == ManagerKind::Openrc {
         return Err(coded(
             ErrorCode::GrantDenied,
-            "OpenRC installation is print-only in M7.0 (system service paths /etc/init.d/codex and /etc/conf.d/codex); use --print",
+            "OpenRC installation is print-only in M7.0 (system service paths /etc/init.d/codex-daemon and /etc/conf.d/codex-daemon); use --print",
         ));
     }
 
@@ -595,36 +650,23 @@ fn executable_in_path(name: &str) -> bool {
     false
 }
 
-fn resolve_state_dir(scope: Scope, home: &Path) -> PathBuf {
-    match scope {
-        Scope::System => {
-            if cfg!(target_os = "macos") {
-                PathBuf::from("/Library/Application Support/codex")
-            } else {
-                PathBuf::from("/var/lib/codex")
-            }
+fn resolve_state_dir(home: &Path) -> PathBuf {
+    // T176: both scopes keep the state under the user's own directories — a system-scope unit
+    // runs as the installing user, so nothing under the state root is ever root-owned.
+    let env_state = env_nonempty("CODEX_STATE_DIR");
+    let xdg_state = env_nonempty("XDG_STATE_HOME");
+    StateDir::resolve(env_state.as_deref(), xdg_state.as_deref(), Some(home)).unwrap_or_else(|| {
+        if cfg!(target_os = "macos") {
+            home.join("Library/Application Support/codex")
+        } else {
+            home.join(".local/state/codex")
         }
-        Scope::User => {
-            let env_state = env_nonempty("CODEX_STATE_DIR");
-            let xdg_state = env_nonempty("XDG_STATE_HOME");
-            StateDir::resolve(env_state.as_deref(), xdg_state.as_deref(), Some(home))
-                .unwrap_or_else(|| {
-                    if cfg!(target_os = "macos") {
-                        home.join("Library/Application Support/codex")
-                    } else {
-                        home.join(".local/state/codex")
-                    }
-                })
-        }
-    }
+    })
 }
 
 /// The runtime socket rule of §18.3: `$XDG_RUNTIME_DIR/codex/daemon.sock` on Linux and a
 /// Library path on macOS (never `$TMPDIR`), kept under the `sun_path` limit.
-fn resolve_socket(scope: Scope, home: &Path, state_dir: &Path, uid: &str) -> PathBuf {
-    if scope == Scope::System {
-        return PathBuf::from("/run/codex/daemon.sock");
-    }
+fn resolve_socket(home: &Path, state_dir: &Path, uid: &str) -> PathBuf {
     if let Some(socket) = env_nonempty("CODEX_SOCKET") {
         return PathBuf::from(socket);
     }
@@ -696,10 +738,6 @@ fn openrc_conf_path() -> PathBuf {
     PathBuf::from("/etc/conf.d").join(OPENRC_NAME)
 }
 
-fn system_paths_note(_manager: ManagerKind) -> &'static str {
-    "/Library/LaunchDaemons/dev.codex.engine.agent.plist, /etc/systemd/system/codex.service, /etc/init.d/codex (+ /etc/conf.d/codex)"
-}
-
 fn xml_escape(text: &str) -> String {
     text.replace('&', "&amp;")
         .replace('<', "&lt;")
@@ -732,21 +770,25 @@ fn render_unit(manager: ManagerKind, ctx: &ServiceContext) -> String {
     let state = ctx.state_dir.display().to_string();
     let socket = ctx.socket.display().to_string();
     let bin = ctx.binary.clone();
+    let user_lines = ctx.user_lines();
     match manager {
         ManagerKind::Launchd => LAUNCHD_PLIST
             .replace("{{BIN}}", &xml_escape(&bin))
             .replace("{{STATE_DIR}}", &xml_escape(&state))
             .replace("{{SOCKET}}", &xml_escape(&socket))
             .replace("{{OUT}}", &xml_escape(&format!("{state}/logs/daemon.out")))
-            .replace("{{ERR}}", &xml_escape(&format!("{state}/logs/daemon.err"))),
+            .replace("{{ERR}}", &xml_escape(&format!("{state}/logs/daemon.err")))
+            .replace("{{USER_LINES}}", &user_lines),
         ManagerKind::Systemd => SYSTEMD_UNIT_TEMPLATE
             .replace("{{BIN}}", &systemd_quote(&bin))
             .replace("{{STATE_DIR}}", &state)
-            .replace("{{SOCKET}}", &socket),
+            .replace("{{SOCKET}}", &socket)
+            .replace("{{USER_LINES}}", &user_lines),
         ManagerKind::Openrc => OPENRC_SCRIPT
             .replace("{{BIN}}", &bin)
             .replace("{{STATE_DIR}}", &state)
-            .replace("{{SOCKET}}", &socket),
+            .replace("{{SOCKET}}", &socket)
+            .replace("{{USER_LINES}}", &user_lines),
         ManagerKind::None => String::new(),
     }
 }
@@ -814,6 +856,7 @@ fn systemd_step(ctx: &ServiceContext, args: &[&str]) -> PlanStep {
         mode: None,
         command: Some(systemd_spec(ctx, args)),
         content: None,
+        elevated: false,
     }
 }
 
@@ -1066,6 +1109,7 @@ fn render_plan_text(
         out.push_str(&format!("unit: {}\n", path.display()));
     }
     for step in steps {
+        let tag = if step.elevated { "elevated " } else { "" };
         match step.action {
             StepAction::Write => {
                 if let Some(path) = &step.path {
@@ -1073,12 +1117,12 @@ fn render_plan_text(
                         .mode
                         .map(|bits| format!("{bits:04o}"))
                         .unwrap_or_else(|| "0600".to_string());
-                    out.push_str(&format!("  write  {} ({mode})\n", path.display()));
+                    out.push_str(&format!("  {tag}write  {} ({mode})\n", path.display()));
                 }
             }
             StepAction::Remove => {
                 if let Some(path) = &step.path {
-                    out.push_str(&format!("  remove {}\n", path.display()));
+                    out.push_str(&format!("  {tag}remove {}\n", path.display()));
                 }
             }
             StepAction::Read => {
@@ -1088,7 +1132,7 @@ fn render_plan_text(
             }
             StepAction::Run => {
                 if let Some(command) = &step.command {
-                    out.push_str(&format!("  run    {}\n", command.display()));
+                    out.push_str(&format!("  {tag}run    {}\n", command.display()));
                 }
             }
         }
@@ -1147,9 +1191,6 @@ fn op_name(op: ServiceOp) -> &'static str {
 }
 
 fn ensure_logs_dir(ctx: &ServiceContext) -> Result<(), CodexError> {
-    if matches!(ctx.scope, Scope::System) {
-        return Ok(());
-    }
     let logs = ctx.state_dir.join("logs");
     fs::create_dir_all(&logs).map_err(|error| {
         validation(format!(
@@ -1176,9 +1217,31 @@ fn execute_steps(
                 };
                 let content = step.content.as_deref().unwrap_or("");
                 let mode = step.mode.unwrap_or(0o600);
+                if step.elevated {
+                    if live {
+                        execute_elevated(step)?;
+                    } else {
+                        notes.push(format!(
+                            "skipped elevated write `{}` (set {LIVE_ENV}=1 to run elevated steps)",
+                            path.display()
+                        ));
+                    }
+                    continue;
+                }
                 write_unit_file(path, content, mode)?;
             }
             StepAction::Remove => {
+                if step.elevated {
+                    if live {
+                        execute_elevated(step)?;
+                    } else if let Some(path) = &step.path {
+                        notes.push(format!(
+                            "skipped elevated remove `{}` (set {LIVE_ENV}=1 to run elevated steps)",
+                            path.display()
+                        ));
+                    }
+                    continue;
+                }
                 if let Some(path) = &step.path
                     && let Err(error) = fs::remove_file(path)
                     && error.kind() != std::io::ErrorKind::NotFound
@@ -1193,6 +1256,17 @@ fn execute_steps(
                 let Some(command) = &step.command else {
                     continue;
                 };
+                if step.elevated {
+                    if live {
+                        execute_elevated(step)?;
+                    } else {
+                        notes.push(format!(
+                            "skipped elevated command `{}` (set {LIVE_ENV}=1 to run elevated steps)",
+                            command.display()
+                        ));
+                    }
+                    continue;
+                }
                 let output = runner.run(command)?;
                 if output.skipped {
                     notes.push(format!(
@@ -2028,14 +2102,16 @@ fn run_upgrade(
     to: Option<&str>,
     drain_timeout: u64,
 ) -> Result<String, CodexError> {
-    if options.system {
+    // T176: `--system` (or `daemon.mode = system`) selects the scope; the unit runs as the
+    // installing user in either scope.
+    if resolve_scope(options.system) == Scope::System {
         return Err(coded(
-            ErrorCode::GrantDenied,
-            "--system requires elevation (codex-elevated is M6); upgrade refused",
+            ErrorCode::Unsupported,
+            "upgrade handoff is user-scope only: the system-scope unit is re-installed by `codex daemon install --system`",
         ));
     }
     let manager = resolve_manager(options.manager.map(manager_from_arg));
-    let ctx = ServiceContext::new(manager, Scope::User);
+    let ctx = ServiceContext::new(manager, Scope::User)?;
     let target = upgrade_target(to);
     if options.print {
         return upgrade_print(&ctx, &target, drain_timeout, options.json);
@@ -2303,13 +2379,186 @@ fn run_upgrade(
     }
 }
 
+/// Whether a planned `Run` step only reads manager state (a status query stays un-elevated).
+fn is_read_command(step: &PlanStep) -> bool {
+    let Some(command) = &step.command else {
+        return false;
+    };
+    match command.program.as_str() {
+        "launchctl" => command.args.first().map(String::as_str) == Some("print"),
+        "systemctl" => command
+            .args
+            .iter()
+            .any(|arg| arg == "status" || arg == "show"),
+        "rc-service" => command.args.last().map(String::as_str) == Some("status"),
+        _ => false,
+    }
+}
+
+/// Run one elevated plan step through the existing elevated path (allowlist, consent, exec).
+fn execute_elevated(step: &PlanStep) -> Result<(), CodexError> {
+    use codex_elevated::{ElevatedOp, ElevatedServer};
+    let op = match step.action {
+        StepAction::Write => {
+            let path = step
+                .path
+                .clone()
+                .ok_or_else(|| validation("elevated write without a path"))?;
+            let content = step.content.clone().unwrap_or_default();
+            ElevatedOp::WriteFile { path, content }
+        }
+        StepAction::Remove => {
+            let path = step
+                .path
+                .clone()
+                .ok_or_else(|| validation("elevated remove without a path"))?;
+            ElevatedOp::Custom {
+                command: "rm".to_string(),
+                args: vec!["-f".to_string(), path.display().to_string()],
+            }
+        }
+        StepAction::Run => {
+            let command = step
+                .command
+                .clone()
+                .ok_or_else(|| validation("elevated run without a command"))?;
+            match command.program.as_str() {
+                "launchctl" => ElevatedOp::Launchctl {
+                    args: command.args.clone(),
+                },
+                "systemctl" => ElevatedOp::Systemctl {
+                    args: command.args.clone(),
+                },
+                other => ElevatedOp::Custom {
+                    command: other.to_string(),
+                    args: command.args.clone(),
+                },
+            }
+        }
+        StepAction::Read => return Ok(()),
+    };
+    let config = codex_elevated::load_config()
+        .map_err(|error| validation(format!("elevated config unavailable: {error}")))?;
+    let server = ElevatedServer::new(config);
+    crate::block_on(async move { server.execute(op).await })
+        .map(|_result| ())
+        .map_err(|error| {
+            coded(
+                ErrorCode::GrantDenied,
+                format!("elevated step refused: {error}"),
+            )
+        })
+}
+
+/// The installing user and its primary group for a system-scope unit: `$SUDO_USER` when the
+/// installer ran under sudo, else the effective user; `root` is refused (the daemon never runs
+/// as a root resident — the unit carries this user's `UserName`/`User=`).
+fn installing_identity(home: &Path) -> Result<(String, String), CodexError> {
+    let name = env_nonempty("SUDO_USER")
+        .or_else(|| effective_user(home))
+        .filter(|candidate| !candidate.is_empty() && candidate != "root")
+        .ok_or_else(|| {
+            coded(
+                ErrorCode::Validation,
+                "cannot determine the installing user for the system scope: set SUDO_USER or run as a regular user (the system-scope daemon runs as that user, not root)",
+            )
+        })?;
+    let group = match passwd_entry(&name).map(|(_, gid)| gid) {
+        Some(gid) => group_name(gid).unwrap_or_else(|| gid.to_string()),
+        None => id_gn(&name).ok_or_else(|| {
+            validation(format!(
+                "cannot determine the primary group of `{name}` for the system scope"
+            ))
+        })?,
+    };
+    Ok((name, group))
+}
+
+/// The effective user: the owner of `$HOME` via `/etc/passwd`, else `$USER`/`$LOGNAME`, else
+/// `id -un` (macOS keeps accounts in the directory service, not in `/etc/passwd`).
+fn effective_user(home: &Path) -> Option<String> {
+    if let Some(uid) = env_nonempty("UID").and_then(|value| value.parse::<u32>().ok())
+        && let Some((name, _)) = passwd_by_uid(uid)
+    {
+        return Some(name);
+    }
+    if let Ok(metadata) = fs::metadata(home)
+        && let Some((name, _)) = passwd_by_uid(metadata.uid())
+    {
+        return Some(name);
+    }
+    env_nonempty("USER")
+        .or_else(|| env_nonempty("LOGNAME"))
+        .or_else(id_un)
+}
+
+fn id_un() -> Option<String> {
+    let output = std::process::Command::new("id").arg("-un").output().ok()?;
+    if !output.status.success() {
+        return None;
+    }
+    let name = String::from_utf8_lossy(&output.stdout).trim().to_string();
+    (!name.is_empty()).then_some(name)
+}
+
+fn id_gn(user: &str) -> Option<String> {
+    let output = std::process::Command::new("id")
+        .args(["-gn", user])
+        .output()
+        .ok()?;
+    if !output.status.success() {
+        return None;
+    }
+    let name = String::from_utf8_lossy(&output.stdout).trim().to_string();
+    (!name.is_empty()).then_some(name)
+}
+
+/// `(uid, gid)` of a user from `/etc/passwd`.
+fn passwd_entry(name: &str) -> Option<(u32, u32)> {
+    let text = fs::read_to_string("/etc/passwd").ok()?;
+    for line in text.lines() {
+        let mut fields = line.split(':');
+        let user = fields.next()?;
+        if user != name {
+            continue;
+        }
+        let _password = fields.next()?;
+        let uid = fields.next()?.parse::<u32>().ok()?;
+        let gid = fields.next()?.parse::<u32>().ok()?;
+        return Some((uid, gid));
+    }
+    None
+}
+
+fn passwd_by_uid(uid: u32) -> Option<(String, u32)> {
+    let text = fs::read_to_string("/etc/passwd").ok()?;
+    for line in text.lines() {
+        let fields: Vec<&str> = line.split(':').collect();
+        if fields.len() >= 4 && fields[2].parse::<u32>().ok() == Some(uid) {
+            return Some((fields[0].to_string(), fields[3].parse::<u32>().ok()?));
+        }
+    }
+    None
+}
+
+fn group_name(gid: u32) -> Option<String> {
+    let text = fs::read_to_string("/etc/group").ok()?;
+    for line in text.lines() {
+        let fields: Vec<&str> = line.split(':').collect();
+        if fields.len() >= 3 && fields[2].parse::<u32>().ok() == Some(gid) {
+            return Some(fields[0].to_string());
+        }
+    }
+    None
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
 
     #[test]
     fn launchctl_print_sample_parses_pid_and_running() {
-        let sample = "gui/501/dev.codex.engine.agent = {\n\
+        let sample = "gui/501/dev.codex.engine.daemon = {\n\
                       \tactive count = 1\n\
                       \tpath = /Users/me/bin/codex\n\
                       \tstate = running\n\

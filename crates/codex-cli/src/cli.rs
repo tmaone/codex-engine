@@ -672,6 +672,9 @@ pub(crate) enum DaemonCommand {
         /// Adopt checkpointed jobs from `<state>/handoff.json` (new generation after upgrade)
         #[arg(long)]
         adopt: bool,
+        /// Background the loop (spawn the same command without `--detach` and return)
+        #[arg(long)]
+        detach: bool,
     },
     /// One-shot store check: print schema epoch and version JSON (prepare/verify)
     Check {

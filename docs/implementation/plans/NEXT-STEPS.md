@@ -276,3 +276,11 @@ M5 **closed** (2026-12-30): `tests/M5-EXIT.md`; carried item: zsh/bash adapters 
   registry-driven help (`codex help`, `help <domain>`, `help all`, leaf footers), old top-level
   names as hidden aliases, colour spec, 96-column screen. Exit: `tests/CLI-HELP-EXIT.md`; record
   D309; spec §17.6 rewritten.
+
+## T176 the daemon domain (2026-12-31)
+
+- Unit names `dev.codex.engine.daemon` / `codex-daemon.service` / `codex-daemon`; the everyday
+  four; system scope runs as the installing user (`UserName`/`User=`, state stays the user's,
+  elevation only for the unit write and the system manager call); `daemon.mode` user|system.
+  Exit `tests/DAEMON-DOMAIN-EXIT.md`; record D310; spec §18.2 rewritten.
+

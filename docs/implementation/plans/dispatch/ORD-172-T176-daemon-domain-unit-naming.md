@@ -95,4 +95,41 @@ Executor: **development** session (sequential, `main`); persona per `AGENTS.md`.
 
 ## ACK
 
+ACK — ORD-172 (T176) taken: unit names (`dev.codex.engine.daemon`, `codex-daemon.service`,
+`codex-daemon`), the everyday four, the system scope as the installing user, `daemon.mode`;
+scope `service_cmd.rs` / `daemon_cmd.rs` / `cli.rs` / `config_cmd.rs`, `tests/service_cli.rs`,
+§18.2 (+ §18.4 label line), record D310, exit doc, NEXT-STEPS.
+
 ## RESULT
+
+Delivered on `main`; `tests/DAEMON-DOMAIN-EXIT.md`; record D310; spec §18.2 rewritten; §18.4 label
+line updated; NEXT-STEPS entry added.
+
+- Unit names: launchd `dev.codex.engine.daemon` (`dev.codex.engine.daemon.plist`, same label in
+  LaunchAgents and LaunchDaemons), systemd `codex-daemon.service`, OpenRC `codex-daemon`
+  (`/etc/init.d/codex-daemon`, `/etc/conf.d/codex-daemon`, `/run/codex-daemon.pid`); the old names
+  are gone from the CLI source, the templates and the printed plans.
+- The everyday four: `daemon install [--system] [--print]`, `uninstall [--system]`,
+  `status [--json]`, `run [--detach]` (detach spawns the foreground loop and prints its pid);
+  ADVANCED `start stop restart upgrade unit load unload check segment sessions journal`;
+  SCHEDULES `job …`, `cron …`. Domain page: PRIMARY then ADVANCED then SCHEDULES + CONFIGURATION
+  (`daemon.mode`, `daemon.autostart`, `daemon.idle_stop_s`, `daemon.socket`, `--system`).
+- System scope runs the daemon as the installing user: plist `UserName`/`GroupName`, systemd
+  `User=`/`Group=`, OpenRC `command_user`; identity = `$SUDO_USER` (under sudo) else effective
+  user (`$UID`/`$HOME` owner, `$USER`/`$LOGNAME`, `id -un`), group via `/etc/group` or `id -gn`;
+  `root` or undeterminable → `E_VALIDATION` refusal. State dir, logs, audit and socket stay the
+  user's own in both scopes (`/run/codex/daemon.sock`, `/var/lib/codex`,
+  `/Library/Application Support/codex` removed); unit env = CODEX_STATE_DIR + CODEX_SOCKET only.
+- Elevation: `PlanStep.elevated`; system-scope install has exactly two elevated steps (plist write,
+  `launchctl bootstrap system <plist>`), reads stay plain; JSON steps carry `"elevated": true` when
+  set; live execution routes elevated steps through `codex_elevated::ElevatedServer::execute`.
+- `daemon.mode` in the palette (`user|system`, default `"user"`) → `CODEX_DAEMON_MODE`; precedence
+  flag > env > config > default. `upgrade` in the system scope → `E_UNSUPPORTED` (re-install).
+- Aliases: `service install --print` ≡ `daemon install --print`; `job list` ≡ `daemon job list`;
+  `cron list` ≡ `daemon cron list`; `daemon status --json` shape unchanged.
+- Tests: `service_cli.rs` 16 (was 10): renamed units, system plans and elevated steps, the
+  installing-user plist/unit proof, scope precedence, alias equality, domain page order, root
+  refusal. `cargo fmt --all -- --check` clean; `cargo clippy --workspace --all-targets -- -D
+  warnings` clean; `cargo test --workspace --no-fail-fast` **1183 passed, 0 failed**.
+- Commit on `main`; push blocked by the approval guard.
+

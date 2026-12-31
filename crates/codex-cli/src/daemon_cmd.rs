@@ -154,7 +154,14 @@ pub(crate) fn run_command(command: DaemonCommand) -> Result<String, CodexError> 
             socket,
             state_dir,
             adopt,
-        } => run_daemon(socket.as_deref(), state_dir.as_deref(), adopt),
+            detach,
+        } => {
+            if detach {
+                spawn_detached(socket.as_deref(), state_dir.as_deref(), adopt)
+            } else {
+                run_daemon(socket.as_deref(), state_dir.as_deref(), adopt)
+            }
+        }
         DaemonCommand::Segment {
             json,
             cols,
@@ -1835,6 +1842,43 @@ fn handle_client(stream: UnixStream, shared: Arc<Shared>) {
 
 /// The daemon run entry: foreground loop; returns `Ok("")` after a graceful SIGTERM/SIGINT or a
 /// handoff exit.
+/// `codex daemon run --detach`: spawn the same loop in the background (stdio detached) and print
+/// its pid; the child is the plain foreground loop.
+fn spawn_detached(
+    socket: Option<&str>,
+    state_dir: Option<&str>,
+    adopt: bool,
+) -> Result<String, CodexError> {
+    let exe = std::env::current_exe().map_err(|error| {
+        CodexError::Coded(codex_proto::ErrorPayload::new(
+            codex_proto::ErrorCode::Validation,
+            format!("cannot resolve the codex binary for --detach: {error}"),
+        ))
+    })?;
+    let mut command = std::process::Command::new(exe);
+    command.arg("daemon").arg("run");
+    if let Some(socket) = socket {
+        command.arg("--socket").arg(socket);
+    }
+    if let Some(state_dir) = state_dir {
+        command.arg("--state-dir").arg(state_dir);
+    }
+    if adopt {
+        command.arg("--adopt");
+    }
+    command
+        .stdin(std::process::Stdio::null())
+        .stdout(std::process::Stdio::null())
+        .stderr(std::process::Stdio::null());
+    let child = command.spawn().map_err(|error| {
+        CodexError::Coded(codex_proto::ErrorPayload::new(
+            codex_proto::ErrorCode::Validation,
+            format!("cannot start the detached daemon: {error}"),
+        ))
+    })?;
+    Ok(format!("daemon: detached (pid {})\n", child.id()))
+}
+
 pub(crate) fn run_daemon(
     socket_arg: Option<&str>,
     state_dir_arg: Option<&str>,
