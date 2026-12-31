@@ -194,7 +194,9 @@ DoR written 2026-12-30 (D1–D7, T142–T146). **Dispatch held**: needs the GPU 
 **M9.0-A closed 2026-12-30** — `M9.0-A-RESULTS.md` (D294); 991 tests; `tests/M9.0-A-EXIT.md`. Carried: iroh seam only (loopback TCP), 0600 key file (no Keychain/keyring), 10 of 34 ops served, `node.<alias>` caps+config only, `net remove`/`reauth` not exposed.
 | [ORD-157](ORD-157-T161-m90b-dispatch-model-shares.md) | T161 — M9.0-B: dispatch + namespace overlays + model serving (`MODEL_*`, `models.serve`), `codex-share` (manifests, blobs, BLAKE3 block delta, modes, conflicts, mirror) | M9.0-B | **done — verified** (development) | `c8f031f` | `t_a0a33944` ✓ |
 | [ORD-159](ORD-159-T163-m90c-iroh-home-mounts.md) | T163 — M9.0-C: real iroh transport, OS-keychain node keys, workspace sets + `codex home attach`, mounts (fuse3 / FSKit+FUSE-T), `net remove\|reauth\|leave` | M9.0-C | **queued** (seq 4) | — | — |
-| [ORD-160](ORD-160-T164-m90d-federation-acceptance.md) | T164 — M9.0-D: libp2p federation (peering records, AutoNAT/relay/DCUtR), the 8-row M9.0 acceptance battery, adversarial + fuzz sweep | M9.0-D | **queued** (seq 5) | — | — |
+| [ORD-160](ORD-160-T164-m90d-federation-acceptance.md) | T164 — M9.0-D: libp2p federation (peering records; direct loopback; AutoNAT/relay/DCUtR carried), the 8-row M9.0 acceptance battery, adversarial + fuzz sweep | M9.0-D | **done — verified** (development) | `c7e0ce6` | `t_096b7841` ✓ |
+
+**M9.0 complete 2026-12-31** — parts A (`5d9712d`), B (`c8f031f`), C (`4c1cb45` + iroh `33085cf`), D (`c7e0ce6`); `M9.0-EXIT.md`; D294–D298; 1021 tests. Carried: libp2p NAT traversal (AutoNAT/relay v2/DCUtR/rendezvous), live mounts with a driver, share AEAD revisit, model serving quotas (M3.5), Linux VM battery row.
 
 ## Overnight queue — owner-accepted sequence (2026-12-30/31)
 
@@ -208,8 +210,8 @@ one is verified and signed off):
 | 1 | [ORD-150](ORD-150-T154-config-palette-secrets-vault.md) | T154 — `codex config` palette + `.codex/.secrets` vault (+ keychain helper for ORD-159) | config/secrets | **done — verified** `2803d86`, 1007 tests, D296 |
 | 2 | [ORD-159](ORD-159-T163-m90c-iroh-home-mounts.md) | T163 — M9.0-C: keychain keys, roster verbs, workspace sets / `home attach`, mounts (iroh row unmet → 2b) | M9.0-C | **done (partial) — verified** `4c1cb45`, 1011 tests, D297 |
 | 2b | [ORD-159b](ORD-159b-T163b-m90c-iroh-transport.md) | T163b — iroh transport: stream abstraction + `IrohTransport` (dial-by-key, ticket, ALPN) | M9.0-C | **done — verified** `33085cf` (iroh 1.7.0); M9.0-C complete |
-| 3 | [ORD-160](ORD-160-T164-m90d-federation-acceptance.md) | T164 — M9.0-D: libp2p federation, acceptance battery, adversarial/fuzz | M9.0-D | **dispatched → development** |
-| 4 | [ORD-161](ORD-161-T165-sr13-nix-across-the-board.md) | T165 — SR-13: tree-sitter-nix reader, Nix host family, option parse | SR-13 | queued |
+| 3 | [ORD-160](ORD-160-T164-m90d-federation-acceptance.md) | T164 — M9.0-D: libp2p federation, acceptance battery, adversarial/fuzz | M9.0-D | **done — verified** `c7e0ce6`, 1021 tests, D298 — **M9.0 complete** |
+| 4 | [ORD-161](ORD-161-T165-sr13-nix-across-the-board.md) | T165 — SR-13: tree-sitter-nix reader, Nix host family, option parse | SR-13 | **dispatched → development** |
 | 5 | [ORD-162](ORD-162-T166-m55-workspace.md) | T166 — M5.5: workspace (pane tree, PTY relay, micro-panes, bars, find, themes, ghost/popup) | M5.5 | queued |
 | 6 | [ORD-163](ORD-163-T167-m57-journal-bars-glyphs.md) | T167 — M5.7: journal, bars, glyphs, metrics | M5.7 | queued |
 | 7 | [ORD-164](ORD-164-T168-m55b-depth-pointer-fonts-themes.md) | T168 — M5.5b: depth, pointer, fonts, themes | M5.5b | queued |
