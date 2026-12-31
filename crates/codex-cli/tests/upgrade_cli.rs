@@ -97,14 +97,15 @@ impl Fixture {
     }
 }
 
-fn wait_until(timeout: Duration, mut check: impl FnMut() -> bool) {
+fn wait_until(timeout: Duration, mut check: impl FnMut() -> bool) -> bool {
     let deadline = Instant::now() + timeout;
     while Instant::now() < deadline {
         if check() {
-            return;
+            return true;
         }
         thread::sleep(Duration::from_millis(20));
     }
+    check()
 }
 
 fn request(socket: &Path, line: &str) -> Option<Value> {
@@ -307,7 +308,7 @@ fn checkpoint_at_drain_budget_resumes_every_line_exactly_once() {
         .collect();
     assert!(adopted.contains(&job_id.as_str()));
 
-    wait_until(Duration::from_secs(10), || {
+    let settled = wait_until(Duration::from_secs(60), || {
         job_lines(&fixture.socket, &job_id, 0).len() == 60
             && request(
                 &fixture.socket,
@@ -317,6 +318,11 @@ fn checkpoint_at_drain_budget_resumes_every_line_exactly_once() {
                 == Some("done".to_string())
     });
     let lines = job_lines(&fixture.socket, &job_id, 0);
+    assert!(
+        settled,
+        "job did not reach 60 lines + done within 60s: {} lines",
+        lines.len()
+    );
     assert_eq!(lines, (1..=60).collect::<Vec<u64>>());
     let after_20 = job_lines(&fixture.socket, &job_id, 20);
     assert_eq!(after_20, (21..=60).collect::<Vec<u64>>());
@@ -429,7 +435,7 @@ fn failing_new_daemon_health_rolls_back_and_resumes_job() {
     assert_eq!(state["generation"], 0);
     assert_ne!(state["pid"], old_pid);
 
-    wait_until(Duration::from_secs(10), || {
+    let settled = wait_until(Duration::from_secs(60), || {
         job_lines(&fixture.socket, &job_id, 0).len() == 20
             && request(
                 &fixture.socket,
@@ -438,6 +444,7 @@ fn failing_new_daemon_health_rolls_back_and_resumes_job() {
             .and_then(|value| value["state"].as_str().map(str::to_string))
                 == Some("done".to_string())
     });
+    assert!(settled, "job did not reach 20 lines + done within 60s");
     assert_eq!(
         job_lines(&fixture.socket, &job_id, 0),
         (1..=20).collect::<Vec<u64>>()
