@@ -219,10 +219,21 @@ one is verified and signed off):
 | 9 | [ORD-166](ORD-166-T170-convergence-a.md) | T170 — convergence A: Adapter impls, ENV writes, lang intent builtins, facets, on-demand runners, leases | convergence | **done — verified** `4bf8e59`, 1119 tests, D304 |
 | 10 | [ORD-167](ORD-167-T171-convergence-b.md) | T171 — convergence B: ensure managers, man macros, licences, cache key, dev ensure, R178, R29, R23 | convergence | **done — verified** `eda9da8`, 1134 tests, D305 |
 | 11 | [ORD-168](ORD-168-T172-m3-t142-codex-models.md) | T172 — M3 pre-work T142: `codex-models` + `OrtEmbedder` (CPU-only) | M3 T142 | **done — verified** `5dee4a7`, 1152 tests, D306 |
-| 12 | [ORD-169](ORD-169-T173-release-hardening.md) | T173 — release hardening: cold-start budgets, release build/packaging, fuzzers, docs, S1 darwin capture | release | **dispatched → development** |
+| 12 | [ORD-169](ORD-169-T173-release-hardening.md) | T173 — release hardening: cold-start budgets, release build/packaging, fuzzers, docs, S1 darwin capture | release | **done — verified** `f75c9b0`, 1157 tests, D307 — **queue complete** |
 
 Decisions taken at ordering: TUI family starts now (D281 re-ratified for the family; `@desc`
 surfaces carry a fallback until M3); T142 allowed before the lease ends per `M3-DoR.md` §5 (the
 owner's acceptance of decisions 2–4); SR-13 implementation follows its existing spec fold
 (record status → folded in ORD-161). M3 proper (T143–T146) runs when `cards-full` completes and
 the GPU is free, alongside the tail of this queue.
+
+**Overnight queue complete (2026-12-31, ~06:00)** — all 14 orders (seq 0–12 incl. 2b) delivered,
+verified and signed off:
+ORD-158 CI fix (`5087b3d`, CI run 52852634877 success) · ORD-150 config palette + vault
+(`2803d86`, D296) · ORD-159 M9.0-C (`4c1cb45`, D297) · ORD-159b iroh (`33085cf`) · ORD-160 M9.0-D
+(`c7e0ce6`, D298, **M9.0 complete**) · ORD-161 SR-13 (`2ea702f`, D299) · ORD-162 M5.5
+(`2a9fe47`, D300) · ORD-163 M5.7 (`5b291a6`, D301) · ORD-164 M5.5b (`12796f5`, D302) · ORD-165
+M5.9 (`8b53cb0`, D303, **TUI family complete**) · ORD-166 convergence A (`4bf8e59`, D304) ·
+ORD-167 convergence B (`eda9da8`, D305) · ORD-168 T142 codex-models (`5dee4a7`, D306) · ORD-169
+release hardening (`f75c9b0`, D307). Test suite 999 → **1157** passing (two pre-existing timing
+flakes fixed: `upgrade_cli` wait_until, `daemon_cli` fixture start). Cold start 292 → **58.7 ms**.
