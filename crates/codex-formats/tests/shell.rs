@@ -178,3 +178,35 @@ fn zsh_and_bash_sniff_hints_and_load_orders() {
     assert!(surfaces.iter().any(|s| s.contains("environment.d")));
     assert!(surfaces.contains(&"/etc/paths".to_string()));
 }
+
+#[test]
+fn adapter_remove_reports_the_result_hash_of_the_removed_statement() {
+    use codex_formats::{Adapter, Op};
+    use codex_proto::{CellPath, DataValue};
+
+    let adapter = BashAdapter;
+    let old = b"export EDITOR=vi\nexport PAGER=less\n".to_vec();
+    let doc = Adapter::parse(&adapter, &old).expect("parse");
+    let cell: CellPath = "root.PAGER".parse().expect("cell");
+    let patch = Adapter::plan(
+        &adapter,
+        &doc,
+        &cell,
+        Op::SetRemove,
+        &DataValue::Str(String::new()),
+    )
+    .expect("plan remove");
+    assert_eq!(patch.replacement, "");
+    let range = codex_formats::resolve_range(&doc, &patch.anchor).expect("range");
+    let new = codex_formats::splice(&old, range, &patch.replacement).expect("splice");
+    assert_eq!(
+        new, b"export EDITOR=vi\n",
+        "the statement's whole line goes"
+    );
+    assert_eq!(
+        patch.result_hash,
+        *blake3::hash(&new).as_bytes(),
+        "the result hash is over the spliced bytes, not the old bytes"
+    );
+    Adapter::validate(&adapter, &old, &new, &patch).expect("validate passes on the removal");
+}

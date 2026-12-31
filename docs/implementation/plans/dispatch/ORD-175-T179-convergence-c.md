@@ -52,4 +52,46 @@ Executor: **development** session (sequential, `main`); persona per `AGENTS.md`.
 
 ## ACK
 
+ACK — ORD-175 (T179) taken: gate adapter registry (`crates/codex-write/src/select.rs`,
+`crates/codex-cli/src/write.rs`, `crates/codex-write/src/gate.rs`, `crates/codex-formats/**`),
+on-demand runner execution (`crates/codex-intent/**`, `crates/codex-cli/src/{cli.rs, intent_cmd.rs}`),
+section facets + dispatch (`crates/codex-proto/src/facet.rs`, `crates/codex-graph/**`,
+`crates/codex-toolchain/**`), `config env unset` (`env_cmd.rs`, `write.rs`, `help.rs`), new
+`crates/codex-cli/tests/convergence_c.rs`, `plans/CONVERGENCE-C-RESULTS.md`, record D313,
+`tests/CONVERGENCE-C-EXIT.md`, NEXT-STEPS.
+
 ## RESULT
+
+Delivered on `main`; `tests/CONVERGENCE-C-EXIT.md`; `docs/implementation/plans/CONVERGENCE-C-RESULTS.md`;
+record D313; NEXT-STEPS entry added.
+
+- **Gate adapter registry** — `crates/codex-write/src/select.rs`: `all()` = `[json, toml, fish, zsh,
+  bash, env]`; `adapter_for` resolves shell rc / ENV surfaces by name hint (`adapter_for_path`).
+  `crates/codex-cli/src/write.rs`: `adapter_set_cell` plans and commits through the gate
+  (`plan_write`/`commit_plan`, one CAS re-plan), same rendering; `unset_file_cell` for `unset`.
+  Gate: `canonicalize_root` (missing root), W2 `SetRemove` absent read-back, `SetAppend` scalar
+  string append, `--allow-outside-state` in the adapter-path outside refusal. Shell adapter:
+  `shell_plan` result hash over the spliced bytes for `SetRemove` (pinned by
+  `codex-formats/tests/shell.rs::adapter_remove_reports_the_result_hash_of_the_removed_statement`).
+- **On-demand runners** — `codex-intent`: `Goal::Install` (verb `install`, `Fields.package`),
+  `Registry::resolve_package`, `plan::build_install`, `RunOptions { allow_runners, dry_run }`,
+  `run::{execute_with, is_runner_step, run_on_demand}`, `StepOutcome { runner, argv }`,
+  `engine::run_with`. CLI `act run <sentence|id> [--yes] [--dry-run] [--json]`: refusal
+  `E_GRANT_DENIED` before any step runs; `--dry-run` → step `deferred`; `--yes` spawns the runner
+  argv and records runner, argv, exit; a failing runner is an `E_EXEC` step failure.
+- **Facets** — `Facet::{Chain, Doc, Values, Capabilities, Providers}` (section facets; the proto
+  test names them in `SECTION_FACETS`, count = §7.4 lists + section facets, every `ALL` facet must
+  be listed); `Graph::facets` fills missing wanted facets null-with-reason; `EnvResolver` `@chain`
+  and `@doc`/`@values` from the curated seed cards; `ToolchainResolver` `@capabilities`/`@providers`;
+  text `get env.X@chain` stays on the env renderer, `--json` reads the graph facet.
+- **`config env unset`** — `EnvCommand::Unset`, `env_cmd::run_unset`, `write::unset_file_cell`;
+  absent name `E_NOT_FOUND`; ENV surfaces judged against the config home (`--allow-outside`);
+  registry entry `config env unset` (old `env unset`).
+- **`dash`** — `shell.installed.<name>` resolves with `adapter` (`dash` → `bash`) and `@adapter`.
+- Tests: `codex-cli/tests/convergence_c.rs` (5), `codex-formats/tests/shell.rs` (+1), proto facet
+  test extended; `convergence_a.rs` and `m59.rs` unchanged and green.
+- `cargo fmt --all -- --check` clean; `cargo clippy --workspace --all-targets -- -D warnings`
+  clean; `cargo test --workspace --no-fail-fast` **1218 passed, 0 failed**; docs built.
+- Remains carried: env card man/`--help`/runtime probing; `bin.<cmd>.env` card cells not served
+  through the graph resolver (the seed lookup covers `env.<NAME>@doc`).
+

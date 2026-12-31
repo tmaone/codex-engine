@@ -275,6 +275,18 @@ impl Graph {
         let value = facets.value(Facet::Value).cloned();
         self.membership
             .apply_facets(path, value.as_ref(), &mut facets, self.home.as_deref());
+        // R10: a facet a resolver did not compute reads null with a reason, never an error
+        for &facet in wanted {
+            if facets.get(facet).is_none() {
+                facets.set_null(
+                    facet,
+                    codex_proto::NullReason::new(format!(
+                        "@{} is not computed for `{path}`",
+                        facet.name()
+                    )),
+                );
+            }
+        }
         facets.set(Facet::Epoch, DataValue::Int(self.epoch_int()));
         Ok(facets)
     }

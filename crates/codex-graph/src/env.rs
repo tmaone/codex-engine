@@ -227,9 +227,39 @@ impl Resolver for EnvResolver {
 
     fn facets(&self, path: &CellPath, wanted: &[Facet]) -> Result<FacetMap, CodexError> {
         let mut cell = self.resolve(path)?;
+        let var = (path.segments.len() == 1)
+            .then(|| self.var_name(path).ok())
+            .flatten();
         for &facet in wanted {
             if cell.facet_value(facet).is_some() || cell.facets.is_null(facet) {
                 continue;
+            }
+            if let Some(ref name) = var {
+                let doc = var_doc(name);
+                let value = match facet {
+                    Facet::Chain => serde_json::to_value(self.chain_rows(name))
+                        .ok()
+                        .and_then(|json| DataValue::from_json(json).ok()),
+                    Facet::Doc => doc.map(|doc| DataValue::Str(doc.doc)),
+                    Facet::Values => doc.map(|doc| {
+                        DataValue::List(doc.values.into_iter().map(DataValue::Str).collect())
+                    }),
+                    _ => None,
+                };
+                if let Some(value) = value {
+                    cell.set_facet(facet, value);
+                    continue;
+                }
+                if matches!(facet, Facet::Doc | Facet::Values) {
+                    cell.set_null_facet(
+                        facet,
+                        NullReason::new(format!(
+                            "no discovery card documents `{name}` (@{} comes from a card, §10.5)",
+                            facet.name()
+                        )),
+                    );
+                    continue;
+                }
             }
             let reason = match facet {
                 Facet::Size | Facet::Mtime | Facet::Ext => {
@@ -241,6 +271,31 @@ impl Resolver for EnvResolver {
         }
         Ok(cell.facets)
     }
+}
+
+/// The chain rows of `name` over the plane set the process environment stands for: the
+/// `system` plane holds the process snapshot and `program` inherits it (§10.2, §10.3).
+impl EnvResolver {
+    fn chain_rows(&self, name: &str) -> Vec<crate::planes::ChainRow> {
+        let mut set = crate::planes::PlaneSet::new();
+        set.ensure_plane("system");
+        set.ensure_plane("program");
+        for (var, value) in &self.vars {
+            set.add("system", var, Some(value.as_str()), "process env");
+        }
+        set.chain(name)
+    }
+}
+
+/// The discovery card entry for a variable, when a curated card documents it (§10.5).
+fn var_doc(name: &str) -> Option<crate::env_card::EnvVarDoc> {
+    let store = crate::env_card::CardStore::seed();
+    for card in store.cards.values() {
+        if let Some(doc) = card.get(name) {
+            return Some(doc.clone());
+        }
+    }
+    None
 }
 
 /// `$PATH` as a list of paths, split with the platform separator (`:` on Unix, `;` on Windows;

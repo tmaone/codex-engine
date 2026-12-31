@@ -160,6 +160,16 @@ pub enum Facet {
     Report,
     /// `@confidence` — the parse confidence of an intent (§15.1).
     Confidence,
+    /// `@chain` — the plane chain of an env variable (`env.<NAME>@chain`, §10.2/§10.3).
+    Chain,
+    /// `@doc` — the documentation line of an env variable or flag (discovery card, §10.3/§10.5).
+    Doc,
+    /// `@values` — the admitted values of a variable (discovery card, §10.3/§10.5).
+    Values,
+    /// `@capabilities` — a toolchain's capabilities with their providers (§11.1/§11.3).
+    Capabilities,
+    /// `@providers` — the providers of a capability or of a toolchain's capabilities (§11.3).
+    Providers,
 }
 
 /// Which §7.4 paragraph a facet comes from — for documentation and the completeness tests.
@@ -255,6 +265,11 @@ impl Facet {
         Facet::State,
         Facet::Report,
         Facet::Confidence,
+        Facet::Chain,
+        Facet::Doc,
+        Facet::Values,
+        Facet::Capabilities,
+        Facet::Providers,
     ];
 
     /// The static description of this facet.
@@ -695,6 +710,41 @@ impl Facet {
                 section: "§15.1",
                 meaning: "the parse confidence of an intent (§15.1)",
             },
+            F::Chain => FacetSpec {
+                name: "chain",
+                ty: "list",
+                group: FacetGroup::Section,
+                section: "§10.2–§10.3",
+                meaning: "the plane chain of an env variable as `{plane, value, state, source}` rows",
+            },
+            F::Doc => FacetSpec {
+                name: "doc",
+                ty: "string",
+                group: FacetGroup::Section,
+                section: "§10.3, §10.5",
+                meaning: "the documentation line of an env variable (its discovery card when one exists)",
+            },
+            F::Values => FacetSpec {
+                name: "values",
+                ty: "list",
+                group: FacetGroup::Section,
+                section: "§10.3, §10.5",
+                meaning: "the admitted values of an env variable from its discovery card",
+            },
+            F::Capabilities => FacetSpec {
+                name: "capabilities",
+                ty: "list",
+                group: FacetGroup::Section,
+                section: "§11.1, §11.3",
+                meaning: "a toolchain's capabilities, each with its providers (R123)",
+            },
+            F::Providers => FacetSpec {
+                name: "providers",
+                ty: "list",
+                group: FacetGroup::Section,
+                section: "§11.3",
+                meaning: "the providers of a capability, or of every capability of a toolchain (R123)",
+            },
         }
     }
 
@@ -1049,6 +1099,11 @@ mod tests {
         "confidence",
     ];
 
+    /// The section facets later than §7.4, each documented in its own section rather than a
+    /// §7.4 row: the env chain/doc/values facets (§10.2–§10.3, §10.5) and the toolchain
+    /// capabilities/providers facets (§11.1, §11.3).
+    const SECTION_FACETS: &[&str] = &["chain", "doc", "values", "capabilities", "providers"];
+
     #[test]
     fn facet_set_is_complete_against_7_4() {
         for name in SPEC_7_4.iter().chain(SPEC_7_4_V02.iter()) {
@@ -1057,8 +1112,34 @@ mod tests {
                 "facet `{name}` of §7.4 is missing from Facet::ALL"
             );
         }
-        // Every facet in ALL is documented by exactly one of the §7.4 lists or is a
-        // documented section facet — and nothing in ALL is an empty placeholder.
+        // Every facet in ALL is documented by exactly one of the §7.4 lists or is a named
+        // section facet (SECTION_FACETS) — an unnamed facet fails here.
+        for facet in Facet::ALL {
+            let name = facet.name();
+            let listed = SPEC_7_4.contains(&name)
+                || SPEC_7_4_V02.contains(&name)
+                || SECTION_FACETS.contains(&name);
+            assert!(
+                listed,
+                "facet `{name}` is in Facet::ALL but in none of SPEC_7_4, SPEC_7_4_V02 or SECTION_FACETS"
+            );
+        }
+        for name in SECTION_FACETS {
+            let facet = Facet::from_name(name)
+                .unwrap_or_else(|| panic!("section facet `{name}` is not in Facet::ALL"));
+            let spec = facet.spec();
+            assert_eq!(
+                spec.group,
+                FacetGroup::Section,
+                "`{name}` must be a section facet"
+            );
+            assert!(!spec.section.is_empty(), "`{name}` has no section");
+            assert!(
+                !SPEC_7_4.contains(name) && !SPEC_7_4_V02.contains(name),
+                "`{name}` is a §7.4 facet, not a section facet"
+            );
+        }
+        // Every facet in ALL has a non-empty spec — nothing in ALL is an empty placeholder.
         for facet in Facet::ALL {
             let spec = facet.spec();
             assert_eq!(spec.name, facet.name());
@@ -1080,7 +1161,11 @@ mod tests {
             assert_eq!(facet.to_string(), format!("@{name}"));
         }
         assert_eq!(seen.len(), Facet::ALL.len());
-        assert_eq!(Facet::ALL.len(), SPEC_7_4.len() + SPEC_7_4_V02.len());
+        assert_eq!(
+            Facet::ALL.len(),
+            SPEC_7_4.len() + SPEC_7_4_V02.len() + SECTION_FACETS.len(),
+            "Facet::ALL must be exactly the §7.4 lists plus the named section facets"
+        );
         assert_eq!(Facet::from_name("nope"), None);
         assert_eq!(Facet::from_name("@"), None);
     }

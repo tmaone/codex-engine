@@ -532,6 +532,26 @@ pub(crate) enum EnvCommand {
         #[arg(long)]
         allow_outside: bool,
     },
+    /// Remove a variable from a shell rc file or env surface through the write gate
+    Unset {
+        /// The variable name (`NAME`)
+        name: String,
+        /// The shell rc file or env surface (`~/.bashrc`, `environment.d/50-codex.conf`)
+        #[arg(long)]
+        file: std::path::PathBuf,
+        /// The write-gate root (must contain the file unless --allow-outside)
+        #[arg(long)]
+        root: std::path::PathBuf,
+        /// Print the plan only (no write)
+        #[arg(long)]
+        dry_run: bool,
+        /// Consent: commit through the write gate
+        #[arg(long)]
+        yes: bool,
+        /// Consent to a target outside the root (`--allow-outside-state`)
+        #[arg(long)]
+        allow_outside: bool,
+    },
 }
 
 /// The `codex theme` subcommands (M5.5b).
@@ -1971,6 +1991,12 @@ pub(crate) enum IntentCommand {
         /// Print the record as JSON
         #[arg(long)]
         json: bool,
+        /// The write grant: execute an on-demand runner step (nix run, uvx, npx)
+        #[arg(long)]
+        yes: bool,
+        /// Plan only: show the steps, spawn nothing
+        #[arg(long)]
+        dry_run: bool,
     },
     /// Re-evaluate the postconditions of an intent
     Verify {

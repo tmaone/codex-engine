@@ -12,7 +12,7 @@ use crate::capability::Registry;
 use crate::enumerate::now_unix;
 use crate::model::{Parsed, parse};
 use crate::plan::{DryRun, Plan, build, dry_run};
-use crate::run::{Outcome, UndoReport, execute, undo};
+use crate::run::{Outcome, UndoReport, execute_with, undo};
 use crate::verify::{Verification, verify_plan};
 
 /// The transaction states (§15.9): `understood → planned → dry-run → confirmed → running →
@@ -364,8 +364,20 @@ impl Engine {
         self.store.load(id)
     }
 
-    /// Execute the plan through the contract executor and verify it.
+    /// Execute the plan through the contract executor and verify it (no on-demand runner grant:
+    /// a plan with an on-demand `ensure` step is refused with `E_GRANT_DENIED`).
     pub fn run(&self, id: &str, graph: &Graph) -> Result<Record, CodexError> {
+        self.run_with(id, graph, crate::run::RunOptions::default())
+    }
+
+    /// Execute the plan with [`crate::run::RunOptions`]: `allow_runners` is the write grant for
+    /// on-demand runner steps (`nix run`, `uvx`, `npx`), `dry_run` plans them only.
+    pub fn run_with(
+        &self,
+        id: &str,
+        graph: &Graph,
+        options: crate::run::RunOptions,
+    ) -> Result<Record, CodexError> {
         let mut record = self.store.load(id)?;
         let plan = record
             .plan
@@ -409,9 +421,21 @@ impl Engine {
                 )));
             }
         };
+        if options.dry_run {
+            // a dry-run leaves the record planned and returns the planned outcome
+            crate::lease::release_lease(lease.token);
+            record.outcome = Some(execute_with(graph, &plan, options)?);
+            return Ok(record);
+        }
         record.lease = Some(lease.clone());
         record.blocked_by = None;
-        let outcome = execute(graph, &plan);
+        let outcome = match execute_with(graph, &plan, options) {
+            Ok(outcome) => outcome,
+            Err(error) => {
+                crate::lease::release_lease(lease.token);
+                return Err(error);
+            }
+        };
         crate::lease::release_lease(lease.token);
         record.txn.steps_done = outcome
             .steps

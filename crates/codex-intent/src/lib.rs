@@ -37,5 +37,8 @@ pub use plan::{
     DryRun, ManagerInstall, Plan, Risk, Step, StepOp, StepPreview, UndoOp, build, compile_envelope,
     compile_nodes, dry_run, manager_install,
 };
-pub use run::{Outcome, StepOutcome, UndoOutcome, UndoReport, execute, undo};
+pub use run::{
+    Outcome, RunOptions, StepOutcome, UndoOutcome, UndoReport, execute, execute_with,
+    is_runner_step, undo,
+};
 pub use verify::{CheckOutcome, Verification, evaluate, photos_library_count, verify_plan};

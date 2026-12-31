@@ -271,6 +271,82 @@ impl ShellResolver {
         cell
     }
 
+    /// The candidate shell names of `shell.installed`: the default set plus every shell
+    /// `/etc/shells` declares.
+    fn installed_names(&self) -> Vec<String> {
+        let mut names: Vec<String> = crate::shell::default_shell_names();
+        for shell in &self.host.login_shells {
+            let name = std::path::Path::new(shell)
+                .file_name()
+                .and_then(|name| name.to_str())
+                .unwrap_or("")
+                .to_string();
+            if !name.is_empty() && !names.contains(&name) {
+                names.push(name);
+            }
+        }
+        names
+    }
+
+    /// One `shell.installed` item: its declared/on_path flags and the adapter that writes it
+    /// (`dash` and the other POSIX shells share the `bash` adapter — the M5 carried seam).
+    fn shell_item(&self, name: &str) -> serde_json::Value {
+        let path_var = self.host.var("PATH").unwrap_or_default();
+        let declared = self.host.login_shells.iter().any(|shell| {
+            std::path::Path::new(shell)
+                .file_name()
+                .and_then(|f| f.to_str())
+                == Some(name)
+        });
+        let on_path = path_var
+            .split(':')
+            .filter(|dir| !dir.is_empty())
+            .any(|dir| std::path::Path::new(dir).join(name).is_file());
+        let adapter = match name {
+            "fish" => "fish",
+            "zsh" => "zsh",
+            "bash" | "sh" | "dash" | "ksh" | "mksh" | "ash" => "bash",
+            _ => "none",
+        };
+        serde_json::json!({
+            "name": name,
+            "posix": !matches!(name, "fish" | "csh" | "tcsh"),
+            "adapter": adapter,
+            "declared": declared,
+            "on_path": on_path,
+            "present": declared || on_path,
+        })
+    }
+
+    /// `shell.installed.<name>` (for example `shell.installed.dash`): the one shell's item, with
+    /// its adapter (`dash` resolves through the `bash` adapter's semantics: POSIX sh).
+    fn installed_named_cell(&self, path: &CellPath, name: &str) -> Result<Cell, CodexError> {
+        let names = self.installed_names();
+        if !names.iter().any(|candidate| candidate == name) {
+            return Err(CodexError::NotFound {
+                path: path.to_string(),
+                candidates: names,
+            });
+        }
+        let item = self.shell_item(name);
+        let adapter = item["adapter"].as_str().unwrap_or("none").to_string();
+        let value = DataValue::from_json(item).unwrap_or(DataValue::Null);
+        let mut cell = Cell::new(path.clone(), CellKind::Configuration, value.clone());
+        cell.set_facet(Facet::Value, value);
+        cell.set_facet(Facet::Adapter, DataValue::Str(adapter.clone()));
+        cell.set_facet(Facet::Kind, CellKind::Configuration.to_value());
+        cell.set_facet(Facet::Type, DataValue::Str("shell".to_string()));
+        cell.set_facet(
+            Facet::Desc,
+            DataValue::Str(format!(
+                "installed shell `{name}` — written through the {adapter} adapter"
+            )),
+        );
+        cell.set_facet(Facet::DescOrigin, DataValue::Str("generated".to_string()));
+        cell.set_facet(Facet::Tier, DataValue::Int(2));
+        Ok(cell)
+    }
+
     /// `shell.endpoints`: the entry points the shell domain exposes for a tool call.
     fn endpoints_cell(&self, path: &CellPath) -> Cell {
         let shell = self.resolved_default_shell();
@@ -391,6 +467,13 @@ impl Resolver for ShellResolver {
                     _ => String::new(),
                 };
                 return Ok(self.config_part_cell(path, &part));
+            }
+            if name == "installed" && path.segments.len() == 2 {
+                let shell = match &path.segments[1].kind {
+                    SegmentKind::Key(shell) => shell.clone(),
+                    _ => String::new(),
+                };
+                return self.installed_named_cell(path, &shell);
             }
             if path.segments.iter().any(|segment| segment.optional) {
                 return Ok(optional_null(path, &format!("`{name}` has no children")));

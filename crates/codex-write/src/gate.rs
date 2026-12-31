@@ -132,6 +132,35 @@ impl WritePlan {
     }
 }
 
+/// Canonicalise a gate root even when its leaf does not exist yet (a fresh config home): the
+/// longest existing ancestor is canonicalised and the remaining components appended, so the
+/// containment check stays a lexical prefix test on the resolved target.
+fn canonicalize_root(root: &std::path::Path) -> std::io::Result<std::path::PathBuf> {
+    if let Ok(canonical) = fs::canonicalize(root) {
+        return Ok(canonical);
+    }
+    let mut missing: Vec<std::ffi::OsString> = Vec::new();
+    let mut cursor = root.to_path_buf();
+    loop {
+        match cursor.parent() {
+            Some(parent) if !parent.as_os_str().is_empty() => {
+                if let Some(name) = cursor.file_name() {
+                    missing.push(name.to_os_string());
+                }
+                cursor = parent.to_path_buf();
+            }
+            _ => break,
+        }
+        if let Ok(mut canonical) = fs::canonicalize(&cursor) {
+            for component in missing.iter().rev() {
+                canonical.push(component);
+            }
+            return Ok(canonical);
+        }
+    }
+    fs::canonicalize(root)
+}
+
 /// Plan a write to `target` with `op` and `value` — **read-only** (§24.2 steps 1–5).
 ///
 /// 1. **resolve**: `~` expansion, absolute path, no `..`; the file must exist (`E_NOT_FOUND` — M1
@@ -191,7 +220,7 @@ pub fn plan_write(
             )
         }
     })?;
-    let root_canonical = fs::canonicalize(&opts.root).map_err(|err| {
+    let root_canonical = canonicalize_root(&opts.root).map_err(|err| {
         error(
             ErrorCode::UnsafePath,
             format!(
@@ -442,15 +471,20 @@ fn check_request_w2(
     value: &DataValue,
     old_value: Option<&DataValue>,
 ) -> Result<(), CodexError> {
-    let new_value = new_doc.value_at_selector(selector).map_err(|err| {
-        validation_with_payload(
-            format!(
-                "W2 semantic: the cell `{cell}` cannot be read back from the planned result: {}",
-                err.to_payload().message
-            ),
-            err.to_payload().span,
-        )
-    })?;
+    let new_value = match new_doc.value_at_selector(selector) {
+        Ok(value) => value,
+        // a remove op's success IS the cell being absent afterwards (shell rc / env lines)
+        Err(_) if op == Op::SetRemove => return Ok(()),
+        Err(err) => {
+            return Err(validation_with_payload(
+                format!(
+                    "W2 semantic: the cell `{cell}` cannot be read back from the planned result: {}",
+                    err.to_payload().message
+                ),
+                err.to_payload().span,
+            ));
+        }
+    };
     if let Some(old) = old_value
         && !old.is_null()
     {
@@ -493,6 +527,10 @@ fn appended_present(actual: &DataValue, value: &DataValue) -> bool {
             .iter()
             .all(|(key, expected)| map.get(key) == Some(expected)),
         (DataValue::List(items), expected) => items.iter().any(|item| item == expected),
+        // shell rc `+=` on a string variable appends `:addition` to the value
+        (DataValue::Str(actual), DataValue::Str(appended)) => {
+            !appended.is_empty() && actual.contains(appended.as_str())
+        }
         _ => false,
     }
 }

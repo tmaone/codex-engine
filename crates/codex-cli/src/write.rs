@@ -211,7 +211,9 @@ pub(crate) enum SetOutcome {
         /// The planned write.
         plan: codex_write::WritePlan,
     },
-    /// A write through the shared `Adapter` path (zsh / bash rc files and the ENV surfaces, T170).
+    /// A write through the shared `Adapter` path (zsh / bash rc files and the ENV surfaces, T170),
+    /// planned and committed through the write gate (T179: the adapters are registered, so the
+    /// commit records a `.codex-state` history entry and `rollback` restores it).
     Adapter {
         /// The planned write.
         plan: codex_formats::AdapterPlan,
@@ -223,7 +225,7 @@ pub(crate) enum SetOutcome {
 /// The root the ENV configuration surfaces are written against: the codex config home, so a
 /// real `/etc/environment` (or any temp fixture elsewhere) is outside it and needs the explicit
 /// outside-roots consent (`--allow-outside-state`).
-fn env_surface_root() -> PathBuf {
+pub(crate) fn env_surface_root() -> PathBuf {
     if let Some(dirs) = std::env::var_os("CODEX_CONFIG_HOME").filter(|value| !value.is_empty()) {
         return PathBuf::from(dirs);
     }
@@ -233,50 +235,131 @@ fn env_surface_root() -> PathBuf {
     PathBuf::from(".")
 }
 
-/// Plan + (unless dry-run) commit one write through the shared `Adapter` write path
-/// (`codex_formats::plan_adapter_write` → `commit_adapter_write`): the zsh / bash rc adapters
-/// and the ENV surfaces. `None` when the file is not one of those (the gate handles it).
+/// Plan + (unless dry-run) commit one write through the gate for a shell / env adapter file
+/// (`codex_formats::adapter_for_path` names zsh, bash and env surfaces; T179 registers them in
+/// `codex_write::select::all()`, so the commit goes through the gate's history and rollback).
+/// `None` when the file is not one of those (the gate handles it).
 fn adapter_set_cell(
     address: &Address,
     op: Op,
     value: &DataValue,
     dry_run: bool,
+    break_link: bool,
     allow_outside: bool,
 ) -> Option<Result<SetOutcome, CodexError>> {
-    let adapter = codex_formats::adapter_for_path(&address.file)?;
+    codex_formats::adapter_for_path(&address.file)?;
     let root = if codex_formats::is_env_surface(&address.file) {
         env_surface_root()
     } else {
         address.root.clone()
     };
-    let bytes = match std::fs::read(&address.file) {
-        Ok(bytes) => bytes,
-        Err(failure) => {
-            return Some(Err(CodexError::Coded(codex_proto::ErrorPayload::new(
-                codex_proto::ErrorCode::NotFound,
-                format!("{}: {failure}", address.file.display()),
-            ))));
+    let target = WriteTarget::new(&address.file, address.cell.clone());
+    Some(set_target_cell(
+        &target,
+        &root,
+        op,
+        value,
+        dry_run,
+        break_link,
+        allow_outside,
+    ))
+}
+
+fn adapter_plan_of(plan: &codex_write::WritePlan) -> codex_formats::AdapterPlan {
+    codex_formats::AdapterPlan {
+        adapter: plan.adapter.to_string(),
+        file: plan.file.clone(),
+        cell: plan.cell.clone(),
+        base_hash: plan.old_bytes_hash,
+        new_bytes: plan.new_bytes.clone(),
+        new_hash: plan.new_bytes_hash,
+        patch: plan.patch.clone(),
+    }
+}
+
+/// The consent hint the shell / env adapter path has always carried: an outside-root refusal
+/// names `--allow-outside-state` (convergence A tests pin the wording).
+fn consent_hint(error: CodexError, allow_outside: bool) -> CodexError {
+    if allow_outside {
+        return error;
+    }
+    match error {
+        CodexError::Coded(mut payload) if payload.code == ErrorCode::UnsafePath => {
+            if !payload.message.contains("--allow-outside-state") {
+                payload.message = format!(
+                    "{} (consent: re-run with --allow-outside-state)",
+                    payload.message
+                );
+            }
+            CodexError::Coded(payload)
         }
-    };
-    let cell = address.cell.clone();
-    let plan =
-        match codex_formats::plan_adapter_write(adapter, &address.file, &bytes, &cell, op, value) {
-            Ok(plan) => plan,
-            Err(error) => return Some(Err(error)),
-        };
-    if dry_run {
-        return Some(Ok(SetOutcome::Adapter {
-            plan,
-            committed: false,
-        }));
+        other => other,
     }
-    match codex_formats::commit_adapter_write(&root, &plan, allow_outside) {
-        Ok(_) => Some(Ok(SetOutcome::Adapter {
-            plan,
-            committed: true,
-        })),
-        Err(error) => Some(Err(error)),
+}
+
+/// Plan and (unless dry-run) commit one target through the gate, with the §9.4 one re-plan on a
+/// CAS `E_CONFLICT`. The outcome for a shell / env adapter target is rendered as before.
+fn set_target_cell(
+    target: &WriteTarget,
+    root: &Path,
+    op: Op,
+    value: &DataValue,
+    dry_run: bool,
+    break_link: bool,
+    allow_outside: bool,
+) -> Result<SetOutcome, CodexError> {
+    let plan_opts = PlanOptions::new(root)
+        .with_break_link(break_link)
+        .with_allow_outside_state(allow_outside);
+    let mut replanned = false;
+    loop {
+        let plan = plan_write(target, op, value, &plan_opts)
+            .map_err(|error| consent_hint(error, allow_outside))?;
+        if dry_run {
+            return Ok(SetOutcome::Adapter {
+                plan: adapter_plan_of(&plan),
+                committed: false,
+            });
+        }
+        let opts = commit_options()?;
+        match commit_plan(&plan, &opts) {
+            Ok(CommitOutcome::Committed(_record)) => {
+                return Ok(SetOutcome::Adapter {
+                    plan: adapter_plan_of(&plan),
+                    committed: true,
+                });
+            }
+            Ok(CommitOutcome::Unchanged) => {
+                return Ok(SetOutcome::Unchanged {
+                    file: plan.file.clone(),
+                });
+            }
+            Err(err) if should_replan(&err, replanned) => {
+                replanned = true;
+            }
+            Err(err) => return Err(consent_hint(err, allow_outside)),
+        }
     }
+}
+
+/// Remove a variable from a shell rc file or env surface through the gate (`config env unset`).
+pub(crate) fn unset_file_cell(
+    file: &Path,
+    cell: &codex_proto::CellPath,
+    root: &Path,
+    dry_run: bool,
+    allow_outside: bool,
+) -> Result<SetOutcome, CodexError> {
+    let target = WriteTarget::new(file, cell.clone());
+    set_target_cell(
+        &target,
+        root,
+        Op::SetRemove,
+        &DataValue::Str(String::new()),
+        dry_run,
+        false,
+        allow_outside,
+    )
 }
 
 /// Resolve one address, plan it through the write gate, commit it (one re-plan on the §9.4 CAS
@@ -291,9 +374,11 @@ pub(crate) fn set_cell(
 ) -> Result<SetOutcome, CodexError> {
     let env = AddressEnv::from_env();
     let address = resolve(addr, &env)?;
-    // the zsh / bash rc adapters and the ENV surfaces go through the shared `Adapter` write path
-    // (the same trait the fish adapter implements); the gate handles everything else
-    if let Some(outcome) = adapter_set_cell(&address, op, &value, dry_run, allow_outside) {
+    // the zsh / bash rc adapters and the ENV surfaces are registered in the gate's registry
+    // (T179) and commit through the gate too; their outcomes keep the adapter rendering
+    if let Some(outcome) =
+        adapter_set_cell(&address, op, &value, dry_run, break_link, allow_outside)
+    {
         return outcome;
     }
     let target = WriteTarget::new(&address.file, address.cell.clone());
@@ -349,14 +434,25 @@ pub(crate) fn run_set(
         }
     };
     let value = parse_value(value_text)?;
-    match set_cell(addr, op, value, dry_run, break_link, allow_outside)? {
+    let outcome = set_cell(addr, op, value, dry_run, break_link, allow_outside)?;
+    render_outcome(addr, op, &outcome, json)
+}
+
+/// Render one `set` outcome (text or `--json`); shared by `codex set` and `config env unset`.
+pub(crate) fn render_outcome(
+    addr: &str,
+    op: Op,
+    outcome: &SetOutcome,
+    json: bool,
+) -> Result<String, CodexError> {
+    match outcome {
         SetOutcome::DryRun { plan } => Ok(if json {
             plan.to_json()
         } else {
-            render_plan(&plan)
+            render_plan(plan)
         }),
         SetOutcome::Committed { record, warnings } => Ok(if json {
-            committed_json(Some(addr), &record, &warnings, false)
+            committed_json(Some(addr), record, warnings, false)
         } else {
             format!(
                 "committed: {addr} on {} (epoch {}, {} -> {})\n{}",
@@ -364,11 +460,11 @@ pub(crate) fn run_set(
                 record.epoch,
                 short_hex(&record.old_hash),
                 short_hex(&record.new_hash),
-                warning_lines(&warnings, &record.warnings)
+                warning_lines(warnings, &record.warnings)
             )
         }),
         SetOutcome::Unchanged { file } => Ok(if json {
-            unchanged_json(Some(addr), &file, record_op(op), false)
+            unchanged_json(Some(addr), file, record_op(op), false)
         } else {
             format!(
                 "unchanged: {addr} on {} — nothing to write\n",
@@ -389,7 +485,7 @@ pub(crate) fn run_set(
                     })
                     .to_string()
                 } else {
-                    codex_formats::render_adapter_plan(&plan)
+                    codex_formats::render_adapter_plan(plan)
                 })
             } else {
                 Ok(if json {

@@ -404,7 +404,7 @@ pub(crate) const CMDS: &[Cmd] = &[
     Cmd {
         path: "act run",
         old: "intent run",
-        args: "<\"<sentence>\" | id>",
+        args: "<sentence|id> [--yes]",
         about: "Run a sentence (plan first) or a stored intent id",
         caption: "ACT",
         hidden: false,
@@ -1000,6 +1000,16 @@ pub(crate) const CMDS: &[Cmd] = &[
         hidden: false,
         on_page: true,
         reference: "§10 planes",
+    },
+    Cmd {
+        path: "config env unset",
+        old: "env unset",
+        args: "<NAME>",
+        about: "Remove an env variable from a shell rc or env file",
+        caption: "CONFIG",
+        hidden: false,
+        on_page: true,
+        reference: "§10.3 env cells · §24 the write gate",
     },
     Cmd {
         path: "config theme",

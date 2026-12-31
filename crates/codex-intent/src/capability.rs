@@ -380,6 +380,81 @@ impl Registry {
     }
 
     /// Resolve a capability: all candidates (licence column intact), the chosen one, the state.
+    /// Resolve one named package as an install capability (`install <tool>`): present, an
+    /// on-demand runner on PATH (`nix run`, `uvx`, `npx`), or cannot — the same ensure chain
+    /// shape as a verb capability (§15.4).
+    pub fn resolve_package(&self, package: &str) -> Capability {
+        let found = probe_in_path(package, &self.path);
+        let present = found.is_some();
+        let install = if present {
+            None
+        } else {
+            on_demand_install(package, &self.path)
+        };
+        let state = if present {
+            CapabilityState::Present
+        } else if install.is_some() {
+            CapabilityState::Ensure
+        } else {
+            CapabilityState::Cannot
+        };
+        let candidate = Candidate {
+            tool: package.to_string(),
+            licence: "unknown".to_string(),
+            present,
+            path: found.map(|path| path.to_string_lossy().to_string()),
+            version: None,
+            switches: Vec::new(),
+            undo: "uninstall".to_string(),
+            dry_run: None,
+            install: install.clone(),
+            chosen: install.is_some() || present,
+        };
+        let runner = install.as_ref().filter(|install| install.is_on_demand());
+        let chain = vec![
+            ChainLink {
+                link: "present".to_string(),
+                available: present,
+                detail: if present {
+                    format!("{package} on PATH")
+                } else {
+                    format!("{package} is not on PATH")
+                },
+            },
+            ChainLink {
+                link: "on-demand".to_string(),
+                available: runner.is_some(),
+                detail: match runner {
+                    Some(install) => format!("{} ({package})", install.manager),
+                    None => format!(
+                        "no on-demand runner on PATH ({})",
+                        ON_DEMAND_RUNNERS.join(", ")
+                    ),
+                },
+            },
+            ChainLink {
+                link: "package-manager".to_string(),
+                available: false,
+                detail: format!("no package manager install path for {package}"),
+            },
+            ChainLink {
+                link: "cannot".to_string(),
+                available: state == CapabilityState::Cannot,
+                detail: if state == CapabilityState::Cannot {
+                    format!("nothing on this host can provide {package}")
+                } else {
+                    "not reached".to_string()
+                },
+            },
+        ];
+        Capability {
+            capability: format!("install.{package}"),
+            candidates: vec![candidate],
+            state,
+            chain,
+        }
+    }
+
     pub fn resolve(&self, capability: &str) -> Capability {
         let mut candidates: Vec<Candidate> = Vec::new();
         for spec in REGISTRY

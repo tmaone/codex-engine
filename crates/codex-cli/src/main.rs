@@ -292,7 +292,9 @@ fn main() -> ExitCode {
         } => eval_cmd::run_eval(expr, file, args, json),
         Command::Script { script, args, json } => eval_cmd::run_script_cmd(&script, &args, json),
         Command::Get { cell, json, pretty } => {
-            if let Some(code) = env_cmd::maybe_get(&cell) {
+            // the pretty text chain stays on the env renderer; `--json` reads the graph's
+            // `@chain` facet (T179)
+            if !json && let Some(code) = env_cmd::maybe_get(&cell) {
                 return ExitCode::from(u8::try_from(code).unwrap_or(1));
             }
             if let Some(seed_name) = type_cmd::seed_cell_arg(&cell) {

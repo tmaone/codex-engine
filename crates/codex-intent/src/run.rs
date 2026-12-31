@@ -1,14 +1,18 @@
 //! Execution through the M8.5 contract executor (`Executor`), the plan's undo (the reverse of the
 //! DAG), and the report.
 
+use std::process::Stdio;
+
 use serde::{Deserialize, Serialize};
 
 use codex_contract::{
     ContractState, Envelope, Executor, Mode, Node, NodeKind, NodeState, ResultChain,
 };
 use codex_graph::Graph;
+use codex_proto::{CodexError, ErrorCode, ErrorPayload};
 
-use crate::plan::{Plan, StepOp, compile_envelope};
+use crate::capability::ON_DEMAND_RUNNERS;
+use crate::plan::{Plan, Step, StepOp, compile_envelope};
 use crate::verify::{Verification, verify_plan};
 
 /// One step's execution outcome, read from the contract result chain.
@@ -28,6 +32,30 @@ pub struct StepOutcome {
     /// The tool exit code when there was one.
     #[serde(default)]
     pub exit: Option<i32>,
+    /// The on-demand runner of an `ensure` step (`nix`, `uvx`, `npx`), when the step ran one.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub runner: Option<String>,
+    /// The runner argv, when the step ran one.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub argv: Option<Vec<String>>,
+}
+
+/// Options for executing a plan (§15.4 on-demand runners, T179).
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct RunOptions {
+    /// The write grant: execute on-demand runner steps (`nix run`, `uvx`, `npx`).
+    pub allow_runners: bool,
+    /// Plan only: a runner step is shown (`deferred`), nothing is spawned.
+    pub dry_run: bool,
+}
+
+/// Whether `step` is an on-demand runner ensure step (§15.4: `nix run`, `uvx`, `npx`).
+pub fn is_runner_step(step: &Step) -> bool {
+    step.op == StepOp::Ensure
+        && step
+            .tool
+            .as_deref()
+            .is_some_and(|tool| ON_DEMAND_RUNNERS.contains(&tool))
 }
 
 /// What `run` returns.
@@ -64,6 +92,8 @@ fn step_outcomes(plan: &Plan, chain: &ResultChain) -> Vec<StepOutcome> {
                         .as_ref()
                         .map(|e| format!("{}: {}", e.kind, e.message)),
                     exit: node.exit,
+                    runner: None,
+                    argv: None,
                 },
                 None => StepOutcome {
                     id: step.id.clone(),
@@ -72,6 +102,8 @@ fn step_outcomes(plan: &Plan, chain: &ResultChain) -> Vec<StepOutcome> {
                     ok: true,
                     error: None,
                     exit: None,
+                    runner: None,
+                    argv: None,
                 },
             }
         })
@@ -93,11 +125,66 @@ fn find_node<'a>(chain: &'a ResultChain, id: &str) -> Option<&'a codex_contract:
 /// The plan compiles to an Anchored envelope (`compile_envelope`); transform steps whose tool
 /// writes to stdout (jq) have that stdout written to the step's `out` path by the engine, which
 /// is the engine's own diff becoming real.
-pub fn execute(graph: &Graph, plan: &Plan) -> Outcome {
-    let (envelope, state) = compile_envelope(plan, Mode::Apply);
+pub fn execute(graph: &Graph, plan: &Plan) -> Result<Outcome, CodexError> {
+    execute_with(graph, plan, RunOptions::default())
+}
+
+/// Execute a plan with options: on-demand runner steps (`nix run`, `uvx`, `npx`) are refused
+/// with `E_GRANT_DENIED` without the write grant (`allow_runners`), planned only in a dry-run,
+/// and executed under the grant — each spawn recorded in the step outcome (runner, argv, exit);
+/// a failing runner is a typed step failure, never a panic.
+pub fn execute_with(graph: &Graph, plan: &Plan, opts: RunOptions) -> Result<Outcome, CodexError> {
+    let runners: Vec<&Step> = plan.steps.iter().filter(|s| is_runner_step(s)).collect();
+    if let Some(step) = runners.first()
+        && !opts.allow_runners
+        && !opts.dry_run
+    {
+        return Err(CodexError::Coded(ErrorPayload::new(
+            ErrorCode::GrantDenied,
+            format!(
+                "on-demand runner step `{}` (`{}`) needs the write grant: re-run with --yes",
+                step.description,
+                step.argv.join(" ")
+            ),
+        )));
+    }
+    let mode = if opts.dry_run {
+        Mode::DryRun
+    } else {
+        Mode::Apply
+    };
+    let (envelope, state) = compile_envelope(plan, mode);
     let executor = Executor::new(graph);
     let chain = executor.execute(&envelope, &state);
-    let steps = step_outcomes(plan, &chain);
+    let mut steps = step_outcomes(plan, &chain);
+    // on-demand runner steps: deferred in a dry-run, spawned under the write grant
+    for step in &runners {
+        let runner = step
+            .argv
+            .first()
+            .cloned()
+            .or_else(|| step.tool.clone())
+            .unwrap_or_default();
+        let outcome = if opts.dry_run {
+            StepOutcome {
+                id: step.id.clone(),
+                op: step.op.name().to_string(),
+                state: "deferred".to_string(),
+                ok: true,
+                error: None,
+                exit: None,
+                runner: Some(runner),
+                argv: Some(step.argv.clone()),
+            }
+        } else {
+            run_on_demand(step, &runner)
+        };
+        if let Some(slot) = steps.iter_mut().find(|slot| slot.id == step.id) {
+            *slot = outcome;
+        } else {
+            steps.push(outcome);
+        }
+    }
     let mut changed = Vec::new();
     for step in &plan.steps {
         if !matches!(
@@ -130,13 +217,58 @@ pub fn execute(graph: &Graph, plan: &Plan) -> Outcome {
     let steps_ok = steps.iter().all(|s| s.ok);
     let ok = steps_ok && verification.ok;
     let summary = summarise(plan, &steps, &verification);
-    Outcome {
+    Ok(Outcome {
         chain,
         steps,
         verification,
         ok,
         summary,
         changed,
+    })
+}
+
+/// Spawn one on-demand runner step: `<runner> <args…>` (an argv array, never a shell string).
+/// A failing or unspawnable runner is a typed step failure carrying the exit code.
+fn run_on_demand(step: &Step, runner: &str) -> StepOutcome {
+    let argv = step.argv.clone();
+    let trailing: Vec<String> = argv.iter().skip(1).cloned().collect();
+    let base = StepOutcome {
+        id: step.id.clone(),
+        op: step.op.name().to_string(),
+        state: "failed".to_string(),
+        ok: false,
+        error: None,
+        exit: None,
+        runner: Some(runner.to_string()),
+        argv: Some(argv),
+    };
+    let output = std::process::Command::new(runner)
+        .args(&trailing)
+        .stdin(Stdio::null())
+        .output();
+    match output {
+        Ok(output) => {
+            let code = output.status.code();
+            let ok = code == Some(0);
+            StepOutcome {
+                state: if ok { "ok" } else { "failed" }.to_string(),
+                ok,
+                exit: code,
+                error: if ok {
+                    None
+                } else {
+                    Some(format!(
+                        "E_EXEC: on-demand runner `{runner}` exited with {code:?} ({})",
+                        String::from_utf8_lossy(&output.stderr).trim()
+                    ))
+                },
+                ..base
+            }
+        }
+        Err(error) => StepOutcome {
+            error: Some(format!("E_EXEC: cannot spawn `{runner}`: {error}")),
+            ..base
+        },
     }
 }
 

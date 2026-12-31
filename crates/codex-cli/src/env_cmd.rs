@@ -159,8 +159,9 @@ pub(crate) fn is_env_chain(expr: &str) -> bool {
         && (facet == "chain" || codex_graph::planes::Plane::parse(facet).is_some())
 }
 
-/// Handle `codex get env.<NAME>@chain` (the facet vocabulary lives in codex-proto; `@chain` is
-/// served here until it joins that set). Returns `None` when the expression is not one of ours.
+/// Handle the text form of `codex get env.<NAME>@chain` (the pretty chain block); `@chain` is in
+/// the codex-proto facet set from T179, so `--json` (and every other facet) reads the graph facet
+/// through the graph instead. Returns `None` when the expression is not one of ours.
 pub(crate) fn maybe_get(expr: &str) -> Option<i32> {
     if !is_env_chain(expr) {
         return None;
@@ -201,6 +202,14 @@ pub(crate) fn run(args: &EnvArgs) -> i32 {
                 *yes,
                 *allow_outside,
             ),
+            EnvCommand::Unset {
+                name,
+                file,
+                root,
+                dry_run,
+                yes,
+                allow_outside,
+            } => run_unset(name, file, root, *dry_run, *yes, *allow_outside),
         };
     }
     let set = match load_set(args.fixture.as_deref()) {
@@ -372,4 +381,87 @@ fn run_set(
             1
         }
     }
+}
+
+/// `codex config env unset NAME --file <surface> --root <root> [--dry-run] [--yes]`:
+/// remove one variable from a shell rc file or env surface (its whole line) through the write
+/// gate — the adapters are registered in the gate (T179), so the commit records a `.codex-state`
+/// history entry and `rollback` restores the line. An absent name is a typed `E_NOT_FOUND`.
+fn run_unset(
+    name: &str,
+    file: &Path,
+    root: &Path,
+    dry_run: bool,
+    yes: bool,
+    allow_outside: bool,
+) -> i32 {
+    if !name.chars().all(|c| c.is_ascii_alphanumeric() || c == '_') {
+        eprintln!("codex env: `{name}` is not a variable name");
+        return 2;
+    }
+    let Some(adapter) = codex_formats::adapter_for_path(file) else {
+        eprintln!(
+            "codex env: E_UNSUPPORTED: `{}` is not a shell rc file or env surface (zsh, bash, environment, environment.d/*.conf)",
+            file.display()
+        );
+        return 1;
+    };
+    let bytes = match std::fs::read(file) {
+        Ok(bytes) => bytes,
+        Err(error) => {
+            eprintln!("codex env: E_NOT_FOUND: {}: {error}", file.display());
+            return 1;
+        }
+    };
+    let document = match adapter.parse(&bytes) {
+        Ok(document) => document,
+        Err(error) => {
+            eprintln!("codex env: refused: {error}");
+            return 1;
+        }
+    };
+    if document.value_at_selector(name).is_err() {
+        eprintln!(
+            "codex env: E_NOT_FOUND: `{name}` is not set in {}",
+            file.display()
+        );
+        return 1;
+    }
+    // the in-file cell is `root.<NAME>`; the display address names the file
+    let display = format!("config.\"{}\".{name}", file.display());
+    let cell_text = format!("root.{name}");
+    let cell: codex_proto::CellPath = match cell_text.parse() {
+        Ok(cell) => cell,
+        Err(error) => {
+            eprintln!("codex env: {error}");
+            return 2;
+        }
+    };
+    let commit = yes && !dry_run;
+    // an ENV surface is judged against the config home (like `graph set`), not the given root,
+    // so `/etc/environment` and temp files need the explicit outside-roots consent
+    let gate_root = if codex_formats::is_env_surface(file) {
+        crate::write::env_surface_root()
+    } else {
+        root.to_path_buf()
+    };
+    let outcome =
+        match crate::write::unset_file_cell(file, &cell, &gate_root, !commit, allow_outside) {
+            Ok(outcome) => outcome,
+            Err(error) => {
+                eprintln!("codex env: refused: {error}");
+                return 1;
+            }
+        };
+    match crate::write::render_outcome(&display, codex_write::Op::SetRemove, &outcome, false) {
+        Ok(rendered) => print!("{rendered}"),
+        Err(error) => {
+            eprintln!("codex env: {error}");
+            return 1;
+        }
+    }
+    if !commit {
+        println!("nothing was written — re-run with --yes to save through the gate");
+    }
+    0
 }

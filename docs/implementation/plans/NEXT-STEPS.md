@@ -300,3 +300,14 @@ M5 **closed** (2026-12-30): `tests/M5-EXIT.md`; carried item: zsh/bash adapters 
   with `--mode`, legacy array without. Exit `tests/M3-T144-EXIT.md`; record D312;
   M3-T144-RESULTS.md. T145: node-unit sidecar + eval/latency gates.
 
+## T179 convergence C (2026-12-31)
+
+- Gate adapter registry: zsh/bash/env adapters in `codex-write::select::all()` — `graph set` on a
+  shell rc / ENV surface plans and commits through the gate (history, rollback, CAS re-plan).
+  On-demand runners executed by `act run` (`Goal::Install`, `RunOptions{allow_runners}`, `--yes`,
+  `--dry-run`; `E_GRANT_DENIED` without the grant; `E_EXEC` step failure). Section facets
+  `@chain`/`@doc`/`@values`/`@capabilities`/`@providers` in codex-proto and the graph dispatch
+  (null + reason for a cell without the facet); `config env unset` through the gate; `dash` through
+  the bash adapter (`shell.installed.<name>`). Exit `tests/CONVERGENCE-C-EXIT.md`; record D313;
+  CONVERGENCE-C-RESULTS.md. Remains carried: env card man/`--help`/runtime probing.
+

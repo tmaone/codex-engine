@@ -15,6 +15,24 @@ fn actor() -> String {
     )
 }
 
+/// One step line for the text report: the runner, its argv and the exit for an on-demand step.
+fn runner_line(step: &codex_intent::StepOutcome) -> String {
+    match (&step.runner, &step.argv) {
+        (Some(runner), Some(argv)) => format!(
+            "  {} {}: runner {} `{}` ({}{})\n",
+            step.op,
+            step.id,
+            runner,
+            argv.join(" "),
+            step.state,
+            step.exit
+                .map(|code| format!(", exit {code}"))
+                .unwrap_or_default()
+        ),
+        _ => String::new(),
+    }
+}
+
 fn record_json(record: &Record) -> Result<String, CodexError> {
     serde_json::to_string_pretty(record)
         .map_err(|error| validation(format!("cannot serialize the record: {error}")))
@@ -45,7 +63,12 @@ pub(crate) fn run_intent(cmd: crate::cli::IntentCommand) -> Result<String, Codex
                 Ok(out)
             }
         }
-        IntentCommand::Run { target, json } => {
+        IntentCommand::Run {
+            target,
+            json,
+            yes,
+            dry_run,
+        } => {
             let graph = crate::host_graph();
             let id = if engine.load(&target).is_ok() {
                 target.clone()
@@ -53,12 +76,50 @@ pub(crate) fn run_intent(cmd: crate::cli::IntentCommand) -> Result<String, Codex
                 let epoch = graph.epoch().get();
                 engine.plan(&target, &actor(), epoch)?.id
             };
-            let record = engine.run(&id, &graph)?;
+            if dry_run {
+                let record = engine.load(&id)?;
+                let plan = record
+                    .plan
+                    .clone()
+                    .ok_or_else(|| validation(format!("intent `{id}` has no plan")))?;
+                let outcome = codex_intent::execute_with(
+                    &graph,
+                    &plan,
+                    codex_intent::RunOptions {
+                        allow_runners: false,
+                        dry_run: true,
+                    },
+                )?;
+                return if json {
+                    serde_json::to_string_pretty(&outcome).map_err(|error| {
+                        validation(format!("cannot serialize the outcome: {error}"))
+                    })
+                } else {
+                    let mut out = format!("dry-run: {}\n", outcome.summary);
+                    for step in &outcome.steps {
+                        out.push_str(&runner_line(step));
+                    }
+                    Ok(out)
+                };
+            }
+            let record = engine.run_with(
+                &id,
+                &graph,
+                codex_intent::RunOptions {
+                    allow_runners: yes,
+                    dry_run: false,
+                },
+            )?;
             if json {
                 record_json(&record)
             } else {
                 let mut out = record.report_line();
                 out.push('\n');
+                if let Some(outcome) = &record.outcome {
+                    for step in &outcome.steps {
+                        out.push_str(&runner_line(step));
+                    }
+                }
                 Ok(out)
             }
         }

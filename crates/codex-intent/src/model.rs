@@ -24,6 +24,8 @@ pub enum Goal {
     Index,
     /// Find and remove duplicates.
     Dedupe,
+    /// Install one named tool (the ensure chain: present → on-demand runner → manager).
+    Install,
 }
 
 impl Goal {
@@ -37,6 +39,7 @@ impl Goal {
             Goal::GroupBy => "group.by",
             Goal::Index => "index",
             Goal::Dedupe => "dedupe",
+            Goal::Install => "install",
         }
     }
 
@@ -49,6 +52,7 @@ impl Goal {
             Goal::Format => "format.json",
             Goal::GroupBy | Goal::Index => "group.by",
             Goal::Dedupe => "dedupe.files",
+            Goal::Install => "install.tool",
         }
     }
 }
@@ -206,6 +210,9 @@ pub struct Fields {
     /// The success postconditions.
     #[serde(default)]
     pub success: Vec<Postcondition>,
+    /// The package to install (`install <tool>`), when the goal is `install`.
+    #[serde(default)]
+    pub package: Option<String>,
 }
 
 /// The parse result: the fields, the assumptions the engine made, and the questions it asks.
@@ -232,6 +239,7 @@ const VERBS: &[(&str, Goal)] = &[
     ("index", Goal::Index),
     ("dedupe", Goal::Dedupe),
     ("deduplicate", Goal::Dedupe),
+    ("install", Goal::Install),
 ];
 
 /// Parse a sentence into the six fields (§15.3).
@@ -365,12 +373,29 @@ pub fn parse(text: &str) -> Parsed {
         recent_days,
         downloaded,
     };
+    // `install <tool>`: the package is the word after the verb
+    let package = if goal == Goal::Install {
+        words
+            .iter()
+            .position(|w| w.starts_with("install"))
+            .and_then(|index| words.get(index + 1))
+            .map(|w| {
+                w.trim_matches(|c: char| {
+                    !(c.is_ascii_alphanumeric() || c == '_' || c == '-' || c == '+')
+                })
+                .to_string()
+            })
+            .filter(|w| !w.is_empty())
+    } else {
+        None
+    };
     let mut fields = Fields {
         goal,
         objects,
         destination,
         constraints,
         success: Vec::new(),
+        package,
     };
     fields.success = default_success(&fields);
     Parsed {
@@ -424,6 +449,7 @@ fn default_success(fields: &Fields) -> Vec<Postcondition> {
         Goal::GroupBy | Goal::Index | Goal::Format => Vec::new(),
         Goal::Import => Vec::new(),
         Goal::Dedupe => Vec::new(),
+        Goal::Install => Vec::new(),
     }
 }
 

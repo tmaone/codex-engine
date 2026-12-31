@@ -185,7 +185,9 @@ impl Plan {
 pub fn compile_nodes(plan: &Plan) -> Vec<Node> {
     plan.steps
         .iter()
-        .filter(|step| step.has_tool())
+        // on-demand runner steps run through `run::execute_with` (the runner argv, not a tool
+        // card), so they are not compiled into contract tool nodes
+        .filter(|step| step.has_tool() && !crate::run::is_runner_step(step))
         .map(|step| {
             let mut node = Node::new(
                 step.id.clone(),
@@ -260,6 +262,16 @@ pub fn build(
         destination: None,
         graph_epoch,
     };
+    if parsed.fields.goal == Goal::Install {
+        build_install(&mut plan, &parsed.fields, registry);
+        plan.risk = plan
+            .steps
+            .iter()
+            .map(|step| step.risk)
+            .max()
+            .unwrap_or(Risk::ReadOnly);
+        return plan;
+    }
     let set = enumerate(&parsed.fields.objects, home, now);
     if set.count == 0 {
         plan.questions.push(Question {
@@ -275,6 +287,7 @@ pub fn build(
         }
         Goal::Import => build_import(&mut plan, &parsed.fields, &set, home, registry),
         Goal::Dedupe => build_dedupe(&mut plan, &parsed.fields, &set, registry),
+        Goal::Install => build_install(&mut plan, &parsed.fields, registry),
     }
     plan.risk = plan
         .steps
@@ -283,6 +296,30 @@ pub fn build(
         .max()
         .unwrap_or(Risk::ReadOnly);
     plan
+}
+
+/// `install <tool>`: one ensure step through the ensure chain (present → on-demand runner →
+/// package manager → cannot), or a question when nothing on the host can provide the package.
+fn build_install(plan: &mut Plan, fields: &Fields, registry: &Registry) {
+    let Some(package) = fields.package.as_deref() else {
+        plan.questions.push(Question {
+            text: "install needs a package name (e.g. `install rsync`)".to_string(),
+            candidates: Vec::new(),
+        });
+        return;
+    };
+    let capability = registry.resolve_package(package);
+    if capability.state == CapabilityState::Cannot {
+        plan.questions.push(Question {
+            text: format!(
+                "cannot `install {package}` on this host: {}",
+                capability.why()
+            ),
+            candidates: vec!["put an on-demand runner on PATH: nix, uvx or npx".to_string()],
+        });
+        return;
+    }
+    ensure_step(plan, &capability, "s");
 }
 
 fn next_id(plan: &Plan, prefix: &str) -> String {

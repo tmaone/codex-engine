@@ -1,11 +1,14 @@
-//! The adapter registry: extension hint first (`.fish`, `.toml`, `.json`), then `sniff` (a
-//! content signature must be `Strong` and unique), else `E_UNSUPPORTED_FORMAT` naming the format
-//! and its read-only status.
+//! The adapter registry: extension hint first (`.fish`, `.toml`, `.json`), then the shell / env
+//! name hint (`~/.zshrc`, `~/.bashrc`, `environment`, `environment.d/*.conf` — the zsh, bash and
+//! env adapters of T170), then `sniff` (a content signature must be `Strong` and unique), else
+//! `E_UNSUPPORTED_FORMAT` naming the format and its read-only status.
 
 use std::path::Path;
 use std::sync::LazyLock;
 
-use codex_formats::{Adapter, Confidence, FishAdapter, JsonAdapter, TomlAdapter};
+use codex_formats::{
+    Adapter, BashAdapter, Confidence, EnvAdapter, FishAdapter, JsonAdapter, TomlAdapter, ZshAdapter,
+};
 use codex_proto::{CodexError, ErrorCode};
 
 use crate::error_hint;
@@ -13,10 +16,13 @@ use crate::error_hint;
 static JSON: LazyLock<JsonAdapter> = LazyLock::new(JsonAdapter::new);
 static TOML: LazyLock<TomlAdapter> = LazyLock::new(TomlAdapter::new);
 static FISH: LazyLock<FishAdapter> = LazyLock::new(FishAdapter::new);
+static ZSH: ZshAdapter = ZshAdapter;
+static BASH: BashAdapter = BashAdapter;
+static ENV: EnvAdapter = EnvAdapter;
 
-/// All adapters in tie order (json, toml, fish).
-fn all() -> [&'static dyn Adapter; 3] {
-    [&*JSON, &*TOML, &*FISH]
+/// All registered adapters in tie order: json, toml, fish, zsh, bash, env.
+pub(crate) fn all() -> [&'static dyn Adapter; 6] {
+    [&*JSON, &*TOML, &*FISH, &ZSH, &BASH, &ENV]
 }
 
 /// Pick the writable adapter for a target file.
@@ -36,6 +42,10 @@ pub fn adapter_for(path: &Path, bytes: &[u8]) -> Result<&'static dyn Adapter, Co
         Some("fish") => return Ok(&*FISH),
         Some("nix") => return Err(unsupported(path, extension.as_deref())),
         _ => {}
+    }
+    // shell rc files and ENV surfaces have no distinctive extension: the file name decides
+    if let Some(adapter) = codex_formats::adapter_for_path(path) {
+        return Ok(adapter);
     }
     let mut strong: Vec<&'static dyn Adapter> = Vec::new();
     for adapter in all() {

@@ -197,7 +197,9 @@ fn shell_plan(doc: &Document, target: &CellPath, op: Op, value: &DataValue) -> R
         }
     };
     let replacement = splice_out.replacement.clone();
-    let new_bytes = if replacement.is_empty() {
+    // the splice is the anchor range with the replacement (empty for a removal: the statement's
+    // whole line goes); the result hash is over the spliced bytes in every case
+    let new_bytes = if replacement.is_empty() && !matches!(op, Op::SetRemove | Op::Rollback) {
         doc.bytes().to_vec()
     } else {
         let anchor = Anchor::new(kind, name.clone());

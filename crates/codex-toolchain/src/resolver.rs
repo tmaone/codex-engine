@@ -121,8 +121,49 @@ impl Resolver for ToolchainResolver {
         Ok(children)
     }
 
-    fn facets(&self, path: &CellPath, _wanted: &[Facet]) -> Result<FacetMap, CodexError> {
-        Ok(self.resolve(path)?.facets)
+    fn facets(&self, path: &CellPath, wanted: &[Facet]) -> Result<FacetMap, CodexError> {
+        let mut facets = self.resolve(path)?.facets;
+        let keys = keys_of(path).unwrap_or_default();
+        if keys.is_empty() {
+            return Ok(facets);
+        }
+        let (toolchain, lock) = self.toolchain_for(&keys)?;
+        for &facet in wanted {
+            match facet {
+                Facet::Capabilities => {
+                    let value = toolchain.facets_json(lock.as_ref())["capabilities"].clone();
+                    if let Ok(data) = DataValue::from_json(value) {
+                        facets.set(Facet::Capabilities, data);
+                    }
+                }
+                Facet::Providers => {
+                    let rows: Vec<JsonValue> = toolchain
+                        .capabilities()
+                        .into_iter()
+                        .map(|(capability, providers)| {
+                            json!({
+                                "capability": capability,
+                                "providers": providers
+                                    .iter()
+                                    .map(|provider| json!({
+                                        "tool": provider.tool,
+                                        "layer": provider.layer,
+                                        "available": provider.available,
+                                        "confidence": provider.confidence,
+                                        "toolchain": toolchain.id_text,
+                                    }))
+                                    .collect::<Vec<_>>(),
+                            })
+                        })
+                        .collect();
+                    if let Ok(data) = DataValue::from_json(json!(rows)) {
+                        facets.set(Facet::Providers, data);
+                    }
+                }
+                _ => {}
+            }
+        }
+        Ok(facets)
     }
 }
 
