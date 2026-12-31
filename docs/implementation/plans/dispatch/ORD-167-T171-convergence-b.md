@@ -28,12 +28,7 @@ Close the remaining carried items that are small but real:
 8. **R29 — ephemeral `nix run`** offer in the plan (job/ensure).
 9. **R23 — verb-sequence job body** (M6 carried: partial) — a job defined by a verb sequence in
    `jobs.toml` runs through the same resolver.
-10. **Flake fix (observed 2026-12-31, M9.0-C verification)** — `crates/codex-cli/tests/upgrade_cli.rs`
-    `checkpoint_at_drain_budget_resumes_every_line_exactly_once` failed once under parallel
-    `cargo test` load (59/60 lines at the 10 s `wait_until` cutoff; passes alone in 13.9 s):
-    make `wait_until` report a clear failure (assert the condition with a generous timeout, or
-    poll the job state `done` first then the lines), and size the timeout so it holds on a loaded
-    runner. Grep sibling `wait_until` uses in `upgrade_cli.rs` / `m7_cli.rs` for the same class.
+~~10. Flake fix~~ — done by the researcher 2026-12-31 (`wait_until` returns bool, 60 s asserts; `upgrade_cli` 6/6).
 
 ## Scope (allowed paths)
 `crates/codex-intent/**`, `crates/codex-toolchain/**`, `crates/codex-dev/**`,
@@ -50,8 +45,6 @@ install packages or touch `/etc`.
 3. a changed card file (content hash change) re-grounds; unchanged mtime+content serves cache;
 4. `dev.<subdomain>` ensure plan for a missing tool (dry-run) names the manager;
 5. `jobs.toml` verb-sequence job runs (`codex job run`), result in the audit log;
-5b. the `upgrade_cli` flake is gone: the test passes under full parallel `cargo test` (run the
-    whole suite twice, or the test with `--test-threads` default load) with a loud wait_until;
 6. `codex fmt --check`, clippy clean, `cargo test --workspace --no-fail-fast` green; exit doc;
    `## ACK` / `## RESULT`; commit + push `main`.
 
