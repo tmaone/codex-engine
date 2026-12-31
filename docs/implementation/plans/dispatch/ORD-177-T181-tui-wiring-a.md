@@ -24,6 +24,14 @@ The workspace stops running on canned data:
    sample live at their cadences (cpu/mem 1 Hz, disk io 5 s) inside the TUI loop; idle loop
    still ≤ 1 wake/s (the M5.5 acceptance holds).
 5. `codex tui` / `i` opens the workspace with these loaders; no new top-level verbs.
+6. **The interactive default is no longer empty** (finding, 2026-12-31): `tui_cmd.rs` today builds
+   `App::new()` and runs it with nothing wired — the default two-pane workspace (native `graph`
+   pane + prompt pane) has an empty pane body and the bar segments (`state`, `fg`, `loc`, `dir`,
+   `clock`, …) are unfilled; only the `--snapshot` path fakes `dir`/`clock`/`state`. Wire the
+   interactive path: the graph pane body is drawn from the graph (the current location's cells),
+   the bars compute their segments live (`dir` from cwd, `clock`, `state` from the prompt/job
+   table), the prompt accepts input, and the views (`:view sessions|jobs|metrics|planes`) open
+   with the live store.
 
 ## Scope (allowed paths)
 `crates/codex-tui/**`, `crates/codex-journal/**`, `crates/codex-graph/**` (the session
@@ -42,7 +50,10 @@ resolver/cells), `crates/codex-cli/src/` (`tui_cmd.rs`, `session_cmd.rs`) + test
    wake count ≤ 1/s unchanged.
 4. `codex tui` starts with the live loaders (no fixture flag needed); the M5.5/M5.7 tests pass
    (or are updated with the reason recorded).
-5. `cargo fmt --check`, `clippy --workspace --all-targets -- -D warnings`, `cargo test
+5. Interactive default: the graph pane shows real cells (non-empty body), the bars show live
+   `dir`/`clock`/`state` values (no placeholders, no dashes), the prompt takes input; snapshot
+   mode keeps its deterministic values.
+6. `cargo fmt --check`, `clippy --workspace --all-targets -- -D warnings`, `cargo test
    --workspace --no-fail-fast` green; exit doc; record D0315; `## ACK` / `## RESULT`; commit +
    push `main`.
 
