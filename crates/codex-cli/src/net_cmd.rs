@@ -195,6 +195,8 @@ pub(crate) fn run_net(cmd: crate::cli::NetCommand) -> Result<String, CodexError>
             );
             let mut client = NodeClient::connect(&peer, &key, &catalog)
                 .map_err(|error| validation(format!("cannot reach {peer}: {error}")))?;
+            // T187: the peer's roster (carried in HELLO) merges on connect — no `net sync` needed
+            let _ = client.absorb_roster(&state_dir);
             let reply = client
                 .join(&code, &key)
                 .map_err(|error| validation(error.to_string()))?;
@@ -504,6 +506,7 @@ pub(crate) fn run_net(cmd: crate::cli::NetCommand) -> Result<String, CodexError>
                     NodeClient::connect(&alias.addr, &key, &catalog).map_err(|error| {
                         validation(format!("{} is unavailable: {error}", alias.addr))
                     })?;
+                let _ = client.absorb_roster(&state_dir);
                 let remote = client
                     .caps()
                     .map_err(|error| validation(error.to_string()))?;
@@ -719,6 +722,7 @@ pub(crate) fn run_net(cmd: crate::cli::NetCommand) -> Result<String, CodexError>
             let catalog = catalog_for(&state_dir)?;
             let mut client = NodeClient::connect(&addr, &key, &catalog)
                 .map_err(|error| validation(format!("cannot reach {addr}: {error}")))?;
+            let _ = client.absorb_roster(&state_dir);
             let mut log = load_log(&state_dir).map_err(|error| validation(error.to_string()))?;
             let local: Vec<codex_netnode::Value> = log.to_values();
             let remote_events = client
@@ -1608,8 +1612,9 @@ fn connect_to(
             .map(|meta| meta.network_id)
             .unwrap_or_default(),
     );
-    let client = NodeClient::connect(&alias.addr, &key, &catalog)
+    let mut client = NodeClient::connect(&alias.addr, &key, &catalog)
         .map_err(|error| validation(format!("{} is unavailable: {error}", alias.addr)))?;
+    let _ = client.absorb_roster(state_dir);
     Ok((client, alias))
 }
 

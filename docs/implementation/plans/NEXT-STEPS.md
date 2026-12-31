@@ -382,3 +382,12 @@ M5 **closed** (2026-12-30): `tests/M5-EXIT.md`; carried item: zsh/bash adapters 
 - Carried (D330): iroh relayed path offline test (local iroh-relay server), roster gossip without
   net sync, remote node.<alias>.graph.get/tree, two-network N9 peering.
 
+## T187 M9.1 part A continuation (2026-12-31) — carried three landed, all six PASS
+
+- iroh relayed path exercised offline (local relay server, custom RelayMode, relay-vs-direct
+  selected path asserted, E_UNAVAILABLE/E_TIMEOUT); roster anti-entropy over HELLO (no net sync);
+  remote node.<alias>.graph.get/tree under graph.read with E_GRANT_DENIED and mapped errors; N9
+  2+2 peering verified (`m90d_federation`). 1257 tests; D330 updated; exit rows all PASS.
+- Carried onward: the full host resolvers (machine/models/dev) are not mounted server-side for
+  `node.<alias>.graph.*` (the base host graph `env`/`fs`/`bin` is).
+

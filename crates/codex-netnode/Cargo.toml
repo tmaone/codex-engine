@@ -30,5 +30,12 @@ tokio = { version = "1.55.1", features = ["rt-multi-thread", "rt", "time", "macr
 libp2p = { version = "0.57.1", default-features = false, features = ["tokio", "tcp", "noise", "yamux", "macros", "identify", "autonat", "relay", "dcutr", "rendezvous", "ping"] }
 libp2p-stream = "0.5.0-alpha"
 
+[features]
+# Local test relay support (T187): builds the custom-relay transports with the relay
+# certificate check skipped so a self-signed in-process test relay works. Enabled for this
+# crate's own tests through the self dev-dependency below; never enabled for dependents.
+relay-test-tls = ["iroh/test-utils"]
+
 [dev-dependencies]
 tempfile = "3"
+codex-netnode = { path = ".", features = ["relay-test-tls"] }

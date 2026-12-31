@@ -86,3 +86,23 @@ Partial, recorded honestly (D330; `tests/M9.1-A-EXIT.md`; `docs/implementation/p
 - `cargo fmt --all -- --check` clean; clippy workspace `-D warnings` clean; tests **1253 passed,
   0 failed** (1250 + 3).
 
+### Continuation (same day) — RESULT
+
+All six acceptance items now PASS (`tests/M9.1-A-EXIT.md`; `M9.1-A-RESULTS.md`; D330 updated).
+
+- **1** iroh relayed path offline: local relay (`iroh::test_utils::run_relay_server`), custom
+  `RelayMode::Custom`, `clear_ip_transports`; session flows relayed (selected path relay),
+  direct preferred with a direct address (selected path direct); dead ticket
+  `E_UNAVAILABLE`/`E_TIMEOUT`; `tests/relay.rs` (2 tests).
+- **2** libp2p traversal (prior pass) + N9 2 + 2 two-network peering verified
+  (`tests/m90d_federation.rs`, two local networks).
+- **3** roster events in the HELLO reply, merged on `connect()` (`absorb_roster`) at every
+  connect site — no `net sync`; `m91a.rs::a_roster_change_reaches_a_peer_on_its_next_request_without_net_sync`.
+- **6** `node.<alias>.graph.get`/`tree` over `GET`/`TREE` with `domain: "graph"` under
+  `graph.read` (rule gate, peering expose, client federation_ask), default deny, remote errors
+  mapped; `m91a.rs::a_remote_node_serves_its_host_graph_under_a_grant_and_denies_an_ungranted_domain`.
+- **4, 5** unchanged from the first pass (verified).
+- fmt clean; clippy workspace `-D warnings` clean; `cargo test --workspace --no-fail-fast`
+  **1257 passed, 0 failed**; commit on `main`, not pushed. Carried onward: the wider host
+  resolvers (machine/models/dev) are not mounted server-side for `node.<alias>.graph.*`.
+

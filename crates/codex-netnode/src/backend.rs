@@ -65,12 +65,15 @@ impl RemoteBackend {
             .map(|meta| meta.network_id)
             .unwrap_or_default();
         let catalog = Catalog::build(&key, &network);
-        NodeClient::connect(&alias.addr, &key, &catalog).map_err(|error| {
+        let mut client = NodeClient::connect(&alias.addr, &key, &catalog).map_err(|error| {
             coded(
                 ErrorCode::Unavailable,
                 format!("node `{}`: {error}", alias.alias),
             )
-        })
+        })?;
+        // T187: the peer's roster (carried in HELLO) merges on connect
+        let _ = client.absorb_roster(&self.state_dir);
+        Ok(client)
     }
 
     /// Federation (SR-14): when the peer belongs to another network, the local roster's peering
@@ -279,6 +282,128 @@ impl codex_graph::node::NodeBackend for RemoteBackend {
                     desc: format!("the signed capability catalog of `{}`", alias.alias),
                     source: format!("node:{}", alias.addr),
                 })
+            }
+            "graph" => {
+                // `node.<alias>.graph.get.<path…>` and `node.<alias>.graph.tree[.<prefix…>]`
+                // (T187): the node's host graph under the `graph.read` grant, default deny.
+                let head = rest.get(1).map(String::as_str).unwrap_or("");
+                match head {
+                    "get" => {
+                        let path = rest[2..].join(".");
+                        if path.is_empty() {
+                            return Err(coded(
+                                ErrorCode::Validation,
+                                "node.<alias>.graph.get needs a cell path",
+                            ));
+                        }
+                        let peering =
+                            self.federation_ask(alias, &client, "graph.read", "GET", &path)?;
+                        let reply = client.graph_get(&path).map_err(|error| {
+                            coded(
+                                ErrorCode::Unavailable,
+                                format!("node `{}`: {error}", alias.alias),
+                            )
+                        })?;
+                        match reply {
+                            Reply::Value(message) => {
+                                self.audit_out_p(
+                                    alias,
+                                    "GET",
+                                    "graph.read",
+                                    &path,
+                                    &Decision::Allow,
+                                    &peering,
+                                );
+                                Ok(NodeAnswer {
+                                    value: DataValue::from_json(
+                                        message
+                                            .get("value")
+                                            .map(Value::to_json)
+                                            .unwrap_or(json!(null)),
+                                    )
+                                    .unwrap_or(DataValue::Null),
+                                    type_label: "Graph[cell]".to_string(),
+                                    desc: format!(
+                                        "`{path}` of the host graph of `{}`",
+                                        alias.alias
+                                    ),
+                                    source: format!("node:{}", alias.addr),
+                                })
+                            }
+                            Reply::Error { code, message } => {
+                                self.audit_out_p(
+                                    alias,
+                                    "GET",
+                                    "graph.read",
+                                    &path,
+                                    &Decision::Deny(message.clone()),
+                                    &peering,
+                                );
+                                Err(reply_error(&path, &code, &message))
+                            }
+                        }
+                    }
+                    "tree" => {
+                        let prefix = rest[2..].join(".");
+                        let peering =
+                            self.federation_ask(alias, &client, "graph.read", "TREE", &prefix)?;
+                        let reply = client.graph_tree(&prefix).map_err(|error| {
+                            coded(
+                                ErrorCode::Unavailable,
+                                format!("node `{}`: {error}", alias.alias),
+                            )
+                        })?;
+                        match reply {
+                            Reply::Value(message) => {
+                                self.audit_out_p(
+                                    alias,
+                                    "TREE",
+                                    "graph.read",
+                                    &prefix,
+                                    &Decision::Allow,
+                                    &peering,
+                                );
+                                Ok(NodeAnswer {
+                                    value: DataValue::from_json(
+                                        message
+                                            .get("keys")
+                                            .map(Value::to_json)
+                                            .unwrap_or(json!([])),
+                                    )
+                                    .unwrap_or(DataValue::Null),
+                                    type_label: "List[String]".to_string(),
+                                    desc: format!(
+                                        "the graph children of `{prefix}` on `{}`",
+                                        alias.alias
+                                    ),
+                                    source: format!("node:{}", alias.addr),
+                                })
+                            }
+                            Reply::Error { code, message } => {
+                                self.audit_out_p(
+                                    alias,
+                                    "TREE",
+                                    "graph.read",
+                                    &prefix,
+                                    &Decision::Deny(message.clone()),
+                                    &peering,
+                                );
+                                Err(reply_error(&prefix, &code, &message))
+                            }
+                        }
+                    }
+                    other => {
+                        let path = if other.is_empty() {
+                            format!("node.{alias_name}.graph")
+                        } else {
+                            format!("node.{alias_name}.graph.{other}")
+                        };
+                        Err(CodexError::NotFound {
+                            path,
+                            candidates: vec!["get".to_string(), "tree".to_string()],
+                        })
+                    }
+                }
             }
             "config" => {
                 if rest.len() == 1 {

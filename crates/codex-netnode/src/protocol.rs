@@ -97,6 +97,8 @@ pub const IMPLEMENTED: &[&str] = &[
 pub const E_NOT_FOUND: &str = "E_NOT_FOUND";
 /// The peer is offline or unreachable.
 pub const E_UNAVAILABLE: &str = "E_UNAVAILABLE";
+/// The request or dial did not complete in time.
+pub const E_TIMEOUT: &str = "E_TIMEOUT";
 /// No grant covers the request.
 pub const E_GRANT_DENIED: &str = "E_GRANT_DENIED";
 /// The grant needs a confirmation (`confirm = "outside_roots"`).

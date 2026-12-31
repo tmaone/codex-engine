@@ -23,3 +23,26 @@ M9.1 part A delivered in part; `tests/M9.1-A-EXIT.md`; `docs/implementation/plan
   (6) remote `node.<alias>.graph.get/tree` with `E_GRANT_DENIED` and remote error mapping.
 - The composed-behaviour derive needs `#![allow(unreachable_code)]` in one module (generated
   arm read as unreachable by rustc).
+
+## Continuation (same day): the carried three landed — all six items PASS
+
+- **iroh relayed path.** `bind_relay_only` / `bind_with_relay` with `RelayMode::Custom` and
+  `clear_ip_transports`; the local relay in tests is `iroh::test_utils::run_relay_server`
+  (feature `relay-test-tls` enables `iroh/test-utils` for this crate's tests only; no
+  internet); selected path asserted relay
+  (`Some(true)`) when only the relay exists and direct (`Some(false)`) when a direct address is
+  present; `Shared::dial` timeout maps to `E_UNAVAILABLE`/`E_TIMEOUT` (`protocol::E_TIMEOUT`
+  added). Custom-relay modes skip relay certificate verification (the local test relay is
+  self-signed).
+- **roster anti-entropy.** The roster events travel in the `HELLO` reply; `NodeClient::connect`
+  captures them and `absorb_roster(state_dir)` merges them at every connect site — no `net sync`
+  needed; an offline peer converges on reconnect. Only events of the node's own network are
+  merged (a federated peer's roster never pollutes the log). `m90a` now sees `net sync` report
+  `added: 0` on catch-up because the connect absorbed the event first.
+- **remote graph.** `GET`/`TREE` with `domain: "graph"` serve the node's own host graph
+  (`Graph::host()` roots `env`/`fs`/`bin`) under `graph.read` (gate + peering `expose` +
+  client `federation_ask`), default deny; the backend resolves
+  `node.<alias>.graph.get`/`tree` and maps remote errors; caps/config unchanged. The wider host
+  resolvers (machine/models/dev) are not mounted server-side yet — carried.
+- **N9**: the 2 + 2 two-network peering test is `m90d_federation.rs` (two local networks).
+

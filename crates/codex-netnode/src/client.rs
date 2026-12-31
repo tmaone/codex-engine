@@ -5,6 +5,7 @@ use crate::drisl::Value;
 use crate::error::{NetError, Result};
 use crate::identity::NodeKey;
 use crate::protocol::{self, Message};
+use crate::roster::{Log, SignedEvent};
 use crate::transport::{Connection, dial_with};
 
 /// The reply to a request: a value or a §17.3 error envelope.
@@ -31,6 +32,9 @@ pub struct NodeClient {
     pub peer_catalog: String,
     /// The peer's network id (from its `HELLO`); differs from our own for a federated peer.
     pub peer_network: String,
+    /// The peer's roster events carried in its `HELLO` reply (T187 anti-entropy): merged into the
+    /// local log by `absorb_roster` on the next request — no explicit `net sync` needed.
+    peer_roster: Vec<Value>,
 }
 
 impl NodeClient {
@@ -42,6 +46,7 @@ impl NodeClient {
             peer: String::new(),
             peer_catalog: String::new(),
             peer_network: String::new(),
+            peer_roster: Vec::new(),
         };
         let hello = Message::new("HELLO")
             .with("version", Value::Uint(protocol::VERSION as u64))
@@ -64,7 +69,43 @@ impl NodeClient {
         client.peer = reply.text("node").unwrap_or("").to_string();
         client.peer_catalog = reply.text("catalog").unwrap_or("").to_string();
         client.peer_network = reply.text("network").unwrap_or("").to_string();
+        client.peer_roster = match reply.get("roster") {
+            Some(Value::Array(items)) => items.clone(),
+            _ => Vec::new(),
+        };
         Ok(client)
+    }
+
+    /// Merge the roster events the peer carried in its `HELLO` reply into the local log at
+    /// `state_dir` (anti-entropy without `net sync`, T187): returns how many new events arrived.
+    /// A peer that was offline converges on its next connection; a running peer on its next
+    /// request. A malformed event is skipped (the merge never rejects the whole reply).
+    pub fn absorb_roster(&mut self, state_dir: &std::path::Path) -> Result<usize> {
+        if self.peer_roster.is_empty() {
+            return Ok(0);
+        }
+        let mut log = crate::state::load_log(state_dir)?;
+        // only events of this node's own network are merged: a federated peer's roster
+        // (another network id) never pollutes the local log
+        let own_network = log.state().network;
+        let mut incoming = Log::new();
+        for value in &self.peer_roster {
+            if let Ok(signed) = SignedEvent::from_value(value)
+                && signed.event.network == own_network
+            {
+                let _ = incoming.insert(signed);
+            }
+        }
+        if incoming.is_empty() {
+            return Ok(0);
+        }
+        let before = log.len();
+        let _ = log.merge(&incoming)?;
+        let added = log.len().saturating_sub(before);
+        if added > 0 {
+            crate::state::save_log(state_dir, &log)?;
+        }
+        Ok(added)
     }
 
     /// Send a request and wait for its reply.
@@ -124,6 +165,28 @@ impl NodeClient {
     pub fn tree(&mut self, prefix: &str) -> Result<Reply> {
         Ok(Self::reply(
             &self.call(&Message::new("TREE").with_text("prefix", prefix))?,
+        ))
+    }
+
+    /// `GET` a cell of the peer's host graph (`domain: "graph"`, capability `graph.read`).
+    pub fn graph_get(&mut self, path: &str) -> Result<Reply> {
+        Ok(Self::reply(
+            &self.call(
+                &Message::new("GET")
+                    .with_text("path", path)
+                    .with_text("domain", "graph"),
+            )?,
+        ))
+    }
+
+    /// `TREE` under a prefix of the peer's host graph (`domain: "graph"`, `graph.read`).
+    pub fn graph_tree(&mut self, prefix: &str) -> Result<Reply> {
+        Ok(Self::reply(
+            &self.call(
+                &Message::new("TREE")
+                    .with_text("prefix", prefix)
+                    .with_text("domain", "graph"),
+            )?,
         ))
     }
 

@@ -264,7 +264,9 @@ fn two_daemons_form_a_network_and_keep_working_with_the_founder_offline() {
     let daemon_a = alice.spawn_daemon(&root.join("a2.port"));
     let _addr_a2 = wait_addr(&root.join("a2.port"));
     let synced = alice.json(&["net", "sync", &addr_b, "--json"]);
-    assert_eq!(synced["added"], 1, "Carol's add event reaches Alice");
+    // T187: the roster rides the HELLO reply — the connect absorbs Carol's add before the
+    // sync runs, so `added` is 0 and Alice's roster is already at 3 members
+    assert_eq!(synced["added"], 0, "Carol's add arrived in the HELLO reply");
     assert_eq!(synced["members"], 3);
     assert_eq!(synced["epoch"], 3);
     let alice_status = alice.json(&["net", "status", "--json"]);

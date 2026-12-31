@@ -199,6 +199,8 @@ fn serve_connection(stream: &mut Connection, inner: &Arc<Mutex<Inner>>) -> Resul
             .with_text("network", guard.meta.network_id.clone())
             .with("epoch", Value::Uint(guard.log.state().epoch))
             .with_text("catalog", guard.catalog.digest.clone())
+            // T187 anti-entropy: the roster rides the HELLO reply (merged on the client's connect)
+            .with("roster", Value::Array(guard.log.to_values()))
     };
     protocol::write_frame(stream, &reply)?;
     loop {
@@ -829,6 +831,89 @@ fn dispatch_call(
 }
 
 /// The capability an op asks for.
+/// Whether a message asks the **graph** domain rather than the config store (T187): a `GET` /
+/// `TREE` with `domain: "graph"` reads the node's own host graph (`env.*`, `fs.*`, `bin.*`)
+/// under the `graph.read` capability, default deny.
+fn graph_domain(message: &Message) -> bool {
+    message.text("domain") == Some("graph")
+}
+
+/// Read one cell of the node's host graph under `graph.read` (default deny, audited by the
+/// caller's gate). The remote error maps to `NetError` codes.
+fn graph_get_value(
+    inner: &mut Inner,
+    principal: &str,
+    path: &str,
+    op: &str,
+    now: u64,
+) -> std::result::Result<JsonValue, NetError> {
+    let decision = inner.gate(principal, "graph.read", op, path, now);
+    if decision != Decision::Allow {
+        return Err(NetError::Denied(match &decision {
+            Decision::NeedsConfirm(reason) | Decision::Deny(reason) => reason.clone(),
+            Decision::Allow => String::new(),
+        }));
+    }
+    let graph = codex_graph::Graph::host();
+    let cell = graph
+        .resolve_str(path)
+        .map_err(|error| NetError::NotFound(error.to_string()))?;
+    Ok(cell.value.to_json())
+}
+
+/// The children of a prefix in the node's host graph, as path strings, under `graph.read`.
+fn graph_tree_keys(
+    inner: &mut Inner,
+    principal: &str,
+    prefix: &str,
+    op: &str,
+    now: u64,
+) -> std::result::Result<Vec<String>, NetError> {
+    let decision = inner.gate(principal, "graph.read", op, prefix, now);
+    if decision != Decision::Allow {
+        return Err(NetError::Denied(match &decision {
+            Decision::NeedsConfirm(reason) | Decision::Deny(reason) => reason.clone(),
+            Decision::Allow => String::new(),
+        }));
+    }
+    let graph = codex_graph::Graph::host();
+    let path =
+        codex_proto::parse_path(prefix).map_err(|error| NetError::NotFound(error.to_string()))?;
+    let children = graph
+        .children(&path)
+        .map_err(|error| NetError::NotFound(error.to_string()))?;
+    Ok(children
+        .iter()
+        .map(|child| {
+            let last = child
+                .path
+                .segments
+                .last()
+                .and_then(|segment| match &segment.kind {
+                    codex_proto::SegmentKind::Key(name) => Some(name.clone()),
+                    _ => None,
+                })
+                .unwrap_or_default();
+            if prefix.is_empty() {
+                format!("{}.{last}", child.path.root)
+            } else if child.path.root == prefix {
+                format!("{prefix}.{last}")
+            } else {
+                format!("{}.{last}", child.path.root)
+            }
+        })
+        .collect())
+}
+
+/// The capability an op needs, taking the `graph` domain into account (T187).
+fn capability_for(op: &str, message: &Message) -> Option<&'static str> {
+    if graph_domain(message) && matches!(op, "GET" | "TREE" | "STAT") {
+        Some("graph.read")
+    } else {
+        op_capability(op)
+    }
+}
+
 fn op_capability(op: &str) -> Option<&'static str> {
     match op {
         "HELLO" | "CAPS" => Some("network.catalog"),
@@ -855,7 +940,7 @@ fn federated(
         let decision = Decision::Deny(format!(
             "no peering with network `{caller_network}`: `{op}` is refused"
         ));
-        let capability = op_capability(&op).unwrap_or("peering");
+        let capability = capability_for(&op, message).unwrap_or("peering");
         let _ = inner.audit.append(
             "in", epoch, principal, capability, &op, &path, &decision, now,
         );
@@ -864,7 +949,7 @@ fn federated(
             &format!("no peering with network `{caller_network}`"),
         );
     };
-    let Some(capability) = op_capability(&op) else {
+    let Some(capability) = capability_for(&op, message) else {
         let decision = Decision::Deny(format!(
             "op `{op}` is not reachable across a peering with `{caller_network}`"
         ));
@@ -912,17 +997,28 @@ fn federated(
             .with_text("node", inner.key.node_id())
             .with_text("network", inner.meta.network_id.clone())
             .with("epoch", Value::Uint(epoch))
-            .with_text("catalog", inner.catalog.digest.clone()),
+            .with_text("catalog", inner.catalog.digest.clone())
+            // T187 anti-entropy: the roster rides the HELLO reply
+            .with("roster", Value::Array(inner.log.to_values())),
         "CAPS" => Message::new("CAPS").with("catalog", inner.catalog.to_value()),
-        "GET" => match inner.config.get(&path).cloned() {
-            Some(value) => Message::new("VALUE")
-                .with_text("path", path.clone())
-                .with("value", Value::from_json(&value)),
-            None => Message::error(
-                protocol::E_NOT_FOUND,
-                &format!("no config value at `{path}`"),
-            ),
-        },
+        "GET" => {
+            let read = if graph_domain(message) {
+                graph_get_value(inner, principal, &path, "GET", now)
+            } else {
+                inner
+                    .config
+                    .get(&path)
+                    .cloned()
+                    .ok_or_else(|| NetError::NotFound(format!("no config value at `{path}`")))
+            };
+            match read {
+                Ok(value) => Message::new("VALUE")
+                    .with_text("path", path.clone())
+                    .with("value", Value::from_json(&value)),
+                Err(NetError::Denied(reason)) => Message::error(protocol::E_GRANT_DENIED, &reason),
+                Err(error) => Message::error(protocol::E_NOT_FOUND, &error.to_string()),
+            }
+        }
         "SET" => {
             let value = message
                 .get("value")
@@ -937,12 +1033,26 @@ fn federated(
             }
         }
         "TREE" => {
-            let keys: Vec<Value> = inner
-                .config
-                .keys()
-                .map(|key| Value::text(key.clone()))
-                .collect();
-            Message::new("VALUE").with("keys", Value::Array(keys))
+            if graph_domain(message) {
+                let prefix = message.text("prefix").unwrap_or("").to_string();
+                match graph_tree_keys(inner, principal, &prefix, "TREE", now) {
+                    Ok(keys) => Message::new("VALUE").with(
+                        "keys",
+                        Value::Array(keys.into_iter().map(Value::text).collect()),
+                    ),
+                    Err(NetError::Denied(reason)) => {
+                        Message::error(protocol::E_GRANT_DENIED, &reason)
+                    }
+                    Err(error) => Message::error(protocol::E_NOT_FOUND, &error.to_string()),
+                }
+            } else {
+                let keys: Vec<Value> = inner
+                    .config
+                    .keys()
+                    .map(|key| Value::text(key.clone()))
+                    .collect();
+                Message::new("VALUE").with("keys", Value::Array(keys))
+            }
         }
         "STAT" => Message::new("VALUE")
             .with_text("path", path.clone())
@@ -996,7 +1106,12 @@ fn dispatch(inner: &mut Inner, principal: &str, message: &Message, now: u64) -> 
         }
         "GET" => {
             let path = message.text("path").unwrap_or("").to_string();
-            match inner.apply_get(principal, &path, "GET", now) {
+            let read = if graph_domain(message) {
+                graph_get_value(inner, principal, &path, "GET", now)
+            } else {
+                inner.apply_get(principal, &path, "GET", now)
+            };
+            match read {
                 Ok(value) => Message::new("VALUE")
                     .with_text("path", path.clone())
                     .with("value", Value::from_json(&value)),
@@ -1017,6 +1132,22 @@ fn dispatch(inner: &mut Inner, principal: &str, message: &Message, now: u64) -> 
         }
         "TREE" => {
             let prefix = message.text("prefix").unwrap_or("").to_string();
+            if graph_domain(message) {
+                match graph_tree_keys(inner, principal, &prefix, "TREE", now) {
+                    Ok(keys) => {
+                        return Message::new("VALUE").with(
+                            "keys",
+                            Value::Array(keys.into_iter().map(Value::text).collect()),
+                        );
+                    }
+                    Err(NetError::Denied(reason)) => {
+                        return Message::error(protocol::E_GRANT_DENIED, &reason);
+                    }
+                    Err(error) => {
+                        return Message::error(protocol::E_NOT_FOUND, &error.to_string());
+                    }
+                }
+            }
             let decision = inner.gate(principal, "config.read", "TREE", &prefix, now);
             if decision != Decision::Allow {
                 return deny(protocol::E_GRANT_DENIED, &decision);
