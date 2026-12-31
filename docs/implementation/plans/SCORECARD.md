@@ -1,0 +1,126 @@
+# SCORECARD — measuring done
+
+The standing guide to **whether we are achieving the idea**: the vision, the measures that show
+it, the rings and milestones that carry it, the gap (the carried ledger), and what "done" means.
+It is a living document: the numbers block is refreshed with `python3 tools/docs/scorecard.py`
+after every sign-off; the prose is updated when a ring closes or a measure changes.
+
+Sources of truth it points at, never duplicates: the spec (`spec/edition.md`, §1–§5 the idea,
+§6.1 the rings, Annex D the milestones), `plans/NEXT-STEPS.md` (the running log),
+`plans/dispatch/INDEX.md` (every order and its status), `plans/*-RESULTS.md` (sign-offs and the
+carried ledger), `tests/*-EXIT.md` (the acceptance evidence).
+
+## 1. The idea
+
+*One typed, addressable graph of a machine's live configuration, served from one state to two
+clients — a terminal workspace and MCP agents — where a change is a validated, reversible write
+through a gate, not a grep and a guess.*
+
+The principles it is measured against (spec §1–§5): cells are typed and addressable
+(`env.PATH`, `config."~/.config/fish/config.fish".PATH`, `bin.eza`, `fn.user.*`); every fact
+carries provenance and facets; the only writer is the gate (plan → validate → atomic commit →
+snapshot → history → rollback); discovery is ranked recall when the name is unknown; the system is
+local-first, one daemon per machine, no coordinator; deterministic where it can be.
+
+## 2. The measures — seven questions
+
+| # | question | milestones | measure | today |
+|---|---|---|---|---|
+| 1 | Is the graph addressable, and cold within budget? | M0 | `codex graph get env.PATH --json`; cold start ≤ 80 ms (Annex I) | **met** — 58.7 ms median on macOS arm64, CI leg on Linux |
+| 2 | Is a change safe and reversible? | M1 | INV1–INV6, INV10; gate, snapshots, history, rollback | **met** |
+| 3 | Is it discoverable when the name is unknown? | M2, M3 | lexical + fuzzy gates (M2); hybrid vs BM25 margin, p50 ≤ 90 ms, idle RSS ≤ 60 MB (M3) | M2 **met**; M3 **partial** — sidecar ✓ (T143), hybrid running (T144), the three measured gates gated (T145) |
+| 4 | Can an agent drive it? | M4 | MCP stdio bridge, grants, audit, confirm tokens | **met** |
+| 5 | Does it cover the machine? | M5, M5.5–M5.9, M6, M6.5, M6.7, M7.0, M7.5, M8.0, M8.5 | shells, packages, toolchains, dev, containers, contracts | **met with carried items** (see §6) |
+| 6 | Does it run as a workspace? | M5.5, M5.5b, M5.7, M5.9 | TUI: panes, bars, journal, planes, glyphs, 25 themes | **built, live wiring queued** (ORD-177/178) |
+| 7 | Does it work across a network? | M9.0 A–D | `node` domain, iroh/libp2p transports, shares, dispatch, federation | **met with carried items** |
+
+## 3. The rings (spec §6.1, Annex D)
+
+| ring | what | milestones | state |
+|---|---|---|---|
+| **v1.0 — Ring 1, headless kernel** | graph, write gate, `codex-lang`, contracts/scheduler, journal, CLI/REPL, MCP | M0, M1, M1.5, M2, M2.5, M4, M8.5 | **complete** |
+| **v1.1 — Ring 2, grounding & intent** | toolcards, dev/container/net resolvers, seeds/Nix, hybrid recall, NL→Contract | M5, M6.5, M6.7, M7.5, M8.0, **M3** | **complete except M3** |
+| **v1.2 — Ring 3, replaceable workspace** | TUI pane tree, PTY relay, micro-panes, bars, themes/fonts/motion | M5.5, M5.5b, M5.7, M5.9 | **delivered; live wiring queued** |
+| **v1.3 — Ring 4, the codex network** | `node` domain, `codex-net` (DRISL), shares, model serving | M9.0 | **delivered A–D** |
+
+## 4. The milestone ledger (Annex D, 21 milestones)
+
+**Closed and signed off (19):** M0, M1, M1.5, M2, M2.5, M4, M5, M5.5, M5.5b, M5.7, M5.9, M6,
+M6.5, M6.7, M7.0, M7.5, M8.0, M8.5, M9.0 (A–D).
+
+**Open (2):**
+
+- **M3 — semantic tier:** T142 `codex-models` ✓ · T143 sidecar ✓ (ORD-173) · T144 hybrid recall +
+  router (ORD-174, running) · T145 evaluation + the three measured gates (gated on extraction
+  done and the GPU lease free) · T146 exit doc.
+- **M3.5 — the model domain:** tasks A–H in `M3.5-DoR.md`; not ordered until M3 is in.
+
+The per-order status lives in `dispatch/INDEX.md`; the per-milestone acceptance evidence in
+`tests/*-EXIT.md`; the running narrative in `NEXT-STEPS.md`.
+
+## 5. Measured numbers
+
+<!-- scorecard:begin -->
+*Refreshed by `python3 tools/docs/scorecard.py` on 2026-12-31 — HEAD `7ba44d0 fix(ci): release.yml was invalid YAML since T173 (a colon-space in a step name) — the release workflow failed at startup on every push; quote the name` (2026-12-31, tree dirty).*
+
+| measure | value |
+|---|---|
+| specification | v3.14 — consolidated from v3.13, SR-11, SR-12, SR-13, SR-14, SR-15 and SR-16 |
+| chapters · section chunks | 37 · 507 |
+| records | 888 (dec 308, nfr 93, q 118, req 353, sr 16) |
+| open records | 97 decisions · 106 questions (tracked, mostly forward-looking) |
+| crates | 26 (codex-cli, codex-contract, codex-cron, codex-dev, codex-elevated, codex-formats, codex-fuzz, codex-graph, codex-ground, codex-index, codex-intent, codex-jobs, codex-journal, codex-lang, codex-mcp, codex-models, codex-net, codex-netnode, codex-pkg, codex-proto, codex-redact, codex-secrets, codex-slots, codex-toolchain, codex-tui, codex-write) |
+| Rust lines (crates/) | 174,606 |
+| test functions | 1212 `#[test]`/`#[tokio::test]` attributes, 0 ignored (last verified full run: see the newest RESULTS sign-off) |
+| orders | 88 delivered (RESULT present) · 4 open (175, 176, 177, 178) |
+| carried items | 51 bullets across 14 results docs (the deferred ledger) |
+<!-- scorecard:end -->
+
+## 6. The carried ledger — the gap between "milestone closed" and "spec implemented"
+
+Every carried bullet in `plans/*-RESULTS.md` is a deferral, not a decision. The rule: each one
+ends as **(a) an order**, **(b) a recorded non-goal/decision**, or **(c) a spec amendment**.
+At 2026-12-31: **51 bullets across 14 results docs**.
+
+The families, with where they are being closed:
+
+| family | disposition |
+|---|---|
+| zsh/bash/env adapters through the gate registry, on-demand runners executed, `@chain/@doc/@values`, `unset`, `@providers`, dash | **ORD-175** (convergence C) |
+| cross-process leases (the daemon arbiter) | **ORD-176** |
+| TUI live wiring: graph-backed sessions, journal recording, session store, sampling loop, lazygit, pointer, gradients, nerd-font tier, location cursor, real-terminal NFR | **ORD-177 / ORD-178** |
+| semantic tier: hybrid recall, evaluation, exit | **ORD-174 / T145 / T146** |
+| man `.TP`/`.IP` macros, apt/dnf/pacman actually invoked, completions parsed | open — order after M3.5 |
+| Linux Secret Service keyring, SOPS export interop, `daemon upgrade --system` | open — order after M3.5 |
+| `intent.*` builtins in `codex-lang`, env-discovery probing, ghost/popup in the TUI, `net.addr.public` | open — order after M3.5 |
+| release packaging: Homebrew tap, Linux packaging, Linux cold-start leg on a local host | open — release gate |
+| CLI help accent amber → lavender | **done** (2026-12-31, brand pass) |
+
+## 7. What "done" means
+
+1. **Per order:** fmt + clippy + the full workspace suite green; exit doc with PASS rows; a record;
+   `RESULT`; the researcher's sign-off; commit on `main`.
+2. **Per milestone:** the Annex D exit criteria with measured evidence (exit doc Table A + the
+   requirement rows), not a plan.
+3. **Per ring (a release):** every milestone exit in the ring, plus the release gates — cold start
+   ≤ 80 ms on both OS legs, `install.sh`, the release build, fuzzers, packaging.
+4. **The convergence audit (after M3.5):** walk the spec sections; each section resolves to code +
+   tests, or a recorded non-goal/decision, or an order. The scorecard's carried ledger reaches zero
+   unexplained bullets. That is the measurement of "the idea and the specification materialized".
+
+## 8. The remaining path
+
+| step | what | gate |
+|---|---|---|
+| ORD-174 | M3 T144 hybrid recall + router | running |
+| ORD-175 → ORD-178 | convergence C, daemon arbiter, TUI wiring A/B | queued, CPU-only |
+| T145, T146 | M3 evaluation + exit | extraction `cards-full` done (2,982 / 3,539 at 2026-12-31 09:12, ETA ~20 h) + GPU lease free |
+| M3.5 A–H | the model domain | after M3; model downloads |
+| convergence pass | the carried ledger → orders / non-goals / amendments | after M3.5 |
+| release gates | packaging (Homebrew tap, Linux), both-OS cold-start legs | before the first tagged release |
+
+## 9. Cadence
+
+- **Each sign-off:** the sign-off doc + `NEXT-STEPS.md` entry (existing convention).
+- **Each milestone close:** run `python3 tools/docs/scorecard.py`; update §4 and §6 here.
+- **After M3.5:** the convergence audit of §7.4; this file becomes the release evidence index.

@@ -20,6 +20,9 @@ python3 tools/docs/build.py                                # rebuild edition, in
 python3 tools/docs/build_design.py                         # rebuild design/ from implementation/spec
 ```
 
+The guide to measuring done is `implementation/plans/SCORECARD.md` (refreshed with
+`python3 tools/docs/scorecard.py`).
+
 `docs/implementation/README.md` explains the layout; `docs/implementation/AGENTS.md` is the short
 recipe for agents. `docs/design/README.md` is the reader's entry point.
 

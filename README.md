@@ -327,6 +327,7 @@ codex daemon check               # one-shot JSON: version, schema_epoch/epoch, s
 | **[docs/implementation/index/INDEX.md](docs/implementation/index/INDEX.md)** | the one-screen index: chapters, section chunks, record counts; start every doc query here |
 | **[docs/implementation/spec/edition.md](docs/implementation/spec/edition.md)** | the specification, consolidated edition of **v3.14** (v3.13 + SR-11 … SR-16) — 37 chapters and annexes |
 | [docs/implementation/plans/NEXT-STEPS.md](docs/implementation/plans/NEXT-STEPS.md) | the ordered plan and current state |
+| [docs/implementation/plans/SCORECARD.md](docs/implementation/plans/SCORECARD.md) | the guide to measuring done: the idea, the seven measures, the rings, the carried ledger, what "done" means |
 | [docs/implementation/plans/DEPENDENCIES.md](docs/implementation/plans/DEPENDENCIES.md) · [OPEN-ITEMS.md](docs/implementation/plans/OPEN-ITEMS.md) | library picks and open items |
 | [docs/design/research/INDEX.md](docs/design/research/INDEX.md) | 95 research reports `2-R1…2-R95` |
 | [CHANGELOG.md](CHANGELOG.md) · [CONTRIBUTING.md](CONTRIBUTING.md) · [RELEASING.md](RELEASING.md) | milestone log, conventions, how releases work |
