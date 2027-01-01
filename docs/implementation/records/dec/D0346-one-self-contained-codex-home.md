@@ -1,0 +1,28 @@
+---
+id: "D346"
+type: "dec"
+title: "One self-contained codex home (`~/.codex`, `CODEX_HOME`) replaces the per-kind XDG/Library directories; the socket stays in the OS temp dir for the sun_path 104-byte cap and the machine cache is a separate read-only root"
+status: "agreed"
+defined_in: "6.3 where state lives"
+reason: "Owner direction 2026-12-31: state scattered across ~/.config, ~/.local/state, ~/.local/share and ~/Library/Caches is awkward to back up, clean and reason about; one home makes backup one rsync and reset one rm -rf; the machine cache stays explicit and the runtime socket stays in the OS temp dir"
+refs: ["6.3", "6.2", "18.2", "2-R101"]
+---
+
+The owner's direction (2026-12-31): codex keeps a user's state in **one self-contained directory**
+— `~/.codex` by default, `CODEX_HOME` to move it — instead of the per-kind convention
+(`~/.config/codex`, `~/.local/state/codex`, `~/.local/share/codex`, `~/Library/Caches/codex`,
+`$XDG_*`). Reasons: a backup is one directory; a clean-up is one directory; caches the OS may
+purge (`~/Library/Caches`) must not hold the expensive rebuildable data (models, embeddings) nor
+the irreplaceable (graph, claims, captures); and the tree is the app's own store — it matches the
+"one thing, all its surfaces" principle.
+
+Two stated exceptions (not accidents): the daemon/mount socket lives in the OS temp dir because
+`socket` paths are capped at 104 bytes on macOS (`sun_path`); the read-only **machine cache**
+shared across users' daemons is a separate system path (populated by install / `codex seed-sync`),
+and a project's `.codex/` (`.secrets` vault, project config) stays project-local.
+
+The legacy XDG trees are read for migration only (`codex home migrate` copies and verifies, then
+optionally prunes; never a silent move). `CODEX_STATE_DIR` stays an alias of `CODEX_HOME` for a
+deprecation window.
+
+§6.3 is rewritten to this tree; the code paths follow in ORD-199 (T203).

@@ -333,6 +333,7 @@ gated on the extraction and is dispatched when it completes.
 | 23 | [ORD-196](ORD-196-T200-surfaces-client.md) | T200 — the surfaces on `codex-client` and `codex-workspace` (the workspace front, its own binary; `codex i` / `--interactive`) | M9.5 | **queued** |
 | 24 | [ORD-197](ORD-197-T201-engine-autonomy.md) | T201 — the engine's autonomy: unit runs `codexd`, socket activation, roles status, SIGHUP reload, idle policy, upgrade handoff | M9.5 | **queued** |
 | 25 | [ORD-198](ORD-198-T202-repl-ergonomics.md) | T202 — the REPL binary, pythonic/julia-shaped: flags, env, startup file, REPL commands, args, exit codes; `codex desk` naming | M9.5 | **queued** |
+| 26 | [ORD-199](ORD-199-T203-codex-home.md) | T203 — the codex home: one root `~/.codex` (`CODEX_HOME`), the §6.3 subtree layout, `codex home path|size|prune|migrate`; the legacy XDG paths read only by migrate | M9.6 | **queued** |
 
 **Block closed (2026-12-31).** ORD-173…ORD-178 all verified. **After this block** (gated): M3 T145
 (evaluation + gates — needs the finished card descriptions and a GPU-free host) and T146 (M3
