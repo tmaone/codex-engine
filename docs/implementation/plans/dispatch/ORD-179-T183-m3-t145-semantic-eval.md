@@ -1,10 +1,8 @@
 # ORD-179 — T183: M3 T145 — evaluation and the gates
 
-status: gated · milestone: M3 (T145) · refs: `M3-DoR.md` §3 T145, §4 exit criteria, D6/D7; Annex D M3; `M3-T143-RESULTS.md`; `M3-T144-RESULTS.md` open gap
+status: queued · milestone: M3 (T145) · refs: `M3-DoR.md` §3 T145, §4 exit criteria, D6/D7; Annex D M3; `M3-T143-RESULTS.md`; `M3-T144-RESULTS.md` open gap
 
-**Gate:** dispatch only when `cards-full` is complete (extraction 3,042 / 3,539 at 2026-12-31, ETA
-~17 h) and the GPU lease is free — the three gates are **measured runs** on the reference host
-(16 GB M1), not CI tests.
+**Gate (open, 2027-01-01):** `cards-full` is complete — **3,539 / 3,539 records** (`bg: complete`, last log 2027-01-01 08:34:57) — and the GPU lease is free; the three gates are **measured runs** on the reference host (16 GB M1), not CI tests.
 
 CLI paths: from ORD-171 the CLI is domains + surfaces — use the new paths in all new code,
 help text and tests (`codex graph …`, `codex act …`, `codex machine …`, `codex config …`,

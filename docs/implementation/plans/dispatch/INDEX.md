@@ -306,7 +306,7 @@ aliases and must not appear in new text. Every order below carries the note.
 
 | seq | order | task | milestone | status |
 |---|---|---|---|---|
-| 6 | [ORD-179](ORD-179-T183-m3-t145-semantic-eval.md) | T183 — M3 T145: evaluation and the gates (`eval/semantic/` + GATE.md, BM25 vs hybrid, p50 warm, idle RSS, `benches/M3.md`) | M3 | **gated — awaiting `cards-full` done + GPU free** |
+| 6 | [ORD-179](ORD-179-T183-m3-t145-semantic-eval.md) | T183 — M3 T145: evaluation and the gates (`eval/semantic/` + GATE.md, BM25 vs hybrid, p50 warm, idle RSS, `benches/M3.md`) | M3 | **queued — gate open (extraction complete 3,539/3,539)** |
 
 **Post-172 CPU block (2026-12-31).** CPU-only orders while `cards-full` finishes: convergence D/E,
 M3.5 part 1 (the CPU half), the M9.1 network remainder, release packaging. ORD-179 (T145) stays
@@ -335,6 +335,7 @@ gated on the extraction and is dispatched when it completes.
 | 25 | [ORD-198](ORD-198-T202-repl-ergonomics.md) | T202 — the REPL binary, pythonic/julia-shaped: flags, env, startup file, REPL commands, args, exit codes; `codex desk` naming | M9.5 | **dispatched → development** |
 | 26 | [ORD-199](ORD-199-T203-codex-home.md) | T203 — the codex home: one root `~/.codex` (`CODEX_HOME`), the §6.3 subtree layout, `codex home path|size|prune|migrate`; the legacy XDG paths read only by migrate | M9.6 | **queued** |
 | 27 | [ORD-200](ORD-200-T204-cli-verb-seam.md) | T204 — the CLI verb seam: `codex <verb>` execs `codexd <verb>`, the heavy verb modules move to `codex-daemon`, the mount adapters as hidden `codexd` subcommands, `tools/guard/cli-deps.sh` + CI blocking guard | M9.5 | **queued** |
+| 28 | [ORD-201](ORD-201-T205-macfuse-row-remeasured.md) | T205 — the macFUSE FSKit adapter row re-measured now the extension is enabled (ORD-193 carry) | M9.7 | **queued** |
 
 **Block closed (2026-12-31).** ORD-173…ORD-178 all verified. **After this block** (gated): M3 T145
 (evaluation + gates — needs the finished card descriptions and a GPU-free host) and T146 (M3
