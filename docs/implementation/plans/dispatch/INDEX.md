@@ -342,11 +342,11 @@ gated on the extraction and is dispatched when it completes.
 | 32 | [ORD-205](ORD-205-T209-job-digest-placement.md) | T209 — U3 job digest + action cache + placement (provenance) | M10.3 | **done** `3a0a371` — 1466 passed, D0354 |
 | 33 | [ORD-206](ORD-206-T210-answer-store.md) | T210 — U3b the answer store: same question → same answer, pins, tiers, share | M10.4 | **done** `af81fd6` — 1484 passed, D0355 |
 | 34 | [ORD-207](ORD-207-T211-srv-cpu.md) | T211 — U4 `srv/cpu`: a remote session on a peer (PTY, lease, transcript in graph) | M10.5 | **done** `27de121` — 1490 passed, D0356; carried: sessions in process, no resize, no SIGINT trap |
-| 35 | [ORD-208](ORD-208-T212-capability-handoff.md) | T212 — U5 capability handoff: a scoped srv handle to a third peer (grant chain) | M10.6 | **queued** |
-| 36 | [ORD-209](ORD-209-T213-process-model-tuning.md) | T213 — process model tuning: host+model+engine facts → knob profile with Pareto set and fallbacks | M10.7 | **queued** |
-| 37 | [ORD-210](ORD-210-T214-m35-part2-measured.md) | T214 — E1 M3.5 part 2 measured runs (coding gate on a real model, characterisation, tuner) | M3.5 | **queued** |
-| 38 | [ORD-211](ORD-211-T215-qwen4-35b-assessment.md) | T215 — E2 the unsloth Qwen4-35B assessment (run from /Volumes/ext/models/qwen4-35b) | eval | **queued** |
-| 39 | [ORD-212](ORD-212-T216-embedders-rerankers.md) | T216 — E3a embedders, thorough: candidate matrix + licence ledger, frozen own query set, recall/MRR/nDCG, levers (chunking, MRL, quant, hybrid), the ceiling and the long-run pick | eval | **queued** |
+| 35 | [ORD-208](ORD-208-T212-capability-handoff.md) | T212 — U5 capability handoff: a scoped srv handle to a third peer (grant chain) | M10.6 | **done** `0ff2887` — 1497 passed |
+| 36 | [ORD-209](ORD-209-T213-process-model-tuning.md) | T213 — process model tuning: host+model+engine facts → knob profile with Pareto set and fallbacks | M10.7 | **done** `33eb745` — 1509 passed |
+| 37 | [ORD-210](ORD-210-T214-m35-part2-measured.md) | T214 — E1 M3.5 part 2 measured runs (coding gate on a real model, characterisation, tuner) | M3.5 | **done** `cb20e7f` — 1511 passed |
+| 38 | [ORD-211](ORD-211-T215-qwen4-35b-assessment.md) | T215 — E2 the unsloth Qwen4-35B assessment (run from /Volumes/ext/models/qwen4-35b) | eval | **blocked** `f198604` — IQ2_S GGUF split 1 of 2, shard 00002 absent (unblocking in ORD-214 continuation) |
+| 39 | [ORD-212](ORD-212-T216-embedders-rerankers.md) | T216 — E3a embedders, thorough: candidate matrix + licence ledger, frozen own query set, recall/MRR/nDCG, levers, ceiling + long-run pick | eval | **done** `ae28481` — 5 embedders measured (+ wave-2 runs in the T218 tree), 1511 passed |
 | 40 | [ORD-213](ORD-213-T217-model-caps-probes.md) | T217 — E4 MODEL_CAPS probes (tools, grammar, context, throughput) with provenance | eval | **queued** |
 | 41 | [ORD-214](ORD-214-T218-rerankers-stack.md) | T218 — E3b rerankers + the two-stage stack: licence ledger, rerank top-50 of best embedder and of the incumbent, lift, ceiling, long-run pick | eval | **queued** |
 | 42 | [ORD-215](ORD-215-T219-engine-floors-g3-rebaseline.md) | T219 — engine floors + the G3 re-baseline measurement: ORT arena-off / 1-thread / sidecar-idle floors, G3a (floor + 64 MiB) and G3b (unload releases ≥ 60 % of warm) | M3 | **queued** (after the current queue) |
