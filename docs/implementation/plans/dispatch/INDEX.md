@@ -348,7 +348,7 @@ gated on the extraction and is dispatched when it completes.
 | 38 | [ORD-211](ORD-211-T215-qwen4-35b-assessment.md) | T215 — E2 the unsloth Qwen4-35B assessment (run from /Volumes/ext/models/qwen4-35b) | eval | **blocked** `f198604` — IQ2_S GGUF split 1 of 2, shard 00002 absent (unblocking in ORD-214 continuation) |
 | 39 | [ORD-212](ORD-212-T216-embedders-rerankers.md) | T216 — E3a embedders, thorough: candidate matrix + licence ledger, frozen own query set, recall/MRR/nDCG, levers, ceiling + long-run pick | eval | **done** `ae28481` — 5 embedders measured (+ wave-2 runs in the T218 tree), 1511 passed |
 | 40 | [ORD-213](ORD-213-T217-model-caps-probes.md) | T217 — E4 MODEL_CAPS probes (tools, grammar, context, throughput) with provenance | eval | **queued** |
-| 41 | [ORD-214](ORD-214-T218-rerankers-stack.md) | T218 — E3b rerankers + the two-stage stack: licence ledger, rerank top-50 of best embedder and of the incumbent, lift, ceiling, long-run pick | eval | **queued** |
+| 41 | [ORD-214](ORD-214-T218-rerankers-stack.md) | T218 — E3b rerankers + the two-stage stack: licence ledger, rerank top-50 of best embedder and of the incumbent, lift, ceiling, long-run pick | eval | **done** `f0d7201` — Qwen3-Reranker 0.6B lifts nDCG@10 .5801→.6235 (qwen3 list), .4451→.5697 (incumbent); fallback gte-reranker-modernbert-base; llama.cpp BERT cross-encoders degraded (recorded); D0363 |
 | 42 | [ORD-215](ORD-215-T219-engine-floors-g3-rebaseline.md) | T219 — engine floors + the G3 re-baseline measurement: ORT arena-off / 1-thread / sidecar-idle floors, G3a (floor + 64 MiB) and G3b (unload releases ≥ 60 % of warm) | M3 | **queued** (after the current queue) |
 | 43 | [ORD-216](ORD-216-T220-evaluation-completion.md) | T220 — the evaluation completion wave: Inkling-2-Mini measured, the unmeasured embedders/rerankers, LLM wave-3 (2–4B, 35B peers), the enlistment roster (protocol D0366) | eval | **queued** |
 
@@ -357,4 +357,4 @@ gated on the extraction and is dispatched when it completes.
 exit); then M3.5 (the model domain, `M3.5-DoR.md` A–H — GPU-free). Extraction at 2026-12-31:
 `cards-full` 3,042 / 3,539, 497 left, ETA ~17 h.
 
-| 44 | [ORD-217](ORD-217-T221-embedder-deep-dive.md) | T221 — embedder deep-dive (owner order): the top class on the MTEB-inspired board, semantic interoperability tests | eval | **done** (delivered in the T218 continuation tree) |
+| 44 | [ORD-217](ORD-217-T221-embedder-deep-dive.md) | T221 — embedder deep-dive (owner order): the top class on the MTEB-inspired board, semantic interoperability tests | eval | **done** `f0d7201` — voyage-4-nano best balanced (R@10 .6705, nDCG@10 .6085, STS .871, Cohen d 1.63); e5-large/Nomic v2 at 384 chars highest raw (.683/.680); cross-model embeddings not interoperable (.03–.11); D0368 |
