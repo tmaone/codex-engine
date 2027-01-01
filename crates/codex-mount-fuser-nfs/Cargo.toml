@@ -1,0 +1,25 @@
+[package]
+name = "codex-mount-fuser-nfs"
+description = "codex-mount-fuser-nfs — the NFSv4.1 adapter over codex-vfs: fuser 0.23's experimental-macos-nfs (in-process NFSv4.1 server, kernel mount_nfs) — the canonical `nfs` driver (ORD-203 T207; ORD-193 T197)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+keywords.workspace = true
+categories.workspace = true
+publish.workspace = true
+
+[lib]
+name = "codex_mount_fuser_nfs"
+path = "src/lib.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+codex-vfs = { version = "0.1.0-rc.1", path = "../codex-vfs" }
+fuser = { version = "0.23", features = ["experimental-macos-nfs"] }
+serde_json = "1"

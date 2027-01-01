@@ -74,7 +74,18 @@ impl Capabilities {
     /// client carries no extended attributes and invalidates rather than notifies, and the share
     /// model carries no directory rename; so it declares the same set as the libfuse adapter.
     pub const fn fuser() -> Self {
-        Self::fuse_t()
+        // T205 measured macFUSE FSKit's statfs as synthesized (the same client-side numbers as the
+        // NFS transport: {files 2, used 0, 1024 B, 64 GiB}); the conformance suite failed the
+        // declared `statfs: true` and passes with this set.
+        Self {
+            xattr: false,
+            symlinks: false,
+            locks: false,
+            notifications: false,
+            case_sensitive: true,
+            rename_dirs: false,
+            statfs: false,
+        }
     }
 
     /// The `fuser` adapter over its **experimental-macos-nfs** backend (`codex-mount-fuser-nfs`,
@@ -136,7 +147,9 @@ impl Capabilities {
             "fuse-t" | "fuse3" => Some(Self::fuse_t()),
             "fuse-t-fskit" => Some(Self::fuse_t_fskit()),
             "macfuse" => Some(Self::fuser()),
-            "fuser-nfs" => Some(Self::fuser_nfs()),
+            // `nfs` is the canonical driver name (T207): the kernel NFSv4.1 client against the
+            // `fuser` NFS server; `fuser-nfs` stays the historical alias.
+            "nfs" | "fuser-nfs" => Some(Self::fuser_nfs()),
             "fskit" | "memory" => Some(Self::memory()),
             _ => None,
         }
@@ -227,7 +240,11 @@ mod tests {
             Some(Capabilities::fuser_nfs())
         );
         assert!(!Capabilities::adapter("fuser-nfs").expect("nfs").statfs);
-        assert!(Capabilities::adapter("macfuse").expect("macfuse").statfs);
+        assert_eq!(
+            Capabilities::adapter("nfs"),
+            Some(Capabilities::fuser_nfs())
+        );
+        assert!(!Capabilities::adapter("macfuse").expect("macfuse").statfs);
         assert_eq!(Capabilities::adapter("nope"), None);
         assert!(!Capabilities::fuse_t_fskit().statfs);
         assert!(Capabilities::fuse_t_fskit().missing().contains(&"statfs"));

@@ -472,11 +472,11 @@ fn keychain_keys_roster_verbs_workspace_home_and_mounts() {
         assert_eq!(plan["platform"], "macos");
         assert_eq!(
             plan["candidates"],
-            json!(["fuse-t", "fuser-nfs", "fuse-t-fskit", "macfuse"])
+            json!(["nfs", "macfuse", "fuse-t-fskit", "fuse-t"])
         );
     } else {
         assert_eq!(plan["platform"], "linux");
-        assert_eq!(plan["candidates"], json!(["fuse3"]));
+        assert_eq!(plan["candidates"], json!(["nfs", "fuse3"]));
     }
     assert_eq!(plan["alias"], "a");
     assert_eq!(plan["address_layer"], "node.a.*");

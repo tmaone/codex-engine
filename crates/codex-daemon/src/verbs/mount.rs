@@ -39,20 +39,29 @@ pub(crate) fn platform() -> &'static str {
     }
 }
 
-/// The drivers in preference order for a platform.
+/// The drivers in preference order for a platform (T207, ORD-203).
 ///
-/// macOS, in the order the ORD-193 bake-off measured (`benches/M9.md`): `fuse-t` (FUSE-T 1.2.9
-/// over its NFS backend) stands first because it is the shipped adapter and the installer carries
-/// its helper; `fuser-nfs` (`fuser` 0.21's experimental-macos-nfs, no third party) measured
-/// fastest on every bench row and stands next — it becomes the default once the installer ships
-/// `codex-mount-fuser-nfs`; `fuse-t-fskit` (FUSE-T's FSKit backend, macOS 26+) and `macfuse`
-/// (`fuser` on macFUSE 5.5's FSKit backend) follow. A host with only some installed picks the
-/// first present.
+/// The **kernel NFSv4.1 client** comes first on both OSes: `nfs` — the `fuser` NFS server (the
+/// in-process NFSv4.1 server of `codex-mount-fuser-nfs`, on macOS mounted by `mount_nfs`, on
+/// Linux by `mount -t nfs -o vers=4.1`) — because NFSv4.1 is the only cross-OS kernel-native
+/// transport (2-R102 §3.1). Then **FSKit** on Darwin (`macfuse`: macFUSE 5.5's FSKit backend
+/// when present, `fuse-t-fskit`: FUSE-T over its FSKit backend), then **FUSE-T** (Darwin:
+/// `fuse-t`) / **fuse3** (Linux), then 9P2000.L (Linux — the `codex-9p` adapter; not wired as a
+/// driver yet, carried). A host with only some installed picks the first present; `--driver`
+/// overrides (`fuser-nfs` stays the historical alias of `nfs`).
 pub(crate) fn candidates(platform: &str) -> &'static [&'static str] {
     match platform {
-        "macos" => &["fuse-t", "fuser-nfs", "fuse-t-fskit", "macfuse"],
-        "linux" => &["fuse3"],
+        "macos" => &["nfs", "macfuse", "fuse-t-fskit", "fuse-t"],
+        "linux" => &["nfs", "fuse3"],
         _ => &[],
+    }
+}
+
+/// The canonical name of a driver (the alias `fuser-nfs` is `nfs`).
+pub(crate) fn canonical_driver(name: &str) -> &str {
+    match name {
+        "fuser-nfs" => "nfs",
+        other => other,
     }
 }
 
@@ -76,9 +85,16 @@ fn probe_host(driver: &str) -> bool {
                 && Path::new(&helper_binary("codexd")).exists()
                 && macfuse_fskit_enabled()
         }
-        "fuser-nfs" => {
-            // fuser's experimental-macos-nfs needs macOS 27 or later (2-R100 §14.3).
-            Path::new(&helper_binary("codexd")).exists() && macos_major_version() >= 27
+        "nfs" => {
+            // The kernel NFSv4.1 path. macOS 27+ (`fuser`'s experimental-macos-nfs, mounted by
+            // `mount_nfs`); on Linux the kernel leg is CI-only (the `mount -t nfs -o vers=4.1`
+            // client against the same volume server) and no Linux listener is built yet, so the
+            // probe stays false there (carried, T207).
+            if cfg!(target_os = "macos") {
+                Path::new(&helper_binary("codexd")).exists() && macos_major_version() >= 27
+            } else {
+                false
+            }
         }
         "fuse-t-fskit" => probe_host("fuse-t") && Path::new("/Applications/fuse-t.app").exists(),
         "fuse-t" => {
@@ -101,7 +117,13 @@ fn probe_host(driver: &str) -> bool {
 /// candidate for the platform), else the first present in the measured order.
 fn resolve_driver(platform: &str, named: Option<&str>) -> Option<&'static str> {
     match named {
-        Some(name) => candidates(platform).iter().copied().find(|d| *d == name),
+        Some(name) => {
+            let canonical = canonical_driver(name);
+            candidates(platform)
+                .iter()
+                .copied()
+                .find(|d| *d == canonical)
+        }
         None => driver_for(platform, &probe_host),
     }
 }
@@ -123,16 +145,22 @@ fn macos_major_version() -> u32 {
         .unwrap_or(0)
 }
 
-/// Whether macFUSE's FSKit file-system extension is enabled (`systemextensionsctl list`:
-/// `io.macfuse.app.fsmodule.macfuse … [activated enabled]`; ORD-193).
+/// Whether macFUSE's FSKit file-system extension is enabled. On macOS 27 `systemextensionsctl
+/// list` no longer lists FSKit modules (only network extensions), so the state is read where
+/// FSKit keeps it: `enabledModules.plist` in the `group.com.apple.fskit.settings` group
+/// container (T205 measured; ORD-203).
 fn macfuse_fskit_enabled() -> bool {
-    std::process::Command::new("/usr/bin/systemextensionsctl")
-        .arg("list")
+    let Some(home) = std::env::var_os("HOME") else {
+        return false;
+    };
+    let plist = PathBuf::from(home)
+        .join("Library/Group Containers/group.com.apple.fskit.settings/enabledModules.plist");
+    std::process::Command::new("/usr/bin/plutil")
+        .args(["-convert", "xml1", "-o", "-"])
+        .arg(&plist)
         .output()
         .map(|output| {
-            String::from_utf8_lossy(&output.stdout)
-                .lines()
-                .any(|line| line.contains("io.macfuse") && line.contains("activated enabled"))
+            String::from_utf8_lossy(&output.stdout).contains("io.macfuse.app.fsmodule.macfuse")
         })
         .unwrap_or(false)
 }
@@ -315,16 +343,16 @@ pub(crate) fn plan_for(request: &MountRequest<'_>) -> MountPlan {
             argv.push("fskit".to_string());
             argv.extend(server_args.iter().cloned());
         }
-        "macfuse" => {
+        "nfs" => {
             argv.push(codexd);
-            argv.push("mount-fuser".to_string());
+            argv.push("mount-fuser-nfs".to_string());
             argv.push("--driver".to_string());
             argv.push(driver.to_string());
             argv.extend(server_args.iter().cloned());
         }
-        "fuser-nfs" => {
+        "macfuse" => {
             argv.push(codexd);
-            argv.push("mount-fuser-nfs".to_string());
+            argv.push("mount-fuser".to_string());
             argv.push("--driver".to_string());
             argv.push(driver.to_string());
             argv.extend(server_args.iter().cloned());
@@ -1248,33 +1276,56 @@ mod tests {
         assert_eq!(fuse3.argv[1], "mount-fuse");
         assert_eq!(&fuse3.argv[2..4], ["--driver", "fuse3"]);
         assert!(fuse3.options.contains(&"subtype=codex-fuse3".to_string()));
+
+        let nfs = plan_for(&MountRequest {
+            platform: "macos",
+            driver: "nfs",
+            alias: "titan",
+            node: "n",
+            addr: "a:1",
+            share: "titan",
+            prefix: "",
+            mountpoint: "/mnt",
+            socket: "/tmp/codex-mountd-x/v1.sock",
+            read_only: false,
+            source: None,
+        });
+        assert_eq!(nfs.argv[0], "codexd");
+        assert_eq!(nfs.argv[1], "mount-fuser-nfs");
+        assert_eq!(&nfs.argv[2..4], ["--driver", "nfs"]);
+        assert!(nfs.options.contains(&"subtype=codex-nfs".to_string()));
     }
 
     #[test]
-    fn driver_preference_follows_the_bake_off_order_on_macos_and_fuse3_on_linux() {
+    fn driver_preference_puts_nfs_first_on_both_os_then_fskit_and_fuse() {
         assert_eq!(
-            driver_for("macos", &|d| d == "fuse-t-fskit" || d == "fuse-t"),
-            Some("fuse-t")
-        );
-        assert_eq!(driver_for("macos", &|d| d == "fuse-t"), Some("fuse-t"));
-        assert_eq!(
-            driver_for("macos", &|d| d == "fuse-t-fskit"),
-            Some("fuse-t-fskit")
+            driver_for("macos", &|d| d == "fuse-t" || d == "nfs"),
+            Some("nfs")
         );
         assert_eq!(driver_for("macos", &|d| d == "macfuse"), Some("macfuse"));
         assert_eq!(
-            driver_for("macos", &|d| d == "fuser-nfs"),
-            Some("fuser-nfs")
+            driver_for("macos", &|d| d == "fuse-t-fskit" || d == "fuse-t"),
+            Some("fuse-t-fskit")
         );
+        assert_eq!(driver_for("macos", &|d| d == "fuse-t"), Some("fuse-t"));
         assert_eq!(driver_for("macos", &|_| false), None);
+        assert_eq!(
+            driver_for("linux", &|d| d == "nfs" || d == "fuse3"),
+            Some("nfs")
+        );
         assert_eq!(driver_for("linux", &|d| d == "fuse3"), Some("fuse3"));
         assert_eq!(driver_for("linux", &|_| false), None);
         assert_eq!(driver_for("windows", &|_| true), None);
         assert_eq!(
             candidates("macos"),
-            &["fuse-t", "fuser-nfs", "fuse-t-fskit", "macfuse"]
+            &["nfs", "macfuse", "fuse-t-fskit", "fuse-t"]
         );
-        assert_eq!(candidates("linux"), &["fuse3"]);
+        assert_eq!(candidates("linux"), &["nfs", "fuse3"]);
+        assert_eq!(canonical_driver("fuser-nfs"), "nfs");
+        assert_eq!(resolve_driver("macos", Some("fuser-nfs")), Some("nfs"));
+        assert_eq!(resolve_driver("macos", Some("nfs")), Some("nfs"));
+        assert_eq!(resolve_driver("linux", Some("fuser-nfs")), Some("nfs"));
+        assert_eq!(resolve_driver("macos", Some("bogus")), None);
     }
 
     #[test]

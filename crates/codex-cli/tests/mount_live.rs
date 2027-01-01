@@ -104,6 +104,34 @@ impl Node {
     }
 }
 
+/// The driver `codex mount` picks by default on this host (ORD-203): `nfs` on macOS 27+ when the
+/// engine binary sits next to `codex`, else `fuse-t` when FUSE-T is installed.
+fn default_driver() -> Option<&'static str> {
+    let codexd = codex_bin().with_file_name("codexd");
+    if cfg!(target_os = "macos") && codexd.exists() && macos_major_version() >= 27 {
+        return Some("nfs");
+    }
+    if fuse_t_present() {
+        return Some("fuse-t");
+    }
+    None
+}
+
+fn macos_major_version() -> u32 {
+    Command::new("/usr/bin/sw_vers")
+        .arg("-productVersion")
+        .output()
+        .ok()
+        .and_then(|output| {
+            String::from_utf8_lossy(&output.stdout)
+                .trim()
+                .split('.')
+                .next()
+                .and_then(|major| major.parse().ok())
+        })
+        .unwrap_or(0)
+}
+
 fn wait_addr(port_file: &Path) -> String {
     for _ in 0..200 {
         if let Ok(text) = std::fs::read_to_string(port_file) {
@@ -277,22 +305,27 @@ fn mount_plan_names_the_helper_the_share_and_the_driver() {
         "--json",
     ]);
     let _ = &mut cleanup;
-    if !fuse_t_present() {
+    let Some(driver) = default_driver() else {
         assert_eq!(plan["driver"], Value::Null, "no driver on this host");
         assert_eq!(plan["available"], false);
         let text = bob.failed(&["mount", "a", "--mountpoint", "/tmp/codex-m"]);
         assert!(text.contains("E_MOUNT_NO_DRIVER"), "{text}");
         return;
-    }
-    assert_eq!(plan["driver"], "fuse-t");
-    // T204: the adapter is a hidden subcommand of the engine (`codexd mount-fuse …`)
+    };
+    assert_eq!(plan["driver"], driver);
+    // T204: the adapter is a hidden subcommand of the engine (`codexd <adapter> …`)
     assert!(
         plan["argv"][0]
             .as_str()
             .is_some_and(|first| first == "codexd" || first.ends_with("/codexd")),
         "{plan}"
     );
-    assert_eq!(plan["argv"][1], "mount-fuse");
+    let subcommand = match driver {
+        "nfs" => "mount-fuser-nfs",
+        "macfuse" => "mount-fuser",
+        _ => "mount-fuse",
+    };
+    assert_eq!(plan["argv"][1], subcommand);
     let argv: Vec<&str> = plan["argv"]
         .as_array()
         .expect("argv")
@@ -326,11 +359,11 @@ fn mount_plan_names_the_helper_the_share_and_the_driver() {
         plan["options"]
             .as_array()
             .expect("options")
-            .contains(&serde_json::json!("subtype=codex-fuse-t"))
+            .contains(&serde_json::json!(format!("subtype=codex-{driver}")))
     );
     // mount status names the driver, the adapter's declared capabilities and no live mount yet
     let status = bob.json(&["mount", "status", "--json"]);
-    assert_eq!(status["driver"], "fuse-t");
+    assert_eq!(status["driver"], driver);
     assert_eq!(status["mounted"], false);
     assert_eq!(status["capabilities"]["xattr"], false, "{status}");
     assert_eq!(status["capabilities"]["case_sensitive"], true);
@@ -503,6 +536,8 @@ fn live_mount_round_trips_through_fuse_t_and_a_grant_denied_write_fails() {
         "a",
         "--share",
         "proj",
+        "--driver",
+        "fuse-t",
         "--mountpoint",
         &mountpoint.to_string_lossy(),
         "--json",
@@ -569,7 +604,8 @@ fn live_mount_round_trips_through_fuse_t_and_a_grant_denied_write_fails() {
 
     // 3. status reports the driver, the declared capabilities, the live mount and the volume
     let status = bob.json(&["mount", "status", "--json"]);
-    assert_eq!(status["driver"], "fuse-t");
+    // the host's preferred driver (ORD-203: `nfs` on macOS 27+), not the one this mount used
+    assert_eq!(status["driver"], default_driver().expect("a driver"));
     assert_eq!(status["mounted"], true);
     assert_eq!(status["mounts"][0]["share"], "proj");
     assert_eq!(status["mounts"][0]["mounted_now"], true);

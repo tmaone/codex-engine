@@ -897,3 +897,22 @@ M5 **closed** (2026-12-30): `tests/M5-EXIT.md`; carried item: zsh/bash adapters 
   and the probe → `enabledModules.plist`.
 - Docs: `MOUNT-ADAPTERS-RESULTS.md` § T205, `tests/MOUNT-ADAPTERS-EXIT.md` row 1 update,
   `benches/M9.md` § T197 (+ T205 note + matrix).
+
+## T207 U1 — the NFSv4.1 default (both OS) + the transport matrix bench (2027-01-01, ORD-203)
+
+- **Driver order** (`crates/codex-daemon/src/verbs/mount.rs::candidates`): macOS `nfs` → `macfuse`
+  → `fuse-t-fskit` → `fuse-t`; Linux `nfs` → `fuse3`. `--driver` overrides, `fuser-nfs` is the
+  alias of `nfs`; `codex mount status --json` on this host → `"driver": "nfs"`.
+- **Two crates, two fuser versions**: `codex-mount-fuser` (`fuser` 0.21, macFUSE FSKit, adapter
+  `macfuse`, `codexd mount-fuser`); new `codex-mount-fuser-nfs` (`fuser` 0.23
+  experimental-macos-nfs, adapter `nfs`, `codexd mount-fuser-nfs`/`codexd nfs`) — T205's seam
+  blocker resolved (Cargo feature unification no longer collides). `codex-vfs::caps`: `fuser()`
+  statfs false (measured T205), `adapter("nfs")` → `fuser_nfs()`.
+- **Conformance**: all four adapters pass through the mount (`t207-conf1.log`, 1 passed, 24.47 s).
+- **Bench** (`benches/M9.md` § T207): `nfs` fastest on 5 of 11 rows (traverse 14 ms, append
+  2879 ms, unlink 1420 ms, unmount 76 ms, find 11/2 ms), slower big read (13.4 vs 21.5 MB/s) and
+  mount (1189 vs 571 ms); capability matrix measured for all four.
+- **Carried**: Linux NFSv4.1 leg not built (no Linux NFSv4.1 server in the tree; `fuser` is
+  macOS-only, `embednfs` 0.4.1 targets the macOS client; `nfs` probe false on Linux, `run()`
+  refuses on non-macOS); 9P2000.L not a `codex mount` driver; virtiofs VM-only; bench repeat.
+- Docs: `NFS-DEFAULT-RESULTS.md`, `tests/NFS-DEFAULT-EXIT.md`, D0352, `benches/M9.md` § T207.

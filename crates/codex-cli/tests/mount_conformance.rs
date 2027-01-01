@@ -52,25 +52,28 @@ fn adapter_present(driver: &str) -> bool {
         "fuse-t" => fuse_t_present(),
         "fuse-t-fskit" => fuse_t_present() && Path::new("/Applications/fuse-t.app").exists(),
         "macfuse" => {
+            let plist = std::path::PathBuf::from(std::env::var("HOME").expect("home")).join(
+                "Library/Group Containers/group.com.apple.fskit.settings/enabledModules.plist",
+            );
             Path::new("/Library/Filesystems/macfuse.fs").exists()
                 && helper_path("codexd").exists()
-                && Command::new("/usr/bin/systemextensionsctl")
-                    .arg("list")
+                && Command::new("/usr/bin/plutil")
+                    .args(["-convert", "xml1", "-o", "-"])
+                    .arg(&plist)
                     .output()
                     .map(|output| {
-                        String::from_utf8_lossy(&output.stdout).lines().any(|line| {
-                            line.contains("io.macfuse") && line.contains("activated enabled")
-                        })
+                        String::from_utf8_lossy(&output.stdout)
+                            .contains("io.macfuse.app.fsmodule.macfuse")
                     })
                     .unwrap_or(false)
         }
-        "fuser-nfs" => helper_path("codexd").exists(),
+        "nfs" => cfg!(target_os = "macos") && helper_path("codexd").exists(),
         _ => false,
     }
 }
 
 /// The macOS adapters in the order the bake-off measured (`benches/M9.md`).
-const ADAPTERS: [&str; 4] = ["fuse-t", "fuser-nfs", "fuse-t-fskit", "macfuse"];
+const ADAPTERS: [&str; 4] = ["nfs", "macfuse", "fuse-t-fskit", "fuse-t"];
 
 struct Node {
     home: PathBuf,

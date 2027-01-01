@@ -1,13 +1,10 @@
-//! `codex-mount-fuser` — the pure-Rust adapter over `codex-vfs` (2-R100 §14.3, §14.4; ORD-193 /
-//! T197).
+//! `codex-mount-fuser` — the pure-Rust adapter over `codex-vfs` on macFUSE's FSKit backend
+//! (2-R100 §14.3, §14.4; ORD-193 / T197).
 //!
-//! One binary, two builds (the `fuser` crate picks its transport at compile time):
-//!
-//! - default build — `fuser` 0.21 on **macFUSE 5.5's FSKit backend** (through MFMount, loaded at
-//!   mount): adapter `macfuse`;
-//! - built with `--features nfs` — `fuser`'s **experimental-macos-nfs** backend (an in-process
-//!   NFSv4.1 server over a Unix-domain socket, mounted with macOS's own `mount_nfs`): adapter
-//!   `fuser-nfs`. Installed under the name `codex-mount-fuser-nfs`.
+//! `fuser` 0.21 on **macFUSE 5.5's FSKit backend** (through MFMount, loaded at mount): adapter
+//! `macfuse`. The NFSv4.1 transport (`fuser`'s experimental-macos-nfs) lives in its own crate,
+//! `codex-mount-fuser-nfs` (`nfs`, ORD-203 / T207), on its own `fuser` version: Cargo unifies
+//! features per package, so the two transports cannot share one `fuser` build.
 //!
 //! Like `codex-mount-fuse` it holds no filesystem semantics: the daemon `codex-mountd` owns the
 //! volume set and serves one RPC endpoint per volume; this binary connects to that endpoint as a
@@ -34,20 +31,13 @@ use fuser::{
     ReplyXattr, Request, TimeOrNow, WriteFlags,
 };
 
-/// The adapter this binary was built as.
-#[cfg(feature = "nfs")]
-pub const ADAPTER: &str = "fuser-nfs";
-/// The adapter this binary was built as.
-#[cfg(not(feature = "nfs"))]
+/// The adapter name the driver table knows this transport by (`--driver macfuse`).
 pub const ADAPTER: &str = "macfuse";
 
-/// The capability set the adapter declares (the `codex-vfs` capability model, ORD-191).
+/// The capability set the adapter declares (the `codex-vfs` capability model, ORD-191; `statfs`
+/// is synthesized by FSKit, measured T205).
 pub fn capabilities() -> Capabilities {
-    if cfg!(feature = "nfs") {
-        Capabilities::fuser_nfs()
-    } else {
-        Capabilities::fuser()
-    }
+    Capabilities::fuser()
 }
 
 #[derive(Debug, Clone)]
@@ -137,13 +127,6 @@ fn mount_options(args: &Args, read_only: bool) -> Vec<MountOption> {
         MountOption::FSName(format!("codex:{}", args.alias)),
         MountOption::DefaultPermissions,
     ];
-    #[cfg(feature = "nfs")]
-    {
-        // macOS drops a mount that answers nothing for five minutes; no dead timeout, and the
-        // mount goes away with its process.
-        options.push(MountOption::CUSTOM("deadtimeout=0".to_string()));
-        options.push(MountOption::AutoUnmount);
-    }
     if read_only {
         options.push(MountOption::RO);
     }
@@ -767,10 +750,7 @@ impl Filesystem for Adapter {
 /// The adapter entry (`codexd mount-fuser …`, ORD-200 / T204): run the fuser adapter.
 pub fn run() {
     let mut argv: Vec<String> = std::env::args().skip(1).collect();
-    if argv
-        .first()
-        .is_some_and(|arg| arg == "mount-fuser" || arg == "mount-fuser-nfs")
-    {
+    if argv.first().is_some_and(|arg| arg == "mount-fuser") {
         argv.remove(0);
     }
     let args = match parse_args(&argv) {

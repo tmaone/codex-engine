@@ -35,7 +35,8 @@ codex-lang = { version = "0.1.0-rc.1", path = "../codex-lang" }
 codex-mcp = { version = "0.1.0-rc.1", path = "../codex-mcp" }
 codex-models = { version = "0.1.0-rc.1", path = "../codex-models" }
 codex-mount-fuse = { version = "0.1.0-rc.1", path = "../codex-mount-fuse" }
-codex-mount-fuser = { version = "0.1.0-rc.1", path = "../codex-mount-fuser", features = ["nfs"] }
+codex-mount-fuser = { version = "0.1.0-rc.1", path = "../codex-mount-fuser" }
+codex-mount-fuser-nfs = { version = "0.1.0-rc.1", path = "../codex-mount-fuser-nfs" }
 codex-9p = { version = "0.1.0-rc.1", path = "../codex-9p" }
 codex-net = { version = "0.1.0-rc.1", path = "../codex-net" }
 codex-netnode = { version = "0.1.0-rc.1", path = "../codex-netnode" }

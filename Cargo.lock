@@ -1214,6 +1214,7 @@ dependencies = [
  "codex-models",
  "codex-mount-fuse",
  "codex-mount-fuser",
+ "codex-mount-fuser-nfs",
  "codex-net",
  "codex-netnode",
  "codex-proto",
@@ -1433,7 +1434,16 @@ name = "codex-mount-fuser"
 version = "0.1.0-rc.1"
 dependencies = [
  "codex-vfs",
- "fuser",
+ "fuser 0.21.0",
+ "serde_json",
+]
+
+[[package]]
+name = "codex-mount-fuser-nfs"
+version = "0.1.0-rc.1"
+dependencies = [
+ "codex-vfs",
+ "fuser 0.23.0",
  "serde_json",
 ]
 
@@ -2649,6 +2659,21 @@ dependencies = [
  "parking_lot",
  "pkg-config",
  "ref-cast",
+ "smallvec",
+ "zerocopy",
+]
+
+[[package]]
+name = "fuser"
+version = "0.23.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "312abb68756e6f68014cc95c1399eb559fc3d737b86aa42932b816d08a47c7a8"
+dependencies = [
+ "bitflags 2.13.3",
+ "libc",
+ "log",
+ "nix 0.32.0",
+ "parking_lot",
  "smallvec",
  "zerocopy",
 ]

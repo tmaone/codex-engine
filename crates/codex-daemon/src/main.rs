@@ -40,8 +40,12 @@ fn main() -> ExitCode {
             codex_mount_fuse::run();
             return ExitCode::SUCCESS;
         }
-        "mount-fuser" | "mount-fuser-nfs" => {
+        "mount-fuser" => {
             codex_mount_fuser::run();
+            return ExitCode::SUCCESS;
+        }
+        "mount-fuser-nfs" | "nfs" => {
+            codex_mount_fuser_nfs::run();
             return ExitCode::SUCCESS;
         }
         "9p" => {

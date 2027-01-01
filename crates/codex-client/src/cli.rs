@@ -142,8 +142,9 @@ pub enum Command {
         /// Open the graph source writable (writes go through the `codex set` gate; default --ro)
         #[arg(long)]
         rw: bool,
-        /// The adapter to mount with: `fuse-t` | `fuse-t-fskit` | `macfuse` | `fuser-nfs`
-        /// (default: the first present, in the order the ORD-193 bake-off measured)
+        /// The adapter to mount with: `nfs` (alias `fuser-nfs`) | `macfuse` | `fuse-t-fskit` |
+        /// `fuse-t` (macOS) | `fuse3` (Linux)
+        /// (default: the first present, NFSv4.1 first on both OSes — ORD-203)
         #[arg(long)]
         driver: Option<String>,
         /// Mount read-only
