@@ -115,3 +115,11 @@ Host: macOS 27.3.1 arm64 (Apple M1), rustc 1.101.0; FUSE-T 1.2.9 installed.
   writes `GREETING@value` through the gate into the fish file, the history carries
   `codex-mountd[mount:graph]`, the spec book round-trips). Skips on a host without FUSE-T.
 - `codex-mountd`: 3 (unchanged; the new sources are opened through `open_source_default`).
+
+**Sign-off (2026-12-31).** Verified by the researcher after the continuation: fmt clean, clippy
+`-D warnings` clean, `cargo test --workspace --no-fail-fast` **1342 passed / 0 failed** (1322 +
+20 net), no mount left behind, `tests/MOUNT-SOURCES-EXIT.md` rows 1–5 PASS. A small nit recorded
+for a later pass: one live test leaves its `codex-mountd serve` running after the suite (the
+researcher killed pid 24160, temp state dir `…/T/.tmpJkQsCZ/bob/state`) — the test cleanup should
+stop the daemon. Commit `4e9babf` (edition rebuilt in the follow-up commit). Closed; next is
+ORD-193 (the macOS adapter bake-off).
