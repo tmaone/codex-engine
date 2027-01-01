@@ -33,3 +33,7 @@ mode(s) you are operating in (one line), then work with the standards of each he
 - Reusable scripts and artifacts live in repo-root folders (`crates/`, `harvest/`, `eval/`, `tools/`).
 - Build pipeline: `make help` lists the targets (`BUILDING.md`); `make check` is the pre-commit gate
   (fmt + clippy + tests); `make clean` between orders (target gc + stale, full clean above 40 GiB).
+- Evaluation protocol (D0366): an error is not a verdict — troubleshoot (chunk/token budget,
+  pooling, prefix, quantisation, engine build, knobs) and record the fallback tried; `HF_TOKEN` on
+  every HF call; the latest llama.cpp with all features; one GPU run at a time; every deep dive
+  lands in the results; model evaluation is never skipped; consult the web before guessing.
