@@ -96,3 +96,12 @@ runtime.
   two-binary install needs both builds.
 - `statfs` is synthesized on two of the three measured transports (recorded in the capability
   model as `statfs: false`).
+
+**Sign-off (2026-12-31).** Verified by the researcher: fmt clean, clippy `-D warnings` clean,
+`cargo test --workspace --no-fail-fast` **1345 passed / 0 failed** (1342 + 3 net), no mount left
+behind, `tests/MOUNT-ADAPTERS-EXIT.md` rows 1–4 PASS (row 1 with the recorded `macfuse` blocker:
+macFUSE's FSKit extension not enabled in System Settings → Login Items & Extensions → File System
+Extensions — carried pending the owner flipping it). Verdict kept as recorded: `fuser-nfs` the
+fastest on nine of ten rows, `fuse-t` stays the default until the installer ships
+`codex-mount-fuser-nfs`. Commit `759e60a`. The leftover `codex-mountd` test process is the same
+nit carried from T196 (pid 48540 killed by the researcher). Closed; next ORD-194 (9P2000.L).

@@ -61,19 +61,19 @@ The per-order status lives in `dispatch/INDEX.md`; the per-milestone acceptance 
 ## 5. Measured numbers
 
 <!-- scorecard:begin -->
-*Refreshed by `python3 tools/docs/scorecard.py` on 2027-01-01 — HEAD `ea68cca docs(spec): rebuild edition after the §6.2/§6.3 runtime-dir edits` (2027-01-01, tree dirty).*
+*Refreshed by `python3 tools/docs/scorecard.py` on 2027-01-01 — HEAD `759e60a feat(T197): the macOS adapter bake-off — four adapters over one codex-vfs core (ORD-193)` (2027-01-01, tree dirty).*
 
 | measure | value |
 |---|---|
 | specification | v3.14 — consolidated from v3.14, SR-11–SR-16 and the Q triage D317–D325 — the §7.2, §17.3, §24.1 and §24.5 repairs |
 | chapters · section chunks | 37 · 507 |
-| records | 916 (dec 336, nfr 93, q 118, req 353, sr 16) |
+| records | 917 (dec 337, nfr 93, q 118, req 353, sr 16) |
 | open records | ? decisions · ? questions (tracked, mostly forward-looking) |
-| crates | 29 (codex-cli, codex-contract, codex-cron, codex-dev, codex-elevated, codex-formats, codex-fuzz, codex-graph, codex-ground, codex-index, codex-intent, codex-jobs, codex-journal, codex-lang, codex-mcp, codex-models, codex-mount-fuse, codex-mountd, codex-net, codex-netnode, codex-pkg, codex-proto, codex-redact, codex-secrets, codex-slots, codex-toolchain, codex-tui, codex-vfs, codex-write) |
-| Rust lines (crates/) | 205,844 |
-| test functions | 1345 `#[test]`/`#[tokio::test]` attributes, 3 ignored (last verified full run: see the newest RESULTS sign-off) |
+| crates | 30 (codex-cli, codex-contract, codex-cron, codex-dev, codex-elevated, codex-formats, codex-fuzz, codex-graph, codex-ground, codex-index, codex-intent, codex-jobs, codex-journal, codex-lang, codex-mcp, codex-models, codex-mount-fuse, codex-mount-fuser, codex-mountd, codex-net, codex-netnode, codex-pkg, codex-proto, codex-redact, codex-secrets, codex-slots, codex-toolchain, codex-tui, codex-vfs, codex-write) |
+| Rust lines (crates/) | 207,288 |
+| test functions | 1349 `#[test]`/`#[tokio::test]` attributes, 4 ignored (last verified full run: see the newest RESULTS sign-off) |
 | orders | 108 delivered (RESULT present) · 5 open (179, 196, 197, 198, 199) |
-| carried items | 77 bullets across 20 results docs (the deferred ledger) |
+| carried items | 82 bullets across 21 results docs (the deferred ledger) |
 <!-- scorecard:end -->
 
 ## 6. The carried ledger — the gap between "milestone closed" and "spec implemented"
@@ -159,7 +159,8 @@ practice → close.
 | ORD-190 | T194 mount — `codex-vfs` core + thin FUSE-T adapter, the live mount on this host | **done** `83cc062` |
 | ORD-191 | T195 mount — `codex-mountd`, RPC, capability model, conformance suite | **done** `6f191dc` |
 | ORD-192 | T196 mount — the sources: graph control FS, sessions/seed/models/claims, `MountSpec` | **done** `4e9babf` |
-| ORD-193 | T197 mount — the macOS adapter bake-off (FUSE-T nfs/fskit, `fuser`+macFUSE FSKit, `fuser` macos-nfs) | running |
+| ORD-193 | T197 mount — the macOS adapter bake-off | **done** `759e60a` (macFUSE row blocked: extension not enabled) |
+| ORD-194 | T198 mount — the 9P2000.L adapter | running |
 | ORD-179 (T145) | M3 evaluation + the three measured gates | **gated** — extraction `cards-full` 3,141 / 3,539 (398 left) + GPU lease free; order written |
 | T146 | M3 exit doc | after T145 |
 | M3.5 part 2 | the coding gate run, characterisation bench, tuner `--measure` | after T145 + models/GPU |
