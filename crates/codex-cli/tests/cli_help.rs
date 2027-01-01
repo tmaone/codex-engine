@@ -61,7 +61,7 @@ DOMAINS                                 what the system knows and does
   models     list enlist unlist bind unbind status tune why bench serve paths relocate verify
              prune fetch
              the model domain: roster, enlistment, bindings, tuner, serving, the models root
-  srv        list describe
+  srv        list describe share revoke grants
              the node capability context: one srv entry per service, with its IDL
   jobs       submit status result cancel cache
              the job digest, the action cache and placement

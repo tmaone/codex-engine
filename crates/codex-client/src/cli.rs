@@ -2031,6 +2031,49 @@ pub enum SrvCommand {
         #[arg(long)]
         json: bool,
     },
+    /// Hand a scoped, revocable, lease-bound handle of an entry to a third peer
+    Share {
+        /// The entry name (`cpu`, `models`, …)
+        name: String,
+        /// The peer alias the handle goes to
+        #[arg(long)]
+        to: String,
+        /// The node holding the entry (peer alias)
+        #[arg(long)]
+        node: String,
+        /// The capability handed over (default: the entry's first grant)
+        #[arg(long)]
+        scope: Option<String>,
+        /// A root the handle is confined to (repeatable; default: the delegator's roots)
+        #[arg(long = "root")]
+        roots: Vec<String>,
+        /// The lease of the handle, in seconds
+        #[arg(long, default_value_t = 300)]
+        ttl: u64,
+        /// Print the delegation as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Revoke a handed-off handle by id (and every handle derived from it)
+    Revoke {
+        /// The delegation id (`d-…`)
+        id: String,
+        /// The node holding the entry (peer alias)
+        #[arg(long)]
+        node: String,
+        /// Print the revocation as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// List the delegation chains of a node
+    Grants {
+        /// The node to ask (peer alias)
+        #[arg(long)]
+        node: String,
+        /// Print the chains as JSON
+        #[arg(long)]
+        json: bool,
+    },
 }
 
 /// `codex jobs …` — the job digest, the action cache and placement (T209 / ORD-205).

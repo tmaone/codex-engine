@@ -566,6 +566,8 @@ pub(crate) fn run_net(cmd: codex_client::cli::NetCommand) -> Result<String, Code
                 max_requests: max_requests.unwrap_or(0),
                 window_secs: window_secs.unwrap_or(0),
                 allow_remote_context,
+                via: None,
+                chain: Vec::new(),
             });
             let path = save_peer_grants(&state_dir, &node, &grants)
                 .map_err(|error| validation(error.to_string()))?;

@@ -59,6 +59,14 @@ pub struct Grant {
     /// `models.serve`: whether prompts may carry another node's context (staged content).
     #[serde(default, skip_serializing_if = "is_false")]
     pub allow_remote_context: bool,
+    /// Delegation provenance (ORD-208 / T212): the delegation id that created this grant (absent
+    /// = a direct grant written by the node's operator).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub via: Option<String>,
+    /// Delegation provenance (ORD-208 / T212): the chain of node ids from the root grant holder
+    /// down to this grant's delegator (empty for a direct grant).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub chain: Vec<String>,
 }
 
 fn is_zero(value: &u64) -> bool {
@@ -136,17 +144,19 @@ fn under_roots(path: &str, roots: &[String]) -> bool {
     })
 }
 
-/// Evaluate a peer's grants: default deny; a grant matches on capability, user and expiry; a path
-/// outside `roots` is a `NeedsConfirm` when the grant says `confirm = "outside_roots"`, otherwise
-/// the grant does not cover the path.
-pub fn evaluate(
+/// Evaluate a peer's grants and report the delegation chain of the grant that decided: default
+/// deny; a grant matches on capability, user and expiry; a path outside `roots` is a
+/// `NeedsConfirm` when the grant says `confirm = "outside_roots"`, otherwise the grant does not
+/// cover the path. The chain is empty for a direct grant and `[A, …]` for a delegated one
+/// (ORD-208 / T212: a delegated grant carries the chain of its delegators).
+pub fn evaluate_with_chain(
     grants: &PeerGrants,
     capability: &str,
     path: &str,
     user: &str,
     now: u64,
-) -> Decision {
-    let mut confirm: Option<String> = None;
+) -> (Decision, Vec<String>) {
+    let mut confirm: Option<(String, Vec<String>)> = None;
     for grant in &grants.grants {
         if !capability_matches(&grant.capability, capability) {
             continue;
@@ -161,20 +171,37 @@ pub fn evaluate(
             continue;
         }
         if grant.roots.is_empty() || under_roots(path, &grant.roots) {
-            return Decision::Allow;
+            return (Decision::Allow, grant.chain.clone());
         }
         if grant.confirm.as_deref() == Some("outside_roots") {
-            confirm = Some(format!(
-                "`{path}` is outside the granted roots for `{capability}`"
+            confirm = Some((
+                format!("`{path}` is outside the granted roots for `{capability}`"),
+                grant.chain.clone(),
             ));
         }
     }
     match confirm {
-        Some(message) => Decision::NeedsConfirm(message),
-        None => Decision::Deny(format!(
-            "no grant for capability `{capability}` on `{path}` for user `{user}`"
-        )),
+        Some((message, chain)) => (Decision::NeedsConfirm(message), chain),
+        None => (
+            Decision::Deny(format!(
+                "no grant for capability `{capability}` on `{path}` for user `{user}`"
+            )),
+            Vec::new(),
+        ),
     }
+}
+
+/// Evaluate a peer's grants: default deny; a grant matches on capability, user and expiry; a path
+/// outside `roots` is a `NeedsConfirm` when the grant says `confirm = "outside_roots"`, otherwise
+/// the grant does not cover the path.
+pub fn evaluate(
+    grants: &PeerGrants,
+    capability: &str,
+    path: &str,
+    user: &str,
+    now: u64,
+) -> Decision {
+    evaluate_with_chain(grants, capability, path, user, now).0
 }
 
 /// One audit record.
@@ -201,6 +228,10 @@ pub struct AuditRecord {
     /// The federation peering record CID when the request crossed a peering (empty otherwise).
     #[serde(default)]
     pub peering: String,
+    /// The delegation chain of the grant that decided (comma-joined node ids, empty for a direct
+    /// grant; ORD-208 / T212: every hop of a handed-off capability is audited).
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub chain: String,
     /// The previous record's hash (empty for the first).
     pub prev: String,
     /// blake3 (hex, 32 chars) over prev + DRISL(record without hash).
@@ -208,7 +239,7 @@ pub struct AuditRecord {
 }
 
 fn record_hash(record: &AuditRecord) -> String {
-    let value = Value::map(vec![
+    let mut entries = vec![
         ("seq", Value::Uint(record.seq)),
         ("at", Value::Uint(record.at)),
         ("direction", Value::text(record.direction.clone())),
@@ -219,8 +250,14 @@ fn record_hash(record: &AuditRecord) -> String {
         ("path", Value::text(record.path.clone())),
         ("decision", Value::text(record.decision.clone())),
         ("peering", Value::text(record.peering.clone())),
-        ("prev", Value::text(record.prev.clone())),
-    ]);
+    ];
+    // the chain rides the hash only when present, so a log written before the chain existed
+    // (T212) still verifies byte for byte
+    if !record.chain.is_empty() {
+        entries.push(("chain", Value::text(record.chain.clone())));
+    }
+    entries.push(("prev", Value::text(record.prev.clone())));
+    let value = Value::map(entries);
     let mut input = record.prev.as_bytes().to_vec();
     input.extend_from_slice(&drisl::encode(&value));
     blake3::hash(&input).to_hex()[..32].to_string()
@@ -372,7 +409,7 @@ impl AuditLog {
         now: u64,
     ) -> Result<()> {
         self.append_record(
-            direction, epoch, principal, capability, op, path, decision, "", now,
+            direction, epoch, principal, capability, op, path, decision, "", "", now,
         )
     }
 
@@ -392,7 +429,28 @@ impl AuditLog {
         now: u64,
     ) -> Result<()> {
         self.append_record(
-            direction, epoch, principal, capability, op, path, decision, peering, now,
+            direction, epoch, principal, capability, op, path, decision, peering, "", now,
+        )
+    }
+
+    /// Append a record decided by a delegated grant: the chain of delegators is committed to the
+    /// hash chain (ORD-208 / T212).
+    #[allow(clippy::too_many_arguments)]
+    pub fn append_chain(
+        &mut self,
+        direction: &str,
+        epoch: u64,
+        principal: &str,
+        capability: &str,
+        op: &str,
+        path: &str,
+        decision: &Decision,
+        chain: &[String],
+        now: u64,
+    ) -> Result<()> {
+        let joined = chain.join(",");
+        self.append_record(
+            direction, epoch, principal, capability, op, path, decision, "", &joined, now,
         )
     }
 
@@ -407,6 +465,7 @@ impl AuditLog {
         path: &str,
         decision: &Decision,
         peering: &str,
+        chain: &str,
         now: u64,
     ) -> Result<()> {
         let seq = self.records.len() as u64 + 1;
@@ -426,6 +485,7 @@ impl AuditLog {
             path: path.to_string(),
             decision: decision.label().to_string(),
             peering: peering.to_string(),
+            chain: chain.to_string(),
             prev,
             hash: String::new(),
         };
@@ -554,6 +614,7 @@ pub fn append_detached(
         path: key_path.to_string(),
         decision: decision.label().to_string(),
         peering: String::new(),
+        chain: String::new(),
         prev,
         hash: String::new(),
     };
@@ -587,4 +648,674 @@ pub fn save_peer_grants(state_dir: &Path, node: &str, grants: &PeerGrants) -> Re
     let text = toml::to_string(grants).map_err(|error| NetError::State(error.to_string()))?;
     std::fs::write(&path, text).map_err(|error| NetError::State(error.to_string()))?;
     Ok(path)
+}
+
+// ---------------------------------------------------------------------------------------------
+// Delegation — capability handoff (ORD-208 / T212, 2-R102 §3.3)
+// ---------------------------------------------------------------------------------------------
+
+/// A delegation: a peer holding a grant hands a scoped, revocable, lease-bound copy of it to a
+/// third peer. The granted copy is materialized as a [`Grant`] in the delegate's grant file (with
+/// `via` and `chain`), so the evaluation path is the ordinary one; the delegation record keeps
+/// the lease, the chain and the revocation state.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Delegation {
+    /// The delegation id (`d-<8 hex>`); the handle `codex srv revoke <id>` takes.
+    pub id: String,
+    /// The srv entry the handle is for (`cpu`, `models`, …).
+    pub srv: String,
+    /// The capability handed over (the reduced scope).
+    pub capability: String,
+    /// The roots the handle is confined to (empty = the parent grant's roots; never wider).
+    pub roots: Vec<String>,
+    /// The delegator node id.
+    pub from: String,
+    /// The delegate node id.
+    pub to: String,
+    /// The chain of delegators from the root grant holder down to `from` (the audit shows it).
+    pub chain: Vec<String>,
+    /// The delegation the delegator itself used, when it delegated from a delegated grant.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub parent: Option<String>,
+    /// When the delegation was made (unix seconds).
+    pub created: u64,
+    /// The lease expiry (unix seconds).
+    pub expires: u64,
+    /// When it was revoked (absent = not revoked).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub revoked: Option<u64>,
+    /// Who revoked it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub revoked_by: Option<String>,
+}
+
+/// The delegation store (`net/delegations.json`).
+#[derive(Debug, Clone, PartialEq, Eq, Default, Serialize, Deserialize)]
+pub struct Delegations {
+    /// The delegations.
+    #[serde(default)]
+    pub delegations: Vec<Delegation>,
+}
+
+/// The refusal of a delegation or revocation: a typed handoff error.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum HandoffError {
+    /// The delegator does not hold the scope, or may not revoke (`E_GRANT_DENIED`).
+    Denied(String),
+    /// A malformed request, or a scope that would widen the delegator's grant (`E_INVALID`).
+    Invalid(String),
+    /// No such delegation (`E_NOT_FOUND`).
+    NotFound(String),
+}
+
+impl HandoffError {
+    /// The protocol error code.
+    pub fn code(&self) -> &'static str {
+        match self {
+            HandoffError::Denied(_) => crate::protocol::E_GRANT_DENIED,
+            HandoffError::Invalid(_) => crate::protocol::E_INVALID,
+            HandoffError::NotFound(_) => crate::protocol::E_NOT_FOUND,
+        }
+    }
+
+    /// The message.
+    pub fn message(&self) -> &str {
+        match self {
+            HandoffError::Denied(message)
+            | HandoffError::Invalid(message)
+            | HandoffError::NotFound(message) => message,
+        }
+    }
+}
+
+/// The delegation store path under a node state directory.
+pub fn delegations_path(state_dir: &Path) -> PathBuf {
+    state_dir.join("net").join("delegations.json")
+}
+
+/// Load the delegation store (absent file = empty).
+pub fn load_delegations(state_dir: &Path) -> Result<Delegations> {
+    let path = delegations_path(state_dir);
+    if !path.is_file() {
+        return Ok(Delegations::default());
+    }
+    let text =
+        std::fs::read_to_string(&path).map_err(|error| NetError::State(error.to_string()))?;
+    serde_json::from_str(&text).map_err(|error| NetError::State(error.to_string()))
+}
+
+/// Save the delegation store.
+pub fn save_delegations(state_dir: &Path, delegations: &Delegations) -> Result<PathBuf> {
+    let path = delegations_path(state_dir);
+    if let Some(parent) = path.parent() {
+        std::fs::create_dir_all(parent).map_err(|error| NetError::State(error.to_string()))?;
+    }
+    let text = serde_json::to_string_pretty(delegations)
+        .map_err(|error| NetError::State(error.to_string()))?;
+    std::fs::write(&path, text).map_err(|error| NetError::State(error.to_string()))?;
+    Ok(path)
+}
+
+/// Whether a requested root lies under one of the parent roots.
+fn root_under(root: &str, parent_roots: &[String]) -> bool {
+    let path = root.trim_end_matches('/');
+    parent_roots.iter().any(|parent| {
+        let parent = parent.trim_end_matches('/');
+        !parent.is_empty() && (path == parent || path.starts_with(&format!("{parent}/")))
+    })
+}
+
+/// Whether the requested roots widen the parent grant's roots: a request that names no root
+/// inherits the parent's roots (never `any`), so only a named root outside the parent's roots is
+/// a widening.
+pub fn roots_widen(requested: &[String], parent_roots: &[String]) -> bool {
+    if parent_roots.is_empty() || requested.is_empty() {
+        return false;
+    }
+    requested.iter().any(|root| !root_under(root, parent_roots))
+}
+
+/// The longest lease a delegation may carry (seconds).
+pub const MAX_DELEGATION_TTL: u64 = 7 * 86_400;
+
+/// Hand a scoped handle of `srv` from `from` to `to`: the capability must be covered by one of
+/// `from`'s grants and the roots must not widen that grant; the grant is materialized for `to`
+/// with a lease and the chain, and the delegation is recorded.
+#[allow(clippy::too_many_arguments)]
+pub fn delegate(
+    state_dir: &Path,
+    srv: &str,
+    from: &str,
+    to: &str,
+    capability: &str,
+    roots: &[String],
+    ttl: u64,
+    now: u64,
+) -> std::result::Result<Delegation, HandoffError> {
+    if srv.is_empty() || capability.is_empty() {
+        return Err(HandoffError::Invalid(
+            "a delegation names the srv entry and the capability".to_string(),
+        ));
+    }
+    if to.is_empty() {
+        return Err(HandoffError::Invalid(
+            "a delegation needs the peer it goes to".to_string(),
+        ));
+    }
+    if to == from {
+        return Err(HandoffError::Invalid(
+            "a delegation must go to another peer".to_string(),
+        ));
+    }
+    if ttl == 0 {
+        return Err(HandoffError::Invalid(
+            "the lease must be at least 1 second".to_string(),
+        ));
+    }
+    if crate::srv::find(srv).is_none() {
+        return Err(HandoffError::NotFound(format!("no srv entry `{srv}`")));
+    }
+    let ttl = ttl.min(MAX_DELEGATION_TTL);
+    let grants = load_peer_grants(state_dir, from)
+        .map_err(|error| HandoffError::Invalid(error.to_string()))?;
+    let mut parent: Option<&Grant> = None;
+    for grant in &grants.grants {
+        if !capability_matches(&grant.capability, capability) {
+            continue;
+        }
+        if let Some(expires) = grant.expires
+            && expires != 0
+            && now > expires
+        {
+            continue;
+        }
+        if roots_widen(roots, &grant.roots) {
+            continue;
+        }
+        parent = Some(grant);
+        break;
+    }
+    let Some(parent) = parent else {
+        // a widening request is named as such; the rest is a plain denial
+        if grants
+            .grants
+            .iter()
+            .any(|grant| capability_matches(&grant.capability, capability))
+        {
+            return Err(HandoffError::Denied(format!(
+                "the delegation would widen `{from}`'s grant for `{capability}`: the roots must stay inside the granted roots"
+            )));
+        }
+        return Err(HandoffError::Denied(format!(
+            "`{from}` holds no grant for capability `{capability}`"
+        )));
+    };
+    let effective_roots = if roots.is_empty() {
+        parent.roots.clone()
+    } else {
+        roots.to_vec()
+    };
+    let chain: Vec<String> = parent
+        .chain
+        .iter()
+        .cloned()
+        .chain(std::iter::once(from.to_string()))
+        .collect();
+    let mut delegations =
+        load_delegations(state_dir).map_err(|error| HandoffError::Invalid(error.to_string()))?;
+    let seq = delegations.delegations.len() + 1;
+    let digest = blake3::hash(format!("{srv}|{from}|{to}|{capability}|{now}|{seq}").as_bytes())
+        .to_hex()
+        .to_string();
+    let id = format!("d-{}", &digest[..8]);
+    let delegation = Delegation {
+        id: id.clone(),
+        srv: srv.to_string(),
+        capability: capability.to_string(),
+        roots: effective_roots.clone(),
+        from: from.to_string(),
+        to: to.to_string(),
+        chain: chain.clone(),
+        parent: parent.via.clone(),
+        created: now,
+        expires: now.saturating_add(ttl),
+        revoked: None,
+        revoked_by: None,
+    };
+    let mut child = load_peer_grants(state_dir, to)
+        .map_err(|error| HandoffError::Invalid(error.to_string()))?;
+    child.grants.push(Grant {
+        capability: capability.to_string(),
+        roots: effective_roots,
+        user: default_user(),
+        confirm: None,
+        expires: Some(delegation.expires),
+        classes: Vec::new(),
+        max_concurrent: 0,
+        ctx_max: 0,
+        max_requests: 0,
+        window_secs: 0,
+        allow_remote_context: false,
+        via: Some(id.clone()),
+        chain,
+    });
+    save_peer_grants(state_dir, to, &child)
+        .map_err(|error| HandoffError::Invalid(error.to_string()))?;
+    delegations.delegations.push(delegation.clone());
+    save_delegations(state_dir, &delegations)
+        .map_err(|error| HandoffError::Invalid(error.to_string()))?;
+    Ok(delegation)
+}
+
+/// Revoke a delegation (and every delegation derived from it) at once: the records are marked
+/// revoked and the materialized grants are taken away from the delegates.
+pub fn revoke(
+    state_dir: &Path,
+    id: &str,
+    by: &str,
+    now: u64,
+) -> std::result::Result<Vec<Delegation>, HandoffError> {
+    let mut delegations =
+        load_delegations(state_dir).map_err(|error| HandoffError::Invalid(error.to_string()))?;
+    let Some(target) = delegations
+        .delegations
+        .iter()
+        .find(|delegation| delegation.id == id)
+        .cloned()
+    else {
+        return Err(HandoffError::NotFound(format!("no delegation `{id}`")));
+    };
+    if by != target.from && by != target.to {
+        return Err(HandoffError::Denied(format!(
+            "only the delegator or the delegate may revoke `{id}`"
+        )));
+    }
+    let mut ids = vec![id.to_string()];
+    loop {
+        let mut grew = false;
+        for delegation in &delegations.delegations {
+            if ids.contains(&delegation.id) {
+                continue;
+            }
+            if delegation
+                .parent
+                .as_deref()
+                .is_some_and(|parent| ids.iter().any(|ancestor| ancestor == parent))
+            {
+                ids.push(delegation.id.clone());
+                grew = true;
+            }
+        }
+        if !grew {
+            break;
+        }
+    }
+    let mut revoked: Vec<Delegation> = Vec::new();
+    for delegation in &mut delegations.delegations {
+        if ids.contains(&delegation.id) && delegation.revoked.is_none() {
+            delegation.revoked = Some(now);
+            delegation.revoked_by = Some(by.to_string());
+            revoked.push(delegation.clone());
+        }
+    }
+    save_delegations(state_dir, &delegations)
+        .map_err(|error| HandoffError::Invalid(error.to_string()))?;
+    for delegation in &revoked {
+        let mut child = load_peer_grants(state_dir, &delegation.to)
+            .map_err(|error| HandoffError::Invalid(error.to_string()))?;
+        child
+            .grants
+            .retain(|grant| grant.via.as_deref() != Some(delegation.id.as_str()));
+        save_peer_grants(state_dir, &delegation.to, &child)
+            .map_err(|error| HandoffError::Invalid(error.to_string()))?;
+    }
+    Ok(revoked)
+}
+
+/// The JSON shape of a delegation: its `state` is `active`, `revoked` or `expired`.
+pub fn delegation_json(delegation: &Delegation, now: u64) -> JsonValue {
+    let state = if delegation.revoked.is_some() {
+        "revoked"
+    } else if now > delegation.expires {
+        "expired"
+    } else {
+        "active"
+    };
+    json!({
+        "id": delegation.id,
+        "srv": delegation.srv,
+        "capability": delegation.capability,
+        "roots": delegation.roots,
+        "from": delegation.from,
+        "to": delegation.to,
+        "chain": delegation.chain,
+        "parent": delegation.parent,
+        "created": delegation.created,
+        "expires": delegation.expires,
+        "revoked": delegation.revoked,
+        "revoked_by": delegation.revoked_by,
+        "state": state,
+    })
+}
+
+#[cfg(test)]
+mod handoff_tests {
+    use super::*;
+
+    fn grant(capability: &str, roots: &[&str]) -> Grant {
+        Grant {
+            capability: capability.to_string(),
+            roots: roots.iter().map(|root| (*root).to_string()).collect(),
+            user: "agent".to_string(),
+            ..Grant::default()
+        }
+    }
+
+    fn state_with_bob_grant() -> tempfile::TempDir {
+        let dir = tempfile::tempdir().expect("tempdir");
+        let grants = PeerGrants {
+            grants: vec![grant("cpu.run", &["/w"]), grant("srv.read", &[])],
+        };
+        save_peer_grants(dir.path(), "bob", &grants).expect("save");
+        dir
+    }
+
+    #[test]
+    fn a_delegation_narrows_the_scope_and_revocation_takes_it_away_at_once() {
+        let dir = state_with_bob_grant();
+        let delegation = delegate(
+            dir.path(),
+            "cpu",
+            "bob",
+            "carol",
+            "cpu.run",
+            &["/w".to_string()],
+            60,
+            100,
+        )
+        .expect("delegate");
+        assert!(delegation.id.starts_with("d-"), "{}", delegation.id);
+        assert_eq!(delegation.chain, vec!["bob".to_string()]);
+        assert_eq!(delegation.expires, 160);
+        assert_eq!(delegation.srv, "cpu");
+
+        // carol's grant file now carries the materialized grant with its provenance
+        let carol = load_peer_grants(dir.path(), "carol").expect("carol");
+        assert_eq!(carol.grants.len(), 1);
+        assert_eq!(carol.grants[0].via.as_deref(), Some(delegation.id.as_str()));
+        assert_eq!(carol.grants[0].chain, vec!["bob".to_string()]);
+        assert_eq!(carol.grants[0].expires, Some(160));
+
+        // the delegate may call while the lease holds; the chain comes back for the audit
+        let (decision, chain) = evaluate_with_chain(&carol, "cpu.run", "/w/x", "agent", 120);
+        assert_eq!(decision, Decision::Allow);
+        assert_eq!(chain, vec!["bob".to_string()]);
+        // outside the handed root it is refused
+        let (outside, _) = evaluate_with_chain(&carol, "cpu.run", "/elsewhere", "agent", 120);
+        assert!(matches!(outside, Decision::Deny(_)), "{outside:?}");
+        // a capability bob did not hold (and so could not hand on) is not there
+        let (other, _) = evaluate_with_chain(&carol, "cpu.read", "/w", "agent", 120);
+        assert!(matches!(other, Decision::Deny(_)));
+
+        // the lease expiry revokes the chain: the grant no longer decides
+        let (expired, _) = evaluate_with_chain(&carol, "cpu.run", "/w", "agent", 161);
+        assert!(matches!(expired, Decision::Deny(_)), "{expired:?}");
+
+        // revocation takes the grant away at once
+        let revoked = revoke(dir.path(), &delegation.id, "bob", 121).expect("revoke");
+        assert_eq!(revoked.len(), 1);
+        assert_eq!(revoked[0].revoked, Some(121));
+        let carol = load_peer_grants(dir.path(), "carol").expect("carol");
+        assert!(carol.grants.is_empty(), "the grant is gone: {carol:?}");
+        let (after, _) = evaluate_with_chain(&carol, "cpu.run", "/w", "agent", 121);
+        assert!(matches!(after, Decision::Deny(_)));
+        let store = load_delegations(dir.path()).expect("delegations");
+        assert_eq!(store.delegations[0].revoked_by.as_deref(), Some("bob"));
+    }
+
+    #[test]
+    fn a_delegation_cannot_widen_the_scope_and_errors_are_typed() {
+        let dir = state_with_bob_grant();
+        // wider roots (any path) when bob is confined: naming a root outside his is a widening
+        let widened = delegate(
+            dir.path(),
+            "cpu",
+            "bob",
+            "carol",
+            "cpu.run",
+            &["/".to_string()],
+            60,
+            100,
+        )
+        .expect_err("widening");
+        assert!(matches!(widened, HandoffError::Denied(_)), "{widened:?}");
+        assert!(widened.message().contains("widen"), "{}", widened.message());
+        assert_eq!(widened.code(), crate::protocol::E_GRANT_DENIED);
+        // naming no root inherits the delegator's roots — never "any"
+        let inherits =
+            delegate(dir.path(), "cpu", "bob", "erin", "cpu.run", &[], 60, 100).expect("inherit");
+        assert_eq!(inherits.roots, vec!["/w".to_string()]);
+        // a root outside bob's
+        let outside = delegate(
+            dir.path(),
+            "cpu",
+            "bob",
+            "carol",
+            "cpu.run",
+            &["/".to_string()],
+            60,
+            100,
+        )
+        .expect_err("outside");
+        assert!(matches!(outside, HandoffError::Denied(_)), "{outside:?}");
+        // a capability bob does not hold
+        let not_held = delegate(
+            dir.path(),
+            "cpu",
+            "bob",
+            "carol",
+            "share.write",
+            &[],
+            60,
+            100,
+        )
+        .expect_err("not held");
+        assert!(matches!(not_held, HandoffError::Denied(_)), "{not_held:?}");
+        assert!(
+            not_held.message().contains("holds no grant"),
+            "{}",
+            not_held.message()
+        );
+        // a narrower root inside bob's is fine
+        let narrow = delegate(
+            dir.path(),
+            "cpu",
+            "bob",
+            "carol",
+            "cpu.run",
+            &["/w/sub".to_string()],
+            60,
+            100,
+        )
+        .expect("narrow");
+        assert_eq!(narrow.roots, vec!["/w/sub".to_string()]);
+        // no roots named: the delegator's roots ride along, never "any"
+        let inherited =
+            delegate(dir.path(), "cpu", "bob", "dave", "cpu.run", &[], 60, 100).expect("inherited");
+        assert_eq!(inherited.roots, vec!["/w".to_string()]);
+        // malformed requests
+        assert!(matches!(
+            delegate(
+                dir.path(),
+                "cpu",
+                "bob",
+                "bob",
+                "cpu.run",
+                &["/w".to_string()],
+                60,
+                100
+            ),
+            Err(HandoffError::Invalid(_))
+        ));
+        assert!(matches!(
+            delegate(
+                dir.path(),
+                "cpu",
+                "bob",
+                "carol",
+                "cpu.run",
+                &["/w".to_string()],
+                0,
+                100
+            ),
+            Err(HandoffError::Invalid(_))
+        ));
+        let unknown = delegate(
+            dir.path(),
+            "nope",
+            "bob",
+            "carol",
+            "cpu.run",
+            &["/w".to_string()],
+            60,
+            100,
+        )
+        .expect_err("unknown srv");
+        assert!(matches!(unknown, HandoffError::NotFound(_)), "{unknown:?}");
+        // revoking an unknown id
+        assert!(matches!(
+            revoke(dir.path(), "d-00000000", "bob", 100),
+            Err(HandoffError::NotFound(_))
+        ));
+        // a stranger may not revoke
+        let stranger = revoke(dir.path(), &narrow.id, "mallory", 100).expect_err("stranger");
+        assert!(matches!(stranger, HandoffError::Denied(_)), "{stranger:?}");
+    }
+
+    #[test]
+    fn a_chain_grows_hop_by_hop_and_revocation_cascades() {
+        let dir = state_with_bob_grant();
+        let first = delegate(
+            dir.path(),
+            "cpu",
+            "bob",
+            "carol",
+            "cpu.run",
+            &["/w".to_string()],
+            600,
+            100,
+        )
+        .expect("first hop");
+        // carol delegates from her delegated grant (a sub-root of what she holds)
+        let second = delegate(
+            dir.path(),
+            "cpu",
+            "carol",
+            "dave",
+            "cpu.run",
+            &["/w/sub".to_string()],
+            300,
+            110,
+        )
+        .expect("second hop");
+        assert_eq!(
+            second.chain,
+            vec!["bob".to_string(), "carol".to_string()],
+            "the chain grows"
+        );
+        assert_eq!(second.parent.as_deref(), Some(first.id.as_str()));
+        // dave's grant carries the whole chain: the audit shows it
+        let dave = load_peer_grants(dir.path(), "dave").expect("dave");
+        let (decision, chain) = evaluate_with_chain(&dave, "cpu.run", "/w/sub/x", "agent", 120);
+        assert_eq!(decision, Decision::Allow);
+        assert_eq!(chain, vec!["bob".to_string(), "carol".to_string()]);
+        // carol may not hand a root she does not hold
+        let widened = delegate(
+            dir.path(),
+            "cpu",
+            "carol",
+            "erin",
+            "cpu.run",
+            &["/etc".to_string()],
+            60,
+            115,
+        )
+        .expect_err("widen");
+        assert!(matches!(widened, HandoffError::Denied(_)), "{widened:?}");
+        // revoking the first hop takes the second hop away too
+        let revoked = revoke(dir.path(), &first.id, "bob", 130).expect("revoke");
+        assert_eq!(revoked.len(), 2, "the cascade: {revoked:?}");
+        assert!(
+            load_peer_grants(dir.path(), "carol")
+                .expect("carol")
+                .grants
+                .is_empty()
+        );
+        assert!(
+            load_peer_grants(dir.path(), "dave")
+                .expect("dave")
+                .grants
+                .is_empty()
+        );
+        let dave_after = load_peer_grants(dir.path(), "dave").expect("dave");
+        let (after, _) = evaluate_with_chain(&dave_after, "cpu.run", "/w/sub/x", "agent", 130);
+        assert!(matches!(after, Decision::Deny(_)), "{after:?}");
+        // the chain is kept in the store for the record
+        let store = load_delegations(dir.path()).expect("delegations");
+        assert!(store.delegations.iter().all(|d| d.revoked == Some(130)));
+    }
+
+    #[test]
+    fn the_audit_chain_verifies_with_and_without_a_delegation_chain() {
+        let dir = tempfile::tempdir().expect("tempdir");
+        let path = dir.path().join("audit.jsonl");
+        let mut log = AuditLog::open_buffered(&path).expect("open");
+        let now = 100;
+        log.append(
+            "in",
+            1,
+            "bob",
+            "cpu.run",
+            "SESSION_OPEN",
+            "/w",
+            &Decision::Allow,
+            now,
+        )
+        .expect("plain");
+        log.append_chain(
+            "in",
+            1,
+            "carol",
+            "cpu.run",
+            "SESSION_OPEN",
+            "/w",
+            &Decision::Allow,
+            &["bob".to_string()],
+            now,
+        )
+        .expect("chain");
+        log.flush().expect("flush");
+        assert!(log.verify(), "the log verifies");
+        let json = log.to_json(10);
+        let records = json["records"].as_array().expect("records");
+        assert!(
+            records[0].get("chain").is_none(),
+            "a direct grant has no chain: {}",
+            records[0]
+        );
+        assert_eq!(records[1]["chain"], "bob");
+        // the chain is committed: tampering with it breaks verification
+        let loaded = AuditLog::open(&path).expect("reload");
+        assert!(loaded.verify(), "reloaded log verifies");
+        assert_eq!(loaded.records()[1].chain, "bob");
+        assert_eq!(loaded.records()[0].chain, "");
+        let text = std::fs::read_to_string(&path).expect("read");
+        std::fs::write(
+            &path,
+            text.replace("\"chain\":\"bob\"", "\"chain\":\"eve\""),
+        )
+        .expect("tamper");
+        let tampered = AuditLog::open(&path).expect("reopen");
+        assert!(!tampered.verify(), "a changed chain must not verify");
+    }
 }

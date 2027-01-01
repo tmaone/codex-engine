@@ -68,6 +68,10 @@ pub const OPS: &[&str] = &[
     "SESSION_POLL",
     "SESSION_CLOSE",
     "SESSION_LIST",
+    // the capability handoff (ORD-208 / T212)
+    "DELEGATE",
+    "REVOKE",
+    "DELEGATIONS",
 ];
 
 /// The ops part A serves.
@@ -112,15 +116,23 @@ pub const IMPLEMENTED: &[&str] = &[
     "SESSION_POLL",
     "SESSION_CLOSE",
     "SESSION_LIST",
+    "DELEGATE",
+    "REVOKE",
+    "DELEGATIONS",
 ];
 
-/// The error codes in the §17.3 envelope.
 /// The capability of the answers share (T210): reading a peer's pinned answer set.
 pub const ANSWER_READ: &str = "answers.read";
 
 /// The capability of a cpu session (T211): `srv/cpu` — a leased PTY session on the node.
 pub const CPU_RUN: &str = "cpu.run";
 
+/// The capability of handing a srv handle to another peer (T212): `srv.share` — the delegator
+/// must also hold the capability it hands over.
+pub const SRV_SHARE: &str = "srv.share";
+
+/// The error codes in the §17.3 envelope.
+/// No such record.
 pub const E_NOT_FOUND: &str = "E_NOT_FOUND";
 /// The peer is offline or unreachable.
 pub const E_UNAVAILABLE: &str = "E_UNAVAILABLE";

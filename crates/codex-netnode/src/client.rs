@@ -533,4 +533,37 @@ impl NodeClient {
     pub fn session_list(&mut self) -> Result<Reply> {
         Ok(Self::reply(&self.call(&Message::new("SESSION_LIST"))?))
     }
+
+    /// `DELEGATE` (T212 / ORD-208): hand a scoped, revocable, lease-bound handle of a srv entry to
+    /// a third peer.
+    pub fn delegate(
+        &mut self,
+        srv: &str,
+        to: &str,
+        capability: &str,
+        roots: &[String],
+        ttl: u64,
+    ) -> Result<Reply> {
+        let message = Message::new("DELEGATE")
+            .with_text("srv", srv)
+            .with_text("to", to)
+            .with_text("capability", capability)
+            .with(
+                "roots",
+                Value::Array(roots.iter().map(|root| Value::text(root.clone())).collect()),
+            )
+            .with("ttl", Value::Int(ttl as i64));
+        Ok(Self::reply(&self.call(&message)?))
+    }
+
+    /// `REVOKE`: revoke a delegation by id (and every delegation derived from it).
+    pub fn revoke(&mut self, id: &str) -> Result<Reply> {
+        let message = Message::new("REVOKE").with_text("id", id);
+        Ok(Self::reply(&self.call(&message)?))
+    }
+
+    /// `DELEGATIONS`: the delegation chains of the node.
+    pub fn delegations(&mut self) -> Result<Reply> {
+        Ok(Self::reply(&self.call(&Message::new("DELEGATIONS"))?))
+    }
 }

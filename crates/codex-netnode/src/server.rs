@@ -629,14 +629,45 @@ impl Inner {
         decision: &Decision,
         now: u64,
     ) {
-        let epoch = self.log.state().epoch;
-        let _ = self.audit.append(
-            direction, epoch, principal, capability, op, path, decision, now,
+        self.audit_decision_chain(
+            direction,
+            principal,
+            capability,
+            op,
+            path,
+            decision,
+            &[],
+            now,
         );
     }
 
-    /// Evaluate the principal's grants for a capability and path, auditing the decision with the
-    /// roster epoch.
+    /// Audit a decision with the delegation chain of the grant that made it (ORD-208 / T212).
+    #[allow(clippy::too_many_arguments)]
+    fn audit_decision_chain(
+        &mut self,
+        direction: &str,
+        principal: &str,
+        capability: &str,
+        op: &str,
+        path: &str,
+        decision: &Decision,
+        chain: &[String],
+        now: u64,
+    ) {
+        let epoch = self.log.state().epoch;
+        if chain.is_empty() {
+            let _ = self.audit.append(
+                direction, epoch, principal, capability, op, path, decision, now,
+            );
+        } else {
+            let _ = self.audit.append_chain(
+                direction, epoch, principal, capability, op, path, decision, chain, now,
+            );
+        }
+    }
+
+    /// Evaluate the principal's grants for a capability and path, auditing the decision (with the
+    /// delegation chain of the deciding grant, when it is a delegated one) under the roster epoch.
     fn gate(
         &mut self,
         principal: &str,
@@ -651,8 +682,11 @@ impl Inner {
             return decision;
         }
         let grants = grants::load_peer_grants(&self.state_dir, principal).unwrap_or_default();
-        let decision = grants::evaluate(&grants, capability, path, "agent", now);
-        self.audit_decision("in", principal, capability, op, path, &decision, now);
+        let (decision, chain) =
+            grants::evaluate_with_chain(&grants, capability, path, "agent", now);
+        self.audit_decision_chain(
+            "in", principal, capability, op, path, &decision, &chain, now,
+        );
         decision
     }
 
@@ -1332,6 +1366,8 @@ fn op_capability(op: &str) -> Option<&'static str> {
         "SESSION_OPEN" | "SESSION_INPUT" | "SESSION_POLL" | "SESSION_CLOSE" | "SESSION_LIST" => {
             Some(protocol::CPU_RUN)
         }
+        "DELEGATE" | "REVOKE" => Some(protocol::SRV_SHARE),
+        "DELEGATIONS" => Some(srv::SRV_READ),
         _ => None,
     }
 }
@@ -2120,6 +2156,108 @@ fn dispatch(inner: &mut Inner, principal: &str, message: &Message, now: u64) -> 
                 Value::from_json(&json!({"count": sessions.len(), "sessions": sessions})),
             )
         }
+        "DELEGATE" => {
+            // capability handoff (ORD-208 / T212): A hands a scoped handle of a srv entry to C
+            let srv_name = message.text("srv").unwrap_or("").to_string();
+            let to = message.text("to").unwrap_or("").to_string();
+            let capability = message.text("capability").unwrap_or("").to_string();
+            let roots = text_list(message, "roots");
+            let ttl = message
+                .get("ttl")
+                .and_then(Value::as_i64)
+                .unwrap_or(0)
+                .max(0) as u64;
+            let path = format!("srv/{srv_name}->{to}");
+            match grants::delegate(
+                &inner.state_dir,
+                &srv_name,
+                principal,
+                &to,
+                &capability,
+                &roots,
+                ttl,
+                now,
+            ) {
+                Ok(delegation) => {
+                    let decision = Decision::Allow;
+                    inner.audit_decision_chain(
+                        "in",
+                        principal,
+                        protocol::SRV_SHARE,
+                        "DELEGATE",
+                        &path,
+                        &decision,
+                        &delegation.chain,
+                        now,
+                    );
+                    let reply = grants::delegation_json(&delegation, now);
+                    Message::new("VALUE").with("value", Value::from_json(&reply))
+                }
+                Err(refusal) => {
+                    let decision = Decision::Deny(refusal.message().to_string());
+                    inner.audit_decision(
+                        "in",
+                        principal,
+                        protocol::SRV_SHARE,
+                        "DELEGATE",
+                        &path,
+                        &decision,
+                        now,
+                    );
+                    Message::error(refusal.code(), refusal.message())
+                }
+            }
+        }
+        "REVOKE" => {
+            let id = message.text("id").unwrap_or("").to_string();
+            match grants::revoke(&inner.state_dir, &id, principal, now) {
+                Ok(revoked) => {
+                    let decision = Decision::Allow;
+                    inner.audit_decision(
+                        "in",
+                        principal,
+                        protocol::SRV_SHARE,
+                        "REVOKE",
+                        &id,
+                        &decision,
+                        now,
+                    );
+                    let items: Vec<JsonValue> = revoked
+                        .iter()
+                        .map(|delegation| grants::delegation_json(delegation, now))
+                        .collect();
+                    let reply = json!({"revoked": items.len(), "delegations": items});
+                    Message::new("VALUE").with("value", Value::from_json(&reply))
+                }
+                Err(refusal) => {
+                    let decision = Decision::Deny(refusal.message().to_string());
+                    inner.audit_decision(
+                        "in",
+                        principal,
+                        protocol::SRV_SHARE,
+                        "REVOKE",
+                        &id,
+                        &decision,
+                        now,
+                    );
+                    Message::error(refusal.code(), refusal.message())
+                }
+            }
+        }
+        "DELEGATIONS" => {
+            let decision = inner.gate(principal, srv::SRV_READ, "DELEGATIONS", "", now);
+            if decision != Decision::Allow {
+                return deny(protocol::E_GRANT_DENIED, &decision);
+            }
+            let store = grants::load_delegations(&inner.state_dir).unwrap_or_default();
+            let items: Vec<JsonValue> = store
+                .delegations
+                .iter()
+                .map(|delegation| grants::delegation_json(delegation, now))
+                .collect();
+            let reply = json!({"count": items.len(), "delegations": items});
+            Message::new("VALUE").with("value", Value::from_json(&reply))
+        }
         other => Message::error(
             protocol::E_NOT_IMPLEMENTED,
             &format!("unknown op `{other}`"),
@@ -2172,14 +2310,16 @@ impl Inner {
             );
             return Err(deny(protocol::E_GRANT_DENIED, &decision));
         }
-        let decision = grants::evaluate(&grants, protocol::CPU_RUN, &cwd, "agent", now);
-        self.audit_decision(
+        let (decision, chain) =
+            grants::evaluate_with_chain(&grants, protocol::CPU_RUN, &cwd, "agent", now);
+        self.audit_decision_chain(
             "in",
             principal,
             protocol::CPU_RUN,
             "SESSION_OPEN",
             &cwd,
             &decision,
+            &chain,
             now,
         );
         if decision != Decision::Allow {

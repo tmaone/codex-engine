@@ -983,3 +983,15 @@ M5 **closed** (2026-12-30): `tests/M5-EXIT.md`; carried item: zsh/bash adapters 
 - **Carried**: sessions in process (restart forgets them); no resize; SIGINT not trapped (lease
   ends it).
 - Docs: `SRV-CPU-RESULTS.md`, `tests/SRV-CPU-EXIT.md`, D0356.
+
+## T212 U5 — capability handoff: a scoped srv handle to a third peer (2027-01-01, ORD-208)
+
+- **Delegation** (`crates/codex-netnode/src/grants.rs`): `delegate`/`revoke`/`load_delegations`;
+  a materialized `Grant` (`via`, `chain`, `expires`) + a delegation record (`d-<8 hex>`).
+- **Scope**: capability covered by the delegator's grant, roots under its roots (none = inherited);
+  widening → `E_GRANT_DENIED`; revocation at once with a cascade; lease expiry = grant expiry.
+- **Audit**: `AuditRecord.chain` committed to the hash when non-empty.
+- **Ops/CLI**: `DELEGATE|REVOKE|DELEGATIONS`; `codex srv share|revoke|grants`.
+- **Carried**: chain is audit metadata (no forwarded hop); `srv.share` not root-confined; no
+  depth/count caps.
+- Docs: `HANDOFF-RESULTS.md`, `tests/HANDOFF-EXIT.md`, D0357.
