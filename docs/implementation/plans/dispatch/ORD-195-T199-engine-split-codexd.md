@@ -14,7 +14,11 @@ socket.
    `daemon_cmd` request/reply), the lease arbiter, the scheduler (jobs/cron), the node serve
    (iroh/libp2p via `codex-netnode`), the model service (`codex-models` serve + embedder),
    the mount daemon role (`codex-vfs`/`codex-mountd` from ORD-190–191), the audit, the index
-   (`codex-index`) — the same functions, moved.
+   (`codex-index`) — the same functions, moved; and the **mount adapters as hidden subcommands**
+   of `codexd` (`codexd mount-fuse --driver fuse-t|fuse3 …` — the `codex-mount-fuse` crate's code
+   moves here; `codex-mount-fuse` the binary is no longer installed), spawned as child processes by
+   the engine. `codex-elevated` **stays a separate tiny binary** (setuid/sudoers; a setuid engine
+   or front would be a surface — the reason is recorded in the record).
 2. **The `codexd` binary** — `crates/codex-daemon` bin `codexd`: `codexd run` (the engine in the
    foreground, what the unit runs), `codexd status` (the existing shape), `--socket`, `--state`.
    `codex daemon run` keeps working as a compatibility entry that execs `codexd run` with the

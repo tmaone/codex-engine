@@ -122,3 +122,76 @@ process today.
   (`run_daemon`, the socket server); `net_cmd.rs` / `models_cmd.rs` (`serve`, `serve_iroh`,
   `serve_libp2p`); `crates/codex-cli/src/mount_cmd.rs` (the helper spawn).
 - 2-R100 §13–§14 (the mount layering: the adapter is already thin; the engine owns it).
+
+---
+
+## 8. Addendum (owner direction, 2026-12-31) — the roles, the names, the scope default, what is absorbed
+
+The owner's refinements:
+
+### 8.1 The daemon's hook-up: scope default and the keychain caveat
+
+The intent is an **always-there daemon**: install it into the system scope
+(`/Library/LaunchDaemons/dev.codex.engine.daemon.plist`, running as the installing user per §18.2;
+Linux `/etc/systemd/system/codex-daemon.service` with `User=`), and if the user declines, a
+**user LaunchAgent** (`~/Library/LaunchAgents/…`) "is effectively the same thing". So `codex
+daemon install` should propose the system scope first (consent through the elevated path; the
+plist's `UserName` is the installing user) and fall back to the user scope on refusal
+(`--user` explicit, or recorded `daemon.mode` in the graph).
+
+**Caveat to design for** (macOS): a LaunchDaemon that runs as the user starts at **boot, before
+the user logs in** — the login keychain is locked then. The daemon must start anyway (status,
+queue, socket), report `keystore: locked`, and unlock lazily (retry when the session/keychain is
+up; the node key stays in the credential store); it must not refuse to start because of the
+locked keystore. The LaunchAgent (at login) has the keychain ready — the fallback is also the
+simpler path.
+
+### 8.2 The installed binaries: three, not many
+
+| file | role | notes |
+|---|---|---|
+| `codex` | **the front**: the REPL default (pythonic), the seven domain verbs, `codex mcp`, and **`codex desk`** (the workspace terminal; the primary mode) | one binary; the workspace UI (`ratatui`) is linked in the front — it is a surface, not a separate install |
+| `codexd` | **the engine**: the control RPC and every long-lived role; also the home of the **mount adapters** as hidden subcommands (`codexd mount-fuse …`, `codexd 9p`) spawned as children (process isolation, same binary) | links libfuse-t conditionally (build probe), stub otherwise — the current `codex-mount-fuse` pattern, moved |
+| `codex-elevated` | **the privileged helper** — setuid/sudoers | stays separate on purpose: a setuid engine (network-facing, parsing packets) or a setuid front (clap + graph) would be a serious surface; a dedicated tiny binary is the least-privilege answer. **Never** share an inode/argv[0] with a setuid binary |
+
+`codex mcp` is a subcommand (the MCP host launches `codex mcp`; stateless stdio JSON-RPC) — not a
+separate binary. `codex desk` is the **name of the workspace terminal** (the old `tui` surface):
+the name carries the product (a codex is an open book; the desk is where it is open), avoids
+"tui"/"gui" and "IDE", and does not collide with the seven domain nouns or the surface verbs. A
+shell alias/symlink `codex-desk` (argv[0] dispatch) is optional; the one binary stays `codex`.
+
+### 8.3 The REPL binary, pythonic/julia-shaped
+
+`codex` (bare, TTY) starts the interactive REPL; `codex <file>` evaluates a file; `codex -` reads
+stdin; the ergonomics follow the two references (not the language):
+
+| shape | python | julia | codex |
+|---|---|---|---|
+| evaluate an expression | `python -c '…'` | `julia -e '…'` | `codex -c '…'` (also `-e`) |
+| run a script | `python file.py` | `julia file.jl` | `codex file.codex` |
+| interactive after | `python -i file.py` | `julia -i` | `codex -i [file]` |
+| syntax check only | `py_compile` | `julia --compile=min` | `codex --check` |
+| module/verb run | `python -m mod` | `julia -m mod` | `codex -m <module>` (graph-native module/verb) |
+| load before run | `PYTHONSTARTUP` | `--load`/`-L` | `codex -l <module>` / `CODEX_STARTUP` |
+| search path | `PYTHONPATH` | `--project` | `CODEX_PATH`; `--workspace <dir>` |
+| history / prompt | readline | JULIA_HISTORY | `CODEX_HISTORY`, `--prompt`, `CODEX_COLOR` |
+| quiet | `-q` | `-q` | `-q`, `--json` |
+| version / help | `-V` / `-h` | `-v` / `-h` | `-V`/`--version`, `-h`/`--help` |
+| script args | `sys.argv` | `ARGS` | `codex.args`; `-- args…` |
+| startup file off | `-S` | `--startup-file=no` | `--no-startup` / `--rc <file>` |
+
+REPL commands stay a small set (`:help`, `:type`, `:load <file>`, `:quit`), with the language's
+own `help`/`exit` as aliases; the startup file `~/.config/codex/repl.rc` is optional and silent.
+
+### 8.4 What follows for the orders
+
+- **ORD-195** (engine split): the mount adapters are absorbed as `codexd` hidden subcommands;
+  `codex-elevated` stays a separate binary (the reason recorded in the record).
+- **ORD-196** (surfaces on `codex-client`): the workspace terminal is `codex desk` inside the
+  `codex` binary (not a separate `codex-tui` binary); `codex mcp` stays a subcommand.
+- **ORD-197** (engine autonomy): `daemon install` proposes the system scope first
+  (`/Library/LaunchDaemons` / `/etc/systemd/system`, consent through the elevated path), falls
+  back to the user scope; the lazy keystore unlock when the keychain is locked at boot.
+- **ORD-198** (new, T202): the REPL ergonomics of §8.3 (flags, env, startup file, REPL commands,
+  exit codes, args) — the python/julia-shaped front.
+

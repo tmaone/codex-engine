@@ -8,7 +8,13 @@ status: queued · milestone: M9.5 (process model, 2-R101 §2 §3.5) · refs: 2-R
    unit (`codex-daemon.service`) invoke `codex daemon run` (the compat entry that execs `codexd`)
    or `codexd run` directly; `daemon install` writes the chosen command; the unit survives a
    reboot (`RunAtLoad`/`KeepAlive`; `Restart=always`); the system scope carries the installing
-   user's identity as today.
+   user's identity as today. **`daemon install` proposes the system scope first**
+   (`/Library/LaunchDaemons`, `/etc/systemd/system`; consent through the elevated path), and
+   falls back to the user scope (`~/Library/LaunchAgents`, `systemctl --user`) on refusal;
+   `--user`/`--system` override (2-R101 §8.1). **The locked-keychain boot**: a LaunchDaemon starts
+   before login, the login keychain is locked — the engine starts anyway, reports
+   `keystore: locked`, and unlocks lazily when the session is up (it never refuses to start for
+   the keystore).
 2. **Socket activation / on-demand start** — the first client that finds no engine starts it
    (auto-spawn with backoff, §6.2) rather than failing; a launchd `Sockets`/systemd socket unit
    variant is considered and recorded (either implemented or a typed decision).

@@ -332,6 +332,7 @@ gated on the extraction and is dispatched when it completes.
 | 22 | [ORD-195](ORD-195-T199-engine-split-codexd.md) | T199 — the engine split: `codex-daemon` crate + `codexd` binary, the CLI dependency guard, the versioned protocol handshake, before/after sizes | M9.5 | **queued** |
 | 23 | [ORD-196](ORD-196-T200-surfaces-client.md) | T200 — the surfaces on `codex-client` (CLI, REPL/eval, script, MCP) and `codex-tui` as its own binary | M9.5 | **queued** |
 | 24 | [ORD-197](ORD-197-T201-engine-autonomy.md) | T201 — the engine's autonomy: unit runs `codexd`, socket activation, roles status, SIGHUP reload, idle policy, upgrade handoff | M9.5 | **queued** |
+| 25 | [ORD-198](ORD-198-T202-repl-ergonomics.md) | T202 — the REPL binary, pythonic/julia-shaped: flags, env, startup file, REPL commands, args, exit codes; `codex desk` naming | M9.5 | **queued** |
 
 **Block closed (2026-12-31).** ORD-173…ORD-178 all verified. **After this block** (gated): M3 T145
 (evaluation + gates — needs the finished card descriptions and a GPU-free host) and T146 (M3
