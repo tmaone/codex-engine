@@ -51,3 +51,32 @@ Executor: **development** session (sequential, `main`); persona per `AGENTS.md`.
 ## ACK
 
 ## RESULT
+
+ACK 2027-01-01 — goal: a 9P2000.L export adapter of the same `codex-vfs` core (the `codex-mountd`
+volume over 9P, gate/audit/conflict unchanged; Linux `v9fs` as the primary consumer; pure-Rust
+client as the acceptance client); scope: `crates/codex-9p` (new), `codex-cli` tests + dev-dep,
+`.github/workflows/ci.yml` (the best-effort Linux leg), the results/record/exit/NEXT-STEPS docs,
+the 2-R100 §14.4 row. Out of scope: the spec source (the §37.7 sentence is carried), the DRISL
+wire protocol, the macOS FUSE adapters' behaviour, another order's files, `data/`, secrets.
+
+RESULT 2027-01-01 — delivered.
+- `crates/codex-9p`: `proto` (9P2000.L codec), `server` (9P2000.L over any `Volume`: Tversion,
+  Tauth refused, Tattach, Twalk, Tlopen, Tlcreate, Tread, Twrite, Tclunk, Tremove, Tgetattr,
+  Tsetattr, Treaddir, Tmkdir, Trenameat (+ Trename), Tunlinkat, Tfsync, Tflush, Tstatfs,
+  Txattrwalk, Txattrcreate; `EOPNOTSUPP`/`ENOSYS`/`EBADF` typed), `client` (`P9Client` +
+  `P9Volume`), `main` (`codex-9p --socket <volume endpoint> --listen <unix socket> [--tcp addr]`).
+  Linux errno mapping (`ENOTEMPTY` 66→39, `ENOTSUP` 45→95).
+- Acceptance 1 PASS: `cargo test -p codex-9p` → 4 integration tests (conformance suite through
+  a `P9Volume`, a full client pass, the wire exchange, a read-only volume → `EROFS`).
+- Acceptance 2 RECORDED LIMITATION: `tests/v9fs_mount.rs` (`#[ignore]`, Linux-only) + the CI
+  step on `ubuntu-24.04` (best-effort); not run in this session (macOS host) — the pure-Rust
+  client test is the acceptance taken, per the order.
+- Acceptance 3 PASS: `mount_conformance.rs::the_nine_p_export_refuses_a_grant_denied_write…`
+  (share volume through 9P and the `codex-9p` binary: write → gate → revoke → `PermissionDenied`
+  (9P `EACCES`) + `SHARE_PUT deny` in bob's outbound audit; alice's file unchanged).
+- Acceptance 4: `cargo fmt --all -- --check` clean; `cargo clippy --workspace --all-targets --
+  -D warnings` exit 0; `cargo test --workspace --no-fail-fast` 1351 passed / 0 failed / 3
+  ignored; `tests/MOUNT-9P-EXIT.md`, `MOUNT-9P-RESULTS.md`, D341, NEXT-STEPS, 2-R100 §14.4 row;
+  commit on `main` — **not pushed** (the researcher pushes).
+Carried: the CI `v9fs` mount leg verified on a Linux runner; `9pfuse` on macOS; §37.7's 9P
+sentence fold at the next spec rebuild; `Tlock`/`Tgetlock` (locks false).

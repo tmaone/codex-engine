@@ -195,6 +195,22 @@ fn stop_mountd(state: &Path) {
             .stderr(Stdio::null())
             .status();
     }
+    // a daemon that does not answer the control socket is still findable by its state dir
+    let state_text = state.display().to_string();
+    if let Ok(output) = Command::new("/usr/bin/pgrep")
+        .args([
+            "-f",
+            &format!("codex-mountd serve --state-dir {state_text}"),
+        ])
+        .output()
+    {
+        for line in String::from_utf8_lossy(&output.stdout).lines() {
+            let _ = Command::new("/bin/kill")
+                .args(["-TERM", line.trim()])
+                .stderr(Stdio::null())
+                .status();
+        }
+    }
     let dir = runtime_dir(state);
     for _ in 0..10 {
         if !dir.exists() {

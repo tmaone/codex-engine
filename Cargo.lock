@@ -1098,11 +1098,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "codex-9p"
+version = "0.1.0-rc.1"
+dependencies = [
+ "codex-vfs",
+ "tempfile",
+]
+
+[[package]]
 name = "codex-cli"
 version = "0.1.0-rc.1"
 dependencies = [
  "blake3",
  "clap",
+ "codex-9p",
  "codex-contract",
  "codex-cron",
  "codex-dev",

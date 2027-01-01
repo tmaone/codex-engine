@@ -40,6 +40,12 @@ jobs:
         run: cargo clippy --workspace --all-targets -- -D warnings
       - name: Test
         run: cargo test --workspace --no-fail-fast
+      - name: 9P v9fs mount (Linux kernel client, best-effort; ORD-194)
+        if: matrix.os == 'ubuntu-24.04'
+        run: |
+          sudo modprobe 9p 2>/dev/null || true
+          sudo modprobe 9pnet 2>/dev/null || true
+          cargo test -p codex-9p --test v9fs_mount -- --ignored --nocapture || echo "the runner could not mount 9p: the pure-Rust 9P client test is the acceptance"
       - name: Build
         run: cargo build --workspace
 

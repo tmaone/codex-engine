@@ -30,6 +30,7 @@ members = [
     "crates/codex-vfs",
     "crates/codex-mount-fuse",
     "crates/codex-mount-fuser",
+    "crates/codex-9p",
     "crates/codex-mountd",
 ]
 

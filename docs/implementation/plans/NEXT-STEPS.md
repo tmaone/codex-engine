@@ -617,3 +617,39 @@ M5 **closed** (2026-12-30): `tests/M5-EXIT.md`; carried item: zsh/bash adapters 
 - Closed T196's carry: ORD-193 done; carried: installer ships `codex-mount-fuser-nfs`; `macfuse`
   live leg (extension enable); bake-off repeat; key-scoped blob ids (T195); FSKit module (parked);
   9p (ORD-194); ORD-195+.
+
+## T198 the 9P2000.L export adapter — the codex namespace over 9P (2027-01-01)
+
+- **Crate** `crates/codex-9p`: `proto` (9P2000.L wire codec), `server` (9P2000.L over any
+  `codex-vfs` `Volume`, per-connection fid + inode tables, `serve_unix` / `serve_tcp`),
+  `client` (pure-Rust `P9Client` + `P9Volume`, a `Volume` over the client), `main` (`codex-9p
+  --socket <volume RPC endpoint> --listen <unix socket> [--tcp addr] [--msize n]`). The binary
+  connects as a `RemoteVolume` to the `codex-mountd` volume endpoint, so the gate, the conflict
+  rule and the audit are the core's. Linux: `mount -t 9p -o trans=unix,version=9p2000.L,
+  uname=<user>,access=any,port=<socket> codex <dir>` (documented, not run here).
+- **Served set**: `Tversion` (9P2000.L, msize clamp), `Tauth` refused, `Tattach`, `Twalk`,
+  `Tlopen`, `Tlcreate`, `Tread`, `Twrite`, `Tclunk` (flush), `Tremove`, `Tgetattr`, `Tsetattr`
+  (size), `Treaddir`, `Tmkdir`, `Trenameat` (+ `Trename`), `Tunlinkat` (`AT_REMOVEDIR`),
+  `Tfsync`, `Tflush`, `Tstatfs`, `Txattrwalk`, `Txattrcreate`; unsupported ops answer
+  `EOPNOTSUPP` (95), unknown type `ENOSYS`, unknown fid `EBADF`. Linux errno mapping
+  (`linux_errno`: `ENOTEMPTY` 66→39, `ENOTSUP` 45→95).
+- **Tests**: `crates/codex-9p/tests/conformance.rs` (4: the conformance suite through a
+  `P9Volume`, a full client pass, the wire exchange, a read-only volume → `EROFS`);
+  `crates/codex-cli/tests/mount_conformance.rs::the_nine_p_export_refuses_a_grant_denied_write…
+  (share volume through 9P and the `codex-9p` binary: write → gate → revoke →
+  `Err(PermissionDenied)` + `SHARE_PUT deny` in the audit); `crates/codex-9p/tests/v9fs_mount.rs`
+  (`#[ignore]`, Linux only; CI step best-effort on `ubuntu-24.04`).
+- **Suite**: 1351 passed, 0 failed, 3 ignored (222 rows). Clippy clean, fmt clean.
+- **Host hygiene**: the T195-era `stop_mountd` cleanup race recurred once after each parallel
+  workspace suite (one leaked daemon): `stop_mountd` in `mount_live.rs` and `mount_sources.rs`
+  now carry the `pgrep -f "codex-mountd serve --state-dir <state>"` fallback that
+  `mount_conformance.rs` got in T197 (the three copies now match); the daemon still survived
+  once after the second suite, so the race is not fully explained — stopped by pid, the
+  `/tmp/codex-mountd-*` runtime dir trashed, carried.
+- Records: D341; exit `tests/MOUNT-9P-EXIT.md`; results `MOUNT-9P-RESULTS.md`; 2-R100 §14.4
+  row updated. Commit on `main`, not pushed.
+- Closed T197's carry: ORD-194 done; carried: the CI `v9fs` mount leg verified on a Linux
+  runner; `9pfuse` (plan9port) over FUSE-T/macFUSE on macOS not exercised; §37.7's 9P sentence
+  fold at the next spec rebuild; `Tlock`/`Tgetlock` (capability: locks false); installer ships
+  `codex-mount-fuser-nfs`; `macfuse` live leg; bake-off repeat; key-scoped blob ids (T195);
+  FSKit module (parked); ORD-195+.

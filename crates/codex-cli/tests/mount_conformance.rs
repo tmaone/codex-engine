@@ -925,6 +925,115 @@ fn adapter_conformance(driver: &str) {
 }
 
 #[test]
+fn the_nine_p_export_refuses_a_grant_denied_write_with_the_error_and_the_audit_line() {
+    // ORD-194 (T198): a 9P2000.L export of the share volume; a write goes through the gate, then a
+    // revoked grant is refused with the typed 9P error and the peer's audit carries the deny.
+    let (fixture, cleanup) = setup(false);
+    let _ = &cleanup;
+    ensure_mountd(&fixture.bob.state);
+    let mounted = control_call(
+        &fixture.bob.state,
+        &ControlRequest::Mount {
+            source: Source::Share {
+                alias: "a".to_string(),
+                share: "proj".to_string(),
+                prefix: String::new(),
+                read_only: false,
+            },
+        },
+    )
+    .expect("mount share");
+    let socket = mounted["socket"].as_str().expect("socket").to_string();
+    let remote = RemoteVolume::connect(Path::new(&socket)).expect("connect");
+    let path = fixture.root.join("9p.sock");
+    let listener = std::os::unix::net::UnixListener::bind(&path).expect("bind 9p");
+    let server = std::sync::Arc::new(codex_9p::Server::new(
+        std::sync::Arc::new(remote),
+        codex_9p::ServerOptions::default(),
+    ));
+    std::thread::spawn(move || {
+        for stream in listener.incoming() {
+            let Ok(stream) = stream else {
+                continue;
+            };
+            let server = std::sync::Arc::clone(&server);
+            std::thread::spawn(move || {
+                let _ = server.serve_stream(stream);
+            });
+        }
+    });
+    let volume = codex_9p::P9Volume::connect(&path).expect("9p connect");
+
+    // the export reaches the share: read the peer's file, write through the gate
+    let notes = volume.read("/notes.txt", 0, 64).expect("read through 9p");
+    assert_eq!(String::from_utf8_lossy(&notes), "v1 notes\n");
+    volume
+        .write("/notes.txt", 0, b"v2 notes\n")
+        .expect("write through 9p");
+    volume.flush("/notes.txt").expect("flush");
+    wait_for("the write to reach alice", Duration::from_secs(15), || {
+        std::fs::read_to_string(fixture.a_proj.join("notes.txt"))
+            .map(|text| text == "v2 notes\n")
+            .unwrap_or(false)
+    });
+
+    // revoke the write grants: the next write is the gate's refusal
+    revoke_writes(&fixture);
+    let denied = volume.write("/notes.txt", 0, b"should not land\n");
+    assert!(
+        matches!(denied, Err(VfsError::PermissionDenied(_))),
+        "the grant-denied write through 9P: {denied:?}"
+    );
+    assert_eq!(
+        std::fs::read_to_string(fixture.a_proj.join("notes.txt")).expect("peer file"),
+        "v2 notes\n",
+        "the refused write did not reach alice"
+    );
+    let audit = std::fs::read_to_string(fixture.bob.state.join("net").join("audit-out.jsonl"))
+        .expect("bob's outbound audit");
+    assert!(
+        audit.lines().any(|line| {
+            line.contains("\"op\":\"SHARE_PUT\"") && line.contains("\"decision\":\"deny\"")
+        }),
+        "the grant-denied write left its audit line"
+    );
+    drop(volume);
+
+    // the shipped binary: `codex-9p --socket <rpc endpoint> --listen <unix socket>`
+    let binary = codex_bin().with_file_name("codex-9p");
+    if binary.exists() {
+        let listen = fixture.root.join("9p-bin.sock");
+        let mut child = Command::new(&binary)
+            .args(["--socket", &socket, "--listen", &listen.to_string_lossy()])
+            .stdin(Stdio::null())
+            .stdout(Stdio::null())
+            .stderr(Stdio::null())
+            .spawn()
+            .expect("spawn codex-9p");
+        wait_for("the codex-9p listener", Duration::from_secs(5), || {
+            listen.exists()
+        });
+        let via_binary = codex_9p::P9Volume::connect(&listen).expect("connect via codex-9p");
+        let text = via_binary
+            .read("/notes.txt", 0, 64)
+            .expect("read through the codex-9p binary");
+        assert_eq!(String::from_utf8_lossy(&text), "v2 notes\n");
+        drop(via_binary);
+        let _ = child.kill();
+        let _ = child.wait();
+    } else {
+        eprintln!("codex-9p binary not built: the binary leg is skipped");
+    }
+
+    let _ = control_call(
+        &fixture.bob.state,
+        &ControlRequest::Unmount {
+            volume: mounted["volume"].as_str().unwrap_or("").to_string(),
+        },
+    );
+}
+
+#[test]
 fn each_present_mac_os_adapter_passes_the_conformance_suite_through_the_mounted_filesystem() {
     let mut ran = 0;
     for driver in ADAPTERS {

@@ -1,0 +1,30 @@
+[package]
+name = "codex-9p"
+description = "codex-9p — the 9P2000.L export adapter over codex-vfs: a 9P2000.L server for the Linux v9fs client (and a pure-Rust client for tests), serving a codex-mountd volume over a loopback socket (2-R100 §14.2; ORD-194 T198)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+keywords.workspace = true
+categories.workspace = true
+publish.workspace = true
+
+[lib]
+name = "codex_9p"
+path = "src/lib.rs"
+
+[[bin]]
+name = "codex-9p"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+codex-vfs = { version = "0.1.0-rc.1", path = "../codex-vfs" }
+
+[dev-dependencies]
+tempfile = "3"
