@@ -1,0 +1,2401 @@
+{
+ "schema": "codex-semantic-subset-v1",
+ "built_by": "eval/semantic/build_subset.py",
+ "corpus": {
+  "release": "data/lingual/releases/2026-12-26.3/records/card.description.jsonl",
+  "card_id_rule": "<family-dir>/<snapshot>/<program>",
+  "cards": 3539,
+  "snapshots": [
+   "alpine-3.24-arm64-2026-12-26",
+   "arch-arm64-2026-12-26",
+   "debian-13-arm64-2026-12-26",
+   "fedora-45-arm64-2026-12-26",
+   "gentoo-arm64-2026-12-26",
+   "macos-27.3-arm64-2026-12-23",
+   "nixos-26.11-arm64-2026-12-26",
+   "opensuse-tumbleweed-arm64-2026-12-26",
+   "ubuntu-26.04-arm64-2026-12-26"
+  ]
+ },
+ "sources": [
+  "data/claims/capabilities/2026-12-26.jsonl",
+  "data/claims/capability-census/2026-12-27.jsonl",
+  "data/claims/tldr/2026-12-26.jsonl"
+ ],
+ "rule": "capability: the has_label phrase of every capability whose census tools or canonical tool include a program with a card in the corpus (judged = those programs); intent: one tldr intent per program for the 150 programs with the smallest sha256(name), the intent chosen by the smallest sha256(program + newline + intent), >= 20 chars, not naming the program (judged = that program)",
+ "counts": {
+  "total": 218,
+  "capability": 68,
+  "intent": 150
+ },
+ "queries": [
+  {
+   "id": "C001",
+   "class": "capability",
+   "query": "apply a unified diff to a tree",
+   "judged": [
+    "patch"
+   ],
+   "source": "capability:apply-patch",
+   "canonical": "patch"
+  },
+  {
+   "id": "C002",
+   "class": "capability",
+   "query": "create and extract a tar archive",
+   "judged": [
+    "tar"
+   ],
+   "source": "capability:archive-tar",
+   "canonical": "tar"
+  },
+  {
+   "id": "C003",
+   "class": "capability",
+   "query": "extract or list a zip archive",
+   "judged": [
+    "unzip"
+   ],
+   "source": "capability:archive-unzip",
+   "canonical": "unzip"
+  },
+  {
+   "id": "C004",
+   "class": "capability",
+   "query": "list block devices and their partitions",
+   "judged": [
+    "cifsiostat",
+    "ethtool",
+    "grotty",
+    "iostat",
+    "ip",
+    "lockstat",
+    "lsblk",
+    "lspci",
+    "lvdisplay",
+    "lvmdiskscan",
+    "lvs",
+    "lvscan",
+    "mount.storage",
+    "netshaper",
+    "pvdisplay",
+    "pvs",
+    "pvscan",
+    "qmicli",
+    "quota",
+    "sfdisk",
+    "sg_map",
+    "sg_opcodes",
+    "sg_timestamp",
+    "storagectl",
+    "tapestat",
+    "vgdisplay",
+    "vgs",
+    "xfs_logprint",
+    "xfs_spaceman"
+   ],
+   "source": "capability:block-device-list",
+   "canonical": "lsblk"
+  },
+  {
+   "id": "C005",
+   "class": "capability",
+   "query": "run a Makefile target",
+   "judged": [
+    "make"
+   ],
+   "source": "capability:build-make",
+   "canonical": "make"
+  },
+  {
+   "id": "C006",
+   "class": "capability",
+   "query": "change file group",
+   "judged": [
+    "chgrp"
+   ],
+   "source": "capability:change-group",
+   "canonical": "chgrp"
+  },
+  {
+   "id": "C007",
+   "class": "capability",
+   "query": "change file permission bits",
+   "judged": [
+    "chmod"
+   ],
+   "source": "capability:change-mode",
+   "canonical": "chmod"
+  },
+  {
+   "id": "C008",
+   "class": "capability",
+   "query": "change file owner",
+   "judged": [
+    "chown"
+   ],
+   "source": "capability:change-owner",
+   "canonical": "chown"
+  },
+  {
+   "id": "C009",
+   "class": "capability",
+   "query": "sign and verify code or files",
+   "judged": [
+    "codesign"
+   ],
+   "source": "capability:code-sign",
+   "canonical": "codesign"
+  },
+  {
+   "id": "C010",
+   "class": "capability",
+   "query": "assess whether code is signed and allowed to run",
+   "judged": [
+    "spctl"
+   ],
+   "source": "capability:code-sign-assessment",
+   "canonical": "spctl"
+  },
+  {
+   "id": "C011",
+   "class": "capability",
+   "query": "compress/decompress bzip2",
+   "judged": [
+    "bzip2"
+   ],
+   "source": "capability:compress-bzip2",
+   "canonical": "bzip2"
+  },
+  {
+   "id": "C012",
+   "class": "capability",
+   "query": "compress/decompress gzip",
+   "judged": [
+    "gzip"
+   ],
+   "source": "capability:compress-gzip",
+   "canonical": "gzip"
+  },
+  {
+   "id": "C013",
+   "class": "capability",
+   "query": "compress/decompress xz (LZMA2)",
+   "judged": [
+    "xz"
+   ],
+   "source": "capability:compress-xz",
+   "canonical": "xz"
+  },
+  {
+   "id": "C014",
+   "class": "capability",
+   "query": "compress/decompress zstd",
+   "judged": [
+    "zstd"
+   ],
+   "source": "capability:compress-zstd",
+   "canonical": "zstd"
+  },
+  {
+   "id": "C015",
+   "class": "capability",
+   "query": "convert text between character sets",
+   "judged": [
+    "iconv"
+   ],
+   "source": "capability:convert-charset",
+   "canonical": "iconv"
+  },
+  {
+   "id": "C016",
+   "class": "capability",
+   "query": "copy files and directory trees",
+   "judged": [
+    "bsdcpio",
+    "cp",
+    "cpio",
+    "ditto",
+    "git",
+    "gnucp",
+    "mcopy",
+    "ntfsclone",
+    "scp",
+    "sg_dd",
+    "sg_xcopy",
+    "sgm_dd",
+    "sgp_dd",
+    "tail",
+    "tpm2_duplicate",
+    "uucp",
+    "xfs_metadump"
+   ],
+   "source": "capability:copy-files",
+   "canonical": "cp"
+  },
+  {
+   "id": "C017",
+   "class": "capability",
+   "query": "count lines, words and bytes",
+   "judged": [
+    "fincore",
+    "repquota",
+    "wc"
+   ],
+   "source": "capability:count-lines",
+   "canonical": "wc"
+  },
+  {
+   "id": "C018",
+   "class": "capability",
+   "query": "select fields or columns of each line",
+   "judged": [
+    "aarch64-linux-gnu-ld",
+    "aarch64-linux-gnu-ld.bfd",
+    "cat",
+    "csplit",
+    "cut",
+    "join",
+    "ld",
+    "ld.bfd",
+    "split"
+   ],
+   "source": "capability:cut-fields",
+   "canonical": "cut"
+  },
+  {
+   "id": "C019",
+   "class": "capability",
+   "query": "print or set the system date and time",
+   "judged": [
+    "cal",
+    "date"
+   ],
+   "source": "capability:date-time",
+   "canonical": "date"
+  },
+  {
+   "id": "C020",
+   "class": "capability",
+   "query": "drive applications through a system scripting bridge",
+   "judged": [
+    "osascript"
+   ],
+   "source": "capability:desktop-script-bridge",
+   "canonical": "osascript"
+  },
+  {
+   "id": "C021",
+   "class": "capability",
+   "query": "compare two files or trees",
+   "judged": [
+    "diff"
+   ],
+   "source": "capability:diff-text",
+   "canonical": "diff"
+  },
+  {
+   "id": "C022",
+   "class": "capability",
+   "query": "report free disk space per filesystem",
+   "judged": [
+    "df"
+   ],
+   "source": "capability:disk-free-space",
+   "canonical": "df"
+  },
+  {
+   "id": "C023",
+   "class": "capability",
+   "query": "report disk usage of a tree",
+   "judged": [
+    "du"
+   ],
+   "source": "capability:disk-usage",
+   "canonical": "du"
+  },
+  {
+   "id": "C024",
+   "class": "capability",
+   "query": "run a command with a modified environment",
+   "judged": [
+    "env"
+   ],
+   "source": "capability:env-vars",
+   "canonical": "env"
+  },
+  {
+   "id": "C025",
+   "class": "capability",
+   "query": "get or set extended file attributes",
+   "judged": [
+    "xattr"
+   ],
+   "source": "capability:extended-attrs",
+   "canonical": "xattr"
+  },
+  {
+   "id": "C026",
+   "class": "capability",
+   "query": "walk a directory tree selecting files by predicate",
+   "judged": [
+    "find",
+    "gfind",
+    "kextfind",
+    "scanelf",
+    "whois",
+    "whois.md"
+   ],
+   "source": "capability:find-files",
+   "canonical": "find"
+  },
+  {
+   "id": "C027",
+   "class": "capability",
+   "query": "compute an MD5 digest of a file",
+   "judged": [
+    "md5sum"
+   ],
+   "source": "capability:hash-md5",
+   "canonical": "md5sum"
+  },
+  {
+   "id": "C028",
+   "class": "capability",
+   "query": "compute a SHA-256 digest of a file",
+   "judged": [
+    "sha256sum"
+   ],
+   "source": "capability:hash-sha256",
+   "canonical": "sha256sum"
+  },
+  {
+   "id": "C029",
+   "class": "capability",
+   "query": "show or set the host name",
+   "judged": [
+    "hostname"
+   ],
+   "source": "capability:host-name",
+   "canonical": "hostname"
+  },
+  {
+   "id": "C030",
+   "class": "capability",
+   "query": "fetch a URL over HTTP(S)",
+   "judged": [
+    "curl"
+   ],
+   "source": "capability:http-fetch",
+   "canonical": "curl"
+  },
+  {
+   "id": "C031",
+   "class": "capability",
+   "query": "identify a file type by content",
+   "judged": [
+    "file",
+    "fuser",
+    "multipath",
+    "systemd-analyze"
+   ],
+   "source": "capability:identify-file-type",
+   "canonical": "file"
+  },
+  {
+   "id": "C032",
+   "class": "capability",
+   "query": "inspect an executable object file (headers, load commands, disassembly)",
+   "judged": [
+    "readelf"
+   ],
+   "source": "capability:inspect-object-file",
+   "canonical": "readelf"
+  },
+  {
+   "id": "C033",
+   "class": "capability",
+   "query": "query installed packages and file ownership",
+   "judged": [
+    "powermetrics",
+    "pro",
+    "ua",
+    "ubuntu-advantage"
+   ],
+   "source": "capability:installed-package-query",
+   "canonical": "*"
+  },
+  {
+   "id": "C034",
+   "class": "capability",
+   "query": "load, unload and list kernel modules",
+   "judged": [
+    "modprobe",
+    "pidstat"
+   ],
+   "source": "capability:kernel-module-control",
+   "canonical": "modprobe"
+  },
+  {
+   "id": "C035",
+   "class": "capability",
+   "query": "read or set kernel parameters",
+   "judged": [
+    "sysctl"
+   ],
+   "source": "capability:kernel-parameter",
+   "canonical": "sysctl"
+  },
+  {
+   "id": "C036",
+   "class": "capability",
+   "query": "process lines by fields with an awk program",
+   "judged": [
+    "awk"
+   ],
+   "source": "capability:line-field-process",
+   "canonical": "awk"
+  },
+  {
+   "id": "C037",
+   "class": "capability",
+   "query": "create hard and symbolic links",
+   "judged": [
+    "ln"
+   ],
+   "source": "capability:link-files",
+   "canonical": "ln"
+  },
+  {
+   "id": "C038",
+   "class": "capability",
+   "query": "list a directory",
+   "judged": [
+    "dir",
+    "du",
+    "git",
+    "ls",
+    "lvmconfig",
+    "pstree",
+    "pstree.x11",
+    "systemd-cgtop",
+    "vdir",
+    "xattr"
+   ],
+   "source": "capability:list-directory",
+   "canonical": "ls"
+  },
+  {
+   "id": "C039",
+   "class": "capability",
+   "query": "list running processes",
+   "judged": [
+    "aarch64-linux-gnu-gprof",
+    "aureport",
+    "ccguess",
+    "cfdisk",
+    "deadlock-bpfcc",
+    "dialog",
+    "finger",
+    "gprof",
+    "heap",
+    "hostname",
+    "id",
+    "ld",
+    "ld.so",
+    "leaks",
+    "lsipc",
+    "malloc_history",
+    "mev",
+    "nettop",
+    "numastat",
+    "perlbug",
+    "perlthanks",
+    "pidof",
+    "ps",
+    "systemd-cat",
+    "systemd-creds",
+    "top",
+    "w",
+    "whiptail"
+   ],
+   "source": "capability:list-processes",
+   "canonical": "ps"
+  },
+  {
+   "id": "C040",
+   "class": "capability",
+   "query": "create directories",
+   "judged": [
+    "c_rehash",
+    "egencache",
+    "git",
+    "gprofng-display-html",
+    "homectl",
+    "mib2c",
+    "mkfs.jffs2",
+    "slapcat",
+    "systemd-manifest",
+    "systemd-tmpfiles",
+    "tpm2_createak",
+    "tpm2_createek"
+   ],
+   "source": "capability:make-directory",
+   "canonical": "mkdir"
+  },
+  {
+   "id": "C041",
+   "class": "capability",
+   "query": "create a temporary file or directory safely",
+   "judged": [
+    "mktemp"
+   ],
+   "source": "capability:make-temp",
+   "canonical": "mktemp"
+  },
+  {
+   "id": "C042",
+   "class": "capability",
+   "query": "read a manual page",
+   "judged": [
+    "man"
+   ],
+   "source": "capability:man-page-view",
+   "canonical": "man"
+  },
+  {
+   "id": "C043",
+   "class": "capability",
+   "query": "report memory usage",
+   "judged": [
+    "free"
+   ],
+   "source": "capability:memory-usage",
+   "canonical": "free"
+  },
+  {
+   "id": "C044",
+   "class": "capability",
+   "query": "move or rename files",
+   "judged": [
+    "git",
+    "mv"
+   ],
+   "source": "capability:move-rename",
+   "canonical": "mv"
+  },
+  {
+   "id": "C045",
+   "class": "capability",
+   "query": "send ICMP echo requests",
+   "judged": [
+    "ping"
+   ],
+   "source": "capability:net-icmp-ping",
+   "canonical": "ping"
+  },
+  {
+   "id": "C046",
+   "class": "capability",
+   "query": "inspect and configure network interfaces",
+   "judged": [
+    "arp",
+    "dnsdomainname",
+    "domainname",
+    "git",
+    "hostnamectl",
+    "ifconfig",
+    "ipconfig",
+    "lft",
+    "lft.db",
+    "netcat",
+    "netstat",
+    "nisdomainname",
+    "querybts",
+    "route",
+    "snmpnetstat",
+    "ss",
+    "tcptraceroute",
+    "tcptraceroute.db",
+    "traceproto",
+    "traceproto.db",
+    "traceroute",
+    "traceroute-nanog",
+    "traceroute.db",
+    "traceroute6",
+    "traceroute6.db",
+    "ypdomainname"
+   ],
+   "source": "capability:net-interface-config",
+   "canonical": "ifconfig"
+  },
+  {
+   "id": "C047",
+   "class": "capability",
+   "query": "list open network sockets",
+   "judged": [
+    "netstat"
+   ],
+   "source": "capability:net-socket-list",
+   "canonical": "netstat"
+  },
+  {
+   "id": "C048",
+   "class": "capability",
+   "query": "open a file or URL with the desktop default handler",
+   "judged": [
+    "open"
+   ],
+   "source": "capability:open-file-url",
+   "canonical": "open"
+  },
+  {
+   "id": "C049",
+   "class": "capability",
+   "query": "page long text output",
+   "judged": [
+    "less"
+   ],
+   "source": "capability:pager",
+   "canonical": "less"
+  },
+  {
+   "id": "C050",
+   "class": "capability",
+   "query": "read and edit a property list / JSON key",
+   "judged": [
+    "plutil"
+   ],
+   "source": "capability:plist-edit",
+   "canonical": "plutil"
+  },
+  {
+   "id": "C051",
+   "class": "capability",
+   "query": "search text with a regular expression",
+   "judged": [
+    "apropos",
+    "apropos.man-db",
+    "awk",
+    "bzegrep",
+    "bzfgrep",
+    "bzgrep",
+    "egrep",
+    "fgrep",
+    "grep",
+    "locate",
+    "pcre2grep",
+    "pgrep",
+    "pkill",
+    "zegrep",
+    "zerofree",
+    "zfgrep",
+    "zgrep"
+   ],
+   "source": "capability:regex-search-text",
+   "canonical": "grep"
+  },
+  {
+   "id": "C052",
+   "class": "capability",
+   "query": "open an SSH session to a remote host",
+   "judged": [
+    "ssh"
+   ],
+   "source": "capability:remote-shell",
+   "canonical": "ssh"
+  },
+  {
+   "id": "C053",
+   "class": "capability",
+   "query": "remove empty directories",
+   "judged": [
+    "git",
+    "modprobe",
+    "rm"
+   ],
+   "source": "capability:remove-directory",
+   "canonical": "rmdir"
+  },
+  {
+   "id": "C054",
+   "class": "capability",
+   "query": "remove files",
+   "judged": [
+    "at",
+    "atq",
+    "atrm",
+    "batch",
+    "git",
+    "rm",
+    "systemd-mount",
+    "systemd-umount"
+   ],
+   "source": "capability:remove-files",
+   "canonical": "rm"
+  },
+  {
+   "id": "C055",
+   "class": "capability",
+   "query": "build and run command lines from stdin",
+   "judged": [
+    "xargs"
+   ],
+   "source": "capability:run-args",
+   "canonical": "xargs"
+  },
+  {
+   "id": "C056",
+   "class": "capability",
+   "query": "start, stop and enable a system service",
+   "judged": [
+    "systemctl"
+   ],
+   "source": "capability:service-control",
+   "canonical": "systemctl"
+  },
+  {
+   "id": "C057",
+   "class": "capability",
+   "query": "write a preference key in a system settings store",
+   "judged": [
+    "defaults"
+   ],
+   "source": "capability:settings-store-write",
+   "canonical": "defaults"
+  },
+  {
+   "id": "C058",
+   "class": "capability",
+   "query": "send a signal to a process",
+   "judged": [
+    "kextunload",
+    "kill",
+    "killall",
+    "pgrep",
+    "pidwait",
+    "pkill"
+   ],
+   "source": "capability:signal-process",
+   "canonical": "kill"
+  },
+  {
+   "id": "C059",
+   "class": "capability",
+   "query": "sort lines of text",
+   "judged": [
+    "flock",
+    "git",
+    "gpatch",
+    "msgmerge",
+    "paste",
+    "patch",
+    "sort"
+   ],
+   "source": "capability:sort-lines",
+   "canonical": "sort"
+  },
+  {
+   "id": "C060",
+   "class": "capability",
+   "query": "report file metadata (size, inode, mode, times)",
+   "judged": [
+    "aa-status",
+    "apparmor_status",
+    "arch",
+    "db_load",
+    "glib-compile-resources",
+    "localedef",
+    "lsmem",
+    "sed",
+    "sg_read",
+    "stat",
+    "uustat",
+    "watchgnupg",
+    "zstdless"
+   ],
+   "source": "capability:stat-file",
+   "canonical": "stat"
+  },
+  {
+   "id": "C061",
+   "class": "capability",
+   "query": "edit a text stream with a sed script",
+   "judged": [
+    "sed"
+   ],
+   "source": "capability:stream-edit-text",
+   "canonical": "sed"
+  },
+  {
+   "id": "C062",
+   "class": "capability",
+   "query": "extract printable strings from a binary",
+   "judged": [
+    "strings"
+   ],
+   "source": "capability:strings-extract",
+   "canonical": "strings"
+  },
+  {
+   "id": "C063",
+   "class": "capability",
+   "query": "remove symbols from an object file",
+   "judged": [
+    "strip"
+   ],
+   "source": "capability:strip-symbols",
+   "canonical": "strip"
+  },
+  {
+   "id": "C064",
+   "class": "capability",
+   "query": "list symbols in an object file",
+   "judged": [
+    "nm"
+   ],
+   "source": "capability:symbols-list",
+   "canonical": "nm"
+  },
+  {
+   "id": "C065",
+   "class": "capability",
+   "query": "take the last lines of input",
+   "judged": [
+    "tail"
+   ],
+   "source": "capability:tail-lines",
+   "canonical": "tail"
+  },
+  {
+   "id": "C066",
+   "class": "capability",
+   "query": "translate or delete characters",
+   "judged": [
+    "tr"
+   ],
+   "source": "capability:text-translate",
+   "canonical": "tr"
+  },
+  {
+   "id": "C067",
+   "class": "capability",
+   "query": "measure the execution time of a command",
+   "judged": [
+    "time"
+   ],
+   "source": "capability:time-command",
+   "canonical": "time"
+  },
+  {
+   "id": "C068",
+   "class": "capability",
+   "query": "create a file or update its timestamps",
+   "judged": [
+    "touch"
+   ],
+   "source": "capability:touch-file",
+   "canonical": "touch"
+  },
+  {
+   "id": "I001",
+   "class": "intent",
+   "query": "Get currently connected Wi-Fi network name (Wi-Fi device usually en0 or en1)",
+   "judged": [
+    "networksetup"
+   ],
+   "source": "tldr:networksetup",
+   "canonical": null
+  },
+  {
+   "id": "I002",
+   "class": "intent",
+   "query": "View documentation for the original command",
+   "judged": [
+    "genisoimage"
+   ],
+   "source": "tldr:genisoimage",
+   "canonical": null
+  },
+  {
+   "id": "I003",
+   "class": "intent",
+   "query": "Report quota stats for all users, even those who aren't using any of their quota",
+   "judged": [
+    "repquota"
+   ],
+   "source": "tldr:repquota",
+   "canonical": null
+  },
+  {
+   "id": "I004",
+   "class": "intent",
+   "query": "Have tabs a certain number of characters apart, not 8 (enables -a)",
+   "judged": [
+    "unexpand"
+   ],
+   "source": "tldr:unexpand",
+   "canonical": null
+  },
+  {
+   "id": "I005",
+   "class": "intent",
+   "query": "Display the terminal type instead",
+   "judged": [
+    "reset"
+   ],
+   "source": "tldr:reset",
+   "canonical": null
+  },
+  {
+   "id": "I006",
+   "class": "intent",
+   "query": "Run a JavaScript command",
+   "judged": [
+    "osascript"
+   ],
+   "source": "tldr:osascript",
+   "canonical": null
+  },
+  {
+   "id": "I007",
+   "class": "intent",
+   "query": "Create filesystem with a volume-name",
+   "judged": [
+    "mkfs.fat"
+   ],
+   "source": "tldr:mkfs.fat",
+   "canonical": null
+  },
+  {
+   "id": "I008",
+   "class": "intent",
+   "query": "Turn blinking text on or off",
+   "judged": [
+    "setterm"
+   ],
+   "source": "tldr:setterm",
+   "canonical": null
+  },
+  {
+   "id": "I009",
+   "class": "intent",
+   "query": "Attach an OS image to an automatically allocated loopback block device and print its path",
+   "judged": [
+    "systemd-dissect"
+   ],
+   "source": "tldr:systemd-dissect",
+   "canonical": null
+  },
+  {
+   "id": "I010",
+   "class": "intent",
+   "query": "Search for a package in your current sources",
+   "judged": [
+    "apt-cache"
+   ],
+   "source": "tldr:apt-cache",
+   "canonical": null
+  },
+  {
+   "id": "I011",
+   "class": "intent",
+   "query": "Change the terminal font by specifying a path",
+   "judged": [
+    "setfont"
+   ],
+   "source": "tldr:setfont",
+   "canonical": null
+  },
+  {
+   "id": "I012",
+   "class": "intent",
+   "query": "Print all files together, one in each column, without a header or footer",
+   "judged": [
+    "pr"
+   ],
+   "source": "tldr:pr",
+   "canonical": null
+  },
+  {
+   "id": "I013",
+   "class": "intent",
+   "query": "Preprocess and print binary profile to `stdout` without loading",
+   "judged": [
+    "apparmor_parser"
+   ],
+   "source": "tldr:apparmor_parser",
+   "canonical": null
+  },
+  {
+   "id": "I014",
+   "class": "intent",
+   "query": "Compile resources referenced in `file.gresource.xml` to a C source file",
+   "judged": [
+    "glib-compile-resources"
+   ],
+   "source": "tldr:glib-compile-resources",
+   "canonical": null
+  },
+  {
+   "id": "I015",
+   "class": "intent",
+   "query": "Process input with equations, saving the output for future typesetting with groff to PostScript",
+   "judged": [
+    "eqn"
+   ],
+   "source": "tldr:eqn",
+   "canonical": null
+  },
+  {
+   "id": "I016",
+   "class": "intent",
+   "query": "View documentation for the original command",
+   "judged": [
+    "unzstd"
+   ],
+   "source": "tldr:unzstd",
+   "canonical": null
+  },
+  {
+   "id": "I017",
+   "class": "intent",
+   "query": "Remove a symbolic link",
+   "judged": [
+    "update-alternatives"
+   ],
+   "source": "tldr:update-alternatives",
+   "canonical": null
+  },
+  {
+   "id": "I018",
+   "class": "intent",
+   "query": "Only display a timer for how long a command has taken to run",
+   "judged": [
+    "pv"
+   ],
+   "source": "tldr:pv",
+   "canonical": null
+  },
+  {
+   "id": "I019",
+   "class": "intent",
+   "query": "Allow source packages to be downloaded from the repository",
+   "judged": [
+    "add-apt-repository"
+   ],
+   "source": "tldr:add-apt-repository",
+   "canonical": null
+  },
+  {
+   "id": "I020",
+   "class": "intent",
+   "query": "Display the number of unsupported packages",
+   "judged": [
+    "pro"
+   ],
+   "source": "tldr:pro",
+   "canonical": null
+  },
+  {
+   "id": "I021",
+   "class": "intent",
+   "query": "Power off (halt) at 1:00 pm (Uses 24h clock)",
+   "judged": [
+    "shutdown"
+   ],
+   "source": "tldr:shutdown",
+   "canonical": null
+  },
+  {
+   "id": "I022",
+   "class": "intent",
+   "query": "Grow root partition size to 10 gigabytes",
+   "judged": [
+    "systemd-repart"
+   ],
+   "source": "tldr:systemd-repart",
+   "canonical": null
+  },
+  {
+   "id": "I023",
+   "class": "intent",
+   "query": "Install the temporary files to the live filesystem",
+   "judged": [
+    "ebuild"
+   ],
+   "source": "tldr:ebuild",
+   "canonical": null
+  },
+  {
+   "id": "I024",
+   "class": "intent",
+   "query": "Decompress a file overwriting existing files",
+   "judged": [
+    "bzip2"
+   ],
+   "source": "tldr:bzip2",
+   "canonical": null
+  },
+  {
+   "id": "I025",
+   "class": "intent",
+   "query": "Remove a package and its configuration files",
+   "judged": [
+    "apt-get"
+   ],
+   "source": "tldr:apt-get",
+   "canonical": null
+  },
+  {
+   "id": "I026",
+   "class": "intent",
+   "query": "Create a [n]ew partition",
+   "judged": [
+    "fdisk"
+   ],
+   "source": "tldr:fdisk",
+   "canonical": null
+  },
+  {
+   "id": "I027",
+   "class": "intent",
+   "query": "Switch to a given user and simulate a full login shell",
+   "judged": [
+    "su"
+   ],
+   "source": "tldr:su",
+   "canonical": null
+  },
+  {
+   "id": "I028",
+   "class": "intent",
+   "query": "Print `n` copies of a file to the default printer",
+   "judged": [
+    "lp"
+   ],
+   "source": "tldr:lp",
+   "canonical": null
+  },
+  {
+   "id": "I029",
+   "class": "intent",
+   "query": "Search for failed login attempts",
+   "judged": [
+    "ausearch"
+   ],
+   "source": "tldr:ausearch",
+   "canonical": null
+  },
+  {
+   "id": "I030",
+   "class": "intent",
+   "query": "Start a [l]istener on the specified TCP [p]ort and send a file into it",
+   "judged": [
+    "nc"
+   ],
+   "source": "tldr:nc",
+   "canonical": null
+  },
+  {
+   "id": "I031",
+   "class": "intent",
+   "query": "Manually update the SSH known_hosts file with the fingerprint of a given host",
+   "judged": [
+    "ssh-keyscan"
+   ],
+   "source": "tldr:ssh-keyscan",
+   "canonical": null
+  },
+  {
+   "id": "I032",
+   "class": "intent",
+   "query": "Print a file from a specific line number",
+   "judged": [
+    "tail"
+   ],
+   "source": "tldr:tail",
+   "canonical": null
+  },
+  {
+   "id": "I033",
+   "class": "intent",
+   "query": "Display disk statistics with disk names (including LVM)",
+   "judged": [
+    "iostat"
+   ],
+   "source": "tldr:iostat",
+   "canonical": null
+  },
+  {
+   "id": "I034",
+   "class": "intent",
+   "query": "Display a specific piece of metadata about an atom (i.e. package name including the version)",
+   "judged": [
+    "portageq"
+   ],
+   "source": "tldr:portageq",
+   "canonical": null
+  },
+  {
+   "id": "I035",
+   "class": "intent",
+   "query": "Run a command on CPUs (cores) 0-4 and 8-12 of the current cpuset",
+   "judged": [
+    "numactl"
+   ],
+   "source": "tldr:numactl",
+   "canonical": null
+  },
+  {
+   "id": "I036",
+   "class": "intent",
+   "query": "Change the password of the current user interactively",
+   "judged": [
+    "passwd"
+   ],
+   "source": "tldr:passwd",
+   "canonical": null
+  },
+  {
+   "id": "I037",
+   "class": "intent",
+   "query": "Change the root directory and write a specific fake host into the `utmp` file",
+   "judged": [
+    "agetty"
+   ],
+   "source": "tldr:agetty",
+   "canonical": null
+  },
+  {
+   "id": "I038",
+   "class": "intent",
+   "query": "Reduce a volume's size to 120 GB",
+   "judged": [
+    "lvreduce"
+   ],
+   "source": "tldr:lvreduce",
+   "canonical": null
+  },
+  {
+   "id": "I039",
+   "class": "intent",
+   "query": "View documentation for the original command",
+   "judged": [
+    "bunzip2"
+   ],
+   "source": "tldr:bunzip2",
+   "canonical": null
+  },
+  {
+   "id": "I040",
+   "class": "intent",
+   "query": "Create files and directories matching only a specific path prefix",
+   "judged": [
+    "systemd-tmpfiles"
+   ],
+   "source": "tldr:systemd-tmpfiles",
+   "canonical": null
+  },
+  {
+   "id": "I041",
+   "class": "intent",
+   "query": "Display the filesystem label",
+   "judged": [
+    "xfs_admin"
+   ],
+   "source": "tldr:xfs_admin",
+   "canonical": null
+  },
+  {
+   "id": "I042",
+   "class": "intent",
+   "query": "Display the current ISO week number",
+   "judged": [
+    "date"
+   ],
+   "source": "tldr:date",
+   "canonical": null
+  },
+  {
+   "id": "I043",
+   "class": "intent",
+   "query": "Display routines that have zero usage",
+   "judged": [
+    "gprof"
+   ],
+   "source": "tldr:gprof",
+   "canonical": null
+  },
+  {
+   "id": "I044",
+   "class": "intent",
+   "query": "Increase a volume's size to 120 GB",
+   "judged": [
+    "lvextend"
+   ],
+   "source": "tldr:lvextend",
+   "canonical": null
+  },
+  {
+   "id": "I045",
+   "class": "intent",
+   "query": "Enter normal mode and undo the last operation",
+   "judged": [
+    "vim"
+   ],
+   "source": "tldr:vim",
+   "canonical": null
+  },
+  {
+   "id": "I046",
+   "class": "intent",
+   "query": "Speed up Mission Control animations",
+   "judged": [
+    "defaults"
+   ],
+   "source": "tldr:defaults",
+   "canonical": null
+  },
+  {
+   "id": "I047",
+   "class": "intent",
+   "query": "Create a new object with a specific label and type",
+   "judged": [
+    "pkcs11-tool"
+   ],
+   "source": "tldr:pkcs11-tool",
+   "canonical": null
+  },
+  {
+   "id": "I048",
+   "class": "intent",
+   "query": "Append rule to chain policy for IP",
+   "judged": [
+    "iptables"
+   ],
+   "source": "tldr:iptables",
+   "canonical": null
+  },
+  {
+   "id": "I049",
+   "class": "intent",
+   "query": "List detectable virtualization technologies",
+   "judged": [
+    "systemd-detect-virt"
+   ],
+   "source": "tldr:systemd-detect-virt",
+   "canonical": null
+  },
+  {
+   "id": "I050",
+   "class": "intent",
+   "query": "Calculate a SHA256 checksum from `stdin`",
+   "judged": [
+    "sha256sum"
+   ],
+   "source": "tldr:sha256sum",
+   "canonical": null
+  },
+  {
+   "id": "I051",
+   "class": "intent",
+   "query": "Change the activation status of logical volumes in all volume groups",
+   "judged": [
+    "vgchange"
+   ],
+   "source": "tldr:vgchange",
+   "canonical": null
+  },
+  {
+   "id": "I052",
+   "class": "intent",
+   "query": "Display reports every 2 seconds for 5 times",
+   "judged": [
+    "vm_stat"
+   ],
+   "source": "tldr:vm_stat",
+   "canonical": null
+  },
+  {
+   "id": "I053",
+   "class": "intent",
+   "query": "View documentation for the original command",
+   "judged": [
+    "systemd-confext"
+   ],
+   "source": "tldr:systemd-confext",
+   "canonical": null
+  },
+  {
+   "id": "I054",
+   "class": "intent",
+   "query": "Extend the size of a logical volume to 100% of the free physical volume space",
+   "judged": [
+    "lvresize"
+   ],
+   "source": "tldr:lvresize",
+   "canonical": null
+  },
+  {
+   "id": "I055",
+   "class": "intent",
+   "query": "Start the built-in HTTP server on port 8000 in the current directory",
+   "judged": [
+    "python"
+   ],
+   "source": "tldr:python",
+   "canonical": null
+  },
+  {
+   "id": "I056",
+   "class": "intent",
+   "query": "Display the information in a short format (same as running `lvs`)",
+   "judged": [
+    "lvdisplay"
+   ],
+   "source": "tldr:lvdisplay",
+   "canonical": null
+  },
+  {
+   "id": "I057",
+   "class": "intent",
+   "query": "Look for a file by its exact filename (a pattern containing no globbing characters is interpreted as `*pattern*`)",
+   "judged": [
+    "plocate"
+   ],
+   "source": "tldr:plocate",
+   "canonical": null
+  },
+  {
+   "id": "I058",
+   "class": "intent",
+   "query": "Use the program in a shell pipeline",
+   "judged": [
+    "systemd-run"
+   ],
+   "source": "tldr:systemd-run",
+   "canonical": null
+  },
+  {
+   "id": "I059",
+   "class": "intent",
+   "query": "Keep/add/remove Byte Order Mark",
+   "judged": [
+    "unix2dos"
+   ],
+   "source": "tldr:unix2dos",
+   "canonical": null
+  },
+  {
+   "id": "I060",
+   "class": "intent",
+   "query": "List the contents of a specific archive without extracting them",
+   "judged": [
+    "unzip"
+   ],
+   "source": "tldr:unzip",
+   "canonical": null
+  },
+  {
+   "id": "I061",
+   "class": "intent",
+   "query": "Get the list of completed jobs of a printer",
+   "judged": [
+    "ipptool"
+   ],
+   "source": "tldr:ipptool",
+   "canonical": null
+  },
+  {
+   "id": "I062",
+   "class": "intent",
+   "query": "Update all packages, including dependencies",
+   "judged": [
+    "emerge"
+   ],
+   "source": "tldr:emerge",
+   "canonical": null
+  },
+  {
+   "id": "I063",
+   "class": "intent",
+   "query": "List devices recorded in the devices file",
+   "judged": [
+    "lvmdevices"
+   ],
+   "source": "tldr:lvmdevices",
+   "canonical": null
+  },
+  {
+   "id": "I064",
+   "class": "intent",
+   "query": "Execute an SQL statement against a database and then exit",
+   "judged": [
+    "sqlite3"
+   ],
+   "source": "tldr:sqlite3",
+   "canonical": null
+  },
+  {
+   "id": "I065",
+   "class": "intent",
+   "query": "Try a given number of times to output a character to the printer before sleeping for a given time",
+   "judged": [
+    "tunelp"
+   ],
+   "source": "tldr:tunelp",
+   "canonical": null
+  },
+  {
+   "id": "I066",
+   "class": "intent",
+   "query": "Check a specific script for syntax errors without executing it",
+   "judged": [
+    "ksh"
+   ],
+   "source": "tldr:ksh",
+   "canonical": null
+  },
+  {
+   "id": "I067",
+   "class": "intent",
+   "query": "Add a key to the `ssh-agent` and the keychain",
+   "judged": [
+    "ssh-add"
+   ],
+   "source": "tldr:ssh-add",
+   "canonical": null
+  },
+  {
+   "id": "I068",
+   "class": "intent",
+   "query": "Number [a]ll [b]ody lines including blank lines or do [n]ot number [b]ody lines",
+   "judged": [
+    "nl"
+   ],
+   "source": "tldr:nl",
+   "canonical": null
+  },
+  {
+   "id": "I069",
+   "class": "intent",
+   "query": "Search for a string (press `<n>` to go to the next match)",
+   "judged": [
+    "more"
+   ],
+   "source": "tldr:more",
+   "canonical": null
+  },
+  {
+   "id": "I070",
+   "class": "intent",
+   "query": "Set control characters and modes",
+   "judged": [
+    "tset"
+   ],
+   "source": "tldr:tset",
+   "canonical": null
+  },
+  {
+   "id": "I071",
+   "class": "intent",
+   "query": "Query system information on a remote host by OID using SNMPv3 without authentication or encryption",
+   "judged": [
+    "snmpwalk"
+   ],
+   "source": "tldr:snmpwalk",
+   "canonical": null
+  },
+  {
+   "id": "I072",
+   "class": "intent",
+   "query": "Use the [R]pm database to discover all files within specific packages and restore the file contexts",
+   "judged": [
+    "fixfiles"
+   ],
+   "source": "tldr:fixfiles",
+   "canonical": null
+  },
+  {
+   "id": "I073",
+   "class": "intent",
+   "query": "Write the backup to a specific file",
+   "judged": [
+    "vgcfgbackup"
+   ],
+   "source": "tldr:vgcfgbackup",
+   "canonical": null
+  },
+  {
+   "id": "I074",
+   "class": "intent",
+   "query": "Increase verbosity (repeat for more detail)",
+   "judged": [
+    "lvmdiskscan"
+   ],
+   "source": "tldr:lvmdiskscan",
+   "canonical": null
+  },
+  {
+   "id": "I075",
+   "class": "intent",
+   "query": "List all VG metadata backups",
+   "judged": [
+    "vgcfgrestore"
+   ],
+   "source": "tldr:vgcfgrestore",
+   "canonical": null
+  },
+  {
+   "id": "I076",
+   "class": "intent",
+   "query": "Strip debugging information from the file",
+   "judged": [
+    "objcopy"
+   ],
+   "source": "tldr:objcopy",
+   "canonical": null
+  },
+  {
+   "id": "I077",
+   "class": "intent",
+   "query": "Print the last system startup time",
+   "judged": [
+    "systemd-analyze"
+   ],
+   "source": "tldr:systemd-analyze",
+   "canonical": null
+  },
+  {
+   "id": "I078",
+   "class": "intent",
+   "query": "Operate on specific devices instead of a VG",
+   "judged": [
+    "lvmpersist"
+   ],
+   "source": "tldr:lvmpersist",
+   "canonical": null
+  },
+  {
+   "id": "I079",
+   "class": "intent",
+   "query": "View documentation for the packaging solution",
+   "judged": [
+    "snap"
+   ],
+   "source": "tldr:snap",
+   "canonical": null
+  },
+  {
+   "id": "I080",
+   "class": "intent",
+   "query": "Assign an IP address to an interface",
+   "judged": [
+    "ifconfig"
+   ],
+   "source": "tldr:ifconfig",
+   "canonical": null
+  },
+  {
+   "id": "I081",
+   "class": "intent",
+   "query": "Start an interactive session",
+   "judged": [
+    "bc"
+   ],
+   "source": "tldr:bc",
+   "canonical": null
+  },
+  {
+   "id": "I082",
+   "class": "intent",
+   "query": "Copy files and create the directories at the destination if they don't exist",
+   "judged": [
+    "install"
+   ],
+   "source": "tldr:install",
+   "canonical": null
+  },
+  {
+   "id": "I083",
+   "class": "intent",
+   "query": "Make a package and install its dependencies",
+   "judged": [
+    "makepkg"
+   ],
+   "source": "tldr:makepkg",
+   "canonical": null
+  },
+  {
+   "id": "I084",
+   "class": "intent",
+   "query": "Set a memory block online",
+   "judged": [
+    "chmem"
+   ],
+   "source": "tldr:chmem",
+   "canonical": null
+  },
+  {
+   "id": "I085",
+   "class": "intent",
+   "query": "Open a `zstd` compressed file",
+   "judged": [
+    "zstdless"
+   ],
+   "source": "tldr:zstdless",
+   "canonical": null
+  },
+  {
+   "id": "I086",
+   "class": "intent",
+   "query": "Record a new session to a custom filepath",
+   "judged": [
+    "script"
+   ],
+   "source": "tldr:script",
+   "canonical": null
+  },
+  {
+   "id": "I087",
+   "class": "intent",
+   "query": "Instantiate a store derivation from a Nix file",
+   "judged": [
+    "nix-instantiate"
+   ],
+   "source": "tldr:nix-instantiate",
+   "canonical": null
+  },
+  {
+   "id": "I088",
+   "class": "intent",
+   "query": "Connect using a predefined host (in `~/.ssh/config`)",
+   "judged": [
+    "sftp"
+   ],
+   "source": "tldr:sftp",
+   "canonical": null
+  },
+  {
+   "id": "I089",
+   "class": "intent",
+   "query": "Typeset input with pictures to PDF using the [me] macro package",
+   "judged": [
+    "pic"
+   ],
+   "source": "tldr:pic",
+   "canonical": null
+  },
+  {
+   "id": "I090",
+   "class": "intent",
+   "query": "List all logical volumes",
+   "judged": [
+    "lvscan"
+   ],
+   "source": "tldr:lvscan",
+   "canonical": null
+  },
+  {
+   "id": "I091",
+   "class": "intent",
+   "query": "Run a graphical macOS app based on the [b]undle identifier (refer to `osascript` for an easy way to get this)",
+   "judged": [
+    "open"
+   ],
+   "source": "tldr:open",
+   "canonical": null
+  },
+  {
+   "id": "I092",
+   "class": "intent",
+   "query": "Compress a file using an ultra-fast compression level, where 1=default",
+   "judged": [
+    "zstd"
+   ],
+   "source": "tldr:zstd",
+   "canonical": null
+  },
+  {
+   "id": "I093",
+   "class": "intent",
+   "query": "Launch the default shell with superuser privileges without changing the environment",
+   "judged": [
+    "sudo"
+   ],
+   "source": "tldr:sudo",
+   "canonical": null
+  },
+  {
+   "id": "I094",
+   "class": "intent",
+   "query": "Break the line after the rightmost blank within the width limit",
+   "judged": [
+    "fold"
+   ],
+   "source": "tldr:fold",
+   "canonical": null
+  },
+  {
+   "id": "I095",
+   "class": "intent",
+   "query": "Monitor a specific process",
+   "judged": [
+    "nettop"
+   ],
+   "source": "tldr:nettop",
+   "canonical": null
+  },
+  {
+   "id": "I096",
+   "class": "intent",
+   "query": "View documentation for nix3 shell",
+   "judged": [
+    "nix-shell"
+   ],
+   "source": "tldr:nix-shell",
+   "canonical": null
+  },
+  {
+   "id": "I097",
+   "class": "intent",
+   "query": "Specify wait time in seconds for response",
+   "judged": [
+    "traceroute"
+   ],
+   "source": "tldr:traceroute",
+   "canonical": null
+  },
+  {
+   "id": "I098",
+   "class": "intent",
+   "query": "Get the Advanced Power Management level",
+   "judged": [
+    "hdparm"
+   ],
+   "source": "tldr:hdparm",
+   "canonical": null
+  },
+  {
+   "id": "I099",
+   "class": "intent",
+   "query": "Log a message to syslog",
+   "judged": [
+    "logger"
+   ],
+   "source": "tldr:logger",
+   "canonical": null
+  },
+  {
+   "id": "I100",
+   "class": "intent",
+   "query": "Remove a logical volume in a volume group",
+   "judged": [
+    "lvremove"
+   ],
+   "source": "tldr:lvremove",
+   "canonical": null
+  },
+  {
+   "id": "I101",
+   "class": "intent",
+   "query": "Create a new system user without the home directory",
+   "judged": [
+    "useradd"
+   ],
+   "source": "tldr:useradd",
+   "canonical": null
+  },
+  {
+   "id": "I102",
+   "class": "intent",
+   "query": "Disable a user account",
+   "judged": [
+    "pwpolicy"
+   ],
+   "source": "tldr:pwpolicy",
+   "canonical": null
+  },
+  {
+   "id": "I103",
+   "class": "intent",
+   "query": "Show the system's DNS domain name",
+   "judged": [
+    "dnsdomainname"
+   ],
+   "source": "tldr:dnsdomainname",
+   "canonical": null
+  },
+  {
+   "id": "I104",
+   "class": "intent",
+   "query": "Display help about interactive commands",
+   "judged": [
+    "top"
+   ],
+   "source": "tldr:top",
+   "canonical": null
+  },
+  {
+   "id": "I105",
+   "class": "intent",
+   "query": "Update PO files and documents according to the specified configuration file",
+   "judged": [
+    "po4a"
+   ],
+   "source": "tldr:po4a",
+   "canonical": null
+  },
+  {
+   "id": "I106",
+   "class": "intent",
+   "query": "Unmerge all currently installed system extension images from `/usr/` and `/opt/`",
+   "judged": [
+    "systemd-sysext"
+   ],
+   "source": "tldr:systemd-sysext",
+   "canonical": null
+  },
+  {
+   "id": "I107",
+   "class": "intent",
+   "query": "List locks producing a raw output (no columns), and without column headers",
+   "judged": [
+    "lslocks"
+   ],
+   "source": "tldr:lslocks",
+   "canonical": null
+  },
+  {
+   "id": "I108",
+   "class": "intent",
+   "query": "Print a text message",
+   "judged": [
+    "printf"
+   ],
+   "source": "tldr:printf",
+   "canonical": null
+  },
+  {
+   "id": "I109",
+   "class": "intent",
+   "query": "Display only specific fields",
+   "judged": [
+    "pvs"
+   ],
+   "source": "tldr:pvs",
+   "canonical": null
+  },
+  {
+   "id": "I110",
+   "class": "intent",
+   "query": "View documentation for the original command",
+   "judged": [
+    "dir"
+   ],
+   "source": "tldr:dir",
+   "canonical": null
+  },
+  {
+   "id": "I111",
+   "class": "intent",
+   "query": "Enable interface eth0",
+   "judged": [
+    "ifup"
+   ],
+   "source": "tldr:ifup",
+   "canonical": null
+  },
+  {
+   "id": "I112",
+   "class": "intent",
+   "query": "Send a `SIGUSR1` signal to all processes with the given GID (group id)",
+   "judged": [
+    "kill"
+   ],
+   "source": "tldr:kill",
+   "canonical": null
+  },
+  {
+   "id": "I113",
+   "class": "intent",
+   "query": "Show all DMI table contents",
+   "judged": [
+    "dmidecode"
+   ],
+   "source": "tldr:dmidecode",
+   "canonical": null
+  },
+  {
+   "id": "I114",
+   "class": "intent",
+   "query": "Open a URL in monochrome mode",
+   "judged": [
+    "w3m"
+   ],
+   "source": "tldr:w3m",
+   "canonical": null
+  },
+  {
+   "id": "I115",
+   "class": "intent",
+   "query": "List global (extern) functions in a file (prefixed with T)",
+   "judged": [
+    "nm"
+   ],
+   "source": "tldr:nm",
+   "canonical": null
+  },
+  {
+   "id": "I116",
+   "class": "intent",
+   "query": "Edit the user record on the directory node at the given [l]ocation",
+   "judged": [
+    "chpass"
+   ],
+   "source": "tldr:chpass",
+   "canonical": null
+  },
+  {
+   "id": "I117",
+   "class": "intent",
+   "query": "Write to `stdout` (no files are changed and no `.Z` files are created)",
+   "judged": [
+    "uncompress"
+   ],
+   "source": "tldr:uncompress",
+   "canonical": null
+  },
+  {
+   "id": "I118",
+   "class": "intent",
+   "query": "Shrink an already allocated file by 200 MB",
+   "judged": [
+    "fallocate"
+   ],
+   "source": "tldr:fallocate",
+   "canonical": null
+  },
+  {
+   "id": "I119",
+   "class": "intent",
+   "query": "Pull an image from a registry (defaults to Docker Hub)",
+   "judged": [
+    "podman"
+   ],
+   "source": "tldr:podman",
+   "canonical": null
+  },
+  {
+   "id": "I120",
+   "class": "intent",
+   "query": "Clean the binary packages of all uninstalled packages, but keep the binaries of installed packages",
+   "judged": [
+    "eclean"
+   ],
+   "source": "tldr:eclean",
+   "canonical": null
+  },
+  {
+   "id": "I121",
+   "class": "intent",
+   "query": "Format output as ASCII text using the man macro package",
+   "judged": [
+    "troff"
+   ],
+   "source": "tldr:troff",
+   "canonical": null
+  },
+  {
+   "id": "I122",
+   "class": "intent",
+   "query": "Display inserted, deleted, and modified changes as a table",
+   "judged": [
+    "diffstat"
+   ],
+   "source": "tldr:diffstat",
+   "canonical": null
+  },
+  {
+   "id": "I123",
+   "class": "intent",
+   "query": "Display the file header information",
+   "judged": [
+    "objdump"
+   ],
+   "source": "tldr:objdump",
+   "canonical": null
+  },
+  {
+   "id": "I124",
+   "class": "intent",
+   "query": "Capture the traffic from or to a host",
+   "judged": [
+    "tcpdump"
+   ],
+   "source": "tldr:tcpdump",
+   "canonical": null
+  },
+  {
+   "id": "I125",
+   "class": "intent",
+   "query": "View documentation for the original command",
+   "judged": [
+    "zegrep"
+   ],
+   "source": "tldr:zegrep",
+   "canonical": null
+  },
+  {
+   "id": "I126",
+   "class": "intent",
+   "query": "Send output directly to `stdout` (by default, it is send to a pager)",
+   "judged": [
+    "perldoc"
+   ],
+   "source": "tldr:perldoc",
+   "canonical": null
+  },
+  {
+   "id": "I127",
+   "class": "intent",
+   "query": "Do not delete undefined locales",
+   "judged": [
+    "locale-gen"
+   ],
+   "source": "tldr:locale-gen",
+   "canonical": null
+  },
+  {
+   "id": "I128",
+   "class": "intent",
+   "query": "Copy to a directory, while keeping the original metadata; `target/` must exist",
+   "judged": [
+    "pax"
+   ],
+   "source": "tldr:pax",
+   "canonical": null
+  },
+  {
+   "id": "I129",
+   "class": "intent",
+   "query": "Display all filesystems and their disk usage (using 512-byte units)",
+   "judged": [
+    "df"
+   ],
+   "source": "tldr:df",
+   "canonical": null
+  },
+  {
+   "id": "I130",
+   "class": "intent",
+   "query": "Read only 100 bytes of a file starting from the 500th byte",
+   "judged": [
+    "od"
+   ],
+   "source": "tldr:od",
+   "canonical": null
+  },
+  {
+   "id": "I131",
+   "class": "intent",
+   "query": "View documentation for the original command",
+   "judged": [
+    "netcat"
+   ],
+   "source": "tldr:netcat",
+   "canonical": null
+  },
+  {
+   "id": "I132",
+   "class": "intent",
+   "query": "Detach a given loop device",
+   "judged": [
+    "losetup"
+   ],
+   "source": "tldr:losetup",
+   "canonical": null
+  },
+  {
+   "id": "I133",
+   "class": "intent",
+   "query": "Create a very simple stopwatch (only works in Bash)",
+   "judged": [
+    "time"
+   ],
+   "source": "tldr:time",
+   "canonical": null
+  },
+  {
+   "id": "I134",
+   "class": "intent",
+   "query": "Display information about the physical volume on drive `/dev/sdXY`",
+   "judged": [
+    "pvdisplay"
+   ],
+   "source": "tldr:pvdisplay",
+   "canonical": null
+  },
+  {
+   "id": "I135",
+   "class": "intent",
+   "query": "View documentation for the original command",
+   "judged": [
+    "gnucp"
+   ],
+   "source": "tldr:gnucp",
+   "canonical": null
+  },
+  {
+   "id": "I136",
+   "class": "intent",
+   "query": "View all logins by a specific user and show the IP address instead of the hostname",
+   "judged": [
+    "last"
+   ],
+   "source": "tldr:last",
+   "canonical": null
+  },
+  {
+   "id": "I137",
+   "class": "intent",
+   "query": "Extract package's contents into a directory",
+   "judged": [
+    "dpkg-deb"
+   ],
+   "source": "tldr:dpkg-deb",
+   "canonical": null
+  },
+  {
+   "id": "I138",
+   "class": "intent",
+   "query": "Show information about a disk image",
+   "judged": [
+    "qemu-img"
+   ],
+   "source": "tldr:qemu-img",
+   "canonical": null
+  },
+  {
+   "id": "I139",
+   "class": "intent",
+   "query": "Show information about time synchronization (only available when using `systemd-timesyncd`)",
+   "judged": [
+    "timedatectl"
+   ],
+   "source": "tldr:timedatectl",
+   "canonical": null
+  },
+  {
+   "id": "I140",
+   "class": "intent",
+   "query": "Print the [p]artition table",
+   "judged": [
+    "gdisk"
+   ],
+   "source": "tldr:gdisk",
+   "canonical": null
+  },
+  {
+   "id": "I141",
+   "class": "intent",
+   "query": "Use space as a delimiter and print only the first 3 fields",
+   "judged": [
+    "cut"
+   ],
+   "source": "tldr:cut",
+   "canonical": null
+  },
+  {
+   "id": "I142",
+   "class": "intent",
+   "query": "Execute specific [c]ommands",
+   "judged": [
+    "bash"
+   ],
+   "source": "tldr:bash",
+   "canonical": null
+  },
+  {
+   "id": "I143",
+   "class": "intent",
+   "query": "Show logs for a given unit since the last time it started",
+   "judged": [
+    "journalctl"
+   ],
+   "source": "tldr:journalctl",
+   "canonical": null
+  },
+  {
+   "id": "I144",
+   "class": "intent",
+   "query": "Start interactive shell",
+   "judged": [
+    "ri"
+   ],
+   "source": "tldr:ri",
+   "canonical": null
+  },
+  {
+   "id": "I145",
+   "class": "intent",
+   "query": "Set the type of a partition",
+   "judged": [
+    "sfdisk"
+   ],
+   "source": "tldr:sfdisk",
+   "canonical": null
+  },
+  {
+   "id": "I146",
+   "class": "intent",
+   "query": "Delete an attribute from a given file",
+   "judged": [
+    "xattr"
+   ],
+   "source": "tldr:xattr",
+   "canonical": null
+  },
+  {
+   "id": "I147",
+   "class": "intent",
+   "query": "Print the identifier of the current boot",
+   "judged": [
+    "systemd-id128"
+   ],
+   "source": "tldr:systemd-id128",
+   "canonical": null
+  },
+  {
+   "id": "I148",
+   "class": "intent",
+   "query": "Locate [s]ource of gcc and [m]an pages for Git",
+   "judged": [
+    "whereis"
+   ],
+   "source": "tldr:whereis",
+   "canonical": null
+  },
+  {
+   "id": "I149",
+   "class": "intent",
+   "query": "List all files in a Zip file",
+   "judged": [
+    "zipinfo"
+   ],
+   "source": "tldr:zipinfo",
+   "canonical": null
+  },
+  {
+   "id": "I150",
+   "class": "intent",
+   "query": "Answer \"yes\" to any prompts",
+   "judged": [
+    "lvrename"
+   ],
+   "source": "tldr:lvrename",
+   "canonical": null
+  }
+ ]
+}
