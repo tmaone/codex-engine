@@ -337,6 +337,17 @@ gated on the extraction and is dispatched when it completes.
 | 27 | [ORD-200](ORD-200-T204-cli-verb-seam.md) | T204 — the CLI verb seam: `codex <verb>` execs `codexd <verb>`, the heavy verb modules move to `codex-daemon`, the mount adapters as hidden `codexd` subcommands, `tools/guard/cli-deps.sh` + CI blocking guard | M9.5 | **queued** |
 | 28 | [ORD-201](ORD-201-T205-macfuse-row-remeasured.md) | T205 — the macFUSE FSKit adapter row re-measured now the extension is enabled (ORD-193 carry) | M9.7 | **queued** |
 | 29 | [ORD-202](ORD-202-T206-models-root.md) | T206 — the models root: `models.dir`/`CODEX_MODELS_DIR`, `codex models paths\|relocate\|verify\|prune` (hash-verified move, config switch, prune; refetch fallback) | M9.8 | **dispatched → sprint 3** |
+| 30 | [ORD-203](ORD-203-T207-nfs-default.md) | T207 — U1 the NFSv4.1 default (both OS) + the transport matrix bench | M10.1 | **queued** |
+| 31 | [ORD-204](ORD-204-T208-srv-registry.md) | T208 — U2 the `srv` registry (Plan 9 /srv): IDL entries, control FS, `codex srv` | M10.2 | **queued** |
+| 32 | [ORD-205](ORD-205-T209-job-digest-placement.md) | T209 — U3 job digest + action cache + placement (provenance) | M10.3 | **queued** |
+| 33 | [ORD-206](ORD-206-T210-answer-store.md) | T210 — U3b the answer store: same question → same answer, pins, tiers, share | M10.4 | **queued** |
+| 34 | [ORD-207](ORD-207-T211-srv-cpu.md) | T211 — U4 `srv/cpu`: a remote session on a peer (PTY, lease, transcript in graph) | M10.5 | **queued** |
+| 35 | [ORD-208](ORD-208-T212-capability-handoff.md) | T212 — U5 capability handoff: a scoped srv handle to a third peer (grant chain) | M10.6 | **queued** |
+| 36 | [ORD-209](ORD-209-T213-process-model-tuning.md) | T213 — process model tuning: host+model+engine facts → knob profile with Pareto set and fallbacks | M10.7 | **queued** |
+| 37 | [ORD-210](ORD-210-T214-m35-part2-measured.md) | T214 — E1 M3.5 part 2 measured runs (coding gate on a real model, characterisation, tuner) | M3.5 | **queued** |
+| 38 | [ORD-211](ORD-211-T215-qwen4-35b-assessment.md) | T215 — E2 the unsloth Qwen4-35B assessment (run from /Volumes/ext/models/qwen4-35b) | eval | **queued** |
+| 39 | [ORD-212](ORD-212-T216-embedders-rerankers.md) | T216 — E3 embedders & rerankers on our corpus (licence-clear for adoption; CC-BY-NC measured only) | eval | **queued** |
+| 40 | [ORD-213](ORD-213-T217-model-caps-probes.md) | T217 — E4 MODEL_CAPS probes (tools, grammar, context, throughput) with provenance | eval | **queued** |
 
 **Block closed (2026-12-31).** ORD-173…ORD-178 all verified. **After this block** (gated): M3 T145
 (evaluation + gates — needs the finished card descriptions and a GPU-free host) and T146 (M3

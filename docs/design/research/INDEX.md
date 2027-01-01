@@ -111,3 +111,4 @@ The reports are copied here from the pre-reorg `docs/2-research/` (plus the new 
 | 100 | `2-R100-macos-filesystem-transports.md` | 2-R100 — User-space filesystem transports on macOS for the codex mount: FSKit, FUSE-T, macFUSE, NFS, File Provider |
 | 101 | `2-R101-process-model-and-binary-decomposition.md` | 2-R101 — Process model and binary decomposition: the engine (`codexd`), the surfaces, the helpers |
 | 102 | `2-R102-modern-plan9-transparency-landscape.md` | 2-R102 — Modern Plan-9-style transparency: resource namespaces, capability RPC, remote execution, distributed inference, the cross-OS file view (fan-out 2027-01-01) |
+| 103 | `2-R103-model-tuning-and-embedder-landscape.md` | 2-R103 — Process model tuning (llama.cpp/MLX/ORT knobs, 2026 auto-tuners, the contract) and the 2026 embedder/reranker landscape with licences |
