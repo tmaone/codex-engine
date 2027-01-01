@@ -801,3 +801,28 @@ M5 **closed** (2026-12-30): `tests/M5-EXIT.md`; carried item: zsh/bash adapters 
   `~/.cache/codex/models` trashed; `data/{models,adapters,adapt-rt}` kept (guardrail + probes).
 - **Carried**: the §30.4 network downloader; `blobs/`+`snapshots/`+`assets.db`; a manifest for the
   host root; ORD-199's `codex home`.
+
+## T145 the semantic evaluation and the gate — measured, gate FAILS on G3 (2027-01-01, ORD-179)
+
+- **Measured on the reference host** (M1 16 GB, GPU lease free, release build, commit `7bcf7d7`):
+  the finished `cards-full` release as the corpus — 3,539 cards, card id = the `data/cards`
+  `card_id` shared by the lexical node and the dense unit (`crates/codex-index/src/cards.rs`), so
+  the fusion overlap is real (177/218 queries with both lists, `dense_unresolved 0`).
+- **Sidecar**: 3,539 units, real bge-small-en-v1.5, 371.5 s (105.0 ms/unit), namespace
+  `d4e556f5…`, self-check 8/8. **Frozen gate** (`7bcf7d7`): `eval/semantic/GATE.md` +
+  `subset.json` (218 queries: 68 capability + 150 tldr intents) + `build_subset.py` + `run.sh`;
+  harness `crates/codex-index/examples/semantic_eval.rs`.
+- **G1 PASS** +21.66 pp recall@5 (0.2163 → 0.4328; recall@1 +18.19, @10 +19.95, nDCG@10 +20.07,
+  MRR +21.62). **G2 PASS** hybrid p50 20.91 ms (p95 36.43, max 43.10; cold 796 ms).
+  **G3 FAIL** 223.8 MB vs 60 MB after the idle unload observed at 302 s (warm 633.3 MB).
+- **The gate FAILS.** The unload rule fires (`loaded=false`, `idle_unloads=1`) but ONNX Runtime
+  retains the session pool in the process (probe `eval/semantic/ort-rss-probe.md`: CPU-only
+  session 14.5 → 208.7 → 209.3 MB after the drop, second session +4 MB; default devices incl.
+  CoreML 571.7 → 532.1 MB). Nothing in GATE.md moved.
+- **Follow-up (crates/codex-models, next order)**: pin the CPU EP (D1/§30.5; the session takes
+  ort's default devices incl. CoreML NPU/GPU — CPU-only cut 573 → 209 MB loaded); an idle unload
+  that releases memory (ORT 2.0.0-rc.15 keeps its pool: a worker process stopped when idle, or an
+  ORT API that releases it); then re-measure G3 against the unchanged GATE.md.
+- Records: D326; exit `tests/M3-EXIT.md` (Table A: A1 PASS, A2 PASS, A3 **FAIL**, A4 PASS; Table
+  B: R20 PASS, R25 PASS, R30 PARTIAL); results `M3-RESULTS.md`; numbers `benches/M3.md` +
+  `benches/results/m3-semantic-{eval,idle-rss}.json`; next is T146 sign-off.

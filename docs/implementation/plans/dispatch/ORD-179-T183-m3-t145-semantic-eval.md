@@ -64,4 +64,51 @@ Executor: **development** session (sequential, `main`); persona per `AGENTS.md`.
 
 ## ACK
 
+Executor: development session (sprint 3), 2027-01-01. Goal: evaluate the semantic tier honestly
+on the finished `cards-full` release and record the three Annex D gates with numbers — the
+sidecar over the cards keyed by card ids, a frozen `eval/semantic/` subset with a pre-stated
+`GATE.md` committed before the run, a harness scoring BM25-only vs hybrid plus warm latency,
+cold load and idle RSS, `benches/M3.md`, `tests/M3-EXIT.md`, record D0326. Out of scope:
+`eval/semantic/GATE.md` and `subset.json` after the freeze, `crates/codex-models` (the EP/memory
+findings are recorded for a follow-up), `data/`, secrets, the GPU job, other orders' files.
+
 ## RESULT
+
+Delivered; **the gate fails on G3** — recorded as a miss with the number, no threshold moved.
+
+1. **Frozen first** (`7bcf7d7`, before any measurement): `eval/semantic/GATE.md` (G1 hybrid
+   recall@5 ≥ BM25 +10 pp; G2 hybrid p50 ≤ 90 ms warm; G3 idle RSS ≤ 60 MB after the 300 s
+   embedder idle unload), `eval/semantic/subset.json` (218 queries: 68 capability labels from
+   `data/claims/capabilities` + `capability-census`, 150 tldr intents; judged answers = program
+   names with a card in the corpus), `build_subset.py` (`--check` verifies), `run.sh`.
+2. **The corpus and the shared ids** (`crates/codex-index/src/cards.rs`,
+   `tests/t145_cards.rs`): the cards-full release — 3,539 cards, 1,333 programs, 9 snapshots;
+   card id `<family-dir>/<snapshot>/<program>` (the `data/cards` `card_id`, verified for all
+   3,539); the lexical node and the dense unit carry the same id.
+3. **The sidecar**: 3,539 units, real `OrtEmbedder` (bge-small-en-v1.5 `onnx/model.onnx`, sha
+   `828e1496…`), 371.5 s / 105.0 ms per unit, `vectors.bin` 1,528,868 B, namespace = contract
+   hash `d4e556f5…555971`, self-check 8/8; the lexical index 3,539 nodes, 10,162,617 B.
+4. **Measured** (M1 16 GB, macOS 27.3.1, release build, GPU lease free; `benches/M3.md`,
+   `benches/results/m3-semantic-eval.json`): BM25 recall@1/5/10 0.0947/0.2163/0.3448, nDCG@10
+   0.2044, MRR 0.1721; hybrid 0.2766/0.4328/0.5443, 0.4051, 0.3882 → **G1 PASS (+21.66 pp)**;
+   hybrid p50 **20.91 ms** (p95 36.43, max 43.10), cold load 796 ms → **G2 PASS**; fusion
+   overlap 177/218 queries with both lists, `dense_unresolved 0`.
+5. **G3 FAILS — 223.8 MB vs 60 MB** (`benches/results/m3-semantic-idle-rss.json`: warm
+   633.3 MB → idle 223.8 MB after the unload fired at 302 s, `loaded=false, loads=1, unloads=1,
+   idle_unloads=1`). The remainder is ONNX Runtime: probe `eval/semantic/ort-rss-probe.md` — a
+   bare CPU-only session 14.5 → 208.7 → 209.3 MB after the drop (second session +4 MB: retained
+   pool), default devices (CPU + CoreML NPU/GPU) 571.7 → 532.1 MB after `unload()` / `drop`.
+   Counted: harness process RSS after the unload (binary, index mmap 10.2 MB, sidecar in heap,
+   the harness's 3,539 corpus strings ≈ 20 MB).
+6. **Docs**: `docs/implementation/plans/M3-RESULTS.md`, record `D0326`, `tests/M3-EXIT.md`
+   (Table A: A1 PASS, A2 PASS, A3 **FAIL**, A4 PASS; Table B: R20 PASS, R25 PASS, R30 PARTIAL),
+   NEXT-STEPS § T145, `benches/M3.md` final.
+7. **Gates**: `cargo fmt --all -- --check` clean; `cargo clippy --workspace --all-targets -- -D
+   warnings` clean; `cargo test --workspace --no-fail-fast` **1425 passed / 0 failed / 3 ignored**
+   (238 rows); `python3 tools/docs/build.py` records 924 (D326 indexed). Commit on `main` with
+   explicit paths; push per the sprint rule (the researcher pushes).
+8. **Follow-up for the next order in `crates/codex-models`** (out of ORD-179's paths): pin the
+   CPU execution provider (D1/§30.5 say CPU; the session takes ort's default devices incl.
+   CoreML NPU/GPU — CPU-only measured 573 → 209 MB loaded) and make the idle unload release the
+   ORT pool (a worker process stopped when idle, or an ORT API); then re-measure G3 against the
+   unchanged `GATE.md`.

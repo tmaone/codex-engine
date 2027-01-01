@@ -28,6 +28,7 @@
 
 pub mod build;
 pub mod card;
+pub mod cards;
 pub mod config_source;
 pub mod dict;
 pub mod fn_source;
