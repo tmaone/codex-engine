@@ -1008,3 +1008,18 @@ M5 **closed** (2026-12-30): `tests/M5-EXIT.md`; carried item: zsh/bash adapters 
 - **Carried**: no built-in engine launch for serve (profile recorded, failed-start fallback is
   the helper); MoE offload savings not in the estimate.
 - Docs: `MODEL-TUNING-RESULTS.md`, `tests/MODEL-TUNING-EXIT.md`, D0358.
+
+## T214 M3.5 part 2: the measured runs (2027-01-01, ORD-210)
+
+- **Engine-backed gate runner** (`crates/codex-models/src/gate.rs`): `engine_prompt` (world +
+  protocol, never the oracle), `reply_steps` (JSONL / JSON array), `run_task_engine` (llama-cli);
+  `codex models run <id> --task <T> --engine <bin> --model-file <gguf>`.
+- **Gate verdict — qwen3.5-2b Q4_K_M on llama.cpp 1.2.0 b13368: FAIL** (overall 0.375 vs 0.90;
+  every dimension below its frozen threshold; 81 findings; 14/16 transcripts had 0 steps — the
+  reasoning model spent the budget thinking).
+- **Bench**: 14 probes recorded (5 pass, 9 skip; inference probes not wired).
+- **Tuner `--measure`**: 180.5 tok/s ctx 4096 flash off (spread 0.03), 179.2 tok/s ctx 8192
+  flash on (spread 0.04).
+- Numbers: `benches/M3.5.md` + `M3.5-*.json`; docs `M3.5-PART2-RESULTS.md`,
+  `tests/M35-PART2-EXIT.md`, D0359. Carried: bench inference probes, vacuous zero-step passes,
+  the 4B model unmeasured.

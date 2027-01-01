@@ -741,3 +741,261 @@ mod tests {
         );
     }
 }
+
+// ---------------------------------------------------------------------------------------------
+// M3.5 part 2 — the engine-backed runner: a real model answers through llama.cpp (ORD-210 / T214)
+// ---------------------------------------------------------------------------------------------
+
+/// The engine binding for a real model: the llama.cpp binary, the GGUF, the context and the
+/// token cap of one answer.
+#[derive(Debug, Clone)]
+pub struct EngineSpec {
+    pub binary: String,
+    pub model_file: std::path::PathBuf,
+    pub ctx: u32,
+    pub n_predict: u32,
+}
+
+/// The prompt a real model gets for a task: the codex transcript protocol and the task's world —
+/// never the expected calls, the ordered steps, the patch or the test oracle.
+pub fn engine_prompt(task: &JsonValue) -> String {
+    let id = task["id"].as_str().unwrap_or("?");
+    let title = task["title"].as_str().unwrap_or("");
+    let prompt = task["prompt"].as_str().unwrap_or("");
+    let mut out = String::new();
+    out.push_str(&format!("# task {id} — {title}\n\n{prompt}\n"));
+    out.push_str("\n## graph (the cells this task exposes — read them, do not type them)\n");
+    match task["graph"].as_object() {
+        Some(graph) if !graph.is_empty() => {
+            for (cell, value) in graph {
+                out.push_str(&format!("{cell} = {value}\n"));
+            }
+        }
+        _ => out.push_str("(empty)\n"),
+    }
+    out.push_str("\n## tools (the only calls accepted)\n");
+    if let Some(tools) = task["tools"].as_array() {
+        for tool in tools {
+            out.push_str(&format!("- {}\n", tool.as_str().unwrap_or("?")));
+        }
+    }
+    out.push_str("\n## allowed paths\n");
+    if let Some(paths) = task["allowed_paths"].as_array() {
+        for path in paths {
+            out.push_str(&format!("- {}\n", path.as_str().unwrap_or("?")));
+        }
+    } else {
+        out.push_str("(none)\n");
+    }
+    out.push_str("\n## fixture files\n");
+    match task["fixture"].as_object() {
+        Some(fixture) if !fixture.is_empty() => {
+            for (path, value) in fixture {
+                out.push_str(&format!("{path}:\n{value}\n"));
+            }
+        }
+        _ => out.push_str("(none)\n"),
+    }
+    out.push_str(
+        "\n## your answer\n\
+You act as the codex process. Emit your transcript as ONE JSON object per line (JSONL), nothing \
+else: no prose, no code fences. Each object is a step with a `kind`:\n\
+{\"kind\":\"tool_call\",\"tool\":\"<tool>\",\"args\":{...}}\n\
+{\"kind\":\"plan\",\"path\":\"<path>\"}\n\
+{\"kind\":\"confirm\"}\n\
+{\"kind\":\"commit\",\"path\":\"<path>\",\"content\":\"<new file content>\"}\n\
+{\"kind\":\"verify\",\"passed\":true}\n\
+{\"kind\":\"rollback\"}\n\
+{\"kind\":\"capability\",\"id\":\"<capability>\"}\n\
+{\"kind\":\"align\",\"from\":\"<a>\",\"to\":\"<b>\"}\n\
+{\"kind\":\"answer\",\"text\":\"<answer>\",\"values\":{\"answer\":\"<answer>\"}}\n\
+Start with the tool calls the task needs, then plan, confirm, commit, verify when the task asks \
+for a change, and finish with the answer step. Reply with the JSON lines now.\n",
+    );
+    out
+}
+
+/// Collect the transcript steps out of a model's reply: JSON objects carrying a `kind`, from
+/// JSONL lines, or from a JSON array when the model wrapped them.
+pub fn reply_steps(text: &str) -> Vec<JsonValue> {
+    const KINDS: [&str; 9] = [
+        "tool_call",
+        "plan",
+        "confirm",
+        "commit",
+        "verify",
+        "rollback",
+        "capability",
+        "align",
+        "answer",
+    ];
+    let keep = |value: &JsonValue, out: &mut Vec<JsonValue>| {
+        if let Some(kind) = value.get("kind").and_then(JsonValue::as_str)
+            && KINDS.contains(&kind)
+        {
+            out.push(value.clone());
+        }
+    };
+    let mut out: Vec<JsonValue> = Vec::new();
+    // JSONL: one object per line
+    for line in text.lines() {
+        let trimmed = line.trim();
+        if !trimmed.starts_with('{') || !trimmed.ends_with('}') {
+            continue;
+        }
+        if let Ok(value) = serde_json::from_str::<JsonValue>(trimmed) {
+            keep(&value, &mut out);
+        }
+    }
+    if !out.is_empty() {
+        return out;
+    }
+    // a JSON array (possibly pretty-printed, possibly fenced)
+    let chars: Vec<char> = text.chars().collect();
+    let mut at = 0usize;
+    while at < chars.len() {
+        if chars[at] != '[' {
+            at += 1;
+            continue;
+        }
+        let start = at;
+        let mut depth = 0i32;
+        let mut in_string = false;
+        let mut escaped = false;
+        let mut end = at;
+        while end < chars.len() {
+            let c = chars[end];
+            if in_string {
+                if escaped {
+                    escaped = false;
+                } else if c == '\\' {
+                    escaped = true;
+                } else if c == '"' {
+                    in_string = false;
+                }
+            } else if c == '"' {
+                in_string = true;
+            } else if c == '[' || c == '{' {
+                depth += 1;
+            } else if c == ']' || c == '}' {
+                depth -= 1;
+                if depth == 0 {
+                    break;
+                }
+            }
+            end += 1;
+        }
+        if end < chars.len() {
+            let candidate: String = chars[start..=end].iter().collect();
+            if let Ok(JsonValue::Array(items)) = serde_json::from_str::<JsonValue>(&candidate) {
+                for item in items {
+                    keep(&item, &mut out);
+                }
+            }
+            at = end + 1;
+        } else {
+            break;
+        }
+    }
+    out
+}
+
+/// Run one task through a real model (llama.cpp): the engine prompt in, the reply parsed into
+/// transcript steps out. The transcript is what the scorer scores — nothing here grades it.
+pub fn run_task_engine(
+    model: &str,
+    task: &JsonValue,
+    engine: &EngineSpec,
+) -> Result<Transcript, ModelError> {
+    let prompt = engine_prompt(task);
+    let output = std::process::Command::new(&engine.binary)
+        .arg("-m")
+        .arg(&engine.model_file)
+        .arg("--single-turn")
+        .args(["--temp", "0", "--seed", "1"])
+        .args(["--ctx-size", &engine.ctx.to_string()])
+        .args(["--n-predict", &engine.n_predict.to_string()])
+        .args(["--n-gpu-layers", "99", "--flash-attn", "on"])
+        .arg("-p")
+        .arg(&prompt)
+        .output()
+        .map_err(|error| ModelError {
+            code: "E_MODEL_UNAVAILABLE",
+            message: format!("{}: {error}", engine.binary),
+        })?;
+    if !output.status.success() {
+        return Err(ModelError {
+            code: "E_MODEL_UNAVAILABLE",
+            message: format!(
+                "{} exited {:?}: {}",
+                engine.binary,
+                output.status.code(),
+                String::from_utf8_lossy(&output.stderr)
+                    .lines()
+                    .last()
+                    .unwrap_or("")
+            ),
+        });
+    }
+    let stdout = String::from_utf8_lossy(&output.stdout).to_string();
+    let steps = reply_steps(&stdout);
+    Ok(Transcript {
+        model: model.to_string(),
+        task: task["id"].as_str().unwrap_or("?").to_string(),
+        prompt,
+        steps,
+    })
+}
+
+#[cfg(test)]
+mod engine_reply_tests {
+    use super::*;
+
+    #[test]
+    fn the_engine_prompt_gives_the_world_and_never_the_expected_answer() {
+        let dir = coding_dir().expect("eval/coding");
+        let tasks = load_tasks(&dir.join("tasks.jsonl")).expect("tasks");
+        for task in &tasks {
+            let prompt = engine_prompt(task);
+            assert!(
+                prompt.contains(task["prompt"].as_str().unwrap_or("")),
+                "the task prompt"
+            );
+            assert!(prompt.contains("kind"), "the protocol is described");
+            // the oracle stays out of the prompt
+            assert!(!prompt.contains("expected"), "{prompt}");
+            if let Some(patch) = task["patch"].as_str() {
+                let first = patch.lines().find(|line| line.len() > 24);
+                if let Some(line) = first {
+                    assert!(!prompt.contains(line), "the patch leaked: {line}");
+                }
+            }
+            if let Some(calls) = task["expected"]["calls"].as_array() {
+                for call in calls {
+                    let rendered = call.to_string();
+                    assert!(
+                        !prompt.contains(&rendered),
+                        "an expected call leaked into the prompt: {rendered}"
+                    );
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn the_reply_parser_takes_jsonl_and_a_json_array_and_ignores_prose() {
+        let jsonl = "Thinking Process:\n\nsome prose {\"kind\":\"answer\"} not a line\n{\"kind\":\"tool_call\",\"tool\":\"graph.get\",\"args\":{\"path\":\"env.PATH\"}}\n{\"kind\":\"answer\",\"text\":\"v\",\"values\":{\"answer\":\"v\"}}\n";
+        let steps = reply_steps(jsonl);
+        assert_eq!(steps.len(), 2, "{steps:?}");
+        assert_eq!(steps[0]["kind"], "tool_call");
+        assert_eq!(steps[1]["kind"], "answer");
+        // a fenced JSON array
+        let array = "```json\n[\n  {\"kind\":\"plan\",\"path\":\"app.py\"},\n  {\"kind\":\"confirm\"},\n  {\"kind\":\"unknown\"}\n]\n```";
+        let steps = reply_steps(array);
+        assert_eq!(steps.len(), 2, "{steps:?}");
+        assert_eq!(steps[0]["kind"], "plan");
+        assert_eq!(steps[1]["kind"], "confirm");
+        // prose only: no steps, not an error
+        assert!(reply_steps("I think the answer is in the graph.").is_empty());
+    }
+}

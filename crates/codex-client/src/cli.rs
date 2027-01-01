@@ -2373,7 +2373,7 @@ pub enum ModelsCommand {
     },
     /// Run a coding-gate task into a transcript (M3.5 part 2b): `codex models run stub --task T01`
     Run {
-        /// The model id (`stub` / `stub-bad` in this build; anything else is E_MODEL_UNAVAILABLE)
+        /// The model id (`stub` / `stub-bad`, or a real id with --engine and --model-file)
         id: String,
         /// The task id from eval/coding/tasks.jsonl
         #[arg(long)]
@@ -2381,6 +2381,12 @@ pub enum ModelsCommand {
         /// Write the transcript JSONL to this file (else print it)
         #[arg(long)]
         transcript: Option<std::path::PathBuf>,
+        /// The engine binary for a real model (llama.cpp llama-cli; M3.5 part 2)
+        #[arg(long)]
+        engine: Option<String>,
+        /// The GGUF file for a real model (with --engine)
+        #[arg(long)]
+        model_file: Option<std::path::PathBuf>,
         /// Print the outcome as JSON
         #[arg(long)]
         json: bool,

@@ -1,0 +1,167 @@
+{
+  "schema": "codex-model-bench/1",
+  "id": "qwen3.5-2b",
+  "variant": "Q4_K_M",
+  "stub": false,
+  "suites": [
+    "verify",
+    "compat",
+    "speed",
+    "quality",
+    "combo"
+  ],
+  "combo": "minimal",
+  "bindings": [
+    {
+      "cell": "models.language.parse.default",
+      "target": "qwen3.5-2b@Q4_K_M",
+      "kind": "local",
+      "served_locally": true,
+      "coverage": "ok"
+    },
+    {
+      "cell": "models.embedding.embed.text.default",
+      "target": "none",
+      "kind": "none",
+      "served_locally": false,
+      "coverage": "off"
+    }
+  ],
+  "host": {
+    "ram_total_mb": 16384,
+    "cores": 8,
+    "gpu": true,
+    "unified": true,
+    "gpu_mem_mb": 16384,
+    "disk_free_mb": 147632,
+    "cpu_model": "Apple M1",
+    "os": "macos-aarch64",
+    "source": "probe"
+  },
+  "at": 1798826508,
+  "probes": [
+    {
+      "suite": "verify",
+      "name": "model identity",
+      "status": "pass",
+      "value": {
+        "id": "qwen3.5-2b"
+      },
+      "note": "the id is adopted in the roster and enlisted on this host"
+    },
+    {
+      "suite": "verify",
+      "name": "weights file present",
+      "status": "skip",
+      "value": null,
+      "note": "the weights directory is not resolved in this part (M3.5 part 2); nothing was read"
+    },
+    {
+      "suite": "verify",
+      "name": "weights sha256 matches the roster source",
+      "status": "skip",
+      "value": null,
+      "note": "no file to hash until the weights are on this host"
+    },
+    {
+      "suite": "compat",
+      "name": "context window >= 8192",
+      "status": "pass",
+      "value": {
+        "context": 8192
+      },
+      "note": "the roster's ctx (fit.ctx); the runtime clamps to the tuner's ctx"
+    },
+    {
+      "suite": "compat",
+      "name": "tool calls with typed arguments",
+      "status": "pass",
+      "value": {
+        "tools": true,
+        "typed_arguments": true
+      },
+      "note": "the stub answers a fixed well-formed tool call; a real model's answer is tested by eval/coding"
+    },
+    {
+      "suite": "compat",
+      "name": "GGUF quantisation loads in the pinned runtime",
+      "status": "skip",
+      "value": null,
+      "note": "the loader is not wired in this part (M3.5 part 2)"
+    },
+    {
+      "suite": "speed",
+      "name": "load time to first token (ms)",
+      "status": "skip",
+      "value": null,
+      "note": "the runtime is not wired in this part (M3.5 part 2): nothing was timed"
+    },
+    {
+      "suite": "speed",
+      "name": "decode tokens/s",
+      "status": "skip",
+      "value": null,
+      "note": "the runtime is not wired in this part (M3.5 part 2): nothing was timed"
+    },
+    {
+      "suite": "speed",
+      "name": "prompt tokens/s",
+      "status": "skip",
+      "value": null,
+      "note": "the runtime is not wired in this part (M3.5 part 2): nothing was timed"
+    },
+    {
+      "suite": "speed",
+      "name": "resident memory at the bound ctx (MB)",
+      "status": "skip",
+      "value": null,
+      "note": "the runtime is not wired in this part (M3.5 part 2): nothing was timed"
+    },
+    {
+      "suite": "quality",
+      "name": "language extraction floor (2B standard / 4B thorough)",
+      "status": "skip",
+      "value": null,
+      "note": "quality needs inference (M3.5 part 2): run `python3 eval/coding/run.py --model <id>` for the coding gate"
+    },
+    {
+      "suite": "quality",
+      "name": "coding gate (codex proficiency, D270)",
+      "status": "skip",
+      "value": null,
+      "note": "quality needs inference (M3.5 part 2): run `python3 eval/coding/run.py --model <id>` for the coding gate"
+    },
+    {
+      "suite": "combo",
+      "name": "models.language.parse.default",
+      "status": "pass",
+      "value": {
+        "target": "qwen3.5-2b@Q4_K_M",
+        "kind": "local",
+        "served_locally": true,
+        "coverage": "ok"
+      },
+      "note": "resolves to qwen3.5-2b@Q4_K_M (local, coverage ok)"
+    },
+    {
+      "suite": "combo",
+      "name": "models.embedding.embed.text.default",
+      "status": "skip",
+      "value": {
+        "target": "none",
+        "kind": "none",
+        "served_locally": false,
+        "coverage": "off"
+      },
+      "note": "unbound: no target for this cell on this host"
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "skipped": 10,
+    "verdict": "pending"
+  },
+  "note": "weights and inference are not wired in this part (M3.5 part 2): probes that need a token stream are skipped, never estimated",
+  "record": "/Users/mds/.hermes/cache/scratch/t214-state/models/bench/qwen3.5-2b.json"
+}

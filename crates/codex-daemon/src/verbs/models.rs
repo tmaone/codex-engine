@@ -1302,6 +1302,8 @@ pub(crate) fn run_models(cmd: codex_client::cli::ModelsCommand) -> Result<String
             id,
             task,
             transcript,
+            engine,
+            model_file,
             json,
         } => {
             let dir = codex_models::gate::coding_dir().map_err(coded)?;
@@ -1312,7 +1314,23 @@ pub(crate) fn run_models(cmd: codex_client::cli::ModelsCommand) -> Result<String
                     codex_models::gate::task_ids(&tasks).join(", ")
                 ))));
             };
-            let produced = codex_models::gate::run_task(&id, row).map_err(coded)?;
+            let produced = match (engine, model_file) {
+                (Some(binary), Some(model_file)) => {
+                    let spec = codex_models::gate::EngineSpec {
+                        binary,
+                        model_file,
+                        ctx: 8192,
+                        n_predict: 1024,
+                    };
+                    codex_models::gate::run_task_engine(&id, row, &spec).map_err(coded)?
+                }
+                (None, None) => codex_models::gate::run_task(&id, row).map_err(coded)?,
+                _ => {
+                    return Err(coded(ModelError::validation(
+                        "a real-model run needs both --engine <bin> and --model-file <gguf>",
+                    )));
+                }
+            };
             let value = produced.to_value();
             let steps = value["steps"].as_array().map_or(0, Vec::len);
             if let Some(path) = transcript {
