@@ -1,0 +1,30 @@
+{
+  "vec": "eval/embed/results/embeddinggemma-2.vec.npz",
+  "dims_full": 768,
+  "dense_by_dims": {
+    "256": {
+      "recall@1": 0.1338,
+      "recall@5": 0.3669,
+      "recall@10": 0.5267,
+      "recall@50": 0.7886,
+      "mrr": 0.5508,
+      "ndcg@10": 0.4679
+    },
+    "512": {
+      "recall@1": 0.1556,
+      "recall@5": 0.419,
+      "recall@10": 0.5358,
+      "recall@50": 0.7955,
+      "mrr": 0.5825,
+      "ndcg@10": 0.4886
+    },
+    "768": {
+      "recall@1": 0.1502,
+      "recall@5": 0.4169,
+      "recall@10": 0.5499,
+      "recall@50": 0.8019,
+      "mrr": 0.5839,
+      "ndcg@10": 0.4973
+    }
+  }
+}

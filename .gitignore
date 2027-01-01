@@ -43,3 +43,6 @@ data/bg/
 
 # kanban worktree workspaces
 .worktrees/
+
+# T216 embedder evaluation vector sidecars (re-derivable by re-running eval/embed/measure.py)
+eval/embed/results/*.vec.npz

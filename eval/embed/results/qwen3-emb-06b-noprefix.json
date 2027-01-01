@@ -1,0 +1,22 @@
+{
+  "model": "qwen3-emb-06b-noprefix",
+  "query_prefix": "",
+  "metrics": {
+    "dense": {
+      "recall@1": 0.1478,
+      "recall@5": 0.3301,
+      "recall@10": 0.4656,
+      "recall@50": 0.7266,
+      "mrr": 0.563,
+      "ndcg@10": 0.4429
+    },
+    "hybrid_bm25_rrf60": {
+      "recall@1": 0.2828,
+      "recall@5": 0.6696,
+      "recall@10": 0.7569,
+      "recall@50": 0.9003,
+      "mrr": 0.8513,
+      "ndcg@10": 0.7714
+    }
+  }
+}

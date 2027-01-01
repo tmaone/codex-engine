@@ -1,0 +1,29 @@
+{
+  "frozen": "2027-01-01",
+  "order": "ORD-212 (T216) embedder evaluation",
+  "corpus": {
+    "file": "corpus.jsonl",
+    "sha256": "da247478ca6eed94fe67e2b700b63acd7d2f3975bbd9c4be8b6f1bf23dac14eb",
+    "docs": 531,
+    "chars": 1926431,
+    "globs": [
+      "docs/implementation/plans/*.md",
+      "docs/implementation/records/dec/*.md",
+      "tests/*.md",
+      "benches/*.md"
+    ]
+  },
+  "queries": {
+    "file": "queries.jsonl",
+    "sha256": "64751d6df2f276ffcd17d947a4449ec11fdd740c5b4f28b588af5e0f2e68f2da",
+    "count": 212,
+    "subsets": {
+      "code_path": 40,
+      "exact_identifier": 60,
+      "long_document": 30,
+      "multilingual": 16,
+      "title_question": 66
+    }
+  },
+  "grading": "2 = anchor document; 1 = shares identifier/path or >=2 distinctive title words"
+}

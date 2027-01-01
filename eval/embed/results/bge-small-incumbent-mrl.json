@@ -1,0 +1,22 @@
+{
+  "vec": "eval/embed/results/bge-small-incumbent.vec.npz",
+  "dims_full": 384,
+  "dense_by_dims": {
+    "256": {
+      "recall@1": 0.1562,
+      "recall@5": 0.3389,
+      "recall@10": 0.4462,
+      "recall@50": 0.7127,
+      "mrr": 0.5381,
+      "ndcg@10": 0.4265
+    },
+    "384": {
+      "recall@1": 0.1586,
+      "recall@5": 0.3453,
+      "recall@10": 0.4739,
+      "recall@50": 0.7391,
+      "mrr": 0.5565,
+      "ndcg@10": 0.4451
+    }
+  }
+}

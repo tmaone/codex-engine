@@ -1,0 +1,30 @@
+{
+  "vec": "eval/embed/results/jina-v5-nano.vec.npz",
+  "dims_full": 768,
+  "dense_by_dims": {
+    "256": {
+      "recall@1": 0.0701,
+      "recall@5": 0.2082,
+      "recall@10": 0.2558,
+      "recall@50": 0.4106,
+      "mrr": 0.372,
+      "ndcg@10": 0.2548
+    },
+    "512": {
+      "recall@1": 0.0725,
+      "recall@5": 0.211,
+      "recall@10": 0.2688,
+      "recall@50": 0.4214,
+      "mrr": 0.3736,
+      "ndcg@10": 0.2624
+    },
+    "768": {
+      "recall@1": 0.0675,
+      "recall@5": 0.2123,
+      "recall@10": 0.2804,
+      "recall@50": 0.4417,
+      "mrr": 0.3664,
+      "ndcg@10": 0.2637
+    }
+  }
+}

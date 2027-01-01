@@ -1038,3 +1038,19 @@ M5 **closed** (2026-12-30): `tests/M5-EXIT.md`; carried item: zsh/bash adapters 
   8192 (0.01); gate subset T01/T08/T12 zero-step → 0.0875 over 16. Qwen3.5-2B — 180.5/179.2
   tok/s, gate 0.375 FAIL.
 - Docs: `QWEN4-35B-RESULTS.md`, `models/qwen4-35b/NOTES.md`, `tests/QWEN4-35B-EXIT.md`, D0360.
+
+## T216 embedders, thorough (2027-01-01, ORD-212)
+
+- **Frozen set**: `eval/embed/` — 531 docs / 212 queries (6 subsets, graded), `MANIFEST.json`
+  sha256 `da247478…aeb` / `64751d6d…2da`; harness `measure.py` (llama-server embeddings, dense +
+  hybrid BM25 RRF, per subset, latency, cost, MRL + prefix + chunk levers).
+- **Five models measured** (Apple M1, llama.cpp 1.2.0 b13368): dense R@10 / hybrid nDCG@10 —
+  bge-small incumbent .4739/.7708; **Qwen3-Embedding 0.6B .6199/.8141**; EmbeddingGemma 2 270M
+  .5499/.8085; EmbeddingGemma 300M .5127/.8115; Jina v5 nano .2804/.5847 (CC-BY-NC, measure-only).
+- **Ceiling**: dense R@10 .6199 (Qwen3-Embedding 0.6B); hybrid R@10 .8051 (EmbeddingGemma 2),
+  nDCG .8141 (Qwen3). Incumbent below by 14.6 pp dense / 3.9 pp hybrid R@10.
+- **Pick**: Qwen3-Embedding 0.6B (Apache-2.0); fallback EmbeddingGemma 2 270M (Apache-2.0).
+  Licences read from cards: `eval/embed/LICENCES.md` (Harrier-OSS-v1-27B, gte-Qwen3-8B, KaLM 12B
+  = 404 on HF). Carried: ceiling of 5 models only; deterministic queries flatter hybrid; no
+  quantisation/context levers; ONNX-only locals unrunnable here.
+- Docs: `EMBEDDERS-RESULTS.md`, `tests/EMBEDDERS-EXIT.md`, D0361, `benches/M3.5.md` §5.
