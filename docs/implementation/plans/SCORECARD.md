@@ -61,18 +61,18 @@ The per-order status lives in `dispatch/INDEX.md`; the per-milestone acceptance 
 ## 5. Measured numbers
 
 <!-- scorecard:begin -->
-*Refreshed by `python3 tools/docs/scorecard.py` on 2026-12-31 — HEAD `0c6bab0 feat(T193): M3.5 part 2b prep — the transcript runner, the pipeline, the 16-task set` (2026-12-31, tree dirty).*
+*Refreshed by `python3 tools/docs/scorecard.py` on 2027-01-01 — HEAD `83cc062 feat(T194): the FUSE-T mount helper — codex-vfs core, codex-mount-fuse adapter, the live mount` (2027-01-01, tree dirty).*
 
 | measure | value |
 |---|---|
 | specification | v3.14 — consolidated from v3.14, SR-11–SR-16 and the Q triage D317–D325 — the §7.2, §17.3, §24.1 and §24.5 repairs |
 | chapters · section chunks | 37 · 507 |
-| records | 912 (dec 332, nfr 93, q 118, req 353, sr 16) |
-| open records | 97 decisions · ? questions (tracked, mostly forward-looking) |
-| crates | 26 (codex-cli, codex-contract, codex-cron, codex-dev, codex-elevated, codex-formats, codex-fuzz, codex-graph, codex-ground, codex-index, codex-intent, codex-jobs, codex-journal, codex-lang, codex-mcp, codex-models, codex-net, codex-netnode, codex-pkg, codex-proto, codex-redact, codex-secrets, codex-slots, codex-toolchain, codex-tui, codex-write) |
-| Rust lines (crates/) | 195,073 |
-| test functions | 1298 `#[test]`/`#[tokio::test]` attributes, 3 ignored (last verified full run: see the newest RESULTS sign-off) |
-| orders | 102 delivered (RESULT present) · 1 open (179) |
+| records | 913 (dec 333, nfr 93, q 118, req 353, sr 16) |
+| open records | ? decisions · ? questions (tracked, mostly forward-looking) |
+| crates | 28 (codex-cli, codex-contract, codex-cron, codex-dev, codex-elevated, codex-formats, codex-fuzz, codex-graph, codex-ground, codex-index, codex-intent, codex-jobs, codex-journal, codex-lang, codex-mcp, codex-models, codex-mount-fuse, codex-net, codex-netnode, codex-pkg, codex-proto, codex-redact, codex-secrets, codex-slots, codex-toolchain, codex-tui, codex-vfs, codex-write) |
+| Rust lines (crates/) | 197,588 |
+| test functions | 1305 `#[test]`/`#[tokio::test]` attributes, 3 ignored (last verified full run: see the newest RESULTS sign-off) |
+| orders | 104 delivered (RESULT present) · 8 open (179, 192, 193, 194, 195, 196, 197, 198) |
 | carried items | 77 bullets across 20 results docs (the deferred ledger) |
 <!-- scorecard:end -->
 
@@ -156,6 +156,8 @@ practice → close.
 | ORD-187 | convergence F — lease renewal heartbeat, `daemon upgrade --system`, `codex-elevated` install, SOPS interop, Linux Secret Service, audit fsync batching | **done** `7cc8207` |
 | ORD-188 | hardening — fuzz the network parsers, the DRISL float decision, the pty flake | **done** `9bbe4da` |
 | ORD-189 | M3.5 part 2b prep — transcript runner, runner→scorer pipeline, task set ≥16 | **done** `0c6bab0` |
+| ORD-190 | T194 mount — `codex-vfs` core + thin FUSE-T adapter, the live mount on this host | **done** `83cc062` |
+| ORD-191 | T195 mount — `codex-mountd`, RPC, capability model, conformance suite | running |
 | ORD-179 (T145) | M3 evaluation + the three measured gates | **gated** — extraction `cards-full` 3,141 / 3,539 (398 left) + GPU lease free; order written |
 | T146 | M3 exit doc | after T145 |
 | M3.5 part 2 | the coding gate run, characterisation bench, tuner `--measure` | after T145 + models/GPU |

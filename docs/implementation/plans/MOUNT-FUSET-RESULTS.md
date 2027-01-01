@@ -105,3 +105,11 @@ share directory (and its manifest carries it), the reverse is `codex net share p
 ## Live evidence
 
 See `tests/MOUNT-EXIT.md` for the commands and their output.
+
+**Sign-off (2026-12-31).** Verified by the researcher after the watchdog-killed first pass was
+resumed: fmt clean, clippy `-D warnings` clean, `cargo test --workspace --no-fail-fast` **1302
+passed / 0 failed** (1295 + 7 net), no mount left behind (`codex-mounts` in `mount` = 0),
+`tests/MOUNT-EXIT.md` rows 1–4 PASS. Recorded caveat: FUSE-T's NFS backend acknowledges a write
+before the FUSE flush, so a grant-denied write is refused (audited, no phantom file) but the
+syscall can still report success — kept in D0337. Commit `83cc062`. Closed; next is ORD-191
+(`codex-mountd`, the RPC, the conformance suite).
