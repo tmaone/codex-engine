@@ -916,3 +916,22 @@ M5 **closed** (2026-12-30): `tests/M5-EXIT.md`; carried item: zsh/bash adapters 
   macOS-only, `embednfs` 0.4.1 targets the macOS client; `nfs` probe false on Linux, `run()`
   refuses on non-macOS); 9P2000.L not a `codex mount` driver; virtiofs VM-only; bench repeat.
 - Docs: `NFS-DEFAULT-RESULTS.md`, `tests/NFS-DEFAULT-EXIT.md`, D0352, `benches/M9.md` § T207.
+
+## T208 U2 — the `srv` registry (Plan 9 `/srv`) (2027-01-01, ORD-204)
+
+- **The table** (`crates/codex-netnode/src/srv.rs`): `cpu` (placeholder, ORD-207), `models`,
+  `jobs`, `graph`, `recall`, `audit`, `shares` — `{ name, endpoint, idl, grants, status }`, the
+  IDL a Varlink-shaped document (`interface srv.<name>`, types, methods, errors) over the ops
+  that serve the entry.
+- **Views**: the graph domain `srv` (`SrvResolver`; `srv` in `KNOWN_DOMAINS`, 19) →
+  `codex get srv/models`, `codex get srv/models.idl`, `codex tree srv`; the control FS
+  (`codex-vfs` `GraphSource`) `/srv` + `/srv/<name>` files (IDL + status, read-only even
+  `--rw`); RPC `SRV_LIST` / `SRV_DESCRIBE` under `srv.read`; remote `node.<alias>.srv[.<name>]`.
+- **CLI**: `codex srv list [--json]`, `codex srv describe <name> [--json]` (engine verb,
+  `codex-daemon/src/verbs/srv.rs`); help domain `srv`; `codex get srv/models` handed to the
+  engine read path (`ENGINE_ROOTS` += `srv`), the front's `get` also accepts `srv/<name>`.
+- **Touched beyond the order's list**: `crates/codex-graph/src/graph.rs` (`KNOWN_DOMAINS`),
+  `crates/codex-daemon/**` (verb seam + read path), `crates/codex-client/src/graph.rs`.
+- **Carried**: `srv/cpu` placeholder until ORD-207; one capability (`srv.read`) for the
+  registry; remote `srv` resolves the entry record, not the entry's methods.
+- Docs: `SRV-REGISTRY-RESULTS.md`, `tests/SRV-REGISTRY-EXIT.md`, D0353.

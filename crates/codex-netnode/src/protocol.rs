@@ -57,6 +57,9 @@ pub const OPS: &[&str] = &[
     "STREAM",
     "SHARE_GET",
     "SHARE_PUT",
+    // the srv registry (ORD-204 / T208)
+    "SRV_LIST",
+    "SRV_DESCRIBE",
 ];
 
 /// The ops part A serves.
@@ -93,6 +96,8 @@ pub const IMPLEMENTED: &[&str] = &[
     "STREAM",
     "SHARE_GET",
     "SHARE_PUT",
+    "SRV_LIST",
+    "SRV_DESCRIBE",
 ];
 
 /// The error codes in the §17.3 envelope.

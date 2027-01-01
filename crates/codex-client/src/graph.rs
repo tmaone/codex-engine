@@ -26,10 +26,29 @@ pub fn host() -> Graph {
     Graph::host()
 }
 
+/// `srv/<name>` — the control filesystem's spelling of a registry entry (ORD-204) — reads as the
+/// cell path `srv.<name>`; every other argument is unchanged.
+fn normalize_srv_slash(arg: &str) -> String {
+    let Some(rest) = arg.strip_prefix("srv/") else {
+        return arg.to_string();
+    };
+    let (cell, facets) = split_cell_and_facets(rest);
+    let mut out = String::from("srv");
+    for segment in cell.split('/') {
+        out.push('.');
+        out.push_str(segment);
+    }
+    if let Some(facets) = facets {
+        out.push_str(facets);
+    }
+    out
+}
+
 /// `get <cell>[@facet,…] [--json [--pretty]]` (M0-DoR D4; §7.2, §7.4, §17.3; R10).
 ///
 /// Returns the text to print on stdout, or the typed error to render on stderr.
 pub fn get(graph: &Graph, arg: &str, json: bool, pretty: bool) -> Result<String, CodexError> {
+    let arg = &normalize_srv_slash(arg);
     // Resolve the cell part first (§7.10 order: alias -> loc-relative -> unique prefix), then
     // parse the rooted path plus the optional facet list through the normal request parser.
     let (cell_part, facet_part) = split_cell_and_facets(arg);

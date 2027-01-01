@@ -212,6 +212,12 @@ pub enum Command {
         #[command(subcommand)]
         command: ModelsCommand,
     },
+    /// The `srv` registry — the node capability context (Plan 9 `/srv`; ORD-204): each entry
+    /// `{ name, endpoint, idl, grants, status }` with its Varlink-shaped IDL
+    Srv {
+        #[command(subcommand)]
+        command: SrvCommand,
+    },
     /// Change the session location (`ctx.loc`; fs paths also set `ctx.cwd`)
     Cd {
         /// Location: an fs path (`/…`, `~…`, `.`, `..`, an existing dir) or a graph cell path
@@ -1970,6 +1976,25 @@ pub enum DevDbCommand {
         #[arg(long)]
         simulate: bool,
         /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+}
+
+/// `codex srv …` — the `srv` registry (ORD-204 / T208): the node capability context.
+#[derive(Subcommand, Clone, Debug)]
+pub enum SrvCommand {
+    /// List the srv entries: name, status, endpoint and grants
+    List {
+        /// Print the entries as one JSON object
+        #[arg(long)]
+        json: bool,
+    },
+    /// Describe one entry: the status header and the IDL document
+    Describe {
+        /// The entry name (`cpu`, `models`, `jobs`, `graph`, `recall`, `audit`, `shares`)
+        name: String,
+        /// Print the entry record (name, endpoint, idl, grants, status) as JSON
         #[arg(long)]
         json: bool,
     },

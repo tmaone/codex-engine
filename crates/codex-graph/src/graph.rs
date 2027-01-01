@@ -21,7 +21,7 @@ use crate::switches::SwitchStore;
 ///
 /// `Graph::host()` mounts every one of them: `env`, `fs`, `bin`, `shell` with a provider here
 /// and the rest absent (R1: they exist and report `@status = "absent"`, never an error).
-pub const KNOWN_DOMAINS: [&str; 18] = [
+pub const KNOWN_DOMAINS: [&str; 19] = [
     "sys",
     "env",
     "fs",
@@ -40,6 +40,7 @@ pub const KNOWN_DOMAINS: [&str; 18] = [
     "user",
     "session",
     "models",
+    "srv",
 ];
 
 /// The domains `Graph::host()` provides a resolver for (M0 plus the M2.5 `shell`, `comp` and

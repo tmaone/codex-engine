@@ -30,6 +30,7 @@ use crate::protocol::{self, Message};
 use crate::roster::{Event, Log, Op, SignedEvent};
 use crate::script::{self, DispatchResult, Stmt};
 use crate::share::{self, FileEntry, PendingFile};
+use crate::srv;
 use crate::state::{self, NodeMeta};
 
 /// A job record (JOB_START/STATUS/CANCEL).
@@ -1215,7 +1216,9 @@ fn graph_get_value(
             Decision::Allow => String::new(),
         }));
     }
-    let graph = codex_graph::Graph::host();
+    let mut graph = codex_graph::Graph::host();
+    // the srv registry is part of the node's graph view (ORD-204): `srv.models` resolves remotely
+    graph.mount(Box::new(srv::SrvResolver::new()));
     let cell = graph
         .resolve_str(path)
         .map_err(|error| NetError::NotFound(error.to_string()))?;
@@ -1288,6 +1291,7 @@ fn op_capability(op: &str) -> Option<&'static str> {
         "MODEL_INFER" => Some("models.infer"),
         "MODEL_EMBED" => Some("models.embed"),
         "MODEL_RERANK" => Some("models.rerank"),
+        "SRV_LIST" | "SRV_DESCRIBE" => Some(srv::SRV_READ),
         _ => None,
     }
 }
@@ -1919,6 +1923,36 @@ fn dispatch(inner: &mut Inner, principal: &str, message: &Message, now: u64) -> 
                 Ok(reply) => Message::new("VALUE").with("value", Value::from_json(&reply)),
                 Err(NetError::NotFound(message)) => Message::error(protocol::E_NOT_FOUND, &message),
                 Err(error) => Message::error(protocol::E_INVALID, &error.to_string()),
+            }
+        }
+        "SRV_LIST" => {
+            // the srv registry (ORD-204 / T208): the node capability context, `srv.read`
+            let decision = inner.gate(principal, srv::SRV_READ, "SRV_LIST", "", now);
+            if decision != Decision::Allow {
+                return deny(protocol::E_GRANT_DENIED, &decision);
+            }
+            Message::new("VALUE").with(
+                "entries",
+                Value::Array(srv::entries().iter().map(srv::entry_value).collect()),
+            )
+        }
+        "SRV_DESCRIBE" => {
+            let name = message.text("name").unwrap_or("").to_string();
+            let decision = inner.gate(principal, srv::SRV_READ, "SRV_DESCRIBE", &name, now);
+            if decision != Decision::Allow {
+                return deny(protocol::E_GRANT_DENIED, &decision);
+            }
+            match srv::find(&name) {
+                Some(entry) => Message::new("VALUE")
+                    .with_text("name", entry.name)
+                    .with("entry", srv::entry_value(entry)),
+                None => Message::error(
+                    protocol::E_NOT_FOUND,
+                    &format!(
+                        "no srv entry `{name}` (entries: {})",
+                        srv::names().join(", ")
+                    ),
+                ),
             }
         }
         other => Message::error(

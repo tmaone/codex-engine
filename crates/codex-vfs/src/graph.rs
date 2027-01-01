@@ -152,7 +152,10 @@ impl GraphSource {
     }
 
     /// Open the graph source over an injected graph (hermetic tests).
-    pub fn with_graph(graph: Graph, options: GraphOptions) -> Self {
+    pub fn with_graph(mut graph: Graph, options: GraphOptions) -> Self {
+        // the srv registry (ORD-204 / T208): `srv/<name>` is the IDL + status file, `srv` the
+        // entry listing; the resolver is mounted so the domain also resolves as cells
+        graph.mount(Box::new(codex_netnode::srv::SrvResolver::new()));
         Self {
             graph: Mutex::new(graph),
             domain: options.domain,
@@ -296,6 +299,24 @@ impl GraphSource {
         self.domain.as_deref() == Some("config") && names.len() == 1
     }
 
+    /// `srv` at the volume root (the registry directory; ORD-204).
+    fn srv_root(&self, names: &[String]) -> bool {
+        self.domain.is_none() && names.len() == 1 && names[0] == "srv"
+    }
+
+    /// `srv/<name>`: the IDL + status file of one registry entry (ORD-204).
+    fn srv_entry(&self, names: &[String]) -> Option<&'static codex_netnode::srv::SrvEntry> {
+        if self.domain.is_some() || names.len() != 2 || names[0] != "srv" {
+            return None;
+        }
+        codex_netnode::srv::find(&names[1])
+    }
+
+    /// The bytes of the `srv/<name>` file: the status header and the IDL document.
+    fn srv_bytes(entry: &codex_netnode::srv::SrvEntry) -> Vec<u8> {
+        codex_netnode::srv::describe_text(entry).into_bytes()
+    }
+
     /// Render one facet file of a cell.
     fn facet_bytes(cell: &Cell, facet: &str) -> Result<Vec<u8>, VfsError> {
         let text = match facet {
@@ -388,6 +409,12 @@ impl Volume for GraphSource {
                 if names.is_empty() {
                     return Ok(Attr::dir(0));
                 }
+                if self.srv_root(&names) {
+                    return Ok(Attr::dir(0));
+                }
+                if let Some(entry) = self.srv_entry(&names) {
+                    return Ok(Attr::file(Self::srv_bytes(entry).len() as u64, 0));
+                }
                 match self.cell_at(&names)? {
                     Some(cell) if is_container(&cell.value) => Ok(Attr::dir(0)),
                     // the `config` domain's file segment is a directory the graph does not
@@ -403,6 +430,20 @@ impl Volume for GraphSource {
     fn readdir(&self, path: &str) -> Result<Vec<DirEntry>, VfsError> {
         let (names, facet) = self.split(path)?;
         if facet.is_some() {
+            return Err(VfsError::NotDir);
+        }
+        if self.srv_root(&names) {
+            let mut entries: Vec<DirEntry> = codex_netnode::srv::entries()
+                .iter()
+                .map(|entry| DirEntry {
+                    name: entry.name.to_string(),
+                    kind: Kind::File,
+                })
+                .collect();
+            entries.sort_by(|a, b| a.name.cmp(&b.name));
+            return Ok(entries);
+        }
+        if self.srv_entry(&names).is_some() {
             return Err(VfsError::NotDir);
         }
         if names.is_empty() && self.domain.is_none() {
@@ -470,6 +511,14 @@ impl Volume for GraphSource {
             let end = (start + size as usize).min(buffer.len());
             return Ok(buffer[start..end].to_vec());
         }
+        if facet.is_none()
+            && let Some(entry) = self.srv_entry(&names)
+        {
+            let bytes = Self::srv_bytes(entry);
+            let start = offset.min(bytes.len() as u64) as usize;
+            let end = (start + size as usize).min(bytes.len());
+            return Ok(bytes[start..end].to_vec());
+        }
         let Some(facet) = facet else {
             if names.is_empty() {
                 return Err(VfsError::IsDir);
@@ -495,7 +544,7 @@ impl Volume for GraphSource {
     fn write(&self, path: &str, offset: u64, data: &[u8]) -> Result<u32, VfsError> {
         let key = normalise(path)?;
         let (names, facet) = self.split(path)?;
-        if self.read_only {
+        if self.read_only || names.first().map(String::as_str) == Some("srv") {
             return Err(VfsError::ReadOnly);
         }
         if facet.as_deref() != Some("value") {
@@ -551,7 +600,7 @@ impl Volume for GraphSource {
     fn create(&self, path: &str, _mode: u32) -> Result<(), VfsError> {
         let key = normalise(path)?;
         let (names, facet) = self.split(path)?;
-        if self.read_only {
+        if self.read_only || names.first().map(String::as_str) == Some("srv") {
             return Err(VfsError::ReadOnly);
         }
         if facet.as_deref() != Some("value") {
@@ -585,8 +634,11 @@ impl Volume for GraphSource {
 
     fn truncate(&self, path: &str, size: u64) -> Result<(), VfsError> {
         let key = normalise(path)?;
-        let (_, facet) = self.split(path)?;
-        if self.read_only || facet.as_deref() != Some("value") {
+        let (names, facet) = self.split(path)?;
+        if self.read_only
+            || facet.as_deref() != Some("value")
+            || names.first().map(String::as_str) == Some("srv")
+        {
             return Err(VfsError::ReadOnly);
         }
         let mut buffers = self.buffers();

@@ -8,11 +8,11 @@ use std::process::ExitCode;
 use codex_client::exit::finish;
 
 /// The roots the engine resolves (the resolvers the front does not mount).
-pub const ENGINE_ROOTS: [&str; 2] = ["node", "jobs"];
+pub const ENGINE_ROOTS: [&str; 3] = ["node", "jobs", "srv"];
 
 /// Whether a cell address (`node.a.caps@type`, `jobs.list`, …) targets an engine-rooted domain.
 pub fn engine_rooted(cell: &str) -> bool {
-    let root = cell.split(['@', '.', '[']).next().unwrap_or(cell);
+    let root = cell.split(['@', '.', '[', '/']).next().unwrap_or(cell);
     ENGINE_ROOTS.contains(&root)
 }
 
@@ -24,6 +24,7 @@ fn engine_graph() -> codex_graph::Graph {
     graph.mount(Box::new(codex_graph::NodeResolver::new(Box::new(
         codex_netnode::RemoteBackend::from_env(),
     ))));
+    graph.mount(Box::new(codex_netnode::srv::SrvResolver::new()));
     graph
 }
 

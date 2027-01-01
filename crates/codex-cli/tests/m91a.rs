@@ -378,3 +378,93 @@ fn a_remote_node_serves_its_host_graph_under_a_grant_and_denies_an_ungranted_dom
     let _ = daemon.kill();
     let _ = daemon.wait();
 }
+
+#[test]
+fn a_remote_node_serves_its_srv_registry_under_a_grant() {
+    // T208 (ORD-204): `node.<alias>.srv.<name>` resolves the peer's srv entry (SRV_DESCRIBE) and
+    // `node.<alias>.srv` its registry (SRV_LIST), both under the `srv.read` grant, default deny.
+    let dir = tempfile::tempdir().expect("tempdir");
+    let root = std::fs::canonicalize(dir.path()).expect("canonical");
+    let alice = Node::new(&root, "alice");
+    let bob = Node::new(&root, "bob");
+    alice.json(&["net", "init", "home", "--node", "alice", "--json"]);
+    let mut daemon = alice.spawn_daemon(&alice.port_file());
+    let addr_a = wait_port(&alice.port_file());
+    let code_a = alice.json(&["net", "invite", "--roles", "member", "--json"]);
+    let code_a = code_a["code"].as_str().expect("code").to_string();
+    let joined = bob.json(&[
+        "net", "join", &code_a, "--peer", &addr_a, "--alias", "a", "--name", "bob", "--json",
+    ]);
+    let bob_id = joined["node"].as_str().expect("bob id").to_string();
+
+    // no srv.read grant: the srv domain is denied (default deny)
+    alice.json(&[
+        "net",
+        "grant",
+        &bob_id,
+        "--capability",
+        "config.read",
+        "--json",
+    ]);
+    let denied = bob.run(&["graph", "get", "node.a.srv.models", "--json"]);
+    let denied_text = format!(
+        "{}{}",
+        String::from_utf8_lossy(&denied.stdout),
+        String::from_utf8_lossy(&denied.stderr)
+    );
+    assert!(
+        !denied.status.success(),
+        "ungranted srv.read must be denied: {denied_text}"
+    );
+    assert!(
+        denied_text.contains("E_GRANT_DENIED") || denied_text.contains("denied"),
+        "{denied_text}"
+    );
+
+    // grant srv.read: node.<alias>.srv.<name> resolves the entry, node.<alias>.srv the registry
+    alice.json(&[
+        "net",
+        "grant",
+        &bob_id,
+        "--capability",
+        "srv.read",
+        "--json",
+    ]);
+    let entry = bob.json(&["graph", "get", "node.a.srv.models", "--json"]);
+    let entry_text = entry.to_string();
+    assert!(
+        entry_text.contains("interface srv.models"),
+        "alice's srv/models entry arrives with its IDL: {entry}"
+    );
+    assert!(entry_text.contains("local:codexd/models"), "{entry}");
+    let listed = bob.json(&["graph", "get", "node.a.srv", "--json"]);
+    let names: Vec<String> = listed["value"]
+        .as_array()
+        .expect("entries")
+        .iter()
+        .filter_map(|entry| entry["name"].as_str().map(str::to_string))
+        .collect();
+    assert_eq!(
+        names,
+        [
+            "cpu", "models", "jobs", "graph", "recall", "audit", "shares"
+        ]
+    );
+
+    // an unknown entry is the remote's E_NOT_FOUND
+    let missing = bob.run(&["graph", "get", "node.a.srv.nope", "--json"]);
+    let missing_text = format!(
+        "{}{}",
+        String::from_utf8_lossy(&missing.stdout),
+        String::from_utf8_lossy(&missing.stderr)
+    );
+    assert!(!missing.status.success(), "{missing_text}");
+    assert!(missing_text.contains("E_NOT_FOUND"), "{missing_text}");
+
+    // the outbound audit recorded the srv.read reads
+    let audit = std::fs::read_to_string(bob.state.join("net/audit.jsonl")).unwrap_or_default();
+    assert!(audit.contains("srv.read"), "audit: {audit}");
+
+    let _ = daemon.kill();
+    let _ = daemon.wait();
+}

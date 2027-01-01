@@ -190,6 +190,18 @@ impl NodeClient {
         ))
     }
 
+    /// `SRV_LIST` — the peer's `srv` registry (`srv.read`, ORD-204).
+    pub fn srv_list(&mut self) -> Result<Reply> {
+        Ok(Self::reply(&self.call(&Message::new("SRV_LIST"))?))
+    }
+
+    /// `SRV_DESCRIBE` — one entry of the peer's `srv` registry (`srv.read`, ORD-204).
+    pub fn srv_describe(&mut self, name: &str) -> Result<Reply> {
+        Ok(Self::reply(&self.call(
+            &Message::new("SRV_DESCRIBE").with_text("name", name),
+        )?))
+    }
+
     /// `STAT` a path.
     pub fn stat(&mut self, path: &str) -> Result<Reply> {
         Ok(Self::reply(

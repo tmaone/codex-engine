@@ -405,6 +405,87 @@ impl codex_graph::node::NodeBackend for RemoteBackend {
                     }
                 }
             }
+            "srv" => {
+                // `node.<alias>.srv` (SRV_LIST) and `node.<alias>.srv.<name>` (SRV_DESCRIBE): the
+                // peer's srv registry under the `srv.read` grant, default deny (ORD-204 / T208).
+                if rest.len() > 2 {
+                    return Err(coded(
+                        ErrorCode::Validation,
+                        "node.<alias>.srv takes one entry name",
+                    ));
+                }
+                let name = rest.get(1).cloned();
+                let subject = name.clone().unwrap_or_default();
+                let op = if name.is_some() {
+                    "SRV_DESCRIBE"
+                } else {
+                    "SRV_LIST"
+                };
+                let peering =
+                    self.federation_ask(alias, &client, crate::srv::SRV_READ, op, &subject)?;
+                let reply = match &name {
+                    Some(name) => client.srv_describe(name),
+                    None => client.srv_list(),
+                }
+                .map_err(|error| {
+                    coded(
+                        ErrorCode::Unavailable,
+                        format!("node `{}`: {error}", alias.alias),
+                    )
+                })?;
+                let path = if subject.is_empty() {
+                    format!("node.{alias_name}.srv")
+                } else {
+                    format!("node.{alias_name}.srv.{subject}")
+                };
+                match reply {
+                    Reply::Value(message) => {
+                        self.audit_out_p(
+                            alias,
+                            op,
+                            crate::srv::SRV_READ,
+                            &subject,
+                            &Decision::Allow,
+                            &peering,
+                        );
+                        let (value, type_label, desc) = match &name {
+                            Some(name) => (
+                                message
+                                    .get("entry")
+                                    .map(Value::to_json)
+                                    .unwrap_or(json!(null)),
+                                "Srv[entry]".to_string(),
+                                format!("srv/{name} of `{}`", alias.alias),
+                            ),
+                            None => (
+                                message
+                                    .get("entries")
+                                    .map(Value::to_json)
+                                    .unwrap_or(json!([])),
+                                "List[Srv[entry]]".to_string(),
+                                format!("the srv registry of `{}`", alias.alias),
+                            ),
+                        };
+                        Ok(NodeAnswer {
+                            value: DataValue::from_json(value).unwrap_or(DataValue::Null),
+                            type_label,
+                            desc,
+                            source: format!("node:{}", alias.addr),
+                        })
+                    }
+                    Reply::Error { code, message } => {
+                        self.audit_out_p(
+                            alias,
+                            op,
+                            crate::srv::SRV_READ,
+                            &subject,
+                            &Decision::Deny(message.clone()),
+                            &peering,
+                        );
+                        Err(reply_error(&path, &code, &message))
+                    }
+                }
+            }
             "config" => {
                 if rest.len() == 1 {
                     let peering = self.federation_ask(alias, &client, "config.read", "TREE", "")?;

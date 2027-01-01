@@ -32,6 +32,7 @@ pub mod roster;
 pub mod script;
 pub mod server;
 pub mod share;
+pub mod srv;
 pub mod state;
 pub mod transport;
 
@@ -49,6 +50,7 @@ pub use roster::{Event, Log, Member, Op, RosterState, SignedEvent};
 pub use script::{DispatchResult, Stmt};
 pub use server::{now, serve, serve_iroh, serve_libp2p};
 pub use share::{FileEntry, Share};
+pub use srv::{SrvEntry, SrvResolver};
 pub use state::{Alias, NodeMeta};
 pub use transport::{
     Connection, Listener, LoopbackListener, LoopbackTransport, Transport, check_loopback,

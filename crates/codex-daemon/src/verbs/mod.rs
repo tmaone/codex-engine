@@ -20,6 +20,7 @@ mod models_config;
 pub(crate) mod mount;
 pub(crate) mod net;
 pub(crate) mod recall;
+pub(crate) mod srv;
 
 use std::process::ExitCode;
 
@@ -28,9 +29,9 @@ use codex_client::cli::{AgentsCommand, Cli, Command, HomeCommand, IndexCommand, 
 use codex_client::exit::finish;
 
 /// The top-level verbs the engine owns (the front hands these off).
-pub const VERBS: [&str; 16] = [
+pub const VERBS: [&str; 17] = [
     "net", "models", "index", "switches", "embed", "recall", "job", "seed", "cron", "mount",
-    "unmount", "dispatch", "mcp", "audit", "agents", "home",
+    "unmount", "dispatch", "mcp", "audit", "agents", "home", "srv",
 ];
 
 /// Whether `verb` is an engine verb (`codexd <verb>`).
@@ -98,6 +99,7 @@ pub fn dispatch(args: &[String]) -> ExitCode {
             SwitchesCommand::List { json } => index::run_switches_list(json),
         }),
         Command::Embed { texts, json, tiny } => finish(embed::run(&texts, json, tiny)),
+        Command::Srv { command } => finish(srv::run(command)),
         Command::Recall {
             query,
             json,

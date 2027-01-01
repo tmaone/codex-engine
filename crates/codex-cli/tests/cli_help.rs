@@ -61,6 +61,8 @@ DOMAINS                                 what the system knows and does
   models     list enlist unlist bind unbind status tune why bench serve paths relocate verify
              prune fetch
              the model domain: roster, enlistment, bindings, tuner, serving, the models root
+  srv        list describe
+             the node capability context: one srv entry per service, with its IDL
 
 CONFIGURATION                           set here, or in the config / the environment
   CODEX_PATH        <dirs>              the script search path (`:`-separated)
