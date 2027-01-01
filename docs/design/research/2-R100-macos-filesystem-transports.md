@@ -310,6 +310,13 @@ recommended for §37.7.
   a file round-trips, unmount on process exit, the address layer unchanged; the driver probe
   reports `fuse-t`; `E_MOUNT_NO_DRIVER` no longer hit on this host.
 - Keep the spec's preference order (`fskit → fuse-t`) and the plan unchanged.
+- **Landed (T194 / ORD-190):** `crates/codex-vfs` (the `Volume` core + `ShareSource` over the
+  netnode share through the gate and audit) and `crates/codex-mount-fuse` (the thin libfuse-t
+  adapter; a stub printing `E_MOUNT_NO_DRIVER` where FUSE-T is absent); `codex mount` mounts a
+  peer's share live on this host, `codex mount status` reports the driver `fuse-t`, and the live
+  round trip is `crates/codex-cli/tests/mount_live.rs` — account
+  `docs/implementation/plans/MOUNT-FUSET-RESULTS.md`, evidence `tests/MOUNT-EXIT.md`, record
+  D337. The daemon, the conformance suite and the other sources are ORD-191/192.
 
 **Phase 2 — half an order, cheap measurement: `fuser` with macFUSE 5.5 FSKit and `macos-nfs`.**
 
@@ -460,4 +467,63 @@ mounts a remote share.
 | ORD-191 | T195 | `codex-mountd` + local RPC (the daemon owns the volume set), the capability model + the conformance suite, `home` and `share` sources; the FUSE helper becomes a thin RPC client | — |
 | ORD-192 | T196 | the read-only sources (`graph`, `sessions`, `seed`, `models`, `claims`) + `MountSpec` in config/graph + the control-FS write path (`graph` volume, writes → `codex set`) | — |
 | ORD-193 | T197 | the **FSKit module** (`codex-mount-fskit`): Swift appex + RPC to the daemon, `FSShortName codex`, `FSGenericURLResource` scheme `codex`; signing + notarization in the release workflow | paid Apple Developer Program account |
+
+---
+
+## 14. Addendum (owner direction, 2026-12-31) — the Plan 9 alignment, and the transports without an Apple account
+
+The owner's steer: **no Apple Developer subscription for now** (the attachment is not wanted), so
+the FSKit module of our own is **parked**; **FUSE-T may act as a proxy that reaches FSKit** (its
+`-o backend=fskit` module — enabled on the host); **macFUSE is enabled** on the host for further
+experiments; Linux is assumed to work more or less effortlessly. The aim: **rock solid**, and
+conceptually aligned with **Plan 9 / 9front** — networked system resources transparently available
+as if local, the machine boundary blurred; two queryable daemons alone are not that.
+
+### 14.1 What the Plan 9 lineage means here (from 2-R96 §1 — what generalises, what not to copy)
+
+| Plan 9 idea | Codex reading | Status |
+|---|---|---|
+| **One protocol for every resource** (9P), FS code in user-space servers, none in the kernel | the wire protocol is §37.2's (DRISL); everything is a *cell* / a *file view* of the same namespace; the mount is a **local projection** of it | holds in design; the mount projection is what ORD-190–192 build |
+| **Per-process namespaces; mount = bind** | one mount per view (alias / prefix / grant); `codex mount --prefix` is `bind`; a future `--union` is `bind -a` | `--prefix` exists in the plan; union later |
+| **Everything is a file** (devices, `/net`, `/proc`) | the **graph control filesystem** (ORD-192): a write to a value file is `codex set` through the gate and audit | planned (ORD-192) |
+| **`/srv` — a file descriptor as the service handle** | `codex mountd`: one stable local socket per volume (`codex mount status` shows it); another process attaches without re-dialling | planned (ORD-191) |
+| **`dial` — the network is a namespace too** | `node.<alias>.*` is the dial string; the address layer is the `/net` | built (M9) |
+| **Limits not to copy** (2-R96 §1): plaintext, trusted-LAN, chatty protocol, no caching, no multi-writer | encrypted transport, explicit grants, block lists, audit | built (M9) |
+
+The two daemons (node daemon + mount daemon) are the plumbing; **what closes the gap to the
+philosophy is the path-level view**: unmodified tools (`cat`, `rg`, `git`, an editor) reading and
+writing codex resources as files — the mount. The address layer stays the authority; the mount
+never becomes the only path.
+
+### 14.2 9P as an *adapter*, not the core
+
+The lineage becomes real if we export the same `Volume` over **9P2000.L** from `codex-mountd` (a
+new adapter beside FUSE, same core): Linux's kernel `v9fs` mounts it **without FUSE at all**
+(`mount -t 9p`), which is the "Linux just works" path; macOS reaches it through `9pfuse`
+(plan9port — needs FUSE anyway) or our FUSE adapter. The wire stays DRISL; 9P is an export format,
+consistent with §37.7 ("9P interop optional"). It also gives the cleanest "one protocol, many
+servers" story of the lineage.
+
+### 14.3 macOS adapters available without the paid account (to be measured, not assumed)
+
+| adapter | what it reaches | licence | note |
+|---|---|---|---|
+| FUSE-T `backend=nfs` (today's ORD-190) | FUSE-T's libfuse → local NFSv4 → `mount_nfs` | FUSE-T: free non-commercial; **not bundled** by us — the user installs it | the working default now |
+| FUSE-T `backend=fskit` | FUSE-T's libfuse → **their FSKit module** (enabled) | same | the "FSKit proxy" the owner named; measure against nfs |
+| `fuser` 0.21 + macFUSE 5.5 FSKit backend | `fuser::Filesystem` → macFUSE `MFMount` → FSKit | **MIT + BSD** — no licence question | macFUSE now enabled; pure Rust, one crate; a candidate default for distribution |
+| `fuser` `experimental-macos-nfs` | in-process NFSv4.1 → `mount_nfs` | MIT | no third party at all; no xattrs |
+
+Because ORD-190 put the semantics in `codex-vfs` and kept the adapter thin, these are **adapters
++ a measurement**, not rewrites. `codex mount status` reports which adapter this host provides.
+
+### 14.4 Roadmap update (supersedes §13.5)
+
+| order | T | what | needs |
+|---|---|---|---|
+| ORD-190 | T194 | `codex-vfs` core + the thin FUSE-T adapter; live mount | in flight |
+| ORD-191 | T195 | `codex-mountd` + local RPC, capability model, conformance suite, `home` source | — |
+| ORD-192 | T196 | the sources: `graph` (control FS), `sessions`, `seed`, `models`, `claims`; `MountSpec` | — |
+| **ORD-193** | T197 | **the adapter bake-off**: measure FUSE-T nfs, FUSE-T fskit, `fuser`+macFUSE FSKit, `fuser` macos-nfs on this host; pick the default by presence; record numbers + licence notes in `benches/M9.md` | macFUSE + FUSE-T enabled (yes) |
+| **ORD-194** | T198 | **the 9P2000.L export adapter** of the same core (Linux `v9fs`, no FUSE) | after ORD-191 |
+| ~~ORD-193 (old)~~ | — | **parked**: the FSKit module of our own — needs the paid account; re-open if it is ever taken | — |
 

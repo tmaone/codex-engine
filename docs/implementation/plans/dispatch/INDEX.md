@@ -327,6 +327,8 @@ gated on the extraction and is dispatched when it completes.
 | 17 | [ORD-190](ORD-190-T194-mount-fuset-helper.md) | T194 — the FUSE-T mount helper (`codex-mount-fuse`), the live mount on this host, `home attach` mounted; Phase 1 of 2-R100 | M9.1 | **queued** |
 | 18 | [ORD-191](ORD-191-T195-mountd-rpc-conformance.md) | T195 — `codex-mountd` (the mount daemon + local RPC), the capability model, the conformance suite, the `home` source; the FUSE helper becomes a thin RPC client | M9.1 | **queued** |
 | 19 | [ORD-192](ORD-192-T196-mount-sources-graph-control-fs.md) | T196 — the mountable sources: `graph` (the control filesystem, writes through `codex set`), `sessions`, `seed`, `models`, `claims`; `MountSpec` in the graph | M9.1 | **queued** |
+| 20 | [ORD-193](ORD-193-T197-macos-adapter-bakeoff.md) | T197 — the macOS adapter bake-off: FUSE-T (nfs, fskit), `fuser` + macFUSE FSKit, `fuser` macos-nfs — measured, default by presence | M9.1 | **queued** |
+| 21 | [ORD-194](ORD-194-T198-mount-9p-adapter.md) | T198 — the 9P2000.L export adapter (Linux `v9fs`, no FUSE) — the Plan 9 lineage as an adapter of the same core | M9.1 | **queued** |
 
 **Block closed (2026-12-31).** ORD-173…ORD-178 all verified. **After this block** (gated): M3 T145
 (evaluation + gates — needs the finished card descriptions and a GPU-free host) and T146 (M3
