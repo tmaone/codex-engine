@@ -1,0 +1,28 @@
+[package]
+name = "codex-mount-fuser"
+description = "codex-mount-fuser — the pure-Rust adapter: fuser 0.21 over the same codex-vfs Volume (macFUSE 5.5 FSKit backend, and the experimental macos-nfs backend with no macFUSE) — (2-R100 §14; ORD-193 T197)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+keywords.workspace = true
+categories.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "codex-mount-fuser"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+codex-vfs = { version = "0.1.0-rc.1", path = "../codex-vfs" }
+fuser = { version = "0.21" }
+serde_json = "1"
+
+[features]
+nfs = ["fuser/experimental-macos-nfs"]

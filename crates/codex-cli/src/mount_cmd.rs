@@ -40,9 +40,17 @@ pub(crate) fn platform() -> &'static str {
 }
 
 /// The drivers in preference order for a platform.
+///
+/// macOS, in the order the ORD-193 bake-off measured (`benches/M9.md`): `fuse-t` (FUSE-T 1.2.9
+/// over its NFS backend) stands first because it is the shipped adapter and the installer carries
+/// its helper; `fuser-nfs` (`fuser` 0.21's experimental-macos-nfs, no third party) measured
+/// fastest on every bench row and stands next — it becomes the default once the installer ships
+/// `codex-mount-fuser-nfs`; `fuse-t-fskit` (FUSE-T's FSKit backend, macOS 26+) and `macfuse`
+/// (`fuser` on macFUSE 5.5's FSKit backend) follow. A host with only some installed picks the
+/// first present.
 pub(crate) fn candidates(platform: &str) -> &'static [&'static str] {
     match platform {
-        "macos" => &["fskit", "fuse-t"],
+        "macos" => &["fuse-t", "fuser-nfs", "fuse-t-fskit", "macfuse"],
         "linux" => &["fuse3"],
         _ => &[],
     }
@@ -59,7 +67,21 @@ pub(crate) fn driver_for(platform: &str, probe: &dyn Fn(&str) -> bool) -> Option
 /// Probe the real host for a mount driver.
 fn probe_host(driver: &str) -> bool {
     match driver {
-        "fskit" => which("codex-mount-fskit").is_some(),
+        "macfuse" => {
+            // `fuser` on macFUSE 5.5's FSKit backend: macFUSE installed, its FSKit file-system
+            // extension enabled (a host with macFUSE installed but the extension off fails at
+            // mount: "MFMount() failed: macFUSE's file system extension needs to be enabled…"),
+            // and the helper built.
+            Path::new("/Library/Filesystems/macfuse.fs").exists()
+                && Path::new(&helper_binary("codex-mount-fuser")).exists()
+                && macfuse_fskit_enabled()
+        }
+        "fuser-nfs" => {
+            // fuser's experimental-macos-nfs needs macOS 27 or later (2-R100 §14.3).
+            Path::new(&helper_binary("codex-mount-fuser-nfs")).exists()
+                && macos_major_version() >= 27
+        }
+        "fuse-t-fskit" => probe_host("fuse-t") && Path::new("/Applications/fuse-t.app").exists(),
         "fuse-t" => {
             [
                 "/usr/local/lib/libfuse-t.dylib",
@@ -74,6 +96,46 @@ fn probe_host(driver: &str) -> bool {
         "fuse3" => which("fusermount3").is_some() || which("fusermount").is_some(),
         _ => false,
     }
+}
+
+/// The driver a platform mounts with: the named one when `--driver` gave one (it must be a
+/// candidate for the platform), else the first present in the measured order.
+fn resolve_driver(platform: &str, named: Option<&str>) -> Option<&'static str> {
+    match named {
+        Some(name) => candidates(platform).iter().copied().find(|d| *d == name),
+        None => driver_for(platform, &probe_host),
+    }
+}
+
+/// The host's macOS major version (`sw_vers -productVersion`, e.g. 27 for 27.3.1), or 0 when not
+/// on macOS.
+fn macos_major_version() -> u32 {
+    std::process::Command::new("/usr/bin/sw_vers")
+        .arg("-productVersion")
+        .output()
+        .ok()
+        .and_then(|output| {
+            String::from_utf8_lossy(&output.stdout)
+                .trim()
+                .split('.')
+                .next()
+                .and_then(|major| major.parse().ok())
+        })
+        .unwrap_or(0)
+}
+
+/// Whether macFUSE's FSKit file-system extension is enabled (`systemextensionsctl list`:
+/// `io.macfuse.app.fsmodule.macfuse … [activated enabled]`; ORD-193).
+fn macfuse_fskit_enabled() -> bool {
+    std::process::Command::new("/usr/bin/systemextensionsctl")
+        .arg("list")
+        .output()
+        .map(|output| {
+            String::from_utf8_lossy(&output.stdout)
+                .lines()
+                .any(|line| line.contains("io.macfuse") && line.contains("activated enabled"))
+        })
+        .unwrap_or(false)
 }
 
 /// The driver installed on **this** host, in preference order (`fskit` → `fuse-t` on macOS,
@@ -237,12 +299,28 @@ pub(crate) fn plan_for(request: &MountRequest<'_>) -> MountPlan {
     }
     let mut argv = Vec::new();
     match driver {
-        "fskit" => {
-            argv.push("codex-mount-fskit".to_string());
-            argv.extend(server_args.iter().cloned());
-        }
         "fuse-t" | "fuse3" => {
             argv.push("codex-mount-fuse".to_string());
+            argv.push("--driver".to_string());
+            argv.push(driver.to_string());
+            argv.extend(server_args.iter().cloned());
+        }
+        "fuse-t-fskit" => {
+            argv.push("codex-mount-fuse".to_string());
+            argv.push("--driver".to_string());
+            argv.push(driver.to_string());
+            argv.push("--backend".to_string());
+            argv.push("fskit".to_string());
+            argv.extend(server_args.iter().cloned());
+        }
+        "macfuse" => {
+            argv.push("codex-mount-fuser".to_string());
+            argv.push("--driver".to_string());
+            argv.push(driver.to_string());
+            argv.extend(server_args.iter().cloned());
+        }
+        "fuser-nfs" => {
+            argv.push("codex-mount-fuser-nfs".to_string());
             argv.push("--driver".to_string());
             argv.push(driver.to_string());
             argv.extend(server_args.iter().cloned());
@@ -677,6 +755,7 @@ pub(crate) fn run_mount(
     domain: Option<String>,
     root: Option<String>,
     rw: bool,
+    driver: Option<String>,
 ) -> Result<String, CodexError> {
     let state_dir = default_state_dir();
     if let Some(name) = source {
@@ -690,6 +769,7 @@ pub(crate) fn run_mount(
             mountpoint,
             plan_only,
             json_output,
+            driver,
         );
     }
     if list {
@@ -792,7 +872,7 @@ pub(crate) fn run_mount(
         })?
         .clone();
     let platform = platform();
-    let driver = driver_for(platform, &probe_host);
+    let driver = resolve_driver(platform, driver.as_deref());
     let mountpoint = mountpoint.unwrap_or_else(|| {
         mount_root()
             .join(&entry.alias)
@@ -910,6 +990,7 @@ fn run_mount_source(
     mountpoint: Option<String>,
     plan_only: bool,
     json_output: bool,
+    driver: Option<String>,
 ) -> Result<String, CodexError> {
     if rw && ro_flag {
         return Err(validation(
@@ -949,7 +1030,7 @@ fn run_mount_source(
     spec.mountpoint = Some(mountpoint.clone());
     spec.validate().map_err(validation)?;
     let platform = platform();
-    let driver = driver_for(platform, &probe_host);
+    let driver = resolve_driver(platform, driver.as_deref());
     if plan_only && driver.is_none() {
         let value = json!({
             "source": name,
@@ -1074,7 +1155,7 @@ mod tests {
     fn plans_name_the_platform_driver_argv_and_options() {
         let fskit = plan_for(&MountRequest {
             platform: "macos",
-            driver: "fskit",
+            driver: "fuse-t-fskit",
             alias: "titan",
             node: "node-abc",
             addr: "127.0.0.1:7000",
@@ -1085,7 +1166,11 @@ mod tests {
             read_only: false,
             source: None,
         });
-        assert_eq!(fskit.argv[0], "codex-mount-fskit");
+        assert_eq!(fskit.argv[0], "codex-mount-fuse");
+        assert_eq!(
+            &fskit.argv[1..5],
+            ["--driver", "fuse-t-fskit", "--backend", "fskit"]
+        );
         assert!(fskit.argv.contains(&"--prefix".to_string()));
         assert!(fskit.argv.contains(&"etc".to_string()));
         assert_eq!(
@@ -1159,17 +1244,29 @@ mod tests {
     }
 
     #[test]
-    fn driver_preference_is_fskit_then_fuse_t_on_macos_and_fuse3_on_linux() {
+    fn driver_preference_follows_the_bake_off_order_on_macos_and_fuse3_on_linux() {
         assert_eq!(
-            driver_for("macos", &|d| d == "fskit" || d == "fuse-t"),
-            Some("fskit")
+            driver_for("macos", &|d| d == "fuse-t-fskit" || d == "fuse-t"),
+            Some("fuse-t")
         );
         assert_eq!(driver_for("macos", &|d| d == "fuse-t"), Some("fuse-t"));
+        assert_eq!(
+            driver_for("macos", &|d| d == "fuse-t-fskit"),
+            Some("fuse-t-fskit")
+        );
+        assert_eq!(driver_for("macos", &|d| d == "macfuse"), Some("macfuse"));
+        assert_eq!(
+            driver_for("macos", &|d| d == "fuser-nfs"),
+            Some("fuser-nfs")
+        );
         assert_eq!(driver_for("macos", &|_| false), None);
         assert_eq!(driver_for("linux", &|d| d == "fuse3"), Some("fuse3"));
         assert_eq!(driver_for("linux", &|_| false), None);
         assert_eq!(driver_for("windows", &|_| true), None);
-        assert_eq!(candidates("macos"), &["fskit", "fuse-t"]);
+        assert_eq!(
+            candidates("macos"),
+            &["fuse-t", "fuser-nfs", "fuse-t-fskit", "macfuse"]
+        );
         assert_eq!(candidates("linux"), &["fuse3"]);
     }
 

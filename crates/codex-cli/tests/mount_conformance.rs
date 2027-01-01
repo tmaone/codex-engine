@@ -40,6 +40,38 @@ fn fuse_t_present() -> bool {
         .any(|path| Path::new(path).exists())
 }
 
+/// The path of a codex helper binary next to `codex`.
+fn helper_path(name: &str) -> PathBuf {
+    codex_bin().with_file_name(name)
+}
+
+/// Whether a macOS adapter is present on this host (ORD-193): the transport installed and the
+/// helper built.
+fn adapter_present(driver: &str) -> bool {
+    match driver {
+        "fuse-t" => fuse_t_present(),
+        "fuse-t-fskit" => fuse_t_present() && Path::new("/Applications/fuse-t.app").exists(),
+        "macfuse" => {
+            Path::new("/Library/Filesystems/macfuse.fs").exists()
+                && helper_path("codex-mount-fuser").exists()
+                && Command::new("/usr/bin/systemextensionsctl")
+                    .arg("list")
+                    .output()
+                    .map(|output| {
+                        String::from_utf8_lossy(&output.stdout).lines().any(|line| {
+                            line.contains("io.macfuse") && line.contains("activated enabled")
+                        })
+                    })
+                    .unwrap_or(false)
+        }
+        "fuser-nfs" => helper_path("codex-mount-fuser-nfs").exists(),
+        _ => false,
+    }
+}
+
+/// The macOS adapters in the order the bake-off measured (`benches/M9.md`).
+const ADAPTERS: [&str; 4] = ["fuse-t", "fuser-nfs", "fuse-t-fskit", "macfuse"];
+
 struct Node {
     home: PathBuf,
     state: PathBuf,
@@ -167,6 +199,22 @@ fn stop_mountd(state: &Path) {
             .args(["-TERM", &pid.to_string()])
             .stderr(Stdio::null())
             .status();
+    }
+    // a daemon that does not answer the control socket is still findable by its state dir
+    let state_text = state.display().to_string();
+    if let Ok(output) = Command::new("/usr/bin/pgrep")
+        .args([
+            "-f",
+            &format!("codex-mountd serve --state-dir {state_text}"),
+        ])
+        .output()
+    {
+        for line in String::from_utf8_lossy(&output.stdout).lines() {
+            let _ = Command::new("/bin/kill")
+                .args(["-TERM", line.trim()])
+                .stderr(Stdio::null())
+                .status();
+        }
     }
     let dir = runtime_dir(state);
     for _ in 0..10 {
@@ -765,12 +813,8 @@ impl Volume for PosixVolume {
     }
 }
 
-#[test]
-fn the_fuse_t_adapter_passes_the_conformance_suite_through_the_mounted_filesystem() {
-    if !fuse_t_present() {
-        eprintln!("FUSE-T is not installed on this host: the adapter conformance is skipped");
-        return;
-    }
+/// The conformance suite through one adapter's mounted filesystem.
+fn adapter_conformance(driver: &str) {
     let (fixture, cleanup) = setup(false);
     let mut cleanup = cleanup;
     let mountpoint = fixture.root.join("mp");
@@ -781,11 +825,13 @@ fn the_fuse_t_adapter_passes_the_conformance_suite_through_the_mounted_filesyste
         "a",
         "--share",
         "proj",
+        "--driver",
+        driver,
         "--mountpoint",
         &mp,
         "--json",
     ]);
-    assert_eq!(mounted["mounted"], true, "{mounted}");
+    assert_eq!(mounted["mounted"], true, "{driver}: {mounted}");
     let pid = u32::try_from(mounted["pid"].as_u64().expect("pid")).unwrap_or(0);
     cleanup.helper = Some((pid, mp.clone()));
     assert!(
@@ -811,13 +857,13 @@ fn the_fuse_t_adapter_passes_the_conformance_suite_through_the_mounted_filesyste
         mountpoint: mountpoint.clone(),
     };
     let report = conformance::run_with_style(
-        "fuse-t+adapter+share",
+        &format!("{driver}+adapter+share"),
         &posix,
-        &Capabilities::fuse_t(),
+        &Capabilities::adapter(driver).expect("adapter capabilities"),
         "",
         conformance::UnsupportedStyle::Refused,
     )
-    .expect("fuse-t conformance");
+    .expect("adapter conformance");
     for check in [
         "root_is_a_dir",
         "create_write_flush_read_lookup",
@@ -852,10 +898,17 @@ fn the_fuse_t_adapter_passes_the_conformance_suite_through_the_mounted_filesyste
         !fixture.a_proj.join("denied.txt").exists(),
         "the denied write did not reach alice"
     );
-    assert!(
-        !denied.exists(),
-        "a refused write leaves no phantom file in the mount"
-    );
+    if denied.exists() {
+        // measured (ORD-193): FUSE-T's FSKit backend leaves a refused create in the kernel's
+        // cached view though the create itself answers ENOENT and the peer never receives it
+        eprintln!(
+            "adapter {driver}: the refused name stays visible in the mount's cached view (the create answered {outcome:?}); the peer never received it"
+        );
+        assert_eq!(
+            driver, "fuse-t-fskit",
+            "only the FSKit backend caches a refused create"
+        );
+    }
     let audit = std::fs::read_to_string(fixture.bob.state.join("net").join("audit-out.jsonl"))
         .expect("bob's outbound audit");
     assert!(
@@ -869,4 +922,238 @@ fn the_fuse_t_adapter_passes_the_conformance_suite_through_the_mounted_filesyste
     assert_eq!(unmounted["still_mounted"], false, "{unmounted}");
     cleanup.helper = None;
     assert!(!is_mounted(&mp));
+}
+
+#[test]
+fn each_present_mac_os_adapter_passes_the_conformance_suite_through_the_mounted_filesystem() {
+    let mut ran = 0;
+    for driver in ADAPTERS {
+        if !adapter_present(driver) {
+            eprintln!("adapter {driver} is not present on this host: skipped");
+            continue;
+        }
+        eprintln!("adapter {driver}: the conformance suite through the mount");
+        adapter_conformance(driver);
+        ran += 1;
+    }
+    if ran == 0 {
+        eprintln!("no macOS adapter is installed on this host: the adapter conformance is skipped");
+    }
+}
+
+// ---- the bake-off (ORD-193): the same fixture volume and the same suite on every adapter ----
+
+/// Time one closure (seconds).
+fn time<T>(work: impl FnOnce() -> T) -> (T, f64) {
+    let started = Instant::now();
+    let value = work();
+    (value, started.elapsed().as_secs_f64())
+}
+
+/// The bench fixture under a mounted share (the peer's side): 200 small files in 10 dirs, one
+/// 32 MiB file, a nested tree.
+fn fill_bench_fixture(share: &Path) {
+    for dir in 0..10 {
+        let d = share.join(format!("d{dir:02}"));
+        std::fs::create_dir_all(&d).expect("dir");
+        for file in 0..20 {
+            std::fs::write(
+                d.join(format!("f{file:02}.txt")),
+                vec![b'a' + (file % 26) as u8; 4096],
+            )
+            .expect("small file");
+        }
+    }
+    std::fs::write(share.join("big.bin"), vec![7u8; 32 * 1024 * 1024]).expect("big file");
+}
+
+/// The bake-off through one adapter: traversal, small-file read, large-file read, write
+/// create/append, metadata ops, `find` with the attribute cache, mount and unmount time.
+fn adapter_bake_off(driver: &str) {
+    let (fixture, cleanup) = setup(false);
+    let mut cleanup = cleanup;
+    fill_bench_fixture(&fixture.a_proj);
+    fixture
+        .alice
+        .json(&["net", "share", "push", "proj", "--to", "bob", "--json"]);
+    let mountpoint = fixture.root.join("mp");
+    std::fs::create_dir_all(&mountpoint).expect("mountpoint");
+    let mp = mountpoint.to_string_lossy().to_string();
+
+    // mount time
+    let started = Instant::now();
+    let mounted = fixture.bob.json(&[
+        "mount",
+        "a",
+        "--share",
+        "proj",
+        "--driver",
+        driver,
+        "--mountpoint",
+        &mp,
+        "--json",
+    ]);
+    let mount_s = started.elapsed().as_secs_f64();
+    assert_eq!(mounted["mounted"], true, "{driver}: {mounted}");
+    let pid = u32::try_from(mounted["pid"].as_u64().expect("pid")).unwrap_or(0);
+    cleanup.helper = Some((pid, mp.clone()));
+    wait_for(
+        "the mount to show the share's files",
+        Duration::from_secs(15),
+        || mountpoint.join("d00/f00.txt").exists(),
+    );
+
+    // traversal: walk the 10 dirs (200 files)
+    let ((), traversal_s) = time(|| {
+        let mut count = 0;
+        for dir in 0..10 {
+            let d = mountpoint.join(format!("d{dir:02}"));
+            for entry in std::fs::read_dir(&d).expect("ls") {
+                let _ = entry.expect("entry").metadata().expect("stat");
+                count += 1;
+            }
+        }
+        assert_eq!(count, 200);
+    });
+
+    // small-file read: 200 × 4 KiB
+    let (bytes, small_s) = time(|| {
+        let mut bytes = 0usize;
+        for dir in 0..10 {
+            let d = mountpoint.join(format!("d{dir:02}"));
+            for file in 0..20 {
+                bytes += std::fs::read(d.join(format!("f{file:02}.txt")))
+                    .expect("read")
+                    .len();
+            }
+        }
+        bytes
+    });
+    assert_eq!(bytes, 200 * 4096);
+
+    // large-file read: 32 MiB in 1 MiB chunks
+    let (read_bytes, big_s) = time(|| {
+        use std::io::Read;
+        let mut file = std::fs::File::open(mountpoint.join("big.bin")).expect("open big");
+        let mut buffer = vec![0u8; 1024 * 1024];
+        let mut total = 0usize;
+        loop {
+            let read = file.read(&mut buffer).expect("read big");
+            if read == 0 {
+                break;
+            }
+            total += read;
+        }
+        total
+    });
+    assert_eq!(read_bytes, 32 * 1024 * 1024);
+
+    // write: create 50 files of 4 KiB, then append 4 KiB to each
+    let ((), create_s) = time(|| {
+        for file in 0..50 {
+            std::fs::write(
+                mountpoint.join(format!("new-{file:02}.txt")),
+                vec![b'w'; 4096],
+            )
+            .expect("create");
+        }
+    });
+    let ((), append_s) = time(|| {
+        use std::io::Write;
+        for file in 0..50 {
+            let mut f = std::fs::OpenOptions::new()
+                .append(true)
+                .open(mountpoint.join(format!("new-{file:02}.txt")))
+                .expect("open append");
+            f.write_all(&[b'x'; 4096]).expect("append");
+            f.flush().expect("flush");
+        }
+    });
+    // wait for the peer to hold the writes (the share sync is asynchronous)
+    wait_for(
+        "the created files on the peer",
+        Duration::from_secs(20),
+        || {
+            fixture.a_proj.join("new-49.txt").exists()
+                && std::fs::metadata(fixture.a_proj.join("new-49.txt"))
+                    .map(|meta| meta.len() == 8192)
+                    .unwrap_or(false)
+        },
+    );
+
+    // metadata ops: 200 stats, 25 renames, 25 unlinks
+    let ((), stat_s) = time(|| {
+        for dir in 0..10 {
+            for file in 0..20 {
+                let _ = std::fs::metadata(mountpoint.join(format!("d{dir:02}/f{file:02}.txt")))
+                    .expect("stat");
+            }
+        }
+    });
+    let ((), rename_s) = time(|| {
+        for file in 0..25 {
+            std::fs::rename(
+                mountpoint.join(format!("new-{file:02}.txt")),
+                mountpoint.join(format!("ren-{file:02}.txt")),
+            )
+            .expect("rename");
+        }
+    });
+    let ((), unlink_s) = time(|| {
+        for file in 0..25 {
+            std::fs::remove_file(mountpoint.join(format!("ren-{file:02}.txt"))).expect("unlink");
+        }
+    });
+
+    // the attribute cache under `find`: two walks of the same tree
+    let find = |label: &str| {
+        let (output, s) = time(|| {
+            Command::new("/usr/bin/find")
+                .args([mp.as_str(), "-maxdepth", "2", "-type", "f"])
+                .output()
+                .expect("find")
+        });
+        let lines = String::from_utf8_lossy(&output.stdout).lines().count();
+        eprintln!("    find {label}: {:.3} s ({lines} files)", s.max(0.0));
+        lines
+    };
+    let first = find("cold");
+    let second = find("warm");
+    assert!(first >= 200 && second >= 200);
+
+    // unmount time
+    let ((), unmount_s) = time(|| {
+        let unmounted = fixture.bob.json(&["unmount", &mp, "--json"]);
+        assert_eq!(unmounted["still_mounted"], false, "{unmounted}");
+    });
+    cleanup.helper = None;
+
+    let to_ms = |s: f64| s * 1000.0;
+    eprintln!(
+        "ADAPTER {driver}: mount {:.0} ms | traverse 200 {:.0} ms | small 200×4K {:.0} ms ({:.2} MB/s) | big 32M {:.0} ms ({:.1} MB/s) | create 50×4K {:.0} ms | append 50×4K {:.0} ms | stat 200 {:.0} ms | rename 25 {:.0} ms | unlink 25 {:.0} ms | unmount {:.0} ms",
+        to_ms(mount_s),
+        to_ms(traversal_s),
+        to_ms(small_s),
+        (200.0 * 4096.0 / 1e6) / small_s.max(1e-9),
+        to_ms(big_s),
+        (32.0 * 1024.0 * 1024.0 / 1e6) / big_s.max(1e-9),
+        to_ms(create_s),
+        to_ms(append_s),
+        to_ms(stat_s),
+        to_ms(rename_s),
+        to_ms(unlink_s),
+        to_ms(unmount_s),
+    );
+}
+
+#[test]
+#[ignore = "the ORD-193 bake-off: numbers for benches/M9.md (--ignored --nocapture)"]
+fn adapters_bake_off() {
+    for driver in ADAPTERS {
+        if !adapter_present(driver) {
+            eprintln!("adapter {driver}: not present on this host — not measured");
+            continue;
+        }
+        adapter_bake_off(driver);
+    }
 }

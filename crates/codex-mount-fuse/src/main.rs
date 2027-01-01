@@ -13,8 +13,8 @@
 //! the mount exits with the typed `E_MOUNT_NO_DRIVER`.
 //!
 //! Mount options: `fsname=codex:<alias>`, `volname=codex <alias>`, `subtype=codex-<driver>`,
-//! `default_permissions`, `backend=nfs` (FUSE-T's default), plus `ro` when the volume is
-//! read-only.
+//! `default_permissions`, `backend=<nfs|fskit>` (`nfs` is FUSE-T's default; `fskit` is FUSE-T's
+//! FSKit backend, macOS 26+ — ORD-193), plus `ro` when the volume is read-only.
 
 /// The typed capability gap when the binary was built without FUSE-T.
 pub const E_MOUNT_NO_DRIVER: &str = "E_MOUNT_NO_DRIVER";
@@ -31,6 +31,7 @@ struct Args {
     mountpoint: String,
     read_only: bool,
     capabilities: bool,
+    backend: String,
 }
 
 fn parse_args(argv: &[String]) -> Result<Args, String> {
@@ -45,6 +46,7 @@ fn parse_args(argv: &[String]) -> Result<Args, String> {
         mountpoint: String::new(),
         read_only: false,
         capabilities: false,
+        backend: "nfs".to_string(),
     };
     let mut index = 0;
     while index < argv.len() {
@@ -65,6 +67,13 @@ fn parse_args(argv: &[String]) -> Result<Args, String> {
             "--socket" => args.socket = value()?,
             "--mountpoint" => args.mountpoint = value()?,
             "--ro" => args.read_only = true,
+            "--backend" => {
+                let backend = value()?;
+                if backend != "nfs" && backend != "fskit" {
+                    return Err(format!("`--backend` is `nfs` or `fskit`, not `{backend}`"));
+                }
+                args.backend = backend;
+            }
             "--capabilities" => args.capabilities = true,
             "--json" => {}
             "--fg" => {}
@@ -100,7 +109,7 @@ fn mount_options(args: &Args, read_only: bool) -> String {
         format!("volname=codex {}", args.alias),
         format!("subtype=codex-{}", args.driver),
         "default_permissions".to_string(),
-        "backend=nfs".to_string(),
+        format!("backend={}", args.backend),
     ];
     if read_only {
         options.push("ro".to_string());
@@ -396,7 +405,11 @@ fn main() {
         }
     };
     if args.capabilities {
-        let caps = codex_vfs::caps::Capabilities::fuse_t();
+        let caps = if args.backend == "fskit" {
+            codex_vfs::caps::Capabilities::fuse_t_fskit()
+        } else {
+            codex_vfs::caps::Capabilities::fuse_t()
+        };
         match serde_json::to_string(&caps) {
             Ok(json) => println!("{json}"),
             Err(error) => {
@@ -446,6 +459,7 @@ mod tests {
             mountpoint: "/tmp/mnt".to_string(),
             read_only: false,
             capabilities: false,
+            backend: "nfs".to_string(),
         }
     }
 
@@ -502,5 +516,44 @@ mod tests {
         );
         let read_only = mount_options(&args(), true);
         assert!(read_only.ends_with(",ro"), "{read_only}");
+        let mut fskit = args();
+        fskit.backend = "fskit".to_string();
+        assert!(mount_options(&fskit, false).ends_with("backend=fskit"));
+        let parsed = parse_args(
+            &[
+                "--alias",
+                "a",
+                "--socket",
+                "/tmp/s",
+                "--mountpoint",
+                "/tmp/m",
+                "--backend",
+                "fskit",
+            ]
+            .iter()
+            .map(|value| (*value).to_string())
+            .collect::<Vec<_>>(),
+        )
+        .expect("fskit argv");
+        assert_eq!(parsed.backend, "fskit");
+        assert!(
+            parse_args(
+                &[
+                    "--alias",
+                    "a",
+                    "--socket",
+                    "/tmp/s",
+                    "--mountpoint",
+                    "/tmp/m",
+                    "--backend",
+                    "smb"
+                ]
+                .iter()
+                .map(|value| (*value).to_string())
+                .collect::<Vec<_>>()
+            )
+            .is_err(),
+            "only nfs and fskit"
+        );
     }
 }

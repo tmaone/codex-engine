@@ -587,3 +587,33 @@ M5 **closed** (2026-12-30): `tests/M5-EXIT.md`; carried item: zsh/bash adapters 
   on `main`, not pushed.
 - Closed T195's carry: ORD-192 done; carried: above, key-scoped blob ids (T195), FSKit (ORD-193),
   9p (ORD-194), the adapter bake-off, ORD-195+.
+
+## T197 the macOS adapter bake-off — four adapters, one core (2027-01-01)
+
+- **Adapters** (`codex mount --driver <name>`): `fuse-t` (FUSE-T 1.2.9 nfs), `fuse-t-fskit`
+  (FUSE-T's FSKit backend, `--backend fskit`), `fuser-nfs` (`fuser` 0.21 experimental-macos-nfs,
+  no third party; the new crate `codex-mount-fuser` built `--features nfs`, binary
+  `codex-mount-fuser-nfs`, macOS 27+), `macfuse` (`fuser` 0.21 on macFUSE 5.5's FSKit backend,
+  same crate default build).
+- **Measured order**: `candidates("macos")` = `fuse-t`, `fuser-nfs`, `fuse-t-fskit`, `macfuse`.
+  `fuser-nfs` was fastest on 9 of 10 bench rows (numbers in `benches/M9.md` § T197); `fuse-t`
+  stays the default until the installer ships `codex-mount-fuser-nfs` (carried).
+- **Capability model**: new `statfs` field (false where the transport synthesizes it:
+  `fuse-t-fskit` and `fuser-nfs`); `Capabilities::{fuse_t_fskit, fuser, fuser_nfs}`;
+  conformance checks `statfs_synthesized` when absent; documented so a new transport records its
+  gaps rather than hiding them.
+- **Probe**: `macfuse` requires macFUSE's FSKit extension **enabled**
+  (`systemextensionsctl list` → `io.macfuse … activated enabled`), not just installed — on this
+  host the extension is off, so `macfuse` was not measured (the adapter builds and unit-tests;
+  its live conformance + bench rows are carried until the extension is enabled in System Settings).
+- **Transport facts recorded (measured)**: `fuse-t-fskit` does not forward `statfs`, keeps a
+  refused create in the kernel's cached view (create answers `ENOENT`, peer never receives it)
+  and caches `stat` after the first lookup; `fuser-nfs` answers `statfs` from the client (no
+  xattrs, invalidate-only notifications); `fuse-t` forwards `statfs`.
+- **Licences**: FUSE-T free non-commercial (not bundled); macFUSE BSD-style (not bundled);
+  `fuser` MIT (linked).
+- Records: D340; exit `tests/MOUNT-ADAPTERS-EXIT.md`; results `MOUNT-ADAPTERS-RESULTS.md`;
+  `benches/M9.md` § T197; 2-R100 §14.4 row updated. Commit on `main`, not pushed.
+- Closed T196's carry: ORD-193 done; carried: installer ships `codex-mount-fuser-nfs`; `macfuse`
+  live leg (extension enable); bake-off repeat; key-scoped blob ids (T195); FSKit module (parked);
+  9p (ORD-194); ORD-195+.

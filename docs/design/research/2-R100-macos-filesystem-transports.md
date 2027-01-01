@@ -523,7 +523,7 @@ Because ORD-190 put the semantics in `codex-vfs` and kept the adapter thin, thes
 | ORD-190 | T194 | `codex-vfs` core + the thin FUSE-T adapter; live mount | in flight |
 | ORD-191 | T195 | `codex-mountd` + local RPC, capability model, conformance suite, `home` source | — |
 | ORD-192 | T196 | the sources: `graph` (control FS), `sessions`, `seed`, `models`, `claims`; `MountSpec` | — |
-| **ORD-193** | T197 | **the adapter bake-off**: measure FUSE-T nfs, FUSE-T fskit, `fuser`+macFUSE FSKit, `fuser` macos-nfs on this host; pick the default by presence; record numbers + licence notes in `benches/M9.md` | macFUSE + FUSE-T enabled (yes) |
+| **ORD-193** | T197 | **the adapter bake-off** — **done** (D340, `MOUNT-ADAPTERS-RESULTS.md`, `benches/M9.md` § T197): four adapters over one core (`fuse-t` nfs, `fuse-t-fskit`, `macfuse` = `fuser` 0.21 + macFUSE 5.5 FSKit, `fuser-nfs` = `fuser` experimental-macos-nfs); measured order `fuse-t`, `fuser-nfs`, `fuse-t-fskit`, `macfuse`; `fuser-nfs` fastest on 9/10 rows; `macfuse` not mountable here (macFUSE FSKit extension off); capability model gained `statfs`; `codex mount --driver` | done; carried: installer ships `codex-mount-fuser-nfs`, `macfuse` live leg once the extension is enabled |
 | **ORD-194** | T198 | **the 9P2000.L export adapter** of the same core (Linux `v9fs`, no FUSE) | after ORD-191 |
 | ~~ORD-193 (old)~~ | — | **parked**: the FSKit module of our own — needs the paid account; re-open if it is ever taken | — |
 

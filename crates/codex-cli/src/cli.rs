@@ -142,6 +142,10 @@ pub(crate) enum Command {
         /// Open the graph source writable (writes go through the `codex set` gate; default --ro)
         #[arg(long)]
         rw: bool,
+        /// The adapter to mount with: `fuse-t` | `fuse-t-fskit` | `macfuse` | `fuser-nfs`
+        /// (default: the first present, in the order the ORD-193 bake-off measured)
+        #[arg(long)]
+        driver: Option<String>,
         /// Mount read-only
         #[arg(long)]
         ro: bool,

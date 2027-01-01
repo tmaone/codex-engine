@@ -494,6 +494,7 @@ fn main() -> ExitCode {
             domain,
             root,
             rw,
+            driver,
             ro,
             list,
             plan,
@@ -510,6 +511,7 @@ fn main() -> ExitCode {
             domain,
             root,
             rw,
+            driver,
         ),
         Command::Unmount { target, json } => mount_cmd::run_unmount(&target, json),
         Command::Dispatch {

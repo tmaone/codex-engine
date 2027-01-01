@@ -266,14 +266,25 @@ pub fn run_with_style(
         }
         checks.push("truncate_down_and_up".to_string());
 
-        // 7. statfs sees the fixture
-        let stats = volume
-            .statfs()
-            .map_err(|error| fail(target, "statfs", error))?;
-        if stats.files == 0 || stats.used_bytes < 8 || stats.block_size == 0 {
-            return Err(fail(target, "statfs", format!("{stats:?}")));
+        if caps.statfs {
+            // 7. statfs sees the fixture
+            let stats = volume
+                .statfs()
+                .map_err(|error| fail(target, "statfs", error))?;
+            if stats.files == 0 || stats.used_bytes < 8 || stats.block_size == 0 {
+                return Err(fail(target, "statfs", format!("{stats:?}")));
+            }
+            checks.push("statfs".to_string());
+        } else {
+            // the transport synthesizes statfs itself: it must still answer
+            let stats = volume
+                .statfs()
+                .map_err(|error| fail(target, "statfs", error))?;
+            if stats.block_size == 0 {
+                return Err(fail(target, "statfs", format!("{stats:?}")));
+            }
+            checks.push("statfs_synthesized".to_string());
         }
-        checks.push("statfs".to_string());
 
         // 8. rename (file) and unlink
         volume
@@ -590,10 +601,14 @@ pub fn run_read_only(
     let stats = volume
         .statfs()
         .map_err(|error| fail(target, "statfs", error))?;
-    if stats.files == 0 || stats.block_size == 0 {
+    if stats.block_size == 0 || (caps.statfs && stats.files == 0) {
         return Err(fail(target, "statfs", format!("{stats:?}")));
     }
-    checks.push("statfs".to_string());
+    checks.push(if caps.statfs {
+        "statfs".to_string()
+    } else {
+        "statfs_synthesized".to_string()
+    });
 
     Ok(Report {
         target: target.to_string(),

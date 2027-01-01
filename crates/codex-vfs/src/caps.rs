@@ -25,6 +25,17 @@ pub struct Capabilities {
     pub case_sensitive: bool,
     /// `rename` of a directory (the share model carries file renames only).
     pub rename_dirs: bool,
+    /// `statfs` reaches the filesystem (the transport forwards it). False where the transport
+    /// synthesizes the numbers itself — FUSE-T's FSKit backend answers `statfs` from the kernel
+    /// with {files 1000000, block_size 1024, total 64 GiB, used 0} and never asks the adapter
+    /// (ORD-193, measured).
+    #[serde(default = "default_statfs")]
+    pub statfs: bool,
+}
+
+/// An endpoint that predates the `statfs` field carries statfs (the libfuse adapter's set).
+fn default_statfs() -> bool {
+    true
 }
 
 impl Capabilities {
@@ -39,6 +50,45 @@ impl Capabilities {
             notifications: false,
             case_sensitive: true,
             rename_dirs: false,
+            statfs: true,
+        }
+    }
+
+    /// FUSE-T over its **FSKit backend** (`backend=fskit`, macOS 26+; ORD-193): the libfuse
+    /// adapter's set except that `statfs` is synthesized by the kernel and never reaches the
+    /// filesystem.
+    pub const fn fuse_t_fskit() -> Self {
+        Self {
+            xattr: false,
+            symlinks: false,
+            locks: false,
+            notifications: false,
+            case_sensitive: true,
+            rename_dirs: false,
+            statfs: false,
+        }
+    }
+    /// The `fuser` adapter (`codex-mount-fuser`: macFUSE 5.5 FSKit backend, or fuser's
+    /// experimental-macos-nfs — ORD-193). The same `codex-vfs` core over another transport:
+    /// macFUSE's FSKit backend has no FUSE notification API yet and no `allow_other`, the NFS
+    /// client carries no extended attributes and invalidates rather than notifies, and the share
+    /// model carries no directory rename; so it declares the same set as the libfuse adapter.
+    pub const fn fuser() -> Self {
+        Self::fuse_t()
+    }
+
+    /// The `fuser` adapter over its **experimental-macos-nfs** backend (`codex-mount-fuser-nfs`,
+    /// ORD-193): the `fuser` set except that the NFS mount answers `statfs` from the client's own
+    /// numbers (measured: {files 2, block_size 1024, total 64 GiB, used 0}).
+    pub const fn fuser_nfs() -> Self {
+        Self {
+            xattr: false,
+            symlinks: false,
+            locks: false,
+            notifications: false,
+            case_sensitive: true,
+            rename_dirs: false,
+            statfs: false,
         }
     }
 
@@ -52,6 +102,7 @@ impl Capabilities {
             notifications: false,
             case_sensitive: true,
             rename_dirs: false,
+            statfs: true,
         }
     }
 
@@ -72,13 +123,20 @@ impl Capabilities {
             notifications: false,
             case_sensitive: true,
             rename_dirs: true,
+            statfs: true,
         }
     }
 
-    /// The capability set an adapter name declares (`fuse-t` / `fuse3` → the libfuse adapter).
+    /// The capability set an adapter name declares (`fuse-t` / `fuse3` → the libfuse adapter;
+    /// `fuse-t-fskit` → the libfuse adapter over FUSE-T's FSKit backend, which synthesizes
+    /// `statfs`; `macfuse` / `fuser-nfs` → the `fuser` adapter, the same core over another
+    /// transport — ORD-193).
     pub fn adapter(name: &str) -> Option<Self> {
         match name {
             "fuse-t" | "fuse3" => Some(Self::fuse_t()),
+            "fuse-t-fskit" => Some(Self::fuse_t_fskit()),
+            "macfuse" => Some(Self::fuser()),
+            "fuser-nfs" => Some(Self::fuser_nfs()),
             "fskit" | "memory" => Some(Self::memory()),
             _ => None,
         }
@@ -104,6 +162,9 @@ impl Capabilities {
         }
         if !self.rename_dirs {
             out.push("rename_dirs");
+        }
+        if !self.statfs {
+            out.push("statfs");
         }
         out
     }
@@ -140,6 +201,7 @@ mod tests {
     #[test]
     fn adapters_declare_what_they_carry_and_missing_names_the_gaps() {
         let fuse_t = Capabilities::fuse_t();
+        let fuser_t = Capabilities::fuser();
         assert!(!fuse_t.xattr && fuse_t.case_sensitive && !fuse_t.rename_dirs);
         assert_eq!(
             fuse_t.missing(),
@@ -155,7 +217,20 @@ mod tests {
             Err(VfsError::Unsupported(_))
         ));
         assert_eq!(Capabilities::adapter("fuse-t"), Some(fuse_t));
+        assert_eq!(
+            Capabilities::adapter("fuse-t-fskit"),
+            Some(Capabilities::fuse_t_fskit())
+        );
+        assert_eq!(Capabilities::adapter("macfuse"), Some(fuser_t));
+        assert_eq!(
+            Capabilities::adapter("fuser-nfs"),
+            Some(Capabilities::fuser_nfs())
+        );
+        assert!(!Capabilities::adapter("fuser-nfs").expect("nfs").statfs);
+        assert!(Capabilities::adapter("macfuse").expect("macfuse").statfs);
         assert_eq!(Capabilities::adapter("nope"), None);
+        assert!(!Capabilities::fuse_t_fskit().statfs);
+        assert!(Capabilities::fuse_t_fskit().missing().contains(&"statfs"));
         let json = serde_json::to_value(fuse_t).expect("json");
         assert_eq!(json["xattr"], false);
         let back: Capabilities = serde_json::from_value(json).expect("back");

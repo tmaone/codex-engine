@@ -470,7 +470,10 @@ fn keychain_keys_roster_verbs_workspace_home_and_mounts() {
     let plan = carol.json(&["mount", "a", "--plan", "--json"]);
     if cfg!(target_os = "macos") {
         assert_eq!(plan["platform"], "macos");
-        assert_eq!(plan["candidates"], json!(["fskit", "fuse-t"]));
+        assert_eq!(
+            plan["candidates"],
+            json!(["fuse-t", "fuser-nfs", "fuse-t-fskit", "macfuse"])
+        );
     } else {
         assert_eq!(plan["platform"], "linux");
         assert_eq!(plan["candidates"], json!(["fuse3"]));
