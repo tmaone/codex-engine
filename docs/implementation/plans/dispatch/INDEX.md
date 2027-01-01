@@ -329,11 +329,12 @@ gated on the extraction and is dispatched when it completes.
 | 19 | [ORD-192](ORD-192-T196-mount-sources-graph-control-fs.md) | T196 — the mountable sources: `graph` (the control filesystem, writes through `codex set`), `sessions`, `seed`, `models`, `claims`; `MountSpec` in the graph | M9.1 | **done — verified** `4e9babf`, 1342 tests, D0339 |
 | 20 | [ORD-193](ORD-193-T197-macos-adapter-bakeoff.md) | T197 — the macOS adapter bake-off: FUSE-T (nfs, fskit), `fuser` + macFUSE FSKit, `fuser` macos-nfs — measured, default by presence | M9.1 | **done — verified** `759e60a`, 1345 tests, D0340 |
 | 21 | [ORD-194](ORD-194-T198-mount-9p-adapter.md) | T198 — the 9P2000.L export adapter (Linux `v9fs`, no FUSE) — the Plan 9 lineage as an adapter of the same core | M9.1 | **done — verified** `f44481f`, 1351 tests, D0341 |
-| 22 | [ORD-195](ORD-195-T199-engine-split-codexd.md) | T199 — the engine split: `codex-daemon` crate + `codexd` binary, the CLI dependency guard, the versioned protocol handshake, before/after sizes | M9.5 | **dispatched → development** |
+| 22 | [ORD-195](ORD-195-T199-engine-split-codexd.md) | T199 — the engine split: `codex-daemon` crate + `codexd` binary, the CLI dependency guard, the versioned protocol handshake, before/after sizes | M9.5 | **part 1 done** `75e2d99`, 1363 tests, D0342 — guard carried → ORD-200 |
 | 23 | [ORD-196](ORD-196-T200-surfaces-client.md) | T200 — the surfaces on `codex-client` and `codex-workspace` (the workspace front, its own binary; `codex i` / `--interactive`) | M9.5 | **queued** |
 | 24 | [ORD-197](ORD-197-T201-engine-autonomy.md) | T201 — the engine's autonomy: unit runs `codexd`, socket activation, roles status, SIGHUP reload, idle policy, upgrade handoff | M9.5 | **queued** |
 | 25 | [ORD-198](ORD-198-T202-repl-ergonomics.md) | T202 — the REPL binary, pythonic/julia-shaped: flags, env, startup file, REPL commands, args, exit codes; `codex desk` naming | M9.5 | **queued** |
 | 26 | [ORD-199](ORD-199-T203-codex-home.md) | T203 — the codex home: one root `~/.codex` (`CODEX_HOME`), the §6.3 subtree layout, `codex home path|size|prune|migrate`; the legacy XDG paths read only by migrate | M9.6 | **queued** |
+| 27 | [ORD-200](ORD-200-T204-cli-verb-seam.md) | T204 — the CLI verb seam: `codex <verb>` execs `codexd <verb>`, the heavy verb modules move to `codex-daemon`, the mount adapters as hidden `codexd` subcommands, `tools/guard/cli-deps.sh` + CI blocking guard | M9.5 | **queued** |
 
 **Block closed (2026-12-31).** ORD-173…ORD-178 all verified. **After this block** (gated): M3 T145
 (evaluation + gates — needs the finished card descriptions and a GPU-free host) and T146 (M3

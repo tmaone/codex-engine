@@ -130,3 +130,12 @@ Delivered (see `docs/implementation/plans/ENGINE-SPLIT-RESULTS.md`, D342,
    engine; the mount adapters as `codexd` hidden subcommands (`codex-elevated` stays separate);
    the engine hosts netnode serve, models serve, mountd, index, audit; ORD-197 switches the unit
    to the libexec `codexd` path (today's unit command `daemon run` is unchanged and works).
+
+
+**Sign-off (researcher, 2026-12-31).** Pass 1 verified: fmt clean, clippy `-D warnings` clean,
+1363 passed / 0 failed; `codex-daemon`/`codexd` + `codex-client` + the versioned handshake + the
+`daemon run` exec landed (`75e2d99`); D0342. Not met and carried to **ORD-200** (T204): the
+dependency guard (the daemon-verb modules still in `codex-cli`), `E_DAEMON_DOWN` on all
+daemon-backed verbs, the mount adapters as `codexd` subcommands. Pass 2 (the same session) stopped
+after measuring without changing code — the guard needs the exec hand-off design recorded in
+ORD-200.

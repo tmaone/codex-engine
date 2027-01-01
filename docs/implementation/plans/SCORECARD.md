@@ -161,7 +161,8 @@ practice → close.
 | ORD-192 | T196 mount — the sources: graph control FS, sessions/seed/models/claims, `MountSpec` | **done** `4e9babf` |
 | ORD-193 | T197 mount — the macOS adapter bake-off | **done** `759e60a` (macFUSE row blocked: extension not enabled) |
 | ORD-194 | T198 mount — the 9P2000.L adapter | **done** `f44481f` |
-| ORD-195 | T199 engine split — `codex-daemon` + `codexd`, adapters as subcommands, dependency guard | running |
+| ORD-195 | T199 engine split, part 1 — `codex-daemon`/`codexd` + `codex-client`, versioned handshake | **part 1 done** `75e2d99` (guard → ORD-200) |
+| ORD-196 | T200 surfaces on `codex-client` + `codex-workspace` (`codex i`) | running |
 | ORD-179 (T145) | M3 evaluation + the three measured gates | **gated** — extraction `cards-full` 3,141 / 3,539 (398 left) + GPU lease free; order written |
 | T146 | M3 exit doc | after T145 |
 | M3.5 part 2 | the coding gate run, characterisation bench, tuner `--measure` | after T145 + models/GPU |

@@ -9,7 +9,9 @@ longer run (context or turn budget exhausted) the next sprint takes over.
 | sprint | session id | title | state |
 |---|---|---|---|
 | 1 | `local-d62f67b85455e0b4569fb10daf926799447b008e863da23be2f11bef65d47f03` | `development — sprint 1 (superseded)` | superseded — context budget exhausted during ORD-184 (the session ACKed it and stopped) |
-| 2 | `local-913c974f626ca3d4294de5a926e36e6156f22e70b4f4aff357092d76afb477e5` | `development — sprint 2` | current |
+| 2 | `local-913c974f626ca3d4294de5a926e36e6156f22e70b4f4aff357092d76afb477e5` | `development — sprint 2 (superseded)` | superseded — T190–T199 part 1 delivered; its pass at the ORD-195 carry (T204) stopped after measuring (no code) — the seam is a fresh-sprint job |
+
+| 3 | (to fill: `development — sprint 3`) | current |
 
 ## The convention
 
