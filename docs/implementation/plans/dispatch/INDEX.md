@@ -346,8 +346,9 @@ gated on the extraction and is dispatched when it completes.
 | 36 | [ORD-209](ORD-209-T213-process-model-tuning.md) | T213 — process model tuning: host+model+engine facts → knob profile with Pareto set and fallbacks | M10.7 | **queued** |
 | 37 | [ORD-210](ORD-210-T214-m35-part2-measured.md) | T214 — E1 M3.5 part 2 measured runs (coding gate on a real model, characterisation, tuner) | M3.5 | **queued** |
 | 38 | [ORD-211](ORD-211-T215-qwen4-35b-assessment.md) | T215 — E2 the unsloth Qwen4-35B assessment (run from /Volumes/ext/models/qwen4-35b) | eval | **queued** |
-| 39 | [ORD-212](ORD-212-T216-embedders-rerankers.md) | T216 — E3 embedders & rerankers on our corpus (licence-clear for adoption; CC-BY-NC measured only) | eval | **queued** |
+| 39 | [ORD-212](ORD-212-T216-embedders-rerankers.md) | T216 — E3a embedders, thorough: candidate matrix + licence ledger, frozen own query set, recall/MRR/nDCG, levers (chunking, MRL, quant, hybrid), the ceiling and the long-run pick | eval | **queued** |
 | 40 | [ORD-213](ORD-213-T217-model-caps-probes.md) | T217 — E4 MODEL_CAPS probes (tools, grammar, context, throughput) with provenance | eval | **queued** |
+| 41 | [ORD-214](ORD-214-T218-rerankers-stack.md) | T218 — E3b rerankers + the two-stage stack: licence ledger, rerank top-50 of best embedder and of the incumbent, lift, ceiling, long-run pick | eval | **queued** |
 
 **Block closed (2026-12-31).** ORD-173…ORD-178 all verified. **After this block** (gated): M3 T145
 (evaluation + gates — needs the finished card descriptions and a GPU-free host) and T146 (M3
