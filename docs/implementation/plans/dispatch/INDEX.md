@@ -335,12 +335,12 @@ gated on the extraction and is dispatched when it completes.
 | 25 | [ORD-198](ORD-198-T202-repl-ergonomics.md) | T202 — the REPL binary, pythonic/julia-shaped: flags, env, startup file, REPL commands, args, exit codes; `codex desk` naming | M9.5 | **done — verified** `f55f5e5` + `19ae2db` (−`--inspect`), 1401 tests, D0345 |
 | 26 | [ORD-199](ORD-199-T203-codex-home.md) | T203 — the codex home: one root `~/.codex` (`CODEX_HOME`), the §6.3 subtree layout, `codex home path\|size\|prune\|migrate` | M10 | **done** `38bab60` — 1445 passed, D0347, exit A1–A4 PASS |
 | 27 | [ORD-200](ORD-200-T204-cli-verb-seam.md) | T204 — the CLI verb seam: `codex <verb>` execs `codexd <verb>`, the heavy verb modules move to `codex-daemon`, the mount adapters as hidden `codexd` subcommands, `tools/guard/cli-deps.sh` + CI blocking guard | M9.5 | **done** `df2405b` — 1445 passed, D0349; codex 80.25 → **19.96 MB**, codexd 3.57 → 78.07 MB, `codex get` p95 64.3 → 43.9 ms; guard ok (521 crates) |
-| 28 | [ORD-201](ORD-201-T205-macfuse-row-remeasured.md) | T205 — the macFUSE FSKit adapter row re-measured now the extension is enabled (ORD-193 carry) | M9.7 | **queued** |
+| 28 | [ORD-201](ORD-201-T205-macfuse-row-remeasured.md) | T205 — the macFUSE FSKit row re-measured (extension enabled): numbers into `benches/M9.md`, capability matrix, verdict | M9.9 | **done** `cab0194` — 1445 passed, D0350 |
 | 29 | [ORD-202](ORD-202-T206-models-root.md) | T206 — the models root: `models.dir`/`CODEX_MODELS_DIR`, `codex models paths\|relocate\|verify\|prune` (hash-verified move, config switch, prune; refetch fallback) | M9.8 | **done** `9365f56` — 1421 tests, D0351; row 5 partial: data/ symlinks kept (gitignored) |
-| 30 | [ORD-203](ORD-203-T207-nfs-default.md) | T207 — U1 the NFSv4.1 default (both OS) + the transport matrix bench | M10.1 | **queued** |
-| 31 | [ORD-204](ORD-204-T208-srv-registry.md) | T208 — U2 the `srv` registry (Plan 9 /srv): IDL entries, control FS, `codex srv` | M10.2 | **queued** |
-| 32 | [ORD-205](ORD-205-T209-job-digest-placement.md) | T209 — U3 job digest + action cache + placement (provenance) | M10.3 | **queued** |
-| 33 | [ORD-206](ORD-206-T210-answer-store.md) | T210 — U3b the answer store: same question → same answer, pins, tiers, share | M10.4 | **queued** |
+| 30 | [ORD-203](ORD-203-T207-nfs-default.md) | T207 — U1 the NFSv4.1 default (both OS) + the transport matrix bench | M10.1 | **done** `d88f2e0`+`34fa527` — 1448 passed, D0352; Linux NFS leg not run on this host (CI only) |
+| 31 | [ORD-204](ORD-204-T208-srv-registry.md) | T208 — U2 the `srv` registry (Plan 9 /srv): IDL entries, control FS, `codex srv` | M10.2 | **done** `4fcd814` — 1456 passed, D0353 |
+| 32 | [ORD-205](ORD-205-T209-job-digest-placement.md) | T209 — U3 job digest + action cache + placement (provenance) | M10.3 | **done** `3a0a371` — 1466 passed, D0354 |
+| 33 | [ORD-206](ORD-206-T210-answer-store.md) | T210 — U3b the answer store: same question → same answer, pins, tiers, share | M10.4 | **done** `af81fd6` — 1484 passed, D0355 |
 | 34 | [ORD-207](ORD-207-T211-srv-cpu.md) | T211 — U4 `srv/cpu`: a remote session on a peer (PTY, lease, transcript in graph) | M10.5 | **queued** |
 | 35 | [ORD-208](ORD-208-T212-capability-handoff.md) | T212 — U5 capability handoff: a scoped srv handle to a third peer (grant chain) | M10.6 | **queued** |
 | 36 | [ORD-209](ORD-209-T213-process-model-tuning.md) | T213 — process model tuning: host+model+engine facts → knob profile with Pareto set and fallbacks | M10.7 | **queued** |
