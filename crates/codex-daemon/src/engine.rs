@@ -203,30 +203,88 @@ struct ReloadedConfig {
     path: PathBuf,
     found: bool,
     bytes: usize,
+    settings: DaemonSettings,
 }
 
-/// SIGHUP reload: re-read `config.toml` (path recorded) and the setting files; the daemon's
-/// mutable settings are `reloads` and the config read itself.
-fn reload_config() -> ReloadedConfig {
-    let home = home_dir();
-    let config_root = if let Some(root) = env_nonempty("CODEX_CONFIG_HOME") {
+/// The daemon's runtime settings, read from `config.toml`'s `[daemon]` table (ORD-197). SIGHUP
+/// re-reads them; `daemon.mode` and the unit command stay the installer's business.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+struct DaemonSettings {
+    /// `daemon.idle_stop_s`: exit 0 after this many seconds idle with no live lease and no
+    /// running job (0 = never; the default).
+    idle_stop_s: u64,
+    /// `daemon.models_idle_unload_s`: unload the model scratchpad after this many idle seconds
+    /// (round-14: 30 s). `codexd` does not host the models role yet (ORD-200), so the sweep is a
+    /// logged no-op today — the number and the timer are the policy the models role inherits.
+    models_idle_unload_s: u64,
+}
+
+/// Round-14 (§6.2): the model scratchpad is unloaded after 30 s idle.
+const DEFAULT_MODELS_IDLE_UNLOAD_S: u64 = 30;
+
+impl Default for DaemonSettings {
+    fn default() -> Self {
+        Self {
+            idle_stop_s: 0,
+            models_idle_unload_s: DEFAULT_MODELS_IDLE_UNLOAD_S,
+        }
+    }
+}
+
+/// The config root: `CODEX_CONFIG_HOME` → `XDG_CONFIG_HOME/codex` → `~/.config/codex`.
+fn config_root() -> PathBuf {
+    if let Some(root) = env_nonempty("CODEX_CONFIG_HOME") {
         PathBuf::from(root)
     } else if let Some(xdg) = env_nonempty("XDG_CONFIG_HOME") {
         PathBuf::from(xdg).join("codex")
     } else {
-        home.join(".config/codex")
-    };
-    let path = config_root.join("config.toml");
+        home_dir().join(".config/codex")
+    }
+}
+
+impl DaemonSettings {
+    /// Read `[daemon]` from `config.toml` — a missing file or a bad value is the default, never
+    /// a failed start (the daemon must come up on a broken config; `codex config` reports it).
+    fn load(path: &Path) -> Self {
+        let mut settings = Self::default();
+        let Ok(text) = fs::read_to_string(path) else {
+            return settings;
+        };
+        let Ok(table) = text.parse::<toml::Table>() else {
+            return settings;
+        };
+        if let Some(daemon) = table.get("daemon").and_then(toml::Value::as_table) {
+            if let Some(value) = daemon.get("idle_stop_s").and_then(toml::Value::as_integer) {
+                settings.idle_stop_s = u64::try_from(value).unwrap_or(0);
+            }
+            if let Some(value) = daemon
+                .get("models_idle_unload_s")
+                .and_then(toml::Value::as_integer)
+            {
+                settings.models_idle_unload_s = u64::try_from(value).unwrap_or(0);
+            }
+        }
+        settings
+    }
+}
+
+/// SIGHUP reload: re-read `config.toml` (path recorded) and the setting files; the daemon's
+/// mutable settings are `reloads`, the config read itself and the idle policy.
+fn reload_config() -> ReloadedConfig {
+    let path = config_root().join("config.toml");
+    let settings = DaemonSettings::load(&path);
     match fs::read(&path) {
         Ok(bytes) => ReloadedConfig {
             path,
             found: true,
             bytes: bytes.len(),
+            settings,
         },
         Err(_) => ReloadedConfig {
             path,
             found: false,
             bytes: 0,
+            settings,
         },
     }
 }
@@ -242,23 +300,36 @@ struct DaemonCore {
     next_job: u64,
 }
 
-/// The daemon-held DEK: unlocked at start for the daemon's lifetime, zeroized on stop.
+/// The daemon-held DEK: unlocked for the daemon's lifetime, zeroized on stop. `codexd` starts
+/// with the vault locked when the OS credential store cannot be read (a LaunchDaemon at boot
+/// runs before login, the login keychain is locked — 2-R101 §8.1): the engine still starts and
+/// reports `keystore: locked`, and the unlock is retried lazily on the first client call.
 struct VaultSlot {
     unlocked: Option<codex_secrets::Unlocked>,
     entries: Vec<String>,
+    /// How the DEK was unlocked (`keychain`, `prompt`, `env`, `lazy`), `None` while locked.
+    via: Option<&'static str>,
+    /// The vault file exists on disk.
+    present: bool,
+    /// The last lazy unlock attempt (throttles the retries to one a second).
+    last_attempt: Option<Instant>,
 }
 
 fn vault_slot_init() -> VaultSlot {
-    let locked = VaultSlot {
+    let mut slot = VaultSlot {
         unlocked: None,
         entries: Vec::new(),
+        via: None,
+        present: false,
+        last_attempt: None,
     };
     let path = codex_secrets::vault::default_path(&home_dir());
     if !path.is_file() {
-        return locked;
+        return slot;
     }
+    slot.present = true;
     let Ok(vault) = codex_secrets::Vault::open(&path) else {
-        return locked;
+        return slot;
     };
     // fallback chain: OS credential store → tty prompt → CODEX_SECRET_PASSWORD → locked
     let from_store = codex_secrets::keychain::get(
@@ -270,21 +341,93 @@ fn vault_slot_init() -> VaultSlot {
     .and_then(|text| codex_secrets::kdf::unb64(&text).ok())
     .and_then(|bytes| <[u8; 32]>::try_from(bytes.as_slice()).ok())
     .and_then(|key| vault.unlock_auto(&key).ok());
-    let unlocked = if let Some(unlocked) = from_store {
-        Some(unlocked)
+    let (unlocked, via) = if let Some(unlocked) = from_store {
+        (Some(unlocked), Some("keychain"))
     } else if let Some(password) = prompt_password("Vault password: ") {
-        vault.unlock(&password).ok()
+        match vault.unlock(&password) {
+            Ok(unlocked) => (Some(unlocked), Some("prompt")),
+            Err(_) => (None, None),
+        }
     } else if let Some(password) = env_nonempty("CODEX_SECRET_PASSWORD") {
-        vault.unlock(&password).ok()
+        match vault.unlock(&password) {
+            Ok(unlocked) => (Some(unlocked), Some("env")),
+            Err(_) => (None, None),
+        }
     } else {
-        None
+        (None, None)
     };
     let entries = if unlocked.is_some() {
         vault.list().into_iter().map(|meta| meta.name).collect()
     } else {
         Vec::new()
     };
-    VaultSlot { unlocked, entries }
+    slot.unlocked = unlocked;
+    slot.via = via;
+    slot.entries = entries;
+    slot
+}
+
+/// The lazy unlock (2-R101 §8.1): when the DEK is locked and the vault file is there, retry the
+/// OS credential store — the session may have come up since boot. Throttled to one attempt a
+/// second; the tty prompt and the env fallback stay start-time only (a daemon has no tty, and the
+/// environment does not change). Returns the keystore state after the attempt.
+fn vault_lazy_unlock(shared: &Shared) -> &'static str {
+    let mut slot = shared
+        .vault
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
+    if slot.unlocked.is_some() {
+        return "unlocked";
+    }
+    if !slot.present {
+        return "absent";
+    }
+    let now = Instant::now();
+    let due = slot
+        .last_attempt
+        .is_none_or(|at| now.duration_since(at) >= Duration::from_secs(1));
+    if due {
+        slot.last_attempt = Some(now);
+        let path = codex_secrets::vault::default_path(&home_dir());
+        let opened = codex_secrets::Vault::open(&path).ok();
+        let key = codex_secrets::keychain::get(
+            codex_secrets::keychain::VAULT_SERVICE,
+            codex_secrets::keychain::VAULT_ACCOUNT,
+        )
+        .ok()
+        .flatten()
+        .and_then(|text| codex_secrets::kdf::unb64(&text).ok())
+        .and_then(|bytes| <[u8; 32]>::try_from(bytes.as_slice()).ok());
+        if let (Some(vault), Some(key)) = (opened, key)
+            && let Ok(unlocked) = vault.unlock_auto(&key)
+        {
+            slot.entries = vault.list().into_iter().map(|meta| meta.name).collect();
+            slot.unlocked = Some(unlocked);
+            slot.via = Some("lazy");
+        }
+    }
+    if slot.unlocked.is_some() {
+        drop(slot);
+        shared.log_write("keystore", "state=unlocked via=lazy");
+        "unlocked"
+    } else {
+        "locked"
+    }
+}
+
+/// The keystore facts for `status` (2-R101 §8.1): `absent` (no vault file), `locked` (the file
+/// is there, the DEK is not), `unlocked` (with how it was unlocked).
+fn keystore_json(shared: &Shared, state: &str) -> Value {
+    let slot = shared
+        .vault
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
+    json!({
+        "state": state,
+        "present": slot.present,
+        "via": slot.via,
+        "entries": slot.entries.len(),
+    })
 }
 
 fn vault_status_json(shared: &Shared) -> Value {
@@ -293,10 +436,24 @@ fn vault_status_json(shared: &Shared) -> Value {
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     if slot.unlocked.is_some() {
-        json!({"state": "unlocked", "entries": slot.entries})
+        json!({"state": "unlocked", "entries": slot.entries, "via": slot.via})
     } else {
-        json!({"state": "locked"})
+        json!({"state": "locked", "present": slot.present})
     }
+}
+
+/// A volume the engine tracks as attached (the mount role's bookkeeping; the adapter itself is
+/// the mount daemon's — not hosted by `codexd` yet, ORD-200). Clean SIGTERM unmounts every one.
+#[derive(Debug, Clone, PartialEq, Eq)]
+struct MountEntry {
+    volume: String,
+    adapter: String,
+}
+
+/// The mount role's registry: what the engine has been asked to attach, unmounted on SIGTERM.
+#[derive(Debug, Default)]
+struct MountsRole {
+    attached: Vec<MountEntry>,
 }
 
 struct Shared {
@@ -311,6 +468,16 @@ struct Shared {
     /// The cross-process lease arbiter (T180): leases + the monotonic fencing token, persisted
     /// to `leases.json` under the state root so restarts never reuse a token.
     arbiter: Mutex<ArbiterSlot>,
+    /// The last client request (epoch seconds): the idle policy measures from here.
+    last_activity: std::sync::atomic::AtomicU64,
+    /// The idle policy (ORD-197): `daemon.idle_stop_s`, `daemon.models_idle_unload_s`.
+    settings: Mutex<DaemonSettings>,
+    /// The model scratchpad sweep already logged for this idle window.
+    idle_swept: AtomicBool,
+    /// The cron scheduler thread is up (the scheduler role's own state).
+    cron: Arc<AtomicBool>,
+    /// The mounts role's registry (unmounted on a clean SIGTERM).
+    mounts: Mutex<MountsRole>,
 }
 
 /// The daemon's lease table and the host label stamped on every lease it grants.
@@ -429,6 +596,145 @@ impl Shared {
             .unwrap_or_else(std::sync::PoisonError::into_inner)
             .clone()
     }
+
+    /// Note a client request: the idle policy measures from here.
+    fn touch(&self) {
+        self.last_activity.store(now_epoch(), Ordering::SeqCst);
+        self.idle_swept.store(false, Ordering::SeqCst);
+    }
+
+    /// Seconds since the last client request.
+    fn idle_for(&self, now: u64) -> u64 {
+        now.saturating_sub(self.last_activity.load(Ordering::SeqCst))
+    }
+
+    fn settings(&self) -> DaemonSettings {
+        *self
+            .settings
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+    }
+
+    fn set_settings(&self, settings: DaemonSettings) {
+        *self
+            .settings
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner) = settings;
+    }
+
+    fn live_lease_count(&self, now: u64) -> usize {
+        let mut slot = self
+            .arbiter
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        slot.table.live(now).len()
+    }
+}
+
+/// The roles the engine reports on `status` (ORD-197; 2-R101 §3.5): one engine view instead of
+/// a status command per role. A role `codexd` does not host yet says so (`hosted: false` with the
+/// reason) rather than pretending to be up; the scheduler and the arbiter are this binary's own.
+fn roles_json(shared: &Shared) -> Value {
+    let now = now_epoch();
+    let settings = shared.settings();
+    let (jobs_running, jobs_queued) = {
+        let core = shared.core();
+        (core.state.workers, core.state.queue_depth)
+    };
+    let attached: Vec<Value> = shared
+        .mounts
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner)
+        .attached
+        .iter()
+        .map(|entry| json!({"volume": entry.volume, "adapter": entry.adapter}))
+        .collect();
+    let (leases, next_token) = {
+        let mut slot = shared
+            .arbiter
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        (slot.table.live(now).len(), slot.table.next_token)
+    };
+    json!({
+        "node": {
+            "hosted": false,
+            "up": false,
+            "peers": 0,
+            "detail": "the node role (iroh/libp2p serve) lands in codexd with ORD-200",
+        },
+        "models": {
+            "hosted": false,
+            "loaded": 0,
+            "idle_unload_s": settings.models_idle_unload_s,
+            "detail": "the models role (serve, scratchpad unload after 30 s idle) lands with ORD-200",
+        },
+        "mounts": {
+            "hosted": false,
+            "attached": attached,
+            "adapter": Value::Null,
+            "detail": "the mount daemon lands with ORD-200; this registry is the engine's own bookkeeping",
+        },
+        "scheduler": {
+            "cron": if shared.cron.load(Ordering::SeqCst) { "running" } else { "stopped" },
+            "jobs_running": jobs_running,
+            "jobs_queued": jobs_queued,
+        },
+        "arbiter": {
+            "leases": leases,
+            "next_token": next_token,
+        },
+        "index": {
+            "hosted": false,
+            "ready": false,
+            "detail": "the index role (tantivy) lands with ORD-200",
+        },
+        "idle": {
+            "idle_s": shared.idle_for(now),
+            "idle_stop_s": settings.idle_stop_s,
+        },
+    })
+}
+
+/// The idle policy sweep (ORD-197), called on every accept-loop wake: log the model-scratchpad
+/// unload once per idle window at `daemon.models_idle_unload_s` (round-14: 30 s) and stop the
+/// engine with exit 0 at `daemon.idle_stop_s` when no lease is live and no job is running.
+/// Returns true when the daemon should stop.
+fn idle_tick(shared: &Arc<Shared>) -> bool {
+    let settings = shared.settings();
+    let now = now_epoch();
+    let idle = shared.idle_for(now);
+    if settings.models_idle_unload_s > 0
+        && idle >= settings.models_idle_unload_s
+        && !shared.idle_swept.swap(true, Ordering::SeqCst)
+    {
+        shared.log_write(
+            "idle",
+            &format!(
+                "models_loaded=0 scratchpad=unloaded idle_s={idle} threshold_s={}",
+                settings.models_idle_unload_s
+            ),
+        );
+    }
+    if settings.idle_stop_s > 0 && idle >= settings.idle_stop_s {
+        let leases = shared.live_lease_count(now);
+        let jobs = {
+            let core = shared.core();
+            active_job_count(&core)
+        };
+        if leases == 0 && jobs == 0 {
+            shared.log_write(
+                "idle",
+                &format!(
+                    "stop idle_s={idle} stop_after_s={} leases=0 jobs=0",
+                    settings.idle_stop_s
+                ),
+            );
+            shared.request_shutdown("idle");
+            return true;
+        }
+    }
+    false
 }
 
 fn refresh_counts(core: &mut DaemonCore) {
@@ -932,6 +1238,8 @@ fn respond(line: &str, shared: &Arc<Shared>) -> Reply {
             handoff_exit: false,
         };
     };
+    // A valid request: the idle policy measures from the last one.
+    shared.touch();
     let reply = match object.get("op").and_then(Value::as_str) {
         Some("ping") => {
             let core = shared.core();
@@ -968,7 +1276,12 @@ fn respond(line: &str, shared: &Arc<Shared>) -> Reply {
                 let core = shared.core();
                 core.state.to_json()
             };
+            // Lazy unlock: the first client call after boot is where a locked keystore retries
+            // (2-R101 §8.1) — the session is up by then.
+            let keystore = vault_lazy_unlock(shared);
+            state["keystore"] = keystore_json(shared, keystore);
             state["vault"] = vault_status_json(shared);
+            state["roles"] = roles_json(shared);
             state["leases"] = json!(arbiter_live_json(shared));
             state.to_string()
         }
@@ -1090,12 +1403,88 @@ fn respond(line: &str, shared: &Arc<Shared>) -> Reply {
             json!({"ok": true, "token": token, "released": released}).to_string()
         }
         Some("lease.list") => json!({"ok": true, "leases": arbiter_live_json(shared)}).to_string(),
+        Some("mount.attach") => {
+            let volume = object
+                .get("volume")
+                .and_then(Value::as_str)
+                .unwrap_or("")
+                .to_string();
+            let adapter = object
+                .get("adapter")
+                .and_then(Value::as_str)
+                .unwrap_or("fuse")
+                .to_string();
+            if volume.is_empty() || !volume.starts_with('/') {
+                json!({"ok": false, "error": "E_VALIDATION", "message": "volume must be an absolute path"})
+                    .to_string()
+            } else {
+                let mut mounts = shared
+                    .mounts
+                    .lock()
+                    .unwrap_or_else(std::sync::PoisonError::into_inner);
+                let entry = MountEntry { volume, adapter };
+                let existing = mounts
+                    .attached
+                    .iter()
+                    .position(|item| item.volume == entry.volume);
+                if let Some(index) = existing {
+                    mounts.attached[index] = entry.clone();
+                } else {
+                    mounts.attached.push(entry.clone());
+                }
+                let attached = mounts.attached.len();
+                drop(mounts);
+                shared.log_write(
+                    "mount",
+                    &format!(
+                        "attach volume={} adapter={} attached={attached}",
+                        entry.volume, entry.adapter
+                    ),
+                );
+                json!({"ok": true, "volume": entry.volume, "adapter": entry.adapter, "attached": attached})
+                    .to_string()
+            }
+        }
+        Some("mount.detach") => {
+            let volume = object
+                .get("volume")
+                .and_then(Value::as_str)
+                .unwrap_or("")
+                .to_string();
+            let mut mounts = shared
+                .mounts
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner);
+            let before = mounts.attached.len();
+            mounts.attached.retain(|item| item.volume != volume);
+            let detached = before != mounts.attached.len();
+            let attached = mounts.attached.len();
+            drop(mounts);
+            if detached {
+                shared.log_write("unmount", &format!("volume={volume} attached={attached}"));
+            }
+            json!({"ok": true, "volume": volume, "detached": detached, "attached": attached})
+                .to_string()
+        }
+        Some("mount.list") => {
+            let attached: Vec<Value> = shared
+                .mounts
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner)
+                .attached
+                .iter()
+                .map(|entry| json!({"volume": entry.volume, "adapter": entry.adapter}))
+                .collect();
+            json!({"ok": true, "attached": attached}).to_string()
+        }
         Some("vault.status") => {
+            vault_lazy_unlock(shared);
             let mut value = vault_status_json(shared);
             value["ok"] = json!(true);
             value.to_string()
         }
         Some("vault.get") => {
+            vault_lazy_unlock(shared);
             let key = object
                 .get("key")
                 .and_then(Value::as_str)
@@ -1509,18 +1898,26 @@ pub fn run_daemon(
         shutdown_reason: Mutex::new(None),
         session_lock: Mutex::new(()),
         arbiter: Mutex::new(arbiter),
+        last_activity: std::sync::atomic::AtomicU64::new(now_epoch()),
+        settings: Mutex::new(DaemonSettings::load(&config_root().join("config.toml"))),
+        idle_swept: AtomicBool::new(false),
+        cron: Arc::new(AtomicBool::new(false)),
+        mounts: Mutex::new(MountsRole::default()),
     });
     {
-        let vault_state = if shared
-            .vault
-            .lock()
-            .unwrap_or_else(std::sync::PoisonError::into_inner)
-            .unlocked
-            .is_some()
-        {
-            "state=unlocked"
-        } else {
-            "state=locked"
+        let (unlocked, present) = {
+            let slot = shared
+                .vault
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner);
+            (slot.unlocked.is_some(), slot.present)
+        };
+        let vault_state = match (unlocked, present) {
+            (true, _) => "state=unlocked",
+            // A LaunchDaemon starts before login: the login keychain is locked, the vault file
+            // is there, the DEK is not. The engine starts anyway and unlocks lazily (2-R101 §8.1).
+            (false, true) => "state=locked at_start=true lazy=on",
+            (false, false) => "state=absent",
         };
         shared.log_write("vault", vault_state);
     }
@@ -1575,6 +1972,7 @@ pub fn run_daemon(
     let cron_stop = Arc::new(AtomicBool::new(false));
     let cron_handle = {
         let stop = cron_stop.clone();
+        let cron_started = shared.cron.clone();
         thread::spawn(move || {
             let Ok(rt) = tokio::runtime::Builder::new_current_thread()
                 .enable_all()
@@ -1609,10 +2007,12 @@ pub fn run_daemon(
                 if scheduler.start().await.is_err() {
                     return;
                 }
+                cron_started.store(true, Ordering::SeqCst);
                 while !stop.load(Ordering::SeqCst) {
                     tokio::time::sleep(Duration::from_millis(250)).await;
                 }
                 scheduler.stop().await;
+                cron_started.store(false, Ordering::SeqCst);
             });
         })
     };
@@ -1645,6 +2045,7 @@ pub fn run_daemon(
             }
             Ok(signal) if signal == SIGHUP => {
                 let reloaded = reload_config();
+                shared.set_settings(reloaded.settings);
                 {
                     let mut core = shared.core();
                     core.state.reloads = core.state.reloads.saturating_add(1);
@@ -1653,11 +2054,13 @@ pub fn run_daemon(
                     shared.log_write(
                         "reload",
                         &format!(
-                            "reloads={} config={} found={} bytes={}",
+                            "reloads={} config={} found={} bytes={} idle_stop_s={} models_idle_unload_s={}",
                             reloads,
                             reloaded.path.display(),
                             reloaded.found,
-                            reloaded.bytes
+                            reloaded.bytes,
+                            reloaded.settings.idle_stop_s,
+                            reloaded.settings.models_idle_unload_s
                         ),
                     );
                 }
@@ -1665,6 +2068,9 @@ pub fn run_daemon(
             Ok(_) => {}
             Err(mpsc::RecvTimeoutError::Timeout) => {}
             Err(mpsc::RecvTimeoutError::Disconnected) => break,
+        }
+        if idle_tick(&shared) {
+            break;
         }
     }
 
@@ -1687,6 +2093,44 @@ pub fn run_daemon(
         let _ = handle.join();
     }
     drop(listener);
+    // Clean stop (ORD-197): unmount the volumes the engine tracks, persist the lease table, then
+    // zeroize the vault, remove the socket and mark the state stopped. Crash-only on top: every
+    // file above is the same file a SIGKILL leaves behind, and the next start re-reads it.
+    {
+        let volumes: Vec<MountEntry> = {
+            let mut mounts = shared
+                .mounts
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner);
+            std::mem::take(&mut mounts.attached)
+        };
+        if volumes.is_empty() {
+            shared.log_write("unmount", "volumes=0");
+        } else {
+            for entry in &volumes {
+                shared.log_write(
+                    "unmount",
+                    &format!("volume={} adapter={}", entry.volume, entry.adapter),
+                );
+            }
+        }
+    }
+    {
+        let mut slot = shared
+            .arbiter
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        let live = slot.table.live(now_epoch()).len();
+        arbiter_persist(&shared.state_root, &slot.table);
+        shared.log_write(
+            "leases",
+            &format!(
+                "persisted={} live={live} next_token={}",
+                slot.table.leases.len(),
+                slot.table.next_token
+            ),
+        );
+    }
     {
         let mut slot = shared
             .vault

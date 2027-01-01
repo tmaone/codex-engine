@@ -106,9 +106,9 @@ const SECTIONS: &[SectionSpec] = &[
         keys: &[
             KeySpec {
                 key: "mode",
-                ty: Ty::Enum(&["user", "system"]),
-                default: "\"user\"",
-                desc: "which service scope `codex daemon` targets (user or system)",
+                ty: Ty::Enum(&["auto", "user", "system"]),
+                default: "\"auto\"",
+                desc: "which service scope `codex daemon` targets: auto proposes the system scope and falls back to the user scope on refusal",
             },
             KeySpec {
                 key: "autostart",

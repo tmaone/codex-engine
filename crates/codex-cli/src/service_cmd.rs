@@ -48,10 +48,8 @@ const LAUNCHD_PLIST: &str = r#"<?xml version="1.0" encoding="UTF-8"?>
     <string>dev.codex.engine.daemon</string>
 {{USER_LINES}}    <key>ProgramArguments</key>
     <array>
-        <string>{{BIN}}</string>
-        <string>daemon</string>
-        <string>run</string>
-    </array>
+        <string>{{ENGINE}}</string>
+{{ENGINE_ARG_LINES}}    </array>
     <key>RunAtLoad</key>
     <true/>
     <key>KeepAlive</key>
@@ -83,8 +81,8 @@ After=network.target
 
 [Service]
 Type=simple
-{{USER_LINES}}ExecStart={{BIN}} daemon run
-Restart=on-failure
+{{USER_LINES}}ExecStart={{ENGINE}}{{ENGINE_ARGS}}
+Restart=always
 RestartSec=2
 Environment=CODEX_STATE_DIR={{STATE_DIR}}
 Environment=CODEX_SOCKET={{SOCKET}}
@@ -99,8 +97,8 @@ const OPENRC_SCRIPT: &str = r#"#!/sbin/openrc-run
 name="codex-daemon"
 {{USER_LINES}}
 description="Codex Engine daemon"
-command="{{BIN}}"
-command_args="daemon run"
+command="{{ENGINE}}"
+command_args="{{ENGINE_ARGS_RAW}}"
 command_background="yes"
 pidfile="/run/codex-daemon.pid"
 output_log="{{STATE_DIR}}/logs/daemon.out"
@@ -186,6 +184,10 @@ struct ServiceContext {
     manager: ManagerKind,
     scope: Scope,
     binary: String,
+    /// The command the unit runs (ORD-197): `codexd run`, or the compat `codex daemon run`
+    /// when no engine binary is installed beside `codex`.
+    engine: String,
+    engine_args: Vec<String>,
     uid: String,
     state_dir: PathBuf,
     socket: PathBuf,
@@ -209,10 +211,13 @@ impl ServiceContext {
             Scope::System => installing_identity(&home)?,
             Scope::User => (String::new(), String::new()),
         };
+        let (engine, engine_args) = engine_command(&binary);
         Ok(Self {
             manager,
             scope,
             binary,
+            engine,
+            engine_args,
             uid,
             state_dir,
             socket,
@@ -475,34 +480,73 @@ pub(crate) fn run_command(command: ServiceCommand) -> Result<String, CodexError>
     run(op, &options)
 }
 
-/// Scope precedence: `--system` flag > env `CODEX_DAEMON_MODE` > config `daemon.mode` > `user`.
-fn scope_from(flag: bool, env_value: Option<&str>, config_value: Option<&str>) -> Scope {
-    if flag {
-        return Scope::System;
+/// Scope precedence (2-R101 §8.1): `--system` / `--user` flag > env `CODEX_DAEMON_MODE` >
+/// config `daemon.mode` > **proposed: the system scope first**, falling back to the user scope
+/// when the elevated consent is refused. `proposed` is true only for that last case — the
+/// installer may then fall back to `user` without asking again.
+fn scope_from(
+    system_flag: bool,
+    user_flag: bool,
+    env_value: Option<&str>,
+    config_value: Option<&str>,
+) -> Result<(Scope, bool), CodexError> {
+    if system_flag && user_flag {
+        return Err(validation(
+            "--system and --user are exclusive: pick one (no flag proposes the system scope and falls back to the user scope on refusal)",
+        ));
     }
-    let pick = |value: &str| -> Option<Scope> {
+    if user_flag {
+        return Ok((Scope::User, false));
+    }
+    if system_flag {
+        return Ok((Scope::System, false));
+    }
+    let pick = |value: &str| -> Option<(Scope, bool)> {
         match value.trim() {
-            "system" => Some(Scope::System),
-            "user" => Some(Scope::User),
+            "auto" => Some((Scope::System, true)),
+            "system" => Some((Scope::System, false)),
+            "user" => Some((Scope::User, false)),
             _ => None,
         }
     };
-    env_value
+    if let Some(choice) = env_value
         .and_then(pick)
         .or_else(|| config_value.and_then(pick))
-        .unwrap_or(Scope::User)
+    {
+        return Ok(choice);
+    }
+    Ok((Scope::System, true))
 }
 
-fn resolve_scope(flag: bool) -> Scope {
+fn resolve_scope(options: &ServiceOptions) -> Result<(Scope, bool), CodexError> {
     let env_value = env_nonempty("CODEX_DAEMON_MODE");
     let config_value = crate::config_cmd::palette_string("daemon", "mode");
-    scope_from(flag, env_value.as_deref(), config_value.as_deref())
+    scope_from(
+        options.system,
+        options.user,
+        env_value.as_deref(),
+        config_value.as_deref(),
+    )
+}
+
+/// An elevated-step refusal: the consent was declined, the grant was not there, or the elevated
+/// path is not set up at all. The only errors the system-first proposal falls back to the user
+/// scope on.
+fn is_refusal(error: &CodexError) -> bool {
+    matches!(
+        error,
+        CodexError::Coded(payload)
+            if matches!(
+                payload.code,
+                ErrorCode::GrantDenied | ErrorCode::Forbidden | ErrorCode::NeedsElevation
+            )
+    )
 }
 
 fn run(op: ServiceOp, options: &ServiceOptions) -> Result<String, CodexError> {
     let manager = resolve_manager(options.manager.map(manager_from_arg));
-    let scope = resolve_scope(options.system);
-    let ctx = ServiceContext::new(manager, scope)?;
+    let (scope, proposed) = resolve_scope(options)?;
+    let mut ctx = ServiceContext::new(manager, scope)?;
 
     if op == ServiceOp::Unit {
         return render_unit_output(&ctx, options.json);
@@ -555,7 +599,36 @@ fn run(op: ServiceOp, options: &ServiceOptions) -> Result<String, CodexError> {
     let live = env_nonempty(LIVE_ENV).as_deref() == Some("1");
     let mut runner = ProcessRunner { live };
     let mut notes = Vec::new();
-    execute_steps(&steps, &ctx, &mut runner, &mut notes, live)?;
+    let mut executed = execute_steps(&steps, &ctx, &mut runner, &mut notes, live);
+    if let Err(error) = &executed
+        && proposed
+        && scope == Scope::System
+        && matches!(op, ServiceOp::Install | ServiceOp::Load)
+        && is_refusal(error)
+    {
+        // 2-R101 §8.1: the system scope was proposed and the consent was refused — fall back to
+        // the user scope instead of failing the install.
+        let refused = match error {
+            CodexError::Coded(payload) => payload.message.clone(),
+            other => other.to_string(),
+        };
+        let user_ctx = ServiceContext::new(manager, Scope::User)?;
+        let current_user = user_ctx
+            .unit_path
+            .as_ref()
+            .and_then(|path| fs::read_to_string(path).ok());
+        let user_steps = manager_for(manager).plan(op, &user_ctx, current_user.as_deref())?;
+        ensure_logs_dir(&user_ctx)?;
+        let mut user_notes = Vec::new();
+        executed = execute_steps(&user_steps, &user_ctx, &mut runner, &mut user_notes, live);
+        notes = user_notes;
+        notes.push(format!(
+            "system scope refused ({refused}); the user scope was installed instead"
+        ));
+        ctx = user_ctx;
+        steps = user_steps;
+    }
+    executed?;
 
     if options.json {
         return Ok(render_plan_json(op, &ctx, options, &steps, true, &notes).to_string() + "\n");
@@ -769,28 +842,63 @@ fn systemd_quote(arg: &str) -> String {
 fn render_unit(manager: ManagerKind, ctx: &ServiceContext) -> String {
     let state = ctx.state_dir.display().to_string();
     let socket = ctx.socket.display().to_string();
-    let bin = ctx.binary.clone();
+    let engine = ctx.engine.clone();
+    let engine_args = ctx.engine_args.join(" ");
+    let xml_args: Vec<String> = ctx
+        .engine_args
+        .iter()
+        .map(|arg| format!("        <string>{}</string>\n", xml_escape(arg)))
+        .collect();
+    let xml_args = xml_args.concat();
     let user_lines = ctx.user_lines();
     match manager {
         ManagerKind::Launchd => LAUNCHD_PLIST
-            .replace("{{BIN}}", &xml_escape(&bin))
+            .replace("{{ENGINE}}", &xml_escape(&engine))
+            .replace("{{ENGINE_ARG_LINES}}", &xml_args)
             .replace("{{STATE_DIR}}", &xml_escape(&state))
             .replace("{{SOCKET}}", &xml_escape(&socket))
             .replace("{{OUT}}", &xml_escape(&format!("{state}/logs/daemon.out")))
             .replace("{{ERR}}", &xml_escape(&format!("{state}/logs/daemon.err")))
             .replace("{{USER_LINES}}", &user_lines),
         ManagerKind::Systemd => SYSTEMD_UNIT_TEMPLATE
-            .replace("{{BIN}}", &systemd_quote(&bin))
+            .replace("{{ENGINE}}", &systemd_quote(&engine))
+            .replace(
+                "{{ENGINE_ARGS}}",
+                &ctx.engine_args
+                    .iter()
+                    .map(|arg| format!(" {}", systemd_quote(arg)))
+                    .collect::<String>(),
+            )
             .replace("{{STATE_DIR}}", &state)
             .replace("{{SOCKET}}", &socket)
             .replace("{{USER_LINES}}", &user_lines),
         ManagerKind::Openrc => OPENRC_SCRIPT
-            .replace("{{BIN}}", &bin)
+            .replace("{{ENGINE}}", &engine)
+            .replace("{{ENGINE_ARGS_RAW}}", &engine_args)
             .replace("{{STATE_DIR}}", &state)
             .replace("{{SOCKET}}", &socket)
             .replace("{{USER_LINES}}", &user_lines),
         ManagerKind::None => String::new(),
     }
+}
+
+/// The command the unit runs (ORD-197): the engine binary `codexd` (`$CODEXD`, else beside
+/// `codex`) with `run`, or the compat entry `<codex> daemon run` when no engine binary is
+/// installed — so an installed unit names the engine, and a checkout without one still renders.
+fn engine_command(binary: &str) -> (String, Vec<String>) {
+    if let Some(explicit) = env_nonempty("CODEXD") {
+        return (explicit, vec!["run".to_string()]);
+    }
+    if let Some(dir) = Path::new(binary).parent() {
+        let candidate = dir.join("codexd");
+        if candidate.is_file() {
+            return (candidate.display().to_string(), vec!["run".to_string()]);
+        }
+    }
+    (
+        binary.to_string(),
+        vec!["daemon".to_string(), "run".to_string()],
+    )
 }
 
 fn render_openrc_conf(ctx: &ServiceContext) -> String {
@@ -1064,6 +1172,16 @@ fn render_unit_output(ctx: &ServiceContext, json_output: bool) -> Result<String,
     map.insert("template".to_string(), Value::String(template.clone()));
     map.insert("content".to_string(), Value::String(template));
     map.insert("binary".to_string(), Value::String(ctx.binary.clone()));
+    map.insert("engine".to_string(), Value::String(ctx.engine.clone()));
+    map.insert(
+        "engine_args".to_string(),
+        Value::Array(
+            ctx.engine_args
+                .iter()
+                .map(|arg| Value::String(arg.clone()))
+                .collect(),
+        ),
+    );
     map.insert(
         "state_dir".to_string(),
         Value::String(ctx.state_dir.display().to_string()),
@@ -1366,7 +1484,7 @@ fn status_output(ctx: &ServiceContext, json_output: bool) -> Result<String, Code
                 .unwrap_or_else(|| "null".to_string())
         };
         return Ok(format!(
-            "manager: {}\nunit: {}\ninstalled: {installed}\nloaded: {loaded}\nrunning: {running}\npid: {}\nlive: {}\nuptime_s: {}\nversion: {}\nsocket: {}\nworkers: {}\nqueue_depth: {}\nlast_restart: {}\nreloads: {}\nleases: {}\nsegment: {}\n",
+            "manager: {}\nunit: {}\ninstalled: {installed}\nloaded: {loaded}\nrunning: {running}\npid: {}\nlive: {}\nuptime_s: {}\nversion: {}\nsocket: {}\nworkers: {}\nqueue_depth: {}\nlast_restart: {}\nreloads: {}\nleases: {}\nkeystore: {}\nroles: {}\nsegment: {}\n",
             ctx.manager.name(),
             ctx.unit_path
                 .as_ref()
@@ -1387,6 +1505,22 @@ fn status_output(ctx: &ServiceContext, json_output: bool) -> Result<String, Code
                 .unwrap_or_else(|| "null".to_string()),
             optional(daemon.reloads),
             daemon.leases.len(),
+            daemon
+                .keystore
+                .as_ref()
+                .and_then(|value| value.get("state"))
+                .and_then(Value::as_str)
+                .unwrap_or("unknown"),
+            daemon
+                .roles
+                .as_ref()
+                .map(|roles| {
+                    roles
+                        .as_object()
+                        .map(|map| map.keys().cloned().collect::<Vec<_>>().join(","))
+                        .unwrap_or_default()
+                })
+                .unwrap_or_else(|| "unknown".to_string()),
             segment
         ));
     }
@@ -1412,6 +1546,8 @@ fn status_output(ctx: &ServiceContext, json_output: bool) -> Result<String, Code
         "last_restart": daemon.last_restart,
         "reloads": daemon.reloads,
         "vault": daemon.vault,
+        "keystore": daemon.keystore,
+        "roles": daemon.roles,
         "leases": daemon.leases,
         "segment": segment,
     });
@@ -2119,7 +2255,7 @@ fn run_upgrade(
     // installing user in either scope, and the socket and state directory are the same — so the
     // handoff is the same procedure in both scopes (T191): the system unit's ExecStart names the
     // binary the handoff replaces, and its scope is reported in the result.
-    let scope = resolve_scope(options.system);
+    let (scope, _proposed) = resolve_scope(options)?;
     let manager = resolve_manager(options.manager.map(manager_from_arg));
     let ctx = ServiceContext::new(manager, scope)?;
     let target = upgrade_target(to);
@@ -2449,8 +2585,12 @@ fn execute_elevated(step: &PlanStep) -> Result<(), CodexError> {
         }
         StepAction::Read => return Ok(()),
     };
-    let config = codex_elevated::load_config()
-        .map_err(|error| validation(format!("elevated config unavailable: {error}")))?;
+    let config = codex_elevated::load_config().map_err(|error| {
+        coded(
+            ErrorCode::NeedsElevation,
+            format!("elevated config unavailable: {error}"),
+        )
+    })?;
     let server = ElevatedServer::new(config);
     crate::block_on(async move { server.execute(op).await })
         .map(|_result| ())

@@ -728,3 +728,24 @@ M5 **closed** (2026-12-30): `tests/M5-EXIT.md`; carried item: zsh/bash adapters 
   only; split `domain` out or feature-gate `ort`).
 - Records: D343; exit `tests/SURFACES-EXIT.md`; results `SURFACES-RESULTS.md`. Commit on `main`,
   not pushed.
+
+## T201 the engine's autonomy — unit runs `codexd`, system-first install, locked-keychain boot, roles, SIGHUP/idle, auto-spawn, clean SIGTERM (2027-01-01)
+
+- **The unit runs the engine.** `daemon unit` renders `codexd run` (`$CODEXD` → sibling `codexd` →
+  compat `<codex> daemon run`); systemd `Restart=always`; launchd `RunAtLoad` + `KeepAlive`.
+  Unit JSON carries `engine` + `engine_args`.
+- **System-first install.** `daemon install` with no flag/env/config proposes the system scope and
+  falls back to the user scope on refusal (`E_NEEDS_ELEVATION`/`E_GRANT_DENIED`/`E_FORBIDDEN`), with
+  a note; `--user`/`--system` override; `daemon.mode` gains `auto` (default) as the proposal's
+  spelling. `elevated config unavailable` is now `E_NEEDS_ELEVATION`.
+- **Locked keystore at boot.** the engine starts anyway, reports `keystore: locked`, unlocks lazily
+  on the first client call (1 s throttle); `status` carries `keystore` + `roles` (node, models,
+  mounts, scheduler, arbiter, index, idle; `hosted: false` where ORD-200 will host it).
+- **Autonomy.** SIGHUP re-reads `[daemon]` (`idle_stop_s`, `models_idle_unload_s` = 30 s);
+  `idle_stop_s` exits 0 when idle with no lease/job; clean SIGTERM unmounts the tracked volumes
+  (`mount.attach`/`detach`/`list`) and persists the lease table; auto-spawn (`codexd run --detach`,
+  30→400 ms backoff, ≤ 2.5 s) on first client miss; **decision**: no OS socket activation (D344 §7).
+- Tests: `crates/codex-cli/tests/engine_autonomy.rs` (9) + updated `service_cli.rs`/`convergence_f.rs`.
+- Records: D344; exit `tests/ENGINE-AUTONOMY-EXIT.md`; results `ENGINE-AUTONOMY-RESULTS.md`.
+- **Carried**: socket activation + libexec `codexd` path; the node/models/mounts/index roles in
+  `codexd`; the daemon-verb crates + full `tools/guard/cli-deps.sh` — all ORD-200.

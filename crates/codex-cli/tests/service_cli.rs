@@ -131,7 +131,17 @@ fn json_of(text: &str) -> Value {
 }
 
 fn plan(fixture: &Fixture, op: &str, manager: &str) -> Value {
-    let out = expect_ok(fixture.codex(&["service", op, "--print", "--json", "--manager", manager]));
+    // `--user` pins the user scope: with no flag `daemon install` proposes the system scope
+    // (ORD-197, 2-R101 §8.1) — the system proposal is exercised in `engine_autonomy.rs`.
+    let out = expect_ok(fixture.codex(&[
+        "service",
+        op,
+        "--print",
+        "--json",
+        "--manager",
+        manager,
+        "--user",
+    ]));
     json_of(&out)
 }
 
@@ -193,6 +203,7 @@ fn unit_launchd_is_a_well_formed_plist_with_required_keys() {
         "--print",
         "--manager",
         "launchd",
+        "--user",
         "--json",
     ]));
     let value = json_of(&out);
@@ -204,8 +215,15 @@ fn unit_launchd_is_a_well_formed_plist_with_required_keys() {
     assert!(content.contains("<key>Label</key>"));
     assert!(content.contains("<string>dev.codex.engine.daemon</string>"));
     assert!(content.contains("<key>ProgramArguments</key>"));
-    assert!(content.contains("<string>daemon</string>"));
+    // the unit runs the engine binary (`codexd run`, ORD-197), not `codex daemon run`
+    let engine = value["engine"].as_str().expect("engine");
+    assert!(engine.ends_with("codexd"), "engine path: {engine}");
+    assert!(
+        content.contains(&format!("<string>{engine}</string>")),
+        "engine path missing from plist"
+    );
     assert!(content.contains("<string>run</string>"));
+    assert!(!content.contains("<string>daemon</string>"));
     assert!(content.contains("<key>RunAtLoad</key>"));
     assert!(content.contains("<true/>"));
     assert!(content.contains("<key>KeepAlive</key>"));
@@ -224,10 +242,7 @@ fn unit_launchd_is_a_well_formed_plist_with_required_keys() {
     );
     let binary = value["binary"].as_str().expect("binary");
     assert!(binary.ends_with("codex"), "binary path: {binary}");
-    assert!(
-        content.contains(&format!("<string>{binary}</string>")),
-        "binary path missing from plist"
-    );
+    let _ = binary;
     // The socket path is under Library on macOS (never $TMPDIR), and under the runtime/state
     // path on Linux.
     let socket = value["socket"].as_str().expect("socket");
@@ -262,6 +277,7 @@ fn unit_socket_falls_back_when_xdg_runtime_dir_is_unset() {
         "--print",
         "--manager",
         "launchd",
+        "--user",
         "--json",
     ])));
     let socket = value["socket"].as_str().expect("socket");
@@ -281,6 +297,7 @@ fn unit_systemd_and_openrc_templates_have_required_keys() {
         "--print",
         "--manager",
         "systemd",
+        "--user",
         "--json",
     ])));
     assert_eq!(value["manager"], "systemd");
@@ -291,14 +308,16 @@ fn unit_systemd_and_openrc_templates_have_required_keys() {
     assert!(content.contains("Description=Codex Engine daemon"));
     assert!(content.contains("[Service]"));
     assert!(content.contains("ExecStart="));
-    assert!(content.contains(" daemon run\n"));
-    assert!(content.contains("Restart=on-failure"));
+    assert!(content.contains(" run\n"));
+    assert!(content.contains("Restart=always"));
+    assert!(!content.contains("Restart=on-failure"));
     assert!(content.contains("Environment=CODEX_STATE_DIR="));
     assert!(content.contains("Environment=CODEX_SOCKET="));
     assert!(content.contains("[Install]"));
     assert!(content.contains("WantedBy=default.target"));
-    let binary = value["binary"].as_str().expect("binary");
-    assert!(content.contains(&format!("ExecStart={binary} daemon run")));
+    let engine = value["engine"].as_str().expect("engine");
+    assert!(engine.ends_with("codexd"), "engine path: {engine}");
+    assert!(content.contains(&format!("ExecStart={engine} run")));
 
     let openrc = expect_ok(fixture.codex(&[
         "service",
@@ -306,6 +325,7 @@ fn unit_systemd_and_openrc_templates_have_required_keys() {
         "--print",
         "--manager",
         "openrc",
+        "--user",
         "--json",
     ]));
     let openrc = json_of(&openrc);
@@ -313,7 +333,7 @@ fn unit_systemd_and_openrc_templates_have_required_keys() {
     assert_eq!(openrc["path"], "/etc/init.d/codex-daemon");
     let script = openrc["content"].as_str().expect("openrc script");
     assert!(script.contains("#!/sbin/openrc-run"));
-    assert!(script.contains("command_args=\"daemon run\""));
+    assert!(script.contains("command_args=\"run\""));
     assert!(script.contains("export CODEX_SOCKET="));
     assert_eq!(openrc["conf_d_path"], "/etc/conf.d/codex-daemon");
     assert!(openrc["conf_d_content"].as_str().is_some());
@@ -470,7 +490,7 @@ fn install_print_writes_nothing_for_both_managers() {
     assert!(!fixture.config.join("systemd").exists());
 
     // Non-print install writes the one unit file 0600 and skips manager commands unless live.
-    let output = fixture.codex(&["service", "install", "--manager", "launchd"]);
+    let output = fixture.codex(&["service", "install", "--manager", "launchd", "--user"]);
     let text = expect_ok(output);
     let path = fixture.launchd_path();
     assert!(path.is_file());
@@ -506,7 +526,14 @@ fn status_shape_without_unit_and_managers() {
         assert!(value["pid"].is_null(), "{manager}");
         assert_eq!(value["manager"], manager);
     }
-    let text = expect_ok(fixture.codex(&["service", "status", "--json", "--manager", "launchd"]));
+    let text = expect_ok(fixture.codex(&[
+        "service",
+        "status",
+        "--json",
+        "--manager",
+        "launchd",
+        "--user",
+    ]));
     let value = json_of(&text);
     assert_eq!(value["unit"], fixture.launchd_path().display().to_string());
 }
@@ -626,7 +653,14 @@ fn system_scope_plist_and_systemd_unit_run_as_the_installing_user() {
         "the LaunchDaemon must run as the installing user: {plist}"
     );
     // the user-scope LaunchAgent carries no UserName
-    let agent = expect_ok(fixture.codex(&["daemon", "unit", "--print", "--manager", "launchd"]));
+    let agent = expect_ok(fixture.codex(&[
+        "daemon",
+        "unit",
+        "--print",
+        "--manager",
+        "launchd",
+        "--user",
+    ]));
     assert!(!agent.contains("<key>UserName</key>"), "{agent}");
 
     // systemd: the system unit carries User=/Group=
@@ -640,8 +674,14 @@ fn system_scope_plist_and_systemd_unit_run_as_the_installing_user() {
     ]));
     assert!(unit.contains(&format!("User={user}")), "{unit}");
     assert!(unit.contains("Group="), "{unit}");
-    let user_unit =
-        expect_ok(fixture.codex(&["daemon", "unit", "--print", "--manager", "systemd"]));
+    let user_unit = expect_ok(fixture.codex(&[
+        "daemon",
+        "unit",
+        "--print",
+        "--manager",
+        "systemd",
+        "--user",
+    ]));
     assert!(!user_unit.contains("User="), "{user_unit}");
 
     // the system scope's state dir and socket stay the user's own (never /var/lib or /Library)
@@ -751,7 +791,14 @@ fn fake_manager_status_samples_parse_pid_and_loaded_under_live_gate() {
     fs::create_dir_all(fixture.launchd_path().parent().expect("parent")).expect("dir");
     fs::write(fixture.launchd_path(), "plist").expect("unit");
     let value = json_of(&expect_ok(fixture.codex_with_env(
-        &["service", "status", "--json", "--manager", "launchd"],
+        &[
+            "service",
+            "status",
+            "--json",
+            "--manager",
+            "launchd",
+            "--user",
+        ],
         &[("PATH", &path), ("CODEX_SERVICE_LIVE", "1")],
     )));
     assert_eq!(value["installed"], true);
@@ -766,7 +813,14 @@ fn fake_manager_status_samples_parse_pid_and_loaded_under_live_gate() {
     fs::create_dir_all(fixture.systemd_path().parent().expect("parent")).expect("dir");
     fs::write(fixture.systemd_path(), "unit").expect("unit");
     let value = json_of(&expect_ok(fixture.codex_with_env(
-        &["service", "status", "--json", "--manager", "systemd"],
+        &[
+            "service",
+            "status",
+            "--json",
+            "--manager",
+            "systemd",
+            "--user",
+        ],
         &[("PATH", &path), ("CODEX_SERVICE_LIVE", "1")],
     )));
     assert_eq!(value["installed"], true);
@@ -785,7 +839,14 @@ fn plan_shows_the_same_commands_without_a_manager_process() {
     );
     let marker = fixture.home.join("marker");
     let out = fixture.codex_with_env(
-        &["service", "install", "--print", "--manager", "launchd"],
+        &[
+            "service",
+            "install",
+            "--print",
+            "--manager",
+            "launchd",
+            "--user",
+        ],
         &[
             ("PATH", &path),
             ("CODEX_SERVICE_LIVE", "1"),

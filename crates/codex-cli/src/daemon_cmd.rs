@@ -111,6 +111,10 @@ pub(crate) struct DaemonStatus {
     pub reloads: Option<u64>,
     /// `{"state": "unlocked"|"locked", "entries": […]}` from the live socket
     pub vault: Option<Value>,
+    /// The keystore facts from the engine (`{"state": "absent"|"locked"|"unlocked", …}` — 2-R101 §8.1)
+    pub keystore: Option<Value>,
+    /// The engine's roles (ORD-197): node, models, mounts, scheduler, arbiter, index, idle.
+    pub roles: Option<Value>,
     /// The live leases the daemon arbiter holds (`T180`): keys, holder, pid, age — no secret.
     pub leases: Vec<Value>,
 }
@@ -407,14 +411,73 @@ pub(crate) fn kill_program() -> &'static str {
 /// Send one JSON line to the running daemon's socket (resolved from `CODEX_SOCKET` / the state
 /// root) and return the parsed reply; `None` when the daemon is not running.
 pub(crate) fn socket_call(request: &str) -> Option<Value> {
-    let state_root = resolve_state_root(None).ok()?;
-    let path = resolve_socket_path(None, &state_root).ok()?;
-    let mut client = codex_client::Client::connect(&path).ok()?;
-    client.call_line(request).ok()
+    socket_try(request).ok().flatten()
+}
+
+/// Auto-spawn (ORD-197; §6.2): the first client that finds no engine starts one — `codexd run
+/// --detach` with the socket and state dir this client resolved — and waits for it to answer
+/// `ping` with backoff (30 ms doubling to 400 ms, ≤ 2.5 s). Returns the engine pid.
+fn autospawn_engine(state_root: &Path, socket: &Path) -> Result<u32, CodexError> {
+    let binary = codexd_path();
+    if !binary.is_file() {
+        return Err(CodexError::Coded(
+            ErrorPayload::new(
+                ErrorCode::Validation,
+                format!(
+                    "E_DAEMON_DOWN: no engine is answering and there is no `codexd` at {} to start one",
+                    binary.display()
+                ),
+            )
+            .with_hint(
+                "build the engine: `cargo build -p codex-daemon` (or set CODEXD)".to_string(),
+            ),
+        ));
+    }
+    // `--detach` returns at once with the pid line; the socket comes up a moment later.
+    Command::new(&binary)
+        .arg("run")
+        .arg("--detach")
+        .arg("--socket")
+        .arg(socket)
+        .arg("--state-dir")
+        .arg(state_root)
+        .output()
+        .map_err(|error| {
+            validation(format!(
+                "cannot start the engine `{}`: {error}",
+                binary.display()
+            ))
+        })?;
+    let mut delay = Duration::from_millis(30);
+    let deadline = std::time::Instant::now() + Duration::from_millis(2500);
+    loop {
+        if let Ok(mut client) = codex_client::Client::connect(socket)
+            && let Ok(reply) = client.call_line("{\"op\":\"ping\"}")
+            && let Some(pid) = reply.get("pid").and_then(Value::as_u64)
+        {
+            return Ok(pid as u32);
+        }
+        if std::time::Instant::now() >= deadline {
+            return Err(CodexError::Coded(
+                ErrorPayload::new(
+                    ErrorCode::Validation,
+                    format!(
+                        "E_DAEMON_DOWN: the engine was started but did not answer on {}",
+                        socket.display()
+                    ),
+                )
+                .with_hint("check the engine log: `codex daemon log`".to_string()),
+            ));
+        }
+        std::thread::sleep(delay);
+        delay = (delay * 2).min(Duration::from_millis(400));
+    }
 }
 
 /// Like [`socket_call`], but an engine that answers the handshake with a protocol the client does
-/// not speak is the typed `E_PROTOCOL_MISMATCH` error instead of "no engine".
+/// not speak is the typed `E_PROTOCOL_MISMATCH` error instead of "no engine". With no engine
+/// answering, the first client starts one (auto-spawn, ORD-197) and retries; a missing engine
+/// binary is the typed `E_DAEMON_DOWN`.
 pub(crate) fn socket_try(request: &str) -> Result<Option<Value>, CodexError> {
     let Ok(state_root) = resolve_state_root(None) else {
         return Ok(None);
@@ -422,13 +485,24 @@ pub(crate) fn socket_try(request: &str) -> Result<Option<Value>, CodexError> {
     let Ok(path) = resolve_socket_path(None, &state_root) else {
         return Ok(None);
     };
-    match codex_client::Client::connect(&path) {
-        Ok(mut client) => client
-            .call_line(request)
-            .map(Some)
-            .map_err(|error| error.to_codex_error()),
-        Err(error @ codex_client::ClientError::Protocol { .. }) => Err(error.to_codex_error()),
-        Err(_) => Ok(None),
+    let mut spawned = false;
+    loop {
+        match codex_client::Client::connect(&path) {
+            Ok(mut client) => {
+                return client
+                    .call_line(request)
+                    .map(Some)
+                    .map_err(|error| error.to_codex_error());
+            }
+            Err(error @ codex_client::ClientError::Protocol { .. }) => {
+                return Err(error.to_codex_error());
+            }
+            Err(_) if !spawned => {
+                autospawn_engine(&state_root, &path)?;
+                spawned = true;
+            }
+            Err(_) => return Ok(None),
+        }
     }
 }
 
@@ -500,6 +574,12 @@ pub(crate) fn probe_daemon(state_dir: &Path, default_socket: &Path) -> DaemonSta
 fn apply_daemon_value(info: &mut DaemonStatus, value: &Value, live: bool) {
     if let Some(vault) = value.get("vault") {
         info.vault = Some(vault.clone());
+    }
+    if let Some(keystore) = value.get("keystore") {
+        info.keystore = Some(keystore.clone());
+    }
+    if let Some(roles) = value.get("roles") {
+        info.roles = Some(roles.clone());
     }
     if let Some(leases) = value.get("leases").and_then(Value::as_array) {
         info.leases = leases.clone();

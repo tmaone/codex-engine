@@ -51,4 +51,44 @@ Executor: **development** session (sequential, `main`); persona per `AGENTS.md`.
 
 ## ACK
 
+Executor: development session (sprint 3), 2027-01-01. Goal: the engine runs itself — the unit
+starts `codexd`, install proposes the system scope (user on refusal), the engine starts with a
+locked login keychain and unlocks lazily, `daemon status --json` reports the roles, SIGHUP reloads
+the config, the idle policy stops the engine, a clean SIGTERM unmounts the volumes and persists
+the lease table, a client with no engine starts one. Out of scope: the verb move into
+`codex-daemon` and the full dependency guard (ORD-200), the libexec layout and OS socket
+activation (ORD-200), the REPL startup files (ORD-198), `data/`, the GPU job.
+
 ## RESULT
+
+Delivered; row 2's socket-activation half is a recorded decision, the rest is implemented and
+tested.
+
+1. **The unit runs the engine.** `daemon unit` renders `codexd run` (`$CODEXD` → the `codexd`
+   beside `codex` → the compat `<codex> daemon run`); launchd keeps `RunAtLoad` + `KeepAlive`,
+   systemd is `Restart=always`, OpenRC `command_args="run"`; the unit JSON carries `engine` +
+   `engine_args`. The system scope carries the installing user's identity as before.
+2. **System-first install.** No flag/env/config → the system scope (elevated); a refusal
+   (`E_NEEDS_ELEVATION`/`E_GRANT_DENIED`/`E_FORBIDDEN`) falls back to the user scope with a note;
+   `--user`/`--system` override (a validation error together); `daemon.mode` gains `auto` (the
+   default) as the proposal's spelling; `elevated config unavailable` is now `E_NEEDS_ELEVATION`.
+3. **Locked keystore at boot.** The engine starts regardless, reports `keystore: locked` (or
+   `absent`/`unlocked` with `via`), and unlocks lazily on the first client call (1 s throttle).
+4. **Roles.** `daemon status --json` → `roles`: `node`, `models`, `mounts`, `scheduler`, `arbiter`,
+   `index`, `idle`; `hosted: false` + `detail` for the roles ORD-200 hosts; the scheduler and the
+   arbiter report live; `mount.attach`/`detach`/`list` track the attached volumes.
+5. **Autonomy.** SIGHUP re-reads `[daemon]` (`idle_stop_s`, `models_idle_unload_s` = 30 s) and
+   logs it; `idle_stop_s` exits 0 when idle with no lease/job after the logged scratchpad sweep;
+   a clean SIGTERM unmounts the tracked volumes, persists `leases.json`, zeroizes the vault, removes
+   the socket and exits 0. **Auto-spawn** on the first client miss (`codexd run --detach`, backoff
+   30→400 ms, ≤ 2.5 s; no binary → `E_DAEMON_DOWN`); `daemon status` never spawns. **Decision
+   (D344 §7)**: no OS socket activation (`Sockets` / `codex-daemon.socket`) — deferred to the
+   libexec packaging in ORD-200.
+6. **Upgrade handoff** verified green against the separate `codexd` (existing `upgrade_cli.rs`
+   incl. the two rollback tests; the system-scope handoff in `convergence_f.rs`).
+7. **Gates**: `cargo fmt --all -- --check` clean; `cargo clippy --workspace --all-targets -- -D
+   warnings` clean; `cargo test --workspace --no-fail-fast` **1385 passed, 0 failed, 3 ignored**
+   (+9: `crates/codex-cli/tests/engine_autonomy.rs`); `python3 tools/docs/build.py` records 921.
+   D344 written; exit doc `tests/ENGINE-AUTONOMY-EXIT.md`; results
+   `docs/implementation/plans/ENGINE-AUTONOMY-RESULTS.md`; NEXT-STEPS § T201. Commit on `main`
+   (not pushed — the researcher pushes).

@@ -325,7 +325,9 @@ fn lease_heartbeat_keeps_a_short_lease_past_its_ttl_and_an_unrenewed_one_expires
 }
 
 #[test]
-fn lease_without_a_daemon_is_a_typed_error() {
+fn lease_without_a_daemon_starts_the_engine_or_is_daemon_down() {
+    // ORD-197 (auto-spawn, §6.2): the first client that finds no engine starts one instead of
+    // failing; only a host with no engine binary at all is the typed `E_DAEMON_DOWN`.
     let fixture = Fixture::new();
     let out = fixture.run(&[
         "daemon",
@@ -334,12 +336,42 @@ fn lease_without_a_daemon_is_a_typed_error() {
         "write:/tmp/x",
         "--ttl",
         "2",
+        "--json",
         "--",
         "true",
     ]);
-    assert!(!out.status.success());
-    let err = stderr_of(&out);
-    assert!(err.contains("the daemon is not running"), "{err}");
+    assert!(
+        out.status.success(),
+        "the lease should auto-spawn the engine: {}",
+        stderr_of(&out)
+    );
+    assert!(fixture.socket.exists(), "no engine socket after auto-spawn");
+    assert_eq!(json(&stdout_of(&out))["exit"], 0);
+
+    // with no engine binary to spawn, the client is the typed E_DAEMON_DOWN
+    let missing = Command::new(bin())
+        .args([
+            "daemon",
+            "lease",
+            "--key",
+            "write:/tmp/x",
+            "--ttl",
+            "2",
+            "--",
+            "true",
+        ])
+        .env("HOME", fixture.home.display().to_string())
+        .env("CODEX_STATE_DIR", fixture.state.display().to_string())
+        .env(
+            "CODEX_SOCKET",
+            fixture.home.join("other.sock").display().to_string(),
+        )
+        .env("CODEXD", "/nonexistent/codexd-missing")
+        .output()
+        .expect("run codex");
+    assert!(!missing.status.success());
+    let err = stderr_of(&missing);
+    assert!(err.contains("E_DAEMON_DOWN"), "{err}");
 }
 
 // ---- 2. the system-scope upgrade ----

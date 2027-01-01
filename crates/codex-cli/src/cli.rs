@@ -854,6 +854,10 @@ pub(crate) struct ServiceOptions {
     /// Target the system scope (`/Library/LaunchDaemons`, `/etc/systemd/system`, `/etc/init.d`)
     #[arg(long)]
     pub(crate) system: bool,
+    /// Target the user scope (`~/Library/LaunchAgents`, `systemctl --user`); wins over the
+    /// system-first default (2-R101 §8.1)
+    #[arg(long)]
+    pub(crate) user: bool,
     /// Force a manager instead of detecting the host (`launchd`, `systemd`, `openrc`, `none`)
     #[arg(long, value_enum)]
     pub(crate) manager: Option<ServiceManagerArg>,
