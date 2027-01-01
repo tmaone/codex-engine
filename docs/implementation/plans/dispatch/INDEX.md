@@ -329,6 +329,9 @@ gated on the extraction and is dispatched when it completes.
 | 19 | [ORD-192](ORD-192-T196-mount-sources-graph-control-fs.md) | T196 — the mountable sources: `graph` (the control filesystem, writes through `codex set`), `sessions`, `seed`, `models`, `claims`; `MountSpec` in the graph | M9.1 | **queued** |
 | 20 | [ORD-193](ORD-193-T197-macos-adapter-bakeoff.md) | T197 — the macOS adapter bake-off: FUSE-T (nfs, fskit), `fuser` + macFUSE FSKit, `fuser` macos-nfs — measured, default by presence | M9.1 | **queued** |
 | 21 | [ORD-194](ORD-194-T198-mount-9p-adapter.md) | T198 — the 9P2000.L export adapter (Linux `v9fs`, no FUSE) — the Plan 9 lineage as an adapter of the same core | M9.1 | **queued** |
+| 22 | [ORD-195](ORD-195-T199-engine-split-codexd.md) | T199 — the engine split: `codex-daemon` crate + `codexd` binary, the CLI dependency guard, the versioned protocol handshake, before/after sizes | M9.5 | **queued** |
+| 23 | [ORD-196](ORD-196-T200-surfaces-client.md) | T200 — the surfaces on `codex-client` (CLI, REPL/eval, script, MCP) and `codex-tui` as its own binary | M9.5 | **queued** |
+| 24 | [ORD-197](ORD-197-T201-engine-autonomy.md) | T201 — the engine's autonomy: unit runs `codexd`, socket activation, roles status, SIGHUP reload, idle policy, upgrade handoff | M9.5 | **queued** |
 
 **Block closed (2026-12-31).** ORD-173…ORD-178 all verified. **After this block** (gated): M3 T145
 (evaluation + gates — needs the finished card descriptions and a GPU-free host) and T146 (M3

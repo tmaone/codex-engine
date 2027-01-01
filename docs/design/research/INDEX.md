@@ -109,3 +109,4 @@ The reports are copied here from the pre-reorg `docs/2-research/` (plus the new 
 | 98 | `2-R98-model-classes-dynamic-quants.md` | 2-R98 — Model classes, dynamic quants and MoE/engram offload: the evidence behind SR-16 |
 | 99 | `2-R99-secrets-vault-config-palette.md` | 2-R99 — Secrets vault & config command palette: research for codex |
 | 100 | `2-R100-macos-filesystem-transports.md` | 2-R100 — User-space filesystem transports on macOS for the codex mount: FSKit, FUSE-T, macFUSE, NFS, File Provider |
+| 101 | `2-R101-process-model-and-binary-decomposition.md` | 2-R101 — Process model and binary decomposition: the engine (`codexd`), the surfaces, the helpers |
