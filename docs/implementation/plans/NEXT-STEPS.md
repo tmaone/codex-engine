@@ -774,3 +774,30 @@ M5 **closed** (2026-12-30): `tests/M5-EXIT.md`; carried item: zsh/bash adapters 
 - Records: D345; exit `tests/REPL-ERGONOMICS-EXIT.md`; results `REPL-ERGONOMICS-RESULTS.md`.
 - **Carried**: line editing (readline), a caught SIGINT that clears the line, a type pass for
   `--check`; ORD-200's verb move / libexec layout unchanged.
+
+## T206 the models root — configurable `models.dir`, `models paths|relocate|verify|prune|fetch` (2027-01-01)
+
+- **One resolver** (`crates/codex-models/src/root.rs`): `CODEX_MODELS_DIR` > `CODEX_MODEL_DIR`
+  (alias) > `[models] dir` in `config.toml` (`~/` expanded) > default `$CODEX_HOME/models` (else
+  `<state root>/models`, the state-dir default until ORD-199). `codex-models::dir` has one
+  candidate: the resolved root. `models.dir` is a palette key (in `config defaults`), written by
+  `config_cmd::set_models_dir`.
+- **`codex models paths [--json]`**: weights (path, source, exists), embedder (found), state,
+  default, config file.
+- **`codex models relocate <dir> [--copy|--move] [--yes] [--fallback]`**: enumerate the artefacts
+  (state entries and dot entries excluded), copy, re-hash every file, write
+  `<dir>/.codex-models.json` (`{path, bytes, sha256}`), write `models.dir`; a different file at the
+  target or a hash mismatch aborts before the config change (`E_MODEL_VERIFY`); `--move --yes`
+  prunes the old root's verified files (no duplicates); `--fallback` clears `models.dir` if the
+  target is unreadable.
+- **`codex models verify [--json]`** (exit 1 on missing/changed, `E_MODEL_VERIFY` for no manifest),
+  **`prune --yes`** (stale default-root copy only, only when the configured root verifies),
+  **`fetch <id> [--from <dir>]`** (local restore by id, verified; no network downloader in this
+  build).
+- Tests: `crates/codex-cli/tests/models_root.rs` (12) + `root.rs` 3, `relocate.rs` 5 unit tests;
+  `cli_help.rs` root page re-pinned; `help.rs` 5 Cmd entries + the models domain line.
+- Records: D351; exit `tests/MODELS-ROOT-EXIT.md`; results `MODELS-ROOT-RESULTS.md`.
+- **Host**: `models.dir = /Volumes/ext/models` in `~/.config/codex/config.toml`;
+  `~/.cache/codex/models` trashed; `data/{models,adapters,adapt-rt}` kept (guardrail + probes).
+- **Carried**: the §30.4 network downloader; `blobs/`+`snapshots/`+`assets.db`; a manifest for the
+  host root; ORD-199's `codex home`.

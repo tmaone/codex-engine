@@ -248,6 +248,12 @@ const SECTIONS: &[SectionSpec] = &[
                 desc: "the prompt context bound passed to models",
             },
             KeySpec {
+                key: "dir",
+                ty: Ty::Str,
+                default: "\"\"",
+                desc: "the models root: where weights, adapters and the embedder live (empty = $CODEX_HOME/models, else <state root>/models; env CODEX_MODELS_DIR wins; T206)",
+            },
+            KeySpec {
                 key: "general",
                 ty: Ty::Str,
                 default: "\"local\"",
@@ -377,6 +383,24 @@ fn config_root() -> Result<PathBuf, CodexError> {
         .map(PathBuf::from)
         .ok_or_else(|| validation("cannot locate the config root (HOME is unset)"))?;
     Ok(home.join(".config").join("codex"))
+}
+
+/// Write (or clear) `models.dir` in the config file through the same palette `codex config set`
+/// uses — `models relocate` and its `--fallback` call this instead of editing by hand (T206).
+/// Returns the config file written.
+pub(crate) fn set_models_dir(dir: Option<&str>) -> Result<PathBuf, CodexError> {
+    let root = config_root()?;
+    let path = root.join("config.toml");
+    match dir {
+        Some(dir) => {
+            let literal = toml_string(dir);
+            set_in_file(&path, Some("models"), "dir", &literal)?;
+        }
+        None => {
+            reset_in_file(&path, Some("models"), "dir")?;
+        }
+    }
+    Ok(path)
 }
 
 fn find_section(name: &str) -> Result<&'static SectionSpec, CodexError> {

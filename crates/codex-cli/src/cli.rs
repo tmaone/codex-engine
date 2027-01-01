@@ -2132,6 +2132,62 @@ pub(crate) enum ModelsCommand {
         #[arg(long)]
         json: bool,
     },
+    /// The resolved models roots (weights, embedder, state): the path, where it came from, whether
+    /// it exists
+    Paths {
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Relocate the models root: copy the artefacts to <dir>, verify every file by sha256, write a
+    /// manifest, switch `models.dir` (and with --move prune the old root once verified)
+    Relocate {
+        /// The new models root (the directory the artefacts are copied to)
+        dir: String,
+        /// Keep the old copy (the default)
+        #[arg(long, conflicts_with = "move_mode")]
+        copy: bool,
+        /// Prune the old root once the copy verifies (needs --yes)
+        #[arg(long = "move")]
+        move_mode: bool,
+        /// The write grant (consent) for `--move` (pruning the old root)
+        #[arg(long)]
+        yes: bool,
+        /// If the target is not a readable directory after the copy, keep the default root instead
+        #[arg(long)]
+        fallback: bool,
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Verify the configured models root against its manifest (missing and changed files)
+    Verify {
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Remove a stale copy of the models in the default root when the configured root verifies -
+    /// needs --yes
+    Prune {
+        /// The write grant (consent)
+        #[arg(long)]
+        yes: bool,
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Refetch a missing model into the configured root from a source root (default: the default
+    /// root) - the fallback after a move
+    Fetch {
+        /// The model id or artefact name (`qwen3.5-2b`, `bge-small-en-v1.5`, a file name)
+        id: String,
+        /// The source root to copy from (default: the default models root)
+        #[arg(long)]
+        from: Option<String>,
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
 }
 
 /// Subcommands of `codex container` (§12.7).

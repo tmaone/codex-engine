@@ -23,6 +23,8 @@ pub mod dir;
 pub mod domain;
 pub mod gate;
 pub mod ort_embedder;
+pub mod relocate;
+pub mod root;
 pub mod runtime;
 pub mod tiny;
 pub mod tokenizer;
@@ -36,6 +38,15 @@ pub use dir::{
     sha256_file, verify_sha256,
 };
 pub use ort_embedder::{OrtConfig, OrtEmbedder, degrade_reason};
+pub use relocate::{
+    CopyReport, FetchReport, FileRow, MANIFEST_NAME, MANIFEST_VERSION, Manifest, PruneReport,
+    STATE_ENTRIES, VerifyReport, artefact_files, copy_verified, fetch_into, load_manifest,
+    matches_id, prune_root, verify_root, write_manifest,
+};
+pub use root::{
+    ModelsRoot, RootSource, codex_home, config_file, config_models_dir, default_root, resolve_root,
+    resolve_root_env, state_root,
+};
 pub use runtime::{
     Degrade, IDLE_UNLOAD_SECS, ModelError, ModelRuntime, RuntimeState, l2_norm, l2_normalise,
     quantise_int8, unix_secs,

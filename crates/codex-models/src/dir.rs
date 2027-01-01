@@ -1,9 +1,11 @@
 //! Model-dir resolution and file verification (spec §30.3, §30.4; the order's item 5).
 //!
-//! Candidate roots, in order: `CODEX_MODEL_DIR`, `<config_home>/models`, `~/.cache/codex/models`.
-//! Inside a root the model is expected at `<root>/bge-small-en-v1.5/{model.onnx,tokenizer.json}`;
-//! a root that itself holds `model.onnx` is accepted too (a user may point `CODEX_MODEL_DIR` at
-//! the model folder). Resolution never fails: a missing model is a recorded reason, not an error.
+//! ONE root: the models root resolved by [`crate::root::resolve_root`] — `CODEX_MODELS_DIR` >
+//! `CODEX_MODEL_DIR` (this module's historical name) > `[models] dir` in `config.toml` > the
+//! default (`$CODEX_HOME/models`, else `<state root>/models`; T206 / ORD-202). Inside the root the
+//! embedder is expected at `<root>/bge-small-en-v1.5/{model.onnx,tokenizer.json}`; a root that
+//! itself holds `model.onnx` is accepted too (a user may point the env at the model folder).
+//! Resolution never fails: a missing model is a recorded reason, not an error.
 
 use std::path::{Path, PathBuf};
 
@@ -50,45 +52,9 @@ impl ModelDir {
 }
 
 /// The candidate roots, from a name → value lookup (so the resolution is testable without
-/// touching the process environment).
+/// touching the process environment): the one resolved models root (T206).
 pub fn candidate_roots(lookup: &dyn Fn(&str) -> Option<String>) -> Vec<PathBuf> {
-    let mut roots: Vec<PathBuf> = Vec::new();
-    let home = lookup("HOME").filter(|h| !h.is_empty());
-    if let Some(dir) = lookup("CODEX_MODEL_DIR").filter(|d| !d.is_empty()) {
-        roots.push(PathBuf::from(dir));
-    }
-    let config_home = lookup("CODEX_CONFIG_HOME")
-        .filter(|v| !v.is_empty())
-        .map(PathBuf::from)
-        .or_else(|| {
-            lookup("XDG_CONFIG_HOME")
-                .filter(|v| !v.is_empty())
-                .map(|v| PathBuf::from(v).join("codex"))
-        })
-        .or_else(|| {
-            home.as_ref()
-                .map(|h| PathBuf::from(h).join(".config").join("codex"))
-        });
-    if let Some(config) = config_home {
-        roots.push(config.join("models"));
-    }
-    if let Some(home) = &home {
-        let cache = lookup("XDG_CACHE_HOME")
-            .filter(|v| !v.is_empty())
-            .map(PathBuf::from)
-            .unwrap_or_else(|| PathBuf::from(home).join(".cache"));
-        roots.push(cache.join("codex").join("models"));
-    }
-    let mut seen = Vec::new();
-    roots.retain(|root| {
-        if seen.contains(root) {
-            false
-        } else {
-            seen.push(root.clone());
-            true
-        }
-    });
-    roots
+    vec![crate::root::resolve_root(lookup).root]
 }
 
 /// Resolve the model directory from a name → value lookup.
@@ -186,29 +152,18 @@ mod tests {
     }
 
     #[test]
-    fn candidate_roots_follow_the_documented_order() {
+    fn candidate_roots_is_the_one_resolved_models_root() {
+        // T206: one resolver — env > config > default (the precedence is tested in `root::tests`)
         let env = env_of(&[
             ("HOME", "/home/u"),
             ("CODEX_CONFIG_HOME", "/home/u/cfg"),
             ("CODEX_MODEL_DIR", "/models"),
         ]);
-        let roots = candidate_roots(&env);
+        assert_eq!(candidate_roots(&env), vec![PathBuf::from("/models")]);
+        let env = env_of(&[("HOME", "/home/u"), ("CODEX_STATE_DIR", "/home/u/state")]);
         assert_eq!(
-            roots,
-            vec![
-                PathBuf::from("/models"),
-                PathBuf::from("/home/u/cfg/models"),
-                PathBuf::from("/home/u/.cache/codex/models"),
-            ]
-        );
-        let env = env_of(&[("HOME", "/home/u")]);
-        let roots = candidate_roots(&env);
-        assert_eq!(
-            roots,
-            vec![
-                PathBuf::from("/home/u/.config/codex/models"),
-                PathBuf::from("/home/u/.cache/codex/models"),
-            ]
+            candidate_roots(&env),
+            vec![PathBuf::from("/home/u/state/models")]
         );
     }
 

@@ -88,6 +88,13 @@ impl ModelError {
             message: message.into(),
         }
     }
+    /// A hash / manifest verification failure (§30.4: `E_MODEL_VERIFY`).
+    pub fn verify(message: impl Into<String>) -> Self {
+        Self {
+            code: "E_MODEL_VERIFY",
+            message: message.into(),
+        }
+    }
 }
 
 impl std::fmt::Display for ModelError {

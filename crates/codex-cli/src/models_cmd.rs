@@ -91,7 +91,8 @@ fn run_gate(
 }
 
 /// Run `codex models …` with the process exit code beside the output: `models gate` exits 1 on a
-/// gate-fail verdict; every other verb is [`run_models`] and exits 0 on success.
+/// gate-fail verdict, `models verify` exits 1 when the root does not verify; every other verb is
+/// [`run_models`] and exits 0 on success.
 pub(crate) fn run_models_with_code(
     cmd: crate::cli::ModelsCommand,
 ) -> (Result<String, CodexError>, u8) {
@@ -101,8 +102,432 @@ pub(crate) fn run_models_with_code(
             transcripts,
             json,
         } => run_gate(&id, transcripts.as_deref(), json),
+        crate::cli::ModelsCommand::Verify { json } => run_verify(json),
         other => (run_models(other), 0),
     }
+}
+
+/// `codex models paths`: the resolved roots (weights, the embedder inside it, state), which one
+/// came from where and whether each exists (T206).
+fn run_paths(json: bool) -> Result<String, CodexError> {
+    let root = codex_models::root::resolve_root_env();
+    let subdir = root.root.join(codex_models::MODEL_SUBDIR);
+    let (embedder_dir, found) = if subdir.join(codex_models::MODEL_FILE).is_file() {
+        (subdir, true)
+    } else if root.root.join(codex_models::MODEL_FILE).is_file() {
+        (root.root.clone(), true)
+    } else {
+        (root.root.join(codex_models::MODEL_SUBDIR), false)
+    };
+    let state = domain::state_dir().join("models");
+    let config_sets_dir = codex_models::config_models_dir(&|name| std::env::var(name).ok());
+    if json {
+        return print_json(&json!({
+            "weights": {
+                "path": root.root.to_string_lossy(),
+                "source": root.source.label(),
+                "source_kind": root.source.kind(),
+                "exists": root.exists,
+            },
+            "embedder": {
+                "path": embedder_dir.to_string_lossy(),
+                "found": found,
+                "model": embedder_dir.join(codex_models::MODEL_FILE).to_string_lossy(),
+            },
+            "state": {"path": state.to_string_lossy(), "exists": state.is_dir()},
+            "default": {
+                "path": root.default_root.to_string_lossy(),
+                "exists": root.default_root.is_dir(),
+            },
+            "config": {
+                "file": root.config_file.as_ref().map(|p| p.to_string_lossy().to_string()),
+                "sets_models_dir": config_sets_dir.is_some(),
+            },
+        }));
+    }
+    let mut out = String::new();
+    out.push_str(&format!(
+        "weights   {}  ({})  {}\n",
+        root.root.display(),
+        root.source.label(),
+        if root.exists { "exists" } else { "missing" }
+    ));
+    out.push_str(&format!(
+        "embedder  {}  {}\n",
+        embedder_dir.display(),
+        if found {
+            "model.onnx found"
+        } else {
+            "model.onnx not found"
+        }
+    ));
+    out.push_str(&format!(
+        "state     {}  {}\n",
+        state.display(),
+        if state.is_dir() { "exists" } else { "missing" }
+    ));
+    out.push_str(&format!(
+        "default   {}  {}\n",
+        root.default_root.display(),
+        if root.default_root.is_dir() {
+            "exists"
+        } else {
+            "missing"
+        }
+    ));
+    match (&root.config_file, &config_sets_dir) {
+        (Some(file), Some(dir)) => out.push_str(&format!(
+            "config    {}  (models.dir = {})\n",
+            file.display(),
+            dir
+        )),
+        (Some(file), None) => out.push_str(&format!(
+            "config    {}  (models.dir unset)\n",
+            file.display()
+        )),
+        (None, _) => out.push_str("config    (not located: HOME and CODEX_CONFIG_HOME unset)\n"),
+    }
+    Ok(out)
+}
+
+/// Canonicalise a path even when its tail does not exist: the deepest existing ancestor is
+/// canonicalised and the remaining components appended (so `/var/...` and `/private/var/...`
+/// compare equal on macOS).
+fn canonical_lenient(path: &std::path::Path) -> std::path::PathBuf {
+    let mut base = path.to_path_buf();
+    let mut tail: Vec<std::ffi::OsString> = Vec::new();
+    loop {
+        if let Ok(canon) = std::fs::canonicalize(&base) {
+            let mut out = canon;
+            for part in tail.iter().rev() {
+                out.push(part);
+            }
+            return out;
+        }
+        match (base.file_name(), base.parent()) {
+            (Some(name), Some(parent)) => {
+                tail.push(name.to_os_string());
+                base = parent.to_path_buf();
+            }
+            _ => return path.to_path_buf(),
+        }
+    }
+}
+
+/// `codex models relocate <dir> [--copy|--move] [--yes] [--fallback]`: copy the artefacts, verify
+/// every file by sha256, write the manifest, switch `models.dir`; `--move --yes` then prunes the
+/// old root once the copy verified (T206).
+fn run_relocate(
+    dir: &str,
+    move_mode: bool,
+    yes: bool,
+    fallback: bool,
+    json: bool,
+) -> Result<String, CodexError> {
+    let current = codex_models::root::resolve_root_env();
+    let from = current.root.clone();
+    if !from.is_dir() {
+        return Err(coded(ModelError::unavailable(format!(
+            "the current models root `{}` does not exist (source {}); nothing to relocate",
+            from.display(),
+            current.source.label()
+        ))));
+    }
+    let to = if let Some(rest) = dir.strip_prefix("~/") {
+        std::env::var("HOME")
+            .map(|home| std::path::PathBuf::from(home).join(rest))
+            .unwrap_or_else(|_| std::path::PathBuf::from(dir))
+    } else {
+        std::path::PathBuf::from(dir)
+    };
+    let from_canon = canonical_lenient(&from);
+    let to_canon = canonical_lenient(&to);
+    if from_canon == to_canon {
+        return Err(coded(ModelError::validation(format!(
+            "`{}` is the current models root; nothing to relocate",
+            to.display()
+        ))));
+    }
+    if to_canon.starts_with(&from_canon) || from_canon.starts_with(&to_canon) {
+        return Err(coded(ModelError::validation(format!(
+            "`{}` and the current root `{}` are nested; pick a directory outside it",
+            to.display(),
+            from.display()
+        ))));
+    }
+    if move_mode && !yes {
+        return Err(coded(ModelError::validation(
+            "`codex models relocate --move` prunes the old root: re-run with --yes",
+        )));
+    }
+    let report = codex_models::relocate::copy_verified(&from, &to).map_err(coded)?;
+    let config_path = crate::config_cmd::set_models_dir(Some(&to.display().to_string()))?;
+    // the switch must leave a readable root behind
+    let readable = to.is_dir() && std::fs::read_dir(&to).is_ok();
+    let mut note = String::new();
+    let mut fell_back = false;
+    if !readable {
+        if fallback {
+            crate::config_cmd::set_models_dir(None)?;
+            fell_back = true;
+            note = format!(
+                "the target `{}` is not a readable directory; --fallback kept the default root `{}`",
+                to.display(),
+                current.default_root.display()
+            );
+        } else {
+            return Err(coded(ModelError::unavailable(format!(
+                "the models root `{}` is not a readable directory after the switch (re-run with --fallback to keep the default root `{}`)",
+                to.display(),
+                current.default_root.display()
+            ))));
+        }
+    }
+    let mut pruned: Vec<String> = Vec::new();
+    let mut pruned_bytes = 0u64;
+    if move_mode && readable {
+        let manifest = codex_models::relocate::load_manifest(&to).ok_or_else(|| {
+            coded(ModelError::verify(format!(
+                "no manifest at `{}` after the copy; the old root was not pruned",
+                to.join(codex_models::MANIFEST_NAME).display()
+            )))
+        })?;
+        let prune = codex_models::relocate::prune_root(&from, &manifest);
+        pruned = prune.removed;
+        pruned_bytes = prune.bytes;
+    }
+    if current.source.kind() == "env" && !fell_back {
+        note = format!(
+            "note: {} is set and wins over the config; the copy and the config write stand, but the env still names `{}`",
+            current.source.label(),
+            from.display()
+        );
+    }
+    if json {
+        return print_json(&json!({
+            "from": from.to_string_lossy(),
+            "to": to.to_string_lossy(),
+            "mode": if move_mode { "move" } else { "copy" },
+            "files": report.files.len(),
+            "bytes": report.bytes,
+            "skipped": report.skipped,
+            "verified": true,
+            "manifest": to.join(codex_models::MANIFEST_NAME).to_string_lossy(),
+            "config": config_path.to_string_lossy(),
+            "fallback": fell_back,
+            "pruned": pruned,
+            "pruned_bytes": pruned_bytes,
+            "note": note,
+        }));
+    }
+    let mut out = String::new();
+    out.push_str(&format!(
+        "relocated {} files ({} bytes) {} → {}\n",
+        report.files.len(),
+        report.bytes,
+        from.display(),
+        to.display()
+    ));
+    out.push_str(&format!(
+        "  verified: sha256 of every file matches the source{}; manifest {}\n",
+        if report.skipped.is_empty() {
+            String::new()
+        } else {
+            format!(" ({} already present, identical)", report.skipped.len())
+        },
+        to.join(codex_models::MANIFEST_NAME).display()
+    ));
+    out.push_str(&format!(
+        "  config:   models.dir = {} ({})\n",
+        to.display(),
+        config_path.display()
+    ));
+    if move_mode {
+        out.push_str(&format!(
+            "  pruned:   {} files ({} bytes) from {}\n",
+            pruned.len(),
+            pruned_bytes,
+            from.display()
+        ));
+    } else {
+        out.push_str(&format!(
+            "  the old copy in {} was kept (--move --yes prunes it once verified)\n",
+            from.display()
+        ));
+    }
+    if !note.is_empty() {
+        out.push_str(&format!("  {note}\n"));
+    }
+    Ok(out)
+}
+
+/// `codex models verify [--json]`: hash the configured root against its manifest; exit 1 when a
+/// file is missing or changed.
+fn run_verify(json: bool) -> (Result<String, CodexError>, u8) {
+    let root = codex_models::root::resolve_root_env();
+    let report = codex_models::relocate::verify_root(&root.root);
+    let exit = u8::from(!report.ok);
+    if json {
+        return (
+            print_json(&json!({
+                "root": report.root.to_string_lossy(),
+                "source": root.source.label(),
+                "manifest": report.manifest,
+                "ok": report.ok,
+                "files": report.files,
+                "bytes": report.bytes,
+                "missing": report.missing,
+                "changed": report.changed,
+                "extra": report.extra,
+                "error": report.error,
+            })),
+            exit,
+        );
+    }
+    let mut out = String::new();
+    if let Some(error) = &report.error {
+        out.push_str(&format!(
+            "models verify {}: {error}\n",
+            report.root.display()
+        ));
+        return (Err(coded(ModelError::verify(error.clone()))), exit);
+    }
+    out.push_str(&format!(
+        "models verify {}: {} {} ({} files, {} bytes)\n",
+        report.root.display(),
+        if report.ok { "verified" } else { "FAILED" },
+        root.source.label(),
+        report.files,
+        report.bytes
+    ));
+    for path in &report.missing {
+        out.push_str(&format!("  missing: {path}\n"));
+    }
+    for path in &report.changed {
+        out.push_str(&format!("  changed: {path}\n"));
+    }
+    for path in &report.extra {
+        out.push_str(&format!("  extra:   {path}\n"));
+    }
+    (Ok(out), exit)
+}
+
+/// `codex models prune --yes`: remove the stale copy in the default root when the configured root
+/// verifies against its manifest.
+fn run_prune(yes: bool, json: bool) -> Result<String, CodexError> {
+    require_grant("prune", yes)?;
+    let root = codex_models::root::resolve_root_env();
+    if root.source.kind() == "default" {
+        return Err(coded(ModelError::validation(format!(
+            "the configured root `{}` IS the default root; nothing to prune",
+            root.root.display()
+        ))));
+    }
+    let report = codex_models::relocate::verify_root(&root.root);
+    if !report.ok {
+        return Err(coded(ModelError::verify(format!(
+            "the configured root `{}` does not verify ({} missing, {} changed{}) — refusing to prune",
+            root.root.display(),
+            report.missing.len(),
+            report.changed.len(),
+            report
+                .error
+                .as_ref()
+                .map(|e| format!(": {e}"))
+                .unwrap_or_default()
+        ))));
+    }
+    let Some(manifest) = codex_models::relocate::load_manifest(&root.root) else {
+        return Err(coded(ModelError::verify(format!(
+            "no manifest at `{}` — refusing to prune",
+            root.root.join(codex_models::MANIFEST_NAME).display()
+        ))));
+    };
+    let default = root.default_root.clone();
+    if !default.is_dir() {
+        if json {
+            return print_json(&json!({
+                "root": root.root.to_string_lossy(),
+                "stale_root": default.to_string_lossy(),
+                "removed": [],
+                "bytes": 0,
+                "note": "the default root does not exist; nothing to prune",
+            }));
+        }
+        return Ok(format!(
+            "models prune: the default root `{}` does not exist; nothing to prune\n",
+            default.display()
+        ));
+    }
+    let default_canon = std::fs::canonicalize(&default).unwrap_or_else(|_| default.clone());
+    let live_canon = std::fs::canonicalize(&root.root).unwrap_or_else(|_| root.root.clone());
+    if default_canon == live_canon {
+        return Err(coded(ModelError::validation(
+            "the default root and the configured root are the same directory; nothing to prune",
+        )));
+    }
+    let prune = codex_models::relocate::prune_root(&default, &manifest);
+    if json {
+        return print_json(&json!({
+            "root": root.root.to_string_lossy(),
+            "stale_root": default.to_string_lossy(),
+            "removed": prune.removed,
+            "bytes": prune.bytes,
+            "kept": prune.kept.iter().map(|(path, why)| json!({"path": path, "reason": why})).collect::<Vec<_>>(),
+        }));
+    }
+    let mut out = String::new();
+    out.push_str(&format!(
+        "pruned {} stale files ({} bytes) from the default root {} (the verified copy in {} stays)\n",
+        prune.removed.len(),
+        prune.bytes,
+        default.display(),
+        root.root.display()
+    ));
+    for (path, why) in &prune.kept {
+        out.push_str(&format!("  kept: {path} ({why})\n"));
+    }
+    Ok(out)
+}
+
+/// `codex models fetch <id> [--from <dir>]`: restore the artefacts matching an id into the
+/// configured root from a source root (default: the default root), verified by sha256.
+fn run_fetch(id: &str, from: Option<&str>, json: bool) -> Result<String, CodexError> {
+    let root = codex_models::root::resolve_root_env();
+    let source = match from {
+        Some(dir) => std::path::PathBuf::from(dir),
+        None => root.default_root.clone(),
+    };
+    let live_canon = std::fs::canonicalize(&root.root).unwrap_or_else(|_| root.root.clone());
+    let source_canon = std::fs::canonicalize(&source).unwrap_or_else(|_| source.clone());
+    if live_canon == source_canon {
+        return Err(coded(ModelError::validation(format!(
+            "the source root `{}` is the configured root itself; give --from <dir>",
+            source.display()
+        ))));
+    }
+    let report = codex_models::relocate::fetch_into(&root.root, &source, id).map_err(coded)?;
+    if json {
+        return print_json(&json!({
+            "id": id,
+            "root": root.root.to_string_lossy(),
+            "from": source.to_string_lossy(),
+            "files": report.files.iter().map(|row| json!({"path": row.path, "bytes": row.bytes, "sha256": row.sha256})).collect::<Vec<_>>(),
+            "bytes": report.bytes,
+        }));
+    }
+    let mut out = String::new();
+    out.push_str(&format!(
+        "fetched {} files ({} bytes) for `{id}` from {} → {}\n",
+        report.files.len(),
+        report.bytes,
+        source.display(),
+        root.root.display()
+    ));
+    for row in &report.files {
+        out.push_str(&format!("  {} ({} bytes)\n", row.path, row.bytes));
+    }
+    Ok(out)
 }
 
 /// Run `codex models …`.
@@ -513,6 +938,21 @@ pub(crate) fn run_models(cmd: crate::cli::ModelsCommand) -> Result<String, Codex
             let (result, _exit) = run_gate(&id, transcripts.as_deref(), json);
             result
         }
+        ModelsCommand::Paths { json } => run_paths(json),
+        ModelsCommand::Relocate {
+            dir,
+            copy: _,
+            move_mode,
+            yes,
+            fallback,
+            json,
+        } => run_relocate(&dir, move_mode, yes, fallback, json),
+        ModelsCommand::Verify { json } => {
+            // reached only when the caller bypasses `run_models_with_code`: exit code 0 here
+            run_verify(json).0
+        }
+        ModelsCommand::Prune { yes, json } => run_prune(yes, json),
+        ModelsCommand::Fetch { id, from, json } => run_fetch(&id, from.as_deref(), json),
         ModelsCommand::Serve {
             target,
             class,

@@ -62,4 +62,44 @@ Executor: **development** session (sprint 3); persona per `AGENTS.md`.
 
 ## ACK
 
+Executor: development session (sprint 3), 2027-01-01. Goal: one configurable models root outside
+the codex home (`[models] dir`, `CODEX_MODELS_DIR`, `CODEX_MODEL_DIR` kept), with
+`codex models paths|relocate|verify|prune|fetch` so the models can move safely and never stay
+duplicated. Out of scope: the real 37 GB in tests (temp dirs, byte-sized fake artefacts only), the
+§30.4 network downloader, the `blobs/`+`snapshots/`+`assets.db` layout, `data/` (kept — guardrail +
+probes), secrets, the GPU job, ORD-199/200 files.
+
 ## RESULT
+
+Delivered; rows 1–4 pass, row 5 partial (documented).
+
+1. **One resolver** (`crates/codex-models/src/root.rs`): `CODEX_MODELS_DIR` > `CODEX_MODEL_DIR`
+   (alias) > `[models] dir` in `config.toml` (`~/` expanded) > default `$CODEX_HOME/models` (else
+   `<state root>/models`). `codex-models::dir` has one candidate — the resolved root; the embedder,
+   `codex embed`, `graph index semantic-build`, mountd/vfs all read it. `models.dir` is a palette
+   key (`config defaults`, `config set/get/reset`), written by `config_cmd::set_models_dir`.
+2. **`codex models paths [--json]`**: weights (path, source label + kind, exists), embedder
+   (directory, found), state, default, config file.
+3. **`codex models relocate <dir> [--copy|--move] [--yes] [--fallback]`**: enumerates the artefacts
+   (state/dot entries excluded), copies, re-hashes every file and compares with the source, writes
+   `<dir>/.codex-models.json` (`{path, bytes, sha256}`), writes `models.dir`; a different file at
+   the target or a hash mismatch aborts **before** the config change (`E_MODEL_VERIFY`, copies
+   removed); `--move --yes` prunes the old root's verified files (one copy left), `--move` without
+   `--yes` refuses; `--fallback` clears `models.dir` when the target is unreadable; relocating onto
+   itself or into a nested dir is refused.
+4. **`codex models verify [--json]`** — exit 1 on missing/changed/extra, typed `E_MODEL_VERIFY` for
+   a missing manifest; **`prune --yes`** — stale default-root copy only, only when the configured
+   root verifies, never the configured root, state files untouched; **`fetch <id> [--from <dir>]`**
+   — local restore by id (normalised match), sha256-verified, manifest updated. No network
+   downloader in this build (carried, D351 §7).
+5. **Host**: `models.dir = "/Volumes/ext/models"` set in `~/.config/codex/config.toml` through
+   `codex config set`; `codex models paths` → `weights /Volumes/ext/models (config:models.dir)
+   exists`, `embedder …/bge-small-en-v1.5 model.onnx found`; `~/.cache/codex/models` trashed;
+   `data/{models,adapters,adapt-rt}` symlinks kept (standing guardrail + probes still name them;
+   removal line in RESULTS § Host state).
+6. **Gates**: `cargo fmt --all -- --check` clean; `cargo clippy --workspace --all-targets -- -D
+   warnings` clean; `cargo test --workspace --no-fail-fast` **1421 passed / 0 failed / 3 ignored**
+   (237 rows, +20: `models_root.rs` 12, `root.rs` 3, `relocate.rs` 5); `python3 tools/docs/build.py`
+   records 923. D351 written; exit `tests/MODELS-ROOT-EXIT.md`; results
+   `docs/implementation/plans/MODELS-ROOT-RESULTS.md`; NEXT-STEPS § T206. Commit on `main` (not
+   pushed — the researcher pushes).
