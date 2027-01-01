@@ -61,17 +61,17 @@ The per-order status lives in `dispatch/INDEX.md`; the per-milestone acceptance 
 ## 5. Measured numbers
 
 <!-- scorecard:begin -->
-*Refreshed by `python3 tools/docs/scorecard.py` on 2027-01-01 — HEAD `7207cd6 feat(T200): the surfaces on codex-client; codex-workspace is its own binary; workspace.toml + workspace.codex (ORD-196)` (2027-01-01, tree dirty).*
+*Refreshed by `python3 tools/docs/scorecard.py` on 2027-01-01 — HEAD `443b436 feat(T201): the engine's autonomy — unit runs codexd, system-first install, locked-keychain boot, roles, SIGHUP/idle, auto-spawn, clean SIGTERM (ORD-197)` (2027-01-01, tree dirty).*
 
 | measure | value |
 |---|---|
 | specification | v3.14 — consolidated from v3.14, SR-11–SR-16 and the Q triage D317–D325 — the §7.2, §17.3, §24.1 and §24.5 repairs |
 | chapters · section chunks | 37 · 507 |
-| records | 920 (dec 340, nfr 93, q 118, req 353, sr 16) |
+| records | 921 (dec 341, nfr 93, q 118, req 353, sr 16) |
 | open records | ? decisions · ? questions (tracked, mostly forward-looking) |
 | crates | 33 (codex-9p, codex-cli, codex-client, codex-contract, codex-cron, codex-daemon, codex-dev, codex-elevated, codex-formats, codex-fuzz, codex-graph, codex-ground, codex-index, codex-intent, codex-jobs, codex-journal, codex-lang, codex-mcp, codex-models, codex-mount-fuse, codex-mount-fuser, codex-mountd, codex-net, codex-netnode, codex-pkg, codex-proto, codex-redact, codex-secrets, codex-slots, codex-toolchain, codex-vfs, codex-workspace, codex-write) |
-| Rust lines (crates/) | 213,269 |
-| test functions | 1381 `#[test]`/`#[tokio::test]` attributes, 5 ignored (last verified full run: see the newest RESULTS sign-off) |
+| Rust lines (crates/) | 214,879 |
+| test functions | 1390 `#[test]`/`#[tokio::test]` attributes, 5 ignored (last verified full run: see the newest RESULTS sign-off) |
 | orders | 112 delivered (RESULT present) · 2 open (179, 199) |
 | carried items | 86 bullets across 22 results docs (the deferred ledger) |
 <!-- scorecard:end -->
@@ -163,7 +163,8 @@ practice → close.
 | ORD-194 | T198 mount — the 9P2000.L adapter | **done** `f44481f` |
 | ORD-195 | T199 engine split, part 1 — `codex-daemon`/`codexd` + `codex-client`, versioned handshake | **part 1 done** `75e2d99` (guard → ORD-200) |
 | ORD-196 | T200 surfaces on `codex-client` + `codex-workspace` (`codex i`) | **done** `7207cd6` |
-| ORD-197 | T201 engine autonomy — system-scope default, socket activation, lazy keystore unlock, SIGHUP reload | running |
+| ORD-197 | T201 engine autonomy — system-scope default, locked-keychain boot, SIGHUP reload, idle policy | **done** `443b436` |
+| ORD-198 | T202 REPL ergonomics — flags, env, `init.codex`, REPL commands, args, exit codes | running |
 | ORD-179 (T145) | M3 evaluation + the three measured gates | **gated** — extraction `cards-full` 3,141 / 3,539 (398 left) + GPU lease free; order written |
 | T146 | M3 exit doc | after T145 |
 | M3.5 part 2 | the coding gate run, characterisation bench, tuner `--measure` | after T145 + models/GPU |

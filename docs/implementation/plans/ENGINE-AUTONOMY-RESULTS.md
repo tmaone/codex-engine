@@ -146,3 +146,9 @@ carries; the swap target is still `<codex>.with_file_name("codexd")` until ORD-2
   here).
 - The daemon-verb crates in `codex-cli`'s normal tree and the full `tools/guard/cli-deps.sh`
   (ORD-200).
+
+**Sign-off (2026-12-31).** Verified by the researcher: fmt clean, clippy `-D warnings` clean,
+`cargo test --workspace --no-fail-fast` **1385 passed / 0 failed** (1376 + 9 net), no mount or
+`codex-mountd` left behind, `tests/ENGINE-AUTONOMY-EXIT.md` rows 1–4 PASS (system-first install
+default, user on refusal, locked-keychain boot, SIGHUP reload + idle policy, upgrade handoff
+verified green). Commit `443b436`. Closed; next ORD-198 (the REPL ergonomics).
