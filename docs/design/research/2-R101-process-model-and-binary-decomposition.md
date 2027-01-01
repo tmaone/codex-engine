@@ -271,3 +271,58 @@ a REPL flag.
 `CODEX_STARTUP` points elsewhere; `--no-startup` skips it. (`default.codex` is fine if the owner
 prefers it — the file is a program, and `startup.codex` says that more plainly.)
 
+---
+
+## 10. Addendum (owner direction, 2026-12-31, third pass) — the startup and config files
+
+The owner's scheme, with the open choices given an answer:
+
+### 10.1 The files
+
+| file (under `~/.config/codex/`) | what it is | format | loaded by |
+|---|---|---|---|
+| `config.toml` | **the config of the binaries**: every key the REPL/CLI/engine read, **all defaults written out** so the user can edit any of them | TOML | `codex`, `codexd` |
+| `workspace.toml` | **the workspace UI config**: layout, panes, bars, widgets, views, theme, keymaps, prompt | TOML | `codex-workspace` (via `codex i`) |
+| `init.codex` | **the REPL startup program** — read at REPL start if it exists | codex language | `codex` |
+| `workspace.codex` | **the workspace startup program** — the sequence/customisations run when `codex i` starts | codex language | `codex-workspace` |
+| `.secrets` (+ the vault) | secrets — unchanged (D296) | — | — |
+
+**`init.codex` is the name; `startup.codex` is the supported fallback.** Rule: if `init.codex`
+exists it is read (and `startup.codex`, if also present, is **not** read — one startup, no
+double-init; a hint in `--verbose` names the one used); else `startup.codex`; else none.
+`CODEX_STARTUP=<path>` overrides both; `--no-startup` skips whichever would load.
+
+### 10.2 Format: TOML only
+
+The config palette already speaks TOML (`config.toml` tables: daemon, experimental, jobs,
+models, network, pkg, ui; D296). YAML would add a second parser, a second comment/typing
+discipline and an ambiguity surface (anchors, implicit types, the Norway problem) for no gain in
+a Rust project whose own toolchain is TOML. **Decision: `config.toml` and `workspace.toml` are
+TOML; no YAML variant.** (If a YAML file ever appears, it is an error naming the TOML path, not
+a silent fallback.)
+
+### 10.3 The default dump is generated from one schema
+
+A `ConfigSchema` (key path, type, default, one-line description, since) in the config crate is
+the single source of truth; `codex config init` writes `config.toml` **fully** from it (every
+key present with its default, grouped under the tables, comments on every key) and
+`codex-workspace --init` (or `codex config workspace init`) writes `workspace.toml` the same
+way. The generator cannot drift from what the binaries read because both walk the same schema;
+`codex config check` reports unknown or mistyped keys with the file and line. The two `.codex`
+startup programs are **not** created by default (absent = silent); `--with-startup` writes
+commented empty templates.
+
+### 10.4 Precedence
+
+env (`CODEX_*`) > project `.codex/config.toml` (if the palette already reads a project file —
+otherwise user only) > `~/.config/codex/config.toml` > built-in defaults. `workspace.toml`
+follows the same rule. `codex i` can edit both (and `codex config get|set|list|edit|defaults|reset`
+stays the CLI way); a change that is safe to apply live is applied, the rest is marked "restart".
+
+### 10.5 Flags, final
+
+- `--json` **stays** (the owner's correction) on the REPL surface.
+- The python `-i` is **not** a flag at all; `i` / `--interactive` is only the workspace front.
+  (So `--inspect` from §9.4 is dropped too — there is no after-script-stay flag; run the file
+  then `codex` again if wanted.)
+

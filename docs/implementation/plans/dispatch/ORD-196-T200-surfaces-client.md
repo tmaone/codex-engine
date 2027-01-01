@@ -14,7 +14,9 @@ status: queued · milestone: M9.5 (process model, 2-R101 §2 §3.6) · refs: 2-R
    surface becomes `crates/codex-workspace` (bin `codex-workspace`), a client of `codex-client`
    (never of the engine crates); `codex i` and `codex --interactive` exec the sibling
    `codex-workspace`; `codex tui` stays a hidden alias; the `codex` (REPL) binary does not link
-   `ratatui`. The `i` surface in the help is the workspace.
+   `ratatui`. The `i` surface in the help is the workspace. It loads `~/.config/codex/workspace.toml`
+   (its UI config) and runs `workspace.codex` at start (2-R101 §10.1); `codex-workspace --init`
+   writes the fully-defaulted `workspace.toml`.
 4. **Size + cold-start numbers** — after the move: `codex`, `codex-tui`, `codexd` sizes and the
    `codex get` p95 recorded.
 5. **Docs**: `docs/implementation/plans/SURFACES-RESULTS.md`, record `D0343`,
