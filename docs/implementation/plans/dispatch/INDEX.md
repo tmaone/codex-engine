@@ -341,7 +341,7 @@ gated on the extraction and is dispatched when it completes.
 | 31 | [ORD-204](ORD-204-T208-srv-registry.md) | T208 — U2 the `srv` registry (Plan 9 /srv): IDL entries, control FS, `codex srv` | M10.2 | **done** `4fcd814` — 1456 passed, D0353 |
 | 32 | [ORD-205](ORD-205-T209-job-digest-placement.md) | T209 — U3 job digest + action cache + placement (provenance) | M10.3 | **done** `3a0a371` — 1466 passed, D0354 |
 | 33 | [ORD-206](ORD-206-T210-answer-store.md) | T210 — U3b the answer store: same question → same answer, pins, tiers, share | M10.4 | **done** `af81fd6` — 1484 passed, D0355 |
-| 34 | [ORD-207](ORD-207-T211-srv-cpu.md) | T211 — U4 `srv/cpu`: a remote session on a peer (PTY, lease, transcript in graph) | M10.5 | **queued** |
+| 34 | [ORD-207](ORD-207-T211-srv-cpu.md) | T211 — U4 `srv/cpu`: a remote session on a peer (PTY, lease, transcript in graph) | M10.5 | **done** `27de121` — 1490 passed, D0356; carried: sessions in process, no resize, no SIGINT trap |
 | 35 | [ORD-208](ORD-208-T212-capability-handoff.md) | T212 — U5 capability handoff: a scoped srv handle to a third peer (grant chain) | M10.6 | **queued** |
 | 36 | [ORD-209](ORD-209-T213-process-model-tuning.md) | T213 — process model tuning: host+model+engine facts → knob profile with Pareto set and fallbacks | M10.7 | **queued** |
 | 37 | [ORD-210](ORD-210-T214-m35-part2-measured.md) | T214 — E1 M3.5 part 2 measured runs (coding gate on a real model, characterisation, tuner) | M3.5 | **queued** |
