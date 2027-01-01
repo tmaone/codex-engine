@@ -58,8 +58,8 @@ DOMAINS                                 what the system knows and does
              the background runtime: the daemon, its jobs, cron, sessions, journal
   trust      secret agents audit elevated
              who may act, and what happened
-  models     list enlist unlist bind unbind status tune why bench serve paths relocate verify
-             prune fetch
+  models     list enlist unlist bind unbind status tune why bench serve paths caps relocate
+             verify prune fetch
              the model domain: roster, enlistment, bindings, tuner, serving, the models root
   srv        list describe share revoke grants
              the node capability context: one srv entry per service, with its IDL

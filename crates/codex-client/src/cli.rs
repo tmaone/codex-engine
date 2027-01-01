@@ -2437,6 +2437,15 @@ pub enum ModelsCommand {
         #[arg(long)]
         json: bool,
     },
+    /// The measured MODEL_CAPS record of one model (ORD-213): value + provenance per cap
+    /// (context, grammar, tool calls, structured output, throughput, memory, quant)
+    Caps {
+        /// Model id from the roster (e.g. qwen3.5-2b)
+        id: String,
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
     /// Relocate the models root: copy the artefacts to <dir>, verify every file by sha256, write a
     /// manifest, switch `models.dir` (and with --move prune the old root once verified)
     Relocate {

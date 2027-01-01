@@ -224,10 +224,20 @@ fn placement_candidates() -> Vec<NodeCaps> {
             .iter()
             .map(|descriptor| descriptor.id.clone())
             .collect(),
-        models: codex_netnode::model::models()
-            .iter()
-            .map(|model| model.name.clone())
-            .collect(),
+        models: {
+            let mut models: Vec<String> = codex_netnode::model::models()
+                .iter()
+                .map(|model| model.name.clone())
+                .collect();
+            // ORD-213 (T217): the models with a measured MODEL_CAPS record are schedulable by
+            // their roster id as well — the placement filter of ORD-205 reads them here.
+            for id in codex_models::caps::list_ids() {
+                if !models.contains(&id) {
+                    models.push(id);
+                }
+            }
+            models
+        },
     }];
     let backend = codex_netnode::RemoteBackend::from_env();
     for alias in backend.peer_aliases() {

@@ -1116,3 +1116,19 @@ M5 **closed** (2026-12-30): `tests/M5-EXIT.md`; carried item: zsh/bash adapters 
   (gpu_layers 0, all-CPU fastest point; -ngl 99 smoke rc 0) vs IQ3_S 11.2 → +37% faster; same-5-task
   gate subset 0.1625 vs IQ3_S 0.2000 (loses quality). Keep IQ3_S as operating point; UD-IQ1_S as the
   speed option. Inkling-2-Small = 594B/17B active (~594 GB) → not runnable on this host.
+
+## T217 (ORD-213) — MODEL_CAPS probes (2027-01-02)
+
+- Delivered: `crates/codex-models/src/caps.rs` (`ModelCaps`/`CapValue` with per-cap provenance,
+  `save`/`load`/`list_ids`/`verify_hash`), `codex models caps <id> [--json]`, placement union
+  (ORD-205) of measured model ids, probe `eval/caps/probe_caps.py`, records under
+  `<state>/models/caps/<id>.json` (default `~/.local/state/codex/models/caps`), docs
+  `MODEL-CAPS-RESULTS.md`, record D0362, exit `tests/MODEL-CAPS-EXIT.md`.
+- Measured (host `h1:be394b0367d90825`, llama.cpp 1.3.0-dev f1abd29): qwen3.5-2b ctx 32768, pp512
+  548.11 / tg128 38.89 t/s, RSS 1498.7 MB, grammar ✓ json_schema ✓ tools ✓ (0.375), gate 0.375 FAIL;
+  qwen3.5-4b ctx 32768, pp512 213.59 / tg128 19.04, RSS 3035.9 MB, gate 0.0875 FAIL; qwen4-35b-a3b
+  (candidate) ctx 16384, pp512 168.63 / tg128 17.31, RSS 12226.4 MB, gate 0.65 FAIL.
+- Finding: the tuner's frontier `mean_tok_s` is prompt processing (`llama-bench -p 8 -n 0`); caps now
+  keep `pp_tok_s`/`tg_tok_s` (`-p 512`/`-n 128`) separately from `tuner_pp8_tok_s`. Grammar probes
+  need line-separated GBNF and `--reasoning off` (reasoning preamble exhausts short windows).
+- Carried: ctx above the ladder cap, thinking-on structured output, server RSS, non-default variants.

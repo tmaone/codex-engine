@@ -19,6 +19,7 @@
 
 pub mod answers;
 pub mod bench;
+pub mod caps;
 pub mod contract;
 pub mod dir;
 pub use codex_model_domain::domain;

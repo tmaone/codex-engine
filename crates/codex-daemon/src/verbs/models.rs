@@ -515,6 +515,70 @@ fn profiles_show(key: &str, json: bool) -> Result<String, CodexError> {
     Ok(out)
 }
 
+/// `codex models caps <id> [--json]` (T217 / ORD-213): the measured MODEL_CAPS record of one
+/// model — each cap a value with its provenance (host, engine version, model hash, time), read
+/// from `<state>/models/caps/<id>.json` (written by `eval/caps/probe_caps.py` from measurements
+/// on this host). The stored model hash is checked against the file on disk.
+fn run_caps(id: &str, json: bool) -> Result<String, CodexError> {
+    let caps =
+        codex_models::caps::load(id).map_err(|message| coded(ModelError::validation(message)))?;
+    let Some(caps) = caps else {
+        let where_ = codex_models::caps::caps_file(id)
+            .map(|path| path.display().to_string())
+            .unwrap_or_else(|error| error);
+        return Err(coded(ModelError::validation(format!(
+            "E_NOT_MEASURED: no MODEL_CAPS record for `{id}` ({where_}); run eval/caps/probe_caps.py"
+        ))));
+    };
+    let hash_ok = codex_models::caps::verify_hash(&caps).unwrap_or(false);
+    if json {
+        let mut value = serde_json::to_value(&caps).map_err(|error| {
+            coded(ModelError::validation(format!(
+                "cannot serialize caps: {error}"
+            )))
+        })?;
+        value["provenance_verified"] = json!(hash_ok);
+        return print_json(&value);
+    }
+    let mut out = String::new();
+    out.push_str(&format!(
+        "MODEL_CAPS  {}  variant {}  quant {}  arch {}\n",
+        caps.model,
+        caps.variant.as_deref().unwrap_or("-"),
+        caps.quant,
+        caps.arch
+    ));
+    out.push_str(&format!(
+        "file        {}  ({} bytes)\n",
+        caps.model_file, caps.size_bytes
+    ));
+    out.push_str(&format!(
+        "provenance  host {}  engine {}  model {}  at {}\n",
+        caps.provenance.host,
+        caps.provenance.engine,
+        caps.provenance.model_hash,
+        caps.provenance.measured_at
+    ));
+    out.push_str(&format!(
+        "hash        {}\n",
+        if hash_ok {
+            "matches the file on disk"
+        } else {
+            "STALE: the file on disk hashes differently (re-run the probe)"
+        }
+    ));
+    for (name, cap) in &caps.caps {
+        out.push_str(&format!(
+            "  {:<16} {}  [probe: {}]\n",
+            name, cap.value, cap.probe
+        ));
+        if let Some(note) = &cap.note {
+            out.push_str(&format!("      note: {note}\n"));
+        }
+    }
+    Ok(out)
+}
+
 fn run_paths(json: bool) -> Result<String, CodexError> {
     let root = codex_models::root::resolve_root_env();
     let subdir = root.root.join(codex_models::MODEL_SUBDIR);
@@ -1364,6 +1428,7 @@ pub(crate) fn run_models(cmd: codex_client::cli::ModelsCommand) -> Result<String
             result
         }
         ModelsCommand::Paths { json } => run_paths(json),
+        ModelsCommand::Caps { id, json } => run_caps(&id, json),
         ModelsCommand::Relocate {
             dir,
             copy: _,

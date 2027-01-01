@@ -2842,7 +2842,7 @@ pub(crate) const DOMAINS: &[Domain] = &[
     Domain {
         name: "models",
         tagline: "the model domain: roster, enlistment, bindings, tuner, serving, the models root",
-        verbs: "list enlist unlist bind unbind status tune why bench serve paths relocate verify prune fetch",
+        verbs: "list enlist unlist bind unbind status tune why bench serve paths caps relocate verify prune fetch",
         reference: "§30.13–§30.17 models",
         examples: &[
             "codex models list",
