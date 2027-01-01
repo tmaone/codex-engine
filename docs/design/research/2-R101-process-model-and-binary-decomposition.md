@@ -254,8 +254,8 @@ the session; machine output stays on the domain verbs).
 
 **The `-i` clash, resolved**: the owner names the workspace front `i` / `--interactive`
 (`codex i`, `codex --interactive`, `codex-workspace`). Python's `-i` (stay interactive after a
-script) is therefore renamed **`--inspect`** (`codex <file> --inspect`); the plain `-i` is not
-a REPL flag.
+script) is **not a REPL flag at all** (§10.5) — there is no after-script-stay flag; run the file,
+then `codex`.
 
 **The startup file is not `.rc`.** Names by category:
 

@@ -18,7 +18,6 @@ USAGE
 OPTIONS
   -e, --eval <expr>         evaluate one expression
   -q, --quiet               no banner
-  --inspect                 stay interactive after a file or -e (alias -i)
   --check [file]            parse only; exit 1 on a syntax error
   --no-startup              skip the startup file (init.codex / startup.codex)
   --workspace <dir>         run in <dir>

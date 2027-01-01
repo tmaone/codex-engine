@@ -2569,10 +2569,6 @@ const ROOT_CONFIG: &[(&str, &str, &str)] = &[
 const ROOT_OPTIONS: &[(&str, &str)] = &[
     ("-e, --eval <expr>", "evaluate one expression"),
     ("-q, --quiet", "no banner"),
-    (
-        "--inspect",
-        "stay interactive after a file or -e (alias -i)",
-    ),
     ("--check [file]", "parse only; exit 1 on a syntax error"),
     (
         "--no-startup",

@@ -100,3 +100,12 @@ Delivered; rows 1–6 pass. One reconciliation recorded in D345 §2: the order's
    records 922. D345 written; exit `tests/REPL-ERGONOMICS-EXIT.md`; results
    `docs/implementation/plans/REPL-ERGONOMICS-RESULTS.md`; NEXT-STEPS § T202. Commit on `main`
    (not pushed — the researcher pushes).
+
+**Sign-off (researcher, 2027-01-01).** Verified after the run: fmt clean, clippy `-D warnings`
+clean, the REPL ergonomics test file 13/13, `codex --help` documents `-e`, `--check`, `--json`,
+`--prompt`, `--workspace`, `--no-startup`, the commands and the env; `-c` rejected (exit 2).
+**One deviation corrected by the researcher**: the run implemented `--inspect` (alias `-i`) from a
+stale acceptance row; the owner's settled direction (2-R101 §10.5) has **no Python `-i`** and
+`i`/`--interactive` is only the workspace front — the flag and its alias were removed (code, help,
+tests, docs), `-i` now exits 2 as an unknown option. The `codex --interactive` form already execs
+`codex-workspace` (T200). Full suite re-run: 1401 passed / 0 failed (fmt and clippy clean).

@@ -267,7 +267,6 @@ fn usage_errors_exit_two() {
         vec!["-e"],
         vec!["-e", "1", &prog_str],
         vec!["-", &prog_str],
-        vec!["--inspect"],
         vec!["--prompt"],
     ] {
         let (ok, code, _out, err) = codex(root, &args);
@@ -314,7 +313,6 @@ fn version_and_help_document_the_flags_and_the_environment() {
         "--no-color",
         "--json",
         "-q, --quiet",
-        "--inspect",
         "-V, --version",
         ":type <expr>",
         ":load <file>",
@@ -718,22 +716,6 @@ fn the_prompt_flag_sets_the_prompt_and_an_empty_one_empties_it() {
     assert!(!pty.text().contains("codex> "), "{}", pty.text());
     pty.send("6 * 7\n");
     pty.wait_for(&|text| text.contains("42"));
-    pty.send(":quit\n");
-    assert!(pty.finish().success());
-}
-
-#[test]
-fn inspect_stays_interactive_after_the_program() {
-    let home = tempfile::tempdir().expect("tempdir");
-    let root = home.path();
-    let prog = root.join("p.codex");
-    std::fs::write(&prog, "let x = 7\n").expect("write prog");
-    let prog_str = prog.to_string_lossy().to_string();
-    let mut pty = Pty::start(root, &["-q", "--inspect", &prog_str], &[]);
-    pty.wait_for(&|text| prompts(text) >= 1);
-    pty.send("x * 6\n");
-    let text = pty.wait_for(&|text| text.contains("42"));
-    assert!(text.contains("42"), "{text:?}");
     pty.send(":quit\n");
     assert!(pty.finish().success());
 }

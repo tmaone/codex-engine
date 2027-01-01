@@ -3,7 +3,7 @@
 //! Forms: bare `codex` (a TTY → the REPL), `codex <file> [args…]`, `codex -` (the program on
 //! stdin), `codex -e/--eval '<expr>'`, `codex --check [file]`. Options: `-q/--quiet`,
 //! `-V/--version`, `-h/--help`, `--no-startup`, `--workspace <dir>`, `--prompt <str>`,
-//! `--no-color`, `--json`, `--inspect` (stay interactive after a script; `-i` its hidden
+//! `--no-color`, `--json`, `-q`, `--check`, `--prompt`, `--workspace` (2-R101 §9.4)
 //! spelling — Python's `-i` is not the workspace front's `i`).
 //!
 //! Environment: `CODEX_PATH` (the script search path), `CODEX_STARTUP` (the startup file),
@@ -400,7 +400,6 @@ pub(crate) struct RootInvocation {
     pub stdin: bool,
     pub args: Vec<String>,
     pub check: bool,
-    pub inspect: bool,
     pub quiet: bool,
     pub json: bool,
     pub no_startup: bool,
@@ -440,7 +439,6 @@ pub(crate) fn parse_root(raw: &[String]) -> Result<RootInvocation, CodexError> {
             "--no-startup" => inv.no_startup = true,
             "--no-color" => inv.no_color = true,
             "--json" => inv.json = true,
-            "--inspect" | "-i" => inv.inspect = true,
             "--prompt" => inv.prompt = Some(take_value(flag)?),
             "--workspace" => inv.workspace = Some(take_value(flag)?),
             "--" => {
@@ -469,11 +467,6 @@ pub(crate) fn parse_root(raw: &[String]) -> Result<RootInvocation, CodexError> {
     if inv.expr.is_some() && (inv.file.is_some() || inv.stdin) {
         return Err(usage(
             "`-e/--eval` takes the expression; give it or a file, not both",
-        ));
-    }
-    if inv.inspect && inv.file.is_none() && inv.expr.is_none() && !inv.stdin {
-        return Err(usage(
-            "`--inspect` stays interactive after a program: give a file, `-e` or `-`",
         ));
     }
     Ok(inv)
@@ -593,10 +586,6 @@ pub(crate) fn run_root(raw: &[String]) -> ExitCode {
                 Err(error) => return fail(1, &error),
             },
         };
-        // `--inspect`: the program runs in the session, then the REPL keeps that session
-        if inv.inspect {
-            return inspect_session(&opts, &inv.args, &source);
-        }
         let result = match &script {
             Some(path) => run::run_script_grant(
                 &path.display().to_string(),
@@ -611,40 +600,6 @@ pub(crate) fn run_root(raw: &[String]) -> ExitCode {
     }
     // no evaluand: the bare invocation (the REPL on a TTY, the root help on a pipe)
     crate::eval_cmd::bare_default_with(&opts)
-}
-
-/// `--inspect`: evaluate the program in one session, print its result, then keep that session
-/// interactive (Python's `-i`, renamed per 2-R101 §9.4). A pipe instead of a TTY exits with the
-/// program's own code.
-fn inspect_session(opts: &ReplOptions, args: &[String], source: &str) -> ExitCode {
-    let mut session = match Session::new(args, opts.json, false) {
-        Ok(session) => session,
-        Err(error) => return fail(1, &error),
-    };
-    let program_ok = match session.eval(source) {
-        Ok(text) => {
-            let mut stdout = std::io::stdout().lock();
-            let _ = stdout.write_all(text.as_bytes());
-            let _ = stdout.flush();
-            true
-        }
-        Err(error) => {
-            let mut stderr = std::io::stderr().lock();
-            let _ = stderr.write_all(report(&error).as_bytes());
-            false
-        }
-    };
-    if !(std::io::stdin().is_terminal() && std::io::stdout().is_terminal()) {
-        return ExitCode::from(u8::from(!program_ok));
-    }
-    let code = match run_repl_with(session, opts) {
-        Ok(_) => ExitCode::SUCCESS,
-        Err(error) => fail(1, &error),
-    };
-    if !program_ok {
-        return ExitCode::from(1);
-    }
-    code
 }
 
 fn read_stdin() -> Result<String, CodexError> {
@@ -677,10 +632,6 @@ mod tests {
         let inv = parse_root(&args(&["--check", "prog.codex"])).expect("check");
         assert!(inv.check);
         assert_eq!(inv.file.as_deref(), Some("prog.codex"));
-        let inv = parse_root(&args(&["prog.codex", "--inspect", "-q"])).expect("inspect");
-        assert!(inv.inspect && inv.quiet);
-        let inv = parse_root(&args(&["-i", "prog.codex"])).expect("-i alias");
-        assert!(inv.inspect);
         let inv = parse_root(&args(&["--prompt", ">>>", "--workspace", "/tmp"])).expect("opts");
         assert_eq!(inv.prompt.as_deref(), Some(">>>"));
         assert_eq!(inv.workspace.as_deref(), Some("/tmp"));
@@ -694,7 +645,6 @@ mod tests {
         assert!(parse_root(&args(&["-e"])).is_err());
         assert!(parse_root(&args(&["-e", "1", "prog.codex"])).is_err());
         assert!(parse_root(&args(&["-", "prog.codex"])).is_err());
-        assert!(parse_root(&args(&["--inspect"])).is_err());
     }
 
     #[test]

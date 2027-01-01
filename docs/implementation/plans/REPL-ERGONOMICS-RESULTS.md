@@ -9,7 +9,8 @@ the five environment variables, `init.codex`/`startup.codex`, the `:help`/`:type
 command set with the `help`/`exit`/`quit` aliases, a persisted history file, `codex.args`, and the
 exit codes 0 / 1 / 2 / 130. The language (`codex-lang`) is untouched. One recorded deviation from
 the order's acceptance wording: §9.4 dropped `-c` and Python's `-i`; the canonical spellings are
-`-e/--eval` and `--inspect` (`-i` survives only as `--inspect`'s hidden alias, so
+`-e/--eval` and the other root forms (`--inspect`/`-i` were removed at sign-off per the
+owner's direction — no Python `-i`; see the sign-off note); (
 `codex -i file` still stays interactive).
 
 ## What landed
@@ -27,7 +28,7 @@ a program file / a bare name found on `CODEX_PATH`; everything else stays on the
 | `codex -` | read the program from stdin and evaluate it once |
 | `codex -e/--eval '<expr>'` | evaluate the expression |
 | `codex --check [file \| -e <expr> \| -]` | parse only: 0, or 1 + `E_PARSE` with `at line:col` |
-| `codex --inspect …` (`-i` hidden) | run the program in the REPL session, then stay interactive |
+| ~~`codex --inspect …`~~ | removed at sign-off — the owner ruled out Python's `-i`; `i`/`--interactive` is only the workspace front |
 | `-q/--quiet` | no banner |
 | `--no-startup` | skip the startup file |
 | `--workspace <dir>` | chdir before resolving/evaluating |
