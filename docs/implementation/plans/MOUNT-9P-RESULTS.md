@@ -88,3 +88,10 @@ volume (`MemVolume` carries it, the share model does not); `statfs` is forwarded
 - `9pfuse` (plan9port) on macOS was not exercised.
 - `Tlock`/`Tgetlock` are refused (`EOPNOTSUPP`) — the share model carries no locks yet
   (capability model: locks false).
+
+**Sign-off (2026-12-31).** Verified by the researcher: fmt clean, clippy `-D warnings` clean,
+`cargo test --workspace --no-fail-fast` **1351 passed / 0 failed** (1345 + 6 net), no mount left
+behind, `tests/MOUNT-9P-EXIT.md` rows 1–4 PASS (row 2's limitation recorded: the Linux `mount -t
+9p` leg is CI-only; the pure-Rust 9P client is the acceptance on this host). Commit `f44481f`.
+Same leftover-mountd test nit as T196/T197 (pid 70488 killed). Closed; the mount series is
+complete — next is ORD-195 (the engine split: `codex-daemon` + `codexd`).
