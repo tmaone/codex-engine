@@ -42,7 +42,7 @@ fn srv_list_shows_the_seven_entries_and_srv_describe_prints_the_idl() {
             "the list has {name}:\n{out}"
         );
     }
-    assert!(out.contains("placeholder"), "{out}");
+    assert!(out.contains("netnode:cpu"), "{out}");
     assert!(out.contains("local:codexd/models"), "{out}");
     assert!(
         out.contains("models.caps, models.infer, models.embed, models.rerank"),
@@ -55,7 +55,7 @@ fn srv_list_shows_the_seven_entries_and_srv_describe_prints_the_idl() {
     assert_eq!(value["count"], 7);
     let entries = value["entries"].as_array().expect("entries");
     assert_eq!(entries[0]["name"], "cpu");
-    assert_eq!(entries[0]["status"], "placeholder");
+    assert_eq!(entries[0]["status"], "live");
     assert!(
         entries[0]["idl"]
             .as_str()
@@ -92,8 +92,8 @@ fn srv_list_shows_the_seven_entries_and_srv_describe_prints_the_idl() {
 
     let (ok, out, err) = codex(&home, &["srv", "describe", "cpu"]);
     assert!(ok, "{out}\n{err}");
-    assert!(out.contains("placeholder"), "{out}");
-    assert!(out.contains("ORD-207"), "{out}");
+    assert!(out.contains("netnode:cpu"), "{out}");
+    assert!(out.contains("method SessionOpen("), "{out}");
 
     let (ok, out, err) = codex(&home, &["srv", "describe", "models", "--json"]);
     assert!(ok, "{out}\n{err}");
@@ -207,8 +207,8 @@ fn the_control_filesystem_reads_srv_entries_as_idl_plus_status_files() {
 
     let cpu = source.read("/srv/cpu", 0, 1 << 20).expect("read /srv/cpu");
     let cpu = String::from_utf8_lossy(&cpu);
-    assert!(cpu.starts_with("srv/cpu — placeholder\n"), "{cpu}");
-    assert!(cpu.contains("ORD-207"), "{cpu}");
+    assert!(cpu.starts_with("srv/cpu — live\n"), "{cpu}");
+    assert!(cpu.contains("method SessionPoll("), "{cpu}");
 
     // read-only: the srv files refuse every write, even in rw mode
     assert!(matches!(

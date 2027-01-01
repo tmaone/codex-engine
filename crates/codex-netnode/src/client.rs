@@ -481,4 +481,56 @@ impl NodeClient {
     pub fn answer_share(&mut self) -> Result<Reply> {
         Ok(Self::reply(&self.call(&Message::new("ANSWER_SHARE"))?))
     }
+
+    /// `SESSION_OPEN` (T211 / ORD-207): open a cpu session — argv (empty = the node's shell),
+    /// cwd (empty = the grant's default root), lease in seconds, env lines `K=V`.
+    pub fn session_open(
+        &mut self,
+        argv: &[String],
+        cwd: &str,
+        lease: u64,
+        env: &[(String, String)],
+    ) -> Result<Reply> {
+        let env_text = env
+            .iter()
+            .map(|(key, value)| format!("{key}={value}"))
+            .collect::<Vec<_>>()
+            .join("\n");
+        let message = Message::new("SESSION_OPEN")
+            .with(
+                "argv",
+                Value::Array(argv.iter().map(|arg| Value::text(arg.clone())).collect()),
+            )
+            .with_text("cwd", cwd)
+            .with("lease", Value::Int(lease as i64))
+            .with_text("env", env_text);
+        Ok(Self::reply(&self.call(&message)?))
+    }
+
+    /// `SESSION_POLL`: the output since the last poll (`all` = the whole transcript).
+    pub fn session_poll(&mut self, session: &str, all: bool) -> Result<Reply> {
+        let message = Message::new("SESSION_POLL")
+            .with_text("session", session)
+            .with("all", Value::Bool(all));
+        Ok(Self::reply(&self.call(&message)?))
+    }
+
+    /// `SESSION_INPUT`: write input to the session's PTY.
+    pub fn session_input(&mut self, session: &str, data: &str) -> Result<Reply> {
+        let message = Message::new("SESSION_INPUT")
+            .with_text("session", session)
+            .with_text("data", data);
+        Ok(Self::reply(&self.call(&message)?))
+    }
+
+    /// `SESSION_CLOSE`: end the session and get its transcript.
+    pub fn session_close(&mut self, session: &str) -> Result<Reply> {
+        let message = Message::new("SESSION_CLOSE").with_text("session", session);
+        Ok(Self::reply(&self.call(&message)?))
+    }
+
+    /// `SESSION_LIST`: the sessions of the node.
+    pub fn session_list(&mut self) -> Result<Reply> {
+        Ok(Self::reply(&self.call(&Message::new("SESSION_LIST"))?))
+    }
 }

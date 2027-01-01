@@ -62,6 +62,12 @@ pub const OPS: &[&str] = &[
     "SRV_DESCRIBE",
     // the answers share (ORD-206 / T210)
     "ANSWER_SHARE",
+    // the cpu sessions (ORD-207 / T211)
+    "SESSION_OPEN",
+    "SESSION_INPUT",
+    "SESSION_POLL",
+    "SESSION_CLOSE",
+    "SESSION_LIST",
 ];
 
 /// The ops part A serves.
@@ -101,11 +107,19 @@ pub const IMPLEMENTED: &[&str] = &[
     "SRV_LIST",
     "SRV_DESCRIBE",
     "ANSWER_SHARE",
+    "SESSION_OPEN",
+    "SESSION_INPUT",
+    "SESSION_POLL",
+    "SESSION_CLOSE",
+    "SESSION_LIST",
 ];
 
 /// The error codes in the §17.3 envelope.
 /// The capability of the answers share (T210): reading a peer's pinned answer set.
 pub const ANSWER_READ: &str = "answers.read";
+
+/// The capability of a cpu session (T211): `srv/cpu` — a leased PTY session on the node.
+pub const CPU_RUN: &str = "cpu.run";
 
 pub const E_NOT_FOUND: &str = "E_NOT_FOUND";
 /// The peer is offline or unreachable.

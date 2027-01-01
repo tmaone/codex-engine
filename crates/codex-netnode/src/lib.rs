@@ -32,6 +32,7 @@ pub mod protocol;
 pub mod roster;
 pub mod script;
 pub mod server;
+pub mod session;
 pub mod share;
 pub mod srv;
 pub mod state;

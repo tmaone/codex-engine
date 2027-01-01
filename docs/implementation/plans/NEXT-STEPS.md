@@ -970,3 +970,16 @@ M5 **closed** (2026-12-30): `tests/M5-EXIT.md`; carried item: zsh/bash adapters 
 - **Carried**: streaming `MODEL_INFER` not keyed; `share --from <alias>` wired, not CLI-tested;
   `eval.result`/`job.result` have no producer; no weight hash in the model pin.
 - Docs: `ANSWER-STORE-RESULTS.md`, `tests/ANSWER-STORE-EXIT.md`, D0355.
+
+## T211 U4 — `srv/cpu`: a remote session on a peer (2027-01-01, ORD-207)
+
+- **Session** (`crates/codex-netnode/src/session.rs`, `crates/codex-jobs/src/session.rs`): a PTY
+  child under a lease, id `s-<8 hex>`, ledger record (`cpu.run`, no digest, not cached), the
+  transcript as `jobs.<id>.result`.
+- **Ops**: `SESSION_OPEN|INPUT|POLL|CLOSE|LIST` under `cpu.run`; the cwd evaluated against the
+  grant's roots; the lease sweep ends expired sessions.
+- **Surface**: `codex cpu <node> [--cwd <dir>] [--lease <secs>] [-- <command…>]`, `codex cpu list
+  <node>`; `srv/cpu` live.
+- **Carried**: sessions in process (restart forgets them); no resize; SIGINT not trapped (lease
+  ends it).
+- Docs: `SRV-CPU-RESULTS.md`, `tests/SRV-CPU-EXIT.md`, D0356.

@@ -67,6 +67,8 @@ DOMAINS                                 what the system knows and does
              the job digest, the action cache and placement
   answers    get pin unpin list prune share judge
              the answer store: same question → same answer, pinned
+  cpu        list
+             a remote session on a peer (srv/cpu): a leased PTY job
 
 CONFIGURATION                           set here, or in the config / the environment
   CODEX_PATH        <dirs>              the script search path (`:`-separated)

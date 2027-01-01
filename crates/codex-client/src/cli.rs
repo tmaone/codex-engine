@@ -230,6 +230,27 @@ pub enum Command {
         #[command(subcommand)]
         command: AnswersCommand,
     },
+    /// A remote session on a peer (`srv/cpu`; T211): `codex cpu <node> [--cwd <dir>] [-- <command…>]`
+    /// attaches a leased PTY session on the node; `codex cpu list <node>` lists its sessions
+    #[command(args_conflicts_with_subcommands = true)]
+    Cpu {
+        #[command(subcommand)]
+        command: Option<CpuCommand>,
+        /// The peer alias to attach to
+        target: Option<String>,
+        /// The working directory on the peer (default: the grant's root)
+        #[arg(long)]
+        cwd: Option<String>,
+        /// The lease of the session, in seconds
+        #[arg(long, default_value_t = 300)]
+        lease: u64,
+        /// Print the session summary as JSON
+        #[arg(long)]
+        json: bool,
+        /// The command of the session (after `--`; default: the peer's shell)
+        #[arg(last = true)]
+        command_line: Vec<String>,
+    },
     /// Change the session location (`ctx.loc`; fs paths also set `ctx.cwd`)
     Cd {
         /// Location: an fs path (`/…`, `~…`, `.`, `..`, an existing dir) or a graph cell path
@@ -2935,6 +2956,19 @@ pub enum MirrorCommand {
     },
     /// The shares this node holds as a mirror
     List {
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+}
+
+/// `codex cpu …` — a remote session on a peer (T211 / ORD-207).
+#[derive(Debug, Subcommand)]
+pub enum CpuCommand {
+    /// List the sessions of a node
+    List {
+        /// The peer alias
+        node: String,
         /// Print as JSON
         #[arg(long)]
         json: bool,

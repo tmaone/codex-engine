@@ -63,6 +63,10 @@ pub struct Inner {
     quota: model::QuotaBook,
     /// The `codex models serve` declaration this node carries (`models/serve.json`), if any.
     serving: Option<JsonValue>,
+    /// The cpu sessions of this node (`srv/cpu`; T211 / ORD-207).
+    sessions: BTreeMap<String, crate::session::Session>,
+    /// The session id counter.
+    session_seq: u64,
 }
 
 /// Unix seconds now.
@@ -172,6 +176,8 @@ fn serve_with(
         pending: BTreeMap::new(),
         quota: model::QuotaBook::default(),
         serving: model::load_serving(state_dir),
+        sessions: BTreeMap::new(),
+        session_seq: 0,
     }));
     loop {
         let Ok(connection) = listener.accept() else {
@@ -1323,6 +1329,9 @@ fn op_capability(op: &str) -> Option<&'static str> {
         "MODEL_RERANK" => Some("models.rerank"),
         "SRV_LIST" | "SRV_DESCRIBE" => Some(srv::SRV_READ),
         "ANSWER_SHARE" => Some(protocol::ANSWER_READ),
+        "SESSION_OPEN" | "SESSION_INPUT" | "SESSION_POLL" | "SESSION_CLOSE" | "SESSION_LIST" => {
+            Some(protocol::CPU_RUN)
+        }
         _ => None,
     }
 }
@@ -2000,10 +2009,196 @@ fn dispatch(inner: &mut Inner, principal: &str, message: &Message, now: u64) -> 
                 Err(error) => Message::error(protocol::E_UNAVAILABLE, &error),
             }
         }
+        "SESSION_OPEN" => {
+            // a cpu session (ORD-207 / T211): a leased PTY job on this node
+            inner.sweep_sessions(now);
+            let mut argv = text_list(message, "argv");
+            if argv.is_empty() {
+                argv = vec![std::env::var("SHELL").unwrap_or_else(|_| "/bin/sh".to_string())];
+            }
+            let requested = message.text("cwd").unwrap_or("").to_string();
+            let cwd = match inner.session_cwd(principal, &requested, now) {
+                Ok(cwd) => cwd,
+                Err(refusal) => return refusal,
+            };
+            let lease = message
+                .get("lease")
+                .and_then(Value::as_i64)
+                .map(|value| value.max(1) as u64)
+                .unwrap_or(crate::session::DEFAULT_LEASE_SECS)
+                .min(crate::session::MAX_LEASE_SECS);
+            let env = session_env(message.text("env").unwrap_or(""));
+            let rows = message
+                .get("rows")
+                .and_then(Value::as_i64)
+                .unwrap_or(crate::session::DEFAULT_ROWS as i64)
+                .clamp(1, 1000) as u16;
+            let cols = message
+                .get("cols")
+                .and_then(Value::as_i64)
+                .unwrap_or(crate::session::DEFAULT_COLS as i64)
+                .clamp(1, 1000) as u16;
+            inner.session_seq += 1;
+            let id = codex_jobs::session::session_id(inner.session_seq, now);
+            let node = inner.meta.node_id.clone();
+            match crate::session::Session::open(
+                &id, &node, principal, &argv, &cwd, &env, lease, rows, cols, now,
+            ) {
+                Ok(session) => {
+                    let _ =
+                        codex_jobs::session::save(&codex_jobs::action_root(), &session.summary());
+                    let reply = json!({
+                        "session": id,
+                        "job": id,
+                        "node": node,
+                        "state": "running",
+                        "argv": argv,
+                        "cwd": cwd,
+                        "lease_secs": lease,
+                        "expires": now.saturating_add(lease),
+                    });
+                    inner.sessions.insert(id, session);
+                    Message::new("VALUE").with("value", Value::from_json(&reply))
+                }
+                Err(error) => Message::error(protocol::E_EXEC, &error),
+            }
+        }
+        "SESSION_POLL" => {
+            inner.sweep_sessions(now);
+            let id = message.text("session").unwrap_or("").to_string();
+            let Some(session) = inner.sessions.get_mut(&id) else {
+                return Message::error(protocol::E_NOT_FOUND, &format!("no session `{id}`"));
+            };
+            let all = matches!(message.get("all"), Some(Value::Bool(true)));
+            let reply = session.poll(all);
+            Message::new("VALUE").with("value", Value::from_json(&reply))
+        }
+        "SESSION_INPUT" => {
+            inner.sweep_sessions(now);
+            let id = message.text("session").unwrap_or("").to_string();
+            let data = message.text("data").unwrap_or("").to_string();
+            let Some(session) = inner.sessions.get_mut(&id) else {
+                return Message::error(protocol::E_NOT_FOUND, &format!("no session `{id}`"));
+            };
+            if session.state != "running" {
+                // the process already ended: the input is dropped, not an error (an E_INVALID
+                // reply would close the caller's connection)
+                let reply = json!({"session": id, "written": 0, "state": session.state});
+                return Message::new("VALUE").with("value", Value::from_json(&reply));
+            }
+            match session.input(&data) {
+                Ok(written) => Message::new("VALUE").with(
+                    "value",
+                    Value::from_json(&json!({"session": id, "written": written})),
+                ),
+                Err(error) => Message::error(protocol::E_EXEC, &error),
+            }
+        }
+        "SESSION_CLOSE" => {
+            inner.sweep_sessions(now);
+            let id = message.text("session").unwrap_or("").to_string();
+            let Some(session) = inner.sessions.get_mut(&id) else {
+                return Message::error(protocol::E_NOT_FOUND, &format!("no session `{id}`"));
+            };
+            let summary = session.close();
+            let _ = codex_jobs::session::save(&codex_jobs::action_root(), &summary);
+            let reply = json!({
+                "session": id,
+                "state": summary.state,
+                "exit": summary.exit,
+                "expired": summary.expired,
+                "transcript": summary.transcript,
+            });
+            Message::new("VALUE").with("value", Value::from_json(&reply))
+        }
+        "SESSION_LIST" => {
+            inner.sweep_sessions(now);
+            let sessions: Vec<serde_json::Value> =
+                inner.sessions.values().map(|s| s.list_json()).collect();
+            Message::new("VALUE").with(
+                "value",
+                Value::from_json(&json!({"count": sessions.len(), "sessions": sessions})),
+            )
+        }
         other => Message::error(
             protocol::E_NOT_IMPLEMENTED,
             &format!("unknown op `{other}`"),
         ),
+    }
+}
+
+/// The env lines of a session: `K=V` per line.
+fn session_env(text: &str) -> Vec<(String, String)> {
+    text.lines()
+        .filter_map(|line| line.split_once('='))
+        .map(|(key, value)| (key.trim().to_string(), value.to_string()))
+        .filter(|(key, _)| !key.is_empty())
+        .collect()
+}
+
+impl Inner {
+    /// Resolve the working directory of a session inside the grant's scope: the requested dir
+    /// (default: the first root of the `cpu.run` grant, else the node's home), evaluated against
+    /// the grant with the dir as the path — outside the granted roots is refused.
+    fn session_cwd(
+        &mut self,
+        principal: &str,
+        requested: &str,
+        now: u64,
+    ) -> std::result::Result<String, Message> {
+        let grants = grants::load_peer_grants(&self.state_dir, principal).unwrap_or_default();
+        let default_root = grants
+            .grants
+            .iter()
+            .filter(|grant| grants::capability_matches(&grant.capability, protocol::CPU_RUN))
+            .flat_map(|grant| grant.roots.iter().cloned())
+            .next();
+        let cwd = if requested.is_empty() {
+            default_root
+                .unwrap_or_else(|| std::env::var("HOME").unwrap_or_else(|_| "/".to_string()))
+        } else {
+            requested.to_string()
+        };
+        if !self.log.state().is_member(principal) {
+            let decision = Decision::Deny(format!("`{principal}` is not a member of this network"));
+            self.audit_decision(
+                "in",
+                principal,
+                protocol::CPU_RUN,
+                "SESSION_OPEN",
+                &cwd,
+                &decision,
+                now,
+            );
+            return Err(deny(protocol::E_GRANT_DENIED, &decision));
+        }
+        let decision = grants::evaluate(&grants, protocol::CPU_RUN, &cwd, "agent", now);
+        self.audit_decision(
+            "in",
+            principal,
+            protocol::CPU_RUN,
+            "SESSION_OPEN",
+            &cwd,
+            &decision,
+            now,
+        );
+        if decision != Decision::Allow {
+            return Err(deny(protocol::E_GRANT_DENIED, &decision));
+        }
+        Ok(cwd)
+    }
+
+    /// End the sessions whose lease ran out and write their ledger records.
+    fn sweep_sessions(&mut self, now: u64) {
+        let mut expired: Vec<codex_jobs::session::SessionSummary> = Vec::new();
+        for session in self.sessions.values_mut() {
+            if session.check_lease(now) {
+                expired.push(session.summary());
+            }
+        }
+        for summary in expired {
+            let _ = codex_jobs::session::save(&codex_jobs::action_root(), &summary);
+        }
     }
 }
 

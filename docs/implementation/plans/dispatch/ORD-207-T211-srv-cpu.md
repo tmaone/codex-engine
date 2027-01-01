@@ -20,4 +20,37 @@ fmt/clippy/tests green; exit doc; record D0356; ACK/RESULT; commit + push `main`
 
 ## ACK
 
+Executor: development session (sequential, `main`), 2027-01-01. Goal: `srv/cpu` — a session on a
+peer over the mesh (PTY + env + cwd, lease-bound, grant-checked, audited; a session is a leased
+job with a PTY, not cached, not digested); CLI `codex cpu <node> [--cwd <dir>] [-- <command…>]`
+and `codex cpu list`; the transcript a graph cell; `RUN_EXTERNAL` the non-interactive form; the
+session runs as the peer's engine user inside the grant's scope, the lease ends it, `exit`/EOF
+closes cleanly, nothing outside the granted roots. Docs `SRV-CPU-RESULTS.md`, D0356,
+`tests/SRV-CPU-EXIT.md`. Out of scope: `data/`, secrets, the GPU job, other orders' files.
+
 ## RESULT
+
+Delivered; D356; results `docs/implementation/plans/SRV-CPU-RESULTS.md`; exit
+`tests/SRV-CPU-EXIT.md`.
+
+1. **The session** (`crates/codex-netnode/src/session.rs`, `crates/codex-jobs/src/session.rs`):
+   a PTY child (`portable-pty`) with argv, cwd, env and a lease; id `s-<8 hex>`; its ledger record
+   is a `JobRecord` of the jobs ledger (`capability_class: cpu.run`, `digest: ""`, `cached: false`,
+   `state: running|done|cancelled`, `result` with the transcript, 64 KiB tail) — the graph cell
+   `jobs.<id>.result` on the node that ran it.
+2. **Ops**: `SESSION_OPEN|INPUT|POLL|CLOSE|LIST`, all under `cpu.run` (`protocol::CPU_RUN`),
+   added to `protocol::OPS`/`IMPLEMENTED`.
+3. **Safety**: `cpu.run` is evaluated with the cwd as the path (membership, capability, grant user,
+   expiry, the grant's `--root`s) — outside the roots is `E_GRANT_DENIED`; the child runs as the
+   node's engine user; every `SESSION_*` op sweeps expired leases (kill, state `expired`, record
+   `cancelled`, `expired: true`); `exit` ends the process, `SESSION_CLOSE` kills a running child;
+   the CLI sends Ctrl-D to the PTY on stdin EOF.
+4. **Surface**: `codex cpu <node> [--cwd <dir>] [--lease <secs>] [--json] [-- <command…>]` and
+   `codex cpu list <node>`; engine verb `crates/codex-daemon/src/verbs/cpu.rs`; help `cpu` command
+   + domain; `srv/cpu` now `live` (`netnode:cpu`) with the session IDL.
+5. **Carried**: the session table is in process (a node restart forgets sessions; ledger records
+   remain); no `SESSION_RESIZE`; the CLI does not trap SIGINT (the lease ends the session);
+   `argv[0]` is not allowlisted.
+6. **Gates**: fmt clean (exit 0); clippy clean (exit 0); `cargo test --workspace --no-fail-fast` 249 rows, 1490 passed, 0 failed, 3 ignored;
+   `python3 tools/docs/build.py` 932 records, 1 unknown id (pre-existing Q01). The T211 commit is on `main`; push pending if the
+   session's remote-write guard blocks it.

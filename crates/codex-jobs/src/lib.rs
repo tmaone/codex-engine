@@ -19,6 +19,7 @@ use thiserror::Error;
 use tokio::process::Command as TokioCommand;
 
 pub mod action;
+pub mod session;
 
 /// Job schedule type.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]

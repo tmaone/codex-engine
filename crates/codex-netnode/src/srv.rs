@@ -40,24 +40,33 @@ pub struct SrvEntry {
 /// The grant capability that covers reading the registry itself (`SRV_LIST`, `SRV_DESCRIBE`).
 pub const SRV_READ: &str = "srv.read";
 
-/// The IDL of `srv/cpu` — a placeholder until ORD-207 (the compute plane).
+/// The IDL of `srv/cpu` — the compute plane: a leased PTY session on the node (ORD-207 / T211).
 pub const CPU_IDL: &str = "\
-# srv/cpu — the compute plane (placeholder: ORD-207)
-# Registered so the name, the endpoint and the grant scope are fixed before the
-# 9P2000.L / v9fs leg lands (2-R102 §3.1, §11). Nothing serves this entry yet.
+# srv/cpu — the compute plane: a session on the node (ORD-207, 2-R102 §3.2: c9 `run`, back9 `fore`)
+# A session is a leased job with a PTY: opened with argv, cwd, env and a lease; driven by input
+# and poll; ended by close or by the lease expiry. It runs as the node's engine user inside the
+# grant's roots (capability `cpu.run`), and its transcript lands as `jobs/<id>/result`.
 interface srv.cpu
 
-type Machine (
-  name: string,
-  cores: int,
-  load: float
+type Session (
+  session: string,
+  node: string,
+  argv: []string,
+  cwd: string,
+  state: string,
+  exit: int,
+  expired: bool,
+  lease_secs: int
 )
 
-method MachineList() -> (machines: []Machine)
-method Run(cmd: string, cores: int) -> (job: string)
-method Stdout(job: string, offset: int) -> (data: string)
-method Wait(job: string) -> (code: int)
-method Kill(job: string) -> (ok: bool)
+method SessionOpen(argv: []string, cwd: string, env: string, lease: int) -> (session: string)
+method SessionInput(session: string, data: string) -> (written: int)
+method SessionPoll(session: string, all: bool) -> (output: string, done: bool)
+method SessionClose(session: string) -> (transcript: string, exit: int)
+method SessionList() -> (sessions: []Session)
+
+error GrantDenied
+error NotFound
 ";
 
 /// The IDL of `srv/models` — the model plane (`MODEL_*` ops, §30.17).
@@ -162,14 +171,14 @@ method Attach(prefix: string, capability: string) -> (handle: string)
 error GrantDenied (reason: string)
 ";
 
-/// The registry: the entries in the order the order names them (`cpu` first: the placeholder).
+/// The registry: the entries in the order the order names them (`cpu` first).
 pub const ENTRIES: [SrvEntry; 7] = [
     SrvEntry {
         name: "cpu",
-        endpoint: "placeholder:cpu (ORD-207)",
+        endpoint: "netnode:cpu",
         idl: CPU_IDL,
         grants: &["cpu.run"],
-        status: "placeholder",
+        status: "live",
     },
     SrvEntry {
         name: "models",
@@ -475,13 +484,14 @@ mod tests {
                 entry.status
             );
         }
-        assert_eq!(find("cpu").expect("cpu").status, "placeholder");
+        assert_eq!(find("cpu").expect("cpu").status, "live");
         assert!(
             find("cpu")
                 .expect("cpu")
                 .idl
-                .contains("placeholder: ORD-207")
+                .contains("method SessionOpen(")
         );
+        assert_eq!(find("cpu").expect("cpu").endpoint, "netnode:cpu");
         assert!(find("nope").is_none());
         assert_eq!(candidates("model"), ["models"]);
     }

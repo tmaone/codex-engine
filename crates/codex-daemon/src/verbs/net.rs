@@ -1708,7 +1708,7 @@ fn alias_entry(
         })
 }
 
-fn connect_to(
+pub(crate) fn connect_to(
     state_dir: &std::path::Path,
     name: &str,
 ) -> Result<(NodeClient, codex_netnode::state::Alias), CodexError> {

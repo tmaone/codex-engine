@@ -86,7 +86,7 @@ mod tests {
         let value: serde_json::Value = serde_json::from_str(&json).expect("json");
         assert_eq!(value["count"], 7);
         assert_eq!(value["entries"][0]["name"], "cpu");
-        assert_eq!(value["entries"][0]["status"], "placeholder");
+        assert_eq!(value["entries"][0]["status"], "live");
         assert!(
             value["entries"][1]["idl"]
                 .as_str()
