@@ -868,8 +868,10 @@ Details that still hold from v0.1:
 - **Never privileged.** Neither process is root. Paths needing root yield `E_FORBIDDEN` with a hint
   naming the exact `sudo codex-elevated …` command (D17, §19.7). The machine daemon's authority is
   strictly smaller than any user's: it reads T0 and writes its own cache, nothing else.
-- **Socket path length.** macOS caps `sun_path` at 104 bytes; the per-user socket lives under
-  `$TMPDIR` or a short alias, never under a deep home path.
+- **Socket path.** macOS caps `sun_path` at 104 bytes; the runtime directory is canonical and
+  short, never the shared `/tmp` and never a deep home path: `/run/codex/` on Linux,
+  `/var/run/codex/` on macOS for the system scope; `$XDG_RUNTIME_DIR/codex/` (Linux) or
+  `$TMPDIR/codex/` (macOS) per user (§6.3); the daemon checks the length at start.
 - **Shared tier-0, per-user tier-2.** T0 nodes (system configs, `/usr` binaries, package metadata)
   are identical for every session: cached and indexed once in `codexd`, read-only to workers. T2
   (the user's own files) is per worker and never leaves it. The split is by tier, which is exactly
@@ -889,17 +891,41 @@ worker` process and the MCP bridge remain clients of that user's daemon.
 
 ### 6.3 Where state lives
 
-One resolver (the `directories`/`dirs` convention), stated per platform because macOS users expect
-`~/.config` for CLI tools anyway:
+**One self-contained codex home** (D346): everything a user keeps lives under `~/.codex`, moved by
+one variable — `CODEX_HOME`. It replaces the per-kind directories (`~/.config`, `~/.local/state`,
+`~/.local/share`, `~/Library/Caches`, `$XDG_*`): a backup is one directory, a reset is one
+`rm -rf`, and nothing expensive or irreplaceable sits in a cache the OS may purge.
 
-| Kind | Linux | macOS | Contents |
-|---|---|---|---|
-| config | `$XDG_CONFIG_HOME/codex` | `~/.config/codex` | `config.toml`, `providers.toml`, `agents/<id>.toml`, `fn/`, `prompts/`, `routines/`, `domains/`, `profiles/<name>/` (v3.12) |
-| cache | `$XDG_CACHE_HOME/codex` | `~/Library/Caches/codex` | models, index, package-description corpus, eval sets |
-| state | `$XDG_STATE_HOME/codex` | `~/.local/state/codex` | audit log, snapshots, history, jobs db |
-| runtime | `$XDG_RUNTIME_DIR/codex` | `$TMPDIR/codex` | socket, lock files |
-| data | `$XDG_DATA_HOME/codex` | `~/.local/share/codex` | built-in provider tables, authored descriptions |
-| machine (only in `machine` mode) | `/var/lib/codex` · socket `/var/run/codex/codexd.sock` | `/usr/local/var/codex` · socket `/usr/local/var/run/codex/codexd.sock` | `_codex`-owned: model cache, T0 index, package metadata, shared sockets |
+| Path under `$CODEX_HOME` | Contents | Rebuildable |
+|---|---|---|
+| `config.toml`, `workspace.toml`, `init.codex`, `workspace.codex` | the config and the two startup programs (§10 of 2-R101) | no |
+| `providers.toml`, `agents/<id>.toml`, `fn/`, `prompts/`, `routines/`, `domains/`, `profiles/<name>/` | authored configuration | no |
+| `seeds/` | the T0 seed cache | yes (`codex seed-sync`) |
+| `models/`, `embeddings/` | model weights + manifests; the embed sidecar | yes (re-download, recompute) |
+| `index/` | the search index | yes |
+| `graph/`, `claims/`, `captures/` | the graph store, the claim ledger, the acquisition captures | no |
+| `shares/` | share blocks (content-addressed), manifests, mirrors | no (remote) |
+| `state/` | `daemon.json`, leases, audit logs, session journals, jobs db, history | no |
+| `cache/`, `logs/` | package-description corpus, eval sets, scratch; daemon and helper logs | yes (prunable) |
+
+Stated exceptions:
+
+- **The runtime directory** (sockets, locks, the mount RPC) is canonical, not `/tmp` and not under
+  the home (`sun_path` is capped at 104 bytes): **system scope** — `/run/codex/` on Linux (the
+  unit's `RuntimeDirectory=codex`), `/var/run/codex/` on macOS (`/private/var/run/codex/`) — and
+  **per-user scope** — `$XDG_RUNTIME_DIR/codex/` (Linux; must be owned by the uid, mode `0700`)
+  or `$TMPDIR/codex/` (macOS, the per-user temp dir), never the shared `/tmp`. The daemon checks
+  the path length at start and falls back to the per-user directory with a typed warning.
+- **The machine cache** (read-only, shared by several users' daemons when they exist):
+  `/usr/local/var/codex` (macOS) · `/var/lib/codex` (Linux), populated by package install or
+  `codex seed-sync`; the per-user home stays the user's own.
+- **A project's `.codex/`** (`.secrets` vault, project config) stays project-local, not in the
+  user home.
+
+Permissions: the root `0700`. Migration: the legacy XDG trees are read only by `codex home migrate`
+(copy, verify, leave the old tree; `--prune` removes it — never a silent move); `CODEX_STATE_DIR`
+remains an alias of `CODEX_HOME` for a deprecation window. `codex home path|size|prune|migrate`
+reports the root, the per-subtree usage, removes the rebuildable trees, and runs the migration.
 
 ### 6.4 Read path
 

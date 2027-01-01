@@ -385,18 +385,18 @@
    "title": "6.2 Process model (C4 revision)",
    "file": "6.2-6-2-process-model-c4-revision.md",
    "kind": "sub",
-   "lines": 69,
-   "bytes": 5119,
-   "sha256": "2ae1eb1420776b1c5e4cb661097764b6ab23733a01fce37b2d8365e977080b68"
+   "lines": 71,
+   "bytes": 5316,
+   "sha256": "4ec6b51a36895deef07804fc16d55d46dc9724a3b6650686dd22d4c15644debe"
   },
   {
    "addr": "6.3",
    "title": "6.3 Where state lives",
    "file": "6.3-6-3-where-state-lives.md",
    "kind": "sub",
-   "lines": 14,
-   "bytes": 1049,
-   "sha256": "d800ecf4302abcdea8254ec426cabe52bb0c48ac2a40fabaac55af1a3168df56"
+   "lines": 38,
+   "bytes": 2674,
+   "sha256": "bc11bab206c503ec1032a534e6ea6734c6844694e47c03e4802d1a5ac1683b43"
   },
   {
    "addr": "6.4",
