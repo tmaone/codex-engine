@@ -63,9 +63,9 @@ use crate::cli::{Cli, Command, FnCommand, HomeCommand};
 use codex_client::host_graph::host_graph;
 
 /// The verbs the engine owns (the front hands them off to `codexd`).
-const ENGINE_VERBS: [&str; 17] = [
-    "net", "models", "index", "switches", "embed", "recall", "job", "jobs", "seed", "cron",
-    "mount", "unmount", "dispatch", "mcp", "audit", "agents", "srv",
+const ENGINE_VERBS: [&str; 18] = [
+    "net", "models", "index", "switches", "embed", "recall", "job", "jobs", "answers", "seed",
+    "cron", "mount", "unmount", "dispatch", "mcp", "audit", "agents", "srv",
 ];
 
 /// Whether argv (`["codex", verb, …]`) is a verb the engine owns: one of [`ENGINE_VERBS`] or the
@@ -434,6 +434,7 @@ fn main() -> ExitCode {
         | Command::Audit { .. }
         | Command::Srv { .. }
         | Command::Jobs { .. }
+        | Command::Answers { .. }
         | Command::Agents { .. }
         | Command::Mcp { .. }
         | Command::Job { .. }

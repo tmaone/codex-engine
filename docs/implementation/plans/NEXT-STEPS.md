@@ -954,3 +954,19 @@ M5 **closed** (2026-12-30): `tests/M5-EXIT.md`; carried item: zsh/bash adapters 
 - **Carried**: remote dispatch (`JOB_START` on the placed peer); a peer's `arch`; cancel on a
   synchronous run; `srv/jobs` not listing the verbs yet.
 - Docs: `JOB-DIGEST-RESULTS.md`, `tests/JOB-DIGEST-EXIT.md`, D0354.
+
+## T210 U3b — the answer store (2027-01-01, ORD-206)
+
+- **Store** (`crates/codex-models/src/answers.rs`): key `(kind, digest(normalised request),
+  pins)`; kinds `model.infer|model.embed|model.rerank|judgment.capability|eval.result|job.result`;
+  entry `{answer, provenance{node, capability_class, runtime, model_hash, clock}, determinism,
+  confidence, state}`; tiers LRU (64) → `<answers>/cache/` → `<answers>/pinned/` + `ledger.json`
+  (LFU promotion at 3 uses); share snapshot `<answers>/share/answers.json`.
+- **Consult-before-compute** (`crates/codex-netnode/src/answers.rs`): `infer`/`embed`/`rerank`/
+  `judge` consult the store; wired into the netnode `MODEL_*` replies and the daemon local model
+  path; reuse `exact|class|any` (default `class`); stochastic reuses only pinned; seeded keyed.
+- **Surface**: `codex answers get|pin|unpin|list|prune|share|judge` (engine verb); control FS
+  read-only `answers/<key>` view (vfs graph).
+- **Carried**: streaming `MODEL_INFER` not keyed; `share --from <alias>` wired, not CLI-tested;
+  `eval.result`/`job.result` have no producer; no weight hash in the model pin.
+- Docs: `ANSWER-STORE-RESULTS.md`, `tests/ANSWER-STORE-EXIT.md`, D0355.

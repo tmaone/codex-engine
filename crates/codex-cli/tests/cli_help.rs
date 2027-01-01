@@ -65,6 +65,8 @@ DOMAINS                                 what the system knows and does
              the node capability context: one srv entry per service, with its IDL
   jobs       submit status result cancel cache
              the job digest, the action cache and placement
+  answers    get pin unpin list prune share judge
+             the answer store: same question → same answer, pinned
 
 CONFIGURATION                           set here, or in the config / the environment
   CODEX_PATH        <dirs>              the script search path (`:`-separated)

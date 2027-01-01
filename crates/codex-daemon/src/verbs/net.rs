@@ -2020,18 +2020,33 @@ fn alias_of_target(target: &str) -> Option<String> {
 
 /// The local answer when no remote node serves the call: the deterministic stub, labelled.
 fn local_model_answer(
+    state_dir: &std::path::Path,
     slot: &str,
     prompt: &str,
     max_tokens: u64,
     schema: Option<&str>,
-) -> JsonValue {
-    match schema.and_then(|text| serde_json::from_str::<JsonValue>(text).ok()) {
-        Some(schema) => match model::infer_structured(slot, prompt, max_tokens, &schema) {
-            Ok(answer) => answer,
-            Err(reason) => json!({"error": "E_GRAMMAR", "message": reason}),
-        },
-        None => model::infer(slot, prompt, max_tokens),
-    }
+) -> (JsonValue, JsonValue) {
+    // T210: consult the answer store before the compute (the store's key carries the slot, the
+    // prompt, max_tokens, the schema, the temperature and the seed)
+    let node = codex_netnode::answers::node_name(Some(state_dir));
+    let schema_value = schema.and_then(|text| serde_json::from_str::<JsonValue>(text).ok());
+    let answered = codex_netnode::answers::infer(
+        &node,
+        slot,
+        prompt,
+        max_tokens,
+        schema_value.as_ref(),
+        None,
+        None,
+        codex_netnode::answers::Reuse::Class,
+    );
+    let meta = json!({
+        "key": answered.key,
+        "reused": answered.reused,
+        "state": answered.state,
+        "hits": answered.hits,
+    });
+    (answered.answer, meta)
 }
 
 /// `codex net model infer`: resolve the slot through `models.effective` (§30.15/§30.17), call the
@@ -2065,13 +2080,15 @@ fn model_infer_cmd(
     let Some(alias_name) = alias_name else {
         return match effective.kind.as_str() {
             "local" => {
-                let answer = local_model_answer(slot, prompt, max_tokens, schema);
+                let (answer, meta) =
+                    local_model_answer(state_dir, slot, prompt, max_tokens, schema);
                 render(
                     &json!({
                         "via": "local",
                         "slot": slot,
                         "resolution": resolution,
                         "value": answer,
+                        "answer": meta,
                     }),
                     json,
                 )
@@ -2166,7 +2183,7 @@ fn local_fallback(
         .iter()
         .find(|cell| store.contains_key(**cell))
         .map(|cell| (*cell).to_string());
-    let answer = local_model_answer(slot, prompt, max_tokens, schema);
+    let (answer, meta) = local_model_answer(state_dir, slot, prompt, max_tokens, schema);
     render(
         &json!({
             "via": "local",
@@ -2177,6 +2194,7 @@ fn local_fallback(
             "coverage": "degraded",
             "resolution": resolution,
             "value": answer,
+            "answer": meta,
         }),
         json,
     )
@@ -2196,12 +2214,20 @@ fn model_embed_cmd(
         .map(str::to_string)
         .or_else(|| alias_of_target(&effective.target));
     let Some(alias_name) = alias_name else {
+        let node = codex_netnode::answers::node_name(Some(state_dir));
+        let answered = codex_netnode::answers::embed(&node, slot, input);
         return render(
             &json!({
                 "via": "local",
                 "slot": slot,
                 "target": effective.target,
-                "value": model::embed_best(slot, input),
+                "value": answered.answer,
+                "answer": {
+                    "key": answered.key,
+                    "reused": answered.reused,
+                    "state": answered.state,
+                    "hits": answered.hits,
+                },
             }),
             json,
         );
@@ -2255,12 +2281,20 @@ fn model_rerank_cmd(
         .map(str::to_string)
         .or_else(|| alias_of_target(&effective.target));
     let Some(alias_name) = alias_name else {
+        let node = codex_netnode::answers::node_name(Some(state_dir));
+        let answered = codex_netnode::answers::rerank(&node, slot, query, documents);
         return render(
             &json!({
                 "via": "local",
                 "slot": slot,
                 "target": effective.target,
-                "value": model::rerank(slot, query, documents),
+                "value": answered.answer,
+                "answer": {
+                    "key": answered.key,
+                    "reused": answered.reused,
+                    "state": answered.state,
+                    "hits": answered.hits,
+                },
             }),
             json,
         );

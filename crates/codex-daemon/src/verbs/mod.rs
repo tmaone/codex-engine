@@ -7,6 +7,7 @@
 //! the verb. `codexd <verb>` also works on its own — no engine has to be running: the verb opens
 //! the socket for state like every other client.
 
+pub(crate) mod answers;
 pub(crate) mod audit;
 pub(crate) mod cron;
 pub(crate) mod embed;
@@ -30,9 +31,9 @@ use codex_client::cli::{AgentsCommand, Cli, Command, HomeCommand, IndexCommand, 
 use codex_client::exit::finish;
 
 /// The top-level verbs the engine owns (the front hands these off).
-pub const VERBS: [&str; 18] = [
-    "net", "models", "index", "switches", "embed", "recall", "job", "jobs", "seed", "cron",
-    "mount", "unmount", "dispatch", "mcp", "audit", "agents", "home", "srv",
+pub const VERBS: [&str; 19] = [
+    "net", "models", "index", "switches", "embed", "recall", "job", "jobs", "answers", "seed",
+    "cron", "mount", "unmount", "dispatch", "mcp", "audit", "agents", "home", "srv",
 ];
 
 /// Whether `verb` is an engine verb (`codexd <verb>`).
@@ -102,6 +103,7 @@ pub fn dispatch(args: &[String]) -> ExitCode {
         Command::Embed { texts, json, tiny } => finish(embed::run(&texts, json, tiny)),
         Command::Srv { command } => finish(srv::run(command)),
         Command::Jobs { command } => finish(jobs::run(command)),
+        Command::Answers { command } => finish(answers::run(command)),
         Command::Recall {
             query,
             json,

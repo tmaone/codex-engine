@@ -263,6 +263,10 @@ enum ModelJob {
         max_tokens: u64,
         schema: Option<JsonValue>,
         stream: bool,
+        /// The sampling temperature (`> 0` without a seed is stochastic; T210).
+        temperature: Option<f64>,
+        /// The sampling seed (a seeded call is keyed normally; T210).
+        seed: Option<u64>,
     },
     Embed {
         name: String,
@@ -415,6 +419,11 @@ fn model_authorize(
                 max_tokens,
                 schema,
                 stream: matches!(message.get("stream"), Some(Value::Bool(true))),
+                temperature: message.get("temperature").and_then(Value::as_f64),
+                seed: message
+                    .get("seed")
+                    .and_then(Value::as_i64)
+                    .map(|seed| seed.max(0) as u64),
             }
         }
         "MODEL_EMBED" => ModelJob::Embed {
@@ -430,8 +439,9 @@ fn model_authorize(
     Ok((job, ticket))
 }
 
-/// Run a prepared model job (no lock held) and return the reply message.
-fn model_execute(job: ModelJob) -> Message {
+/// Run a prepared model job (no lock held) and return the reply message. T210: the model calls
+/// consult the answer store before they compute (`crate::answers`).
+fn model_execute(job: ModelJob, node: &str) -> Message {
     match job {
         ModelJob::Caps { serving, queue } => Message::new("VALUE").with(
             "value",
@@ -441,39 +451,54 @@ fn model_execute(job: ModelJob) -> Message {
             name,
             prompt,
             max_tokens,
-            schema: Some(schema),
+            schema,
             stream,
-        } => match model::infer_structured(&name, &prompt, max_tokens, &schema) {
-            Ok(answer) => {
-                let mut message = Message::new("VALUE").with("value", Value::from_json(&answer));
-                if stream {
-                    message = message.with("streamed", Value::Bool(false));
-                }
-                message
+            temperature,
+            seed,
+        } => {
+            let answered = crate::answers::infer(
+                node,
+                &name,
+                &prompt,
+                max_tokens,
+                schema.as_ref(),
+                temperature,
+                seed,
+                crate::answers::Reuse::Class,
+            );
+            if schema.is_some() && answered.answer["error"] == "E_GRAMMAR" {
+                let reason = answered.answer["message"]
+                    .as_str()
+                    .unwrap_or("the answer does not conform to the schema");
+                return Message::error(protocol::E_GRAMMAR, reason);
             }
-            Err(reason) => Message::error(protocol::E_GRAMMAR, &reason),
-        },
-        ModelJob::Infer {
-            name,
-            prompt,
-            max_tokens,
-            schema: None,
-            stream: _,
-        } => Message::new("VALUE").with(
-            "value",
-            Value::from_json(&model::infer(&name, &prompt, max_tokens)),
-        ),
+            let mut message = Message::new("VALUE")
+                .with("value", Value::from_json(&answered.answer))
+                .with("answer_reused", Value::Bool(answered.reused))
+                .with("answer_key", Value::text(answered.key));
+            if stream {
+                message = message.with("streamed", Value::Bool(false));
+            }
+            message
+        }
         ModelJob::Embed { name, input } => {
-            Message::new("VALUE").with("value", Value::from_json(&model::embed_best(&name, &input)))
+            let answered = crate::answers::embed(node, &name, &input);
+            Message::new("VALUE")
+                .with("value", Value::from_json(&answered.answer))
+                .with("answer_reused", Value::Bool(answered.reused))
+                .with("answer_key", Value::text(answered.key))
         }
         ModelJob::Rerank {
             name,
             query,
             documents,
-        } => Message::new("VALUE").with(
-            "value",
-            Value::from_json(&model::rerank(&name, &query, &documents)),
-        ),
+        } => {
+            let answered = crate::answers::rerank(node, &name, &query, &documents);
+            Message::new("VALUE")
+                .with("value", Value::from_json(&answered.answer))
+                .with("answer_reused", Value::Bool(answered.reused))
+                .with("answer_key", Value::text(answered.key))
+        }
     }
 }
 
@@ -519,6 +544,7 @@ fn model_request(
         max_tokens,
         schema: None,
         stream: true,
+        ..
     } = &job
     {
         // streaming: `STREAM` frames first, then the final `VALUE` carrying the whole answer
@@ -544,7 +570,11 @@ fn model_request(
         }
         return Ok(Message::empty());
     }
-    let reply = model_execute(job);
+    let node = inner
+        .lock()
+        .map(|guard| crate::answers::node_name(Some(&guard.state_dir)))
+        .unwrap_or_else(|_| "local".to_string());
+    let reply = model_execute(job, &node);
     if let Some(ticket) = ticket {
         let mut guard = inner
             .lock()
@@ -1292,6 +1322,7 @@ fn op_capability(op: &str) -> Option<&'static str> {
         "MODEL_EMBED" => Some("models.embed"),
         "MODEL_RERANK" => Some("models.rerank"),
         "SRV_LIST" | "SRV_DESCRIBE" => Some(srv::SRV_READ),
+        "ANSWER_SHARE" => Some(protocol::ANSWER_READ),
         _ => None,
     }
 }
@@ -1460,7 +1491,8 @@ fn dispatch(inner: &mut Inner, principal: &str, message: &Message, now: u64) -> 
         // the locked path (a federated caller): authorize, run, release — one implementation
         return match model_authorize(inner, principal, message, now) {
             Ok((job, ticket)) => {
-                let reply = model_execute(job);
+                let node = crate::answers::node_name(Some(&inner.state_dir));
+                let reply = model_execute(job, &node);
                 if let Some(ticket) = ticket {
                     inner.quota.release(&ticket);
                 }
@@ -1953,6 +1985,19 @@ fn dispatch(inner: &mut Inner, principal: &str, message: &Message, now: u64) -> 
                         srv::names().join(", ")
                     ),
                 ),
+            }
+        }
+        "ANSWER_SHARE" => {
+            // the answers share (ORD-206 / T210): the node's pinned answer set as a snapshot
+            let decision = inner.gate(principal, protocol::ANSWER_READ, "ANSWER_SHARE", "", now);
+            if decision != Decision::Allow {
+                return deny(protocol::E_GRANT_DENIED, &decision);
+            }
+            match crate::answers::share_snapshot() {
+                Ok(snapshot) => Message::new("VALUE")
+                    .with_text("snapshot", json_text(&snapshot))
+                    .with("count", Value::from_json(&snapshot["count"])),
+                Err(error) => Message::error(protocol::E_UNAVAILABLE, &error),
             }
         }
         other => Message::error(

@@ -65,6 +65,8 @@ pub struct GraphSource {
     audit_tag: String,
     buffers: Mutex<BTreeMap<String, Vec<u8>>>,
     env: Option<crate::addr::AddressEnv>,
+    /// The answer store root the `answers/` view reads (T210).
+    answers_root: Option<std::path::PathBuf>,
 }
 
 impl std::fmt::Debug for GraphSource {
@@ -164,7 +166,14 @@ impl GraphSource {
             audit_tag: options.audit_tag,
             buffers: Mutex::new(BTreeMap::new()),
             env: None,
+            answers_root: None,
         }
+    }
+
+    /// The answer store root the `answers/` view reads (T210; the default root when not set).
+    pub fn with_answers_root(mut self, root: std::path::PathBuf) -> Self {
+        self.answers_root = Some(root);
+        self
     }
 
     /// The address environment the gate's `codex set` resolves against (the process `HOME` /
@@ -317,6 +326,36 @@ impl GraphSource {
         codex_netnode::srv::describe_text(entry).into_bytes()
     }
 
+    /// `answers` at the volume root (the answer store view; T210 / ORD-206).
+    fn answers_root(&self, names: &[String]) -> bool {
+        self.domain.is_none() && names.len() == 1 && names[0] == "answers"
+    }
+
+    /// `answers/<file>`: one stored answer, addressed by the file name of its key (T210). The
+    /// view is read-only: `answers get|pin|unpin|prune|share` are the mutating verbs.
+    fn answers_entry(&self, names: &[String]) -> Option<codex_netnode::answers::AnswerEntry> {
+        if self.domain.is_some() || names.len() != 2 || names[0] != "answers" {
+            return None;
+        }
+        self.answers_store().find(&names[1])
+    }
+
+    /// The answer store the `answers/` view reads (the configured root, else the default).
+    fn answers_store(&self) -> codex_netnode::answers::AnswerStore {
+        let root = self
+            .answers_root
+            .clone()
+            .unwrap_or_else(codex_netnode::answers::answers_root);
+        codex_netnode::answers::AnswerStore::open(root)
+    }
+
+    /// The bytes of an `answers/<file>` file: the stored entry as JSON.
+    fn answers_bytes(entry: &codex_netnode::answers::AnswerEntry) -> Vec<u8> {
+        let mut text = serde_json::to_string_pretty(entry).unwrap_or_default();
+        text.push('\n');
+        text.into_bytes()
+    }
+
     /// Render one facet file of a cell.
     fn facet_bytes(cell: &Cell, facet: &str) -> Result<Vec<u8>, VfsError> {
         let text = match facet {
@@ -412,8 +451,14 @@ impl Volume for GraphSource {
                 if self.srv_root(&names) {
                     return Ok(Attr::dir(0));
                 }
+                if self.answers_root(&names) {
+                    return Ok(Attr::dir(0));
+                }
                 if let Some(entry) = self.srv_entry(&names) {
                     return Ok(Attr::file(Self::srv_bytes(entry).len() as u64, 0));
+                }
+                if let Some(entry) = self.answers_entry(&names) {
+                    return Ok(Attr::file(Self::answers_bytes(&entry).len() as u64, 0));
                 }
                 match self.cell_at(&names)? {
                     Some(cell) if is_container(&cell.value) => Ok(Attr::dir(0)),
@@ -444,6 +489,22 @@ impl Volume for GraphSource {
             return Ok(entries);
         }
         if self.srv_entry(&names).is_some() {
+            return Err(VfsError::NotDir);
+        }
+        if self.answers_root(&names) {
+            let mut entries: Vec<DirEntry> = self
+                .answers_store()
+                .list()
+                .iter()
+                .map(|entry| DirEntry {
+                    name: codex_netnode::answers::file_name_of(&entry.key),
+                    kind: Kind::File,
+                })
+                .collect();
+            entries.sort_by(|a, b| a.name.cmp(&b.name));
+            return Ok(entries);
+        }
+        if self.answers_entry(&names).is_some() {
             return Err(VfsError::NotDir);
         }
         if names.is_empty() && self.domain.is_none() {
@@ -519,6 +580,14 @@ impl Volume for GraphSource {
             let end = (start + size as usize).min(bytes.len());
             return Ok(bytes[start..end].to_vec());
         }
+        if facet.is_none()
+            && let Some(entry) = self.answers_entry(&names)
+        {
+            let bytes = Self::answers_bytes(&entry);
+            let start = offset.min(bytes.len() as u64) as usize;
+            let end = (start + size as usize).min(bytes.len());
+            return Ok(bytes[start..end].to_vec());
+        }
         let Some(facet) = facet else {
             if names.is_empty() {
                 return Err(VfsError::IsDir);
@@ -544,7 +613,7 @@ impl Volume for GraphSource {
     fn write(&self, path: &str, offset: u64, data: &[u8]) -> Result<u32, VfsError> {
         let key = normalise(path)?;
         let (names, facet) = self.split(path)?;
-        if self.read_only || names.first().map(String::as_str) == Some("srv") {
+        if self.read_only || matches!(names.first().map(String::as_str), Some("srv" | "answers")) {
             return Err(VfsError::ReadOnly);
         }
         if facet.as_deref() != Some("value") {
@@ -600,7 +669,7 @@ impl Volume for GraphSource {
     fn create(&self, path: &str, _mode: u32) -> Result<(), VfsError> {
         let key = normalise(path)?;
         let (names, facet) = self.split(path)?;
-        if self.read_only || names.first().map(String::as_str) == Some("srv") {
+        if self.read_only || matches!(names.first().map(String::as_str), Some("srv" | "answers")) {
             return Err(VfsError::ReadOnly);
         }
         if facet.as_deref() != Some("value") {
@@ -637,7 +706,7 @@ impl Volume for GraphSource {
         let (names, facet) = self.split(path)?;
         if self.read_only
             || facet.as_deref() != Some("value")
-            || names.first().map(String::as_str) == Some("srv")
+            || matches!(names.first().map(String::as_str), Some("srv" | "answers"))
         {
             return Err(VfsError::ReadOnly);
         }
@@ -786,5 +855,51 @@ mod tests {
             })
             .is_err()
         );
+    }
+    #[test]
+    fn the_answers_view_lists_the_stored_answers_read_only() {
+        let dir = tempfile::tempdir().expect("tempdir");
+        let store = codex_netnode::answers::AnswerStore::open(dir.path());
+        let answered = codex_netnode::answers::infer_with(
+            &store,
+            "local",
+            "coding",
+            "the view question",
+            8,
+            None,
+            None,
+            None,
+            codex_netnode::answers::Reuse::Class,
+        );
+        let source = GraphSource::with_graph(Graph::host(), GraphOptions::default())
+            .with_answers_root(dir.path().to_path_buf());
+        let file = codex_netnode::answers::file_name_of(&answered.key);
+        let listed: Vec<String> = source
+            .readdir("/answers")
+            .expect("readdir answers")
+            .into_iter()
+            .map(|entry| entry.name)
+            .collect();
+        assert!(listed.contains(&file), "{listed:?}");
+        let bytes = source
+            .read(&format!("/answers/{file}"), 0, 1 << 22)
+            .expect("read the answer");
+        let parsed: serde_json::Value =
+            serde_json::from_slice(&bytes).expect("the answer file is JSON");
+        assert_eq!(parsed["key"], answered.key.as_str());
+        assert_eq!(parsed["kind"], "model.infer");
+        assert_eq!(parsed["provenance"]["node"], "local");
+        assert!(matches!(
+            source.write(&format!("/answers/{file}"), 0, b"x"),
+            Err(VfsError::ReadOnly)
+        ));
+        assert!(matches!(
+            source.readdir(&format!("/answers/{file}")),
+            Err(VfsError::NotDir)
+        ));
+        assert!(matches!(
+            source.read("/answers/no-such-key", 0, 64),
+            Err(VfsError::NotFound)
+        ));
     }
 }

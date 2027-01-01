@@ -13,6 +13,7 @@
 //! * [`server`] / [`client`] — the node daemon and its client.
 //! * [`backend`] — the `node` domain backend for `codex-graph`.
 
+pub mod answers;
 pub mod backend;
 pub mod bundle;
 pub mod catalog;

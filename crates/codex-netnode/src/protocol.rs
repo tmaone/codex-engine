@@ -60,6 +60,8 @@ pub const OPS: &[&str] = &[
     // the srv registry (ORD-204 / T208)
     "SRV_LIST",
     "SRV_DESCRIBE",
+    // the answers share (ORD-206 / T210)
+    "ANSWER_SHARE",
 ];
 
 /// The ops part A serves.
@@ -98,9 +100,13 @@ pub const IMPLEMENTED: &[&str] = &[
     "SHARE_PUT",
     "SRV_LIST",
     "SRV_DESCRIBE",
+    "ANSWER_SHARE",
 ];
 
 /// The error codes in the §17.3 envelope.
+/// The capability of the answers share (T210): reading a peer's pinned answer set.
+pub const ANSWER_READ: &str = "answers.read";
+
 pub const E_NOT_FOUND: &str = "E_NOT_FOUND";
 /// The peer is offline or unreachable.
 pub const E_UNAVAILABLE: &str = "E_UNAVAILABLE";

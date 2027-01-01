@@ -476,4 +476,9 @@ impl NodeClient {
             &Message::new("SHARE_PUT").with_text("manifest", text),
         )?))
     }
+
+    /// `ANSWER_SHARE` (T210): the peer's `answers` share snapshot — its pinned answer set.
+    pub fn answer_share(&mut self) -> Result<Reply> {
+        Ok(Self::reply(&self.call(&Message::new("ANSWER_SHARE"))?))
+    }
 }

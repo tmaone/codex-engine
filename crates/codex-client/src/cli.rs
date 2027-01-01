@@ -224,6 +224,12 @@ pub enum Command {
         #[command(subcommand)]
         command: JobsCommand,
     },
+    /// The answer store (T210; ORD-206): same question → same answer, pinned — get, pin,
+    /// unpin, list, prune, share, judge
+    Answers {
+        #[command(subcommand)]
+        command: AnswersCommand,
+    },
     /// Change the session location (`ctx.loc`; fs paths also set `ctx.cwd`)
     Cd {
         /// Location: an fs path (`/…`, `~…`, `.`, `..`, an existing dir) or a graph cell path
@@ -2080,6 +2086,73 @@ pub enum JobsCacheCommand {
     },
     /// Drop every cached result
     Clear {
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+}
+
+/// `codex answers …` — the answer store (T210 / ORD-206).
+#[derive(Debug, Subcommand)]
+pub enum AnswersCommand {
+    /// Look up an answer by its key (a use: counts toward the LFU promotion)
+    Get {
+        /// The key text (`model.infer:6f1c2b3a4d5e6f70@9a8b7c6d`) or `<kind>`
+        key: String,
+        /// The reuse policy: exact | class | any (default class)
+        #[arg(long, default_value = "class")]
+        reuse: String,
+        /// Print the entry as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Pin an answer: move it to the pinned ledger (never evicted until unpinned)
+    Pin {
+        /// The key text
+        key: String,
+        /// Print the entry as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Unpin an answer: back to the prunable cache tier
+    Unpin {
+        /// The key text
+        key: String,
+        /// Print the entry as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// List the stored answers: key, state, hits, determinism, provenance
+    List {
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Prune the cache tier (the pinned ledger is never pruned)
+    Prune {
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Share the pinned set: publish it, import a snapshot, or fetch a peer's
+    Share {
+        /// Fetch a mounted peer's pinned set and import it
+        #[arg(long)]
+        from: Option<String>,
+        /// Import a snapshot file
+        #[arg(long)]
+        import: Option<String>,
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Judge a capability: does binary B satisfy config C? (stored with provenance)
+    Judge {
+        /// The binary (a path or a name on PATH)
+        binary: String,
+        /// The config file (JSON: min_version, requires, forbids)
+        #[arg(long)]
+        config: String,
         /// Print as JSON
         #[arg(long)]
         json: bool,
