@@ -336,7 +336,7 @@ gated on the extraction and is dispatched when it completes.
 | 26 | [ORD-199](ORD-199-T203-codex-home.md) | T203 — the codex home: one root `~/.codex` (`CODEX_HOME`), the §6.3 subtree layout, `codex home path|size|prune|migrate`; the legacy XDG paths read only by migrate | M9.6 | **queued** |
 | 27 | [ORD-200](ORD-200-T204-cli-verb-seam.md) | T204 — the CLI verb seam: `codex <verb>` execs `codexd <verb>`, the heavy verb modules move to `codex-daemon`, the mount adapters as hidden `codexd` subcommands, `tools/guard/cli-deps.sh` + CI blocking guard | M9.5 | **queued** |
 | 28 | [ORD-201](ORD-201-T205-macfuse-row-remeasured.md) | T205 — the macFUSE FSKit adapter row re-measured now the extension is enabled (ORD-193 carry) | M9.7 | **queued** |
-| 29 | [ORD-202](ORD-202-T206-models-root.md) | T206 — the models root: `models.dir`/`CODEX_MODELS_DIR`, `codex models paths\|relocate\|verify\|prune` (hash-verified move, config switch, prune; refetch fallback) | M9.8 | **dispatched → sprint 3** |
+| 29 | [ORD-202](ORD-202-T206-models-root.md) | T206 — the models root: `models.dir`/`CODEX_MODELS_DIR`, `codex models paths\|relocate\|verify\|prune` (hash-verified move, config switch, prune; refetch fallback) | M9.8 | **done** `9365f56` — 1421 tests, D0351; row 5 partial: data/ symlinks kept (gitignored) |
 | 30 | [ORD-203](ORD-203-T207-nfs-default.md) | T207 — U1 the NFSv4.1 default (both OS) + the transport matrix bench | M10.1 | **queued** |
 | 31 | [ORD-204](ORD-204-T208-srv-registry.md) | T208 — U2 the `srv` registry (Plan 9 /srv): IDL entries, control FS, `codex srv` | M10.2 | **queued** |
 | 32 | [ORD-205](ORD-205-T209-job-digest-placement.md) | T209 — U3 job digest + action cache + placement (provenance) | M10.3 | **queued** |
